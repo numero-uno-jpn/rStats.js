@@ -55,7 +55,7 @@ const KNOWN: KnownFuzz[] = [
   {
     fn: "omega",
     when: (c) => c.r.error === undefined && c.r.warnings.includes(SMOOTHED) && minEigen(c.input, c.opts) < 1e-10,
-    reason: "NEW-omega-1: a correlation matrix that is not positive definite (fewer observations than items; check: its smallest eigenvalue is below 1e-10 and R warns that it smoothed it): psych smooths it and its minres fit is ill-determined there; R's values differ from rStats.js's by 1e-5 to 1e-2, with R's notes (\"In factor.scores, the correlation matrix is singular ...\") and warnings of its own",
+    reason: "D1331 (NEW-omega-1): a correlation matrix that is not positive definite (fewer observations than items; check: its smallest eigenvalue is below 1e-10 and R warns that it smoothed it): psych smooths it and its minres fit is ill-determined there; R's values differ from rStats.js's by 1e-5 to 1e-2, with R's notes (\"In factor.scores, the correlation matrix is singular ...\") and warnings of its own",
   },
 ];
 

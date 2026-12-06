@@ -91,12 +91,12 @@ const onlySeparationWarning = (c: FuzzCase): boolean => {
 };
 
 const KNOWN: KnownFuzz[] = Object.keys(CALLS).flatMap((fn): KnownFuzz[] => [
-  { fn, when: (c) => nums(c.opts.scale)[0]! < 0, reason: "NEW-Bsel-1 (deliberate): a negative scale is an error in rStats.js; R ignores it for lm (the AIC, not Cp) and for extractAIC of a glm, and divides the changes of deviance of glm tables by it (check: scale < 0)" },
+  { fn, when: (c) => nums(c.opts.scale)[0]! < 0, reason: "D1313 (NEW-Bsel-1, deliberate): a negative scale is an error in rStats.js; R ignores it for lm (the AIC, not Cp) and for extractAIC of a glm, and divides the changes of deviance of glm tables by it (check: scale < 0)" },
   { fn, when: (c) => squaresOut(axisVar(c)), reason: "D0275: data around 1e±150 and beyond: R's sums of squares overflow or underflow (an AIC of Inf, coefficients at the limit); rStats.js scales (check: the squares of the varied variable's deviations leave the doubles)" },
   { fn, when: exactLm, reason: "D0975: an exact lm fit (a constant response, or the residual sum of squares at rounding level): the AIC is the log of rounding residue, -Inf in one and finite in the other (R's step stops with \"AIC is -infinity\") (check: rStats.js's rss at rounding level or y constant)" },
   { fn, when: (c) => c.input.model !== "lm" && c.r.warnings.some((w) => SEPARATION.test(w)), reason: "D0517: separation or no convergence (R's glm.fit warning): the estimates are where the iterations stopped, so the deviances, AIC and the moves of step differ in the last digits or by a move (check: R's glm.fit warning)" },
   { fn, when: onlySeparationWarning, reason: "D0104: separated data: rStats.js warns that the linear predictor was still changing at convergence; R converges without that warning (check: rStats.js's extra warning is only that one)" },
-  ...(fn === "drop1" || fn === "add1" ? [{ fn, when: (c: FuzzCase) => c.input.model === "lm" && c.opts.test === "LRT" && c.r.error !== undefined, reason: "NEW-Bsel-2 (deliberate): test \"LRT\" for an lm fit: rStats.js takes it as \"Chisq\" (as for glm); R's drop1 and add1 for lm accept only \"none\", \"Chisq\" and \"F\" (check: an lm fit, LRT, R's error)" }] : []),
+  ...(fn === "drop1" || fn === "add1" ? [{ fn, when: (c: FuzzCase) => c.input.model === "lm" && c.opts.test === "LRT" && c.r.error !== undefined, reason: "D1313 (NEW-Bsel-2, deliberate): test \"LRT\" for an lm fit: rStats.js takes it as \"Chisq\" (as for glm); R's drop1 and add1 for lm accept only \"none\", \"Chisq\" and \"F\" (check: an lm fit, LRT, R's error)" }] : []),
 ]).map((k) => ({ ...k, when: safe(k.when) }));
 
 describe("fuzz1351-tests-Bsel: model selection on covering arrays", () => {

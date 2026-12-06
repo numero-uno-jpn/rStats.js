@@ -75,7 +75,7 @@ const KNOWN: KnownFuzz[] = [
   {
     fn: "aov_ez",
     when: farFromOne,
-    reason: "NEW-Baovez-2 (R's failure, D0733's kind): a response far from 1: car and afex fail (\"infinite or missing values in 'x'\" near 1e300, \"residual sum of squares is 0\") or judge with absolute tolerances (pow2's 2^-20, an exact scaling, gives R's uncorrected df 2 for rStats.js's GG-corrected 1.53, scaleTiny NaN F); rStats.js's results are those of the response rescaled, and its own check of a zero residual is relative (check: the response beyond 1e6 or below 1e-3)",
+    reason: "D1304 (NEW-Baovez-2, R's failure, D0733's kind): a response far from 1: car and afex fail (\"infinite or missing values in 'x'\" near 1e300, \"residual sum of squares is 0\") or judge with absolute tolerances (pow2's 2^-20, an exact scaling, gives R's uncorrected df 2 for rStats.js's GG-corrected 1.53, scaleTiny NaN F); rStats.js's results are those of the response rescaled, and its own check of a zero residual is relative (check: the response beyond 1e6 or below 1e-3)",
   },
 ];
 

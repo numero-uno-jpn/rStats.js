@@ -69,7 +69,7 @@ const KNOWN: KnownFuzz[] = [
   {
     fn: "mcreg",
     when: (c) => ax(c, "offset"),
-    reason: "NEW-agree-1 (R inaccurate): an offset of 1e8: mcr's sums of squares about the means lose their digits (intercepts 1e-6 to 1e-1 relative off); rStats.js subtracts a reference value first",
+    reason: "D1363 (NEW-agree-1, R inaccurate): an offset of 1e8: mcr's sums of squares about the means lose their digits (intercepts 1e-6 to 1e-1 relative off); rStats.js subtracts a reference value first",
   },
   {
     fn: "mcreg",
@@ -79,7 +79,7 @@ const KNOWN: KnownFuzz[] = [
   {
     fn: "mcreg",
     when: (c) => c.opts["error.ratio"] !== undefined && Number(c.opts["error.ratio"]) <= 0,
-    reason: "NEW-agree-2 (design, D0401's rule; not yet an error in rStats.js): a negative error ratio has no meaning; mcr and rStats.js both return Deming fits, which differ",
+    reason: "D1364 (NEW-agree-2, design, D0401's rule; not yet an error in rStats.js): a negative error ratio has no meaning; mcr and rStats.js both return Deming fits, which differ",
   },
   {
     fn: "mcreg",
@@ -89,7 +89,7 @@ const KNOWN: KnownFuzz[] = [
   {
     fn: "mcreg",
     when: (c) => c.r.error === "missing value where TRUE/FALSE needed",
-    reason: "NEW-agree-4 (R fails): mcr's nested bootstrap of equivariant Passing-Bablok with Student intervals stops (\"missing value where TRUE/FALSE needed\"); rStats.js gives the intervals",
+    reason: "D1365 (NEW-agree-4, R fails): mcr's nested bootstrap of equivariant Passing-Bablok with Student intervals stops (\"missing value where TRUE/FALSE needed\"); rStats.js gives the intervals",
   },
   {
     fn: "mcreg",

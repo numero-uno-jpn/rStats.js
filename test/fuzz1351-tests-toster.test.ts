@@ -117,7 +117,7 @@ const KNOWN: KnownFuzz[] = [
   {
     fn: "wilcox_TOST",
     when: (c) => c.opts.eqb === undefined && Number(c.opts.low_eqbound) > Number(c.opts.high_eqbound),
-    reason: "NEW-toster-1 (D0401): low_eqbound above high_eqbound is an error in rStats.js; TOSTER tests the reversed bounds (experiments/check1351-toster-eqb1.R: bounds (2, 0.5), the note \"Equivalence interval does not include zero.\")",
+    reason: "D0401 (NEW-toster-1, D0401): low_eqbound above high_eqbound is an error in rStats.js; TOSTER tests the reversed bounds (experiments/check1351-toster-eqb1.R: bounds (2, 0.5), the note \"Equivalence interval does not include zero.\")",
   },
   {
     fn: "wilcox_TOST",
@@ -132,7 +132,7 @@ const KNOWN: KnownFuzz[] = [
   {
     fn: "wilcox_TOST",
     when: (c) => c.factors?.["@scaleHuge"] === "yes" && [(c.r.value as { messages?: string[] } | undefined)?.messages ?? []].flat().includes("_NOT_ converged in 1000 iterations"),
-    reason: "NEW-toster-2: data of about 1e300 with zeros and ties: the root search of R's normal-approximation interval (wilcox.test, absolute tolerance 1e-4) does not converge in 1000 iterations and stops anywhere near the jump at 0 (experiments/check1351-toster-eqb1.R: R's limit -2.46e58, at scale 1 the limit is 8.8e-5); rStats.js's search converges",
+    reason: "D1366 (NEW-toster-2): data of about 1e300 with zeros and ties: the root search of R's normal-approximation interval (wilcox.test, absolute tolerance 1e-4) does not converge in 1000 iterations and stops anywhere near the jump at 0 (experiments/check1351-toster-eqb1.R: R's limit -2.46e58, at scale 1 the limit is 8.8e-5); rStats.js's search converges",
   },
 ];
 

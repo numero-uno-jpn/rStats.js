@@ -174,22 +174,22 @@ const KNOWN: KnownFuzz[] = [
   ...NET_FNS.filter((f) => f !== "discomb").map((fn): KnownFuzz => ({
     fn,
     when: (c) => /singular/.test(c.r.error ?? "") && farFromOne(c),
-    reason: "NEW-Cnet-5 (R's failure): data far from 1 (standard errors near 1e-7 or 1e+-150, effects near 1e8): R's linear systems are singular (\"system is exactly / computationally singular\"); rStats.js fits them, scale-free (check: R's error and the data far from 1)",
+    reason: "D0809 (NEW-Cnet-5, R's failure): data far from 1 (standard errors near 1e-7 or 1e+-150, effects near 1e8): R's linear systems are singular (\"system is exactly / computationally singular\"); rStats.js fits them, scale-free (check: R's error and the data far from 1)",
   })),
   ...NET_FNS.filter((f) => f !== "decomp.design").map((fn): KnownFuzz => ({
     fn,
     when: (c) => c.r.error === undefined && farFromOne(c) && thrown(c) === "",
-    reason: "NEW-Cnet-6 (R's inaccuracy): data far from 1: R's fit depends on the scale (the pow2 cases times 2^20 in R agree with rStats.js, experiments/check1351-cnet-probe3.json; a tree of two comparisons gets R's Q 88 for 0); rStats.js's is scale-free (check: the data far from 1)",
+    reason: "D0809 (NEW-Cnet-6, R's inaccuracy): data far from 1: R's fit depends on the scale (the pow2 cases times 2^20 in R agree with rStats.js, experiments/check1351-cnet-probe3.json; a tree of two comparisons gets R's Q 88 for 0); rStats.js's is scale-free (check: the data far from 1)",
   })),
   ...["netmeta", "netsplit", "decomp.design"].map((fn): KnownFuzz => ({
     fn,
     when: (c) => /object 'allstudies' not found/.test(c.r.error ?? "") && missingInMultiarm(c),
-    reason: "NEW-Cnet-7 (R's failure): a missing contrast of a multi-arm study: R fails inside (\"object 'allstudies' not found\"); rStats.js leaves the contrast out with netmeta's warning, as for a two-arm study (check: R's error and a missing contrast in a study with several rows)",
+    reason: "D1346 (NEW-Cnet-7, R's failure): a missing contrast of a multi-arm study: R fails inside (\"object 'allstudies' not found\"); rStats.js leaves the contrast out with netmeta's warning, as for a two-arm study (check: R's error and a missing contrast in a study with several rows)",
   })),
   ...["netmeta"].map((fn): KnownFuzz => ({
     fn,
     when: (c) => /Argument 'tau2' must be larger equal 0/.test(thrown(c)) && nums(c.opts.tau2)[0]! < 0,
-    reason: "NEW-Cnet-1 (design): a negative preset tau2 is an error; the experiment's tau.preset = sqrt(tau2) is NaN, which R takes as tau 0 (tau2 NA, the random effects those of the common ones) (check: rStats.js's error and tau2 < 0)",
+    reason: "D1347 (NEW-Cnet-1, design): a negative preset tau2 is an error; the experiment's tau.preset = sqrt(tau2) is NaN, which R takes as tau 0 (tau2 NA, the random effects those of the common ones) (check: rStats.js's error and tau2 < 0)",
   })),
   {
     fn: "netmeta",
@@ -199,12 +199,12 @@ const KNOWN: KnownFuzz[] = [
   {
     fn: "netleague",
     when: (c) => /'digits' must be a whole number/.test(thrown(c)),
-    reason: "NEW-Cnet-2 (design): a fractional digits is an error; R's round takes it (digits 0.5 gives the estimate no decimals and the bounds one) (check: rStats.js's error)",
+    reason: "D0401 (NEW-Cnet-2, design): a fractional digits is an error; R's round takes it (digits 0.5 gives the estimate no decimals and the bounds one) (check: rStats.js's error)",
   },
   {
     fn: "netleague",
     when: signOfZero,
-    reason: "NEW-Cnet-4 (rounding residue): an estimate that rounds to 0 is \"-0.00\" in one and \"0.00\" in the other (the sign of a difference near 1e-17) (check: the tables agree once the sign of a zero is dropped)",
+    reason: "D1349 (NEW-Cnet-4, rounding residue): an estimate that rounds to 0 is \"-0.00\" in one and \"0.00\" in the other (the sign of a difference near 1e-17) (check: the tables agree once the sign of a zero is dropped)",
   },
 ];
 

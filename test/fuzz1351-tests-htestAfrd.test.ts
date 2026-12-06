@@ -48,12 +48,12 @@ const KNOWN: KnownFuzz[] = [
   {
     fn: "pageTest",
     when: (c) => blocks(c.input).some((r) => r.some(Number.isNaN)),
-    reason: "NEW-htestA-7 (R's value has no meaning): pageTest with a missing value: PMCMRplus ranks NA as the largest value of its block (one block 1.6, 2.1, NA, 3.1, 3.6: L = 52 from the ranks 1, 2, 5, 3, 4); rStats.js stops (\"missing or non-finite values are not allowed in a block\")",
+    reason: "D1325 (NEW-htestA-7, R's value has no meaning): pageTest with a missing value: PMCMRplus ranks NA as the largest value of its block (one block 1.6, 2.1, NA, 3.1, 3.6: L = 52 from the ranks 1, 2, 5, 3, 4); rStats.js stops (\"missing or non-finite values are not allowed in a block\")",
   },
   ...["frdAllPairsConoverTest", "frdAllPairsNemenyiTest", "frdManyOneNemenyiTest"].map((fn) => ({
     fn,
     when: (c: FuzzCase) => blocks(c.input).length === 1 && rErr(c, /dim\(X\) must have a positive length/),
-    reason: "NEW-htestA-8 (r-fails): one block: PMCMRplus stops (\"dim(X) must have a positive length\"); rStats.js returns NaN (no degrees of freedom)",
+    reason: "D1325 (NEW-htestA-8, r-fails): one block: PMCMRplus stops (\"dim(X) must have a positive length\"); rStats.js returns NaN (no degrees of freedom)",
   })),
   {
     fn: "frdManyOneNemenyiTest",

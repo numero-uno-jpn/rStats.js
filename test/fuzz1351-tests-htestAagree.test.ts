@@ -62,7 +62,7 @@ const hasNa = (c: FuzzCase): boolean => values(c).some(Number.isNaN);
 const fewComplete = (c: FuzzCase): boolean => (c.input.ratings as unknown[]).filter((r) => !nums(r).some(Number.isNaN)).length < 2;
 const constant = (c: FuzzCase): boolean => new Set(values(c).filter((v) => !Number.isNaN(v))).size === 1;
 const SCALE = "D0275: ratings near 1e+-300: irr's and psych's sums of squares overflow or underflow (NaN, Inf, 0, or R's errors \"'x' is empty\", \"infinite or missing values in 'x'\"); rStats.js scales by powers of 2";
-const NA = "NEW-htestA-5 (design, documented): icc, kappamFleiss and partialR take ratings without missing values (an error); irr gives NA or stops (\"subscript out of bounds\"), psych's partial.r uses pairwise complete correlations";
+const NA = "D1323 (NEW-htestA-5, design, documented): icc, kappamFleiss and partialR take ratings without missing values (an error); irr gives NA or stops (\"subscript out of bounds\"), psych's partial.r uses pairwise complete correlations";
 
 const KNOWN: KnownFuzz[] = [
   ...["icc", "alpha", "partial.r"].map((fn) => ({ fn, when: scaled, reason: SCALE })),
@@ -70,7 +70,7 @@ const KNOWN: KnownFuzz[] = [
   ...["kappa2", "icc"].map((fn) => ({ fn, when: fewComplete, reason: "D0401: fewer than two complete subjects have no agreement (rStats.js: \"at least 2 complete rating pairs are needed\", \"at least 2 subjects and 2 raters are needed\"); irr returns NaN" })),
   ...["alpha", "partial.r"].map((fn) => ({ fn, when: (c: FuzzCase) => constant(c) && c.r.error !== undefined, reason: "D0979's kind: all values equal (no variance, no correlation): psych stops (alpha: \"'x' is empty\" after deleting the items without variance; partial.r: \"infinite or missing values in 'x'\"); rStats.js returns NaN" })),
   { fn: "icc", when: (c) => c.opts.r0 !== undefined && !(Number(c.opts.r0) >= -1 && Number(c.opts.r0) < 1), reason: "D0401: an r0 outside [-1, 1) has no meaning (an error in rStats.js); irr returns its F test against it" },
-  { fn: "alpha", when: (c) => ax(c, "largeN") && (c.r.warnings ?? []).every((w) => /Number of categories should be increased/.test(w)), reason: "NEW-htestA-6 (R's warning): psych's alpha of 10000 rows warns \"Number of categories should be increased in order to count frequencies\" (its table of response frequencies, not part of alpha); the coefficients agree" },
+  { fn: "alpha", when: (c) => ax(c, "largeN") && (c.r.warnings ?? []).every((w) => /Number of categories should be increased/.test(w)), reason: "D1324 (NEW-htestA-6, R's warning): psych's alpha of 10000 rows warns \"Number of categories should be increased in order to count frequencies\" (its table of response frequencies, not part of alpha); the coefficients agree" },
 ];
 
 describe("fuzz1351-tests-htestAagree: agreement and reliability on covering arrays", () => {

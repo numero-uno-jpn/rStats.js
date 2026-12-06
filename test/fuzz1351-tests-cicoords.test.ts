@@ -61,7 +61,7 @@ const KNOWN: KnownFuzz[] = [
   {
     fn: "ci.coords",
     when: (c) => c.input.x !== "best" && c.opts["best.method"] === "nearest",
-    reason: "NEW-cicoords-2 (design, D0401's rule): an unknown bestMethod is an error also at given thresholds, where pROC ignores it",
+    reason: "D0401 (NEW-cicoords-2, design, D0401's rule): an unknown bestMethod is an error also at given thresholds, where pROC ignores it",
   },
   {
     fn: "ci.coords",

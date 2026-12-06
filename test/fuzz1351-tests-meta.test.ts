@@ -99,17 +99,17 @@ const KNOWN: KnownFuzz[] = [
   ...(["rma", "confint.rma", "robust", "rma.glmm"] as const).map((fn) => ({
     fn,
     when: hasNaN,
-    reason: "NEW-meta-1 (design, as test/metafor135.test.ts states for rma): a missing estimate, variance or count is an error in rStats.js (\"NA/NaN/Inf in foreign function call\", \"One or more counts or times are negative or missing.\"); metafor leaves the study out with its warning (\"1 study with NAs omitted from model fitting.\")",
+    reason: "D1335 (NEW-meta-1, design, as test/metafor135.test.ts states for rma): a missing estimate, variance or count is an error in rStats.js (\"NA/NaN/Inf in foreign function call\", \"One or more counts or times are negative or missing.\"); metafor leaves the study out with its warning (\"1 study with NAs omitted from model fitting.\")",
   })),
   {
     fn: "rma",
     when: (c) => ax(c, "single") && (c.opts.method === "GENQ" || c.opts.method === "GENQM") && c.opts.weights === undefined,
-    reason: "NEW-meta-2 (design): GENQ and GENQM without weights are an error in rStats.js also for one study; metafor fits the single study before it asks for the weights",
+    reason: "D1337 (NEW-meta-2, design): GENQ and GENQM without weights are an error in rStats.js also for one study; metafor fits the single study before it asks for the weights",
   },
   ...(["rma", "confint.rma", "robust"] as const).map((fn) => ({
     fn,
     when: extreme,
-    reason: "NEW-meta-3 (R inaccurate): estimates of 1e±150 (variances 1e±300), an offset of 1e8 or a weight of 1e8: metafor's sums lose their digits (QM, H2, tau2 and the standard errors off, NA where rStats.js is finite); rStats.js scales by powers of 2 and subtracts the common value (rma's rule for effects beyond 2^±200, D0809's for netmeta)",
+    reason: "D1339 (NEW-meta-3, R inaccurate): estimates of 1e±150 (variances 1e±300), an offset of 1e8 or a weight of 1e8: metafor's sums lose their digits (QM, H2, tau2 and the standard errors off, NA where rStats.js is finite); rStats.js scales by powers of 2 and subtracts the common value (rma's rule for effects beyond 2^±200, D0809's for netmeta)",
   })),
   {
     fn: "rma.glmm",
@@ -124,7 +124,7 @@ const KNOWN: KnownFuzz[] = [
   {
     fn: "rma.glmm",
     when: (c) => c.r.error !== undefined && /non-NA\) cases|Cannot fit FE model|NA\/NaN\/Inf in foreign function call/.test(c.r.error),
-    reason: "NEW-meta-5 (R fails): metafor's equal-effects glm fits stop (\"0 (non-NA) cases\", \"Cannot fit FE model\", \"NA/NaN/Inf in foreign function call\": the identity link of PR and RD, small samples); rStats.js fits",
+    reason: "D1340 (NEW-meta-5, R fails): metafor's equal-effects glm fits stop (\"0 (non-NA) cases\", \"Cannot fit FE model\", \"NA/NaN/Inf in foreign function call\": the identity link of PR and RD, small samples); rStats.js fits",
   },
   {
     fn: "rma.glmm",
@@ -136,7 +136,7 @@ const KNOWN: KnownFuzz[] = [
         return /k <= p/.test((e as Error).message);
       }
     },
-    reason: "NEW-meta-6 (design, D0979's rule): as many studies as coefficients is an error in rStats.js (\"Processing terminated since k <= p.\"); metafor's equal-effects fit returns the estimates with NaN tests",
+    reason: "D0979 (NEW-meta-6, design, D0979's rule): as many studies as coefficients is an error in rStats.js (\"Processing terminated since k <= p.\"); metafor's equal-effects fit returns the estimates with NaN tests",
   },
   {
     fn: "rma.glmm",
@@ -156,12 +156,12 @@ const KNOWN: KnownFuzz[] = [
   ...(["rma", "robust"] as const).map((fn) => ({
     fn,
     when: (c: FuzzCase) => ax(c, "constant"),
-    reason: "NEW-meta-7 (design, D0979's rule): constant estimates with no residual variance: rStats.js gives the limits (QM Infinity, a standard error 0), metafor NA (robust with its warning \"Could not obtain the cluster-robust omnibus Wald test.\")",
+    reason: "D0979 (NEW-meta-7, design, D0979's rule): constant estimates with no residual variance: rStats.js gives the limits (QM Infinity, a standard error 0), metafor NA (robust with its warning \"Could not obtain the cluster-robust omnibus Wald test.\")",
   })),
   {
     fn: "escalc",
     when: (c) => Number(c.opts.add) < 0,
-    reason: "NEW-meta-4 (design, D0401's rule): a negative add gives rStats.js's values (negative variances) without R's \"NaNs produced\"; metafor takes logs of negative cells (NaN)",
+    reason: "D0401 (NEW-meta-4, design, D0401's rule): a negative add gives rStats.js's values (negative variances) without R's \"NaNs produced\"; metafor takes logs of negative cells (NaN)",
   },
 ];
 

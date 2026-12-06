@@ -60,17 +60,17 @@ const KNOWN: KnownFuzz[] = [
   {
     fn: "baujat",
     when: (c) => nums(c.input.TE).length === 1 && rError(c, /'x' and 'y' lengths differ/),
-    reason: "NEW-Cmeta-1 (r-fails): one study: meta's baujat stops (\"'x' and 'y' lengths differ\", after metagen's \"Nothing calculated\"); rStats.js gives the study's coordinates",
+    reason: "D1333 (NEW-Cmeta-1, r-fails): one study: meta's baujat stops (\"'x' and 'y' lengths differ\", after metagen's \"Nothing calculated\"); rStats.js gives the study's coordinates",
   },
   {
     fn: "baujat",
     when: (c) => (extremeScale(c) && rError(c, /non-positive sampling variances/)) || rError(c, /tau2.max' too low|Fisher scoring algorithm did not converge/),
-    reason: "NEW-Cmeta-2 (r-fails): the fit under baujat fails in R: standard errors that underflow (scaleHuge with scaleTiny: \"non-positive sampling variances\"), the PM estimator's search (\"Value of 'tau2.max' too low\") or REML's Fisher scoring on effects near 1e8 with an outlier (\"did not converge\"); rStats.js gives the coordinates",
+    reason: "D1333 (NEW-Cmeta-2, r-fails): the fit under baujat fails in R: standard errors that underflow (scaleHuge with scaleTiny: \"non-positive sampling variances\"), the PM estimator's search (\"Value of 'tau2.max' too low\") or REML's Fisher scoring on effects near 1e8 with an outlier (\"did not converge\"); rStats.js gives the coordinates",
   },
   {
     fn: "baujat",
     when: (c) => constantTE(c) && nums((c.r.value as Opts)?.x).every((v) => v < 0.05),
-    reason: "NEW-Cmeta-3 (rounding): equal effects (near 1e8 with standard errors near 1e-306): every contribution is 0, R's are rounding noise of the pooled estimate",
+    reason: "D1334 (NEW-Cmeta-3, rounding): equal effects (near 1e8 with standard errors near 1e-306): every contribution is 0, R's are rounding noise of the pooled estimate",
   },
   {
     fn: "baujat",
@@ -78,12 +78,12 @@ const KNOWN: KnownFuzz[] = [
       const te = nums(c.input.TE).filter((v) => !Number.isNaN(v));
       return ax(c, "offset") && (Math.max(...te) - Math.min(...te)) / Math.abs(te[0]!) < 1e-10;
     },
-    reason: "NEW-Cmeta-7 (R's rounding): effects near 1e8 apart by 1e-4 or less with standard errors near 1e-7: R's contributions and influences lose up to 2% in TE - TE.common; rStats.js works on the effects' differences (from 1.35.1)",
+    reason: "D1334 (NEW-Cmeta-7, R's rounding): effects near 1e8 apart by 1e-4 or less with standard errors near 1e-7: R's contributions and influences lose up to 2% in TE - TE.common; rStats.js works on the effects' differences (from 1.35.1)",
   },
   {
     fn: "metareg",
     when: (c) => nums(c.input.TE).some(Number.isNaN),
-    reason: "NEW-meta-1 (design, 1.35.1 P1's proposal): a missing estimate is an error of rStats.js's metagen; meta keeps the study and metafor leaves it out of the meta-regression (\"1 study with NAs omitted from model fitting.\")",
+    reason: "D1335 (NEW-meta-1, design, 1.35.1 P1's proposal): a missing estimate is an error of rStats.js's metagen; meta keeps the study and metafor leaves it out of the meta-regression (\"1 study with NAs omitted from model fitting.\")",
   },
   {
     fn: "metareg",
@@ -93,17 +93,17 @@ const KNOWN: KnownFuzz[] = [
   {
     fn: "metareg",
     when: (c) => ax(c, "scaleTiny") && rError(c, /non-positive sampling variances/),
-    reason: "NEW-Cmeta-2 (r-fails): standard errors near 1e-300: their squares underflow to 0 in R (\"DL estimator cannot be used when there are non-positive sampling variances\"); rStats.js divides them by a power of two first",
+    reason: "D1333 (NEW-Cmeta-2, r-fails): standard errors near 1e-300: their squares underflow to 0 in R (\"DL estimator cannot be used when there are non-positive sampling variances\"); rStats.js divides them by a power of two first",
   },
   {
     fn: "metareg",
     when: (c) => Number.isNaN(nums((c.r.value as Opts)?.["se.tau2"])[0]!) && rWarns(c, /Redundant predictors dropped/),
-    reason: "NEW-Cmeta-4: redundant moderators dropped (as many coefficients as studies left): metafor's standard error of tau2 is NA, rStats.js's the inverse of the information",
+    reason: "D1336 (NEW-Cmeta-4): redundant moderators dropped (as many coefficients as studies left): metafor's standard error of tau2 is NA, rStats.js's the inverse of the information",
   },
   {
     fn: "metareg",
     when: (c) => constantTE(c) && nums((c.r.value as Opts)?.beta).slice(1).every((v) => Math.abs(v) < 1e-5),
-    reason: "NEW-Cmeta-3 (rounding): equal effects: the slopes are 0, R's and rStats.js's are rounding noise of 1e-6 (and their z and p)",
+    reason: "D1334 (NEW-Cmeta-3, rounding): equal effects: the slopes are 0, R's and rStats.js's are rounding noise of 1e-6 (and their z and p)",
   },
   {
     fn: "metapropGlmm",
@@ -113,17 +113,17 @@ const KNOWN: KnownFuzz[] = [
   {
     fn: "metapropGlmm",
     when: (c) => throwsWith(c, /Response is constant/) && rWarns(c, /Cannot fit ML model/),
-    reason: "NEW-Cmeta-5 (design): equal proportions in every study: rStats.js stops (\"Response is constant\"); metafor's ML fit fails (its error a warning of meta's) and meta reports the common-effect fit with NA for the random effects",
+    reason: "D1337 (NEW-Cmeta-5, design): equal proportions in every study: rStats.js stops (\"Response is constant\"); metafor's ML fit fails (its error a warning of meta's) and meta reports the common-effect fit with NA for the random effects",
   },
   {
     fn: "metapropGlmm",
     when: (c) => nums(c.input.event).filter((v) => !Number.isNaN(v)).length < 2 && throwsWith(c, /at least two studies/),
-    reason: "NEW-Cmeta-5 (design): one study left after a missing count: rStats.js needs two studies; metafor's fit fails (\"Number of parameters to be estimated is larger than the number of observations\", a warning of meta's) and meta reports the common-effect fit as the random one",
+    reason: "D1337 (NEW-Cmeta-5, design): one study left after a missing count: rStats.js needs two studies; metafor's fit fails (\"Number of parameters to be estimated is larger than the number of observations\", a warning of meta's) and meta reports the common-effect fit as the random one",
   },
   {
     fn: "metapropGlmm",
     when: (c) => rWarns(c, /glm.fit: algorithm did not converge/) && ax(c, "outlier"),
-    reason: "NEW-Cmeta-6 (R's warning): a study of 5000 with 90% events beside small ones: R's glm warns \"algorithm did not converge\" where the values agree",
+    reason: "D1338 (NEW-Cmeta-6, R's warning): a study of 5000 with 90% events beside small ones: R's glm warns \"algorithm did not converge\" where the values agree",
   },
 ];
 

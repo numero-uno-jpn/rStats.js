@@ -207,12 +207,12 @@ const KNOWN: KnownFuzz[] = [
   ...(["auc", "ci.auc", "var.roc", "cov.roc"] as const).map((fn) => ({
     fn,
     when: (c: FuzzCase) => c.opts["partial.auc.focus"] !== undefined && !VALID_FOCUS.includes(c.opts["partial.auc.focus"]) && c.opts["partial.auc"] === undefined,
-    reason: "NEW-Croc-3 (design, D0401's rule): an invalid focus is an error in rStats.js also without a partial AUC, where pROC ignores it",
+    reason: "D0401 (NEW-Croc-3, design, D0401's rule): an invalid focus is an error in rStats.js also without a partial AUC, where pROC ignores it",
   })),
   {
     fn: "coords",
     when: (c) => c.opts["best.method"] !== undefined && !["youden", "closest.topleft", "y", "c", "t"].includes(c.opts["best.method"]) && c.input.x !== "best",
-    reason: "NEW-Croc-3 (design, D0401's rule): an invalid bestMethod is an error in rStats.js also when x is not \"best\", where pROC ignores it",
+    reason: "D0401 (NEW-Croc-3, design, D0401's rule): an invalid bestMethod is an error in rStats.js also when x is not \"best\", where pROC ignores it",
   },
   ...(["ci.auc", "var.roc"] as const).map((fn) => ({
     fn,
@@ -238,7 +238,7 @@ const KNOWN: KnownFuzz[] = [
   {
     fn: "cov.roc",
     when: (c) => hasNa(c.input.predictor1) && !hasNa(c.input.predictor2),
-    reason: "NEW-Croc-2 (r-fails): two curves of one response where one predictor has a missing value: rStats.js pairs them on the complete observations (as rocTest and pROC's roc.test); pROC's cov stops (\"incompatible dimensions\", \"subscript out of bounds\") or takes the curves as they are (case 413: R 1.6835e-4, R on the complete cases 1.1185e-4 = rStats.js, experiments/check1351-p3u-covna1.txt)",
+    reason: "D1352 (NEW-Croc-2, r-fails): two curves of one response where one predictor has a missing value: rStats.js pairs them on the complete observations (as rocTest and pROC's roc.test); pROC's cov stops (\"incompatible dimensions\", \"subscript out of bounds\") or takes the curves as they are (case 413: R 1.6835e-4, R on the complete cases 1.1185e-4 = rStats.js, experiments/check1351-p3u-covna1.txt)",
   },
   {
     fn: "cov.roc",
@@ -258,7 +258,7 @@ const KNOWN: KnownFuzz[] = [
   {
     fn: "power.roc.test",
     when: (c) => powerForm(c) === "roc2" && (c.opts.method === "bootstrap" || (c.opts.method === undefined && c.opts["partial.auc"] !== undefined)) && c.r.error === undefined && oneBootstrapDrawn(c),
-    reason: "NEW-Croc-1 (r-bug, not resolved): pROC's power of two curves with the bootstrap draws one bootstrap only (its next uniform is that after var of the first curve) and its variance of the difference is negative or off (power NaN with \"NaNs produced\", experiments/check1351-p3u-powboot1.txt); rStats.js bootstraps var, var and cov",
+    reason: "D1353 (NEW-Croc-1, r-bug, not resolved): pROC's power of two curves with the bootstrap draws one bootstrap only (its next uniform is that after var of the first curve) and its variance of the difference is negative or off (power NaN with \"NaNs produced\", experiments/check1351-p3u-powboot1.txt); rStats.js bootstraps var, var and cov",
   },
   {
     fn: "power.roc.test",

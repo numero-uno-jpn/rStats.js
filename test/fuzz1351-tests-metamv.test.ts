@@ -78,17 +78,17 @@ const KNOWN: KnownFuzz[] = [
   {
     fn: "rma.mv",
     when: (c) => c.r.error !== undefined && c.r.error.startsWith("Optimizer (nlminb) did not achieve convergence"),
-    reason: "NEW-metamv-1 (R fails): metafor's nlminb does not converge (also with rel.tol 1e-12, iter.max 1000; small samples, constant data or the scales 1e±150); rStats.js's fit converges",
+    reason: "D1340 (NEW-metamv-1, R fails): metafor's nlminb does not converge (also with rel.tol 1e-12, iter.max 1000; small samples, constant data or the scales 1e±150); rStats.js's fit converges",
   },
   {
     fn: "rma.mv",
     when: (c) => axis(c, "scaleHuge") || axis(c, "scaleTiny"),
-    reason: "NEW-metamv-2 (R inaccurate): estimates of 1e±150 with variances of 1e±300: metafor's fit loses its digits (coefficients 1e133 apart, NaN at 1e-150); rStats.js fits the data scaled by a power of 2 (as rma, D0809's rule)",
+    reason: "D1339 (NEW-metamv-2, R inaccurate): estimates of 1e±150 with variances of 1e±300: metafor's fit loses its digits (coefficients 1e133 apart, NaN at 1e-150); rStats.js fits the data scaled by a power of 2 (as rma, D0809's rule)",
   },
   {
     fn: "rma.mv",
     when: (c) => c.r.warnings.some((w) => w.startsWith(MATRIX_WARNING)),
-    reason: "NEW-metamv-3 (R's warning about R): with sparse = TRUE the Matrix package warns \"Setting class(x) to multiple strings (\\\"vcovmat\\\", \\\"dsyMatrix\\\", ...); result will no longer be an S4 object\" (about R's own objects, not the fit); rStats.js does not",
+    reason: "D1338 (NEW-metamv-3, R's warning about R): with sparse = TRUE the Matrix package warns \"Setting class(x) to multiple strings (\\\"vcovmat\\\", \\\"dsyMatrix\\\", ...); result will no longer be an S4 object\" (about R's own objects, not the fit); rStats.js does not",
   },
   {
     fn: "rma.mv",
@@ -103,7 +103,7 @@ const KNOWN: KnownFuzz[] = [
   {
     fn: "rma.mv",
     when: (c) => c.r.error === undefined && nums(rv(c).beta).some(Number.isNaN),
-    reason: "NEW-metamv-4 (R fails): metafor returns NaN coefficients (small samples at the scale 2^-20 with fixed components of 0); rStats.js fits",
+    reason: "D1340 (NEW-metamv-4, R fails): metafor returns NaN coefficients (small samples at the scale 2^-20 with fixed components of 0); rStats.js fits",
   },
   {
     fn: "rma.mv",
@@ -120,7 +120,7 @@ const KNOWN: KnownFuzz[] = [
     when: (c) =>
       (c.input.obs === undefined && c.input.type === undefined && c.opts.rho !== undefined && Math.abs(nums(c.opts.rho)[0]!) > 1) ||
       (c.input.time1 === undefined && c.opts.phi !== undefined && Math.abs(nums(c.opts.phi)[0]!) > 1),
-    reason: "NEW-metamv-6 (design, D0401's rule): a correlation outside [-1, 1] is an error in rStats.js also where nothing uses it (rho without obs or type, phi without time1); metafor's vcalc ignores it then",
+    reason: "D0401 (NEW-metamv-6, design, D0401's rule): a correlation outside [-1, 1] is an error in rStats.js also where nothing uses it (rho without obs or type, phi without time1); metafor's vcalc ignores it then",
   },
   {
     fn: "vcalc",
@@ -130,7 +130,7 @@ const KNOWN: KnownFuzz[] = [
   {
     fn: "vcalc",
     when: (c) => nums(c.input.vi).some(Number.isNaN),
-    reason: "NEW-metamv-5 (design, D0401's rule): a missing sampling variance is an error in rStats.js (\"Sampling variances must be non-negative.\"); metafor's vcalc gives NA rows and columns",
+    reason: "D0401 (NEW-metamv-5, design, D0401's rule): a missing sampling variance is an error in rStats.js (\"Sampling variances must be non-negative.\"); metafor's vcalc gives NA rows and columns",
   },
 ];
 

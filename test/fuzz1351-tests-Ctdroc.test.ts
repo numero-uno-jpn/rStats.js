@@ -187,17 +187,17 @@ const KNOWN: KnownFuzz[] = [
   ...(["confint.timeROC", "plotAUCcurve"] as const).map((fn) => ({
     fn,
     when: (c: FuzzCase) => perfectAt(c) && (rError(c, /missing values and NaN's not allowed if 'na.rm' is FALSE/) || bandOnly(c)),
-    reason: "NEW-Ctd-4's kind (degenerate): a time where the marker separates the cases from the controls (AUC 1 or 0) has a standard error of 0 up to rounding, so the band's quantile C.alpha takes a ratio 0/0: rounding noise in both (C.alpha 2.84 in R, 7.32 in rStats.js, case 351), or R stops where every standard error is exactly 0 (\"missing values and NaN's not allowed if 'na.rm' is FALSE\" in confint and plotAUCcurve with conf.int: experiments/check1351-ctd-probe1.txt, 5 subjects with AUC 0 at every time); the intervals agree",
+    reason: "D1362's kind (NEW-Ctd-4) (degenerate): a time where the marker separates the cases from the controls (AUC 1 or 0) has a standard error of 0 up to rounding, so the band's quantile C.alpha takes a ratio 0/0: rounding noise in both (C.alpha 2.84 in R, 7.32 in rStats.js, case 351), or R stops where every standard error is exactly 0 (\"missing values and NaN's not allowed if 'na.rm' is FALSE\" in confint and plotAUCcurve with conf.int: experiments/check1351-ctd-probe1.txt, 5 subjects with AUC 0 at every time); the intervals agree",
   })),
   ...(["timeROC", "SeSpPPVNPV"] as const).map((fn) => ({
     fn,
     when: (c: FuzzCase) => throwsWith(c, /'otherMarkers' is used by the cox and aalen weights only/),
-    reason: "NEW-Ctd-3 (design, D0401's rule): otherMarkers with the marginal weights (the default) is an error in rStats.js; timeROC ignores it",
+    reason: "D0401 (NEW-Ctd-3, design, D0401's rule): otherMarkers with the marginal weights (the default) is an error in rStats.js; timeROC ignores it",
   })),
   ...(["confint.timeROC", "plotAUCcurve"] as const).map((fn) => ({
     fn,
     when: (c: FuzzCase) => throwsWith(c, /'nSim' must be a positive integer/),
-    reason: "NEW-Ctd-3 (design, D0401's rule): nSim of 0 or below is an error in rStats.js; timeROC's confint gives a band from no simulation",
+    reason: "D0401 (NEW-Ctd-3, design, D0401's rule): nSim of 0 or below is an error in rStats.js; timeROC's confint gives a band from no simulation",
   })),
   ...(["timeROC", "confint.timeROC", "compare.timeROC", "plotAUCcurve"] as const).map((fn) => ({
     fn,
@@ -217,7 +217,7 @@ const KNOWN: KnownFuzz[] = [
   ...(["confint.timeROC", "plotAUCcurve", "compare.timeROC"] as const).map((fn) => ({
     fn,
     when: (c: FuzzCase) => constantMarker(c),
-    reason: "NEW-Ctd-4 (R inaccurate, degenerate): a constant marker gives AUCs of 0.5 with standard errors of 0 up to rounding, so the band's quantile C.alpha (a maximum of 0/0 ratios) and the intervals are rounding noise in R and in rStats.js",
+    reason: "D1362 (NEW-Ctd-4, R inaccurate, degenerate): a constant marker gives AUCs of 0.5 with standard errors of 0 up to rounding, so the band's quantile C.alpha (a maximum of 0/0 ratios) and the intervals are rounding noise in R and in rStats.js",
   })),
   ...ALL_FNS.map((fn) => ({
     fn,

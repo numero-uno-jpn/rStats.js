@@ -58,7 +58,7 @@ const KNOWN: KnownFuzz[] = [
   {
     fn: "boot_t_TOST",
     when: (c) => ["'mu' must be a single number", "'partial' index 0 outside bounds", "missing values and NaN's not allowed if 'na.rm' is FALSE", "missing value where TRUE/FALSE needed"].includes(c.r.error ?? ""),
-    reason: "NEW-boottost-2 (R fails; the inputs not examined): TOSTER stops (\"'mu' must be a single number\" with eqbound_type SMD, \"'partial' index 0 outside bounds\" in its quantiles, \"missing values and NaN's not allowed\" with a missing value, \"missing value where TRUE/FALSE needed\"), rStats.js gives the result",
+    reason: "D1366 (NEW-boottost-2, R fails; the inputs not examined): TOSTER stops (\"'mu' must be a single number\" with eqbound_type SMD, \"'partial' index 0 outside bounds\" in its quantiles, \"missing values and NaN's not allowed\" with a missing value, \"missing value where TRUE/FALSE needed\"), rStats.js gives the result",
   },
   {
     fn: "boot_t_TOST",
@@ -68,7 +68,7 @@ const KNOWN: KnownFuzz[] = [
   {
     fn: "boot_t_TOST",
     when: (c) => c.opts.eqb === undefined && Number(c.opts.low_eqbound) > Number(c.opts.high_eqbound),
-    reason: "NEW-toster-1 (D0401): low_eqbound above high_eqbound is an error in rStats.js; TOSTER tests the reversed bounds",
+    reason: "D0401 (NEW-toster-1, D0401): low_eqbound above high_eqbound is an error in rStats.js; TOSTER tests the reversed bounds",
   },
   {
     fn: "boot_t_TOST",

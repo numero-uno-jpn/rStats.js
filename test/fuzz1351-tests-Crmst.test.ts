@@ -109,17 +109,17 @@ const KNOWN: KnownFuzz[] = [
   {
     fn: "rmst2",
     when: (c) => c.opts.covariates !== undefined && rError(c, /incorrect number of dimensions/) && new Set(times(c).filter((v) => !Number.isNaN(v))).size === 1,
-    reason: "NEW-Crmst-1 (r-fails): every time equal with covariates: R stops (\"incorrect number of dimensions\"); rStats.js gives the fit",
+    reason: "D1350 (NEW-Crmst-1, r-fails): every time equal with covariates: R stops (\"incorrect number of dimensions\"); rStats.js gives the fit",
   },
   {
     fn: "rmst2",
     when: (c) => c.opts.covariates !== undefined && rError(c, /invalid 'times' argument/) && censoringTiedWithEvent(c),
-    reason: "NEW-Crmst-2 (r-fails): covariates with a censoring time equal to an event time in the same arm: R stops (\"invalid 'times' argument\"; the same data with the ties broken by 0.01 / n give a value: experiments/check1351-p3w-rmst2.txt); rStats.js gives the fit",
+    reason: "D1350 (NEW-Crmst-2, r-fails): covariates with a censoring time equal to an event time in the same arm: R stops (\"invalid 'times' argument\"; the same data with the ties broken by 0.01 / n give a value: experiments/check1351-p3w-rmst2.txt); rStats.js gives the fit",
   },
   {
     fn: "rmst2",
     when: (c) => c.opts.covariates !== undefined && (c.r.warnings ?? []).some((w) => /glm.fit: algorithm did not converge/.test(w)) && Math.min(...times(c).filter((v) => !Number.isNaN(v))) > 1e7,
-    reason: "NEW-Crmst-3 (R's warning): times near 1e8 with covariates: R's Poisson fits warn \"glm.fit: algorithm did not converge\" where the values agree with rStats.js's (experiments/check1351-p3w-rmst1.txt)",
+    reason: "D1351 (NEW-Crmst-3, R's warning): times near 1e8 with covariates: R's Poisson fits warn \"glm.fit: algorithm did not converge\" where the values agree with rStats.js's (experiments/check1351-p3w-rmst1.txt)",
   },
 ];
 

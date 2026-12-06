@@ -80,7 +80,7 @@ const KNOWN: KnownFuzz[] = [
   {
     fn: "survfit",
     when: (c) => c.r.error !== undefined && typeof c.opts.rmean === "number",
-    reason: "NEW-surv-1: a numeric rmean below the first time: survival stops (\"Truncation point for the mean time in state is < smallest survival\"), rStats.js gives the restricted mean up to it (the area of the curve at 1 before the first time)",
+    reason: "D1367 (NEW-surv-1): a numeric rmean below the first time: survival stops (\"Truncation point for the mean time in state is < smallest survival\"), rStats.js gives the restricted mean up to it (the area of the curve at 1 before the first time)",
   },
   {
     fn: "survfit",
@@ -95,12 +95,12 @@ const KNOWN: KnownFuzz[] = [
   {
     fn: "residuals.coxph",
     when: (c) => c.opts.collapse === false,
-    reason: "NEW-surv-2 (design): rStats.js's collapse: false leaves the rows as they are; R's collapse is a vector of labels, and FALSE is one of length 1 (\"Wrong length for 'collapse'\")",
+    reason: "D1368 (NEW-surv-2, design): rStats.js's collapse: false leaves the rows as they are; R's collapse is a vector of labels, and FALSE is one of length 1 (\"Wrong length for 'collapse'\")",
   },
   {
     fn: "residuals.coxph",
     when: (c) => Array.isArray(c.opts.collapse) && nums((c.input.data as Record<string, unknown>).t).some(Number.isNaN),
-    reason: "NEW-surv-5 (design): collapse labels for every row of the data where the fit dropped a row with a missing time: rStats.js takes them (one label per data row, or per row used), R wants one per row used (\"Wrong length for 'collapse'\")",
+    reason: "D1368 (NEW-surv-5, design): collapse labels for every row of the data where the fit dropped a row with a missing time: rStats.js takes them (one label per data row, or per row used), R wants one per row used (\"Wrong length for 'collapse'\")",
   },
   {
     fn: "residuals.coxph",
@@ -120,7 +120,7 @@ const KNOWN: KnownFuzz[] = [
   {
     fn: "crr",
     when: (c) => c.r.error === "missing value where TRUE/FALSE needed",
-    reason: "NEW-surv-3 (R fails; the inputs not examined beyond the factors): cmprsk stops with \"missing value where TRUE/FALSE needed\" (cengroup with cencode 2, failcode 2, maxiter 2, small samples), rStats.js fits",
+    reason: "D1369 (NEW-surv-3, R fails; the inputs not examined beyond the factors): cmprsk stops with \"missing value where TRUE/FALSE needed\" (cengroup with cencode 2, failcode 2, maxiter 2, small samples), rStats.js fits",
   },
   {
     fn: "crr",
@@ -152,7 +152,7 @@ const KNOWN: KnownFuzz[] = [
   {
     fn: "survivalROC",
     when: (c) => c.r.error !== undefined,
-    reason: "NEW-surv-4: survivalROC stops (error \"0\") where the marker has one value among those at risk; rStats.js gives the curve",
+    reason: "D1370 (NEW-surv-4): survivalROC stops (error \"0\") where the marker has one value among those at risk; rStats.js gives the curve",
   },
   {
     fn: "survivalROC",

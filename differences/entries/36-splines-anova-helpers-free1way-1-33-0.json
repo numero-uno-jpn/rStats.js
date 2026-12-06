@@ -774,6 +774,106 @@
       ]
     },
     {
+      "id": "D1321",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Splines, ANOVA helpers, free1way, medpolish and line (1.33.0)"
+        ],
+        "ja": [
+          "スプライン・ANOVA の補助・free1way・medpolish・line (1.33.0)"
+        ]
+      },
+      "version": "1.35.1",
+      "text": {
+        "en": "- **free1way where R's code stops** (`free1way`, 1.35.1): R's Newton iterations fail (\"step size ... has reduced below minstepsize\") and stop below the maximum, at the start with a weight of 1e8; exact = TRUE with censored responses stops (\"invalid 'times' argument\"), where rStats.js warns \"cannot compute exact permutation distribution in free1way\" (as R for three groups) and uses the asymptotic distribution; and a block with no steps stops R (\"argument must be coercible to non-negative integer\"), where rStats.js leaves it out (it carries no information on the shifts).",
+        "ja": "- (未訳) **free1way where R's code stops** (`free1way`, 1.35.1): R's Newton iterations fail (\"step size ... has reduced below minstepsize\") and stop below the maximum, at the start with a weight of 1e8; exact = TRUE with censored responses stops (\"invalid 'times' argument\"), where rStats.js warns \"cannot compute exact permutation distribution in free1way\" (as R for three groups) and uses the asymptotic distribution; and a block with no steps stops R (\"argument must be coercible to non-negative integer\"), where rStats.js leaves it out (it carries no information on the shifts)."
+      },
+      "functions": [
+        "free1way"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-fails",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/check1351-p3t-fwtimes1.txt",
+        "experiments/fuzz1351-tests-htestA2fw.json"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-06"
+      },
+      "notes": "",
+      "tags": [
+        "area:hypothesis-tests",
+        "pkg:base-r",
+        "topic:convergence",
+        "topic:interface",
+        "topic:random",
+        "topic:validation",
+        "topic:weights"
+      ]
+    },
+    {
+      "id": "D1322",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Splines, ANOVA helpers, free1way, medpolish and line (1.33.0)"
+        ],
+        "ja": [
+          "スプライン・ANOVA の補助・free1way・medpolish・line (1.33.0)"
+        ]
+      },
+      "version": "1.35.1",
+      "text": {
+        "en": "- **free1way's optimiser warnings and likelihood-ratio and Rao limits** (`free1way`, 1.35.1): R warns (\"NA/NaN function evaluation\", \"unsuccessful optimisation in free1way\") at an estimate that agrees with rStats.js's; R's likelihood-ratio and Rao limits are about 1e-6 from rStats.js's, which are closer to the roots.",
+        "ja": "- (未訳) **free1way's optimiser warnings and likelihood-ratio and Rao limits** (`free1way`, 1.35.1): R warns (\"NA/NaN function evaluation\", \"unsuccessful optimisation in free1way\") at an estimate that agrees with rStats.js's; R's likelihood-ratio and Rao limits are about 1e-6 from rStats.js's, which are closer to the roots."
+      },
+      "functions": [
+        "free1way"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-inaccurate",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/fuzz1351-tests-htestA2fw.json"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-06"
+      },
+      "notes": "",
+      "tags": [
+        "area:hypothesis-tests",
+        "pkg:base-r",
+        "topic:convergence",
+        "topic:output"
+      ]
+    },
+    {
       "id": "D1260",
       "kind": "item",
       "section": {

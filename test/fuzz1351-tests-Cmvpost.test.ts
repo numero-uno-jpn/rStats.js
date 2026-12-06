@@ -135,47 +135,47 @@ const KNOWN: KnownFuzz[] = [
   ...FNS.map((fn): KnownFuzz => ({
     fn,
     when: (c) => /Optimizer \(nlminb\) did not achieve convergence/.test(c.r.error ?? "") && thrown(c) === "",
-    reason: "NEW-Cmv-1 (R's failure): metafor's nlminb stops without convergence on the experiment's data (most far from 1, or constant) at its default tolerance; rStats.js's fit converges (check: R's error)",
+    reason: "D1340 (NEW-Cmv-1, R's failure): metafor's nlminb stops without convergence on the experiment's data (most far from 1, or constant) at its default tolerance; rStats.js's fit converges (check: R's error)",
   })),
   {
     fn: "predict.rma.mv",
     when: (c) => c.r.warnings.includes("Could not obtain the cluster-robust omnibus Wald test."),
-    reason: "NEW-Cmv-3 (design): a cluster-robust covariance that is singular (residuals 0 or near it: constant or tied effects): metafor warns and its predictions' standard errors are NA; rStats.js gives the (near) zero ones (check: R's warning)",
+    reason: "D1341 (NEW-Cmv-3, design): a cluster-robust covariance that is singular (residuals 0 or near it: constant or tied effects): metafor warns and its predictions' standard errors are NA; rStats.js gives the (near) zero ones (check: R's warning)",
   },
   ...FNS.map((fn): KnownFuzz => ({
     fn,
     when: (c) => c.r.error === undefined && farFromOne(c),
-    reason: "NEW-Cmv-2 (R's inaccuracy, D0733's kind): data far from 1 (sampling variances near 1e-14 or 1e+-300, effects near 1e8): metafor's fit and its covariance lose digits ('V' appears to be not positive definite, prediction intervals out of range); rStats.js fits the data rescaled (check: the data far from 1)",
+    reason: "D0733 (NEW-Cmv-2, R's inaccuracy, D0733's kind): data far from 1 (sampling variances near 1e-14 or 1e+-300, effects near 1e8): metafor's fit and its covariance lose digits ('V' appears to be not positive definite, prediction intervals out of range); rStats.js fits the data rescaled (check: the data far from 1)",
   })),
   {
     fn: "confint.rma.mv",
     when: (c) => !farFromOne(c) && ciRootTol(c),
-    reason: "NEW-Cmv-6 (R's tolerance): metafor finds the bounds with uniroot's default tolerance (eps^0.25, about 1.2e-4): they differ from rStats.js's (1e-10) by up to about 1e-4 (check: the estimates within 1e-6, the bounds within 2.5e-4)",
+    reason: "D1342 (NEW-Cmv-6, R's tolerance): metafor finds the bounds with uniroot's default tolerance (eps^0.25, about 1.2e-4): they differ from rStats.js's (1e-10) by up to about 1e-4 (check: the estimates within 1e-6, the bounds within 2.5e-4)",
   },
   {
     fn: "confint.rma.mv",
     when: (c) => !farFromOne(c) && ciCapped(c),
-    reason: "NEW-Cmv-7 (R's limit): metafor's search for a variance's upper bound stops at max(10, 100 est) and reports that end when the profile is still above the cut there (no warning); rStats.js widens until it crosses (check: R's bound is that end, rStats.js's beyond it)",
+    reason: "D1343 (NEW-Cmv-7, R's limit): metafor's search for a variance's upper bound stops at max(10, 100 est) and reports that end when the profile is still above the cut there (no warning); rStats.js widens until it crosses (check: R's bound is that end, rStats.js's beyond it)",
   },
   {
     fn: "confint.rma.mv",
     when: (c) => !farFromOne(c) && rhoAtBound(c),
-    reason: "NEW-Cmv-5 (design): rStats.js keeps a CS correlation at or above -1/(J - 1) (a positive semi-definite G); metafor takes any rho in [-1, 1] while the marginal covariance stays positive definite, so its lower bound can be -1, and near the boundary its search stops elsewhere (case 652: -0.288 where the profile at -0.3 is still above the cut, probe3) (check: rStats.js's lower bound is -1/(J - 1))",
+    reason: "D1344 (NEW-Cmv-5, design): rStats.js keeps a CS correlation at or above -1/(J - 1) (a positive semi-definite G); metafor takes any rho in [-1, 1] while the marginal covariance stays positive definite, so its lower bound can be -1, and near the boundary its search stops elsewhere (case 652: -0.288 where the profile at -0.3 is still above the cut, probe3) (check: rStats.js's lower bound is -1/(J - 1))",
   },
   {
     fn: "confint.rma.mv",
     when: (c) => !farFromOne(c) && c.input.model === "two",
-    reason: "NEW-Cmv-8 (not identified): two inner terms on the same studies: the likelihood is flat in the split between them (probe3, case 662: ll -7.187213237843 for rho from -0.9 to 0.276), so the estimates and the intervals are the optimiser's (check: the two-term model)",
+    reason: "D1345 (NEW-Cmv-8, not identified): two inner terms on the same studies: the likelihood is flat in the split between them (probe3, case 662: ll -7.187213237843 for rho from -0.9 to 0.276), so the estimates and the intervals are the optimiser's (check: the two-term model)",
   },
   {
     fn: "confint.rma.mv",
     when: (c) => !farFromOne(c) && (c.axes ?? []).includes("outlier") && c.r.error === undefined,
-    reason: "NEW-Cmv-10 (both: a local maximum; was UNRESOLVED-Cmv-1, explained in 1.35.1 P4, experiments/check1351-cmvpost-log.md): an outlier and a large tau2 (case 655, CS on 4 inner levels): the likelihood rises sharply near CS's bound rho = -1/3, where it exceeds the fit's maximum (by 0.32 at tau2 1000, rho -0.3333); R's and rStats.js's fit are the same local maximum (tau2 727, rho -0.04), and the refits at a fixed tau2 reach that ridge or not (rStats.js's profile: -1.907 at 1399.9, -0.310 at 1600), so the two upper bounds are different crossings (R 1399.9, rStats.js 2288.6) (check: the outlier axis)",
+    reason: "D1345 (NEW-Cmv-10, both: a local maximum; was UNRESOLVED-Cmv-1, explained in 1.35.1 P4, experiments/check1351-cmvpost-log.md): an outlier and a large tau2 (case 655, CS on 4 inner levels): the likelihood rises sharply near CS's bound rho = -1/3, where it exceeds the fit's maximum (by 0.32 at tau2 1000, rho -0.3333); R's and rStats.js's fit are the same local maximum (tau2 727, rho -0.04), and the refits at a fixed tau2 reach that ridge or not (rStats.js's profile: -1.907 at 1399.9, -0.310 at 1600), so the two upper bounds are different crossings (R 1399.9, rStats.js 2288.6) (check: the outlier axis)",
   },
   {
     fn: "profile.rma.mv",
     when: (c) => !farFromOne(c) && c.input.model === "two",
-    reason: "NEW-Cmv-8 (not identified): two inner terms on the same studies: the estimates are the optimiser's (probe3), and the default range of the profile follows the estimate (check: the two-term model)",
+    reason: "D1345 (NEW-Cmv-8, not identified): two inner terms on the same studies: the estimates are the optimiser's (probe3), and the default range of the profile follows the estimate (check: the two-term model)",
   },
   {
     fn: "profile.rma.mv",
@@ -183,12 +183,12 @@ const KNOWN: KnownFuzz[] = [
       const r = c.r.value as Any, m = resultOf(c).value;
       return !farFromOne(c) && (c.axes ?? []).includes("outlier") && r !== undefined && m !== undefined && nums(r.x).every((x, i) => near(m.x[i], x, 1e-3));
     },
-    reason: "NEW-Cmv-9 (R's tolerance): an outlier and a large variance component: metafor's estimate at nlminb's default tolerance is about 2e-5 off rStats.js's (case 630: 6.16842 for 6.16853), and the profile's default range follows it (check: the outlier axis, the values of the component within 1e-3)",
+    reason: "D1342 (NEW-Cmv-9, R's tolerance): an outlier and a large variance component: metafor's estimate at nlminb's default tolerance is about 2e-5 off rStats.js's (case 630: 6.16842 for 6.16853), and the profile's default range follows it (check: the outlier axis, the values of the component within 1e-3)",
   },
   {
     fn: "predict.rma.mv",
     when: (c) => !farFromOne(c) && c.input.model === "two" && piLoose(c),
-    reason: "NEW-Cmv-4 (R's tolerance): two inner terms: metafor's variance components at nlminb's default tolerance (the experiment's control) move the prediction intervals by about 1e-6; the predictions and their standard errors agree (check: those within 1e-6, the intervals within 1e-4)",
+    reason: "D1342 (NEW-Cmv-4, R's tolerance): two inner terms: metafor's variance components at nlminb's default tolerance (the experiment's control) move the prediction intervals by about 1e-6; the predictions and their standard errors agree (check: those within 1e-6, the intervals within 1e-4)",
   },
 ];
 

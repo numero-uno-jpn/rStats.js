@@ -219,7 +219,7 @@ const KNOWN: KnownFuzz[] = [
   {
     fn: "clogit",
     when: (c) => rError(c, /NA\/NaN\/Inf in foreign function call|infinite argument in coxph.wtest|missing value where TRUE\/FALSE needed/) && (constantX1(c) || extremeX1(c)),
-    reason: "NEW-Csurv-1 (r-fails): R's clogit stops with a covariate constant but for rounding (1.41: the exact likelihood, \"NA/NaN/Inf in foreign function call\"; 0 and 1 work) or on a scale of 1e±200 and beyond (the exact likelihood; the approximate one's Wald test overflows, \"infinite argument in coxph.wtest\"); rStats.js gives the fit, the constant covariate aliased (NaN), as R's approximate likelihood (experiments/check1351-p3w-clogit1.txt, check1351-p3w-clogit2.txt)",
+    reason: "D1355 (NEW-Csurv-1, r-fails): R's clogit stops with a covariate constant but for rounding (1.41: the exact likelihood, \"NA/NaN/Inf in foreign function call\"; 0 and 1 work) or on a scale of 1e±200 and beyond (the exact likelihood; the approximate one's Wald test overflows, \"infinite argument in coxph.wtest\"); rStats.js gives the fit, the constant covariate aliased (NaN), as R's approximate likelihood (experiments/check1351-p3w-clogit1.txt, check1351-p3w-clogit2.txt)",
   },
   {
     fn: "clogit",
@@ -239,7 +239,7 @@ const KNOWN: KnownFuzz[] = [
   {
     fn: "survSplit",
     when: (c) => splitExplained(c, { timefix: true }),
-    reason: "NEW-Csurv-3 (design): R's survSplit merges times and cut points within rounding error first (timefix = TRUE, aeqSurv: times near 1e-300, or near 1e8 apart by less than about 1.5); rStats.js splits at the values given (R's result is rStats.js's on the merged times; with D0871 where a time is missing)",
+    reason: "D1356 (NEW-Csurv-3, design): R's survSplit merges times and cut points within rounding error first (timefix = TRUE, aeqSurv: times near 1e-300, or near 1e8 apart by less than about 1.5); rStats.js splits at the values given (R's result is rStats.js's on the merged times; with D0871 where a time is missing)",
   },
   {
     fn: "cuminc",
@@ -255,17 +255,17 @@ const KNOWN: KnownFuzz[] = [
       const r = cuminc(nums(c.input.ftime), [c.input.fstatus].flat() as string[], { ...(camelOptions(c.opts, true) as Opts), group: strs(c.opts.group), strata: nums(c.opts.strata) });
       return r.curves.some((cv) => Math.max(...cv.est) >= 1 - 1e-12);
     })(),
-    reason: "NEW-Csurv-4 (r-fails): Gray's test with rho < 0 where a cumulative incidence reaches 1 (the weight (1 - F)^rho is infinite): R stops (\"NA/NaN/Inf in foreign function call\"), rStats.js gives the test",
+    reason: "D1358 (NEW-Csurv-4, r-fails): Gray's test with rho < 0 where a cumulative incidence reaches 1 (the weight (1 - F)^rho is infinite): R stops (\"NA/NaN/Inf in foreign function call\"), rStats.js gives the test",
   },
   {
     fn: "predict.crr",
     when: (c) => crrTimes(c).includes(0),
-    reason: "NEW-Csurv-7 (R's odd behaviour at 0): times of 0: R's crr gives a fit of its own (and warns \"collapsing to unique 'x' values\" when 0 is a failure time and others are tied), which differs from its fit with the zeros at 0.001 or 1e-9 (those two agree, and agree with rStats.js's, which takes 0 as any time before the first positive one: experiments/check1351-p3w-crr2.txt)",
+    reason: "D1359 (NEW-Csurv-7, R's odd behaviour at 0): times of 0: R's crr gives a fit of its own (and warns \"collapsing to unique 'x' values\" when 0 is a failure time and others are tied), which differs from its fit with the zeros at 0.001 or 1e-9 (those two agree, and agree with rStats.js's, which takes 0 as any time before the first positive one: experiments/check1351-p3w-crr2.txt)",
   },
   {
     fn: "predict.crr",
     when: (c) => rError(c, /missing value where TRUE\/FALSE needed/) && crrOneTime(c),
-    reason: "NEW-Csurv-8 (r-fails): every time within rounding error of the others (near 1e-300, or 1e8 apart by less than 1e-6): R's crr stops (\"missing value where TRUE/FALSE needed\"), rStats.js gives the fit on the times as they are",
+    reason: "D1359 (NEW-Csurv-8, r-fails): every time within rounding error of the others (near 1e-300, or 1e8 apart by less than 1e-6): R's crr stops (\"missing value where TRUE/FALSE needed\"), rStats.js gives the fit on the times as they are",
   },
   {
     fn: "predict.crr",
@@ -280,17 +280,17 @@ const KNOWN: KnownFuzz[] = [
     fn: "tmerge",
     when: (c) => rError(c, /id2 and y2 have different lengths/) && (c.opts.tstartname !== undefined || c.opts.tstopname !== undefined) &&
       c.opts.delay === undefined && c.opts["na.rm"] === undefined && c.opts.tdcstart === undefined,
-    reason: "NEW-Csurv-9 (r-bug): a later call with an empty options list (options = list()) on data whose first call renamed tstart or tstop: R stops (\"id2 and y2 have different lengths\"); without the empty list R gives rStats.js's value (experiments/check1351-p3w-cumevent2.txt)",
+    reason: "D1360 (NEW-Csurv-9, r-bug): a later call with an empty options list (options = list()) on data whose first call renamed tstart or tstop: R stops (\"id2 and y2 have different lengths\"); without the empty list R gives rStats.js's value (experiments/check1351-p3w-cumevent2.txt)",
   },
   {
     fn: "tmerge",
     when: cumeventCountsEarly,
-    reason: "NEW-Csurv-10 (r-bug, R against its help page): cumevent's running count includes the events at or before a subject's start (early or on the leading edge, which the help page says are discarded, and which event() ignores); rStats.js leaves them out (experiments/check1351-p3w-cumevent1.txt)",
+    reason: "D1360 (NEW-Csurv-10, r-bug, R against its help page): cumevent's running count includes the events at or before a subject's start (early or on the leading edge, which the help page says are discarded, and which event() ignores); rStats.js leaves them out (experiments/check1351-p3w-cumevent1.txt)",
   },
   {
     fn: "bland.altman.stats",
     when: (c) => rInfinite(c) && c.axes?.includes("scaleHuge") === true,
-    reason: "NEW-Csurv-5 (r-overflow): differences near 1e300: R's standard deviation overflows (limits -Inf, Inf and NaN), rStats.js's is finite",
+    reason: "D1361 (NEW-Csurv-5, r-overflow): differences near 1e300: R's standard deviation overflows (limits -Inf, Inf and NaN), rStats.js's is finite",
   },
 ];
 

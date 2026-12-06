@@ -131,7 +131,7 @@ const KNOWN: KnownFuzz[] = [
   {
     fn: "smooth",
     when: (c) => c.opts.method !== "density" && (c.opts.bw !== undefined || c.opts.adjust !== undefined || c.opts.kernel !== undefined),
-    reason: "NEW-roc-1 (design, D0401's rule): bw, adjust or kernel with the binormal method (the default) are an error in rStats.js; pROC ignores them",
+    reason: "D0401 (NEW-roc-1, design, D0401's rule): bw, adjust or kernel with the binormal method (the default) are an error in rStats.js; pROC ignores them",
   },
   {
     fn: "epi.tests",
@@ -153,7 +153,7 @@ const KNOWN: KnownFuzz[] = [
   {
     fn: "roc.test",
     when: (c) => c.input.response === undefined && c.opts["partial.auc"] !== undefined,
-    reason: "NEW-roc-4 (design): rocTest of two curves applies partialAuc (and refuses it with DeLong's test); pROC's roc.test of two roc objects re-uses each curve's own AUC (its reuse.auc = TRUE, the default: the curves were made without a partial AUC), so it tests the full AUCs (estimates 0.5 and 0.645 where the partial AUCs are 0.02 and 0.054; DeLong's test runs)",
+    reason: "D1354 (NEW-roc-4, design): rocTest of two curves applies partialAuc (and refuses it with DeLong's test); pROC's roc.test of two roc objects re-uses each curve's own AUC (its reuse.auc = TRUE, the default: the curves were made without a partial AUC), so it tests the full AUCs (estimates 0.5 and 0.645 where the partial AUCs are 0.02 and 0.054; DeLong's test runs)",
   },
   {
     fn: "roc.test",

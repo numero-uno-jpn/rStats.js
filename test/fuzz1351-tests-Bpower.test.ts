@@ -59,12 +59,12 @@ const KNOWN: KnownFuzz[] = [
   {
     fn: "power.t.test",
     when: (c) => c.r.error === undefined && ((!("delta" in c.opts) && num1(c.opts.power) === 0) || (c.opts.sd === null && num1(c.opts.power) === num1(c.opts["sig.level"] ?? 0.05))),
-    reason: "NEW-Bpower-1: a power reached only in a limit: 0 for delta (one-sided: delta -> -Infinity), the level for sd (sd -> Infinity); R and rStats.js stop at different ends of their extended searches (delta -4.19 and -33.55 for sd 2; sd 1.07e8 and 4.15e8) (check: power 0 with delta solved for, or the power equal to the level with sd solved for)",
+    reason: "D1311 (NEW-Bpower-1): a power reached only in a limit: 0 for delta (one-sided: delta -> -Infinity), the level for sd (sd -> Infinity); R and rStats.js stop at different ends of their extended searches (delta -4.19 and -33.55 for sd 2; sd 1.07e8 and 4.15e8) (check: power 0 with delta solved for, or the power equal to the level with sd solved for)",
   },
   // solving for n where the power is reached below n = 2 (fewer than 2 degrees of freedom)
-  { fn: "power.t.test", when: (c) => !("n" in c.opts) && rValue(c, "n") < 2, reason: "NEW-Bpower-2: solving for n where the power is reached below n = 2 (the t distribution with fewer than 2 degrees of freedom, a given n < 2 being refused): R's and rStats.js's roots there differ (1.00026 and 1.000007, 1.036 and 1.018) (check: R's n is below 2)" },
+  { fn: "power.t.test", when: (c) => !("n" in c.opts) && rValue(c, "n") < 2, reason: "D1311 (NEW-Bpower-2): solving for n where the power is reached below n = 2 (the t distribution with fewer than 2 degrees of freedom, a given n < 2 being refused): R's and rStats.js's roots there differ (1.00026 and 1.000007, 1.036 and 1.018) (check: R's n is below 2)" },
   // solving for sd with a negative delta (one-sided): R returns a negative sd
-  { fn: "power.t.test", when: (c) => c.opts.sd === null && num1(c.opts.delta) < 0 && rValue(c, "sd") < 0, reason: "NEW-Bpower-3: solving for sd with a negative delta and a one-sided alternative: R returns a negative sd (-1.4e-11, an end of its search), not a standard deviation; rStats.js searches the other way and returns the sd with that power (check: R's sd is negative)" },
+  { fn: "power.t.test", when: (c) => c.opts.sd === null && num1(c.opts.delta) < 0 && rValue(c, "sd") < 0, reason: "D1311 (NEW-Bpower-3): solving for sd with a negative delta and a one-sided alternative: R returns a negative sd (-1.4e-11, an end of its search), not a standard deviation; rStats.js searches the other way and returns the sd with that power (check: R's sd is negative)" },
 ];
 
 describe("fuzz1351-tests-Bpower: R's power functions on covering arrays", () => {

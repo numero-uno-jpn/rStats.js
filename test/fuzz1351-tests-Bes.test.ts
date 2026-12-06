@@ -275,7 +275,7 @@ const KNOWN: KnownFuzz[] = ([
       const js = (CALLS[c.fn]!.call(c.input, c.opts) as Any).value as number;
       return Number.isFinite(exact) && Math.abs(js - exact) <= 1e-12 * Math.abs(exact) && Math.abs(rValue(c, "value")[0]! - exact) > 1e-9 * Math.abs(exact);
     },
-    reason: "NEW-Bes-1 (r-inaccurate): data with a large common offset (1e8 plus values of 1e-5): R's d is up to 1.5e-5 relative off; rStats.js's is the exact d (check: the exact mean and standard deviation by BigInt sums)",
+    reason: "D1306 (NEW-Bes-1, r-inaccurate): data with a large common offset (1e8 plus values of 1e-5): R's d is up to 1.5e-5 relative off; rStats.js's is the exact d (check: the exact mean and standard deviation by BigInt sums)",
   })),
   ...["cohens_d", "hedges_g"].map((fn): KnownFuzz => ({ fn, when: (c) => nearerRoot(c) || hugeT(c), reason: "D0126, D0132: effectsize's limits from optim are off (up to 2% at |t| above 1e5, where R's own pt is a normal approximation above a noncentrality of 37.62); rStats.js's are the roots (check: pt(t, df, ncp) at each limit is nearer the level's probability, or |t| above 37.62 with only the limits differing)" })),
   ...["cohens_d", "hedges_g"].map((fn): KnownFuzz => ({
@@ -286,7 +286,7 @@ const KNOWN: KnownFuzz[] = ([
       const open = c.opts.alternative === "less" ? "ciLow" : c.opts.alternative === "greater" ? "ciHigh" : undefined;
       return open !== undefined && Number.isNaN(rValue(c, open)[0]!) && Math.abs(r[open]) === Infinity && (r.value === 0 || Number.isNaN(r.value) || Number.isNaN(rValue(c, "value")[0]!));
     },
-    reason: "NEW-Bes-2 (r-inaccurate): Hedges' J of 1 degree of freedom is 0 (and NaN where the df are not defined): R's open side of a one-sided interval is J times an infinity, NaN; rStats.js keeps it ±Inf (check: g, a one-sided interval, R's open side NaN where g is 0 or NaN)",
+    reason: "D1307 (NEW-Bes-2, r-inaccurate): Hedges' J of 1 degree of freedom is 0 (and NaN where the df are not defined): R's open side of a one-sided interval is J times an infinity, NaN; rStats.js keeps it ±Inf (check: g, a one-sided interval, R's open side NaN where g is 0 or NaN)",
   })),
 
   { fn: "tost", when: (c) => ["epsilon", "alpha", "conf.level"].some((k) => k in c.opts) && !(((c.opts.epsilon as number | undefined) ?? 1) > 0 && ((c.opts.alpha as number | undefined) ?? 0.05) > 0 && ((c.opts.alpha as number | undefined) ?? 0.05) < 0.5 && ((c.opts["conf.level"] as number | undefined) ?? 0.95) > 0.5), reason: "D0496 (to extend: alpha 0): an epsilon that is not positive, an alpha outside (0, 0.5) and a conf.level of 0.5 or less are errors; R tests with them (check: the options)" },
@@ -313,7 +313,7 @@ const KNOWN: KnownFuzz[] = ([
         }
         return some;
       },
-      reason: "NEW-Bes-3 (deliberate): a term whose stratum has a residual sum of squares of 0 (F infinite): rStats.js's limits are those as F grows (1), effectsize's NA with \"Some CIs could not be estimated due to non-finite F, df, or df_error values.\" (check: those rows have the effect size 1)",
+      reason: "D1307 (NEW-Bes-3, deliberate): a term whose stratum has a residual sum of squares of 0 (F infinite): rStats.js's limits are those as F grows (1), effectsize's NA with \"Some CIs could not be estimated due to non-finite F, df, or df_error values.\" (check: those rows have the effect size 1)",
     },
   { fn: "eta_squared", when: anovaNearerRoot, reason: "D0126: effectsize's limits from optim are off (up to 2e-3 here); rStats.js's are the roots (check: pf(F, df, dfe, ncp) at each limit is nearer the level's probability)" },
   { fn: "omega_squared", when: anovaNearerRoot, reason: "D0126: effectsize's limits from optim are off (up to 2e-3 here); rStats.js's are the roots (check: pf(F, df, dfe, ncp) at each limit is nearer the level's probability)" },

@@ -38,13 +38,13 @@ const CALLS: Record<string, FuzzCall> = {
 const FN = "power.free1way.test";
 const num = (v: unknown): number => nums(v)[0]!;
 const KNOWN: KnownFuzz[] = [
-  { fn: FN, when: (c) => c.opts.strata_ratio !== undefined && nums(c.opts.strata_ratio).some((v) => v === 0) && c.r.error === undefined, reason: "NEW-Bpf-1 (deliberate): a strata_ratio of 0 makes a block empty: an error in rStats.js (its group sizes must be positive integers); R computes the power without that block (check: strata_ratio 0)" },
-  { fn: FN, when: (c) => c.r.error === undefined && nums((c.r.value as Any)?.delta).length === 0 && c.opts.delta !== undefined, reason: "NEW-Bpf-2 (deliberate): R's result often has no delta (always with more than two groups, \"effect size can only be computed for two-sample problems\", and in many two-group designs); rStats.js returns the shifts given (check: R's delta empty, shifts given)" },
+  { fn: FN, when: (c) => c.opts.strata_ratio !== undefined && nums(c.opts.strata_ratio).some((v) => v === 0) && c.r.error === undefined, reason: "D1310 (NEW-Bpf-1, deliberate): a strata_ratio of 0 makes a block empty: an error in rStats.js (its group sizes must be positive integers); R computes the power without that block (check: strata_ratio 0)" },
+  { fn: FN, when: (c) => c.r.error === undefined && nums((c.r.value as Any)?.delta).length === 0 && c.opts.delta !== undefined, reason: "D1310 (NEW-Bpf-2, deliberate): R's result often has no delta (always with more than two groups, \"effect size can only be computed for two-sample problems\", and in many two-group designs); rStats.js returns the shifts given (check: R's delta empty, shifts given)" },
   { fn: FN, when: (c) => /did not succeed extending the interval endpoints/.test(c.r.error ?? "") && c.opts.power !== undefined, reason: "D0947: R fails to bracket the shift for some powers (\"did not succeed extending the interval endpoints\"); rStats.js solves it (check: R's error, a power given)" },
   {
     fn: FN,
     when: (c) => c.opts.power !== undefined && c.opts.delta === undefined && num(c.opts.power) < num(c.opts["sig.level"] ?? 0.05) && c.r.error === undefined,
-    reason: "NEW-Bpf-3 (to look at): solving for the shift where the power asked for is below the significance level (a one-sided test at sig.level 0.99, power 0.5): only a negative shift reaches it; rStats.js searches positive shifts and fails with uniroot's \"f() values at end points not of opposite sign\", R returns a shift (check: power below sig.level, shift solved for)",
+    reason: "D1310 (NEW-Bpf-3, to look at): solving for the shift where the power asked for is below the significance level (a one-sided test at sig.level 0.99, power 0.5): only a negative shift reaches it; rStats.js searches positive shifts and fails with uniroot's \"f() values at end points not of opposite sign\", R returns a shift (check: power below sig.level, shift solved for)",
   },
 ];
 

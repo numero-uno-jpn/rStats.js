@@ -93,7 +93,7 @@ const KNOWN: KnownFuzz[] = [
   ...(["powerCT", "ssizeCT"] as const).map((fn) => ({
     fn,
     when: (c: FuzzCase) => c.r.error !== undefined && controlTimes(c) <= 1,
-    reason: "NEW-pilot-1: one distinct time in the control group (one subject, or times that survival's timefix merges: equal times, about 1e8 one apart, below 1.5e-8): powerSurvEpi stops (\"replacement has length zero\", \"non-character argument\"; experiments/check1351-pilot-ct1.R), rStats.js gives the one-row life table",
+    reason: "D1332 (NEW-pilot-1): one distinct time in the control group (one subject, or times that survival's timefix merges: equal times, about 1e8 one apart, below 1.5e-8): powerSurvEpi stops (\"replacement has length zero\", \"non-character argument\"; experiments/check1351-pilot-ct1.R), rStats.js gives the one-row life table",
   })),
   ...(["powerEpi", "ssizeEpi", "numDEpi"] as const).map((fn) => ({
     fn,

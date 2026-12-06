@@ -20,13 +20,13 @@ R の誤りかどうかの判定・R やパッケージの作者への報告・�
 ほかの分野は「関連」に、比べている R のパッケージ、R の誤りでは判定と報告とともに書きます)。値を比べる行には、R の値、
 計算した場合は真の値、rStats.js の値を書きます。
 
-- [R の誤り](#r-bug) (97)
-- [R が失敗し、rStats.js は値を返す場合](#r-fails) (347)
-- [R が不正確で、rStats.js のほうが真値に近い場合](#r-inaccurate) (207)
-- [意図的な違い](#design-choice) (547)
+- [R の誤り](#r-bug) (102)
+- [R が失敗し、rStats.js は値を返す場合](#r-fails) (369)
+- [R が不正確で、rStats.js のほうが真値に近い場合](#r-inaccurate) (214)
+- [意図的な違い](#design-choice) (574)
 - [R に合わせた挙動](#matched) (47)
 - [対応していないもの](#unsupported) (33)
-- [補足](#note) (25)
+- [補足](#note) (31)
 - [付録 A: 補足と参照](#appendix-a)
 - [付録 B: 例](#appendix-b)
 
@@ -89,6 +89,9 @@ R (またはパッケージ) の結果や式が誤っている。rStats.js は�
 | D1068 | 1.35.0 | 最良の閾値での ci.coords | (`ciCoords`、1.35.0): best.policy = "omit" で pROC は反復の列をずらします (警告 "'drop' argument will be ignored"、特異度の区間 [0.5, 1, 8])。rStats.js はヘルプのとおりその反復を除き、警告 "NA value(s) produced during bootstrap were ignored." を返します。最良の閾値の同順位は coords と同じく厳密に見つけるため、pROC の丸めた基準が同順位を見落とす反復では別の閾値になることがあります ("random" のある件で下限 −0.31 に対して −0.229)。層別しない反復で対照か症例がないものは同じ警告で除きます (pROC は ci.auc と同じく停止します)。 | R: pROC; R の誤り: 疑い |
 | D1082 | 1.35.0 | `bootTTOST` | (TOSTER の `boot_t_TOST`、1.35.0) は、各再標本をそれ自身の標準誤差でスチューデント化します (Efron and Tibshirani 1993 のアルゴリズム 16.2。TOSTER の vignette が引くもの)。TOSTER 0.8.6 は各再標本の分散を、その再標本の平均ではなく帰無仮説へずらした平均 (2 標本では x̄* − x̄ + z̄、1 標本と対では x̄* − x̄) のまわりで取るため、どの再標本の分散にも n(x̄ − z̄)²/(n − 1) または n x̄²/(n − 1) が加わります: p 値が 1 標本や対の位置に依存し (0 から遠いと再標本の統計量が 0 へ縮む: 平均 5.5 の 1 標本で限界 5 と 6 なら、試した 4 つの seed のどれでも両方の限界の p 値が 0。同じデータを −5.5 ずらし限界を −0.5 と 0.5 にすると、seed 12、R = 50 で下側の限界の p 値は 0.02)、2 標本では観測の差に依存します。再標本 (TOSTER と同じ方法で抽出し、同じ seed で同じもの)、反復値、区間、t 検定は TOSTER と同じで、違うのは p 値だけです。 | R: TOSTER; R の誤り: 疑い; 報告: R067 |
 | D1087 | 1.35.0 | 傾きが数千の大きさの "TS" の mcreg | mcr の既定の準線形のアルゴリズム (methodlarge = TRUE) は、2 点間の傾きの中央値を外すことがあります。20 点で y を 1000 倍すると、190 個の傾きの 95 番目と 96 番目 (1158.043。methodlarge =FALSE もこれ) ではなく 94 番目と 95 番目の平均角の tan (1147.116) を返します。rStats.js は中央値を返します。 | R: mcr; R の誤り: 確定 |
+| D1317 | 1.35.1 |  | (未訳) **Paired summary statistics with n1 ≠ n2** (the TOSTER-style tests, 1.35.1): TOSTER's t test uses the smaller n ("Unequal number of pairs; using smallest n") but its standardized difference uses n1 (df 39 against the t test's 19); rStats.js uses the smaller n throughout. | R: TOSTER; R の誤り: 疑い |
+| D1328 | 1.35.1 |  | (未訳) **The permutation p-value of the first dose in the step-down trend tests** (1.35.1): PMCMRplus takes min(1, 2 P(Z ≥ z)), 1 for every negative statistic, whatever the alternative; rStats.js gives the two-sided normal p-value 2Φ(−\|z\|) (documented). | R: PMCMRplus; R の誤り: 疑い |
+| D1353 | 1.35.1 | `powerRocTest` | (未訳) **The power of two ROC curves with the bootstrap** (`powerRocTest`, 1.35.1): pROC draws one bootstrap only (its next uniform is that after var of the first curve) and its variance of the difference is negative or off (power NaN with "NaNs produced"); rStats.js bootstraps var, var and cov. | R: pROC; R の誤り: 疑い |
 
 <a id="r-bug-multiple-comparisons"></a>
 
@@ -172,6 +175,8 @@ R (またはパッケージ) の結果や式が誤っている。rStats.js は�
 | D1010 | 1.34.1 | x2 が定数 (またはリスク集合の中で情報がない) の `coxph(Surv(t, s) ~ x1 + x2)` で、fit が反復切れになるとき (x1 が事象を順に並べる) | **R:** x2 の係数を 0 とし、尤度比・スコア・Wald 検定の自由度に数える (1 でなく 2)。fit が収束すれば NA で、数えない<br>**rStats.js:** 収束してもしなくても NaN で、数えない | R: survival; R の誤り: 疑い |
 | D1014 | 1.34.1 | `summary(coxph(Surv(t, s) ~ x1 + f + offset(x2), robust = TRUE))` の頑健なスコア検定 | **R:** 初期値でのスコア残差に offset を含めない (1.34.1 の照合の例で 4.8034。rStats.js で offset を除くと 1e-15 まで同じ)。スコア検定・尤度比検定・当てはめは offset を含む<br>**rStats.js:** スコア検定と同じく offset を含める (4.7593) | R: survival; R の誤り: 疑い |
 | D0644 | 1.35.0 | cengroup のある crr の分散 | (1.35.0。それまでは `cengroup` を拒否): cmprsk は打ち切りの群の項で、微分するリスク集合の平均にその群自身の失敗だけを数えます (群の q を、時点 u の群の失敗数 d_g(u) で合計。crr の var から 9 つのデータで 4e-16 まで再現)。失敗時点でのスコアのリスク集合の平均は、失敗の群によらず、その群の競合イベントの重みを通じて群の打ち切り曲線に依存するので、線形化にはすべての失敗 d(u) が要ります。rStats.js は d(u) を使います。1 群のとき、または群の時間が交わらないとき両者は一致し、fixture のほかの件では 0.03% から 1.5% 違います。係数ほかは cmprsk と同じです。 | R: cmprsk; R の誤り: 疑い |
+| D1357 | 1.35.1 | `survSplit` | (未訳) **survSplit's event of a row with a missing time** (`survSplit`, 1.35.1): R's event there is 0 or the row's status from one call to the next of the same call; rStats.js keeps the status. | R: R 本体; R の誤り: 疑い |
+| D1360 | 1.35.1 | `tmerge` | (未訳) **tmerge's cumevent and options** (`tmerge`, 1.35.1): R's cumevent counts the events at or before a subject's start, which its help page says are discarded (and event() ignores); and a later call with options = list() on data whose first call renamed tstart or tstop stops ("id2 and y2 have different lengths"). rStats.js leaves those events out and takes the call. | R: R 本体; R の誤り: 疑い |
 
 <a id="r-bug-meta-analysis"></a>
 
@@ -453,6 +458,10 @@ R (またはパッケージ) の結果や式が誤っている。rStats.js は�
 | D0393 |  | `prop.trend.test(c(5e307, 5e307), c(1e308, 1e308))` と `prop.trend.test(c(1, 0), c(1e300, 1e300))` (度数の合計や重み n / (p (1 - p)) が溢れる場合) | **R:** エラー "NA/NaN/Inf in 'x'" (lm.wfit)<br>**rStats.js:** 統計量 0 (p 値 1) と 1。プールした比率を 2 の冪で割った度数から求め、重み n_i 2^-k で回帰して、統計量に 2^k を掛けて戻す。それ以外は R の式 | R: R 本体 |
 | D0395 |  | `bartlett.test(list(c(1e200, 1.000000000000001e200), c(0, 1e-100)))`、`bartlett.test(list(c(1e200, 2e200, 4e200), c(1e-200, 2e-200, 4e-200)))` など、ある群の分散が最大の絶対値の二乗の約 2.2e-308 倍より小さい場合 | **R:** NaN<br>**rStats.js:** 874.084 (p 4.2e-192)、2945.09。共通の尺度で分散がアンダーフローするときだけ、各群の分散をその群の尺度で求め、分散とプールした分散 (log-sum-exp) の log を最大の尺度からの相対で計算する | R: R 本体 |
 | D1004 | 1.34.1 | 統計量が 0 のすぐ上の丸めの残り (1e-17〜1e-120。F(x) が丸めを除いて i / n に等しい) のときの `ks.test(x, "pnorm", ..., alternative = "less" または "greater")` (1 標本、正確) | **R:** p 値が NaN<br>**rStats.js:** 1 (D⁺ または D⁻ がほぼ 0 以上である確率) | R: R 本体 |
+| D1320 | 1.35.1 | `oddsRatio` | (未訳) **The score interval of the odds ratio of a table with an empty row or column** (`oddsRatio` with method "score", epiR's epi.2by2; 1.35.1): epiR stops ("missing value where TRUE/FALSE needed", "f() values at end points not of opposite sign", "object 'ceval.p' not found"); rStats.js gives the estimate NaN and [0, Inf] (0 and its upper limit for the zero cell). | R: epiR |
+| D1321 | 1.35.1 | `free1way` | (未訳) **free1way where R's code stops** (`free1way`, 1.35.1): R's Newton iterations fail ("step size ... has reduced below minstepsize") and stop below the maximum, at the start with a weight of 1e8; exact = TRUE with censored responses stops ("invalid 'times' argument"), where rStats.js warns "cannot compute exact permutation distribution in free1way" (as R for three groups) and uses the asymptotic distribution; and a block with no steps stops R ("argument must be coercible to non-negative integer"), where rStats.js leaves it out (it carries no information on the shifts). | R: R 本体 |
+| D1352 | 1.35.1 | `covRoc` | (未訳) **The covariance of two ROC curves of one response with a missing predictor value** (`covRoc`, 1.35.1): rStats.js pairs the curves on the complete observations (as rocTest and pROC's roc.test); pROC's cov stops ("incompatible dimensions", "subscript out of bounds") or takes the curves as they are (1.6835e-4, where its value on the complete cases is rStats.js's 1.1185e-4). | R: pROC |
+| D1366 | 1.35.1 | `bootTTOST` | (未訳) **TOSTER's bootstrap and Wilcoxon tests where R stops or does not converge** (`bootTTOST`, `wilcoxTOST`; 1.35.1): TOSTER stops ("'mu' must be a single number" with eqbound_type SMD, "'partial' index 0 outside bounds" in its quantiles, "missing values and NaN's not allowed", "missing value where TRUE/FALSE needed"), and on data of about 1e300 with zeros and ties the root search of R's normal-approximation interval (absolute tolerance 1e-4) does not converge in 1000 iterations and stops anywhere near the jump at 0 (a limit −2.46e58 where at scale 1 it is 8.8e-5); rStats.js gives the results. | R: TOSTER |
 
 <a id="r-fails-multiple-comparisons"></a>
 
@@ -462,6 +471,7 @@ R (またはパッケージ) の結果や式が誤っている。rStats.js は�
 |---|---|---|---|---|
 | D0267 |  | 1e±150 程度のデータでの `t.test`、`gamesHowellTest`、`cohensD`、ICC の二元配置の限界の Welch 自由度 | **R:** NaN (標準誤差の 4 乗)<br>**rStats.js:** 尺度によらず同じ自由度 | 効果量・検出力・標本サイズ |
 | D0887 | 1.28.0 | R が止まるか NA を返す所 | 2 群では kwManyOneConoverTest・williamsTest・shirleyWilliamsTest ("subscript out of bounds")と frdManyOneNemenyiTest ("'sigma' not specified") の代わりに 1 つの比較を計算します。scheffeTest・williamsTest で 1 例だけの群は (R はすべて NA) 併合分散から外します。群のラベルは文字列でも受け付けます (R は "all group levels must be finite")。群の中が一定の場合、scheffeTest・scheffePostHoc・williamsTest はエラーです (tukeyTest と同じく「併合した群内分散が 0」。R は Inf)。ブロック計画の欠測は分かりやすいメッセージのエラーです (R は dimnames についてのエラー)。 | R: R 本体 |
+| D1326 | 1.35.1 | `tukeyTest` | (未訳) **Multiple comparisons on degenerate groups** (`tukeyTest`, `dunnTest` and the other PMCMRplus-style tests, 1.35.1): mvtnorm stops ("'upper' (or 'lower') not specified or contains NA") where a statistic is NaN; PMCMRplus' studentized-range p-values are NaN for Welch degrees of freedom below 2; its tukeyTest gives NA everywhere with a group of one value (rStats.js pools the other groups' variance); dunn.test stops on all values equal. rStats.js returns the statistics and p-values (NaN where they are not defined). | R: PMCMRplus, dunn.test, mvtnorm |
 
 <a id="r-fails-effect-sizes-and-power"></a>
 
@@ -481,6 +491,8 @@ R (またはパッケージ) の結果や式が誤っている。rStats.js は�
 | D0342 |  | effectsize の `cohens_d(c(1, 1 + eps), mu = -1)` (t = 2^54 で t ± 1 が t に丸まる) と `hedges_g` | **R:** `optim` のエラー "function cannot be evaluated at initial parameters"<br>**rStats.js:** d 1.27e16、区間 [3.99e14, 2.86e16] (非心度の探索を t ± (1〜2 ulp) から始める) | 数値計算; R: effectsize |
 | D0343 |  | 1e154 程度のデータの aov の effectsize の `eta_squared`・`omega_squared`・`epsilon_squared` (`Error()` 付きと afex の `aov_ez` も) | **R:** NaN (平方和が溢れる)<br>**rStats.js:** 単位を変えた同じデータと同じ値。当てはめたときの平方和 (応答を 2 の冪で割ったもの) を使い、比をとる前に共通の 2 の冪で割る | R: afex, effectsize |
 | D0386 |  | `power.t.test(n = 10, delta = 1e308, sd = 1e308)` など、非心度は有限だが sqrt(n / ts) × delta が溢れる delta・sd | **R:** 検出力 1 (非心度が Inf)<br>**rStats.js:** 0.56198。delta = sd = 1 と同じ検出力 (積が溢れるときだけ比 delta / sd を先に作る) | R: R 本体 |
+| D1312 | 1.35.1 | `esW2` | (未訳) **esW2 of a matrix with an empty row or column** (`esW2`, 1.35.1): those cells (p0 = p = 0) add nothing in rStats.js; R's sum has 0/0 and gives NaN. | R: R 本体 |
+| D1332 | 1.35.1 |  | (未訳) **Pilot life tables with one distinct time in the control group** (1.35.1): powerSurvEpi stops ("replacement has length zero", "non-character argument"), also where survival's timefix merges nearly equal times; rStats.js gives the one-row life table. | R: powerSurvEpi, survival |
 
 <a id="r-fails-agreement-reliability-and-factor-analysis"></a>
 
@@ -491,6 +503,8 @@ R (またはパッケージ) の結果や式が誤っている。rStats.js は�
 | D0187 |  | 負荷量がすべて 0 の行 (ほかと無相関の変数) がある `varimax` と `factanal` (varimax・promax) | **R:** "infinite or missing values in 'x'"。Kaiser の正規化でその行を 0 で割る<br>**rStats.js:** ほかの行の回転 (R でそれらの行だけを varimax したものと同じ)。0 の行は 0 のまま | R: R 本体 |
 | D0296 |  | polycor の `polyserial(x * 1e200, y, std.err = TRUE)` (平方和が溢れる) | **R:** rho 0、chisq NaN<br>**rStats.js:** x のときと同じ値 (たとえば rho 0.589) | R: polycor |
 | D0394 |  | polycor の `polychor(matrix(8e307, 2, 2))` と `polychor(matrix(4e307, 2, 2))` (表の合計や対数尤度が溢れる場合) | **R:** 0.999859 ("Inf replaced by maximum positive value" の警告つき)<br>**rStats.js:** -1.67e-16 (すべて 1 の表と同じ値)。合計が 2^1000 以上のときだけ度数を 2 の冪で割る (rho と閾値は度数の単位によらない)。分散・カイ二乗・n は掛け戻す | R: polycor |
+| D1318 | 1.35.1 | `polychor` | (未訳) **polychor on degenerate tables** (`polychor`, 1.35.1): with constant x polycor stops ("missing value where TRUE/FALSE needed") where rStats.js returns rho NaN; with ML and std.err where the correlation stops at polycor's bound 0.9999 its finite-difference Hessian is singular and it stops ("Lapack routine dgesv: system is exactly singular") where rStats.js returns 0.9999 with its warnings and var NaN; and near ±1 the two-step likelihood is flat to 1e-13 over an interval, so the two stop at different points of it (polycor's once 3.6e-6 below the maximum). | R: polycor |
+| D1365 | 1.35.1 | `mcreg` | (未訳) **The nested bootstrap of equivariant Passing-Bablok with Student intervals** (`mcreg`, 1.35.1): mcr stops ("missing value where TRUE/FALSE needed"); rStats.js gives the intervals. | R: mcr |
 
 <a id="r-fails-linear-models-and-anova"></a>
 
@@ -518,6 +532,7 @@ R (またはパッケージ) の結果や式が誤っている。rStats.js は�
 | D0373 |  | `lm(y ~ x, weights = rep(1e308, n))` (重み付きの平方和が double の範囲を超える) | **R:** R² NaN、F NaN<br>**rStats.js:** 重みを一律に何倍しても同じ値 (テストの例で R² 0.982)。sigma は倍率の平方根に比例する。平方和は重みを 2 の冪で割って作る |  |
 | D0384 |  | 小さな単位の説明変数を含む lmerTest の `anova(fit, type = 1)` (type 2 も)。例: <code>lmer(y ~ x1 + I(x2 * 1e-6) + (1 &#124; g))</code> | **R:** x1 の type I の F が type II の F になる (13.96 が 14.45)。Doolittle 分解のピボットと要素を、データの単位のまま 1e-6 と比べるため。lmerTest のバグ (R 4.5.2 で実行して確認)<br>**rStats.js:** 単位によらず同じ検定 (分解を、対角を 1 に正規化した交差積行列で行う) | 混合モデル; R: lmerTest |
 | D1260 | 1.35.1 | `seContrast` | (未訳) **seContrast of a fit with a missing response** (`seContrast`, 1.35.1): R's groups over the rows of the data do not match the fit's rows ("'qr' and 'y' must have the same number of rows"); rStats.js takes the groups on the fit's rows (its value is that of the data without the row). | R: R 本体 |
+| D1304 | 1.35.1 | `aovEz` | (未訳) **aovEz on a response far from 1** (`aovEz`, 1.35.1; as D0733): car and afex fail ("infinite or missing values in 'x'" near 1e300, "residual sum of squares is 0") or judge with absolute tolerances (an exact scaling by 2^-20 gives R's uncorrected df 2 for rStats.js's GG-corrected 1.53; near 1e-300 R's F is NaN); rStats.js's results are those of the response rescaled, and its check of a zero residual is relative. | R: afex, car |
 
 <a id="r-fails-generalized-linear-models"></a>
 
@@ -545,6 +560,7 @@ R (またはパッケージ) の結果や式が誤っている。rStats.js は�
 | D1005 | 1.34.1 | 1e8 付近の列 (1e8 + 雑音) と切片がある `predict(glm(...), se.fit = TRUE)` (どの族でも、`newdata` の有無によらず) | **R:** エラー "singular matrix 'a' in solve" (`se.fit` なしなら予測する。同じ列の `predict.lm` は失敗しない)<br>**rStats.js:** 予測と標準誤差。列を −1e8 ずらした当てはめでの R の標準誤差と約 1e-8 で一致 | R: R 本体 |
 | D1006 | 1.34.1 | R の `confint(glm(...))` が失敗するときの `glmConfint` | : 推定する分散の残差自由度が 0 か 1 のとき (quasi、quasipoisson、Gamma)、R は "missing value where TRUE/FALSE needed" で止まります。プロファイルの再当てはめに有効な初期値がないとき (既定のリンクの Gamma と inverse.gaussian) は "no valid set of coefficients has been found: please supply starting values" で止まります。rStats.js は限界を返し、プロファイルが定まらない所は NaN です。 | R: R 本体 |
 | D1013 | 1.34.1 | 小さいモデルの再当てはめで族の初期値からの最初の一歩が無効になる `anova(glm(...))` (identity リンクの poisson、inverse.gaussian。Gamma で 1e8 付近の列を単独で足すとき) | **R:** エラー "no valid set of coefficients has been found: please supply starting values"<br>**rStats.js:** 表を返す。その再当てはめを切片だけの当てはめ (切片、他の係数 0) から始め直し、無効な一歩は半減する |  |
+| D1309 | 1.35.1 | `glmInfluence` | (未訳) **Influence measures of a glm with a constant covariate** (`glmInfluence`, 1.35.1): R's influence functions fail ("NA/NaN/Inf in foreign function call") or give the leverage-1 sigma; rStats.js leaves the aliased column out. | R: R 本体 |
 
 <a id="r-fails-regression"></a>
 
@@ -622,6 +638,14 @@ R (またはパッケージ) の結果や式が誤っている。rStats.js は�
 | D1015 | 1.34.1 | 応答の単位が k = 1e5 以上の `survreg(Surv(t * k, s) ~ x, dist = "gaussian")` (`"logistic"` も) | **R:** 警告なしに x の係数が NA (1e6 では切片も)。3e4 までは正しい<br>**rStats.js:** 当てはめる (1.34.1)。gaussian・logistic・t・extreme の応答の広がりが 2^±10 を超えるときは 2 のべきで割って当てはめ、正確に戻す。R が係数を落とす所では対数尤度が R より高い | R: survival |
 | D1016 | 1.34.1 | 3 観測で x2 が定数の `survreg(Surv(t, s) ~ x2, dist = "weibull")` (t 24.414, 4.455, 19.004、s 1, 0, 1) | **R:** "Ran out of iterations and did not converge" で対数尤度 -296.17 に止まる (切片だけの当てはめは -4.808。`"loglogistic"` なら収束する)<br>**rStats.js:** 切片だけの当てはめ (x2 は NA)。切片だけの当てはめ (同じモデルの一点) より低く終わった当てはめは、そこから当てはめ直す (1.34.1) | R: survival |
 | D1081 | 1.35.0 | 重みを 1e200 倍・1e−200 倍した coxph (1.35.0) | **R:** "infinite argument in coxph.wtest" (× 1e200)、係数 NA (× 1e−200)<br>**rStats.js:** 元の重みの当てはめと同じ。重みが 2^64 以上か 2^−64 未満のとき、収束の判定を [1, 2) に寄せた重みで行う (R の判定は部分尤度の対数で、重みの尺度に依存する) | R: R 本体 |
+| D1350 | 1.35.1 | `rmst2` | (未訳) **rmst2 with covariates on tied times** (`rmst2`, 1.35.1): R stops where every time is equal ("incorrect number of dimensions") or where a censoring time equals an event time in the same arm ("invalid 'times' argument"; with the ties broken by 0.01/n R gives a value); rStats.js gives the fit. | R: R 本体 |
+| D1355 | 1.35.1 | `clogit` | (未訳) **clogit with a covariate constant but for rounding, or on a scale of 1e±200** (`clogit`, 1.35.1): R stops (the exact likelihood: "NA/NaN/Inf in foreign function call"; the approximate one's Wald test overflows: "infinite argument in coxph.wtest"); rStats.js gives the fit, a constant covariate aliased (NaN) as in R's approximate likelihood. | R: R 本体 |
+| D1358 | 1.35.1 | `cuminc` | (未訳) **Gray's test with rho below 0 where a cumulative incidence reaches 1** (`cuminc`, 1.35.1): the weight (1 − F)^rho is infinite and R stops ("NA/NaN/Inf in foreign function call"); rStats.js gives the test. | R: R 本体 |
+| D1359 | 1.35.1 | `crr` | (未訳) **crr on times of 0 or within rounding error of each other** (`crr`, 1.35.1): with times of 0 R's crr gives a fit of its own (and warns "collapsing to unique 'x' values" when 0 is a failure time and others are tied), unlike its fits with the zeros at 0.001 or 1e-9, which agree with rStats.js's (0 is any time before the first positive one); where every time is within rounding error of the others R stops ("missing value where TRUE/FALSE needed"), rStats.js fits the times as they are. | R: R 本体 |
+| D1361 | 1.35.1 |  | (未訳) **Differences near 1e300 in the survival summaries** (1.35.1): R's standard deviation overflows (limits −Inf, Inf and NaN); rStats.js's is finite. | R: survival |
+| D1367 | 1.35.1 | `survfit` | (未訳) **survfit's restricted mean with a numeric rmean below the first time** (`survfit`, 1.35.1): survival stops ("Truncation point for the mean time in state is < smallest survival"); rStats.js gives the restricted mean up to it (the area of the curve at 1). | R: survival |
+| D1369 | 1.35.1 | `crr` | (未訳) **cmprsk's crr on small samples with cengroup** (`crr`, 1.35.1): cmprsk stops ("missing value where TRUE/FALSE needed": cencode 2, failcode 2, maxiter 2); rStats.js fits. | R: cmprsk |
+| D1370 | 1.35.1 | `survivalROC` | (未訳) **survivalROC where the marker has one value among those at risk** (`survivalROC`, 1.35.1): R stops (error "0"); rStats.js gives the curve. | R: survivalROC |
 
 <a id="r-fails-meta-analysis"></a>
 
@@ -637,6 +661,9 @@ R (またはパッケージ) の結果や式が誤っている。rStats.js は�
 | D1060 | 1.35.0 | rma の新しい推定量の尺度 | : 他の推定量と同じく、PMM・GENQ・GENQM は 1e−150 から 1e150 (分散 1e±300) と重み × 1e±200 で同変です。R の se.tau2 は 1e300 と重み × 1e±200 で NA、GENQM は 1e−150 で 0 になります。モデレーター + 1e8 では R は "Model matrix not of full rank" で止まり、rStats.js は当てはめます。 | R: metafor |
 | D1063 | 1.35.0 | rma.mv の退化した入力 | (`rmaMv`、1.35.0): 空間の range を 0 に固定すると極限 (相関はすべて 0。metafor は NaN)、`R` つきの <code>~ 1 &#124; id</code> の項が 1 水準なら 1 水準の警告で 0 に固定 (metafor は "'V' is not a square numeric matrix" で止まる)、すべて 1 の行列の Rscale "cor0" はエラーです (0/0。metafor は NaN の当てはめ)。 | R: metafor |
 | D1065 | 1.35.0 | rma.mv の新しい構造の尺度 | (`rmaMv`、1.35.0): 効果 × 1e−150・分散 × 1e−300 で metafor の R・CAR・SPEXP の当てはめは誤り (分散 0 か相対 1e-8 のずれ)、GEN はエラーです。GEN の列 × 1e±100 も metafor ではエラーです。rmaMv は同じ当てはめを尺度を変えて返します (range と傾きの分散は座標と列に追従)。 | R: metafor |
+| D1333 | 1.35.1 | `baujat` | (未訳) **baujat where R's fit fails** (`baujat`, 1.35.1): on one study meta's baujat stops ("'x' and 'y' lengths differ", after metagen's "Nothing calculated"), and the fit under it fails on standard errors that underflow ("non-positive sampling variances"), the PM estimator's search ("Value of 'tau2.max' too low") or REML's Fisher scoring on effects near 1e8 with an outlier ("did not converge"); rStats.js gives the coordinates. | R: meta |
+| D1340 | 1.35.1 | `rma` | (未訳) **metafor fits that fail** (`rma` with its glm-based models, `rmaMv`; 1.35.1): metafor's equal-effects glm fits stop ("0 (non-NA) cases", "Cannot fit FE model", "NA/NaN/Inf in foreign function call": the identity link of PR and RD, small samples), its nlminb does not converge (also with rel.tol 1e-12 and iter.max 1000: small samples, constant data or the scales 1e±150), or it returns NaN coefficients (fixed components of 0 at a scale of 2^-20); rStats.js's fits converge. | R: metafor |
+| D1346 | 1.35.1 | `netmeta` | (未訳) **netmeta with a missing contrast of a multi-arm study** (`netmeta`, 1.35.1): R fails inside ("object 'allstudies' not found"); rStats.js leaves the contrast out with netmeta's warning, as for a two-arm study. | R: netmeta |
 
 <a id="r-fails-estimated-marginal-means"></a>
 
@@ -939,6 +966,7 @@ R (またはパッケージ) の結果や式が誤っている。rStats.js は�
 | D0160 |  | `binom.test(2^53, 2^54, alternative = "greater")`、`binom.test(2^53 + 2, 2^54 + 4, alternative = "greater")` (2^53 を超え、x - 1 か n - (x - 1) が丸めでずれる) | **R:** 0.5、0.500000011889406 (丸めた引数の pbinom(x - 1, upper))<br>**rStats.js:** 0.5000000029723516 = P[X > x] + dbinom(x) (真値 1/2 + dbinom(n/2)/2)。両側の p 値の上側の裾も同じ (Issue #324) | R: R 本体 |
 | D0947 | 1.33.0 | powerFree1wayTest | は、真のずれでの期待 (Fisher) 情報量を、計画の区分の確率から正確に求めます (段は縮約して除く)。R のpower.free1way.test はこれを `nsim` 個の模擬データで近似するので、R の検出力は種によって約 1 % (nsim 100) 揺らぎ、nsim を増やすと rStats.js の値に近づきます (試した計画すべてで 3000 のとき 0.1 % 以内)。R はある検出力でずれの区間を広げられずに失敗します ("did not succeed extending the interval endpoints")。rStats.js は解きます。 | R: R 本体 |
 | D1002 | 1.34.1 | Kolmogorov-Smirnov の漸近 p 値 (`ks.test(exact = FALSE)` の 1 標本と 2 標本、大きな標本での既定、`psmirnov(exact = FALSE)`) で z = √n D (2 標本では n = m n / (m + n)) が 1 のすぐ下のとき | **R:** Kolmogorov の極限分布から相対 1.1e-4 までずれる (z = 0.99。0.95 で 3.7e-5、0.9 で 7.9e-6、0.8 で 1.7e-7、0.7 未満で 1e-9 未満。z = 1 からは正確)<br>**rStats.js:** 極限分布 (級数を項が消えるまで足す。教科書の 2 つの級数は 1e-16 まで一致) | 確率分布; R: R 本体 |
+| D1322 | 1.35.1 | `free1way` | (未訳) **free1way's optimiser warnings and likelihood-ratio and Rao limits** (`free1way`, 1.35.1): R warns ("NA/NaN function evaluation", "unsuccessful optimisation in free1way") at an estimate that agrees with rStats.js's; R's likelihood-ratio and Rao limits are about 1e-6 from rStats.js's, which are closer to the roots. | R: R 本体 |
 
 <a id="r-inaccurate-multiple-comparisons"></a>
 
@@ -964,6 +992,7 @@ R (またはパッケージ) の結果や式が誤っている。rStats.js は�
 | D1074 | 1.35.0 | clinfun の gsdesign.normal・.binomial・.survival | (`gsdesignNormal`・`gsdesignBinomial`・`gsdesignSurvival`、1.35.0): 根は uniroot の既定の許容 (約 1e-4) で、3 回以上の解析では交差確率を mvtnorm のランダム化された pmvnorm (許容 1e-5) で求めます。2 回の解析の境界は約 1e-6 ずれ (clinfun の定数での第 1 種の過誤は 0.0499997)、標本サイズは 2e-5 〜 4e-4 ずれ、3 回以上では実行ごとに 4 桁目が変わります。rStats.js は交差確率を再帰的な数値積分 (約 1e-10) で、根を 1e-13 まで求めます。 | R: clinfun, mvtnorm |
 | D1075 | 1.35.0 | power.stratify | (`powerStratify`、1.35.0): powerSurvEpi は (ssize.stratify(power) − n)² を optim で最小化して検出力を求めますが、切り上げた標本サイズが n になる所で目的関数は平らです。そのため台地の 1 点を返し (n = 146 で式の 0.901213 に対して 0.900399)、台地が開始点から遠いと探索範囲の端 0.001 か 0.999 で止まります (fixture の n = 50 と 5000)。rStats.js の powerStratify は式を厳密に解きます。 | R: powerSurvEpi |
 | D1077 | 1.35.0 | `epiSssimpleestc` | (epiR の epi.sssimpleestc、1.35.0): N があるとき epiR は Levy と Lemeshow の z² N σ² / (z² σ² + (N − 1) ε²) を使い (ヘルプの n / (1 + n / N) ではない)、rStats.js も同じです。N がないとき epiR は同じ式に N = 10^7 を入れ (z² σ² / ε² = 34.5731294 に対して 34.5730133)、rStats.js は無限母集団の式を使います (相対 3e-6。fixture では丸めた値は同じ)。 | R: epiR |
+| D1306 | 1.35.1 | `cohensD` | (未訳) **Cohen's d of data with a large common offset** (`cohensD` and the other standardized differences, 1.35.1): on 1e8 plus values of 1e-5 R's d is up to 1.5e-5 relative off; rStats.js's is the exact d. | R: R 本体 |
 
 <a id="r-inaccurate-agreement-reliability-and-factor-analysis"></a>
 
@@ -977,6 +1006,7 @@ R (またはパッケージ) の結果や式が誤っている。rStats.js は�
 | D0130 |  | psych の `ICC` の `lmer = TRUE` (既定) | **R:** 平均平方を lme4 の REML の当てはめから作るが、最適化が早く止まる: どの値も相対 1e-5 から 1e-4 ずれる<br>**rStats.js:** 釣り合った二元配置モデルの REML 推定値を閉じた形で求める (ANOVA の平均平方。分散成分が負になる所では残差の平均平方をその平均平方と併合する: Robertson、Wright、Dykstra の平均平方の単調回帰) | R: lme4, psych |
 | D0131 |  | 2^±520 倍したデータ、大きな定数 (1e6) を足したデータ、残差の平均平方が 0 のデータでの psych の `ICC` (`lmer = FALSE`) | **R:** `aov` の平方和: NaN、相対 3e-10 のずれ、F が約 1e31<br>**rStats.js:** 評価から第 1 行、第 1 列、またはその両方を引いた正確な差 (行や列ごとの定数のずれで平方和は変わらない) をそれぞれ 2 の冪で正規化し、平方和を倍精度 2 倍長で計算する。評価者や対象者のずれが評価のばらつきよりはるかに大きくても (1e100) 平方和は崩れない。評価者間の差が定数の評価 (残差がちょうど 0) では F は Infinity、p は 0 | 線形モデルと分散分析; R: psych |
 | D1071 | 1.35.0 | 欠測した評定のある psych の ICC | (lmer = TRUE。`ICC`、1.35.0): lme4 の REML の当てはめは早く止まり、最適値から相対で最大 1e-3 ずれます (Shrout-Fleiss のデータに 4 つの欠測: 評定者の分散 5.12158 に対して 5.11697)。rStats.js は同じ REML 基準を約 1e-9 まで最大化します。その基準は、fixture のどの件でも、厳しい許容で当て直した lme4 のものより大きくありません。 | R: lme4, psych |
+| D1363 | 1.35.1 | `mcreg` | (未訳) **Method comparison on an offset of 1e8** (`mcreg`, 1.35.1): mcr's sums of squares about the means lose their digits (intercepts 1e-6 to 1e-1 relative off); rStats.js subtracts a reference value first. | R: mcr |
 
 <a id="r-inaccurate-linear-models-and-anova"></a>
 
@@ -1060,6 +1090,10 @@ R (またはパッケージ) の結果や式が誤っている。rStats.js は�
 | D1055 | 1.35.0 | tau2 の一般化 Q の区間 | (type "GENQ" の `confintRma`、1.35.0。推定量 GENQ・GENQM の既定): rStats.js は P(Q_a ≤ q_obs \| tau2) = 1 − α/2 と α/2 の根を返します (独立の Imhof 積分で 1e-12 まで確認)。R の端は dat.bcg で最大相対 1e-3、乱数のデータで 6e-3 違います (control tol 1e-13 でも。GENQM の推定値 (中央値) は 1e-12 で一致): R の Q_a の分布か根の探索が裾で不正確です。 R の分布関数は CompQuadForm の Farebrother 法 (既定の精度 1e-10) で、R はその異常終了の知らせを調べません (外部の読み手の説明)。control の tol は根の探索の許容にしか効きません。 | R: metafor |
 | D1059 | 1.35.0 | rmaGlmm の試験的な尺度 | : RR・RD・PLN・PR は metafor の試験的なモデル (log と identity リンクの二項、警告つき) に従います。metafor の glmer が途中で止まる所 (RR の UM.FS: max\|grad\| 0.0046) では、rStats.js の推定値は最大 2e-4 違います (1.27.0 の Choice 1 と同じく最適点まで最大化)。RD (UM.FS) と PR の ML は、[0, 1] の外になる求積の節点の尤度を 0 とした AGQ 逸脱度で当てはめます。metafor の lme4 の当てはめは、その推定値で対数尤度が −Inf です (D1079)。 | R: lme4, metafor |
 | D1062 | 1.35.0 | 空間の range の confintRmaMv | は profile の切断値での根か境界 0・Inf を返します。metafor の区間は探索の端 est/10 と 10 est で終わり、そこではまだ profile が切断値の上です (SPEXP の例: (0.109, 10.9) に対して (0, 1712))。 | R: metafor |
+| D1334 | 1.35.1 | `baujat` | (未訳) **baujat and influence on effects near 1e8 with tiny standard errors** (`baujat`, `metainf`; 1.35.1): R's contributions and influences of equal effects are rounding noise of the pooled estimate (rStats.js's 0), and for effects 1e-4 or less apart they lose up to 2 % in TE − TE.common; rStats.js works on the effects' differences. | R: R 本体 |
+| D1339 | 1.35.1 | `rma` | (未訳) **Meta-analyses of estimates near 1e±150, with an offset of 1e8 or a weight of 1e8** (`rma`, `rmaMv` and the rest, 1.35.1): metafor's sums lose their digits (QM, H², tau2 and the standard errors off, NA where rStats.js is finite; rma.mv's coefficients 1e133 apart, NaN at 1e-150); rStats.js scales by powers of 2 and subtracts the common value (as D0809). | R: metafor |
+| D1342 | 1.35.1 | `rmaMv` | (未訳) **rma.mv's tolerances** (`rmaMv`, `confintRmaMv`, `profileRmaMv`, `predictRmaMv`; 1.35.1): metafor finds the profile bounds with uniroot's default tolerance (about 1.2e-4) and its estimates at nlminb's default tolerance (a large component 2e-5 off, 6.16842 for 6.16853, with the profile's default range following it; prediction intervals about 1e-6 apart); rStats.js's are to 1e-10. | R: metafor |
+| D1343 | 1.35.1 | `confintRmaMv` | (未訳) **The upper bound of a variance component in confint of rma.mv** (`confintRmaMv`, 1.35.1): metafor's search stops at max(10, 100 est) and reports that end, without a warning, where the profile is still above the cut; rStats.js widens until it crosses. | R: metafor |
 
 <a id="r-inaccurate-estimated-marginal-means"></a>
 
@@ -1291,6 +1325,16 @@ rStats.js が意図して R と違う: 入出力、既定値、より厳しい�
 | D1072 | 1.35.0 | `wilcoxTOST` | (TOSTER の wilcox_TOST、1.35.0): mu は tTOST と同じく適用します (限界の検定は mu + low と mu + high、位置は mu を引いたもの。TOSTER は low と high そのものを検定します)。符号付き順位の効果量は x - y - mu (または x - mu) のもので、TOSTER の 2 標本の順位双列相関と一致確率の定義と同じく、x が y を上回るとき正です。TOSTER の対応ありの rb は y - x - mu の、1 標本の rb は mu なしの -x のものです (逆符号: x - y の符号付き順位で 0.556 の所が -0.556)。"logodds" を提供します (TOSTER は "'row.names' should specify one of the variables" で失敗します)。**`logTOST`** は 0 を拒み (TOSTER: "missing value where TRUE/FALSE needed")、NaN を除きます (TOSTER は失敗します)。 | R: TOSTER |
 | D1083 | 1.35.0 | `bootTTOST` | (TOSTER の `boot_t_TOST`、1.35.0): tTOST と同じく `mu` はどこでも効果から引きます (TOSTER は差そのものに対して限界を検定し、差に mu を足したものの SMD を与えます)。`glass` と `rmCorrection` は標準化した差に適用します (TOSTER の boot_t_TOST は受け取って無視します: ラベルも "Hedges's g(av)" と "Hedges's g(z)" のまま)。統計量が求まらない反復 (0/0) は警告を出して p 値から除きます (TOSTER では t 検定が止まります)。R は 2 や 3 でもよい (TOSTER はデータによって失敗します)。p 値の統計量は D1082。 | R: TOSTER |
 | D1086 | 1.35.0 | "PBequi" と "TS" の mcreg の解析的な区間 | (mcr の Dufey 2020 による標準誤差): 同順位が曖昧でない所ではmcr と同じ値です。mcr の傾きの SE が 0 になる所 (区間の両端が同じ傾き。4 点や 5 点、ちょうど 1 直線のデータ)、端が垂直の対の所 (mcr は tan(π/2) = 1.6e16 を傾きとする)、切片の SE が NaN の所では、rStats.js は SE を NaN、限界を-Inf と Inf にして警告を出します。x に同順位のある Theil-Sen ではその対を一致対と数え (mcr も多くの場合そうするが、すべてではない)、小数で同じ傾きが多いデータでは同順位を厳密に扱います (mcr の丸めはその一部しか見ない)。重複点を含む再標本の SE は一部しか合わないため、入れ子でない bootstrap-t 区間は拒みます。 | R: mcr |
+| D1305 | 1.35.1 |  | (未訳) **aovEz's warning for subjects removed for a missing response** (1.35.1): rStats.js's warning names the removal; afex's goes on to print the first rows of the removed cases (R's print of a data frame). | R: afex |
+| D1310 | 1.35.1 | `powerFree1wayTest` | (未訳) **powerFree1wayTest's blocks and shifts** (`powerFree1wayTest`, 1.35.1): a strata ratio of 0 (an empty block) is an error, where R computes the power without that block; rStats.js returns the shifts given, where R's result often has no delta (always with more than two groups); and solving for the shift where the power asked for is below the significance level, which only a negative shift reaches, rStats.js searches positive shifts and fails ("f() values at end points not of opposite sign"; a limitation), where R returns a shift. | R: R 本体 |
+| D1316 | 1.35.1 | `tsumTOST` | (未訳) **TOSTER's t tests on constant data or with a second group half given** (`tsumTOST`, 1.35.1): constant data are an error ("data are essentially constant", as t.test), where TOSTER gives infinite or NaN statistics; n2 or sd2 without m2, or paired without m2, is an error, where TOSTER ignores them and tests one sample. | R: TOSTER |
+| D1319 | 1.35.1 |  | (未訳) **The open end of BSDA's one-sided intervals** (1.35.1, documented): BSDA reports NA; rStats.js −Inf or Inf. | R: BSDA |
+| D1323 | 1.35.1 |  | (未訳) **icc, kappamFleiss and partialR with missing ratings** (1.35.1, documented): an error in rStats.js; irr gives NA or stops ("subscript out of bounds"), psych's partial.r uses pairwise complete correlations. | R: irr, psych |
+| D1324 | 1.35.1 | `cronbachAlpha` | (未訳) **R's warnings not given** (`cronbachAlpha`, `grubbsTest`, `propTrendTest`; 1.35.1): psych's alpha of 10000 rows warns "Number of categories should be increased in order to count frequencies" (its table of response frequencies); outliers' Grubbs p-value at G's largest value takes the square root of a rounding residue below 0 ("NaNs produced"); prop.trend.test's internal anova warns "ANOVA F-tests on an essentially perfect fit are unreliable" where the proportions lie on the line of the scores. The values agree; rStats.js does not warn. | 一致度・信頼性・因子分析; R: outliers, psych |
+| D1325 | 1.35.1 | `pageTest` | (未訳) **pageTest with a missing value or one block** (`pageTest`, 1.35.1): PMCMRplus ranks NA as the largest value of its block and stops on one block ("dim(X) must have a positive length"); rStats.js stops on a missing value ("missing or non-finite values are not allowed in a block") and returns NaN for one block (no degrees of freedom). | R: PMCMRplus |
+| D1327 | 1.35.1 |  | (未訳) **williamsTest and tukeyTest with a missing value** (1.35.1): PMCMRplus does not drop it (the statistics of its group, for williamsTest all, are NA); rStats.js drops it, as the other tests. | R: PMCMRplus |
+| D1330 | 1.35.1 |  | (未訳) **pgrubbs and qgrubbs outside their support** (1.35.1): R's pgrubbs at q NaN is 1 and below 0 comes from its formula outside the support (0.5 for n = 3), and qgrubbs at p 0 and 1 is NaN; rStats.js's distribution function is 0 below 0 (G is not negative) and its quantiles at 0 and 1 are the ends of G's support. | R: R 本体 |
+| D1354 | 1.35.1 | `rocTest` | (未訳) **rocTest of two curves with partialAuc** (`rocTest`, 1.35.1): rStats.js applies partialAuc (and refuses it with DeLong's test); pROC's roc.test of two roc objects reuses each curve's own AUC (reuse.auc = TRUE: the curves were made without a partial AUC), so it tests the full AUCs (estimates 0.5 and 0.645 where the partial AUCs are 0.02 and 0.054). | R: pROC |
 
 <a id="design-choice-multiple-comparisons"></a>
 
@@ -1305,6 +1349,7 @@ rStats.js が意図して R と違う: 入出力、既定値、より厳しい�
 | D0888 | 1.28.0 | Shirley-Williams の群はラベルで選びます | R はデータの並び順で先頭の観測を順位付けし直すので、用量の順に並んでいないデータでは NA や 0 になります。並んだデータでは同じ値です。並べ替えの p 値は `setSeed` の後で R の乱数列に従います。 | R: R 本体 |
 | D0889 | 1.28.0 | Williams の臨界値 | は PMCMRplus の値です (Williams の表を出力から読み取ったもの: 自由度 5〜120 と ∞、用量 2〜10、n₀/nᵢ の β による補正、自由度での線形補間)。自由度 1e6 を超えると無限大の自由度の値を使います (R は NA)。Friedman 型の検定の行列の形は、群を "1"、"2"、… と呼びます (R は列の名前)。 | R: PMCMRplus |
 | D0991 | 1.34.0 | すべて同順位の `manyOneUTest` | U 統計量は NaN です。R の single-step の調整 (pmvnorm) は NaN の限界で失敗し ("'lower' not specified or contains NA")、rStats.js はほかの順位の比較と同じく NaN を返します。 | R: PMCMRplus |
+| D1329 | 1.35.1 | `dunnTest` | (未訳) **dunnTest's step-down and step-up adjustments of equal p-values** (`dunnTest`, 1.35.1, documented): dunn.test ranks equal p-values in the order of the comparisons, so they get different adjusted values (0.7327 and 1 for two p-values of 0.3663 with hochberg); rStats.js gives a run of equal p-values its first rank (p-values equal to a few ulps are ranked by those ulps). | R: dunn.test |
 
 <a id="design-choice-effect-sizes-and-power"></a>
 
@@ -1319,6 +1364,9 @@ rStats.js が意図して R と違う: 入出力、既定値、より厳しい�
 | D0664 |  | `sigLevel = 1` の `powerPaired2x2` | 条件付きの裾の確率がちょうど 1/2 になる所で、exact2x2 の値は、境界を含める規則にも含めない規則にも一致しません。rStats.js は裾の確率が `sigLevel / 2` 以下のとき棄却します (上の例で0.9115873521。R は 0.8826434)。 | R: exact2x2 |
 | D0665 |  | 不一致の対が非常にまれな場合の `powerPaired2x2` | `pb = pc = 1e-10`、`npairs = 1000` で、exact2x2 は 2.39e-68 を返します。正確な検出力 (条件付きの二項検定を有理数で計算したもの) は 1.3681730464267324e-45 で、rStats.js はこの値を返します。 | R: exact2x2 |
 | D1078 | 1.35.0 | `ssizePaired2x2` | は R の関数ではありません (exact2x2 には検出力 `powerPaired2x2` しかありません)。正確な検出力が目標に届く最初の n です。検出力は n について単調ではないため (pb 0.3、pc 0.6 で n = 7 が 0.0607、8 が 0.0523)、それより大きな n で目標を下回ることがあります。 | R: exact2x2 |
+| D1307 | 1.35.1 | `hedgesG` | (未訳) **Effect sizes at the edges** (`hedgesG`, `etaSquared` and the others, 1.35.1): Hedges' J of 1 degree of freedom is 0, so R's open side of a one-sided interval is J times an infinity, NaN, where rStats.js keeps it ±Inf; and a term whose stratum has a residual sum of squares of 0 (F infinite) has rStats.js's limits as F grows (1), where effectsize gives NA ("Some CIs could not be estimated due to non-finite F, df, or df_error values."). | R: effectsize |
+| D1311 | 1.35.1 | `powerTTest` | (未訳) **Solving for a quantity the power reaches only in a limit** (`powerTTest`, the pwr functions; 1.35.1): a power of 0 for delta (one-sided) or equal to the level for sd is reached only as delta → −∞ or sd → ∞, and R and rStats.js stop at different ends of their searches; n where the power is reached below n = 2 differs (1.00026 and 1.000007); R returns a negative sd (−1.4e-11) for a negative delta and a one-sided alternative, where rStats.js searches the other way and returns the sd with that power; and where no finite effect size has the power asked for, pwr returns an end of its interval (1e-10, −5) where rStats.js says there is no root. | R: pwr |
+| D1314 | 1.35.1 | `epiSsequb` | (未訳) **epiR's sample sizes and powers** (`epiSsequb`, `epiSssupb`, `epiSsninfb` and the other epiR sample sizes, 1.35.1): a power or alpha outside (0, 1), an r of 0 or less, and a total n of 0 or less or too small for a treatment group of at least one are errors, where epiR returns sizes for power 0, negative sizes or NaN; solving for n without nfractional, rStats.js rounds each group up to an integer, where epiR's sizes are inconsistent (halves such as 454.5, or the control group rounded after r). | R: epiR |
 
 <a id="design-choice-agreement-reliability-and-factor-analysis"></a>
 
@@ -1383,6 +1431,7 @@ rStats.js が意図して R と違う: 入出力、既定値、より厳しい�
 | D0526 |  | クラスターのラベル | 数、文字列、真偽値 (配列、または数の型付き配列) を、当てはめの入力の 1 行に 1 つ与えます (当てはめが欠測値で除いた行はクラスターからも除きます。それ以外の長さは R と同じくエラー)。欠測したラベルも R と同じくエラーです。数のラベルは R の `as.character` と同じく有効数字 15 桁の文字列で比べます(1 と 1 + 2^-52、0.1 + 0.2 と 0.3 は同じクラスター)。G は使った行の中の異なるラベルの数です。R は因子のすべての水準を、使われていないものも数えます。複数のクラスターの次元の交差は、ラベルの組として作ります。R は "_" でつなぐので、("a_b", "c") と ("a", "b_c") が 1 つのクラスターになります。クラスターが 1 つだけなら RangeError (`at least two clusters are needed`) です。R は `non-conformable arrays` で失敗します。 |  |
 | D0529 |  | 悪条件のモデル行列 | 値には、R と同じく当てはめ自身の QR 分解の丸めが入ります (条件数 2e12 のモデル行列で、どちらも厳密な値から最大 1e-3 程度ずれます)。 |  |
 | D1264 | 1.35.1 | `glm` | (未訳) **A power link with a family other than quasi** (`glm`, `geeglm`, `svyglm`; 1.35.1, documented): an error in rStats.js ({ power } is quasi's only); R's families take any link object (power(λ) with λ ≤ 0 is the log link, which geepack fits). | 回帰; R: geepack |
+| D1315 | 1.35.1 | `svyglm` | (未訳) **svyglm with a weight of 0 or missing values** (`svyglm`, 1.35.1): a sampling weight of 0 (an infinite inverse probability) is an error in rStats.js, where survey fits without the row but counts it in n; rStats.js takes the complete rows and n their number, where survey's design keeps every row in its n, so survey's standard errors are √(n²/(n² − 1)) times larger with one row missing. | R: survey |
 
 <a id="design-choice-model-selection"></a>
 
@@ -1395,6 +1444,7 @@ rStats.js が意図して R と違う: 入出力、既定値、より厳しい�
 | D0748 | 1.15.0 |  | lm の規準は RSS の対数から計算するので、応答が 1e±300 でも元のデータと同じ経路になります (R は 1e300 では RSS が溢れて動かず、1e-300 では "AIC is -infinity" で止まります)。応答に大きな共通の値 (1e15) があるとき、rStats.js の規準は丸めたデータの値です (R はそこで 0.4 ずれます)。 | R: R 本体 |
 | D0749 | 1.15.0 | `step` | 重み 0 の行のある gaussian の glm: R の AIC は (その行の log 0 のため) Inf で、R の `step` は動きません。rStats.js の glm はその行を尤度から外すので、探索はその行を除いたデータと同じになります。 | R: R 本体 |
 | D0751 | 1.15.0 | `glm` | このために `glm` に式の入口を足しました (`glm(formula, data, options)`)。式の文法は `lm`・`glmer` と同じです ([モデル式](formulas.md) の呼び出しが使え、binomial の応答は 2 つの列名の `cbind(successes, failures)`、weights と offset は配列か列名)。binomial の応答の文字列は factor として読みます (最初の水準が失敗)。R の `glm` は文字列の応答を受け付けません。 | 一般化線形モデル, 線形モデルと分散分析; R: R 本体 |
+| D1313 | 1.35.1 |  | (未訳) **step, drop1 and add1 with a negative scale or test "LRT" for lm** (1.35.1): a negative scale is an error in rStats.js, where R ignores it for lm and extractAIC of a glm and divides the glm tables' changes of deviance by it; test "LRT" for an lm fit is taken as "Chisq" (as for glm), where R's drop1 and add1 for lm accept only "none", "Chisq" and "F". | R: R 本体 |
 
 <a id="design-choice-regression"></a>
 
@@ -1578,6 +1628,9 @@ rStats.js が意図して R と違う: 入出力、既定値、より厳しい�
 | D1011 | 1.34.1 | `survreg` の表で分散が 0 の行 | (飽和した fit の対数尺度。母数が事象の数と同じ): R は z を -Inf か Inf、p を 0 とします。rStats.js はどちらも NaN です (推定値 / 0 は検定になりません) (1.34.1)。 | R: survival |
 | D0796 | 1.35.0 | method = "NNE" の survivalROC | (1.35.0。それまでは Kaplan-Meier 推定量だけ): 近傍は survivalROC の出力から読んだものです (対称窓はマーカーの尺度で対称で、上端で狭まります。lambda の近傍は Gaussian の重みがアンダーフローしない対象者、\|y − x\| < 27.3 lambda です)。予測時点までにどの近傍にもイベントがないとき TP は NaN です (R は "missing value where TRUE/FALSE needed" で停止します)。負の span、正でない lambda、ほかの窓はエラーです (R は負の span から曲線を返し、ほかは無関係なメッセージで停止します)。span も lambda もなければ method は "KM" です (R の既定の NNE は停止します)。 | R: survivalROC |
 | D1088 | 1.35.1 |  | (未訳) **coxme's `control.iterMax` (R's `iter.max`) of 0 to 4** (1.35.1): both stop the final fit at the estimated variances after that many Newton-Raphson iterations (0: coefficients 0, R's penalized likelihood to all digits) and neither limits the search over the variances by it. The values after 1 to 4 iterations differ: R's final fit starts from its coxph fit's coefficients (rStats.js's from 0) and R's inner iterations stop at a relative change of 1e-8 of the penalized likelihood, so R may report convergence at 2 where rStats.js warns that it ran out. | R: coxme |
+| D1351 | 1.35.1 | `rmst2` | (未訳) **rmst2 with covariates on times near 1e8** (`rmst2`, 1.35.1): R's Poisson fits warn "glm.fit: algorithm did not converge" where the values agree; rStats.js does not warn. |  |
+| D1356 | 1.35.1 | `survSplit` | (未訳) **survSplit on times within rounding error of each other** (`survSplit`, 1.35.1): R merges times and cut points within rounding error first (timefix = TRUE: times near 1e-300, or near 1e8 apart by less than about 1.5); rStats.js splits at the values given (R's result is rStats.js's on the merged times). | R: R 本体 |
+| D1368 | 1.35.1 | `survfit` | (未訳) **survfit's collapse** (`survfit`, 1.35.1): collapse false leaves the rows as they are, where R's collapse is a vector of labels and FALSE one of length 1 ("Wrong length for 'collapse'"); and rStats.js takes one label per data row or per row used where the fit dropped a row with a missing time, where R wants one per row used. | R: R 本体 |
 
 <a id="design-choice-meta-analysis"></a>
 
@@ -1606,6 +1659,14 @@ rStats.js が意図して R と違う: 入出力、既定値、より厳しい�
 | D1058 | 1.35.0 | clubSandwich の robust | (`robustRma` の `clubSandwich`、1.35.0): CR2 推定量 (Pustejovsky and Tipton 2018)、Satterthwaite の自由度、HTZ 検定は rStats.js が自分で計算します。metafor が呼ぶ clubSandwich パッケージは参照のイメージにありません。計算は clubSandwich の手順の説明と論文の恒等式 (CR2 の行列が作業モデルの下で厳密に不偏、自由度が正確なモーメント) で確かめました。クラスタ内の分散が等しい所と 1 推定値のクラスタでは sandwich のvcovCL(type = "HC2") と一致し、そうでない所では sandwich の重み付きの HC2 が別の推定量 (作業モデルの下で不偏でない)のため違います (例で 1 %)。 | R: metafor, sandwich |
 | D1061 | 1.35.0 | rma.mv の空間の range は複数の初期値から | (`rmaMv`、1.35.0): rmaMv は SPEXP・SPGAU・SPLIN・SPRAT・SPSPH の range を 7 つの初期値 (距離の分位、最小の半分、最大の 2 倍) から当てはめ、`control.rhoInit` を与えない限り尤度の最もよいものを残します。metafor は 1 回で、低い局所最大で止まることがあります (dat.maire2019: −202.63。rho.init = 10 なら metafor も −198.17。ヘルプにもあるとおり)。 | R: metafor |
 | D1066 | 1.35.0 | rma.mv の R・dist・sparse | (`rmaMv`、1.35.0): `R` と `dist` の行列の名前は 1 組です (`{ names, values }`。metafor は行名だけ・列名だけも受け、行名と列名の並びが違うと別の当てはめになります)。`sparse` は受け付けて何も変えません (metafor の sparse の当てはめは最適化の許容内で違い、空間の構造では Matrix パッケージの警告が出ます)。乱効果の変数の欠測は metafor と同じくエラーです (1.35.0 より前の rStats.js は水準にしていました)。大圏距離 (`dist = "gcd"`) はありません。距離行列を渡してください。 | R: Matrix, metafor; R の誤り: 疑い |
+| D1335 | 1.35.1 | `rma` | (未訳) **A missing estimate, variance or count in the meta-analysis fits** (`rma` and the meta functions, 1.35.1; as D1057): an error in rStats.js ("NA/NaN/Inf in foreign function call", "One or more counts or times are negative or missing."); metafor leaves the study out with its warning ("1 study with NAs omitted from model fitting."). | R: meta, metafor |
+| D1336 | 1.35.1 | `metareg` | (未訳) **The standard error of tau2 with as many coefficients as studies left** (`metareg`, 1.35.1): where redundant moderators are dropped metafor's standard error of tau2 is NA; rStats.js's is the inverse of the information. | R: metafor |
+| D1337 | 1.35.1 | `metabin` | (未訳) **One study** (`metabin`, `rma` with GENQ or GENQM; 1.35.1): rStats.js needs two studies after a missing count, where metafor's fit fails ("Number of parameters to be estimated is larger than the number of observations") and meta reports the common-effect fit as the random one; GENQ and GENQM without weights are an error also for one study, where metafor fits the single study before it asks for the weights. | R: meta, metafor |
+| D1338 | 1.35.1 | `metabin` | (未訳) **Warnings of R's own machinery** (`metabin`, `rmaMv`; 1.35.1): R's glm warns "algorithm did not converge" for a study of 5000 with 90 % events beside small ones where the values agree, and with sparse = TRUE the Matrix package warns "Setting class(x) to multiple strings ..." about R's own objects; rStats.js gives neither. | R: Matrix |
+| D1341 | 1.35.1 | `predictRmaMv` | (未訳) **A singular cluster-robust covariance in rma.mv's predictions** (`predictRmaMv` with robust, 1.35.1): where the residuals are 0 or nearly (constant or tied effects) metafor warns and its standard errors are NA; rStats.js gives the (near) zero ones. | R: metafor |
+| D1344 | 1.35.1 | `rmaMv` | (未訳) **A CS correlation below −1/(J − 1)** (`rmaMv`, `confintRmaMv`; 1.35.1): rStats.js keeps it at or above −1/(J − 1) (G positive semi-definite); metafor takes any rho in [−1, 1] while the marginal covariance stays positive definite, so its lower bound can be −1, and near the boundary its search stops elsewhere (−0.288 where the profile at −0.3 is still above the cut). | R: metafor |
+| D1347 | 1.35.1 | `netmeta` | (未訳) **netmeta's preset tau2 negative or NaN** (`netmeta`, 1.35.1): an error in rStats.js ("Argument 'tau2' must be larger equal 0."); R's tau.preset is tau, so the square root of a negative tau2 is NaN, which R takes as tau 0 (the random effects those of the common ones). | R: netmeta |
+| D1348 | 1.35.1 | `netconnection` | (未訳) **netconnection's order of the treatments** (`netconnection`, 1.35.1): rStats.js lists the treatments sorted; netmeta orders those of a disconnected network by subnetwork. | R: netmeta |
 
 <a id="design-choice-estimated-marginal-means"></a>
 
@@ -2200,6 +2261,16 @@ rStats.js にない R の機能。
 | 番号 | 版 | 対象 | 違い | 関連 |
 |---|---|---|---|---|
 | D0993 | 1.34.0 | 分離した群 (または各群 1 観測) の free1way | 推定値は無限大で、R も rStats.js も任意の大きな値で止まります (試験のケースで 47.6 と 50.1。R は "NA/NaN function evaluation"、rStats.js は独自の警告)。2 観測では R の Hessian が特異になり失敗します ("system is exactly singular")。 | R: free1way |
+| D1308 | 1.35.1 | `lmInfluence` | (未訳) **Data of 1e8 with spreads of 1e-6 or a few units** (`lmInfluence`, `glmInfluence`, `tsumTOST` and the others, 1.35.1): the design, the residuals or the rounding of the means are at the limit of the doubles, and R's QR and long double sums and rStats.js's round differently (a t of −0.49908 in both where the exact one is −0.48245). | 一般化線形モデル, 線形モデルと分散分析 |
+
+<a id="note-agreement-reliability-and-factor-analysis"></a>
+
+### 一致度・信頼性・因子分析
+
+| 番号 | 版 | 対象 | 違い | 関連 |
+|---|---|---|---|---|
+| D1331 | 1.35.1 | `omega` | (未訳) **omega of a correlation matrix that is not positive definite** (`omega`, 1.35.1): with fewer observations than items psych smooths the matrix and its minres fit is ill-determined there; R's values differ from rStats.js's by 1e-5 to 1e-2, with R's notes and warnings of its own. | R: psych |
+| D1364 | 1.35.1 | `mcreg` | (未訳) **Deming regression with a negative error ratio** (`mcreg`, 1.35.1): the ratio has no meaning; mcr and rStats.js both return Deming fits, which differ (rStats.js may make it an error, as D0401). | R: mcr |
 
 <a id="note-generalized-linear-models"></a>
 
@@ -2236,6 +2307,16 @@ rStats.js にない R の機能。
 | 番号 | 版 | 対象 | 違い | 関連 |
 |---|---|---|---|---|
 | D0987 | 1.34.0 | 上に有界でない尤度 | (`tobit`・`survreg` で非打ち切りが 1 つ、ほかは片側の打ち切り): どちらも "Ran out of iterations and did not converge" と警告します。R は 30 回反復し、rStats.js は Newton の一歩が作れない所で止まるので、推定値 (止まった所) は違います。 | 回帰; R: AER, survival |
+| D1362 | 1.35.1 | `timeROCConfint` | (未訳) **The simultaneous band of time-dependent AUCs where the marker separates the cases** (`timeROCConfint`, 1.35.1): at a time with AUC 1 or 0 the standard error is 0 up to rounding, so the band's quantile C.alpha takes a ratio 0/0, rounding noise in both (2.84 in R, 7.32 in rStats.js), or R stops where every standard error is exactly 0 ("missing values and NaN's not allowed if 'na.rm' is FALSE"). | R: R 本体 |
+
+<a id="note-meta-analysis"></a>
+
+### メタ分析
+
+| 番号 | 版 | 対象 | 違い | 関連 |
+|---|---|---|---|---|
+| D1345 | 1.35.1 | `rmaMv` | (未訳) **rma.mv fits that the data do not determine** (`rmaMv`, `profileRmaMv`, `confintRmaMv`; 1.35.1): with two inner terms on the same studies the likelihood is flat in the split between them (the same log-likelihood for rho from −0.9 to 0.276), so the estimates and intervals are each optimiser's; and with an outlier the likelihood of a CS model can rise sharply near rho = −1/(J − 1) above the maximum both fits reach (both are the same local maximum), so the refits of the profile reach that ridge or not and the upper bounds differ. |  |
+| D1349 | 1.35.1 | `netleague` | (未訳) **netleague's −0.00** (`netleague`, 1.35.1): an estimate that rounds to 0 is "-0.00" in one and "0.00" in the other (the sign of a difference near 1e-17). |  |
 
 <a id="note-causal-inference"></a>
 

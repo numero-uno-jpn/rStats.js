@@ -785,6 +785,202 @@
       ]
     },
     {
+      "id": "D1346",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Time series and meta-analysis (1.20.0)",
+          "Scale"
+        ],
+        "ja": [
+          "時系列とメタ分析 (1.20.0)",
+          "尺度"
+        ]
+      },
+      "version": "1.35.1",
+      "text": {
+        "en": "- **netmeta with a missing contrast of a multi-arm study** (`netmeta`, 1.35.1): R fails inside (\"object 'allstudies' not found\"); rStats.js leaves the contrast out with netmeta's warning, as for a two-arm study.",
+        "ja": "- (未訳) **netmeta with a missing contrast of a multi-arm study** (`netmeta`, 1.35.1): R fails inside (\"object 'allstudies' not found\"); rStats.js leaves the contrast out with netmeta's warning, as for a two-arm study."
+      },
+      "functions": [
+        "netmeta"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-fails",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/fuzz1351-tests-Cnet.json"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-06"
+      },
+      "notes": "",
+      "tags": [
+        "area:meta-analysis",
+        "pkg:netmeta",
+        "topic:missing",
+        "topic:output"
+      ]
+    },
+    {
+      "id": "D1347",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Time series and meta-analysis (1.20.0)",
+          "Scale"
+        ],
+        "ja": [
+          "時系列とメタ分析 (1.20.0)",
+          "尺度"
+        ]
+      },
+      "version": "1.35.1",
+      "text": {
+        "en": "- **netmeta's preset tau2 negative or NaN** (`netmeta`, 1.35.1): an error in rStats.js (\"Argument 'tau2' must be larger equal 0.\"); R's tau.preset is tau, so the square root of a negative tau2 is NaN, which R takes as tau 0 (the random effects those of the common ones).",
+        "ja": "- (未訳) **netmeta's preset tau2 negative or NaN** (`netmeta`, 1.35.1): an error in rStats.js (\"Argument 'tau2' must be larger equal 0.\"); R's tau.preset is tau, so the square root of a negative tau2 is NaN, which R takes as tau 0 (the random effects those of the common ones)."
+      },
+      "functions": [
+        "netmeta"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/fuzz1351-tests-Cnet.json"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-06"
+      },
+      "notes": "",
+      "tags": [
+        "area:meta-analysis",
+        "pkg:netmeta",
+        "topic:interface",
+        "topic:random",
+        "topic:validation"
+      ]
+    },
+    {
+      "id": "D1348",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Time series and meta-analysis (1.20.0)",
+          "Scale"
+        ],
+        "ja": [
+          "時系列とメタ分析 (1.20.0)",
+          "尺度"
+        ]
+      },
+      "version": "1.35.1",
+      "text": {
+        "en": "- **netconnection's order of the treatments** (`netconnection`, 1.35.1): rStats.js lists the treatments sorted; netmeta orders those of a disconnected network by subnetwork.",
+        "ja": "- (未訳) **netconnection's order of the treatments** (`netconnection`, 1.35.1): rStats.js lists the treatments sorted; netmeta orders those of a disconnected network by subnetwork."
+      },
+      "functions": [
+        "netconnection"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/check1351-cnet-log.md"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-06"
+      },
+      "notes": "",
+      "tags": [
+        "area:meta-analysis",
+        "pkg:netmeta"
+      ]
+    },
+    {
+      "id": "D1349",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Time series and meta-analysis (1.20.0)",
+          "Scale"
+        ],
+        "ja": [
+          "時系列とメタ分析 (1.20.0)",
+          "尺度"
+        ]
+      },
+      "version": "1.35.1",
+      "text": {
+        "en": "- **netleague's −0.00** (`netleague`, 1.35.1): an estimate that rounds to 0 is \"-0.00\" in one and \"0.00\" in the other (the sign of a difference near 1e-17).",
+        "ja": "- (未訳) **netleague's −0.00** (`netleague`, 1.35.1): an estimate that rounds to 0 is \"-0.00\" in one and \"0.00\" in the other (the sign of a difference near 1e-17)."
+      },
+      "functions": [
+        "netleague"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "note",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/fuzz1351-tests-Cnet.json"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-06"
+      },
+      "notes": "",
+      "tags": [
+        "area:meta-analysis"
+      ]
+    },
+    {
       "id": "D0810",
       "kind": "item",
       "section": {

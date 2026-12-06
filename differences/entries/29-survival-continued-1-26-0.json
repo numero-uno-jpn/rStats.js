@@ -384,6 +384,100 @@
       ]
     },
     {
+      "id": "D1356",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Survival, continued (1.26.0)"
+        ],
+        "ja": [
+          "生存時間解析の続き (1.26.0)"
+        ]
+      },
+      "version": "1.35.1",
+      "text": {
+        "en": "- **survSplit on times within rounding error of each other** (`survSplit`, 1.35.1): R merges times and cut points within rounding error first (timefix = TRUE: times near 1e-300, or near 1e8 apart by less than about 1.5); rStats.js splits at the values given (R's result is rStats.js's on the merged times).",
+        "ja": "- (未訳) **survSplit on times within rounding error of each other** (`survSplit`, 1.35.1): R merges times and cut points within rounding error first (timefix = TRUE: times near 1e-300, or near 1e8 apart by less than about 1.5); rStats.js splits at the values given (R's result is rStats.js's on the merged times)."
+      },
+      "functions": [
+        "survSplit"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/fuzz1351-tests-Csurv.json"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-06"
+      },
+      "notes": "",
+      "tags": [
+        "area:survival-analysis",
+        "pkg:base-r",
+        "topic:overflow"
+      ]
+    },
+    {
+      "id": "D1357",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Survival, continued (1.26.0)"
+        ],
+        "ja": [
+          "生存時間解析の続き (1.26.0)"
+        ]
+      },
+      "version": "1.35.1",
+      "text": {
+        "en": "- **survSplit's event of a row with a missing time** (`survSplit`, 1.35.1): R's event there is 0 or the row's status from one call to the next of the same call; rStats.js keeps the status.",
+        "ja": "- (未訳) **survSplit's event of a row with a missing time** (`survSplit`, 1.35.1): R's event there is 0 or the row's status from one call to the next of the same call; rStats.js keeps the status."
+      },
+      "functions": [
+        "survSplit"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-bug",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "suspected",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "briefs/check-1.35.1/p3u-done.ja.md"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-06"
+      },
+      "notes": "",
+      "tags": [
+        "area:survival-analysis",
+        "pkg:base-r",
+        "topic:missing"
+      ]
+    },
+    {
       "id": "D0872",
       "kind": "item",
       "section": {
@@ -472,6 +566,287 @@
         "pkg:coxme",
         "topic:overflow",
         "topic:scale"
+      ]
+    },
+    {
+      "id": "D1350",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Survival, continued (1.26.0)"
+        ],
+        "ja": [
+          "生存時間解析の続き (1.26.0)"
+        ]
+      },
+      "version": "1.35.1",
+      "text": {
+        "en": "- **rmst2 with covariates on tied times** (`rmst2`, 1.35.1): R stops where every time is equal (\"incorrect number of dimensions\") or where a censoring time equals an event time in the same arm (\"invalid 'times' argument\"; with the ties broken by 0.01/n R gives a value); rStats.js gives the fit.",
+        "ja": "- (未訳) **rmst2 with covariates on tied times** (`rmst2`, 1.35.1): R stops where every time is equal (\"incorrect number of dimensions\") or where a censoring time equals an event time in the same arm (\"invalid 'times' argument\"; with the ties broken by 0.01/n R gives a value); rStats.js gives the fit."
+      },
+      "functions": [
+        "rmst2"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-fails",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/check1351-p3w-rmst2.txt"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-06"
+      },
+      "notes": "",
+      "tags": [
+        "area:survival-analysis",
+        "pkg:base-r",
+        "topic:interface",
+        "topic:ties"
+      ]
+    },
+    {
+      "id": "D1351",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Survival, continued (1.26.0)"
+        ],
+        "ja": [
+          "生存時間解析の続き (1.26.0)"
+        ]
+      },
+      "version": "1.35.1",
+      "text": {
+        "en": "- **rmst2 with covariates on times near 1e8** (`rmst2`, 1.35.1): R's Poisson fits warn \"glm.fit: algorithm did not converge\" where the values agree; rStats.js does not warn.",
+        "ja": "- (未訳) **rmst2 with covariates on times near 1e8** (`rmst2`, 1.35.1): R's Poisson fits warn \"glm.fit: algorithm did not converge\" where the values agree; rStats.js does not warn."
+      },
+      "functions": [
+        "rmst2"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/check1351-p3w-rmst1.txt"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-06"
+      },
+      "notes": "",
+      "tags": [
+        "area:survival-analysis",
+        "topic:convergence"
+      ]
+    },
+    {
+      "id": "D1360",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Survival, continued (1.26.0)"
+        ],
+        "ja": [
+          "生存時間解析の続き (1.26.0)"
+        ]
+      },
+      "version": "1.35.1",
+      "text": {
+        "en": "- **tmerge's cumevent and options** (`tmerge`, 1.35.1): R's cumevent counts the events at or before a subject's start, which its help page says are discarded (and event() ignores); and a later call with options = list() on data whose first call renamed tstart or tstop stops (\"id2 and y2 have different lengths\"). rStats.js leaves those events out and takes the call.",
+        "ja": "- (未訳) **tmerge's cumevent and options** (`tmerge`, 1.35.1): R's cumevent counts the events at or before a subject's start, which its help page says are discarded (and event() ignores); and a later call with options = list() on data whose first call renamed tstart or tstop stops (\"id2 and y2 have different lengths\"). rStats.js leaves those events out and takes the call."
+      },
+      "functions": [
+        "tmerge"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-bug",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "suspected",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/check1351-p3w-cumevent1.txt",
+        "experiments/check1351-p3w-cumevent2.txt"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-06"
+      },
+      "notes": "",
+      "tags": [
+        "area:survival-analysis",
+        "pkg:base-r",
+        "topic:interface"
+      ]
+    },
+    {
+      "id": "D1361",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Survival, continued (1.26.0)"
+        ],
+        "ja": [
+          "生存時間解析の続き (1.26.0)"
+        ]
+      },
+      "version": "1.35.1",
+      "text": {
+        "en": "- **Differences near 1e300 in the survival summaries** (1.35.1): R's standard deviation overflows (limits −Inf, Inf and NaN); rStats.js's is finite.",
+        "ja": "- (未訳) **Differences near 1e300 in the survival summaries** (1.35.1): R's standard deviation overflows (limits −Inf, Inf and NaN); rStats.js's is finite."
+      },
+      "functions": [],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-fails",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/fuzz1351-tests-Csurv.json"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-06"
+      },
+      "notes": "",
+      "tags": [
+        "area:survival-analysis",
+        "pkg:survival",
+        "topic:overflow"
+      ]
+    },
+    {
+      "id": "D1367",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Survival, continued (1.26.0)"
+        ],
+        "ja": [
+          "生存時間解析の続き (1.26.0)"
+        ]
+      },
+      "version": "1.35.1",
+      "text": {
+        "en": "- **survfit's restricted mean with a numeric rmean below the first time** (`survfit`, 1.35.1): survival stops (\"Truncation point for the mean time in state is < smallest survival\"); rStats.js gives the restricted mean up to it (the area of the curve at 1).",
+        "ja": "- (未訳) **survfit's restricted mean with a numeric rmean below the first time** (`survfit`, 1.35.1): survival stops (\"Truncation point for the mean time in state is < smallest survival\"); rStats.js gives the restricted mean up to it (the area of the curve at 1)."
+      },
+      "functions": [
+        "survfit"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-fails",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/fuzz1351-tests-surv.json"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-06"
+      },
+      "notes": "",
+      "tags": [
+        "area:survival-analysis",
+        "pkg:survival"
+      ]
+    },
+    {
+      "id": "D1368",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Survival, continued (1.26.0)"
+        ],
+        "ja": [
+          "生存時間解析の続き (1.26.0)"
+        ]
+      },
+      "version": "1.35.1",
+      "text": {
+        "en": "- **survfit's collapse** (`survfit`, 1.35.1): collapse false leaves the rows as they are, where R's collapse is a vector of labels and FALSE one of length 1 (\"Wrong length for 'collapse'\"); and rStats.js takes one label per data row or per row used where the fit dropped a row with a missing time, where R wants one per row used.",
+        "ja": "- (未訳) **survfit's collapse** (`survfit`, 1.35.1): collapse false leaves the rows as they are, where R's collapse is a vector of labels and FALSE one of length 1 (\"Wrong length for 'collapse'\"); and rStats.js takes one label per data row or per row used where the fit dropped a row with a missing time, where R wants one per row used."
+      },
+      "functions": [
+        "survfit"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/fuzz1351-tests-surv.json"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-06"
+      },
+      "notes": "",
+      "tags": [
+        "area:survival-analysis",
+        "pkg:base-r",
+        "topic:missing",
+        "topic:output"
       ]
     },
     {

@@ -145,13 +145,13 @@ const KNOWN: KnownFuzz[] = [
   {
     fn: "free1way",
     when: (c) => c.r.error === undefined && c.r.warnings.some((w) => /^unsuccessful optimisation in free1way/.test(w)) && (tryFit(c)?.logLik ?? -Infinity) > RNUM((c.r.value as Any).logLik)[0]! + 1e-6,
-    reason: "NEW-fw-4: R's Newton iterations fail (\"unsuccessful optimisation in free1way: step size ... has reduced below minstepsize\") and stop below the maximum, at the start (coefficients 0) with a weight of 1e8 (check: rStats.js's log-likelihood is higher than R's)",
+    reason: "D1321 (NEW-fw-4): R's Newton iterations fail (\"unsuccessful optimisation in free1way: step size ... has reduced below minstepsize\") and stop below the maximum, at the start (coefficients 0) with a weight of 1e8 (check: rStats.js's log-likelihood is higher than R's)",
   },
   // the exact test with censored responses: R fails where rStats.js gives the asymptotic one with R's own warning
   {
     fn: "free1way",
     when: (c) => c.opts.exact === true && c.r.error === "invalid 'times' argument" && [c.opts.event].flat().some((e) => e === false) && tryFit(c)?.warnings.includes("cannot compute exact permutation distribution in free1way") === true,
-    reason: "NEW-fw-3: exact = TRUE with censored responses: R stops (\"invalid 'times' argument\", experiments/check1351-p3t-fwtimes1.txt) where the exact distribution is not available; rStats.js warns \"cannot compute exact permutation distribution in free1way\" (as R for three groups) and uses the asymptotic one (check: rStats.js's warning)",
+    reason: "D1321 (NEW-fw-3): exact = TRUE with censored responses: R stops (\"invalid 'times' argument\", experiments/check1351-p3t-fwtimes1.txt) where the exact distribution is not available; rStats.js warns \"cannot compute exact permutation distribution in free1way\" (as R for three groups) and uses the asymptotic one (check: rStats.js's warning)",
   },
   // a block without steps (one class of events, censored times before it): R fails, rStats.js leaves the block out
   {
@@ -164,7 +164,7 @@ const KNOWN: KnownFuzz[] = [
       const b = strs(c.input.blocks ?? c.opts.blocks);
       return f.nBlocks < new Set(b.filter((_, i) => !Number.isNaN(y[i]!) && w[i]! > 0)).size;
     },
-    reason: "NEW-fw-5: blocks of which one has no steps (its events in one class, censored times only before them): R stops (\"argument must be coercible to non-negative integer\", warning \"first element used of 'length.out' argument\"); rStats.js leaves the block out, as it carries no information on the shifts (check: rStats.js's fit has fewer blocks than the data)",
+    reason: "D1321 (NEW-fw-5): blocks of which one has no steps (its events in one class, censored times only before them): R stops (\"argument must be coercible to non-negative integer\", warning \"first element used of 'length.out' argument\"); rStats.js leaves the block out, as it carries no information on the shifts (check: rStats.js's fit has fewer blocks than the data)",
   },
   // fractional weights: R's Monte Carlo permutations need integer counts
   {
@@ -173,9 +173,9 @@ const KNOWN: KnownFuzz[] = [
     reason: "D0941: fractional weights work in rStats.js; R's Monte Carlo permutation p-value (B > 0) fails on them (\"arguments 'r' and 'c' must have the same sums\"; check: a weight is not an integer)",
   },
   // R's optimiser warns at an estimate that agrees with rStats.js's
-  { fn: "free1way", when: agreesBut, reason: "NEW-fw-1: R's optimiser warns (\"NA/NaN function evaluation\", \"unsuccessful optimisation in free1way: ...\") at an estimate that agrees with rStats.js's (check: the case agrees without those warnings)" },
-  { fn: "summary.free1way", when: agreesBut, reason: "NEW-fw-1: R's optimiser warns at an estimate that agrees with rStats.js's (check: the case agrees without those warnings)" },
-  { fn: "confint.free1way", when: agreesBut, reason: "NEW-fw-1: R's optimiser warns at an estimate that agrees with rStats.js's (check: the case agrees without those warnings)" },
+  { fn: "free1way", when: agreesBut, reason: "D1322 (NEW-fw-1): R's optimiser warns (\"NA/NaN function evaluation\", \"unsuccessful optimisation in free1way: ...\") at an estimate that agrees with rStats.js's (check: the case agrees without those warnings)" },
+  { fn: "summary.free1way", when: agreesBut, reason: "D1322 (NEW-fw-1): R's optimiser warns at an estimate that agrees with rStats.js's (check: the case agrees without those warnings)" },
+  { fn: "confint.free1way", when: agreesBut, reason: "D1322 (NEW-fw-1): R's optimiser warns at an estimate that agrees with rStats.js's (check: the case agrees without those warnings)" },
   // the likelihood ratio and Rao intervals: R's root finder stops earlier
   {
     fn: "confint.free1way",
@@ -196,7 +196,7 @@ const KNOWN: KnownFuzz[] = [
       };
       return js.every((lim, i) => lim.every((v, s) => Math.abs(g(i, v)) <= Math.abs(g(i, r[2 * i + s]!))));
     },
-    reason: "NEW-fw-2: the likelihood ratio and Rao intervals: R's limits are about 1e-6 from rStats.js's, which are closer to the roots (check: the statistic less the quantile is smaller at rStats.js's limits)",
+    reason: "D1322 (NEW-fw-2): the likelihood ratio and Rao intervals: R's limits are about 1e-6 from rStats.js's, which are closer to the roots (check: the statistic less the quantile is smaller at rStats.js's limits)",
   },
 ];
 

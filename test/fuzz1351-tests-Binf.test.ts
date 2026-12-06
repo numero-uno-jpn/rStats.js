@@ -101,7 +101,7 @@ const KNOWN: KnownFuzz[] = Object.keys(CALLS).flatMap((fn): KnownFuzz[] => [
   { fn, when: (c) => squaresOut(axisVar(c)), reason: "D0275: lm and glm on data around 1e±150 and beyond: R's squares overflow or underflow (coefficients' changes 0 or 1e285, NaN measures); rStats.js scales (check: the squares of the varied variable's deviations leave the doubles)" },
   ...(LM.includes(fn) ? [{ fn, when: (c: FuzzCase) => exactLm(c), reason: "D0975, D0892: an exact fit (a constant response, or the residual sum of squares at rounding level) or one residual degree of freedom: the measures are ratios of rounding residue in R; rStats.js's residue is 1e-32 (sigma(i) NaN or 0) (check: the fit's rss or residual df)" }] : []),
   ...(["glm.influence", "glm.dfbeta", "glm.dfbetas", "glm.influence.measures"].includes(fn) ? [{ fn, when: hatOneOrDf1, reason: "D0893, D0892: a row of leverage 1 (a factor level or covariate value met once): rStats.js's sigma(i) is s, R's sqrt(d / (d - 1)) s, and the measures that need it follow; with one residual degree of freedom rStats.js's are NaN (check: a leverage of 1 or one residual df)" }] : []),
-  ...(fn === "glm.dfbeta" || fn === "glm.influence.measures" ? [{ fn, when: (c: FuzzCase) => offsetIll(axisVar(c)), reason: "NEW-Binf-1 (ill-conditioned, both inexact): the varied variable is 1e8 plus values of a few units (its spread below 1e-6 of its size): the design (glm) or the residuals (lm) are at the limit of the doubles and R's QR and rStats.js's least squares round differently (check: the spread below 1e-6 of the mean)" }] : []),
+  ...(fn === "glm.dfbeta" || fn === "glm.influence.measures" ? [{ fn, when: (c: FuzzCase) => offsetIll(axisVar(c)), reason: "D1308 (NEW-Binf-1, ill-conditioned, both inexact): the varied variable is 1e8 plus values of a few units (its spread below 1e-6 of its size): the design (glm) or the residuals (lm) are at the limit of the doubles and R's QR and rStats.js's least squares round differently (check: the spread below 1e-6 of the mean)" }] : []),
   ...(fn === "glm.dfbeta" || fn === "glm.influence.measures"
     ? [
         { fn, when: (c: FuzzCase) => c.r.warnings.some((w) => /fitted probabilities numerically 0 or 1|algorithm did not converge|no observations informative/.test(w)), reason: "D0517: separation or no convergence: the estimates are where the iterations stopped (hat values near 1, dfbeta of 1e14 in R; rStats.js's at its own stopping point) (check: R's glm.fit warning)" },
@@ -109,7 +109,7 @@ const KNOWN: KnownFuzz[] = Object.keys(CALLS).flatMap((fn): KnownFuzz[] => [
     : []),
   ...(fn === "glm.influence" || fn === "glm.dfbeta"
     ? [
-        { fn, when: (c: FuzzCase) => constant(axisVar(c)), reason: "NEW-Binf-2 (r-fails): a constant covariate (aliased with the intercept): R's influence functions of the glm fail (\"NA/NaN/Inf in foreign function call\") or give the leverage-1 sigma; rStats.js leaves the aliased column out (check: x1 constant)" },
+        { fn, when: (c: FuzzCase) => constant(axisVar(c)), reason: "D1309 (NEW-Binf-2, r-fails): a constant covariate (aliased with the intercept): R's influence functions of the glm fail (\"NA/NaN/Inf in foreign function call\") or give the leverage-1 sigma; rStats.js leaves the aliased column out (check: x1 constant)" },
       ]
     : []),
   ...(fn === "glm.dfbetas"

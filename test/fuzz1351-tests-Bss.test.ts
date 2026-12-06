@@ -62,9 +62,9 @@ const KNOWN: KnownFuzz[] = EPI.flatMap((fn): KnownFuzz[] => [
   {
     fn,
     when: (c) => (c.opts.power !== undefined && !(num1(c.opts.power) > 0 && num1(c.opts.power) < 1)) || !(r1(c) > 0) || (c.opts.alpha !== undefined && !(num1(c.opts.alpha) > 0 && num1(c.opts.alpha) < 1)),
-    reason: "NEW-Bss-1 (deliberate): a power outside (0, 1), an r of 0 or less and an alpha outside (0, 1) are errors; epiR computes with them (a size for power 0, negative sizes, NaN) (check: the options)",
+    reason: "D1314 (NEW-Bss-1, deliberate): a power outside (0, 1), an r of 0 or less and an alpha outside (0, 1) are errors; epiR computes with them (a size for power 0, negative sizes, NaN) (check: the options)",
   },
-  { fn, when: (c) => nGiven(c) && num1(c.opts.n) / (1 + r1(c)) * r1(c) < 1 + 1e-9 && c.r.error === undefined, reason: "NEW-Bss-2 (deliberate): a total n of 0 or less, or one too small for a treatment group of at least one, is an error; epiR returns negative group sizes and NaN or negative powers (check: n r / (1 + r) below 1)" },
+  { fn, when: (c) => nGiven(c) && num1(c.opts.n) / (1 + r1(c)) * r1(c) < 1 + 1e-9 && c.r.error === undefined, reason: "D1314 (NEW-Bss-2, deliberate): a total n of 0 or less, or one too small for a treatment group of at least one, is an error; epiR returns negative group sizes and NaN or negative powers (check: n r / (1 + r) below 1)" },
   ...(fn === "epi.ssequb" || fn === "epi.ssequc"
     ? [
         { fn, when: (c: FuzzCase) => nGiven(c) && !equality(c) && only(c, ["power"]), reason: "D0658: equivalence power: epiR's can be negative and does not follow the TOST's (for proportions not its means version); rStats.js's is the probability that both one-sided tests reject (check: n given, equivalence, only the power differs)" },
@@ -82,7 +82,7 @@ const KNOWN: KnownFuzz[] = EPI.flatMap((fn): KnownFuzz[] => [
           const js = (CALLS[c.fn]!.call(c.input, camelOptions(c.opts, true)) as Any)[k] as number;
           return Math.abs(js - num1((c.r.value as Any)[k])) <= 1.5;
         }),
-        reason: "NEW-Bss-3 (deliberate, the comment in src/htest/sampleSize.ts): solving for n without nfractional, rStats.js rounds each group up to an integer; epiR's sizes are inconsistent (halves such as 454.5, or the control group rounded after r) (check: n solved, only the sizes differ, by at most 1.5)",
+        reason: "D1314 (NEW-Bss-3, deliberate, the comment in src/htest/sampleSize.ts): solving for n without nfractional, rStats.js rounds each group up to an integer; epiR's sizes are inconsistent (halves such as 454.5, or the control group rounded after r) (check: n solved, only the sizes differ, by at most 1.5)",
       } as KnownFuzz,
       ]
     : []),

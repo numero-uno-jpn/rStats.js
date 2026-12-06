@@ -690,6 +690,59 @@
       }
     },
     {
+      "id": "D1308",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Deliberate differences",
+          "General"
+        ],
+        "ja": [
+          "意図的な違い",
+          "全般"
+        ]
+      },
+      "version": "1.35.1",
+      "text": {
+        "en": "- **Data of 1e8 with spreads of 1e-6 or a few units** (`lmInfluence`, `glmInfluence`, `tsumTOST` and the others, 1.35.1): the design, the residuals or the rounding of the means are at the limit of the doubles, and R's QR and long double sums and rStats.js's round differently (a t of −0.49908 in both where the exact one is −0.48245).",
+        "ja": "- (未訳) **Data of 1e8 with spreads of 1e-6 or a few units** (`lmInfluence`, `glmInfluence`, `tsumTOST` and the others, 1.35.1): the design, the residuals or the rounding of the means are at the limit of the doubles, and R's QR and long double sums and rStats.js's round differently (a t of −0.49908 in both where the exact one is −0.48245)."
+      },
+      "functions": [
+        "glmInfluence",
+        "lmInfluence",
+        "tsumTOST"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "note",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/fuzz1351-tests-Binf.json",
+        "experiments/fuzz1351-tests-Btt.json"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-06"
+      },
+      "notes": "",
+      "tags": [
+        "area:generalized-linear-models",
+        "area:hypothesis-tests",
+        "area:linear-models-and-anova",
+        "topic:scale"
+      ]
+    },
+    {
       "id": "D1147",
       "kind": "item",
       "section": {
@@ -3917,6 +3970,107 @@
       ]
     },
     {
+      "id": "D1304",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Deliberate differences",
+          "Hypothesis tests"
+        ],
+        "ja": [
+          "意図的な違い",
+          "仮説検定"
+        ]
+      },
+      "version": "1.35.1",
+      "text": {
+        "en": "- **aovEz on a response far from 1** (`aovEz`, 1.35.1; as D0733): car and afex fail (\"infinite or missing values in 'x'\" near 1e300, \"residual sum of squares is 0\") or judge with absolute tolerances (an exact scaling by 2^-20 gives R's uncorrected df 2 for rStats.js's GG-corrected 1.53; near 1e-300 R's F is NaN); rStats.js's results are those of the response rescaled, and its check of a zero residual is relative.",
+        "ja": "- (未訳) **aovEz on a response far from 1** (`aovEz`, 1.35.1; as D0733): car and afex fail (\"infinite or missing values in 'x'\" near 1e300, \"residual sum of squares is 0\") or judge with absolute tolerances (an exact scaling by 2^-20 gives R's uncorrected df 2 for rStats.js's GG-corrected 1.53; near 1e-300 R's F is NaN); rStats.js's results are those of the response rescaled, and its check of a zero residual is relative."
+      },
+      "functions": [
+        "aovEz"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-fails",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/check1351-baovez-log.md"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-06"
+      },
+      "notes": "",
+      "tags": [
+        "area:linear-models-and-anova",
+        "pkg:afex",
+        "pkg:car",
+        "topic:convergence",
+        "topic:missing",
+        "topic:overflow"
+      ]
+    },
+    {
+      "id": "D1305",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Deliberate differences",
+          "Hypothesis tests"
+        ],
+        "ja": [
+          "意図的な違い",
+          "仮説検定"
+        ]
+      },
+      "version": "1.35.1",
+      "text": {
+        "en": "- **aovEz's warning for subjects removed for a missing response** (1.35.1): rStats.js's warning names the removal; afex's goes on to print the first rows of the removed cases (R's print of a data frame).",
+        "ja": "- (未訳) **aovEz's warning for subjects removed for a missing response** (1.35.1): rStats.js's warning names the removal; afex's goes on to print the first rows of the removed cases (R's print of a data frame)."
+      },
+      "functions": [],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/check1351-baovez-log.md"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-06"
+      },
+      "notes": "",
+      "tags": [
+        "area:hypothesis-tests",
+        "pkg:afex",
+        "topic:interface",
+        "topic:missing",
+        "topic:output"
+      ]
+    },
+    {
       "id": "D0458",
       "kind": "item",
       "section": {
@@ -6815,6 +6969,467 @@
       ]
     },
     {
+      "id": "D1366",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Deliberate differences",
+          "Hypothesis tests"
+        ],
+        "ja": [
+          "意図的な違い",
+          "仮説検定"
+        ]
+      },
+      "version": "1.35.1",
+      "text": {
+        "en": "- **TOSTER's bootstrap and Wilcoxon tests where R stops or does not converge** (`bootTTOST`, `wilcoxTOST`; 1.35.1): TOSTER stops (\"'mu' must be a single number\" with eqbound_type SMD, \"'partial' index 0 outside bounds\" in its quantiles, \"missing values and NaN's not allowed\", \"missing value where TRUE/FALSE needed\"), and on data of about 1e300 with zeros and ties the root search of R's normal-approximation interval (absolute tolerance 1e-4) does not converge in 1000 iterations and stops anywhere near the jump at 0 (a limit −2.46e58 where at scale 1 it is 8.8e-5); rStats.js gives the results.",
+        "ja": "- (未訳) **TOSTER's bootstrap and Wilcoxon tests where R stops or does not converge** (`bootTTOST`, `wilcoxTOST`; 1.35.1): TOSTER stops (\"'mu' must be a single number\" with eqbound_type SMD, \"'partial' index 0 outside bounds\" in its quantiles, \"missing values and NaN's not allowed\", \"missing value where TRUE/FALSE needed\"), and on data of about 1e300 with zeros and ties the root search of R's normal-approximation interval (absolute tolerance 1e-4) does not converge in 1000 iterations and stops anywhere near the jump at 0 (a limit −2.46e58 where at scale 1 it is 8.8e-5); rStats.js gives the results."
+      },
+      "functions": [
+        "bootTTOST",
+        "wilcoxTOST"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-fails",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/check1351-toster-eqb1.R",
+        "experiments/fuzz1351-tests-boottost.json"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-06"
+      },
+      "notes": "",
+      "tags": [
+        "area:hypothesis-tests",
+        "pkg:TOSTER",
+        "topic:convergence",
+        "topic:intervals",
+        "topic:missing",
+        "topic:overflow",
+        "topic:random",
+        "topic:ties",
+        "topic:validation"
+      ]
+    },
+    {
+      "id": "D1316",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Deliberate differences",
+          "Hypothesis tests"
+        ],
+        "ja": [
+          "意図的な違い",
+          "仮説検定"
+        ]
+      },
+      "version": "1.35.1",
+      "text": {
+        "en": "- **TOSTER's t tests on constant data or with a second group half given** (`tsumTOST`, 1.35.1): constant data are an error (\"data are essentially constant\", as t.test), where TOSTER gives infinite or NaN statistics; n2 or sd2 without m2, or paired without m2, is an error, where TOSTER ignores them and tests one sample.",
+        "ja": "- (未訳) **TOSTER's t tests on constant data or with a second group half given** (`tsumTOST`, 1.35.1): constant data are an error (\"data are essentially constant\", as t.test), where TOSTER gives infinite or NaN statistics; n2 or sd2 without m2, or paired without m2, is an error, where TOSTER ignores them and tests one sample."
+      },
+      "functions": [
+        "tsumTOST"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/fuzz1351-tests-Btt.json"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-06"
+      },
+      "notes": "",
+      "tags": [
+        "area:hypothesis-tests",
+        "pkg:TOSTER",
+        "topic:degenerate",
+        "topic:large",
+        "topic:validation"
+      ]
+    },
+    {
+      "id": "D1317",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Deliberate differences",
+          "Hypothesis tests"
+        ],
+        "ja": [
+          "意図的な違い",
+          "仮説検定"
+        ]
+      },
+      "version": "1.35.1",
+      "text": {
+        "en": "- **Paired summary statistics with n1 ≠ n2** (the TOSTER-style tests, 1.35.1): TOSTER's t test uses the smaller n (\"Unequal number of pairs; using smallest n\") but its standardized difference uses n1 (df 39 against the t test's 19); rStats.js uses the smaller n throughout.",
+        "ja": "- (未訳) **Paired summary statistics with n1 ≠ n2** (the TOSTER-style tests, 1.35.1): TOSTER's t test uses the smaller n (\"Unequal number of pairs; using smallest n\") but its standardized difference uses n1 (df 39 against the t test's 19); rStats.js uses the smaller n throughout."
+      },
+      "functions": [],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-bug",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "suspected",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/fuzz1351-tests-Btt.json"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-06"
+      },
+      "notes": "",
+      "tags": [
+        "area:hypothesis-tests",
+        "pkg:TOSTER"
+      ]
+    },
+    {
+      "id": "D1318",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Deliberate differences",
+          "Hypothesis tests"
+        ],
+        "ja": [
+          "意図的な違い",
+          "仮説検定"
+        ]
+      },
+      "version": "1.35.1",
+      "text": {
+        "en": "- **polychor on degenerate tables** (`polychor`, 1.35.1): with constant x polycor stops (\"missing value where TRUE/FALSE needed\") where rStats.js returns rho NaN; with ML and std.err where the correlation stops at polycor's bound 0.9999 its finite-difference Hessian is singular and it stops (\"Lapack routine dgesv: system is exactly singular\") where rStats.js returns 0.9999 with its warnings and var NaN; and near ±1 the two-step likelihood is flat to 1e-13 over an interval, so the two stop at different points of it (polycor's once 3.6e-6 below the maximum).",
+        "ja": "- (未訳) **polychor on degenerate tables** (`polychor`, 1.35.1): with constant x polycor stops (\"missing value where TRUE/FALSE needed\") where rStats.js returns rho NaN; with ML and std.err where the correlation stops at polycor's bound 0.9999 its finite-difference Hessian is singular and it stops (\"Lapack routine dgesv: system is exactly singular\") where rStats.js returns 0.9999 with its warnings and var NaN; and near ±1 the two-step likelihood is flat to 1e-13 over an interval, so the two stop at different points of it (polycor's once 3.6e-6 below the maximum)."
+      },
+      "functions": [
+        "polychor"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-fails",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/check1351-p3s-polychor2s1.txt"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-06"
+      },
+      "notes": "",
+      "tags": [
+        "area:agreement-reliability-and-factor-analysis",
+        "pkg:polycor",
+        "topic:convergence",
+        "topic:degenerate",
+        "topic:intervals",
+        "topic:missing",
+        "topic:output"
+      ]
+    },
+    {
+      "id": "D1319",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Deliberate differences",
+          "Hypothesis tests"
+        ],
+        "ja": [
+          "意図的な違い",
+          "仮説検定"
+        ]
+      },
+      "version": "1.35.1",
+      "text": {
+        "en": "- **The open end of BSDA's one-sided intervals** (1.35.1, documented): BSDA reports NA; rStats.js −Inf or Inf.",
+        "ja": "- (未訳) **The open end of BSDA's one-sided intervals** (1.35.1, documented): BSDA reports NA; rStats.js −Inf or Inf."
+      },
+      "functions": [],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/fuzz1351-tests-htestA2.json"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-06"
+      },
+      "notes": "",
+      "tags": [
+        "area:hypothesis-tests",
+        "pkg:BSDA",
+        "topic:intervals"
+      ]
+    },
+    {
+      "id": "D1320",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Deliberate differences",
+          "Hypothesis tests"
+        ],
+        "ja": [
+          "意図的な違い",
+          "仮説検定"
+        ]
+      },
+      "version": "1.35.1",
+      "text": {
+        "en": "- **The score interval of the odds ratio of a table with an empty row or column** (`oddsRatio` with method \"score\", epiR's epi.2by2; 1.35.1): epiR stops (\"missing value where TRUE/FALSE needed\", \"f() values at end points not of opposite sign\", \"object 'ceval.p' not found\"); rStats.js gives the estimate NaN and [0, Inf] (0 and its upper limit for the zero cell).",
+        "ja": "- (未訳) **The score interval of the odds ratio of a table with an empty row or column** (`oddsRatio` with method \"score\", epiR's epi.2by2; 1.35.1): epiR stops (\"missing value where TRUE/FALSE needed\", \"f() values at end points not of opposite sign\", \"object 'ceval.p' not found\"); rStats.js gives the estimate NaN and [0, Inf] (0 and its upper limit for the zero cell)."
+      },
+      "functions": [
+        "oddsRatio"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-fails",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/fuzz1351-tests-htestA2.json"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-06"
+      },
+      "notes": "",
+      "tags": [
+        "area:hypothesis-tests",
+        "pkg:epiR",
+        "topic:degenerate",
+        "topic:intervals",
+        "topic:missing"
+      ]
+    },
+    {
+      "id": "D1323",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Deliberate differences",
+          "Hypothesis tests"
+        ],
+        "ja": [
+          "意図的な違い",
+          "仮説検定"
+        ]
+      },
+      "version": "1.35.1",
+      "text": {
+        "en": "- **icc, kappamFleiss and partialR with missing ratings** (1.35.1, documented): an error in rStats.js; irr gives NA or stops (\"subscript out of bounds\"), psych's partial.r uses pairwise complete correlations.",
+        "ja": "- (未訳) **icc, kappamFleiss and partialR with missing ratings** (1.35.1, documented): an error in rStats.js; irr gives NA or stops (\"subscript out of bounds\"), psych's partial.r uses pairwise complete correlations."
+      },
+      "functions": [],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/fuzz1351-tests-htestAagree.json"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-06"
+      },
+      "notes": "",
+      "tags": [
+        "area:hypothesis-tests",
+        "pkg:irr",
+        "pkg:psych",
+        "topic:missing",
+        "topic:validation"
+      ]
+    },
+    {
+      "id": "D1324",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Deliberate differences",
+          "Hypothesis tests"
+        ],
+        "ja": [
+          "意図的な違い",
+          "仮説検定"
+        ]
+      },
+      "version": "1.35.1",
+      "text": {
+        "en": "- **R's warnings not given** (`cronbachAlpha`, `grubbsTest`, `propTrendTest`; 1.35.1): psych's alpha of 10000 rows warns \"Number of categories should be increased in order to count frequencies\" (its table of response frequencies); outliers' Grubbs p-value at G's largest value takes the square root of a rounding residue below 0 (\"NaNs produced\"); prop.trend.test's internal anova warns \"ANOVA F-tests on an essentially perfect fit are unreliable\" where the proportions lie on the line of the scores. The values agree; rStats.js does not warn.",
+        "ja": "- (未訳) **R's warnings not given** (`cronbachAlpha`, `grubbsTest`, `propTrendTest`; 1.35.1): psych's alpha of 10000 rows warns \"Number of categories should be increased in order to count frequencies\" (its table of response frequencies); outliers' Grubbs p-value at G's largest value takes the square root of a rounding residue below 0 (\"NaNs produced\"); prop.trend.test's internal anova warns \"ANOVA F-tests on an essentially perfect fit are unreliable\" where the proportions lie on the line of the scores. The values agree; rStats.js does not warn."
+      },
+      "functions": [
+        "cronbachAlpha",
+        "grubbsTest",
+        "propTrendTest"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/fuzz1351-tests-htestAagree.json",
+        "experiments/fuzz1351-tests-htestAnorm.json",
+        "experiments/fuzz1351-tests-htestAprop.json"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-06"
+      },
+      "notes": "",
+      "tags": [
+        "area:agreement-reliability-and-factor-analysis",
+        "area:hypothesis-tests",
+        "pkg:outliers",
+        "pkg:psych",
+        "topic:degenerate",
+        "topic:large",
+        "topic:output",
+        "topic:p-values"
+      ]
+    },
+    {
+      "id": "D1331",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Deliberate differences",
+          "Hypothesis tests"
+        ],
+        "ja": [
+          "意図的な違い",
+          "仮説検定"
+        ]
+      },
+      "version": "1.35.1",
+      "text": {
+        "en": "- **omega of a correlation matrix that is not positive definite** (`omega`, 1.35.1): with fewer observations than items psych smooths the matrix and its minres fit is ill-determined there; R's values differ from rStats.js's by 1e-5 to 1e-2, with R's notes and warnings of its own.",
+        "ja": "- (未訳) **omega of a correlation matrix that is not positive definite** (`omega`, 1.35.1): with fewer observations than items psych smooths the matrix and its minres fit is ill-determined there; R's values differ from rStats.js's by 1e-5 to 1e-2, with R's notes and warnings of its own."
+      },
+      "functions": [
+        "omega"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "note",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/fuzz1351-tests-omega.json"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-06"
+      },
+      "notes": "",
+      "tags": [
+        "area:agreement-reliability-and-factor-analysis",
+        "pkg:psych",
+        "topic:output"
+      ]
+    },
+    {
       "id": "D0505",
       "kind": "item",
       "section": {
@@ -7353,6 +7968,55 @@
           "topic:exact"
         ]
       }
+    },
+    {
+      "id": "D1309",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Deliberate differences",
+          "Linear models"
+        ],
+        "ja": [
+          "意図的な違い",
+          "線形モデル"
+        ]
+      },
+      "version": "1.35.1",
+      "text": {
+        "en": "- **Influence measures of a glm with a constant covariate** (`glmInfluence`, 1.35.1): R's influence functions fail (\"NA/NaN/Inf in foreign function call\") or give the leverage-1 sigma; rStats.js leaves the aliased column out.",
+        "ja": "- (未訳) **Influence measures of a glm with a constant covariate** (`glmInfluence`, 1.35.1): R's influence functions fail (\"NA/NaN/Inf in foreign function call\") or give the leverage-1 sigma; rStats.js leaves the aliased column out."
+      },
+      "functions": [
+        "glmInfluence"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-fails",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/fuzz1351-tests-Binf.json"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-06"
+      },
+      "notes": "",
+      "tags": [
+        "area:generalized-linear-models",
+        "pkg:base-r",
+        "topic:degenerate"
+      ]
     },
     {
       "id": "D1261",
