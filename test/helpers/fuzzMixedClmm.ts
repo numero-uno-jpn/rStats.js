@@ -138,16 +138,15 @@ export const KNOWN: KnownFuzz[] = [
 
 
 /**
- * The parts of the comparison, each under 40 s alone: clmm's arrays in two, with case 60 apart (a cauchit fit of two
- * terms with a weight of 1e8, 33 s: L-BFGS-B takes 886 evaluations; R's nlminb fails), largeN's four cases in two
+ * The parts of the comparison, each under 40 s alone: clmm's arrays in two, largeN's four cases in two (case 60, a
+ * cauchit fit of two terms with a weight of 1e8, took 33 s in a part of its own until 1.35.1 P4 gave the conditional
+ * modes' Newton a regularised step where H is not positive definite: under 1 s)
  */
 const largeN = (c: FuzzCase): boolean => (c.axes ?? []).includes("largeN");
 const firstSets = (c: FuzzCase): boolean => c.set === 1354201;
-const slow = (c: FuzzCase): boolean => c.seed === 1660870440;
 export const PARTS: readonly FuzzPart[] = [
-  { name: "fit", fns: ["clmm"], select: (c) => !largeN(c) && !slow(c) && firstSets(c) },
-  { name: "fit2", fns: ["clmm"], select: (c) => !largeN(c) && !slow(c) && !firstSets(c) },
-  { name: "fit-slow", fns: ["clmm"], select: slow },
+  { name: "fit", fns: ["clmm"], select: (c) => !largeN(c) && firstSets(c) },
+  { name: "fit2", fns: ["clmm"], select: (c) => !largeN(c) && !firstSets(c) },
   { name: "post", fns: ["summary.clmm", "vcov.clmm"], select: (c) => !largeN(c) },
   { name: "anova", fns: ["anova.clmm"], select: (c) => !largeN(c) },
   { name: "large", fns: ["clmm", "summary.clmm"], select: largeN },

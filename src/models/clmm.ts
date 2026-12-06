@@ -249,8 +249,18 @@ function approximate(
       const inv = chol2inv(chol(cur.H));
       step = inv.map((r) => r.reduce((s, v, j) => s + v * cur!.g[j]!, 0));
     } catch {
-      // (not positive definite: a gradient step)
-      step = cur.g.slice();
+      // (not positive definite, as with the cauchit link, whose log-likelihood is not concave: the Newton step on
+      // H + (1 + |min eigenvalue|) I, as clm's newtonFit (ordinal's algorithm). A gradient step before: on case 60 of
+      // fuzz1351-mixed-clmm (cauchit, two terms, a weight of 1e8) 462 of the search's evaluations ran the 200
+      // iterations with 17 halvings each, 33 s for the fit; 1.35.1 P4, experiments/check1351-mclmm-log.md)
+      const { min } = eigenRange(cur.H);
+      const shift = (Number.isFinite(min) ? Math.abs(min) : 0) + 1;
+      try {
+        const inv = chol2inv(chol(cur.H.map((row, i) => row.map((v, j) => (i === j ? v + shift : v)))));
+        step = inv.map((r) => r.reduce((s, v, j) => s + v * cur!.g[j]!, 0));
+      } catch {
+        step = cur.g.slice();
+      }
     }
     // (a Newton decrement below the resolution of h, a sum over the rows whose rounding grows with their number
     // (about 1e-12 of |h| for 10000 rows): take the full step and stop; halving it would only chase rounding, 30

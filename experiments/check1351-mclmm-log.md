@@ -70,3 +70,19 @@ R by standard input (about 45 minutes under emulation; arm64 R about 65 s for tr
 Proposed entries (P6): NEW-mclmm-1 to 3, nAGQ's rounding and 0 (CHANGELOG), the fixes (CHANGELOG: a fit that stopped at
 a variance of 0 or failed now returns the better fit). P4: clmm's L-BFGS-B takes 886 evaluations (33 s) on case 60
 (cauchit, two terms, a weight of 1e8).
+
+## P4 (session 60, 2026-12-06): case 60's 33 s
+
+- Counted (a temporary instrument): the fit's L-BFGS-B made 886 evaluations, about 57 ms each; 462 of the 1119 calls
+  of the conditional modes' Newton (approximate) ran its 200 iterations with about 17 halvings each (1.86 million
+  evaluations of h), every iteration on a gradient step: H not positive definite (the cauchit log-likelihood is not
+  concave) at the search's large θ (326, 20). Their gradients were far from 0 (0.1 to 1 of the sum of the absolute
+  terms), not at the rounding.
+- Changed: where H is not positive definite, the Newton step on H + (1 + |min eigenvalue|) I (clm's newtonFit,
+  ordinal's algorithm; the gradient step only if that fails too). Case 60: 53 s (on this machine at the time) to 0.95
+  s, and the fit is better: log-likelihood -1762.47 where the search had ended at the boundary (every variance 0,
+  -13876.5, with "a variance parameter is at its bound 0"). R fails there ("optimizer nlminb failed to converge"), so
+  nothing to compare. Every other clmm comparison is unchanged (the arrays, largeN, check1351Fixes-mclmm, clmm.test).
+- The part fit-slow (its own test file for case 60) is folded into fit: six files now.
+- P6: CHANGELOG: clmm's conditional modes take a regularised Newton step where their Hessian is not positive definite
+  (cauchit and other non-concave links): faster, and fits that ended at the boundary may now reach the inner optimum.
