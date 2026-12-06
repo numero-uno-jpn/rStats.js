@@ -32,3 +32,9 @@ only; a trial run in arm64 R first (about 8 s).
 
 Nothing fixed. Proposed entries (P6): the qt warning (or add it), D1060/D1084's kinds extended to emmprep and
 kenwardRoger.
+
+## P4 (session 60, 2026-12-06): emmprep's df at or below 0
+
+- Not added: R's qt warning "NaNs produced" where emmprep's df is 0 or below (both give NaN limits). The same choice
+  as D0926 (bandwidthKernel) and NEW-ts-50 (the owner's decision of 12-06 for BoxCox at lambda 0): the NaN is the
+  result, R's warning comes from its qt and is not added. P6: a differences entry of D0926's kind for emmprep.
