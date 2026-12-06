@@ -130,23 +130,23 @@ function thrown(c: FuzzCase): string | undefined {
 const rNaN = (c: FuzzCase): boolean => rFails(c) || nums((c.r.value as Record<string, unknown> | undefined)?.value).some(Number.isNaN);
 const FNS = ["grad", "hessian", "jacobian"];
 // the entries that cannot apply: grad stops on an NA or a step of 0 as numDeriv does; hessian has no method "simple"
-const STALE = new Set(["grad NEW-num-6 (d", "grad D0401 (issue", "hessian D0401: the s"]);
+const STALE = new Set(["grad D0401 (NEW-num-6, de", "grad D0401 (issue", "hessian D0401: the s"]);
 
 const KNOWN: KnownFuzz[] = FNS.flatMap((fn): KnownFuzz[] => [
   {
     fn,
     when: (c) => opt(c, "r") === 2.5 && /'r' must be a positive integer/.test(thrown(c) ?? ""),
-    reason: "NEW-num-4 (design, D0401's kind): a number of Richardson iterations r that is not an integer is an error; numDeriv takes r = 2.5 (its results are those of a truncated count)",
+    reason: "D0401 (NEW-num-4, design, D0401's kind): a number of Richardson iterations r that is not an integer is an error; numDeriv takes r = 2.5 (its results are those of a truncated count)",
   },
   {
     fn,
     when: (c) => opt(c, "r") === 1 && /subscript out of bounds/.test(c.r.error ?? ""),
-    reason: `NEW-num-5 (r-fails): numDeriv stops with "subscript out of bounds" for r = 1 (no extrapolation: the central difference at the step h); rStats.js returns that difference`,
+    reason: `D1158 (NEW-num-5, r-fails): numDeriv stops with "subscript out of bounds" for r = 1 (no extrapolation: the central difference at the step h); rStats.js returns that difference`,
   },
   {
     fn,
     when: (c) => has(c, "na") && rNaN(c) && /the step for x\[\d+\] is NaN/.test(thrown(c) ?? ""),
-    reason: `NEW-num-6 (design, D0401's kind, as the steps of issues #213 and #246): an NA coordinate of x has the step NaN, an error; numDeriv's grad stops ("function returns NA"), its jacobian and hessian return NA`,
+    reason: `D0401 (NEW-num-6, design, D0401's kind, as the steps of issues #213 and #246): an NA coordinate of x has the step NaN, an error; numDeriv's grad stops ("function returns NA"), its jacobian and hessian return NA`,
   },
   {
     fn,
@@ -158,7 +158,7 @@ const KNOWN: KnownFuzz[] = FNS.flatMap((fn): KnownFuzz[] => [
     when: (c) => c.opts.method === "simple" && opt(c, "eps") === 0 && rNaN(c) && /'eps' must be a finite nonzero number/.test(thrown(c) ?? ""),
     reason: `D0401: the step eps = 0 of the method "simple" is an error; numDeriv's quotients are 0/0 = NaN`,
   },
-]).filter((k) => !STALE.has(`${k.fn} ${k.reason.slice(0, 12)}`));
+]).filter((k) => !STALE.has(`${k.fn} ${k.reason.slice(0, 12)}`) && !STALE.has(`${k.fn} ${k.reason.slice(0, 20)}`));
 
 describe("grad, hessian and jacobian on covering arrays against R (fuzz1351-numerics-deriv)", () => {
   it("agrees with R except the known differences", () => {

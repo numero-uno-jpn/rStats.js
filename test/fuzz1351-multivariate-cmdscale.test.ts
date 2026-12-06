@@ -124,12 +124,12 @@ const KNOWN: KnownFuzz[] = [
     fn: "cmdscale",
     when: (c) => (has(c, "scaleHuge") || has(c, "scaleTiny")) && js(c) !== undefined &&
       (c.r.error === "infinite or missing values in 'x'" || (nums(rv(c).eig).every((x) => x === 0) && nums(rv(c).pcol)[0] === 0)),
-    reason: "NEW-mv-20's kind (r-fails, D0684's kind): data near 1e300 or 1e-300: R's squared distances overflow to Inf (\"infinite or missing values in 'x'\") or underflow to 0 (every eigenvalue 0, no column, \"only 0 of the first 2 eigenvalues are > 0\"); rStats.js's scaling keeps their scale (D0692)",
+    reason: "D1201's kind (NEW-mv-20) (r-fails, D0684's kind): data near 1e300 or 1e-300: R's squared distances overflow to Inf (\"infinite or missing values in 'x'\") or underflow to 0 (every eigenvalue 0, no column, \"only 0 of the first 2 eigenvalues are > 0\"); rStats.js's scaling keeps their scale (D0692)",
   },
   {
     fn: "cmdscale",
     when: roundingColumns,
-    reason: "NEW-mv-25's kind (rounding): a configuration of fewer dimensions than k (a constant column with 3 rows): the next eigenvalue is a rounding of 0 (1e-27 or 2e-23 beside 2e-11 or 4e-8), of either sign: R keeps one column where it is negative (\"only 1 of the first 2 eigenvalues are > 0\") and rStats.js a second one of about 1e-14 where it is positive, or both a second column of different roundings (4e-12 against 3e-12); the eigenvalues, the goodness of fit and the other columns agree",
+    reason: "D1201's kind (NEW-mv-25) (rounding): a configuration of fewer dimensions than k (a constant column with 3 rows): the next eigenvalue is a rounding of 0 (1e-27 or 2e-23 beside 2e-11 or 4e-8), of either sign: R keeps one column where it is negative (\"only 1 of the first 2 eigenvalues are > 0\") and rStats.js a second one of about 1e-14 where it is positive, or both a second column of different roundings (4e-12 against 3e-12); the eigenvalues, the goodness of fit and the other columns agree",
   },
 ];
 

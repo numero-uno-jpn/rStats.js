@@ -40,12 +40,12 @@ const KNOWN: KnownFuzz[] = [
   {
     fn: "ode",
     when: (c) => has(c, "single") && /`hmax' must be a non-negative value/.test(c.r.error ?? ""),
-    reason: "NEW-num-7 (r-fails): deSolve's ode with one time stops (\"`hmax' must be a non-negative value\": no interval to take a step from); rStats.js returns the one row [t, y]",
+    reason: "D1170 (NEW-num-7, r-fails): deSolve's ode with one time stops (\"`hmax' must be a non-negative value\": no interval to take a step from); rStats.js returns the one row [t, y]",
   },
   {
     fn: "barylag",
     when: (c) => has(c, "na") && /missing value where TRUE\/FALSE needed/.test(c.r.error ?? ""),
-    reason: "NEW-num-8 (r-fails): pracma's barylag stops on an NA node or value (\"missing value where TRUE/FALSE needed\"); rStats.js returns NaN where the NA reaches",
+    reason: "D1171 (NEW-num-8, r-fails): pracma's barylag stops on an NA node or value (\"missing value where TRUE/FALSE needed\"); rStats.js returns NaN where the NA reaches",
   },
   {
     fn: "barylag",

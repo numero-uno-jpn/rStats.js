@@ -123,15 +123,15 @@ const KNOWN: KnownFuzz[] = [
     when: (c) => ((has(c, "mode") || has(c, "rescale")) && model(c) !== "clm") || ((has(c, "mult.levs") || has(c, "mult.name")) && model(c) !== "mlm")
       || (has(c, "mult.levs") && has(c, "mult.name")) || (has(c, "counterfactuals") && ["clm", "mlm"].includes(model(c)))
       || (has(c, "counterfactuals") && (has(c, "nuisance") || has(c, "nesting") || has(c, "regrid"))),
-    reason: "NEW-plot-1 (design): rStats.js's emmeans stops on options that do not apply to the fit (mode and rescale but for ordinal fits, multLevs and multName but for multivariate responses, both of them, counterfactuals of ordinal or multivariate fits or with nuisance, nesting or regrid); emmeans ignores or combines them",
+    reason: "D1228 (NEW-plot-1, design): rStats.js's emmeans stops on options that do not apply to the fit (mode and rescale but for ordinal fits, multLevs and multName but for multivariate responses, both of them, counterfactuals of ordinal or multivariate fits or with nuisance, nesting or regrid); emmeans ignores or combines them",
   },
   {
     fn: "emmip", when: (c) => has(c, "nuisance") && (/B/.test(c.input.formula as string) || has(c, "by")),
-    reason: "NEW-plot-3 (design): a nuisance factor that the formula or by names: rStats.js stops ('B' is not a variable of the grid); emmeans gives the plot data",
+    reason: "D1228 (NEW-plot-3, design): a nuisance factor that the formula or by names: rStats.js stops ('B' is not a variable of the grid); emmeans gives the plot data",
   },
   {
     fn: "emmip", when: (c) => c.opts.regrid === "identity",
-    reason: "NEW-plot-4 (design): rStats.js takes regrid \"identity\"; emmeans 2.0.4 does not (\"'arg' should be one of ...\")",
+    reason: "D1228 (NEW-plot-4, design): rStats.js takes regrid \"identity\"; emmeans 2.0.4 does not (\"'arg' should be one of ...\")",
   },
   {
     fn: "emmip", when: (c) => has(c, "nesting"),
@@ -139,15 +139,15 @@ const KNOWN: KnownFuzz[] = [
   },
   {
     fn: "emmip", when: (c) => has(c, "counterfactuals") && model(c) === "lmer",
-    reason: "NEW-plot-5 (r-fails): emmeans' counterfactuals of an lmer fit stop (\"argument \\\"options\\\" is missing, with no default\"); rStats.js gives them",
+    reason: "D1229 (NEW-plot-5, r-fails): emmeans' counterfactuals of an lmer fit stop (\"argument \\\"options\\\" is missing, with no default\"); rStats.js gives them",
   },
   {
     fn: "emmip", when: (c) => typeof c.input.sopts?.["cov.keep"] !== "undefined",
-    reason: "NEW-plot-6 (rStats.js lacks it): a covariate kept as a factor (cov.keep = \"x\") whose values each occur in one cell of A:B: emmeans detects that x is nested in A:B and averages over each cell's own values (the cell means of y for y ~ A * B + x), rStats.js averages over all values (experiments/check1351-p2c-plot-probe2.R: 3.1946 vs 3.1453 for every fit)",
+    reason: "D1230 (NEW-plot-6, rStats.js lacks it): a covariate kept as a factor (cov.keep = \"x\") whose values each occur in one cell of A:B: emmeans detects that x is nested in A:B and averages over each cell's own values (the cell means of y for y ~ A * B + x), rStats.js averages over all values (experiments/check1351-p2c-plot-probe2.R: 3.1946 vs 3.1453 for every fit)",
   },
   {
     fn: "emmip", when: (c) => model(c) !== "clm" && invariant(c),
-    reason: "NEW-plot-7 (r-inaccurate, as test/fuzz1351-emmeans-new.test.ts): a covariate near 1e±300 or of 1e8 plus small differences: R's fits lose it (values, NA standard errors, its optimisers' failures); rStats.js's plot data do not depend on the units of x",
+    reason: "D1109 (NEW-plot-7, r-inaccurate, as test/fuzz1351-emmeans-new.test.ts): a covariate near 1e±300 or of 1e8 plus small differences: R's fits lose it (values, NA standard errors, its optimisers' failures); rStats.js's plot data do not depend on the units of x",
   },
   {
     fn: "emmip", when: (c) => model(c) === "clm",

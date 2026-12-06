@@ -217,34 +217,34 @@ const fractionalLcl = (c: FuzzCase): boolean => {
 };
 
 // (NEW-qcc-1, -2 and -4 are read as qcc reads them in the calls above; their reasons here for the cases left)
-const RUN_LENGTH = "NEW-qcc-1 (D0401's kind): a run length (qcc.options' run.length) that is not a positive integer is an error; qcc reports the run's points shifted by the fraction (run.length 2.5 gives the point 4.5), none for 0, and points before the run for a negative one; shewhart.rules stops on NA limits with such a run length";
-const CONF = "NEW-qcc-2 (D0401's kind): a confidence level outside (0, 1) is an error (qcc's help: between 0 and 1); qcc stops below 0 and takes one above 1 as a number of sigmas (its limits functions' conf; not so for the np chart), also when limits are given and the level is not used";
+const RUN_LENGTH = "D0401 (NEW-qcc-1, D0401's kind): a run length (qcc.options' run.length) that is not a positive integer is an error; qcc reports the run's points shifted by the fraction (run.length 2.5 gives the point 4.5), none for 0, and points before the run for a negative one; shewhart.rules stops on NA limits with such a run length";
+const CONF = "D1180 (NEW-qcc-2, D0401's kind): a confidence level outside (0, 1) is an error (qcc's help: between 0 and 1); qcc stops below 0 and takes one above 1 as a number of sigmas (its limits functions' conf; not so for the np chart), also when limits are given and the level is not used";
 // (NEW-qcc-3, sizes given with a matrix, was a difference until 1.35.1 P3n: rStats.js now uses them as qcc does, the
 // owner's decision of 2026-12-05, experiments/check1351-p3n-qcc-sizes1.txt; test/check1351Fixes-p3n.test.ts)
-const MATRIX_SIZES_BAD = "NEW-qcc-5 (R's value has no meaning): sizes or newsizes given with a matrix (xbar, R, S, cusum, ewma) below 2 or not integers: qcc's d2, d3 and c4 at them (NA, or the table's value at the integer part: sigma 0 for sizes 3.2), where rStats.js stops (\"sizes must be positive integers\", or \"group sizes must be larger than one\" for sizes 1 where sigma is estimated)";
+const MATRIX_SIZES_BAD = "D1181 (NEW-qcc-5, R's value has no meaning): sizes or newsizes given with a matrix (xbar, R, S, cusum, ewma) below 2 or not integers: qcc's d2, d3 and c4 at them (NA, or the table's value at the integer part: sigma 0 for sizes 3.2), where rStats.js stops (\"sizes must be positive integers\", or \"group sizes must be larger than one\" for sizes 1 where sigma is estimated)";
 const QTUKEY = "D0211 and D0779: the R chart's probability limits at large sizes (about 40 and more, given with a matrix): R's qtukey fails (\"convergence failed in 'qtukey'\", the limit NaN)";
 const OVERFLOW = "D0305's kind (r-fails): data near 1e294 and above, where qcc's standard deviations overflow (RMSDF at sizes above 25, UWAVE-SD, the sums of squares) to Inf, and the statistics, sums and limits after them are Inf or NaN; rStats.js's are finite";
-const SIZES = "NEW-qcc-5 (R's value has no meaning): sizes of 0 or below, below 1, or (p, np, cusum, ewma) not integers: qcc's limits and standard errors at those sizes (NaN, Inf or negative limits); rStats.js computes its own formulas at them";
-const K = "NEW-qcc-6 (design): rStats.js's k is the length of the moving ranges of xbar.one's MR estimate (sd.xbar.one's k; an integer of at least 2, else an error); qcc's qcc() does not use k (the estimate of k = 2 for k = 3, 0.5 or 1)";
-const C_NA = "NEW-qcc-7 (R stops): a c chart with a missing count in data or newdata; qcc counts its size as 0 and stops on unequal sizes";
-const NEWSIZES = "NEW-qcc-8 (design, documented): newsizes of p, np and u charts default to sizes when that is one number, and newsizes without newdata are not used; qcc stops (\"sample sizes must be given\", \"dims do not match\")";
-const EMPTY_GROUP = "NEW-qcc-9 (R's value has no meaning): a group of an R or xbar chart without values; qcc's range is -Inf (with min and max's warnings), rStats.js's NaN, or its error where sigma is estimated";
-const VECTOR_SIZES = "NEW-qcc-10 (design): cusum and ewma of one value per group with sizes take sigma from xbar.one's methods (MR by default, SD; the sizes in the standard errors); qcc takes the values as group means of an xbar chart and applies the methods of groups (UWAVE-R by default) to groups of one value (sigma 0)";
-const CHART_SCALE = "NEW-qcc-22 (R's value has no meaning): cusum and ewma with a std.dev below 0 or nsigmas of 0 or below (qcc's sigma of the ewma is the absolute value, its limits swapped)";
-const CHART_MISSING = "NEW-qcc-23 (r-fails): cusum where qcc's statistics or std.dev are missing: individual values with a missing value give qcc's MR estimate NA in cusum (qcc's qcc leaves the missing moving ranges out, as rStats.js)";
-const ONE_GROUP_SD0 = "NEW-qcc-11 (R's value has no meaning): cusum of one group (seen with std.dev 0 and with sizes given); qcc's pos and neg have two values (0 and NaN) for the one statistic";
-const CAPABILITY = "NEW-qcc-12 (R's value has no meaning, or R stops): process.capability with a std.dev below 0 or nsigmas of 0 or below; qcc's indices are NaN or of the wrong sign, or its plot stops (\"need finite 'ylim' values\")";
-const CPM_SD0 = "NEW-qcc-13 (r-fails): process.capability with a standard deviation of 0: qcc's Cpm and its limits are NaN (as Cp / sqrt(1 + d^2) with d = (center - target) / 0); rStats.js's Cpm is (USL - LSL) / (2 k |center - target|), +-Inf with Cp where the center is the target";
-const CAPABILITY_STOPS = "NEW-qcc-14 (R stops): process.capability of a chart with a missing value and a target, or with LSL = USL = the target and a standard deviation of 0: qcc's \"missing value where TRUE/FALSE needed\"; rStats.js leaves the missing values out";
-const CENTER_ULP = "NEW-qcc-15 (rounding): a specification limit at the center of the chart to rounding: the indices are differences of a few ulps (qcc's center of equal values near 1e294 is one ulp above the value, 1.9073486328125004e294 for 1.9073486328125001e294: Cp_u -3.8e275 for 0 and P(X > USL) 1 for 0.5; Cp_l -1e-17 and its Bissell limits +-0.32 where rStats.js's center is the limit and the limits NaN)";
-const OVERDISPERSION = "NEW-qcc-16 (design, documented): qccOverdispersionTest's size may be one number for all groups; qcc stops (\"arguments x and size must be vector of same length\")";
-const OC_FLOOR = "NEW-qcc-17 (r-bug): the OC curves of the p, np, c and u charts count floor(LCL) as in control where the LCL (times n for p and u) is not an integer: qcc's beta is P(X <= UCL) - P(X <= LCL - 1) (pbinom and ppois at a fraction), so a count the chart signals (4 < LCL 4.33) is counted as not detected (beta 0.0159 for 0.00257 at p = 0.05, n = 20); rStats.js's in-control counts are ceiling(LCL) to floor(UCL)";
-const OC_STOPS = "NEW-qcc-18 (R stops): oc.curves of a p or np chart with a missing count stops in qcc's plot (\"'x' and 'y' lengths differ\")";
-const MQCC_NAN = "NEW-qcc-19 (R's value has no meaning): mqcc where qcc's covariance or statistics are NaN, NA or Inf (a missing value, or equal values near 1e300 whose covariance overflows in R); rStats.js stops (\"the covariance matrix is singular\")";
-const MQCC_STOPS = "NEW-qcc-20 (R stops): mqcc of type T2 with a center, a covariance or newdata given stops in qcc (\"'names' attribute must be the same length as the vector\"), and the covariance of data near 1e-300 (whose products underflow) is \"exactly singular\" in R's solve";
-const LAMBDA = "NEW-qcc-21 (D0401's kind): ewmaSmooth's lambda outside [0, 1] is an error (qcc's help: between 0 and 1); qcc returns a series for a lambda between -1 and 0 (weights of alternating sign) and stops below -1";
+const SIZES = "D1181 (NEW-qcc-5, R's value has no meaning): sizes of 0 or below, below 1, or (p, np, cusum, ewma) not integers: qcc's limits and standard errors at those sizes (NaN, Inf or negative limits); rStats.js computes its own formulas at them";
+const K = "D1182 (NEW-qcc-6, design): rStats.js's k is the length of the moving ranges of xbar.one's MR estimate (sd.xbar.one's k; an integer of at least 2, else an error); qcc's qcc() does not use k (the estimate of k = 2 for k = 3, 0.5 or 1)";
+const C_NA = "D1183 (NEW-qcc-7, R stops): a c chart with a missing count in data or newdata; qcc counts its size as 0 and stops on unequal sizes";
+const NEWSIZES = "D1184 (NEW-qcc-8, design, documented): newsizes of p, np and u charts default to sizes when that is one number, and newsizes without newdata are not used; qcc stops (\"sample sizes must be given\", \"dims do not match\")";
+const EMPTY_GROUP = "D1185 (NEW-qcc-9, R's value has no meaning): a group of an R or xbar chart without values; qcc's range is -Inf (with min and max's warnings), rStats.js's NaN, or its error where sigma is estimated";
+const VECTOR_SIZES = "D1186 (NEW-qcc-10, design): cusum and ewma of one value per group with sizes take sigma from xbar.one's methods (MR by default, SD; the sizes in the standard errors); qcc takes the values as group means of an xbar chart and applies the methods of groups (UWAVE-R by default) to groups of one value (sigma 0)";
+const CHART_SCALE = "D1185 (NEW-qcc-22, R's value has no meaning): cusum and ewma with a std.dev below 0 or nsigmas of 0 or below (qcc's sigma of the ewma is the absolute value, its limits swapped)";
+const CHART_MISSING = "D1187 (NEW-qcc-23, r-fails): cusum where qcc's statistics or std.dev are missing: individual values with a missing value give qcc's MR estimate NA in cusum (qcc's qcc leaves the missing moving ranges out, as rStats.js)";
+const ONE_GROUP_SD0 = "D1185 (NEW-qcc-11, R's value has no meaning): cusum of one group (seen with std.dev 0 and with sizes given); qcc's pos and neg have two values (0 and NaN) for the one statistic";
+const CAPABILITY = "D1185 (NEW-qcc-12, R's value has no meaning, or R stops): process.capability with a std.dev below 0 or nsigmas of 0 or below; qcc's indices are NaN or of the wrong sign, or its plot stops (\"need finite 'ylim' values\")";
+const CPM_SD0 = "D0981 (NEW-qcc-13, r-fails): process.capability with a standard deviation of 0: qcc's Cpm and its limits are NaN (as Cp / sqrt(1 + d^2) with d = (center - target) / 0); rStats.js's Cpm is (USL - LSL) / (2 k |center - target|), +-Inf with Cp where the center is the target";
+const CAPABILITY_STOPS = "D1188 (NEW-qcc-14, R stops): process.capability of a chart with a missing value and a target, or with LSL = USL = the target and a standard deviation of 0: qcc's \"missing value where TRUE/FALSE needed\"; rStats.js leaves the missing values out";
+const CENTER_ULP = "D1189 (NEW-qcc-15, rounding): a specification limit at the center of the chart to rounding: the indices are differences of a few ulps (qcc's center of equal values near 1e294 is one ulp above the value, 1.9073486328125004e294 for 1.9073486328125001e294: Cp_u -3.8e275 for 0 and P(X > USL) 1 for 0.5; Cp_l -1e-17 and its Bissell limits +-0.32 where rStats.js's center is the limit and the limits NaN)";
+const OVERDISPERSION = "D1184 (NEW-qcc-16, design, documented): qccOverdispersionTest's size may be one number for all groups; qcc stops (\"arguments x and size must be vector of same length\")";
+const OC_FLOOR = "D1190 (NEW-qcc-17, r-bug): the OC curves of the p, np, c and u charts count floor(LCL) as in control where the LCL (times n for p and u) is not an integer: qcc's beta is P(X <= UCL) - P(X <= LCL - 1) (pbinom and ppois at a fraction), so a count the chart signals (4 < LCL 4.33) is counted as not detected (beta 0.0159 for 0.00257 at p = 0.05, n = 20); rStats.js's in-control counts are ceiling(LCL) to floor(UCL)";
+const OC_STOPS = "D1191 (NEW-qcc-18, R stops): oc.curves of a p or np chart with a missing count stops in qcc's plot (\"'x' and 'y' lengths differ\")";
+const MQCC_NAN = "D0780 (NEW-qcc-19, R's value has no meaning): mqcc where qcc's covariance or statistics are NaN, NA or Inf (a missing value, or equal values near 1e300 whose covariance overflows in R); rStats.js stops (\"the covariance matrix is singular\")";
+const MQCC_STOPS = "D1192 (NEW-qcc-20, R stops): mqcc of type T2 with a center, a covariance or newdata given stops in qcc (\"'names' attribute must be the same length as the vector\"), and the covariance of data near 1e-300 (whose products underflow) is \"exactly singular\" in R's solve";
+const LAMBDA = "D0401 (NEW-qcc-21, D0401's kind): ewmaSmooth's lambda outside [0, 1] is an error (qcc's help: between 0 and 1); qcc returns a series for a lambda between -1 and 0 (weights of alternating sign) and stops below -1";
 
-const MQCC_ILL = "NEW-qcc-24 (R's value has no meaning): mqcc T2.single with a center given 1e8 away from the data and no covariance: the covariance about the center is of rank one to about 1e-16 (its determinant below 1e-10 of the product of its diagonal); qcc's T2 near 1 are rounding, rStats.js stops (\"singular\")";
+const MQCC_ILL = "D0780 (NEW-qcc-24, R's value has no meaning): mqcc T2.single with a center given 1e8 away from the data and no covariance: the covariance about the center is of rank one to about 1e-16 (its determinant below 1e-10 of the product of its diagonal); qcc's T2 near 1 are rounding, rStats.js stops (\"singular\")";
 /** R's 2 x 2 or 3 x 3 covariance nearly singular (its determinant below 1e-10 of the product of its diagonal) */
 const rIllCov = (c: FuzzCase): boolean => {
   const v = nums((c.r.value as Any)?.cov);
@@ -254,17 +254,16 @@ const rIllCov = (c: FuzzCase): boolean => {
   return Math.abs(det) < 1e-10 * v[0]! * v[4]! * v[8]!;
 };
 
-const CENTER_NA = "NEW-qcc-25 (r-fails): xbar.one with a missing value and sizes or newsizes given: qcc's center is NA (a weighted mean with the NA; without them it leaves the NA out, as rStats.js), and with std.dev = \"SD\" its sd is NA too";
+const CENTER_NA = "D1187 (NEW-qcc-25, r-fails): xbar.one with a missing value and sizes or newsizes given: qcc's center is NA (a weighted mean with the NA; without them it leaves the NA out, as rStats.js), and with std.dev = \"SD\" its sd is NA too";
 
-const NP_CENTER = "NEW-qcc-26 (R's value has no meaning): an np chart with a center given above a group's size (np above n): qcc's probability limits there; rStats.js's qbinom at p > 1 is NaN";
+const NP_CENTER = "D1185 (NEW-qcc-26, R's value has no meaning): an np chart with a center given above a group's size (np above n): qcc's probability limits there; rStats.js's qbinom at p > 1 is NaN";
 /** process.capability where a specification limit is the center to rounding (1e-13 relative) */
 const specAtCenter = (c: FuzzCase): boolean => {
   const ctr = num1((c.r.value as Any)?.center);
   return nums(c.input.spec).some((l) => Number.isFinite(l) && Math.abs(l - ctr) <= 1e-13 * Math.abs(ctr));
 };
 
-const NP_GIVEN_CENTER = "NEW-qcc-27 (design, for the owner): an np chart with unequal sizes and a center given: qcc keeps the center line at the value and takes p = center / n_i for the probability limits and sqrt(n_i pbar (1 - pbar)), pbar = mean(center / n_i), for the sigma limits (experiments/check1351-p3e-qcc-probe2.txt); rStats.js takes the center as that of the first group (p = center / n_1, the centers n_i p)";
-const OC_P_ABOVE = "NEW-qcc-18 (R stops): oc.curves of a p chart with a count above its size (p above 1) stops in qcc's plot (\"'x' and 'y' lengths differ\", with NaNs from the binomial)";
+const OC_P_ABOVE = "D1191 (NEW-qcc-18, R stops): oc.curves of a p chart with a count above its size (p above 1) stops in qcc's plot (\"'x' and 'y' lengths differ\", with NaNs from the binomial)";
 
 /** A matrix's sizes or newsizes given that are below 2 or not integers */
 const badMatrixSizes = (c: FuzzCase): boolean => isMatrixData(c) && ["sizes", "newsizes"].some((k) => optNums(c, k).some((v) => !(Number.isInteger(v) && v >= 2)));
@@ -291,9 +290,9 @@ const runsBeyondData = (c: FuzzCase): boolean => {
 const KNOWN: KnownFuzz[] = [
   // (the arrays made again for qcc's four groups of the machine, 1.35.1 P3n: the kinds below are new there; NEW-qcc-9's
   // empty groups of the R and xbar charts no longer occur in the arrays and their entries are gone)
-  { fn: "qcc", when: (c) => chartType(c) === "np" && hasNa(c.input.data) && ["center", "std.dev"].some((k) => [(c.r.value as Any)?.[k]].flat().includes("NA")), reason: "NEW-qcc-28 (r-fails): an np chart with a missing count and unequal sizes: qcc's pooled proportion is NA, so its center (or, with a center given, its std.dev) is one NA; rStats.js leaves the missing count out (a center and a std.dev per group)" },
+  { fn: "qcc", when: (c) => chartType(c) === "np" && hasNa(c.input.data) && ["center", "std.dev"].some((k) => [(c.r.value as Any)?.[k]].flat().includes("NA")), reason: "D1187 (NEW-qcc-28, r-fails): an np chart with a missing count and unequal sizes: qcc's pooled proportion is NA, so its center (or, with a center given, its std.dev) is one NA; rStats.js leaves the missing count out (a center and a std.dev per group)" },
   { fn: "qcc", when: rUnderflow, reason: "D0305's kind: data near 1e-300 whose squares underflow: qcc's statistics and std.dev are 0 (an S chart's limits 0 to 0); rStats.js's are scaled" },
-  { fn: "qcc", when: runsBeyondData, reason: "NEW-qcc-29 (unresolved, the experiment): case 665 (xbar.one, run.length 16, 12 points) records the runs of the default run length 7; the same call alone with qcc.options(run.length = 16) gives none, as rStats.js (experiments/check1351-p3n-qcc-runs1.txt, -runs2.txt). Something of the long run's state, not qcc" },
+  { fn: "qcc", when: runsBeyondData, reason: "UNRESOLVED-qcc-1 (was NEW-qcc-29; the experiment, not qcc): case 665 (xbar.one, run.length 16, 12 points) records the runs of the default run length 7; the same call alone with qcc.options(run.length = 16) gives none, as rStats.js (experiments/check1351-p3n-qcc-runs1.txt, -runs2.txt). Something of the long run's state, not qcc" },
   { fn: "qcc", when: (c) => chartType(c) === "R" && rWarned(c, /convergence failed in 'qtukey'/), reason: QTUKEY },
   { fn: "qcc", when: rOverflow, reason: OVERFLOW },
   { fn: "cusum", when: rOverflow, reason: OVERFLOW },

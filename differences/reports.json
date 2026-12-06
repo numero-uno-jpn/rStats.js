@@ -3501,7 +3501,9 @@
     },
     "drafts": [],
     "reproductions": [],
-    "entries": [],
+    "entries": [
+      "D1199"
+    ],
     "summary": "kmeans with algorithm MacQueen on data whose squared distances overflow to Inf (values near 1e294) damages the result list of the compiled code (Z$iter is not atomic) or later the heap (gc: unknown SEXP type); the same data times 1e150 clusters normally",
     "response": "",
     "fixedIn": null,
@@ -3555,7 +3557,9 @@
     },
     "drafts": [],
     "reproductions": [],
-    "entries": [],
+    "entries": [
+      "D1224"
+    ],
     "summary": "predict() on a periodic interpolation spline (pbSpline) with deriv = -1 crashes R (segfault on aarch64; C stack overflow on x86_64; hangs under emulation); the other spline classes give the error 'deriv' must be between 0 and 3",
     "response": "",
     "fixedIn": null,

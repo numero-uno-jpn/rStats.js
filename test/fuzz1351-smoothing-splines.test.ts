@@ -143,27 +143,27 @@ const KNOWN: KnownFuzz[] = [
   {
     fn: "backSpline",
     when: backOfBack,
-    reason: "NEW-smooth-20 (design): backSpline of a back spline (a polySpline of increasing values): R has no method (\"no applicable method for 'backSpline' applied to an object of class c('polySpline', 'spline')\"); rStats.js inverts it as any monotone spline in polynomial form, the spline through the original points (its knots and values those of the interpolating spline)",
+    reason: "D1225 (NEW-smooth-20, design): backSpline of a back spline (a polySpline of increasing values): R has no method (\"no applicable method for 'backSpline' applied to an object of class c('polySpline', 'spline')\"); rStats.js inverts it as any monotone spline in polynomial form, the spline through the original points (its knots and values those of the interpolating spline)",
   },
   ...(["bs", "ns", "predict.basis"] as const).map((fn): KnownFuzz => ({
     fn,
     when: (c) => scaled(c) && js(c) !== undefined && (scaleInvariant(c) || rNonFinite(c) || has(c, "offset") || /NA\/NaN\/Inf in foreign function call|non-finite knots/.test(c.r.error ?? "")),
-    reason: "NEW-smooth-13 (r-fails, D0684's kind): data near 1e300 or 1e-300: R's bases overflow or underflow (\"NA/NaN/Inf in foreign function call\", \"non-finite knots\", NaN, or bases far from those of the unscaled data); rStats.js's basis is that of the data divided by the scale",
+    reason: "D1222 (NEW-smooth-13, r-fails, D0684's kind): data near 1e300 or 1e-300: R's bases overflow or underflow (\"NA/NaN/Inf in foreign function call\", \"non-finite knots\", NaN, or bases far from those of the unscaled data); rStats.js's basis is that of the data divided by the scale",
   })),
   ...(["interpSpline", "polySpline", "predict.spline"] as const).map((fn): KnownFuzz => ({
     fn,
     when: (c) => scaled(c) && (/NA\/NaN\/Inf in foreign function call|C stack usage +\d+ is too close to the limit|system is exactly singular|non-finite|to Inf unless/.test(c.r.error ?? "") || rNonFinite(c)) && js(c) !== undefined,
-    reason: "NEW-smooth-13 (r-fails, D0684's kind, D0937 at 1e8): x near 1e300 or 1e-300: R's interpolating splines overflow or underflow (\"C stack usage ... is too close to the limit\", \"system is exactly singular\", NaN coefficients); rStats.js fits",
+    reason: "D1222 (NEW-smooth-13, r-fails, D0684's kind, D0937 at 1e8): x near 1e300 or 1e-300: R's interpolating splines overflow or underflow (\"C stack usage ... is too close to the limit\", \"system is exactly singular\", NaN coefficients); rStats.js fits",
   })),
   ...(["bs", "ns", "predict.basis", "splineDesign"] as const).map((fn): KnownFuzz => ({
     fn,
     when: (c) => has(c, "constant") || has(c, "single") || /the knots are all equal/.test(thrownBy(c)),
-    reason: "NEW-smooth-9 (design, D0997): a constant x (all quantile knots on the boundary knots): R places them there with its warnings (\"all interior knots match left boundary knot\", \"'df' was too small; have used 4\") and a basis of its own; rStats.js's basis is (1, 0, ..., 0) per row, its ns stops (\"all interior knots match left boundary knot\"), and splineDesign stops on equal knots (D0997)",
+    reason: "D1226 (NEW-smooth-9, design, D0997): a constant x (all quantile knots on the boundary knots): R places them there with its warnings (\"all interior knots match left boundary knot\", \"'df' was too small; have used 4\") and a basis of its own; rStats.js's basis is (1, 0, ..., 0) per row, its ns stops (\"all interior knots match left boundary knot\"), and splineDesign stops on equal knots (D0997)",
   })),
   {
     fn: "ns",
     when: (c) => /the interior knots must lie within the boundary knots/.test(thrownBy(c)) && c.r.error === undefined,
-    reason: "NEW-smooth-11 (design): ns stops where an interior knot is outside the boundary knots (its TSDoc: a clear error); R returns a basis there (or stops with \"NA/NaN/Inf in foreign function call\")",
+    reason: "D1226 (NEW-smooth-11, design): ns stops where an interior knot is outside the boundary knots (its TSDoc: a clear error); R returns a basis there (or stops with \"NA/NaN/Inf in foreign function call\")",
   },
   {
     fn: "backSpline",
@@ -173,12 +173,12 @@ const KNOWN: KnownFuzz[] = [
   {
     fn: "predict.spline",
     when: (c) => !Number.isInteger(Number(c.opts.deriv ?? 0)) && /'deriv' must be between 0 and 3/.test(thrownBy(c)),
-    reason: "NEW-smooth-12 (D0401): a fractional deriv is an error; R truncates it (0.5 as 0)",
+    reason: "D0401 (NEW-smooth-12, D0401): a fractional deriv is an error; R truncates it (0.5 as 0)",
   },
   ...(["splineDesign", "periodicSpline", "polySpline", "bs"] as const).map((fn): KnownFuzz => ({
     fn,
     when: (c) => has(c, "na") && (/missing values/.test(thrownBy(c)) || rNonFinite(c) || c.r.error !== undefined),
-    reason: "NEW-smooth-10 (design): a missing value in the data of an interpolating spline or splineDesign is an error (\"missing values in object\", \"missing values in 'knots' or 'x'\"); R fits it with NA coefficients (periodicSpline) or NA rows, and its spline objects with NA give 0 or NA coefficients where rStats.js has NaN",
+    reason: "D1227 (NEW-smooth-10, design): a missing value in the data of an interpolating spline or splineDesign is an error (\"missing values in object\", \"missing values in 'knots' or 'x'\"); R fits it with NA coefficients (periodicSpline) or NA rows, and its spline objects with NA give 0 or NA coefficients where rStats.js has NaN",
   })),
 ];
 

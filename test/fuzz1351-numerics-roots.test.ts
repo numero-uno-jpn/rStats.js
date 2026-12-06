@@ -100,7 +100,7 @@ const KNOWN: KnownFuzz[] = [
   {
     fn: "optimize",
     when: (c) => has(c, "scaleTiny") && c.r.error === undefined && optimumGap(c) <= Number(c.opts.tol ?? Number.EPSILON ** 0.25),
-    reason: "NEW-num-3 (both, rounding): a function of values about 1e-300: the products of their differences in Brent's parabolic step are subnormal or 0, so the path follows their rounding; R and rStats.js stop at points within the requested tol of each other",
+    reason: "D1172 (NEW-num-3, both, rounding): a function of values about 1e-300: the products of their differences in Brent's parabolic step are subnormal or 0, so the path follows their rounding; R and rStats.js stop at points within the requested tol of each other",
   },
   {
     fn: "optimize",

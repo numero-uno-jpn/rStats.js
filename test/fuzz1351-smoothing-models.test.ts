@@ -112,7 +112,7 @@ const DEGENERATE = /span too small|pseudoinverse used|all data on boundary|degre
 const KNOWN: KnownFuzz[] = [
   ...LOESS_FNS.map((fn) => ({
     fn, when: (c: FuzzCase) => [c, loessCase(c)].some((k) => k.r.warnings.some((w) => DEGENERATE.test(w))),
-    reason: "NEW-smooth-4 (design, D1039's kind): too few points for the local fits, or degree 0 with the vertex influence matrix: R warns (\"span too small. fewer data values than degrees of freedom.\", \"pseudoinverse used at ...\", \"degree must be at least 1 for vertex influence matrix\") and gives the values of its pseudoinverse (often 0 or NA); rStats.js gives no such warning and its own least-squares values",
+    reason: "D1221 (NEW-smooth-4, design, D1039's kind): too few points for the local fits, or degree 0 with the vertex influence matrix: R warns (\"span too small. fewer data values than degrees of freedom.\", \"pseudoinverse used at ...\", \"degree must be at least 1 for vertex influence matrix\") and gives the values of its pseudoinverse (often 0 or NA); rStats.js gives no such warning and its own least-squares values",
   })),
   ...LOESS_FNS.map((fn) => ({
     fn, when: (c: FuzzCase) => Number(fitOpts(c).span) > 1,
@@ -120,7 +120,7 @@ const KNOWN: KnownFuzz[] = [
   })),
   ...LOESS_FNS.map((fn) => ({
     fn, when: (c: FuzzCase) => has(c, "scaleHuge") || has(c, "scaleTiny"),
-    reason: "NEW-smooth-5 (r-fails): y near 1e±300: R's loess stops (\"NA/NaN/Inf in foreign function call\") or loses the fit; rStats.js's fits are exact there",
+    reason: "D1222 (NEW-smooth-5, r-fails): y near 1e±300: R's loess stops (\"NA/NaN/Inf in foreign function call\") or loses the fit; rStats.js's fits are exact there",
   })),
   ...["loess", "anova.loess"].map((fn) => ({
     fn, when: (c: FuzzCase) => fitOpts(c).statistics === "none" || has(c, "largeN"),
@@ -132,7 +132,7 @@ const KNOWN: KnownFuzz[] = [
   },
   {
     fn: "smooth.spline", when: (c) => has(c, "scaleHuge") || has(c, "scaleTiny"),
-    reason: "NEW-smooth-6 (r-fails): y near 1e±300: R's smooth.spline stops (\"NA/NaN/Inf in foreign function call (arg 6)\"); rStats.js fits",
+    reason: "D1222 (NEW-smooth-6, r-fails): y near 1e±300: R's smooth.spline stops (\"NA/NaN/Inf in foreign function call (arg 6)\"); rStats.js fits",
   },
 ];
 

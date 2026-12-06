@@ -183,13 +183,13 @@ const KNOWN: KnownFuzz[] = [
     fn: "optim",
     when: (c) => lbfgsbInputError(c) && rNum(c, "counts").every((v) => v === 0) && Math.abs(rNum(c, "value")[0]!) < 1e-300 &&
       nums(js(c)?.value)[0] === 0 && same(c, ["par", "counts", "convergence", "message"]),
-    reason: "NEW-num-9 (r-bug): where L-BFGS-B refuses its input (\"ERROR: M .LE. 0\" for lmm < 1, \"NO FEASIBLE SOLUTION\" for lower > upper, \"FACTR .LT. 0\") before evaluating fn, R's value is memory never set (6.8e-313, 1.36e-312, differing between runs); rStats.js returns 0 with R's par, counts 0, convergence 52 and message",
+    reason: "D1164 (NEW-num-9, r-bug): where L-BFGS-B refuses its input (\"ERROR: M .LE. 0\" for lmm < 1, \"NO FEASIBLE SOLUTION\" for lower > upper, \"FACTR .LT. 0\") before evaluating fn, R's value is memory never set (6.8e-313, 1.36e-312, differing between runs); rStats.js returns 0 with R's par, counts 0, convergence 52 and message",
   },
   {
     fn: "optim",
     when: (c) => ["Nelder-Mead", "CG"].includes(String(c.opts.method ?? "Nelder-Mead")) && Number(c.opts.control?.maxit) <= 0 &&
       rNum(c, "par").some((v, k) => v !== nums(c.input.par)[k]) && same(c, ["counts", "convergence", "message"]),
-    reason: "NEW-num-10 (r-bug): Nelder-Mead and CG with maxit 0 or negative: R's par is memory never set (1.36e-312, 2.7e-312, -1.5e-323, or values left by earlier calls such as (-0.339, 0.053) for a start at 1e8; its hessian is taken there, NaN or another matrix); rStats.js takes no step and returns the start, with R's counts, convergence and message",
+    reason: "D1167 (NEW-num-10, r-bug): Nelder-Mead and CG with maxit 0 or negative: R's par is memory never set (1.36e-312, 2.7e-312, -1.5e-323, or values left by earlier calls such as (-0.339, 0.053) for a start at 1e8; its hessian is taken there, NaN or another matrix); rStats.js takes no step and returns the start, with R's counts, convergence and message",
   },
   {
     fn: "optim",
@@ -206,12 +206,12 @@ const KNOWN: KnownFuzz[] = [
   {
     fn: "optim",
     when: (c) => c.factors?.["@scaleHuge"] === "yes" && rv(c).message === "ERROR: ABNORMAL_TERMINATION_IN_LNSRCH" && same(c, ["par", "value", "convergence", "message", "hessian"]),
-    reason: "NEW-num-22 (r-bug): L-BFGS-B with gradients above 1e154 (here 1e300 |x|): R's line search ends after other numbers of evaluations than at the same problem scaled by 1e150 or below (112 against 132; experiments/check1351-p2e-lbfgsb-abs1), where products of the gradients overflow; rStats.js counts 132 at every scale, with R's par, value, convergence and message",
+    reason: "D1168 (NEW-num-22, r-bug): L-BFGS-B with gradients above 1e154 (here 1e300 |x|): R's line search ends after other numbers of evaluations than at the same problem scaled by 1e150 or below (112 against 132; experiments/check1351-p2e-lbfgsb-abs1), where products of the gradients overflow; rStats.js counts 132 at every scale, with R's par, value, convergence and message",
   },
   {
     fn: "optim",
     when: (c) => c.opts.method === "SANN" && Number(c.opts.control?.maxit) < 0 && rNum(c, "counts")[0] === Number(c.opts.control?.maxit) && same(c, ["par", "value", "convergence"]),
-    reason: "NEW-num-19 (r-bug): SANN with a negative maxit: R makes no evaluation but reports maxit (-1) as its count; rStats.js reports 0",
+    reason: "D1169 (NEW-num-19, r-bug): SANN with a negative maxit: R makes no evaluation but reports maxit (-1) as its count; rStats.js reports 0",
   },
 
   {

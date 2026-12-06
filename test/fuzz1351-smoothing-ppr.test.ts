@@ -85,17 +85,17 @@ const KNOWN: KnownFuzz[] = [
   {
     fn: "ppr",
     when: (c) => /need at least four unique 'x' values/.test(thrownBy(c)) && /"(NA|NaN)"/.test(JSON.stringify(c.r.value ?? {})),
-    reason: "NEW-smooth-19 (D0401): ppr's spline smoothers on fewer than four distinct projections (a few rows or ties): rStats.js stops with smoothSpline's error (\"need at least four unique 'x' values\"); R's SMART returns NA",
+    reason: "D0401 (NEW-smooth-19, D0401): ppr's spline smoothers on fewer than four distinct projections (a few rows or ties): rStats.js stops with smoothSpline's error (\"need at least four unique 'x' values\"); R's SMART returns NA",
   },
   {
     fn: "ppr",
     when: (c) => /'max.terms' must be at least 'nterms'/.test(thrownBy(c)),
-    reason: "NEW-smooth-17 (D0401): ppr's max.terms below nterms is an error (its @throws); R fits with it",
+    reason: "D0401 (NEW-smooth-17, D0401): ppr's max.terms below nterms is an error (its @throws); R fits with it",
   },
   ...(["ppr", "predict.ppr"] as const).map((fn): KnownFuzz => ({
     fn,
     when: (c) => (scaled(c) || c.axes?.includes("na") === true) && /^NA\/NaN\/Inf in foreign function call \(arg \d\)$/.test(c.r.error ?? "") && js(c) !== undefined,
-    reason: "NEW-smooth-18 (r-fails, D0684's kind) and NEW-smooth-16 (design): predictors near 1e300 or 1e-300 make R's SMART Fortran stop (\"NA/NaN/Inf in foreign function call\"); rStats.js fits; a missing value in pprPredict's new rows gives NaN for that row where R stops",
+    reason: "D1223 (NEW-smooth-18, r-fails, D0684's kind) and NEW-smooth-16 (design): predictors near 1e300 or 1e-300 make R's SMART Fortran stop (\"NA/NaN/Inf in foreign function call\"); rStats.js fits; a missing value in pprPredict's new rows gives NaN for that row where R stops",
   })),
   ...(["ppr", "predict.ppr"] as const).map((fn): KnownFuzz => ({
     fn,

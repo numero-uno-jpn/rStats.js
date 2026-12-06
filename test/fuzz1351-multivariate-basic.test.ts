@@ -267,13 +267,13 @@ const KNOWN: KnownFuzz[] = [
     fn: "cutree",
     when: (c) => Array.isArray(c.opts.k) && c.opts.k.length >= 2 && c.opts.h !== undefined && nums(c.opts.h).length !== c.opts.k.length &&
       /^length of 'dimnames' \[2\] not equal to array extent$/.test(c.r.error ?? "") && js(c) !== undefined,
-    reason: "NEW-mv-1 (r-bug): cutree with k of 2 or more values and h also given: ?cutree says k overrides h, but R names the columns by h and stops where their numbers differ (\"length of 'dimnames' [2] not equal to array extent\"; experiments/check1351-p2e-cutree1); rStats.js returns the clusters for k",
+    reason: "D1198 (NEW-mv-1, r-bug): cutree with k of 2 or more values and h also given: ?cutree says k overrides h, but R names the columns by h and stops where their numbers differ (\"length of 'dimnames' [2] not equal to array extent\"; experiments/check1351-p2e-cutree1); rStats.js returns the clusters for k",
   },
   // varimax and promax
   ...(["varimax", "promax"] as const).map((fn): KnownFuzz => ({
     fn,
     when: (c) => scaled(c) && !has(c, "na") && js(c) !== undefined && (c.r.error !== undefined || nums(rv(c).loadings).some(Number.isNaN) || rv(c).rotmat?.toString() === "1,0,0,1"),
-    reason: "NEW-mv-2 (r-fails): loadings of 1e-300 or 1e294: R's row lengths, cubes or powers underflow or overflow, and it stops (\"infinite or missing values in 'x'\", \"NA/NaN/Inf in 'x'\"), returns NaN loadings or leaves them unrotated; rStats.js rotates them as the same loadings scaled by a power of 2 (scale-equivariant)",
+    reason: "D1203 (NEW-mv-2, r-fails): loadings of 1e-300 or 1e294: R's row lengths, cubes or powers underflow or overflow, and it stops (\"infinite or missing values in 'x'\", \"NA/NaN/Inf in 'x'\"), returns NaN loadings or leaves them unrotated; rStats.js rotates them as the same loadings scaled by a power of 2 (scale-equivariant)",
   })),
   {
     fn: "promax",
@@ -283,7 +283,7 @@ const KNOWN: KnownFuzz[] = [
   {
     fn: "varimax",
     when: (c) => has(c, "offset") && parallelRows(matOf(c.input, "L"), 1e-4) && js(c) !== undefined,
-    reason: "NEW-mv-3 (ill-posed): loadings whose rows all point within 1e-4 radians of one direction (a common offset of 1e8, or 95.37 = 1e8 2^-20): the varimax criterion is flat to rounding (its terms cancel), so the rotation is not determined and R's and rStats.js's iterations end at different rotations",
+    reason: "D1204 (NEW-mv-3, ill-posed): loadings whose rows all point within 1e-4 radians of one direction (a common offset of 1e8, or 95.37 = 1e8 2^-20): the varimax criterion is flat to rounding (its terms cancel), so the rotation is not determined and R's and rStats.js's iterations end at different rotations",
   },
   // cancor
   {
@@ -294,12 +294,12 @@ const KNOWN: KnownFuzz[] = [
   {
     fn: "cancor",
     when: (c) => has(c, "scaleHuge") && /^NA\/NaN\/Inf in foreign function call/.test(c.r.error ?? "") && js(c) !== undefined,
-    reason: "NEW-mv-5 (r-fails): cancor of values near 1e308: R's cross-products overflow and its QR stops (\"NA/NaN/Inf in foreign function call (arg 1)\"); rStats.js scales each column by a power of 2 first",
+    reason: "D1206 (NEW-mv-5, r-fails): cancor of values near 1e308: R's cross-products overflow and its QR stops (\"NA/NaN/Inf in foreign function call (arg 1)\"); rStats.js scales each column by a power of 2 first",
   },
   {
     fn: "cancor",
     when: (c) => has(c, "offset") && within(c, ["cor", "xcoef", "ycoef"], 1e-6),
-    reason: "NEW-mv-6 (ill-conditioned): columns on an offset of 1e8 times their spread: centring (or the nearly parallel uncentred columns) leaves about 1e-8 relative rounding in the data, and the coefficients agree with R's to that (4e-8 and 3e-11 here)",
+    reason: "D1207 (NEW-mv-6, ill-conditioned): columns on an offset of 1e8 times their spread: centring (or the nearly parallel uncentred columns) leaves about 1e-8 relative rounding in the data, and the coefficients agree with R's to that (4e-8 and 3e-11 here)",
   },
   {
     fn: "cancor",
@@ -307,7 +307,7 @@ const KNOWN: KnownFuzz[] = [
       const r = nums(rv(c).cor);
       return r.some((v) => v <= 1e-12) || r.some((v, k) => k > 0 && Math.abs(v - r[k - 1]!) <= 1e-12);
     },
-    reason: "NEW-mv-7 (ill-posed): a canonical correlation of 0 to rounding (a matrix constant across the rows) or two equal ones (both 1 with two rows): its coefficients are not determined (any direction, or any rotation within the pair), and R's and rStats.js's differ",
+    reason: "D1207 (NEW-mv-7, ill-posed): a canonical correlation of 0 to rounding (a matrix constant across the rows) or two equal ones (both 1 with two rows): its coefficients are not determined (any direction, or any rotation within the pair), and R's and rStats.js's differ",
   },
 ];
 

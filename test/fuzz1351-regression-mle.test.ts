@@ -138,7 +138,7 @@ const KNOWN: KnownFuzz[] = [
     // R's par is uninitialised memory: in the run of the fixture (1.35.1 integration) it was about 1e-313 for every
     // such case, so R did not fail and agrees with the start (case 517: R's error in experiments/, 8.5e-314 in the fixture)
     optional: true,
-    reason: "NEW-num-10 (r-bug, as optim's): Nelder-Mead and CG with maxit 0 or negative: R's par is memory never set, so its hessian at that point fails (\"non-finite finite-difference value\"); rStats.js takes no step and returns the start",
+    reason: "D1167 (NEW-num-10, r-bug, as optim's): Nelder-Mead and CG with maxit 0 or negative: R's par is memory never set, so its hessian at that point fails (\"non-finite finite-difference value\"); rStats.js takes no step and returns the start",
   },
   {
     fn: "mle",

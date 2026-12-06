@@ -85,7 +85,7 @@ const CALLS: Record<string, FuzzCall> = {
 
 const KNOWN: KnownFuzz[] = [
   { fn: "pivot_wider", when: (c) => ((c.r.warnings ?? []) as string[]).some((w) => w.includes("not uniquely identified")), reason: "D0508: a cell that several rows fill (here with id_cols naming fewer columns than identify the rows) is an error in pivotWider; tidyr warns and makes a list column" },
-  { fn: "pivot_wider", when: (c) => c.opts.values_fn === "length" && typeof c.opts.values_fill === "number" && !Number.isInteger(c.opts.values_fill), reason: "NEW-desc-1 (deliberate): tidyr stops where values_fill cannot be cast to the integer column that values_fn = length makes (\"Can't convert from `fill` <double> to <integer> due to loss of precision\"); rStats.js's columns are numbers, so the fill -1.5 goes in" },
+  { fn: "pivot_wider", when: (c) => c.opts.values_fn === "length" && typeof c.opts.values_fill === "number" && !Number.isInteger(c.opts.values_fill), reason: "D1149 (NEW-desc-1, deliberate): tidyr stops where values_fill cannot be cast to the integer column that values_fn = length makes (\"Can't convert from `fill` <double> to <integer> due to loss of precision\"); rStats.js's columns are numbers, so the fill -1.5 goes in" },
 ];
 
 describe("pivot_longer and pivot_wider on covering arrays against tidyr (fuzz1351-descriptive-pivot)", () => {

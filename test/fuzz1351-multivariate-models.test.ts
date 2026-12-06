@@ -216,23 +216,23 @@ const KNOWN: KnownFuzz[] = [
   ...(["lda", "predict.lda", "summary.manova", "manova"] as const).map((fn): KnownFuzz => ({
     fn,
     when: (c) => has(c, "scaleHuge") && /^(rank = 0: variables are numerically constant|NA\/NaN\/Inf in foreign function call \(arg 1\))$/.test(c.r.error ?? "") && js(c) !== undefined,
-    reason: "NEW-mv-9 (r-fails): data near 1e300 (or 1e308 with an offset): R's sums of squares overflow, and lda stops (\"rank = 0: variables are numerically constant\") or manova's QR does (\"NA/NaN/Inf in foreign function call (arg 1)\"); rStats.js scales the columns first",
+    reason: "D1206 (NEW-mv-9, r-fails): data near 1e300 (or 1e308 with an offset): R's sums of squares overflow, and lda stops (\"rank = 0: variables are numerically constant\") or manova's QR does (\"NA/NaN/Inf in foreign function call (arg 1)\"); rStats.js scales the columns first",
   })),
   {
     fn: "kmeans",
     when: (c) => scaled(c) && js(c) !== undefined && (c.r.error === "empty cluster: try a better set of initial centers" ||
       rNonFinite(c, ["centers", "withinss", "betweenss", "tot.withinss"]) || (c.r.warnings ?? []).includes("empty cluster: try a better set of initial centers")),
-    reason: "NEW-mv-10 (r-fails, D0684's kind): kmeans at 1e300 or 1e-300: R's squared distances overflow to Inf or underflow to 0, so its clusters empty (\"empty cluster: try a better set of initial centers\", an error with Hartigan-Wong), its centres NaN and its sums Inf or NaN; rStats.js's distances keep their scale",
+    reason: "D1200 (NEW-mv-10, r-fails, D0684's kind): kmeans at 1e300 or 1e-300: R's squared distances overflow to Inf or underflow to 0, so its clusters empty (\"empty cluster: try a better set of initial centers\", an error with Hartigan-Wong), its centres NaN and its sums Inf or NaN; rStats.js's distances keep their scale",
   },
   {
     fn: "summary.manova",
     when: (c) => has(c, "offset") && c.opts.intercept === true && [rv(c)["Pillai.rows"]].flat()[0] === "(Intercept)" && js(c) !== undefined,
-    reason: "NEW-mv-14 (r-bug): the intercept row of summary.manova on an offset of 1e8: its root is about 1e12 and R's loses it to rounding (Pillai 0.9951 where the exact value is 0.9999999999991971, Wilks' F 8.675e12 against 8.718e12; experiments/check1351-p2e-manova-exact1, rational arithmetic); rStats.js's agree with the exact ones to 1e-10",
+    reason: "D1208 (NEW-mv-14, r-bug): the intercept row of summary.manova on an offset of 1e8: its root is about 1e12 and R's loses it to rounding (Pillai 0.9951 where the exact value is 0.9999999999991971, Wilks' F 8.675e12 against 8.718e12; experiments/check1351-p2e-manova-exact1, rational arithmetic); rStats.js's agree with the exact ones to 1e-10",
   },
   {
     fn: "lda",
     when: (c) => c.opts.groupLevels !== undefined && [c.opts.groupLevels].flat().includes("z") && c.opts.prior !== undefined && nums(rv(c).prior).reduce((a, b) => a + b, 0) < 1 - 1e-9,
-    reason: "NEW-mv-29 (r-bug): lda with a declared level that is empty and a prior for every level: R keeps the other levels' priors without renormalising them (0.3, 0.2) and a discriminant dimension too many (svd 7.67, 0.236 where the two-group fit has 9.66; experiments/check1351-p2g-ldaprior1); rStats.js renormalises the prior of the non-empty levels",
+    reason: "D1209 (NEW-mv-29, r-bug): lda with a declared level that is empty and a prior for every level: R keeps the other levels' priors without renormalising them (0.3, 0.2) and a discriminant dimension too many (svd 7.67, 0.236 where the two-group fit has 9.66; experiments/check1351-p2g-ldaprior1); rStats.js renormalises the prior of the non-empty levels",
   },
   {
     fn: "lda",
@@ -240,7 +240,7 @@ const KNOWN: KnownFuzz[] = [
       const b = nums(rv(c).svd), a = nums(js(c)?.svd);
       return has(c, "offset") && b.length > a.length && a.length > 0 && b.slice(a.length).every((x) => x < 1e-7 * b[0]!);
     },
-    reason: "NEW-mv-6 (ill-conditioned): data on an offset of 1e8 with a tol below the rounding (1e-10): R keeps a discriminant direction of singular value 7e-9 relative, rounding of a between-groups matrix of rank g - 1 (two groups, two svd); rStats.js keeps g - 1",
+    reason: "D1207 (NEW-mv-6, ill-conditioned): data on an offset of 1e8 with a tol below the rounding (1e-10): R keeps a discriminant direction of singular value 7e-9 relative, rounding of a between-groups matrix of rank g - 1 (two groups, two svd); rStats.js keeps g - 1",
   },
   ...(["lda", "predict.lda", "lda.formula"] as const).map((fn): KnownFuzz => ({
     fn,
@@ -248,17 +248,17 @@ const KNOWN: KnownFuzz[] = [
       const [n, p, g] = shape(c);
       return n - g - (c.opts.CV === true ? 1 : 0) < p || (c.opts.CV === true && n - g <= p + 1);
     },
-    reason: "NEW-mv-30 (ill-posed): no more within-groups degrees of freedom than variables (n - g < p, or n - g - 1 < p for a leave-one-out fit of CV): the within-groups covariance is singular or nearly so, and R's fits there (its collinearity warning, NaN posteriors of CV) and rStats.js's (\"appear to be constant within groups\") differ",
+    reason: "D1210 (NEW-mv-30, ill-posed): no more within-groups degrees of freedom than variables (n - g < p, or n - g - 1 < p for a leave-one-out fit of CV): the within-groups covariance is singular or nearly so, and R's fits there (its collinearity warning, NaN posteriors of CV) and rStats.js's (\"appear to be constant within groups\") differ",
   })),
   ...(["lda.formula", "manova", "summary.manova"] as const).map((fn): KnownFuzz => ({
     fn,
     when: (c) => has(c, "offset") && (within(c, fieldsOf(c), 1e-5) || (has(c, "smallN") && js(c) !== undefined && c.r.value !== undefined)),
-    reason: "NEW-mv-6 (ill-conditioned): data on an offset of 1e8 with a spread of a few units: centring leaves about 1e-8 relative rounding, and the scalings, singular values and test statistics agree with R's to that (to 1e-5; with 4 to 6 rows the within-groups matrix is near singular and they agree less)",
+    reason: "D1207 (NEW-mv-6, ill-conditioned): data on an offset of 1e8 with a spread of a few units: centring leaves about 1e-8 relative rounding, and the scalings, singular values and test statistics agree with R's to that (to 1e-5; with 4 to 6 rows the within-groups matrix is near singular and they agree less)",
   })),
   ...(["manova", "summary.manova"] as const).map((fn): KnownFuzz => ({
     fn,
     when: (c) => /^residuals have rank \d+ < \d+$/.test(thrownBy(c)) && /"(NA|NaN)"/.test(JSON.stringify(c.r.value ?? {})),
-    reason: "NEW-mv-28 (ill-posed): a response whose residuals are at the rounding (constant within groups after the scaling): rStats.js stops (\"residuals have rank 1 < 2\", R's own message for its rank test), R's QR keeps the rank and returns NaN statistics",
+    reason: "D1208 (NEW-mv-28, ill-posed): a response whose residuals are at the rounding (constant within groups after the scaling): rStats.js stops (\"residuals have rank 1 < 2\", R's own message for its rank test), R's QR keeps the rank and returns NaN statistics",
   })),
   {
     fn: "predict.lda",
@@ -270,17 +270,17 @@ const KNOWN: KnownFuzz[] = [
         return false;
       }
     },
-    reason: "NEW-mv-7 (ill-posed): a discriminant direction of a singular value below 5 % of the largest (an outlier's group): its scores are determined only to about 1e-9 of their scale, and agree with R's to 1e-8",
+    reason: "D1207 (NEW-mv-7, ill-posed): a discriminant direction of a singular value below 5 % of the largest (an outlier's group): its scores are determined only to about 1e-9 of their scale, and agree with R's to 1e-8",
   },
   ...(["manova", "summary.manova"] as const).map((fn): KnownFuzz => ({
     fn,
     when: (c) => has(c, "offset") && has(c, "constant") && (/^residuals have rank \d+ < \d+$/.test(c.r.error ?? "") || nums(rv(c).Pillai).some((v) => v > 1)) && js(c) !== undefined,
-    reason: "NEW-mv-14 (r-bug, the same rounding): a response constant within groups on an offset of 1e8: R's residual rank decision is at the rounding (manova-rank1: 3 of 35 decisions at 1e8 differ) and its statistics where it goes on are garbage (Pillai 1.0000000019 above 1, an F of -2.7e9 and NA p-values); rStats.js keeps the rank and the finite statistics",
+    reason: "D1208 (NEW-mv-14, r-bug, the same rounding): a response constant within groups on an offset of 1e8: R's residual rank decision is at the rounding (manova-rank1: 3 of 35 decisions at 1e8 differ) and its statistics where it goes on are garbage (Pillai 1.0000000019 above 1, an F of -2.7e9 and NA p-values); rStats.js keeps the rank and the finite statistics",
   })),
   {
     fn: "predict.lda",
     when: (c) => has(c, "offset") && within(c, ["posterior", "x"], 1e-6),
-    reason: "NEW-mv-6 (ill-conditioned): data on an offset of 1e8 with a spread of a few units: centring leaves about 1e-8 relative rounding, and the posteriors and scores agree with R's to that",
+    reason: "D1207 (NEW-mv-6, ill-conditioned): data on an offset of 1e8 with a spread of a few units: centring leaves about 1e-8 relative rounding, and the posteriors and scores agree with R's to that",
   },
 ];
 

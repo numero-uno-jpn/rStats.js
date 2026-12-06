@@ -229,7 +229,7 @@ const KNOWN: KnownFuzz[] = [
   {
     fn: "nlm",
     when: (c) => (opt(c, "typsize").some((v) => v <= 0) || opt(c, "fscale")[0]! <= 0) && c.r.error === undefined && js(c) !== undefined,
-    reason: "NEW-num-16 (design): nlm with a typsize <= 0 or an fscale <= 0: R uses them (its gradient test passes at the start, code 1 after 0 iterations, or its steps follow the negative sizes); rStats.js takes typsize 1 and its default fscale there, as for no value",
+    reason: "D1161 (NEW-num-16, design): nlm with a typsize <= 0 or an fscale <= 0: R uses them (its gradient test passes at the start, code 1 after 0 iterations, or its steps follow the negative sizes); rStats.js takes typsize 1 and its default fscale there, as for no value",
   },
   // nlminb
   {
@@ -245,18 +245,18 @@ const KNOWN: KnownFuzz[] = [
   {
     fn: "nlminb",
     when: (c) => /'scale' must be positive and finite/.test(thrownBy(c)),
-    reason: "NEW-num-12 (design, D0401's kind): a scale of nlminb that is 0 or negative is an error; R's PORT routines take it",
+    reason: "D0401 (NEW-num-12, design, D0401's kind): a scale of nlminb that is 0 or negative is an error; R's PORT routines take it",
   },
   {
     fn: "nlminb",
     when: (c) => /'lower' must not be greater than 'upper'/.test(thrownBy(c)),
-    reason: "NEW-num-12 (design, D0401's kind): lower above upper in nlminb is an error; R's PORT routines return a point",
+    reason: "D0401 (NEW-num-12, design, D0401's kind): lower above upper in nlminb is an error; R's PORT routines return a point",
   },
   {
     fn: "nlminb",
     when: (c) => has(c, "scaleTiny") && ctl(c, "abs.tol") > 0 && rv(c).kind === "converged" && rNum(c, "iterations")[0]! <= 1 &&
       js(c) !== undefined && nums(js(c)!.objective)[0]! <= rNum(c, "objective")[0]!,
-    reason: "NEW-num-21 (r-bug): nlminb of an objective of size 1e-20 or below (here 1e-300): R's PORT ends at the start after one iteration with \"both X-convergence and relative convergence (5)\" (experiments/check1351-p2e-nlminb-abstol1); rStats.js, with abs.tol > 0, steps to the minimum and reports absolute function convergence (without abs.tol it also stays at the start)",
+    reason: "D1163 (NEW-num-21, r-bug): nlminb of an objective of size 1e-20 or below (here 1e-300): R's PORT ends at the start after one iteration with \"both X-convergence and relative convergence (5)\" (experiments/check1351-p2e-nlminb-abstol1); rStats.js, with abs.tol > 0, steps to the minimum and reports absolute function convergence (without abs.tol it also stays at the start)",
   },
   {
     fn: "nlminb",
@@ -314,7 +314,7 @@ const KNOWN: KnownFuzz[] = [
   {
     fn: "constrOptim",
     when: (c) => /^ERROR: (M \.LE\. 0|NO FEASIBLE SOLUTION|FACTR \.LT\. 0)$/.test(String(rv(c).message)) && js(c) !== undefined && nums(js(c)!.par).every((v, k) => Math.abs(v - rNum(c, "par")[k]!) <= TOL * Math.max(1, Math.abs(rNum(c, "par")[k]!))),
-    reason: "NEW-num-9 (r-bug), in constrOptim: L-BFGS-B refuses its input (lmm < 1) before evaluating, R's inner value is memory never set and constrOptim's value and barrier value are formed from it; rStats.js's from its 0, at the same par",
+    reason: "D1164 (NEW-num-9, r-bug), in constrOptim: L-BFGS-B refuses its input (lmm < 1) before evaluating, R's inner value is memory never set and constrOptim's value and barrier value are formed from it; rStats.js's from its 0, at the same par",
   },
   {
     fn: "nlm",
@@ -330,7 +330,7 @@ const KNOWN: KnownFuzz[] = [
   {
     fn: "constrOptim",
     when: (c) => /missing value where TRUE\/FALSE needed/.test(c.r.error ?? "") && Number((c.opts.control as Fields | undefined)?.maxit) <= 0 && js(c) !== undefined,
-    reason: "NEW-num-20 (r-fails): constrOptim whose inner optim makes no step (maxit 0) while maximising (fnscale -1): R's outer test meets NaN and stops (\"missing value where TRUE/FALSE needed\"); rStats.js returns the start",
+    reason: "D1165 (NEW-num-20, r-fails): constrOptim whose inner optim makes no step (maxit 0) while maximising (fnscale -1): R's outer test meets NaN and stops (\"missing value where TRUE/FALSE needed\"); rStats.js returns the start",
   },
   {
     fn: "constrOptim",

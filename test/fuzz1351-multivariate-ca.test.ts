@@ -237,7 +237,7 @@ const KNOWN: KnownFuzz[] = [
   ...(["ca", "cacoord", "summary.ca"] as const).map((fn): KnownFuzz => ({
     fn,
     when: (c) => withinBound(c),
-    reason: "NEW-mv-6 (ill-conditioned) and NEW-mv-7 (ill-posed): coordinates of nearly equal or zero singular values, and tables on an offset of 1e8 (departures from independence of 1e-8 of the counts): rStats.js agrees with R within the perturbation bound of each dimension (1e-8 or 1e-14 times sv1 over the gap of its singular value)",
+    reason: "D1207 (NEW-mv-6, ill-conditioned) and NEW-mv-7 (ill-posed): coordinates of nearly equal or zero singular values, and tables on an offset of 1e8 (departures from independence of 1e-8 of the counts): rStats.js agrees with R within the perturbation bound of each dimension (1e-8 or 1e-14 times sv1 over the gap of its singular value)",
   })),
   {
     fn: "ca",
@@ -252,40 +252,40 @@ const KNOWN: KnownFuzz[] = [
   {
     fn: "ca",
     when: (c) => Number(c.opts.nd) >= 0 && Number(c.opts.nd) < 1 && nums((rv(c).rowcoord as { ncol?: unknown } | undefined)?.ncol)[0] === 1 && nums(js(c)?.rowcoordNcol)[0] === 0,
-    reason: "NEW-mv-15 (r-bug): ca with nd in [0, 1): R keeps one dimension (its 1:nd is c(1, 0) or 1) and stops with supplementary points (\"non-conformable arrays\"); rStats.js keeps none (nd truncated to 0)",
+    reason: "D1211 (NEW-mv-15, r-bug): ca with nd in [0, 1): R keeps one dimension (its 1:nd is c(1, 0) or 1) and stops with supplementary points (\"non-conformable arrays\"); rStats.js keeps none (nd truncated to 0)",
   },
   {
     fn: "cacoord",
     when: (c) => c.r.error === "non-conformable arguments" && nums(c.opts.dim).length === 1 && js(c) !== undefined,
-    reason: "NEW-mv-16 (r-bug): cacoord with one dimension (dim of length 1) of a scaled map (all types but standard): R drops the coordinates to a vector and stops (\"non-conformable arguments\"); rStats.js returns the one column",
+    reason: "D1211 (NEW-mv-16, r-bug): cacoord with one dimension (dim of length 1) of a scaled map (all types but standard): R drops the coordinates to a vector and stops (\"non-conformable arguments\"); rStats.js returns the one column",
   },
   {
     fn: "summary.ca",
     when: (c) => c.axes?.includes("single") === true && c.r.error === "subscript out of bounds" && js(c) !== undefined,
-    reason: "NEW-mv-17 (r-fails): summary.ca of a one-row table (no dimension): R stops (\"subscript out of bounds\"); rStats.js gives the tables of no dimension",
+    reason: "D1212 (NEW-mv-17, r-fails): summary.ca of a one-row table (no dimension): R stops (\"subscript out of bounds\"); rStats.js gives the tables of no dimension",
   },
   {
     fn: "mjca",
     when: (c) => c.opts.lambda === "JCA" && /lambda 'JCA' is not supported/.test(thrownBy(c)),
-    reason: "NEW-mv-18 (design): mjca does not fit lambda \"JCA\" (joint correspondence analysis, an iterative fit of the Burt matrix's off-diagonal blocks); the ca package does",
+    reason: "D1213 (NEW-mv-18, design): mjca does not fit lambda \"JCA\" (joint correspondence analysis, an iterative fit of the Burt matrix's off-diagonal blocks); the ca package does",
   },
   {
     fn: "mjca",
     when: (c) => (Number(c.opts.nd) < 1 || !Number.isInteger(Number(c.opts.nd))) && /'nd' must be a positive integer/.test(thrownBy(c)),
-    reason: "NEW-mv-19 (D0401): mjca's nd below 1 or fractional is an error; the ca package returns its fit (nd only cuts the dimensions given)",
+    reason: "D0401 (NEW-mv-19, D0401): mjca's nd below 1 or fractional is an error; the ca package returns its fit (nd only cuts the dimensions given)",
   },
   {
     fn: "mjca",
     when: (c) => c.axes?.includes("na") === true && Object.values(c.input.data as Record<string, unknown>).some((v) => [v].flat().includes("NA")) &&
       (js(c) === undefined || nums(rv(c).rowmass).length > nums(js(c)?.rowmass).length || c.r.error !== undefined),
-    reason: "NEW-mv-22 (design): mjca drops the rows with a missing value (MjcaInputTable, `omitted`); the ca package keeps them, the missing cell an indicator row of zeros for that variable (its fit has every row, and its categories those of the rows with values)",
+    reason: "D1214 (NEW-mv-22, design): mjca drops the rows with a missing value (MjcaInputTable, `omitted`); the ca package keeps them, the missing cell an indicator row of zeros for that variable (its fit has every row, and its categories those of the rows with values)",
   },
   {
     fn: "mjca",
     when: (c) => c.r.error !== undefined && js(c) !== undefined &&
       /^(subscript out of bounds|non-conformable arguments|invalid 'nrow' value \(too large or NA\)|length of 'dimnames' \[2\] not equal to array extent|NAs are not allowed in subscripted assignments|dim\(X\) must have a positive length)$/.test(c.r.error) &&
       (given(c, "supcol") || given(c, "subsetcat") || c.axes?.includes("constant") === true || c.axes?.includes("single") === true || c.axes?.includes("smallN") === true),
-    reason: "NEW-mv-23 (r-fails): the ca package's mjca stops with internal errors (\"subscript out of bounds\", \"non-conformable arguments\", \"invalid 'nrow' value\", \"dim(X) must have a positive length\") on supplementary variables with a subset of categories, on a variable of one level, on one row or on a few rows with a level that has no other; rStats.js returns its fit",
+    reason: "D1215 (NEW-mv-23, r-fails): the ca package's mjca stops with internal errors (\"subscript out of bounds\", \"non-conformable arguments\", \"invalid 'nrow' value\", \"dim(X) must have a positive length\") on supplementary variables with a subset of categories, on a variable of one level, on one row or on a few rows with a level that has no other; rStats.js returns its fit",
   },
   {
     fn: "mjca",
@@ -297,7 +297,7 @@ const KNOWN: KnownFuzz[] = [
       return b.length > a.length && a.length > 0 && b.slice(a.length).every(zero) &&
         a.every((x, i) => (zero(b[i]!) ? zero(x) : Math.abs(x - b[i]!) <= TOL * b[0]!));
     },
-    reason: "NEW-mv-24 (rounding): mjca keeps the dimensions whose singular value is above 1e-12 of the largest; the ca package keeps J - Q of them, numerically zero ones too (2.2e-16, 5e-9: roots of eigenvalues at the rounding), with their arbitrary coordinates",
+    reason: "D1216 (NEW-mv-24, rounding): mjca keeps the dimensions whose singular value is above 1e-12 of the largest; the ca package keeps J - Q of them, numerically zero ones too (2.2e-16, 5e-9: roots of eigenvalues at the rounding), with their arbitrary coordinates",
   },
   {
     fn: "mjca",

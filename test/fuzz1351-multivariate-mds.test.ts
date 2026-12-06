@@ -81,18 +81,18 @@ const KNOWN: KnownFuzz[] = [
     fn: "sammon",
     when: (c) => (Number(c.opts.niter) < 0 || !Number.isInteger(Number(c.opts.niter ?? 0)) || Number(c.opts.magic) <= 0 || Number(c.opts.magic) > 0.5) &&
       /'niter' must be a non-negative integer|'magic' must be in \(0, 0\.5\]/.test(thrownBy(c)),
-    reason: "NEW-mv-19 (D0401): sammon's niter below 0 or fractional and magic outside (0, 0.5] are errors; R runs with them (a negative or fractional niter as no iteration, magic as given)",
+    reason: "D0401 (NEW-mv-19, D0401): sammon's niter below 0 or fractional and magic outside (0, 0.5] are errors; R runs with them (a negative or fractional niter as no iteration, magic as given)",
   },
   {
     fn: "isoMDS",
     when: (c) => (Number(c.opts.maxit) < 0 || !Number.isInteger(Number(c.opts.maxit ?? 0)) || Number(c.opts.p) < 0) &&
       /'maxit' must be non-negative|'p' must be positive/.test(thrownBy(c)),
-    reason: "NEW-mv-19 (D0401): isoMDS's maxit below 0 or fractional and p below 0 are errors; R runs with them (p = 0, also an error here, does not return in R: experiments/check1351-p2g-probe1)",
+    reason: "D0401 (NEW-mv-19, D0401): isoMDS's maxit below 0 or fractional and p below 0 are errors; R runs with them (p = 0, also an error here, does not return in R: experiments/check1351-p2g-probe1)",
   },
   ...(["sammon", "isoMDS"] as const).map((fn): KnownFuzz => ({
     fn,
     when: (c) => (has(c, "scaleHuge") || has(c, "scaleTiny")) && /^(Infs not allowed in 'd'|zero or negative distance between objects \d+ and \d+|infinite or missing values in 'x'|an initial configuration must be supplied with NA\/Infs in 'd')$/.test(c.r.error ?? "") && js(c) !== undefined,
-    reason: "NEW-mv-20 (r-fails, D0684's kind): data near 1e300 or 1e-300: R's distances overflow to Inf or their squares underflow to 0 (\"Infs not allowed in 'd'\", \"zero or negative distance between objects 1 and 2\"); rStats.js's distances and its scaling keep their scale (D0692)",
+    reason: "D1201 (NEW-mv-20, r-fails, D0684's kind): data near 1e300 or 1e-300: R's distances overflow to Inf or their squares underflow to 0 (\"Infs not allowed in 'd'\", \"zero or negative distance between objects 1 and 2\"); rStats.js's distances and its scaling keep their scale (D0692)",
   })),
   ...(["sammon", "isoMDS"] as const).map((fn): KnownFuzz => ({
     fn,
@@ -100,7 +100,7 @@ const KNOWN: KnownFuzz[] = [
       const [r, j] = stresses(c);
       return r < (fn === "sammon" ? 1e-9 : 1e-11) && j < (fn === "sammon" ? 1e-9 : 1e-11) && pointsWithin(c, 1e-6);
     },
-    reason: "NEW-mv-21 (rounding): a perfect fit (R's stress below 1e-9, or 1e-11 per cent for isoMDS): R's stress is its rounding (1e-14 where rStats.js has 0, or 1e-31 against 1e-32) and the configurations agree to 1e-6",
+    reason: "D1202 (NEW-mv-21, rounding): a perfect fit (R's stress below 1e-9, or 1e-11 per cent for isoMDS): R's stress is its rounding (1e-14 where rStats.js has 0, or 1e-31 against 1e-32) and the configurations agree to 1e-6",
   })),
   {
     fn: "isoMDS",
@@ -121,7 +121,7 @@ const KNOWN: KnownFuzz[] = [
   {
     fn: "isoMDS",
     when: (c) => c.r.error === "invalid initial configuration" && (c.r.warnings ?? []).some((w) => /^only 1 of the first 2 eigenvalues are > 0$/.test(w)) && js(c) !== undefined,
-    reason: "NEW-mv-25 (rounding): a nearly one-dimensional configuration (a constant column on an offset): R's cmdscale finds one positive eigenvalue of the two and isoMDS stops (\"invalid initial configuration\"); rStats.js's second eigenvalue is a positive rounding (D0692's scaling) and it fits",
+    reason: "D1201 (NEW-mv-25, rounding): a nearly one-dimensional configuration (a constant column on an offset): R's cmdscale finds one positive eigenvalue of the two and isoMDS stops (\"invalid initial configuration\"); rStats.js's second eigenvalue is a positive rounding (D0692's scaling) and it fits",
   },
 ];
 

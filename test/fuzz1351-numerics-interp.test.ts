@@ -98,7 +98,7 @@ const KNOWN: KnownFuzz[] = [
   ...["spline", "splinefun"].map((fn) => ({
     fn,
     when: (c: FuzzCase) => c.opts.method === "hyman" && distinctX(c) === 1,
-    reason: "NEW-num-1 (r-fails): method \"hyman\" on data that regularize to one point: R gives NA (spline; splinefun NA, or values such as 1.4e-312 for the derivatives), rStats.js the constant and derivatives 0, as the other methods",
+    reason: "D1159 (NEW-num-1, r-fails): method \"hyman\" on data that regularize to one point: R gives NA (spline; splinefun NA, or values such as 1.4e-312 for the derivatives), rStats.js the constant and derivatives 0, as the other methods",
   })),
   ...["splinefun"].map((fn) => ({
     fn,
@@ -106,7 +106,7 @@ const KNOWN: KnownFuzz[] = [
       const h = knots(c).x.map((v, k, a) => (k > 0 ? v - a[k - 1]! : 0));
       return c.opts.method === "periodic" && Math.max(...h) ** 2 === Infinity && rv(c, "v").some((v) => !Number.isFinite(v));
     },
-    reason: "NEW-num-2 (r-fails): the periodic spline with knots more than about 1.3e154 apart (the square of a spacing overflows): R gives Inf, -Inf or NaN, rStats.js finite values",
+    reason: "D1160 (NEW-num-2, r-fails): the periodic spline with knots more than about 1.3e154 apart (the square of a spacing overflows): R gives Inf, -Inf or NaN, rStats.js finite values",
   })),
   {
     fn: "spline",

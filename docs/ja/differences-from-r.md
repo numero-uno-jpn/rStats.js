@@ -20,13 +20,13 @@ R の誤りかどうかの判定・R やパッケージの作者への報告・�
 ほかの分野は「関連」に、比べている R のパッケージ、R の誤りでは判定と報告とともに書きます)。値を比べる行には、R の値、
 計算した場合は真の値、rStats.js の値を書きます。
 
-- [R の誤り](#r-bug) (76)
-- [R が失敗し、rStats.js は値を返す場合](#r-fails) (299)
-- [R が不正確で、rStats.js のほうが真値に近い場合](#r-inaccurate) (179)
-- [意図的な違い](#design-choice) (479)
+- [R の誤り](#r-bug) (90)
+- [R が失敗し、rStats.js は値を返す場合](#r-fails) (329)
+- [R が不正確で、rStats.js のほうが真値に近い場合](#r-inaccurate) (197)
+- [意図的な違い](#design-choice) (513)
 - [R に合わせた挙動](#matched) (47)
-- [対応していないもの](#unsupported) (30)
-- [補足](#note) (11)
+- [対応していないもの](#unsupported) (33)
+- [補足](#note) (21)
 - [付録 A: 補足と参照](#appendix-a)
 - [付録 B: 例](#appendix-b)
 
@@ -49,6 +49,14 @@ R (またはパッケージ) の結果や式が誤っている。rStats.js は�
 | D0989 | 1.34.0 | `qbeta(p, 0, 0, lower.tail = FALSE)` | (Beta(0, 0): 0 と 1 に 1/2 ずつ): R は下側の答えを返します (p = 0.25 で 0)。rStats.js は上側の分位点を返します (p = 0.25 で 1、p > 1/2 で 0)。 | R: R 本体; R の誤り: 確定; 報告: R036 |
 | D1003 | 1.34.1 | psmirnov(exact = FALSE, lower.tail = FALSE) | R は z = √(m n / (m + n)) q が 2.4 以上で 0 を返します (Kolmogorov の極限は z = 2.4 で 2.0e-5、z = 3 で 3.0e-8)。同じ z で `ks.test` の漸近 p 値は極限どおりで、z = 2.2 以下では R の上側確率も正しい値です。rStats.js は極限を返します。 | R: R 本体; R の誤り: 疑い |
 | D1121 | 1.35.1 | `pbirthday` | (未訳) **pbirthday with a non-integer number of classes and more people than classes** (`pbirthday`, 1.35.1): R's product 1 − Π(1 − i/c) runs through negative factors and gives Inf (pbirthday(691805, classes = 365.5)); rStats.js gives 1 (a coincidence is certain). | R: R 本体; R の誤り: 疑い |
+
+<a id="r-bug-descriptive-statistics"></a>
+
+### 記述統計
+
+| 番号 | 版 | 対象 | 違い | 関連 |
+|---|---|---|---|---|
+| D1190 | 1.35.1 | `ocCurves` | (未訳) **OC curves of attribute charts with a lower limit that is not an integer** (`ocCurves`, 1.35.1): qcc's beta is P(X ≤ UCL) − P(X ≤ LCL − 1) at fractional limits, so it counts floor(LCL) as in control: a count the chart signals (4 below LCL 4.33) is counted as not detected (beta 0.0159 for 0.00257 at p = 0.05, n = 20); rStats.js's in-control counts are ceiling(LCL) to floor(UCL). | R: qcc; R の誤り: 疑い |
 
 <a id="r-bug-data-frames"></a>
 
@@ -130,6 +138,14 @@ R (またはパッケージ) の結果や式が誤っている。rStats.js は�
 | D0101 |  | 重み 0 の行がある gaussian `glm` の `AIC` | **R:** Inf。family の `aic` がその行の重みの log(0) を取り、n にも数える<br>**rStats.js:** その行は尤度に入れない (すべての family)。その行を除いた当てはめの AIC と同じ (重み 1, 1, 1, 0 で 5.84) | R の誤り: 確定; 報告: R022 |
 | D0102 |  | 残差自由度のない `residuals(glm, "deviance")` | **R:** すべての行で 0。収束していない当てはめでも 0 (deviance 0.34 で残差 0)<br>**rStats.js:** 各行の寄与から計算する。二乗和が deviance になる (収束した飽和モデルでは丸めの残り) | R: R 本体; R の誤り: 確定; 報告: R023 |
 
+<a id="r-bug-regression"></a>
+
+### 回帰
+
+| 番号 | 版 | 対象 | 違い | 関連 |
+|---|---|---|---|---|
+| D1167 | 1.35.1 | `optim` | (未訳) **Nelder-Mead and CG with maxit 0 or negative** (`optim`, `mle`; 1.35.1): R's par is memory never set (1.36e-312, −1.5e-323, or values left by earlier calls) and its Hessian is taken there; rStats.js takes no step and returns the start, with R's counts, convergence and message. | 数値計算; R: R 本体; R の誤り: 疑い |
+
 <a id="r-bug-mixed-models"></a>
 
 ### 混合モデル
@@ -172,6 +188,18 @@ R (またはパッケージ) の結果や式が誤っている。rStats.js は�
 |---|---|---|---|---|
 | D0845 | 1.24.0 | 同等性の検定の mvt は統計量の相関を使います | (R の誤りは模倣しません)。`delta` と `side` 0 の統計量は (\|Q − θ₀\| − δ)/SE で、境界の近くでは s_j (Q_j − θ_j)/SE_j (s_j は Q_j − θ₀ の符号) のようにふるまうので、相関は s_i s_j ρ_ij です。R は推定値の相関ρ_ij を使い、ρ_ij > 0 で符号が違うときに調整した p 値が小さくなりすぎます (族ごとの第一種の過誤率を守れません)。推定値の符号がそろっていれば同じです (符号の違う 2 つの対比で R は 0.0027574、rStats.js は 0.0025922)。符号は推定値のもので (プラグイン)、θ₀ の近くではデータで変わり、p 値もそれに伴って変わります。 | R: equivalence; R の誤り: 確定; 報告: R003 |
 
+<a id="r-bug-multivariate-analysis"></a>
+
+### 多変量解析
+
+| 番号 | 版 | 対象 | 違い | 関連 |
+|---|---|---|---|---|
+| D1198 | 1.35.1 | `cutree` | (未訳) **cutree with several k and h also given** (`cutree`, 1.35.1): R's help says k overrides h, but R names the columns by h and stops where their numbers differ ("length of 'dimnames' [2] not equal to array extent"); rStats.js returns the clusters for k. | R: R 本体; R の誤り: 疑い |
+| D1199 | 1.35.1 | `kmeans` | (未訳) **kmeans with algorithm "MacQueen" where squared distances overflow** (`kmeans`, 1.35.1): with ties, an outlier and values near 1e294 R's memory is corrupted (a later gc() stops with "unknown SEXP type"; reported as R068); rStats.js's distances keep their scale. | R: R 本体; R の誤り: 疑い; 報告: R068 |
+| D1208 | 1.35.1 | `manova` | (未訳) **manova of a response constant within groups on an offset of 1e8** (`manova`, 1.35.1): R's decision of the residual rank is at the rounding (3 of 35 decisions differ at 1e8) and its statistics where it goes on are garbage (Pillai 1.0000000019, above 1, an F of −2.7e9 and NA p-values); rStats.js stops ("residuals have rank 1 < 2", R's own message) or keeps the rank with finite statistics. | R: R 本体; R の誤り: 疑い |
+| D1209 | 1.35.1 | `lda` | (未訳) **lda with a declared level that is empty and a prior for every level** (`lda`, 1.35.1): R keeps the other levels' priors without renormalising them (0.3, 0.2) and fits one discriminant dimension too many (singular values 7.67 and 0.236 where the two-group fit has 9.66); rStats.js renormalises the priors of the non-empty levels. | R の誤り: 疑い |
+| D1211 | 1.35.1 | `ca` | (未訳) **ca with nd in [0, 1) and caCoord of one dimension** (`ca`, `caCoord`; 1.35.1): R's ca keeps one dimension (its 1:nd is c(1, 0) or 1) and stops with supplementary points ("non-conformable arrays"), where rStats.js keeps none (nd truncated to 0); R's cacoord of a scaled map with one dimension drops the coordinates to a vector and stops ("non-conformable arguments"), where rStats.js returns the one column. | R: ca; R の誤り: 疑い |
+
 <a id="r-bug-time-series"></a>
 
 ### 時系列
@@ -190,6 +218,7 @@ R (またはパッケージ) の結果や式が誤っている。rStats.js は�
 | D0929 | 1.32.0 | 欠測のある structTS | R の `loglik` は -0.5 (n / N)(sum log F + sum v^2 / F) - 0.5 N log(2 pi) で、前半が n / N 倍に膨らみます(欠測 3 個の Nile: -642.118、ガウスの値は -625.528)。rStats.js はガウスの対数尤度を返します (当てはめた分散は同じ: 目的関数は R のもの)。欠測がなければ両者は等しくなります。 | R: R 本体; R の誤り: 疑い; 報告: R055 |
 | D0931 | 1.32.0 | Kalman の関数と makeArima | R は何も確かめません (大きさの違いは繰り返されるか異常終了、nit >= 1 の意味は文書にない、makeARIMAは非定常な AR 部分に負や無限の Pn を与え、知らない SSinit を無視する)。rStats.js: nit は -1 か 0、T・Z・V・a・P・Pn の形を確かめ、makeArima は非定常な AR 部分と知らない ssInit を誤りにします (2 つの SSinit はここでは同じ Pn)。 | R の誤り: 疑い; 報告: R056 |
 | D0933 | 1.32.0 | armaAcf と acf2Ar | R の ARMAacf は定常性を確かめず (ARMAacf(1.1) は 1 を超える 1.1^k)、lag.max = 0 で 2 個の値を返し、pacf = TRUEで lag.max = 0 だと R が異常終了します。acf2AR は正定値でない列も受け付けます (意味のない係数)。rStats.js: 非定常な AR 部分は誤り、lagMax 0 で [1] と空の pacf、偏自己相関の絶対値が 1 に達したら誤り。armaToMa は R と同じく確かめません。 | R の誤り: 疑い; 報告: R057, R058 |
+| D1164 | 1.35.1 | `optim` | (未訳) **L-BFGS-B refusing its control** (`optim`, `structTS`; 1.35.1): where R's L-BFGS-B stops before evaluating the objective ("ERROR: M .LE. 0" for lmm below 1, "FACTR .LT. 0"), R's value is memory never set (about 0), and StructTS's log-likelihood is made from it (−0.5 N log(2π), the constant alone); rStats.js gives the value at the start, where both stop. | 数値計算; R: R 本体; R の誤り: 疑い |
 
 <a id="r-bug-smoothing"></a>
 
@@ -202,6 +231,9 @@ R (またはパッケージ) の結果や式が誤っている。rStats.js は�
 | D0908 | 1.30.0 | na.action = "na.omit" の runmed | R 4.6.2 はずれた値と初期化されていないメモリを返します。rStats.js はヘルプにある結果(欠測でない値の平滑を、その位置に) を返します。 | R の誤り: 疑い; 報告: R049 |
 | D0936 | 1.33.0 | splineDesign | の負の `derivs`: R は黙って 0 にします。rStats.js は誤りにします。疎な出力 (R の `sparse = TRUE`) は含めません。 | R: splines; R の誤り: 疑い; 報告: R059 |
 | D0938 | 1.33.0 | 減少するスプラインの backSpline | R の結果は意味がありません (先頭に NA の行、3.4 のところで 76 のような値)。rStats.js は正しく逆にします (y -> -y を通して)。増加するスプラインでは R の区間を端まで再現します (R の出力から 52 組で見つけた規則)。 | R: splines; R の誤り: 疑い; 報告: R061 |
+| D1219 | 1.35.1 | `tukeySmooth` | (未訳) **smooth's kind "3" on three values** (`tukeySmooth`, 1.35.1): R's Tukey end rule reads beyond the vector (`smooth(c(559.78, 18, 12), "3")` gives 54 = 3 × 18 − 2 × 0 at the first end; other runs leave the ends); rStats.js leaves the ends of three values. | R: R 本体; R の誤り: 疑い |
+| D1220 | 1.35.1 | `loessSmooth` | (未訳) **loess.smooth with evaluation in (0, 1)** (`loessSmooth`, 1.35.1): R returns one x and no y; rStats.js the fit at that x (seq's rounding up). | R: R 本体; R の誤り: 疑い |
+| D1224 | 1.35.1 | `predictSpline` | (未訳) **predict of a periodic spline with deriv = −1** (1.35.1): R ends with "segfault from C stack overflow" (reported as R069); rStats.js's `predictSpline` refuses a deriv outside 0 to 3, as R does for the other kinds ("'deriv' must be between 0 and 3"). | R の誤り: 確定; 報告: R069 |
 
 <a id="r-bug-linear-algebra"></a>
 
@@ -223,6 +255,9 @@ R (またはパッケージ) の結果や式が誤っている。rStats.js は�
 | D0913 | 1.31.0 | 始点で有限でない nlm と nlminb | R は始点を解として返します (nlm は最大の倍精度数を最小値として符号 1、nlminb は目的関数 Inf でconvergence 0)。rStats.js は誤りにします。 | R: R 本体; R の誤り: 疑い; 報告: R050 |
 | D0915 | 1.31.0 | ちょうど 2 次の目的関数の nlminb | R は最適点にいるのに "false convergence (8)" と convergence 1 を返します。rStats.js は収束(convergence 0) とします。2 次の目的関数の最小点から始めたときも、R は "function evaluation limit reached without convergence (9)" (convergence 1) で終わります。rStats.js はその場で "both X-convergence and relative convergence (5)" として収束します (1.34.0 の照合)。 | R の誤り: 疑い; 報告: R051 |
 | D0917 | 1.31.0 | constrOptim | 許された最後の外側の反復で判定が成り立てば convergence 0 (R は 7、"Barrier algorithm ran out of iterations")。長さの違う ci は誤り (R は繰り返して使う)。勾配のない BFGS と CG は明確なメッセージの誤り (R: could not find function "grad")。 | R の誤り: 疑い; 報告: R052 |
+| D1163 | 1.35.1 | `nlminb` | (未訳) **nlminb of an objective of size 1e-20 or below** (`nlminb`, 1.35.1): R's PORT ends at the start after one iteration with "both X-convergence and relative convergence (5)"; with abs.tol above 0 rStats.js steps to the minimum and reports absolute function convergence (without abs.tol it also stays at the start). | R の誤り: 疑い |
+| D1168 | 1.35.1 | `optim` | (未訳) **L-BFGS-B with gradients above 1e154** (`optim`, 1.35.1): R's line search ends after another number of evaluations than on the same problem scaled below 1e150 (112 against 132), where products of the gradients overflow; rStats.js counts 132 at every scale, with R's par, value, convergence and message. | R: R 本体; R の誤り: 疑い |
+| D1169 | 1.35.1 | `optim` | (未訳) **SANN with a negative maxit** (`optim`, 1.35.1): R makes no evaluation but reports maxit (−1) as its count; rStats.js reports 0. | R の誤り: 疑い |
 
 <a id="r-fails"></a>
 
@@ -294,6 +329,10 @@ R (またはパッケージ) の結果や式が誤っている。rStats.js は�
 | D0949 | 1.34.0 | 整数でない df の `pmvt` と `qmvt` | mvtnorm の `pmvt`・`qmvt` は整数の `df` しか受け付けません ("'df' is not an integer")。rStats.js は任意の df > 0 で χ 分布について積分します (df 5.5・7.3 で、R の `integrate()` で計算した積分と 3.2e-7 以内)。 | R: mvtnorm |
 | D0961 | 1.34.0 | `qnbinom(0.5, 7.3e306, prob = 0.04)`、`qnbinom(0.5, 5e306, prob = 0.04)`、`qnbinom(0.5, 1e308, mu = 1e308)` (分位点が最大の double の近く。R では size + 分位点 がそれより小さい場合も) | **R:** NaN<br>**rStats.js:** 1.7520000000000002e308、1.2000000000000001e308、1e308。平均以上で最小の double (標準偏差は平均の 2^-479 未満)。size + 分位点 が溢れるところでは pnbinom が NaN なので、size / 4 の分位点の 4 倍を使う (\|log p\| が 1e100 を超えるところでは log p / 4)。Infinity になるのは、平均が double を超える場合だけ | R: R 本体 |
 | D1117 | 1.35.1 | `pmvnorm` | (未訳) **Multivariate normal and t probabilities far in the upper tail** (`pmvnorm`, `pmvt`; 1.35.1): mvtnorm returns NaN (with an error estimate NaN and "Normal Completion") for rectangles whose lower limits are all above 5 and upper limits Inf, where the probability is 2.4e-40 (mpmath) or 4.6e-4 for df = 2; rStats.js gives the values. | R: mvtnorm |
+| D1122 | 1.35.1 | `df` | (未訳) **The central F density at x = 1e300 with a degree of freedom below 1e-100** (`df`, 1.35.1): R's log density is −Inf (`df(1e300, 6.1e-117, 4.5e-273, log = TRUE)`; mpmath −1318.574129436); rStats.js gives the value (as D0034). | R: R 本体 |
+| D1123 | 1.35.1 | `dbeta` | (未訳) **The noncentral beta density with huge shapes or noncentrality** (`dbeta`, 1.35.1): R is NaN at x = 0 or 1 with a shape of 1e10 or more, where the density is 0 (`dbeta(1, 21.2, 1.2e69, ncp = 52531)`), and at every x with an ncp above 1e100, where the log density is about −ncp (1 − x) / 2 (rStats.js −1.4694e176 at x = 0.75, ncp = 1.18e177); as D0363 and D0036. |  |
+| D1138 | 1.35.1 | `dkumar` | (未訳) **extraDistr's Kumaraswamy density where a · b overflows** (`dkumar`, 1.35.1): NaN (`dkumar(c(0, 0.5, 1), 2.59e290, 1.28e131)`), also at 0 where the density is 0 for a > 1; rStats.js gives the values. | R: extraDistr |
+| D1140 | 1.35.1 | `ptriang` | (未訳) **extraDistr's triangular distribution function at x = a = c** (`ptriang`, 1.35.1): NaN (0/0, `ptriang(0, 0, 1, 0)`) where the probability is 0; rStats.js 0 (−Inf on the log scale). | R: extraDistr |
 
 <a id="r-fails-random-numbers"></a>
 
@@ -358,6 +397,11 @@ R (またはパッケージ) の結果や式が誤っている。rStats.js は�
 | D0306 |  | 同じデータの `scale(x)` と `prcomp(x)` (平均からの偏差 2e308 が溢れる) | **R:** `scale` は NaN、scale は Inf。`prcomp` は svd のエラー<br>**rStats.js:** `scale` は [-0.447, …, 1.789]、scale は 1.118e308。`prcomp` は sdev 1.118e308、範囲外のスコアは Inf (2^-k の座標で計算する) | 線形代数 |
 | D0981 | 1.34.0 | 標準偏差 0 で中心が目標に一致するときの `processCapability` の Cpm | rStats.js は (USL − LSL) / (6 · 0) = Inf、R の式の形では 0 / 0 = NaN になります。 | R: qcc |
 | D1022 | 1.34.1 | `hist(4, breaks = "Scott")`、`hist(4, breaks = "FD")` (値が 1 つ) | **R:** エラー "missing value where TRUE/FALSE needed" (1 つの値の標準偏差や IQR から幅を作る)<br>**rStats.js:** breaks (0, 5): `hist(4)` (Sturges) と同じ 1 区間 | R: R 本体 |
+| D1183 | 1.35.1 | `qcc` | (未訳) **A c chart with a missing count** (`qcc`, 1.35.1): qcc counts its size as 0 and stops on unequal sizes; rStats.js leaves it out. | R: qcc |
+| D1187 | 1.35.1 | `qcc` | (未訳) **Charts with a missing value where qcc's estimate becomes NA** (`qcc`, `cusum`; 1.35.1): cusum of individual values (qcc's MR estimate NA there; its qcc leaves the missing moving ranges out, as rStats.js), xbar.one with sizes or newsizes (qcc's center, and with std.dev "SD" its sd, NA), and an np chart with unequal sizes (qcc's pooled proportion NA); rStats.js leaves the missing values out. | R: qcc |
+| D1188 | 1.35.1 | `processCapability` | (未訳) **processCapability of a chart with a missing value and a target** (`processCapability`, 1.35.1): qcc stops ("missing value where TRUE/FALSE needed"), also with LSL = USL = the target and a standard deviation of 0; rStats.js leaves the missing values out. | R: qcc |
+| D1191 | 1.35.1 | `ocCurves` | (未訳) **OC curves of a p chart with a count above its size** (`ocCurves`, 1.35.1): qcc stops in its plot ("'x' and 'y' lengths differ", with NaN from the binomial); rStats.js gives the curves of the valid counts. | R: qcc |
+| D1192 | 1.35.1 | `mqcc` | (未訳) **mqcc of type T2 with a center, a covariance or newdata given** (`mqcc`, 1.35.1): qcc stops ("'names' attribute must be the same length as the vector"), and the covariance of data near 1e-300 is "exactly singular" in R's solve; rStats.js gives the chart. | R: qcc |
 
 <a id="r-fails-hypothesis-tests"></a>
 
@@ -508,6 +552,9 @@ R (またはパッケージ) の結果や式が誤っている。rStats.js は�
 | D0968 | 1.34.0 | stats4 の `profile(fit, which = "名前")` | は "subscript out of bounds" で失敗します (番号だけが通ります)。`mleProfile` は番号のほか名前も受け付けます。 | R: stats4; 報告: R065 |
 | D0983 | 1.34.0 | 残差 0 のデータの `nls` | (モデルが厳密に当てはまる): R の相対オフセットの収束判定は満たされず、R は止まります ("number of iterations exceeded maximum of 50")。rStats.js は厳密な母数を返します。 | R: R 本体 |
 | D0984 | 1.34.0 | R の初期値が失敗する `polr` | R は応答が最初の floor(k/2) 水準より上かどうかのロジスティック回帰から始めます。その分割でデータが分離してその回帰が収束しないと、順序モデル自体は有限の最大点を持つのに (clm は当てはめる) R は止まります ("attempt to find suitable starting values failed")。rStats.js は警告なしで当てはめます。その回帰が当てはめ確率 0 か 1 に収束するときは、どちらも "glm.fit: fitted probabilities numerically 0 or 1 occurred" と警告して当てはめます。 | R: MASS, ordinal |
+| D1193 | 1.35.1 | `btm` | (未訳) **Random player effects where the covariates saturate the abilities** (`btm`, `btAbilities`, `qvcalc`; 1.35.1): BTm reports sigma 0.1 (its value without a fit; rStats.js NaN) and BTabilities' variances with it, and fails where x is far from 1 ("the leading minor of order 1 is not positive") or in qvcalc ("no valid set of coefficients has been found"). | R: qvcalc |
+| D1195 | 1.35.1 | `qvcalc` | (未訳) **Quasi-variances of the abilities of one covariate** (`qvcalc`, 1.35.1): their covariance is of rank 1 and qvcalc stops ("no valid set of coefficients has been found: please supply starting values"); rStats.js returns its least-squares fit. | R: qvcalc |
+| D1196 | 1.35.1 | `countsToBinomial` | (未訳) **countsToBinomial of a table of one player** (`countsToBinomial`, 1.35.1): BradleyTerry2 stops ("r > n and repeats.allowed=FALSE"); rStats.js returns no pairs. | R: BradleyTerry2 |
 
 <a id="r-fails-mixed-models"></a>
 
@@ -586,6 +633,7 @@ R (またはパッケージ) の結果や式が誤っている。rStats.js は�
 | D1046 | 1.35.0 | 反事実 (counterfactuals) | (`refGrid` の `counterfactuals`、1.35.0): グリッドは R の文書の G 計算です。rStats.js は lmer の当てはめでも計算し (R は失敗: "argument "options" is missing")、R の SE が有限でない尺度でも計算します (応答 × 1e300 で NaN。glm の共変量 × 1e−300 で R の SE は Inf、rStats.js は元の共変量と同じ)。事前の重みがあるとき、平均は R と同じ (各実際の群の重みなしの平均を、群の重みの和で重み付け) で、SE はその平均のデルタ法の SE です。R の SE は違い (例で 1 %)、理由はわかっていません。 外部の読み手が R のソースから読んだ規則 (事前の重みで重み付けた勾配の平均) と照合しましたが、R の SE と一致するのは glm の最初の反事実の水準の行だけでした。 | R: emmeans |
 | D1112 | 1.35.1 | `jointTests` | (未訳) **joint tests by a factor of a fit with an empty cell and a covariate at 1e300** (`jointTests`, 1.35.1): emmeans' joint_tests(by = "B") stops ("factor level [2] is duplicated"); rStats.js gives the table. | R: emmeans |
 | D1114 | 1.35.1 |  | (未訳) **Counterfactual means of a fit with non-estimable combinations** (1.35.1): R gives NA for every mean and contrast of the grid (the regrid of a grid with an NA row, as D1040), with asymptotic columns; rStats.js gives the estimable ones. | R: R 本体 |
+| D1229 | 1.35.1 | `emmeans` | (未訳) **Counterfactual means of an lmer fit** (`emmeans` with counterfactuals, 1.35.1): emmeans stops ("argument \"options\" is missing, with no default"); rStats.js gives them. | R: emmeans |
 
 <a id="r-fails-causal-inference"></a>
 
@@ -604,6 +652,12 @@ R (またはパッケージ) の結果や式が誤っている。rStats.js は�
 | 番号 | 版 | 対象 | 違い | 関連 |
 |---|---|---|---|---|
 | D0709 | 1.11.0 | `isoMDS` | `isoMDS` は R と同じ反復をたどりますが、R が最小でない所で止まる場合は先へ進みます。同点の非類似度がある 3 × 3 の格子と小さな 1 次元の例では、R は stress 0.0038 と 0.0048 (百分率) で止まり、rStats.js は 0 (完全に単調な当てはめ) に着きます。`eurodist` を厳しい許容で回すと、R は平らな谷の途中の 5.883548 で止まり、rStats.js は 5.883535 に着きます。このとき配置はR と違います。配置の距離が 0 のとき (例えば同じ値が 2 つある 1 次元の初期値) は勾配が定まらないので、R と同じく動かずに初期値を返します。 | R: R 本体 |
+| D1200 | 1.35.1 | `kmeans` | (未訳) **kmeans at 1e300 or 1e-300** (`kmeans`, 1.35.1): R's squared distances overflow to Inf or underflow to 0, so its clusters empty ("empty cluster: try a better set of initial centers", an error with Hartigan-Wong), its centres are NaN and its sums Inf or NaN; rStats.js's distances keep their scale (as D0684). | R: R 本体 |
+| D1201 | 1.35.1 | `cmdscale` | (未訳) **cmdscale and the scalings at 1e300 or 1e-300, and configurations of fewer dimensions than k** (`cmdscale`, `isoMDS`, `sammon`; 1.35.1): R's squared distances overflow ("infinite or missing values in 'x'") or underflow to 0 (every eigenvalue 0, "only 0 of the first 2 eigenvalues are > 0"), where rStats.js keeps their scale (as D0684, D0692). Where the configuration has fewer dimensions than k, the next eigenvalue is a rounding of 0 of either sign, so R may keep one column where rStats.js keeps a second of about 1e-14, or the reverse; the eigenvalues, the goodness of fit and the other columns agree. | R: R 本体 |
+| D1203 | 1.35.1 | `varimax` | (未訳) **varimax and promax of loadings of 1e-300 or 1e294** (`varimax`, `promax`; 1.35.1): R's row lengths, cubes or powers underflow or overflow, and it stops ("infinite or missing values in 'x'", "NA/NaN/Inf in 'x'"), returns NaN loadings or leaves them unrotated; rStats.js rotates them as the same loadings scaled by a power of 2. | R: R 本体 |
+| D1206 | 1.35.1 |  | (未訳) **cancor, lda and manova of values near 1e300 or 1e308** (1.35.1): R's cross-products or sums of squares overflow, and its QR stops ("NA/NaN/Inf in foreign function call (arg 1)") or lda stops ("rank = 0: variables are numerically constant"); rStats.js scales each column by a power of 2 first. | R: R 本体 |
+| D1212 | 1.35.1 | `caSummary` | (未訳) **The summary of ca of a one-row table** (`caSummary`, 1.35.1): R stops ("subscript out of bounds"); rStats.js gives the tables of no dimension. | R: ca |
+| D1215 | 1.35.1 | `mjca` | (未訳) **mjca on supplementary variables with a subset of categories, a variable of one level or a few rows** (`mjca`, 1.35.1): the ca package stops with internal errors ("subscript out of bounds", "non-conformable arguments", "invalid 'nrow' value", "dim(X) must have a positive length"); rStats.js returns the fit. | R: ca |
 
 <a id="r-fails-time-series"></a>
 
@@ -621,6 +675,8 @@ R (またはパッケージ) の結果や式が誤っている。rStats.js は�
 | 番号 | 版 | 対象 | 違い | 関連 |
 |---|---|---|---|---|
 | D0937 | 1.33.0 | x を 1e8 倍・1e-8 倍した interpSpline | R は失敗します ("system is computationally singular")。rStats.js は当てはめます (自然スプラインの三重対角の連立方程式)。R の `period` (R は無視) と `ord` (R では失敗) は含めません。 | R: splines; 報告: R060 |
+| D1222 | 1.35.1 | `loess` | (未訳) **Smoothers and spline bases of data near 1e±300** (`loess`, `smoothSpline`, `bs`, `ns`, `splineDesign`; 1.35.1): R's loess and smooth.spline stop ("NA/NaN/Inf in foreign function call") or lose the fit, and its bases overflow or underflow ("non-finite knots", NaN, or bases far from those of the unscaled data); rStats.js's fits are exact there and its bases are those of the data divided by the scale (as D0684). | R: R 本体 |
+| D1223 | 1.35.1 | `ppr` | (未訳) **ppr on predictors near 1e±300, and pprPredict with a missing value** (`ppr`, `pprPredict`; 1.35.1): R's SMART Fortran stops ("NA/NaN/Inf in foreign function call"), where rStats.js fits; a missing value in a new row gives NaN for that row in rStats.js, where R stops. | R: R 本体 |
 
 <a id="r-fails-linear-algebra"></a>
 
@@ -643,6 +699,8 @@ R (またはパッケージ) の結果や式が誤っている。rStats.js は�
 | D0304 |  | `prcomp(c(1e308, -1e308, 1e308, -1e308))$sdev` (特異値が溢れる) | **R:** Inf<br>**rStats.js:** 1.1547005383792517e308 (2 の冪で割った行列を分解する) |  |
 | D0307 |  | `determinant(diag(c(1e308, 1e308, 1e-308, 1e-308)), logarithm = FALSE)` | **R:** modulus が Inf (途中の積が溢れる)<br>**rStats.js:** 1 (積の 2 の冪の指数を別に持つ) |  |
 | D0308 |  | `matrix(c(1e308, 1e308), 1) %*% matrix(c(1e308, -1e308))` と、`x <- matrix(c(1e200, 1e200, 1e200, -1e200), 2)` の `crossprod(x)`・`tcrossprod(x)` の非対角 (積は溢れるが和は溢れない)、`matrix(c(1e308, 1e308, 1e-308), 1) %*% c(1e308, -1e308, 1e308)` (大きな積が打ち消す。Issue #208) | **R:** NaN<br>**rStats.js:** 0、0.9999999999999999 (double の 1e-308 * 1e308)。そうした要素は、各積を「整数 × 2 の冪」として BigInt で厳密に足し、1 回だけ丸めて取り直す (素朴な和が有限でないときだけ) |  |
+| D1155 | 1.35.1 | `kappa` | (未訳) **kappa's estimate of a matrix with NA** (`kappa`, 1.35.1): R stops ("NA/NaN/Inf in foreign function call"); rStats.js gives NaN or a number. | R: R 本体 |
+| D1156 | 1.35.1 | `prcomp` | (未訳) **prcomp where tol leaves no component** (`prcomp`, 1.35.1): of a one-column or rank-0 matrix R stops ("length of 'dimnames' [2] not equal to array extent"); rStats.js gives the components it keeps. | R: R 本体 |
 
 <a id="r-fails-numerical-methods"></a>
 
@@ -674,6 +732,13 @@ R (またはパッケージ) の結果や式が誤っている。rStats.js は�
 | D0378 |  | numDeriv の `hessian(function(x) 1e-92 * x[1]^2, 0, method.args = list(eps = 1e200, r = 2))` と `hessian(function(x) 1e-92 * x[1] * x[2] + 0.5e-92 * x[1]^2, c(0, 0), method.args = list(eps = 1e200, r = 2))` (1e308 に近い有限の値の 2 階差分 f(x + h) - 2 f(x) + f(x - h) が溢れる) | **R:** NaN<br>**rStats.js:** 2e-92、対角・非対角とも 1e-92。そのときだけ、各項を刻みで割ってから足す (Issue #504) | R: numDeriv |
 | D0379 |  | f(1) と f(2) が同符号で、その積がアンダーフローする `uniroot(f, c(1, 2), extendInt = "yes")` (1e-300 (x − 5)) | **R:** "f() values at end points not of opposite sign"<br>**rStats.js:** ほかの同符号の値と同じく区間を広げる (5) |  |
 | D0914 | 1.31.0 | 尺度の悪い問題での nlm・nlminb・constrOptim | 1e-8 倍した関数や 1e8 ずらした母数では、R は最適点から遠いところで早く止まります(nlm: 最適点 (1, 2) に対して (9.99999, 9.99999))。rStats.js は収束します (nlm は f の尺度が 1 より小さければ f(x0) からとり、最初の割線の段を曲率に合わせる)。 | R: R 本体 |
+| D1158 | 1.35.1 | `grad` | (未訳) **Richardson's derivative with r = 1** (`grad`, `jacobian`; 1.35.1): numDeriv stops ("subscript out of bounds"); rStats.js returns the central difference. | R: numDeriv |
+| D1159 | 1.35.1 | `spline` | (未訳) **The "hyman" spline of data that regularize to one point** (`spline`, `splinefun`; 1.35.1): R gives NA (and values such as 1.4e-312 for the derivatives); rStats.js gives the constant and derivatives 0, as for the other methods. | R: R 本体 |
+| D1160 | 1.35.1 | `spline` | (未訳) **The periodic spline with knots more than about 1.3e154 apart** (`spline`, `splinefun`; 1.35.1): the square of a spacing overflows and R gives Inf, −Inf or NaN; rStats.js gives finite values. | R: R 本体 |
+| D1165 | 1.35.1 | `constrOptim` | (未訳) **constrOptim whose inner optim makes no step while maximising** (`constrOptim` with maxit 0 and fnscale −1; 1.35.1): R's outer test meets NaN and stops ("missing value where TRUE/FALSE needed"); rStats.js returns the start. | R: R 本体 |
+| D1166 | 1.35.1 | `constrOptim` | (未訳) **constrOptim with mu = 0** (`constrOptim`, 1.35.1): R's barrier value is NaN; rStats.js gives 0. | R: R 本体 |
+| D1170 | 1.35.1 | `ode` | (未訳) **ode with one time** (`ode`, 1.35.1): deSolve stops ("'hmax' must be a non-negative value": no interval to take a step from); rStats.js returns the one row [t, y]. | R: deSolve |
+| D1171 | 1.35.1 | `barylag` | (未訳) **barylag with a missing node or value** (`barylag`, 1.35.1): pracma stops ("missing value where TRUE/FALSE needed"); rStats.js returns NaN where the missing value reaches. | R: pracma |
 
 <a id="r-fails-formulas"></a>
 
@@ -763,6 +828,20 @@ R (またはパッケージ) の結果や式が誤っている。rStats.js は�
 | D1116 | 1.35.1 | `pbvnorm` | (未訳) **The bivariate normal at a correlation just below 1** (`pbvnorm`, 1.35.1): at rho = 1 − 8.2e-11 R gives 0.20688134649787, 9.5e-12 off (mpmath 0.20688134648837963; rStats.js 0.2068813464883797). | R: R 本体 |
 | D1118 | 1.35.1 | `qmvnorm` | (未訳) **qmvnorm and qmvt with maxpts below 1000 and abseps of 0 or below** (`qmvnorm`, `qmvt`; 1.35.1): mvtnorm integrates with its minimum number of points (752 in three dimensions), and its probability at its quantile is 1e-3 off the target, more than its tolerances. | R: mvtnorm |
 | D1119 | 1.35.1 | `pmvt` | (未訳) **A two-dimensional t far in the upper tail with a large df** (`pmvt`, 1.35.1): for df 89651, lower limits 5.658 and 6.889 and rho 0.5 mvtnorm gives 3.54e-14 (error 1e-15), where the normal's probability is 1.9151e-14 and the t's can be only a few per mille above it at that df (rStats.js 1.9318e-14). | R: mvtnorm |
+| D1124 | 1.35.1 | `qunif` | (未訳) **Uniform quantiles where one end is 1e15 times the other** (`qunif`, 1.35.1): R's min + p (max − min) cancels: 0 for `qunif(1, -2.5e198, 2.787)`, where rStats.js gives 2.787 (and −1.6e135 and −3.4e-73 in two more cases R gives 0 for); as D0407. | R: R 本体 |
+| D1125 | 1.35.1 | `qt` | (未訳) **The central t quantile at a log p below −300** (`qt`, 1.35.1): R loses digits (`qt(-468.0916, 1.66, log.p = TRUE)` R −1.7025e122, mpmath and rStats.js −1.6957486969319e122); as D0193. |  |
+| D1126 | 1.35.1 | `dhyper` | (未訳) **The hypergeometric log density near 0 with m or n above 1e10** (`dhyper`, 1.35.1): R is 4e-6 relative off (`dhyper(1, 412141592897, 7, 1, log = TRUE)`; mpmath and rStats.js −1.69844541792945e-11). |  |
+| D1127 | 1.35.1 | `dlogis` | (未訳) **The logistic density with a tiny scale** (`dlogis<code>, 1.35.1): where exp(−&#124;x − location&#124; / scale) underflows but the density, divided by the scale, does not, R gives 0 (</code>dlogis(2.05e-185, 0, 2.41e-188)`; mpmath and rStats.js 9.5767931725e-182); as D0368. | R: R 本体 |
+| D1128 | 1.35.1 | `plnorm` | (未訳) **The log-normal distribution function with sdlog 0 or below 1e-15** (`plnorm`, 1.35.1): R's rounded log q − meanlog decides the side of the point mass (`plnorm(922.41939924003941, 6.827, 0)` R 1, where log q − meanlog is −1.57e-17 and rStats.js gives 0), and for a tiny sdlog R gives 0.5 where the probability is 1 or 8.4e-8188839562352687201473018201778219286817341 (mpmath). | R: R 本体 |
+| D1129 | 1.35.1 | `dgamma` | (未訳) **The gamma density with a shape below 1e-100** (`dgamma`, 1.35.1): R underflows on the way to 0 where its own log density is finite (`dgamma(7.98e-282, 1.45e-120, scale = 9.56e-285)` R 0, its log −463.595033739635; rStats.js e^−463.595). |  |
+| D1130 | 1.35.1 | `pweibull` | (未訳) **The Weibull log upper tail where x / scale overflows and the shape is tiny** (`pweibull`, 1.35.1): R gives −Inf where the value is −(x / scale)^shape = −1 (`pweibull(1e300, 2.26e-89, 2.37e-267, lower.tail = FALSE, log.p = TRUE)`). | R: R 本体 |
+| D1131 | 1.35.1 | `pf` | (未訳) **The central F distribution function with df2 below 1e-100** (`pf`, 1.35.1): where df1 q / (df1 q + df2) rounds to 1 R gives 1 (`pf(1e300, 16.653, 8.8e-117, log.p = TRUE)` R 0; mpmath at 800 digits and rStats.js −261.0566871132975). | R: R 本体 |
+| D1132 | 1.35.1 | `dnbinom` | (未訳) **The negative binomial density at 0 with a size below 1e-100 and mu above 1e100** (`dnbinom`, 1.35.1): R gives 0 (−Inf on the log scale) where the density is (size / (size + mu))^size (log −1.0089864742682863e-196 by mpmath and rStats.js). | R: R 本体 |
+| D1133 | 1.35.1 | `dlnorm` | (未訳) **The log-normal density where x · sdlog overflows** (`dlnorm`, 1.35.1): R gives 0 and −Inf on the log scale (`dlnorm(1e300, 11.927, 8.99e52, log = TRUE)`; mpmath and rStats.js −813.62493416352314); as D0279. | R: R 本体 |
+| D1134 | 1.35.1 | `qgamma` | (未訳) **The gamma quantile with a shape below 1e-100 and a scale above 1** (`qgamma`, 1.35.1): where the quantile underflows R returns the smallest normal double 2.225e-308 (`qgamma(0.912, 9.28e-158, scale = 1.31e17, lower.tail = FALSE)`; 0 with scale 1); rStats.js 0 (mpmath log q −2.6e157). | R: R 本体 |
+| D1135 | 1.35.1 | `pinvgamma` | (未訳) **extraDistr's inverse gamma distribution function for a large alpha** (`pinvgamma`, 1.35.1): for alpha above 1e15 extraDistr works at the rounded beta / x, whose rounding is up to eps √alpha standard deviations: 0.5 for `pinvgamma(1.28e-243, 1.23e244, 15.67, log.p = TRUE)` where the probability is 1, 0.7 % off at `pinvgamma(5.0577820892055301e-26, 1.98e25)` (R 1.7781e-244, mpmath and rStats.js 1.765456058876596e-244); beta ≤ 0 is an error in rStats.js (as D0142). | R: extraDistr |
+| D1137 | 1.35.1 | `qinvgamma` | (未訳) **extraDistr's inverse gamma quantile with alpha below 1e-100** (`qinvgamma`, 1.35.1): 1.3 % off or more (`qinvgamma(-363.0, 8.5e-116, 5.3e-284, log.p = TRUE)` R 5.733e-286, mpmath and rStats.js 5.6596523345297122e-286), and 2^1022 = 4.49e307 where the quantile is Inf. | R: extraDistr |
+| D1139 | 1.35.1 | `dpareto` | (未訳) **extraDistr's Pareto density for a large a** (`dpareto`, 1.35.1): at x = b the density is a / b, but extraDistr gives 1.3997e15 for a = 1e15 (1.3774e15), 1.17e16 for 1e16 and 1 for 1e20 (`dpareto(0.726, a, 0.726)`); rStats.js a / b. | R: extraDistr |
 
 <a id="r-inaccurate-special-functions"></a>
 
@@ -778,6 +857,8 @@ R (またはパッケージ) の結果や式が誤っている。rStats.js は�
 | D0150 |  | 小さい引数の `erfinv` (pracma の定義 <code>qnorm((1 - &#124;y&#124;) / 2)</code> を通す形) | **R:** y の相対精度が失われる: `erfinv(1e-10)` が 8e-8 ずれ、`erfinv(1e-300)` が −0<br>**rStats.js:** `erf` のニュートン法 | R: pracma |
 | D0151 |  | `gammainc` (R の `pgamma(x, a) * gamma(a)`) | **R:** 丸めが 2 回入り、積がオーバーフローすると大きな対数の exp になる (a = 200 で 1e-13)<br>**rStats.js:** x < a では `pow` を使った級数 | R: R 本体 |
 | D0231 |  | `besselY(1e6, -2.75)` | **R:** -2.80307539972648e-5 (相対 1.7e-11。2026-11-30 まではこのページに -4.1e-4 とあったが、R 4.6.2 では再現しない)<br>**rStats.js:** -2.8030753997749413e-5 | R の誤り: 誤りではない; 報告: R029 |
+| D1145 | 1.35.1 | `gamma` | (未訳) **R's gamma and beta lose up to 1e-13 relative** (`gamma`, `beta`; 1.35.1): gamma above x = 10 and for negative non-integers (its Stirling and reflection steps: `gamma(-29.03)` 1.4e-14, `gamma(163.2)` 5e-14 relative off), beta where a or b is above about 10 or negative; rStats.js is within 3e-16 (as D0052). | R: R 本体 |
+| D1146 | 1.35.1 | `erfcinv` | (未訳) **pracma's erfcinv where z / 2 is subnormal** (`erfcinv`, 1.35.1): pracma computes it through qnorm(z / 2) and loses digits there; rStats.js keeps them. | R: pracma |
 
 <a id="r-inaccurate-descriptive-statistics"></a>
 
@@ -960,6 +1041,14 @@ R (またはパッケージ) の結果や式が誤っている。rStats.js は�
 | D1047 | 1.35.0 | (confounded) の行 | (`jointTests`、1.35.0): rStats.js は "(confounded)" の行の F を丸めない F から計算します。R は 3 桁に丸めた F から計算します (差は最大 2e−3 程度)。df2 は R と同じく、グリッドの隣接対比 (consec) の同時検定のものです。R は df1・df2 を小数 2 桁に丸めます。推定できない方向が 2 つ以上あるとき、項の df2 は零空間の基底によって変わり、R はそれを特異値分解から取るため rStats.js は再現しません (例で 67.07 と R の 67.02)。R が失敗する所 ("numbers of columns of arguments do not match": 一部のモデルで空のセルが 2 つ以上、応答 × 1e−300) と NaN を返す所 (× 1e300) でも、rStats.js は検定を返します。 | R: emmeans |
 | D1109 | 1.35.1 |  | (未訳) **emmeans with a covariate at 1e±300** (1.35.1): R's lm, glm and emmeans lose digits (as D0121, D0122, D0839); rStats.js's means and standard errors are its own with the covariate in ordinary units, scaled back. | R: emmeans |
 
+<a id="r-inaccurate-causal-inference"></a>
+
+### 因果推論
+
+| 番号 | 版 | 対象 | 違い | 関連 |
+|---|---|---|---|---|
+| D1176 | 1.35.1 | `weightit` | (未訳) **Covariates near 1e±300 or of 1e8 plus differences of 1e-5 in the propensity models** (`weightit`, `match`, `balTab`; 1.35.1): R's fits lose the covariate (cross products out of range, lost digits: scores of 0.5 or the treated share, or a few digits off); rStats.js rescales each column exactly (as D0719). | R: R 本体 |
+
 <a id="r-inaccurate-time-series"></a>
 
 ### 時系列
@@ -971,6 +1060,14 @@ R (またはパッケージ) の結果や式が誤っている。rStats.js は�
 | D1034 | 1.34.1 | `arima` (BFGS、optim の既定の reltol 1e-8) | **R:** 最尤に届かずに止まる: 係数が相対で 1e-7 から 1e-4 ずれる (presidents、lh、LakeHuron、BJsales、WWWusage、lynx、sunspot.year、USAccDeaths、ldeaths、JohnsonJohnson。co2 の ARIMA(1,1,1)(0,1,1) は 4.8e-4)。`optim.control = list(reltol = 1e-14)` では rStats.js の値と 2e-6 以内 (co2 は 8e-6)。LakeHuron の ARIMA(1,1,1) は別の点で、対数尤度 -107.569 (reltol 1e-14 で -107.469)<br>**rStats.js:** 最大値 (LakeHuron の ARIMA(1,1,1) は -107.400、ar 0.498・ma -0.310。R は 0.826・-0.679) | R: R 本体 |
 | D1035 | 1.34.1 | `ar(method = "mle")` | **R:** 最適化が最大値に届かずに止まる: 同じ次数の arima の ML 当てはめ (reltol 1e-14) から係数が相対で 1e-6 から 3.5e-4 (lynx) ずれ、x.mean も同じだけずれる (sunspot.year: 48.63、最大値では 49.77)。そのため次数ごとの AIC (WWWusage の次数 8: 93.5) と、探索が尽きた次数の警告 "possible convergence problem: optim gave code = 1" が rStats.js と同じにならない<br>**rStats.js:** 各次数の最大値 (arima の厳しい当てはめと 1.4e-6 以内。WWWusage の次数 8 の AIC は 2.28) | R: R 本体 |
 | D1036 | 1.34.1 | `HoltWinters` (L-BFGS-B、optim の既定の factr 1e7) | **R:** SSE の最小に届かずに止まる: alpha・beta・gamma が相対で最大 1e-5 (USAccDeaths、乗法の JohnsonJohnson)、係数が最大 1e-4 ずれる。`optim.control = list(factr = 10)` で USAccDeaths は rStats.js の SSE に届く (2e-12)。JohnsonJohnson はまだ上で止まる (14.3531785277、rStats.js は 14.3531784803)<br>**rStats.js:** 最小値 | R: R 本体 |
+
+<a id="r-inaccurate-linear-algebra"></a>
+
+### 線形代数
+
+| 番号 | 版 | 対象 | 違い | 関連 |
+|---|---|---|---|---|
+| D1157 | 1.35.1 | `expm` | (未訳) **expm's Taylor method of order 1** (`expm`, 1.35.1): R is off by 2e-3 (exp(0.3923) is 1.480431, R 1.476904); rStats.js is within 1e-15. | R: expm |
 
 <a id="r-inaccurate-numerical-methods"></a>
 
@@ -1028,6 +1125,7 @@ rStats.js が意図して R と違う: 入出力、既定値、より厳しい�
 | D0951 | 1.34.0 | `qmvnorm` と `qmvt` の `tail` の既定 | は "both.tails" です。mvtnorm の既定は "lower.tail" です。互換性のために残しています (変えると既存の呼び出しの結果が変わります)。R の既定にするには `tail: "lower.tail"` を渡します。 | R: mvtnorm |
 | D0952 | 1.34.0 | `pmvnorm`・`pmvt`・`qmvnorm`・`qmvt` の `maxpts` | はランダムシフト 1 つあたりの最大点数です (12 シフト。既定は約 83,000 で総数 1e6)。mvtnorm の `maxpts` は関数値の総数の上限です (既定 25,000)。同じ数なら rStats.js の予算は 12 倍です。 | R: mvtnorm |
 | D1120 | 1.35.1 | `pmvt` | (未訳) **pmvt in two dimensions far in the upper tail with maxpts below 1000** (`pmvt`, 1.35.1; a limitation): for probabilities of 1e-11 to 1e-8 rStats.js's quasi-Monte Carlo with 64 to 100 points a shift misses the small values of the chi factor that carry the tail, and its value and error estimate are too small (3.2e-13 with 7.7e-13 for R's 3.94e-11; with maxpts 1e6 3.52e-11); mvtnorm computes the two-dimensional t exactly. | R: mvtnorm |
+| D1136 | 1.35.1 | `qkumar` | (未訳) **extraDistr's quantile functions just outside [0, 1]** (`qkumar`, `qlaplace` and the others, 1.35.1): extraDistr takes −1e-300 (or a log p of 1e-300) as an end of the support (`qkumar(-1e-300, 260.5, 0.0022, lower.tail = FALSE)` 1, `qlaplace(1e-300, -19.4, log.p = TRUE)` Inf), with a warning for some; rStats.js gives NaN, as R's own quantile functions. | R: extraDistr |
 
 <a id="design-choice-random-numbers"></a>
 
@@ -1051,6 +1149,9 @@ rStats.js が意図して R と違う: 入出力、既定値、より厳しい�
 | D0460 |  | 分布を定義しないパラメータの乱数 | は、R が乱数を引くか 0 を返すところで NaN を返します: 負 (または NaN) の shape と scale 0 の`rgamma`・`rweibull`、負の scale の `rlogis`。R が引く一様乱数は同じく引くので、呼び出し後の乱数の状態は R と同じです。 |  |
 | D0461 |  | `setRandomSeed` | は、Mersenne-Twister の状態で、位置が負・整数でない・2^31 − 1 を超える (R の整数の `.Random.seed` も持てない) もの、状態語が 32 ビット整数でないものを拒否します。R は負の位置をそのまま受け取り、最初の乱数でその位置の欄自体を状態語として読みます。位置 0 と 624 を超える位置は、R と同じく次の乱数で再生成します。 | R: R 本体 |
 | D0462 |  | `rwilcox` | は、R で順位の配列の確保に失敗する場合に "m + n must be at most 2147483647" を投げます。また、n が2^24 を超えると、乱数を引く前に "n must be at most 2^24 (16777216)" を投げます。2 番目の標本の順位 1 つにつき一様乱数を1 つ引くためです (以前は n = 2^24 + 5 で 1 個 3.4 秒。m = 1e9、n = 2^24 では 13 秒)。R は n を整数の範囲まで受け付けます(n = 1e7 で 1 個 4.8 秒)。順位が全部で (m + n) 2^24 個を超えるときは、m + n 個の順位の配列 (以前は 1 個につき最大 8 GB)の代わりに、引いて入れ替わった位置だけを Map に持ちます。乱数と値は配列のときと同じです。 | R: R 本体 |
+| D1141 | 1.35.1 | `rlogis` | (未訳) **rlogis with a negative scale** (`rlogis`, 1.35.1): R draws location + scale · logit(u), the mirror image, where its dlogis, plogis and qlogis are NaN; rStats.js gives NaN, as its density (the stream of uniforms is the same). |  |
+| D1142 | 1.35.1 | `rweibull` | (未訳) **rweibull with scale 0** (`rweibull`, 1.35.1): R gives 0 whatever the shape, also for shape 0, which defines no distribution; rStats.js gives NaN for a shape that is not positive. | R: R 本体 |
+| D1143 | 1.35.1 | `rWishart` | (未訳) **rWishart with df NaN or n not a positive count** (`rWishart`, 1.35.1): R returns NaN matrices for df NaN, and one matrix (using its draws) for n = 0, −1, NA or NaN; rStats.js stops for df NaN ("inconsistent degrees of freedom and dimension", as for any df below the dimension), returns no matrix for n = 0 and stops for the others. | R: R 本体 |
 
 <a id="design-choice-special-functions"></a>
 
@@ -1081,6 +1182,14 @@ rStats.js が意図して R と違う: 入出力、既定値、より厳しい�
 | D0783 | 1.18.0 | `medianChart` | `medianChart` は R にはありません。ReactiveStat のメディアン管理図で、JIS の係数を使います。群の大きさが揃わなければエラーです。 |  |
 | D0895 | 1.29.0 | xtabs の文字列の列の水準 | は、rStats.js のほかの因子と同じく符号位置の順です。R はロケールの順に並べます (大文字と小文字の混在や ASCII 以外の文字で違います)。 |  |
 | D0940 | 1.33.0 | medpolish | の maxiter 0 は反復しません (R は "1:0" で 2 回まわる)。naRm false での欠測は明確な誤りです (R: "missing value where TRUE/FALSE needed")。経過は返します (R は印刷)。**line** の iter は正の整数です (R は 1 未満で median(y) と傾き 0、2.5 は切り捨て)。 | 回帰; R: R 本体 |
+| D1148 | 1.35.1 | `density` | (未訳) **density with n below 1** (`density`, 1.35.1): an error in rStats.js ('n' must be a positive number); R estimates on max(n, 512) points and returns ceiling(n) = 1 point. |  |
+| D1180 | 1.35.1 | `qcc` | (未訳) **qcc's confidence level outside (0, 1)** (`qcc` and the other charts, 1.35.1): an error in rStats.js (qcc's help: between 0 and 1); qcc stops below 0 and takes a value above 1 as a number of sigmas (its limits functions' conf, against its help; not so for the np chart), also where limits are given and the level is not used. | R: qcc |
+| D1181 | 1.35.1 | `qcc` | (未訳) **Group sizes below 2 or not integers with a matrix** (`qcc`, `cusum`, `ewma` with sizes or newsizes; 1.35.1): rStats.js stops ("sizes must be positive integers", or "group sizes must be larger than one" where sigma is estimated); qcc reads d2, d3 and c4 there (NA, or the table's value at the integer part: sigma 0 for sizes 3.2). | R: qcc |
+| D1182 | 1.35.1 | `qcc` | (未訳) **k of an xbar.one chart** (`qcc`, 1.35.1): rStats.js's k is the length of the moving ranges of the MR estimate (sd.xbar.one's k; an integer of at least 2, else an error); qcc's qcc() does not use k (the estimate of k = 2 for any k). | R: qcc |
+| D1184 | 1.35.1 | `qcc` | (未訳) **Sizes given as one number** (`qcc`, `qccOverdispersionTest`; 1.35.1, documented): newsizes of p, np and u charts default to sizes when that is one number, newsizes without newdata are not used, and qccOverdispersionTest's size may be one number for all groups; qcc stops ("sample sizes must be given", "dims do not match", "arguments x and size must be vector of same length"). | R: qcc |
+| D1185 | 1.35.1 | `qcc` | (未訳) **Control charts on input without a meaning** (`qcc`, `cusum`, `ewma`, `processCapability`; 1.35.1): a group of an R or xbar chart without values (qcc's range −Inf with warnings; rStats.js NaN, or an error where sigma is estimated), a std.dev below 0 or nsigmas of 0 or below (qcc's ewma takes the absolute value and swaps its limits; its capability indices are NaN or of the wrong sign), cusum of one group (qcc gives two values, 0 and NaN, for the one statistic) and an np chart with a center above a group's size (qcc's probability limits there; rStats.js's NaN): errors or NaN in rStats.js, as D0401. | R: qcc |
+| D1186 | 1.35.1 |  | (未訳) **cusum and ewma of one value per group with sizes** (1.35.1): rStats.js takes sigma from the methods of individual values (MR by default, SD; the sizes in the standard errors); qcc takes the values as group means of an xbar chart and applies the methods of groups (UWAVE-R by default) to groups of one value (sigma 0). | R: qcc |
+| D1217 | 1.35.1 | `lowess` | (未訳) **lowess with a missing value** (`lowess`, 1.35.1): an error in rStats.js; R returns the input with its NA unsmoothed. | R: R 本体 |
 
 <a id="design-choice-data-frames"></a>
 
@@ -1094,6 +1203,7 @@ rStats.js が意図して R と違う: 入出力、既定値、より厳しい�
 | D0508 |  | `pivotLonger` と `pivotWider` | はデータフレームを返します。tidyr の警告は任意の `onWarning` コールバックに渡します (ないときは、`pivotLonger` の警告は `setWarningHandler` の handler に渡します)。`pivotWider` で 1 つのセルに複数の行が当たるとエラーにします (tidyr は警告を出してリストの列を作ります)。`valuesFn` で要約してください。`pivotLonger` で、名前 (`namesTransform` の後) が同じキーに同じ `".value"`の列を 2 回与えるとエラーにします (tidyr はそれぞれに行を作ります。Issue #444)。正規表現 (`namesSep`、`namesPattern`) は JavaScript のものです。`namesSep` が長さ 0 で一致したあとは、stringr の `str_split` と同じく1 文字 (コードポイント) 先から探します。`"A😀B"` を `"(?=.)"` で分けると `""`、`"A"`、`"😀"`、`"B"` です。R 4.5.2 のtidyr 1.3.2 (`gregexpr(perl = TRUE)`) は絵文字の UTF-8 のバイトの途中から探し、`""`、`"A"`、`"😀"`、`""`、`""`、`""`、`"B"` になります (Issue #500)。 | 検定; R: tidyr |
 | D0509 |  | `merge` と `cbind` | は列の名前が重なるとエラーにします。R は許しますが、列のオブジェクトでは同じ名前の列を2 つ持てないためです。 | 線形代数 |
 | D0649 |  | `subset` | 公開 API は `subset` と `na.action = "fail"` を提供しない。呼び出し前に行を抽出すること。欠損行は除外し、その数を `<k> cases omitted due to missing values` という `warnings` で返す。R はこの文を標準出力に表示するが、rStats.js では選択された API に従って warnings に格納する。 |  |
+| D1149 | 1.35.1 | `pivotWider` | (未訳) **pivotWider's values_fill in a counted column** (`pivotWider` with valuesFn length, 1.35.1): tidyr stops where values_fill cannot be cast to the integer column ("Can't convert from `fill` <double> to <integer> due to loss of precision"); rStats.js's columns are numbers, so a fill of −1.5 goes in. | R: tidyr |
 
 <a id="design-choice-hypothesis-tests"></a>
 
@@ -1302,6 +1412,7 @@ rStats.js が意図して R と違う: 入出力、既定値、より厳しい�
 | D0959 | 1.34.0 | `maxit` 以内に収束しない lambda での `glmnet` | は経路を最後まで計算し、各 lambda の収束を `converged` に記録します。R の glmnet はその lambda で経路を打ち切って警告します ("Convergence for kth lambda value not reached after maxit=... iterations; solutions for larger lambdas returned")。条件が起きないので、この警告は出しません。 | R: glmnet |
 | D0960 | 1.34.0 | 分散が負のときの `mleConfint` | (共分散の対角が負) は R の警告 "NaNs produced" を付けて限界 NaN を返します。R の confint は警告のあとエラーで止まります。 | R: stats4 |
 | D0969 | 1.34.0 | `mleProfile` の `maxsteps` | 各側に `del` 標準誤差の歩幅で最大 `maxsteps` 歩です。R は各側の最初の 1 歩だけその歩幅で、その後は小さい歩幅で続けます (maxsteps 2・del 0.5 で R は 13 点、rStats.js は 5 点)。既定の格子 (100 歩以内に zmax に届く) は同じです。 | R: stats4 |
+| D1197 | 1.35.1 | `btm` | (未訳) **Players with no contest** (`btm` with levels, `btAbilities`; 1.35.1): their abilities are not estimable (BTm's coefficients NA); BTabilities gives them variance 0, rStats.js NaN. |  |
 
 <a id="design-choice-mixed-models"></a>
 
@@ -1460,6 +1571,7 @@ rStats.js が意図して R と違う: 入出力、既定値、より厳しい�
 | D0851 | 1.24.0 |  | 1.23.0 は "Tests are performed on the … scale" を "P values are …-tailed" の前に出していました。今は R の順です。 |  |
 | D1045 | 1.35.0 | 対比と regrid の sigma、multLevs | : R と同じく、対比と regrid したグリッドは sigma を持ちません (その逆変換の偏りの補正には sigma を与えます)。`multLevs` と `multName` の併用はエラーです (R はヘルプに反して最初の因子の名前を変えます)。モデルの変数と同じ名前の `multLevs` の因子もエラー (R は空のグリッド)、重複した水準もエラーです。 | R: emmeans |
 | D1110 | 1.35.1 |  | (未訳) **emmeans with a covariate at 1e8 + x** (1.35.1; a limitation): the grid's covariance is held as an explicit matrix whose entries are 1e16 times the variances of the means, so l'Vl cancels and the standard errors keep only a few digits (in R too, whose lm and glm lose digits there, D0121, D0122, D0839), and rows whose covariate is nearly aliased with the intercept (a relative spread of 2e-8) are not estimable in rStats.js's check. | R: emmeans |
+| D1228 | 1.35.1 | `emmeans` | (未訳) **emmeans and emmip options that do not apply** (`emmeans`, `emmipData`; 1.35.1): rStats.js stops on options that do not apply to the fit (mode and rescale but for ordinal fits, multLevs and multName but for multivariate responses, counterfactuals of ordinal or multivariate fits or with nuisance, nesting or regrid) and on a nuisance factor that the formula or by names; emmeans ignores or combines them. rStats.js takes regrid "identity", which emmeans 2.0.4 refuses. | 描画用のデータ; R: emmeans, ordinal |
 
 <a id="design-choice-causal-inference"></a>
 
@@ -1498,6 +1610,10 @@ rStats.js が意図して R と違う: 入出力、既定値、より厳しい�
 | D0757 | 1.16.0 |  | 返すのは傾きの表 (`confint = TRUE` のとき) と Johnson-Neyman の境界と印だけで、条件付き切片・図・偽発見率の制御はありません。調整変数は数値です。 |  |
 | D0758 | 1.16.0 |  | 3 次元以上では固有ベクトルを Jacobi 法で求め、その符号は LAPACK (dsyevr の MRRR の経路。符号は途中の量で決まる) と違うので、抽出は R と同じ分布ですが同じ値にはなりません。1 次元と 2 次元 (2 × 2 は LAPACK の閉じた形を移植) では R と同じ値です。`empirical` はありません。結果は常に抽出ごとに 1 行です (R は `n = 1` でベクトルを返す)。 | R: R 本体 |
 | D0759 | 1.16.0 | `moderatedMediation` | そのため、線形のモデルでの `moderatedMediation` (全係数の Monte Carlo) は ReactiveStat の R と統計的に一致します。2 値の媒介変数か結果のとき (`mediate` を 2 回) は R と同じ値です。 | R: R 本体 |
+| D1173 | 1.35.1 |  | (未訳) **Missing covariate values in weightit and balTab** (1.35.1, documented): an error in rStats.js; WeightIt 2.1.0 and cobalt take them ("Missing values are present in the covariates": each method's handling of missingness, and bal.tab's rows for the missing values). | R: WeightIt, cobalt |
+| D1177 | 1.35.1 | `trimWeights` | (未訳) **trimWeights of a vector with treat of one value** (`trimWeights`, 1.35.1): rStats.js does not use treat beyond its length; WeightIt's trim stops ("The treatment must have at least two unique values."). | R: WeightIt |
+| D1178 | 1.35.1 | `mediate` | (未訳) **mediate with fewer than 2 simulations** (`mediate`, 1.35.1): an error in rStats.js; mediation's bootstrap with sims = 0 returns the point estimates with NA intervals. | R: mediation |
+| D1179 | 1.35.1 |  | (未訳) **simSlopes and johnsonNeyman on a constant predictor, or with ciWidth or jnAlpha outside (0, 1)** (1.35.1, documented): errors in rStats.js (the predictor's and the interaction's coefficients are aliased); interactions gives NA, or intervals of −Inf or NaN. | R: interactions |
 
 <a id="design-choice-multivariate-analysis"></a>
 
@@ -1529,6 +1645,9 @@ rStats.js が意図して R と違う: 入出力、既定値、より厳しい�
 | D0708 | 1.11.0 | `isoMDS` | `isoMDS` は Minkowski 距離の指数 `p` と stress trace を公開します。BFGS は元の座標で単位行列から始め、初期座標も逆ヘッセ行列も尺度で正規化しません。そのため最適化の経路は R と同じく初期配置の尺度に依存し、尺度同変性は保証しません。最適化は R の公開出力から推定したもので、MASS のソースコードを移植したものではありません。 | R: MASS |
 | D0710 | 1.11.0 |  | 座標軸の符号は決定的な規則でそろえます。SVD/MDS では符号だけの違いは別の配置を意味しません。 |  |
 | D0896 | 1.29.0 | princomp の負荷量 | は、各列の絶対値最大の要素が正になる向きにそろえます (`cmdscale` と同じ)。R の符号は LAPACK のものなので、負荷量と得点は列の符号だけ R と違うことがあります。 | R: R 本体 |
+| D1205 | 1.35.1 | `cancor` | (未訳) **The coefficients of cancor and the scaling of lda** (`cancor`, `lda`; 1.35.1): cancor's coefficient matrices have the columns of the canonical pairs only (R appends the rest of a basis), and each column of lda's scaling has its largest absolute element positive (R's signs are those of its SVD). | R: R 本体 |
+| D1214 | 1.35.1 | `mjca` | (未訳) **mjca with missing values** (`mjca`, 1.35.1): rStats.js drops the rows with a missing value (listed in `omitted`); the ca package keeps them, the missing cell an indicator row of zeros for that variable. | R: ca |
+| D1216 | 1.35.1 | `mjca` | (未訳) **mjca's numerically zero dimensions** (`mjca`, 1.35.1): rStats.js keeps the dimensions whose singular value is above 1e-12 of the largest; the ca package keeps J − Q of them, numerically zero ones (2.2e-16, 5e-9) too, with their arbitrary coordinates. | R: ca |
 
 <a id="design-choice-time-series"></a>
 
@@ -1577,6 +1696,11 @@ rStats.js が意図して R と違う: 入出力、既定値、より厳しい�
 | D0997 | 1.34.0 | 節点がすべて等しい `splineDesign` | は RangeError です ("the knots are all equal: there is no interval on which the B-splines are defined")。R は最初の関数が 1、ほかが 0 の行を返します。 | R: splines |
 | D1038 | 1.34.1 | 同じ x がある smooth.spline(cv = TRUE) | (cars): 交差検証の基準が spar に対して平らで (R の spar 1.478 で 246.40533、rStats.js の 1.449 で 246.40528、1.2 で 246.39695)、二つの探索は別の点で止まる (lambda 12219 と 7606、当てはめは 2e-5 違う)。R はこの交差検証は疑わしいと警告する。 | R: R 本体 |
 | D1039 | 1.34.1 | degree 0 の loess | は警告を返しません。R は近似の統計量で "Chernobyl! trL<k <enp>" (数は近似の enp)、`statistics = "exact"` で "degree must be at least 1 for vertex influence matrix" と警告します。どちらも R 自身の近似 (補間の頂点の影響行列) についての警告で、rStats.js が計算する正確な統計量 (D0902) には当てはまりません。その値は R の正確な統計量と 1e-12 で一致します (1.34.1)。 | R: R 本体 |
+| D1218 | 1.35.1 | `tukeySmooth` | (未訳) **smooth of one value** (`tukeySmooth`, 1.35.1): R returns it without the attribute iter; rStats.js's result has iter. | R: R 本体 |
+| D1221 | 1.35.1 | `loess` | (未訳) **loess with too few points for the local fits, or degree 0 with the vertex influence matrix** (`loess`, `loessSmooth`; 1.35.1; as D1039): R warns ("span too small. fewer data values than degrees of freedom.", "pseudoinverse used at ...", "degree must be at least 1 for vertex influence matrix") and gives the values of its pseudoinverse (often 0 or NA); rStats.js gives its own least-squares values without those warnings. |  |
+| D1225 | 1.35.1 | `backSpline` | (未訳) **backSpline of a back spline** (`backSpline`, 1.35.1): R has no method for a polySpline ("no applicable method for 'backSpline' ..."); rStats.js inverts it as any monotone spline in polynomial form, giving the spline through the original points. |  |
+| D1226 | 1.35.1 | `bs` | (未訳) **Spline bases with a constant x or an interior knot outside the boundary knots** (`bs`, `ns`, `splineDesign`; 1.35.1; as D0997): for a constant x R places the quantile knots on the boundary with its warnings ("all interior knots match left boundary knot", "'df' was too small; have used 4"), where rStats.js's bs basis is (1, 0, …, 0) per row and its ns stops; an interior knot outside the boundary knots is an error in rStats.js's ns, where R returns a basis (or stops with "NA/NaN/Inf in foreign function call"). | R: R 本体 |
+| D1227 | 1.35.1 | `interpSpline` | (未訳) **A missing value in the data of an interpolating spline or splineDesign** (`interpSpline`, `periodicSpline`, `splineDesign`; 1.35.1): an error in rStats.js ("missing values in object", "missing values in 'knots' or 'x'"); R fits with NA coefficients or NA rows. |  |
 
 <a id="design-choice-plot-data"></a>
 
@@ -1615,6 +1739,10 @@ rStats.js が意図して R と違う: 入出力、既定値、より厳しい�
 | D0571 |  | `chol` | は対角に NaN があっても失敗せず、NaN を伝播させます (R の OpenBLAS も同じです。参照実装の`dpotf2` は停止します)。`pivot: true` では、ランク落ちの行列に対して警告の代わりに `rank` を返します(残りの部分行列は R 4.6 と同じく 0 にします)。 |  |
 | D0572 |  | `solve` | は行列に NaN や Inf があると条件数のチェックなしで解きます (LAPACK 3.12 の `dgecon` はエラーを返しますが、R は無視します)。同じ行列の `rcond` は例外を投げます。 |  |
 | D0573 |  | `lu` | は NaN や無限大を含む行列で、`svd`・`qr`・`eigen` と同じく "the matrix contains NaN or infinite values" の例外を投げます。`Matrix::lu` (LAPACK の `dgetrf`) は NaN や無限大を含む因子を返し、それは元の行列に戻るとは限りません(`matrix(c(Inf, 1, 2, 3), 2)` では乗数 1 / Inf が 0 になり、P L U の、元の行列で 1 の位置が NaN (0 × Inf) になります)。 | R: Matrix |
+| D1150 | 1.35.1 | `diag` | (未訳) **diag without x** (`diag`, 1.35.1): R's diag() with neither x nor nrow stops (argument "nrow" is missing); rStats.js's `diag` always takes x (`diag(1, options)` for an identity). | R: R 本体 |
+| D1151 | 1.35.1 |  | (未訳) **Matrices with no rows** (1.35.1): a matrix of no rows is [] in rStats.js (an array of rows has no column count); R's 0 × k matrix keeps its k columns. |  |
+| D1152 | 1.35.1 |  | (未訳) **A 1 × 1 matrix with a longer vector** (1.35.1): an error in rStats.js ("dims do not match"); R recycles it with a warning that the recycling is deprecated. |  |
+| D1153 | 1.35.1 | `qrQy` | (未訳) **qrQy and qrQty of a LAPACK decomposition with a vector** (`qrQy`, `qrQty`; 1.35.1): R returns a one-column matrix (with LINPACK a vector); rStats.js returns a vector for both. | R: R 本体 |
 
 <a id="design-choice-numerical-methods"></a>
 
@@ -1628,6 +1756,8 @@ rStats.js が意図して R と違う: 入出力、既定値、より厳しい�
 | D0916 | 1.31.0 | nlm のヘッセ行列 | R と同じく刻み (10^-ndigit)^(1/3) max(\|x_i\|, typsize_i) の前進の 2 階差分ですが、R が符号つきの x_i をとるところで \|x_i\| をとります (R の刻みは負の座標で typsize になる)。 | R: R 本体 |
 | D0918 | 1.31.0 | polyroot | Jenkins と Traub の方法の代わりにコンパニオン行列の固有値 (変数を 2 の冪で尺度合わせし、ニュートン法で仕上げる):同じ根を絶対値、次に偏角の順に返します (R の順はその方法のもので、おおよそ絶対値の順)。複素数の係数は受け付けません。 | R: R 本体 |
 | D0998 | 1.34.0 | `approx`・`spline`・`splinefun` の `ties: "ordered"` | `approx` は同順位の x とその前後で R と同じ値を返します。x が並んでいなければエラーです (R は並んでいるとみなし、探索で行き当たった値を返します)。`spline` と `splinefun` では同順位の x はエラーです (R はすべての点で NaN か Inf)。R のリストの形 `ties = list("ordered", f)` は提供しません (`ties` は文字列か関数)。 | R: R 本体 |
+| D1161 | 1.35.1 | `nlm` | (未訳) **nlm with typsize or fscale 0 or below** (`nlm`, 1.35.1): R uses them (its gradient test passes at the start, code 1 after 0 iterations, or its steps follow the negative sizes); rStats.js takes typsize 1 and its default fscale there, as for no value. | R: R 本体 |
+| D1162 | 1.35.1 | `nlm` | (未訳) **nlm's check of an analytic gradient** (`nlm`, 1.35.1): rStats.js does not compare a given gradient with finite differences; R's check.analyticals stops with "probable coding error in analytic gradient" where they disagree (at 1e8, say). | R: R 本体 |
 
 <a id="design-choice-formulas"></a>
 
@@ -1646,6 +1776,7 @@ rStats.js が意図して R と違う: 入出力、既定値、より厳しい�
 |---|---|---|---|---|
 | D0399 |  | NA は NaN で表します | R は `NA` と `NaN` を区別します (たとえば `table` と `unique` は別々に数える)が、rStats.js には `NaN` が 1 つしかありません。 |  |
 | D0402 |  | 計算量の上限 | 1 本の配列に 2^24 個を超える値を確保する呼び出しや、10 秒ほどを超えて走る呼び出しは、確保や計算の前にRangeError を投げます (正確な検定では `exact: false` を案内します)。R はその多くを、時間がかかっても計算するか、メモリが足りなくなります。上限の一覧は [performance.md](performance.md#上限) にあり、R の動作を含めた説明は下の[仮説検定](#design-choice-hypothesis-tests) と [乱数](#design-choice-random-numbers) にあります。 | R: R 本体 |
+| D1147 | 1.35.1 |  | (未訳) **skewness, kurtosis, meanAD and modes drop missing values** (1.35.1, documented): DescTools' Skew, Kurt, MeanAD and Mode (na.rm = FALSE by default) return NA (`Skew(c(0, NA, 0, 3.8e294))`, `Mode(c(1, 1, 2, NA))`); with nothing left rStats.js's type 2 stops as e1071 ("Need at least 3 complete observations."). | R: DescTools, e1071 |
 
 <a id="matched"></a>
 
@@ -1900,6 +2031,7 @@ rStats.js にない R の機能。
 | D0843 | 1.23.0 | 用意していないもの | `fac.reduce`、`weights = "show.levels"`、`cov.reduce` の式や関数名 (関数は受け付けます)、`contr` (両辺の式か `contrast` を使う)。(同等性の検定・nesting・`exclude`/`include` は 1.24.0、`bias.adjust`・counterfactuals・両辺の specs・`mult.levs`・joint tests の `(confounded)` の行・`plot(emm, comparisons = TRUE)` の比較の矢印 (`emmPlotData` の `comparisons`) は 1.35.0 で足しました: D1044〜D1049。) 多変量応答は manova の当てはめで扱います (rStats.js の lm には行列の応答がありません)。1.34.1 から、推定できない部分のある項はその推定できる部分で検定します (注 `e`)。R と同じです。 | 描画用のデータ |
 | D1111 | 1.35.1 |  | (未訳) **emmeans of a multivariate lm with fewer residual degrees of freedom than responses** (1.35.1): rStats.js's multivariate fit is manova's, which needs residuals of full rank; R's lm(cbind()) gives the grid. | R: emmeans |
 | D1113 | 1.35.1 | `jointTests` | (未訳) **joint tests with by where the empty cells nest a factor in the by variable** (`jointTests`, 1.35.1): rStats.js stops ("'by' is not supported with nested factors"); R gives the table. | R: R 本体 |
+| D1230 | 1.35.1 | `emmeans` | (未訳) **A covariate kept as a factor that is nested in the other factors** (`emmeans` with covKeep, 1.35.1): emmeans detects that x is nested in A:B (each value in one cell) and averages over each cell's own values; rStats.js averages over all values (3.1946 against 3.1453). | R: emmeans |
 
 <a id="unsupported-causal-inference"></a>
 
@@ -1908,6 +2040,15 @@ rStats.js にない R の機能。
 | 番号 | 版 | 対象 | 違い | 関連 |
 |---|---|---|---|---|
 | D0732 | 1.13.0 |  | デザインは `svydesign(ids = ~1, weights)` だけです (クラスター、層、有限母集団修正はありません)。共変量は行列で与えます (式はありません)。quasi 族は使えません。AIC は返しません (R は NA を返します)。 | R: R 本体 |
+| D1174 | 1.35.1 |  | (未訳) **weightit's links** (1.35.1): method cbps takes the links logit and probit, ipt logit only; WeightIt takes cauchit and cloglog too. | R: WeightIt |
+
+<a id="unsupported-multivariate-analysis"></a>
+
+### 多変量解析
+
+| 番号 | 版 | 対象 | 違い | 関連 |
+|---|---|---|---|---|
+| D1213 | 1.35.1 | `mjca` | (未訳) **mjca's lambda "JCA"** (`mjca`, 1.35.1): joint correspondence analysis (an iterative fit of the Burt matrix's off-diagonal blocks) is not available; the ca package fits it. | R: ca |
 
 <a id="unsupported-plot-data"></a>
 
@@ -1967,6 +2108,22 @@ rStats.js にない R の機能。
 |---|---|---|---|---|
 | D0115 |  | 非心度が巨大 (1e13 以上) で分位点から遠い `pchisq` と `pf` | **R:** 0 と 1 で正しい (ただし、そのような分布の中心付近では R は収束しない)<br>**rStats.js:** 0 と 1 (Chernoff の上界で判定)。中心付近は対象外 |  |
 
+<a id="note-random-numbers"></a>
+
+### 乱数
+
+| 番号 | 版 | 対象 | 違い | 関連 |
+|---|---|---|---|---|
+| D1144 | 1.35.1 | `mvrnorm` | (未訳) **mvrnorm's check of a nearly singular Sigma with tol below 1e-8** (`mvrnorm`, 1.35.1): it is decided by the sign of eigenvalues of the order of 1e-17, which R's LAPACK and rStats.js round differently, so either may accept a Sigma the other refuses. |  |
+
+<a id="note-descriptive-statistics"></a>
+
+### 記述統計
+
+| 番号 | 版 | 対象 | 違い | 関連 |
+|---|---|---|---|---|
+| D1189 | 1.35.1 | `processCapability` | (未訳) **A specification limit at the center of the chart to rounding** (`processCapability`, 1.35.1): the indices are differences of a few ulps, so they differ (qcc's center of equal values near 1e294 is one ulp above the value: its Cp_u −3.8e275 for rStats.js's 0). | R: qcc |
+
 <a id="note-hypothesis-tests"></a>
 
 ### 検定
@@ -1992,6 +2149,7 @@ rStats.js にない R の機能。
 |---|---|---|---|---|
 | D0986 | 1.34.0 | 一意でない分位点回帰の解 | (どちらも "Solution may be nonunique"): 単体法は最適な集合の別の頂点で止まることがあります (目的関数の値は同じ)。3 点の nid の tau − h (1/3 未満) での再当てはめで R は (0.5, 0.7)、rStats.js は (−0.7, 1.3) で止まり、そのため n = 3 の `rqSummary` の切片の標準誤差は R と違います。 | R: quantreg |
 | D0999 | 1.34.0 | "n non-positive fis" の数 | (`se: "nid"`) は、両方の再当てはめ (tau − h と tau + h) が同じ点を通る行の分だけ R と違うことがあります。その行の当てはめの差は厳密には 0、double では ±1e-17 ほどで、R は丸めの符号しだいで数えたり数えなかったりします。rStats.js は厳密な値どおり数えます。密度、したがって標準誤差は一致します。 | R: quantreg |
+| D1194 | 1.35.1 | `btAbilities` | (未訳) **Abilities of a covariate near 1e8 with differences about 1** (`btAbilities`, `qvcalc`; 1.35.1): the contrasts' variances V_ii + V_jj − 2V_ij, with V_ii about 1e16 var(β), cancel in both; qvcalc stops where one is not positive, rStats.js gives the values of the same cancellation. | R: qvcalc |
 
 <a id="note-mixed-models"></a>
 
@@ -2009,6 +2167,24 @@ rStats.js にない R の機能。
 |---|---|---|---|---|
 | D0987 | 1.34.0 | 上に有界でない尤度 | (`tobit`・`survreg` で非打ち切りが 1 つ、ほかは片側の打ち切り): どちらも "Ran out of iterations and did not converge" と警告します。R は 30 回反復し、rStats.js は Newton の一歩が作れない所で止まるので、推定値 (止まった所) は違います。 | 回帰; R: AER, survival |
 
+<a id="note-causal-inference"></a>
+
+### 因果推論
+
+| 番号 | 版 | 対象 | 違い | 関連 |
+|---|---|---|---|---|
+| D1175 | 1.35.1 | `weightit` | (未訳) **A degenerate weighting** (`weightit`, 1.35.1): where R's own optimiser does not converge, the scores reach 0 or 1 or the weights are all equal, the scores at the bounds depend on where each optimiser stops (rStats.js solves the conditions by Newton's method), and R adds warnings of its optimisers (rootSolve's dgefa and steady-state). | R: R 本体 |
+
+<a id="note-multivariate-analysis"></a>
+
+### 多変量解析
+
+| 番号 | 版 | 対象 | 違い | 関連 |
+|---|---|---|---|---|
+| D1204 | 1.35.1 | `varimax` | (未訳) **varimax of loadings whose rows all point within 1e-4 radians of one direction** (`varimax`, 1.35.1): the criterion is flat to rounding (its terms cancel), so the rotation is not determined and R's and rStats.js's iterations end at different rotations. | R: R 本体 |
+| D1207 | 1.35.1 | `prcomp` | (未訳) **Directions that the data do not determine** (`prcomp`, `cancor`, `ca`, `mjca`; 1.35.1): coordinates of nearly equal or zero singular values, tables on an offset of 1e8 (departures from independence of 1e-8 of the counts), a canonical correlation of 0 to rounding or two equal ones: rStats.js agrees with R within the perturbation bound of each dimension (1e-8 or 1e-14 times the first singular value over the gap of its own), and where a direction is not determined at all (any rotation within a pair) the coefficients differ. | 線形代数; R: ca |
+| D1210 | 1.35.1 | `lda` | (未訳) **lda with no more within-group degrees of freedom than variables** (`lda`, also with CV; 1.35.1): the within-group covariance is singular or nearly so, and R's fits (its collinearity warning, NaN posteriors of CV) and rStats.js's ("appear to be constant within groups") differ. | R: R 本体 |
+
 <a id="note-time-series"></a>
 
 ### 時系列
@@ -2017,6 +2193,7 @@ rStats.js にない R の機能。
 |---|---|---|---|---|
 | D0972 | 1.34.0 | 季節系列での `tsoutliers` と `tsclean` | forecast と同じく、ロバストな MSTL の季節性の強さ 1 − Var(残差) / Var(データ − 傾向) が 0.6 以上のときだけ季節調整し、未満のときは系列をそのまま平滑化します (1.34.1 から。それまで rStats.js は常に季節調整し、R が正しく外れ値としない点まで外れ値としていました: USAccDeaths の 10・40・41 月を変えた系列では強さが 0.41〜0.50)。まだ分からないこと: 10 月と 40 月を外れ値としたときの置換値が R と相対 7e-8 と 8.3e-6 違います (10・40・41 月なら 1e-12 で一致)。同じ系列に欠測を入れた `tsclean` (`replaceMissing: false`) は R と相対 3.3e-3 違います。 | R: forecast |
 | D0995 | 1.34.0 | 定数の系列の `boxCoxLambda` (`method: "loglik"`) | 残差平方和は丸めの残りなので、格子上の最大は偶然です (R は −0.6、rStats.js は −0.8)。 | R: forecast |
+| D1202 | 1.35.1 |  | (未訳) **A perfect fit of sammon or isoMDS** (1.35.1): R's stress is its rounding (1e-14 where rStats.js has 0); the configurations agree to 1e-6. | R: R 本体 |
 
 <a id="note-smoothing"></a>
 
@@ -2025,6 +2202,22 @@ rStats.js にない R の機能。
 | 番号 | 版 | 対象 | 違い | 関連 |
 |---|---|---|---|---|
 | D0906 | 1.30.0 | 同順位が多い小さなセルの loess の補間面 | (floor(n span cell) <= 3、例えば span 0.3 の cars): R の頂点は見つかっておらず、当てはめが違います (その例で 0.8)。セルあたり 4 点以上なら R と同じです。 | R: R 本体 |
+
+<a id="note-linear-algebra"></a>
+
+### 線形代数
+
+| 番号 | 版 | 対象 | 違い | 関連 |
+|---|---|---|---|---|
+| D1154 | 1.35.1 | `kappa` | (未訳) **Rounding at the edges of linear algebra** (`kappa`, `rcond`, `solve`, `lu`, `crossprod` and the products; 1.35.1): the condition number of a numerically singular matrix (1e15 and above) is rounding noise in both (both call it singular above 1/eps); whether the elimination of an exactly singular matrix ends on an exact 0, and so R's warning "exactly singular", depends on the rounding of the updates (R's BLAS; rStats.js's pivot may be a rounding error such as 1.5e284 for entries of 4e300); and where a sum of products overflows, Inf or NaN (Inf − Inf) depends on the order of the summation. | R: R 本体 |
+
+<a id="note-numerical-methods"></a>
+
+### 数値計算
+
+| 番号 | 版 | 対象 | 違い | 関連 |
+|---|---|---|---|---|
+| D1172 | 1.35.1 | `uniroot` | (未訳) **Root finding on a function of values near 1e-300** (`uniroot`, 1.35.1): the products of their differences in Brent's parabolic step are subnormal or 0, so the path follows their rounding; R and rStats.js stop at points within the requested tol of each other. |  |
 
 <a id="appendix-a"></a>
 

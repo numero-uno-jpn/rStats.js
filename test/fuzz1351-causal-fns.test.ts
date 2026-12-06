@@ -175,7 +175,7 @@ const KNOWN: KnownFuzz[] = [
   ...MATCH_FNS.map((fn) => ({ fn, when: (c: FuzzCase) => Number(c.opts.M) < 1, reason: "D0715: M below 1 is an error in rStats.js (R warns and uses 1)" })),
   ...MATCH_FNS.map((fn) => ({
     fn, when: (c: FuzzCase) => c.opts.caliper !== undefined && !(Number(c.opts.caliper) > 0),
-    reason: "NEW-causal-1 (D0715): a caliper of 0 or below is an error in rStats.js; R matches nothing (NA with its warning)",
+    reason: "D0715 (NEW-causal-1, D0715): a caliper of 0 or below is an error in rStats.js; R matches nothing (NA with its warning)",
   })),
   ...MATCH_FNS.map((fn) => ({
     fn, when: (c: FuzzCase) => scoreTies(c) || has(c, "scaleHuge"),
@@ -183,19 +183,19 @@ const KNOWN: KnownFuzz[] = [
   })),
   ...[...WEIGHTIT_FNS, "bal.tab", "trim"].map((fn) => ({
     fn, when: (c: FuzzCase) => anyNaN(c.input.x1),
-    reason: "NEW-causal-2 (design): WeightIt 2.1.0 and cobalt take missing covariate values (\"Missing values are present in the covariates\": the missingness handling of each method; bal.tab's rows of the missing values); rStats.js stops (TSDoc: missing values are an error)",
+    reason: "D1173 (NEW-causal-2, design): WeightIt 2.1.0 and cobalt take missing covariate values (\"Missing values are present in the covariates\": the missingness handling of each method; bal.tab's rows of the missing values); rStats.js stops (TSDoc: missing values are an error)",
   })),
   ...WEIGHTIT_FNS.map((fn) => ({
     fn, when: (c: FuzzCase) => ["cbps", "ipt"].includes(c.opts.method) && c.opts.link !== undefined && c.opts.link !== "logit" && !(c.opts.method === "cbps" && c.opts.link === "probit"),
-    reason: "NEW-causal-3 (design): weightit's cbps takes the links logit and probit, ipt logit only; WeightIt takes cauchit and cloglog too",
+    reason: "D1174 (NEW-causal-3, design): weightit's cbps takes the links logit and probit, ipt logit only; WeightIt takes cauchit and cloglog too",
   })),
   ...WEIGHTIT_FNS.map((fn) => ({
     fn, when: (c: FuzzCase) => rWarns(weightitCase(c), DEGENERATE),
-    reason: "NEW-causal-4 (r-inaccurate): a degenerate weighting by R's own account (its optimiser did not converge, scores at 0 or 1, equal weights): the scores at the bounds depend on where each optimiser stops (rStats.js solves the conditions by Newton's method), and R's optimisers add warnings of their own (rootSolve's dgefa and steady-state)",
+    reason: "D1175 (NEW-causal-4, r-inaccurate): a degenerate weighting by R's own account (its optimiser did not converge, scores at 0 or 1, equal weights): the scores at the bounds depend on where each optimiser stops (rStats.js solves the conditions by Newton's method), and R's optimisers add warnings of their own (rootSolve's dgefa and steady-state)",
   })),
   ...WEIGHTIT_FNS.map((fn) => ({
     fn, when: (c: FuzzCase) => ["scaleHuge", "scaleTiny", "offset"].some((a) => has(c, a)),
-    reason: "NEW-causal-5 (r-inaccurate, D0719's kind): a covariate near 1e±300 or of 1e8 plus differences of 1e-5: R's fits lose it (cross products out of range, digits lost: scores of 0.5 or the share, or a few digits off); rStats.js rescales each column exactly (TSDoc)",
+    reason: "D1176 (NEW-causal-5, r-inaccurate, D0719's kind): a covariate near 1e±300 or of 1e8 plus differences of 1e-5: R's fits lose it (cross products out of range, digits lost: scores of 0.5 or the share, or a few digits off); rStats.js rescales each column exactly (TSDoc)",
   })),
   {
     fn: "bal.tab", when: (c) => ["scaleHuge", "scaleTiny", "offset"].some((a) => has(c, a)),
@@ -212,7 +212,7 @@ const KNOWN: KnownFuzz[] = [
   {
     // (an empty opts is recorded as [], whose "at" is Array.prototype.at)
     fn: "trim", when: (c) => !Object.hasOwn(c.opts, "at") || Number(c.opts.at) === 0,
-    reason: "NEW-causal-10 (design): trimWeights needs at above 0; WeightIt's trim takes at = 0, its default, as no trimming (D0728)",
+    reason: "D0728 (NEW-causal-10, design): trimWeights needs at above 0; WeightIt's trim takes at = 0, its default, as no trimming (D0728)",
   },
   {
     fn: "trim", when: (c) => Number(c.opts.at) > 1 && !Number.isInteger(Number(c.opts.at)),
@@ -220,7 +220,7 @@ const KNOWN: KnownFuzz[] = [
   },
   {
     fn: "trim", when: (c) => c.input.treat !== undefined && new Set(nums(c.input.treat)).size < 2,
-    reason: "NEW-causal-15 (design): trimWeights of a vector does not use treat beyond its length; WeightIt's trim stops where treat has one value (\"The treatment must have at least two unique values.\")",
+    reason: "D1177 (NEW-causal-15, design): trimWeights of a vector does not use treat beyond its length; WeightIt's trim stops where treat has one value (\"The treatment must have at least two unique values.\")",
   },
   {
     fn: "mediate", when: (c) => c.input.mfam !== "default" || c.input.yfam !== "default",
@@ -228,15 +228,15 @@ const KNOWN: KnownFuzz[] = [
   },
   {
     fn: "mediate", when: (c) => Number(c.opts.sims) === 0,
-    reason: "NEW-causal-11 (design): mediate needs at least 2 simulations; mediation's bootstrap with sims = 0 returns the point estimates with NA intervals",
+    reason: "D1178 (NEW-causal-11, design): mediate needs at least 2 simulations; mediation's bootstrap with sims = 0 returns the point estimates with NA intervals",
   },
   ...["sim_slopes"].map((fn) => ({
     fn, when: (c: FuzzCase) => has(c, "constant"),
-    reason: "NEW-causal-13 (design): a constant predictor: the predictor's and the interaction's coefficients are aliased; rStats.js stops (TSDoc), interactions gives NA",
+    reason: "D1179 (NEW-causal-13, design): a constant predictor: the predictor's and the interaction's coefficients are aliased; rStats.js stops (TSDoc), interactions gives NA",
   })),
   {
     fn: "sim_slopes", when: (c) => (c.opts["ci.width"] !== undefined && !(c.opts["ci.width"] > 0 && c.opts["ci.width"] < 1)) || (c.opts.jnalpha !== undefined && !(c.opts.jnalpha > 0 && c.opts.jnalpha < 1)),
-    reason: "NEW-causal-14 (design): simSlopes needs ciWidth and jnAlpha in (0, 1) (TSDoc); interactions computes with them (intervals of -Inf or NaN)",
+    reason: "D1179 (NEW-causal-14, design): simSlopes needs ciWidth and jnAlpha in (0, 1) (TSDoc); interactions computes with them (intervals of -Inf or NaN)",
   },
   ...["sim_slopes", "johnson_neyman"].map((fn) => ({
     fn, when: (c: FuzzCase) => has(c, "scaleHuge") || has(c, "scaleTiny"),

@@ -161,7 +161,7 @@ const KNOWN: KnownFuzz[] = [
   off("gamma", "D0052 (R's gamma above about x = 10 and its reflection below 0 lose up to 1e-13 relative; the entry names factorial(170), NEW-special-1 extends it to gamma and the negative arguments)"),
   off("factorial", "D0052 (factorial(x) = gamma(x + 1): R loses up to 1e-13 relative above x = 10 and for negative non-integers)"),
   off("lfactorial", "D0229 (R's lfactorial(x) is 0 for |x| below about 1e-17, where it is -0.5772 x)"),
-  off("beta", "NEW-special-2 (R's beta loses up to 1e-13 relative where a or b is above about 10 or negative)"),
+  off("beta", "D1145 (NEW-special-2, R's beta loses up to 1e-13 relative where a or b is above about 10 or negative)"),
   off("choose", "D0050, D0051 (R's choose with a non-integer n and k >= 30, and with small k near overflow)"),
   off("lchoose", "D0050 (R's lchoose with a non-integer n and k >= 30)"),
   off("digamma", "D0054 (R's digamma for large negative x and near its roots)"),
@@ -173,7 +173,7 @@ const KNOWN: KnownFuzz[] = [
   off("besselY", "D0231, D0232, D0237 (R's besselY for large x and at large orders)"),
   off("gammainc", "D0151 (R's pgamma(x, a) * gamma(a): two roundings, and NaN as 0 * Inf where gamma(a) overflows)"),
   off("erfinv", "D0150 (pracma's erfinv through qnorm((1 - |y|) / 2) loses the small arguments)"),
-  off("erfcinv", "NEW-special-3 (pracma's erfcinv through qnorm(z / 2) loses digits where z / 2 is subnormal)"),
+  off("erfcinv", "D1146 (NEW-special-3, pracma's erfcinv through qnorm(z / 2) loses digits where z / 2 is subnormal)"),
 ];
 
 describe("special functions on covering arrays against R (fuzz1351-special-fns)", () => {

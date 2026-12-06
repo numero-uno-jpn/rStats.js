@@ -312,6 +312,201 @@
       ]
     },
     {
+      "id": "D1173",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Inverse probability of treatment weighting (1.13.0)",
+          "`weightit`, `trimWeights` and `weightSummary`"
+        ],
+        "ja": [
+          "逆確率重み付け (1.13.0)",
+          "`weightit`・`trimWeights`・`weightSummary`"
+        ]
+      },
+      "version": "1.35.1",
+      "text": {
+        "en": "- **Missing covariate values in weightit and balTab** (1.35.1, documented): an error in rStats.js; WeightIt 2.1.0 and cobalt take them (\"Missing values are present in the covariates\": each method's handling of missingness, and bal.tab's rows for the missing values).",
+        "ja": "- (未訳) **Missing covariate values in weightit and balTab** (1.35.1, documented): an error in rStats.js; WeightIt 2.1.0 and cobalt take them (\"Missing values are present in the covariates\": each method's handling of missingness, and bal.tab's rows for the missing values)."
+      },
+      "functions": [],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/fuzz1351-causal-fns.json"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-06"
+      },
+      "notes": "",
+      "tags": [
+        "area:causal-inference",
+        "pkg:WeightIt",
+        "pkg:cobalt",
+        "topic:missing",
+        "topic:validation"
+      ]
+    },
+    {
+      "id": "D1174",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Inverse probability of treatment weighting (1.13.0)",
+          "`weightit`, `trimWeights` and `weightSummary`"
+        ],
+        "ja": [
+          "逆確率重み付け (1.13.0)",
+          "`weightit`・`trimWeights`・`weightSummary`"
+        ]
+      },
+      "version": "1.35.1",
+      "text": {
+        "en": "- **weightit's links** (1.35.1): method cbps takes the links logit and probit, ipt logit only; WeightIt takes cauchit and cloglog too.",
+        "ja": "- (未訳) **weightit's links** (1.35.1): method cbps takes the links logit and probit, ipt logit only; WeightIt takes cauchit and cloglog too."
+      },
+      "functions": [],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "unsupported",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/fuzz1351-causal-fns.json"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-06"
+      },
+      "notes": "",
+      "tags": [
+        "area:causal-inference",
+        "pkg:WeightIt"
+      ]
+    },
+    {
+      "id": "D1175",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Inverse probability of treatment weighting (1.13.0)",
+          "`weightit`, `trimWeights` and `weightSummary`"
+        ],
+        "ja": [
+          "逆確率重み付け (1.13.0)",
+          "`weightit`・`trimWeights`・`weightSummary`"
+        ]
+      },
+      "version": "1.35.1",
+      "text": {
+        "en": "- **A degenerate weighting** (`weightit`, 1.35.1): where R's own optimiser does not converge, the scores reach 0 or 1 or the weights are all equal, the scores at the bounds depend on where each optimiser stops (rStats.js solves the conditions by Newton's method), and R adds warnings of its optimisers (rootSolve's dgefa and steady-state).",
+        "ja": "- (未訳) **A degenerate weighting** (`weightit`, 1.35.1): where R's own optimiser does not converge, the scores reach 0 or 1 or the weights are all equal, the scores at the bounds depend on where each optimiser stops (rStats.js solves the conditions by Newton's method), and R adds warnings of its optimisers (rootSolve's dgefa and steady-state)."
+      },
+      "functions": [
+        "weightit"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "note",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/fuzz1351-causal-fns.json"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-06"
+      },
+      "notes": "",
+      "tags": [
+        "area:causal-inference",
+        "pkg:base-r",
+        "topic:convergence",
+        "topic:degenerate",
+        "topic:output",
+        "topic:weights"
+      ]
+    },
+    {
+      "id": "D1177",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Inverse probability of treatment weighting (1.13.0)",
+          "`weightit`, `trimWeights` and `weightSummary`"
+        ],
+        "ja": [
+          "逆確率重み付け (1.13.0)",
+          "`weightit`・`trimWeights`・`weightSummary`"
+        ]
+      },
+      "version": "1.35.1",
+      "text": {
+        "en": "- **trimWeights of a vector with treat of one value** (`trimWeights`, 1.35.1): rStats.js does not use treat beyond its length; WeightIt's trim stops (\"The treatment must have at least two unique values.\").",
+        "ja": "- (未訳) **trimWeights of a vector with treat of one value** (`trimWeights`, 1.35.1): rStats.js does not use treat beyond its length; WeightIt's trim stops (\"The treatment must have at least two unique values.\")."
+      },
+      "functions": [
+        "trimWeights"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/fuzz1351-causal-fns.json"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-06"
+      },
+      "notes": "",
+      "tags": [
+        "area:causal-inference",
+        "pkg:WeightIt"
+      ]
+    },
+    {
       "id": "D0729",
       "kind": "item",
       "section": {

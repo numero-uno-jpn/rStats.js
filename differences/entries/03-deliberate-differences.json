@@ -690,6 +690,54 @@
       }
     },
     {
+      "id": "D1147",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Deliberate differences",
+          "General"
+        ],
+        "ja": [
+          "意図的な違い",
+          "全般"
+        ]
+      },
+      "version": "1.35.1",
+      "text": {
+        "en": "- **skewness, kurtosis, meanAD and modes drop missing values** (1.35.1, documented): DescTools' Skew, Kurt, MeanAD and Mode (na.rm = FALSE by default) return NA (`Skew(c(0, NA, 0, 3.8e294))`, `Mode(c(1, 1, 2, NA))`); with nothing left rStats.js's type 2 stops as e1071 (\"Need at least 3 complete observations.\").",
+        "ja": "- (未訳) **skewness, kurtosis, meanAD and modes drop missing values** (1.35.1, documented): DescTools' Skew, Kurt, MeanAD and Mode (na.rm = FALSE by default) return NA (`Skew(c(0, NA, 0, 3.8e294))`, `Mode(c(1, 1, 2, NA))`); with nothing left rStats.js's type 2 stops as e1071 (\"Need at least 3 complete observations.\")."
+      },
+      "functions": [],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/fuzz1351-descriptive-basic.json"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-06"
+      },
+      "notes": "",
+      "tags": [
+        "area:general",
+        "pkg:DescTools",
+        "pkg:e1071",
+        "topic:missing"
+      ]
+    },
+    {
       "id": "D0404",
       "kind": "row",
       "section": {
@@ -2393,6 +2441,197 @@
         "area:random-numbers",
         "pkg:base-r",
         "topic:interface"
+      ]
+    },
+    {
+      "id": "D1141",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Deliberate differences",
+          "Random numbers"
+        ],
+        "ja": [
+          "意図的な違い",
+          "乱数"
+        ]
+      },
+      "version": "1.35.1",
+      "text": {
+        "en": "- **rlogis with a negative scale** (`rlogis`, 1.35.1): R draws location + scale · logit(u), the mirror image, where its dlogis, plogis and qlogis are NaN; rStats.js gives NaN, as its density (the stream of uniforms is the same).",
+        "ja": "- (未訳) **rlogis with a negative scale** (`rlogis`, 1.35.1): R draws location + scale · logit(u), the mirror image, where its dlogis, plogis and qlogis are NaN; rStats.js gives NaN, as its density (the stream of uniforms is the same)."
+      },
+      "functions": [
+        "rlogis"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/fuzz1351-distributions-random.json"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-06"
+      },
+      "notes": "",
+      "tags": [
+        "area:random-numbers"
+      ]
+    },
+    {
+      "id": "D1142",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Deliberate differences",
+          "Random numbers"
+        ],
+        "ja": [
+          "意図的な違い",
+          "乱数"
+        ]
+      },
+      "version": "1.35.1",
+      "text": {
+        "en": "- **rweibull with scale 0** (`rweibull`, 1.35.1): R gives 0 whatever the shape, also for shape 0, which defines no distribution; rStats.js gives NaN for a shape that is not positive.",
+        "ja": "- (未訳) **rweibull with scale 0** (`rweibull`, 1.35.1): R gives 0 whatever the shape, also for shape 0, which defines no distribution; rStats.js gives NaN for a shape that is not positive."
+      },
+      "functions": [
+        "rweibull"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/fuzz1351-distributions-random.json"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-06"
+      },
+      "notes": "",
+      "tags": [
+        "area:random-numbers",
+        "pkg:base-r"
+      ]
+    },
+    {
+      "id": "D1143",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Deliberate differences",
+          "Random numbers"
+        ],
+        "ja": [
+          "意図的な違い",
+          "乱数"
+        ]
+      },
+      "version": "1.35.1",
+      "text": {
+        "en": "- **rWishart with df NaN or n not a positive count** (`rWishart`, 1.35.1): R returns NaN matrices for df NaN, and one matrix (using its draws) for n = 0, −1, NA or NaN; rStats.js stops for df NaN (\"inconsistent degrees of freedom and dimension\", as for any df below the dimension), returns no matrix for n = 0 and stops for the others.",
+        "ja": "- (未訳) **rWishart with df NaN or n not a positive count** (`rWishart`, 1.35.1): R returns NaN matrices for df NaN, and one matrix (using its draws) for n = 0, −1, NA or NaN; rStats.js stops for df NaN (\"inconsistent degrees of freedom and dimension\", as for any df below the dimension), returns no matrix for n = 0 and stops for the others."
+      },
+      "functions": [
+        "rWishart"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/fuzz1351-distributions-random.json"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-06"
+      },
+      "notes": "",
+      "tags": [
+        "area:random-numbers",
+        "pkg:base-r"
+      ]
+    },
+    {
+      "id": "D1144",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Deliberate differences",
+          "Random numbers"
+        ],
+        "ja": [
+          "意図的な違い",
+          "乱数"
+        ]
+      },
+      "version": "1.35.1",
+      "text": {
+        "en": "- **mvrnorm's check of a nearly singular Sigma with tol below 1e-8** (`mvrnorm`, 1.35.1): it is decided by the sign of eigenvalues of the order of 1e-17, which R's LAPACK and rStats.js round differently, so either may accept a Sigma the other refuses.",
+        "ja": "- (未訳) **mvrnorm's check of a nearly singular Sigma with tol below 1e-8** (`mvrnorm`, 1.35.1): it is decided by the sign of eigenvalues of the order of 1e-17, which R's LAPACK and rStats.js round differently, so either may accept a Sigma the other refuses."
+      },
+      "functions": [
+        "mvrnorm"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "note",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/fuzz1351-distributions-random.json"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-06"
+      },
+      "notes": "",
+      "tags": [
+        "area:random-numbers",
+        "topic:degenerate"
       ]
     },
     {
@@ -6769,6 +7008,54 @@
       ]
     },
     {
+      "id": "D1149",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Deliberate differences",
+          "Data handling"
+        ],
+        "ja": [
+          "意図的な違い",
+          "データの扱い"
+        ]
+      },
+      "version": "1.35.1",
+      "text": {
+        "en": "- **pivotWider's values_fill in a counted column** (`pivotWider` with valuesFn length, 1.35.1): tidyr stops where values_fill cannot be cast to the integer column (\"Can't convert from `fill` <double> to <integer> due to loss of precision\"); rStats.js's columns are numbers, so a fill of −1.5 goes in.",
+        "ja": "- (未訳) **pivotWider's values_fill in a counted column** (`pivotWider` with valuesFn length, 1.35.1): tidyr stops where values_fill cannot be cast to the integer column (\"Can't convert from `fill` <double> to <integer> due to loss of precision\"); rStats.js's columns are numbers, so a fill of −1.5 goes in."
+      },
+      "functions": [
+        "pivotWider"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/fuzz1351-descriptive-pivot.json"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-06"
+      },
+      "notes": "",
+      "tags": [
+        "area:data-frames",
+        "pkg:tidyr"
+      ]
+    },
+    {
       "id": "D0510",
       "kind": "item",
       "section": {
@@ -10868,6 +11155,398 @@
       ]
     },
     {
+      "id": "D1150",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Deliberate differences",
+          "Linear algebra"
+        ],
+        "ja": [
+          "意図的な違い",
+          "線形代数"
+        ]
+      },
+      "version": "1.35.1",
+      "text": {
+        "en": "- **diag without x** (`diag`, 1.35.1): R's diag() with neither x nor nrow stops (argument \"nrow\" is missing); rStats.js's `diag` always takes x (`diag(1, options)` for an identity).",
+        "ja": "- (未訳) **diag without x** (`diag`, 1.35.1): R's diag() with neither x nor nrow stops (argument \"nrow\" is missing); rStats.js's `diag` always takes x (`diag(1, options)` for an identity)."
+      },
+      "functions": [
+        "diag"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/fuzz1351-linalg-fns.json"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-06"
+      },
+      "notes": "",
+      "tags": [
+        "area:linear-algebra",
+        "pkg:base-r",
+        "topic:interface",
+        "topic:missing"
+      ]
+    },
+    {
+      "id": "D1151",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Deliberate differences",
+          "Linear algebra"
+        ],
+        "ja": [
+          "意図的な違い",
+          "線形代数"
+        ]
+      },
+      "version": "1.35.1",
+      "text": {
+        "en": "- **Matrices with no rows** (1.35.1): a matrix of no rows is [] in rStats.js (an array of rows has no column count); R's 0 × k matrix keeps its k columns.",
+        "ja": "- (未訳) **Matrices with no rows** (1.35.1): a matrix of no rows is [] in rStats.js (an array of rows has no column count); R's 0 × k matrix keeps its k columns."
+      },
+      "functions": [],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/fuzz1351-linalg-fns.json"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-06"
+      },
+      "notes": "",
+      "tags": [
+        "area:linear-algebra"
+      ]
+    },
+    {
+      "id": "D1152",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Deliberate differences",
+          "Linear algebra"
+        ],
+        "ja": [
+          "意図的な違い",
+          "線形代数"
+        ]
+      },
+      "version": "1.35.1",
+      "text": {
+        "en": "- **A 1 × 1 matrix with a longer vector** (1.35.1): an error in rStats.js (\"dims do not match\"); R recycles it with a warning that the recycling is deprecated.",
+        "ja": "- (未訳) **A 1 × 1 matrix with a longer vector** (1.35.1): an error in rStats.js (\"dims do not match\"); R recycles it with a warning that the recycling is deprecated."
+      },
+      "functions": [],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/fuzz1351-linalg-fns.json"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-06"
+      },
+      "notes": "",
+      "tags": [
+        "area:linear-algebra",
+        "topic:output",
+        "topic:validation"
+      ]
+    },
+    {
+      "id": "D1153",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Deliberate differences",
+          "Linear algebra"
+        ],
+        "ja": [
+          "意図的な違い",
+          "線形代数"
+        ]
+      },
+      "version": "1.35.1",
+      "text": {
+        "en": "- **qrQy and qrQty of a LAPACK decomposition with a vector** (`qrQy`, `qrQty`; 1.35.1): R returns a one-column matrix (with LINPACK a vector); rStats.js returns a vector for both.",
+        "ja": "- (未訳) **qrQy and qrQty of a LAPACK decomposition with a vector** (`qrQy`, `qrQty`; 1.35.1): R returns a one-column matrix (with LINPACK a vector); rStats.js returns a vector for both."
+      },
+      "functions": [
+        "qrQty",
+        "qrQy"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/check1351-p2-log.md"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-06"
+      },
+      "notes": "",
+      "tags": [
+        "area:linear-algebra",
+        "pkg:base-r"
+      ]
+    },
+    {
+      "id": "D1154",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Deliberate differences",
+          "Linear algebra"
+        ],
+        "ja": [
+          "意図的な違い",
+          "線形代数"
+        ]
+      },
+      "version": "1.35.1",
+      "text": {
+        "en": "- **Rounding at the edges of linear algebra** (`kappa`, `rcond`, `solve`, `lu`, `crossprod` and the products; 1.35.1): the condition number of a numerically singular matrix (1e15 and above) is rounding noise in both (both call it singular above 1/eps); whether the elimination of an exactly singular matrix ends on an exact 0, and so R's warning \"exactly singular\", depends on the rounding of the updates (R's BLAS; rStats.js's pivot may be a rounding error such as 1.5e284 for entries of 4e300); and where a sum of products overflows, Inf or NaN (Inf − Inf) depends on the order of the summation.",
+        "ja": "- (未訳) **Rounding at the edges of linear algebra** (`kappa`, `rcond`, `solve`, `lu`, `crossprod` and the products; 1.35.1): the condition number of a numerically singular matrix (1e15 and above) is rounding noise in both (both call it singular above 1/eps); whether the elimination of an exactly singular matrix ends on an exact 0, and so R's warning \"exactly singular\", depends on the rounding of the updates (R's BLAS; rStats.js's pivot may be a rounding error such as 1.5e284 for entries of 4e300); and where a sum of products overflows, Inf or NaN (Inf − Inf) depends on the order of the summation."
+      },
+      "functions": [
+        "crossprod",
+        "kappa",
+        "lu",
+        "rcond",
+        "solve"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "note",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/fuzz1351-linalg-fns.json"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-06"
+      },
+      "notes": "",
+      "tags": [
+        "area:linear-algebra",
+        "pkg:base-r",
+        "topic:degenerate",
+        "topic:output",
+        "topic:overflow",
+        "topic:platform"
+      ]
+    },
+    {
+      "id": "D1155",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Deliberate differences",
+          "Linear algebra"
+        ],
+        "ja": [
+          "意図的な違い",
+          "線形代数"
+        ]
+      },
+      "version": "1.35.1",
+      "text": {
+        "en": "- **kappa's estimate of a matrix with NA** (`kappa`, 1.35.1): R stops (\"NA/NaN/Inf in foreign function call\"); rStats.js gives NaN or a number.",
+        "ja": "- (未訳) **kappa's estimate of a matrix with NA** (`kappa`, 1.35.1): R stops (\"NA/NaN/Inf in foreign function call\"); rStats.js gives NaN or a number."
+      },
+      "functions": [
+        "kappa"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-fails",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/fuzz1351-linalg-fns.json"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-06"
+      },
+      "notes": "",
+      "tags": [
+        "area:linear-algebra",
+        "pkg:base-r"
+      ]
+    },
+    {
+      "id": "D1156",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Deliberate differences",
+          "Linear algebra"
+        ],
+        "ja": [
+          "意図的な違い",
+          "線形代数"
+        ]
+      },
+      "version": "1.35.1",
+      "text": {
+        "en": "- **prcomp where tol leaves no component** (`prcomp`, 1.35.1): of a one-column or rank-0 matrix R stops (\"length of 'dimnames' [2] not equal to array extent\"); rStats.js gives the components it keeps.",
+        "ja": "- (未訳) **prcomp where tol leaves no component** (`prcomp`, 1.35.1): of a one-column or rank-0 matrix R stops (\"length of 'dimnames' [2] not equal to array extent\"); rStats.js gives the components it keeps."
+      },
+      "functions": [
+        "prcomp"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-fails",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/fuzz1351-linalg-fns.json"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-06"
+      },
+      "notes": "",
+      "tags": [
+        "area:linear-algebra",
+        "pkg:base-r"
+      ]
+    },
+    {
+      "id": "D1157",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Deliberate differences",
+          "Linear algebra"
+        ],
+        "ja": [
+          "意図的な違い",
+          "線形代数"
+        ]
+      },
+      "version": "1.35.1",
+      "text": {
+        "en": "- **expm's Taylor method of order 1** (`expm`, 1.35.1): R is off by 2e-3 (exp(0.3923) is 1.480431, R 1.476904); rStats.js is within 1e-15.",
+        "ja": "- (未訳) **expm's Taylor method of order 1** (`expm`, 1.35.1): R is off by 2e-3 (exp(0.3923) is 1.480431, R 1.476904); rStats.js is within 1e-15."
+      },
+      "functions": [
+        "expm"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-inaccurate",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/fuzz1351-linalg-fns.json"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-06"
+      },
+      "notes": "",
+      "tags": [
+        "area:linear-algebra",
+        "pkg:expm",
+        "topic:r-version"
+      ]
+    },
+    {
       "id": "D0574",
       "kind": "item",
       "section": {
@@ -10982,6 +11661,203 @@
           "topic:validation"
         ]
       }
+    },
+    {
+      "id": "D1158",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Deliberate differences",
+          "Numerical methods"
+        ],
+        "ja": [
+          "意図的な違い",
+          "数値計算"
+        ]
+      },
+      "version": "1.35.1",
+      "text": {
+        "en": "- **Richardson's derivative with r = 1** (`grad`, `jacobian`; 1.35.1): numDeriv stops (\"subscript out of bounds\"); rStats.js returns the central difference.",
+        "ja": "- (未訳) **Richardson's derivative with r = 1** (`grad`, `jacobian`; 1.35.1): numDeriv stops (\"subscript out of bounds\"); rStats.js returns the central difference."
+      },
+      "functions": [
+        "grad",
+        "jacobian"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-fails",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "briefs/check-1.35.1/p2-done.ja.md"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-06"
+      },
+      "notes": "",
+      "tags": [
+        "area:numerical-methods",
+        "pkg:numDeriv"
+      ]
+    },
+    {
+      "id": "D1170",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Deliberate differences",
+          "Numerical methods"
+        ],
+        "ja": [
+          "意図的な違い",
+          "数値計算"
+        ]
+      },
+      "version": "1.35.1",
+      "text": {
+        "en": "- **ode with one time** (`ode`, 1.35.1): deSolve stops (\"'hmax' must be a non-negative value\": no interval to take a step from); rStats.js returns the one row [t, y].",
+        "ja": "- (未訳) **ode with one time** (`ode`, 1.35.1): deSolve stops (\"'hmax' must be a non-negative value\": no interval to take a step from); rStats.js returns the one row [t, y]."
+      },
+      "functions": [
+        "ode"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-fails",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/fuzz1351-numerics-pkg.json"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-06"
+      },
+      "notes": "",
+      "tags": [
+        "area:numerical-methods",
+        "pkg:deSolve",
+        "topic:intervals",
+        "topic:validation"
+      ]
+    },
+    {
+      "id": "D1171",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Deliberate differences",
+          "Numerical methods"
+        ],
+        "ja": [
+          "意図的な違い",
+          "数値計算"
+        ]
+      },
+      "version": "1.35.1",
+      "text": {
+        "en": "- **barylag with a missing node or value** (`barylag`, 1.35.1): pracma stops (\"missing value where TRUE/FALSE needed\"); rStats.js returns NaN where the missing value reaches.",
+        "ja": "- (未訳) **barylag with a missing node or value** (`barylag`, 1.35.1): pracma stops (\"missing value where TRUE/FALSE needed\"); rStats.js returns NaN where the missing value reaches."
+      },
+      "functions": [
+        "barylag"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-fails",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/fuzz1351-numerics-pkg.json"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-06"
+      },
+      "notes": "",
+      "tags": [
+        "area:numerical-methods",
+        "pkg:pracma",
+        "topic:missing"
+      ]
+    },
+    {
+      "id": "D1172",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Deliberate differences",
+          "Numerical methods"
+        ],
+        "ja": [
+          "意図的な違い",
+          "数値計算"
+        ]
+      },
+      "version": "1.35.1",
+      "text": {
+        "en": "- **Root finding on a function of values near 1e-300** (`uniroot`, 1.35.1): the products of their differences in Brent's parabolic step are subnormal or 0, so the path follows their rounding; R and rStats.js stop at points within the requested tol of each other.",
+        "ja": "- (未訳) **Root finding on a function of values near 1e-300** (`uniroot`, 1.35.1): the products of their differences in Brent's parabolic step are subnormal or 0, so the path follows their rounding; R and rStats.js stop at points within the requested tol of each other."
+      },
+      "functions": [
+        "uniroot"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "note",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/fuzz1351-numerics-roots.json"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-06"
+      },
+      "notes": "",
+      "tags": [
+        "area:numerical-methods",
+        "topic:convergence",
+        "topic:overflow"
+      ]
     }
   ]
 }

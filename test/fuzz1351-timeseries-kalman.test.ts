@@ -119,7 +119,7 @@ const KNOWN: KnownFuzz[] = [
   {
     fn: "StructTS",
     when: (c) => rWarns(c, /code = 52 and message .ERROR: (M \.LE\. 0|FACTR \.LT\. 0)/) && constantLoglik(c),
-    reason: "NEW-num-9 (r-bug): where L-BFGS-B refuses its control (\"ERROR: M .LE. 0\" for lmm < 1, \"FACTR .LT. 0\") before evaluating the objective, R's value is memory never set (about 0), and StructTS's loglik is made from it: -0.5 N log(2 pi), the constant alone; rStats.js's is the log-likelihood at the start, where both stop",
+    reason: "D1164 (NEW-num-9, r-bug): where L-BFGS-B refuses its control (\"ERROR: M .LE. 0\" for lmm < 1, \"FACTR .LT. 0\") before evaluating the objective, R's value is memory never set (about 0), and StructTS's loglik is made from it: -0.5 N log(2 pi), the constant alone; rStats.js's is the log-likelihood at the start, where both stop",
   },
   {
     fn: "StructTS",

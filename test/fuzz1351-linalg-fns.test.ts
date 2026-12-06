@@ -307,9 +307,9 @@ const NA_FNS = ["solve", "det", "determinant", "chol", "chol2inv", "qr", "qr.coe
 
 const KNOWN: KnownFuzz[] = [
   // the way the cases are made
-  { fn: "diag", when: (c) => lev(c, "x") === "none" && c.opts.nrow === undefined, reason: "NEW-linalg-1 (the call, not a result): R's diag() without x and nrow stops (argument \"nrow\" is missing); rStats.js's diag always takes x (diag(1, options) here)" },
-  { fn: "diag", when: (c) => nums((c.r.value as { dim?: unknown } | undefined)?.dim)[0] === 0, reason: "NEW-linalg-2 (design): a matrix with no rows is [] in rStats.js (an array of rows has no column count); R's 0 x k matrix has k columns" },
-  { fn: "matrix", when: (c) => nums((c.r.value as { dim?: unknown } | undefined)?.dim)[0] === 0, reason: "NEW-linalg-2 (design): a matrix with no rows is [] in rStats.js (an array of rows has no column count)" },
+  { fn: "diag", when: (c) => lev(c, "x") === "none" && c.opts.nrow === undefined, reason: "D1150 (NEW-linalg-1, the call, not a result): R's diag() without x and nrow stops (argument \"nrow\" is missing); rStats.js's diag always takes x (diag(1, options) here)" },
+  { fn: "diag", when: (c) => nums((c.r.value as { dim?: unknown } | undefined)?.dim)[0] === 0, reason: "D1151 (NEW-linalg-2, design): a matrix with no rows is [] in rStats.js (an array of rows has no column count); R's 0 x k matrix has k columns" },
+  { fn: "matrix", when: (c) => nums((c.r.value as { dim?: unknown } | undefined)?.dim)[0] === 0, reason: "D1151 (NEW-linalg-2, design): a matrix with no rows is [] in rStats.js (an array of rows has no column count)" },
   // NaN in the input
   {
     fn: "lu",
@@ -323,7 +323,7 @@ const KNOWN: KnownFuzz[] = [
       const u = lu(x).U[k]?.[k] ?? NaN;
       return u !== 0 && Math.abs(u) <= 64 * Number.EPSILON * big;
     },
-    reason: "NEW-linalg-15 (both): whether the elimination of an exactly singular matrix ends on an exact 0 depends on the rounding of the updates (R's BLAS); where R's U[k,k] is 0 and warns \"exactly singular\", rStats.js's is a rounding error (1.5e284 for entries of 4e300)",
+    reason: "D1154 (NEW-linalg-15, both): whether the elimination of an exactly singular matrix ends on an exact 0 depends on the rounding of the updates (R's BLAS); where R's U[k,k] is 0 and warns \"exactly singular\", rStats.js's is a rounding error (1.5e284 for entries of 4e300)",
   },
   { fn: "lu", when: (c) => has(c, "na"), reason:"D0573: lu of a matrix with NaN throws (R's factors do not give back the matrix)" },
   ...NA_FNS.map((fn): KnownFuzz => ({ fn, when: (c) => has(c, "na"), reason: "D0571, D0572: NaN in the matrix: LAPACK's and LINPACK's results with NA are not defined; R and rStats.js propagate it differently (each entry NaN or a number by the order of the operations)" })),
@@ -331,24 +331,24 @@ const KNOWN: KnownFuzz[] = [
   { fn: "kappa", when: (c) => c.opts.exact === true && c.opts.norm !== "2" && rError(c, /singular/), reason: "D0290: kappa(exact = TRUE) of an exactly singular matrix with a norm other than 2 stops in R; rStats.js gives Inf" },
   { fn: "kappa", when: (c) => has(c, "na") && c.opts.exact === true && c.opts.norm !== undefined && c.opts.norm !== "2", reason: "D0571, D0572: kappa(exact = TRUE) with a norm other than 2 goes through solve, whose results with NaN are not defined (R NA, rStats.js Inf where its solve finds the matrix exactly singular)" },
   { fn: "kappa", when: (c) => !has(c, "na") && (has(c, "constant") || has(c, "singular")) && has(c, "scaleTiny") && rError(c, /foreign function call/), reason: "UNRESOLVED-linalg-2 (r-fails): R's QR of a rank-deficient matrix of entries near 1e-300 gives NaN, and the estimate then stops (\"NA/NaN/Inf in foreign function call\"); rStats.js scales the matrix first" },
-  { fn: "kappa", when: (c) => has(c, "na") && rError(c, /foreign function call/), reason: "NEW-linalg-7 (r-fails): kappa's estimate on a matrix with NA stops in R (\"NA/NaN/Inf in foreign function call\"); rStats.js gives NaN or a number" },
-  { fn: "kappa", when: (c) => (has(c, "singular") || has(c, "constant")) && (rv1(c) >= 1e15 || rv1(c) === Infinity), reason: "NEW-linalg-6 (r-inaccurate, both): the condition number of a numerically singular matrix (1e15 and above) is rounding noise; R and rStats.js both report it as singular (above 1/eps)" },
-  { fn: "rcond", when: (c) => has(c, "singular") && rv1(c) < 1e-16, reason: "NEW-linalg-6: the reciprocal condition number of a numerically singular matrix (below 1e-16) is rounding noise" },
-  { fn: "prcomp", when: (c) => rError(c, /dimnames/), reason: "NEW-linalg-9 (r-fails): prcomp stops (\"length of 'dimnames' [2] not equal to array extent\") where tol leaves no component of a 1-column or rank-0 matrix; rStats.js gives the components it keeps" },
+  { fn: "kappa", when: (c) => has(c, "na") && rError(c, /foreign function call/), reason: "D1155 (NEW-linalg-7, r-fails): kappa's estimate on a matrix with NA stops in R (\"NA/NaN/Inf in foreign function call\"); rStats.js gives NaN or a number" },
+  { fn: "kappa", when: (c) => (has(c, "singular") || has(c, "constant")) && (rv1(c) >= 1e15 || rv1(c) === Infinity), reason: "D1154 (NEW-linalg-6, r-inaccurate, both): the condition number of a numerically singular matrix (1e15 and above) is rounding noise; R and rStats.js both report it as singular (above 1/eps)" },
+  { fn: "rcond", when: (c) => has(c, "singular") && rv1(c) < 1e-16, reason: "D1154 (NEW-linalg-6): the reciprocal condition number of a numerically singular matrix (below 1e-16) is rounding noise" },
+  { fn: "prcomp", when: (c) => rError(c, /dimnames/), reason: "D1156 (NEW-linalg-9, r-fails): prcomp stops (\"length of 'dimnames' [2] not equal to array extent\") where tol leaves no component of a 1-column or rank-0 matrix; rStats.js gives the components it keeps" },
   { fn: "prcomp", when: (c) => has(c, "scaleHuge") && c.opts["scale."] === true, reason: "D0306: R's scale. overflows (the standard deviations of values near 1e300 are Inf in R)" },
   { fn: "expm", when: (c) => Number(c.opts.order) < 1, reason: "D0442: expm with the methods Taylor, Pade, TaylorO, PadeO throws for an order below 1 (R gives a value)" },
-  { fn: "expm", when: (c) => has(c, "na") && rError(c, /foreign function call/), reason: "NEW-linalg-7 (r-fails): expm's Pade and Taylor methods stop on NA (\"NA/NaN/Inf in foreign function call\"); rStats.js gives NaN" },
-  { fn: "expm", when: (c) => /^Taylor/.test(String(c.opts.method)) && Number(c.opts.order) <= 2, reason: "NEW-linalg-14 (r-inaccurate): expm's Taylor of order 1 is off by 2e-3 (exp(0.3923) is 1.480431, R 1.476904); rStats.js's is within 1e-15" },
+  { fn: "expm", when: (c) => has(c, "na") && rError(c, /foreign function call/), reason: "D1155 (NEW-linalg-7, r-fails): expm's Pade and Taylor methods stop on NA (\"NA/NaN/Inf in foreign function call\"); rStats.js gives NaN" },
+  { fn: "expm", when: (c) => /^Taylor/.test(String(c.opts.method)) && Number(c.opts.order) <= 2, reason: "D1157 (NEW-linalg-14, r-inaccurate): expm's Taylor of order 1 is off by 2e-3 (exp(0.3923) is 1.480431, R 1.476904); rStats.js's is within 1e-15" },
   { fn: "qr.fitted", when: (c) => Number(c.opts.k) < 0, reason: "D0401: k < 0 has no meaning (an error in rStats.js; R gives a value)" },
   ...["+", "-", "*", "/"].map((fn): KnownFuzz => ({
     fn,
     when: (c) => c.r.warnings.some((w) => w.startsWith("Recycling array of length 1")),
-    reason: "NEW-linalg-10 (design): a 1 x 1 matrix with a longer vector is an error in rStats.js (\"dims do not match\"); R recycles it with a warning that the recycling is deprecated",
+    reason: "D1152 (NEW-linalg-10, design): a 1 x 1 matrix with a longer vector is an error in rStats.js (\"dims do not match\"); R recycles it with a warning that the recycling is deprecated",
   })),
   ...["crossprod", "tcrossprod", "%*%"].map((fn): KnownFuzz => ({
     fn,
     when: (c) => has(c, "scaleHuge"),
-    reason: "NEW-linalg-8 (both): where a sum of products overflows, Inf or NaN (Inf - Inf) depends on the order of the summation (R's BLAS; test/linalg.test.ts treats it the same way)",
+    reason: "D1154 (NEW-linalg-8, both): where a sum of products overflows, Inf or NaN (Inf - Inf) depends on the order of the summation (R's BLAS; test/linalg.test.ts treats it the same way)",
   })),
   // numerically singular matrices: decisions by rounding
   { fn: "chol", when: (c) => c.opts.pivot !== true && (has(c, "singular") || has(c, "constant")) && has(c, "scaleTiny"), reason: "UNRESOLVED-linalg-1: chol without pivoting of a positive semi-definite matrix (singular or constant axis, scaled by 1e-300): whether a leading minor is positive is decided by rounding; R and rStats.js decide differently in 2 cases" },

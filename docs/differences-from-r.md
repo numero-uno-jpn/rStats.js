@@ -19,13 +19,13 @@ within them the areas of rStats.js (an entry about several areas stands in its f
 "Related", with the R packages compared and, for the errors of R, the verdict and the reports). Rows that compare
 values give R's value, the true value where it was computed, and rStats.js's.
 
-- [Where R is in error](#r-bug) (76)
-- [Where R fails and rStats.js returns a value](#r-fails) (299)
-- [Where R is inaccurate and rStats.js is closer to the truth](#r-inaccurate) (179)
-- [Deliberate differences](#design-choice) (479)
+- [Where R is in error](#r-bug) (90)
+- [Where R fails and rStats.js returns a value](#r-fails) (329)
+- [Where R is inaccurate and rStats.js is closer to the truth](#r-inaccurate) (197)
+- [Deliberate differences](#design-choice) (513)
 - [Behaviour matched to R](#matched) (47)
-- [Not supported](#unsupported) (30)
-- [Notes](#note) (11)
+- [Not supported](#unsupported) (33)
+- [Notes](#note) (21)
 - [Appendix A: notes and references](#appendix-a)
 - [Appendix B: examples](#appendix-b)
 
@@ -48,6 +48,14 @@ R (or the package) computes a wrong result or uses a wrong formula; rStats.js co
 | D0989 | 1.34.0 | `qbeta(p, 0, 0, lower.tail = FALSE)` | (Beta(0, 0): mass 1/2 at 0 and at 1): R gives the lower-tail answer (0 for p = 0.25); rStats.js the upper-tail quantile (1 for p = 0.25, 0 for p > 1/2). | R: base R; error of R: confirmed; reports: R036 |
 | D1003 | 1.34.1 | psmirnov(exact = FALSE, lower.tail = FALSE) | R gives 0 from z = √(m n / (m + n)) q = 2.4 on (Kolmogorov's limit is 2.0e-5 there, 3.0e-8 at z = 3), while `ks.test`'s asymptotic p-values follow the limit at the same z; below z = 2.2 R's upper tail is right. rStats.js gives the limit. | R: base R; error of R: suspected |
 | D1121 | 1.35.1 | pbirthday with a non-integer number of classes and more people than classes | (`pbirthday`, 1.35.1): R's product 1 − Π(1 − i/c) runs through negative factors and gives Inf (pbirthday(691805, classes = 365.5)); rStats.js gives 1 (a coincidence is certain). | R: base R; error of R: suspected |
+
+<a id="r-bug-descriptive-statistics"></a>
+
+### Descriptive statistics
+
+| Id | Version | Subject | Difference | Related |
+|---|---|---|---|---|
+| D1190 | 1.35.1 | OC curves of attribute charts with a lower limit that is not an integer | (`ocCurves`, 1.35.1): qcc's beta is P(X ≤ UCL) − P(X ≤ LCL − 1) at fractional limits, so it counts floor(LCL) as in control: a count the chart signals (4 below LCL 4.33) is counted as not detected (beta 0.0159 for 0.00257 at p = 0.05, n = 20); rStats.js's in-control counts are ceiling(LCL) to floor(UCL). | R: qcc; error of R: suspected |
 
 <a id="r-bug-data-frames"></a>
 
@@ -129,6 +137,14 @@ R (or the package) computes a wrong result or uses a wrong formula; rStats.js co
 | D0101 |  | `AIC` of a gaussian `glm` with rows of weight 0 | **R:** Inf: the family's `aic` takes log(0) of their weights and counts them in n<br>**rStats.js:** the rows left out of the likelihood (every family): the AIC of the fit without them (5.84 for weights 1, 1, 1, 0) | error of R: confirmed; reports: R022 |
 | D0102 |  | `residuals(glm, "deviance")` without residual degrees of freedom | **R:** 0 for every row, also for a fit that has not converged (deviance 0.34 with residuals 0)<br>**rStats.js:** each row's contribution: their squares sum to the deviance (rounding residue for a converged saturated fit) | R: base R; error of R: confirmed; reports: R023 |
 
+<a id="r-bug-regression"></a>
+
+### Regression
+
+| Id | Version | Subject | Difference | Related |
+|---|---|---|---|---|
+| D1167 | 1.35.1 | Nelder-Mead and CG with maxit 0 or negative | (`optim`, `mle`; 1.35.1): R's par is memory never set (1.36e-312, −1.5e-323, or values left by earlier calls) and its Hessian is taken there; rStats.js takes no step and returns the start, with R's counts, convergence and message. | Numerical methods; R: base R; error of R: suspected |
+
 <a id="r-bug-mixed-models"></a>
 
 ### Mixed models
@@ -171,6 +187,18 @@ R (or the package) computes a wrong result or uses a wrong formula; rStats.js co
 |---|---|---|---|---|
 | D0845 | 1.24.0 | mvt for equivalence tests uses the correlation of the statistics | (R's error not imitated). With `delta` and `side` 0 the statistics are (\|Q − θ₀\| − δ)/SE; near the boundary they behave as s_j (Q_j − θ_j)/SE_j, s_j the sign of Q_j − θ₀, so their correlation is s_i s_j ρ_ij. R uses ρ_ij, the correlation of the estimates; when ρ_ij > 0 and the signs differ this makes its adjusted p values too small (the familywise error rate is not controlled). The two agree when the estimates have one sign (two contrasts of opposite signs: 0.0027574 in R, 0.0025922 in rStats.js). The signs are those of the estimates (a plug-in): near θ₀ they can change with the data, and the p values with them. | R: equivalence; error of R: confirmed; reports: R003 |
 
+<a id="r-bug-multivariate-analysis"></a>
+
+### Multivariate analysis
+
+| Id | Version | Subject | Difference | Related |
+|---|---|---|---|---|
+| D1198 | 1.35.1 | cutree with several k and h also given | (`cutree`, 1.35.1): R's help says k overrides h, but R names the columns by h and stops where their numbers differ ("length of 'dimnames' [2] not equal to array extent"); rStats.js returns the clusters for k. | R: base R; error of R: suspected |
+| D1199 | 1.35.1 | kmeans with algorithm "MacQueen" where squared distances overflow | (`kmeans`, 1.35.1): with ties, an outlier and values near 1e294 R's memory is corrupted (a later gc() stops with "unknown SEXP type"; reported as R068); rStats.js's distances keep their scale. | R: base R; error of R: suspected; reports: R068 |
+| D1208 | 1.35.1 | manova of a response constant within groups on an offset of 1e8 | (`manova`, 1.35.1): R's decision of the residual rank is at the rounding (3 of 35 decisions differ at 1e8) and its statistics where it goes on are garbage (Pillai 1.0000000019, above 1, an F of −2.7e9 and NA p-values); rStats.js stops ("residuals have rank 1 < 2", R's own message) or keeps the rank with finite statistics. | R: base R; error of R: suspected |
+| D1209 | 1.35.1 | lda with a declared level that is empty and a prior for every level | (`lda`, 1.35.1): R keeps the other levels' priors without renormalising them (0.3, 0.2) and fits one discriminant dimension too many (singular values 7.67 and 0.236 where the two-group fit has 9.66); rStats.js renormalises the priors of the non-empty levels. | error of R: suspected |
+| D1211 | 1.35.1 | ca with nd in [0, 1) and caCoord of one dimension | (`ca`, `caCoord`; 1.35.1): R's ca keeps one dimension (its 1:nd is c(1, 0) or 1) and stops with supplementary points ("non-conformable arrays"), where rStats.js keeps none (nd truncated to 0); R's cacoord of a scaled map with one dimension drops the coordinates to a vector and stops ("non-conformable arguments"), where rStats.js returns the one column. | R: ca; error of R: suspected |
+
 <a id="r-bug-time-series"></a>
 
 ### Time series
@@ -189,6 +217,7 @@ R (or the package) computes a wrong result or uses a wrong formula; rStats.js co
 | D0929 | 1.32.0 | structTS with missing values | R's `loglik` is -0.5 (n / N)(sum log F + sum v^2 / F) - 0.5 N log(2 pi), with the first part inflated by n / N (Nile with 3 missing values: -642.118, the Gaussian value -625.528); rStats.js returns the Gaussian log-likelihood (the fitted variances are the same: the objective is R's). Without missing values the two are equal. | R: base R; error of R: suspected; reports: R055 |
 | D0931 | 1.32.0 | Kalman functions and makeArima | R checks nothing (wrong sizes recycle or crash, nit >= 1 has no documented meaning, makeARIMA gives a negative or infinite Pn for a non-stationary AR part and ignores an unknown SSinit). rStats.js: nit must be -1 or 0, the shapes of T, Z, V, a, P and Pn are checked, and makeArima is an error for a non-stationary AR part and an unknown ssInit (both SSinit methods give the same Pn here). | error of R: suspected; reports: R056 |
 | D0933 | 1.32.0 | armaAcf and acf2Ar | R's ARMAacf does not check stationarity (ARMAacf(1.1) is 1.1^k, above 1), returns two values for lag.max = 0 and crashes R for lag.max = 0 with pacf = TRUE; acf2AR accepts sequences that are not positive definite (garbage coefficients). rStats.js: an error for a non-stationary AR part, [1] and an empty pacf for lagMax 0, and an error when a partial autocorrelation reaches 1 in modulus. armaToMa does not check, as R. | error of R: suspected; reports: R057, R058 |
+| D1164 | 1.35.1 | L-BFGS-B refusing its control | (`optim`, `structTS`; 1.35.1): where R's L-BFGS-B stops before evaluating the objective ("ERROR: M .LE. 0" for lmm below 1, "FACTR .LT. 0"), R's value is memory never set (about 0), and StructTS's log-likelihood is made from it (−0.5 N log(2π), the constant alone); rStats.js gives the value at the start, where both stop. | Numerical methods; R: base R; error of R: suspected |
 
 <a id="r-bug-smoothing"></a>
 
@@ -201,6 +230,9 @@ R (or the package) computes a wrong result or uses a wrong formula; rStats.js co
 | D0908 | 1.30.0 | runmed with na.action = "na.omit" | R 4.6.2 returns shifted values and uninitialised memory; rStats.js gives the documented result (the smoother of the values present, at their positions). | error of R: suspected; reports: R049 |
 | D0936 | 1.33.0 | splineDesign | with a negative `derivs`: R silently uses 0; rStats.js: an error. Sparse output (R's `sparse = TRUE`) is not offered. | R: splines; error of R: suspected; reports: R059 |
 | D0938 | 1.33.0 | backSpline of a decreasing spline | R's result is garbage (an NA row first, values like 76 for 3.4); rStats.js inverts it correctly (through y -> -y). For increasing splines R's pieces are reproduced, including its end pieces (a rule found from R's output on 52 data sets). | R: splines; error of R: suspected; reports: R061 |
+| D1219 | 1.35.1 | smooth's kind "3" on three values | (`tukeySmooth`, 1.35.1): R's Tukey end rule reads beyond the vector (`smooth(c(559.78, 18, 12), "3")` gives 54 = 3 × 18 − 2 × 0 at the first end; other runs leave the ends); rStats.js leaves the ends of three values. | R: base R; error of R: suspected |
+| D1220 | 1.35.1 | loess.smooth with evaluation in (0, 1) | (`loessSmooth`, 1.35.1): R returns one x and no y; rStats.js the fit at that x (seq's rounding up). | R: base R; error of R: suspected |
+| D1224 | 1.35.1 | predict of a periodic spline with deriv = −1 | : R ends with "segfault from C stack overflow" (reported as R069); rStats.js's `predictSpline` refuses a deriv outside 0 to 3, as R does for the other kinds ("'deriv' must be between 0 and 3"). | error of R: confirmed; reports: R069 |
 
 <a id="r-bug-linear-algebra"></a>
 
@@ -222,6 +254,9 @@ R (or the package) computes a wrong result or uses a wrong formula; rStats.js co
 | D0913 | 1.31.0 | nlm and nlminb at a non-finite start | R returns the start as the solution (nlm: the largest double as the minimum, code 1; nlminb: objective Inf with convergence 0). rStats.js: an error. | R: base R; error of R: suspected; reports: R050 |
 | D0915 | 1.31.0 | nlminb on an exactly quadratic objective | R reports "false convergence (8)" with convergence 1 although it is at the optimum; rStats.js converges (convergence 0). Also from a start at the minimum of a quadratic: R ends with "function evaluation limit reached without convergence (9)" (convergence 1); rStats.js converges at the start with "both X-convergence and relative convergence (5)" (1.34.0 check). | error of R: suspected; reports: R051 |
 | D0917 | 1.31.0 | constrOptim | convergence 0 when the outer test holds at the last allowed outer iteration (R reports 7, "Barrier algorithm ran out of iterations"); a ci of the wrong length is an error (R recycles it); BFGS or CG without a gradient is an error with a clear message (R: could not find function "grad"). | error of R: suspected; reports: R052 |
+| D1163 | 1.35.1 | nlminb of an objective of size 1e-20 or below | (`nlminb`, 1.35.1): R's PORT ends at the start after one iteration with "both X-convergence and relative convergence (5)"; with abs.tol above 0 rStats.js steps to the minimum and reports absolute function convergence (without abs.tol it also stays at the start). | error of R: suspected |
+| D1168 | 1.35.1 | L-BFGS-B with gradients above 1e154 | (`optim`, 1.35.1): R's line search ends after another number of evaluations than on the same problem scaled below 1e150 (112 against 132), where products of the gradients overflow; rStats.js counts 132 at every scale, with R's par, value, convergence and message. | R: base R; error of R: suspected |
+| D1169 | 1.35.1 | SANN with a negative maxit | (`optim`, 1.35.1): R makes no evaluation but reports maxit (−1) as its count; rStats.js reports 0. | error of R: suspected |
 
 <a id="r-fails"></a>
 
@@ -293,6 +328,10 @@ R stops, returns NA, NaN or Inf, or does not finish where a value exists.
 | D0949 | 1.34.0 | `pmvt` and `qmvt` with a non-integer df | mvtnorm's `pmvt` and `qmvt` take an integer `df` only ("'df' is not an integer"); rStats.js integrates over the chi distribution for any df > 0 (df 5.5 and 7.3: within 3.2e-7 of the integrals computed with R's `integrate()`). | R: mvtnorm |
 | D0961 | 1.34.0 | `qnbinom(0.5, 7.3e306, prob = 0.04)`, `qnbinom(0.5, 5e306, prob = 0.04)`, `qnbinom(0.5, 1e308, mu = 1e308)` (a quantile near the largest double; in R also where size + quantile is below it) | **R:** NaN<br>**rStats.js:** 1.7520000000000002e308, 1.2000000000000001e308 and 1e308: the double at or above the mean (the standard deviation is below 2^-479 of it); where size + quantile overflows, pnbinom is NaN, and the quantile is 4 times that for size / 4 (log p / 4 beyond 1e100 in \|log p\|). Infinity only where the mean is beyond the doubles | R: base R |
 | D1117 | 1.35.1 | Multivariate normal and t probabilities far in the upper tail | (`pmvnorm`, `pmvt`; 1.35.1): mvtnorm returns NaN (with an error estimate NaN and "Normal Completion") for rectangles whose lower limits are all above 5 and upper limits Inf, where the probability is 2.4e-40 (mpmath) or 4.6e-4 for df = 2; rStats.js gives the values. | R: mvtnorm |
+| D1122 | 1.35.1 | The central F density at x = 1e300 with a degree of freedom below 1e-100 | (`df`, 1.35.1): R's log density is −Inf (`df(1e300, 6.1e-117, 4.5e-273, log = TRUE)`; mpmath −1318.574129436); rStats.js gives the value (as D0034). | R: base R |
+| D1123 | 1.35.1 | The noncentral beta density with huge shapes or noncentrality | (`dbeta`, 1.35.1): R is NaN at x = 0 or 1 with a shape of 1e10 or more, where the density is 0 (`dbeta(1, 21.2, 1.2e69, ncp = 52531)`), and at every x with an ncp above 1e100, where the log density is about −ncp (1 − x) / 2 (rStats.js −1.4694e176 at x = 0.75, ncp = 1.18e177); as D0363 and D0036. |  |
+| D1138 | 1.35.1 | extraDistr's Kumaraswamy density where a · b overflows | (`dkumar`, 1.35.1): NaN (`dkumar(c(0, 0.5, 1), 2.59e290, 1.28e131)`), also at 0 where the density is 0 for a > 1; rStats.js gives the values. | R: extraDistr |
+| D1140 | 1.35.1 | extraDistr's triangular distribution function at x = a = c | (`ptriang`, 1.35.1): NaN (0/0, `ptriang(0, 0, 1, 0)`) where the probability is 0; rStats.js 0 (−Inf on the log scale). | R: extraDistr |
 
 <a id="r-fails-random-numbers"></a>
 
@@ -357,6 +396,11 @@ R stops, returns NA, NaN or Inf, or does not finish where a value exists.
 | D0306 |  | `scale(x)` and `prcomp(x)` of the same data, where a deviation from the mean (2e308) overflows | **R:** `scale`: NaN, scale Inf; `prcomp`: an error from svd<br>**rStats.js:** `scale`: [-0.447, ..., 1.789], scale 1.118e308; `prcomp`: sdev 1.118e308, the score that is out of range Inf (computed in the coordinates 2^-k) | Linear algebra |
 | D0981 | 1.34.0 | `processCapability`'s Cpm with a standard deviation of 0 and the centre on target | rStats.js gives (USL − LSL) / (6 · 0) = Inf; R's form of the formula gives 0 / 0 = NaN. | R: qcc |
 | D1022 | 1.34.1 | `hist(4, breaks = "Scott")`, `hist(4, breaks = "FD")` (one value) | **R:** error "missing value where TRUE/FALSE needed" (the width from the standard deviation or the IQR of one value)<br>**rStats.js:** breaks (0, 5): one cell, as `hist(4)` (Sturges) | R: base R |
+| D1183 | 1.35.1 | A c chart with a missing count | (`qcc`, 1.35.1): qcc counts its size as 0 and stops on unequal sizes; rStats.js leaves it out. | R: qcc |
+| D1187 | 1.35.1 | Charts with a missing value where qcc's estimate becomes NA | (`qcc`, `cusum`; 1.35.1): cusum of individual values (qcc's MR estimate NA there; its qcc leaves the missing moving ranges out, as rStats.js), xbar.one with sizes or newsizes (qcc's center, and with std.dev "SD" its sd, NA), and an np chart with unequal sizes (qcc's pooled proportion NA); rStats.js leaves the missing values out. | R: qcc |
+| D1188 | 1.35.1 | processCapability of a chart with a missing value and a target | (`processCapability`, 1.35.1): qcc stops ("missing value where TRUE/FALSE needed"), also with LSL = USL = the target and a standard deviation of 0; rStats.js leaves the missing values out. | R: qcc |
+| D1191 | 1.35.1 | OC curves of a p chart with a count above its size | (`ocCurves`, 1.35.1): qcc stops in its plot ("'x' and 'y' lengths differ", with NaN from the binomial); rStats.js gives the curves of the valid counts. | R: qcc |
+| D1192 | 1.35.1 | mqcc of type T2 with a center, a covariance or newdata given | (`mqcc`, 1.35.1): qcc stops ("'names' attribute must be the same length as the vector"), and the covariance of data near 1e-300 is "exactly singular" in R's solve; rStats.js gives the chart. | R: qcc |
 
 <a id="r-fails-hypothesis-tests"></a>
 
@@ -507,6 +551,9 @@ R stops, returns NA, NaN or Inf, or does not finish where a value exists.
 | D0968 | 1.34.0 | stats4's `profile(fit, which = "name")` | fails with "subscript out of bounds" (only numbers work); `mleProfile` takes names as well as numbers. | R: stats4; reports: R065 |
 | D0983 | 1.34.0 | `nls` on zero-residual data | (the model fits exactly): R's relative-offset convergence criterion cannot be met and R stops ("number of iterations exceeded maximum of 50"); rStats.js returns the exact parameters. | R: base R |
 | D0984 | 1.34.0 | `polr` where R's starting values fail | R starts from a logistic regression of the response beyond its first floor(k/2) levels; where those data are separated and that regression does not converge, R stops ("attempt to find suitable starting values failed") although the ordinal model has a finite maximum (clm fits it). rStats.js fits without a warning. Where that regression converges to fitted probabilities of 0 or 1, both warn "glm.fit: fitted probabilities numerically 0 or 1 occurred" and fit. | R: MASS, ordinal |
+| D1193 | 1.35.1 | Random player effects where the covariates saturate the abilities | (`btm`, `btAbilities`, `qvcalc`; 1.35.1): BTm reports sigma 0.1 (its value without a fit; rStats.js NaN) and BTabilities' variances with it, and fails where x is far from 1 ("the leading minor of order 1 is not positive") or in qvcalc ("no valid set of coefficients has been found"). | R: qvcalc |
+| D1195 | 1.35.1 | Quasi-variances of the abilities of one covariate | (`qvcalc`, 1.35.1): their covariance is of rank 1 and qvcalc stops ("no valid set of coefficients has been found: please supply starting values"); rStats.js returns its least-squares fit. | R: qvcalc |
+| D1196 | 1.35.1 | countsToBinomial of a table of one player | (`countsToBinomial`, 1.35.1): BradleyTerry2 stops ("r > n and repeats.allowed=FALSE"); rStats.js returns no pairs. | R: BradleyTerry2 |
 
 <a id="r-fails-mixed-models"></a>
 
@@ -585,6 +632,7 @@ R stops, returns NA, NaN or Inf, or does not finish where a value exists.
 | D1046 | 1.35.0 | Counterfactuals | (`refGrid`'s `counterfactuals`, 1.35.0): the grid is the G-computation of R's documentation. rStats.js computes it for lmer fits too (R fails: "argument "options" is missing"), and at scales where R's SEs are not finite (a response × 1e300: NaN; a glm covariate × 1e−300: R's SEs Inf, rStats.js's those of the covariate as given). With prior weights the means are R's (the unweighted means of each actual group, the groups weighted by their summed weights) and the SEs the delta-method SEs of those means; R's SEs differ (by 1 % in the example), and the reason was not found. R's SEs were checked against a rule read from its source by an outside reader (the prior-weighted mean of the gradients): it gives R's SEs for the rows of the first counterfactual level of glm fits only. | R: emmeans |
 | D1112 | 1.35.1 | joint tests by a factor of a fit with an empty cell and a covariate at 1e300 | (`jointTests`, 1.35.1): emmeans' joint_tests(by = "B") stops ("factor level [2] is duplicated"); rStats.js gives the table. | R: emmeans |
 | D1114 | 1.35.1 | Counterfactual means of a fit with non-estimable combinations | : R gives NA for every mean and contrast of the grid (the regrid of a grid with an NA row, as D1040), with asymptotic columns; rStats.js gives the estimable ones. | R: base R |
+| D1229 | 1.35.1 | Counterfactual means of an lmer fit | (`emmeans` with counterfactuals, 1.35.1): emmeans stops ("argument \"options\" is missing, with no default"); rStats.js gives them. | R: emmeans |
 
 <a id="r-fails-causal-inference"></a>
 
@@ -603,6 +651,12 @@ R stops, returns NA, NaN or Inf, or does not finish where a value exists.
 | Id | Version | Subject | Difference | Related |
 |---|---|---|---|---|
 | D0709 | 1.11.0 | `isoMDS` | `isoMDS` follows R's iterates, but where R stops away from a minimum rStats.js goes on: on a 3 × 3 grid with tied dissimilarities and on a small one-dimensional example R stops at a stress of 0.0038 and 0.0048 (percent) where rStats.js reaches 0, a perfect monotone fit; on `eurodist` run to a tight tolerance R stops at 5.883548 in a flat valley where rStats.js reaches 5.883535. The configurations then differ from R's. When a configuration distance is 0 (for example a one-dimensional start with two equal values), the gradient is undefined and `isoMDS` returns the start without moving, as R does. | R: base R |
+| D1200 | 1.35.1 | kmeans at 1e300 or 1e-300 | (`kmeans`, 1.35.1): R's squared distances overflow to Inf or underflow to 0, so its clusters empty ("empty cluster: try a better set of initial centers", an error with Hartigan-Wong), its centres are NaN and its sums Inf or NaN; rStats.js's distances keep their scale (as D0684). | R: base R |
+| D1201 | 1.35.1 | cmdscale and the scalings at 1e300 or 1e-300, and configurations of fewer dimensions than k | (`cmdscale`, `isoMDS`, `sammon`; 1.35.1): R's squared distances overflow ("infinite or missing values in 'x'") or underflow to 0 (every eigenvalue 0, "only 0 of the first 2 eigenvalues are > 0"), where rStats.js keeps their scale (as D0684, D0692). Where the configuration has fewer dimensions than k, the next eigenvalue is a rounding of 0 of either sign, so R may keep one column where rStats.js keeps a second of about 1e-14, or the reverse; the eigenvalues, the goodness of fit and the other columns agree. | R: base R |
+| D1203 | 1.35.1 | varimax and promax of loadings of 1e-300 or 1e294 | (`varimax`, `promax`; 1.35.1): R's row lengths, cubes or powers underflow or overflow, and it stops ("infinite or missing values in 'x'", "NA/NaN/Inf in 'x'"), returns NaN loadings or leaves them unrotated; rStats.js rotates them as the same loadings scaled by a power of 2. | R: base R |
+| D1206 | 1.35.1 | cancor, lda and manova of values near 1e300 or 1e308 | : R's cross-products or sums of squares overflow, and its QR stops ("NA/NaN/Inf in foreign function call (arg 1)") or lda stops ("rank = 0: variables are numerically constant"); rStats.js scales each column by a power of 2 first. | R: base R |
+| D1212 | 1.35.1 | The summary of ca of a one-row table | (`caSummary`, 1.35.1): R stops ("subscript out of bounds"); rStats.js gives the tables of no dimension. | R: ca |
+| D1215 | 1.35.1 | mjca on supplementary variables with a subset of categories, a variable of one level or a few rows | (`mjca`, 1.35.1): the ca package stops with internal errors ("subscript out of bounds", "non-conformable arguments", "invalid 'nrow' value", "dim(X) must have a positive length"); rStats.js returns the fit. | R: ca |
 
 <a id="r-fails-time-series"></a>
 
@@ -620,6 +674,8 @@ R stops, returns NA, NaN or Inf, or does not finish where a value exists.
 | Id | Version | Subject | Difference | Related |
 |---|---|---|---|---|
 | D0937 | 1.33.0 | interpSpline | at x scaled by 1e8 or 1e-8: R fails ("system is computationally singular"); rStats.js fits (the natural spline's tridiagonal system). R's `period` (ignored by R) and `ord` (failing in R) are not offered. | R: splines; reports: R060 |
+| D1222 | 1.35.1 | Smoothers and spline bases of data near 1e±300 | (`loess`, `smoothSpline`, `bs`, `ns`, `splineDesign`; 1.35.1): R's loess and smooth.spline stop ("NA/NaN/Inf in foreign function call") or lose the fit, and its bases overflow or underflow ("non-finite knots", NaN, or bases far from those of the unscaled data); rStats.js's fits are exact there and its bases are those of the data divided by the scale (as D0684). | R: base R |
+| D1223 | 1.35.1 | ppr on predictors near 1e±300, and pprPredict with a missing value | (`ppr`, `pprPredict`; 1.35.1): R's SMART Fortran stops ("NA/NaN/Inf in foreign function call"), where rStats.js fits; a missing value in a new row gives NaN for that row in rStats.js, where R stops. | R: base R |
 
 <a id="r-fails-linear-algebra"></a>
 
@@ -642,6 +698,8 @@ R stops, returns NA, NaN or Inf, or does not finish where a value exists.
 | D0304 |  | `prcomp(c(1e308, -1e308, 1e308, -1e308))$sdev` (the singular value overflows) | **R:** Inf<br>**rStats.js:** 1.1547005383792517e308 (the decomposition of the matrix divided by a power of 2) |  |
 | D0307 |  | `determinant(diag(c(1e308, 1e308, 1e-308, 1e-308)), logarithm = FALSE)` | **R:** modulus Inf (the running product overflows)<br>**rStats.js:** 1 (the product keeps a binary exponent apart) |  |
 | D0308 |  | `matrix(c(1e308, 1e308), 1) %*% matrix(c(1e308, -1e308))`, and the off-diagonal entries of `crossprod(x)`, `tcrossprod(x)` for `x <- matrix(c(1e200, 1e200, 1e200, -1e200), 2)` (the products overflow, the sum does not); `matrix(c(1e308, 1e308, 1e-308), 1) %*% c(1e308, -1e308, 1e308)` (the large products cancel; issue #208) | **R:** NaN<br>**rStats.js:** 0; 0.9999999999999999 (the double 1e-308 * 1e308). Such entries are summed again exactly: each product as an integer times a power of 2, summed in BigInt and rounded once (only where the plain sum is not finite) |  |
+| D1155 | 1.35.1 | kappa's estimate of a matrix with NA | (`kappa`, 1.35.1): R stops ("NA/NaN/Inf in foreign function call"); rStats.js gives NaN or a number. | R: base R |
+| D1156 | 1.35.1 | prcomp where tol leaves no component | (`prcomp`, 1.35.1): of a one-column or rank-0 matrix R stops ("length of 'dimnames' [2] not equal to array extent"); rStats.js gives the components it keeps. | R: base R |
 
 <a id="r-fails-numerical-methods"></a>
 
@@ -673,6 +731,13 @@ R stops, returns NA, NaN or Inf, or does not finish where a value exists.
 | D0378 |  | numDeriv's `hessian(function(x) 1e-92 * x[1]^2, 0, method.args = list(eps = 1e200, r = 2))` and `hessian(function(x) 1e-92 * x[1] * x[2] + 0.5e-92 * x[1]^2, c(0, 0), method.args = list(eps = 1e200, r = 2))` (the second difference f(x + h) - 2 f(x) + f(x - h) of finite values near 1e308 overflows) | **R:** NaN<br>**rStats.js:** 2e-92, and 1e-92 on and off the diagonal: only there every term divided by the step(s) before the sum (issue #504) | R: numDeriv |
 | D0379 |  | `uniroot(f, c(1, 2), extendInt = "yes")` with f(1) and f(2) of the same sign whose product underflows (1e-300 (x − 5)) | **R:** "f() values at end points not of opposite sign"<br>**rStats.js:** extended as for other values of the same sign (5) |  |
 | D0914 | 1.31.0 | nlm, nlminb, constrOptim on badly scaled problems | R stops early far from the optimum for a function scaled by 1e-8 or parameters shifted by 1e8 (nlm: (9.99999, 9.99999) for the optimum (1, 2)); rStats.js converges (nlm takes the scale of f from f(x0) when it is below 1, and scales its first secant step to the curvature). | R: base R |
+| D1158 | 1.35.1 | Richardson's derivative with r = 1 | (`grad`, `jacobian`; 1.35.1): numDeriv stops ("subscript out of bounds"); rStats.js returns the central difference. | R: numDeriv |
+| D1159 | 1.35.1 | The "hyman" spline of data that regularize to one point | (`spline`, `splinefun`; 1.35.1): R gives NA (and values such as 1.4e-312 for the derivatives); rStats.js gives the constant and derivatives 0, as for the other methods. | R: base R |
+| D1160 | 1.35.1 | The periodic spline with knots more than about 1.3e154 apart | (`spline`, `splinefun`; 1.35.1): the square of a spacing overflows and R gives Inf, −Inf or NaN; rStats.js gives finite values. | R: base R |
+| D1165 | 1.35.1 | constrOptim whose inner optim makes no step while maximising | (`constrOptim` with maxit 0 and fnscale −1; 1.35.1): R's outer test meets NaN and stops ("missing value where TRUE/FALSE needed"); rStats.js returns the start. | R: base R |
+| D1166 | 1.35.1 | constrOptim with mu = 0 | (`constrOptim`, 1.35.1): R's barrier value is NaN; rStats.js gives 0. | R: base R |
+| D1170 | 1.35.1 | ode with one time | (`ode`, 1.35.1): deSolve stops ("'hmax' must be a non-negative value": no interval to take a step from); rStats.js returns the one row [t, y]. | R: deSolve |
+| D1171 | 1.35.1 | barylag with a missing node or value | (`barylag`, 1.35.1): pracma stops ("missing value where TRUE/FALSE needed"); rStats.js returns NaN where the missing value reaches. | R: pracma |
 
 <a id="r-fails-formulas"></a>
 
@@ -762,6 +827,20 @@ Both give a value; R's loses digits (rounding, approximations, early stopping), 
 | D1116 | 1.35.1 | The bivariate normal at a correlation just below 1 | (`pbvnorm`, 1.35.1): at rho = 1 − 8.2e-11 R gives 0.20688134649787, 9.5e-12 off (mpmath 0.20688134648837963; rStats.js 0.2068813464883797). | R: base R |
 | D1118 | 1.35.1 | qmvnorm and qmvt with maxpts below 1000 and abseps of 0 or below | (`qmvnorm`, `qmvt`; 1.35.1): mvtnorm integrates with its minimum number of points (752 in three dimensions), and its probability at its quantile is 1e-3 off the target, more than its tolerances. | R: mvtnorm |
 | D1119 | 1.35.1 | A two-dimensional t far in the upper tail with a large df | (`pmvt`, 1.35.1): for df 89651, lower limits 5.658 and 6.889 and rho 0.5 mvtnorm gives 3.54e-14 (error 1e-15), where the normal's probability is 1.9151e-14 and the t's can be only a few per mille above it at that df (rStats.js 1.9318e-14). | R: mvtnorm |
+| D1124 | 1.35.1 | Uniform quantiles where one end is 1e15 times the other | (`qunif`, 1.35.1): R's min + p (max − min) cancels: 0 for `qunif(1, -2.5e198, 2.787)`, where rStats.js gives 2.787 (and −1.6e135 and −3.4e-73 in two more cases R gives 0 for); as D0407. | R: base R |
+| D1125 | 1.35.1 | The central t quantile at a log p below −300 | (`qt`, 1.35.1): R loses digits (`qt(-468.0916, 1.66, log.p = TRUE)` R −1.7025e122, mpmath and rStats.js −1.6957486969319e122); as D0193. |  |
+| D1126 | 1.35.1 | The hypergeometric log density near 0 with m or n above 1e10 | (`dhyper`, 1.35.1): R is 4e-6 relative off (`dhyper(1, 412141592897, 7, 1, log = TRUE)`; mpmath and rStats.js −1.69844541792945e-11). |  |
+| D1127 | 1.35.1 | The logistic density with a tiny scale | (`dlogis<code>, 1.35.1): where exp(−&#124;x − location&#124; / scale) underflows but the density, divided by the scale, does not, R gives 0 (</code>dlogis(2.05e-185, 0, 2.41e-188)`; mpmath and rStats.js 9.5767931725e-182); as D0368. | R: base R |
+| D1128 | 1.35.1 | The log-normal distribution function with sdlog 0 or below 1e-15 | (`plnorm`, 1.35.1): R's rounded log q − meanlog decides the side of the point mass (`plnorm(922.41939924003941, 6.827, 0)` R 1, where log q − meanlog is −1.57e-17 and rStats.js gives 0), and for a tiny sdlog R gives 0.5 where the probability is 1 or 8.4e-8188839562352687201473018201778219286817341 (mpmath). | R: base R |
+| D1129 | 1.35.1 | The gamma density with a shape below 1e-100 | (`dgamma`, 1.35.1): R underflows on the way to 0 where its own log density is finite (`dgamma(7.98e-282, 1.45e-120, scale = 9.56e-285)` R 0, its log −463.595033739635; rStats.js e^−463.595). |  |
+| D1130 | 1.35.1 | The Weibull log upper tail where x / scale overflows and the shape is tiny | (`pweibull`, 1.35.1): R gives −Inf where the value is −(x / scale)^shape = −1 (`pweibull(1e300, 2.26e-89, 2.37e-267, lower.tail = FALSE, log.p = TRUE)`). | R: base R |
+| D1131 | 1.35.1 | The central F distribution function with df2 below 1e-100 | (`pf`, 1.35.1): where df1 q / (df1 q + df2) rounds to 1 R gives 1 (`pf(1e300, 16.653, 8.8e-117, log.p = TRUE)` R 0; mpmath at 800 digits and rStats.js −261.0566871132975). | R: base R |
+| D1132 | 1.35.1 | The negative binomial density at 0 with a size below 1e-100 and mu above 1e100 | (`dnbinom`, 1.35.1): R gives 0 (−Inf on the log scale) where the density is (size / (size + mu))^size (log −1.0089864742682863e-196 by mpmath and rStats.js). | R: base R |
+| D1133 | 1.35.1 | The log-normal density where x · sdlog overflows | (`dlnorm`, 1.35.1): R gives 0 and −Inf on the log scale (`dlnorm(1e300, 11.927, 8.99e52, log = TRUE)`; mpmath and rStats.js −813.62493416352314); as D0279. | R: base R |
+| D1134 | 1.35.1 | The gamma quantile with a shape below 1e-100 and a scale above 1 | (`qgamma`, 1.35.1): where the quantile underflows R returns the smallest normal double 2.225e-308 (`qgamma(0.912, 9.28e-158, scale = 1.31e17, lower.tail = FALSE)`; 0 with scale 1); rStats.js 0 (mpmath log q −2.6e157). | R: base R |
+| D1135 | 1.35.1 | extraDistr's inverse gamma distribution function for a large alpha | (`pinvgamma`, 1.35.1): for alpha above 1e15 extraDistr works at the rounded beta / x, whose rounding is up to eps √alpha standard deviations: 0.5 for `pinvgamma(1.28e-243, 1.23e244, 15.67, log.p = TRUE)` where the probability is 1, 0.7 % off at `pinvgamma(5.0577820892055301e-26, 1.98e25)` (R 1.7781e-244, mpmath and rStats.js 1.765456058876596e-244); beta ≤ 0 is an error in rStats.js (as D0142). | R: extraDistr |
+| D1137 | 1.35.1 | extraDistr's inverse gamma quantile with alpha below 1e-100 | (`qinvgamma`, 1.35.1): 1.3 % off or more (`qinvgamma(-363.0, 8.5e-116, 5.3e-284, log.p = TRUE)` R 5.733e-286, mpmath and rStats.js 5.6596523345297122e-286), and 2^1022 = 4.49e307 where the quantile is Inf. | R: extraDistr |
+| D1139 | 1.35.1 | extraDistr's Pareto density for a large a | (`dpareto`, 1.35.1): at x = b the density is a / b, but extraDistr gives 1.3997e15 for a = 1e15 (1.3774e15), 1.17e16 for 1e16 and 1 for 1e20 (`dpareto(0.726, a, 0.726)`); rStats.js a / b. | R: extraDistr |
 
 <a id="r-inaccurate-special-functions"></a>
 
@@ -777,6 +856,8 @@ Both give a value; R's loses digits (rounding, approximations, early stopping), 
 | D0150 |  | `erfinv` of a small argument (pracma's definition through <code>qnorm((1 - &#124;y&#124;) / 2)</code>) | **R:** the relative accuracy of y is lost: `erfinv(1e-10)` off by 8e-8, `erfinv(1e-300)` is −0<br>**rStats.js:** Newton steps on `erf` | R: pracma |
 | D0151 |  | `gammainc` (R's `pgamma(x, a) * gamma(a)`) | **R:** two roundings, and exp of a large log where the product overflows (1e-13 for a = 200)<br>**rStats.js:** the series for x < a with `pow` | R: base R |
 | D0231 |  | `besselY(1e6, -2.75)` | **R:** -2.80307539972648e-5 (1.7e-11 relative; this page had -4.1e-4 before 2026-11-30, not reproduced on R 4.6.2)<br>**rStats.js:** -2.8030753997749413e-5 | error of R: not a bug; reports: R029 |
+| D1145 | 1.35.1 | R's gamma and beta lose up to 1e-13 relative | (`gamma`, `beta`; 1.35.1): gamma above x = 10 and for negative non-integers (its Stirling and reflection steps: `gamma(-29.03)` 1.4e-14, `gamma(163.2)` 5e-14 relative off), beta where a or b is above about 10 or negative; rStats.js is within 3e-16 (as D0052). | R: base R |
+| D1146 | 1.35.1 | pracma's erfcinv where z / 2 is subnormal | (`erfcinv`, 1.35.1): pracma computes it through qnorm(z / 2) and loses digits there; rStats.js keeps them. | R: pracma |
 
 <a id="r-inaccurate-descriptive-statistics"></a>
 
@@ -959,6 +1040,14 @@ Both give a value; R's loses digits (rounding, approximations, early stopping), 
 | D1047 | 1.35.0 | (confounded) rows | (`jointTests`, 1.35.0): rStats.js computes the F of the "(confounded)" row from unrounded F values; R from its F values rounded to 3 decimals (differences up to about 2e−3). Its df2 is, as R's, that of the joint test of the consecutive contrasts of the grid; R rounds df1 and df2 to 2 decimals. With several non-estimable directions the df2 of a term depends on the basis of the null space, which R takes from a singular-value decomposition and rStats.js does not reproduce (67.07 against R's 67.02 in an example). Where R fails ("numbers of columns of arguments do not match": two or more empty cells in some models, a response × 1e−300) and where it gives NaN (× 1e300) rStats.js gives the tests. | R: emmeans |
 | D1109 | 1.35.1 | emmeans with a covariate at 1e±300 | : R's lm, glm and emmeans lose digits (as D0121, D0122, D0839); rStats.js's means and standard errors are its own with the covariate in ordinary units, scaled back. | R: emmeans |
 
+<a id="r-inaccurate-causal-inference"></a>
+
+### Causal inference
+
+| Id | Version | Subject | Difference | Related |
+|---|---|---|---|---|
+| D1176 | 1.35.1 | Covariates near 1e±300 or of 1e8 plus differences of 1e-5 in the propensity models | (`weightit`, `match`, `balTab`; 1.35.1): R's fits lose the covariate (cross products out of range, lost digits: scores of 0.5 or the treated share, or a few digits off); rStats.js rescales each column exactly (as D0719). | R: base R |
+
 <a id="r-inaccurate-time-series"></a>
 
 ### Time series
@@ -970,6 +1059,14 @@ Both give a value; R's loses digits (rounding, approximations, early stopping), 
 | D1034 | 1.34.1 | `arima` (BFGS with optim's default reltol 1e-8) | **R:** stops short of the maximum likelihood: the coefficients 1e-7 to 1e-4 relative off (presidents, lh, LakeHuron, BJsales, WWWusage, lynx, sunspot.year, USAccDeaths, ldeaths, JohnsonJohnson; co2 ARIMA(1,1,1)(0,1,1) 4.8e-4); with `optim.control = list(reltol = 1e-14)` within 2e-6 (co2 8e-6) of rStats.js's. LakeHuron ARIMA(1,1,1): another point, log-likelihood -107.569 (-107.469 with reltol 1e-14)<br>**rStats.js:** the maximum (LakeHuron ARIMA(1,1,1): -107.400, ar 0.498 and ma -0.310 against R's 0.826 and -0.679) | R: base R |
 | D1035 | 1.34.1 | `ar(method = "mle")` | **R:** the optimiser stops short of the maximum: the coefficients 1e-6 to 3.5e-4 relative (lynx) from arima's ML fit of the same order with reltol 1e-14, x.mean off by as much (sunspot.year: 48.63 where the maximum has 49.77); so the AIC of the orders (WWWusage, order 8: 93.5) and the warnings "possible convergence problem: optim gave code = 1" of the orders whose search ran out are not rStats.js's<br>**rStats.js:** the maximum of each order (within 1.4e-6 of arima's tight fit; WWWusage, order 8: AIC 2.28) | R: base R |
 | D1036 | 1.34.1 | `HoltWinters` (L-BFGS-B with optim's default factr 1e7) | **R:** stops short of the minimum SSE: alpha, beta and gamma up to 1e-5 relative off (USAccDeaths; JohnsonJohnson multiplicative), the coefficients up to 1e-4; with `optim.control = list(factr = 10)` USAccDeaths reaches rStats.js's SSE (2e-12), JohnsonJohnson still stops above it (14.3531785277 against 14.3531784803)<br>**rStats.js:** the minimum | R: base R |
+
+<a id="r-inaccurate-linear-algebra"></a>
+
+### Linear algebra
+
+| Id | Version | Subject | Difference | Related |
+|---|---|---|---|---|
+| D1157 | 1.35.1 | expm's Taylor method of order 1 | (`expm`, 1.35.1): R is off by 2e-3 (exp(0.3923) is 1.480431, R 1.476904); rStats.js is within 1e-15. | R: expm |
 
 <a id="r-inaccurate-numerical-methods"></a>
 
@@ -1027,6 +1124,7 @@ rStats.js deliberately differs: interface, defaults, stricter checks, convention
 | D0951 | 1.34.0 | The default `tail` of `qmvnorm` and `qmvt` | is "both.tails"; mvtnorm's is "lower.tail". Kept for compatibility (changing it would change the results of existing calls); pass `tail: "lower.tail"` for R's default. | R: mvtnorm |
 | D0952 | 1.34.0 | `maxpts` of `pmvnorm`, `pmvt`, `qmvnorm` and `qmvt` | is the largest number of points per random shift (12 shifts; the default about 83,000, 1e6 in all); mvtnorm's `maxpts` is the largest number of function values in all (default 25,000). The same number gives rStats.js 12 times the budget. | R: mvtnorm |
 | D1120 | 1.35.1 | pmvt in two dimensions far in the upper tail with maxpts below 1000 | (`pmvt`, 1.35.1; a limitation): for probabilities of 1e-11 to 1e-8 rStats.js's quasi-Monte Carlo with 64 to 100 points a shift misses the small values of the chi factor that carry the tail, and its value and error estimate are too small (3.2e-13 with 7.7e-13 for R's 3.94e-11; with maxpts 1e6 3.52e-11); mvtnorm computes the two-dimensional t exactly. | R: mvtnorm |
+| D1136 | 1.35.1 | extraDistr's quantile functions just outside [0, 1] | (`qkumar`, `qlaplace` and the others, 1.35.1): extraDistr takes −1e-300 (or a log p of 1e-300) as an end of the support (`qkumar(-1e-300, 260.5, 0.0022, lower.tail = FALSE)` 1, `qlaplace(1e-300, -19.4, log.p = TRUE)` Inf), with a warning for some; rStats.js gives NaN, as R's own quantile functions. | R: extraDistr |
 
 <a id="design-choice-random-numbers"></a>
 
@@ -1050,6 +1148,9 @@ rStats.js deliberately differs: interface, defaults, stricter checks, convention
 | D0460 |  | Random generators with parameters that define no distribution | give NaN where R draws or returns 0: `rgamma` and `rweibull` with a negative (or NaN) shape and scale 0, `rlogis` with a negative scale. The uniforms R draws are drawn as well, so the stream after the call is R's. |  |
 | D0461 |  | `setRandomSeed` | refuses a Mersenne-Twister state whose position is negative, not an integer or above 2^31 − 1 (which R's integer `.Random.seed` cannot hold either), or whose words are not 32-bit integers. R takes a negative position as given, and its first draw then reads the position slot itself as a state word. A position of 0 or past 624 regenerates on the next draw, as in R. | R: base R |
 | D0462 |  | `rwilcox` | throws "m + n must be at most 2147483647" where R's allocation of the ranks fails, and "n must be at most 2^24 (16777216)" beyond that n, before drawing: it draws one uniform per rank of the second sample (3.4 s per value at n = 2^24 + 5 before; 13 s at n = 2^24 with m = 1e9). R accepts n up to its integer range (4.8 s per value at n = 1e7). Beyond 2^24 ranks in all (m + n), only the slots that the draws swapped are kept, in a Map, instead of an array of all m + n ranks (up to 8 GB per value before), with the same uniforms and values as the array. | R: base R |
+| D1141 | 1.35.1 | rlogis with a negative scale | (`rlogis`, 1.35.1): R draws location + scale · logit(u), the mirror image, where its dlogis, plogis and qlogis are NaN; rStats.js gives NaN, as its density (the stream of uniforms is the same). |  |
+| D1142 | 1.35.1 | rweibull with scale 0 | (`rweibull`, 1.35.1): R gives 0 whatever the shape, also for shape 0, which defines no distribution; rStats.js gives NaN for a shape that is not positive. | R: base R |
+| D1143 | 1.35.1 | rWishart with df NaN or n not a positive count | (`rWishart`, 1.35.1): R returns NaN matrices for df NaN, and one matrix (using its draws) for n = 0, −1, NA or NaN; rStats.js stops for df NaN ("inconsistent degrees of freedom and dimension", as for any df below the dimension), returns no matrix for n = 0 and stops for the others. | R: base R |
 
 <a id="design-choice-special-functions"></a>
 
@@ -1080,6 +1181,14 @@ rStats.js deliberately differs: interface, defaults, stricter checks, convention
 | D0783 | 1.18.0 | `medianChart` | `medianChart` is not in R: the median chart of ReactiveStat with the JIS factors; unequal group sizes are an error. |  |
 | D0895 | 1.29.0 | xtabs's levels of a string column | are sorted by code point, as the other factors of rStats.js; R sorts them in the locale (different for mixed case and letters outside ASCII). |  |
 | D0940 | 1.33.0 | medpolish | with maxiter 0 runs no iteration (R runs two passes, "1:0"); a missing value with naRm false is a clear error (R: "missing value where TRUE/FALSE needed"); the trace is returned (R prints it). **line**'s iter must be a positive integer (R gives median(y) and slope 0 below 1 and truncates 2.5). | Regression; R: base R |
+| D1148 | 1.35.1 | density with n below 1 | (`density`, 1.35.1): an error in rStats.js ('n' must be a positive number); R estimates on max(n, 512) points and returns ceiling(n) = 1 point. |  |
+| D1180 | 1.35.1 | qcc's confidence level outside (0, 1) | (`qcc` and the other charts, 1.35.1): an error in rStats.js (qcc's help: between 0 and 1); qcc stops below 0 and takes a value above 1 as a number of sigmas (its limits functions' conf, against its help; not so for the np chart), also where limits are given and the level is not used. | R: qcc |
+| D1181 | 1.35.1 | Group sizes below 2 or not integers with a matrix | (`qcc`, `cusum`, `ewma` with sizes or newsizes; 1.35.1): rStats.js stops ("sizes must be positive integers", or "group sizes must be larger than one" where sigma is estimated); qcc reads d2, d3 and c4 there (NA, or the table's value at the integer part: sigma 0 for sizes 3.2). | R: qcc |
+| D1182 | 1.35.1 | k of an xbar.one chart | (`qcc`, 1.35.1): rStats.js's k is the length of the moving ranges of the MR estimate (sd.xbar.one's k; an integer of at least 2, else an error); qcc's qcc() does not use k (the estimate of k = 2 for any k). | R: qcc |
+| D1184 | 1.35.1 | Sizes given as one number | (`qcc`, `qccOverdispersionTest`; 1.35.1, documented): newsizes of p, np and u charts default to sizes when that is one number, newsizes without newdata are not used, and qccOverdispersionTest's size may be one number for all groups; qcc stops ("sample sizes must be given", "dims do not match", "arguments x and size must be vector of same length"). | R: qcc |
+| D1185 | 1.35.1 | Control charts on input without a meaning | (`qcc`, `cusum`, `ewma`, `processCapability`; 1.35.1): a group of an R or xbar chart without values (qcc's range −Inf with warnings; rStats.js NaN, or an error where sigma is estimated), a std.dev below 0 or nsigmas of 0 or below (qcc's ewma takes the absolute value and swaps its limits; its capability indices are NaN or of the wrong sign), cusum of one group (qcc gives two values, 0 and NaN, for the one statistic) and an np chart with a center above a group's size (qcc's probability limits there; rStats.js's NaN): errors or NaN in rStats.js, as D0401. | R: qcc |
+| D1186 | 1.35.1 | cusum and ewma of one value per group with sizes | : rStats.js takes sigma from the methods of individual values (MR by default, SD; the sizes in the standard errors); qcc takes the values as group means of an xbar chart and applies the methods of groups (UWAVE-R by default) to groups of one value (sigma 0). | R: qcc |
+| D1217 | 1.35.1 | lowess with a missing value | (`lowess`, 1.35.1): an error in rStats.js; R returns the input with its NA unsmoothed. | R: base R |
 
 <a id="design-choice-data-frames"></a>
 
@@ -1093,6 +1202,7 @@ rStats.js deliberately differs: interface, defaults, stricter checks, convention
 | D0508 |  | `pivotLonger` and `pivotWider` | return the data frame; tidyr's warnings go to the optional `onWarning` callback (without it, `pivotLonger`'s go to the handler of `setWarningHandler`). A cell that several rows fill is an error in `pivotWider` (tidyr warns and makes a list column): summarise them with `valuesFn`. In `pivotLonger`, names (after `namesTransform`) that give one `".value"` column twice for the same key are an error (tidyr makes a row for each; issue #444). Regular expressions (`namesSep`, `namesPattern`) are JavaScript's. After a zero-width match of `namesSep` the split goes on one character (code point) later, as stringr's `str_split`: `"A😀B"` with `"(?=.)"` gives `""`, `"A"`, `"😀"`, `"B"`; tidyr 1.3.2 on R 4.5.2 (`gregexpr(perl = TRUE)`) goes on inside the UTF-8 bytes of the emoji and gives `""`, `"A"`, `"😀"`, `""`, `""`, `""`, `"B"` (issue #500). | Hypothesis tests; R: tidyr |
 | D0509 |  | `merge` and `cbind` | throw on a duplicated column name, which R allows but an object of columns cannot hold. | Linear algebra |
 | D0649 |  | `subset` | The public API does not include `subset` or `na.action = "fail"`. Filter observations before calling; missing rows are omitted and their count is reported in `warnings` as `<k> cases omitted due to missing values`, following the selected rStats.js API even though R prints this text to standard output. |  |
+| D1149 | 1.35.1 | pivotWider's values_fill in a counted column | (`pivotWider` with valuesFn length, 1.35.1): tidyr stops where values_fill cannot be cast to the integer column ("Can't convert from `fill` <double> to <integer> due to loss of precision"); rStats.js's columns are numbers, so a fill of −1.5 goes in. | R: tidyr |
 
 <a id="design-choice-hypothesis-tests"></a>
 
@@ -1301,6 +1411,7 @@ rStats.js deliberately differs: interface, defaults, stricter checks, convention
 | D0959 | 1.34.0 | `glmnet` at a lambda that does not converge within `maxit` | goes on along the whole path and records each lambda's convergence in `converged`; R's glmnet stops the path at that lambda and warns ("Convergence for kth lambda value not reached after maxit=... iterations; solutions for larger lambdas returned"). That warning is not given, as its condition does not arise. | R: glmnet |
 | D0960 | 1.34.0 | `mleConfint` with a negative variance | (a negative diagonal of the covariance) returns NaN limits with R's warning "NaNs produced"; R's confint stops with an error after its warnings. | R: stats4 |
 | D0969 | 1.34.0 | `mleProfile`'s `maxsteps` | up to `maxsteps` steps of `del` standard errors on each side; R takes its first step on each side as that and then continues with smaller steps (13 points against rStats.js's 5 with maxsteps 2 and del 0.5). The default grid (zmax reached within 100 steps) is the same. | R: stats4 |
+| D1197 | 1.35.1 | Players with no contest | (`btm` with levels, `btAbilities`; 1.35.1): their abilities are not estimable (BTm's coefficients NA); BTabilities gives them variance 0, rStats.js NaN. |  |
 
 <a id="design-choice-mixed-models"></a>
 
@@ -1459,6 +1570,7 @@ rStats.js deliberately differs: interface, defaults, stricter checks, convention
 | D0851 | 1.24.0 |  | 1.23.0 put "Tests are performed on the … scale" before "P values are …-tailed"; the order is now R's. |  |
 | D1045 | 1.35.0 | sigma of contrasts and regridded grids; multLevs | : as R, contrasts and regridded grids have no sigma (a bias adjustment of their back-transformation needs one given). `multLevs` together with `multName` is an error (R renames the first factor, although its help page says `mult.levs` is then ignored); a factor of `multLevs` named as a model variable is an error (R: an empty grid), and so are repeated levels. | R: emmeans |
 | D1110 | 1.35.1 | emmeans with a covariate at 1e8 + x | (1.35.1; a limitation): the grid's covariance is held as an explicit matrix whose entries are 1e16 times the variances of the means, so l'Vl cancels and the standard errors keep only a few digits (in R too, whose lm and glm lose digits there, D0121, D0122, D0839), and rows whose covariate is nearly aliased with the intercept (a relative spread of 2e-8) are not estimable in rStats.js's check. | R: emmeans |
+| D1228 | 1.35.1 | emmeans and emmip options that do not apply | (`emmeans`, `emmipData`; 1.35.1): rStats.js stops on options that do not apply to the fit (mode and rescale but for ordinal fits, multLevs and multName but for multivariate responses, counterfactuals of ordinal or multivariate fits or with nuisance, nesting or regrid) and on a nuisance factor that the formula or by names; emmeans ignores or combines them. rStats.js takes regrid "identity", which emmeans 2.0.4 refuses. | Plot data; R: emmeans, ordinal |
 
 <a id="design-choice-causal-inference"></a>
 
@@ -1497,6 +1609,10 @@ rStats.js deliberately differs: interface, defaults, stricter checks, convention
 | D0757 | 1.16.0 |  | Only the slopes table (as with `confint = TRUE`) and the Johnson-Neyman bounds and flags are returned; the conditional intercepts, the plots and the false discovery rate control are not offered. The moderator is numeric. |  |
 | D0758 | 1.16.0 |  | In 3 or more dimensions the eigenvectors come from the Jacobi method, whose signs differ from LAPACK's (dsyevr's MRRR path, whose signs follow from intermediate quantities): the draws have R's distribution, not R's values. In 1 and 2 dimensions (LAPACK's closed form for 2 × 2, ported) they are R's. `empirical` is not offered; the result always has one row per draw (R returns a vector for `n = 1`). | R: base R |
 | D0759 | 1.16.0 | `moderatedMediation` | So `moderatedMediation` with linear models (the Monte Carlo on all coefficients) agrees with ReactiveStat's R statistically; with a binary mediator or outcome (`mediate` twice) it gives R's values. | R: base R |
+| D1173 | 1.35.1 | Missing covariate values in weightit and balTab | (1.35.1, documented): an error in rStats.js; WeightIt 2.1.0 and cobalt take them ("Missing values are present in the covariates": each method's handling of missingness, and bal.tab's rows for the missing values). | R: WeightIt, cobalt |
+| D1177 | 1.35.1 | trimWeights of a vector with treat of one value | (`trimWeights`, 1.35.1): rStats.js does not use treat beyond its length; WeightIt's trim stops ("The treatment must have at least two unique values."). | R: WeightIt |
+| D1178 | 1.35.1 | mediate with fewer than 2 simulations | (`mediate`, 1.35.1): an error in rStats.js; mediation's bootstrap with sims = 0 returns the point estimates with NA intervals. | R: mediation |
+| D1179 | 1.35.1 | simSlopes and johnsonNeyman on a constant predictor, or with ciWidth or jnAlpha outside (0, 1) | (1.35.1, documented): errors in rStats.js (the predictor's and the interaction's coefficients are aliased); interactions gives NA, or intervals of −Inf or NaN. | R: interactions |
 
 <a id="design-choice-multivariate-analysis"></a>
 
@@ -1528,6 +1644,9 @@ rStats.js deliberately differs: interface, defaults, stricter checks, convention
 | D0708 | 1.11.0 | `isoMDS` | `isoMDS` exposes the Minkowski power `p` and a stress trace. BFGS starts from the identity inverse Hessian in the original coordinates: neither the initial coordinates nor the inverse Hessian is normalized by scale. Its optimization path therefore depends on the starting scale, as R's does; no scale-equivariance guarantee is made. The optimizer was inferred from public R outputs, not translated from MASS source code. | R: MASS |
 | D0710 | 1.11.0 |  | Coordinate signs are oriented deterministically. As with other SVD/MDS methods, sign differences alone do not indicate a different configuration. |  |
 | D0896 | 1.29.0 | princomp's loadings | have each column oriented so that its largest absolute element is positive (as `cmdscale`); R's signs are LAPACK's, so loadings and scores can differ from R's by the sign of a column. | R: base R |
+| D1205 | 1.35.1 | The coefficients of cancor and the scaling of lda | (`cancor`, `lda`; 1.35.1): cancor's coefficient matrices have the columns of the canonical pairs only (R appends the rest of a basis), and each column of lda's scaling has its largest absolute element positive (R's signs are those of its SVD). | R: base R |
+| D1214 | 1.35.1 | mjca with missing values | (`mjca`, 1.35.1): rStats.js drops the rows with a missing value (listed in `omitted`); the ca package keeps them, the missing cell an indicator row of zeros for that variable. | R: ca |
+| D1216 | 1.35.1 | mjca's numerically zero dimensions | (`mjca`, 1.35.1): rStats.js keeps the dimensions whose singular value is above 1e-12 of the largest; the ca package keeps J − Q of them, numerically zero ones (2.2e-16, 5e-9) too, with their arbitrary coordinates. | R: ca |
 
 <a id="design-choice-time-series"></a>
 
@@ -1576,6 +1695,11 @@ rStats.js deliberately differs: interface, defaults, stricter checks, convention
 | D0997 | 1.34.0 | `splineDesign` with all knots equal | is a RangeError ("the knots are all equal: there is no interval on which the B-splines are defined"); R returns rows with the first function 1 and the others 0. | R: splines |
 | D1038 | 1.34.1 | smooth.spline(cv = TRUE) with tied x | (cars): the cross-validation criterion is flat in spar (246.40533 at R's spar 1.478, 246.40528 at rStats.js's 1.449, 246.39695 at 1.2) and the two searches stop at different points (lambda 12219 and 7606; the fits 2e-5 apart). R warns that the cross-validation is doubtful there. | R: base R |
 | D1039 | 1.34.1 | loess with degree 0 | returns no warning. R warns "Chernobyl! trL<k <enp>" with its approximate statistics (the number is its approximate enp) and "degree must be at least 1 for vertex influence matrix" with `statistics = "exact"`: both are about R's own approximations (the interpolation's vertex influence matrix), not about the exact statistics rStats.js computes (D0902), which equal R's exact ones to 1e-12 (1.34.1). | R: base R |
+| D1218 | 1.35.1 | smooth of one value | (`tukeySmooth`, 1.35.1): R returns it without the attribute iter; rStats.js's result has iter. | R: base R |
+| D1221 | 1.35.1 | loess with too few points for the local fits, or degree 0 with the vertex influence matrix | (`loess`, `loessSmooth`; 1.35.1; as D1039): R warns ("span too small. fewer data values than degrees of freedom.", "pseudoinverse used at ...", "degree must be at least 1 for vertex influence matrix") and gives the values of its pseudoinverse (often 0 or NA); rStats.js gives its own least-squares values without those warnings. |  |
+| D1225 | 1.35.1 | backSpline of a back spline | (`backSpline`, 1.35.1): R has no method for a polySpline ("no applicable method for 'backSpline' ..."); rStats.js inverts it as any monotone spline in polynomial form, giving the spline through the original points. |  |
+| D1226 | 1.35.1 | Spline bases with a constant x or an interior knot outside the boundary knots | (`bs`, `ns`, `splineDesign`; 1.35.1; as D0997): for a constant x R places the quantile knots on the boundary with its warnings ("all interior knots match left boundary knot", "'df' was too small; have used 4"), where rStats.js's bs basis is (1, 0, …, 0) per row and its ns stops; an interior knot outside the boundary knots is an error in rStats.js's ns, where R returns a basis (or stops with "NA/NaN/Inf in foreign function call"). | R: base R |
+| D1227 | 1.35.1 | A missing value in the data of an interpolating spline or splineDesign | (`interpSpline`, `periodicSpline`, `splineDesign`; 1.35.1): an error in rStats.js ("missing values in object", "missing values in 'knots' or 'x'"); R fits with NA coefficients or NA rows. |  |
 
 <a id="design-choice-plot-data"></a>
 
@@ -1614,6 +1738,10 @@ rStats.js deliberately differs: interface, defaults, stricter checks, convention
 | D0571 |  | `chol` | propagates NaN on the diagonal instead of failing (R's OpenBLAS does the same; the reference `dpotf2` stops). With `pivot: true`, a rank-deficient matrix returns `rank` instead of a warning (the trailing submatrix is zeroed, as in R 4.6). |  |
 | D0572 |  | `solve` | with NaN or Inf in the matrix solves without the condition check (LAPACK 3.12's `dgecon` returns an error that R ignores); `rcond` of the same matrix throws. |  |
 | D0573 |  | `lu` | of a matrix with NaN or an infinite value throws "the matrix contains NaN or infinite values", as `svd`, `qr` and `eigen` do. `Matrix::lu` (LAPACK's `dgetrf`) returns factors with NaN or infinite values, which need not give back the matrix: for `matrix(c(Inf, 1, 2, 3), 2)` the multiplier 1 / Inf is 0, so P L U has NaN (0 × Inf) where the matrix has 1. | R: Matrix |
+| D1150 | 1.35.1 | diag without x | (`diag`, 1.35.1): R's diag() with neither x nor nrow stops (argument "nrow" is missing); rStats.js's `diag` always takes x (`diag(1, options)` for an identity). | R: base R |
+| D1151 | 1.35.1 | Matrices with no rows | : a matrix of no rows is [] in rStats.js (an array of rows has no column count); R's 0 × k matrix keeps its k columns. |  |
+| D1152 | 1.35.1 | A 1 × 1 matrix with a longer vector | : an error in rStats.js ("dims do not match"); R recycles it with a warning that the recycling is deprecated. |  |
+| D1153 | 1.35.1 | qrQy and qrQty of a LAPACK decomposition with a vector | (`qrQy`, `qrQty`; 1.35.1): R returns a one-column matrix (with LINPACK a vector); rStats.js returns a vector for both. | R: base R |
 
 <a id="design-choice-numerical-methods"></a>
 
@@ -1627,6 +1755,8 @@ rStats.js deliberately differs: interface, defaults, stricter checks, convention
 | D0916 | 1.31.0 | nlm's hessian | forward second differences with the step (10^-ndigit)^(1/3) max(\|x_i\|, typsize_i) as R, but with \|x_i\| where R takes the signed x_i (R's step at a negative coordinate falls back to typsize). | R: base R |
 | D0918 | 1.31.0 | polyroot | the eigenvalues of the companion matrix (with the variable scaled by a power of two and Newton polishing) instead of Jenkins and Traub's algorithm: the same roots, sorted by modulus then argument (R's order is its algorithm's, roughly by modulus); complex coefficients are not accepted. | R: base R |
 | D0998 | 1.34.0 | `ties: "ordered"` in `approx`, `spline` and `splinefun` | `approx` takes R's values at and around tied x; x out of order is an error (R assumes the order and returns what its search finds); in `spline` and `splinefun` tied x are an error (R gives NaN or Inf everywhere). R's list form `ties = list("ordered", f)` is not provided (`ties` is a string or a function). | R: base R |
+| D1161 | 1.35.1 | nlm with typsize or fscale 0 or below | (`nlm`, 1.35.1): R uses them (its gradient test passes at the start, code 1 after 0 iterations, or its steps follow the negative sizes); rStats.js takes typsize 1 and its default fscale there, as for no value. | R: base R |
+| D1162 | 1.35.1 | nlm's check of an analytic gradient | (`nlm`, 1.35.1): rStats.js does not compare a given gradient with finite differences; R's check.analyticals stops with "probable coding error in analytic gradient" where they disagree (at 1e8, say). | R: base R |
 
 <a id="design-choice-formulas"></a>
 
@@ -1645,6 +1775,7 @@ rStats.js deliberately differs: interface, defaults, stricter checks, convention
 |---|---|---|---|---|
 | D0399 |  | NA is represented by NaN | R tells `NA` from `NaN` (for example `table` and `unique` count them apart); rStats.js has one `NaN`. |  |
 | D0402 |  | Computation limits | A call that would allocate more than 2^24 values in one array, or run for more than about 10 seconds, throws a RangeError before it allocates or computes (exact tests suggest `exact: false`); R computes most of these however long they take, or runs out of memory. The bounds are listed in [performance.md](performance.md#limits) and described with R's behaviour under [Hypothesis tests](#design-choice-hypothesis-tests) and [Random numbers](#design-choice-random-numbers) below. | R: base R |
+| D1147 | 1.35.1 | skewness, kurtosis, meanAD and modes drop missing values | (1.35.1, documented): DescTools' Skew, Kurt, MeanAD and Mode (na.rm = FALSE by default) return NA (`Skew(c(0, NA, 0, 3.8e294))`, `Mode(c(1, 1, 2, NA))`); with nothing left rStats.js's type 2 stops as e1071 ("Need at least 3 complete observations."). | R: DescTools, e1071 |
 
 <a id="matched"></a>
 
@@ -1899,6 +2030,7 @@ Features of R that rStats.js does not offer.
 | D0843 | 1.23.0 | Not offered | `fac.reduce`, `weights = "show.levels"`, a formula or function name in `cov.reduce` (functions are accepted) and `contr` (use a two-sided formula or `contrast`). (Equivalence tests, nesting and `exclude`/`include` were added in 1.24.0; `bias.adjust`, counterfactuals, two-sided specs, `mult.levs`, the `(confounded)` rows of joint tests and the comparison arrows of `plot(emm, comparisons = TRUE)` (`emmPlotData`'s `comparisons`) in 1.35.0: D1044 to D1049.) Multivariate responses are manova fits (rStats.js has no matrix response in lm). Since 1.34.1 a term with a non-estimable part is tested on its estimable part (note `e`), as R. | Plot data |
 | D1111 | 1.35.1 | emmeans of a multivariate lm with fewer residual degrees of freedom than responses | : rStats.js's multivariate fit is manova's, which needs residuals of full rank; R's lm(cbind()) gives the grid. | R: emmeans |
 | D1113 | 1.35.1 | joint tests with by where the empty cells nest a factor in the by variable | (`jointTests`, 1.35.1): rStats.js stops ("'by' is not supported with nested factors"); R gives the table. | R: base R |
+| D1230 | 1.35.1 | A covariate kept as a factor that is nested in the other factors | (`emmeans` with covKeep, 1.35.1): emmeans detects that x is nested in A:B (each value in one cell) and averages over each cell's own values; rStats.js averages over all values (3.1946 against 3.1453). | R: emmeans |
 
 <a id="unsupported-causal-inference"></a>
 
@@ -1907,6 +2039,15 @@ Features of R that rStats.js does not offer.
 | Id | Version | Subject | Difference | Related |
 |---|---|---|---|---|
 | D0732 | 1.13.0 |  | Only the design `svydesign(ids = ~1, weights)` (no clusters, strata or finite population corrections). The covariates are given as a matrix (no formula). The quasi family is not available. AIC is not given (R gives NA). | R: base R |
+| D1174 | 1.35.1 | weightit's links | : method cbps takes the links logit and probit, ipt logit only; WeightIt takes cauchit and cloglog too. | R: WeightIt |
+
+<a id="unsupported-multivariate-analysis"></a>
+
+### Multivariate analysis
+
+| Id | Version | Subject | Difference | Related |
+|---|---|---|---|---|
+| D1213 | 1.35.1 | mjca's lambda "JCA" | (`mjca`, 1.35.1): joint correspondence analysis (an iterative fit of the Burt matrix's off-diagonal blocks) is not available; the ca package fits it. | R: ca |
 
 <a id="unsupported-plot-data"></a>
 
@@ -1966,6 +2107,22 @@ Background, not a difference by itself.
 |---|---|---|---|---|
 | D0115 |  | `pchisq` and `pf` with a huge noncentrality (1e13 and more) far from the quantile | **R:** 0 and 1, correct (but R does not converge near the centre of such a distribution)<br>**rStats.js:** 0 and 1 (a Chernoff bound decides); near the centre not supported |  |
 
+<a id="note-random-numbers"></a>
+
+### Random numbers
+
+| Id | Version | Subject | Difference | Related |
+|---|---|---|---|---|
+| D1144 | 1.35.1 | mvrnorm's check of a nearly singular Sigma with tol below 1e-8 | (`mvrnorm`, 1.35.1): it is decided by the sign of eigenvalues of the order of 1e-17, which R's LAPACK and rStats.js round differently, so either may accept a Sigma the other refuses. |  |
+
+<a id="note-descriptive-statistics"></a>
+
+### Descriptive statistics
+
+| Id | Version | Subject | Difference | Related |
+|---|---|---|---|---|
+| D1189 | 1.35.1 | A specification limit at the center of the chart to rounding | (`processCapability`, 1.35.1): the indices are differences of a few ulps, so they differ (qcc's center of equal values near 1e294 is one ulp above the value: its Cp_u −3.8e275 for rStats.js's 0). | R: qcc |
+
 <a id="note-hypothesis-tests"></a>
 
 ### Hypothesis tests
@@ -1991,6 +2148,7 @@ Background, not a difference by itself.
 |---|---|---|---|---|
 | D0986 | 1.34.0 | A non-unique quantile regression solution | ("Solution may be nonunique" in both): the simplex methods may stop at different vertices of the optimal set, with the same objective. In the nid refit of three points at tau − h (below 1/3) R stops at (0.5, 0.7) and rStats.js at (−0.7, 1.3), so the intercept's standard error of `rqSummary` for n = 3 differs from R's. | R: quantreg |
 | D0999 | 1.34.0 | The count in "n non-positive fis" | (`se: "nid"`) can differ from R's by the rows at which both refits (tau − h and tau + h) pass through the same point: the difference of their fits is 0 in exact arithmetic and a few 1e-17 in double, and R counts such a row or not by the sign of its rounding; rStats.js counts it (the exact value). The sparsities, and so the standard errors, agree. | R: quantreg |
+| D1194 | 1.35.1 | Abilities of a covariate near 1e8 with differences about 1 | (`btAbilities`, `qvcalc`; 1.35.1): the contrasts' variances V_ii + V_jj − 2V_ij, with V_ii about 1e16 var(β), cancel in both; qvcalc stops where one is not positive, rStats.js gives the values of the same cancellation. | R: qvcalc |
 
 <a id="note-mixed-models"></a>
 
@@ -2008,6 +2166,24 @@ Background, not a difference by itself.
 |---|---|---|---|---|
 | D0987 | 1.34.0 | An unbounded likelihood | (one uncensored observation in `tobit` or `survreg`, the others censored on one side): both warn "Ran out of iterations and did not converge"; R runs its 30 iterations, rStats.js stops where no Newton step can be formed, so the estimates (where each stops) differ. | Regression; R: AER, survival |
 
+<a id="note-causal-inference"></a>
+
+### Causal inference
+
+| Id | Version | Subject | Difference | Related |
+|---|---|---|---|---|
+| D1175 | 1.35.1 | A degenerate weighting | (`weightit`, 1.35.1): where R's own optimiser does not converge, the scores reach 0 or 1 or the weights are all equal, the scores at the bounds depend on where each optimiser stops (rStats.js solves the conditions by Newton's method), and R adds warnings of its optimisers (rootSolve's dgefa and steady-state). | R: base R |
+
+<a id="note-multivariate-analysis"></a>
+
+### Multivariate analysis
+
+| Id | Version | Subject | Difference | Related |
+|---|---|---|---|---|
+| D1204 | 1.35.1 | varimax of loadings whose rows all point within 1e-4 radians of one direction | (`varimax`, 1.35.1): the criterion is flat to rounding (its terms cancel), so the rotation is not determined and R's and rStats.js's iterations end at different rotations. | R: base R |
+| D1207 | 1.35.1 | Directions that the data do not determine | (`prcomp`, `cancor`, `ca`, `mjca`; 1.35.1): coordinates of nearly equal or zero singular values, tables on an offset of 1e8 (departures from independence of 1e-8 of the counts), a canonical correlation of 0 to rounding or two equal ones: rStats.js agrees with R within the perturbation bound of each dimension (1e-8 or 1e-14 times the first singular value over the gap of its own), and where a direction is not determined at all (any rotation within a pair) the coefficients differ. | Linear algebra; R: ca |
+| D1210 | 1.35.1 | lda with no more within-group degrees of freedom than variables | (`lda`, also with CV; 1.35.1): the within-group covariance is singular or nearly so, and R's fits (its collinearity warning, NaN posteriors of CV) and rStats.js's ("appear to be constant within groups") differ. | R: base R |
+
 <a id="note-time-series"></a>
 
 ### Time series
@@ -2016,6 +2192,7 @@ Background, not a difference by itself.
 |---|---|---|---|---|
 | D0972 | 1.34.0 | `tsoutliers` and `tsclean` in seasonal series | the series is seasonally adjusted only when the strength of seasonality of its robust MSTL, 1 − Var(remainder) / Var(data − trend), is at least 0.6, and smoothed as it is otherwise, as forecast does (from 1.34.1; before, rStats.js always adjusted and flagged points that R, rightly, does not: USAccDeaths with months 10, 40 and 41 scaled, where the strength is 0.41 to 0.50). Still unresolved: with months 10 and 40 flagged the replacements are 7e-8 and 8.3e-6 relative from R's (to 1e-12 with 10, 40 and 41), and `tsclean` of that series with missing values (`replaceMissing: false`) is 3.3e-3 relative from R's. | R: forecast |
 | D0995 | 1.34.0 | `boxCoxLambda` of a constant series with `method: "loglik"` | the residual sums of squares are rounding residue, so the maximum on the grid is an accident (R −0.6, rStats.js −0.8). | R: forecast |
+| D1202 | 1.35.1 | A perfect fit of sammon or isoMDS | : R's stress is its rounding (1e-14 where rStats.js has 0); the configurations agree to 1e-6. | R: base R |
 
 <a id="note-smoothing"></a>
 
@@ -2024,6 +2201,22 @@ Background, not a difference by itself.
 | Id | Version | Subject | Difference | Related |
 |---|---|---|---|---|
 | D0906 | 1.30.0 | loess's interpolated surface with small cells dominated by ties | (floor(n span cell) <= 3, e.g. cars with span 0.3): R's vertices there were not found and the fit differs (0.8 for that example); from 4 points per cell on it is R's. | R: base R |
+
+<a id="note-linear-algebra"></a>
+
+### Linear algebra
+
+| Id | Version | Subject | Difference | Related |
+|---|---|---|---|---|
+| D1154 | 1.35.1 | Rounding at the edges of linear algebra | (`kappa`, `rcond`, `solve`, `lu`, `crossprod` and the products; 1.35.1): the condition number of a numerically singular matrix (1e15 and above) is rounding noise in both (both call it singular above 1/eps); whether the elimination of an exactly singular matrix ends on an exact 0, and so R's warning "exactly singular", depends on the rounding of the updates (R's BLAS; rStats.js's pivot may be a rounding error such as 1.5e284 for entries of 4e300); and where a sum of products overflows, Inf or NaN (Inf − Inf) depends on the order of the summation. | R: base R |
+
+<a id="note-numerical-methods"></a>
+
+### Numerical methods
+
+| Id | Version | Subject | Difference | Related |
+|---|---|---|---|---|
+| D1172 | 1.35.1 | Root finding on a function of values near 1e-300 | (`uniroot`, 1.35.1): the products of their differences in Brent's parabolic step are subnormal or 0, so the path follows their rounding; R and rStats.js stop at points within the requested tol of each other. |  |
 
 <a id="appendix-a"></a>
 

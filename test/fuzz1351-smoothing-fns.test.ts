@@ -69,7 +69,7 @@ const rWarns = (c: FuzzCase, re: RegExp): boolean => c.r.warnings.some((w) => re
 const KNOWN: KnownFuzz[] = [
   {
     fn: "lowess", when: (c) => anyNaN(c.input.x) || anyNaN(c.input.y),
-    reason: "NEW-smooth-1 (design): lowess stops on a missing value; R returns the input with its NA unsmoothed (experiments/check1351-p2c-smooth-probe1.R)",
+    reason: "D1217 (NEW-smooth-1, design): lowess stops on a missing value; R returns the input with its NA unsmoothed (experiments/check1351-p2c-smooth-probe1.R)",
   },
   {
     fn: "smoothEnds", when: (c) => nums(c.input.y).length < 3 || Number(c.input.k) > nums(c.input.y).length,
@@ -77,25 +77,25 @@ const KNOWN: KnownFuzz[] = [
   },
   {
     fn: "smooth.stats", when: (c) => nums(c.input.x).length === 1,
-    reason: "NEW-smooth-2 (design): one value: R's smooth returns it without the attribute iter; rStats.js's result has iter",
+    reason: "D1218 (NEW-smooth-2, design): one value: R's smooth returns it without the attribute iter; rStats.js's result has iter",
   },
   { fn: "smooth.stats", when: (c) => c.r.value !== undefined && "changed" in (c.r.value as object), reason: "D0907: R's flag of a changed S step" },
   {
     fn: "smooth.stats", when: (c) => c.opts.kind === "3" && nums(c.input.x).length === 3 && (c.opts.endrule ?? "Tukey") === "Tukey",
-    reason: "NEW-smooth-7 (r-bug): kind \"3\" on three values: R's Tukey end rule reads beyond the vector (smooth(c(559.78, 18, 12), \"3\") gives 54 = 3 x 18 - 2 x 0 at the first end; other runs leave the ends, experiments/smooth130-tukey.json n3); rStats.js leaves the ends of three values",
+    reason: "D1219 (NEW-smooth-7, r-bug): kind \"3\" on three values: R's Tukey end rule reads beyond the vector (smooth(c(559.78, 18, 12), \"3\") gives 54 = 3 x 18 - 2 x 0 at the first end; other runs leave the ends, experiments/smooth130-tukey.json n3); rStats.js leaves the ends of three values",
   },
   { fn: "runmed", when: (c) => c.opts["na.action"] === "na.omit" && anyNaN(c.input.x), reason: "D0908: runmed with na.action = \"na.omit\"" },
   {
     fn: "loess.smooth", when: (c) => Number(c.opts.evaluation) > 0 && Number(c.opts.evaluation) < 1,
-    reason: "NEW-smooth-3 (r-bug): loess.smooth with evaluation in (0, 1) returns one x and no y; rStats.js the fit at that x (seq's rounding up)",
+    reason: "D1220 (NEW-smooth-3, r-bug): loess.smooth with evaluation in (0, 1) returns one x and no y; rStats.js the fit at that x (seq's rounding up)",
   },
   {
     fn: "loess.smooth", when: (c) => rWarns(c, /span too small|pseudoinverse used|all data on boundary/),
-    reason: "NEW-smooth-4 (design, D1039's kind): too few points for the local fits: R warns (\"span too small. fewer data values than degrees of freedom.\", \"pseudoinverse used at ...\", \"all data on boundary of neighborhood. make span bigger\") and its values are of its pseudoinverse (often 0); rStats.js gives no such warning and the least-squares values of its pseudoinverse",
+    reason: "D1221 (NEW-smooth-4, design, D1039's kind): too few points for the local fits: R warns (\"span too small. fewer data values than degrees of freedom.\", \"pseudoinverse used at ...\", \"all data on boundary of neighborhood. make span bigger\") and its values are of its pseudoinverse (often 0); rStats.js gives no such warning and the least-squares values of its pseudoinverse",
   },
   {
     fn: "loess.smooth", when: (c) => has(c, "scaleHuge") || has(c, "scaleTiny"),
-    reason: "NEW-smooth-5 (r-fails): y near 1e±300: R's loess stops (\"NA/NaN/Inf in foreign function call\") or loses the fit; rStats.js's fits are exact there",
+    reason: "D1222 (NEW-smooth-5, r-fails): y near 1e±300: R's loess stops (\"NA/NaN/Inf in foreign function call\") or loses the fit; rStats.js's fits are exact there",
   },
   { fn: "loess.smooth", when: (c) => has(c, "ties"), reason: "D0906: loess's interpolated surface with small cells dominated by ties" },
   {
