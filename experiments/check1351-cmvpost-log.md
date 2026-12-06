@@ -91,3 +91,21 @@ CHANGELOG (results that change): predictRmaMv without newmods on a model with mo
 was an error), and on an intercept-only model one prediction per inner level given; confintRmaMv and profileRmaMv
 refuse a component the model lacks or a number outside 1 to the count with metafor's errors (they returned values);
 profileRmaMv's default range for an estimate of 0 is 0 to 0.1.
+
+## P4 (session 60, 2026-12-06): UNRESOLVED-Cmv-1 explained (NEW-Cmv-10)
+
+- Case 655 (CS on the 4 inner levels, mods ~ xm, the outlier 134.4 in study 2), rStats.js alone (no R run): the
+  profile of tau2 is -0.049 at 800, -1.176 at 1200, -1.907 at 1399.9, -0.310 at 1600, -0.754 at 1800, -1.921 at
+  2288.6 (relative to the fit's ll).
+- First guess, a refit landing on another local optimum of rho: refits from rho at a quarter and three quarters of its
+  range besides the fit's value changed nothing (the change was not kept).
+- The likelihood with both fixed (tau2, rho), relative to the fit's maximum: at tau2 1000, rho -0.3 -1.090, -0.33
+  -0.694, -0.333 +0.136, -0.3333 +0.316, -0.33333 +0.196, -1/3 +0.171; at tau2 727 (the estimate), rho -0.3333 -0.693.
+  So the likelihood rises sharply near CS's bound rho = -1/(J - 1) = -1/3 (the studies' random effects summing to 0)
+  and exceeds the fit's maximum there: the fit (R's and rStats.js's, the same tau2 726.96) is a local maximum, and the
+  refits at a fixed tau2 reach that narrow ridge or not, which makes the profile jump (1600) and the upper bounds
+  different crossings (R 1399.9, rStats.js 2288.6).
+- Not changed: finding the ridge would need a search along the bound that neither metafor nor rStats.js makes (metafor
+  takes rho beyond -1/3 while M is positive definite, NEW-Cmv-5), for data made by an outlier. The KNOWN entry is now
+  NEW-Cmv-10 (both: a local maximum). P6: NEW-Cmv-10 in the differences database (both reach the same local maximum;
+  the profile and confint far from it depend on the ridge).

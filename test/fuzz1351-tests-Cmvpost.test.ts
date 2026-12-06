@@ -170,7 +170,7 @@ const KNOWN: KnownFuzz[] = [
   {
     fn: "confint.rma.mv",
     when: (c) => !farFromOne(c) && (c.axes ?? []).includes("outlier") && c.r.error === undefined,
-    reason: "UNRESOLVED-Cmv-1: an outlier and a large tau2 (case 655): the refits at a fixed tau2 land on different optima of rho (rStats.js's profile: -1.907 at 1399.9, -0.754 at 1800), and the two upper bounds are different crossings (R 1399.9, rStats.js 2288.6) (check: the outlier axis)",
+    reason: "NEW-Cmv-10 (both: a local maximum; was UNRESOLVED-Cmv-1, explained in 1.35.1 P4, experiments/check1351-cmvpost-log.md): an outlier and a large tau2 (case 655, CS on 4 inner levels): the likelihood rises sharply near CS's bound rho = -1/3, where it exceeds the fit's maximum (by 0.32 at tau2 1000, rho -0.3333); R's and rStats.js's fit are the same local maximum (tau2 727, rho -0.04), and the refits at a fixed tau2 reach that ridge or not (rStats.js's profile: -1.907 at 1399.9, -0.310 at 1600), so the two upper bounds are different crossings (R 1399.9, rStats.js 2288.6) (check: the outlier axis)",
   },
   {
     fn: "profile.rma.mv",
