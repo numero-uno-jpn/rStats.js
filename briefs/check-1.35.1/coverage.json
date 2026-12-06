@@ -418,9 +418,9 @@
   "values": 1861,
   "uncoveredValues": 261,
   "pairs": 451975,
-  "uncoveredPairs": 90548,
+  "uncoveredPairs": 90471,
   "triples": 175090,
-  "uncoveredTriples": 63903,
+  "uncoveredTriples": 63882,
   "axisGaps": 3271,
   "functionsWithAxisGaps": 567
  },
@@ -601,9 +601,9 @@
    "values": 989,
    "uncoveredValues": 102,
    "pairs": 169689,
-   "uncoveredPairs": 49972,
+   "uncoveredPairs": 49895,
    "triples": 54730,
-   "uncoveredTriples": 21620,
+   "uncoveredTriples": 21599,
    "axisGaps": 1329,
    "functionsWithAxisGaps": 208
   },
@@ -4004,10 +4004,6 @@
     481,
     "be9d32fb92bd"
    ],
-   "powerRocTest": [
-    77,
-    "b6548c7d8efd"
-   ],
    "predict": [
     157,
     "e062438f73d7"
@@ -4409,10 +4405,6 @@
    "pairwiseTTest": [
     253,
     "e7f606855b15"
-   ],
-   "powerRocTest": [
-    21,
-    "2ee47fc386c6"
    ],
    "predictRmaMv": [
     1,
@@ -33632,11 +33624,11 @@
    "groups": 2,
    "pairs": {
     "total": 2668,
-    "uncovered": 77
+    "uncovered": 0
    },
    "triples": {
     "total": 1046,
-    "uncovered": 21
+    "uncovered": 0
    }
   },
   "powerStratify": {

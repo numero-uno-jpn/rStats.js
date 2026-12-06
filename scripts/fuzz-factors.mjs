@@ -57,11 +57,17 @@ export function machineLevels(key, kinds, values, file = "") {
 }
 
 /**
- * The level index of a value (undefined, or R's NULL as null: the key left out; a vector of length 1 as its element),
- * or -1 when no level takes it
+ * The level index of a value (undefined, or R's NULL as null: the key left out, unless a level takes null itself; a
+ * vector of length 1 as its element), or -1 when no level takes it
  */
 export function levelIndex(levels, given) {
   const value = Array.isArray(given) && given.length === 1 ? given[0] : given;
+  // (R's NULL given explicitly where a level takes null itself: power.roc.test's sig.level = NULL, the level to be
+  // computed, not the default 0.05; 1.35.1 P4. A key left out is undefined and stays the absent level)
+  if (value === null) {
+    const i = levels.findIndex((l) => l.eq?.includes(null));
+    if (i >= 0) return i;
+  }
   if (value === undefined || value === null) return levels.findIndex((l) => l.absent);
   const x = toNumber(value);
   for (let i = 0; i < levels.length; i++) {

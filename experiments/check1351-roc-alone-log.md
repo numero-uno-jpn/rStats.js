@@ -25,3 +25,12 @@ Croc: every new case agrees with R or is of a known kind. Ctdroc: one new kind, 
   an extra factor would change the array and need R again). Not done.
 
 Nothing fixed in rStats.js.
+
+## P4 (session 60, 2026-12-06): powerRocTest's sigLevel null
+
+- The record does tell null from the default: the experiment's opts keep `"sig.level": null` (87 cases), the default
+  leaves the key out, and the comparison passes null to powerRocTest (sigLevel computed, as R). The coverage script
+  read every null as the key left out (scripts/fuzz-factors.mjs levelIndex). Now a null given explicitly takes a level
+  whose eq includes null (only powerRocTest's sigLevel has one); a key left out stays the absent level. No R run: pairs
+  77 to 0, triples 21 to 0; coverage.json and todo.json written again (no other function changed).
+
