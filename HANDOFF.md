@@ -1,5 +1,45 @@
 # 引継ぎ: rStats.js (外部レビュー対応 2026-10-30〜11-04、1.0.0 への準備 11-04〜)
 
+## セッション 60 (2026-12-06): P4 の候補を済ませた。エージェントなし
+
+作業ブランチ `dev/check-1.35.1` (手元だけ、push していない)。セッション 59 の節の「残りの作業」の 1 のうち、P4 の候補
+(セッション 58 の節の 3) と powerRocTest の sigLevel null を済ませた。記録は各 `experiments/check1351-*-log.md` の末尾の
+「P4 (session 60)」の節 (英語)。
+
+**コミット** (77ca17ed の後): 2da5b7e3 lmer → 7ea13bad coxme → 6ffaa290・0ee9549f clmm → 3da11541 emmprep → f2d2d384
+powerRocTest → cbc5cff8 rma.mv の profile。全体の試験 (`FUZZ_FROM_EXPERIMENTS=1`、`~/.claude/jobs/e76da9c2/tmp/wt-full`) は
+2da5b7e3・7ea13bad で緑。
+
+**直したもの**:
+- NEW-mpost-4: lmer で変量効果の列が 2^±500 を超え、推定値がデータの単位であふれるとき、内部の文言 ("the penalised
+  least-squares matrix is not positive definite") ではなく分かる RangeError ("...overflows in the units of the data ...
+  rescale that predictor")。全体を尺度合わせの形にする改造は、識別されないモデルのためには大きすぎるので見送り。
+- NEW-mcoxme-3: 原因は尺度ではなく**分離** (部分尤度が固定効果に単調)。普通の尺度の 2 値の x (x = 1 が全員先に死亡) でも
+  rStats.js の coxme は "the penalized information is numerically singular" で止まっていた (**普通の使い方で誤り**)。R は
+  "Loglik converged before variable j ; coefficient may be infinite." の警告つきで値を返す (probe2)。最初の当てはめの因子が
+  特異のときだけ、0 から「PPL が変わらないのに歩が縮まない」で止める当てはめ直しをして R の警告を出す (ほかの当てはめは
+  ビット単位で不変)。最後の当てはめが収束扱いでも |β̃| > 5 かつ標準誤差 > 100 |β̃| なら同じ警告。極端な重みで本当に特異な
+  case 48 は NEW-mcoxme-4 (設計) に分けた。TSDoc に 1 文 (訳は P6)。
+- clmm の case 60: 内側の Newton の H が正定値でないとき (cauchit) 勾配の歩だったのを H + (1 + |最小固有値|) I の Newton に
+  (clm の newtonFit と同じ)。53 秒 → 1 秒、境界 (-13876.5) で止まっていた当てはめが内側の最大 (-1762.5) に (R は失敗)。
+  試験の fit-slow のファイルは畳んだ。
+- powerRocTest の sigLevel null: 記録の opts に `"sig.level": null` が明示されていた。網羅のスクリプト (levelIndex) が null を
+  すべて「キーなし」と読んでいたのを、null を取る水準があればそちらに。R の流し直しなしで組 77・3 個の組 21 が 0 に。
+
+**判断 (推奨で決めた、ユーザーの確認待ちではない)**: emmprep の df ≤ 0 で R の qt の "NaNs produced" は足さない (D0926・
+NEW-ts-50 と同じ)。
+
+**分かったこと**: UNRESOLVED-Cmv-1 → NEW-Cmv-10 (両方とも局所的な最大): case 655 の尤度は CS の下限 rho = -1/3 の近くで
+鋭く上がり推定値の最大を超える (tau2 1000・rho -0.3333 で +0.32)。R と rStats.js の推定値は同じ局所的な最大で、profile の
+再当てはめがこの尾根に乗るかどうかで上限が違う。rStats.js は変えていない。
+
+### 残りの作業 (この順)
+1. 3da11541・f2d2d384・cbc5cff8 の全体の試験 (3da11541 は流し中だった: `~/.claude/jobs/e76da9c2/tmp/full-3da11541.txt`)。
+2. P6 (差異 DB・CHANGELOG・訳。各記録の NEW-* と「結果が変わる修正」、今回の NEW-mpost-4・NEW-mcoxme-3/4・NEW-Cmv-10・
+   clmm の正則化・coxme の分離)。P4 の残りの候補 (セッション 55 の節の 3: lmer(REML: false) が θ 0 の局所解に止まる case 197、
+   各報告の「直していない誤り」BUG-reg-1・6・14・15・18・19、NEW-emm-5、NEW-mixed-4 など) をどこまでやるかはユーザーと決める。
+3. 以降はセッション 59 の節の 2〜3 のまま (R への報告の残り、公開の前の相談)。
+
 ## セッション 59 (2026-12-06): 小さな残りを済ませた。エージェントなし
 
 作業ブランチ `dev/check-1.35.1` (手元だけ、push していない)。セッション 58 の節の「残りの作業」の 1 (小さな残り) を済ませた。
