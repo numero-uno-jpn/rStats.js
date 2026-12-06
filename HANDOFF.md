@@ -38,13 +38,18 @@ differences/reports/sent/。**ユーザーの決定: 報告の前にまず ChatG
 頼むのが標準**。迷惑にならないよう 1 日 6 件で止めた。次は medium の残り: R032 quade.test → R055 StructTS → R046 psmirnov →
 R037 integrate → R061 backSpline → R062 free1way → R010 ansari.test、その後 low の 19 件。
 
+**区切りの統合は済んだ (12-06)**: 全分野の fixture を 24e0e47f の実験から作り直した (95 実験、x86_64 R 4.6.2、標準入力、
+10.7 時間) → fccc4f75。fuzz-fixture-check の DIFF は R 自身が決まらない既知の 9 本だけ (numerics の interp・nlm・optim、
+smoothing の fns・splines、timeseries の fcutil・urtest、regression の mle、tests-Csurv の survSplit 1 行 (1e300、新しく出たが
+既知の範囲))。網羅の一覧と todo.json を作り直した (未照合の関数 0、fuzzCoverage 緑)。環境変数なしの全体の試験で 2 本の既知が
+「もう違わない」になった (mle の NEW-num-10 と kpss.test の NEW-ts-10: R の未初期化・実行ごとの違い) → optional に (b05ab374)。
+**b05ab374 で Node 22 と Node 24 の全体の試験がどちらも緑** (1019 ファイル、9423 件、skip 34)。
+
 ### 残りの作業 (この順)
-1. 区切りの統合 (セッション 56 の節の 4〜5 と セッション 55 の節の 2)。oracle/fuzz1351.R は oracle/_fuzz1351-*.R を全部拾う
-   (写しは揃っている)。全分野の fixture を最新のコミットで作り直す → fuzz-fixture-check → r-index → `--write-todo` →
-   環境変数なしの全体の試験を Node 24 と 22。
-2. P4 の候補 (セッション 58 の節の 3)、P6 (差異 DB・CHANGELOG・訳。今回の記録の案も)。
-3. R への報告の候補はまとめて後で (ユーザーの決定 12-06)。
-4. **公開の前に必ずユーザーに相談 (12-06 の約束)**: 「新しい関数は、実装したその版で網羅の配列 (オプションの組と入力の軸) の
+1. P4 の候補 (セッション 58 の節の 3)、P6 (差異 DB・CHANGELOG・訳。今回の記録の案も)。powerRocTest の sigLevel null の組
+   (配列を変えて R を流し直す) も残っている。
+2. R への報告の残り (上の「R への報告」の順)。
+3. **公開の前に必ずユーザーに相談 (12-06 の約束)**: 「新しい関数は、実装したその版で網羅の配列 (オプションの組と入力の軸) の
    照合まで済ませてから公開する」を ROADMAP や手順の文書に書き込むか。背景: 1.35.1 で rStats.js 側の修正が多かった (src/ を
    直したコミット 47、回帰の試験 285、普通の使い方で黙って誤った値 35 件ほど) のは、以前の照合が既定のオプション中心だったため。
    CHANGELOG では「結果が変わる修正」を関数名と条件つきで先頭に置き、更新を勧める書き方にする案も一緒に。
