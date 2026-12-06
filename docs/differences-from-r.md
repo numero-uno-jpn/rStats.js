@@ -19,13 +19,13 @@ within them the areas of rStats.js (an entry about several areas stands in its f
 "Related", with the R packages compared and, for the errors of R, the verdict and the reports). Rows that compare
 values give R's value, the true value where it was computed, and rStats.js's.
 
-- [Where R is in error](#r-bug) (72)
-- [Where R fails and rStats.js returns a value](#r-fails) (286)
+- [Where R is in error](#r-bug) (74)
+- [Where R fails and rStats.js returns a value](#r-fails) (291)
 - [Where R is inaccurate and rStats.js is closer to the truth](#r-inaccurate) (172)
-- [Deliberate differences](#design-choice) (472)
+- [Deliberate differences](#design-choice) (475)
 - [Behaviour matched to R](#matched) (47)
 - [Not supported](#unsupported) (28)
-- [Notes](#note) (10)
+- [Notes](#note) (11)
 - [Appendix A: notes and references](#appendix-a)
 - [Appendix B: examples](#appendix-b)
 
@@ -136,6 +136,8 @@ R (or the package) computes a wrong result or uses a wrong formula; rStats.js co
 |---|---|---|---|---|
 | D1051 | 1.35.0 | The bootstrap's standard deviations for families with a dispersion | (`confintGlmer` with `method: "boot"`, 1.35.0): lme4's default statistic of `confint(method = "boot")` multiplies the random-effect standard deviations of a Gamma, inverse Gaussian or gaussian glmer by sigma (θσ; R's `.sig01` interval is that of θσ, checked from R's own replicates), although `VarCorr` reports θ and `simulate` draws b = Λ_θ u with u ~ N(0, I). rStats.js's statistic is θ, the fit's `varCorr`. | R: lme4; error of R: suspected |
 | D1053 | 1.35.0 | simulate with newdata for a binomial cbind() response | (`simulateGlmer`, 1.35.0): lme4 takes the numbers of trials from the fit, not from newdata (newdata of the fit's 56 rows with every size + 5: the simulated pairs add up to the fit's sizes; with 9 rows R recycles the fit's 56 sizes with the warnings "longer object length is not a multiple of shorter object length"). rStats.js uses newdata's: the sum of the two response columns (or the weights' column when the fit's weights were a column name, otherwise 1). | R: lme4; error of R: suspected |
+| D1093 | 1.35.1 | lmerTest's contest with a rank-deficient L and a right-hand side not 0 | (`lmerContest`, 1.35.1): lmerTest compares the rotated estimates P'Lβ with the right-hand side itself, not with P'rhs, so a consistent hypothesis written twice (L = rbind(l, l), rhs = c(2, 2)) gives F 254.6 where the one row gives 179.4 (lmerTest also warns "Contrast is rank deficient and test may be affected"). `lmerContest` gives the one row's test. | R: lmerTest; error of R: suspected |
+| D1096 | 1.35.1 | ordinal's clmm with one scalar random term swaps the loglog and cloglog links | (`clmm`, 1.35.1): at a standard deviation near 0 R's clmm with link "loglog" gives the cloglog model's log-likelihood to 8 digits (and the other way round); its clm, and its clmm with two random terms, are right. `clmm` fits the link asked for. | R: ordinal; error of R: suspected |
 
 <a id="r-bug-survival-analysis"></a>
 
@@ -516,6 +518,11 @@ R stops, returns NA, NaN or Inf, or does not finish where a value exists.
 | D0673 |  | Scales R cannot profile | with the response multiplied by 1e+100, R's profile fails ("profiling detected new, lower deviance"); at 1e-100 it warns and gives inaccurate limits. rStats.js's limits are the limits at scale 1 times the scale. | R: base R |
 | D1052 | 1.35.0 | Bootstrap refits | (`bootMerGlmer`, 1.35.0): a refit that lme4 fails (a Gamma replicate, "some bootstrap runs failed (1/5)") can be fitted by rStats.js, whose refits are exact optima started from the fit's estimates; the intervals then use one more replicate than R's. | R: lme4 |
 | D1085 | 1.35.0 | emmeans' Kenward-Roger (pbkrtest) on `lmer` fits with a random slope of a covariate near 1000 (1.35.0) | **R:** error "system is computationally singular": the information of the variance parameters is inverted in the units of the data, and the ratio of its extreme eigenvalues (2e-18) is below eps<br>**rStats.js:** the inverse in units where it is well conditioned | R: emmeans |
+| D1089 | 1.35.1 | coxme on extreme weights or degenerate data | : R stops ("No starting estimate was successful" with case weights near 1e8, "missing value where TRUE/FALSE needed"); `coxme` returns the fit. | R: coxme |
+| D1092 | 1.35.1 | glmer predictions of the random part with no random terms left | (`glmerPredict` with newdata, `randomOnly: true` and `reForm: "~0"`; 1.35.1): lme4's predict stops ("object 'X' not found"); rStats.js returns 0, the random part of no terms. | R: lme4 |
+| D1094 | 1.35.1 | lmerTest's contest with `joint = FALSE` and one right-hand side per row | (`lmerContest`, 1.35.1): lmerTest stops ("length(rhs) == 1L is not TRUE": each row's test is given the whole vector); `lmerContest` tests each row against its own value. | R: lmerTest |
+| D1097 | 1.35.1 | clmm on degenerate data | (few rows, extreme or zero weights, a constant covariate, a variance at 0; 1.35.1): R's clmm stops (nlminb "terminated with an error" or "failed to converge", "non-finite likelihood at starting value", "non-conformable arguments"); `clmm` returns the fit. | R: base R |
+| D1098 | 1.35.1 | clmm's start with two random terms | : R's clmm refuses a numeric start ("is.list(start) && length(start) == 2 is not TRUE") although its help gives start as c(alpha, beta, tau); `clmm` takes it. | R: base R |
 
 <a id="r-fails-survival-analysis"></a>
 
@@ -1318,6 +1325,8 @@ rStats.js deliberately differs: interface, defaults, stricter checks, convention
 | D1001 | 1.34.0 | clmm on separated data | R's clmm gives clm's warning (the Hessian numerically singular, the relative criterion not met) and no vcov; rStats.js's clmm returns where its iterations stop, without a warning (both estimates are arbitrary large values). | R: ordinal |
 | D1042 | 1.35.0 | glmer on separated data (a level of a factor with every response 0) | **R:** no warning; stops at a finite point (probit −6.3 with standard error 836, logit −28.7 with 6.4e5)<br>**rStats.js:** the warning "glmer: fitted means numerically 0 or 1 occurred: the data may be separated (no finite maximum likelihood estimates)"; the fixed effect where the deviance stopped changing (−8.6, −38.2), the other coefficients and their standard errors as lme4's (1.35.0; in 1.34.1 the probit coefficient reached −1e151 with NaN standard errors and logit and cloglog failed) | R: lme4 |
 | D1054 | 1.35.0 | Inverse Gaussian responses in simulateGlmer | : lme4 needs statmod's rinvgauss, which the reference image does not have (R itself has no inverse Gaussian generator); rStats.js uses Michael, Schucany and Haas's (1976) generator, the n standard normals of a replicate first, then its n uniforms, with the dispersion σ²/w. The random effects before the responses are R's stream; the responses are not verified against R. | R: lme4 |
+| D1091 | 1.35.1 | coxme with case weights so large that the partial likelihood's information is about 1e16 times the penalty's | : the penalty in the directions the partial likelihood leaves free is lost to rounding; `coxme` stops ("the penalized information is numerically singular"), R returns an integrated partial likelihood of NaN (and an infinite variance). | R: coxme |
+| D1095 | 1.35.1 | A random-effects column beyond 2^±500 whose estimate overflows | (`lmer<code>, 1.35.1; a limitation): θ is minimised on the column rescaled, but where an element of θ near 2^±1000 overflows in the units of the data (y ~ x + (x &#124; S) with x a constant near 4e-306) </code>lmer` stops with "the estimate of theta overflows in the units of the data ... rescale that predictor"; lme4 returns its start, θ (0, 0, 1), with convergence warnings (the slope's variance is not identified there). | R: lme4 |
 
 <a id="design-choice-survival-analysis"></a>
 
@@ -1380,6 +1389,7 @@ rStats.js deliberately differs: interface, defaults, stricter checks, convention
 | D1008 | 1.34.1 | `survdiff(Surv(c(5, 7), c(0, 1)) ~ c("a", "b"))` and other data whose variance matrix is 0 (the only event with no one else at risk) | **R:** chisq 0 and p 1<br>**rStats.js:** chisq 0 on 0 df and p NaN (no information on the groups, as for a singular variance above) | R: survival |
 | D1011 | 1.34.1 | `survreg`'s table, a row whose variance is 0 | (the log scale of a saturated fit, as many parameters as events): R gives z -Inf or Inf and p 0; rStats.js gives NaN for both (z = estimate / 0 is not a test) (1.34.1). | R: survival |
 | D0796 | 1.35.0 | survivalROC with method = "NNE" | (1.35.0; before it only the Kaplan-Meier estimator): the neighbourhoods are survivalROC's, read from its output (the symmetric window is symmetric on the marker's scale and narrows at the top; lambda's neighbours are those whose Gaussian weight does not underflow, \|y − x\| < 27.3 lambda); where no neighbourhood has an event by the prediction time, TP is NaN (R stops with "missing value where TRUE/FALSE needed"); a negative span, a lambda that is not positive and other windows are errors (R returns curves from a negative span and stops with unrelated messages on the others). Without span and lambda the method is "KM" (R's default NNE stops). | R: survivalROC |
+| D1088 | 1.35.1 | coxme's `control.iterMax` (R's `iter.max`) of 0 to 4 | : both stop the final fit at the estimated variances after that many Newton-Raphson iterations (0: coefficients 0, R's penalized likelihood to all digits) and neither limits the search over the variances by it. The values after 1 to 4 iterations differ: R's final fit starts from its coxph fit's coefficients (rStats.js's from 0) and R's inner iterations stop at a relative change of 1e-8 of the penalized likelihood, so R may report convergence at 2 where rStats.js warns that it ran out. | R: coxme |
 
 <a id="design-choice-meta-analysis"></a>
 
@@ -1958,6 +1968,14 @@ Background, not a difference by itself.
 |---|---|---|---|---|
 | D0986 | 1.34.0 | A non-unique quantile regression solution | ("Solution may be nonunique" in both): the simplex methods may stop at different vertices of the optimal set, with the same objective. In the nid refit of three points at tau − h (below 1/3) R stops at (0.5, 0.7) and rStats.js at (−0.7, 1.3), so the intercept's standard error of `rqSummary` for n = 3 differs from R's. | R: quantreg |
 | D0999 | 1.34.0 | The count in "n non-positive fis" | (`se: "nid"`) can differ from R's by the rows at which both refits (tau − h and tau + h) pass through the same point: the difference of their fits is 0 in exact arithmetic and a few 1e-17 in double, and R counts such a row or not by the sign of its rounding; rStats.js counts it (the exact value). The sparsities, and so the standard errors, agree. | R: quantreg |
+
+<a id="note-mixed-models"></a>
+
+### Mixed models
+
+| Id | Version | Subject | Difference | Related |
+|---|---|---|---|---|
+| D1090 | 1.35.1 | A coefficient that tends to infinity in coxme | (a partial likelihood monotone in a fixed effect, such as a binary covariate whose subjects with 1 all fail first; 1.35.1): both return the fit with the warning "Loglik converged before variable j ; coefficient may be infinite." and agree on the integrated partial likelihood, but stop that coefficient at other points (R where the relative change of its log-likelihood falls below 1e-8), so the coefficient, its variance, the linear predictors and the penalized likelihood differ. Neither is an estimate. Before 1.35.1 `coxme` stopped there with "the penalized information is numerically singular". | R: coxme |
 
 <a id="note-survival-analysis"></a>
 

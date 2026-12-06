@@ -473,6 +473,198 @@
         "topic:overflow",
         "topic:scale"
       ]
+    },
+    {
+      "id": "D1088",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Survival, continued (1.26.0)"
+        ],
+        "ja": [
+          "生存時間解析の続き (1.26.0)"
+        ]
+      },
+      "version": "1.35.1",
+      "text": {
+        "en": "- **coxme's `control.iterMax` (R's `iter.max`) of 0 to 4** (1.35.1): both stop the final fit at the estimated variances after that many Newton-Raphson iterations (0: coefficients 0, R's penalized likelihood to all digits) and neither limits the search over the variances by it. The values after 1 to 4 iterations differ: R's final fit starts from its coxph fit's coefficients (rStats.js's from 0) and R's inner iterations stop at a relative change of 1e-8 of the penalized likelihood, so R may report convergence at 2 where rStats.js warns that it ran out.",
+        "ja": "- (未訳) **coxme's `control.iterMax` (R's `iter.max`) of 0 to 4** (1.35.1): both stop the final fit at the estimated variances after that many Newton-Raphson iterations (0: coefficients 0, R's penalized likelihood to all digits) and neither limits the search over the variances by it. The values after 1 to 4 iterations differ: R's final fit starts from its coxph fit's coefficients (rStats.js's from 0) and R's inner iterations stop at a relative change of 1e-8 of the penalized likelihood, so R may report convergence at 2 where rStats.js warns that it ran out."
+      },
+      "functions": [],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/check1351-mcoxme-probe1.txt"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-06"
+      },
+      "notes": "",
+      "tags": [
+        "area:survival-analysis",
+        "pkg:coxme",
+        "topic:convergence",
+        "topic:exact"
+      ]
+    },
+    {
+      "id": "D1089",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Survival, continued (1.26.0)"
+        ],
+        "ja": [
+          "生存時間解析の続き (1.26.0)"
+        ]
+      },
+      "version": "1.35.1",
+      "text": {
+        "en": "- **coxme on extreme weights or degenerate data** (1.35.1): R stops (\"No starting estimate was successful\" with case weights near 1e8, \"missing value where TRUE/FALSE needed\"); `coxme` returns the fit.",
+        "ja": "- (未訳) **coxme on extreme weights or degenerate data** (1.35.1): R stops (\"No starting estimate was successful\" with case weights near 1e8, \"missing value where TRUE/FALSE needed\"); `coxme` returns the fit."
+      },
+      "functions": [
+        "coxme"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-fails",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/fuzz1351-mixed-coxme.json"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-06"
+      },
+      "notes": "",
+      "tags": [
+        "area:mixed-models",
+        "pkg:coxme",
+        "topic:degenerate",
+        "topic:missing",
+        "topic:weights"
+      ]
+    },
+    {
+      "id": "D1090",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Survival, continued (1.26.0)"
+        ],
+        "ja": [
+          "生存時間解析の続き (1.26.0)"
+        ]
+      },
+      "version": "1.35.1",
+      "text": {
+        "en": "- **A coefficient that tends to infinity in coxme** (a partial likelihood monotone in a fixed effect, such as a binary covariate whose subjects with 1 all fail first; 1.35.1): both return the fit with the warning \"Loglik converged before variable j ; coefficient may be infinite.\" and agree on the integrated partial likelihood, but stop that coefficient at other points (R where the relative change of its log-likelihood falls below 1e-8), so the coefficient, its variance, the linear predictors and the penalized likelihood differ. Neither is an estimate. Before 1.35.1 `coxme` stopped there with \"the penalized information is numerically singular\".",
+        "ja": "- (未訳) **A coefficient that tends to infinity in coxme** (a partial likelihood monotone in a fixed effect, such as a binary covariate whose subjects with 1 all fail first; 1.35.1): both return the fit with the warning \"Loglik converged before variable j ; coefficient may be infinite.\" and agree on the integrated partial likelihood, but stop that coefficient at other points (R where the relative change of its log-likelihood falls below 1e-8), so the coefficient, its variance, the linear predictors and the penalized likelihood differ. Neither is an estimate. Before 1.35.1 `coxme` stopped there with \"the penalized information is numerically singular\"."
+      },
+      "functions": [
+        "coxme"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "note",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/check1351-mcoxme-probe2.txt"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-06"
+      },
+      "notes": "",
+      "tags": [
+        "area:mixed-models",
+        "pkg:coxme",
+        "topic:convergence",
+        "topic:degenerate",
+        "topic:output"
+      ]
+    },
+    {
+      "id": "D1091",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Survival, continued (1.26.0)"
+        ],
+        "ja": [
+          "生存時間解析の続き (1.26.0)"
+        ]
+      },
+      "version": "1.35.1",
+      "text": {
+        "en": "- **coxme with case weights so large that the partial likelihood's information is about 1e16 times the penalty's** (1.35.1): the penalty in the directions the partial likelihood leaves free is lost to rounding; `coxme` stops (\"the penalized information is numerically singular\"), R returns an integrated partial likelihood of NaN (and an infinite variance).",
+        "ja": "- (未訳) **coxme with case weights so large that the partial likelihood's information is about 1e16 times the penalty's** (1.35.1): the penalty in the directions the partial likelihood leaves free is lost to rounding; `coxme` stops (\"the penalized information is numerically singular\"), R returns an integrated partial likelihood of NaN (and an infinite variance)."
+      },
+      "functions": [
+        "coxme"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/fuzz1351-mixed-coxme.json"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-06"
+      },
+      "notes": "",
+      "tags": [
+        "area:mixed-models",
+        "pkg:coxme",
+        "topic:degenerate",
+        "topic:weights"
+      ]
     }
   ]
 }

@@ -20,13 +20,13 @@ R の誤りかどうかの判定・R やパッケージの作者への報告・�
 ほかの分野は「関連」に、比べている R のパッケージ、R の誤りでは判定と報告とともに書きます)。値を比べる行には、R の値、
 計算した場合は真の値、rStats.js の値を書きます。
 
-- [R の誤り](#r-bug) (72)
-- [R が失敗し、rStats.js は値を返す場合](#r-fails) (286)
+- [R の誤り](#r-bug) (74)
+- [R が失敗し、rStats.js は値を返す場合](#r-fails) (291)
 - [R が不正確で、rStats.js のほうが真値に近い場合](#r-inaccurate) (172)
-- [意図的な違い](#design-choice) (472)
+- [意図的な違い](#design-choice) (475)
 - [R に合わせた挙動](#matched) (47)
 - [対応していないもの](#unsupported) (28)
-- [補足](#note) (10)
+- [補足](#note) (11)
 - [付録 A: 補足と参照](#appendix-a)
 - [付録 B: 例](#appendix-b)
 
@@ -137,6 +137,8 @@ R (またはパッケージ) の結果や式が誤っている。rStats.js は�
 |---|---|---|---|---|
 | D1051 | 1.35.0 | 分散パラメータのある family のブートストラップの標準偏差 | (`method: "boot"` の `confintGlmer`、1.35.0): lme4 の `confint(method = "boot")` の既定の統計量は、Gamma・逆ガウス・gaussian の glmer の変量効果の標準偏差に sigma を掛けます (θσ。R の `.sig01` の区間は θσ のもので、R 自身の反復から確認)。`VarCorr` は θ を返し、`simulate` は u ~ N(0, I) で b = Λ_θ u を引きます。rStats.js の統計量は θ (当てはめの `varCorr`) です。 | R: lme4; R の誤り: 疑い |
 | D1053 | 1.35.0 | 二項分布の cbind() の応答で newdata を与えた simulate | (`simulateGlmer`、1.35.0): lme4 は試行回数を newdata ではなく当てはめから取ります (当てはめの 56 行で試行回数をすべて +5 した newdata: シミュレーションした対の和は当てはめの試行回数。9 行では当てはめの 56 個を警告 "longer object length is not a multiple of shorter object length" 付きで使い回します)。rStats.js は newdata のものを使います (応答の 2 列の和。当てはめの重みを列名で与えた場合はその列、それ以外は 1)。 | R: lme4; R の誤り: 疑い |
+| D1093 | 1.35.1 | `lmerContest` | (未訳) **lmerTest's contest with a rank-deficient L and a right-hand side not 0** (`lmerContest`, 1.35.1): lmerTest compares the rotated estimates P'Lβ with the right-hand side itself, not with P'rhs, so a consistent hypothesis written twice (L = rbind(l, l), rhs = c(2, 2)) gives F 254.6 where the one row gives 179.4 (lmerTest also warns "Contrast is rank deficient and test may be affected"). `lmerContest` gives the one row's test. | R: lmerTest; R の誤り: 疑い |
+| D1096 | 1.35.1 | `clmm` | (未訳) **ordinal's clmm with one scalar random term swaps the loglog and cloglog links** (`clmm`, 1.35.1): at a standard deviation near 0 R's clmm with link "loglog" gives the cloglog model's log-likelihood to 8 digits (and the other way round); its clm, and its clmm with two random terms, are right. `clmm` fits the link asked for. | R: ordinal; R の誤り: 疑い |
 
 <a id="r-bug-survival-analysis"></a>
 
@@ -517,6 +519,11 @@ R (またはパッケージ) の結果や式が誤っている。rStats.js は�
 | D0673 |  | R がプロファイルできない尺度 | 応答を 1e+100 倍すると R のプロファイルは失敗し ("profiling detected new, lower deviance")、1e-100 倍では警告を出して不正確な端を返します。rStats.js の端は、尺度 1 の端の尺度倍になります。 | R: R 本体 |
 | D1052 | 1.35.0 | ブートストラップの当てはめ直し | (`bootMerGlmer`、1.35.0): lme4 が失敗する当てはめ直し (Gamma の反復、"some bootstrap runs failed (1/5)") を rStats.js は当てはめることがあります (当てはめの推定値から始める厳密な最適値)。区間は R より 1 つ多い反復で求めます。 | R: lme4 |
 | D1085 | 1.35.0 | 1000 付近の共変量の変量傾きを持つ `lmer` の当てはめの emmeans の Kenward-Roger (pbkrtest、1.35.0) | **R:** エラー "system is computationally singular": 分散パラメータの情報行列をデータの単位で逆にし、両端の固有値の比 (2e-18) が eps 未満<br>**rStats.js:** 条件のよい単位で逆行列 | R: emmeans |
+| D1089 | 1.35.1 | `coxme` | (未訳) **coxme on extreme weights or degenerate data** (1.35.1): R stops ("No starting estimate was successful" with case weights near 1e8, "missing value where TRUE/FALSE needed"); `coxme` returns the fit. | R: coxme |
+| D1092 | 1.35.1 | `glmerPredict` | (未訳) **glmer predictions of the random part with no random terms left** (`glmerPredict` with newdata, `randomOnly: true` and `reForm: "~0"`; 1.35.1): lme4's predict stops ("object 'X' not found"); rStats.js returns 0, the random part of no terms. | R: lme4 |
+| D1094 | 1.35.1 | `lmerContest` | (未訳) **lmerTest's contest with `joint = FALSE` and one right-hand side per row** (`lmerContest`, 1.35.1): lmerTest stops ("length(rhs) == 1L is not TRUE": each row's test is given the whole vector); `lmerContest` tests each row against its own value. | R: lmerTest |
+| D1097 | 1.35.1 | `clmm` | (未訳) **clmm on degenerate data** (few rows, extreme or zero weights, a constant covariate, a variance at 0; 1.35.1): R's clmm stops (nlminb "terminated with an error" or "failed to converge", "non-finite likelihood at starting value", "non-conformable arguments"); `clmm` returns the fit. | R: R 本体 |
+| D1098 | 1.35.1 | `clmm` | (未訳) **clmm's start with two random terms** (1.35.1): R's clmm refuses a numeric start ("is.list(start) && length(start) == 2 is not TRUE") although its help gives start as c(alpha, beta, tau); `clmm` takes it. | R: R 本体 |
 
 <a id="r-fails-survival-analysis"></a>
 
@@ -1319,6 +1326,8 @@ rStats.js が意図して R と違う: 入出力、既定値、より厳しい�
 | D1001 | 1.34.0 | 分離したデータの clmm | R の clmm は clm と同じ警告 (Hessian が数値的に特異、相対基準を満たさない) を出し vcov を返しません。rStats.js の clmm は反復の止まった所を警告なしで返します (どちらの推定値も任意の大きな値)。 | R: ordinal |
 | D1042 | 1.35.0 | 分離したデータ (ある因子の水準で応答がすべて 0) の glmer | **R:** 警告なし。有限の点で止まる (probit −6.3、標準誤差 836。logit −28.7、6.4e5)<br>**rStats.js:** 警告 "glmer: fitted means numerically 0 or 1 occurred: the data may be separated (no finite maximum likelihood estimates)"。固定効果は逸脱度が変わらなくなった所 (−8.6、−38.2)、他の係数とその標準誤差は lme4 と同じ (1.35.0。1.34.1 では probit の係数が −1e151 に達して標準誤差が NaN、logit と cloglog は失敗) | R: lme4 |
 | D1054 | 1.35.0 | simulateGlmer の逆ガウス分布の応答 | : lme4 は statmod の rinvgauss を使い、参照のイメージにはありません (R 本体に逆ガウスの生成法はない)。rStats.js は Michael, Schucany and Haas (1976) の生成法で、反復の n 個の標準正規乱数のあと n 個の一様乱数、分散パラメータ σ²/w です。応答の前の変量効果は R の乱数の流れどおりで、応答は R と照合していません。 | R: lme4 |
+| D1091 | 1.35.1 | `coxme` | (未訳) **coxme with case weights so large that the partial likelihood's information is about 1e16 times the penalty's** (1.35.1): the penalty in the directions the partial likelihood leaves free is lost to rounding; `coxme` stops ("the penalized information is numerically singular"), R returns an integrated partial likelihood of NaN (and an infinite variance). | R: coxme |
+| D1095 | 1.35.1 | `lmer` | (未訳) **A random-effects column beyond 2^±500 whose estimate overflows** (`lmer<code>, 1.35.1; a limitation): θ is minimised on the column rescaled, but where an element of θ near 2^±1000 overflows in the units of the data (y ~ x + (x &#124; S) with x a constant near 4e-306) </code>lmer` stops with "the estimate of theta overflows in the units of the data ... rescale that predictor"; lme4 returns its start, θ (0, 0, 1), with convergence warnings (the slope's variance is not identified there). | R: lme4 |
 
 <a id="design-choice-survival-analysis"></a>
 
@@ -1381,6 +1390,7 @@ rStats.js が意図して R と違う: 入出力、既定値、より厳しい�
 | D1008 | 1.34.1 | `survdiff(Surv(c(5, 7), c(0, 1)) ~ c("a", "b"))` など、分散行列が 0 になるデータ (ほかに誰もリスクにいない事象だけ) | **R:** chisq 0、p 1<br>**rStats.js:** chisq 0、自由度 0、p NaN (群について情報がない。上の特異な分散と同じ) | R: survival |
 | D1011 | 1.34.1 | `survreg` の表で分散が 0 の行 | (飽和した fit の対数尺度。母数が事象の数と同じ): R は z を -Inf か Inf、p を 0 とします。rStats.js はどちらも NaN です (推定値 / 0 は検定になりません) (1.34.1)。 | R: survival |
 | D0796 | 1.35.0 | method = "NNE" の survivalROC | (1.35.0。それまでは Kaplan-Meier 推定量だけ): 近傍は survivalROC の出力から読んだものです (対称窓はマーカーの尺度で対称で、上端で狭まります。lambda の近傍は Gaussian の重みがアンダーフローしない対象者、\|y − x\| < 27.3 lambda です)。予測時点までにどの近傍にもイベントがないとき TP は NaN です (R は "missing value where TRUE/FALSE needed" で停止します)。負の span、正でない lambda、ほかの窓はエラーです (R は負の span から曲線を返し、ほかは無関係なメッセージで停止します)。span も lambda もなければ method は "KM" です (R の既定の NNE は停止します)。 | R: survivalROC |
+| D1088 | 1.35.1 |  | (未訳) **coxme's `control.iterMax` (R's `iter.max`) of 0 to 4** (1.35.1): both stop the final fit at the estimated variances after that many Newton-Raphson iterations (0: coefficients 0, R's penalized likelihood to all digits) and neither limits the search over the variances by it. The values after 1 to 4 iterations differ: R's final fit starts from its coxph fit's coefficients (rStats.js's from 0) and R's inner iterations stop at a relative change of 1e-8 of the penalized likelihood, so R may report convergence at 2 where rStats.js warns that it ran out. | R: coxme |
 
 <a id="design-choice-meta-analysis"></a>
 
@@ -1959,6 +1969,14 @@ rStats.js にない R の機能。
 |---|---|---|---|---|
 | D0986 | 1.34.0 | 一意でない分位点回帰の解 | (どちらも "Solution may be nonunique"): 単体法は最適な集合の別の頂点で止まることがあります (目的関数の値は同じ)。3 点の nid の tau − h (1/3 未満) での再当てはめで R は (0.5, 0.7)、rStats.js は (−0.7, 1.3) で止まり、そのため n = 3 の `rqSummary` の切片の標準誤差は R と違います。 | R: quantreg |
 | D0999 | 1.34.0 | "n non-positive fis" の数 | (`se: "nid"`) は、両方の再当てはめ (tau − h と tau + h) が同じ点を通る行の分だけ R と違うことがあります。その行の当てはめの差は厳密には 0、double では ±1e-17 ほどで、R は丸めの符号しだいで数えたり数えなかったりします。rStats.js は厳密な値どおり数えます。密度、したがって標準誤差は一致します。 | R: quantreg |
+
+<a id="note-mixed-models"></a>
+
+### 混合モデル
+
+| 番号 | 版 | 対象 | 違い | 関連 |
+|---|---|---|---|---|
+| D1090 | 1.35.1 | `coxme` | (未訳) **A coefficient that tends to infinity in coxme** (a partial likelihood monotone in a fixed effect, such as a binary covariate whose subjects with 1 all fail first; 1.35.1): both return the fit with the warning "Loglik converged before variable j ; coefficient may be infinite." and agree on the integrated partial likelihood, but stop that coefficient at other points (R where the relative change of its log-likelihood falls below 1e-8), so the coefficient, its variance, the linear predictors and the penalized likelihood differ. Neither is an estimate. Before 1.35.1 `coxme` stopped there with "the penalized information is numerically singular". | R: coxme |
 
 <a id="note-survival-analysis"></a>
 

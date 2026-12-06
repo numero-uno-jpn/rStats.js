@@ -10221,6 +10221,206 @@
       ]
     },
     {
+      "id": "D1092",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Deliberate differences",
+          "Mixed models"
+        ],
+        "ja": [
+          "意図的な違い",
+          "混合モデル"
+        ]
+      },
+      "version": "1.35.1",
+      "text": {
+        "en": "- **glmer predictions of the random part with no random terms left** (`glmerPredict` with newdata, `randomOnly: true` and `reForm: \"~0\"`; 1.35.1): lme4's predict stops (\"object 'X' not found\"); rStats.js returns 0, the random part of no terms.",
+        "ja": "- (未訳) **glmer predictions of the random part with no random terms left** (`glmerPredict` with newdata, `randomOnly: true` and `reForm: \"~0\"`; 1.35.1): lme4's predict stops (\"object 'X' not found\"); rStats.js returns 0, the random part of no terms."
+      },
+      "functions": [
+        "glmerPredict"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-fails",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/fuzz1351-mixed-post.json"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-06"
+      },
+      "notes": "",
+      "tags": [
+        "area:mixed-models",
+        "pkg:lme4",
+        "topic:random"
+      ]
+    },
+    {
+      "id": "D1093",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Deliberate differences",
+          "Mixed models"
+        ],
+        "ja": [
+          "意図的な違い",
+          "混合モデル"
+        ]
+      },
+      "version": "1.35.1",
+      "text": {
+        "en": "- **lmerTest's contest with a rank-deficient L and a right-hand side not 0** (`lmerContest`, 1.35.1): lmerTest compares the rotated estimates P'Lβ with the right-hand side itself, not with P'rhs, so a consistent hypothesis written twice (L = rbind(l, l), rhs = c(2, 2)) gives F 254.6 where the one row gives 179.4 (lmerTest also warns \"Contrast is rank deficient and test may be affected\"). `lmerContest` gives the one row's test.",
+        "ja": "- (未訳) **lmerTest's contest with a rank-deficient L and a right-hand side not 0** (`lmerContest`, 1.35.1): lmerTest compares the rotated estimates P'Lβ with the right-hand side itself, not with P'rhs, so a consistent hypothesis written twice (L = rbind(l, l), rhs = c(2, 2)) gives F 254.6 where the one row gives 179.4 (lmerTest also warns \"Contrast is rank deficient and test may be affected\"). `lmerContest` gives the one row's test."
+      },
+      "functions": [
+        "lmerContest"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-bug",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "suspected",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/check1351-mpost-probe2.txt"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-06"
+      },
+      "notes": "",
+      "tags": [
+        "area:mixed-models",
+        "pkg:lmerTest",
+        "topic:degenerate"
+      ]
+    },
+    {
+      "id": "D1094",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Deliberate differences",
+          "Mixed models"
+        ],
+        "ja": [
+          "意図的な違い",
+          "混合モデル"
+        ]
+      },
+      "version": "1.35.1",
+      "text": {
+        "en": "- **lmerTest's contest with `joint = FALSE` and one right-hand side per row** (`lmerContest`, 1.35.1): lmerTest stops (\"length(rhs) == 1L is not TRUE\": each row's test is given the whole vector); `lmerContest` tests each row against its own value.",
+        "ja": "- (未訳) **lmerTest's contest with `joint = FALSE` and one right-hand side per row** (`lmerContest`, 1.35.1): lmerTest stops (\"length(rhs) == 1L is not TRUE\": each row's test is given the whole vector); `lmerContest` tests each row against its own value."
+      },
+      "functions": [
+        "lmerContest"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-fails",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/check1351-mpost-probe2.txt"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-06"
+      },
+      "notes": "",
+      "tags": [
+        "area:mixed-models",
+        "pkg:lmerTest"
+      ]
+    },
+    {
+      "id": "D1095",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Deliberate differences",
+          "Mixed models"
+        ],
+        "ja": [
+          "意図的な違い",
+          "混合モデル"
+        ]
+      },
+      "version": "1.35.1",
+      "text": {
+        "en": "- **A random-effects column beyond 2^±500 whose estimate overflows** (`lmer`, 1.35.1; a limitation): θ is minimised on the column rescaled, but where an element of θ near 2^±1000 overflows in the units of the data (y ~ x + (x | S) with x a constant near 4e-306) `lmer` stops with \"the estimate of theta overflows in the units of the data ... rescale that predictor\"; lme4 returns its start, θ (0, 0, 1), with convergence warnings (the slope's variance is not identified there).",
+        "ja": "- (未訳) **A random-effects column beyond 2^±500 whose estimate overflows** (`lmer`, 1.35.1; a limitation): θ is minimised on the column rescaled, but where an element of θ near 2^±1000 overflows in the units of the data (y ~ x + (x | S) with x a constant near 4e-306) `lmer` stops with \"the estimate of theta overflows in the units of the data ... rescale that predictor\"; lme4 returns its start, θ (0, 0, 1), with convergence warnings (the slope's variance is not identified there)."
+      },
+      "functions": [
+        "lmer"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/check1351-mpost-log.md"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-06"
+      },
+      "notes": "",
+      "tags": [
+        "area:mixed-models",
+        "pkg:lme4",
+        "topic:convergence",
+        "topic:degenerate",
+        "topic:output",
+        "topic:overflow",
+        "topic:random",
+        "topic:scale"
+      ]
+    },
+    {
       "id": "D0566",
       "kind": "item",
       "section": {
