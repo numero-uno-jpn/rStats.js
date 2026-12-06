@@ -65,6 +65,9 @@ const KNOWN: KnownFuzz[] = [
   },
   ...(["kpss.test", "adf.test", "terasvirta.test", "ndiffs", "nsdiffs"] as const).map((fn) => ({
     fn, when: (c: FuzzCase) => c.r.error === undefined && (has(c, "single") || has(c, "smallN") || observed(c).length === 0), reason: NEW_TS_10,
+    // kpss.test on 2 or 3 values: R's statistic differs from run to run (cases 55 and 91: -2.8e-297 and -5.4e-7 in
+    // experiments/, 0.0929 and 0.25 in the fixture of the 1.35.1 integration, which rStats.js's agree with)
+    ...(fn === "kpss.test" ? { optional: true } : {}),
   })),
   ...(["ndiffs", "nsdiffs"] as const).map((fn) => ({
     fn, when: (c: FuzzCase) => c.r.warnings.some((w) => /encountered an error/.test(w)),
