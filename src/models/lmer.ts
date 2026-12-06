@@ -214,6 +214,8 @@ const EXACT_FIT_ERROR =
 const OPTIMISATION_FAILED = "lmer: the minimisation of the criterion over theta did not converge";
 const UNBOUNDED_ERROR =
   "lmer: the criterion decreases without bound as theta grows (the response is fitted exactly by the fixed and random effects, so the residual variance tends to 0)";
+const Z_SCALE_ERROR =
+  "lmer: the estimate of theta overflows in the units of the data (a column of a random-effects term is beyond 2^±500 in size, and theta is minimised on it rescaled): rescale that predictor";
 
 /**
  * The columns of the blocks T_k as lists of θ indices, the diagonal element first: changing the sign of a column
@@ -387,7 +389,8 @@ const LMER_UNSUPPORTED = ["weights", "offset", "subset", "naAction", "na.action"
  * only, once the intercept's element is 0) stay at the start, 1 on the diagonal and 0 off it, as in lme4.
  * Where the fixed and random effects fit the response exactly (the criterion decreases without bound as θ grows and
  * the residual variance tends to 0) there is no estimate: an Error (lme4 stops with a convergence warning that
- * depends on the case). The computation is sparse (a sparse Cholesky factorisation, as in lme4), so many groups are handled quickly.
+ * depends on the case). A column of a random-effects term beyond 2^±500 in size whose estimate cannot be evaluated in
+ * the units of the data (θ overflows there) is a RangeError: rescale that predictor. The computation is sparse (a sparse Cholesky factorisation, as in lme4), so many groups are handled quickly.
  *
  * The functions that take the fit ({@link lmerSummary}, {@link lmerAnova}, {@link lmerContest} and the others) need
  * the object `lmer` returned itself: a copy of it (`structuredClone`, `{ ...fit }`, JSON or `postMessage`) lacks the
@@ -563,7 +566,18 @@ export function lmerWithCriterion(formula: string, data: DataFrame, options: Lme
   } catch {
     // (the penalised least-squares matrix not positive definite in double at that theta: no evidence)
   }
-  const found = criterionAt(theta);
+  // A column of Z beyond 2^±500 (a random slope on x near 4e-306, constant there, 1.35.1 NEW-mpost-4): θ is minimised
+  // on Z rescaled (minimiseCriterionScaled), but in the units of the data an element of θ near 2^±1000 overflows in
+  // Λ'Z'ZΛ (θ² Infinity times x² 0) and the factorisation failed with an internal message. The fit and the functions
+  // that take it (lmerTest, confint, predict) work in the data's units, so an error that says so (lme4 returns its
+  // start with convergence warnings there)
+  let found: number;
+  try {
+    found = criterionAt(theta);
+  } catch (err) {
+    if (thetaColumnExponents(sScaled).z.some((e) => Math.abs(e) > 500)) throw new RangeError(Z_SCALE_ERROR);
+    throw err;
+  }
   if (large < found - 1e-6 * Math.max(1, Math.abs(found))) throw new Error(UNBOUNDED_ERROR);
 
   const r = profiledDeviance(sScaled, theta, reml, { rxInverse: true });

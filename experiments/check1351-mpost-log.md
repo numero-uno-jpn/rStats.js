@@ -61,3 +61,17 @@ input, black-box only; a trial run in arm64 R first (about 8 s).
   with convergence warnings. Case 234.
 
 Nothing fixed in rStats.js. Proposed entries (P6): NEW-mpost-1 to 4. P4: NEW-mpost-4 (a clearer error, or the fit).
+
+## P4 (session 60, 2026-12-06): NEW-mpost-4
+
+- Case 234 in rStats.js: the minimiser (on Z rescaled by thetaColumnExponents, x's column by 2^-1014) returns theta
+  (0.642, -1.683e305, 0) in the data's units; there Λ'Z'ZΛ forms θ² (Infinity) times x² (0, underflowed) and the
+  factorisation fails at the check of the estimate (lmerWithCriterion's criterionAt), with the internal message.
+- Rescaling the whole fit (the fit's internals are used by lmerTest, confint and predict in the data's units) is a
+  large change for a model whose slope variance is not identified on a constant x (lme4's value is its start). Chosen:
+  a RangeError that says so, "lmer: the estimate of theta overflows in the units of the data (a column of a
+  random-effects term is beyond 2^±500 in size, and theta is minimised on it rescaled): rescale that predictor",
+  raised only when that check fails and a column of Z is beyond 2^±500 (otherwise the old error as before). The same
+  data with x times 2^1014 fits. test/check1351Fixes-mpost.test.ts; the KNOWN entry follows the new message.
+- P6: NEW-mpost-4 as rStats.js's design (an error where lme4 returns its start with warnings); lmer's TSDoc has a
+  sentence (the Japanese API's translation in P6).
