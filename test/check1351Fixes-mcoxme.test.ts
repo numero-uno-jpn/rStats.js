@@ -34,3 +34,35 @@ describe("check1351 coxme control.iterMax fix", () => {
     expect(coxme(F, data).coefficients[0]).toBeCloseTo(0.225106332, 8);
   });
 });
+
+// 1.35.1 P4 (NEW-mcoxme-3): a partial likelihood monotone in a fixed effect was "the penalized information is
+// numerically singular" (the Newton steps ran on to β̃ near 100); R's values in experiments/check1351-mcoxme-probe2.txt
+describe("check1351 coxme where a coefficient tends to infinity", () => {
+  const n = 24;
+  const time = Array.from({ length: n }, (_, i) => i + 1);
+  const sep = { time, status: time.map((t) => (t % 5 === 0 ? 0 : 1)), x: time.map((t) => (t <= 8 ? 1 : 0)), S: time.map((_, i) => ["a", "b", "c", "d"][i % 4]!) };
+  const WARN = "Loglik converged before variable  1 ; coefficient may be infinite. ";
+  it("returns the fit with R's warning (a binary x whose x = 1 subjects all fail first)", () => {
+    const f = coxme("Surv(time, status) ~ x + (1 | S)", sep);
+    expect(f.warnings).toEqual([WARN]);
+    // R: beta 24.13 (where it stopped), IPL -33.26917761; rStats.js stops elsewhere, its IPL at least R's
+    expect(f.coefficients[0]).toBeGreaterThan(15);
+    expect(f.loglik[1]).toBeGreaterThanOrEqual(-33.26917761);
+    expect(f.loglik[1]).toBeCloseTo(-33.26917761, 4);
+    expect(f.loglik[0]).toBeCloseTo(-45.16892392, 7);
+  });
+  it("is the same on x times 1e-300 (R: beta 2.4e301, the same warning)", () => {
+    const f = coxme("Surv(time, status) ~ x + (1 | S)", { ...sep, x: sep.x.map((v) => v * 1e-300) });
+    expect(f.warnings).toEqual([WARN]);
+    expect(f.coefficients[0]).toBeGreaterThan(1.5e301);
+  });
+  it("keeps R's other coefficient on case 57 of the experiment (x constant but for one outlier, near 6e-306)", () => {
+    const k = JSON.parse(readFileSync("experiments/fuzz1351-mixed-coxme.json", "utf8")).cases[57];
+    const d = k.input.data;
+    const f = coxme(k.input.formula, { time: nums(d.time), status: nums(d.status), x: nums(d.x), A: [d.A].flat() as string[], S: [d.S].flat() as string[] }, { weights: nums(k.opts.weights), contrasts: k.opts.contrasts, sparse: false });
+    expect(f.warnings).toEqual(["Loglik converged before variable  2 ; coefficient may be infinite. "]);
+    // R: A1 -0.44202741832316966, IPL -112.28085730066623
+    expect(f.coefficients[0]).toBeCloseTo(-0.44202741832316966, 8);
+    expect(f.loglik[1]).toBeCloseTo(-112.28085730066623, 5);
+  });
+});

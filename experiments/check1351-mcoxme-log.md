@@ -63,3 +63,30 @@ standard input, black-box only; a trial run in arm64 R first (about 5 s).
 
 Proposed entries (P6): NEW-mcoxme-1 to 3; CHANGELOG: coxme's control.iterMax now follows R's iter.max (an error below
 0, truncated, the final fit only). P4: NEW-mcoxme-3 (the fit, or at least a message that does not blame the weights).
+
+## P4 (session 60, 2026-12-06): NEW-mcoxme-3
+
+- The failing case (57 of the experiment: x constant near 6e-306 but for one outlier) is not about the scale: x times
+  2^1010 or 2^1015 fails the same. It is a partial likelihood monotone in x (R: "Loglik converged before variable 2 ;
+  coefficient may be infinite.", beta -2.2e305). A binary x whose x = 1 subjects all fail first, in ordinary units,
+  failed too ("the penalized information is numerically singular").
+- Probe 2 (`check1351-mcoxme-probe2.{R,txt}`, x86_64 R): R's coxme returns such fits with that warning, beta 24.13
+  (binary x; 2.41e301 for x times 1e-300), vcov 7.5e8; with iter.max 5 "Ran out of iterations" (beta 14.1).
+- rStats.js: the inner Newton's steps in that direction stay near 1 in the scaled β̃ (they do not shrink) while the
+  PPL stops changing; they ran on to β̃ near 100 (the limit of 100 iterations), where the direction's information is
+  below the rounding. The variance search's criterion evaluations hit the same singular factors.
+- A first rule in every inner fit (stop where the PPL's relative change is below 1e-8 while the steps do not shrink)
+  changed an unrelated fit (case 16, weights near 1e8 and an outlier: its PPL near 1e9). Kept instead only where a fit's
+  factor is singular (innerFit: the first fit unchanged otherwise, then a second from 0 with that rule; kept when it
+  flags a fixed effect and its factor is not singular): every other fit of the experiment is bit for bit the same.
+- Case 111 (8 rows, an A level separated): no factor singular at the end, the fit converged at β̃ 17.8 with a
+  standard error 4e7 and no warning. A second rule for the warning only: |β̃| above 5 with a standard error above
+  100 |β̃| (in the experiment's fits: the separated ones 180 to 2e6 times, the rest at most 2 times or |β̃| below 2).
+- Results: case 57's A1 -0.4420274167 (R -0.44202741832), IPL to 1e-9, the same warning; the binary x: beta 20.1, IPL
+  -33.269159 (R -33.269178, rStats.js's variance 0.00873 for R's 0.00999 at R's other stopping point), the same
+  warning. The KNOWN entry NEW-mcoxme-3 is now "both stop on the way to infinity" (the same warning and variables,
+  the IPL within 1e-6). Case 48 (weights near 1e8 with ties: the information 1e16 times the penalty's) stays an error
+  in rStats.js, R's IPL NaN: split off as NEW-mcoxme-4 (design). test/check1351Fixes-mcoxme.test.ts; coxme's TSDoc
+  has a sentence (the Japanese API's translation in P6).
+- P6: NEW-mcoxme-3 (both: the stopping point of an infinite coefficient), NEW-mcoxme-4; CHANGELOG: coxme fits a
+  separated fixed effect with R's warning (was an error).
