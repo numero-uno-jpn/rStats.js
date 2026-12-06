@@ -47,3 +47,17 @@ describe("check1351 clmm fixes", () => {
     expect(f.stDev[0]).toBeCloseTo(0.05677, 4);
   });
 });
+
+// 1.35.1 P4: the conditional modes' Newton where H is not positive definite (the cauchit link): a gradient step took
+// case 60 33 s and the search ended at the boundary (log-likelihood -13876.5); R fails there (nlminb). See
+// experiments/check1351-mclmm-log.md (P4)
+describe("check1351 clmm's regularised inner Newton step", () => {
+  it("fits case 60 (cauchit, two terms, a weight of 1e8) quickly and inside the boundary", () => {
+    const c = cases[60];
+    const t0 = Date.now();
+    const f = clmm(c.input.formula, frame(c.input.data), { link: "cauchit", threshold: "symmetric", weights: "w", contrasts: { A: "contr.sum" }, levels: { r: ["c3", "c2", "c1"], A: ["a2", "a1"] } } as any);
+    expect(Date.now() - t0).toBeLessThan(10000);
+    expect(f.logLik).toBeGreaterThan(-1800);
+    expect(f.warnings).toEqual([]);
+  });
+});
