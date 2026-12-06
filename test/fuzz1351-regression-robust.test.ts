@@ -131,12 +131,12 @@ const KNOWN: KnownFuzz[] = [
   {
     fn: "rlm",
     when: (c) => c.r.warnings.includes("some of ... do not match") && (c.opts.a !== undefined || c.opts.b !== undefined || c.opts.c !== undefined || c.opts.k !== undefined),
-    reason: "NEW-reg-1 (design): a tuning constant the chosen psi does not use (a or b with Huber's, k with Hampel's) is ignored silently; MASS passes it to the psi function's ... and warns \"some of ... do not match\"",
+    reason: "D1293 (NEW-reg-1, design): a tuning constant the chosen psi does not use (a or b with Huber's, k with Hampel's) is ignored silently; MASS passes it to the psi function's ... and warns \"some of ... do not match\"",
   },
   {
     fn: "rlm",
     when: (c) => Number(c.opts.acc) >= 1,
-    reason: "NEW-reg-2 (design): rlm's stopping rule is the estimating equations' relative score and the scale's relative change (acc, default 1e-10); MASS's is the change of the residuals (default 1e-4). With acc 1 or more MASS stops after the first step, rStats.js where its own criterion is met: the two stop at different points",
+    reason: "D1293 (NEW-reg-2, design): rlm's stopping rule is the estimating equations' relative score and the scale's relative change (acc, default 1e-10); MASS's is the change of the residuals (default 1e-4). With acc 1 or more MASS stops after the first step, rStats.js where its own criterion is met: the two stop at different points",
   },
   ...(["rlm", "summary.rlm", "vcov.rlm"] as const).map((fn): KnownFuzz => ({
     fn,
@@ -146,27 +146,27 @@ const KNOWN: KnownFuzz[] = [
   ...(["rlm", "summary.rlm", "vcov.rlm"] as const).map((fn): KnownFuzz => ({
     fn,
     when: (c) => scaled(c) && /^(missing value where TRUE\/FALSE needed|system is computationally singular|NA\/NaN\/Inf in foreign function call)/.test(c.r.error ?? "") && thrownBy(c) === "",
-    reason: "NEW-reg-3 (r-fails, D0684's kind): data near 1e300 or 1e-300 make MASS's rlm fail (its scale or X'X overflows or underflows: \"missing value where TRUE/FALSE needed\", \"system is computationally singular\"); rStats.js fits",
+    reason: "D1261 (NEW-reg-3, r-fails, D0684's kind): data near 1e300 or 1e-300 make MASS's rlm fail (its scale or X'X overflows or underflows: \"missing value where TRUE/FALSE needed\", \"system is computationally singular\"); rStats.js fits",
   })),
   {
     fn: "rlm",
     when: (c) => scaled(c) && equivariant(c),
-    reason: "NEW-reg-3 (r-inaccurate, D0684's kind): near 1e300 or 1e-300 MASS's rlm loses accuracy (squares and the scale under- or overflow) or stops; rStats.js's fit is that of the data divided back by the factor, scaled (checked here)",
+    reason: "D1261 (NEW-reg-3, r-inaccurate, D0684's kind): near 1e300 or 1e-300 MASS's rlm loses accuracy (squares and the scale under- or overflow) or stops; rStats.js's fit is that of the data divided back by the factor, scaled (checked here)",
   },
   {
     fn: "rlm",
     when: (c) => c.opts.init === "lts" && /^'quantile' must be at most \d+$/.test(c.r.error ?? ""),
-    reason: "NEW-reg-4 (r-fails): init \"lts\" on a few complete rows (n - 1 or fewer than the design needs): MASS's lqs stops (\"'quantile' must be at most ...\"); rStats.js's deterministic LTS search starts the fit",
+    reason: "D1294 (NEW-reg-4, r-fails): init \"lts\" on a few complete rows (n - 1 or fewer than the design needs): MASS's lqs stops (\"'quantile' must be at most ...\"); rStats.js's deterministic LTS search starts the fit",
   },
   {
     fn: "rlm",
     when: (c) => (c.opts.psi === "hampel" || c.opts.psi === "bisquare") && c.opts.method !== "MM" && rRoot(c),
-    reason: "NEW-reg-5 (design): Hampel's and the bisquare psi are redescending and have several roots; rStats.js's IRLS takes half steps for them (deterministic, staying in the start's basin) where MASS takes full steps, and the two can end at different roots (MASS's solves rStats.js's estimating equations: checked here)",
+    reason: "D1293 (NEW-reg-5, design): Hampel's and the bisquare psi are redescending and have several roots; rStats.js's IRLS takes half steps for them (deterministic, staying in the start's basin) where MASS takes full steps, and the two can end at different roots (MASS's solves rStats.js's estimating equations: checked here)",
   },
   {
     fn: "rlm",
     when: (c) => c.r.warnings.some((w) => /^'rlm' failed to converge in \d+ steps$/.test(w)),
-    reason: "NEW-reg-2 (design): where MASS does not converge within maxit, the two stop at different points of their iterations (their steps and stopping rules differ)",
+    reason: "D1293 (NEW-reg-2, design): where MASS does not converge within maxit, the two stop at different points of their iterations (their steps and stopping rules differ)",
   },
   {
     fn: "rlm",

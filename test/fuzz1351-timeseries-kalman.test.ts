@@ -114,7 +114,7 @@ const KNOWN: KnownFuzz[] = [
   {
     fn: "StructTS",
     when: (c) => observedCount(c) < 2 && c.r.error === undefined,
-    reason: "NEW-ts-36 (design): structTS of fewer than two observed values is an error (no variance to estimate); R returns NaN variances or the start",
+    reason: "D1254 (NEW-ts-36, design): structTS of fewer than two observed values is an error (no variance to estimate); R returns NaN variances or the start",
   },
   {
     fn: "StructTS",

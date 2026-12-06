@@ -51,16 +51,16 @@ const D0810 = "D0810: a series plus 1e8 with differences of 1e-5 or less (offset
 const KNOWN: KnownFuzz[] = [
   {
     fn: "acf", when: ciOut,
-    reason: "NEW-ts-1 (design): acf and ccf take ci, the coverage of the band clim, and it must be in (0, 1); R's ci is an argument of plot.acf, which acf without a plot ignores (no interval is returned)",
+    reason: "D1231 (NEW-ts-1, design): acf and ccf take ci, the coverage of the band clim, and it must be in (0, 1); R's ci is an argument of plot.acf, which acf without a plot ignores (no interval is returned)",
   },
-  { fn: "ccf", when: ciOut, reason: "NEW-ts-1 (design): as acf (R's ccf passes ci to the plot)" },
+  { fn: "ccf", when: ciOut, reason: "D1231 (NEW-ts-1, design): as acf (R's ccf passes ci to the plot)" },
   {
     fn: "acf", when: (c) => c.opts.type === "partial" && c.opts.demean === false,
-    reason: "NEW-ts-2 (design): acf with type \"partial\" and demean false takes the partial autocorrelations of the covariances about 0; R's acf hands the partial type to pacf without demean (acf(u, type = \"partial\", demean = FALSE) is pacf(u): experiments/check1351-p2f-acf-probe3.txt)",
+    reason: "D1232 (NEW-ts-2, design): acf with type \"partial\" and demean false takes the partial autocorrelations of the covariances about 0; R's acf hands the partial type to pacf without demean (acf(u, type = \"partial\", demean = FALSE) is pacf(u): experiments/check1351-p2f-acf-probe3.txt)",
   },
   {
     fn: "ccf", when: (c) => nums(c.input.x).length === 1 && c.opts.type !== "covariance",
-    reason: "NEW-ts-3 (r-bug): the cross-correlation of one observation is NaN (0 / 0); R leaves the cross term unnormalised (ccf(3, 5, lag.max = 0) is 0, acf(cbind(3, 5), demean = FALSE) has the cross correlation 15: experiments/check1351-p2f-acf-probe3.txt)",
+    reason: "D1233 (NEW-ts-3, r-bug): the cross-correlation of one observation is NaN (0 / 0); R leaves the cross term unnormalised (ccf(3, 5, lag.max = 0) is 0, acf(cbind(3, 5), demean = FALSE) has the cross correlation 15: experiments/check1351-p2f-acf-probe3.txt)",
   },
   ...(["acf", "pacf", "ccf", "Box.test"] as const).map((fn) => ({ fn, when: (c: FuzzCase) => extreme(c) && rHasNaN(c), reason: D0698 })),
   ...(["ccf", "Box.test"] as const).map((fn) => ({ fn, when: (c: FuzzCase) => has(c, "offset") && has(c, "pow2"), reason: D0810 })),

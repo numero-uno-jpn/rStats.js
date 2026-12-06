@@ -2444,6 +2444,57 @@
       ]
     },
     {
+      "id": "D1238",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Deliberate differences",
+          "Random numbers"
+        ],
+        "ja": [
+          "意図的な違い",
+          "乱数"
+        ]
+      },
+      "version": "1.35.1",
+      "text": {
+        "en": "- **Random normal values with a negative sd** (`rnorm`, `arimaSim`; 1.35.1): NaN in both; R warns \"NAs produced\", rStats.js's generators give no warning.",
+        "ja": "- (未訳) **Random normal values with a negative sd** (`rnorm`, `arimaSim`; 1.35.1): NaN in both; R warns \"NAs produced\", rStats.js's generators give no warning."
+      },
+      "functions": [
+        "arimaSim",
+        "rnorm"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/fuzz1351-timeseries-arsim.json"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-06"
+      },
+      "notes": "",
+      "tags": [
+        "area:random-numbers",
+        "area:time-series",
+        "topic:output",
+        "topic:random"
+      ]
+    },
+    {
       "id": "D1141",
       "kind": "item",
       "section": {
@@ -7304,6 +7355,62 @@
       }
     },
     {
+      "id": "D1261",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Deliberate differences",
+          "Linear models"
+        ],
+        "ja": [
+          "意図的な違い",
+          "線形モデル"
+        ]
+      },
+      "version": "1.35.1",
+      "text": {
+        "en": "- **Responses and inputs near 1e300, 1e308 or 1e-300 in the ANOVA helpers, the self-starting models and rlm** (`seContrast`, `modelTables`, `SSlogis` and the other self-starting models, `rlm`; 1.35.1): R's QR, sums of squares and products overflow or underflow (\"NA/NaN/Inf in foreign function call\", NaN, Inf; Vm·input / (K + input) Inf and 0·Inf NaN in a gradient), and MASS's rlm loses accuracy or stops; rStats.js's results are those of the data scaled by a power of 2 and scaled back (as D0684), or the limits (Vm, 0) of a self-starting model.",
+        "ja": "- (未訳) **Responses and inputs near 1e300, 1e308 or 1e-300 in the ANOVA helpers, the self-starting models and rlm** (`seContrast`, `modelTables`, `SSlogis` and the other self-starting models, `rlm`; 1.35.1): R's QR, sums of squares and products overflow or underflow (\"NA/NaN/Inf in foreign function call\", NaN, Inf; Vm·input / (K + input) Inf and 0·Inf NaN in a gradient), and MASS's rlm loses accuracy or stops; rStats.js's results are those of the data scaled by a power of 2 and scaled back (as D0684), or the limits (Vm, 0) of a self-starting model."
+      },
+      "functions": [
+        "SSlogis",
+        "modelTables",
+        "rlm",
+        "seContrast"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-inaccurate",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/fuzz1351-regression-aovtools.json",
+        "experiments/fuzz1351-regression-nls.json",
+        "experiments/fuzz1351-regression-robust.json"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-06"
+      },
+      "notes": "",
+      "tags": [
+        "area:linear-models-and-anova",
+        "area:regression",
+        "pkg:MASS",
+        "topic:overflow",
+        "topic:scale"
+      ]
+    },
+    {
       "id": "D0512",
       "kind": "item",
       "section": {
@@ -7721,6 +7828,58 @@
         "topic:convergence",
         "topic:degenerate",
         "topic:weights"
+      ]
+    },
+    {
+      "id": "D1264",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Deliberate differences",
+          "Generalized linear models"
+        ],
+        "ja": [
+          "意図的な違い",
+          "一般化線形モデル"
+        ]
+      },
+      "version": "1.35.1",
+      "text": {
+        "en": "- **A power link with a family other than quasi** (`glm`, `geeglm`, `svyglm`; 1.35.1, documented): an error in rStats.js ({ power } is quasi's only); R's families take any link object (power(λ) with λ ≤ 0 is the log link, which geepack fits).",
+        "ja": "- (未訳) **A power link with a family other than quasi** (`glm`, `geeglm`, `svyglm`; 1.35.1, documented): an error in rStats.js ({ power } is quasi's only); R's families take any link object (power(λ) with λ ≤ 0 is the log link, which geepack fits)."
+      },
+      "functions": [
+        "geeglm",
+        "glm",
+        "svyglm"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/check1351-p3h-geeprobe1.txt"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-06"
+      },
+      "notes": "",
+      "tags": [
+        "area:generalized-linear-models",
+        "area:regression",
+        "pkg:geepack",
+        "topic:validation"
       ]
     },
     {
@@ -8640,6 +8799,361 @@
       }
     },
     {
+      "id": "D1282",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Deliberate differences",
+          "Regression: polr, rlm and nls"
+        ],
+        "ja": [
+          "意図的な違い",
+          "回帰: polr・rlm・nls"
+        ]
+      },
+      "version": "1.35.1",
+      "text": {
+        "en": "- **nls where R's Gauss-Newton or PORT run does not converge** (`nls`, 1.35.1; as D0532): with a small tol, a large minFactor or a few iterations R stops (\"step factor ... reduced below 'minFactor'\", \"number of iterations exceeded\", or with warnOnly a warning) where its steps were, and it stops on a singular gradient, a model evaluated out of range or (PORT) a start it finds outside the bounds; rStats.js's damped iteration reaches the least-squares solution (ties, an outlier, a few rows) or stops elsewhere.",
+        "ja": "- (未訳) **nls where R's Gauss-Newton or PORT run does not converge** (`nls`, 1.35.1; as D0532): with a small tol, a large minFactor or a few iterations R stops (\"step factor ... reduced below 'minFactor'\", \"number of iterations exceeded\", or with warnOnly a warning) where its steps were, and it stops on a singular gradient, a model evaluated out of range or (PORT) a start it finds outside the bounds; rStats.js's damped iteration reaches the least-squares solution (ties, an outlier, a few rows) or stops elsewhere."
+      },
+      "functions": [
+        "nls"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-fails",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/fuzz1351-regression-nls.json"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-06"
+      },
+      "notes": "",
+      "tags": [
+        "area:regression",
+        "pkg:base-r",
+        "topic:convergence",
+        "topic:degenerate",
+        "topic:output",
+        "topic:ties"
+      ]
+    },
+    {
+      "id": "D1283",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Deliberate differences",
+          "Regression: polr, rlm and nls"
+        ],
+        "ja": [
+          "意図的な違い",
+          "回帰: polr・rlm・nls"
+        ]
+      },
+      "version": "1.35.1",
+      "text": {
+        "en": "- **nls's covariance of a formula without a gradient on a response far from 0** (`nls`, `nlsVcov`; 1.35.1): R differentiates numerically by forward differences, which lose digits on 1e8 + y, so its covariance is off (var(b) 2.9e-4 where it is 4.73e-4; 4.75e-4 with central differences); rStats.js differentiates the formula analytically.",
+        "ja": "- (未訳) **nls's covariance of a formula without a gradient on a response far from 0** (`nls`, `nlsVcov`; 1.35.1): R differentiates numerically by forward differences, which lose digits on 1e8 + y, so its covariance is off (var(b) 2.9e-4 where it is 4.73e-4; 4.75e-4 with central differences); rStats.js differentiates the formula analytically."
+      },
+      "functions": [
+        "nls",
+        "nlsVcov"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-inaccurate",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/check1351-p3b-fixes3.json"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-06"
+      },
+      "notes": "",
+      "tags": [
+        "area:regression",
+        "topic:cancellation",
+        "topic:scale"
+      ]
+    },
+    {
+      "id": "D1284",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Deliberate differences",
+          "Regression: polr, rlm and nls"
+        ],
+        "ja": [
+          "意図的な違い",
+          "回帰: polr・rlm・nls"
+        ]
+      },
+      "version": "1.35.1",
+      "text": {
+        "en": "- **getInitial of SSlogis** (`getInitial`, 1.35.1): rStats.js's start is the least-squares fit of every row; R's self-starting routine works on the means of y at each distinct x, so its values move where x has ties (here by up to 0.1), and it stops with fewer than four distinct x (\"too few distinct input values to fit a logistic model\").",
+        "ja": "- (未訳) **getInitial of SSlogis** (`getInitial`, 1.35.1): rStats.js's start is the least-squares fit of every row; R's self-starting routine works on the means of y at each distinct x, so its values move where x has ties (here by up to 0.1), and it stops with fewer than four distinct x (\"too few distinct input values to fit a logistic model\")."
+      },
+      "functions": [
+        "getInitial"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/fuzz1351-regression-nls.json"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-06"
+      },
+      "notes": "",
+      "tags": [
+        "area:regression",
+        "pkg:base-r",
+        "topic:ties"
+      ]
+    },
+    {
+      "id": "D1285",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Deliberate differences",
+          "Regression: polr, rlm and nls"
+        ],
+        "ja": [
+          "意図的な違い",
+          "回帰: polr・rlm・nls"
+        ]
+      },
+      "version": "1.35.1",
+      "text": {
+        "en": "- **polr's fits that stop short and its Hessian** (`polr`, `polrSummary`, `polrConfint`; 1.35.1; as D0985): R's BFGS takes no step with maxit below 1, stops early with reltol 1e-4, and on a covariate near 1e8 or a weight 1e8 times the others stops on its relative criterion; its finite-difference Hessian is further off where the third derivatives are large (a standard error 0.2 % apart), and with a weight of 1e8 its deviance is off by the heavy row's rounding times 1e8; rStats.js polishes with Newton steps and takes the exact Hessian (its deviance the larger by at most 1e-8 relative).",
+        "ja": "- (未訳) **polr's fits that stop short and its Hessian** (`polr`, `polrSummary`, `polrConfint`; 1.35.1; as D0985): R's BFGS takes no step with maxit below 1, stops early with reltol 1e-4, and on a covariate near 1e8 or a weight 1e8 times the others stops on its relative criterion; its finite-difference Hessian is further off where the third derivatives are large (a standard error 0.2 % apart), and with a weight of 1e8 its deviance is off by the heavy row's rounding times 1e8; rStats.js polishes with Newton steps and takes the exact Hessian (its deviance the larger by at most 1e-8 relative)."
+      },
+      "functions": [
+        "polr",
+        "polrConfint",
+        "polrSummary"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-inaccurate",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/check1351-p3m-polrdev1.txt",
+        "experiments/fuzz1351-regression-ordinal.json"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-06"
+      },
+      "notes": "",
+      "tags": [
+        "area:regression",
+        "topic:convergence",
+        "topic:intervals",
+        "topic:r-version",
+        "topic:weights"
+      ]
+    },
+    {
+      "id": "D1287",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Deliberate differences",
+          "Regression: polr, rlm and nls"
+        ],
+        "ja": [
+          "意図的な違い",
+          "回帰: polr・rlm・nls"
+        ]
+      },
+      "version": "1.35.1",
+      "text": {
+        "en": "- **polr's start** (`polr`, 1.35.1): R's start is a binomial glm of a split of the response, and where that fails (separation, few rows, weights of 0 or 1e8: \"attempt to find suitable starting values failed\", \"initial value in 'vmmin' is not finite\") R stops; rStats.js starts from the cumulative proportions (slopes 0) and fits.",
+        "ja": "- (未訳) **polr's start** (`polr`, 1.35.1): R's start is a binomial glm of a split of the response, and where that fails (separation, few rows, weights of 0 or 1e8: \"attempt to find suitable starting values failed\", \"initial value in 'vmmin' is not finite\") R stops; rStats.js starts from the cumulative proportions (slopes 0) and fits."
+      },
+      "functions": [
+        "polr"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-fails",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/fuzz1351-regression-ordinal.json"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-06"
+      },
+      "notes": "",
+      "tags": [
+        "area:regression",
+        "pkg:base-r",
+        "topic:convergence",
+        "topic:degenerate",
+        "topic:weights"
+      ]
+    },
+    {
+      "id": "D1293",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Deliberate differences",
+          "Regression: polr, rlm and nls"
+        ],
+        "ja": [
+          "意図的な違い",
+          "回帰: polr・rlm・nls"
+        ]
+      },
+      "version": "1.35.1",
+      "text": {
+        "en": "- **rlm's tuning constants, stopping rule and redescending psi** (`rlm`, 1.35.1): a constant the chosen psi does not use is ignored silently (MASS warns \"some of ... do not match\"); rStats.js stops on the estimating equations' relative score and the scale's relative change (acc, default 1e-10), MASS on the change of the residuals (default 1e-4), so with acc 1 or more they stop at different points; for Hampel's and the bisquare psi rStats.js takes half steps (staying in the start's basin) where MASS takes full steps, and the two can end at different roots (MASS's solves rStats.js's equations).",
+        "ja": "- (未訳) **rlm's tuning constants, stopping rule and redescending psi** (`rlm`, 1.35.1): a constant the chosen psi does not use is ignored silently (MASS warns \"some of ... do not match\"); rStats.js stops on the estimating equations' relative score and the scale's relative change (acc, default 1e-10), MASS on the change of the residuals (default 1e-4), so with acc 1 or more they stop at different points; for Hampel's and the bisquare psi rStats.js takes half steps (staying in the start's basin) where MASS takes full steps, and the two can end at different roots (MASS's solves rStats.js's equations)."
+      },
+      "functions": [
+        "rlm"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/fuzz1351-regression-robust.json"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-06"
+      },
+      "notes": "",
+      "tags": [
+        "area:regression",
+        "pkg:MASS",
+        "topic:convergence",
+        "topic:degenerate"
+      ]
+    },
+    {
+      "id": "D1294",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Deliberate differences",
+          "Regression: polr, rlm and nls"
+        ],
+        "ja": [
+          "意図的な違い",
+          "回帰: polr・rlm・nls"
+        ]
+      },
+      "version": "1.35.1",
+      "text": {
+        "en": "- **rlm with init \"lts\" on a few complete rows** (`rlm`, 1.35.1): MASS's lqs stops (\"'quantile' must be at most ...\"); rStats.js's deterministic LTS search starts the fit.",
+        "ja": "- (未訳) **rlm with init \"lts\" on a few complete rows** (`rlm`, 1.35.1): MASS's lqs stops (\"'quantile' must be at most ...\"); rStats.js's deterministic LTS search starts the fit."
+      },
+      "functions": [
+        "rlm"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-fails",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/fuzz1351-regression-robust.json"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-06"
+      },
+      "notes": "",
+      "tags": [
+        "area:regression",
+        "pkg:MASS",
+        "topic:validation"
+      ]
+    },
+    {
       "id": "D0533",
       "kind": "item",
       "section": {
@@ -9282,6 +9796,853 @@
       "tags": [
         "area:regression",
         "topic:random"
+      ]
+    },
+    {
+      "id": "D1262",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Deliberate differences",
+          "Regression: rq, geeglm and glmnet"
+        ],
+        "ja": [
+          "意図的な違い",
+          "回帰: rq・geeglm・glmnet"
+        ]
+      },
+      "version": "1.35.1",
+      "text": {
+        "en": "- **geeglm's warning at maxit** (`geeglm`, 1.35.1): rStats.js warns \"geeglm did not converge in <maxit> iterations\" where its iterations stop at maxit; geepack gives no warning however its iterations stop (the values agree: geeglm's stopping rule is geepack's).",
+        "ja": "- (未訳) **geeglm's warning at maxit** (`geeglm`, 1.35.1): rStats.js warns \"geeglm did not converge in <maxit> iterations\" where its iterations stop at maxit; geepack gives no warning however its iterations stop (the values agree: geeglm's stopping rule is geepack's)."
+      },
+      "functions": [
+        "geeglm"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/check1351-p3k-geeprobe1.txt"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-06"
+      },
+      "notes": "",
+      "tags": [
+        "area:regression",
+        "pkg:geepack",
+        "topic:convergence",
+        "topic:output"
+      ]
+    },
+    {
+      "id": "D1263",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Deliberate differences",
+          "Regression: rq, geeglm and glmnet"
+        ],
+        "ja": [
+          "意図的な違い",
+          "回帰: rq・geeglm・glmnet"
+        ]
+      },
+      "version": "1.35.1",
+      "text": {
+        "en": "- **geeglm with scaleFix true** (`geeglm`, 1.35.1): geepack's scale.fix = TRUE holds the scale at the starting glm's Pearson moment whatever scale.value, against its help page; rStats.js holds scaleValue (with scaleValue set to the scale geepack held, the two agree).",
+        "ja": "- (未訳) **geeglm with scaleFix true** (`geeglm`, 1.35.1): geepack's scale.fix = TRUE holds the scale at the starting glm's Pearson moment whatever scale.value, against its help page; rStats.js holds scaleValue (with scaleValue set to the scale geepack held, the two agree)."
+      },
+      "functions": [
+        "geeglm"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-bug",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "suspected",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/check1351-p3h-geeprobe3.txt"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-06"
+      },
+      "notes": "",
+      "tags": [
+        "area:regression",
+        "pkg:geepack"
+      ]
+    },
+    {
+      "id": "D1265",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Deliberate differences",
+          "Regression: rq, geeglm and glmnet"
+        ],
+        "ja": [
+          "意図的な違い",
+          "回帰: rq・geeglm・glmnet"
+        ]
+      },
+      "version": "1.35.1",
+      "text": {
+        "en": "- **geepack's refusals** (`geeglm`, 1.35.1): geepack refuses the quasi families and inverse.gaussian (\"variance invalid.\") and links it does not list (cauchit, sqrt, power(λ) with λ > 0: \"mean.link invalid.\"), fails on data with a missing value (\"nrow(zsca) and length(y) not match\": its model frame drops the row, its cluster data do not) or a zcor of the rows given, and fails with the unstructured structure on clusters of two rows (\"contrasts can be applied only to factors with 2 or more levels\"); rStats.js fits them (the complete rows; the one correlation of the pair).",
+        "ja": "- (未訳) **geepack's refusals** (`geeglm`, 1.35.1): geepack refuses the quasi families and inverse.gaussian (\"variance invalid.\") and links it does not list (cauchit, sqrt, power(λ) with λ > 0: \"mean.link invalid.\"), fails on data with a missing value (\"nrow(zsca) and length(y) not match\": its model frame drops the row, its cluster data do not) or a zcor of the rows given, and fails with the unstructured structure on clusters of two rows (\"contrasts can be applied only to factors with 2 or more levels\"); rStats.js fits them (the complete rows; the one correlation of the pair)."
+      },
+      "functions": [
+        "geeglm"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-fails",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/check1351-p3h-geeprobe1.txt",
+        "experiments/check1351-p3h-geeprobe2.txt"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-06"
+      },
+      "notes": "",
+      "tags": [
+        "area:regression",
+        "pkg:geepack",
+        "topic:missing"
+      ]
+    },
+    {
+      "id": "D1266",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Deliberate differences",
+          "Regression: rq, geeglm and glmnet"
+        ],
+        "ja": [
+          "意図的な違い",
+          "回帰: rq・geeglm・glmnet"
+        ]
+      },
+      "version": "1.35.1",
+      "text": {
+        "en": "- **geeglm's clusters and zcor** (`geeglm`, 1.35.1): rStats.js forms the clusters from the rows used (a row with a missing value or a weight of 0 left out), so a zcor must have one row per pair of those, and uses zcor only with the userdefined and fixed structures; geepack keeps the rows of weight 0 (its values there NaN or its own) and reads a given zcor with the other structures too (independence: alpha reported as zeros; exchangeable and ar1: an error unless one row per cluster; unstructured: one alpha per column).",
+        "ja": "- (未訳) **geeglm's clusters and zcor** (`geeglm`, 1.35.1): rStats.js forms the clusters from the rows used (a row with a missing value or a weight of 0 left out), so a zcor must have one row per pair of those, and uses zcor only with the userdefined and fixed structures; geepack keeps the rows of weight 0 (its values there NaN or its own) and reads a given zcor with the other structures too (independence: alpha reported as zeros; exchangeable and ar1: an error unless one row per cluster; unstructured: one alpha per column)."
+      },
+      "functions": [
+        "geeglm"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/check1351-p3h-geeprobe5.txt"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-06"
+      },
+      "notes": "",
+      "tags": [
+        "area:regression",
+        "pkg:geepack",
+        "topic:missing",
+        "topic:weights"
+      ]
+    },
+    {
+      "id": "D1267",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Deliberate differences",
+          "Regression: rq, geeglm and glmnet"
+        ],
+        "ja": [
+          "意図的な違い",
+          "回帰: rq・geeglm・glmnet"
+        ]
+      },
+      "version": "1.35.1",
+      "text": {
+        "en": "- **geeglm on a covariate near 1e300 with a non-identity link** (`geeglm`, 1.35.1): geepack's compiled fit does not return (or its process ends); rStats.js fits.",
+        "ja": "- (未訳) **geeglm on a covariate near 1e300 with a non-identity link** (`geeglm`, 1.35.1): geepack's compiled fit does not return (or its process ends); rStats.js fits."
+      },
+      "functions": [
+        "geeglm"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-fails",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/check1351-p3h-geeprobe4.txt"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-06"
+      },
+      "notes": "",
+      "tags": [
+        "area:regression",
+        "pkg:geepack",
+        "topic:overflow"
+      ]
+    },
+    {
+      "id": "D1268",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Deliberate differences",
+          "Regression: rq, geeglm and glmnet"
+        ],
+        "ja": [
+          "意図的な違い",
+          "回帰: rq・geeglm・glmnet"
+        ]
+      },
+      "version": "1.35.1",
+      "text": {
+        "en": "- **geeglm on covariates near 1e±300 or of 1e8 + x** (`geeglm` and its anova and QIC; 1.35.1): geepack's iterations lose the column near 1e±300 (NaN, Inf or zero covariances, estimates far off), and at 1e8 + x its rank check refuses the model matrix (\"Model matrix is rank deficient; geeglm can not proceed\"), its Wald test's solve fails (\"system is computationally singular\") or its sandwich loses digits (a standard error 0.0050007 against 0.0050367 of geepack's own fit of x − 1e8); rStats.js fits the column scaled by its power of 2 and is equivariant (as D0654).",
+        "ja": "- (未訳) **geeglm on covariates near 1e±300 or of 1e8 + x** (`geeglm` and its anova and QIC; 1.35.1): geepack's iterations lose the column near 1e±300 (NaN, Inf or zero covariances, estimates far off), and at 1e8 + x its rank check refuses the model matrix (\"Model matrix is rank deficient; geeglm can not proceed\"), its Wald test's solve fails (\"system is computationally singular\") or its sandwich loses digits (a standard error 0.0050007 against 0.0050367 of geepack's own fit of x − 1e8); rStats.js fits the column scaled by its power of 2 and is equivariant (as D0654)."
+      },
+      "functions": [
+        "geeglm"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-inaccurate",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/check1351-p3k-geeprobe1.txt",
+        "experiments/fuzz1351-regression-gee.json"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-06"
+      },
+      "notes": "",
+      "tags": [
+        "area:regression",
+        "pkg:geepack",
+        "pkg:sandwich",
+        "topic:cancellation",
+        "topic:convergence",
+        "topic:degenerate",
+        "topic:overflow",
+        "topic:r-version",
+        "topic:scale"
+      ]
+    },
+    {
+      "id": "D1269",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Deliberate differences",
+          "Regression: rq, geeglm and glmnet"
+        ],
+        "ja": [
+          "意図的な違い",
+          "回帰: rq・geeglm・glmnet"
+        ]
+      },
+      "version": "1.35.1",
+      "text": {
+        "en": "- **A constant response in geeglm's follow-up functions** (`geeglm` and its follow-up functions; 1.35.1; as D0979): the scale or the fitted means are degenerate (a constant count of 0 has no finite estimate; a constant gaussian response a scale of 0); the Wald statistics, CIC and QICC are Inf, 0 or NaN where each one's iterations stop.",
+        "ja": "- (未訳) **A constant response in geeglm's follow-up functions** (`geeglm` and its follow-up functions; 1.35.1; as D0979): the scale or the fitted means are degenerate (a constant count of 0 has no finite estimate; a constant gaussian response a scale of 0); the Wald statistics, CIC and QICC are Inf, 0 or NaN where each one's iterations stop."
+      },
+      "functions": [
+        "geeglm"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/fuzz1351-regression-gee.json"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-06"
+      },
+      "notes": "",
+      "tags": [
+        "area:regression",
+        "topic:convergence",
+        "topic:degenerate"
+      ]
+    },
+    {
+      "id": "D1270",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Deliberate differences",
+          "Regression: rq, geeglm and glmnet"
+        ],
+        "ja": [
+          "意図的な違い",
+          "回帰: rq・geeglm・glmnet"
+        ]
+      },
+      "version": "1.35.1",
+      "text": {
+        "en": "- **geeglm's moment estimate of alpha** (`geeglm`, 1.35.1): rStats.js bounds it to [−0.99, 0.99], so the working correlation stays positive definite; on three clusters of two rows the estimate reaches the bound where geepack lets alpha reach −1 or pass it (alpha −1.0000000000000002 with covariances near 1e-26 and anova's df 0 with \"NaNs produced\").",
+        "ja": "- (未訳) **geeglm's moment estimate of alpha** (`geeglm`, 1.35.1): rStats.js bounds it to [−0.99, 0.99], so the working correlation stays positive definite; on three clusters of two rows the estimate reaches the bound where geepack lets alpha reach −1 or pass it (alpha −1.0000000000000002 with covariances near 1e-26 and anova's df 0 with \"NaNs produced\")."
+      },
+      "functions": [
+        "geeglm"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/check1351-p3k-geeprobe2.txt"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-06"
+      },
+      "notes": "",
+      "tags": [
+        "area:regression",
+        "pkg:geepack"
+      ]
+    },
+    {
+      "id": "D1271",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Deliberate differences",
+          "Regression: rq, geeglm and glmnet"
+        ],
+        "ja": [
+          "意図的な違い",
+          "回帰: rq・geeglm・glmnet"
+        ]
+      },
+      "version": "1.35.1",
+      "text": {
+        "en": "- **glmnet's predictions with newoffset of a fit without an offset** (`glmnetPredict`, 1.35.1): R's predict.glmnet ignores newoffset there; rStats.js adds the offset given (without it rStats.js gives R's predictions).",
+        "ja": "- (未訳) **glmnet's predictions with newoffset of a fit without an offset** (`glmnetPredict`, 1.35.1): R's predict.glmnet ignores newoffset there; rStats.js adds the offset given (without it rStats.js gives R's predictions)."
+      },
+      "functions": [
+        "glmnetPredict"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/fuzz1351-regression-glmnet.json"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-06"
+      },
+      "notes": "",
+      "tags": [
+        "area:regression",
+        "pkg:glmnet"
+      ]
+    },
+    {
+      "id": "D1272",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Deliberate differences",
+          "Regression: rq, geeglm and glmnet"
+        ],
+        "ja": [
+          "意図的な違い",
+          "回帰: rq・geeglm・glmnet"
+        ]
+      },
+      "version": "1.35.1",
+      "text": {
+        "en": "- **cvGlmnet on an automatic path of 2 points** (`cvGlmnet`, 1.35.1): R's first lambda of the master path is 9.9e35, so each fold is lined up at its own null fit and second lambda; rStats.js lines the folds up at the master path's lambdas, so cvm, cvsd and the choices differ (with nlambda 3 both agree).",
+        "ja": "- (未訳) **cvGlmnet on an automatic path of 2 points** (`cvGlmnet`, 1.35.1): R's first lambda of the master path is 9.9e35, so each fold is lined up at its own null fit and second lambda; rStats.js lines the folds up at the master path's lambdas, so cvm, cvsd and the choices differ (with nlambda 3 both agree)."
+      },
+      "functions": [
+        "cvGlmnet"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/check1351-p3p-glmnetcv2.json"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-06"
+      },
+      "notes": "",
+      "tags": [
+        "area:regression",
+        "pkg:base-r",
+        "topic:large"
+      ]
+    },
+    {
+      "id": "D1273",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Deliberate differences",
+          "Regression: rq, geeglm and glmnet"
+        ],
+        "ja": [
+          "意図的な違い",
+          "回帰: rq・geeglm・glmnet"
+        ]
+      },
+      "version": "1.35.1",
+      "text": {
+        "en": "- **glmnet on columns of extreme scale** (`glmnet`, `cvGlmnet`; 1.35.1): R does not fit a column near 1e154 or larger (its sums of squares overflow) or whose deviations are below 1e-60 (the coefficient 0, or 9.9e35, at every lambda), and its standardization of a column whose mean is a million times its standard deviation or more loses digits (a variance of exactly 84 for the column's 84.51), so the lambdas and all that follows differ; rStats.js fits the column by its size, the standardized fit not depending on the column's units.",
+        "ja": "- (未訳) **glmnet on columns of extreme scale** (`glmnet`, `cvGlmnet`; 1.35.1): R does not fit a column near 1e154 or larger (its sums of squares overflow) or whose deviations are below 1e-60 (the coefficient 0, or 9.9e35, at every lambda), and its standardization of a column whose mean is a million times its standard deviation or more loses digits (a variance of exactly 84 for the column's 84.51), so the lambdas and all that follows differ; rStats.js fits the column by its size, the standardized fit not depending on the column's units."
+      },
+      "functions": [
+        "cvGlmnet",
+        "glmnet"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-inaccurate",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/check1351-p3p-glmnetprobe5.txt"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-06"
+      },
+      "notes": "",
+      "tags": [
+        "area:regression",
+        "pkg:glmnet",
+        "topic:cancellation",
+        "topic:overflow",
+        "topic:r-version",
+        "topic:scale"
+      ]
+    },
+    {
+      "id": "D1274",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Deliberate differences",
+          "Regression: rq, geeglm and glmnet"
+        ],
+        "ja": [
+          "意図的な違い",
+          "回帰: rq・geeglm・glmnet"
+        ]
+      },
+      "version": "1.35.1",
+      "text": {
+        "en": "- **glmnet with coefficient limits of 0, and cv.glmnet on short fold paths** (`glmnet`, `cvGlmnet`; 1.35.1): with a limit of exactly 0 on some column R does not end its path by fdev (100 lambdas against 62 at fdev's default) and leaves its control settings in the session; with lower and upper limits 0 on every column R returns NaN for the first lambda of its automatic path and Inf for the others; and cv.glmnet fails where its folds' paths are short (\"length of 'dimnames' [2] not equal to array extent\", \"need at least two non-NA values to interpolate\"). rStats.js ends the path by fdev, takes the path from the gradient at the null fit and cross-validates.",
+        "ja": "- (未訳) **glmnet with coefficient limits of 0, and cv.glmnet on short fold paths** (`glmnet`, `cvGlmnet`; 1.35.1): with a limit of exactly 0 on some column R does not end its path by fdev (100 lambdas against 62 at fdev's default) and leaves its control settings in the session; with lower and upper limits 0 on every column R returns NaN for the first lambda of its automatic path and Inf for the others; and cv.glmnet fails where its folds' paths are short (\"length of 'dimnames' [2] not equal to array extent\", \"need at least two non-NA values to interpolate\"). rStats.js ends the path by fdev, takes the path from the gradient at the null fit and cross-validates."
+      },
+      "functions": [
+        "cvGlmnet",
+        "glmnet"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-bug",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "suspected",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/check1351-p3p-glmnetlimits3.txt"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-06"
+      },
+      "notes": "",
+      "tags": [
+        "area:regression",
+        "pkg:glmnet"
+      ]
+    },
+    {
+      "id": "D1275",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Deliberate differences",
+          "Regression: rq, geeglm and glmnet"
+        ],
+        "ja": [
+          "意図的な違い",
+          "回帰: rq・geeglm・glmnet"
+        ]
+      },
+      "version": "1.35.1",
+      "text": {
+        "en": "- **glmnet's null fits** (`glmnet`, `cvGlmnet`; 1.35.1): where every coefficient is 0 the fit is the null model and its deviance ratio 0 in rStats.js, where R's is the difference between its two fits of the intercept (2e-8, 3e-10); cv.glmnet's nzero at the first lambda of a ridge path counts R's coefficients near 1e-36, where rStats.js has 0.",
+        "ja": "- (未訳) **glmnet's null fits** (`glmnet`, `cvGlmnet`; 1.35.1): where every coefficient is 0 the fit is the null model and its deviance ratio 0 in rStats.js, where R's is the difference between its two fits of the intercept (2e-8, 3e-10); cv.glmnet's nzero at the first lambda of a ridge path counts R's coefficients near 1e-36, where rStats.js has 0."
+      },
+      "functions": [
+        "cvGlmnet",
+        "glmnet"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-inaccurate",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/check1351-p3p-glmnetprobe5.txt"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-06"
+      },
+      "notes": "",
+      "tags": [
+        "area:regression",
+        "pkg:glmnet"
+      ]
+    },
+    {
+      "id": "D1295",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Deliberate differences",
+          "Regression: rq, geeglm and glmnet"
+        ],
+        "ja": [
+          "意図的な違い",
+          "回帰: rq・geeglm・glmnet"
+        ]
+      },
+      "version": "1.35.1",
+      "text": {
+        "en": "- **rq where the solution is not unique** (`rq` and its summary, predictions and tests; 1.35.1): R warns \"Solution may be nonunique\" and returns a vertex, rStats.js another point of the same minimum (the same objective) and warns only where it detects the degeneracy itself; the coefficients and what follows from them differ.",
+        "ja": "- (未訳) **rq where the solution is not unique** (`rq` and its summary, predictions and tests; 1.35.1): R warns \"Solution may be nonunique\" and returns a vertex, rStats.js another point of the same minimum (the same objective) and warns only where it detects the degeneracy itself; the coefficients and what follows from them differ."
+      },
+      "functions": [
+        "rq"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/fuzz1351-regression-rq.json"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-06"
+      },
+      "notes": "",
+      "tags": [
+        "area:regression"
+      ]
+    },
+    {
+      "id": "D1296",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Deliberate differences",
+          "Regression: rq, geeglm and glmnet"
+        ],
+        "ja": [
+          "意図的な違い",
+          "回帰: rq・geeglm・glmnet"
+        ]
+      },
+      "version": "1.35.1",
+      "text": {
+        "en": "- **rq's rho with weights** (`rq`, 1.35.1): R reports the unweighted sum of the check losses at its solution, not the weighted objective it minimises (its help: \"the value(s) of objective function at the solution\"); rStats.js reports the weighted objective.",
+        "ja": "- (未訳) **rq's rho with weights** (`rq`, 1.35.1): R reports the unweighted sum of the check losses at its solution, not the weighted objective it minimises (its help: \"the value(s) of objective function at the solution\"); rStats.js reports the weighted objective."
+      },
+      "functions": [
+        "rq"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-bug",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "suspected",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/fuzz1351-regression-rq.json"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-06"
+      },
+      "notes": "",
+      "tags": [
+        "area:regression",
+        "topic:weights"
+      ]
+    },
+    {
+      "id": "D1297",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Deliberate differences",
+          "Regression: rq, geeglm and glmnet"
+        ],
+        "ja": [
+          "意図的な違い",
+          "回帰: rq・geeglm・glmnet"
+        ]
+      },
+      "version": "1.35.1",
+      "text": {
+        "en": "- **rq where R stops or crashes** (`rq`, `rqSummary`, `rqPredict`; 1.35.1): with a weight 1e8 times the others R's simplex judges the full-rank design singular (\"Singular design matrix\"); its nid or direct interval stops on \"singular matrix in 'backsolve'\" for a constant or tied response with few rows; its rank intervals of an exactly fitted constant response stop (\"NA/NaN/Inf in foreign function call (arg 23)\"); and predict.rq with type \"percentile\" and no interval crashes R. rStats.js returns the fit, the intervals (unbounded where the rank statistic cannot reach the critical value) and the predictions.",
+        "ja": "- (未訳) **rq where R stops or crashes** (`rq`, `rqSummary`, `rqPredict`; 1.35.1): with a weight 1e8 times the others R's simplex judges the full-rank design singular (\"Singular design matrix\"); its nid or direct interval stops on \"singular matrix in 'backsolve'\" for a constant or tied response with few rows; its rank intervals of an exactly fitted constant response stop (\"NA/NaN/Inf in foreign function call (arg 23)\"); and predict.rq with type \"percentile\" and no interval crashes R. rStats.js returns the fit, the intervals (unbounded where the rank statistic cannot reach the critical value) and the predictions."
+      },
+      "functions": [
+        "rq",
+        "rqPredict",
+        "rqSummary"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-fails",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/check1351-p3b-rqprobe1.txt",
+        "experiments/check1351-p3b-log.md"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-06"
+      },
+      "notes": "",
+      "tags": [
+        "area:regression",
+        "pkg:base-r",
+        "topic:degenerate",
+        "topic:intervals",
+        "topic:ties",
+        "topic:weights"
+      ]
+    },
+    {
+      "id": "D1298",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Deliberate differences",
+          "Regression: rq, geeglm and glmnet"
+        ],
+        "ja": [
+          "意図的な違い",
+          "回帰: rq・geeglm・glmnet"
+        ]
+      },
+      "version": "1.35.1",
+      "text": {
+        "en": "- **rq's eps with the simplex method** (`rq`, 1.35.1): taken by both methods (\"br\" does not use it); R's rq.fit.br refuses it (\"unused argument (eps = ...)\").",
+        "ja": "- (未訳) **rq's eps with the simplex method** (`rq`, 1.35.1): taken by both methods (\"br\" does not use it); R's rq.fit.br refuses it (\"unused argument (eps = ...)\")."
+      },
+      "functions": [
+        "rq"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/fuzz1351-regression-rq.json"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-06"
+      },
+      "notes": "",
+      "tags": [
+        "area:regression",
+        "pkg:base-r",
+        "topic:interface"
       ]
     },
     {

@@ -624,12 +624,12 @@ export const KNOWN: KnownFuzz[] = [
       const { dim: _d, ...value } = r.value as Fields;
       return agreesNormwise(js, value, c.r.warnings, (js.warnings as string[] | undefined) ?? []);
     },
-    reason: "NEW-reg-84 (design): R's predict.glmnet ignores newoffset where the fit had no offset (?predict.glmnet: an offset used in the fit must be supplied; here none was used); rStats.js adds the offset given. Checked: rStats.js without it gives R's predictions",
+    reason: "D1271 (NEW-reg-84, design): R's predict.glmnet ignores newoffset where the fit had no offset (?predict.glmnet: an offset used in the fit must be supplied; here none was used); rStats.js adds the offset given. Checked: rStats.js without it gives R's predictions",
   },
   ...["glmnet", "cv.glmnet"].map((fn): KnownFuzz => ({
     fn,
     when: rLambdaSentinel,
-    reason: "NEW-reg-83 (design): on an automatic path of fewer than 3 points R's first lambda is 9.9e35, its stand-in for infinity (times the response's scale for a gaussian fit: experiments/check1351-p3o-glmnetprobe1.txt, nlambda 2), as it takes the first lambda from the next two; rStats.js gives the path's largest lambda. Checked: every other field the same",
+    reason: "D1272 (NEW-reg-83, design): on an automatic path of fewer than 3 points R's first lambda is 9.9e35, its stand-in for infinity (times the response's scale for a gaussian fit: experiments/check1351-p3o-glmnetprobe1.txt, nlambda 2), as it takes the first lambda from the next two; rStats.js gives the path's largest lambda. Checked: every other field the same",
   })),
   // (the causes below are each checked: the case agrees with R once that cause is taken out, and not without it; the
   // others named may be taken out with it where they are found. 1.35.1 P3, p3p)
@@ -637,18 +637,18 @@ export const KNOWN: KnownFuzz[] = [
     fn,
     when: (c) => extremeColumns(c).length > 0 && agreesWithout(c, ["extreme", "rLambda", "zeroLimit", "sentinel", "tinyRidge", "short", "newoffset", "ties"]) !== undefined &&
       agreesWithout(c, ["zeroLimit", "sentinel", "tinyRidge", "short", "newoffset", "ties"]) === undefined,
-    reason: "NEW-reg-85 (r-inaccurate): R's glmnet does not fit a column whose values are near 1e154 or larger (its sums of squares overflow) or whose deviations are below 1e-60: the coefficient is 0 (or 9.9e35, R's stand-in for an infinite limit) at every lambda, standardized or not (experiments/check1351-p3p-glmnetprobe5.txt (2)); rStats.js fits it by its size, the standardized fit not depending on the column's units. Checked: rStats.js with such columns set to 0 gives R's values, with R's lambdas where R's automatic path is not rStats.js's (R takes it from the column it does not fit); a limit of 0, R's short path and R stopping short as their knowns below, and NEW-reg-87: R's coefficients near 1e-36 at the first lambda of a ridge path (alpha 0), counted in its df (experiments/check1351-p3p-glmnetprobe5.txt (6): df 3 3 3; rStats.js's 0), taken as 0 where both are below 1e-30",
+    reason: "D1273 (NEW-reg-85, r-inaccurate): R's glmnet does not fit a column whose values are near 1e154 or larger (its sums of squares overflow) or whose deviations are below 1e-60: the coefficient is 0 (or 9.9e35, R's stand-in for an infinite limit) at every lambda, standardized or not (experiments/check1351-p3p-glmnetprobe5.txt (2)); rStats.js fits it by its size, the standardized fit not depending on the column's units. Checked: rStats.js with such columns set to 0 gives R's values, with R's lambdas where R's automatic path is not rStats.js's (R takes it from the column it does not fit); a limit of 0, R's short path and R stopping short as their knowns below, and NEW-reg-87: R's coefficients near 1e-36 at the first lambda of a ridge path (alpha 0), counted in its df (experiments/check1351-p3p-glmnetprobe5.txt (6): df 3 3 3; rStats.js's 0), taken as 0 where both are below 1e-30",
   })),
   ...["glmnet", "cv.glmnet"].map((fn): KnownFuzz => ({
     fn,
     when: (c) => zeroLimit(c) && agreesWithout(c, ["zeroLimit", "sentinel", "tinyRidge", "short", "ties"])?.zeroLimit === true &&
       agreesWithout(c, ["sentinel", "tinyRidge", "short", "ties"]) === undefined,
-    reason: "NEW-reg-86 (r-bug): with a coefficient limit of exactly 0 on some column R's glmnet does not end its path by fdev, as if fdev were 0 (?glmnet.control: fdev ends both paths), and the call leaves its control settings in the session (experiments/check1351-p3p-glmnetlimits3.txt: 100 lambdas against 62 at fdev's default and 5 at fdev 0.5; a limit of -1e-10 ends it); rStats.js ends the path by fdev as without the limit. Checked: rStats.js with fdev 0 gives R's values",
+    reason: "D1274 (NEW-reg-86, r-bug): with a coefficient limit of exactly 0 on some column R's glmnet does not end its path by fdev, as if fdev were 0 (?glmnet.control: fdev ends both paths), and the call leaves its control settings in the session (experiments/check1351-p3p-glmnetlimits3.txt: 100 lambdas against 62 at fdev's default and 5 at fdev 0.5; a limit of -1e-10 ends it); rStats.js ends the path by fdev as without the limit. Checked: rStats.js with fdev 0 gives R's values",
   })),
   ...["glmnet", "cv.glmnet"].map((fn): KnownFuzz => ({
     fn,
     when: (c) => agreesWithout(c, ["sentinel", "tinyRidge", "short", "ties"])?.sentinel === true && agreesWithout(c, ["tinyRidge", "short", "ties"]) === undefined,
-    reason: "NEW-reg-83 (design): on an automatic path of fewer than 3 points R's first lambda is 9.9e35, its stand-in for infinity, as above, here with R's coefficients near 1e-36 at a ridge path's first lambda counted in df (NEW-reg-87, as above). Checked: every other field the same",
+    reason: "D1272 (NEW-reg-83, design): on an automatic path of fewer than 3 points R's first lambda is 9.9e35, its stand-in for infinity, as above, here with R's coefficients near 1e-36 at a ridge path's first lambda counted in df (NEW-reg-87, as above). Checked: every other field the same",
   })),
   {
     fn: "glmnet",
@@ -661,7 +661,7 @@ export const KNOWN: KnownFuzz[] = [
       const { warnings: _w, ...rest } = r;
       return agreesNormwise(js, rest, c.r.warnings, (js.warnings as string[] | undefined) ?? []);
     },
-    reason: "NEW-reg-88 (r-inaccurate): where every coefficient is 0 the fit is the null model and its deviance ratio 0, rStats.js's; R's is the difference between its fit of the intercept for the null deviance and on the path (2e-8, 3e-10). Checked: every coefficient 0 in both at those lambdas, R's ratio below 1e-6 in size, every other field the same",
+    reason: "D1275 (NEW-reg-88, r-inaccurate): where every coefficient is 0 the fit is the null model and its deviance ratio 0, rStats.js's; R's is the difference between its fit of the intercept for the null deviance and on the path (2e-8, 3e-10). Checked: every coefficient 0 in both at those lambdas, R's ratio below 1e-6 in size, every other field the same",
   },
   {
     fn: "glmnet",
@@ -678,12 +678,12 @@ export const KNOWN: KnownFuzz[] = [
       const { warnings: _w, ...rest } = r;
       return agreesNormwise(js, rest, c.r.warnings, (js.warnings as string[] | undefined) ?? []);
     },
-    reason: "NEW-reg-89 (r-bug): with lower and upper limits 0 on every column (no coefficient can move) R's glmnet returns NaN for the first lambda of its automatic path and Inf for the others; rStats.js takes the path from the gradient at the null fit as without the limits. Checked: every other field the same (R's deviance ratios of the null model as NEW-reg-88)",
+    reason: "D1274 (NEW-reg-89, r-bug): with lower and upper limits 0 on every column (no coefficient can move) R's glmnet returns NaN for the first lambda of its automatic path and Inf for the others; rStats.js takes the path from the gradient at the null fit as without the limits. Checked: every other field the same (R's deviance ratios of the null model as NEW-reg-88)",
   },
   {
     fn: "cv.glmnet",
     when: (c) => agreesWithRerun(c, "nl3", ["extreme", "rLambda", "zeroLimit", "tinyRidge", "ties"]) && agreesWithout(c, ["extreme", "rLambda", "zeroLimit", "sentinel", "tinyRidge", "ties"]) === undefined,
-    reason: "NEW-reg-83 (design) in cv.glmnet: on an automatic path of 2 points R's master first lambda is 9.9e35, so each fold is lined up at its own null fit and its own second lambda, where rStats.js lines the folds up at the master path's lambdas (cvm, cvsd and the choices differ). Checked: R run again with nlambda 3 (experiments/check1351-p3p-glmnetcv2.json, \"nl3\") agrees with rStats.js's with nlambda 3 (the other causes above taken out where found)",
+    reason: "D1272 (NEW-reg-83, design) in cv.glmnet: on an automatic path of 2 points R's master first lambda is 9.9e35, so each fold is lined up at its own null fit and its own second lambda, where rStats.js lines the folds up at the master path's lambdas (cvm, cvsd and the choices differ). Checked: R run again with nlambda 3 (experiments/check1351-p3p-glmnetcv2.json, \"nl3\") agrees with rStats.js's with nlambda 3 (the other causes above taken out where found)",
   },
   {
     fn: "cv.glmnet",
@@ -693,7 +693,7 @@ export const KNOWN: KnownFuzz[] = [
   {
     fn: "cv.glmnet",
     when: (c) => agreesWithout(c, ["tinyRidge", "ties"])?.tinyRidge === true && agreesWithout(c, ["ties"]) === undefined,
-    reason: "NEW-reg-87 (r-inaccurate): cv.glmnet's nzero is the full fit's df, which at the first lambda of a ridge path (alpha 0) counts R's coefficients near 1e-36 (experiments/check1351-p3p-glmnetprobe5.txt (6)); rStats.js's 0. Checked: alpha 0, an automatic path, R's count above rStats.js's at the first lambda only, every other field the same",
+    reason: "D1275 (NEW-reg-87, r-inaccurate): cv.glmnet's nzero is the full fit's df, which at the first lambda of a ridge path (alpha 0) counts R's coefficients near 1e-36 (experiments/check1351-p3p-glmnetprobe5.txt (6)); rStats.js's 0. Checked: alpha 0, an automatic path, R's count above rStats.js's at the first lambda only, every other field the same",
   },
   {
     fn: "cv.glmnet",
@@ -703,7 +703,7 @@ export const KNOWN: KnownFuzz[] = [
   {
     fn: "cv.glmnet",
     when: (c) => rerun3Of(c)?.variant.includes("prescaled") === true && agreesWithRerun3(c, ["extreme", "rLambda", "zeroLimit", "tinyRidge", "ties"]) && agreesWithout(c, ["extreme", "rLambda", "zeroLimit", "sentinel", "tinyRidge", "ties"]) === undefined,
-    reason: "NEW-reg-91 (r-inaccurate): R's standardization of a column whose mean is a million times its standard deviation or more (x1 near 1e8 with deviations near 1 to 10, no intercept) loses digits to cancellation: case 453's first lambda implies a variance of exactly 84 against the column's 84.51, case 478's (a weight of 1e8) a scale 1.7e7 times off, so the lambdas and all that follows differ. Checked: R run again on each column divided by its weighted standard deviation (two passes) with standardize FALSE (experiments/check1351-p3r-glmnetcv3.json, \"prescaled\", with the case's other causes: thresh or maxit given, the stand-in of a 2-point path) agrees with rStats.js's on the same input, whose standardized fit gives the same lambdas as R's prescaled one",
+    reason: "D1273 (NEW-reg-91, r-inaccurate): R's standardization of a column whose mean is a million times its standard deviation or more (x1 near 1e8 with deviations near 1 to 10, no intercept) loses digits to cancellation: case 453's first lambda implies a variance of exactly 84 against the column's 84.51, case 478's (a weight of 1e8) a scale 1.7e7 times off, so the lambdas and all that follows differ. Checked: R run again on each column divided by its weighted standard deviation (two passes) with standardize FALSE (experiments/check1351-p3r-glmnetcv3.json, \"prescaled\", with the case's other causes: thresh or maxit given, the stand-in of a 2-point path) agrees with rStats.js's on the same input, whose standardized fit gives the same lambdas as R's prescaled one",
   },
   {
     fn: "cv.glmnet",
@@ -756,7 +756,7 @@ export const KNOWN: KnownFuzz[] = [
       const js = jsFields(c);
       return js !== undefined && nums(js.cvm).every(Number.isFinite);
     },
-    reason: "NEW-reg-90 (r-bug): R's cv.glmnet fails where its folds' paths are short: a multinomial fold path cut by maxit (\"length of 'dimnames' [2] not equal to array extent\"), or a fold path without two finite lambdas (\"need at least two non-NA values to interpolate\": every limit 0, whose lambdas are NaN, NEW-reg-89, or maxit or nlambda 2). Checked: that error with that cause in the options, rStats.js's cvm finite",
+    reason: "D1274 (NEW-reg-90, r-bug): R's cv.glmnet fails where its folds' paths are short: a multinomial fold path cut by maxit (\"length of 'dimnames' [2] not equal to array extent\"), or a fold path without two finite lambdas (\"need at least two non-NA values to interpolate\": every limit 0, whose lambdas are NaN, NEW-reg-89, or maxit or nlambda 2). Checked: that error with that cause in the options, rStats.js's cvm finite",
   },
   ...["glmnet", "coef.glmnet"].map((fn): KnownFuzz => ({
     fn,
@@ -774,6 +774,6 @@ export const PARTS: FuzzPart[] = [
 ];
 /** the known differences of cv.glmnet that only the cases of the array's seed 1351003 show (owned by part cv3) */
 const CV3_ONLY = new Set<KnownFuzz>(KNOWN.filter((k) => k.fn === "cv.glmnet" &&
-  (k.when === rLambdaSentinel || /^(NEW-reg-91 |Rounding \(note\) with NEW-reg-86)|here with R's coefficients near 1e-36/.test(k.reason))));
+  (k.when === rLambdaSentinel || /\(NEW-reg-91[,)]|^Rounding \(note\) with NEW-reg-86|here with R's coefficients near 1e-36/.test(k.reason))));
 export const ownerOf = (k: KnownFuzz): string => (CV3_ONLY.has(k) ? "cv3" : PARTS.find((p) => p.fns.includes(k.fn))!.name);
 export const checkPart = (name: string): Record<string, number> => checkFuzzPart(EXP, CALLS, KNOWN, PARTS, name, ownerOf);

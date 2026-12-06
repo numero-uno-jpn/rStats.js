@@ -55,12 +55,12 @@ const CALLS: Record<string, FuzzCall> = {
 const has = (c: FuzzCase, axis: string): boolean => c.factors?.[`@${axis}`] === "yes" || (c.axes ?? []).includes(axis);
 const observed = (c: FuzzCase): number[] => nums(c.input.x).filter((v) => !Number.isNaN(v));
 const constant = (c: FuzzCase): boolean => { const x = observed(c); return x.every((v) => v === x[0]); };
-const NEW_TS_16 = "NEW-ts-16 (r-fails): the loess fits of stl (and so mstl, na.interp, tsoutliers, tsclean, findfrequency's spec.ar) near 1e±300: R's sums overflow or underflow (no outliers, \"zero-variance series\" at 1e-300) (mstl's trend 1.62e301 where its fit of the series divided by 1e300 gives -9.36, rStats.js's -9.36e300: experiments/check1351-p2f-decomp-probe1.txt) or fail (\"missing value where TRUE/FALSE needed\", \"NA/NaN/Inf in foreign function call\"); rStats.js's do not depend on the scale";
+const NEW_TS_16 = "D1239 (NEW-ts-16, r-fails): the loess fits of stl (and so mstl, na.interp, tsoutliers, tsclean, findfrequency's spec.ar) near 1e±300: R's sums overflow or underflow (no outliers, \"zero-variance series\" at 1e-300) (mstl's trend 1.62e301 where its fit of the series divided by 1e300 gives -9.36, rStats.js's -9.36e300: experiments/check1351-p2f-decomp-probe1.txt) or fail (\"missing value where TRUE/FALSE needed\", \"NA/NaN/Inf in foreign function call\"); rStats.js's do not depend on the scale";
 const KNOWN: KnownFuzz[] = [
   { fn: "stl", when: (c) => constant(c) && (c.opts.robust === true || c.opts.outer !== undefined), reason: "D0814: stl with robustness weights on a constant series: an exact fit keeps the weights 1; R's come from rounding noise" },
   ...(["mstl", "seasonal"] as const).map((fn) => ({
     fn, when: (c: FuzzCase) => constant(c) && has(c, "scaleHuge"),
-    reason: "NEW-ts-17 (both): a constant series near 1e300: the seasonal and remainder components are rounding noise in both (2.2e278 and 4.5e278 next to values of 1e294)",
+    reason: "D1240 (NEW-ts-17, both): a constant series near 1e300: the seasonal and remainder components are rounding noise in both (2.2e278 and 4.5e278 next to values of 1e294)",
   })),
   ...(["stl", "mstl", "trendcycle", "findfrequency", "tsoutliers", "tsclean"] as const).map((fn) => ({ fn, when: (c: FuzzCase) => has(c, "scaleHuge") || has(c, "scaleTiny"), reason: NEW_TS_16 })),
   ...(["tsoutliers"] as const).map((fn) => ({ fn, when: (c: FuzzCase) => has(c, "offset"), reason: "D0810: a series plus 1e8 with small differences: R's loess fits and quartiles lose digits (other outliers, components 5e-2 relative off)" })),

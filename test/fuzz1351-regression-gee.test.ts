@@ -213,32 +213,32 @@ const KNOWN: KnownFuzz[] = [
   {
     fn: "geeglm",
     when: (c) => c.r.warnings.length === 0 && (fitOrNone(c)?.warnings ?? []).some((w) => /^geeglm did not converge in /.test(w)) && onlyWarningsDiffer(c),
-    reason: "NEW-reg-61 (design): rStats.js warns \"geeglm did not converge in <maxit> iterations\" where its iterations stop at maxit (here maxit 2); geepack gives no warning however its iterations stop (experiments/check1351-p3k-geeprobe1.txt: maxit 1 to 12, no warning). The values agree (geeglm's stopping rule is geepack's since 1.35.1 P3/p3k).",
+    reason: "D1262 (NEW-reg-61, design): rStats.js warns \"geeglm did not converge in <maxit> iterations\" where its iterations stop at maxit (here maxit 2); geepack gives no warning however its iterations stop (experiments/check1351-p3k-geeprobe1.txt: maxit 1 to 12, no warning). The values agree (geeglm's stopping rule is geepack's since 1.35.1 P3/p3k).",
   },
   {
     fn: "geeglm",
     when: (c) => (c.opts["scale.fix"] === true || c.opts["scale.fix"] === "TRUE") && agreesAtRScale(c),
-    reason: "NEW-reg-59 (r-bug, against its help page): geepack's scale.fix = TRUE holds the scale at the starting glm's Pearson moment, whatever scale.value (experiments/check1351-p3h-geeprobe3.txt); rStats.js holds scale.value (checked: rStats.js with scale.value set to the scale R held agrees with R)",
+    reason: "D1263 (NEW-reg-59, r-bug, against its help page): geepack's scale.fix = TRUE holds the scale at the starting glm's Pearson moment, whatever scale.value (experiments/check1351-p3h-geeprobe3.txt); rStats.js holds scale.value (checked: rStats.js with scale.value set to the scale R held agrees with R)",
   },
   {
     fn: "geeglm",
     when: (c) => /^link "power" not available for (gaussian|binomial|poisson|Gamma) family/.test(thrownBy(c)),
-    reason: "NEW-reg-54 (design, GlmOptions.link's TSDoc: { power } is quasi's only): a power link with another family is an error; R's families take any link object (power(lambda) <= 0 is the log link, which geepack fits)",
+    reason: "D1264 (NEW-reg-54, design, GlmOptions.link's TSDoc: { power } is quasi's only): a power link with another family is an error; R's families take any link object (power(lambda) <= 0 is the log link, which geepack fits)",
   },
   {
     fn: "geeglm",
     when: (c) => /^(variance invalid|mean\.link invalid)/.test(c.r.error ?? "") && thrownBy(c) === "",
-    reason: "NEW-reg-55 (r-fails): geepack refuses the quasi families and inverse.gaussian (\"variance invalid.\") and the links it does not list (cauchit, sqrt, power(lambda) with lambda > 0: \"mean.link invalid.\"; experiments/check1351-p3h-geeprobe1.txt, -geeprobe2.txt); rStats.js fits them",
+    reason: "D1265 (NEW-reg-55, r-fails): geepack refuses the quasi families and inverse.gaussian (\"variance invalid.\") and the links it does not list (cauchit, sqrt, power(lambda) with lambda > 0: \"mean.link invalid.\"; experiments/check1351-p3h-geeprobe1.txt, -geeprobe2.txt); rStats.js fits them",
   },
   ...ALL.map((fn): KnownFuzz => ({
     fn,
     when: (c) => (has(c, "na") || has(c, "weights0")) && /^nrow\((zsca|zcor)\) and length\(y\) not match/.test(c.r.error ?? "") && thrownBy(c) === "",
-    reason: "NEW-reg-56 (r-fails): geepack fails on data with a missing value (\"nrow(zsca) and length(y) not match\": its model frame drops the row, its cluster data do not; experiments/check1351-p3h-geeprobe2.txt) or a zcor of the rows given; rStats.js fits the complete rows",
+    reason: "D1265 (NEW-reg-56, r-fails): geepack fails on data with a missing value (\"nrow(zsca) and length(y) not match\": its model frame drops the row, its cluster data do not; experiments/check1351-p3h-geeprobe2.txt) or a zcor of the rows given; rStats.js fits the complete rows",
   })),
   {
     fn: "geeglm",
     when: (c) => (has(c, "na") || has(c, "weights0")) && thrownBy(c) === "zcor must have one row per within-cluster pair",
-    reason: "NEW-reg-57 (design): rStats.js forms the clusters from the rows used (a row with a missing value or a weight of 0 left out), so a zcor must have one row per pair of those; geepack keeps the rows of weight 0 (its values there NaN or its own)",
+    reason: "D1266 (NEW-reg-57, design): rStats.js forms the clusters from the rows used (a row with a missing value or a weight of 0 left out), so a zcor must have one row per pair of those; geepack keeps the rows of weight 0 (its values there NaN or its own)",
   },
   {
     fn: "geeglm",
@@ -253,7 +253,7 @@ const KNOWN: KnownFuzz[] = [
   ...["geeglm", "summary.geeglm"].map((fn): KnownFuzz => ({
     fn,
     when: (c) => /^(R did not return within|R's process ended without a value)/.test(c.r.error ?? ""),
-    reason: "NEW-reg-58 (r-fails): geepack's compiled fit does not return (or its process ends) on extreme data (experiments/check1351-p3h-geeprobe4.txt: x1 near 1e300 with a non-identity link); the experiment stops waiting after 30 s",
+    reason: "D1267 (NEW-reg-58, r-fails): geepack's compiled fit does not return (or its process ends) on extreme data (experiments/check1351-p3h-geeprobe4.txt: x1 near 1e300 with a non-identity link); the experiment stops waiting after 30 s",
   })),
   ...ALL.map((fn): KnownFuzz => ({
     fn,
@@ -266,46 +266,46 @@ const KNOWN: KnownFuzz[] = [
     // it took every case of a scale axis where rStats.js is equivariant, 67 cases, with 2^-20 and no sign from R)
     when: (c) => (has(c, "scaleHuge") || has(c, "scaleTiny") || Object.values(rv(c)).some((x) => typeof x !== "boolean" && !finite(x)))
       && SCALES.some(([a]) => has(c, a)) && equivariant(c),
-    reason: "NEW-reg-60 (r-inaccurate, D0654's kind): x1 near 1e300 or 1e-300 (or times 2^-20 with other axes, where R's value has a NaN or an infinity): geepack's iterations lose the column (NaN, Inf or zero covariances, estimates far off); rStats.js fits the column scaled by its power of 2 (since 1.35.1 P3b/p3h) and is equivariant (checked: the fit of x1 brought back agrees)",
+    reason: "D1268 (NEW-reg-60, r-inaccurate, D0654's kind): x1 near 1e300 or 1e-300 (or times 2^-20 with other axes, where R's value has a NaN or an infinity): geepack's iterations lose the column (NaN, Inf or zero covariances, estimates far off); rStats.js fits the column scaled by its power of 2 (since 1.35.1 P3b/p3h) and is equivariant (checked: the fit of x1 brought back agrees)",
   })),
   ...ALL.map((fn): KnownFuzz => ({
     fn,
     // (the 11 cases of seeds 1351001-04 that the narrowed NEW-reg-60 left: #521, #534, #539, #563, #594, #614, #668,
     // #674, #700, #718, #722 at 35c18e42 + p3l)
     when: (c) => has(c, "pow2") && !has(c, "scaleHuge") && !has(c, "scaleTiny") && ["smallN", "constant", "outlier", "offset"].some((a) => has(c, a)) && equivariant(c),
-    reason: "NEW-reg-60b (unresolved): x1 times 2^-20 with a degenerate axis (a few rows, a constant response, an outlier, a response near 1e8): rStats.js is equivariant (checked: its fit of x1 brought back agrees) but R's finite values differ (variances of 1e30 or 1e-13 against rStats.js's ordinary ones, its starting glm's \"algorithm did not converge\", or rStats.js's own warnings D0104 and \"did not converge\"); whether geepack's fit of x1 brought back agrees with rStats.js is not checked (scripts/fuzz-shrink.mjs with @pow2 put back: the next step)",
+    reason: "UNRESOLVED-reg-6 (was NEW-reg-60b): x1 times 2^-20 with a degenerate axis (a few rows, a constant response, an outlier, a response near 1e8): rStats.js is equivariant (checked: its fit of x1 brought back agrees) but R's finite values differ (variances of 1e30 or 1e-13 against rStats.js's ordinary ones, its starting glm's \"algorithm did not converge\", or rStats.js's own warnings D0104 and \"did not converge\"); whether geepack's fit of x1 brought back agrees with rStats.js is not checked (scripts/fuzz-shrink.mjs with @pow2 put back: the next step)",
   })),
   {
     fn: "geeglm",
     when: (c) => raw !== undefined && c.opts.zcor !== undefined && !["userdefined", "fixed"].includes(c.opts.corstr as string),
-    reason: "NEW-reg-62 (design): rStats.js uses zcor only with the userdefined and fixed structures; geepack reads a given zcor with the others too (independence: alpha reported as zeros; exchangeable and ar1: an error unless one row per cluster; unstructured: one alpha per column; experiments/check1351-p3h-geeprobe5.txt)",
+    reason: "D1266 (NEW-reg-62, design): rStats.js uses zcor only with the userdefined and fixed structures; geepack reads a given zcor with the others too (independence: alpha reported as zeros; exchangeable and ar1: an error unless one row per cluster; unstructured: one alpha per column; experiments/check1351-p3h-geeprobe5.txt)",
   },
 
   {
     fn: "geeglm",
     when: (c) => c.opts.corstr === "unstructured" && has(c, "smallN") && /^contrasts can be applied only to factors with 2 or more levels/.test(c.r.error ?? "") && thrownBy(c) === "",
-    reason: "NEW-reg-64 (r-fails): geepack's unstructured structure on clusters of two rows (one pair of waves) fails (\"contrasts can be applied only to factors with 2 or more levels\"); rStats.js estimates the one correlation",
+    reason: "D1265 (NEW-reg-64, r-fails): geepack's unstructured structure on clusters of two rows (one pair of waves) fails (\"contrasts can be applied only to factors with 2 or more levels\"); rStats.js estimates the one correlation",
   },
   ...["summary.geeglm", "QIC"].map((fn): KnownFuzz => ({
     fn,
     when: (c) => has(c, "constant") && thrownBy(c) === "",
-    reason: "NEW-reg-63 (design, D0979's kind): a constant response in the follow-up functions: the scale or the fitted means are degenerate (a constant count of 0 has no finite estimate; a constant gaussian response a scale of 0); R's Wald statistics, CIC and QICC are Inf, 0 or NaN where its iterations stop, rStats.js's where its own stop",
+    reason: "D1269 (NEW-reg-63, design, D0979's kind): a constant response in the follow-up functions: the scale or the fitted means are degenerate (a constant count of 0 has no finite estimate; a constant gaussian response a scale of 0); R's Wald statistics, CIC and QICC are Inf, 0 or NaN where its iterations stop, rStats.js's where its own stop",
   })),
   ...ALL.filter((fn) => fn !== "geeglm").map((fn): KnownFuzz => ({
     fn,
     when: (c) => has(c, "offset") && (c.input.fit === "binom" || (c.opts.family as In | undefined)?.family === "binomial" || c.opts.family === "binomial")
       && ((/^(Model matrix is rank deficient|system is computationally singular)/.test(c.r.error ?? "") && thrownBy(c) === "") || shiftEquivariant(c)),
-    reason: "NEW-reg-65 (r-fails, r-inaccurate): a binomial GEE on x1 = 1e8 + x (spread a few units): geepack's rank check refuses the model matrix (\"Model matrix is rank deficient; geeglm can not proceed\"), its Wald test's solve fails (\"system is computationally singular\") or its sandwich loses digits (#516: x1's standard error 0.0050007 against 0.0050367 of R's own fit of x1 - 1e8, experiments/check1351-p3k-geeprobe1.txt); rStats.js fits the column centred (since 1.35.1 P3/p3k) and does not depend on the shift (checked: its fit of x1 - 1e8 has the same slopes and fitted values)",
+    reason: "D1268 (NEW-reg-65, r-fails, r-inaccurate): a binomial GEE on x1 = 1e8 + x (spread a few units): geepack's rank check refuses the model matrix (\"Model matrix is rank deficient; geeglm can not proceed\"), its Wald test's solve fails (\"system is computationally singular\") or its sandwich loses digits (#516: x1's standard error 0.0050007 against 0.0050367 of R's own fit of x1 - 1e8, experiments/check1351-p3k-geeprobe1.txt); rStats.js fits the column centred (since 1.35.1 P3/p3k) and does not depend on the shift (checked: its fit of x1 - 1e8 has the same slopes and fitted values)",
   })),
   ...ALL.filter((fn) => fn !== "vcov.geeglm").map((fn): KnownFuzz => ({
     fn,
     when: (c) => has(c, "offset") && c.r.warnings.includes("glm.fit: algorithm did not converge") && onlyWarningsDiffer(c),
-    reason: "NEW-reg-65 (r-inaccurate): a poisson GEE on a response near 1e8: R's starting glm warns \"glm.fit: algorithm did not converge\" (its deviance changes at the rounding level of 1e8; rStats.js's glm converges, so its geeglm passes no such warning); the GEE values agree",
+    reason: "D1268 (NEW-reg-65, r-inaccurate): a poisson GEE on a response near 1e8: R's starting glm warns \"glm.fit: algorithm did not converge\" (its deviance changes at the rounding level of 1e8; rStats.js's glm converges, so its geeglm passes no such warning); the GEE values agree",
   })),
   ...["predict.geeglm", "anova.geeglm", "QIC"].map((fn): KnownFuzz => ({
     fn,
     when: (c) => has(c, "smallN") && alphaAtBound(c),
-    reason: "NEW-reg-66 (design): rStats.js bounds the moment estimate of alpha to [-0.99, 0.99] (the working correlation stays positive definite); on three clusters of two rows the estimate reaches the bound and geepack lets alpha reach -1 or pass it (experiments/check1351-p3k-geeprobe1.txt, -geeprobe2.txt: alpha -1.0000000000000002 with covariances near 1e-26 and anova's df 0 with \"NaNs produced\"; #645's path goes past -1 and ends at +0.97), so the fits differ",
+    reason: "D1270 (NEW-reg-66, design): rStats.js bounds the moment estimate of alpha to [-0.99, 0.99] (the working correlation stays positive definite); on three clusters of two rows the estimate reaches the bound and geepack lets alpha reach -1 or pass it (experiments/check1351-p3k-geeprobe1.txt, -geeprobe2.txt: alpha -1.0000000000000002 with covariances near 1e-26 and anova's df 0 with \"NaNs produced\"; #645's path goes past -1 and ends at +0.97), so the fits differ",
   })),
   {
     fn: "geeglm",

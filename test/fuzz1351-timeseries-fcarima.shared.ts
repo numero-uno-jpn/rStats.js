@@ -142,18 +142,18 @@ export const KNOWN: KnownFuzz[] = [
   ...FITS.map((fn) => ({
     fn,
     when: (c: FuzzCase) => exactConstant(c) && rFitFails(c),
-    reason: "NEW-ts-39 (r-fails): ARIMA fits of a constant series: R stops in its optimiser or its linear algebra; rStats.js returns the fit of the constant",
+    reason: "D1234 (NEW-ts-39, r-fails): ARIMA fits of a constant series: R stops in its optimiser or its linear algebra; rStats.js returns the fit of the constant",
   })),
   ...FITS.map((fn) => ({
     fn,
     when: (c: FuzzCase) => observed(c).length <= 5 && (rFitFails(c) || c.r.error === undefined || c.r.error === "No ARIMA model able to be estimated" || c.r.error === "No suitable ARIMA model found"),
-    reason: "NEW-ts-40 (both): ARIMA fits of at most five values: the likelihood is flat or unbounded, so R's CSS start or optimiser fails or stops elsewhere than rStats.js's",
+    reason: "D1234 (NEW-ts-40, both): ARIMA fits of at most five values: the likelihood is flat or unbounded, so R's CSS start or optimiser fails or stops elsewhere than rStats.js's",
   })),
   ...["Arima", "auto.arima"].map((fn) => ({ fn, when: notWorse, reason: "D1034: R's optim stops short of the maximum likelihood (rStats.js's log-likelihood at least R's and the warnings the same, checked here)" })),
   {
     fn: "Arima",
     when: (c) => c.opts["include.drift"] === true && c.opts.xreg !== undefined && rFitFails(c),
-    reason: "NEW-ts-48 (r-fails): Arima with a drift and the trend regressor (the experiment's first column, the drift divided by n and rounded to 3 digits): the two are collinear up to the rounding, and R's optimiser stops on that regression (\"non-finite value supplied by optim\"); rStats.js returns a fit",
+    reason: "D1245 (NEW-ts-48, r-fails): Arima with a drift and the trend regressor (the experiment's first column, the drift divided by n and rounded to 3 digits): the two are collinear up to the rounding, and R's optimiser stops on that regression (\"non-finite value supplied by optim\"); rStats.js returns a fit",
   },
   {
     fn: "forecast.Arima",
@@ -170,11 +170,11 @@ export const KNOWN: KnownFuzz[] = [
     when: (c) => (c.axes ?? []).includes("largeN"),
     reason: "D1034: the AR(1) fit of 10000 values stops short of the maximum in R (the forecasts 1e-5 apart; Arima's largeN case of the same series, checked by its log-likelihood)",
   },
-  { fn: "auto.arima", when: levelFar, reason: "NEW-ts-42 (both): a series whose level is 1e10 times its spread or more: R takes it for a constant (ARIMA(0,0,0) and its mean, whatever d), rStats.js fits it" },
+  { fn: "auto.arima", when: levelFar, reason: "D1235 (NEW-ts-42, both): a series whose level is 1e10 times its spread or more: R takes it for a constant (ARIMA(0,0,0) and its mean, whatever d), rStats.js fits it" },
   ...["Arima", "auto.arima"].map((fn) => ({
     fn,
     when: boxCoxFar,
-    reason: "NEW-ts-42 (both): a Box-Cox transformation of a series near 1e8 leaves its relative differences of 1e-7 to rounding, so both fits are rough (coefficients 1e-2 apart, or of any size)",
+    reason: "D1235 (NEW-ts-42, both): a Box-Cox transformation of a series near 1e8 leaves its relative differences of 1e-7 to rounding, so both fits are rough (coefficients 1e-2 apart, or of any size)",
   })),
   {
     fn: "auto.arima",
@@ -183,32 +183,32 @@ export const KNOWN: KnownFuzz[] = [
       const arma = j?.arma as number[] | undefined;
       return c.r.error === "attempt to set an attribute on NULL" && arma !== undefined && arma.slice(0, 4).every((v) => v === 0) && !((j!.names as string[]).some((n) => n === "intercept" || n === "drift"));
     },
-    reason: "NEW-ts-41 (r-fails): auto.arima whose chosen model has no ARMA coefficient, mean or drift (ARIMA(0,d,0), regressors at most: allowmean or allowdrift false): R fails (\"attempt to set an attribute on NULL\"); rStats.js returns the fit",
+    reason: "D1245 (NEW-ts-41, r-fails): auto.arima whose chosen model has no ARMA coefficient, mean or drift (ARIMA(0,d,0), regressors at most: allowmean or allowdrift false): R fails (\"attempt to set an attribute on NULL\"); rStats.js returns the fit",
   },
   {
     fn: "auto.arima",
     when: (c) => { const k = startingModels(c); const nm = opt(c, "nmodels"); return c.r.error === "subscript out of bounds" && c.opts.stepwise !== false && nm !== undefined && (k === undefined || nm < k); },
-    reason: "NEW-ts-44 (r-fails, was UNRESOLVED-ts-8): auto.arima's stepwise search with nmodels below the number of its starting models (4 or 5: experiments/check1351-p2k-autoarima-probe2.txt, counted here) fails in R (\"subscript out of bounds\"); rStats.js fits the first nmodels of them (none for 0: no suitable model)",
+    reason: "D1245 (NEW-ts-44, r-fails, was UNRESOLVED-ts-8): auto.arima's stepwise search with nmodels below the number of its starting models (4 or 5: experiments/check1351-p2k-autoarima-probe2.txt, counted here) fails in R (\"subscript out of bounds\"); rStats.js fits the first nmodels of them (none for 0: no suitable model)",
   },
   {
     fn: "auto.arima",
     when: aboveFractionalMax,
-    reason: "NEW-ts-46 (design): a fractional maximum order (0.5): R's stepwise search raises an order while it is below the maximum, so it reaches one above it (ar1 for max.p 0.5, ma1 for max.q 0.5: experiments/check1351-p2k-autoarima-probe1.txt, checked here from R's orders); rStats.js keeps the orders at most the maximum",
+    reason: "D1246 (NEW-ts-46, design): a fractional maximum order (0.5): R's stepwise search raises an order while it is below the maximum, so it reaches one above it (ar1 for max.p 0.5, ma1 for max.q 0.5: experiments/check1351-p2k-autoarima-probe1.txt, checked here from R's orders); rStats.js keeps the orders at most the maximum",
   },
   {
     fn: "auto.arima",
     when: (c) => ["max.p", "max.q", "maxSeasonalP", "maxSeasonalQ"].some((k) => (opt(c, k) ?? 0) < 0) && c.r.error === "No suitable ARIMA model found",
-    reason: "NEW-ts-49 (design): negative maximum orders are 0 in rStats.js, which is R's choice in every probe (experiments/check1351-p2k-autoarima-probe1.txt) but not with every combination of options: with max.p and max.q -1 and allowmean false R finds no model; rStats.js fits the orders 0",
+    reason: "D1246 (NEW-ts-49, design): negative maximum orders are 0 in rStats.js, which is R's choice in every probe (experiments/check1351-p2k-autoarima-probe1.txt) but not with every combination of options: with max.p and max.q -1 and allowmean false R finds no model; rStats.js fits the orders 0",
   },
   {
     fn: "auto.arima",
     when: (c) => opt(c, "lambda") === 0 && observed(c).some((v) => v < 0) && (c.r.warnings as string[] | undefined)?.includes("NaNs produced") === true && JSON.stringify(nums(rValue(c).arma)) === JSON.stringify(js(c)?.arma),
-    reason: "NEW-ts-50 (warning, D0926's kind): lambda 0 on a series with negative values: the Box-Cox log is NaN there, which both treat as missing (the same model); R's log warns \"NaNs produced\" (in BoxCox, Arima and both searches: experiments/check1351-ts10-probe1.txt), rStats.js does not (UNRESOLVED-ts-10 was this)",
+    reason: "D0926 (NEW-ts-50, warning, D0926's kind): lambda 0 on a series with negative values: the Box-Cox log is NaN there, which both treat as missing (the same model); R's log warns \"NaNs produced\" (in BoxCox, Arima and both searches: experiments/check1351-ts10-probe1.txt), rStats.js does not (UNRESOLVED-ts-10 was this)",
   },
   {
     fn: "auto.arima",
     when: (c) => (opt(c, "D") ?? 0) < 0,
-    reason: "NEW-ts-45 (design): auto.arima with a negative D is an error; R ignores it for a model that is not seasonal, fits a model without the seasonal difference and without a mean (far below the likelihood of D = 0) for a seasonal one (experiments/check1351-p2k-autoarima-probe1.txt), or fails (\"attempt to set an attribute on NULL\")",
+    reason: "D1246 (NEW-ts-45, design): auto.arima with a negative D is an error; R ignores it for a model that is not seasonal, fits a model without the seasonal difference and without a mean (far below the likelihood of D = 0) for a seasonal one (experiments/check1351-p2k-autoarima-probe1.txt), or fails (\"attempt to set an attribute on NULL\")",
   },
 ];
 
@@ -220,6 +220,6 @@ export const PARTS: FuzzPart[] = [
 ];
 // a known difference of auto.arima is checked for staleness in the part of seeds 1351003-1351004 (it is optional in the
 // others), those that only other seeds meet in their part
-const OWNERS: [RegExp, string][] = [[/^NEW-ts-49/, "auto1"], [/^NEW-ts-50/, "auto3"]];
+const OWNERS: [RegExp, string][] = [[/\(NEW-ts-49\b/, "auto1"], [/\(NEW-ts-50\b/, "auto3"]];
 export const ownerOf = (k: KnownFuzz): string => (k.fn !== "auto.arima" ? "arima" : OWNERS.find(([re]) => re.test(k.reason))?.[1] ?? "auto2");
 export const checkPart = (name: string): Record<string, number> => checkFuzzPart(EXP, CALLS, KNOWN, PARTS, name, ownerOf);

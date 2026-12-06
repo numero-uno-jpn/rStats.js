@@ -118,33 +118,33 @@ const KNOWN: KnownFuzz[] = [
   {
     fn: "residuals.loglm",
     when: (c) => (has(c, "na") || has(c, "scaleHuge")) && c.r.error === "NAs are not allowed in subscripted assignments" && thrownBy(c) === "",
-    reason: "NEW-reg-15 (r-fails): a table with a missing count, or counts near 1e300 (R's fit overflows to NA): MASS's residuals.loglm stops (\"NAs are not allowed in subscripted assignments\"); rStats.js gives the residuals (NaN with a missing count)",
+    reason: "D1276 (NEW-reg-15, r-fails): a table with a missing count, or counts near 1e300 (R's fit overflows to NA): MASS's residuals.loglm stops (\"NAs are not allowed in subscripted assignments\"); rStats.js gives the residuals (NaN with a missing count)",
   },
   {
     fn: "anova.loglm",
     when: (c) => has(c, "scaleHuge") && !finite(rv(c).values) && finite(nums(js(c)?.values).filter((_, k) => k < 2 || k > 4)),
-    reason: "NEW-reg-20 (r-inaccurate, D0684's kind): counts near 1e300: R's deviances overflow (NaN); rStats.js's are finite (its fits checked as loglm's)",
+    reason: "D1279 (NEW-reg-20, r-inaccurate, D0684's kind): counts near 1e300: R's deviances overflow (NaN); rStats.js's are finite (its fits checked as loglm's)",
   },
   ...(["anova.loglm", "loglm"] as const).map((fn): KnownFuzz => ({
     fn,
     when: (c) => (has(c, "na") || has(c, "scaleHuge")) && c.r.warnings.length === 0 && (js(c)?.warnings as string[] | undefined)?.includes(NOT_CONVERGED) === true,
-    reason: "NEW-reg-21 (design): with counts near 1e300 (the absolute eps 0.1 below their rounding) rStats.js's iterative proportional scaling warns \"algorithm did not converge\"; R's does not (its deviation overflowed). (A missing count no longer warns since 1.35.1 P3b/p3g, as R: experiments/check1351-p3b-loglinnaprobe1.txt)",
+    reason: "D1277 (NEW-reg-21, design): with counts near 1e300 (the absolute eps 0.1 below their rounding) rStats.js's iterative proportional scaling warns \"algorithm did not converge\"; R's does not (its deviation overflowed). (A missing count no longer warns since 1.35.1 P3b/p3g, as R: experiments/check1351-p3b-loglinnaprobe1.txt)",
   })),
   ...(["loglin", "loglm"] as const).map((fn): KnownFuzz => ({
     fn,
     when: (c) => !finite(rv(c).param) && nums(js(c)?.param).every(Number.isNaN),
-    reason: "NEW-reg-18 (design): a fitted value of 0 (a structural or sampling zero) leaves log(fit) without a finite zero-sum parameterisation; rStats.js reports every parameter NaN (R's NA), R some of them -Inf, Inf or NaN",
+    reason: "D1278 (NEW-reg-18, design): a fitted value of 0 (a structural or sampling zero) leaves log(fit) without a finite zero-sum parameterisation; rStats.js reports every parameter NaN (R's NA), R some of them -Inf, Inf or NaN",
   })),
   ...(["loglin", "loglm"] as const).map((fn): KnownFuzz => ({
     fn,
     when: (c) => (has(c, "scaleHuge") || has(c, "scaleTiny")) && !(finite(rv(c).lrt) && finite(rv(c).pearson) && finite(rv(c).fit))
       && (equivariant(c) || (has(c, "scaleTiny") && (nums(rv(c).fit).every((v) => v === 0) || nums(rv(c).fit).every((v, i) => near(v, nums(js(c)?.fit)[i]!))))),
-    reason: "NEW-reg-20 (r-inaccurate, D0684's kind): counts near 1e300 or 1e-300: R's statistics or fit overflow or underflow (NA, NaN; near 1e-300 R's fit is 0 or its Pearson statistic 0/0); rStats.js's fit is that of the counts divided back by the factor, scaled (checked here near 1e300)",
+    reason: "D1279 (NEW-reg-20, r-inaccurate, D0684's kind): counts near 1e300 or 1e-300: R's statistics or fit overflow or underflow (NA, NaN; near 1e-300 R's fit is 0 or its Pearson statistic 0/0); rStats.js's fit is that of the counts divided back by the factor, scaled (checked here near 1e300)",
   })),
   ...(["loglin", "loglm"] as const).map((fn): KnownFuzz => ({
     fn,
     when: (c) => nums((c.input.table as In | undefined)?.dim).every((d) => d === 1) && c.input.table !== undefined,
-    reason: "NEW-reg-19 (design): a table with one level in every dimension: R's parameters are the intercept only; rStats.js lists every term with its single parameter 0",
+    reason: "D1278 (NEW-reg-19, design): a table with one level in every dimension: R's parameters are the intercept only; rStats.js lists every term with its single parameter 0",
   })),
 ];
 

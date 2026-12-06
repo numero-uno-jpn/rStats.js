@@ -474,6 +474,205 @@
       ]
     },
     {
+      "id": "D1248",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Time series and meta-analysis (1.20.0)",
+          "Where R is in error and rStats.js follows the method"
+        ],
+        "ja": [
+          "時系列とメタ分析 (1.20.0)",
+          "R の誤りで、rStats.js は手法どおりにしたもの"
+        ]
+      },
+      "version": "1.35.1",
+      "text": {
+        "en": "- **Calendars of the years before 1000** (`easter`, `bizdays`; 1.35.1): R's dates of those years do not parse (\"character string is not in a standard unambiguous format\"), so easter stops and bizdays counts other days or overflows its stack; rStats.js's calendar is the proleptic Gregorian one (from the year 1000 R agrees).",
+        "ja": "- (未訳) **Calendars of the years before 1000** (`easter`, `bizdays`; 1.35.1): R's dates of those years do not parse (\"character string is not in a standard unambiguous format\"), so easter stops and bizdays counts other days or overflows its stack; rStats.js's calendar is the proleptic Gregorian one (from the year 1000 R agrees)."
+      },
+      "functions": [
+        "bizdays",
+        "easter"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-fails",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "suspected",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/check1351-p2f-fcutil-probe1.txt"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-06"
+      },
+      "notes": "",
+      "tags": [
+        "area:time-series",
+        "pkg:base-r",
+        "topic:dates-calendar",
+        "topic:overflow"
+      ]
+    },
+    {
+      "id": "D1249",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Time series and meta-analysis (1.20.0)",
+          "Where R is in error and rStats.js follows the method"
+        ],
+        "ja": [
+          "時系列とメタ分析 (1.20.0)",
+          "R の誤りで、rStats.js は手法どおりにしたもの"
+        ]
+      },
+      "version": "1.35.1",
+      "text": {
+        "en": "- **cvLm on one observation or on a constant response** (`cvLm`, 1.35.1): of one observation the adjusted R² is NaN in rStats.js (no residual degrees of freedom), 0 in R; of a constant response that R's QR does not fit exactly (1e8 plus a constant, multiples of 2^-k, values near 1e-300) rStats.js's residuals are 0 (CV 0, criteria −Inf, adjusted R² NaN and summary.lm's warning, as R for an exact constant), where R's are rounding noise (finite criteria) or overflow near 1e300.",
+        "ja": "- (未訳) **cvLm on one observation or on a constant response** (`cvLm`, 1.35.1): of one observation the adjusted R² is NaN in rStats.js (no residual degrees of freedom), 0 in R; of a constant response that R's QR does not fit exactly (1e8 plus a constant, multiples of 2^-k, values near 1e-300) rStats.js's residuals are 0 (CV 0, criteria −Inf, adjusted R² NaN and summary.lm's warning, as R for an exact constant), where R's are rounding noise (finite criteria) or overflow near 1e300."
+      },
+      "functions": [
+        "cvLm"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-bug",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "suspected",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/check1351-p2f-fcutil-probe1.txt"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-06"
+      },
+      "notes": "",
+      "tags": [
+        "area:time-series",
+        "pkg:base-r",
+        "topic:degenerate",
+        "topic:output",
+        "topic:overflow"
+      ]
+    },
+    {
+      "id": "D1251",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Time series and meta-analysis (1.20.0)",
+          "Where R is in error and rStats.js follows the method"
+        ],
+        "ja": [
+          "時系列とメタ分析 (1.20.0)",
+          "R の誤りで、rStats.js は手法どおりにしたもの"
+        ]
+      },
+      "version": "1.35.1",
+      "text": {
+        "en": "- **fourier with h below 1** (`fourier`, 1.35.1): an error in rStats.js; R's rows n + 1 to n + h count down (h = 0 gives the rows n + 1 and n, h = −1 three rows).",
+        "ja": "- (未訳) **fourier with h below 1** (`fourier`, 1.35.1): an error in rStats.js; R's rows n + 1 to n + h count down (h = 0 gives the rows n + 1 and n, h = −1 three rows)."
+      },
+      "functions": [
+        "fourier"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-bug",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "suspected",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/check1351-p2f-fcutil-probe1.txt"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-06"
+      },
+      "notes": "",
+      "tags": [
+        "area:time-series",
+        "pkg:base-r",
+        "topic:validation"
+      ]
+    },
+    {
+      "id": "D1252",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Time series and meta-analysis (1.20.0)",
+          "Where R is in error and rStats.js follows the method"
+        ],
+        "ja": [
+          "時系列とメタ分析 (1.20.0)",
+          "R の誤りで、rStats.js は手法どおりにしたもの"
+        ]
+      },
+      "version": "1.35.1",
+      "text": {
+        "en": "- **invBoxCox's bias adjustment where lambda·z + 1 < 0** (`invBoxCox`, 1.35.1): rStats.js's b (1 + fvar (1 − lambda) / (2 (lambda z + 1)²)) is the Taylor adjustment of the sign-preserving inverse; R divides by b^(2 lambda), whose sign is wrong for an odd 2 lambda and NaN for a fractional one (lambda 1.5, z = −3: R −2.3287, rStats.js −2.2817, unadjusted −2.3052).",
+        "ja": "- (未訳) **invBoxCox's bias adjustment where lambda·z + 1 < 0** (`invBoxCox`, 1.35.1): rStats.js's b (1 + fvar (1 − lambda) / (2 (lambda z + 1)²)) is the Taylor adjustment of the sign-preserving inverse; R divides by b^(2 lambda), whose sign is wrong for an odd 2 lambda and NaN for a fractional one (lambda 1.5, z = −3: R −2.3287, rStats.js −2.2817, unadjusted −2.3052)."
+      },
+      "functions": [
+        "invBoxCox"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-bug",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "suspected",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/check1351-p2f-fcutil-probe1.txt"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-06"
+      },
+      "notes": "",
+      "tags": [
+        "area:time-series",
+        "topic:cancellation"
+      ]
+    },
+    {
       "id": "D0808",
       "kind": "item",
       "section": {
@@ -630,6 +829,218 @@
         "pkg:base-r",
         "topic:cancellation",
         "topic:scale"
+      ]
+    },
+    {
+      "id": "D1235",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Time series and meta-analysis (1.20.0)",
+          "Scale"
+        ],
+        "ja": [
+          "時系列とメタ分析 (1.20.0)",
+          "尺度"
+        ]
+      },
+      "version": "1.35.1",
+      "text": {
+        "en": "- **A series of 1e8 plus differences of 1e-5** (`arima`, `forecastArima`, `stlm` and the others, 1.35.1): the level's rounding (1.5e-8) is a visible part of the innovations, so both likelihoods are rough and the fits differ (residuals 5 % apart, log-likelihoods 238.048 and 238.039), or R's arima0 finds its system singular.",
+        "ja": "- (未訳) **A series of 1e8 plus differences of 1e-5** (`arima`, `forecastArima`, `stlm` and the others, 1.35.1): the level's rounding (1.5e-8) is a visible part of the innovations, so both likelihoods are rough and the fits differ (residuals 5 % apart, log-likelihoods 238.048 and 238.039), or R's arima0 finds its system singular."
+      },
+      "functions": [
+        "arima",
+        "forecastArima",
+        "stlm"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "note",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/fuzz1351-timeseries-arima.json"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-06"
+      },
+      "notes": "",
+      "tags": [
+        "area:time-series",
+        "pkg:base-r",
+        "topic:degenerate"
+      ]
+    },
+    {
+      "id": "D1239",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Time series and meta-analysis (1.20.0)",
+          "Scale"
+        ],
+        "ja": [
+          "時系列とメタ分析 (1.20.0)",
+          "尺度"
+        ]
+      },
+      "version": "1.35.1",
+      "text": {
+        "en": "- **Decompositions and simple forecasts near 1e±300** (`stl`, `mstl`, `naInterp`, `tsoutliers`, `tsclean`, `findfrequency`, `meanf`, `rwf`, `naive`, `snaive`; 1.35.1): R's loess sums overflow or underflow (mstl's trend 1.62e301 where its fit of the series divided by 1e300 gives −9.36; \"zero-variance series\" at 1e-300) or fail (\"missing value where TRUE/FALSE needed\", \"NA/NaN/Inf in foreign function call\"), and the intervals of the simple forecasts are −Inf and Inf (the sd of the residuals overflows); rStats.js's results do not depend on the scale.",
+        "ja": "- (未訳) **Decompositions and simple forecasts near 1e±300** (`stl`, `mstl`, `naInterp`, `tsoutliers`, `tsclean`, `findfrequency`, `meanf`, `rwf`, `naive`, `snaive`; 1.35.1): R's loess sums overflow or underflow (mstl's trend 1.62e301 where its fit of the series divided by 1e300 gives −9.36; \"zero-variance series\" at 1e-300) or fail (\"missing value where TRUE/FALSE needed\", \"NA/NaN/Inf in foreign function call\"), and the intervals of the simple forecasts are −Inf and Inf (the sd of the residuals overflows); rStats.js's results do not depend on the scale."
+      },
+      "functions": [
+        "findfrequency",
+        "meanf",
+        "mstl",
+        "naInterp",
+        "naive",
+        "rwf",
+        "snaive",
+        "stl",
+        "tsclean",
+        "tsoutliers"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-fails",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/check1351-p2f-decomp-probe1.txt",
+        "experiments/fuzz1351-timeseries-fcutil.json"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-06"
+      },
+      "notes": "",
+      "tags": [
+        "area:time-series",
+        "pkg:base-r",
+        "topic:intervals",
+        "topic:missing",
+        "topic:overflow",
+        "topic:scale"
+      ]
+    },
+    {
+      "id": "D1240",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Time series and meta-analysis (1.20.0)",
+          "Scale"
+        ],
+        "ja": [
+          "時系列とメタ分析 (1.20.0)",
+          "尺度"
+        ]
+      },
+      "version": "1.35.1",
+      "text": {
+        "en": "- **The decomposition of a constant series near 1e300** (`stl`, `mstl`; 1.35.1): the seasonal and remainder components are rounding noise in both (2.2e278 and 4.5e278 beside values of 1e294).",
+        "ja": "- (未訳) **The decomposition of a constant series near 1e300** (`stl`, `mstl`; 1.35.1): the seasonal and remainder components are rounding noise in both (2.2e278 and 4.5e278 beside values of 1e294)."
+      },
+      "functions": [
+        "mstl",
+        "stl"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "note",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/fuzz1351-timeseries-decomp.json"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-06"
+      },
+      "notes": "",
+      "tags": [
+        "area:time-series",
+        "topic:degenerate",
+        "topic:overflow"
+      ]
+    },
+    {
+      "id": "D1243",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Time series and meta-analysis (1.20.0)",
+          "Scale"
+        ],
+        "ja": [
+          "時系列とメタ分析 (1.20.0)",
+          "尺度"
+        ]
+      },
+      "version": "1.35.1",
+      "text": {
+        "en": "- **nsdiffs of a series near 1e-305** (`nsdiffs`, 1.35.1): R takes a series whose first value is below 1.5e-8 in size as constant when its mean absolute difference from that value is below 1.5e-8 (all.equal compares absolutely there), so it gives 0 for any such series; rStats.js compares relatively (the decision does not depend on the scale).",
+        "ja": "- (未訳) **nsdiffs of a series near 1e-305** (`nsdiffs`, 1.35.1): R takes a series whose first value is below 1.5e-8 in size as constant when its mean absolute difference from that value is below 1.5e-8 (all.equal compares absolutely there), so it gives 0 for any such series; rStats.js compares relatively (the decision does not depend on the scale)."
+      },
+      "functions": [
+        "nsdiffs"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-inaccurate",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/fuzz1351-timeseries-urtest.json"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-06"
+      },
+      "notes": "",
+      "tags": [
+        "area:time-series",
+        "topic:degenerate",
+        "topic:overflow"
       ]
     },
     {
@@ -1591,6 +2002,751 @@
           "topic:weights"
         ]
       }
+    },
+    {
+      "id": "D1234",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Time series and meta-analysis (1.20.0)",
+          "Short, degenerate and invalid series"
+        ],
+        "ja": [
+          "時系列とメタ分析 (1.20.0)",
+          "短い系列・退化した系列・不正な入力"
+        ]
+      },
+      "version": "1.35.1",
+      "text": {
+        "en": "- **ARIMA fits of a constant series or of at most five values** (`arima`, `forecastArima`, `autoArima`; 1.35.1): on a constant series (also after differencing) R stops in its optimiser or its linear algebra (\"Lapack routine dgesv: system is exactly singular\", \"non-finite value supplied by optim\", \"initial value in 'vmmin' is not finite\", \"system is computationally singular\"), where rStats.js returns the fit of the constant; on at most five values, about as many as the coefficients, the likelihood is flat or unbounded, so R's CSS start or optimiser fails (\"non-stationary AR part from CSS\") or stops elsewhere than rStats.js.",
+        "ja": "- (未訳) **ARIMA fits of a constant series or of at most five values** (`arima`, `forecastArima`, `autoArima`; 1.35.1): on a constant series (also after differencing) R stops in its optimiser or its linear algebra (\"Lapack routine dgesv: system is exactly singular\", \"non-finite value supplied by optim\", \"initial value in 'vmmin' is not finite\", \"system is computationally singular\"), where rStats.js returns the fit of the constant; on at most five values, about as many as the coefficients, the likelihood is flat or unbounded, so R's CSS start or optimiser fails (\"non-stationary AR part from CSS\") or stops elsewhere than rStats.js."
+      },
+      "functions": [
+        "arima",
+        "autoArima",
+        "forecastArima"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-fails",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/fuzz1351-timeseries-arima.json"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-06"
+      },
+      "notes": "",
+      "tags": [
+        "area:time-series",
+        "pkg:base-r",
+        "topic:convergence",
+        "topic:degenerate"
+      ]
+    },
+    {
+      "id": "D1236",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Time series and meta-analysis (1.20.0)",
+          "Short, degenerate and invalid series"
+        ],
+        "ja": [
+          "時系列とメタ分析 (1.20.0)",
+          "短い系列・退化した系列・不正な入力"
+        ]
+      },
+      "version": "1.35.1",
+      "text": {
+        "en": "- **arima with a seasonal order and a period below 1** (`arima`, 1.35.1): an error in rStats.js; R fits a seasonal lag of 0 (the seasonal AR repeats the AR), truncates a period of 0.5, and crashes for a negative period with a seasonal AR part.",
+        "ja": "- (未訳) **arima with a seasonal order and a period below 1** (`arima`, 1.35.1): an error in rStats.js; R fits a seasonal lag of 0 (the seasonal AR repeats the AR), truncates a period of 0.5, and crashes for a negative period with a seasonal AR part."
+      },
+      "functions": [
+        "arima"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/check1351-p2j-arima-probe1.txt"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-06"
+      },
+      "notes": "",
+      "tags": [
+        "area:time-series",
+        "topic:validation"
+      ]
+    },
+    {
+      "id": "D1237",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Time series and meta-analysis (1.20.0)",
+          "Short, degenerate and invalid series"
+        ],
+        "ja": [
+          "時系列とメタ分析 (1.20.0)",
+          "短い系列・退化した系列・不正な入力"
+        ]
+      },
+      "version": "1.35.1",
+      "text": {
+        "en": "- **ar of degenerate series** (`ar`, 1.35.1): with method \"ols\" on a constant series or too few values for the order R warns (\"model order: k singularities in the computation of the projection matrix\"), gives the singular orders an AIC of Inf or fails (\"argument is not a matrix\", \"non-conformable arguments\"); with method \"mle\" and order.max below 1 R stops (\"argument must be coercible to non-negative integer\", \"all parameters were fixed\"). rStats.js fits them (the mean for order 0).",
+        "ja": "- (未訳) **ar of degenerate series** (`ar`, 1.35.1): with method \"ols\" on a constant series or too few values for the order R warns (\"model order: k singularities in the computation of the projection matrix\"), gives the singular orders an AIC of Inf or fails (\"argument is not a matrix\", \"non-conformable arguments\"); with method \"mle\" and order.max below 1 R stops (\"argument must be coercible to non-negative integer\", \"all parameters were fixed\"). rStats.js fits them (the mean for order 0)."
+      },
+      "functions": [
+        "ar"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-fails",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/fuzz1351-timeseries-arsim.json"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-06"
+      },
+      "notes": "",
+      "tags": [
+        "area:time-series",
+        "pkg:base-r",
+        "topic:degenerate",
+        "topic:interface",
+        "topic:validation"
+      ]
+    },
+    {
+      "id": "D1241",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Time series and meta-analysis (1.20.0)",
+          "Short, degenerate and invalid series"
+        ],
+        "ja": [
+          "時系列とメタ分析 (1.20.0)",
+          "短い系列・退化した系列・不正な入力"
+        ]
+      },
+      "version": "1.35.1",
+      "text": {
+        "en": "- **ets on at most five values, and models whose criteria nearly tie** (`ets`, 1.35.1): on clean short series R and rStats.js give the same model, warnings and forecasts (162 of 192 designed calls); they differ on two values with a trend (the squared errors are minimal along a valley and each optimiser stops at another point of it: sigma² equal, alpha and beta not) and for AAA on m < n < 2m values (R keeps its starting parameters with sigma² NaN and NA forecasts). Where two models' criteria differ by less than 1e-4 relative, the choice follows the optimisers' last digits.",
+        "ja": "- (未訳) **ets on at most five values, and models whose criteria nearly tie** (`ets`, 1.35.1): on clean short series R and rStats.js give the same model, warnings and forecasts (162 of 192 designed calls); they differ on two values with a trend (the squared errors are minimal along a valley and each optimiser stops at another point of it: sigma² equal, alpha and beta not) and for AAA on m < n < 2m values (R keeps its starting parameters with sigma² NaN and NA forecasts). Where two models' criteria differ by less than 1e-4 relative, the choice follows the optimisers' last digits."
+      },
+      "functions": [
+        "ets"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "note",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/check1351-p2j-ets-short1.txt"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-06"
+      },
+      "notes": "",
+      "tags": [
+        "area:time-series",
+        "topic:convergence",
+        "topic:output",
+        "topic:ties"
+      ]
+    },
+    {
+      "id": "D1242",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Time series and meta-analysis (1.20.0)",
+          "Short, degenerate and invalid series"
+        ],
+        "ja": [
+          "時系列とメタ分析 (1.20.0)",
+          "短い系列・退化した系列・不正な入力"
+        ]
+      },
+      "version": "1.35.1",
+      "text": {
+        "en": "- **ets on series with missing values** (`ets`, `ses`, `holt`, `hw`; 1.35.1): R fails (\"No model able to be fitted\"); rStats.js fits, the missing values skipped by the filter (D0812).",
+        "ja": "- (未訳) **ets on series with missing values** (`ets`, `ses`, `holt`, `hw`; 1.35.1): R fails (\"No model able to be fitted\"); rStats.js fits, the missing values skipped by the filter (D0812)."
+      },
+      "functions": [
+        "ets",
+        "holt",
+        "hw",
+        "ses"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-fails",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/fuzz1351-timeseries-expsmooth.json"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-06"
+      },
+      "notes": "",
+      "tags": [
+        "area:time-series",
+        "topic:missing"
+      ]
+    },
+    {
+      "id": "D1244",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Time series and meta-analysis (1.20.0)",
+          "Short, degenerate and invalid series"
+        ],
+        "ja": [
+          "時系列とメタ分析 (1.20.0)",
+          "短い系列・退化した系列・不正な入力"
+        ]
+      },
+      "version": "1.35.1",
+      "text": {
+        "en": "- **ets's MAM on a series whose first value is 20 times the others** (`ets`, 1.35.1): rStats.js finds no admissible fit (\"no model able to be fitted\"); R's fit forecasts values that go negative.",
+        "ja": "- (未訳) **ets's MAM on a series whose first value is 20 times the others** (`ets`, 1.35.1): rStats.js finds no admissible fit (\"no model able to be fitted\"); R's fit forecasts values that go negative."
+      },
+      "functions": [
+        "ets"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/fuzz1351-timeseries-expsmooth.json"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-06"
+      },
+      "notes": "",
+      "tags": [
+        "area:time-series",
+        "pkg:base-r"
+      ]
+    },
+    {
+      "id": "D1245",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Time series and meta-analysis (1.20.0)",
+          "Short, degenerate and invalid series"
+        ],
+        "ja": [
+          "時系列とメタ分析 (1.20.0)",
+          "短い系列・退化した系列・不正な入力"
+        ]
+      },
+      "version": "1.35.1",
+      "text": {
+        "en": "- **forecastArima and autoArima where R's code stops** (1.35.1): with a drift and a regressor collinear with it up to rounding R's optimiser stops (\"non-finite value supplied by optim\"); where the chosen model has no ARMA coefficient, mean or drift (ARIMA(0,d,0) with allowmean or allowdrift false) auto.arima fails (\"attempt to set an attribute on NULL\"); and its stepwise search with nmodels below the number of its starting models fails (\"subscript out of bounds\"), where rStats.js fits the first nmodels of them. rStats.js returns the fits.",
+        "ja": "- (未訳) **forecastArima and autoArima where R's code stops** (1.35.1): with a drift and a regressor collinear with it up to rounding R's optimiser stops (\"non-finite value supplied by optim\"); where the chosen model has no ARMA coefficient, mean or drift (ARIMA(0,d,0) with allowmean or allowdrift false) auto.arima fails (\"attempt to set an attribute on NULL\"); and its stepwise search with nmodels below the number of its starting models fails (\"subscript out of bounds\"), where rStats.js fits the first nmodels of them. rStats.js returns the fits."
+      },
+      "functions": [],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-fails",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/check1351-p2k-autoarima-probe2.txt",
+        "experiments/fuzz1351-timeseries-fcarima.json"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-06"
+      },
+      "notes": "",
+      "tags": [
+        "area:time-series",
+        "pkg:base-r",
+        "topic:convergence"
+      ]
+    },
+    {
+      "id": "D1246",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Time series and meta-analysis (1.20.0)",
+          "Short, degenerate and invalid series"
+        ],
+        "ja": [
+          "時系列とメタ分析 (1.20.0)",
+          "短い系列・退化した系列・不正な入力"
+        ]
+      },
+      "version": "1.35.1",
+      "text": {
+        "en": "- **autoArima's maximum orders and D out of range** (`autoArima`, 1.35.1): a fractional maximum order is a bound in rStats.js, where R's stepwise search raises an order while it is below the maximum and so reaches one above it (AR(1) for max.p 0.5); negative maximum orders are 0 (R's choice in every probe, but R finds no model with max.p and max.q −1 and allowmean false); a negative D is an error, which R ignores for a model that is not seasonal, fits without the seasonal difference and the mean for a seasonal one, or fails on.",
+        "ja": "- (未訳) **autoArima's maximum orders and D out of range** (`autoArima`, 1.35.1): a fractional maximum order is a bound in rStats.js, where R's stepwise search raises an order while it is below the maximum and so reaches one above it (AR(1) for max.p 0.5); negative maximum orders are 0 (R's choice in every probe, but R finds no model with max.p and max.q −1 and allowmean false); a negative D is an error, which R ignores for a model that is not seasonal, fits without the seasonal difference and the mean for a seasonal one, or fails on."
+      },
+      "functions": [
+        "autoArima"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/check1351-p2k-autoarima-probe1.txt"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-06"
+      },
+      "notes": "",
+      "tags": [
+        "area:time-series",
+        "pkg:base-r",
+        "topic:validation"
+      ]
+    },
+    {
+      "id": "D1247",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Time series and meta-analysis (1.20.0)",
+          "Short, degenerate and invalid series"
+        ],
+        "ja": [
+          "時系列とメタ分析 (1.20.0)",
+          "短い系列・退化した系列・不正な入力"
+        ]
+      },
+      "version": "1.35.1",
+      "text": {
+        "en": "- **stlm with a Box-Cox lambda, biasadj and a missing value** (`stlm`, 1.35.1): R's bias adjustment takes the variance of the residuals with the missing one (NA), so every fitted value is NA; rStats.js takes the variance of the observed residuals.",
+        "ja": "- (未訳) **stlm with a Box-Cox lambda, biasadj and a missing value** (`stlm`, 1.35.1): R's bias adjustment takes the variance of the residuals with the missing one (NA), so every fitted value is NA; rStats.js takes the variance of the observed residuals."
+      },
+      "functions": [
+        "stlm"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/check1351-p2k-stlm-lambda1.txt"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-06"
+      },
+      "notes": "",
+      "tags": [
+        "area:time-series",
+        "pkg:base-r",
+        "topic:missing"
+      ]
+    },
+    {
+      "id": "D1250",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Time series and meta-analysis (1.20.0)",
+          "Short, degenerate and invalid series"
+        ],
+        "ja": [
+          "時系列とメタ分析 (1.20.0)",
+          "短い系列・退化した系列・不正な入力"
+        ]
+      },
+      "version": "1.35.1",
+      "text": {
+        "en": "- **Frequencies below 1 and inverted bounds** (`snaive`, `accuracy`, `boxCoxLambda`; 1.35.1): errors in rStats.js; R's snaive takes a vector's frequency 1 (the naive forecasts) and below 1 warns that the lag is not an integer and returns NA, its accuracy rounds a seasonal lag of 0.5 to 0 (a MASE of 0.0196 where the lag-1 scale gives 0.586), and BoxCox.lambda with lower above upper returns a value near upper (Guerrero, with \"NA/NaN replaced by maximum positive value\") or stops (\"wrong sign in 'by' argument\").",
+        "ja": "- (未訳) **Frequencies below 1 and inverted bounds** (`snaive`, `accuracy`, `boxCoxLambda`; 1.35.1): errors in rStats.js; R's snaive takes a vector's frequency 1 (the naive forecasts) and below 1 warns that the lag is not an integer and returns NA, its accuracy rounds a seasonal lag of 0.5 to 0 (a MASE of 0.0196 where the lag-1 scale gives 0.586), and BoxCox.lambda with lower above upper returns a value near upper (Guerrero, with \"NA/NaN replaced by maximum positive value\") or stops (\"wrong sign in 'by' argument\")."
+      },
+      "functions": [
+        "accuracy",
+        "boxCoxLambda",
+        "snaive"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/check1351-p2f-fcutil-probe1.txt"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-06"
+      },
+      "notes": "",
+      "tags": [
+        "area:time-series",
+        "pkg:base-r",
+        "topic:interface"
+      ]
+    },
+    {
+      "id": "D1254",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Time series and meta-analysis (1.20.0)",
+          "Short, degenerate and invalid series"
+        ],
+        "ja": [
+          "時系列とメタ分析 (1.20.0)",
+          "短い系列・退化した系列・不正な入力"
+        ]
+      },
+      "version": "1.35.1",
+      "text": {
+        "en": "- **Too few values for the estimate** (`structTS`, `specPgram`, the unit-root tests, `ndiffs`, `nsdiffs`; 1.35.1): an error in rStats.js (fewer than two observed values for structTS and spec.pgram, too few for a test's regression); R returns NaN, the start, a value of an underdetermined fit, or 0 (ndiffs, nsdiffs).",
+        "ja": "- (未訳) **Too few values for the estimate** (`structTS`, `specPgram`, the unit-root tests, `ndiffs`, `nsdiffs`; 1.35.1): an error in rStats.js (fewer than two observed values for structTS and spec.pgram, too few for a test's regression); R returns NaN, the start, a value of an underdetermined fit, or 0 (ndiffs, nsdiffs)."
+      },
+      "functions": [
+        "ndiffs",
+        "nsdiffs",
+        "specPgram",
+        "structTS"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/fuzz1351-timeseries-kalman.json",
+        "experiments/fuzz1351-timeseries-urtest.json"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-06"
+      },
+      "notes": "",
+      "tags": [
+        "area:time-series",
+        "pkg:base-r",
+        "topic:validation"
+      ]
+    },
+    {
+      "id": "D1256",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Time series and meta-analysis (1.20.0)",
+          "Short, degenerate and invalid series"
+        ],
+        "ja": [
+          "時系列とメタ分析 (1.20.0)",
+          "短い系列・退化した系列・不正な入力"
+        ]
+      },
+      "version": "1.35.1",
+      "text": {
+        "en": "- **ar with missing values** (`ar`, 1.35.1): an error in rStats.js; R's Yule-Walker fit with na.pass uses the autocovariances of the pairs both observed.",
+        "ja": "- (未訳) **ar with missing values** (`ar`, 1.35.1): an error in rStats.js; R's Yule-Walker fit with na.pass uses the autocovariances of the pairs both observed."
+      },
+      "functions": [
+        "ar"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/fuzz1351-timeseries-spec.json"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-06"
+      },
+      "notes": "",
+      "tags": [
+        "area:time-series",
+        "topic:missing",
+        "topic:validation"
+      ]
+    },
+    {
+      "id": "D1257",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Time series and meta-analysis (1.20.0)",
+          "Short, degenerate and invalid series"
+        ],
+        "ja": [
+          "時系列とメタ分析 (1.20.0)",
+          "短い系列・退化した系列・不正な入力"
+        ]
+      },
+      "version": "1.35.1",
+      "text": {
+        "en": "- **Unit-root tests of constant or exactly fitted series** (`kpssTest`, `poTest`, the tests' long-run variance; 1.35.1): the KPSS test of a constant series is NaN (no variance about the level), poTest of columns that fit exactly is an error, and a long-run variance that is 0 up to rounding is 0 in rStats.js; R's values come from the rounding residues (0.833 for three values of 1e8; a statistic of −1.02e8), with or without summary.lm's warning \"essentially perfect fit\".",
+        "ja": "- (未訳) **Unit-root tests of constant or exactly fitted series** (`kpssTest`, `poTest`, the tests' long-run variance; 1.35.1): the KPSS test of a constant series is NaN (no variance about the level), poTest of columns that fit exactly is an error, and a long-run variance that is 0 up to rounding is 0 in rStats.js; R's values come from the rounding residues (0.833 for three values of 1e8; a statistic of −1.02e8), with or without summary.lm's warning \"essentially perfect fit\"."
+      },
+      "functions": [
+        "kpssTest",
+        "poTest"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/fuzz1351-timeseries-urtest.json"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-06"
+      },
+      "notes": "",
+      "tags": [
+        "area:time-series",
+        "pkg:base-r",
+        "topic:degenerate",
+        "topic:output",
+        "topic:validation"
+      ]
+    },
+    {
+      "id": "D1258",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Time series and meta-analysis (1.20.0)",
+          "Short, degenerate and invalid series"
+        ],
+        "ja": [
+          "時系列とメタ分析 (1.20.0)",
+          "短い系列・退化した系列・不正な入力"
+        ]
+      },
+      "version": "1.35.1",
+      "text": {
+        "en": "- **ndiffs and nsdiffs where the test fails** (1.35.1): rStats.js stops the differencing silently on a series too short for the test; forecast warns with the test's own error (\"The chosen unit root test encountered an error ... From embed(): wrong embedding dimension\").",
+        "ja": "- (未訳) **ndiffs and nsdiffs where the test fails** (1.35.1): rStats.js stops the differencing silently on a series too short for the test; forecast warns with the test's own error (\"The chosen unit root test encountered an error ... From embed(): wrong embedding dimension\")."
+      },
+      "functions": [],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/fuzz1351-timeseries-urtest.json"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-06"
+      },
+      "notes": "",
+      "tags": [
+        "area:time-series",
+        "pkg:forecast"
+      ]
+    },
+    {
+      "id": "D1259",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Time series and meta-analysis (1.20.0)",
+          "Short, degenerate and invalid series"
+        ],
+        "ja": [
+          "時系列とメタ分析 (1.20.0)",
+          "短い系列・退化した系列・不正な入力"
+        ]
+      },
+      "version": "1.35.1",
+      "text": {
+        "en": "- **dmTest's parameter** (`dmTest`, 1.35.1): rStats.js reports the t's degrees of freedom; forecast 9.0.2's parameter is c(h, power).",
+        "ja": "- (未訳) **dmTest's parameter** (`dmTest`, 1.35.1): rStats.js reports the t's degrees of freedom; forecast 9.0.2's parameter is c(h, power)."
+      },
+      "functions": [
+        "dmTest"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/check1351-p2f-log.md"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-06"
+      },
+      "notes": "",
+      "tags": [
+        "area:time-series",
+        "pkg:forecast"
+      ]
     },
     {
       "id": "D0816",

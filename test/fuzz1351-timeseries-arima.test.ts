@@ -129,23 +129,23 @@ const KNOWN: KnownFuzz[] = [
   ...ALL.map((fn) => ({
     fn,
     when: (c: FuzzCase) => exactConstant(c) && rFitFails(c),
-    reason: "NEW-ts-39 (r-fails): ARIMA fits of a constant series (a constant also after differencing): R stops in its optimiser or its linear algebra (\"Lapack routine dgesv: system is exactly singular\", \"non-finite value supplied by optim\", \"initial value in 'vmmin' is not finite\", \"system is computationally singular\"); rStats.js returns the fit of the constant",
+    reason: "D1234 (NEW-ts-39, r-fails): ARIMA fits of a constant series (a constant also after differencing): R stops in its optimiser or its linear algebra (\"Lapack routine dgesv: system is exactly singular\", \"non-finite value supplied by optim\", \"initial value in 'vmmin' is not finite\", \"system is computationally singular\"); rStats.js returns the fit of the constant",
   })),
   ...["arima", "predict.Arima", "arima0", "tsdiag"].map((fn) => ({
     fn,
     when: (c: FuzzCase) => observed(c).length <= 5 && (rFitFails(c) || c.r.error === undefined),
-    reason: "NEW-ts-40 (both): ARIMA fits of at most five values, about as many as the coefficients: the likelihood is flat or unbounded, so R's CSS start or optimiser fails (\"non-finite value supplied by optim\" for one value, \"Lapack routine dgesv: system is exactly singular\", \"non-stationary AR part from CSS\") or stops elsewhere than rStats.js's (other coefficients, residuals of other signs)",
+    reason: "D1234 (NEW-ts-40, both): ARIMA fits of at most five values, about as many as the coefficients: the likelihood is flat or unbounded, so R's CSS start or optimiser fails (\"non-finite value supplied by optim\" for one value, \"Lapack routine dgesv: system is exactly singular\", \"non-stationary AR part from CSS\") or stops elsewhere than rStats.js's (other coefficients, residuals of other signs)",
   })),
   ...["arima", "predict.Arima", "arima0"].map((fn) => ({ fn, when: notWorse, reason: D1034 })),
   ...["arima0", "tsdiag"].map((fn) => ({
     fn,
     when: levelRounding,
-    reason: "NEW-ts-42 (both): a series of 1e8 plus differences of 1e-5 (the level 1e12 times its spread or more): the level's rounding (1.5e-8) is a visible part of the innovations, so both likelihoods are rough there and the fits differ (tsdiag's residuals 5% apart, R's log-likelihood 238.048 against rStats.js's 238.039) or R's arima0 finds its system singular",
+    reason: "D1235 (NEW-ts-42, both): a series of 1e8 plus differences of 1e-5 (the level 1e12 times its spread or more): the level's rounding (1.5e-8) is a visible part of the innovations, so both likelihoods are rough there and the fits differ (tsdiag's residuals 5% apart, R's log-likelihood 238.048 against rStats.js's 238.039) or R's arima0 finds its system singular",
   })),
   {
     fn: "arima",
     when: (c) => seasonalBelow1(c) && c.r.error === undefined,
-    reason: "NEW-ts-37 (design): arima with a seasonal order and a period below 1 is an error; R fits a seasonal lag of 0 (period 0: the seasonal AR repeats the AR) or truncates the period 0.5 (and crashes for a negative period with a seasonal AR part: experiments/check1351-p2j-arima-probe1.txt)",
+    reason: "D1236 (NEW-ts-37, design): arima with a seasonal order and a period below 1 is an error; R fits a seasonal lag of 0 (period 0: the seasonal AR repeats the AR) or truncates the period 0.5 (and crashes for a negative period with a seasonal AR part: experiments/check1351-p2j-arima-probe1.txt)",
   },
   {
     fn: "arima0",

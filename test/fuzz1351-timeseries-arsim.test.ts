@@ -61,17 +61,17 @@ const method = (c: FuzzCase): string => String(c.opts.method ?? c.input.method ?
 const rError = (c: FuzzCase, re: RegExp): boolean => c.r.error !== undefined && re.test(c.r.error);
 const rWarns = (c: FuzzCase, re: RegExp): boolean => c.r.warnings.some((w) => re.test(w));
 const D0808 = "D0808: far from unit scale R's ar overflows or underflows (\"NA/NaN/Inf in foreign function call\", \"zero-variance series\" for tiny series, NaN fits, the MLE's \"non-finite value supplied by optim\"); rStats.js fits the series divided by a power of two";
-const SINGULAR = "NEW-ts-7 (r-fails): ar(method = \"ols\") of degenerate series (a constant, too few values for the order): R warns \"model order: k singularities in the computation of the projection matrix ...\", gives the singular orders an AIC of Inf or fails (\"argument is not a matrix\", \"non-conformable arguments\"); rStats.js fits them without a warning";
+const SINGULAR = "D1237 (NEW-ts-7, r-fails): ar(method = \"ols\") of degenerate series (a constant, too few values for the order): R warns \"model order: k singularities in the computation of the projection matrix ...\", gives the singular orders an AIC of Inf or fails (\"argument is not a matrix\", \"non-conformable arguments\"); rStats.js fits them without a warning";
 const KNOWN: KnownFuzz[] = [
   { fn: "ar", when: (c) => farScale(c) && (c.r.error !== undefined || method(c) === "ols"), reason: D0808 },
   { fn: "ar", when: (c) => method(c) === "ols" && (rWarns(c, /singularities/) || rError(c, /not a matrix|non-conformable/)), reason: SINGULAR },
   { fn: "ar", when: (c) => method(c) === "mle" && (exactConstant(c) || nums(c.input.x).length <= 5) && rError(c, /coercible to non-negative integer|all parameters were fixed/),
-    reason: "NEW-ts-35 (r-fails): ar(method = \"mle\") with order.max below 1 of a constant series or of a few values: R stops (\"argument must be coercible to non-negative integer\", \"all parameters were fixed\"); rStats.js fits the mean" },
+    reason: "D1237 (NEW-ts-35, r-fails): ar(method = \"mle\") with order.max below 1 of a constant series or of a few values: R stops (\"argument must be coercible to non-negative integer\", \"all parameters were fixed\"); rStats.js fits the mean" },
   { fn: "ar", when: (c) => method(c) === "mle" && c.r.error === undefined, reason: "D1035: ar(method = \"mle\"): R's optimiser stops short of the maximum" },
   { fn: "predict.ar", when: (c) => farScale(c), reason: D0808 },
   { fn: "predict.ar", when: (c) => method(c) === "ols" && rWarns(c, /singularities/), reason: SINGULAR },
   { fn: "predict.ar", when: (c) => method(c) === "mle" && rWarns(c, /convergence problem/), reason: "D1035: ar(method = \"mle\"): R's optimiser stops short of the maximum (\"possible convergence problem: optim gave code = 1\" on three values)" },
-  { fn: "arima.sim", when: (c) => Number(c.opts.sd) < 0 && c.opts["rand.gen"] === undefined, reason: "NEW-ts-34: rnorm with a negative sd gives NaN in both; R warns \"NAs produced\", rStats.js's generators give no warning (the random area)" },
+  { fn: "arima.sim", when: (c) => Number(c.opts.sd) < 0 && c.opts["rand.gen"] === undefined, reason: "D1238 (NEW-ts-34): rnorm with a negative sd gives NaN in both; R warns \"NAs produced\", rStats.js's generators give no warning (the random area)" },
 ];
 
 describe("fuzz1351-timeseries-arsim: autoregressive fits and simulation on covering arrays", () => {

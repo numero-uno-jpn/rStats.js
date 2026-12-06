@@ -143,12 +143,12 @@ const KNOWN: KnownFuzz[] = [
   {
     fn: "mle",
     when: (c) => nums(rv(c).convergence)[0] === 1 && within(c, 1e-3),
-    reason: "NEW-reg-76 (note): both stop at maxit (R's convergence 1) at the same point, not a minimum (the covariance has negative variances): the numerical Hessian there is taken from rounding-sized differences and agrees within 1e-3 only",
+    reason: "D1280 (NEW-reg-76, note): both stop at maxit (R's convergence 1) at the same point, not a minimum (the covariance has negative variances): the numerical Hessian there is taken from rounding-sized differences and agrees within 1e-3 only",
   },
   {
     fn: "mle",
     when: (c) => nums(c.opts.nobs)[0]! < 0 && c.r.warnings.includes("NaNs produced") && onlyWarnings(c),
-    reason: "NEW-reg-74 (design): a negative nobs: R's BIC (called by the experiment on the fit) warns \"NaNs produced\" for log(nobs); rStats.js's fit has the BIC (NaN) without a warning",
+    reason: "D1281 (NEW-reg-74, design): a negative nobs: R's BIC (called by the experiment on the fit) warns \"NaNs produced\" for log(nobs); rStats.js's fit has the BIC (NaN) without a warning",
   },
   {
     fn: "mle",
@@ -176,7 +176,7 @@ const KNOWN: KnownFuzz[] = [
   ...["profile.mle"].map((fn): KnownFuzz => ({
     fn,
     when: (c) => has(c, "pow2") && has(c, "offset") && within(c, 1e-4),
-    reason: "NEW-reg-75 (note): a sample at 95.367 (1e8 times 2^-20) with a spread near 2e-6: the minus log-likelihood's minimum in lsig (near -13) is resolved only to the rounding of its sums of squares (about 1e-5): R's and rStats.js's BFGS stop 5e-5 apart in lsig (checked within 1e-4)",
+    reason: "D1280 (NEW-reg-75, note): a sample at 95.367 (1e8 times 2^-20) with a spread near 2e-6: the minus log-likelihood's minimum in lsig (near -13) is resolved only to the rounding of its sums of squares (about 1e-5): R's and rStats.js's BFGS stop 5e-5 apart in lsig (checked within 1e-4)",
   })),
 ];
 

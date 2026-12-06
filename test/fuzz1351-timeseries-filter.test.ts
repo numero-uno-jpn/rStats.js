@@ -92,7 +92,7 @@ const CALLS: Record<string, FuzzCall> = {
 
 // ---- the known differences ----
 const anyNaN = (v: unknown): boolean => nums(v).some(Number.isNaN);
-const NEW_TS_4 = "NEW-ts-4 (r-bug): the transform of a vector with a missing value is NaN everywhere (every value depends on every input); R's fft and mvfft leave some values finite (or NA only in part of them)";
+const NEW_TS_4 = "D1253 (NEW-ts-4, r-bug): the transform of a vector with a missing value is NaN everywhere (every value depends on every input); R's fft and mvfft leave some values finite (or NA only in part of them)";
 const KNOWN: KnownFuzz[] = [
   {
     fn: "nextn", when: (c) => !(Number(c.input.n) >= 0 && Number.isInteger(Number(c.input.n))),

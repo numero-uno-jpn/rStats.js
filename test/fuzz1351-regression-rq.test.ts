@@ -164,22 +164,22 @@ const KNOWN: KnownFuzz[] = [
   ...(["rq", ...FOLLOW] as const).map((fn): KnownFuzz => ({
     fn,
     when: (c) => nonunique(c) && sameRho(c),
-    reason: "NEW-reg-28 (design): the solution set of the linear program is not a point (ties, few rows); R warns \"Solution may be nonunique\" and returns a vertex, rStats.js another point of the same minimum (its objective equal to R's, checked here) and warns only where it detects the degeneracy itself; the coefficients and what follows from them (the summary's intervals, the predictions, the Wald tests) differ",
+    reason: "D1295 (NEW-reg-28, design): the solution set of the linear program is not a point (ties, few rows); R warns \"Solution may be nonunique\" and returns a vertex, rStats.js another point of the same minimum (its objective equal to R's, checked here) and warns only where it detects the degeneracy itself; the coefficients and what follows from them (the summary's intervals, the predictions, the Wald tests) differ",
   })),
   {
     fn: "rq",
     when: (c) => raw.weights !== undefined && unweightedRho(c),
-    reason: "NEW-reg-29 (r-inaccurate): with weights R's rq reports rho as the unweighted sum of the check losses at its solution (checked here), not the weighted objective it minimises (?rq: \"the value(s) of objective function at the solution\"); rStats.js reports the weighted objective.",
+    reason: "D1296 (NEW-reg-29, r-inaccurate): with weights R's rq reports rho as the unweighted sum of the check losses at its solution (checked here), not the weighted objective it minimises (?rq: \"the value(s) of objective function at the solution\"); rStats.js reports the weighted objective.",
   },
   ...(["rq", "predict.rq.interval"] as const).map((fn): KnownFuzz => ({
     fn,
     when: (c) => has(c, "scaleTiny") && nums(rv(c).rho)[0]! > [fitOfCase(c)?.rho ?? Number.NaN].flat()[0]!,
-    reason: "NEW-reg-20 (r-inaccurate, D0684's kind): data near 1e-300: R's rq stops short of the minimum (its rho the larger, checked here), so that its fit and what follows from it differ (rStats.js's point may be flagged nonunique where R's is not)",
+    reason: "D1279 (NEW-reg-20, r-inaccurate, D0684's kind): data near 1e-300: R's rq stops short of the minimum (its rho the larger, checked here), so that its fit and what follows from it differ (rStats.js's point may be flagged nonunique where R's is not)",
   })),
   {
     fn: "rq",
     when: (c) => raw.maxit !== undefined && /did not converge within maxit/.test(thrownBy(c)),
-    reason: "NEW-reg-23 (design): maxit is rStats.js's own limit of its iterations (R's fitting functions take none); the interior-point method \"fn\" needs more than 2",
+    reason: "D0401 (NEW-reg-23, design): maxit is rStats.js's own limit of its iterations (R's fitting functions take none); the interior-point method \"fn\" needs more than 2",
   },
   {
     fn: "rq",
@@ -189,37 +189,37 @@ const KNOWN: KnownFuzz[] = [
   {
     fn: "rq",
     when: (c) => /^maxit must be a positive integer/.test(thrownBy(c)) && !(Number.isInteger(nums(raw.maxit)[0]) && nums(raw.maxit)[0]! >= 1),
-    reason: "NEW-reg-23 (design, D0401's kind): maxit is rStats.js's own limit of its iterations (R's fitting functions take none, so R is called without it); a maxit below 1 or not whole is an error",
+    reason: "D0401 (NEW-reg-23, design, D0401's kind): maxit is rStats.js's own limit of its iterations (R's fitting functions take none, so R is called without it); a maxit below 1 or not whole is an error",
   },
   {
     fn: "rq",
     when: (c) => c.r.error === "Singular design matrix" && has(c, "weightsExtreme") && thrownBy(c) === "",
-    reason: "NEW-reg-30 (r-fails): with a weight 1e8 times the others R's simplex judges the weighted design singular (qr's rank of the weighted columns under its relative tolerance 1e-7: 3 of 4 columns in experiments/check1351-p3b-rqprobe1.txt) and stops (\"Singular design matrix\"); the design is of full rank and rStats.js fits",
+    reason: "D1297 (NEW-reg-30, r-fails): with a weight 1e8 times the others R's simplex judges the weighted design singular (qr's rank of the weighted columns under its relative tolerance 1e-7: 3 of 4 columns in experiments/check1351-p3b-rqprobe1.txt) and stops (\"Singular design matrix\"); the design is of full rank and rStats.js fits",
   },
   {
     fn: "rq",
     when: (c) => /^unused argument \(eps = /.test(c.r.error ?? "") && (raw.method === undefined || raw.method === "br"),
-    reason: "NEW-reg-24 (design): eps is taken by both methods (the simplex \"br\" does not use it); R's rq.fit.br refuses it (\"unused argument (eps = ...)\")",
+    reason: "D1298 (NEW-reg-24, design): eps is taken by both methods (the simplex \"br\" does not use it); R's rq.fit.br refuses it (\"unused argument (eps = ...)\")",
   },
   {
     fn: "rq",
     when: (c) => /singular design matrix/.test(thrownBy(c)) && (has(c, "singular") || has(c, "constant") || has(c, "smallN") || c.r.warnings.some((w) => /possibly singular design/.test(w))),
-    reason: "NEW-reg-25 (design, D0401's kind): a singular design (aliased columns, fewer rows of positive weight than columns) is an error; R's \"fn\" warns \"possibly singular design\" and returns a point of no meaning, its \"br\" a vertex",
+    reason: "D0401 (NEW-reg-25, design, D0401's kind): a singular design (aliased columns, fewer rows of positive weight than columns) is an error; R's \"fn\" warns \"possibly singular design\" and returns a point of no meaning, its \"br\" a vertex",
   },
   ...(["predict.rq.interval", "anova.rq"] as const).map((fn): KnownFuzz => ({
     fn,
     when: (c) => /singular covariance matrix/.test(thrownBy(c)) && (has(c, "smallN") || has(c, "constant") || c.r.warnings.some((w) => /non-positive fis/.test(w))),
-    reason: "NEW-reg-26 (design, D0401's kind): a singular nid covariance (few rows, or local sparsities that are not positive: R's \"non-positive fis\") is an error; R returns standard errors and intervals from it (NaN or of no meaning)",
+    reason: "D0401 (NEW-reg-26, design, D0401's kind): a singular nid covariance (few rows, or local sparsities that are not positive: R's \"non-positive fis\") is an error; R returns standard errors and intervals from it (NaN or of no meaning)",
   })),
   ...(["summary.rq", "predict.rq.interval"] as const).map((fn): KnownFuzz => ({
     fn,
     when: (c) => /^singular matrix in 'backsolve'/.test(c.r.error ?? "") && thrownBy(c) === "",
-    reason: "NEW-reg-27 (r-fails): R's nid or direct interval stops on \"singular matrix in 'backsolve'\" (a constant or tied response with few rows); rStats.js returns",
+    reason: "D1297 (NEW-reg-27, r-fails): R's nid or direct interval stops on \"singular matrix in 'backsolve'\" (a constant or tied response with few rows); rStats.js returns",
   })),
   {
     fn: "summary.rq",
     when: (c) => /^NA\/NaN\/Inf in foreign function call/.test(c.r.error ?? "") && has(c, "constant") && has(c, "smallN") && thrownBy(c) === "",
-    reason: "NEW-reg-33 (r-fails): the rank intervals of a constant response with few rows (an exact fit, one residual degree of freedom): R stops (\"NA/NaN/Inf in foreign function call (arg 23)\", after \"NaNs produced\"); rStats.js returns them (unbounded at the levels whose critical value the rank statistic cannot reach)",
+    reason: "D1297 (NEW-reg-33, r-fails): the rank intervals of a constant response with few rows (an exact fit, one residual degree of freedom): R stops (\"NA/NaN/Inf in foreign function call (arg 23)\", after \"NaNs produced\"); rStats.js returns them (unbounded at the levels whose critical value the rank statistic cannot reach)",
   },
   {
     fn: "summary.rq",
@@ -238,7 +238,7 @@ const KNOWN: KnownFuzz[] = [
   {
     fn: "predict.rq.interval",
     when: (c) => /^not run: R's predict.rq crashes/.test(c.r.error ?? "") && raw.type === "percentile" && (raw.interval === undefined || raw.interval === "none"),
-    reason: "NEW-reg-31 (r-fails): R's predict.rq crashes R (a segmentation fault) with type \"percentile\" and no interval (experiments/check1351-p3b-log.md section 5), so the case is not run in R; rStats.js returns the point predictions",
+    reason: "D1297 (NEW-reg-31, r-fails): R's predict.rq crashes R (a segmentation fault) with type \"percentile\" and no interval (experiments/check1351-p3b-log.md section 5), so the case is not run in R; rStats.js returns the point predictions",
   },
 ];
 

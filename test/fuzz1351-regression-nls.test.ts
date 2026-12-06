@@ -152,12 +152,12 @@ const KNOWN: KnownFuzz[] = [
   ...FITS.filter((f) => f !== "anova.nls").map((fn): KnownFuzz => ({
     fn,
     when: (c) => rNotConverged(c),
-    reason: "NEW-reg-6 (design and r-fails, D0532's kind): R's Gauss-Newton or PORT run does not converge (its relative-offset criterion with a small tol such as 1e-10, a large minFactor, maxiter 3: \"step factor ... reduced below 'minFactor'\", \"number of iterations exceeded\", an error or with warnOnly a warning) and stops where its steps were; rStats.js's own damped iteration and stopping rule reach the solution or stop elsewhere",
+    reason: "D1282 (NEW-reg-6, design and r-fails, D0532's kind): R's Gauss-Newton or PORT run does not converge (its relative-offset criterion with a small tol such as 1e-10, a large minFactor, maxiter 3: \"step factor ... reduced below 'minFactor'\", \"number of iterations exceeded\", an error or with warnOnly a warning) and stops where its steps were; rStats.js's own damped iteration and stopping rule reach the solution or stop elsewhere",
   })),
   ...FITS.filter((f) => f !== "anova.nls" && f !== "getInitial").map((fn): KnownFuzz => ({
     fn,
     when: (c) => FIT_FAILS.test(c.r.error ?? "") && thrownBy(c) === "",
-    reason: "NEW-reg-7 (r-fails, D0532's kind): R's Gauss-Newton stops on a singular gradient, a model evaluated out of range or (PORT) a start it finds outside the bounds where rStats.js's damped iteration reaches a least squares solution (ties, an outlier, a few rows)",
+    reason: "D1282 (NEW-reg-7, r-fails, D0532's kind): R's Gauss-Newton stops on a singular gradient, a model evaluated out of range or (PORT) a start it finds outside the bounds where rStats.js's damped iteration reaches a least squares solution (ties, an outlier, a few rows)",
   })),
   {
     fn: "nls",
@@ -180,7 +180,7 @@ const KNOWN: KnownFuzz[] = [
   {
     fn: "nls",
     when: (c) => /lower and upper bounds are supported only by algorithm 'port'/.test(thrownBy(c)) && c.r.warnings.includes("upper and lower bounds ignored unless algorithm = \"port\""),
-    reason: "NEW-reg-9 (design, D0401's kind): bounds with an algorithm other than \"port\" are an error; R ignores them with a warning",
+    reason: "D0401 (NEW-reg-9, design, D0401's kind): bounds with an algorithm other than \"port\" are an error; R ignores them with a warning",
   },
   {
     fn: "nls",
@@ -195,25 +195,25 @@ const KNOWN: KnownFuzz[] = [
   {
     fn: "nls",
     when: (c) => ctl(c).maxiter !== undefined && /number of iterations exceeded|singular gradient/.test(thrownBy(c)),
-    reason: "NEW-reg-6 (design, D0532's kind): with maxiter 3 R's full Gauss-Newton steps reached its criterion within 3 steps where rStats.js's damped steps (or their singular gradient) did not",
+    reason: "D1282 (NEW-reg-6, design, D0532's kind): with maxiter 3 R's full Gauss-Newton steps reached its criterion within 3 steps where rStats.js's damped steps (or their singular gradient) did not",
   },
   // BUG-reg-1 (fixed in 1.35.1 P4: the rounding floor of the step in src/models/nls.ts; test/check1351Fixes-p3b.test.ts):
   // the two cases it covered (rStats.js stopped, "number of iterations exceeded") now agree but for these two
   {
     fn: "vcov.nls",
     when: (c) => has(c, "offset") && thrownBy(c) === "",
-    reason: "NEW-reg-14 (r-inaccurate): R's nls differentiates a formula without a gradient numerically (forward differences, ?nls.control nDcentral); on a response far from 0 (1e8 + y) the differences lose digits and R's covariance is off (one solution: var(b) 2.9e-4, 7.5e-3 with tol 1e-5, 4.75e-4 with central differences; rStats.js's analytic 4.73e-4, experiments/check1351-p3b-fixes3.json)",
+    reason: "D1283 (NEW-reg-14, r-inaccurate): R's nls differentiates a formula without a gradient numerically (forward differences, ?nls.control nDcentral); on a response far from 0 (1e8 + y) the differences lose digits and R's covariance is off (one solution: var(b) 2.9e-4, 7.5e-3 with tol 1e-5, 4.75e-4 with central differences; rStats.js's analytic 4.73e-4, experiments/check1351-p3b-fixes3.json)",
   },
   {
     fn: "getInitial",
     when: (c) => has(c, "offset") && initialRss(c, "js") < initialRss(c, "r"),
-    reason: "NEW-reg-13 (design): getInitial is the least squares fit of the rows; on a response near 1e8 R's self-starting logistic ends far from it (its residual sum of squares the larger, checked here)",
+    reason: "D1284 (NEW-reg-13, design): getInitial is the least squares fit of the rows; on a response near 1e8 R's self-starting logistic ends far from it (its residual sum of squares the larger, checked here)",
   },
 
   ...["SSmicmen", "SSbiexp", "SSweibull"].map((fn): KnownFuzz => ({
     fn,
     when: (c) => has(c, "scaleHuge") && [...nums(rv(c).value), ...nums(rv(c).gradient)].some((v) => !Number.isFinite(v)),
-    reason: "NEW-reg-11 (r-inaccurate, D0684's kind): the self-starting models at inputs near 1e308: R's products overflow (Vm input / (K + input) is Inf, 0 * Inf is NaN in a gradient); rStats.js gives the limits (Vm, 0)",
+    reason: "D1261 (NEW-reg-11, r-inaccurate, D0684's kind): the self-starting models at inputs near 1e308: R's products overflow (Vm input / (K + input) is Inf, 0 * Inf is NaN in a gradient); rStats.js gives the limits (Vm, 0)",
   })),
   {
     fn: "getInitial",
@@ -221,7 +221,7 @@ const KNOWN: KnownFuzz[] = [
       const x = nums(c.input.x).filter((_, i) => Number.isFinite(nums(c.input.y)[i]!));
       return new Set(x).size < x.length && (c.r.error === undefined ? within(c, 1e-1) : /too few distinct input values/.test(c.r.error));
     },
-    reason: "NEW-reg-13 (design): getInitial is the least squares fit of every row; R's self-starting routine of SSlogis works on the means of y at each distinct x (its sorted x-y data), so its values move (here up to 1e-1) where x has ties, and it stops with fewer than four distinct x (\"too few distinct input values to fit a logistic model\") where rStats.js fits the rows",
+    reason: "D1284 (NEW-reg-13, design): getInitial is the least squares fit of every row; R's self-starting routine of SSlogis works on the means of y at each distinct x (its sorted x-y data), so its values move (here up to 1e-1) where x has ties, and it stops with fewer than four distinct x (\"too few distinct input values to fit a logistic model\") where rStats.js fits the rows",
   },
 ];
 

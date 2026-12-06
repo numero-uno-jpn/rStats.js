@@ -193,12 +193,12 @@ const KNOWN: KnownFuzz[] = [
         return false;
       }
     })(),
-    reason: "NEW-reg-51 (r-fails): se.contrast of a fit with a missing response: R's groups over the rows of the data do not match the fit's rows (\"'qr' and 'y' must have the same number of rows\"); rStats.js takes the groups on the fit's rows (checked: its value is that of the data without the row)",
+    reason: "D1260 (NEW-reg-51, r-fails): se.contrast of a fit with a missing response: R's groups over the rows of the data do not match the fit's rows (\"'qr' and 'y' must have the same number of rows\"); rStats.js takes the groups on the fit's rows (checked: its value is that of the data without the row)",
   },
   ...ROUNDING.map((fn): KnownFuzz => ({
     fn,
     when: (c) => nearMax(c) && (c.r.error !== undefined || !nums(Object.values((c.r.value ?? {}) as Fields).filter((v) => typeof v !== "boolean")).every(Number.isFinite)) && (equivariant(c) || residue(c)),
-    reason: "NEW-reg-52 (r-inaccurate, D0684's kind): a response near 1e300 or 1e308 (1e8 times 1e300): R's QR and sums of squares overflow (\"NA/NaN/Inf in foreign function call\", NaN, Inf; se.contrast's sigma); rStats.js's results are those of y times 2^-1000 scaled back, or rounding residue of a constant response (checked here)",
+    reason: "D1261 (NEW-reg-52, r-inaccurate, D0684's kind): a response near 1e300 or 1e308 (1e8 times 1e300): R's QR and sums of squares overflow (\"NA/NaN/Inf in foreign function call\", NaN, Inf; se.contrast's sigma); rStats.js's results are those of y times 2^-1000 scaled back, or rounding residue of a constant response (checked here)",
   })),
   ...["line", "model.tables", "proj"].map((fn): KnownFuzz => ({
     fn,

@@ -132,9 +132,9 @@ const within = (c: FuzzCase, field: string, tol: number): boolean => {
   return a.length === e.length && e.every((x, i) => Math.abs(a[i]! - x) <= tol * Math.abs(x));
 };
 const D0808 = "D0808: far from unit scale R's fits overflow or underflow (L-BFGS-B's \"needs finite values\", \"No model able to be fitted\", \"Unable to estimate a model\", -Inf limits) or its optimiser's absolute stopping rule stops early (series below 1e-3); rStats.js fits the series divided by a power of two";
-const SHORT = "NEW-ts-29: ets on at most 5 values: on clean short series R and rStats.js give the same model, warnings and forecasts (162 of 192 designed calls, experiments/check1351-p2j-ets-short1.txt); they differ (a) on two values with a trend, where the squared errors are minimal along a valley and each optimiser stops at another point of it (both: sigma2 equal, alpha and beta not), and (b) for AAA on m < n < 2m values, where R keeps its starting parameters with sigma2 NaN and NA forecasts and rStats.js refuses (design); the fuzz cases meet these with missing values, constants or far scales added (UNRESOLVED-ts-5, settled)";
+const SHORT = "D1241 (NEW-ts-29): ets on at most 5 values: on clean short series R and rStats.js give the same model, warnings and forecasts (162 of 192 designed calls, experiments/check1351-p2j-ets-short1.txt); they differ (a) on two values with a trend, where the squared errors are minimal along a valley and each optimiser stops at another point of it (both: sigma2 equal, alpha and beta not), and (b) for AAA on m < n < 2m values, where R keeps its starting parameters with sigma2 NaN and NA forecasts and rStats.js refuses (design); the fuzz cases meet these with missing values, constants or far scales added (UNRESOLVED-ts-5, settled)";
 const CONSTANT = "D0814: a constant series: rStats.js fits the model asked for at its starting parameters with sigma2 0; R's fit is rounding noise (any alpha, a damped trend chosen, forecasts from simulated paths that explode, NA)";
-const NA_FAIL = "NEW-ts-31: R's ets (and ses, holt, hw) fails (\"No model able to be fitted\") on series with missing values where rStats.js fits (missing values skipped by the filter, D0812)";
+const NA_FAIL = "D1242 (NEW-ts-31): R's ets (and ses, holt, hw) fails (\"No model able to be fitted\") on series with missing values where rStats.js fits (missing values skipped by the filter, D0812)";
 const KNOWN: KnownFuzz[] = [
   // HoltWinters and its predictions
   { fn: "HoltWinters", when: (c) => farScale(c) && (c.r.error !== undefined || rWarns(c, /Inf replaced/)), reason: D0808 },
@@ -147,10 +147,10 @@ const KNOWN: KnownFuzz[] = [
   { fn: "ets", when: (c) => (has(c, "scaleHuge") || has(c, "scaleTiny")) && c.r.error !== undefined, reason: D0808 },
   { fn: "ets", when: (c) => betterOptimum(c), reason: "D0802: R's optimiser stops at a worse point (or does not reach the better model): rStats.js's chosen fit has the smaller information criterion" },
   { fn: "ets", when: (c) => rChoseOtherDamping(c), reason: "D0802: R chose the other damping; rStats.js's fit of R's model has the larger criterion (R's optimiser stops at a worse point)" },
-  { fn: "ets", when: (c) => nearTie(c), reason: "NEW-ts-33: two models whose criteria differ by less than 1e-4 relative (2e-5 here): the choice follows the optimisers' last digits" },
+  { fn: "ets", when: (c) => nearTie(c), reason: "D1241 (NEW-ts-33): two models whose criteria differ by less than 1e-4 relative (2e-5 here): the choice follows the optimisers' last digits" },
   { fn: "ets", when: (c) => has(c, "na") && rWarns(c, /missing value deleted/), reason: "D0957 and D0812: a missing value among the first observations: R warns and fits from other initial states (its fits there have infinite log-likelihoods)" },
   { fn: "ets", when: (c) => c.opts.model === undefined && observed(c).length === series(c).length && Math.max(...observed(c).map(Math.abs)) < 1.5e-8 && (c.r.value as { method?: string } | undefined)?.method === "Simple exponential smoothing",
-    reason: "NEW-ts-27: R's ets takes a series as constant when its first value is below 1.5e-8 in size and the mean absolute difference from it is below 1.5e-8 (all.equal compares absolutely there): simple exponential smoothing for any series near 1e-300; rStats.js compares relatively (experiments/check1351-p2i-expsmooth-probe1.txt)" },
+    reason: "D1243 (NEW-ts-27): R's ets takes a series as constant when its first value is below 1.5e-8 in size and the mean absolute difference from it is below 1.5e-8 (all.equal compares absolutely there): simple exponential smoothing for any series near 1e-300; rStats.js compares relatively (experiments/check1351-p2i-expsmooth-probe1.txt)" },
   // forecast.ets
   { fn: "forecast.ets", when: (c) => exactConstant(c), reason: CONSTANT },
   { fn: "forecast.ets", when: (c) => short(c), reason: SHORT },
@@ -158,7 +158,7 @@ const KNOWN: KnownFuzz[] = [
   { fn: "forecast.ets", when: (c) => has(c, "na") && rWarns(c, /missing value deleted/), reason: "D0957 and D0812: a missing value among the first observations: R warns and fits from other initial states" },
   { fn: "forecast.ets", when: (c) => has(c, "largeN"), reason: "D0802: R's optimiser stops at a worse point (the ets fit of the same series: rStats.js's log-likelihood is higher)" },
   { fn: "forecast.ets", when: (c) => c.r.error === undefined && ours(c) === undefined && observed(c)[0]! > 10 * observed(c)[Math.floor(observed(c).length / 2)]!,
-    reason: "NEW-ts-32 (rStats.js): MAM on a series whose first value is 20 times the others: rStats.js finds no admissible fit (\"no model able to be fitted\"); R's fit forecasts values that go negative" },
+    reason: "D1244 (NEW-ts-32, rStats.js): MAM on a series whose first value is 20 times the others: rStats.js finds no admissible fit (\"no model able to be fitted\"); R's fit forecasts values that go negative" },
   // ses, holt, hw, thetaf, croston
   ...(["ses", "holt", "hw", "thetaf"] as const).flatMap((fn): KnownFuzz[] => [
     { fn, when: (c) => exactConstant(c), reason: CONSTANT },

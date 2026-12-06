@@ -327,12 +327,12 @@ const KNOWN: KnownFuzz[] = [
   {
     fn: "betareg",
     when: (c) => c.opts.contrasts !== undefined && betaFit(c) !== undefined && agreesWith(c, (o) => { const { contrasts: _c, ...rest } = o; return rest; }),
-    reason: "NEW-reg-67's kind for betareg (design): R's betareg has no contrasts argument (passed on and ignored: R's names gb, gc under contr.sum); rStats.js applies them. (checked: rStats.js without contrasts agrees with R)",
+    reason: "D1299's kind (NEW-reg-67) for betareg (design): R's betareg has no contrasts argument (passed on and ignored: R's names gb, gc under contr.sum); rStats.js applies them. (checked: rStats.js without contrasts agrees with R)",
   },
   {
     fn: "tobit",
     when: (c) => rFloored(c),
-    reason: "NEW-reg-82 (r-inaccurate): R's survreg puts -200 for the log-likelihood of a row whose probability underflows (experiments/check1351-p3m-survprobe3.txt; a weight of 1e8 that makes the start's scale tiny, an outlier, x of extreme units), so its iterations climb a likelihood that is not the model's and stop elsewhere. (checked: R's reported log-likelihood is not the true one at its own estimates, computed here in log space; rStats.js's is at its own, and where it converged it is not below that of R's estimates.) Was BUG-reg-15 (rStats.js's NaN there: fixed)",
+    reason: "D1300 (NEW-reg-82, r-inaccurate): R's survreg puts -200 for the log-likelihood of a row whose probability underflows (experiments/check1351-p3m-survprobe3.txt; a weight of 1e8 that makes the start's scale tiny, an outlier, x of extreme units), so its iterations climb a likelihood that is not the model's and stop elsewhere. (checked: R's reported log-likelihood is not the true one at its own estimates, computed here in log space; rStats.js's is at its own, and where it converged it is not below that of R's estimates.) Was BUG-reg-15 (rStats.js's NaN there: fixed)",
   },
   {
     fn: "tobit",
@@ -351,7 +351,7 @@ const KNOWN: KnownFuzz[] = [
   {
     fn: "summary.tobit",
     when: (c) => (has(c, "smallN") || SCALES.some((a) => has(c, a))) && /^(residual df = 0|there are aliased coefficients in the model)/.test(c.r.error ?? "") && thrownBy(c) === "",
-    reason: "NEW-reg-72 (r-fails): AER's summary.tobit fails in its Wald test where a coefficient is NA (\"there are aliased coefficients in the model\": a level of g absent from a few rows, or x of extreme units dropped by survreg, D0654) or on a few rows (\"residual df = 0\"); rStats.js's tobitSummary gives the table (and the Wald test of the estimable coefficients)",
+    reason: "D1301 (NEW-reg-72, r-fails): AER's summary.tobit fails in its Wald test where a coefficient is NA (\"there are aliased coefficients in the model\": a level of g absent from a few rows, or x of extreme units dropped by survreg, D0654) or on a few rows (\"residual df = 0\"); rStats.js's tobitSummary gives the table (and the Wald test of the estimable coefficients)",
   },
   {
     fn: "tobit",
@@ -359,13 +359,13 @@ const KNOWN: KnownFuzz[] = [
       const k = (c.opts.control ?? {}) as In;
       return (k.maxiter !== undefined && nums(k.maxiter)[0] === 2) || (k["toler.chol"] !== undefined && nums(k["toler.chol"])[0] === 0);
     })(),
-    reason: "NEW-reg-73 (unresolved): four rows with a level of g absent, contr.sum (ignored by R: NEW-reg-67) and maxit 2 or toler.chol 0: #287 is the same fit in another parameterization stopped at different points (maxiter 2; x 1310785 against R's 1309613); in #259 R's survreg also takes gc as aliased (its fit has 2 coefficients, rStats.js's 3 with a higher log-likelihood); in the request to the outside reader",
+    reason: "UNRESOLVED-reg-3 (was NEW-reg-73): four rows with a level of g absent, contr.sum (ignored by R: NEW-reg-67) and maxit 2 or toler.chol 0: #287 is the same fit in another parameterization stopped at different points (maxiter 2; x 1310785 against R's 1309613); in #259 R's survreg also takes gc as aliased (its fit has 2 coefficients, rStats.js's 3 with a higher log-likelihood); in the request to the outside reader",
   },
   ...["betareg", "summary.betareg", "confint.betareg", "predict.betareg", "residuals.betareg"].map((fn): KnownFuzz => ({
     fn,
     when: (c) => /^(non-finite value supplied by optim|the leading minor of order \d+ is not positive|missing value where TRUE\/FALSE needed)/.test(c.r.error ?? "") && betaFit(c) !== undefined
       && (betaDegenerate(c) || betaEquivariant(c)) && (c.fn === "betareg" || thrownBy(c) === ""),
-    reason: "NEW-reg-71 (r-fails): betareg on x of extreme units (times 1e300, 1e-300, 2^-20) or x = 1e8 + x: R's optim of the starting values fails (\"non-finite value supplied by optim\", \"missing value where TRUE/FALSE needed\") or its covariance is not positive definite (\"the leading minor of order 2 is not positive\"); rStats.js does not depend on x's units nor shift (checked: its fit of x brought back has the same fitted means), or its fit is degenerate too (\"the Fisher scoring did not converge\", or as many parameters as rows)",
+    reason: "D1302 (NEW-reg-71, r-fails): betareg on x of extreme units (times 1e300, 1e-300, 2^-20) or x = 1e8 + x: R's optim of the starting values fails (\"non-finite value supplied by optim\", \"missing value where TRUE/FALSE needed\") or its covariance is not positive definite (\"the leading minor of order 2 is not positive\"); rStats.js does not depend on x's units nor shift (checked: its fit of x brought back has the same fitted means), or its fit is degenerate too (\"the Fisher scoring did not converge\", or as many parameters as rows)",
   })),
   ...["predict.betareg", "residuals.betareg"].map((fn): KnownFuzz => ({
     fn,
@@ -390,7 +390,7 @@ const KNOWN: KnownFuzz[] = [
   {
     fn: "tobit",
     when: (c) => /^contrasts can be applied only to factors with 2 or more levels/.test(thrownBy(c)) && (raw = c.opts, levelsUsed(c) < 2),
-    reason: "NEW-reg-68 (design): rStats.js's factor levels are those of the rows used (its data frames hold strings, not R's factors with declared levels): a factor with one level among them is R's error for the contrasts of one level; R's data keep the declared levels a, b, c (the absent ones' coefficients NA)",
+    reason: "D1299 (NEW-reg-68, design): rStats.js's factor levels are those of the rows used (its data frames hold strings, not R's factors with declared levels): a factor with one level among them is R's error for the contrasts of one level; R's data keep the declared levels a, b, c (the absent ones' coefficients NA)",
   },
 
   {
@@ -404,7 +404,7 @@ const KNOWN: KnownFuzz[] = [
       const v = rv(c), rn = strs(v.names ?? []), rb = nums(v.coefficients);
       return f.coefNames.some((n, j) => Number.isNaN(f.coefficients[j]!) && (n === "x" || n === "(Intercept)") && Number.isFinite(rb[rn.indexOf(n)]!));
     },
-    reason: "NEW-reg-69 (design; unresolved): toler.chol sets which columns are aliased in both, on different scales: rStats.js's Cholesky pivots below toler.chol times the largest diagonal entry of the information are aliased (NaN coefficients); R's survreg aliases a column whose squared residual on the earlier columns, relative to its sum of squares, falls below about 1.2 toler.chol divided by the sum of the weights (not depending on the column's units: experiments/check1351-p3l-tobitprobe1-3.txt; the constant not settled in three probes, in the request to the outside reader), so at 0.5 or more rStats.js aliases columns that R keeps on 30 rows",
+    reason: "D1303 (NEW-reg-69, design; unresolved): toler.chol sets which columns are aliased in both, on different scales: rStats.js's Cholesky pivots below toler.chol times the largest diagonal entry of the information are aliased (NaN coefficients); R's survreg aliases a column whose squared residual on the earlier columns, relative to its sum of squares, falls below about 1.2 toler.chol divided by the sum of the weights (not depending on the column's units: experiments/check1351-p3l-tobitprobe1-3.txt; the constant not settled in three probes, in the request to the outside reader), so at 0.5 or more rStats.js aliases columns that R keeps on 30 rows",
   },
   {
     fn: "tobit",
@@ -414,7 +414,7 @@ const KNOWN: KnownFuzz[] = [
       const f = tobitFit(c), v = rv(c);
       return f !== undefined && nums(v.coefficients).every(Number.isNaN) && f.coefficients.every(Number.isNaN) && f.loglik[1]! >= nums(v.loglik)[1]! - 1e-9 * Math.abs(f.loglik[1]!);
     },
-    reason: "NEW-reg-69's kind (r-inaccurate): a toler.chol of 0.5 or more on 3 to 5 rows: both alias every coefficient (R's threshold, about 1.2 toler.chol divided by the sum of the weights, is above every column's share there), and R's scale is not the maximum of its likelihood with no coefficient (rStats.js's log-likelihood is higher; R with maxiter 2 or without)",
+    reason: "D1303's kind (NEW-reg-69) (r-inaccurate): a toler.chol of 0.5 or more on 3 to 5 rows: both alias every coefficient (R's threshold, about 1.2 toler.chol divided by the sum of the weights, is above every column's share there), and R's scale is not the maximum of its likelihood with no coefficient (rStats.js's log-likelihood is higher; R with maxiter 2 or without)",
   },
   {
     fn: "tobit",
@@ -425,7 +425,7 @@ const KNOWN: KnownFuzz[] = [
       return f !== undefined && f.coefficients[f.coefNames.indexOf("x2")] === 0 && Number.isNaN(nums(v.coefficients)[strs(v.names ?? []).indexOf("x2")]!)
         && Math.abs(f.loglik[1]! - nums(v.loglik)[1]!) <= 1e-8 * Math.abs(f.loglik[1]!) && Math.abs(f.scale[0]! - nums(v.scale)[0]!) <= 1e-4 * f.scale[0]!;
     },
-    reason: "NEW-reg-69's kind (design): toler.chol 0 with x2 = 2 x exactly: rStats.js's zero tolerance leaves x2 in the fit at 0 (its start: no information of its own), R's survreg aliases it (NA); the fits are the same (log-likelihood within 1e-8, the scale within 1e-4: #801 has 5 uncensored responses of 30 and a flat maximum, R's rel.tolerance 0 stopping at 30 iterations; with contr.sum, ignored by R, in another parameterization: NEW-reg-67)",
+    reason: "D1303's kind (NEW-reg-69) (design): toler.chol 0 with x2 = 2 x exactly: rStats.js's zero tolerance leaves x2 in the fit at 0 (its start: no information of its own), R's survreg aliases it (NA); the fits are the same (log-likelihood within 1e-8, the scale within 1e-4: #801 has 5 uncensored responses of 30 and a flat maximum, R's rel.tolerance 0 stopping at 30 iterations; with contr.sum, ignored by R, in another parameterization: NEW-reg-67)",
   },
   {
     fn: "tobit",
@@ -433,7 +433,7 @@ const KNOWN: KnownFuzz[] = [
       const k = (c.opts.control ?? {}) as In;
       return k["rel.tolerance"] !== undefined && nums(k["rel.tolerance"])[0]! >= 0.5 && c.opts.weights !== undefined && c.r.error === undefined && tobitFit(c) !== undefined;
     },
-    reason: "NEW-reg-77 (unresolved): rel.tolerance 0.5 with weights given: both stop after one or two iterations (|1 - loglik_old / loglik_new| <= 0.5) at different points of their paths, the null fit too in two of the four cases (seed 1351007: #998, #1007, #1027, #1041; the log-likelihoods either side, e.g. R -80.89 and rStats.js -92.77 for a maximum of -80.05); with the default rel.tolerance the fits converge. Where rStats.js's first iterations leave R's path is not settled (seeds 1351001-06 had no such case)",
+    reason: "UNRESOLVED-reg-4 (was NEW-reg-77): rel.tolerance 0.5 with weights given: both stop after one or two iterations (|1 - loglik_old / loglik_new| <= 0.5) at different points of their paths, the null fit too in two of the four cases (seed 1351007: #998, #1007, #1027, #1041; the log-likelihoods either side, e.g. R -80.89 and rStats.js -92.77 for a maximum of -80.05); with the default rel.tolerance the fits converge. Where rStats.js's first iterations leave R's path is not settled (seeds 1351001-06 had no such case)",
   },
   {
     fn: "tobit",
@@ -442,7 +442,7 @@ const KNOWN: KnownFuzz[] = [
       const rs = nums(rv(c).scale);
       return f !== undefined && f.scale.every((v) => v < 1e-5) && rs.every((v) => v < 1e-5);
     })(),
-    reason: "NEW-reg-70 (note, D0987's kind): a log-scale distribution of a response near 1e8: log(1e8 + y) spreads over about 1e-8 of 18.42, so the fit is conditioned to about 1e-7 and the scale is near 1e-8; with tied responses the likelihood rises without bound as the scale falls (R's scales of 1e-9 to 1e-11 with \"Ran out of iterations and did not converge\" or a higher log-likelihood at a spike), and the two stop at different points",
+    reason: "D1303 (NEW-reg-70, note, D0987's kind): a log-scale distribution of a response near 1e8: log(1e8 + y) spreads over about 1e-8 of 18.42, so the fit is conditioned to about 1e-7 and the scale is near 1e-8; with tied responses the likelihood rises without bound as the scale falls (R's scales of 1e-9 to 1e-11 with \"Ran out of iterations and did not converge\" or a higher log-likelihood at a spike), and the two stop at different points",
   },
   {
     fn: "tobit",
@@ -453,7 +453,7 @@ const KNOWN: KnownFuzz[] = [
       const near = (a: number, b: number): boolean => Math.abs(a - b) <= 1e-6 * Math.max(1, Math.abs(b));
       return near(f.loglik[1]!, nums(v.loglik)[1]!) && f.scale.every((x, k) => near(x, nums(v.scale)[k]!));
     })(),
-    reason: "NEW-reg-68 (design, with NEW-reg-67): the same fit in another parameterization: rStats.js's levels are those of the rows used (R keeps the declared levels a, b, c: with the baseline a absent R's gb and gc are aliased with the intercept) or rStats.js's contr.sum (R ignores contrasts); checked: the log-likelihoods and scales agree",
+    reason: "D1299 (NEW-reg-68, design, with NEW-reg-67): the same fit in another parameterization: rStats.js's levels are those of the rows used (R keeps the declared levels a, b, c: with the baseline a absent R's gb and gc are aliased with the intercept) or rStats.js's contr.sum (R ignores contrasts); checked: the log-likelihoods and scales agree",
   },
 
   {

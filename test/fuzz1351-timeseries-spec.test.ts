@@ -69,15 +69,15 @@ const D0927 = "D0927: each series is scaled by a power of two before the transfo
 const KNOWN: KnownFuzz[] = [
   {
     fn: "spec.pgram", when: (c) => c.opts["na.action"] === "pass" && nums(c.input.x).some(Number.isNaN),
-    reason: "NEW-ts-4: with na.pass the periodogram of a series with a missing value is NaN everywhere; R's fft leaves some frequencies finite",
+    reason: "D1253 (NEW-ts-4): with na.pass the periodogram of a series with a missing value is NaN everywhere; R's fft leaves some frequencies finite",
   },
   ...(["spec.pgram", "spectrum"] as const).map((fn) => ({
     fn, when: (c: FuzzCase) => !isAr(c) && c.r.value !== undefined && nums(c.input.x).filter((v) => !Number.isNaN(v)).length < 2,
-    reason: "NEW-ts-6 (design): spec.pgram of fewer than two observations is an error; R returns NaN",
+    reason: "D1254 (NEW-ts-6, design): spec.pgram of fewer than two observations is an error; R returns NaN",
   })),
   ...(["spec.pgram", "spectrum"] as const).map((fn) => ({
     fn, when: (c: FuzzCase) => !isAr(c) && c.opts.detrend === false && c.opts.demean !== true && has(c, "offset"),
-    reason: "NEW-ts-9 (r-inaccurate): the smoothed periodogram of a series near 1e8 neither demeaned nor detrended: R's kernel smoothing goes through fft, so the values far below the largest (1e16) are its rounding (-0.133 where the value is 4.6e-17); rStats.js sums directly",
+    reason: "D1255 (NEW-ts-9, r-inaccurate): the smoothed periodogram of a series near 1e8 neither demeaned nor detrended: R's kernel smoothing goes through fft, so the values far below the largest (1e16) are its rounding (-0.133 where the value is 4.6e-17); rStats.js sums directly",
   })),
   {
     fn: "spec.pgram", when: (c) => has(c, "offset") && has(c, "pow2"),
@@ -90,11 +90,11 @@ const KNOWN: KnownFuzz[] = [
   })),
   ...(["spec.ar", "spectrum"] as const).map((fn) => ({
     fn, when: (c: FuzzCase) => isAr(c) && arMethod(c) === "ols" && ["argument is not a matrix", "non-conformable arguments"].includes(c.r.error ?? ""),
-    reason: "NEW-ts-7 (r-fails): ar(method = \"ols\") of degenerate series (a constant with a given order, three values): R fails (\"argument is not a matrix\", \"non-conformable arguments\"); rStats.js returns the fit",
+    reason: "D1237 (NEW-ts-7, r-fails): ar(method = \"ols\") of degenerate series (a constant with a given order, three values): R fails (\"argument is not a matrix\", \"non-conformable arguments\"); rStats.js returns the fit",
   })),
   {
     fn: "spectrum", when: (c) => c.opts.method === "ar" && c.opts["na.action"] === "pass" && nums(c.input.x).some(Number.isNaN),
-    reason: "NEW-ts-8 (design): ar takes no missing values (an error); R's Yule-Walker fit with na.pass uses the autocovariances of the pairs both observed",
+    reason: "D1256 (NEW-ts-8, design): ar takes no missing values (an error); R's Yule-Walker fit with na.pass uses the autocovariances of the pairs both observed",
   },
   ...(["spec.ar", "spectrum"] as const).map((fn) => ({
     fn, when: (c: FuzzCase) => isAr(c) && extreme(c) && (c.r.error !== undefined || c.r.warnings.length > 0),

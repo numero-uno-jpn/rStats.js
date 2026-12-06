@@ -86,7 +86,7 @@ const D0802 = "D0802: R's ets optimiser stops at a worse point (rStats.js's log-
 const mean = (c: FuzzCase): number => { const o = observed(c); return o.reduce((a, b) => a + b, 0) / o.length; };
 /** a Box-Cox transformation of a series near 1e8 or beyond (its relative differences are lost to rounding) */
 const boxCoxFar = (c: FuzzCase): boolean => c.opts.lambda !== undefined && Math.abs(mean(c)) >= 1e6;
-const NEW_TS_42 = "NEW-ts-42 (both): a series whose level is 1e10 times its spread or more (1e8 plus differences of 1e-5), or a Box-Cox transformation of a series near 1e8: what is left of its relative differences is a few digits above the rounding, so both fits are rough (another model, or parameters of any size)";
+const NEW_TS_42 = "D1235 (NEW-ts-42, both): a series whose level is 1e10 times its spread or more (1e8 plus differences of 1e-5), or a Box-Cox transformation of a series near 1e8: what is left of its relative differences is a few digits above the rounding, so both fits are rough (another model, or parameters of any size)";
 export const KNOWN: KnownFuzz[] = [
   ...["stlf", "stlm", "forecast.stlm", "forecast", "tslm"].map((fn) => ({ fn, when: farScale, reason: D0808 })),
   ...["stlf", "forecast.stlm"].map((fn) => ({
@@ -97,14 +97,14 @@ export const KNOWN: KnownFuzz[] = [
   {
     fn: "stlm",
     when: (c) => c.opts.lambda !== undefined && c.opts.biasadj === true && series(c).some(Number.isNaN) && ((c.r.value as { fitted?: string[] } | undefined)?.fitted ?? []).every((v) => v === "NA"),
-    reason: "NEW-ts-43 (design): stlm with a Box-Cox lambda, biasadj and a missing value: R's bias adjustment takes the variance of the residuals with the missing one (NA), so every fitted value is NA (experiments/check1351-p2k-stlm-lambda1.txt); rStats.js takes the variance of the observed residuals",
+    reason: "D1247 (NEW-ts-43, design): stlm with a Box-Cox lambda, biasadj and a missing value: R's bias adjustment takes the variance of the residuals with the missing one (NA), so every fitted value is NA (experiments/check1351-p2k-stlm-lambda1.txt); rStats.js takes the variance of the observed residuals",
   },
   { fn: "stlm", when: boxCoxFar, reason: NEW_TS_42 },
   { fn: "forecast.stlm", when: (c) => { const o = observed(c); const sp = Math.max(...o) - Math.min(...o); return sp > 0 && Math.abs(mean(c)) >= 1e10 * sp; }, reason: NEW_TS_42 },
   {
     fn: "forecast",
     when: (c) => series(c).length <= 5,
-    reason: "NEW-ts-29: ets on at most 5 values (forecast of 4 or 5 values): R's simple fits there differ with missing values, constants or far scales added (experiments/check1351-p2j-ets-short1.txt)",
+    reason: "D1241 (NEW-ts-29): ets on at most 5 values (forecast of 4 or 5 values): R's simple fits there differ with missing values, constants or far scales added (experiments/check1351-p2j-ets-short1.txt)",
   },
   ...["forecast.stlm", "forecast"].map((fn) => ({
     fn,
