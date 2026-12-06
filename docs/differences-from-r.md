@@ -19,12 +19,12 @@ within them the areas of rStats.js (an entry about several areas stands in its f
 "Related", with the R packages compared and, for the errors of R, the verdict and the reports). Rows that compare
 values give R's value, the true value where it was computed, and rStats.js's.
 
-- [Where R is in error](#r-bug) (74)
-- [Where R fails and rStats.js returns a value](#r-fails) (291)
-- [Where R is inaccurate and rStats.js is closer to the truth](#r-inaccurate) (172)
-- [Deliberate differences](#design-choice) (475)
+- [Where R is in error](#r-bug) (76)
+- [Where R fails and rStats.js returns a value](#r-fails) (299)
+- [Where R is inaccurate and rStats.js is closer to the truth](#r-inaccurate) (179)
+- [Deliberate differences](#design-choice) (479)
 - [Behaviour matched to R](#matched) (47)
-- [Not supported](#unsupported) (28)
+- [Not supported](#unsupported) (30)
 - [Notes](#note) (11)
 - [Appendix A: notes and references](#appendix-a)
 - [Appendix B: examples](#appendix-b)
@@ -47,6 +47,7 @@ R (or the package) computes a wrong result or uses a wrong formula; rStats.js co
 | D0898 | 1.29.0 | psmirnov with log.p | rStats.js gives the log of the exact probabilities (-Inf where one is 0). R replaces the whole vector by a Monte Carlo approximation (B = 2000, varying with the seed) with the warning "computation of exact probability failed, returning Monte Carlo approximation" when one q > 0 has probability 0 (it takes log(0) for a failure). | error of R: suspected; reports: R046 |
 | D0989 | 1.34.0 | `qbeta(p, 0, 0, lower.tail = FALSE)` | (Beta(0, 0): mass 1/2 at 0 and at 1): R gives the lower-tail answer (0 for p = 0.25); rStats.js the upper-tail quantile (1 for p = 0.25, 0 for p > 1/2). | R: base R; error of R: confirmed; reports: R036 |
 | D1003 | 1.34.1 | psmirnov(exact = FALSE, lower.tail = FALSE) | R gives 0 from z = √(m n / (m + n)) q = 2.4 on (Kolmogorov's limit is 2.0e-5 there, 3.0e-8 at z = 3), while `ks.test`'s asymptotic p-values follow the limit at the same z; below z = 2.2 R's upper tail is right. rStats.js gives the limit. | R: base R; error of R: suspected |
+| D1121 | 1.35.1 | pbirthday with a non-integer number of classes and more people than classes | (`pbirthday`, 1.35.1): R's product 1 − Π(1 − i/c) runs through negative factors and gives Inf (pbirthday(691805, classes = 365.5)); rStats.js gives 1 (a coincidence is certain). | R: base R; error of R: suspected |
 
 <a id="r-bug-data-frames"></a>
 
@@ -138,6 +139,7 @@ R (or the package) computes a wrong result or uses a wrong formula; rStats.js co
 | D1053 | 1.35.0 | simulate with newdata for a binomial cbind() response | (`simulateGlmer`, 1.35.0): lme4 takes the numbers of trials from the fit, not from newdata (newdata of the fit's 56 rows with every size + 5: the simulated pairs add up to the fit's sizes; with 9 rows R recycles the fit's 56 sizes with the warnings "longer object length is not a multiple of shorter object length"). rStats.js uses newdata's: the sum of the two response columns (or the weights' column when the fit's weights were a column name, otherwise 1). | R: lme4; error of R: suspected |
 | D1093 | 1.35.1 | lmerTest's contest with a rank-deficient L and a right-hand side not 0 | (`lmerContest`, 1.35.1): lmerTest compares the rotated estimates P'Lβ with the right-hand side itself, not with P'rhs, so a consistent hypothesis written twice (L = rbind(l, l), rhs = c(2, 2)) gives F 254.6 where the one row gives 179.4 (lmerTest also warns "Contrast is rank deficient and test may be affected"). `lmerContest` gives the one row's test. | R: lmerTest; error of R: suspected |
 | D1096 | 1.35.1 | ordinal's clmm with one scalar random term swaps the loglog and cloglog links | (`clmm`, 1.35.1): at a standard deviation near 0 R's clmm with link "loglog" gives the cloglog model's log-likelihood to 8 digits (and the other way round); its clm, and its clmm with two random terms, are right. `clmm` fits the link asked for. | R: ordinal; error of R: suspected |
+| D1105 | 1.35.1 | simulate and bootMer with re.form keeping the first of two random terms | (`simulateLmer`, `bootMerLmer`; 1.35.1): for y ~ A + (1 \| S) + (1 \| I) with re.form ~ (1 \| S), lme4 draws the second term's effects with the first term's θ (0.507 for I's 2.223, so its draws are 0.228 times rStats.js's); rStats.js uses each term's own θ. | R: lme4; error of R: suspected |
 
 <a id="r-bug-survival-analysis"></a>
 
@@ -290,6 +292,7 @@ R stops, returns NA, NaN or Inf, or does not finish where a value exists.
 | D0388 |  | `poisson.test(c(1, MAX), T = c(1e-12, MAX))` with MAX the largest double (the interval, where T2 / T1 overflows and the binomial limits are subnormal) | **R:** [0, 5.571643e12] (R's `qbeta(0.025, 1, MAX)` is 0)<br>**rStats.js:** [2.5317807984e10, 5.571643390939e12]: (p / (1 - p)) (T2 / T1) from the mantissas of the odds, T1 and T2 where T2 / T1 overflows (issue #482); the lower binomial limit is subnormal, so the lower end is about 1.5e-14 relative off the exact 2.53178079842899e10 | Hypothesis tests; R: base R |
 | D0949 | 1.34.0 | `pmvt` and `qmvt` with a non-integer df | mvtnorm's `pmvt` and `qmvt` take an integer `df` only ("'df' is not an integer"); rStats.js integrates over the chi distribution for any df > 0 (df 5.5 and 7.3: within 3.2e-7 of the integrals computed with R's `integrate()`). | R: mvtnorm |
 | D0961 | 1.34.0 | `qnbinom(0.5, 7.3e306, prob = 0.04)`, `qnbinom(0.5, 5e306, prob = 0.04)`, `qnbinom(0.5, 1e308, mu = 1e308)` (a quantile near the largest double; in R also where size + quantile is below it) | **R:** NaN<br>**rStats.js:** 1.7520000000000002e308, 1.2000000000000001e308 and 1e308: the double at or above the mean (the standard deviation is below 2^-479 of it); where size + quantile overflows, pnbinom is NaN, and the quantile is 4 times that for size / 4 (log p / 4 beyond 1e100 in \|log p\|). Infinity only where the mean is beyond the doubles | R: base R |
+| D1117 | 1.35.1 | Multivariate normal and t probabilities far in the upper tail | (`pmvnorm`, `pmvt`; 1.35.1): mvtnorm returns NaN (with an error estimate NaN and "Normal Completion") for rectangles whose lower limits are all above 5 and upper limits Inf, where the probability is 2.4e-40 (mpmath) or 4.6e-4 for df = 2; rStats.js gives the values. | R: mvtnorm |
 
 <a id="r-fails-random-numbers"></a>
 
@@ -523,6 +526,11 @@ R stops, returns NA, NaN or Inf, or does not finish where a value exists.
 | D1094 | 1.35.1 | lmerTest's contest with `joint = FALSE` and one right-hand side per row | (`lmerContest`, 1.35.1): lmerTest stops ("length(rhs) == 1L is not TRUE": each row's test is given the whole vector); `lmerContest` tests each row against its own value. | R: lmerTest |
 | D1097 | 1.35.1 | clmm on degenerate data | (few rows, extreme or zero weights, a constant covariate, a variance at 0; 1.35.1): R's clmm stops (nlminb "terminated with an error" or "failed to converge", "non-finite likelihood at starting value", "non-conformable arguments"); `clmm` returns the fit. | R: base R |
 | D1098 | 1.35.1 | clmm's start with two random terms | : R's clmm refuses a numeric start ("is.list(start) && length(start) == 2 is not TRUE") although its help gives start as c(alpha, beta, tau); `clmm` takes it. | R: base R |
+| D1099 | 1.35.1 | lme4 on covariates at 1e300, 1e-300 or 1e8 + x | (`lmer`, `glmer` and the functions on their fits; 1.35.1): lme4 fails to fit ("objective in x0 returns NA", "Downdated VtV is not positive definite", "PIRLS loop resulted in NaN value", "pwrssUpdate did not converge"; at 1e300 after "Some predictor variables are on very different scales"), also with a random slope of x at 1e8 + x; rStats.js fits (as D0560). | R: lme4 |
+| D1100 | 1.35.1 | confint of a mixed model with a seed and a method other than boot | (`confintLmer`, `confintGlmer`; 1.35.1): lme4 passes seed on to profile or the Wald intervals, which stop ("unused argument (seed = ...)"); rStats.js ignores the seed there. | R: lme4 |
+| D1101 | 1.35.1 | confint of a mixed model with parm one name | (`confintLmer`, `confintGlmer`; 1.35.1): lme4 stops for every method ("attempt to set an attribute on NULL" for parm "x" or ".sig01"), and with numbers for a glmer fit ("subscript out of bounds"); rStats.js gives the rows. | R: lme4 |
+| D1103 | 1.35.1 | The bootstrap of a binomial cbind() glmer fit with a missing row | (`bootMerGlmer`, `confintGlmer` with method boot; 1.35.1): every lme4 refit stops ("replacement has 32 rows, data has 33"), so bootMer gives NA and confint stops ("*all* bootstrap runs failed!"); rStats.js refits. | R: lme4 |
+| D1104 | 1.35.1 | The profile of a glmer fit | (`confintGlmer` with method profile; 1.35.1): lme4 stops ("profiling detected new, lower deviance" where its fit had stopped short, D0542; "Profiling over both the residual variance and fixed effects is not numerically consistent with profiling over the fixed effects only"); rStats.js gives the limits. | R: lme4 |
 
 <a id="r-fails-survival-analysis"></a>
 
@@ -575,6 +583,8 @@ R stops, returns NA, NaN or Inf, or does not finish where a value exists.
 | D1033 | 1.34.1 | emmeans' Kenward-Roger (pbkrtest) on an `lmer` fit that lme4 left unconverged (max\|grad\| 0.52, x in units of 1e-4) | **R:** error "system is computationally singular"<br>**rStats.js:** the test | R: emmeans, lme4 |
 | D1043 | 1.34.1 | `joint_tests` of `y ~ A * B` with an empty cell | **R:** error "numbers of columns of arguments do not match"<br>**rStats.js:** each term tested on its estimable part (note `e`), as R does for other models with empty cells (D0843) | R: emmeans |
 | D1046 | 1.35.0 | Counterfactuals | (`refGrid`'s `counterfactuals`, 1.35.0): the grid is the G-computation of R's documentation. rStats.js computes it for lmer fits too (R fails: "argument "options" is missing"), and at scales where R's SEs are not finite (a response × 1e300: NaN; a glm covariate × 1e−300: R's SEs Inf, rStats.js's those of the covariate as given). With prior weights the means are R's (the unweighted means of each actual group, the groups weighted by their summed weights) and the SEs the delta-method SEs of those means; R's SEs differ (by 1 % in the example), and the reason was not found. R's SEs were checked against a rule read from its source by an outside reader (the prior-weighted mean of the gradients): it gives R's SEs for the rows of the first counterfactual level of glm fits only. | R: emmeans |
+| D1112 | 1.35.1 | joint tests by a factor of a fit with an empty cell and a covariate at 1e300 | (`jointTests`, 1.35.1): emmeans' joint_tests(by = "B") stops ("factor level [2] is duplicated"); rStats.js gives the table. | R: emmeans |
+| D1114 | 1.35.1 | Counterfactual means of a fit with non-estimable combinations | : R gives NA for every mean and contrast of the grid (the regrid of a grid with an NA row, as D1040), with asymptotic columns; rStats.js gives the estimable ones. | R: base R |
 
 <a id="r-fails-causal-inference"></a>
 
@@ -748,6 +758,10 @@ Both give a value; R's loses digits (rounding, approximations, early stopping), 
 | D1020 | 1.34.1 | `pt(270828261273.24347, 0.1, ncp = 10)`, `pt(2051562953997.5825, 0.1, ncp = 37)` (df below 1, ncp below 37.62) | **R:** 0.95; 0.95<br>**Truth (Rmpfr):** 0.9199902371825885; 0.9254911193861362 (the integral over the chi-squared variable; a trapezoid rule agrees to 1e-11)<br>**rStats.js:** same as truth | R: base R |
 | D1021 | 1.34.1 | `qf(1e-30, 3, 10)`, `qf(0.001, 0.5, 1e5)`, `qf(0.999, 0.5, 100, lower.tail = FALSE)` (quantiles near 0) | **R:** 0; 0; 2.7533531010703882e-12 (R's `pf` of it is 0.998997 for 0.999)<br>**Truth (Rmpfr):** 7.690668093501075e-21; 2.699899406449513e-12; 2.720238120866714e-12 (R's `pf` maps them back to p)<br>**rStats.js:** same as truth | R: base R |
 | D1023 | 1.34.1 | `qt(-1.000000082790371e-10, 0.1, log.p = TRUE)` (p = 1 - 1e-10, df below 1) | **R:** 1.6044377377360633e96 (R's `pt` of it misses the upper tail 1.00000008e-10 by 7.5e-7 relative)<br>**Truth (Rmpfr):** 1.6044243781593734e96 (R's `pt` maps it back)<br>**rStats.js:** same as truth | R: base R |
+| D1115 | 1.35.1 | psmirnov's log of a lower tail of 1 | (`psmirnov`, 1.35.1): where P(D ≥ z) is 0, R's log of the lower tail is −2.2e-16 (a rounding); rStats.js gives 0. | R: base R |
+| D1116 | 1.35.1 | The bivariate normal at a correlation just below 1 | (`pbvnorm`, 1.35.1): at rho = 1 − 8.2e-11 R gives 0.20688134649787, 9.5e-12 off (mpmath 0.20688134648837963; rStats.js 0.2068813464883797). | R: base R |
+| D1118 | 1.35.1 | qmvnorm and qmvt with maxpts below 1000 and abseps of 0 or below | (`qmvnorm`, `qmvt`; 1.35.1): mvtnorm integrates with its minimum number of points (752 in three dimensions), and its probability at its quantile is 1e-3 off the target, more than its tolerances. | R: mvtnorm |
+| D1119 | 1.35.1 | A two-dimensional t far in the upper tail with a large df | (`pmvt`, 1.35.1): for df 89651, lower limits 5.658 and 6.889 and rho 0.5 mvtnorm gives 3.54e-14 (error 1e-15), where the normal's probability is 1.9151e-14 and the t's can be only a few per mille above it at that df (rStats.js 1.9318e-14). | R: mvtnorm |
 
 <a id="r-inaccurate-special-functions"></a>
 
@@ -904,6 +918,8 @@ Both give a value; R's loses digits (rounding, approximations, early stopping), 
 | D1050 | 1.35.0 | Profile intervals of glmer fits | : R's endpoints are interpolated in its profile table and are off by up to 1.7e-4 relative (cbpp, nAGQ 1, 5 and 25; a Poisson fit with nAGQ 7; a Bernoulli fit with nAGQ 3): at R's endpoints offset refits give ζ = 1.96019 (cbpp period2, nAGQ 1) and −1.960003 / 1.959937 (Bernoulli x), not ±1.959964. rStats.js finds the roots of ζ to 2e-10 (ζ = ±z to 1e-8 by its own offset refits). Since 1.35.0 the profiles of nAGQ > 1 fits are computed (on the AGQ deviance). | R: lme4 |
 | D1079 | 1.35.0 | glmer with the identity link of the binomial and nAGQ > 1 (rma.glmm's RD and PR with ML, dat.bcg; 1.35.0) | **R:** estimates with the warning about the finite-difference Hessian, and logLik −Inf at them (RD −0.02494, PR 0.01632) R's estimates are those of nAGQ = 0 to the bit, without a warning; it does not clip the probabilities, and a node outside [0, 1] makes the whole log-likelihood −∞ (an outside reader's account, checked on designed data: experiments/feat135-mixfix-agq1.R).<br>**rStats.js:** the optimum of the AGQ deviance in which a quadrature node whose probability is outside [0, 1] has likelihood 0 (RD −0.02454, PR 0.01738); its deviance at R's estimates is higher. The Laplace fits (nAGQ = 1) agree with R's to lme4's accuracy | R: lme4 |
 | D1084 | 1.35.0 | emmeans' Kenward-Roger (pbkrtest) on `lmer` fits with a random slope of a covariate in units near 1e-4 (1.35.0) | **R:** the inverse of the information of the variance parameters switches to a generalised inverse (MASS's ginv) where its smallest absolute eigenvalue is at most 1e-10, an absolute threshold in the units of the data: the slope's variance is dropped and the standard errors are 4 % lower<br>**rStats.js:** the inverse in any units; with the covariate in units near 1 R's values are rStats.js's (1e-7) | R: MASS, emmeans |
+| D1106 | 1.35.1 | A bootstrap refit of lmer on a few rows fitted nearly exactly | (`bootMerLmer`; 1.35.1): on 5 rows with sigma 0.026 lme4 reports a −2 log L 1.9e-6 below rStats.js's, which is the minimum of the profiled criterion (rStats.js's criterion at lme4's θ and from 1e-8 to 1e-2 is not lower). | R: lme4 |
+| D1107 | 1.35.1 | The profile intervals of a fit whose random-effect standard deviation is 0 at the estimate | (`confintLmer`, `confintGlmer` with method profile; 1.35.1): away from the estimate the minimum over that standard deviation is inside, where rStats.js finds it; lme4's limits there are not roots of the signed root of the deviance (by the likelihood itself, ζ 1.651 for 1.960 at its sigma limit, 1.905, 2.380, 1.542 and 1.584 at its intercept limits for 1.960, 2.576, 1.645 and 1.645; rStats.js's within 5e-8). | R: lme4 |
 
 <a id="r-inaccurate-survival-analysis"></a>
 
@@ -941,6 +957,7 @@ Both give a value; R's loses digits (rounding, approximations, early stopping), 
 | D1041 | 1.34.1 | emmeans on a Gamma fit with the inverse link whose linear predictor is negative in cells of the reference grid (cells without data) | **R:** the back-transformed predictions of those cells are Inf (as if the predictor were 0), and with `regrid = "response"` every row of the grid is NaN (means NaN with finite standard errors)<br>**rStats.js:** 1 / η (a negative mean) and the regridded means | R: emmeans |
 | D1044 | 1.35.0 | Bias adjustment with exact derivatives | (`emmSummary`'s `biasAdjust`, 1.35.0): the bias-adjusted back-transformation h(η) + h''(η) σ²/2 and its SE use the closed forms of h'' and h''' (R differentiates numerically: its values differ by about 1e−9 relative, its SEs by up to 5e−6 for the inverse link near 0, and under a sqrt response its adjustment vanishes for η of 1e75 and more). R's log back-transformation floors at 2.2e−16 (a log response × 1e−150 gives 2.2e−16 for every mean); rStats.js does not. The infinite limit of a one-sided interval is ±Inf (R: NaN). | R: emmeans |
 | D1047 | 1.35.0 | (confounded) rows | (`jointTests`, 1.35.0): rStats.js computes the F of the "(confounded)" row from unrounded F values; R from its F values rounded to 3 decimals (differences up to about 2e−3). Its df2 is, as R's, that of the joint test of the consecutive contrasts of the grid; R rounds df1 and df2 to 2 decimals. With several non-estimable directions the df2 of a term depends on the basis of the null space, which R takes from a singular-value decomposition and rStats.js does not reproduce (67.07 against R's 67.02 in an example). Where R fails ("numbers of columns of arguments do not match": two or more empty cells in some models, a response × 1e−300) and where it gives NaN (× 1e300) rStats.js gives the tests. | R: emmeans |
+| D1109 | 1.35.1 | emmeans with a covariate at 1e±300 | : R's lm, glm and emmeans lose digits (as D0121, D0122, D0839); rStats.js's means and standard errors are its own with the covariate in ordinary units, scaled back. | R: emmeans |
 
 <a id="r-inaccurate-time-series"></a>
 
@@ -1009,6 +1026,7 @@ rStats.js deliberately differs: interface, defaults, stricter checks, convention
 | D0900 | 1.29.0 | pbirthday and qbirthday | give R's approximation for three or more coincident by default (its formula, which the help page does not give, found from R's output: 1 - exp(-n^k e^(-n/c) / (c^(k-1) k! (1 - n / (c (k + 1)))))), and the exact probability with `exact: true` (the help page's exact 187 and 1181 for 4 and 10 coincident). | R: base R |
 | D0951 | 1.34.0 | The default `tail` of `qmvnorm` and `qmvt` | is "both.tails"; mvtnorm's is "lower.tail". Kept for compatibility (changing it would change the results of existing calls); pass `tail: "lower.tail"` for R's default. | R: mvtnorm |
 | D0952 | 1.34.0 | `maxpts` of `pmvnorm`, `pmvt`, `qmvnorm` and `qmvt` | is the largest number of points per random shift (12 shifts; the default about 83,000, 1e6 in all); mvtnorm's `maxpts` is the largest number of function values in all (default 25,000). The same number gives rStats.js 12 times the budget. | R: mvtnorm |
+| D1120 | 1.35.1 | pmvt in two dimensions far in the upper tail with maxpts below 1000 | (`pmvt`, 1.35.1; a limitation): for probabilities of 1e-11 to 1e-8 rStats.js's quasi-Monte Carlo with 64 to 100 points a shift misses the small values of the chi factor that carry the tail, and its value and error estimate are too small (3.2e-13 with 7.7e-13 for R's 3.94e-11; with maxpts 1e6 3.52e-11); mvtnorm computes the two-dimensional t exactly. | R: mvtnorm |
 
 <a id="design-choice-random-numbers"></a>
 
@@ -1327,6 +1345,8 @@ rStats.js deliberately differs: interface, defaults, stricter checks, convention
 | D1054 | 1.35.0 | Inverse Gaussian responses in simulateGlmer | : lme4 needs statmod's rinvgauss, which the reference image does not have (R itself has no inverse Gaussian generator); rStats.js uses Michael, Schucany and Haas's (1976) generator, the n standard normals of a replicate first, then its n uniforms, with the dispersion σ²/w. The random effects before the responses are R's stream; the responses are not verified against R. | R: lme4 |
 | D1091 | 1.35.1 | coxme with case weights so large that the partial likelihood's information is about 1e16 times the penalty's | : the penalty in the directions the partial likelihood leaves free is lost to rounding; `coxme` stops ("the penalized information is numerically singular"), R returns an integrated partial likelihood of NaN (and an infinite variance). | R: coxme |
 | D1095 | 1.35.1 | A random-effects column beyond 2^±500 whose estimate overflows | (`lmer<code>, 1.35.1; a limitation): θ is minimised on the column rescaled, but where an element of θ near 2^±1000 overflows in the units of the data (y ~ x + (x &#124; S) with x a constant near 4e-306) </code>lmer` stops with "the estimate of theta overflows in the units of the data ... rescale that predictor"; lme4 returns its start, θ (0, 0, 1), with convergence warnings (the slope's variance is not identified there). | R: lme4 |
+| D1102 | 1.35.1 | glmer on a few binary or binomial rows in groups of one or two | (`glmer` and its bootstrap refits; 1.35.1; a limitation): rStats.js's minimiser of the deviance does not finish ("did not converge"; a bootstrap replicate fails) where lme4 returns a fit, often on separated data. | R: lme4 |
+| D1108 | 1.35.1 | The bootstrap of an lmer fit whose criterion decreases without bound as θ grows | (`confintLmer` with method boot; 1.35.1; as D0988): a refit has no estimate and fails in rStats.js, where lme4's refits stop at sd/sigma near 6500 with a convergence warning. | R: lme4 |
 
 <a id="design-choice-survival-analysis"></a>
 
@@ -1438,6 +1458,7 @@ rStats.js deliberately differs: interface, defaults, stricter checks, convention
 | D0850 | 1.24.0 | Weights of 1e±300 | The frequencies are divided by a power of two before the outer weights multiply their margins, so lm weights of 1e±200 with two factors averaged over no longer give NaN (also a fix of 1.23.0). |  |
 | D0851 | 1.24.0 |  | 1.23.0 put "Tests are performed on the … scale" before "P values are …-tailed"; the order is now R's. |  |
 | D1045 | 1.35.0 | sigma of contrasts and regridded grids; multLevs | : as R, contrasts and regridded grids have no sigma (a bias adjustment of their back-transformation needs one given). `multLevs` together with `multName` is an error (R renames the first factor, although its help page says `mult.levs` is then ignored); a factor of `multLevs` named as a model variable is an error (R: an empty grid), and so are repeated levels. | R: emmeans |
+| D1110 | 1.35.1 | emmeans with a covariate at 1e8 + x | (1.35.1; a limitation): the grid's covariance is held as an explicit matrix whose entries are 1e16 times the variances of the means, so l'Vl cancels and the standard errors keep only a few digits (in R too, whose lm and glm lose digits there, D0121, D0122, D0839), and rows whose covariate is nearly aliased with the intercept (a relative spread of 2e-8) are not estimable in rStats.js's check. | R: emmeans |
 
 <a id="design-choice-causal-inference"></a>
 
@@ -1876,6 +1897,8 @@ Features of R that rStats.js does not offer.
 | Id | Version | Subject | Difference | Related |
 |---|---|---|---|---|
 | D0843 | 1.23.0 | Not offered | `fac.reduce`, `weights = "show.levels"`, a formula or function name in `cov.reduce` (functions are accepted) and `contr` (use a two-sided formula or `contrast`). (Equivalence tests, nesting and `exclude`/`include` were added in 1.24.0; `bias.adjust`, counterfactuals, two-sided specs, `mult.levs`, the `(confounded)` rows of joint tests and the comparison arrows of `plot(emm, comparisons = TRUE)` (`emmPlotData`'s `comparisons`) in 1.35.0: D1044 to D1049.) Multivariate responses are manova fits (rStats.js has no matrix response in lm). Since 1.34.1 a term with a non-estimable part is tested on its estimable part (note `e`), as R. | Plot data |
+| D1111 | 1.35.1 | emmeans of a multivariate lm with fewer residual degrees of freedom than responses | : rStats.js's multivariate fit is manova's, which needs residuals of full rank; R's lm(cbind()) gives the grid. | R: emmeans |
+| D1113 | 1.35.1 | joint tests with by where the empty cells nest a factor in the by variable | (`jointTests`, 1.35.1): rStats.js stops ("'by' is not supported with nested factors"); R gives the table. | R: base R |
 
 <a id="unsupported-causal-inference"></a>
 

@@ -75,7 +75,7 @@ const onlyRWarning = (c: FuzzCase, re: RegExp): boolean => {
   return c.r.warnings.length > r.length && JSON.stringify(r) === JSON.stringify(js);
 };
 const RMA_UNITS = "D1060's kind: the moderator x at 1e300, 1e-300, 2^-20 times or 1e8 plus its values: metafor's rma drops it as redundant or stops (\"Redundant predictors dropped from the model\", then emmprep's \"Cannot use function when some redundant predictors were dropped from the model.\"; \"Model matrix not of full rank. Cannot fit model.\"; \"infinite or missing values in 'x'\"); rStats.js's rma does not depend on the moderators' units";
-const SCALE_FAIL = "NEW-mixed-1 (r-fails): lme4 fails to fit with a covariate at 1e300, 1e-300 or 1e8 + x (\"objective in x0 returns NA\", \"Downdated VtV is not positive definite\"); rStats.js fits";
+const SCALE_FAIL = "D1099 (NEW-mixed-1, r-fails): lme4 fails to fit with a covariate at 1e300, 1e-300 or 1e8 + x (\"objective in x0 returns NA\", \"Downdated VtV is not positive definite\"); rStats.js fits";
 const CONVERGENCE = "D0542: lme4's convergence warnings (\"convergence code -4 from nloptwrap: NLOPT_ROUNDOFF_LIMITED ...\") are not returned: rStats.js's fit is the exact optimum; the numbers agree";
 const KR_UNITS = "D1084's kind: pbkrtest inverts the information of the variance parameters in the units of the data (a generalised inverse where its smallest absolute eigenvalue is at most 1e-10): with x at 1e300 times or 1e8 plus its values its df are another (Inf and 1.02 for rStats.js's 3.11 and 8.28, case 18); rStats.js's do not depend on the units";
 const QT_NAN = "R's qt warns \"NaNs produced\" for df at or below 0 (emmprep's df -1 or 0): the limits are NaN in both, rStats.js without the warning";

@@ -20,12 +20,12 @@ R の誤りかどうかの判定・R やパッケージの作者への報告・�
 ほかの分野は「関連」に、比べている R のパッケージ、R の誤りでは判定と報告とともに書きます)。値を比べる行には、R の値、
 計算した場合は真の値、rStats.js の値を書きます。
 
-- [R の誤り](#r-bug) (74)
-- [R が失敗し、rStats.js は値を返す場合](#r-fails) (291)
-- [R が不正確で、rStats.js のほうが真値に近い場合](#r-inaccurate) (172)
-- [意図的な違い](#design-choice) (475)
+- [R の誤り](#r-bug) (76)
+- [R が失敗し、rStats.js は値を返す場合](#r-fails) (299)
+- [R が不正確で、rStats.js のほうが真値に近い場合](#r-inaccurate) (179)
+- [意図的な違い](#design-choice) (479)
 - [R に合わせた挙動](#matched) (47)
-- [対応していないもの](#unsupported) (28)
+- [対応していないもの](#unsupported) (30)
 - [補足](#note) (11)
 - [付録 A: 補足と参照](#appendix-a)
 - [付録 B: 例](#appendix-b)
@@ -48,6 +48,7 @@ R (またはパッケージ) の結果や式が誤っている。rStats.js は�
 | D0898 | 1.29.0 | psmirnov の log.p | rStats.js は正確な確率の対数を返します (0 のところは -Inf)。R は確率が 0 になる q > 0 が 1 つでもあると、「computation of exact probability failed, returning Monte Carlo approximation」と警告して、ベクトル全体を乱数による近似(B = 2000、種で変わる) に置き換えます (log(0) を失敗とみなすため)。 | R の誤り: 疑い; 報告: R046 |
 | D0989 | 1.34.0 | `qbeta(p, 0, 0, lower.tail = FALSE)` | (Beta(0, 0): 0 と 1 に 1/2 ずつ): R は下側の答えを返します (p = 0.25 で 0)。rStats.js は上側の分位点を返します (p = 0.25 で 1、p > 1/2 で 0)。 | R: R 本体; R の誤り: 確定; 報告: R036 |
 | D1003 | 1.34.1 | psmirnov(exact = FALSE, lower.tail = FALSE) | R は z = √(m n / (m + n)) q が 2.4 以上で 0 を返します (Kolmogorov の極限は z = 2.4 で 2.0e-5、z = 3 で 3.0e-8)。同じ z で `ks.test` の漸近 p 値は極限どおりで、z = 2.2 以下では R の上側確率も正しい値です。rStats.js は極限を返します。 | R: R 本体; R の誤り: 疑い |
+| D1121 | 1.35.1 | `pbirthday` | (未訳) **pbirthday with a non-integer number of classes and more people than classes** (`pbirthday`, 1.35.1): R's product 1 − Π(1 − i/c) runs through negative factors and gives Inf (pbirthday(691805, classes = 365.5)); rStats.js gives 1 (a coincidence is certain). | R: R 本体; R の誤り: 疑い |
 
 <a id="r-bug-data-frames"></a>
 
@@ -139,6 +140,7 @@ R (またはパッケージ) の結果や式が誤っている。rStats.js は�
 | D1053 | 1.35.0 | 二項分布の cbind() の応答で newdata を与えた simulate | (`simulateGlmer`、1.35.0): lme4 は試行回数を newdata ではなく当てはめから取ります (当てはめの 56 行で試行回数をすべて +5 した newdata: シミュレーションした対の和は当てはめの試行回数。9 行では当てはめの 56 個を警告 "longer object length is not a multiple of shorter object length" 付きで使い回します)。rStats.js は newdata のものを使います (応答の 2 列の和。当てはめの重みを列名で与えた場合はその列、それ以外は 1)。 | R: lme4; R の誤り: 疑い |
 | D1093 | 1.35.1 | `lmerContest` | (未訳) **lmerTest's contest with a rank-deficient L and a right-hand side not 0** (`lmerContest`, 1.35.1): lmerTest compares the rotated estimates P'Lβ with the right-hand side itself, not with P'rhs, so a consistent hypothesis written twice (L = rbind(l, l), rhs = c(2, 2)) gives F 254.6 where the one row gives 179.4 (lmerTest also warns "Contrast is rank deficient and test may be affected"). `lmerContest` gives the one row's test. | R: lmerTest; R の誤り: 疑い |
 | D1096 | 1.35.1 | `clmm` | (未訳) **ordinal's clmm with one scalar random term swaps the loglog and cloglog links** (`clmm`, 1.35.1): at a standard deviation near 0 R's clmm with link "loglog" gives the cloglog model's log-likelihood to 8 digits (and the other way round); its clm, and its clmm with two random terms, are right. `clmm` fits the link asked for. | R: ordinal; R の誤り: 疑い |
+| D1105 | 1.35.1 | `simulateLmer` | (未訳) **simulate and bootMer with re.form keeping the first of two random terms** (`simulateLmer`, `bootMerLmer`; 1.35.1): for y ~ A + (1 \| S) + (1 \| I) with re.form ~ (1 \| S), lme4 draws the second term's effects with the first term's θ (0.507 for I's 2.223, so its draws are 0.228 times rStats.js's); rStats.js uses each term's own θ. | R: lme4; R の誤り: 疑い |
 
 <a id="r-bug-survival-analysis"></a>
 
@@ -291,6 +293,7 @@ R (またはパッケージ) の結果や式が誤っている。rStats.js は�
 | D0388 |  | `poisson.test(c(1, MAX), T = c(1e-12, MAX))` (MAX は最大の double。T2 / T1 が溢れ、二項の限界が非正規化数の場合の区間) | **R:** [0, 5.571643e12] (R の `qbeta(0.025, 1, MAX)` が 0)<br>**rStats.js:** [2.5317807984e10, 5.571643390939e12]。T2 / T1 が溢れるときは (p / (1 - p)) (T2 / T1) をオッズ、T1、T2 の仮数で計算する (Issue #482)。下側の二項の限界が非正規化数なので、下端は厳密な 2.53178079842899e10 と相対 1.5e-14 ほど違う | 検定; R: R 本体 |
 | D0949 | 1.34.0 | 整数でない df の `pmvt` と `qmvt` | mvtnorm の `pmvt`・`qmvt` は整数の `df` しか受け付けません ("'df' is not an integer")。rStats.js は任意の df > 0 で χ 分布について積分します (df 5.5・7.3 で、R の `integrate()` で計算した積分と 3.2e-7 以内)。 | R: mvtnorm |
 | D0961 | 1.34.0 | `qnbinom(0.5, 7.3e306, prob = 0.04)`、`qnbinom(0.5, 5e306, prob = 0.04)`、`qnbinom(0.5, 1e308, mu = 1e308)` (分位点が最大の double の近く。R では size + 分位点 がそれより小さい場合も) | **R:** NaN<br>**rStats.js:** 1.7520000000000002e308、1.2000000000000001e308、1e308。平均以上で最小の double (標準偏差は平均の 2^-479 未満)。size + 分位点 が溢れるところでは pnbinom が NaN なので、size / 4 の分位点の 4 倍を使う (\|log p\| が 1e100 を超えるところでは log p / 4)。Infinity になるのは、平均が double を超える場合だけ | R: R 本体 |
+| D1117 | 1.35.1 | `pmvnorm` | (未訳) **Multivariate normal and t probabilities far in the upper tail** (`pmvnorm`, `pmvt`; 1.35.1): mvtnorm returns NaN (with an error estimate NaN and "Normal Completion") for rectangles whose lower limits are all above 5 and upper limits Inf, where the probability is 2.4e-40 (mpmath) or 4.6e-4 for df = 2; rStats.js gives the values. | R: mvtnorm |
 
 <a id="r-fails-random-numbers"></a>
 
@@ -524,6 +527,11 @@ R (またはパッケージ) の結果や式が誤っている。rStats.js は�
 | D1094 | 1.35.1 | `lmerContest` | (未訳) **lmerTest's contest with `joint = FALSE` and one right-hand side per row** (`lmerContest`, 1.35.1): lmerTest stops ("length(rhs) == 1L is not TRUE": each row's test is given the whole vector); `lmerContest` tests each row against its own value. | R: lmerTest |
 | D1097 | 1.35.1 | `clmm` | (未訳) **clmm on degenerate data** (few rows, extreme or zero weights, a constant covariate, a variance at 0; 1.35.1): R's clmm stops (nlminb "terminated with an error" or "failed to converge", "non-finite likelihood at starting value", "non-conformable arguments"); `clmm` returns the fit. | R: R 本体 |
 | D1098 | 1.35.1 | `clmm` | (未訳) **clmm's start with two random terms** (1.35.1): R's clmm refuses a numeric start ("is.list(start) && length(start) == 2 is not TRUE") although its help gives start as c(alpha, beta, tau); `clmm` takes it. | R: R 本体 |
+| D1099 | 1.35.1 | `lmer` | (未訳) **lme4 on covariates at 1e300, 1e-300 or 1e8 + x** (`lmer`, `glmer` and the functions on their fits; 1.35.1): lme4 fails to fit ("objective in x0 returns NA", "Downdated VtV is not positive definite", "PIRLS loop resulted in NaN value", "pwrssUpdate did not converge"; at 1e300 after "Some predictor variables are on very different scales"), also with a random slope of x at 1e8 + x; rStats.js fits (as D0560). | R: lme4 |
+| D1100 | 1.35.1 | `confintLmer` | (未訳) **confint of a mixed model with a seed and a method other than boot** (`confintLmer`, `confintGlmer`; 1.35.1): lme4 passes seed on to profile or the Wald intervals, which stop ("unused argument (seed = ...)"); rStats.js ignores the seed there. | R: lme4 |
+| D1101 | 1.35.1 | `confintLmer` | (未訳) **confint of a mixed model with parm one name** (`confintLmer`, `confintGlmer`; 1.35.1): lme4 stops for every method ("attempt to set an attribute on NULL" for parm "x" or ".sig01"), and with numbers for a glmer fit ("subscript out of bounds"); rStats.js gives the rows. | R: lme4 |
+| D1103 | 1.35.1 | `bootMerGlmer` | (未訳) **The bootstrap of a binomial cbind() glmer fit with a missing row** (`bootMerGlmer`, `confintGlmer` with method boot; 1.35.1): every lme4 refit stops ("replacement has 32 rows, data has 33"), so bootMer gives NA and confint stops ("*all* bootstrap runs failed!"); rStats.js refits. | R: lme4 |
+| D1104 | 1.35.1 | `confintGlmer` | (未訳) **The profile of a glmer fit** (`confintGlmer` with method profile; 1.35.1): lme4 stops ("profiling detected new, lower deviance" where its fit had stopped short, D0542; "Profiling over both the residual variance and fixed effects is not numerically consistent with profiling over the fixed effects only"); rStats.js gives the limits. | R: lme4 |
 
 <a id="r-fails-survival-analysis"></a>
 
@@ -576,6 +584,8 @@ R (またはパッケージ) の結果や式が誤っている。rStats.js は�
 | D1033 | 1.34.1 | lme4 が収束させなかった `lmer` の当てはめ (max\|grad\| 0.52、x が 1e-4 の単位) への emmeans の Kenward-Roger (pbkrtest) | **R:** エラー "system is computationally singular"<br>**rStats.js:** 検定を返す | R: emmeans, lme4 |
 | D1043 | 1.34.1 | 空のセルがある `y ~ A * B` の `joint_tests` | **R:** エラー "numbers of columns of arguments do not match"<br>**rStats.js:** 各項をその推定できる部分で検定する (注 `e`。ほかの空セルのあるモデルで R がするのと同じ、D0843) | R: emmeans |
 | D1046 | 1.35.0 | 反事実 (counterfactuals) | (`refGrid` の `counterfactuals`、1.35.0): グリッドは R の文書の G 計算です。rStats.js は lmer の当てはめでも計算し (R は失敗: "argument "options" is missing")、R の SE が有限でない尺度でも計算します (応答 × 1e300 で NaN。glm の共変量 × 1e−300 で R の SE は Inf、rStats.js は元の共変量と同じ)。事前の重みがあるとき、平均は R と同じ (各実際の群の重みなしの平均を、群の重みの和で重み付け) で、SE はその平均のデルタ法の SE です。R の SE は違い (例で 1 %)、理由はわかっていません。 外部の読み手が R のソースから読んだ規則 (事前の重みで重み付けた勾配の平均) と照合しましたが、R の SE と一致するのは glm の最初の反事実の水準の行だけでした。 | R: emmeans |
+| D1112 | 1.35.1 | `jointTests` | (未訳) **joint tests by a factor of a fit with an empty cell and a covariate at 1e300** (`jointTests`, 1.35.1): emmeans' joint_tests(by = "B") stops ("factor level [2] is duplicated"); rStats.js gives the table. | R: emmeans |
+| D1114 | 1.35.1 |  | (未訳) **Counterfactual means of a fit with non-estimable combinations** (1.35.1): R gives NA for every mean and contrast of the grid (the regrid of a grid with an NA row, as D1040), with asymptotic columns; rStats.js gives the estimable ones. | R: R 本体 |
 
 <a id="r-fails-causal-inference"></a>
 
@@ -749,6 +759,10 @@ R (またはパッケージ) の結果や式が誤っている。rStats.js は�
 | D1020 | 1.34.1 | `pt(270828261273.24347, 0.1, ncp = 10)`、`pt(2051562953997.5825, 0.1, ncp = 37)` (df が 1 未満、ncp は 37.62 未満) | **R:** 0.95、0.95<br>**真値 (Rmpfr):** 0.9199902371825885、0.9254911193861362 (カイ二乗変数での積分。台形則でも 1e-11 まで一致)<br>**rStats.js:** 真値と同じ | R: R 本体 |
 | D1021 | 1.34.1 | `qf(1e-30, 3, 10)`、`qf(0.001, 0.5, 1e5)`、`qf(0.999, 0.5, 100, lower.tail = FALSE)` (0 に近い分位点) | **R:** 0、0、2.7533531010703882e-12 (R の `pf` で 0.999 でなく 0.998997)<br>**真値 (Rmpfr):** 7.690668093501075e-21、2.699899406449513e-12、2.720238120866714e-12 (R の `pf` で p に戻る)<br>**rStats.js:** 真値と同じ | R: R 本体 |
 | D1023 | 1.34.1 | `qt(-1.000000082790371e-10, 0.1, log.p = TRUE)` (p = 1 − 1e-10、df が 1 未満) | **R:** 1.6044377377360633e96 (R の `pt` で上側 1.00000008e-10 から相対 7.5e-7 ずれる)<br>**真値 (Rmpfr):** 1.6044243781593734e96 (R の `pt` で p に戻る)<br>**rStats.js:** 真値と同じ | R: R 本体 |
+| D1115 | 1.35.1 | `psmirnov` | (未訳) **psmirnov's log of a lower tail of 1** (`psmirnov`, 1.35.1): where P(D ≥ z) is 0, R's log of the lower tail is −2.2e-16 (a rounding); rStats.js gives 0. | R: R 本体 |
+| D1116 | 1.35.1 | `pbvnorm` | (未訳) **The bivariate normal at a correlation just below 1** (`pbvnorm`, 1.35.1): at rho = 1 − 8.2e-11 R gives 0.20688134649787, 9.5e-12 off (mpmath 0.20688134648837963; rStats.js 0.2068813464883797). | R: R 本体 |
+| D1118 | 1.35.1 | `qmvnorm` | (未訳) **qmvnorm and qmvt with maxpts below 1000 and abseps of 0 or below** (`qmvnorm`, `qmvt`; 1.35.1): mvtnorm integrates with its minimum number of points (752 in three dimensions), and its probability at its quantile is 1e-3 off the target, more than its tolerances. | R: mvtnorm |
+| D1119 | 1.35.1 | `pmvt` | (未訳) **A two-dimensional t far in the upper tail with a large df** (`pmvt`, 1.35.1): for df 89651, lower limits 5.658 and 6.889 and rho 0.5 mvtnorm gives 3.54e-14 (error 1e-15), where the normal's probability is 1.9151e-14 and the t's can be only a few per mille above it at that df (rStats.js 1.9318e-14). | R: mvtnorm |
 
 <a id="r-inaccurate-special-functions"></a>
 
@@ -905,6 +919,8 @@ R (またはパッケージ) の結果や式が誤っている。rStats.js は�
 | D1050 | 1.35.0 | glmer の当てはめのプロファイル区間 | : R の端はプロファイル表の補間で、相対で最大 1.7e-4 ずれます (cbpp の nAGQ 1・5・25、nAGQ 7 の Poisson、nAGQ 3 の Bernoulli)。R の端での offset による当てはめ直しの ζ は 1.96019 (cbpp の period2、nAGQ 1)、−1.960003 / 1.959937 (Bernoulli の x) で、±1.959964 ではありません。rStats.js は ζ の根を 2e-10 まで求めます (自身の offset による当てはめ直しで ζ = ±z を 1e-8 で確認)。1.35.0 から nAGQ > 1 の当てはめのプロファイルも (AGQ の逸脱度で) 計算します。 | R: lme4 |
 | D1079 | 1.35.0 | 二項の identity リンクで nAGQ > 1 の glmer (dat.bcg の rma.glmm の RD・PR、ML。1.35.0) | **R:** 有限差分のヘッセ行列の警告つきの推定値で、その点の logLik は −Inf (RD −0.02494、PR 0.01632) R の推定値は nAGQ = 0 のものとビット単位で同じで、警告はありません。R は確率を切り詰めず、[0, 1] の外の節点が 1 つでもあると対数尤度全体が −∞ になります (外部の読み手の説明を設計したデータで確認: experiments/feat135-mixfix-agq1.R)。<br>**rStats.js:** 確率が [0, 1] の外になる求積の節点の尤度を 0 とした AGQ 逸脱度の最適値 (RD −0.02454、PR 0.01738)。R の推定値での逸脱度はこれより高い。ラプラス近似 (nAGQ = 1) の当てはめは lme4 の精度で R と一致 | R: lme4 |
 | D1084 | 1.35.0 | 1e-4 付近の単位の共変量の変量傾きを持つ `lmer` の当てはめの emmeans の Kenward-Roger (pbkrtest、1.35.0) | **R:** 分散パラメータの情報行列の固有値の絶対値の最小が 1e-10 以下だと、逆行列から一般化逆行列 (MASS の ginv) に切り替わる (データの単位での絶対の閾値)。傾きの分散が落ち、標準誤差が 4 % 小さい<br>**rStats.js:** どの単位でも逆行列。共変量を 1 に近い単位にした R の値は rStats.js の値 (1e-7) | R: MASS, emmeans |
+| D1106 | 1.35.1 | `bootMerLmer` | (未訳) **A bootstrap refit of lmer on a few rows fitted nearly exactly** (`bootMerLmer`; 1.35.1): on 5 rows with sigma 0.026 lme4 reports a −2 log L 1.9e-6 below rStats.js's, which is the minimum of the profiled criterion (rStats.js's criterion at lme4's θ and from 1e-8 to 1e-2 is not lower). | R: lme4 |
+| D1107 | 1.35.1 | `confintLmer` | (未訳) **The profile intervals of a fit whose random-effect standard deviation is 0 at the estimate** (`confintLmer`, `confintGlmer` with method profile; 1.35.1): away from the estimate the minimum over that standard deviation is inside, where rStats.js finds it; lme4's limits there are not roots of the signed root of the deviance (by the likelihood itself, ζ 1.651 for 1.960 at its sigma limit, 1.905, 2.380, 1.542 and 1.584 at its intercept limits for 1.960, 2.576, 1.645 and 1.645; rStats.js's within 5e-8). | R: lme4 |
 
 <a id="r-inaccurate-survival-analysis"></a>
 
@@ -942,6 +958,7 @@ R (またはパッケージ) の結果や式が誤っている。rStats.js は�
 | D1041 | 1.34.1 | inverse リンクの Gamma の当てはめで、参照格子のセル (データのないセル) の線形予測子が負のときの emmeans | **R:** それらのセルの逆変換した予測が Inf (予測子が 0 であるかのように)。`regrid = "response"` では格子の全行が NaN (平均が NaN で標準誤差は有限)<br>**rStats.js:** 1 / η (負の平均) と regrid した平均 | R: emmeans |
 | D1044 | 1.35.0 | 偏りの補正は厳密な導関数で | (`emmSummary` の `biasAdjust`、1.35.0): 偏りを補正した逆変換 h(η) + h''(η) σ²/2 とその SE は h''・h''' の閉じた形で計算します (R は数値微分: 値が相対 1e−9 程度、逆リンクの 0 の近くで SE が最大 5e−6 ずれ、sqrt の応答では η が 1e75 以上で補正が消えます)。R の log の逆変換は 2.2e−16 で下が止まります (log 応答 × 1e−150 ではどの平均も 2.2e−16)。rStats.js は止めません。片側の区間の無限の端は ±Inf です (R は NaN)。 | R: emmeans |
 | D1047 | 1.35.0 | (confounded) の行 | (`jointTests`、1.35.0): rStats.js は "(confounded)" の行の F を丸めない F から計算します。R は 3 桁に丸めた F から計算します (差は最大 2e−3 程度)。df2 は R と同じく、グリッドの隣接対比 (consec) の同時検定のものです。R は df1・df2 を小数 2 桁に丸めます。推定できない方向が 2 つ以上あるとき、項の df2 は零空間の基底によって変わり、R はそれを特異値分解から取るため rStats.js は再現しません (例で 67.07 と R の 67.02)。R が失敗する所 ("numbers of columns of arguments do not match": 一部のモデルで空のセルが 2 つ以上、応答 × 1e−300) と NaN を返す所 (× 1e300) でも、rStats.js は検定を返します。 | R: emmeans |
+| D1109 | 1.35.1 |  | (未訳) **emmeans with a covariate at 1e±300** (1.35.1): R's lm, glm and emmeans lose digits (as D0121, D0122, D0839); rStats.js's means and standard errors are its own with the covariate in ordinary units, scaled back. | R: emmeans |
 
 <a id="r-inaccurate-time-series"></a>
 
@@ -1010,6 +1027,7 @@ rStats.js が意図して R と違う: 入出力、既定値、より厳しい�
 | D0900 | 1.29.0 | pbirthday と qbirthday | は、3 人以上の一致では既定で R の近似 (ヘルプにない式を R の出力から特定: 1 - exp(-n^k e^(-n/c) / (c^(k-1) k! (1 - n / (c (k + 1)))))) を、`exact: true` で正確な確率を返します (ヘルプにある 4 人と10 人の正確な値 187 と 1181)。 | R: R 本体 |
 | D0951 | 1.34.0 | `qmvnorm` と `qmvt` の `tail` の既定 | は "both.tails" です。mvtnorm の既定は "lower.tail" です。互換性のために残しています (変えると既存の呼び出しの結果が変わります)。R の既定にするには `tail: "lower.tail"` を渡します。 | R: mvtnorm |
 | D0952 | 1.34.0 | `pmvnorm`・`pmvt`・`qmvnorm`・`qmvt` の `maxpts` | はランダムシフト 1 つあたりの最大点数です (12 シフト。既定は約 83,000 で総数 1e6)。mvtnorm の `maxpts` は関数値の総数の上限です (既定 25,000)。同じ数なら rStats.js の予算は 12 倍です。 | R: mvtnorm |
+| D1120 | 1.35.1 | `pmvt` | (未訳) **pmvt in two dimensions far in the upper tail with maxpts below 1000** (`pmvt`, 1.35.1; a limitation): for probabilities of 1e-11 to 1e-8 rStats.js's quasi-Monte Carlo with 64 to 100 points a shift misses the small values of the chi factor that carry the tail, and its value and error estimate are too small (3.2e-13 with 7.7e-13 for R's 3.94e-11; with maxpts 1e6 3.52e-11); mvtnorm computes the two-dimensional t exactly. | R: mvtnorm |
 
 <a id="design-choice-random-numbers"></a>
 
@@ -1328,6 +1346,8 @@ rStats.js が意図して R と違う: 入出力、既定値、より厳しい�
 | D1054 | 1.35.0 | simulateGlmer の逆ガウス分布の応答 | : lme4 は statmod の rinvgauss を使い、参照のイメージにはありません (R 本体に逆ガウスの生成法はない)。rStats.js は Michael, Schucany and Haas (1976) の生成法で、反復の n 個の標準正規乱数のあと n 個の一様乱数、分散パラメータ σ²/w です。応答の前の変量効果は R の乱数の流れどおりで、応答は R と照合していません。 | R: lme4 |
 | D1091 | 1.35.1 | `coxme` | (未訳) **coxme with case weights so large that the partial likelihood's information is about 1e16 times the penalty's** (1.35.1): the penalty in the directions the partial likelihood leaves free is lost to rounding; `coxme` stops ("the penalized information is numerically singular"), R returns an integrated partial likelihood of NaN (and an infinite variance). | R: coxme |
 | D1095 | 1.35.1 | `lmer` | (未訳) **A random-effects column beyond 2^±500 whose estimate overflows** (`lmer<code>, 1.35.1; a limitation): θ is minimised on the column rescaled, but where an element of θ near 2^±1000 overflows in the units of the data (y ~ x + (x &#124; S) with x a constant near 4e-306) </code>lmer` stops with "the estimate of theta overflows in the units of the data ... rescale that predictor"; lme4 returns its start, θ (0, 0, 1), with convergence warnings (the slope's variance is not identified there). | R: lme4 |
+| D1102 | 1.35.1 | `glmer` | (未訳) **glmer on a few binary or binomial rows in groups of one or two** (`glmer` and its bootstrap refits; 1.35.1; a limitation): rStats.js's minimiser of the deviance does not finish ("did not converge"; a bootstrap replicate fails) where lme4 returns a fit, often on separated data. | R: lme4 |
+| D1108 | 1.35.1 | `confintLmer` | (未訳) **The bootstrap of an lmer fit whose criterion decreases without bound as θ grows** (`confintLmer` with method boot; 1.35.1; as D0988): a refit has no estimate and fails in rStats.js, where lme4's refits stop at sd/sigma near 6500 with a convergence warning. | R: lme4 |
 
 <a id="design-choice-survival-analysis"></a>
 
@@ -1439,6 +1459,7 @@ rStats.js が意図して R と違う: 入出力、既定値、より厳しい�
 | D0850 | 1.24.0 | 1e±300 の重み | outer の重みが周辺の度数を掛ける前に、度数を 2 の冪で割ります。2 つの因子で平均する lm の重み 1e±200 で NaN になっていたのを直しました (1.23.0 の修正でもあります)。 |  |
 | D0851 | 1.24.0 |  | 1.23.0 は "Tests are performed on the … scale" を "P values are …-tailed" の前に出していました。今は R の順です。 |  |
 | D1045 | 1.35.0 | 対比と regrid の sigma、multLevs | : R と同じく、対比と regrid したグリッドは sigma を持ちません (その逆変換の偏りの補正には sigma を与えます)。`multLevs` と `multName` の併用はエラーです (R はヘルプに反して最初の因子の名前を変えます)。モデルの変数と同じ名前の `multLevs` の因子もエラー (R は空のグリッド)、重複した水準もエラーです。 | R: emmeans |
+| D1110 | 1.35.1 |  | (未訳) **emmeans with a covariate at 1e8 + x** (1.35.1; a limitation): the grid's covariance is held as an explicit matrix whose entries are 1e16 times the variances of the means, so l'Vl cancels and the standard errors keep only a few digits (in R too, whose lm and glm lose digits there, D0121, D0122, D0839), and rows whose covariate is nearly aliased with the intercept (a relative spread of 2e-8) are not estimable in rStats.js's check. | R: emmeans |
 
 <a id="design-choice-causal-inference"></a>
 
@@ -1877,6 +1898,8 @@ rStats.js にない R の機能。
 | 番号 | 版 | 対象 | 違い | 関連 |
 |---|---|---|---|---|
 | D0843 | 1.23.0 | 用意していないもの | `fac.reduce`、`weights = "show.levels"`、`cov.reduce` の式や関数名 (関数は受け付けます)、`contr` (両辺の式か `contrast` を使う)。(同等性の検定・nesting・`exclude`/`include` は 1.24.0、`bias.adjust`・counterfactuals・両辺の specs・`mult.levs`・joint tests の `(confounded)` の行・`plot(emm, comparisons = TRUE)` の比較の矢印 (`emmPlotData` の `comparisons`) は 1.35.0 で足しました: D1044〜D1049。) 多変量応答は manova の当てはめで扱います (rStats.js の lm には行列の応答がありません)。1.34.1 から、推定できない部分のある項はその推定できる部分で検定します (注 `e`)。R と同じです。 | 描画用のデータ |
+| D1111 | 1.35.1 |  | (未訳) **emmeans of a multivariate lm with fewer residual degrees of freedom than responses** (1.35.1): rStats.js's multivariate fit is manova's, which needs residuals of full rank; R's lm(cbind()) gives the grid. | R: emmeans |
+| D1113 | 1.35.1 | `jointTests` | (未訳) **joint tests with by where the empty cells nest a factor in the by variable** (`jointTests`, 1.35.1): rStats.js stops ("'by' is not supported with nested factors"); R gives the table. | R: R 本体 |
 
 <a id="unsupported-causal-inference"></a>
 

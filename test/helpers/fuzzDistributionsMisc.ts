@@ -165,34 +165,34 @@ const nearOne = (c: FuzzCase): boolean => {
 /** Limits with lower > upper somewhere */
 const reversed = (c: FuzzCase): boolean => nums(c.input.lower).some((l, i) => l > nums(c.input.upper)[i]!);
 
-const BIRTHDAY = "NEW-misc-1 (D0401's kind): pbirthday and qbirthday with classes below 1 or coincident not a positive integer are an error; R's values have no meaning (pbirthday(32, classes = 0.5) 1.8e42, qbirthday(1, coincident = 0.5) -181.5)";
-const QBIRTHDAY_P = "NEW-misc-2 (D0401's kind, documented @throws): qbirthday of a probability outside [0, 1] is an error; R gives 1 below 0 and c (k - 1) + 1 above 1";
+const BIRTHDAY = "D0401 (NEW-misc-1, D0401's kind): pbirthday and qbirthday with classes below 1 or coincident not a positive integer are an error; R's values have no meaning (pbirthday(32, classes = 0.5) 1.8e42, qbirthday(1, coincident = 0.5) -181.5)";
+const QBIRTHDAY_P = "D0401 (NEW-misc-2, D0401's kind, documented @throws): qbirthday of a probability outside [0, 1] is an error; R gives 1 below 0 and c (k - 1) + 1 above 1";
 const R_STOPS = "D0401's kind (R stops): pbirthday of NaN (R: \"NA/NaN argument\"; rStats.js NaN as its other distribution functions)";
-const DMULTINOM = "NEW-misc-3 (D0401's kind): dmultinom of counts that are not non-negative integers is an error; R returns a value (0.236 for x = c(5.5, 3), 0 on the log scale for x = -1)";
-const SMIRNOV_SIZES = "NEW-misc-4 (D0401's kind): psmirnov and qsmirnov with sizes that are not positive integers are an error; R returns values (0 and 1 at the ends, Inf with a warning for sizes 0)";
+const DMULTINOM = "D0401 (NEW-misc-3, D0401's kind): dmultinom of counts that are not non-negative integers is an error; R returns a value (0.236 for x = c(5.5, 3), 0 on the log scale for x = -1)";
+const SMIRNOV_SIZES = "D0401 (NEW-misc-4, D0401's kind): psmirnov and qsmirnov with sizes that are not positive integers are an error; R returns values (0 and 1 at the ends, Inf with a warning for sizes 0)";
 const pbvReversed = "D0401's kind (R stops): lower > upper; mvtnorm stops (\"at least one element of 'lower' is larger than 'upper'\"), rStats.js gives 0";
-const PSMIRNOV_LOG = "NEW-misc-5 (r-inaccurate, rounding): psmirnov's log of a lower tail of 1 (P(D >= 1) = 0 given z): R -2.2e-16, rStats.js log1p(-0) = 0 (experiments/check1351-p3e-misc-probe1.txt)";
-const PBVNORM_NEAR1 = "NEW-misc-6 (r-inaccurate): pbvnorm at rho = 1 - 8.2e-11: R 0.20688134649787, off by 9.5e-12 (mpmath 0.20688134648837963, rStats.js 0.2068813464883797; experiments/check1351-p3e-misc-mpmath1.txt)";
+const PSMIRNOV_LOG = "D1115 (NEW-misc-5, r-inaccurate, rounding): psmirnov's log of a lower tail of 1 (P(D >= 1) = 0 given z): R -2.2e-16, rStats.js log1p(-0) = 0 (experiments/check1351-p3e-misc-probe1.txt)";
+const PBVNORM_NEAR1 = "D1116 (NEW-misc-6, r-inaccurate): pbvnorm at rho = 1 - 8.2e-11: R 0.20688134649787, off by 9.5e-12 (mpmath 0.20688134648837963, rStats.js 0.2068813464883797; experiments/check1351-p3e-misc-mpmath1.txt)";
 
 const rNaN = (c: FuzzCase): boolean => [(c.r.value as Opts | undefined)?.v].flat().includes("NaN");
 const nonIntegerDf = (c: FuzzCase): boolean => { const d = num1(c.input.df); return Number.isFinite(d) && d > 0 && !Number.isInteger(d); };
 const oneDimCorr = (c: FuzzCase): boolean => nums(c.input.lower ?? []).length === 1 && c.r.error !== undefined && /sigma.*not specified/.test(c.r.error);
 const MV_REVERSED = "D0401's kind (R stops): lower > upper; mvtnorm stops (\"at least one element of 'lower' is larger than 'upper'\"), rStats.js gives 0";
 const MV_ONE_DIM = "D0401's kind (R stops): pmvnorm and qmvnorm in one dimension with corr only; mvtnorm stops (\"'sigma' not specified: cannot compute pnorm\" or qnorm)";
-const MV_TAIL_NAN = "NEW-misc-7 (r-fails): mvtnorm's pmvnorm and pmvt are NaN (with error NaN, \"Normal Completion\") for rectangles far in the upper tail (every lower limit above 5, the upper limits Inf), where the probability is 2.4e-40 (mpmath, experiments/check1351-p3e-misc-mpmath1.txt #402) or 4.6e-4 for df = 2";
+const MV_TAIL_NAN = "D1117 (NEW-misc-7, r-fails): mvtnorm's pmvnorm and pmvt are NaN (with error NaN, \"Normal Completion\") for rectangles far in the upper tail (every lower limit above 5, the upper limits Inf), where the probability is 2.4e-40 (mpmath, experiments/check1351-p3e-misc-mpmath1.txt #402) or 4.6e-4 for df = 2";
 
 const rError = (re: RegExp) => (c: FuzzCase): boolean => c.r.error !== undefined && re.test(c.r.error);
 const Q_STOPS = "D0401's kind (R stops): mvtnorm's qmvnorm and qmvt stop on a two-sided quantile for p < 0.5 (\"cannot compute two-sided quantile for p < 0.5\"; P(-c <= X <= c) = p has its root), on p = 0 or 1 (qmvnorm in two or more dimensions: \"'upper' not specified or contains NA\", qmvt: \"'p' is not a double between zero and one\"; rStats.js the ends of the support, as R's one-dimensional qmvnorm), on a univariate sigma other than 1 in qmvt, and after the experiment's 30 s";
-const Q_MINPTS = "NEW-misc-8 (r-inaccurate): qmvnorm and qmvt with maxpts below 1000 and abseps of 0 or below: mvtnorm integrates with its minimum number of points (752 in three dimensions, its help), and its probability at its quantile is 1e-3 off the target (more than its f.quantile and the tolerances)";
+const Q_MINPTS = "D1118 (NEW-misc-8, r-inaccurate): qmvnorm and qmvt with maxpts below 1000 and abseps of 0 or below: mvtnorm integrates with its minimum number of points (752 in three dimensions, its help), and its probability at its quantile is 1e-3 off the target (more than its f.quantile and the tolerances)";
 const Q_NEGATIVE_DF = "D0401's kind (R stops): qmvt with a negative df: rStats.js NaN, as mvtnorm in most cases (\"NaNs produced\"), where mvtnorm's root search stops for some (\"f.lower = f(lower) is NA\")";
 /** maxpts below 1000 with abseps of 0 or below (mvtnorm's minimum number of points, no tolerance) */
 const lowBudget = (c: FuzzCase): boolean => has(c, "maxpts") && !(num1(c.opts.maxpts) >= 1000) && has(c, "abseps") && num1(c.opts.abseps) <= 0;
 
 /** Two dimensions far in the upper tail: every lower limit above 5, every upper limit Inf */
 const farTail2 = (c: FuzzCase): boolean => nums(c.input.lower).length === 2 && nums(c.input.lower).every((v) => v > 5) && nums(c.input.upper).every((v) => v === Infinity);
-const PMVT_TAIL_LARGE_DF = "NEW-misc-10 (r-inaccurate): mvtnorm's two-dimensional pmvt far in the upper tail with a large df (89651, lower limits 5.658 and 6.889, rho 0.5): R 3.54e-14 with error 1e-15, where the normal's probability is 1.9151e-14 (pbvnorm) and the t's can be at most a few per mille above it at that df (rStats.js 1.9318e-14 to 3.5e-17 with maxpts 1e6; with df 1000 4.06e-14); 1.35.1 P3j, case 1811";
-const PMVT_TAIL_LOW_BUDGET = "NEW-misc-11 (rStats.js's limitation): pmvt in two dimensions far in the upper tail (probability 1e-11 to 1e-8) with maxpts below 1000 (64 to 100 points a shift): rStats.js's quasi-Monte Carlo misses the small values of the chi factor that carry the tail, and its value and error estimate are too small (3.2e-13 with 7.7e-13 for R's 3.94e-11; with maxpts 1e6 3.52e-11 with 1.9e-11); mvtnorm's two-dimensional t is computed exactly (error 1e-15); 1.35.1 P3j, cases 1847, 2223, 2240";
-const BIRTHDAY_INF = "NEW-misc-9 (R's value has no meaning): pbirthday with classes not an integer and n above them: R's product 1 - prod (1 - i / c) runs through negative factors and gives Inf (pbirthday(691805, classes = 365.5)); rStats.js 1 (n > c: a coincidence is certain)";
+const PMVT_TAIL_LARGE_DF = "D1119 (NEW-misc-10, r-inaccurate): mvtnorm's two-dimensional pmvt far in the upper tail with a large df (89651, lower limits 5.658 and 6.889, rho 0.5): R 3.54e-14 with error 1e-15, where the normal's probability is 1.9151e-14 (pbvnorm) and the t's can be at most a few per mille above it at that df (rStats.js 1.9318e-14 to 3.5e-17 with maxpts 1e6; with df 1000 4.06e-14); 1.35.1 P3j, case 1811";
+const PMVT_TAIL_LOW_BUDGET = "D1120 (NEW-misc-11, rStats.js's limitation): pmvt in two dimensions far in the upper tail (probability 1e-11 to 1e-8) with maxpts below 1000 (64 to 100 points a shift): rStats.js's quasi-Monte Carlo misses the small values of the chi factor that carry the tail, and its value and error estimate are too small (3.2e-13 with 7.7e-13 for R's 3.94e-11; with maxpts 1e6 3.52e-11 with 1.9e-11); mvtnorm's two-dimensional t is computed exactly (error 1e-15); 1.35.1 P3j, cases 1847, 2223, 2240";
+const BIRTHDAY_INF = "D1121 (NEW-misc-9, R's value has no meaning): pbirthday with classes not an integer and n above them: R's product 1 - prod (1 - i / c) runs through negative factors and gives Inf (pbirthday(691805, classes = 365.5)); rStats.js 1 (n > c: a coincidence is certain)";
 
 export const KNOWN: KnownFuzz[] = [
   { fn: "psmirnov", when: (c) => c.r.warnings.some((w) => w.startsWith("computation of exact probability failed")), reason: "D0898: psmirnov with log.p where a q has probability 0: R replaces the vector by a Monte Carlo approximation with its warning" },

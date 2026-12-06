@@ -1888,6 +1888,56 @@
       }
     },
     {
+      "id": "D1120",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Deliberate differences",
+          "Distributions"
+        ],
+        "ja": [
+          "意図的な違い",
+          "分布"
+        ]
+      },
+      "version": "1.35.1",
+      "text": {
+        "en": "- **pmvt in two dimensions far in the upper tail with maxpts below 1000** (`pmvt`, 1.35.1; a limitation): for probabilities of 1e-11 to 1e-8 rStats.js's quasi-Monte Carlo with 64 to 100 points a shift misses the small values of the chi factor that carry the tail, and its value and error estimate are too small (3.2e-13 with 7.7e-13 for R's 3.94e-11; with maxpts 1e6 3.52e-11); mvtnorm computes the two-dimensional t exactly.",
+        "ja": "- (未訳) **pmvt in two dimensions far in the upper tail with maxpts below 1000** (`pmvt`, 1.35.1; a limitation): for probabilities of 1e-11 to 1e-8 rStats.js's quasi-Monte Carlo with 64 to 100 points a shift misses the small values of the chi factor that carry the tail, and its value and error estimate are too small (3.2e-13 with 7.7e-13 for R's 3.94e-11; with maxpts 1e6 3.52e-11); mvtnorm computes the two-dimensional t exactly."
+      },
+      "functions": [
+        "pmvt"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/fuzz1351-distributions-misc.json"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-06"
+      },
+      "notes": "",
+      "tags": [
+        "area:distributions",
+        "pkg:mvtnorm",
+        "topic:random",
+        "topic:tail"
+      ]
+    },
+    {
       "id": "D0426",
       "kind": "item",
       "section": {

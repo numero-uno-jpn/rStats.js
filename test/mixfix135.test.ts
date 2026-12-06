@@ -40,7 +40,7 @@ const num = (v: unknown): number => (v === null || v === "NA" ? NaN : v === "Inf
 const arr = (v: unknown): number[] => ([] as unknown[]).concat(v as unknown[]).flat(3).map(num);
 const rel = (a: number, b: number): number => Math.abs(a - b) / Math.abs(b);
 
-describe("NEW-emmixed-3: pbkrtest's Kenward-Roger in the units of the data", () => {
+describe("D1084 (NEW-emmixed-3): pbkrtest's Kenward-Roger in the units of the data", () => {
   const kr = fx.kr1;
   // the data of the fuzz cases (test/fixtures/fuzz135.json), found by R's values recorded there
   const cases = fuzzCases("fuzz135-emmixed").filter((c) => c.fn === "emmeans.lmer");
