@@ -107,6 +107,8 @@ haven の read_por で読んで照合。XLSX は R の外 (Python など) で作
    (package・lock・demo の VERSION・README/ROADMAP 英日・CDN の URL・API 文書に dist/io.js)、大きさの表 (性能の文書に io の行を
    足した)、ブラウザの試験 (16/16、デモ 1523/1523、データファイルのタブの確認を追加)、TypeDoc 警告 0、差異の check、訳 0 未訳。
    CHANGELOG は公開の日まで Unreleased。
+   全体の試験 (847ca414): Mac 1041 ファイル・10230 件 緑、Linux の Node 22 は io・配線・差異・網羅・デモの 27 ファイル 緑
+   (docExamples はエミュレーションで esbuild が落ちるので CI に任せる)。
 4. 公開 (ユーザーの承認): 1.35.1 と同じ手順。
 3. 宿題 (クリーンルーム前のコードの棚卸し)、P5、R への報告の残りは下の節のまま。
 
