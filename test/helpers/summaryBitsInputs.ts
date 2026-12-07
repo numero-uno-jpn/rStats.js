@@ -5,7 +5,13 @@
 
 let seed = 137_1;
 const unif = (): number => ((seed = (Math.imul(seed, 1103515245) + 12345) >>> 0) / 4294967296);
-const normal = (): number => Math.sqrt(-2 * Math.log(unif() + 1e-300)) * Math.cos(2 * Math.PI * unif());
+// (a sum of 12 uniforms minus 6: arithmetic only, so that every platform has the same inputs; Math.log and Math.cos
+// differ in the last bit between macOS and Linux)
+const normal = (): number => {
+  let s = -6;
+  for (let i = 0; i < 12; i++) s += unif();
+  return s;
+};
 
 export interface BitsCase {
   name: string;

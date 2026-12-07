@@ -51,7 +51,9 @@ describe("mean, variance, sd, cov and cor keep their bits (1.37.1)", () => {
     tTest: (() => {
       try {
         const a = tTest(x, y), b = tTest(x, y, { varEqual: true }), c = tTest(x);
-        return digest([a.statistic, a.pValue, b.statistic, b.pValue, c.statistic, c.pValue, a.parameter, ...a.confInt]);
+        // (the statistics, from the group moments; the p-values and intervals go through Math.pow and the like, whose last
+        // bits differ between macOS and Linux)
+        return digest([a.statistic, b.statistic, c.statistic]);
       } catch (e) {
         return String(e);
       }
