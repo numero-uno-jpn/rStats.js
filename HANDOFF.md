@@ -66,10 +66,20 @@ haven の read_por で読んで照合。XLSX は R の外 (Python など) で作
   Shift_JIS のとき警告、R・iconv の名前 (CP932 など) を受ける、1.36.0 に入れる)。src/io/encoding.ts、encoding: "auto"、
   結果の encoding、UTF-8 と宣言して中身が違うときの警告。haven に CP932 のバイトで書かせて encoding = "CP932" で読んだ結果と
   照合 (oracle/io-japanese.R、test/io/japanese.test.ts)。D1378、記録の 9 節。POR は日本語を持てない形式、XLSX は UTF-8。
+- **CSV・TSV を 1.36.0 に入れた** (ユーザーの決定 12-07: base R の read.csv・read.table の族、結果を変えるオプションを広く、
+  ROADMAP と Issue を書き直す。Stata .dta は次の版)。4688e0bf ROADMAP (英日)、623ed251 `src/io/delim.ts` (readTable・readCsv・
+  readCsv2・readDelim・readDelim2、新しく書いた。rDataIO.js の隔離中の読み込み器は使わない)。R と 68 件で照合 (oracle/io-delim.R)。
+- bf35b777 **網羅の配列 fuzz1351-io-delim** (986 件、5 関数 × 21 因子、CP932 と日本語の中身も因子)。最初 100 件違い → 規則を
+  実験 (probe 11〜17) で切り分けて直し、残りは設計の違い 2 つだけ。対・3 つ組の未網羅 0。見つけた規則は記録の 11 節
+  (列の数は「1 行目の数 (col.names があればその長さ) と 2〜5 行目」、tryLogical = FALSE で欠測だけの列は integer、見出しから
+  見つけた行名の列は文字列で読む、など。10 節の「最初の 5 行」は誤りだったので 11 節で訂正)。差異 D1379 (checkNames false の
+  重なった名前)・D1380 (1 未満の rowNames)・D1381 (複素数は文字列)・D1382 (日本語のバイト列。R は UTF-8 のロケールで
+  宣言のない Shift_JIS に止まる)。BOM は R 4.6.2 も落とすので違いではない。
 
 **1.36.0 の残り (この順)**
 1. 全体の試験 (Node 24 は Mac、Node 22 は この Mac に無いので Linux の Docker: scripts/linux-test.sh 22) を緑に。
-2. 日本語 API の訳 73 項目 (docs/ja/api/data-files.json)。誰が訳すかユーザーに確認。差異 DB の日本語は書いた。
+2. 日本語 API の訳 (docs/ja/api/data-files.json、CSV の 5 関数で増えた。extract し直して数える)。誰が訳すかユーザーに確認。
+   差異 DB の日本語は書いた。
 3. デモの例 (公開の時: バイト列を埋め込んだ例と R の結果、NOT_IN_DEMO_YET を空に)、README の大きさの表
    (`node scripts/size-tables.mjs`)、版上げ、CHANGELOG の日付。
 4. 公開 (ユーザーの承認): 1.35.1 と同じ手順。
