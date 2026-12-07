@@ -22,7 +22,8 @@ haven が書けるのは sav・zsav・xpt V5/V8・sas7bdat (非圧縮のみ)。P
 haven の read_por で読んで照合。XLSX は R の外 (Python など) で作って readxl で照合。SAS の RLE・RDC 圧縮は公開のファイル。
 
 ### 次のセッション
-1. ROADMAP (英日) の「始める前に決めること」を上の決定で書き換え、Issue を立て、作業ブランチを切る (どれもまだ)。
+1. (済 12-07) ROADMAP (英日) の書き換え (dfd85f54)、Issue #586、作業ブランチ `dev/io-1.36` (dev/check-1.35.1 の 61034de4 から、
+   手元だけ)。
 2. 取り込み (rDataIO.js の履歴なしで 1 コミット、ReadStat を移植元の一覧と THIRD_PARTY_NOTICES に) → 仕様の差 (返す形・
    日付・オプション) → inflate → 網羅の配列での照合。
 3. 宿題 (クリーンルーム前のコードの棚卸し)、P5、R への報告の残りは下の節のまま。
