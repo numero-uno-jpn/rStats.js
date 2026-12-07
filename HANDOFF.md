@@ -1,5 +1,32 @@
 # 引継ぎ: rStats.js (外部レビュー対応 2026-10-30〜11-04、1.0.0 への準備 11-04〜)
 
+## 1.36.0 (データファイルの読み込みの 1 版目) の範囲を決めた (2026-12-07、セッション 61)
+
+ユーザーの決定 (すべて推奨どおり)。材料は rDataIO.js の src の写し (`~/.claude/jobs/e76da9c2/tmp/rdataio/src`、main fe9c72f)。
+- **入口 `/io`、版 1.36.0**。6 形式 (SAS7BDAT、XPT V5・V8、SAV・ZSAV、POR、XLSX) を rStats.js の DataFrame で返す。
+- **関数名は haven・readxl の形**: `readSas`・`readXpt` (V5/V8 は自動判定、haven と同じ)・`readSav` (sav と zsav)・`readPor`・
+  `readXlsx`、と `asFactor` (haven の as_factor)。docs/r-functions の対応表に載せる。
+- **値ラベルは haven と同じ**: 既定は数値の符号のまま、値ラベル・変数ラベルは metadata。`asFactor` (またはオプション) で
+  文字列の列 + levels に。
+- **日付・時刻は R の内部の数値**: Date は 1970-01-01 からの日数、POSIXct は秒 (UTC)。metadata に日付の列の印。
+  `dates: "iso"` で文字列にもできる。
+- **同期**: SAV (zsav) と XLSX の解凍は RFC 1951 から inflate を新しく書く (rDataIO.js は DecompressionStream で async だった。
+  記憶にあった「XLSX の自前の inflate」は実際にはなかった)。
+- **オプションは結果を変えるものを広く**: haven の col_select・skip・n_max・user_na・encoding・catalog_file、readxl の
+  sheet・range・col_names・col_types・na・skip・n_max・trim_ws・guess_max。すべて網羅の配列で照合。書き出しは入れない。
+- **低水準の部品 (BinaryReader、RLE/RDC、IBM の浮動小数点、SPSS の解凍、構造化したエラーの型) は公開しない**。エラーは
+  SyntaxError・RangeError の子のまま。
+
+**照合の材料で分かっている制約** (参照のイメージにあるのは haven・readxl・foreign・labelled・readr。writexl・openxlsx はない):
+haven が書けるのは sav・zsav・xpt V5/V8・sas7bdat (非圧縮のみ)。POR は haven も foreign も書けない → 合成のファイルを
+haven の read_por で読んで照合。XLSX は R の外 (Python など) で作って readxl で照合。SAS の RLE・RDC 圧縮は公開のファイル。
+
+### 次のセッション
+1. ROADMAP (英日) の「始める前に決めること」を上の決定で書き換え、Issue を立て、作業ブランチを切る (どれもまだ)。
+2. 取り込み (rDataIO.js の履歴なしで 1 コミット、ReadStat を移植元の一覧と THIRD_PARTY_NOTICES に) → 仕様の差 (返す形・
+   日付・オプション) → inflate → 網羅の配列での照合。
+3. 宿題 (クリーンルーム前のコードの棚卸し)、P5、R への報告の残りは下の節のまま。
+
 ## 1.35.1 を公開した (2026-12-07、セッション 60 の終わり)
 
 - main 29ade368 (作業ブランチのツリーそのもの、commit-tree。Pages の 2 コミットを先に取り込み)、タグ v1.35.1 (→ dist 入りの
