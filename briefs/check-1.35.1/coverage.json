@@ -74,6 +74,10 @@
    "cases": 992
   },
   {
+   "experiment": "fuzz1351-io-delim",
+   "cases": 986
+  },
+  {
    "experiment": "fuzz1351-io-haven",
    "cases": 497
   },
@@ -419,18 +423,18 @@
   }
  ],
  "totals": {
-  "functions": 812,
+  "functions": 817,
   "uncoveredFunctions": 0,
-  "keys": 2890,
+  "keys": 2995,
   "uncoveredKeys": 242,
-  "values": 1872,
+  "values": 1927,
   "uncoveredValues": 261,
-  "pairs": 453019,
+  "pairs": 463869,
   "uncoveredPairs": 90471,
-  "triples": 175090,
+  "triples": 177880,
   "uncoveredTriples": 63882,
-  "axisGaps": 3348,
-  "functionsWithAxisGaps": 574
+  "axisGaps": 3403,
+  "functionsWithAxisGaps": 579
  },
  "areas": {
   "causal": {
@@ -490,18 +494,18 @@
    "functionsWithAxisGaps": 12
   },
   "io": {
-   "functions": 7,
+   "functions": 12,
    "uncoveredFunctions": 0,
-   "keys": 27,
+   "keys": 132,
    "uncoveredKeys": 0,
-   "values": 11,
+   "values": 66,
    "uncoveredValues": 0,
-   "pairs": 1044,
+   "pairs": 11894,
    "uncoveredPairs": 0,
-   "triples": 0,
+   "triples": 2790,
    "uncoveredTriples": 0,
-   "axisGaps": 77,
-   "functionsWithAxisGaps": 7
+   "axisGaps": 132,
+   "functionsWithAxisGaps": 12
   },
   "linalg": {
    "functions": 42,
@@ -663,13 +667,24 @@
   "singular": "a singular design (declared; models from a formula, those with the key contrasts)",
   "optionsCombined": "two or more options given together"
  },
- "unmatchedOptions": {},
+ "unmatchedOptions": {
+  "read.table: readTable/fileEncoding": 93,
+  "read.csv: readCsv/fileEncoding": 98,
+  "read.csv2: readCsv2/fileEncoding": 112,
+  "read.delim: readDelim/fileEncoding": 103,
+  "read.delim2: readDelim2/fileEncoding": 104
+ },
  "unmatchedValues": {
   "coxph: coxph/ties=exact": 70,
   "cov: cov/method=pear": 23,
   "cov: cov/use=every": 17,
   "cor: cor/method=pear": 22,
   "cor: cor/use=every": 17,
+  "read.table: readTable/colClasses=NA": 8,
+  "read.csv: readCsv/colClasses=NA": 4,
+  "read.csv2: readCsv2/colClasses=NA": 7,
+  "read.delim: readDelim/colClasses=NA": 10,
+  "read.delim2: readDelim2/colClasses=NA": 9,
   "outer: outer/fun=given": 7,
   "emmip: emmipData/covReduce=q25": 51,
   "mcreg: mcreg/methodReg=OLS": 3,
@@ -14605,6 +14620,330 @@
     "uncovered": 0
    }
   },
+  "readCsv": {
+   "area": "io",
+   "r": [
+    "read.csv"
+   ],
+   "direct": 198,
+   "via": 0,
+   "keys": {
+    "header": 126,
+    "sep": 93,
+    "quote": 90,
+    "dec": 88,
+    "numerals": 138,
+    "rowNames": 320,
+    "colNames": 164,
+    "naStrings": 176,
+    "colClasses": 170,
+    "nrows": 128,
+    "skip": 150,
+    "checkNames": 129,
+    "fill": 123,
+    "stripWhite": 124,
+    "blankLinesSkip": 128,
+    "commentChar": 200,
+    "allowEscapes": 129,
+    "flush": 126,
+    "stringsAsFactors": 122,
+    "tryLogical": 117,
+    "encoding": 98
+   },
+   "values": {
+    "numerals=allow.loss": 50,
+    "numerals=no.loss": 42,
+    "numerals=warn.loss": 46,
+    "colClasses=NULL": 25,
+    "colClasses=character": 26,
+    "colClasses=complex": 20,
+    "colClasses=double": 20,
+    "colClasses=factor": 25,
+    "colClasses=integer": 24,
+    "colClasses=logical": 31,
+    "colClasses=numeric": 28
+   },
+   "axes": {
+    "na": 0,
+    "ties": 0,
+    "constant": 0,
+    "single": 0,
+    "smallN": 0,
+    "largeN": 0,
+    "scaleHuge": 0,
+    "scaleTiny": 0,
+    "pow2": 0,
+    "offset": 0,
+    "outlier": 0,
+    "optionsCombined": 188
+   },
+   "axisGaps": [
+    "na",
+    "ties",
+    "constant",
+    "single",
+    "smallN",
+    "largeN",
+    "scaleHuge",
+    "scaleTiny",
+    "pow2",
+    "offset",
+    "outlier"
+   ],
+   "factors": 21,
+   "groups": 1,
+   "pairs": {
+    "total": 2170,
+    "uncovered": 0
+   },
+   "triples": {
+    "total": 558,
+    "uncovered": 0
+   }
+  },
+  "readCsv2": {
+   "area": "io",
+   "r": [
+    "read.csv2"
+   ],
+   "direct": 196,
+   "via": 0,
+   "keys": {
+    "header": 123,
+    "sep": 99,
+    "quote": 93,
+    "dec": 90,
+    "numerals": 134,
+    "rowNames": 318,
+    "colNames": 190,
+    "naStrings": 166,
+    "colClasses": 168,
+    "nrows": 127,
+    "skip": 143,
+    "checkNames": 120,
+    "fill": 123,
+    "stripWhite": 130,
+    "blankLinesSkip": 130,
+    "commentChar": 190,
+    "allowEscapes": 119,
+    "flush": 121,
+    "stringsAsFactors": 127,
+    "tryLogical": 128,
+    "encoding": 112
+   },
+   "values": {
+    "numerals=allow.loss": 44,
+    "numerals=no.loss": 43,
+    "numerals=warn.loss": 47,
+    "colClasses=NULL": 27,
+    "colClasses=character": 29,
+    "colClasses=complex": 19,
+    "colClasses=double": 18,
+    "colClasses=factor": 26,
+    "colClasses=integer": 26,
+    "colClasses=logical": 27,
+    "colClasses=numeric": 27
+   },
+   "axes": {
+    "na": 0,
+    "ties": 0,
+    "constant": 0,
+    "single": 0,
+    "smallN": 0,
+    "largeN": 0,
+    "scaleHuge": 0,
+    "scaleTiny": 0,
+    "pow2": 0,
+    "offset": 0,
+    "outlier": 0,
+    "optionsCombined": 186
+   },
+   "axisGaps": [
+    "na",
+    "ties",
+    "constant",
+    "single",
+    "smallN",
+    "largeN",
+    "scaleHuge",
+    "scaleTiny",
+    "pow2",
+    "offset",
+    "outlier"
+   ],
+   "factors": 21,
+   "groups": 1,
+   "pairs": {
+    "total": 2170,
+    "uncovered": 0
+   },
+   "triples": {
+    "total": 558,
+    "uncovered": 0
+   }
+  },
+  "readDelim": {
+   "area": "io",
+   "r": [
+    "read.delim"
+   ],
+   "direct": 198,
+   "via": 0,
+   "keys": {
+    "header": 126,
+    "sep": 90,
+    "quote": 98,
+    "dec": 92,
+    "numerals": 137,
+    "rowNames": 314,
+    "colNames": 182,
+    "naStrings": 190,
+    "colClasses": 170,
+    "nrows": 131,
+    "skip": 150,
+    "checkNames": 126,
+    "fill": 125,
+    "stripWhite": 126,
+    "blankLinesSkip": 131,
+    "commentChar": 186,
+    "allowEscapes": 142,
+    "flush": 127,
+    "stringsAsFactors": 130,
+    "tryLogical": 132,
+    "encoding": 103
+   },
+   "values": {
+    "numerals=allow.loss": 54,
+    "numerals=no.loss": 39,
+    "numerals=warn.loss": 44,
+    "colClasses=NULL": 29,
+    "colClasses=character": 29,
+    "colClasses=complex": 20,
+    "colClasses=double": 18,
+    "colClasses=factor": 29,
+    "colClasses=integer": 22,
+    "colClasses=logical": 28,
+    "colClasses=numeric": 27
+   },
+   "axes": {
+    "na": 0,
+    "ties": 0,
+    "constant": 0,
+    "single": 0,
+    "smallN": 0,
+    "largeN": 0,
+    "scaleHuge": 0,
+    "scaleTiny": 0,
+    "pow2": 0,
+    "offset": 0,
+    "outlier": 0,
+    "optionsCombined": 188
+   },
+   "axisGaps": [
+    "na",
+    "ties",
+    "constant",
+    "single",
+    "smallN",
+    "largeN",
+    "scaleHuge",
+    "scaleTiny",
+    "pow2",
+    "offset",
+    "outlier"
+   ],
+   "factors": 21,
+   "groups": 1,
+   "pairs": {
+    "total": 2170,
+    "uncovered": 0
+   },
+   "triples": {
+    "total": 558,
+    "uncovered": 0
+   }
+  },
+  "readDelim2": {
+   "area": "io",
+   "r": [
+    "read.delim2"
+   ],
+   "direct": 196,
+   "via": 0,
+   "keys": {
+    "header": 123,
+    "sep": 102,
+    "quote": 86,
+    "dec": 94,
+    "numerals": 141,
+    "rowNames": 312,
+    "colNames": 186,
+    "naStrings": 192,
+    "colClasses": 167,
+    "nrows": 128,
+    "skip": 159,
+    "checkNames": 120,
+    "fill": 129,
+    "stripWhite": 126,
+    "blankLinesSkip": 118,
+    "commentChar": 178,
+    "allowEscapes": 126,
+    "flush": 116,
+    "stringsAsFactors": 132,
+    "tryLogical": 123,
+    "encoding": 104
+   },
+   "values": {
+    "numerals=allow.loss": 46,
+    "numerals=no.loss": 46,
+    "numerals=warn.loss": 49,
+    "colClasses=NULL": 25,
+    "colClasses=character": 23,
+    "colClasses=complex": 20,
+    "colClasses=double": 18,
+    "colClasses=factor": 24,
+    "colClasses=integer": 27,
+    "colClasses=logical": 28,
+    "colClasses=numeric": 29
+   },
+   "axes": {
+    "na": 0,
+    "ties": 0,
+    "constant": 0,
+    "single": 0,
+    "smallN": 0,
+    "largeN": 0,
+    "scaleHuge": 0,
+    "scaleTiny": 0,
+    "pow2": 0,
+    "offset": 0,
+    "outlier": 0,
+    "optionsCombined": 186
+   },
+   "axisGaps": [
+    "na",
+    "ties",
+    "constant",
+    "single",
+    "smallN",
+    "largeN",
+    "scaleHuge",
+    "scaleTiny",
+    "pow2",
+    "offset",
+    "outlier"
+   ],
+   "factors": 21,
+   "groups": 1,
+   "pairs": {
+    "total": 2170,
+    "uncovered": 0
+   },
+   "triples": {
+    "total": 558,
+    "uncovered": 0
+   }
+  },
   "readPor": {
    "area": "io",
    "r": [
@@ -14759,6 +15098,87 @@
    },
    "triples": {
     "total": 0,
+    "uncovered": 0
+   }
+  },
+  "readTable": {
+   "area": "io",
+   "r": [
+    "read.table"
+   ],
+   "direct": 198,
+   "via": 0,
+   "keys": {
+    "header": 124,
+    "sep": 93,
+    "quote": 84,
+    "dec": 90,
+    "numerals": 148,
+    "rowNames": 312,
+    "colNames": 190,
+    "naStrings": 182,
+    "colClasses": 169,
+    "nrows": 131,
+    "skip": 143,
+    "checkNames": 132,
+    "fill": 127,
+    "stripWhite": 130,
+    "blankLinesSkip": 124,
+    "commentChar": 192,
+    "allowEscapes": 112,
+    "flush": 127,
+    "stringsAsFactors": 132,
+    "tryLogical": 134,
+    "encoding": 93
+   },
+   "values": {
+    "numerals=allow.loss": 45,
+    "numerals=no.loss": 47,
+    "numerals=warn.loss": 56,
+    "colClasses=NULL": 28,
+    "colClasses=character": 27,
+    "colClasses=complex": 18,
+    "colClasses=double": 18,
+    "colClasses=factor": 27,
+    "colClasses=integer": 25,
+    "colClasses=logical": 26,
+    "colClasses=numeric": 26
+   },
+   "axes": {
+    "na": 0,
+    "ties": 0,
+    "constant": 0,
+    "single": 0,
+    "smallN": 0,
+    "largeN": 0,
+    "scaleHuge": 0,
+    "scaleTiny": 0,
+    "pow2": 0,
+    "offset": 0,
+    "outlier": 0,
+    "optionsCombined": 188
+   },
+   "axisGaps": [
+    "na",
+    "ties",
+    "constant",
+    "single",
+    "smallN",
+    "largeN",
+    "scaleHuge",
+    "scaleTiny",
+    "pow2",
+    "offset",
+    "outlier"
+   ],
+   "factors": 21,
+   "groups": 1,
+   "pairs": {
+    "total": 2170,
+    "uncovered": 0
+   },
+   "triples": {
+    "total": 558,
     "uncovered": 0
    }
   },

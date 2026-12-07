@@ -415,6 +415,235 @@
         "pkg:haven",
         "topic:output"
       ]
+    },
+    {
+      "id": "D1379",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Reading data files (1.36.0)"
+        ],
+        "ja": [
+          "データファイルの読み込み (1.36.0)"
+        ]
+      },
+      "version": "1.36.0",
+      "text": {
+        "en": "- **readTable, readCsv, readCsv2, readDelim, readDelim2**: with `checkNames: false` R keeps a repeated column name\n  twice (and stops with \"subscript out of bounds\" when `rowNames` names it); rStats.js's columns are an object's keys,\n  so the second gets \".1\" as with `checkNames: true`.",
+        "ja": "- **readTable・readCsv・readCsv2・readDelim・readDelim2**: `checkNames: false` のとき、R は重なった列の名前をそのまま 2 つ残します\n  (`rowNames` でその名前を指すと \"subscript out of bounds\" で止まります)。rStats.js の列はオブジェクトのキーなので、2 つ目には\n  `checkNames: true` と同じく \".1\" が付きます。"
+      },
+      "functions": [
+        "readTable",
+        "readCsv",
+        "readCsv2",
+        "readDelim",
+        "readDelim2"
+      ],
+      "rFunctions": [
+        "utils::read.table()",
+        "utils::read.csv()",
+        "utils::read.csv2()",
+        "utils::read.delim()",
+        "utils::read.delim2()"
+      ],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/io136-log.md"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-07"
+      },
+      "notes": "",
+      "tags": [
+        "area:general",
+        "pkg:base-r",
+        "topic:large"
+      ]
+    },
+    {
+      "id": "D1380",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Reading data files (1.36.0)"
+        ],
+        "ja": [
+          "データファイルの読み込み (1.36.0)"
+        ]
+      },
+      "version": "1.36.0",
+      "text": {
+        "en": "- **readTable, readCsv, readCsv2, readDelim, readDelim2**: `rowNames` as a number must be a column's position (1 to\n  the number of columns); R takes a number below 1 as R's index (-1: the column left when the first is dropped; 0: an\n  error), rStats.js stops (\"no column\").",
+        "ja": "- **readTable・readCsv・readCsv2・readDelim・readDelim2**: 数の `rowNames` は列の位置 (1 から列の数まで) に限ります。R は 1 未満の数を\n  R の添字として読みます (-1 は最初の列を除いて残る列、0 は誤り)。rStats.js は止まります (\"no column\")。"
+      },
+      "functions": [
+        "readTable",
+        "readCsv",
+        "readCsv2",
+        "readDelim",
+        "readDelim2"
+      ],
+      "rFunctions": [
+        "utils::read.table()",
+        "utils::read.csv()",
+        "utils::read.csv2()",
+        "utils::read.delim()",
+        "utils::read.delim2()"
+      ],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/io136-log.md"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-07"
+      },
+      "notes": "",
+      "tags": [
+        "area:general",
+        "pkg:base-r",
+        "topic:validation"
+      ]
+    },
+    {
+      "id": "D1381",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Reading data files (1.36.0)"
+        ],
+        "ja": [
+          "データファイルの読み込み (1.36.0)"
+        ]
+      },
+      "version": "1.36.0",
+      "text": {
+        "en": "- **readTable, readCsv, readCsv2, readDelim, readDelim2**: a complex column (R's type.convert of \"1+2i\", \"3i\", or\n  `colClasses: \"complex\"`) has the type \"complex\" and holds texts in R's printed form (\"1+2i\", \"0+3i\"), as JavaScript\n  has no complex numbers.",
+        "ja": "- **readTable・readCsv・readCsv2・readDelim・readDelim2**: 複素数の列 (R の type.convert が \"1+2i\"・\"3i\" を変換するとき、または\n  `colClasses: \"complex\"`) は型が \"complex\" で、値は R の表示の形の文字列 (\"1+2i\"・\"0+3i\") です。JavaScript に複素数がないためです。"
+      },
+      "functions": [
+        "readTable",
+        "readCsv",
+        "readCsv2",
+        "readDelim",
+        "readDelim2"
+      ],
+      "rFunctions": [
+        "utils::read.table()",
+        "utils::read.csv()",
+        "utils::read.csv2()",
+        "utils::read.delim()",
+        "utils::read.delim2()"
+      ],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/io136-log.md"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-07"
+      },
+      "notes": "",
+      "tags": [
+        "area:general",
+        "pkg:base-r",
+        "topic:output"
+      ]
+    },
+    {
+      "id": "D1382",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Reading data files (1.36.0)"
+        ],
+        "ja": [
+          "データファイルの読み込み (1.36.0)"
+        ]
+      },
+      "version": "1.36.0",
+      "text": {
+        "en": "- **readTable, readCsv, readCsv2, readDelim, readDelim2** (Japanese text): the text may be given as bytes; without\n  `encoding` they are read as UTF-8 when valid, else as Shift_JIS (Windows-31J) when valid, with a warning, else as\n  windows-1252; `encoding` takes R's and iconv's names (\"CP932\", \"SJIS\", \"EUC-JP\", \"latin1\"); the result gives the\n  encoding used. R without `fileEncoding` reads the bytes in the locale's encoding: Shift_JIS in a UTF-8 locale stops\n  with \"invalid multibyte string\" (R 4.6.2).",
+        "ja": "- **readTable・readCsv・readCsv2・readDelim・readDelim2** (日本語): テキストはバイト列でも渡せます。`encoding` がなければ、UTF-8 として\n  正しければ UTF-8、Shift_JIS (Windows-31J) として正しければ Shift_JIS で読んで警告し、どちらでもなければ windows-1252 で読みます。\n  `encoding` は R・iconv の名前 (\"CP932\"・\"SJIS\"・\"EUC-JP\"・\"latin1\") も受けます。結果は使った文字コードを返します。R は\n  `fileEncoding` がなければロケールの文字コードで読み、UTF-8 のロケールでは Shift_JIS のファイルが \"invalid multibyte string\" で\n  止まります (R 4.6.2)。"
+      },
+      "functions": [
+        "readTable",
+        "readCsv",
+        "readCsv2",
+        "readDelim",
+        "readDelim2"
+      ],
+      "rFunctions": [
+        "utils::read.table()",
+        "utils::read.csv()",
+        "utils::read.csv2()",
+        "utils::read.delim()",
+        "utils::read.delim2()"
+      ],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/io136-log.md"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-07"
+      },
+      "notes": "",
+      "tags": [
+        "area:general",
+        "pkg:base-r",
+        "topic:output",
+        "topic:r-version"
+      ]
     }
   ]
 }

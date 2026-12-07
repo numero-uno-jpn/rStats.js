@@ -22,7 +22,7 @@ values give R's value, the true value where it was computed, and rStats.js's.
 - [Where R is in error](#r-bug) (102)
 - [Where R fails and rStats.js returns a value](#r-fails) (369)
 - [Where R is inaccurate and rStats.js is closer to the truth](#r-inaccurate) (214)
-- [Deliberate differences](#design-choice) (582)
+- [Deliberate differences](#design-choice) (586)
 - [Behaviour matched to R](#matched) (47)
 - [Not supported](#unsupported) (33)
 - [Notes](#note) (31)
@@ -1921,6 +1921,10 @@ rStats.js deliberately differs: interface, defaults, stricter checks, convention
 | D0399 |  | NA is represented by NaN | R tells `NA` from `NaN` (for example `table` and `unique` count them apart); rStats.js has one `NaN`. |  |
 | D0402 |  | Computation limits | A call that would allocate more than 2^24 values in one array, or run for more than about 10 seconds, throws a RangeError before it allocates or computes (exact tests suggest `exact: false`); R computes most of these however long they take, or runs out of memory. The bounds are listed in [performance.md](performance.md#limits) and described with R's behaviour under [Hypothesis tests](#design-choice-hypothesis-tests) and [Random numbers](#design-choice-random-numbers) below. | R: base R |
 | D1147 | 1.35.1 | skewness, kurtosis, meanAD and modes drop missing values | (1.35.1, documented): DescTools' Skew, Kurt, MeanAD and Mode (na.rm = FALSE by default) return NA (`Skew(c(0, NA, 0, 3.8e294))`, `Mode(c(1, 1, 2, NA))`); with nothing left rStats.js's type 2 stops as e1071 ("Need at least 3 complete observations."). | R: DescTools, e1071 |
+| D1379 | 1.36.0 | readTable, readCsv, readCsv2, readDelim, readDelim2 | with `checkNames: false` R keeps a repeated column name twice (and stops with "subscript out of bounds" when `rowNames` names it); rStats.js's columns are an object's keys, so the second gets ".1" as with `checkNames: true`. | R: base R |
+| D1380 | 1.36.0 | readTable, readCsv, readCsv2, readDelim, readDelim2 | `rowNames` as a number must be a column's position (1 to the number of columns); R takes a number below 1 as R's index (-1: the column left when the first is dropped; 0: an error), rStats.js stops ("no column"). | R: base R |
+| D1381 | 1.36.0 | readTable, readCsv, readCsv2, readDelim, readDelim2 | a complex column (R's type.convert of "1+2i", "3i", or `colClasses: "complex"`) has the type "complex" and holds texts in R's printed form ("1+2i", "0+3i"), as JavaScript has no complex numbers. | R: base R |
+| D1382 | 1.36.0 | readTable, readCsv, readCsv2, readDelim, readDelim2 | (Japanese text): the text may be given as bytes; without `encoding` they are read as UTF-8 when valid, else as Shift_JIS (Windows-31J) when valid, with a warning, else as windows-1252; `encoding` takes R's and iconv's names ("CP932", "SJIS", "EUC-JP", "latin1"); the result gives the encoding used. R without `fileEncoding` reads the bytes in the locale's encoding: Shift_JIS in a UTF-8 locale stops with "invalid multibyte string" (R 4.6.2). | R: base R |
 
 <a id="matched"></a>
 

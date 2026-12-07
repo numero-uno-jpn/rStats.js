@@ -146,6 +146,8 @@ export interface ReadTableResult {
 interface Field {
   text: string;
   quoted: boolean;
+  /** The field as written, quotes included (read.table takes quotes only in the columns it reads as text) */
+  raw: string;
 }
 
 /** The text of the input: a string as it is, bytes decoded; a byte-order mark dropped */
@@ -185,6 +187,8 @@ function tokenize(text: string, o: { sep: string; quote: string; comment: string
   const ws = o.sep === "";
   let fields: Field[] = [];
   let cur = "";
+  let raw = "";
+  let closeAt = -1;
   let quoted = false;
   let started = false;
   let q = "";
@@ -192,10 +196,14 @@ function tokenize(text: string, o: { sep: string; quote: string; comment: string
   let quoteRecord = -1;
   const endField = () => {
     let t = cur;
+    // blanks after a closing quote are not the field's (R: "x" , is x)
+    if (quoted && !ws && closeAt >= 0) t = t.slice(0, closeAt) + t.slice(closeAt).replace(/[ \t]+$/, "");
     if (!quoted && (o.stripWhite || ws)) t = t.replace(/^[ \t]+|[ \t]+$/g, "");
-    fields.push({ text: t, quoted });
+    fields.push({ text: t, quoted, raw: quoted ? raw.replace(/^[ \t]+|[ \t]+$/g, "") : t });
     cur = "";
+    raw = "";
     quoted = false;
+    closeAt = -1;
     started = false;
   };
   const endRecord = () => {
@@ -211,15 +219,20 @@ function tokenize(text: string, o: { sep: string; quote: string; comment: string
   for (let i = 0; i < n; i++) {
     const ch = text[i]!;
     if (q !== "") {
+      raw += ch;
       if (o.allowEscapes && ch === "\\" && i + 1 < n) {
         cur += ESCAPES[text[i + 1]!] ?? text[i + 1]!;
         i++;
       } else if (ch === q) {
         if (!ws && text[i + 1] === q) {
           cur += q;
+          raw += q;
           i++;
         } else {
           q = "";
+          closeAt = cur.length;
+          // in white-space separated input a closing quote ends the field ('it''s' is two fields; R)
+          if (ws) endField();
         }
       } else {
         cur += ch;
@@ -240,6 +253,7 @@ function tokenize(text: string, o: { sep: string; quote: string; comment: string
       continue;
     }
     if (o.quote.includes(ch) && (!ws || !started || quoted)) {
+      raw += ch;
       q = ch;
       quoteRecord = records.length;
       quoted = true;
@@ -262,6 +276,7 @@ function tokenize(text: string, o: { sep: string; quote: string; comment: string
       continue;
     }
     cur += ch;
+    raw += ch;
     started = true;
   }
   if (q !== "") eofInQuote = true;
@@ -335,6 +350,9 @@ function isInteger(t: string): boolean {
 }
 
 const LOGICAL = new Map<string, boolean>([["T", true], ["TRUE", true], ["F", false], ["FALSE", false]]);
+/** A number's text with the decimal mark made "." (none when the mark is "." and the text has another) */
+const withDot = (t: string, dec: string): string => (dec === "." ? t : t.includes(".") ? "\u0000" : t.split(dec).join("."));
+
 /** A complex number's text as R writes it ("0+3i" for "3i", "1-2i") */
 function complexText(t: string): string {
   const s = t.replace(/\s+/g, "");
@@ -360,7 +378,8 @@ function convert(values: (string | null)[], cls: TableColClass | undefined, o: {
   name: string, warnings: string[]): { type: Cls; values: (number | string | boolean | null)[] } {
   const present = values.filter((v): v is string => v !== null);
   if (cls === null || cls === undefined) {
-    if (present.length === 0) return { type: "logical", values: values.map(() => null) };
+    // (a column of only NA is logical; integer when logical is not tried: R's tryLogical = FALSE)
+    if (present.length === 0) return { type: o.tryLogical ? "logical" : "integer", values: values.map(() => null) };
     if (o.tryLogical && present.every((v) => LOGICAL.has(v))) return { type: "logical", values: values.map((v) => (v === null ? null : LOGICAL.get(v)!)) };
     if (present.every(isInteger)) return { type: "integer", values: values.map((v) => (v === null ? null : Number(v))) };
     const nums = present.map((v) => parseDouble(v, o.dec));
@@ -372,8 +391,8 @@ function convert(values: (string | null)[], cls: TableColClass | undefined, o: {
         if (lossy && o.numerals === "warn.loss") warnings.push("accuracy loss in conversion from \"" + present.find((v) => digitsOf(v) > 15) + "\" to numeric");
         return { type: "numeric", values: values.map((v) => (v === null ? null : parseDouble(v, o.dec))) };
       }
-    } else if (present.every((v) => COMPLEX.test(v))) {
-      return { type: "complex", values: values.map((v) => (v === null ? null : complexText(v))) };
+    } else if (present.every((v) => COMPLEX.test(withDot(v, o.dec)))) {
+      return { type: "complex", values: values.map((v) => (v === null ? null : complexText(withDot(v, o.dec)))) };
     }
     if (o.asIs) return { type: "character", values };
     return { type: "factor", values };
@@ -416,14 +435,22 @@ function convert(values: (string | null)[], cls: TableColClass | undefined, o: {
         }),
       };
     case "complex":
-      return { type: "complex", values: values.map((v) => (v === null ? null : complexText(v))) };
+      return {
+        type: "complex",
+        values: values.map((v) => {
+          if (v === null) return null;
+          if (!COMPLEX.test(withDot(v, o.dec))) throw new RangeError(`scan() expected 'a complex', got '${v}'`);
+          return complexText(withDot(v, o.dec));
+        }),
+      };
     default:
       throw new RangeError(`colClasses: unknown class ${JSON.stringify(cls)} for column ${name}`);
   }
 }
 
 interface Defaults {
-  header: boolean;
+  /** undefined: read.table's missing header, found from the first line */
+  header: boolean | undefined;
   sep: string;
   quote: string;
   dec: string;
@@ -434,7 +461,7 @@ interface Defaults {
 function read(fn: string, input: string | FileBytes, options: ReadTableOptions, d: Defaults): ReadTableResult {
   const warnings: string[] = [];
   const { text: whole, encoding } = textOf(input, options.encoding, fn, warnings);
-  const header = options.header ?? d.header;
+  let header: boolean | undefined = options.header ?? d.header;
   const sep = options.sep ?? d.sep;
   if (sep.length > 1) throw new RangeError("invalid 'sep' value: must be one byte");
   const quote = options.quote ?? d.quote;
@@ -448,14 +475,18 @@ function read(fn: string, input: string | FileBytes, options: ReadTableOptions, 
   const naStrings = new Set(options.naStrings ?? ["NA"]);
   const numerals = options.numerals ?? "allow.loss";
   if (!["allow.loss", "warn.loss", "no.loss"].includes(numerals)) throw new RangeError('numerals must be "allow.loss", "warn.loss" or "no.loss"');
-  const skip = options.skip ?? 0;
-  if (!Number.isInteger(skip)) throw new RangeError("skip must be a whole number");
+  // (R truncates a fraction and reads a negative skip as 0)
+  const skip0 = options.skip ?? 0;
+  if (typeof skip0 !== "number" || Number.isNaN(skip0)) throw new RangeError("skip must be a number");
+  const skip = Math.max(0, Math.trunc(skip0));
   const nrows = options.nrows ?? -1;
 
   // skip the first lines (physical lines, before any quote is read)
   let text = whole;
   for (let k = 0; k < skip && text.length > 0; k++) {
     const m = /\r\n|\n|\r/.exec(text);
+    // (R's skip reads the lines: the last one without a newline warns)
+    if (!m) warnings.push("incomplete final line found");
     text = m ? text.slice(m.index + m[0].length) : "";
   }
   const tok = tokenize(text, { sep, quote, comment: commentChar, stripWhite: options.stripWhite ?? false, allowEscapes: options.allowEscapes ?? false });
@@ -465,78 +496,123 @@ function read(fn: string, input: string | FileBytes, options: ReadTableOptions, 
   const nonBlankBefore = (k: number) => tok.records.slice(0, k).filter((r) => r.length > 0).length;
   let records = tok.records;
   let dropData = false;
+  // (the lines R reads first: five, or the header and nrows lines when fewer)
+  const firstLines = nrows > 0 ? Math.trunc(Math.min(5, ((options.header ?? d.header ?? true) ? 1 : 0) + nrows)) : 5;
   if (tok.eofInQuote) {
-    if (nonBlankBefore(tok.quoteRecord) < 5) {
+    if (nonBlankBefore(tok.quoteRecord) < firstLines) {
       warnings.push("incomplete final line found by readTableHeader");
       dropData = true;
       records = records.slice(0, tok.quoteRecord);
     } else {
       warnings.push("EOF within quoted string");
     }
-  } else if (!tok.finalNewline && nonBlankBefore(tok.records.length) <= 5) {
+  } else if (!tok.finalNewline && nonBlankBefore(tok.records.length) <= firstLines) {
     warnings.push("incomplete final line found by readTableHeader");
   }
   if (blankLinesSkip) records = records.filter((r) => r.length > 0);
-  if (records.length === 0 && !dropData) throw new RangeError("no lines available in input");
+  if (records.length === 0 && !dropData) {
+    // R: no line left but names given: an empty table of those names; else an error
+    if (options.colNames === undefined) throw new RangeError("no lines available in input");
+    if (Array.isArray(options.rowNames) && options.rowNames.length !== 0) throw new RangeError("invalid 'row.names' length");
+    const rn0 = options.rowNames;
+    if (typeof rn0 === "string" && !options.colNames.includes(rn0)) throw new RangeError("attempt to select less than one element in get1index");
+    if (typeof rn0 === "number" && (rn0 < 1 || rn0 > options.colNames.length)) throw new RangeError("subscript out of bounds");
+    const data: Record<string, (number | string | boolean | null)[]> = {};
+    const names0 = (options.checkNames ?? true) ? makeNames([...options.colNames]) : makeUnique([...options.colNames]);
+    const cc0 = options.colClasses;
+    const cls0 = (j: number): TableColClass | undefined => (cc0 === undefined || cc0 === null ? undefined : typeof cc0 === "string" ? cc0 as TableColClass
+      : Array.isArray(cc0) ? (cc0 as TableColClass[])[j % cc0.length] ?? undefined : (cc0 as Record<string, TableColClass>)[options.colNames![j]!]);
+    const columns0: TableColumn[] = [];
+    const drop0 = typeof rn0 === "number" ? rn0 - 1 : typeof rn0 === "string" ? options.colNames.indexOf(rn0) : -1;
+    names0.forEach((n0, j) => {
+      const c = cls0(j);
+      if (c === "NULL" || j === drop0) return;
+      data[n0] = [];
+      const type = c === "double" ? "numeric" : c === null || c === undefined ? ((options.tryLogical ?? true) ? "logical" : "integer") : c;
+      columns0.push({ name: n0, type: type as TableColumn["type"] });
+    });
+    return reported(fn, { data, columns: columns0, levels: {}, rowNames: null, nrow: 0, encoding, warnings });
+  }
 
-  // the header and the number of columns: the first five lines (and col.names)
+  // the number of columns: the most fields among the first line's count (col.names' length when given) and the next
+  // lines' up to the fifth (the header and nrows lines when fewer); the first column is the row names' when that is
+  // one more than the first line's count and there is a header; read.table without `header` takes one exactly then.
+  // Beyond that, the error "more columns than column names", with flush too (R; io136-probe13)
+  const givenNames = options.colNames;
+  const firstLen = records[0]?.length ?? 0;
+  const col1 = givenNames?.length ?? firstLen;
+  const lookAt = (h: boolean) => records.slice(1, nrows > 0 ? Math.trunc(Math.min(5, (h ? 1 : 0) + nrows)) : 5);
+  const colsOf = (h: boolean) => Math.max(col1, ...lookAt(h).map((r) => r.length));
+  if (header === undefined) header = records.length > 0 && colsOf(true) - col1 === 1;
+  let ncol = records.length > 0 ? colsOf(header) : 0;
   let headerFields: Field[] | null = null;
   if (header) headerFields = records.shift() ?? [];
   if (dropData) records = [];
-  const first = records.slice(0, 5);
-  let ncol = Math.max(headerFields?.length ?? 0, ...first.map((r) => r.length), 0);
-  if (options.colNames !== undefined) ncol = flush ? options.colNames.length : Math.max(ncol, options.colNames.length);
-  let autoRowNames = false;
-  if (headerFields !== null && headerFields.length === ncol - 1 && first.length > 0) autoRowNames = true;
-  if (headerFields !== null && headerFields.length < ncol - 1 && options.colNames === undefined) {
-    throw new RangeError("more columns than column names");
-  }
+  const rlabp = header && ncol - col1 === 1;
+  if (header && !dropData && givenNames !== undefined && firstLen !== givenNames.length) warnings.push("header and 'col.names' are of different lengths");
+  const rawNames: string[] = givenNames !== undefined ? [...givenNames]
+    : headerFields !== null ? headerFields.map((f) => f.text) : Array.from({ length: ncol }, (_, j) => `V${j + 1}`);
+  if (rlabp) rawNames.unshift("row.names");
+  if (rawNames.length < ncol) throw new RangeError("more columns than column names");
+  ncol = rawNames.length;
+  const autoRowNames = rlabp;
 
-  // the rows: records of ncol fields; a short one filled (or an error), a long one wrapped (or flushed)
-  const rows: (Field | null)[][] = [];
-  const nr = nrows < 0 ? Infinity : nrows;
+  // nrows: R reads all rows for 0, a fraction below 1 or a negative number; read.table without a header stops on
+  // a number from 0 to 1 ("invalid 'nlines' argument")
+  const nrowsT0 = Math.trunc(nrows);
+  if (!header && nrows >= 0 && nrowsT0 === 0) throw new RangeError("invalid 'nlines' argument");
+  const nr = nrowsT0 <= 0 ? Infinity : nrowsT0;
+
+  // the rows: records of ncol fields; a short one filled with empty fields (or an error), a long one wrapped (or
+  // flushed)
+  const EMPTY: Field = { text: "", quoted: false, raw: "" };
+  const rows: Field[][] = [];
   for (let i = 0; i < records.length && rows.length < nr; i++) {
     let rec = records[i]!;
     if (flush && rec.length > ncol) rec = rec.slice(0, ncol);
     for (let start = 0; start < Math.max(rec.length, 1) && rows.length < nr; start += ncol) {
       const part = rec.slice(start, start + ncol);
-      if (part.length < ncol) {
-        if (!fill && !(rec.length === 0 && !blankLinesSkip)) {
-          throw new RangeError(`line ${i + 1 + skip + (header ? 1 : 0)} did not have ${ncol} elements`);
-        }
+      if (part.length < ncol && !fill) {
+        throw new RangeError(`line ${i + 1 + skip + (header ? 1 : 0)} did not have ${ncol} elements`);
       }
-      rows.push(Array.from({ length: ncol }, (_, j) => part[j] ?? null));
-      if (rec.length === 0) break;
+      rows.push(Array.from({ length: ncol }, (_, j) => part[j] ?? EMPTY));
+      if (rec.length === 0 || ncol === 0) break;
     }
   }
 
-  // names
-  let names: string[];
-  if (options.colNames !== undefined) {
-    names = [...options.colNames];
-    while (names.length < ncol) names.push(`V${names.length + 1}`);
-  } else if (headerFields !== null) {
-    names = headerFields.map((f) => f.text);
-    if (autoRowNames) names.unshift("row.names");
-    while (names.length < ncol) names.push(`V${names.length + 1}`);
-  } else {
-    names = Array.from({ length: ncol }, (_, j) => `V${j + 1}`);
-  }
+  // make.names over all the names, the row names' column's included, before it is set aside (R)
+  const names = (options.checkNames ?? true) ? makeNames(rawNames) : makeUnique(rawNames);
 
-  // the columns' texts: a missing field (filled) or a text in na.strings is NA
-  const colTexts: (string | null)[][] = names.map((_, j) => rows.map((r) => {
-    const f = r[j];
-    if (f === null || f === undefined) return null;
-    if (naStrings.has(f.text)) return null;
-    return f.text;
-  }));
-  // a blank unquoted field is NA in a column read as numbers or logical (type.convert); kept "" for text
-  const blank = (j: number) => rows.map((r) => {
-    const f = r[j];
-    return f !== null && f !== undefined && f.text.trim() === "";
-  });
+  // classes over all the columns, the row names' column included (R): one for all, recycled by position, or by name
+  const cc = options.colClasses;
+  const clsOf = (j: number): TableColClass | undefined => {
+    if (cc === undefined || cc === null) return undefined;
+    if (typeof cc === "string") return cc as TableColClass;
+    if (Array.isArray(cc)) return cc.length === 0 ? undefined : (cc as TableColClass[])[j % cc.length] ?? undefined;
+    const rec = cc as Readonly<Record<string, TableColClass>>;
+    const key = Object.hasOwn(rec, rawNames[j]!) ? rawNames[j]! : names[j]!;
+    return Object.hasOwn(rec, key) ? rec[key] : undefined;
+  };
 
-  // row names
+  // the columns' texts: a text in na.strings is NA; the fields as written (quotes kept) for a column given a class
+  // other than text (read.table takes quotes only in the columns it reads as text)
+  const colTexts: (string | null)[][] = names.map((_, j) => rows.map((r) => (naStrings.has(r[j]!.text) ? null : r[j]!.text)));
+  const rawTexts: (string | null)[][] = names.map((_, j) => rows.map((r) => (naStrings.has(r[j]!.raw) ? null : r[j]!.raw)));
+  const blank = (j: number) => rows.map((r) => r[j]!.text.trim() === "");
+  const asIs = !(options.stringsAsFactors ?? false);
+  const convertColumn = (j: number, cls0: TableColClass | undefined) => {
+    // the row names' column found from the header is read as text unless given a class other than factor (R)
+    const cls = autoRowNames && j === 0 && (cls0 === undefined || cls0 === null || cls0 === "factor") ? "character" : cls0;
+    const typed = cls === "numeric" || cls === "double" || cls === "integer" || cls === "logical" || cls === "complex";
+    const texts = typed ? rawTexts[j]! : colTexts[j]!;
+    const isBlank = blank(j);
+    // type.convert takes a blank as NA for numbers and logicals; text keeps it
+    let r = convert(texts.map((v, i) => (isBlank[i] ? null : v)), cls, { dec, numerals, asIs, tryLogical: options.tryLogical ?? true }, names[j]!, warnings);
+    if (r.type === "character" || r.type === "factor") r = { type: r.type, values: texts };
+    return r;
+  };
+
+  // row names: a column (converted, then written as text, as R's as.character), or the names given
   let rowNames: string[] | null = null;
   let rowCol = -1;
   const rn = options.rowNames;
@@ -548,55 +624,43 @@ function read(fn: string, input: string | FileBytes, options: ReadTableOptions, 
     if (!Number.isInteger(rn) || rn < 1 || rn > ncol) throw new RangeError(`rowNames: no column ${rn}`);
     rowCol = rn - 1;
   } else if (typeof rn === "string") {
-    rowCol = names.indexOf(rn);
+    rowCol = rawNames.indexOf(rn);
+    if (rowCol < 0) rowCol = names.indexOf(rn);
     if (rowCol < 0) throw new RangeError(`rowNames: no column named ${JSON.stringify(rn)}`);
-  } else {
-    if (rn.length !== rows.length) throw new RangeError("invalid 'row.names' length");
+  }
+  const kept = names.map((_, j) => j).filter((j) => j !== rowCol);
+  const allDropped = kept.every((j) => clsOf(j) === "NULL") && kept.length > 0;
+  const nrow = allDropped && (rowCol < 0 || clsOf(rowCol) === "NULL") ? 0 : rows.length;
+  if (Array.isArray(rn)) {
+    if (rn.length !== nrow) throw new RangeError("invalid 'row.names' length");
     rowNames = [...rn];
   }
-  if (rowCol >= 0) {
-    rowNames = colTexts[rowCol]!.map((v) => v ?? "NA");
+  if (rowCol >= 0 && nrow > 0) {
+    const r = convertColumn(rowCol, clsOf(rowCol));
+    rowNames = r.values.map((v) => {
+      if (v === null) throw new RangeError("missing values in 'row.names' are not allowed");
+      return typeof v === "boolean" ? (v ? "TRUE" : "FALSE") : typeof v === "number" ? levelText(v) : v;
+    });
   }
   if (rowNames !== null && new Set(rowNames).size !== rowNames.length) throw new RangeError("duplicate 'row.names' are not allowed");
-
-  // classes, by position or name (after the row names' column is set aside)
-  const kept = names.map((_, j) => j).filter((j) => j !== rowCol);
-  let outNames = kept.map((j) => names[j]!);
-  const cc = options.colClasses;
-  const clsOf = (k: number): TableColClass | undefined => {
-    if (cc === undefined || cc === null) return undefined;
-    if (typeof cc === "string") return cc as TableColClass;
-    if (Array.isArray(cc)) return (cc as TableColClass[])[cc.length === names.length ? kept[k]! : k % cc.length] ?? undefined;
-    const rec = cc as Readonly<Record<string, TableColClass>>;
-    return Object.hasOwn(rec, outNames[k]!) ? rec[outNames[k]!] : undefined;
-  };
-  if (options.checkNames ?? true) outNames = makeNames(outNames);
-  else outNames = makeUnique(outNames.map((x) => x));
 
   const data: Record<string, (number | string | boolean | null)[]> = {};
   const columns: TableColumn[] = [];
   const levels: Record<string, string[]> = {};
-  const asIs = !(options.stringsAsFactors ?? false);
-  kept.forEach((j, k) => {
-    const cls = clsOf(k);
-    if (cls === "NULL") return;
-    const isBlank = blank(j);
-    const texts = colTexts[j]!;
-    // type.convert takes a blank as NA for numbers and logicals: try without the blanks first
-    const forConvert = texts.map((v, i) => (isBlank[i] ? null : v));
-    let r = convert(forConvert, cls, { dec, numerals, asIs, tryLogical: options.tryLogical ?? true }, outNames[k]!, warnings);
-    if (r.type === "character" || r.type === "factor") {
-      // text keeps its blanks ("" or the blanks themselves)
-      r = { type: r.type, values: texts };
+  if (nrow > 0 || !allDropped) {
+    for (const j of kept) {
+      const cls = clsOf(j);
+      if (cls === "NULL") continue;
+      const r = convertColumn(j, cls);
+      const name = names[j]!;
+      data[name] = r.values;
+      columns.push({ name, type: r.type });
+      if (r.type === "factor") {
+        levels[name] = [...new Set(r.values.filter((v): v is string => typeof v === "string"))].sort(compareCodePoints);
+      }
     }
-    const name = outNames[k]!;
-    data[name] = r.values;
-    columns.push({ name, type: r.type });
-    if (r.type === "factor") {
-      levels[name] = [...new Set(r.values.filter((v): v is string => typeof v === "string"))].sort(compareCodePoints);
-    }
-  });
-  const result: ReadTableResult = { data, columns, levels, rowNames, nrow: rows.length, encoding, warnings };
+  }
+  const result: ReadTableResult = { data, columns, levels, rowNames, nrow, encoding, warnings };
   return reported(fn, result);
 }
 
@@ -618,7 +682,7 @@ function read(fn: string, input: string | FileBytes, options: ReadTableOptions, 
  */
 export function readTable(input: string | FileBytes, options: ReadTableOptions = {}): ReadTableResult {
   checkOptions(options, READ_TABLE_KEYS, "readTable"); // generated: option-keys.mjs
-  return read("readTable", input, options, { header: false, sep: "", quote: "\"'", dec: ".", fill: false, commentChar: "#" });
+  return read("readTable", input, options, { header: undefined, sep: "", quote: "\"'", dec: ".", fill: false, commentChar: "#" });
 }
 
 /**

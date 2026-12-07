@@ -1,0 +1,10 @@
+line2 longer                       2x2 names=[a,b] rn=[1,3] warn=[]
+line3 longer                       ERROR duplicate 'row.names' are not allowed
+line2 longer blank skip F          3x2 names=[a,b] rn=[1,,3] warn=[]
+line1 shorter line2 longer         2x3 names=[a,b,c] rn=[1,3] warn=[]
+table line2 longer fill            1x2 names=[X1,X2] rn=[3] warn=[]
+table line2 longer nofill          1x2 names=[X1,X2] rn=[3] warn=[]
+colnames shorter                   ERROR more columns than column names
+colnames one shorter               ERROR more columns than column names
+colnames longer                    2x3 names=[p,q,r] rn=[auto] warn=[]
+header+colnames                    1x3 names=[p,q,r] rn=[auto] warn=[header and 'col.names' are of different lengths]

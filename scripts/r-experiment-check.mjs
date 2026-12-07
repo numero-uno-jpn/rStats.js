@@ -78,10 +78,11 @@ const EMMEANS_METHOD_NAMES = new Set(["pairwise", "poly", "boschloo"]);
 
 /**
  * Argument names that are also forbidden functions, written as strings by the generated arrays of the fuzz1351
- * experiments (the option names of FZ_ARRAYS): sandwich::vcovCL's `fix` (1.35.1 P3, experiments/fuzz1351-tests-Bsw.R).
+ * experiments (the option names of FZ_ARRAYS): sandwich::vcovCL's `fix` (1.35.1 P3, experiments/fuzz1351-tests-Bsw.R),
+ * read.table's `quote`, `row.names` and `flush` (1.36.0, experiments/fuzz1351-io-delim.R, oracle/io-delim.R).
  * The string names the argument; reaching the function from it needs get, match.fun or eval, which stay forbidden.
  */
-const ARGUMENT_NAME_STRINGS = new Set(["fix"]);
+const ARGUMENT_NAME_STRINGS = new Set(["fix", "quote", "row.names", "flush"]);
 
 /** Functions of the reference packages: they may only be called. */
 const REFERENCE_FUNCTIONS = [

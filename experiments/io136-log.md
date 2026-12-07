@@ -203,3 +203,46 @@ adds an empty last line when the text ends in a newline, which a file does not).
 - The clean-room check refuses `quote` as an argument name (it is an R function): the oracle passes it by position.
 
 68 cases agree.
+
+## 11. CSV and TSV on covering arrays (fuzz1351-io-delim, 2026-12-07)
+
+`experiments/fuzz1351-io-delim.R` (the arrays `briefs/check-1.35.1/arrays/fuzz1351-io-delim.json`, factors
+`briefs/check-1.35.1/factors/io.json`): the five readers, 21 factors each (every option that changes the result, the
+encoding UTF-8 / CP932 / none, and the text's content: quotes, comments, blank lines, Japanese, short and long lines,
+no final newline). The first run: 985 cases, 100 differing. Fixed in turn (each found from the differing cases, then
+checked by a designed probe; nothing taken from R's sources):
+
+- fill pads a short row with empty fields ("" in a text column, NA in a number one), not with NA.
+- nrows: `trunc(nrows) <= 0` reads all rows; without a header, a number from 0 to below 1 is an error ("invalid
+  'nlines' argument"). The lines read first are five, or the header and nrows lines when fewer (`trunc(min(5,
+  header + nrows))`): a missing final newline beyond them does not warn (nrows = 0.5 with a header: no warning).
+- skip: a skipped last line without a newline warns "incomplete final line found".
+- Names: make.names runs over all the names, the row names' column's included, before it is set aside.
+- colClasses lines up with all the columns, the row names' column included (`io136-probe12`: c("factor",
+  "character") on a table whose header is one short gives a = character, b = factor).
+- The row names' column found from the header is read as text unless given a class other than factor
+  (`io136-probe13`: with row.names = NULL its class is character, blanks kept; colClasses "integer" makes it integer).
+- A column given as rowNames is converted (dec) and then written as text.
+- In white-space separated input a closing quote ends the field ('it''s' is two fields); in a separated file blanks
+  after a closing quote are dropped.
+- A complex column's texts take the decimal mark (dec = ",": "7,961" is 7.961+0i).
+- The empty table (nothing after skip, or a header only): the columns take colClasses' classes, NULL ones dropped,
+  the rowNames column dropped; a rowNames vector of non-zero length is an error; a name or position not there is
+  R's error.
+- All columns NULL but the row names': the rows are those of the row names.
+- **The number of columns** (`io136-probe11`, `io136-probe13`; section 10 said "the header and the first five data
+  lines", which was not the rule): the most among the first line's count, replaced by col.names' length when given,
+  and the counts of the next lines up to the fifth. So with col.names a longer first line is cut (flush) or wraps
+  (an error without fill), and a longer second line is "more columns than column names" even with flush. The first
+  column is the row names' when that number is one more than the first count and there is a header; read.table
+  without `header` takes a header exactly then ("1 2 x y\n3 4 5 6" with three col.names: a header, one row named 3).
+- **tryLogical = FALSE** (`io136-probe14` to `io136-probe16`: encoding, nrows and row.names ruled out one at a time,
+  then each option of three cases left out): a column of NA only, and an empty table's column of no class, is
+  integer, not logical.
+- `io136-probe17`: R 4.6.2 drops a UTF-8 byte-order mark with or without fileEncoding (no difference); Shift_JIS
+  bytes without fileEncoding stop R in a UTF-8 locale ("invalid multibyte string"; D1382).
+- The maker: a rowNames vector of one name is a column's name to R; the vector level now has two names at least.
+
+Differences: D1379 (repeated names with checkNames false), D1380 (rowNames below 1), D1381 (complex as text), D1382
+(Japanese bytes). After the fixes the arrays were made again from the factors (the machine's groups unchanged) and
+run again: 986 cases agree but for the two known ones; every pair and triple covered.
