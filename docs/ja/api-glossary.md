@@ -1010,4 +1010,4 @@
 | row names | 行名 | 新規 |
 | quote (character) | 引用符 | 新規 |
 | separator | 区切り文字 | 新規。`sep` |
-| padding | 詰め物 | 新規。`readXpt` の警告 |
+| padding | パディング | 新規。`readXpt` の警告 (ユーザーの指定 2026-12-07) |

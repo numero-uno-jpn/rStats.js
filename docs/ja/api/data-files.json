@@ -597,6 +597,6 @@
   "readXpt#summary": {
     "hash": "e5e5fc14ca20",
     "en": "Reads a SAS transport file (`.xpt`, version 5 or 8, told apart by its header), as haven's `read_xpt` does: the\nfirst member's data, labels and formats, with dates, date-times and times converted as in {@link readSas}.\n\nWhen the file ends in blanks that could be either padding or rows whose values are all blank strings, they are\nread as padding, as haven reads them, and a warning says so. Equivalent to `haven::read_xpt()` in R.",
-    "ja": "SAS の転送ファイル (`.xpt`、バージョン 5 または 8。ヘッダーで判別) を、haven の `read_xpt` と同じく読みます。最初のメンバーのデータ、ラベル、書式を読み、日付・日時・時刻は {@link readSas} と同じく変換します。\n\nファイルの末尾が空白で終わり、それが詰め物なのか、値がすべて空白文字列の行なのか区別できないときは、haven と同じく詰め物として読み、警告でそのことを知らせます。R の `haven::read_xpt()` と同等です。"
+    "ja": "SAS の転送ファイル (`.xpt`、バージョン 5 または 8。ヘッダーで判別) を、haven の `read_xpt` と同じく読みます。最初のメンバーのデータ、ラベル、書式を読み、日付・日時・時刻は {@link readSas} と同じく変換します。\n\nファイルの末尾が空白で終わり、それがパディングなのか、値がすべて空白文字列の行なのか区別できないときは、haven と同じくパディングとして読み、警告でそのことを知らせます。R の `haven::read_xpt()` と同等です。"
   }
 }
