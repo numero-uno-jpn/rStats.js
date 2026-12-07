@@ -7,7 +7,7 @@ While the version is 0.x, a minor release (0.y.0) may contain breaking changes;
 they are listed under **Breaking** for each release. From 1.0.0 the project follows
 [Semantic Versioning](https://semver.org/).
 
-## 1.35.1 - unreleased
+## 1.35.1 - 2026-12-07
 
 Comparisons with R of every exported function on covering arrays of its options and input axes (pairs of options and
 axes, triples within groups of related options; `test/fuzz1351-*.test.ts`, the experiments `experiments/fuzz1351-*.R`,
