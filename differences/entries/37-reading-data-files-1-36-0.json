@@ -717,8 +717,8 @@
       },
       "version": "1.37.0",
       "text": {
-        "en": "- **readDta** (1.37.0): strings keep their trailing blanks, which Stata's documentation of the format calls significant\n  (\"Leading and trailing blanks are significant\"). haven 2.5.5 drops the trailing blanks of str# columns (and keeps\n  those of strLs).",
-        "ja": "- **readDta** (1.37.0): 文字列の末尾の空白を残します。Stata の形式の説明は先頭と末尾の空白に意味があるとしています\n  (\"Leading and trailing blanks are significant\")。haven 2.5.5 は str# の列の末尾の空白を落とします (strL の列では残します)。"
+        "en": "- **readDta** (1.37.0): strings keep their trailing blanks, which Stata's documentation of the format calls significant\n  (\"Leading and trailing blanks are significant\"). haven 2.5.5 drops the trailing blanks of str# columns (and keeps\n  those of strLs). The labels (variable, value and data-set labels) lose their trailing blanks, as in haven.",
+        "ja": "- **readDta** (1.37.0): 文字列の末尾の空白を残します。Stata の形式の説明は先頭と末尾の空白に意味があるとしています\n  (\"Leading and trailing blanks are significant\")。haven 2.5.5 は str# の列の末尾の空白を落とします (strL の列では残します)。ラベル (変数・値・データセットのラベル) の末尾の空白は haven と同じく落とします。"
       },
       "functions": [
         "readDta"
@@ -738,7 +738,8 @@
       },
       "reports": [],
       "evidence": [
-        "experiments/dta137-log.md"
+        "experiments/dta137-log.md",
+        "experiments/dta137-probe5.txt"
       ],
       "followUp": [],
       "review": {
@@ -749,7 +750,8 @@
       "notes": "",
       "tags": [
         "area:data-files",
-        "pkg:haven"
+        "pkg:haven",
+        "topic:output"
       ]
     },
     {

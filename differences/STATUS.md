@@ -208,7 +208,7 @@ The `topic:` tags: properties across areas, from fixed patterns on the text and 
 | `exact` | 46 | exact computation where the other side approximates (exact distributions, rationals, double-double) | 20 | 8 | 3 | 12 | 3 |  |  |
 | `large` | 63 | large sizes: performance, memory, limits on sizes | 8 | 11 | 7 | 36 | 1 |  |  |
 | `interface` | 85 | the interface: names, arguments, options, the shape of results | 1 | 15 | 4 | 59 | 4 | 2 |  |
-| `output` | 181 | messages, warnings, printing and labels | 6 | 33 | 12 | 113 | 7 | 2 | 8 |
+| `output` | 182 | messages, warnings, printing and labels | 6 | 33 | 12 | 114 | 7 | 2 | 8 |
 | `intervals` | 126 | confidence and prediction intervals | 13 | 31 | 15 | 54 | 6 | 5 | 2 |
 | `p-values` | 94 | p-values and test statistics | 18 | 14 | 11 | 45 | 6 |  |  |
 | `r-version` | 59 | depends on the version of R or of the package | 24 | 10 | 9 | 11 | 4 |  | 1 |

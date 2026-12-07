@@ -81,5 +81,23 @@ haven's reading of them:
 - haven cannot read its own Japanese files of version 8 to 13 by default ("Unable to convert string to the requested
   encoding": UTF-8 bytes that windows-1252 does not map).
 
+## 5. Files Stata wrote (probe 5, 2026-12-08)
+
+`dta137-probe5.R` / `.txt`: Stata Press's example datasets for Stata 7 to 19 (https://www.stata-press.com/data/r7/
+to r19/: auto, nlsw88, sp500, census, lifeexp; formats 110, 113, 114, 117 and 118; r5 and r6 are not there), downloaded
+to a temporary folder (not kept: StataCorp's files), read by haven and compared with readDta by a scratch script.
+The first comparison found two things:
+
+- **The map of files Stata 13 to 18 wrote has 0 for `<variable_labels>`** (r13 to r16 auto, nlsw88, r18 sp500 and
+  census; the other entries are right). readDta took every section's position from the map and stopped. ReadStat reads
+  the descriptors one after another and uses the map only for the data, the strLs and the value labels. readDta now
+  reads the sections in order and takes a map entry only where the section's tag is not where the previous one
+  ended (and the sort list's length from the number of variables); a test writes such maps (`zeroMap`).
+- Stata pads some labels with a trailing blank ("Turn Circle (ft.) " in auto.dta); haven drops it (its ReadStat trims
+  every string, which is also why the data's trailing blanks go, section 2). readDta now drops the trailing blanks of
+  the labels (variable, value and data-set labels) as haven does, and keeps those of the data, as Stata does.
+
+Then all 22 files gave the same names, values, labels, formats and value labels as haven.
+
 The comparison (test/io/dtaHaven.test.ts) allows for each of these; test/io/dta.test.ts checks rStats.js against the
 writer's contents (Stata's meaning).

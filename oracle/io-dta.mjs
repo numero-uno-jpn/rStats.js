@@ -269,7 +269,8 @@ export function dta(d) {
     const v = new DataView(out.buffer);
     const list = [0, pos.map, pos.types, pos.varnames, pos.sortlist, pos.formats, pos.lblnames, pos.varlabels, pos.chars,
       pos.data, pos.strls, pos.vallabs, pos.end, pos.eof];
-    list.forEach((p, i) => v.setBigUint64(pos.map + 5 + 8 * i, BigInt(p), le));
+    // (d.zeroMap: entries written as 0, as Stata 13 to 18 do for <variable_labels> in some files)
+    list.forEach((p, i) => v.setBigUint64(pos.map + 5 + 8 * i, BigInt((d.zeroMap ?? []).includes(i) ? 0 : p), le));
   }
   return out;
 }

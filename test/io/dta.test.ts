@@ -86,6 +86,17 @@ describe("readDta: formats, errors and options", () => {
     expect(() => readDta(new Uint8Array(0))).toThrow(/too short/);
     expect(() => readDta("x" as unknown as Uint8Array)).toThrow(TypeError);
   });
+  it("reads a file whose map has 0 for a section (as Stata 13 to 18 write <variable_labels> in some files)", () => {
+    const d = { release: 118, le: true, vars: [{ name: "x", type: "int", label: "A label  " }, { name: "t", type: "strL" }],
+      rows: [[1, "a  "], [2, "b"]], label: "Data  " };
+    for (const zeroMap of [[7], [4, 5, 6, 7, 8], [11]]) {
+      const r = readDta(dta({ ...d, zeroMap }));
+      expect(r.data, JSON.stringify(zeroMap)).toEqual({ x: [1, 2], t: ["a  ", "b"] });
+      // the labels lose their trailing blanks, as in haven; the data keep theirs, as in Stata
+      expect(r.variables[0]!.label).toBe("A label");
+      expect(r.label).toBe("Data");
+    }
+  });
   it("refuses a truncated file and a strL that is not in the table", () => {
     for (const release of [110, 115, 117, 118]) {
       const b = dta(numbers(release));

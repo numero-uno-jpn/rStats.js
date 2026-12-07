@@ -667,6 +667,9 @@ function stataType(format: string): { type: FileVariableType; leap: boolean } {
   return { type: "numeric", leap: false };
 }
 
+/** A label without its trailing blanks (Stata pads some; haven drops them; the data's strings keep theirs) */
+const trimLabel = (s: string): string => s.replace(/ +$/, "");
+
 /** The columns of a .dta file, before the options */
 function dtaColumns(r: DtaFile): RawColumn[] {
   return r.variables.map((v, j) => {
@@ -679,12 +682,12 @@ function dtaColumns(r: DtaFile): RawColumn[] {
     const labels = !character && v.valueLabelName !== "" ? r.valueLabels.get(v.valueLabelName) : undefined;
     return {
       name: v.name,
-      label: v.label,
+      label: trimLabel(v.label),
       type,
       format: v.format === "" ? null : v.format,
       values,
       ...(labels && labels.length > 0
-        ? { valueLabels: labels.map((l) => (l.tag === undefined ? { value: l.value, label: l.label } : { value: null, tag: l.tag, label: l.label })) }
+        ? { valueLabels: labels.map((l) => (l.tag === undefined ? { value: l.value, label: trimLabel(l.label) } : { value: null, tag: l.tag, label: trimLabel(l.label) })) }
         : {}),
       tags: r.tags[j] ?? null,
     };
@@ -697,7 +700,8 @@ function dtaColumns(r: DtaFile): RawColumn[] {
  * 1970-01-01, date-times (%tc, and %tC with its leap seconds taken out) as seconds since 1970 UTC. Stata's
  * extended missing values `.a` to `.z` are null in the data, their letters in the column's `missingTags` (haven's
  * `tagged_na`); their labels are kept with the others, and {@link asFactor} turns them into levels as haven does.
- * Long strings (strL) are read; strings keep their trailing blanks, which Stata keeps (haven drops them).
+ * Long strings (strL) are read; strings keep their trailing blanks, which Stata keeps (haven drops them; the labels
+ * lose theirs, as in haven).
  *
  * The formats before 118 do not say their encoding: the strings are read as UTF-8, Shift_JIS or EUC-JP, the one
  * their bytes fit (with a warning for Shift_JIS and EUC-JP), unless `encoding` says it. Format 120 and 121 (Stata 18's
@@ -732,8 +736,8 @@ export function readDta(bytes: FileBytes, options: ReadDtaOptions = {}): DataFil
     r = read("windows-1252");
     cols0 = dtaColumns(r);
   }
-  const { cols, label, encoding } = auto ? redecode(cols0, r.label, warnings, wrong)
-    : { cols: cols0, label: r.label, encoding: asked ?? "utf-8" };
+  const { cols, label, encoding } = auto ? redecode(cols0, trimLabel(r.label), warnings, wrong)
+    : { cols: cols0, label: trimLabel(r.label), encoding: asked ?? "utf-8" };
   return finish("readDta", cols, r.nobs, label, options, warnings, encoding);
 }
 

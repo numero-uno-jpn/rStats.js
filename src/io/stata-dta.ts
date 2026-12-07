@@ -344,12 +344,18 @@ export function readStataDta(input: BinaryBufferInput, options: DtaReadOptions =
     for (let i = 0; i < 14; i++) map.push(c.u64("map"));
     c.tag("</map>", "map");
   }
+  /** Whether the bytes at a position are a tag */
+  const tagAt = (pos: number, text: string): boolean => {
+    if (!(pos > 0) || pos + text.length > bytes.length) return false;
+    for (let i = 0; i < text.length; i++) if (bytes[pos + i] !== text.charCodeAt(i)) return false;
+    return true;
+  };
+  // The sections follow one another; the map is used only where a section is not where the one before ended (files
+  // of Stata 13 to 18 may have 0 in the map for <variable_labels>: experiments/dta137-log.md, 5)
   const section = (i: number, open: string, what: string) => {
-    if (l.xml) {
-      if (map[i]! > bytes.length) throw truncated(map[i]!, what);
-      c.pos = map[i]!;
-      c.tag(open, what);
-    }
+    if (!l.xml) return;
+    if (!c.isAt(open) && tagAt(map[i]!, open)) c.pos = map[i]!;
+    c.tag(open, what);
   };
   const close = (text: string, what: string) => {
     if (l.xml) c.tag(text, what);
@@ -372,7 +378,18 @@ export function readStataDta(input: BinaryBufferInput, options: DtaReadOptions =
   for (let i = 0; i < nvar; i++) names.push(cstring(c.take(l.nameLen, "variable names"), dec));
   close("</varnames>", "variable names");
   if (l.xml) {
-    // the sort order is not needed (haven does not keep it); its section is passed by the map
+    // the sort order is not needed (haven does not keep it): K + 1 entries of 2 bytes (4 in 119 and 121)
+    section(4, "<sortlist>", "sort list");
+    const wide = release === 119 || release === 121;
+    const ends = [wide ? 4 : 2, wide ? 2 : 4].map((size) => c.pos + size * (nvar + 1));
+    const end = ends.find((e) => tagAt(e, "</sortlist>"));
+    if (end === undefined) {
+      if (!tagAt(map[5]!, "<formats>")) throw syntax("the sort list's length does not fit the number of variables", "BAD_SORTLIST", c.pos);
+      c.pos = map[5]!;
+    } else {
+      c.pos = end;
+      c.tag("</sortlist>", "sort list");
+    }
   } else {
     c.take(2 * (nvar + 1), "sort list");
   }
@@ -413,30 +430,38 @@ export function readStataDta(input: BinaryBufferInput, options: DtaReadOptions =
   const aliases = kinds.filter((k) => k.storage === "alias").length;
   let rowBytes = kinds.reduce((s, k) => s + k.bytes, 0);
   let aliasBytes = 0;
+  section(9, "<data>", "data");
+  const dataStart = c.pos;
   if (l.xml) {
-    const dataLen = map[10]! - map[9]! - "<data>".length - "</data>".length;
+    // the data's length from the map's <strls> (needed for an alias, whose width Stata does not document), else from
+    // the storage types
+    const dataLen = tagAt(map[10]!, "<strls>") ? map[10]! - dataStart - "</data>".length : rowBytes * nobs;
     if (aliases > 0 && nobs > 0) {
       // Stata's documentation does not say what an alias takes in a row: it is found from the map (none, as far as
       // an alias's values are in its frame), and the file is refused if the rest does not divide evenly
       const extra = dataLen / nobs - rowBytes;
       if (!Number.isInteger(extra) || extra < 0 || extra % aliases !== 0) {
-        throw syntax("the data section's length does not fit the variables' storage types", "BAD_DATA_LENGTH", map[9]);
+        throw syntax("the data section's length does not fit the variables' storage types", "BAD_DATA_LENGTH", dataStart);
       }
       aliasBytes = extra / aliases;
       rowBytes += extra;
     } else if (dataLen !== rowBytes * nobs) {
-      throw syntax(`the data section is ${dataLen} bytes, not the ${rowBytes * nobs} that ${nobs} rows of the variables take`, "BAD_DATA_LENGTH", map[9]);
+      throw syntax(`the data section is ${dataLen} bytes, not the ${rowBytes * nobs} that ${nobs} rows of the variables take`, "BAD_DATA_LENGTH", dataStart);
     }
   }
   if (aliases > 0) {
     warnings.push(`${aliases === 1 ? "an alias variable" : `${aliases} alias variables`} (${names.filter((_, i) => kinds[i]!.storage === "alias").join(", ")}): Stata 18's links to a variable in another frame, whose values are not in the file; read as missing`);
   }
 
-  // ---- strLs (read first: the data refer to them) ----
+  // ---- strLs (read first: the data refer to them), after the data ----
   const gso = new Map<string, string>();
-  if (l.xml && kinds.some((k) => k.storage === "strL")) {
+  let afterStrls = 0;
+  if (l.xml) {
     const s = new Cursor(bytes, le);
-    s.pos = map[10]!;
+    s.pos = dataStart;
+    s.need(rowBytes * nobs, "data");
+    s.pos += rowBytes * nobs;
+    s.tag("</data>", "data");
     s.tag("<strls>", "strLs");
     while (s.isAt("GSO")) {
       s.tag("GSO", "strLs");
@@ -452,10 +477,11 @@ export function readStataDta(input: BinaryBufferInput, options: DtaReadOptions =
       else throw syntax(`a strL of unknown type ${t}`, "BAD_STRL", s.pos - len - 5);
     }
     s.tag("</strls>", "strLs");
+    afterStrls = s.pos;
   }
 
   // ---- data ----
-  if (l.xml) section(9, "<data>", "data");
+  c.pos = dataStart;
   c.need(rowBytes * nobs, "data");
   const columns: (number | string | null)[][] = kinds.map(() => new Array(nobs));
   const tags: ((string | null)[] | null)[] = kinds.map(() => null);
@@ -483,7 +509,7 @@ export function readStataDta(input: BinaryBufferInput, options: DtaReadOptions =
       }
       break;
     }
-    c.pos = map[9]! + "<data>".length;
+    c.pos = dataStart;
   }
   const setTag = (j: number, i: number, t: string) => {
     let a = tags[j];
@@ -604,6 +630,7 @@ export function readStataDta(input: BinaryBufferInput, options: DtaReadOptions =
     table.pos = start + len;
   };
   if (l.xml) {
+    c.pos = afterStrls;
     section(11, "<value_labels>", "value labels");
     while (c.isAt("<lbl>")) {
       c.tag("<lbl>", "value labels");
