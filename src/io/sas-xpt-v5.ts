@@ -23,6 +23,8 @@ export interface SasXptV5Metadata extends ImportMetadata {
   readonly modified: string;
   readonly variables: readonly SasXptV5VariableMetadata[];
   readonly missingValues: Readonly<Record<string, readonly { row: number; code: string }[]>>;
+  /** True when the blanks at the end could also have been all-blank rows and were read as padding */
+  readonly rowCountAmbiguous: boolean;
 }
 
 export interface SasXptV5DataFrame extends ImportResult<SasXptV5Metadata> {
@@ -30,6 +32,11 @@ export interface SasXptV5DataFrame extends ImportResult<SasXptV5Metadata> {
 }
 
 export interface ReadXptV5Options {
+  /**
+   * When the blanks at the end could be padding or all-blank rows: "error" (the default) throws, "fewest" reads them
+   * as padding (as haven does) and sets metadata.rowCountAmbiguous.
+   */
+  ambiguousRows?: "error" | "fewest";
   /** Required only when the padded final 80-byte record makes row count ambiguous. */
   rowCount?: number;
   /** Source character encoding. Defaults to UTF-8; SAS XPORT files may use a session-specific Windows encoding. */
@@ -100,7 +107,7 @@ function parseAsciiInteger(bytes: Uint8Array, start: number, length: number, fie
   return parsed;
 }
 
-function inferRowCount(data: Uint8Array, rowLength: number): number {
+function inferRowCount(data: Uint8Array, rowLength: number, fewest: boolean): { rows: number; ambiguous: boolean } {
   const candidates: number[] = [];
   const max = Math.floor(data.length / rowLength);
   const min = Math.max(0, Math.ceil((data.length - (RECORD_SIZE - 1)) / rowLength));
@@ -115,13 +122,14 @@ function inferRowCount(data: Uint8Array, rowLength: number): number {
     if (allSpaces) candidates.push(rows);
     if (candidates.length > 1) break;
   }
+  if (candidates.length > 1 && fewest) return { rows: candidates[0]!, ambiguous: true };
   if (candidates.length !== 1) {
     throw new BinaryFormatRangeError(
       "SAS XPORT V5: observation count is ambiguous because the final 80-byte record may contain blank padding; pass options.rowCount.",
       { format: "SAS XPORT V5", code: "AMBIGUOUS_ROW_COUNT", section: "observation-data" }
     );
   }
-  return candidates[0]!;
+  return { rows: candidates[0]!, ambiguous: false };
 }
 
 /**
@@ -235,7 +243,8 @@ export function readXptV5(
   const data = input.subarray(dataStart);
   if (data.length % RECORD_SIZE !== 0) throw new BinaryFormatRangeError("SAS XPORT V5: data section is not record-aligned.", { format: "SAS XPORT V5", code: "UNALIGNED_OBSERVATION_DATA", offset: dataStart + data.length - (data.length % RECORD_SIZE), section: "observation-data" });
 
-  const rowCount = options.rowCount === undefined ? inferRowCount(data, rowLength) : options.rowCount;
+  const inferred = options.rowCount === undefined ? inferRowCount(data, rowLength, options.ambiguousRows === "fewest") : null;
+  const rowCount = inferred ? inferred.rows : options.rowCount!;
   if (!Number.isSafeInteger(rowCount) || rowCount < 0) throw new TypeError("rowCount must be a nonnegative safe integer.");
   if (rowCount > maxRows) throw new BinaryFormatRangeError(`SAS XPORT V5: row count exceeds limit ${maxRows}.`, { format: "SAS XPORT V5", code: "ROW_LIMIT", section: "observation-data" });
   const cellCount = rowCount * columnCount;
@@ -294,7 +303,8 @@ export function readXptV5(
       created,
       modified,
       variables,
-      missingValues
+      missingValues,
+      rowCountAmbiguous: inferred?.ambiguous ?? false
     }
   };
 }

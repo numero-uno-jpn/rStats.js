@@ -24,6 +24,8 @@ export interface SasXptV8Metadata extends ImportMetadata {
   readonly modified: string;
   readonly variables: readonly SasXptV8VariableMetadata[];
   readonly missingValues: Readonly<Record<string, readonly { row: number; code: string }[]>>;
+  /** True when the blanks at the end could also have been all-blank rows and were read as padding */
+  readonly rowCountAmbiguous: boolean;
 }
 
 export interface SasXptV8DataFrame extends ImportResult<SasXptV8Metadata> {
@@ -31,6 +33,11 @@ export interface SasXptV8DataFrame extends ImportResult<SasXptV8Metadata> {
 }
 
 export interface ReadXptV8Options {
+  /**
+   * When the blanks at the end could be padding or all-blank rows: "error" (the default) throws, "fewest" reads them
+   * as padding (as haven does) and sets metadata.rowCountAmbiguous.
+   */
+  ambiguousRows?: "error" | "fewest";
   /** Required only when padded 80-byte records make row count ambiguous. */
   rowCount?: number;
   /** Source character encoding. Defaults to UTF-8. */
@@ -95,7 +102,7 @@ function parseAsciiInteger(bytes: Uint8Array, start: number, length: number, nam
   return value;
 }
 
-function inferRowCount(data: Uint8Array, rowLength: number): number {
+function inferRowCount(data: Uint8Array, rowLength: number, fewest: boolean): { rows: number; ambiguous: boolean } {
   const candidates: number[] = [];
   const max = Math.floor(data.length / rowLength);
   const min = Math.max(0, Math.ceil((data.length - (RECORD_SIZE - 1)) / rowLength));
@@ -110,10 +117,11 @@ function inferRowCount(data: Uint8Array, rowLength: number): number {
     if (spaces) candidates.push(rows);
     if (candidates.length > 1) break;
   }
+  if (candidates.length > 1 && fewest) return { rows: candidates[0]!, ambiguous: true };
   if (candidates.length !== 1) {
     throw new BinaryFormatRangeError("SAS XPORT V8: observation count is ambiguous; pass options.rowCount.", { format: "SAS XPORT V8", code: "AMBIGUOUS_ROW_COUNT", section: "observation-data" });
   }
-  return candidates[0]!;
+  return { rows: candidates[0]!, ambiguous: false };
 }
 
 /**
@@ -270,7 +278,8 @@ export function readXptV8(
   const data = input.subarray(dataStart);
   if (data.length % RECORD_SIZE !== 0) throw new BinaryFormatRangeError("SAS XPORT V8: data section is not record-aligned.", { format: "SAS XPORT V8", code: "UNALIGNED_OBSERVATION_DATA", offset: dataStart + data.length - (data.length % RECORD_SIZE), section: "observation-data" });
 
-  const rowCount = options.rowCount === undefined ? inferRowCount(data, rowLength) : options.rowCount;
+  const inferred = options.rowCount === undefined ? inferRowCount(data, rowLength, options.ambiguousRows === "fewest") : null;
+  const rowCount = inferred ? inferred.rows : options.rowCount!;
   if (!Number.isSafeInteger(rowCount) || rowCount < 0) throw new TypeError("rowCount must be a nonnegative safe integer.");
   if (rowCount > maxRows) throw new BinaryFormatRangeError(`SAS XPORT V8: row count exceeds limit ${maxRows}.`, { format: "SAS XPORT V8", code: "ROW_LIMIT", section: "observation-data" });
   const cellCount = rowCount * columnCount;
@@ -322,7 +331,7 @@ export function readXptV8(
     ncol: variables.length,
     metadata: {
       format: "SAS XPORT V8", memberName, memberLabel, memberType, created, modified,
-      variables: publicVariables, missingValues
+      variables: publicVariables, missingValues, rowCountAmbiguous: inferred?.ambiguous ?? false
     }
   };
 }

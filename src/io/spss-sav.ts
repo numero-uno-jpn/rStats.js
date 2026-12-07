@@ -43,6 +43,8 @@ export interface SpssSavVariableMetadata {
     readonly values: readonly (number | string | null)[];
   } | null;
   readonly valueLabels: Readonly<Record<string, string>>;
+  /** The value labels in the file's order, with numeric values as numbers (the labels of system-missing left out) */
+  readonly valueLabelList: readonly { readonly value: number | string; readonly label: string }[];
   readonly display: SpssSavVariableDisplayMetadata | null;
 }
 
@@ -71,6 +73,8 @@ export interface SpssSavDataFrame extends ImportResult<SpssSavMetadata> {
 export interface ReadSpssSavOptions {
   /** Source character encoding. Defaults to the file's declared encoding or UTF-8. */
   encoding?: string;
+  /** Keep the values that are user-defined missing values (haven's user_na = TRUE); by default they are null. */
+  keepUserMissing?: boolean;
   /** Maximum rows accepted. Defaults to 10 million. */
   maxRows?: number;
   /** Maximum columns accepted. Defaults to 100,000 (also the reader hard limit). */
@@ -145,6 +149,7 @@ interface ParsedVariable {
   missingKind: "discrete" | "range" | null;
   missingValues: (number | string | null)[];
   valueLabels: Record<string, string>;
+  valueLabelList: { value: number | string; label: string }[];
   display: SpssSavVariableDisplayMetadata | null;
 }
 
@@ -163,6 +168,11 @@ function ascii(bytes: Uint8Array): string {
   let value = "";
   for (let i = 0; i < bytes.length; i++) value += String.fromCharCode(bytes[i]!);
   return value;
+}
+
+/** A string value of the data: trailing blanks and NULs dropped, leading blanks kept (as haven reads them) */
+function trimEndField(value: string): string {
+  return value.replace(/[ \t\0]+$/g, "");
 }
 
 function trimField(value: string): string {
@@ -830,6 +840,8 @@ function makeVariables(
       missingKind: extendedMissing ? "discrete" : (record.missingCount < 0 ? "range" : (record.missingCount > 0 ? "discrete" : null)),
       missingValues,
       valueLabels: { ...(longLabels.get(name.toUpperCase()) ?? longLabels.get(shortName.toUpperCase()) ?? {}) },
+      valueLabelList: Object.entries(longLabels.get(name.toUpperCase()) ?? longLabels.get(shortName.toUpperCase()) ?? {})
+        .map(([value, label]) => ({ value, label })),
       display: null
     });
   }
@@ -908,6 +920,7 @@ function applyValueLabels(
       throw savSyntax("SPSS SAV: one value-label set is associated with mixed variable types.", "MIXED_VALUE_LABEL_VARIABLE_TYPES", set.offset, "value-label-record", set.record);
     }
     const labels: Record<string, string> = {};
+    const list: { value: number | string; label: string }[] = [];
     for (const entry of set.entries) {
       let key: string;
       if (type === "numeric") {
@@ -917,12 +930,21 @@ function applyValueLabels(
           record: set.record
         });
         key = value === null ? "<system-missing>" : String(value);
+        if (value !== null) list.push({ value, label: trimField(decoder.decode(entry.labelBytes)) });
       } else {
         key = trimField(decoder.decode(entry.rawValue));
+        list.push({ value: key, label: trimField(decoder.decode(entry.labelBytes)) });
       }
       labels[key] = trimField(decoder.decode(entry.labelBytes));
     }
-    for (const variable of associated) Object.assign(variable.valueLabels, labels);
+    for (const variable of associated) {
+      Object.assign(variable.valueLabels, labels);
+      for (const item of list) {
+        const at = variable.valueLabelList.findIndex((old) => old.value === item.value);
+        if (at >= 0) variable.valueLabelList[at] = item;
+        else variable.valueLabelList.push(item);
+      }
+    }
   }
 }
 
@@ -948,6 +970,7 @@ export function readSpssSav(
   options: ReadSpssSavOptions = {}
 ): SpssSavDataFrame {
   const input = bytesOf(inputValue);
+  const keepUserMissing = options.keepUserMissing === true;
   if (input.length < HEADER_SIZE) throw new BinaryFormatRangeError("SPSS SAV: file is shorter than the 176-byte header.", { format: "SPSS SAV", code: "TRUNCATED_HEADER", offset: input.length, section: "file-header" });
   const view = new DataView(input.buffer, input.byteOffset, input.byteLength);
   const signature = ascii(input.subarray(0, 4));
@@ -1108,6 +1131,7 @@ export function readSpssSav(
     writeFormat: variable.writeFormat,
     userMissing: variable.missingKind ? { kind: variable.missingKind, values: variable.missingValues } : null,
     valueLabels: variable.valueLabels,
+    valueLabelList: variable.valueLabelList,
     display: variable.display
   }));
 
@@ -1148,7 +1172,7 @@ export function readSpssSav(
             offset: sourceOffset === undefined ? undefined : sourceOffset + offset,
             section: "case-data", record: recordNumber, variable: variable.name
           });
-        values.push(value === null || isUserMissing(variable, value) ? null : value);
+        values.push(value === null || (!keepUserMissing && isUserMissing(variable, value)) ? null : value);
       } else {
         let value: string;
         if (variable.width > 255) {
@@ -1161,11 +1185,11 @@ export function readSpssSav(
             raw.set(field.subarray(start, start + count), written);
             written += count;
           }
-          value = trimField(decoder.decode(raw));
+          value = trimEndField(decoder.decode(raw));
         } else {
-          value = trimField(decoder.decode(field.subarray(0, variable.width)));
+          value = trimEndField(decoder.decode(field.subarray(0, variable.width)));
         }
-        values.push(isUserMissing(variable, value) ? null : value);
+        values.push(!keepUserMissing && isUserMissing(variable, value) ? null : value);
       }
       offset += variable.segments * 8;
     }

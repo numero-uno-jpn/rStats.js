@@ -8,6 +8,8 @@ import type { DataValue, ImportMetadata, ImportResult } from "./types.js";
 import { BinaryFormatRangeError, BinaryFormatSyntaxError } from "./errors.js";
 
 export interface ReadSpssPorOptions {
+  /** Keep the values that are user-defined missing values (haven's user_na = TRUE); by default they are null. */
+  keepUserMissing?: boolean;
   /** Maximum rows accepted. Defaults to 10 million. */
   maxRows?: number;
   /** Maximum columns accepted. Defaults to 100,000. */
@@ -28,6 +30,8 @@ export interface SpssPorVariableMetadata {
   readonly writeFormat: { readonly type: number; readonly width: number; readonly decimals: number };
   readonly userMissing: { readonly kind: "discrete" | "range"; readonly values: readonly (number | string)[] } | null;
   readonly valueLabels: Readonly<Record<string, string>>;
+  /** The value labels in the file's order, with numeric values as numbers */
+  readonly valueLabelList: readonly { readonly value: number | string; readonly label: string }[];
 }
 export interface SpssPorMetadata extends ImportMetadata {
   readonly format: "SPSS POR";
@@ -243,6 +247,7 @@ interface PorVariable {
   missingKind: "discrete" | "range" | null;
   missingValues: (number | string)[];
   valueLabels: Record<string,string>;
+  valueLabelList: { value: number | string; label: string }[];
 }
 function isMissing(variable: PorVariable, value: number | string): boolean {
   if (variable.missingKind === "range" && variable.missingValues.length >= 2) {
@@ -261,6 +266,7 @@ function formatTriple(cursor: PorCursor): {type:number;width:number;decimals:num
 /** Read an SPSS Portable (.por) file. This is an independent parser, not a SAV wrapper. */
 export function readSpssPor(inputValue: BinaryBufferInput, options: ReadSpssPorOptions = {}): SpssPorDataFrame {
   const bytes = bytesOf(inputValue);
+  const keepUserMissing = options.keepUserMissing === true;
   const maxRows = options.maxRows ?? 10_000_000;
   const maxColumns = options.maxColumns ?? 100_000;
   const maxStringLength = options.maxStringLength ?? 20_000;
@@ -323,7 +329,7 @@ export function readSpssPor(inputValue: BinaryBufferInput, options: ReadSpssPorO
         const variable: PorVariable = {
           name, label:"", type:width===0?"numeric":"string", width,
           printFormat:formatTriple(cursor), writeFormat:formatTriple(cursor),
-          missingKind:null, missingValues:[], valueLabels:{}
+          missingKind:null, missingValues:[], valueLabels:{}, valueLabelList:[]
         };
         if (nameMap.has(name.toUpperCase())) throw porSyntax("SPSS POR: duplicate variable name.", "DUPLICATE_VARIABLE_NAME", "variable-record", tagOffset);
         variables.push(variable); nameMap.set(name.toUpperCase(),variable);
@@ -363,13 +369,17 @@ export function readSpssPor(inputValue: BinaryBufferInput, options: ReadSpssPorO
         if(associated.some(v=>v.type!==type)) throw porSyntax("SPSS POR: value-label set mixes variable types.", "MIXED_VALUE_LABEL_TYPES", "value-label-record", tagOffset);
         const labelName=`labels${labelsOffset++}`;
         void labelName;
-        const pairs:[string,string][]=[];
+        const pairs:[number|string,string][]=[];
         for(let i=0;i<labelCount;i++) {
-          const key=type==="numeric"?String(cursor.readDouble()):cursor.readConvertedString();
+          const key=type==="numeric"?cursor.readDouble():cursor.readConvertedString();
           const label=cursor.readConvertedString();
           pairs.push([key,label]);
         }
-        for(const v of associated) for(const [key,label] of pairs) v.valueLabels[key]=label;
+        for(const v of associated) for(const [key,label] of pairs) {
+          v.valueLabels[String(key)]=label;
+          const at=v.valueLabelList.findIndex(old=>old.value===key);
+          if(at>=0) v.valueLabelList[at]={value:key,label}; else v.valueLabelList.push({value:key,label});
+        }
         break;
       }
       case "E": {
@@ -398,12 +408,12 @@ export function readSpssPor(inputValue: BinaryBufferInput, options: ReadSpssPorO
       if(v.type==="string") {
         const item=cursor.maybeReadString();
         if(item.finished) { if(i!==0) throw porSyntax("SPSS POR: end marker encountered inside a case.", "END_MARKER_INSIDE_CASE", "case-data", cursor.lastReadOffset); finished=true; break; }
-        const value=trim(item.value);
-        values.push(isMissing(v,value)?null:value);
+        const value=item.value.replace(/[\0 ]+$/g, "");
+        values.push(!keepUserMissing&&isMissing(v,value)?null:value);
       } else {
         const item=cursor.maybeReadDouble();
         if(item.finished) { if(i!==0) throw porSyntax("SPSS POR: end marker encountered inside a case.", "END_MARKER_INSIDE_CASE", "case-data", cursor.lastReadOffset); finished=true; break; }
-        values.push(Number.isNaN(item.value)||isMissing(v,item.value)?null:item.value);
+        values.push(Number.isNaN(item.value)||(!keepUserMissing&&isMissing(v,item.value))?null:item.value);
       }
     }
     if(finished) break;
@@ -415,7 +425,7 @@ export function readSpssPor(inputValue: BinaryBufferInput, options: ReadSpssPorO
     metadata:{format:"SPSS POR",formatVersion:version,fileLabel,creationDate,creationTime,caseWeight:caseWeight||null,
       base30Precision,notes,variables:variables.map(v=>({
         name:v.name,label:v.label,type:v.type,width:v.width,printFormat:v.printFormat,writeFormat:v.writeFormat,
-        userMissing:v.missingKind?{kind:v.missingKind,values:v.missingValues}:null,valueLabels:v.valueLabels
+        userMissing:v.missingKind?{kind:v.missingKind,values:v.missingValues}:null,valueLabels:v.valueLabels,valueLabelList:v.valueLabelList
       }))}
   };
 }
