@@ -756,8 +756,8 @@
       },
       "version": "1.35.1",
       "text": {
-        "en": "- **svyglm with a weight of 0 or missing values** (`svyglm`, 1.35.1): a sampling weight of 0 (an infinite inverse probability) is an error in rStats.js, where survey fits without the row but counts it in n; rStats.js takes the complete rows and n their number, where survey's design keeps every row in its n, so survey's standard errors are √(n²/(n² − 1)) times larger with one row missing.",
-        "ja": "- (未訳) **svyglm with a weight of 0 or missing values** (`svyglm`, 1.35.1): a sampling weight of 0 (an infinite inverse probability) is an error in rStats.js, where survey fits without the row but counts it in n; rStats.js takes the complete rows and n their number, where survey's design keeps every row in its n, so survey's standard errors are √(n²/(n² − 1)) times larger with one row missing."
+        "en": "- **svyglm with a weight of 0 or missing values** (`svyglm`, 1.35.1): a sampling weight of 0 (an infinite inverse probability) is an error in rStats.js, where survey fits without the row but counts it in n; rStats.js takes the complete rows and n their number, where survey's design keeps every row in its n, so with m of N rows missing survey's standard errors are √(N (n − 1) / ((N − 1) n)) times rStats.js's, √((n² − 1) / n²) for one missing row (slightly smaller).",
+        "ja": "- (未訳) **svyglm with a weight of 0 or missing values** (`svyglm`, 1.35.1): a sampling weight of 0 (an infinite inverse probability) is an error in rStats.js, where survey fits without the row but counts it in n; rStats.js takes the complete rows and n their number, where survey's design keeps every row in its n, so with m of N rows missing survey's standard errors are √(N (n − 1) / ((N − 1) n)) times rStats.js's, √((n² − 1) / n²) for one missing row (slightly smaller)."
       },
       "functions": [
         "svyglm"
