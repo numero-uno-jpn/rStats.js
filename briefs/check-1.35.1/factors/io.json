@@ -13,6 +13,18 @@
         "dates": {"levels":[{"level":"default","absent":true},{"level":"iso","eq":["iso"]},{"level":"number","eq":["number"]}]}
       }
     },
+    "readDta": {
+      "axes": [],
+      "axesEdited": true,
+      "groups": [],
+      "factors": {
+        "encoding": {"levels":[{"level":"default","absent":true},{"level":"string","type":"string"}]},
+        "colSelect": {"levels":[{"level":"default","absent":true},{"level":"given","type":"any"}]},
+        "skip": {"levels":[{"level":"default","absent":true},{"level":"<0","range":[null,0],"rep":-1},{"level":"0","eq":[0],"rep":0},{"level":"(0,1)","range":[0,1],"rep":0.5},{"level":">=1","range":[1,null],"rep":2}]},
+        "nMax": {"levels":[{"level":"default","absent":true},{"level":"<0","range":[null,0],"rep":-1},{"level":"0","eq":[0],"rep":0},{"level":"(0,1)","range":[0,1],"rep":0.5},{"level":">=1","range":[1,null],"rep":2}]},
+        "dates": {"levels":[{"level":"default","absent":true},{"level":"iso","eq":["iso"]},{"level":"number","eq":["number"]}]}
+      }
+    },
     "readXpt": {
       "axes": [],
       "axesEdited": true,

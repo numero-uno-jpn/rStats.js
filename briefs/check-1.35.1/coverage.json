@@ -78,6 +78,10 @@
    "cases": 986
   },
   {
+   "experiment": "fuzz1351-io-dta",
+   "cases": 280
+  },
+  {
    "experiment": "fuzz1351-io-haven",
    "cases": 497
   },
@@ -774,7 +778,21 @@
  },
  "exemptReached": [],
  "factorFiles": [],
- "problems": [],
+ "problems": [
+  "exempt.json options: readDta dates is not in the list",
+  "exempt.json values: readDta dates=iso is not in the list",
+  "exempt.json values: readDta dates=number is not in the list",
+  "exempt.json combos: readDta has no factor level dates=*",
+  "exempt.json combos: readDta has no factor level encoding=*",
+  "exempt.json combos: readDta has no factor level dates=*",
+  "exempt.json combos: readDta has no factor level colSelect=*",
+  "exempt.json combos: readDta has no factor level dates=*",
+  "exempt.json combos: readDta has no factor level skip=*",
+  "exempt.json combos: readDta has no factor level dates=*",
+  "exempt.json combos: readDta has no factor level nMax=*",
+  "fn-map.json read_dta: readDta is not an export compared with R",
+  "fn-map.json as_factor: readDta is not an export compared with R"
+ ],
  "uncovered": {
   "functions": [],
   "options": [
@@ -14524,17 +14542,17 @@
    "r": [
     "haven::as_factor"
    ],
-   "direct": 70,
+   "direct": 140,
    "via": 0,
    "keys": {
-    "columns": 37,
-    "levels": 56
+    "columns": 74,
+    "levels": 112
    },
    "values": {
-    "levels=both": 14,
-    "levels=default": 14,
-    "levels=labels": 14,
-    "levels=values": 14
+    "levels=both": 28,
+    "levels=default": 28,
+    "levels=labels": 28,
+    "levels=values": 28
    },
    "axes": {
     "na": 0,
@@ -14548,7 +14566,7 @@
     "pow2": 0,
     "offset": 0,
     "outlier": 0,
-    "optionsCombined": 28
+    "optionsCombined": 56
    },
    "axisGaps": [
     "na",
@@ -14950,7 +14968,7 @@
     "haven::read_por"
    ],
    "direct": 57,
-   "via": 70,
+   "via": 140,
    "keys": {
     "userNa": 38,
     "colSelect": 29,
@@ -15054,7 +15072,7 @@
     "haven::read_sav"
    ],
    "direct": 150,
-   "via": 70,
+   "via": 140,
    "keys": {
     "encoding": 74,
     "colSelect": 78,

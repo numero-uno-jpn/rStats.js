@@ -20,10 +20,10 @@ R の誤りかどうかの判定・R やパッケージの作者への報告・�
 ほかの分野は「関連」に、比べている R のパッケージ、R の誤りでは判定と報告とともに書きます)。値を比べる行には、R の値、
 計算した場合は真の値、rStats.js の値を書きます。
 
-- [R の誤り](#r-bug) (102)
-- [R が失敗し、rStats.js は値を返す場合](#r-fails) (369)
+- [R の誤り](#r-bug) (103)
+- [R が失敗し、rStats.js は値を返す場合](#r-fails) (370)
 - [R が不正確で、rStats.js のほうが真値に近い場合](#r-inaccurate) (214)
-- [意図的な違い](#design-choice) (587)
+- [意図的な違い](#design-choice) (590)
 - [R に合わせた挙動](#matched) (47)
 - [対応していないもの](#unsupported) (33)
 - [補足](#note) (31)
@@ -270,6 +270,14 @@ R (またはパッケージ) の結果や式が誤っている。rStats.js は�
 | D1163 | 1.35.1 | 目的関数の大きさが 1e-20 以下の nlminb | (`nlminb`, 1.35.1): R の PORT は 1 回の反復の後に開始点で終わり、"both X-convergence and relative convergence (5)" となります。abs.tol が 0 より大きいと、rStats.js は最小値まで進み、絶対的な関数の収束を報告します (abs.tol なしでは、こちらも開始点にとどまります)。 | R の誤り: 疑い |
 | D1168 | 1.35.1 | 勾配が 1e154 を超える L-BFGS-B | (`optim`, 1.35.1): 勾配の積がオーバーフローするところで、R の直線探索は、1e150 未満にスケーリングした同じ問題とは異なる評価回数で終わります (112 に対して 132)。rStats.js はどの尺度でも 132 と数え、R の par、値、収束、メッセージを返します。 | R: R 本体; R の誤り: 疑い |
 | D1169 | 1.35.1 | maxit が負の SANN | (`optim`, 1.35.1): R は評価を行いませんが、回数として maxit (−1) を報告します。rStats.js は 0 を報告します。 | R の誤り: 疑い |
+
+<a id="r-bug-general"></a>
+
+### 全般 (ライブラリ全体)
+
+| 番号 | 版 | 対象 | 違い | 関連 |
+|---|---|---|---|---|
+| D1386 | 1.37.0 | readDta | : `%tC` (UTC のうるう秒を数えた 1960 年からのミリ秒) は、1970 年からの秒にする前に 1972 年以降に挿入されたうるう秒を除きます。Stata の `help datetime` の定義どおりです (その例: `%tC` の 1,579,598,146,120 は `%tc` の1,579,598,122,120、2010 年で 24 秒)。haven 2.5.5 は `%tC` を `%tc` と同じに変換するので、時刻が最大 27 秒 (2016 年より後)遅れます。うるう秒の中の時刻は次の日の始まりとして読みます。 | R: haven; R の誤り: 確定 |
 
 <a id="r-fails"></a>
 
@@ -800,6 +808,14 @@ R (またはパッケージ) の結果や式が誤っている。rStats.js は�
 |---|---|---|---|---|
 | D0831 | 1.22.0 | 基底は単位によりません | x × 1e300、x × 1e-300、1e15 + x でも、`poly`・`scale`・`ns`・`bs` は x のときの係数と予測を返します。すべての入口 (lm・glm・multinom・polr・rlm・rq・geeglm・betareg・tobit・lmer・glmer・coxph・survreg) で同じです。R はそこで失敗します: poly は止まり ("NA/NaN/Inf in foreign function call"、"0 (non-NA) cases")、scale の係数は NA、ns の係数は変わり、bs は境界の節点の外で NaN を予測します。x × 1e300 では R のモデルの関数の多くが止まり、x × 1e-300 では rq 以外のすべてが止まります。1e15 + x では R の節点と中心が 1e15 の刻みに丸まります (poly の予測が 4e-2、scale の切片が 1e-2 ずれます)。rStats.js は節点と中心を x の最小値からの差で計算します。 | R: betareg |
 
+<a id="r-fails-general"></a>
+
+### 全般 (ライブラリ全体)
+
+| 番号 | 版 | 対象 | 違い | 関連 |
+|---|---|---|---|---|
+| D1388 | 1.37.0 | readDta | : haven 2.5.5 が読めないファイルも読みます: 形式 120・121 (Stata 18 の別名変数。別名の値は別の frame にあり、欠測として読んで警告)、2 進の strL (GSO の型 129。形式の説明どおり NUL も含めてそのまま)、変数のないファイル。haven 2.5.5 はさらに 2 つを誤って読みます (新しい ReadStat、コミット 0fc1b47a は Stata の説明どおりに読む): 形式 119 の strL の参照はStata の `dta_119` では 3 + 5 バイトですが、haven は 2 + 6 バイトで書いて読みます (rStats.js は Stata の形で読み、haven のファイルも警告つきで読む)。形式 104〜108 の値ラベルを haven は読みません (LSF の 105 は "Unable to allocate memory" で止まる。foreign の `write.dta(version = 6)` のファイルのラベルは rStats.js では残る)。 | R: haven; R の誤り: 確定 |
+
 <a id="r-inaccurate"></a>
 
 ## R が不正確で、rStats.js のほうが真値に近い場合
@@ -1286,7 +1302,7 @@ rStats.js が意図して R と違う: 入出力、既定値、より厳しい�
 | D1373 | 1.36.0 | readSas | sas7bdat の書式は、SAS が名前とは別に持つ幅をつけて返します (`BEST12`・`$6`)。haven は名前だけです (`BEST`・`$`)。haven が書いたファイルは書式全体を名前に持つので、どちらも `DATE9` などを返します。 | R: haven |
 | D1374 | 1.36.0 | readXpt | transport ファイルの末尾の空白が、詰め物とも空白の文字列だけの行とも読めるとき、haven と同じく詰め物として読み、rStats.js はそのことを警告で知らせます (haven は何も言わず、その行は失われます)。 | R: haven |
 | D1375 | 1.36.0 | readSas・readXpt・readSav・readPor・readXlsx | オプションは名前と A1 の範囲だけを受けます。`colSelect` は列名の並び (haven の`col_select` は位置や tidyselect の補助関数も受けます)、`range` は "B3:E6" か "Sheet!B3:E6" (readxl は cellranger の `cell_rows`・`cell_cols` も受けます)、`colNames` は真偽値か名前の並びです。readXlsx は同じ警告を 1 回だけ返します (R はセルごとに繰り返します)。 | R: haven, readxl |
-| D1376 | 1.36.0 | readSav・asFactor | `encoding: "windows-1252"` はすべてのバイトを解読します (TextDecoder の WHATWG の符号化)。haven の iconv はそのコードページが定めない 5 つのバイト (0x81・0x8D・0x8F・0x90・0x9D) を拒みます ("Unable to convert string to the requested encoding")。asFactor は値ラベルのない列にも `levels` を当てます (値、"labels" では何もなし)。haven の as_factor が `levels` を受けるのはラベルつきのベクトルだけです ("Arguments in `...` must be used")。 | R: haven |
+| D1376 | 1.36.0 | readSav・asFactor | `encoding: "windows-1252"` はすべてのバイトを解読します (TextDecoder の WHATWG の符号化)。haven の iconv はそのコードページが定めない 5 つのバイト (0x81・0x8D・0x8F・0x90・0x9D) を拒みます ("Unable to convert string to the requested encoding")。asFactor は値ラベルのない列にも `levels` を当てます (値、"labels" では何もなし)。haven の as_factor が `levels` を受けるのはラベルつきのベクトルだけです ("Arguments in `...` must be used")。 asFactor は日付・日時の列も因子にします (数を水準に。readDta、1.37.0)。haven の as_factor には Date の方法がありません ("no applicable method")。 | R: haven |
 | D1377 | 1.36.0 | readXlsx | list の列のセルはただの値です。日付は 1970 年からの秒 (`dates: "iso"` では ISO の文字列) なので、日付だったことはセルに残りません (R の list は POSIXct を保ちます)。`nMax: 0` で列の型に "skip" があると readxl は止まります ("All columns in a tibble must be vectors")。rStats.js は空のデータを返します。 | R: readxl |
 | D1378 | 1.36.0 | readSas・readXpt・readSav | (日本語): 文字コードを宣言しないファイル (transport ファイルはすべて、記録のない SPSS・SAS のファイル) は、文字列のバイトが合う UTF-8・Shift_JIS・EUC-JP のどれかで読み、UTF-8 でないときは警告します。少しの壊れたバイト(文字の途中で切れた文字列など) は U+FFFD として警告し、ほかの文字列はそのまま読みます。`encoding: "auto"` は宣言にかかわらず同じことをします。`encoding` は R・iconv の名前 ("CP932"・"SJIS"・"EUC-JP"・"latin1") も受けます。UTF-8 と宣言しているのに文字列が UTF-8 でないファイル (R が Shift_JIS の文字列から書くもの) は `"auto"` で読み、警告します (`encoding: "UTF-8"` で宣言どおりに読めます)。結果は使った文字コードを返します。haven の read_xpt には encoding がなく (Shift_JIS の文字列は壊れたUTF-8 になります)、haven は宣言のない SPSS・SAS のファイルを windows-1252 で、誤った宣言は宣言どおりに読みます。 | R: haven |
 | D1379 | 1.36.0 | readTable・readCsv・readCsv2・readDelim・readDelim2 | `checkNames: false` のとき、R は重なった列の名前をそのまま 2 つ残します(`rowNames` でその名前を指すと "subscript out of bounds" で止まります)。rStats.js の列はオブジェクトのキーなので、2 つ目には`checkNames: true` と同じく ".1" が付きます。 | R: R 本体 |
@@ -1927,6 +1943,9 @@ rStats.js が意図して R と違う: 入出力、既定値、より厳しい�
 | D0399 |  | NA は NaN で表します | R は `NA` と `NaN` を区別します (たとえば `table` と `unique` は別々に数える)が、rStats.js には `NaN` が 1 つしかありません。 |  |
 | D0402 |  | 計算量の上限 | 1 本の配列に 2^24 個を超える値を確保する呼び出しや、10 秒ほどを超えて走る呼び出しは、確保や計算の前にRangeError を投げます (正確な検定では `exact: false` を案内します)。R はその多くを、時間がかかっても計算するか、メモリが足りなくなります。上限の一覧は [performance.md](performance.md#上限) にあり、R の動作を含めた説明は下の[仮説検定](#design-choice-hypothesis-tests) と [乱数](#design-choice-random-numbers) にあります。 | R: R 本体 |
 | D1147 | 1.35.1 | skewness、kurtosis、meanAD、modes は欠測値を除外します | (1.35.1, 文書化済み): DescTools の Skew、Kurt、MeanAD、Mode (na.rm の既定は FALSE) は NA を返します (`Skew(c(0, NA, 0, 3.8e294))`、`Mode(c(1, 1, 2, NA))`)。何も残らないとき、rStats.js の type 2 は e1071 と同じく停止します ("Need at least 3 complete observations.")。 | R: DescTools, e1071 |
+| D1384 | 1.37.0 | readDta | : 文字列の末尾の空白を残します。Stata の形式の説明は先頭と末尾の空白に意味があるとしています("Leading and trailing blanks are significant")。haven 2.5.5 は str# の列の末尾の空白を落とします (strL の列では残します)。 | R: haven |
+| D1385 | 1.37.0 | readDta | : 左寄せの日付の書式 (`%-td`・`%-d`・`%-tc`・`%-tC`) は Stata と同じく日付・日時として読みます ("-" は表示の寄せだけ)。haven 2.5.5 は数のまま返します。週〜年の書式 (`%tw`・`%tm`・`%tq`・`%th`・`%ty`) と営業日の暦 (`%tb`) はどちらも数のままです (ユーザーの決定、2026-12-08: 月は日ではない)。 | R: haven |
+| D1387 | 1.37.0 | readDta | (1.37.0、日本語): 形式 118 より前 (Stata 13 以前) のファイルは文字コードを宣言しません。`/io` のほかの読み込みと同じく、文字列のバイトに合う UTF-8・Shift_JIS・EUC-JP で読みます (Shift_JIS と EUC-JP では警告、どれにも合わなければwindows-1252)。haven は windows-1252 として読むので、haven 自身が version 8〜13 で書いた日本語のファイル (UTF-8 のバイト) は読めず ("Unable to convert string to the requested encoding")、日本語版 Stata の Shift_JIS のファイルは文字化けします。`encoding: "windows-1252"` で haven と同じに読みます。 haven の `encoding` は strL には効きません (何を指定しても UTF-8 として返す)。rStats.js はすべての文字列を同じ文字コードで読みます。 | R: haven |
 
 <a id="matched"></a>
 

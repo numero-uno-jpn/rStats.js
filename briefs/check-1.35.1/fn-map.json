@@ -250,7 +250,8 @@
     "read_por": { "export": "readPor", "options": { "col_select": "colSelect", "n_max": "nMax", "user_na": "userNa" } },
     "read_sas": { "export": "readSas", "options": { "col_select": "colSelect", "n_max": "nMax" } },
     "read_xpt": { "export": "readXpt", "options": { "col_select": "colSelect", "n_max": "nMax" } },
-    "as_factor": { "export": "asFactor", "also": ["readSav", "readPor"] },
+    "read_dta": { "export": "readDta", "options": { "col_select": "colSelect", "n_max": "nMax" } },
+    "as_factor": { "export": "asFactor", "also": ["readSav", "readPor", "readDta"] },
     "read_excel": { "export": "readXlsx", "options": { "col_names": "colNames", "col_types": "colTypes", "trim_ws": "trimWs", "n_max": "nMax", "guess_max": "guessMax" } },
     "excel_sheets": { "export": "excelSheets" }
   }
