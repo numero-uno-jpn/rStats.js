@@ -57,6 +57,7 @@ exclude:
   # oracle sources (the *-behaviour.md notes are linked and stay)
   - oracle/*.R
   - oracle/Dockerfile*
+  - oracle/io/experiments # rDataIO.js's R scripts and outputs (oracle/io/README.md)
   # experiments: only the *-log.md files are linked and stay
   - experiments/*.R
   - experiments/*.json
