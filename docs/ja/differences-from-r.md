@@ -1289,6 +1289,10 @@ rStats.js が意図して R と違う: 入出力、既定値、より厳しい�
 | D1376 | 1.36.0 | readSav・asFactor | `encoding: "windows-1252"` はすべてのバイトを解読します (TextDecoder の WHATWG の符号化)。haven の iconv はそのコードページが定めない 5 つのバイト (0x81・0x8D・0x8F・0x90・0x9D) を拒みます ("Unable to convert string to the requested encoding")。asFactor は値ラベルのない列にも `levels` を当てます (値、"labels" では何もなし)。haven の as_factor が `levels` を受けるのはラベルつきのベクトルだけです ("Arguments in `...` must be used")。 | R: haven |
 | D1377 | 1.36.0 | readXlsx | list の列のセルはただの値です。日付は 1970 年からの秒 (`dates: "iso"` では ISO の文字列) なので、日付だったことはセルに残りません (R の list は POSIXct を保ちます)。`nMax: 0` で列の型に "skip" があると readxl は止まります ("All columns in a tibble must be vectors")。rStats.js は空のデータを返します。 | R: readxl |
 | D1378 | 1.36.0 | readSas・readXpt・readSav | (日本語): 文字コードを宣言しないファイル (transport ファイルはすべて、記録のない SPSS・SAS のファイル) は、文字列のバイトが正しく読めるほうの UTF-8 か Shift_JIS で読み、Shift_JIS のときは警告します。`encoding: "auto"` は宣言にかかわらず同じことをします。`encoding` は R・iconv の名前 ("CP932"・"SJIS"・"EUC-JP"・"latin1") も受けます。UTF-8 と宣言しているのに文字列が UTF-8 でないファイルには警告します。結果は使った文字コードを返します。haven の read_xpt には encoding がなく(Shift_JIS の文字列は壊れた UTF-8 になります)、haven は宣言のない SPSS・SAS のファイルを windows-1252 で読みます。 | R: haven |
+| D1379 | 1.36.0 | readTable・readCsv・readCsv2・readDelim・readDelim2 | `checkNames: false` のとき、R は重なった列の名前をそのまま 2 つ残します(`rowNames` でその名前を指すと "subscript out of bounds" で止まります)。rStats.js の列はオブジェクトのキーなので、2 つ目には`checkNames: true` と同じく ".1" が付きます。 | R: R 本体 |
+| D1380 | 1.36.0 | readTable・readCsv・readCsv2・readDelim・readDelim2 | 数の `rowNames` は列の位置 (1 から列の数まで) に限ります。R は 1 未満の数をR の添字として読みます (-1 は最初の列を除いて残る列、0 は誤り)。rStats.js は止まります ("no column")。 | R: R 本体 |
+| D1381 | 1.36.0 | readTable・readCsv・readCsv2・readDelim・readDelim2 | 複素数の列 (R の type.convert が "1+2i"・"3i" を変換するとき、または`colClasses: "complex"`) は型が "complex" で、値は R の表示の形の文字列 ("1+2i"・"0+3i") です。JavaScript に複素数がないためです。 | R: R 本体 |
+| D1382 | 1.36.0 | readTable・readCsv・readCsv2・readDelim・readDelim2 | (日本語): テキストはバイト列でも渡せます。`encoding` がなければ、UTF-8 として正しければ UTF-8、Shift_JIS (Windows-31J) として正しければ Shift_JIS で読んで警告し、どちらでもなければ windows-1252 で読みます。`encoding` は R・iconv の名前 ("CP932"・"SJIS"・"EUC-JP"・"latin1") も受けます。結果は使った文字コードを返します。R は`fileEncoding` がなければロケールの文字コードで読み、UTF-8 のロケールでは Shift_JIS のファイルが "invalid multibyte string" で止まります (R 4.6.2)。 | R: R 本体 |
 
 <a id="design-choice-hypothesis-tests"></a>
 
@@ -1922,10 +1926,6 @@ rStats.js が意図して R と違う: 入出力、既定値、より厳しい�
 | D0399 |  | NA は NaN で表します | R は `NA` と `NaN` を区別します (たとえば `table` と `unique` は別々に数える)が、rStats.js には `NaN` が 1 つしかありません。 |  |
 | D0402 |  | 計算量の上限 | 1 本の配列に 2^24 個を超える値を確保する呼び出しや、10 秒ほどを超えて走る呼び出しは、確保や計算の前にRangeError を投げます (正確な検定では `exact: false` を案内します)。R はその多くを、時間がかかっても計算するか、メモリが足りなくなります。上限の一覧は [performance.md](performance.md#上限) にあり、R の動作を含めた説明は下の[仮説検定](#design-choice-hypothesis-tests) と [乱数](#design-choice-random-numbers) にあります。 | R: R 本体 |
 | D1147 | 1.35.1 | skewness、kurtosis、meanAD、modes は欠測値を除外します | (1.35.1, 文書化済み): DescTools の Skew、Kurt、MeanAD、Mode (na.rm の既定は FALSE) は NA を返します (`Skew(c(0, NA, 0, 3.8e294))`、`Mode(c(1, 1, 2, NA))`)。何も残らないとき、rStats.js の type 2 は e1071 と同じく停止します ("Need at least 3 complete observations.")。 | R: DescTools, e1071 |
-| D1379 | 1.36.0 | readTable・readCsv・readCsv2・readDelim・readDelim2 | `checkNames: false` のとき、R は重なった列の名前をそのまま 2 つ残します(`rowNames` でその名前を指すと "subscript out of bounds" で止まります)。rStats.js の列はオブジェクトのキーなので、2 つ目には`checkNames: true` と同じく ".1" が付きます。 | R: R 本体 |
-| D1380 | 1.36.0 | readTable・readCsv・readCsv2・readDelim・readDelim2 | 数の `rowNames` は列の位置 (1 から列の数まで) に限ります。R は 1 未満の数をR の添字として読みます (-1 は最初の列を除いて残る列、0 は誤り)。rStats.js は止まります ("no column")。 | R: R 本体 |
-| D1381 | 1.36.0 | readTable・readCsv・readCsv2・readDelim・readDelim2 | 複素数の列 (R の type.convert が "1+2i"・"3i" を変換するとき、または`colClasses: "complex"`) は型が "complex" で、値は R の表示の形の文字列 ("1+2i"・"0+3i") です。JavaScript に複素数がないためです。 | R: R 本体 |
-| D1382 | 1.36.0 | readTable・readCsv・readCsv2・readDelim・readDelim2 | (日本語): テキストはバイト列でも渡せます。`encoding` がなければ、UTF-8 として正しければ UTF-8、Shift_JIS (Windows-31J) として正しければ Shift_JIS で読んで警告し、どちらでもなければ windows-1252 で読みます。`encoding` は R・iconv の名前 ("CP932"・"SJIS"・"EUC-JP"・"latin1") も受けます。結果は使った文字コードを返します。R は`fileEncoding` がなければロケールの文字コードで読み、UTF-8 のロケールでは Shift_JIS のファイルが "invalid multibyte string" で止まります (R 4.6.2)。 | R: R 本体 |
 
 <a id="matched"></a>
 

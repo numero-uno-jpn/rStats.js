@@ -468,7 +468,7 @@
       },
       "notes": "",
       "tags": [
-        "area:general",
+        "area:data-files",
         "pkg:base-r",
         "topic:large"
       ]
@@ -525,7 +525,7 @@
       },
       "notes": "",
       "tags": [
-        "area:general",
+        "area:data-files",
         "pkg:base-r",
         "topic:validation"
       ]
@@ -582,7 +582,7 @@
       },
       "notes": "",
       "tags": [
-        "area:general",
+        "area:data-files",
         "pkg:base-r",
         "topic:output"
       ]
@@ -639,7 +639,7 @@
       },
       "notes": "",
       "tags": [
-        "area:general",
+        "area:data-files",
         "pkg:base-r",
         "topic:output",
         "topic:r-version"
