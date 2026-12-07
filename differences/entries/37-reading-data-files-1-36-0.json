@@ -362,6 +362,59 @@
         "topic:large",
         "topic:validation"
       ]
+    },
+    {
+      "id": "D1378",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Reading data files (1.36.0)"
+        ],
+        "ja": [
+          "データファイルの読み込み (1.36.0)"
+        ]
+      },
+      "version": "1.36.0",
+      "text": {
+        "en": "- **readSas, readXpt, readSav** (Japanese text): a file that does not declare its character encoding (every transport\n  file; an SPSS or SAS file without the record) is read as UTF-8 or Shift_JIS as its strings' bytes are valid in, with a\n  warning when Shift_JIS; `encoding: \"auto\"` does the same whatever the file declares; `encoding` also takes R's and\n  iconv's names (\"CP932\", \"SJIS\", \"EUC-JP\", \"latin1\"); a file that declares UTF-8 with strings that are not gets a\n  warning; the result gives the encoding used. haven's read_xpt has no encoding (Shift_JIS strings come out as broken\n  UTF-8), and haven reads an undeclared SPSS or SAS file as windows-1252.",
+        "ja": "- **readSas・readXpt・readSav** (日本語): 文字コードを宣言しないファイル (transport ファイルはすべて、記録のない SPSS・SAS の\n  ファイル) は、文字列のバイトが正しく読めるほうの UTF-8 か Shift_JIS で読み、Shift_JIS のときは警告します。`encoding: \"auto\"` は\n  宣言にかかわらず同じことをします。`encoding` は R・iconv の名前 (\"CP932\"・\"SJIS\"・\"EUC-JP\"・\"latin1\") も受けます。UTF-8 と宣言して\n  いるのに文字列が UTF-8 でないファイルには警告します。結果は使った文字コードを返します。haven の read_xpt には encoding がなく\n  (Shift_JIS の文字列は壊れた UTF-8 になります)、haven は宣言のない SPSS・SAS のファイルを windows-1252 で読みます。"
+      },
+      "functions": [
+        "readSas",
+        "readXpt",
+        "readSav"
+      ],
+      "rFunctions": [
+        "haven::read_sas()",
+        "haven::read_xpt()",
+        "haven::read_sav()"
+      ],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/io136-log.md"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-07"
+      },
+      "notes": "",
+      "tags": [
+        "area:data-files",
+        "pkg:haven",
+        "topic:output"
+      ]
     }
   ]
 }

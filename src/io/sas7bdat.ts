@@ -40,6 +40,8 @@ export interface Sas7bdatMetadata extends ImportMetadata {
   readonly tableName: string;
   readonly fileLabel: string;
   readonly encoding: string;
+  /** Whether the file declares its encoding (its character set code is not 0) */
+  readonly encodingDeclared: boolean;
   readonly byteOrder: "little" | "big";
   readonly bitness: 32 | 64;
   readonly compression: "none" | "RLE" | "RDC";
@@ -199,7 +201,7 @@ function readHeader(input:Bytes,options:ReadSas7bdatOptions) {
   if(pageCount>(options.maxPages??1_000_000)) throw new BinaryFormatRangeError("SAS7BDAT: page count exceeds configured limit.", { format: "SAS7BDAT", code: "PAGE_LIMIT", offset: start + 40, section: "file-header" });
   if(headerSize+pageCount*pageSize>input.length) throw new BinaryFormatRangeError("SAS7BDAT: declared pages exceed file length.", { format: "SAS7BDAT", code: "TRUNCATED_PAGE_DATA", offset: input.length, section: "pages" });
   const pageHeaderSize=is64?40:24, pointerSize=is64?24:12, sigSize=is64?8:4;
-  return {is64,le,headerSize,pageSize,pageCount,pageHeaderSize,pointerSize,sigSize,decoder,encoding:name,
+  return {is64,le,headerSize,pageSize,pageCount,pageHeaderSize,pointerSize,sigSize,decoder,encoding:name,encodingDeclared:encodingCode!==0,
     tableName:decoder.decode(input.subarray(92,124)).replace(/[\0 ]+$/g,"")};
 }
 function readPages(input:Bytes,h:ReturnType<typeof readHeader>):Page[] {
@@ -486,7 +488,7 @@ export function readSas7bdat(input:BinaryBufferInput,options:ReadSas7bdatOptions
   if(deleted!==m.deletedRows) throw new BinaryFormatRangeError(`SAS7BDAT: found ${deleted} deleted rows; header declares ${m.deletedRows}.`, { format: "SAS7BDAT", code: "DELETED_ROW_COUNT_MISMATCH", section: "dataset-row-counts" });
   if(declaredLive>=0 && decoded!==declaredLive) throw new BinaryFormatRangeError(`SAS7BDAT: decoded ${decoded} live rows; header declares ${declaredLive}.`, { format: "SAS7BDAT", code: "LIVE_ROW_COUNT_MISMATCH", section: "dataset-row-counts" });
   return {names,columns,nrow:decoded,ncol:names.length,metadata:{
-    format:"SAS7BDAT",tableName:h.tableName,fileLabel:m.fileLabel,encoding:h.encoding,
+    format:"SAS7BDAT",tableName:h.tableName,fileLabel:m.fileLabel,encoding:h.encoding,encodingDeclared:h.encodingDeclared,
     byteOrder:h.le?"little":"big",bitness:h.is64?64:32,compression:m.compression,
     declaredRows:m.declaredRows,deletedRows:m.deletedRows,variables
   }};

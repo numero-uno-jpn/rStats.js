@@ -62,6 +62,8 @@ export interface SpssSavMetadata extends ImportMetadata {
   readonly compression: "none" | "rows" | "zsav";
   readonly byteOrder: "little" | "big";
   readonly encoding: string;
+  /** Whether the file declares its encoding (a character encoding record or a known code page) */
+  readonly encodingDeclared: boolean;
   readonly floatingPointRepresentation: "IEEE" | "IBM" | "VAX D";
   readonly variables: readonly SpssSavVariableMetadata[];
 }
@@ -1180,6 +1182,7 @@ export function readSpssSav(
       compression: compressionCode === 0 ? "none" : (compressionCode === 1 ? "rows" : "zsav"),
       byteOrder: littleEndian ? "little" : "big",
       encoding,
+      encodingDeclared: Boolean(machine.charsetName ?? encodingForCode(machine.charsetCode)),
       floatingPointRepresentation: machine.floatingRep === 1 ? "IEEE" : (machine.floatingRep === 2 ? "IBM" : "VAX D"),
       variables: variableMetadata
     }

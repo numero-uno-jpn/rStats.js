@@ -161,3 +161,21 @@ that commit with exactly those hashes; none of the 16 files carries a copyright 
 LICENSE's "except where otherwise noted" applies to none of them). The five ported files of src/io/ name ReadStat and
 THIRD_PARTY_NOTICES.md at their top (sas7bdat.ts had it below the imports; moved up), and the repository's
 THIRD_PARTY_NOTICES.md has the ReadStat section with the MIT text. No other file of src/io/ ports code.
+
+## 9. Japanese text: UTF-8 and Shift_JIS (2026-12-07; the user's request, beyond R)
+
+The user wants the readers fully usable with Japanese in UTF-8 and Shift_JIS ("上位互換"; decisions: automatic
+choice with a warning, R's names of encodings, in 1.36.0). `src/io/encoding.ts`: R's and iconv's names (CP932, SJIS,
+WINDOWS-31J, EUC-JP, latin1, ...) to TextDecoder's labels; a file that declares no encoding is read as windows-1252
+(each byte one character), its strings' bytes had back, and decoded as UTF-8 when all are valid UTF-8, else Shift_JIS
+(TextDecoder's shift_jis is Windows-31J, with the NEC and IBM extensions) when all are valid Shift_JIS, else left as
+windows-1252 (with a warning).
+
+`oracle/io-japanese.R` writes, with haven, files whose strings are CP932 bytes (iconv): SAV, ZSAV, SAS7BDAT, XPT V5
+and V8, with hiragana, katakana, half-width katakana, a full-width space, ①②㈱№ and 髙﨑, Japanese variable and value
+labels; haven reads them with encoding = "CP932" (read_xpt has none: iconv afterwards). rStats.js agrees with
+"CP932" and its other names, with "auto", and by default for the transport files and for a .sas7bdat whose
+character set code is 0. haven's files declare UTF-8 whatever their bytes: by default the declaration wins (as in
+haven), now with a warning that points to "auto". The V5 transport reader read the labels byte by byte whatever the
+encoding: they are decoded in the strings' encoding now. POR files hold the portable character set only (no
+Japanese). XLSX is UTF-8 by its format (a Japanese sheet and texts were already compared).

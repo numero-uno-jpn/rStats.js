@@ -25,6 +25,11 @@ readxl read the files.
   `range`, `colNames`, `colTypes`, `na`, `trimWs`, `skip`, `nMax`, `guessMax` and `dates`; readxl's guess of the
   column types, its repair of names, its coercions and warnings. Compared with readxl 1.6.0 on workbooks written for
   the comparison and on readxl's own examples.
+- Japanese text (beyond haven): a file that declares no character encoding (every SAS transport file; SPSS and SAS
+  files without the record) is read as UTF-8 or Shift_JIS as its strings fit, with a warning when Shift_JIS;
+  `encoding: "auto"` does so whatever the file declares; `encoding` takes R's names ("CP932", "SJIS", "EUC-JP"); a
+  file that declares UTF-8 with other bytes gets a warning; the result's `encoding` says which was used. Excel
+  workbooks are UTF-8 by their format. Compared with haven reading Shift_JIS files with encoding = "CP932".
 - ReadStat (MIT) in THIRD_PARTY_NOTICES: the readers of SAS and SPSS files adapt it.
 
 ## 1.35.1 - 2026-12-07

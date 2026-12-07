@@ -159,6 +159,15 @@ export function readXptV5(
   if (!Number.isSafeInteger(maxColumns) || maxColumns < 1) throw new TypeError("maxColumns must be a positive safe integer.");
   if (!Number.isSafeInteger(maxRows) || maxRows < 0) throw new TypeError("maxRows must be a nonnegative safe integer.");
 
+  let decoder: TextDecoder;
+  try {
+    decoder = new TextDecoder(options.encoding ?? "utf-8");
+  } catch {
+    throw new TypeError(`SAS XPORT V5: unsupported text encoding ${options.encoding}.`);
+  }
+  // the labels in the strings' encoding (a Japanese label is Shift_JIS bytes as the data are), trimmed of blanks
+  const labelText = (b: Uint8Array): string => decoder.decode(b).replace(/^ +| +$/g, "").replace(/\0+$/g, "");
+
   assertRecord(input, 0, LIBRARY_HEADER);
   assertRecord(input, 3, MEMBER_HEADER);
   assertRecord(input, 4, DESCRIPTOR_HEADER);
@@ -174,7 +183,7 @@ export function readXptV5(
   const created = trimmedAscii(memberInfo.subarray(64, 80));
   const memberInfo2 = input.subarray(6 * RECORD_SIZE, 7 * RECORD_SIZE);
   const modified = trimmedAscii(memberInfo2.subarray(0, 16));
-  const memberLabel = trimmedAscii(memberInfo2.subarray(32, 72));
+  const memberLabel = labelText(memberInfo2.subarray(32, 72));
   const memberType = trimmedAscii(memberInfo2.subarray(72, 80));
 
   const namestrHeader = assertRecord(input, 7, NAMESTR_HEADER);
@@ -201,7 +210,7 @@ export function readXptV5(
     const typeCode = readU16(descriptor, 0);
     const length = readU16(descriptor, 4);
     const name = trimmedAscii(descriptor.subarray(8, 16));
-    const label = trimmedAscii(descriptor.subarray(16, 56));
+    const label = labelText(descriptor.subarray(16, 56));
     const format = trimmedAscii(descriptor.subarray(56, 64));
     const formatWidth = readU16(descriptor, 64);
     const formatDecimals = readU16(descriptor, 66);
@@ -257,12 +266,7 @@ export function readXptV5(
     if (data[i] !== 0x20) throw new BinaryFormatSyntaxError(`SAS XPORT V5: nonblank byte after rowCount at data offset ${i}.`, { format: "SAS XPORT V5", code: "NONBLANK_PADDING", offset: dataStart + i, section: "observation-data" });
   }
 
-  let decoder: TextDecoder;
-  try {
-    decoder = new TextDecoder(options.encoding ?? "utf-8");
-  } catch {
-    throw new TypeError(`SAS XPORT V5: unsupported text encoding ${options.encoding}.`);
-  }
+
 
   const columns: Record<string, (string | number | null)[]> = {};
   const missingValues: Record<string, { row: number; code: string }[]> = {};
