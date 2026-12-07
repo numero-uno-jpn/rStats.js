@@ -14,7 +14,7 @@ const AGE = [34, 41, 29, null, 52, 38, 45, 27, 61, 33, 48, 56];
 const SCORE = [72.5, 81, 64.5, 90, null, 77.5, 68, 85.5, 59, 74, 88, 70.5];
 const DAYS = [0, 3, 7, 10, 14, 17, 21, 24, 28, 31, 35, 38].map((d) => Date.parse("2026-04-01T00:00:00Z") / 86400000 + d);
 const ISO = DAYS.map((d) => new Date(d * 86400000).toISOString().slice(0, 10));
-const sexText = (names: [string, string]) => SEX.map((s) => names[s - 1]!);
+const sexText = (names: readonly [string, string]) => SEX.map((s) => names[s - 1]!);
 
 const TEXT_EN = { id: ID, group: GROUP, sex: sexText(["Male", "Female"]), age: AGE, score: SCORE, visit: ISO };
 const TEXT_JA = { ID: ID, 群: GROUP, 性別: sexText(["男性", "女性"]), 年齢: AGE, 得点: SCORE, 来院日: ISO };
