@@ -1,0 +1,25 @@
+== tags only in labels 
+  default : 2,One,NA | levels: One,2,Am,Bm 
+  both : 2,[1] One,NA | levels: [1] One,2,[NA] Am,[NA] Bm 
+  labels : NA,One,NA | levels: One,Am,Bm 
+  values : 2,1,NA | levels: 1,2 
+== one tag in data, others in labels 
+  default : Cm,1 | levels: 1,Cm,Am,Bm 
+  both : [NA] Cm,1 | levels: 1,[NA] Cm,[NA] Am,[NA] Bm 
+  labels : Cm,NA | levels: Am,Bm,Cm 
+  values : NA,1 | levels: 1 
+== unlabelled tag in data 
+  default : NA,Am,Five | levels: Five,Am 
+  both : NA,[NA] Am,[5] Five | levels: [5] Five,[NA] Am 
+  labels : NA,Am,Five | levels: Five,Am 
+  values : NA,NA,5 | levels: 5 
+== every element labelled 
+  default : One,Am,One | levels: One,Am 
+  both : [1] One,[NA] Am,[1] One | levels: [1] One,[NA] Am 
+  labels : One,Am,One | levels: One,Am 
+  values : 1,NA,1 | levels: 1 
+== no labels but tags 
+  default : One,NA | levels: One 
+  both : [1] One,NA | levels: [1] One 
+  labels : One,NA | levels: One 
+  values : 1,NA | levels: 1 

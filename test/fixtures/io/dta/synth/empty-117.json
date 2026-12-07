@@ -1,0 +1,1 @@
+{"release":117,"label":"","names":["b","i","l","f","d","s"],"formats":[null,"%8.0g","%12.0g",null,"%10.0g","%-6s"],"labels":["A byte","","","","",""],"types":["byte","int","long","float","double","str"],"rows":[],"valueLabels":{"yesno":[[1,"Yes"],[2,"No"],[100,"Hundred"],[{"tag":"a"},"Refused"],[{"tag":"z"},"Unknown"]]},"lbl":["yesno","","","","",""]}
