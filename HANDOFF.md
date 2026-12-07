@@ -59,10 +59,17 @@ NEW-ts-50 と同じ)。
 ### 残りの作業 (この順)
 1. (済) P6 の機械の点検: 39618de7 で Node 22 の全体の試験 (環境変数なし、1019 ファイル緑)、TypeDoc (エラーなし)、
    r-experiment-check (1055 本すべて通過)。60b9ddb5 で Node 24 の全体の試験 (環境変数なし) も緑。
-   残る P6: exempt の combos の点検、ブラウザの試験、デモ (NOT_IN_DEMO_YET)、公開の手順 (CONTRIBUTING のリリースの節)。
-2. P5 (未解明の依頼文、ChatGPT): UNRESOLVED-* の一覧から分野ごとに 1 通 (クリーンルームを毎回)。
-3. P6 の残り: exempt の combos の点検、Node 22 の全体の試験、ブラウザの試験、TypeDoc、索引、r-experiment-check。
-4. R への報告の残り (セッション 59 の節の順)、公開の前の相談 (セッション 59 の節の 3)。
+   (済 12-07) exempt の combos の点検: 340 組すべて理由つき (構造上ありえない・R に引数がない・R が拒む・パッケージがない・
+   時間)。照合が全部届いているのに除外の 76 項目 (「定数と同順位は同時にありえない」36 など、軸の印の都合) は害がないので
+   そのまま。理由なく届かない組を隠す除外はなし。
+   (済) ブラウザの試験 (8267d9d4): ES モジュール 16/16、デモ 1507/1507。NOT_IN_DEMO_YET は空 (新しい export なし)。
+   (済) 版上げ 719e090c: package (.json/-lock)、demo の VERSION、README・ROADMAP の状態、CDN の URL、大きさの表 (`npm run size`
+   の出力を `~/.claude/jobs/e76da9c2/tmp/sizetab.py` で表に写した)。CHANGELOG は公開の日まで unreleased。
+2. **公開 (ユーザーの承認が要る)**: 1.35.0 と同じ手順。main に 1 コミット (作業ブランチのツリーそのもの、commit-tree) → push
+   → CI → CHANGELOG の日付 → タグ v1.35.1・`archive/check-1.35.1` → release.yml → **push の後すぐ npm の承認** (デモが壊れる
+   時間を短く) → 公開後の確認 (jsDelivr、Pages の API 英日、公開中のデモ)。
+3. P5 (未解明の依頼文、ChatGPT): UNRESOLVED-* の一覧から分野ごとに 1 通 (クリーンルームを毎回)。公開の前でも後でもよい。
+4. R への報告の残り (セッション 59 の節の順)。
 
 ## セッション 59 (2026-12-06): 小さな残りを済ませた。エージェントなし
 
