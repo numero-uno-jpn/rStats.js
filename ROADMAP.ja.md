@@ -81,10 +81,12 @@ rStats.js の名前の対応は [docs/ja/r-functions.md](docs/ja/r-functions.md)
 R の haven・foreign・readxl と同じように読む: ファイルの中身 (ArrayBuffer。ブラウザでも動くように) から、値ラベル・変数
 ラベルつきのデータフレームを返す。新しい入口 (`/io` など) にして、ほかの分野の大きさを増やさない。読み込み器は同じ作者の
 作業用のリポジトリ rDataIO.js (非公開。MIT。クリーンルームの記録もコードと一緒に取り込む。
-ReadStat (MIT) を告知つきで移植) で書いたもので、そのリポジトリの履歴は持ち込まずに取り込む。2 つの版で: 先にそこで
-読める 6 形式 (SAS の `.sas7bdat`、SAS transport の `.xpt` V5・V8、SPSS の `.sav`・`.zsav`・`.por`、Excel の `.xlsx`) を
-rStats.js のデータフレームにして、haven・readxl が書いたファイルの網羅の配列 (と公開のファイル) で照合する。次に CSV・TSV
-(`read.csv` の型の変換。RFC 4180・R の文書・実験から新しく書く。作者の以前の読み込み器の日本語の扱いは使ってよい) と
+ReadStat (MIT) を告知つきで移植) で書いたもので、そのリポジトリの履歴は持ち込まずに取り込む。2 つの版で (ユーザーの決定、
+2026-12-07: CSV・TSV を 1 版目へ): 先にそこで読める 6 形式 (SAS の `.sas7bdat`、SAS transport の `.xpt` V5・V8、SPSS の
+`.sav`・`.zsav`・`.por`、Excel の `.xlsx`) を rStats.js のデータフレームにして、haven・readxl が書いたファイルの網羅の配列
+(と公開のファイル) で照合し、日本語 (UTF-8・Shift_JIS。宣言のないファイルは自動で判定。R の上位互換) に対応する。同じ版で
+CSV・TSV を base R の `read.csv`・`read.csv2`・`read.delim`・`read.table` と同じように読む (`type.convert`。RFC 4180・R の文書・
+実験から新しく書く。結果を変えるオプションを広く入れて網羅の配列で照合する。日本語の扱いは同じで BOM にも対応)。次の版で
 Stata の `.dta` (102〜119)。1 版目 (1.36.0、入口 `/io`) で決めたこと (ユーザーの決定、2026-12-07): 関数は haven・readxl
 の名前 (`readSas`・`readXpt` (V5・V8 は自動で判定)・`readSav` (`.sav` と `.zsav`)・`readPor`・`readXlsx`、`asFactor`)。値ラベルは
 haven と同じく数値の符号のまま返し、ラベルは別に持つ (`asFactor` で文字列の列と水準に)。日付と時刻は R の内部の数値

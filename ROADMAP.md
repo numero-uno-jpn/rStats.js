@@ -90,11 +90,13 @@ as R's haven, foreign and readxl read them: the file's bytes (an ArrayBuffer, so
 frame with the value and variable labels, in a new entry point (`/io` or similar) so that the other areas do not grow.
 Its readers are written in rDataIO.js, the same author's working repository (private;
 MIT; its clean-room records come with the code; ReadStat, MIT, ported with its notices), and are brought in without that
-repository's history. In two versions: first the six formats it already reads (SAS `.sas7bdat`, SAS transport `.xpt`
-V5 and V8, SPSS `.sav`, `.zsav` and `.por`, Excel `.xlsx`), turned into rStats.js's data frames and compared with haven
-and readxl on covering arrays of files that they write (and on published files); then CSV and TSV with `read.csv`'s
-type conversion (written anew from RFC 4180, R's documentation and experiments; the Japanese handling of the author's
-earlier reader may be reused) and Stata `.dta` 102 to 119. Decided for the first version (1.36.0, entry point `/io`; the
+repository's history. In two versions (the user, 2026-12-07: CSV and TSV moved into the first): first the six formats it
+already reads (SAS `.sas7bdat`, SAS transport `.xpt` V5 and V8, SPSS `.sav`, `.zsav` and `.por`, Excel `.xlsx`), turned
+into rStats.js's data frames and compared with haven and readxl on covering arrays of files that they write (and on
+published files), Japanese text in UTF-8 and Shift_JIS (found automatically where a file does not declare it; beyond
+R), and CSV and TSV as base R's `read.csv`, `read.csv2`, `read.delim` and `read.table` read them (`type.convert`;
+written anew from RFC 4180, R's documentation and experiments; the options that change the result, compared on
+covering arrays; the same Japanese handling with a byte-order mark); then Stata `.dta` 102 to 119. Decided for the first version (1.36.0, entry point `/io`; the
 user, 2026-12-07): haven's and readxl's names (`readSas`, `readXpt` (V5 or V8 detected), `readSav` (`.sav` and `.zsav`),
 `readPor`, `readXlsx`, `asFactor`); value labels as haven has them, the numeric codes with the labels kept beside them
 (`asFactor` turns a column into strings with its levels); dates and times as R's internal numbers (Date: days since
