@@ -94,6 +94,12 @@ haven の read_por で読んで照合。XLSX は R の外 (Python など) で作
    **未解明 (POR の文字集合)**: oracle/io-por.mjs の書き出しで ":" を書くと、rStats.js も haven (ReadStat) も "`" と読む。
    書き出しの表が 1 つずれているのか、ReadStat の表がずれているのか (位置 148 の "?" の有無) は未確認。R との違いではない。
    サンプルではその記号を使わない。
+2c. (済 12-07) **日本語と壊れたテキストの上位互換** (ユーザーの指摘: 自動判定の失敗、少し壊れたデータ。決定: 既定で救済、
+   R と同じ動きは `strict: true`; 文字コードの改善は全部 1.36.0)。`chooseEncoding` (UTF-8・Shift_JIS・EUC-JP を不正な列の
+   数と日本語らしさで選ぶ、少しの壊れたバイトは U+FFFD と警告、短い半角カナのあいまいさに警告)、SPSS・SAS の宣言違いの
+   UTF-8 は自動で読み直す、CSV の救済 (閉じない引用符・短い行・長い行・名前のない列・colClasses に合わない値・行名)。
+   R との照合は strict: true で全部一致のまま、救済は test/io/delimRescue.test.ts。差異 D1378・D1382 書き直し、D1383。
+   記録の 12 節。網羅は strict を除外 (dates と同じ形)。
 3. デモの例 (公開の時: バイト列を埋め込んだ例と R の結果、NOT_IN_DEMO_YET を空に)、README の大きさの表
    (`node scripts/size-tables.mjs`)、版上げ、CHANGELOG の日付。
 4. 公開 (ユーザーの承認): 1.35.1 と同じ手順。

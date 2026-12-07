@@ -38,7 +38,7 @@ const EXTENSIONS = { csv: "csv", tsv: "tsv", tab: "tsv", txt: "table", dat: "tab
 const ACCEPT = Object.keys(EXTENSIONS).map((e) => `.${e}`).join(",");
 const PREVIEW_ROWS = 50;
 /** R's names of the encodings offered (rStats.js takes them as R does) */
-const ENCODINGS = ["UTF-8", "CP932", "latin1"];
+const ENCODINGS = ["UTF-8", "CP932", "EUC-JP", "latin1"];
 
 const formatOf = (name) => EXTENSIONS[/\.([^.]+)$/.exec(name.toLowerCase())?.[1] ?? ""] ?? "csv";
 const cellText = (v) => (v === null || v === undefined ? "NA" : typeof v === "boolean" ? (v ? "TRUE" : "FALSE") : String(v));

@@ -31,12 +31,16 @@ readxl read the files.
   the number of columns (the first line's fields, or col.names, and the next four lines), fill and flush,
   type.convert (logical, integer, double, complex, character, factors), make.names, and R's warnings; UTF-8 or
   Shift_JIS found automatically, a byte-order mark dropped. Compared with R on files and on covering arrays of the
-  options (986 cases).
-- Japanese text (beyond haven): a file that declares no character encoding (every SAS transport file; SPSS and SAS
-  files without the record) is read as UTF-8 or Shift_JIS as its strings fit, with a warning when Shift_JIS;
-  `encoding: "auto"` does so whatever the file declares; `encoding` takes R's names ("CP932", "SJIS", "EUC-JP"); a
-  file that declares UTF-8 with other bytes gets a warning; the result's `encoding` says which was used. Excel
-  workbooks are UTF-8 by their format. Compared with haven reading Shift_JIS files with encoding = "CP932".
+  options (986 cases). Beyond R, broken text is read as far as it goes, with warnings naming the lines, where R stops
+  or loses data (a quote never closed, short and long lines, more fields than names, values not of their
+  `colClasses`, missing or repeated row names); `strict: true` gives R's behaviour.
+- Japanese text (beyond haven and R): text or a file that declares no character encoding (CSV; every SAS transport
+  file; SPSS and SAS files without the record) is read as UTF-8, Shift_JIS or EUC-JP, the one its bytes fit, with a
+  warning when not UTF-8; a few broken bytes are read as U+FFFD with a warning, the rest as it is; a short text valid
+  in both UTF-8 and Shift_JIS is read as UTF-8 with a warning; `encoding: "auto"` does so whatever the file
+  declares; `encoding` takes R's names ("CP932", "SJIS", "EUC-JP"); a file that declares UTF-8 with other bytes is
+  read as `"auto"`, with a warning; the result's `encoding` says which was used. Excel workbooks are UTF-8 by their
+  format. Compared with haven reading Shift_JIS files with encoding = "CP932".
 - ReadStat (MIT) in THIRD_PARTY_NOTICES: the readers of SAS and SPSS files adapt it.
 - The demo's Data files tab: reads a file the user chooses (in the browser; nothing is sent) or one of the sample
   files in `demo/samples/` (one small survey as CSV in UTF-8 and Shift_JIS, TSV, SPSS `.sav`, `.zsav` and `.por`, SAS

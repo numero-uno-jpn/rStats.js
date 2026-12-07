@@ -13,9 +13,12 @@ type Opts = Record<string, any>;
 
 const strs = (v: unknown): string[] => (v === undefined || v === null ? [] : [v].flat().map(String));
 
-/** The options as the readers take them: R's names camelCased, the strings the maker chose from the input */
+/**
+ * The options as the readers take them: R's names camelCased, the strings the maker chose from the input; strict: true
+ * (R's behaviour on broken text: the default reads it as far as it goes, test/io/delimRescue.test.ts)
+ */
 function optionsOf(i: Opts, o: Opts): ReadTableOptions {
-  const out: Opts = {};
+  const out: Opts = { strict: true };
   for (const [k, v] of Object.entries(o)) {
     const key = k === "fileEncoding" ? "encoding" : k.replace(/\.([a-z])/g, (_, c: string) => c.toUpperCase());
     out[key] = v;

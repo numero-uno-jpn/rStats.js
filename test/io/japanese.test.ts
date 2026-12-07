@@ -53,11 +53,18 @@ describe(`Japanese (Shift_JIS) against haven`, () => {
     }
   });
 
-  it("the files haven wrote declare UTF-8, so by default the declaration wins (as in haven): broken text", () => {
+  it("the files haven wrote declare UTF-8 whatever their bytes: beyond haven, strings that are not UTF-8 are read in the encoding they fit, with a warning", () => {
     const r = readSav(bytes("sjis.sav"));
-    expect(r.encoding).toBe("utf-8");
-    expect(r.data.txt![0]).not.toBe("日本語");
-    expect(r.warnings).toEqual(["the file declares UTF-8 but its strings are not valid UTF-8; encoding: \"auto\" (or \"CP932\" for Shift_JIS) reads them in the encoding they fit"]);
+    same(r, fixture.cases.find((x) => x.path === "sjis.sav")!);
+    expect(r.encoding).toBe("shift_jis");
+    expect(r.warnings).toEqual([
+      "the file declares UTF-8 but its strings are not valid UTF-8; the encoding was found from the strings (encoding: \"UTF-8\" reads them as declared)",
+      "its strings were read as Shift_JIS (they are not valid UTF-8)",
+    ]);
+    // as declared, as haven reads it: broken text
+    const asDeclared = readSav(bytes("sjis.sav"), { encoding: "UTF-8" });
+    expect(asDeclared.encoding).toBe("utf-8");
+    expect(asDeclared.data.txt![0]).not.toBe("日本語");
   });
 
   it("a .sas7bdat that declares no encoding (character set code 0) is read as Shift_JIS by default", () => {

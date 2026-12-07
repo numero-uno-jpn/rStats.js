@@ -12,7 +12,7 @@ import { compareCodePoints, type DataFrame } from "../models/modelFrame.js";
 import { levelText } from "../internal/levels.js";
 import { reported } from "../internal/warnings.js";
 import type { BinaryBufferInput } from "./binary.js";
-import { bytesOf, detectEncoding, encodingLabel } from "./encoding.js";
+import { bytesOf, chooseEncoding, encodingLabel, encodingName } from "./encoding.js";
 import { decodeIbmHexFloat } from "./ibm-hex-float.js";
 import { readSas7bdat } from "./sas7bdat.js";
 import { readXptV5 } from "./sas-xpt-v5.js";
@@ -154,9 +154,11 @@ export interface ReadSpssOptions extends ReadDataFileOptions {
 export interface ReadSavOptions extends ReadSpssOptions {
   /**
    * The character encoding of the strings (haven's `encoding`): R's and iconv's names ("UTF-8", "CP932", "SJIS",
-   * "EUC-JP", "latin1") or TextDecoder's ("shift_jis", "windows-1252", ...), or `"auto"`: UTF-8 or Shift_JIS as the
-   * strings' bytes are valid in (else windows-1252), whatever the file declares. By default the encoding the file
-   * declares, else as `"auto"` (haven: windows-1252). Not in R: the automatic choice.
+   * "EUC-JP", "latin1") or TextDecoder's ("shift_jis", "windows-1252", ...), or `"auto"`: UTF-8, Shift_JIS or EUC-JP,
+   * the one the strings' bytes fit (a few broken bytes, such as a string cut in the middle of a character, are read
+   * as U+FFFD with a warning; windows-1252 when none fits), whatever the file declares. By default the encoding the
+   * file declares, else as `"auto"` (haven: windows-1252); a file that declares UTF-8 with strings that are not (as
+   * R writes Shift_JIS strings) is read as `"auto"` too, with a warning. Not in R: the automatic choice.
    */
   encoding?: string;
 }
@@ -169,10 +171,11 @@ export interface ReadSavOptions extends ReadSpssOptions {
 export interface ReadSasOptions extends ReadDataFileOptions {
   /**
    * The character encoding of the strings (haven's `encoding` of read_sas; read_xpt has none): R's and iconv's names
-   * ("UTF-8", "CP932", "SJIS", "EUC-JP", "latin1") or TextDecoder's, or `"auto"`: UTF-8 or Shift_JIS as the strings'
-   * bytes are valid in (else windows-1252). By default the encoding a .sas7bdat file declares, else (a transport file
-   * declares none) as `"auto"`. Not in R: the automatic choice (haven reads a transport file's Shift_JIS strings as
-   * broken UTF-8).
+   * ("UTF-8", "CP932", "SJIS", "EUC-JP", "latin1") or TextDecoder's, or `"auto"`: UTF-8, Shift_JIS or EUC-JP, the one
+   * the strings' bytes fit (a few broken bytes are read as U+FFFD with a warning; windows-1252 when none fits). By
+   * default the encoding a .sas7bdat file declares, else (a transport file declares none) as `"auto"`; a file that
+   * declares UTF-8 with strings that are not is read as `"auto"` too, with a warning. Not in R: the automatic choice
+   * (haven reads a transport file's Shift_JIS strings as broken UTF-8).
    */
   encoding?: string;
 }
@@ -372,7 +375,7 @@ function askedEncoding(e: unknown, fn: string): string | undefined {
  * The columns (and the file's label) read again in the encoding their bytes fit: they were read as windows-1252
  * (each byte one character), so their bytes are had back and decoded as UTF-8 or Shift_JIS (src/io/encoding.ts)
  */
-function redecode(cols: RawColumn[], label: string, warnings: string[]): { cols: RawColumn[]; label: string; encoding: string } {
+function redecode(cols: RawColumn[], label: string, warnings: string[], declaredWrong = false): { cols: RawColumn[]; label: string; encoding: string } {
   const strs: string[] = [label];
   for (const c of cols) {
     strs.push(c.name, c.label);
@@ -387,12 +390,19 @@ function redecode(cols: RawColumn[], label: string, warnings: string[]): { cols:
   const wide = strs.filter((t) => /[^\x00-\x7f]/.test(t)).map(bytesOf);
   if (wide.length === 0) return { cols, label, encoding: "utf-8" };
   if (wide.some((b) => b === null)) return { cols, label, encoding: "windows-1252" };
-  const enc = detectEncoding(wide as Uint8Array[]);
+  const { encoding: enc, invalid, ambiguous } = chooseEncoding(wide as Uint8Array[]);
   if (enc === "windows-1252") {
-    warnings.push("the strings are neither valid UTF-8 nor valid Shift_JIS; they were read as windows-1252");
+    warnings.push("the strings are not UTF-8, Shift_JIS or EUC-JP (too many bytes invalid in each); they were read as windows-1252");
     return { cols, label, encoding: enc };
   }
-  if (enc === "shift_jis") warnings.push("the file does not declare its character encoding; its strings were read as Shift_JIS (they are not valid UTF-8)");
+  if (ambiguous) warnings.push("the strings were read as UTF-8, but they have no Japanese as UTF-8 and are also valid Shift_JIS: give encoding: \"CP932\" if they look garbled");
+  const why = declaredWrong ? "" : "the file does not declare its character encoding; ";
+  if (invalid === 0 && enc === "shift_jis") warnings.push(`${why}its strings were read as Shift_JIS (they are not valid UTF-8)`);
+  if (invalid === 0 && enc === "euc-jp") warnings.push(`${why}its strings were read as EUC-JP (they are neither valid UTF-8 nor valid Shift_JIS)`);
+  // (beyond haven: a string cut in the middle of a character, or a broken byte, does not spoil the others)
+  if (invalid > 0) {
+    warnings.push(`the strings were read as ${encodingName(enc)}, the encoding they fit best; ${invalid} ${invalid === 1 ? "sequence is" : "sequences are"} not valid in it: read as "\ufffd"`);
+  }
   const dec = new TextDecoder(enc);
   const re = (t: string): string => (/[^\x00-\x7f]/.test(t) ? dec.decode(bytesOf(t)!) : t);
   const out = cols.map((c) => ({
@@ -407,16 +417,16 @@ function redecode(cols: RawColumn[], label: string, warnings: string[]): { cols:
 }
 
 /**
- * A warning when strings read as UTF-8 (the file's declaration) are not valid UTF-8 (U+FFFD in them): a file whose
- * declaration is wrong, as one written by R from Shift_JIS strings
+ * Whether strings read as UTF-8 (the file's declaration) are not valid UTF-8 (U+FFFD in them): a file whose
+ * declaration is wrong, as one written by R from Shift_JIS strings. Such a file is read again as one that declares
+ * nothing (beyond haven, which gives the broken strings)
  */
-function brokenUtf8(cols: RawColumn[], encoding: string, warnings: string[]): void {
-  if (encoding !== "utf-8") return;
+function brokenUtf8(cols: RawColumn[], encoding: string): boolean {
+  if (encoding !== "utf-8") return false;
   const bad = (t: unknown) => typeof t === "string" && t.includes("\ufffd");
-  if (cols.some((c) => bad(c.name) || bad(c.label) || c.values.some(bad) || (c.valueLabels ?? []).some((l) => bad(l.label) || bad(l.value)))) {
-    warnings.push("the file declares UTF-8 but its strings are not valid UTF-8; encoding: \"auto\" (or \"CP932\" for Shift_JIS) reads them in the encoding they fit");
-  }
+  return cols.some((c) => bad(c.name) || bad(c.label) || c.values.some(bad) || (c.valueLabels ?? []).some((l) => bad(l.label) || bad(l.value)));
 }
+const WRONG_UTF8 = "the file declares UTF-8 but its strings are not valid UTF-8; the encoding was found from the strings (encoding: \"UTF-8\" reads them as declared)";
 
 function isBytes(x: unknown): x is FileBytes {
   return x instanceof ArrayBuffer || ArrayBuffer.isView(x);
@@ -447,9 +457,25 @@ export function readSas(bytes: FileBytes, options: ReadSasOptions = {}): DataFil
   checkBytes(bytes, "readSas");
   const asked = askedEncoding(options.encoding, "readSas");
   let r = readSas7bdat(bytes as BinaryBufferInput, asked === undefined || asked === "auto" ? {} : { encoding: asked });
-  const auto = asked === "auto" || (asked === undefined && !r.metadata.encodingDeclared);
+  let auto = asked === "auto" || (asked === undefined && !r.metadata.encodingDeclared);
   if (auto && r.metadata.encoding !== "windows-1252") r = readSas7bdat(bytes as BinaryBufferInput, { encoding: "windows-1252" });
-  const cols0: RawColumn[] = r.metadata.variables.map((v) => {
+  const warnings: string[] = [];
+  let cols0 = sasColumns(r);
+  const wrong = !auto && asked === undefined && brokenUtf8(cols0, r.metadata.encoding);
+  if (wrong) {
+    warnings.push(WRONG_UTF8);
+    auto = true;
+    r = readSas7bdat(bytes as BinaryBufferInput, { encoding: "windows-1252" });
+    cols0 = sasColumns(r);
+  }
+  const { cols, label, encoding } = auto ? redecode(cols0, r.metadata.fileLabel, warnings, wrong)
+    : { cols: cols0, label: r.metadata.fileLabel, encoding: r.metadata.encoding };
+  return finish("readSas", cols, r.nrow, label, options, warnings, encoding);
+}
+
+/** The columns of a .sas7bdat file as read */
+function sasColumns(r: ReturnType<typeof readSas7bdat>): RawColumn[] {
+  return r.metadata.variables.map((v) => {
     // "DATE9." -> DATE, 9, no decimals; "COMMA10.2" -> COMMA, 10, 2
     const m = /^(.*?)(\d*)(?:\.(\d*))?$/.exec(v.format)!;
     const type: FileVariableType = v.type === "string" ? "character" : sasType(m[1]!);
@@ -459,11 +485,6 @@ export function readSas(bytes: FileBytes, options: ReadSasOptions = {}): DataFil
       values: r.columns[v.name]!.map((x) => sasValue(x, type)),
     };
   });
-  const warnings: string[] = [];
-  const { cols, label, encoding } = auto ? redecode(cols0, r.metadata.fileLabel, warnings)
-    : { cols: cols0, label: r.metadata.fileLabel, encoding: r.metadata.encoding };
-  if (!auto && asked === undefined) brokenUtf8(cols, encoding, warnings);
-  return finish("readSas", cols, r.nrow, label, options, warnings, encoding);
 }
 
 /**
@@ -563,13 +584,19 @@ export function readSav(bytes: FileBytes, options: ReadSavOptions = {}): DataFil
     keepUserMissing: options.userNa === true, ...(encoding === undefined ? {} : { encoding }),
   });
   let r = read(asked === undefined || asked === "auto" ? undefined : asked);
-  const auto = asked === "auto" || (asked === undefined && !r.metadata.encodingDeclared);
+  let auto = asked === "auto" || (asked === undefined && !r.metadata.encodingDeclared);
   if (auto && r.metadata.encoding !== "windows-1252") r = read("windows-1252");
   const warnings: string[] = [];
-  const cols0 = spssColumns(r.metadata.variables, r.columns);
-  const { cols, label, encoding } = auto ? redecode(cols0, r.metadata.fileLabel, warnings)
+  let cols0 = spssColumns(r.metadata.variables, r.columns);
+  const wrong = !auto && asked === undefined && brokenUtf8(cols0, r.metadata.encoding);
+  if (wrong) {
+    warnings.push(WRONG_UTF8);
+    auto = true;
+    r = read("windows-1252");
+    cols0 = spssColumns(r.metadata.variables, r.columns);
+  }
+  const { cols, label, encoding } = auto ? redecode(cols0, r.metadata.fileLabel, warnings, wrong)
     : { cols: cols0, label: r.metadata.fileLabel, encoding: r.metadata.encoding };
-  if (!auto && asked === undefined) brokenUtf8(cols, encoding, warnings);
   return finish("readSav", cols, r.nrow, label, options, warnings, encoding);
 }
 

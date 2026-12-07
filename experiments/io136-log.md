@@ -246,3 +246,35 @@ checked by a designed probe; nothing taken from R's sources):
 Differences: D1379 (repeated names with checkNames false), D1380 (rowNames below 1), D1381 (complex as text), D1382
 (Japanese bytes). After the fixes the arrays were made again from the factors (the machine's groups unchanged) and
 run again: 986 cases agree but for the two known ones; every pair and triple covered.
+
+## 12. Japanese text and broken text beyond R (2026-12-07; the user's request: as user-friendly as possible)
+
+The user asked whether the automatic choice of UTF-8 or Shift_JIS can fail, and whether slightly broken data are read
+anyway; the readers should be a superset of R ("上位互換"). Probes on the first version (all-or-nothing: valid UTF-8,
+else valid Shift_JIS, else windows-1252) showed four failures: a UTF-8 CSV with one broken byte came out entirely as
+windows-1252 (all Japanese garbled); a short Shift_JIS text of half-width katakana ("ﾃｽ", C3 BD) is valid UTF-8 and
+came out as "ý" without a warning; EUC-JP was taken for Shift_JIS (half-width katakana); with `encoding` given, broken
+bytes became U+FFFD silently. And R's strictness on broken CSV (an error for a short line without fill; no data for a
+quote left open in the first lines) was copied. The user's decisions: rescue by default (`strict: true` for R), and
+the whole of the encoding work in 1.36.0.
+
+- `src/io/encoding.ts` `chooseEncoding`: for UTF-8, Shift_JIS and EUC-JP, the sequences invalid in each (non-fatal
+  TextDecoder, U+FFFD counted, a literal EF BF BD aside), the characters beyond ASCII, of them kana/kanji/full-width
+  forms and half-width katakana. Valid UTF-8 wins (ambiguous, with a warning, when it has no Japanese, at most 10
+  characters beyond ASCII, and is valid Shift_JIS of Japanese and half-width katakana: a run of half-width katakana is
+  valid UTF-8 only when it alternates C2-DF and A1-BF, so a longer text, "éééé", is surely UTF-8; the first rule had
+  no length limit and flagged haven's long32 file of "é", fuzz1351-io-haven read_xpt#300); else valid Shift_JIS or
+  EUC-JP (more kana and kanji wins, Shift_JIS on a tie); else the fewest invalid sequences when they are at most a
+  fifth of the characters beyond ASCII (broken bytes as U+FFFD, a warning with their lines); else windows-1252.
+- haven's side: the same choice for the strings; a file that declares UTF-8 with strings that are not (R writes such
+  .sav files from Shift_JIS strings) is read as "auto" with a warning (haven reads it as declared, broken).
+- `src/io/delim.ts`, `strict` (default false): a quote never closed is read as a character (each one, retokenizing);
+  a short line without fill is filled; a longer line adds columns V<j> (R wraps it); more fields than names in the
+  first lines name the others V<j> (R: "more columns than column names"); a value not of its colClasses is NA; missing
+  row names are "NA", repeated ones made unique. Each with a warning naming the lines (the tokenizer now records each
+  record's line). Text that R reads without trouble is the same either way: test/io/delim.test.ts and the covering
+  arrays run with strict: true and still agree with R; test/io/delimRescue.test.ts checks the rescue and the encodings.
+- Coverage: `strict` is exempt (rStats.js's own), with its pairs (as `dates` was); the machine's group [flush, strict]
+  removed (groupsEdited).
+
+Differences: D1378 and D1382 rewritten, D1383 (the rescue, design).

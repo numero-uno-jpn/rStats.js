@@ -376,8 +376,8 @@
       },
       "version": "1.36.0",
       "text": {
-        "en": "- **readSas, readXpt, readSav** (Japanese text): a file that does not declare its character encoding (every transport\n  file; an SPSS or SAS file without the record) is read as UTF-8 or Shift_JIS as its strings' bytes are valid in, with a\n  warning when Shift_JIS; `encoding: \"auto\"` does the same whatever the file declares; `encoding` also takes R's and\n  iconv's names (\"CP932\", \"SJIS\", \"EUC-JP\", \"latin1\"); a file that declares UTF-8 with strings that are not gets a\n  warning; the result gives the encoding used. haven's read_xpt has no encoding (Shift_JIS strings come out as broken\n  UTF-8), and haven reads an undeclared SPSS or SAS file as windows-1252.",
-        "ja": "- **readSas・readXpt・readSav** (日本語): 文字コードを宣言しないファイル (transport ファイルはすべて、記録のない SPSS・SAS の\n  ファイル) は、文字列のバイトが正しく読めるほうの UTF-8 か Shift_JIS で読み、Shift_JIS のときは警告します。`encoding: \"auto\"` は\n  宣言にかかわらず同じことをします。`encoding` は R・iconv の名前 (\"CP932\"・\"SJIS\"・\"EUC-JP\"・\"latin1\") も受けます。UTF-8 と宣言して\n  いるのに文字列が UTF-8 でないファイルには警告します。結果は使った文字コードを返します。haven の read_xpt には encoding がなく\n  (Shift_JIS の文字列は壊れた UTF-8 になります)、haven は宣言のない SPSS・SAS のファイルを windows-1252 で読みます。"
+        "en": "- **readSas, readXpt, readSav** (Japanese text): a file that does not declare its character encoding (every transport\n  file; an SPSS or SAS file without the record) is read as UTF-8, Shift_JIS or EUC-JP, the one its strings' bytes fit,\n  with a warning when not UTF-8; a few broken bytes (a string cut in the middle of a character) are read as U+FFFD\n  with a warning, the other strings as they are; `encoding: \"auto\"` does the same whatever the file declares;\n  `encoding` also takes R's and iconv's names (\"CP932\", \"SJIS\", \"EUC-JP\", \"latin1\"); a file that declares UTF-8 with\n  strings that are not (R writes such files from Shift_JIS strings) is read as `\"auto\"`, with a warning\n  (`encoding: \"UTF-8\"` reads it as declared); the result gives the encoding used. haven's read_xpt has no encoding\n  (Shift_JIS strings come out as broken UTF-8), haven reads an undeclared SPSS or SAS file as windows-1252, and a\n  wrong declaration as declared.",
+        "ja": "- **readSas・readXpt・readSav** (日本語): 文字コードを宣言しないファイル (transport ファイルはすべて、記録のない SPSS・SAS の\n  ファイル) は、文字列のバイトが合う UTF-8・Shift_JIS・EUC-JP のどれかで読み、UTF-8 でないときは警告します。少しの壊れたバイト\n  (文字の途中で切れた文字列など) は U+FFFD として警告し、ほかの文字列はそのまま読みます。`encoding: \"auto\"` は宣言にかかわらず\n  同じことをします。`encoding` は R・iconv の名前 (\"CP932\"・\"SJIS\"・\"EUC-JP\"・\"latin1\") も受けます。UTF-8 と宣言しているのに\n  文字列が UTF-8 でないファイル (R が Shift_JIS の文字列から書くもの) は `\"auto\"` で読み、警告します (`encoding: \"UTF-8\"` で\n  宣言どおりに読めます)。結果は使った文字コードを返します。haven の read_xpt には encoding がなく (Shift_JIS の文字列は壊れた\n  UTF-8 になります)、haven は宣言のない SPSS・SAS のファイルを windows-1252 で、誤った宣言は宣言どおりに読みます。"
       },
       "functions": [
         "readSas",
@@ -600,8 +600,8 @@
       },
       "version": "1.36.0",
       "text": {
-        "en": "- **readTable, readCsv, readCsv2, readDelim, readDelim2** (Japanese text): the text may be given as bytes; without\n  `encoding` they are read as UTF-8 when valid, else as Shift_JIS (Windows-31J) when valid, with a warning, else as\n  windows-1252; `encoding` takes R's and iconv's names (\"CP932\", \"SJIS\", \"EUC-JP\", \"latin1\"); the result gives the\n  encoding used. R without `fileEncoding` reads the bytes in the locale's encoding: Shift_JIS in a UTF-8 locale stops\n  with \"invalid multibyte string\" (R 4.6.2).",
-        "ja": "- **readTable・readCsv・readCsv2・readDelim・readDelim2** (日本語): テキストはバイト列でも渡せます。`encoding` がなければ、UTF-8 として\n  正しければ UTF-8、Shift_JIS (Windows-31J) として正しければ Shift_JIS で読んで警告し、どちらでもなければ windows-1252 で読みます。\n  `encoding` は R・iconv の名前 (\"CP932\"・\"SJIS\"・\"EUC-JP\"・\"latin1\") も受けます。結果は使った文字コードを返します。R は\n  `fileEncoding` がなければロケールの文字コードで読み、UTF-8 のロケールでは Shift_JIS のファイルが \"invalid multibyte string\" で\n  止まります (R 4.6.2)。"
+        "en": "- **readTable, readCsv, readCsv2, readDelim, readDelim2** (Japanese text): the text may be given as bytes; without\n  `encoding` they are read as UTF-8, Shift_JIS (Windows-31J) or EUC-JP, the one they fit, with a warning when not\n  UTF-8; a few broken bytes are read as U+FFFD with a warning naming their lines, the rest as it is; a short text that\n  is valid both as UTF-8 and as Shift_JIS (half-width katakana) is read as UTF-8 with a warning; text that fits none\n  is read as windows-1252; with `encoding` given, broken bytes are U+FFFD with a warning; `encoding` takes R's and\n  iconv's names (\"CP932\", \"SJIS\", \"EUC-JP\", \"latin1\"); the result gives the encoding used. R without `fileEncoding`\n  reads the bytes in the locale's encoding: Shift_JIS in a UTF-8 locale stops with \"invalid multibyte string\" (R\n  4.6.2).",
+        "ja": "- **readTable・readCsv・readCsv2・readDelim・readDelim2** (日本語): テキストはバイト列でも渡せます。`encoding` がなければ、合う\n  UTF-8・Shift_JIS (Windows-31J)・EUC-JP のどれかで読み、UTF-8 でないときは警告します。少しの壊れたバイトは U+FFFD として\n  その行を警告で示し、残りはそのまま読みます。UTF-8 としても Shift_JIS としても正しい短いテキスト (半角カナ) は UTF-8 で読んで\n  警告します。どれにも合わないテキストは windows-1252 で読みます。`encoding` を与えたときも、壊れたバイトは U+FFFD として\n  警告します。`encoding` は R・iconv の名前 (\"CP932\"・\"SJIS\"・\"EUC-JP\"・\"latin1\") も受けます。結果は使った文字コードを\n  返します。R は `fileEncoding` がなければロケールの文字コードで読み、UTF-8 のロケールでは Shift_JIS のファイルが\n  \"invalid multibyte string\" で止まります (R 4.6.2)。"
       },
       "functions": [
         "readTable",
@@ -641,8 +641,66 @@
       "tags": [
         "area:data-files",
         "pkg:base-r",
-        "topic:output",
-        "topic:r-version"
+        "topic:output"
+      ]
+    },
+    {
+      "id": "D1383",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Reading data files (1.36.0)"
+        ],
+        "ja": [
+          "データファイルの読み込み (1.36.0)"
+        ]
+      },
+      "version": "1.36.0",
+      "text": {
+        "en": "- **readTable, readCsv, readCsv2, readDelim, readDelim2** (broken text): by default broken text is read as far as it\n  goes, with a warning naming the lines, where R stops or loses data: a quote that is never closed is read as a\n  character (R: no data when it is in the first lines, else the rest of the text in one field); a short line without\n  `fill` is filled (R: \"line N did not have K elements\"); a line with more fields than the columns adds columns named\n  V and their position (R wraps it into the next row, or stops), as do more fields than names in the first lines (R:\n  \"more columns than column names\"); a value not of its `colClasses` is missing (R: \"scan() expected ...\"); missing\n  row names are \"NA\" and repeated ones are made unique as make.unique does (R: an error). `strict: true` gives R's\n  behaviour; text that R reads without such trouble is read the same either way (the comparisons with R use\n  `strict: true`).",
+        "ja": "- **readTable・readCsv・readCsv2・readDelim・readDelim2** (壊れたテキスト): 既定では、R が止まるかデータを失う所で、壊れた\n  テキストを読めるだけ読み、その行を警告で示します。閉じない引用符は文字として読みます (R: 最初の数行にあればデータなし、\n  それより後なら残りのテキストが 1 つの欄に入ります)。`fill` のない短い行は埋めます (R: \"line N did not have K elements\")。\n  列より欄の多い行は V と位置の名前の列を足します (R は次の行に折り返すか止まります)。最初の数行で名前より欄が多いときも\n  同じです (R: \"more columns than column names\")。`colClasses` に合わない値は欠測にします (R: \"scan() expected ...\")。欠けた\n  行名は \"NA\" に、重なった行名は make.unique と同じく一意にします (R: エラー)。`strict: true` で R と同じ動きになります。\n  R が問題なく読むテキストはどちらでも同じ結果です (R との照合は `strict: true` で行います)。"
+      },
+      "functions": [
+        "readTable",
+        "readCsv",
+        "readCsv2",
+        "readDelim",
+        "readDelim2"
+      ],
+      "rFunctions": [
+        "utils::read.table()",
+        "utils::read.csv()",
+        "utils::read.csv2()",
+        "utils::read.delim()",
+        "utils::read.delim2()"
+      ],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/io136-log.md"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-07"
+      },
+      "notes": "",
+      "tags": [
+        "area:data-files",
+        "pkg:base-r",
+        "topic:interface",
+        "topic:missing",
+        "topic:output"
       ]
     }
   ]

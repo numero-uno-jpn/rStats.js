@@ -16,8 +16,9 @@ const READERS: Record<string, (i: Uint8Array, o: ReadTableOptions) => ReadTableR
 };
 const camel = (k: string) => k.replace(/[._]([a-z])/g, (_, c: string) => c.toUpperCase());
 
+/** R's options as the readers take them, with strict: true (R's behaviour on broken text; the default reads it as far as it goes) */
 function options(o: Case["options"]): ReadTableOptions {
-  const out: Record<string, unknown> = {};
+  const out: Record<string, unknown> = { strict: true };
   if (Array.isArray(o)) return out;
   for (const [k, v] of Object.entries(o)) {
     if (k === "noquote") out.quote = "";

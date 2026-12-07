@@ -137,6 +137,31 @@
       "reason": "rStats.js's own option (no counterpart in R: haven and readxl return R's Date, POSIXct and hms classes, which JavaScript has not): the numbers it gives by default are R's internal numbers of those classes, which the comparisons check; the ISO strings are checked in test/io/io136.test.ts"
     },
     {
+      "fn": "readTable",
+      "key": "strict",
+      "reason": "rStats.js's own option (no counterpart in R): strict: true is R's behaviour on broken text, which the comparisons use on every case; the default reads broken text as far as it goes where R stops or loses data, checked in test/io/delimRescue.test.ts (1.36.0, D1383)"
+    },
+    {
+      "fn": "readCsv",
+      "key": "strict",
+      "reason": "rStats.js's own option (no counterpart in R): strict: true is R's behaviour on broken text, which the comparisons use on every case; the default reads broken text as far as it goes where R stops or loses data, checked in test/io/delimRescue.test.ts (1.36.0, D1383)"
+    },
+    {
+      "fn": "readCsv2",
+      "key": "strict",
+      "reason": "rStats.js's own option (no counterpart in R): strict: true is R's behaviour on broken text, which the comparisons use on every case; the default reads broken text as far as it goes where R stops or loses data, checked in test/io/delimRescue.test.ts (1.36.0, D1383)"
+    },
+    {
+      "fn": "readDelim",
+      "key": "strict",
+      "reason": "rStats.js's own option (no counterpart in R): strict: true is R's behaviour on broken text, which the comparisons use on every case; the default reads broken text as far as it goes where R stops or loses data, checked in test/io/delimRescue.test.ts (1.36.0, D1383)"
+    },
+    {
+      "fn": "readDelim2",
+      "key": "strict",
+      "reason": "rStats.js's own option (no counterpart in R): strict: true is R's behaviour on broken text, which the comparisons use on every case; the default reads broken text as far as it goes where R stops or loses data, checked in test/io/delimRescue.test.ts (1.36.0, D1383)"
+    },
+    {
       "fn": "readXpt",
       "key": "encoding",
       "reason": "rStats.js's own option: haven's read_xpt has no encoding argument (read_sas and read_sav have one, compared); the decoding itself is readSas's and readSav's, which the comparisons reach"
@@ -3442,6 +3467,846 @@
         "nMax": "*"
       },
       "reason": "encoding is rStats.js's own for readXpt (exempt above)"
+    },
+    {
+      "fn": "readTable",
+      "levels": {
+        "strict": "*",
+        "header": "*"
+      },
+      "reason": "strict is rStats.js's own (exempt above): its pairs have nothing in R to compare with; the comparisons use strict: true on every case"
+    },
+    {
+      "fn": "readTable",
+      "levels": {
+        "strict": "*",
+        "sep": "*"
+      },
+      "reason": "strict is rStats.js's own (exempt above): its pairs have nothing in R to compare with; the comparisons use strict: true on every case"
+    },
+    {
+      "fn": "readTable",
+      "levels": {
+        "strict": "*",
+        "quote": "*"
+      },
+      "reason": "strict is rStats.js's own (exempt above): its pairs have nothing in R to compare with; the comparisons use strict: true on every case"
+    },
+    {
+      "fn": "readTable",
+      "levels": {
+        "strict": "*",
+        "dec": "*"
+      },
+      "reason": "strict is rStats.js's own (exempt above): its pairs have nothing in R to compare with; the comparisons use strict: true on every case"
+    },
+    {
+      "fn": "readTable",
+      "levels": {
+        "strict": "*",
+        "numerals": "*"
+      },
+      "reason": "strict is rStats.js's own (exempt above): its pairs have nothing in R to compare with; the comparisons use strict: true on every case"
+    },
+    {
+      "fn": "readTable",
+      "levels": {
+        "strict": "*",
+        "rowNames": "*"
+      },
+      "reason": "strict is rStats.js's own (exempt above): its pairs have nothing in R to compare with; the comparisons use strict: true on every case"
+    },
+    {
+      "fn": "readTable",
+      "levels": {
+        "strict": "*",
+        "colNames": "*"
+      },
+      "reason": "strict is rStats.js's own (exempt above): its pairs have nothing in R to compare with; the comparisons use strict: true on every case"
+    },
+    {
+      "fn": "readTable",
+      "levels": {
+        "strict": "*",
+        "naStrings": "*"
+      },
+      "reason": "strict is rStats.js's own (exempt above): its pairs have nothing in R to compare with; the comparisons use strict: true on every case"
+    },
+    {
+      "fn": "readTable",
+      "levels": {
+        "strict": "*",
+        "colClasses": "*"
+      },
+      "reason": "strict is rStats.js's own (exempt above): its pairs have nothing in R to compare with; the comparisons use strict: true on every case"
+    },
+    {
+      "fn": "readTable",
+      "levels": {
+        "strict": "*",
+        "nrows": "*"
+      },
+      "reason": "strict is rStats.js's own (exempt above): its pairs have nothing in R to compare with; the comparisons use strict: true on every case"
+    },
+    {
+      "fn": "readTable",
+      "levels": {
+        "strict": "*",
+        "skip": "*"
+      },
+      "reason": "strict is rStats.js's own (exempt above): its pairs have nothing in R to compare with; the comparisons use strict: true on every case"
+    },
+    {
+      "fn": "readTable",
+      "levels": {
+        "strict": "*",
+        "checkNames": "*"
+      },
+      "reason": "strict is rStats.js's own (exempt above): its pairs have nothing in R to compare with; the comparisons use strict: true on every case"
+    },
+    {
+      "fn": "readTable",
+      "levels": {
+        "strict": "*",
+        "fill": "*"
+      },
+      "reason": "strict is rStats.js's own (exempt above): its pairs have nothing in R to compare with; the comparisons use strict: true on every case"
+    },
+    {
+      "fn": "readTable",
+      "levels": {
+        "strict": "*",
+        "stripWhite": "*"
+      },
+      "reason": "strict is rStats.js's own (exempt above): its pairs have nothing in R to compare with; the comparisons use strict: true on every case"
+    },
+    {
+      "fn": "readTable",
+      "levels": {
+        "strict": "*",
+        "blankLinesSkip": "*"
+      },
+      "reason": "strict is rStats.js's own (exempt above): its pairs have nothing in R to compare with; the comparisons use strict: true on every case"
+    },
+    {
+      "fn": "readTable",
+      "levels": {
+        "strict": "*",
+        "commentChar": "*"
+      },
+      "reason": "strict is rStats.js's own (exempt above): its pairs have nothing in R to compare with; the comparisons use strict: true on every case"
+    },
+    {
+      "fn": "readTable",
+      "levels": {
+        "strict": "*",
+        "allowEscapes": "*"
+      },
+      "reason": "strict is rStats.js's own (exempt above): its pairs have nothing in R to compare with; the comparisons use strict: true on every case"
+    },
+    {
+      "fn": "readTable",
+      "levels": {
+        "strict": "*",
+        "flush": "*"
+      },
+      "reason": "strict is rStats.js's own (exempt above): its pairs have nothing in R to compare with; the comparisons use strict: true on every case"
+    },
+    {
+      "fn": "readTable",
+      "levels": {
+        "strict": "*",
+        "stringsAsFactors": "*"
+      },
+      "reason": "strict is rStats.js's own (exempt above): its pairs have nothing in R to compare with; the comparisons use strict: true on every case"
+    },
+    {
+      "fn": "readTable",
+      "levels": {
+        "strict": "*",
+        "tryLogical": "*"
+      },
+      "reason": "strict is rStats.js's own (exempt above): its pairs have nothing in R to compare with; the comparisons use strict: true on every case"
+    },
+    {
+      "fn": "readTable",
+      "levels": {
+        "strict": "*",
+        "encoding": "*"
+      },
+      "reason": "strict is rStats.js's own (exempt above): its pairs have nothing in R to compare with; the comparisons use strict: true on every case"
+    },
+    {
+      "fn": "readCsv",
+      "levels": {
+        "strict": "*",
+        "header": "*"
+      },
+      "reason": "strict is rStats.js's own (exempt above): its pairs have nothing in R to compare with; the comparisons use strict: true on every case"
+    },
+    {
+      "fn": "readCsv",
+      "levels": {
+        "strict": "*",
+        "sep": "*"
+      },
+      "reason": "strict is rStats.js's own (exempt above): its pairs have nothing in R to compare with; the comparisons use strict: true on every case"
+    },
+    {
+      "fn": "readCsv",
+      "levels": {
+        "strict": "*",
+        "quote": "*"
+      },
+      "reason": "strict is rStats.js's own (exempt above): its pairs have nothing in R to compare with; the comparisons use strict: true on every case"
+    },
+    {
+      "fn": "readCsv",
+      "levels": {
+        "strict": "*",
+        "dec": "*"
+      },
+      "reason": "strict is rStats.js's own (exempt above): its pairs have nothing in R to compare with; the comparisons use strict: true on every case"
+    },
+    {
+      "fn": "readCsv",
+      "levels": {
+        "strict": "*",
+        "numerals": "*"
+      },
+      "reason": "strict is rStats.js's own (exempt above): its pairs have nothing in R to compare with; the comparisons use strict: true on every case"
+    },
+    {
+      "fn": "readCsv",
+      "levels": {
+        "strict": "*",
+        "rowNames": "*"
+      },
+      "reason": "strict is rStats.js's own (exempt above): its pairs have nothing in R to compare with; the comparisons use strict: true on every case"
+    },
+    {
+      "fn": "readCsv",
+      "levels": {
+        "strict": "*",
+        "colNames": "*"
+      },
+      "reason": "strict is rStats.js's own (exempt above): its pairs have nothing in R to compare with; the comparisons use strict: true on every case"
+    },
+    {
+      "fn": "readCsv",
+      "levels": {
+        "strict": "*",
+        "naStrings": "*"
+      },
+      "reason": "strict is rStats.js's own (exempt above): its pairs have nothing in R to compare with; the comparisons use strict: true on every case"
+    },
+    {
+      "fn": "readCsv",
+      "levels": {
+        "strict": "*",
+        "colClasses": "*"
+      },
+      "reason": "strict is rStats.js's own (exempt above): its pairs have nothing in R to compare with; the comparisons use strict: true on every case"
+    },
+    {
+      "fn": "readCsv",
+      "levels": {
+        "strict": "*",
+        "nrows": "*"
+      },
+      "reason": "strict is rStats.js's own (exempt above): its pairs have nothing in R to compare with; the comparisons use strict: true on every case"
+    },
+    {
+      "fn": "readCsv",
+      "levels": {
+        "strict": "*",
+        "skip": "*"
+      },
+      "reason": "strict is rStats.js's own (exempt above): its pairs have nothing in R to compare with; the comparisons use strict: true on every case"
+    },
+    {
+      "fn": "readCsv",
+      "levels": {
+        "strict": "*",
+        "checkNames": "*"
+      },
+      "reason": "strict is rStats.js's own (exempt above): its pairs have nothing in R to compare with; the comparisons use strict: true on every case"
+    },
+    {
+      "fn": "readCsv",
+      "levels": {
+        "strict": "*",
+        "fill": "*"
+      },
+      "reason": "strict is rStats.js's own (exempt above): its pairs have nothing in R to compare with; the comparisons use strict: true on every case"
+    },
+    {
+      "fn": "readCsv",
+      "levels": {
+        "strict": "*",
+        "stripWhite": "*"
+      },
+      "reason": "strict is rStats.js's own (exempt above): its pairs have nothing in R to compare with; the comparisons use strict: true on every case"
+    },
+    {
+      "fn": "readCsv",
+      "levels": {
+        "strict": "*",
+        "blankLinesSkip": "*"
+      },
+      "reason": "strict is rStats.js's own (exempt above): its pairs have nothing in R to compare with; the comparisons use strict: true on every case"
+    },
+    {
+      "fn": "readCsv",
+      "levels": {
+        "strict": "*",
+        "commentChar": "*"
+      },
+      "reason": "strict is rStats.js's own (exempt above): its pairs have nothing in R to compare with; the comparisons use strict: true on every case"
+    },
+    {
+      "fn": "readCsv",
+      "levels": {
+        "strict": "*",
+        "allowEscapes": "*"
+      },
+      "reason": "strict is rStats.js's own (exempt above): its pairs have nothing in R to compare with; the comparisons use strict: true on every case"
+    },
+    {
+      "fn": "readCsv",
+      "levels": {
+        "strict": "*",
+        "flush": "*"
+      },
+      "reason": "strict is rStats.js's own (exempt above): its pairs have nothing in R to compare with; the comparisons use strict: true on every case"
+    },
+    {
+      "fn": "readCsv",
+      "levels": {
+        "strict": "*",
+        "stringsAsFactors": "*"
+      },
+      "reason": "strict is rStats.js's own (exempt above): its pairs have nothing in R to compare with; the comparisons use strict: true on every case"
+    },
+    {
+      "fn": "readCsv",
+      "levels": {
+        "strict": "*",
+        "tryLogical": "*"
+      },
+      "reason": "strict is rStats.js's own (exempt above): its pairs have nothing in R to compare with; the comparisons use strict: true on every case"
+    },
+    {
+      "fn": "readCsv",
+      "levels": {
+        "strict": "*",
+        "encoding": "*"
+      },
+      "reason": "strict is rStats.js's own (exempt above): its pairs have nothing in R to compare with; the comparisons use strict: true on every case"
+    },
+    {
+      "fn": "readCsv2",
+      "levels": {
+        "strict": "*",
+        "header": "*"
+      },
+      "reason": "strict is rStats.js's own (exempt above): its pairs have nothing in R to compare with; the comparisons use strict: true on every case"
+    },
+    {
+      "fn": "readCsv2",
+      "levels": {
+        "strict": "*",
+        "sep": "*"
+      },
+      "reason": "strict is rStats.js's own (exempt above): its pairs have nothing in R to compare with; the comparisons use strict: true on every case"
+    },
+    {
+      "fn": "readCsv2",
+      "levels": {
+        "strict": "*",
+        "quote": "*"
+      },
+      "reason": "strict is rStats.js's own (exempt above): its pairs have nothing in R to compare with; the comparisons use strict: true on every case"
+    },
+    {
+      "fn": "readCsv2",
+      "levels": {
+        "strict": "*",
+        "dec": "*"
+      },
+      "reason": "strict is rStats.js's own (exempt above): its pairs have nothing in R to compare with; the comparisons use strict: true on every case"
+    },
+    {
+      "fn": "readCsv2",
+      "levels": {
+        "strict": "*",
+        "numerals": "*"
+      },
+      "reason": "strict is rStats.js's own (exempt above): its pairs have nothing in R to compare with; the comparisons use strict: true on every case"
+    },
+    {
+      "fn": "readCsv2",
+      "levels": {
+        "strict": "*",
+        "rowNames": "*"
+      },
+      "reason": "strict is rStats.js's own (exempt above): its pairs have nothing in R to compare with; the comparisons use strict: true on every case"
+    },
+    {
+      "fn": "readCsv2",
+      "levels": {
+        "strict": "*",
+        "colNames": "*"
+      },
+      "reason": "strict is rStats.js's own (exempt above): its pairs have nothing in R to compare with; the comparisons use strict: true on every case"
+    },
+    {
+      "fn": "readCsv2",
+      "levels": {
+        "strict": "*",
+        "naStrings": "*"
+      },
+      "reason": "strict is rStats.js's own (exempt above): its pairs have nothing in R to compare with; the comparisons use strict: true on every case"
+    },
+    {
+      "fn": "readCsv2",
+      "levels": {
+        "strict": "*",
+        "colClasses": "*"
+      },
+      "reason": "strict is rStats.js's own (exempt above): its pairs have nothing in R to compare with; the comparisons use strict: true on every case"
+    },
+    {
+      "fn": "readCsv2",
+      "levels": {
+        "strict": "*",
+        "nrows": "*"
+      },
+      "reason": "strict is rStats.js's own (exempt above): its pairs have nothing in R to compare with; the comparisons use strict: true on every case"
+    },
+    {
+      "fn": "readCsv2",
+      "levels": {
+        "strict": "*",
+        "skip": "*"
+      },
+      "reason": "strict is rStats.js's own (exempt above): its pairs have nothing in R to compare with; the comparisons use strict: true on every case"
+    },
+    {
+      "fn": "readCsv2",
+      "levels": {
+        "strict": "*",
+        "checkNames": "*"
+      },
+      "reason": "strict is rStats.js's own (exempt above): its pairs have nothing in R to compare with; the comparisons use strict: true on every case"
+    },
+    {
+      "fn": "readCsv2",
+      "levels": {
+        "strict": "*",
+        "fill": "*"
+      },
+      "reason": "strict is rStats.js's own (exempt above): its pairs have nothing in R to compare with; the comparisons use strict: true on every case"
+    },
+    {
+      "fn": "readCsv2",
+      "levels": {
+        "strict": "*",
+        "stripWhite": "*"
+      },
+      "reason": "strict is rStats.js's own (exempt above): its pairs have nothing in R to compare with; the comparisons use strict: true on every case"
+    },
+    {
+      "fn": "readCsv2",
+      "levels": {
+        "strict": "*",
+        "blankLinesSkip": "*"
+      },
+      "reason": "strict is rStats.js's own (exempt above): its pairs have nothing in R to compare with; the comparisons use strict: true on every case"
+    },
+    {
+      "fn": "readCsv2",
+      "levels": {
+        "strict": "*",
+        "commentChar": "*"
+      },
+      "reason": "strict is rStats.js's own (exempt above): its pairs have nothing in R to compare with; the comparisons use strict: true on every case"
+    },
+    {
+      "fn": "readCsv2",
+      "levels": {
+        "strict": "*",
+        "allowEscapes": "*"
+      },
+      "reason": "strict is rStats.js's own (exempt above): its pairs have nothing in R to compare with; the comparisons use strict: true on every case"
+    },
+    {
+      "fn": "readCsv2",
+      "levels": {
+        "strict": "*",
+        "flush": "*"
+      },
+      "reason": "strict is rStats.js's own (exempt above): its pairs have nothing in R to compare with; the comparisons use strict: true on every case"
+    },
+    {
+      "fn": "readCsv2",
+      "levels": {
+        "strict": "*",
+        "stringsAsFactors": "*"
+      },
+      "reason": "strict is rStats.js's own (exempt above): its pairs have nothing in R to compare with; the comparisons use strict: true on every case"
+    },
+    {
+      "fn": "readCsv2",
+      "levels": {
+        "strict": "*",
+        "tryLogical": "*"
+      },
+      "reason": "strict is rStats.js's own (exempt above): its pairs have nothing in R to compare with; the comparisons use strict: true on every case"
+    },
+    {
+      "fn": "readCsv2",
+      "levels": {
+        "strict": "*",
+        "encoding": "*"
+      },
+      "reason": "strict is rStats.js's own (exempt above): its pairs have nothing in R to compare with; the comparisons use strict: true on every case"
+    },
+    {
+      "fn": "readDelim",
+      "levels": {
+        "strict": "*",
+        "header": "*"
+      },
+      "reason": "strict is rStats.js's own (exempt above): its pairs have nothing in R to compare with; the comparisons use strict: true on every case"
+    },
+    {
+      "fn": "readDelim",
+      "levels": {
+        "strict": "*",
+        "sep": "*"
+      },
+      "reason": "strict is rStats.js's own (exempt above): its pairs have nothing in R to compare with; the comparisons use strict: true on every case"
+    },
+    {
+      "fn": "readDelim",
+      "levels": {
+        "strict": "*",
+        "quote": "*"
+      },
+      "reason": "strict is rStats.js's own (exempt above): its pairs have nothing in R to compare with; the comparisons use strict: true on every case"
+    },
+    {
+      "fn": "readDelim",
+      "levels": {
+        "strict": "*",
+        "dec": "*"
+      },
+      "reason": "strict is rStats.js's own (exempt above): its pairs have nothing in R to compare with; the comparisons use strict: true on every case"
+    },
+    {
+      "fn": "readDelim",
+      "levels": {
+        "strict": "*",
+        "numerals": "*"
+      },
+      "reason": "strict is rStats.js's own (exempt above): its pairs have nothing in R to compare with; the comparisons use strict: true on every case"
+    },
+    {
+      "fn": "readDelim",
+      "levels": {
+        "strict": "*",
+        "rowNames": "*"
+      },
+      "reason": "strict is rStats.js's own (exempt above): its pairs have nothing in R to compare with; the comparisons use strict: true on every case"
+    },
+    {
+      "fn": "readDelim",
+      "levels": {
+        "strict": "*",
+        "colNames": "*"
+      },
+      "reason": "strict is rStats.js's own (exempt above): its pairs have nothing in R to compare with; the comparisons use strict: true on every case"
+    },
+    {
+      "fn": "readDelim",
+      "levels": {
+        "strict": "*",
+        "naStrings": "*"
+      },
+      "reason": "strict is rStats.js's own (exempt above): its pairs have nothing in R to compare with; the comparisons use strict: true on every case"
+    },
+    {
+      "fn": "readDelim",
+      "levels": {
+        "strict": "*",
+        "colClasses": "*"
+      },
+      "reason": "strict is rStats.js's own (exempt above): its pairs have nothing in R to compare with; the comparisons use strict: true on every case"
+    },
+    {
+      "fn": "readDelim",
+      "levels": {
+        "strict": "*",
+        "nrows": "*"
+      },
+      "reason": "strict is rStats.js's own (exempt above): its pairs have nothing in R to compare with; the comparisons use strict: true on every case"
+    },
+    {
+      "fn": "readDelim",
+      "levels": {
+        "strict": "*",
+        "skip": "*"
+      },
+      "reason": "strict is rStats.js's own (exempt above): its pairs have nothing in R to compare with; the comparisons use strict: true on every case"
+    },
+    {
+      "fn": "readDelim",
+      "levels": {
+        "strict": "*",
+        "checkNames": "*"
+      },
+      "reason": "strict is rStats.js's own (exempt above): its pairs have nothing in R to compare with; the comparisons use strict: true on every case"
+    },
+    {
+      "fn": "readDelim",
+      "levels": {
+        "strict": "*",
+        "fill": "*"
+      },
+      "reason": "strict is rStats.js's own (exempt above): its pairs have nothing in R to compare with; the comparisons use strict: true on every case"
+    },
+    {
+      "fn": "readDelim",
+      "levels": {
+        "strict": "*",
+        "stripWhite": "*"
+      },
+      "reason": "strict is rStats.js's own (exempt above): its pairs have nothing in R to compare with; the comparisons use strict: true on every case"
+    },
+    {
+      "fn": "readDelim",
+      "levels": {
+        "strict": "*",
+        "blankLinesSkip": "*"
+      },
+      "reason": "strict is rStats.js's own (exempt above): its pairs have nothing in R to compare with; the comparisons use strict: true on every case"
+    },
+    {
+      "fn": "readDelim",
+      "levels": {
+        "strict": "*",
+        "commentChar": "*"
+      },
+      "reason": "strict is rStats.js's own (exempt above): its pairs have nothing in R to compare with; the comparisons use strict: true on every case"
+    },
+    {
+      "fn": "readDelim",
+      "levels": {
+        "strict": "*",
+        "allowEscapes": "*"
+      },
+      "reason": "strict is rStats.js's own (exempt above): its pairs have nothing in R to compare with; the comparisons use strict: true on every case"
+    },
+    {
+      "fn": "readDelim",
+      "levels": {
+        "strict": "*",
+        "flush": "*"
+      },
+      "reason": "strict is rStats.js's own (exempt above): its pairs have nothing in R to compare with; the comparisons use strict: true on every case"
+    },
+    {
+      "fn": "readDelim",
+      "levels": {
+        "strict": "*",
+        "stringsAsFactors": "*"
+      },
+      "reason": "strict is rStats.js's own (exempt above): its pairs have nothing in R to compare with; the comparisons use strict: true on every case"
+    },
+    {
+      "fn": "readDelim",
+      "levels": {
+        "strict": "*",
+        "tryLogical": "*"
+      },
+      "reason": "strict is rStats.js's own (exempt above): its pairs have nothing in R to compare with; the comparisons use strict: true on every case"
+    },
+    {
+      "fn": "readDelim",
+      "levels": {
+        "strict": "*",
+        "encoding": "*"
+      },
+      "reason": "strict is rStats.js's own (exempt above): its pairs have nothing in R to compare with; the comparisons use strict: true on every case"
+    },
+    {
+      "fn": "readDelim2",
+      "levels": {
+        "strict": "*",
+        "header": "*"
+      },
+      "reason": "strict is rStats.js's own (exempt above): its pairs have nothing in R to compare with; the comparisons use strict: true on every case"
+    },
+    {
+      "fn": "readDelim2",
+      "levels": {
+        "strict": "*",
+        "sep": "*"
+      },
+      "reason": "strict is rStats.js's own (exempt above): its pairs have nothing in R to compare with; the comparisons use strict: true on every case"
+    },
+    {
+      "fn": "readDelim2",
+      "levels": {
+        "strict": "*",
+        "quote": "*"
+      },
+      "reason": "strict is rStats.js's own (exempt above): its pairs have nothing in R to compare with; the comparisons use strict: true on every case"
+    },
+    {
+      "fn": "readDelim2",
+      "levels": {
+        "strict": "*",
+        "dec": "*"
+      },
+      "reason": "strict is rStats.js's own (exempt above): its pairs have nothing in R to compare with; the comparisons use strict: true on every case"
+    },
+    {
+      "fn": "readDelim2",
+      "levels": {
+        "strict": "*",
+        "numerals": "*"
+      },
+      "reason": "strict is rStats.js's own (exempt above): its pairs have nothing in R to compare with; the comparisons use strict: true on every case"
+    },
+    {
+      "fn": "readDelim2",
+      "levels": {
+        "strict": "*",
+        "rowNames": "*"
+      },
+      "reason": "strict is rStats.js's own (exempt above): its pairs have nothing in R to compare with; the comparisons use strict: true on every case"
+    },
+    {
+      "fn": "readDelim2",
+      "levels": {
+        "strict": "*",
+        "colNames": "*"
+      },
+      "reason": "strict is rStats.js's own (exempt above): its pairs have nothing in R to compare with; the comparisons use strict: true on every case"
+    },
+    {
+      "fn": "readDelim2",
+      "levels": {
+        "strict": "*",
+        "naStrings": "*"
+      },
+      "reason": "strict is rStats.js's own (exempt above): its pairs have nothing in R to compare with; the comparisons use strict: true on every case"
+    },
+    {
+      "fn": "readDelim2",
+      "levels": {
+        "strict": "*",
+        "colClasses": "*"
+      },
+      "reason": "strict is rStats.js's own (exempt above): its pairs have nothing in R to compare with; the comparisons use strict: true on every case"
+    },
+    {
+      "fn": "readDelim2",
+      "levels": {
+        "strict": "*",
+        "nrows": "*"
+      },
+      "reason": "strict is rStats.js's own (exempt above): its pairs have nothing in R to compare with; the comparisons use strict: true on every case"
+    },
+    {
+      "fn": "readDelim2",
+      "levels": {
+        "strict": "*",
+        "skip": "*"
+      },
+      "reason": "strict is rStats.js's own (exempt above): its pairs have nothing in R to compare with; the comparisons use strict: true on every case"
+    },
+    {
+      "fn": "readDelim2",
+      "levels": {
+        "strict": "*",
+        "checkNames": "*"
+      },
+      "reason": "strict is rStats.js's own (exempt above): its pairs have nothing in R to compare with; the comparisons use strict: true on every case"
+    },
+    {
+      "fn": "readDelim2",
+      "levels": {
+        "strict": "*",
+        "fill": "*"
+      },
+      "reason": "strict is rStats.js's own (exempt above): its pairs have nothing in R to compare with; the comparisons use strict: true on every case"
+    },
+    {
+      "fn": "readDelim2",
+      "levels": {
+        "strict": "*",
+        "stripWhite": "*"
+      },
+      "reason": "strict is rStats.js's own (exempt above): its pairs have nothing in R to compare with; the comparisons use strict: true on every case"
+    },
+    {
+      "fn": "readDelim2",
+      "levels": {
+        "strict": "*",
+        "blankLinesSkip": "*"
+      },
+      "reason": "strict is rStats.js's own (exempt above): its pairs have nothing in R to compare with; the comparisons use strict: true on every case"
+    },
+    {
+      "fn": "readDelim2",
+      "levels": {
+        "strict": "*",
+        "commentChar": "*"
+      },
+      "reason": "strict is rStats.js's own (exempt above): its pairs have nothing in R to compare with; the comparisons use strict: true on every case"
+    },
+    {
+      "fn": "readDelim2",
+      "levels": {
+        "strict": "*",
+        "allowEscapes": "*"
+      },
+      "reason": "strict is rStats.js's own (exempt above): its pairs have nothing in R to compare with; the comparisons use strict: true on every case"
+    },
+    {
+      "fn": "readDelim2",
+      "levels": {
+        "strict": "*",
+        "flush": "*"
+      },
+      "reason": "strict is rStats.js's own (exempt above): its pairs have nothing in R to compare with; the comparisons use strict: true on every case"
+    },
+    {
+      "fn": "readDelim2",
+      "levels": {
+        "strict": "*",
+        "stringsAsFactors": "*"
+      },
+      "reason": "strict is rStats.js's own (exempt above): its pairs have nothing in R to compare with; the comparisons use strict: true on every case"
+    },
+    {
+      "fn": "readDelim2",
+      "levels": {
+        "strict": "*",
+        "tryLogical": "*"
+      },
+      "reason": "strict is rStats.js's own (exempt above): its pairs have nothing in R to compare with; the comparisons use strict: true on every case"
+    },
+    {
+      "fn": "readDelim2",
+      "levels": {
+        "strict": "*",
+        "encoding": "*"
+      },
+      "reason": "strict is rStats.js's own (exempt above): its pairs have nothing in R to compare with; the comparisons use strict: true on every case"
     }
   ]
 }

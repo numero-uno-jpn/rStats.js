@@ -150,9 +150,9 @@
     "ja": "{@link readSas} と {@link readXpt} のオプションです。すべての読み込み関数に共通のオプションと、文字コードです。"
   },
   "ReadSasOptions.encoding#summary": {
-    "hash": "4991debe0961",
-    "en": "The character encoding of the strings (haven's `encoding` of read_sas; read_xpt has none): R's and iconv's names\n(\"UTF-8\", \"CP932\", \"SJIS\", \"EUC-JP\", \"latin1\") or TextDecoder's, or `\"auto\"`: UTF-8 or Shift_JIS as the strings'\nbytes are valid in (else windows-1252). By default the encoding a .sas7bdat file declares, else (a transport file\ndeclares none) as `\"auto\"`. Not in R: the automatic choice (haven reads a transport file's Shift_JIS strings as\nbroken UTF-8).",
-    "ja": "文字列の文字コードです (haven の read_sas の `encoding`。read_xpt にはありません)。R と iconv の名前 (\"UTF-8\"、\"CP932\"、\"SJIS\"、\"EUC-JP\"、\"latin1\") か TextDecoder の名前、または `\"auto\"` (文字列のバイトが正しく読める UTF-8 か Shift_JIS を選び、どちらでもなければ windows-1252) です。既定では .sas7bdat ファイルが宣言する文字コードで、宣言のない転送ファイルでは `\"auto\"` と同じです。R にはありません: 自動選択 (haven は転送ファイルの Shift_JIS の文字列を壊れた UTF-8 として読みます)。"
+    "hash": "f68283e392d9",
+    "en": "The character encoding of the strings (haven's `encoding` of read_sas; read_xpt has none): R's and iconv's names\n(\"UTF-8\", \"CP932\", \"SJIS\", \"EUC-JP\", \"latin1\") or TextDecoder's, or `\"auto\"`: UTF-8, Shift_JIS or EUC-JP, the one\nthe strings' bytes fit (a few broken bytes are read as U+FFFD with a warning; windows-1252 when none fits). By\ndefault the encoding a .sas7bdat file declares, else (a transport file declares none) as `\"auto\"`; a file that\ndeclares UTF-8 with strings that are not is read as `\"auto\"` too, with a warning. Not in R: the automatic choice\n(haven reads a transport file's Shift_JIS strings as broken UTF-8).",
+    "ja": "文字列の文字コードです (haven の read_sas の `encoding`。read_xpt にはありません)。R と iconv の名前 (\"UTF-8\"、\"CP932\"、\"SJIS\"、\"EUC-JP\"、\"latin1\") か TextDecoder の名前、または `\"auto\"` (文字列のバイトが合う UTF-8・Shift_JIS・EUC-JP のどれか。少しの壊れたバイトは U+FFFD として読んで警告し、どれにも合わなければ windows-1252) です。既定では .sas7bdat ファイルが宣言する文字コードで、宣言のない転送ファイルでは `\"auto\"` と同じです。UTF-8 と宣言しているのに文字列が UTF-8 でないファイルも `\"auto\"` で読み、警告します。R にはありません: 自動選択 (haven は転送ファイルの Shift_JIS の文字列を壊れた UTF-8 として読みます)。"
   },
   "ReadSavOptions#summary": {
     "hash": "56b549ac6ae1",
@@ -160,9 +160,9 @@
     "ja": "{@link readSav} のオプションです。{@link readPor} のオプションと、文字コードです。"
   },
   "ReadSavOptions.encoding#summary": {
-    "hash": "566c16734832",
-    "en": "The character encoding of the strings (haven's `encoding`): R's and iconv's names (\"UTF-8\", \"CP932\", \"SJIS\",\n\"EUC-JP\", \"latin1\") or TextDecoder's (\"shift_jis\", \"windows-1252\", ...), or `\"auto\"`: UTF-8 or Shift_JIS as the\nstrings' bytes are valid in (else windows-1252), whatever the file declares. By default the encoding the file\ndeclares, else as `\"auto\"` (haven: windows-1252). Not in R: the automatic choice.",
-    "ja": "文字列の文字コードです (haven の `encoding`)。R と iconv の名前 (\"UTF-8\"、\"CP932\"、\"SJIS\"、\"EUC-JP\"、\"latin1\") か TextDecoder の名前 (\"shift_jis\"、\"windows-1252\" など)、または `\"auto\"` (文字列のバイトが正しく読める UTF-8 か Shift_JIS を選び、どちらでもなければ windows-1252。ファイルの宣言は無視する) です。既定ではファイルが宣言する文字コードで、宣言がなければ `\"auto\"` と同じです (haven: windows-1252)。R にはありません: 自動選択。"
+    "hash": "3fa6b5dae18f",
+    "en": "The character encoding of the strings (haven's `encoding`): R's and iconv's names (\"UTF-8\", \"CP932\", \"SJIS\",\n\"EUC-JP\", \"latin1\") or TextDecoder's (\"shift_jis\", \"windows-1252\", ...), or `\"auto\"`: UTF-8, Shift_JIS or EUC-JP,\nthe one the strings' bytes fit (a few broken bytes, such as a string cut in the middle of a character, are read\nas U+FFFD with a warning; windows-1252 when none fits), whatever the file declares. By default the encoding the\nfile declares, else as `\"auto\"` (haven: windows-1252); a file that declares UTF-8 with strings that are not (as\nR writes Shift_JIS strings) is read as `\"auto\"` too, with a warning. Not in R: the automatic choice.",
+    "ja": "文字列の文字コードです (haven の `encoding`)。R と iconv の名前 (\"UTF-8\"、\"CP932\"、\"SJIS\"、\"EUC-JP\"、\"latin1\") か TextDecoder の名前 (\"shift_jis\"、\"windows-1252\" など)、または `\"auto\"` (文字列のバイトが合う UTF-8・Shift_JIS・EUC-JP のどれか。文字の途中で切れた文字列のような少しの壊れたバイトは U+FFFD として読んで警告し、どれにも合わなければ windows-1252。ファイルの宣言は無視する) です。既定ではファイルが宣言する文字コードで、宣言がなければ `\"auto\"` と同じです (haven: windows-1252)。UTF-8 と宣言しているのに文字列が UTF-8 でないファイル (R が Shift_JIS の文字列から書くもの) も `\"auto\"` で読み、警告します。R にはありません: 自動選択。"
   },
   "ReadSpssOptions#summary": {
     "hash": "37a96c408475",
@@ -215,9 +215,9 @@
     "ja": "小数点の記号です (R の `dec`)。\".\" (readCsv2 と readDelim2 では \",\")"
   },
   "ReadTableOptions.encoding#summary": {
-    "hash": "518a4b2d8fb8",
-    "en": "The encoding of bytes given (R's `fileEncoding`): R's and iconv's names (\"UTF-8\", \"CP932\", \"SJIS\", \"latin1\") or\nTextDecoder's, or \"auto\" (the default): UTF-8 or Shift_JIS as the bytes are valid in. Not used for a string",
-    "ja": "与えたバイト列の文字コードです (R の `fileEncoding`)。R と iconv の名前 (\"UTF-8\"、\"CP932\"、\"SJIS\"、\"latin1\") か TextDecoder の名前、または \"auto\" (既定。バイト列が正しく読める UTF-8 か Shift_JIS を選ぶ) です。文字列を与えたときは使いません。"
+    "hash": "df2468675fcc",
+    "en": "The encoding of bytes given (R's `fileEncoding`): R's and iconv's names (\"UTF-8\", \"CP932\", \"SJIS\", \"EUC-JP\",\n\"latin1\") or TextDecoder's, or \"auto\" (the default): UTF-8, Shift_JIS or EUC-JP, the one the bytes fit (a few\nbroken bytes are read as U+FFFD, with a warning); windows-1252 when none fits. Not used for a string",
+    "ja": "与えたバイト列の文字コードです (R の `fileEncoding`)。R と iconv の名前 (\"UTF-8\"、\"CP932\"、\"SJIS\"、\"EUC-JP\"、\"latin1\") か TextDecoder の名前、または \"auto\" (既定。バイト列が合う UTF-8・Shift_JIS・EUC-JP のどれか。少しの壊れたバイトは U+FFFD として読んで警告し、どれにも合わなければ windows-1252) です。文字列を与えたときは使いません。"
   },
   "ReadTableOptions.fill#summary": {
     "hash": "615d70fd7a92",
@@ -268,6 +268,11 @@
     "hash": "cf7e4042f2d8",
     "en": "The lines to skip before reading (R's `skip`)",
     "ja": "読む前に読み飛ばす行数です (R の `skip`)。"
+  },
+  "ReadTableOptions.strict#summary": {
+    "hash": "867234ced39b",
+    "en": "Read broken text as R does (default false). By default, beyond R, broken text is read as far as it goes, with a\nwarning naming the lines: a quote that is never closed is a character (R loses the data after it), a short line\nis filled (R stops without `fill`), a longer line or a longer first line adds columns named V and their position (R\nwraps it into the next row, or stops), a value not of its column's `colClasses` is missing, and missing or\nrepeated row names are \"NA\" and made unique (R stops). Text that R reads without such trouble is read the same\neither way.",
+    "ja": "壊れたテキストを R と同じように読みます (既定は false)。既定では R を超えて、壊れたテキストを読めるだけ読み、その行を警告で示します: 閉じない引用符は文字として読み (R はその後のデータを失います)、短い行は埋め (R は `fill` がなければ止まります)、列より長い行や長い 1 行目は V と位置の名前の列を足し (R は次の行に折り返すか止まります)、列の `colClasses` に合わない値は欠測にし、欠けた行名や重なった行名は \"NA\" にして一意にします (R は止まります)。R がこうした問題なく読むテキストは、どちらでも同じに読みます。"
   },
   "ReadTableOptions.stringsAsFactors#summary": {
     "hash": "cf5875b82003",

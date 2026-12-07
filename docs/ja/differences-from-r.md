@@ -23,7 +23,7 @@ R の誤りかどうかの判定・R やパッケージの作者への報告・�
 - [R の誤り](#r-bug) (102)
 - [R が失敗し、rStats.js は値を返す場合](#r-fails) (369)
 - [R が不正確で、rStats.js のほうが真値に近い場合](#r-inaccurate) (214)
-- [意図的な違い](#design-choice) (586)
+- [意図的な違い](#design-choice) (587)
 - [R に合わせた挙動](#matched) (47)
 - [対応していないもの](#unsupported) (33)
 - [補足](#note) (31)
@@ -1288,11 +1288,12 @@ rStats.js が意図して R と違う: 入出力、既定値、より厳しい�
 | D1375 | 1.36.0 | readSas・readXpt・readSav・readPor・readXlsx | オプションは名前と A1 の範囲だけを受けます。`colSelect` は列名の並び (haven の`col_select` は位置や tidyselect の補助関数も受けます)、`range` は "B3:E6" か "Sheet!B3:E6" (readxl は cellranger の `cell_rows`・`cell_cols` も受けます)、`colNames` は真偽値か名前の並びです。readXlsx は同じ警告を 1 回だけ返します (R はセルごとに繰り返します)。 | R: haven, readxl |
 | D1376 | 1.36.0 | readSav・asFactor | `encoding: "windows-1252"` はすべてのバイトを解読します (TextDecoder の WHATWG の符号化)。haven の iconv はそのコードページが定めない 5 つのバイト (0x81・0x8D・0x8F・0x90・0x9D) を拒みます ("Unable to convert string to the requested encoding")。asFactor は値ラベルのない列にも `levels` を当てます (値、"labels" では何もなし)。haven の as_factor が `levels` を受けるのはラベルつきのベクトルだけです ("Arguments in `...` must be used")。 | R: haven |
 | D1377 | 1.36.0 | readXlsx | list の列のセルはただの値です。日付は 1970 年からの秒 (`dates: "iso"` では ISO の文字列) なので、日付だったことはセルに残りません (R の list は POSIXct を保ちます)。`nMax: 0` で列の型に "skip" があると readxl は止まります ("All columns in a tibble must be vectors")。rStats.js は空のデータを返します。 | R: readxl |
-| D1378 | 1.36.0 | readSas・readXpt・readSav | (日本語): 文字コードを宣言しないファイル (transport ファイルはすべて、記録のない SPSS・SAS のファイル) は、文字列のバイトが正しく読めるほうの UTF-8 か Shift_JIS で読み、Shift_JIS のときは警告します。`encoding: "auto"` は宣言にかかわらず同じことをします。`encoding` は R・iconv の名前 ("CP932"・"SJIS"・"EUC-JP"・"latin1") も受けます。UTF-8 と宣言しているのに文字列が UTF-8 でないファイルには警告します。結果は使った文字コードを返します。haven の read_xpt には encoding がなく(Shift_JIS の文字列は壊れた UTF-8 になります)、haven は宣言のない SPSS・SAS のファイルを windows-1252 で読みます。 | R: haven |
+| D1378 | 1.36.0 | readSas・readXpt・readSav | (日本語): 文字コードを宣言しないファイル (transport ファイルはすべて、記録のない SPSS・SAS のファイル) は、文字列のバイトが合う UTF-8・Shift_JIS・EUC-JP のどれかで読み、UTF-8 でないときは警告します。少しの壊れたバイト(文字の途中で切れた文字列など) は U+FFFD として警告し、ほかの文字列はそのまま読みます。`encoding: "auto"` は宣言にかかわらず同じことをします。`encoding` は R・iconv の名前 ("CP932"・"SJIS"・"EUC-JP"・"latin1") も受けます。UTF-8 と宣言しているのに文字列が UTF-8 でないファイル (R が Shift_JIS の文字列から書くもの) は `"auto"` で読み、警告します (`encoding: "UTF-8"` で宣言どおりに読めます)。結果は使った文字コードを返します。haven の read_xpt には encoding がなく (Shift_JIS の文字列は壊れたUTF-8 になります)、haven は宣言のない SPSS・SAS のファイルを windows-1252 で、誤った宣言は宣言どおりに読みます。 | R: haven |
 | D1379 | 1.36.0 | readTable・readCsv・readCsv2・readDelim・readDelim2 | `checkNames: false` のとき、R は重なった列の名前をそのまま 2 つ残します(`rowNames` でその名前を指すと "subscript out of bounds" で止まります)。rStats.js の列はオブジェクトのキーなので、2 つ目には`checkNames: true` と同じく ".1" が付きます。 | R: R 本体 |
 | D1380 | 1.36.0 | readTable・readCsv・readCsv2・readDelim・readDelim2 | 数の `rowNames` は列の位置 (1 から列の数まで) に限ります。R は 1 未満の数をR の添字として読みます (-1 は最初の列を除いて残る列、0 は誤り)。rStats.js は止まります ("no column")。 | R: R 本体 |
 | D1381 | 1.36.0 | readTable・readCsv・readCsv2・readDelim・readDelim2 | 複素数の列 (R の type.convert が "1+2i"・"3i" を変換するとき、または`colClasses: "complex"`) は型が "complex" で、値は R の表示の形の文字列 ("1+2i"・"0+3i") です。JavaScript に複素数がないためです。 | R: R 本体 |
-| D1382 | 1.36.0 | readTable・readCsv・readCsv2・readDelim・readDelim2 | (日本語): テキストはバイト列でも渡せます。`encoding` がなければ、UTF-8 として正しければ UTF-8、Shift_JIS (Windows-31J) として正しければ Shift_JIS で読んで警告し、どちらでもなければ windows-1252 で読みます。`encoding` は R・iconv の名前 ("CP932"・"SJIS"・"EUC-JP"・"latin1") も受けます。結果は使った文字コードを返します。R は`fileEncoding` がなければロケールの文字コードで読み、UTF-8 のロケールでは Shift_JIS のファイルが "invalid multibyte string" で止まります (R 4.6.2)。 | R: R 本体 |
+| D1382 | 1.36.0 | readTable・readCsv・readCsv2・readDelim・readDelim2 | (日本語): テキストはバイト列でも渡せます。`encoding` がなければ、合うUTF-8・Shift_JIS (Windows-31J)・EUC-JP のどれかで読み、UTF-8 でないときは警告します。少しの壊れたバイトは U+FFFD としてその行を警告で示し、残りはそのまま読みます。UTF-8 としても Shift_JIS としても正しい短いテキスト (半角カナ) は UTF-8 で読んで警告します。どれにも合わないテキストは windows-1252 で読みます。`encoding` を与えたときも、壊れたバイトは U+FFFD として警告します。`encoding` は R・iconv の名前 ("CP932"・"SJIS"・"EUC-JP"・"latin1") も受けます。結果は使った文字コードを返します。R は `fileEncoding` がなければロケールの文字コードで読み、UTF-8 のロケールでは Shift_JIS のファイルが"invalid multibyte string" で止まります (R 4.6.2)。 | R: R 本体 |
+| D1383 | 1.36.0 | readTable・readCsv・readCsv2・readDelim・readDelim2 | (壊れたテキスト): 既定では、R が止まるかデータを失う所で、壊れたテキストを読めるだけ読み、その行を警告で示します。閉じない引用符は文字として読みます (R: 最初の数行にあればデータなし、それより後なら残りのテキストが 1 つの欄に入ります)。`fill` のない短い行は埋めます (R: "line N did not have K elements")。列より欄の多い行は V と位置の名前の列を足します (R は次の行に折り返すか止まります)。最初の数行で名前より欄が多いときも同じです (R: "more columns than column names")。`colClasses` に合わない値は欠測にします (R: "scan() expected ...")。欠けた行名は "NA" に、重なった行名は make.unique と同じく一意にします (R: エラー)。`strict: true` で R と同じ動きになります。R が問題なく読むテキストはどちらでも同じ結果です (R との照合は `strict: true` で行います)。 | R: R 本体 |
 
 <a id="design-choice-hypothesis-tests"></a>
 
