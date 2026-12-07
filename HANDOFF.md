@@ -49,15 +49,25 @@ haven の read_por で読んで照合。XLSX は R の外 (Python など) で作
 (haven は一部だけ。DATEAMPM は haven では日付、rStats.js は日時)、.sas7bdat の書式に幅をつける (BEST12)、XPT の
 あいまいな末尾に警告。readxl の数→論理の atoi などの癖は**真似た** (誤りとまでは言えないため)。
 
+**ユーザーの決定 (12-07)**: haven と違えたところは推奨どおり (D1371〜D1377)。
+
+**その後 (12-07、同じセッション)**
+- acd05307〜eee85a42 網羅の配列: fuzz1351-io-haven (haven 497 件)・fuzz1351-io-readxl (readxl 561 件)、fixture
+  test/fixtures/fuzz1351/io.json (`FUZZ1351_ONLY='^fuzz1351-io-' npm run oracle -- fuzz1351`)。io の網羅は未到達 0
+  (dates と readXpt の encoding は除外)。readxl の規則をさらに 4 つ見つけて直した (記録の 6 節)。差異 D1376・D1377。
+  注意: `fuzz-coverage --write-factors` は他の分野の factors の手書きの $comment を消すので、io.json 以外は戻した。
+- a2328905 公開の SAS ファイル (RLE・RDC の例、SAS Viya の census・class) を haven と比べた (取得は一時フォルダ、
+  コミットしない)。RLE・RDC・census は一致。class は見出しの並びの印が 0x32 で、readSas がでたらめを返していた →
+  0x22・0x33 以外は止める (haven も止まる)。
+- 1dcb6aa4 ReadStat の監査 (固定のコミットの 16 blob が告知どおり、独自の告知なし)。公開の条件 3 は済み。
+- 7d59f437 TypeDoc の警告 0。
+
 **1.36.0 の残り (この順)**
-1. 全体の試験 (79a484b6 で流し中) を緑に。
-2. 網羅の配列を強める: 今の照合はファイル × オプションの組を並べたもの。haven (skip × n_max × col_select ×
-   user_na × encoding × ファイルの種類)、readxl (colTypes × colNames × skip × nMax × na × trimWs × guessMax × range) を
-   scripts/fuzz-array.mjs の対の網羅で R に流す。文字コード (windows-1252・Shift_JIS の SAV・SAS) も。
-3. SAS の RLE・RDC で圧縮した公開のファイル (oracle/io/records/FIXTURE_PROVENANCE.md) の照合。
-4. ReadStat の 5 ファイルの突き合わせ (公開の条件)。
-5. TypeDoc、日本語 API の訳 70 項目 (誰が訳すかユーザーに確認)、デモの例 (公開の時に、バイト列を埋め込んだ例と R の結果)、
-   README の大きさの表、Linux の試験、公開 (ユーザーの承認)。
+1. 全体の試験 (Node 22・24) を緑に、Linux (scripts/linux-test.sh) でも。
+2. 日本語 API の訳 73 項目 (docs/ja/api/data-files.json)。誰が訳すかユーザーに確認。差異 DB の日本語は書いた。
+3. デモの例 (公開の時: バイト列を埋め込んだ例と R の結果、NOT_IN_DEMO_YET を空に)、README の大きさの表
+   (`node scripts/size-tables.mjs`)、版上げ、CHANGELOG の日付。
+4. 公開 (ユーザーの承認): 1.35.1 と同じ手順。
 3. 宿題 (クリーンルーム前のコードの棚卸し)、P5、R への報告の残りは下の節のまま。
 
 ## 1.35.1 を公開した (2026-12-07、セッション 60 の終わり)
