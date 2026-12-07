@@ -137,3 +137,18 @@ uncovered key, value or pair of /io. What the arrays found beyond sections 1-5:
   that the maker sets itself must be `custom` (else the arrays leave out their levels without a value) and the maker
   must then set every level, the column names are passed in the input (the tests' reading of the options makes
   numbers of strings), and an XPT warning only for files of character columns.
+
+## 7. Published SAS files (2026-12-07; downloaded to a scratch folder, not committed)
+
+rDataIO.js's records (oracle/io/records/FIXTURE_PROVENANCE.md) name SAS 9.4 example files compressed with RLE and RDC
+(github.com/Fred-Wu/anotherSAS7bdat, commit 31c69ef; the SHA-256 recorded there matched) and SAS Viya's example data
+sets (support.sas.com/documentation/onlinedoc/viya/exampledatasets/). Their redistribution is not settled, so they
+were read here only: haven 2.5.5's read_sas against readSas.
+
+- example_rle (RLE, 120 x 8) and example_rdc (RDC, 120 x 8): every value, name and kind equal; the formats differ only
+  as D1373 (YYMMDD10 against haven's YYMMDD).
+- census (78 x 8, 64-bit): all equal.
+- class: haven stops ("Invalid file, or file has unsupported features"); **readSas read garbage** (the strings shifted,
+  the numbers near 1e-315): its header has 0x32 at byte 35, an alignment mark the reader had treated as 0x22.
+  readSas now stops on any mark but 0x22 or 0x33 (test/io/io136.test.ts).
+- crimestats: the download stopped short twice (curl: partial file); both readers refuse the truncated file.

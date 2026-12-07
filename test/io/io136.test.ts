@@ -69,6 +69,14 @@ describe("where rStats.js gives a value and R stops (D1376, D1377)", () => {
   });
 });
 
+describe("SAS7BDAT headers it does not know", () => {
+  it("an alignment mark other than 0x22 or 0x33 stops the reading (a SAS Viya example has 0x32; haven stops too)", () => {
+    const b = new Uint8Array(file("haven/basic.sas7bdat"));
+    b[35] = 0x32;
+    expect(() => readSas(b)).toThrow(/unsupported header layout \(byte 35 is 0x32/);
+  });
+});
+
 describe("inputs", () => {
   it("an ArrayBuffer, a Uint8Array view at an offset and a DataView read the same", () => {
     const b = file("haven/basic.sav");

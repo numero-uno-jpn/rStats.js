@@ -170,6 +170,13 @@ function readHeader(input:Bytes,options:ReadSas7bdatOptions) {
   const magic=input.subarray(0,32);
   if(!MAGIC.every((x,i)=>magic[i]===x) && !ALT_MAGIC.every((x,i)=>magic[i]===x))
     throw new BinaryFormatSyntaxError("SAS7BDAT: invalid file signature.", { format: "SAS7BDAT", code: "INVALID_SIGNATURE", offset: 0, section: "file-header" });
+  // the two alignment marks are 0x22 or 0x33 in the files of SAS and haven; another value (0x32 in a SAS Viya example)
+  // is a layout this reader does not know, which it would read as garbage: stop, as haven does (experiments/io136-log.md, 7)
+  for (const at of [32, 35]) {
+    if (input[at] !== 0x22 && input[at] !== 0x33) {
+      throw new BinaryFormatSyntaxError(`SAS7BDAT: unsupported header layout (byte ${at} is 0x${input[at]!.toString(16)}, not 0x22 or 0x33).`, { format: "SAS7BDAT", code: "UNSUPPORTED_HEADER_LAYOUT", offset: at, section: "file-header" });
+    }
+  }
   const is64=input[32]===0x33;
   const pad=input[35]===0x33?4:0;
   const le=input[37]===1;
