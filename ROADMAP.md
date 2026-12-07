@@ -29,7 +29,10 @@ against R and are not a priority.
 
 ## Status
 
-1.36.0: reading data files, in a new entry point `/io`: SAS (`.sas7bdat`, `.xpt`), SPSS (`.sav`, `.zsav`, `.por`) and Excel
+1.37.0: reading Stata files (`readDta`, the formats 104 to 121 of Stata 4 to 19) from Stata's own documentation, with Stata's
+extended missing values and their labels, compared with haven on files that haven, foreign and the tests wrote and on
+covering arrays; beyond haven, the formats 120 and 121, binary strLs, `%tC`'s leap seconds and the encodings of the old
+formats. 1.36.0: reading data files, in a new entry point `/io`: SAS (`.sas7bdat`, `.xpt`), SPSS (`.sav`, `.zsav`, `.por`) and Excel
 (`.xlsx`) as haven and readxl read them, and CSV and TSV as base R's `read.csv` family reads them, compared with R on
 covering arrays; beyond R, Japanese text in UTF-8, Shift_JIS or EUC-JP found automatically, and broken CSV read as far as
 it goes (`strict: true` for R's behaviour); the demo's Data files tab reads a file or the sample files. 1.35.1: comparisons with R of every exported function (805) on covering arrays of its options and input axes (about
@@ -89,7 +92,7 @@ are mostly there under other names (`lmSummary` for `summary.lm`), terms of form
 machinery (generics, `model.frame`).
 
 Candidates, in this order (the user, 2026-12-05; data files moved first on 2026-12-07; their first version is 1.36.0,
-done, and Stata `.dta` is next): first **reading data files**,
+the second, Stata `.dta`, 1.37.0): first **reading data files**,
 as R's haven, foreign and readxl read them: the file's bytes (an ArrayBuffer, so that it works in browsers) to a data
 frame with the value and variable labels, in a new entry point (`/io` or similar) so that the other areas do not grow.
 Its readers are written in rDataIO.js, the same author's working repository (private;
@@ -100,13 +103,24 @@ into rStats.js's data frames and compared with haven and readxl on covering arra
 published files), Japanese text in UTF-8 and Shift_JIS (found automatically where a file does not declare it; beyond
 R), and CSV and TSV as base R's `read.csv`, `read.csv2`, `read.delim` and `read.table` read them (`type.convert`;
 written anew from RFC 4180, R's documentation and experiments; the options that change the result, compared on
-covering arrays; the same Japanese handling with a byte-order mark); then Stata `.dta` 102 to 119. Decided for the first version (1.36.0, entry point `/io`; the
+covering arrays; the same Japanese handling with a byte-order mark); then Stata `.dta` 104 to 121 (1.37.0). Decided for the first version (1.36.0, entry point `/io`; the
 user, 2026-12-07): haven's and readxl's names (`readSas`, `readXpt` (V5 or V8 detected), `readSav` (`.sav` and `.zsav`),
 `readPor`, `readXlsx`, `asFactor`); value labels as haven has them, the numeric codes with the labels kept beside them
 (`asFactor` turns a column into strings with its levels); dates and times as R's internal numbers (Date: days since
 1970-01-01; POSIXct: seconds, UTC; strings on request); every reader synchronous (an inflate written anew from RFC 1951,
 not the browser's DecompressionStream); the options of haven and readxl that change the result, all compared on covering
-arrays; no writers, and no low-level parts (decompression, floating-point conversion, ...) exported. Then
+arrays; no writers, and no low-level parts (decompression, floating-point conversion, ...) exported. Decided for the second
+version (1.37.0, Stata `.dta`; the user, 2026-12-08): `readDta` with haven's `read_dta` options, the formats 104 to
+121: 113 to 121 written from Stata's own programmer documentation (its online help `dta`, `dta_113` to `dta_121`), 104
+to 112, which Stata no longer documents, ported from ReadStat (MIT, with its notice); those that haven and foreign
+write compared with R directly, the others written by the tests and read by haven, and 120 and 121 (Stata 18's alias
+variables, which R does not read; beyond R) checked against Stata's documentation only; 102 and 103 (no documentation,
+no reader to compare with) stop with an error that says so; the extended missing
+values `.a` to `.z` null in the data with their letters kept beside it, so that `asFactor` gives their value labels as
+haven's `as_factor` does; `%td` as dates and `%tc` and `%tC` as date-times, the weekly to yearly formats left as numbers
+as haven leaves them; files before format 118 (which do not declare their encoding) read with the automatic choice of
+1.36.0 (UTF-8, Shift_JIS, EUC-JP or windows-1252, with a warning), and as haven reads them with
+`encoding: "windows-1252"`, as in `readSav` and `readSas`. Then
 **classification and clustering**, to cover what [simple-statistics](https://simple-statistics.github.io/) has beyond
 rStats.js's `kmeans`, `hclust`, `cutree` and `lda`: silhouette widths (`cluster::silhouette`), class breaks
 (`classInt::classIntervals`: Fisher-Jenks, Jenks, equal intervals), a naive Bayes classifier with its predictions

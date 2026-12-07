@@ -1,0 +1,1 @@
+{"release":118,"label":"","names":["x","y"],"formats":[null,null],"labels":["",""],"types":["int","int"],"rows":[[1,1],[2,2]],"valueLabels":{"unused":[[1,"One"]],"used":[[2,"Two"],[1,"One"],[-5,"Minus five"]]},"lbl":["missing_table","used"]}

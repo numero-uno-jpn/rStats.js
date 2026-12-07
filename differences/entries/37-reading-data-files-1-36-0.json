@@ -1,7 +1,7 @@
 {
   "section": {
-    "en": "Reading data files (1.36.0)",
-    "ja": "データファイルの読み込み (1.36.0)"
+    "en": "Reading data files (1.36.0, 1.37.0)",
+    "ja": "データファイルの読み込み (1.36.0、1.37.0)"
   },
   "entries": [
     {
@@ -9,10 +9,10 @@
       "kind": "item",
       "section": {
         "en": [
-          "Reading data files (1.36.0)"
+          "Reading data files (1.36.0, 1.37.0)"
         ],
         "ja": [
-          "データファイルの読み込み (1.36.0)"
+          "データファイルの読み込み (1.36.0、1.37.0)"
         ]
       },
       "version": "1.36.0",
@@ -60,10 +60,10 @@
       "kind": "item",
       "section": {
         "en": [
-          "Reading data files (1.36.0)"
+          "Reading data files (1.36.0, 1.37.0)"
         ],
         "ja": [
-          "データファイルの読み込み (1.36.0)"
+          "データファイルの読み込み (1.36.0、1.37.0)"
         ]
       },
       "version": "1.36.0",
@@ -111,10 +111,10 @@
       "kind": "item",
       "section": {
         "en": [
-          "Reading data files (1.36.0)"
+          "Reading data files (1.36.0, 1.37.0)"
         ],
         "ja": [
-          "データファイルの読み込み (1.36.0)"
+          "データファイルの読み込み (1.36.0、1.37.0)"
         ]
       },
       "version": "1.36.0",
@@ -159,10 +159,10 @@
       "kind": "item",
       "section": {
         "en": [
-          "Reading data files (1.36.0)"
+          "Reading data files (1.36.0, 1.37.0)"
         ],
         "ja": [
-          "データファイルの読み込み (1.36.0)"
+          "データファイルの読み込み (1.36.0、1.37.0)"
         ]
       },
       "version": "1.36.0",
@@ -208,10 +208,10 @@
       "kind": "item",
       "section": {
         "en": [
-          "Reading data files (1.36.0)"
+          "Reading data files (1.36.0, 1.37.0)"
         ],
         "ja": [
-          "データファイルの読み込み (1.36.0)"
+          "データファイルの読み込み (1.36.0、1.37.0)"
         ]
       },
       "version": "1.36.0",
@@ -264,20 +264,21 @@
       "kind": "item",
       "section": {
         "en": [
-          "Reading data files (1.36.0)"
+          "Reading data files (1.36.0, 1.37.0)"
         ],
         "ja": [
-          "データファイルの読み込み (1.36.0)"
+          "データファイルの読み込み (1.36.0、1.37.0)"
         ]
       },
       "version": "1.36.0",
       "text": {
-        "en": "- **readSav, asFactor**: `encoding: \"windows-1252\"` decodes every byte (the WHATWG encoding of TextDecoder); haven's iconv\n  refuses the five bytes that the code page leaves undefined (0x81, 0x8D, 0x8F, 0x90, 0x9D: \"Unable to convert string to the\n  requested encoding\"). asFactor applies `levels` to a column without value labels too (its values; none for \"labels\");\n  haven's as_factor takes `levels` only for labelled vectors (\"Arguments in `...` must be used\").",
-        "ja": "- **readSav・asFactor**: `encoding: \"windows-1252\"` はすべてのバイトを解読します (TextDecoder の WHATWG の符号化)。haven の iconv は\n  そのコードページが定めない 5 つのバイト (0x81・0x8D・0x8F・0x90・0x9D) を拒みます (\"Unable to convert string to the requested\n  encoding\")。asFactor は値ラベルのない列にも `levels` を当てます (値、\"labels\" では何もなし)。haven の as_factor が `levels` を\n  受けるのはラベルつきのベクトルだけです (\"Arguments in `...` must be used\")。"
+        "en": "- **readSav, asFactor**: `encoding: \"windows-1252\"` decodes every byte (the WHATWG encoding of TextDecoder); haven's iconv\n  refuses the five bytes that the code page leaves undefined (0x81, 0x8D, 0x8F, 0x90, 0x9D: \"Unable to convert string to the\n  requested encoding\"). asFactor applies `levels` to a column without value labels too (its values; none for \"labels\");\n  haven's as_factor takes `levels` only for labelled vectors (\"Arguments in `...` must be used\"). asFactor also takes a column of dates or\n  date-times (the numbers as levels; readDta, 1.37.0); haven's as_factor has no method for Date (\"no applicable method\").",
+        "ja": "- **readSav・asFactor**: `encoding: \"windows-1252\"` はすべてのバイトを解読します (TextDecoder の WHATWG の符号化)。haven の iconv は\n  そのコードページが定めない 5 つのバイト (0x81・0x8D・0x8F・0x90・0x9D) を拒みます (\"Unable to convert string to the requested\n  encoding\")。asFactor は値ラベルのない列にも `levels` を当てます (値、\"labels\" では何もなし)。haven の as_factor が `levels` を\n  受けるのはラベルつきのベクトルだけです (\"Arguments in `...` must be used\")。 asFactor は日付・日時の列も\n  因子にします (数を水準に。readDta、1.37.0)。haven の as_factor には Date の方法がありません (\"no applicable method\")。"
       },
       "functions": [
         "readSav",
-        "asFactor"
+        "asFactor",
+        "readDta"
       ],
       "rFunctions": [
         "haven::read_sav()",
@@ -317,10 +318,10 @@
       "kind": "item",
       "section": {
         "en": [
-          "Reading data files (1.36.0)"
+          "Reading data files (1.36.0, 1.37.0)"
         ],
         "ja": [
-          "データファイルの読み込み (1.36.0)"
+          "データファイルの読み込み (1.36.0、1.37.0)"
         ]
       },
       "version": "1.36.0",
@@ -368,10 +369,10 @@
       "kind": "item",
       "section": {
         "en": [
-          "Reading data files (1.36.0)"
+          "Reading data files (1.36.0, 1.37.0)"
         ],
         "ja": [
-          "データファイルの読み込み (1.36.0)"
+          "データファイルの読み込み (1.36.0、1.37.0)"
         ]
       },
       "version": "1.36.0",
@@ -421,10 +422,10 @@
       "kind": "item",
       "section": {
         "en": [
-          "Reading data files (1.36.0)"
+          "Reading data files (1.36.0, 1.37.0)"
         ],
         "ja": [
-          "データファイルの読み込み (1.36.0)"
+          "データファイルの読み込み (1.36.0、1.37.0)"
         ]
       },
       "version": "1.36.0",
@@ -478,10 +479,10 @@
       "kind": "item",
       "section": {
         "en": [
-          "Reading data files (1.36.0)"
+          "Reading data files (1.36.0, 1.37.0)"
         ],
         "ja": [
-          "データファイルの読み込み (1.36.0)"
+          "データファイルの読み込み (1.36.0、1.37.0)"
         ]
       },
       "version": "1.36.0",
@@ -535,10 +536,10 @@
       "kind": "item",
       "section": {
         "en": [
-          "Reading data files (1.36.0)"
+          "Reading data files (1.36.0, 1.37.0)"
         ],
         "ja": [
-          "データファイルの読み込み (1.36.0)"
+          "データファイルの読み込み (1.36.0、1.37.0)"
         ]
       },
       "version": "1.36.0",
@@ -592,10 +593,10 @@
       "kind": "item",
       "section": {
         "en": [
-          "Reading data files (1.36.0)"
+          "Reading data files (1.36.0, 1.37.0)"
         ],
         "ja": [
-          "データファイルの読み込み (1.36.0)"
+          "データファイルの読み込み (1.36.0、1.37.0)"
         ]
       },
       "version": "1.36.0",
@@ -649,10 +650,10 @@
       "kind": "item",
       "section": {
         "en": [
-          "Reading data files (1.36.0)"
+          "Reading data files (1.36.0, 1.37.0)"
         ],
         "ja": [
-          "データファイルの読み込み (1.36.0)"
+          "データファイルの読み込み (1.36.0、1.37.0)"
         ]
       },
       "version": "1.36.0",
@@ -699,6 +700,258 @@
         "area:data-files",
         "pkg:base-r",
         "topic:interface",
+        "topic:missing",
+        "topic:output"
+      ]
+    },
+    {
+      "id": "D1384",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Reading data files (1.36.0, 1.37.0)"
+        ],
+        "ja": [
+          "データファイルの読み込み (1.36.0、1.37.0)"
+        ]
+      },
+      "version": "1.37.0",
+      "text": {
+        "en": "- **readDta** (1.37.0): strings keep their trailing blanks, which Stata's documentation of the format calls significant\n  (\"Leading and trailing blanks are significant\"). haven 2.5.5 drops the trailing blanks of str# columns (and keeps\n  those of strLs). The labels (variable, value and data-set labels) lose their trailing blanks, as in haven.",
+        "ja": "- **readDta** (1.37.0): 文字列の末尾の空白を残します。Stata の形式の説明は先頭と末尾の空白に意味があるとしています\n  (\"Leading and trailing blanks are significant\")。haven 2.5.5 は str# の列の末尾の空白を落とします (strL の列では残します)。ラベル (変数・値・データセットのラベル) の末尾の空白は haven と同じく落とします。"
+      },
+      "functions": [
+        "readDta"
+      ],
+      "rFunctions": [
+        "haven::read_dta()"
+      ],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/dta137-log.md",
+        "experiments/dta137-probe5.txt"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-08"
+      },
+      "notes": "",
+      "tags": [
+        "area:data-files",
+        "pkg:haven",
+        "topic:output"
+      ]
+    },
+    {
+      "id": "D1385",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Reading data files (1.36.0, 1.37.0)"
+        ],
+        "ja": [
+          "データファイルの読み込み (1.36.0、1.37.0)"
+        ]
+      },
+      "version": "1.37.0",
+      "text": {
+        "en": "- **readDta** (1.37.0): the left-aligned date formats (`%-td`, `%-d`, `%-tc`, `%-tC`) are dates and date-times, as\n  in Stata, where the \"-\" only aligns the text; haven 2.5.5 leaves them as numbers. The weekly to yearly formats\n  (`%tw`, `%tm`, `%tq`, `%th`, `%ty`) and the business calendars (`%tb`) stay numbers in both (the user's decision of\n  2026-12-08: a month is not a day).",
+        "ja": "- **readDta** (1.37.0): 左寄せの日付の書式 (`%-td`・`%-d`・`%-tc`・`%-tC`) は Stata と同じく日付・日時として読みます (\"-\" は\n  表示の寄せだけ)。haven 2.5.5 は数のまま返します。週〜年の書式 (`%tw`・`%tm`・`%tq`・`%th`・`%ty`) と営業日の暦 (`%tb`) は\n  どちらも数のままです (ユーザーの決定、2026-12-08: 月は日ではない)。"
+      },
+      "functions": [
+        "readDta"
+      ],
+      "rFunctions": [
+        "haven::read_dta()"
+      ],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/dta137-log.md"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-08"
+      },
+      "notes": "",
+      "tags": [
+        "area:data-files",
+        "pkg:haven",
+        "topic:dates-calendar"
+      ]
+    },
+    {
+      "id": "D1386",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Reading data files (1.36.0, 1.37.0)"
+        ],
+        "ja": [
+          "データファイルの読み込み (1.36.0、1.37.0)"
+        ]
+      },
+      "version": "1.37.0",
+      "text": {
+        "en": "- **readDta** (1.37.0): `%tC` (milliseconds since 1960 counting UTC's leap seconds) has the leap seconds inserted\n  since 1972 taken out before it becomes seconds since 1970, as Stata's `help datetime` defines it (its example:\n  1,579,598,146,120 in `%tC` is 1,579,598,122,120 in `%tc`, 24 seconds in 2010). haven 2.5.5 converts `%tC` as `%tc`,\n  so its times are up to 27 seconds late (after 2016). A time inside a leap second is read as the start of the next day.",
+        "ja": "- **readDta** (1.37.0): `%tC` (UTC のうるう秒を数えた 1960 年からのミリ秒) は、1970 年からの秒にする前に 1972 年以降に挿入された\n  うるう秒を除きます。Stata の `help datetime` の定義どおりです (その例: `%tC` の 1,579,598,146,120 は `%tc` の\n  1,579,598,122,120、2010 年で 24 秒)。haven 2.5.5 は `%tC` を `%tc` と同じに変換するので、時刻が最大 27 秒 (2016 年より後)\n  遅れます。うるう秒の中の時刻は次の日の始まりとして読みます。"
+      },
+      "functions": [
+        "readDta"
+      ],
+      "rFunctions": [
+        "haven::read_dta()"
+      ],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-bug",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "confirmed",
+        "basis": "Stata's help datetime: %tC counts leap seconds (its example 1,579,598,146,120 %tC = 1,579,598,122,120 %tc); haven 2.5.5 converts %tC as %tc (experiments/dta137-probe2)"
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/dta137-log.md"
+      ],
+      "followUp": [
+        "Check haven's development version; a report to haven is the user's to send (2026-12-08)"
+      ],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-08"
+      },
+      "notes": "",
+      "tags": [
+        "area:data-files",
+        "pkg:haven",
+        "topic:large"
+      ]
+    },
+    {
+      "id": "D1387",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Reading data files (1.36.0, 1.37.0)"
+        ],
+        "ja": [
+          "データファイルの読み込み (1.36.0、1.37.0)"
+        ]
+      },
+      "version": "1.37.0",
+      "text": {
+        "en": "- **readDta** (1.37.0, Japanese text): the files before format 118 (Stata 13 and earlier) do not declare their\n  encoding; their strings are read as UTF-8, Shift_JIS or EUC-JP, the one their bytes fit (with a warning for\n  Shift_JIS and EUC-JP; windows-1252 when none fits), as the other readers of `/io`. haven reads them as windows-1252:\n  the Japanese files that haven itself writes in versions 8 to 13 (UTF-8 bytes) fail to read (\"Unable to convert\n  string to the requested encoding\"), and Shift_JIS files of Japanese Stata come back garbled. `encoding:\n  \"windows-1252\"` reads as haven does. haven's `encoding` does not\n  apply to strLs (it gives their bytes as UTF-8 whatever it says); rStats.js decodes every string in the same encoding.",
+        "ja": "- **readDta** (1.37.0、日本語): 形式 118 より前 (Stata 13 以前) のファイルは文字コードを宣言しません。`/io` のほかの読み込みと\n  同じく、文字列のバイトに合う UTF-8・Shift_JIS・EUC-JP で読みます (Shift_JIS と EUC-JP では警告、どれにも合わなければ\n  windows-1252)。haven は windows-1252 として読むので、haven 自身が version 8〜13 で書いた日本語のファイル (UTF-8 のバイト) は\n  読めず (\"Unable to convert string to the requested encoding\")、日本語版 Stata の Shift_JIS のファイルは文字化けします。\n  `encoding: \"windows-1252\"` で haven と同じに読みます。 haven の `encoding` は strL には\n  効きません (何を指定しても UTF-8 として返す)。rStats.js はすべての文字列を同じ文字コードで読みます。"
+      },
+      "functions": [
+        "readDta"
+      ],
+      "rFunctions": [
+        "haven::read_dta()"
+      ],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/dta137-log.md"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-08"
+      },
+      "notes": "",
+      "tags": [
+        "area:data-files",
+        "pkg:haven",
+        "topic:output"
+      ]
+    },
+    {
+      "id": "D1388",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Reading data files (1.36.0, 1.37.0)"
+        ],
+        "ja": [
+          "データファイルの読み込み (1.36.0、1.37.0)"
+        ]
+      },
+      "version": "1.37.0",
+      "text": {
+        "en": "- **readDta** (1.37.0): files haven 2.5.5 refuses are read: formats 120 and 121 (Stata 18's alias variables; an\n  alias's values are in another frame and are read as missing, with a warning), binary strLs (GSO type 129; read as\n  they are, NULs included, as the format says), and files without variables. haven 2.5.5 also misreads two things\n  that the newer ReadStat (commit 0fc1b47a) reads as Stata documents them: format 119's strL references, which haven\n  writes and reads as 2 + 6 bytes where Stata's `dta_119` says 3 + 5 (rStats.js reads Stata's layout, and haven's\n  files with a warning), and the value labels of formats 104 to 108, which haven does not read (105 in LSF order fails\n  with \"Unable to allocate memory\"; foreign's `write.dta(version = 6)` files keep their labels in rStats.js).",
+        "ja": "- **readDta** (1.37.0): haven 2.5.5 が読めないファイルも読みます: 形式 120・121 (Stata 18 の別名変数。別名の値は別の frame にあり、\n  欠測として読んで警告)、2 進の strL (GSO の型 129。形式の説明どおり NUL も含めてそのまま)、変数のないファイル。haven 2.5.5 は\n  さらに 2 つを誤って読みます (新しい ReadStat、コミット 0fc1b47a は Stata の説明どおりに読む): 形式 119 の strL の参照は\n  Stata の `dta_119` では 3 + 5 バイトですが、haven は 2 + 6 バイトで書いて読みます (rStats.js は Stata の形で読み、haven の\n  ファイルも警告つきで読む)。形式 104〜108 の値ラベルを haven は読みません (LSF の 105 は \"Unable to allocate memory\" で止まる。\n  foreign の `write.dta(version = 6)` のファイルのラベルは rStats.js では残る)。"
+      },
+      "functions": [
+        "readDta"
+      ],
+      "rFunctions": [
+        "haven::read_dta()"
+      ],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-fails",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "confirmed",
+        "basis": "Stata's dta_119 (3 + 5 bytes) and foreign's 108 files; the newer ReadStat (0fc1b47a) reads both as Stata documents; haven 2.5.5 bundles an older ReadStat (experiments/dta137-log.md 4)"
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/dta137-log.md"
+      ],
+      "followUp": [
+        "Check whether haven's development version bundles a newer ReadStat before any report (2026-12-08)"
+      ],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-08"
+      },
+      "notes": "",
+      "tags": [
+        "area:data-files",
+        "pkg:haven",
+        "topic:large",
         "topic:missing",
         "topic:output"
       ]

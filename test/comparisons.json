@@ -697,6 +697,7 @@
     "readCsv2": [{ "test": "test/io/delim.test.ts", "fixture": "test/fixtures/io-delim.json" }],
     "readDelim": [{ "test": "test/io/delim.test.ts", "fixture": "test/fixtures/io-delim.json" }],
     "readDelim2": [{ "test": "test/io/delim.test.ts", "fixture": "test/fixtures/io-delim.json" }],
+    "readDta": [{ "test": "test/io/dtaHaven.test.ts", "fixture": "test/fixtures/io-dta.json" }],
     "readPor": [{ "test": "test/io/haven.test.ts", "fixture": "test/fixtures/io-por.json" }],
     "readSas": [{ "test": "test/io/haven.test.ts", "fixture": "test/fixtures/io-haven.json" }],
     "readSav": [{ "test": "test/io/haven.test.ts", "fixture": "test/fixtures/io-haven.json" }],

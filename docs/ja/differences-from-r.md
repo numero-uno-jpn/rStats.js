@@ -20,10 +20,10 @@ R の誤りかどうかの判定・R やパッケージの作者への報告・�
 ほかの分野は「関連」に、比べている R のパッケージ、R の誤りでは判定と報告とともに書きます)。値を比べる行には、R の値、
 計算した場合は真の値、rStats.js の値を書きます。
 
-- [R の誤り](#r-bug) (102)
-- [R が失敗し、rStats.js は値を返す場合](#r-fails) (369)
+- [R の誤り](#r-bug) (103)
+- [R が失敗し、rStats.js は値を返す場合](#r-fails) (370)
 - [R が不正確で、rStats.js のほうが真値に近い場合](#r-inaccurate) (214)
-- [意図的な違い](#design-choice) (587)
+- [意図的な違い](#design-choice) (590)
 - [R に合わせた挙動](#matched) (47)
 - [対応していないもの](#unsupported) (33)
 - [補足](#note) (31)
@@ -65,6 +65,14 @@ R (またはパッケージ) の結果や式が誤っている。rStats.js は�
 | 番号 | 版 | 対象 | 違い | 関連 |
 |---|---|---|---|---|
 | D0261 |  | 値に "\r" を含む複数キー、または `NA` と文字列 "NA" での `merge()` | **R:** 異なるキーの行が結合される (キーを "\r" で連結するため)<br>**rStats.js:** 等しいキーだけを結合 | R の誤り: 確定; 報告: R031 |
+
+<a id="r-bug-data-files"></a>
+
+### データファイル
+
+| 番号 | 版 | 対象 | 違い | 関連 |
+|---|---|---|---|---|
+| D1386 | 1.37.0 | readDta | : `%tC` (UTC のうるう秒を数えた 1960 年からのミリ秒) は、1970 年からの秒にする前に 1972 年以降に挿入されたうるう秒を除きます。Stata の `help datetime` の定義どおりです (その例: `%tC` の 1,579,598,146,120 は `%tc` の1,579,598,122,120、2010 年で 24 秒)。haven 2.5.5 は `%tC` を `%tc` と同じに変換するので、時刻が最大 27 秒 (2016 年より後)遅れます。うるう秒の中の時刻は次の日の始まりとして読みます。 | R: haven; R の誤り: 確定 |
 
 <a id="r-bug-hypothesis-tests"></a>
 
@@ -414,6 +422,14 @@ R (またはパッケージ) の結果や式が誤っている。rStats.js は�
 | D1188 | 1.35.1 | 欠測値と目標値がある管理図の processCapability | (`processCapability`, 1.35.1): qcc は停止します ("missing value where TRUE/FALSE needed")。LSL = USL = 目標値で標準偏差が 0 のときも同じです。rStats.js は欠測値を除外します。 | R: qcc |
 | D1191 | 1.35.1 | サイズを超える度数がある p 管理図の OC 曲線 | (`ocCurves`, 1.35.1): qcc はプロットで停止します ("'x' and 'y' lengths differ"、二項分布からの NaN を伴う)。rStats.js は有効な度数の曲線を返します。 | R: qcc |
 | D1192 | 1.35.1 | 中心、共分散、または newdata を与えた type が T2 の mqcc | (`mqcc`, 1.35.1): qcc は停止し ("'names' attribute must be the same length as the vector")、1e-300 付近のデータの共分散は R の solve で "exactly singular" になります。rStats.js は管理図を返します。 | R: qcc |
+
+<a id="r-fails-data-files"></a>
+
+### データファイル
+
+| 番号 | 版 | 対象 | 違い | 関連 |
+|---|---|---|---|---|
+| D1388 | 1.37.0 | readDta | : haven 2.5.5 が読めないファイルも読みます: 形式 120・121 (Stata 18 の別名変数。別名の値は別の frame にあり、欠測として読んで警告)、2 進の strL (GSO の型 129。形式の説明どおり NUL も含めてそのまま)、変数のないファイル。haven 2.5.5 はさらに 2 つを誤って読みます (新しい ReadStat、コミット 0fc1b47a は Stata の説明どおりに読む): 形式 119 の strL の参照はStata の `dta_119` では 3 + 5 バイトですが、haven は 2 + 6 バイトで書いて読みます (rStats.js は Stata の形で読み、haven のファイルも警告つきで読む)。形式 104〜108 の値ラベルを haven は読みません (LSF の 105 は "Unable to allocate memory" で止まる。foreign の `write.dta(version = 6)` のファイルのラベルは rStats.js では残る)。 | R: haven; R の誤り: 確定 |
 
 <a id="r-fails-hypothesis-tests"></a>
 
@@ -1286,7 +1302,7 @@ rStats.js が意図して R と違う: 入出力、既定値、より厳しい�
 | D1373 | 1.36.0 | readSas | sas7bdat の書式は、SAS が名前とは別に持つ幅をつけて返します (`BEST12`・`$6`)。haven は名前だけです (`BEST`・`$`)。haven が書いたファイルは書式全体を名前に持つので、どちらも `DATE9` などを返します。 | R: haven |
 | D1374 | 1.36.0 | readXpt | transport ファイルの末尾の空白が、詰め物とも空白の文字列だけの行とも読めるとき、haven と同じく詰め物として読み、rStats.js はそのことを警告で知らせます (haven は何も言わず、その行は失われます)。 | R: haven |
 | D1375 | 1.36.0 | readSas・readXpt・readSav・readPor・readXlsx | オプションは名前と A1 の範囲だけを受けます。`colSelect` は列名の並び (haven の`col_select` は位置や tidyselect の補助関数も受けます)、`range` は "B3:E6" か "Sheet!B3:E6" (readxl は cellranger の `cell_rows`・`cell_cols` も受けます)、`colNames` は真偽値か名前の並びです。readXlsx は同じ警告を 1 回だけ返します (R はセルごとに繰り返します)。 | R: haven, readxl |
-| D1376 | 1.36.0 | readSav・asFactor | `encoding: "windows-1252"` はすべてのバイトを解読します (TextDecoder の WHATWG の符号化)。haven の iconv はそのコードページが定めない 5 つのバイト (0x81・0x8D・0x8F・0x90・0x9D) を拒みます ("Unable to convert string to the requested encoding")。asFactor は値ラベルのない列にも `levels` を当てます (値、"labels" では何もなし)。haven の as_factor が `levels` を受けるのはラベルつきのベクトルだけです ("Arguments in `...` must be used")。 | R: haven |
+| D1376 | 1.36.0 | readSav・asFactor | `encoding: "windows-1252"` はすべてのバイトを解読します (TextDecoder の WHATWG の符号化)。haven の iconv はそのコードページが定めない 5 つのバイト (0x81・0x8D・0x8F・0x90・0x9D) を拒みます ("Unable to convert string to the requested encoding")。asFactor は値ラベルのない列にも `levels` を当てます (値、"labels" では何もなし)。haven の as_factor が `levels` を受けるのはラベルつきのベクトルだけです ("Arguments in `...` must be used")。 asFactor は日付・日時の列も因子にします (数を水準に。readDta、1.37.0)。haven の as_factor には Date の方法がありません ("no applicable method")。 | R: haven |
 | D1377 | 1.36.0 | readXlsx | list の列のセルはただの値です。日付は 1970 年からの秒 (`dates: "iso"` では ISO の文字列) なので、日付だったことはセルに残りません (R の list は POSIXct を保ちます)。`nMax: 0` で列の型に "skip" があると readxl は止まります ("All columns in a tibble must be vectors")。rStats.js は空のデータを返します。 | R: readxl |
 | D1378 | 1.36.0 | readSas・readXpt・readSav | (日本語): 文字コードを宣言しないファイル (transport ファイルはすべて、記録のない SPSS・SAS のファイル) は、文字列のバイトが合う UTF-8・Shift_JIS・EUC-JP のどれかで読み、UTF-8 でないときは警告します。少しの壊れたバイト(文字の途中で切れた文字列など) は U+FFFD として警告し、ほかの文字列はそのまま読みます。`encoding: "auto"` は宣言にかかわらず同じことをします。`encoding` は R・iconv の名前 ("CP932"・"SJIS"・"EUC-JP"・"latin1") も受けます。UTF-8 と宣言しているのに文字列が UTF-8 でないファイル (R が Shift_JIS の文字列から書くもの) は `"auto"` で読み、警告します (`encoding: "UTF-8"` で宣言どおりに読めます)。結果は使った文字コードを返します。haven の read_xpt には encoding がなく (Shift_JIS の文字列は壊れたUTF-8 になります)、haven は宣言のない SPSS・SAS のファイルを windows-1252 で、誤った宣言は宣言どおりに読みます。 | R: haven |
 | D1379 | 1.36.0 | readTable・readCsv・readCsv2・readDelim・readDelim2 | `checkNames: false` のとき、R は重なった列の名前をそのまま 2 つ残します(`rowNames` でその名前を指すと "subscript out of bounds" で止まります)。rStats.js の列はオブジェクトのキーなので、2 つ目には`checkNames: true` と同じく ".1" が付きます。 | R: R 本体 |
@@ -1294,6 +1310,9 @@ rStats.js が意図して R と違う: 入出力、既定値、より厳しい�
 | D1381 | 1.36.0 | readTable・readCsv・readCsv2・readDelim・readDelim2 | 複素数の列 (R の type.convert が "1+2i"・"3i" を変換するとき、または`colClasses: "complex"`) は型が "complex" で、値は R の表示の形の文字列 ("1+2i"・"0+3i") です。JavaScript に複素数がないためです。 | R: R 本体 |
 | D1382 | 1.36.0 | readTable・readCsv・readCsv2・readDelim・readDelim2 | (日本語): テキストはバイト列でも渡せます。`encoding` がなければ、合うUTF-8・Shift_JIS (Windows-31J)・EUC-JP のどれかで読み、UTF-8 でないときは警告します。少しの壊れたバイトは U+FFFD としてその行を警告で示し、残りはそのまま読みます。UTF-8 としても Shift_JIS としても正しい短いテキスト (半角カナ) は UTF-8 で読んで警告します。どれにも合わないテキストは windows-1252 で読みます。`encoding` を与えたときも、壊れたバイトは U+FFFD として警告します。`encoding` は R・iconv の名前 ("CP932"・"SJIS"・"EUC-JP"・"latin1") も受けます。結果は使った文字コードを返します。R は `fileEncoding` がなければロケールの文字コードで読み、UTF-8 のロケールでは Shift_JIS のファイルが"invalid multibyte string" で止まります (R 4.6.2)。 | R: R 本体 |
 | D1383 | 1.36.0 | readTable・readCsv・readCsv2・readDelim・readDelim2 | (壊れたテキスト): 既定では、R が止まるかデータを失う所で、壊れたテキストを読めるだけ読み、その行を警告で示します。閉じない引用符は文字として読みます (R: 最初の数行にあればデータなし、それより後なら残りのテキストが 1 つの欄に入ります)。`fill` のない短い行は埋めます (R: "line N did not have K elements")。列より欄の多い行は V と位置の名前の列を足します (R は次の行に折り返すか止まります)。最初の数行で名前より欄が多いときも同じです (R: "more columns than column names")。`colClasses` に合わない値は欠測にします (R: "scan() expected ...")。欠けた行名は "NA" に、重なった行名は make.unique と同じく一意にします (R: エラー)。`strict: true` で R と同じ動きになります。R が問題なく読むテキストはどちらでも同じ結果です (R との照合は `strict: true` で行います)。 | R: R 本体 |
+| D1384 | 1.37.0 | readDta | : 文字列の末尾の空白を残します。Stata の形式の説明は先頭と末尾の空白に意味があるとしています("Leading and trailing blanks are significant")。haven 2.5.5 は str# の列の末尾の空白を落とします (strL の列では残します)。ラベル (変数・値・データセットのラベル) の末尾の空白は haven と同じく落とします。 | R: haven |
+| D1385 | 1.37.0 | readDta | : 左寄せの日付の書式 (`%-td`・`%-d`・`%-tc`・`%-tC`) は Stata と同じく日付・日時として読みます ("-" は表示の寄せだけ)。haven 2.5.5 は数のまま返します。週〜年の書式 (`%tw`・`%tm`・`%tq`・`%th`・`%ty`) と営業日の暦 (`%tb`) はどちらも数のままです (ユーザーの決定、2026-12-08: 月は日ではない)。 | R: haven |
+| D1387 | 1.37.0 | readDta | (1.37.0、日本語): 形式 118 より前 (Stata 13 以前) のファイルは文字コードを宣言しません。`/io` のほかの読み込みと同じく、文字列のバイトに合う UTF-8・Shift_JIS・EUC-JP で読みます (Shift_JIS と EUC-JP では警告、どれにも合わなければwindows-1252)。haven は windows-1252 として読むので、haven 自身が version 8〜13 で書いた日本語のファイル (UTF-8 のバイト) は読めず ("Unable to convert string to the requested encoding")、日本語版 Stata の Shift_JIS のファイルは文字化けします。`encoding: "windows-1252"` で haven と同じに読みます。 haven の `encoding` は strL には効きません (何を指定しても UTF-8 として返す)。rStats.js はすべての文字列を同じ文字コードで読みます。 | R: haven |
 
 <a id="design-choice-hypothesis-tests"></a>
 

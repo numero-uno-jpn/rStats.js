@@ -29,7 +29,9 @@ SciPy (`scipy.stats`、`scipy.special`、`scipy.linalg`) は移植元のコー�
 
 ## 現状
 
-1.36.0: データファイルの読み込み、新しい入口 `/io`。SAS (`.sas7bdat`・`.xpt`)・SPSS (`.sav`・`.zsav`・`.por`)・Excel (`.xlsx`) を haven と
+1.37.0: Stata のファイルの読み込み (`readDta`、Stata 4〜19 の形式 104〜121)。Stata 自身の説明から書き、Stata の拡張欠測値とそのラベルにも対応。
+haven・foreign・試験が書いたファイルと網羅の配列で haven と照合。haven を超えて、形式 120・121、2 進の strL、`%tC` のうるう秒、古い形式の
+文字コードにも対応。1.36.0: データファイルの読み込み、新しい入口 `/io`。SAS (`.sas7bdat`・`.xpt`)・SPSS (`.sav`・`.zsav`・`.por`)・Excel (`.xlsx`) を haven と
 readxl と同じく、CSV・TSV を base R の `read.csv` の仲間と同じく読み、網羅の配列で R と照合。R を超えて、日本語の UTF-8・
 Shift_JIS・EUC-JP の自動判定と、壊れた CSV を読めるだけ読むこと (R と同じ動きは `strict: true`)。デモの「データファイル」タブで
 ファイルやサンプルファイルを読めます。1.35.1: export しているすべての関数 (805 個) の、オプションと入力の軸の網羅の配列での R との照合 (14 分野・約 12 万件) と、
@@ -80,7 +82,7 @@ rStats.js の名前の対応は [docs/ja/r-functions.md](docs/ja/r-functions.md)
 457 個の関数のうち [docs/ja/r-functions.md](docs/ja/r-functions.md) にないものの多くは、別の名前 (`summary.lm` に対する
 `lmSummary`)、式の中の関数 (`poly`・`ns`・`bs`)、R の仕組みの関数 (総称関数、`model.frame`) です。
 
-候補 (この順。ユーザーの決定、2026-12-05。データファイルを 2026-12-07 に先頭へ。その 1 版目は 1.36.0 で済み、次は Stata の `.dta`): まず **データファイルの読み込み**。
+候補 (この順。ユーザーの決定、2026-12-05。データファイルを 2026-12-07 に先頭へ。その 1 版目は 1.36.0、2 版目の Stata の `.dta` は 1.37.0): まず **データファイルの読み込み**。
 R の haven・foreign・readxl と同じように読む: ファイルの中身 (ArrayBuffer。ブラウザでも動くように) から、値ラベル・変数
 ラベルつきのデータフレームを返す。新しい入口 (`/io` など) にして、ほかの分野の大きさを増やさない。読み込み器は同じ作者の
 作業用のリポジトリ rDataIO.js (非公開。MIT。クリーンルームの記録もコードと一緒に取り込む。
@@ -90,12 +92,20 @@ ReadStat (MIT) を告知つきで移植) で書いたもので、そのリポジ
 (と公開のファイル) で照合し、日本語 (UTF-8・Shift_JIS。宣言のないファイルは自動で判定。R の上位互換) に対応する。同じ版で
 CSV・TSV を base R の `read.csv`・`read.csv2`・`read.delim`・`read.table` と同じように読む (`type.convert`。RFC 4180・R の文書・
 実験から新しく書く。結果を変えるオプションを広く入れて網羅の配列で照合する。日本語の扱いは同じで BOM にも対応)。次の版で
-Stata の `.dta` (102〜119)。1 版目 (1.36.0、入口 `/io`) で決めたこと (ユーザーの決定、2026-12-07): 関数は haven・readxl
+Stata の `.dta` (104〜121、1.37.0)。1 版目 (1.36.0、入口 `/io`) で決めたこと (ユーザーの決定、2026-12-07): 関数は haven・readxl
 の名前 (`readSas`・`readXpt` (V5・V8 は自動で判定)・`readSav` (`.sav` と `.zsav`)・`readPor`・`readXlsx`、`asFactor`)。値ラベルは
 haven と同じく数値の符号のまま返し、ラベルは別に持つ (`asFactor` で文字列の列と水準に)。日付と時刻は R の内部の数値
 (Date は 1970-01-01 からの日数、POSIXct は秒、UTC。文字列にもできる)。すべて同期 (解凍は RFC 1951 から新しく書く。
 ブラウザの DecompressionStream は使わない)。haven・readxl のオプションのうち結果を変えるものを広く入れ、網羅の配列で照合する。
 書き出しと低水準の部品 (解凍・浮動小数点の変換など) は公開しない。
+2 版目 (1.37.0、Stata の `.dta`) で決めたこと (ユーザーの決定、2026-12-08): 関数は `readDta` で haven の `read_dta` の
+オプション。形式 104〜121: 113〜121 は Stata 自身のプログラマ向けの説明 (online help の `dta`・`dta_113`〜`dta_121`) から書き、
+Stata が説明を載せていない 104〜112 は ReadStat (MIT、告知つき) から移植する。haven・foreign が書ける版は R と直接照合し、
+残りは試験で書いたファイルを haven に読ませる。120・121 (Stata 18 の別名変数。R は読めない。R の上位互換) は Stata の説明と
+だけ照らす。102・103 (説明も照合の相手もない) は理由を述べるエラーで止める。拡張欠測 `.a`〜`.z` はデータでは null にし、種類を別に持つ
+(`asFactor` は haven の `as_factor` と同じくその値ラベルを水準にする)。`%td` は日付、`%tc`・`%tC` は日時、週〜年の書式は
+haven と同じく数のまま。形式 118 より前 (文字コードを宣言しない) は 1.36.0 の自動判定 (UTF-8・Shift_JIS・EUC-JP・
+windows-1252、警告つき) で読み、`encoding: "windows-1252"` で haven と同じに (`readSav`・`readSas` と同じ形)。
 次に **分類とクラスタリング**。[simple-statistics](https://simple-statistics.github.io/) にあって rStats.js の `kmeans`・
 `hclust`・`cutree`・`lda` で足りないもの: シルエット幅 (`cluster::silhouette`)、階級の区切り (`classInt::classIntervals`:
 Fisher-Jenks・Jenks・等間隔)、単純ベイズの分類器とその予測 (`e1071::naiveBayes`・`predict`: 数値の列は正規分布、

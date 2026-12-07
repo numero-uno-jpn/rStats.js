@@ -47,6 +47,7 @@ each function in detail: [the API reference](https://numero-uno-jpn.github.io/rS
 | --- | --- | --- |
 | `haven::as_factor()` | `asFactor` | Turns labelled columns into factors, as haven's `as_factor` does: the column of strings and its levels. |
 | `readxl::excel_sheets()` | `excelSheets` | The names of the sheets of an Excel workbook, in order, as readxl's `excel_sheets` gives them. |
+| `haven::read_dta()` | `readDta` | Reads a Stata data file, as haven's `read_dta` does: the data, the variable labels, the value labels, the display formats; dates (%td) as days since 1970-01-01, date-times as seconds since 1970 UTC. |
 | `readxl::read_excel()` | `readXlsx` | Reads a sheet of an Excel workbook, as readxl's `read_excel` does: the names from the first row, the type of each column guessed from its first `guessMax` cells, and each cell coerced to its column's type with readxl's warning when it does not fit. |
 | `haven::read_por()` | `readPor` | Reads an SPSS portable file, as haven's `read_por` does; the rest as `readSav`. |
 | `haven::read_sas()` | `readSas` | Reads a SAS data set, as haven's `read_sas` does: the data, the variable labels, the formats, and dates as days since 1970-01-01, date-times as seconds since 1970 UTC and times as seconds. |

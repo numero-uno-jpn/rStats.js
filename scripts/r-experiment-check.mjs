@@ -61,6 +61,9 @@ const ALLOWED_PACKAGES = new Set([
   // haven, readxl and hms (the references of the readers of data files, src/io, 1.36.0, Issue #586; in the oracle image):
   // the owner's go-ahead of 2026-12-07. Their public functions are only called, on files the script writes or is given
   "haven", "readxl", "hms",
+  // foreign (GPL; in the oracle image, 0.8.92): only its write.dta, to write the old Stata formats 108 and 110 that haven
+  // reads back (1.37.0, readDta; the owner's go-ahead of 2026-12-08 to work on as recommended). Called, never read
+  "foreign",
   // afex (the reference of the tests area's aovEz; in the oracle image, 1.5.1): 1.35.1 P3, the owner's decision of
   // 2026-12-05. Its public functions are only called
   "afex",

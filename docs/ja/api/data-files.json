@@ -30,9 +30,9 @@
     "ja": "作った各因子の水準です。順序付きです。"
   },
   "DataFileResult#summary": {
-    "hash": "8bb58b3d997e",
-    "en": "The result of {@link readSav}, {@link readPor}, {@link readSas} and {@link readXpt}.",
-    "ja": "{@link readSav}、{@link readPor}、{@link readSas}、{@link readXpt} の結果です。"
+    "hash": "62423b00748f",
+    "en": "The result of {@link readSav}, {@link readPor}, {@link readSas}, {@link readXpt} and {@link readDta}.",
+    "ja": "{@link readSav}、{@link readPor}、{@link readSas}、{@link readXpt}、{@link readDta} の結果です。"
   },
   "DataFileResult.data#summary": {
     "hash": "f8d9b011cdda",
@@ -70,9 +70,9 @@
     "ja": "ファイルのバイト列です。ArrayBuffer、またはその上の型付き配列か DataView です (Node の Buffer、ブラウザーの File の `arrayBuffer()` の結果を Uint8Array で包んだもの)。"
   },
   "FileVariable#summary": {
-    "hash": "16da0ef0157a",
-    "en": "A column of a file read by {@link readSav}, {@link readPor}, {@link readSas} or {@link readXpt}: what haven keeps in\nthe column's attributes.",
-    "ja": "{@link readSav}、{@link readPor}、{@link readSas}、{@link readXpt} で読んだファイルの列です。haven が列の属性に保持する情報を持ちます。"
+    "hash": "a092f41b5bd4",
+    "en": "A column of a file read by {@link readSav}, {@link readPor}, {@link readSas}, {@link readXpt} or {@link readDta}:\nwhat haven keeps in the column's attributes.",
+    "ja": "{@link readSav}、{@link readPor}、{@link readSas}、{@link readXpt}、{@link readDta} で読んだファイルの列です。haven が列の属性に保持する情報を持ちます。"
   },
   "FileVariable.format#summary": {
     "hash": "2967971aa11f",
@@ -83,6 +83,11 @@
     "hash": "2f19f41d8aaa",
     "en": "The variable label (haven's attribute `label`); null when the file has none",
     "ja": "変数ラベルです (haven の属性 `label`)。ファイルにないときは null です。"
+  },
+  "FileVariable.missingTags#summary": {
+    "hash": "2b6549fe97c0",
+    "en": "Stata's extended missing values (`.a` to `.z`; haven's `tagged_na`): one entry per row of `data`, the letter of\nthe row's missing value, or null (a value, or the plain missing value `.`). The rows are null in `data`. Absent\nwhen the column has none in the rows read.",
+    "ja": "Stata の拡張欠測値 (`.a`〜`.z`。haven の `tagged_na`) です。`data` の行ごとに 1 つで、その行の欠測値の文字、または null (値か、ふつうの欠測値 `.`) です。これらの行は `data` では null です。読んだ行に拡張欠測値のない列では省かれます。"
   },
   "FileVariable.name#summary": {
     "hash": "0a9860b3cc05",
@@ -120,9 +125,9 @@
     "ja": "列が持つ内容です。数値、文字列、または日付 (1970-01-01 からの日数、R の Date)、日時 (1970-01-01 00:00 UTC からの秒数、R の POSIXct)、時刻または時間間隔 (秒、hms) である数値です。"
   },
   "ReadDataFileOptions#summary": {
-    "hash": "0c5c029817db",
-    "en": "Options of {@link readSav}, {@link readPor}, {@link readSas} and {@link readXpt}: haven's `col_select`, `skip`,\n`n_max`, and the conversion of dates.",
-    "ja": "{@link readSav}、{@link readPor}、{@link readSas}、{@link readXpt} のオプションです。haven の `col_select`、`skip`、`n_max` と、日付の変換です。"
+    "hash": "505203c87a78",
+    "en": "Options of {@link readSav}, {@link readPor}, {@link readSas}, {@link readXpt} and {@link readDta}: haven's\n`col_select`, `skip`, `n_max`, and the conversion of dates.",
+    "ja": "{@link readSav}、{@link readPor}、{@link readSas}、{@link readXpt}、{@link readDta} のオプションです。haven の `col_select`、`skip`、`n_max` と、日付の変換です。"
   },
   "ReadDataFileOptions.colSelect#summary": {
     "hash": "485d3ab39c25",
@@ -143,6 +148,16 @@
     "hash": "3a3573fb1116",
     "en": "The number of rows to skip at the start (haven's `skip`; a negative number is 0, as in haven). Default 0",
     "ja": "先頭で読み飛ばす行数です (haven の `skip`。負の数は 0 になり、haven と同じ)。既定は 0 です。"
+  },
+  "ReadDtaOptions#summary": {
+    "hash": "4335eec72df7",
+    "en": "Options of {@link readDta}: those of every reader, and the character encoding.",
+    "ja": "{@link readDta} のオプションです。すべての読み込みに共通のものと、文字コードです。"
+  },
+  "ReadDtaOptions.encoding#summary": {
+    "hash": "4051daba6cf5",
+    "en": "The character encoding of the strings (haven's `encoding`): R's and iconv's names (\"UTF-8\", \"CP932\", \"SJIS\",\n\"EUC-JP\", \"latin1\") or TextDecoder's (\"shift_jis\", \"windows-1252\", ...), or `\"auto\"`: UTF-8, Shift_JIS or EUC-JP,\nthe one the strings' bytes fit (windows-1252 when none fits). By default UTF-8 for a file of format 118 or later\n(Stata 14 on: they are UTF-8), else as `\"auto\"`: the formats before 118 do not say their encoding, and Japanese\nStata wrote Shift_JIS (haven reads them as windows-1252: give `encoding: \"windows-1252\"` for haven's reading). A\nfile of 118 or later whose strings are not UTF-8 is read as `\"auto\"` too, with a warning. Not in R: the\nautomatic choice.",
+    "ja": "文字列の文字コードです (haven の `encoding`)。R と iconv の名前 (\"UTF-8\"、\"CP932\"、\"SJIS\"、\"EUC-JP\"、\"latin1\") か TextDecoder の名前 (\"shift_jis\"、\"windows-1252\" など)、または `\"auto\"` (文字列のバイトが合う UTF-8・Shift_JIS・EUC-JP のどれか。どれにも合わなければ windows-1252) です。既定では形式 118 以降のファイル (Stata 14 以降。UTF-8 で書かれる) は UTF-8、それより前は `\"auto\"` と同じです。118 より前の形式は文字コードを宣言せず、日本語版 Stata は Shift_JIS で書きました (haven は windows-1252 として読みます。haven と同じに読むには `encoding: \"windows-1252\"`)。118 以降でも文字列が UTF-8 でないファイルは `\"auto\"` で読み、警告します。R にはありません: 自動選択。"
   },
   "ReadSasOptions#summary": {
     "hash": "c8b6bab3791f",
@@ -460,14 +475,14 @@
     "ja": "⟦code1⟧"
   },
   "asFactor#@param file": {
-    "hash": "c7cf167439fe",
-    "en": "a result of {@link readSav}, {@link readPor}, {@link readSas} or {@link readXpt}",
-    "ja": "{@link readSav}、{@link readPor}、{@link readSas}、{@link readXpt} の結果"
+    "hash": "d724a9eca325",
+    "en": "a result of {@link readSav}, {@link readPor}, {@link readSas}, {@link readXpt} or {@link readDta}",
+    "ja": "{@link readSav}、{@link readPor}、{@link readSas}、{@link readXpt}、{@link readDta} の結果"
   },
   "asFactor#summary": {
-    "hash": "7fef47660d36",
-    "en": "Turns labelled columns into factors, as haven's `as_factor` does: the column of strings and its levels. Each\nvalue is replaced by its label (`levels: \"default\"`, the default; values without a label stay as their text), by\nits label alone (`\"labels\"`), by its text (`\"values\"`) or by both (`\"both\"`). The levels are ordered by value\n(`\"labels\"`: in the file's order) and include the labels of values that the data do not contain; labels given\nto more than one value are one level. Numbers are written as R's as.character writes them. Equivalent to\n`haven::as_factor()` in R.",
-    "ja": "ラベル付きの列を因子にします。haven の `as_factor` と同じく、文字列の列とその水準を返します。各値は、そのラベル (`levels: \"default\"`、既定。ラベルのない値はそのテキストのまま)、ラベルだけ (`\"labels\"`)、値のテキスト (`\"values\"`)、または両方 (`\"both\"`) に置き換わります。水準は値の順に並び (`\"labels\"` ではファイルの順)、データにない値のラベルも含みます。複数の値に付いた同じラベルは 1 つの水準になります。数値は R の as.character と同じ書き方になります。R の `haven::as_factor()` と同等です。"
+    "hash": "d157a8be3bf4",
+    "en": "Turns labelled columns into factors, as haven's `as_factor` does: the column of strings and its levels. Each\nvalue is replaced by its label (`levels: \"default\"`, the default; values without a label stay as their text), by\nits label alone (`\"labels\"`), by its text (`\"values\"`) or by both (`\"both\"`). The levels are ordered by value\n(`\"labels\"`: in the file's order) and include the labels of values that the data do not contain; labels given\nto more than one value are one level. Numbers are written as R's as.character writes them. The labels of Stata's\nextended missing values (`.a` to `.z`, from {@link readDta}) are levels too, after those of the values, as in\nhaven. Equivalent to `haven::as_factor()` in R.",
+    "ja": "ラベル付きの列を因子にします。haven の `as_factor` と同じく、文字列の列とその水準を返します。各値は、そのラベル (`levels: \"default\"`、既定。ラベルのない値はそのテキストのまま)、ラベルだけ (`\"labels\"`)、値のテキスト (`\"values\"`)、または両方 (`\"both\"`) に置き換わります。水準は値の順に並び (`\"labels\"` ではファイルの順)、データにない値のラベルも含みます。複数の値に付いた同じラベルは 1 つの水準になります。数値は R の as.character と同じ書き方になります。Stata の拡張欠測値 (`.a`〜`.z`。{@link readDta} の結果) のラベルも、haven と同じく値の水準の後に水準になります。R の `haven::as_factor()` と同等です。"
   },
   "excelSheets#@param bytes": {
     "hash": "a00cfe11a8d9",
@@ -523,6 +538,21 @@
     "hash": "b9c180a863a1",
     "en": "Reads tab-separated values with a decimal comma, as R's `read.delim2` does. Equivalent to R's `read.delim2()`.",
     "ja": "小数点がカンマでタブ区切りの値を、R の `read.delim2` と同じく読みます。R の `read.delim2()` と同等です。"
+  },
+  "readDta#@example": {
+    "hash": "f2167be5edf2",
+    "en": "⟦code1⟧",
+    "ja": "⟦code1⟧"
+  },
+  "readDta#@param bytes": {
+    "hash": "a00cfe11a8d9",
+    "en": "the file's bytes",
+    "ja": "ファイルのバイト列"
+  },
+  "readDta#summary": {
+    "hash": "0f7960cd4fbb",
+    "en": "Reads a Stata data file (`.dta`, the formats of Stata 4 to Stata 19: 104 to 121), as haven's `read_dta` does: the\ndata, the variable labels, the value labels (in the file's order), the display formats; dates (%td) as days since\n1970-01-01, date-times (%tc, and %tC with its leap seconds taken out) as seconds since 1970 UTC. Stata's\nextended missing values `.a` to `.z` are null in the data, their letters in the column's `missingTags` (haven's\n`tagged_na`); their labels are kept with the others, and {@link asFactor} turns them into levels as haven does.\nLong strings (strL) are read; strings keep their trailing blanks, which Stata keeps (haven drops them; the labels\nlose theirs, as in haven).\n\nThe formats before 118 do not say their encoding: the strings are read as UTF-8, Shift_JIS or EUC-JP, the one\ntheir bytes fit (with a warning for Shift_JIS and EUC-JP), unless `encoding` says it. Format 120 and 121 (Stata 18's\nalias variables) are read beyond haven; an alias's values are in another frame and are read as missing, with a\nwarning. Formats 102 and 103 (Stata 1 to 3) are not read. Equivalent to `haven::read_dta()` in R.",
+    "ja": "Stata のデータファイル (`.dta`、Stata 4〜19 の形式 104〜121) を haven の `read_dta` と同じように読みます: データ、変数ラベル、値ラベル (ファイルの順)、表示の書式です。日付 (%td) は 1970-01-01 からの日数、日時 (%tc と、うるう秒を除いた %tC) は 1970 年からの秒 (UTC) です。Stata の拡張欠測値 `.a`〜`.z` はデータでは null で、その文字は列の `missingTags` にあります (haven の `tagged_na`)。そのラベルはほかのラベルと一緒に保持され、{@link asFactor} が haven と同じく水準にします。長い文字列 (strL) も読みます。文字列の末尾の空白は Stata と同じく残します (haven は落とします。ラベルの末尾の空白は haven と同じく落とします)。\n\n118 より前の形式は文字コードを宣言しないので、`encoding` で指定しない限り、文字列のバイトが合う UTF-8・Shift_JIS・EUC-JP のどれかで読みます (Shift_JIS と EUC-JP では警告)。形式 120・121 (Stata 18 の別名変数) は haven を超えて読みます。別名の値は別の frame にあるので欠測値として読み、警告します。形式 102・103 (Stata 1〜3) は読みません。R の `haven::read_dta()` と同等です。"
   },
   "readPor#@param bytes": {
     "hash": "a00cfe11a8d9",
