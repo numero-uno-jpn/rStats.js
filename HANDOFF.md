@@ -5,7 +5,7 @@
 - main 29ade368 (作業ブランチのツリーそのもの、commit-tree。Pages の 2 コミットを先に取り込み)、タグ v1.35.1 (→ dist 入りの
   48fc24b5)、`archive/check-1.35.1` (= dev/check-1.35.1 の 289af25b)、GitHub の Release、npm 承認済み (latest 1.35.1)。
 - **事故**: 手元の macOS だけで確かめて main に push し、CI の Linux x86_64 の Node 22 で 3 件、直した後にさらに 3 件の「環境で
-  違う」違いが出た (coxme の case 16 ほか)。Docker の Linux (`~/.claude/jobs/e76da9c2/tmp/linux-test.sh <node> <files>`、
+  違う」違いが出た (coxme の case 16 ほか)。Docker の Linux (`sh scripts/linux-test.sh <node> <files>`、ac78d5cc で repo に入れた。
   `--testTimeout=3600000` が要る: エミュレーションは遅い) で確かめてから optional の印で直した。その間 (約 3 時間) 公開中の
   デモが壊れていた。記憶 feedback-rstats-linux-before-release: 次から公開の前に Linux でも流す。
 - 公開後の確認: jsDelivr 200、Pages の API 英日に 1.35.1 の内容 (svyglm の追記)、公開中のデモが v1.35.1 を読んでエラーなし。
@@ -57,8 +57,8 @@ NEW-ts-50 と同じ)。
   既存の項目 (D0401・D0979・D0809・D1084・D0926 など) に写した。試験の理由は `D1234 (NEW-x-1, ...)` の形 (元の番号を
   括弧に残す)。英文は私、**日本語は `- (未訳) ` + 英文の仮の文** (ユーザーの決定: 和訳は ChatGPT)。未解明と書かれていた
   NEW-reg-60b・73・77・78、NEW-models-6、NEW-htestA-9、NEW-qcc-29 は UNRESOLVED-* に改名 (P5 へ)。R068・R069 を項目に
-  つないだ。道具は `~/.claude/jobs/e76da9c2/tmp/p6/` (apply.mjs: バッチの JSON → `differences.mjs add` と理由の置き換え、
-  move.mjs: 項目の移動)。試験の中で理由の先頭で既知を見分ける所 (numerics-deriv の STALE、fcarima の OWNERS、glmnet の
+  つないだ。道具は `scripts/differences-batch.mjs` (バッチの JSON → `differences.mjs add` と理由の置き換え) と
+  `scripts/differences-move.mjs` (項目の移動)。試験の中で理由の先頭で既知を見分ける所 (numerics-deriv の STALE、fcarima の OWNERS、glmnet の
   CV3_ONLY) は合わせて直した。
 - **svyglm の向きの訂正**: 欠測のある行で survey の標準誤差は rStats.js の √(N(n−1)/((N−1)n)) 倍 (小さい、case 357 で
   0.997775 を実測)。以前の記録 (この HANDOFF のセッション 56 の節を含む) の「大きい」は逆だった。TSDoc・D1315・試験の理由を直した。
@@ -83,7 +83,7 @@ NEW-ts-50 と同じ)。
    そのまま。理由なく届かない組を隠す除外はなし。
    (済) ブラウザの試験 (8267d9d4): ES モジュール 16/16、デモ 1507/1507。NOT_IN_DEMO_YET は空 (新しい export なし)。
    (済) 版上げ 719e090c: package (.json/-lock)、demo の VERSION、README・ROADMAP の状態、CDN の URL、大きさの表 (`npm run size`
-   の出力を `~/.claude/jobs/e76da9c2/tmp/sizetab.py` で表に写した)。CHANGELOG は公開の日まで unreleased。
+   の出力を表に写した。今は `node scripts/size-tables.mjs`)。CHANGELOG は公開の日まで unreleased。
 2. **公開 (ユーザーの承認が要る)**: 1.35.0 と同じ手順。main に 1 コミット (作業ブランチのツリーそのもの、commit-tree) → push
    → CI → CHANGELOG の日付 → タグ v1.35.1・`archive/check-1.35.1` → release.yml → **push の後すぐ npm の承認** (デモが壊れる
    時間を短く) → 公開後の確認 (jsDelivr、Pages の API 英日、公開中のデモ)。
