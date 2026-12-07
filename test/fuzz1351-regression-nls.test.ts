@@ -213,6 +213,8 @@ const KNOWN: KnownFuzz[] = [
   {
     fn: "getInitial",
     when: (c) => has(c, "offset") && initialRss(c, "js") < initialRss(c, "r"),
+    // (its one case, 1035, throws on Linux's x86_64 instead (1.35.1's CI; the optional entry above))
+    optional: true,
     reason: "D1284 (NEW-reg-13, design): getInitial is the least squares fit of the rows; on a response near 1e8 R's self-starting logistic ends far from it (its residual sum of squares the larger, checked here)",
   },
 
