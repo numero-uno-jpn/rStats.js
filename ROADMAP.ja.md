@@ -10,7 +10,8 @@ R の `stats` パッケージ (と `base` の関連部分) の数値計算の中
 結果のまま、素の TypeScript でカバーすること。対象は分布、記述統計、仮説検定、線形モデル、特殊関数、
 数値計算、線形代数の基本、さらに医学・生物学・心理学の研究の解析です。
 R を oracle とし、すべての関数を R の出力と照合します。R 自身が不正確な箇所では高精度の参照値と
-照合します ([docs/ja/accuracy.md](docs/ja/accuracy.md) を参照)。
+照合します ([docs/ja/accuracy.md](docs/ja/accuracy.md) を参照)。1.35.1 からは、新しい関数をオプションと入力の軸の網羅の
+配列でも R と照合し、それを済ませてからその関数を加えた版を公開します ([CONTRIBUTING.ja.md](CONTRIBUTING.ja.md))。
 
 狙いは空白を埋めることです。JavaScript には分布と特殊関数のライブラリ (正確で範囲も広い
 [stdlib-js](https://github.com/stdlib-js/stdlib) など) や記述統計のライブラリがあり、R 自体も

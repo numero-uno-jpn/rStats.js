@@ -35,6 +35,17 @@ Every function is compared with R output. Adding a function means adding three f
    and while `pending` is not empty. A plot-data or helper function counts as compared only when a test compares its
    own output with R's values (being built on a compared function is not enough).
 
+Beyond that grid, a function is compared with R on covering arrays of its options and input axes before the version
+that adds it is published (from 1.35.1; the earlier comparisons were mostly at the default options, and these arrays
+found results that were wrong in ordinary use). The experiment `experiments/fuzz1351-<area>-<group>.R` (on
+`experiments/fuzz1351-lib.R`; its arrays from `scripts/fuzz-array.mjs` and the factors in
+`briefs/check-1.35.1/factors/<area>.json`) covers every pair of option levels and input axes, and every triple within
+a group of related options, and runs in the x86_64 R image from standard input. Its test
+`test/fuzz1351-<area>-<group>.test.ts` compares through `test/helpers/fuzz.ts`; every remaining difference is a known
+one whose reason starts with its entry in the database of differences (`D0123`), or `UNRESOLVED-*` with the
+experiments made. `node scripts/fuzz-coverage.mjs --no-write --from-experiments` must report no function, key or value
+left unverified (`test/fuzzCoverage.test.ts` checks the list `briefs/check-1.35.1/todo.json`).
+
 Regenerating fixtures requires R in Docker:
 
 ```sh
@@ -209,7 +220,10 @@ rStats.js is MIT licensed. To keep it that way:
    Status in `ROADMAP.md` and `ROADMAP.ja.md`, and the size tables in `README.md`, `README.ja.md` and
    `docs/performance.md` (`npm run size`). Update the Japanese API translations (`node scripts/api-ja-extract.mjs`,
    then translate the entries marked `stale`; see `docs/ja/api/TRANSLATING.md`) and check the database of differences
-   (`node scripts/differences.mjs check`). Commit, then tag and push:
+   (`node scripts/differences.mjs check`). Check that the comparisons on covering arrays leave nothing unverified
+   (`node scripts/fuzz-coverage.mjs --no-write --from-experiments`) and run the whole suite on Node 22 as well as 24
+   (`npx --yes node@22 node_modules/vitest/vitest.mjs run`). In `CHANGELOG.md`, put the fixes that change the results
+   of ordinary calls first, under "Changed results", with the functions and the conditions. Commit, then tag and push:
    `git tag vX.Y.Z && git push origin vX.Y.Z`.
 2. `.github/workflows/release.yml` builds (and runs the typecheck and the tests, unless CI already passed on the
    tagged commit; see the comment in the workflow), and moves the tag to a commit that also

@@ -35,6 +35,15 @@ rStats.js に関心を持っていただきありがとうございます。こ�
    出てこない試験ファイルを挙げた項目があると失敗し、`pending` が空でない間も失敗する。描画用のデータや部品の関数は、
    その関数自身の出力を R の値と比べる試験があるときだけ照合ありとする (照合済みの関数の上に作られているだけでは足りない)。
 
+この格子に加えて、関数はオプションと入力の軸の網羅の配列でも R と照合し、それを済ませてからその関数を加えた版を公開します
+(1.35.1 から。それまでの照合は既定のオプションが中心で、この配列で普通の使い方の誤った結果が見つかりました)。実験
+`experiments/fuzz1351-<分野>-<群>.R` (`experiments/fuzz1351-lib.R` の上に書き、配列は `scripts/fuzz-array.mjs`、要因は
+`briefs/check-1.35.1/factors/<分野>.json`) は、オプションの水準と入力の軸のすべての 2 個の組と、関係するオプションの群の中の
+すべての 3 個の組を含み、x86_64 の R のイメージで標準入力から流します。その試験 `test/fuzz1351-<分野>-<群>.test.ts` は
+`test/helpers/fuzz.ts` で比べ、残る違いはすべて、理由が差異のデータベースの項目 (`D0123`) で始まる既知の違いか、行った実験を
+書いた `UNRESOLVED-*` にします。`node scripts/fuzz-coverage.mjs --no-write --from-experiments` が、照合していない関数・キー・
+値を 1 つも挙げないこと (`test/fuzzCoverage.test.ts` が一覧 `briefs/check-1.35.1/todo.json` を確かめます)。
+
 フィクスチャを生成し直すには、Docker 上の R が必要です。
 
 ```sh
@@ -203,7 +212,10 @@ rStats.js は MIT ライセンスです。それを保つために、次のこ�
    `docs/ja/api-reference.md` の CDN の URL、`docs/plotting.md` と `docs/ja/plotting.md` の CDN の URL (`rstats@X.Y.Z`)、`ROADMAP.md` と `ROADMAP.ja.md` の状態、`README.md`・`README.ja.md`・
    `docs/performance.md` の大きさの表 (`npm run size`) を更新します。日本語の API の訳を更新し
    (`node scripts/api-ja-extract.mjs` の後、`stale` の項目を訳し直す。`docs/ja/api/TRANSLATING.md` を参照)、差異の
-   データベースを確かめます (`node scripts/differences.mjs check`)。コミットし、タグを付けて push します:
+   データベースを確かめます (`node scripts/differences.mjs check`)。網羅の配列の照合に照合していないものが残っていないこと
+   (`node scripts/fuzz-coverage.mjs --no-write --from-experiments`) を確かめ、全体の試験を Node 24 に加えて Node 22 でも流します
+   (`npx --yes node@22 node_modules/vitest/vitest.mjs run`)。`CHANGELOG.md` では、普通の呼び出しの結果が変わる修正を
+   "Changed results" の見出しで先頭に置き、関数と条件を書きます。コミットし、タグを付けて push します:
    `git tag vX.Y.Z && git push origin vX.Y.Z`。
 2. `.github/workflows/release.yml` がビルドし (型検査とテストは、タグを付けたコミットで CI が成功していれば省きます。
    ワークフローのコメントを参照)、`dist/` も含むコミットへタグを

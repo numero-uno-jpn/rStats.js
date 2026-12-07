@@ -9,7 +9,8 @@ TypeScript, with R's function names, defaults and numerical results: distributio
 statistics, hypothesis tests, linear models, special functions, numerical methods and the basics
 of linear algebra; and beyond it the analyses of medical, biological and psychological research. R is the oracle:
 every function is tested against R's output, and against high-precision reference values where R itself is
-inaccurate (see [docs/accuracy.md](docs/accuracy.md)).
+inaccurate (see [docs/accuracy.md](docs/accuracy.md)). From 1.35.1 a new function is also compared with R on covering arrays
+of its options and input axes before the version that adds it is published ([CONTRIBUTING.md](CONTRIBUTING.md)).
 
 The point is to fill a gap. JavaScript has libraries for distributions and special functions
 (such as [stdlib-js](https://github.com/stdlib-js/stdlib), which is accurate and broad) and for
