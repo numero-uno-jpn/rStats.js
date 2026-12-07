@@ -1,0 +1,206 @@
+R version: R version 4.3.3 (2024-02-29) 
+Platform: x86_64-pc-linux-gnu 
+Locale: LC_CTYPE=C.UTF-8;LC_NUMERIC=C;LC_TIME=C.UTF-8;LC_COLLATE=C.UTF-8;LC_MONETARY=C.UTF-8;LC_MESSAGES=C.UTF-8;LC_PAPER=C.UTF-8;LC_NAME=C;LC_ADDRESS=C;LC_TELEPHONE=C;LC_MEASUREMENT=C.UTF-8;LC_IDENTIFICATION=C 
+Timezone: Etc/UTC 
+Session info:
+R version 4.3.3 (2024-02-29)
+Platform: x86_64-pc-linux-gnu (64-bit)
+Running under: Ubuntu 24.04.5 LTS
+
+Matrix products: default
+BLAS:   /usr/lib/x86_64-linux-gnu/blas/libblas.so.3.12.0 
+LAPACK: /usr/lib/x86_64-linux-gnu/lapack/liblapack.so.3.12.0
+
+locale:
+ [1] LC_CTYPE=C.UTF-8       LC_NUMERIC=C           LC_TIME=C.UTF-8       
+ [4] LC_COLLATE=C.UTF-8     LC_MONETARY=C.UTF-8    LC_MESSAGES=C.UTF-8   
+ [7] LC_PAPER=C.UTF-8       LC_NAME=C              LC_ADDRESS=C          
+[10] LC_TELEPHONE=C         LC_MEASUREMENT=C.UTF-8 LC_IDENTIFICATION=C   
+
+time zone: Etc/UTC
+tzcode source: system (glibc)
+
+attached base packages:
+[1] stats     graphics  grDevices utils     datasets  methods   base     
+
+loaded via a namespace (and not attached):
+[1] compiler_4.3.3
+
+===== automatic row names when data rows are wider than the header =====
+Expression: utils::read.csv(text = "value\nr1,10\nr2,20", stringsAsFactors = FALSE, 
+    check.names = FALSE)
+Result:
+structure(list(value = c(10L, 20L)), class = "data.frame", row.names = c("r1", 
+"r2"))
+
+===== ordinary rectangular CSV with no row names =====
+Expression: utils::read.csv(text = "id,value\nr1,10\nr2,20", stringsAsFactors = FALSE, 
+    check.names = FALSE)
+Result:
+structure(list(id = c("r1", "r2"), value = c(10L, 20L)), class = "data.frame", row.names = c(NA, 
+-2L))
+
+===== explicit column classes including a skipped column =====
+Expression: utils::read.csv(text = "id,age,active,note\n001,42,TRUE,keep\n002,NA,FALSE,drop", 
+    colClasses = c("character", "integer", "logical", "NULL"), 
+    stringsAsFactors = FALSE, check.names = FALSE)
+Result:
+structure(list(id = c("001", "002"), age = c(42L, NA), active = c(TRUE, 
+FALSE)), class = "data.frame", row.names = c(NA, -2L))
+
+===== custom na.strings and character conversion =====
+Expression: utils::read.csv(text = "value\nNA\n  NULL  ", na.strings = "NULL", 
+    colClasses = "character", stringsAsFactors = FALSE)
+Result:
+structure(list(value = c("NA", "  NULL  ")), class = "data.frame", row.names = c(NA, 
+-2L))
+
+===== empty character field when empty string is not configured as NA =====
+Expression: utils::read.csv(text = "value\n\"\"", na.strings = "NA", colClasses = "character", 
+    stringsAsFactors = FALSE)
+Result:
+structure(list(value = character(0)), class = "data.frame", row.names = integer(0))
+
+===== short row with fill enabled and custom na.strings =====
+Expression: utils::read.csv(text = "a,b\nx", fill = TRUE, na.strings = "NA", 
+    colClasses = c("character", "character"), stringsAsFactors = FALSE)
+Result:
+structure(list(a = "x", b = ""), class = "data.frame", row.names = c(NA, 
+-1L))
+
+===== decimal comma with semicolon separator =====
+Expression: utils::read.csv2(text = "value;label\n1,25;a\n2,5;b", stringsAsFactors = FALSE)
+Result:
+structure(list(value = c(1.25, 2.5), label = c("a", "b")), class = "data.frame", row.names = c(NA, 
+-2L))
+
+===== comment marker outside quoted fields =====
+Expression: utils::read.csv(text = "a,b\n1,2 # tail\n3,\"x#y\"", comment.char = "#", 
+    stringsAsFactors = FALSE)
+Result:
+structure(list(a = c(1L, 3L), b = c("2 ", "x#y")), class = "data.frame", row.names = c(NA, 
+-2L))
+
+===== whitespace around character fields =====
+Expression: utils::read.table(text = "value\n\"  padded  \"\n  plain  ", 
+    header = TRUE, colClasses = "character", stringsAsFactors = FALSE)
+Result:
+structure(list(value = c("  padded  ", "plain")), class = "data.frame", row.names = c(NA, 
+-2L))
+
+===== empty unquoted character cell in a delimited record =====
+Expression: utils::read.csv(text = "a,b\n,keep", colClasses = c("character", 
+    "character"), na.strings = "NA", stringsAsFactors = FALSE)
+Result:
+structure(list(a = "", b = "keep"), class = "data.frame", row.names = c(NA, 
+-1L))
+
+===== empty quoted character cell in a delimited record =====
+Expression: utils::read.csv(text = "a,b\n\"\",keep", colClasses = c("character", 
+    "character"), na.strings = "NA", stringsAsFactors = FALSE)
+Result:
+structure(list(a = "", b = "keep"), class = "data.frame", row.names = c(NA, 
+-1L))
+
+===== empty character cell explicitly included in na.strings =====
+Expression: utils::read.csv(text = "a,b\n,keep", colClasses = c("character", 
+    "character"), na.strings = c("NA", ""), stringsAsFactors = FALSE)
+Result:
+structure(list(a = NA_character_, b = "keep"), class = "data.frame", row.names = c(NA, 
+-1L))
+
+===== short row padded into a character column with default na.strings =====
+Expression: utils::read.csv(text = "a,b\nx", fill = TRUE, colClasses = c("character", 
+    "character"), stringsAsFactors = FALSE)
+Result:
+structure(list(a = "x", b = ""), class = "data.frame", row.names = c(NA, 
+-1L))
+
+===== short row padded into an integer column =====
+Expression: utils::read.csv(text = "a,b\n1", fill = TRUE, colClasses = c("integer", 
+    "integer"), stringsAsFactors = FALSE)
+Result:
+structure(list(a = 1L, b = NA_integer_), class = "data.frame", row.names = c(NA, 
+-1L))
+
+===== custom NA token with unquoted surrounding spaces and strip.white false =====
+Expression: utils::read.csv(text = "value\n  NULL  ", na.strings = "NULL", 
+    colClasses = "character", strip.white = FALSE, stringsAsFactors = FALSE)
+Result:
+structure(list(value = "  NULL  "), class = "data.frame", row.names = c(NA, 
+-1L))
+
+===== custom NA token with unquoted surrounding spaces and strip.white true =====
+Expression: utils::read.csv(text = "value\n  NULL  ", na.strings = "NULL", 
+    colClasses = "character", strip.white = TRUE, stringsAsFactors = FALSE)
+Result:
+structure(list(value = NA_character_), class = "data.frame", row.names = c(NA, 
+-1L))
+
+===== quoted custom NA token with strip.white true =====
+Expression: utils::read.csv(text = "value\n\"  NULL  \"", na.strings = "NULL", 
+    colClasses = "character", strip.white = TRUE, stringsAsFactors = FALSE)
+Result:
+structure(list(value = "  NULL  "), class = "data.frame", row.names = c(NA, 
+-1L))
+
+===== quoted empty record with blank.lines.skip false =====
+Expression: utils::read.csv(text = "value\n\"\"\nkeep", na.strings = "NA", 
+    colClasses = "character", blank.lines.skip = FALSE, stringsAsFactors = FALSE)
+Result:
+structure(list(value = c("", "keep")), class = "data.frame", row.names = c(NA, 
+-2L))
+
+===== unquoted blank physical line with blank.lines.skip false =====
+Expression: utils::read.csv(text = "value\n\nkeep", na.strings = "NA", colClasses = "character", 
+    blank.lines.skip = FALSE, stringsAsFactors = FALSE)
+Result:
+structure(list(value = c("", "keep")), class = "data.frame", row.names = c(NA, 
+-2L))
+
+===== automatic inference: blank cell alongside numeric values =====
+Expression: utils::read.csv(text = "a,b\n1,\n2,3", stringsAsFactors = FALSE)
+Result:
+structure(list(a = 1:2, b = c(NA, 3L)), class = "data.frame", row.names = c(NA, 
+-2L))
+
+===== automatic inference: blank cell alongside character values =====
+Expression: utils::read.csv(text = "a,b\nx,\ny,z", stringsAsFactors = FALSE)
+Result:
+structure(list(a = c("x", "y"), b = c("", "z")), class = "data.frame", row.names = c(NA, 
+-2L))
+
+===== automatic inference: a column containing only blank cells =====
+Expression: utils::read.csv(text = "a,b\n,one\n,two", stringsAsFactors = FALSE)
+Result:
+structure(list(a = c(NA, NA), b = c("one", "two")), class = "data.frame", row.names = c(NA, 
+-2L))
+
+===== automatic inference: a column containing only NA tokens =====
+Expression: utils::read.csv(text = "a,b\nNA,one\nNA,two", stringsAsFactors = FALSE)
+Result:
+structure(list(a = c(NA, NA), b = c("one", "two")), class = "data.frame", row.names = c(NA, 
+-2L))
+
+===== explicit logical conversion accepts T and F =====
+Expression: utils::read.csv(text = "value\nT\nF\nTRUE\nFALSE", colClasses = "logical", 
+    stringsAsFactors = FALSE)
+Result:
+structure(list(value = c(TRUE, FALSE, TRUE, FALSE)), class = "data.frame", row.names = c(NA, 
+-4L))
+
+===== explicit numeric conversion accepts special numeric tokens =====
+Expression: utils::read.csv(text = "value\nInf\n-Infinity\nNaN\n1e3", colClasses = "numeric", 
+    stringsAsFactors = FALSE)
+Result:
+structure(list(value = c(Inf, -Inf, NaN, 1000)), class = "data.frame", row.names = c(NA, 
+-4L))
+
+===== explicit integer conversion at and beyond 32-bit range =====
+Expression: utils::read.csv(text = "value\n2147483647\n2147483648", colClasses = "integer", 
+    stringsAsFactors = FALSE)
+Result:
+structure(list(message = "scan() expected 'an integer', got '2147483648'", 
+    class = c("simpleError", "error", "condition")), class = "experiment_error")
+
+===== END OF EXPERIMENTS =====

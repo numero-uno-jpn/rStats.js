@@ -1,0 +1,1 @@
+667a3aa893427e381e7861a36c028d5f70f35ff54c2ac1f7b8ebcb16411f1734  base-reader-compat.txt

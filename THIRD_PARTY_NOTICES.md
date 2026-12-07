@@ -352,6 +352,51 @@ above.)
 
 ---
 
+## ReadStat
+
+- Source: https://github.com/WizardMac/ReadStat (commit 0fc1b47a6728ad9f195f535bf9192e0da20e6895; `LICENSE` blob
+  2e12343c1183277ae05c304fae47e9e1f234dd12). Adapted in the author's working repository rDataIO.js and brought into
+  rStats.js; the upstream files and blobs, and the parts of each that were adapted, are listed in
+  `oracle/io/records/THIRD_PARTY_NOTICES.md`:
+  - SAS RLE and RDC decompression: `src/sas/readstat_sas_rle.c`, `src/sas/readstat_sas_rdc.c`
+  - SAS7BDAT pages, dictionary and rows: `src/sas/readstat_sas7bdat_read.c`, `src/sas/readstat_sas.c`,
+    `src/sas/readstat_sas.h`
+  - SPSS SAV row decompression and ZSAV block framing: `src/spss/readstat_sav_compress.c`,
+    `src/spss/readstat_zsav_read.c`
+  - SPSS SAV dictionary and rows: `src/spss/readstat_sav_read.c`, `src/spss/readstat_sav.c`,
+    `src/spss/readstat_sav_parse.rl`, `src/spss/readstat_sav.h`, `src/spss/readstat_spss.h`
+  - SPSS portable files: `src/spss/readstat_por_read.c`, `src/spss/readstat_por.c` (the character tables),
+    `src/spss/readstat_por_parse.rl`, `src/spss/readstat_por.h`
+- Used in: `src/io/sas-compression.ts`, `src/io/sas7bdat.ts`, `src/io/spss-compression.ts`, `src/io/spss-sav.ts`,
+  `src/io/spss-por.ts` (the readers of SAS and SPSS files). The other files of `src/io/` (XPT, XLSX, the IBM floating
+  point, the byte reader, the errors and types) were written from the formats' public specifications, without ported
+  code.
+- License: MIT
+
+```
+Copyright (c) 2013-2016 Evan Miller (except where otherwise noted)
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
+```
+
+---
+
 ## Public-domain sources (listed for attribution)
 
 The following algorithms come from public-domain software. No license terms apply;
