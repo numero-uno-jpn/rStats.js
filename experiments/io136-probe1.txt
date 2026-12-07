@@ -1,0 +1,75 @@
+== SPSS: format.spss on a double, write_sav, read_sav
+F8.2                   class=numeric                      num=1.39000e+10,8.63995e+04,         NA fmt=F8.2
+DATE11                 class=Date                         num=  19451.6296296296,-141427.0000057870,                NA fmt=DATE11
+ADATE10                class=Date                         num=  19451.6296296296,-141427.0000057870,                NA fmt=ADATE10
+EDATE10                class=Date                         num=  19451.6296296296,-141427.0000057870,                NA fmt=EDATE10
+JDATE7                 class=Date                         num=  19451.6296296296,-141427.0000057870,                NA fmt=JDATE7
+SDATE10                class=Date                         num=  19451.6296296296,-141427.0000057870,                NA fmt=SDATE10
+QYR8                   class=numeric                      num=1.39000e+10,8.63995e+04,         NA fmt=QYR8
+MOYR8                  class=numeric                      num=1.39000e+10,8.63995e+04,         NA fmt=MOYR8
+WKYR10                 class=numeric                      num=1.39000e+10,8.63995e+04,         NA fmt=WKYR10
+DATETIME20             class=POSIXct/POSIXt               num=  1680620800.0,-12219292800.5,            NA fmt=DATETIME20
+YMDHMS19               class=numeric                      num=1.39000e+10,8.63995e+04,         NA fmt=YMDHMS19
+TIME8                  class=hms/difftime                 num=1.39000e+10,8.63995e+04,         NA fmt=TIME8
+DTIME13                class=hms/difftime                 num=1.39000e+10,8.63995e+04,         NA fmt=DTIME13
+WKDAY9                 class=numeric                      num=1.39000e+10,8.63995e+04,         NA fmt=WKDAY9
+MONTH9                 class=numeric                      num=1.39000e+10,8.63995e+04,         NA fmt=MONTH9
+DOLLAR10.2             class=numeric                      num=1.39000e+10,8.63995e+04,         NA fmt=DOLLAR10.2
+PCT8.2                 class=numeric                      num=1.39000e+10,8.63995e+04,         NA fmt=PCT8.2
+COMMA10.2              class=numeric                      num=1.39000e+10,8.63995e+04,         NA fmt=COMMA10.2
+E10.3                  class=numeric                      num=1.39000e+10,8.63995e+04,         NA fmt=E10.3
+N8                     class=numeric                      num=1.39000e+10,8.63995e+04,         NA fmt=N8
+== SAS transport: format.sas on a double, write_xpt (version 5 and 8), read_xpt
+v5 BEST12              ERROR `name` must be 8 characters or fewer.
+v5 DATE9               ERROR `name` must be 8 characters or fewer.
+v5 DATE                ERROR `name` must be 8 characters or fewer.
+v5 MMDDYY10            ERROR `name` must be 8 characters or fewer.
+v5 DDMMYY10            ERROR `name` must be 8 characters or fewer.
+v5 YYMMDD10            ERROR `name` must be 8 characters or fewer.
+v5 E8601DA             ERROR `name` must be 8 characters or fewer.
+v5 B8601DA             ERROR `name` must be 8 characters or fewer.
+v5 MONYY7              ERROR `name` must be 8 characters or fewer.
+v5 YEAR4               ERROR `name` must be 8 characters or fewer.
+v5 WEEKDATE            ERROR `name` must be 8 characters or fewer.
+v5 WORDDATE            ERROR `name` must be 8 characters or fewer.
+v5 JULIAN7             ERROR `name` must be 8 characters or fewer.
+v5 DATETIME20          ERROR `name` must be 8 characters or fewer.
+v5 E8601DT             ERROR `name` must be 8 characters or fewer.
+v5 DATEAMPM            ERROR `name` must be 8 characters or fewer.
+v5 TIME8               ERROR `name` must be 8 characters or fewer.
+v5 HHMM                ERROR `name` must be 8 characters or fewer.
+v5 TOD                 ERROR `name` must be 8 characters or fewer.
+v5 COMMA10             ERROR `name` must be 8 characters or fewer.
+v5 DOLLAR10            ERROR `name` must be 8 characters or fewer.
+v8 BEST12              class=numeric                      num=20000.0,    1.5,     NA fmt=BEST12
+v8 DATE9               class=Date                         num=16347.0,-3651.5,     NA fmt=DATE9
+v8 DATE                class=Date                         num=16347.0,-3651.5,     NA fmt=DATE
+v8 MMDDYY10            class=Date                         num=16347.0,-3651.5,     NA fmt=MMDDYY10
+v8 DDMMYY10            class=Date                         num=16347.0,-3651.5,     NA fmt=DDMMYY10
+v8 YYMMDD10            class=Date                         num=16347.0,-3651.5,     NA fmt=YYMMDD10
+v8 E8601DA             class=Date                         num=16347.0,-3651.5,     NA fmt=E8601DA
+v8 B8601DA             class=Date                         num=16347.0,-3651.5,     NA fmt=B8601DA
+v8 MONYY7              class=numeric                      num=20000.0,    1.5,     NA fmt=MONYY7
+v8 YEAR4               class=numeric                      num=20000.0,    1.5,     NA fmt=YEAR4
+v8 WEEKDATE            class=Date                         num=16347.0,-3651.5,     NA fmt=WEEKDATE
+v8 WORDDATE            class=numeric                      num=20000.0,    1.5,     NA fmt=WORDDATE
+v8 JULIAN7             class=numeric                      num=20000.0,    1.5,     NA fmt=JULIAN7
+v8 DATETIME20          class=POSIXct/POSIXt               num=-315599200.0,-315619198.5,          NA fmt=DATETIME20
+v8 E8601DT             class=POSIXct/POSIXt               num=-315599200.0,-315619198.5,          NA fmt=E8601DT
+v8 DATEAMPM            class=Date                         num=16347.0,-3651.5,     NA fmt=DATEAMPM
+v8 TIME8               class=hms/difftime                 num=20000.0,    1.5,     NA fmt=TIME8
+v8 HHMM                class=hms/difftime                 num=20000.0,    1.5,     NA fmt=HHMM
+v8 TOD                 class=numeric                      num=20000.0,    1.5,     NA fmt=TOD
+v8 COMMA10             class=numeric                      num=20000.0,    1.5,     NA fmt=COMMA10
+v8 DOLLAR10            class=numeric                      num=20000.0,    1.5,     NA fmt=DOLLAR10
+== R classes written and read back
+sav d                  class=Date                         num=20794,-3653,   NA fmt=DATE11
+sav t                  class=POSIXct/POSIXt               num=1796646896.5,         0.0,          NA fmt=DATETIME20
+sav h                  class=hms/difftime                 num=45296.5,    0.0,     NA fmt=TIME8
+xpt5 ERROR `name` must be 8 characters or fewer. 
+xpt8 d                 class=Date                         num=20794,-3653,   NA fmt=DATE
+xpt8 t                 class=POSIXct/POSIXt               num=1796646896.5,         0.0,          NA fmt=DATETIME
+xpt8 h                 class=hms/difftime                 num=45296.5,    0.0,     NA fmt=TIME
+sas7bdat d             class=Date                         num=20794,-3653,   NA fmt=DATE
+sas7bdat t             class=POSIXct/POSIXt               num=1796646896.5,         0.0,          NA fmt=DATETIME
+sas7bdat h             class=hms/difftime                 num=45296.5,    0.0,     NA fmt=TIME

@@ -58,6 +58,9 @@ const ALLOWED_PACKAGES = new Set([
   // epsilonSquared and tost; in the oracle image): 1.35.1 P3v, added while the owner was away, as recommended (the
   // integrator's decision of 2026-12-05). Their public functions are only called
   "effectsize", "equivalence",
+  // haven, readxl and hms (the references of the readers of data files, src/io, 1.36.0, Issue #586; in the oracle image):
+  // the owner's go-ahead of 2026-12-07. Their public functions are only called, on files the script writes or is given
+  "haven", "readxl", "hms",
   // afex (the reference of the tests area's aovEz; in the oracle image, 1.5.1): 1.35.1 P3, the owner's decision of
   // 2026-12-05. Its public functions are only called
   "afex",
