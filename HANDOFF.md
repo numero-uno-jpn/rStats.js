@@ -100,6 +100,8 @@ haven の read_por で読んで照合。XLSX は R の外 (Python など) で作
    UTF-8 は自動で読み直す、CSV の救済 (閉じない引用符・短い行・長い行・名前のない列・colClasses に合わない値・行名)。
    R との照合は strict: true で全部一致のまま、救済は test/io/delimRescue.test.ts。差異 D1378・D1382 書き直し、D1383。
    記録の 12 節。網羅は strict を除外 (dates と同じ形)。
+   **ユーザーの決定 (12-07)**: SPSS・SAS・Excel のファイルそのものが壊れているときはエラーで止めるままでよい (中途半端に
+   読めるほうが悪い)。救済は CSV の構造と文字コードだけ。
 3. デモの例 (公開の時: バイト列を埋め込んだ例と R の結果、NOT_IN_DEMO_YET を空に)、README の大きさの表
    (`node scripts/size-tables.mjs`)、版上げ、CHANGELOG の日付。
 4. 公開 (ユーザーの承認): 1.35.1 と同じ手順。
