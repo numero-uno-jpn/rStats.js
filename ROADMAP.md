@@ -29,7 +29,10 @@ against R and are not a priority.
 
 ## Status
 
-1.35.1: comparisons with R of every exported function (805) on covering arrays of its options and input axes (about
+1.36.0: reading data files, in a new entry point `/io`: SAS (`.sas7bdat`, `.xpt`), SPSS (`.sav`, `.zsav`, `.por`) and Excel
+(`.xlsx`) as haven and readxl read them, and CSV and TSV as base R's `read.csv` family reads them, compared with R on
+covering arrays; beyond R, Japanese text in UTF-8, Shift_JIS or EUC-JP found automatically, and broken CSV read as far as
+it goes (`strict: true` for R's behaviour); the demo's Data files tab reads a file or the sample files. 1.35.1: comparisons with R of every exported function (805) on covering arrays of its options and input axes (about
 120000 calls in fourteen areas), and the errors they found (some of which changed the results of ordinary calls; see the
 CHANGELOG). 1.35.0: the parts of four areas that earlier versions left out by decision (estimated marginal means, mixed models,
 metafor, and diagnostic accuracy, survival and power; 22 new functions and many new options). 1.34.1: comparisons with R on random inputs with combinations of options and on the data sets of R and its packages
@@ -85,7 +88,8 @@ and much used in 1.29.0, smoothing in 1.30.0, optimisation and likelihood in 1.3
 are mostly there under other names (`lmSummary` for `summary.lm`), terms of formulas (`poly`, `ns`, `bs`) or R's
 machinery (generics, `model.frame`).
 
-Candidates, in this order (the user, 2026-12-05; data files moved first on 2026-12-07): first **reading data files**,
+Candidates, in this order (the user, 2026-12-05; data files moved first on 2026-12-07; their first version is 1.36.0,
+done, and Stata `.dta` is next): first **reading data files**,
 as R's haven, foreign and readxl read them: the file's bytes (an ArrayBuffer, so that it works in browsers) to a data
 frame with the value and variable labels, in a new entry point (`/io` or similar) so that the other areas do not grow.
 Its readers are written in rDataIO.js, the same author's working repository (private;

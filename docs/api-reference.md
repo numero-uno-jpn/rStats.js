@@ -85,10 +85,11 @@ penalized regression (`glmnet`). For example, `rq("y ~ x", data, { tau: 0.5 })` 
 `glmnet(x, y, { family: "gaussian", alpha: 1 })` fits a lasso path. Use `rqSummary` / `rqPredictInterval`,
 `geeSummary` / `geeVcov` / `geeQIC`, and `glmnetCoef` / `glmnetPredict` / `cvGlmnet` for their methods.
 
-Without a bundler, `https://cdn.jsdelivr.net/npm/@numero-uno-jpn/rstats@1.35.1/dist/rstats.js` is one ES module with
+Without a bundler, `https://cdn.jsdelivr.net/npm/@numero-uno-jpn/rstats@1.36.0/dist/rstats.js` is one ES module with
 every function except mixed models, regression, estimated marginal means, multivariate analysis, time series,
-smoothing, causal inference and plot data, which are in `dist/mixed.js`, `dist/regression.js`, `dist/emmeans.js`,
-`dist/multivariate.js`, `dist/timeseries.js`, `dist/smoothing.js`, `dist/causal.js` and `dist/plot.js`. Keep a version in the URL (an exact one, or a
+smoothing, causal inference, plot data and data files, which are in `dist/mixed.js`, `dist/regression.js`,
+`dist/emmeans.js`, `dist/multivariate.js`, `dist/timeseries.js`, `dist/smoothing.js`, `dist/causal.js`, `dist/plot.js`
+and `dist/io.js`. Keep a version in the URL (an exact one, or a
 major version such as `@1` from 1.0.0 on): a URL without one follows every new release, breaking changes included.
 Use either `dist/rstats.js` or the per-area bundles (`dist/tests.js`, `dist/mixed.js`, `dist/regression.js`, `dist/multivariate.js`, ...) on one page: mixing them
 loads the common code twice, with two random number states.

@@ -102,8 +102,11 @@ haven の read_por で読んで照合。XLSX は R の外 (Python など) で作
    記録の 12 節。網羅は strict を除外 (dates と同じ形)。
    **ユーザーの決定 (12-07)**: SPSS・SAS・Excel のファイルそのものが壊れているときはエラーで止めるままでよい (中途半端に
    読めるほうが悪い)。救済は CSV の構造と文字コードだけ。
-3. デモの例 (公開の時: バイト列を埋め込んだ例と R の結果、NOT_IN_DEMO_YET を空に)、README の大きさの表
-   (`node scripts/size-tables.mjs`)、版上げ、CHANGELOG の日付。
+3. (済 12-07) 公開の準備: デモの例 (CSV の 5 関数に 6 枚、タブ files。バイト列の要る 7 関数はユーザーの選択で「データファイル」
+   タブで見せる (test/demo.test.ts の ON_FILES_TAB、理由つき)。NOT_IN_DEMO_YET は空)、R の値 (npm run demo:r、479 例)、版 1.36.0
+   (package・lock・demo の VERSION・README/ROADMAP 英日・CDN の URL・API 文書に dist/io.js)、大きさの表 (性能の文書に io の行を
+   足した)、ブラウザの試験 (16/16、デモ 1523/1523、データファイルのタブの確認を追加)、TypeDoc 警告 0、差異の check、訳 0 未訳。
+   CHANGELOG は公開の日まで Unreleased。
 4. 公開 (ユーザーの承認): 1.35.1 と同じ手順。
 3. 宿題 (クリーンルーム前のコードの棚卸し)、P5、R への報告の残りは下の節のまま。
 

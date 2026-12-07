@@ -19,7 +19,7 @@ import * as lib from "../src/index.js";
 
 interface Example {
   id: string;
-  tab: "distributions" | "descriptive" | "special" | "random" | "tests" | "models" | "survival" | "meta" | "multivariate" | "timeseries" | "smoothing" | "causal" | "linalg" | "numerics" | "plots";
+  tab: "distributions" | "descriptive" | "files" | "special" | "random" | "tests" | "models" | "survival" | "meta" | "multivariate" | "timeseries" | "smoothing" | "causal" | "linalg" | "numerics" | "plots";
   title: { en: string; ja: string };
   js: string;
   r: string;
@@ -43,7 +43,15 @@ const names = Object.keys(scope);
  * (with R results from `npm run demo:r`) are added when the next version is tagged; until then they are listed here.
  * A name may stay here only while it is new: it must appear in CHANGELOG.md's Unreleased section and in no released one
  */
-const NOT_IN_DEMO_YET: string[] = ["readSas", "readXpt", "readSav", "readPor", "asFactor", "readXlsx", "excelSheets", "readTable", "readCsv", "readCsv2", "readDelim", "readDelim2"];
+const NOT_IN_DEMO_YET: string[] = [];
+
+/**
+ * The readers of binary data files: an example card would carry the file in base64 (0.7 to 22 KB), so they are shown
+ * on the Data files tab instead (demo/dataFiles.js reads the sample files of demo/samples/; test/io/demoSamples.test.ts
+ * reads every one), and compared with haven and readxl in test/io and test/fuzz1351-io-*.test.ts (the user's choice,
+ * 2026-12-07)
+ */
+const ON_FILES_TAB = ["readSas", "readXpt", "readSav", "readPor", "asFactor", "readXlsx", "excelSheets"];
 
 /**
  * Exports that have no demo example: they return no value to compare with R's (an example evaluates to numbers).
@@ -84,9 +92,12 @@ describe("demo examples", () => {
     // (an export of several areas, such as setWarningHandler, counts once)
     expect([...new Set(exported)].sort()).toEqual([...names].sort());
     const used = new Set(examples.flatMap((e) => e.js.match(/[A-Za-z_$][\w$]*/g) ?? []));
-    expect(exported.filter((n) => !used.has(n) && !NOT_IN_DEMO_YET.includes(n) && !NO_VALUE.includes(n))).toEqual([]);
+    expect(exported.filter((n) => !used.has(n) && !NOT_IN_DEMO_YET.includes(n) && !NO_VALUE.includes(n) && !ON_FILES_TAB.includes(n))).toEqual([]);
     // the exceptions are exports, and NOT_IN_DEMO_YET is not a place to park an example that was never written
-    for (const n of [...NOT_IN_DEMO_YET, ...NO_VALUE]) expect(names, n).toContain(n);
+    for (const n of [...NOT_IN_DEMO_YET, ...NO_VALUE, ...ON_FILES_TAB]) expect(names, n).toContain(n);
+    // the Data files tab calls each of the readers it stands in for
+    const filesTab = readFileSync(path("demo/dataFiles.js"), "utf8");
+    for (const n of ON_FILES_TAB) expect(filesTab, `${n} on the Data files tab`).toMatch(new RegExp(`\\b${n}\\b`));
     const changelog = readFileSync(path("CHANGELOG.md"), "utf8");
     const released = changelog.indexOf("\n## ", changelog.indexOf("## Unreleased") + 1);
     const unreleased = changelog.slice(changelog.indexOf("## Unreleased"), released);
