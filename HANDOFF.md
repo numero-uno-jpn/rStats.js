@@ -24,8 +24,12 @@ haven の read_por で読んで照合。XLSX は R の外 (Python など) で作
 ### 次のセッション
 1. (済 12-07) ROADMAP (英日) の書き換え (dfd85f54)、Issue #586、作業ブランチ `dev/io-1.36` (dev/check-1.35.1 の 61034de4 から、
    手元だけ)。
-2. 取り込み (rDataIO.js の履歴なしで 1 コミット、ReadStat を移植元の一覧と THIRD_PARTY_NOTICES に) → 仕様の差 (返す形・
-   日付・オプション) → inflate → 網羅の配列での照合。
+2. (済 12-07) 取り込み 755abb0e: rDataIO.js の work/post-merge-por-dta-audit 4692fe6 (src・試験は main fe9c72f と同じ、
+   記録だけ新しい) を src/io・test/io・oracle/io (specs・records・experiments) に。隔離中のテキストの読み込み器と手作りの
+   テキストの fixture は持ち込まない (records/PROVENANCE_AUDIT.md の条件)。THIRD_PARTY_NOTICES に ReadStat。全体の試験
+   (Node 22 の既定、環境変数なし) 緑: 1031 ファイル・9608 件。Pages から oracle/io/experiments を除外。
+   **公開の前に**: ReadStat を移植した 5 ファイルを固定のコミットの ReadStat と突き合わせる (監査の条件 3、MIT なので読んでよい)。
+   次: 仕様の差 (返す形・日付・オプション) → inflate → 網羅の配列での照合。
 3. 宿題 (クリーンルーム前のコードの棚卸し)、P5、R への報告の残りは下の節のまま。
 
 ## 1.35.1 を公開した (2026-12-07、セッション 60 の終わり)
