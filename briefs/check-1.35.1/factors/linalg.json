@@ -1,5 +1,5 @@
 {
-  "$comment": "The factors of the combinatorial coverage of the area linalg (written by node scripts/fuzz-coverage.mjs --write-factors; scripts/fuzz-factors.mjs has the rules). A person may correct a factor's levels (mark it \"edited\": true), the axes (\"axesEdited\": true) or the groups (\"groupsEdited\": true); those are kept. 1.35.1 P2 (linalg): axes edited (matrices: na, ties, constant, single = 1 x 1, smallN = 2 or 3 rows, scaleHuge, scaleTiny, pow2, outlier, singular; the element-wise and building functions: na, single, smallN and the scales; seq takes numbers: none); largeN is one case per function outside the arrays; the counts (k, size, ncol, nu, nv, order, nrow, rank, length.out) by integer classes.",
+  "$comment": "The factors of the combinatorial coverage of the area linalg (written by node scripts/fuzz-coverage.mjs --write-factors; scripts/fuzz-factors.mjs has the rules). A person may correct a factor's levels (mark it \"edited\": true), the axes (\"axesEdited\": true) or the groups (\"groupsEdited\": true); those are kept.",
   "functions": {
     "crossprod": {
       "axes": ["na","ties","constant","single","smallN","scaleHuge","scaleTiny","pow2","outlier","singular"],

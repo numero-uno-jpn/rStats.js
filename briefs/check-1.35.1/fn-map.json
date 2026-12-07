@@ -245,6 +245,13 @@
     "qvcalc": { "export": "qvcalc", "also": ["btAbilities", "btm"], "options": { "player1": "btm/player1", "player2": "btm/player2", "outcome": "btm/outcome", "formula": "btm/formula", "refcat": "btm/refcat", "link": "btm/link", "levels": "btm/levels", "predictors": "btm/predictors", "contestCovariates": "btm/contestCovariates" } },
     "worstErrors": { "export": "worstErrors", "also": ["qvcalc", "btAbilities", "btm"], "options": { "player1": "btm/player1", "player2": "btm/player2", "outcome": "btm/outcome", "formula": "btm/formula", "refcat": "btm/refcat", "link": "btm/link", "levels": "btm/levels", "predictors": "btm/predictors", "contestCovariates": "btm/contestCovariates" } },
     "metareg": { "export": "metareg", "also": ["metagen"], "options": { "methodTau": "metagen/methodTau" } },
-    "baujat": { "export": "baujat", "also": ["metagen"], "options": { "methodTau": "metagen/methodTau" } }
+    "baujat": { "export": "baujat", "also": ["metagen"], "options": { "methodTau": "metagen/methodTau" } },
+    "read_sav": { "export": "readSav", "options": { "col_select": "colSelect", "n_max": "nMax", "user_na": "userNa" } },
+    "read_por": { "export": "readPor", "options": { "col_select": "colSelect", "n_max": "nMax", "user_na": "userNa" } },
+    "read_sas": { "export": "readSas", "options": { "col_select": "colSelect", "n_max": "nMax" } },
+    "read_xpt": { "export": "readXpt", "options": { "col_select": "colSelect", "n_max": "nMax" } },
+    "as_factor": { "export": "asFactor", "also": ["readSav", "readPor"] },
+    "read_excel": { "export": "readXlsx", "options": { "col_names": "colNames", "col_types": "colTypes", "trim_ws": "trimWs", "n_max": "nMax", "guess_max": "guessMax" } },
+    "excel_sheets": { "export": "excelSheets" }
   }
 }

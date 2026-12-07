@@ -56,6 +56,19 @@ describe("options", () => {
   });
 });
 
+describe("where rStats.js gives a value and R stops (D1376, D1377)", () => {
+  it("asFactor with levels on a column without value labels: a factor of its values (haven: 'Arguments in ... must be used')", () => {
+    const r = readSav(file("haven/labels.sav"));
+    const f = asFactor(r, { columns: ["plain"], levels: "values" });
+    expect(f.levels.plain).toEqual(["10", "20", "30", "40", "50", "60", "70", "80"]);
+  });
+  it("readXlsx with nMax 0 and a skip column type: no columns (readxl: 'All columns in a tibble must be vectors')", () => {
+    const r = readXlsx(file("xlsx/stored.xlsx"), { nMax: 0, colTypes: ["text", "skip"] });
+    expect(r.columns.map((c) => c.name)).toEqual(["a"]);
+    expect(r.nrow).toBe(0);
+  });
+});
+
 describe("inputs", () => {
   it("an ArrayBuffer, a Uint8Array view at an offset and a DataView read the same", () => {
     const b = file("haven/basic.sav");

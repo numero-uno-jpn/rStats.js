@@ -23,7 +23,7 @@ R の誤りかどうかの判定・R やパッケージの作者への報告・�
 - [R の誤り](#r-bug) (102)
 - [R が失敗し、rStats.js は値を返す場合](#r-fails) (369)
 - [R が不正確で、rStats.js のほうが真値に近い場合](#r-inaccurate) (214)
-- [意図的な違い](#design-choice) (579)
+- [意図的な違い](#design-choice) (581)
 - [R に合わせた挙動](#matched) (47)
 - [対応していないもの](#unsupported) (33)
 - [補足](#note) (31)
@@ -1286,6 +1286,8 @@ rStats.js が意図して R と違う: 入出力、既定値、より厳しい�
 | D1373 | 1.36.0 | readSas | sas7bdat の書式は、SAS が名前とは別に持つ幅をつけて返します (`BEST12`・`$6`)。haven は名前だけです (`BEST`・`$`)。haven が書いたファイルは書式全体を名前に持つので、どちらも `DATE9` などを返します。 | R: haven |
 | D1374 | 1.36.0 | readXpt | transport ファイルの末尾の空白が、詰め物とも空白の文字列だけの行とも読めるとき、haven と同じく詰め物として読み、rStats.js はそのことを警告で知らせます (haven は何も言わず、その行は失われます)。 | R: haven |
 | D1375 | 1.36.0 | readSas・readXpt・readSav・readPor・readXlsx | オプションは名前と A1 の範囲だけを受けます。`colSelect` は列名の並び (haven の`col_select` は位置や tidyselect の補助関数も受けます)、`range` は "B3:E6" か "Sheet!B3:E6" (readxl は cellranger の `cell_rows`・`cell_cols` も受けます)、`colNames` は真偽値か名前の並びです。readXlsx は同じ警告を 1 回だけ返します (R はセルごとに繰り返します)。 | R: haven, readxl |
+| D1376 | 1.36.0 | readSav・asFactor | `encoding: "windows-1252"` はすべてのバイトを解読します (TextDecoder の WHATWG の符号化)。haven の iconv はそのコードページが定めない 5 つのバイト (0x81・0x8D・0x8F・0x90・0x9D) を拒みます ("Unable to convert string to the requested encoding")。asFactor は値ラベルのない列にも `levels` を当てます (値、"labels" では何もなし)。haven の as_factor が `levels` を受けるのはラベルつきのベクトルだけです ("Arguments in `...` must be used")。 | R: haven |
+| D1377 | 1.36.0 | readXlsx | list の列のセルはただの値です。日付は 1970 年からの秒 (`dates: "iso"` では ISO の文字列) なので、日付だったことはセルに残りません (R の list は POSIXct を保ちます)。`nMax: 0` で列の型に "skip" があると readxl は止まります ("All columns in a tibble must be vectors")。rStats.js は空のデータを返します。 | R: readxl |
 
 <a id="design-choice-hypothesis-tests"></a>
 

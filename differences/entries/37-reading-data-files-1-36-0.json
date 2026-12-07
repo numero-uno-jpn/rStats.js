@@ -258,6 +258,110 @@
         "topic:interface",
         "topic:output"
       ]
+    },
+    {
+      "id": "D1376",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Reading data files (1.36.0)"
+        ],
+        "ja": [
+          "データファイルの読み込み (1.36.0)"
+        ]
+      },
+      "version": "1.36.0",
+      "text": {
+        "en": "- **readSav, asFactor**: `encoding: \"windows-1252\"` decodes every byte (the WHATWG encoding of TextDecoder); haven's iconv\n  refuses the five bytes that the code page leaves undefined (0x81, 0x8D, 0x8F, 0x90, 0x9D: \"Unable to convert string to the\n  requested encoding\"). asFactor applies `levels` to a column without value labels too (its values; none for \"labels\");\n  haven's as_factor takes `levels` only for labelled vectors (\"Arguments in `...` must be used\").",
+        "ja": "- **readSav・asFactor**: `encoding: \"windows-1252\"` はすべてのバイトを解読します (TextDecoder の WHATWG の符号化)。haven の iconv は\n  そのコードページが定めない 5 つのバイト (0x81・0x8D・0x8F・0x90・0x9D) を拒みます (\"Unable to convert string to the requested\n  encoding\")。asFactor は値ラベルのない列にも `levels` を当てます (値、\"labels\" では何もなし)。haven の as_factor が `levels` を\n  受けるのはラベルつきのベクトルだけです (\"Arguments in `...` must be used\")。"
+      },
+      "functions": [
+        "readSav",
+        "asFactor"
+      ],
+      "rFunctions": [
+        "haven::read_sav()",
+        "haven::as_factor()"
+      ],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/io136-log.md"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-07"
+      },
+      "notes": "",
+      "tags": [
+        "area:data-files",
+        "pkg:haven",
+        "topic:interface",
+        "topic:output",
+        "topic:validation"
+      ]
+    },
+    {
+      "id": "D1377",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Reading data files (1.36.0)"
+        ],
+        "ja": [
+          "データファイルの読み込み (1.36.0)"
+        ]
+      },
+      "version": "1.36.0",
+      "text": {
+        "en": "- **readXlsx**: a list column's cells are plain values: a date is its seconds since 1970 (or its ISO string with `dates:\n  \"iso\"`), so the cell does not say it was a date, where R's list keeps a POSIXct. With `nMax: 0` and a \"skip\" column\n  type, readxl stops (\"All columns in a tibble must be vectors\"); rStats.js gives the empty data.",
+        "ja": "- **readXlsx**: list の列のセルはただの値です。日付は 1970 年からの秒 (`dates: \"iso\"` では ISO の文字列) なので、日付だったことは\n  セルに残りません (R の list は POSIXct を保ちます)。`nMax: 0` で列の型に \"skip\" があると readxl は止まります (\"All columns in a\n  tibble must be vectors\")。rStats.js は空のデータを返します。"
+      },
+      "functions": [
+        "readXlsx"
+      ],
+      "rFunctions": [
+        "readxl::read_excel()"
+      ],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/io136-log.md"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-07"
+      },
+      "notes": "",
+      "tags": [
+        "area:data-files",
+        "pkg:readxl",
+        "topic:degenerate",
+        "topic:large",
+        "topic:validation"
+      ]
     }
   ]
 }

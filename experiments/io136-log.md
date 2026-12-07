@@ -111,3 +111,29 @@ options (156 reads). What readxl does (`io136-probe7`, `-8`, and the comparison)
 
 rStats.js agreed with all 156 reads after these rules, readxl's example workbooks (made by Excel) included.
 cellranger's objects (cell_rows, cell_cols) have no counterpart; `range` takes A1 notation.
+
+## 6. Covering arrays (fuzz1351-io-haven, fuzz1351-io-readxl, 2026-12-07)
+
+The readers in the repository's comparison on covering arrays (briefs/check-1.35.1/arrays/fuzz1351-io-*.json,
+experiments/fuzz1351-io-*.R, test/fixtures/fuzz1351/io.json, test/fuzz1351-io-*.test.ts): every pair of the levels of
+the options and of the file read (an extra factor `dataset`: the files of test/fixtures/io/), two seeds; 497 reads by
+haven, 561 by readxl; `dates` (no counterpart in R) and readXpt's `encoding` exempt. The coverage test has no
+uncovered key, value or pair of /io. What the arrays found beyond sections 1-5:
+
+- haven's as_factor of a character vector without labels: the levels in the order the values first occur; with
+  `levels` on a vector without labels haven stops (D1376). `encoding = "windows-1252"` on a UTF-8 file: haven's iconv
+  stops on the bytes the code page leaves undefined (D1376).
+- readxl checks `skip` and `n_max` (whole numbers, 0 or more) only without `range`, then `guess_max`, whose default is
+  min(1000, n_max) (so a bad n_max with a range fails as "`guess_max` must be a positive integer").
+- readxl reads the names' row and n_max rows: the columns are those of the non-empty cells of the rows read (n_max 0
+  with col_names TRUE: the columns of the names' row; without names: none), and empty rows left at the end by n_max
+  are dropped.
+- `na` applies to the names' row (a name in na becomes "...j").
+- A text of blanks is the empty text whatever trim_ws: missing when "" is in na, else a text: NA in a text column,
+  "got ''" in the others.
+- readxl stops on n_max 0 with a "skip" column type (D1377); a list column keeps POSIXct cells, rStats.js's cells are
+  numbers (D1377).
+- The experiment's own errors on the way: the extra factor named `file` (a word r-experiment-check refuses), the keys
+  that the maker sets itself must be `custom` (else the arrays leave out their levels without a value) and the maker
+  must then set every level, the column names are passed in the input (the tests' reading of the options makes
+  numbers of strings), and an XPT warning only for files of character columns.

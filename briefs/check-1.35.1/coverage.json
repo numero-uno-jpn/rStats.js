@@ -74,6 +74,14 @@
    "cases": 992
   },
   {
+   "experiment": "fuzz1351-io-haven",
+   "cases": 497
+  },
+  {
+   "experiment": "fuzz1351-io-readxl",
+   "cases": 284
+  },
+  {
    "experiment": "fuzz1351-linalg-fns",
    "cases": 2821
   },
@@ -411,18 +419,18 @@
   }
  ],
  "totals": {
-  "functions": 805,
+  "functions": 812,
   "uncoveredFunctions": 0,
-  "keys": 2863,
+  "keys": 2890,
   "uncoveredKeys": 242,
-  "values": 1861,
+  "values": 1872,
   "uncoveredValues": 261,
-  "pairs": 451975,
+  "pairs": 453019,
   "uncoveredPairs": 90471,
   "triples": 175090,
   "uncoveredTriples": 63882,
-  "axisGaps": 3271,
-  "functionsWithAxisGaps": 567
+  "axisGaps": 3348,
+  "functionsWithAxisGaps": 574
  },
  "areas": {
   "causal": {
@@ -480,6 +488,20 @@
    "uncoveredTriples": 33995,
    "axisGaps": 35,
    "functionsWithAxisGaps": 12
+  },
+  "io": {
+   "functions": 7,
+   "uncoveredFunctions": 0,
+   "keys": 27,
+   "uncoveredKeys": 0,
+   "values": 11,
+   "uncoveredValues": 0,
+   "pairs": 1044,
+   "uncoveredPairs": 0,
+   "triples": 0,
+   "uncoveredTriples": 0,
+   "axisGaps": 77,
+   "functionsWithAxisGaps": 7
   },
   "linalg": {
    "functions": 42,
@@ -14476,6 +14498,380 @@
    "pairs": {
     "total": 762,
     "uncovered": 148
+   },
+   "triples": {
+    "total": 0,
+    "uncovered": 0
+   }
+  },
+  "asFactor": {
+   "area": "io",
+   "r": [
+    "haven::as_factor"
+   ],
+   "direct": 70,
+   "via": 0,
+   "keys": {
+    "columns": 37,
+    "levels": 56
+   },
+   "values": {
+    "levels=both": 14,
+    "levels=default": 14,
+    "levels=labels": 14,
+    "levels=values": 14
+   },
+   "axes": {
+    "na": 0,
+    "ties": 0,
+    "constant": 0,
+    "single": 0,
+    "smallN": 0,
+    "largeN": 0,
+    "scaleHuge": 0,
+    "scaleTiny": 0,
+    "pow2": 0,
+    "offset": 0,
+    "outlier": 0,
+    "optionsCombined": 28
+   },
+   "axisGaps": [
+    "na",
+    "ties",
+    "constant",
+    "single",
+    "smallN",
+    "largeN",
+    "scaleHuge",
+    "scaleTiny",
+    "pow2",
+    "offset",
+    "outlier"
+   ],
+   "factors": 2,
+   "groups": 0,
+   "pairs": {
+    "total": 10,
+    "uncovered": 0
+   },
+   "triples": {
+    "total": 0,
+    "uncovered": 0
+   }
+  },
+  "excelSheets": {
+   "area": "io",
+   "r": [
+    "readxl::excel_sheets"
+   ],
+   "direct": 28,
+   "via": 0,
+   "keys": {},
+   "values": {},
+   "axes": {
+    "na": 0,
+    "ties": 0,
+    "constant": 0,
+    "single": 0,
+    "smallN": 0,
+    "largeN": 0,
+    "scaleHuge": 0,
+    "scaleTiny": 0,
+    "pow2": 0,
+    "offset": 0,
+    "outlier": 0
+   },
+   "axisGaps": [
+    "na",
+    "ties",
+    "constant",
+    "single",
+    "smallN",
+    "largeN",
+    "scaleHuge",
+    "scaleTiny",
+    "pow2",
+    "offset",
+    "outlier"
+   ],
+   "factors": 0,
+   "groups": 0,
+   "pairs": {
+    "total": 0,
+    "uncovered": 0
+   },
+   "triples": {
+    "total": 0,
+    "uncovered": 0
+   }
+  },
+  "readPor": {
+   "area": "io",
+   "r": [
+    "haven::read_por"
+   ],
+   "direct": 57,
+   "via": 70,
+   "keys": {
+    "userNa": 38,
+    "colSelect": 29,
+    "skip": 44,
+    "nMax": 47
+   },
+   "values": {},
+   "axes": {
+    "na": 0,
+    "ties": 0,
+    "constant": 0,
+    "single": 0,
+    "smallN": 0,
+    "largeN": 0,
+    "scaleHuge": 0,
+    "scaleTiny": 0,
+    "pow2": 0,
+    "offset": 0,
+    "outlier": 0,
+    "optionsCombined": 51
+   },
+   "axisGaps": [
+    "na",
+    "ties",
+    "constant",
+    "single",
+    "smallN",
+    "largeN",
+    "scaleHuge",
+    "scaleTiny",
+    "pow2",
+    "offset",
+    "outlier"
+   ],
+   "factors": 5,
+   "groups": 0,
+   "pairs": {
+    "total": 81,
+    "uncovered": 0
+   },
+   "triples": {
+    "total": 0,
+    "uncovered": 0
+   }
+  },
+  "readSas": {
+   "area": "io",
+   "r": [
+    "haven::read_sas"
+   ],
+   "direct": 90,
+   "via": 0,
+   "keys": {
+    "encoding": 46,
+    "colSelect": 44,
+    "skip": 72,
+    "nMax": 72
+   },
+   "values": {},
+   "axes": {
+    "na": 0,
+    "ties": 0,
+    "constant": 0,
+    "single": 0,
+    "smallN": 0,
+    "largeN": 0,
+    "scaleHuge": 0,
+    "scaleTiny": 0,
+    "pow2": 0,
+    "offset": 0,
+    "outlier": 0,
+    "optionsCombined": 78
+   },
+   "axisGaps": [
+    "na",
+    "ties",
+    "constant",
+    "single",
+    "smallN",
+    "largeN",
+    "scaleHuge",
+    "scaleTiny",
+    "pow2",
+    "offset",
+    "outlier"
+   ],
+   "factors": 5,
+   "groups": 0,
+   "pairs": {
+    "total": 69,
+    "uncovered": 0
+   },
+   "triples": {
+    "total": 0,
+    "uncovered": 0
+   }
+  },
+  "readSav": {
+   "area": "io",
+   "r": [
+    "haven::read_sav"
+   ],
+   "direct": 150,
+   "via": 70,
+   "keys": {
+    "encoding": 74,
+    "colSelect": 78,
+    "skip": 120,
+    "nMax": 120,
+    "userNa": 100
+   },
+   "values": {},
+   "axes": {
+    "na": 0,
+    "ties": 0,
+    "constant": 0,
+    "single": 0,
+    "smallN": 0,
+    "largeN": 0,
+    "scaleHuge": 0,
+    "scaleTiny": 0,
+    "pow2": 0,
+    "offset": 0,
+    "outlier": 0,
+    "optionsCombined": 148
+   },
+   "axisGaps": [
+    "na",
+    "ties",
+    "constant",
+    "single",
+    "smallN",
+    "largeN",
+    "scaleHuge",
+    "scaleTiny",
+    "pow2",
+    "offset",
+    "outlier"
+   ],
+   "factors": 6,
+   "groups": 0,
+   "pairs": {
+    "total": 111,
+    "uncovered": 0
+   },
+   "triples": {
+    "total": 0,
+    "uncovered": 0
+   }
+  },
+  "readXlsx": {
+   "area": "io",
+   "r": [
+    "readxl::read_excel"
+   ],
+   "direct": 256,
+   "via": 0,
+   "keys": {
+    "sheet": 212,
+    "range": 126,
+    "colNames": 261,
+    "colTypes": 456,
+    "na": 119,
+    "trimWs": 179,
+    "skip": 207,
+    "nMax": 201,
+    "guessMax": 205
+   },
+   "values": {
+    "colTypes=date": 46,
+    "colTypes=guess": 42,
+    "colTypes=list": 39,
+    "colTypes=logical": 40,
+    "colTypes=numeric": 37,
+    "colTypes=skip": 41,
+    "colTypes=text": 37
+   },
+   "axes": {
+    "na": 0,
+    "ties": 0,
+    "constant": 0,
+    "single": 0,
+    "smallN": 0,
+    "largeN": 0,
+    "scaleHuge": 0,
+    "scaleTiny": 0,
+    "pow2": 0,
+    "offset": 0,
+    "outlier": 0,
+    "optionsCombined": 256
+   },
+   "axisGaps": [
+    "na",
+    "ties",
+    "constant",
+    "single",
+    "smallN",
+    "largeN",
+    "scaleHuge",
+    "scaleTiny",
+    "pow2",
+    "offset",
+    "outlier"
+   ],
+   "factors": 10,
+   "groups": 0,
+   "pairs": {
+    "total": 728,
+    "uncovered": 0
+   },
+   "triples": {
+    "total": 0,
+    "uncovered": 0
+   }
+  },
+  "readXpt": {
+   "area": "io",
+   "r": [
+    "haven::read_xpt"
+   ],
+   "direct": 130,
+   "via": 0,
+   "keys": {
+    "colSelect": 66,
+    "skip": 104,
+    "nMax": 104
+   },
+   "values": {},
+   "axes": {
+    "na": 0,
+    "ties": 0,
+    "constant": 0,
+    "single": 0,
+    "smallN": 0,
+    "largeN": 0,
+    "scaleHuge": 0,
+    "scaleTiny": 0,
+    "pow2": 0,
+    "offset": 0,
+    "outlier": 0,
+    "optionsCombined": 105
+   },
+   "axisGaps": [
+    "na",
+    "ties",
+    "constant",
+    "single",
+    "smallN",
+    "largeN",
+    "scaleHuge",
+    "scaleTiny",
+    "pow2",
+    "offset",
+    "outlier"
+   ],
+   "factors": 5,
+   "groups": 0,
+   "pairs": {
+    "total": 45,
+    "uncovered": 0
    },
    "triples": {
     "total": 0,

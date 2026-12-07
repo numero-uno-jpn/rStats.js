@@ -22,7 +22,7 @@ values give R's value, the true value where it was computed, and rStats.js's.
 - [Where R is in error](#r-bug) (102)
 - [Where R fails and rStats.js returns a value](#r-fails) (369)
 - [Where R is inaccurate and rStats.js is closer to the truth](#r-inaccurate) (214)
-- [Deliberate differences](#design-choice) (579)
+- [Deliberate differences](#design-choice) (581)
 - [Behaviour matched to R](#matched) (47)
 - [Not supported](#unsupported) (33)
 - [Notes](#note) (31)
@@ -1285,6 +1285,8 @@ rStats.js deliberately differs: interface, defaults, stricter checks, convention
 | D1373 | 1.36.0 | readSas | a .sas7bdat file's format keeps the width that SAS stores beside its name (`BEST12`, `$6`); haven gives the name alone (`BEST`, `$`). The files that haven writes hold the whole format in the name, so both give `DATE9` for them. | R: haven |
 | D1374 | 1.36.0 | readXpt | when a transport file ends in blanks that could be padding or rows of blank strings, they are read as padding, as haven reads them, and rStats.js says so in a warning (haven is silent and the rows are lost). | R: haven |
 | D1375 | 1.36.0 | readSas, readXpt, readSav, readPor, readXlsx | the options take names and A1 ranges only: `colSelect` lists column names (haven's `col_select` also takes positions and tidyselect helpers), `range` is "B3:E6" or "Sheet!B3:E6" (readxl's also takes cellranger's `cell_rows`, `cell_cols`), `colNames` is a boolean or the names. readXlsx gives each warning once (R gives a repeated one once per cell). | R: haven, readxl |
+| D1376 | 1.36.0 | readSav, asFactor | `encoding: "windows-1252"` decodes every byte (the WHATWG encoding of TextDecoder); haven's iconv refuses the five bytes that the code page leaves undefined (0x81, 0x8D, 0x8F, 0x90, 0x9D: "Unable to convert string to the requested encoding"). asFactor applies `levels` to a column without value labels too (its values; none for "labels"); haven's as_factor takes `levels` only for labelled vectors ("Arguments in `...` must be used"). | R: haven |
+| D1377 | 1.36.0 | readXlsx | a list column's cells are plain values: a date is its seconds since 1970 (or its ISO string with `dates: "iso"`), so the cell does not say it was a date, where R's list keeps a POSIXct. With `nMax: 0` and a "skip" column type, readxl stops ("All columns in a tibble must be vectors"); rStats.js gives the empty data. | R: readxl |
 
 <a id="design-choice-hypothesis-tests"></a>
 

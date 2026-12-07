@@ -408,7 +408,8 @@ export function readXpt(bytes: FileBytes, options: ReadSasOptions = {}): DataFil
       values: r.columns[v.name]!.map((x) => sasValue(x === IBM_MAX ? Infinity : x === -IBM_MAX ? -Infinity : x, type)),
     };
   });
-  const warnings = r.metadata.rowCountAmbiguous
+  // (blanks are a numeric field no file holds, so only a file of character columns is really ambiguous)
+  const warnings = r.metadata.rowCountAmbiguous && cols.every((c) => c.type === "character")
     ? ["the blanks at the end of the file could be padding or rows of blank strings; they were read as padding"]
     : [];
   return finish("readXpt", cols, r.nrow, r.metadata.memberLabel, options, warnings);
@@ -587,7 +588,12 @@ export function asFactor(file: DataFileResult, options: AsFactorOptions = {}): A
     const textOf = (x: number | string): string => (typeof x === "number" ? levelText(x) : x);
     let toText: (x: number | string) => string | null;
     let lev: string[];
-    if (mode === "values") {
+    if (labels.length === 0 && v.type === "character") {
+      // a character column without labels: the values in the order they first occur (haven's as_factor of a
+      // character vector; experiments/io136-log.md, 6), whatever `levels` says
+      lev = unique(present.map(textOf));
+      toText = textOf;
+    } else if (mode === "values") {
       // haven: when every element (a missing one included) has a label, the levels are the labelled values; else
       // the values present (experiments/io136-probe6)
       const labelled = Array.from(col).every((x) => x !== null && x !== undefined && labelOf.has(typeof x === "boolean" ? Number(x) : x as number | string));

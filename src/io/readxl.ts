@@ -200,18 +200,28 @@ export function readXlsx(bytes: FileBytes, options: ReadXlsxOptions = {}): ReadX
   const trim = options.trimWs ?? true;
   const na = new Set(options.na ?? [""]);
   const dates = options.dates ?? "number";
+  // readxl checks skip and n_max (whole numbers, 0 or more) only without a range, then guess_max (whose default is
+  // the smaller of 1000 and n_max, so that an n_max it ignored can still fail through it); experiments/io136-log.md, 6
   const skip = options.skip ?? 0;
-  if (!Number.isInteger(skip) || skip < 0) throw new RangeError("skip must be a whole number, 0 or more");
   const nMax = options.nMax ?? Infinity;
-  if (!(nMax >= 0)) throw new RangeError("nMax must be 0 or more");
+  const whole = (x: number) => typeof x === "number" && (x === Infinity || (Number.isInteger(x) && x >= 0));
+  if (rangeText === undefined) {
+    if (!whole(skip) || skip === Infinity) throw new RangeError("skip must be a whole number, 0 or more");
+    if (!whole(nMax)) throw new RangeError("nMax must be a whole number, 0 or more");
+  }
+  const guessMax = options.guessMax ?? Math.min(1000, nMax);
+  if (!whole(guessMax)) throw new RangeError("guessMax must be a whole number, 0 or more");
   const warnings: string[] = [];
 
   /** A cell, with readxl's view of it: missing when blank, an error, an empty text or one of `na` */
   const cellAt = (row: number, col: number): XlsxRawCell | null => cells.get(row)?.get(col) ?? null;
   // (a text of blanks is missing even with trimWs false, as in readxl)
+  const textOf = (c: XlsxRawCell): string =>
+    c.kind === "text" ? (c.value.trim() === "" ? "" : trim ? c.value.trim() : c.value) : c.kind === "bool" ? (c.value ? "TRUE" : "FALSE") : c.raw;
+  // a text of blanks is the empty text whatever trimWs (readxl): missing when "" is in na, else a text ("got ''")
   const isMissing = (c: XlsxRawCell | null): boolean => {
     if (c === null || c.kind === "error") return true;
-    if (c.kind === "text") return c.value.trim() === "" || na.has(trim ? c.value.trim() : c.value);
+    if (c.kind === "text") return na.has(textOf(c));
     return na.has(c.raw);
   };
 
@@ -223,20 +233,28 @@ export function readXlsx(bytes: FileBytes, options: ReadXlsxOptions = {}): ReadX
   if (rangeText !== undefined) {
     ({ r1, r2, c1, c2 } = parseRange(rangeText));
   } else {
+    // the first non-empty row after skip, then the rows read from it (the names' row and nMax rows): the columns are
+    // those of the non-empty cells of the rows read (so nMax 0 without names reads no column; readxl)
+    const nonEmpty = (c: XlsxRawCell) => !(c.kind === "text" && c.value === "");
     r1 = Infinity;
+    for (const [row, rowCells] of cells) {
+      if (row > skip && row < r1 && [...rowCells.values()].some(nonEmpty)) r1 = row;
+    }
+    const rowsRead = (options.colNames ?? true) === true ? 1 + nMax : nMax;
+    const lastRead = r1 + rowsRead - 1;
     r2 = -Infinity;
     c1 = Infinity;
     c2 = -Infinity;
     for (const [row, rowCells] of cells) {
-      if (row <= skip) continue;
+      if (row < r1 || row > lastRead) continue;
       for (const [col, c] of rowCells) {
-        if (c.kind === "text" && c.value === "") continue;
-        r1 = Math.min(r1, row);
+        if (!nonEmpty(c)) continue;
         r2 = Math.max(r2, row);
         c1 = Math.min(c1, col);
         c2 = Math.max(c2, col);
       }
     }
+    if (!Number.isFinite(c1)) r1 = Infinity;
   }
   const ncol = Number.isFinite(c1) ? c2 - c1 + 1 : 0;
   if (ncol === 0) {
@@ -246,7 +264,10 @@ export function readXlsx(bytes: FileBytes, options: ReadXlsxOptions = {}): ReadX
   const colNames = options.colNames ?? true;
   const header = colNames === true && ncol > 0;
   let names: string[];
-  if (Array.isArray(colNames)) {
+  if (Array.isArray(colNames) && ncol === 0) {
+    // nothing read (nMax 0, an empty sheet): no columns, whatever the names given (readxl)
+    names = [];
+  } else if (Array.isArray(colNames)) {
     if (colNames.length !== ncol) {
       throw new RangeError(`colNames: the sheet has ${ncol} columns, but colNames has ${colNames.length} names`);
     }
@@ -255,8 +276,9 @@ export function readXlsx(bytes: FileBytes, options: ReadXlsxOptions = {}): ReadX
     names = [];
     for (let j = 0; j < ncol; j++) {
       const c = cellAt(r1, c1 + j);
-      names.push(c === null || c.kind === "error" ? "" : c.kind === "text" ? (trim ? c.value.trim() : c.value)
-        : c.kind === "bool" ? (c.value ? "TRUE" : "FALSE") : c.raw);
+      // a name in na is empty, as a missing cell (readxl)
+      names.push(isMissing(c) ? "" : c!.kind === "text" ? (trim ? c!.value.trim() : c!.value)
+        : c!.kind === "bool" ? (c!.value ? "TRUE" : "FALSE") : c!.raw);
     }
     names = repairNames(names);
   } else {
@@ -264,17 +286,28 @@ export function readXlsx(bytes: FileBytes, options: ReadXlsxOptions = {}): ReadX
   }
   const first = header ? r1 + 1 : r1;
   let last = Number.isFinite(r2) ? r2 : first - 1;
-  if (rangeText === undefined) last = Math.min(last, first - 1 + nMax);
+  if (rangeText === undefined) {
+    last = Math.min(last, first - 1 + nMax);
+    // the empty rows that nMax leaves at the end are dropped, as the trailing empty rows of the sheet
+    const empty = (row: number) => {
+      for (let j = c1; j <= c2; j++) {
+        const c = cellAt(row, j);
+        if (c !== null && !(c.kind === "text" && c.value === "")) return false;
+      }
+      return true;
+    };
+    while (last >= first && empty(last)) last--;
+  }
   const nrow = Math.max(0, last - first + 1);
 
   // the types: given, or guessed from the first guessMax rows
   const given = options.colTypes ?? "guess";
   const types: XlsxColType[] = typeof given === "string" ? Array.from({ length: ncol }, () => given) : [...given];
   if (types.length === 1 && ncol > 1) while (types.length < ncol) types.push(types[0]!);
+  if (ncol === 0) types.length = 0;
   if (types.length !== ncol) {
     throw new RangeError(`colTypes: the sheet has ${ncol} columns, but colTypes has ${types.length} types`);
   }
-  const guessMax = options.guessMax ?? Math.min(1000, nMax);
   const resolved: (Exclude<XlsxColType, "guess" | "skip"> | "skip")[] = types.map((t, j) => {
     if (t !== "guess") return t;
     let best: Kind | null = null;
@@ -282,7 +315,7 @@ export function readXlsx(bytes: FileBytes, options: ReadXlsxOptions = {}): ReadX
       const c = cellAt(first + i, c1 + j);
       // a text in na does not count; an empty text not in na is missing but makes the column text (readxl)
       if (c === null || c.kind === "error") continue;
-      if (c.kind === "text" ? na.has(trim ? c.value.trim() : c.value) : na.has(c.raw)) continue;
+      if (isMissing(c)) continue;
       const k: Kind = c!.kind === "bool" ? "logical" : c!.kind === "date" ? "date" : c!.kind === "number" ? "numeric" : "text";
       if (best === null || RANK[k] > RANK[best]) best = k;
     }
@@ -303,8 +336,7 @@ export function readXlsx(bytes: FileBytes, options: ReadXlsxOptions = {}): ReadX
     return dates === "iso" ? isoSeconds(s) : s;
   };
   const where = (row: number, col: number) => `${colLetters(col)}${row} / R${row}C${col + 1}`;
-  const textOf = (c: XlsxRawCell): string =>
-    c.kind === "text" ? (trim ? c.value.trim() : c.value) : c.kind === "bool" ? (c.value ? "TRUE" : "FALSE") : c.raw;
+
 
   const data: Record<string, (number | string | boolean | null)[]> = {};
   const columns: XlsxColumn[] = [];
@@ -331,7 +363,8 @@ export function readXlsx(bytes: FileBytes, options: ReadXlsxOptions = {}): ReadX
       const got = cell.kind === "text" ? `'${textOf(cell)}'` : cell.kind === "date" ? "a date" : cell.kind === "bool" ? "boolean" : null;
       switch (type) {
         case "text":
-          values[i] = textOf(cell);
+          // an empty text is missing in a text column (readxl)
+          values[i] = textOf(cell) === "" ? null : textOf(cell);
           break;
         case "numeric":
           if (cell.kind === "number") values[i] = cell.value;
@@ -373,7 +406,7 @@ export function readXlsx(bytes: FileBytes, options: ReadXlsxOptions = {}): ReadX
           }
           break;
         case "list":
-          values[i] = cell.kind === "date" ? toDate(cell.value) : cell.kind === "text" ? textOf(cell) : cell.value;
+          values[i] = cell.kind === "date" ? toDate(cell.value) : cell.kind === "text" ? (textOf(cell) === "" ? null : textOf(cell)) : cell.value;
           break;
       }
     }
