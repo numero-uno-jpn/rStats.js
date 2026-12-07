@@ -81,3 +81,33 @@ base 30 from the doubles' exact values, 16 fraction digits; numeric and string v
 every kind (discrete, range, LO THRU, THRU HI), value labels, DATE/DATETIME/TIME formats, no rows, one row) and
 haven's `read_por` reads them under four option sets (16 reads). rStats.js agreed on the first run: values (the
 base-30 conversion included), labels, user-missing values, formats and as_factor.
+
+## 5. readxl (oracle/io-xlsx.mjs, oracle/io-readxl.R, probes 7-8, 2026-12-07)
+
+The image has no package that writes .xlsx, so `oracle/io-xlsx.mjs` writes ten workbooks (every kind of cell, date
+and time formats, the 1904 date system, names to repair, empty rows and columns, several sheets, the type guess over
+1500 rows, na, serials at the limits) and readxl 1.6.0 reads them, and its own five example workbooks, under the
+options (156 reads). What readxl does (`io136-probe7`, `-8`, and the comparison):
+
+- The cells read are the rectangle of the non-empty cells from the row after `skip` (leading and trailing empty rows
+  and columns dropped), or exactly `range` (empty rows and columns kept; "Sheet!A1:B2" names the sheet). The first
+  row gives the names: a number or a date as its text in the file (a date as its serial, "46363"), trimmed; the
+  repair is vctrs' "unique" ("...3" for an empty name, "x...1", "x...3", "x...8" for a repeated one).
+- The type guess looks at the first guess_max (min(1000, n_max)) data cells: logical < date < numeric < text, the
+  most general found; error cells and cells in `na` do not count; an empty text not in `na` counts as text; no cell
+  gives logical. `na` is compared with the cell's text as stored: a boolean as "1"/"0", a date as its serial, a
+  number as written ("100000", not "1e5"); texts after the trim.
+- A text of blanks is missing even with trim_ws = FALSE.
+- Coercions, with a warning naming the cell ("in B2 / R2C2"), row by row: boolean to numeric 1/0; a date to numeric
+  its serial ("got a date"); a text to numeric when C's strtod reads all of it ("1.5e3", " 2 ", "0x10", "Inf";
+  "Coercing text to numeric ...: '1'"), else NA ("Expecting numeric ...: got 'TRUE'"); a number to date with a
+  warning; a text or boolean to date NA; to logical: "TRUE"/"true"/"T"/"F"/"false" silently, other texts NA, and a
+  number by **C's atoi of its text** (1e-7 is TRUE, 0.5 FALSE, 2^53 FALSE: the low 32 bits of the whole number).
+  Text columns show numbers as stored, booleans as TRUE/FALSE, dates as their serial.
+- Dates are POSIXct: (serial - 25569) x 86400 seconds, one day less before 60 (Excel's 29 February 1900, serial 60,
+  is NA with "NA inserted for impossible 1900-02-29 datetime"), rounded to the millisecond; before serial -1 NA with
+  "NA inserted for an unsupported date prior to 1900"; in the 1904 system (serial - 24107) x 86400.
+- rStats.js gives each warning once (in the order of its first cell); R prints a repeated one per cell.
+
+rStats.js agreed with all 156 reads after these rules, readxl's example workbooks (made by Excel) included.
+cellranger's objects (cell_rows, cell_cols) have no counterpart; `range` takes A1 notation.

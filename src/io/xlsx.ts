@@ -3,6 +3,22 @@ import type { BinaryBufferInput } from "./binary.js";
 import { BinaryFormatRangeError, BinaryFormatSyntaxError } from "./errors.js";
 import { inflateRaw } from "./inflate.js";
 
+/** A cell as the sheet holds it, for the readxl layer (src/io/readxl.ts) */
+export type XlsxRawCell =
+  | { readonly kind: "number"; readonly value: number; readonly raw: string }
+  | { readonly kind: "date"; readonly value: number; readonly raw: string }
+  | { readonly kind: "text"; readonly value: string; readonly raw: string }
+  | { readonly kind: "bool"; readonly value: boolean; readonly raw: string }
+  | { readonly kind: "error"; readonly value: string; readonly raw: string };
+
+/** The cells of one sheet (row number from 1 to the columns from 0 to their cells) and the workbook's sheets */
+export interface XlsxCells {
+  readonly sheetNames: readonly string[];
+  readonly sheetName: string;
+  readonly dateSystem: "1900" | "1904";
+  readonly cells: ReadonlyMap<number, ReadonlyMap<number, XlsxRawCell>>;
+}
+
 export interface ReadXlsxOptions {
   /** Worksheet name or one-based worksheet index. Defaults to the first sheet. */
   sheet?: string | number;
@@ -658,6 +674,45 @@ function decodeCell(
   return numeric;
 }
 
+/** A cell as its type and number format make it (null: no value) */
+function decodeRawCell(type: string, style: number, inner: string, sharedStrings: string[],
+  styles: Map<number, DateFormat>, decoder: TextDecoder): XlsxRawCell | null {
+  if (type === "inlineStr") {
+    const inline = tagContent(inner, "is");
+    const text = inline === null ? "" : textRuns(inline, decoder);
+    return { kind: "text", value: text, raw: text };
+  }
+  const valueText = tagContent(inner, "v");
+  if (valueText === null) return null;
+  const value = decodeXml(valueText);
+  if (type === "s") {
+    const index = Number(value);
+    if (!Number.isInteger(index) || index < 0 || index >= sharedStrings.length) {
+      throw new BinaryFormatSyntaxError("XLSX: shared-string index is outside the shared-string table.", { format: "XLSX", code: "INVALID_SHARED_STRING_INDEX", section: "worksheet-cell" });
+    }
+    return { kind: "text", value: sharedStrings[index]!, raw: sharedStrings[index]! };
+  }
+  if (type === "b") {
+    if (value !== "0" && value !== "1") throw new BinaryFormatSyntaxError("XLSX: boolean cell must contain 0 or 1.", { format: "XLSX", code: "INVALID_BOOLEAN_CELL_VALUE", section: "worksheet-cell" });
+    return { kind: "bool", value: value === "1", raw: value };
+  }
+  if (type === "e") return { kind: "error", value, raw: value };
+  if (type === "str" || type === "d") return { kind: "text", value, raw: value };
+  if (value.length === 0) return null;
+  const numeric = Number(value);
+  if (!Number.isFinite(numeric)) return { kind: "text", value, raw: value };
+  const format = styles.get(style);
+  return { kind: format && (format.date || format.time) ? "date" : "number", value: numeric, raw: value };
+}
+
+/**
+ * The cells of one sheet of a workbook, typed (the readxl layer's input), or with `sheet: null` only the sheets'
+ * names. The limits of {@link ReadXlsxOptions} apply.
+ */
+export function readXlsxCells(inputValue: BinaryBufferInput, options: Omit<ReadXlsxOptions, "sheet"> & { sheet?: string | number | null } = {}): XlsxCells {
+  return (readXlsx as unknown as (i: BinaryBufferInput, o: object) => XlsxCells)(inputValue, { ...options, rawCells: true });
+}
+
 function uniqueNames(raw: string[]): string[] {
   const used = new Set<string>();
   return raw.map((name, index) => {
@@ -762,6 +817,10 @@ export function readXlsx(
     sheets.push({ name: sheetName, path });
   }
   if (sheets.length === 0) throw packageSyntax("XLSX: workbook contains no readable worksheets.", "NO_READABLE_WORKSHEETS", "workbook-sheets");
+  const raw = (options as { rawCells?: boolean }).rawCells === true;
+  if (raw && (options as { sheet?: unknown }).sheet === null) {
+    return { sheetNames: sheets.map((s) => s.name), sheetName: "", dateSystem, cells: new Map() } as unknown as XlsxDataFrame;
+  }
 
 
   const selected = options.sheet ?? 1;
@@ -783,6 +842,7 @@ export function readXlsx(
   if (!Number.isSafeInteger(requestedMaxColumns) || requestedMaxColumns < 1) throw new TypeError("maxColumns must be a positive safe integer.");
   if (!Number.isSafeInteger(maxCells) || maxCells < 0) throw new TypeError("maxCells must be a nonnegative safe integer.");
   const rowMap = new Map<number, Map<number, DataValue>>();
+  const rawMap = new Map<number, Map<number, XlsxRawCell>>();
   let parsedCellCount = 0;
   let maxColumn = -1;
   let maxRow = -1;
@@ -821,8 +881,20 @@ export function readXlsx(
       if (style > 0 && !styles.has(style)) throw new BinaryFormatSyntaxError("XLSX: cell style index is outside cellXfs.", { format: "XLSX", code: "UNKNOWN_CELL_STYLE_INDEX", section: "worksheet-cell" });
       parsedCellCount++;
       if (parsedCellCount > maxCells) throw new BinaryFormatRangeError(`XLSX: parsed cell count exceeds limit ${maxCells}.`, { format: "XLSX", code: "PARSED_CELL_LIMIT", section: "worksheet-cell", record: rowNumber });
-      cells.set(index, decodeCell(type, style, inner, sharedStrings, styles, dateSystem, options.dates ?? "iso", decoder));
+      if (raw) {
+        const cell = decodeRawCell(type, style, inner, sharedStrings, styles, decoder);
+        if (cell) {
+          let rowCells = rawMap.get(rowNumber);
+          if (!rowCells) { rowCells = new Map(); rawMap.set(rowNumber, rowCells); }
+          rowCells.set(index, cell);
+        }
+      } else {
+        cells.set(index, decodeCell(type, style, inner, sharedStrings, styles, dateSystem, options.dates ?? "iso", decoder));
+      }
     }
+  }
+  if (raw) {
+    return { sheetNames: sheets.map((s) => s.name), sheetName: sheet.name, dateSystem, cells: rawMap } as unknown as XlsxDataFrame;
   }
 
   const mergedRanges: string[] = [];
