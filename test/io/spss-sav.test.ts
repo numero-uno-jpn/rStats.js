@@ -12,6 +12,16 @@ async function loadFileBytes(bytes: Uint8Array, name: string): Promise<Uint8Arra
 import { readSpssSav } from "../../src/io/spss-sav.js";
 import { BinaryFormatRangeError, BinaryFormatSyntaxError } from "../../src/io/errors.js";
 
+/** The error that a call throws (fails the test when it returns) */
+function thrown(fn: () => unknown): unknown {
+  try {
+    fn();
+  } catch (error) {
+    return error;
+  }
+  throw new Error("expected the call to throw");
+}
+
 const encoder = new TextEncoder();
 const missingBits = 0xffefffffffffffffn;
 const lowestBits = 0xffeffffffffffffen;
@@ -429,29 +439,29 @@ describe("SPSS SAV / ZSAV reader", () => {
   });
 
   it("rejects conflicting and over-limit extended case counts before reading rows", async () => {
-    await expect(readSpssSav(concat(makePrefixWithExtendedCaseCount(2, 3n), rawRows(true))))
-      .rejects.toThrow(/header case count disagrees/);
-    await expect(readSpssSav(concat(makePrefixWithExtendedCaseCount(-1, 2_147_483_648n), rawRows(true)), { maxRows: 100 }))
-      .rejects.toThrow(/case count exceeds limit 100/);
+    expect(() => readSpssSav(concat(makePrefixWithExtendedCaseCount(2, 3n), rawRows(true))))
+      .toThrow(/header case count disagrees/);
+    expect(() => readSpssSav(concat(makePrefixWithExtendedCaseCount(-1, 2_147_483_648n), rawRows(true)), { maxRows: 100 }))
+      .toThrow(/case count exceeds limit 100/);
   });
 
   it("rejects malformed, duplicate, and invalid-marker extended case-count records", async () => {
     const malformed = makePrefix(0, true, 2, 1, true, 2, 4, 8, false, false, true,
       null, null, null, null, null, null, [], [extendedCaseRecord(2n, true, 1n, 4)]);
-    await expect(readSpssSav(concat(malformed, rawRows(true))))
-      .rejects.toThrow(/malformed extended number of cases/);
+    expect(() => readSpssSav(concat(malformed, rawRows(true))))
+      .toThrow(/malformed extended number of cases/);
     const duplicate = makePrefix(0, true, 2, 1, true, 2, 4, 8, false, false, true,
       null, null, null, null, null, null, [], [extendedCaseRecord(2n), extendedCaseRecord(2n)]);
-    await expect(readSpssSav(concat(duplicate, rawRows(true))))
-      .rejects.toThrow(/duplicate extended number of cases/);
+    expect(() => readSpssSav(concat(duplicate, rawRows(true))))
+      .toThrow(/duplicate extended number of cases/);
     const badMarker = makePrefix(0, true, 2, 1, true, 2, 4, 8, false, false, true,
       null, null, null, null, null, null, [], [extendedCaseRecord(2n, true, 0n)]);
-    await expect(readSpssSav(concat(badMarker, rawRows(true))))
-      .rejects.toThrow(/invalid extended number of cases marker/);
+    expect(() => readSpssSav(concat(badMarker, rawRows(true))))
+      .toThrow(/invalid extended number of cases marker/);
     const invalidNegative = makePrefix(0, true, 2, 1, true, 2, 4, 8, false, false, true,
       null, null, null, null, null, null, [], [extendedCaseRecord(-2n)]);
-    await expect(readSpssSav(concat(invalidNegative, rawRows(true))))
-      .rejects.toThrow(/invalid negative extended number of cases/);
+    expect(() => readSpssSav(concat(invalidNegative, rawRows(true))))
+      .toThrow(/invalid negative extended number of cases/);
   });
 
   it("preserves data-file and repeated variable attribute records as decoded text", async () => {
@@ -471,28 +481,28 @@ describe("SPSS SAV / ZSAV reader", () => {
 
   it("rejects duplicate, malformed, and empty character-encoding extension records", async () => {
     const duplicate = makePrefixWithInfoRecord(infoRecord(20, encoder.encode("UTF-8"), 1, true));
-    await expect(readSpssSav(concat(duplicate, rawRows(true)))).rejects.toMatchObject({
+    expect(thrown(() => readSpssSav(concat(duplicate, rawRows(true))))).toMatchObject({
       format: "SPSS SAV", code: "DUPLICATE_CHARACTER_ENCODING", section: "info-record:20"
     });
 
     const wrongElementSize = makePrefixWithInfoRecord(infoRecord(20, encoder.encode("UTF-8 "), 2, true));
-    await expect(readSpssSav(concat(wrongElementSize, rawRows(true)))).rejects.toMatchObject({
+    expect(thrown(() => readSpssSav(concat(wrongElementSize, rawRows(true))))).toMatchObject({
       format: "SPSS SAV", code: "INVALID_CHARACTER_ENCODING_LAYOUT", section: "info-record:20"
     });
 
     const emptyPayload = makePrefixWithInfoRecord(infoRecord(20, new Uint8Array(0), 1, true));
-    await expect(readSpssSav(concat(emptyPayload, rawRows(true)))).rejects.toMatchObject({
+    expect(thrown(() => readSpssSav(concat(emptyPayload, rawRows(true))))).toMatchObject({
       format: "SPSS SAV", code: "INVALID_CHARACTER_ENCODING_LAYOUT", section: "info-record:20"
     });
 
     const emptyName = makePrefixWithInfoRecord(infoRecord(20, encoder.encode(" "), 1, true));
-    await expect(readSpssSav(concat(emptyName, rawRows(true)))).rejects.toMatchObject({
+    expect(thrown(() => readSpssSav(concat(emptyName, rawRows(true))))).toMatchObject({
       format: "SPSS SAV", code: "INVALID_CHARACTER_ENCODING_NAME", section: "info-record:20"
     });
 
     const longUnknownName = "x".repeat(64);
     const longNamePrefix = makePrefixWithInfoRecord(infoRecord(20, encoder.encode(longUnknownName), 1, true), false);
-    await expect(readSpssSav(concat(longNamePrefix, rawRows(true)))).rejects.toBeInstanceOf(TypeError);
+    expect(thrown(() => readSpssSav(concat(longNamePrefix, rawRows(true))))).toBeInstanceOf(TypeError);
   });
 
   it("reads uncompressed numeric/string variables, labels, long names, and user-missing values", async () => {
@@ -601,8 +611,8 @@ describe("SPSS SAV / ZSAV reader", () => {
     const invalidBias = prefix.slice();
     // VAX D reserved operand: sign=1 and exponent=0. It is not an IEEE NaN here.
     invalidBias.set(new Uint8Array([0, 0x80, 0, 0, 0, 0, 0, 0]), 84);
-    await expect(readSpssSav(concat(invalidBias, rawRows(true, 3, [1, 2]))))
-      .rejects.toThrow(/VAX D-floating reserved operand/);
+    expect(() => readSpssSav(concat(invalidBias, rawRows(true, 3, [1, 2]))))
+      .toThrow(/VAX D-floating reserved operand/);
   });
 
   it("matches VAX machine missing and range sentinels before conversion", async () => {
@@ -679,10 +689,10 @@ describe("SPSS SAV / ZSAV reader", () => {
     const prefix = makePrefix(0, true, 2, 3);
     const reserved = new Uint8Array([0, 0x80, 0, 0, 0, 0, 0, 0]);
     const malformed = concat(prefix, reserved, fixed("A", 8), encodeVaxD(1), fixed("B", 8));
-    await expect(readSpssSav(malformed)).rejects.toThrow(/reserved operand/);
-    await expect(readSpssSav(concat(makePrefix(1, true, 2, 3), compressedRows()))).rejects.toThrow(/only for uncompressed/);
-    await expect(readSpssSav(concat(makePrefix(0, false, 2, 3), rawRows(false, 3)))).rejects.toThrow(/little-endian word layout/);
-    await expect(readSpssSav(concat(makePrefix(0, true, 2, 3, true, 0), rawRows(true, 3)))).rejects.toThrow(/little-endian word layout/);
+    expect(() => readSpssSav(malformed)).toThrow(/reserved operand/);
+    expect(() => readSpssSav(concat(makePrefix(1, true, 2, 3), compressedRows()))).toThrow(/only for uncompressed/);
+    expect(() => readSpssSav(concat(makePrefix(0, false, 2, 3), rawRows(false, 3)))).toThrow(/little-endian word layout/);
+    expect(() => readSpssSav(concat(makePrefix(0, true, 2, 3, true, 0), rawRows(true, 3)))).toThrow(/little-endian word layout/);
   });
 
   it("uses the documented IEEE fallback for nonstandard bias without subtype 3", async () => {
@@ -694,14 +704,14 @@ describe("SPSS SAV / ZSAV reader", () => {
   });
 
   it("rejects malformed and duplicate machine information extension records", async () => {
-    await expect(readSpssSav(concat(makePrefix(0, true, 2, 3, true, 2, 8), rawRows(true, 3))))
-      .rejects.toThrow(/malformed machine integer info record/);
-    await expect(readSpssSav(concat(makePrefix(0, true, 2, 3, true, 2, 4, 4), rawRows(true, 3))))
-      .rejects.toThrow(/malformed machine floating-point info record/);
-    await expect(readSpssSav(concat(makePrefix(0, true, 2, 3, true, 2, 4, 8, true), rawRows(true, 3))))
-      .rejects.toThrow(/duplicate machine integer info record/);
-    await expect(readSpssSav(concat(makePrefix(0, true, 2, 3, true, 2, 4, 8, false, true), rawRows(true, 3))))
-      .rejects.toThrow(/duplicate machine floating-point info record/);
+    expect(() => readSpssSav(concat(makePrefix(0, true, 2, 3, true, 2, 8), rawRows(true, 3))))
+      .toThrow(/malformed machine integer info record/);
+    expect(() => readSpssSav(concat(makePrefix(0, true, 2, 3, true, 2, 4, 4), rawRows(true, 3))))
+      .toThrow(/malformed machine floating-point info record/);
+    expect(() => readSpssSav(concat(makePrefix(0, true, 2, 3, true, 2, 4, 8, true), rawRows(true, 3))))
+      .toThrow(/duplicate machine integer info record/);
+    expect(() => readSpssSav(concat(makePrefix(0, true, 2, 3, true, 2, 4, 8, false, true), rawRows(true, 3))))
+      .toThrow(/duplicate machine floating-point info record/);
   });
 
   it("reads standard byte-compressed SAV rows with a control group spanning rows", async () => {
@@ -753,9 +763,9 @@ describe("SPSS SAV / ZSAV reader", () => {
 
   it("rejects malformed multiple-response counted fields and unsupported subtype variants", async () => {
     const truncated = makePrefixWithMultipleResponseSets("$bad=D3 ab\n", null);
-    await expect(readSpssSav(concat(truncated, rawRows(true)))).rejects.toThrow(/truncated multiple-response set counted value/);
+    expect(() => readSpssSav(concat(truncated, rawRows(true)))).toThrow(/truncated multiple-response set counted value/);
     const wrongSubtype = makePrefixWithMultipleResponseSets(null, "$bad=C 0  a b\n");
-    await expect(readSpssSav(concat(wrongSubtype, rawRows(true)))).rejects.toThrow(/unsupported multiple-response set type/);
+    expect(() => readSpssSav(concat(wrongSubtype, rawRows(true)))).toThrow(/unsupported multiple-response set type/);
   });
 
   it("preserves the optional extra product/source information record", async () => {
@@ -788,8 +798,8 @@ describe("SPSS SAV / ZSAV reader", () => {
 
   it("rejects malformed variable display parameter records", async () => {
     const prefix = makePrefixWithDisplay([3, 10, 1]);
-    await expect(readSpssSav(concat(prefix, rawRows(true))))
-      .rejects.toThrow(/malformed variable display parameter record/);
+    expect(() => readSpssSav(concat(prefix, rawRows(true))))
+      .toThrow(/malformed variable display parameter record/);
   });
 
   it("reads very-long string widths, value labels, and missing values from extension records", async () => {
@@ -993,18 +1003,18 @@ describe("SPSS SAV / ZSAV reader", () => {
   it("rejects invalid signatures, unsupported compression, and resource-limit violations", async () => {
     const invalid = concat(makePrefix(0, true), rawRows(true));
     invalid[0] = 0;
-    await expect(readSpssSav(invalid)).rejects.toThrow(/signature/);
+    expect(() => readSpssSav(invalid)).toThrow(/signature/);
     const unsupported = concat(makePrefix(3, true), rawRows(true));
-    await expect(readSpssSav(unsupported)).rejects.toThrow(/compression code/);
+    expect(() => readSpssSav(unsupported)).toThrow(/compression code/);
     const valid = concat(makePrefix(0, true), rawRows(true));
-    await expect(readSpssSav(valid, { maxCells: 1 })).rejects.toThrow(/cell count/);
+    expect(() => readSpssSav(valid, { maxCells: 1 })).toThrow(/cell count/);
   });
 
   it("reports structured context for a reserved VAX D numeric value", async () => {
     const prefix = makePrefix(0, true, 2, 3);
     const input = concat(prefix, rawRows(true, 3));
     new DataView(input.buffer, input.byteOffset, input.byteLength).setUint16(prefix.length, 0x8000, true);
-    await expect(readSpssSav(input)).rejects.toMatchObject({
+    expect(thrown(() => readSpssSav(input))).toMatchObject({
       name: "BinaryFormatSyntaxError",
       format: "SPSS SAV",
       code: "VAX_D_RESERVED_OPERAND",
@@ -1021,7 +1031,7 @@ describe("SPSS SAV / ZSAV reader", () => {
     const offset = findBytes(prefix, numericBytes(90, true, 3));
     expect(offset).toBeGreaterThanOrEqual(0);
     prefix.set(new Uint8Array([0, 0x80, 0, 0, 0, 0, 0, 0]), offset);
-    await expect(readSpssSav(concat(prefix, rawRows(true, 3)))).rejects.toMatchObject({
+    expect(thrown(() => readSpssSav(concat(prefix, rawRows(true, 3))))).toMatchObject({
       name: "BinaryFormatSyntaxError",
       format: "SPSS SAV",
       code: "VAX_D_RESERVED_OPERAND",
@@ -1037,7 +1047,7 @@ describe("SPSS SAV / ZSAV reader", () => {
     const offset = findBytes(prefix, numericBytes(1, true, 3));
     expect(offset).toBeGreaterThanOrEqual(0);
     prefix.set(new Uint8Array([0, 0x80, 0, 0, 0, 0, 0, 0]), offset);
-    await expect(readSpssSav(concat(prefix, rawRows(true, 3)))).rejects.toMatchObject({
+    expect(thrown(() => readSpssSav(concat(prefix, rawRows(true, 3))))).toMatchObject({
       name: "BinaryFormatSyntaxError",
       format: "SPSS SAV",
       code: "VAX_D_RESERVED_OPERAND",
@@ -1050,7 +1060,7 @@ describe("SPSS SAV / ZSAV reader", () => {
   it("reports the exact file-header offset for a reserved VAX D bias operand", async () => {
     const prefix = makePrefix(0, true, 2, 3);
     prefix.set(new Uint8Array([0, 0x80, 0, 0, 0, 0, 0, 0]), 84);
-    await expect(readSpssSav(concat(prefix, rawRows(true, 3)))).rejects.toMatchObject({
+    expect(thrown(() => readSpssSav(concat(prefix, rawRows(true, 3))))).toMatchObject({
       name: "BinaryFormatSyntaxError",
       format: "SPSS SAV",
       code: "VAX_D_RESERVED_OPERAND",
@@ -1065,7 +1075,7 @@ describe("SPSS SAV / ZSAV reader", () => {
     const firstNameOffset = findBytes(emptyName, fixed("score", 8));
     expect(firstNameOffset).toBeGreaterThanOrEqual(0);
     emptyName.fill(0x20, firstNameOffset, firstNameOffset + 8);
-    await expect(readSpssSav(concat(emptyName, rawRows(true)))).rejects.toMatchObject({
+    expect(thrown(() => readSpssSav(concat(emptyName, rawRows(true))))).toMatchObject({
       name: "BinaryFormatSyntaxError",
       format: "SPSS SAV",
       code: "EMPTY_VARIABLE_NAME",
@@ -1078,7 +1088,7 @@ describe("SPSS SAV / ZSAV reader", () => {
     const secondNameOffset = findBytes(duplicateName, fixed("group", 8));
     expect(secondNameOffset).toBeGreaterThanOrEqual(0);
     duplicateName.set(fixed("score", 8), secondNameOffset);
-    await expect(readSpssSav(concat(duplicateName, rawRows(true)))).rejects.toMatchObject({
+    expect(thrown(() => readSpssSav(concat(duplicateName, rawRows(true))))).toMatchObject({
       name: "BinaryFormatSyntaxError",
       format: "SPSS SAV",
       code: "DUPLICATE_VARIABLE_NAME",

@@ -1,6 +1,7 @@
 import type { DataValue, ImportMetadata, ImportResult } from "./types.js";
 import type { BinaryBufferInput } from "./binary.js";
 import { BinaryFormatRangeError, BinaryFormatSyntaxError } from "./errors.js";
+import { inflateRaw } from "./inflate.js";
 
 export interface ReadXlsxOptions {
   /** Worksheet name or one-based worksheet index. Defaults to the first sheet. */
@@ -317,43 +318,6 @@ function parseZipDirectory(bytes: Uint8Array, options: ReadXlsxOptions): Map<str
   return entries;
 }
 
-async function inflateRaw(compressed: Uint8Array, expectedSize: number, sourceOffset: number, entryName: string): Promise<Uint8Array> {
-  if (typeof DecompressionStream === "undefined" || typeof Blob === "undefined") {
-    throw new TypeError("XLSX: this environment does not provide the browser DecompressionStream API.");
-  }
-  try {
-    const payload = compressed.slice().buffer as ArrayBuffer;
-    const stream = new Blob([payload]).stream().pipeThrough(new DecompressionStream("deflate-raw"));
-    const reader = stream.getReader();
-    const chunks: Uint8Array[] = [];
-    let total = 0;
-    while (true) {
-      const item = await reader.read();
-      if (item.done) break;
-      total += item.value.byteLength;
-      if (total > expectedSize) {
-        try { await reader.cancel(); } catch { /* preserve the size-limit error */ }
-        throw new BinaryFormatRangeError(`XLSX: deflate output exceeds the declared uncompressed size for ${entryName}.`, { format: "XLSX", code: "DEFLATE_OUTPUT_OVERFLOW", offset: sourceOffset, section: "compressed-entry-payload" });
-      }
-      chunks.push(item.value);
-    }
-    const output = new Uint8Array(total);
-    let offset = 0;
-    for (const chunk of chunks) {
-      output.set(chunk, offset);
-      offset += chunk.byteLength;
-    }
-    return output;
-  } catch (error) {
-    if (error instanceof BinaryFormatRangeError || error instanceof BinaryFormatSyntaxError) throw error;
-    if (error instanceof RangeError) {
-      throw new BinaryFormatRangeError(`XLSX: deflate decompression failed for ${entryName}: ${error.message}`, { format: "XLSX", code: "DEFLATE_RANGE_FAILURE", offset: sourceOffset, section: "compressed-entry-payload" });
-    }
-    throw new BinaryFormatSyntaxError(`XLSX: deflate decompression failed for ${entryName}: ${error instanceof Error ? error.message : String(error)}`, { format: "XLSX", code: "DEFLATE_FAILED", offset: sourceOffset, section: "compressed-entry-payload" });
-  }
-}
-
-
 function validateDataDescriptor(bytes: Uint8Array, offset: number, entry: ZipEntry, zip64Sizes: boolean): void {
   requireRange(bytes, offset, 4, `data descriptor for ${entry.name}`);
   let cursor = offset;
@@ -373,7 +337,7 @@ function validateDataDescriptor(bytes: Uint8Array, offset: number, entry: ZipEnt
   }
 }
 
-async function readZipEntry(bytes: Uint8Array, entry: ZipEntry): Promise<Uint8Array> {
+function readZipEntry(bytes: Uint8Array, entry: ZipEntry): Uint8Array {
   const offset = entry.localOffset;
   requireRange(bytes, offset, 30, `local header for ${entry.name}`);
   if (u32le(bytes, offset) !== ZIP_LOCAL) throw zipSyntax(`XLSX: invalid local header for ${entry.name}.`, "INVALID_LOCAL_HEADER_SIGNATURE", offset, "local-file-header");
@@ -421,7 +385,7 @@ async function readZipEntry(bytes: Uint8Array, entry: ZipEntry): Promise<Uint8Ar
   }
   const compressed = bytes.subarray(dataOffset, dataOffset + entry.compressedSize);
   if ((localFlags & 0x0008) !== 0) validateDataDescriptor(bytes, dataOffset + entry.compressedSize, entry, entry.zip64Sizes || localCompressed32 === 0xffffffff || localUncompressed32 === 0xffffffff);
-  const output = entry.method === 0 ? compressed.slice() : await inflateRaw(compressed, entry.uncompressedSize, dataOffset, entry.name);
+  const output = entry.method === 0 ? compressed.slice() : inflateRaw(compressed, { expectedSize: entry.uncompressedSize, maxSize: entry.uncompressedSize }, { format: "XLSX", section: "compressed-entry-payload", offset: dataOffset });
   if (output.length !== entry.uncompressedSize) throw new BinaryFormatRangeError(`XLSX: uncompressed size mismatch for ${entry.name}.`, { format: "XLSX", code: "UNCOMPRESSED_SIZE_MISMATCH", offset: dataOffset, section: "local-file-payload" });
   if (crc32(output) !== entry.crc) throw zipSyntax(`XLSX: CRC-32 mismatch for ${entry.name}.`, "CRC32_MISMATCH", dataOffset, "local-file-payload");
   return output;
@@ -710,36 +674,36 @@ function uniqueNames(raw: string[]): string[] {
  * Read a single worksheet from an unencrypted XLSX workbook.
  *
  * ZIP methods 0 (stored) and 8 (deflate) are supported. Deflate uses the
- * browser-native DecompressionStream API; no ZIP or XML runtime dependency
+ * the synchronous inflate of src/io/inflate.ts; no ZIP or XML runtime dependency
  * is required.
  */
-export async function readXlsx(
+export function readXlsx(
   inputValue: BinaryBufferInput,
   options: ReadXlsxOptions = {}
-): Promise<XlsxDataFrame> {
+): XlsxDataFrame {
   const input = bytesOf(inputValue);
   const entries = parseZipDirectory(input, options);
   const decoder = new TextDecoder("utf-8");
-  const readText = async (name: string, required = false): Promise<string> => {
+  const readText = (name: string, required = false): string => {
     const entry = entries.get(name);
     if (!entry) {
       if (required) throw new BinaryFormatSyntaxError(`XLSX: required package part ${name} is missing.`, { format: "XLSX", code: "MISSING_REQUIRED_PACKAGE_PART", section: "package-part" });
       return "";
     }
-    return decoder.decode(await readZipEntry(input, entry));
+    return decoder.decode(readZipEntry(input, entry));
   };
 
 
-  const contentTypesXml = await readText("[Content_Types].xml", true);
+  const contentTypesXml = readText("[Content_Types].xml", true);
   const contentTypes = parsePackageContentTypes(contentTypesXml);
-  const workbookXml = await readText("xl/workbook.xml", true);
+  const workbookXml = readText("xl/workbook.xml", true);
   const workbookContentType = contentTypeForPart("xl/workbook.xml", contentTypes);
   if (!workbookContentType) throw packageSyntax("XLSX: workbook part has no declared content type.", "MISSING_WORKBOOK_CONTENT_TYPE", "content-types");
   if (!/\.spreadsheetml\.sheet\.main\+xml$/i.test(workbookContentType) &&
       !/\.spreadsheetml\.sheet\.macroEnabled\.main\+xml$/i.test(workbookContentType)) {
     throw packageSyntax("XLSX: unsupported workbook content type.", "INVALID_WORKBOOK_CONTENT_TYPE", "content-types");
   }
-  const relsXml = await readText("xl/_rels/workbook.xml.rels", true);
+  const relsXml = readText("xl/_rels/workbook.xml.rels", true);
   const date1904Match = /<(?:[\w.-]+:)?workbookPr\b([^>]*)\/?\s*>/.exec(workbookXml);
   const date1904 = date1904Match ? attributes(date1904Match[1]!).date1904 : undefined;
   const dateSystem: "1900" | "1904" = date1904 === "1" || date1904 === "true" ? "1904" : "1900";
@@ -806,9 +770,9 @@ export async function readXlsx(
     : sheets.find((item) => item.name === selected);
   if (!sheet) throw new RangeError(`XLSX: worksheet ${String(selected)} was not found.`);
 
-  const sheetXml = await readText(sheet.path, true);
-  const sharedXml = await readText("xl/sharedStrings.xml");
-  const stylesXml = await readText("xl/styles.xml");
+  const sheetXml = readText(sheet.path, true);
+  const sharedXml = readText("xl/sharedStrings.xml");
+  const stylesXml = readText("xl/styles.xml");
   const sharedStrings = sharedXml ? parseSharedStrings(sharedXml, decoder) : [];
   const styles = stylesXml ? parseDateFormats(stylesXml) : new Map<number, DateFormat>();
 

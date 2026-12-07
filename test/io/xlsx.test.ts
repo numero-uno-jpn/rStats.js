@@ -2,6 +2,16 @@ import { describe, expect, it } from "vitest";
 import { readXlsx } from "../../src/io/xlsx.js";
 import { BinaryFormatRangeError, BinaryFormatSyntaxError } from "../../src/io/errors.js";
 
+/** The error that a call throws (fails the test when it returns) */
+function thrown(fn: () => unknown): unknown {
+  try {
+    fn();
+  } catch (error) {
+    return error;
+  }
+  throw new Error("expected the call to throw");
+}
+
 interface ZipFile { name: string; data: Uint8Array; method?: 0 | 8; descriptor?: boolean; descriptorSignature?: boolean }
 
 function crc32(bytes: Uint8Array): number {
@@ -206,7 +216,7 @@ describe("XLSX reader", () => {
     const zip64Offset = Number(new DataView(missingExtra.buffer).getBigUint64(eocd - 20 + 8, true));
     const centralOffset = Number(new DataView(missingExtra.buffer).getBigUint64(zip64Offset + 48, true));
     new DataView(missingExtra.buffer).setUint16(centralOffset + 30, 0, true);
-    await expect(readXlsx(missingExtra)).rejects.toThrow(/missing its extended information extra field/);
+    expect(() => readXlsx(missingExtra)).toThrow(/missing its extended information extra field/);
 
     const tooLarge = await fixture(0, false, true);
     const end = tooLarge.length - 22;
@@ -214,7 +224,7 @@ describe("XLSX reader", () => {
     const directoryOffset = Number(new DataView(tooLarge.buffer).getBigUint64(zip64EndOffset + 48, true));
     const nameLength = new DataView(tooLarge.buffer).getUint16(directoryOffset + 28, true);
     new DataView(tooLarge.buffer).setBigUint64(directoryOffset + 46 + nameLength + 4, 128n * 1024n * 1024n + 1n, true);
-    await expect(readXlsx(tooLarge)).rejects.toThrow(/entry exceeds the configured size limit/);
+    expect(() => readXlsx(tooLarge)).toThrow(/entry exceeds the configured size limit/);
   });
 
   it("rejects ZIP64 end records with inconsistent sizes or missing locators", async () => {
@@ -222,11 +232,11 @@ describe("XLSX reader", () => {
     const end = badSize.length - 22;
     const zip64Offset = Number(new DataView(badSize.buffer).getBigUint64(end - 20 + 8, true));
     new DataView(badSize.buffer).setBigUint64(zip64Offset + 4, 43n, true);
-    await expect(readXlsx(badSize)).rejects.toThrow(/ZIP64 end record size/);
+    expect(() => readXlsx(badSize)).toThrow(/ZIP64 end record size/);
 
     const missingLocator = await fixture(0, false, true);
     missingLocator[end - 20] = 0;
-    await expect(readXlsx(missingLocator)).rejects.toThrow(/ZIP64 end records are missing/);
+    expect(() => readXlsx(missingLocator)).toThrow(/ZIP64 end records are missing/);
   });
 
   it("rejects ZIP64 local-header offsets that point into the central directory", async () => {
@@ -236,7 +246,7 @@ describe("XLSX reader", () => {
     const centralOffset = Number(new DataView(archive.buffer).getBigUint64(zip64Offset + 48, true));
     const nameLength = new DataView(archive.buffer).getUint16(centralOffset + 28, true);
     new DataView(archive.buffer).setBigUint64(centralOffset + 46 + nameLength + 4 + 16, BigInt(centralOffset), true);
-    await expect(readXlsx(archive)).rejects.toThrow(/local header offset overlaps/);
+    expect(() => readXlsx(archive)).toThrow(/local header offset overlaps/);
   });
 
   it("reports structured ZIP64 end-record and extra-field diagnostics", async () => {
@@ -301,15 +311,16 @@ describe("XLSX reader", () => {
   });
 
   it("applies the configured entry-count limit to ZIP64 counts", async () => {
-    await expect(readXlsx(await fixture(0, false, true), { maxZipEntries: 5 }))
-      .rejects.toThrow(/entry count exceeds the configured limit/);
+    const input1 = await fixture(0, false, true);
+    expect(() => readXlsx(input1, { maxZipEntries: 5 }))
+      .toThrow(/entry count exceeds the configured limit/);
   });
 
   it("rejects multi-disk ZIP64 locators", async () => {
     const archive = await fixture(0, false, true);
     const locatorOffset = archive.length - 22 - 20;
     new DataView(archive.buffer).setUint32(locatorOffset + 4, 1, true);
-    await expect(readXlsx(archive)).rejects.toThrow(/multi-disk ZIP64/);
+    expect(() => readXlsx(archive)).toThrow(/multi-disk ZIP64/);
   });
 
   it("reads deflated ZIP entries and the 1904 date system", async () => {
@@ -369,9 +380,11 @@ describe("XLSX reader", () => {
   it("rejects invalid ZIP signatures and enforces entry limits", async () => {
     const invalid = await fixture();
     invalid[0] = 0;
-    await expect(readXlsx(invalid)).rejects.toThrow(/local header/);
-    await expect(readXlsx(await fixture(), { maxZipEntries: 2 })).rejects.toThrow(/entry count/);
-    await expect(readXlsx(await fixture(), { maxCells: 2 })).rejects.toThrow(/cell count/);
+    expect(() => readXlsx(invalid)).toThrow(/local header/);
+    const input2 = await fixture();
+    expect(() => readXlsx(input2, { maxZipEntries: 2 })).toThrow(/entry count/);
+    const input3 = await fixture();
+    expect(() => readXlsx(input3, { maxCells: 2 })).toThrow(/cell count/);
   });
 
   it("reports structured errors when deflate output exceeds its declared size", async () => {
@@ -488,14 +501,14 @@ describe("XLSX reader", () => {
     }
     expect(payloadOffset).toBeGreaterThanOrEqual(0);
     corrupted[payloadOffset] = corrupted[payloadOffset]! ^ 0xff;
-    await expect(readXlsx(corrupted)).rejects.toThrow(/CRC-32 mismatch/);
+    expect(() => readXlsx(corrupted)).toThrow(/CRC-32 mismatch/);
   });
 
   it("rejects malformed A1 cell references with structured diagnostics", async () => {
     const invalid = await fixtureWithSheetXml(
       '<worksheet><sheetData><row r="1"><c r="A0"><v>1</v></c></row></sheetData></worksheet>'
     );
-    await expect(readXlsx(invalid)).rejects.toMatchObject({
+    expect(thrown(() => readXlsx(invalid))).toMatchObject({
       name: "BinaryFormatSyntaxError",
       format: "XLSX",
       code: "INVALID_CELL_REFERENCE",
@@ -505,7 +518,7 @@ describe("XLSX reader", () => {
     const mismatched = await fixtureWithSheetXml(
       '<worksheet><sheetData><row r="1"><c r="A2"><v>1</v></c></row></sheetData></worksheet>'
     );
-    await expect(readXlsx(mismatched)).rejects.toMatchObject({
+    expect(thrown(() => readXlsx(mismatched))).toMatchObject({
       name: "BinaryFormatSyntaxError",
       format: "XLSX",
       code: "CELL_REFERENCE_ROW_MISMATCH",
@@ -518,7 +531,7 @@ describe("XLSX reader", () => {
     const invalidRow = await fixtureWithSheetXml(
       '<worksheet><sheetData><row r="0"><c r="A1"><v>1</v></c></row></sheetData></worksheet>'
     );
-    await expect(readXlsx(invalidRow)).rejects.toMatchObject({
+    expect(thrown(() => readXlsx(invalidRow))).toMatchObject({
       name: "BinaryFormatSyntaxError",
       format: "XLSX",
       code: "INVALID_WORKSHEET_ROW_NUMBER",
@@ -528,7 +541,7 @@ describe("XLSX reader", () => {
     const rowLimit = await fixtureWithSheetXml(
       '<worksheet><sheetData><row r="2"><c r="A2"><v>1</v></c></row></sheetData></worksheet>'
     );
-    await expect(readXlsx(rowLimit, { maxRows: 1 })).rejects.toMatchObject({
+    expect(thrown(() => readXlsx(rowLimit, { maxRows: 1 }))).toMatchObject({
       name: "BinaryFormatRangeError",
       format: "XLSX",
       code: "WORKSHEET_ROW_LIMIT",
@@ -539,7 +552,7 @@ describe("XLSX reader", () => {
     const invalidMerge = await fixtureWithSheetXml(
       '<worksheet><sheetData><row r="1"><c r="A1"><v>1</v></c></row></sheetData><mergeCells><mergeCell ref="A1:B0"/></mergeCells></worksheet>'
     );
-    await expect(readXlsx(invalidMerge)).rejects.toMatchObject({
+    expect(thrown(() => readXlsx(invalidMerge))).toMatchObject({
       name: "BinaryFormatSyntaxError",
       format: "XLSX",
       code: "INVALID_MERGED_CELL_RANGE",
@@ -549,7 +562,7 @@ describe("XLSX reader", () => {
     const outOfBoundsMerge = await fixtureWithSheetXml(
       '<worksheet><sheetData><row r="1"><c r="A1"><v>1</v></c></row></sheetData><mergeCells><mergeCell ref="A1:XFE1"/></mergeCells></worksheet>'
     );
-    await expect(readXlsx(outOfBoundsMerge)).rejects.toMatchObject({
+    expect(thrown(() => readXlsx(outOfBoundsMerge))).toMatchObject({
       name: "BinaryFormatRangeError",
       format: "XLSX",
       code: "MERGED_CELL_RANGE_OUT_OF_BOUNDS",
@@ -561,7 +574,7 @@ describe("XLSX reader", () => {
     const shared = await fixtureWithSheetXml(
       '<worksheet><sheetData><row r="1"><c r="A1" t="s"><v>4</v></c></row></sheetData></worksheet>'
     );
-    await expect(readXlsx(shared)).rejects.toMatchObject({
+    expect(thrown(() => readXlsx(shared))).toMatchObject({
       name: "BinaryFormatSyntaxError", format: "XLSX",
       code: "INVALID_SHARED_STRING_INDEX", section: "worksheet-cell"
     });
@@ -569,7 +582,7 @@ describe("XLSX reader", () => {
     const boolean = await fixtureWithSheetXml(
       '<worksheet><sheetData><row r="1"><c r="A1" t="b"><v>2</v></c></row></sheetData></worksheet>'
     );
-    await expect(readXlsx(boolean)).rejects.toMatchObject({
+    expect(thrown(() => readXlsx(boolean))).toMatchObject({
       name: "BinaryFormatSyntaxError", format: "XLSX",
       code: "INVALID_BOOLEAN_CELL_VALUE", section: "worksheet-cell"
     });
@@ -577,7 +590,7 @@ describe("XLSX reader", () => {
     const style = await fixtureWithSheetXml(
       '<worksheet><sheetData><row r="1"><c r="A1" s="1"><v>2</v></c></row></sheetData></worksheet>'
     );
-    await expect(readXlsx(style)).rejects.toMatchObject({
+    expect(thrown(() => readXlsx(style))).toMatchObject({
       name: "BinaryFormatSyntaxError", format: "XLSX",
       code: "UNKNOWN_CELL_STYLE_INDEX", section: "worksheet-cell"
     });
@@ -592,7 +605,7 @@ describe("XLSX reader", () => {
     }
     expect(central).toBeGreaterThanOrEqual(0);
     encryptedView.setUint16(central + 8, 1, true);
-    await expect(readXlsx(encrypted)).rejects.toMatchObject({
+    expect(thrown(() => readXlsx(encrypted))).toMatchObject({
       name: "BinaryFormatSyntaxError", format: "XLSX",
       code: "ENCRYPTED_ZIP_ENTRY", section: "central-directory-entry"
     });
@@ -605,7 +618,7 @@ describe("XLSX reader", () => {
     }
     expect(unsupportedCentral).toBeGreaterThanOrEqual(0);
     unsupportedView.setUint16(unsupportedCentral + 10, 99, true);
-    await expect(readXlsx(unsupported)).rejects.toMatchObject({
+    expect(thrown(() => readXlsx(unsupported))).toMatchObject({
       name: "BinaryFormatSyntaxError", format: "XLSX",
       code: "UNSUPPORTED_COMPRESSION_METHOD", section: "central-directory-entry"
     });
@@ -613,7 +626,8 @@ describe("XLSX reader", () => {
 
 
   it("rejects missing required parts, missing worksheet relationships, and package path traversal", async () => {
-    await expect(readXlsx(await fixtureWithoutWorkbookPart())).rejects.toMatchObject({
+    const input4 = await fixtureWithoutWorkbookPart();
+    expect(thrown(() => readXlsx(input4))).toMatchObject({
       name: "BinaryFormatSyntaxError", format: "XLSX",
       code: "MISSING_REQUIRED_PACKAGE_PART", section: "package-part"
     });
@@ -622,7 +636,7 @@ describe("XLSX reader", () => {
       '<worksheet><sheetData><row r="1"><c r="A1"><v>1</v></c></row></sheetData></worksheet>',
       ""
     );
-    await expect(readXlsx(missingRelationship)).rejects.toMatchObject({
+    expect(thrown(() => readXlsx(missingRelationship))).toMatchObject({
       name: "BinaryFormatSyntaxError", format: "XLSX",
       code: "INVALID_RELATIONSHIP_DECLARATION", section: "workbook-relationships"
     });
@@ -631,7 +645,7 @@ describe("XLSX reader", () => {
       '<worksheet><sheetData><row r="1"><c r="A1"><v>1</v></c></row></sheetData></worksheet>',
       "../../../outside.xml"
     );
-    await expect(readXlsx(noRelationship)).rejects.toMatchObject({
+    expect(thrown(() => readXlsx(noRelationship))).toMatchObject({
       name: "BinaryFormatSyntaxError", format: "XLSX",
       code: "PACKAGE_PATH_TRAVERSAL", section: "workbook-relationships"
     });
@@ -648,7 +662,7 @@ describe("XLSX reader", () => {
       types,
       sheet
     );
-    await expect(readXlsx(duplicate)).rejects.toMatchObject({
+    expect(thrown(() => readXlsx(duplicate))).toMatchObject({
       name: "BinaryFormatSyntaxError", format: "XLSX",
       code: "DUPLICATE_RELATIONSHIP_ID", section: "workbook-relationships"
     });
@@ -658,7 +672,7 @@ describe("XLSX reader", () => {
       types,
       sheet
     );
-    await expect(readXlsx(missingType)).rejects.toMatchObject({
+    expect(thrown(() => readXlsx(missingType))).toMatchObject({
       name: "BinaryFormatSyntaxError", format: "XLSX",
       code: "INVALID_RELATIONSHIP_DECLARATION", section: "workbook-relationships"
     });
@@ -674,7 +688,7 @@ describe("XLSX reader", () => {
       types,
       sheet
     );
-    await expect(readXlsx(external)).rejects.toMatchObject({
+    expect(thrown(() => readXlsx(external))).toMatchObject({
       name: "BinaryFormatSyntaxError", format: "XLSX",
       code: "EXTERNAL_WORKSHEET_RELATIONSHIP", section: "workbook-relationships"
     });
@@ -684,7 +698,7 @@ describe("XLSX reader", () => {
       types,
       sheet
     );
-    await expect(readXlsx(wrongType)).rejects.toMatchObject({
+    expect(thrown(() => readXlsx(wrongType))).toMatchObject({
       name: "BinaryFormatSyntaxError", format: "XLSX",
       code: "INVALID_WORKSHEET_RELATIONSHIP_TYPE", section: "workbook-relationships"
     });
@@ -698,7 +712,7 @@ describe("XLSX reader", () => {
       '<workbook><sheets><sheet name="Data" sheetId="1" r:id="rId1"/><sheet name="Data" sheetId="2" r:id="rId1"/></sheets></workbook>',
       rels, types, sheet
     );
-    await expect(readXlsx(duplicateNames)).rejects.toMatchObject({
+    expect(thrown(() => readXlsx(duplicateNames))).toMatchObject({
       name: "BinaryFormatSyntaxError", format: "XLSX",
       code: "DUPLICATE_WORKSHEET_NAME", section: "workbook-sheets"
     });
@@ -708,7 +722,7 @@ describe("XLSX reader", () => {
       '<Types><Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/></Types>',
       sheet
     );
-    await expect(readXlsx(missingWorkbookType)).rejects.toMatchObject({
+    expect(thrown(() => readXlsx(missingWorkbookType))).toMatchObject({
       name: "BinaryFormatSyntaxError", format: "XLSX",
       code: "MISSING_WORKBOOK_CONTENT_TYPE", section: "content-types"
     });
@@ -718,7 +732,7 @@ describe("XLSX reader", () => {
       '<Types><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/></Types>',
       sheet
     );
-    await expect(readXlsx(duplicateOverride)).rejects.toMatchObject({
+    expect(thrown(() => readXlsx(duplicateOverride))).toMatchObject({
       name: "BinaryFormatSyntaxError", format: "XLSX",
       code: "DUPLICATE_CONTENT_TYPE_OVERRIDE", section: "content-types"
     });
@@ -733,7 +747,7 @@ describe("XLSX reader", () => {
       '<workbook><sheets><sheet name="Data" sheetId="1" r:id="rId1"/><sheet name="data" sheetId="2" r:id="rId1"/></sheets></workbook>',
       rels, types, sheet
     );
-    await expect(readXlsx(duplicateName)).rejects.toMatchObject({
+    expect(thrown(() => readXlsx(duplicateName))).toMatchObject({
       name: "BinaryFormatSyntaxError", format: "XLSX",
       code: "DUPLICATE_WORKSHEET_NAME", section: "workbook-sheets"
     });
@@ -741,7 +755,7 @@ describe("XLSX reader", () => {
       '<workbook><sheets><sheet name="Bad/Name" sheetId="1" r:id="rId1"/></sheets></workbook>',
       rels, types, sheet
     );
-    await expect(readXlsx(invalidName)).rejects.toMatchObject({
+    expect(thrown(() => readXlsx(invalidName))).toMatchObject({
       name: "BinaryFormatSyntaxError", format: "XLSX",
       code: "INVALID_WORKSHEET_NAME", section: "workbook-sheets"
     });
@@ -749,7 +763,7 @@ describe("XLSX reader", () => {
       '<workbook><sheets><sheet name="One" sheetId="01" r:id="rId1"/><sheet name="Two" sheetId="1" r:id="rId1"/></sheets></workbook>',
       rels, types, sheet
     );
-    await expect(readXlsx(duplicateId)).rejects.toMatchObject({
+    expect(thrown(() => readXlsx(duplicateId))).toMatchObject({
       name: "BinaryFormatSyntaxError", format: "XLSX",
       code: "DUPLICATE_WORKSHEET_SHEET_ID", section: "workbook-sheets"
     });
@@ -764,7 +778,7 @@ describe("XLSX reader", () => {
       types,
       '<worksheet><sheetData/></worksheet>'
     );
-    await expect(readXlsx(missingPart)).rejects.toMatchObject({
+    expect(thrown(() => readXlsx(missingPart))).toMatchObject({
       name: "BinaryFormatSyntaxError", format: "XLSX",
       code: "MISSING_WORKSHEET_PART", section: "workbook-relationships"
     });
@@ -774,7 +788,7 @@ describe("XLSX reader", () => {
       types,
       '<worksheet><sheetData/></worksheet>'
     );
-    await expect(readXlsx(uriTarget)).rejects.toMatchObject({
+    expect(thrown(() => readXlsx(uriTarget))).toMatchObject({
       name: "BinaryFormatSyntaxError", format: "XLSX",
       code: "INVALID_WORKSHEET_RELATIONSHIP_TARGET", section: "workbook-relationships"
     });
@@ -785,7 +799,7 @@ describe("XLSX reader", () => {
     const archives = [await fixture(), await fixture(0, false, true)];
 
     for (const archive of archives) {
-      await expect(readXlsx(archive, { maxEntrySize: 32 })).rejects.toMatchObject({
+      expect(thrown(() => readXlsx(archive, { maxEntrySize: 32 }))).toMatchObject({
         name: "BinaryFormatRangeError",
         format: "XLSX",
         code: "ZIP_ENTRY_SIZE_LIMIT",
@@ -793,7 +807,7 @@ describe("XLSX reader", () => {
         section: "central-directory-entry"
       });
 
-      await expect(readXlsx(archive, { maxTotalUncompressedSize: 32 })).rejects.toMatchObject({
+      expect(thrown(() => readXlsx(archive, { maxTotalUncompressedSize: 32 }))).toMatchObject({
         name: "BinaryFormatRangeError",
         format: "XLSX",
         code: "ZIP_TOTAL_SIZE_LIMIT",
@@ -802,15 +816,15 @@ describe("XLSX reader", () => {
       });
     }
 
-    await expect(readXlsx(archives[0]!, { maxEntrySize: -1 })).rejects.toThrow(TypeError);
-    await expect(readXlsx(archives[0]!, { maxTotalUncompressedSize: -1 })).rejects.toThrow(TypeError);
+    expect(() => readXlsx(archives[0]!, { maxEntrySize: -1 })).toThrow(TypeError);
+    expect(() => readXlsx(archives[0]!, { maxTotalUncompressedSize: -1 })).toThrow(TypeError);
   });
 
 
   it("rejects local CRC and size fields that disagree with the central directory", async () => {
     const badCrc = await fixture();
     new DataView(badCrc.buffer, badCrc.byteOffset, badCrc.byteLength).setUint32(14, 0, true);
-    await expect(readXlsx(badCrc)).rejects.toMatchObject({
+    expect(thrown(() => readXlsx(badCrc))).toMatchObject({
       name: "BinaryFormatSyntaxError",
       format: "XLSX",
       code: "LOCAL_CENTRAL_CRC_MISMATCH",
@@ -820,7 +834,7 @@ describe("XLSX reader", () => {
 
     const badClassicSize = await fixture();
     new DataView(badClassicSize.buffer, badClassicSize.byteOffset, badClassicSize.byteLength).setUint32(22, 1, true);
-    await expect(readXlsx(badClassicSize)).rejects.toMatchObject({
+    expect(thrown(() => readXlsx(badClassicSize))).toMatchObject({
       name: "BinaryFormatSyntaxError",
       format: "XLSX",
       code: "LOCAL_CENTRAL_SIZE_MISMATCH",
@@ -833,7 +847,7 @@ describe("XLSX reader", () => {
     const localNameLength = zip64View.getUint16(26, true);
     const localExtraOffset = 30 + localNameLength;
     zip64View.setBigUint64(localExtraOffset + 4, 1n, true);
-    await expect(readXlsx(badZip64Size)).rejects.toMatchObject({
+    expect(thrown(() => readXlsx(badZip64Size))).toMatchObject({
       name: "BinaryFormatSyntaxError",
       format: "XLSX",
       code: "LOCAL_CENTRAL_SIZE_MISMATCH",
@@ -845,7 +859,7 @@ describe("XLSX reader", () => {
     const compressedView = new DataView(badZip64CompressedSize.buffer, badZip64CompressedSize.byteOffset, badZip64CompressedSize.byteLength);
     const compressedNameLength = compressedView.getUint16(26, true);
     compressedView.setBigUint64(30 + compressedNameLength + 12, 1n, true);
-    await expect(readXlsx(badZip64CompressedSize)).rejects.toMatchObject({
+    expect(thrown(() => readXlsx(badZip64CompressedSize))).toMatchObject({
       name: "BinaryFormatSyntaxError",
       format: "XLSX",
       code: "LOCAL_CENTRAL_SIZE_MISMATCH",
@@ -857,7 +871,7 @@ describe("XLSX reader", () => {
     const truncatedView = new DataView(truncatedLocalZip64.buffer, truncatedLocalZip64.byteOffset, truncatedLocalZip64.byteLength);
     const truncatedNameLength = truncatedView.getUint16(26, true);
     truncatedView.setUint16(30 + truncatedNameLength + 2, 8, true);
-    await expect(readXlsx(truncatedLocalZip64)).rejects.toMatchObject({
+    expect(thrown(() => readXlsx(truncatedLocalZip64))).toMatchObject({
       name: "BinaryFormatSyntaxError",
       format: "XLSX",
       code: "TRUNCATED_ZIP64_EXTRA_VALUE",
@@ -868,7 +882,7 @@ describe("XLSX reader", () => {
     const missingView = new DataView(missingLocalZip64.buffer, missingLocalZip64.byteOffset, missingLocalZip64.byteLength);
     const missingNameLength = missingView.getUint16(26, true);
     missingView.setUint16(30 + missingNameLength, 0x0002, true);
-    await expect(readXlsx(missingLocalZip64)).rejects.toMatchObject({
+    expect(thrown(() => readXlsx(missingLocalZip64))).toMatchObject({
       name: "BinaryFormatSyntaxError",
       format: "XLSX",
       code: "MISSING_ZIP64_EXTRA_FIELD",
@@ -895,7 +909,7 @@ describe("XLSX reader", () => {
       const badCrc = await fixture(0, false, zip64, true);
       const crcOffset = locateDescriptor(badCrc);
       new DataView(badCrc.buffer, badCrc.byteOffset, badCrc.byteLength).setUint32(crcOffset + 4, 0, true);
-      await expect(readXlsx(badCrc)).rejects.toMatchObject({
+      expect(thrown(() => readXlsx(badCrc))).toMatchObject({
         name: "BinaryFormatSyntaxError",
         format: "XLSX",
         code: "DATA_DESCRIPTOR_CRC_MISMATCH",
@@ -907,7 +921,7 @@ describe("XLSX reader", () => {
       const sizeView = new DataView(badSize.buffer, badSize.byteOffset, badSize.byteLength);
       if (zip64) sizeView.setBigUint64(sizeOffset + 8, 0n, true);
       else sizeView.setUint32(sizeOffset + 8, 0, true);
-      await expect(readXlsx(badSize)).rejects.toMatchObject({
+      expect(thrown(() => readXlsx(badSize))).toMatchObject({
         name: "BinaryFormatSyntaxError",
         format: "XLSX",
         code: "DATA_DESCRIPTOR_SIZE_MISMATCH",

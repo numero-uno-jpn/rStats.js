@@ -2,6 +2,16 @@ import { describe, expect, it } from "vitest";
 import { decompressSpssZsavBlock, decompressSpssZsavData, SpssSavCompressedStream } from "../../src/io/spss-compression.js";
 import { BinaryFormatRangeError, BinaryFormatSyntaxError } from "../../src/io/errors.js";
 
+/** The error that a call throws (fails the test when it returns) */
+function thrown(fn: () => unknown): unknown {
+  try {
+    fn();
+  } catch (error) {
+    return error;
+  }
+  throw new Error("expected the call to throw");
+}
+
 function control(...codes: number[]): Uint8Array {
   const bytes = new Uint8Array(8);
   bytes.set(codes);
@@ -100,8 +110,8 @@ describe("SPSS ZSAV zlib block decoder", () => {
   it("rejects output-size mismatches and oversized blocks", async () => {
     const raw = new Uint8Array([1, 2, 3, 4]);
     const compressed = await deflateZlib(raw);
-    await expect(decompressSpssZsavBlock(compressed, 3)).rejects.toThrow(RangeError);
-    await expect(decompressSpssZsavBlock(compressed, 4, { maxOutputLength: 3 })).rejects.toThrow(RangeError);
+    expect(() => decompressSpssZsavBlock(compressed, 3)).toThrow(RangeError);
+    expect(() => decompressSpssZsavBlock(compressed, 4, { maxOutputLength: 3 })).toThrow(RangeError);
   });
 });
 
@@ -131,11 +141,11 @@ async function makeZsav(uncompressed: Uint8Array, littleEndian = true): Promise<
 describe("SPSS ZSAV container block directory", () => {
   it("rejects invalid ZSAV caller offsets and byte-order options", async () => {
     const file = await makeZsav(control(105, 252));
-    await expect(decompressSpssZsavData(file, Number.NaN)).rejects.toThrow(TypeError);
-    await expect(decompressSpssZsavData(file, 0, {
+    expect(() => decompressSpssZsavData(file, Number.NaN)).toThrow(TypeError);
+    expect(() => decompressSpssZsavData(file, 0, {
       byteOrder: "middle" as "little" | "big"
-    })).rejects.toThrow(TypeError);
-    await expect(decompressSpssZsavData(file, file.length)).rejects.toMatchObject({
+    })).toThrow(TypeError);
+    expect(thrown(() => decompressSpssZsavData(file, file.length))).toMatchObject({
       name: "BinaryFormatRangeError",
       format: "SPSS SAV",
       code: "INVALID_ZSAV_DATA_START",
@@ -233,6 +243,6 @@ describe("SPSS ZSAV container block directory", () => {
     expect(await decompressSpssZsavData(file, 0, { byteOrder: "big" })).toMatchObject({ blockCount: 1 });
     const invalid = file.slice();
     new DataView(invalid.buffer).setBigUint64(8, 0xffffffffffffffffn, false);
-    await expect(decompressSpssZsavData(invalid, 0, { byteOrder: "big" })).rejects.toThrow(RangeError);
+    expect(() => decompressSpssZsavData(invalid, 0, { byteOrder: "big" })).toThrow(RangeError);
   });
 });

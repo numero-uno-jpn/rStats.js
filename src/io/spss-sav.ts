@@ -943,10 +943,10 @@ function isUserMissing(variable: ParsedVariable, value: number | string): boolea
  * value labels and missing values, variable/value labels, uncompressed rows,
  * byte-compressed rows, and ZSAV block compression.
  */
-export async function readSpssSav(
+export function readSpssSav(
   inputValue: BinaryBufferInput,
   options: ReadSpssSavOptions = {}
-): Promise<SpssSavDataFrame> {
+): SpssSavDataFrame {
   const input = bytesOf(inputValue);
   if (input.length < HEADER_SIZE) throw new BinaryFormatRangeError("SPSS SAV: file is shorter than the 176-byte header.", { format: "SPSS SAV", code: "TRUNCATED_HEADER", offset: input.length, section: "file-header" });
   const view = new DataView(input.buffer, input.byteOffset, input.byteLength);
@@ -1043,7 +1043,7 @@ export async function readSpssSav(
       ...(options.maxZsavBlockSize === undefined ? {} : { maxBlockSize: options.maxZsavBlockSize }),
       ...(options.maxZsavTotalSize === undefined ? {} : { maxTotalUncompressedSize: options.maxZsavTotalSize })
     };
-    const result = await decompressSpssZsavData(input, raw.dataStart, zsavOptions);
+    const result = decompressSpssZsavData(input, raw.dataStart, zsavOptions);
     rowData = result.data;
   } else {
     rowData = input.subarray(raw.dataStart);

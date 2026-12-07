@@ -5,6 +5,7 @@
  */
 import type { BinaryBufferInput } from "./binary.js";
 import { BinaryFormatRangeError, BinaryFormatSyntaxError } from "./errors.js";
+import { inflateZlib } from "./inflate.js";
 
 export interface SpssSavCompressedOptions {
   /** Bias value stored in the SAV file header. */
@@ -133,15 +134,14 @@ export class SpssSavCompressedStream {
 }
 
 /**
- * Decompress one zlib-wrapped ZSAV block with the browser-native
- * DecompressionStream API. The caller supplies the exact expected size from
- * the ZSAV block directory.
+ * Decompress one zlib-wrapped ZSAV block (src/io/inflate.ts). The caller supplies the exact expected size from the
+ * ZSAV block directory.
  */
-export async function decompressSpssZsavBlock(
+export function decompressSpssZsavBlock(
   inputValue: BinaryBufferInput,
   expectedLength: number,
   options: SpssZsavBlockOptions = {}
-): Promise<Uint8Array> {
+): Uint8Array {
   const input = bytesOf(inputValue);
   const maxOutputLength = options.maxOutputLength ?? DEFAULT_MAX_ZSAV_BLOCK;
   if (!Number.isSafeInteger(expectedLength) || expectedLength < 0) {
@@ -151,20 +151,12 @@ export async function decompressSpssZsavBlock(
     throw new TypeError("maxOutputLength must be a nonnegative safe integer.");
   }
   if (expectedLength > maxOutputLength) throw new BinaryFormatRangeError("ZSAV block exceeds the configured output limit.", { format: "SPSS SAV", code: "ZSAV_BLOCK_LIMIT", section: "zsav-block" });
-  if (typeof DecompressionStream === "undefined" || typeof Blob === "undefined" || typeof Response === "undefined") {
-    throw new TypeError("ZSAV decompression requires the browser DecompressionStream API.");
-  }
-
   try {
-    const payload = input.slice().buffer as ArrayBuffer;
-    const stream = new Blob([payload]).stream().pipeThrough(new DecompressionStream("deflate"));
-    const output = new Uint8Array(await new Response(stream).arrayBuffer());
-    if (output.length !== expectedLength) {
-      throw new BinaryFormatRangeError(`ZSAV block decoded to ${output.length} bytes; expected ${expectedLength}.`, { format: "SPSS SAV", code: "ZSAV_LENGTH_MISMATCH", section: "zsav-block" });
-    }
-    return output;
+    return inflateZlib(input, { expectedSize: expectedLength, maxSize: expectedLength }, { format: "SPSS SAV", section: "zsav-block" });
   } catch (error) {
-    if (error instanceof RangeError) throw error;
+    if (error instanceof RangeError) {
+      throw new BinaryFormatRangeError(`ZSAV block did not decode to the expected ${expectedLength} bytes.`, { format: "SPSS SAV", code: "ZSAV_LENGTH_MISMATCH", section: "zsav-block" });
+    }
     throw new BinaryFormatSyntaxError(`ZSAV zlib block decompression failed: ${error instanceof Error ? error.message : String(error)}`, { format: "SPSS SAV", code: "ZSAV_DECOMPRESSION_FAILED", section: "zsav-block" });
   }
 }
@@ -200,11 +192,11 @@ function readSafeU64(view: DataView, offset: number, littleEndian: boolean, fiel
  * blocks in uncompressed-offset order. This is a bounded in-memory primitive;
  * it does not parse the surrounding SAV dictionary.
  */
-export async function decompressSpssZsavData(
+export function decompressSpssZsavData(
   inputValue: BinaryBufferInput,
   dataStart: number,
   options: SpssZsavDataOptions = {}
-): Promise<SpssZsavDataResult> {
+): SpssZsavDataResult {
   const input = bytesOf(inputValue);
   if (!Number.isSafeInteger(dataStart) || dataStart < 0) {
     throw new TypeError("ZSAV dataStart must be a nonnegative safe integer.");
@@ -273,7 +265,7 @@ export async function decompressSpssZsavData(
   for (const entry of entries) {
     if (entry.uncompressedSize === 0) continue;
     const compressed = input.subarray(entry.compressedOffset, entry.compressedOffset + entry.compressedSize);
-    const block = await decompressSpssZsavBlock(compressed, entry.uncompressedSize, { maxOutputLength: maxBlockSize });
+    const block = decompressSpssZsavBlock(compressed, entry.uncompressedSize, { maxOutputLength: maxBlockSize });
     data.set(block, entry.uncompressedOffset - dataStart);
   }
 
