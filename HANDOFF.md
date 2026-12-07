@@ -1,5 +1,24 @@
 # 引継ぎ: rStats.js (外部レビュー対応 2026-10-30〜11-04、1.0.0 への準備 11-04〜)
 
+## 1.35.1 を公開した (2026-12-07、セッション 60 の終わり)
+
+- main 29ade368 (作業ブランチのツリーそのもの、commit-tree。Pages の 2 コミットを先に取り込み)、タグ v1.35.1 (→ dist 入りの
+  48fc24b5)、`archive/check-1.35.1` (= dev/check-1.35.1 の 289af25b)、GitHub の Release、npm 承認済み (latest 1.35.1)。
+- **事故**: 手元の macOS だけで確かめて main に push し、CI の Linux x86_64 の Node 22 で 3 件、直した後にさらに 3 件の「環境で
+  違う」違いが出た (coxme の case 16 ほか)。Docker の Linux (`~/.claude/jobs/e76da9c2/tmp/linux-test.sh <node> <files>`、
+  `--testTimeout=3600000` が要る: エミュレーションは遅い) で確かめてから optional の印で直した。その間 (約 3 時間) 公開中の
+  デモが壊れていた。記憶 feedback-rstats-linux-before-release: 次から公開の前に Linux でも流す。
+- 公開後の確認: jsDelivr 200、Pages の API 英日に 1.35.1 の内容 (svyglm の追記)、公開中のデモが v1.35.1 を読んでエラーなし。
+- その後 (作業ブランチだけ、次の版に入る): L-BFGS-B の告知を BSD-3 に (e060b001)、HANDOFF の宿題 (b4e1dda6)、ROADMAP の
+  Next の書き直し (2cad1ba1: データファイルの読み込みを先頭に、rDataIO.js の 6 形式 → CSV・TSV と DTA)。dev/check-1.35.1 は
+  289af25b より後のコミットが手元だけ。
+
+### 次のセッション
+1. 次の版の範囲をユーザーと決める (ROADMAP の Next の 1 番目: データファイルの読み込みの 1 版目。始める前に決めること 3 つは
+   ROADMAP と記憶 rdataio-js-integration)。
+2. 宿題: 2026-10-24〜11-09 に作ったコードの棚卸し (下のセッション 60 の節の 2b、記憶 rstats-precleanroom-audit)。
+3. P5 (未解明の依頼文) と R への報告の残り。
+
 ## セッション 60 (2026-12-06): P4 の候補を済ませた。エージェントなし
 
 作業ブランチ `dev/check-1.35.1` (手元だけ、push していない)。セッション 59 の節の「残りの作業」の 1 のうち、P4 の候補
