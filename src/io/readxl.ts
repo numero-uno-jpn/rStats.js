@@ -66,6 +66,7 @@ export interface ReadXlsxOptions {
  * @category Data files
  */
 export interface XlsxColumn {
+  /** The column's name (repaired as readxl repairs it) */
   readonly name: string;
   /** "logical" (true/false), "numeric", "date" (seconds since 1970-01-01 UTC, or ISO strings), "text", "list" */
   readonly type: "logical" | "numeric" | "date" | "text" | "list";

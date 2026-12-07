@@ -62,14 +62,21 @@ export interface FileVariable {
    * The value labels in the file's order (haven's `labels`): the value and its label. Absent when the column has
    * none. A label may name a value the data do not contain.
    */
-  readonly valueLabels?: readonly { readonly value: number | string; readonly label: string }[];
+  readonly valueLabels?: readonly {
+    /** The value (a number, or a string for a character column) */
+    readonly value: number | string;
+    /** Its label */
+    readonly label: string;
+  }[];
   /**
    * SPSS's user-defined missing values: discrete values (haven's `na_values`) and a range (`na_range`, inclusive).
    * Absent when the column has none. With `userNa: false` (the default) the values themselves are null in the data;
    * with `userNa: true` they are kept.
    */
   readonly userMissing?: {
+    /** The discrete missing values (none when the column has only a range) */
     readonly values: readonly (number | string)[];
+    /** The range of missing values, both ends included (-Infinity or Infinity for LO and HI) */
     readonly range?: readonly [number, number];
   };
 }

@@ -94,6 +94,16 @@
     "en": "SPSS's user-defined missing values: discrete values (haven's `na_values`) and a range (`na_range`, inclusive).\nAbsent when the column has none. With `userNa: false` (the default) the values themselves are null in the data;\nwith `userNa: true` they are kept.",
     "ja": ""
   },
+  "FileVariable.userMissing.range#summary": {
+    "hash": "8553896b2110",
+    "en": "The range of missing values, both ends included (-Infinity or Infinity for LO and HI)",
+    "ja": ""
+  },
+  "FileVariable.userMissing.values#summary": {
+    "hash": "2bddbbff3e40",
+    "en": "The discrete missing values (none when the column has only a range)",
+    "ja": ""
+  },
   "FileVariable.valueLabels#summary": {
     "hash": "ea0393268859",
     "en": "The value labels in the file's order (haven's `labels`): the value and its label. Absent when the column has\nnone. A label may name a value the data do not contain.",
@@ -252,6 +262,11 @@
   "XlsxColumn#summary": {
     "hash": "aa7c192660c2",
     "en": "A column of {@link readXlsx}: its name and the type it was read as.",
+    "ja": ""
+  },
+  "XlsxColumn.name#summary": {
+    "hash": "82688b6fb2c5",
+    "en": "The column's name (repaired as readxl repairs it)",
     "ja": ""
   },
   "XlsxColumn.type#summary": {
