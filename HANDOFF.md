@@ -49,9 +49,16 @@ NEW-ts-50 と同じ)。
 - 全体の試験: b8995c5f で緑 (1019 ファイル)。**PATH で Node 18 (/usr/local/bin) が先に来ることがある**: 試験と scripts は
   `fnm exec --using default -- ...` で流す (r-index.mjs は Node 18 で失敗する)。
 
+- **和訳は Sonnet のエージェントで済んだ (12-07、ユーザーの選択: ChatGPT が別の作業で使えなかったため)**: 作業ツリー
+  `~/.claude/jobs/e76da9c2/tmp/wt-ja` のブランチ `dev/check-1.35.1-ja` (手元だけ) で 283 + 263 件、私が抜き取りで点検して 2 か所
+  (D1090 の fail →「イベントを起こす」、D1366 の括弧) を直し、作業ブランチに cherry-pick (d91b14d0)。api-ja-extract は stale 0。
+  `dev/check-1.35.1-ja` と wt-ja は不要になった (消すのはユーザーに確かめてから)。ChatGPT への依頼文は使わなかった。
+- **公開の前の相談 (12-07、ユーザーの決定: 推奨どおり)**: CONTRIBUTING (英日) の照合の節に網羅の配列の段、リリースの節に
+  網羅の確認・Node 22・CHANGELOG の Changed results、ROADMAP (英日) の目標に 1 文 (b0217647)。
+
 ### 残りの作業 (この順)
-1. 和訳: ユーザーが ChatGPT に依頼 (土台 e8de8a27) → 取り込み (`git fetch`、`dev/check-1.35.1-ja` を確かめて取り込み、
-   `node scripts/differences.mjs render` と `check`、`node scripts/api-ja-extract.mjs` で stale 0、全体の試験)。
+1. P6 の機械の点検の結果を見る (39618de7 で Node 22 の全体の試験・TypeDoc・r-experiment-check、
+   `~/.claude/jobs/e76da9c2/tmp/p6-checks.txt`)。その後のコミットでも全体の試験 (Node 24)。
 2. P5 (未解明の依頼文、ChatGPT): UNRESOLVED-* の一覧から分野ごとに 1 通 (クリーンルームを毎回)。
 3. P6 の残り: exempt の combos の点検、Node 22 の全体の試験、ブラウザの試験、TypeDoc、索引、r-experiment-check。
 4. R への報告の残り (セッション 59 の節の順)、公開の前の相談 (セッション 59 の節の 3)。

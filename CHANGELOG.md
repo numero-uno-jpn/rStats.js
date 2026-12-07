@@ -83,8 +83,10 @@ under the conditions given, we recommend updating.
 
 ### Documentation
 
-- The database of differences: entries D1088 to D1370 for the differences these comparisons found (the Japanese texts
-  of these entries to come).
+- The database of differences: entries D1088 to D1370 for the differences these comparisons found, in English and
+  Japanese; the Japanese API reference updated for the changed TSDoc.
+- CONTRIBUTING and ROADMAP: a function is compared with R on covering arrays of its options and input axes before the
+  version that adds it is published; the release steps check that coverage and run the tests on Node 22 too.
 - TSDoc: `lmer` (a column beyond 2^±500), `coxme` (a coefficient tending to infinity), `svyglm` (complete rows and
   survey's n), `backSpline` (a spline in polynomial form), `stlf` (missing values), and the options whose behaviour
   changed above.
