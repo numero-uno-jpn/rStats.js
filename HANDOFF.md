@@ -77,8 +77,11 @@ haven の read_por で読んで照合。XLSX は R の外 (Python など) で作
   宣言のない Shift_JIS に止まる)。BOM は R 4.6.2 も落とすので違いではない。
 
 **1.36.0 の残り (この順)**
-1. 全体の試験 (Node 24 は Mac、Node 22 は この Mac に無いので Linux の Docker: scripts/linux-test.sh 22) を緑に。
-2. 日本語 API の訳 (docs/ja/api/data-files.json、CSV の 5 関数で増えた。extract し直して数える)。誰が訳すかユーザーに確認。
+1. (済 12-07) 全体の試験: Mac (bf35b777) 1039 ファイル・10204 件 緑。Linux の Node 22 (scripts/linux-test.sh 22) は io・網羅・
+   配線の 23 ファイルで緑。docExamples だけは Docker の x86_64 エミュレーションで esbuild (Go) が "fatal error: fault" で
+   落ちて流せない (2 回とも。qemu の問題で、コードではない。CI の本物の Linux では流れる)。公開前に src/io 以外を変えたら
+   その試験を Linux でも。
+2. 日本語 API の訳 120 項目 (docs/ja/api/data-files.json、91a9ad52 で CSV の 5 関数を含めて抽出し直した)。誰が訳すかユーザーに確認。
    差異 DB の日本語は書いた。
 3. デモの例 (公開の時: バイト列を埋め込んだ例と R の結果、NOT_IN_DEMO_YET を空に)、README の大きさの表
    (`node scripts/size-tables.mjs`)、版上げ、CHANGELOG の日付。
