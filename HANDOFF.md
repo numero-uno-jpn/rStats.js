@@ -45,12 +45,12 @@ NEW-ts-50 と同じ)。
   0.997775 を実測)。以前の記録 (この HANDOFF のセッション 56 の節を含む) の「大きい」は逆だった。TSDoc・D1315・試験の理由を直した。
 - **CHANGELOG**: 1.35.1 (unreleased) を書いた (397f99ca)。「Changed results」を先頭に。
 - **和訳の依頼**: 入口 `briefs/check-1.35.1/translate-ja.md` (差異 DB 283 件、API 263 件、書き込みは `dev/check-1.35.1-ja`
-  だけ)。ChatGPT は GitHub から読むので **dev/check-1.35.1 の push の許可がユーザーから要る** (dev/** は Actions なし)。
+  だけ)。ユーザーの許可 (12-07) で dev/check-1.35.1 を origin に push 済み (e8de8a27、依頼の土台)。依頼文はユーザーが送る。
 - 全体の試験: b8995c5f で緑 (1019 ファイル)。**PATH で Node 18 (/usr/local/bin) が先に来ることがある**: 試験と scripts は
   `fnm exec --using default -- ...` で流す (r-index.mjs は Node 18 で失敗する)。
 
 ### 残りの作業 (この順)
-1. 和訳: push の許可 → ユーザーが ChatGPT に依頼 → 取り込み (`git fetch`、`dev/check-1.35.1-ja` を確かめて取り込み、
+1. 和訳: ユーザーが ChatGPT に依頼 (土台 e8de8a27) → 取り込み (`git fetch`、`dev/check-1.35.1-ja` を確かめて取り込み、
    `node scripts/differences.mjs render` と `check`、`node scripts/api-ja-extract.mjs` で stale 0、全体の試験)。
 2. P5 (未解明の依頼文、ChatGPT): UNRESOLVED-* の一覧から分野ごとに 1 通 (クリーンルームを毎回)。
 3. P6 の残り: exempt の combos の点検、Node 22 の全体の試験、ブラウザの試験、TypeDoc、索引、r-experiment-check。
