@@ -1,0 +1,104 @@
+default :   0.5995717   1.4629310   0.9805685 -31.0610400 
+left -1 right -1 : ERROR: all(left < right) is not TRUE 
+left -1 right 0 : ERROR: initial iteration failed (use starting estimates?) 
+left -1 right 0.5 :  0.4401907  0.3511362  0.2862251 -9.8172250 
+left -1 right 2 :   0.9511894   0.8365677   0.6838663 -29.0957900 
+left -1 right Inf :   1.0477380   0.9819687   0.7462994 -33.7893000 
+left 0 right -1 : ERROR: all(left < right) is not TRUE 
+left 0 right 0 : ERROR: all(left < right) is not TRUE 
+left 0 right 0.5 :   0.6028371   1.7074640   1.0983270 -15.5235100 
+left 0 right 2 :   0.5607131   1.5810680   1.1438580 -26.7688400 
+left 0 right Inf :   0.5995717   1.4629310   0.9805685 -31.0610400 
+left 0.5 right -1 : ERROR: all(left < right) is not TRUE 
+left 0.5 right 0 : ERROR: all(left < right) is not TRUE 
+left 0.5 right 0.5 : ERROR: all(left < right) is not TRUE 
+left 0.5 right 2 :   0.6091459   1.4755940   1.1720570 -23.4635000 
+left 0.5 right Inf :   0.6947180   1.3459980   0.9740827 -27.7805300 
+left 2 right -1 : ERROR: all(left < right) is not TRUE 
+left 2 right 0 : ERROR: all(left < right) is not TRUE 
+left 2 right 0.5 : ERROR: all(left < right) is not TRUE 
+left 2 right 2 : ERROR: all(left < right) is not TRUE 
+left 2 right Inf :   1.0887950   1.1517120   0.7064549 -12.5340500 
+left -Inf right Inf :   1.0477380   0.9819687   0.7462994 -33.7893000 
+dist gaussian :   1.630710   1.185520   1.326593 -43.603860 
+dist logistic :   1.6302540   0.8918394   0.5692450 -39.4580500 
+dist t :   1.6187590   0.7606162   0.6626083 -36.8873100 
+dist extreme :   2.210065   1.932159   1.711961 -48.752620 
+dist weibull :   0.5992535   0.5558134   0.4319959 -33.7186300 
+dist exponential :   0.4270198   0.5693887   1.0000000 -43.4155600 
+dist rayleigh :   0.5687509   0.5501498   0.5000000 -34.1467300 
+dist lognormal :   0.4130746   0.4596703   0.4216891 -33.1393200 
+dist loggaussian :   0.4130746   0.4596703   0.4216891 -33.1393200 
+dist loglogistic :   0.4263274   0.4453702   0.2313344 -32.5625100 
+dist weibull left 0 :   0.6483586   0.5006644   0.4080637 -31.8291800 
+dist weibull y with 0 : ERROR: Invalid survival times for this distribution 
+t parms -1 : ERROR: Degrees of freedom must be >=3 
+t parms 0 : ERROR: Degrees of freedom must be >=3 
+t parms 0.5 : ERROR: Degrees of freedom must be >=3 
+t parms 2 : ERROR: Degrees of freedom must be >=3 
+t parms 5 :   0.4872516   1.6007580   0.8039349 -30.5982900 
+t df 5 : ERROR: unused argument (df = 5) 
+gaussian parms 5 : ERROR: Gaussian distribution has no optional parameters 
+maxiter -1 :   0.2986195   1.6857950   1.8329230 -35.6654200 
+maxiter 0 :   0.2986195   1.6857950   1.8329230 -35.6654200 
+maxiter 0.5 :   0.2986195   1.6857950   1.8329230 -35.6654200 
+maxiter 2 :   0.625152   1.437550   0.919019 -31.970920 
+   WARN: Ran out of iterations and did not converge 
+rel.tolerance -1 :   0.5995717   1.4629310   0.9805685 -31.0610400 
+   WARN: Ran out of iterations and did not converge 
+rel.tolerance 0 :   0.5995717   1.4629310   0.9805685 -31.0610400 
+rel.tolerance 0.5 :   0.8241148   1.3437060   0.6839996 -34.0223400 
+rel.tolerance 2 :   0.8241148   1.3437060   0.6839996 -34.0223400 
+toler.chol -1 :   0.5995717   1.4629310   0.9805685 -31.0610400 
+toler.chol 0 :   0.5995717   1.4629310   0.9805685 -31.0610400 
+toler.chol 0.5 :   0.5995717   1.4629310   0.9805685 -31.0610400 
+toler.chol 2 :   0.5995717   1.4629310   0.9805685 -31.0610400 
+weights :   0.6668622   1.4468350   1.0697130 -63.8654800 
+weights0 : ERROR: Invalid weights, must be >0 
+summary :  5.995717e-01  1.462931e+00 -1.962276e-02  2.237983e-01  2.360561e-01  1.735771e-01  2.679071e+00  6.197387e+00 -1.130492e-01  7.382665e-03  5.740823e-10  9.099915e-01  3.840761e+01 
+betareg :  0.2381977  0.7370087 20.8177400 27.0636800 
+link logit :  0.2381977  0.7370087 20.8177400 27.0636800 
+link probit :  0.1435709  0.4542914 21.0290300 27.2023200 
+link cloglog : -0.2414454  0.4800839 19.7095000 26.2629300 
+link cauchit :  0.2338111  0.6456120 19.6475100 26.2641000 
+link log : -0.6406319  0.2845114 18.3660100 25.2420600 
+link loglog :  0.5800346  0.5588529 22.1918800 27.9956900 
+link.phi identity :  0.2433744  0.7772731 24.6392700 -8.5398750 28.2451100 
+link.phi log :  0.2382036  0.7747560  3.1031840 -0.2607198 27.8242300 
+link.phi sqrt :  0.2417494  0.7802666  4.8292260 -0.7955918 28.0424300 
+type ML :  0.2381977  0.7370087 20.8177400 27.0636800 
+type BC :  0.2372976  0.7344663 18.0638200 26.9123500 
+type BR :  0.2370952  0.7342958 18.0589600 26.9118900 
+maxit -1 :  0.2381977  0.7370087 20.8177400 27.0636800 
+maxit 0 :  0.2381977  0.7370087 20.8177400 27.0636800 
+maxit 0.5 :  0.2381977  0.7370087 20.8177400 27.0636800 
+maxit 2 :  0.2381977  0.7370087 20.8177400 27.0636800 
+maxit arg :  0.2381977  0.7370087 20.8177400 27.0636800 
+residuals response :  0.09226537 -0.09371915  0.03724317 
+residuals pearson :  0.8776722 -1.0545590  0.3686350 
+residuals deviance :  0.8664158 -1.0668990  0.4183310 
+residuals weighted :  0.18803500 -0.22294490  0.09157906 
+residuals sweighted :  0.8579371 -1.0172190  0.4178428 
+residuals sweighted2 :  0.8860195 -1.0692730  0.4383138 
+residuals quantile :  0.8625704 -1.0360490  0.4012565 
+residuals working : ERROR: 'arg' should be one of “quantile”, “deviance”, “pearson”, “response”, “weighted”, “sweighted”, “sweighted2” 
+predict response : 0.4057346 0.7787191 0.3347568 
+predict link : -0.3816267  1.2582180 -0.6867483 
+predict precision : 20.81774 20.81774 20.81774 
+predict variance : 0.01105128 0.00789796 0.01020705 
+predict quantile : 0.4026602 0.7877582 0.3293737 
+predict density : 2.43325000 0.09630548 1.06374200 
+predict probability : 0.810717800 0.003689531 0.939965900 
+predict parameters :  0.4057346  0.7787191  0.3347568 20.8177400 20.8177400 20.8177400 
+predict quantile at : 0.4864643 0.7335101 
+predict density at : 0.2101965 1.6122080 
+predict density at elementwise : 0.2101965 1.6122080 
+predict density at 1 value : 0.210196500 0.001259735 
+predict quantile at -1 : NaN NaN 
+   WARN: NaNs produced 
+predict quantile at 2 : NaN NaN 
+   WARN: NaNs produced 
+confint :  0.07579414  0.55763380 10.49387000  0.40060120  0.91638360 31.14161000 
+confint 0.5 :  0.1823091  0.6752798 17.2649500  0.2940862  0.7987377 24.3705300 
+summary : 2.381977e-01 7.370087e-01 8.286047e-02 9.151948e-02 2.874684e+00 8.053026e+00 4.044318e-03 8.077169e-16 2.081774e+01 5.267378e+00 3.952201e+00 7.743565e-05 6.971817e-01 
+p with 0 : ERROR: there is no package called ‘statmod’ 

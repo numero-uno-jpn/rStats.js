@@ -2,7 +2,7 @@
 
 Generated from differences/reports.json by `node scripts/differences.mjs render`; do not edit. One page per report: the text to send, its grounds, the record of the submission and of the answers. The workflow: [../README.md](../README.md#the-workflow).
 
-## draft (44)
+## draft (40)
 
 a draft exists; not sent
 
@@ -13,9 +13,7 @@ a draft exists; not sent
 | [R015](R015.md) | DescTools | JonckheereTerpstraTest | GitHub issues: https://github.com/AndriSignorell/DescTools/issues (maintainer: Andri Signorell) |  | D0262, D0263 |
 | [R016](R016.md) | epiR | epi.2by2 (OR.strata.score) | e-mail: the maintainer of epiR (Mark Stevenson, address in DESCRIPTION) |  | D0068 |
 | [R017](R017.md) | Exact | exact.test(method = "boschloo"), two-sided "square" | e-mail: the maintainer of Exact (Peter Calhoun, address in DESCRIPTION) |  | D0071 |
-| [R018](R018.md) | R (stats) | wilcox.test (exact conditional interval with ties, R 4.6) | R Bugzilla (https://bugs.r-project.org), product R, component Analyses |  | D0079 |
 | [R020](R020.md) | dunn.test | step-wise adjustments (holm, hs, hochberg, bh, by) | e-mail: the maintainer of dunn.test (Alexis Dinno, address in DESCRIPTION) |  | D0086 |
-| [R021](R021.md) | R (stats) | glm.fit (step control) | R Bugzilla (https://bugs.r-project.org), product R, component Models |  | D0087 |
 | [R023](R023.md) | R (stats) | residuals.glm (type = "deviance") without residual df | R Bugzilla (https://bugs.r-project.org), product R, component Models |  | D0102 |
 | [R024](R024.md) | R (stats) | optim(method = "CG") (cgmin) | R Bugzilla (https://bugs.r-project.org), product R, component Analyses |  | D0106 |
 | [R025](R025.md) | nortest | pearson.test | e-mail: the maintainer of nortest (Uwe Ligges, address in DESCRIPTION) |  | D0134 |
@@ -35,7 +33,6 @@ a draft exists; not sent
 | [R046](R046.md) | R (stats) | psmirnov(log.p = TRUE) | R Bugzilla (https://bugs.r-project.org), product R, component Analyses |  | D0898 |
 | [R047](R047.md) | R (stats) | loess with span > 1 | R Bugzilla (https://bugs.r-project.org), product R, component Analyses |  | D0904 |
 | [R048](R048.md) | R (stats) | smooth (kind "S" and the compound kinds) | R Bugzilla (https://bugs.r-project.org), product R, component Analyses |  | D0907 |
-| [R049](R049.md) | R (stats) | runmed(na.action = "na.omit") | R Bugzilla (https://bugs.r-project.org), product R, component Analyses |  | D0908 |
 | [R050](R050.md) | R (stats) | nlm and nlminb at a non-finite start | R Bugzilla (https://bugs.r-project.org), product R, component Analyses |  | D0913 |
 | [R051](R051.md) | R (stats) | nlminb on an exactly quadratic objective | R Bugzilla (https://bugs.r-project.org), product R, component Analyses |  | D0915 |
 | [R052](R052.md) | R (stats) | constrOptim (convergence at the last outer iteration) | R Bugzilla (https://bugs.r-project.org), product R, component Analyses |  | D0917 |
@@ -43,7 +40,6 @@ a draft exists; not sent
 | [R054](R054.md) | R (stats) | convolve(type = "filter") | R Bugzilla (https://bugs.r-project.org), product R, component Analyses |  | D0924 |
 | [R055](R055.md) | R (stats) | StructTS with missing values (loglik) | R Bugzilla (https://bugs.r-project.org), product R, component Models |  | D0929 |
 | [R056](R056.md) | R (stats) | makeARIMA (non-stationary phi, SSinit) | R Bugzilla (https://bugs.r-project.org), product R, component Analyses |  | D0931 |
-| [R057](R057.md) | R (stats) | ARMAacf (lag.max = 0, pacf; stationarity) | R Bugzilla (https://bugs.r-project.org), product R, component Analyses |  | D0933 |
 | [R058](R058.md) | R (stats) | acf2AR (a sequence that is not positive definite) | R Bugzilla (https://bugs.r-project.org), product R, component Analyses |  | D0933 |
 | [R059](R059.md) | R (splines) | splineDesign with a negative derivs | R Bugzilla (https://bugs.r-project.org), product R, component Add-ons |  | D0936 |
 | [R060](R060.md) | R (splines) | interpSpline (scale of x, period, ord) | R Bugzilla (https://bugs.r-project.org), product R, component Add-ons |  | D0937 |
@@ -61,7 +57,7 @@ worth reporting; nothing drafted or decided yet
 |---|---|---|---|---|---|
 | [R067](R067.md) | TOSTER | boot_t_TOST (the studentized resampled statistic) |  |  | D1082 |
 
-## sent (5)
+## sent (11)
 
 sent; no answer yet
 
@@ -72,6 +68,12 @@ sent; no answer yet
 | [R005](R005.md) | pROC | var(method = "obuchowski"), power.roc.test | e-mail: the maintainer of pROC (Xavier Robin, address in DESCRIPTION) | 2026-11-30 | D0890 |
 | [R006](R006.md) | urca | ur.pp (use.lag = 0, the lagged level) | e-mail: the maintainer of urca (Bernhard Pfaff, address in DESCRIPTION) | 2026-11-27 | D0804 |
 | [R011](R011.md) | R (stats) | splinefunH / splinefun(method = "monoH.FC") | R Bugzilla (https://bugs.r-project.org), product R, component Analyses | 2026-12-01 | D0574 |
+| [R018](R018.md) | R (stats) | wilcox.test (exact conditional interval with ties, R 4.6) | R Bugzilla (https://bugs.r-project.org), product R, component Analyses | 2026-12-06 | D0079 |
+| [R021](R021.md) | R (stats) | glm.fit (step control) | R Bugzilla (https://bugs.r-project.org), product R, component Models | 2026-12-06 | D0087 |
+| [R049](R049.md) | R (stats) | runmed(na.action = "na.omit") | R Bugzilla (https://bugs.r-project.org), product R, component Analyses | 2026-12-06 | D0908 |
+| [R057](R057.md) | R (stats) | ARMAacf (lag.max = 0, pacf; stationarity) | R Bugzilla (https://bugs.r-project.org), product R, component Analyses | 2026-12-06 | D0933 |
+| [R068](R068.md) | R (stats) | kmeans(algorithm = "MacQueen") with overflowing squared distances | R Bugzilla (https://bugs.r-project.org), product R, component Analyses | 2026-12-06 | D1199 |
+| [R069](R069.md) | R (splines) | predict of a pbSpline (periodicSpline) with deriv = -1 | R Bugzilla (https://bugs.r-project.org), product R, component Add-ons | 2026-12-06 | D1224 |
 
 ## acknowledged (3)
 

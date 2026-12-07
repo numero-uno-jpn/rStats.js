@@ -90,14 +90,14 @@
     "ja": "{@link diag} のオプションです。"
   },
   "DiagOptions.ncol#summary": {
-    "hash": "c747789ede05",
-    "en": "Number of columns of the matrix built from a vector or a number (R's `ncol`). Default: `nrow`.",
-    "ja": "ベクトルまたは数から作る行列の列数です (R の `ncol` です)。既定: `nrow` です。"
+    "hash": "b006a6dc6d6c",
+    "en": "Number of columns of the matrix built from a vector or a number (R's `ncol`). Default: `nrow`. An error with a matrix.",
+    "ja": "ベクトルまたは数から作る行列の列数です (R の `ncol`)。既定: `nrow` です。行列を与えるとエラーです。"
   },
   "DiagOptions.nrow#summary": {
-    "hash": "ca96d9ba025b",
-    "en": "Number of rows of the matrix built from a vector or a number (R's `nrow`). Default: the length of the vector.",
-    "ja": "ベクトルまたは数から作る行列の行数です (R の `nrow` です)。既定: ベクトルの長さです。"
+    "hash": "dfac1c1741e5",
+    "en": "Number of rows of the matrix built from a vector or a number (R's `nrow`). Default: the length of the vector. An\nerror with a matrix, as in R.",
+    "ja": "ベクトルまたは数から作る行列の行数です (R の `nrow`)。既定: ベクトルの長さです。行列を与えると、R と同じくエラーです。"
   },
   "EigenOptions#summary": {
     "hash": "e711fc83f1fa",
@@ -170,14 +170,14 @@
     "ja": "条件数を推定せず、正確に計算します。既定: `false` です。"
   },
   "KappaOptions.method#summary": {
-    "hash": "ffe00e2ce3ad",
-    "en": "Estimation method when `exact` is `false`: `\"qr\"` applies LINPACK's `dtrco` estimate to the `R` factor of\nthe QR decomposition (of the transpose if `z` is wide); `\"direct\"` uses `1 / rcond(z)`. Default: `\"qr\"`.",
-    "ja": "`exact` が `false` の場合の推定方法です。`\"qr\"` は、QR 分解の\n`R` 因子 (`z` が横長の場合は転置したもの) に LINPACK の `dtrco` の推定を適用します。`\"direct\"` は `1 / rcond(z)` を使います。既定: `\"qr\"` です。"
+    "hash": "1188b77016c3",
+    "en": "Estimation method when `exact` is `false`: `\"qr\"` applies LINPACK's `dtrco` estimate to the `R` factor of\nthe QR decomposition (of the transpose if `z` is wide); `\"direct\"` uses `1 / rcond(z)`. Default: `\"qr\"`. A matrix\nthat is not square takes the `\"qr\"` route whatever the method and `triangular`, as in R.",
+    "ja": "`exact` が `false` の場合の推定方法です。`\"qr\"` は、QR 分解 (`z` が横長の場合は転置したものの分解) の `R` 因子に LINPACK の `dtrco` の推定を適用します。`\"direct\"` は `1 / rcond(z)` を使います。既定: `\"qr\"` です。正方でない行列は、R と同じく、方法と `triangular` によらず `\"qr\"` の経路をとります。"
   },
   "KappaOptions.norm#summary": {
-    "hash": "16f40a94a2c9",
-    "en": "The norm. Default: `\"2\"` when `exact` is `true`, otherwise `\"1\"`. With `exact: true`, `\"2\"` uses the singular\nvalues and other norms use `norm(z) * norm(solve(z))`. With `exact: false`, as in R: the estimates through a\ntriangular factor (`method: \"qr\"`, or `\"direct\"` with `triangular: true`) use the infinity norm only for `\"I\"`\nwritten exactly so and the 1-norm for any other norm (R warns for norms other than `\"1\"`, `\"O\"` and `\"I\"`, and\nfor `\"2\"`); `method: \"direct\"` without `triangular` accepts `\"1\"`, `\"O\"` and `\"I\"` in either case and throws for\nany other.",
-    "ja": "ノルムです。既定: `exact` が `true` の場合は `\"2\"`、\nそれ以外は `\"1\"` です。`exact: true` の場合、`\"2\"` は特異値を使い、ほかのノルムは `norm(z) * norm(solve(z))` を使います。\n`exact: false` の場合は、R と同じく次のとおりです。三角因子を通す推定 (`method: \"qr\"`、または `triangular: true` の `\"direct\"`) では、\n`\"I\"` と正確にそう書かれた場合だけ無限大ノルムを使い、それ以外のノルムはすべて 1-ノルムを使います\n(R は `\"1\"`、`\"O\"`、`\"I\"` 以外のノルムと `\"2\"` で警告します)。`method: \"direct\"` で `triangular` がない場合は、大文字と小文字のどちらでも `\"1\"`、`\"O\"`、`\"I\"` を受け付け、\nそれ以外は例外を投げます。"
+    "hash": "9c251e854a8f",
+    "en": "The norm. Default: `\"2\"` when `exact` is `true`, otherwise `\"1\"`. With `exact: true`, `\"2\"` uses the singular\nvalues and other norms use `norm(z) * norm(solve(z))`. With `exact: false`, as in R: the estimates through a\ntriangular factor (`method: \"qr\"`, or `\"direct\"` with `triangular: true`) use the infinity norm only for `\"I\"`\nwritten exactly so and the 1-norm for any other norm, warning as R does for `\"2\"` (\"using 1-norm approximation\nfor approximate 2-norm\") and for norms other than `\"1\"`, `\"O\"` and `\"I\"` in either case (\"norm=... not available\nhere; using norm=\\\"1\\\"\"); `method: \"direct\"` without `triangular` on a square matrix accepts `\"1\"`, `\"O\"` and\n`\"I\"` in either case and throws for any other.",
+    "ja": "ノルムです。既定: `exact` が `true` の場合は `\"2\"`、それ以外は `\"1\"` です。`exact: true` の場合、`\"2\"` は特異値を使い、ほかのノルムは `norm(z) * norm(solve(z))` を使います。`exact: false` の場合は、R と同じく次のとおりです。三角因子を通す推定 (`method: \"qr\"`、または `triangular: true` の `\"direct\"`) では、`\"I\"` と正確にそう書かれた場合だけ無限大ノルムを使い、それ以外のノルムはすべて 1-ノルムを使います。R と同じく、`\"2\"` では警告し (\"using 1-norm approximation for approximate 2-norm\")、`\"1\"`、`\"O\"`、`\"I\"` 以外のノルムではどちらの場合も警告します (\"norm=... not available here; using norm=\\\"1\\\"\")。正方行列で `triangular` がない `method: \"direct\"` は、大文字と小文字のどちらでも `\"1\"`、`\"O\"`、`\"I\"` を受け付け、それ以外は例外を投げます。"
   },
   "KappaOptions.triangular#summary": {
     "hash": "11ef438d5524",
@@ -650,9 +650,9 @@
     "ja": "因子、0 始まりのピボット、およびランクです。{@link CholPivotResult} を参照してください。"
   },
   "chol(1)#summary": {
-    "hash": "1cd9f283ad82",
-    "en": "Pivoted Cholesky decomposition, as R's `chol(x, pivot = TRUE)`.\n\nDoes not throw for rank-deficient (positive semi-definite) matrices; check `rank` instead (R gives a\nwarning). As in R 4.6, the trailing submatrix of `r` from row and column `rank` on is 0, so that\n`x[pivot, pivot] = t(R) R` holds for a positive semi-definite `x`.",
-    "ja": "ピボット付き Cholesky 分解です。R の `chol(x, pivot = TRUE)` と同じです。\n\nランク不足 (半正定値) の行列でも例外を投げません。代わりに `rank` を確認してください (R は警告を出します)。\nR 4.6 と同じく、`r` の行と列が `rank` 以降の末尾の部分行列は 0 です。\nそのため、半正定値の `x` に対して `x[pivot, pivot] = t(R) R` が成り立ちます。"
+    "hash": "f05ca9ec1d72",
+    "en": "Pivoted Cholesky decomposition, as R's `chol(x, pivot = TRUE)`.\n\nDoes not throw for rank-deficient (positive semi-definite) matrices; check `rank` instead. As R, it warns \"the\nmatrix is either rank-deficient or not positive definite\" (through {@link setWarningHandler}) where `rank` is less\nthan the number of columns. As in R 4.6, the trailing submatrix of `r` from row and column `rank` on is 0, so that\n`x[pivot, pivot] = t(R) R` holds for a positive semi-definite `x`.",
+    "ja": "ピボット付き Cholesky 分解です。R の `chol(x, pivot = TRUE)` と同じです。\n\nランク不足 (半正定値) の行列でも例外を投げません。代わりに `rank` を確認してください。R と同じく、`rank` が列数より小さいとき、({@link setWarningHandler} を通して) \"the matrix is either rank-deficient or not positive definite\" と警告します。R 4.6 と同じく、`r` の行と列が `rank` 以降の末尾の部分行列は 0 です。そのため、半正定値の `x` に対して `x[pivot, pivot] = t(R) R` が成り立ちます。"
   },
   "chol(2)#@param options": {
     "hash": "29d3f27c8060",
@@ -985,9 +985,9 @@
     "ja": "⟦code1⟧"
   },
   "lu#summary": {
-    "hash": "0829b3b0baba",
-    "en": "LU decomposition with partial (row) pivoting, `x = P L U`. Equivalent to R's `Matrix::lu()`. The factors are those\nof `Matrix::expand(Matrix::lu(x))` (LAPACK's dgetrf). Throws on `NaN` or infinite values (`Matrix::lu` returns factors\nwith NaN or infinite values).",
-    "ja": "部分 (行) ピボット付きの LU 分解で、`x = P L U` です。R の `Matrix::lu()` と同等です。因子は `Matrix::expand(Matrix::lu(x))` のもの (LAPACK の dgetrf) です。`NaN` または無限大の値があると例外を投げます (`Matrix::lu` は、NaN または無限大の値を含む因子を返します)。"
+    "hash": "7d7d5ed883cc",
+    "en": "LU decomposition with partial (row) pivoting, `x = P L U`. Equivalent to R's `Matrix::lu()`. The factors are those\nof `Matrix::expand(Matrix::lu(x))` (LAPACK's dgetrf). Throws on `NaN` or infinite values (`Matrix::lu` returns factors\nwith NaN or infinite values). As R, it warns \"LAPACK routine 'dgetrf': matrix is exactly singular, U[i,i]=0, i=k\"\n(through {@link setWarningHandler}) where the k-th diagonal entry of `U` is the first that is exactly 0.",
+    "ja": "部分 (行) ピボット付きの LU 分解で、`x = P L U` です。R の `Matrix::lu()` と同等です。因子は `Matrix::expand(Matrix::lu(x))` のもの (LAPACK の dgetrf) です。`NaN` または無限大の値があると例外を投げます (`Matrix::lu` は、NaN または無限大の値を含む因子を返します)。R と同じく、`U` の k 番目の対角成分が最初にちょうど 0 になるとき、({@link setWarningHandler} を通して) \"LAPACK routine 'dgetrf': matrix is exactly singular, U[i,i]=0, i=k\" と警告します。"
   },
   "matMul#@example": {
     "hash": "f2167be5edf2",
@@ -1005,9 +1005,9 @@
     "ja": "⟦code1⟧"
   },
   "matrix#summary": {
-    "hash": "f9cf8de3fd07",
-    "en": "Build a matrix from data, recycled to fill it. Equivalent to R's `matrix()`. Filled by columns unless `byrow`.",
-    "ja": "データから行列を作ります。データは行列を埋めるためにリサイクルされます。R の `matrix()` と同等です。`byrow` でない限り、列ごとに埋められます。"
+    "hash": "d866f635a996",
+    "en": "Build a matrix from data, recycled to fill it. Equivalent to R's `matrix()`. Filled by columns unless `byrow`.\n\nAs R, it warns (through {@link setWarningHandler}) where two or more values do not fill the matrix evenly: \"non-empty\ndata for zero-extent matrix\", \"data length [n] is not a sub-multiple or multiple of the number of rows [m]\" (or\ncolumns), or \"data length differs from size of matrix: [n != r x c]\" (data longer than the matrix, or a size that\nis not a multiple of their length). One of `nrow` and `ncol` given as 0 with the other left out is an error for\nnon-empty data (\"data is too long\").",
+    "ja": "データから行列を作ります。データは行列を埋めるためにリサイクルされます。R の `matrix()` と同等です。`byrow` でない限り、列ごとに埋められます。\n\nR と同じく、2 つ以上の値が行列を均等に埋めないとき、({@link setWarningHandler} を通して) 警告します: \"non-empty data for zero-extent matrix\"、\"data length [n] is not a sub-multiple or multiple of the number of rows [m]\" (または列)、\"data length differs from size of matrix: [n != r x c]\" (データが行列より長い場合、または大きさがその長さの倍数でない場合)。`nrow` と `ncol` の一方を 0 にしてもう一方を省略すると、空でないデータではエラーです (\"data is too long\")。"
   },
   "multiply#@example": {
     "hash": "f2167be5edf2",

@@ -1,0 +1,28 @@
+near308 
+                    EST SE  LCI UCI
+Intercept 7.198780e+300 NA -Inf Inf
+Slope      9.245154e-01 NA -Inf Inf
+  near308 exit 0
+huge 
+                    EST SE  LCI UCI
+Intercept 3.045700e+300 NA -Inf Inf
+Slope      9.245154e-01 NA -Inf Inf
+  huge exit 0
+There were 50 or more warnings (use warnings() to see the first 50)
+plain 
+                EST SE       LCI      UCI
+Intercept 3.0457003 NA 0.7943103 8.133043
+Slope     0.9245154 NA 0.8022045 1.072708
+  plain exit 0
+There were 50 or more warnings (use warnings() to see the first 50)
+near308-boot 
+                    EST SE            LCI           UCI
+Intercept 7.198780e+300 NA -6.934007e+300 1.886326e+301
+Slope      9.245154e-01 NA   8.022045e-01  1.072708e+00
+  near308-boot exit 0
+There were 50 or more warnings (use warnings() to see the first 50)
+huge-boot 
+                    EST SE           LCI           UCI
+Intercept 3.045700e+300 NA 7.943103e+299 8.133043e+300
+Slope      9.245154e-01 NA  8.022045e-01  1.072708e+00
+  huge-boot exit 0

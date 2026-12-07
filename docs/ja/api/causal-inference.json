@@ -10,9 +10,9 @@
     "ja": "2 値の共変量: `\"raw\"` は割合の差 (既定、cobalt と同じ)、`\"std\"` は標準化した差です。"
   },
   "BalTabOptions.estimand#summary": {
-    "hash": "3c2b4ad57f78",
-    "en": "The estimand, which chooses the SD of the denominator (default `\"ATT\"`); `\"ATO\"` needs the weights.",
-    "ja": "推定対象です。分母の SD をこれで決めます (既定は `\"ATT\"`)。`\"ATO\"` には重みが必要です。"
+    "hash": "5b48aaa8c7c7",
+    "en": "The estimand, which chooses the SD of the denominator; `\"ATO\"` needs the weights. Default: that of `match` or\n`weightit`, else the pooled SD of the two groups (cobalt's `s.d.denom = \"pooled\"`, as for `\"ATE\"`).",
+    "ja": "推定対象です。分母の SD をこれで決めます。`\"ATO\"` には重みが必要です。既定は `match` または `weightit` のもので、なければ 2 群の併合した SD です (cobalt の `s.d.denom = \"pooled\"`。`\"ATE\"` と同じ)。"
   },
   "BalTabOptions.levels#summary": {
     "hash": "20a982920098",
@@ -50,9 +50,9 @@
     "ja": "マッチング前の差 (処置群 − 対照群) です。標準化した差 (連続、または `binary: \"std\"` のときの 2 値) か、そのままの差です。"
   },
   "BalTabResult.observations#summary": {
-    "hash": "ccef44725450",
-    "en": "Sample sizes of the control and treated groups (cobalt's `Observations`): all (effective sample size, the same as\nthe count), all (unweighted), matched (effective sample size `(sum w)^2 / sum w^2`), matched (unweighted:\n`w > 0`), unmatched (`w = 0`) and, when `match` has a caliper, discarded (its `indexDropped`, not counted as unmatched). The\nmatched rows are NaN without weights. For a weightit result: unadjusted (the count)\nand adjusted (the effective sample size).",
-    "ja": "対照群と処置群の標本の大きさです (cobalt の `Observations`): 全体 (有効サンプルサイズ、数と同じ)、全体 (重みなし)、マッチ後 (有効サンプルサイズ `(sum w)^2 / sum w^2`)、マッチ後 (重みなし: `w > 0`)、マッチしなかったもの (`w = 0`)、さらに `match` にキャリパーがあるときは除外されたもの (その `indexDropped`。マッチしなかったものには数えません)。重みが無いとき、マッチ後の行は NaN です。weightit の結果では、調整前 (数) と調整後 (有効サンプルサイズ) です。"
+    "hash": "ab84fc89f4b8",
+    "en": "Sample sizes of the control and treated groups (cobalt's `Observations`): all (effective sample size, the same as\nthe count), all (unweighted), matched (effective sample size `(sum w)^2 / sum w^2`), matched (unweighted:\n`w > 0`), unmatched (`w = 0`) and, when `match` has a caliper, discarded (its `indexDropped`, not counted as unmatched).\nFor a weightit result or given `weights`: unadjusted (the count) and adjusted (the effective sample size). Without\nweights: one row `\"All\"` (the count).",
+    "ja": "対照群と処置群の標本の大きさです (cobalt の `Observations`): 全体 (有効サンプルサイズ、数と同じ)、全体 (重みなし)、マッチ後 (有効サンプルサイズ `(sum w)^2 / sum w^2`)、マッチ後 (重みなし: `w > 0`)、マッチしなかったもの (`w = 0`)、さらに `match` にキャリパーがあるときは除外されたもの (その `indexDropped`。マッチしなかったものには数えません)。weightit の結果または `weights` を与えた場合は、調整前 (数) と調整後 (有効サンプルサイズ) です。重みがなければ、`\"All\"` の 1 行 (数) です。"
   },
   "BalTabResult.observations.control#summary": {
     "hash": "7b91b769e7f2",
@@ -75,9 +75,9 @@
     "ja": "共変量の名前です (傾向スコアのある weightit の結果では最初が `\"prop.score\"`。文字列の共変量は水準ごとに行 `name_level` を作り、水準が 2 つのときは 2 番目の水準の 1 行だけです)。"
   },
   "BalTabResult.type#summary": {
-    "hash": "5abaf10d9f4c",
-    "en": "`\"Distance\"` (the propensity score), `\"Contin.\"` or `\"Binary\"` (two distinct values: 0 and 1, or any two, taken as the indicator of the larger, as cobalt).",
-    "ja": "`\"Distance\"` (傾向スコア)、`\"Contin.\"` または `\"Binary\"` (2 つの異なる値: 0 と 1、または任意の 2 値で、大きい方を指示変数とします。cobalt と同じ) です。"
+    "hash": "cce0dea3bbc6",
+    "en": "`\"Distance\"` (the propensity score), `\"Contin.\"` or `\"Binary\"` (at most two distinct values: 0 and 1, or any two, taken as the indicator of the larger, as cobalt; a constant covariate is binary).",
+    "ja": "`\"Distance\"` (傾向スコア)、`\"Contin.\"` または `\"Binary\"` (異なる値が高々 2 つ: 0 と 1、または任意の 2 値で、大きい方を指示変数とします。cobalt と同じ。定数の共変量は 2 値です) です。"
   },
   "BalTabResult.vRatioAdj#summary": {
     "hash": "fa5c503e5557",
@@ -1280,9 +1280,9 @@
     "ja": "⟦code1⟧"
   },
   "tableOneSmd#summary": {
-    "hash": "019e13d2c9d1",
-    "en": "Standardised mean difference of one variable between two groups. Equivalent to `tableone::ExtractSmd()` in R. The\ncall followed is `ExtractSmd(CreateTableOne(vars, strata, data, factorVars))` with two groups. Missing values (`NaN`,\n`null`) are left out.\n\nNumeric: `|mean1 − mean0| / sqrt((s1² + s0²) / 2)` with the groups' SDs (divisor `n − 1`). Categorical\n(`factor: true`): Yang and Dalton's `sqrt(d' S⁻¹ d)`, `d` the differences of the proportions of the levels after the\nfirst, `S` the mean of the two groups' multinomial covariance matrices `p_k (δ_kl − p_l)`; with two levels\n`|p1 − p0| / sqrt((p1(1 − p1) + p0(1 − p0)) / 2)`. 0 when both the difference and the spread are 0. When `S` is\nsingular (a level in one group only) the generalised inverse is used, as tableone; when `S` is 0 (one level in each\ngroup) the result is NaN, as tableone.",
-    "ja": "1 つの変数の 2 群間の標準化平均差です。R の `tableone::ExtractSmd()` と同等です。2 群での `ExtractSmd(CreateTableOne(vars, strata, data, factorVars))` の呼び方に従います。欠測値 (`NaN`、`null`) は除きます。\n\n数値: 各群の SD (割る数 `n − 1`) を使って `|mean1 − mean0| / sqrt((s1² + s0²) / 2)` です。カテゴリ (`factor: true`): Yang と Dalton の `sqrt(d' S⁻¹ d)` です。`d` は最初の水準を除いた各水準の割合の差、`S` は 2 群の多項分布の共分散行列 `p_k (δ_kl − p_l)` の平均です。水準が 2 つなら `|p1 − p0| / sqrt((p1(1 − p1) + p0(1 − p0)) / 2)` です。差とばらつきがともに 0 なら 0 です。`S` が特異 (ある水準が片方の群にしか無い) のときは tableone と同じく一般化逆行列を使い、`S` が 0 (各群に水準が 1 つずつ) のときは tableone と同じく NaN です。"
+    "hash": "d782f9bc2c64",
+    "en": "Standardised mean difference of one variable between two groups. Equivalent to `tableone::ExtractSmd()` in R. The\ncall followed is `ExtractSmd(CreateTableOne(vars, strata, data, factorVars))` with two groups. Missing values (`NaN`,\n`null`) are left out.\n\nNumeric: `|mean1 − mean0| / sqrt((s1² + s0²) / 2)` with the groups' SDs (divisor `n − 1`). Categorical\n(`factor: true`): Yang and Dalton's `sqrt(d' S⁻¹ d)`, `d` the differences of the proportions of the levels after the\nfirst, `S` the mean of the two groups' multinomial covariance matrices `p_k (δ_kl − p_l)`; with two levels\n`|p1 − p0| / sqrt((p1(1 − p1) + p0(1 − p0)) / 2)`. 0 when both the difference and the spread are 0, but NaN (tableone's\n`NA`) for numbers when a group has fewer than two values (no SD). When `S` is\nsingular (a level in one group only) the generalised inverse is used, as tableone; when `S` is 0 (one level in each\ngroup) the result is NaN, as tableone.",
+    "ja": "1 つの変数の 2 群間の標準化平均差です。R の `tableone::ExtractSmd()` と同等です。2 群での `ExtractSmd(CreateTableOne(vars, strata, data, factorVars))` の呼び方に従います。欠測値 (`NaN`、`null`) は除きます。\n\n数値: 各群の SD (割る数 `n − 1`) を使って `|mean1 − mean0| / sqrt((s1² + s0²) / 2)` です。カテゴリー (`factor: true`): Yang と Dalton の `sqrt(d' S⁻¹ d)` です。`d` は最初の水準を除いた各水準の割合の差、`S` は 2 群の多項分布の共分散行列 `p_k (δ_kl − p_l)` の平均です。水準が 2 つなら `|p1 − p0| / sqrt((p1(1 − p1) + p0(1 − p0)) / 2)` です。差とばらつきがともに 0 なら 0 ですが、数値で群の値が 2 つ未満 (SD がない) のときは NaN (tableone の `NA`) です。`S` が特異 (ある水準が片方の群にしかない) のときは tableone と同じく一般化逆行列を使い、`S` が 0 (各群に水準が 1 つずつ) のときは tableone と同じく NaN です。"
   },
   "trimWeights(0)#summary": {
     "hash": "81352aca2936",

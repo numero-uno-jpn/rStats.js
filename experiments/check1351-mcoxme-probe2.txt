@@ -1,0 +1,16 @@
+   warning: Loglik converged before variable  1 ; coefficient may be infinite.  
+coxme x : beta 24.12744418  vcov 750181885.9  var 0.009997086322  loglik -45.16892392 -33.26917761 -33.20704394  iter 2 40 
+   warning: Loglik converged before variable  1 ; coefficient may be infinite.  
+coxph x : beta 22.11189496  vcov 101539254.9  loglik -45.16892392 -33.27009545  iter 18 
+   warning: Loglik converged before variable  1 ; coefficient may be infinite.  
+coxme x * 1e-300 : beta 2.412744402e+301  vcov Inf  var 0.009997086322  loglik -45.16892392 -33.26917761 -33.20704394  iter 2 40 
+coxme x * 1e+300 : beta 2.412744374e-299  vcov 0  var 0.009997086322  loglik -45.16892392 -33.26917761 -33.20704394  iter 2 40 
+   warning: Loglik converged before variable  1 ; coefficient may be infinite.  
+coxme x + x2 : beta 24.16877073 -0.04329681685  vcov 761705173.1 -0.0566137094 -0.0566137094 0.05894727849  var 0.0004000162507  loglik -45.16892392 -33.25405659 -33.25152038  iter 2 40 
+   warning: Loglik converged before variable  1 ; coefficient may be infinite.  
+coxph x + x2 : beta 22.16819673 -0.04334649931  vcov 103085548.7 -0.05662467031 -0.05662467031 0.05892230365  loglik -45.16892392 -33.25409922  iter 18 
+coxme x vfixed 0.5 : beta 20.30503736  vcov 12181681.89  var 0.5  loglik -45.16892392 -33.85401553 -32.1633437  iter 0 16 
+   warning: Ran out of iterations and did not converge 
+coxme x iter.max 5 : beta 14.12742755  vcov 34058.09245  var 0.009997084019  loglik -45.16892392 -33.26920708 -33.20707331  iter 2 20 
+   warning: Loglik converged before variable  1 ; coefficient may be infinite.  
+coxme x iter.max 50 : beta 24.12744418  vcov 750181885.9  var 0.009997086322  loglik -45.16892392 -33.26917761 -33.20704394  iter 2 40 

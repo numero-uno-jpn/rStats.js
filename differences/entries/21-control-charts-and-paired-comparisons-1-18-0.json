@@ -504,6 +504,648 @@
       ]
     },
     {
+      "id": "D1180",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Control charts and paired comparisons (1.18.0)",
+          "`qcc` and the other control charts"
+        ],
+        "ja": [
+          "管理図と一対比較 (1.18.0)",
+          "`qcc` とその他の管理図"
+        ]
+      },
+      "version": "1.35.1",
+      "text": {
+        "en": "- **qcc's confidence level outside (0, 1)** (`qcc` and the other charts, 1.35.1): an error in rStats.js (qcc's help: between 0 and 1); qcc stops below 0 and takes a value above 1 as a number of sigmas (its limits functions' conf, against its help; not so for the np chart), also where limits are given and the level is not used.",
+        "ja": "- **(0, 1) の外の qcc の信頼水準** (`qcc` とそのほかの管理図, 1.35.1): rStats.js ではエラーです (qcc のヘルプ: 0 から 1 の間)。qcc は 0 未満では停止し、1 を超える値はシグマの個数として扱います (限界の関数の conf で、ヘルプに反します。np 管理図は異なります)。限界を与えていて水準を使わない場合も同じです。"
+      },
+      "functions": [
+        "qcc"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/fuzz1351-descriptive-qcc.json"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-06"
+      },
+      "notes": "",
+      "tags": [
+        "area:descriptive-statistics",
+        "pkg:qcc",
+        "topic:validation"
+      ]
+    },
+    {
+      "id": "D1181",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Control charts and paired comparisons (1.18.0)",
+          "`qcc` and the other control charts"
+        ],
+        "ja": [
+          "管理図と一対比較 (1.18.0)",
+          "`qcc` とその他の管理図"
+        ]
+      },
+      "version": "1.35.1",
+      "text": {
+        "en": "- **Group sizes below 2 or not integers with a matrix** (`qcc`, `cusum`, `ewma` with sizes or newsizes; 1.35.1): rStats.js stops (\"sizes must be positive integers\", or \"group sizes must be larger than one\" where sigma is estimated); qcc reads d2, d3 and c4 there (NA, or the table's value at the integer part: sigma 0 for sizes 3.2).",
+        "ja": "- **行列での 2 未満または整数でない群のサイズ** (sizes または newsizes を指定する `qcc`、`cusum`、`ewma`; 1.35.1): rStats.js は停止します (\"sizes must be positive integers\"、または sigma を推定する場合は \"group sizes must be larger than one\")。qcc はそこで d2、d3、c4 を読みます (NA、または整数部での表の値: サイズ 3.2 では sigma が 0)。"
+      },
+      "functions": [
+        "cusum",
+        "ewma",
+        "qcc"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/fuzz1351-descriptive-qcc.json"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-06"
+      },
+      "notes": "",
+      "tags": [
+        "area:descriptive-statistics",
+        "pkg:qcc",
+        "topic:validation"
+      ]
+    },
+    {
+      "id": "D1182",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Control charts and paired comparisons (1.18.0)",
+          "`qcc` and the other control charts"
+        ],
+        "ja": [
+          "管理図と一対比較 (1.18.0)",
+          "`qcc` とその他の管理図"
+        ]
+      },
+      "version": "1.35.1",
+      "text": {
+        "en": "- **k of an xbar.one chart** (`qcc`, 1.35.1): rStats.js's k is the length of the moving ranges of the MR estimate (sd.xbar.one's k; an integer of at least 2, else an error); qcc's qcc() does not use k (the estimate of k = 2 for any k).",
+        "ja": "- **xbar.one 管理図の k** (`qcc`, 1.35.1): rStats.js の k は MR 推定の移動範囲の長さです (sd.xbar.one の k。2 以上の整数、そうでなければエラー)。qcc の qcc() は k を使いません (どの k でも k = 2 の推定)。"
+      },
+      "functions": [
+        "qcc"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/fuzz1351-descriptive-qcc.json"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-06"
+      },
+      "notes": "",
+      "tags": [
+        "area:descriptive-statistics",
+        "pkg:qcc"
+      ]
+    },
+    {
+      "id": "D1183",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Control charts and paired comparisons (1.18.0)",
+          "`qcc` and the other control charts"
+        ],
+        "ja": [
+          "管理図と一対比較 (1.18.0)",
+          "`qcc` とその他の管理図"
+        ]
+      },
+      "version": "1.35.1",
+      "text": {
+        "en": "- **A c chart with a missing count** (`qcc`, 1.35.1): qcc counts its size as 0 and stops on unequal sizes; rStats.js leaves it out.",
+        "ja": "- **欠測の度数がある c 管理図** (`qcc`, 1.35.1): qcc はそのサイズを 0 と数え、サイズが等しくないとして停止します。rStats.js はそれを除外します。"
+      },
+      "functions": [
+        "qcc"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-fails",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/fuzz1351-descriptive-qcc.json"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-06"
+      },
+      "notes": "",
+      "tags": [
+        "area:descriptive-statistics",
+        "pkg:qcc",
+        "topic:missing"
+      ]
+    },
+    {
+      "id": "D1184",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Control charts and paired comparisons (1.18.0)",
+          "`qcc` and the other control charts"
+        ],
+        "ja": [
+          "管理図と一対比較 (1.18.0)",
+          "`qcc` とその他の管理図"
+        ]
+      },
+      "version": "1.35.1",
+      "text": {
+        "en": "- **Sizes given as one number** (`qcc`, `qccOverdispersionTest`; 1.35.1, documented): newsizes of p, np and u charts default to sizes when that is one number, newsizes without newdata are not used, and qccOverdispersionTest's size may be one number for all groups; qcc stops (\"sample sizes must be given\", \"dims do not match\", \"arguments x and size must be vector of same length\").",
+        "ja": "- **1 つの数として与えたサイズ** (`qcc`、`qccOverdispersionTest`; 1.35.1, 文書化済み): p、np、u 管理図の newsizes は、sizes が 1 つの数のとき sizes が既定になり、newdata なしの newsizes は使われず、qccOverdispersionTest の size はすべての群で 1 つの数でもかまいません。qcc は停止します (\"sample sizes must be given\"、\"dims do not match\"、\"arguments x and size must be vector of same length\")。"
+      },
+      "functions": [
+        "qcc",
+        "qccOverdispersionTest"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/fuzz1351-descriptive-qcc.json"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-06"
+      },
+      "notes": "",
+      "tags": [
+        "area:descriptive-statistics",
+        "pkg:qcc",
+        "topic:interface",
+        "topic:validation"
+      ]
+    },
+    {
+      "id": "D1185",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Control charts and paired comparisons (1.18.0)",
+          "`qcc` and the other control charts"
+        ],
+        "ja": [
+          "管理図と一対比較 (1.18.0)",
+          "`qcc` とその他の管理図"
+        ]
+      },
+      "version": "1.35.1",
+      "text": {
+        "en": "- **Control charts on input without a meaning** (`qcc`, `cusum`, `ewma`, `processCapability`; 1.35.1): a group of an R or xbar chart without values (qcc's range −Inf with warnings; rStats.js NaN, or an error where sigma is estimated), a std.dev below 0 or nsigmas of 0 or below (qcc's ewma takes the absolute value and swaps its limits; its capability indices are NaN or of the wrong sign), cusum of one group (qcc gives two values, 0 and NaN, for the one statistic) and an np chart with a center above a group's size (qcc's probability limits there; rStats.js's NaN): errors or NaN in rStats.js, as D0401.",
+        "ja": "- **意味のない入力での管理図** (`qcc`、`cusum`、`ewma`、`processCapability`; 1.35.1): 値のない R または xbar 管理図の群 (qcc の範囲は警告つきで −Inf、rStats.js は NaN、sigma を推定する場合はエラー)、0 未満の std.dev、または 0 以下の nsigmas (qcc の ewma は絶対値をとって限界を入れ替え、その能力指標は NaN または符号が誤り)、1 群の cusum (qcc は 1 つの統計量に 2 つの値、0 と NaN を返す)、群のサイズを超える中心の np 管理図 (そこでは qcc の確率限界、rStats.js は NaN): rStats.js ではエラーまたは NaN です (D0401 と同じ)。"
+      },
+      "functions": [
+        "cusum",
+        "ewma",
+        "processCapability",
+        "qcc"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/fuzz1351-descriptive-qcc.json"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-06"
+      },
+      "notes": "",
+      "tags": [
+        "area:descriptive-statistics",
+        "pkg:qcc",
+        "topic:degenerate",
+        "topic:output"
+      ]
+    },
+    {
+      "id": "D1186",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Control charts and paired comparisons (1.18.0)",
+          "`qcc` and the other control charts"
+        ],
+        "ja": [
+          "管理図と一対比較 (1.18.0)",
+          "`qcc` とその他の管理図"
+        ]
+      },
+      "version": "1.35.1",
+      "text": {
+        "en": "- **cusum and ewma of one value per group with sizes** (1.35.1): rStats.js takes sigma from the methods of individual values (MR by default, SD; the sizes in the standard errors); qcc takes the values as group means of an xbar chart and applies the methods of groups (UWAVE-R by default) to groups of one value (sigma 0).",
+        "ja": "- **sizes を指定した、群ごとに 1 つの値の cusum と ewma** (1.35.1): rStats.js は sigma を個々の値の方法 (既定は MR、SD。標準誤差ではサイズを使う) から取ります。qcc は値を xbar 管理図の群平均として扱い、群の方法 (既定は UWAVE-R) を 1 つの値の群に適用します (sigma は 0)。"
+      },
+      "functions": [],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/fuzz1351-descriptive-qcc.json"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-06"
+      },
+      "notes": "",
+      "tags": [
+        "area:descriptive-statistics",
+        "pkg:qcc"
+      ]
+    },
+    {
+      "id": "D1187",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Control charts and paired comparisons (1.18.0)",
+          "`qcc` and the other control charts"
+        ],
+        "ja": [
+          "管理図と一対比較 (1.18.0)",
+          "`qcc` とその他の管理図"
+        ]
+      },
+      "version": "1.35.1",
+      "text": {
+        "en": "- **Charts with a missing value where qcc's estimate becomes NA** (`qcc`, `cusum`; 1.35.1): cusum of individual values (qcc's MR estimate NA there; its qcc leaves the missing moving ranges out, as rStats.js), xbar.one with sizes or newsizes (qcc's center, and with std.dev \"SD\" its sd, NA), and an np chart with unequal sizes (qcc's pooled proportion NA); rStats.js leaves the missing values out.",
+        "ja": "- **qcc の推定が NA になる欠測値がある管理図** (`qcc`、`cusum`; 1.35.1): 個々の値の cusum (そこでは qcc の MR 推定は NA。qcc は欠測の移動範囲を rStats.js と同じく除外する)、sizes または newsizes がある xbar.one (qcc の中心、std.dev が \"SD\" のときはその sd が NA)、サイズが等しくない np 管理図 (qcc の併合した割合が NA)。rStats.js は欠測値を除外します。"
+      },
+      "functions": [
+        "cusum",
+        "qcc"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-fails",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/fuzz1351-descriptive-qcc.json"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-06"
+      },
+      "notes": "",
+      "tags": [
+        "area:descriptive-statistics",
+        "pkg:qcc",
+        "topic:missing"
+      ]
+    },
+    {
+      "id": "D1188",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Control charts and paired comparisons (1.18.0)",
+          "`qcc` and the other control charts"
+        ],
+        "ja": [
+          "管理図と一対比較 (1.18.0)",
+          "`qcc` とその他の管理図"
+        ]
+      },
+      "version": "1.35.1",
+      "text": {
+        "en": "- **processCapability of a chart with a missing value and a target** (`processCapability`, 1.35.1): qcc stops (\"missing value where TRUE/FALSE needed\"), also with LSL = USL = the target and a standard deviation of 0; rStats.js leaves the missing values out.",
+        "ja": "- **欠測値と目標値がある管理図の processCapability** (`processCapability`, 1.35.1): qcc は停止します (\"missing value where TRUE/FALSE needed\")。LSL = USL = 目標値で標準偏差が 0 のときも同じです。rStats.js は欠測値を除外します。"
+      },
+      "functions": [
+        "processCapability"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-fails",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/fuzz1351-descriptive-qcc.json"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-06"
+      },
+      "notes": "",
+      "tags": [
+        "area:descriptive-statistics",
+        "pkg:qcc",
+        "topic:missing"
+      ]
+    },
+    {
+      "id": "D1189",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Control charts and paired comparisons (1.18.0)",
+          "`qcc` and the other control charts"
+        ],
+        "ja": [
+          "管理図と一対比較 (1.18.0)",
+          "`qcc` とその他の管理図"
+        ]
+      },
+      "version": "1.35.1",
+      "text": {
+        "en": "- **A specification limit at the center of the chart to rounding** (`processCapability`, 1.35.1): the indices are differences of a few ulps, so they differ (qcc's center of equal values near 1e294 is one ulp above the value: its Cp_u −3.8e275 for rStats.js's 0).",
+        "ja": "- **丸めの範囲で管理図の中心にある規格限界** (`processCapability`, 1.35.1): 指標は数 ulp の差なので異なります (1e294 付近の等しい値の qcc の中心は、その値より 1 ulp 上です。rStats.js の 0 に対して、その Cp_u は −3.8e275)。"
+      },
+      "functions": [
+        "processCapability"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "note",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/fuzz1351-descriptive-qcc.json"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-06"
+      },
+      "notes": "",
+      "tags": [
+        "area:descriptive-statistics",
+        "pkg:qcc"
+      ]
+    },
+    {
+      "id": "D1190",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Control charts and paired comparisons (1.18.0)",
+          "`qcc` and the other control charts"
+        ],
+        "ja": [
+          "管理図と一対比較 (1.18.0)",
+          "`qcc` とその他の管理図"
+        ]
+      },
+      "version": "1.35.1",
+      "text": {
+        "en": "- **OC curves of attribute charts with a lower limit that is not an integer** (`ocCurves`, 1.35.1): qcc's beta is P(X ≤ UCL) − P(X ≤ LCL − 1) at fractional limits, so it counts floor(LCL) as in control: a count the chart signals (4 below LCL 4.33) is counted as not detected (beta 0.0159 for 0.00257 at p = 0.05, n = 20); rStats.js's in-control counts are ceiling(LCL) to floor(UCL).",
+        "ja": "- **整数でない下限を持つ計数値管理図の OC 曲線** (`ocCurves`, 1.35.1): qcc の beta は、小数の限界での P(X ≤ UCL) − P(X ≤ LCL − 1) なので、floor(LCL) を管理状態として数えます。管理図が信号を出す度数 (LCL 4.33 に対して 4) が検出されないと数えられます (p = 0.05、n = 20 で 0.00257 に対して beta 0.0159)。rStats.js の管理状態の度数は ceiling(LCL) から floor(UCL) です。"
+      },
+      "functions": [
+        "ocCurves"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-bug",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "suspected",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/fuzz1351-descriptive-qcc.json"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-06"
+      },
+      "notes": "",
+      "tags": [
+        "area:descriptive-statistics",
+        "pkg:qcc",
+        "topic:r-version"
+      ]
+    },
+    {
+      "id": "D1191",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Control charts and paired comparisons (1.18.0)",
+          "`qcc` and the other control charts"
+        ],
+        "ja": [
+          "管理図と一対比較 (1.18.0)",
+          "`qcc` とその他の管理図"
+        ]
+      },
+      "version": "1.35.1",
+      "text": {
+        "en": "- **OC curves of a p chart with a count above its size** (`ocCurves`, 1.35.1): qcc stops in its plot (\"'x' and 'y' lengths differ\", with NaN from the binomial); rStats.js gives the curves of the valid counts.",
+        "ja": "- **サイズを超える度数がある p 管理図の OC 曲線** (`ocCurves`, 1.35.1): qcc はプロットで停止します (\"'x' and 'y' lengths differ\"、二項分布からの NaN を伴う)。rStats.js は有効な度数の曲線を返します。"
+      },
+      "functions": [
+        "ocCurves"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-fails",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/fuzz1351-descriptive-qcc.json"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-06"
+      },
+      "notes": "",
+      "tags": [
+        "area:descriptive-statistics",
+        "pkg:qcc"
+      ]
+    },
+    {
+      "id": "D1192",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Control charts and paired comparisons (1.18.0)",
+          "`qcc` and the other control charts"
+        ],
+        "ja": [
+          "管理図と一対比較 (1.18.0)",
+          "`qcc` とその他の管理図"
+        ]
+      },
+      "version": "1.35.1",
+      "text": {
+        "en": "- **mqcc of type T2 with a center, a covariance or newdata given** (`mqcc`, 1.35.1): qcc stops (\"'names' attribute must be the same length as the vector\"), and the covariance of data near 1e-300 is \"exactly singular\" in R's solve; rStats.js gives the chart.",
+        "ja": "- **中心、共分散、または newdata を与えた type が T2 の mqcc** (`mqcc`, 1.35.1): qcc は停止し (\"'names' attribute must be the same length as the vector\")、1e-300 付近のデータの共分散は R の solve で \"exactly singular\" になります。rStats.js は管理図を返します。"
+      },
+      "functions": [
+        "mqcc"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-fails",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/fuzz1351-descriptive-qcc.json"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-06"
+      },
+      "notes": "",
+      "tags": [
+        "area:descriptive-statistics",
+        "pkg:qcc",
+        "topic:degenerate",
+        "topic:overflow",
+        "topic:validation"
+      ]
+    },
+    {
       "id": "D0784",
       "kind": "item",
       "section": {
@@ -651,6 +1293,253 @@
         "area:regression",
         "pkg:qvcalc",
         "topic:convergence"
+      ]
+    },
+    {
+      "id": "D1193",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Control charts and paired comparisons (1.18.0)",
+          "`btm`, `btAbilities`, `qvcalc`"
+        ],
+        "ja": [
+          "管理図と一対比較 (1.18.0)",
+          "`btm`・`btAbilities`・`qvcalc`"
+        ]
+      },
+      "version": "1.35.1",
+      "text": {
+        "en": "- **Random player effects where the covariates saturate the abilities** (`btm`, `btAbilities`, `qvcalc`; 1.35.1): BTm reports sigma 0.1 (its value without a fit; rStats.js NaN) and BTabilities' variances with it, and fails where x is far from 1 (\"the leading minor of order 1 is not positive\") or in qvcalc (\"no valid set of coefficients has been found\").",
+        "ja": "- **共変量が能力を飽和させる場合のプレーヤーの変量効果** (`btm`、`btAbilities`、`qvcalc`; 1.35.1): BTm は sigma を 0.1 と報告し (当てはめがないときの値。rStats.js は NaN)、BTabilities の分散もそれに従い、x が 1 から遠いと失敗するか (\"the leading minor of order 1 is not positive\")、qvcalc で失敗します (\"no valid set of coefficients has been found\")。"
+      },
+      "functions": [
+        "btAbilities",
+        "btm",
+        "qvcalc"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-fails",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/check1351-p3s-btmsat1.txt"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-06"
+      },
+      "notes": "",
+      "tags": [
+        "area:regression",
+        "pkg:qvcalc",
+        "topic:random"
+      ]
+    },
+    {
+      "id": "D1194",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Control charts and paired comparisons (1.18.0)",
+          "`btm`, `btAbilities`, `qvcalc`"
+        ],
+        "ja": [
+          "管理図と一対比較 (1.18.0)",
+          "`btm`・`btAbilities`・`qvcalc`"
+        ]
+      },
+      "version": "1.35.1",
+      "text": {
+        "en": "- **Abilities of a covariate near 1e8 with differences about 1** (`btAbilities`, `qvcalc`; 1.35.1): the contrasts' variances V_ii + V_jj − 2V_ij, with V_ii about 1e16 var(β), cancel in both; qvcalc stops where one is not positive, rStats.js gives the values of the same cancellation.",
+        "ja": "- **1e8 付近で差が約 1 の共変量の能力** (`btAbilities`、`qvcalc`; 1.35.1): 対比の分散 V_ii + V_jj − 2V_ij は、V_ii が約 1e16 var(β) で、どちらでも桁落ちします。qvcalc は 1 つが正でないと停止し、rStats.js は同じ桁落ちの値を返します。"
+      },
+      "functions": [
+        "btAbilities",
+        "qvcalc"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "note",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/fuzz1351-regression-btm.json"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-06"
+      },
+      "notes": "",
+      "tags": [
+        "area:regression",
+        "pkg:qvcalc",
+        "topic:cancellation"
+      ]
+    },
+    {
+      "id": "D1195",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Control charts and paired comparisons (1.18.0)",
+          "`btm`, `btAbilities`, `qvcalc`"
+        ],
+        "ja": [
+          "管理図と一対比較 (1.18.0)",
+          "`btm`・`btAbilities`・`qvcalc`"
+        ]
+      },
+      "version": "1.35.1",
+      "text": {
+        "en": "- **Quasi-variances of the abilities of one covariate** (`qvcalc`, 1.35.1): their covariance is of rank 1 and qvcalc stops (\"no valid set of coefficients has been found: please supply starting values\"); rStats.js returns its least-squares fit.",
+        "ja": "- **1 つの共変量の能力の準分散** (`qvcalc`, 1.35.1): その共分散はランク 1 で、qvcalc は停止します (\"no valid set of coefficients has been found: please supply starting values\")。rStats.js は最小二乗の当てはめを返します。"
+      },
+      "functions": [
+        "qvcalc"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-fails",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/fuzz1351-regression-btm.json"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-06"
+      },
+      "notes": "",
+      "tags": [
+        "area:regression",
+        "pkg:qvcalc",
+        "topic:convergence"
+      ]
+    },
+    {
+      "id": "D1196",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Control charts and paired comparisons (1.18.0)",
+          "`btm`, `btAbilities`, `qvcalc`"
+        ],
+        "ja": [
+          "管理図と一対比較 (1.18.0)",
+          "`btm`・`btAbilities`・`qvcalc`"
+        ]
+      },
+      "version": "1.35.1",
+      "text": {
+        "en": "- **countsToBinomial of a table of one player** (`countsToBinomial`, 1.35.1): BradleyTerry2 stops (\"r > n and repeats.allowed=FALSE\"); rStats.js returns no pairs.",
+        "ja": "- **プレーヤーが 1 人の表の countsToBinomial** (`countsToBinomial`, 1.35.1): BradleyTerry2 は停止します (\"r > n and repeats.allowed=FALSE\")。rStats.js は対を返しません。"
+      },
+      "functions": [
+        "countsToBinomial"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-fails",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/fuzz1351-regression-btm.json"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-06"
+      },
+      "notes": "",
+      "tags": [
+        "area:regression",
+        "pkg:BradleyTerry2"
+      ]
+    },
+    {
+      "id": "D1197",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Control charts and paired comparisons (1.18.0)",
+          "`btm`, `btAbilities`, `qvcalc`"
+        ],
+        "ja": [
+          "管理図と一対比較 (1.18.0)",
+          "`btm`・`btAbilities`・`qvcalc`"
+        ]
+      },
+      "version": "1.35.1",
+      "text": {
+        "en": "- **Players with no contest** (`btm` with levels, `btAbilities`; 1.35.1): their abilities are not estimable (BTm's coefficients NA); BTabilities gives them variance 0, rStats.js NaN.",
+        "ja": "- **対戦のないプレーヤー** (levels を指定した `btm`、`btAbilities`; 1.35.1): その能力は推定できません (BTm の係数は NA)。BTabilities は分散 0 を、rStats.js は NaN を返します。"
+      },
+      "functions": [
+        "btAbilities",
+        "btm"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/fuzz1351-regression-btm.json"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-06"
+      },
+      "notes": "",
+      "tags": [
+        "area:regression",
+        "topic:degenerate"
       ]
     }
   ]

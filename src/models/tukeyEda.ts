@@ -21,7 +21,11 @@ const med = (v: readonly number[]): number => {
   if (v.length === 0) return NaN;
   const s = [...v].sort((a, b) => a - b);
   const h = s.length >> 1;
-  return s.length % 2 === 1 ? s[h]! : (s[h - 1]! + s[h]!) / 2;
+  if (s.length % 2 === 1) return s[h]!;
+  // the mean of the middle two from their halves where the sum would overflow (R's mean sums in extended precision:
+  // medpolish of values near 1e308 gave an overall of Infinity and NaN effects; 1.35.1, fuzz1351-descriptive-basic)
+  const [a, b] = [s[h - 1]!, s[h]!];
+  return Math.abs(a) > 1e307 || Math.abs(b) > 1e307 ? a / 2 + b / 2 : (a + b) / 2;
 };
 const medNa = (v: readonly number[]): number => med(v.filter((t) => !Number.isNaN(t)));
 

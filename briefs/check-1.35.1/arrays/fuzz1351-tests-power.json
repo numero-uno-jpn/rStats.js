@@ -1,0 +1,219 @@
+{
+  "$comment": "The covering arrays of experiments/fuzz1351-tests-power.R (P1: the power and sample-size functions of 1.35.0). Extra factors: looks (the number of interim analyses of gsdesign, default 2), form (powerEpiInt and ssizeEpiInt: default = R's default0 (p, G, rho2), default1 (p00..p11), 2 (cell counts, powerEpiInt2)), strata (powerStratify and ssizeStratify, default 2). 1.35.1 P1 (second part): powerEpiInt/ssizeEpiInt vary the covariates' keys (the form follows from the keys given; the factors file forbids keys of two forms and a form's key without the others).",
+  "seeds": [
+    1351001,
+    1351002,
+    1351003,
+    1351004,
+    1351005
+  ],
+  "functions": {
+    "ph2single": {
+      "export": "ph2single",
+      "factors": [
+        "nsoln"
+      ]
+    },
+    "gsdesign.normal": {
+      "export": "gsdesignNormal",
+      "factors": [
+        "sd",
+        "r",
+        "sigLevel",
+        "power",
+        "deltaEb",
+        "deltaFb",
+        "alternative",
+        "looks"
+      ],
+      "extra": {
+        "looks": [
+          "default",
+          "1",
+          "3",
+          "4"
+        ]
+      },
+      "r": {
+        "sigLevel": "sig.level",
+        "deltaEb": "delta.eb",
+        "deltaFb": "delta.fb"
+      }
+    },
+    "gsdesign.binomial": {
+      "export": "gsdesignBinomial",
+      "factors": [
+        "pooledVariance",
+        "CPS",
+        "r",
+        "sigLevel",
+        "power",
+        "deltaEb",
+        "deltaFb",
+        "alternative",
+        "looks"
+      ],
+      "extra": {
+        "looks": [
+          "default",
+          "1",
+          "3",
+          "4"
+        ]
+      },
+      "r": {
+        "pooledVariance": "pooled.variance",
+        "sigLevel": "sig.level",
+        "deltaEb": "delta.eb",
+        "deltaFb": "delta.fb"
+      }
+    },
+    "gsdesign.survival": {
+      "export": "gsdesignSurvival",
+      "factors": [
+        "r",
+        "sigLevel",
+        "power",
+        "deltaEb",
+        "deltaFb",
+        "alternative",
+        "looks"
+      ],
+      "extra": {
+        "looks": [
+          "default",
+          "1",
+          "3",
+          "4"
+        ]
+      },
+      "r": {
+        "sigLevel": "sig.level",
+        "deltaEb": "delta.eb",
+        "deltaFb": "delta.fb"
+      }
+    },
+    "powerEpiInt": {
+      "export": "powerEpiInt",
+      "factors": [
+        "alpha",
+        "p",
+        "G",
+        "rho2",
+        "p00",
+        "p01",
+        "p10",
+        "p11",
+        "mya",
+        "myb",
+        "myc",
+        "myd"
+      ],
+      "custom": [
+        "p",
+        "G",
+        "rho2",
+        "p00",
+        "p01",
+        "p10",
+        "p11",
+        "mya",
+        "myb",
+        "myc",
+        "myd"
+      ]
+    },
+    "ssizeEpiInt": {
+      "export": "ssizeEpiInt",
+      "factors": [
+        "alpha",
+        "p",
+        "G",
+        "rho2",
+        "p00",
+        "p01",
+        "p10",
+        "p11",
+        "mya",
+        "myb",
+        "myc",
+        "myd"
+      ],
+      "custom": [
+        "p",
+        "G",
+        "rho2",
+        "p00",
+        "p01",
+        "p10",
+        "p11",
+        "mya",
+        "myb",
+        "myc",
+        "myd"
+      ]
+    },
+    "power.stratify": {
+      "export": "powerStratify",
+      "factors": [
+        "alpha",
+        "strata"
+      ],
+      "extra": {
+        "strata": [
+          "default",
+          "1",
+          "3"
+        ]
+      }
+    },
+    "ssize.stratify": {
+      "export": "ssizeStratify",
+      "factors": [
+        "alpha",
+        "strata"
+      ],
+      "extra": {
+        "strata": [
+          "default",
+          "1",
+          "3"
+        ]
+      }
+    },
+    "epi.sssimpleestb": {
+      "export": "epiSssimpleestb",
+      "factors": [
+        "N",
+        "error",
+        "se",
+        "sp",
+        "nfractional",
+        "confLevel"
+      ],
+      "custom": [
+        "N",
+        "se",
+        "sp"
+      ],
+      "r": {
+        "confLevel": "conf.level"
+      }
+    },
+    "epi.sssimpleestc": {
+      "export": "epiSssimpleestc",
+      "factors": [
+        "N",
+        "error",
+        "nfractional",
+        "confLevel"
+      ],
+      "custom": [
+        "N"
+      ],
+      "r": {
+        "confLevel": "conf.level"
+      }
+    }
+  }
+}

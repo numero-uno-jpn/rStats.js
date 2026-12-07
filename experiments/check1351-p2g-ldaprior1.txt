@@ -1,0 +1,6 @@
+warning: group z is empty 
+empty-level fit prior 0.3 0.2  svd 7.667257241387618 0.235869513984924 
+renormalised fit prior 0.6 0.4  svd 9.66086435449311 
+Error in lda.default(x, grouping, ...) : invalid 'prior'
+Calls: lda -> lda.matrix -> lda.default
+Execution halted

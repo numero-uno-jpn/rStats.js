@@ -1,0 +1,8 @@
+start 5 upper 3 diff.g 2 : msg 'control' component 'diff.g' = 2, is out of range | par 5 1 | obj 0 | calls 1 | at 5,1 | warnings NA/NaN function evaluation 
+start 5 no bounds diff.g 2 : msg 'control' component 'diff.g' = 2, is out of range | par 5 1 | obj 0 | calls 1 | at 5,1 | warnings NA/NaN function evaluation 
+start 1 diff.g 2 : msg 'control' component 'diff.g' = 2, is out of range | par 1 1 | obj 0 | calls 1 | at 1,1 | warnings  
+start NA diff.g 2 : msg 'control' component 'diff.g' = 2, is out of range | par NA 1 | obj 0 | calls 0 | at | warnings NA/NaN function evaluation 
+start NA, x2 only diff.g 2 : msg 'control' component 'diff.g' = 2, is out of range | par NA 1 | obj 0 | calls 0 | at | warnings  
+start 5 lower 4 scale 2 diff.g 2 : msg 'control' component 'diff.g' = 2, is out of range | par 5 1 | obj 0 | calls 1 | at 5,1 | warnings NA/NaN function evaluation 
+gradient given : msg 'control' component 'sing.tol' = 2, is out of range | par 5 1 | obj 0 | calls 1 | at 5,1 | warnings NA/NaN function evaluation 
+start 1 no refusal : msg iteration limit reached without convergence (10) | par 0.2928932 0.2928932 | obj 0.1715729 | calls 7 | at 1,1 1.00000001490116,1 1,1.00000001490116 0.292893218813453,0.292893218813453 0.292893609181625,0.292893218813453 0.292893218813453,0.292893609181625 0.292893218813453,0.292893218813453 | warnings  

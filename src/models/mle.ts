@@ -56,7 +56,7 @@ export interface MleOptions {
   method?: OptimMethod;
   /** optim's control. */
   control?: OptimControl;
-  /** The number of observations (for BIC). */
+  /** The number of observations (for BIC): a whole number, as R's slot of class integer (a fraction is an error). */
   nobs?: number;
 }
 
@@ -133,7 +133,15 @@ export function mle(minuslogl: (p: MleParams) => number, options: MleOptions): M
     min = f(coef);
   } else {
     const fn = (v: number[]): number => f(full(v));
-    details = unreported(() => optim(free.map((k) => start[k]!), fn, {
+    // a start outside the bounds is moved onto them, with R's warning (R's coefficient is the bound where the method
+    // does not move from it: experiments/fuzz1351-regression-mle.json, the cases of a start below its lower bound;
+    // 1.35.1 P3/p3k)
+    let par = free.map((k) => start[k]!);
+    if (bounded && free.some((k, i) => par[i]! < (lower[k] ?? -Infinity) || par[i]! > (upper[k] ?? Infinity))) {
+      warnings.push("start values do not satisfy constraints");
+      par = par.map((v, i) => Math.min(Math.max(v, lower[free[i]!] ?? -Infinity), upper[free[i]!] ?? Infinity));
+    }
+    details = unreported(() => optim(par, fn, {
       method, control,
       ...(bounded ? { lower: free.map((k) => lower[k] ?? -Infinity), upper: free.map((k) => upper[k] ?? Infinity) } : {}),
     }));
@@ -148,6 +156,11 @@ export function mle(minuslogl: (p: MleParams) => number, options: MleOptions): M
     }
   }
   const df = free.length;
+  // R keeps nobs in a slot of class integer: a fraction (or a non-finite number) fails when the fit is made, after the
+  // optimisation (1.35.1 P3/p3l, NEW-reg-74)
+  if (options.nobs !== undefined && !Number.isInteger(options.nobs)) {
+    throw new TypeError('invalid class \u201cmle\u201d object: invalid object for slot "nobs" in class "mle": got class "numeric", should be or extend class "integer"');
+  }
   const nobs = options.nobs ?? NaN;
   const out: MleFit = {
     coef, free, vcov, min, logLik: -min, df, nobs, aic: 2 * min + 2 * df, bic: 2 * min + Math.log(nobs) * df, method, details, warnings,
@@ -242,8 +255,12 @@ function profileOne(fit: MleFit, st: MleState, i: number, zmax: number, del: num
   const lo = st.lower[name] ?? -Infinity, hi = st.upper[name] ?? Infinity;
   for (const sgn of [-1, 1]) {
     let prev = hat.slice();
+    // (no step where the estimate's |z| = 0 is already at zmax (zmax <= 0), nor to a parameter that is not finite (del
+    // infinite: alpha 0): R's profile is then the estimate alone; experiments/fuzz1351-regression-mle.json, 1.35.1 P3/p3k)
+    if (zmax <= 0) continue;
     for (let k = 1; k <= maxsteps; k++) {
       const theta = hat[i]! + sgn * k * del * se;
+      if (!Number.isFinite(theta)) break;
       if (theta < lo || theta > hi) break;
       const at = profileAt(fit, st, i, theta, others.map((o) => prev[fit.free.indexOf(o)]!));
       const z = sgn * Math.sqrt(Math.max(0, 2 * (at.min - fit.min)));
@@ -295,6 +312,9 @@ export function mleProfile(fit: MleFit, options: MleProfileOptions = {}): MlePro
   if (st === undefined) throw new RangeError("mleProfile: not an mle fit");
   const alpha = options.alpha ?? 0.01;
   const zmax = options.zmax ?? (qnorm(1 - alpha / 2) as number);
+  // (an alpha outside [0, 1) without zmax leaves no zmax: R stops with "missing value where TRUE/FALSE needed";
+  // experiments/fuzz1351-regression-mle.json, 1.35.1 P3/p3k)
+  if (Number.isNaN(zmax) || zmax === -Infinity) throw new RangeError("mleProfile: alpha must be in [0, 1) when zmax is not given");
   const del = options.del ?? zmax / 5;
   const maxsteps = options.maxsteps ?? 100;
   const which = (options.which ?? fit.free).map((w) => (typeof w === "number" ? w : fit.free.indexOf(w)));
@@ -359,8 +379,9 @@ export function mleConfint(fit: MleFit, options: MleConfintOptions = {}): {
     const i = which[j]!;
     const theta = pr.parVals.map((r) => r[i]!);
     if (options.method === "spline") {
-      const sp = spline(theta, pr.z, { n: 3 * theta.length });
-      const inv = approx(sp.y, sp.x, { xout: [-zc, zc] }).y;
+      // (through unreported: spline and approx report R's warnings since 1.35.1; mle passes its own)
+      const sp = unreported(() => spline(theta, pr.z, { n: 3 * theta.length }));
+      const inv = unreported(() => approx(sp.y, sp.x, { xout: [-zc, zc] })).y;
       lower.push(inv[0]!);
       upper.push(inv[1]!);
       return;

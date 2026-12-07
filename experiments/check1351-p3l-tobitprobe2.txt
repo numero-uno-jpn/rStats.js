@@ -1,0 +1,85 @@
+tc 0.01 nz     1 rel.raw 0.2028 rel.centred 0.2126 : kept 
+tc 0.01 nz 0.5623 rel.raw 0.07692 rel.centred 0.07855 : kept 
+tc 0.01 nz 0.3162 rel.raw 0.02599 rel.centred 0.02623 : kept 
+tc 0.01 nz 0.1778 rel.raw 0.008404 rel.centred 0.008444 : kept 
+tc 0.01 nz   0.1 rel.raw 0.002678 rel.centred 0.002685 : kept 
+tc 0.01 nz 0.05623 rel.raw 0.000849 rel.centred 0.0008506 : kept 
+tc 0.01 nz 0.03162 rel.raw 0.0002687 rel.centred 0.0002691 : aliased 
+tc 0.01 nz 0.01778 rel.raw 8.501e-05 rel.centred 8.511e-05 : aliased 
+tc 0.01 nz  0.01 rel.raw 2.689e-05 rel.centred 2.692e-05 : aliased 
+tc 0.01 nz 0.005623 rel.raw 8.503e-06 rel.centred 8.512e-06 : aliased 
+tc 0.01 nz 0.003162 rel.raw 2.689e-06 rel.centred 2.692e-06 : aliased 
+tc 0.01 nz 0.001778 rel.raw 8.503e-07 rel.centred 8.512e-07 : aliased 
+tc 0.01 nz 0.001 rel.raw 2.689e-07 rel.centred 2.692e-07 : aliased 
+tc 0.01 nz 0.0005623 rel.raw 8.503e-08 rel.centred 8.512e-08 : aliased 
+tc 0.01 nz 0.0003162 rel.raw 2.689e-08 rel.centred 2.692e-08 : aliased 
+tc 0.01 nz 0.0001778 rel.raw 8.503e-09 rel.centred 8.512e-09 : aliased 
+tc 0.01 nz 0.0001 rel.raw 2.689e-09 rel.centred 2.692e-09 : aliased 
+tc 0.01 nz 5.623e-05 rel.raw 8.504e-10 rel.centred 8.512e-10 : aliased 
+tc 0.01 nz 3.162e-05 rel.raw 2.689e-10 rel.centred 2.692e-10 : aliased 
+tc 0.01 nz 1.778e-05 rel.raw 8.504e-11 rel.centred 8.512e-11 : aliased 
+tc 0.01 nz 1e-05 rel.raw 2.689e-11 rel.centred 2.692e-11 : aliased 
+tc 0.01 nz 5.623e-06 rel.raw 8.504e-12 rel.centred 8.512e-12 : aliased 
+tc 0.01 nz 3.162e-06 rel.raw 2.689e-12 rel.centred 2.692e-12 : aliased 
+tc 0.01 nz 1.778e-06 rel.raw 8.504e-13 rel.centred 8.512e-13 : aliased 
+tc 0.01 nz 1e-06 rel.raw 2.689e-13 rel.centred 2.692e-13 : aliased 
+tc 1e-04 nz     1 rel.raw 0.2028 rel.centred 0.2126 : kept 
+tc 1e-04 nz 0.5623 rel.raw 0.07692 rel.centred 0.07855 : kept 
+tc 1e-04 nz 0.3162 rel.raw 0.02599 rel.centred 0.02623 : kept 
+tc 1e-04 nz 0.1778 rel.raw 0.008404 rel.centred 0.008444 : kept 
+tc 1e-04 nz   0.1 rel.raw 0.002678 rel.centred 0.002685 : kept 
+tc 1e-04 nz 0.05623 rel.raw 0.000849 rel.centred 0.0008506 : kept 
+tc 1e-04 nz 0.03162 rel.raw 0.0002687 rel.centred 0.0002691 : kept 
+tc 1e-04 nz 0.01778 rel.raw 8.501e-05 rel.centred 8.511e-05 : kept 
+tc 1e-04 nz  0.01 rel.raw 2.689e-05 rel.centred 2.692e-05 : kept 
+tc 1e-04 nz 0.005623 rel.raw 8.503e-06 rel.centred 8.512e-06 : kept 
+tc 1e-04 nz 0.003162 rel.raw 2.689e-06 rel.centred 2.692e-06 : aliased 
+tc 1e-04 nz 0.001778 rel.raw 8.503e-07 rel.centred 8.512e-07 : aliased 
+tc 1e-04 nz 0.001 rel.raw 2.689e-07 rel.centred 2.692e-07 : aliased 
+tc 1e-04 nz 0.0005623 rel.raw 8.503e-08 rel.centred 8.512e-08 : aliased 
+tc 1e-04 nz 0.0003162 rel.raw 2.689e-08 rel.centred 2.692e-08 : aliased 
+tc 1e-04 nz 0.0001778 rel.raw 8.503e-09 rel.centred 8.512e-09 : aliased 
+tc 1e-04 nz 0.0001 rel.raw 2.689e-09 rel.centred 2.692e-09 : aliased 
+tc 1e-04 nz 5.623e-05 rel.raw 8.504e-10 rel.centred 8.512e-10 : aliased 
+tc 1e-04 nz 3.162e-05 rel.raw 2.689e-10 rel.centred 2.692e-10 : aliased 
+tc 1e-04 nz 1.778e-05 rel.raw 8.504e-11 rel.centred 8.512e-11 : aliased 
+tc 1e-04 nz 1e-05 rel.raw 2.689e-11 rel.centred 2.692e-11 : aliased 
+tc 1e-04 nz 5.623e-06 rel.raw 8.504e-12 rel.centred 8.512e-12 : aliased 
+tc 1e-04 nz 3.162e-06 rel.raw 2.689e-12 rel.centred 2.692e-12 : aliased 
+tc 1e-04 nz 1.778e-06 rel.raw 8.504e-13 rel.centred 8.512e-13 : aliased 
+tc 1e-04 nz 1e-06 rel.raw 2.689e-13 rel.centred 2.692e-13 : aliased 
+tc 1e-08 nz     1 rel.raw 0.2028 rel.centred 0.2126 : kept 
+tc 1e-08 nz 0.5623 rel.raw 0.07692 rel.centred 0.07855 : kept 
+tc 1e-08 nz 0.3162 rel.raw 0.02599 rel.centred 0.02623 : kept 
+tc 1e-08 nz 0.1778 rel.raw 0.008404 rel.centred 0.008444 : kept 
+tc 1e-08 nz   0.1 rel.raw 0.002678 rel.centred 0.002685 : kept 
+tc 1e-08 nz 0.05623 rel.raw 0.000849 rel.centred 0.0008506 : kept 
+tc 1e-08 nz 0.03162 rel.raw 0.0002687 rel.centred 0.0002691 : kept 
+tc 1e-08 nz 0.01778 rel.raw 8.501e-05 rel.centred 8.511e-05 : kept 
+tc 1e-08 nz  0.01 rel.raw 2.689e-05 rel.centred 2.692e-05 : kept 
+tc 1e-08 nz 0.005623 rel.raw 8.503e-06 rel.centred 8.512e-06 : kept 
+tc 1e-08 nz 0.003162 rel.raw 2.689e-06 rel.centred 2.692e-06 : kept 
+tc 1e-08 nz 0.001778 rel.raw 8.503e-07 rel.centred 8.512e-07 : kept 
+tc 1e-08 nz 0.001 rel.raw 2.689e-07 rel.centred 2.692e-07 : kept 
+tc 1e-08 nz 0.0005623 rel.raw 8.503e-08 rel.centred 8.512e-08 : kept 
+tc 1e-08 nz 0.0003162 rel.raw 2.689e-08 rel.centred 2.692e-08 : kept 
+tc 1e-08 nz 0.0001778 rel.raw 8.503e-09 rel.centred 8.512e-09 : kept 
+tc 1e-08 nz 0.0001 rel.raw 2.689e-09 rel.centred 2.692e-09 : kept 
+tc 1e-08 nz 5.623e-05 rel.raw 8.504e-10 rel.centred 8.512e-10 : kept 
+tc 1e-08 nz 3.162e-05 rel.raw 2.689e-10 rel.centred 2.692e-10 : aliased 
+tc 1e-08 nz 1.778e-05 rel.raw 8.504e-11 rel.centred 8.512e-11 : aliased 
+tc 1e-08 nz 1e-05 rel.raw 2.689e-11 rel.centred 2.692e-11 : aliased 
+tc 1e-08 nz 5.623e-06 rel.raw 8.504e-12 rel.centred 8.512e-12 : aliased 
+tc 1e-08 nz 3.162e-06 rel.raw 2.689e-12 rel.centred 2.692e-12 : aliased 
+tc 1e-08 nz 1.778e-06 rel.raw 8.504e-13 rel.centred 8.512e-13 : aliased 
+tc 1e-08 nz 1e-06 rel.raw 2.689e-13 rel.centred 2.692e-13 : aliased 
+independent toler.chol 1e-10 : coef 1.0500578484432568 1.1363373051682897 -0.92931105458200469 loglik -30.000540963143749 scale 0.84611052954732779 iter 6 var 0.11542363019220545  0.041252009162273 0.43263435785430071 0.029073376928747098 
+independent toler.chol 0.25 : coef 1.0500578484432568 1.1363373051682897 -0.92931105458200469 loglik -30.000540963143749 scale 0.84611052954732779 iter 6 var 0.11542363019220545  0.041252009162273 0.43263435785430071 0.029073376928747098 
+independent toler.chol 0.5 : coef 1.0500578484432568 1.1363373051682897 -0.92931105458200469 loglik -30.000540963143749 scale 0.84611052954732779 iter 6 var 0.11542363019220545  0.041252009162273 0.43263435785430071 0.029073376928747098 
+independent toler.chol 0.9 : coef 1.0500578484432568 1.1363373051682897 -0.92931105458200469 loglik -30.000540963143749 scale 0.84611052954732779 iter 6 var 0.11542363019220545  0.041252009162273 0.43263435785430071 0.029073376928747098 
+independent toler.chol 0.99 : coef 1.0500578481243334 1.1363373054881349 -0.92931105461692698 loglik -30.000540963143752 scale 0.84611052976989742 iter 7 var 0.11542363027002164 0.041252009200145552 0.43263435809906103 0.029073376946990886 
+independent toler.chol 1 : coef 1.0500578481243334 1.1363373054881349 -0.92931105461692698 loglik -30.000540963143752 scale 0.84611052976989742 iter 7 var 0.11542363027002164 0.041252009200145552 0.43263435809906103 0.029073376946990886 
+independent toler.chol 1.01 : coef 1.0500578481232534  1.136337305488156 -0.92931105461539876 loglik -30.000540963143749 scale 0.84611052976936496 iter 7 var 0.11542363026993072 0.041252009200106902 0.43263435809851947 0.029073376946962846 
+independent toler.chol 1.5 : coef 1.0500578481232534  1.136337305488156 -0.92931105461539876 loglik -30.000540963143749 scale 0.84611052976936496 iter 7 var 0.11542363026993072 0.041252009200106902 0.43263435809851947 0.029073376946962846 
+independent toler.chol 2 : coef 1.0500578481232534  1.136337305488156 -0.92931105461539876 loglik -30.000540963143749 scale 0.84611052976936496 iter 7 var 0.11542363026993072 0.041252009200106902 0.43263435809851947 0.029073376946962846 
+independent toler.chol 4 : coef 1.0500578481232534  1.136337305488156 -0.92931105461539876 loglik -30.000540963143749 scale 0.84611052976936496 iter 7 var 0.11542363026993072 0.041252009200106902 0.43263435809851947 0.029073376946962846 

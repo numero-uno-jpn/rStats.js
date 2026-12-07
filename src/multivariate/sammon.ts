@@ -19,7 +19,7 @@ export interface SammonOptions {
   niter?: number;
   /** Initial step-size multiplier in (0, 0.5]. */
   magic?: number;
-  /** Absolute decrease in stress used for stopping after at least 20 iterations. */
+  /** Stop when the stress has fallen by less than tol over the last 10 iterations (tested every 10, as R). Default `1e-4`. */
   tol?: number;
 }
 /** A labelled coordinate matrix from Sammon mapping.
@@ -269,9 +269,11 @@ export function sammon(
     iteration = 0,
     reason: SammonTrace["reason"] = niter === 0 ? "maxit" : undefined;
   const trace: SammonTrace[] = [{ iteration: 0, stress: current }];
+  // R's sammon tests the stopping rule every 10 iterations, against the stress 10 iterations before (its trace lines:
+  // experiments/check1351-p2g-mdstrace1, e.g. it stops at 30 where the stress fell from 0.00269 at 10 to 0.00003 at 20)
+  let checked = current;
   for (let step = 1; step <= niter; step++) {
-    const previous = current,
-      deriv = derivatives(d, y, n, k);
+    const deriv = derivatives(d, y, n, k);
     let accepted = false,
       nextY: number[][] = y,
       nextStress = current;
@@ -302,17 +304,21 @@ export function sammon(
     current = nextStress;
     iteration = step;
     magic = Math.min(0.5, magic * 1.5);
-    if (step % 10 === 0) trace.push({ iteration: step, stress: current });
-    if (step >= 20 && previous - current < tol) {
-      reason = "tol";
-      break;
+    if (step % 10 === 0) {
+      trace.push({ iteration: step, stress: current });
+      if (checked - current < tol) {
+        reason = "tol";
+        break;
+      }
+      checked = current;
     }
   }
   if (reason === undefined) reason = "maxit";
   if (niter > 0 && (trace[trace.length - 1]!.iteration !== iteration || reason === "backtracking"))
     trace.push({ iteration, stress: current });
   trace[trace.length - 1]!.reason = reason;
-  center(y);
+  // R's sammon returns a given y unchanged when niter is 0 (experiments/fuzz1351-multivariate-mds)
+  if (niter > 0) center(y);
   // (MASS's sammon gave no warning on the data of experiments/check134-C-log.md, 5)
   return reported("sammon", {
     points: {

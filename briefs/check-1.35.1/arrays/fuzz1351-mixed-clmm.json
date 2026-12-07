@@ -1,0 +1,33 @@
+{
+  "$comment": "The covering arrays of experiments/fuzz1351-mixed-clmm.R (1.35.1 P3, the mixed area's functions not yet compared: ordinal's clmm, its summary, vcov and anova). An ordered response r of 3 to 5 categories from a latent logistic variable, groups S, items I, a factor A and a covariate x. Extra factors: form (default r ~ x + (1 | S); ax r ~ A + x + (1 | S); crossed r ~ A + (1 | S) + (1 | I)), link (summary, vcov and anova: the fit's link), with (anova: default the clmm without its first fixed term against the fit; clm the fixed part alone as clm against the fit). Options set by the maker: weights (string: the column w; given: the numbers), start (c(alpha, beta, tau) from clm's fit of the fixed part with the same link and threshold, tau 0), contrasts (A as contr.sum), levels (the response's categories reversed, and A's). The weights axes act on the weights, so they need weights; the singular axis makes the groups' effect 0. R's fits are tightened (clmm.control(gradTol = 1e-10, rel.tol = 1e-15)) as in experiments/ordinal125-clmm*.R. largeN is one case per function after the arrays.",
+  "seeds": [1354201, 1354202, 1354203],
+  "functions": {
+    "clmm": {
+      "export": "clmm",
+      "factors": ["link", "threshold", "weights", "nAGQ", "start", "contrasts", "levels", "form", "@na", "@ties", "@outlier", "@smallN", "@constant", "@offset", "@scaleHuge", "@scaleTiny", "@pow2", "@weights0", "@weightsExtreme", "@weightsFrac", "@singular"],
+      "custom": ["weights", "start", "contrasts", "levels"],
+      "extra": { "form": ["default", "ax", "crossed"] },
+      "forbidden": [
+        { "levels": { "weights": "default", "@weights0": "yes" }, "reason": "the weights axes act on the weights" },
+        { "levels": { "weights": "default", "@weightsExtreme": "yes" }, "reason": "the weights axes act on the weights" },
+        { "levels": { "weights": "default", "@weightsFrac": "yes" }, "reason": "the weights axes act on the weights" },
+        { "levels": { "contrasts": "given", "form": "default" }, "reason": "the contrasts are A's, not in the form" }
+      ]
+    },
+    "summary.clmm": {
+      "export": "clmmSummary",
+      "factors": ["form", "link", "@na", "@ties", "@outlier", "@smallN", "@constant", "@offset", "@scaleHuge", "@scaleTiny", "@pow2"],
+      "extra": { "form": ["default", "ax", "crossed"], "link": ["default", "probit", "cloglog", "loglog", "cauchit"] }
+    },
+    "vcov.clmm": {
+      "export": "clmmVcov",
+      "factors": ["form", "link", "@na", "@ties", "@outlier", "@smallN", "@constant", "@offset", "@scaleHuge", "@scaleTiny", "@pow2"],
+      "extra": { "form": ["default", "ax", "crossed"], "link": ["default", "probit", "cloglog", "loglog", "cauchit"] }
+    },
+    "anova.clmm": {
+      "export": "clmmAnova",
+      "factors": ["form", "link", "with", "@na", "@ties", "@outlier", "@smallN", "@constant", "@offset", "@scaleHuge", "@scaleTiny", "@pow2"],
+      "extra": { "form": ["default", "ax", "crossed"], "link": ["default", "probit", "cloglog", "loglog", "cauchit"], "with": ["default", "clm"] }
+    }
+  }
+}

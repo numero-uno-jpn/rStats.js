@@ -1,0 +1,24 @@
+{
+  "$comment": "The covering arrays of experiments/fuzz1351-timeseries-fcarima.R (1.35.1 P2, time series: forecast's ARIMA). The series is 20 plus an AR(1) filter of a sample (coefficient 0.5 or 0.9), plus a seasonal wave at a frequency of 2 or more, 20 to 60 values unless the row asks for one or 2 to 5 values, rounded to 3 digits, with the row's axes; the frequency is the ts'. Arima's given order is one of (1,0,0), (0,1,1), (1,0,1), (0,1,0), (2,0,0), its given seasonal order one of (1,0,0), (0,1,1), (0,1,0); xreg one or two columns (a trend scaled to (0, 1], a normal sample) named xreg / xreg1, xreg2 or by xregNames (u, v); lambda's levels are numbers or \"auto\". forecast.Arima forecasts Arima of the extra factor fit ((1,0,0); (0,1,1) with a drift; (1,0,0)(0,1,1) of period 4 with lambda 0.5; with a regressor, the trend, where xreg is given) with h, level (given: 50 and 99) and biasadj. auto.arima's xreg is one column (the trend) or two; alpha is test.args = list(alpha); the record names the seasonal limits and starts as rStats.js does (maxSeasonalP for max.P: camelOptions would make max.P and max.p one key). The orders, limits, starts, nmodels and alpha vary over all their levels (1.35.1 P2k, experiments/check1351-p2k-autoarima-probe1.txt): a negative d or one in (0,1), D in (0,1) and a negative nmodels are R's errors, a negative D rStats.js's (the factors file marks them as error levels, one row each); negative maximum orders are 0 in both; R's stepwise search goes one order above a fractional maximum.",
+  "seeds": [1351001, 1351002, 1351003, 1351004, 1351005, 1351006],
+  "functions": {
+    "Arima": {
+      "export": "forecastArima",
+      "factors": ["order", "seasonal", "frequency", "xreg", "xregNames", "includeMean", "includeDrift", "includeConstant", "lambda", "biasadj", "method", "@na", "@ties", "@constant", "@single", "@smallN", "@scaleHuge", "@scaleTiny", "@pow2", "@offset", "@outlier"],
+      "custom": ["order", "seasonal", "frequency", "xreg", "xregNames"],
+      "r": { "includeMean": "include.mean", "includeDrift": "include.drift", "includeConstant": "include.constant" }
+    },
+    "forecast.Arima": {
+      "export": "forecastFromArima",
+      "factors": ["h", "level", "xreg", "biasadj", "fit", "@na", "@ties", "@constant", "@single", "@smallN", "@scaleHuge", "@scaleTiny", "@pow2", "@offset", "@outlier"],
+      "custom": ["level", "xreg"],
+      "extra": { "fit": ["default", "drift", "seasonal"] }
+    },
+    "auto.arima": {
+      "export": "autoArima",
+      "factors": ["frequency", "d", "D", "maxP", "maxQ", "maxSeasonalP", "maxSeasonalQ", "maxOrder", "maxD", "maxSeasonalD", "startP", "startQ", "startSeasonalP", "startSeasonalQ", "stationary", "seasonal", "ic", "stepwise", "nmodels", "approximation", "allowdrift", "allowmean", "lambda", "biasadj", "test", "seasonalTest", "alpha", "xreg", "xregNames", "@na", "@ties", "@constant", "@single", "@smallN", "@scaleHuge", "@scaleTiny", "@pow2", "@offset", "@outlier"],
+      "custom": ["frequency", "xreg", "xregNames", "alpha"],
+      "r": { "maxP": "max.p", "maxQ": "max.q", "maxSeasonalP": "max.P", "maxSeasonalQ": "max.Q", "maxOrder": "max.order", "maxD": "max.d", "maxSeasonalD": "max.D", "startP": "start.p", "startQ": "start.q", "startSeasonalP": "start.P", "startSeasonalQ": "start.Q", "seasonalTest": "seasonal.test" }
+    }
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "$comment": "The covering arrays of experiments/fuzz1351-smoke.R (node scripts/fuzz-array.mjs fuzz1351-smoke): one seed and P0's factors (t.test: five options and four axes, with the group alternative and confLevel of the factors file; wilcox.test: five options, correct at true and false only, and the same axes).",
+  "seeds": [
+    1351900
+  ],
+  "functions": {
+    "t.test": {
+      "export": "tTest",
+      "factors": [
+        "alternative",
+        "mu",
+        "paired",
+        "varEqual",
+        "confLevel",
+        "@na",
+        "@ties",
+        "@outlier",
+        "@smallN"
+      ],
+      "r": {
+        "varEqual": "var.equal",
+        "confLevel": "conf.level"
+      }
+    },
+    "wilcox.test": {
+      "export": "wilcoxTest",
+      "factors": [
+        "alternative",
+        "exact",
+        "correct",
+        "confInt",
+        "paired",
+        "@na",
+        "@ties",
+        "@outlier",
+        "@smallN"
+      ],
+      "levels": {
+        "correct": [
+          "true",
+          "false"
+        ]
+      },
+      "r": {
+        "confInt": "conf.int"
+      }
+    }
+  }
+}

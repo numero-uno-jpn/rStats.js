@@ -1,0 +1,6 @@
+independence with zcor:  4.613620161271  0.934551967455 -0.148291921735 alpha 0 0 
+independence without :  4.613620161271  0.934551967455 -0.148291921735 alpha  
+Error in geese.fit(xx, yy, id, offset, soffset, w, waves = waves, zsca,  : 
+  nrow(zcor) need to be equal to the number of clusters for exchangeable or ar1 corstr.
+Calls: geeglm -> geese.fit
+Execution halted

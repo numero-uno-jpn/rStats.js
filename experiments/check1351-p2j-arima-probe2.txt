@@ -1,0 +1,231 @@
+n 1 miss FALSE order 000 seasonal 000 CSS-ML : error: non-finite value supplied by optim 
+n 1 miss FALSE order 000 seasonal 000 ML : error: non-finite value supplied by optim 
+n 1 miss FALSE order 000 seasonal 000 CSS : error: non-finite value supplied by optim 
+n 1 miss FALSE order 100 seasonal 000 CSS-ML : error: non-finite value supplied by optim 
+n 1 miss FALSE order 100 seasonal 000 ML : error: non-finite value supplied by optim 
+n 1 miss FALSE order 100 seasonal 000 CSS : error: non-finite value supplied by optim 
+n 1 miss FALSE order 010 seasonal 000 CSS-ML : error: too few non-missing observations 
+n 1 miss FALSE order 010 seasonal 000 ML : error: too few non-missing observations 
+n 1 miss FALSE order 010 seasonal 000 CSS : error: too few non-missing observations 
+n 1 miss FALSE order 011 seasonal 000 CSS-ML : error: too few non-missing observations 
+n 1 miss FALSE order 011 seasonal 000 ML : error: too few non-missing observations 
+n 1 miss FALSE order 011 seasonal 000 CSS : error: too few non-missing observations 
+n 1 miss FALSE order 101 seasonal 000 CSS-ML : error: non-finite value supplied by optim 
+n 1 miss FALSE order 101 seasonal 000 ML : error: non-finite value supplied by optim 
+n 1 miss FALSE order 101 seasonal 000 CSS : error: non-finite value supplied by optim 
+n 1 miss FALSE order 000 seasonal 010 CSS-ML : error: too few non-missing observations 
+n 1 miss FALSE order 000 seasonal 010 ML : error: too few non-missing observations 
+n 1 miss FALSE order 000 seasonal 010 CSS : error: too few non-missing observations 
+n 1 miss FALSE order 100 seasonal 010 CSS-ML : error: too few non-missing observations 
+n 1 miss FALSE order 100 seasonal 010 ML : error: too few non-missing observations 
+n 1 miss FALSE order 100 seasonal 010 CSS : error: too few non-missing observations 
+n 2 miss FALSE order 000 seasonal 000 CSS-ML : ok nobs 2 
+n 2 miss FALSE order 000 seasonal 000 ML : ok nobs 2 
+n 2 miss FALSE order 000 seasonal 000 CSS : ok nobs 2 
+n 2 miss FALSE order 100 seasonal 000 CSS-ML : ok nobs 2 
+n 2 miss FALSE order 100 seasonal 000 ML : ok nobs 2 
+n 2 miss FALSE order 100 seasonal 000 CSS : ok nobs 2 
+n 2 miss FALSE order 010 seasonal 000 CSS-ML : ok nobs 1 
+n 2 miss FALSE order 010 seasonal 000 ML : ok nobs 1 
+n 2 miss FALSE order 010 seasonal 000 CSS : ok nobs 1 
+n 2 miss FALSE order 011 seasonal 000 CSS-ML : ok nobs 1 
+n 2 miss FALSE order 011 seasonal 000 ML : ok nobs 1 
+n 2 miss FALSE order 011 seasonal 000 CSS : error: Lapack routine dgesv: system is exactly singular: U[1,1] = 0 
+n 2 miss FALSE order 101 seasonal 000 CSS-ML : ok nobs 2 
+n 2 miss FALSE order 101 seasonal 000 ML : error: Lapack routine dgesv: system is exactly singular: U[1,1] = 0 
+n 2 miss FALSE order 101 seasonal 000 CSS : error: Lapack routine dgesv: system is exactly singular: U[2,2] = 0 
+n 2 miss FALSE order 000 seasonal 010 CSS-ML : error: too few non-missing observations 
+n 2 miss FALSE order 000 seasonal 010 ML : error: too few non-missing observations 
+n 2 miss FALSE order 000 seasonal 010 CSS : error: too few non-missing observations 
+n 2 miss FALSE order 100 seasonal 010 CSS-ML : error: too few non-missing observations 
+n 2 miss FALSE order 100 seasonal 010 ML : error: too few non-missing observations 
+n 2 miss FALSE order 100 seasonal 010 CSS : error: too few non-missing observations 
+n 2 miss TRUE order 000 seasonal 000 CSS-ML : error: non-finite value supplied by optim 
+n 2 miss TRUE order 000 seasonal 000 ML : error: non-finite value supplied by optim 
+n 2 miss TRUE order 000 seasonal 000 CSS : error: non-finite value supplied by optim 
+n 2 miss TRUE order 100 seasonal 000 CSS-ML : error: non-finite value supplied by optim 
+n 2 miss TRUE order 100 seasonal 000 ML : error: non-finite value supplied by optim 
+n 2 miss TRUE order 100 seasonal 000 CSS : error: non-finite value supplied by optim 
+n 2 miss TRUE order 010 seasonal 000 CSS-ML : error: too few non-missing observations 
+n 2 miss TRUE order 010 seasonal 000 ML : error: too few non-missing observations 
+n 2 miss TRUE order 010 seasonal 000 CSS : error: too few non-missing observations 
+n 2 miss TRUE order 011 seasonal 000 CSS-ML : error: too few non-missing observations 
+n 2 miss TRUE order 011 seasonal 000 ML : error: too few non-missing observations 
+n 2 miss TRUE order 011 seasonal 000 CSS : error: too few non-missing observations 
+n 2 miss TRUE order 101 seasonal 000 CSS-ML : error: non-finite value supplied by optim 
+n 2 miss TRUE order 101 seasonal 000 ML : error: non-finite value supplied by optim 
+n 2 miss TRUE order 101 seasonal 000 CSS : error: non-finite value supplied by optim 
+n 2 miss TRUE order 000 seasonal 010 CSS-ML : error: too few non-missing observations 
+n 2 miss TRUE order 000 seasonal 010 ML : error: too few non-missing observations 
+n 2 miss TRUE order 000 seasonal 010 CSS : error: too few non-missing observations 
+n 2 miss TRUE order 100 seasonal 010 CSS-ML : error: too few non-missing observations 
+n 2 miss TRUE order 100 seasonal 010 ML : error: too few non-missing observations 
+n 2 miss TRUE order 100 seasonal 010 CSS : error: too few non-missing observations 
+n 3 miss FALSE order 000 seasonal 000 CSS-ML : ok nobs 3 
+n 3 miss FALSE order 000 seasonal 000 ML : ok nobs 3 
+n 3 miss FALSE order 000 seasonal 000 CSS : ok nobs 3 
+n 3 miss FALSE order 100 seasonal 000 CSS-ML : ok nobs 3 
+n 3 miss FALSE order 100 seasonal 000 ML : ok nobs 3 
+n 3 miss FALSE order 100 seasonal 000 CSS : ok nobs 3 
+n 3 miss FALSE order 010 seasonal 000 CSS-ML : ok nobs 2 
+n 3 miss FALSE order 010 seasonal 000 ML : ok nobs 2 
+n 3 miss FALSE order 010 seasonal 000 CSS : ok nobs 2 
+n 3 miss FALSE order 011 seasonal 000 CSS-ML : ok nobs 2 
+n 3 miss FALSE order 011 seasonal 000 ML : ok nobs 2 
+n 3 miss FALSE order 011 seasonal 000 CSS : ok nobs 2 
+n 3 miss FALSE order 101 seasonal 000 CSS-ML : ok nobs 3 
+n 3 miss FALSE order 101 seasonal 000 ML : ok nobs 3 
+n 3 miss FALSE order 101 seasonal 000 CSS : ok nobs 3 
+n 3 miss FALSE order 000 seasonal 010 CSS-ML : ok nobs 1 
+n 3 miss FALSE order 000 seasonal 010 ML : ok nobs 1 
+n 3 miss FALSE order 000 seasonal 010 CSS : ok nobs 1 
+n 3 miss FALSE order 100 seasonal 010 CSS-ML : error: initial value in 'vmmin' is not finite 
+n 3 miss FALSE order 100 seasonal 010 ML : ok nobs 1 
+n 3 miss FALSE order 100 seasonal 010 CSS : error: initial value in 'vmmin' is not finite 
+n 3 miss TRUE order 000 seasonal 000 CSS-ML : ok nobs 2 
+n 3 miss TRUE order 000 seasonal 000 ML : ok nobs 2 
+n 3 miss TRUE order 000 seasonal 000 CSS : ok nobs 2 
+n 3 miss TRUE order 100 seasonal 000 CSS-ML : ok nobs 2 
+n 3 miss TRUE order 100 seasonal 000 ML : ok nobs 2 
+n 3 miss TRUE order 100 seasonal 000 CSS : error: initial value in 'vmmin' is not finite 
+n 3 miss TRUE order 010 seasonal 000 CSS-ML : ok nobs 1 
+n 3 miss TRUE order 010 seasonal 000 ML : ok nobs 1 
+n 3 miss TRUE order 010 seasonal 000 CSS : ok nobs 1 
+n 3 miss TRUE order 011 seasonal 000 CSS-ML : ok nobs 1 
+n 3 miss TRUE order 011 seasonal 000 ML : ok nobs 1 
+n 3 miss TRUE order 011 seasonal 000 CSS : error: initial value in 'vmmin' is not finite 
+n 3 miss TRUE order 101 seasonal 000 CSS-ML : ok nobs 2 
+n 3 miss TRUE order 101 seasonal 000 ML : ok nobs 2 
+n 3 miss TRUE order 101 seasonal 000 CSS : error: initial value in 'vmmin' is not finite 
+n 3 miss TRUE order 000 seasonal 010 CSS-ML : error: too few non-missing observations 
+n 3 miss TRUE order 000 seasonal 010 ML : error: too few non-missing observations 
+n 3 miss TRUE order 000 seasonal 010 CSS : error: too few non-missing observations 
+n 3 miss TRUE order 100 seasonal 010 CSS-ML : error: too few non-missing observations 
+n 3 miss TRUE order 100 seasonal 010 ML : error: too few non-missing observations 
+n 3 miss TRUE order 100 seasonal 010 CSS : error: too few non-missing observations 
+n 4 miss FALSE order 000 seasonal 000 CSS-ML : ok nobs 4 
+n 4 miss FALSE order 000 seasonal 000 ML : ok nobs 4 
+n 4 miss FALSE order 000 seasonal 000 CSS : ok nobs 4 
+n 4 miss FALSE order 100 seasonal 000 CSS-ML : ok nobs 4 
+n 4 miss FALSE order 100 seasonal 000 ML : ok nobs 4 
+n 4 miss FALSE order 100 seasonal 000 CSS : ok nobs 4 
+n 4 miss FALSE order 010 seasonal 000 CSS-ML : ok nobs 3 
+n 4 miss FALSE order 010 seasonal 000 ML : ok nobs 3 
+n 4 miss FALSE order 010 seasonal 000 CSS : ok nobs 3 
+n 4 miss FALSE order 011 seasonal 000 CSS-ML : ok nobs 3 
+n 4 miss FALSE order 011 seasonal 000 ML : ok nobs 3 
+n 4 miss FALSE order 011 seasonal 000 CSS : ok nobs 3 
+n 4 miss FALSE order 101 seasonal 000 CSS-ML : ok nobs 4 
+n 4 miss FALSE order 101 seasonal 000 ML : ok nobs 4 
+n 4 miss FALSE order 101 seasonal 000 CSS : ok nobs 4 
+n 4 miss FALSE order 000 seasonal 010 CSS-ML : ok nobs 2 
+n 4 miss FALSE order 000 seasonal 010 ML : ok nobs 2 
+n 4 miss FALSE order 000 seasonal 010 CSS : ok nobs 2 
+n 4 miss FALSE order 100 seasonal 010 CSS-ML : ok nobs 2 
+n 4 miss FALSE order 100 seasonal 010 ML : ok nobs 2 
+n 4 miss FALSE order 100 seasonal 010 CSS : error: non-finite finite-difference value [1] 
+n 4 miss TRUE order 000 seasonal 000 CSS-ML : ok nobs 3 
+n 4 miss TRUE order 000 seasonal 000 ML : ok nobs 3 
+n 4 miss TRUE order 000 seasonal 000 CSS : ok nobs 3 
+n 4 miss TRUE order 100 seasonal 000 CSS-ML : ok nobs 3 
+n 4 miss TRUE order 100 seasonal 000 ML : ok nobs 3 
+n 4 miss TRUE order 100 seasonal 000 CSS : ok nobs 3 
+n 4 miss TRUE order 010 seasonal 000 CSS-ML : ok nobs 2 
+n 4 miss TRUE order 010 seasonal 000 ML : ok nobs 2 
+n 4 miss TRUE order 010 seasonal 000 CSS : ok nobs 2 
+n 4 miss TRUE order 011 seasonal 000 CSS-ML : ok nobs 2 
+n 4 miss TRUE order 011 seasonal 000 ML : ok nobs 2 
+n 4 miss TRUE order 011 seasonal 000 CSS : error: initial value in 'vmmin' is not finite 
+n 4 miss TRUE order 101 seasonal 000 CSS-ML : ok nobs 3 
+n 4 miss TRUE order 101 seasonal 000 ML : ok nobs 3 
+n 4 miss TRUE order 101 seasonal 000 CSS : error: initial value in 'vmmin' is not finite 
+n 4 miss TRUE order 000 seasonal 010 CSS-ML : ok nobs 1 
+n 4 miss TRUE order 000 seasonal 010 ML : ok nobs 1 
+n 4 miss TRUE order 000 seasonal 010 CSS : ok nobs 1 
+n 4 miss TRUE order 100 seasonal 010 CSS-ML : ok nobs 1 
+n 4 miss TRUE order 100 seasonal 010 ML : ok nobs 1 
+n 4 miss TRUE order 100 seasonal 010 CSS : error: initial value in 'vmmin' is not finite 
+n 5 miss FALSE order 000 seasonal 000 CSS-ML : ok nobs 5 
+n 5 miss FALSE order 000 seasonal 000 ML : ok nobs 5 
+n 5 miss FALSE order 000 seasonal 000 CSS : ok nobs 5 
+n 5 miss FALSE order 100 seasonal 000 CSS-ML : ok nobs 5 
+n 5 miss FALSE order 100 seasonal 000 ML : ok nobs 5 
+n 5 miss FALSE order 100 seasonal 000 CSS : ok nobs 5 
+n 5 miss FALSE order 010 seasonal 000 CSS-ML : ok nobs 4 
+n 5 miss FALSE order 010 seasonal 000 ML : ok nobs 4 
+n 5 miss FALSE order 010 seasonal 000 CSS : ok nobs 4 
+n 5 miss FALSE order 011 seasonal 000 CSS-ML : ok nobs 4 
+n 5 miss FALSE order 011 seasonal 000 ML : ok nobs 4 
+n 5 miss FALSE order 011 seasonal 000 CSS : ok nobs 4 
+n 5 miss FALSE order 101 seasonal 000 CSS-ML : ok nobs 5 
+n 5 miss FALSE order 101 seasonal 000 ML : ok nobs 5 
+n 5 miss FALSE order 101 seasonal 000 CSS : ok nobs 5 
+n 5 miss FALSE order 000 seasonal 010 CSS-ML : ok nobs 3 
+n 5 miss FALSE order 000 seasonal 010 ML : ok nobs 3 
+n 5 miss FALSE order 000 seasonal 010 CSS : ok nobs 3 
+n 5 miss FALSE order 100 seasonal 010 CSS-ML : ok nobs 3 
+n 5 miss FALSE order 100 seasonal 010 ML : ok nobs 3 
+n 5 miss FALSE order 100 seasonal 010 CSS : ok nobs 3 
+n 5 miss TRUE order 000 seasonal 000 CSS-ML : ok nobs 4 
+n 5 miss TRUE order 000 seasonal 000 ML : ok nobs 4 
+n 5 miss TRUE order 000 seasonal 000 CSS : ok nobs 4 
+n 5 miss TRUE order 100 seasonal 000 CSS-ML : ok nobs 4 
+n 5 miss TRUE order 100 seasonal 000 ML : ok nobs 4 
+n 5 miss TRUE order 100 seasonal 000 CSS : ok nobs 4 
+n 5 miss TRUE order 010 seasonal 000 CSS-ML : ok nobs 3 
+n 5 miss TRUE order 010 seasonal 000 ML : ok nobs 3 
+n 5 miss TRUE order 010 seasonal 000 CSS : ok nobs 3 
+n 5 miss TRUE order 011 seasonal 000 CSS-ML : ok nobs 3 
+n 5 miss TRUE order 011 seasonal 000 ML : ok nobs 3 
+n 5 miss TRUE order 011 seasonal 000 CSS : error: initial value in 'vmmin' is not finite 
+n 5 miss TRUE order 101 seasonal 000 CSS-ML : ok nobs 4 
+n 5 miss TRUE order 101 seasonal 000 ML : ok nobs 4 
+n 5 miss TRUE order 101 seasonal 000 CSS : error: initial value in 'vmmin' is not finite 
+n 5 miss TRUE order 000 seasonal 010 CSS-ML : ok nobs 2 
+n 5 miss TRUE order 000 seasonal 010 ML : ok nobs 2 
+n 5 miss TRUE order 000 seasonal 010 CSS : ok nobs 2 
+n 5 miss TRUE order 100 seasonal 010 CSS-ML : ok nobs 2 
+n 5 miss TRUE order 100 seasonal 010 ML : ok nobs 2 
+n 5 miss TRUE order 100 seasonal 010 CSS : error: initial value in 'vmmin' is not finite 
+n 6 miss FALSE order 000 seasonal 000 CSS-ML : ok nobs 6 
+n 6 miss FALSE order 000 seasonal 000 ML : ok nobs 6 
+n 6 miss FALSE order 000 seasonal 000 CSS : ok nobs 6 
+n 6 miss FALSE order 100 seasonal 000 CSS-ML : ok nobs 6 
+n 6 miss FALSE order 100 seasonal 000 ML : ok nobs 6 
+n 6 miss FALSE order 100 seasonal 000 CSS : ok nobs 6 
+n 6 miss FALSE order 010 seasonal 000 CSS-ML : ok nobs 5 
+n 6 miss FALSE order 010 seasonal 000 ML : ok nobs 5 
+n 6 miss FALSE order 010 seasonal 000 CSS : ok nobs 5 
+n 6 miss FALSE order 011 seasonal 000 CSS-ML : ok nobs 5 
+n 6 miss FALSE order 011 seasonal 000 ML : ok nobs 5 
+n 6 miss FALSE order 011 seasonal 000 CSS : ok nobs 5 
+n 6 miss FALSE order 101 seasonal 000 CSS-ML : ok nobs 6 
+n 6 miss FALSE order 101 seasonal 000 ML : ok nobs 6 
+n 6 miss FALSE order 101 seasonal 000 CSS : ok nobs 6 
+n 6 miss FALSE order 000 seasonal 010 CSS-ML : ok nobs 4 
+n 6 miss FALSE order 000 seasonal 010 ML : ok nobs 4 
+n 6 miss FALSE order 000 seasonal 010 CSS : ok nobs 4 
+n 6 miss FALSE order 100 seasonal 010 CSS-ML : ok nobs 4 
+n 6 miss FALSE order 100 seasonal 010 ML : ok nobs 4 
+n 6 miss FALSE order 100 seasonal 010 CSS : ok nobs 4 
+n 6 miss TRUE order 000 seasonal 000 CSS-ML : ok nobs 5 
+n 6 miss TRUE order 000 seasonal 000 ML : ok nobs 5 
+n 6 miss TRUE order 000 seasonal 000 CSS : ok nobs 5 
+n 6 miss TRUE order 100 seasonal 000 CSS-ML : ok nobs 5 
+n 6 miss TRUE order 100 seasonal 000 ML : ok nobs 5 
+n 6 miss TRUE order 100 seasonal 000 CSS : ok nobs 5 
+n 6 miss TRUE order 010 seasonal 000 CSS-ML : ok nobs 4 
+n 6 miss TRUE order 010 seasonal 000 ML : ok nobs 4 
+n 6 miss TRUE order 010 seasonal 000 CSS : ok nobs 4 
+n 6 miss TRUE order 011 seasonal 000 CSS-ML : ok nobs 4 
+n 6 miss TRUE order 011 seasonal 000 ML : ok nobs 4 
+n 6 miss TRUE order 011 seasonal 000 CSS : error: initial value in 'vmmin' is not finite 
+n 6 miss TRUE order 101 seasonal 000 CSS-ML : ok nobs 5 
+n 6 miss TRUE order 101 seasonal 000 ML : ok nobs 5 
+n 6 miss TRUE order 101 seasonal 000 CSS : error: initial value in 'vmmin' is not finite 
+n 6 miss TRUE order 000 seasonal 010 CSS-ML : ok nobs 3 
+n 6 miss TRUE order 000 seasonal 010 ML : ok nobs 3 
+n 6 miss TRUE order 000 seasonal 010 CSS : ok nobs 3 
+n 6 miss TRUE order 100 seasonal 010 CSS-ML : ok nobs 3 
+n 6 miss TRUE order 100 seasonal 010 ML : ok nobs 3 
+n 6 miss TRUE order 100 seasonal 010 CSS : ok nobs 3 

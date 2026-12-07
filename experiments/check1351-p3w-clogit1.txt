@@ -1,0 +1,33 @@
+plain                    exact        coef 1.0722301 0.056718081 n 30
+plain                    approximate  coef 1.0722301 0.056718081 n 30
+x1 NA (row 4)            exact        coef 0.94491184 -0.016405072 n 29
+x1 NA (row 4)            approximate  coef 0.94491184 -0.016405072 n 29
+rows 4 dropped           exact        coef 0.94491184 -0.016405072 n 29
+rows 4 dropped           approximate  coef 0.94491184 -0.016405072 n 29
+y NA (row 4)             exact        coef 0.94491184 -0.016405072 n 29
+y NA (row 4)             approximate  coef 0.94491184 -0.016405072 n 29
+x1 * 1e-300              exact        ERROR NA/NaN/Inf in foreign function call (arg 5)
+x1 * 1e-300              approximate  ERROR infinite argument in coxph.wtest
+x1 * 1e-200              exact        ERROR NA/NaN/Inf in foreign function call (arg 5)
+x1 * 1e-200              approximate  ERROR infinite argument in coxph.wtest
+x1 * 1e-100              exact        coef 1.0722301e+100 0.056718081 n 30
+x1 * 1e-100              approximate  coef 1.0722301e+100 0.056718081 n 30
+x1 * 1e-20               exact        coef 1.0722301e+20 0.056718081 n 30
+x1 * 1e-20               approximate  coef 1.0722301e+20 0.056718081 n 30
+x1 * 1e+20               exact        coef 1.0722301e-20 0.056718081 n 30
+x1 * 1e+20               approximate  coef 1.0722301e-20 0.056718081 n 30
+x1 * 1e+100              exact        coef 1.0722301e-100 0.056718081 n 30
+x1 * 1e+100              approximate  coef 1.0722301e-100 0.056718081 n 30
+x1 * 1e+200              exact        ERROR NA/NaN/Inf in foreign function call (arg 5)
+x1 * 1e+200              approximate  coef 1.0722301e-200 0.056718081 n 30
+x1 * 1e+300              exact        ERROR NA/NaN/Inf in foreign function call (arg 5)
+x1 * 1e+300              approximate  coef 1.0722301e-300 0.056718081 n 30
+Warning messages:
+1: In coxph.fit(X, Y, istrat, offset, init, control, weights = weights,  :
+  Loglik converged before variable  1 ; coefficient may be infinite. 
+2: In coxph.fit(X, Y, istrat, offset, init, control, weights = weights,  :
+  Loglik converged before variable  1 ; coefficient may be infinite. 
+x1 + 1e8                 exact        coef 1.0722301 0.056718084 n 30
+x1 + 1e8                 approximate  coef 1.0722301 0.056718084 n 30
+x1 + 1e300               exact        ERROR NA/NaN/Inf in foreign function call (arg 5)
+x1 + 1e300               approximate  coef NA 0.0016442877 n 30

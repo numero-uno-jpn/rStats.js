@@ -1,0 +1,3125 @@
+{
+  "$comment": [
+    "What the comparisons with R on random and real inputs need not reach (scripts/fuzz-coverage.mjs), each item with its",
+    "reason: R has no counterpart to compare with (beyond the functions that docs/r-functions.md lists as not in R, which",
+    "are not in the list at all), R only fails, or the result rests on a stream of random numbers that R does not have.",
+    "An item without a reason, or naming a function, key, value or axis that is not in the list, is an error.",
+    "  functions  [{ \"fn\": export, \"reason\": ... }]",
+    "  options    [{ \"fn\": export, \"key\": key (nested keys as \"control.maxiter\"), \"reason\": ... }]",
+    "  values     [{ \"fn\": export, \"key\": key, \"value\": value, \"reason\": ... }]",
+    "  axes       [{ \"fn\": export, \"axis\": axis (scripts/fuzz-coverage.mjs AXES), \"reason\": ... }]"
+  ],
+  "functions": [],
+  "options": [
+    {
+      "fn": "glmerPredict",
+      "key": "newoffset",
+      "reason": "rStats.js's own option (the offset of newdata's rows for a fit whose offset was an array, D0565): lme4's predict ignores glmer's offset argument and uses 0 for new rows, which is newoffset's default; the default is compared, and an offset in the formula is read from newdata by both (1.35.1 P3, experiments/fuzz1351-mixed-post.R)"
+    },
+    {
+      "fn": "pbirthday",
+      "key": "exact",
+      "reason": "rStats.js's own option (the exact probability for coincident >= 3, src/distributions/birthday.ts): R's pbirthday has only its approximation, so there is no R value to compare with; the default (R's approximation) is compared (1.35.1 P3, experiments/fuzz1351-distributions-misc.R)"
+    },
+    {
+      "fn": "qbirthday",
+      "key": "exact",
+      "reason": "rStats.js's own option (the exact quantile for coincident >= 3): R's qbirthday has only its approximation; the default is compared (1.35.1 P3, experiments/fuzz1351-distributions-misc.R)"
+    },
+    {
+      "fn": "pivotLonger",
+      "key": "onWarning",
+      "reason": "rStats.js's own option (a callback that receives tidyr's warnings, D0508): tidyr has no such argument; the warnings themselves are compared on fixed cases in test/pivot.test.ts (1.35.1 P3, experiments/fuzz1351-descriptive-pivot.R)"
+    },
+    {
+      "fn": "checkresiduals",
+      "key": "df",
+      "reason": "R's checkresiduals of a residual series ignores df (experiments/check1351-p2f-fcutil-probe2.txt: parameter 3 for df 0 to 4, -1 and 0.5), so random series cannot compare it; rStats.js's df stands for the model R is given, compared on the residuals of models in test/forecastSimple.test.ts (1.35.1 P2h)"
+    },
+    {
+      "fn": "cancor",
+      "key": "tol",
+      "reason": "rStats.js's own tolerance of the rank of x and y: R's cancor(x, y, xcenter, ycenter) has no such argument (R: \"unused argument (tol = ...)\", experiments/fuzz1351-multivariate-basic.R's first run; 1.35.1 P2d)"
+    },
+    {
+      "fn": "ph2single",
+      "key": "nmax",
+      "reason": "rStats.js's own limit of the search: clinfun's ph2single(pu, pa, ep1, ep2, nsoln = 5) has no such argument (its help page, experiments/feat135-diag-ph2single1.txt) and does not return where no design exists"
+    },
+    {
+      "fn": "diagnosticTests",
+      "key": "prevalence",
+      "reason": "rStats.js's own (the predictive values at a given prevalence by Bayes' theorem): epiR's epi.tests(dat, method, digits, conf.level) has no such argument (its help page)"
+    },
+    {
+      "fn": "numDEpi",
+      "key": "failureFlag",
+      "reason": "powerSurvEpi's numDEpi(X1, X2, power, theta, alpha) takes no failure flags (the number of deaths needs no proportion of failures; its help page): rStats.js's EpiPilot type has the field for powerEpi and ssizeEpi"
+    },
+    {
+      "fn": "geeglm",
+      "key": "family.variance",
+      "reason": "the variance function is the quasi family's only, which geepack refuses (\"variance invalid.\": experiments/check1351-p3h-geeprobe1.txt); quasi as a family name is compared in one row (R's error) (1.35.1 P3b/p3h, experiments/fuzz1351-regression-gee.R)"
+    },
+    {
+      "fn": "geePredict",
+      "key": "newoffset",
+      "reason": "R's predict.geeglm takes no newoffset: it is ignored, the offset comes from newdata (experiments/check1351-p3h-geeprobe2.txt) (1.35.1 P3b/p3h, experiments/fuzz1351-regression-gee.R)"
+    },
+    {
+      "fn": "tobit",
+      "key": "df",
+      "reason": "R's tobit has no df (\"unused argument (df = 5)\": experiments/check1351-p3h-tobitprobe1.txt; D0761): parms, R's name, is compared (1.35.1 P3b/p3h, experiments/fuzz1351-regression-tobit.R)"
+    },
+    {
+      "fn": "epiSsequb",
+      "key": "sidedTest",
+      "reason": "epiR's epi.ssequb has no sided.test argument (R: \"unused argument\"): rStats.js's sidedTest has nothing to be compared with (1.35.1 P3v, experiments/fuzz1351-tests-Bss.R)"
+    },
+    {
+      "fn": "epiSsequc",
+      "key": "sidedTest",
+      "reason": "epiR's epi.ssequc has no sided.test argument (R: \"unused argument\"): rStats.js's sidedTest has nothing to be compared with (1.35.1 P3v, experiments/fuzz1351-tests-Bss.R)"
+    },
+    {
+      "fn": "epiSsninfb",
+      "key": "type",
+      "reason": "epiR's epi.ssninfb has no type argument (R: \"unused argument\"): rStats.js's type has nothing to be compared with (1.35.1 P3v, experiments/fuzz1351-tests-Bss.R)"
+    },
+    {
+      "fn": "epiSsninfb",
+      "key": "sidedTest",
+      "reason": "epiR's epi.ssninfb has no sided.test argument (R: \"unused argument\"): rStats.js's sidedTest has nothing to be compared with (1.35.1 P3v, experiments/fuzz1351-tests-Bss.R)"
+    },
+    {
+      "fn": "epiSsninfc",
+      "key": "type",
+      "reason": "epiR's epi.ssninfc has no type argument (R: \"unused argument\"): rStats.js's type has nothing to be compared with (1.35.1 P3v, experiments/fuzz1351-tests-Bss.R)"
+    },
+    {
+      "fn": "epiSsninfc",
+      "key": "sidedTest",
+      "reason": "epiR's epi.ssninfc has no sided.test argument (R: \"unused argument\"): rStats.js's sidedTest has nothing to be compared with (1.35.1 P3v, experiments/fuzz1351-tests-Bss.R)"
+    },
+    {
+      "fn": "epiSssupb",
+      "key": "type",
+      "reason": "epiR's epi.sssupb has no type argument (R: \"unused argument\"): rStats.js's type has nothing to be compared with (1.35.1 P3v, experiments/fuzz1351-tests-Bss.R)"
+    },
+    {
+      "fn": "epiSssupc",
+      "key": "type",
+      "reason": "epiR's epi.sssupc has no type argument (R: \"unused argument\"): rStats.js's type has nothing to be compared with (1.35.1 P3v, experiments/fuzz1351-tests-Bss.R)"
+    }
+  ],
+  "values": [
+    {
+      "fn": "rlm",
+      "key": "init",
+      "value": "ls",
+      "reason": "R's init \"ls\" cannot be written in an experiment: the string \"ls\" names a function that scripts/r-experiment-check.mjs refuses everywhere; \"ls\" is R's default init (MASS's help), so the rows at init's default are its fit (1.35.1 P3b, experiments/fuzz1351-regression-robust.R)"
+    },
+    {
+      "fn": "geeglm",
+      "key": "family.variance",
+      "value": "constant",
+      "reason": "quasi's variance functions: geepack refuses the quasi family (\"variance invalid.\": experiments/check1351-p3h-geeprobe1.txt) (1.35.1 P3b/p3h, experiments/fuzz1351-regression-gee.R)"
+    },
+    {
+      "fn": "geeglm",
+      "key": "family.variance",
+      "value": "mu",
+      "reason": "quasi's variance functions: geepack refuses the quasi family (\"variance invalid.\": experiments/check1351-p3h-geeprobe1.txt) (1.35.1 P3b/p3h, experiments/fuzz1351-regression-gee.R)"
+    },
+    {
+      "fn": "geeglm",
+      "key": "family.variance",
+      "value": "mu(1-mu)",
+      "reason": "quasi's variance functions: geepack refuses the quasi family (\"variance invalid.\": experiments/check1351-p3h-geeprobe1.txt) (1.35.1 P3b/p3h, experiments/fuzz1351-regression-gee.R)"
+    },
+    {
+      "fn": "geeglm",
+      "key": "family.variance",
+      "value": "mu^2",
+      "reason": "quasi's variance functions: geepack refuses the quasi family (\"variance invalid.\": experiments/check1351-p3h-geeprobe1.txt) (1.35.1 P3b/p3h, experiments/fuzz1351-regression-gee.R)"
+    },
+    {
+      "fn": "geeglm",
+      "key": "family.variance",
+      "value": "mu^3",
+      "reason": "quasi's variance functions: geepack refuses the quasi family (\"variance invalid.\": experiments/check1351-p3h-geeprobe1.txt) (1.35.1 P3b/p3h, experiments/fuzz1351-regression-gee.R)"
+    },
+    {
+      "fn": "geeglm",
+      "key": "link",
+      "value": "cauchit",
+      "reason": "geepack refuses the link (\"mean.link invalid.\": experiments/check1351-p3h-geeprobe1.txt, -geeprobe2.txt; 1/mu^2 is inverse.gaussian's, a family geepack refuses) (1.35.1 P3b/p3h, experiments/fuzz1351-regression-gee.R)"
+    },
+    {
+      "fn": "geeglm",
+      "key": "link",
+      "value": "sqrt",
+      "reason": "geepack refuses the link (\"mean.link invalid.\": experiments/check1351-p3h-geeprobe1.txt, -geeprobe2.txt; 1/mu^2 is inverse.gaussian's, a family geepack refuses) (1.35.1 P3b/p3h, experiments/fuzz1351-regression-gee.R)"
+    },
+    {
+      "fn": "geeglm",
+      "key": "link",
+      "value": "1/mu^2",
+      "reason": "geepack refuses the link (\"mean.link invalid.\": experiments/check1351-p3h-geeprobe1.txt, -geeprobe2.txt; 1/mu^2 is inverse.gaussian's, a family geepack refuses) (1.35.1 P3b/p3h, experiments/fuzz1351-regression-gee.R)"
+    },
+    {
+      "fn": "geeglm",
+      "key": "family.link",
+      "value": "cauchit",
+      "reason": "geepack refuses the link (\"mean.link invalid.\": experiments/check1351-p3h-geeprobe1.txt, -geeprobe2.txt; 1/mu^2 is inverse.gaussian's, a family geepack refuses) (1.35.1 P3b/p3h, experiments/fuzz1351-regression-gee.R)"
+    },
+    {
+      "fn": "geeglm",
+      "key": "family.link",
+      "value": "sqrt",
+      "reason": "geepack refuses the link (\"mean.link invalid.\": experiments/check1351-p3h-geeprobe1.txt, -geeprobe2.txt; 1/mu^2 is inverse.gaussian's, a family geepack refuses) (1.35.1 P3b/p3h, experiments/fuzz1351-regression-gee.R)"
+    },
+    {
+      "fn": "geeglm",
+      "key": "family.link",
+      "value": "1/mu^2",
+      "reason": "geepack refuses the link (\"mean.link invalid.\": experiments/check1351-p3h-geeprobe1.txt, -geeprobe2.txt; 1/mu^2 is inverse.gaussian's, a family geepack refuses) (1.35.1 P3b/p3h, experiments/fuzz1351-regression-gee.R)"
+    },
+    {
+      "fn": "geeglm",
+      "key": "family.family",
+      "value": "inverse.gaussian",
+      "reason": "geepack refuses the family (\"variance invalid.\": experiments/check1351-p3h-geeprobe1.txt); compared as a family name (family=inverse.gaussian) in one row, R's error (1.35.1 P3b/p3h, experiments/fuzz1351-regression-gee.R)"
+    },
+    {
+      "fn": "geeglm",
+      "key": "family.family",
+      "value": "quasi",
+      "reason": "geepack refuses the family (\"variance invalid.\": experiments/check1351-p3h-geeprobe1.txt); compared as a family name (family=quasi) in one row, R's error (1.35.1 P3b/p3h, experiments/fuzz1351-regression-gee.R)"
+    },
+    {
+      "fn": "geeglm",
+      "key": "family.family",
+      "value": "quasibinomial",
+      "reason": "geepack refuses the family (\"variance invalid.\": experiments/check1351-p3h-geeprobe1.txt); compared as a family name (family=quasibinomial) in one row, R's error (1.35.1 P3b/p3h, experiments/fuzz1351-regression-gee.R)"
+    },
+    {
+      "fn": "geeglm",
+      "key": "family.family",
+      "value": "quasipoisson",
+      "reason": "geepack refuses the family (\"variance invalid.\": experiments/check1351-p3h-geeprobe1.txt); compared as a family name (family=quasipoisson) in one row, R's error (1.35.1 P3b/p3h, experiments/fuzz1351-regression-gee.R)"
+    },
+    {
+      "fn": "grubbsTest",
+      "key": "type",
+      "value": "11",
+      "reason": "rStats.js has Grubbs' type 10 only (type 11 and 20 are a RangeError, documented in GrubbsTestOptions): nothing to compare with R's two-outlier tests; type 10 and the default are compared (1.35.1 P3n, experiments/fuzz1351-tests-htestAnorm.R)"
+    },
+    {
+      "fn": "grubbsTest",
+      "key": "type",
+      "value": "20",
+      "reason": "rStats.js has Grubbs' type 10 only (type 11 and 20 are a RangeError, documented in GrubbsTestOptions): nothing to compare with R's two-outlier tests; type 10 and the default are compared (1.35.1 P3n, experiments/fuzz1351-tests-htestAnorm.R)"
+    },
+    {
+      "fn": "epiSsequb",
+      "key": "sidedTest",
+      "value": "1",
+      "reason": "epiR's epi.ssequb has no sided.test argument (R: \"unused argument\"): rStats.js's sidedTest has nothing to be compared with (1.35.1 P3v, experiments/fuzz1351-tests-Bss.R)"
+    },
+    {
+      "fn": "epiSsequb",
+      "key": "sidedTest",
+      "value": "2",
+      "reason": "epiR's epi.ssequb has no sided.test argument (R: \"unused argument\"): rStats.js's sidedTest has nothing to be compared with (1.35.1 P3v, experiments/fuzz1351-tests-Bss.R)"
+    },
+    {
+      "fn": "epiSsequc",
+      "key": "sidedTest",
+      "value": "1",
+      "reason": "epiR's epi.ssequc has no sided.test argument (R: \"unused argument\"): rStats.js's sidedTest has nothing to be compared with (1.35.1 P3v, experiments/fuzz1351-tests-Bss.R)"
+    },
+    {
+      "fn": "epiSsequc",
+      "key": "sidedTest",
+      "value": "2",
+      "reason": "epiR's epi.ssequc has no sided.test argument (R: \"unused argument\"): rStats.js's sidedTest has nothing to be compared with (1.35.1 P3v, experiments/fuzz1351-tests-Bss.R)"
+    },
+    {
+      "fn": "epiSsninfb",
+      "key": "type",
+      "value": "equality",
+      "reason": "epiR's epi.ssninfb has no type argument (R: \"unused argument\"): rStats.js's type has nothing to be compared with (1.35.1 P3v, experiments/fuzz1351-tests-Bss.R)"
+    },
+    {
+      "fn": "epiSsninfb",
+      "key": "type",
+      "value": "equivalence",
+      "reason": "epiR's epi.ssninfb has no type argument (R: \"unused argument\"): rStats.js's type has nothing to be compared with (1.35.1 P3v, experiments/fuzz1351-tests-Bss.R)"
+    },
+    {
+      "fn": "epiSsninfb",
+      "key": "sidedTest",
+      "value": "1",
+      "reason": "epiR's epi.ssninfb has no sided.test argument (R: \"unused argument\"): rStats.js's sidedTest has nothing to be compared with (1.35.1 P3v, experiments/fuzz1351-tests-Bss.R)"
+    },
+    {
+      "fn": "epiSsninfb",
+      "key": "sidedTest",
+      "value": "2",
+      "reason": "epiR's epi.ssninfb has no sided.test argument (R: \"unused argument\"): rStats.js's sidedTest has nothing to be compared with (1.35.1 P3v, experiments/fuzz1351-tests-Bss.R)"
+    },
+    {
+      "fn": "epiSsninfc",
+      "key": "type",
+      "value": "equality",
+      "reason": "epiR's epi.ssninfc has no type argument (R: \"unused argument\"): rStats.js's type has nothing to be compared with (1.35.1 P3v, experiments/fuzz1351-tests-Bss.R)"
+    },
+    {
+      "fn": "epiSsninfc",
+      "key": "type",
+      "value": "equivalence",
+      "reason": "epiR's epi.ssninfc has no type argument (R: \"unused argument\"): rStats.js's type has nothing to be compared with (1.35.1 P3v, experiments/fuzz1351-tests-Bss.R)"
+    },
+    {
+      "fn": "epiSsninfc",
+      "key": "sidedTest",
+      "value": "1",
+      "reason": "epiR's epi.ssninfc has no sided.test argument (R: \"unused argument\"): rStats.js's sidedTest has nothing to be compared with (1.35.1 P3v, experiments/fuzz1351-tests-Bss.R)"
+    },
+    {
+      "fn": "epiSsninfc",
+      "key": "sidedTest",
+      "value": "2",
+      "reason": "epiR's epi.ssninfc has no sided.test argument (R: \"unused argument\"): rStats.js's sidedTest has nothing to be compared with (1.35.1 P3v, experiments/fuzz1351-tests-Bss.R)"
+    },
+    {
+      "fn": "epiSssupb",
+      "key": "type",
+      "value": "equality",
+      "reason": "epiR's epi.sssupb has no type argument (R: \"unused argument\"): rStats.js's type has nothing to be compared with (1.35.1 P3v, experiments/fuzz1351-tests-Bss.R)"
+    },
+    {
+      "fn": "epiSssupb",
+      "key": "type",
+      "value": "equivalence",
+      "reason": "epiR's epi.sssupb has no type argument (R: \"unused argument\"): rStats.js's type has nothing to be compared with (1.35.1 P3v, experiments/fuzz1351-tests-Bss.R)"
+    },
+    {
+      "fn": "epiSssupc",
+      "key": "type",
+      "value": "equality",
+      "reason": "epiR's epi.sssupc has no type argument (R: \"unused argument\"): rStats.js's type has nothing to be compared with (1.35.1 P3v, experiments/fuzz1351-tests-Bss.R)"
+    },
+    {
+      "fn": "epiSssupc",
+      "key": "type",
+      "value": "equivalence",
+      "reason": "epiR's epi.sssupc has no type argument (R: \"unused argument\"): rStats.js's type has nothing to be compared with (1.35.1 P3v, experiments/fuzz1351-tests-Bss.R)"
+    }
+  ],
+  "axes": [
+    {
+      "fn": "ciCoords",
+      "axis": "constant",
+      "reason": "pROC's ci.coords runs out of 1.2 GB (exit 137, x86_64 R in the reference image) on a constant predictor, at the best threshold and at given thresholds (1.35.1 P1, experiments/check1351-p1-log.md): R gives nothing to compare with"
+    },
+    {
+      "fn": "mle",
+      "axis": "na",
+      "reason": "the likelihood is the user's function: a missing value in its data makes it NA (rStats.js NaN) at every point, where R's optim and rStats.js's both stop at the start (\"initial value in 'vmmin' is not finite\", \"non-finite finite-difference value\"); the first run of experiments/fuzz1351-regression-mle.R had it on half its rows, all errors (1.35.1 P3, p3k)"
+    },
+    {
+      "fn": "mleSummary",
+      "axis": "na",
+      "reason": "the likelihood is the user's function: a missing value in its data makes it NA (rStats.js NaN) at every point, where R's optim and rStats.js's both stop at the start (\"initial value in 'vmmin' is not finite\", \"non-finite finite-difference value\"); the first run of experiments/fuzz1351-regression-mle.R had it on half its rows, all errors (1.35.1 P3, p3k)"
+    },
+    {
+      "fn": "mleConfint",
+      "axis": "na",
+      "reason": "the likelihood is the user's function: a missing value in its data makes it NA (rStats.js NaN) at every point, where R's optim and rStats.js's both stop at the start (\"initial value in 'vmmin' is not finite\", \"non-finite finite-difference value\"); the first run of experiments/fuzz1351-regression-mle.R had it on half its rows, all errors (1.35.1 P3, p3k)"
+    },
+    {
+      "fn": "mleProfile",
+      "axis": "na",
+      "reason": "the likelihood is the user's function: a missing value in its data makes it NA (rStats.js NaN) at every point, where R's optim and rStats.js's both stop at the start (\"initial value in 'vmmin' is not finite\", \"non-finite finite-difference value\"); the first run of experiments/fuzz1351-regression-mle.R had it on half its rows, all errors (1.35.1 P3, p3k)"
+    },
+    {
+      "fn": "glmnet",
+      "axis": "na",
+      "reason": "glmnet refuses a missing value in x (R: \"x has missing values; consider using makeX() to impute them\"; rStats.js throws too): the first run of experiments/fuzz1351-regression-glmnet.R had it on half its rows of glmnet and cv.glmnet, every one an error, which hid the other factors of those rows (1.35.1 P3, p3l)"
+    },
+    {
+      "fn": "cvGlmnet",
+      "axis": "na",
+      "reason": "glmnet refuses a missing value in x (R: \"x has missing values; consider using makeX() to impute them\"; rStats.js throws too): the first run of experiments/fuzz1351-regression-glmnet.R had it on half its rows of glmnet and cv.glmnet, every one an error, which hid the other factors of those rows (1.35.1 P3, p3l)"
+    },
+    {
+      "fn": "glmnetCoef",
+      "axis": "na",
+      "reason": "glmnet refuses a missing value in x (R: \"x has missing values; consider using makeX() to impute them\"; rStats.js throws too): the first run of experiments/fuzz1351-regression-glmnet.R had it on half its rows of glmnet and cv.glmnet, every one an error, which hid the other factors of those rows (1.35.1 P3, p3l)"
+    },
+    {
+      "fn": "glmnetPredict",
+      "axis": "na",
+      "reason": "glmnet refuses a missing value in x (R: \"x has missing values; consider using makeX() to impute them\"; rStats.js throws too): the first run of experiments/fuzz1351-regression-glmnet.R had it on half its rows of glmnet and cv.glmnet, every one an error, which hid the other factors of those rows (1.35.1 P3, p3l)"
+    }
+  ],
+  "combos": [
+    {
+      "fn": "ph2single",
+      "levels": {
+        "nmax": "*",
+        "nsoln": "*"
+      },
+      "reason": "nmax is rStats.js's own (exempt above): its pairs with nsoln have nothing in R to compare with"
+    },
+    {
+      "fn": "diagnosticTests",
+      "levels": {
+        "prevalence": "*",
+        "method": "*"
+      },
+      "reason": "prevalence is rStats.js's own (exempt above)"
+    },
+    {
+      "fn": "diagnosticTests",
+      "levels": {
+        "prevalence": "*",
+        "confLevel": "*"
+      },
+      "reason": "prevalence is rStats.js's own (exempt above)"
+    },
+    {
+      "fn": "numDEpi",
+      "levels": {
+        "failureFlag": "*",
+        "x1": "*"
+      },
+      "reason": "failureFlag is not numDEpi's in R (exempt above)"
+    },
+    {
+      "fn": "numDEpi",
+      "levels": {
+        "failureFlag": "*",
+        "x2": "*"
+      },
+      "reason": "failureFlag is not numDEpi's in R (exempt above)"
+    },
+    {
+      "fn": "numDEpi",
+      "levels": {
+        "failureFlag": "*",
+        "alpha": "*"
+      },
+      "reason": "failureFlag is not numDEpi's in R (exempt above)"
+    },
+    {
+      "fn": "robustRma",
+      "levels": {
+        "clubSandwich": "true",
+        "adjust": "*"
+      },
+      "reason": "clubSandwich: true needs the clubSandwich package, which the reference image lacks (rStats.js computes CR2 itself, CHANGELOG 1.35.0; checked against its formulas in test/metafor135.test.ts): metafor's robust(clubSandwich = TRUE) gives nothing to compare with (1.35.1 P1 part 3)"
+    },
+    {
+      "fn": "robustRma",
+      "levels": {
+        "clubSandwich": "true",
+        "@na": "*"
+      },
+      "reason": "clubSandwich: true needs the clubSandwich package, which the reference image lacks (rStats.js computes CR2 itself, CHANGELOG 1.35.0; checked against its formulas in test/metafor135.test.ts): metafor's robust(clubSandwich = TRUE) gives nothing to compare with (1.35.1 P1 part 3)"
+    },
+    {
+      "fn": "robustRma",
+      "levels": {
+        "clubSandwich": "true",
+        "@ties": "*"
+      },
+      "reason": "clubSandwich: true needs the clubSandwich package, which the reference image lacks (rStats.js computes CR2 itself, CHANGELOG 1.35.0; checked against its formulas in test/metafor135.test.ts): metafor's robust(clubSandwich = TRUE) gives nothing to compare with (1.35.1 P1 part 3)"
+    },
+    {
+      "fn": "robustRma",
+      "levels": {
+        "clubSandwich": "true",
+        "@constant": "*"
+      },
+      "reason": "clubSandwich: true needs the clubSandwich package, which the reference image lacks (rStats.js computes CR2 itself, CHANGELOG 1.35.0; checked against its formulas in test/metafor135.test.ts): metafor's robust(clubSandwich = TRUE) gives nothing to compare with (1.35.1 P1 part 3)"
+    },
+    {
+      "fn": "robustRma",
+      "levels": {
+        "clubSandwich": "true",
+        "@smallN": "*"
+      },
+      "reason": "clubSandwich: true needs the clubSandwich package, which the reference image lacks (rStats.js computes CR2 itself, CHANGELOG 1.35.0; checked against its formulas in test/metafor135.test.ts): metafor's robust(clubSandwich = TRUE) gives nothing to compare with (1.35.1 P1 part 3)"
+    },
+    {
+      "fn": "robustRma",
+      "levels": {
+        "clubSandwich": "true",
+        "@largeN": "*"
+      },
+      "reason": "clubSandwich: true needs the clubSandwich package, which the reference image lacks (rStats.js computes CR2 itself, CHANGELOG 1.35.0; checked against its formulas in test/metafor135.test.ts): metafor's robust(clubSandwich = TRUE) gives nothing to compare with (1.35.1 P1 part 3)"
+    },
+    {
+      "fn": "robustRma",
+      "levels": {
+        "clubSandwich": "true",
+        "@scaleHuge": "*"
+      },
+      "reason": "clubSandwich: true needs the clubSandwich package, which the reference image lacks (rStats.js computes CR2 itself, CHANGELOG 1.35.0; checked against its formulas in test/metafor135.test.ts): metafor's robust(clubSandwich = TRUE) gives nothing to compare with (1.35.1 P1 part 3)"
+    },
+    {
+      "fn": "robustRma",
+      "levels": {
+        "clubSandwich": "true",
+        "@scaleTiny": "*"
+      },
+      "reason": "clubSandwich: true needs the clubSandwich package, which the reference image lacks (rStats.js computes CR2 itself, CHANGELOG 1.35.0; checked against its formulas in test/metafor135.test.ts): metafor's robust(clubSandwich = TRUE) gives nothing to compare with (1.35.1 P1 part 3)"
+    },
+    {
+      "fn": "robustRma",
+      "levels": {
+        "clubSandwich": "true",
+        "@pow2": "*"
+      },
+      "reason": "clubSandwich: true needs the clubSandwich package, which the reference image lacks (rStats.js computes CR2 itself, CHANGELOG 1.35.0; checked against its formulas in test/metafor135.test.ts): metafor's robust(clubSandwich = TRUE) gives nothing to compare with (1.35.1 P1 part 3)"
+    },
+    {
+      "fn": "robustRma",
+      "levels": {
+        "clubSandwich": "true",
+        "@offset": "*"
+      },
+      "reason": "clubSandwich: true needs the clubSandwich package, which the reference image lacks (rStats.js computes CR2 itself, CHANGELOG 1.35.0; checked against its formulas in test/metafor135.test.ts): metafor's robust(clubSandwich = TRUE) gives nothing to compare with (1.35.1 P1 part 3)"
+    },
+    {
+      "fn": "robustRma",
+      "levels": {
+        "clubSandwich": "true",
+        "@outlier": "*"
+      },
+      "reason": "clubSandwich: true needs the clubSandwich package, which the reference image lacks (rStats.js computes CR2 itself, CHANGELOG 1.35.0; checked against its formulas in test/metafor135.test.ts): metafor's robust(clubSandwich = TRUE) gives nothing to compare with (1.35.1 P1 part 3)"
+    },
+    {
+      "fn": "robustRma",
+      "levels": {
+        "clubSandwich": "true",
+        "@optionsCombined": "*"
+      },
+      "reason": "clubSandwich: true needs the clubSandwich package, which the reference image lacks (rStats.js computes CR2 itself, CHANGELOG 1.35.0; checked against its formulas in test/metafor135.test.ts): metafor's robust(clubSandwich = TRUE) gives nothing to compare with (1.35.1 P1 part 3)"
+    },
+    {
+      "fn": "confintLmer",
+      "levels": {
+        "method": "boot",
+        "nsim": "default"
+      },
+      "reason": "R's default nsim (500 refits) with method \"boot\" takes minutes per case in the emulated x86_64 R of the reference image, so the arrays of experiments/fuzz1351-mixed-new.R forbid it and one case outside them (confint.lmer, method \"boot\", seed 5, nsim left out) compares it; its combinations with the other factors are not run (the refits are those of a given nsim)"
+    },
+    {
+      "fn": "confintGlmer",
+      "levels": {
+        "method": "boot",
+        "nsim": "default"
+      },
+      "reason": "R's default nsim (500 refits) with method \"boot\" takes minutes per case in the emulated x86_64 R of the reference image, so the arrays of experiments/fuzz1351-mixed-new.R forbid it and one case outside them (confint.lmer, method \"boot\", seed 5, nsim left out) compares it; its combinations with the other factors are not run (the refits are those of a given nsim)"
+    },
+    {
+      "fn": "simulateGlmer",
+      "levels": {
+        "newparams.sigma": "0",
+        "nsim": "*"
+      },
+      "reason": "newparams' sigma of a binomial or poisson glmer (no dispersion): lme4's simulate refuses it, and so does rStats.js (experiments/check1351-p1-emmixed-log.md); the glmer fits of experiments/fuzz1351-mixed-new.R are binomial and poisson, so R gives nothing but that error to compare with (one case outside the arrays compares it)"
+    },
+    {
+      "fn": "simulateGlmer",
+      "levels": {
+        "newparams.sigma": "0",
+        "seed": "*"
+      },
+      "reason": "newparams' sigma of a binomial or poisson glmer (no dispersion): lme4's simulate refuses it, and so does rStats.js (experiments/check1351-p1-emmixed-log.md); the glmer fits of experiments/fuzz1351-mixed-new.R are binomial and poisson, so R gives nothing but that error to compare with (one case outside the arrays compares it)"
+    },
+    {
+      "fn": "simulateGlmer",
+      "levels": {
+        "newparams.sigma": "0",
+        "useU": "*"
+      },
+      "reason": "newparams' sigma of a binomial or poisson glmer (no dispersion): lme4's simulate refuses it, and so does rStats.js (experiments/check1351-p1-emmixed-log.md); the glmer fits of experiments/fuzz1351-mixed-new.R are binomial and poisson, so R gives nothing but that error to compare with (one case outside the arrays compares it)"
+    },
+    {
+      "fn": "simulateGlmer",
+      "levels": {
+        "newparams.sigma": "0",
+        "reForm": "*"
+      },
+      "reason": "newparams' sigma of a binomial or poisson glmer (no dispersion): lme4's simulate refuses it, and so does rStats.js (experiments/check1351-p1-emmixed-log.md); the glmer fits of experiments/fuzz1351-mixed-new.R are binomial and poisson, so R gives nothing but that error to compare with (one case outside the arrays compares it)"
+    },
+    {
+      "fn": "simulateGlmer",
+      "levels": {
+        "newparams.sigma": "0",
+        "newdata": "*"
+      },
+      "reason": "newparams' sigma of a binomial or poisson glmer (no dispersion): lme4's simulate refuses it, and so does rStats.js (experiments/check1351-p1-emmixed-log.md); the glmer fits of experiments/fuzz1351-mixed-new.R are binomial and poisson, so R gives nothing but that error to compare with (one case outside the arrays compares it)"
+    },
+    {
+      "fn": "simulateGlmer",
+      "levels": {
+        "newparams.sigma": "0",
+        "allowNewLevels": "*"
+      },
+      "reason": "newparams' sigma of a binomial or poisson glmer (no dispersion): lme4's simulate refuses it, and so does rStats.js (experiments/check1351-p1-emmixed-log.md); the glmer fits of experiments/fuzz1351-mixed-new.R are binomial and poisson, so R gives nothing but that error to compare with (one case outside the arrays compares it)"
+    },
+    {
+      "fn": "simulateGlmer",
+      "levels": {
+        "newparams.sigma": "0",
+        "newparams.theta": "*"
+      },
+      "reason": "newparams' sigma of a binomial or poisson glmer (no dispersion): lme4's simulate refuses it, and so does rStats.js (experiments/check1351-p1-emmixed-log.md); the glmer fits of experiments/fuzz1351-mixed-new.R are binomial and poisson, so R gives nothing but that error to compare with (one case outside the arrays compares it)"
+    },
+    {
+      "fn": "simulateGlmer",
+      "levels": {
+        "newparams.sigma": "0",
+        "newparams.beta": "*"
+      },
+      "reason": "newparams' sigma of a binomial or poisson glmer (no dispersion): lme4's simulate refuses it, and so does rStats.js (experiments/check1351-p1-emmixed-log.md); the glmer fits of experiments/fuzz1351-mixed-new.R are binomial and poisson, so R gives nothing but that error to compare with (one case outside the arrays compares it)"
+    },
+    {
+      "fn": "simulateGlmer",
+      "levels": {
+        "newparams.sigma": "0",
+        "@na": "*"
+      },
+      "reason": "newparams' sigma of a binomial or poisson glmer (no dispersion): lme4's simulate refuses it, and so does rStats.js (experiments/check1351-p1-emmixed-log.md); the glmer fits of experiments/fuzz1351-mixed-new.R are binomial and poisson, so R gives nothing but that error to compare with (one case outside the arrays compares it)"
+    },
+    {
+      "fn": "simulateGlmer",
+      "levels": {
+        "newparams.sigma": "0",
+        "@ties": "*"
+      },
+      "reason": "newparams' sigma of a binomial or poisson glmer (no dispersion): lme4's simulate refuses it, and so does rStats.js (experiments/check1351-p1-emmixed-log.md); the glmer fits of experiments/fuzz1351-mixed-new.R are binomial and poisson, so R gives nothing but that error to compare with (one case outside the arrays compares it)"
+    },
+    {
+      "fn": "simulateGlmer",
+      "levels": {
+        "newparams.sigma": "0",
+        "@constant": "*"
+      },
+      "reason": "newparams' sigma of a binomial or poisson glmer (no dispersion): lme4's simulate refuses it, and so does rStats.js (experiments/check1351-p1-emmixed-log.md); the glmer fits of experiments/fuzz1351-mixed-new.R are binomial and poisson, so R gives nothing but that error to compare with (one case outside the arrays compares it)"
+    },
+    {
+      "fn": "simulateGlmer",
+      "levels": {
+        "newparams.sigma": "0",
+        "@single": "*"
+      },
+      "reason": "newparams' sigma of a binomial or poisson glmer (no dispersion): lme4's simulate refuses it, and so does rStats.js (experiments/check1351-p1-emmixed-log.md); the glmer fits of experiments/fuzz1351-mixed-new.R are binomial and poisson, so R gives nothing but that error to compare with (one case outside the arrays compares it)"
+    },
+    {
+      "fn": "simulateGlmer",
+      "levels": {
+        "newparams.sigma": "0",
+        "@smallN": "*"
+      },
+      "reason": "newparams' sigma of a binomial or poisson glmer (no dispersion): lme4's simulate refuses it, and so does rStats.js (experiments/check1351-p1-emmixed-log.md); the glmer fits of experiments/fuzz1351-mixed-new.R are binomial and poisson, so R gives nothing but that error to compare with (one case outside the arrays compares it)"
+    },
+    {
+      "fn": "simulateGlmer",
+      "levels": {
+        "newparams.sigma": "0",
+        "@largeN": "*"
+      },
+      "reason": "newparams' sigma of a binomial or poisson glmer (no dispersion): lme4's simulate refuses it, and so does rStats.js (experiments/check1351-p1-emmixed-log.md); the glmer fits of experiments/fuzz1351-mixed-new.R are binomial and poisson, so R gives nothing but that error to compare with (one case outside the arrays compares it)"
+    },
+    {
+      "fn": "simulateGlmer",
+      "levels": {
+        "newparams.sigma": "0",
+        "@scaleHuge": "*"
+      },
+      "reason": "newparams' sigma of a binomial or poisson glmer (no dispersion): lme4's simulate refuses it, and so does rStats.js (experiments/check1351-p1-emmixed-log.md); the glmer fits of experiments/fuzz1351-mixed-new.R are binomial and poisson, so R gives nothing but that error to compare with (one case outside the arrays compares it)"
+    },
+    {
+      "fn": "simulateGlmer",
+      "levels": {
+        "newparams.sigma": "0",
+        "@scaleTiny": "*"
+      },
+      "reason": "newparams' sigma of a binomial or poisson glmer (no dispersion): lme4's simulate refuses it, and so does rStats.js (experiments/check1351-p1-emmixed-log.md); the glmer fits of experiments/fuzz1351-mixed-new.R are binomial and poisson, so R gives nothing but that error to compare with (one case outside the arrays compares it)"
+    },
+    {
+      "fn": "simulateGlmer",
+      "levels": {
+        "newparams.sigma": "0",
+        "@pow2": "*"
+      },
+      "reason": "newparams' sigma of a binomial or poisson glmer (no dispersion): lme4's simulate refuses it, and so does rStats.js (experiments/check1351-p1-emmixed-log.md); the glmer fits of experiments/fuzz1351-mixed-new.R are binomial and poisson, so R gives nothing but that error to compare with (one case outside the arrays compares it)"
+    },
+    {
+      "fn": "simulateGlmer",
+      "levels": {
+        "newparams.sigma": "0",
+        "@offset": "*"
+      },
+      "reason": "newparams' sigma of a binomial or poisson glmer (no dispersion): lme4's simulate refuses it, and so does rStats.js (experiments/check1351-p1-emmixed-log.md); the glmer fits of experiments/fuzz1351-mixed-new.R are binomial and poisson, so R gives nothing but that error to compare with (one case outside the arrays compares it)"
+    },
+    {
+      "fn": "simulateGlmer",
+      "levels": {
+        "newparams.sigma": "0",
+        "@outlier": "*"
+      },
+      "reason": "newparams' sigma of a binomial or poisson glmer (no dispersion): lme4's simulate refuses it, and so does rStats.js (experiments/check1351-p1-emmixed-log.md); the glmer fits of experiments/fuzz1351-mixed-new.R are binomial and poisson, so R gives nothing but that error to compare with (one case outside the arrays compares it)"
+    },
+    {
+      "fn": "simulateGlmer",
+      "levels": {
+        "newparams.sigma": "0",
+        "@optionsCombined": "*"
+      },
+      "reason": "newparams' sigma of a binomial or poisson glmer (no dispersion): lme4's simulate refuses it, and so does rStats.js (experiments/check1351-p1-emmixed-log.md); the glmer fits of experiments/fuzz1351-mixed-new.R are binomial and poisson, so R gives nothing but that error to compare with (one case outside the arrays compares it)"
+    },
+    {
+      "fn": "simulateGlmer",
+      "levels": {
+        "newparams.sigma": "(0,1)",
+        "nsim": "*"
+      },
+      "reason": "newparams' sigma of a binomial or poisson glmer (no dispersion): lme4's simulate refuses it, and so does rStats.js (experiments/check1351-p1-emmixed-log.md); the glmer fits of experiments/fuzz1351-mixed-new.R are binomial and poisson, so R gives nothing but that error to compare with (one case outside the arrays compares it)"
+    },
+    {
+      "fn": "simulateGlmer",
+      "levels": {
+        "newparams.sigma": "(0,1)",
+        "seed": "*"
+      },
+      "reason": "newparams' sigma of a binomial or poisson glmer (no dispersion): lme4's simulate refuses it, and so does rStats.js (experiments/check1351-p1-emmixed-log.md); the glmer fits of experiments/fuzz1351-mixed-new.R are binomial and poisson, so R gives nothing but that error to compare with (one case outside the arrays compares it)"
+    },
+    {
+      "fn": "simulateGlmer",
+      "levels": {
+        "newparams.sigma": "(0,1)",
+        "useU": "*"
+      },
+      "reason": "newparams' sigma of a binomial or poisson glmer (no dispersion): lme4's simulate refuses it, and so does rStats.js (experiments/check1351-p1-emmixed-log.md); the glmer fits of experiments/fuzz1351-mixed-new.R are binomial and poisson, so R gives nothing but that error to compare with (one case outside the arrays compares it)"
+    },
+    {
+      "fn": "simulateGlmer",
+      "levels": {
+        "newparams.sigma": "(0,1)",
+        "reForm": "*"
+      },
+      "reason": "newparams' sigma of a binomial or poisson glmer (no dispersion): lme4's simulate refuses it, and so does rStats.js (experiments/check1351-p1-emmixed-log.md); the glmer fits of experiments/fuzz1351-mixed-new.R are binomial and poisson, so R gives nothing but that error to compare with (one case outside the arrays compares it)"
+    },
+    {
+      "fn": "simulateGlmer",
+      "levels": {
+        "newparams.sigma": "(0,1)",
+        "newdata": "*"
+      },
+      "reason": "newparams' sigma of a binomial or poisson glmer (no dispersion): lme4's simulate refuses it, and so does rStats.js (experiments/check1351-p1-emmixed-log.md); the glmer fits of experiments/fuzz1351-mixed-new.R are binomial and poisson, so R gives nothing but that error to compare with (one case outside the arrays compares it)"
+    },
+    {
+      "fn": "simulateGlmer",
+      "levels": {
+        "newparams.sigma": "(0,1)",
+        "allowNewLevels": "*"
+      },
+      "reason": "newparams' sigma of a binomial or poisson glmer (no dispersion): lme4's simulate refuses it, and so does rStats.js (experiments/check1351-p1-emmixed-log.md); the glmer fits of experiments/fuzz1351-mixed-new.R are binomial and poisson, so R gives nothing but that error to compare with (one case outside the arrays compares it)"
+    },
+    {
+      "fn": "simulateGlmer",
+      "levels": {
+        "newparams.sigma": "(0,1)",
+        "newparams.theta": "*"
+      },
+      "reason": "newparams' sigma of a binomial or poisson glmer (no dispersion): lme4's simulate refuses it, and so does rStats.js (experiments/check1351-p1-emmixed-log.md); the glmer fits of experiments/fuzz1351-mixed-new.R are binomial and poisson, so R gives nothing but that error to compare with (one case outside the arrays compares it)"
+    },
+    {
+      "fn": "simulateGlmer",
+      "levels": {
+        "newparams.sigma": "(0,1)",
+        "newparams.beta": "*"
+      },
+      "reason": "newparams' sigma of a binomial or poisson glmer (no dispersion): lme4's simulate refuses it, and so does rStats.js (experiments/check1351-p1-emmixed-log.md); the glmer fits of experiments/fuzz1351-mixed-new.R are binomial and poisson, so R gives nothing but that error to compare with (one case outside the arrays compares it)"
+    },
+    {
+      "fn": "simulateGlmer",
+      "levels": {
+        "newparams.sigma": "(0,1)",
+        "@na": "*"
+      },
+      "reason": "newparams' sigma of a binomial or poisson glmer (no dispersion): lme4's simulate refuses it, and so does rStats.js (experiments/check1351-p1-emmixed-log.md); the glmer fits of experiments/fuzz1351-mixed-new.R are binomial and poisson, so R gives nothing but that error to compare with (one case outside the arrays compares it)"
+    },
+    {
+      "fn": "simulateGlmer",
+      "levels": {
+        "newparams.sigma": "(0,1)",
+        "@ties": "*"
+      },
+      "reason": "newparams' sigma of a binomial or poisson glmer (no dispersion): lme4's simulate refuses it, and so does rStats.js (experiments/check1351-p1-emmixed-log.md); the glmer fits of experiments/fuzz1351-mixed-new.R are binomial and poisson, so R gives nothing but that error to compare with (one case outside the arrays compares it)"
+    },
+    {
+      "fn": "simulateGlmer",
+      "levels": {
+        "newparams.sigma": "(0,1)",
+        "@constant": "*"
+      },
+      "reason": "newparams' sigma of a binomial or poisson glmer (no dispersion): lme4's simulate refuses it, and so does rStats.js (experiments/check1351-p1-emmixed-log.md); the glmer fits of experiments/fuzz1351-mixed-new.R are binomial and poisson, so R gives nothing but that error to compare with (one case outside the arrays compares it)"
+    },
+    {
+      "fn": "simulateGlmer",
+      "levels": {
+        "newparams.sigma": "(0,1)",
+        "@single": "*"
+      },
+      "reason": "newparams' sigma of a binomial or poisson glmer (no dispersion): lme4's simulate refuses it, and so does rStats.js (experiments/check1351-p1-emmixed-log.md); the glmer fits of experiments/fuzz1351-mixed-new.R are binomial and poisson, so R gives nothing but that error to compare with (one case outside the arrays compares it)"
+    },
+    {
+      "fn": "simulateGlmer",
+      "levels": {
+        "newparams.sigma": "(0,1)",
+        "@smallN": "*"
+      },
+      "reason": "newparams' sigma of a binomial or poisson glmer (no dispersion): lme4's simulate refuses it, and so does rStats.js (experiments/check1351-p1-emmixed-log.md); the glmer fits of experiments/fuzz1351-mixed-new.R are binomial and poisson, so R gives nothing but that error to compare with (one case outside the arrays compares it)"
+    },
+    {
+      "fn": "simulateGlmer",
+      "levels": {
+        "newparams.sigma": "(0,1)",
+        "@largeN": "*"
+      },
+      "reason": "newparams' sigma of a binomial or poisson glmer (no dispersion): lme4's simulate refuses it, and so does rStats.js (experiments/check1351-p1-emmixed-log.md); the glmer fits of experiments/fuzz1351-mixed-new.R are binomial and poisson, so R gives nothing but that error to compare with (one case outside the arrays compares it)"
+    },
+    {
+      "fn": "simulateGlmer",
+      "levels": {
+        "newparams.sigma": "(0,1)",
+        "@scaleHuge": "*"
+      },
+      "reason": "newparams' sigma of a binomial or poisson glmer (no dispersion): lme4's simulate refuses it, and so does rStats.js (experiments/check1351-p1-emmixed-log.md); the glmer fits of experiments/fuzz1351-mixed-new.R are binomial and poisson, so R gives nothing but that error to compare with (one case outside the arrays compares it)"
+    },
+    {
+      "fn": "simulateGlmer",
+      "levels": {
+        "newparams.sigma": "(0,1)",
+        "@scaleTiny": "*"
+      },
+      "reason": "newparams' sigma of a binomial or poisson glmer (no dispersion): lme4's simulate refuses it, and so does rStats.js (experiments/check1351-p1-emmixed-log.md); the glmer fits of experiments/fuzz1351-mixed-new.R are binomial and poisson, so R gives nothing but that error to compare with (one case outside the arrays compares it)"
+    },
+    {
+      "fn": "simulateGlmer",
+      "levels": {
+        "newparams.sigma": "(0,1)",
+        "@pow2": "*"
+      },
+      "reason": "newparams' sigma of a binomial or poisson glmer (no dispersion): lme4's simulate refuses it, and so does rStats.js (experiments/check1351-p1-emmixed-log.md); the glmer fits of experiments/fuzz1351-mixed-new.R are binomial and poisson, so R gives nothing but that error to compare with (one case outside the arrays compares it)"
+    },
+    {
+      "fn": "simulateGlmer",
+      "levels": {
+        "newparams.sigma": "(0,1)",
+        "@offset": "*"
+      },
+      "reason": "newparams' sigma of a binomial or poisson glmer (no dispersion): lme4's simulate refuses it, and so does rStats.js (experiments/check1351-p1-emmixed-log.md); the glmer fits of experiments/fuzz1351-mixed-new.R are binomial and poisson, so R gives nothing but that error to compare with (one case outside the arrays compares it)"
+    },
+    {
+      "fn": "simulateGlmer",
+      "levels": {
+        "newparams.sigma": "(0,1)",
+        "@outlier": "*"
+      },
+      "reason": "newparams' sigma of a binomial or poisson glmer (no dispersion): lme4's simulate refuses it, and so does rStats.js (experiments/check1351-p1-emmixed-log.md); the glmer fits of experiments/fuzz1351-mixed-new.R are binomial and poisson, so R gives nothing but that error to compare with (one case outside the arrays compares it)"
+    },
+    {
+      "fn": "simulateGlmer",
+      "levels": {
+        "newparams.sigma": "(0,1)",
+        "@optionsCombined": "*"
+      },
+      "reason": "newparams' sigma of a binomial or poisson glmer (no dispersion): lme4's simulate refuses it, and so does rStats.js (experiments/check1351-p1-emmixed-log.md); the glmer fits of experiments/fuzz1351-mixed-new.R are binomial and poisson, so R gives nothing but that error to compare with (one case outside the arrays compares it)"
+    },
+    {
+      "fn": "simulateGlmer",
+      "levels": {
+        "newparams.sigma": ">=1",
+        "nsim": "*"
+      },
+      "reason": "newparams' sigma of a binomial or poisson glmer (no dispersion): lme4's simulate refuses it, and so does rStats.js (experiments/check1351-p1-emmixed-log.md); the glmer fits of experiments/fuzz1351-mixed-new.R are binomial and poisson, so R gives nothing but that error to compare with (one case outside the arrays compares it)"
+    },
+    {
+      "fn": "simulateGlmer",
+      "levels": {
+        "newparams.sigma": ">=1",
+        "seed": "*"
+      },
+      "reason": "newparams' sigma of a binomial or poisson glmer (no dispersion): lme4's simulate refuses it, and so does rStats.js (experiments/check1351-p1-emmixed-log.md); the glmer fits of experiments/fuzz1351-mixed-new.R are binomial and poisson, so R gives nothing but that error to compare with (one case outside the arrays compares it)"
+    },
+    {
+      "fn": "simulateGlmer",
+      "levels": {
+        "newparams.sigma": ">=1",
+        "useU": "*"
+      },
+      "reason": "newparams' sigma of a binomial or poisson glmer (no dispersion): lme4's simulate refuses it, and so does rStats.js (experiments/check1351-p1-emmixed-log.md); the glmer fits of experiments/fuzz1351-mixed-new.R are binomial and poisson, so R gives nothing but that error to compare with (one case outside the arrays compares it)"
+    },
+    {
+      "fn": "simulateGlmer",
+      "levels": {
+        "newparams.sigma": ">=1",
+        "reForm": "*"
+      },
+      "reason": "newparams' sigma of a binomial or poisson glmer (no dispersion): lme4's simulate refuses it, and so does rStats.js (experiments/check1351-p1-emmixed-log.md); the glmer fits of experiments/fuzz1351-mixed-new.R are binomial and poisson, so R gives nothing but that error to compare with (one case outside the arrays compares it)"
+    },
+    {
+      "fn": "simulateGlmer",
+      "levels": {
+        "newparams.sigma": ">=1",
+        "newdata": "*"
+      },
+      "reason": "newparams' sigma of a binomial or poisson glmer (no dispersion): lme4's simulate refuses it, and so does rStats.js (experiments/check1351-p1-emmixed-log.md); the glmer fits of experiments/fuzz1351-mixed-new.R are binomial and poisson, so R gives nothing but that error to compare with (one case outside the arrays compares it)"
+    },
+    {
+      "fn": "simulateGlmer",
+      "levels": {
+        "newparams.sigma": ">=1",
+        "allowNewLevels": "*"
+      },
+      "reason": "newparams' sigma of a binomial or poisson glmer (no dispersion): lme4's simulate refuses it, and so does rStats.js (experiments/check1351-p1-emmixed-log.md); the glmer fits of experiments/fuzz1351-mixed-new.R are binomial and poisson, so R gives nothing but that error to compare with (one case outside the arrays compares it)"
+    },
+    {
+      "fn": "simulateGlmer",
+      "levels": {
+        "newparams.sigma": ">=1",
+        "newparams.theta": "*"
+      },
+      "reason": "newparams' sigma of a binomial or poisson glmer (no dispersion): lme4's simulate refuses it, and so does rStats.js (experiments/check1351-p1-emmixed-log.md); the glmer fits of experiments/fuzz1351-mixed-new.R are binomial and poisson, so R gives nothing but that error to compare with (one case outside the arrays compares it)"
+    },
+    {
+      "fn": "simulateGlmer",
+      "levels": {
+        "newparams.sigma": ">=1",
+        "newparams.beta": "*"
+      },
+      "reason": "newparams' sigma of a binomial or poisson glmer (no dispersion): lme4's simulate refuses it, and so does rStats.js (experiments/check1351-p1-emmixed-log.md); the glmer fits of experiments/fuzz1351-mixed-new.R are binomial and poisson, so R gives nothing but that error to compare with (one case outside the arrays compares it)"
+    },
+    {
+      "fn": "simulateGlmer",
+      "levels": {
+        "newparams.sigma": ">=1",
+        "@na": "*"
+      },
+      "reason": "newparams' sigma of a binomial or poisson glmer (no dispersion): lme4's simulate refuses it, and so does rStats.js (experiments/check1351-p1-emmixed-log.md); the glmer fits of experiments/fuzz1351-mixed-new.R are binomial and poisson, so R gives nothing but that error to compare with (one case outside the arrays compares it)"
+    },
+    {
+      "fn": "simulateGlmer",
+      "levels": {
+        "newparams.sigma": ">=1",
+        "@ties": "*"
+      },
+      "reason": "newparams' sigma of a binomial or poisson glmer (no dispersion): lme4's simulate refuses it, and so does rStats.js (experiments/check1351-p1-emmixed-log.md); the glmer fits of experiments/fuzz1351-mixed-new.R are binomial and poisson, so R gives nothing but that error to compare with (one case outside the arrays compares it)"
+    },
+    {
+      "fn": "simulateGlmer",
+      "levels": {
+        "newparams.sigma": ">=1",
+        "@constant": "*"
+      },
+      "reason": "newparams' sigma of a binomial or poisson glmer (no dispersion): lme4's simulate refuses it, and so does rStats.js (experiments/check1351-p1-emmixed-log.md); the glmer fits of experiments/fuzz1351-mixed-new.R are binomial and poisson, so R gives nothing but that error to compare with (one case outside the arrays compares it)"
+    },
+    {
+      "fn": "simulateGlmer",
+      "levels": {
+        "newparams.sigma": ">=1",
+        "@single": "*"
+      },
+      "reason": "newparams' sigma of a binomial or poisson glmer (no dispersion): lme4's simulate refuses it, and so does rStats.js (experiments/check1351-p1-emmixed-log.md); the glmer fits of experiments/fuzz1351-mixed-new.R are binomial and poisson, so R gives nothing but that error to compare with (one case outside the arrays compares it)"
+    },
+    {
+      "fn": "simulateGlmer",
+      "levels": {
+        "newparams.sigma": ">=1",
+        "@smallN": "*"
+      },
+      "reason": "newparams' sigma of a binomial or poisson glmer (no dispersion): lme4's simulate refuses it, and so does rStats.js (experiments/check1351-p1-emmixed-log.md); the glmer fits of experiments/fuzz1351-mixed-new.R are binomial and poisson, so R gives nothing but that error to compare with (one case outside the arrays compares it)"
+    },
+    {
+      "fn": "simulateGlmer",
+      "levels": {
+        "newparams.sigma": ">=1",
+        "@largeN": "*"
+      },
+      "reason": "newparams' sigma of a binomial or poisson glmer (no dispersion): lme4's simulate refuses it, and so does rStats.js (experiments/check1351-p1-emmixed-log.md); the glmer fits of experiments/fuzz1351-mixed-new.R are binomial and poisson, so R gives nothing but that error to compare with (one case outside the arrays compares it)"
+    },
+    {
+      "fn": "simulateGlmer",
+      "levels": {
+        "newparams.sigma": ">=1",
+        "@scaleHuge": "*"
+      },
+      "reason": "newparams' sigma of a binomial or poisson glmer (no dispersion): lme4's simulate refuses it, and so does rStats.js (experiments/check1351-p1-emmixed-log.md); the glmer fits of experiments/fuzz1351-mixed-new.R are binomial and poisson, so R gives nothing but that error to compare with (one case outside the arrays compares it)"
+    },
+    {
+      "fn": "simulateGlmer",
+      "levels": {
+        "newparams.sigma": ">=1",
+        "@scaleTiny": "*"
+      },
+      "reason": "newparams' sigma of a binomial or poisson glmer (no dispersion): lme4's simulate refuses it, and so does rStats.js (experiments/check1351-p1-emmixed-log.md); the glmer fits of experiments/fuzz1351-mixed-new.R are binomial and poisson, so R gives nothing but that error to compare with (one case outside the arrays compares it)"
+    },
+    {
+      "fn": "simulateGlmer",
+      "levels": {
+        "newparams.sigma": ">=1",
+        "@pow2": "*"
+      },
+      "reason": "newparams' sigma of a binomial or poisson glmer (no dispersion): lme4's simulate refuses it, and so does rStats.js (experiments/check1351-p1-emmixed-log.md); the glmer fits of experiments/fuzz1351-mixed-new.R are binomial and poisson, so R gives nothing but that error to compare with (one case outside the arrays compares it)"
+    },
+    {
+      "fn": "simulateGlmer",
+      "levels": {
+        "newparams.sigma": ">=1",
+        "@offset": "*"
+      },
+      "reason": "newparams' sigma of a binomial or poisson glmer (no dispersion): lme4's simulate refuses it, and so does rStats.js (experiments/check1351-p1-emmixed-log.md); the glmer fits of experiments/fuzz1351-mixed-new.R are binomial and poisson, so R gives nothing but that error to compare with (one case outside the arrays compares it)"
+    },
+    {
+      "fn": "simulateGlmer",
+      "levels": {
+        "newparams.sigma": ">=1",
+        "@outlier": "*"
+      },
+      "reason": "newparams' sigma of a binomial or poisson glmer (no dispersion): lme4's simulate refuses it, and so does rStats.js (experiments/check1351-p1-emmixed-log.md); the glmer fits of experiments/fuzz1351-mixed-new.R are binomial and poisson, so R gives nothing but that error to compare with (one case outside the arrays compares it)"
+    },
+    {
+      "fn": "simulateGlmer",
+      "levels": {
+        "newparams.sigma": ">=1",
+        "@optionsCombined": "*"
+      },
+      "reason": "newparams' sigma of a binomial or poisson glmer (no dispersion): lme4's simulate refuses it, and so does rStats.js (experiments/check1351-p1-emmixed-log.md); the glmer fits of experiments/fuzz1351-mixed-new.R are binomial and poisson, so R gives nothing but that error to compare with (one case outside the arrays compares it)"
+    },
+    {
+      "fn": "icc",
+      "levels": {
+        "model": "oneway",
+        "type": "agreement",
+        "@optionsCombined": "no"
+      },
+      "reason": "cannot be: two options given are optionsCombined (two or more options) (1.35.1 P3n)"
+    },
+    {
+      "fn": "icc",
+      "levels": {
+        "model": "oneway",
+        "type": "consistency",
+        "@optionsCombined": "no"
+      },
+      "reason": "cannot be: two options given are optionsCombined (two or more options) (1.35.1 P3n)"
+    },
+    {
+      "fn": "icc",
+      "levels": {
+        "model": "twoway",
+        "type": "consistency",
+        "@optionsCombined": "no"
+      },
+      "reason": "cannot be: two options given are optionsCombined (two or more options) (1.35.1 P3n)"
+    },
+    {
+      "fn": "icc",
+      "levels": {
+        "model": "twoway",
+        "type": "agreement",
+        "@optionsCombined": "no"
+      },
+      "reason": "cannot be: two options given are optionsCombined (two or more options) (1.35.1 P3n)"
+    },
+    {
+      "fn": "jonckheereTest",
+      "levels": {
+        "exact": "true",
+        "variant": "DescTools",
+        "@optionsCombined": "no"
+      },
+      "reason": "cannot be: two options given are optionsCombined (two or more options) (1.35.1 P3n)"
+    },
+    {
+      "fn": "jonckheereTest",
+      "levels": {
+        "exact": "false",
+        "variant": "DescTools",
+        "@optionsCombined": "no"
+      },
+      "reason": "cannot be: two options given are optionsCombined (two or more options) (1.35.1 P3n)"
+    },
+    {
+      "fn": "kwManyOneConoverTest",
+      "levels": {
+        "alternative": "default",
+        "@optionsCombined": "yes"
+      },
+      "reason": "cannot be: optionsCombined is two or more options given, and the function has two options: with one of them at its default only one is given (1.35.1 P3n)"
+    },
+    {
+      "fn": "kwManyOneConoverTest",
+      "levels": {
+        "pAdjustMethod": "default",
+        "@optionsCombined": "yes"
+      },
+      "reason": "cannot be: optionsCombined is two or more options given, and the function has two options: with one of them at its default only one is given (1.35.1 P3n)"
+    },
+    {
+      "fn": "kwManyOneDunnTest",
+      "levels": {
+        "pAdjustMethod": "default",
+        "@optionsCombined": "yes"
+      },
+      "reason": "cannot be: optionsCombined is two or more options given, and the function has two options: with one of them at its default only one is given (1.35.1 P3n)"
+    },
+    {
+      "fn": "kwManyOneDunnTest",
+      "levels": {
+        "alternative": "default",
+        "@optionsCombined": "yes"
+      },
+      "reason": "cannot be: optionsCombined is two or more options given, and the function has two options: with one of them at its default only one is given (1.35.1 P3n)"
+    },
+    {
+      "fn": "manyOneUTest",
+      "levels": {
+        "pAdjustMethod": "default",
+        "@optionsCombined": "yes"
+      },
+      "reason": "cannot be: optionsCombined is two or more options given, and the function has two options: with one of them at its default only one is given (1.35.1 P3n)"
+    },
+    {
+      "fn": "manyOneUTest",
+      "levels": {
+        "alternative": "default",
+        "@optionsCombined": "yes"
+      },
+      "reason": "cannot be: optionsCombined is two or more options given, and the function has two options: with one of them at its default only one is given (1.35.1 P3n)"
+    },
+    {
+      "fn": "dunnTest",
+      "levels": {
+        "method": "default",
+        "@optionsCombined": "yes"
+      },
+      "reason": "cannot be: optionsCombined is two or more options given, and the function has two options: with one of them at its default only one is given (1.35.1 P3n)"
+    },
+    {
+      "fn": "dunnTest",
+      "levels": {
+        "altp": "default",
+        "@optionsCombined": "yes"
+      },
+      "reason": "cannot be: optionsCombined is two or more options given, and the function has two options: with one of them at its default only one is given (1.35.1 P3n)"
+    },
+    {
+      "fn": "scheffePostHoc",
+      "levels": {
+        "contrasts": "default",
+        "@optionsCombined": "yes"
+      },
+      "reason": "cannot be: optionsCombined is two or more options given, and the function has two options: with one of them at its default only one is given (1.35.1 P3n)"
+    },
+    {
+      "fn": "scheffePostHoc",
+      "levels": {
+        "confLevel": "default",
+        "@optionsCombined": "yes"
+      },
+      "reason": "cannot be: optionsCombined is two or more options given, and the function has two options: with one of them at its default only one is given (1.35.1 P3n)"
+    },
+    {
+      "fn": "pAdjust",
+      "levels": {
+        "method": "default",
+        "@optionsCombined": "yes"
+      },
+      "reason": "cannot be: optionsCombined is two or more options given, and the function has two options: with one of them at its default only one is given (1.35.1 P3n)"
+    },
+    {
+      "fn": "pAdjust",
+      "levels": {
+        "n": "default",
+        "@optionsCombined": "yes"
+      },
+      "reason": "cannot be: optionsCombined is two or more options given, and the function has two options: with one of them at its default only one is given (1.35.1 P3n)"
+    },
+    {
+      "fn": "shirleyWilliamsTest",
+      "levels": {
+        "alternative": "greater",
+        "method": "boot",
+        "@optionsCombined": "no"
+      },
+      "reason": "cannot be: alternative and method given are two options, optionsCombined (1.35.1 P3n)"
+    },
+    {
+      "fn": "shirleyWilliamsTest",
+      "levels": {
+        "alternative": "greater",
+        "method": "look-up",
+        "@optionsCombined": "no"
+      },
+      "reason": "cannot be: alternative and method given are two options, optionsCombined (1.35.1 P3n)"
+    },
+    {
+      "fn": "shirleyWilliamsTest",
+      "levels": {
+        "alternative": "less",
+        "method": "boot",
+        "@optionsCombined": "no"
+      },
+      "reason": "cannot be: alternative and method given are two options, optionsCombined (1.35.1 P3n)"
+    },
+    {
+      "fn": "shirleyWilliamsTest",
+      "levels": {
+        "alternative": "less",
+        "method": "look-up",
+        "@optionsCombined": "no"
+      },
+      "reason": "cannot be: alternative and method given are two options, optionsCombined (1.35.1 P3n)"
+    },
+    {
+      "fn": "shirleyWilliamsTest",
+      "levels": {
+        "alternative": "two.sided",
+        "method": "boot",
+        "@optionsCombined": "no"
+      },
+      "reason": "cannot be: alternative and method given are two options, optionsCombined (1.35.1 P3n)"
+    },
+    {
+      "fn": "shirleyWilliamsTest",
+      "levels": {
+        "alternative": "two.sided",
+        "method": "look-up",
+        "@optionsCombined": "no"
+      },
+      "reason": "cannot be: alternative and method given are two options, optionsCombined (1.35.1 P3n)"
+    },
+    {
+      "fn": "shirleyWilliamsTest",
+      "levels": {
+        "alternative": "default",
+        "method": "default",
+        "@optionsCombined": "yes"
+      },
+      "reason": "cannot be: with alternative and method at their defaults only nperm can be given, one option (1.35.1 P3n)"
+    },
+    {
+      "fn": "zTest",
+      "levels": {
+        "sigmaX": "<0",
+        "sigmaY": "<0",
+        "@optionsCombined": "no"
+      },
+      "reason": "cannot be: sigmaX and sigmaY given are two options, optionsCombined (1.35.1 P3s)"
+    },
+    {
+      "fn": "zTest",
+      "levels": {
+        "sigmaX": "<0",
+        "sigmaY": "0",
+        "@optionsCombined": "no"
+      },
+      "reason": "cannot be: sigmaX and sigmaY given are two options, optionsCombined (1.35.1 P3s)"
+    },
+    {
+      "fn": "zTest",
+      "levels": {
+        "sigmaX": "<0",
+        "sigmaY": "(0,1)",
+        "@optionsCombined": "no"
+      },
+      "reason": "cannot be: sigmaX and sigmaY given are two options, optionsCombined (1.35.1 P3s)"
+    },
+    {
+      "fn": "zTest",
+      "levels": {
+        "sigmaX": "<0",
+        "sigmaY": ">=1",
+        "@optionsCombined": "no"
+      },
+      "reason": "cannot be: sigmaX and sigmaY given are two options, optionsCombined (1.35.1 P3s)"
+    },
+    {
+      "fn": "zTest",
+      "levels": {
+        "sigmaX": "0",
+        "sigmaY": "<0",
+        "@optionsCombined": "no"
+      },
+      "reason": "cannot be: sigmaX and sigmaY given are two options, optionsCombined (1.35.1 P3s)"
+    },
+    {
+      "fn": "zTest",
+      "levels": {
+        "sigmaX": "0",
+        "sigmaY": "0",
+        "@optionsCombined": "no"
+      },
+      "reason": "cannot be: sigmaX and sigmaY given are two options, optionsCombined (1.35.1 P3s)"
+    },
+    {
+      "fn": "zTest",
+      "levels": {
+        "sigmaX": "0",
+        "sigmaY": "(0,1)",
+        "@optionsCombined": "no"
+      },
+      "reason": "cannot be: sigmaX and sigmaY given are two options, optionsCombined (1.35.1 P3s)"
+    },
+    {
+      "fn": "zTest",
+      "levels": {
+        "sigmaX": "0",
+        "sigmaY": ">=1",
+        "@optionsCombined": "no"
+      },
+      "reason": "cannot be: sigmaX and sigmaY given are two options, optionsCombined (1.35.1 P3s)"
+    },
+    {
+      "fn": "zTest",
+      "levels": {
+        "sigmaX": "(0,1)",
+        "sigmaY": "<0",
+        "@optionsCombined": "no"
+      },
+      "reason": "cannot be: sigmaX and sigmaY given are two options, optionsCombined (1.35.1 P3s)"
+    },
+    {
+      "fn": "zTest",
+      "levels": {
+        "sigmaX": "(0,1)",
+        "sigmaY": "0",
+        "@optionsCombined": "no"
+      },
+      "reason": "cannot be: sigmaX and sigmaY given are two options, optionsCombined (1.35.1 P3s)"
+    },
+    {
+      "fn": "zTest",
+      "levels": {
+        "sigmaX": "(0,1)",
+        "sigmaY": "(0,1)",
+        "@optionsCombined": "no"
+      },
+      "reason": "cannot be: sigmaX and sigmaY given are two options, optionsCombined (1.35.1 P3s)"
+    },
+    {
+      "fn": "zTest",
+      "levels": {
+        "sigmaX": "(0,1)",
+        "sigmaY": ">=1",
+        "@optionsCombined": "no"
+      },
+      "reason": "cannot be: sigmaX and sigmaY given are two options, optionsCombined (1.35.1 P3s)"
+    },
+    {
+      "fn": "zTest",
+      "levels": {
+        "sigmaX": ">=1",
+        "sigmaY": "<0",
+        "@optionsCombined": "no"
+      },
+      "reason": "cannot be: sigmaX and sigmaY given are two options, optionsCombined (1.35.1 P3s)"
+    },
+    {
+      "fn": "zTest",
+      "levels": {
+        "sigmaX": ">=1",
+        "sigmaY": "0",
+        "@optionsCombined": "no"
+      },
+      "reason": "cannot be: sigmaX and sigmaY given are two options, optionsCombined (1.35.1 P3s)"
+    },
+    {
+      "fn": "zTest",
+      "levels": {
+        "sigmaX": ">=1",
+        "sigmaY": "(0,1)",
+        "@optionsCombined": "no"
+      },
+      "reason": "cannot be: sigmaX and sigmaY given are two options, optionsCombined (1.35.1 P3s)"
+    },
+    {
+      "fn": "zTest",
+      "levels": {
+        "sigmaX": ">=1",
+        "sigmaY": ">=1",
+        "@optionsCombined": "no"
+      },
+      "reason": "cannot be: sigmaX and sigmaY given are two options, optionsCombined (1.35.1 P3s)"
+    },
+    {
+      "fn": "omega",
+      "levels": {
+        "@single": "yes",
+        "nfactors": "*"
+      },
+      "reason": "psych refuses data of one observation or with a constant item, whatever the other factors (the correlations are NA: \"I am sorry: missing values (NAs) in the correlation matrix ...\"; rStats.js throws too): the first run of experiments/fuzz1351-tests-omega.R had them on half its rows, every one an error, which hid the other factors; cases of their own outside the arrays compare the error, with and without covmat (1.35.1 P3t)"
+    },
+    {
+      "fn": "omega",
+      "levels": {
+        "@single": "yes",
+        "@na": "*"
+      },
+      "reason": "psych refuses data of one observation or with a constant item, whatever the other factors (the correlations are NA: \"I am sorry: missing values (NAs) in the correlation matrix ...\"; rStats.js throws too): the first run of experiments/fuzz1351-tests-omega.R had them on half its rows, every one an error, which hid the other factors; cases of their own outside the arrays compare the error, with and without covmat (1.35.1 P3t)"
+    },
+    {
+      "fn": "omega",
+      "levels": {
+        "@single": "yes",
+        "@ties": "*"
+      },
+      "reason": "psych refuses data of one observation or with a constant item, whatever the other factors (the correlations are NA: \"I am sorry: missing values (NAs) in the correlation matrix ...\"; rStats.js throws too): the first run of experiments/fuzz1351-tests-omega.R had them on half its rows, every one an error, which hid the other factors; cases of their own outside the arrays compare the error, with and without covmat (1.35.1 P3t)"
+    },
+    {
+      "fn": "omega",
+      "levels": {
+        "@single": "yes",
+        "@smallN": "*"
+      },
+      "reason": "psych refuses data of one observation or with a constant item, whatever the other factors (the correlations are NA: \"I am sorry: missing values (NAs) in the correlation matrix ...\"; rStats.js throws too): the first run of experiments/fuzz1351-tests-omega.R had them on half its rows, every one an error, which hid the other factors; cases of their own outside the arrays compare the error, with and without covmat (1.35.1 P3t)"
+    },
+    {
+      "fn": "omega",
+      "levels": {
+        "@single": "yes",
+        "@scaleHuge": "*"
+      },
+      "reason": "psych refuses data of one observation or with a constant item, whatever the other factors (the correlations are NA: \"I am sorry: missing values (NAs) in the correlation matrix ...\"; rStats.js throws too): the first run of experiments/fuzz1351-tests-omega.R had them on half its rows, every one an error, which hid the other factors; cases of their own outside the arrays compare the error, with and without covmat (1.35.1 P3t)"
+    },
+    {
+      "fn": "omega",
+      "levels": {
+        "@single": "yes",
+        "@scaleTiny": "*"
+      },
+      "reason": "psych refuses data of one observation or with a constant item, whatever the other factors (the correlations are NA: \"I am sorry: missing values (NAs) in the correlation matrix ...\"; rStats.js throws too): the first run of experiments/fuzz1351-tests-omega.R had them on half its rows, every one an error, which hid the other factors; cases of their own outside the arrays compare the error, with and without covmat (1.35.1 P3t)"
+    },
+    {
+      "fn": "omega",
+      "levels": {
+        "@single": "yes",
+        "@pow2": "*"
+      },
+      "reason": "psych refuses data of one observation or with a constant item, whatever the other factors (the correlations are NA: \"I am sorry: missing values (NAs) in the correlation matrix ...\"; rStats.js throws too): the first run of experiments/fuzz1351-tests-omega.R had them on half its rows, every one an error, which hid the other factors; cases of their own outside the arrays compare the error, with and without covmat (1.35.1 P3t)"
+    },
+    {
+      "fn": "omega",
+      "levels": {
+        "@single": "yes",
+        "@offset": "*"
+      },
+      "reason": "psych refuses data of one observation or with a constant item, whatever the other factors (the correlations are NA: \"I am sorry: missing values (NAs) in the correlation matrix ...\"; rStats.js throws too): the first run of experiments/fuzz1351-tests-omega.R had them on half its rows, every one an error, which hid the other factors; cases of their own outside the arrays compare the error, with and without covmat (1.35.1 P3t)"
+    },
+    {
+      "fn": "omega",
+      "levels": {
+        "@single": "yes",
+        "@outlier": "*"
+      },
+      "reason": "psych refuses data of one observation or with a constant item, whatever the other factors (the correlations are NA: \"I am sorry: missing values (NAs) in the correlation matrix ...\"; rStats.js throws too): the first run of experiments/fuzz1351-tests-omega.R had them on half its rows, every one an error, which hid the other factors; cases of their own outside the arrays compare the error, with and without covmat (1.35.1 P3t)"
+    },
+    {
+      "fn": "omega",
+      "levels": {
+        "@single": "yes",
+        "@optionsCombined": "*"
+      },
+      "reason": "psych refuses data of one observation or with a constant item, whatever the other factors (the correlations are NA: \"I am sorry: missing values (NAs) in the correlation matrix ...\"; rStats.js throws too): the first run of experiments/fuzz1351-tests-omega.R had them on half its rows, every one an error, which hid the other factors; cases of their own outside the arrays compare the error, with and without covmat (1.35.1 P3t)"
+    },
+    {
+      "fn": "omega",
+      "levels": {
+        "@single": "yes",
+        "@constant": "*"
+      },
+      "reason": "psych refuses data of one observation or with a constant item, whatever the other factors (the correlations are NA: \"I am sorry: missing values (NAs) in the correlation matrix ...\"; rStats.js throws too): the first run of experiments/fuzz1351-tests-omega.R had them on half its rows, every one an error, which hid the other factors; cases of their own outside the arrays compare the error, with and without covmat (1.35.1 P3t)"
+    },
+    {
+      "fn": "omega",
+      "levels": {
+        "@constant": "yes",
+        "nfactors": "*"
+      },
+      "reason": "psych refuses data of one observation or with a constant item, whatever the other factors (the correlations are NA: \"I am sorry: missing values (NAs) in the correlation matrix ...\"; rStats.js throws too): the first run of experiments/fuzz1351-tests-omega.R had them on half its rows, every one an error, which hid the other factors; cases of their own outside the arrays compare the error, with and without covmat (1.35.1 P3t)"
+    },
+    {
+      "fn": "omega",
+      "levels": {
+        "@constant": "yes",
+        "@na": "*"
+      },
+      "reason": "psych refuses data of one observation or with a constant item, whatever the other factors (the correlations are NA: \"I am sorry: missing values (NAs) in the correlation matrix ...\"; rStats.js throws too): the first run of experiments/fuzz1351-tests-omega.R had them on half its rows, every one an error, which hid the other factors; cases of their own outside the arrays compare the error, with and without covmat (1.35.1 P3t)"
+    },
+    {
+      "fn": "omega",
+      "levels": {
+        "@constant": "yes",
+        "@ties": "*"
+      },
+      "reason": "psych refuses data of one observation or with a constant item, whatever the other factors (the correlations are NA: \"I am sorry: missing values (NAs) in the correlation matrix ...\"; rStats.js throws too): the first run of experiments/fuzz1351-tests-omega.R had them on half its rows, every one an error, which hid the other factors; cases of their own outside the arrays compare the error, with and without covmat (1.35.1 P3t)"
+    },
+    {
+      "fn": "omega",
+      "levels": {
+        "@constant": "yes",
+        "@smallN": "*"
+      },
+      "reason": "psych refuses data of one observation or with a constant item, whatever the other factors (the correlations are NA: \"I am sorry: missing values (NAs) in the correlation matrix ...\"; rStats.js throws too): the first run of experiments/fuzz1351-tests-omega.R had them on half its rows, every one an error, which hid the other factors; cases of their own outside the arrays compare the error, with and without covmat (1.35.1 P3t)"
+    },
+    {
+      "fn": "omega",
+      "levels": {
+        "@constant": "yes",
+        "@scaleHuge": "*"
+      },
+      "reason": "psych refuses data of one observation or with a constant item, whatever the other factors (the correlations are NA: \"I am sorry: missing values (NAs) in the correlation matrix ...\"; rStats.js throws too): the first run of experiments/fuzz1351-tests-omega.R had them on half its rows, every one an error, which hid the other factors; cases of their own outside the arrays compare the error, with and without covmat (1.35.1 P3t)"
+    },
+    {
+      "fn": "omega",
+      "levels": {
+        "@constant": "yes",
+        "@scaleTiny": "*"
+      },
+      "reason": "psych refuses data of one observation or with a constant item, whatever the other factors (the correlations are NA: \"I am sorry: missing values (NAs) in the correlation matrix ...\"; rStats.js throws too): the first run of experiments/fuzz1351-tests-omega.R had them on half its rows, every one an error, which hid the other factors; cases of their own outside the arrays compare the error, with and without covmat (1.35.1 P3t)"
+    },
+    {
+      "fn": "omega",
+      "levels": {
+        "@constant": "yes",
+        "@pow2": "*"
+      },
+      "reason": "psych refuses data of one observation or with a constant item, whatever the other factors (the correlations are NA: \"I am sorry: missing values (NAs) in the correlation matrix ...\"; rStats.js throws too): the first run of experiments/fuzz1351-tests-omega.R had them on half its rows, every one an error, which hid the other factors; cases of their own outside the arrays compare the error, with and without covmat (1.35.1 P3t)"
+    },
+    {
+      "fn": "omega",
+      "levels": {
+        "@constant": "yes",
+        "@offset": "*"
+      },
+      "reason": "psych refuses data of one observation or with a constant item, whatever the other factors (the correlations are NA: \"I am sorry: missing values (NAs) in the correlation matrix ...\"; rStats.js throws too): the first run of experiments/fuzz1351-tests-omega.R had them on half its rows, every one an error, which hid the other factors; cases of their own outside the arrays compare the error, with and without covmat (1.35.1 P3t)"
+    },
+    {
+      "fn": "omega",
+      "levels": {
+        "@constant": "yes",
+        "@outlier": "*"
+      },
+      "reason": "psych refuses data of one observation or with a constant item, whatever the other factors (the correlations are NA: \"I am sorry: missing values (NAs) in the correlation matrix ...\"; rStats.js throws too): the first run of experiments/fuzz1351-tests-omega.R had them on half its rows, every one an error, which hid the other factors; cases of their own outside the arrays compare the error, with and without covmat (1.35.1 P3t)"
+    },
+    {
+      "fn": "omega",
+      "levels": {
+        "@constant": "yes",
+        "@optionsCombined": "*"
+      },
+      "reason": "psych refuses data of one observation or with a constant item, whatever the other factors (the correlations are NA: \"I am sorry: missing values (NAs) in the correlation matrix ...\"; rStats.js throws too): the first run of experiments/fuzz1351-tests-omega.R had them on half its rows, every one an error, which hid the other factors; cases of their own outside the arrays compare the error, with and without covmat (1.35.1 P3t)"
+    },
+    {
+      "fn": "pwrTTest",
+      "levels": {
+        "@optionsCombined": "no",
+        "n": "*"
+      },
+      "reason": "cannot be: exactly one of the quantities is left out (the one solved for), so at least two options are given and optionsCombined is always yes (an error row of one option is its own row) (1.35.1 P3t, experiments/fuzz1351-tests-Bpwr.R)"
+    },
+    {
+      "fn": "pwrTTest",
+      "levels": {
+        "@optionsCombined": "no",
+        "d": "*"
+      },
+      "reason": "cannot be: exactly one of the quantities is left out (the one solved for), so at least two options are given and optionsCombined is always yes (an error row of one option is its own row) (1.35.1 P3t, experiments/fuzz1351-tests-Bpwr.R)"
+    },
+    {
+      "fn": "pwrTTest",
+      "levels": {
+        "@optionsCombined": "no",
+        "type": "*"
+      },
+      "reason": "cannot be: exactly one of the quantities is left out (the one solved for), so at least two options are given and optionsCombined is always yes (an error row of one option is its own row) (1.35.1 P3t, experiments/fuzz1351-tests-Bpwr.R)"
+    },
+    {
+      "fn": "pwrTTest",
+      "levels": {
+        "@optionsCombined": "no",
+        "sigLevel": "*"
+      },
+      "reason": "cannot be: exactly one of the quantities is left out (the one solved for), so at least two options are given and optionsCombined is always yes (an error row of one option is its own row) (1.35.1 P3t, experiments/fuzz1351-tests-Bpwr.R)"
+    },
+    {
+      "fn": "pwrTTest",
+      "levels": {
+        "@optionsCombined": "no",
+        "power": "*"
+      },
+      "reason": "cannot be: exactly one of the quantities is left out (the one solved for), so at least two options are given and optionsCombined is always yes (an error row of one option is its own row) (1.35.1 P3t, experiments/fuzz1351-tests-Bpwr.R)"
+    },
+    {
+      "fn": "pwrTTest",
+      "levels": {
+        "@optionsCombined": "no",
+        "alternative": "*"
+      },
+      "reason": "cannot be: exactly one of the quantities is left out (the one solved for), so at least two options are given and optionsCombined is always yes (an error row of one option is its own row) (1.35.1 P3t, experiments/fuzz1351-tests-Bpwr.R)"
+    },
+    {
+      "fn": "pwrTTest",
+      "levels": {
+        "n": "default",
+        "d": "default"
+      },
+      "reason": "cannot be: exactly one of n, d, power is left out (the one solved for; sig.level is 0.05 when left out); two left out is pwr's error \"exactly one of ... must be NULL\", compared by no row (1.35.1 P3t, experiments/fuzz1351-tests-Bpwr.R)"
+    },
+    {
+      "fn": "pwrTTest",
+      "levels": {
+        "n": "default",
+        "power": "default"
+      },
+      "reason": "cannot be: exactly one of n, d, power is left out (the one solved for; sig.level is 0.05 when left out); two left out is pwr's error \"exactly one of ... must be NULL\", compared by no row (1.35.1 P3t, experiments/fuzz1351-tests-Bpwr.R)"
+    },
+    {
+      "fn": "pwrTTest",
+      "levels": {
+        "d": "default",
+        "power": "default"
+      },
+      "reason": "cannot be: exactly one of n, d, power is left out (the one solved for; sig.level is 0.05 when left out); two left out is pwr's error \"exactly one of ... must be NULL\", compared by no row (1.35.1 P3t, experiments/fuzz1351-tests-Bpwr.R)"
+    },
+    {
+      "fn": "pwrT2nTest",
+      "levels": {
+        "@optionsCombined": "no",
+        "n1": "*"
+      },
+      "reason": "cannot be: exactly one of the quantities is left out (the one solved for), so at least two options are given and optionsCombined is always yes (an error row of one option is its own row) (1.35.1 P3t, experiments/fuzz1351-tests-Bpwr.R)"
+    },
+    {
+      "fn": "pwrT2nTest",
+      "levels": {
+        "@optionsCombined": "no",
+        "n2": "*"
+      },
+      "reason": "cannot be: exactly one of the quantities is left out (the one solved for), so at least two options are given and optionsCombined is always yes (an error row of one option is its own row) (1.35.1 P3t, experiments/fuzz1351-tests-Bpwr.R)"
+    },
+    {
+      "fn": "pwrT2nTest",
+      "levels": {
+        "@optionsCombined": "no",
+        "d": "*"
+      },
+      "reason": "cannot be: exactly one of the quantities is left out (the one solved for), so at least two options are given and optionsCombined is always yes (an error row of one option is its own row) (1.35.1 P3t, experiments/fuzz1351-tests-Bpwr.R)"
+    },
+    {
+      "fn": "pwrT2nTest",
+      "levels": {
+        "@optionsCombined": "no",
+        "sigLevel": "*"
+      },
+      "reason": "cannot be: exactly one of the quantities is left out (the one solved for), so at least two options are given and optionsCombined is always yes (an error row of one option is its own row) (1.35.1 P3t, experiments/fuzz1351-tests-Bpwr.R)"
+    },
+    {
+      "fn": "pwrT2nTest",
+      "levels": {
+        "@optionsCombined": "no",
+        "power": "*"
+      },
+      "reason": "cannot be: exactly one of the quantities is left out (the one solved for), so at least two options are given and optionsCombined is always yes (an error row of one option is its own row) (1.35.1 P3t, experiments/fuzz1351-tests-Bpwr.R)"
+    },
+    {
+      "fn": "pwrT2nTest",
+      "levels": {
+        "@optionsCombined": "no",
+        "alternative": "*"
+      },
+      "reason": "cannot be: exactly one of the quantities is left out (the one solved for), so at least two options are given and optionsCombined is always yes (an error row of one option is its own row) (1.35.1 P3t, experiments/fuzz1351-tests-Bpwr.R)"
+    },
+    {
+      "fn": "pwrT2nTest",
+      "levels": {
+        "n1": "default",
+        "n2": "default"
+      },
+      "reason": "cannot be: exactly one of n1, n2, d, power is left out (the one solved for; sig.level is 0.05 when left out); two left out is pwr's error \"exactly one of ... must be NULL\", compared by no row (1.35.1 P3t, experiments/fuzz1351-tests-Bpwr.R)"
+    },
+    {
+      "fn": "pwrT2nTest",
+      "levels": {
+        "n1": "default",
+        "d": "default"
+      },
+      "reason": "cannot be: exactly one of n1, n2, d, power is left out (the one solved for; sig.level is 0.05 when left out); two left out is pwr's error \"exactly one of ... must be NULL\", compared by no row (1.35.1 P3t, experiments/fuzz1351-tests-Bpwr.R)"
+    },
+    {
+      "fn": "pwrT2nTest",
+      "levels": {
+        "n1": "default",
+        "power": "default"
+      },
+      "reason": "cannot be: exactly one of n1, n2, d, power is left out (the one solved for; sig.level is 0.05 when left out); two left out is pwr's error \"exactly one of ... must be NULL\", compared by no row (1.35.1 P3t, experiments/fuzz1351-tests-Bpwr.R)"
+    },
+    {
+      "fn": "pwrT2nTest",
+      "levels": {
+        "n2": "default",
+        "d": "default"
+      },
+      "reason": "cannot be: exactly one of n1, n2, d, power is left out (the one solved for; sig.level is 0.05 when left out); two left out is pwr's error \"exactly one of ... must be NULL\", compared by no row (1.35.1 P3t, experiments/fuzz1351-tests-Bpwr.R)"
+    },
+    {
+      "fn": "pwrT2nTest",
+      "levels": {
+        "n2": "default",
+        "power": "default"
+      },
+      "reason": "cannot be: exactly one of n1, n2, d, power is left out (the one solved for; sig.level is 0.05 when left out); two left out is pwr's error \"exactly one of ... must be NULL\", compared by no row (1.35.1 P3t, experiments/fuzz1351-tests-Bpwr.R)"
+    },
+    {
+      "fn": "pwrT2nTest",
+      "levels": {
+        "d": "default",
+        "power": "default"
+      },
+      "reason": "cannot be: exactly one of n1, n2, d, power is left out (the one solved for; sig.level is 0.05 when left out); two left out is pwr's error \"exactly one of ... must be NULL\", compared by no row (1.35.1 P3t, experiments/fuzz1351-tests-Bpwr.R)"
+    },
+    {
+      "fn": "pwr2pTest",
+      "levels": {
+        "@optionsCombined": "no",
+        "h": "*"
+      },
+      "reason": "cannot be: exactly one of the quantities is left out (the one solved for), so at least two options are given and optionsCombined is always yes (an error row of one option is its own row) (1.35.1 P3t, experiments/fuzz1351-tests-Bpwr.R)"
+    },
+    {
+      "fn": "pwr2pTest",
+      "levels": {
+        "@optionsCombined": "no",
+        "n": "*"
+      },
+      "reason": "cannot be: exactly one of the quantities is left out (the one solved for), so at least two options are given and optionsCombined is always yes (an error row of one option is its own row) (1.35.1 P3t, experiments/fuzz1351-tests-Bpwr.R)"
+    },
+    {
+      "fn": "pwr2pTest",
+      "levels": {
+        "@optionsCombined": "no",
+        "sigLevel": "*"
+      },
+      "reason": "cannot be: exactly one of the quantities is left out (the one solved for), so at least two options are given and optionsCombined is always yes (an error row of one option is its own row) (1.35.1 P3t, experiments/fuzz1351-tests-Bpwr.R)"
+    },
+    {
+      "fn": "pwr2pTest",
+      "levels": {
+        "@optionsCombined": "no",
+        "power": "*"
+      },
+      "reason": "cannot be: exactly one of the quantities is left out (the one solved for), so at least two options are given and optionsCombined is always yes (an error row of one option is its own row) (1.35.1 P3t, experiments/fuzz1351-tests-Bpwr.R)"
+    },
+    {
+      "fn": "pwr2pTest",
+      "levels": {
+        "@optionsCombined": "no",
+        "alternative": "*"
+      },
+      "reason": "cannot be: exactly one of the quantities is left out (the one solved for), so at least two options are given and optionsCombined is always yes (an error row of one option is its own row) (1.35.1 P3t, experiments/fuzz1351-tests-Bpwr.R)"
+    },
+    {
+      "fn": "pwr2pTest",
+      "levels": {
+        "h": "default",
+        "n": "default"
+      },
+      "reason": "cannot be: exactly one of h, n, power is left out (the one solved for; sig.level is 0.05 when left out); two left out is pwr's error \"exactly one of ... must be NULL\", compared by no row (1.35.1 P3t, experiments/fuzz1351-tests-Bpwr.R)"
+    },
+    {
+      "fn": "pwr2pTest",
+      "levels": {
+        "h": "default",
+        "power": "default"
+      },
+      "reason": "cannot be: exactly one of h, n, power is left out (the one solved for; sig.level is 0.05 when left out); two left out is pwr's error \"exactly one of ... must be NULL\", compared by no row (1.35.1 P3t, experiments/fuzz1351-tests-Bpwr.R)"
+    },
+    {
+      "fn": "pwr2pTest",
+      "levels": {
+        "n": "default",
+        "power": "default"
+      },
+      "reason": "cannot be: exactly one of h, n, power is left out (the one solved for; sig.level is 0.05 when left out); two left out is pwr's error \"exactly one of ... must be NULL\", compared by no row (1.35.1 P3t, experiments/fuzz1351-tests-Bpwr.R)"
+    },
+    {
+      "fn": "pwr2p2nTest",
+      "levels": {
+        "@optionsCombined": "no",
+        "h": "*"
+      },
+      "reason": "cannot be: exactly one of the quantities is left out (the one solved for), so at least two options are given and optionsCombined is always yes (an error row of one option is its own row) (1.35.1 P3t, experiments/fuzz1351-tests-Bpwr.R)"
+    },
+    {
+      "fn": "pwr2p2nTest",
+      "levels": {
+        "@optionsCombined": "no",
+        "n1": "*"
+      },
+      "reason": "cannot be: exactly one of the quantities is left out (the one solved for), so at least two options are given and optionsCombined is always yes (an error row of one option is its own row) (1.35.1 P3t, experiments/fuzz1351-tests-Bpwr.R)"
+    },
+    {
+      "fn": "pwr2p2nTest",
+      "levels": {
+        "@optionsCombined": "no",
+        "n2": "*"
+      },
+      "reason": "cannot be: exactly one of the quantities is left out (the one solved for), so at least two options are given and optionsCombined is always yes (an error row of one option is its own row) (1.35.1 P3t, experiments/fuzz1351-tests-Bpwr.R)"
+    },
+    {
+      "fn": "pwr2p2nTest",
+      "levels": {
+        "@optionsCombined": "no",
+        "sigLevel": "*"
+      },
+      "reason": "cannot be: exactly one of the quantities is left out (the one solved for), so at least two options are given and optionsCombined is always yes (an error row of one option is its own row) (1.35.1 P3t, experiments/fuzz1351-tests-Bpwr.R)"
+    },
+    {
+      "fn": "pwr2p2nTest",
+      "levels": {
+        "@optionsCombined": "no",
+        "power": "*"
+      },
+      "reason": "cannot be: exactly one of the quantities is left out (the one solved for), so at least two options are given and optionsCombined is always yes (an error row of one option is its own row) (1.35.1 P3t, experiments/fuzz1351-tests-Bpwr.R)"
+    },
+    {
+      "fn": "pwr2p2nTest",
+      "levels": {
+        "@optionsCombined": "no",
+        "alternative": "*"
+      },
+      "reason": "cannot be: exactly one of the quantities is left out (the one solved for), so at least two options are given and optionsCombined is always yes (an error row of one option is its own row) (1.35.1 P3t, experiments/fuzz1351-tests-Bpwr.R)"
+    },
+    {
+      "fn": "pwr2p2nTest",
+      "levels": {
+        "h": "default",
+        "n1": "default"
+      },
+      "reason": "cannot be: exactly one of h, n1, n2, power is left out (the one solved for; sig.level is 0.05 when left out); two left out is pwr's error \"exactly one of ... must be NULL\", compared by no row (1.35.1 P3t, experiments/fuzz1351-tests-Bpwr.R)"
+    },
+    {
+      "fn": "pwr2p2nTest",
+      "levels": {
+        "h": "default",
+        "n2": "default"
+      },
+      "reason": "cannot be: exactly one of h, n1, n2, power is left out (the one solved for; sig.level is 0.05 when left out); two left out is pwr's error \"exactly one of ... must be NULL\", compared by no row (1.35.1 P3t, experiments/fuzz1351-tests-Bpwr.R)"
+    },
+    {
+      "fn": "pwr2p2nTest",
+      "levels": {
+        "h": "default",
+        "power": "default"
+      },
+      "reason": "cannot be: exactly one of h, n1, n2, power is left out (the one solved for; sig.level is 0.05 when left out); two left out is pwr's error \"exactly one of ... must be NULL\", compared by no row (1.35.1 P3t, experiments/fuzz1351-tests-Bpwr.R)"
+    },
+    {
+      "fn": "pwr2p2nTest",
+      "levels": {
+        "n1": "default",
+        "n2": "default"
+      },
+      "reason": "cannot be: exactly one of h, n1, n2, power is left out (the one solved for; sig.level is 0.05 when left out); two left out is pwr's error \"exactly one of ... must be NULL\", compared by no row (1.35.1 P3t, experiments/fuzz1351-tests-Bpwr.R)"
+    },
+    {
+      "fn": "pwr2p2nTest",
+      "levels": {
+        "n1": "default",
+        "power": "default"
+      },
+      "reason": "cannot be: exactly one of h, n1, n2, power is left out (the one solved for; sig.level is 0.05 when left out); two left out is pwr's error \"exactly one of ... must be NULL\", compared by no row (1.35.1 P3t, experiments/fuzz1351-tests-Bpwr.R)"
+    },
+    {
+      "fn": "pwr2p2nTest",
+      "levels": {
+        "n2": "default",
+        "power": "default"
+      },
+      "reason": "cannot be: exactly one of h, n1, n2, power is left out (the one solved for; sig.level is 0.05 when left out); two left out is pwr's error \"exactly one of ... must be NULL\", compared by no row (1.35.1 P3t, experiments/fuzz1351-tests-Bpwr.R)"
+    },
+    {
+      "fn": "pwrPTest",
+      "levels": {
+        "@optionsCombined": "no",
+        "h": "*"
+      },
+      "reason": "cannot be: exactly one of the quantities is left out (the one solved for), so at least two options are given and optionsCombined is always yes (an error row of one option is its own row) (1.35.1 P3t, experiments/fuzz1351-tests-Bpwr.R)"
+    },
+    {
+      "fn": "pwrPTest",
+      "levels": {
+        "@optionsCombined": "no",
+        "n": "*"
+      },
+      "reason": "cannot be: exactly one of the quantities is left out (the one solved for), so at least two options are given and optionsCombined is always yes (an error row of one option is its own row) (1.35.1 P3t, experiments/fuzz1351-tests-Bpwr.R)"
+    },
+    {
+      "fn": "pwrPTest",
+      "levels": {
+        "@optionsCombined": "no",
+        "sigLevel": "*"
+      },
+      "reason": "cannot be: exactly one of the quantities is left out (the one solved for), so at least two options are given and optionsCombined is always yes (an error row of one option is its own row) (1.35.1 P3t, experiments/fuzz1351-tests-Bpwr.R)"
+    },
+    {
+      "fn": "pwrPTest",
+      "levels": {
+        "@optionsCombined": "no",
+        "power": "*"
+      },
+      "reason": "cannot be: exactly one of the quantities is left out (the one solved for), so at least two options are given and optionsCombined is always yes (an error row of one option is its own row) (1.35.1 P3t, experiments/fuzz1351-tests-Bpwr.R)"
+    },
+    {
+      "fn": "pwrPTest",
+      "levels": {
+        "@optionsCombined": "no",
+        "alternative": "*"
+      },
+      "reason": "cannot be: exactly one of the quantities is left out (the one solved for), so at least two options are given and optionsCombined is always yes (an error row of one option is its own row) (1.35.1 P3t, experiments/fuzz1351-tests-Bpwr.R)"
+    },
+    {
+      "fn": "pwrPTest",
+      "levels": {
+        "h": "default",
+        "n": "default"
+      },
+      "reason": "cannot be: exactly one of h, n, power is left out (the one solved for; sig.level is 0.05 when left out); two left out is pwr's error \"exactly one of ... must be NULL\", compared by no row (1.35.1 P3t, experiments/fuzz1351-tests-Bpwr.R)"
+    },
+    {
+      "fn": "pwrPTest",
+      "levels": {
+        "h": "default",
+        "power": "default"
+      },
+      "reason": "cannot be: exactly one of h, n, power is left out (the one solved for; sig.level is 0.05 when left out); two left out is pwr's error \"exactly one of ... must be NULL\", compared by no row (1.35.1 P3t, experiments/fuzz1351-tests-Bpwr.R)"
+    },
+    {
+      "fn": "pwrPTest",
+      "levels": {
+        "n": "default",
+        "power": "default"
+      },
+      "reason": "cannot be: exactly one of h, n, power is left out (the one solved for; sig.level is 0.05 when left out); two left out is pwr's error \"exactly one of ... must be NULL\", compared by no row (1.35.1 P3t, experiments/fuzz1351-tests-Bpwr.R)"
+    },
+    {
+      "fn": "pwrNormTest",
+      "levels": {
+        "@optionsCombined": "no",
+        "d": "*"
+      },
+      "reason": "cannot be: exactly one of the quantities is left out (the one solved for), so at least two options are given and optionsCombined is always yes (an error row of one option is its own row) (1.35.1 P3t, experiments/fuzz1351-tests-Bpwr.R)"
+    },
+    {
+      "fn": "pwrNormTest",
+      "levels": {
+        "@optionsCombined": "no",
+        "n": "*"
+      },
+      "reason": "cannot be: exactly one of the quantities is left out (the one solved for), so at least two options are given and optionsCombined is always yes (an error row of one option is its own row) (1.35.1 P3t, experiments/fuzz1351-tests-Bpwr.R)"
+    },
+    {
+      "fn": "pwrNormTest",
+      "levels": {
+        "@optionsCombined": "no",
+        "sigLevel": "*"
+      },
+      "reason": "cannot be: exactly one of the quantities is left out (the one solved for), so at least two options are given and optionsCombined is always yes (an error row of one option is its own row) (1.35.1 P3t, experiments/fuzz1351-tests-Bpwr.R)"
+    },
+    {
+      "fn": "pwrNormTest",
+      "levels": {
+        "@optionsCombined": "no",
+        "power": "*"
+      },
+      "reason": "cannot be: exactly one of the quantities is left out (the one solved for), so at least two options are given and optionsCombined is always yes (an error row of one option is its own row) (1.35.1 P3t, experiments/fuzz1351-tests-Bpwr.R)"
+    },
+    {
+      "fn": "pwrNormTest",
+      "levels": {
+        "@optionsCombined": "no",
+        "alternative": "*"
+      },
+      "reason": "cannot be: exactly one of the quantities is left out (the one solved for), so at least two options are given and optionsCombined is always yes (an error row of one option is its own row) (1.35.1 P3t, experiments/fuzz1351-tests-Bpwr.R)"
+    },
+    {
+      "fn": "pwrNormTest",
+      "levels": {
+        "d": "default",
+        "n": "default"
+      },
+      "reason": "cannot be: exactly one of d, n, power is left out (the one solved for; sig.level is 0.05 when left out); two left out is pwr's error \"exactly one of ... must be NULL\", compared by no row (1.35.1 P3t, experiments/fuzz1351-tests-Bpwr.R)"
+    },
+    {
+      "fn": "pwrNormTest",
+      "levels": {
+        "d": "default",
+        "power": "default"
+      },
+      "reason": "cannot be: exactly one of d, n, power is left out (the one solved for; sig.level is 0.05 when left out); two left out is pwr's error \"exactly one of ... must be NULL\", compared by no row (1.35.1 P3t, experiments/fuzz1351-tests-Bpwr.R)"
+    },
+    {
+      "fn": "pwrNormTest",
+      "levels": {
+        "n": "default",
+        "power": "default"
+      },
+      "reason": "cannot be: exactly one of d, n, power is left out (the one solved for; sig.level is 0.05 when left out); two left out is pwr's error \"exactly one of ... must be NULL\", compared by no row (1.35.1 P3t, experiments/fuzz1351-tests-Bpwr.R)"
+    },
+    {
+      "fn": "pwrRTest",
+      "levels": {
+        "@optionsCombined": "no",
+        "n": "*"
+      },
+      "reason": "cannot be: exactly one of the quantities is left out (the one solved for), so at least two options are given and optionsCombined is always yes (an error row of one option is its own row) (1.35.1 P3t, experiments/fuzz1351-tests-Bpwr.R)"
+    },
+    {
+      "fn": "pwrRTest",
+      "levels": {
+        "@optionsCombined": "no",
+        "r": "*"
+      },
+      "reason": "cannot be: exactly one of the quantities is left out (the one solved for), so at least two options are given and optionsCombined is always yes (an error row of one option is its own row) (1.35.1 P3t, experiments/fuzz1351-tests-Bpwr.R)"
+    },
+    {
+      "fn": "pwrRTest",
+      "levels": {
+        "@optionsCombined": "no",
+        "sigLevel": "*"
+      },
+      "reason": "cannot be: exactly one of the quantities is left out (the one solved for), so at least two options are given and optionsCombined is always yes (an error row of one option is its own row) (1.35.1 P3t, experiments/fuzz1351-tests-Bpwr.R)"
+    },
+    {
+      "fn": "pwrRTest",
+      "levels": {
+        "@optionsCombined": "no",
+        "power": "*"
+      },
+      "reason": "cannot be: exactly one of the quantities is left out (the one solved for), so at least two options are given and optionsCombined is always yes (an error row of one option is its own row) (1.35.1 P3t, experiments/fuzz1351-tests-Bpwr.R)"
+    },
+    {
+      "fn": "pwrRTest",
+      "levels": {
+        "@optionsCombined": "no",
+        "alternative": "*"
+      },
+      "reason": "cannot be: exactly one of the quantities is left out (the one solved for), so at least two options are given and optionsCombined is always yes (an error row of one option is its own row) (1.35.1 P3t, experiments/fuzz1351-tests-Bpwr.R)"
+    },
+    {
+      "fn": "pwrRTest",
+      "levels": {
+        "n": "default",
+        "r": "default"
+      },
+      "reason": "cannot be: exactly one of n, r, power is left out (the one solved for; sig.level is 0.05 when left out); two left out is pwr's error \"exactly one of ... must be NULL\", compared by no row (1.35.1 P3t, experiments/fuzz1351-tests-Bpwr.R)"
+    },
+    {
+      "fn": "pwrRTest",
+      "levels": {
+        "n": "default",
+        "power": "default"
+      },
+      "reason": "cannot be: exactly one of n, r, power is left out (the one solved for; sig.level is 0.05 when left out); two left out is pwr's error \"exactly one of ... must be NULL\", compared by no row (1.35.1 P3t, experiments/fuzz1351-tests-Bpwr.R)"
+    },
+    {
+      "fn": "pwrRTest",
+      "levels": {
+        "r": "default",
+        "power": "default"
+      },
+      "reason": "cannot be: exactly one of n, r, power is left out (the one solved for; sig.level is 0.05 when left out); two left out is pwr's error \"exactly one of ... must be NULL\", compared by no row (1.35.1 P3t, experiments/fuzz1351-tests-Bpwr.R)"
+    },
+    {
+      "fn": "pwrChisqTest",
+      "levels": {
+        "@optionsCombined": "no",
+        "w": "*"
+      },
+      "reason": "cannot be: exactly one of the quantities is left out (the one solved for), so at least two options are given and optionsCombined is always yes (an error row of one option is its own row) (1.35.1 P3t, experiments/fuzz1351-tests-Bpwr.R)"
+    },
+    {
+      "fn": "pwrChisqTest",
+      "levels": {
+        "@optionsCombined": "no",
+        "N": "*"
+      },
+      "reason": "cannot be: exactly one of the quantities is left out (the one solved for), so at least two options are given and optionsCombined is always yes (an error row of one option is its own row) (1.35.1 P3t, experiments/fuzz1351-tests-Bpwr.R)"
+    },
+    {
+      "fn": "pwrChisqTest",
+      "levels": {
+        "@optionsCombined": "no",
+        "df": "*"
+      },
+      "reason": "cannot be: exactly one of the quantities is left out (the one solved for), so at least two options are given and optionsCombined is always yes (an error row of one option is its own row) (1.35.1 P3t, experiments/fuzz1351-tests-Bpwr.R)"
+    },
+    {
+      "fn": "pwrChisqTest",
+      "levels": {
+        "@optionsCombined": "no",
+        "sigLevel": "*"
+      },
+      "reason": "cannot be: exactly one of the quantities is left out (the one solved for), so at least two options are given and optionsCombined is always yes (an error row of one option is its own row) (1.35.1 P3t, experiments/fuzz1351-tests-Bpwr.R)"
+    },
+    {
+      "fn": "pwrChisqTest",
+      "levels": {
+        "@optionsCombined": "no",
+        "power": "*"
+      },
+      "reason": "cannot be: exactly one of the quantities is left out (the one solved for), so at least two options are given and optionsCombined is always yes (an error row of one option is its own row) (1.35.1 P3t, experiments/fuzz1351-tests-Bpwr.R)"
+    },
+    {
+      "fn": "pwrChisqTest",
+      "levels": {
+        "w": "default",
+        "N": "default"
+      },
+      "reason": "cannot be: exactly one of w, N, power is left out (the one solved for; sig.level is 0.05 when left out); two left out is pwr's error \"exactly one of ... must be NULL\", compared by no row (1.35.1 P3t, experiments/fuzz1351-tests-Bpwr.R)"
+    },
+    {
+      "fn": "pwrChisqTest",
+      "levels": {
+        "w": "default",
+        "power": "default"
+      },
+      "reason": "cannot be: exactly one of w, N, power is left out (the one solved for; sig.level is 0.05 when left out); two left out is pwr's error \"exactly one of ... must be NULL\", compared by no row (1.35.1 P3t, experiments/fuzz1351-tests-Bpwr.R)"
+    },
+    {
+      "fn": "pwrChisqTest",
+      "levels": {
+        "N": "default",
+        "power": "default"
+      },
+      "reason": "cannot be: exactly one of w, N, power is left out (the one solved for; sig.level is 0.05 when left out); two left out is pwr's error \"exactly one of ... must be NULL\", compared by no row (1.35.1 P3t, experiments/fuzz1351-tests-Bpwr.R)"
+    },
+    {
+      "fn": "pwrAnovaTest",
+      "levels": {
+        "@optionsCombined": "no",
+        "k": "*"
+      },
+      "reason": "cannot be: exactly one of the quantities is left out (the one solved for), so at least two options are given and optionsCombined is always yes (an error row of one option is its own row) (1.35.1 P3t, experiments/fuzz1351-tests-Bpwr.R)"
+    },
+    {
+      "fn": "pwrAnovaTest",
+      "levels": {
+        "@optionsCombined": "no",
+        "n": "*"
+      },
+      "reason": "cannot be: exactly one of the quantities is left out (the one solved for), so at least two options are given and optionsCombined is always yes (an error row of one option is its own row) (1.35.1 P3t, experiments/fuzz1351-tests-Bpwr.R)"
+    },
+    {
+      "fn": "pwrAnovaTest",
+      "levels": {
+        "@optionsCombined": "no",
+        "f": "*"
+      },
+      "reason": "cannot be: exactly one of the quantities is left out (the one solved for), so at least two options are given and optionsCombined is always yes (an error row of one option is its own row) (1.35.1 P3t, experiments/fuzz1351-tests-Bpwr.R)"
+    },
+    {
+      "fn": "pwrAnovaTest",
+      "levels": {
+        "@optionsCombined": "no",
+        "sigLevel": "*"
+      },
+      "reason": "cannot be: exactly one of the quantities is left out (the one solved for), so at least two options are given and optionsCombined is always yes (an error row of one option is its own row) (1.35.1 P3t, experiments/fuzz1351-tests-Bpwr.R)"
+    },
+    {
+      "fn": "pwrAnovaTest",
+      "levels": {
+        "@optionsCombined": "no",
+        "power": "*"
+      },
+      "reason": "cannot be: exactly one of the quantities is left out (the one solved for), so at least two options are given and optionsCombined is always yes (an error row of one option is its own row) (1.35.1 P3t, experiments/fuzz1351-tests-Bpwr.R)"
+    },
+    {
+      "fn": "pwrAnovaTest",
+      "levels": {
+        "k": "default",
+        "n": "default"
+      },
+      "reason": "cannot be: exactly one of k, n, f, power is left out (the one solved for; sig.level is 0.05 when left out); two left out is pwr's error \"exactly one of ... must be NULL\", compared by no row (1.35.1 P3t, experiments/fuzz1351-tests-Bpwr.R)"
+    },
+    {
+      "fn": "pwrAnovaTest",
+      "levels": {
+        "k": "default",
+        "f": "default"
+      },
+      "reason": "cannot be: exactly one of k, n, f, power is left out (the one solved for; sig.level is 0.05 when left out); two left out is pwr's error \"exactly one of ... must be NULL\", compared by no row (1.35.1 P3t, experiments/fuzz1351-tests-Bpwr.R)"
+    },
+    {
+      "fn": "pwrAnovaTest",
+      "levels": {
+        "k": "default",
+        "power": "default"
+      },
+      "reason": "cannot be: exactly one of k, n, f, power is left out (the one solved for; sig.level is 0.05 when left out); two left out is pwr's error \"exactly one of ... must be NULL\", compared by no row (1.35.1 P3t, experiments/fuzz1351-tests-Bpwr.R)"
+    },
+    {
+      "fn": "pwrAnovaTest",
+      "levels": {
+        "n": "default",
+        "f": "default"
+      },
+      "reason": "cannot be: exactly one of k, n, f, power is left out (the one solved for; sig.level is 0.05 when left out); two left out is pwr's error \"exactly one of ... must be NULL\", compared by no row (1.35.1 P3t, experiments/fuzz1351-tests-Bpwr.R)"
+    },
+    {
+      "fn": "pwrAnovaTest",
+      "levels": {
+        "n": "default",
+        "power": "default"
+      },
+      "reason": "cannot be: exactly one of k, n, f, power is left out (the one solved for; sig.level is 0.05 when left out); two left out is pwr's error \"exactly one of ... must be NULL\", compared by no row (1.35.1 P3t, experiments/fuzz1351-tests-Bpwr.R)"
+    },
+    {
+      "fn": "pwrAnovaTest",
+      "levels": {
+        "f": "default",
+        "power": "default"
+      },
+      "reason": "cannot be: exactly one of k, n, f, power is left out (the one solved for; sig.level is 0.05 when left out); two left out is pwr's error \"exactly one of ... must be NULL\", compared by no row (1.35.1 P3t, experiments/fuzz1351-tests-Bpwr.R)"
+    },
+    {
+      "fn": "pwrF2Test",
+      "levels": {
+        "@optionsCombined": "no",
+        "u": "*"
+      },
+      "reason": "cannot be: exactly one of the quantities is left out (the one solved for), so at least two options are given and optionsCombined is always yes (an error row of one option is its own row) (1.35.1 P3t, experiments/fuzz1351-tests-Bpwr.R)"
+    },
+    {
+      "fn": "pwrF2Test",
+      "levels": {
+        "@optionsCombined": "no",
+        "v": "*"
+      },
+      "reason": "cannot be: exactly one of the quantities is left out (the one solved for), so at least two options are given and optionsCombined is always yes (an error row of one option is its own row) (1.35.1 P3t, experiments/fuzz1351-tests-Bpwr.R)"
+    },
+    {
+      "fn": "pwrF2Test",
+      "levels": {
+        "@optionsCombined": "no",
+        "f2": "*"
+      },
+      "reason": "cannot be: exactly one of the quantities is left out (the one solved for), so at least two options are given and optionsCombined is always yes (an error row of one option is its own row) (1.35.1 P3t, experiments/fuzz1351-tests-Bpwr.R)"
+    },
+    {
+      "fn": "pwrF2Test",
+      "levels": {
+        "@optionsCombined": "no",
+        "sigLevel": "*"
+      },
+      "reason": "cannot be: exactly one of the quantities is left out (the one solved for), so at least two options are given and optionsCombined is always yes (an error row of one option is its own row) (1.35.1 P3t, experiments/fuzz1351-tests-Bpwr.R)"
+    },
+    {
+      "fn": "pwrF2Test",
+      "levels": {
+        "@optionsCombined": "no",
+        "power": "*"
+      },
+      "reason": "cannot be: exactly one of the quantities is left out (the one solved for), so at least two options are given and optionsCombined is always yes (an error row of one option is its own row) (1.35.1 P3t, experiments/fuzz1351-tests-Bpwr.R)"
+    },
+    {
+      "fn": "pwrF2Test",
+      "levels": {
+        "u": "default",
+        "v": "default"
+      },
+      "reason": "cannot be: exactly one of u, v, f2, power is left out (the one solved for; sig.level is 0.05 when left out); two left out is pwr's error \"exactly one of ... must be NULL\", compared by no row (1.35.1 P3t, experiments/fuzz1351-tests-Bpwr.R)"
+    },
+    {
+      "fn": "pwrF2Test",
+      "levels": {
+        "u": "default",
+        "f2": "default"
+      },
+      "reason": "cannot be: exactly one of u, v, f2, power is left out (the one solved for; sig.level is 0.05 when left out); two left out is pwr's error \"exactly one of ... must be NULL\", compared by no row (1.35.1 P3t, experiments/fuzz1351-tests-Bpwr.R)"
+    },
+    {
+      "fn": "pwrF2Test",
+      "levels": {
+        "u": "default",
+        "power": "default"
+      },
+      "reason": "cannot be: exactly one of u, v, f2, power is left out (the one solved for; sig.level is 0.05 when left out); two left out is pwr's error \"exactly one of ... must be NULL\", compared by no row (1.35.1 P3t, experiments/fuzz1351-tests-Bpwr.R)"
+    },
+    {
+      "fn": "pwrF2Test",
+      "levels": {
+        "v": "default",
+        "f2": "default"
+      },
+      "reason": "cannot be: exactly one of u, v, f2, power is left out (the one solved for; sig.level is 0.05 when left out); two left out is pwr's error \"exactly one of ... must be NULL\", compared by no row (1.35.1 P3t, experiments/fuzz1351-tests-Bpwr.R)"
+    },
+    {
+      "fn": "pwrF2Test",
+      "levels": {
+        "v": "default",
+        "power": "default"
+      },
+      "reason": "cannot be: exactly one of u, v, f2, power is left out (the one solved for; sig.level is 0.05 when left out); two left out is pwr's error \"exactly one of ... must be NULL\", compared by no row (1.35.1 P3t, experiments/fuzz1351-tests-Bpwr.R)"
+    },
+    {
+      "fn": "pwrF2Test",
+      "levels": {
+        "f2": "default",
+        "power": "default"
+      },
+      "reason": "cannot be: exactly one of u, v, f2, power is left out (the one solved for; sig.level is 0.05 when left out); two left out is pwr's error \"exactly one of ... must be NULL\", compared by no row (1.35.1 P3t, experiments/fuzz1351-tests-Bpwr.R)"
+    },
+    {
+      "fn": "pwrChisqTest",
+      "levels": {
+        "df": "default",
+        "w": "*"
+      },
+      "reason": "df has no default in pwr.chisq.test (R requires it): the experiment always gives one (1.35.1 P3t, experiments/fuzz1351-tests-Bpwr.R)"
+    },
+    {
+      "fn": "pwrChisqTest",
+      "levels": {
+        "df": "default",
+        "N": "*"
+      },
+      "reason": "df has no default in pwr.chisq.test (R requires it): the experiment always gives one (1.35.1 P3t, experiments/fuzz1351-tests-Bpwr.R)"
+    },
+    {
+      "fn": "pwrChisqTest",
+      "levels": {
+        "df": "default",
+        "sigLevel": "*"
+      },
+      "reason": "df has no default in pwr.chisq.test (R requires it): the experiment always gives one (1.35.1 P3t, experiments/fuzz1351-tests-Bpwr.R)"
+    },
+    {
+      "fn": "pwrChisqTest",
+      "levels": {
+        "df": "default",
+        "power": "*"
+      },
+      "reason": "df has no default in pwr.chisq.test (R requires it): the experiment always gives one (1.35.1 P3t, experiments/fuzz1351-tests-Bpwr.R)"
+    },
+    {
+      "fn": "pwrChisqTest",
+      "levels": {
+        "df": "default",
+        "@optionsCombined": "*"
+      },
+      "reason": "df has no default in pwr.chisq.test (R requires it): the experiment always gives one (1.35.1 P3t, experiments/fuzz1351-tests-Bpwr.R)"
+    },
+    {
+      "fn": "powerTTest",
+      "levels": {
+        "@optionsCombined": "no",
+        "n": "*"
+      },
+      "reason": "cannot be: exactly one of the quantities is left out (the one solved for), so at least two options are given and optionsCombined is always yes (1.35.1 P3t, experiments/fuzz1351-tests-Bpower.R)"
+    },
+    {
+      "fn": "powerTTest",
+      "levels": {
+        "@optionsCombined": "no",
+        "delta": "*"
+      },
+      "reason": "cannot be: exactly one of the quantities is left out (the one solved for), so at least two options are given and optionsCombined is always yes (1.35.1 P3t, experiments/fuzz1351-tests-Bpower.R)"
+    },
+    {
+      "fn": "powerTTest",
+      "levels": {
+        "@optionsCombined": "no",
+        "sd": "*"
+      },
+      "reason": "cannot be: exactly one of the quantities is left out (the one solved for), so at least two options are given and optionsCombined is always yes (1.35.1 P3t, experiments/fuzz1351-tests-Bpower.R)"
+    },
+    {
+      "fn": "powerTTest",
+      "levels": {
+        "@optionsCombined": "no",
+        "sigLevel": "*"
+      },
+      "reason": "cannot be: exactly one of the quantities is left out (the one solved for), so at least two options are given and optionsCombined is always yes (1.35.1 P3t, experiments/fuzz1351-tests-Bpower.R)"
+    },
+    {
+      "fn": "powerTTest",
+      "levels": {
+        "@optionsCombined": "no",
+        "power": "*"
+      },
+      "reason": "cannot be: exactly one of the quantities is left out (the one solved for), so at least two options are given and optionsCombined is always yes (1.35.1 P3t, experiments/fuzz1351-tests-Bpower.R)"
+    },
+    {
+      "fn": "powerTTest",
+      "levels": {
+        "@optionsCombined": "no",
+        "type": "*"
+      },
+      "reason": "cannot be: exactly one of the quantities is left out (the one solved for), so at least two options are given and optionsCombined is always yes (1.35.1 P3t, experiments/fuzz1351-tests-Bpower.R)"
+    },
+    {
+      "fn": "powerTTest",
+      "levels": {
+        "@optionsCombined": "no",
+        "alternative": "*"
+      },
+      "reason": "cannot be: exactly one of the quantities is left out (the one solved for), so at least two options are given and optionsCombined is always yes (1.35.1 P3t, experiments/fuzz1351-tests-Bpower.R)"
+    },
+    {
+      "fn": "powerTTest",
+      "levels": {
+        "@optionsCombined": "no",
+        "strict": "*"
+      },
+      "reason": "cannot be: exactly one of the quantities is left out (the one solved for), so at least two options are given and optionsCombined is always yes (1.35.1 P3t, experiments/fuzz1351-tests-Bpower.R)"
+    },
+    {
+      "fn": "powerTTest",
+      "levels": {
+        "@optionsCombined": "no",
+        "tol": "*"
+      },
+      "reason": "cannot be: exactly one of the quantities is left out (the one solved for), so at least two options are given and optionsCombined is always yes (1.35.1 P3t, experiments/fuzz1351-tests-Bpower.R)"
+    },
+    {
+      "fn": "powerTTest",
+      "levels": {
+        "n": "default",
+        "delta": "default"
+      },
+      "reason": "cannot be: exactly one of n, delta, power (and sd, sig.level, passed as NULL) is left out, the one solved for; two left out is R's error \"exactly one of ... must be NULL\", compared by no row (1.35.1 P3t, experiments/fuzz1351-tests-Bpower.R)"
+    },
+    {
+      "fn": "powerTTest",
+      "levels": {
+        "n": "default",
+        "power": "default"
+      },
+      "reason": "cannot be: exactly one of n, delta, power (and sd, sig.level, passed as NULL) is left out, the one solved for; two left out is R's error \"exactly one of ... must be NULL\", compared by no row (1.35.1 P3t, experiments/fuzz1351-tests-Bpower.R)"
+    },
+    {
+      "fn": "powerTTest",
+      "levels": {
+        "delta": "default",
+        "power": "default"
+      },
+      "reason": "cannot be: exactly one of n, delta, power (and sd, sig.level, passed as NULL) is left out, the one solved for; two left out is R's error \"exactly one of ... must be NULL\", compared by no row (1.35.1 P3t, experiments/fuzz1351-tests-Bpower.R)"
+    },
+    {
+      "fn": "powerPropTest",
+      "levels": {
+        "@optionsCombined": "no",
+        "n": "*"
+      },
+      "reason": "cannot be: exactly one of the quantities is left out (the one solved for), so at least two options are given and optionsCombined is always yes (1.35.1 P3t, experiments/fuzz1351-tests-Bpower.R)"
+    },
+    {
+      "fn": "powerPropTest",
+      "levels": {
+        "@optionsCombined": "no",
+        "p1": "*"
+      },
+      "reason": "cannot be: exactly one of the quantities is left out (the one solved for), so at least two options are given and optionsCombined is always yes (1.35.1 P3t, experiments/fuzz1351-tests-Bpower.R)"
+    },
+    {
+      "fn": "powerPropTest",
+      "levels": {
+        "@optionsCombined": "no",
+        "p2": "*"
+      },
+      "reason": "cannot be: exactly one of the quantities is left out (the one solved for), so at least two options are given and optionsCombined is always yes (1.35.1 P3t, experiments/fuzz1351-tests-Bpower.R)"
+    },
+    {
+      "fn": "powerPropTest",
+      "levels": {
+        "@optionsCombined": "no",
+        "sigLevel": "*"
+      },
+      "reason": "cannot be: exactly one of the quantities is left out (the one solved for), so at least two options are given and optionsCombined is always yes (1.35.1 P3t, experiments/fuzz1351-tests-Bpower.R)"
+    },
+    {
+      "fn": "powerPropTest",
+      "levels": {
+        "@optionsCombined": "no",
+        "power": "*"
+      },
+      "reason": "cannot be: exactly one of the quantities is left out (the one solved for), so at least two options are given and optionsCombined is always yes (1.35.1 P3t, experiments/fuzz1351-tests-Bpower.R)"
+    },
+    {
+      "fn": "powerPropTest",
+      "levels": {
+        "@optionsCombined": "no",
+        "alternative": "*"
+      },
+      "reason": "cannot be: exactly one of the quantities is left out (the one solved for), so at least two options are given and optionsCombined is always yes (1.35.1 P3t, experiments/fuzz1351-tests-Bpower.R)"
+    },
+    {
+      "fn": "powerPropTest",
+      "levels": {
+        "@optionsCombined": "no",
+        "strict": "*"
+      },
+      "reason": "cannot be: exactly one of the quantities is left out (the one solved for), so at least two options are given and optionsCombined is always yes (1.35.1 P3t, experiments/fuzz1351-tests-Bpower.R)"
+    },
+    {
+      "fn": "powerPropTest",
+      "levels": {
+        "@optionsCombined": "no",
+        "tol": "*"
+      },
+      "reason": "cannot be: exactly one of the quantities is left out (the one solved for), so at least two options are given and optionsCombined is always yes (1.35.1 P3t, experiments/fuzz1351-tests-Bpower.R)"
+    },
+    {
+      "fn": "powerPropTest",
+      "levels": {
+        "n": "default",
+        "p1": "default"
+      },
+      "reason": "cannot be: exactly one of n, p1, p2, power (and sd, sig.level, passed as NULL) is left out, the one solved for; two left out is R's error \"exactly one of ... must be NULL\", compared by no row (1.35.1 P3t, experiments/fuzz1351-tests-Bpower.R)"
+    },
+    {
+      "fn": "powerPropTest",
+      "levels": {
+        "n": "default",
+        "p2": "default"
+      },
+      "reason": "cannot be: exactly one of n, p1, p2, power (and sd, sig.level, passed as NULL) is left out, the one solved for; two left out is R's error \"exactly one of ... must be NULL\", compared by no row (1.35.1 P3t, experiments/fuzz1351-tests-Bpower.R)"
+    },
+    {
+      "fn": "powerPropTest",
+      "levels": {
+        "n": "default",
+        "power": "default"
+      },
+      "reason": "cannot be: exactly one of n, p1, p2, power (and sd, sig.level, passed as NULL) is left out, the one solved for; two left out is R's error \"exactly one of ... must be NULL\", compared by no row (1.35.1 P3t, experiments/fuzz1351-tests-Bpower.R)"
+    },
+    {
+      "fn": "powerPropTest",
+      "levels": {
+        "p1": "default",
+        "p2": "default"
+      },
+      "reason": "cannot be: exactly one of n, p1, p2, power (and sd, sig.level, passed as NULL) is left out, the one solved for; two left out is R's error \"exactly one of ... must be NULL\", compared by no row (1.35.1 P3t, experiments/fuzz1351-tests-Bpower.R)"
+    },
+    {
+      "fn": "powerPropTest",
+      "levels": {
+        "p1": "default",
+        "power": "default"
+      },
+      "reason": "cannot be: exactly one of n, p1, p2, power (and sd, sig.level, passed as NULL) is left out, the one solved for; two left out is R's error \"exactly one of ... must be NULL\", compared by no row (1.35.1 P3t, experiments/fuzz1351-tests-Bpower.R)"
+    },
+    {
+      "fn": "powerPropTest",
+      "levels": {
+        "p2": "default",
+        "power": "default"
+      },
+      "reason": "cannot be: exactly one of n, p1, p2, power (and sd, sig.level, passed as NULL) is left out, the one solved for; two left out is R's error \"exactly one of ... must be NULL\", compared by no row (1.35.1 P3t, experiments/fuzz1351-tests-Bpower.R)"
+    },
+    {
+      "fn": "powerAnovaTest",
+      "levels": {
+        "@optionsCombined": "no",
+        "groups": "*"
+      },
+      "reason": "cannot be: exactly one of the quantities is left out (the one solved for), so at least two options are given and optionsCombined is always yes (1.35.1 P3t, experiments/fuzz1351-tests-Bpower.R)"
+    },
+    {
+      "fn": "powerAnovaTest",
+      "levels": {
+        "@optionsCombined": "no",
+        "n": "*"
+      },
+      "reason": "cannot be: exactly one of the quantities is left out (the one solved for), so at least two options are given and optionsCombined is always yes (1.35.1 P3t, experiments/fuzz1351-tests-Bpower.R)"
+    },
+    {
+      "fn": "powerAnovaTest",
+      "levels": {
+        "@optionsCombined": "no",
+        "betweenVar": "*"
+      },
+      "reason": "cannot be: exactly one of the quantities is left out (the one solved for), so at least two options are given and optionsCombined is always yes (1.35.1 P3t, experiments/fuzz1351-tests-Bpower.R)"
+    },
+    {
+      "fn": "powerAnovaTest",
+      "levels": {
+        "@optionsCombined": "no",
+        "withinVar": "*"
+      },
+      "reason": "cannot be: exactly one of the quantities is left out (the one solved for), so at least two options are given and optionsCombined is always yes (1.35.1 P3t, experiments/fuzz1351-tests-Bpower.R)"
+    },
+    {
+      "fn": "powerAnovaTest",
+      "levels": {
+        "@optionsCombined": "no",
+        "sigLevel": "*"
+      },
+      "reason": "cannot be: exactly one of the quantities is left out (the one solved for), so at least two options are given and optionsCombined is always yes (1.35.1 P3t, experiments/fuzz1351-tests-Bpower.R)"
+    },
+    {
+      "fn": "powerAnovaTest",
+      "levels": {
+        "@optionsCombined": "no",
+        "power": "*"
+      },
+      "reason": "cannot be: exactly one of the quantities is left out (the one solved for), so at least two options are given and optionsCombined is always yes (1.35.1 P3t, experiments/fuzz1351-tests-Bpower.R)"
+    },
+    {
+      "fn": "powerAnovaTest",
+      "levels": {
+        "groups": "default",
+        "n": "default"
+      },
+      "reason": "cannot be: exactly one of groups, n, betweenVar, withinVar, power (and sd, sig.level, passed as NULL) is left out, the one solved for; two left out is R's error \"exactly one of ... must be NULL\", compared by no row (1.35.1 P3t, experiments/fuzz1351-tests-Bpower.R)"
+    },
+    {
+      "fn": "powerAnovaTest",
+      "levels": {
+        "groups": "default",
+        "betweenVar": "default"
+      },
+      "reason": "cannot be: exactly one of groups, n, betweenVar, withinVar, power (and sd, sig.level, passed as NULL) is left out, the one solved for; two left out is R's error \"exactly one of ... must be NULL\", compared by no row (1.35.1 P3t, experiments/fuzz1351-tests-Bpower.R)"
+    },
+    {
+      "fn": "powerAnovaTest",
+      "levels": {
+        "groups": "default",
+        "withinVar": "default"
+      },
+      "reason": "cannot be: exactly one of groups, n, betweenVar, withinVar, power (and sd, sig.level, passed as NULL) is left out, the one solved for; two left out is R's error \"exactly one of ... must be NULL\", compared by no row (1.35.1 P3t, experiments/fuzz1351-tests-Bpower.R)"
+    },
+    {
+      "fn": "powerAnovaTest",
+      "levels": {
+        "groups": "default",
+        "power": "default"
+      },
+      "reason": "cannot be: exactly one of groups, n, betweenVar, withinVar, power (and sd, sig.level, passed as NULL) is left out, the one solved for; two left out is R's error \"exactly one of ... must be NULL\", compared by no row (1.35.1 P3t, experiments/fuzz1351-tests-Bpower.R)"
+    },
+    {
+      "fn": "powerAnovaTest",
+      "levels": {
+        "n": "default",
+        "betweenVar": "default"
+      },
+      "reason": "cannot be: exactly one of groups, n, betweenVar, withinVar, power (and sd, sig.level, passed as NULL) is left out, the one solved for; two left out is R's error \"exactly one of ... must be NULL\", compared by no row (1.35.1 P3t, experiments/fuzz1351-tests-Bpower.R)"
+    },
+    {
+      "fn": "powerAnovaTest",
+      "levels": {
+        "n": "default",
+        "withinVar": "default"
+      },
+      "reason": "cannot be: exactly one of groups, n, betweenVar, withinVar, power (and sd, sig.level, passed as NULL) is left out, the one solved for; two left out is R's error \"exactly one of ... must be NULL\", compared by no row (1.35.1 P3t, experiments/fuzz1351-tests-Bpower.R)"
+    },
+    {
+      "fn": "powerAnovaTest",
+      "levels": {
+        "n": "default",
+        "power": "default"
+      },
+      "reason": "cannot be: exactly one of groups, n, betweenVar, withinVar, power (and sd, sig.level, passed as NULL) is left out, the one solved for; two left out is R's error \"exactly one of ... must be NULL\", compared by no row (1.35.1 P3t, experiments/fuzz1351-tests-Bpower.R)"
+    },
+    {
+      "fn": "powerAnovaTest",
+      "levels": {
+        "betweenVar": "default",
+        "withinVar": "default"
+      },
+      "reason": "cannot be: exactly one of groups, n, betweenVar, withinVar, power (and sd, sig.level, passed as NULL) is left out, the one solved for; two left out is R's error \"exactly one of ... must be NULL\", compared by no row (1.35.1 P3t, experiments/fuzz1351-tests-Bpower.R)"
+    },
+    {
+      "fn": "powerAnovaTest",
+      "levels": {
+        "betweenVar": "default",
+        "power": "default"
+      },
+      "reason": "cannot be: exactly one of groups, n, betweenVar, withinVar, power (and sd, sig.level, passed as NULL) is left out, the one solved for; two left out is R's error \"exactly one of ... must be NULL\", compared by no row (1.35.1 P3t, experiments/fuzz1351-tests-Bpower.R)"
+    },
+    {
+      "fn": "powerAnovaTest",
+      "levels": {
+        "withinVar": "default",
+        "power": "default"
+      },
+      "reason": "cannot be: exactly one of groups, n, betweenVar, withinVar, power (and sd, sig.level, passed as NULL) is left out, the one solved for; two left out is R's error \"exactly one of ... must be NULL\", compared by no row (1.35.1 P3t, experiments/fuzz1351-tests-Bpower.R)"
+    },
+    {
+      "fn": "cuminc",
+      "levels": {
+        "group": "given",
+        "strata": "given",
+        "@optionsCombined": "no"
+      },
+      "reason": "group and strata given are two options together, which optionsCombined no excludes by its definition (1.35.1 P3w, experiments/fuzz1351-tests-Csurv.R)"
+    },
+    {
+      "fn": "epiSsequb",
+      "levels": {
+        "sidedTest": "*",
+        "n": "*"
+      },
+      "reason": "cannot be compared: epiR's epi.ssequb has no sided.test argument (R: \"unused argument\"), so no case gives sidedTest with n (1.35.1 P3v, experiments/fuzz1351-tests-Bss.R)"
+    },
+    {
+      "fn": "epiSsequb",
+      "levels": {
+        "sidedTest": "*",
+        "power": "*"
+      },
+      "reason": "cannot be compared: epiR's epi.ssequb has no sided.test argument (R: \"unused argument\"), so no case gives sidedTest with power (1.35.1 P3v, experiments/fuzz1351-tests-Bss.R)"
+    },
+    {
+      "fn": "epiSsequb",
+      "levels": {
+        "sidedTest": "*",
+        "r": "*"
+      },
+      "reason": "cannot be compared: epiR's epi.ssequb has no sided.test argument (R: \"unused argument\"), so no case gives sidedTest with r (1.35.1 P3v, experiments/fuzz1351-tests-Bss.R)"
+    },
+    {
+      "fn": "epiSsequb",
+      "levels": {
+        "sidedTest": "*",
+        "type": "*"
+      },
+      "reason": "cannot be compared: epiR's epi.ssequb has no sided.test argument (R: \"unused argument\"), so no case gives sidedTest with type (1.35.1 P3v, experiments/fuzz1351-tests-Bss.R)"
+    },
+    {
+      "fn": "epiSsequb",
+      "levels": {
+        "sidedTest": "*",
+        "nfractional": "*"
+      },
+      "reason": "cannot be compared: epiR's epi.ssequb has no sided.test argument (R: \"unused argument\"), so no case gives sidedTest with nfractional (1.35.1 P3v, experiments/fuzz1351-tests-Bss.R)"
+    },
+    {
+      "fn": "epiSsequb",
+      "levels": {
+        "sidedTest": "*",
+        "alpha": "*"
+      },
+      "reason": "cannot be compared: epiR's epi.ssequb has no sided.test argument (R: \"unused argument\"), so no case gives sidedTest with alpha (1.35.1 P3v, experiments/fuzz1351-tests-Bss.R)"
+    },
+    {
+      "fn": "epiSsequc",
+      "levels": {
+        "sidedTest": "*",
+        "n": "*"
+      },
+      "reason": "cannot be compared: epiR's epi.ssequc has no sided.test argument (R: \"unused argument\"), so no case gives sidedTest with n (1.35.1 P3v, experiments/fuzz1351-tests-Bss.R)"
+    },
+    {
+      "fn": "epiSsequc",
+      "levels": {
+        "sidedTest": "*",
+        "power": "*"
+      },
+      "reason": "cannot be compared: epiR's epi.ssequc has no sided.test argument (R: \"unused argument\"), so no case gives sidedTest with power (1.35.1 P3v, experiments/fuzz1351-tests-Bss.R)"
+    },
+    {
+      "fn": "epiSsequc",
+      "levels": {
+        "sidedTest": "*",
+        "r": "*"
+      },
+      "reason": "cannot be compared: epiR's epi.ssequc has no sided.test argument (R: \"unused argument\"), so no case gives sidedTest with r (1.35.1 P3v, experiments/fuzz1351-tests-Bss.R)"
+    },
+    {
+      "fn": "epiSsequc",
+      "levels": {
+        "sidedTest": "*",
+        "type": "*"
+      },
+      "reason": "cannot be compared: epiR's epi.ssequc has no sided.test argument (R: \"unused argument\"), so no case gives sidedTest with type (1.35.1 P3v, experiments/fuzz1351-tests-Bss.R)"
+    },
+    {
+      "fn": "epiSsequc",
+      "levels": {
+        "sidedTest": "*",
+        "nfractional": "*"
+      },
+      "reason": "cannot be compared: epiR's epi.ssequc has no sided.test argument (R: \"unused argument\"), so no case gives sidedTest with nfractional (1.35.1 P3v, experiments/fuzz1351-tests-Bss.R)"
+    },
+    {
+      "fn": "epiSsequc",
+      "levels": {
+        "sidedTest": "*",
+        "alpha": "*"
+      },
+      "reason": "cannot be compared: epiR's epi.ssequc has no sided.test argument (R: \"unused argument\"), so no case gives sidedTest with alpha (1.35.1 P3v, experiments/fuzz1351-tests-Bss.R)"
+    },
+    {
+      "fn": "epiSsninfb",
+      "levels": {
+        "type": "*",
+        "n": "*"
+      },
+      "reason": "cannot be compared: epiR's epi.ssninfb has no type argument (R: \"unused argument\"), so no case gives type with n (1.35.1 P3v, experiments/fuzz1351-tests-Bss.R)"
+    },
+    {
+      "fn": "epiSsninfb",
+      "levels": {
+        "type": "*",
+        "power": "*"
+      },
+      "reason": "cannot be compared: epiR's epi.ssninfb has no type argument (R: \"unused argument\"), so no case gives type with power (1.35.1 P3v, experiments/fuzz1351-tests-Bss.R)"
+    },
+    {
+      "fn": "epiSsninfb",
+      "levels": {
+        "type": "*",
+        "r": "*"
+      },
+      "reason": "cannot be compared: epiR's epi.ssninfb has no type argument (R: \"unused argument\"), so no case gives type with r (1.35.1 P3v, experiments/fuzz1351-tests-Bss.R)"
+    },
+    {
+      "fn": "epiSsninfb",
+      "levels": {
+        "type": "*",
+        "nfractional": "*"
+      },
+      "reason": "cannot be compared: epiR's epi.ssninfb has no type argument (R: \"unused argument\"), so no case gives type with nfractional (1.35.1 P3v, experiments/fuzz1351-tests-Bss.R)"
+    },
+    {
+      "fn": "epiSsninfb",
+      "levels": {
+        "type": "*",
+        "alpha": "*"
+      },
+      "reason": "cannot be compared: epiR's epi.ssninfb has no type argument (R: \"unused argument\"), so no case gives type with alpha (1.35.1 P3v, experiments/fuzz1351-tests-Bss.R)"
+    },
+    {
+      "fn": "epiSsninfb",
+      "levels": {
+        "type": "*",
+        "sidedTest": "*"
+      },
+      "reason": "cannot be compared: epiR's epi.ssninfb has no type argument (R: \"unused argument\"), so no case gives type with sidedTest (1.35.1 P3v, experiments/fuzz1351-tests-Bss.R)"
+    },
+    {
+      "fn": "epiSsninfb",
+      "levels": {
+        "sidedTest": "*",
+        "n": "*"
+      },
+      "reason": "cannot be compared: epiR's epi.ssninfb has no sided.test argument (R: \"unused argument\"), so no case gives sidedTest with n (1.35.1 P3v, experiments/fuzz1351-tests-Bss.R)"
+    },
+    {
+      "fn": "epiSsninfb",
+      "levels": {
+        "sidedTest": "*",
+        "power": "*"
+      },
+      "reason": "cannot be compared: epiR's epi.ssninfb has no sided.test argument (R: \"unused argument\"), so no case gives sidedTest with power (1.35.1 P3v, experiments/fuzz1351-tests-Bss.R)"
+    },
+    {
+      "fn": "epiSsninfb",
+      "levels": {
+        "sidedTest": "*",
+        "r": "*"
+      },
+      "reason": "cannot be compared: epiR's epi.ssninfb has no sided.test argument (R: \"unused argument\"), so no case gives sidedTest with r (1.35.1 P3v, experiments/fuzz1351-tests-Bss.R)"
+    },
+    {
+      "fn": "epiSsninfb",
+      "levels": {
+        "sidedTest": "*",
+        "nfractional": "*"
+      },
+      "reason": "cannot be compared: epiR's epi.ssninfb has no sided.test argument (R: \"unused argument\"), so no case gives sidedTest with nfractional (1.35.1 P3v, experiments/fuzz1351-tests-Bss.R)"
+    },
+    {
+      "fn": "epiSsninfb",
+      "levels": {
+        "sidedTest": "*",
+        "alpha": "*"
+      },
+      "reason": "cannot be compared: epiR's epi.ssninfb has no sided.test argument (R: \"unused argument\"), so no case gives sidedTest with alpha (1.35.1 P3v, experiments/fuzz1351-tests-Bss.R)"
+    },
+    {
+      "fn": "epiSsninfc",
+      "levels": {
+        "type": "*",
+        "n": "*"
+      },
+      "reason": "cannot be compared: epiR's epi.ssninfc has no type argument (R: \"unused argument\"), so no case gives type with n (1.35.1 P3v, experiments/fuzz1351-tests-Bss.R)"
+    },
+    {
+      "fn": "epiSsninfc",
+      "levels": {
+        "type": "*",
+        "power": "*"
+      },
+      "reason": "cannot be compared: epiR's epi.ssninfc has no type argument (R: \"unused argument\"), so no case gives type with power (1.35.1 P3v, experiments/fuzz1351-tests-Bss.R)"
+    },
+    {
+      "fn": "epiSsninfc",
+      "levels": {
+        "type": "*",
+        "r": "*"
+      },
+      "reason": "cannot be compared: epiR's epi.ssninfc has no type argument (R: \"unused argument\"), so no case gives type with r (1.35.1 P3v, experiments/fuzz1351-tests-Bss.R)"
+    },
+    {
+      "fn": "epiSsninfc",
+      "levels": {
+        "type": "*",
+        "nfractional": "*"
+      },
+      "reason": "cannot be compared: epiR's epi.ssninfc has no type argument (R: \"unused argument\"), so no case gives type with nfractional (1.35.1 P3v, experiments/fuzz1351-tests-Bss.R)"
+    },
+    {
+      "fn": "epiSsninfc",
+      "levels": {
+        "type": "*",
+        "alpha": "*"
+      },
+      "reason": "cannot be compared: epiR's epi.ssninfc has no type argument (R: \"unused argument\"), so no case gives type with alpha (1.35.1 P3v, experiments/fuzz1351-tests-Bss.R)"
+    },
+    {
+      "fn": "epiSsninfc",
+      "levels": {
+        "type": "*",
+        "sidedTest": "*"
+      },
+      "reason": "cannot be compared: epiR's epi.ssninfc has no type argument (R: \"unused argument\"), so no case gives type with sidedTest (1.35.1 P3v, experiments/fuzz1351-tests-Bss.R)"
+    },
+    {
+      "fn": "epiSsninfc",
+      "levels": {
+        "sidedTest": "*",
+        "n": "*"
+      },
+      "reason": "cannot be compared: epiR's epi.ssninfc has no sided.test argument (R: \"unused argument\"), so no case gives sidedTest with n (1.35.1 P3v, experiments/fuzz1351-tests-Bss.R)"
+    },
+    {
+      "fn": "epiSsninfc",
+      "levels": {
+        "sidedTest": "*",
+        "power": "*"
+      },
+      "reason": "cannot be compared: epiR's epi.ssninfc has no sided.test argument (R: \"unused argument\"), so no case gives sidedTest with power (1.35.1 P3v, experiments/fuzz1351-tests-Bss.R)"
+    },
+    {
+      "fn": "epiSsninfc",
+      "levels": {
+        "sidedTest": "*",
+        "r": "*"
+      },
+      "reason": "cannot be compared: epiR's epi.ssninfc has no sided.test argument (R: \"unused argument\"), so no case gives sidedTest with r (1.35.1 P3v, experiments/fuzz1351-tests-Bss.R)"
+    },
+    {
+      "fn": "epiSsninfc",
+      "levels": {
+        "sidedTest": "*",
+        "nfractional": "*"
+      },
+      "reason": "cannot be compared: epiR's epi.ssninfc has no sided.test argument (R: \"unused argument\"), so no case gives sidedTest with nfractional (1.35.1 P3v, experiments/fuzz1351-tests-Bss.R)"
+    },
+    {
+      "fn": "epiSsninfc",
+      "levels": {
+        "sidedTest": "*",
+        "alpha": "*"
+      },
+      "reason": "cannot be compared: epiR's epi.ssninfc has no sided.test argument (R: \"unused argument\"), so no case gives sidedTest with alpha (1.35.1 P3v, experiments/fuzz1351-tests-Bss.R)"
+    },
+    {
+      "fn": "epiSssupb",
+      "levels": {
+        "type": "*",
+        "n": "*"
+      },
+      "reason": "cannot be compared: epiR's epi.sssupb has no type argument (R: \"unused argument\"), so no case gives type with n (1.35.1 P3v, experiments/fuzz1351-tests-Bss.R)"
+    },
+    {
+      "fn": "epiSssupb",
+      "levels": {
+        "type": "*",
+        "power": "*"
+      },
+      "reason": "cannot be compared: epiR's epi.sssupb has no type argument (R: \"unused argument\"), so no case gives type with power (1.35.1 P3v, experiments/fuzz1351-tests-Bss.R)"
+    },
+    {
+      "fn": "epiSssupb",
+      "levels": {
+        "type": "*",
+        "r": "*"
+      },
+      "reason": "cannot be compared: epiR's epi.sssupb has no type argument (R: \"unused argument\"), so no case gives type with r (1.35.1 P3v, experiments/fuzz1351-tests-Bss.R)"
+    },
+    {
+      "fn": "epiSssupb",
+      "levels": {
+        "type": "*",
+        "nfractional": "*"
+      },
+      "reason": "cannot be compared: epiR's epi.sssupb has no type argument (R: \"unused argument\"), so no case gives type with nfractional (1.35.1 P3v, experiments/fuzz1351-tests-Bss.R)"
+    },
+    {
+      "fn": "epiSssupb",
+      "levels": {
+        "type": "*",
+        "alpha": "*"
+      },
+      "reason": "cannot be compared: epiR's epi.sssupb has no type argument (R: \"unused argument\"), so no case gives type with alpha (1.35.1 P3v, experiments/fuzz1351-tests-Bss.R)"
+    },
+    {
+      "fn": "epiSssupb",
+      "levels": {
+        "type": "*",
+        "sidedTest": "*"
+      },
+      "reason": "cannot be compared: epiR's epi.sssupb has no type argument (R: \"unused argument\"), so no case gives type with sidedTest (1.35.1 P3v, experiments/fuzz1351-tests-Bss.R)"
+    },
+    {
+      "fn": "epiSssupc",
+      "levels": {
+        "type": "*",
+        "n": "*"
+      },
+      "reason": "cannot be compared: epiR's epi.sssupc has no type argument (R: \"unused argument\"), so no case gives type with n (1.35.1 P3v, experiments/fuzz1351-tests-Bss.R)"
+    },
+    {
+      "fn": "epiSssupc",
+      "levels": {
+        "type": "*",
+        "power": "*"
+      },
+      "reason": "cannot be compared: epiR's epi.sssupc has no type argument (R: \"unused argument\"), so no case gives type with power (1.35.1 P3v, experiments/fuzz1351-tests-Bss.R)"
+    },
+    {
+      "fn": "epiSssupc",
+      "levels": {
+        "type": "*",
+        "r": "*"
+      },
+      "reason": "cannot be compared: epiR's epi.sssupc has no type argument (R: \"unused argument\"), so no case gives type with r (1.35.1 P3v, experiments/fuzz1351-tests-Bss.R)"
+    },
+    {
+      "fn": "epiSssupc",
+      "levels": {
+        "type": "*",
+        "nfractional": "*"
+      },
+      "reason": "cannot be compared: epiR's epi.sssupc has no type argument (R: \"unused argument\"), so no case gives type with nfractional (1.35.1 P3v, experiments/fuzz1351-tests-Bss.R)"
+    },
+    {
+      "fn": "epiSssupc",
+      "levels": {
+        "type": "*",
+        "alpha": "*"
+      },
+      "reason": "cannot be compared: epiR's epi.sssupc has no type argument (R: \"unused argument\"), so no case gives type with alpha (1.35.1 P3v, experiments/fuzz1351-tests-Bss.R)"
+    },
+    {
+      "fn": "epiSssupc",
+      "levels": {
+        "type": "*",
+        "sidedTest": "*"
+      },
+      "reason": "cannot be compared: epiR's epi.sssupc has no type argument (R: \"unused argument\"), so no case gives type with sidedTest (1.35.1 P3v, experiments/fuzz1351-tests-Bss.R)"
+    },
+    {
+      "fn": "tmerge",
+      "levels": {
+        "tstart": "string",
+        "tstop": "string",
+        "@optionsCombined": "no"
+      },
+      "reason": "tstart and tstop given are two options together, which optionsCombined no excludes by its definition (tstart alone is an error, compared: 1.35.1 P3w, experiments/fuzz1351-tests-Csurv.R)"
+    },
+    {
+      "fn": "rmst2",
+      "levels": {
+        "covariateNames": "given",
+        "@optionsCombined": "no"
+      },
+      "reason": "covariateNames name the columns of covariates, so they come with covariates given (two options; 1.35.1 P3w, experiments/fuzz1351-tests-Crmst.R)"
+    },
+    {
+      "fn": "add1",
+      "levels": {
+        "scale": "*",
+        "@optionsCombined": "no"
+      },
+      "reason": "add1 requires scope (R: \"no terms in scope for adding to object\"), so every other option comes with it: two options at least, @optionsCombined is always yes (1.35.1 P3, experiments/fuzz1351-tests-Bsel.R)"
+    },
+    {
+      "fn": "add1",
+      "levels": {
+        "test": "*",
+        "@optionsCombined": "no"
+      },
+      "reason": "add1 requires scope (R: \"no terms in scope for adding to object\"), so every other option comes with it: two options at least, @optionsCombined is always yes (1.35.1 P3, experiments/fuzz1351-tests-Bsel.R)"
+    },
+    {
+      "fn": "add1",
+      "levels": {
+        "k": "*",
+        "@optionsCombined": "no"
+      },
+      "reason": "add1 requires scope (R: \"no terms in scope for adding to object\"), so every other option comes with it: two options at least, @optionsCombined is always yes (1.35.1 P3, experiments/fuzz1351-tests-Bsel.R)"
+    },
+    {
+      "fn": "vcovHC",
+      "levels": {
+        "type": "*",
+        "omega": "given",
+        "@optionsCombined": "no"
+      },
+      "reason": "cannot be: two options given are optionsCombined (two or more options) (1.35.1 P3, experiments/fuzz1351-tests-Bsw.R)"
+    },
+    {
+      "fn": "vcovHC",
+      "levels": {
+        "type": "*",
+        "sandwich": "*",
+        "@optionsCombined": "no"
+      },
+      "reason": "cannot be: two options given are optionsCombined (two or more options) (1.35.1 P3, experiments/fuzz1351-tests-Bsw.R)"
+    },
+    {
+      "fn": "vcovHC",
+      "levels": {
+        "omega": "given",
+        "sandwich": "*",
+        "@optionsCombined": "no"
+      },
+      "reason": "cannot be: two options given are optionsCombined (two or more options) (1.35.1 P3, experiments/fuzz1351-tests-Bsw.R)"
+    },
+    {
+      "fn": "vcovCL",
+      "levels": {
+        "type": "*",
+        "sandwich": "*",
+        "@optionsCombined": "no"
+      },
+      "reason": "cannot be: two options given are optionsCombined (two or more options) (1.35.1 P3, experiments/fuzz1351-tests-Bsw.R)"
+    }
+  ]
+}

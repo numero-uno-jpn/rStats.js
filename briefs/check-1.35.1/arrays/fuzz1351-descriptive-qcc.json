@@ -1,0 +1,362 @@
+{
+  "$comment": "The covering arrays of experiments/fuzz1351-descriptive-qcc.R (1.35.1 P3): qcc's charts and tools. The options' levels come from the factors file and the experiment draws their values (custom): qcc's type picks the data (a matrix of groups for xbar, R and S; a vector for xbar.one; counts with their sizes for p, np, c, u and g), sizes a number of its class or a vector, center and std.dev numbers of their class or the methods, limits a pair around the center, newdata and newsizes more groups of the same kind, labels and newlabels strings, run.length through qcc.options. Extra factors: the kind of the data of cusum and ewma (groups, one value per group, unequal groups), the chart of oc.curves (xbar by default) and of process.capability (xbar, xbar.one) and the specification of the latter (both limits, one, reversed). The input axes apply to the values (and to the counts where they are counts). The large n is one case per function outside the arrays.",
+  "seeds": [
+    1351011,
+    1351012,
+    1351013,
+    1351014,
+    1351015,
+    1351016,
+    1351017,
+    1351018,
+    1351019
+  ],
+  "functions": {
+    "qcc": {
+      "export": "qcc",
+      "factors": [
+        "type",
+        "sizes",
+        "center",
+        "stdDev",
+        "limits",
+        "newdata",
+        "newsizes",
+        "labels",
+        "newlabels",
+        "nsigmas",
+        "confidenceLevel",
+        "runLength",
+        "k",
+        "@na",
+        "@ties",
+        "@constant",
+        "@single",
+        "@smallN",
+        "@scaleHuge",
+        "@scaleTiny",
+        "@pow2",
+        "@offset",
+        "@outlier"
+      ],
+      "r": {
+        "stdDev": "std.dev",
+        "confidenceLevel": "confidence.level",
+        "runLength": "run.length"
+      },
+      "custom": [
+        "type",
+        "sizes",
+        "center",
+        "stdDev",
+        "limits",
+        "newdata",
+        "newsizes",
+        "labels",
+        "newlabels",
+        "nsigmas",
+        "confidenceLevel",
+        "runLength",
+        "k"
+      ]
+    },
+    "shewhart.rules": {
+      "export": "shewhartRules",
+      "factors": [
+        "lcl",
+        "ucl",
+        "runLength",
+        "@na",
+        "@ties",
+        "@constant",
+        "@single",
+        "@smallN",
+        "@scaleHuge",
+        "@scaleTiny",
+        "@pow2",
+        "@offset",
+        "@outlier"
+      ],
+      "r": {
+        "runLength": "run.length"
+      },
+      "custom": [
+        "lcl",
+        "ucl",
+        "runLength"
+      ]
+    },
+    "cusum": {
+      "export": "cusum",
+      "factors": [
+        "sizes",
+        "center",
+        "stdDev",
+        "headStart",
+        "decisionInterval",
+        "seShift",
+        "newdata",
+        "newsizes",
+        "@na",
+        "@ties",
+        "@constant",
+        "@single",
+        "@smallN",
+        "@scaleHuge",
+        "@scaleTiny",
+        "@pow2",
+        "@offset",
+        "@outlier",
+        "kind"
+      ],
+      "r": {
+        "stdDev": "std.dev",
+        "headStart": "head.start",
+        "decisionInterval": "decision.interval",
+        "seShift": "se.shift"
+      },
+      "custom": [
+        "sizes",
+        "center",
+        "stdDev",
+        "headStart",
+        "decisionInterval",
+        "seShift",
+        "newdata",
+        "newsizes"
+      ],
+      "extra": {
+        "kind": [
+          "default",
+          "one",
+          "unequal"
+        ]
+      }
+    },
+    "ewma": {
+      "export": "ewma",
+      "factors": [
+        "sizes",
+        "center",
+        "stdDev",
+        "lambda",
+        "nsigmas",
+        "newdata",
+        "newsizes",
+        "@na",
+        "@ties",
+        "@constant",
+        "@single",
+        "@smallN",
+        "@scaleHuge",
+        "@scaleTiny",
+        "@pow2",
+        "@offset",
+        "@outlier",
+        "kind"
+      ],
+      "r": {
+        "stdDev": "std.dev"
+      },
+      "custom": [
+        "sizes",
+        "center",
+        "stdDev",
+        "lambda",
+        "nsigmas",
+        "newdata",
+        "newsizes"
+      ],
+      "extra": {
+        "kind": [
+          "default",
+          "one",
+          "unequal"
+        ]
+      }
+    },
+    "ewmaSmooth": {
+      "export": "ewmaSmooth",
+      "factors": [
+        "lambda",
+        "start",
+        "@na",
+        "@ties",
+        "@constant",
+        "@single",
+        "@smallN",
+        "@scaleHuge",
+        "@scaleTiny",
+        "@pow2",
+        "@offset",
+        "@outlier"
+      ],
+      "custom": [
+        "lambda",
+        "start"
+      ]
+    },
+    "oc.curves": {
+      "export": "ocCurves",
+      "factors": [
+        "n",
+        "c",
+        "nsigmas",
+        "@na",
+        "@ties",
+        "@constant",
+        "@single",
+        "@smallN",
+        "@scaleHuge",
+        "@scaleTiny",
+        "@pow2",
+        "@offset",
+        "@outlier",
+        "chart"
+      ],
+      "custom": [
+        "n",
+        "c",
+        "nsigmas"
+      ],
+      "extra": {
+        "chart": [
+          "default",
+          "R",
+          "S",
+          "p",
+          "np",
+          "c",
+          "u"
+        ]
+      }
+    },
+    "process.capability": {
+      "export": "processCapability",
+      "factors": [
+        "target",
+        "stdDev",
+        "nsigmas",
+        "confidenceLevel",
+        "@na",
+        "@ties",
+        "@constant",
+        "@single",
+        "@smallN",
+        "@scaleHuge",
+        "@scaleTiny",
+        "@pow2",
+        "@offset",
+        "@outlier",
+        "chart",
+        "spec"
+      ],
+      "r": {
+        "stdDev": "std.dev",
+        "confidenceLevel": "confidence.level"
+      },
+      "custom": [
+        "target",
+        "stdDev",
+        "nsigmas",
+        "confidenceLevel"
+      ],
+      "extra": {
+        "chart": [
+          "default",
+          "one"
+        ],
+        "spec": [
+          "default",
+          "lower",
+          "upper",
+          "reversed"
+        ]
+      }
+    },
+    "mqcc": {
+      "export": "mqcc",
+      "factors": [
+        "type",
+        "center",
+        "cov",
+        "predLimits",
+        "newdata",
+        "confidenceLevel",
+        "@na",
+        "@ties",
+        "@constant",
+        "@single",
+        "@smallN",
+        "@scaleHuge",
+        "@scaleTiny",
+        "@pow2",
+        "@offset",
+        "@outlier"
+      ],
+      "r": {
+        "predLimits": "pred.limits",
+        "confidenceLevel": "confidence.level"
+      },
+      "custom": [
+        "type",
+        "center",
+        "cov",
+        "newdata",
+        "confidenceLevel"
+      ]
+    },
+    "qcc.overdispersion.test": {
+      "export": "qccOverdispersionTest",
+      "factors": [
+        "size",
+        "type",
+        "@na",
+        "@ties",
+        "@constant",
+        "@single",
+        "@smallN",
+        "@scaleHuge",
+        "@scaleTiny",
+        "@pow2",
+        "@offset",
+        "@outlier"
+      ],
+      "custom": [
+        "size"
+      ]
+    },
+    "pareto.chart": {
+      "export": "paretoChart",
+      "factors": [
+        "@na",
+        "@ties",
+        "@constant",
+        "@single",
+        "@smallN",
+        "@scaleHuge",
+        "@scaleTiny",
+        "@pow2",
+        "@offset",
+        "@outlier"
+      ],
+      "custom": []
+    },
+    "qcc.groups": {
+      "export": "qccGroups",
+      "factors": [
+        "@na",
+        "@ties",
+        "@constant",
+        "@single",
+        "@smallN",
+        "@scaleHuge",
+        "@scaleTiny",
+        "@pow2",
+        "@offset",
+        "@outlier"
+      ],
+      "custom": []
+    }
+  }
+}

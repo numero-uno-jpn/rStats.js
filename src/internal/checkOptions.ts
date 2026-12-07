@@ -23,13 +23,15 @@ export function checkOptions(
 
 /**
  * The nested options object at `path` (keys joined by dots, as `"family.link"`) of `options`, or `undefined` where a
- * step is not an object (a family given by name): what checkOptions is called with for a nested object.
+ * step is not an object (a family given by name) or is an array (a seasonal order given as `[0, 1, 1]`, which the
+ * option's type allows besides an object): what checkOptions is called with for a nested object.
  */
 export function nestedOptions(options: unknown, path: string): unknown {
   let v = options;
   for (const key of path.split(".")) {
-    if (typeof v !== "object" || v === null) return undefined;
+    if (typeof v !== "object" || v === null || Array.isArray(v)) return undefined;
     v = (v as Record<string, unknown>)[key];
   }
-  return v;
+  // an array is a value of its own form (arima's seasonal order), not an options object whose keys are its indices
+  return Array.isArray(v) ? undefined : v;
 }

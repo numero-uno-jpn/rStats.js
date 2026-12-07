@@ -20,9 +20,14 @@ describe("nbins: the response coarsened into nbins + 1 classes", () => {
       }
     });
   }
-  it("errors", () => {
-    expect(() => free1way([1, 2, 3, 4], ["a", "a", "b", "b"], { nbins: 0 })).toThrow(/positive integer/);
-    expect(() => free1way([1, 2, 3, 4], ["a", "a", "b", "b"], { nbins: 2, event: [true, false, true, true] })).toThrow(/censored/);
+  // 1.35.1 P3t changed these from errors to R's behaviour (experiments/check1351-p3t-nbins1.txt): nbins 0 coarsens
+  // nothing, and a response with `event` is not coarsened (R gives the fits without nbins); a negative nbins stays an error
+  it("nbins 0, nbins with event, and a negative nbins", () => {
+    const y = [1, 2, 3, 4, 5, 6], g = ["a", "a", "b", "a", "b", "b"];
+    expect(free1way(y, g, { nbins: 0 }).coefficients).toEqual(free1way(y, g).coefficients);
+    const event = [true, false, true, true, true, true];
+    expect(free1way(y, g, { nbins: 2, event }).coefficients).toEqual(free1way(y, g, { event }).coefficients);
+    expect(() => free1way(y, g, { nbins: -1 })).toThrow(/non-negative/);
   });
 });
 

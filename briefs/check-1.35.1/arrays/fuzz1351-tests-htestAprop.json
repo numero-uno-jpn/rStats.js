@@ -1,0 +1,15 @@
+{
+  "$comment": "The covering arrays of experiments/fuzz1351-tests-htestAprop.R (1.35.1 P3n, the tests area's group A): DescTools' BinomCI, BinomDiffCI and BinomRatioCI (method, conf.level, sides; the counts as extra factors), CochranQTest, StuartMaxwellTest, GTest (correct, p, rescale.p; a vector or a table) and JonckheereTerpstraTest (alternative, exact; variant clinfun runs clinfun's jonckheere.test; levels given reverses the order), Exact's exact.test as Boschloo's test (alternative, tsmethod) and prop.trend.test (score), on the options and the input axes.",
+  "seeds": [1351061, 1351062, 1351063, 1351064],
+  "functions": {
+    "BinomCI": { "export": "binomCI", "factors": ["method", "confLevel", "sides", "@optionsCombined", "xpos", "nsize"], "r": {"confLevel": "conf.level"}, "extra": {"xpos": ["default", "zero", "all", "one", "allButOne"], "nsize": ["default", "small", "large", "one"]} },
+    "BinomDiffCI": { "export": "binomDiffCI", "factors": ["method", "confLevel", "sides", "@optionsCombined", "xpos", "nsize"], "r": {"confLevel": "conf.level"}, "extra": {"xpos": ["default", "zeroFirst", "allFirst", "zeroBoth", "allBoth", "equal"], "nsize": ["default", "small", "large", "unequal"]} },
+    "BinomRatioCI": { "export": "binomRatioCI", "factors": ["method", "confLevel", "sides", "@optionsCombined", "xpos", "nsize"], "r": {"confLevel": "conf.level"}, "extra": {"xpos": ["default", "zeroFirst", "allFirst", "zeroSecond", "allBoth", "equal"], "nsize": ["default", "small", "large", "unequal"]} },
+    "CochranQTest": { "export": "cochranQTest", "factors": ["@na", "@constant", "@single", "@smallN"] },
+    "StuartMaxwellTest": { "export": "stuartMaxwellTest", "factors": ["@constant", "@single", "@smallN", "k"], "extra": {"k": ["default", "2", "4"]} },
+    "GTest": { "export": "gTest", "factors": ["correct", "p", "rescaleP", "@constant", "@single", "@smallN", "@optionsCombined", "form"], "r": {"rescaleP": "rescale.p"}, "custom": ["p"], "extra": {"form": ["default", "vector"]}, "forbidden": [{"levels": {"form": "default", "p": "given"}, "reason": "p is for a vector of counts (goodness of fit)"}] },
+    "JonckheereTerpstraTest": { "export": "jonckheereTest", "factors": ["alternative", "exact", "variant", "levels", "@na", "@ties", "@constant", "@single", "@smallN", "@scaleHuge", "@scaleTiny", "@pow2", "@offset", "@outlier", "@optionsCombined"], "custom": ["variant", "levels"] },
+    "exact.test": { "export": "boschlooTest", "factors": ["alternative", "tsmethod", "@constant", "@single", "@smallN", "@optionsCombined"] },
+    "prop.trend.test": { "export": "propTrendTest", "factors": ["score", "@constant", "@smallN"], "custom": ["score"] }
+  }
+}

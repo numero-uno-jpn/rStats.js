@@ -1,0 +1,118 @@
+default stepwise TRUE : arma 0 1 2 1 4 0 1 coef ma1 0.633461 sar1 -0.18453 sar2 -0.115586 sma1 -0.920573 loglik -12.03244  
+d -1 stepwise TRUE : error: No suitable ARIMA model found  
+d 0.5 stepwise TRUE : error: bad value for 'lag' or 'differences'  
+d 1.5 stepwise TRUE : arma 0 0 2 0 4 1 1 coef sar1 -0.759245 sar2 -0.355174 loglik -19.214303 | warnings: Having 3 or more differencing operations is not recommended. Please consider reducing the total number of differences. 
+d 2.5 stepwise TRUE : arma 0 1 1 1 4 2 1 coef ma1 -0.989935 sar1 -0.190868 sma1 -0.936743 loglik -22.658992 | warnings: Having 3 or more differencing operations is not recommended. Please consider reducing the total number of differences. 
+D -1 stepwise TRUE : arma 2 2 0 0 4 0 0 coef ar1 0.548221 ar2 0.426341 ma1 1.72699 ma2 0.884696 loglik -77.61849  
+D 0.5 stepwise TRUE : error: bad value for 'lag' or 'differences'  
+D 1.5 stepwise TRUE : arma 0 1 2 1 4 0 1 coef ma1 0.633479 sar1 -0.184727 sar2 -0.115719 sma1 -0.919699 loglik -12.032441  
+D 2.5 stepwise TRUE : arma 0 1 2 0 4 0 2 coef ma1 0.846144 sar1 -1.00498 sar2 -0.534191 loglik -25.690286 | warnings: Having more than one seasonal differences is not recommended. Please consider using only one seasonal difference. 
+max.p -1 stepwise TRUE : arma 0 1 2 1 4 0 1 coef ma1 0.633461 sar1 -0.18453 sar2 -0.115586 sma1 -0.920573 loglik -12.03244  
+max.p 0.5 stepwise TRUE : arma 0 1 2 1 4 0 1 coef ma1 0.633461 sar1 -0.18453 sar2 -0.115586 sma1 -0.920573 loglik -12.03244  
+max.p 1.5 stepwise TRUE : arma 0 1 2 1 4 0 1 coef ma1 0.633461 sar1 -0.18453 sar2 -0.115586 sma1 -0.920573 loglik -12.03244  
+max.p 2.5 stepwise TRUE : arma 0 1 2 1 4 0 1 coef ma1 0.633461 sar1 -0.18453 sar2 -0.115586 sma1 -0.920573 loglik -12.03244  
+max.q -1 stepwise TRUE : arma 1 0 2 0 4 0 1 coef ar1 0.5947 sar1 -0.757082 sar2 -0.370662 loglik -15.47149  
+max.q 0.5 stepwise TRUE : arma 0 1 2 1 4 0 1 coef ma1 0.633461 sar1 -0.18453 sar2 -0.115586 sma1 -0.920573 loglik -12.03244  
+max.q 1.5 stepwise TRUE : arma 0 1 2 1 4 0 1 coef ma1 0.633461 sar1 -0.18453 sar2 -0.115586 sma1 -0.920573 loglik -12.03244  
+max.q 2.5 stepwise TRUE : arma 0 1 2 1 4 0 1 coef ma1 0.633461 sar1 -0.18453 sar2 -0.115586 sma1 -0.920573 loglik -12.03244  
+max.P -1 stepwise TRUE : arma 0 1 0 0 4 0 1 coef ma1 0.934558 loglik -21.454741  
+max.P 0.5 stepwise TRUE : arma 0 1 1 0 4 0 1 coef ma1 0.798761 sar1 -0.493735 loglik -16.909787  
+max.P 1.5 stepwise TRUE : arma 0 1 2 1 4 0 1 coef ma1 0.633461 sar1 -0.18453 sar2 -0.115586 sma1 -0.920573 loglik -12.03244  
+max.P 2.5 stepwise TRUE : arma 1 0 3 1 4 0 1 coef ar1 0.661245 sar1 -0.451746 sar2 -0.377228 sar3 -0.286163 sma1 -0.764443 loglik -11.007368  
+max.Q -1 stepwise TRUE : arma 0 1 2 0 4 0 1 coef ma1 0.710409 sar1 -0.70718 sar2 -0.356668 loglik -14.614923  
+max.Q 0.5 stepwise TRUE : arma 0 1 2 1 4 0 1 coef ma1 0.633461 sar1 -0.18453 sar2 -0.115586 sma1 -0.920573 loglik -12.03244  
+max.Q 1.5 stepwise TRUE : arma 0 1 2 1 4 0 1 coef ma1 0.633461 sar1 -0.18453 sar2 -0.115586 sma1 -0.920573 loglik -12.03244  
+max.Q 2.5 stepwise TRUE : arma 0 1 2 1 4 0 1 coef ma1 0.633461 sar1 -0.18453 sar2 -0.115586 sma1 -0.920573 loglik -12.03244  
+max.order -1 stepwise TRUE : arma 0 1 2 1 4 0 1 coef ma1 0.633461 sar1 -0.18453 sar2 -0.115586 sma1 -0.920573 loglik -12.03244  
+max.order 0.5 stepwise TRUE : arma 0 1 2 1 4 0 1 coef ma1 0.633461 sar1 -0.18453 sar2 -0.115586 sma1 -0.920573 loglik -12.03244  
+max.order 1.5 stepwise TRUE : arma 0 1 2 1 4 0 1 coef ma1 0.633461 sar1 -0.18453 sar2 -0.115586 sma1 -0.920573 loglik -12.03244  
+max.order 2.5 stepwise TRUE : arma 0 1 2 1 4 0 1 coef ma1 0.633461 sar1 -0.18453 sar2 -0.115586 sma1 -0.920573 loglik -12.03244  
+max.d -1 stepwise TRUE : arma 0 1 2 1 4 0 1 coef ma1 0.633461 sar1 -0.18453 sar2 -0.115586 sma1 -0.920573 loglik -12.03244  
+max.d 0.5 stepwise TRUE : arma 0 1 2 1 4 0 1 coef ma1 0.633461 sar1 -0.18453 sar2 -0.115586 sma1 -0.920573 loglik -12.03244  
+max.d 1.5 stepwise TRUE : arma 0 1 2 1 4 0 1 coef ma1 0.633461 sar1 -0.18453 sar2 -0.115586 sma1 -0.920573 loglik -12.03244  
+max.d 2.5 stepwise TRUE : arma 0 1 2 1 4 0 1 coef ma1 0.633461 sar1 -0.18453 sar2 -0.115586 sma1 -0.920573 loglik -12.03244  
+max.D -1 stepwise TRUE : arma 0 1 1 0 4 0 0 coef ma1 0.947408 sar1 0.936716 intercept 20.7255 loglik -25.691592  
+max.D 0.5 stepwise TRUE : arma 0 1 2 1 4 0 1 coef ma1 0.633461 sar1 -0.18453 sar2 -0.115586 sma1 -0.920573 loglik -12.03244  
+max.D 1.5 stepwise TRUE : arma 0 1 2 1 4 0 1 coef ma1 0.633461 sar1 -0.18453 sar2 -0.115586 sma1 -0.920573 loglik -12.03244  
+max.D 2.5 stepwise TRUE : arma 0 1 2 1 4 0 1 coef ma1 0.633461 sar1 -0.18453 sar2 -0.115586 sma1 -0.920573 loglik -12.03244  
+start.p -1 stepwise TRUE : arma 0 1 2 1 4 0 1 coef ma1 0.633461 sar1 -0.18453 sar2 -0.115586 sma1 -0.920573 loglik -12.03244  
+start.p 0.5 stepwise TRUE : arma 0 1 2 1 4 0 1 coef ma1 0.633461 sar1 -0.18453 sar2 -0.115586 sma1 -0.920573 loglik -12.03244  
+start.p 1.5 stepwise TRUE : arma 0 1 2 1 4 0 1 coef ma1 0.633461 sar1 -0.18453 sar2 -0.115586 sma1 -0.920573 loglik -12.03244  
+start.p 2.5 stepwise TRUE : arma 0 1 2 1 4 0 1 coef ma1 0.633461 sar1 -0.18453 sar2 -0.115586 sma1 -0.920573 loglik -12.03244  
+start.q -1 stepwise TRUE : arma 0 1 2 1 4 0 1 coef ma1 0.633461 sar1 -0.18453 sar2 -0.115586 sma1 -0.920573 loglik -12.03244  
+start.q 0.5 stepwise TRUE : arma 0 1 2 1 4 0 1 coef ma1 0.633461 sar1 -0.18453 sar2 -0.115586 sma1 -0.920573 loglik -12.03244  
+start.q 1.5 stepwise TRUE : arma 0 1 2 1 4 0 1 coef ma1 0.633461 sar1 -0.18453 sar2 -0.115586 sma1 -0.920573 loglik -12.03244  
+start.q 2.5 stepwise TRUE : arma 0 1 2 1 4 0 1 coef ma1 0.633461 sar1 -0.18453 sar2 -0.115586 sma1 -0.920573 loglik -12.03244  
+start.P -1 stepwise TRUE : arma 0 1 2 1 4 0 1 coef ma1 0.633461 sar1 -0.18453 sar2 -0.115586 sma1 -0.920573 loglik -12.03244  
+start.P 0.5 stepwise TRUE : arma 0 1 2 1 4 0 1 coef ma1 0.633461 sar1 -0.18453 sar2 -0.115586 sma1 -0.920573 loglik -12.03244  
+start.P 1.5 stepwise TRUE : arma 0 1 2 1 4 0 1 coef ma1 0.633461 sar1 -0.18453 sar2 -0.115586 sma1 -0.920573 loglik -12.03244  
+start.P 2.5 stepwise TRUE : arma 0 1 2 1 4 0 1 coef ma1 0.633461 sar1 -0.18453 sar2 -0.115586 sma1 -0.920573 loglik -12.03244  
+start.Q -1 stepwise TRUE : arma 0 1 2 1 4 0 1 coef ma1 0.633461 sar1 -0.18453 sar2 -0.115586 sma1 -0.920573 loglik -12.03244  
+start.Q 0.5 stepwise TRUE : arma 0 1 2 1 4 0 1 coef ma1 0.633461 sar1 -0.18453 sar2 -0.115586 sma1 -0.920573 loglik -12.03244  
+start.Q 1.5 stepwise TRUE : arma 0 1 2 1 4 0 1 coef ma1 0.633461 sar1 -0.18453 sar2 -0.115586 sma1 -0.920573 loglik -12.03244  
+start.Q 2.5 stepwise TRUE : arma 0 1 2 1 4 0 1 coef ma1 0.633461 sar1 -0.18453 sar2 -0.115586 sma1 -0.920573 loglik -12.03244  
+nmodels -1 stepwise TRUE : error: invalid 'nrow' value (< 0)  
+nmodels 0.5 stepwise TRUE : error: subscript out of bounds  
+nmodels 1.5 stepwise TRUE : error: subscript out of bounds  
+nmodels 2.5 stepwise TRUE : error: subscript out of bounds  
+alpha -1 stepwise TRUE : arma 0 1 2 1 4 0 1 coef ma1 0.633461 sar1 -0.18453 sar2 -0.115586 sma1 -0.920573 loglik -12.03244 | warnings: Specified alpha value is less than the minimum, setting alpha=0.01 
+alpha 0 stepwise TRUE : arma 0 1 2 1 4 0 1 coef ma1 0.633461 sar1 -0.18453 sar2 -0.115586 sma1 -0.920573 loglik -12.03244 | warnings: Specified alpha value is less than the minimum, setting alpha=0.01 
+alpha 1 stepwise TRUE : arma 0 1 2 1 4 0 1 coef ma1 0.633461 sar1 -0.18453 sar2 -0.115586 sma1 -0.920573 loglik -12.03244 | warnings: Specified alpha value is larger than the maximum, setting alpha=0.1 
+alpha 2 stepwise TRUE : arma 0 1 2 1 4 0 1 coef ma1 0.633461 sar1 -0.18453 sar2 -0.115586 sma1 -0.920573 loglik -12.03244 | warnings: Specified alpha value is larger than the maximum, setting alpha=0.1 
+default stepwise FALSE : arma 0 1 2 1 4 0 1 coef ma1 0.633461 sar1 -0.18453 sar2 -0.115586 sma1 -0.920573 loglik -12.03244  
+d -1 stepwise FALSE : error: No ARIMA model able to be estimated  
+d 0.5 stepwise FALSE : error: bad value for 'lag' or 'differences'  
+d 1.5 stepwise FALSE : arma 2 0 0 2 4 1 1 coef ar1 -0.0254527 ar2 -0.300329 sma1 -1.32185 sma2 0.408138 loglik -14.209299 | warnings: Having 3 or more differencing operations is not recommended. Please consider reducing the total number of differences. 
+d 2.5 stepwise FALSE : arma 0 1 1 1 4 2 1 coef ma1 -0.989935 sar1 -0.190868 sma1 -0.936743 loglik -22.658992 | warnings: Having 3 or more differencing operations is not recommended. Please consider reducing the total number of differences. 
+D -1 stepwise FALSE : arma 2 2 0 0 4 0 0 coef ar1 0.548221 ar2 0.426341 ma1 1.72699 ma2 0.884696 loglik -77.61849  
+D 0.5 stepwise FALSE : error: bad value for 'lag' or 'differences'  
+D 1.5 stepwise FALSE : arma 0 1 2 1 4 0 1 coef ma1 0.633479 sar1 -0.184727 sar2 -0.115719 sma1 -0.919699 loglik -12.032441  
+D 2.5 stepwise FALSE : arma 0 1 2 0 4 0 2 coef ma1 0.846144 sar1 -1.00498 sar2 -0.534191 loglik -25.690286 | warnings: Having more than one seasonal differences is not recommended. Please consider using only one seasonal difference. 
+max.p -1 stepwise FALSE : arma 0 1 2 1 4 0 1 coef ma1 0.633461 sar1 -0.18453 sar2 -0.115586 sma1 -0.920573 loglik -12.03244  
+max.p 0.5 stepwise FALSE : arma 0 1 2 1 4 0 1 coef ma1 0.633461 sar1 -0.18453 sar2 -0.115586 sma1 -0.920573 loglik -12.03244  
+max.p 1.5 stepwise FALSE : arma 0 1 2 1 4 0 1 coef ma1 0.633461 sar1 -0.18453 sar2 -0.115586 sma1 -0.920573 loglik -12.03244  
+max.p 2.5 stepwise FALSE : arma 0 1 2 1 4 0 1 coef ma1 0.633461 sar1 -0.18453 sar2 -0.115586 sma1 -0.920573 loglik -12.03244  
+max.q -1 stepwise FALSE : arma 1 0 2 0 4 0 1 coef ar1 0.5947 sar1 -0.757082 sar2 -0.370662 loglik -15.47149  
+max.q 0.5 stepwise FALSE : arma 1 0 2 0 4 0 1 coef ar1 0.5947 sar1 -0.757082 sar2 -0.370662 loglik -15.47149  
+max.q 1.5 stepwise FALSE : arma 0 1 2 1 4 0 1 coef ma1 0.633461 sar1 -0.18453 sar2 -0.115586 sma1 -0.920573 loglik -12.03244  
+max.q 2.5 stepwise FALSE : arma 0 1 2 1 4 0 1 coef ma1 0.633461 sar1 -0.18453 sar2 -0.115586 sma1 -0.920573 loglik -12.03244  
+max.P -1 stepwise FALSE : arma 4 0 0 0 4 0 1 coef ar1 0.603304 ar2 -0.151635 ar3 0.155067 ar4 -0.516714 loglik -16.429451  
+max.P 0.5 stepwise FALSE : arma 0 0 0 2 4 0 1 coef sma1 -1.22434 sma2 0.260932 loglik -20.177788  
+max.P 1.5 stepwise FALSE : arma 0 1 1 0 4 0 1 coef ma1 0.798761 sar1 -0.493735 loglik -16.909787  
+max.P 2.5 stepwise FALSE : arma 0 1 2 1 4 0 1 coef ma1 0.633461 sar1 -0.18453 sar2 -0.115586 sma1 -0.920573 loglik -12.03244  
+max.Q -1 stepwise FALSE : arma 0 1 2 0 4 0 1 coef ma1 0.710409 sar1 -0.70718 sar2 -0.356668 loglik -14.614923  
+max.Q 0.5 stepwise FALSE : arma 0 1 2 0 4 0 1 coef ma1 0.710409 sar1 -0.70718 sar2 -0.356668 loglik -14.614923  
+max.Q 1.5 stepwise FALSE : arma 0 1 2 1 4 0 1 coef ma1 0.633461 sar1 -0.18453 sar2 -0.115586 sma1 -0.920573 loglik -12.03244  
+max.Q 2.5 stepwise FALSE : arma 0 1 2 1 4 0 1 coef ma1 0.633461 sar1 -0.18453 sar2 -0.115586 sma1 -0.920573 loglik -12.03244  
+max.order -1 stepwise FALSE : error: No ARIMA model able to be estimated  
+max.order 0.5 stepwise FALSE : arma 0 0 0 0 4 0 1 coef  loglik -32.641463  
+max.order 1.5 stepwise FALSE : arma 0 1 0 0 4 0 1 coef ma1 0.934558 loglik -21.454741  
+max.order 2.5 stepwise FALSE : arma 0 1 1 0 4 0 1 coef ma1 0.798761 sar1 -0.493735 loglik -16.909787  
+max.d -1 stepwise FALSE : arma 0 1 2 1 4 0 1 coef ma1 0.633461 sar1 -0.18453 sar2 -0.115586 sma1 -0.920573 loglik -12.03244  
+max.d 0.5 stepwise FALSE : arma 0 1 2 1 4 0 1 coef ma1 0.633461 sar1 -0.18453 sar2 -0.115586 sma1 -0.920573 loglik -12.03244  
+max.d 1.5 stepwise FALSE : arma 0 1 2 1 4 0 1 coef ma1 0.633461 sar1 -0.18453 sar2 -0.115586 sma1 -0.920573 loglik -12.03244  
+max.d 2.5 stepwise FALSE : arma 0 1 2 1 4 0 1 coef ma1 0.633461 sar1 -0.18453 sar2 -0.115586 sma1 -0.920573 loglik -12.03244  
+max.D -1 stepwise FALSE : arma 3 0 0 0 4 0 0 coef ar1 0.708102 ar2 -0.976955 ar3 0.68458 intercept 20.7027 loglik -22.24085  
+max.D 0.5 stepwise FALSE : arma 0 1 2 1 4 0 1 coef ma1 0.633461 sar1 -0.18453 sar2 -0.115586 sma1 -0.920573 loglik -12.03244  
+max.D 1.5 stepwise FALSE : arma 0 1 2 1 4 0 1 coef ma1 0.633461 sar1 -0.18453 sar2 -0.115586 sma1 -0.920573 loglik -12.03244  
+max.D 2.5 stepwise FALSE : arma 0 1 2 1 4 0 1 coef ma1 0.633461 sar1 -0.18453 sar2 -0.115586 sma1 -0.920573 loglik -12.03244  
+start.p -1 stepwise FALSE : arma 0 1 2 1 4 0 1 coef ma1 0.633461 sar1 -0.18453 sar2 -0.115586 sma1 -0.920573 loglik -12.03244  
+start.p 0.5 stepwise FALSE : arma 0 1 2 1 4 0 1 coef ma1 0.633461 sar1 -0.18453 sar2 -0.115586 sma1 -0.920573 loglik -12.03244  
+start.p 1.5 stepwise FALSE : arma 0 1 2 1 4 0 1 coef ma1 0.633461 sar1 -0.18453 sar2 -0.115586 sma1 -0.920573 loglik -12.03244  
+start.p 2.5 stepwise FALSE : arma 0 1 2 1 4 0 1 coef ma1 0.633461 sar1 -0.18453 sar2 -0.115586 sma1 -0.920573 loglik -12.03244  
+start.q -1 stepwise FALSE : arma 0 1 2 1 4 0 1 coef ma1 0.633461 sar1 -0.18453 sar2 -0.115586 sma1 -0.920573 loglik -12.03244  
+start.q 0.5 stepwise FALSE : arma 0 1 2 1 4 0 1 coef ma1 0.633461 sar1 -0.18453 sar2 -0.115586 sma1 -0.920573 loglik -12.03244  
+start.q 1.5 stepwise FALSE : arma 0 1 2 1 4 0 1 coef ma1 0.633461 sar1 -0.18453 sar2 -0.115586 sma1 -0.920573 loglik -12.03244  
+start.q 2.5 stepwise FALSE : arma 0 1 2 1 4 0 1 coef ma1 0.633461 sar1 -0.18453 sar2 -0.115586 sma1 -0.920573 loglik -12.03244  
+start.P -1 stepwise FALSE : arma 0 1 2 1 4 0 1 coef ma1 0.633461 sar1 -0.18453 sar2 -0.115586 sma1 -0.920573 loglik -12.03244  
+start.P 0.5 stepwise FALSE : arma 0 1 2 1 4 0 1 coef ma1 0.633461 sar1 -0.18453 sar2 -0.115586 sma1 -0.920573 loglik -12.03244  
+start.P 1.5 stepwise FALSE : arma 0 1 2 1 4 0 1 coef ma1 0.633461 sar1 -0.18453 sar2 -0.115586 sma1 -0.920573 loglik -12.03244  
+start.P 2.5 stepwise FALSE : arma 0 1 2 1 4 0 1 coef ma1 0.633461 sar1 -0.18453 sar2 -0.115586 sma1 -0.920573 loglik -12.03244  
+start.Q -1 stepwise FALSE : arma 0 1 2 1 4 0 1 coef ma1 0.633461 sar1 -0.18453 sar2 -0.115586 sma1 -0.920573 loglik -12.03244  
+start.Q 0.5 stepwise FALSE : arma 0 1 2 1 4 0 1 coef ma1 0.633461 sar1 -0.18453 sar2 -0.115586 sma1 -0.920573 loglik -12.03244  
+start.Q 1.5 stepwise FALSE : arma 0 1 2 1 4 0 1 coef ma1 0.633461 sar1 -0.18453 sar2 -0.115586 sma1 -0.920573 loglik -12.03244  
+start.Q 2.5 stepwise FALSE : arma 0 1 2 1 4 0 1 coef ma1 0.633461 sar1 -0.18453 sar2 -0.115586 sma1 -0.920573 loglik -12.03244  
+alpha -1 stepwise FALSE : arma 0 1 2 1 4 0 1 coef ma1 0.633461 sar1 -0.18453 sar2 -0.115586 sma1 -0.920573 loglik -12.03244 | warnings: Specified alpha value is less than the minimum, setting alpha=0.01 
+alpha 0 stepwise FALSE : arma 0 1 2 1 4 0 1 coef ma1 0.633461 sar1 -0.18453 sar2 -0.115586 sma1 -0.920573 loglik -12.03244 | warnings: Specified alpha value is less than the minimum, setting alpha=0.01 
+alpha 1 stepwise FALSE : arma 0 1 2 1 4 0 1 coef ma1 0.633461 sar1 -0.18453 sar2 -0.115586 sma1 -0.920573 loglik -12.03244 | warnings: Specified alpha value is larger than the maximum, setting alpha=0.1 
+alpha 2 stepwise FALSE : arma 0 1 2 1 4 0 1 coef ma1 0.633461 sar1 -0.18453 sar2 -0.115586 sma1 -0.920573 loglik -12.03244 | warnings: Specified alpha value is larger than the maximum, setting alpha=0.1 

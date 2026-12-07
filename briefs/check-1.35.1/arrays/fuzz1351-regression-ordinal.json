@@ -1,0 +1,26 @@
+{
+ "$comment": "The covering arrays of experiments/fuzz1351-regression-ordinal.R (1.35.1 P3b, continued: MASS's polr, ordinal's clm and nnet's multinom with their follow-up functions). The data: a response of four ordered categories y1 < y2 < y3 < y4 from a latent logistic model of x1 and a factor g (a, b, c), and a numeric x2 for clm's nominal and scale formulas; the fits are of y ~ x1 + g (singular adds x3 = 2 x1). The axes act on x1 (constant a constant x1, aliased with the thresholds; outlier one x1 far out; offset 1e8 + x1; na one missing x1 or y); smallN is 10 to 14 rows; single, largeN, scaleHuge and scaleTiny are one case each outside the arrays (in the arrays the scales combined with other axes made R's optimisers fail on nearly every row: infinite or missing values in x). weights (given or a column name), offset (a column of the formula's offset()), start (the rounded estimates of a default fit), contrasts (g: contr.sum; for polr R is given the contrasts on the factor, its contrasts argument fails: experiments/check1351-p3b-polrcontrasts1.txt), levels (g: c, a, b) and newdata (six rows) are set by the maker. R's optimisers of polr and multinom are given maxit 10000 and reltol 1e-16 (abstol 1e-300) where the row leaves maxit at the default (their defaults stop before the maximum: D0985, oracle/multinom-behaviour.md).",
+ "seeds": [1351001, 1351002, 1351003, 1351004, 1351005, 1351006, 1351007, 1351008, 1351009, 1351010, 1351011, 1351012, 1351013, 1351014, 1351015, 1351016, 1351017],
+ "functions": {
+  "polr": {"export": "polr", "factors": ["method", "weights", "offset", "start", "contrasts", "levels", "maxit", "reltol", "@na", "@ties", "@constant", "@smallN", "@pow2", "@offset", "@outlier", "@weights0", "@weightsExtreme", "@weightsFrac", "@singular"], "custom": ["weights", "offset", "start", "contrasts", "levels"]},
+  "summary.polr": {"export": "polrSummary", "factors": ["@na", "@ties", "@constant", "@smallN", "@pow2", "@offset", "@outlier"]},
+  "vcov.polr": {"export": "polrVcov", "factors": ["@na", "@ties", "@constant", "@smallN", "@pow2", "@offset", "@outlier"]},
+  "anova.polr": {"export": "polrAnova", "factors": ["@na", "@ties", "@constant", "@smallN", "@pow2", "@offset", "@outlier"]},
+  "predict.polr": {"export": "polrPredict", "factors": ["newdata", "rowNames", "type", "@na", "@ties", "@constant", "@smallN", "@pow2", "@offset", "@outlier"], "custom": ["newdata", "rowNames"]},
+  "confint.polr": {"export": "polrConfint", "factors": ["method", "level", "parm", "@na", "@ties", "@constant", "@smallN", "@pow2", "@offset", "@outlier"], "custom": ["parm"]},
+  "clm": {"export": "clm", "factors": ["scale", "nominal", "link", "threshold", "weights", "start", "contrasts", "levels", "maxIter", "@na", "@ties", "@constant", "@smallN", "@pow2", "@offset", "@outlier", "@weights0", "@weightsExtreme", "@weightsFrac", "@singular"], "custom": ["scale", "nominal", "weights", "start", "contrasts", "levels"]},
+  "summary.clm": {"export": "clmSummary", "factors": ["@na", "@ties", "@constant", "@smallN", "@pow2", "@offset", "@outlier"]},
+  "vcov.clm": {"export": "clmVcov", "factors": ["@na", "@ties", "@constant", "@smallN", "@pow2", "@offset", "@outlier"]},
+  "anova.clm": {"export": "clmAnova", "factors": ["form", "@na", "@ties", "@constant", "@smallN", "@pow2", "@offset", "@outlier"], "extra": {"form": ["default", "I", "II", "III"]}},
+  "predict.clm": {"export": "clmPredict", "factors": ["newdata", "type", "seFit", "interval", "level", "@na", "@ties", "@constant", "@smallN", "@pow2", "@offset", "@outlier"], "r": {"seFit": "se.fit"}, "custom": ["newdata"]},
+  "confint.clm": {"export": "clmConfint", "factors": ["method", "level", "parm", "@na", "@ties", "@constant", "@smallN", "@pow2", "@offset", "@outlier"], "custom": ["method", "parm"]},
+  "nominal_test": {"export": "clmNominalTest", "factors": ["scope", "@na", "@ties", "@constant", "@smallN", "@pow2", "@offset", "@outlier"], "custom": ["scope"]},
+  "scale_test": {"export": "clmScaleTest", "factors": ["scope", "@na", "@ties", "@constant", "@smallN", "@pow2", "@offset", "@outlier"], "custom": ["scope"]},
+  "multinom": {"export": "multinom", "factors": ["weights", "decay", "levels", "contrasts", "maxit", "@na", "@ties", "@constant", "@smallN", "@pow2", "@offset", "@outlier", "@weights0", "@weightsExtreme", "@weightsFrac", "@singular"], "custom": ["weights", "levels", "contrasts"]},
+  "summary.multinom": {"export": "multinomSummary", "factors": ["@na", "@ties", "@constant", "@smallN", "@pow2", "@offset", "@outlier"]},
+  "vcov.multinom": {"export": "multinomVcov", "factors": ["@na", "@ties", "@constant", "@smallN", "@pow2", "@offset", "@outlier"]},
+  "confint.multinom": {"export": "multinomConfint", "factors": ["level", "@na", "@ties", "@constant", "@smallN", "@pow2", "@offset", "@outlier"]},
+  "predict.multinom": {"export": "multinomPredict", "factors": ["newdata", "type", "@na", "@ties", "@constant", "@smallN", "@pow2", "@offset", "@outlier"], "custom": ["newdata"]},
+  "anova.multinom": {"export": "multinomAnova", "factors": ["@na", "@ties", "@constant", "@smallN", "@pow2", "@offset", "@outlier"]}
+ }
+}

@@ -42,6 +42,8 @@ export interface GammaincResult {
  * The non-regularized incomplete gamma functions gamma(a, x) and Gamma(a, x) and their logs.
  * Equivalent to `pracma::gammainc()` in R. `pracma::gammainc(x, a)` returns them as `lowinc` and `uppinc`;
  * in base R they are `pgamma(x, a) * gamma(a)` and `pgamma(x, a, lower.tail = FALSE) * gamma(a)`.
+ * All four are `NaN` for `x < 0` and for `a <= 0`. For `a = Infinity` they are the limits: `lower` 0 for `x <= 1` and
+ * `Infinity` above, `upper` `Infinity` (0 at `x = Infinity`).
  *
  * @example
  * ```ts
@@ -52,6 +54,14 @@ export interface GammaincResult {
  */
 export function gammainc(x: number, a: number): GammaincResult {
   if (Number.isNaN(x) || Number.isNaN(a) || x < 0 || !(a > 0)) return { lower: NaN, upper: NaN, logLower: NaN, logUpper: NaN };
+  // a = Infinity: the limits as a grows. The lower function tends to 0 for x <= 1 (it is below x^a / a) and to Infinity
+  // for x > 1, the upper one to Infinity (0 at x = Infinity). 1.35.0 gave a lower 0 for every x (1.35.1 P2,
+  // experiments/check1351-p2-log.md); R's pgamma(x, a) * gamma(a) is 0 * Inf = NaN for the lower one.
+  if (a === Infinity) {
+    const lower = x > 1 ? Infinity : 0;
+    const upper = x === Infinity ? 0 : Infinity;
+    return { lower, upper, logLower: Math.log(lower), logUpper: Math.log(upper) };
+  }
   const lg = lgamma(a);
   const g = gamma(a);
   const tail = (lower: boolean): [number, number] => {
@@ -67,6 +77,13 @@ export function gammainc(x: number, a: number): GammaincResult {
     // the smaller tail, unless the value over- or underflows anyway (its log is then large, and lg + log P is accurate
     // relative to it)
     if (log < 710 && log > -746 && x > 0 && (lower ? x < a : x > a)) return smallTail(x, a, lower);
+    // Far from the transition the smaller tail's log too: lg + log P cancels where a is huge and x small (log lower
+    // 3.65e243 from lgamma(a) = 5.86e245 at a = 1e243, x = 32: 1.5e-14 relative lost; 1.35.1 P2)
+    // (only its log: the value over- or underflows here, and smallTail's exp(e0) (1 + e1) is for logs of moderate size)
+    if (x > 0 && (lower ? x < 0.5 * a : x > 2 * a)) {
+      const l = smallTail(x, a, lower)[1];
+      return [Math.exp(l), l];
+    }
     return [Math.exp(log), log];
   };
   const [lower, logLower] = tail(true);

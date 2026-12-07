@@ -1,0 +1,5 @@
+before: length 56 fdev 1e-05 devmax 0.999 pmax 
+after control fdev 0.5: length 56 fdev 1e-05 devmax 0.999 
+after control thresh only: length 56 fdev 1e-05 devmax 0.999 
+after factory reset: length 56 fdev 1e-05 
+after a call that warned: length 56 fdev 1e-05 

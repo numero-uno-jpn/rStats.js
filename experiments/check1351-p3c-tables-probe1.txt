@@ -1,0 +1,6 @@
+xtabs(~ g + h, d, drop.unused.levels = TRUE) : dim 2 2 | levels a b p q | counts 1 1 0 0 
+xtabs(~ g + h, d) : dim 2 2 | levels a b p q | counts 1 1 0 0 
+xtabs(~ g + h, d, addNA = TRUE, drop.unused.levels = TRUE) : dim 3 2 | levels a b NA p q | counts 1 1 0 0 0 1 
+xtabs(~ g + h, d2, drop.unused.levels = TRUE) : dim 1 2 | levels a p q | counts 1 0 
+xtabs(~ g + h, d2) : dim 2 3 | levels a z p q r | counts 1 0 0 0 0 0 
+xtabs(w ~ g + h, d3, drop.unused.levels = TRUE) : dim 0 1 | levels q | counts  

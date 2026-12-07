@@ -1,0 +1,12 @@
+{
+ "$comment": "The covering arrays of experiments/fuzz1351-regression-robust.R (1.35.1 P3b: rlm, its summary and vcov, and the psi functions of MASS). rlm fits y ~ x1 + x2; the axes act on y and x1 (offset on y: on x1 R's rank test finds the design singular; outlier one y far out; constant a constant y; na one missing y or x1; single, which R always refuses, one case outside the arrays); weights (given or a column name) are set by the maker; init 'given' is the generating coefficients; init 'ls' is left out (the string is refused by the clean-room check; R's default is 'ls'). summary.rlm and vcov.rlm take a default fit of the axes' data. The psi functions take a vector of standardised residuals with the axes.",
+ "seeds": [1351001, 1351002, 1351003, 1351004],
+ "functions": {
+  "rlm": {"export": "rlm", "factors": ["method", "psi", "scaleEst", "init", "weights", "wtMethod", "k", "a", "b", "c", "k2", "maxit", "acc", "@na", "@ties", "@constant", "@smallN", "@scaleHuge", "@scaleTiny", "@pow2", "@offset", "@outlier", "@weights0", "@weightsExtreme", "@weightsFrac"], "r": {"scaleEst": "scale.est", "wtMethod": "wt.method"}, "custom": ["psi", "init", "weights"], "levels": {"init": ["default", "lts", "given"]}},
+  "summary.rlm": {"export": "rlmSummary", "factors": ["@na", "@ties", "@constant", "@smallN", "@scaleHuge", "@scaleTiny", "@pow2", "@offset", "@outlier"]},
+  "vcov.rlm": {"export": "rlmVcov", "factors": ["@na", "@ties", "@constant", "@smallN", "@scaleHuge", "@scaleTiny", "@pow2", "@offset", "@outlier"]},
+  "psi.huber": {"export": "psiHuber", "factors": ["deriv", "k", "@na", "@ties", "@constant", "@single", "@smallN", "@scaleHuge", "@scaleTiny", "@pow2", "@offset", "@outlier"]},
+  "psi.hampel": {"export": "psiHampel", "factors": ["deriv", "a", "b", "c", "@na", "@ties", "@constant", "@single", "@smallN", "@scaleHuge", "@scaleTiny", "@pow2", "@offset", "@outlier"]},
+  "psi.bisquare": {"export": "psiBisquare", "factors": ["deriv", "c", "@na", "@ties", "@constant", "@single", "@smallN", "@scaleHuge", "@scaleTiny", "@pow2", "@offset", "@outlier"]}
+ }
+}

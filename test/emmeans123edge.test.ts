@@ -316,7 +316,9 @@ describe("the multivariate t and normal (pmvt, pmvnorm, qmvt, qmvnorm)", () => {
     expect(() => pmvt([0, 0], [1, 1], 5, { corr: [[1, 2], [3, 1]] })).toThrow(/symmetric/);
     expect(() => pmvt([0, 0], [1, 1], -1, { corr: [[1, 0], [0, 1]] })).toThrow(/df/);
     expect(() => pmvt([NaN, 0], [1, 1], 5, { corr: [[1, 0], [0, 1]] })).toThrow(/NaN/);
-    expect(() => pmvnorm([0, 0], [1, 1], {})).toThrow(/corr/);
+    // neither corr nor sigma: the identity, as mvtnorm (1.35.1 P3e; it was an error; R's output:
+    // experiments/check1351-p3e-misc-probe1.txt, "pmvnorm(c(0, 0), c(1, 1))" 0.11651623566859806)
+    expect(Math.abs(pmvnorm([0, 0], [1, 1], {}).value - 0.11651623566859806)).toBeLessThan(1e-12);
   });
   it("many dimensions and huge df stay finite and in [0, 1]", () => {
     const k = 12;

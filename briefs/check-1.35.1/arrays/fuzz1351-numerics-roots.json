@@ -1,0 +1,99 @@
+{
+ "$comment": "The covering arrays of experiments/fuzz1351-numerics-roots.R (1.35.1 P2b: integrate, optimize and uniroot of /numerics). Extra factors: fn (the function, the same in R and in the test, by name) and range (integrate: finite, an infinite end, both infinite, reversed, equal ends). The axes: na (the function NaN on part of the range), the scales (of the function's values), offset (the range and the function moved by 1e8). fLower/fUpper are the numbers of their levels (not f's values).",
+ "seeds": [
+  1351001,
+  1351002,
+  1351003
+ ],
+ "functions": {
+  "integrate": {
+   "export": "integrate",
+   "factors": [
+    "subdivisions",
+    "relTol",
+    "absTol",
+    "stopOnError",
+    "fn",
+    "range",
+    "@na",
+    "@scaleHuge",
+    "@scaleTiny",
+    "@pow2",
+    "@offset"
+   ],
+   "r": {
+    "relTol": "rel.tol",
+    "absTol": "abs.tol",
+    "stopOnError": "stop.on.error"
+   },
+   "extra": {
+    "fn": [
+     "default",
+     "gauss",
+     "osc",
+     "sing",
+     "peak"
+    ],
+    "range": [
+     "default",
+     "lowerInf",
+     "upperInf",
+     "bothInf",
+     "reversed",
+     "equal"
+    ]
+   }
+  },
+  "optimize": {
+   "export": "optimize",
+   "factors": [
+    "maximum",
+    "tol",
+    "fn",
+    "@na",
+    "@scaleHuge",
+    "@scaleTiny",
+    "@pow2",
+    "@offset"
+   ],
+   "extra": {
+    "fn": [
+     "default",
+     "cos",
+     "abs",
+     "flat",
+     "edge"
+    ]
+   }
+  },
+  "uniroot": {
+   "export": "uniroot",
+   "factors": [
+    "tol",
+    "maxiter",
+    "extendInt",
+    "fLower",
+    "fUpper",
+    "fn",
+    "@na",
+    "@scaleHuge",
+    "@scaleTiny",
+    "@pow2",
+    "@offset"
+   ],
+   "r": {
+    "fLower": "f.lower",
+    "fUpper": "f.upper"
+   },
+   "extra": {
+    "fn": [
+     "default",
+     "cubic",
+     "exp",
+     "noroot",
+     "flat"
+    ]
+   }
+  }
+ }
+}

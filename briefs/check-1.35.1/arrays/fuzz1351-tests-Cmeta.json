@@ -1,0 +1,87 @@
+{
+  "$comment": "The covering arrays of experiments/fuzz1351-tests-Cmeta.R (1.35.1 P3w, tests group C, meta-analysis): meta's baujat and metareg on metagen fits, metaprop's GLMM (metapropGlmm). The input axes are on the effects (baujat, metareg) and on the event counts (metapropGlmm). Extra factors: the fit's tau2 method (methodTau) and the moderators (one or two columns) of metareg.",
+  "seeds": [
+    1351761,
+    1351762,
+    1351763,
+    1351764,
+    1351765,
+    1351766
+  ],
+  "functions": {
+    "baujat": {
+      "export": "baujat",
+      "factors": [
+        "methodTau",
+        "@na",
+        "@ties",
+        "@constant",
+        "@single",
+        "@smallN",
+        "@scaleHuge",
+        "@scaleTiny",
+        "@pow2",
+        "@offset",
+        "@outlier"
+      ],
+      "extra": {
+        "methodTau": [
+          "default",
+          "DL",
+          "REML",
+          "PM"
+        ]
+      }
+    },
+    "metareg": {
+      "export": "metareg",
+      "factors": [
+        "methodTau",
+        "mods",
+        "@na",
+        "@ties",
+        "@constant",
+        "@single",
+        "@smallN",
+        "@scaleHuge",
+        "@scaleTiny",
+        "@pow2",
+        "@offset",
+        "@outlier"
+      ],
+      "extra": {
+        "methodTau": [
+          "default",
+          "DL",
+          "ML",
+          "PM"
+        ],
+        "mods": [
+          "default",
+          "two"
+        ]
+      }
+    },
+    "metapropGlmm": {
+      "export": "metapropGlmm",
+      "factors": [
+        "methodRandomCi",
+        "level",
+        "levelMa",
+        "levelPredict",
+        "levelHetstat",
+        "@na",
+        "@ties",
+        "@constant",
+        "@smallN",
+        "@outlier"
+      ],
+      "r": {
+        "methodRandomCi": "method.random.ci",
+        "levelMa": "level.ma",
+        "levelPredict": "level.predict",
+        "levelHetstat": "level.hetstat"
+      }
+    }
+  }
+}

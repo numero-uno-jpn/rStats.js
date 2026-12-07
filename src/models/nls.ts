@@ -40,7 +40,7 @@ export interface NlsControl {
   minFactor?: number;
   /** Whether non-convergence is reported as a warning instead of an error. */
   warnOnly?: boolean;
-  /** Positive offset used in the convergence scaling criterion. */
+  /** Positive offset used in the convergence scaling criterion (not with algorithm "port", as R). */
   scaleOffset?: number;
 }
 
@@ -506,6 +506,34 @@ function objectiveNoise(residuals: readonly number[], y: readonly number[], weig
   return 4 * Number.EPSILON * cross + 4 * Number.EPSILON * Number.EPSILON * squares;
 }
 
+/**
+ * The standard deviation of the Gauss-Newton step caused by the rounding of the residuals alone (each residual known to
+ * about eps (|y| + |fitted|), the errors taken as independent), per parameter in its own units. The step is
+ * (J'WJ)^-1 J'W r in the columns scaled by colScale and then by scales (the diagonal of the scaled normal matrix): its
+ * row a is h_a' r with h_ai = w_i sum_b M^-1_ab J_ib / (scales_a scales_b). Undefined when
+ * the matrix cannot be inverted (the step test then stays as it is). Only called near the solution (the predicted
+ * decrease within the objective's noise), where its O(n p^2) cost is once per iteration at most.
+ */
+function roundingStepFloor(
+  jacobian: number[][], colScale: number[], residuals: number[], y: number[], weights: number[],
+  scaledMatrix: number[][], scales: number[],
+): number[] | undefined {
+  let Minv: number[][];
+  try { Minv = inverse(scaledMatrix); } catch { return undefined; }
+  const p = scales.length;
+  const sums = Array(p).fill(0) as number[];
+  for (let i = 0; i < y.length; i++) {
+    const rounding = Number.EPSILON * (Math.abs(y[i]!) + Math.abs(y[i]! - residuals[i]!));
+    for (let a = 0; a < p; a++) {
+      let h = 0;
+      for (let b = 0; b < p; b++) h += Minv[a]![b]! / scales[b]! * (jacobian[i]![b]! / colScale[b]!);
+      sums[a] = sums[a]! + (h * weights[i]! / scales[a]! * rounding) ** 2;
+    }
+  }
+  if (!sums.every(Number.isFinite)) return undefined;
+  return sums.map((s, a) => Math.sqrt(s) / colScale[a]!);
+}
+
 function fitCore(
   expr: NlsExpr, rows: Record<string, number>[], y: number[], weights: number[],
   names: string[], start: number[], algorithm: NlsAlgorithm,
@@ -554,9 +582,12 @@ function fitCore(
       return value;
     });
     const projectedDelta = projectedDeltaScaled.map((value, i) => value / colScale[i]!);
+    // scaleOffset does not apply to "port" (R's help of nls; 1.35.1 P3b, experiments/check1351-p3b-nlshelp1.txt: with
+    // it the gradient test of "port" stopped short of the solution on data of small units)
+    const offset = algorithm === "port" ? 0 : control.scaleOffset;
     const scaledGradientNorm = Math.max(0, ...rhs.map((value, i) =>
       projectedDelta[i] === 0 ? 0 : Math.abs(value) / (Math.sqrt(Math.max(matrix[i]![i]!, Number.MIN_VALUE))
-        * (Math.sqrt(current.objective) + control.scaleOffset + Number.EPSILON))));
+        * (Math.sqrt(current.objective) + offset + Number.EPSILON))));
     const stepNorm = Math.max(0, ...projectedDelta.map((v, i) => Math.abs(v) / (1 + Math.abs(values[i]!))));
     const fullCandidate = values.map((v, i) => Math.min(upper[i]!, Math.max(lower[i]!, v + projectedDelta[i]!)));
     const fullStepIsRounded = fullCandidate.every((candidate, i) =>
@@ -571,7 +602,21 @@ function fitCore(
     // its rounding noise allows coefficient errors of about sqrt(eps), so a small step is always required.
     const noise = objectiveNoise(current.residuals, y, weights);
     const predictedDecrease = projectedDeltaScaled.reduce((sum, value, i) => sum + value * rhs[i]!, 0);
-    const smallStep = algorithm === "port" || stepNorm <= stepTolerance;
+    let smallStep = algorithm === "port" || stepNorm <= stepTolerance;
+    // The rounding floor of the step (1.35.1 P4, BUG-reg-1, experiments/fuzz1351-regression-nls.R): a residual is known
+    // only to about eps (|y| + |fitted|), and that error, carried through the Gauss-Newton step, moves the parameters by
+    // about its standard deviation. A response far from 0 (1e8 + y) with an ill-determined parameter keeps steps above
+    // stepTolerance at the solution, which would otherwise end in "number of iterations exceeded"; a step within the
+    // floor (and a predicted decrease within the objective's noise) is the solution. Only while the rounding leaves
+    // every parameter determined to sqrt(tol) relative: beyond that a parameter is not identified (a constant response,
+    // whose rate is free once the amplitude is 0) and the iteration goes on as before.
+    if (!smallStep && predictedDecrease <= noise) {
+      const floor = roundingStepFloor(current.jacobian, colScale, current.residuals, y, weights, scaledMatrix, scales);
+      const relative = (i: number): number => 1 + Math.abs(values[i]!);
+      if (floor?.every((f, i) => f <= Math.sqrt(control.tol) * relative(i))) {
+        smallStep = projectedDelta.every((v, i) => Math.abs(v) <= Math.max(stepTolerance * relative(i), floor[i]!));
+      }
+    }
     if (smallStep && (scaledGradientNorm <= gradientTolerance || predictedDecrease <= noise)) {
       // Take the final full step when it does not raise the objective: it costs one evaluation and removes the
       // remaining error of order stepTolerance (quadratically small near a zero-residual solution).
@@ -699,7 +744,12 @@ export function nls(formula: string, data: DataFrame, options: NlsOptions = {}):
     throw new Error("starting parameter names must be unique");
   }
   if (options.start && Object.values(options.start).some(v => !Number.isFinite(v))) throw new RangeError("starting values must be finite");
-  let start = options.start ? parameterNames.map(name => options.start![name]!) : parameterNames.map(name => initialValue(name, column(data, variables.find(v => dataNames.has(v)) ?? parsed.response), rawY));
+  // the self-starting values from the complete rows only (1.35.1 P3b, experiments/fuzz1351-regression-nls.R: a
+  // missing response made every start NaN, "could not obtain finite starting values", where R starts from the rest)
+  const startX = column(data, variables.find(v => dataNames.has(v)) ?? parsed.response);
+  const complete = rawY.map((v, i) => Number.isFinite(v) && Number.isFinite(startX[i]!));
+  const startXs = startX.filter((_, i) => complete[i]), startYs = rawY.filter((_, i) => complete[i]);
+  let start = options.start ? parameterNames.map(name => options.start![name]!) : parameterNames.map(name => initialValue(name, startXs, startYs));
   if (!options.start && /\bSSmicmen\s*\(/.test(formula)) {
     const predictorName = variables.find(name => dataNames.has(name));
     if (predictorName) {
@@ -723,12 +773,14 @@ export function nls(formula: string, data: DataFrame, options: NlsOptions = {}):
   if (!options.start) {
     const predictorName = variables.find(name => dataNames.has(name));
     if (predictorName) {
-      const x = column(data, predictorName);
+      const x0 = column(data, predictorName);
+      const keep = rawY.map((v, i) => Number.isFinite(v) && Number.isFinite(x0[i]!));
+      const x = x0.filter((_, i) => keep[i]), yk = rawY.filter((_, i) => keep[i]);
       let improved: Record<string, number> | undefined;
-      if (/\bSSasympOrig\s*\(/.test(formula)) improved = asymptoticRiseStart(x, rawY, false);
-      else if (/\bSSasympOff\s*\(/.test(formula)) improved = asymptoticRiseStart(x, rawY, true);
-      else if (/\bSSfpl\s*\(/.test(formula)) improved = fourParameterLogisticStart(x, rawY);
-      else if (/\bSSweibull\s*\(/.test(formula)) improved = weibullRiseStart(x, rawY);
+      if (/\bSSasympOrig\s*\(/.test(formula)) improved = asymptoticRiseStart(x, yk, false);
+      else if (/\bSSasympOff\s*\(/.test(formula)) improved = asymptoticRiseStart(x, yk, true);
+      else if (/\bSSfpl\s*\(/.test(formula)) improved = fourParameterLogisticStart(x, yk);
+      else if (/\bSSweibull\s*\(/.test(formula)) improved = weibullRiseStart(x, yk);
       if (improved) for (let i = 0; i < parameterNames.length; i++) {
         const value = improved[parameterNames[i]!];
         if (value !== undefined && Number.isFinite(value)) start[i] = value;

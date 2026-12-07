@@ -25,7 +25,7 @@ export interface KsmoothOptions {
   bandwidth?: number;
   /** The range of the evaluation points. Default: the range of `x`. */
   rangeX?: readonly [number, number];
-  /** The number of evaluation points, evenly spaced over `rangeX`. Default max(100, n). */
+  /** The number of evaluation points, evenly spaced over `rangeX` (a fraction rounded up, as R; negative: an error). Default max(100, n). */
   nPoints?: number;
   /** The evaluation points (sorted; missing ones left out, infinite ones give NaN); `nPoints` and `rangeX` are then ignored. */
   xPoints?: readonly number[];
@@ -68,7 +68,10 @@ export function ksmooth(x: readonly number[], y: readonly number[], options: Ksm
     const [lo, hi] = options.rangeX ?? [Math.min(...xs), Math.max(...xs)];
     // R returns NA everywhere for a decreasing range (its algorithm assumes increasing points): an error here
     if (hi < lo) throw new RangeError("'rangeX' must be increasing");
-    const m = Math.trunc(options.nPoints ?? Math.max(100, pairs.length));
+    // R's seq(length.out = n.points): a fraction rounded up, a negative count an error (1.35.1,
+    // experiments/check1351-p2c-smooth-probe1.R)
+    if (options.nPoints !== undefined && !(options.nPoints >= 0)) throw new RangeError("'length.out' must be a non-negative number");
+    const m = Math.ceil(options.nPoints ?? Math.max(100, pairs.length));
     pts = m <= 0 ? [] : m === 1 ? [lo] : Array.from({ length: m }, (_, i) => lo + ((hi - lo) * i) / (m - 1));
   }
   const fits = pts.map((x0) => {
@@ -144,11 +147,10 @@ export function isoreg(x: readonly number[], y?: readonly number[]): IsoregResul
   for (const v of yo) yc.push(yc[yc.length - 1]! + v);
   if (!Number.isFinite(yc[n]!)) throw new RangeError("non-finite sum(y) == inf is not allowed");
   // the greatest convex minorant of (i, yc[i]): from each knot, the next knot is the point of least slope
-  // tied x values form one point of the minorant (their fits are equal, whatever their order: R's results): the
-  // candidate knots are the ends of the groups of equal x
-  const xo = ord === undefined ? xs : ord.map((i) => xs[i]!);
-  const ends: number[] = [];
-  for (let j = 1; j <= n; j++) if (j === n || xo[j] !== xo[j - 1]) ends.push(j);
+  // every position is a candidate knot: tied x come by decreasing y, so a tie of different y is pooled by the
+  // minorant itself, while equal y in a tie end blocks of their own at the first of equal slopes, as R (y constant
+  // over 50 points with tied x: 50 knots; 1.35.1, experiments/fuzz1351-smoothing-fns.R)
+  const ends: number[] = Array.from({ length: n }, (_, j) => j + 1);
   const yf = new Array<number>(n);
   const iKnots: number[] = [];
   let k = 0;

@@ -1,0 +1,23 @@
+# 1.35.1 P3w: survRM2 rmst2 with covariates, case 104 of experiments/fuzz1351-tests-Crmst.json (R: "invalid times
+# argument"; arm 0 ends with an event, arm 1 with a censoring), one factor at a time: tau, the last status of arm 0,
+# the covariates. Public calls and documented fields only. Run: cat <this file> | Rscript --vanilla -
+suppressPackageStartupMessages(library(survRM2))
+time <- c(2.1000000000000001, 1.9000000000000001, 5.7000000000000002, 3.7000000000000002, 1.3, 1.1000000000000001, 2, 0.10000000000000001, 0.20000000000000001, 3.1000000000000001, 6.8999999999999995, 1.1000000000000001, 3.5, 0.69999999999999996, 5, 0.59999999999999998, 2.7000000000000002, 0.79999999999999993, 1.3, 1.5, 0.20000000000000001, 3.2000000000000002, 3.5, 2, 0.5, 0.40000000000000002, 6.5999999999999996, 0.20000000000000001, 0.20000000000000001, 8.1999999999999993, 8.1999999999999993, 0.20000000000000001, 1.6000000000000001, 4.0999999999999996, 4.3999999999999995, 2.7000000000000002, 5.2000000000000002, 1, 2.8999999999999999, 2, 0.79999999999999993, 9.8000000000000007, 5.5999999999999996, 4.8999999999999995, 3.6000000000000001, 5.0999999999999996, 0.69999999999999996, 5.1999999999999993, 7.5, 0.5)
+status <- c(1, 1, 0, 1, 1, 1, 1, 1, 1, 0, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 0, 1, 1, 1, 1, 0, 0, 1, 1, 0, 1, 1, 1, 1)
+arm <- c(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1)
+X <- rbind(c(-1.1499999999999999, 1), c(1.4199999999999999, 1), c(-0.94999999999999996, 0), c(-0.56000000000000005, 1), c(0.14000000000000001, 0), c(0.20999999999999999, 1), c(0.040000000000000001, 1), c(-0.45000000000000001, 0), c(0.56000000000000005, 1), c(-1.2, 0), c(1.23, 1), c(0.029999999999999999, 1), c(-1.05, 1), c(0.60999999999999999, 1), c(-2.4900000000000002, 0), c(0.42999999999999999, 1), c(0.39000000000000001, 1), c(0.84999999999999998, 1), c(0.45000000000000001, 0), c(0.95999999999999996, 0), c(0.68000000000000005, 0), c(-2.0299999999999998, 1), c(-0.42999999999999999, 1), c(1.3799999999999999, 0), c(1.6000000000000001, 0), c(1.8, 1), c(0.53000000000000003, 0), c(1.1399999999999999, 1), c(0.39000000000000001, 0), c(1.1599999999999999, 0), c(0.16, 1), c(0.79000000000000004, 0), c(-1.6899999999999999, 1), c(1.96, 0), c(-0.93000000000000005, 0), c(1.3799999999999999, 0), c(-0.52000000000000002, 0), c(0.26000000000000001, 0), c(-0.88, 1), c(1.46, 1), c(1.1399999999999999, 1), c(-0.089999999999999997, 1), c(-1.1399999999999999, 0), c(1.8, 0), c(0.23000000000000001, 1), c(-1.6499999999999999, 0), c(-0.23000000000000001, 1), c(-0.78000000000000003, 0), c(2.1200000000000001, 1), c(-1.22, 0))
+try1 <- function(lbl, ...) cat(sprintf("%-40s %s\n", lbl, tryCatch({ o <- rmst2(...); paste("tau", signif(o$tau, 8), "est", paste(signif(if (is.null(o$adjusted.result)) o$unadjusted.result[, 1] else o$adjusted.result[, 1], 8), collapse = " ")) }, error = function(e) paste("ERROR", conditionMessage(e)))))
+last0 <- which(arm == 0 & time == max(time[arm == 0]))
+try1("default", time, status, arm, covariates = X)
+try1("no covariates", time, status, arm)
+try1("tau 6.8", time, status, arm, covariates = X, tau = 6.8)
+try1("tau 6.9", time, status, arm, covariates = X, tau = 6.9)
+try1("tau 6.95", time, status, arm, covariates = X, tau = 6.95)
+try1("last of arm 0 censored", time, replace(status, last0, 0), arm, covariates = X)
+try1("last of arm 0 at 6.95", replace(time, last0, 6.95), status, arm, covariates = X)
+try1("arms swapped", time, status, 1 - arm, covariates = X)
+try1("covariate 1 only", time, status, arm, covariates = X[, 1])
+try1("covariate 2 only", time, status, arm, covariates = X[, 2])
+try1("times + 0.01 * rank (no ties)", time + 0.01 * rank(time, ties.method = "first") / length(time), status, arm, covariates = X)
+try1("first 40 rows", time[1:40], status[1:40], arm[1:40], covariates = X[1:40, ])
+cat("ties of a censoring with an event:", sum(sapply(unique(time[status == 0]), function(u) any(time == u & status == 1))), "\n")

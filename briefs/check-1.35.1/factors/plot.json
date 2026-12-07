@@ -1,0 +1,47 @@
+{
+  "$comment": "The factors of the combinatorial coverage of the area plot (written by node scripts/fuzz-coverage.mjs --write-factors; scripts/fuzz-factors.mjs has the rules). A person may correct a factor's levels (mark it \"edited\": true), the axes (\"axesEdited\": true) or the groups (\"groupsEdited\": true); those are kept.",
+  "functions": {
+    "emmipData": {
+      "axes": ["na","ties","constant","smallN","scaleHuge","scaleTiny","pow2","offset","outlier","optionsCombined"],
+      "axesEdited": true,
+      "groups": [],
+      "forbidden": [{"levels":{"@constant":"yes","@ties":"yes"},"reason":"a constant covariate has only ties"}],
+      "factors": {
+        "CIs": {"levels":[{"level":"default","absent":true},{"level":"true","eq":[true]},{"level":"false","eq":[false]}]},
+        "level": {"levels":[{"level":"default","absent":true},{"level":"<0.9","range":[0,0.9],"rep":0.5},{"level":"0.9..0.98","range":[0.9,0.98],"rep":0.9},{"level":">=0.98","range":[0.98,1.0000001],"rep":0.99}]},
+        "at": {"levels":[{"level":"default","absent":true},{"level":"given","type":"any"}]},
+        "covReduce": {"levels":[{"level":"default","absent":true},{"level":"mean","eq":["mean"]},{"level":"median","eq":["median"]},{"level":"range","eq":["range"]},{"level":"given","type":"any"}]},
+        "covKeep": {"levels":[{"level":"default","absent":true},{"level":"<0","range":[null,0],"rep":-1},{"level":"0","eq":[0],"rep":0},{"level":"(0,1)","range":[0,1],"rep":0.5},{"level":">=1","range":[1,null],"rep":2},{"level":"given","type":"any"}]},
+        "nuisance": {"levels":[{"level":"default","absent":true},{"level":"given","type":"any"}]},
+        "wtNuis": {"levels":[{"level":"default","absent":true},{"level":"equal","eq":["equal"]},{"level":"proportional","eq":["proportional"]}]},
+        "offset": {"levels":[{"level":"default","absent":true},{"level":"<0","range":[null,0],"rep":-1},{"level":"0","eq":[0],"rep":0},{"level":"(0,1)","range":[0,1],"rep":0.5},{"level":">=1","range":[1,null],"rep":2}]},
+        "lmerDf": {"levels":[{"level":"default","absent":true},{"level":"asymptotic","eq":["asymptotic"]},{"level":"kenward-roger","eq":["kenward-roger"]},{"level":"satterthwaite","eq":["satterthwaite"]}]},
+        "df": {"levels":[{"level":"default","absent":true},{"level":"<0","range":[null,0],"rep":-1},{"level":"0","eq":[0],"rep":0},{"level":"(0,1)","range":[0,1],"rep":0.5},{"level":">=1","range":[1,null],"rep":2}]},
+        "type": {"levels":[{"level":"default","absent":true},{"level":"link","eq":["link"]},{"level":"response","eq":["response"]}]},
+        "regrid": {"levels":[{"level":"default","absent":true},{"level":"cloglog","eq":["cloglog"]},{"level":"identity","eq":["identity"],"error":true},{"level":"log","eq":["log"]},{"level":"logit","eq":["logit"]},{"level":"probit","eq":["probit"]},{"level":"response","eq":["response"]},{"level":"sqrt","eq":["sqrt"]}],"edited":true},
+        "multName": {"levels":[{"level":"default","absent":true},{"level":"string","type":"string"}]},
+        "mode": {"levels":[{"level":"default","absent":true},{"level":"cum.prob","eq":["cum.prob"]},{"level":"exc.prob","eq":["exc.prob"]},{"level":"latent","eq":["latent"]},{"level":"linear.predictor","eq":["linear.predictor"]},{"level":"mean.class","eq":["mean.class"]},{"level":"prob","eq":["prob"]},{"level":"scale","eq":["scale"]}]},
+        "rescale": {"levels":[{"level":"default","absent":true},{"level":"given","type":"any"}]},
+        "nesting": {"levels":[{"level":"default","absent":true},{"level":"string","type":"string","error":true},{"level":"given","type":"any","error":true}],"edited":true},
+        "sigma": {"levels":[{"level":"default","absent":true},{"level":"<0","range":[null,0],"rep":-1},{"level":"0","eq":[0],"rep":0},{"level":"(0,1)","range":[0,1],"rep":0.5},{"level":">=1","range":[1,null],"rep":2}]},
+        "biasAdjust": {"levels":[{"level":"default","absent":true},{"level":"true","eq":[true]},{"level":"false","eq":[false]}]},
+        "multLevs": {"levels":[{"level":"default","absent":true},{"level":"given","type":"any"}]},
+        "counterfactuals": {"levels":[{"level":"default","absent":true},{"level":"string","type":"string"},{"level":"given","type":"any"}]},
+        "by": {"levels":[{"level":"default","absent":true},{"level":"string","type":"string"},{"level":"given","type":"any"}]},
+        "weights": {"levels":[{"level":"default","absent":true},{"level":"cells","eq":["cells"]},{"level":"equal","eq":["equal"]},{"level":"flat","eq":["flat"]},{"level":"outer","eq":["outer"]},{"level":"proportional","eq":["proportional"]},{"level":"given","type":"any"}]}
+      }
+    },
+    "emmPlotData": {
+      "axes": ["na","ties","constant","single","smallN","largeN","scaleHuge","scaleTiny","pow2","offset","outlier","optionsCombined"],
+      "groups": [],
+      "factors": {
+        "level": {"levels":[{"level":"default","absent":true},{"level":"<0.9","range":[0,0.9],"rep":0.5},{"level":"0.9..0.98","range":[0.9,0.98],"rep":0.9},{"level":">=0.98","range":[0.98,1.0000001],"rep":0.99}]},
+        "type": {"levels":[{"level":"default","absent":true},{"level":"link","eq":["link"]},{"level":"response","eq":["response"]}]},
+        "adjust": {"levels":[{"level":"default","absent":true},{"level":"string","type":"string"}]},
+        "comparisons": {"levels":[{"level":"default","absent":true},{"level":"true","eq":[true]},{"level":"false","eq":[false]}]},
+        "comparisonAdjust": {"levels":[{"level":"default","absent":true},{"level":"string","type":"string"}]},
+        "alpha": {"levels":[{"level":"default","absent":true},{"level":"<0","range":[null,0],"rep":-1,"error":true},{"level":"0","eq":[0],"rep":0,"error":true},{"level":"(0,1)","range":[0,1],"rep":0.5},{"level":">=1","range":[1,null],"rep":2,"error":true}],"edited":true}
+      }
+    }
+  }
+}

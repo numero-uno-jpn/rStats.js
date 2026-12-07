@@ -105,7 +105,8 @@ function bootAucs(curve: RocResult, spec: AucSpec | null, bootN: number, stratif
       else out.push(specAucOf(s.controls, s.cases, curve.direction, spec));
     }
   }
-  if (failed > 0) w.add("NA value(s) produced during bootstrap were ignored.");
+  // pROC's var counts the dropped replicates (its ci.auc does not; 1.35.1 P3u, experiments/fuzz1351-tests-Croc.json)
+  if (failed > 0) w.add(`${failed} NA value(s) produced during bootstrap were ignored.`);
   if (out.length < 2) throw new Error("fewer than 2 bootstrap replicates had both controls and cases");
   return out;
 }
@@ -488,7 +489,9 @@ function checkProb(v: number, name: string): void {
  *   pROC stops there, contrary to its help);
  * - two curves given by their binormal parameters ({@link BinormalPairParameters}): Obuchowski and McClish (1997).
  *
- * Exactly one of power, the sizes, `sigLevel` (`null`) and (one curve) `auc` is computed. The AUC is solved to full
+ * Exactly one of power, the sizes, `sigLevel` (`null`) and (one curve) `auc` is computed (`sigLevel: null` without the
+ * sizes is an error, as pROC's). A corrected partial AUC (`correct` with `partialAuc`) is refused for one or two
+ * curves, as pROC; `correct` alone leaves the full AUCs. The AUC is solved to full
  * precision (R's uniroot stops at about 1e−4); a level outside (0, 1) is an error (R returns it), and so is a variance
  * of 0 under the alternative (an AUC of 0 or 1, where pROC returns NaN).
  *
@@ -519,6 +522,9 @@ export function powerRocTest(
   if (isCurve(a) && isCurve(b)) return reported("powerRocTest", twoCurves(a, b, c ?? {}, w));
   if (isCurve(a)) {
     const o = (b ?? {}) as PowerRocTestOptions;
+    // a corrected partial AUC of the curve: pROC refuses it as for two curves (its power is from the curve's full AUC
+    // otherwise; 1.35.1 P3u, experiments/fuzz1351-tests-Croc.json)
+    if (o.correct === true && aucSpecOf(o) !== null) throw new Error("Cannot compute power with corrected partial AUCs");
     // a given power with the curve's sizes: the sample size is computed (with the curve's ratio), as pROC
     const n = o.power != null && o.sigLevel !== null ? {} : { ncontrols: a.controls.length, ncases: a.cases.length };
     return reported("powerRocTest", oneCurve({ kappa: a.controls.length / a.cases.length, ...o, auc: a.auc, ...n }, w));
@@ -534,6 +540,8 @@ function sizesOf(o: PowerRocTestOptions, kappa: number): { target: "power" | "n"
   if (isNum(ncases) && !isNum(ncontrols)) ncontrols = kappa * ncases;
   else if (!isNum(ncases) && isNum(ncontrols)) ncases = ncontrols / kappa;
   const sizes = isNum(ncases);
+  // the significance level and the sizes cannot both be solved for (pROC's error; 1.35.1 P3u)
+  if (o.sigLevel === null && !sizes) throw new RangeError("'sigLevel' or 'ncases' and 'ncontrols' must be provided");
   if (sizes && !(ncases > 0 && ncontrols > 0)) throw new RangeError("ncases and ncontrols must be positive");
   const power = o.power ?? null;
   let target: "power" | "n" | "sig" | "auc";
@@ -617,7 +625,8 @@ function fromParameters(p: BinormalPairParameters, o: PowerRocTestOptions, w: Wa
 }
 
 function twoCurves(r1: RocResult, r2: RocResult, o: PowerRocTestOptions, w: Warnings): PowerRocTestResult {
-  if (o.correct) throw new Error("Cannot compute power with corrected partial AUCs");
+  // (only with a partial AUC: pROC computes the power of full AUCs whatever partial.auc.correct says; 1.35.1 P3u)
+  if (o.correct === true && aucSpecOf(o) !== null) throw new Error("Cannot compute power with corrected partial AUCs");
   const alternative = alternativeOf(o);
   const vo: VarRocOptions = {};
   for (const k of ["method", "partialAuc", "focus", "bootN", "bootStratified"] as const) if (o[k] !== undefined) (vo as Record<string, unknown>)[k] = o[k];

@@ -1,0 +1,85 @@
+case 22 sammon
+Initial stress        : 302879913694.55627
+stress after  10 iters: 6.63596, magic = 0.500
+stress after  20 iters: 0.00379, magic = 0.500
+stress after  30 iters: 0.00000, magic = 0.500
+stress after  40 iters: 0.00000, magic = 0.500
+final stress 1.0037361438658582e-11 
+case 31 sammon
+Initial stress        : 1.06846
+stress after  10 iters: 0.00269, magic = 0.500
+stress after  20 iters: 0.00003, magic = 0.500
+stress after  30 iters: 0.00000, magic = 0.500
+final stress 4.3267366594177079e-08 
+case 48 sammon
+Initial stress        : 3.21914
+stress after  10 iters: 0.01564, magic = 0.152
+stress after  20 iters: 0.01562, magic = 0.500
+stress after  30 iters: 0.01561, magic = 0.500
+stress after  40 iters: 0.01561, magic = 0.500
+stress after  50 iters: 0.01561, magic = 0.500
+stress after  60 iters: 0.01561, magic = 0.500
+final stress 0.015614223054461215 
+case 124 sammon
+Initial stress        : 0.06515
+stress after  10 iters: 0.03706, magic = 0.461
+stress after  20 iters: 0.03548, magic = 0.500
+stress after  30 iters: 0.03544, magic = 0.500
+final stress 0.035440909743985755 
+case 4 sammon
+Initial stress        : 252432074057.44867
+stress after  10 iters: 5600834.04301, magic = 0.500
+stress after  20 iters: 566.73823, magic = 0.500
+stress after  30 iters: 0.04052, magic = 0.500
+stress after  40 iters: 0.00764, magic = 0.500
+stress after  50 iters: 0.00748, magic = 0.500
+stress after  60 iters: 0.00748, magic = 0.500
+final stress 0.0074774362141853011 
+case 23 sammon
+Initial stress        : 0.00000
+stress after  10 iters: 0.00000, magic = 0.500
+final stress 4.4290282355341573e-09 
+case 73 isoMDS
+initial  value 0.266052 
+iter   5 value 0.207730
+iter  10 value 0.189383
+iter  15 value 0.167689
+iter  20 value 0.134872
+iter  25 value 0.093450
+iter  30 value 0.060590
+iter  35 value 0.033371
+iter  40 value 0.012763
+final  value 0.006269 
+converged
+final stress 0.0062692778072788238 
+case 89 isoMDS
+initial  value 0.175853 
+iter   5 value 0.095399
+iter  10 value 0.055773
+iter  15 value 0.053775
+iter  20 value 0.046989
+iter  25 value 0.015024
+final  value 0.005784 
+converged
+final stress 0.0057840785073752839 
+case 82 isoMDS
+initial  value 34.080490 
+iter   5 value 13.588547
+iter  10 value 9.469364
+iter  15 value 8.764487
+iter  20 value 8.682029
+iter  25 value 8.512408
+iter  30 value 8.460948
+final  value 8.450403 
+converged
+final stress 8.4504031855655306 
+case 106 isoMDS
+initial  value 4.521179 
+iter   5 value 3.319109
+iter  10 value 3.283128
+iter  15 value 3.250902
+iter  20 value 3.237529
+iter  20 value 3.237207
+final  value 3.215459 
+converged
+final stress 3.2154594454090275 

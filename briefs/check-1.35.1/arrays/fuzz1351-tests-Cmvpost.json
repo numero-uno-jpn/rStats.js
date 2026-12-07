@@ -1,0 +1,143 @@
+{
+  "$comment": "The covering arrays of experiments/fuzz1351-tests-Cmvpost.R (1.35.1 P3, the tests area's group C: metafor's predict, confint and profile of rma.mv fits). Models (extra factor model): default list(~ 1 | study, ~ 1 | esid) (two sigma2), inner ~ inner | study with CS (tau2, rho), two list(~ inner | study, ~ arm | study) with CS, CS (tau2, rho, gamma2, phi); mods (extra) given: a moderator xm. predict: newmods given (two values, with mods; forbidden without), tau2.levels and gamma2.levels given (c(\"a\", \"b\") / c(\"t\", \"c\")), level, robust given (robust(fit, cluster = study)). confint and profile: the component numbers (R's sigma2 = 1, 2 ...; 0.5 and -1 as R takes them), level, xlim given (a range around the estimate), steps. The axes on yi (vi scaled with it). largeN is not used (the fits refit per step). profile: where steps is left at its default the experiment passes steps = 5 (R's 20 refits per component take too long under emulation; the test passes 5 too), and without a component R profiles each component: the first is recorded.",
+  "seeds": [
+    1353201,
+    1353202,
+    1353203
+  ],
+  "functions": {
+    "predict.rma.mv": {
+      "export": "predictRmaMv",
+      "factors": [
+        "newmods",
+        "tau2Levels",
+        "gamma2Levels",
+        "level",
+        "robust",
+        "@na",
+        "@ties",
+        "@constant",
+        "@smallN",
+        "@scaleHuge",
+        "@scaleTiny",
+        "@pow2",
+        "@offset",
+        "@outlier",
+        "@optionsCombined",
+        "model",
+        "mods"
+      ],
+      "r": {
+        "tau2Levels": "tau2.levels",
+        "gamma2Levels": "gamma2.levels"
+      },
+      "custom": [
+        "newmods",
+        "tau2Levels",
+        "gamma2Levels",
+        "robust"
+      ],
+      "extra": {
+        "model": [
+          "default",
+          "inner",
+          "two"
+        ],
+        "mods": [
+          "default",
+          "given"
+        ]
+      },
+      "forbidden": [
+        {
+          "levels": {
+            "newmods": "given",
+            "mods": "default"
+          },
+          "reason": "newmods needs a model with moderators"
+        }
+      ]
+    },
+    "confint.rma.mv": {
+      "export": "confintRmaMv",
+      "factors": [
+        "level",
+        "sigma2",
+        "tau2",
+        "rho",
+        "gamma2",
+        "phi",
+        "@na",
+        "@ties",
+        "@constant",
+        "@smallN",
+        "@scaleHuge",
+        "@scaleTiny",
+        "@pow2",
+        "@offset",
+        "@outlier",
+        "@optionsCombined",
+        "model",
+        "mods"
+      ],
+      "extra": {
+        "model": [
+          "default",
+          "inner",
+          "two"
+        ],
+        "mods": [
+          "default",
+          "given"
+        ]
+      }
+    },
+    "profile.rma.mv": {
+      "export": "profileRmaMv",
+      "factors": [
+        "xlim",
+        "steps",
+        "sigma2",
+        "tau2",
+        "rho",
+        "gamma2",
+        "phi",
+        "@na",
+        "@ties",
+        "@constant",
+        "@smallN",
+        "@scaleHuge",
+        "@scaleTiny",
+        "@pow2",
+        "@offset",
+        "@outlier",
+        "@optionsCombined",
+        "model",
+        "mods"
+      ],
+      "custom": [
+        "xlim"
+      ],
+      "levels": {
+        "steps": [
+          "default",
+          "<0",
+          "0",
+          "(0,1)",
+          ">=1"
+        ]
+      },
+      "extra": {
+        "model": [
+          "default",
+          "inner",
+          "two"
+        ],
+        "mods": [
+          "default",
+          "given"
+        ]
+      }
+    }
+  }
+}

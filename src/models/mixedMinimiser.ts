@@ -53,6 +53,8 @@ const BOUNDARY_CANDIDATE = 1e-4;
 /** The move along a direction of negative curvature that leaves the boundary (relative to max(1, max |x|)) */
 const NEGATIVE_CURVATURE_MOVE = 1e-3;
 const MAX_ITERATIONS = 500;
+/** lmer: iterations in a row with the gradient at its noise level (and positive curvature) that end a minimisation */
+const NOISE_STALL = 20;
 /** The Hessian is used again after a Newton step whose actual reduction is within this ratio of the predicted one */
 const HESSIAN_REUSE_RATIO = 0.75;
 
@@ -93,6 +95,14 @@ export interface MinimiserProblem {
    * rounding) end the minimisation there, converged if the gradient is below the tolerance (see localMinimum)
    */
   robust?: boolean;
+  /**
+   * `evaluate` is a function of x alone (no state kept between calls): a local minimisation computes it once per
+   * point (bit for bit) and gives the same result again. A minimisation whose steps the criterion's rounding cannot
+   * tell apart can go back and forth between two points until its limit of iterations, evaluating the same points
+   * and differences of the Hessian again: half of the evaluations of a glmer profile with nAGQ > 1 (1.35.1 P3q,
+   * fuzz1351-mixed-new). The results are unchanged.
+   */
+  pure?: boolean;
 }
 
 /** The result of a local minimisation: the point, its criterion and whether it converged */
@@ -240,8 +250,19 @@ export function localMinimum(problem: MinimiserProblem, start: readonly number[]
   let theta = start.map((v, j) => (held.has(j) ? 0 : v));
   /** The lowest point evaluated with a finite criterion and gradient (robust: reported with a failure) */
   let best: { theta: number[]; f: number } | undefined;
+  /** The evaluations by the exact values of x (problem.pure; String gives a double's shortest exact form, -0 apart) */
+  const done = problem.pure === true ? new Map<string, { f: number; g: number[] }>() : undefined;
   const evaluate = (x: readonly number[]): { f: number; g: number[] } => {
-    const r = problem.evaluate(x);
+    let r: { f: number; g: number[] } | undefined;
+    if (done === undefined) r = problem.evaluate(x);
+    else {
+      const key = x.map((v) => (Object.is(v, -0) ? "-0" : String(v))).join(",");
+      r = done.get(key);
+      if (r === undefined) {
+        r = problem.evaluate(x);
+        done.set(key, r);
+      }
+    }
     if (robust && Number.isFinite(r.f) && r.g.every(Number.isFinite) && (best === undefined || r.f < best.f)) {
       best = { theta: x.map((v) => (v === 0 ? 0 : v)), f: r.f };
     }
@@ -297,13 +318,18 @@ export function localMinimum(problem: MinimiserProblem, start: readonly number[]
 
   /** Rejected steps in a row taken at the smallest radius (robust) */
   let stalls = 0;
+  /** lmer: iterations in a row with the gradient at its noise and a positive definite Hessian */
+  let noiseIterations = 0;
   /** One trust-region iteration on the free elements; returns whether it converged */
   const iterate = (free: number[]): boolean => {
     const radiusFloor = settings.stepTolerance * scaleOf();
     const atFloor = radius <= radiusFloor;
-    // (robust: at the smallest radius with a small gradient, the point is the minimiser to the accuracy of the
-    // criterion: the steps there are at the level of the gradient's rounding and need not become Newton steps)
-    if (robust && atFloor && free.every((j) => Math.abs(g[j]!) <= gradientTolerance())) return true;
+    // (at the smallest radius with a small gradient, the point is the minimiser to the accuracy of the criterion: the
+    // steps there are at the level of the gradient's rounding and need not become Newton steps. lmer too since 1.35.1:
+    // y ~ 1 + (1 | S) by ML on 5 rows with one far out (θ 124) had Newton steps of 1.00 times the smallest radius,
+    // taken as trust-region steps, back and forth between two points 1e-13 apart until the limit of iterations;
+    // fuzz1351-mixed-new, experiments/check1351-p1-emmixed-log.md)
+    if (atFloor && free.every((j) => Math.abs(g[j]!) <= gradientTolerance())) return true;
     const fresh = reusable === undefined || reusable.free.length !== free.length || reusable.free.some((j, a) => j !== free[a]);
     const h = fresh ? hessian(free) : reusable!.h;
     reusable = undefined;
@@ -321,6 +347,14 @@ export function localMinimum(problem: MinimiserProblem, start: readonly number[]
       const noise = FLAT_GRADIENT * Number.EPSILON * Math.max(1, Math.abs(f));
       const flat = noise / (settings.hessianStepFloor * scaleOf());
       if (free.every((j) => Math.abs(g[j]!) <= noise) && eig.values.every((l) => Math.abs(l) <= flat)) return true;
+      // (likewise NOISE_STALL iterations in a row with the gradient at that noise and a positive definite Hessian:
+      // the Newton steps are the noise over the curvature, and the point is the minimiser to the accuracy of the
+      // criterion. y ~ 1 + (1 | S) by ML on 5 rows with one far out (θ 84, |g| 1e-13, curvature 7e-4) stepped back
+      // and forth by 1e-13 of θ, just above the step tolerance, until the limit of iterations; 1.35.1,
+      // fuzz1351-mixed-new case 47's refit. The fits that converge do so in fewer iterations and are unchanged)
+      if (free.every((j) => Math.abs(g[j]!) <= noise) && eig.values.every((l) => l > 0)) {
+        if (++noiseIterations >= NOISE_STALL) return true;
+      } else noiseIterations = 0;
     }
     const zero = EIGENVALUE_TOLERANCE * maxOf(eig.values.map(Math.abs));
     const gFree = free.map((j) => g[j]!);

@@ -82,7 +82,15 @@ export interface CoxmeOptions {
   sparse?: readonly [number, number] | false;
   /** Control of the inner Newton-Raphson iterations. */
   control?: {
-    /** Maximum number of inner iterations per variance (default 100). */
+    /**
+     * The most Newton-Raphson iterations of the final fit at the estimated variances, started from 0 (R's
+     * `coxme.control(iter.max)`; truncated to an integer, as R's; a negative value is an error). The search over the
+     * variances is not limited by it (as R's, whose search has its own count of inner iterations): at each variance
+     * the inner iterations run to convergence. Without it the final fit also runs to convergence, from the search's
+     * last solution. R warns ("Ran out of iterations and did not converge") when the final fit stops at the limit
+     * (not for 0); R's inner iterations stop at a relative change of the penalized likelihood of 1e-8, rStats.js's at
+     * a step of 1e-11, so a small limit can stop rStats.js where R has converged.
+     */
     iterMax?: number;
   };
 }
@@ -299,10 +307,19 @@ interface InnerFit {
   iterations: number;
   /** Whether the inner Newton-Raphson converged (not: a coefficient running to infinity) */
   converged: boolean;
+  /** Whether it stopped at the limit of iterations */
+  limited: boolean;
+  /** The fixed effects (0-based) running to infinity where it stopped (a partial likelihood monotone in them) */
+  diverging: number[];
 }
 
 /**
  * Fit a Cox model with Gaussian random effects. Equivalent to R's `coxme::coxme()`.
+ *
+ * Where the partial likelihood is monotone in a fixed effect (a binary covariate whose subjects with 1 all fail
+ * first), the fit is returned with R's warning "Loglik converged before variable j ; coefficient may be infinite.":
+ * that coefficient, its variance and what depends on it are where the iterations stopped, not estimates (R stops at
+ * other values).
  *
  * @param formula A formula such as `"Surv(time, status) ~ x + (1 | g)"`: the fixed part as for {@link coxph}
  * (strata() included), random terms `(1 | g)` (an intercept per level), `(1 + x | g)` (a correlated intercept and
@@ -341,7 +358,10 @@ export function fitCoxme(formula: string, data: DataFrame, options: CoxmeOptions
   if (sparse !== false && !(Array.isArray(sparse) && sparse.length === 2 && sparse[0]! >= 0 && sparse[1]! >= 0)) {
     throw new RangeError("'sparse' must be [minLevels, maxShare] or false");
   }
-  const iterMax = options.control?.iterMax ?? 100;
+  // R's iter.max: an integer (truncated), not negative; the final fit's limit only (below)
+  const givenIterMax = options.control?.iterMax;
+  if (givenIterMax !== undefined && !(Math.trunc(givenIterMax) >= 0)) throw new RangeError("Invalid value for iterations");
+  const iterMax = givenIterMax === undefined ? undefined : Math.trunc(givenIterMax);
   if (typeof data !== "object" || data === null) throw new TypeError("data must be an object of columns");
   const parsed = parseFormula(formula, false, true);
   const lhs = parsed.responseExpr;
@@ -629,7 +649,7 @@ export function fitCoxme(formula: string, data: DataFrame, options: CoxmeOptions
     }
     return factorStructured(A, q);
   };
-  const inner = (theta: readonly number[], from: Float64Array<ArrayBufferLike> = warm): InnerFit => {
+  const inner = (theta: readonly number[], from: Float64Array<ArrayBufferLike> = warm, limit = 100, stopDiverging = false): InnerFit => {
     fillZ(lambdaOf(theta));
     let coef = from.slice();
     let iterations = 0;
@@ -646,12 +666,14 @@ export function fitCoxme(formula: string, data: DataFrame, options: CoxmeOptions
       info.dense.forEach((j, a) => j < q && (info.dd[a * nd + a]! += 1));
       return info;
     };
-    const finish = (cur: { ev: ReturnType<typeof evaluatePenalizedCox>; ppl: number }, factor: StructuredFactor, ok = true): InnerFit => {
+    const finish = (cur: { ev: ReturnType<typeof evaluatePenalizedCox>; ppl: number }, factor: StructuredFactor, ok = true, limited = false, diverging: number[] = []): InnerFit => {
       const f = sparseSlopes ? sparseSlopeFactor(theta, coef) : hasSparse && exactNewton ? factorStructured(dropSparse(cur.ev.info!, sparseFlags), q) : factor;
-      return { coef, ppl: cur.ppl, pl: cur.ev.loglik, ipl: cur.ppl - 0.5 * f.logDetLead!, factor: f, iterations, converged: ok };
+      return { coef, ppl: cur.ppl, pl: cur.ev.loglik, ipl: cur.ppl - 0.5 * f.logDetLead!, factor: f, iterations, converged: ok, limited, diverging };
     };
     let cur = value(coef);
     let lastDec = Infinity;
+    let lastPpl = NaN;
+    let lastMaxRel = NaN;
     for (;;) {
       const info = penalise(cur.ev.info!);
       const g = cur.ev.grad.slice();
@@ -667,7 +689,18 @@ export function fitCoxme(formula: string, data: DataFrame, options: CoxmeOptions
       for (let j = 0; j < m; j++) maxRel = Math.max(maxRel, Math.abs(step[j]!) / (1 + Math.abs(coef[j]!)));
       const tiny = 1e-24 * (1 + Math.abs(cur.ppl));
       if (maxRel <= 1e-11 || (!(dec > tiny) && maxRel <= 1e-6) || (dec < 1e-16 * (1 + Math.abs(cur.ppl)) && dec >= lastDec && maxRel <= 1e-6) || !Number.isFinite(dec)) return finish(cur, factor, true);
-      if (iterations >= iterMax) return finish(cur, factor, false);
+      // (stopDiverging, the second try of innerFit, see there) a partial likelihood monotone in a fixed effect: the PPL
+      // stops changing while the Newton steps do not shrink (about 1 in β̃ each, where a converging Newton's shrink
+      // quadratically). Stopped there, at R's rule for the PPL (a relative change below coxme's eps 1e-8), with the
+      // fixed effects whose steps stay large
+      if (stopDiverging && iterations > 0 && Math.abs(cur.ppl - lastPpl) <= 1e-8 * Math.abs(cur.ppl) && maxRel > 1e-6 && maxRel >= 0.5 * lastMaxRel) {
+        const diverging: number[] = [];
+        for (let j = q; j < m; j++) if (Math.abs(step[j]!) / (1 + Math.abs(coef[j]!)) > 1e-6) diverging.push(j - q);
+        if (diverging.length > 0) return finish(cur, factor, true, false, diverging);
+      }
+      lastPpl = cur.ppl;
+      lastMaxRel = maxRel;
+      if (iterations >= limit) return finish(cur, factor, false, true);
       lastDec = dec;
       // Newton step with halving
       let t = 1;
@@ -685,6 +718,20 @@ export function fitCoxme(formula: string, data: DataFrame, options: CoxmeOptions
       if (!moved) return finish(cur, factor, maxRel <= 1e-6);
       iterations++;
     }
+  };
+
+  // A partial likelihood monotone in a fixed effect (a binary x whose x = 1 subjects all fail first, or x constant
+  // but for one outlier): the Newton steps ran on to β̃ near 100, where the information of that direction is below
+  // the rounding, and the fit (or the criterion of the variances there) was "the penalized information is
+  // numerically singular". Fitted again from 0, stopped where the PPL stops changing while those steps do not shrink,
+  // with R's warning "Loglik converged before variable j ; coefficient may be infinite." (1.35.1 P4, NEW-mcoxme-3,
+  // experiments/check1351-mcoxme-probe2.txt: R stops at β 24.1 of a binary x, where its relative change of the
+  // log-likelihood is below its eps 1e-8). Only where the first fit's factor is singular: the other fits are unchanged
+  const innerFit = (theta: readonly number[], from?: Float64Array<ArrayBufferLike>, limit = 100): InnerFit => {
+    const first = inner(theta, from ?? warm, limit);
+    if (!first.factor.singular) return first;
+    const again = inner(theta, new Float64Array(m), limit, true);
+    return again.diverging.length > 0 && !again.factor.singular ? again : first;
   };
 
   // 5. the variance parameters: fixed, started, estimated
@@ -777,7 +824,7 @@ export function fitCoxme(formula: string, data: DataFrame, options: CoxmeOptions
     let bestStart = candidates[0]!;
     let bestValue = -Infinity;
     for (const c of candidates) {
-      const r = inner(full(c), new Float64Array(m));
+      const r = innerFit(full(c), new Float64Array(m));
       if (r.ipl > bestValue) {
         bestValue = r.ipl;
         bestStart = c;
@@ -785,7 +832,7 @@ export function fitCoxme(formula: string, data: DataFrame, options: CoxmeOptions
       }
     }
     const criterion = (x: readonly number[]): number => {
-      const r = inner(full(x));
+      const r = innerFit(full(x));
       if (Number.isFinite(r.ipl)) warm = r.coef;
       return -r.ipl;
     };
@@ -897,11 +944,17 @@ export function fitCoxme(formula: string, data: DataFrame, options: CoxmeOptions
   lambda.forEach((T) => {
     for (let c = 0; c < T.length; c++) for (let a = c; a < T.length; a++) thetaPos.push(T[a]![c]!);
   });
-  const fit = inner(thetaPos);
+  // (with control.iterMax, R's final fit: from 0, at most iterMax iterations, experiments/check1351-mcoxme-probe1.txt)
+  const fit = iterMax === undefined ? innerFit(thetaPos) : innerFit(thetaPos, new Float64Array(m), iterMax);
   // (the penalty's eigenvalue 1 in the directions the partial likelihood leaves free, such as the sum of a term's
   // intercepts, is lost to the rounding of an information of 1e16 times more, e.g. with weights of 1e200)
   if (fit.factor.singular) throw new RangeError("coxme: the penalized information is numerically singular (case weights too large for the penalty?)");
-  if (!fit.converged) warnings.add("the Newton-Raphson iterations did not converge: a coefficient may be infinite");
+  if (fit.diverging.length > 0) {
+    // (R's wording, its two spaces and the trailing one included)
+    warnings.add(`Loglik converged before variable  ${fit.diverging.map((j) => j + 1).join(",")} ; coefficient may be infinite. `);
+  } else if (fit.limited && iterMax !== undefined) {
+    if (iterMax > 0) warnings.add("Ran out of iterations and did not converge");
+  } else if (!fit.converged) warnings.add("the Newton-Raphson iterations did not converge: a coefficient may be infinite");
 
   // 6. back to b and β
   const uOf = fit.coef;
@@ -924,6 +977,19 @@ export function fitCoxme(formula: string, data: DataFrame, options: CoxmeOptions
   const coefficients = Array.from({ length: p }, (_, j) => uOf[q + j]! * scales[j]!);
   // the variance of (u, β̃) is H⁻¹; that of (b, β) maps by Λ and the scales
   const Vfull = inverseBlock(fit.factor, Array.from({ length: m }, (_, j) => j));
+  // A coefficient running to infinity where the fit still converged (its last steps below the tolerance: case 111 of
+  // experiments/fuzz1351-mixed-coxme.json, 8 rows, β̃ 17.8 with a standard error 4e7): R's warning too. The rule is on
+  // the scaled β̃ (a covariate's mean absolute deviation 1): |β̃| above 5 (a hazard ratio of e^5 per deviation) with a
+  // standard error above 100 |β̃|; in the experiment's fits the separated ones have 180 to 2e6 times, the others at
+  // most 2 times or a |β̃| below 2 (1.35.1 P4, NEW-mcoxme-3)
+  if (fit.diverging.length === 0 && iterMax === undefined) {
+    const flagged: number[] = [];
+    for (let j = 0; j < p; j++) {
+      const bj = Math.abs(fit.coef[q + j]!);
+      if (bj > 5 && Math.sqrt(Vfull[q + j]![q + j]!) > 100 * bj) flagged.push(j + 1);
+    }
+    if (flagged.length > 0) warnings.add(`Loglik converged before variable  ${flagged.join(",")} ; coefficient may be infinite. `);
+  }
   const map = (j: number): { idx: number[]; coef: number[] } => {
     if (j >= q) return { idx: [j], coef: [scales[j - q]!] };
     let t = 0;

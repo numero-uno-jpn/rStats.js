@@ -53,7 +53,7 @@ export type GeeStdErr = "san.se";
 export interface GeeOptions {
   /** Cluster identifier column or values. */
   id: string | GeeId;
-  /** Within-cluster observation order or wave values. */
+  /** Within-cluster observation order or wave values; they enter by their rank among the distinct values (as geepack's: the AR(1) distance of waves 1, 2, 4, 5 is that of 1, 2, 3, 4). */
   waves?: string | Sample;
   /** Response distribution used by the estimating equations. */
   family?: GlmFamilyName | GlmFamilySpec;
@@ -73,7 +73,7 @@ export interface GeeOptions {
   "scale.fix"?: boolean;
   /** Fixed scale parameter value when scale.fix is enabled. */
   "scale.value"?: number;
-  /** Convergence tolerance for coefficient updates. */
+  /** Convergence tolerance: the iterations stop when every change of the coefficients, the correlation parameters and the scale is at most epsilon (absolute, as geepack's). */
   epsilon?: number;
   /** Maximum number of fitting iterations. */
   maxit?: number;
@@ -139,7 +139,7 @@ export interface GeeResult {
   rows: number[];
   /** Cluster identifiers corresponding to retained rows. */
   clusterIds: (number | string | boolean)[];
-  /** Within-cluster observation order or wave values. */
+  /** Within-cluster observation order (0-based), or the rank of each given wave among the distinct wave values. */
   waves: number[];
   /** Warnings recorded while fitting or summarizing the model. */
   warnings: string[];
@@ -171,7 +171,7 @@ export interface GeeResult {
     y: number[];
     /** Cluster identifiers for retained observations. */
     ids: (number | string | boolean)[];
-    /** Within-cluster observation order or wave values. */
+    /** Within-cluster observation order (0-based), or the rank of each given wave among the distinct wave values. */
     waves: number[];
     /** Prior observation weights. */
     weights: number[];
@@ -358,35 +358,51 @@ function groups(ids: readonly (number | string | boolean)[]): number[][] {
   return out;
 }
 
+/**
+ * The index of the pair of positions j < k among the pairs of a cluster of `size` rows in geepack's order (1:2, 1:3,
+ * ..., 1:size, 2:3, ...): the order of its unstructured alpha (for the largest cluster) and of a zcor's rows within a
+ * cluster (1.35.1 P3/p3l: rStats.js took (2,1), (3,1), (3,2), (4,1), ..., the same order up to clusters of 3 only;
+ * experiments/check1351-p3l-geeprobe1.txt)
+ */
+const pairIndex = (j: number, k: number, size: number): number => j * size - (j * (j + 1)) / 2 + (k - j - 1);
+
 function correlationMatrix(
   size: number, structure: GeeCorrelation, alpha: readonly number[], waves: readonly number[],
-  zcor: readonly (readonly number[])[] | undefined, pairOffset: number,
+  zcor: readonly (readonly number[])[] | undefined, pairOffset: number, maxSize: number,
 ): number[][] {
   const r = identity(size);
-  let pair = 0;
-  for (let j = 0; j < size; j++) for (let k = 0; k < j; k++) {
+  for (let j = 0; j < size; j++) for (let k = j + 1; k < size; k++) {
+    const pair = pairIndex(j, k, size);
     let v = 0;
     if (structure === "exchangeable") v = alpha[0] ?? 0;
     else if (structure === "ar1") v = (alpha[0] ?? 0) ** Math.abs(waves[j]! - waves[k]!);
-    else if (structure === "unstructured") v = alpha[pair] ?? 0;
+    else if (structure === "unstructured") v = alpha[pairIndex(j, k, maxSize)] ?? 0;
     else if (structure === "userdefined") v = dot(zcor?.[pairOffset + pair] ?? [], alpha);
     else if (structure === "fixed") v = zcor?.[pairOffset + pair]?.[0] ?? 0;
     r[j]![k] = v;
     r[k]![j] = v;
-    pair++;
   }
   return r;
 }
 
+/**
+ * The moment estimates of the working correlation from the Pearson residuals (which carry sqrt(w)): each pair's product
+ * enters with the weight w_j w_k, as geepack's (its exchangeable alpha is sum(w_j w_k e_j e_k) / sum(w_j w_k) / scale with
+ * e = r / sqrt(V): experiments/check1351-p3k-geeprobe2.txt; ar1, unstructured and userdefined take the same pair weights;
+ * 1.35.1 P3/p3k)
+ */
 function pairMoments(
   residuals: readonly number[], clusterGroups: readonly (readonly number[])[], waves: readonly number[],
-  structure: GeeCorrelation, scale: number, zcor: readonly (readonly number[])[] | undefined,
+  structure: GeeCorrelation, scale: number, zcor: readonly (readonly number[])[] | undefined, weights: readonly number[],
 ): number[] {
+  // the product of a pair (weighted) and its weight
+  const term = (a: number, b: number): number => Math.sqrt(weights[a]! * weights[b]!) * residuals[a]! * residuals[b]! / scale;
+  const weight = (a: number, b: number): number => weights[a]! * weights[b]!;
   if (structure === "exchangeable") {
     let total = 0, count = 0;
     for (const g of clusterGroups) for (let j = 0; j < g.length; j++) for (let k = 0; k < j; k++) {
-      total += residuals[g[j]!]! * residuals[g[k]!]! / scale;
-      count++;
+      total += term(g[j]!, g[k]!);
+      count += weight(g[j]!, g[k]!);
     }
     return [count ? total / count : 0];
   }
@@ -396,25 +412,40 @@ function pairMoments(
       const lag = Math.abs(waves[g[j]!]! - waves[g[k]!]!);
       if (lag === 0) continue;
       const z = sums.get(lag) ?? { sum: 0, n: 0 };
-      z.sum += residuals[g[j]!]! * residuals[g[k]!]! / scale;
-      z.n++;
+      z.sum += term(g[j]!, g[k]!);
+      z.n += weight(g[j]!, g[k]!);
       sums.set(lag, z);
     }
     // no pairs (clusters of one): no information on alpha, 0 as geepack (and as exchangeable above); the search below
     // would stop at its first point (1.34.0, experiments/check134-X3-log.md)
     if (sums.size === 0) return [0];
-    let best = 0, bestLoss = Infinity;
-    for (let t = -0.99; t <= 0.9900001; t += 0.002) {
-      let loss = 0;
-      for (const [lag, z] of sums) loss += z.n * (z.sum / z.n - t ** lag) ** 2;
-      if (loss < bestLoss) { best = t; bestLoss = loss; }
-    }
-    let lo = Math.max(-0.9999, best - 0.003), hi = Math.min(0.9999, best + 0.003);
     const loss = (t: number) => {
       let v = 0;
       for (const [lag, z] of sums) v += z.n * (z.sum / z.n - t ** lag) ** 2;
       return v;
     };
+    let best = 0, bestLoss = Infinity;
+    for (let t = -0.99; t <= 0.9900001; t += 0.002) {
+      const v = loss(t);
+      if (v < bestLoss) { best = t; bestLoss = v; }
+    }
+    let lo = Math.max(-0.9999, best - 0.003), hi = Math.min(0.9999, best + 0.003);
+    // the minimum to full precision: where the loss's derivative changes sign (-2 times slope below), by bisection; a
+    // search on the loss itself settles only to about sqrt(eps) of alpha (1e-9), which kept the stopping rule's change of
+    // alpha above a tight epsilon (1.35.1 P3/p3k)
+    const slope = (t: number) => {
+      let v = 0;
+      for (const [lag, z] of sums) v += z.n * lag * t ** (lag - 1) * (z.sum / z.n - t ** lag);
+      return v;
+    };
+    if (slope(lo) > 0 && slope(hi) < 0) {
+      for (let i = 0; i < 200; i++) {
+        const mid = (lo + hi) / 2;
+        if (mid <= lo || mid >= hi) break;
+        if (slope(mid) > 0) lo = mid; else hi = mid;
+      }
+      return [(lo + hi) / 2];
+    }
     for (let i = 0; i < 70; i++) {
       const m1 = lo + (hi - lo) / 3, m2 = hi - (hi - lo) / 3;
       if (loss(m1) < loss(m2)) hi = m2; else lo = m1;
@@ -423,10 +454,11 @@ function pairMoments(
   }
   if (structure === "unstructured") {
     const sums: number[] = [], counts: number[] = [];
-    for (const g of clusterGroups) for (let j = 0; j < g.length; j++) for (let k = 0; k < j; k++) {
-      const ix = j * (j - 1) / 2 + k;
-      sums[ix] = (sums[ix] ?? 0) + residuals[g[j]!]! * residuals[g[k]!]! / scale;
-      counts[ix] = (counts[ix] ?? 0) + 1;
+    const maxSize = Math.max(0, ...clusterGroups.map((g) => g.length));
+    for (const g of clusterGroups) for (let k = 0; k < g.length; k++) for (let j = 0; j < k; j++) {
+      const ix = pairIndex(j, k, maxSize);
+      sums[ix] = (sums[ix] ?? 0) + term(g[j]!, g[k]!);
+      counts[ix] = (counts[ix] ?? 0) + weight(g[j]!, g[k]!);
     }
     return sums.map((v, i) => v / counts[i]!);
   }
@@ -434,16 +466,21 @@ function pairMoments(
     if (zcor === undefined) throw new TypeError("zcor is required for userdefined correlation");
     const rows: number[][] = [];
     const target: number[] = [];
+    const pairWeights: number[] = [];
     let pair = 0;
-    for (const g of clusterGroups) for (let j = 0; j < g.length; j++) for (let k = 0; k < j; k++) {
+    // (the pairs of a cluster in geepack's order, as the rows of zcor)
+    for (const g of clusterGroups) for (let j = 0; j < g.length; j++) for (let k = j + 1; k < g.length; k++) {
       const designRow = zcor[pair];
       if (designRow === undefined || designRow.length === 0) throw new RangeError("zcor must have one nonempty row per within-cluster pair");
       rows.push(Array.from(designRow));
-      target.push(residuals[g[j]!]! * residuals[g[k]!]! / scale);
+      const w = weight(g[j]!, g[k]!);
+      pairWeights.push(w);
+      target.push(w > 0 ? term(g[j]!, g[k]!) / w : 0);
       pair++;
     }
     if (zcor.length !== rows.length) throw new RangeError("zcor must have one row per within-cluster pair");
-    const zt = transpose(rows);
+    // weighted least squares of the pairs' products on the rows of zcor (the weights w_j w_k)
+    const zt = transpose(rows).map((col) => col.map((v, i) => v * pairWeights[i]!));
     return solve(multiply(zt, rows), multiply(zt, target.map((v) => [v])).map((r) => r[0]!));
   }
   return [];
@@ -466,9 +503,10 @@ function geeStep(
   const ev = evaluate(x, y, beta, offset, family, weights);
   const p = beta.length, bread = zeros(p, p), meat = zeros(p, p), score = new Array<number>(p).fill(0);
   let pairOffset = 0;
+  const maxSize = Math.max(0, ...clusterGroups.map((g) => g.length));
   for (const rows of clusterGroups) {
     const a = rows.map((i) => Math.sqrt(family.variance(ev.mu[i]!) / weights[i]!));
-    const R = correlationMatrix(rows.length, corstr, alpha, rows.map((i) => waves[i]!), zcor, pairOffset);
+    const R = correlationMatrix(rows.length, corstr, alpha, rows.map((i) => waves[i]!), zcor, pairOffset, maxSize);
     pairOffset += rows.length * (rows.length - 1) / 2;
     const V = R.map((r, j) => r.map((v, k) => scale * a[j]! * v * a[k]!));
     const Vi = inverse(V);
@@ -484,29 +522,71 @@ function geeStep(
   return { delta: solve(bread, score), bread, meat, eval: ev };
 }
 
+/** The scale's moment estimate: the weighted mean of the squared Pearson residuals (sum(w r^2 / V) / sum(w)), as geepack's */
+function scaleMoment(pearson: readonly number[], weights: readonly number[]): number {
+  let total = 0, weightSum = 0;
+  for (let i = 0; i < pearson.length; i++) {
+    total += pearson[i]! * pearson[i]!;
+    weightSum += weights[i]!;
+  }
+  return total / weightSum;
+}
+
+/**
+ * geepack's stopping rule: every change of the coefficients (on the scale of the given columns), of alpha and of the
+ * scale at most epsilon in absolute value (experiments/check1351-p3k-geeprobe1.txt, -geeprobe2.txt: the largest change,
+ * not the sum nor the Euclidean norm; the scale's start is its moment at the starting glm and alpha's 0). A change at
+ * the rounding level of the value (16 units in its last place) counts as none: below that the iterations only move by
+ * rounding (a coefficient near 1e8 against epsilon 1e-10), where geepack runs to maxit.
+ */
+function changesWithin(before: readonly number[], after: readonly number[], epsilon: number, noise: readonly number[] = []): boolean {
+  for (let j = 0; j < after.length; j++) {
+    const a = before[j] ?? 0, b = after[j]!;
+    const change = Math.abs(b - a);
+    if (!(change <= epsilon || change <= 16 * Number.EPSILON * Math.max(Math.abs(a), Math.abs(b)) || change <= (noise[j] ?? 0))) return false;
+  }
+  return true;
+}
+
+/**
+ * The rounding noise of an iteration's changes (for changesWithin): the residuals y - mu carry an absolute error of
+ * about eps (|y| + |mu|), a relative error nu of their spread, so from one iteration to the next the coefficients move
+ * by about nu sqrt(n) times their (model-based) standard errors, alpha by about nu and the scale by nu times itself,
+ * however long the iterations run (a gaussian response near 1e8 against epsilon 1e-10, where geepack runs to maxit
+ * without a word). Changes within 4 times that are rounding (1.35.1 P3/p3k, BUG-reg-12). `naive` is the model-based
+ * covariance on the scale of the given columns; the order is that of changesWithin's values.
+ */
+function roundingNoise(y: readonly number[], mu: readonly number[], naive: readonly (readonly number[])[], alphaCount: number, scale: number): number[] {
+  let largest = 0, squares = 0;
+  for (let i = 0; i < y.length; i++) {
+    largest = Math.max(largest, Math.abs(y[i]!), Math.abs(mu[i]!));
+    squares += (y[i]! - mu[i]!) ** 2;
+  }
+  const spread = Math.sqrt(squares / y.length);
+  const nu = spread > 0 ? Math.min(1e-4, 8 * Number.EPSILON * largest / spread) : 1e-4;
+  const root = Math.sqrt(y.length);
+  return [...naive.map((r, j) => 4 * nu * root * Math.sqrt(Math.max(0, r[j]!))), ...new Array<number>(alphaCount).fill(4 * nu), 4 * nu * scale];
+}
+
 /** Fit the independence working-correlation model used to construct Omega_I in QIC. */
 function fitIndependenceForQIC(
   x: number[][], y: number[], startBeta: readonly number[],
   offset: number[], weights: number[], family: Family,
   clusterGroups: number[][], waves: number[],
-  scaleFix: boolean, scaleValue: number, epsilon: number, maxit: number,
+  scaleFix: boolean, scaleValue: number, epsilon: number, maxit: number, toGiven: (b: readonly number[]) => number[],
 ): { beta: number[]; scale: number } {
   let beta = Array.from(startBeta), scale = scaleFix ? scaleValue : 1;
+  const startScale = scaleFix ? scale : scaleMoment(evaluate(x, y, beta, offset, family, weights).pearson, weights);
   for (let iteration = 1; iteration <= maxit; iteration++) {
     const step = geeStep(x, y, beta, offset, weights, family, clusterGroups, waves,
       "independence", [], scale, undefined);
     const next = beta.map((v, j) => v + step.delta[j]!);
     if (next.some((v) => !Number.isFinite(v))) throw new Error("non-finite coefficient in independence GEE iteration");
-    let diff = 0;
-    for (let j = 0; j < beta.length; j++) diff = Math.max(diff, Math.abs(next[j]! - beta[j]!));
+    const oldBeta = beta, oldScale = iteration === 1 ? startScale : scale;
     beta = next;
     const ev = evaluate(x, y, beta, offset, family, weights);
-    const oldScale = scale;
-    if (!scaleFix) scale = ev.pearson.reduce((s, v) => s + v * v, 0) / y.length;
-    diff = Math.max(diff, Math.abs(scale - oldScale));
-    let betaScale = 1;
-    for (const value of beta) betaScale = Math.max(betaScale, Math.abs(value));
-    if (diff <= epsilon * betaScale) break;
+    if (!scaleFix) scale = scaleMoment(ev.pearson, weights);
+    if (changesWithin([...toGiven(oldBeta), oldScale], [...toGiven(beta), scale], epsilon)) break;
   }
   return { beta, scale: scaleFix ? scaleValue : scale };
 }
@@ -607,7 +687,42 @@ export function geeglm(formula: string, data: DataFrame, options: GeeOptions): G
   if (active.length === 0) throw new RangeError("no observations with positive weight");
   const rows = active.map((i) => frameRows[i]!);
   const n = rows.length;
-  const x = active.map((i) => d.x[i]!);
+  const xRows = active.map((i) => d.x[i]!);
+  // (a column far from 1 in size, beyond 2^+-30, e.g. x near 1e-300, is fitted divided by its power of 2 and the
+  // coefficients and covariances scaled back exactly: the working information was singular to the elimination there;
+  // 1.35.1 P3b/p3h, experiments/fuzz1351-regression-gee.R)
+  const colExp = (d.colNames.map((_, j) => {
+    const m = Math.max(...xRows.map((r) => Math.abs(r[j]!)));
+    const e = m > 0 && Number.isFinite(m) ? Math.floor(Math.log2(m)) : 0;
+    return Math.abs(e) > 30 ? e : 0;
+  }));
+  const scaledX = colExp.some((e) => e !== 0) ? xRows.map((r) => r.map((v, j) => v * 2 ** -colExp[j]!)) : xRows;
+  // (with an intercept, a column whose mean is beyond 1024 times its spread, e.g. 1e8 + x, is fitted centred and the
+  // intercept, its covariances brought back: the working information of 1e8 + x was singular to the elimination
+  // (BUG-reg-10) and the sandwich lost digits; 1.35.1 P3/p3k, experiments/check1351-p3k-geeprobe1.txt)
+  const interceptColumn = d.colNames.indexOf("(Intercept)");
+  const shift = d.colNames.map((_, j) => {
+    if (interceptColumn < 0 || j === interceptColumn) return 0;
+    let mean = 0;
+    for (const r of scaledX) mean += r[j]! / scaledX.length;
+    let spread = 0;
+    for (const r of scaledX) spread = Math.max(spread, Math.abs(r[j]! - mean));
+    return Number.isFinite(mean) && spread > 0 && Math.abs(mean) > 1024 * spread ? mean : 0;
+  });
+  const centred = shift.some((m) => m !== 0);
+  const x = centred ? scaledX.map((r) => r.map((v, j) => v - shift[j]!)) : scaledX;
+  // the coefficients of the given columns are A b of those fitted (A: the powers of 2, and the intercept less the shifts)
+  const back = (b: readonly number[]): number[] => {
+    const out = b.map((v, j) => v * 2 ** -colExp[j]!);
+    if (centred) for (let j = 0; j < b.length; j++) if (shift[j] !== 0) out[interceptColumn] = out[interceptColumn]! - shift[j]! * b[j]!;
+    return out;
+  };
+  const backCov = (m: readonly (readonly number[])[]): number[][] => {
+    // A M A' (A's columns are back() of the unit vectors)
+    const rowsOfA = transpose(m.map((_, j) => back(m.map((__, k) => (k === j ? 1 : 0)))));
+    const left = rowsOfA.map((a) => m[0]!.map((_, k) => m.reduce((sum, r, i) => sum + a[i]! * r[k]!, 0)));
+    return left.map((r) => rowsOfA.map((a) => r.reduce((sum, v, k) => sum + v * a[k]!, 0)));
+  };
   const y = active.map((i) => d.y![i]!);
   const ids = active.map((i) => frameIds[i]!);
   let waves = active.map((i) => frameWaves[i]!);
@@ -617,6 +732,13 @@ export function geeglm(formula: string, data: DataFrame, options: GeeOptions): G
   if (y.some((v) => !Number.isFinite(v))) throw new RangeError("NA/NaN/Inf in 'y'");
   if (offset.some((v) => !Number.isFinite(v))) throw new RangeError("offset must be finite");
   const clusterGroups = groups(ids);
+  // given waves enter by their rank among the distinct wave values of the rows used, as geepack's (the AR(1) distance of
+  // waves 1, 2, 4, 5 in every cluster is that of 1, 2, 3, 4: experiments/check1351-p3h-geeprobe6.txt; 1.35.1 P3b/p3h)
+  if (options.waves !== undefined) {
+    const distinct = [...new Set(waves)].sort((a, b) => a - b);
+    const rank = new Map(distinct.map((w, k) => [w, k] as const));
+    waves = waves.map((w) => rank.get(w)!);
+  }
   if (options.waves === undefined) {
     waves = new Array<number>(n).fill(0);
     for (const g of clusterGroups) for (let j = 0; j < g.length; j++) waves[g[j]!] = j;
@@ -650,14 +772,22 @@ export function geeglm(formula: string, data: DataFrame, options: GeeOptions): G
   }
   const warnings = new Warnings();
   return withWarnings(warnings, () => {
+    // the starting glm with glm's own controls (geepack's first iteration starts from the converged glm: R's coefficients
+    // at maxit 1 are that glm's, experiments/check1351-p3k-geeprobe2.txt); its warnings are the fit's first, as geepack
+    // passes them on (BUG-reg-11; 1.35.1 P3/p3k)
     const startFit = unreported(() => glm(x, y, {
       family: options.family ?? "gaussian",
       ...(options.link === undefined ? {} : { link: options.link }),
-      weights, offset, intercept: false, epsilon, maxit,
+      weights, offset, intercept: false,
     }));
+    for (const w of startFit.warnings) warnings.add(w);
     let beta = startFit.coefficients.slice();
-    let scale = options["scale.fix"] ? (options["scale.value"] ?? 1) : 1;
-    if (!(scale > 0) || !Number.isFinite(scale)) throw new RangeError("scale.value must be positive and finite");
+    const scaleFix = options["scale.fix"] ?? false;
+    if (scaleFix && (!((options["scale.value"] ?? 1) > 0) || !Number.isFinite(options["scale.value"] ?? 1))) throw new RangeError("scale.value must be positive and finite");
+    // (the first step takes the scale 1 unless fixed (the step does not depend on it); the stopping rule compares the
+    // first scale with its moment at the start, as geepack's)
+    let scale = scaleFix ? (options["scale.value"] ?? 1) : 1;
+    const startScale = scaleFix ? scale : scaleMoment(evaluate(x, y, beta, offset, family, weights).pearson, weights);
     let maxPairs = 0;
     for (const g of clusterGroups) maxPairs = Math.max(maxPairs, g.length * (g.length - 1) / 2);
     let alpha: number[] = corstr === "exchangeable" || corstr === "ar1" ? [0] :
@@ -668,23 +798,25 @@ export function geeglm(formula: string, data: DataFrame, options: GeeOptions): G
       const step = geeStep(x, y, beta, offset, weights, family, clusterGroups, waves, corstr, alpha, scale, zcor);
       const next = beta.map((v, j) => v + step.delta[j]!);
       if (next.some((v) => !Number.isFinite(v))) throw new Error("non-finite coefficient in GEE iteration");
-      let diff = 0;
-      for (let j = 0; j < p; j++) diff = Math.max(diff, Math.abs(next[j]! - beta[j]!));
-      const oldAlpha = alpha.slice();
-      const oldScale = scale;
+      const before = [...back(beta), ...alpha, iteration === 1 ? startScale : scale];
       beta = next;
       bread = step.bread;
       meat = step.meat;
       const ev = evaluate(x, y, beta, offset, family, weights);
-      if (!options["scale.fix"]) scale = ev.pearson.reduce((s, v) => s + v * v, 0) / n;
+      if (!scaleFix) scale = scaleMoment(ev.pearson, weights);
       if (corstr === "exchangeable" || corstr === "ar1" || corstr === "unstructured" || corstr === "userdefined") {
-        alpha = pairMoments(ev.pearson, clusterGroups, waves, corstr, scale, zcor).map((v) => Math.max(-0.99, Math.min(0.99, v)));
+        alpha = pairMoments(ev.pearson, clusterGroups, waves, corstr, scale, zcor, weights).map((v) => Math.max(-0.99, Math.min(0.99, v)));
       }
-      for (let j = 0; j < alpha.length; j++) diff = Math.max(diff, Math.abs(alpha[j]! - (oldAlpha[j] ?? 0)));
-      diff = Math.max(diff, Math.abs(scale - oldScale));
-      let betaScale = 1;
-      for (const v of beta) betaScale = Math.max(betaScale, Math.abs(v));
-      if (diff <= epsilon * betaScale) { converged = true; break; }
+      const after = [...back(beta), ...alpha, scale];
+      if (changesWithin(before, after, epsilon)) { converged = true; break; }
+      // (changes at the rounding noise of the residuals count as none: BUG-reg-12)
+      let noise: number[] = [];
+      try {
+        noise = roundingNoise(y, ev.mu, backCov(inverse(step.bread)), alpha.length, scale);
+      } catch {
+        noise = [];
+      }
+      if (noise.length > 0 && changesWithin(before, after, epsilon, noise)) { converged = true; break; }
     }
     if (!converged) warnings.add("geeglm did not converge in " + maxit + " iterations");
     const finalStep = geeStep(x, y, beta, offset, weights, family, clusterGroups, waves, corstr, alpha, scale, zcor);
@@ -695,7 +827,7 @@ export function geeglm(formula: string, data: DataFrame, options: GeeOptions): G
     const modelCovariance = breadInv.map((r) => r.slice());
     const independentFit = corstr === "independence" ? { beta, scale } :
       fitIndependenceForQIC(x, y, startFit.coefficients, offset, weights, family, clusterGroups, waves,
-        options["scale.fix"] ?? false, options["scale.value"] ?? 1, epsilon, maxit);
+        scaleFix, options["scale.value"] ?? 1, epsilon, maxit, back);
     const independentStep = geeStep(x, y, independentFit.beta, offset, weights, family, clusterGroups, waves,
       "independence", [], independentFit.scale, undefined);
     const independenceCovariance = inverse(independentStep.bread);
@@ -703,15 +835,15 @@ export function geeglm(formula: string, data: DataFrame, options: GeeOptions): G
     const fitted = new Array<number>(inputN).fill(NaN), linear = fitted.slice(), residuals = fitted.slice(), pearson = fitted.slice();
     rows.forEach((r, i) => { fitted[r] = ev.mu[i]!; linear[r] = ev.eta[i]!; residuals[r] = ev.residuals[i]!; pearson[r] = ev.pearson[i]!; });
     const result: GeeResult = {
-      coefficients: beta, fittedValues: fitted, linearPredictors: linear, residuals, pearsonResiduals: pearson,
-      covariance, modelCovariance, independenceCovariance, alpha, scale, iterations: converged ? iteration : maxit, converged, family: family.family,
+      coefficients: back(beta), fittedValues: fitted, linearPredictors: linear, residuals, pearsonResiduals: pearson,
+      covariance: backCov(covariance), modelCovariance: backCov(modelCovariance), independenceCovariance: backCov(independenceCovariance), alpha, scale, iterations: converged ? iteration : maxit, converged, family: family.family,
       link: family.name, corstr, stdErr, columnNames: d.colNames, rows, clusterIds: ids, waves,
       warnings: warnings.list.slice(),
       model: { formula, meanFormula: split.meanFormula, offsetTerms: split.terms,
         offsetOptionColumn: typeof options.offset === "string" ? options.offset : undefined,
         hasExternalOffset: options.offset !== undefined, termAssign: d.assign.slice(),
         termLabels: d.terms.termLabels.slice(), responseVariable: d.terms.variables[d.terms.response]!,
-        intercept: d.terms.intercept, x: x, y, ids, waves, weights, offset, family: options.family ?? "gaussian",
+        intercept: d.terms.intercept, x: xRows, y, ids, waves, weights, offset, family: options.family ?? "gaussian",
         link: options.link, corstr, scaleFix: options["scale.fix"] ?? false, scaleValue: options["scale.value"] ?? 1, epsilon, maxit,
         zcor, data },
     };
@@ -892,6 +1024,8 @@ export function geeQIC(fit: GeeResult): GeeQICResult {
   const k = new Set(fit.clusterIds.map((v) => String(v))).size;
   // The finite-sample correction counts both mean-model and estimated working-correlation parameters.
   const totalParams = p + fit.alpha.length;
-  return reported("geeQIC", { QIC: qic, QICu: qicu, Q: q, CIC: cic, params: p, QICC: k > totalParams + 1
-    ? qic + 2 * totalParams * (totalParams + 1) / (k - totalParams - 1) : NaN, warnings: fit.warnings.slice() }, fit);
+  // (with as few clusters as parameters plus one or fewer the correction is that formula's value, negative or infinite,
+  // as R's: 3 clusters, 4 parameters give QIC - 20; 1.35.1 P3/p3k, experiments/check1351-p3k-geeprobe1.txt)
+  return reported("geeQIC", { QIC: qic, QICu: qicu, Q: q, CIC: cic, params: p,
+    QICC: qic + 2 * totalParams * (totalParams + 1) / (k - totalParams - 1), warnings: fit.warnings.slice() }, fit);
 }

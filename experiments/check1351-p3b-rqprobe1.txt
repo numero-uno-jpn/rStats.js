@@ -1,0 +1,7 @@
+rank of X: 4  rank of X * w: 3 
+br : Singular design matrix 
+fn : 330133531.179 -20808926.660   3446679.759  -2125768.568 
+Warning message:
+In rq.fit.fnb(wx, wy, tau = tau, ...) :
+  Error info =  2 in stepy: possibly singular design
+weights / 1e4, br: Singular design matrix 

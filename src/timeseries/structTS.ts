@@ -36,7 +36,7 @@ const TSDIAG_KEYS = ["gofLag"] as const;
 export interface StructTSOptions {
   /** "level", "trend" or "BSM". Default: "BSM" when the frequency is above 1, else "trend". */
   type?: "level" | "trend" | "BSM";
-  /** The number of observations per unit of time (the seasonal period of "BSM"). Default `1`. */
+  /** The number of observations per unit of time (positive, as R's ts(); the seasonal period of "BSM"). Default `1`. */
   frequency?: number;
   /** The starting values of the variances (all of them, in the order of the coefficients; positive). */
   init?: readonly number[];
@@ -147,6 +147,8 @@ export function structTS(x: readonly number[], options: StructTSOptions = {}): S
   const y = Array.from(x);
   const n = y.length;
   const f = options.frequency ?? 1;
+  // R's ts() refuses a frequency of 0 or below (experiments/fuzz1351-timeseries-kalman.json)
+  if (!(f > 0)) throw new RangeError("'frequency' must be positive");
   const type = options.type ?? (f > 1 ? "BSM" : "trend");
   if (type !== "level" && type !== "trend" && type !== "BSM") throw new RangeError(`'type' should be one of "level", "trend", "BSM"`);
   if (type === "BSM" && !(Number.isInteger(f) && f >= 2)) throw new RangeError("frequency must be a positive integer >= 2 for BSM");
@@ -157,7 +159,9 @@ export function structTS(x: readonly number[], options: StructTSOptions = {}): S
   if (obs.length < 2) throw new RangeError("StructTS needs at least 2 observed values");
   const mean = obs.reduce((a, b) => a + b, 0) / obs.length;
   const vxY = obs.reduce((a, b) => a + (b - mean) ** 2, 0) / (obs.length - 1) / 100;
-  if (!(vxY > 0)) throw new RangeError("the series is constant: the variances cannot be estimated");
+  // a constant series exactly (its variance computed from the mean can be rounding, 2.4e-5 or 65.801 repeated: R's
+  // optim then stops on its non-finite objective, experiments/fuzz1351-timeseries-kalman.json)
+  if (!(vxY > 0) || obs.every((v) => v === obs[0])) throw new RangeError("the series is constant: the variances cannot be estimated");
   // The fit is made on z = (y - y[0]) / s, s a power of two near y's standard deviation (exact), and mapped back: the
   // variances scale by s^2, the level shifts by y[0], the log-likelihood by -N log s (1.32.0: the Kalman filter's
   // products of variances overflowed or underflowed for y scaled by 1e+-100, and a shift of 1e12 moved the fit, in R as
@@ -197,7 +201,9 @@ export function structTS(x: readonly number[], options: StructTSOptions = {}): S
   const stateNames = type === "level" ? ["level"] : type === "trend" ? ["level", "slope"] : ["level", "slope", "sea"];
   const fitted: Record<string, number[]> = {};
   stateNames.forEach((nm, j) => (fitted[nm] = run.states.map((r) => r[j]! * sc + (j === 0 ? shift : 0))));
-  const warnings = opt.convergence === 0 ? [] : [`possible convergence problem: 'optim' gave code = ${opt.convergence} and message '${opt.message ?? ""}'`];
+  // (the message in R's sQuote of a UTF-8 locale, the oracle's C.UTF-8: ‘...’)
+  // optim's own warnings first (its control: "method L-BFGS-B uses 'factr' ..." for reltol or abstol), as R's
+  const warnings = [...opt.warnings, ...(opt.convergence === 0 ? [] : [`possible convergence problem: 'optim' gave code = ${opt.convergence} and message ‘${opt.message ?? ""}’`])];
   const logS = N * Math.log(sc);
   return reported("structTS", {
     coef: Object.fromEntries(names.map((nm, i) => [nm, variances[i]! * sc * sc])),
@@ -256,9 +262,9 @@ export interface TsdiagResult {
   stdResiduals: number[];
   /** Their autocorrelations at lags 0..10 log10(n). */
   acf: number[];
-  /** The 95% band of a white noise, qnorm(0.975) / sqrt(n). */
+  /** The 95% band of a white noise, qnorm(0.975) / sqrt(n) (n the length, missing values included, as R's). */
   acfBand: number;
-  /** The Ljung-Box p-values at lags 1..gofLag (fitdf 0, as R). */
+  /** The Ljung-Box p-values at lags 1..gofLag (fitdf 0, as R; R's 1:gofLag: one lag for a gofLag in (0, 1), the whole part above). */
   pValues: number[];
   /**
    * R's warnings, each once, in R's order (an empty array when there are none): those of the fit. tsdiag gives none
@@ -283,14 +289,17 @@ export interface TsdiagResult {
 export function tsdiag(fit: StructTSResult | ArimaResult, options: { gofLag?: number } = {}): TsdiagResult {
   checkOptions(options, TSDIAG_KEYS, "tsdiag"); // generated: option-keys.mjs
   const gofLag = options.gofLag ?? 10;
+  // R stops for gof.lag 0 ("'x' and 'y' lengths differ") and below ("invalid 'length' argument")
+  if (!(gofLag > 0)) throw new RangeError("'gofLag' must be positive");
   const rs = "model0" in fit ? fit.residuals : (fit as ArimaResult).residuals.map((v) => v / Math.sqrt((fit as ArimaResult).sigma2));
-  const ok = rs.filter((v) => !Number.isNaN(v));
   const a = unreported(() => acf(rs, { naAction: "pass" }));
   return reported("tsdiag", {
     stdResiduals: rs,
     acf: a.acf,
-    acfBand: qnorm(0.975) / Math.sqrt(ok.length),
-    pValues: Array.from({ length: gofLag }, (_, i) => unreported(() => boxTest(rs, { lag: i + 1, type: "Ljung-Box", fitdf: 0 })).pValue),
+    // R's band of its acf with na.pass: the length of the series, missing values included (fuzz1351-timeseries-arima)
+    acfBand: qnorm(0.975) / Math.sqrt(rs.length),
+    // R's lags 1:gofLag (one lag for a gofLag in (0, 1), the whole part above 1)
+    pValues: Array.from({ length: Math.max(1, Math.floor(gofLag)) }, (_, i) => unreported(() => boxTest(rs, { lag: i + 1, type: "Ljung-Box", fitdf: 0 })).pValue),
     warnings: fit.warnings.slice(),
   }, fit);
 }

@@ -62,8 +62,8 @@ export interface ClmOptions {
   levels?: Record<string, readonly string[]>;
   /**
    * Maximum Newton iterations, counted as R's `clm.control(maxIter)` (experiments/check134-final-clm.R). Default 199
-   * (the same fit as before 1.34.0); 0 evaluates the model at `start` without a step. A fit stopped by it with
-   * max|gradient| above 1e-6 has R's code -1 and warning.
+   * (the same fit as before 1.34.0); 0 evaluates the model at `start` without a step (R takes one Newton step). A fit
+   * stopped by it with max|gradient| above 1e-6 has R's code -1 and warning. A negative or fractional value is an error.
    */
   maxIter?: number;
 }
@@ -139,7 +139,7 @@ export interface ClmResult {
   aic: number;
   /** The Bayesian information criterion, -2 logLik + log(nobs) edf. */
   bic: number;
-  /** The fitted probabilities of the observed categories. */
+  /** The fitted probabilities of the observed categories, of the rows of positive weight (as R). */
   fittedValues: number[];
   /** The gradient of the log-likelihood at the estimates (R's order, aliased left out). */
   gradient: number[];
@@ -267,7 +267,10 @@ const scaleExponent = (values: readonly number[]): number => {
 
 /**
  * Columns of `cols` (n × k, by columns) that are not in the span of `basis0` and the earlier kept ones: modified
- * Gram-Schmidt twice, tolerance 1e−7 relative to the column's norm (as polr, R's QR tolerance)
+ * Gram-Schmidt twice, tolerance 1e−7 relative to the column's norm (R's QR tolerance). The norm is that of the column
+ * as it is, its mean included, as R's clm judges: x1 = c + x is kept up to c = 1e6 and dropped from c = 1e7 (spread 1),
+ * 1 + s x from s = 1e-7 (1.35.1 BUG-reg-8, experiments/check1351-p3b-rankprobe1.txt; before, the norm about the mean
+ * kept x1 = 1e8 + x, which R drops)
  */
 export function independentColumns(cols: readonly (readonly number[])[], basis0: readonly (readonly number[])[]): number[] {
   const norm = (v: readonly number[]): number => {
@@ -279,13 +282,8 @@ export function independentColumns(cols: readonly (readonly number[])[], basis0:
     return s * Math.sqrt(t);
   };
   const basis: number[][] = [];
-  let hasConstant = false;
   const add = (v: number[]): boolean => {
-    // (the tolerance relative to the column's norm about its mean when the constant is in the span: x + 1e8 with a
-    // spread of 10 is not aliased, though R's QR, relative to the norm with the mean, drops it)
-    const mean = v.reduce((t, x) => t + x, 0) / Math.max(1, v.length);
-    const n0 = hasConstant ? norm(v.map((x) => x - mean)) : norm(v);
-    if (hasConstant) v = v.map((x) => x - mean);
+    const n0 = norm(v);
     if (!(n0 > 0) || !Number.isFinite(n0)) return false;
     let w = v.map((x) => x / n0);
     for (let pass = 0; pass < 2; pass++) {
@@ -299,7 +297,6 @@ export function independentColumns(cols: readonly (readonly number[])[], basis0:
     if (!(n1 > 1e-7)) return false;
     w = w.map((x) => x / n1);
     basis.push(w);
-    if (!hasConstant && v.every((x) => x === v[0])) hasConstant = true;
     return true;
   };
   for (const b of basis0) add(b.slice());
@@ -370,6 +367,11 @@ export function clm(formula: string, data: DataFrame, options: ClmOptions = {}):
   if (!CLM_LINKS.includes(link)) throw new RangeError(`'link' should be one of ${CLM_LINKS.map((l) => `"${l}"`).join(", ")}`);
   const threshold = options.threshold ?? "flexible";
   if (!CLM_THRESHOLDS.includes(threshold)) throw new RangeError(`'threshold' should be one of ${CLM_THRESHOLDS.map((l) => `"${l}"`).join(", ")}`);
+  // (R's clm.control takes a negative or fractional maxIter and stops at once with "iteration limit reached": an
+  // error here, as multinom's maxit; 1.35.1, D0401's kind)
+  if (options.maxIter !== undefined && !(Number.isInteger(options.maxIter) && options.maxIter >= 0)) {
+    throw new RangeError("'maxIter' must be a non-negative integer");
+  }
   if (typeof data !== "object" || data === null) throw new TypeError("data must be an object of columns");
   const parsed = parseFormula(formula);
   if (parsed.response === undefined) throw new TypeError("the formula must have a response");
@@ -419,7 +421,9 @@ export function clm(formula: string, data: DataFrame, options: ClmOptions = {}):
     if (contrasts !== undefined) o.contrasts = contrasts;
     const dd = design(p, sub, o);
     if (dd.frame.rows.length !== nRows) throw new RangeError(`the ${what} model drops rows that the location model keeps`);
-    warnings.push(...dd.warnings);
+    // (the contrasts are for every part: a variable of the location formula absent from this one is not warned about,
+    // as R; the location design warns about a variable of none)
+    warnings.push(...dd.warnings.filter((w) => !/^variable '.*' is absent, its contrast will be ignored$/.test(w)));
     return dd;
   };
   const dS = parsedS === undefined ? undefined : partDesign(parsedS, "scale");
@@ -510,10 +514,10 @@ export function clm(formula: string, data: DataFrame, options: ClmOptions = {}):
   if (options.start === undefined && (sizes.pS > 0 || link === "cauchit")) {
     // as R: start from the fit without the scale part (and with the probit link for cauchit)
     const pre: ClmProblem = { ...problem, link: link === "cauchit" ? "probit" : link, S: S.map(() => []), scaleOffset };
-    const pr = newtonFit((psi) => clmEvaluate(pre, psi), start.slice(0, sizes.nA + sizes.pX), { maxIter: newtonSteps(options.maxIter) });
+    const pr = newtonFit((psi) => clmEvaluate(pre, psi), start.slice(0, sizes.nA + sizes.pX), { maxIter: newtonSteps(options.maxIter), ridge: ldexp(1, -wExp) });
     start = [...pr.psi, ...new Array<number>(sizes.pS).fill(0)];
   }
-  const fit = newtonFit(evaluate, start, { maxIter: newtonSteps(options.maxIter) });
+  const fit = newtonFit(evaluate, start, { maxIter: newtonSteps(options.maxIter), ridge: ldexp(1, -wExp) });
   if (!Number.isFinite(fit.evaluation.value)) throw new Error("the fit failed: a fitted probability is 0");
 
   const est = toR(fit.psi);
@@ -624,8 +628,10 @@ export function clm(formula: string, data: DataFrame, options: ClmOptions = {}):
   }
   const alphaMat = nominal ? { rows: nNamesAll.slice(), columns: thrNames.slice(), values: nNamesAll.map((_, c) => alphaFull.slice(c * a, (c + 1) * a)) } : undefined;
 
-  // fitted probabilities of the observed categories
-  const fittedValues = y.map((k, i) => {
+  // fitted probabilities of the observed categories, of the rows of positive weight (R's fitted and predict leave the
+  // rows of weight 0 out: experiments/check1351-p3b-clmw0probe1.txt)
+  const fittedValues = y.flatMap((k, i) => {
+    if (!(weightsAll[i]! > 0)) return [];
     const th = thetaOfRow(problem, fit.psi, i);
     let lin = offset[i]!;
     for (let r = 0; r < sizes.pX; r++) lin += X[i]![r]! * fit.psi[sizes.nA + r]!;
@@ -633,7 +639,7 @@ export function clm(formula: string, data: DataFrame, options: ClmOptions = {}):
     for (let t = 0; t < sizes.pS; t++) ls += S[i]![t]! * fit.psi[sizes.nA + sizes.pX + t]!;
     const sg = Math.exp(ls);
     const u = k === J - 1 ? Infinity : (th[k]! - lin) / sg, l = k === 0 ? -Infinity : (th[k - 1]! - lin) / sg;
-    return Math.exp(logCategoryProbability(u, l, link));
+    return [Math.exp(logCategoryProbability(u, l, link))];
   });
 
   const logLik = -ldexp(fit.evaluation.value, wExp);
@@ -850,7 +856,10 @@ export interface ClmPredictResult {
   seEta1?: number[] | number[][];
   /** `linear.predictor`: the standard errors of `eta2`, when `seFit` is asked. */
   seEta2?: number[] | number[][];
-  /** `cum.prob` or `linear.predictor`: the lower confidence limits of `cprob1` or `eta1`, when `interval` is asked. */
+  /**
+   * `cum.prob` or `linear.predictor`: the lower confidence limits of `cprob1` or `eta1`, when `interval` is asked (Wald
+   * limits, value − z se, on the probability scale for `cum.prob` as R, so they can leave [0, 1]).
+   */
   lwr1?: number[] | number[][];
   /** `cum.prob` or `linear.predictor`: the lower confidence limits of `cprob2` or `eta2`, when `interval` is asked. */
   lwr2?: number[] | number[][];
@@ -948,8 +957,11 @@ export function clmPredict(fit: ClmResult, options: ClmPredictOptions = {}): Clm
   let rows: { X: number[][]; N: number[][]; S: number[][]; offset: number[]; sOffset: number[]; n: number };
   let given: (number | undefined)[] | undefined;
   if (options.newdata === undefined) {
-    rows = { X: p.X as number[][], N: p.N as number[][], S: p.S as number[][], offset: p.offset as number[], sOffset: p.scaleOffset as number[], n: p.y.length };
-    given = p.y.slice();
+    // the rows of positive weight, as R's predict without newdata (experiments/check1351-p3b-clmw0probe1.txt)
+    const used = p.y.map((_, i) => i).filter((i) => p.weights[i]! > 0);
+    const at = <T>(v: readonly T[]): T[] => used.map((i) => v[i]!);
+    rows = { X: at(p.X as number[][]), N: at(p.N as number[][]), S: at(p.S as number[][]), offset: at(p.offset as number[]), sOffset: at(p.scaleOffset as number[]), n: used.length };
+    given = at(p.y);
   } else {
     const nd = options.newdata;
     const nRows = dataRowCount(nd, []);
@@ -971,7 +983,12 @@ export function clmPredict(fit: ClmResult, options: ClmPredictOptions = {}): Clm
     const etas = Array.from({ length: J - 1 }, (_, j) => (missing ? { eta: NaN, grad: [] as number[] } : etaWithGradient(s, xr, nr, sr, rows.offset[i]!, rows.sOffset[i]!, j)));
     return { etas, missing };
   };
+  // R's warnings: standard errors and intervals are not given for classes, and a fit with aliased location columns
+  // predicts from new data (or classes, which R computes as from new data) with "predictions from column rank-deficient
+  // fit may be misleading", after the first (fuzz1351-regression-ordinal: not for the fitted rows' other types)
   const warnings: string[] = [];
+  if (type === "class" && wantSe) warnings.push("se.fit and interval set to FALSE for type = 'class'");
+  if (fit.aliased.beta.some(Boolean) && (options.newdata !== undefined || type === "class")) warnings.push("predictions from column rank-deficient fit may be misleading");
   if (type === "class") {
     const out = Array.from({ length: rows.n }, (_, i) => {
       const { etas, missing } = per(i);
@@ -1024,9 +1041,12 @@ export function clmPredict(fit: ClmResult, options: ClmPredictOptions = {}): Clm
   } else if (type === "cum.prob") {
     out.cprob1 = pick((q) => q.v); out.cprob2 = pick((q) => q.v2);
     if (options.seFit ?? false) { out.seCprob1 = pick((q) => q.se); out.seCprob2 = pick((q) => q.se2); }
+    // (R's cumulative probabilities' limits are Wald limits on the probability scale, fit -+ z se, which can leave
+    // [0, 1]; those of "prob" are on the logit scale. 1.35.1 BUG-reg-9: the logit limits were given here,
+    // experiments/check1351-p3b-clmalias1.txt and fuzz1351-regression-ordinal)
     if (options.interval ?? false) {
-      out.lwr1 = pick((q) => logitInterval(q.v, q.se)[0]); out.lwr2 = pick((q) => logitInterval(q.v2, q.se2)[0]);
-      out.upr1 = pick((q) => logitInterval(q.v, q.se)[1]); out.upr2 = pick((q) => logitInterval(q.v2, q.se2)[1]);
+      out.lwr1 = pick((q) => q.v - zq * q.se); out.lwr2 = pick((q) => q.v2 - zq * q.se2);
+      out.upr1 = pick((q) => q.v + zq * q.se); out.upr2 = pick((q) => q.v2 + zq * q.se2);
     }
   } else {
     out.eta1 = pick((q) => q.v); out.eta2 = pick((q) => q.v2);
@@ -1225,7 +1245,7 @@ function profileFit(s: ClmState, idx: number, value: number, start: readonly num
   const psi = start.slice();
   psi[idx] = value;
   const fixed = psi.map((_, j) => j === idx);
-  const r = newtonFit((p) => clmEvaluate(s.problem, p), psi, { fixed });
+  const r = newtonFit((p) => clmEvaluate(s.problem, p), psi, { fixed, ridge: ldexp(1, -s.wExp) });
   return { value: r.evaluation.value, psi: r.psi };
 }
 
@@ -1390,7 +1410,9 @@ function ordinalTestTable(fit: ClmResult, kind: "nominal" | "scale", scope: read
       const f = clmQuiet(f2, s.data, o);
       if (f.convergence.code < 0) throw new Error(f.convergence.message);
       const df = f.edf - fit.edf, lr = 2 * (f.logLik - fit.logLik);
-      values.push([df, f.logLik, f.aic, lr, pchisq(lr, df, { lowerTail: false }) as number]);
+      // (a nominal term that adds no estimable parameter, its columns aliased: R's nominal_test row is NA; its
+      // scale_test gives the row with 0 degrees of freedom; fuzz1351-regression-ordinal)
+      values.push(df === 0 && kind === "nominal" ? [NaN, NaN, NaN, NaN, NaN] : [df, f.logLik, f.aic, lr, pchisq(lr, df, { lowerTail: false }) as number]);
     } catch (e) {
       warnings.push(`${term}: ${(e as Error).message}`);
       values.push([NaN, NaN, NaN, NaN, NaN]);

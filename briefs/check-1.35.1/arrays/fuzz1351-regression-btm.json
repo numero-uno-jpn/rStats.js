@@ -1,0 +1,20 @@
+{
+  "$comment": "The covering arrays of experiments/fuzz1351-regression-btm.R (1.35.1 P3s): BradleyTerry2's BTm (outcome one column or cbind(win1, win2), player1, player2, levels, refcat, link; the model ~ .., ~ .. + home, ~ x[..] or ~ x[..] + (1 | ..) as the extra factor model) with BTabilities, qvcalc and worstErrors of each fit, and countsToBinomial of a table of wins, on the options and the input axes.",
+  "seeds": [1351501, 1351502, 1351503, 1351504],
+  "functions": {
+    "BTm": { "export": "btm", "factors": ["outcome", "player1", "player2", "levels", "refcat", "link", "@na", "@constant", "@single", "@smallN", "@scaleHuge", "@scaleTiny", "@pow2", "@offset", "@outlier", "@optionsCombined", "model"], "custom": ["outcome", "player1", "player2", "levels", "refcat"], "extra": {"model": ["default", "home", "x", "xRandom"]},
+      "forbidden": [
+        {"levels": {"model": "default", "@scaleHuge": "yes"}, "reason": "the scale axes are those of the player covariate x"},
+        {"levels": {"model": "default", "@scaleTiny": "yes"}, "reason": "the scale axes are those of the player covariate x"},
+        {"levels": {"model": "default", "@pow2": "yes"}, "reason": "the scale axes are those of the player covariate x"},
+        {"levels": {"model": "default", "@offset": "yes"}, "reason": "the scale axes are those of the player covariate x"},
+        {"levels": {"model": "default", "@outlier": "yes"}, "reason": "the scale axes are those of the player covariate x"},
+        {"levels": {"model": "home", "@scaleHuge": "yes"}, "reason": "the scale axes are those of the player covariate x"},
+        {"levels": {"model": "home", "@scaleTiny": "yes"}, "reason": "the scale axes are those of the player covariate x"},
+        {"levels": {"model": "home", "@pow2": "yes"}, "reason": "the scale axes are those of the player covariate x"},
+        {"levels": {"model": "home", "@offset": "yes"}, "reason": "the scale axes are those of the player covariate x"},
+        {"levels": {"model": "home", "@outlier": "yes"}, "reason": "the scale axes are those of the player covariate x"}
+      ] },
+    "countsToBinomial": { "export": "countsToBinomial", "factors": ["@constant", "@single", "@smallN", "size"], "extra": {"size": ["default", "6"]} }
+  }
+}

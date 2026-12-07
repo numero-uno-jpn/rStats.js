@@ -5,7 +5,7 @@
 
 import { median } from "../internal/denseHelpers.js";
 import { lm, type LmResult } from "../models/lm.js";
-import { reported, unreported } from "../internal/warnings.js";
+import { reported, reportWarnings, unreported } from "../internal/warnings.js";
 import { OCSB_CRITICAL, OCSB_M } from "./ocsbCritical.js";
 import { centred, powerOfTwoScale, shiftReference, standardise } from "./scale.js";
 import { tsInput } from "./input.js";
@@ -95,29 +95,29 @@ function movAvg(x: readonly number[], len: number): number[] {
 export interface StlOptions {
   /** The seasonal period (R's frequency). */
   frequency: number;
-  /** The seasonal loess span (odd, >= 7 recommended) or "periodic". */
+  /** The seasonal loess span (odd, >= 7 recommended; below 1 is 1, as R) or "periodic". Required, as R. */
   sWindow: number | "periodic";
   /** The degree of the seasonal loess. Default 0 (and 0 with a periodic `sWindow`). */
   sDegree?: 0 | 1;
-  /** The span of the trend loess (made odd). Default: from the period and `sWindow`. */
+  /** The span of the trend loess (made odd; below 1 is 1, as R). Default: from the period and `sWindow`. */
   tWindow?: number;
   /** The degree of the trend loess. Default 1. */
   tDegree?: 0 | 1;
-  /** The span of the low-pass loess (made odd). Default: the period. */
+  /** The span of the low-pass loess (made odd; below 1 is 1, as R). Default: the period. */
   lWindow?: number;
   /** The degree of the low-pass loess. Default: `tDegree`. */
   lDegree?: 0 | 1;
-  /** The step between the points where the seasonal loess is evaluated (the rest are interpolated). Default: a tenth of `sWindow`, rounded up. */
+  /** The step between the points where the seasonal loess is evaluated (the rest are interpolated; below 1 is 1, as R). Default: a tenth of `sWindow`, rounded up. */
   sJump?: number;
-  /** The step of the trend loess. Default: a tenth of its span, rounded up. */
+  /** The step of the trend loess (below 1 is 1, as R). Default: a tenth of its span, rounded up. */
   tJump?: number;
-  /** The step of the low-pass loess. Default: a tenth of its span, rounded up. */
+  /** The step of the low-pass loess (below 1 is 1, as R). Default: a tenth of its span, rounded up. */
   lJump?: number;
   /** Use robustness iterations. Default `false`. */
   robust?: boolean;
-  /** The number of inner (loess) iterations. Default 1 with `robust`, otherwise 2. */
+  /** The number of inner (loess) iterations (truncated; below 1 leaves the components 0, as R). Default 1 with `robust`, otherwise 2. */
   inner?: number;
-  /** The number of outer (robustness) iterations. Default 15 with `robust`, otherwise 0. */
+  /** The number of outer (robustness) iterations (truncated; below 0 is 0, as R). Default 15 with `robust`, otherwise 0. */
   outer?: number;
 }
 
@@ -160,17 +160,21 @@ export function stl(x: readonly number[], options: StlOptions): StlResult {
   checkOptions(options, STL_KEYS, "stl"); // generated: option-keys.mjs
   const y = tsInput(x, "stl"); const n = y.length; const np = options.frequency;
   if (!(np >= 2) || n <= 2 * np) throw new RangeError("stl: series is not periodic or has less than two periods");
+  if (options.sWindow === undefined) throw new RangeError("argument \"s.window\" is missing, with no default");
   const periodic = options.sWindow === "periodic";
-  const sWindow = periodic ? 10 * n + 1 : nextOdd(options.sWindow as number);
+  // as R (experiments/check1351-p2f-decomp-probe1.txt): windows below 1 are 1 and jumps below 1 are 1; the numbers of
+  // iterations are truncated, an inner count below 1 leaves the components 0 and an outer one below 0 is 0
+  const win = (w: number): number => nextOdd(Math.max(1, w));
+  const sWindow = periodic ? 10 * n + 1 : win(options.sWindow as number);
   const sDegree = periodic ? 0 : options.sDegree ?? 0;
   const tDegree = options.tDegree ?? 1;
   const lDegree = options.lDegree ?? tDegree;
-  const lWindow = nextOdd(options.lWindow ?? np);
-  const tWindow = nextOdd(options.tWindow ?? Math.ceil((1.5 * np) / (1 - 1.5 / sWindow)));
-  const sJump = options.sJump ?? Math.ceil(sWindow / 10); const tJump = options.tJump ?? Math.ceil(tWindow / 10);
-  const lJump = options.lJump ?? Math.ceil(lWindow / 10);
+  const lWindow = win(options.lWindow ?? np);
+  const tWindow = win(options.tWindow ?? Math.ceil((1.5 * np) / (1 - 1.5 / sWindow)));
+  const jump = (j: number | undefined, w: number): number => (j === undefined ? Math.ceil(w / 10) : Math.max(1, j));
+  const sJump = jump(options.sJump, sWindow); const tJump = jump(options.tJump, tWindow); const lJump = jump(options.lJump, lWindow);
   const robust = options.robust ?? false;
-  const inner = options.inner ?? (robust ? 1 : 2); const outer = options.outer ?? (robust ? 15 : 0);
+  const inner = Math.max(0, Math.trunc(options.inner ?? (robust ? 1 : 2))); const outer = Math.max(0, Math.trunc(options.outer ?? (robust ? 15 : 0)));
   let trend = new Array<number>(n).fill(0); let rw = new Array<number>(n).fill(1); let season = new Array<number>(n).fill(0);
   const ones = new Array<number>(n).fill(1);
   for (let o = 0; o <= outer; o++) {
@@ -306,7 +310,8 @@ export interface SupsmuOptions {
 }
 
 /**
- * Friedman's super smoother (running lines with a cross-validated variable span). Equivalent to R's `supsmu()`. The
+ * Friedman's super smoother (running lines with a cross-validated variable span). Equivalent to R's `supsmu()`.
+ * Observations with a missing or infinite value are left out with R's warning. The
  * result has the unique x; tied x are ordered by y (as R) and their fits averaged. With tied x and the span `"cv"` the
  * result differs from R's (R's cross-validation with ties was not found): give a fixed span for such data.
  *
@@ -331,6 +336,12 @@ export function supsmu(x: readonly number[], y: readonly number[], options: Sups
   const wAll = options.wt ?? x.map(() => 1);
   const periodic = options.periodic === true;
   if (periodic && x.some((v) => Number.isFinite(v) && (v < 0 || v > 1))) throw new RangeError("'x' must be between 0 and 1 for periodic smooth");
+  // R's warning for the observations left out (its two texts; 1.35.1, experiments/check1351-p2c-smooth-probe1.R)
+  const dropped = x.filter((v, i) => !Number.isFinite(v) || !Number.isFinite(y[i]!)).length;
+  if (dropped === x.length) throw new RangeError("no finite observations");
+  if (dropped > 0) {
+    reportWarnings("supsmu", [dropped === 1 ? "1 observation with NA, NaN or Inf deleted" : `${dropped} observations with NAs, NaNs and/or Infs deleted`]);
+  }
   if (options.wt !== undefined || periodic) return supsmuGeneral(x, y, wAll, span0, options.bass ?? 0, periodic);
   // tied x are ordered by y, as R (1.35.0, from an outside reader's account checked on R's fits: the running lines' windows
   // count observations, so the order within a tie decides which of them a window holds; ordered by the input before,
@@ -429,18 +440,36 @@ export interface MstlResult {
 }
 
 /**
- * forecast's `mstl()` for one seasonal period: stl(x, s.window = 11); for a non-seasonal series (or fewer than two
- * periods) the trend is supsmu(1:n, x).
- * Equivalent to `forecast::mstl()` in R.
+ * forecast's `mstl()` for one seasonal period: stl(x, s.window = 11); for a non-seasonal series the trend is
+ * supsmu(1:n, x).
+ * Equivalent to `forecast::mstl()` in R. As forecast, a seasonal series of at most two periods is an error ("series is not
+ * periodic or has less than two periods"), as are a frequency of 0 or below and fewer than two observed values with
+ * missing ones.
  *
  * @category Time series
  */
 export function mstl(x: readonly number[], options: { frequency?: number; sWindow?: number | "periodic"; robust?: boolean } = {}): MstlResult {
   checkOptions(options, MSTL_KEYS, "mstl"); // generated: option-keys.mjs
+  // forecast's errors (experiments/check1351-p2f-decomp-probe1.txt): a frequency of 0 or below (R's ts()), fewer than
+  // two observed values with missing ones (na.interp), a seasonal series of at most two periods (stl: n = 8 at m = 4)
+  const m = options.frequency ?? 1; const data = tsInput(x, "mstl", { missing: "allow" });
+  if (!(m > 0)) throw new RangeError("'frequency' must be positive");
+  if (data.some(Number.isNaN) && data.filter((v) => !Number.isNaN(v)).length < 2) throw new RangeError("need at least two non-NA values to interpolate");
+  if (m > 1 && data.length <= 2 * m) throw new RangeError("series is not periodic or has less than two periods");
+  return mstlFit(data, options);
+}
+
+/**
+ * {@link mstl} without its checks of short series (the trend alone for at most two periods), for the functions that
+ * decompose series of any length.
+ *
+ * @internal
+ */
+export function mstlFit(x: readonly number[], options: { frequency?: number; sWindow?: number | "periodic"; robust?: boolean } = {}): MstlResult {
   const m = options.frequency ?? 1; const n = x.length; const data = tsInput(x, "mstl", { missing: "allow" });
   // missing values as R's (log 108): the decomposition of naInterp(x), with data and remainder missing there
   if (data.some((v) => Number.isNaN(v))) {
-    const r = unreported(() => mstl(naInterp(data, { frequency: m }), options));
+    const r = unreported(() => mstlFit(naInterp(data, { frequency: m }), options));
     return reported("mstl", { ...r, data, remainder: r.remainder.map((v, i) => (Number.isNaN(data[i]!) ? NaN : v)) });
   }
   if (m > 1 && n > 2 * m) {
@@ -466,8 +495,22 @@ const variance = (v: readonly number[]): number => {
 };
 
 /**
+ * Equal to the first value as all.equal compares, relatively (the mean absolute difference within 1.5e-8 of |x_1|).
+ * all.equal compares absolutely where |x_1| is below 1.5e-8, which R's nsdiffs does too (0 for any series near
+ * 1e-305); rStats.js stays relative there (exactly equal for x_1 = 0), so that the decision does not depend on the scale.
+ */
+function nearlyConstant(x: readonly number[]): boolean {
+  const a = x[0]!;
+  let d = 0; for (const v of x) d += Math.abs(v - a);
+  return a === 0 ? d === 0 : d / x.length <= 1.5e-8 * Math.abs(a);
+}
+
+/**
  * The number of seasonal differences: 1 when the seasonal strength of mstl, max(0, 1 - var(remainder) /
  * var(seasonal + remainder)), exceeds 0.64 (test "seas"), or by the OCSB test. Equivalent to `forecast::nsdiffs()` in R.
+ * As forecast, a constant series (without missing values; constant within all.equal's tolerance 1.5e-8 relative to
+ * the first value; R's comparison is absolute below that, so R gives 0 for any series near 1e-305) gives 0, a frequency of 1 is an error ("Non seasonal data"), a frequency
+ * below 1 gives 0 with forecast's warning, and one of 0 or below is an error.
  *
  * @category Time series
  */
@@ -475,13 +518,24 @@ export function nsdiffs(x: readonly number[], options: { frequency: number; test
   checkOptions(options, NSDIFFS_KEYS, "nsdiffs"); // generated: option-keys.mjs
   const m = options.frequency; const maxD = options.maxD ?? 1; const test = options.test ?? "seas";
   // the tests do not depend on the scale: the series divided by a power of two (exact), so that 1e+-300 works
-  let y = standardise(centred(tsInput(x, "nsdiffs", { missing: "allow" }).filter(Number.isFinite)));
-  if (m <= 1 || y.every((v) => v === y[0])) return 0;
+  const input = tsInput(x, "nsdiffs", { missing: "allow" });
+  let y = standardise(centred(input.filter(Number.isFinite)));
+  // as forecast: a constant series (without missing values) needs none; a frequency of 1 is an error and one below 1
+  // a warning (experiments/fuzz1351-timeseries-urtest.json)
+  // "constant" as all.equal's comparison with the first value (tolerance 1.5e-8, relative): R gives 0 for 1e8 plus
+  // differences of 1e-12 relative (and, comparing absolutely, for values near 1e-305), and stops at frequency 1 for
+  // other series (UNRESOLVED-ts-2 of briefs/check-1.35.1/p2f-done.ja.md, settled from the cases of
+  // experiments/fuzz1351-timeseries-urtest.json); rStats.js compared exactly
+  if (!input.some(Number.isNaN) && nearlyConstant(input)) return 0;
+  if (!(m > 0)) throw new RangeError("nsdiffs: 'frequency' must be positive");
+  if (m === 1) throw new RangeError("Non seasonal data");
+  if (m < 1) { reportWarnings("nsdiffs", ["I can't handle data with frequency less than 1. Seasonality will be ignored."]); return 0; }
+  if (y.every((v) => v === y[0])) return 0;
   let D = 0;
   const dodiff = (v: readonly number[]): boolean => {
     if (v.length < 2 * m + 1) return false;
     if (test === "seas") {
-      const dec = mstl(v, { frequency: m });
+      const dec = mstlFit(v, { frequency: m });
       if (!dec.seasonal) return false;
       const sr = dec.seasonal.map((s, i) => s + dec.remainder[i]!);
       return Math.max(0, 1 - variance(dec.remainder) / variance(sr)) > 0.64;
@@ -548,7 +602,7 @@ function ocsbRegression(y: readonly number[], m: number, L: number, t0: number, 
  * The Osborn-Chui-Smith-Birchenhall test for a seasonal unit root: with w = Delta_m Delta_1 y and L lags, the AR(L)
  * coefficients a of w by least squares (no mean), then the regression of w_t on w_{t-1..L} and the two auxiliary
  * series filtered by a, (1 - a(B)) Delta_m y_{t-1} and (1 - a(B)) Delta_1 y_{t-m}, without a constant; the statistic
- * is the t value of the second (log 41, 80). Equivalent to `forecast::ocsb.test()` in R. With `lagMethod` "fixed" (the
+ * is the t value of the second (log 41, 80). Equivalent to `forecast::ocsb.test()` in R. A frequency of 1 or below is an error, as R. With `lagMethod` "fixed" (the
  * default) L = `maxlag` (R's default 0). With "AIC", "BIC" or "AICc" the lags 0..maxlag are compared on a common
  * sample (the rows of maxlag lags, the prefilter too) by the lm criterion with k = coefficients + 1 (AICc = AIC +
  * 2k(k + 1) / (n - k - 1), forecast's help), and the chosen L is used. **This departs from R:** forecast 9.0.2 compares
@@ -573,6 +627,8 @@ export function ocsbTest(
   checkOptions(options, OCSB_TEST_KEYS, "ocsbTest"); // generated: option-keys.mjs
   // missing values: an error, as R's (log 107)
   const m = options.frequency; const y = tsInput(x, "ocsbTest"); const maxlag = options.maxlag ?? 0; const method = options.lagMethod ?? "fixed";
+  // (forecast's check of the ts' frequency; experiments/fuzz1351-timeseries-urtest.json)
+  if (!(m > 1)) throw new RangeError("Data must be seasonal to use `ocsb.test`. Check your ts frequency.");
   let L = maxlag;
   if (method !== "fixed" && maxlag > 0) {
     let best = Infinity; L = 0;

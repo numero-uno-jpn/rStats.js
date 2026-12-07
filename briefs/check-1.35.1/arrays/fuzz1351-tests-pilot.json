@@ -1,0 +1,36 @@
+{
+  "$comment": "The covering arrays of experiments/fuzz1351-tests-pilot.R (1.35.1 P1, second part): powerSurvEpi's pilot-data forms powerCT, ssizeCT (a data set of times, statuses and groups), powerEpi, ssizeEpi, numDEpi (the covariates X1, X2 and the failure flags), and exact2x2's powerPaired2x2. The pilot's keys are custom (the maker draws the data; \"default\", R's error, leaves the variable out). The axes are those of the times (CT) or of X2 (Epi). largeN is one case per function outside the arrays.",
+  "seeds": [1351001, 1351002, 1351003],
+  "functions": {
+    "powerCT": {
+      "export": "powerCT",
+      "factors": ["time", "status", "group", "alpha", "@na", "@ties", "@constant", "@single", "@smallN", "@scaleHuge", "@scaleTiny", "@pow2", "@offset", "@outlier"],
+      "custom": ["time", "status", "group"]
+    },
+    "ssizeCT": {
+      "export": "ssizeCT",
+      "factors": ["time", "status", "group", "alpha", "@na", "@ties", "@constant", "@single", "@smallN", "@scaleHuge", "@scaleTiny", "@pow2", "@offset", "@outlier"],
+      "custom": ["time", "status", "group"]
+    },
+    "powerEpi": {
+      "export": "powerEpi",
+      "factors": ["x1", "x2", "failureFlag", "alpha", "@na", "@ties", "@constant", "@single", "@smallN", "@scaleHuge", "@scaleTiny", "@pow2", "@offset", "@outlier"],
+      "custom": ["x1", "x2", "failureFlag"]
+    },
+    "ssizeEpi": {
+      "export": "ssizeEpi",
+      "factors": ["x1", "x2", "failureFlag", "alpha", "@na", "@ties", "@constant", "@single", "@smallN", "@scaleHuge", "@scaleTiny", "@pow2", "@offset", "@outlier"],
+      "custom": ["x1", "x2", "failureFlag"]
+    },
+    "numDEpi": {
+      "export": "numDEpi",
+      "factors": ["x1", "x2", "alpha", "@na", "@ties", "@constant", "@single", "@smallN", "@scaleHuge", "@scaleTiny", "@pow2", "@offset", "@outlier"],
+      "custom": ["x1", "x2"]
+    },
+    "powerPaired2x2": {
+      "export": "powerPaired2x2",
+      "factors": ["sigLevel", "alternative", "strict", "nullOddsRatio", "errbound", "tsmethod"],
+      "r": {"sigLevel": "sig.level"}
+    }
+  }
+}

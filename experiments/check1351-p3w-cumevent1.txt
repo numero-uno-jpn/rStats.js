@@ -1,0 +1,14 @@
+event at start 2, then 5       id 1,1,2,3 | tstart 2,5,0,2 | tstop 5,20,20,20 | e 1,0,0,0
+event before start (1), then 5 id 1,1,2,3 | tstart 2,5,0,2 | tstop 5,20,20,20 | e 1,0,0,0
+event at start 0, then 5       id 1,2,2,3 | tstart 2,0,5,2 | tstop 20,5,20,20 | e 0,1,0,0
+event 5, then at start 2       id 1,1,2,3 | tstart 2,5,0,2 | tstop 5,20,20,20 | e 1,0,0,0
+event only at start 2          id 1,2,3 | tstart 2,0,2 | tstop 20,20,20 | e 0,0,0
+event at stop 20               id 1,1,2,3 | tstart 2,5,0,2 | tstop 5,20,20,20 | e 1,1,0,0
+event tied 5, 5                id 1,1,2,3 | tstart 2,5,0,2 | tstop 5,20,20,20 | e 1,0,0,0
+cum at start 2, then 5         id 1,1,2,3 | tstart 2,5,0,2 | tstop 5,20,20,20 | e 2,0,0,0
+cum before start (1), then 5   id 1,1,2,3 | tstart 2,5,0,2 | tstop 5,20,20,20 | e 2,0,0,0
+cum at start 0, then 5         id 1,2,2,3 | tstart 2,0,5,2 | tstop 20,5,20,20 | e 0,2,0,0
+cum 5, then at start 2         id 1,1,2,3 | tstart 2,5,0,2 | tstop 5,20,20,20 | e 2,0,0,0
+cum only at start 2            id 1,2,3 | tstart 2,0,2 | tstop 20,20,20 | e 0,0,0
+cum at stop 20                 id 1,1,2,3 | tstart 2,5,0,2 | tstop 5,20,20,20 | e 1,2,0,0
+cum tied 5, 5                  id 1,1,2,3 | tstart 2,5,0,2 | tstop 5,20,20,20 | e 2,0,0,0

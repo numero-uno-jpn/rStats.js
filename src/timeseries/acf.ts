@@ -23,11 +23,17 @@ export type AcfNaAction = "fail" | "pass";
 export interface AcfOptions {
   /** Statistic to return: correlation, covariance or partial autocorrelation. */
   type?: AcfType;
-  /** Maximum non-negative lag to return, in observation units. */
+  /**
+   * Maximum non-negative lag to return, in observation units. As R, limited to n - 1 and truncated toward zero; below 0
+   * after that (below 1 for `type: "partial"`) is an error. Default floor(10 log10(n)).
+   */
   lagMax?: number;
   /** Whether to subtract the series mean before computing products. */
   demean?: boolean;
-  /** Whether missing values cause an error or are omitted pairwise. */
+  /**
+   * Whether missing values cause an error or are omitted pairwise (a lag without a complete pair is NaN, as R's NA;
+   * correlations are limited to [-1, 1], as R's, since the pairs' covariance over each series' own variances can pass 1).
+   */
   naAction?: AcfNaAction;
   /** Confidence level used for the white-noise bounds. */
   ci?: number;
@@ -36,9 +42,15 @@ export interface AcfOptions {
  * @category Time series
  */
 export interface PacfOptions {
-  /** Maximum positive lag to return, in observation units. */
+  /**
+   * Maximum positive lag to return, in observation units. As R, limited to n - 1 and truncated toward zero; below 1
+   * after that (one observation, or 0.5) is an error.
+   */
   lagMax?: number;
-  /** Whether missing values cause an error or are omitted pairwise. */
+  /**
+   * Whether missing values cause an error or are omitted pairwise (a lag without a complete pair is NaN, as R's NA;
+   * correlations are limited to [-1, 1], as R's, since the pairs' covariance over each series' own variances can pass 1).
+   */
   naAction?: AcfNaAction;
 }
 /** Options for cross-correlation and cross-covariance. Equivalent to the arguments of R's stats::ccf().
@@ -47,11 +59,17 @@ export interface PacfOptions {
 export interface CcfOptions {
   /** Statistic to return: correlation or covariance. */
   type?: "correlation" | "covariance";
-  /** Maximum absolute lag to return, in observation units. */
+  /**
+   * Maximum absolute lag to return, in observation units. As R, limited to n - 1 and truncated toward zero; below 0 is
+   * an error. Default floor(10 log10(n / 2)), so one observation without lagMax is an error, as R.
+   */
   lagMax?: number;
   /** Whether to subtract each series mean before computing products. */
   demean?: boolean;
-  /** Whether missing values cause an error or are omitted pairwise. */
+  /**
+   * Whether missing values cause an error or are omitted pairwise (a lag without a complete pair is NaN, as R's NA;
+   * correlations are limited to [-1, 1], as R's, since the pairs' covariance over each series' own variances can pass 1).
+   */
   naAction?: AcfNaAction;
   /** Confidence level used for the white-noise bounds. */
   ci?: number;
@@ -113,8 +131,11 @@ function mean(values: readonly number[]): number {
 }
 function maxLag(n: number, value: number | undefined, minimum: number): number {
   const requested = value === undefined ? Math.floor(10 * Math.log10(n)) : value;
-  if (!Number.isFinite(requested) || requested < minimum) throw new RangeError(minimum === 1 ? "'lag.max' must be at least 1" : "'lag.max' must be at least 0");
-  return Math.min(Math.floor(requested), n - 1);
+  // as R: the lag limited to n - 1 and truncated toward zero, then checked (lag.max -0.5 gives lag 0, a partial
+  // autocorrelation of one value or with lag.max 0.5 is an error; experiments/check1351-p2f-acf-probe2.txt)
+  const limit = Number.isNaN(requested) ? NaN : Math.trunc(Math.min(requested, n - 1));
+  if (!(limit >= minimum)) throw new RangeError(minimum === 1 ? "'lag.max' must be at least 1" : "'lag.max' must be at least 0");
+  return limit;
 }
 function centered(values: readonly number[], demean: boolean): number[] {
   if (!demean) return Array.from(values);
@@ -134,6 +155,12 @@ function centered(values: readonly number[], demean: boolean): number[] {
   const adjustedMean = base + offset;
   return values.map((v) => Number.isNaN(v) ? NaN : v - adjustedMean);
 }
+/**
+ * A correlation limited to [-1, 1], as R's: with naAction "pass" the covariance over the pairs both observed divided by
+ * the variances over each series' own values can pass 1 in modulus (ccf of [1, NaN, 3, NaN, 5] and 1..5 at lag 0:
+ * 1.1547; R gives 1, and -1 for the negated y: experiments/check1351-p2f-acf-probe4.txt)
+ */
+const clampCorrelation = (v: number): number => (v > 1 ? 1 : v < -1 ? -1 : v);
 function powerOfTwoScale(values: readonly number[]): number {
   let max = 0;
   for (const v of values) if (Number.isFinite(v)) max = Math.max(max, Math.abs(v));
@@ -188,6 +215,8 @@ function covarianceRaw(x: readonly number[], y: readonly number[], lag: number, 
     sum = next;
     count++;
   }
+  // a lag without a complete pair is NaN, as R's NA (experiments/check1351-p2f-acf-probe2.txt)
+  if (pass && count === 0) return NaN;
   const divisor = pass ? count + Math.abs(lag) : n;
   return divisor ? sum / divisor : NaN;
 }
@@ -206,6 +235,8 @@ function covariance(x: readonly number[], y: readonly number[], lag: number, pas
     sum = next;
     count++;
   }
+  // a lag without a complete pair is NaN, as R's NA (experiments/check1351-p2f-acf-probe2.txt)
+  if (pass && count === 0) return NaN;
   const divisor = pass ? count + Math.abs(lag) : n;
   return divisor ? sum / divisor : NaN;
 }
@@ -254,7 +285,7 @@ function build(x: number[], y: number[], options: { type: "correlation" | "covar
     else if (n === 1 && options.type === "correlation") values = [1];
     else {
       const corr = covs.map((v) => v / covs[0]!);
-      values = options.type === "partial" ? partial(corr) : corr;
+      values = options.type === "partial" ? partial(corr) : corr.map(clampCorrelation);
     }
   } else {
     const centeredX = centered(x, demean), centeredY = isCross ? centered(y, demean) : centeredX;
@@ -266,7 +297,7 @@ function build(x: number[], y: number[], options: { type: "correlation" | "covar
     else if (n === 1 && options.type === "correlation") values = [1];
     else {
       const corr = covs.map((v) => v / covs[0]!);
-      values = options.type === "partial" ? partial(corr) : corr;
+      values = options.type === "partial" ? partial(corr) : corr.map(clampCorrelation);
     }
   }
   const lag = options.type === "partial" ? Array.from({ length: limit }, (_, i) => i + 1) : Array.from({ length: limit + 1 }, (_, i) => i);
@@ -315,7 +346,8 @@ export function ccf(xInput: readonly number[] | readonly (readonly number[])[], 
   if (x.length !== y.length) throw new RangeError("time series must have the same length");
   const n = x.length, demean = options.demean ?? true;
   const stable = needsStableScale(x, demean) || needsStableScale(y, demean);
-  const requested = options.lagMax ?? Math.max(0, Math.floor(10 * Math.log10(n / 2)));
+  // R's default floor(10 log10(n / 2)) is negative for one observation: an error, as R
+  const requested = options.lagMax ?? Math.floor(10 * Math.log10(n / 2));
   const limit = maxLag(n, requested, 0);
   const lag: number[] = [], values: number[] = [];
   if (!stable) {
@@ -326,7 +358,7 @@ export function ccf(xInput: readonly number[] | readonly (readonly number[])[], 
     for (let k = -limit; k <= limit; k++) {
       lag.push(k);
       const v = covarianceRaw(x, y, k, mx, my, demean, action === "pass");
-      values.push(type === "correlation" ? v / divisor : v);
+      values.push(type === "correlation" ? clampCorrelation(v / divisor) : v);
     }
   } else {
     const centeredX = centered(x, demean), centeredY = centered(y, demean);
@@ -338,7 +370,7 @@ export function ccf(xInput: readonly number[] | readonly (readonly number[])[], 
     for (let k = -limit; k <= limit; k++) {
       lag.push(k);
       const v = covariance(scaledX, scaledY, k, action === "pass");
-      values.push(type === "correlation" ? v / divisor : rescaleCovariance(v, scaleX, scaleY));
+      values.push(type === "correlation" ? clampCorrelation(v / divisor) : rescaleCovariance(v, scaleX, scaleY));
     }
   }
   const ci = options.ci ?? 0.95;

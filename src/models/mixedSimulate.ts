@@ -51,15 +51,18 @@ export interface MixedSimulateOptions {
   /**
    * Parameters in place of the fit's (R's `newparams`): `theta` (the covariance parameters, as the fit's `theta`),
    * `beta` (the fixed effects) and `sigma` (the residual standard deviation of lmer, the dispersion's square root of
-   * the glmer families that have one). A part left out is the fit's, with R's warning. A conditioned term keeps the
-   * fit's spherical conditional modes u, so its effects are Λ(θ) u.
+   * the glmer families that have one). A part left out is the fit's; leaving out theta or beta gives R's warning
+   * (sigma: none). A conditioned term keeps the fit's spherical conditional modes u, so its effects are Λ(θ) u.
    */
   newparams?: {
     /** The covariance parameters θ. */
     theta?: readonly number[];
     /** The fixed effects β. */
     beta?: readonly number[];
-    /** The residual standard deviation (lmer) or the square root of the dispersion (glmer Gamma, inverse.gaussian, gaussian). */
+    /**
+     * The residual standard deviation (lmer) or the square root of the dispersion (glmer Gamma, inverse.gaussian,
+     * gaussian). A negative value is an error (R simulates with it); given for a binomial or poisson fit, R's error.
+     */
     sigma?: number;
   };
   /**
@@ -331,7 +334,6 @@ function parameters(
   newparams: MixedSimulateOptions["newparams"],
   fit: { theta: readonly number[]; beta: readonly number[]; sigma: number },
   hasSigma: boolean,
-  requireSigma: boolean,
   warnings: string[],
 ): { theta: readonly number[]; beta: readonly number[]; sigma: number; newTheta?: readonly number[] } {
   if (newparams === undefined) return { theta: fit.theta, beta: fit.beta, sigma: fit.sigma };
@@ -350,10 +352,14 @@ function parameters(
   if (sigma !== undefined && typeof sigma !== "number") throw new TypeError("newparams.sigma must be a number");
   // (R's message, with its spelling)
   if (sigma !== undefined && !hasSigma) throw new RangeError("params should be specifed as a list with elements from {'beta', 'theta', 'par'}");
+  // (D0401: R simulates with a negative sigma, as if its absolute value, the residuals' signs flipped; an error here)
+  if (sigma !== undefined && sigma < 0) throw new RangeError("newparams.sigma must be non-negative");
   if (theta !== undefined && theta.length !== fit.theta.length) throw new RangeError(`length mismatch in theta (${theta.length} != ${fit.theta.length})`);
   if (beta !== undefined && beta.length !== fit.beta.length) throw new RangeError(`length mismatch in beta (${beta.length} != ${fit.beta.length})`);
-  // (R requires sigma of lmer fits only: a glmer Gamma fit without it gives no warning)
-  if (theta === undefined || beta === undefined || (requireSigma && sigma === undefined)) warnings.push("some parameters not specified in setParams()");
+  // (R's warning is for theta or beta left out; sigma left out gives none, lmer's as glmer's: R's warning names
+  // setParams(object, newparams, requireSigma = objectMissing), and the object is given here. 1.35.0 warned for an lmer
+  // fit without sigma; experiments/check1351-emmixed-mixedprobe1.txt, P1)
+  if (theta === undefined || beta === undefined) warnings.push("some parameters not specified in setParams()");
   return { theta: theta ?? fit.theta, beta: beta ?? fit.beta, sigma: sigma ?? fit.sigma, ...(theta === undefined ? {} : { newTheta: theta }) };
 }
 
@@ -427,7 +433,7 @@ export function simulateLmer(fit: LmerResult, options: MixedSimulateOptions = {}
   const s = internals.structure;
   const { n, selection, allowNewLevels } = prepare(options, s);
   const warnings: string[] = [];
-  const p = parameters(options.newparams, { theta: internals.theta, beta: fit.fixef, sigma: fit.sigma }, true, true, warnings);
+  const p = parameters(options.newparams, { theta: internals.theta, beta: fit.fixef, sigma: fit.sigma }, true, warnings);
   const conditionedAll = allTermsSelected(s.terms, selection.completeTerms);
   const design = options.newdata !== undefined
     ? newDataDesign(fit, false, s, options.newdata, p.beta, allowNewLevels)
@@ -471,7 +477,7 @@ export function simulateGlmer(fit: GlmerResult, options: MixedSimulateOptions = 
   const family = s.family.family;
   const hasSigma = family !== "binomial" && family !== "poisson";
   const warnings: string[] = [];
-  const p = parameters(options.newparams, { theta: internals.theta, beta: internals.beta, sigma: fit.sigma }, hasSigma, false, warnings);
+  const p = parameters(options.newparams, { theta: internals.theta, beta: internals.beta, sigma: fit.sigma }, hasSigma, warnings);
   const conditionedAll = allTermsSelected(s.terms, selection.completeTerms);
   const cbind = s.response?.length === 2;
   let design: SimulationDesign;

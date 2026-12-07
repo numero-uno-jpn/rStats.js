@@ -1,0 +1,128 @@
+(1) limits of the wrong sign
+   lower.limits=0.5 -> Lower limits should be non-positive 
+   upper.limits=-0.5 -> Upper limits should be non-negative 
+   lower.limits=0.1,-1,-1 -> Lower limits should be non-positive 
+(2) a column times s: x1's coefficients
+  s=1e+100 std=TRUE  gaussian b1*s = 1.02842 1.49115 1.59558; b2 = -0.461733 -0.999432 -1.14504; dev.ratio 0.641383 0.784181 0.790826
+  s=1e+100 std=TRUE  binomial b1*s = 0 0.998813 2.06932; b2 = 0 -0.185115 -1.07347; dev.ratio -1.68943e-16 0.283065 0.404996
+  s=1e+100 std=FALSE gaussian b1*s = 1.57256 1.59998 1.60645; b2 = -0.314092 -0.969903 -1.14078; dev.ratio 0.674118 0.78549 0.790819
+  s=1e+100 std=FALSE binomial b1*s = 2.04855 2.04731 2.22799; b2 = 0 -0.012513 -1.09889; dev.ratio 0.318316 0.320232 0.406601
+  s=1e+150 std=TRUE  gaussian b1*s = 1.02842 1.49115 1.59558; b2 = -0.461733 -0.999432 -1.14504; dev.ratio 0.641383 0.784181 0.790826
+  s=1e+150 std=TRUE  binomial b1*s = 0 0.998813 2.06932; b2 = 0 -0.185115 -1.07347; dev.ratio -1.68943e-16 0.283065 0.404996
+  s=1e+150 std=FALSE gaussian b1*s = 1.57256 1.59998 1.60645; b2 = -0.314092 -0.969903 -1.14078; dev.ratio 0.674118 0.78549 0.790819
+  s=1e+150 std=FALSE binomial b1*s = 2.04855 2.04731 2.22799; b2 = 0 -0.012513 -1.09889; dev.ratio 0.318316 0.320232 0.406601
+  s=1e+153 std=TRUE  gaussian b1*s = 1.02842 1.49115 1.59558; b2 = -0.461733 -0.999432 -1.14504; dev.ratio 0.641383 0.784181 0.790826
+  s=1e+153 std=TRUE  binomial b1*s = 0 0.998813 2.06932; b2 = 0 -0.185115 -1.07347; dev.ratio -1.68943e-16 0.283065 0.404996
+  s=1e+153 std=FALSE gaussian b1*s = 1.57256 1.59998 1.60645; b2 = -0.314092 -0.969903 -1.14078; dev.ratio 0.674118 0.78549 0.790819
+  s=1e+153 std=FALSE binomial b1*s = 2.04855 2.04731 2.22799; b2 = 0 -0.012513 -1.09889; dev.ratio 0.318316 0.320232 0.406601
+  s=1e+154 std=TRUE  gaussian b1*s = 1.02842 1.49115 1.59558; b2 = -0.461733 -0.999432 -1.14504; dev.ratio 0.641383 0.784181 0.790826
+  s=1e+154 std=TRUE  binomial b1*s = 0 0 0; b2 = 0 -0.0972651 -0.612465; dev.ratio -1.68943e-16 0.0125962 0.0457946
+  s=1e+154 std=FALSE gaussian b1*s = 1.57256 1.59998 1.60645; b2 = -0.314092 -0.969903 -1.14078; dev.ratio 0.674118 0.78549 0.790819
+  s=1e+154 std=FALSE binomial b1*s = 0 0 0; b2 = 0 0 -0.595344; dev.ratio -1.68943e-16 -1.68943e-16 0.0455624
+  s=1e+155 std=TRUE  gaussian b1*s = 0 0 0; b2 = -0.403665 -0.915237 -1.04782; dev.ratio 0.117532 0.185461 0.188716
+  s=1e+155 std=TRUE  binomial b1*s = 0 0 0; b2 = 0 -0.0972651 -0.612465; dev.ratio -1.68943e-16 0.0125962 0.0457946
+  s=1e+155 std=FALSE gaussian b1*s = 0 0 0; b2 = -0.225301 -0.879564 -1.0429; dev.ratio 0.0725526 0.183662 0.188677
+  s=1e+155 std=FALSE binomial b1*s = 0 0 0; b2 = 0 0 -0.595344; dev.ratio -1.68943e-16 -1.68943e-16 0.0455624
+  s=1e+160 std=TRUE  gaussian b1*s = 0 0 0; b2 = -0.403665 -0.915237 -1.04782; dev.ratio 0.117532 0.185461 0.188716
+  s=1e+160 std=TRUE  binomial b1*s = 0 0 0; b2 = 0 -0.0972651 -0.612465; dev.ratio -1.68943e-16 0.0125962 0.0457946
+  s=1e+160 std=FALSE gaussian b1*s = 0 0 0; b2 = -0.225301 -0.879564 -1.0429; dev.ratio 0.0725526 0.183662 0.188677
+  s=1e+160 std=FALSE binomial b1*s = 0 0 0; b2 = 0 0 -0.595344; dev.ratio -1.68943e-16 -1.68943e-16 0.0455624
+  s=1e+200 std=TRUE  gaussian b1*s = 0 0 0; b2 = -0.403665 -0.915237 -1.04782; dev.ratio 0.117532 0.185461 0.188716
+  s=1e+200 std=TRUE  binomial b1*s = 0 0 0; b2 = 0 -0.0972651 -0.612465; dev.ratio -1.68943e-16 0.0125962 0.0457946
+  s=1e+200 std=FALSE gaussian b1*s = 0 0 0; b2 = -0.225301 -0.879564 -1.0429; dev.ratio 0.0725526 0.183662 0.188677
+  s=1e+200 std=FALSE binomial b1*s = 0 0 0; b2 = 0 0 -0.595344; dev.ratio -1.68943e-16 -1.68943e-16 0.0455624
+  s=1e+300 std=TRUE  gaussian b1*s = 0 0 0; b2 = -0.403665 -0.915237 -1.04782; dev.ratio 0.117532 0.185461 0.188716
+  s=1e+300 std=TRUE  binomial b1*s = 0 0 0; b2 = 0 -0.0972651 -0.612465; dev.ratio -1.68943e-16 0.0125962 0.0457946
+  s=1e+300 std=FALSE gaussian b1*s = 0 0 0; b2 = -0.225301 -0.879564 -1.0429; dev.ratio 0.0725526 0.183662 0.188677
+  s=1e+300 std=FALSE binomial b1*s = 0 0 0; b2 = 0 0 -0.595344; dev.ratio -1.68943e-16 -1.68943e-16 0.0455624
+  s=1e-100 std=TRUE  gaussian b1*s = 9.9e-65 9.9e-65 9.9e-65; b2 = -0.403665 -0.915237 -1.04782; dev.ratio 0.117532 0.185461 0.188716
+  s=1e-100 std=TRUE  binomial b1*s = 0 9.9e-65 9.9e-65; b2 = 0 -0.0972651 -0.612465; dev.ratio -1.68943e-16 0.0125962 0.0457946
+  s=1e-100 std=FALSE gaussian b1*s = 0 0 0; b2 = -0.225301 -0.879564 -1.0429; dev.ratio 0.0725526 0.183662 0.188677
+  s=1e-100 std=FALSE binomial b1*s = 0 0 0; b2 = 0 0 -0.595344; dev.ratio -1.68943e-16 -1.68943e-16 0.0455624
+  s=1e-150 std=TRUE  gaussian b1*s = 9.9e-115 9.9e-115 9.9e-115; b2 = -0.403665 -0.915237 -1.04782; dev.ratio 0.117532 0.185461 0.188716
+  s=1e-150 std=TRUE  binomial b1*s = 0 9.9e-115 9.9e-115; b2 = 0 -0.0972651 -0.612465; dev.ratio -1.68943e-16 0.0125962 0.0457946
+  s=1e-150 std=FALSE gaussian b1*s = 0 0 0; b2 = -0.225301 -0.879564 -1.0429; dev.ratio 0.0725526 0.183662 0.188677
+  s=1e-150 std=FALSE binomial b1*s = 0 0 0; b2 = 0 0 -0.595344; dev.ratio -1.68943e-16 -1.68943e-16 0.0455624
+  s=1e-153 std=TRUE  gaussian b1*s = 9.9e-118 9.9e-118 9.9e-118; b2 = -0.403665 -0.915237 -1.04782; dev.ratio 0.117532 0.185461 0.188716
+  s=1e-153 std=TRUE  binomial b1*s = 0 9.9e-118 9.9e-118; b2 = 0 -0.0972651 -0.612465; dev.ratio -1.68943e-16 0.0125962 0.0457946
+  s=1e-153 std=FALSE gaussian b1*s = 0 0 0; b2 = -0.225301 -0.879564 -1.0429; dev.ratio 0.0725526 0.183662 0.188677
+  s=1e-153 std=FALSE binomial b1*s = 0 0 0; b2 = 0 0 -0.595344; dev.ratio -1.68943e-16 -1.68943e-16 0.0455624
+  s=1e-154 std=TRUE  gaussian b1*s = 9.9e-119 9.9e-119 9.9e-119; b2 = -0.403665 -0.915237 -1.04782; dev.ratio 0.117532 0.185461 0.188716
+  s=1e-154 std=TRUE  binomial b1*s = 0 9.9e-119 9.9e-119; b2 = 0 -0.0972651 -0.612465; dev.ratio -1.68943e-16 0.0125962 0.0457946
+  s=1e-154 std=FALSE gaussian b1*s = 0 0 0; b2 = -0.225301 -0.879564 -1.0429; dev.ratio 0.0725526 0.183662 0.188677
+  s=1e-154 std=FALSE binomial b1*s = 0 0 0; b2 = 0 0 -0.595344; dev.ratio -1.68943e-16 -1.68943e-16 0.0455624
+  s=1e-155 std=TRUE  gaussian b1*s = 9.9e-120 9.9e-120 9.9e-120; b2 = -0.403665 -0.915237 -1.04782; dev.ratio 0.117532 0.185461 0.188716
+  s=1e-155 std=TRUE  binomial b1*s = 0 9.9e-120 9.9e-120; b2 = 0 -0.0972651 -0.612465; dev.ratio -1.68943e-16 0.0125962 0.0457946
+  s=1e-155 std=FALSE gaussian b1*s = 0 0 0; b2 = -0.225301 -0.879564 -1.0429; dev.ratio 0.0725526 0.183662 0.188677
+  s=1e-155 std=FALSE binomial b1*s = 0 0 0; b2 = 0 0 -0.595344; dev.ratio -1.68943e-16 -1.68943e-16 0.0455624
+  s=1e-160 std=TRUE  gaussian b1*s = 9.9e-125 9.9e-125 9.9e-125; b2 = -0.403665 -0.915237 -1.04782; dev.ratio 0.117532 0.185461 0.188716
+  s=1e-160 std=TRUE  binomial b1*s = 0 9.9e-125 9.9e-125; b2 = 0 -0.0972651 -0.612465; dev.ratio -1.68943e-16 0.0125962 0.0457946
+  s=1e-160 std=FALSE gaussian b1*s = 0 0 0; b2 = -0.225301 -0.879564 -1.0429; dev.ratio 0.0725526 0.183662 0.188677
+  s=1e-160 std=FALSE binomial b1*s = 0 0 0; b2 = 0 0 -0.595344; dev.ratio -1.68943e-16 -1.68943e-16 0.0455624
+  s=1e-200 std=TRUE  gaussian b1*s = 0 0 0; b2 = -0.403665 -0.915237 -1.04782; dev.ratio 0.117532 0.185461 0.188716
+  s=1e-200 std=TRUE  binomial b1*s = 0 0 0; b2 = 0 -0.0972651 -0.612465; dev.ratio -1.68943e-16 0.0125962 0.0457946
+  s=1e-200 std=FALSE gaussian b1*s = 0 0 0; b2 = -0.225301 -0.879564 -1.0429; dev.ratio 0.0725526 0.183662 0.188677
+  s=1e-200 std=FALSE binomial b1*s = 0 0 0; b2 = 0 0 -0.595344; dev.ratio -1.68943e-16 -1.68943e-16 0.0455624
+  s=1e-300 std=TRUE  gaussian b1*s = 0 0 0; b2 = -0.403665 -0.915237 -1.04782; dev.ratio 0.117532 0.185461 0.188716
+  s=1e-300 std=TRUE  binomial b1*s = 0 0 0; b2 = 0 -0.0972651 -0.612465; dev.ratio -1.68943e-16 0.0125962 0.0457946
+  s=1e-300 std=FALSE gaussian b1*s = 0 0 0; b2 = -0.225301 -0.879564 -1.0429; dev.ratio 0.0725526 0.183662 0.188677
+  s=1e-300 std=FALSE binomial b1*s = 0 0 0; b2 = 0 0 -0.595344; dev.ratio -1.68943e-16 -1.68943e-16 0.0455624
+  reference (s = 1, gaussian, standardize TRUE): b1 = 1.02842 1.49115 1.59558 
+(3) cv.glmnet with weights
+  gaussian mse      grouped=TRUE  R cvm 1.3334138 1.0156979 0.8492296 cvsd 0.12476427 0.086840299 0.15601534 | weighted cvm 1.3334138 1.0156979 0.8492296 cvsd 0.12476427 0.086840299 0.15601534
+  gaussian mse      grouped=FALSE R cvm 1.3334138 1.0156979 0.8492296 cvsd 0.21555973 0.15984656 0.13289472 | weighted cvm 1.3334138 1.0156979 0.8492296 cvsd 0.21555973 0.15984656 0.13289472
+  gaussian mae      grouped=TRUE  R cvm 1.0247561 0.90675292 0.8111924 cvsd 0.049479432 0.065538312 0.11627048 | weighted cvm 1.0247561 0.90675292 0.8111924 cvsd 0.049479432 0.065538312 0.11627048
+  gaussian mae      grouped=FALSE R cvm 1.0247561 0.90675292 0.8111924 cvsd 0.098836114 0.081684218 0.081197182 | weighted cvm 1.0247561 0.90675292 0.8111924 cvsd 0.098836114 0.081684218 0.081197182
+  gaussian deviance grouped=TRUE  R cvm 1.3334138 1.0156979 0.8492296 cvsd 0.12476427 0.086840299 0.15601534 | weighted cvm 1.3334138 1.0156979 0.8492296 cvsd 0.12476427 0.086840299 0.15601534
+  gaussian deviance grouped=FALSE R cvm 1.3334138 1.0156979 0.8492296 cvsd 0.21555973 0.15984656 0.13289472 | weighted cvm 1.3334138 1.0156979 0.8492296 cvsd 0.21555973 0.15984656 0.13289472
+  binomial mse      grouped=TRUE  R cvm 0.4414977 0.35404665 0.31758391 cvsd 0.06833389 0.046542259 0.073113529 | weighted cvm 0.36005662 0.79947137 3.6727371 cvsd 0.12091205 0.32804895 1.3415702
+  binomial mse      grouped=FALSE R cvm 0.4414977 0.35404665 0.31758391 cvsd 0.077419195 0.076721868 0.09466432 | weighted cvm 0.36005662 0.79947137 3.6727371 cvsd 0.095185871 0.19663833 0.86468917
+  binomial mae      grouped=TRUE  R cvm 0.84683349 0.70470514 0.56082961 cvsd 0.050267442 0.033655137 0.053325063 | weighted cvm 0.43998664 0.69716591 1.5222086 cvsd 0.07863611 0.17670309 0.37138523
+  binomial mae      grouped=FALSE R cvm 0.84683349 0.70470514 0.56082961 cvsd 0.075628045 0.085396432 0.10514981 | weighted cvm 0.43998664 0.69716591 1.5222086 cvsd 0.075764696 0.10396138 0.21620696
+  binomial deviance grouped=TRUE  R cvm 1.2774947 1.0622964 1.0018446 cvsd 0.1495772 0.11004319 0.20218462 | weighted cvm NaN NaN NaN cvsd NaN NaN NaN
+  binomial deviance grouped=FALSE R cvm 1.2774947 1.0622964 1.0018446 cvsd 0.16940449 0.18547049 0.27574291 | weighted cvm NaN NaN NaN cvsd NaN NaN NaN
+(4) multinomial mae and mse (no weights)
+  mae R cvm 1.2793245 1.0610401 1.0092563 | summed over classes 1.5100044 2.1636573 3.9966037
+  mse R cvm 0.64687505 0.51608642 0.59484194 | summed over classes 1.1958466 2.5293342 9.7226036
+(5) a measure the family has not
+    warning: Only mse, deviance, mae available as type.measure for Gaussian models; mse used instead 
+  gaussian class -> mse
+    warning: Only mse, deviance, mae available as type.measure for Gaussian models; mse used instead 
+  gaussian auc -> mse
+  gaussian mse -> mse
+    warning: Only deviance, mse, mae available as type.measure for Poisson models; deviance used instead 
+  poisson class -> deviance
+    warning: Only deviance, mse, mae available as type.measure for Poisson models; deviance used instead 
+  poisson auc -> deviance
+  poisson mse -> mse
+  binomial class -> class
+    warning: Too few (< 10) observations per fold for type.measure='auc' in cv.lognet; changed to type.measure='deviance'. Alternatively, use smaller value for nfolds 
+  binomial auc -> deviance
+  binomial mse -> mse
+    warning: one multinomial or binomial class has fewer than 8  observations; dangerous ground 
+    warning: one multinomial or binomial class has fewer than 8  observations; dangerous ground 
+    warning: one multinomial or binomial class has fewer than 8  observations; dangerous ground 
+    warning: one multinomial or binomial class has fewer than 8  observations; dangerous ground 
+    warning: one multinomial or binomial class has fewer than 8  observations; dangerous ground 
+    warning: one multinomial or binomial class has fewer than 8  observations; dangerous ground 
+  multinomial class -> class
+    warning: one multinomial or binomial class has fewer than 8  observations; dangerous ground 
+    warning: Only deviance, class, mse, mae available as type.measure for Multinomial models; deviance used instead 
+    warning: one multinomial or binomial class has fewer than 8  observations; dangerous ground 
+    warning: one multinomial or binomial class has fewer than 8  observations; dangerous ground 
+    warning: one multinomial or binomial class has fewer than 8  observations; dangerous ground 
+    warning: one multinomial or binomial class has fewer than 8  observations; dangerous ground 
+    warning: one multinomial or binomial class has fewer than 8  observations; dangerous ground 
+  multinomial auc -> deviance
+    warning: one multinomial or binomial class has fewer than 8  observations; dangerous ground 
+    warning: one multinomial or binomial class has fewer than 8  observations; dangerous ground 
+    warning: one multinomial or binomial class has fewer than 8  observations; dangerous ground 
+    warning: one multinomial or binomial class has fewer than 8  observations; dangerous ground 
+    warning: one multinomial or binomial class has fewer than 8  observations; dangerous ground 
+    warning: one multinomial or binomial class has fewer than 8  observations; dangerous ground 
+  multinomial mse -> mse
+(6) the first lambdas of a ridge path
+  gaussian df 3 3 3; beta[, 1] 1.575e-36 -1.054e-36 -3.549e-37
+  gaussian lower 0: df 1 1 1; beta[, 1] 1.575e-36 0 0
+  binomial df 3 3 3; beta[, 1] 3.2e-37 -1.52e-37 -5.908e-38
+  binomial lower 0: df 1 1 1; beta[, 1] 3.2e-37 0 0

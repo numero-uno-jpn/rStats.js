@@ -89,7 +89,7 @@ export type PsiResult = PsiOutput | PsiOutput[];
 *
 * @param u Standardised residuals.
 * @param options Tuning constant and output selection.
-* @returns The IRLS weight psi(u)/u, or psi'(u) when deriv is 1.
+* @returns The IRLS weight psi(u)/u, or psi'(u) when deriv is 1; NaN for a missing (NaN) residual, as R's NA.
 *
 * @example
 * ```ts
@@ -102,7 +102,8 @@ export function psiHuber(u: PsiInput, options: RlmPsiHuberOptions = {}): PsiResu
   checkOptions(options, PSI_HUBER_KEYS, "psiHuber"); // generated: option-keys.mjs
  const k = options.k ?? 1.345;
  if (!(k > 0) || !Number.isFinite(k)) throw new RangeError("k must be positive and finite");
- const one = (v: number): PsiOutput => options.deriv === 1
+ // a missing residual (NaN) gives NaN, as R's NA, for the weight and the derivative alike
+ const one = (v: number): PsiOutput => Number.isNaN(v) ? Number.NaN : options.deriv === 1
    ? Math.abs(v) <= k
    : (v === 0 || Math.abs(v) <= k ? 1 : k / Math.abs(v));
  return typeof u === "number" ? one(u) : Array.from(u, one);
@@ -112,7 +113,7 @@ export function psiHuber(u: PsiInput, options: RlmPsiHuberOptions = {}): PsiResu
 *
 * @param u Standardised residuals.
 * @param options Three tuning points and output selection.
-* @returns The IRLS weight psi(u)/u, or psi'(u) when deriv is 1.
+* @returns The IRLS weight psi(u)/u, or psi'(u) when deriv is 1; NaN for a missing (NaN) residual, as R's NA.
 *
 * @example
 * ```ts
@@ -129,6 +130,8 @@ export function psiHampel(u: PsiInput, options: RlmPsiHampelOptions = {}): numbe
  }
  const one = (v: number): number => {
    const z = Math.abs(v);
+   // a missing residual (NaN) gives NaN, as R's NA
+   if (Number.isNaN(z)) return Number.NaN;
    if (options.deriv === 1) {
      if (z <= a) return 1;
      if (z <= b) return 0;
@@ -147,7 +150,7 @@ export function psiHampel(u: PsiInput, options: RlmPsiHampelOptions = {}): numbe
 *
 * @param u Standardised residuals.
 * @param options Tuning constant and output selection.
-* @returns The IRLS weight psi(u)/u, or psi'(u) when deriv is 1.
+* @returns The IRLS weight psi(u)/u, or psi'(u) when deriv is 1; NaN for a missing (NaN) residual, as R's NA.
 *
 * @example
 * ```ts
@@ -162,6 +165,8 @@ export function psiBisquare(u: PsiInput, options: RlmPsiBisquareOptions = {}): n
  if (!(c > 0) || !Number.isFinite(c)) throw new RangeError("c must be positive and finite");
  const one = (v: number): number => {
    const t = v / c, z = Math.abs(t);
+   // a missing residual (NaN) gives NaN, as R's NA
+   if (Number.isNaN(z)) return Number.NaN;
    if (!(z < 1)) return 0;
    const q = 1 - t * t;
    return options.deriv === 1 ? q * (1 - 5 * t * t) : q * q;
@@ -192,7 +197,10 @@ export interface RlmOptions {
  a?: number;
  /** Hampel second corner. Default 4. */
  b?: number;
- /** Hampel rejection point or bisquare tuning constant. Default 8 or 4.685. */
+ /**
+  * Hampel rejection point or bisquare tuning constant. Default 8 or 4.685. With method "MM" a value below the S
+  * start's 1.548 is ignored with a warning (the default 4.685 is used), as MASS.
+  */
  c?: number;
  /** Proposal 2 scale tuning constant. Default 1.345. */
  k2?: number;
@@ -382,9 +390,14 @@ function proposalScale(residuals: readonly number[], weights: readonly number[],
    }
    return sum / denominator;
  };
- let lo = 0, hi = Math.max(1, median(absolute));
+ // The bracket is taken relative to the residuals' size (1.35.1 P3b, experiments/fuzz1351-regression-robust.R): a
+ // fixed [0, 1] start resolved a scale only to 2^-100 of 1, nothing for residuals near 1e-300
+ let hi = median(absolute);
+ if (!(hi > 0)) hi = absolute.reduce((m, v) => (Number.isFinite(v) && v > m ? v : m), 0);
  if (!(hi > 0)) return 0;
  while (meanChi(hi) > target && hi < Number.MAX_VALUE / 4) hi *= 2;
+ let lo = hi / 2;
+ while (lo > 0 && meanChi(lo) <= target) lo /= 2;
  for (let i = 0; i < 100; i++) {
    const mid = lo + (hi - lo) / 2;
    if (meanChi(mid) > target) lo = mid;
@@ -436,7 +449,29 @@ function crossProduct(x: readonly (readonly number[])[], weights: readonly numbe
  return out;
 }
 
-function covarianceScale(residuals: readonly number[], scale: number, weights: readonly number[], model: RlmModel, p: number): { stddev: number; covUnscaled: number[][] } {
+/**
+ * (X'WX)^-1 from the columns scaled by powers of 2 (exact): X'WX itself underflows or overflows for a column near
+ * 1e-300 or 1e300 (1.35.1 P3b, experiments/fuzz1351-regression-robust.R), while the scaled product does not. The
+ * scales are divided out one at a time (an entry beyond the range is then +-Inf or 0, not an error); `times(sd)` is
+ * the covariance sd^2 (X'WX)^-1 with sd applied before the scales (sd^2 alone underflows where sd is near 1e-300).
+ */
+interface UnscaledCovariance { covUnscaled: number[][]; times: (sd: number) => number[][] }
+function unscaledCovariance(x: readonly (readonly number[])[], weights: readonly number[]): UnscaledCovariance {
+ const p = x[0]?.length ?? 0;
+ const scales = Array.from({ length: p }, (_, j) => {
+   let m = 0;
+   for (let i = 0; i < x.length; i++) if (weights[i]! !== 0) m = Math.max(m, Math.abs(x[i]![j]!));
+   return m > 0 && Number.isFinite(m) ? 2 ** Math.round(Math.log2(m)) : 1;
+ });
+ const scaled = x.map((row) => row.map((v, j) => v / scales[j]!));
+ const inverse = chol2inv(chol(crossProduct(scaled, weights)));
+ return {
+   covUnscaled: inverse.map((row, j) => row.map((v, k) => v / scales[j]! / scales[k]!)),
+   times: (sd) => inverse.map((row, j) => row.map((v, k) => ((v * sd) / scales[j]!) * sd / scales[k]!)),
+ };
+}
+
+function covarianceScale(residuals: readonly number[], scale: number, weights: readonly number[], model: RlmModel, p: number): { stddev: number; cov: UnscaledCovariance } {
  const { u, q, n } = effectiveResiduals(residuals, weights, model.wtMethod);
  const d = u.map((v) => psiDerivative(model.psi, v / scale, model));
  const meanD = q.reduce((sum, w, i) => sum + w * d[i]!, 0) / n;
@@ -449,8 +484,7 @@ function covarianceScale(residuals: readonly number[], scale: number, weights: r
  // no residual degrees of freedom: R's NA (score2 / 0 would give Inf; 1.34.0, experiments/check134-X3-log.md)
  const stddev = n > p ? scale * kappa * Math.sqrt(score2 / (n - p)) / meanD : Number.NaN;
  const designWeights = weights;
- const covUnscaled = chol2inv(chol(crossProduct(model.x, designWeights)));
- return { stddev, covUnscaled };
+ return { stddev, cov: unscaledCovariance(model.x, designWeights) };
 }
 
 
@@ -733,7 +767,10 @@ export function rlm(formula: string, data: DataFrame, options: RlmOptions = {}):
    throw new RangeError("MM estimation always uses its deterministic S-estimator start");
  }
  const k = options.k ?? 1.345, a = options.a ?? 2, b = options.b ?? 4;
- const c = options.c ?? (psi === "bisquare" ? 4.685 : 8), k2 = options.k2 ?? 1.345;
+ // MM's bisquare step keeps the S start's breakdown point only for c above the S estimator's k0 = 1.548 (MASS's
+ // help); a smaller c is ignored with MASS's warning (1.35.1 P3b, experiments/fuzz1351-regression-robust.R)
+ const mmSmallC = method === "MM" && psi === "bisquare" && options.c !== undefined && options.c < S_RHO_C;
+ const c = mmSmallC ? 4.685 : options.c ?? (psi === "bisquare" ? 4.685 : 8), k2 = options.k2 ?? 1.345;
  const maxit = options.maxit ?? 1000, acc = options.acc ?? 1e-10;
  if (!(k > 0 && k2 > 0) || ![k, k2].every(Number.isFinite)) throw new RangeError("k and k2 must be positive and finite");
  if (!(a > 0 && a < b && b < c) || ![a, b, c].every(Number.isFinite)) {
@@ -842,26 +879,37 @@ export function rlm(formula: string, data: DataFrame, options: RlmOptions = {}):
      if (exact) { coefficients = next; scale = 0; converged = true; break; }
      throw new Error("robust scale is not positive and finite");
    }
-   let scoreNorm = 0;
+   // The rounding floor of the criterion (1.35.1 P3b, experiments/fuzz1351-regression-robust.R): a residual is known
+   // only to about 4 eps (|y| + |fitted|), so the relative score and the relative change of the scale cannot be
+   // resolved below that error carried through psi (its slope at most 1, Hampel's a / (c - b) where larger); a response
+   // far from 0 (1e8 + y) would otherwise never reach a small acc and warn of non-convergence at the solution
+   const slope = psi === "hampel" ? Math.max(1, a / (c - b)) : 1;
+   const rounding = nextResiduals.map((r, i) => 4 * Number.EPSILON * (Math.abs(y[i]!) + Math.abs(y[i]! - r)));
+   let scoreNorm = 0, scoreFloor = 0;
    for (let j = 0; j < p; j++) {
-     let score = 0, magnitude = 0;
+     let score = 0, magnitude = 0, noise = 0;
      for (let i = 0; i < y.length; i++) {
        const rootWeight = wtMethod === "inv" ? Math.sqrt(observationWeights[i]!) : observationWeights[i]!;
        const u = (wtMethod === "inv" ? Math.sqrt(observationWeights[i]!) * nextResiduals[i]! : nextResiduals[i]!) / nextScale;
        const contribution = rootWeight * x[i]![j]! * psiScore(psi, u, model);
        score += contribution;
        magnitude += Math.abs(contribution);
+       noise += Math.abs(rootWeight * x[i]![j]!) * slope * (wtMethod === "inv" ? Math.sqrt(observationWeights[i]!) : 1) * rounding[i]! / nextScale;
      }
      scoreNorm = Math.max(scoreNorm, magnitude === 0 ? Math.abs(score) : Math.abs(score) / magnitude);
+     if (magnitude > 0) scoreFloor = Math.max(scoreFloor, noise / magnitude);
    }
    const scaleNorm = fixedScale === undefined
      ? Math.abs(nextScale - scale) / Math.max(Math.abs(nextScale), Math.abs(scale), Number.MIN_VALUE)
+     : 0;
+   const scaleFloor = fixedScale === undefined
+     ? rounding.reduce((m, e, i) => Math.max(m, (wtMethod === "inv" ? Math.sqrt(observationWeights[i]!) : 1) * e), 0) / nextScale
      : 0;
    const residual = Math.max(scoreNorm, scaleNorm);
    convergence.push(residual);
    coefficients = next;
    scale = nextScale;
-   if (residual <= acc) { converged = true; break; }
+   if (residual <= acc || (scoreNorm <= Math.max(acc, scoreFloor) && scaleNorm <= Math.max(acc, scaleFloor))) { converged = true; break; }
  }
  const fittedValues = x.map((row) => row.reduce((sum, v, j) => sum + v * coefficients[j]!, 0));
  const residuals = y.map((v, i) => v - fittedValues[i]!);
@@ -882,19 +930,19 @@ export function rlm(formula: string, data: DataFrame, options: RlmOptions = {}):
    : exactFit ? observationWeights.slice() : effectiveObsWeights(residuals, scale);
  const undefinedCovariance = () => Array.from({ length: p }, () => new Array<number>(p).fill(Number.NaN));
  const covariance = majorityExactFit
-   ? { stddev: Number.NaN, covUnscaled: undefinedCovariance() }
+   ? { stddev: Number.NaN, cov: { covUnscaled: undefinedCovariance(), times: () => undefinedCovariance() } }
    : exactFit
-     ? { stddev: 0, covUnscaled: chol2inv(chol(crossProduct(x, observationWeights))) }
+     ? { stddev: 0, cov: unscaledCovariance(x, observationWeights) }
      : covarianceScale(residuals, scale, observationWeights, model, p);
- const warnings = [...d.warnings, ...searchWarnings];
+ const warnings = [...(mmSmallC ? ["'c' must be at least 1.548 and has been ignored"] : []), ...d.warnings, ...searchWarnings];
  if (majorityExactFit) warnings.push("more than half of the observations lie exactly on the fitted line; scale and inference are undefined");
  if (!converged) warnings.push("'rlm' failed to converge in " + maxit + " steps");
  const result: RlmResult = {
    coefficients: Object.fromEntries(d.colNames.map((name, i) => [name, coefficients[i]!])),
    fittedValues, residuals, robustWeights, workingWeights,
    scale, stddev: covariance.stddev,
-   covariance: covariance.covUnscaled.map((row) => row.map((v) => v * covariance.stddev ** 2)),
-   covarianceUnscaled: covariance.covUnscaled,
+   covariance: covariance.cov.times(covariance.stddev),
+   covarianceUnscaled: covariance.cov.covUnscaled,
    converged, iterations, convergence, warnings, model,
    ...(initialization === undefined ? {} : { initialization }),
  };

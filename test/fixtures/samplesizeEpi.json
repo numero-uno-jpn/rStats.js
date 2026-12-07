@@ -2,7 +2,7 @@
   "function": "samplesizeEpi",
   "r_version": "R version 4.6.2 (2026-10-29)",
   "packages": {"epiR":"3.0.0","exact2x2":"1.7.0","clinfun":"1.1.6","powerSurvEpi":"0.1.5"},
-  "generated": "2026-11-16T12:20:36+0000",
+  "generated": "2026-12-04T04:59:28+0000",
   "cases": [
     {"fn":"epi.ssequb","args":{"treat":"0.5","control":"0.45000000000000001","delta":"0.10000000000000001","n":"NA","power":"0.80000000000000004","r":"1.5","type":"equivalence","nfractional":true,"alpha":"0.050000000000000003"},"expected":{"value":{"n.total":"3546.8601110683176","n.treat":"2128.1160666409905","n.control":"1418.744044427327","delta":"0.10000000000000001","power":"0.80000000000000004"},"warnings":[]}},
     {"fn":"epi.ssequb","args":{"treat":"0.5","control":"0.45000000000000001","delta":"0.10000000000000001","n":"NA","power":"0.80000000000000004","r":"1.5","type":"equivalence","nfractional":false,"alpha":"0.050000000000000003"},"expected":{"value":{"n.total":"3548","n.treat":"2129","n.control":"1419","delta":"0.10000000000000001","power":"0.80000000000000004"},"warnings":[]}},

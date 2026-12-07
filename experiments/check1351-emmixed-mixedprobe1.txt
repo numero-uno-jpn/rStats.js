@@ -1,0 +1,90 @@
+P1
+fixed-effect model matrix is rank deficient so dropping 1 column / coefficient
+boundary (singular) fit: see help('isSingular')
+theta+beta fixef 1 warnings: 0  
+theta+beta fixef 1 warnings: 0  
+theta fixef 1 warnings: 1 some parameters not specified in setParams() 
+beta fixef 1 warnings: 1 some parameters not specified in setParams() 
+theta+beta+sigma fixef 1 warnings: 0  
+boundary (singular) fit: see help('isSingular')
+x varies, theta+beta warnings: 0  
+sleepstudy, theta+beta warnings: 0  
+P2
+boundary (singular) fit: see help('isSingular')
+t0 5 -0.245122458030175 0.325165165703711 -1.31302215388688 0 79.273192528829 
+refit 1 class of sim matrix array dim 33 2 stat length 1 ERROR: replacement has 32 rows, data has 33 warnings  
+refit 2 class of sim matrix array dim 33 2 stat length 1 ERROR: replacement has 32 rows, data has 33 warnings  
+boundary (singular) fit: see help('isSingular')
+without the NA row: bootMer t -0.146603475969561 0.140021656345418 0.280134868079103 -0.0576904549428623 -1.41154116402698 -2.00918006158222 0 0.181374500910217 76.7349649550133 79.3236296795999 warnings  
+with the NA row: bootMer t NA NA NA NA NA NA NA NA NA NA warnings number of items to replace is not a multiple of replacement length number of items to replace is not a multiple of replacement length some bootstrap runs failed (2/2) 
+P3
+302 delta.cutoff 0.125 
+                        2.5 %            97.5 %
+.sig01      0.000000000000000 0.557801604744908
+.sigma      0.802206781979608 1.218175283487398
+(Intercept) 2.646284432361528 4.533199102687890
+x           0.134176162582574 0.451073057369597
+warnings 1 
+302 delta.cutoff 0.03125 
+                        2.5 %            97.5 %
+.sig01      0.000000000000000 0.557796438190169
+.sigma      0.802206648432058 1.218174787102061
+(Intercept) 2.646299966108028 4.533197647843119
+x           0.134176412966117 0.451072958323682
+warnings 7 
+302 delta.cutoff 0.0078125 
+                        2.5 %            97.5 %
+.sig01      0.000000000000000 0.557796452245194
+.sigma      0.802206648389734 1.218174787669966
+(Intercept) 2.646299962781286 4.533197648624980
+x           0.134176412835053 0.451072958881211
+warnings 21 
+fixed-effect model matrix is rank deficient so dropping 1 column / coefficient
+175 delta.cutoff 0.125 
+                     5 %              95 %
+.sig01 0.772361766503467 3.240760289759563
+.sigma 0.100374298672024 0.611752336481928
+warnings 3 
+175 delta.cutoff 0.03125 
+                     5 %              95 %
+.sig01 0.767354768797597 3.240757130212014
+.sigma 0.100380689699775 0.611941170495666
+warnings 1 
+175 delta.cutoff 0.0078125 
+                     5 %             95 %
+.sig01 0.767284078657734 3.24091359754445
+.sigma 0.100380694911061 0.61194122487367
+warnings 15 
+P4
+fixed-effect model matrix is rank deficient so dropping 1 column / coefficient
+boundary (singular) fit: see help('isSingular')
+          (Intercept) 
+-1.90323947078598e-16 
+S.(Intercept) 
+            0 
+               (Intercept)
+[1,] -1.90323947078598e-16
+[2,] -1.90323947078598e-16
+[3,] -1.90323947078598e-16
+[4,] -1.90323947078598e-16
+[5,] -1.90323947078598e-16
+warnings  
+boundary (singular) fit: see help('isSingular')
+Warning message:
+Some predictor variables are on very different scales: consider rescaling. 
+You may also use (g)lmerControl(autoscale = TRUE) to improve numerical stability. 
+x - 1e8:
+          (Intercept)                     x 
+ 6.36028724955024e-01 -1.47378214754426e+05 
+       S.(Intercept) 
+7.50000000000001e-09 
+P5
+    S.(Intercept)     I.(Intercept) 
+0.506606588496422 2.222990897751020 
+[1] 0.46471464765187
+newparams sigma vs none: 0.0390664372528029 0.0384019841080727 -0.0601693595190156 -0.0101885069257603 -0.0162309945011287 0.0235677182726954 
+newparams sigma vs full newparams: 0 
+none minus predict S: 0.514512238501493 0.505761267107244 -0.792441646393245 -0.13418452958581 -0.213765213854558 0.310391229340649 
+sigma minus predict S: 0.553578675754296 0.544163251215316 -0.85261100591226 -0.144373036511571 -0.229996208355686 0.333958947613344 
+sigma minus predict I: 1.03150666916523 -0.869465246013316 -0.374683012501323 0.235803074349558 0.445041712856333 -0.882559621814209 
+sigma minus predict NA: 0.302700568835006 0.293285144296027 -1.10348911283155 -0.198141215629779 -0.283764387473895 0.280190768495135 

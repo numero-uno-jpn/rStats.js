@@ -154,7 +154,7 @@ describe("rma.mv at the ends", () => {
     const y = K.yi.slice(); y[3] = NaN;
     const f = rmaMv(y, K.vi, { random: "~ 1 | district/school", data: kd });
     expect(f.k).toBe(K.yi.length - 1);
-    expect(f.warnings).toContain("Rows with NAs omitted from model fitting.");
+    expect(f.warnings).toContain("1 row with NAs omitted from model fitting.");
     expect(() => rmaMh({ measure: "OR", ai: [1, NaN], bi: [2, 3], ci: [3, 4], di: [5, 6] })).toThrow("missing");
   });
   it("deep nesting and a large k in reasonable time", () => {

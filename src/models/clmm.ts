@@ -43,7 +43,12 @@ export interface ClmmOptions {
   threshold?: ClmThreshold;
   /** Non-negative case weights, or the name of a data column. */
   weights?: Sample | string;
-  /** 1 (default): the Laplace approximation; K > 1: adaptive Gauss-Hermite quadrature with K points; K < −1: non-adaptive with |K| points (one scalar random-effects term only). */
+  /**
+   * 1 (default): the Laplace approximation; K > 1: adaptive Gauss-Hermite quadrature with K points; K < −1:
+   * non-adaptive with |K| points (one scalar random-effects term only). Rounded to an integer as R's (half to even:
+   * 0.5 is 0, 1.5 is 2); 0 is the Laplace approximation, as in R. −1 (after rounding) is a RangeError: R's
+   * non-adaptive rule with one point does not depend on the variance, which stays at its start.
+   */
   nAGQ?: number;
   /** Starting values c(alpha, beta, tau): tau as R's (log standard deviation for one scalar term, else the Cholesky factors' entries). */
   start?: Sample;
@@ -244,13 +249,24 @@ function approximate(
       const inv = chol2inv(chol(cur.H));
       step = inv.map((r) => r.reduce((s, v, j) => s + v * cur!.g[j]!, 0));
     } catch {
-      // (not positive definite: a gradient step)
-      step = cur.g.slice();
+      // (not positive definite, as with the cauchit link, whose log-likelihood is not concave: the Newton step on
+      // H + (1 + |min eigenvalue|) I, as clm's newtonFit (ordinal's algorithm). A gradient step before: on case 60 of
+      // fuzz1351-mixed-clmm (cauchit, two terms, a weight of 1e8) 462 of the search's evaluations ran the 200
+      // iterations with 17 halvings each, 33 s for the fit; 1.35.1 P4, experiments/check1351-mclmm-log.md)
+      const { min } = eigenRange(cur.H);
+      const shift = (Number.isFinite(min) ? Math.abs(min) : 0) + 1;
+      try {
+        const inv = chol2inv(chol(cur.H.map((row, i) => row.map((v, j) => (i === j ? v + shift : v)))));
+        step = inv.map((r) => r.reduce((s, v, j) => s + v * cur!.g[j]!, 0));
+      } catch {
+        step = cur.g.slice();
+      }
     }
-    // (a Newton decrement below the doubles' resolution of h: take the full step and stop; halving it would only
-    // chase rounding)
+    // (a Newton decrement below the resolution of h, a sum over the rows whose rounding grows with their number
+    // (about 1e-12 of |h| for 10000 rows): take the full step and stop; halving it would only chase rounding, 30
+    // halvings a step at the optimum of a fit of 10000 rows; 1.35.1, experiments/check1351-mclmm-log.md)
     const decrement = step.reduce((t, v, c) => t + v * cur!.g[c]!, 0);
-    if (decrement < 1e-15 * Math.max(1, Math.abs(cur.h))) {
+    if (decrement < Math.max(1e-15, 1e-16 * n) * Math.max(1, Math.abs(cur.h))) {
       const cand = u.map((v, c) => v + step[c]!);
       const ce = evalH(cand, true);
       if (ce !== undefined && ce.h >= cur.h - 1e-14 * Math.max(1, Math.abs(cur.h))) { u = cand; cur = ce; }
@@ -319,6 +335,12 @@ function approximate(
   const out: Approximation = { logLik, u };
   if (wantInverse) out.hInv = chol2inv(L);
   return out;
+}
+
+/** R's round(): to the nearest integer, a half to the even one */
+function roundHalfEven(x: number): number {
+  const r = Math.round(x);
+  return Math.abs(x - Math.trunc(x)) === 0.5 && r % 2 !== 0 ? r - 1 : r;
 }
 
 /** The entries of Λ for θ (lme4's layout from the structure) */
@@ -444,8 +466,10 @@ export function clmm(formula: string, data: DataFrame, options: ClmmOptions = {}
   if (!CLM_LINKS.includes(link)) throw new RangeError(`'link' should be one of ${CLM_LINKS.map((l) => `"${l}"`).join(", ")}`);
   const threshold = options.threshold ?? "flexible";
   if (!CLM_THRESHOLDS.includes(threshold)) throw new RangeError(`'threshold' should be one of ${CLM_THRESHOLDS.map((l) => `"${l}"`).join(", ")}`);
-  const nAGQ = options.nAGQ ?? 1;
-  if (!Number.isInteger(nAGQ) || nAGQ === 0 || nAGQ === -1 || Math.abs(nAGQ) > 100) throw new RangeError("'nAGQ' must be 1 (Laplace), an integer from 2 to 100, or from -2 to -100");
+  // (R rounds nAGQ, half to even, and takes 0 as the Laplace approximation: experiments/check1351-mclmm-probe1.txt)
+  const nAGQgiven = options.nAGQ ?? 1;
+  const nAGQ = Number.isFinite(nAGQgiven) ? roundHalfEven(nAGQgiven) : NaN;
+  if (!Number.isFinite(nAGQ) || nAGQ === -1 || Math.abs(nAGQ) > 100) throw new RangeError("'nAGQ' must be 0 or 1 (Laplace), an integer from 2 to 100, or from -2 to -100");
   if (typeof data !== "object" || data === null) throw new TypeError("data must be an object of columns");
   const parsed = parseFormula(formula, false, true, true);
   if (parsed.response === undefined) throw new TypeError("the formula must have a response");
@@ -521,7 +545,7 @@ export function clmm(formula: string, data: DataFrame, options: ClmmOptions = {}
   };
 
   // start: clm without the random effects, θ at lme4's default (1 for the diagonals)
-  let start: number[];
+  let start: number[] = [];
   if (options.start !== undefined) {
     const st = Array.from(options.start, Number);
     const nTau = scalarPath ? 1 : nTheta;
@@ -531,10 +555,15 @@ export function clmm(formula: string, data: DataFrame, options: ClmmOptions = {}
     const betaInt = fixedR.slice(a).map((v, k) => ldexp(v, xExp[k]!));
     const alphaInt = fixedR.slice(0, a).map((v, k) => v - (shift?.[k] ?? 0) * betaInt.reduce((t, b, r) => t + b * ldexp(xCentre[r]!, -xExp[r]!), 0));
     start = [...alphaInt, ...betaInt, ...thetaFromTau(s, st.slice(a + pX), scalarPath)];
-  } else {
-    const pre = newtonFit((psi) => clmEvaluate(problem, psi), [...startThresholds(y, weights, J, tJac, link), ...new Array<number>(pX).fill(0)]);
-    start = [...pre.psi, ...s.theta];
   }
+  // clm's fit (the random effects left out): the default start, and the fit at the boundary where every variance is 0
+  let clmPsi: number[] | undefined;
+  try {
+    clmPsi = newtonFit((psi) => clmEvaluate(problem, psi), [...startThresholds(y, weights, J, tJac, link), ...new Array<number>(pX).fill(0)]).psi;
+  } catch (e) {
+    if (options.start === undefined) throw e;
+  }
+  if (options.start === undefined) start = [...clmPsi!, ...s.theta];
   if (EVAL_AT.active) {
     EVAL_AT.logLik = -ldexp(negLogLik(start), wExp);
     EVAL_AT.u = uWarm.slice();
@@ -551,10 +580,45 @@ export function clmm(formula: string, data: DataFrame, options: ClmmOptions = {}
       return (negLogLik(up, false) - negLogLik(dn, false)) / (up[j]! - dn[j]!);
     });
   };
-  const o1 = unreported(() => optim(start, (x) => negLogLik(x), { method: "L-BFGS-B", gr: grad, lower, control: { factr: 10, pgtol: 0, maxit: 1000 } }));
+  // (L-BFGS-B stops at a point where the approximation is not defined, such as thresholds out of order on nearly
+  // separated data: "L-BFGS-B needs finite values of 'fn'". Nelder-Mead, which takes Infinity as a worse value, then
+  // goes from the start; the Newton steps below finish both. 1.35.1, experiments/check1351-mclmm-log.md)
+  let o1: { par: number[] };
+  try {
+    o1 = unreported(() => optim(start, (x) => negLogLik(x), { method: "L-BFGS-B", gr: grad, lower, control: { factr: 10, pgtol: 0, maxit: 1000 } }));
+  } catch (e) {
+    if (!/needs finite values of 'fn'|non-finite value of the gradient/.test(String(e))) throw e;
+    uWarm = new Array<number>(q).fill(0);
+    if (!Number.isFinite(negLogLik(start))) throw new RangeError("clmm: the likelihood cannot be evaluated at the start (the data may be separated or degenerate)");
+    o1 = unreported(() => optim(start, (x) => negLogLik(x), { method: "Nelder-Mead", control: { maxit: 20000, reltol: 1e-14 } }));
+  }
   let psi = o1.par;
   // Newton steps on a numerical Hessian, the parameters at a bound held there
   const atBound = (x: readonly number[]): boolean[] => x.map((v, j) => lower[j] === 0 && v <= 1e-8);
+  // (the boundary, every variance 0 with the fixed part at clm's optimum, where the likelihood is clm's: taken when
+  // it is higher than where the search stopped, a local optimum inside; 1.35.1, experiments/check1351-mclmm-log.md)
+  if (clmPsi !== undefined) {
+    const atZero = [...clmPsi, ...new Array<number>(nTheta).fill(0)];
+    const fz = negLogLik(atZero, false);
+    if (Number.isFinite(fz) && !(negLogLik(psi, false) <= fz)) psi = atZero;
+  }
+  // (a variance stopped at its bound 0 may hide a small inner maximum: the likelihood is flat in it at 0, so the search
+  // from θ = 1 can end there; started again from small values, the better fit is kept. 1.35.1, case 323 of
+  // fuzz1351-mixed-clmm: sd 0.057 is 6.4e-4 above the boundary, experiments/check1351-mclmm-probe4.txt)
+  const nearZero = (v: number, j: number): boolean => j >= a + pX && lower[j] === 0 && v <= 1e-4;
+  if (psi.some(nearZero)) {
+    let best = negLogLik(psi, false);
+    for (const t0 of [0.05, 0.25]) {
+      const st = psi.map((v, j) => (nearZero(v, j) ? t0 : v));
+      try {
+        const o = unreported(() => optim(st, (x) => negLogLik(x), { method: "L-BFGS-B", gr: grad, lower, control: { factr: 10, pgtol: 0, maxit: 1000 } }));
+        const f = negLogLik(o.par, false);
+        if (f < best) { best = f; psi = o.par; }
+      } catch {
+        // (a start where the approximation fails: keep the fit)
+      }
+    }
+  }
   for (let it = 0; it < 2; it++) {
     const bound = atBound(psi);
     const idx = psi.map((_, j) => j).filter((j) => !bound[j]);
@@ -579,7 +643,9 @@ export function clmm(formula: string, data: DataFrame, options: ClmmOptions = {}
   const nll = negLogLik(psi);
   const theta = psi.slice(a + pX);
   const A = zLambdaRows(s, theta, n);
-  const fin = approximate(problem, thresholdsOf(psi), baseOf(psi), A, q, nAGQ, uWarm, true)!;
+  const finOrNot = approximate(problem, thresholdsOf(psi), baseOf(psi), A, q, nAGQ, uWarm, true);
+  if (finOrNot === undefined || !Number.isFinite(nll)) throw new RangeError("clmm: the Laplace approximation is not defined at the estimates (the conditional modes' information is not positive definite): the data may be separated or degenerate");
+  const fin = finOrNot;
 
   // R's parameters: thresholds and β back from the fit's coordinates, tau
   const betaR = psi.slice(a, a + pX).map((v, k) => ldexp(v, -xExp[k]!));

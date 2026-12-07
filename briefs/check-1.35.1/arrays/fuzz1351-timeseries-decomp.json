@@ -1,0 +1,236 @@
+{
+  "$comment": "The covering arrays of experiments/fuzz1351-timeseries-decomp.R (1.35.1 P2, time series: decompositions and the cleaning of series). The series is seasonal (a wave of the row's frequency) of 3 to 8 seasons unless the row asks for one or 2 to 5 values; frequency is the ts' (custom). seasadj, seasonal, trendcycle and remainder take forecast's mstl of the series. decompose's filter: given is a centred moving average of the period's length plus one, as R's default form. largeN: one case per function outside the arrays.",
+  "seeds": [
+    1351001,
+    1351002,
+    1351003
+  ],
+  "functions": {
+    "stl": {
+      "export": "stl",
+      "factors": [
+        "frequency",
+        "sWindow",
+        "sDegree",
+        "tWindow",
+        "tDegree",
+        "lWindow",
+        "lDegree",
+        "sJump",
+        "tJump",
+        "lJump",
+        "robust",
+        "inner",
+        "outer",
+        "@na",
+        "@ties",
+        "@constant",
+        "@single",
+        "@smallN",
+        "@scaleHuge",
+        "@scaleTiny",
+        "@pow2",
+        "@offset",
+        "@outlier"
+      ],
+      "custom": [
+        "frequency"
+      ],
+      "r": {
+        "sWindow": "s.window",
+        "sDegree": "s.degree",
+        "tWindow": "t.window",
+        "tDegree": "t.degree",
+        "lWindow": "l.window",
+        "lDegree": "l.degree",
+        "sJump": "s.jump",
+        "tJump": "t.jump",
+        "lJump": "l.jump"
+      }
+    },
+    "mstl": {
+      "export": "mstl",
+      "factors": [
+        "frequency",
+        "sWindow",
+        "robust",
+        "@na",
+        "@ties",
+        "@constant",
+        "@single",
+        "@smallN",
+        "@scaleHuge",
+        "@scaleTiny",
+        "@pow2",
+        "@offset",
+        "@outlier"
+      ],
+      "custom": [
+        "frequency"
+      ],
+      "r": {
+        "sWindow": "s.window"
+      }
+    },
+    "decompose": {
+      "export": "decompose",
+      "factors": [
+        "frequency",
+        "type",
+        "filter",
+        "@na",
+        "@ties",
+        "@constant",
+        "@single",
+        "@smallN",
+        "@scaleHuge",
+        "@scaleTiny",
+        "@pow2",
+        "@offset",
+        "@outlier"
+      ],
+      "custom": [
+        "frequency",
+        "filter"
+      ]
+    },
+    "seasadj": {
+      "export": "seasadj",
+      "factors": [
+        "@na",
+        "@ties",
+        "@constant",
+        "@single",
+        "@smallN",
+        "@scaleHuge",
+        "@scaleTiny",
+        "@pow2",
+        "@offset",
+        "@outlier"
+      ]
+    },
+    "seasonal": {
+      "export": "seasonalComponent",
+      "factors": [
+        "@na",
+        "@ties",
+        "@constant",
+        "@single",
+        "@smallN",
+        "@scaleHuge",
+        "@scaleTiny",
+        "@pow2",
+        "@offset",
+        "@outlier"
+      ]
+    },
+    "trendcycle": {
+      "export": "trendcycle",
+      "factors": [
+        "@na",
+        "@ties",
+        "@constant",
+        "@single",
+        "@smallN",
+        "@scaleHuge",
+        "@scaleTiny",
+        "@pow2",
+        "@offset",
+        "@outlier"
+      ]
+    },
+    "remainder": {
+      "export": "remainder",
+      "factors": [
+        "@na",
+        "@ties",
+        "@constant",
+        "@single",
+        "@smallN",
+        "@scaleHuge",
+        "@scaleTiny",
+        "@pow2",
+        "@offset",
+        "@outlier"
+      ]
+    },
+    "findfrequency": {
+      "export": "findfrequency",
+      "factors": [
+        "@na",
+        "@ties",
+        "@constant",
+        "@single",
+        "@smallN",
+        "@scaleHuge",
+        "@scaleTiny",
+        "@pow2",
+        "@offset",
+        "@outlier"
+      ]
+    },
+    "na.interp": {
+      "export": "naInterp",
+      "factors": [
+        "frequency",
+        "@na",
+        "@ties",
+        "@constant",
+        "@single",
+        "@smallN",
+        "@scaleHuge",
+        "@scaleTiny",
+        "@pow2",
+        "@offset",
+        "@outlier"
+      ],
+      "custom": [
+        "frequency"
+      ]
+    },
+    "tsoutliers": {
+      "export": "tsoutliers",
+      "factors": [
+        "frequency",
+        "iterate",
+        "@na",
+        "@ties",
+        "@constant",
+        "@single",
+        "@smallN",
+        "@scaleHuge",
+        "@scaleTiny",
+        "@pow2",
+        "@offset",
+        "@outlier"
+      ],
+      "custom": [
+        "frequency"
+      ]
+    },
+    "tsclean": {
+      "export": "tsclean",
+      "factors": [
+        "frequency",
+        "replaceMissing",
+        "iterate",
+        "@na",
+        "@ties",
+        "@constant",
+        "@single",
+        "@smallN",
+        "@scaleHuge",
+        "@scaleTiny",
+        "@pow2",
+        "@offset",
+        "@outlier"
+      ],
+      "custom": [
+        "frequency"
+      ],
+      "r": {
+        "replaceMissing": "replace.missing"
+      }
+    }
+  }
+}

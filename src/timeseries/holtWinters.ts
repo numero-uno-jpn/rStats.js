@@ -77,7 +77,8 @@ export interface HoltWintersResult {
 
 /**
  * Holt-Winters filtering (stats' `HoltWinters()`): exponential smoothing with optional trend and seasonal components,
- * the start values from decompose() of the first start.periods periods, the parameters minimising the SSE.
+ * the start values from decompose() of the first start.periods periods, the parameters minimising the SSE. As R's, a
+ * seasonal fit (gamma not `false`) needs a frequency above 1 and a frequency of 0 or below is an error.
  * Equivalent to R's `HoltWinters()`.
  *
  * @category Time series
@@ -86,8 +87,19 @@ export function holtWinters(x: readonly number[], options: HoltWintersOptions = 
   checkOptions(options, HOLT_WINTERS_KEYS, "holtWinters"); // generated: option-keys.mjs
   // far from unit scale (the squares near the ends of the range), the fit of the series divided by a power of two c
   // (exact), mapped back (1.20.0, log 104); at ordinary scales the series itself, as R
-  const xs = tsInput(x, "holtWinters"); const c0 = powerOfTwoScale(xs); const c = Math.abs(Math.log2(c0)) > 200 ? c0 : 1;
+  const xs = tsInput(x, "holtWinters");
   const add = (options.seasonal ?? "additive") === "additive";
+  // (R's checks: experiments/check1351-p2i-expsmooth-probe1.txt, the cases of experiments/
+  // fuzz1351-timeseries-expsmooth.json: ts() refuses a frequency of 0 or below, a seasonal fit (gamma not false) needs
+  // a frequency above 1 (gamma 0 too), and a fit needs an observation after its start values)
+  const f = options.frequency ?? 1;
+  if (!(f > 0)) throw new RangeError("'frequency' must be positive");
+  if (options.gamma !== false && f <= 1) throw new RangeError("time series has no or less than 2 periods");
+  if (options.gamma === false && xs.length <= (options.beta === false ? 1 : 2)) throw new RangeError("'ts' object must have one or more observations");
+  // the scale of the series and of the start values given on its scale (start values far from the series' scale, as
+  // 0.5 for a series near 1e-300, are then not overflowed by the division; their fit is R's)
+  const c0 = powerOfTwoScale([...xs, ...[options.lStart, options.bStart].filter((v) => v !== undefined), ...(add ? options.sStart ?? [] : [])]);
+  const c = Math.abs(Math.log2(c0)) > 200 ? c0 : 1;
   const r = holtWintersScaled(xs.map((v) => v / c), {
     ...options,
     ...(options.lStart !== undefined ? { lStart: options.lStart / c } : {}),
@@ -129,6 +141,9 @@ function holtWintersScaled(xs: readonly number[], options: HoltWintersOptions): 
     }
     return { sse, level, trend, season, fitted };
   };
+  // (R's checks: experiments/check1351-p2f-expsmooth-probe1.txt)
+  for (const v of [options.alpha, options.beta, options.gamma]) if (typeof v === "number" && !(v >= 0 && v <= 1)) throw new RangeError("'alpha', 'beta' and 'gamma' must be within the unit interval");
+  if (options.alpha === 0) throw new RangeError("cannot fit models without level ('alpha' must not be 0 or FALSE)");
   let al = options.alpha ?? NaN, be = useBeta ? (options.beta as number | undefined) ?? NaN : 0, ga = useGamma ? (options.gamma as number | undefined) ?? NaN : 0;
   const free: ("a" | "b" | "g")[] = [];
   if (Number.isNaN(al)) free.push("a"); if (useBeta && Number.isNaN(be)) free.push("b"); if (useGamma && Number.isNaN(ga)) free.push("g");
@@ -179,6 +194,8 @@ export function predictHoltWinters(fit: HoltWintersResult, options: { nAhead?: n
 } {
   checkOptions(options, PREDICT_HOLT_WINTERS_KEYS, "predictHoltWinters"); // generated: option-keys.mjs
   const h = options.nAhead ?? 1; const f = fit.frequency;
+  // (R's error for a horizon below 1: experiments/fuzz1351-timeseries-expsmooth.json)
+  if (!(h >= 1)) throw new RangeError("'n.ahead' must be at least 1");
   const hasB = fit.beta !== false; const hasS = fit.gamma !== false;
   const a = fit.coefficients[0]!; const b = hasB ? fit.coefficients[1]! : 0; const s = hasS ? fit.coefficients.slice(hasB ? 2 : 1) : [];
   const sAt = (k: number): number => s[(k - 1) % f]!; // k = 1..: the season of horizon k

@@ -1,0 +1,210 @@
+{
+  "$comment": "The covering arrays of experiments/fuzz1351-tests-Bes.R (1.35.1 P3v, the tests area's group B: effect sizes and TOST): effectsize's cohens_d, hedges_g, eta_squared, omega_squared, epsilon_squared and equivalence's tost. Extra factors: sample (cohens_d, hedges_g: default two samples, one = y left out), interval (default: ci as its factor; none = ci NULL), model (the ANOVA effect sizes: default anova(lm) of two crossed factors, single = one factor, fit = the lm fit itself, Anova2 / Anova3 = car's Anova of type 2 / 3 with sum contrasts, strata = aov with Error(id/W) and a between-subjects factor). largeN is one case per function outside the arrays (the owner's decision of 2026-12-04).",
+  "seeds": [
+    1352101,
+    1352102,
+    1352103,
+    1352104,
+    1352105
+  ],
+  "functions": {
+    "cohens_d": {
+      "export": "cohensD",
+      "factors": [
+        "pooledSd",
+        "mu",
+        "paired",
+        "ci",
+        "alternative",
+        "adjust",
+        "@na",
+        "@ties",
+        "@constant",
+        "@single",
+        "@smallN",
+        "@scaleHuge",
+        "@scaleTiny",
+        "@pow2",
+        "@offset",
+        "@outlier",
+        "sample",
+        "interval"
+      ],
+      "r": {
+        "pooledSd": "pooled_sd"
+      },
+      "extra": {
+        "sample": [
+          "default",
+          "one"
+        ],
+        "interval": [
+          "default",
+          "none"
+        ]
+      }
+    },
+    "hedges_g": {
+      "export": "hedgesG",
+      "factors": [
+        "pooledSd",
+        "mu",
+        "paired",
+        "ci",
+        "alternative",
+        "@na",
+        "@ties",
+        "@constant",
+        "@single",
+        "@smallN",
+        "@scaleHuge",
+        "@scaleTiny",
+        "@pow2",
+        "@offset",
+        "@outlier",
+        "sample",
+        "interval"
+      ],
+      "r": {
+        "pooledSd": "pooled_sd"
+      },
+      "extra": {
+        "sample": [
+          "default",
+          "one"
+        ],
+        "interval": [
+          "default",
+          "none"
+        ]
+      }
+    },
+    "tost": {
+      "export": "tost",
+      "factors": [
+        "epsilon",
+        "paired",
+        "varEqual",
+        "confLevel",
+        "alpha",
+        "@na",
+        "@ties",
+        "@constant",
+        "@single",
+        "@smallN",
+        "@scaleHuge",
+        "@scaleTiny",
+        "@pow2",
+        "@offset",
+        "@outlier"
+      ],
+      "r": {
+        "varEqual": "var.equal",
+        "confLevel": "conf.level"
+      }
+    },
+    "eta_squared": {
+      "export": "etaSquared",
+      "factors": [
+        "generalized",
+        "partial",
+        "ci",
+        "alternative",
+        "@na",
+        "@ties",
+        "@constant",
+        "@smallN",
+        "@scaleHuge",
+        "@scaleTiny",
+        "@pow2",
+        "@offset",
+        "@outlier",
+        "model",
+        "interval"
+      ],
+      "custom": [
+        "generalized"
+      ],
+      "extra": {
+        "model": [
+          "default",
+          "single",
+          "fit",
+          "Anova2",
+          "Anova3",
+          "strata"
+        ],
+        "interval": [
+          "default",
+          "none"
+        ]
+      }
+    },
+    "omega_squared": {
+      "export": "omegaSquared",
+      "factors": [
+        "partial",
+        "ci",
+        "alternative",
+        "@na",
+        "@ties",
+        "@constant",
+        "@smallN",
+        "@scaleHuge",
+        "@scaleTiny",
+        "@pow2",
+        "@offset",
+        "@outlier",
+        "model",
+        "interval"
+      ],
+      "extra": {
+        "model": [
+          "default",
+          "single",
+          "fit",
+          "Anova2",
+          "Anova3",
+          "strata"
+        ],
+        "interval": [
+          "default",
+          "none"
+        ]
+      }
+    },
+    "epsilon_squared": {
+      "export": "epsilonSquared",
+      "factors": [
+        "partial",
+        "ci",
+        "alternative",
+        "@na",
+        "@ties",
+        "@constant",
+        "@smallN",
+        "@scaleHuge",
+        "@scaleTiny",
+        "@pow2",
+        "@offset",
+        "@outlier",
+        "model",
+        "interval"
+      ],
+      "extra": {
+        "model": [
+          "default",
+          "single",
+          "fit",
+          "Anova2",
+          "Anova3",
+          "strata"
+        ],
+        "interval": [
+          "default",
+          "none"
+        ]
+      }
+    }
+  }
+}

@@ -70,18 +70,12 @@ export const knownViolations: KnownViolation[] = [
   },
   // ---- Weibull, arcsine, triangular, Pareto, Kumaraswamy, inverse gamma ----
   // ---- χ², gamma, t, beta, F (central) ----
-  {
-    family: "f",
-    property: ALL,
-    match: on(/^[dpq]f$/, (pr) => extreme(pr, ["df1", "df2"], 1e-10, 1e15)),
-    reason:
-      "extreme df: for huge df (from about 1e15) the incomplete beta function does not resolve the approach to the χ² " +
-      "limits: pf(1, 4.97780454911219e+82, 5.169046454871392e+97) is NaN; qf(1.188618725766894e-46, 3.681988559312397e+236, " +
-      "2139.330681815907) is 1 (pf(1, ...) is 0.496); df(1, 3.681988559312397e+236, 2139.330681815907) is not the slope " +
-      "of pf. For tiny df, quantiles that underflow cannot be confirmed by the round trip: qf(5.530393157225372e-86, " +
-      "1.1930862602789481e-234, 7.287200568987145e-276) is 0 (pf(5e-324, ...) is already about df2/(df1 + df2) = 6e-42)",
-    examples: [{ params: { df1: 4.97780454911219e82, df2: 5.169046454871392e97 }, x: [1] }],
-  },
+  // (F with extreme df: the known violation "extreme df" (pf NaN at df1 4.98e82, df2 5.17e97; qf 1 at df1 3.68e236; df
+  // not the slope of pf there; tiny df's underflowing quantiles) is gone since 1.35.1: the last violation it matched was
+  // the density's, whose log p in the small-shape branch came from the double-double 1 - q (df(2.15e-218, 6.58e121,
+  // 2.31e-216, log) was 3.99 for -49.844503741695551: experiments/check1351-p3c-dpq-mpmath1.txt); the entry's example
+  // pf(1, 4.98e82, 5.17e97) had been fixed before (1). Its other example qf(1.19e-46, 3.68e236, 2139.3) is still 1 where
+  // pf(1, ...) is 0.496, but no parameter set of this test reaches it any more: left for the report of 1.35.1 P3)
   // ---- discrete ----
   {
     family: "nbinom(mu)",

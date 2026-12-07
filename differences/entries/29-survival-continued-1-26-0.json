@@ -384,6 +384,100 @@
       ]
     },
     {
+      "id": "D1356",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Survival, continued (1.26.0)"
+        ],
+        "ja": [
+          "生存時間解析の続き (1.26.0)"
+        ]
+      },
+      "version": "1.35.1",
+      "text": {
+        "en": "- **survSplit on times within rounding error of each other** (`survSplit`, 1.35.1): R merges times and cut points within rounding error first (timefix = TRUE: times near 1e-300, or near 1e8 apart by less than about 1.5); rStats.js splits at the values given (R's result is rStats.js's on the merged times).",
+        "ja": "- **丸め誤差の範囲で互いに近い時刻での survSplit** (`survSplit`, 1.35.1): R はまず、丸め誤差の範囲にある時刻と切断点を併合します (timefix = TRUE: 1e-300 付近の時刻、または 1e8 付近で差が約 1.5 未満の時刻)。rStats.js は与えられた値で分割します (R の結果は併合した時刻での rStats.js の結果です)。"
+      },
+      "functions": [
+        "survSplit"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/fuzz1351-tests-Csurv.json"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-06"
+      },
+      "notes": "",
+      "tags": [
+        "area:survival-analysis",
+        "pkg:base-r",
+        "topic:overflow"
+      ]
+    },
+    {
+      "id": "D1357",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Survival, continued (1.26.0)"
+        ],
+        "ja": [
+          "生存時間解析の続き (1.26.0)"
+        ]
+      },
+      "version": "1.35.1",
+      "text": {
+        "en": "- **survSplit's event of a row with a missing time** (`survSplit`, 1.35.1): R's event there is 0 or the row's status from one call to the next of the same call; rStats.js keeps the status.",
+        "ja": "- **時刻が欠測の行の survSplit の event** (`survSplit`, 1.35.1): R のそこでの event は 0 であるか、同じ呼び出しでも呼び出しごとにその行の status になります。rStats.js は status を保ちます。"
+      },
+      "functions": [
+        "survSplit"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-bug",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "suspected",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "briefs/check-1.35.1/p3u-done.ja.md"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-06"
+      },
+      "notes": "",
+      "tags": [
+        "area:survival-analysis",
+        "pkg:base-r",
+        "topic:missing"
+      ]
+    },
+    {
       "id": "D0872",
       "kind": "item",
       "section": {
@@ -472,6 +566,479 @@
         "pkg:coxme",
         "topic:overflow",
         "topic:scale"
+      ]
+    },
+    {
+      "id": "D1350",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Survival, continued (1.26.0)"
+        ],
+        "ja": [
+          "生存時間解析の続き (1.26.0)"
+        ]
+      },
+      "version": "1.35.1",
+      "text": {
+        "en": "- **rmst2 with covariates on tied times** (`rmst2`, 1.35.1): R stops where every time is equal (\"incorrect number of dimensions\") or where a censoring time equals an event time in the same arm (\"invalid 'times' argument\"; with the ties broken by 0.01/n R gives a value); rStats.js gives the fit.",
+        "ja": "- **同順位の時刻での共変量つきの rmst2** (`rmst2`, 1.35.1): すべての時刻が等しい場合 (\"incorrect number of dimensions\")、または同じ群で打ち切り時刻が事象時刻に等しい場合 (\"invalid 'times' argument\"。同順位を 0.01/n でずらすと R は値を返します) に、R は停止します。rStats.js は当てはめを返します。"
+      },
+      "functions": [
+        "rmst2"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-fails",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/check1351-p3w-rmst2.txt"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-06"
+      },
+      "notes": "",
+      "tags": [
+        "area:survival-analysis",
+        "pkg:base-r",
+        "topic:interface",
+        "topic:ties"
+      ]
+    },
+    {
+      "id": "D1351",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Survival, continued (1.26.0)"
+        ],
+        "ja": [
+          "生存時間解析の続き (1.26.0)"
+        ]
+      },
+      "version": "1.35.1",
+      "text": {
+        "en": "- **rmst2 with covariates on times near 1e8** (`rmst2`, 1.35.1): R's Poisson fits warn \"glm.fit: algorithm did not converge\" where the values agree; rStats.js does not warn.",
+        "ja": "- **1e8 付近の時刻での共変量つきの rmst2** (`rmst2`, 1.35.1): R のポアソンの当てはめは \"glm.fit: algorithm did not converge\" と警告しますが、値は一致します。rStats.js は警告しません。"
+      },
+      "functions": [
+        "rmst2"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/check1351-p3w-rmst1.txt"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-06"
+      },
+      "notes": "",
+      "tags": [
+        "area:survival-analysis",
+        "topic:convergence"
+      ]
+    },
+    {
+      "id": "D1360",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Survival, continued (1.26.0)"
+        ],
+        "ja": [
+          "生存時間解析の続き (1.26.0)"
+        ]
+      },
+      "version": "1.35.1",
+      "text": {
+        "en": "- **tmerge's cumevent and options** (`tmerge`, 1.35.1): R's cumevent counts the events at or before a subject's start, which its help page says are discarded (and event() ignores); and a later call with options = list() on data whose first call renamed tstart or tstop stops (\"id2 and y2 have different lengths\"). rStats.js leaves those events out and takes the call.",
+        "ja": "- **tmerge の cumevent とオプション** (`tmerge`, 1.35.1): R の cumevent は、対象者の開始時点以前の事象を数えますが、そのヘルプページでは破棄されるとあります (event() は無視します)。また、最初の呼び出しで tstart または tstop の名前を変えたデータへの、options = list() を指定した後の呼び出しは停止します (\"id2 and y2 have different lengths\")。rStats.js はそれらの事象を除外し、呼び出しを受け付けます。"
+      },
+      "functions": [
+        "tmerge"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-bug",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "suspected",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/check1351-p3w-cumevent1.txt",
+        "experiments/check1351-p3w-cumevent2.txt"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-06"
+      },
+      "notes": "",
+      "tags": [
+        "area:survival-analysis",
+        "pkg:base-r",
+        "topic:interface"
+      ]
+    },
+    {
+      "id": "D1361",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Survival, continued (1.26.0)"
+        ],
+        "ja": [
+          "生存時間解析の続き (1.26.0)"
+        ]
+      },
+      "version": "1.35.1",
+      "text": {
+        "en": "- **Differences near 1e300 in the survival summaries** (1.35.1): R's standard deviation overflows (limits −Inf, Inf and NaN); rStats.js's is finite.",
+        "ja": "- **生存の要約での 1e300 付近の差** (1.35.1): R の標準偏差はオーバーフローします (限界が −Inf、Inf、NaN)。rStats.js のものは有限です。"
+      },
+      "functions": [],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-fails",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/fuzz1351-tests-Csurv.json"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-06"
+      },
+      "notes": "",
+      "tags": [
+        "area:survival-analysis",
+        "pkg:survival",
+        "topic:overflow"
+      ]
+    },
+    {
+      "id": "D1367",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Survival, continued (1.26.0)"
+        ],
+        "ja": [
+          "生存時間解析の続き (1.26.0)"
+        ]
+      },
+      "version": "1.35.1",
+      "text": {
+        "en": "- **survfit's restricted mean with a numeric rmean below the first time** (`survfit`, 1.35.1): survival stops (\"Truncation point for the mean time in state is < smallest survival\"); rStats.js gives the restricted mean up to it (the area of the curve at 1).",
+        "ja": "- **最初の時刻より小さい数値の rmean を指定した survfit の制限平均** (`survfit`, 1.35.1): survival は停止します (\"Truncation point for the mean time in state is < smallest survival\")。rStats.js はそこまでの制限平均 (1 での曲線の面積) を返します。"
+      },
+      "functions": [
+        "survfit"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-fails",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/fuzz1351-tests-surv.json"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-06"
+      },
+      "notes": "",
+      "tags": [
+        "area:survival-analysis",
+        "pkg:survival"
+      ]
+    },
+    {
+      "id": "D1368",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Survival, continued (1.26.0)"
+        ],
+        "ja": [
+          "生存時間解析の続き (1.26.0)"
+        ]
+      },
+      "version": "1.35.1",
+      "text": {
+        "en": "- **survfit's collapse** (`survfit`, 1.35.1): collapse false leaves the rows as they are, where R's collapse is a vector of labels and FALSE one of length 1 (\"Wrong length for 'collapse'\"); and rStats.js takes one label per data row or per row used where the fit dropped a row with a missing time, where R wants one per row used.",
+        "ja": "- **survfit の collapse** (`survfit`, 1.35.1): collapse が false のときは行をそのままにしますが、R の collapse はラベルのベクトルで、FALSE は長さ 1 のものです (\"Wrong length for 'collapse'\")。また rStats.js は、当てはめが時刻の欠測の行を落とした場合に、データの行ごとまたは使った行ごとに 1 つのラベルを受け付けますが、R は使った行ごとに 1 つを求めます。"
+      },
+      "functions": [
+        "survfit"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/fuzz1351-tests-surv.json"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-06"
+      },
+      "notes": "",
+      "tags": [
+        "area:survival-analysis",
+        "pkg:base-r",
+        "topic:missing",
+        "topic:output"
+      ]
+    },
+    {
+      "id": "D1088",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Survival, continued (1.26.0)"
+        ],
+        "ja": [
+          "生存時間解析の続き (1.26.0)"
+        ]
+      },
+      "version": "1.35.1",
+      "text": {
+        "en": "- **coxme's `control.iterMax` (R's `iter.max`) of 0 to 4** (1.35.1): both stop the final fit at the estimated variances after that many Newton-Raphson iterations (0: coefficients 0, R's penalized likelihood to all digits) and neither limits the search over the variances by it. The values after 1 to 4 iterations differ: R's final fit starts from its coxph fit's coefficients (rStats.js's from 0) and R's inner iterations stop at a relative change of 1e-8 of the penalized likelihood, so R may report convergence at 2 where rStats.js warns that it ran out.",
+        "ja": "- **0〜4 の coxme の `control.iterMax` (R の `iter.max`)** (1.35.1): どちらも、その回数の Newton-Raphson 反復の後で推定した分散での最終的な当てはめを止め (0: 係数は 0、R の罰則付き尤度は全桁)、どちらも分散の探索をこれで制限しません。1〜4 回の反復後の値は異なります。R の最終的な当てはめは coxph の当てはめの係数から始まり (rStats.js は 0 から)、R の内側の反復は罰則付き尤度の相対変化 1e-8 で止まるので、rStats.js が使い切ったと警告する 2 で、R は収束を報告することがあります。"
+      },
+      "functions": [],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/check1351-mcoxme-probe1.txt"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-06"
+      },
+      "notes": "",
+      "tags": [
+        "area:survival-analysis",
+        "pkg:coxme",
+        "topic:convergence",
+        "topic:exact"
+      ]
+    },
+    {
+      "id": "D1089",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Survival, continued (1.26.0)"
+        ],
+        "ja": [
+          "生存時間解析の続き (1.26.0)"
+        ]
+      },
+      "version": "1.35.1",
+      "text": {
+        "en": "- **coxme on extreme weights or degenerate data** (1.35.1): R stops (\"No starting estimate was successful\" with case weights near 1e8, \"missing value where TRUE/FALSE needed\"); `coxme` returns the fit.",
+        "ja": "- **極端な重みまたは退化したデータでの coxme** (1.35.1): R は停止します (1e8 付近の観測値の重みで \"No starting estimate was successful\"、\"missing value where TRUE/FALSE needed\")。`coxme` は当てはめを返します。"
+      },
+      "functions": [
+        "coxme"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-fails",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/fuzz1351-mixed-coxme.json"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-06"
+      },
+      "notes": "",
+      "tags": [
+        "area:mixed-models",
+        "pkg:coxme",
+        "topic:degenerate",
+        "topic:missing",
+        "topic:weights"
+      ]
+    },
+    {
+      "id": "D1090",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Survival, continued (1.26.0)"
+        ],
+        "ja": [
+          "生存時間解析の続き (1.26.0)"
+        ]
+      },
+      "version": "1.35.1",
+      "text": {
+        "en": "- **A coefficient that tends to infinity in coxme** (a partial likelihood monotone in a fixed effect, such as a binary covariate whose subjects with 1 all fail first; 1.35.1): both return the fit with the warning \"Loglik converged before variable j ; coefficient may be infinite.\" and agree on the integrated partial likelihood, but stop that coefficient at other points (R where the relative change of its log-likelihood falls below 1e-8), so the coefficient, its variance, the linear predictors and the penalized likelihood differ. Neither is an estimate. Before 1.35.1 `coxme` stopped there with \"the penalized information is numerically singular\".",
+        "ja": "- **coxme で無限大に向かう係数** (部分尤度が固定効果について単調な場合。たとえば 1 の対象者が全員ほかより先にイベントを起こす 2 値の共変量; 1.35.1): どちらも警告 \"Loglik converged before variable j ; coefficient may be infinite.\" つきで当てはめを返し、積分部分尤度は一致しますが、その係数を別の点で止める (R は対数尤度の相対変化が 1e-8 を下回ったところ) ので、係数、その分散、線形予測子、罰則付き尤度は異なります。どちらも推定値ではありません。1.35.1 より前は `coxme` はそこで \"the penalized information is numerically singular\" で停止しました。"
+      },
+      "functions": [
+        "coxme"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "note",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/check1351-mcoxme-probe2.txt"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-06"
+      },
+      "notes": "",
+      "tags": [
+        "area:mixed-models",
+        "pkg:coxme",
+        "topic:convergence",
+        "topic:degenerate",
+        "topic:output"
+      ]
+    },
+    {
+      "id": "D1091",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Survival, continued (1.26.0)"
+        ],
+        "ja": [
+          "生存時間解析の続き (1.26.0)"
+        ]
+      },
+      "version": "1.35.1",
+      "text": {
+        "en": "- **coxme with case weights so large that the partial likelihood's information is about 1e16 times the penalty's** (1.35.1): the penalty in the directions the partial likelihood leaves free is lost to rounding; `coxme` stops (\"the penalized information is numerically singular\"), R returns an integrated partial likelihood of NaN (and an infinite variance).",
+        "ja": "- **部分尤度の情報が罰則の約 1e16 倍になるほど大きい観測値の重みでの coxme** (1.35.1): 部分尤度が自由にしている方向の罰則は丸めで失われます。`coxme` は停止します (\"the penalized information is numerically singular\")。R は積分部分尤度が NaN (分散は無限大) を返します。"
+      },
+      "functions": [
+        "coxme"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/fuzz1351-mixed-coxme.json"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-06"
+      },
+      "notes": "",
+      "tags": [
+        "area:mixed-models",
+        "pkg:coxme",
+        "topic:degenerate",
+        "topic:weights"
       ]
     }
   ]

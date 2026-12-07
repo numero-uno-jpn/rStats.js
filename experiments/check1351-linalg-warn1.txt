@@ -1,0 +1,1907 @@
+matrix len=0 nrow=- ncol=- byrow=FALSE 	| 0x1 	|  	|
+matrix len=0 nrow=- ncol=- byrow=TRUE 	| 0x1 	|  	|
+matrix len=0 nrow=- ncol=0 byrow=FALSE 	| 0x0 	|  	|
+matrix len=0 nrow=- ncol=0 byrow=TRUE 	| 0x0 	|  	|
+matrix len=0 nrow=- ncol=1 byrow=FALSE 	| 0x1 	|  	|
+matrix len=0 nrow=- ncol=1 byrow=TRUE 	| 0x1 	|  	|
+matrix len=0 nrow=- ncol=2 byrow=FALSE 	| 0x2 	|  	|
+matrix len=0 nrow=- ncol=2 byrow=TRUE 	| 0x2 	|  	|
+matrix len=0 nrow=- ncol=3 byrow=FALSE 	| 0x3 	|  	|
+matrix len=0 nrow=- ncol=3 byrow=TRUE 	| 0x3 	|  	|
+matrix len=0 nrow=- ncol=4 byrow=FALSE 	| 0x4 	|  	|
+matrix len=0 nrow=- ncol=4 byrow=TRUE 	| 0x4 	|  	|
+matrix len=0 nrow=0 ncol=- byrow=FALSE 	| 0x0 	|  	|
+matrix len=0 nrow=0 ncol=- byrow=TRUE 	| 0x0 	|  	|
+matrix len=0 nrow=0 ncol=0 byrow=FALSE 	| 0x0 	|  	|
+matrix len=0 nrow=0 ncol=0 byrow=TRUE 	| 0x0 	|  	|
+matrix len=0 nrow=0 ncol=1 byrow=FALSE 	| 0x1 	|  	|
+matrix len=0 nrow=0 ncol=1 byrow=TRUE 	| 0x1 	|  	|
+matrix len=0 nrow=0 ncol=2 byrow=FALSE 	| 0x2 	|  	|
+matrix len=0 nrow=0 ncol=2 byrow=TRUE 	| 0x2 	|  	|
+matrix len=0 nrow=0 ncol=3 byrow=FALSE 	| 0x3 	|  	|
+matrix len=0 nrow=0 ncol=3 byrow=TRUE 	| 0x3 	|  	|
+matrix len=0 nrow=0 ncol=4 byrow=FALSE 	| 0x4 	|  	|
+matrix len=0 nrow=0 ncol=4 byrow=TRUE 	| 0x4 	|  	|
+matrix len=0 nrow=1 ncol=- byrow=FALSE 	| 1x0 	|  	|
+matrix len=0 nrow=1 ncol=- byrow=TRUE 	| 1x0 	|  	|
+matrix len=0 nrow=1 ncol=0 byrow=FALSE 	| 1x0 	|  	|
+matrix len=0 nrow=1 ncol=0 byrow=TRUE 	| 1x0 	|  	|
+matrix len=0 nrow=1 ncol=1 byrow=FALSE 	| 1x1 	|  	|
+matrix len=0 nrow=1 ncol=1 byrow=TRUE 	| 1x1 	|  	|
+matrix len=0 nrow=1 ncol=2 byrow=FALSE 	| 1x2 	|  	|
+matrix len=0 nrow=1 ncol=2 byrow=TRUE 	| 1x2 	|  	|
+matrix len=0 nrow=1 ncol=3 byrow=FALSE 	| 1x3 	|  	|
+matrix len=0 nrow=1 ncol=3 byrow=TRUE 	| 1x3 	|  	|
+matrix len=0 nrow=1 ncol=4 byrow=FALSE 	| 1x4 	|  	|
+matrix len=0 nrow=1 ncol=4 byrow=TRUE 	| 1x4 	|  	|
+matrix len=0 nrow=2 ncol=- byrow=FALSE 	| 2x0 	|  	|
+matrix len=0 nrow=2 ncol=- byrow=TRUE 	| 2x0 	|  	|
+matrix len=0 nrow=2 ncol=0 byrow=FALSE 	| 2x0 	|  	|
+matrix len=0 nrow=2 ncol=0 byrow=TRUE 	| 2x0 	|  	|
+matrix len=0 nrow=2 ncol=1 byrow=FALSE 	| 2x1 	|  	|
+matrix len=0 nrow=2 ncol=1 byrow=TRUE 	| 2x1 	|  	|
+matrix len=0 nrow=2 ncol=2 byrow=FALSE 	| 2x2 	|  	|
+matrix len=0 nrow=2 ncol=2 byrow=TRUE 	| 2x2 	|  	|
+matrix len=0 nrow=2 ncol=3 byrow=FALSE 	| 2x3 	|  	|
+matrix len=0 nrow=2 ncol=3 byrow=TRUE 	| 2x3 	|  	|
+matrix len=0 nrow=2 ncol=4 byrow=FALSE 	| 2x4 	|  	|
+matrix len=0 nrow=2 ncol=4 byrow=TRUE 	| 2x4 	|  	|
+matrix len=0 nrow=2.7 ncol=- byrow=FALSE 	| 2x0 	|  	|
+matrix len=0 nrow=2.7 ncol=- byrow=TRUE 	| 2x0 	|  	|
+matrix len=0 nrow=2.7 ncol=0 byrow=FALSE 	| 2x0 	|  	|
+matrix len=0 nrow=2.7 ncol=0 byrow=TRUE 	| 2x0 	|  	|
+matrix len=0 nrow=2.7 ncol=1 byrow=FALSE 	| 2x1 	|  	|
+matrix len=0 nrow=2.7 ncol=1 byrow=TRUE 	| 2x1 	|  	|
+matrix len=0 nrow=2.7 ncol=2 byrow=FALSE 	| 2x2 	|  	|
+matrix len=0 nrow=2.7 ncol=2 byrow=TRUE 	| 2x2 	|  	|
+matrix len=0 nrow=2.7 ncol=3 byrow=FALSE 	| 2x3 	|  	|
+matrix len=0 nrow=2.7 ncol=3 byrow=TRUE 	| 2x3 	|  	|
+matrix len=0 nrow=2.7 ncol=4 byrow=FALSE 	| 2x4 	|  	|
+matrix len=0 nrow=2.7 ncol=4 byrow=TRUE 	| 2x4 	|  	|
+matrix len=0 nrow=3 ncol=- byrow=FALSE 	| 3x0 	|  	|
+matrix len=0 nrow=3 ncol=- byrow=TRUE 	| 3x0 	|  	|
+matrix len=0 nrow=3 ncol=0 byrow=FALSE 	| 3x0 	|  	|
+matrix len=0 nrow=3 ncol=0 byrow=TRUE 	| 3x0 	|  	|
+matrix len=0 nrow=3 ncol=1 byrow=FALSE 	| 3x1 	|  	|
+matrix len=0 nrow=3 ncol=1 byrow=TRUE 	| 3x1 	|  	|
+matrix len=0 nrow=3 ncol=2 byrow=FALSE 	| 3x2 	|  	|
+matrix len=0 nrow=3 ncol=2 byrow=TRUE 	| 3x2 	|  	|
+matrix len=0 nrow=3 ncol=3 byrow=FALSE 	| 3x3 	|  	|
+matrix len=0 nrow=3 ncol=3 byrow=TRUE 	| 3x3 	|  	|
+matrix len=0 nrow=3 ncol=4 byrow=FALSE 	| 3x4 	|  	|
+matrix len=0 nrow=3 ncol=4 byrow=TRUE 	| 3x4 	|  	|
+matrix len=0 nrow=4 ncol=- byrow=FALSE 	| 4x0 	|  	|
+matrix len=0 nrow=4 ncol=- byrow=TRUE 	| 4x0 	|  	|
+matrix len=0 nrow=4 ncol=0 byrow=FALSE 	| 4x0 	|  	|
+matrix len=0 nrow=4 ncol=0 byrow=TRUE 	| 4x0 	|  	|
+matrix len=0 nrow=4 ncol=1 byrow=FALSE 	| 4x1 	|  	|
+matrix len=0 nrow=4 ncol=1 byrow=TRUE 	| 4x1 	|  	|
+matrix len=0 nrow=4 ncol=2 byrow=FALSE 	| 4x2 	|  	|
+matrix len=0 nrow=4 ncol=2 byrow=TRUE 	| 4x2 	|  	|
+matrix len=0 nrow=4 ncol=3 byrow=FALSE 	| 4x3 	|  	|
+matrix len=0 nrow=4 ncol=3 byrow=TRUE 	| 4x3 	|  	|
+matrix len=0 nrow=4 ncol=4 byrow=FALSE 	| 4x4 	|  	|
+matrix len=0 nrow=4 ncol=4 byrow=TRUE 	| 4x4 	|  	|
+matrix len=1 nrow=- ncol=- byrow=FALSE 	| 1x1 	|  	|
+matrix len=1 nrow=- ncol=- byrow=TRUE 	| 1x1 	|  	|
+matrix len=1 nrow=- ncol=0 byrow=FALSE 	|		|  	| ERROR data is too long 
+matrix len=1 nrow=- ncol=0 byrow=TRUE 	|		|  	| ERROR data is too long 
+matrix len=1 nrow=- ncol=1 byrow=FALSE 	| 1x1 	|  	|
+matrix len=1 nrow=- ncol=1 byrow=TRUE 	| 1x1 	|  	|
+matrix len=1 nrow=- ncol=2 byrow=FALSE 	| 1x2 	|  	|
+matrix len=1 nrow=- ncol=2 byrow=TRUE 	| 1x2 	|  	|
+matrix len=1 nrow=- ncol=3 byrow=FALSE 	| 1x3 	|  	|
+matrix len=1 nrow=- ncol=3 byrow=TRUE 	| 1x3 	|  	|
+matrix len=1 nrow=- ncol=4 byrow=FALSE 	| 1x4 	|  	|
+matrix len=1 nrow=- ncol=4 byrow=TRUE 	| 1x4 	|  	|
+matrix len=1 nrow=0 ncol=- byrow=FALSE 	|		|  	| ERROR data is too long 
+matrix len=1 nrow=0 ncol=- byrow=TRUE 	|		|  	| ERROR data is too long 
+matrix len=1 nrow=0 ncol=0 byrow=FALSE 	| 0x0 	|  	|
+matrix len=1 nrow=0 ncol=0 byrow=TRUE 	| 0x0 	|  	|
+matrix len=1 nrow=0 ncol=1 byrow=FALSE 	| 0x1 	|  	|
+matrix len=1 nrow=0 ncol=1 byrow=TRUE 	| 0x1 	|  	|
+matrix len=1 nrow=0 ncol=2 byrow=FALSE 	| 0x2 	|  	|
+matrix len=1 nrow=0 ncol=2 byrow=TRUE 	| 0x2 	|  	|
+matrix len=1 nrow=0 ncol=3 byrow=FALSE 	| 0x3 	|  	|
+matrix len=1 nrow=0 ncol=3 byrow=TRUE 	| 0x3 	|  	|
+matrix len=1 nrow=0 ncol=4 byrow=FALSE 	| 0x4 	|  	|
+matrix len=1 nrow=0 ncol=4 byrow=TRUE 	| 0x4 	|  	|
+matrix len=1 nrow=1 ncol=- byrow=FALSE 	| 1x1 	|  	|
+matrix len=1 nrow=1 ncol=- byrow=TRUE 	| 1x1 	|  	|
+matrix len=1 nrow=1 ncol=0 byrow=FALSE 	| 1x0 	|  	|
+matrix len=1 nrow=1 ncol=0 byrow=TRUE 	| 1x0 	|  	|
+matrix len=1 nrow=1 ncol=1 byrow=FALSE 	| 1x1 	|  	|
+matrix len=1 nrow=1 ncol=1 byrow=TRUE 	| 1x1 	|  	|
+matrix len=1 nrow=1 ncol=2 byrow=FALSE 	| 1x2 	|  	|
+matrix len=1 nrow=1 ncol=2 byrow=TRUE 	| 1x2 	|  	|
+matrix len=1 nrow=1 ncol=3 byrow=FALSE 	| 1x3 	|  	|
+matrix len=1 nrow=1 ncol=3 byrow=TRUE 	| 1x3 	|  	|
+matrix len=1 nrow=1 ncol=4 byrow=FALSE 	| 1x4 	|  	|
+matrix len=1 nrow=1 ncol=4 byrow=TRUE 	| 1x4 	|  	|
+matrix len=1 nrow=2 ncol=- byrow=FALSE 	| 2x1 	|  	|
+matrix len=1 nrow=2 ncol=- byrow=TRUE 	| 2x1 	|  	|
+matrix len=1 nrow=2 ncol=0 byrow=FALSE 	| 2x0 	|  	|
+matrix len=1 nrow=2 ncol=0 byrow=TRUE 	| 2x0 	|  	|
+matrix len=1 nrow=2 ncol=1 byrow=FALSE 	| 2x1 	|  	|
+matrix len=1 nrow=2 ncol=1 byrow=TRUE 	| 2x1 	|  	|
+matrix len=1 nrow=2 ncol=2 byrow=FALSE 	| 2x2 	|  	|
+matrix len=1 nrow=2 ncol=2 byrow=TRUE 	| 2x2 	|  	|
+matrix len=1 nrow=2 ncol=3 byrow=FALSE 	| 2x3 	|  	|
+matrix len=1 nrow=2 ncol=3 byrow=TRUE 	| 2x3 	|  	|
+matrix len=1 nrow=2 ncol=4 byrow=FALSE 	| 2x4 	|  	|
+matrix len=1 nrow=2 ncol=4 byrow=TRUE 	| 2x4 	|  	|
+matrix len=1 nrow=2.7 ncol=- byrow=FALSE 	| 2x1 	|  	|
+matrix len=1 nrow=2.7 ncol=- byrow=TRUE 	| 2x1 	|  	|
+matrix len=1 nrow=2.7 ncol=0 byrow=FALSE 	| 2x0 	|  	|
+matrix len=1 nrow=2.7 ncol=0 byrow=TRUE 	| 2x0 	|  	|
+matrix len=1 nrow=2.7 ncol=1 byrow=FALSE 	| 2x1 	|  	|
+matrix len=1 nrow=2.7 ncol=1 byrow=TRUE 	| 2x1 	|  	|
+matrix len=1 nrow=2.7 ncol=2 byrow=FALSE 	| 2x2 	|  	|
+matrix len=1 nrow=2.7 ncol=2 byrow=TRUE 	| 2x2 	|  	|
+matrix len=1 nrow=2.7 ncol=3 byrow=FALSE 	| 2x3 	|  	|
+matrix len=1 nrow=2.7 ncol=3 byrow=TRUE 	| 2x3 	|  	|
+matrix len=1 nrow=2.7 ncol=4 byrow=FALSE 	| 2x4 	|  	|
+matrix len=1 nrow=2.7 ncol=4 byrow=TRUE 	| 2x4 	|  	|
+matrix len=1 nrow=3 ncol=- byrow=FALSE 	| 3x1 	|  	|
+matrix len=1 nrow=3 ncol=- byrow=TRUE 	| 3x1 	|  	|
+matrix len=1 nrow=3 ncol=0 byrow=FALSE 	| 3x0 	|  	|
+matrix len=1 nrow=3 ncol=0 byrow=TRUE 	| 3x0 	|  	|
+matrix len=1 nrow=3 ncol=1 byrow=FALSE 	| 3x1 	|  	|
+matrix len=1 nrow=3 ncol=1 byrow=TRUE 	| 3x1 	|  	|
+matrix len=1 nrow=3 ncol=2 byrow=FALSE 	| 3x2 	|  	|
+matrix len=1 nrow=3 ncol=2 byrow=TRUE 	| 3x2 	|  	|
+matrix len=1 nrow=3 ncol=3 byrow=FALSE 	| 3x3 	|  	|
+matrix len=1 nrow=3 ncol=3 byrow=TRUE 	| 3x3 	|  	|
+matrix len=1 nrow=3 ncol=4 byrow=FALSE 	| 3x4 	|  	|
+matrix len=1 nrow=3 ncol=4 byrow=TRUE 	| 3x4 	|  	|
+matrix len=1 nrow=4 ncol=- byrow=FALSE 	| 4x1 	|  	|
+matrix len=1 nrow=4 ncol=- byrow=TRUE 	| 4x1 	|  	|
+matrix len=1 nrow=4 ncol=0 byrow=FALSE 	| 4x0 	|  	|
+matrix len=1 nrow=4 ncol=0 byrow=TRUE 	| 4x0 	|  	|
+matrix len=1 nrow=4 ncol=1 byrow=FALSE 	| 4x1 	|  	|
+matrix len=1 nrow=4 ncol=1 byrow=TRUE 	| 4x1 	|  	|
+matrix len=1 nrow=4 ncol=2 byrow=FALSE 	| 4x2 	|  	|
+matrix len=1 nrow=4 ncol=2 byrow=TRUE 	| 4x2 	|  	|
+matrix len=1 nrow=4 ncol=3 byrow=FALSE 	| 4x3 	|  	|
+matrix len=1 nrow=4 ncol=3 byrow=TRUE 	| 4x3 	|  	|
+matrix len=1 nrow=4 ncol=4 byrow=FALSE 	| 4x4 	|  	|
+matrix len=1 nrow=4 ncol=4 byrow=TRUE 	| 4x4 	|  	|
+matrix len=2 nrow=- ncol=- byrow=FALSE 	| 2x1 	|  	|
+matrix len=2 nrow=- ncol=- byrow=TRUE 	| 2x1 	|  	|
+matrix len=2 nrow=- ncol=0 byrow=FALSE 	|		|  	| ERROR data is too long 
+matrix len=2 nrow=- ncol=0 byrow=TRUE 	|		|  	| ERROR data is too long 
+matrix len=2 nrow=- ncol=1 byrow=FALSE 	| 2x1 	|  	|
+matrix len=2 nrow=- ncol=1 byrow=TRUE 	| 2x1 	|  	|
+matrix len=2 nrow=- ncol=2 byrow=FALSE 	| 1x2 	|  	|
+matrix len=2 nrow=- ncol=2 byrow=TRUE 	| 1x2 	|  	|
+matrix len=2 nrow=- ncol=3 byrow=FALSE 	| 1x3 	| data length [2] is not a sub-multiple or multiple of the number of columns [3] 	|
+matrix len=2 nrow=- ncol=3 byrow=TRUE 	| 1x3 	| data length [2] is not a sub-multiple or multiple of the number of columns [3] 	|
+matrix len=2 nrow=- ncol=4 byrow=FALSE 	| 1x4 	|  	|
+matrix len=2 nrow=- ncol=4 byrow=TRUE 	| 1x4 	|  	|
+matrix len=2 nrow=0 ncol=- byrow=FALSE 	|		|  	| ERROR data is too long 
+matrix len=2 nrow=0 ncol=- byrow=TRUE 	|		|  	| ERROR data is too long 
+matrix len=2 nrow=0 ncol=0 byrow=FALSE 	| 0x0 	| non-empty data for zero-extent matrix 	|
+matrix len=2 nrow=0 ncol=0 byrow=TRUE 	| 0x0 	| non-empty data for zero-extent matrix 	|
+matrix len=2 nrow=0 ncol=1 byrow=FALSE 	| 0x1 	| non-empty data for zero-extent matrix 	|
+matrix len=2 nrow=0 ncol=1 byrow=TRUE 	| 0x1 	| non-empty data for zero-extent matrix 	|
+matrix len=2 nrow=0 ncol=2 byrow=FALSE 	| 0x2 	| non-empty data for zero-extent matrix 	|
+matrix len=2 nrow=0 ncol=2 byrow=TRUE 	| 0x2 	| non-empty data for zero-extent matrix 	|
+matrix len=2 nrow=0 ncol=3 byrow=FALSE 	| 0x3 	| non-empty data for zero-extent matrix 	|
+matrix len=2 nrow=0 ncol=3 byrow=TRUE 	| 0x3 	| non-empty data for zero-extent matrix 	|
+matrix len=2 nrow=0 ncol=4 byrow=FALSE 	| 0x4 	| non-empty data for zero-extent matrix 	|
+matrix len=2 nrow=0 ncol=4 byrow=TRUE 	| 0x4 	| non-empty data for zero-extent matrix 	|
+matrix len=2 nrow=1 ncol=- byrow=FALSE 	| 1x2 	|  	|
+matrix len=2 nrow=1 ncol=- byrow=TRUE 	| 1x2 	|  	|
+matrix len=2 nrow=1 ncol=0 byrow=FALSE 	| 1x0 	| non-empty data for zero-extent matrix 	|
+matrix len=2 nrow=1 ncol=0 byrow=TRUE 	| 1x0 	| non-empty data for zero-extent matrix 	|
+matrix len=2 nrow=1 ncol=1 byrow=FALSE 	| 1x1 	| data length differs from size of matrix: [2 != 1 x 1] 	|
+matrix len=2 nrow=1 ncol=1 byrow=TRUE 	| 1x1 	| data length differs from size of matrix: [2 != 1 x 1] 	|
+matrix len=2 nrow=1 ncol=2 byrow=FALSE 	| 1x2 	|  	|
+matrix len=2 nrow=1 ncol=2 byrow=TRUE 	| 1x2 	|  	|
+matrix len=2 nrow=1 ncol=3 byrow=FALSE 	| 1x3 	| data length [2] is not a sub-multiple or multiple of the number of columns [3] 	|
+matrix len=2 nrow=1 ncol=3 byrow=TRUE 	| 1x3 	| data length [2] is not a sub-multiple or multiple of the number of columns [3] 	|
+matrix len=2 nrow=1 ncol=4 byrow=FALSE 	| 1x4 	|  	|
+matrix len=2 nrow=1 ncol=4 byrow=TRUE 	| 1x4 	|  	|
+matrix len=2 nrow=2 ncol=- byrow=FALSE 	| 2x1 	|  	|
+matrix len=2 nrow=2 ncol=- byrow=TRUE 	| 2x1 	|  	|
+matrix len=2 nrow=2 ncol=0 byrow=FALSE 	| 2x0 	| non-empty data for zero-extent matrix 	|
+matrix len=2 nrow=2 ncol=0 byrow=TRUE 	| 2x0 	| non-empty data for zero-extent matrix 	|
+matrix len=2 nrow=2 ncol=1 byrow=FALSE 	| 2x1 	|  	|
+matrix len=2 nrow=2 ncol=1 byrow=TRUE 	| 2x1 	|  	|
+matrix len=2 nrow=2 ncol=2 byrow=FALSE 	| 2x2 	|  	|
+matrix len=2 nrow=2 ncol=2 byrow=TRUE 	| 2x2 	|  	|
+matrix len=2 nrow=2 ncol=3 byrow=FALSE 	| 2x3 	|  	|
+matrix len=2 nrow=2 ncol=3 byrow=TRUE 	| 2x3 	|  	|
+matrix len=2 nrow=2 ncol=4 byrow=FALSE 	| 2x4 	|  	|
+matrix len=2 nrow=2 ncol=4 byrow=TRUE 	| 2x4 	|  	|
+matrix len=2 nrow=2.7 ncol=- byrow=FALSE 	| 2x1 	|  	|
+matrix len=2 nrow=2.7 ncol=- byrow=TRUE 	| 2x1 	|  	|
+matrix len=2 nrow=2.7 ncol=0 byrow=FALSE 	| 2x0 	| non-empty data for zero-extent matrix 	|
+matrix len=2 nrow=2.7 ncol=0 byrow=TRUE 	| 2x0 	| non-empty data for zero-extent matrix 	|
+matrix len=2 nrow=2.7 ncol=1 byrow=FALSE 	| 2x1 	|  	|
+matrix len=2 nrow=2.7 ncol=1 byrow=TRUE 	| 2x1 	|  	|
+matrix len=2 nrow=2.7 ncol=2 byrow=FALSE 	| 2x2 	|  	|
+matrix len=2 nrow=2.7 ncol=2 byrow=TRUE 	| 2x2 	|  	|
+matrix len=2 nrow=2.7 ncol=3 byrow=FALSE 	| 2x3 	|  	|
+matrix len=2 nrow=2.7 ncol=3 byrow=TRUE 	| 2x3 	|  	|
+matrix len=2 nrow=2.7 ncol=4 byrow=FALSE 	| 2x4 	|  	|
+matrix len=2 nrow=2.7 ncol=4 byrow=TRUE 	| 2x4 	|  	|
+matrix len=2 nrow=3 ncol=- byrow=FALSE 	| 3x1 	| data length [2] is not a sub-multiple or multiple of the number of rows [3] 	|
+matrix len=2 nrow=3 ncol=- byrow=TRUE 	| 3x1 	| data length [2] is not a sub-multiple or multiple of the number of rows [3] 	|
+matrix len=2 nrow=3 ncol=0 byrow=FALSE 	| 3x0 	| non-empty data for zero-extent matrix 	|
+matrix len=2 nrow=3 ncol=0 byrow=TRUE 	| 3x0 	| non-empty data for zero-extent matrix 	|
+matrix len=2 nrow=3 ncol=1 byrow=FALSE 	| 3x1 	| data length [2] is not a sub-multiple or multiple of the number of rows [3] 	|
+matrix len=2 nrow=3 ncol=1 byrow=TRUE 	| 3x1 	| data length [2] is not a sub-multiple or multiple of the number of rows [3] 	|
+matrix len=2 nrow=3 ncol=2 byrow=FALSE 	| 3x2 	|  	|
+matrix len=2 nrow=3 ncol=2 byrow=TRUE 	| 3x2 	|  	|
+matrix len=2 nrow=3 ncol=3 byrow=FALSE 	| 3x3 	| data length [2] is not a sub-multiple or multiple of the number of rows [3] 	|
+matrix len=2 nrow=3 ncol=3 byrow=TRUE 	| 3x3 	| data length [2] is not a sub-multiple or multiple of the number of rows [3] 	|
+matrix len=2 nrow=3 ncol=4 byrow=FALSE 	| 3x4 	|  	|
+matrix len=2 nrow=3 ncol=4 byrow=TRUE 	| 3x4 	|  	|
+matrix len=2 nrow=4 ncol=- byrow=FALSE 	| 4x1 	|  	|
+matrix len=2 nrow=4 ncol=- byrow=TRUE 	| 4x1 	|  	|
+matrix len=2 nrow=4 ncol=0 byrow=FALSE 	| 4x0 	| non-empty data for zero-extent matrix 	|
+matrix len=2 nrow=4 ncol=0 byrow=TRUE 	| 4x0 	| non-empty data for zero-extent matrix 	|
+matrix len=2 nrow=4 ncol=1 byrow=FALSE 	| 4x1 	|  	|
+matrix len=2 nrow=4 ncol=1 byrow=TRUE 	| 4x1 	|  	|
+matrix len=2 nrow=4 ncol=2 byrow=FALSE 	| 4x2 	|  	|
+matrix len=2 nrow=4 ncol=2 byrow=TRUE 	| 4x2 	|  	|
+matrix len=2 nrow=4 ncol=3 byrow=FALSE 	| 4x3 	|  	|
+matrix len=2 nrow=4 ncol=3 byrow=TRUE 	| 4x3 	|  	|
+matrix len=2 nrow=4 ncol=4 byrow=FALSE 	| 4x4 	|  	|
+matrix len=2 nrow=4 ncol=4 byrow=TRUE 	| 4x4 	|  	|
+matrix len=3 nrow=- ncol=- byrow=FALSE 	| 3x1 	|  	|
+matrix len=3 nrow=- ncol=- byrow=TRUE 	| 3x1 	|  	|
+matrix len=3 nrow=- ncol=0 byrow=FALSE 	|		|  	| ERROR data is too long 
+matrix len=3 nrow=- ncol=0 byrow=TRUE 	|		|  	| ERROR data is too long 
+matrix len=3 nrow=- ncol=1 byrow=FALSE 	| 3x1 	|  	|
+matrix len=3 nrow=- ncol=1 byrow=TRUE 	| 3x1 	|  	|
+matrix len=3 nrow=- ncol=2 byrow=FALSE 	| 2x2 	| data length [3] is not a sub-multiple or multiple of the number of rows [2] 	|
+matrix len=3 nrow=- ncol=2 byrow=TRUE 	| 2x2 	| data length [3] is not a sub-multiple or multiple of the number of rows [2] 	|
+matrix len=3 nrow=- ncol=3 byrow=FALSE 	| 1x3 	|  	|
+matrix len=3 nrow=- ncol=3 byrow=TRUE 	| 1x3 	|  	|
+matrix len=3 nrow=- ncol=4 byrow=FALSE 	| 1x4 	| data length [3] is not a sub-multiple or multiple of the number of columns [4] 	|
+matrix len=3 nrow=- ncol=4 byrow=TRUE 	| 1x4 	| data length [3] is not a sub-multiple or multiple of the number of columns [4] 	|
+matrix len=3 nrow=0 ncol=- byrow=FALSE 	|		|  	| ERROR data is too long 
+matrix len=3 nrow=0 ncol=- byrow=TRUE 	|		|  	| ERROR data is too long 
+matrix len=3 nrow=0 ncol=0 byrow=FALSE 	| 0x0 	| non-empty data for zero-extent matrix 	|
+matrix len=3 nrow=0 ncol=0 byrow=TRUE 	| 0x0 	| non-empty data for zero-extent matrix 	|
+matrix len=3 nrow=0 ncol=1 byrow=FALSE 	| 0x1 	| non-empty data for zero-extent matrix 	|
+matrix len=3 nrow=0 ncol=1 byrow=TRUE 	| 0x1 	| non-empty data for zero-extent matrix 	|
+matrix len=3 nrow=0 ncol=2 byrow=FALSE 	| 0x2 	| non-empty data for zero-extent matrix 	|
+matrix len=3 nrow=0 ncol=2 byrow=TRUE 	| 0x2 	| non-empty data for zero-extent matrix 	|
+matrix len=3 nrow=0 ncol=3 byrow=FALSE 	| 0x3 	| non-empty data for zero-extent matrix 	|
+matrix len=3 nrow=0 ncol=3 byrow=TRUE 	| 0x3 	| non-empty data for zero-extent matrix 	|
+matrix len=3 nrow=0 ncol=4 byrow=FALSE 	| 0x4 	| non-empty data for zero-extent matrix 	|
+matrix len=3 nrow=0 ncol=4 byrow=TRUE 	| 0x4 	| non-empty data for zero-extent matrix 	|
+matrix len=3 nrow=1 ncol=- byrow=FALSE 	| 1x3 	|  	|
+matrix len=3 nrow=1 ncol=- byrow=TRUE 	| 1x3 	|  	|
+matrix len=3 nrow=1 ncol=0 byrow=FALSE 	| 1x0 	| non-empty data for zero-extent matrix 	|
+matrix len=3 nrow=1 ncol=0 byrow=TRUE 	| 1x0 	| non-empty data for zero-extent matrix 	|
+matrix len=3 nrow=1 ncol=1 byrow=FALSE 	| 1x1 	| data length differs from size of matrix: [3 != 1 x 1] 	|
+matrix len=3 nrow=1 ncol=1 byrow=TRUE 	| 1x1 	| data length differs from size of matrix: [3 != 1 x 1] 	|
+matrix len=3 nrow=1 ncol=2 byrow=FALSE 	| 1x2 	| data length [3] is not a sub-multiple or multiple of the number of columns [2] 	|
+matrix len=3 nrow=1 ncol=2 byrow=TRUE 	| 1x2 	| data length [3] is not a sub-multiple or multiple of the number of columns [2] 	|
+matrix len=3 nrow=1 ncol=3 byrow=FALSE 	| 1x3 	|  	|
+matrix len=3 nrow=1 ncol=3 byrow=TRUE 	| 1x3 	|  	|
+matrix len=3 nrow=1 ncol=4 byrow=FALSE 	| 1x4 	| data length [3] is not a sub-multiple or multiple of the number of columns [4] 	|
+matrix len=3 nrow=1 ncol=4 byrow=TRUE 	| 1x4 	| data length [3] is not a sub-multiple or multiple of the number of columns [4] 	|
+matrix len=3 nrow=2 ncol=- byrow=FALSE 	| 2x2 	| data length [3] is not a sub-multiple or multiple of the number of rows [2] 	|
+matrix len=3 nrow=2 ncol=- byrow=TRUE 	| 2x2 	| data length [3] is not a sub-multiple or multiple of the number of rows [2] 	|
+matrix len=3 nrow=2 ncol=0 byrow=FALSE 	| 2x0 	| non-empty data for zero-extent matrix 	|
+matrix len=3 nrow=2 ncol=0 byrow=TRUE 	| 2x0 	| non-empty data for zero-extent matrix 	|
+matrix len=3 nrow=2 ncol=1 byrow=FALSE 	| 2x1 	| data length [3] is not a sub-multiple or multiple of the number of rows [2] 	|
+matrix len=3 nrow=2 ncol=1 byrow=TRUE 	| 2x1 	| data length [3] is not a sub-multiple or multiple of the number of rows [2] 	|
+matrix len=3 nrow=2 ncol=2 byrow=FALSE 	| 2x2 	| data length [3] is not a sub-multiple or multiple of the number of rows [2] 	|
+matrix len=3 nrow=2 ncol=2 byrow=TRUE 	| 2x2 	| data length [3] is not a sub-multiple or multiple of the number of rows [2] 	|
+matrix len=3 nrow=2 ncol=3 byrow=FALSE 	| 2x3 	|  	|
+matrix len=3 nrow=2 ncol=3 byrow=TRUE 	| 2x3 	|  	|
+matrix len=3 nrow=2 ncol=4 byrow=FALSE 	| 2x4 	| data length [3] is not a sub-multiple or multiple of the number of rows [2] 	|
+matrix len=3 nrow=2 ncol=4 byrow=TRUE 	| 2x4 	| data length [3] is not a sub-multiple or multiple of the number of rows [2] 	|
+matrix len=3 nrow=2.7 ncol=- byrow=FALSE 	| 2x2 	| data length [3] is not a sub-multiple or multiple of the number of rows [2] 	|
+matrix len=3 nrow=2.7 ncol=- byrow=TRUE 	| 2x2 	| data length [3] is not a sub-multiple or multiple of the number of rows [2] 	|
+matrix len=3 nrow=2.7 ncol=0 byrow=FALSE 	| 2x0 	| non-empty data for zero-extent matrix 	|
+matrix len=3 nrow=2.7 ncol=0 byrow=TRUE 	| 2x0 	| non-empty data for zero-extent matrix 	|
+matrix len=3 nrow=2.7 ncol=1 byrow=FALSE 	| 2x1 	| data length [3] is not a sub-multiple or multiple of the number of rows [2] 	|
+matrix len=3 nrow=2.7 ncol=1 byrow=TRUE 	| 2x1 	| data length [3] is not a sub-multiple or multiple of the number of rows [2] 	|
+matrix len=3 nrow=2.7 ncol=2 byrow=FALSE 	| 2x2 	| data length [3] is not a sub-multiple or multiple of the number of rows [2] 	|
+matrix len=3 nrow=2.7 ncol=2 byrow=TRUE 	| 2x2 	| data length [3] is not a sub-multiple or multiple of the number of rows [2] 	|
+matrix len=3 nrow=2.7 ncol=3 byrow=FALSE 	| 2x3 	|  	|
+matrix len=3 nrow=2.7 ncol=3 byrow=TRUE 	| 2x3 	|  	|
+matrix len=3 nrow=2.7 ncol=4 byrow=FALSE 	| 2x4 	| data length [3] is not a sub-multiple or multiple of the number of rows [2] 	|
+matrix len=3 nrow=2.7 ncol=4 byrow=TRUE 	| 2x4 	| data length [3] is not a sub-multiple or multiple of the number of rows [2] 	|
+matrix len=3 nrow=3 ncol=- byrow=FALSE 	| 3x1 	|  	|
+matrix len=3 nrow=3 ncol=- byrow=TRUE 	| 3x1 	|  	|
+matrix len=3 nrow=3 ncol=0 byrow=FALSE 	| 3x0 	| non-empty data for zero-extent matrix 	|
+matrix len=3 nrow=3 ncol=0 byrow=TRUE 	| 3x0 	| non-empty data for zero-extent matrix 	|
+matrix len=3 nrow=3 ncol=1 byrow=FALSE 	| 3x1 	|  	|
+matrix len=3 nrow=3 ncol=1 byrow=TRUE 	| 3x1 	|  	|
+matrix len=3 nrow=3 ncol=2 byrow=FALSE 	| 3x2 	|  	|
+matrix len=3 nrow=3 ncol=2 byrow=TRUE 	| 3x2 	|  	|
+matrix len=3 nrow=3 ncol=3 byrow=FALSE 	| 3x3 	|  	|
+matrix len=3 nrow=3 ncol=3 byrow=TRUE 	| 3x3 	|  	|
+matrix len=3 nrow=3 ncol=4 byrow=FALSE 	| 3x4 	|  	|
+matrix len=3 nrow=3 ncol=4 byrow=TRUE 	| 3x4 	|  	|
+matrix len=3 nrow=4 ncol=- byrow=FALSE 	| 4x1 	| data length [3] is not a sub-multiple or multiple of the number of rows [4] 	|
+matrix len=3 nrow=4 ncol=- byrow=TRUE 	| 4x1 	| data length [3] is not a sub-multiple or multiple of the number of rows [4] 	|
+matrix len=3 nrow=4 ncol=0 byrow=FALSE 	| 4x0 	| non-empty data for zero-extent matrix 	|
+matrix len=3 nrow=4 ncol=0 byrow=TRUE 	| 4x0 	| non-empty data for zero-extent matrix 	|
+matrix len=3 nrow=4 ncol=1 byrow=FALSE 	| 4x1 	| data length [3] is not a sub-multiple or multiple of the number of rows [4] 	|
+matrix len=3 nrow=4 ncol=1 byrow=TRUE 	| 4x1 	| data length [3] is not a sub-multiple or multiple of the number of rows [4] 	|
+matrix len=3 nrow=4 ncol=2 byrow=FALSE 	| 4x2 	| data length [3] is not a sub-multiple or multiple of the number of rows [4] 	|
+matrix len=3 nrow=4 ncol=2 byrow=TRUE 	| 4x2 	| data length [3] is not a sub-multiple or multiple of the number of rows [4] 	|
+matrix len=3 nrow=4 ncol=3 byrow=FALSE 	| 4x3 	|  	|
+matrix len=3 nrow=4 ncol=3 byrow=TRUE 	| 4x3 	|  	|
+matrix len=3 nrow=4 ncol=4 byrow=FALSE 	| 4x4 	| data length [3] is not a sub-multiple or multiple of the number of rows [4] 	|
+matrix len=3 nrow=4 ncol=4 byrow=TRUE 	| 4x4 	| data length [3] is not a sub-multiple or multiple of the number of rows [4] 	|
+matrix len=4 nrow=- ncol=- byrow=FALSE 	| 4x1 	|  	|
+matrix len=4 nrow=- ncol=- byrow=TRUE 	| 4x1 	|  	|
+matrix len=4 nrow=- ncol=0 byrow=FALSE 	|		|  	| ERROR data is too long 
+matrix len=4 nrow=- ncol=0 byrow=TRUE 	|		|  	| ERROR data is too long 
+matrix len=4 nrow=- ncol=1 byrow=FALSE 	| 4x1 	|  	|
+matrix len=4 nrow=- ncol=1 byrow=TRUE 	| 4x1 	|  	|
+matrix len=4 nrow=- ncol=2 byrow=FALSE 	| 2x2 	|  	|
+matrix len=4 nrow=- ncol=2 byrow=TRUE 	| 2x2 	|  	|
+matrix len=4 nrow=- ncol=3 byrow=FALSE 	| 2x3 	| data length [4] is not a sub-multiple or multiple of the number of columns [3] 	|
+matrix len=4 nrow=- ncol=3 byrow=TRUE 	| 2x3 	| data length [4] is not a sub-multiple or multiple of the number of columns [3] 	|
+matrix len=4 nrow=- ncol=4 byrow=FALSE 	| 1x4 	|  	|
+matrix len=4 nrow=- ncol=4 byrow=TRUE 	| 1x4 	|  	|
+matrix len=4 nrow=0 ncol=- byrow=FALSE 	|		|  	| ERROR data is too long 
+matrix len=4 nrow=0 ncol=- byrow=TRUE 	|		|  	| ERROR data is too long 
+matrix len=4 nrow=0 ncol=0 byrow=FALSE 	| 0x0 	| non-empty data for zero-extent matrix 	|
+matrix len=4 nrow=0 ncol=0 byrow=TRUE 	| 0x0 	| non-empty data for zero-extent matrix 	|
+matrix len=4 nrow=0 ncol=1 byrow=FALSE 	| 0x1 	| non-empty data for zero-extent matrix 	|
+matrix len=4 nrow=0 ncol=1 byrow=TRUE 	| 0x1 	| non-empty data for zero-extent matrix 	|
+matrix len=4 nrow=0 ncol=2 byrow=FALSE 	| 0x2 	| non-empty data for zero-extent matrix 	|
+matrix len=4 nrow=0 ncol=2 byrow=TRUE 	| 0x2 	| non-empty data for zero-extent matrix 	|
+matrix len=4 nrow=0 ncol=3 byrow=FALSE 	| 0x3 	| non-empty data for zero-extent matrix 	|
+matrix len=4 nrow=0 ncol=3 byrow=TRUE 	| 0x3 	| non-empty data for zero-extent matrix 	|
+matrix len=4 nrow=0 ncol=4 byrow=FALSE 	| 0x4 	| non-empty data for zero-extent matrix 	|
+matrix len=4 nrow=0 ncol=4 byrow=TRUE 	| 0x4 	| non-empty data for zero-extent matrix 	|
+matrix len=4 nrow=1 ncol=- byrow=FALSE 	| 1x4 	|  	|
+matrix len=4 nrow=1 ncol=- byrow=TRUE 	| 1x4 	|  	|
+matrix len=4 nrow=1 ncol=0 byrow=FALSE 	| 1x0 	| non-empty data for zero-extent matrix 	|
+matrix len=4 nrow=1 ncol=0 byrow=TRUE 	| 1x0 	| non-empty data for zero-extent matrix 	|
+matrix len=4 nrow=1 ncol=1 byrow=FALSE 	| 1x1 	| data length differs from size of matrix: [4 != 1 x 1] 	|
+matrix len=4 nrow=1 ncol=1 byrow=TRUE 	| 1x1 	| data length differs from size of matrix: [4 != 1 x 1] 	|
+matrix len=4 nrow=1 ncol=2 byrow=FALSE 	| 1x2 	| data length differs from size of matrix: [4 != 1 x 2] 	|
+matrix len=4 nrow=1 ncol=2 byrow=TRUE 	| 1x2 	| data length differs from size of matrix: [4 != 1 x 2] 	|
+matrix len=4 nrow=1 ncol=3 byrow=FALSE 	| 1x3 	| data length [4] is not a sub-multiple or multiple of the number of columns [3] 	|
+matrix len=4 nrow=1 ncol=3 byrow=TRUE 	| 1x3 	| data length [4] is not a sub-multiple or multiple of the number of columns [3] 	|
+matrix len=4 nrow=1 ncol=4 byrow=FALSE 	| 1x4 	|  	|
+matrix len=4 nrow=1 ncol=4 byrow=TRUE 	| 1x4 	|  	|
+matrix len=4 nrow=2 ncol=- byrow=FALSE 	| 2x2 	|  	|
+matrix len=4 nrow=2 ncol=- byrow=TRUE 	| 2x2 	|  	|
+matrix len=4 nrow=2 ncol=0 byrow=FALSE 	| 2x0 	| non-empty data for zero-extent matrix 	|
+matrix len=4 nrow=2 ncol=0 byrow=TRUE 	| 2x0 	| non-empty data for zero-extent matrix 	|
+matrix len=4 nrow=2 ncol=1 byrow=FALSE 	| 2x1 	| data length differs from size of matrix: [4 != 2 x 1] 	|
+matrix len=4 nrow=2 ncol=1 byrow=TRUE 	| 2x1 	| data length differs from size of matrix: [4 != 2 x 1] 	|
+matrix len=4 nrow=2 ncol=2 byrow=FALSE 	| 2x2 	|  	|
+matrix len=4 nrow=2 ncol=2 byrow=TRUE 	| 2x2 	|  	|
+matrix len=4 nrow=2 ncol=3 byrow=FALSE 	| 2x3 	| data length [4] is not a sub-multiple or multiple of the number of columns [3] 	|
+matrix len=4 nrow=2 ncol=3 byrow=TRUE 	| 2x3 	| data length [4] is not a sub-multiple or multiple of the number of columns [3] 	|
+matrix len=4 nrow=2 ncol=4 byrow=FALSE 	| 2x4 	|  	|
+matrix len=4 nrow=2 ncol=4 byrow=TRUE 	| 2x4 	|  	|
+matrix len=4 nrow=2.7 ncol=- byrow=FALSE 	| 2x2 	|  	|
+matrix len=4 nrow=2.7 ncol=- byrow=TRUE 	| 2x2 	|  	|
+matrix len=4 nrow=2.7 ncol=0 byrow=FALSE 	| 2x0 	| non-empty data for zero-extent matrix 	|
+matrix len=4 nrow=2.7 ncol=0 byrow=TRUE 	| 2x0 	| non-empty data for zero-extent matrix 	|
+matrix len=4 nrow=2.7 ncol=1 byrow=FALSE 	| 2x1 	| data length differs from size of matrix: [4 != 2 x 1] 	|
+matrix len=4 nrow=2.7 ncol=1 byrow=TRUE 	| 2x1 	| data length differs from size of matrix: [4 != 2 x 1] 	|
+matrix len=4 nrow=2.7 ncol=2 byrow=FALSE 	| 2x2 	|  	|
+matrix len=4 nrow=2.7 ncol=2 byrow=TRUE 	| 2x2 	|  	|
+matrix len=4 nrow=2.7 ncol=3 byrow=FALSE 	| 2x3 	| data length [4] is not a sub-multiple or multiple of the number of columns [3] 	|
+matrix len=4 nrow=2.7 ncol=3 byrow=TRUE 	| 2x3 	| data length [4] is not a sub-multiple or multiple of the number of columns [3] 	|
+matrix len=4 nrow=2.7 ncol=4 byrow=FALSE 	| 2x4 	|  	|
+matrix len=4 nrow=2.7 ncol=4 byrow=TRUE 	| 2x4 	|  	|
+matrix len=4 nrow=3 ncol=- byrow=FALSE 	| 3x2 	| data length [4] is not a sub-multiple or multiple of the number of rows [3] 	|
+matrix len=4 nrow=3 ncol=- byrow=TRUE 	| 3x2 	| data length [4] is not a sub-multiple or multiple of the number of rows [3] 	|
+matrix len=4 nrow=3 ncol=0 byrow=FALSE 	| 3x0 	| non-empty data for zero-extent matrix 	|
+matrix len=4 nrow=3 ncol=0 byrow=TRUE 	| 3x0 	| non-empty data for zero-extent matrix 	|
+matrix len=4 nrow=3 ncol=1 byrow=FALSE 	| 3x1 	| data length [4] is not a sub-multiple or multiple of the number of rows [3] 	|
+matrix len=4 nrow=3 ncol=1 byrow=TRUE 	| 3x1 	| data length [4] is not a sub-multiple or multiple of the number of rows [3] 	|
+matrix len=4 nrow=3 ncol=2 byrow=FALSE 	| 3x2 	| data length [4] is not a sub-multiple or multiple of the number of rows [3] 	|
+matrix len=4 nrow=3 ncol=2 byrow=TRUE 	| 3x2 	| data length [4] is not a sub-multiple or multiple of the number of rows [3] 	|
+matrix len=4 nrow=3 ncol=3 byrow=FALSE 	| 3x3 	| data length [4] is not a sub-multiple or multiple of the number of rows [3] 	|
+matrix len=4 nrow=3 ncol=3 byrow=TRUE 	| 3x3 	| data length [4] is not a sub-multiple or multiple of the number of rows [3] 	|
+matrix len=4 nrow=3 ncol=4 byrow=FALSE 	| 3x4 	|  	|
+matrix len=4 nrow=3 ncol=4 byrow=TRUE 	| 3x4 	|  	|
+matrix len=4 nrow=4 ncol=- byrow=FALSE 	| 4x1 	|  	|
+matrix len=4 nrow=4 ncol=- byrow=TRUE 	| 4x1 	|  	|
+matrix len=4 nrow=4 ncol=0 byrow=FALSE 	| 4x0 	| non-empty data for zero-extent matrix 	|
+matrix len=4 nrow=4 ncol=0 byrow=TRUE 	| 4x0 	| non-empty data for zero-extent matrix 	|
+matrix len=4 nrow=4 ncol=1 byrow=FALSE 	| 4x1 	|  	|
+matrix len=4 nrow=4 ncol=1 byrow=TRUE 	| 4x1 	|  	|
+matrix len=4 nrow=4 ncol=2 byrow=FALSE 	| 4x2 	|  	|
+matrix len=4 nrow=4 ncol=2 byrow=TRUE 	| 4x2 	|  	|
+matrix len=4 nrow=4 ncol=3 byrow=FALSE 	| 4x3 	|  	|
+matrix len=4 nrow=4 ncol=3 byrow=TRUE 	| 4x3 	|  	|
+matrix len=4 nrow=4 ncol=4 byrow=FALSE 	| 4x4 	|  	|
+matrix len=4 nrow=4 ncol=4 byrow=TRUE 	| 4x4 	|  	|
+matrix len=5 nrow=- ncol=- byrow=FALSE 	| 5x1 	|  	|
+matrix len=5 nrow=- ncol=- byrow=TRUE 	| 5x1 	|  	|
+matrix len=5 nrow=- ncol=0 byrow=FALSE 	|		|  	| ERROR data is too long 
+matrix len=5 nrow=- ncol=0 byrow=TRUE 	|		|  	| ERROR data is too long 
+matrix len=5 nrow=- ncol=1 byrow=FALSE 	| 5x1 	|  	|
+matrix len=5 nrow=- ncol=1 byrow=TRUE 	| 5x1 	|  	|
+matrix len=5 nrow=- ncol=2 byrow=FALSE 	| 3x2 	| data length [5] is not a sub-multiple or multiple of the number of rows [3] 	|
+matrix len=5 nrow=- ncol=2 byrow=TRUE 	| 3x2 	| data length [5] is not a sub-multiple or multiple of the number of rows [3] 	|
+matrix len=5 nrow=- ncol=3 byrow=FALSE 	| 2x3 	| data length [5] is not a sub-multiple or multiple of the number of rows [2] 	|
+matrix len=5 nrow=- ncol=3 byrow=TRUE 	| 2x3 	| data length [5] is not a sub-multiple or multiple of the number of rows [2] 	|
+matrix len=5 nrow=- ncol=4 byrow=FALSE 	| 2x4 	| data length [5] is not a sub-multiple or multiple of the number of rows [2] 	|
+matrix len=5 nrow=- ncol=4 byrow=TRUE 	| 2x4 	| data length [5] is not a sub-multiple or multiple of the number of rows [2] 	|
+matrix len=5 nrow=0 ncol=- byrow=FALSE 	|		|  	| ERROR data is too long 
+matrix len=5 nrow=0 ncol=- byrow=TRUE 	|		|  	| ERROR data is too long 
+matrix len=5 nrow=0 ncol=0 byrow=FALSE 	| 0x0 	| non-empty data for zero-extent matrix 	|
+matrix len=5 nrow=0 ncol=0 byrow=TRUE 	| 0x0 	| non-empty data for zero-extent matrix 	|
+matrix len=5 nrow=0 ncol=1 byrow=FALSE 	| 0x1 	| non-empty data for zero-extent matrix 	|
+matrix len=5 nrow=0 ncol=1 byrow=TRUE 	| 0x1 	| non-empty data for zero-extent matrix 	|
+matrix len=5 nrow=0 ncol=2 byrow=FALSE 	| 0x2 	| non-empty data for zero-extent matrix 	|
+matrix len=5 nrow=0 ncol=2 byrow=TRUE 	| 0x2 	| non-empty data for zero-extent matrix 	|
+matrix len=5 nrow=0 ncol=3 byrow=FALSE 	| 0x3 	| non-empty data for zero-extent matrix 	|
+matrix len=5 nrow=0 ncol=3 byrow=TRUE 	| 0x3 	| non-empty data for zero-extent matrix 	|
+matrix len=5 nrow=0 ncol=4 byrow=FALSE 	| 0x4 	| non-empty data for zero-extent matrix 	|
+matrix len=5 nrow=0 ncol=4 byrow=TRUE 	| 0x4 	| non-empty data for zero-extent matrix 	|
+matrix len=5 nrow=1 ncol=- byrow=FALSE 	| 1x5 	|  	|
+matrix len=5 nrow=1 ncol=- byrow=TRUE 	| 1x5 	|  	|
+matrix len=5 nrow=1 ncol=0 byrow=FALSE 	| 1x0 	| non-empty data for zero-extent matrix 	|
+matrix len=5 nrow=1 ncol=0 byrow=TRUE 	| 1x0 	| non-empty data for zero-extent matrix 	|
+matrix len=5 nrow=1 ncol=1 byrow=FALSE 	| 1x1 	| data length differs from size of matrix: [5 != 1 x 1] 	|
+matrix len=5 nrow=1 ncol=1 byrow=TRUE 	| 1x1 	| data length differs from size of matrix: [5 != 1 x 1] 	|
+matrix len=5 nrow=1 ncol=2 byrow=FALSE 	| 1x2 	| data length [5] is not a sub-multiple or multiple of the number of columns [2] 	|
+matrix len=5 nrow=1 ncol=2 byrow=TRUE 	| 1x2 	| data length [5] is not a sub-multiple or multiple of the number of columns [2] 	|
+matrix len=5 nrow=1 ncol=3 byrow=FALSE 	| 1x3 	| data length [5] is not a sub-multiple or multiple of the number of columns [3] 	|
+matrix len=5 nrow=1 ncol=3 byrow=TRUE 	| 1x3 	| data length [5] is not a sub-multiple or multiple of the number of columns [3] 	|
+matrix len=5 nrow=1 ncol=4 byrow=FALSE 	| 1x4 	| data length [5] is not a sub-multiple or multiple of the number of columns [4] 	|
+matrix len=5 nrow=1 ncol=4 byrow=TRUE 	| 1x4 	| data length [5] is not a sub-multiple or multiple of the number of columns [4] 	|
+matrix len=5 nrow=2 ncol=- byrow=FALSE 	| 2x3 	| data length [5] is not a sub-multiple or multiple of the number of rows [2] 	|
+matrix len=5 nrow=2 ncol=- byrow=TRUE 	| 2x3 	| data length [5] is not a sub-multiple or multiple of the number of rows [2] 	|
+matrix len=5 nrow=2 ncol=0 byrow=FALSE 	| 2x0 	| non-empty data for zero-extent matrix 	|
+matrix len=5 nrow=2 ncol=0 byrow=TRUE 	| 2x0 	| non-empty data for zero-extent matrix 	|
+matrix len=5 nrow=2 ncol=1 byrow=FALSE 	| 2x1 	| data length [5] is not a sub-multiple or multiple of the number of rows [2] 	|
+matrix len=5 nrow=2 ncol=1 byrow=TRUE 	| 2x1 	| data length [5] is not a sub-multiple or multiple of the number of rows [2] 	|
+matrix len=5 nrow=2 ncol=2 byrow=FALSE 	| 2x2 	| data length [5] is not a sub-multiple or multiple of the number of rows [2] 	|
+matrix len=5 nrow=2 ncol=2 byrow=TRUE 	| 2x2 	| data length [5] is not a sub-multiple or multiple of the number of rows [2] 	|
+matrix len=5 nrow=2 ncol=3 byrow=FALSE 	| 2x3 	| data length [5] is not a sub-multiple or multiple of the number of rows [2] 	|
+matrix len=5 nrow=2 ncol=3 byrow=TRUE 	| 2x3 	| data length [5] is not a sub-multiple or multiple of the number of rows [2] 	|
+matrix len=5 nrow=2 ncol=4 byrow=FALSE 	| 2x4 	| data length [5] is not a sub-multiple or multiple of the number of rows [2] 	|
+matrix len=5 nrow=2 ncol=4 byrow=TRUE 	| 2x4 	| data length [5] is not a sub-multiple or multiple of the number of rows [2] 	|
+matrix len=5 nrow=2.7 ncol=- byrow=FALSE 	| 2x3 	| data length [5] is not a sub-multiple or multiple of the number of rows [2] 	|
+matrix len=5 nrow=2.7 ncol=- byrow=TRUE 	| 2x3 	| data length [5] is not a sub-multiple or multiple of the number of rows [2] 	|
+matrix len=5 nrow=2.7 ncol=0 byrow=FALSE 	| 2x0 	| non-empty data for zero-extent matrix 	|
+matrix len=5 nrow=2.7 ncol=0 byrow=TRUE 	| 2x0 	| non-empty data for zero-extent matrix 	|
+matrix len=5 nrow=2.7 ncol=1 byrow=FALSE 	| 2x1 	| data length [5] is not a sub-multiple or multiple of the number of rows [2] 	|
+matrix len=5 nrow=2.7 ncol=1 byrow=TRUE 	| 2x1 	| data length [5] is not a sub-multiple or multiple of the number of rows [2] 	|
+matrix len=5 nrow=2.7 ncol=2 byrow=FALSE 	| 2x2 	| data length [5] is not a sub-multiple or multiple of the number of rows [2] 	|
+matrix len=5 nrow=2.7 ncol=2 byrow=TRUE 	| 2x2 	| data length [5] is not a sub-multiple or multiple of the number of rows [2] 	|
+matrix len=5 nrow=2.7 ncol=3 byrow=FALSE 	| 2x3 	| data length [5] is not a sub-multiple or multiple of the number of rows [2] 	|
+matrix len=5 nrow=2.7 ncol=3 byrow=TRUE 	| 2x3 	| data length [5] is not a sub-multiple or multiple of the number of rows [2] 	|
+matrix len=5 nrow=2.7 ncol=4 byrow=FALSE 	| 2x4 	| data length [5] is not a sub-multiple or multiple of the number of rows [2] 	|
+matrix len=5 nrow=2.7 ncol=4 byrow=TRUE 	| 2x4 	| data length [5] is not a sub-multiple or multiple of the number of rows [2] 	|
+matrix len=5 nrow=3 ncol=- byrow=FALSE 	| 3x2 	| data length [5] is not a sub-multiple or multiple of the number of rows [3] 	|
+matrix len=5 nrow=3 ncol=- byrow=TRUE 	| 3x2 	| data length [5] is not a sub-multiple or multiple of the number of rows [3] 	|
+matrix len=5 nrow=3 ncol=0 byrow=FALSE 	| 3x0 	| non-empty data for zero-extent matrix 	|
+matrix len=5 nrow=3 ncol=0 byrow=TRUE 	| 3x0 	| non-empty data for zero-extent matrix 	|
+matrix len=5 nrow=3 ncol=1 byrow=FALSE 	| 3x1 	| data length [5] is not a sub-multiple or multiple of the number of rows [3] 	|
+matrix len=5 nrow=3 ncol=1 byrow=TRUE 	| 3x1 	| data length [5] is not a sub-multiple or multiple of the number of rows [3] 	|
+matrix len=5 nrow=3 ncol=2 byrow=FALSE 	| 3x2 	| data length [5] is not a sub-multiple or multiple of the number of rows [3] 	|
+matrix len=5 nrow=3 ncol=2 byrow=TRUE 	| 3x2 	| data length [5] is not a sub-multiple or multiple of the number of rows [3] 	|
+matrix len=5 nrow=3 ncol=3 byrow=FALSE 	| 3x3 	| data length [5] is not a sub-multiple or multiple of the number of rows [3] 	|
+matrix len=5 nrow=3 ncol=3 byrow=TRUE 	| 3x3 	| data length [5] is not a sub-multiple or multiple of the number of rows [3] 	|
+matrix len=5 nrow=3 ncol=4 byrow=FALSE 	| 3x4 	| data length [5] is not a sub-multiple or multiple of the number of rows [3] 	|
+matrix len=5 nrow=3 ncol=4 byrow=TRUE 	| 3x4 	| data length [5] is not a sub-multiple or multiple of the number of rows [3] 	|
+matrix len=5 nrow=4 ncol=- byrow=FALSE 	| 4x2 	| data length [5] is not a sub-multiple or multiple of the number of rows [4] 	|
+matrix len=5 nrow=4 ncol=- byrow=TRUE 	| 4x2 	| data length [5] is not a sub-multiple or multiple of the number of rows [4] 	|
+matrix len=5 nrow=4 ncol=0 byrow=FALSE 	| 4x0 	| non-empty data for zero-extent matrix 	|
+matrix len=5 nrow=4 ncol=0 byrow=TRUE 	| 4x0 	| non-empty data for zero-extent matrix 	|
+matrix len=5 nrow=4 ncol=1 byrow=FALSE 	| 4x1 	| data length [5] is not a sub-multiple or multiple of the number of rows [4] 	|
+matrix len=5 nrow=4 ncol=1 byrow=TRUE 	| 4x1 	| data length [5] is not a sub-multiple or multiple of the number of rows [4] 	|
+matrix len=5 nrow=4 ncol=2 byrow=FALSE 	| 4x2 	| data length [5] is not a sub-multiple or multiple of the number of rows [4] 	|
+matrix len=5 nrow=4 ncol=2 byrow=TRUE 	| 4x2 	| data length [5] is not a sub-multiple or multiple of the number of rows [4] 	|
+matrix len=5 nrow=4 ncol=3 byrow=FALSE 	| 4x3 	| data length [5] is not a sub-multiple or multiple of the number of rows [4] 	|
+matrix len=5 nrow=4 ncol=3 byrow=TRUE 	| 4x3 	| data length [5] is not a sub-multiple or multiple of the number of rows [4] 	|
+matrix len=5 nrow=4 ncol=4 byrow=FALSE 	| 4x4 	| data length [5] is not a sub-multiple or multiple of the number of rows [4] 	|
+matrix len=5 nrow=4 ncol=4 byrow=TRUE 	| 4x4 	| data length [5] is not a sub-multiple or multiple of the number of rows [4] 	|
+matrix len=6 nrow=- ncol=- byrow=FALSE 	| 6x1 	|  	|
+matrix len=6 nrow=- ncol=- byrow=TRUE 	| 6x1 	|  	|
+matrix len=6 nrow=- ncol=0 byrow=FALSE 	|		|  	| ERROR data is too long 
+matrix len=6 nrow=- ncol=0 byrow=TRUE 	|		|  	| ERROR data is too long 
+matrix len=6 nrow=- ncol=1 byrow=FALSE 	| 6x1 	|  	|
+matrix len=6 nrow=- ncol=1 byrow=TRUE 	| 6x1 	|  	|
+matrix len=6 nrow=- ncol=2 byrow=FALSE 	| 3x2 	|  	|
+matrix len=6 nrow=- ncol=2 byrow=TRUE 	| 3x2 	|  	|
+matrix len=6 nrow=- ncol=3 byrow=FALSE 	| 2x3 	|  	|
+matrix len=6 nrow=- ncol=3 byrow=TRUE 	| 2x3 	|  	|
+matrix len=6 nrow=- ncol=4 byrow=FALSE 	| 2x4 	| data length [6] is not a sub-multiple or multiple of the number of columns [4] 	|
+matrix len=6 nrow=- ncol=4 byrow=TRUE 	| 2x4 	| data length [6] is not a sub-multiple or multiple of the number of columns [4] 	|
+matrix len=6 nrow=0 ncol=- byrow=FALSE 	|		|  	| ERROR data is too long 
+matrix len=6 nrow=0 ncol=- byrow=TRUE 	|		|  	| ERROR data is too long 
+matrix len=6 nrow=0 ncol=0 byrow=FALSE 	| 0x0 	| non-empty data for zero-extent matrix 	|
+matrix len=6 nrow=0 ncol=0 byrow=TRUE 	| 0x0 	| non-empty data for zero-extent matrix 	|
+matrix len=6 nrow=0 ncol=1 byrow=FALSE 	| 0x1 	| non-empty data for zero-extent matrix 	|
+matrix len=6 nrow=0 ncol=1 byrow=TRUE 	| 0x1 	| non-empty data for zero-extent matrix 	|
+matrix len=6 nrow=0 ncol=2 byrow=FALSE 	| 0x2 	| non-empty data for zero-extent matrix 	|
+matrix len=6 nrow=0 ncol=2 byrow=TRUE 	| 0x2 	| non-empty data for zero-extent matrix 	|
+matrix len=6 nrow=0 ncol=3 byrow=FALSE 	| 0x3 	| non-empty data for zero-extent matrix 	|
+matrix len=6 nrow=0 ncol=3 byrow=TRUE 	| 0x3 	| non-empty data for zero-extent matrix 	|
+matrix len=6 nrow=0 ncol=4 byrow=FALSE 	| 0x4 	| non-empty data for zero-extent matrix 	|
+matrix len=6 nrow=0 ncol=4 byrow=TRUE 	| 0x4 	| non-empty data for zero-extent matrix 	|
+matrix len=6 nrow=1 ncol=- byrow=FALSE 	| 1x6 	|  	|
+matrix len=6 nrow=1 ncol=- byrow=TRUE 	| 1x6 	|  	|
+matrix len=6 nrow=1 ncol=0 byrow=FALSE 	| 1x0 	| non-empty data for zero-extent matrix 	|
+matrix len=6 nrow=1 ncol=0 byrow=TRUE 	| 1x0 	| non-empty data for zero-extent matrix 	|
+matrix len=6 nrow=1 ncol=1 byrow=FALSE 	| 1x1 	| data length differs from size of matrix: [6 != 1 x 1] 	|
+matrix len=6 nrow=1 ncol=1 byrow=TRUE 	| 1x1 	| data length differs from size of matrix: [6 != 1 x 1] 	|
+matrix len=6 nrow=1 ncol=2 byrow=FALSE 	| 1x2 	| data length differs from size of matrix: [6 != 1 x 2] 	|
+matrix len=6 nrow=1 ncol=2 byrow=TRUE 	| 1x2 	| data length differs from size of matrix: [6 != 1 x 2] 	|
+matrix len=6 nrow=1 ncol=3 byrow=FALSE 	| 1x3 	| data length differs from size of matrix: [6 != 1 x 3] 	|
+matrix len=6 nrow=1 ncol=3 byrow=TRUE 	| 1x3 	| data length differs from size of matrix: [6 != 1 x 3] 	|
+matrix len=6 nrow=1 ncol=4 byrow=FALSE 	| 1x4 	| data length [6] is not a sub-multiple or multiple of the number of columns [4] 	|
+matrix len=6 nrow=1 ncol=4 byrow=TRUE 	| 1x4 	| data length [6] is not a sub-multiple or multiple of the number of columns [4] 	|
+matrix len=6 nrow=2 ncol=- byrow=FALSE 	| 2x3 	|  	|
+matrix len=6 nrow=2 ncol=- byrow=TRUE 	| 2x3 	|  	|
+matrix len=6 nrow=2 ncol=0 byrow=FALSE 	| 2x0 	| non-empty data for zero-extent matrix 	|
+matrix len=6 nrow=2 ncol=0 byrow=TRUE 	| 2x0 	| non-empty data for zero-extent matrix 	|
+matrix len=6 nrow=2 ncol=1 byrow=FALSE 	| 2x1 	| data length differs from size of matrix: [6 != 2 x 1] 	|
+matrix len=6 nrow=2 ncol=1 byrow=TRUE 	| 2x1 	| data length differs from size of matrix: [6 != 2 x 1] 	|
+matrix len=6 nrow=2 ncol=2 byrow=FALSE 	| 2x2 	| data length differs from size of matrix: [6 != 2 x 2] 	|
+matrix len=6 nrow=2 ncol=2 byrow=TRUE 	| 2x2 	| data length differs from size of matrix: [6 != 2 x 2] 	|
+matrix len=6 nrow=2 ncol=3 byrow=FALSE 	| 2x3 	|  	|
+matrix len=6 nrow=2 ncol=3 byrow=TRUE 	| 2x3 	|  	|
+matrix len=6 nrow=2 ncol=4 byrow=FALSE 	| 2x4 	| data length [6] is not a sub-multiple or multiple of the number of columns [4] 	|
+matrix len=6 nrow=2 ncol=4 byrow=TRUE 	| 2x4 	| data length [6] is not a sub-multiple or multiple of the number of columns [4] 	|
+matrix len=6 nrow=2.7 ncol=- byrow=FALSE 	| 2x3 	|  	|
+matrix len=6 nrow=2.7 ncol=- byrow=TRUE 	| 2x3 	|  	|
+matrix len=6 nrow=2.7 ncol=0 byrow=FALSE 	| 2x0 	| non-empty data for zero-extent matrix 	|
+matrix len=6 nrow=2.7 ncol=0 byrow=TRUE 	| 2x0 	| non-empty data for zero-extent matrix 	|
+matrix len=6 nrow=2.7 ncol=1 byrow=FALSE 	| 2x1 	| data length differs from size of matrix: [6 != 2 x 1] 	|
+matrix len=6 nrow=2.7 ncol=1 byrow=TRUE 	| 2x1 	| data length differs from size of matrix: [6 != 2 x 1] 	|
+matrix len=6 nrow=2.7 ncol=2 byrow=FALSE 	| 2x2 	| data length differs from size of matrix: [6 != 2 x 2] 	|
+matrix len=6 nrow=2.7 ncol=2 byrow=TRUE 	| 2x2 	| data length differs from size of matrix: [6 != 2 x 2] 	|
+matrix len=6 nrow=2.7 ncol=3 byrow=FALSE 	| 2x3 	|  	|
+matrix len=6 nrow=2.7 ncol=3 byrow=TRUE 	| 2x3 	|  	|
+matrix len=6 nrow=2.7 ncol=4 byrow=FALSE 	| 2x4 	| data length [6] is not a sub-multiple or multiple of the number of columns [4] 	|
+matrix len=6 nrow=2.7 ncol=4 byrow=TRUE 	| 2x4 	| data length [6] is not a sub-multiple or multiple of the number of columns [4] 	|
+matrix len=6 nrow=3 ncol=- byrow=FALSE 	| 3x2 	|  	|
+matrix len=6 nrow=3 ncol=- byrow=TRUE 	| 3x2 	|  	|
+matrix len=6 nrow=3 ncol=0 byrow=FALSE 	| 3x0 	| non-empty data for zero-extent matrix 	|
+matrix len=6 nrow=3 ncol=0 byrow=TRUE 	| 3x0 	| non-empty data for zero-extent matrix 	|
+matrix len=6 nrow=3 ncol=1 byrow=FALSE 	| 3x1 	| data length differs from size of matrix: [6 != 3 x 1] 	|
+matrix len=6 nrow=3 ncol=1 byrow=TRUE 	| 3x1 	| data length differs from size of matrix: [6 != 3 x 1] 	|
+matrix len=6 nrow=3 ncol=2 byrow=FALSE 	| 3x2 	|  	|
+matrix len=6 nrow=3 ncol=2 byrow=TRUE 	| 3x2 	|  	|
+matrix len=6 nrow=3 ncol=3 byrow=FALSE 	| 3x3 	| data length differs from size of matrix: [6 != 3 x 3] 	|
+matrix len=6 nrow=3 ncol=3 byrow=TRUE 	| 3x3 	| data length differs from size of matrix: [6 != 3 x 3] 	|
+matrix len=6 nrow=3 ncol=4 byrow=FALSE 	| 3x4 	|  	|
+matrix len=6 nrow=3 ncol=4 byrow=TRUE 	| 3x4 	|  	|
+matrix len=6 nrow=4 ncol=- byrow=FALSE 	| 4x2 	| data length [6] is not a sub-multiple or multiple of the number of rows [4] 	|
+matrix len=6 nrow=4 ncol=- byrow=TRUE 	| 4x2 	| data length [6] is not a sub-multiple or multiple of the number of rows [4] 	|
+matrix len=6 nrow=4 ncol=0 byrow=FALSE 	| 4x0 	| non-empty data for zero-extent matrix 	|
+matrix len=6 nrow=4 ncol=0 byrow=TRUE 	| 4x0 	| non-empty data for zero-extent matrix 	|
+matrix len=6 nrow=4 ncol=1 byrow=FALSE 	| 4x1 	| data length [6] is not a sub-multiple or multiple of the number of rows [4] 	|
+matrix len=6 nrow=4 ncol=1 byrow=TRUE 	| 4x1 	| data length [6] is not a sub-multiple or multiple of the number of rows [4] 	|
+matrix len=6 nrow=4 ncol=2 byrow=FALSE 	| 4x2 	| data length [6] is not a sub-multiple or multiple of the number of rows [4] 	|
+matrix len=6 nrow=4 ncol=2 byrow=TRUE 	| 4x2 	| data length [6] is not a sub-multiple or multiple of the number of rows [4] 	|
+matrix len=6 nrow=4 ncol=3 byrow=FALSE 	| 4x3 	|  	|
+matrix len=6 nrow=4 ncol=3 byrow=TRUE 	| 4x3 	|  	|
+matrix len=6 nrow=4 ncol=4 byrow=FALSE 	| 4x4 	| data length [6] is not a sub-multiple or multiple of the number of rows [4] 	|
+matrix len=6 nrow=4 ncol=4 byrow=TRUE 	| 4x4 	| data length [6] is not a sub-multiple or multiple of the number of rows [4] 	|
+matrix len=7 nrow=- ncol=- byrow=FALSE 	| 7x1 	|  	|
+matrix len=7 nrow=- ncol=- byrow=TRUE 	| 7x1 	|  	|
+matrix len=7 nrow=- ncol=0 byrow=FALSE 	|		|  	| ERROR data is too long 
+matrix len=7 nrow=- ncol=0 byrow=TRUE 	|		|  	| ERROR data is too long 
+matrix len=7 nrow=- ncol=1 byrow=FALSE 	| 7x1 	|  	|
+matrix len=7 nrow=- ncol=1 byrow=TRUE 	| 7x1 	|  	|
+matrix len=7 nrow=- ncol=2 byrow=FALSE 	| 4x2 	| data length [7] is not a sub-multiple or multiple of the number of rows [4] 	|
+matrix len=7 nrow=- ncol=2 byrow=TRUE 	| 4x2 	| data length [7] is not a sub-multiple or multiple of the number of rows [4] 	|
+matrix len=7 nrow=- ncol=3 byrow=FALSE 	| 3x3 	| data length [7] is not a sub-multiple or multiple of the number of rows [3] 	|
+matrix len=7 nrow=- ncol=3 byrow=TRUE 	| 3x3 	| data length [7] is not a sub-multiple or multiple of the number of rows [3] 	|
+matrix len=7 nrow=- ncol=4 byrow=FALSE 	| 2x4 	| data length [7] is not a sub-multiple or multiple of the number of rows [2] 	|
+matrix len=7 nrow=- ncol=4 byrow=TRUE 	| 2x4 	| data length [7] is not a sub-multiple or multiple of the number of rows [2] 	|
+matrix len=7 nrow=0 ncol=- byrow=FALSE 	|		|  	| ERROR data is too long 
+matrix len=7 nrow=0 ncol=- byrow=TRUE 	|		|  	| ERROR data is too long 
+matrix len=7 nrow=0 ncol=0 byrow=FALSE 	| 0x0 	| non-empty data for zero-extent matrix 	|
+matrix len=7 nrow=0 ncol=0 byrow=TRUE 	| 0x0 	| non-empty data for zero-extent matrix 	|
+matrix len=7 nrow=0 ncol=1 byrow=FALSE 	| 0x1 	| non-empty data for zero-extent matrix 	|
+matrix len=7 nrow=0 ncol=1 byrow=TRUE 	| 0x1 	| non-empty data for zero-extent matrix 	|
+matrix len=7 nrow=0 ncol=2 byrow=FALSE 	| 0x2 	| non-empty data for zero-extent matrix 	|
+matrix len=7 nrow=0 ncol=2 byrow=TRUE 	| 0x2 	| non-empty data for zero-extent matrix 	|
+matrix len=7 nrow=0 ncol=3 byrow=FALSE 	| 0x3 	| non-empty data for zero-extent matrix 	|
+matrix len=7 nrow=0 ncol=3 byrow=TRUE 	| 0x3 	| non-empty data for zero-extent matrix 	|
+matrix len=7 nrow=0 ncol=4 byrow=FALSE 	| 0x4 	| non-empty data for zero-extent matrix 	|
+matrix len=7 nrow=0 ncol=4 byrow=TRUE 	| 0x4 	| non-empty data for zero-extent matrix 	|
+matrix len=7 nrow=1 ncol=- byrow=FALSE 	| 1x7 	|  	|
+matrix len=7 nrow=1 ncol=- byrow=TRUE 	| 1x7 	|  	|
+matrix len=7 nrow=1 ncol=0 byrow=FALSE 	| 1x0 	| non-empty data for zero-extent matrix 	|
+matrix len=7 nrow=1 ncol=0 byrow=TRUE 	| 1x0 	| non-empty data for zero-extent matrix 	|
+matrix len=7 nrow=1 ncol=1 byrow=FALSE 	| 1x1 	| data length differs from size of matrix: [7 != 1 x 1] 	|
+matrix len=7 nrow=1 ncol=1 byrow=TRUE 	| 1x1 	| data length differs from size of matrix: [7 != 1 x 1] 	|
+matrix len=7 nrow=1 ncol=2 byrow=FALSE 	| 1x2 	| data length [7] is not a sub-multiple or multiple of the number of columns [2] 	|
+matrix len=7 nrow=1 ncol=2 byrow=TRUE 	| 1x2 	| data length [7] is not a sub-multiple or multiple of the number of columns [2] 	|
+matrix len=7 nrow=1 ncol=3 byrow=FALSE 	| 1x3 	| data length [7] is not a sub-multiple or multiple of the number of columns [3] 	|
+matrix len=7 nrow=1 ncol=3 byrow=TRUE 	| 1x3 	| data length [7] is not a sub-multiple or multiple of the number of columns [3] 	|
+matrix len=7 nrow=1 ncol=4 byrow=FALSE 	| 1x4 	| data length [7] is not a sub-multiple or multiple of the number of columns [4] 	|
+matrix len=7 nrow=1 ncol=4 byrow=TRUE 	| 1x4 	| data length [7] is not a sub-multiple or multiple of the number of columns [4] 	|
+matrix len=7 nrow=2 ncol=- byrow=FALSE 	| 2x4 	| data length [7] is not a sub-multiple or multiple of the number of rows [2] 	|
+matrix len=7 nrow=2 ncol=- byrow=TRUE 	| 2x4 	| data length [7] is not a sub-multiple or multiple of the number of rows [2] 	|
+matrix len=7 nrow=2 ncol=0 byrow=FALSE 	| 2x0 	| non-empty data for zero-extent matrix 	|
+matrix len=7 nrow=2 ncol=0 byrow=TRUE 	| 2x0 	| non-empty data for zero-extent matrix 	|
+matrix len=7 nrow=2 ncol=1 byrow=FALSE 	| 2x1 	| data length [7] is not a sub-multiple or multiple of the number of rows [2] 	|
+matrix len=7 nrow=2 ncol=1 byrow=TRUE 	| 2x1 	| data length [7] is not a sub-multiple or multiple of the number of rows [2] 	|
+matrix len=7 nrow=2 ncol=2 byrow=FALSE 	| 2x2 	| data length [7] is not a sub-multiple or multiple of the number of rows [2] 	|
+matrix len=7 nrow=2 ncol=2 byrow=TRUE 	| 2x2 	| data length [7] is not a sub-multiple or multiple of the number of rows [2] 	|
+matrix len=7 nrow=2 ncol=3 byrow=FALSE 	| 2x3 	| data length [7] is not a sub-multiple or multiple of the number of rows [2] 	|
+matrix len=7 nrow=2 ncol=3 byrow=TRUE 	| 2x3 	| data length [7] is not a sub-multiple or multiple of the number of rows [2] 	|
+matrix len=7 nrow=2 ncol=4 byrow=FALSE 	| 2x4 	| data length [7] is not a sub-multiple or multiple of the number of rows [2] 	|
+matrix len=7 nrow=2 ncol=4 byrow=TRUE 	| 2x4 	| data length [7] is not a sub-multiple or multiple of the number of rows [2] 	|
+matrix len=7 nrow=2.7 ncol=- byrow=FALSE 	| 2x4 	| data length [7] is not a sub-multiple or multiple of the number of rows [2] 	|
+matrix len=7 nrow=2.7 ncol=- byrow=TRUE 	| 2x4 	| data length [7] is not a sub-multiple or multiple of the number of rows [2] 	|
+matrix len=7 nrow=2.7 ncol=0 byrow=FALSE 	| 2x0 	| non-empty data for zero-extent matrix 	|
+matrix len=7 nrow=2.7 ncol=0 byrow=TRUE 	| 2x0 	| non-empty data for zero-extent matrix 	|
+matrix len=7 nrow=2.7 ncol=1 byrow=FALSE 	| 2x1 	| data length [7] is not a sub-multiple or multiple of the number of rows [2] 	|
+matrix len=7 nrow=2.7 ncol=1 byrow=TRUE 	| 2x1 	| data length [7] is not a sub-multiple or multiple of the number of rows [2] 	|
+matrix len=7 nrow=2.7 ncol=2 byrow=FALSE 	| 2x2 	| data length [7] is not a sub-multiple or multiple of the number of rows [2] 	|
+matrix len=7 nrow=2.7 ncol=2 byrow=TRUE 	| 2x2 	| data length [7] is not a sub-multiple or multiple of the number of rows [2] 	|
+matrix len=7 nrow=2.7 ncol=3 byrow=FALSE 	| 2x3 	| data length [7] is not a sub-multiple or multiple of the number of rows [2] 	|
+matrix len=7 nrow=2.7 ncol=3 byrow=TRUE 	| 2x3 	| data length [7] is not a sub-multiple or multiple of the number of rows [2] 	|
+matrix len=7 nrow=2.7 ncol=4 byrow=FALSE 	| 2x4 	| data length [7] is not a sub-multiple or multiple of the number of rows [2] 	|
+matrix len=7 nrow=2.7 ncol=4 byrow=TRUE 	| 2x4 	| data length [7] is not a sub-multiple or multiple of the number of rows [2] 	|
+matrix len=7 nrow=3 ncol=- byrow=FALSE 	| 3x3 	| data length [7] is not a sub-multiple or multiple of the number of rows [3] 	|
+matrix len=7 nrow=3 ncol=- byrow=TRUE 	| 3x3 	| data length [7] is not a sub-multiple or multiple of the number of rows [3] 	|
+matrix len=7 nrow=3 ncol=0 byrow=FALSE 	| 3x0 	| non-empty data for zero-extent matrix 	|
+matrix len=7 nrow=3 ncol=0 byrow=TRUE 	| 3x0 	| non-empty data for zero-extent matrix 	|
+matrix len=7 nrow=3 ncol=1 byrow=FALSE 	| 3x1 	| data length [7] is not a sub-multiple or multiple of the number of rows [3] 	|
+matrix len=7 nrow=3 ncol=1 byrow=TRUE 	| 3x1 	| data length [7] is not a sub-multiple or multiple of the number of rows [3] 	|
+matrix len=7 nrow=3 ncol=2 byrow=FALSE 	| 3x2 	| data length [7] is not a sub-multiple or multiple of the number of rows [3] 	|
+matrix len=7 nrow=3 ncol=2 byrow=TRUE 	| 3x2 	| data length [7] is not a sub-multiple or multiple of the number of rows [3] 	|
+matrix len=7 nrow=3 ncol=3 byrow=FALSE 	| 3x3 	| data length [7] is not a sub-multiple or multiple of the number of rows [3] 	|
+matrix len=7 nrow=3 ncol=3 byrow=TRUE 	| 3x3 	| data length [7] is not a sub-multiple or multiple of the number of rows [3] 	|
+matrix len=7 nrow=3 ncol=4 byrow=FALSE 	| 3x4 	| data length [7] is not a sub-multiple or multiple of the number of rows [3] 	|
+matrix len=7 nrow=3 ncol=4 byrow=TRUE 	| 3x4 	| data length [7] is not a sub-multiple or multiple of the number of rows [3] 	|
+matrix len=7 nrow=4 ncol=- byrow=FALSE 	| 4x2 	| data length [7] is not a sub-multiple or multiple of the number of rows [4] 	|
+matrix len=7 nrow=4 ncol=- byrow=TRUE 	| 4x2 	| data length [7] is not a sub-multiple or multiple of the number of rows [4] 	|
+matrix len=7 nrow=4 ncol=0 byrow=FALSE 	| 4x0 	| non-empty data for zero-extent matrix 	|
+matrix len=7 nrow=4 ncol=0 byrow=TRUE 	| 4x0 	| non-empty data for zero-extent matrix 	|
+matrix len=7 nrow=4 ncol=1 byrow=FALSE 	| 4x1 	| data length [7] is not a sub-multiple or multiple of the number of rows [4] 	|
+matrix len=7 nrow=4 ncol=1 byrow=TRUE 	| 4x1 	| data length [7] is not a sub-multiple or multiple of the number of rows [4] 	|
+matrix len=7 nrow=4 ncol=2 byrow=FALSE 	| 4x2 	| data length [7] is not a sub-multiple or multiple of the number of rows [4] 	|
+matrix len=7 nrow=4 ncol=2 byrow=TRUE 	| 4x2 	| data length [7] is not a sub-multiple or multiple of the number of rows [4] 	|
+matrix len=7 nrow=4 ncol=3 byrow=FALSE 	| 4x3 	| data length [7] is not a sub-multiple or multiple of the number of rows [4] 	|
+matrix len=7 nrow=4 ncol=3 byrow=TRUE 	| 4x3 	| data length [7] is not a sub-multiple or multiple of the number of rows [4] 	|
+matrix len=7 nrow=4 ncol=4 byrow=FALSE 	| 4x4 	| data length [7] is not a sub-multiple or multiple of the number of rows [4] 	|
+matrix len=7 nrow=4 ncol=4 byrow=TRUE 	| 4x4 	| data length [7] is not a sub-multiple or multiple of the number of rows [4] 	|
+kappa full exact=FALSE norm=- method=- triangular=- 	| 2.49685 	|  	|
+kappa full exact=FALSE norm=- method=- triangular=FALSE 	| 2.49685 	|  	|
+kappa full exact=FALSE norm=- method=- triangular=TRUE 	| 2.49685 	|  	|
+kappa full exact=FALSE norm=- method=qr triangular=- 	| 2.49685 	|  	|
+kappa full exact=FALSE norm=- method=qr triangular=FALSE 	| 2.49685 	|  	|
+kappa full exact=FALSE norm=- method=qr triangular=TRUE 	| 2.49685 	|  	|
+kappa full exact=FALSE norm=- method=direct triangular=- 	| 2.44048 	|  	|
+kappa full exact=FALSE norm=- method=direct triangular=FALSE 	| 2.44048 	|  	|
+kappa full exact=FALSE norm=- method=direct triangular=TRUE 	| 2.3729 	|  	|
+kappa full exact=FALSE norm=1 method=- triangular=- 	| 2.49685 	|  	|
+kappa full exact=FALSE norm=1 method=- triangular=FALSE 	| 2.49685 	|  	|
+kappa full exact=FALSE norm=1 method=- triangular=TRUE 	| 2.49685 	|  	|
+kappa full exact=FALSE norm=1 method=qr triangular=- 	| 2.49685 	|  	|
+kappa full exact=FALSE norm=1 method=qr triangular=FALSE 	| 2.49685 	|  	|
+kappa full exact=FALSE norm=1 method=qr triangular=TRUE 	| 2.49685 	|  	|
+kappa full exact=FALSE norm=1 method=direct triangular=- 	| 2.44048 	|  	|
+kappa full exact=FALSE norm=1 method=direct triangular=FALSE 	| 2.44048 	|  	|
+kappa full exact=FALSE norm=1 method=direct triangular=TRUE 	| 2.3729 	|  	|
+kappa full exact=FALSE norm=O method=- triangular=- 	| 2.49685 	|  	|
+kappa full exact=FALSE norm=O method=- triangular=FALSE 	| 2.49685 	|  	|
+kappa full exact=FALSE norm=O method=- triangular=TRUE 	| 2.49685 	|  	|
+kappa full exact=FALSE norm=O method=qr triangular=- 	| 2.49685 	|  	|
+kappa full exact=FALSE norm=O method=qr triangular=FALSE 	| 2.49685 	|  	|
+kappa full exact=FALSE norm=O method=qr triangular=TRUE 	| 2.49685 	|  	|
+kappa full exact=FALSE norm=O method=direct triangular=- 	| 2.44048 	|  	|
+kappa full exact=FALSE norm=O method=direct triangular=FALSE 	| 2.44048 	|  	|
+kappa full exact=FALSE norm=O method=direct triangular=TRUE 	| 2.3729 	|  	|
+kappa full exact=FALSE norm=o method=- triangular=- 	| 2.49685 	|  	|
+kappa full exact=FALSE norm=o method=- triangular=FALSE 	| 2.49685 	|  	|
+kappa full exact=FALSE norm=o method=- triangular=TRUE 	| 2.49685 	|  	|
+kappa full exact=FALSE norm=o method=qr triangular=- 	| 2.49685 	|  	|
+kappa full exact=FALSE norm=o method=qr triangular=FALSE 	| 2.49685 	|  	|
+kappa full exact=FALSE norm=o method=qr triangular=TRUE 	| 2.49685 	|  	|
+kappa full exact=FALSE norm=o method=direct triangular=- 	| 2.44048 	|  	|
+kappa full exact=FALSE norm=o method=direct triangular=FALSE 	| 2.44048 	|  	|
+kappa full exact=FALSE norm=o method=direct triangular=TRUE 	| 2.3729 	|  	|
+kappa full exact=FALSE norm=I method=- triangular=- 	| 1.36063 	|  	|
+kappa full exact=FALSE norm=I method=- triangular=FALSE 	| 1.36063 	|  	|
+kappa full exact=FALSE norm=I method=- triangular=TRUE 	| 1.36063 	|  	|
+kappa full exact=FALSE norm=I method=qr triangular=- 	| 1.36063 	|  	|
+kappa full exact=FALSE norm=I method=qr triangular=FALSE 	| 1.36063 	|  	|
+kappa full exact=FALSE norm=I method=qr triangular=TRUE 	| 1.36063 	|  	|
+kappa full exact=FALSE norm=I method=direct triangular=- 	| 3.11281 	|  	|
+kappa full exact=FALSE norm=I method=direct triangular=FALSE 	| 3.11281 	|  	|
+kappa full exact=FALSE norm=I method=direct triangular=TRUE 	| 2.14691 	|  	|
+kappa full exact=FALSE norm=i method=- triangular=- 	| 2.49685 	|  	|
+kappa full exact=FALSE norm=i method=- triangular=FALSE 	| 2.49685 	|  	|
+kappa full exact=FALSE norm=i method=- triangular=TRUE 	| 2.49685 	|  	|
+kappa full exact=FALSE norm=i method=qr triangular=- 	| 2.49685 	|  	|
+kappa full exact=FALSE norm=i method=qr triangular=FALSE 	| 2.49685 	|  	|
+kappa full exact=FALSE norm=i method=qr triangular=TRUE 	| 2.49685 	|  	|
+kappa full exact=FALSE norm=i method=direct triangular=- 	| 3.11281 	|  	|
+kappa full exact=FALSE norm=i method=direct triangular=FALSE 	| 3.11281 	|  	|
+kappa full exact=FALSE norm=i method=direct triangular=TRUE 	| 2.3729 	|  	|
+kappa full exact=FALSE norm=2 method=- triangular=- 	| 2.49685 	| using 1-norm approximation for approximate 2-norm 	|
+kappa full exact=FALSE norm=2 method=- triangular=FALSE 	| 2.49685 	| using 1-norm approximation for approximate 2-norm 	|
+kappa full exact=FALSE norm=2 method=- triangular=TRUE 	| 2.49685 	| using 1-norm approximation for approximate 2-norm 	|
+kappa full exact=FALSE norm=2 method=qr triangular=- 	| 2.49685 	| using 1-norm approximation for approximate 2-norm 	|
+kappa full exact=FALSE norm=2 method=qr triangular=FALSE 	| 2.49685 	| using 1-norm approximation for approximate 2-norm 	|
+kappa full exact=FALSE norm=2 method=qr triangular=TRUE 	| 2.49685 	| using 1-norm approximation for approximate 2-norm 	|
+kappa full exact=FALSE norm=2 method=direct triangular=- 	|		|  	| ERROR argument type[1]='2' must be one of '1','O', or 'I' 
+kappa full exact=FALSE norm=2 method=direct triangular=FALSE 	|		|  	| ERROR argument type[1]='2' must be one of '1','O', or 'I' 
+kappa full exact=FALSE norm=2 method=direct triangular=TRUE 	| 2.3729 	| using 1-norm approximation for approximate 2-norm 	|
+kappa full exact=FALSE norm=F method=- triangular=- 	| 2.49685 	| norm="F" not available here; using norm="1" 	|
+kappa full exact=FALSE norm=F method=- triangular=FALSE 	| 2.49685 	| norm="F" not available here; using norm="1" 	|
+kappa full exact=FALSE norm=F method=- triangular=TRUE 	| 2.49685 	| norm="F" not available here; using norm="1" 	|
+kappa full exact=FALSE norm=F method=qr triangular=- 	| 2.49685 	| norm="F" not available here; using norm="1" 	|
+kappa full exact=FALSE norm=F method=qr triangular=FALSE 	| 2.49685 	| norm="F" not available here; using norm="1" 	|
+kappa full exact=FALSE norm=F method=qr triangular=TRUE 	| 2.49685 	| norm="F" not available here; using norm="1" 	|
+kappa full exact=FALSE norm=F method=direct triangular=- 	|		|  	| ERROR argument type[1]='F' must be one of '1','O', or 'I' 
+kappa full exact=FALSE norm=F method=direct triangular=FALSE 	|		|  	| ERROR argument type[1]='F' must be one of '1','O', or 'I' 
+kappa full exact=FALSE norm=F method=direct triangular=TRUE 	| 2.3729 	| norm="F" not available here; using norm="1" 	|
+kappa full exact=FALSE norm=f method=- triangular=- 	| 2.49685 	| norm="f" not available here; using norm="1" 	|
+kappa full exact=FALSE norm=f method=- triangular=FALSE 	| 2.49685 	| norm="f" not available here; using norm="1" 	|
+kappa full exact=FALSE norm=f method=- triangular=TRUE 	| 2.49685 	| norm="f" not available here; using norm="1" 	|
+kappa full exact=FALSE norm=f method=qr triangular=- 	| 2.49685 	| norm="f" not available here; using norm="1" 	|
+kappa full exact=FALSE norm=f method=qr triangular=FALSE 	| 2.49685 	| norm="f" not available here; using norm="1" 	|
+kappa full exact=FALSE norm=f method=qr triangular=TRUE 	| 2.49685 	| norm="f" not available here; using norm="1" 	|
+kappa full exact=FALSE norm=f method=direct triangular=- 	|		|  	| ERROR argument type[1]='f' must be one of '1','O', or 'I' 
+kappa full exact=FALSE norm=f method=direct triangular=FALSE 	|		|  	| ERROR argument type[1]='f' must be one of '1','O', or 'I' 
+kappa full exact=FALSE norm=f method=direct triangular=TRUE 	| 2.3729 	| norm="f" not available here; using norm="1" 	|
+kappa full exact=FALSE norm=M method=- triangular=- 	| 2.49685 	| norm="M" not available here; using norm="1" 	|
+kappa full exact=FALSE norm=M method=- triangular=FALSE 	| 2.49685 	| norm="M" not available here; using norm="1" 	|
+kappa full exact=FALSE norm=M method=- triangular=TRUE 	| 2.49685 	| norm="M" not available here; using norm="1" 	|
+kappa full exact=FALSE norm=M method=qr triangular=- 	| 2.49685 	| norm="M" not available here; using norm="1" 	|
+kappa full exact=FALSE norm=M method=qr triangular=FALSE 	| 2.49685 	| norm="M" not available here; using norm="1" 	|
+kappa full exact=FALSE norm=M method=qr triangular=TRUE 	| 2.49685 	| norm="M" not available here; using norm="1" 	|
+kappa full exact=FALSE norm=M method=direct triangular=- 	|		|  	| ERROR argument type[1]='M' must be one of '1','O', or 'I' 
+kappa full exact=FALSE norm=M method=direct triangular=FALSE 	|		|  	| ERROR argument type[1]='M' must be one of '1','O', or 'I' 
+kappa full exact=FALSE norm=M method=direct triangular=TRUE 	| 2.3729 	| norm="M" not available here; using norm="1" 	|
+kappa full exact=FALSE norm=m method=- triangular=- 	| 2.49685 	| norm="m" not available here; using norm="1" 	|
+kappa full exact=FALSE norm=m method=- triangular=FALSE 	| 2.49685 	| norm="m" not available here; using norm="1" 	|
+kappa full exact=FALSE norm=m method=- triangular=TRUE 	| 2.49685 	| norm="m" not available here; using norm="1" 	|
+kappa full exact=FALSE norm=m method=qr triangular=- 	| 2.49685 	| norm="m" not available here; using norm="1" 	|
+kappa full exact=FALSE norm=m method=qr triangular=FALSE 	| 2.49685 	| norm="m" not available here; using norm="1" 	|
+kappa full exact=FALSE norm=m method=qr triangular=TRUE 	| 2.49685 	| norm="m" not available here; using norm="1" 	|
+kappa full exact=FALSE norm=m method=direct triangular=- 	|		|  	| ERROR argument type[1]='m' must be one of '1','O', or 'I' 
+kappa full exact=FALSE norm=m method=direct triangular=FALSE 	|		|  	| ERROR argument type[1]='m' must be one of '1','O', or 'I' 
+kappa full exact=FALSE norm=m method=direct triangular=TRUE 	| 2.3729 	| norm="m" not available here; using norm="1" 	|
+kappa full exact=FALSE norm=E method=- triangular=- 	| 2.49685 	| norm="E" not available here; using norm="1" 	|
+kappa full exact=FALSE norm=E method=- triangular=FALSE 	| 2.49685 	| norm="E" not available here; using norm="1" 	|
+kappa full exact=FALSE norm=E method=- triangular=TRUE 	| 2.49685 	| norm="E" not available here; using norm="1" 	|
+kappa full exact=FALSE norm=E method=qr triangular=- 	| 2.49685 	| norm="E" not available here; using norm="1" 	|
+kappa full exact=FALSE norm=E method=qr triangular=FALSE 	| 2.49685 	| norm="E" not available here; using norm="1" 	|
+kappa full exact=FALSE norm=E method=qr triangular=TRUE 	| 2.49685 	| norm="E" not available here; using norm="1" 	|
+kappa full exact=FALSE norm=E method=direct triangular=- 	|		|  	| ERROR argument type[1]='E' must be one of '1','O', or 'I' 
+kappa full exact=FALSE norm=E method=direct triangular=FALSE 	|		|  	| ERROR argument type[1]='E' must be one of '1','O', or 'I' 
+kappa full exact=FALSE norm=E method=direct triangular=TRUE 	| 2.3729 	| norm="E" not available here; using norm="1" 	|
+kappa full exact=FALSE norm=e method=- triangular=- 	| 2.49685 	| norm="e" not available here; using norm="1" 	|
+kappa full exact=FALSE norm=e method=- triangular=FALSE 	| 2.49685 	| norm="e" not available here; using norm="1" 	|
+kappa full exact=FALSE norm=e method=- triangular=TRUE 	| 2.49685 	| norm="e" not available here; using norm="1" 	|
+kappa full exact=FALSE norm=e method=qr triangular=- 	| 2.49685 	| norm="e" not available here; using norm="1" 	|
+kappa full exact=FALSE norm=e method=qr triangular=FALSE 	| 2.49685 	| norm="e" not available here; using norm="1" 	|
+kappa full exact=FALSE norm=e method=qr triangular=TRUE 	| 2.49685 	| norm="e" not available here; using norm="1" 	|
+kappa full exact=FALSE norm=e method=direct triangular=- 	|		|  	| ERROR argument type[1]='e' must be one of '1','O', or 'I' 
+kappa full exact=FALSE norm=e method=direct triangular=FALSE 	|		|  	| ERROR argument type[1]='e' must be one of '1','O', or 'I' 
+kappa full exact=FALSE norm=e method=direct triangular=TRUE 	| 2.3729 	| norm="e" not available here; using norm="1" 	|
+kappa full exact=TRUE norm=- method=- triangular=- 	| 2.05433 	|  	|
+kappa full exact=TRUE norm=- method=- triangular=FALSE 	| 2.05433 	|  	|
+kappa full exact=TRUE norm=- method=- triangular=TRUE 	| 2.05433 	|  	|
+kappa full exact=TRUE norm=- method=qr triangular=- 	| 2.05433 	|  	|
+kappa full exact=TRUE norm=- method=qr triangular=FALSE 	| 2.05433 	|  	|
+kappa full exact=TRUE norm=- method=qr triangular=TRUE 	| 2.05433 	|  	|
+kappa full exact=TRUE norm=- method=direct triangular=- 	| 2.05433 	|  	|
+kappa full exact=TRUE norm=- method=direct triangular=FALSE 	| 2.05433 	|  	|
+kappa full exact=TRUE norm=- method=direct triangular=TRUE 	| 2.05433 	|  	|
+kappa full exact=TRUE norm=1 method=- triangular=- 	| 3.35714 	|  	|
+kappa full exact=TRUE norm=1 method=- triangular=FALSE 	| 3.35714 	|  	|
+kappa full exact=TRUE norm=1 method=- triangular=TRUE 	| 3.35714 	|  	|
+kappa full exact=TRUE norm=1 method=qr triangular=- 	| 3.35714 	|  	|
+kappa full exact=TRUE norm=1 method=qr triangular=FALSE 	| 3.35714 	|  	|
+kappa full exact=TRUE norm=1 method=qr triangular=TRUE 	| 3.35714 	|  	|
+kappa full exact=TRUE norm=1 method=direct triangular=- 	| 3.35714 	|  	|
+kappa full exact=TRUE norm=1 method=direct triangular=FALSE 	| 3.35714 	|  	|
+kappa full exact=TRUE norm=1 method=direct triangular=TRUE 	| 3.35714 	|  	|
+kappa full exact=TRUE norm=O method=- triangular=- 	| 3.35714 	|  	|
+kappa full exact=TRUE norm=O method=- triangular=FALSE 	| 3.35714 	|  	|
+kappa full exact=TRUE norm=O method=- triangular=TRUE 	| 3.35714 	|  	|
+kappa full exact=TRUE norm=O method=qr triangular=- 	| 3.35714 	|  	|
+kappa full exact=TRUE norm=O method=qr triangular=FALSE 	| 3.35714 	|  	|
+kappa full exact=TRUE norm=O method=qr triangular=TRUE 	| 3.35714 	|  	|
+kappa full exact=TRUE norm=O method=direct triangular=- 	| 3.35714 	|  	|
+kappa full exact=TRUE norm=O method=direct triangular=FALSE 	| 3.35714 	|  	|
+kappa full exact=TRUE norm=O method=direct triangular=TRUE 	| 3.35714 	|  	|
+kappa full exact=TRUE norm=o method=- triangular=- 	| 3.35714 	|  	|
+kappa full exact=TRUE norm=o method=- triangular=FALSE 	| 3.35714 	|  	|
+kappa full exact=TRUE norm=o method=- triangular=TRUE 	| 3.35714 	|  	|
+kappa full exact=TRUE norm=o method=qr triangular=- 	| 3.35714 	|  	|
+kappa full exact=TRUE norm=o method=qr triangular=FALSE 	| 3.35714 	|  	|
+kappa full exact=TRUE norm=o method=qr triangular=TRUE 	| 3.35714 	|  	|
+kappa full exact=TRUE norm=o method=direct triangular=- 	| 3.35714 	|  	|
+kappa full exact=TRUE norm=o method=direct triangular=FALSE 	| 3.35714 	|  	|
+kappa full exact=TRUE norm=o method=direct triangular=TRUE 	| 3.35714 	|  	|
+kappa full exact=TRUE norm=I method=- triangular=- 	| 3.11281 	|  	|
+kappa full exact=TRUE norm=I method=- triangular=FALSE 	| 3.11281 	|  	|
+kappa full exact=TRUE norm=I method=- triangular=TRUE 	| 3.11281 	|  	|
+kappa full exact=TRUE norm=I method=qr triangular=- 	| 3.11281 	|  	|
+kappa full exact=TRUE norm=I method=qr triangular=FALSE 	| 3.11281 	|  	|
+kappa full exact=TRUE norm=I method=qr triangular=TRUE 	| 3.11281 	|  	|
+kappa full exact=TRUE norm=I method=direct triangular=- 	| 3.11281 	|  	|
+kappa full exact=TRUE norm=I method=direct triangular=FALSE 	| 3.11281 	|  	|
+kappa full exact=TRUE norm=I method=direct triangular=TRUE 	| 3.11281 	|  	|
+kappa full exact=TRUE norm=i method=- triangular=- 	| 3.11281 	|  	|
+kappa full exact=TRUE norm=i method=- triangular=FALSE 	| 3.11281 	|  	|
+kappa full exact=TRUE norm=i method=- triangular=TRUE 	| 3.11281 	|  	|
+kappa full exact=TRUE norm=i method=qr triangular=- 	| 3.11281 	|  	|
+kappa full exact=TRUE norm=i method=qr triangular=FALSE 	| 3.11281 	|  	|
+kappa full exact=TRUE norm=i method=qr triangular=TRUE 	| 3.11281 	|  	|
+kappa full exact=TRUE norm=i method=direct triangular=- 	| 3.11281 	|  	|
+kappa full exact=TRUE norm=i method=direct triangular=FALSE 	| 3.11281 	|  	|
+kappa full exact=TRUE norm=i method=direct triangular=TRUE 	| 3.11281 	|  	|
+kappa full exact=TRUE norm=2 method=- triangular=- 	| 2.05433 	|  	|
+kappa full exact=TRUE norm=2 method=- triangular=FALSE 	| 2.05433 	|  	|
+kappa full exact=TRUE norm=2 method=- triangular=TRUE 	| 2.05433 	|  	|
+kappa full exact=TRUE norm=2 method=qr triangular=- 	| 2.05433 	|  	|
+kappa full exact=TRUE norm=2 method=qr triangular=FALSE 	| 2.05433 	|  	|
+kappa full exact=TRUE norm=2 method=qr triangular=TRUE 	| 2.05433 	|  	|
+kappa full exact=TRUE norm=2 method=direct triangular=- 	| 2.05433 	|  	|
+kappa full exact=TRUE norm=2 method=direct triangular=FALSE 	| 2.05433 	|  	|
+kappa full exact=TRUE norm=2 method=direct triangular=TRUE 	| 2.05433 	|  	|
+kappa full exact=TRUE norm=F method=- triangular=- 	| 3.55249 	|  	|
+kappa full exact=TRUE norm=F method=- triangular=FALSE 	| 3.55249 	|  	|
+kappa full exact=TRUE norm=F method=- triangular=TRUE 	| 3.55249 	|  	|
+kappa full exact=TRUE norm=F method=qr triangular=- 	| 3.55249 	|  	|
+kappa full exact=TRUE norm=F method=qr triangular=FALSE 	| 3.55249 	|  	|
+kappa full exact=TRUE norm=F method=qr triangular=TRUE 	| 3.55249 	|  	|
+kappa full exact=TRUE norm=F method=direct triangular=- 	| 3.55249 	|  	|
+kappa full exact=TRUE norm=F method=direct triangular=FALSE 	| 3.55249 	|  	|
+kappa full exact=TRUE norm=F method=direct triangular=TRUE 	| 3.55249 	|  	|
+kappa full exact=TRUE norm=f method=- triangular=- 	| 3.55249 	|  	|
+kappa full exact=TRUE norm=f method=- triangular=FALSE 	| 3.55249 	|  	|
+kappa full exact=TRUE norm=f method=- triangular=TRUE 	| 3.55249 	|  	|
+kappa full exact=TRUE norm=f method=qr triangular=- 	| 3.55249 	|  	|
+kappa full exact=TRUE norm=f method=qr triangular=FALSE 	| 3.55249 	|  	|
+kappa full exact=TRUE norm=f method=qr triangular=TRUE 	| 3.55249 	|  	|
+kappa full exact=TRUE norm=f method=direct triangular=- 	| 3.55249 	|  	|
+kappa full exact=TRUE norm=f method=direct triangular=FALSE 	| 3.55249 	|  	|
+kappa full exact=TRUE norm=f method=direct triangular=TRUE 	| 3.55249 	|  	|
+kappa full exact=TRUE norm=M method=- triangular=- 	| 1.75964 	|  	|
+kappa full exact=TRUE norm=M method=- triangular=FALSE 	| 1.75964 	|  	|
+kappa full exact=TRUE norm=M method=- triangular=TRUE 	| 1.75964 	|  	|
+kappa full exact=TRUE norm=M method=qr triangular=- 	| 1.75964 	|  	|
+kappa full exact=TRUE norm=M method=qr triangular=FALSE 	| 1.75964 	|  	|
+kappa full exact=TRUE norm=M method=qr triangular=TRUE 	| 1.75964 	|  	|
+kappa full exact=TRUE norm=M method=direct triangular=- 	| 1.75964 	|  	|
+kappa full exact=TRUE norm=M method=direct triangular=FALSE 	| 1.75964 	|  	|
+kappa full exact=TRUE norm=M method=direct triangular=TRUE 	| 1.75964 	|  	|
+kappa full exact=TRUE norm=m method=- triangular=- 	| 1.75964 	|  	|
+kappa full exact=TRUE norm=m method=- triangular=FALSE 	| 1.75964 	|  	|
+kappa full exact=TRUE norm=m method=- triangular=TRUE 	| 1.75964 	|  	|
+kappa full exact=TRUE norm=m method=qr triangular=- 	| 1.75964 	|  	|
+kappa full exact=TRUE norm=m method=qr triangular=FALSE 	| 1.75964 	|  	|
+kappa full exact=TRUE norm=m method=qr triangular=TRUE 	| 1.75964 	|  	|
+kappa full exact=TRUE norm=m method=direct triangular=- 	| 1.75964 	|  	|
+kappa full exact=TRUE norm=m method=direct triangular=FALSE 	| 1.75964 	|  	|
+kappa full exact=TRUE norm=m method=direct triangular=TRUE 	| 1.75964 	|  	|
+kappa full exact=TRUE norm=E method=- triangular=- 	| 3.55249 	|  	|
+kappa full exact=TRUE norm=E method=- triangular=FALSE 	| 3.55249 	|  	|
+kappa full exact=TRUE norm=E method=- triangular=TRUE 	| 3.55249 	|  	|
+kappa full exact=TRUE norm=E method=qr triangular=- 	| 3.55249 	|  	|
+kappa full exact=TRUE norm=E method=qr triangular=FALSE 	| 3.55249 	|  	|
+kappa full exact=TRUE norm=E method=qr triangular=TRUE 	| 3.55249 	|  	|
+kappa full exact=TRUE norm=E method=direct triangular=- 	| 3.55249 	|  	|
+kappa full exact=TRUE norm=E method=direct triangular=FALSE 	| 3.55249 	|  	|
+kappa full exact=TRUE norm=E method=direct triangular=TRUE 	| 3.55249 	|  	|
+kappa full exact=TRUE norm=e method=- triangular=- 	| 3.55249 	|  	|
+kappa full exact=TRUE norm=e method=- triangular=FALSE 	| 3.55249 	|  	|
+kappa full exact=TRUE norm=e method=- triangular=TRUE 	| 3.55249 	|  	|
+kappa full exact=TRUE norm=e method=qr triangular=- 	| 3.55249 	|  	|
+kappa full exact=TRUE norm=e method=qr triangular=FALSE 	| 3.55249 	|  	|
+kappa full exact=TRUE norm=e method=qr triangular=TRUE 	| 3.55249 	|  	|
+kappa full exact=TRUE norm=e method=direct triangular=- 	| 3.55249 	|  	|
+kappa full exact=TRUE norm=e method=direct triangular=FALSE 	| 3.55249 	|  	|
+kappa full exact=TRUE norm=e method=direct triangular=TRUE 	| 3.55249 	|  	|
+kappa zero1 exact=FALSE norm=- method=- triangular=- 	| Inf 	|  	|
+kappa zero1 exact=FALSE norm=- method=- triangular=FALSE 	| Inf 	|  	|
+kappa zero1 exact=FALSE norm=- method=- triangular=TRUE 	| Inf 	|  	|
+kappa zero1 exact=FALSE norm=- method=qr triangular=- 	| Inf 	|  	|
+kappa zero1 exact=FALSE norm=- method=qr triangular=FALSE 	| Inf 	|  	|
+kappa zero1 exact=FALSE norm=- method=qr triangular=TRUE 	| Inf 	|  	|
+kappa zero1 exact=FALSE norm=- method=direct triangular=- 	| Inf 	|  	|
+kappa zero1 exact=FALSE norm=- method=direct triangular=FALSE 	| Inf 	|  	|
+kappa zero1 exact=FALSE norm=- method=direct triangular=TRUE 	| Inf 	|  	|
+kappa zero1 exact=FALSE norm=1 method=- triangular=- 	| Inf 	|  	|
+kappa zero1 exact=FALSE norm=1 method=- triangular=FALSE 	| Inf 	|  	|
+kappa zero1 exact=FALSE norm=1 method=- triangular=TRUE 	| Inf 	|  	|
+kappa zero1 exact=FALSE norm=1 method=qr triangular=- 	| Inf 	|  	|
+kappa zero1 exact=FALSE norm=1 method=qr triangular=FALSE 	| Inf 	|  	|
+kappa zero1 exact=FALSE norm=1 method=qr triangular=TRUE 	| Inf 	|  	|
+kappa zero1 exact=FALSE norm=1 method=direct triangular=- 	| Inf 	|  	|
+kappa zero1 exact=FALSE norm=1 method=direct triangular=FALSE 	| Inf 	|  	|
+kappa zero1 exact=FALSE norm=1 method=direct triangular=TRUE 	| Inf 	|  	|
+kappa zero1 exact=FALSE norm=O method=- triangular=- 	| Inf 	|  	|
+kappa zero1 exact=FALSE norm=O method=- triangular=FALSE 	| Inf 	|  	|
+kappa zero1 exact=FALSE norm=O method=- triangular=TRUE 	| Inf 	|  	|
+kappa zero1 exact=FALSE norm=O method=qr triangular=- 	| Inf 	|  	|
+kappa zero1 exact=FALSE norm=O method=qr triangular=FALSE 	| Inf 	|  	|
+kappa zero1 exact=FALSE norm=O method=qr triangular=TRUE 	| Inf 	|  	|
+kappa zero1 exact=FALSE norm=O method=direct triangular=- 	| Inf 	|  	|
+kappa zero1 exact=FALSE norm=O method=direct triangular=FALSE 	| Inf 	|  	|
+kappa zero1 exact=FALSE norm=O method=direct triangular=TRUE 	| Inf 	|  	|
+kappa zero1 exact=FALSE norm=o method=- triangular=- 	| Inf 	|  	|
+kappa zero1 exact=FALSE norm=o method=- triangular=FALSE 	| Inf 	|  	|
+kappa zero1 exact=FALSE norm=o method=- triangular=TRUE 	| Inf 	|  	|
+kappa zero1 exact=FALSE norm=o method=qr triangular=- 	| Inf 	|  	|
+kappa zero1 exact=FALSE norm=o method=qr triangular=FALSE 	| Inf 	|  	|
+kappa zero1 exact=FALSE norm=o method=qr triangular=TRUE 	| Inf 	|  	|
+kappa zero1 exact=FALSE norm=o method=direct triangular=- 	| Inf 	|  	|
+kappa zero1 exact=FALSE norm=o method=direct triangular=FALSE 	| Inf 	|  	|
+kappa zero1 exact=FALSE norm=o method=direct triangular=TRUE 	| Inf 	|  	|
+kappa zero1 exact=FALSE norm=I method=- triangular=- 	| Inf 	|  	|
+kappa zero1 exact=FALSE norm=I method=- triangular=FALSE 	| Inf 	|  	|
+kappa zero1 exact=FALSE norm=I method=- triangular=TRUE 	| Inf 	|  	|
+kappa zero1 exact=FALSE norm=I method=qr triangular=- 	| Inf 	|  	|
+kappa zero1 exact=FALSE norm=I method=qr triangular=FALSE 	| Inf 	|  	|
+kappa zero1 exact=FALSE norm=I method=qr triangular=TRUE 	| Inf 	|  	|
+kappa zero1 exact=FALSE norm=I method=direct triangular=- 	| Inf 	|  	|
+kappa zero1 exact=FALSE norm=I method=direct triangular=FALSE 	| Inf 	|  	|
+kappa zero1 exact=FALSE norm=I method=direct triangular=TRUE 	| Inf 	|  	|
+kappa zero1 exact=FALSE norm=i method=- triangular=- 	| Inf 	|  	|
+kappa zero1 exact=FALSE norm=i method=- triangular=FALSE 	| Inf 	|  	|
+kappa zero1 exact=FALSE norm=i method=- triangular=TRUE 	| Inf 	|  	|
+kappa zero1 exact=FALSE norm=i method=qr triangular=- 	| Inf 	|  	|
+kappa zero1 exact=FALSE norm=i method=qr triangular=FALSE 	| Inf 	|  	|
+kappa zero1 exact=FALSE norm=i method=qr triangular=TRUE 	| Inf 	|  	|
+kappa zero1 exact=FALSE norm=i method=direct triangular=- 	| Inf 	|  	|
+kappa zero1 exact=FALSE norm=i method=direct triangular=FALSE 	| Inf 	|  	|
+kappa zero1 exact=FALSE norm=i method=direct triangular=TRUE 	| Inf 	|  	|
+kappa zero1 exact=FALSE norm=2 method=- triangular=- 	| Inf 	| using 1-norm approximation for approximate 2-norm 	|
+kappa zero1 exact=FALSE norm=2 method=- triangular=FALSE 	| Inf 	| using 1-norm approximation for approximate 2-norm 	|
+kappa zero1 exact=FALSE norm=2 method=- triangular=TRUE 	| Inf 	| using 1-norm approximation for approximate 2-norm 	|
+kappa zero1 exact=FALSE norm=2 method=qr triangular=- 	| Inf 	| using 1-norm approximation for approximate 2-norm 	|
+kappa zero1 exact=FALSE norm=2 method=qr triangular=FALSE 	| Inf 	| using 1-norm approximation for approximate 2-norm 	|
+kappa zero1 exact=FALSE norm=2 method=qr triangular=TRUE 	| Inf 	| using 1-norm approximation for approximate 2-norm 	|
+kappa zero1 exact=FALSE norm=2 method=direct triangular=- 	|		|  	| ERROR argument type[1]='2' must be one of '1','O', or 'I' 
+kappa zero1 exact=FALSE norm=2 method=direct triangular=FALSE 	|		|  	| ERROR argument type[1]='2' must be one of '1','O', or 'I' 
+kappa zero1 exact=FALSE norm=2 method=direct triangular=TRUE 	| Inf 	| using 1-norm approximation for approximate 2-norm 	|
+kappa zero1 exact=FALSE norm=F method=- triangular=- 	| Inf 	| norm="F" not available here; using norm="1" 	|
+kappa zero1 exact=FALSE norm=F method=- triangular=FALSE 	| Inf 	| norm="F" not available here; using norm="1" 	|
+kappa zero1 exact=FALSE norm=F method=- triangular=TRUE 	| Inf 	| norm="F" not available here; using norm="1" 	|
+kappa zero1 exact=FALSE norm=F method=qr triangular=- 	| Inf 	| norm="F" not available here; using norm="1" 	|
+kappa zero1 exact=FALSE norm=F method=qr triangular=FALSE 	| Inf 	| norm="F" not available here; using norm="1" 	|
+kappa zero1 exact=FALSE norm=F method=qr triangular=TRUE 	| Inf 	| norm="F" not available here; using norm="1" 	|
+kappa zero1 exact=FALSE norm=F method=direct triangular=- 	|		|  	| ERROR argument type[1]='F' must be one of '1','O', or 'I' 
+kappa zero1 exact=FALSE norm=F method=direct triangular=FALSE 	|		|  	| ERROR argument type[1]='F' must be one of '1','O', or 'I' 
+kappa zero1 exact=FALSE norm=F method=direct triangular=TRUE 	| Inf 	| norm="F" not available here; using norm="1" 	|
+kappa zero1 exact=FALSE norm=f method=- triangular=- 	| Inf 	| norm="f" not available here; using norm="1" 	|
+kappa zero1 exact=FALSE norm=f method=- triangular=FALSE 	| Inf 	| norm="f" not available here; using norm="1" 	|
+kappa zero1 exact=FALSE norm=f method=- triangular=TRUE 	| Inf 	| norm="f" not available here; using norm="1" 	|
+kappa zero1 exact=FALSE norm=f method=qr triangular=- 	| Inf 	| norm="f" not available here; using norm="1" 	|
+kappa zero1 exact=FALSE norm=f method=qr triangular=FALSE 	| Inf 	| norm="f" not available here; using norm="1" 	|
+kappa zero1 exact=FALSE norm=f method=qr triangular=TRUE 	| Inf 	| norm="f" not available here; using norm="1" 	|
+kappa zero1 exact=FALSE norm=f method=direct triangular=- 	|		|  	| ERROR argument type[1]='f' must be one of '1','O', or 'I' 
+kappa zero1 exact=FALSE norm=f method=direct triangular=FALSE 	|		|  	| ERROR argument type[1]='f' must be one of '1','O', or 'I' 
+kappa zero1 exact=FALSE norm=f method=direct triangular=TRUE 	| Inf 	| norm="f" not available here; using norm="1" 	|
+kappa zero1 exact=FALSE norm=M method=- triangular=- 	| Inf 	| norm="M" not available here; using norm="1" 	|
+kappa zero1 exact=FALSE norm=M method=- triangular=FALSE 	| Inf 	| norm="M" not available here; using norm="1" 	|
+kappa zero1 exact=FALSE norm=M method=- triangular=TRUE 	| Inf 	| norm="M" not available here; using norm="1" 	|
+kappa zero1 exact=FALSE norm=M method=qr triangular=- 	| Inf 	| norm="M" not available here; using norm="1" 	|
+kappa zero1 exact=FALSE norm=M method=qr triangular=FALSE 	| Inf 	| norm="M" not available here; using norm="1" 	|
+kappa zero1 exact=FALSE norm=M method=qr triangular=TRUE 	| Inf 	| norm="M" not available here; using norm="1" 	|
+kappa zero1 exact=FALSE norm=M method=direct triangular=- 	|		|  	| ERROR argument type[1]='M' must be one of '1','O', or 'I' 
+kappa zero1 exact=FALSE norm=M method=direct triangular=FALSE 	|		|  	| ERROR argument type[1]='M' must be one of '1','O', or 'I' 
+kappa zero1 exact=FALSE norm=M method=direct triangular=TRUE 	| Inf 	| norm="M" not available here; using norm="1" 	|
+kappa zero1 exact=FALSE norm=m method=- triangular=- 	| Inf 	| norm="m" not available here; using norm="1" 	|
+kappa zero1 exact=FALSE norm=m method=- triangular=FALSE 	| Inf 	| norm="m" not available here; using norm="1" 	|
+kappa zero1 exact=FALSE norm=m method=- triangular=TRUE 	| Inf 	| norm="m" not available here; using norm="1" 	|
+kappa zero1 exact=FALSE norm=m method=qr triangular=- 	| Inf 	| norm="m" not available here; using norm="1" 	|
+kappa zero1 exact=FALSE norm=m method=qr triangular=FALSE 	| Inf 	| norm="m" not available here; using norm="1" 	|
+kappa zero1 exact=FALSE norm=m method=qr triangular=TRUE 	| Inf 	| norm="m" not available here; using norm="1" 	|
+kappa zero1 exact=FALSE norm=m method=direct triangular=- 	|		|  	| ERROR argument type[1]='m' must be one of '1','O', or 'I' 
+kappa zero1 exact=FALSE norm=m method=direct triangular=FALSE 	|		|  	| ERROR argument type[1]='m' must be one of '1','O', or 'I' 
+kappa zero1 exact=FALSE norm=m method=direct triangular=TRUE 	| Inf 	| norm="m" not available here; using norm="1" 	|
+kappa zero1 exact=FALSE norm=E method=- triangular=- 	| Inf 	| norm="E" not available here; using norm="1" 	|
+kappa zero1 exact=FALSE norm=E method=- triangular=FALSE 	| Inf 	| norm="E" not available here; using norm="1" 	|
+kappa zero1 exact=FALSE norm=E method=- triangular=TRUE 	| Inf 	| norm="E" not available here; using norm="1" 	|
+kappa zero1 exact=FALSE norm=E method=qr triangular=- 	| Inf 	| norm="E" not available here; using norm="1" 	|
+kappa zero1 exact=FALSE norm=E method=qr triangular=FALSE 	| Inf 	| norm="E" not available here; using norm="1" 	|
+kappa zero1 exact=FALSE norm=E method=qr triangular=TRUE 	| Inf 	| norm="E" not available here; using norm="1" 	|
+kappa zero1 exact=FALSE norm=E method=direct triangular=- 	|		|  	| ERROR argument type[1]='E' must be one of '1','O', or 'I' 
+kappa zero1 exact=FALSE norm=E method=direct triangular=FALSE 	|		|  	| ERROR argument type[1]='E' must be one of '1','O', or 'I' 
+kappa zero1 exact=FALSE norm=E method=direct triangular=TRUE 	| Inf 	| norm="E" not available here; using norm="1" 	|
+kappa zero1 exact=FALSE norm=e method=- triangular=- 	| Inf 	| norm="e" not available here; using norm="1" 	|
+kappa zero1 exact=FALSE norm=e method=- triangular=FALSE 	| Inf 	| norm="e" not available here; using norm="1" 	|
+kappa zero1 exact=FALSE norm=e method=- triangular=TRUE 	| Inf 	| norm="e" not available here; using norm="1" 	|
+kappa zero1 exact=FALSE norm=e method=qr triangular=- 	| Inf 	| norm="e" not available here; using norm="1" 	|
+kappa zero1 exact=FALSE norm=e method=qr triangular=FALSE 	| Inf 	| norm="e" not available here; using norm="1" 	|
+kappa zero1 exact=FALSE norm=e method=qr triangular=TRUE 	| Inf 	| norm="e" not available here; using norm="1" 	|
+kappa zero1 exact=FALSE norm=e method=direct triangular=- 	|		|  	| ERROR argument type[1]='e' must be one of '1','O', or 'I' 
+kappa zero1 exact=FALSE norm=e method=direct triangular=FALSE 	|		|  	| ERROR argument type[1]='e' must be one of '1','O', or 'I' 
+kappa zero1 exact=FALSE norm=e method=direct triangular=TRUE 	| Inf 	| norm="e" not available here; using norm="1" 	|
+kappa zero1 exact=TRUE norm=- method=- triangular=- 	| Inf 	|  	|
+kappa zero1 exact=TRUE norm=- method=- triangular=FALSE 	| Inf 	|  	|
+kappa zero1 exact=TRUE norm=- method=- triangular=TRUE 	| Inf 	|  	|
+kappa zero1 exact=TRUE norm=- method=qr triangular=- 	| Inf 	|  	|
+kappa zero1 exact=TRUE norm=- method=qr triangular=FALSE 	| Inf 	|  	|
+kappa zero1 exact=TRUE norm=- method=qr triangular=TRUE 	| Inf 	|  	|
+kappa zero1 exact=TRUE norm=- method=direct triangular=- 	| Inf 	|  	|
+kappa zero1 exact=TRUE norm=- method=direct triangular=FALSE 	| Inf 	|  	|
+kappa zero1 exact=TRUE norm=- method=direct triangular=TRUE 	| Inf 	|  	|
+kappa zero1 exact=TRUE norm=1 method=- triangular=- 	|		|  	| ERROR Lapack routine dgesv: system is exactly singular: U[1,1] = 0 
+kappa zero1 exact=TRUE norm=1 method=- triangular=FALSE 	|		|  	| ERROR Lapack routine dgesv: system is exactly singular: U[1,1] = 0 
+kappa zero1 exact=TRUE norm=1 method=- triangular=TRUE 	|		|  	| ERROR Lapack routine dgesv: system is exactly singular: U[1,1] = 0 
+kappa zero1 exact=TRUE norm=1 method=qr triangular=- 	|		|  	| ERROR Lapack routine dgesv: system is exactly singular: U[1,1] = 0 
+kappa zero1 exact=TRUE norm=1 method=qr triangular=FALSE 	|		|  	| ERROR Lapack routine dgesv: system is exactly singular: U[1,1] = 0 
+kappa zero1 exact=TRUE norm=1 method=qr triangular=TRUE 	|		|  	| ERROR Lapack routine dgesv: system is exactly singular: U[1,1] = 0 
+kappa zero1 exact=TRUE norm=1 method=direct triangular=- 	|		|  	| ERROR Lapack routine dgesv: system is exactly singular: U[1,1] = 0 
+kappa zero1 exact=TRUE norm=1 method=direct triangular=FALSE 	|		|  	| ERROR Lapack routine dgesv: system is exactly singular: U[1,1] = 0 
+kappa zero1 exact=TRUE norm=1 method=direct triangular=TRUE 	|		|  	| ERROR Lapack routine dgesv: system is exactly singular: U[1,1] = 0 
+kappa zero1 exact=TRUE norm=O method=- triangular=- 	|		|  	| ERROR Lapack routine dgesv: system is exactly singular: U[1,1] = 0 
+kappa zero1 exact=TRUE norm=O method=- triangular=FALSE 	|		|  	| ERROR Lapack routine dgesv: system is exactly singular: U[1,1] = 0 
+kappa zero1 exact=TRUE norm=O method=- triangular=TRUE 	|		|  	| ERROR Lapack routine dgesv: system is exactly singular: U[1,1] = 0 
+kappa zero1 exact=TRUE norm=O method=qr triangular=- 	|		|  	| ERROR Lapack routine dgesv: system is exactly singular: U[1,1] = 0 
+kappa zero1 exact=TRUE norm=O method=qr triangular=FALSE 	|		|  	| ERROR Lapack routine dgesv: system is exactly singular: U[1,1] = 0 
+kappa zero1 exact=TRUE norm=O method=qr triangular=TRUE 	|		|  	| ERROR Lapack routine dgesv: system is exactly singular: U[1,1] = 0 
+kappa zero1 exact=TRUE norm=O method=direct triangular=- 	|		|  	| ERROR Lapack routine dgesv: system is exactly singular: U[1,1] = 0 
+kappa zero1 exact=TRUE norm=O method=direct triangular=FALSE 	|		|  	| ERROR Lapack routine dgesv: system is exactly singular: U[1,1] = 0 
+kappa zero1 exact=TRUE norm=O method=direct triangular=TRUE 	|		|  	| ERROR Lapack routine dgesv: system is exactly singular: U[1,1] = 0 
+kappa zero1 exact=TRUE norm=o method=- triangular=- 	|		|  	| ERROR Lapack routine dgesv: system is exactly singular: U[1,1] = 0 
+kappa zero1 exact=TRUE norm=o method=- triangular=FALSE 	|		|  	| ERROR Lapack routine dgesv: system is exactly singular: U[1,1] = 0 
+kappa zero1 exact=TRUE norm=o method=- triangular=TRUE 	|		|  	| ERROR Lapack routine dgesv: system is exactly singular: U[1,1] = 0 
+kappa zero1 exact=TRUE norm=o method=qr triangular=- 	|		|  	| ERROR Lapack routine dgesv: system is exactly singular: U[1,1] = 0 
+kappa zero1 exact=TRUE norm=o method=qr triangular=FALSE 	|		|  	| ERROR Lapack routine dgesv: system is exactly singular: U[1,1] = 0 
+kappa zero1 exact=TRUE norm=o method=qr triangular=TRUE 	|		|  	| ERROR Lapack routine dgesv: system is exactly singular: U[1,1] = 0 
+kappa zero1 exact=TRUE norm=o method=direct triangular=- 	|		|  	| ERROR Lapack routine dgesv: system is exactly singular: U[1,1] = 0 
+kappa zero1 exact=TRUE norm=o method=direct triangular=FALSE 	|		|  	| ERROR Lapack routine dgesv: system is exactly singular: U[1,1] = 0 
+kappa zero1 exact=TRUE norm=o method=direct triangular=TRUE 	|		|  	| ERROR Lapack routine dgesv: system is exactly singular: U[1,1] = 0 
+kappa zero1 exact=TRUE norm=I method=- triangular=- 	|		|  	| ERROR Lapack routine dgesv: system is exactly singular: U[1,1] = 0 
+kappa zero1 exact=TRUE norm=I method=- triangular=FALSE 	|		|  	| ERROR Lapack routine dgesv: system is exactly singular: U[1,1] = 0 
+kappa zero1 exact=TRUE norm=I method=- triangular=TRUE 	|		|  	| ERROR Lapack routine dgesv: system is exactly singular: U[1,1] = 0 
+kappa zero1 exact=TRUE norm=I method=qr triangular=- 	|		|  	| ERROR Lapack routine dgesv: system is exactly singular: U[1,1] = 0 
+kappa zero1 exact=TRUE norm=I method=qr triangular=FALSE 	|		|  	| ERROR Lapack routine dgesv: system is exactly singular: U[1,1] = 0 
+kappa zero1 exact=TRUE norm=I method=qr triangular=TRUE 	|		|  	| ERROR Lapack routine dgesv: system is exactly singular: U[1,1] = 0 
+kappa zero1 exact=TRUE norm=I method=direct triangular=- 	|		|  	| ERROR Lapack routine dgesv: system is exactly singular: U[1,1] = 0 
+kappa zero1 exact=TRUE norm=I method=direct triangular=FALSE 	|		|  	| ERROR Lapack routine dgesv: system is exactly singular: U[1,1] = 0 
+kappa zero1 exact=TRUE norm=I method=direct triangular=TRUE 	|		|  	| ERROR Lapack routine dgesv: system is exactly singular: U[1,1] = 0 
+kappa zero1 exact=TRUE norm=i method=- triangular=- 	|		|  	| ERROR Lapack routine dgesv: system is exactly singular: U[1,1] = 0 
+kappa zero1 exact=TRUE norm=i method=- triangular=FALSE 	|		|  	| ERROR Lapack routine dgesv: system is exactly singular: U[1,1] = 0 
+kappa zero1 exact=TRUE norm=i method=- triangular=TRUE 	|		|  	| ERROR Lapack routine dgesv: system is exactly singular: U[1,1] = 0 
+kappa zero1 exact=TRUE norm=i method=qr triangular=- 	|		|  	| ERROR Lapack routine dgesv: system is exactly singular: U[1,1] = 0 
+kappa zero1 exact=TRUE norm=i method=qr triangular=FALSE 	|		|  	| ERROR Lapack routine dgesv: system is exactly singular: U[1,1] = 0 
+kappa zero1 exact=TRUE norm=i method=qr triangular=TRUE 	|		|  	| ERROR Lapack routine dgesv: system is exactly singular: U[1,1] = 0 
+kappa zero1 exact=TRUE norm=i method=direct triangular=- 	|		|  	| ERROR Lapack routine dgesv: system is exactly singular: U[1,1] = 0 
+kappa zero1 exact=TRUE norm=i method=direct triangular=FALSE 	|		|  	| ERROR Lapack routine dgesv: system is exactly singular: U[1,1] = 0 
+kappa zero1 exact=TRUE norm=i method=direct triangular=TRUE 	|		|  	| ERROR Lapack routine dgesv: system is exactly singular: U[1,1] = 0 
+kappa zero1 exact=TRUE norm=2 method=- triangular=- 	| Inf 	|  	|
+kappa zero1 exact=TRUE norm=2 method=- triangular=FALSE 	| Inf 	|  	|
+kappa zero1 exact=TRUE norm=2 method=- triangular=TRUE 	| Inf 	|  	|
+kappa zero1 exact=TRUE norm=2 method=qr triangular=- 	| Inf 	|  	|
+kappa zero1 exact=TRUE norm=2 method=qr triangular=FALSE 	| Inf 	|  	|
+kappa zero1 exact=TRUE norm=2 method=qr triangular=TRUE 	| Inf 	|  	|
+kappa zero1 exact=TRUE norm=2 method=direct triangular=- 	| Inf 	|  	|
+kappa zero1 exact=TRUE norm=2 method=direct triangular=FALSE 	| Inf 	|  	|
+kappa zero1 exact=TRUE norm=2 method=direct triangular=TRUE 	| Inf 	|  	|
+kappa zero1 exact=TRUE norm=F method=- triangular=- 	|		|  	| ERROR Lapack routine dgesv: system is exactly singular: U[1,1] = 0 
+kappa zero1 exact=TRUE norm=F method=- triangular=FALSE 	|		|  	| ERROR Lapack routine dgesv: system is exactly singular: U[1,1] = 0 
+kappa zero1 exact=TRUE norm=F method=- triangular=TRUE 	|		|  	| ERROR Lapack routine dgesv: system is exactly singular: U[1,1] = 0 
+kappa zero1 exact=TRUE norm=F method=qr triangular=- 	|		|  	| ERROR Lapack routine dgesv: system is exactly singular: U[1,1] = 0 
+kappa zero1 exact=TRUE norm=F method=qr triangular=FALSE 	|		|  	| ERROR Lapack routine dgesv: system is exactly singular: U[1,1] = 0 
+kappa zero1 exact=TRUE norm=F method=qr triangular=TRUE 	|		|  	| ERROR Lapack routine dgesv: system is exactly singular: U[1,1] = 0 
+kappa zero1 exact=TRUE norm=F method=direct triangular=- 	|		|  	| ERROR Lapack routine dgesv: system is exactly singular: U[1,1] = 0 
+kappa zero1 exact=TRUE norm=F method=direct triangular=FALSE 	|		|  	| ERROR Lapack routine dgesv: system is exactly singular: U[1,1] = 0 
+kappa zero1 exact=TRUE norm=F method=direct triangular=TRUE 	|		|  	| ERROR Lapack routine dgesv: system is exactly singular: U[1,1] = 0 
+kappa zero1 exact=TRUE norm=f method=- triangular=- 	|		|  	| ERROR Lapack routine dgesv: system is exactly singular: U[1,1] = 0 
+kappa zero1 exact=TRUE norm=f method=- triangular=FALSE 	|		|  	| ERROR Lapack routine dgesv: system is exactly singular: U[1,1] = 0 
+kappa zero1 exact=TRUE norm=f method=- triangular=TRUE 	|		|  	| ERROR Lapack routine dgesv: system is exactly singular: U[1,1] = 0 
+kappa zero1 exact=TRUE norm=f method=qr triangular=- 	|		|  	| ERROR Lapack routine dgesv: system is exactly singular: U[1,1] = 0 
+kappa zero1 exact=TRUE norm=f method=qr triangular=FALSE 	|		|  	| ERROR Lapack routine dgesv: system is exactly singular: U[1,1] = 0 
+kappa zero1 exact=TRUE norm=f method=qr triangular=TRUE 	|		|  	| ERROR Lapack routine dgesv: system is exactly singular: U[1,1] = 0 
+kappa zero1 exact=TRUE norm=f method=direct triangular=- 	|		|  	| ERROR Lapack routine dgesv: system is exactly singular: U[1,1] = 0 
+kappa zero1 exact=TRUE norm=f method=direct triangular=FALSE 	|		|  	| ERROR Lapack routine dgesv: system is exactly singular: U[1,1] = 0 
+kappa zero1 exact=TRUE norm=f method=direct triangular=TRUE 	|		|  	| ERROR Lapack routine dgesv: system is exactly singular: U[1,1] = 0 
+kappa zero1 exact=TRUE norm=M method=- triangular=- 	|		|  	| ERROR Lapack routine dgesv: system is exactly singular: U[1,1] = 0 
+kappa zero1 exact=TRUE norm=M method=- triangular=FALSE 	|		|  	| ERROR Lapack routine dgesv: system is exactly singular: U[1,1] = 0 
+kappa zero1 exact=TRUE norm=M method=- triangular=TRUE 	|		|  	| ERROR Lapack routine dgesv: system is exactly singular: U[1,1] = 0 
+kappa zero1 exact=TRUE norm=M method=qr triangular=- 	|		|  	| ERROR Lapack routine dgesv: system is exactly singular: U[1,1] = 0 
+kappa zero1 exact=TRUE norm=M method=qr triangular=FALSE 	|		|  	| ERROR Lapack routine dgesv: system is exactly singular: U[1,1] = 0 
+kappa zero1 exact=TRUE norm=M method=qr triangular=TRUE 	|		|  	| ERROR Lapack routine dgesv: system is exactly singular: U[1,1] = 0 
+kappa zero1 exact=TRUE norm=M method=direct triangular=- 	|		|  	| ERROR Lapack routine dgesv: system is exactly singular: U[1,1] = 0 
+kappa zero1 exact=TRUE norm=M method=direct triangular=FALSE 	|		|  	| ERROR Lapack routine dgesv: system is exactly singular: U[1,1] = 0 
+kappa zero1 exact=TRUE norm=M method=direct triangular=TRUE 	|		|  	| ERROR Lapack routine dgesv: system is exactly singular: U[1,1] = 0 
+kappa zero1 exact=TRUE norm=m method=- triangular=- 	|		|  	| ERROR Lapack routine dgesv: system is exactly singular: U[1,1] = 0 
+kappa zero1 exact=TRUE norm=m method=- triangular=FALSE 	|		|  	| ERROR Lapack routine dgesv: system is exactly singular: U[1,1] = 0 
+kappa zero1 exact=TRUE norm=m method=- triangular=TRUE 	|		|  	| ERROR Lapack routine dgesv: system is exactly singular: U[1,1] = 0 
+kappa zero1 exact=TRUE norm=m method=qr triangular=- 	|		|  	| ERROR Lapack routine dgesv: system is exactly singular: U[1,1] = 0 
+kappa zero1 exact=TRUE norm=m method=qr triangular=FALSE 	|		|  	| ERROR Lapack routine dgesv: system is exactly singular: U[1,1] = 0 
+kappa zero1 exact=TRUE norm=m method=qr triangular=TRUE 	|		|  	| ERROR Lapack routine dgesv: system is exactly singular: U[1,1] = 0 
+kappa zero1 exact=TRUE norm=m method=direct triangular=- 	|		|  	| ERROR Lapack routine dgesv: system is exactly singular: U[1,1] = 0 
+kappa zero1 exact=TRUE norm=m method=direct triangular=FALSE 	|		|  	| ERROR Lapack routine dgesv: system is exactly singular: U[1,1] = 0 
+kappa zero1 exact=TRUE norm=m method=direct triangular=TRUE 	|		|  	| ERROR Lapack routine dgesv: system is exactly singular: U[1,1] = 0 
+kappa zero1 exact=TRUE norm=E method=- triangular=- 	|		|  	| ERROR Lapack routine dgesv: system is exactly singular: U[1,1] = 0 
+kappa zero1 exact=TRUE norm=E method=- triangular=FALSE 	|		|  	| ERROR Lapack routine dgesv: system is exactly singular: U[1,1] = 0 
+kappa zero1 exact=TRUE norm=E method=- triangular=TRUE 	|		|  	| ERROR Lapack routine dgesv: system is exactly singular: U[1,1] = 0 
+kappa zero1 exact=TRUE norm=E method=qr triangular=- 	|		|  	| ERROR Lapack routine dgesv: system is exactly singular: U[1,1] = 0 
+kappa zero1 exact=TRUE norm=E method=qr triangular=FALSE 	|		|  	| ERROR Lapack routine dgesv: system is exactly singular: U[1,1] = 0 
+kappa zero1 exact=TRUE norm=E method=qr triangular=TRUE 	|		|  	| ERROR Lapack routine dgesv: system is exactly singular: U[1,1] = 0 
+kappa zero1 exact=TRUE norm=E method=direct triangular=- 	|		|  	| ERROR Lapack routine dgesv: system is exactly singular: U[1,1] = 0 
+kappa zero1 exact=TRUE norm=E method=direct triangular=FALSE 	|		|  	| ERROR Lapack routine dgesv: system is exactly singular: U[1,1] = 0 
+kappa zero1 exact=TRUE norm=E method=direct triangular=TRUE 	|		|  	| ERROR Lapack routine dgesv: system is exactly singular: U[1,1] = 0 
+kappa zero1 exact=TRUE norm=e method=- triangular=- 	|		|  	| ERROR Lapack routine dgesv: system is exactly singular: U[1,1] = 0 
+kappa zero1 exact=TRUE norm=e method=- triangular=FALSE 	|		|  	| ERROR Lapack routine dgesv: system is exactly singular: U[1,1] = 0 
+kappa zero1 exact=TRUE norm=e method=- triangular=TRUE 	|		|  	| ERROR Lapack routine dgesv: system is exactly singular: U[1,1] = 0 
+kappa zero1 exact=TRUE norm=e method=qr triangular=- 	|		|  	| ERROR Lapack routine dgesv: system is exactly singular: U[1,1] = 0 
+kappa zero1 exact=TRUE norm=e method=qr triangular=FALSE 	|		|  	| ERROR Lapack routine dgesv: system is exactly singular: U[1,1] = 0 
+kappa zero1 exact=TRUE norm=e method=qr triangular=TRUE 	|		|  	| ERROR Lapack routine dgesv: system is exactly singular: U[1,1] = 0 
+kappa zero1 exact=TRUE norm=e method=direct triangular=- 	|		|  	| ERROR Lapack routine dgesv: system is exactly singular: U[1,1] = 0 
+kappa zero1 exact=TRUE norm=e method=direct triangular=FALSE 	|		|  	| ERROR Lapack routine dgesv: system is exactly singular: U[1,1] = 0 
+kappa zero1 exact=TRUE norm=e method=direct triangular=TRUE 	|		|  	| ERROR Lapack routine dgesv: system is exactly singular: U[1,1] = 0 
+kappa sing exact=FALSE norm=- method=- triangular=- 	| Inf 	|  	|
+kappa sing exact=FALSE norm=- method=- triangular=FALSE 	| Inf 	|  	|
+kappa sing exact=FALSE norm=- method=- triangular=TRUE 	| Inf 	|  	|
+kappa sing exact=FALSE norm=- method=qr triangular=- 	| Inf 	|  	|
+kappa sing exact=FALSE norm=- method=qr triangular=FALSE 	| Inf 	|  	|
+kappa sing exact=FALSE norm=- method=qr triangular=TRUE 	| Inf 	|  	|
+kappa sing exact=FALSE norm=- method=direct triangular=- 	| Inf 	|  	|
+kappa sing exact=FALSE norm=- method=direct triangular=FALSE 	| Inf 	|  	|
+kappa sing exact=FALSE norm=- method=direct triangular=TRUE 	| 8.9 	|  	|
+kappa sing exact=FALSE norm=1 method=- triangular=- 	| Inf 	|  	|
+kappa sing exact=FALSE norm=1 method=- triangular=FALSE 	| Inf 	|  	|
+kappa sing exact=FALSE norm=1 method=- triangular=TRUE 	| Inf 	|  	|
+kappa sing exact=FALSE norm=1 method=qr triangular=- 	| Inf 	|  	|
+kappa sing exact=FALSE norm=1 method=qr triangular=FALSE 	| Inf 	|  	|
+kappa sing exact=FALSE norm=1 method=qr triangular=TRUE 	| Inf 	|  	|
+kappa sing exact=FALSE norm=1 method=direct triangular=- 	| Inf 	|  	|
+kappa sing exact=FALSE norm=1 method=direct triangular=FALSE 	| Inf 	|  	|
+kappa sing exact=FALSE norm=1 method=direct triangular=TRUE 	| 8.9 	|  	|
+kappa sing exact=FALSE norm=O method=- triangular=- 	| Inf 	|  	|
+kappa sing exact=FALSE norm=O method=- triangular=FALSE 	| Inf 	|  	|
+kappa sing exact=FALSE norm=O method=- triangular=TRUE 	| Inf 	|  	|
+kappa sing exact=FALSE norm=O method=qr triangular=- 	| Inf 	|  	|
+kappa sing exact=FALSE norm=O method=qr triangular=FALSE 	| Inf 	|  	|
+kappa sing exact=FALSE norm=O method=qr triangular=TRUE 	| Inf 	|  	|
+kappa sing exact=FALSE norm=O method=direct triangular=- 	| Inf 	|  	|
+kappa sing exact=FALSE norm=O method=direct triangular=FALSE 	| Inf 	|  	|
+kappa sing exact=FALSE norm=O method=direct triangular=TRUE 	| 8.9 	|  	|
+kappa sing exact=FALSE norm=o method=- triangular=- 	| Inf 	|  	|
+kappa sing exact=FALSE norm=o method=- triangular=FALSE 	| Inf 	|  	|
+kappa sing exact=FALSE norm=o method=- triangular=TRUE 	| Inf 	|  	|
+kappa sing exact=FALSE norm=o method=qr triangular=- 	| Inf 	|  	|
+kappa sing exact=FALSE norm=o method=qr triangular=FALSE 	| Inf 	|  	|
+kappa sing exact=FALSE norm=o method=qr triangular=TRUE 	| Inf 	|  	|
+kappa sing exact=FALSE norm=o method=direct triangular=- 	| Inf 	|  	|
+kappa sing exact=FALSE norm=o method=direct triangular=FALSE 	| Inf 	|  	|
+kappa sing exact=FALSE norm=o method=direct triangular=TRUE 	| 8.9 	|  	|
+kappa sing exact=FALSE norm=I method=- triangular=- 	| Inf 	|  	|
+kappa sing exact=FALSE norm=I method=- triangular=FALSE 	| Inf 	|  	|
+kappa sing exact=FALSE norm=I method=- triangular=TRUE 	| Inf 	|  	|
+kappa sing exact=FALSE norm=I method=qr triangular=- 	| Inf 	|  	|
+kappa sing exact=FALSE norm=I method=qr triangular=FALSE 	| Inf 	|  	|
+kappa sing exact=FALSE norm=I method=qr triangular=TRUE 	| Inf 	|  	|
+kappa sing exact=FALSE norm=I method=direct triangular=- 	| Inf 	|  	|
+kappa sing exact=FALSE norm=I method=direct triangular=FALSE 	| Inf 	|  	|
+kappa sing exact=FALSE norm=I method=direct triangular=TRUE 	| 18.3824 	|  	|
+kappa sing exact=FALSE norm=i method=- triangular=- 	| Inf 	|  	|
+kappa sing exact=FALSE norm=i method=- triangular=FALSE 	| Inf 	|  	|
+kappa sing exact=FALSE norm=i method=- triangular=TRUE 	| Inf 	|  	|
+kappa sing exact=FALSE norm=i method=qr triangular=- 	| Inf 	|  	|
+kappa sing exact=FALSE norm=i method=qr triangular=FALSE 	| Inf 	|  	|
+kappa sing exact=FALSE norm=i method=qr triangular=TRUE 	| Inf 	|  	|
+kappa sing exact=FALSE norm=i method=direct triangular=- 	| Inf 	|  	|
+kappa sing exact=FALSE norm=i method=direct triangular=FALSE 	| Inf 	|  	|
+kappa sing exact=FALSE norm=i method=direct triangular=TRUE 	| 8.9 	|  	|
+kappa sing exact=FALSE norm=2 method=- triangular=- 	| Inf 	| using 1-norm approximation for approximate 2-norm 	|
+kappa sing exact=FALSE norm=2 method=- triangular=FALSE 	| Inf 	| using 1-norm approximation for approximate 2-norm 	|
+kappa sing exact=FALSE norm=2 method=- triangular=TRUE 	| Inf 	| using 1-norm approximation for approximate 2-norm 	|
+kappa sing exact=FALSE norm=2 method=qr triangular=- 	| Inf 	| using 1-norm approximation for approximate 2-norm 	|
+kappa sing exact=FALSE norm=2 method=qr triangular=FALSE 	| Inf 	| using 1-norm approximation for approximate 2-norm 	|
+kappa sing exact=FALSE norm=2 method=qr triangular=TRUE 	| Inf 	| using 1-norm approximation for approximate 2-norm 	|
+kappa sing exact=FALSE norm=2 method=direct triangular=- 	|		|  	| ERROR argument type[1]='2' must be one of '1','O', or 'I' 
+kappa sing exact=FALSE norm=2 method=direct triangular=FALSE 	|		|  	| ERROR argument type[1]='2' must be one of '1','O', or 'I' 
+kappa sing exact=FALSE norm=2 method=direct triangular=TRUE 	| 8.9 	| using 1-norm approximation for approximate 2-norm 	|
+kappa sing exact=FALSE norm=F method=- triangular=- 	| Inf 	| norm="F" not available here; using norm="1" 	|
+kappa sing exact=FALSE norm=F method=- triangular=FALSE 	| Inf 	| norm="F" not available here; using norm="1" 	|
+kappa sing exact=FALSE norm=F method=- triangular=TRUE 	| Inf 	| norm="F" not available here; using norm="1" 	|
+kappa sing exact=FALSE norm=F method=qr triangular=- 	| Inf 	| norm="F" not available here; using norm="1" 	|
+kappa sing exact=FALSE norm=F method=qr triangular=FALSE 	| Inf 	| norm="F" not available here; using norm="1" 	|
+kappa sing exact=FALSE norm=F method=qr triangular=TRUE 	| Inf 	| norm="F" not available here; using norm="1" 	|
+kappa sing exact=FALSE norm=F method=direct triangular=- 	|		|  	| ERROR argument type[1]='F' must be one of '1','O', or 'I' 
+kappa sing exact=FALSE norm=F method=direct triangular=FALSE 	|		|  	| ERROR argument type[1]='F' must be one of '1','O', or 'I' 
+kappa sing exact=FALSE norm=F method=direct triangular=TRUE 	| 8.9 	| norm="F" not available here; using norm="1" 	|
+kappa sing exact=FALSE norm=f method=- triangular=- 	| Inf 	| norm="f" not available here; using norm="1" 	|
+kappa sing exact=FALSE norm=f method=- triangular=FALSE 	| Inf 	| norm="f" not available here; using norm="1" 	|
+kappa sing exact=FALSE norm=f method=- triangular=TRUE 	| Inf 	| norm="f" not available here; using norm="1" 	|
+kappa sing exact=FALSE norm=f method=qr triangular=- 	| Inf 	| norm="f" not available here; using norm="1" 	|
+kappa sing exact=FALSE norm=f method=qr triangular=FALSE 	| Inf 	| norm="f" not available here; using norm="1" 	|
+kappa sing exact=FALSE norm=f method=qr triangular=TRUE 	| Inf 	| norm="f" not available here; using norm="1" 	|
+kappa sing exact=FALSE norm=f method=direct triangular=- 	|		|  	| ERROR argument type[1]='f' must be one of '1','O', or 'I' 
+kappa sing exact=FALSE norm=f method=direct triangular=FALSE 	|		|  	| ERROR argument type[1]='f' must be one of '1','O', or 'I' 
+kappa sing exact=FALSE norm=f method=direct triangular=TRUE 	| 8.9 	| norm="f" not available here; using norm="1" 	|
+kappa sing exact=FALSE norm=M method=- triangular=- 	| Inf 	| norm="M" not available here; using norm="1" 	|
+kappa sing exact=FALSE norm=M method=- triangular=FALSE 	| Inf 	| norm="M" not available here; using norm="1" 	|
+kappa sing exact=FALSE norm=M method=- triangular=TRUE 	| Inf 	| norm="M" not available here; using norm="1" 	|
+kappa sing exact=FALSE norm=M method=qr triangular=- 	| Inf 	| norm="M" not available here; using norm="1" 	|
+kappa sing exact=FALSE norm=M method=qr triangular=FALSE 	| Inf 	| norm="M" not available here; using norm="1" 	|
+kappa sing exact=FALSE norm=M method=qr triangular=TRUE 	| Inf 	| norm="M" not available here; using norm="1" 	|
+kappa sing exact=FALSE norm=M method=direct triangular=- 	|		|  	| ERROR argument type[1]='M' must be one of '1','O', or 'I' 
+kappa sing exact=FALSE norm=M method=direct triangular=FALSE 	|		|  	| ERROR argument type[1]='M' must be one of '1','O', or 'I' 
+kappa sing exact=FALSE norm=M method=direct triangular=TRUE 	| 8.9 	| norm="M" not available here; using norm="1" 	|
+kappa sing exact=FALSE norm=m method=- triangular=- 	| Inf 	| norm="m" not available here; using norm="1" 	|
+kappa sing exact=FALSE norm=m method=- triangular=FALSE 	| Inf 	| norm="m" not available here; using norm="1" 	|
+kappa sing exact=FALSE norm=m method=- triangular=TRUE 	| Inf 	| norm="m" not available here; using norm="1" 	|
+kappa sing exact=FALSE norm=m method=qr triangular=- 	| Inf 	| norm="m" not available here; using norm="1" 	|
+kappa sing exact=FALSE norm=m method=qr triangular=FALSE 	| Inf 	| norm="m" not available here; using norm="1" 	|
+kappa sing exact=FALSE norm=m method=qr triangular=TRUE 	| Inf 	| norm="m" not available here; using norm="1" 	|
+kappa sing exact=FALSE norm=m method=direct triangular=- 	|		|  	| ERROR argument type[1]='m' must be one of '1','O', or 'I' 
+kappa sing exact=FALSE norm=m method=direct triangular=FALSE 	|		|  	| ERROR argument type[1]='m' must be one of '1','O', or 'I' 
+kappa sing exact=FALSE norm=m method=direct triangular=TRUE 	| 8.9 	| norm="m" not available here; using norm="1" 	|
+kappa sing exact=FALSE norm=E method=- triangular=- 	| Inf 	| norm="E" not available here; using norm="1" 	|
+kappa sing exact=FALSE norm=E method=- triangular=FALSE 	| Inf 	| norm="E" not available here; using norm="1" 	|
+kappa sing exact=FALSE norm=E method=- triangular=TRUE 	| Inf 	| norm="E" not available here; using norm="1" 	|
+kappa sing exact=FALSE norm=E method=qr triangular=- 	| Inf 	| norm="E" not available here; using norm="1" 	|
+kappa sing exact=FALSE norm=E method=qr triangular=FALSE 	| Inf 	| norm="E" not available here; using norm="1" 	|
+kappa sing exact=FALSE norm=E method=qr triangular=TRUE 	| Inf 	| norm="E" not available here; using norm="1" 	|
+kappa sing exact=FALSE norm=E method=direct triangular=- 	|		|  	| ERROR argument type[1]='E' must be one of '1','O', or 'I' 
+kappa sing exact=FALSE norm=E method=direct triangular=FALSE 	|		|  	| ERROR argument type[1]='E' must be one of '1','O', or 'I' 
+kappa sing exact=FALSE norm=E method=direct triangular=TRUE 	| 8.9 	| norm="E" not available here; using norm="1" 	|
+kappa sing exact=FALSE norm=e method=- triangular=- 	| Inf 	| norm="e" not available here; using norm="1" 	|
+kappa sing exact=FALSE norm=e method=- triangular=FALSE 	| Inf 	| norm="e" not available here; using norm="1" 	|
+kappa sing exact=FALSE norm=e method=- triangular=TRUE 	| Inf 	| norm="e" not available here; using norm="1" 	|
+kappa sing exact=FALSE norm=e method=qr triangular=- 	| Inf 	| norm="e" not available here; using norm="1" 	|
+kappa sing exact=FALSE norm=e method=qr triangular=FALSE 	| Inf 	| norm="e" not available here; using norm="1" 	|
+kappa sing exact=FALSE norm=e method=qr triangular=TRUE 	| Inf 	| norm="e" not available here; using norm="1" 	|
+kappa sing exact=FALSE norm=e method=direct triangular=- 	|		|  	| ERROR argument type[1]='e' must be one of '1','O', or 'I' 
+kappa sing exact=FALSE norm=e method=direct triangular=FALSE 	|		|  	| ERROR argument type[1]='e' must be one of '1','O', or 'I' 
+kappa sing exact=FALSE norm=e method=direct triangular=TRUE 	| 8.9 	| norm="e" not available here; using norm="1" 	|
+kappa sing exact=TRUE norm=- method=- triangular=- 	| 1.37297e+16 	|  	|
+kappa sing exact=TRUE norm=- method=- triangular=FALSE 	| 1.37297e+16 	|  	|
+kappa sing exact=TRUE norm=- method=- triangular=TRUE 	| 1.37297e+16 	|  	|
+kappa sing exact=TRUE norm=- method=qr triangular=- 	| 1.37297e+16 	|  	|
+kappa sing exact=TRUE norm=- method=qr triangular=FALSE 	| 1.37297e+16 	|  	|
+kappa sing exact=TRUE norm=- method=qr triangular=TRUE 	| 1.37297e+16 	|  	|
+kappa sing exact=TRUE norm=- method=direct triangular=- 	| 1.37297e+16 	|  	|
+kappa sing exact=TRUE norm=- method=direct triangular=FALSE 	| 1.37297e+16 	|  	|
+kappa sing exact=TRUE norm=- method=direct triangular=TRUE 	| 1.37297e+16 	|  	|
+kappa sing exact=TRUE norm=1 method=- triangular=- 	|		|  	| ERROR Lapack routine dgesv: system is exactly singular: U[2,2] = 0 
+kappa sing exact=TRUE norm=1 method=- triangular=FALSE 	|		|  	| ERROR Lapack routine dgesv: system is exactly singular: U[2,2] = 0 
+kappa sing exact=TRUE norm=1 method=- triangular=TRUE 	|		|  	| ERROR Lapack routine dgesv: system is exactly singular: U[2,2] = 0 
+kappa sing exact=TRUE norm=1 method=qr triangular=- 	|		|  	| ERROR Lapack routine dgesv: system is exactly singular: U[2,2] = 0 
+kappa sing exact=TRUE norm=1 method=qr triangular=FALSE 	|		|  	| ERROR Lapack routine dgesv: system is exactly singular: U[2,2] = 0 
+kappa sing exact=TRUE norm=1 method=qr triangular=TRUE 	|		|  	| ERROR Lapack routine dgesv: system is exactly singular: U[2,2] = 0 
+kappa sing exact=TRUE norm=1 method=direct triangular=- 	|		|  	| ERROR Lapack routine dgesv: system is exactly singular: U[2,2] = 0 
+kappa sing exact=TRUE norm=1 method=direct triangular=FALSE 	|		|  	| ERROR Lapack routine dgesv: system is exactly singular: U[2,2] = 0 
+kappa sing exact=TRUE norm=1 method=direct triangular=TRUE 	|		|  	| ERROR Lapack routine dgesv: system is exactly singular: U[2,2] = 0 
+kappa sing exact=TRUE norm=O method=- triangular=- 	|		|  	| ERROR Lapack routine dgesv: system is exactly singular: U[2,2] = 0 
+kappa sing exact=TRUE norm=O method=- triangular=FALSE 	|		|  	| ERROR Lapack routine dgesv: system is exactly singular: U[2,2] = 0 
+kappa sing exact=TRUE norm=O method=- triangular=TRUE 	|		|  	| ERROR Lapack routine dgesv: system is exactly singular: U[2,2] = 0 
+kappa sing exact=TRUE norm=O method=qr triangular=- 	|		|  	| ERROR Lapack routine dgesv: system is exactly singular: U[2,2] = 0 
+kappa sing exact=TRUE norm=O method=qr triangular=FALSE 	|		|  	| ERROR Lapack routine dgesv: system is exactly singular: U[2,2] = 0 
+kappa sing exact=TRUE norm=O method=qr triangular=TRUE 	|		|  	| ERROR Lapack routine dgesv: system is exactly singular: U[2,2] = 0 
+kappa sing exact=TRUE norm=O method=direct triangular=- 	|		|  	| ERROR Lapack routine dgesv: system is exactly singular: U[2,2] = 0 
+kappa sing exact=TRUE norm=O method=direct triangular=FALSE 	|		|  	| ERROR Lapack routine dgesv: system is exactly singular: U[2,2] = 0 
+kappa sing exact=TRUE norm=O method=direct triangular=TRUE 	|		|  	| ERROR Lapack routine dgesv: system is exactly singular: U[2,2] = 0 
+kappa sing exact=TRUE norm=o method=- triangular=- 	|		|  	| ERROR Lapack routine dgesv: system is exactly singular: U[2,2] = 0 
+kappa sing exact=TRUE norm=o method=- triangular=FALSE 	|		|  	| ERROR Lapack routine dgesv: system is exactly singular: U[2,2] = 0 
+kappa sing exact=TRUE norm=o method=- triangular=TRUE 	|		|  	| ERROR Lapack routine dgesv: system is exactly singular: U[2,2] = 0 
+kappa sing exact=TRUE norm=o method=qr triangular=- 	|		|  	| ERROR Lapack routine dgesv: system is exactly singular: U[2,2] = 0 
+kappa sing exact=TRUE norm=o method=qr triangular=FALSE 	|		|  	| ERROR Lapack routine dgesv: system is exactly singular: U[2,2] = 0 
+kappa sing exact=TRUE norm=o method=qr triangular=TRUE 	|		|  	| ERROR Lapack routine dgesv: system is exactly singular: U[2,2] = 0 
+kappa sing exact=TRUE norm=o method=direct triangular=- 	|		|  	| ERROR Lapack routine dgesv: system is exactly singular: U[2,2] = 0 
+kappa sing exact=TRUE norm=o method=direct triangular=FALSE 	|		|  	| ERROR Lapack routine dgesv: system is exactly singular: U[2,2] = 0 
+kappa sing exact=TRUE norm=o method=direct triangular=TRUE 	|		|  	| ERROR Lapack routine dgesv: system is exactly singular: U[2,2] = 0 
+kappa sing exact=TRUE norm=I method=- triangular=- 	|		|  	| ERROR Lapack routine dgesv: system is exactly singular: U[2,2] = 0 
+kappa sing exact=TRUE norm=I method=- triangular=FALSE 	|		|  	| ERROR Lapack routine dgesv: system is exactly singular: U[2,2] = 0 
+kappa sing exact=TRUE norm=I method=- triangular=TRUE 	|		|  	| ERROR Lapack routine dgesv: system is exactly singular: U[2,2] = 0 
+kappa sing exact=TRUE norm=I method=qr triangular=- 	|		|  	| ERROR Lapack routine dgesv: system is exactly singular: U[2,2] = 0 
+kappa sing exact=TRUE norm=I method=qr triangular=FALSE 	|		|  	| ERROR Lapack routine dgesv: system is exactly singular: U[2,2] = 0 
+kappa sing exact=TRUE norm=I method=qr triangular=TRUE 	|		|  	| ERROR Lapack routine dgesv: system is exactly singular: U[2,2] = 0 
+kappa sing exact=TRUE norm=I method=direct triangular=- 	|		|  	| ERROR Lapack routine dgesv: system is exactly singular: U[2,2] = 0 
+kappa sing exact=TRUE norm=I method=direct triangular=FALSE 	|		|  	| ERROR Lapack routine dgesv: system is exactly singular: U[2,2] = 0 
+kappa sing exact=TRUE norm=I method=direct triangular=TRUE 	|		|  	| ERROR Lapack routine dgesv: system is exactly singular: U[2,2] = 0 
+kappa sing exact=TRUE norm=i method=- triangular=- 	|		|  	| ERROR Lapack routine dgesv: system is exactly singular: U[2,2] = 0 
+kappa sing exact=TRUE norm=i method=- triangular=FALSE 	|		|  	| ERROR Lapack routine dgesv: system is exactly singular: U[2,2] = 0 
+kappa sing exact=TRUE norm=i method=- triangular=TRUE 	|		|  	| ERROR Lapack routine dgesv: system is exactly singular: U[2,2] = 0 
+kappa sing exact=TRUE norm=i method=qr triangular=- 	|		|  	| ERROR Lapack routine dgesv: system is exactly singular: U[2,2] = 0 
+kappa sing exact=TRUE norm=i method=qr triangular=FALSE 	|		|  	| ERROR Lapack routine dgesv: system is exactly singular: U[2,2] = 0 
+kappa sing exact=TRUE norm=i method=qr triangular=TRUE 	|		|  	| ERROR Lapack routine dgesv: system is exactly singular: U[2,2] = 0 
+kappa sing exact=TRUE norm=i method=direct triangular=- 	|		|  	| ERROR Lapack routine dgesv: system is exactly singular: U[2,2] = 0 
+kappa sing exact=TRUE norm=i method=direct triangular=FALSE 	|		|  	| ERROR Lapack routine dgesv: system is exactly singular: U[2,2] = 0 
+kappa sing exact=TRUE norm=i method=direct triangular=TRUE 	|		|  	| ERROR Lapack routine dgesv: system is exactly singular: U[2,2] = 0 
+kappa sing exact=TRUE norm=2 method=- triangular=- 	| 1.37297e+16 	|  	|
+kappa sing exact=TRUE norm=2 method=- triangular=FALSE 	| 1.37297e+16 	|  	|
+kappa sing exact=TRUE norm=2 method=- triangular=TRUE 	| 1.37297e+16 	|  	|
+kappa sing exact=TRUE norm=2 method=qr triangular=- 	| 1.37297e+16 	|  	|
+kappa sing exact=TRUE norm=2 method=qr triangular=FALSE 	| 1.37297e+16 	|  	|
+kappa sing exact=TRUE norm=2 method=qr triangular=TRUE 	| 1.37297e+16 	|  	|
+kappa sing exact=TRUE norm=2 method=direct triangular=- 	| 1.37297e+16 	|  	|
+kappa sing exact=TRUE norm=2 method=direct triangular=FALSE 	| 1.37297e+16 	|  	|
+kappa sing exact=TRUE norm=2 method=direct triangular=TRUE 	| 1.37297e+16 	|  	|
+kappa sing exact=TRUE norm=F method=- triangular=- 	|		|  	| ERROR Lapack routine dgesv: system is exactly singular: U[2,2] = 0 
+kappa sing exact=TRUE norm=F method=- triangular=FALSE 	|		|  	| ERROR Lapack routine dgesv: system is exactly singular: U[2,2] = 0 
+kappa sing exact=TRUE norm=F method=- triangular=TRUE 	|		|  	| ERROR Lapack routine dgesv: system is exactly singular: U[2,2] = 0 
+kappa sing exact=TRUE norm=F method=qr triangular=- 	|		|  	| ERROR Lapack routine dgesv: system is exactly singular: U[2,2] = 0 
+kappa sing exact=TRUE norm=F method=qr triangular=FALSE 	|		|  	| ERROR Lapack routine dgesv: system is exactly singular: U[2,2] = 0 
+kappa sing exact=TRUE norm=F method=qr triangular=TRUE 	|		|  	| ERROR Lapack routine dgesv: system is exactly singular: U[2,2] = 0 
+kappa sing exact=TRUE norm=F method=direct triangular=- 	|		|  	| ERROR Lapack routine dgesv: system is exactly singular: U[2,2] = 0 
+kappa sing exact=TRUE norm=F method=direct triangular=FALSE 	|		|  	| ERROR Lapack routine dgesv: system is exactly singular: U[2,2] = 0 
+kappa sing exact=TRUE norm=F method=direct triangular=TRUE 	|		|  	| ERROR Lapack routine dgesv: system is exactly singular: U[2,2] = 0 
+kappa sing exact=TRUE norm=f method=- triangular=- 	|		|  	| ERROR Lapack routine dgesv: system is exactly singular: U[2,2] = 0 
+kappa sing exact=TRUE norm=f method=- triangular=FALSE 	|		|  	| ERROR Lapack routine dgesv: system is exactly singular: U[2,2] = 0 
+kappa sing exact=TRUE norm=f method=- triangular=TRUE 	|		|  	| ERROR Lapack routine dgesv: system is exactly singular: U[2,2] = 0 
+kappa sing exact=TRUE norm=f method=qr triangular=- 	|		|  	| ERROR Lapack routine dgesv: system is exactly singular: U[2,2] = 0 
+kappa sing exact=TRUE norm=f method=qr triangular=FALSE 	|		|  	| ERROR Lapack routine dgesv: system is exactly singular: U[2,2] = 0 
+kappa sing exact=TRUE norm=f method=qr triangular=TRUE 	|		|  	| ERROR Lapack routine dgesv: system is exactly singular: U[2,2] = 0 
+kappa sing exact=TRUE norm=f method=direct triangular=- 	|		|  	| ERROR Lapack routine dgesv: system is exactly singular: U[2,2] = 0 
+kappa sing exact=TRUE norm=f method=direct triangular=FALSE 	|		|  	| ERROR Lapack routine dgesv: system is exactly singular: U[2,2] = 0 
+kappa sing exact=TRUE norm=f method=direct triangular=TRUE 	|		|  	| ERROR Lapack routine dgesv: system is exactly singular: U[2,2] = 0 
+kappa sing exact=TRUE norm=M method=- triangular=- 	|		|  	| ERROR Lapack routine dgesv: system is exactly singular: U[2,2] = 0 
+kappa sing exact=TRUE norm=M method=- triangular=FALSE 	|		|  	| ERROR Lapack routine dgesv: system is exactly singular: U[2,2] = 0 
+kappa sing exact=TRUE norm=M method=- triangular=TRUE 	|		|  	| ERROR Lapack routine dgesv: system is exactly singular: U[2,2] = 0 
+kappa sing exact=TRUE norm=M method=qr triangular=- 	|		|  	| ERROR Lapack routine dgesv: system is exactly singular: U[2,2] = 0 
+kappa sing exact=TRUE norm=M method=qr triangular=FALSE 	|		|  	| ERROR Lapack routine dgesv: system is exactly singular: U[2,2] = 0 
+kappa sing exact=TRUE norm=M method=qr triangular=TRUE 	|		|  	| ERROR Lapack routine dgesv: system is exactly singular: U[2,2] = 0 
+kappa sing exact=TRUE norm=M method=direct triangular=- 	|		|  	| ERROR Lapack routine dgesv: system is exactly singular: U[2,2] = 0 
+kappa sing exact=TRUE norm=M method=direct triangular=FALSE 	|		|  	| ERROR Lapack routine dgesv: system is exactly singular: U[2,2] = 0 
+kappa sing exact=TRUE norm=M method=direct triangular=TRUE 	|		|  	| ERROR Lapack routine dgesv: system is exactly singular: U[2,2] = 0 
+kappa sing exact=TRUE norm=m method=- triangular=- 	|		|  	| ERROR Lapack routine dgesv: system is exactly singular: U[2,2] = 0 
+kappa sing exact=TRUE norm=m method=- triangular=FALSE 	|		|  	| ERROR Lapack routine dgesv: system is exactly singular: U[2,2] = 0 
+kappa sing exact=TRUE norm=m method=- triangular=TRUE 	|		|  	| ERROR Lapack routine dgesv: system is exactly singular: U[2,2] = 0 
+kappa sing exact=TRUE norm=m method=qr triangular=- 	|		|  	| ERROR Lapack routine dgesv: system is exactly singular: U[2,2] = 0 
+kappa sing exact=TRUE norm=m method=qr triangular=FALSE 	|		|  	| ERROR Lapack routine dgesv: system is exactly singular: U[2,2] = 0 
+kappa sing exact=TRUE norm=m method=qr triangular=TRUE 	|		|  	| ERROR Lapack routine dgesv: system is exactly singular: U[2,2] = 0 
+kappa sing exact=TRUE norm=m method=direct triangular=- 	|		|  	| ERROR Lapack routine dgesv: system is exactly singular: U[2,2] = 0 
+kappa sing exact=TRUE norm=m method=direct triangular=FALSE 	|		|  	| ERROR Lapack routine dgesv: system is exactly singular: U[2,2] = 0 
+kappa sing exact=TRUE norm=m method=direct triangular=TRUE 	|		|  	| ERROR Lapack routine dgesv: system is exactly singular: U[2,2] = 0 
+kappa sing exact=TRUE norm=E method=- triangular=- 	|		|  	| ERROR Lapack routine dgesv: system is exactly singular: U[2,2] = 0 
+kappa sing exact=TRUE norm=E method=- triangular=FALSE 	|		|  	| ERROR Lapack routine dgesv: system is exactly singular: U[2,2] = 0 
+kappa sing exact=TRUE norm=E method=- triangular=TRUE 	|		|  	| ERROR Lapack routine dgesv: system is exactly singular: U[2,2] = 0 
+kappa sing exact=TRUE norm=E method=qr triangular=- 	|		|  	| ERROR Lapack routine dgesv: system is exactly singular: U[2,2] = 0 
+kappa sing exact=TRUE norm=E method=qr triangular=FALSE 	|		|  	| ERROR Lapack routine dgesv: system is exactly singular: U[2,2] = 0 
+kappa sing exact=TRUE norm=E method=qr triangular=TRUE 	|		|  	| ERROR Lapack routine dgesv: system is exactly singular: U[2,2] = 0 
+kappa sing exact=TRUE norm=E method=direct triangular=- 	|		|  	| ERROR Lapack routine dgesv: system is exactly singular: U[2,2] = 0 
+kappa sing exact=TRUE norm=E method=direct triangular=FALSE 	|		|  	| ERROR Lapack routine dgesv: system is exactly singular: U[2,2] = 0 
+kappa sing exact=TRUE norm=E method=direct triangular=TRUE 	|		|  	| ERROR Lapack routine dgesv: system is exactly singular: U[2,2] = 0 
+kappa sing exact=TRUE norm=e method=- triangular=- 	|		|  	| ERROR Lapack routine dgesv: system is exactly singular: U[2,2] = 0 
+kappa sing exact=TRUE norm=e method=- triangular=FALSE 	|		|  	| ERROR Lapack routine dgesv: system is exactly singular: U[2,2] = 0 
+kappa sing exact=TRUE norm=e method=- triangular=TRUE 	|		|  	| ERROR Lapack routine dgesv: system is exactly singular: U[2,2] = 0 
+kappa sing exact=TRUE norm=e method=qr triangular=- 	|		|  	| ERROR Lapack routine dgesv: system is exactly singular: U[2,2] = 0 
+kappa sing exact=TRUE norm=e method=qr triangular=FALSE 	|		|  	| ERROR Lapack routine dgesv: system is exactly singular: U[2,2] = 0 
+kappa sing exact=TRUE norm=e method=qr triangular=TRUE 	|		|  	| ERROR Lapack routine dgesv: system is exactly singular: U[2,2] = 0 
+kappa sing exact=TRUE norm=e method=direct triangular=- 	|		|  	| ERROR Lapack routine dgesv: system is exactly singular: U[2,2] = 0 
+kappa sing exact=TRUE norm=e method=direct triangular=FALSE 	|		|  	| ERROR Lapack routine dgesv: system is exactly singular: U[2,2] = 0 
+kappa sing exact=TRUE norm=e method=direct triangular=TRUE 	|		|  	| ERROR Lapack routine dgesv: system is exactly singular: U[2,2] = 0 
+kappa tall exact=FALSE norm=- method=- triangular=- 	| 21.9134 	|  	|
+kappa tall exact=FALSE norm=- method=- triangular=FALSE 	| 21.9134 	|  	|
+kappa tall exact=FALSE norm=- method=- triangular=TRUE 	| 21.9134 	|  	|
+kappa tall exact=FALSE norm=- method=qr triangular=- 	| 21.9134 	|  	|
+kappa tall exact=FALSE norm=- method=qr triangular=FALSE 	| 21.9134 	|  	|
+kappa tall exact=FALSE norm=- method=qr triangular=TRUE 	| 21.9134 	|  	|
+kappa tall exact=FALSE norm=- method=direct triangular=- 	| 21.9134 	|  	|
+kappa tall exact=FALSE norm=- method=direct triangular=FALSE 	| 21.9134 	|  	|
+kappa tall exact=FALSE norm=- method=direct triangular=TRUE 	| 21.9134 	|  	|
+kappa tall exact=FALSE norm=1 method=- triangular=- 	| 21.9134 	|  	|
+kappa tall exact=FALSE norm=1 method=- triangular=FALSE 	| 21.9134 	|  	|
+kappa tall exact=FALSE norm=1 method=- triangular=TRUE 	| 21.9134 	|  	|
+kappa tall exact=FALSE norm=1 method=qr triangular=- 	| 21.9134 	|  	|
+kappa tall exact=FALSE norm=1 method=qr triangular=FALSE 	| 21.9134 	|  	|
+kappa tall exact=FALSE norm=1 method=qr triangular=TRUE 	| 21.9134 	|  	|
+kappa tall exact=FALSE norm=1 method=direct triangular=- 	| 21.9134 	|  	|
+kappa tall exact=FALSE norm=1 method=direct triangular=FALSE 	| 21.9134 	|  	|
+kappa tall exact=FALSE norm=1 method=direct triangular=TRUE 	| 21.9134 	|  	|
+kappa tall exact=FALSE norm=O method=- triangular=- 	| 21.9134 	|  	|
+kappa tall exact=FALSE norm=O method=- triangular=FALSE 	| 21.9134 	|  	|
+kappa tall exact=FALSE norm=O method=- triangular=TRUE 	| 21.9134 	|  	|
+kappa tall exact=FALSE norm=O method=qr triangular=- 	| 21.9134 	|  	|
+kappa tall exact=FALSE norm=O method=qr triangular=FALSE 	| 21.9134 	|  	|
+kappa tall exact=FALSE norm=O method=qr triangular=TRUE 	| 21.9134 	|  	|
+kappa tall exact=FALSE norm=O method=direct triangular=- 	| 21.9134 	|  	|
+kappa tall exact=FALSE norm=O method=direct triangular=FALSE 	| 21.9134 	|  	|
+kappa tall exact=FALSE norm=O method=direct triangular=TRUE 	| 21.9134 	|  	|
+kappa tall exact=FALSE norm=o method=- triangular=- 	| 21.9134 	|  	|
+kappa tall exact=FALSE norm=o method=- triangular=FALSE 	| 21.9134 	|  	|
+kappa tall exact=FALSE norm=o method=- triangular=TRUE 	| 21.9134 	|  	|
+kappa tall exact=FALSE norm=o method=qr triangular=- 	| 21.9134 	|  	|
+kappa tall exact=FALSE norm=o method=qr triangular=FALSE 	| 21.9134 	|  	|
+kappa tall exact=FALSE norm=o method=qr triangular=TRUE 	| 21.9134 	|  	|
+kappa tall exact=FALSE norm=o method=direct triangular=- 	| 21.9134 	|  	|
+kappa tall exact=FALSE norm=o method=direct triangular=FALSE 	| 21.9134 	|  	|
+kappa tall exact=FALSE norm=o method=direct triangular=TRUE 	| 21.9134 	|  	|
+kappa tall exact=FALSE norm=I method=- triangular=- 	| 1.96053 	|  	|
+kappa tall exact=FALSE norm=I method=- triangular=FALSE 	| 1.96053 	|  	|
+kappa tall exact=FALSE norm=I method=- triangular=TRUE 	| 1.96053 	|  	|
+kappa tall exact=FALSE norm=I method=qr triangular=- 	| 1.96053 	|  	|
+kappa tall exact=FALSE norm=I method=qr triangular=FALSE 	| 1.96053 	|  	|
+kappa tall exact=FALSE norm=I method=qr triangular=TRUE 	| 1.96053 	|  	|
+kappa tall exact=FALSE norm=I method=direct triangular=- 	| 1.96053 	|  	|
+kappa tall exact=FALSE norm=I method=direct triangular=FALSE 	| 1.96053 	|  	|
+kappa tall exact=FALSE norm=I method=direct triangular=TRUE 	| 1.96053 	|  	|
+kappa tall exact=FALSE norm=i method=- triangular=- 	| 21.9134 	|  	|
+kappa tall exact=FALSE norm=i method=- triangular=FALSE 	| 21.9134 	|  	|
+kappa tall exact=FALSE norm=i method=- triangular=TRUE 	| 21.9134 	|  	|
+kappa tall exact=FALSE norm=i method=qr triangular=- 	| 21.9134 	|  	|
+kappa tall exact=FALSE norm=i method=qr triangular=FALSE 	| 21.9134 	|  	|
+kappa tall exact=FALSE norm=i method=qr triangular=TRUE 	| 21.9134 	|  	|
+kappa tall exact=FALSE norm=i method=direct triangular=- 	| 21.9134 	|  	|
+kappa tall exact=FALSE norm=i method=direct triangular=FALSE 	| 21.9134 	|  	|
+kappa tall exact=FALSE norm=i method=direct triangular=TRUE 	| 21.9134 	|  	|
+kappa tall exact=FALSE norm=2 method=- triangular=- 	| 21.9134 	| using 1-norm approximation for approximate 2-norm 	|
+kappa tall exact=FALSE norm=2 method=- triangular=FALSE 	| 21.9134 	| using 1-norm approximation for approximate 2-norm 	|
+kappa tall exact=FALSE norm=2 method=- triangular=TRUE 	| 21.9134 	| using 1-norm approximation for approximate 2-norm 	|
+kappa tall exact=FALSE norm=2 method=qr triangular=- 	| 21.9134 	| using 1-norm approximation for approximate 2-norm 	|
+kappa tall exact=FALSE norm=2 method=qr triangular=FALSE 	| 21.9134 	| using 1-norm approximation for approximate 2-norm 	|
+kappa tall exact=FALSE norm=2 method=qr triangular=TRUE 	| 21.9134 	| using 1-norm approximation for approximate 2-norm 	|
+kappa tall exact=FALSE norm=2 method=direct triangular=- 	| 21.9134 	| using 1-norm approximation for approximate 2-norm 	|
+kappa tall exact=FALSE norm=2 method=direct triangular=FALSE 	| 21.9134 	| using 1-norm approximation for approximate 2-norm 	|
+kappa tall exact=FALSE norm=2 method=direct triangular=TRUE 	| 21.9134 	| using 1-norm approximation for approximate 2-norm 	|
+kappa tall exact=FALSE norm=F method=- triangular=- 	| 21.9134 	| norm="F" not available here; using norm="1" 	|
+kappa tall exact=FALSE norm=F method=- triangular=FALSE 	| 21.9134 	| norm="F" not available here; using norm="1" 	|
+kappa tall exact=FALSE norm=F method=- triangular=TRUE 	| 21.9134 	| norm="F" not available here; using norm="1" 	|
+kappa tall exact=FALSE norm=F method=qr triangular=- 	| 21.9134 	| norm="F" not available here; using norm="1" 	|
+kappa tall exact=FALSE norm=F method=qr triangular=FALSE 	| 21.9134 	| norm="F" not available here; using norm="1" 	|
+kappa tall exact=FALSE norm=F method=qr triangular=TRUE 	| 21.9134 	| norm="F" not available here; using norm="1" 	|
+kappa tall exact=FALSE norm=F method=direct triangular=- 	| 21.9134 	| norm="F" not available here; using norm="1" 	|
+kappa tall exact=FALSE norm=F method=direct triangular=FALSE 	| 21.9134 	| norm="F" not available here; using norm="1" 	|
+kappa tall exact=FALSE norm=F method=direct triangular=TRUE 	| 21.9134 	| norm="F" not available here; using norm="1" 	|
+kappa tall exact=FALSE norm=f method=- triangular=- 	| 21.9134 	| norm="f" not available here; using norm="1" 	|
+kappa tall exact=FALSE norm=f method=- triangular=FALSE 	| 21.9134 	| norm="f" not available here; using norm="1" 	|
+kappa tall exact=FALSE norm=f method=- triangular=TRUE 	| 21.9134 	| norm="f" not available here; using norm="1" 	|
+kappa tall exact=FALSE norm=f method=qr triangular=- 	| 21.9134 	| norm="f" not available here; using norm="1" 	|
+kappa tall exact=FALSE norm=f method=qr triangular=FALSE 	| 21.9134 	| norm="f" not available here; using norm="1" 	|
+kappa tall exact=FALSE norm=f method=qr triangular=TRUE 	| 21.9134 	| norm="f" not available here; using norm="1" 	|
+kappa tall exact=FALSE norm=f method=direct triangular=- 	| 21.9134 	| norm="f" not available here; using norm="1" 	|
+kappa tall exact=FALSE norm=f method=direct triangular=FALSE 	| 21.9134 	| norm="f" not available here; using norm="1" 	|
+kappa tall exact=FALSE norm=f method=direct triangular=TRUE 	| 21.9134 	| norm="f" not available here; using norm="1" 	|
+kappa tall exact=FALSE norm=M method=- triangular=- 	| 21.9134 	| norm="M" not available here; using norm="1" 	|
+kappa tall exact=FALSE norm=M method=- triangular=FALSE 	| 21.9134 	| norm="M" not available here; using norm="1" 	|
+kappa tall exact=FALSE norm=M method=- triangular=TRUE 	| 21.9134 	| norm="M" not available here; using norm="1" 	|
+kappa tall exact=FALSE norm=M method=qr triangular=- 	| 21.9134 	| norm="M" not available here; using norm="1" 	|
+kappa tall exact=FALSE norm=M method=qr triangular=FALSE 	| 21.9134 	| norm="M" not available here; using norm="1" 	|
+kappa tall exact=FALSE norm=M method=qr triangular=TRUE 	| 21.9134 	| norm="M" not available here; using norm="1" 	|
+kappa tall exact=FALSE norm=M method=direct triangular=- 	| 21.9134 	| norm="M" not available here; using norm="1" 	|
+kappa tall exact=FALSE norm=M method=direct triangular=FALSE 	| 21.9134 	| norm="M" not available here; using norm="1" 	|
+kappa tall exact=FALSE norm=M method=direct triangular=TRUE 	| 21.9134 	| norm="M" not available here; using norm="1" 	|
+kappa tall exact=FALSE norm=m method=- triangular=- 	| 21.9134 	| norm="m" not available here; using norm="1" 	|
+kappa tall exact=FALSE norm=m method=- triangular=FALSE 	| 21.9134 	| norm="m" not available here; using norm="1" 	|
+kappa tall exact=FALSE norm=m method=- triangular=TRUE 	| 21.9134 	| norm="m" not available here; using norm="1" 	|
+kappa tall exact=FALSE norm=m method=qr triangular=- 	| 21.9134 	| norm="m" not available here; using norm="1" 	|
+kappa tall exact=FALSE norm=m method=qr triangular=FALSE 	| 21.9134 	| norm="m" not available here; using norm="1" 	|
+kappa tall exact=FALSE norm=m method=qr triangular=TRUE 	| 21.9134 	| norm="m" not available here; using norm="1" 	|
+kappa tall exact=FALSE norm=m method=direct triangular=- 	| 21.9134 	| norm="m" not available here; using norm="1" 	|
+kappa tall exact=FALSE norm=m method=direct triangular=FALSE 	| 21.9134 	| norm="m" not available here; using norm="1" 	|
+kappa tall exact=FALSE norm=m method=direct triangular=TRUE 	| 21.9134 	| norm="m" not available here; using norm="1" 	|
+kappa tall exact=FALSE norm=E method=- triangular=- 	| 21.9134 	| norm="E" not available here; using norm="1" 	|
+kappa tall exact=FALSE norm=E method=- triangular=FALSE 	| 21.9134 	| norm="E" not available here; using norm="1" 	|
+kappa tall exact=FALSE norm=E method=- triangular=TRUE 	| 21.9134 	| norm="E" not available here; using norm="1" 	|
+kappa tall exact=FALSE norm=E method=qr triangular=- 	| 21.9134 	| norm="E" not available here; using norm="1" 	|
+kappa tall exact=FALSE norm=E method=qr triangular=FALSE 	| 21.9134 	| norm="E" not available here; using norm="1" 	|
+kappa tall exact=FALSE norm=E method=qr triangular=TRUE 	| 21.9134 	| norm="E" not available here; using norm="1" 	|
+kappa tall exact=FALSE norm=E method=direct triangular=- 	| 21.9134 	| norm="E" not available here; using norm="1" 	|
+kappa tall exact=FALSE norm=E method=direct triangular=FALSE 	| 21.9134 	| norm="E" not available here; using norm="1" 	|
+kappa tall exact=FALSE norm=E method=direct triangular=TRUE 	| 21.9134 	| norm="E" not available here; using norm="1" 	|
+kappa tall exact=FALSE norm=e method=- triangular=- 	| 21.9134 	| norm="e" not available here; using norm="1" 	|
+kappa tall exact=FALSE norm=e method=- triangular=FALSE 	| 21.9134 	| norm="e" not available here; using norm="1" 	|
+kappa tall exact=FALSE norm=e method=- triangular=TRUE 	| 21.9134 	| norm="e" not available here; using norm="1" 	|
+kappa tall exact=FALSE norm=e method=qr triangular=- 	| 21.9134 	| norm="e" not available here; using norm="1" 	|
+kappa tall exact=FALSE norm=e method=qr triangular=FALSE 	| 21.9134 	| norm="e" not available here; using norm="1" 	|
+kappa tall exact=FALSE norm=e method=qr triangular=TRUE 	| 21.9134 	| norm="e" not available here; using norm="1" 	|
+kappa tall exact=FALSE norm=e method=direct triangular=- 	| 21.9134 	| norm="e" not available here; using norm="1" 	|
+kappa tall exact=FALSE norm=e method=direct triangular=FALSE 	| 21.9134 	| norm="e" not available here; using norm="1" 	|
+kappa tall exact=FALSE norm=e method=direct triangular=TRUE 	| 21.9134 	| norm="e" not available here; using norm="1" 	|
+kappa tall exact=TRUE norm=- method=- triangular=- 	| 17.5221 	|  	|
+kappa tall exact=TRUE norm=- method=- triangular=FALSE 	| 17.5221 	|  	|
+kappa tall exact=TRUE norm=- method=- triangular=TRUE 	| 17.5221 	|  	|
+kappa tall exact=TRUE norm=- method=qr triangular=- 	| 17.5221 	|  	|
+kappa tall exact=TRUE norm=- method=qr triangular=FALSE 	| 17.5221 	|  	|
+kappa tall exact=TRUE norm=- method=qr triangular=TRUE 	| 17.5221 	|  	|
+kappa tall exact=TRUE norm=- method=direct triangular=- 	| 17.5221 	|  	|
+kappa tall exact=TRUE norm=- method=direct triangular=FALSE 	| 17.5221 	|  	|
+kappa tall exact=TRUE norm=- method=direct triangular=TRUE 	| 17.5221 	|  	|
+kappa tall exact=TRUE norm=1 method=- triangular=- 	|		|  	| ERROR 'a' (3 x 2) must be square 
+kappa tall exact=TRUE norm=1 method=- triangular=FALSE 	|		|  	| ERROR 'a' (3 x 2) must be square 
+kappa tall exact=TRUE norm=1 method=- triangular=TRUE 	|		|  	| ERROR 'a' (3 x 2) must be square 
+kappa tall exact=TRUE norm=1 method=qr triangular=- 	|		|  	| ERROR 'a' (3 x 2) must be square 
+kappa tall exact=TRUE norm=1 method=qr triangular=FALSE 	|		|  	| ERROR 'a' (3 x 2) must be square 
+kappa tall exact=TRUE norm=1 method=qr triangular=TRUE 	|		|  	| ERROR 'a' (3 x 2) must be square 
+kappa tall exact=TRUE norm=1 method=direct triangular=- 	|		|  	| ERROR 'a' (3 x 2) must be square 
+kappa tall exact=TRUE norm=1 method=direct triangular=FALSE 	|		|  	| ERROR 'a' (3 x 2) must be square 
+kappa tall exact=TRUE norm=1 method=direct triangular=TRUE 	|		|  	| ERROR 'a' (3 x 2) must be square 
+kappa tall exact=TRUE norm=O method=- triangular=- 	|		|  	| ERROR 'a' (3 x 2) must be square 
+kappa tall exact=TRUE norm=O method=- triangular=FALSE 	|		|  	| ERROR 'a' (3 x 2) must be square 
+kappa tall exact=TRUE norm=O method=- triangular=TRUE 	|		|  	| ERROR 'a' (3 x 2) must be square 
+kappa tall exact=TRUE norm=O method=qr triangular=- 	|		|  	| ERROR 'a' (3 x 2) must be square 
+kappa tall exact=TRUE norm=O method=qr triangular=FALSE 	|		|  	| ERROR 'a' (3 x 2) must be square 
+kappa tall exact=TRUE norm=O method=qr triangular=TRUE 	|		|  	| ERROR 'a' (3 x 2) must be square 
+kappa tall exact=TRUE norm=O method=direct triangular=- 	|		|  	| ERROR 'a' (3 x 2) must be square 
+kappa tall exact=TRUE norm=O method=direct triangular=FALSE 	|		|  	| ERROR 'a' (3 x 2) must be square 
+kappa tall exact=TRUE norm=O method=direct triangular=TRUE 	|		|  	| ERROR 'a' (3 x 2) must be square 
+kappa tall exact=TRUE norm=o method=- triangular=- 	|		|  	| ERROR 'a' (3 x 2) must be square 
+kappa tall exact=TRUE norm=o method=- triangular=FALSE 	|		|  	| ERROR 'a' (3 x 2) must be square 
+kappa tall exact=TRUE norm=o method=- triangular=TRUE 	|		|  	| ERROR 'a' (3 x 2) must be square 
+kappa tall exact=TRUE norm=o method=qr triangular=- 	|		|  	| ERROR 'a' (3 x 2) must be square 
+kappa tall exact=TRUE norm=o method=qr triangular=FALSE 	|		|  	| ERROR 'a' (3 x 2) must be square 
+kappa tall exact=TRUE norm=o method=qr triangular=TRUE 	|		|  	| ERROR 'a' (3 x 2) must be square 
+kappa tall exact=TRUE norm=o method=direct triangular=- 	|		|  	| ERROR 'a' (3 x 2) must be square 
+kappa tall exact=TRUE norm=o method=direct triangular=FALSE 	|		|  	| ERROR 'a' (3 x 2) must be square 
+kappa tall exact=TRUE norm=o method=direct triangular=TRUE 	|		|  	| ERROR 'a' (3 x 2) must be square 
+kappa tall exact=TRUE norm=I method=- triangular=- 	|		|  	| ERROR 'a' (3 x 2) must be square 
+kappa tall exact=TRUE norm=I method=- triangular=FALSE 	|		|  	| ERROR 'a' (3 x 2) must be square 
+kappa tall exact=TRUE norm=I method=- triangular=TRUE 	|		|  	| ERROR 'a' (3 x 2) must be square 
+kappa tall exact=TRUE norm=I method=qr triangular=- 	|		|  	| ERROR 'a' (3 x 2) must be square 
+kappa tall exact=TRUE norm=I method=qr triangular=FALSE 	|		|  	| ERROR 'a' (3 x 2) must be square 
+kappa tall exact=TRUE norm=I method=qr triangular=TRUE 	|		|  	| ERROR 'a' (3 x 2) must be square 
+kappa tall exact=TRUE norm=I method=direct triangular=- 	|		|  	| ERROR 'a' (3 x 2) must be square 
+kappa tall exact=TRUE norm=I method=direct triangular=FALSE 	|		|  	| ERROR 'a' (3 x 2) must be square 
+kappa tall exact=TRUE norm=I method=direct triangular=TRUE 	|		|  	| ERROR 'a' (3 x 2) must be square 
+kappa tall exact=TRUE norm=i method=- triangular=- 	|		|  	| ERROR 'a' (3 x 2) must be square 
+kappa tall exact=TRUE norm=i method=- triangular=FALSE 	|		|  	| ERROR 'a' (3 x 2) must be square 
+kappa tall exact=TRUE norm=i method=- triangular=TRUE 	|		|  	| ERROR 'a' (3 x 2) must be square 
+kappa tall exact=TRUE norm=i method=qr triangular=- 	|		|  	| ERROR 'a' (3 x 2) must be square 
+kappa tall exact=TRUE norm=i method=qr triangular=FALSE 	|		|  	| ERROR 'a' (3 x 2) must be square 
+kappa tall exact=TRUE norm=i method=qr triangular=TRUE 	|		|  	| ERROR 'a' (3 x 2) must be square 
+kappa tall exact=TRUE norm=i method=direct triangular=- 	|		|  	| ERROR 'a' (3 x 2) must be square 
+kappa tall exact=TRUE norm=i method=direct triangular=FALSE 	|		|  	| ERROR 'a' (3 x 2) must be square 
+kappa tall exact=TRUE norm=i method=direct triangular=TRUE 	|		|  	| ERROR 'a' (3 x 2) must be square 
+kappa tall exact=TRUE norm=2 method=- triangular=- 	| 17.5221 	|  	|
+kappa tall exact=TRUE norm=2 method=- triangular=FALSE 	| 17.5221 	|  	|
+kappa tall exact=TRUE norm=2 method=- triangular=TRUE 	| 17.5221 	|  	|
+kappa tall exact=TRUE norm=2 method=qr triangular=- 	| 17.5221 	|  	|
+kappa tall exact=TRUE norm=2 method=qr triangular=FALSE 	| 17.5221 	|  	|
+kappa tall exact=TRUE norm=2 method=qr triangular=TRUE 	| 17.5221 	|  	|
+kappa tall exact=TRUE norm=2 method=direct triangular=- 	| 17.5221 	|  	|
+kappa tall exact=TRUE norm=2 method=direct triangular=FALSE 	| 17.5221 	|  	|
+kappa tall exact=TRUE norm=2 method=direct triangular=TRUE 	| 17.5221 	|  	|
+kappa tall exact=TRUE norm=F method=- triangular=- 	|		|  	| ERROR 'a' (3 x 2) must be square 
+kappa tall exact=TRUE norm=F method=- triangular=FALSE 	|		|  	| ERROR 'a' (3 x 2) must be square 
+kappa tall exact=TRUE norm=F method=- triangular=TRUE 	|		|  	| ERROR 'a' (3 x 2) must be square 
+kappa tall exact=TRUE norm=F method=qr triangular=- 	|		|  	| ERROR 'a' (3 x 2) must be square 
+kappa tall exact=TRUE norm=F method=qr triangular=FALSE 	|		|  	| ERROR 'a' (3 x 2) must be square 
+kappa tall exact=TRUE norm=F method=qr triangular=TRUE 	|		|  	| ERROR 'a' (3 x 2) must be square 
+kappa tall exact=TRUE norm=F method=direct triangular=- 	|		|  	| ERROR 'a' (3 x 2) must be square 
+kappa tall exact=TRUE norm=F method=direct triangular=FALSE 	|		|  	| ERROR 'a' (3 x 2) must be square 
+kappa tall exact=TRUE norm=F method=direct triangular=TRUE 	|		|  	| ERROR 'a' (3 x 2) must be square 
+kappa tall exact=TRUE norm=f method=- triangular=- 	|		|  	| ERROR 'a' (3 x 2) must be square 
+kappa tall exact=TRUE norm=f method=- triangular=FALSE 	|		|  	| ERROR 'a' (3 x 2) must be square 
+kappa tall exact=TRUE norm=f method=- triangular=TRUE 	|		|  	| ERROR 'a' (3 x 2) must be square 
+kappa tall exact=TRUE norm=f method=qr triangular=- 	|		|  	| ERROR 'a' (3 x 2) must be square 
+kappa tall exact=TRUE norm=f method=qr triangular=FALSE 	|		|  	| ERROR 'a' (3 x 2) must be square 
+kappa tall exact=TRUE norm=f method=qr triangular=TRUE 	|		|  	| ERROR 'a' (3 x 2) must be square 
+kappa tall exact=TRUE norm=f method=direct triangular=- 	|		|  	| ERROR 'a' (3 x 2) must be square 
+kappa tall exact=TRUE norm=f method=direct triangular=FALSE 	|		|  	| ERROR 'a' (3 x 2) must be square 
+kappa tall exact=TRUE norm=f method=direct triangular=TRUE 	|		|  	| ERROR 'a' (3 x 2) must be square 
+kappa tall exact=TRUE norm=M method=- triangular=- 	|		|  	| ERROR 'a' (3 x 2) must be square 
+kappa tall exact=TRUE norm=M method=- triangular=FALSE 	|		|  	| ERROR 'a' (3 x 2) must be square 
+kappa tall exact=TRUE norm=M method=- triangular=TRUE 	|		|  	| ERROR 'a' (3 x 2) must be square 
+kappa tall exact=TRUE norm=M method=qr triangular=- 	|		|  	| ERROR 'a' (3 x 2) must be square 
+kappa tall exact=TRUE norm=M method=qr triangular=FALSE 	|		|  	| ERROR 'a' (3 x 2) must be square 
+kappa tall exact=TRUE norm=M method=qr triangular=TRUE 	|		|  	| ERROR 'a' (3 x 2) must be square 
+kappa tall exact=TRUE norm=M method=direct triangular=- 	|		|  	| ERROR 'a' (3 x 2) must be square 
+kappa tall exact=TRUE norm=M method=direct triangular=FALSE 	|		|  	| ERROR 'a' (3 x 2) must be square 
+kappa tall exact=TRUE norm=M method=direct triangular=TRUE 	|		|  	| ERROR 'a' (3 x 2) must be square 
+kappa tall exact=TRUE norm=m method=- triangular=- 	|		|  	| ERROR 'a' (3 x 2) must be square 
+kappa tall exact=TRUE norm=m method=- triangular=FALSE 	|		|  	| ERROR 'a' (3 x 2) must be square 
+kappa tall exact=TRUE norm=m method=- triangular=TRUE 	|		|  	| ERROR 'a' (3 x 2) must be square 
+kappa tall exact=TRUE norm=m method=qr triangular=- 	|		|  	| ERROR 'a' (3 x 2) must be square 
+kappa tall exact=TRUE norm=m method=qr triangular=FALSE 	|		|  	| ERROR 'a' (3 x 2) must be square 
+kappa tall exact=TRUE norm=m method=qr triangular=TRUE 	|		|  	| ERROR 'a' (3 x 2) must be square 
+kappa tall exact=TRUE norm=m method=direct triangular=- 	|		|  	| ERROR 'a' (3 x 2) must be square 
+kappa tall exact=TRUE norm=m method=direct triangular=FALSE 	|		|  	| ERROR 'a' (3 x 2) must be square 
+kappa tall exact=TRUE norm=m method=direct triangular=TRUE 	|		|  	| ERROR 'a' (3 x 2) must be square 
+kappa tall exact=TRUE norm=E method=- triangular=- 	|		|  	| ERROR 'a' (3 x 2) must be square 
+kappa tall exact=TRUE norm=E method=- triangular=FALSE 	|		|  	| ERROR 'a' (3 x 2) must be square 
+kappa tall exact=TRUE norm=E method=- triangular=TRUE 	|		|  	| ERROR 'a' (3 x 2) must be square 
+kappa tall exact=TRUE norm=E method=qr triangular=- 	|		|  	| ERROR 'a' (3 x 2) must be square 
+kappa tall exact=TRUE norm=E method=qr triangular=FALSE 	|		|  	| ERROR 'a' (3 x 2) must be square 
+kappa tall exact=TRUE norm=E method=qr triangular=TRUE 	|		|  	| ERROR 'a' (3 x 2) must be square 
+kappa tall exact=TRUE norm=E method=direct triangular=- 	|		|  	| ERROR 'a' (3 x 2) must be square 
+kappa tall exact=TRUE norm=E method=direct triangular=FALSE 	|		|  	| ERROR 'a' (3 x 2) must be square 
+kappa tall exact=TRUE norm=E method=direct triangular=TRUE 	|		|  	| ERROR 'a' (3 x 2) must be square 
+kappa tall exact=TRUE norm=e method=- triangular=- 	|		|  	| ERROR 'a' (3 x 2) must be square 
+kappa tall exact=TRUE norm=e method=- triangular=FALSE 	|		|  	| ERROR 'a' (3 x 2) must be square 
+kappa tall exact=TRUE norm=e method=- triangular=TRUE 	|		|  	| ERROR 'a' (3 x 2) must be square 
+kappa tall exact=TRUE norm=e method=qr triangular=- 	|		|  	| ERROR 'a' (3 x 2) must be square 
+kappa tall exact=TRUE norm=e method=qr triangular=FALSE 	|		|  	| ERROR 'a' (3 x 2) must be square 
+kappa tall exact=TRUE norm=e method=qr triangular=TRUE 	|		|  	| ERROR 'a' (3 x 2) must be square 
+kappa tall exact=TRUE norm=e method=direct triangular=- 	|		|  	| ERROR 'a' (3 x 2) must be square 
+kappa tall exact=TRUE norm=e method=direct triangular=FALSE 	|		|  	| ERROR 'a' (3 x 2) must be square 
+kappa tall exact=TRUE norm=e method=direct triangular=TRUE 	|		|  	| ERROR 'a' (3 x 2) must be square 
+kappa wide exact=FALSE norm=- method=- triangular=- 	| 32.4515 	|  	|
+kappa wide exact=FALSE norm=- method=- triangular=FALSE 	| 32.4515 	|  	|
+kappa wide exact=FALSE norm=- method=- triangular=TRUE 	| 32.4515 	|  	|
+kappa wide exact=FALSE norm=- method=qr triangular=- 	| 32.4515 	|  	|
+kappa wide exact=FALSE norm=- method=qr triangular=FALSE 	| 32.4515 	|  	|
+kappa wide exact=FALSE norm=- method=qr triangular=TRUE 	| 32.4515 	|  	|
+kappa wide exact=FALSE norm=- method=direct triangular=- 	| 32.4515 	|  	|
+kappa wide exact=FALSE norm=- method=direct triangular=FALSE 	| 32.4515 	|  	|
+kappa wide exact=FALSE norm=- method=direct triangular=TRUE 	| 32.4515 	|  	|
+kappa wide exact=FALSE norm=1 method=- triangular=- 	| 32.4515 	|  	|
+kappa wide exact=FALSE norm=1 method=- triangular=FALSE 	| 32.4515 	|  	|
+kappa wide exact=FALSE norm=1 method=- triangular=TRUE 	| 32.4515 	|  	|
+kappa wide exact=FALSE norm=1 method=qr triangular=- 	| 32.4515 	|  	|
+kappa wide exact=FALSE norm=1 method=qr triangular=FALSE 	| 32.4515 	|  	|
+kappa wide exact=FALSE norm=1 method=qr triangular=TRUE 	| 32.4515 	|  	|
+kappa wide exact=FALSE norm=1 method=direct triangular=- 	| 32.4515 	|  	|
+kappa wide exact=FALSE norm=1 method=direct triangular=FALSE 	| 32.4515 	|  	|
+kappa wide exact=FALSE norm=1 method=direct triangular=TRUE 	| 32.4515 	|  	|
+kappa wide exact=FALSE norm=O method=- triangular=- 	| 32.4515 	|  	|
+kappa wide exact=FALSE norm=O method=- triangular=FALSE 	| 32.4515 	|  	|
+kappa wide exact=FALSE norm=O method=- triangular=TRUE 	| 32.4515 	|  	|
+kappa wide exact=FALSE norm=O method=qr triangular=- 	| 32.4515 	|  	|
+kappa wide exact=FALSE norm=O method=qr triangular=FALSE 	| 32.4515 	|  	|
+kappa wide exact=FALSE norm=O method=qr triangular=TRUE 	| 32.4515 	|  	|
+kappa wide exact=FALSE norm=O method=direct triangular=- 	| 32.4515 	|  	|
+kappa wide exact=FALSE norm=O method=direct triangular=FALSE 	| 32.4515 	|  	|
+kappa wide exact=FALSE norm=O method=direct triangular=TRUE 	| 32.4515 	|  	|
+kappa wide exact=FALSE norm=o method=- triangular=- 	| 32.4515 	|  	|
+kappa wide exact=FALSE norm=o method=- triangular=FALSE 	| 32.4515 	|  	|
+kappa wide exact=FALSE norm=o method=- triangular=TRUE 	| 32.4515 	|  	|
+kappa wide exact=FALSE norm=o method=qr triangular=- 	| 32.4515 	|  	|
+kappa wide exact=FALSE norm=o method=qr triangular=FALSE 	| 32.4515 	|  	|
+kappa wide exact=FALSE norm=o method=qr triangular=TRUE 	| 32.4515 	|  	|
+kappa wide exact=FALSE norm=o method=direct triangular=- 	| 32.4515 	|  	|
+kappa wide exact=FALSE norm=o method=direct triangular=FALSE 	| 32.4515 	|  	|
+kappa wide exact=FALSE norm=o method=direct triangular=TRUE 	| 32.4515 	|  	|
+kappa wide exact=FALSE norm=I method=- triangular=- 	| 8.5473 	|  	|
+kappa wide exact=FALSE norm=I method=- triangular=FALSE 	| 8.5473 	|  	|
+kappa wide exact=FALSE norm=I method=- triangular=TRUE 	| 8.5473 	|  	|
+kappa wide exact=FALSE norm=I method=qr triangular=- 	| 8.5473 	|  	|
+kappa wide exact=FALSE norm=I method=qr triangular=FALSE 	| 8.5473 	|  	|
+kappa wide exact=FALSE norm=I method=qr triangular=TRUE 	| 8.5473 	|  	|
+kappa wide exact=FALSE norm=I method=direct triangular=- 	| 8.5473 	|  	|
+kappa wide exact=FALSE norm=I method=direct triangular=FALSE 	| 8.5473 	|  	|
+kappa wide exact=FALSE norm=I method=direct triangular=TRUE 	| 8.5473 	|  	|
+kappa wide exact=FALSE norm=i method=- triangular=- 	| 32.4515 	|  	|
+kappa wide exact=FALSE norm=i method=- triangular=FALSE 	| 32.4515 	|  	|
+kappa wide exact=FALSE norm=i method=- triangular=TRUE 	| 32.4515 	|  	|
+kappa wide exact=FALSE norm=i method=qr triangular=- 	| 32.4515 	|  	|
+kappa wide exact=FALSE norm=i method=qr triangular=FALSE 	| 32.4515 	|  	|
+kappa wide exact=FALSE norm=i method=qr triangular=TRUE 	| 32.4515 	|  	|
+kappa wide exact=FALSE norm=i method=direct triangular=- 	| 32.4515 	|  	|
+kappa wide exact=FALSE norm=i method=direct triangular=FALSE 	| 32.4515 	|  	|
+kappa wide exact=FALSE norm=i method=direct triangular=TRUE 	| 32.4515 	|  	|
+kappa wide exact=FALSE norm=2 method=- triangular=- 	| 32.4515 	| using 1-norm approximation for approximate 2-norm 	|
+kappa wide exact=FALSE norm=2 method=- triangular=FALSE 	| 32.4515 	| using 1-norm approximation for approximate 2-norm 	|
+kappa wide exact=FALSE norm=2 method=- triangular=TRUE 	| 32.4515 	| using 1-norm approximation for approximate 2-norm 	|
+kappa wide exact=FALSE norm=2 method=qr triangular=- 	| 32.4515 	| using 1-norm approximation for approximate 2-norm 	|
+kappa wide exact=FALSE norm=2 method=qr triangular=FALSE 	| 32.4515 	| using 1-norm approximation for approximate 2-norm 	|
+kappa wide exact=FALSE norm=2 method=qr triangular=TRUE 	| 32.4515 	| using 1-norm approximation for approximate 2-norm 	|
+kappa wide exact=FALSE norm=2 method=direct triangular=- 	| 32.4515 	| using 1-norm approximation for approximate 2-norm 	|
+kappa wide exact=FALSE norm=2 method=direct triangular=FALSE 	| 32.4515 	| using 1-norm approximation for approximate 2-norm 	|
+kappa wide exact=FALSE norm=2 method=direct triangular=TRUE 	| 32.4515 	| using 1-norm approximation for approximate 2-norm 	|
+kappa wide exact=FALSE norm=F method=- triangular=- 	| 32.4515 	| norm="F" not available here; using norm="1" 	|
+kappa wide exact=FALSE norm=F method=- triangular=FALSE 	| 32.4515 	| norm="F" not available here; using norm="1" 	|
+kappa wide exact=FALSE norm=F method=- triangular=TRUE 	| 32.4515 	| norm="F" not available here; using norm="1" 	|
+kappa wide exact=FALSE norm=F method=qr triangular=- 	| 32.4515 	| norm="F" not available here; using norm="1" 	|
+kappa wide exact=FALSE norm=F method=qr triangular=FALSE 	| 32.4515 	| norm="F" not available here; using norm="1" 	|
+kappa wide exact=FALSE norm=F method=qr triangular=TRUE 	| 32.4515 	| norm="F" not available here; using norm="1" 	|
+kappa wide exact=FALSE norm=F method=direct triangular=- 	| 32.4515 	| norm="F" not available here; using norm="1" 	|
+kappa wide exact=FALSE norm=F method=direct triangular=FALSE 	| 32.4515 	| norm="F" not available here; using norm="1" 	|
+kappa wide exact=FALSE norm=F method=direct triangular=TRUE 	| 32.4515 	| norm="F" not available here; using norm="1" 	|
+kappa wide exact=FALSE norm=f method=- triangular=- 	| 32.4515 	| norm="f" not available here; using norm="1" 	|
+kappa wide exact=FALSE norm=f method=- triangular=FALSE 	| 32.4515 	| norm="f" not available here; using norm="1" 	|
+kappa wide exact=FALSE norm=f method=- triangular=TRUE 	| 32.4515 	| norm="f" not available here; using norm="1" 	|
+kappa wide exact=FALSE norm=f method=qr triangular=- 	| 32.4515 	| norm="f" not available here; using norm="1" 	|
+kappa wide exact=FALSE norm=f method=qr triangular=FALSE 	| 32.4515 	| norm="f" not available here; using norm="1" 	|
+kappa wide exact=FALSE norm=f method=qr triangular=TRUE 	| 32.4515 	| norm="f" not available here; using norm="1" 	|
+kappa wide exact=FALSE norm=f method=direct triangular=- 	| 32.4515 	| norm="f" not available here; using norm="1" 	|
+kappa wide exact=FALSE norm=f method=direct triangular=FALSE 	| 32.4515 	| norm="f" not available here; using norm="1" 	|
+kappa wide exact=FALSE norm=f method=direct triangular=TRUE 	| 32.4515 	| norm="f" not available here; using norm="1" 	|
+kappa wide exact=FALSE norm=M method=- triangular=- 	| 32.4515 	| norm="M" not available here; using norm="1" 	|
+kappa wide exact=FALSE norm=M method=- triangular=FALSE 	| 32.4515 	| norm="M" not available here; using norm="1" 	|
+kappa wide exact=FALSE norm=M method=- triangular=TRUE 	| 32.4515 	| norm="M" not available here; using norm="1" 	|
+kappa wide exact=FALSE norm=M method=qr triangular=- 	| 32.4515 	| norm="M" not available here; using norm="1" 	|
+kappa wide exact=FALSE norm=M method=qr triangular=FALSE 	| 32.4515 	| norm="M" not available here; using norm="1" 	|
+kappa wide exact=FALSE norm=M method=qr triangular=TRUE 	| 32.4515 	| norm="M" not available here; using norm="1" 	|
+kappa wide exact=FALSE norm=M method=direct triangular=- 	| 32.4515 	| norm="M" not available here; using norm="1" 	|
+kappa wide exact=FALSE norm=M method=direct triangular=FALSE 	| 32.4515 	| norm="M" not available here; using norm="1" 	|
+kappa wide exact=FALSE norm=M method=direct triangular=TRUE 	| 32.4515 	| norm="M" not available here; using norm="1" 	|
+kappa wide exact=FALSE norm=m method=- triangular=- 	| 32.4515 	| norm="m" not available here; using norm="1" 	|
+kappa wide exact=FALSE norm=m method=- triangular=FALSE 	| 32.4515 	| norm="m" not available here; using norm="1" 	|
+kappa wide exact=FALSE norm=m method=- triangular=TRUE 	| 32.4515 	| norm="m" not available here; using norm="1" 	|
+kappa wide exact=FALSE norm=m method=qr triangular=- 	| 32.4515 	| norm="m" not available here; using norm="1" 	|
+kappa wide exact=FALSE norm=m method=qr triangular=FALSE 	| 32.4515 	| norm="m" not available here; using norm="1" 	|
+kappa wide exact=FALSE norm=m method=qr triangular=TRUE 	| 32.4515 	| norm="m" not available here; using norm="1" 	|
+kappa wide exact=FALSE norm=m method=direct triangular=- 	| 32.4515 	| norm="m" not available here; using norm="1" 	|
+kappa wide exact=FALSE norm=m method=direct triangular=FALSE 	| 32.4515 	| norm="m" not available here; using norm="1" 	|
+kappa wide exact=FALSE norm=m method=direct triangular=TRUE 	| 32.4515 	| norm="m" not available here; using norm="1" 	|
+kappa wide exact=FALSE norm=E method=- triangular=- 	| 32.4515 	| norm="E" not available here; using norm="1" 	|
+kappa wide exact=FALSE norm=E method=- triangular=FALSE 	| 32.4515 	| norm="E" not available here; using norm="1" 	|
+kappa wide exact=FALSE norm=E method=- triangular=TRUE 	| 32.4515 	| norm="E" not available here; using norm="1" 	|
+kappa wide exact=FALSE norm=E method=qr triangular=- 	| 32.4515 	| norm="E" not available here; using norm="1" 	|
+kappa wide exact=FALSE norm=E method=qr triangular=FALSE 	| 32.4515 	| norm="E" not available here; using norm="1" 	|
+kappa wide exact=FALSE norm=E method=qr triangular=TRUE 	| 32.4515 	| norm="E" not available here; using norm="1" 	|
+kappa wide exact=FALSE norm=E method=direct triangular=- 	| 32.4515 	| norm="E" not available here; using norm="1" 	|
+kappa wide exact=FALSE norm=E method=direct triangular=FALSE 	| 32.4515 	| norm="E" not available here; using norm="1" 	|
+kappa wide exact=FALSE norm=E method=direct triangular=TRUE 	| 32.4515 	| norm="E" not available here; using norm="1" 	|
+kappa wide exact=FALSE norm=e method=- triangular=- 	| 32.4515 	| norm="e" not available here; using norm="1" 	|
+kappa wide exact=FALSE norm=e method=- triangular=FALSE 	| 32.4515 	| norm="e" not available here; using norm="1" 	|
+kappa wide exact=FALSE norm=e method=- triangular=TRUE 	| 32.4515 	| norm="e" not available here; using norm="1" 	|
+kappa wide exact=FALSE norm=e method=qr triangular=- 	| 32.4515 	| norm="e" not available here; using norm="1" 	|
+kappa wide exact=FALSE norm=e method=qr triangular=FALSE 	| 32.4515 	| norm="e" not available here; using norm="1" 	|
+kappa wide exact=FALSE norm=e method=qr triangular=TRUE 	| 32.4515 	| norm="e" not available here; using norm="1" 	|
+kappa wide exact=FALSE norm=e method=direct triangular=- 	| 32.4515 	| norm="e" not available here; using norm="1" 	|
+kappa wide exact=FALSE norm=e method=direct triangular=FALSE 	| 32.4515 	| norm="e" not available here; using norm="1" 	|
+kappa wide exact=FALSE norm=e method=direct triangular=TRUE 	| 32.4515 	| norm="e" not available here; using norm="1" 	|
+kappa wide exact=TRUE norm=- method=- triangular=- 	| 27.7591 	|  	|
+kappa wide exact=TRUE norm=- method=- triangular=FALSE 	| 27.7591 	|  	|
+kappa wide exact=TRUE norm=- method=- triangular=TRUE 	| 27.7591 	|  	|
+kappa wide exact=TRUE norm=- method=qr triangular=- 	| 27.7591 	|  	|
+kappa wide exact=TRUE norm=- method=qr triangular=FALSE 	| 27.7591 	|  	|
+kappa wide exact=TRUE norm=- method=qr triangular=TRUE 	| 27.7591 	|  	|
+kappa wide exact=TRUE norm=- method=direct triangular=- 	| 27.7591 	|  	|
+kappa wide exact=TRUE norm=- method=direct triangular=FALSE 	| 27.7591 	|  	|
+kappa wide exact=TRUE norm=- method=direct triangular=TRUE 	| 27.7591 	|  	|
+kappa wide exact=TRUE norm=1 method=- triangular=- 	|		|  	| ERROR 'a' (2 x 3) must be square 
+kappa wide exact=TRUE norm=1 method=- triangular=FALSE 	|		|  	| ERROR 'a' (2 x 3) must be square 
+kappa wide exact=TRUE norm=1 method=- triangular=TRUE 	|		|  	| ERROR 'a' (2 x 3) must be square 
+kappa wide exact=TRUE norm=1 method=qr triangular=- 	|		|  	| ERROR 'a' (2 x 3) must be square 
+kappa wide exact=TRUE norm=1 method=qr triangular=FALSE 	|		|  	| ERROR 'a' (2 x 3) must be square 
+kappa wide exact=TRUE norm=1 method=qr triangular=TRUE 	|		|  	| ERROR 'a' (2 x 3) must be square 
+kappa wide exact=TRUE norm=1 method=direct triangular=- 	|		|  	| ERROR 'a' (2 x 3) must be square 
+kappa wide exact=TRUE norm=1 method=direct triangular=FALSE 	|		|  	| ERROR 'a' (2 x 3) must be square 
+kappa wide exact=TRUE norm=1 method=direct triangular=TRUE 	|		|  	| ERROR 'a' (2 x 3) must be square 
+kappa wide exact=TRUE norm=O method=- triangular=- 	|		|  	| ERROR 'a' (2 x 3) must be square 
+kappa wide exact=TRUE norm=O method=- triangular=FALSE 	|		|  	| ERROR 'a' (2 x 3) must be square 
+kappa wide exact=TRUE norm=O method=- triangular=TRUE 	|		|  	| ERROR 'a' (2 x 3) must be square 
+kappa wide exact=TRUE norm=O method=qr triangular=- 	|		|  	| ERROR 'a' (2 x 3) must be square 
+kappa wide exact=TRUE norm=O method=qr triangular=FALSE 	|		|  	| ERROR 'a' (2 x 3) must be square 
+kappa wide exact=TRUE norm=O method=qr triangular=TRUE 	|		|  	| ERROR 'a' (2 x 3) must be square 
+kappa wide exact=TRUE norm=O method=direct triangular=- 	|		|  	| ERROR 'a' (2 x 3) must be square 
+kappa wide exact=TRUE norm=O method=direct triangular=FALSE 	|		|  	| ERROR 'a' (2 x 3) must be square 
+kappa wide exact=TRUE norm=O method=direct triangular=TRUE 	|		|  	| ERROR 'a' (2 x 3) must be square 
+kappa wide exact=TRUE norm=o method=- triangular=- 	|		|  	| ERROR 'a' (2 x 3) must be square 
+kappa wide exact=TRUE norm=o method=- triangular=FALSE 	|		|  	| ERROR 'a' (2 x 3) must be square 
+kappa wide exact=TRUE norm=o method=- triangular=TRUE 	|		|  	| ERROR 'a' (2 x 3) must be square 
+kappa wide exact=TRUE norm=o method=qr triangular=- 	|		|  	| ERROR 'a' (2 x 3) must be square 
+kappa wide exact=TRUE norm=o method=qr triangular=FALSE 	|		|  	| ERROR 'a' (2 x 3) must be square 
+kappa wide exact=TRUE norm=o method=qr triangular=TRUE 	|		|  	| ERROR 'a' (2 x 3) must be square 
+kappa wide exact=TRUE norm=o method=direct triangular=- 	|		|  	| ERROR 'a' (2 x 3) must be square 
+kappa wide exact=TRUE norm=o method=direct triangular=FALSE 	|		|  	| ERROR 'a' (2 x 3) must be square 
+kappa wide exact=TRUE norm=o method=direct triangular=TRUE 	|		|  	| ERROR 'a' (2 x 3) must be square 
+kappa wide exact=TRUE norm=I method=- triangular=- 	|		|  	| ERROR 'a' (2 x 3) must be square 
+kappa wide exact=TRUE norm=I method=- triangular=FALSE 	|		|  	| ERROR 'a' (2 x 3) must be square 
+kappa wide exact=TRUE norm=I method=- triangular=TRUE 	|		|  	| ERROR 'a' (2 x 3) must be square 
+kappa wide exact=TRUE norm=I method=qr triangular=- 	|		|  	| ERROR 'a' (2 x 3) must be square 
+kappa wide exact=TRUE norm=I method=qr triangular=FALSE 	|		|  	| ERROR 'a' (2 x 3) must be square 
+kappa wide exact=TRUE norm=I method=qr triangular=TRUE 	|		|  	| ERROR 'a' (2 x 3) must be square 
+kappa wide exact=TRUE norm=I method=direct triangular=- 	|		|  	| ERROR 'a' (2 x 3) must be square 
+kappa wide exact=TRUE norm=I method=direct triangular=FALSE 	|		|  	| ERROR 'a' (2 x 3) must be square 
+kappa wide exact=TRUE norm=I method=direct triangular=TRUE 	|		|  	| ERROR 'a' (2 x 3) must be square 
+kappa wide exact=TRUE norm=i method=- triangular=- 	|		|  	| ERROR 'a' (2 x 3) must be square 
+kappa wide exact=TRUE norm=i method=- triangular=FALSE 	|		|  	| ERROR 'a' (2 x 3) must be square 
+kappa wide exact=TRUE norm=i method=- triangular=TRUE 	|		|  	| ERROR 'a' (2 x 3) must be square 
+kappa wide exact=TRUE norm=i method=qr triangular=- 	|		|  	| ERROR 'a' (2 x 3) must be square 
+kappa wide exact=TRUE norm=i method=qr triangular=FALSE 	|		|  	| ERROR 'a' (2 x 3) must be square 
+kappa wide exact=TRUE norm=i method=qr triangular=TRUE 	|		|  	| ERROR 'a' (2 x 3) must be square 
+kappa wide exact=TRUE norm=i method=direct triangular=- 	|		|  	| ERROR 'a' (2 x 3) must be square 
+kappa wide exact=TRUE norm=i method=direct triangular=FALSE 	|		|  	| ERROR 'a' (2 x 3) must be square 
+kappa wide exact=TRUE norm=i method=direct triangular=TRUE 	|		|  	| ERROR 'a' (2 x 3) must be square 
+kappa wide exact=TRUE norm=2 method=- triangular=- 	| 27.7591 	|  	|
+kappa wide exact=TRUE norm=2 method=- triangular=FALSE 	| 27.7591 	|  	|
+kappa wide exact=TRUE norm=2 method=- triangular=TRUE 	| 27.7591 	|  	|
+kappa wide exact=TRUE norm=2 method=qr triangular=- 	| 27.7591 	|  	|
+kappa wide exact=TRUE norm=2 method=qr triangular=FALSE 	| 27.7591 	|  	|
+kappa wide exact=TRUE norm=2 method=qr triangular=TRUE 	| 27.7591 	|  	|
+kappa wide exact=TRUE norm=2 method=direct triangular=- 	| 27.7591 	|  	|
+kappa wide exact=TRUE norm=2 method=direct triangular=FALSE 	| 27.7591 	|  	|
+kappa wide exact=TRUE norm=2 method=direct triangular=TRUE 	| 27.7591 	|  	|
+kappa wide exact=TRUE norm=F method=- triangular=- 	|		|  	| ERROR 'a' (2 x 3) must be square 
+kappa wide exact=TRUE norm=F method=- triangular=FALSE 	|		|  	| ERROR 'a' (2 x 3) must be square 
+kappa wide exact=TRUE norm=F method=- triangular=TRUE 	|		|  	| ERROR 'a' (2 x 3) must be square 
+kappa wide exact=TRUE norm=F method=qr triangular=- 	|		|  	| ERROR 'a' (2 x 3) must be square 
+kappa wide exact=TRUE norm=F method=qr triangular=FALSE 	|		|  	| ERROR 'a' (2 x 3) must be square 
+kappa wide exact=TRUE norm=F method=qr triangular=TRUE 	|		|  	| ERROR 'a' (2 x 3) must be square 
+kappa wide exact=TRUE norm=F method=direct triangular=- 	|		|  	| ERROR 'a' (2 x 3) must be square 
+kappa wide exact=TRUE norm=F method=direct triangular=FALSE 	|		|  	| ERROR 'a' (2 x 3) must be square 
+kappa wide exact=TRUE norm=F method=direct triangular=TRUE 	|		|  	| ERROR 'a' (2 x 3) must be square 
+kappa wide exact=TRUE norm=f method=- triangular=- 	|		|  	| ERROR 'a' (2 x 3) must be square 
+kappa wide exact=TRUE norm=f method=- triangular=FALSE 	|		|  	| ERROR 'a' (2 x 3) must be square 
+kappa wide exact=TRUE norm=f method=- triangular=TRUE 	|		|  	| ERROR 'a' (2 x 3) must be square 
+kappa wide exact=TRUE norm=f method=qr triangular=- 	|		|  	| ERROR 'a' (2 x 3) must be square 
+kappa wide exact=TRUE norm=f method=qr triangular=FALSE 	|		|  	| ERROR 'a' (2 x 3) must be square 
+kappa wide exact=TRUE norm=f method=qr triangular=TRUE 	|		|  	| ERROR 'a' (2 x 3) must be square 
+kappa wide exact=TRUE norm=f method=direct triangular=- 	|		|  	| ERROR 'a' (2 x 3) must be square 
+kappa wide exact=TRUE norm=f method=direct triangular=FALSE 	|		|  	| ERROR 'a' (2 x 3) must be square 
+kappa wide exact=TRUE norm=f method=direct triangular=TRUE 	|		|  	| ERROR 'a' (2 x 3) must be square 
+kappa wide exact=TRUE norm=M method=- triangular=- 	|		|  	| ERROR 'a' (2 x 3) must be square 
+kappa wide exact=TRUE norm=M method=- triangular=FALSE 	|		|  	| ERROR 'a' (2 x 3) must be square 
+kappa wide exact=TRUE norm=M method=- triangular=TRUE 	|		|  	| ERROR 'a' (2 x 3) must be square 
+kappa wide exact=TRUE norm=M method=qr triangular=- 	|		|  	| ERROR 'a' (2 x 3) must be square 
+kappa wide exact=TRUE norm=M method=qr triangular=FALSE 	|		|  	| ERROR 'a' (2 x 3) must be square 
+kappa wide exact=TRUE norm=M method=qr triangular=TRUE 	|		|  	| ERROR 'a' (2 x 3) must be square 
+kappa wide exact=TRUE norm=M method=direct triangular=- 	|		|  	| ERROR 'a' (2 x 3) must be square 
+kappa wide exact=TRUE norm=M method=direct triangular=FALSE 	|		|  	| ERROR 'a' (2 x 3) must be square 
+kappa wide exact=TRUE norm=M method=direct triangular=TRUE 	|		|  	| ERROR 'a' (2 x 3) must be square 
+kappa wide exact=TRUE norm=m method=- triangular=- 	|		|  	| ERROR 'a' (2 x 3) must be square 
+kappa wide exact=TRUE norm=m method=- triangular=FALSE 	|		|  	| ERROR 'a' (2 x 3) must be square 
+kappa wide exact=TRUE norm=m method=- triangular=TRUE 	|		|  	| ERROR 'a' (2 x 3) must be square 
+kappa wide exact=TRUE norm=m method=qr triangular=- 	|		|  	| ERROR 'a' (2 x 3) must be square 
+kappa wide exact=TRUE norm=m method=qr triangular=FALSE 	|		|  	| ERROR 'a' (2 x 3) must be square 
+kappa wide exact=TRUE norm=m method=qr triangular=TRUE 	|		|  	| ERROR 'a' (2 x 3) must be square 
+kappa wide exact=TRUE norm=m method=direct triangular=- 	|		|  	| ERROR 'a' (2 x 3) must be square 
+kappa wide exact=TRUE norm=m method=direct triangular=FALSE 	|		|  	| ERROR 'a' (2 x 3) must be square 
+kappa wide exact=TRUE norm=m method=direct triangular=TRUE 	|		|  	| ERROR 'a' (2 x 3) must be square 
+kappa wide exact=TRUE norm=E method=- triangular=- 	|		|  	| ERROR 'a' (2 x 3) must be square 
+kappa wide exact=TRUE norm=E method=- triangular=FALSE 	|		|  	| ERROR 'a' (2 x 3) must be square 
+kappa wide exact=TRUE norm=E method=- triangular=TRUE 	|		|  	| ERROR 'a' (2 x 3) must be square 
+kappa wide exact=TRUE norm=E method=qr triangular=- 	|		|  	| ERROR 'a' (2 x 3) must be square 
+kappa wide exact=TRUE norm=E method=qr triangular=FALSE 	|		|  	| ERROR 'a' (2 x 3) must be square 
+kappa wide exact=TRUE norm=E method=qr triangular=TRUE 	|		|  	| ERROR 'a' (2 x 3) must be square 
+kappa wide exact=TRUE norm=E method=direct triangular=- 	|		|  	| ERROR 'a' (2 x 3) must be square 
+kappa wide exact=TRUE norm=E method=direct triangular=FALSE 	|		|  	| ERROR 'a' (2 x 3) must be square 
+kappa wide exact=TRUE norm=E method=direct triangular=TRUE 	|		|  	| ERROR 'a' (2 x 3) must be square 
+kappa wide exact=TRUE norm=e method=- triangular=- 	|		|  	| ERROR 'a' (2 x 3) must be square 
+kappa wide exact=TRUE norm=e method=- triangular=FALSE 	|		|  	| ERROR 'a' (2 x 3) must be square 
+kappa wide exact=TRUE norm=e method=- triangular=TRUE 	|		|  	| ERROR 'a' (2 x 3) must be square 
+kappa wide exact=TRUE norm=e method=qr triangular=- 	|		|  	| ERROR 'a' (2 x 3) must be square 
+kappa wide exact=TRUE norm=e method=qr triangular=FALSE 	|		|  	| ERROR 'a' (2 x 3) must be square 
+kappa wide exact=TRUE norm=e method=qr triangular=TRUE 	|		|  	| ERROR 'a' (2 x 3) must be square 
+kappa wide exact=TRUE norm=e method=direct triangular=- 	|		|  	| ERROR 'a' (2 x 3) must be square 
+kappa wide exact=TRUE norm=e method=direct triangular=FALSE 	|		|  	| ERROR 'a' (2 x 3) must be square 
+kappa wide exact=TRUE norm=e method=direct triangular=TRUE 	|		|  	| ERROR 'a' (2 x 3) must be square 
+chol pd tol=- 	| rank=3 n=3 	|  	|
+chol pd tol=-1 	| rank=3 n=3 	|  	|
+chol pd tol=0 	| rank=3 n=3 	|  	|
+chol pd tol=1e-08 	| rank=3 n=3 	|  	|
+chol pd tol=0.5 	| rank=3 n=3 	|  	|
+chol pd tol=10 	| rank=1 n=3 	| the matrix is either rank-deficient or not positive definite 	|
+chol psd1 tol=- 	| rank=1 n=3 	| the matrix is either rank-deficient or not positive definite 	|
+chol psd1 tol=-1 	| rank=1 n=3 	| the matrix is either rank-deficient or not positive definite 	|
+chol psd1 tol=0 	| rank=1 n=3 	| the matrix is either rank-deficient or not positive definite 	|
+chol psd1 tol=1e-08 	| rank=1 n=3 	| the matrix is either rank-deficient or not positive definite 	|
+chol psd1 tol=0.5 	| rank=1 n=3 	| the matrix is either rank-deficient or not positive definite 	|
+chol psd1 tol=10 	| rank=1 n=3 	| the matrix is either rank-deficient or not positive definite 	|
+chol psd2 tol=- 	| rank=2 n=3 	| the matrix is either rank-deficient or not positive definite 	|
+chol psd2 tol=-1 	| rank=2 n=3 	| the matrix is either rank-deficient or not positive definite 	|
+chol psd2 tol=0 	| rank=2 n=3 	| the matrix is either rank-deficient or not positive definite 	|
+chol psd2 tol=1e-08 	| rank=2 n=3 	| the matrix is either rank-deficient or not positive definite 	|
+chol psd2 tol=0.5 	| rank=1 n=3 	| the matrix is either rank-deficient or not positive definite 	|
+chol psd2 tol=10 	| rank=1 n=3 	| the matrix is either rank-deficient or not positive definite 	|
+chol zero tol=- 	| rank=0 n=2 	| the matrix is either rank-deficient or not positive definite 	|
+chol zero tol=-1 	| rank=0 n=2 	| the matrix is either rank-deficient or not positive definite 	|
+chol zero tol=0 	| rank=0 n=2 	| the matrix is either rank-deficient or not positive definite 	|
+chol zero tol=1e-08 	| rank=0 n=2 	| the matrix is either rank-deficient or not positive definite 	|
+chol zero tol=0.5 	| rank=0 n=2 	| the matrix is either rank-deficient or not positive definite 	|
+chol zero tol=10 	| rank=0 n=2 	| the matrix is either rank-deficient or not positive definite 	|
+chol indef tol=- 	| rank=1 n=2 	| the matrix is either rank-deficient or not positive definite 	|
+chol indef tol=-1 	| rank=1 n=2 	| the matrix is either rank-deficient or not positive definite 	|
+chol indef tol=0 	| rank=1 n=2 	| the matrix is either rank-deficient or not positive definite 	|
+chol indef tol=1e-08 	| rank=1 n=2 	| the matrix is either rank-deficient or not positive definite 	|
+chol indef tol=0.5 	| rank=1 n=2 	| the matrix is either rank-deficient or not positive definite 	|
+chol indef tol=10 	| rank=1 n=2 	| the matrix is either rank-deficient or not positive definite 	|
+chol negdiag tol=- 	| rank=1 n=2 	| the matrix is either rank-deficient or not positive definite 	|
+chol negdiag tol=-1 	| rank=1 n=2 	| the matrix is either rank-deficient or not positive definite 	|
+chol negdiag tol=0 	| rank=1 n=2 	| the matrix is either rank-deficient or not positive definite 	|
+chol negdiag tol=1e-08 	| rank=1 n=2 	| the matrix is either rank-deficient or not positive definite 	|
+chol negdiag tol=0.5 	| rank=1 n=2 	| the matrix is either rank-deficient or not positive definite 	|
+chol negdiag tol=10 	| rank=1 n=2 	| the matrix is either rank-deficient or not positive definite 	|
+chol one tol=- 	| rank=1 n=1 	|  	|
+chol one tol=-1 	| rank=1 n=1 	|  	|
+chol one tol=0 	| rank=1 n=1 	|  	|
+chol one tol=1e-08 	| rank=1 n=1 	|  	|
+chol one tol=0.5 	| rank=1 n=1 	|  	|
+chol one tol=10 	| rank=1 n=1 	|  	|
+chol onezero tol=- 	| rank=0 n=1 	| the matrix is either rank-deficient or not positive definite 	|
+chol onezero tol=-1 	| rank=0 n=1 	| the matrix is either rank-deficient or not positive definite 	|
+chol onezero tol=0 	| rank=0 n=1 	| the matrix is either rank-deficient or not positive definite 	|
+chol onezero tol=1e-08 	| rank=0 n=1 	| the matrix is either rank-deficient or not positive definite 	|
+chol onezero tol=0.5 	| rank=0 n=1 	| the matrix is either rank-deficient or not positive definite 	|
+chol onezero tol=10 	| rank=0 n=1 	| the matrix is either rank-deficient or not positive definite 	|
+chol nearpsd tol=- 	| rank=2 n=2 	|  	|
+chol nearpsd tol=-1 	| rank=2 n=2 	|  	|
+chol nearpsd tol=0 	| rank=2 n=2 	|  	|
+chol nearpsd tol=1e-08 	| rank=1 n=2 	| the matrix is either rank-deficient or not positive definite 	|
+chol nearpsd tol=0.5 	| rank=1 n=2 	| the matrix is either rank-deficient or not positive definite 	|
+chol nearpsd tol=10 	| rank=1 n=2 	| the matrix is either rank-deficient or not positive definite 	|
+lu sq0 2x2 	| diagU 0,0 	| LAPACK routine 'dgetrf': matrix is exactly singular, U[i,i]=0, i=1 	|
+lu sq2 2x2 	| diagU 2,0 	| LAPACK routine 'dgetrf': matrix is exactly singular, U[i,i]=0, i=2 	|
+lu sq3 3x3 	| diagU 1,0,1 	| LAPACK routine 'dgetrf': matrix is exactly singular, U[i,i]=0, i=2 	|
+lu sqm0 2x2 	| diagU 2,0 	| LAPACK routine 'dgetrf': matrix is exactly singular, U[i,i]=0, i=2 	|
+lu tall0 3x2 	| diagU 3,0 	| LAPACK routine 'dgetrf': matrix is exactly singular, U[i,i]=0, i=2 	|
+lu tallcol0 3x2 	| diagU 0,3 	| LAPACK routine 'dgetrf': matrix is exactly singular, U[i,i]=0, i=1 	|
+lu wide0 2x3 	| diagU 0,2 	| LAPACK routine 'dgetrf': matrix is exactly singular, U[i,i]=0, i=1 	|
+lu wide2 2x3 	| diagU 2,0 	| LAPACK routine 'dgetrf': matrix is exactly singular, U[i,i]=0, i=2 	|
+lu widelast 2x3 	| diagU 2,0 	| LAPACK routine 'dgetrf': matrix is exactly singular, U[i,i]=0, i=2 	|
+lu tallok 3x2 	| diagU 3.000000,1.666667 	|  	|
+lu two0 3x3 	| diagU 0,0,1 	| LAPACK routine 'dgetrf': matrix is exactly singular, U[i,i]=0, i=1 	|

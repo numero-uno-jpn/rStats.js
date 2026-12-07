@@ -71,6 +71,8 @@ export function emmipData(object: object, formula: string, options: EmmipDataOpt
     yLabel: string;
     /** The trace variables joined by `:` (empty without a trace). */
     trace: string;
+    /** R's warnings (of the grid and its summary, such as a bias adjustment without a valid sigma). */
+    warnings: string[];
   };
 } {
   checkOptions(options, EMMIP_DATA_KEYS, "emmipData"); // generated: option-keys.mjs
@@ -78,15 +80,18 @@ export function emmipData(object: object, formula: string, options: EmmipDataOpt
   const lv = levelCheck(level ?? 0.95);
   const { trace, x, by } = parseIp(formula);
   if (x.length === 0) throw new RangeError("emmipData: the formula needs an x variable (trace ~ x)");
-  // (rows: the trace fastest, then the by variables, then x, as R's data frame; log 6.5)
-  const emm = emmeans(object, [...trace, ...by, ...x], rest);
+  // (rows: the trace fastest, then the by variables, then x, as R's data frame; log 6.5). The option by (variables
+  // not in the formula) varies fastest and its columns come last, as R's emmip (1.35.1, experiments/fuzz1351-plot-emmip.R)
+  const optBy = rest.by === undefined ? [] : [rest.by].flat().filter((v) => !trace.includes(v) && !by.includes(v) && !x.includes(v));
+  const emm = emmeans(object, [...optBy, ...trace, ...by, ...x], rest);
+  const columns = [...emm.variables.map((v) => v.name).filter((v) => !optBy.includes(v)), ...optBy];
   const type = rest.type ?? "link";
   const s = CIs === true ? emmSummary(emm, { type, level: lv, infer: [true, false] }) : emmSummary(emm, { type, infer: [false, false] });
   const est = s.columns.find((c) => !emm.variables.some((v) => v.name === c))!;
   const n = s.data[est]!.length;
   const lines: PlotRow[] = Array.from({ length: n }, (_, i) => {
     const row: PlotRow = {};
-    for (const v of emm.variables) row[v.name] = s.data[v.name]![i]!;
+    for (const v of columns) row[v] = s.data[v]![i]!;
     row.yvar = s.data[est]![i]!;
     row.SE = s.data.SE![i]!;
     row.df = s.data.df![i]!;
@@ -99,7 +104,10 @@ export function emmipData(object: object, formula: string, options: EmmipDataOpt
     row.xvar = x.length === 1 && typeof s.data[x[0]!]![i] === "number" ? s.data[x[0]!]![i]! : x.map((t) => String(s.data[t]![i])).join(":");
     return row;
   });
-  return { layers: { lines }, meta: { xLabel: x.join(":"), yLabel: type === "response" ? "Predicted response" : "Linear prediction", trace: trace.join(":") } };
+  return {
+    layers: { lines },
+    meta: { xLabel: x.join(":"), yLabel: type === "response" ? "Predicted response" : "Linear prediction", trace: trace.join(":"), warnings: [...new Set([...emm.warnings, ...s.warnings])] },
+  };
 }
 
 /**
@@ -245,7 +253,8 @@ function choleskySolve(S: readonly (readonly number[])[], b: readonly number[]):
 /**
  * Plot data for estimated marginal means with their confidence intervals, as R's `plot(emm, plotit = FALSE)`: one
  * row per mean with the variables, `the.emmean`, `SE`, `df`, `lower.CL`, `upper.CL` and `pri.fac` (the label of the
- * mean's primary variables). Draw the points with horizontal interval bars, one row of the axis per `pri.fac`.
+ * mean's primary variables). Draw the points with horizontal interval bars, one row of the axis per `pri.fac`. With
+ * `type: "response"` the means and limits are back-transformed and `SE` stays on the linear-predictor scale, as R's.
  *
  * With `comparisons: true` (R's `comparisons = TRUE`) each row also has `lcmpl` and `rcmpl`, the ends of the mean's
  * comparison arrows (NaN for the left arrow of the lowest mean and the right arrow of the highest, and of the means
@@ -284,6 +293,9 @@ export function emmPlotData(grid: EmmGrid, options: EmmPlotDataOptions = {}): {
   checkOptions(options, EMM_PLOT_DATA_KEYS, "emmPlotData"); // generated: option-keys.mjs
   if (!isEmmGrid(grid)) throw new TypeError("emmPlotData: the first argument must be a grid from emmeans");
   const s = emmConfint(grid, { level: levelCheck(options.level ?? 0.95), ...(options.type === undefined ? {} : { type: options.type }), adjust: options.adjust ?? "none" });
+  // (R's plot data keep the SE of the linear-predictor scale with back-transformed means and limits: 1.35.1,
+  // fuzz1351-emmeans-new)
+  const linkSE = options.type === "response" ? emmConfint(grid, { level: levelCheck(options.level ?? 0.95), type: "link", adjust: options.adjust ?? "none" }).data.SE! : s.data.SE!;
   const est = s.columns.find((c) => !grid.variables.some((v) => v.name === c))!;
   const primary = grid.variables.map((v) => v.name).filter((n) => !grid.by.includes(n));
   const n = s.data[est]!.length;
@@ -291,7 +303,7 @@ export function emmPlotData(grid: EmmGrid, options: EmmPlotDataOptions = {}): {
     const row: PlotRow = {};
     for (const v of grid.variables) row[v.name] = s.data[v.name]![i]!;
     row["the.emmean"] = s.data[est]![i]!;
-    row.SE = s.data.SE![i]!;
+    row.SE = linkSE[i]!;
     row.df = s.data.df![i]!;
     row["lower.CL"] = (s.data["lower.CL"] ?? s.data["asymp.LCL"])![i]!;
     row["upper.CL"] = (s.data["upper.CL"] ?? s.data["asymp.UCL"])![i]!;

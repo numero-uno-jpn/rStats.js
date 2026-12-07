@@ -10,7 +10,7 @@ import { pgamma1 } from "../distributions/gamma.js";
 import { equicorrelatedExceedance, equicorrelatedQuantile, mvtProbability, mvtQuantile } from "../distributions/mvt.js";
 import { pt1, qt1 } from "../distributions/t.js";
 import { ptukey1, qtukey1 } from "../distributions/tukey.js";
-import { NO_NULL, buildGrid, combinedTransform, gridHooks, isEmmGrid, keyText, linkDerivatives, transformDerivatives, type CounterfactualVar, type EmmModel, type EmmGrid, type EmmTransform, type GridValue, type LmerDfMethod, type RefGridOptions, type RegridTransform } from "./emmGrid.js";
+import { NO_NULL, REFERENCE_GRIDS, buildGrid, combinedTransform, gridHooks, isEmmGrid, keyText, linkDerivatives, transformDerivatives, type CounterfactualVar, type EmmModel, type EmmGrid, type EmmTransform, type GridValue, type LmerDfMethod, type RefGridOptions, type RegridTransform } from "./emmGrid.js";
 import { dot, householderComplement, rowBasis, symInverse } from "./emmLinalg.js";
 import { ldexp } from "../internal/summary.js";
 import { formatDigits } from "../htest/core/simulate.js";
@@ -930,10 +930,13 @@ function sideOf(side: EmmSummaryOptions["side"]): -1 | 0 | 1 {
  */
 export function rowsCovariance(g: Pick<EmmGrid, "cov" | "covExp" | "sd">, rows: readonly (readonly number[])[]): { W: number[][]; s: number[] } {
   const e = g.covExp;
+  // (a column of covariance 0, such as an aliased coefficient's, adds nothing and does not set the scale: a constant
+  // covariate of 1e294 aliased with the intercept otherwise scaled the other columns of its row to 0, check1351
+  // emmixed log)
   const K = rows.map((l) => {
     let k = -Infinity;
     l.forEach((v, a) => {
-      if (v !== 0 && Number.isFinite(v)) k = Math.max(k, Math.floor(Math.log2(Math.abs(v))) - e[a]!);
+      if (v !== 0 && Number.isFinite(v) && g.cov[a]![a]! !== 0) k = Math.max(k, Math.floor(Math.log2(Math.abs(v))) - e[a]!);
     });
     return k === -Infinity ? 0 : k;
   });
@@ -1058,7 +1061,8 @@ export function emmSummary(grid: EmmGrid, options: EmmSummaryOptions = {}): EmmS
 /** The summary of a grid (emmSummary, emmConfint, emmTest; `fn` names the caller in messages) */
 function summaryOf(fn: string, grid: EmmGrid, options: EmmSummaryOptions): EmmSummary {
   if (!isEmmGrid(grid)) throw new TypeError(`${fn}: the first argument must be a grid`);
-  const defaultInfer: [boolean, boolean] = grid.estType === "prediction" ? [true, false] : [false, true];
+  // (a reference grid: neither, as R's summary(ref_grid(fit)))
+  const defaultInfer: [boolean, boolean] = REFERENCE_GRIDS.has(grid) ? [false, false] : grid.estType === "prediction" ? [true, false] : [false, true];
   const infer: [boolean, boolean] = options.infer === undefined ? defaultInfer : typeof options.infer === "boolean" ? [options.infer, options.infer] : [options.infer[0], options.infer[1]];
   const level = options.level ?? grid.level;
   if (!(level > 0 && level < 1)) throw new RangeError(`${fn}: 'level' must be between 0 and 1`);
@@ -1276,8 +1280,8 @@ function summaryOf(fn: string, grid: EmmGrid, options: EmmSummaryOptions): EmmSu
   }
   if (infer[1]) {
     // (on the response scale only where the back-transformed null is not 0, as R: not for the sqrt link; 1.34.1,
-    // BUG-emmixed-10)
-    if (options.null !== undefined || (back && nulls.some((v, i) => backEst(v, i) !== 0))) {
+    // BUG-emmixed-10; and only where a null is not 0, given or not, as R: 1.35.1, check1351 emmixed log)
+    if (nulls.some((v, i) => (back ? backEst(v, i) : v) !== 0)) {
       data.null = nulls.map(backEst);
       columns.push("null");
     }
@@ -1645,7 +1649,8 @@ export function jointTests(fit: object, options: JointTestsOptions = {}): EmmSum
       }
     }
   }
-  const anyChisq = res.some((r) => r.df2 === Infinity);
+  // (an empty table has the column Chisq, as R's: 1.35.1, fuzz1351-emmeans-new)
+  const anyChisq = res.length === 0 || res.some((r) => r.df2 === Infinity);
   const anyE = res.some((r) => r.note.includes("e"));
   const columns = ["model term", ...by, "df1", "df2", "F.ratio", ...(anyChisq ? ["Chisq"] : []), "p.value", ...(anyE ? ["note"] : [])];
   const data: Record<string, (number | string)[]> = { "model term": labels };
@@ -1821,6 +1826,7 @@ export function regrid(grid: EmmGrid, options: RegridOptions = {}): EmmGrid {
     out.tran = tran;
     out.invLabel = "response";
   }
+  if (REFERENCE_GRIDS.has(grid)) REFERENCE_GRIDS.add(out);
   return out;
 }
 

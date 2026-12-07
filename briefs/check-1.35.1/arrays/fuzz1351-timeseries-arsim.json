@@ -1,0 +1,23 @@
+{
+  "$comment": "The covering arrays of experiments/fuzz1351-timeseries-arsim.R (1.35.1 P2, time series: autoregressive fits and simulation). The series is 20 plus an AR(1) filter of a sample (coefficient 0.5 or 0.9), 20 to 60 values unless the row asks for one or 2 to 5 values, rounded to 3 digits, with the row's axes. predict.ar takes ar of such a series with the method of the extra factor fit (default yule-walker) and n.ahead of the extra factor nAhead (default 1, else 5). arima.sim simulates the model of the extra factor model (default AR(1) 0.5; MA(1) 0.4, ARMA(1,1) 0.6 / -0.3, AR(2) 0.5 / -0.3, ARIMA(1,1,0) 0.5, white noise) of length n (extra factor n: default 30, small 1 to 3) after set.seed of a seed recorded in the input (rStats.js's setSeed); rand.gen given is runif(n, -1, 1) (its ... taking sd), innov given n draws of rnorm, start.innov given n.start (or 5) draws.",
+  "seeds": [1351001, 1351002, 1351003],
+  "functions": {
+    "ar": {
+      "export": "ar",
+      "factors": ["method", "orderMax", "aic", "demean", "varMethod", "@na", "@ties", "@constant", "@single", "@smallN", "@scaleHuge", "@scaleTiny", "@pow2", "@offset", "@outlier"],
+      "r": { "orderMax": "order.max", "varMethod": "var.method" }
+    },
+    "predict.ar": {
+      "export": "predictAr",
+      "factors": ["fit", "nAhead", "@na", "@ties", "@constant", "@single", "@smallN", "@scaleHuge", "@scaleTiny", "@pow2", "@offset", "@outlier"],
+      "extra": { "fit": ["default", "burg", "ols", "mle"], "nAhead": ["default", "5"] }
+    },
+    "arima.sim": {
+      "export": "arimaSim",
+      "factors": ["randGen", "sd", "innov", "nStart", "startInnov", "model", "n"],
+      "custom": ["randGen", "innov", "startInnov"],
+      "r": { "randGen": "rand.gen", "nStart": "n.start", "startInnov": "start.innov" },
+      "extra": { "model": ["default", "ma1", "arma11", "ar2", "arima110", "wn"], "n": ["default", "small"] }
+    }
+  }
+}

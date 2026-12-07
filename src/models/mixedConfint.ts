@@ -3,7 +3,7 @@ import { qnorm } from "../distributions/normal.js";
 import { reportWarnings, unreported } from "../internal/warnings.js";
 import { glmerInternals, type GlmerResult } from "./glmer.js";
 import { glmerAgqDeviance, glmerDeviance } from "./glmerDeviance.js";
-import { lmer, lmerInternals, logicalOption, type LmerResult } from "./lmer.js";
+import { lmerInternals, lmerWithCriterion, logicalOption, type LmerResult } from "./lmer.js";
 import { profiledDeviance } from "./mixedDeviance.js";
 import { bootInterval, bootMerGlmer, bootMerLmer, type MixedBootType } from "./mixedBoot.js";
 import { LMER_SETTINGS, minimiseWithRestarts, type MinimiserProblem, type MinimiserSettings } from "./mixedMinimiser.js";
@@ -219,17 +219,64 @@ function profileAt(
   scales: readonly number[],
   gradientOf?: (values: readonly number[]) => { f: number; g: number[] } | undefined,
 ): number {
+  // The standard deviations at 0 at the estimate (on the boundary) have no log transform: they are fixed at 0 in the
+  // minimisation, and then tried away from 0 (0.03 to 3 times their scale, the other parameters at that minimum);
+  // where one of those is lower, they are released from the best of them, and the profile is the lower minimum. Away
+  // from the estimate the minimum over them can be inside: kept at 0, they gave limits that are not roots of the
+  // signed root (1.35.1 P3j: y ~ 1 + (1 | S) on 6 rows with theta 0 at the ML estimate, the profile of sigma at
+  // rStats.js's lower limit 23.18 had zeta -1.654 and R's 21.41 -1.960 by the likelihood itself,
+  // experiments/check1351-p3j-mixedprobe2.txt)
+  // (sigma at 0: no finite deviance, whatever the standard deviations; profileLimit brackets its lower limit there)
+  if (parameters[target]!.kind === "sigma" && !(targetValue > 0)) return Infinity;
+  const atZero = parameters.map((p, i) => (i !== target && p.kind === "sd" && p.value === 0 && scales[i]! > 0 && Number.isFinite(scales[i]!) ? i : -1)).filter((i) => i >= 0);
+  const fixedAtZero = minimiseProfile(kind, parameters, evaluate, target, targetValue, scales, gradientOf, new Map());
+  if (atZero.length === 0 || fixedAtZero.values === undefined) return fixedAtZero.f;
+  let best = fixedAtZero.f;
+  let from: number | undefined;
+  for (const m of [0.03, 0.1, 0.3, 1, 3]) {
+    const values = fixedAtZero.values.slice();
+    for (const i of atZero) values[i] = m * scales[i]!;
+    let f = Infinity;
+    try {
+      f = evaluate(values, target, targetValue);
+    } catch {
+      // not a lower point
+    }
+    if (f < best) {
+      best = f;
+      from = m;
+    }
+  }
+  if (from === undefined) return fixedAtZero.f;
+  const released = minimiseProfile(kind, parameters, evaluate, target, targetValue, scales, gradientOf, new Map(atZero.map((i) => [i, Math.log(from! * scales[i]!)])));
+  return Math.min(best, released.f);
+}
+
+/**
+ * profileAt's minimisation over the free parameters (those of `release`, standard deviations at 0 at the estimate,
+ * from the given start on the log scale; the others at 0 stay there)
+ */
+function minimiseProfile(
+  kind: "lmer" | "glmer",
+  parameters: readonly Parameter[],
+  evaluate: (values: readonly number[], target: number, targetValue: number) => number,
+  target: number,
+  targetValue: number,
+  scales: readonly number[],
+  gradientOf: ((values: readonly number[]) => { f: number; g: number[] } | undefined) | undefined,
+  release: ReadonlyMap<number, number>,
+): { f: number; values?: number[] } {
   const free = parameters.map((p, i) => (
     i === target ||
     (kind === "lmer" && p.kind === "beta") ||
-    ((p.kind === "sd" || p.kind === "sigma") && p.value === 0)
+    ((p.kind === "sd" || p.kind === "sigma") && p.value === 0 && !release.has(i))
       ? -1
       : i
   )).filter((i) => i >= 0);
   // A fixed effect is minimised in units of its standard error (the finite differences below use steps of about 1e-4,
   // which for x in units of 1e150 or 1e-150 were far from the fixed effect's scale; 1.35.0)
   const unit = (i: number): number => (parameters[i]!.kind === "beta" && scales[i]! > 0 && Number.isFinite(scales[i]!) ? scales[i]! : 1);
-  const start = free.map((i) => transform(parameters[i]!) / unit(i));
+  const start = free.map((i) => release.get(i) ?? transform(parameters[i]!) / unit(i));
   const valuesAt = (x: readonly number[]): number[] => {
     const values = parameters.map((p) => p.value);
     free.forEach((i, j) => (values[i] = inverseTransform(parameters[i]!, x[j]! * unit(i))));
@@ -244,7 +291,7 @@ function profileAt(
     if (p.kind === "cor") return 1 - value * value;
     return unit(i);
   };
-  if (free.length === 0) return valueAt([]);
+  if (free.length === 0) return { f: valueAt([]), values: valuesAt([]) };
   const problem: MinimiserProblem = {
     evaluate: (x) => {
       if (gradientOf !== undefined) {
@@ -281,6 +328,8 @@ function profileAt(
     rejectNonFinite: true,
     failure: "mixed-model profile minimisation did not converge",
     robust: true,
+    // (evaluate and gradientOf are functions of the parameters: the deviance at the fit's fixed start of the modes)
+    pure: true,
   };
   // A profile point can be harder to minimise than the fitted model. If the trust-region
   // iteration stalls, restart from its best finite point; never treat an unconverged value as a profile.
@@ -288,14 +337,14 @@ function profileAt(
   for (let attempt = 0; attempt < 2; attempt++) {
     try {
       const result = minimiseWithRestarts(problem, from, [], { bestOnFailure: true });
-      if (result.converged) return result.f;
+      if (result.converged) return { f: result.f, values: valuesAt(result.theta) };
       if (result.theta.every((v, i) => v === from[i])) break;
       from = result.theta;
     } catch {
-      return Infinity;
+      return { f: Infinity };
     }
   }
-  return Infinity;
+  return { f: Infinity };
 }
 
 /** Find one profile endpoint by bracketing and bisection of the signed likelihood-root equation. */
@@ -356,7 +405,10 @@ function profileLimit(
   let fOutside = at(outside);
   // A failed nuisance minimisation is not evidence that the profile crossed the cutoff. Move closer until
   // the profile is finite; only finite values below the cutoff justify expanding the bracket.
-  for (let i = 0; i < 36 && !(Number.isFinite(fOutside) && fOutside >= 0); i++) {
+  // (sigma's lower boundary 0 has an infinite deviance: reaching it brackets the limit, which bisection then finds;
+  // 1.35.1 P3j, where the profile with the standard deviations released from 0 stays below the cutoff down to it)
+  const crossedAt = (x: number, f: number): boolean => parameter.kind === "sigma" && x === 0 && f === Infinity;
+  for (let i = 0; i < 36 && !(Number.isFinite(fOutside) && fOutside >= 0) && !crossedAt(outside, fOutside); i++) {
     if (boundary !== undefined && outside === boundary) {
       // If the profile reaches a parameter boundary before its likelihood cutoff, report that boundary.
       return boundary;
@@ -368,7 +420,7 @@ function profileLimit(
     if (outside === previous || outside === inside) break;
     fOutside = at(outside);
   }
-  if (!Number.isFinite(fOutside) || !(fOutside >= 0)) {
+  if ((!Number.isFinite(fOutside) || !(fOutside >= 0)) && !crossedAt(outside, fOutside)) {
     return boundary !== undefined && outside === boundary ? boundary : NaN;
   }
   // Illinois' safeguarded secant method usually needs far fewer profile minimisations than bisection.
@@ -580,9 +632,13 @@ function confintLmerImpl(fit: LmerResult, options: MixedConfintOptions): MixedCo
   }
 
   // lme4 profiles a REML fit on the ML criterion, centred at the ML estimates. Refit with the same
-  // captured data and model options so the profile coordinates and the likelihood maximum use one fit.
+  // captured data and model options so the profile coordinates and the likelihood maximum use one fit. The ML
+  // criterion is minimised from the REML estimate too, the lower minimum kept: from lme4's start alone it stopped at
+  // theta 0, a local minimum 9.9 above the one near the REML estimate (1.35.1 P3j: y ~ x + (1 | S) on 5 rows, the
+  // ML criterion 46.64 at theta 0 and 36.79 at 74.5, experiments/check1351-p3j-mixedprobe4.txt; lme4's ML fit stops
+  // at theta 0 too, its profile of the REML fit is around the inner minimum)
   const profileFit = method === "profile" && fit.REML
-    ? unreported(() => lmer(fit.formula, internals.snapshot, { ...internals.options, REML: false }))
+    ? unreported(() => lmerWithCriterion(fit.formula, internals.snapshot, { ...internals.options, REML: false }, internals.criterion, internals.theta))
     : fit;
   const profileInternals = lmerInternals(profileFit);
   const s = profileInternals.structure;

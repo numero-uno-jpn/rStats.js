@@ -159,7 +159,10 @@ export interface TTOSTResult {
   };
   /** `1 - 2 alpha`. */
   confLevel: number;
-  /** The t test's method (`"Welch Two Sample t-test"`, `" Two Sample t-test"`, `"Paired t-test"`, `"One Sample t-test"`). */
+  /**
+   * The t test's method (`"Welch Two Sample t-test"`, `" Two Sample t-test"`, `"Paired t-test"`, `"One Sample t-test"`;
+   * {@link tsumTOST}: `"Two Sample t-test"` and `"One-sample t-test"`, as TOSTER's tsum_TOST).
+   */
   method: string;
   /** `"EQU"` or `"MET"`. */
   hypothesis: "EQU" | "MET";
@@ -650,7 +653,9 @@ export function tsumTOST(stats: TsumTOSTStatistics, options: TTOSTOptions = {}):
     effect = a1! - muS;
     se = b1! / Math.sqrt(n1);
     df = n1 - 1;
-    method = "One Sample t-test";
+    // (TOSTER's tsum_TOST names its tests unlike t.test: "One-sample t-test", "Two Sample t-test" without the
+    // leading space; experiments/fuzz1351-tests-Btt.json)
+    method = "One-sample t-test";
     m = { design: "one", n: n1, delta: inS(effect), s: b1! };
   } else if (s.paired) {
     const r = num(r12, "r12");
@@ -676,7 +681,7 @@ export function tsumTOST(stats: TsumTOSTStatistics, options: TTOSTOptions = {}):
       const v = ((n1 - 1) * v1 + (n2v - 1) * v2) / (n1 + n2v - 2);
       se = Math.sqrt(v * (1 / n1 + 1 / n2v));
       df = n1 + n2v - 2;
-      method = " Two Sample t-test";
+      method = "Two Sample t-test";
     } else {
       const w1 = v1 / n1;
       const w2 = v2 / n2v;

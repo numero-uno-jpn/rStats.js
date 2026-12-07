@@ -897,6 +897,528 @@
         "area:general",
         "topic:convergence"
       ]
+    },
+    {
+      "id": "D1280",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Optimisation and likelihood (1.31.0)"
+        ],
+        "ja": [
+          "最適化と尤度 (1.31.0)"
+        ]
+      },
+      "version": "1.35.1",
+      "text": {
+        "en": "- **mle where both stop short** (`mle`, 1.35.1): stopped at maxit at the same point, not a minimum, the numerical Hessian there agrees within 1e-3 only; on a sample at 95.367 with a spread near 2e-6 the minimum in the log scale is resolved only to the rounding of its sums of squares, and the two BFGS runs stop 5e-5 apart.",
+        "ja": "- **両方が途中で止まる mle** (`mle`, 1.35.1): maxit で同じ点で止まった場合、そこは最小値ではなく、そこでの数値ヘッセ行列は 1e-3 の範囲でしか一致しません。広がりが 2e-6 付近で 95.367 の標本では、対数尺度での最小値は平方和の丸めまでしか決まらず、2 つの BFGS の実行は 5e-5 離れて止まります。"
+      },
+      "functions": [
+        "mle"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "note",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/fuzz1351-regression-mle.json"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-06"
+      },
+      "notes": "",
+      "tags": [
+        "area:regression",
+        "topic:convergence"
+      ]
+    },
+    {
+      "id": "D1281",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Optimisation and likelihood (1.31.0)"
+        ],
+        "ja": [
+          "最適化と尤度 (1.31.0)"
+        ]
+      },
+      "version": "1.35.1",
+      "text": {
+        "en": "- **mle with a negative nobs** (`mle`, 1.35.1): R's BIC warns \"NaNs produced\" for log(nobs); rStats.js's BIC is NaN without a warning.",
+        "ja": "- **nobs が負の mle** (`mle`, 1.35.1): R の BIC は log(nobs) について \"NaNs produced\" と警告します。rStats.js の BIC は警告なしで NaN です。"
+      },
+      "functions": [
+        "mle"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/fuzz1351-regression-mle.json"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-06"
+      },
+      "notes": "",
+      "tags": [
+        "area:regression",
+        "topic:output"
+      ]
+    },
+    {
+      "id": "D1161",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Optimisation and likelihood (1.31.0)"
+        ],
+        "ja": [
+          "最適化と尤度 (1.31.0)"
+        ]
+      },
+      "version": "1.35.1",
+      "text": {
+        "en": "- **nlm with typsize or fscale 0 or below** (`nlm`, 1.35.1): R uses them (its gradient test passes at the start, code 1 after 0 iterations, or its steps follow the negative sizes); rStats.js takes typsize 1 and its default fscale there, as for no value.",
+        "ja": "- **typsize または fscale が 0 以下の nlm** (`nlm`, 1.35.1): R はそれらを使います (勾配の検査が開始時に通り、反復 0 回でコード 1 になる、または歩みが負のサイズに従う)。rStats.js は値がない場合と同じく、typsize を 1、fscale を既定とします。"
+      },
+      "functions": [
+        "nlm"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/fuzz1351-numerics-nlm.json"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-06"
+      },
+      "notes": "",
+      "tags": [
+        "area:numerical-methods",
+        "pkg:base-r",
+        "topic:convergence"
+      ]
+    },
+    {
+      "id": "D1162",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Optimisation and likelihood (1.31.0)"
+        ],
+        "ja": [
+          "最適化と尤度 (1.31.0)"
+        ]
+      },
+      "version": "1.35.1",
+      "text": {
+        "en": "- **nlm's check of an analytic gradient** (`nlm`, 1.35.1): rStats.js does not compare a given gradient with finite differences; R's check.analyticals stops with \"probable coding error in analytic gradient\" where they disagree (at 1e8, say).",
+        "ja": "- **nlm の解析的勾配の検査** (`nlm`, 1.35.1): rStats.js は与えられた勾配を有限差分と比べません。R の check.analyticals は、両者が食い違う (たとえば 1e8 で) と \"probable coding error in analytic gradient\" で停止します。"
+      },
+      "functions": [
+        "nlm"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "briefs/check-1.35.1/p2-done.ja.md"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-06"
+      },
+      "notes": "",
+      "tags": [
+        "area:numerical-methods",
+        "pkg:base-r"
+      ]
+    },
+    {
+      "id": "D1163",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Optimisation and likelihood (1.31.0)"
+        ],
+        "ja": [
+          "最適化と尤度 (1.31.0)"
+        ]
+      },
+      "version": "1.35.1",
+      "text": {
+        "en": "- **nlminb of an objective of size 1e-20 or below** (`nlminb`, 1.35.1): R's PORT ends at the start after one iteration with \"both X-convergence and relative convergence (5)\"; with abs.tol above 0 rStats.js steps to the minimum and reports absolute function convergence (without abs.tol it also stays at the start).",
+        "ja": "- **目的関数の大きさが 1e-20 以下の nlminb** (`nlminb`, 1.35.1): R の PORT は 1 回の反復の後に開始点で終わり、\"both X-convergence and relative convergence (5)\" となります。abs.tol が 0 より大きいと、rStats.js は最小値まで進み、絶対的な関数の収束を報告します (abs.tol なしでは、こちらも開始点にとどまります)。"
+      },
+      "functions": [
+        "nlminb"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-bug",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "suspected",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/fuzz1351-numerics-nlm.json"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-06"
+      },
+      "notes": "",
+      "tags": [
+        "area:numerical-methods",
+        "topic:convergence"
+      ]
+    },
+    {
+      "id": "D1164",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Optimisation and likelihood (1.31.0)"
+        ],
+        "ja": [
+          "最適化と尤度 (1.31.0)"
+        ]
+      },
+      "version": "1.35.1",
+      "text": {
+        "en": "- **L-BFGS-B refusing its control** (`optim`, `structTS`; 1.35.1): where R's L-BFGS-B stops before evaluating the objective (\"ERROR: M .LE. 0\" for lmm below 1, \"FACTR .LT. 0\"), R's value is memory never set (about 0), and StructTS's log-likelihood is made from it (−0.5 N log(2π), the constant alone); rStats.js gives the value at the start, where both stop.",
+        "ja": "- **制御を拒否する L-BFGS-B** (`optim`、`structTS`; 1.35.1): R の L-BFGS-B が目的関数を評価する前に停止する場合 (lmm が 1 未満で \"ERROR: M .LE. 0\"、\"FACTR .LT. 0\")、R の値は設定されないメモリ (約 0) で、StructTS の対数尤度はそれから作られます (−0.5 N log(2π)、定数だけ)。rStats.js は両方が停止する開始点での値を返します。"
+      },
+      "functions": [
+        "optim",
+        "structTS"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-bug",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "suspected",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/fuzz1351-numerics-optim.json"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-06"
+      },
+      "notes": "",
+      "tags": [
+        "area:numerical-methods",
+        "area:time-series",
+        "pkg:base-r",
+        "topic:convergence",
+        "topic:degenerate",
+        "topic:large"
+      ]
+    },
+    {
+      "id": "D1165",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Optimisation and likelihood (1.31.0)"
+        ],
+        "ja": [
+          "最適化と尤度 (1.31.0)"
+        ]
+      },
+      "version": "1.35.1",
+      "text": {
+        "en": "- **constrOptim whose inner optim makes no step while maximising** (`constrOptim` with maxit 0 and fnscale −1; 1.35.1): R's outer test meets NaN and stops (\"missing value where TRUE/FALSE needed\"); rStats.js returns the start.",
+        "ja": "- **最大化中に内側の optim が歩みを進めない constrOptim** (maxit が 0、fnscale が −1 の `constrOptim`; 1.35.1): R の外側の検査は NaN に出会って停止します (\"missing value where TRUE/FALSE needed\")。rStats.js は開始値を返します。"
+      },
+      "functions": [
+        "constrOptim"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-fails",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/fuzz1351-numerics-nlm.json"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-06"
+      },
+      "notes": "",
+      "tags": [
+        "area:numerical-methods",
+        "pkg:base-r",
+        "topic:convergence",
+        "topic:missing"
+      ]
+    },
+    {
+      "id": "D1166",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Optimisation and likelihood (1.31.0)"
+        ],
+        "ja": [
+          "最適化と尤度 (1.31.0)"
+        ]
+      },
+      "version": "1.35.1",
+      "text": {
+        "en": "- **constrOptim with mu = 0** (`constrOptim`, 1.35.1): R's barrier value is NaN; rStats.js gives 0.",
+        "ja": "- **mu = 0 の constrOptim** (`constrOptim`, 1.35.1): R のバリアの値は NaN です。rStats.js は 0 を返します。"
+      },
+      "functions": [
+        "constrOptim"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-fails",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "briefs/check-1.35.1/p2-done.ja.md"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-06"
+      },
+      "notes": "",
+      "tags": [
+        "area:numerical-methods",
+        "pkg:base-r"
+      ]
+    },
+    {
+      "id": "D1167",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Optimisation and likelihood (1.31.0)"
+        ],
+        "ja": [
+          "最適化と尤度 (1.31.0)"
+        ]
+      },
+      "version": "1.35.1",
+      "text": {
+        "en": "- **Nelder-Mead and CG with maxit 0 or negative** (`optim`, `mle`; 1.35.1): R's par is memory never set (1.36e-312, −1.5e-323, or values left by earlier calls) and its Hessian is taken there; rStats.js takes no step and returns the start, with R's counts, convergence and message.",
+        "ja": "- **maxit が 0 または負の Nelder-Mead と CG** (`optim`、`mle`; 1.35.1): R の par は設定されないメモリ (1.36e-312、−1.5e-323、または以前の呼び出しが残した値) で、ヘッセ行列はそこでとられます。rStats.js は歩みを進めず、R の回数、収束、メッセージとともに開始値を返します。"
+      },
+      "functions": [
+        "mle",
+        "optim"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-bug",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "suspected",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/fuzz1351-numerics-optim.json"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-06"
+      },
+      "notes": "",
+      "tags": [
+        "area:numerical-methods",
+        "area:regression",
+        "pkg:base-r",
+        "topic:convergence",
+        "topic:large",
+        "topic:output"
+      ]
+    },
+    {
+      "id": "D1168",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Optimisation and likelihood (1.31.0)"
+        ],
+        "ja": [
+          "最適化と尤度 (1.31.0)"
+        ]
+      },
+      "version": "1.35.1",
+      "text": {
+        "en": "- **L-BFGS-B with gradients above 1e154** (`optim`, 1.35.1): R's line search ends after another number of evaluations than on the same problem scaled below 1e150 (112 against 132), where products of the gradients overflow; rStats.js counts 132 at every scale, with R's par, value, convergence and message.",
+        "ja": "- **勾配が 1e154 を超える L-BFGS-B** (`optim`, 1.35.1): 勾配の積がオーバーフローするところで、R の直線探索は、1e150 未満にスケーリングした同じ問題とは異なる評価回数で終わります (112 に対して 132)。rStats.js はどの尺度でも 132 と数え、R の par、値、収束、メッセージを返します。"
+      },
+      "functions": [
+        "optim"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-bug",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "suspected",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/check1351-p2e-lbfgsb-abs1.txt"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-06"
+      },
+      "notes": "",
+      "tags": [
+        "area:numerical-methods",
+        "pkg:base-r",
+        "topic:convergence",
+        "topic:output",
+        "topic:overflow"
+      ]
+    },
+    {
+      "id": "D1169",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Optimisation and likelihood (1.31.0)"
+        ],
+        "ja": [
+          "最適化と尤度 (1.31.0)"
+        ]
+      },
+      "version": "1.35.1",
+      "text": {
+        "en": "- **SANN with a negative maxit** (`optim`, 1.35.1): R makes no evaluation but reports maxit (−1) as its count; rStats.js reports 0.",
+        "ja": "- **maxit が負の SANN** (`optim`, 1.35.1): R は評価を行いませんが、回数として maxit (−1) を報告します。rStats.js は 0 を報告します。"
+      },
+      "functions": [
+        "optim"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-bug",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "suspected",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/fuzz1351-numerics-optim.json"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-06"
+      },
+      "notes": "",
+      "tags": [
+        "area:numerical-methods",
+        "topic:convergence"
+      ]
     }
   ]
 }

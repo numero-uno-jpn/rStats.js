@@ -1,0 +1,13 @@
+{
+  "$comment": "The covering arrays of experiments/fuzz1351-tests-cicoords.R (1.35.1 P1, third part): pROC's ci.coords (ciCoords of 1.35.0) with ret (custom: one to four of the coordinates), best.method, best.weights (custom), best.policy, conf.level, boot.n, boot.stratified; extra factor x: default one to three thresholds at quartiles of the data, best the best threshold. The axis constant is exempt (pROC runs out of memory there).",
+  "seeds": [1351001, 1351002, 1351003],
+  "functions": {
+    "ci.coords": {
+      "export": "ciCoords",
+      "factors": ["ret", "bestMethod", "bestWeights", "bestPolicy", "confLevel", "bootN", "bootStratified", "x", "@na", "@ties", "@smallN", "@scaleHuge", "@scaleTiny", "@pow2", "@offset", "@outlier"],
+      "custom": ["ret", "bestWeights"],
+      "r": {"bestMethod": "best.method", "bestPolicy": "best.policy", "confLevel": "conf.level", "bootN": "boot.n", "bootStratified": "boot.stratified"},
+      "extra": {"x": ["default", "best"]}
+    }
+  }
+}

@@ -150,6 +150,13 @@ export function plnorm1(q: number, meanlog: number, sdlog: number, lowerTail: bo
   if (Number.isNaN(q) || Number.isNaN(meanlog) || Number.isNaN(sdlog)) return NaN;
   if (sdlog < 0) return NaN;
   if (q <= 0) return dt0(lowerTail, logP);
+  if (sdlog === 0 && Number.isFinite(q) && Number.isFinite(meanlog)) {
+    // The point mass at exp(meanlog): which side of it q is on from log q - meanlog in double-double, not from the
+    // rounded Math.log(q) (V8's log can be an ulp off: plnorm(1.6193097853019272, 0.482, 0) was 1, but log q is
+    // 0.482 - 3.8e-17 (mpmath), so 0 as R; experiments/check1351-p3a-log.md section 2)
+    const d = ddSub(ddLog([q, 0]), [meanlog, 0]);
+    return pnorm(d[0] + d[1], { mean: 0, sd: 0, lowerTail, logP });
+  }
   if (sdlog === 0 || !Number.isFinite(q) || !Number.isFinite(meanlog) || !Number.isFinite(sdlog)) {
     return pnorm(Math.log(q), { mean: meanlog, sd: sdlog, lowerTail, logP });
   }

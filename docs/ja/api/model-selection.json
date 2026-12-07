@@ -4,6 +4,11 @@
     "en": "Options of {@link drop1} and {@link add1}.",
     "ja": "{@link drop1} と {@link add1} のオプションです。"
   },
+  "AddDropOptions.scale#summary": {
+    "hash": "4fc226465eea",
+    "en": "A known residual variance (lm) or dispersion (glm). Default 0 (none). lm: when positive the criterion is Mallows'\nCp, and the `\"Chisq\"` test scales the change of RSS by it. glm: when positive, as in R, the change of deviance\nover `scale` replaces the family's change of −2 log-likelihood in the AIC column (the current model's AIC is\nunchanged) and is the statistic of the `\"Chisq\"` test (named `\"scaled dev.\"`); the `\"F\"` test ignores it.",
+    "ja": "既知の残差分散 (lm) または分散パラメータ (glm) です。既定は 0 (なし) です。lm: 正のとき規準は Mallows の Cp になり、`\"Chisq\"` 検定は RSS の変化をこれで割ります。glm: 正のとき、R と同じく、逸脱度の変化を `scale` で割ったものが AIC の列での分布族の −2 対数尤度の変化に代わり (現在のモデルの AIC は変わりません)、`\"Chisq\"` 検定の統計量 (`\"scaled dev.\"` という名前) になります。`\"F\"` 検定はこれを無視します。"
+  },
   "AddDropOptions.scope#summary": {
     "hash": "f59ca33ec03e",
     "en": "The terms to consider, as a one-sided formula such as `\"~ x1 + x2 + f\"`. drop1: default the terms that can be\ndropped respecting marginality; add1: required, the largest model (the terms that can be added respecting\nmarginality are taken from it).",
@@ -85,9 +90,9 @@
     "ja": "等価自由度にかける重みです: AIC では 2 (既定)、BIC では `Math.log(n)`。"
   },
   "ExtractAicOptions.scale#summary": {
-    "hash": "b3633ba5560c",
-    "en": "lm only: a known residual variance; when positive the criterion is Mallows' Cp. Default 0. glm ignores it.",
-    "ja": "lm だけ: 既知の残差分散です。正のとき規準は Mallows の Cp になります。既定は 0。glm では無視します。"
+    "hash": "8aa6afa7d009",
+    "en": "lm: a known residual variance; when positive the criterion is Mallows' Cp. Default 0. extractAIC of a glm ignores\nit (drop1, add1 and step do not: see {@link AddDropOptions.scale}).",
+    "ja": "lm: 既知の残差分散です。正のとき規準は Mallows の Cp になります。既定は 0 です。glm の extractAIC はこれを無視します (drop1、add1、step は無視しません: {@link AddDropOptions.scale} を参照)。"
   },
   "StepModel#summary": {
     "hash": "ec10168dc49f",
@@ -110,9 +115,9 @@
     "ja": "等価自由度にかける重みです: AIC では 2 (既定)、BIC では `Math.log(n)`。"
   },
   "StepOptions.scale#summary": {
-    "hash": "ea876ba68a92",
-    "en": "lm only: a known residual variance; when positive the criterion is Mallows' Cp. Default 0.",
-    "ja": "lm だけ: 既知の残差分散です。正のとき規準は Mallows の Cp になります。既定は 0。"
+    "hash": "b520973fc0a5",
+    "en": "A known residual variance (lm: the criterion is Mallows' Cp) or dispersion (glm: the moves are chosen by the AIC\ncolumns of {@link drop1} and {@link add1} with this scale, while the path's AIC is the fit's own, as in R).\nDefault 0.",
+    "ja": "既知の残差分散 (lm: 規準は Mallows の Cp) または分散パラメータ (glm: 動きは、この scale での {@link drop1} と {@link add1} の AIC の列で選ばれ、経路の AIC は R と同じく当てはめ自身のものです) です。既定は 0 です。"
   },
   "StepOptions.scope#summary": {
     "hash": "81cce6e69dba",
@@ -305,9 +310,9 @@
     "ja": "開始モデルです: 式で当てはめた {@link lm} または {@link glm} です。"
   },
   "step#summary": {
-    "hash": "c932ebb18717",
-    "en": "Stepwise selection of the terms of a linear or generalized linear model by AIC. Equivalent to R's `step()`. From the start model,\neach step examines the models with one term dropped (respecting marginality, keeping the lower scope) and, with an\nupper scope, one term added, and moves to the one with the smallest criterion of {@link extractAIC} when it is\nstrictly below the current model's; it stops when no move improves it, or after `steps` moves. `k = Math.log(n)`\ngives BIC. Terms whose columns are all aliased are removed first. The result holds the selected fit, the path\n(R's `$anova`) and every table examined (R's printed trace).\n\nAs in R, the models are refitted on their own rows: when a move changes the number of rows used (a variable with\nmissing values dropped or added) the search stops with an error, and the table of adds is computed on the rows\ncomplete in all the candidates' variables (with a warning when those are fewer).",
-    "ja": "AIC による、線形モデルまたは一般化線形モデルの項の段階的選択です。R の `step()` と同等です。開始モデルから、各段で項を 1 つ除いたモデル (周辺性を保ち、lower の範囲は残す) と、upper の範囲があれば項を 1 つ加えたモデルを調べ、{@link extractAIC} の規準が最小のものが今のモデルより厳密に小さければそこへ動きます。どの動きでも良くならないか、`steps` 回動いたら止まります。`k = Math.log(n)` で BIC になります。列がすべて別名の項は最初に除きます。結果は、選ばれた当てはめ、経路 (R の `$anova`)、調べたすべての表 (R が表示する trace) です。\n\nR と同じく、各モデルはそれ自身の行で当てはめ直します。動きによって使う行の数が変わるとき (欠測値のある変数を除く・加える) はエラーで止まり、加える候補の表は全候補の変数がそろった行で計算します (その行が少ないときは警告します)。"
+    "hash": "a398a7512008",
+    "en": "Stepwise selection of the terms of a linear or generalized linear model by AIC. Equivalent to R's `step()`. From the start model,\neach step examines the models with one term dropped (respecting marginality, keeping the lower scope) and, with an\nupper scope, one term added, and moves to the one with the smallest criterion of {@link extractAIC} when it is\nstrictly below the current model's; it stops when no move improves it, or after `steps` moves. `k = Math.log(n)`\ngives BIC. Terms whose columns are all aliased are removed first, when moving backward is allowed and the term is\nnot in the lower scope. The result holds the selected fit, the path (R's `$anova`) and every table examined (R's\nprinted trace).\n\nAs in R, the models are refitted on their own rows: when a move changes the number of rows used (a variable with\nmissing values dropped or added) the search stops with an error, and the table of adds is computed on the rows\ncomplete in all the candidates' variables (with a warning when those are fewer).",
+    "ja": "AIC による、線形モデルまたは一般化線形モデルの項の段階的選択です。R の `step()` と同等です。開始モデルから、各段で項を 1 つ除いたモデル (周辺性を保ち、lower の範囲は残す) と、upper の範囲があれば項を 1 つ加えたモデルを調べ、{@link extractAIC} の規準が最小のものが今のモデルより厳密に小さければそこへ動きます。どの動きでも良くならないか、`steps` 回動いたら止まります。`k = Math.log(n)` で BIC になります。列がすべて別名の項は、後ろへ動くことが許され、その項が lower の範囲にないとき、最初に除きます。結果は、選ばれた当てはめ、経路 (R の `$anova`)、調べたすべての表 (R が表示する trace) です。\n\nR と同じく、各モデルはそれ自身の行で当てはめ直します。動きによって使う行の数が変わるとき (欠測値のある変数を除く・加える) はエラーで止まり、加える候補の表は全候補の変数がそろった行で計算します (その行が少ないときは警告します)。"
   },
   "stepAIC#@example": {
     "hash": "f2167be5edf2",

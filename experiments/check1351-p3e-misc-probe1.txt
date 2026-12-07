@@ -1,0 +1,17 @@
+pmvnorm(c(0, 0), c(1, 1)) (no corr, sigma) : 0.11651623566859806 
+pnorm(1) - pnorm(0) squared : 0.11651623566859805 
+pmvt(c(-1, -1), c(1, 2), df = 0, corr = diag(2)) : 0.55884594137998489 
+pmvnorm(c(-1, -1), c(1, 2), corr = diag(2)) : 0.55884594137998489 
+qmvt(0.9, df = 0, corr = diag(2))$quantile : 1.6321894135599337 
+qmvnorm(0.9, corr = diag(2))$quantile : 1.6321894135599337 
+pmvt(c(-1, -1), c(1, 2), df = -1, corr = diag(2)) : ERROR: cannot compute multivariate t distribution with ‘df’ < 0 
+pmvt(c(-1, -1), c(1, 2), df = NaN, corr = diag(2)) : ERROR: missing value where TRUE/FALSE needed 
+pmvnorm 3-d equi maxpts 0: value, error : 0.37566205215311632 4.6824908048527413e-05 
+pmvnorm 3-d equi maxpts 0.5: value, error : 0.37566205215311632 4.6824908048527413e-05 
+pmvnorm 3-d equi maxpts -1: value, error : 0.37566205215311632 4.6824908048527413e-05 
+pmvnorm 3-d equi maxpts 1: value, error : 0.37566205215311632 4.6824908048527413e-05 
+pmvnorm 3-d equi maxpts 100: value, error : 0.37566205215311632 4.6824908048527413e-05 
+qsmirnov(c(-0.1, 1.5, NaN), c(5, 7)) : NA NA NA 
+psmirnov(1, c(72, 31), z = z, lower.tail = FALSE) (P(D >= 1)) : 0 
+psmirnov(1, c(72, 31), z = z, log.p = TRUE) : -2.2204460492503136e-16 
+psmirnov(c(0.055, 0.039), c(60, 1), lower.tail = TRUE) (P(D < q)) : 0 0 

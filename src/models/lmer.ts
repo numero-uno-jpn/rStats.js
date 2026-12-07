@@ -214,6 +214,8 @@ const EXACT_FIT_ERROR =
 const OPTIMISATION_FAILED = "lmer: the minimisation of the criterion over theta did not converge";
 const UNBOUNDED_ERROR =
   "lmer: the criterion decreases without bound as theta grows (the response is fitted exactly by the fixed and random effects, so the residual variance tends to 0)";
+const Z_SCALE_ERROR =
+  "lmer: the estimate of theta overflows in the units of the data (a column of a random-effects term is beyond 2^±500 in size, and theta is minimised on it rescaled): rescale that predictor";
 
 /**
  * The columns of the blocks T_k as lists of θ indices, the diagonal element first: changing the sign of a column
@@ -290,9 +292,12 @@ export function thetaColumnExponents(s: MixedModelStructure): { theta: number[];
  * the units of the given Z: a column of x times 1e6 (or 1e-5) made θ of the slope 1e-6 (1e5) and the minimisation, whose
  * steps and tolerances do not tell the elements apart, failed (issue #11; lme4 stops elsewhere with a warning)
  */
-function minimiseCriterionScaled(s: MixedModelStructure, reml: boolean, criterion: MixedCriterion): number[] {
+function minimiseCriterionScaled(s: MixedModelStructure, reml: boolean, criterion: MixedCriterion, extraStart?: readonly number[]): number[] {
   const e = thetaColumnExponents(s);
-  if (e.z.every((v) => v === 0)) return minimiseCriterion(s, reml, criterion).theta;
+  if (e.z.every((v) => v === 0)) {
+    const first = minimiseCriterion(s, reml, criterion);
+    return (extraStart === undefined ? first : fromExtraStart(first, () => minimiseCriterion(s, reml, criterion, extraStart))).theta;
+  }
   // (both Z and the terms' left-hand side matrices, from which the criterion forms its products)
   const scaled: MixedModelStructure = {
     ...s,
@@ -312,7 +317,22 @@ function minimiseCriterionScaled(s: MixedModelStructure, reml: boolean, criterio
       // (the first minimiser stands)
     }
   }
+  if (extraStart !== undefined) best = fromExtraStart(best, () => minimiseCriterion(scaled, reml, criterion, extraStart.map((v, k) => ldexp(v, e.theta[k]!))));
   return best.theta.map((v, k) => ldexp(v, -e.theta[k]!));
+}
+
+/**
+ * The minimisation from a further start (internal: confintLmer's ML refit of a REML fit starts there from the REML
+ * estimate too, 1.35.1 P3j): kept where its criterion is clearly lower than the first one's, as the restarts above; a
+ * failure there leaves the first
+ */
+function fromExtraStart(first: { theta: number[]; f: number }, other: () => { theta: number[]; f: number }): { theta: number[]; f: number } {
+  try {
+    const o = other();
+    return o.f < first.f - 1e-8 * Math.max(1, Math.abs(first.f)) ? o : first;
+  } catch {
+    return first;
+  }
 }
 
 function minimiseCriterion(s: MixedModelStructure, reml: boolean, criterion: MixedCriterion, start?: readonly number[]): { theta: number[]; f: number } {
@@ -369,7 +389,8 @@ const LMER_UNSUPPORTED = ["weights", "offset", "subset", "naAction", "na.action"
  * only, once the intercept's element is 0) stay at the start, 1 on the diagonal and 0 off it, as in lme4.
  * Where the fixed and random effects fit the response exactly (the criterion decreases without bound as θ grows and
  * the residual variance tends to 0) there is no estimate: an Error (lme4 stops with a convergence warning that
- * depends on the case). The computation is sparse (a sparse Cholesky factorisation, as in lme4), so many groups are handled quickly.
+ * depends on the case). A column of a random-effects term beyond 2^±500 in size whose estimate cannot be evaluated in
+ * the units of the data (θ overflows there) is a RangeError: rescale that predictor. The computation is sparse (a sparse Cholesky factorisation, as in lme4), so many groups are handled quickly.
  *
  * The functions that take the fit ({@link lmerSummary}, {@link lmerAnova}, {@link lmerContest} and the others) need
  * the object `lmer` returned itself: a copy of it (`structuredClone`, `{ ...fit }`, JSON or `postMessage`) lacks the
@@ -486,9 +507,10 @@ function minimisationColumns(x: readonly (readonly number[])[], p: number): numb
 
 /**
  * {@link lmer} with the criterion and its gradient given (internal: not exported from the package). The regression
- * test of the sparse computation fits with the dense reference implementation through it.
+ * test of the sparse computation fits with the dense reference implementation through it. `extraStart`: θ from which
+ * the criterion is minimised too, the lower minimum kept (confintLmer's ML refit of a REML fit, from the REML θ̂).
  */
-export function lmerWithCriterion(formula: string, data: DataFrame, options: LmerOptions | undefined, criterion: MixedCriterion): LmerResult {
+export function lmerWithCriterion(formula: string, data: DataFrame, options: LmerOptions | undefined, criterion: MixedCriterion, extraStart?: readonly number[]): LmerResult {
   const given = options ?? {};
   const reml = logicalOption(given.REML, true);
   options = { ...given, REML: reml };
@@ -527,7 +549,7 @@ export function lmerWithCriterion(formula: string, data: DataFrame, options: Lme
   // BUG-emmixed-6: lme4 fits). θ is then minimised with X replaced by an orthonormal basis Q of its columns (X = Q R): the
   // profiled ML deviance depends on X through its column space only and the REML criterion shifts by the constant
   // log det(R'R), so the minimiser is the same. The results below are computed at θ̂ with X itself
-  const theta = minimiseCriterionScaled({ ...sScaled, x: minimisationColumns(sScaled.x, p) }, reml, criterion);
+  const theta = minimiseCriterionScaled({ ...sScaled, x: minimisationColumns(sScaled.x, p) }, reml, criterion, extraStart);
   // A response fitted exactly by the fixed and the random effects (each group's points on lines of a common slope, say):
   // the criterion tends to -Infinity as theta grows and sigma to 0, so there is no estimate. lme4 moves towards it
   // and stops with a convergence warning (which depends on the case); the minimiser here could stop at theta 0 without
@@ -544,7 +566,18 @@ export function lmerWithCriterion(formula: string, data: DataFrame, options: Lme
   } catch {
     // (the penalised least-squares matrix not positive definite in double at that theta: no evidence)
   }
-  const found = criterionAt(theta);
+  // A column of Z beyond 2^±500 (a random slope on x near 4e-306, constant there, 1.35.1 NEW-mpost-4): θ is minimised
+  // on Z rescaled (minimiseCriterionScaled), but in the units of the data an element of θ near 2^±1000 overflows in
+  // Λ'Z'ZΛ (θ² Infinity times x² 0) and the factorisation failed with an internal message. The fit and the functions
+  // that take it (lmerTest, confint, predict) work in the data's units, so an error that says so (lme4 returns its
+  // start with convergence warnings there)
+  let found: number;
+  try {
+    found = criterionAt(theta);
+  } catch (err) {
+    if (thetaColumnExponents(sScaled).z.some((e) => Math.abs(e) > 500)) throw new RangeError(Z_SCALE_ERROR);
+    throw err;
+  }
   if (large < found - 1e-6 * Math.max(1, Math.abs(found))) throw new Error(UNBOUNDED_ERROR);
 
   const r = profiledDeviance(sScaled, theta, reml, { rxInverse: true });

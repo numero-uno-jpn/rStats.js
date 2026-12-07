@@ -1,0 +1,32 @@
+xbar.one nsigmas = 0: limits : ERROR: invalid conf argument. See help. 
+xbar.one nsigmas = -1: limits : ERROR: invalid conf argument. See help. 
+xbar.one nsigmas = 0, limits given: limits : 0 9 
+xbar.one nsigmas = 0, confidence.level = 0.9: limits : 0.33359286001512123 6.1664071399848783 
+xbar.one nsigmas = 0.5: limits : 2.0540961875955999 4.4459038124044001 
+xbar.one confidence.level = 0.5: limits : 2.0540961875955999 4.4459038124044001 
+xbar.one nsigmas = 1.5: limits : 0.59042553191489322 5.9095744680851068 
+xbar.one confidence.level = 1.5: limits : 0.59042553191489322 5.9095744680851068 
+xbar.one confidence.level = -0.5: limits : ERROR: invalid conf argument. See help. 
+xbar.one confidence.level = 1.5, limits given: limits : 0 9 
+xbar.one center 0, run.length 3: violating.runs : 3 4 5 6 7 8 9 10 
+xbar.one center 0, run.length 2.5: violating.runs : 2.5 3.5 4.5 5.5 6.5 7.5 8.5 9.5 
+xbar.one center 0, run.length 0.5: violating.runs : 0.5 1.5 2.5 3.5 4.5 5.5 6.5 7.5 8.5 9.5 
+xbar.one center 0, run.length 0: violating.runs :  
+xbar.one center 0, run.length -1: violating.runs : -1 0 1 2 3 4 5 6 7 8 9 10 
+np sizes 50, nsigmas 40: limits : 0 50 
+g std.dev 0.211: center, std.dev, limits : 23.75 0.21099999999999999 0 93.483869102466983   [warning: The Geometric distribution is quite skewed, it is better to set conf at the required confidence level (0 < conf < 1) instead of as a multiplier of sigma.] 
+g center 30: center, std.dev, limits : 30 23.244623034155662 0 118.48728722251575   [warning: The Geometric distribution is quite skewed, it is better to set conf at the required confidence level (0 < conf < 1) instead of as a multiplier of sigma.] 
+xbar.one with NA: sizes : 1 0 1 1 
+g with NA: sizes : 1 0 1 1   [warning: The Geometric distribution is quite skewed, it is better to set conf at the required confidence level (0 < conf < 1) instead of as a multiplier of sigma.] 
+c with NA : ERROR: all sizes must be be equal for a c chart 
+c newsizes 5 (sizes 1): limits : 0 7.2434164902525691 
+c newsizes c(5, 6) : ERROR: all sizes must be be equal for a c chart 
+xbar.one sizes c(42, 48, 60, 50): limits : -2.8191489361702136 7.8191489361702136 
+c sizes 2, newsizes 3: limits : 0 7.2434164902525691 
+no type, a matrix: type, limits : xbar      | -2.602010 |  9.935344   [warning: chart 'type' not specified, assuming "xbar"] 
+xbar.one k = 3: std.dev : 1.773049645390071 
+xbar.one k = 0.5: std.dev : 1.773049645390071 
+xbar.one k = 2.5: std.dev : 1.773049645390071 
+xbar.one k = 1: std.dev : 1.773049645390071 
+xbar sizes c(9, 9, 9) on a 3 x 2 matrix: sizes, limits : 9 9 9 2.5443322109988777 4.7890011223344553 
+xbar no sizes on a 3 x 2 matrix: sizes, limits : 2 2 2 -2.6020104715119472 9.9353438048452798 

@@ -39,7 +39,9 @@ function stirf(x: number): number {
   // MAXGAM rounds to the largest double whose Gamma is finite, so only beyond it is the result Infinity
   if (x > MAXGAM) return Infinity;
   const n = x - 1;
-  const e = ddAdd(ddMulNum(ddLog([n, 0]), n), [-n + stirlerrForGamma(n), 0]);
+  // -n and stirlerr(n) are added in double-double: their sum rounded in double lost up to half an ulp of n in the
+  // exponent, a relative error of 1.4e-14 in the result at x = 160 (1.35.1 P2, experiments/check1351-p2-log.md)
+  const e = ddAdd(ddAdd(ddMulNum(ddLog([n, 0]), n), [-n, 0]), [stirlerrForGamma(n), 0]);
   return Math.sqrt(2 * Math.PI * n) * Math.exp(e[0]) * (1 + e[1]);
 }
 

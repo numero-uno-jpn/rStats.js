@@ -1,0 +1,17 @@
+scale.init -1 : relative convergence (4) 
+scale.init -1.5 : relative convergence (4) 
+scale.init -2 : relative convergence (4) 
+scale.init -3 : relative convergence (4) 
+scale.init -5 : relative convergence (4) 
+scale.init -10 : relative convergence (4) 
+scale.init -100 : 'control' component 'scale.init' = -100, is out of range 
+scale.init -1000 : 'control' component 'scale.init' = -1000, is out of range 
+scale.init -1e+05 : 'control' component 'scale.init' = -100000, is out of range 
+scale.init -1e+09 : 'control' component 'scale.init' = -1e+09, is out of range 
+scale.init -1e+10 : 'control' component 'scale.init' = -1e+10, is out of range 
+scale.init bound between -10.000000000000002 and -10 
+abs.tol -Inf : 'control' component 'abs.tol' = -Inf, is out of range 
+x.tol -Inf : 'control' component 'x.tol' = -Inf, is out of range 
+step.min -Inf : 'control' component 'step.min' = -Inf, is out of range 
+scale.init -Inf : 'control' component 'scale.init' = -Inf, is out of range 
+diff.g -Inf : 'control' component 'diff.g' = -Inf, is out of range 

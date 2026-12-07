@@ -1,0 +1,22 @@
+# 1.35.1 P3t: free1way's exact test with censored responses: R's "invalid 'times' argument" (fuzz1351-tests-htestA2fw
+# cases with exact = TRUE and censoring). With and without blocks, weights and nbins. Public calls only.
+suppressPackageStartupMessages(library(survival))
+w <- function(expr) tryCatch(paste("value", paste(sprintf("%.10g", coef(expr)), collapse = " ")), error = function(e) paste("ERROR:", conditionMessage(e)))
+set.seed(5)
+y <- round(10 + 3 * rnorm(12, rep(c(0, 1), each = 6)), 1)
+g <- factor(rep(c("A", "B"), each = 6)); b <- factor(rep_len(c("u", "v", "w"), 12))
+ev <- c(TRUE, FALSE, TRUE, TRUE, TRUE, FALSE, TRUE, TRUE, FALSE, TRUE, TRUE, TRUE)
+wt <- c(3, 3, 3, 4, 2, 1, 1, 1, 2, 2, 1, 2)
+cat("plain exact", w(free1way(Surv(y, ev) ~ g, exact = TRUE)), "\n")
+cat("blocks exact", w(free1way(Surv(y, ev) ~ g | b, exact = TRUE)), "\n")
+cat("weights exact", w(free1way(Surv(y, ev) ~ g, weights = wt, exact = TRUE)), "\n")
+cat("blocks weights exact", w(free1way(Surv(y, ev) ~ g | b, weights = wt, exact = TRUE)), "\n")
+cat("blocks no exact", w(free1way(Surv(y, ev) ~ g | b)), "\n")
+f <- free1way(Surv(y, ev) ~ g, exact = TRUE)
+cat("summary perm", tryCatch(summary(f, test = "Permutation")$p.value, error = function(e) paste("ERROR:", conditionMessage(e))), "\n")
+f <- free1way(Surv(y, ev) ~ g | b, exact = TRUE)
+cat("summary perm blocks", tryCatch(summary(f, test = "Permutation")$p.value, error = function(e) paste("ERROR:", conditionMessage(e))), "\n")
+yt <- y; yt[c(2, 9)] <- yt[c(1, 8)]
+cat("ties censored exact", w(free1way(Surv(yt, ev) ~ g, exact = TRUE)), "\n")
+f <- free1way(Surv(yt, ev) ~ g, exact = TRUE)
+cat("ties summary perm", tryCatch(summary(f, test = "Permutation")$p.value, error = function(e) paste("ERROR:", conditionMessage(e))), "\n")

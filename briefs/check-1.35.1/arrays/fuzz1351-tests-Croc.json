@@ -1,0 +1,1177 @@
+{
+  "$comment": "The covering arrays of experiments/fuzz1351-tests-Croc.R (1.35.1 P3u, tests group C, ROC): pROC's roc, auc, ci.auc, coords, var, cov and power.roc.test. Extra factors: coords x (default \"all\", best, values: thresholds and values between them); power.roc.test form (default the number form auc/ncontrols/ncases, roc1 one curve, roc2 two paired curves, list binormal parameters). The partial AUC (partialAuc given: one of c(1, 0.8), c(0.9, 0.6), c(0.8, 1)) is that of the curve (pROC's reuse.auc). The bootstraps: set.seed right before the call, the next uniform recorded. var and cov are the case names var.roc and cov.roc (R's var and cov are stats' in the index).",
+  "seeds": [
+    1351701,
+    1351702,
+    1351703
+  ],
+  "functions": {
+    "roc": {
+      "export": "roc",
+      "factors": [
+        "controls",
+        "cases",
+        "levels",
+        "direction",
+        "naRm",
+        "@na",
+        "@ties",
+        "@constant",
+        "@smallN",
+        "@scaleHuge",
+        "@scaleTiny",
+        "@pow2",
+        "@offset",
+        "@outlier"
+      ],
+      "custom": [
+        "controls",
+        "cases",
+        "levels"
+      ],
+      "r": {
+        "naRm": "na.rm"
+      }
+    },
+    "auc": {
+      "export": "auc",
+      "factors": [
+        "partialAuc",
+        "focus",
+        "correct",
+        "@na",
+        "@ties",
+        "@constant",
+        "@smallN",
+        "@scaleHuge",
+        "@scaleTiny",
+        "@pow2",
+        "@offset",
+        "@outlier"
+      ],
+      "custom": [
+        "partialAuc"
+      ],
+      "r": {
+        "focus": "partial.auc.focus",
+        "correct": "partial.auc.correct"
+      }
+    },
+    "ci.auc": {
+      "export": "ciAuc",
+      "factors": [
+        "confLevel",
+        "method",
+        "bootN",
+        "bootStratified",
+        "partialAuc",
+        "focus",
+        "correct",
+        "@na",
+        "@ties",
+        "@constant",
+        "@smallN",
+        "@scaleHuge",
+        "@scaleTiny",
+        "@pow2",
+        "@offset",
+        "@outlier"
+      ],
+      "custom": [
+        "partialAuc"
+      ],
+      "r": {
+        "focus": "partial.auc.focus",
+        "correct": "partial.auc.correct",
+        "bootN": "boot.n",
+        "bootStratified": "boot.stratified",
+        "confLevel": "conf.level"
+      }
+    },
+    "coords": {
+      "export": "coords",
+      "factors": [
+        "bestMethod",
+        "bestWeights",
+        "x",
+        "@na",
+        "@ties",
+        "@constant",
+        "@smallN",
+        "@scaleHuge",
+        "@scaleTiny",
+        "@pow2",
+        "@offset",
+        "@outlier"
+      ],
+      "custom": [
+        "bestWeights"
+      ],
+      "r": {
+        "bestMethod": "best.method",
+        "bestWeights": "best.weights"
+      },
+      "extra": {
+        "x": [
+          "default",
+          "best",
+          "values"
+        ]
+      }
+    },
+    "var.roc": {
+      "export": "varRoc",
+      "factors": [
+        "method",
+        "bootN",
+        "bootStratified",
+        "partialAuc",
+        "focus",
+        "correct",
+        "@na",
+        "@ties",
+        "@constant",
+        "@smallN",
+        "@scaleHuge",
+        "@scaleTiny",
+        "@pow2",
+        "@offset",
+        "@outlier"
+      ],
+      "custom": [
+        "partialAuc"
+      ],
+      "r": {
+        "focus": "partial.auc.focus",
+        "correct": "partial.auc.correct",
+        "bootN": "boot.n",
+        "bootStratified": "boot.stratified"
+      }
+    },
+    "cov.roc": {
+      "export": "covRoc",
+      "factors": [
+        "method",
+        "bootN",
+        "bootStratified",
+        "partialAuc",
+        "focus",
+        "correct",
+        "@na",
+        "@ties",
+        "@constant",
+        "@smallN",
+        "@scaleHuge",
+        "@scaleTiny",
+        "@pow2",
+        "@offset",
+        "@outlier"
+      ],
+      "custom": [
+        "partialAuc"
+      ],
+      "r": {
+        "focus": "partial.auc.focus",
+        "correct": "partial.auc.correct",
+        "bootN": "boot.n",
+        "bootStratified": "boot.stratified"
+      }
+    },
+    "power.roc.test": {
+      "export": "powerRocTest",
+      "factors": [
+        "auc",
+        "ncontrols",
+        "ncases",
+        "sigLevel",
+        "power",
+        "kappa",
+        "alternative",
+        "method",
+        "bootN",
+        "bootStratified",
+        "partialAuc",
+        "focus",
+        "correct",
+        "A1",
+        "B1",
+        "A2",
+        "B2",
+        "rn",
+        "ra",
+        "delta",
+        "FPR11",
+        "FPR12",
+        "FPR21",
+        "FPR22",
+        "form"
+      ],
+      "custom": [
+        "partialAuc",
+        "sigLevel"
+      ],
+      "r": {
+        "focus": "partial.auc.focus",
+        "correct": "partial.auc.correct",
+        "bootN": "boot.n",
+        "bootStratified": "boot.stratified",
+        "sigLevel": "sig.level"
+      },
+      "extra": {
+        "form": [
+          "default",
+          "roc1",
+          "roc2",
+          "list"
+        ]
+      },
+      "forbidden": [
+        {
+          "levels": {
+            "form": "default",
+            "method": "bootstrap"
+          },
+          "reason": "the number form (auc, ncontrols, ncases) takes neither the curves' options nor binormal parameters"
+        },
+        {
+          "levels": {
+            "form": "default",
+            "method": "delong"
+          },
+          "reason": "the number form (auc, ncontrols, ncases) takes neither the curves' options nor binormal parameters"
+        },
+        {
+          "levels": {
+            "form": "default",
+            "method": "obuchowski"
+          },
+          "reason": "the number form (auc, ncontrols, ncases) takes neither the curves' options nor binormal parameters"
+        },
+        {
+          "levels": {
+            "form": "default",
+            "bootN": ">=1"
+          },
+          "reason": "the number form (auc, ncontrols, ncases) takes neither the curves' options nor binormal parameters"
+        },
+        {
+          "levels": {
+            "form": "default",
+            "bootStratified": "true"
+          },
+          "reason": "the number form (auc, ncontrols, ncases) takes neither the curves' options nor binormal parameters"
+        },
+        {
+          "levels": {
+            "form": "default",
+            "bootStratified": "false"
+          },
+          "reason": "the number form (auc, ncontrols, ncases) takes neither the curves' options nor binormal parameters"
+        },
+        {
+          "levels": {
+            "form": "default",
+            "partialAuc": "given"
+          },
+          "reason": "the number form (auc, ncontrols, ncases) takes neither the curves' options nor binormal parameters"
+        },
+        {
+          "levels": {
+            "form": "default",
+            "focus": "sensitivity"
+          },
+          "reason": "the number form (auc, ncontrols, ncases) takes neither the curves' options nor binormal parameters"
+        },
+        {
+          "levels": {
+            "form": "default",
+            "focus": "specificity"
+          },
+          "reason": "the number form (auc, ncontrols, ncases) takes neither the curves' options nor binormal parameters"
+        },
+        {
+          "levels": {
+            "form": "default",
+            "correct": "true"
+          },
+          "reason": "the number form (auc, ncontrols, ncases) takes neither the curves' options nor binormal parameters"
+        },
+        {
+          "levels": {
+            "form": "default",
+            "correct": "false"
+          },
+          "reason": "the number form (auc, ncontrols, ncases) takes neither the curves' options nor binormal parameters"
+        },
+        {
+          "levels": {
+            "form": "default",
+            "A1": "<0"
+          },
+          "reason": "the number form (auc, ncontrols, ncases) takes neither the curves' options nor binormal parameters"
+        },
+        {
+          "levels": {
+            "form": "default",
+            "A1": "0"
+          },
+          "reason": "the number form (auc, ncontrols, ncases) takes neither the curves' options nor binormal parameters"
+        },
+        {
+          "levels": {
+            "form": "default",
+            "A1": "(0,1)"
+          },
+          "reason": "the number form (auc, ncontrols, ncases) takes neither the curves' options nor binormal parameters"
+        },
+        {
+          "levels": {
+            "form": "default",
+            "A1": ">=1"
+          },
+          "reason": "the number form (auc, ncontrols, ncases) takes neither the curves' options nor binormal parameters"
+        },
+        {
+          "levels": {
+            "form": "default",
+            "B1": "<0"
+          },
+          "reason": "the number form (auc, ncontrols, ncases) takes neither the curves' options nor binormal parameters"
+        },
+        {
+          "levels": {
+            "form": "default",
+            "B1": "0"
+          },
+          "reason": "the number form (auc, ncontrols, ncases) takes neither the curves' options nor binormal parameters"
+        },
+        {
+          "levels": {
+            "form": "default",
+            "B1": "(0,1)"
+          },
+          "reason": "the number form (auc, ncontrols, ncases) takes neither the curves' options nor binormal parameters"
+        },
+        {
+          "levels": {
+            "form": "default",
+            "B1": ">=1"
+          },
+          "reason": "the number form (auc, ncontrols, ncases) takes neither the curves' options nor binormal parameters"
+        },
+        {
+          "levels": {
+            "form": "default",
+            "A2": "<0"
+          },
+          "reason": "the number form (auc, ncontrols, ncases) takes neither the curves' options nor binormal parameters"
+        },
+        {
+          "levels": {
+            "form": "default",
+            "A2": "0"
+          },
+          "reason": "the number form (auc, ncontrols, ncases) takes neither the curves' options nor binormal parameters"
+        },
+        {
+          "levels": {
+            "form": "default",
+            "A2": "(0,1)"
+          },
+          "reason": "the number form (auc, ncontrols, ncases) takes neither the curves' options nor binormal parameters"
+        },
+        {
+          "levels": {
+            "form": "default",
+            "A2": ">=1"
+          },
+          "reason": "the number form (auc, ncontrols, ncases) takes neither the curves' options nor binormal parameters"
+        },
+        {
+          "levels": {
+            "form": "default",
+            "B2": "<0"
+          },
+          "reason": "the number form (auc, ncontrols, ncases) takes neither the curves' options nor binormal parameters"
+        },
+        {
+          "levels": {
+            "form": "default",
+            "B2": "0"
+          },
+          "reason": "the number form (auc, ncontrols, ncases) takes neither the curves' options nor binormal parameters"
+        },
+        {
+          "levels": {
+            "form": "default",
+            "B2": "(0,1)"
+          },
+          "reason": "the number form (auc, ncontrols, ncases) takes neither the curves' options nor binormal parameters"
+        },
+        {
+          "levels": {
+            "form": "default",
+            "B2": ">=1"
+          },
+          "reason": "the number form (auc, ncontrols, ncases) takes neither the curves' options nor binormal parameters"
+        },
+        {
+          "levels": {
+            "form": "default",
+            "rn": "(0,1)"
+          },
+          "reason": "the number form (auc, ncontrols, ncases) takes neither the curves' options nor binormal parameters"
+        },
+        {
+          "levels": {
+            "form": "default",
+            "rn": "0"
+          },
+          "reason": "the number form (auc, ncontrols, ncases) takes neither the curves' options nor binormal parameters"
+        },
+        {
+          "levels": {
+            "form": "default",
+            "rn": "<0"
+          },
+          "reason": "the number form (auc, ncontrols, ncases) takes neither the curves' options nor binormal parameters"
+        },
+        {
+          "levels": {
+            "form": "default",
+            "ra": "(0,1)"
+          },
+          "reason": "the number form (auc, ncontrols, ncases) takes neither the curves' options nor binormal parameters"
+        },
+        {
+          "levels": {
+            "form": "default",
+            "ra": "0"
+          },
+          "reason": "the number form (auc, ncontrols, ncases) takes neither the curves' options nor binormal parameters"
+        },
+        {
+          "levels": {
+            "form": "default",
+            "ra": "<0"
+          },
+          "reason": "the number form (auc, ncontrols, ncases) takes neither the curves' options nor binormal parameters"
+        },
+        {
+          "levels": {
+            "form": "default",
+            "delta": "<0"
+          },
+          "reason": "the number form (auc, ncontrols, ncases) takes neither the curves' options nor binormal parameters"
+        },
+        {
+          "levels": {
+            "form": "default",
+            "delta": "0"
+          },
+          "reason": "the number form (auc, ncontrols, ncases) takes neither the curves' options nor binormal parameters"
+        },
+        {
+          "levels": {
+            "form": "default",
+            "delta": "(0,1)"
+          },
+          "reason": "the number form (auc, ncontrols, ncases) takes neither the curves' options nor binormal parameters"
+        },
+        {
+          "levels": {
+            "form": "default",
+            "delta": ">=1"
+          },
+          "reason": "the number form (auc, ncontrols, ncases) takes neither the curves' options nor binormal parameters"
+        },
+        {
+          "levels": {
+            "form": "default",
+            "FPR11": "(0,1)"
+          },
+          "reason": "the number form (auc, ncontrols, ncases) takes neither the curves' options nor binormal parameters"
+        },
+        {
+          "levels": {
+            "form": "default",
+            "FPR11": "0"
+          },
+          "reason": "the number form (auc, ncontrols, ncases) takes neither the curves' options nor binormal parameters"
+        },
+        {
+          "levels": {
+            "form": "default",
+            "FPR12": "(0,1)"
+          },
+          "reason": "the number form (auc, ncontrols, ncases) takes neither the curves' options nor binormal parameters"
+        },
+        {
+          "levels": {
+            "form": "default",
+            "FPR12": "0"
+          },
+          "reason": "the number form (auc, ncontrols, ncases) takes neither the curves' options nor binormal parameters"
+        },
+        {
+          "levels": {
+            "form": "default",
+            "FPR21": "(0,1)"
+          },
+          "reason": "the number form (auc, ncontrols, ncases) takes neither the curves' options nor binormal parameters"
+        },
+        {
+          "levels": {
+            "form": "default",
+            "FPR21": "0"
+          },
+          "reason": "the number form (auc, ncontrols, ncases) takes neither the curves' options nor binormal parameters"
+        },
+        {
+          "levels": {
+            "form": "default",
+            "FPR22": "(0,1)"
+          },
+          "reason": "the number form (auc, ncontrols, ncases) takes neither the curves' options nor binormal parameters"
+        },
+        {
+          "levels": {
+            "form": "default",
+            "FPR22": "0"
+          },
+          "reason": "the number form (auc, ncontrols, ncases) takes neither the curves' options nor binormal parameters"
+        },
+        {
+          "levels": {
+            "form": "roc1",
+            "auc": "(0,1)"
+          },
+          "reason": "one curve: its AUC and sizes are the curve's"
+        },
+        {
+          "levels": {
+            "form": "roc1",
+            "A1": "<0"
+          },
+          "reason": "one curve: its AUC and sizes are the curve's"
+        },
+        {
+          "levels": {
+            "form": "roc1",
+            "A1": "0"
+          },
+          "reason": "one curve: its AUC and sizes are the curve's"
+        },
+        {
+          "levels": {
+            "form": "roc1",
+            "A1": "(0,1)"
+          },
+          "reason": "one curve: its AUC and sizes are the curve's"
+        },
+        {
+          "levels": {
+            "form": "roc1",
+            "A1": ">=1"
+          },
+          "reason": "one curve: its AUC and sizes are the curve's"
+        },
+        {
+          "levels": {
+            "form": "roc1",
+            "B1": "<0"
+          },
+          "reason": "one curve: its AUC and sizes are the curve's"
+        },
+        {
+          "levels": {
+            "form": "roc1",
+            "B1": "0"
+          },
+          "reason": "one curve: its AUC and sizes are the curve's"
+        },
+        {
+          "levels": {
+            "form": "roc1",
+            "B1": "(0,1)"
+          },
+          "reason": "one curve: its AUC and sizes are the curve's"
+        },
+        {
+          "levels": {
+            "form": "roc1",
+            "B1": ">=1"
+          },
+          "reason": "one curve: its AUC and sizes are the curve's"
+        },
+        {
+          "levels": {
+            "form": "roc1",
+            "A2": "<0"
+          },
+          "reason": "one curve: its AUC and sizes are the curve's"
+        },
+        {
+          "levels": {
+            "form": "roc1",
+            "A2": "0"
+          },
+          "reason": "one curve: its AUC and sizes are the curve's"
+        },
+        {
+          "levels": {
+            "form": "roc1",
+            "A2": "(0,1)"
+          },
+          "reason": "one curve: its AUC and sizes are the curve's"
+        },
+        {
+          "levels": {
+            "form": "roc1",
+            "A2": ">=1"
+          },
+          "reason": "one curve: its AUC and sizes are the curve's"
+        },
+        {
+          "levels": {
+            "form": "roc1",
+            "B2": "<0"
+          },
+          "reason": "one curve: its AUC and sizes are the curve's"
+        },
+        {
+          "levels": {
+            "form": "roc1",
+            "B2": "0"
+          },
+          "reason": "one curve: its AUC and sizes are the curve's"
+        },
+        {
+          "levels": {
+            "form": "roc1",
+            "B2": "(0,1)"
+          },
+          "reason": "one curve: its AUC and sizes are the curve's"
+        },
+        {
+          "levels": {
+            "form": "roc1",
+            "B2": ">=1"
+          },
+          "reason": "one curve: its AUC and sizes are the curve's"
+        },
+        {
+          "levels": {
+            "form": "roc1",
+            "rn": "(0,1)"
+          },
+          "reason": "one curve: its AUC and sizes are the curve's"
+        },
+        {
+          "levels": {
+            "form": "roc1",
+            "rn": "0"
+          },
+          "reason": "one curve: its AUC and sizes are the curve's"
+        },
+        {
+          "levels": {
+            "form": "roc1",
+            "rn": "<0"
+          },
+          "reason": "one curve: its AUC and sizes are the curve's"
+        },
+        {
+          "levels": {
+            "form": "roc1",
+            "ra": "(0,1)"
+          },
+          "reason": "one curve: its AUC and sizes are the curve's"
+        },
+        {
+          "levels": {
+            "form": "roc1",
+            "ra": "0"
+          },
+          "reason": "one curve: its AUC and sizes are the curve's"
+        },
+        {
+          "levels": {
+            "form": "roc1",
+            "ra": "<0"
+          },
+          "reason": "one curve: its AUC and sizes are the curve's"
+        },
+        {
+          "levels": {
+            "form": "roc1",
+            "delta": "<0"
+          },
+          "reason": "one curve: its AUC and sizes are the curve's"
+        },
+        {
+          "levels": {
+            "form": "roc1",
+            "delta": "0"
+          },
+          "reason": "one curve: its AUC and sizes are the curve's"
+        },
+        {
+          "levels": {
+            "form": "roc1",
+            "delta": "(0,1)"
+          },
+          "reason": "one curve: its AUC and sizes are the curve's"
+        },
+        {
+          "levels": {
+            "form": "roc1",
+            "delta": ">=1"
+          },
+          "reason": "one curve: its AUC and sizes are the curve's"
+        },
+        {
+          "levels": {
+            "form": "roc1",
+            "FPR11": "(0,1)"
+          },
+          "reason": "one curve: its AUC and sizes are the curve's"
+        },
+        {
+          "levels": {
+            "form": "roc1",
+            "FPR11": "0"
+          },
+          "reason": "one curve: its AUC and sizes are the curve's"
+        },
+        {
+          "levels": {
+            "form": "roc1",
+            "FPR12": "(0,1)"
+          },
+          "reason": "one curve: its AUC and sizes are the curve's"
+        },
+        {
+          "levels": {
+            "form": "roc1",
+            "FPR12": "0"
+          },
+          "reason": "one curve: its AUC and sizes are the curve's"
+        },
+        {
+          "levels": {
+            "form": "roc1",
+            "FPR21": "(0,1)"
+          },
+          "reason": "one curve: its AUC and sizes are the curve's"
+        },
+        {
+          "levels": {
+            "form": "roc1",
+            "FPR21": "0"
+          },
+          "reason": "one curve: its AUC and sizes are the curve's"
+        },
+        {
+          "levels": {
+            "form": "roc1",
+            "FPR22": "(0,1)"
+          },
+          "reason": "one curve: its AUC and sizes are the curve's"
+        },
+        {
+          "levels": {
+            "form": "roc1",
+            "FPR22": "0"
+          },
+          "reason": "one curve: its AUC and sizes are the curve's"
+        },
+        {
+          "levels": {
+            "form": "roc1",
+            "ncontrols": ">=1"
+          },
+          "reason": "one curve: its AUC and sizes are the curve's"
+        },
+        {
+          "levels": {
+            "form": "roc1",
+            "ncontrols": "(0,1)"
+          },
+          "reason": "one curve: its AUC and sizes are the curve's"
+        },
+        {
+          "levels": {
+            "form": "roc1",
+            "ncases": ">=1"
+          },
+          "reason": "one curve: its AUC and sizes are the curve's"
+        },
+        {
+          "levels": {
+            "form": "roc1",
+            "ncases": "(0,1)"
+          },
+          "reason": "one curve: its AUC and sizes are the curve's"
+        },
+        {
+          "levels": {
+            "form": "roc2",
+            "auc": "(0,1)"
+          },
+          "reason": "two curves: their AUCs and sizes are the curves'"
+        },
+        {
+          "levels": {
+            "form": "roc2",
+            "A1": "<0"
+          },
+          "reason": "two curves: their AUCs and sizes are the curves'"
+        },
+        {
+          "levels": {
+            "form": "roc2",
+            "A1": "0"
+          },
+          "reason": "two curves: their AUCs and sizes are the curves'"
+        },
+        {
+          "levels": {
+            "form": "roc2",
+            "A1": "(0,1)"
+          },
+          "reason": "two curves: their AUCs and sizes are the curves'"
+        },
+        {
+          "levels": {
+            "form": "roc2",
+            "A1": ">=1"
+          },
+          "reason": "two curves: their AUCs and sizes are the curves'"
+        },
+        {
+          "levels": {
+            "form": "roc2",
+            "B1": "<0"
+          },
+          "reason": "two curves: their AUCs and sizes are the curves'"
+        },
+        {
+          "levels": {
+            "form": "roc2",
+            "B1": "0"
+          },
+          "reason": "two curves: their AUCs and sizes are the curves'"
+        },
+        {
+          "levels": {
+            "form": "roc2",
+            "B1": "(0,1)"
+          },
+          "reason": "two curves: their AUCs and sizes are the curves'"
+        },
+        {
+          "levels": {
+            "form": "roc2",
+            "B1": ">=1"
+          },
+          "reason": "two curves: their AUCs and sizes are the curves'"
+        },
+        {
+          "levels": {
+            "form": "roc2",
+            "A2": "<0"
+          },
+          "reason": "two curves: their AUCs and sizes are the curves'"
+        },
+        {
+          "levels": {
+            "form": "roc2",
+            "A2": "0"
+          },
+          "reason": "two curves: their AUCs and sizes are the curves'"
+        },
+        {
+          "levels": {
+            "form": "roc2",
+            "A2": "(0,1)"
+          },
+          "reason": "two curves: their AUCs and sizes are the curves'"
+        },
+        {
+          "levels": {
+            "form": "roc2",
+            "A2": ">=1"
+          },
+          "reason": "two curves: their AUCs and sizes are the curves'"
+        },
+        {
+          "levels": {
+            "form": "roc2",
+            "B2": "<0"
+          },
+          "reason": "two curves: their AUCs and sizes are the curves'"
+        },
+        {
+          "levels": {
+            "form": "roc2",
+            "B2": "0"
+          },
+          "reason": "two curves: their AUCs and sizes are the curves'"
+        },
+        {
+          "levels": {
+            "form": "roc2",
+            "B2": "(0,1)"
+          },
+          "reason": "two curves: their AUCs and sizes are the curves'"
+        },
+        {
+          "levels": {
+            "form": "roc2",
+            "B2": ">=1"
+          },
+          "reason": "two curves: their AUCs and sizes are the curves'"
+        },
+        {
+          "levels": {
+            "form": "roc2",
+            "rn": "(0,1)"
+          },
+          "reason": "two curves: their AUCs and sizes are the curves'"
+        },
+        {
+          "levels": {
+            "form": "roc2",
+            "rn": "0"
+          },
+          "reason": "two curves: their AUCs and sizes are the curves'"
+        },
+        {
+          "levels": {
+            "form": "roc2",
+            "rn": "<0"
+          },
+          "reason": "two curves: their AUCs and sizes are the curves'"
+        },
+        {
+          "levels": {
+            "form": "roc2",
+            "ra": "(0,1)"
+          },
+          "reason": "two curves: their AUCs and sizes are the curves'"
+        },
+        {
+          "levels": {
+            "form": "roc2",
+            "ra": "0"
+          },
+          "reason": "two curves: their AUCs and sizes are the curves'"
+        },
+        {
+          "levels": {
+            "form": "roc2",
+            "ra": "<0"
+          },
+          "reason": "two curves: their AUCs and sizes are the curves'"
+        },
+        {
+          "levels": {
+            "form": "roc2",
+            "delta": "<0"
+          },
+          "reason": "two curves: their AUCs and sizes are the curves'"
+        },
+        {
+          "levels": {
+            "form": "roc2",
+            "delta": "0"
+          },
+          "reason": "two curves: their AUCs and sizes are the curves'"
+        },
+        {
+          "levels": {
+            "form": "roc2",
+            "delta": "(0,1)"
+          },
+          "reason": "two curves: their AUCs and sizes are the curves'"
+        },
+        {
+          "levels": {
+            "form": "roc2",
+            "delta": ">=1"
+          },
+          "reason": "two curves: their AUCs and sizes are the curves'"
+        },
+        {
+          "levels": {
+            "form": "roc2",
+            "FPR11": "(0,1)"
+          },
+          "reason": "two curves: their AUCs and sizes are the curves'"
+        },
+        {
+          "levels": {
+            "form": "roc2",
+            "FPR11": "0"
+          },
+          "reason": "two curves: their AUCs and sizes are the curves'"
+        },
+        {
+          "levels": {
+            "form": "roc2",
+            "FPR12": "(0,1)"
+          },
+          "reason": "two curves: their AUCs and sizes are the curves'"
+        },
+        {
+          "levels": {
+            "form": "roc2",
+            "FPR12": "0"
+          },
+          "reason": "two curves: their AUCs and sizes are the curves'"
+        },
+        {
+          "levels": {
+            "form": "roc2",
+            "FPR21": "(0,1)"
+          },
+          "reason": "two curves: their AUCs and sizes are the curves'"
+        },
+        {
+          "levels": {
+            "form": "roc2",
+            "FPR21": "0"
+          },
+          "reason": "two curves: their AUCs and sizes are the curves'"
+        },
+        {
+          "levels": {
+            "form": "roc2",
+            "FPR22": "(0,1)"
+          },
+          "reason": "two curves: their AUCs and sizes are the curves'"
+        },
+        {
+          "levels": {
+            "form": "roc2",
+            "FPR22": "0"
+          },
+          "reason": "two curves: their AUCs and sizes are the curves'"
+        },
+        {
+          "levels": {
+            "form": "roc2",
+            "ncontrols": ">=1"
+          },
+          "reason": "two curves: their AUCs and sizes are the curves'"
+        },
+        {
+          "levels": {
+            "form": "roc2",
+            "ncontrols": "(0,1)"
+          },
+          "reason": "two curves: their AUCs and sizes are the curves'"
+        },
+        {
+          "levels": {
+            "form": "roc2",
+            "ncases": ">=1"
+          },
+          "reason": "two curves: their AUCs and sizes are the curves'"
+        },
+        {
+          "levels": {
+            "form": "roc2",
+            "ncases": "(0,1)"
+          },
+          "reason": "two curves: their AUCs and sizes are the curves'"
+        },
+        {
+          "levels": {
+            "form": "list",
+            "auc": "(0,1)"
+          },
+          "reason": "the list form: binormal parameters, no curve"
+        },
+        {
+          "levels": {
+            "form": "list",
+            "method": "bootstrap"
+          },
+          "reason": "the list form: binormal parameters, no curve"
+        },
+        {
+          "levels": {
+            "form": "list",
+            "method": "delong"
+          },
+          "reason": "the list form: binormal parameters, no curve"
+        },
+        {
+          "levels": {
+            "form": "list",
+            "method": "obuchowski"
+          },
+          "reason": "the list form: binormal parameters, no curve"
+        },
+        {
+          "levels": {
+            "form": "list",
+            "bootN": ">=1"
+          },
+          "reason": "the list form: binormal parameters, no curve"
+        },
+        {
+          "levels": {
+            "form": "list",
+            "bootStratified": "true"
+          },
+          "reason": "the list form: binormal parameters, no curve"
+        },
+        {
+          "levels": {
+            "form": "list",
+            "bootStratified": "false"
+          },
+          "reason": "the list form: binormal parameters, no curve"
+        },
+        {
+          "levels": {
+            "form": "list",
+            "partialAuc": "given"
+          },
+          "reason": "the list form: binormal parameters, no curve"
+        },
+        {
+          "levels": {
+            "form": "list",
+            "focus": "sensitivity"
+          },
+          "reason": "the list form: binormal parameters, no curve"
+        },
+        {
+          "levels": {
+            "form": "list",
+            "focus": "specificity"
+          },
+          "reason": "the list form: binormal parameters, no curve"
+        },
+        {
+          "levels": {
+            "form": "list",
+            "correct": "true"
+          },
+          "reason": "the list form: binormal parameters, no curve"
+        },
+        {
+          "levels": {
+            "form": "list",
+            "correct": "false"
+          },
+          "reason": "the list form: binormal parameters, no curve"
+        }
+      ]
+    }
+  }
+}

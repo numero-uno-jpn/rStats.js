@@ -154,7 +154,8 @@ function test(statistic: number, df: number): CoxphTest {
  * each observation (for matched pairs from {@link match}, the pair number). Sets with only cases or only controls
  * carry no information. `"exact"` (R's default) uses the exact conditional likelihood, summing over the subsets of each
  * set with as many members as it has cases; `"approximate"` is Breslow's approximation, the same as {@link coxph}
- * with equal times, `ties: "breslow"` and these strata.
+ * with equal times, `ties: "breslow"` and these strata. Rows with a missing response, covariate (NaN) or set (`null`
+ * or NaN) are dropped, as R's. The tests' degrees of freedom are the number of coefficients not aliased.
  * @category Survival analysis
  * @example
  * ```ts
@@ -170,9 +171,15 @@ export function clogit(y: readonly number[], x: readonly (readonly number[])[], 
     checkOptions(nestedOptions(options, "control"), CLOGIT_CONTROL_KEYS, "clogit", "control"); // generated: option-keys.mjs
   const { method = "exact", confLevel = 0.95, control = {} } = options;
   const { eps = 1e-9, iterMax = 20 } = control;
-  const n = y.length;
-  if (x.length !== n || strata.length !== n) throw new RangeError("'y', 'x' and 'strata' must have the same length");
+  if (y.length !== x.length || strata.length !== y.length) throw new RangeError("'y', 'x' and 'strata' must have the same length");
   if (method !== "exact" && method !== "approximate" && method !== "breslow") throw new RangeError(`invalid 'method': ${String(method)}`);
+  // R: "Invalid value for iterations"
+  if (!(Number.isInteger(iterMax) && iterMax >= 0)) throw new RangeError("'iterMax' must be a non-negative integer");
+  // rows with a missing response, covariate or matched set are dropped, as R's model frame (na.omit) and coxph
+  const isNa = (v: unknown): boolean => v === null || v === undefined || (typeof v === "number" && Number.isNaN(v));
+  const keep = y.map((_, i) => i).filter((i) => !isNa(y[i]) && !isNa(strata[i]) && !(x[i] ?? []).some((v) => Number.isNaN(v)));
+  if (keep.length < y.length) return clogit(keep.map((i) => y[i]!), keep.map((i) => x[i]!), keep.map((i) => strata[i]!), options);
+  const n = y.length;
   y.forEach((v, i) => { if (v !== 0 && v !== 1) throw new RangeError(`'y' must be 0 or 1 (element ${i + 1})`); });
   const p = x[0]?.length ?? 0;
   if (p === 0 || x.some((row) => row.length !== p || row.some((v) => !Number.isFinite(v)))) {
@@ -183,11 +190,13 @@ export function clogit(y: readonly number[], x: readonly (readonly number[])[], 
     iter: number, m: "exact" | "breslow", warnings: string[]): ClogitResult => {
     const se = variance.map((row, i) => Math.sqrt(row[i]!));
     const z = coefficients.map((c, i) => c / se[i]!);
+    // the tests' degrees of freedom: the coefficients not aliased (R's NA), as R's summary
+    const df = coefficients.filter((c) => !Number.isNaN(c)).length;
     return reported("clogit", {
       coefficients, var: variance, loglik, score, wald, iter, n, nevent: y.reduce((s, v) => s + v, 0), method: m, se, z,
       p: z.map((v) => pchisq(v * v, 1, { lowerTail: false })),
       lower: coefficients.map((c, i) => Math.exp(c - zq * se[i]!)), upper: coefficients.map((c, i) => Math.exp(c + zq * se[i]!)),
-      logtest: test(2 * (loglik[1] - loglik[0]), p), sctest: test(score, p), waldtest: test(wald, p), warnings,
+      logtest: test(2 * (loglik[1] - loglik[0]), df), sctest: test(score, df), waldtest: test(wald, df), warnings,
     });
   };
 
@@ -250,7 +259,9 @@ export function clogit(y: readonly number[], x: readonly (readonly number[])[], 
       next = next.map((b, i) => b + step[i]!);
     }
   }
-  if (!converged) {
+  // (iterMax 0: the fit at the start, without a warning, as R's)
+  if (iterMax === 0) iter = 0;
+  else if (!converged) {
     // R's exact fit reports iter.max iterations with the coefficients accepted at iteration max(1, iter.max - 1)
     // (experiments/psm112-edge-iter.txt: iter.max = 1, 2, 3, 5 give the approximate fit's coefficients after 1, 1, 2, 4)
     iter = iterMax;

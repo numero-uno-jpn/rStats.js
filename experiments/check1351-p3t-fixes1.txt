@@ -1,0 +1,13 @@
+rf1 y 0.27724979422055185 0.00051831291057169437 0.51060837297700346 0.014047908363863826 0.064689776627346873 0.95484922546893358 0.086495891213417053 | g Control Control Control Control Control B B 
+rf2 y 0.069360915804281831 0.81777519872412086 0.94262173236347735 0.26938187633641064 0.16934812325052917 0.033895622473210096 0.17878500418737531 0.64166536554694176 0.02287774346768856 0.0083248266018927097 | g Control Control Control Control B B B B B B | b block1 block1 block1 block2 block1 block1 block1 block1 block2 block2 
+rf3 y Y3 Y2 Y3 Y1 Y2 Y1 Y3 Y3 | g Control Control B B Control Control B B | b block1 block1 block1 block1 block2 block2 block2 block2 
+rf4 ERROR: invalid 'times' argument 
+nb0w 1.0172447504021263 -16.128169256278888 
+Bneg ERROR: invalid argument 'n' 
+raoL 1.5267400733722376 0.93658717080502274 
+raoG 1.5267400733722376 0.063412829194977274 
+lrtG ERROR: cannot compute one-sided p-values in free1way 
+ci2 NA NA | failed to compute confidence interval in confint.free1way failed to compute confidence interval in confint.free1way 
+ci3 ERROR: Lapack routine dgesv: system is exactly singular: U[1,1] = 0 |  
+j46 2.1418790858879166 -13.954440919905538 0.87671332715640482 
+m123 0 0 -460.458539307102 | unsuccessful optimisation in free1way: step size  0.0078125  has reduced below minstepsize 

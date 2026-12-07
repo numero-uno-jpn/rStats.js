@@ -1,0 +1,97 @@
+loglin warnings: 0  
+List of 6
+ $ lrt    : num NA
+ $ pearson: num NA
+ $ df     : num 3
+ $ margin :List of 2
+  ..$ : chr [1:2] "A" "B"
+  ..$ : chr "C"
+ $ fit    : num [1:2, 1:2, 1:2] NA NA NA NA NA NA NA NA
+  ..- attr(*, "dimnames")=List of 3
+  .. ..$ A: chr [1:2] "a1" "a2"
+  .. ..$ B: chr [1:2] "b1" "b2"
+  .. ..$ C: chr [1:2] "c1" "c2"
+ $ param  :List of 5
+  ..$ (Intercept): num NA
+  ..$ A          : Named num [1:2] NA NA
+  .. ..- attr(*, "names")= chr [1:2] "a1" "a2"
+  ..$ B          : Named num [1:2] NA NA
+  .. ..- attr(*, "names")= chr [1:2] "b1" "b2"
+  ..$ C          : Named num [1:2] NA NA
+  .. ..- attr(*, "names")= chr [1:2] "c1" "c2"
+  ..$ A.B        : num [1:2, 1:2] NA NA NA NA
+  .. ..- attr(*, "dimnames")=List of 2
+  .. .. ..$ A: chr [1:2] "a1" "a2"
+  .. .. ..$ B: chr [1:2] "b1" "b2"
+loglm warnings: 0  
+loglm df 3 lrt NA pearson NA deviance NA 
+, , C = c1
+
+    B
+A    b1 b2
+  a1 NA NA
+  a2 NA NA
+
+, , C = c2
+
+    B
+A    b1 b2
+  a1 NA NA
+  a2 NA NA
+
+List of 5
+ $ (Intercept): num NA
+ $ A          : Named num [1:2] NA NA
+  ..- attr(*, "names")= chr [1:2] "a1" "a2"
+ $ B          : Named num [1:2] NA NA
+  ..- attr(*, "names")= chr [1:2] "b1" "b2"
+ $ C          : Named num [1:2] NA NA
+  ..- attr(*, "names")= chr [1:2] "c1" "c2"
+ $ A.B        : num [1:2, 1:2] NA NA NA NA
+  ..- attr(*, "dimnames")=List of 2
+  .. ..$ A: chr [1:2] "a1" "a2"
+  .. ..$ B: chr [1:2] "b1" "b2"
+anova:
+LR tests for hierarchical log-linear models
+
+Model 1:
+ ~A + B + C 
+Model 2:
+ ~A * B + C 
+
+          Deviance df Delta(Dev) Delta(df) P(> Delta(Dev)
+Model 1         NA  4                                    
+Model 2         NA  3         NA         1             NA
+Saturated        0  0         NA         3             NA
+loglin with a negative count:
+[1] "incorrect specification of 'table' or 'start'"
+loglin with an infinite count:
+$lrt
+[1] NA
+
+$df
+[1] 3
+
+loglin with a missing count in start:
+$lrt
+[1] NA
+
+$df
+[1] 3
+
+$fit
+, , C = c1
+
+    B
+A    b1 b2
+  a1 NA NA
+  a2 NA NA
+
+, , C = c2
+
+    B
+A    b1 b2
+  a1 NA NA
+  a2 NA NA
+
+

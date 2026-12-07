@@ -6,7 +6,7 @@ import { dot } from "../internal/denseHelpers.js";
 import { reported, reportWarnings } from "../internal/warnings.js";
 import { qr, qrCoef } from "../linalg/qr.js";
 import { parseFormula } from "./formula.js";
-import { predictionState, setFormulaState } from "./formulaPredict.js";
+import { attachFormulaInfo, formulaInfoOf, formulaModelInfo, predictionMatrix, predictionState, setFormulaState } from "./formulaPredict.js";
 import { design, type DesignContrast } from "./modelMatrix.js";
 import type { DataFrame } from "./modelFrame.js";
 import type { Sample } from "../htest/types.js";
@@ -77,9 +77,9 @@ export interface RqModel {
 export interface RqResult {
   /** Estimated regression coefficients. */
   coefficients: Record<string, number | number[]>;
-  /** Fitted conditional means or quantiles for the input rows. */
+  /** Fitted conditional quantiles for the rows of the model frame (the complete rows, those of weight 0 included). */
   fittedValues: number[] | number[][];
-  /** Response residuals for the input rows. */
+  /** Response residuals for the rows of the model frame (the complete rows, those of weight 0 included). */
   residuals: number[] | number[][];
   /** Quantile check-loss objective value. */
   rho: number | number[];
@@ -392,10 +392,21 @@ function fitBr(
   if (basis.length !== p) throw new RangeError("could not construct a full-rank initial quantile-regression basis");
   let beta = solveLinear(basis.map((i) => Array.from(x[i]!)), basis.map((i) => y[i]!));
   const seen = new Set<string>();
+  const lossAt = (b: readonly number[]): number => x.reduce((sum, row, i) => {
+    const r = y[i]! - dot(row, b);
+    return sum + weights[i]! * r * (tau - (r < 0 ? 1 : 0));
+  }, 0);
+  let bestBeta = beta;
+  let bestLoss = lossAt(beta);
   for (let iteration = 0; iteration < maxit; iteration++) {
     const key = basis.slice().sort((a, b) => a - b).join(",");
-    if (seen.has(key)) throw new Error("quantile regression vertex walk cycled");
+    // A basis met again: the walk went round vertices of one objective level (pivots that the rounding of tied data
+    // showed as descents); the best vertex met is the solution. Before 1.35.1 this was the error "quantile regression
+    // vertex walk cycled" (1.35.1 P4, experiments/fuzz1351-regression-rq.R: ties, an outlier, 6 rows)
+    if (seen.has(key)) return { beta: bestBeta, iterations: iteration };
     seen.add(key);
+    const loss = lossAt(beta);
+    if (loss < bestLoss) { bestLoss = loss; bestBeta = beta; }
     let best: VertexDirection | undefined;
     for (let j = 0; j < p; j++) {
       for (const sign of [1, -1]) {
@@ -487,12 +498,23 @@ function fitOne(
   if (qr(x).rank < p) throw new RangeError("singular design matrix");
 
   const weightScale = weights.reduce((m, v) => Math.max(m, v), 0);
-  const yScale = y.reduce((m, v) => Math.max(m, Math.abs(v)), 0) || 1;
+  // The response is first taken about its least-squares fit (the quantile fit is equivariant: y - X b0 has the
+  // coefficients beta - b0), so that the scale of the normalised problem is that of the residuals: on a response far
+  // from 0 (1e8 + y, or 95 + y with steps of 1e-6) the interior point's duality gap, relative to that scale, stopped
+  // short of the minimum by eps 1e8, and the simplex's tolerances for a descent took real descents for rounding
+  // (1.35.1 P4, experiments/fuzz1351-regression-rq.R)
+  let shift = new Array<number>(p).fill(0);
+  if (!(p === 1 && x.every((row) => row[0] === x[0]![0]))) {
+    const ls = qrCoef(qr(x), y);
+    if (ls.every(Number.isFinite)) shift = ls;
+  }
+  const yShifted = shift.some((v) => v !== 0) ? y.map((v, i) => v - dot(x[i]!, shift)) : y;
+  const yScale = yShifted.reduce((m, v) => Math.max(m, Math.abs(v)), 0) || 1;
   const columnScale = new Array<number>(p).fill(0);
   for (const row of x) for (let j = 0; j < p; j++) columnScale[j] = Math.max(columnScale[j]!, Math.abs(row[j]!));
   if (columnScale.some((v) => !(v > 0) || !Number.isFinite(v))) throw new RangeError("singular design matrix");
   const normalizedX = x.map((row, i) => row.map((v, j) => (weights[i]! / weightScale) * (v / columnScale[j]!)));
-  const normalizedY = y.map((v, i) => (weights[i]! / weightScale) * (v / yScale));
+  const normalizedY = yShifted.map((v, i) => (weights[i]! / weightScale) * (v / yScale));
 
   let normalizedBeta: number[];
   let iterations: number;
@@ -565,7 +587,7 @@ function fitOne(
     }
   }
 
-  const beta = normalizedBeta.map((v, j) => v * yScale / columnScale[j]!);
+  const beta = normalizedBeta.map((v, j) => v * yScale / columnScale[j]! + shift[j]!);
   const fitted = x.map((row) => dot(row, beta));
   const residuals = y.map((v, i) => v - fitted[i]!);
   let rho = 0;
@@ -629,7 +651,8 @@ export function rq(formula: string, data: DataFrame, options: RqOptions = {}): R
   const eps = options.eps ?? 1e-12;
   if (!Number.isInteger(maxit) || maxit < 1) throw new RangeError("maxit must be a positive integer");
   if (!(eps > 0) || !Number.isFinite(eps)) throw new RangeError("eps must be positive and finite");
-  const d = design(parseFormula(formula), data, {
+  const parsed = parseFormula(formula);
+  const d = design(parsed, data, {
     ...(options.weights === undefined ? {} : { weights: options.weights }),
     ...(options.contrasts === undefined ? {} : { contrasts: options.contrasts }),
     ...(options.levels === undefined ? {} : { levels: options.levels }),
@@ -655,13 +678,32 @@ export function rq(formula: string, data: DataFrame, options: RqOptions = {}): R
   const warnings = [...d.warnings];
   if (fits.some((fit) => !fit.converged)) warnings.push("quantile regression did not converge within the iteration limit");
   if (fits.some((fit) => fit.nonunique)) warnings.push(NONUNIQUE);
-  const fittedValues = tauValues.length === 1 ? fits[0]!.fitted : fits.map((fit) => fit.fitted);
-  const residuals = tauValues.length === 1 ? fits[0]!.residuals : fits.map((fit) => fit.residuals);
+  // the fitted values and residuals of every row of the model frame, the rows of weight 0 included (as R's rq; before
+  // 1.35.1 they were left out, BUG-reg-6, experiments/check1351-p3b-fixes6.json); the fit uses the rows of positive weight
+  const allFitted = (fit: (typeof fits)[number]): number[] => (kept.length === d.y!.length ? fit.fitted : d.x.map((row) => dot(row, fit.beta)));
+  const allResiduals = (fit: (typeof fits)[number]): number[] => (kept.length === d.y!.length ? fit.residuals : allFitted(fit).map((f, i) => d.y![i]! - f));
+  const fittedValues = tauValues.length === 1 ? allFitted(fits[0]!) : fits.map(allFitted);
+  const residuals = tauValues.length === 1 ? allResiduals(fits[0]!) : fits.map(allResiduals);
   const rho = tauValues.length === 1 ? fits[0]!.rho : fits.map((fit) => fit.rho);
-  return setFormulaState(reported("rq", {
+  // the fit's factor levels and columns, so that new data are coded as the fit was (1.35.1 P4, BUG-reg-4)
+  const info = formulaModelInfo(parsed, d, data, options.contrasts);
+  return attachFormulaInfo(setFormulaState(reported("rq", {
     coefficients, fittedValues, residuals, rho, converged: fits.every((fit) => fit.converged),
     iterations: fits.reduce((m, fit) => Math.max(m, fit.iterations), 0), warnings, model,
-  }), d.formulaState);
+  }), d.formulaState), info);
+}
+
+/**
+ * The model matrix of new data for a fit: coded with the fit's factor levels and contrasts and in its columns (a level
+ * the fit did not see is an error, as R's "factor g has new levels"). Before 1.35.1 the new data were coded on their
+ * own levels, so that a level missing from them, or one the fit did not see, shifted the columns silently (BUG-reg-4,
+ * experiments/fuzz1351-regression-rq.R). Fits made before the change (no kept information) are coded as before.
+ */
+function newdataMatrix(fit: RqResult, newdata: DataFrame): number[][] {
+  const info = formulaInfoOf(fit);
+  if (info !== undefined) return predictionMatrix(info, newdata).x;
+  const rhs = fit.model.formula.slice(fit.model.formula.indexOf("~") + 1);
+  return design(parseFormula("~ " + rhs), newdata, { anyResponse: true, dropUnusedLevels: true, ...predictionState(fit) }).x;
 }
 
 /**
@@ -670,10 +712,7 @@ export function rq(formula: string, data: DataFrame, options: RqOptions = {}): R
  * @category Regression
  */
 export function rqPredict(fit: RqResult, newdata: DataFrame): number[] | number[][] {
-  const rhs = fit.model.formula.slice(fit.model.formula.indexOf("~") + 1);
-  const parsed = parseFormula("~ " + rhs);
-  const d = design(parsed, newdata, { anyResponse: true, dropUnusedLevels: true, ...predictionState(fit) });
-  const matrix = d.x;
+  const matrix = newdataMatrix(fit, newdata);
   const coefs = fit.model.tau.map((_, k) => fit.model.columnNames.map((name) => {
     const v = fit.coefficients[name]!;
     return Array.isArray(v) ? v[k]! : v;
@@ -690,9 +729,12 @@ export interface RqSummaryOptions {
   se?: "nid" | "rank";
   /** Estimated coefficient covariance matrix or matrices. */
   covariance?: boolean;
-  /** Confidence level for reported intervals. */
+  /**
+   * Confidence level of the rank intervals (`se: "rank"`, default 0.9). The `"nid"` standard errors do not depend on it:
+   * their bandwidth is that of level 0.95, as R's (whose `alpha` changes the rank intervals only).
+   */
   level?: number;
-  /** The iid form of the rank test (R's `iid`). Only `true` (the default) is supported. */
+  /** The iid form of the rank test (R's `iid`). Only `true` (the default) is supported with `se: "rank"`; `"nid"` does not use it. */
   iid?: boolean;
 }
 /** A coefficient row in an rq summary.
@@ -711,9 +753,12 @@ export interface RqCoefficientSummary {
   statistic: number;
   /** Two-sided p-value associated with the coefficient statistic. */
   pValue: number;
-  /** The confidence limits of `se = "rank"` (R's `lower bd` and `upper bd`). */
+  /**
+   * The confidence limits of `se = "rank"` (R's `lower bd` and `upper bd`); an unbounded limit (few rows) is
+   * `-Infinity`, where R reports `-.Machine$double.xmax`.
+   */
   lower?: number;
-  /** Upper confidence limit for the coefficient. */
+  /** Upper confidence limit of `se = "rank"`; an unbounded limit is `Infinity`, where R reports `.Machine$double.xmax`. */
   upper?: number;
 }
 /** Result of rqSummary.
@@ -737,7 +782,10 @@ export interface RqPredictOptions {
   interval?: "none" | "confidence";
   /** Prediction scale or confidence-interval construction method. */
   type?: "none" | "direct" | "percentile";
-  /** Confidence level for reported intervals. */
+  /**
+   * Confidence level of the intervals (default 0.95). With `type: "none"` it sets the t quantile only: the nid
+   * covariance is that of {@link rqSummary} (its bandwidth that of level 0.95), as R's.
+   */
   level?: number;
 }
 /** Result of confidence prediction.
@@ -881,6 +929,14 @@ function rqRankEndpoint(x: readonly number[][], y: readonly number[], j: number,
     xt = xj.map((v, i) => v - dot(xr[i]!, coef));
   }
   const scale = Math.sqrt(tau * (1 - tau) * xt.reduce((s, v) => s + v * v, 0));
+  // T cannot pass the critical value in this direction (its bound over every a in [0, 1]^n; few rows): the endpoint is
+  // unbounded, as R's (which reports it as -+.Machine$double.xmax). Before 1.35.1 a degenerate start (an exact fit, a
+  // constant response) threw "no feasible restricted basis" there (1.35.1 P4, experiments/fuzz1351-regression-rq.R)
+  let up = 0, down = 0;
+  for (const v of xt) {
+    if (v > 0) { up += v * tau; down += v * (1 - tau); } else { up -= v * (1 - tau); down -= v * tau; }
+  }
+  if ((direction < 0 ? up : down) / scale < critical * (1 - 1e-12)) return direction * Infinity;
   // residual of row i as c_i - b d_i under a basis
   const lines = (basis: readonly number[]) => {
     if (q === 0) return { c: [...y], d: [...xj] };
@@ -933,6 +989,10 @@ function rqRankEndpoint(x: readonly number[][], y: readonly number[], j: number,
   let b = start;
   let t = statistic(basis, positive, a);
   const target = direction < 0 ? critical : -critical;
+  // T is already past the critical value just beyond the estimate (its values are discrete; few rows, a low level):
+  // the endpoint is the estimate, as R's. Before 1.35.1 it was interpolated towards the next event (1.35.1 P4,
+  // experiments/fuzz1351-regression-rq.R)
+  if (direction < 0 ? t >= target : t <= target) return start;
   for (let iteration = 0; iteration < 50 * n; iteration++) {
     const { c, d } = lines(basis);
     const inBasis = new Set(basis);
@@ -1015,15 +1075,16 @@ function rqRankIntervals(model: RqModel, beta: readonly number[], tau: number, l
  */
 export function rqSummary(fit: RqResult, options: RqSummaryOptions = {}): RqSummaryResult {
   checkOptions(options, RQ_SUMMARY_KEYS, "rqSummary"); // generated: option-keys.mjs
-  const extendedOptions = options as RqSummaryOptions & { iid?: unknown };
-  if (options.se === "rank" && extendedOptions.iid === false)
-    throw new RangeError('se = "rank", iid = false is not supported; omit iid or use se = "nid"');
-  for (const key of Object.keys(options)) if (!["se", "covariance", "level"].includes(key)) throw new TypeError("unused argument (" + key + ")");
   const model = fit.model;
   const requestedSe = options.se as string | undefined;
   if (requestedSe !== undefined && requestedSe !== "nid" && requestedSe !== "rank")
     throw new RangeError(`se = "${requestedSe}" is not supported; use "rank" or "nid"`);
   const se = requestedSe ?? (model.y.length <= 1000 ? "rank" : "nid");
+  // iid: only the iid rank test (true, the default) is implemented; it does not apply to "nid". Before 1.35.1 every
+  // iid, true included, was refused as "unused argument (iid)" (BUG-reg-5, experiments/fuzz1351-regression-rq.R)
+  if (options.iid !== undefined && typeof options.iid !== "boolean") throw new TypeError("iid must be true or false");
+  if (se === "rank" && options.iid === false)
+    throw new RangeError('se = "rank", iid = false is not supported; omit iid or use se = "nid"');
   // R's default for the rank intervals is alpha = 0.1; the nid bandwidth uses 0.95
   const level = options.level ?? (se === "rank" ? 0.9 : 0.95);
   if (!(level > 0 && level < 1)) throw new RangeError("level must be between 0 and 1");
@@ -1043,7 +1104,9 @@ export function rqSummary(fit: RqResult, options: RqSummaryOptions = {}): RqSumm
     }
     return reported("rqSummary", { coefficients, se, warnings }, fit);
   }
-  const covariances = model.tau.map((tau) => rqNidCovariance(model, tau, level, warnings));
+  // the nid bandwidth is that of level 0.95 whatever the level (R's summary.rq: alpha changes the rank intervals only;
+  // before 1.35.1 the level changed the bandwidth, BUG-reg-7, experiments/check1351-p3b-rqprobe3.txt)
+  const covariances = model.tau.map((tau) => rqNidCovariance(model, tau, 0.95, warnings));
   const coefficients: RqCoefficientSummary[] = [];
   for (let k = 0; k < model.tau.length; k++) for (let j = 0; j < model.columnNames.length; j++) {
     const term = model.columnNames[j]!;
@@ -1074,8 +1137,7 @@ export function rqPredictInterval(fit: RqResult, newdata: DataFrame, options: Rq
   if (type === "percentile") throw new RangeError("percentile prediction intervals require bootstrap inference");
   const model = fit.model;
   if (model.tau.length !== 1) throw new RangeError("confidence intervals currently require a single tau");
-  const rhs = model.formula.slice(model.formula.indexOf("~") + 1);
-  const matrix = design(parseFormula("~ " + rhs), newdata, { anyResponse: true, dropUnusedLevels: true, ...predictionState(fit) }).x;
+  const matrix = newdataMatrix(fit, newdata);
   const tau = model.tau[0]!;
   let lower: number[];
   let upper: number[];
@@ -1087,7 +1149,9 @@ export function rqPredictInterval(fit: RqResult, newdata: DataFrame, options: Rq
     lower = matrix.map((row) => dot(row, lo));
     upper = matrix.map((row) => dot(row, hi));
   } else if (type === "none") {
-    const cov = rqNidCovariance(model, tau, level);
+    // (the nid covariance of the summary, its bandwidth that of level 0.95: the level sets the t quantile only, as R's;
+    // BUG-reg-7, experiments/check1351-p3b-rqprobe3.txt)
+    const cov = rqNidCovariance(model, tau, 0.95);
     const beta = model.columnNames.map((name) => fit.coefficients[name] as number);
     const critical = qt((1 + level) / 2, model.y.length - model.columnNames.length) as number;
     lower = [];

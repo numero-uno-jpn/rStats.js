@@ -83,7 +83,7 @@ export interface SpecPgramOptions {
   detrend?: boolean;
   /** The number of observations per unit of time. Default `1`. */
   frequency?: number;
-  /** Missing values. Default `"fail"`. */
+  /** Missing values (with {@link spectrum}'s method "ar", applied to the series before the fit, as R's spec.ar). Default `"fail"`. */
   naAction?: SpecNaAction;
 }
 
@@ -195,7 +195,11 @@ export function specPgram(x: readonly number[] | readonly (readonly number[])[],
   const scales: number[] = [];
   cols = cols.map((c) => {
     let v = c;
-    if (detrend) {
+    // a constant series detrended or demeaned is exactly 0 (the rounding of its mean would leave residues that the
+    // scaling below makes a spectrum of unit size: R's spectrum there is 0 and its coherency NaN;
+    // experiments/fuzz1351-timeseries-spec.json)
+    if ((detrend || demean) && v.every((y) => y === v[0])) v = v.map(() => 0);
+    else if (detrend) {
       const tm = (N0 + 1) / 2, xm = v.reduce((a, b) => a + b, 0) / N0;
       let sxy = 0, sxx = 0;
       v.forEach((y, t) => { sxy += (t + 1 - tm) * (y - xm); sxx += (t + 1 - tm) ** 2; });
@@ -293,7 +297,11 @@ export function spectrum(x: readonly number[] | readonly (readonly number[])[], 
   const { method = "pgram", nFreq, order, arMethod, ...rest } = options;
   if (method === "ar") {
     if (x.length > 0 && Array.isArray(x[0])) throw new RangeError("'spec.ar' is not implemented for several series");
-    return reported("spectrum", unreported(() => specAr(x as readonly number[], { ...(nFreq !== undefined ? { nFreq } : {}), ...(order !== undefined ? { order } : {}), ...(arMethod !== undefined ? { method: arMethod } : {}), ...(rest.frequency !== undefined ? { frequency: rest.frequency } : {}) })));
+    // R's spec.ar applies na.action to the series before the fit (na.fail by default; na.pass leaves the missing values
+    // to ar): experiments/fuzz1351-timeseries-spec.json
+    const rows = naRows([x as readonly number[]], rest.naAction ?? "fail");
+    const xs = rows === "pass" ? (x as readonly number[]) : (x as readonly number[]).slice(rows[0], rows[1]);
+    return reported("spectrum", unreported(() => specAr(xs, { ...(nFreq !== undefined ? { nFreq } : {}), ...(order !== undefined ? { order } : {}), ...(arMethod !== undefined ? { method: arMethod } : {}), ...(rest.frequency !== undefined ? { frequency: rest.frequency } : {}) })));
   }
   if (method !== "pgram") throw new RangeError(`'method' should be one of "pgram", "ar"`);
   return specPgram(x, rest);
@@ -307,7 +315,7 @@ export function spectrum(x: readonly number[] | readonly (readonly number[])[], 
 export interface CpgramOptions {
   /** The proportion tapered at each end. Default `0.1`. */
   taper?: number;
-  /** The number of observations per unit of time. Default `1`. */
+  /** The number of observations per unit of time (positive, as R's ts()). Default `1`. */
   frequency?: number;
 }
 
@@ -344,6 +352,8 @@ export interface CpgramResult {
 export function cpgram(x: readonly number[], options: CpgramOptions = {}): CpgramResult {
   checkOptions(options, CPGRAM_KEYS, "cpgram"); // generated: option-keys.mjs
   const taper = options.taper ?? 0.1, frequency = options.frequency ?? 1;
+  // (R's ts() refuses a frequency of 0 or below)
+  if (!(frequency > 0)) throw new RangeError("'frequency' must be positive");
   const v0 = x.filter((v) => !Number.isNaN(v));
   const n = v0.length;
   if (n < 4) throw new RangeError("cpgram needs at least 4 values");

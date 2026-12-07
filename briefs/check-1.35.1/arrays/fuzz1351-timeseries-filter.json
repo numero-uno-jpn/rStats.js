@@ -1,0 +1,286 @@
+{
+  "$comment": "The covering arrays of experiments/fuzz1351-timeseries-filter.R (1.35.1 P2, time series: filters, fft and kernels). Extra factors: filter's flen (the filter's length 3, 1, an even 4, longer than the series); convolve's ylen (y as long as x, 3, 1, longer than x); mvfft's cols (1 to 3 columns) and form (real or complex); nextn's nk (the kind of n) and fk (the factors); kernel's kname (the kind: daniell, modified.daniell, dirichlet, fejer, coefficients); spec.taper's p; ma's order. The kernel functions take the kernel's m, name and coefficients as factors (custom: the experiment makes the kernel). largeN: one case per series function outside the arrays.",
+  "seeds": [
+    1351001,
+    1351002,
+    1351003
+  ],
+  "functions": {
+    "filter": {
+      "export": "tsFilter",
+      "factors": [
+        "method",
+        "sides",
+        "circular",
+        "init",
+        "flen",
+        "@na",
+        "@ties",
+        "@constant",
+        "@single",
+        "@smallN",
+        "@scaleHuge",
+        "@scaleTiny",
+        "@pow2",
+        "@offset",
+        "@outlier"
+      ],
+      "custom": [
+        "init"
+      ],
+      "extra": {
+        "flen": [
+          "default",
+          "1",
+          "even",
+          "long"
+        ]
+      }
+    },
+    "diffinv": {
+      "export": "diffinv",
+      "factors": [
+        "lag",
+        "differences",
+        "xi",
+        "@na",
+        "@ties",
+        "@constant",
+        "@single",
+        "@smallN",
+        "@scaleHuge",
+        "@scaleTiny",
+        "@pow2",
+        "@offset",
+        "@outlier"
+      ],
+      "custom": [
+        "xi"
+      ]
+    },
+    "convolve": {
+      "export": "convolve",
+      "factors": [
+        "conj",
+        "type",
+        "ylen",
+        "@na",
+        "@ties",
+        "@constant",
+        "@single",
+        "@smallN",
+        "@scaleHuge",
+        "@scaleTiny",
+        "@pow2",
+        "@offset",
+        "@outlier"
+      ],
+      "extra": {
+        "ylen": [
+          "default",
+          "short",
+          "one",
+          "long"
+        ]
+      }
+    },
+    "fft": {
+      "export": "fft",
+      "factors": [
+        "re",
+        "im",
+        "inverse",
+        "@na",
+        "@ties",
+        "@constant",
+        "@single",
+        "@smallN",
+        "@scaleHuge",
+        "@scaleTiny",
+        "@pow2",
+        "@offset",
+        "@outlier"
+      ],
+      "custom": [
+        "re",
+        "im"
+      ]
+    },
+    "mvfft": {
+      "export": "mvfft",
+      "factors": [
+        "inverse",
+        "cols",
+        "form",
+        "@na",
+        "@ties",
+        "@constant",
+        "@single",
+        "@smallN",
+        "@scaleHuge",
+        "@scaleTiny",
+        "@pow2",
+        "@offset",
+        "@outlier"
+      ],
+      "extra": {
+        "cols": [
+          "default",
+          "1",
+          "3"
+        ],
+        "form": [
+          "default",
+          "complex"
+        ]
+      }
+    },
+    "nextn": {
+      "export": "nextn",
+      "factors": [
+        "nk",
+        "fk"
+      ],
+      "extra": {
+        "nk": [
+          "default",
+          "1",
+          "prime",
+          "frac",
+          "neg",
+          "big"
+        ],
+        "fk": [
+          "default",
+          "two",
+          "seven",
+          "noncoprime"
+        ]
+      }
+    },
+    "kernel": {
+      "export": "kernel",
+      "factors": [
+        "m",
+        "r",
+        "name",
+        "kname"
+      ],
+      "custom": [
+        "m",
+        "name"
+      ],
+      "extra": {
+        "kname": [
+          "default",
+          "modified.daniell",
+          "dirichlet",
+          "fejer",
+          "coef"
+        ]
+      }
+    },
+    "df.kernel": {
+      "export": "dfKernel",
+      "factors": [
+        "coef",
+        "m",
+        "name"
+      ],
+      "custom": [
+        "coef",
+        "m",
+        "name"
+      ]
+    },
+    "bandwidth.kernel": {
+      "export": "bandwidthKernel",
+      "factors": [
+        "coef",
+        "m",
+        "name"
+      ],
+      "custom": [
+        "coef",
+        "m",
+        "name"
+      ]
+    },
+    "kernapply": {
+      "export": "kernapply",
+      "factors": [
+        "coef",
+        "m",
+        "name",
+        "circular",
+        "@na",
+        "@ties",
+        "@constant",
+        "@single",
+        "@smallN",
+        "@scaleHuge",
+        "@scaleTiny",
+        "@pow2",
+        "@offset",
+        "@outlier"
+      ],
+      "custom": [
+        "coef",
+        "m",
+        "name"
+      ]
+    },
+    "spec.taper": {
+      "export": "specTaper",
+      "factors": [
+        "p",
+        "@na",
+        "@ties",
+        "@constant",
+        "@single",
+        "@smallN",
+        "@scaleHuge",
+        "@scaleTiny",
+        "@pow2",
+        "@offset",
+        "@outlier"
+      ],
+      "extra": {
+        "p": [
+          "default",
+          "0",
+          "half",
+          "mid",
+          "over",
+          "neg"
+        ]
+      }
+    },
+    "ma": {
+      "export": "ma",
+      "factors": [
+        "centre",
+        "order",
+        "@na",
+        "@ties",
+        "@constant",
+        "@single",
+        "@smallN",
+        "@scaleHuge",
+        "@scaleTiny",
+        "@pow2",
+        "@offset",
+        "@outlier"
+      ],
+      "extra": {
+        "order": [
+          "default",
+          "1",
+          "4",
+          "12",
+          "long"
+        ]
+      }
+    }
+  }
+}

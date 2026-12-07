@@ -12,7 +12,7 @@ import { pchisq } from "../distributions/chisq.js";
 import { pf1 } from "../distributions/f.js";
 import { pnorm, qnorm } from "../distributions/normal.js";
 import { pt1, qt1 } from "../distributions/t.js";
-import type { RmaResult } from "../models/metaAnalysis.js";
+import { metaforLevel, type RmaResult } from "../models/metaAnalysis.js";
 import { levelText } from "../internal/levels.js";
 import { reported } from "../internal/warnings.js";
 import { symmetricEigen } from "../random/mvrnorm.js";
@@ -327,7 +327,7 @@ export interface PredictRmaMvOptions {
   tau2Levels?: readonly (number | string)[];
   /** As tau2Levels, for the second term's gamma^2. */
   gamma2Levels?: readonly (number | string)[];
-  /** Confidence level in percent (default: the fit's). */
+  /** Confidence level in percent (default: the fit's); as metafor, a value in (0.5, 1) is a proportion and one in (0, 0.5] an alpha. */
   level?: number;
   /** Cluster-robust predictions from {@link robustRma}'s covariance. */
   robust?: RobustRmaResult;
@@ -335,6 +335,9 @@ export interface PredictRmaMvOptions {
 
 /**
  * Predicted values of an {@link rmaMv} fit with confidence and prediction intervals. Equivalent to `metafor::predict.rma()` in R.
+ * Without `newmods` a model with moderators gives its fitted values (one per row used; the inner levels are then
+ * ignored, with metafor's warning, and an inner term with several tau^2 gives no prediction interval), and an
+ * intercept-only model one prediction per given inner level.
  * The prediction intervals add the sum of the sigma^2 components and the tau^2 (gamma^2) of the given inner levels (or
  * of the only one: CAR and the spatial structures); a GEN term's variance depends on its columns, and its fits have no
  * prediction interval (NaN; R gives none).
@@ -369,12 +372,28 @@ export function predictRmaMv(fit: RmaMvResult, options: PredictRmaMvOptions = {}
 } {
   checkOptions(options, PREDICT_RMA_MV_KEYS, "predictRmaMv"); // generated: option-keys.mjs
   const m = rmaMvModel(fit);
-  const level = options.level ?? fit.level;
+  const level = metaforLevel(options.level ?? fit.level);
   const vb = options.robust?.vb ?? fit.vb, beta = options.robust?.beta ?? fit.beta;
   const p = fit.p, hasInt = m.icol === 0;
-  let rows: number[][];
-  if (options.newmods === undefined) rows = [Array.from({ length: p }, (_, j) => (j === m.icol ? 1 : NaN))];
-  else {
+  let rows: number[][] = [];
+  const warnings = fit.warnings.slice();
+  const hasTau = fit.tau2.length > 0, hasGamma = fit.gamma2.length > 0;
+  // without newmods a model with moderators gives its fitted values (the rows used, the moderators as given), the
+  // inner levels ignored with metafor's warning; an intercept-only model gives one prediction per given level of its
+  // inner terms, and with two inner terms it needs both levels or neither (metafor's error) (1.35.1 P3,
+  // experiments/fuzz1351-tests-Cmvpost.json: rStats.js refused the first and gave one prediction for the second)
+  const fitted = options.newmods === undefined && !(p === 1 && hasInt);
+  if (fitted) {
+    rows = m.X.map((r) => r.map((v, j) => v * m.xScale[j]! + m.xRef[j]!));
+    if (options.tau2Levels !== undefined || options.gamma2Levels !== undefined) warnings.push("Arguments 'tau2.levels' and 'gamma2.levels' ignored when obtaining fitted values.");
+  } else if (options.newmods === undefined) {
+    // (with newmods given one of the levels is enough: test/options134.test.ts, gamma2.levels)
+    if (hasTau && hasGamma && (options.tau2Levels === undefined) !== (options.gamma2Levels === undefined)) {
+      throw new RangeError("Either specify both of 'tau2.levels' and 'gamma2.levels' or neither.");
+    }
+    const n = Math.max(1, hasTau ? (options.tau2Levels?.length ?? 0) : 0, hasGamma ? (options.gamma2Levels?.length ?? 0) : 0);
+    rows = Array.from({ length: n }, () => Array.from({ length: p }, (_, j) => (j === m.icol ? 1 : NaN)));
+  } else {
     const nm = options.newmods;
     const asRows: number[][] = typeof nm[0] === "number" ? (p - (hasInt ? 1 : 0) === 1 ? (nm as readonly number[]).map((v) => [v]) : [Array.from(nm as readonly number[])]) : (nm as readonly (readonly number[])[]).map((r) => Array.from(r));
     rows = asRows.map((r) => {
@@ -389,7 +408,8 @@ export function predictRmaMv(fit: RmaMvResult, options: PredictRmaMvOptions = {}
   const df = options.robust !== undefined ? options.robust.ddf[0]! : fit.test === "t" ? Math.min(...fit.ddf) : NaN;
   const crit = Number.isNaN(df) ? (qnorm(1 - (1 - level / 100) / 2) as number) : qt1(1 - (1 - level / 100) / 2, df, true, false);
   const s2 = fit.sigma2.reduce((s, v) => s + v, 0);
-  const pick = (vals: number[], levels: string[], given: readonly (number | string)[] | undefined, i: number): [number, string | null] => {
+  const pick = (vals: number[], levels: string[], given0: readonly (number | string)[] | undefined, i: number): [number, string | null] => {
+    const given = fitted ? undefined : given0;
     if (vals.length === 0) return [0, null];
     if (vals.length === 1 && given === undefined) return [vals[0]!, null];
     if (given === undefined) return [NaN, null];
@@ -398,7 +418,7 @@ export function predictRmaMv(fit: RmaMvResult, options: PredictRmaMvOptions = {}
     if (!(idx >= 0 && idx < levels.length)) throw new RangeError(`Unknown level '${g}'.`);
     return [vals[vals.length === 1 ? 0 : idx]!, levels[idx]!];
   };
-  const out = { pred: [] as number[], se: [] as number[], "ci.lb": [] as number[], "ci.ub": [] as number[], "pi.lb": [] as number[], "pi.ub": [] as number[], "tau2.level": [] as (string | null)[], "gamma2.level": [] as (string | null)[], warnings: fit.warnings.slice() };
+  const out = { pred: [] as number[], se: [] as number[], "ci.lb": [] as number[], "ci.ub": [] as number[], "pi.lb": [] as number[], "pi.ub": [] as number[], "tau2.level": [] as (string | null)[], "gamma2.level": [] as (string | null)[], warnings };
   rows.forEach((r, i) => {
     const pred = r.reduce((s, x, j) => s + x * beta[j]!, 0);
     let v = 0; for (let a = 0; a < p; a++) for (let b = 0; b < p; b++) v += r[a]! * vb[a]![b]! * r[b]!;

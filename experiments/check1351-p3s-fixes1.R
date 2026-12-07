@@ -1,0 +1,21 @@
+# 1.35.1 P3s: R's values for the regression tests of test/check1351Fixes-p3s.test.ts (group A): BSDA's z.test where
+# the data are far above the known standard deviations, polycor's warnings for a table of fewer than 2 rows and
+# columns, coin's lbl_test where the scores of the rows with counts are equal. Public calls only.
+suppressPackageStartupMessages({ library(BSDA); library(polycor); library(coin) })
+p <- function(...) cat(..., "\n")
+t1 <- z.test(c(1e300, 2e300, 4e300), sigma.x = 0.5)
+p("z1", sprintf("%.17g", t1$statistic), sprintf("%.17g", t1$p.value), sprintf("%.17g", t1$conf.int))
+t2 <- z.test(c(-2.287e300, 7.49e299, 9.48e299), c(4.906e300, 1.233e300, 1.3e299), sigma.x = 0.5, sigma.y = 0.5, mu = 0.5)
+p("z2", sprintf("%.17g", t2$statistic), sprintf("%.17g", t2$p.value), sprintf("%.17g", t2$conf.int))
+t3 <- z.test(c(1.00000004e308, 1.00000004e308, 1.00000004e308), c(-1.863e300, -1.6e298, 4.425e300), sigma.x = 0.5, sigma.y = 2, alternative = "greater")
+p("z3", sprintf("%.17g", t3$statistic), sprintf("%.17g", t3$p.value), sprintf("%.17g", t3$conf.int))
+w <- character(0)
+r <- withCallingHandlers(polychor(matrix(c(0, 0, 3, 0), 2)), warning = function(w0) { w <<- c(w, conditionMessage(w0)); invokeRestart("muffleWarning") })
+p("polychor", r, paste(w, collapse = " | "))
+w <- character(0)
+r <- withCallingHandlers(polychor(matrix(c(4, 1), 1)), warning = function(w0) { w <<- c(w, conditionMessage(w0)); invokeRestart("muffleWarning") })
+p("polychor1row", r, paste(w, collapse = " | "))
+tb <- as.table(array(c(0, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0), dim = c(5, 4), dimnames = list(r = paste0("r", 1:5), c = paste0("c", 1:4))))
+w <- character(0)
+l <- withCallingHandlers(lbl_test(tb, alternative = "greater", scores = list(r = c(0.5, 1.6, 8.2, 8.2, 9.9), c = 1:4)), warning = function(w0) { w <<- c(w, conditionMessage(w0)); invokeRestart("muffleWarning") })
+p("lbl", sprintf("%.17g", statistic(l)), sprintf("%.17g", pvalue(l)), paste(w, collapse = " | "))

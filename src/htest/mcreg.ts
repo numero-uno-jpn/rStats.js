@@ -800,7 +800,9 @@ interface PabaBins {
  * mcr's binned Passing-Bablok ("PaBaLarge"): each pairwise angle θ = atan(dy/dx) in the class round(nBins (θ + π/2)/π)
  * (halves up), a vertical pair in class nBins (positive Kendall correlation) or 0; the counts E and K from the exact
  * angles as in Passing-Bablok. The classes are counted in an array of nBins + 1 counts where that is at most 2^24
- * long, and otherwise the classes of the slopes are sorted (the same order statistics)
+ * long and there are at least nBins / 32 pairs, and otherwise the classes of the slopes are sorted (the same order
+ * statistics, so the same results; 1.35.1 P3q: the counts of the default 1e6 classes for the 105 pairs of 15 points,
+ * an array of 8 MB filled and summed for each resample of the bootstrap, took 20 s for one nested bootstrap)
  */
 function pabaBins(x: readonly number[], y: readonly number[], nBins: number): PabaBins {
   const n = x.length;
@@ -809,7 +811,8 @@ function pabaBins(x: readonly number[], y: readonly number[], nBins: number): Pa
     for (let k = j + 1; k < n; k++) s += Math.sign(x[k]! - x[j]!) * Math.sign(y[k]! - y[j]!);
   }
   const posCor = s >= 0;
-  const counted = nBins + 1 <= 2 ** 24;
+  const countable = nBins + 1 <= 2 ** 24;
+  const counted = countable && (n * (n - 1)) / 2 >= nBins / 32;
   const counts = counted ? new Float64Array(nBins + 1) : undefined;
   const all = counted ? undefined : new Float64Array((n * (n - 1)) / 2);
   let len = 0;
@@ -830,7 +833,9 @@ function pabaBins(x: readonly number[], y: readonly number[], nBins: number): Pa
         bin = posCor ? nBins : 0;
       } else continue;
       if (counts !== undefined) counts[bin]!++;
-      else all![len] = bin;
+      // (a class NaN, of an angle NaN, is not counted, and binAt then gives nBins at its positions: the same here where
+      // the classes could have been counted)
+      else all![len] = countable && Number.isNaN(bin) ? nBins : bin;
       len++;
       if (posCor) {
         if (t === -quarter) e++;

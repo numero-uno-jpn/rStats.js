@@ -299,7 +299,17 @@ export function zTest(x: Sample, y?: Sample | ZTestOptions, options: ZTestOption
   const meanY = yv === undefined ? NaN : meanDD(yS)[0];
   const se = yv === undefined ? sxS / Math.sqrt(xs.length) : Math.sqrt(sxS ** 2 / xs.length + syS ** 2 / yv.length);
   const target = yv === undefined ? meanX : meanX - meanY;
-  const z = (target - ldexp(mu, -k)) / se;
+  // Where the data set the common scale far above the known standard deviations, the standard error falls below the
+  // normal range there (x around 1e300 with sigmaX 0.5 gave z = -Infinity for BSDA's -3.56e300): z from the standard
+  // error in the scale of the standard deviations alone, and the power of 2 between the two scales put back
+  let z: number;
+  if (se >= 2 ** -1022) z = (target - ldexp(mu, -k)) / se;
+  else {
+    const own = scaleToUnit([[sigmaX, sigmaY ?? 0]]);
+    const [sxO, syO] = own.groups[0] as [number, number];
+    const seO = yv === undefined ? sxO / Math.sqrt(xs.length) : Math.sqrt(sxO ** 2 / xs.length + syO ** 2 / yv.length);
+    z = ldexp((target - ldexp(mu, -k)) / seO, k - own.k);
+  }
 
   let pValue: number;
   let confInt: [number, number];

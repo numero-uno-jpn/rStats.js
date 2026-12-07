@@ -1,0 +1,354 @@
+{
+  "$comment": "The covering arrays of experiments/fuzz1351-timeseries-fcutil.R (1.35.1 P2, time series: forecast's utilities and simple forecasts). Extra factors: the lambda of BoxCox and InvBoxCox (0.5, 0, 1, -1, 2); cvLm's p (1 to 3 predictors); tsCV's fn (rwf or meanf); accuracy's fc (the forecast method). The calendar functions' n, start and frequency make the ts of the call; fourier's and seasonaldummy's n the length of the series (custom). largeN: one case per series function outside the arrays.",
+  "seeds": [
+    1351001,
+    1351002,
+    1351003
+  ],
+  "functions": {
+    "BoxCox": {
+      "export": "boxCox",
+      "factors": [
+        "lambda",
+        "@na",
+        "@ties",
+        "@constant",
+        "@single",
+        "@smallN",
+        "@scaleHuge",
+        "@scaleTiny",
+        "@pow2",
+        "@offset",
+        "@outlier"
+      ],
+      "extra": {
+        "lambda": [
+          "default",
+          "0",
+          "1",
+          "-1",
+          "2"
+        ]
+      }
+    },
+    "InvBoxCox": {
+      "export": "invBoxCox",
+      "factors": [
+        "biasadj",
+        "fvar",
+        "lambda",
+        "@na",
+        "@ties",
+        "@constant",
+        "@single",
+        "@smallN",
+        "@scaleHuge",
+        "@scaleTiny",
+        "@pow2",
+        "@offset",
+        "@outlier"
+      ],
+      "custom": [
+        "fvar"
+      ],
+      "extra": {
+        "lambda": [
+          "default",
+          "0",
+          "1",
+          "-1",
+          "2"
+        ]
+      }
+    },
+    "BoxCox.lambda": {
+      "export": "boxCoxLambda",
+      "factors": [
+        "method",
+        "lower",
+        "upper",
+        "frequency",
+        "@na",
+        "@ties",
+        "@constant",
+        "@single",
+        "@smallN",
+        "@scaleHuge",
+        "@scaleTiny",
+        "@pow2",
+        "@offset",
+        "@outlier"
+      ],
+      "custom": [
+        "frequency"
+      ]
+    },
+    "fourier": {
+      "export": "fourier",
+      "factors": [
+        "frequency",
+        "K",
+        "n",
+        "h"
+      ],
+      "custom": [
+        "frequency",
+        "n"
+      ]
+    },
+    "seasonaldummy": {
+      "export": "seasonaldummy",
+      "factors": [
+        "frequency",
+        "n",
+        "start",
+        "h"
+      ],
+      "custom": [
+        "frequency",
+        "n",
+        "start"
+      ]
+    },
+    "monthdays": {
+      "export": "monthdays",
+      "factors": [
+        "startYear",
+        "startPeriod",
+        "n",
+        "frequency"
+      ],
+      "custom": [
+        "startYear",
+        "startPeriod",
+        "n",
+        "frequency"
+      ]
+    },
+    "easter": {
+      "export": "easter",
+      "factors": [
+        "startYear",
+        "startPeriod",
+        "n",
+        "frequency",
+        "easterMon"
+      ],
+      "custom": [
+        "startYear",
+        "startPeriod",
+        "n",
+        "frequency"
+      ],
+      "r": {
+        "easterMon": "easter.mon"
+      }
+    },
+    "bizdays": {
+      "export": "bizdays",
+      "factors": [
+        "startYear",
+        "startPeriod",
+        "n",
+        "frequency",
+        "finCenter"
+      ],
+      "custom": [
+        "startYear",
+        "startPeriod",
+        "n",
+        "frequency"
+      ],
+      "r": {
+        "finCenter": "FinCenter"
+      }
+    },
+    "meanf": {
+      "export": "meanf",
+      "factors": [
+        "h",
+        "level",
+        "@na",
+        "@ties",
+        "@constant",
+        "@single",
+        "@smallN",
+        "@scaleHuge",
+        "@scaleTiny",
+        "@pow2",
+        "@offset",
+        "@outlier"
+      ],
+      "custom": [
+        "level"
+      ]
+    },
+    "rwf": {
+      "export": "rwf",
+      "factors": [
+        "h",
+        "drift",
+        "level",
+        "lag",
+        "@na",
+        "@ties",
+        "@constant",
+        "@single",
+        "@smallN",
+        "@scaleHuge",
+        "@scaleTiny",
+        "@pow2",
+        "@offset",
+        "@outlier"
+      ],
+      "custom": [
+        "level"
+      ]
+    },
+    "naive": {
+      "export": "naive",
+      "factors": [
+        "h",
+        "level",
+        "@na",
+        "@ties",
+        "@constant",
+        "@single",
+        "@smallN",
+        "@scaleHuge",
+        "@scaleTiny",
+        "@pow2",
+        "@offset",
+        "@outlier"
+      ],
+      "custom": [
+        "level"
+      ]
+    },
+    "snaive": {
+      "export": "snaive",
+      "factors": [
+        "frequency",
+        "h",
+        "level",
+        "@na",
+        "@ties",
+        "@constant",
+        "@single",
+        "@smallN",
+        "@scaleHuge",
+        "@scaleTiny",
+        "@pow2",
+        "@offset",
+        "@outlier"
+      ],
+      "custom": [
+        "frequency",
+        "level"
+      ]
+    },
+    "accuracy": {
+      "export": "accuracy",
+      "factors": [
+        "frequency",
+        "test.y",
+        "test.forecast",
+        "fc"
+      ],
+      "custom": [
+        "frequency",
+        "test.y",
+        "test.forecast"
+      ],
+      "extra": {
+        "fc": [
+          "default",
+          "naive",
+          "snaive"
+        ]
+      },
+      "forbidden": [
+        {
+          "levels": {
+            "test.y": "given",
+            "test.forecast": "default"
+          },
+          "reason": "a test set has both its data and its forecasts"
+        },
+        {
+          "levels": {
+            "test.y": "default",
+            "test.forecast": "given"
+          },
+          "reason": "a test set has both its data and its forecasts"
+        }
+      ]
+    },
+    "CV": {
+      "export": "cvLm",
+      "factors": [
+        "p",
+        "@na",
+        "@ties",
+        "@constant",
+        "@single",
+        "@smallN",
+        "@scaleHuge",
+        "@scaleTiny",
+        "@pow2",
+        "@offset",
+        "@outlier"
+      ],
+      "extra": {
+        "p": [
+          "default",
+          "2",
+          "3"
+        ]
+      }
+    },
+    "checkresiduals": {
+      "export": "checkresiduals",
+      "factors": [
+        "frequency",
+        "df",
+        "@na",
+        "@ties",
+        "@constant",
+        "@single",
+        "@smallN",
+        "@scaleHuge",
+        "@scaleTiny",
+        "@pow2",
+        "@offset",
+        "@outlier"
+      ],
+      "custom": [
+        "frequency"
+      ]
+    },
+    "tsCV": {
+      "export": "tsCV",
+      "factors": [
+        "h",
+        "fn",
+        "@na",
+        "@ties",
+        "@constant",
+        "@single",
+        "@smallN",
+        "@scaleHuge",
+        "@scaleTiny",
+        "@pow2",
+        "@offset",
+        "@outlier"
+      ],
+      "extra": {
+        "fn": [
+          "default",
+          "meanf"
+        ]
+      }
+    }
+  }
+}

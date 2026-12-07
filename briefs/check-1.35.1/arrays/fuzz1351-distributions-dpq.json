@@ -1,0 +1,1925 @@
+{
+  "$comment": "The covering arrays of experiments/fuzz1351-distributions-dpq.R (1.35.1 P3: the d/p/q functions of R's 20 families again, on covering arrays). Extra factors: x, the class of the points (d/p: R's own quantiles in the body, far in the tails, in the log tails, at and outside the edges of the support, NaN/NA/Inf, and for the discrete families non-integers; q: probabilities in the body, in the tails, 0 and 1, outside [0, 1], NaN/NA/Inf, on the log scale with log.p), and per positional parameter its class (default, small, large, extreme, edge: 0/Inf/the boundary, invalid: negative/NaN; the experiment draws the value). The named parameters (mean, sd, rate, ncp, ...) are custom: the experiment draws a value within the factors file's level.",
+  "seeds": [
+    1351011,
+    1351012,
+    1351013,
+    1351014,
+    1351015
+  ],
+  "functions": {
+    "dnorm": {
+      "export": "dnorm",
+      "factors": [
+        "mean",
+        "sd",
+        "log",
+        "x"
+      ],
+      "custom": [
+        "mean",
+        "sd"
+      ],
+      "extra": {
+        "x": [
+          "default",
+          "tail",
+          "logTail",
+          "edge",
+          "nonFinite"
+        ]
+      }
+    },
+    "pnorm": {
+      "export": "pnorm",
+      "factors": [
+        "mean",
+        "sd",
+        "lowerTail",
+        "logP",
+        "x"
+      ],
+      "r": {
+        "lowerTail": "lower.tail",
+        "logP": "log.p"
+      },
+      "custom": [
+        "mean",
+        "sd"
+      ],
+      "extra": {
+        "x": [
+          "default",
+          "tail",
+          "logTail",
+          "edge",
+          "nonFinite"
+        ]
+      }
+    },
+    "qnorm": {
+      "export": "qnorm",
+      "factors": [
+        "mean",
+        "sd",
+        "lowerTail",
+        "logP",
+        "x"
+      ],
+      "r": {
+        "lowerTail": "lower.tail",
+        "logP": "log.p"
+      },
+      "custom": [
+        "mean",
+        "sd"
+      ],
+      "extra": {
+        "x": [
+          "default",
+          "tail",
+          "edge",
+          "out",
+          "nonFinite"
+        ]
+      }
+    },
+    "dlnorm": {
+      "export": "dlnorm",
+      "factors": [
+        "meanlog",
+        "sdlog",
+        "log",
+        "x"
+      ],
+      "custom": [
+        "meanlog",
+        "sdlog"
+      ],
+      "extra": {
+        "x": [
+          "default",
+          "tail",
+          "logTail",
+          "edge",
+          "nonFinite"
+        ]
+      }
+    },
+    "plnorm": {
+      "export": "plnorm",
+      "factors": [
+        "meanlog",
+        "sdlog",
+        "lowerTail",
+        "logP",
+        "x"
+      ],
+      "r": {
+        "lowerTail": "lower.tail",
+        "logP": "log.p"
+      },
+      "custom": [
+        "meanlog",
+        "sdlog"
+      ],
+      "extra": {
+        "x": [
+          "default",
+          "tail",
+          "logTail",
+          "edge",
+          "nonFinite"
+        ]
+      }
+    },
+    "qlnorm": {
+      "export": "qlnorm",
+      "factors": [
+        "meanlog",
+        "sdlog",
+        "lowerTail",
+        "logP",
+        "x"
+      ],
+      "r": {
+        "lowerTail": "lower.tail",
+        "logP": "log.p"
+      },
+      "custom": [
+        "meanlog",
+        "sdlog"
+      ],
+      "extra": {
+        "x": [
+          "default",
+          "tail",
+          "edge",
+          "out",
+          "nonFinite"
+        ]
+      }
+    },
+    "dunif": {
+      "export": "dunif",
+      "factors": [
+        "min",
+        "max",
+        "log",
+        "x"
+      ],
+      "custom": [
+        "min",
+        "max"
+      ],
+      "extra": {
+        "x": [
+          "default",
+          "tail",
+          "logTail",
+          "edge",
+          "nonFinite"
+        ]
+      }
+    },
+    "punif": {
+      "export": "punif",
+      "factors": [
+        "min",
+        "max",
+        "lowerTail",
+        "logP",
+        "x"
+      ],
+      "r": {
+        "lowerTail": "lower.tail",
+        "logP": "log.p"
+      },
+      "custom": [
+        "min",
+        "max"
+      ],
+      "extra": {
+        "x": [
+          "default",
+          "tail",
+          "logTail",
+          "edge",
+          "nonFinite"
+        ]
+      }
+    },
+    "qunif": {
+      "export": "qunif",
+      "factors": [
+        "min",
+        "max",
+        "lowerTail",
+        "logP",
+        "x"
+      ],
+      "r": {
+        "lowerTail": "lower.tail",
+        "logP": "log.p"
+      },
+      "custom": [
+        "min",
+        "max"
+      ],
+      "extra": {
+        "x": [
+          "default",
+          "tail",
+          "edge",
+          "out",
+          "nonFinite"
+        ]
+      }
+    },
+    "dexp": {
+      "export": "dexp",
+      "factors": [
+        "rate",
+        "log",
+        "x"
+      ],
+      "custom": [
+        "rate"
+      ],
+      "extra": {
+        "x": [
+          "default",
+          "tail",
+          "logTail",
+          "edge",
+          "nonFinite"
+        ]
+      }
+    },
+    "pexp": {
+      "export": "pexp",
+      "factors": [
+        "rate",
+        "lowerTail",
+        "logP",
+        "x"
+      ],
+      "r": {
+        "lowerTail": "lower.tail",
+        "logP": "log.p"
+      },
+      "custom": [
+        "rate"
+      ],
+      "extra": {
+        "x": [
+          "default",
+          "tail",
+          "logTail",
+          "edge",
+          "nonFinite"
+        ]
+      }
+    },
+    "qexp": {
+      "export": "qexp",
+      "factors": [
+        "rate",
+        "lowerTail",
+        "logP",
+        "x"
+      ],
+      "r": {
+        "lowerTail": "lower.tail",
+        "logP": "log.p"
+      },
+      "custom": [
+        "rate"
+      ],
+      "extra": {
+        "x": [
+          "default",
+          "tail",
+          "edge",
+          "out",
+          "nonFinite"
+        ]
+      }
+    },
+    "dlogis": {
+      "export": "dlogis",
+      "factors": [
+        "location",
+        "scale",
+        "log",
+        "x"
+      ],
+      "custom": [
+        "location",
+        "scale"
+      ],
+      "extra": {
+        "x": [
+          "default",
+          "tail",
+          "logTail",
+          "edge",
+          "nonFinite"
+        ]
+      }
+    },
+    "plogis": {
+      "export": "plogis",
+      "factors": [
+        "location",
+        "scale",
+        "lowerTail",
+        "logP",
+        "x"
+      ],
+      "r": {
+        "lowerTail": "lower.tail",
+        "logP": "log.p"
+      },
+      "custom": [
+        "location",
+        "scale"
+      ],
+      "extra": {
+        "x": [
+          "default",
+          "tail",
+          "logTail",
+          "edge",
+          "nonFinite"
+        ]
+      }
+    },
+    "qlogis": {
+      "export": "qlogis",
+      "factors": [
+        "location",
+        "scale",
+        "lowerTail",
+        "logP",
+        "x"
+      ],
+      "r": {
+        "lowerTail": "lower.tail",
+        "logP": "log.p"
+      },
+      "custom": [
+        "location",
+        "scale"
+      ],
+      "extra": {
+        "x": [
+          "default",
+          "tail",
+          "edge",
+          "out",
+          "nonFinite"
+        ]
+      }
+    },
+    "dcauchy": {
+      "export": "dcauchy",
+      "factors": [
+        "location",
+        "scale",
+        "log",
+        "x"
+      ],
+      "custom": [
+        "location",
+        "scale"
+      ],
+      "extra": {
+        "x": [
+          "default",
+          "tail",
+          "logTail",
+          "edge",
+          "nonFinite"
+        ]
+      }
+    },
+    "pcauchy": {
+      "export": "pcauchy",
+      "factors": [
+        "location",
+        "scale",
+        "lowerTail",
+        "logP",
+        "x"
+      ],
+      "r": {
+        "lowerTail": "lower.tail",
+        "logP": "log.p"
+      },
+      "custom": [
+        "location",
+        "scale"
+      ],
+      "extra": {
+        "x": [
+          "default",
+          "tail",
+          "logTail",
+          "edge",
+          "nonFinite"
+        ]
+      }
+    },
+    "qcauchy": {
+      "export": "qcauchy",
+      "factors": [
+        "location",
+        "scale",
+        "lowerTail",
+        "logP",
+        "x"
+      ],
+      "r": {
+        "lowerTail": "lower.tail",
+        "logP": "log.p"
+      },
+      "custom": [
+        "location",
+        "scale"
+      ],
+      "extra": {
+        "x": [
+          "default",
+          "tail",
+          "edge",
+          "out",
+          "nonFinite"
+        ]
+      }
+    },
+    "dweibull": {
+      "export": "dweibull",
+      "factors": [
+        "scale",
+        "log",
+        "x",
+        "shape"
+      ],
+      "custom": [
+        "scale"
+      ],
+      "extra": {
+        "x": [
+          "default",
+          "tail",
+          "logTail",
+          "edge",
+          "nonFinite"
+        ],
+        "shape": [
+          "default",
+          "small",
+          "large",
+          "extreme",
+          "edge",
+          "invalid"
+        ]
+      }
+    },
+    "pweibull": {
+      "export": "pweibull",
+      "factors": [
+        "scale",
+        "lowerTail",
+        "logP",
+        "x",
+        "shape"
+      ],
+      "r": {
+        "lowerTail": "lower.tail",
+        "logP": "log.p"
+      },
+      "custom": [
+        "scale"
+      ],
+      "extra": {
+        "x": [
+          "default",
+          "tail",
+          "logTail",
+          "edge",
+          "nonFinite"
+        ],
+        "shape": [
+          "default",
+          "small",
+          "large",
+          "extreme",
+          "edge",
+          "invalid"
+        ]
+      }
+    },
+    "qweibull": {
+      "export": "qweibull",
+      "factors": [
+        "scale",
+        "lowerTail",
+        "logP",
+        "x",
+        "shape"
+      ],
+      "r": {
+        "lowerTail": "lower.tail",
+        "logP": "log.p"
+      },
+      "custom": [
+        "scale"
+      ],
+      "extra": {
+        "x": [
+          "default",
+          "tail",
+          "edge",
+          "out",
+          "nonFinite"
+        ],
+        "shape": [
+          "default",
+          "small",
+          "large",
+          "extreme",
+          "edge",
+          "invalid"
+        ]
+      }
+    },
+    "dgamma": {
+      "export": "dgamma",
+      "factors": [
+        "rate",
+        "scale",
+        "log",
+        "x",
+        "shape"
+      ],
+      "custom": [
+        "rate",
+        "scale"
+      ],
+      "extra": {
+        "x": [
+          "default",
+          "tail",
+          "logTail",
+          "edge",
+          "nonFinite"
+        ],
+        "shape": [
+          "default",
+          "small",
+          "large",
+          "extreme",
+          "edge",
+          "invalid"
+        ]
+      }
+    },
+    "pgamma": {
+      "export": "pgamma",
+      "factors": [
+        "rate",
+        "scale",
+        "lowerTail",
+        "logP",
+        "x",
+        "shape"
+      ],
+      "r": {
+        "lowerTail": "lower.tail",
+        "logP": "log.p"
+      },
+      "custom": [
+        "rate",
+        "scale"
+      ],
+      "extra": {
+        "x": [
+          "default",
+          "tail",
+          "logTail",
+          "edge",
+          "nonFinite"
+        ],
+        "shape": [
+          "default",
+          "small",
+          "large",
+          "extreme",
+          "edge",
+          "invalid"
+        ]
+      }
+    },
+    "qgamma": {
+      "export": "qgamma",
+      "factors": [
+        "rate",
+        "scale",
+        "lowerTail",
+        "logP",
+        "x",
+        "shape"
+      ],
+      "r": {
+        "lowerTail": "lower.tail",
+        "logP": "log.p"
+      },
+      "custom": [
+        "rate",
+        "scale"
+      ],
+      "extra": {
+        "x": [
+          "default",
+          "tail",
+          "edge",
+          "out",
+          "nonFinite"
+        ],
+        "shape": [
+          "default",
+          "small",
+          "large",
+          "extreme",
+          "edge",
+          "invalid"
+        ]
+      }
+    },
+    "dchisq": {
+      "export": "dchisq",
+      "factors": [
+        "log",
+        "ncp",
+        "x",
+        "df"
+      ],
+      "custom": [
+        "ncp"
+      ],
+      "extra": {
+        "x": [
+          "default",
+          "tail",
+          "logTail",
+          "edge",
+          "nonFinite"
+        ],
+        "df": [
+          "default",
+          "small",
+          "large",
+          "extreme",
+          "edge",
+          "invalid"
+        ]
+      }
+    },
+    "pchisq": {
+      "export": "pchisq",
+      "factors": [
+        "lowerTail",
+        "logP",
+        "ncp",
+        "x",
+        "df"
+      ],
+      "r": {
+        "lowerTail": "lower.tail",
+        "logP": "log.p"
+      },
+      "custom": [
+        "ncp"
+      ],
+      "extra": {
+        "x": [
+          "default",
+          "tail",
+          "logTail",
+          "edge",
+          "nonFinite"
+        ],
+        "df": [
+          "default",
+          "small",
+          "large",
+          "extreme",
+          "edge",
+          "invalid"
+        ]
+      }
+    },
+    "qchisq": {
+      "export": "qchisq",
+      "factors": [
+        "lowerTail",
+        "logP",
+        "ncp",
+        "x",
+        "df"
+      ],
+      "r": {
+        "lowerTail": "lower.tail",
+        "logP": "log.p"
+      },
+      "custom": [
+        "ncp"
+      ],
+      "extra": {
+        "x": [
+          "default",
+          "tail",
+          "edge",
+          "out",
+          "nonFinite"
+        ],
+        "df": [
+          "default",
+          "small",
+          "large",
+          "extreme",
+          "edge",
+          "invalid"
+        ]
+      }
+    },
+    "dt": {
+      "export": "dt",
+      "factors": [
+        "log",
+        "ncp",
+        "x",
+        "df"
+      ],
+      "custom": [
+        "ncp"
+      ],
+      "extra": {
+        "x": [
+          "default",
+          "tail",
+          "logTail",
+          "edge",
+          "nonFinite"
+        ],
+        "df": [
+          "default",
+          "small",
+          "large",
+          "extreme",
+          "edge",
+          "invalid"
+        ]
+      }
+    },
+    "pt": {
+      "export": "pt",
+      "factors": [
+        "lowerTail",
+        "logP",
+        "ncp",
+        "x",
+        "df"
+      ],
+      "r": {
+        "lowerTail": "lower.tail",
+        "logP": "log.p"
+      },
+      "custom": [
+        "ncp"
+      ],
+      "extra": {
+        "x": [
+          "default",
+          "tail",
+          "logTail",
+          "edge",
+          "nonFinite"
+        ],
+        "df": [
+          "default",
+          "small",
+          "large",
+          "extreme",
+          "edge",
+          "invalid"
+        ]
+      }
+    },
+    "qt": {
+      "export": "qt",
+      "factors": [
+        "lowerTail",
+        "logP",
+        "ncp",
+        "x",
+        "df"
+      ],
+      "r": {
+        "lowerTail": "lower.tail",
+        "logP": "log.p"
+      },
+      "custom": [
+        "ncp"
+      ],
+      "extra": {
+        "x": [
+          "default",
+          "tail",
+          "edge",
+          "out",
+          "nonFinite"
+        ],
+        "df": [
+          "default",
+          "small",
+          "large",
+          "extreme",
+          "edge",
+          "invalid"
+        ]
+      }
+    },
+    "df": {
+      "export": "df",
+      "factors": [
+        "log",
+        "ncp",
+        "x",
+        "df1",
+        "df2"
+      ],
+      "custom": [
+        "ncp"
+      ],
+      "extra": {
+        "x": [
+          "default",
+          "tail",
+          "logTail",
+          "edge",
+          "nonFinite"
+        ],
+        "df1": [
+          "default",
+          "small",
+          "large",
+          "extreme",
+          "edge",
+          "invalid"
+        ],
+        "df2": [
+          "default",
+          "small",
+          "large",
+          "extreme",
+          "edge",
+          "invalid"
+        ]
+      }
+    },
+    "pf": {
+      "export": "pf",
+      "factors": [
+        "lowerTail",
+        "logP",
+        "ncp",
+        "x",
+        "df1",
+        "df2"
+      ],
+      "r": {
+        "lowerTail": "lower.tail",
+        "logP": "log.p"
+      },
+      "custom": [
+        "ncp"
+      ],
+      "extra": {
+        "x": [
+          "default",
+          "tail",
+          "logTail",
+          "edge",
+          "nonFinite"
+        ],
+        "df1": [
+          "default",
+          "small",
+          "large",
+          "extreme",
+          "edge",
+          "invalid"
+        ],
+        "df2": [
+          "default",
+          "small",
+          "large",
+          "extreme",
+          "edge",
+          "invalid"
+        ]
+      }
+    },
+    "qf": {
+      "export": "qf",
+      "factors": [
+        "lowerTail",
+        "logP",
+        "ncp",
+        "x",
+        "df1",
+        "df2"
+      ],
+      "r": {
+        "lowerTail": "lower.tail",
+        "logP": "log.p"
+      },
+      "custom": [
+        "ncp"
+      ],
+      "extra": {
+        "x": [
+          "default",
+          "tail",
+          "edge",
+          "out",
+          "nonFinite"
+        ],
+        "df1": [
+          "default",
+          "small",
+          "large",
+          "extreme",
+          "edge",
+          "invalid"
+        ],
+        "df2": [
+          "default",
+          "small",
+          "large",
+          "extreme",
+          "edge",
+          "invalid"
+        ]
+      }
+    },
+    "dbeta": {
+      "export": "dbeta",
+      "factors": [
+        "log",
+        "ncp",
+        "x",
+        "shape1",
+        "shape2"
+      ],
+      "custom": [
+        "ncp"
+      ],
+      "extra": {
+        "x": [
+          "default",
+          "tail",
+          "logTail",
+          "edge",
+          "nonFinite"
+        ],
+        "shape1": [
+          "default",
+          "small",
+          "large",
+          "extreme",
+          "edge",
+          "invalid"
+        ],
+        "shape2": [
+          "default",
+          "small",
+          "large",
+          "extreme",
+          "edge",
+          "invalid"
+        ]
+      }
+    },
+    "pbeta": {
+      "export": "pbeta",
+      "factors": [
+        "lowerTail",
+        "logP",
+        "ncp",
+        "x",
+        "shape1",
+        "shape2"
+      ],
+      "r": {
+        "lowerTail": "lower.tail",
+        "logP": "log.p"
+      },
+      "custom": [
+        "ncp"
+      ],
+      "extra": {
+        "x": [
+          "default",
+          "tail",
+          "logTail",
+          "edge",
+          "nonFinite"
+        ],
+        "shape1": [
+          "default",
+          "small",
+          "large",
+          "extreme",
+          "edge",
+          "invalid"
+        ],
+        "shape2": [
+          "default",
+          "small",
+          "large",
+          "extreme",
+          "edge",
+          "invalid"
+        ]
+      }
+    },
+    "qbeta": {
+      "export": "qbeta",
+      "factors": [
+        "lowerTail",
+        "logP",
+        "ncp",
+        "x",
+        "shape1",
+        "shape2"
+      ],
+      "r": {
+        "lowerTail": "lower.tail",
+        "logP": "log.p"
+      },
+      "custom": [
+        "ncp"
+      ],
+      "extra": {
+        "x": [
+          "default",
+          "tail",
+          "edge",
+          "out",
+          "nonFinite"
+        ],
+        "shape1": [
+          "default",
+          "small",
+          "large",
+          "extreme",
+          "edge",
+          "invalid"
+        ],
+        "shape2": [
+          "default",
+          "small",
+          "large",
+          "extreme",
+          "edge",
+          "invalid"
+        ]
+      }
+    },
+    "dbinom": {
+      "export": "dbinom",
+      "factors": [
+        "log",
+        "x",
+        "size",
+        "prob"
+      ],
+      "extra": {
+        "x": [
+          "default",
+          "tail",
+          "logTail",
+          "edge",
+          "nonFinite",
+          "nonInt"
+        ],
+        "size": [
+          "default",
+          "small",
+          "large",
+          "extreme",
+          "edge",
+          "invalid"
+        ],
+        "prob": [
+          "default",
+          "small",
+          "large",
+          "extreme",
+          "edge",
+          "invalid"
+        ]
+      }
+    },
+    "pbinom": {
+      "export": "pbinom",
+      "factors": [
+        "lowerTail",
+        "logP",
+        "x",
+        "size",
+        "prob"
+      ],
+      "r": {
+        "lowerTail": "lower.tail",
+        "logP": "log.p"
+      },
+      "extra": {
+        "x": [
+          "default",
+          "tail",
+          "logTail",
+          "edge",
+          "nonFinite",
+          "nonInt"
+        ],
+        "size": [
+          "default",
+          "small",
+          "large",
+          "extreme",
+          "edge",
+          "invalid"
+        ],
+        "prob": [
+          "default",
+          "small",
+          "large",
+          "extreme",
+          "edge",
+          "invalid"
+        ]
+      }
+    },
+    "qbinom": {
+      "export": "qbinom",
+      "factors": [
+        "lowerTail",
+        "logP",
+        "x",
+        "size",
+        "prob"
+      ],
+      "r": {
+        "lowerTail": "lower.tail",
+        "logP": "log.p"
+      },
+      "extra": {
+        "x": [
+          "default",
+          "tail",
+          "edge",
+          "out",
+          "nonFinite"
+        ],
+        "size": [
+          "default",
+          "small",
+          "large",
+          "extreme",
+          "edge",
+          "invalid"
+        ],
+        "prob": [
+          "default",
+          "small",
+          "large",
+          "extreme",
+          "edge",
+          "invalid"
+        ]
+      }
+    },
+    "dpois": {
+      "export": "dpois",
+      "factors": [
+        "log",
+        "x",
+        "lambda"
+      ],
+      "extra": {
+        "x": [
+          "default",
+          "tail",
+          "logTail",
+          "edge",
+          "nonFinite",
+          "nonInt"
+        ],
+        "lambda": [
+          "default",
+          "small",
+          "large",
+          "extreme",
+          "edge",
+          "invalid"
+        ]
+      }
+    },
+    "ppois": {
+      "export": "ppois",
+      "factors": [
+        "lowerTail",
+        "logP",
+        "x",
+        "lambda"
+      ],
+      "r": {
+        "lowerTail": "lower.tail",
+        "logP": "log.p"
+      },
+      "extra": {
+        "x": [
+          "default",
+          "tail",
+          "logTail",
+          "edge",
+          "nonFinite",
+          "nonInt"
+        ],
+        "lambda": [
+          "default",
+          "small",
+          "large",
+          "extreme",
+          "edge",
+          "invalid"
+        ]
+      }
+    },
+    "qpois": {
+      "export": "qpois",
+      "factors": [
+        "lowerTail",
+        "logP",
+        "x",
+        "lambda"
+      ],
+      "r": {
+        "lowerTail": "lower.tail",
+        "logP": "log.p"
+      },
+      "extra": {
+        "x": [
+          "default",
+          "tail",
+          "edge",
+          "out",
+          "nonFinite"
+        ],
+        "lambda": [
+          "default",
+          "small",
+          "large",
+          "extreme",
+          "edge",
+          "invalid"
+        ]
+      }
+    },
+    "dgeom": {
+      "export": "dgeom",
+      "factors": [
+        "log",
+        "x",
+        "prob"
+      ],
+      "extra": {
+        "x": [
+          "default",
+          "tail",
+          "logTail",
+          "edge",
+          "nonFinite",
+          "nonInt"
+        ],
+        "prob": [
+          "default",
+          "small",
+          "large",
+          "extreme",
+          "edge",
+          "invalid"
+        ]
+      }
+    },
+    "pgeom": {
+      "export": "pgeom",
+      "factors": [
+        "lowerTail",
+        "logP",
+        "x",
+        "prob"
+      ],
+      "r": {
+        "lowerTail": "lower.tail",
+        "logP": "log.p"
+      },
+      "extra": {
+        "x": [
+          "default",
+          "tail",
+          "logTail",
+          "edge",
+          "nonFinite",
+          "nonInt"
+        ],
+        "prob": [
+          "default",
+          "small",
+          "large",
+          "extreme",
+          "edge",
+          "invalid"
+        ]
+      }
+    },
+    "qgeom": {
+      "export": "qgeom",
+      "factors": [
+        "lowerTail",
+        "logP",
+        "x",
+        "prob"
+      ],
+      "r": {
+        "lowerTail": "lower.tail",
+        "logP": "log.p"
+      },
+      "extra": {
+        "x": [
+          "default",
+          "tail",
+          "edge",
+          "out",
+          "nonFinite"
+        ],
+        "prob": [
+          "default",
+          "small",
+          "large",
+          "extreme",
+          "edge",
+          "invalid"
+        ]
+      }
+    },
+    "dnbinom": {
+      "export": "dnbinom",
+      "factors": [
+        "prob",
+        "mu",
+        "log",
+        "x",
+        "size"
+      ],
+      "custom": [
+        "prob",
+        "mu"
+      ],
+      "extra": {
+        "x": [
+          "default",
+          "tail",
+          "logTail",
+          "edge",
+          "nonFinite",
+          "nonInt"
+        ],
+        "size": [
+          "default",
+          "small",
+          "large",
+          "extreme",
+          "edge",
+          "invalid"
+        ]
+      }
+    },
+    "pnbinom": {
+      "export": "pnbinom",
+      "factors": [
+        "prob",
+        "mu",
+        "lowerTail",
+        "logP",
+        "x",
+        "size"
+      ],
+      "r": {
+        "lowerTail": "lower.tail",
+        "logP": "log.p"
+      },
+      "custom": [
+        "prob",
+        "mu"
+      ],
+      "extra": {
+        "x": [
+          "default",
+          "tail",
+          "logTail",
+          "edge",
+          "nonFinite",
+          "nonInt"
+        ],
+        "size": [
+          "default",
+          "small",
+          "large",
+          "extreme",
+          "edge",
+          "invalid"
+        ]
+      }
+    },
+    "qnbinom": {
+      "export": "qnbinom",
+      "factors": [
+        "prob",
+        "mu",
+        "lowerTail",
+        "logP",
+        "x",
+        "size"
+      ],
+      "r": {
+        "lowerTail": "lower.tail",
+        "logP": "log.p"
+      },
+      "custom": [
+        "prob",
+        "mu"
+      ],
+      "extra": {
+        "x": [
+          "default",
+          "tail",
+          "edge",
+          "out",
+          "nonFinite"
+        ],
+        "size": [
+          "default",
+          "small",
+          "large",
+          "extreme",
+          "edge",
+          "invalid"
+        ]
+      }
+    },
+    "dhyper": {
+      "export": "dhyper",
+      "factors": [
+        "log",
+        "x",
+        "m",
+        "n",
+        "k"
+      ],
+      "extra": {
+        "x": [
+          "default",
+          "tail",
+          "logTail",
+          "edge",
+          "nonFinite",
+          "nonInt"
+        ],
+        "m": [
+          "default",
+          "small",
+          "large",
+          "extreme",
+          "edge",
+          "invalid"
+        ],
+        "n": [
+          "default",
+          "small",
+          "large",
+          "extreme",
+          "edge",
+          "invalid"
+        ],
+        "k": [
+          "default",
+          "small",
+          "large",
+          "extreme",
+          "edge",
+          "invalid"
+        ]
+      }
+    },
+    "phyper": {
+      "export": "phyper",
+      "factors": [
+        "lowerTail",
+        "logP",
+        "x",
+        "m",
+        "n",
+        "k"
+      ],
+      "r": {
+        "lowerTail": "lower.tail",
+        "logP": "log.p"
+      },
+      "extra": {
+        "x": [
+          "default",
+          "tail",
+          "logTail",
+          "edge",
+          "nonFinite",
+          "nonInt"
+        ],
+        "m": [
+          "default",
+          "small",
+          "large",
+          "extreme",
+          "edge",
+          "invalid"
+        ],
+        "n": [
+          "default",
+          "small",
+          "large",
+          "extreme",
+          "edge",
+          "invalid"
+        ],
+        "k": [
+          "default",
+          "small",
+          "large",
+          "extreme",
+          "edge",
+          "invalid"
+        ]
+      }
+    },
+    "qhyper": {
+      "export": "qhyper",
+      "factors": [
+        "lowerTail",
+        "logP",
+        "x",
+        "m",
+        "n",
+        "k"
+      ],
+      "r": {
+        "lowerTail": "lower.tail",
+        "logP": "log.p"
+      },
+      "extra": {
+        "x": [
+          "default",
+          "tail",
+          "edge",
+          "out",
+          "nonFinite"
+        ],
+        "m": [
+          "default",
+          "small",
+          "large",
+          "extreme",
+          "edge",
+          "invalid"
+        ],
+        "n": [
+          "default",
+          "small",
+          "large",
+          "extreme",
+          "edge",
+          "invalid"
+        ],
+        "k": [
+          "default",
+          "small",
+          "large",
+          "extreme",
+          "edge",
+          "invalid"
+        ]
+      }
+    },
+    "dsignrank": {
+      "export": "dsignrank",
+      "factors": [
+        "log",
+        "x",
+        "n"
+      ],
+      "extra": {
+        "x": [
+          "default",
+          "tail",
+          "logTail",
+          "edge",
+          "nonFinite",
+          "nonInt"
+        ],
+        "n": [
+          "default",
+          "small",
+          "large",
+          "extreme",
+          "edge",
+          "invalid"
+        ]
+      }
+    },
+    "psignrank": {
+      "export": "psignrank",
+      "factors": [
+        "lowerTail",
+        "logP",
+        "x",
+        "n"
+      ],
+      "r": {
+        "lowerTail": "lower.tail",
+        "logP": "log.p"
+      },
+      "extra": {
+        "x": [
+          "default",
+          "tail",
+          "logTail",
+          "edge",
+          "nonFinite",
+          "nonInt"
+        ],
+        "n": [
+          "default",
+          "small",
+          "large",
+          "extreme",
+          "edge",
+          "invalid"
+        ]
+      }
+    },
+    "qsignrank": {
+      "export": "qsignrank",
+      "factors": [
+        "lowerTail",
+        "logP",
+        "x",
+        "n"
+      ],
+      "r": {
+        "lowerTail": "lower.tail",
+        "logP": "log.p"
+      },
+      "extra": {
+        "x": [
+          "default",
+          "tail",
+          "edge",
+          "out",
+          "nonFinite"
+        ],
+        "n": [
+          "default",
+          "small",
+          "large",
+          "extreme",
+          "edge",
+          "invalid"
+        ]
+      }
+    },
+    "dwilcox": {
+      "export": "dwilcox",
+      "factors": [
+        "log",
+        "x",
+        "m",
+        "n"
+      ],
+      "extra": {
+        "x": [
+          "default",
+          "tail",
+          "logTail",
+          "edge",
+          "nonFinite",
+          "nonInt"
+        ],
+        "m": [
+          "default",
+          "small",
+          "large",
+          "extreme",
+          "edge",
+          "invalid"
+        ],
+        "n": [
+          "default",
+          "small",
+          "large",
+          "extreme",
+          "edge",
+          "invalid"
+        ]
+      }
+    },
+    "pwilcox": {
+      "export": "pwilcox",
+      "factors": [
+        "lowerTail",
+        "logP",
+        "x",
+        "m",
+        "n"
+      ],
+      "r": {
+        "lowerTail": "lower.tail",
+        "logP": "log.p"
+      },
+      "extra": {
+        "x": [
+          "default",
+          "tail",
+          "logTail",
+          "edge",
+          "nonFinite",
+          "nonInt"
+        ],
+        "m": [
+          "default",
+          "small",
+          "large",
+          "extreme",
+          "edge",
+          "invalid"
+        ],
+        "n": [
+          "default",
+          "small",
+          "large",
+          "extreme",
+          "edge",
+          "invalid"
+        ]
+      }
+    },
+    "qwilcox": {
+      "export": "qwilcox",
+      "factors": [
+        "lowerTail",
+        "logP",
+        "x",
+        "m",
+        "n"
+      ],
+      "r": {
+        "lowerTail": "lower.tail",
+        "logP": "log.p"
+      },
+      "extra": {
+        "x": [
+          "default",
+          "tail",
+          "edge",
+          "out",
+          "nonFinite"
+        ],
+        "m": [
+          "default",
+          "small",
+          "large",
+          "extreme",
+          "edge",
+          "invalid"
+        ],
+        "n": [
+          "default",
+          "small",
+          "large",
+          "extreme",
+          "edge",
+          "invalid"
+        ]
+      }
+    },
+    "ptukey": {
+      "export": "ptukey",
+      "factors": [
+        "nranges",
+        "lowerTail",
+        "logP",
+        "x",
+        "nmeans",
+        "df"
+      ],
+      "r": {
+        "lowerTail": "lower.tail",
+        "logP": "log.p"
+      },
+      "custom": [
+        "nranges"
+      ],
+      "extra": {
+        "x": [
+          "default",
+          "tail",
+          "logTail",
+          "edge",
+          "nonFinite"
+        ],
+        "nmeans": [
+          "default",
+          "small",
+          "large",
+          "extreme",
+          "edge",
+          "invalid"
+        ],
+        "df": [
+          "default",
+          "small",
+          "large",
+          "extreme",
+          "edge",
+          "invalid"
+        ]
+      }
+    },
+    "qtukey": {
+      "export": "qtukey",
+      "factors": [
+        "nranges",
+        "lowerTail",
+        "logP",
+        "x",
+        "nmeans",
+        "df"
+      ],
+      "r": {
+        "lowerTail": "lower.tail",
+        "logP": "log.p"
+      },
+      "custom": [
+        "nranges"
+      ],
+      "extra": {
+        "x": [
+          "default",
+          "tail",
+          "edge",
+          "out",
+          "nonFinite"
+        ],
+        "nmeans": [
+          "default",
+          "small",
+          "large",
+          "extreme",
+          "edge",
+          "invalid"
+        ],
+        "df": [
+          "default",
+          "small",
+          "large",
+          "extreme",
+          "edge",
+          "invalid"
+        ]
+      }
+    }
+  }
+}

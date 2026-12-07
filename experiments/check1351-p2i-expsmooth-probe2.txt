@@ -1,0 +1,11 @@
+n.ahead -1 : error: invalid 'times' argument  
+n.ahead 0 : error: 'ts' object must have one or more observations  
+n.ahead 0.5 : error: 'ts' object must have one or more observations  
+n.ahead 1 : 21.592510912023  
+n.ahead 1.5 : 21.592510912023  
+n.ahead 2.5 : 21.5925109120230 20.0411955150181  
+n.ahead 0 interval : error: 'ts' object must have one or more observations  
+n.ahead 0.5 interval : error: 'ts' object must have one or more observations  
+n.ahead 1.5 interval : 21.5925109120230 24.8721181861085 18.3129036379376  
+case 288 alpha beta gamma SSE : 1.66759507496984e-02 3.91181710706107e-02 0.00000000000000e+00 3.00071476372378e+05  
+case 288 prediction : 24.6467271800862  

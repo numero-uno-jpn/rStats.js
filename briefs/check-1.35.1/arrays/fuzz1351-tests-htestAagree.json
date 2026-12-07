@@ -1,0 +1,114 @@
+{
+  "$comment": "The covering arrays of experiments/fuzz1351-tests-htestAagree.R (1.35.1 P3n, the tests area's group A): irr's kappa2 (weight), kappam.fleiss (exact), kendall (correct) and icc (model, type, unit, r0, conf.level), psych's alpha and partial.r and DescTools' GoodmanKruskalGamma (conf.level) on their options and the input axes (categorical ratings: missing, constant, one subject, 2 to 5 subjects; tables: small, one row, one row of counts). polycor's polychor and polyserial wait for polycor in scripts/r-experiment-check.mjs (not allowed there yet).",
+  "seeds": [
+    1351051,
+    1351052,
+    1351053,
+    1351054,
+    1351055,
+    1351056
+  ],
+  "functions": {
+    "kappa2": {
+      "export": "kappa2",
+      "factors": [
+        "weight",
+        "@na",
+        "@constant",
+        "@single",
+        "@smallN"
+      ]
+    },
+    "kappam.fleiss": {
+      "export": "kappamFleiss",
+      "factors": [
+        "exact",
+        "@na",
+        "@constant",
+        "@single",
+        "@smallN"
+      ]
+    },
+    "kendall": {
+      "export": "kendallW",
+      "factors": [
+        "correct",
+        "@na",
+        "@ties",
+        "@constant",
+        "@single",
+        "@smallN",
+        "@scaleHuge",
+        "@scaleTiny",
+        "@pow2",
+        "@offset",
+        "@outlier"
+      ]
+    },
+    "icc": {
+      "export": "icc",
+      "factors": [
+        "model",
+        "type",
+        "unit",
+        "r0",
+        "confLevel",
+        "@na",
+        "@ties",
+        "@constant",
+        "@single",
+        "@smallN",
+        "@scaleHuge",
+        "@scaleTiny",
+        "@pow2",
+        "@offset",
+        "@outlier"
+      ],
+      "r": {
+        "confLevel": "conf.level"
+      }
+    },
+    "alpha": {
+      "export": "cronbachAlpha",
+      "factors": [
+        "@na",
+        "@ties",
+        "@constant",
+        "@single",
+        "@smallN",
+        "@scaleHuge",
+        "@scaleTiny",
+        "@pow2",
+        "@offset",
+        "@outlier"
+      ]
+    },
+    "partial.r": {
+      "export": "partialR",
+      "factors": [
+        "@na",
+        "@ties",
+        "@constant",
+        "@single",
+        "@smallN",
+        "@scaleHuge",
+        "@scaleTiny",
+        "@pow2",
+        "@offset",
+        "@outlier"
+      ]
+    },
+    "GoodmanKruskalGamma": {
+      "export": "goodmanKruskalGamma",
+      "factors": [
+        "confLevel",
+        "@constant",
+        "@single",
+        "@smallN"
+      ],
+      "r": {
+        "confLevel": "conf.level"
+      }
+    }
+  }
+}

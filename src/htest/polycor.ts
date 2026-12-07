@@ -498,8 +498,9 @@ export function polychor(
   }
   const r = tab.length;
   const c = tab[0]?.length ?? 0;
+  // polycor stops at the rows: a table of fewer than 2 rows and 2 columns has the rows' warning only
   if (r < 2) warnings.push("the table has fewer than 2 rows");
-  if (c < 2) warnings.push("the table has fewer than 2 columns");
+  else if (c < 2) warnings.push("the table has fewer than 2 columns");
   if (r < 2 || c < 2) return reported("polychor", { rho: NaN, warnings });
   const rowCuts = [-Infinity, ...thresholds(tab.map((row) => sum(row))), Infinity];
   const colCuts = [-Infinity, ...thresholds(tab[0]!.map((_, j) => sum(tab.map((row) => row[j]!)))), Infinity];

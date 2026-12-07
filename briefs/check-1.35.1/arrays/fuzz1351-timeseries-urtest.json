@@ -1,0 +1,242 @@
+{
+  "$comment": "The covering arrays of experiments/fuzz1351-timeseries-urtest.R (1.35.1 P2, time series: the tests of tseries and forecast). Extra factors: po.test's cols (2 or 3 series). white.test's seed is custom: a row at the default sets R's seed to the row's own (recorded in the input as rseed, given to rStats.js) so that the random weights can be compared; nsdiffs' and ocsb.test's frequency is that of the ts. largeN: one case per function outside the arrays.",
+  "seeds": [
+    1351001,
+    1351002,
+    1351003
+  ],
+  "functions": {
+    "adf.test": {
+      "export": "adfTest",
+      "factors": [
+        "alternative",
+        "k",
+        "@na",
+        "@ties",
+        "@constant",
+        "@single",
+        "@smallN",
+        "@scaleHuge",
+        "@scaleTiny",
+        "@pow2",
+        "@offset",
+        "@outlier"
+      ]
+    },
+    "kpss.test": {
+      "export": "kpssTest",
+      "factors": [
+        "null",
+        "lshort",
+        "@na",
+        "@ties",
+        "@constant",
+        "@single",
+        "@smallN",
+        "@scaleHuge",
+        "@scaleTiny",
+        "@pow2",
+        "@offset",
+        "@outlier"
+      ]
+    },
+    "pp.test": {
+      "export": "ppTest",
+      "factors": [
+        "alternative",
+        "type",
+        "lshort",
+        "@na",
+        "@ties",
+        "@constant",
+        "@single",
+        "@smallN",
+        "@scaleHuge",
+        "@scaleTiny",
+        "@pow2",
+        "@offset",
+        "@outlier"
+      ]
+    },
+    "po.test": {
+      "export": "poTest",
+      "factors": [
+        "demean",
+        "lshort",
+        "cols",
+        "@na",
+        "@ties",
+        "@constant",
+        "@single",
+        "@smallN",
+        "@scaleHuge",
+        "@scaleTiny",
+        "@pow2",
+        "@offset",
+        "@outlier"
+      ],
+      "extra": {
+        "cols": [
+          "default",
+          "3"
+        ]
+      }
+    },
+    "jarque.bera.test": {
+      "export": "jarqueBeraTest",
+      "factors": [
+        "@na",
+        "@ties",
+        "@constant",
+        "@single",
+        "@smallN",
+        "@scaleHuge",
+        "@scaleTiny",
+        "@pow2",
+        "@offset",
+        "@outlier"
+      ]
+    },
+    "runs.test": {
+      "export": "runsTest",
+      "factors": [
+        "alternative",
+        "@na",
+        "@constant",
+        "@single",
+        "@smallN"
+      ]
+    },
+    "terasvirta.test": {
+      "export": "terasvirtaTest",
+      "factors": [
+        "lag",
+        "type",
+        "scale",
+        "@na",
+        "@ties",
+        "@constant",
+        "@single",
+        "@smallN",
+        "@scaleHuge",
+        "@scaleTiny",
+        "@pow2",
+        "@offset",
+        "@outlier"
+      ]
+    },
+    "white.test": {
+      "export": "whiteTest",
+      "factors": [
+        "lag",
+        "qstar",
+        "q",
+        "range",
+        "type",
+        "scale",
+        "seed",
+        "@na",
+        "@ties",
+        "@constant",
+        "@single",
+        "@smallN",
+        "@scaleHuge",
+        "@scaleTiny",
+        "@pow2",
+        "@offset",
+        "@outlier"
+      ],
+      "custom": [
+        "seed"
+      ]
+    },
+    "ndiffs": {
+      "export": "ndiffs",
+      "factors": [
+        "alpha",
+        "test",
+        "type",
+        "maxD",
+        "@na",
+        "@ties",
+        "@constant",
+        "@single",
+        "@smallN",
+        "@scaleHuge",
+        "@scaleTiny",
+        "@pow2",
+        "@offset",
+        "@outlier"
+      ],
+      "r": {
+        "maxD": "max.d"
+      }
+    },
+    "nsdiffs": {
+      "export": "nsdiffs",
+      "factors": [
+        "frequency",
+        "test",
+        "maxD",
+        "@na",
+        "@ties",
+        "@constant",
+        "@single",
+        "@smallN",
+        "@scaleHuge",
+        "@scaleTiny",
+        "@pow2",
+        "@offset",
+        "@outlier"
+      ],
+      "r": {
+        "maxD": "max.D"
+      },
+      "custom": [
+        "frequency"
+      ]
+    },
+    "ocsb.test": {
+      "export": "ocsbTest",
+      "factors": [
+        "frequency",
+        "maxlag",
+        "lagMethod",
+        "@na",
+        "@ties",
+        "@constant",
+        "@single",
+        "@smallN",
+        "@scaleHuge",
+        "@scaleTiny",
+        "@pow2",
+        "@offset",
+        "@outlier"
+      ],
+      "r": {
+        "lagMethod": "lag.method"
+      },
+      "custom": [
+        "frequency"
+      ]
+    },
+    "dm.test": {
+      "export": "dmTest",
+      "factors": [
+        "alternative",
+        "h",
+        "power",
+        "@na",
+        "@ties",
+        "@constant",
+        "@single",
+        "@smallN",
+        "@scaleHuge",
+        "@scaleTiny",
+        "@pow2",
+        "@offset",
+        "@outlier"
+      ]
+    }
+  }
+}

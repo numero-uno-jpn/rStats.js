@@ -1,0 +1,14 @@
+K2 alloc1 Control 4 B 8 |  
+K2 alloc2 ERROR: invalid argument 'alloc_ratio' 
+K3 alloc1 Control 4 B 8 C 8 |  
+K3 alloc2 Control 4 B 8 C 12 |  
+K3 alloc3 ERROR: invalid argument 'alloc_ratio' 
+B1 strata1 Control 4 B 4 |  
+B1 strata2 ERROR: invalid argument 'strata_ratio' 
+B2 strata1 Control 12 B 12 | block1 8 block2 16 
+B2 strata2 ERROR: invalid argument 'strata_ratio' 
+B3 strata1 Control 20 B 20 | block1 8 block2 16 block3 16 
+B3 strata2 Control 24 B 24 | block1 8 block2 16 block3 24 
+B3 strata3 ERROR: invalid argument 'strata_ratio' 
+power K2 alloc2 ERROR: invalid argument 'alloc_ratio' 
+power B2 strata2 ERROR: invalid argument 'strata_ratio' 

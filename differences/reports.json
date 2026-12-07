@@ -984,17 +984,17 @@
   },
   {
     "id": "R018",
-    "title": "wilcox.test (exact conditional interval with ties, R 4.6): The conditional exact interval",
+    "title": "wilcox.test: exact conditional interval with ties reports conf.level 1 when a limit is the smallest or largest difference",
     "package": "R (stats)",
     "component": "wilcox.test (exact conditional interval with ties, R 4.6)",
     "channel": "r-bugzilla",
-    "url": null,
-    "status": "draft",
+    "url": "https://bugs.r-project.org/show_bug.cgi?id=19404",
+    "status": "sent",
     "reporter": "user",
     "dates": {
       "found": "2026-11-30",
       "drafted": "2026-12-01",
-      "sent": null,
+      "sent": "2026-12-06",
       "lastChecked": "2026-11-30",
       "resolved": null
     },
@@ -1009,7 +1009,7 @@
     "response": "Outside review (https://github.com/numero-uno-jpn/rStats.js/issues/579): round 1 from the documentation only; round 2 read the source (see the comment for R018).",
     "fixedIn": null,
     "followUp": [],
-    "notes": "Candidate from the review of 2026-11-30 (differences/review/2026-11-30-claude.txt); the user asked for an outside LLM's investigation of every one. R-devel r91005 (2026-11-28) gives the classical one-sample interval (D0078: [1.165, 2.37], and -Inf for c(1, 2, 2, 3)); the two-sample end reported with tail 0 (D0079: [-4, Inf] at level 1) is still there. The report is about D0079 only.",
+    "notes": "Drafted by Claude on 2026-12-01 (session 51). 2026-12-06 (session 59): checked first by an outside reader (ChatGPT, words only): no duplicate (PR#19144 and PR#19268 are other matters); the two-sample exact interval came with r89544 (2026-03-05); tail beyond -4 is 1/20. Checked on R 4.6.2 before sending: p 0.05 at mu -4.001 and 0.10 at -4; the upper end (less) and the two-sided interval report 1 too; without ties (3.5) the level is 0.95. The draft line that the one-sample case was corrected in R-devel was not confirmed and left out.",
     "bugReport": {
       "title": "wilcox.test(conf.int = TRUE), two samples, exact with ties: an end at the first or last difference is reported with level 1",
       "to": "R Bugzilla (https://bugs.r-project.org), product R, component Analyses",
@@ -1034,6 +1034,14 @@
         "observedDevelOn": "R Under development (unstable) (2026-11-28 r91005)"
       },
       "versions": {}
+    },
+    "submission": {
+      "on": "2026-12-06",
+      "by": "user",
+      "channel": "r-bugzilla",
+      "ref": "PR#19404",
+      "url": "https://bugs.r-project.org/show_bug.cgi?id=19404",
+      "text": "differences/reports/sent/R018-2026-12-06.md"
     }
   },
   {
@@ -1117,17 +1125,17 @@
   },
   {
     "id": "R021",
-    "title": "glm.fit (step control): An IRLS step that increases the deviance is accepted and the fit reports convergence at coeffici",
+    "title": "binomial glm with large prior weights reports converged = TRUE at coefficients of 1e15 (no separation): the default start depends on the weights",
     "package": "R (stats)",
     "component": "glm.fit (step control)",
     "channel": "r-bugzilla",
-    "url": null,
-    "status": "draft",
+    "url": "https://bugs.r-project.org/show_bug.cgi?id=19403",
+    "status": "sent",
     "reporter": "user",
     "dates": {
       "found": "2026-11-30",
       "drafted": "2026-12-01",
-      "sent": null,
+      "sent": "2026-12-06",
       "lastChecked": "2026-11-30",
       "resolved": null
     },
@@ -1142,7 +1150,7 @@
     "response": "Outside review (https://github.com/numero-uno-jpn/rStats.js/issues/579): round 1 from the documentation only; round 2 read the source (see the comment for R021).",
     "fixedIn": null,
     "followUp": [],
-    "notes": "Candidate from the review of 2026-11-30 (differences/review/2026-11-30-claude.txt); the user asked for an outside LLM's investigation of every one. Still there in R-devel r91005 (2026-11-28; experiments/rdevel579.R).",
+    "notes": "Drafted by Claude on 2026-12-01 (session 51). 2026-12-06 (session 59): checked first by an outside reader (ChatGPT, words only): no bugzilla duplicate found; related R-devel threads July 2017 (Wrongly converging glm()) and August 2020 (converged TRUE with residual deviance above null), no change; glm2 (Marschner 2011) never adopted. New finding on R 4.6.2 before sending: the default start depends on the weights (mustart = (1000 y + 0.5)/1001 gives the same bad fit; mustart 0.5 or (y + 0.5)/2 converges to the MLE with weights 1000); weights 1 to 100 fine, 300 fails. Sent with that.",
     "bugReport": {
       "title": "glm.fit accepts an IRLS step that increases the deviance and reports convergence at coefficients of 1e15",
       "to": "R Bugzilla (https://bugs.r-project.org), product R, component Models",
@@ -1167,6 +1175,14 @@
         "observedDevelOn": "R Under development (unstable) (2026-11-28 r91005)"
       },
       "versions": {}
+    },
+    "submission": {
+      "on": "2026-12-06",
+      "by": "user",
+      "channel": "r-bugzilla",
+      "ref": "PR#19403",
+      "url": "https://bugs.r-project.org/show_bug.cgi?id=19403",
+      "text": "differences/reports/sent/R021-2026-12-06.md"
     }
   },
   {
@@ -2492,17 +2508,17 @@
   },
   {
     "id": "R049",
-    "title": "runmed(na.action = \"na.omit\") returns shifted values and uninitialised memory",
+    "title": "runmed(na.action = \"na.omit\"): the end rule is applied after the NAs are put back (the uninitialised value was PR#19300, fixed in r90890)",
     "package": "R (stats)",
     "component": "runmed(na.action = \"na.omit\")",
     "channel": "r-bugzilla",
-    "url": null,
-    "status": "draft",
+    "url": "https://bugs.r-project.org/show_bug.cgi?id=19300",
+    "status": "sent",
     "reporter": "user",
     "dates": {
       "found": "2026-12-01",
       "drafted": "2026-12-01",
-      "sent": null,
+      "sent": "2026-12-06",
       "lastChecked": null,
       "resolved": null
     },
@@ -2511,11 +2527,11 @@
     "entries": [
       "D0908"
     ],
-    "summary": "The help page says na.action = \"na.omit\" gives runmed(x[!is.na(x)], k, ...); R 4.6.2 returns a vector of the length of x with shifted, wrong values and an uninitialised first element",
+    "summary": "R 4.6.2 returned shifted values and an uninitialised first value (reported by others as PR#19300 and fixed in R-devel r90890, 2026-11-14, Martin Maechler, patch by Adam Berkes). What remains in R-devel: the end rule sees the NA because it is applied after the NAs are put back (runmed(c(1, 5, NA, 2, 8, 3, 9), 3, na.action = \"na.omit\") gives 1.5 2 NA 5 3 8 9 where the documented runmed(x[!is.na(x)]) gives 1 2 NA 5 3 8 9; smoothEnds(c(1, 2, NA, 5, 3, 8, 9), 3) gives that 1.5). Sent as a comment on PR#19300, not a new bug.",
     "response": "",
     "fixedIn": null,
     "followUp": [],
-    "notes": "Drafted by Claude on 2026-12-01 (session 51) at the user's request; found from R's outputs only (clean room). Check R-devel before sending. Still wrong in R-devel r91005, but differently (the first value): mention both in the report.",
+    "notes": "Drafted by Claude on 2026-12-01 (session 51). 2026-12-06 (session 59): an outside reader (ChatGPT, words only) found PR#19300 and r90890; checked by the commit message and NEWS of r90890 (GitHub mirror 14f32419, not its code) and by smoothEnds on R 4.6.2 (the same 1.5 2 NA 5 3 8 9 as R-devel r91005). The user added the comment on PR#19300 on 2026-12-06.",
     "bugReport": {
       "title": "runmed(na.action = \"na.omit\") returns shifted values and uninitialised memory",
       "to": "R Bugzilla (https://bugs.r-project.org), product R, component Analyses",
@@ -2539,6 +2555,14 @@
         "observedDevelOn": "R Under development (unstable) (2026-11-28 r91005)"
       },
       "versions": {}
+    },
+    "submission": {
+      "on": "2026-12-06",
+      "by": "user",
+      "channel": "r-bugzilla",
+      "ref": "PR#19300 (comment)",
+      "url": "https://bugs.r-project.org/show_bug.cgi?id=19300",
+      "text": "differences/reports/sent/R049-2026-12-06.md"
     }
   },
   {
@@ -2905,13 +2929,13 @@
     "package": "R (stats)",
     "component": "ARMAacf (lag.max = 0, pacf; stationarity)",
     "channel": "r-bugzilla",
-    "url": null,
-    "status": "draft",
+    "url": "https://bugs.r-project.org/show_bug.cgi?id=19400",
+    "status": "sent",
     "reporter": "user",
     "dates": {
       "found": "2026-12-01",
       "drafted": "2026-12-01",
-      "sent": null,
+      "sent": "2026-12-06",
       "lastChecked": null,
       "resolved": null
     },
@@ -2924,7 +2948,7 @@
     "response": "",
     "fixedIn": null,
     "followUp": [],
-    "notes": "Drafted by Claude on 2026-12-01 (session 51) at the user's request; found from R's outputs only (clean room). Check R-devel before sending.",
+    "notes": "Drafted by Claude on 2026-12-01 (session 51); found from R outputs only (clean room). Sent 2026-12-06 (session 59) without the stationarity part of the draft (ARMAacf(1.1) above 1: likely answered as documented behaviour); the segfault re-checked on R 4.6.2 aarch64 that day (x86_64 emulation hangs).",
     "bugReport": {
       "title": "ARMAacf(0.8, lag.max = 0, pacf = TRUE) crashes R (segfault); lag.max = 0 gives two values",
       "to": "R Bugzilla (https://bugs.r-project.org), product R, component Analyses",
@@ -2949,6 +2973,14 @@
         "observedDevelOn": "R Under development (unstable) (2026-11-28 r91005)"
       },
       "versions": {}
+    },
+    "submission": {
+      "on": "2026-12-06",
+      "by": "user",
+      "channel": "r-bugzilla",
+      "ref": "PR#19400",
+      "url": "https://bugs.r-project.org/show_bug.cgi?id=19400",
+      "text": "differences/reports/sent/R057-2026-12-06.md"
     }
   },
   {
@@ -3450,5 +3482,117 @@
     "fixedIn": null,
     "followUp": [],
     "notes": "Candidate from the 1.35.0 work on bootTTOST (briefs/features-1.35/boottost-done.ja.md 2 and 8; experiments/feat135-boottost-log.md 1, 3, 5, 7). The mechanism was described by an outside reader of TOSTER's source (experiments/feat135-boottost-chatgpt-answer.md) and checked on R's output; that it is an error is our judgement (location invariance; the vignette's reference), not the reader's. No text drafted yet: the user decides whether to send it (another LLM writes the text); then report draft and report repro."
+  },
+  {
+    "id": "R068",
+    "title": "kmeans(algorithm = \"MacQueen\") corrupts R's memory when squared distances overflow",
+    "package": "R (stats)",
+    "component": "kmeans(algorithm = \"MacQueen\") with overflowing squared distances",
+    "channel": "r-bugzilla",
+    "url": "https://bugs.r-project.org/show_bug.cgi?id=19401",
+    "status": "sent",
+    "reporter": "user",
+    "dates": {
+      "found": "2026-12-04",
+      "drafted": null,
+      "sent": "2026-12-06",
+      "lastChecked": null,
+      "resolved": null
+    },
+    "drafts": [],
+    "reproductions": [],
+    "entries": [
+      "D1199"
+    ],
+    "summary": "kmeans with algorithm MacQueen on data whose squared distances overflow to Inf (values near 1e294) damages the result list of the compiled code (Z$iter is not atomic) or later the heap (gc: unknown SEXP type); the same data times 1e150 clusters normally",
+    "response": "",
+    "fixedIn": null,
+    "followUp": [],
+    "notes": "Found 2026-12-04 (1.35.1 P2e, NEW-mv-8; experiments/check1351-p2e-kmeans-macqueen1.R and .txt); the explicit 16-row reproduction made and checked on R 4.6.2 aarch64 and x86_64 on 2026-12-06 (session 59); not checked on R-devel (no image at hand). Clean room: from outputs only.",
+    "bugReport": {
+      "title": "kmeans(algorithm = \"MacQueen\") corrupts R's memory when squared distances overflow",
+      "to": "R Bugzilla (https://bugs.r-project.org), product R, component Analyses",
+      "body": "kmeans() with algorithm = \"MacQueen\" on data whose squared distances overflow to Inf (values around 1e294) corrupts R memory: the result list of the compiled code is already damaged when kmeans() reads it (Z$iter), or the heap is (gc: unknown SEXP type).",
+      "environment": [
+        "aarch64 and x86_64 Linux (Docker images, R 4.6.2)"
+      ],
+      "analysis": "From the outputs only.",
+      "suggestion": "An error or warning for non-finite distances, or computing on rescaled data.",
+      "severity": "high",
+      "evidence": [
+        "experiments/check1351-p2e-kmeans-macqueen1.R",
+        "experiments/check1351-p2e-kmeans-macqueen1.txt"
+      ],
+      "reproduction": {
+        "code": "x <- cbind(c(14, 10, 16, 12, 6, 14, 8, 8, 12, 12, 12, 8, 558.78, 14, 10, 6),\n           c(12, 14, 6, 12, 12, 14, 12, 10, 16, 8, 12, 14, 408.52, 8, 14, 10)) * 1e294\nr <- kmeans(x, centers = x[c(5, 14), ], algorithm = \"MacQueen\")",
+        "observed": "Error in Z$iter > iter.max :\n  comparison (>) is possible only for atomic and list types\nCalls: kmeans -> do_one\nIn addition: Warning message:\nempty cluster: try a better set of initial centers",
+        "expected": "No memory corruption.",
+        "observedOn": "R version 4.6.2 (2026-10-29)"
+      }
+    },
+    "submission": {
+      "on": "2026-12-06",
+      "by": "user",
+      "channel": "r-bugzilla",
+      "ref": "PR#19401",
+      "url": "https://bugs.r-project.org/show_bug.cgi?id=19401",
+      "text": "differences/reports/sent/R068-2026-12-06.md"
+    }
+  },
+  {
+    "id": "R069",
+    "title": "splines: predict() of a periodicSpline with deriv = -1 crashes R",
+    "package": "R (splines)",
+    "component": "predict of a pbSpline (periodicSpline) with deriv = -1",
+    "channel": "r-bugzilla",
+    "url": "https://bugs.r-project.org/show_bug.cgi?id=19402",
+    "status": "sent",
+    "reporter": "user",
+    "dates": {
+      "found": "2026-12-04",
+      "drafted": null,
+      "sent": "2026-12-06",
+      "lastChecked": null,
+      "resolved": null
+    },
+    "drafts": [],
+    "reproductions": [],
+    "entries": [
+      "D1224"
+    ],
+    "summary": "predict() on a periodic interpolation spline (pbSpline) with deriv = -1 crashes R (segfault on aarch64; C stack overflow on x86_64; hangs under emulation); the other spline classes give the error 'deriv' must be between 0 and 3",
+    "response": "",
+    "fixedIn": null,
+    "followUp": [],
+    "notes": "Found 2026-12-04 (1.35.1 P2g, experiments/check1351-p2g-splinederiv1.R and .txt); re-checked on R 4.6.2 aarch64 on 2026-12-06 (session 59). Related but distinct: PR#19190 (stats::predict.smooth.spline with a negative deriv). Sent without a mention of PR#19190. Clean room: from outputs only.",
+    "bugReport": {
+      "title": "splines: predict() of a periodicSpline with deriv = -1 crashes R",
+      "to": "R Bugzilla (https://bugs.r-project.org), product R, component Add-ons",
+      "body": "predict() on a periodic interpolation spline (pbSpline) with deriv = -1 crashes R (segfault on aarch64; C stack overflow on x86_64; hangs under emulation); the other spline classes give the error 'deriv' must be between 0 and 3",
+      "environment": [
+        "aarch64 and x86_64 Linux (Docker images, R 4.6.2)"
+      ],
+      "analysis": "From the outputs only.",
+      "suggestion": "The same check as the other classes.",
+      "severity": "high",
+      "evidence": [
+        "experiments/check1351-p2g-splinederiv1.R",
+        "experiments/check1351-p2g-splinederiv1.txt"
+      ],
+      "reproduction": {
+        "code": "library(splines)\nx <- c(0.3, 1.1, 2.0, 2.9, 3.8, 4.4, 5.6)\ny <- c(1.2, 0.4, -0.3, 0.8, 1.5, -1.0, 0.2)\npredict(periodicSpline(x, y, period = 2 * pi), 1, deriv = -1)",
+        "observed": " *** caught segfault ***\naddress 0xb30546400000, cause 'memory not mapped'",
+        "expected": "The error 'deriv' must be between 0 and 3",
+        "observedOn": "R version 4.6.2 (2026-10-29)"
+      }
+    },
+    "submission": {
+      "on": "2026-12-06",
+      "by": "user",
+      "channel": "r-bugzilla",
+      "ref": "PR#19402",
+      "url": "https://bugs.r-project.org/show_bug.cgi?id=19402",
+      "text": "differences/reports/sent/R069-2026-12-06.md"
+    }
   }
 ]

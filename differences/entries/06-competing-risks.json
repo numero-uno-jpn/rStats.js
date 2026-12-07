@@ -541,6 +541,156 @@
         "topic:missing",
         "topic:output"
       ]
+    },
+    {
+      "id": "D1358",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Competing risks",
+          "`cuminc`, Gray's test and `crr`"
+        ],
+        "ja": [
+          "競合リスク",
+          "`cuminc`、Gray 検定、`crr`"
+        ]
+      },
+      "version": "1.35.1",
+      "text": {
+        "en": "- **Gray's test with rho below 0 where a cumulative incidence reaches 1** (`cuminc`, 1.35.1): the weight (1 − F)^rho is infinite and R stops (\"NA/NaN/Inf in foreign function call\"); rStats.js gives the test.",
+        "ja": "- **累積発生率が 1 に達するときの rho が 0 未満の Gray の検定** (`cuminc`, 1.35.1): 重み (1 − F)^rho は無限大になり、R は停止します (\"NA/NaN/Inf in foreign function call\")。rStats.js は検定を返します。"
+      },
+      "functions": [
+        "cuminc"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-fails",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/fuzz1351-tests-Csurv.json"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-06"
+      },
+      "notes": "",
+      "tags": [
+        "area:survival-analysis",
+        "pkg:base-r",
+        "topic:cancellation",
+        "topic:weights"
+      ]
+    },
+    {
+      "id": "D1359",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Competing risks",
+          "`cuminc`, Gray's test and `crr`"
+        ],
+        "ja": [
+          "競合リスク",
+          "`cuminc`、Gray 検定、`crr`"
+        ]
+      },
+      "version": "1.35.1",
+      "text": {
+        "en": "- **crr on times of 0 or within rounding error of each other** (`crr`, 1.35.1): with times of 0 R's crr gives a fit of its own (and warns \"collapsing to unique 'x' values\" when 0 is a failure time and others are tied), unlike its fits with the zeros at 0.001 or 1e-9, which agree with rStats.js's (0 is any time before the first positive one); where every time is within rounding error of the others R stops (\"missing value where TRUE/FALSE needed\"), rStats.js fits the times as they are.",
+        "ja": "- **時刻が 0、または丸め誤差の範囲で互いに近い場合の crr** (`crr`, 1.35.1): 時刻が 0 のとき、R の crr は独自の当てはめを返し (0 が失敗の時刻で、ほかが同順位のときは \"collapsing to unique 'x' values\" と警告)、0 を 0.001 または 1e-9 にした当てはめは rStats.js と一致します (0 は最初の正の時刻より前の任意の時刻です)。すべての時刻が互いに丸め誤差の範囲内にあるとき、R は停止しますが (\"missing value where TRUE/FALSE needed\")、rStats.js は時刻をそのまま当てはめます。"
+      },
+      "functions": [
+        "crr"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-fails",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/check1351-p3w-crr2.txt"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-06"
+      },
+      "notes": "",
+      "tags": [
+        "area:survival-analysis",
+        "pkg:base-r",
+        "topic:missing",
+        "topic:ties"
+      ]
+    },
+    {
+      "id": "D1369",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Competing risks",
+          "`cuminc`, Gray's test and `crr`"
+        ],
+        "ja": [
+          "競合リスク",
+          "`cuminc`、Gray 検定、`crr`"
+        ]
+      },
+      "version": "1.35.1",
+      "text": {
+        "en": "- **cmprsk's crr on small samples with cengroup** (`crr`, 1.35.1): cmprsk stops (\"missing value where TRUE/FALSE needed\": cencode 2, failcode 2, maxiter 2); rStats.js fits.",
+        "ja": "- **小標本で cengroup を使う cmprsk の crr** (`crr`, 1.35.1): cmprsk は停止します (\"missing value where TRUE/FALSE needed\": cencode 2、failcode 2、maxiter 2)。rStats.js は当てはめます。"
+      },
+      "functions": [
+        "crr"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-fails",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/fuzz1351-tests-surv.json"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-06"
+      },
+      "notes": "",
+      "tags": [
+        "area:survival-analysis",
+        "pkg:cmprsk",
+        "topic:convergence",
+        "topic:missing"
+      ]
     }
   ]
 }

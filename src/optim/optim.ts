@@ -5,7 +5,7 @@
 // theorems for a class of simulated annealing algorithms on R^d", J. Appl. Probab. 29 (1992) 885-895) with R's random
 // numbers; Brent is optimize(). Written for rStats.js from the specification (no R code was read or used).
 
-import { optimize } from "../numerics/integrate.js";
+import { optimizeWarned } from "../numerics/integrate.js";
 import { ldexp, ldexpWide } from "../internal/summary.js";
 import { normRand, unifRand } from "../random/rng.js";
 import { lbfgsb } from "./lbfgsb.js";
@@ -74,7 +74,10 @@ export interface OptimControl {
  * @category Numerical methods
  */
 export interface OptimOptions {
-  /** Gradient of fn (numerical by central differences when omitted) */
+  /**
+   * Gradient of fn (numerical by central differences when omitted). For `"SANN"`, as in R, the function that makes the
+   * next candidate point from the current one (gr(par) is the candidate; without it a Gaussian step).
+   */
   gr?: (par: number[]) => number[];
   /** Default `"Nelder-Mead"` */
   method?: OptimMethod;
@@ -163,6 +166,15 @@ class Scaled {
   f(p: readonly number[]): number {
     finitePar(p);
     return this.fn(this.unscale(p)) / this.fnscale;
+  }
+
+  /**
+   * SANN's candidate from gr, R's candidate generator when gr is given (?optim): gr of the unscaled point, scaled back;
+   * undefined without gr (experiments/check1351-p2e-sann-gr1)
+   */
+  candidate(p: readonly number[]): number[] | undefined {
+    if (this.gr === undefined) return undefined;
+    return Array.from(this.gr(this.unscale(p)), (v, i) => v / this.parscale[i]!);
   }
 
   /** Gradient in the scaled parameters; numerical steps are cut at the bounds when given (L-BFGS-B) */
@@ -548,7 +560,10 @@ function conjugateGradients(s: Scaled, start: readonly number[], type: number, a
   return { par: from.slice(), value: best, fnEvals, gradEvals, code: 0 };
 }
 
-/** Simulated annealing with Gaussian candidates (Bélisle 1992; R's default candidate generator) */
+/**
+ * Simulated annealing with Gaussian candidates (Bélisle 1992; R's default candidate generator), or with gr as the
+ * candidate generator when it is given (R's SANN: gr(par) is the next candidate, and no normal deviates are drawn)
+ */
 function annealing(s: Scaled, start: readonly number[], maxit: number, perTemperature: number, startTemperature: number): MethodResult {
   let current = start.slice();
   if (maxit <= 0) return { par: current, value: s.f(current), fnEvals: 0, gradEvals: NaN, code: 0 };
@@ -560,7 +575,7 @@ function annealing(s: Scaled, start: readonly number[], maxit: number, perTemper
   while (evals < maxit) {
     const temperature = startTemperature / Math.log(evals + E_MINUS_1);
     for (let k = 0; k < perTemperature && evals < maxit; k++) {
-      const candidate = current.map((v) => v + spread * temperature * normRand());
+      const candidate = s.candidate(current) ?? current.map((v) => v + spread * temperature * normRand());
       const candidateValue = orHuge(s.f(candidate));
       const rise = candidateValue - currentValue;
       if (rise <= 0 || unifRand() < Math.exp(-rise / temperature)) {
@@ -602,11 +617,18 @@ function hessianOf(s: Scaled, par: readonly number[]): number[][] {
   for (let i = 0; i < n; i++) {
     const step = ndeps[i]! / parscale[i]!;
     const centre = p[i]!;
+    // the lower point is the upper one less 2 step (not centre - step): R's bits, which matter where the points round
+    // (a coordinate near 1e8 with parscale 2.92: H44 0.3947 as R, against -287.9 from centre - step;
+    // experiments/check1351-p2e-optimhess2)
+    // R's bits (experiments/check1351-p2e-optimhess2, every hessian of fuzz1351-numerics-optim): the lower point is the
+    // upper one less 2 step, and the coordinate is then put back by adding step (not reset to centre), so that its
+    // rounding carries into the later rows. Where the points round (a coordinate near 1e8 with parscale 2.92) this
+    // matters: H44 0.3947 as R, against -287.9 from centre +- step
     p[i] = centre + step;
     const gradUp = s.g(p);
-    p[i] = centre - step;
+    p[i] = p[i]! - 2 * step;
     const gradDown = s.g(p);
-    p[i] = centre;
+    p[i] = p[i]! + step;
     for (let j = 0; j < n; j++) {
       const num = fnscale * (gradUp[j]! - gradDown[j]!);
       const den = 2 * step * parscale[i]! * parscale[j]!;
@@ -715,7 +737,9 @@ export function optim(par: readonly number[], fn: (par: number[]) => number, opt
     case "Brent": {
       if (n !== 1) throw new RangeError('method = "Brent" is only available for one-dimensional optimization');
       if (!Number.isFinite(lower[0]!) || !Number.isFinite(upper[0]!)) throw new RangeError("'lower' and 'upper' must be finite values");
-      const r = optimize((x) => fn([x]) / fnscale, lower[0]!, upper[0]!, { tol: reltol });
+      // optimize's warnings (a value not finite) are optim's, as in R (1.35.1, fuzz1351-numerics-optim: fnscale 0)
+      const r = optimizeWarned((x) => fn([x]) / fnscale, lower[0]!, upper[0]!, { tol: reltol });
+      for (const w of r.warnings) if (!warnings.includes(w)) warnings.push(w);
       run = { par: [r.optimum], value: r.objective, fnEvals: NaN, gradEvals: NaN, code: 0 };
       // par is not scaled for Brent
       const result: OptimResult = { par: run.par, value: run.value * fnscale, counts: [NaN, NaN], convergence: 0, message: null, warnings };

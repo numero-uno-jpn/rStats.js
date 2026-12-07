@@ -1,0 +1,120 @@
+## cub 1.317 eps 1e-10 
+
+ first order approximations 
+              [,1]
+[1,] 1.3170000e-20
+[2,] 3.2925000e-21
+[3,] 8.2312500e-22
+[4,] 2.0578125e-22
+
+ Richarson improvement group No.  1 
+     [,1]
+[1,]    0
+[2,]    0
+[3,]    0
+
+ Richarson improvement group No.  2 
+     [,1]
+[1,]    0
+[2,]    0
+result 0 
+## lin 1e-17 eps 1e-4 
+
+ first order approximations 
+      [,1]
+[1,] 1e-17
+[2,] 1e-17
+[3,] 1e-17
+[4,] 1e-17
+
+ Richarson improvement group No.  1 
+      [,1]
+[1,] 1e-17
+[2,] 1e-17
+[3,] 1e-17
+
+ Richarson improvement group No.  2 
+      [,1]
+[1,] 1e-17
+[2,] 1e-17
+result 1.0000000000000001e-17 
+## lin 1e-25 eps 1e-4 
+
+ first order approximations 
+      [,1]
+[1,] 1e-25
+[2,] 1e-25
+[3,] 1e-25
+[4,] 1e-25
+
+ Richarson improvement group No.  1 
+      [,1]
+[1,] 1e-25
+[2,] 1e-25
+[3,] 1e-25
+
+ Richarson improvement group No.  2 
+      [,1]
+[1,] 1e-25
+[2,] 1e-25
+result 1e-25 
+## cub 1e-13 eps 1e-4 
+
+ first order approximations 
+           [,1]
+[1,] 1.0000e-21
+[2,] 2.5000e-22
+[3,] 6.2500e-23
+[4,] 1.5625e-23
+
+ Richarson improvement group No.  1 
+     [,1]
+[1,]    0
+[2,]    0
+[3,]    0
+
+ Richarson improvement group No.  2 
+     [,1]
+[1,]    0
+[2,]    0
+result 0 
+## cub 4.4e-12 eps 1e-4 
+
+ first order approximations 
+          [,1]
+[1,] 4.400e-20
+[2,] 1.100e-20
+[3,] 2.750e-21
+[4,] 6.875e-22
+
+ Richarson improvement group No.  1 
+     [,1]
+[1,]    0
+[2,]    0
+[3,]    0
+
+ Richarson improvement group No.  2 
+     [,1]
+[1,]    0
+[2,]    0
+result 0 
+## cub 1 eps 1e-4 
+
+ first order approximations 
+           [,1]
+[1,] 1.0000e-08
+[2,] 2.5000e-09
+[3,] 6.2500e-10
+[4,] 1.5625e-10
+
+ Richarson improvement group No.  1 
+     [,1]
+[1,]    0
+[2,]    0
+[3,]    0
+
+ Richarson improvement group No.  2 
+     [,1]
+[1,]    0
+[2,]    0
+result 0 

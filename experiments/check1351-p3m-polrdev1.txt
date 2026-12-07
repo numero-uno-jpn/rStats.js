@@ -1,0 +1,6 @@
+# polr #383 of seed 1351010 (fuzz1351-regression-ordinal): the deviance at R's and rStats.js's estimates in 60 digits
+# uv run --with mpmath python3 experiments/check1351-p3m-polrdev1.py (from the repository root)
+R 1822.172755067529814
+J 1822.1727545182657535
+J-R -5.4926e-7
+R's reported deviance: 1822.1727480659526; rStats.js's: 1822.1727545182655

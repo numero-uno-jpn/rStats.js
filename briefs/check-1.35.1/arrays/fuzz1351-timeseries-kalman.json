@@ -1,0 +1,41 @@
+{
+  "$comment": "The covering arrays of experiments/fuzz1351-timeseries-kalman.R (1.35.1 P2, time series: the Kalman functions and structural models). The series is 20 plus an AR(1) filter of a sample (coefficient 0.5 or 0.9), plus a seasonal wave at a frequency of 2 or more, 20 to 60 values unless the row asks for one or 2 to 5 values, rounded to 3 digits, with the row's axes; the frequency is the ts'. The Kalman functions take the model of the extra factor model: a local level (default; a = 20, P = Pn = 2, V = 0.3), a local linear trend (a = (20, 0), P = Pn = I, V = diag(0.1, 0.01)), makeARIMA(0.6, 0.3, ) (arma) or makeARIMA(0.6, , 1) (arima110), with h at its level (-1, 0, 0.5, 2) and phi, theta and Delta kept (the makeARIMA models) or added (0.5, 0.3, 1 for the hand-made ones) at their levels given, removed at default; the series is centred (minus 20) for the makeARIMA models. KalmanForecast's n.ahead is the extra factor nAhead (default 3, else 0 or 10). T, Z, V, a, P and Pn are always given (the model's). StructTS's init and fixed are of the type's length (init 1 each, fixed the first variance at 0.5); optim.control's levels are optim's (numerics). tsSmooth takes StructTS of the type of the extra factor type (default level) at the frequency of the extra factor frequency (default 1, else 4 for BSM).",
+  "seeds": [1351001, 1351002, 1351003],
+  "functions": {
+    "KalmanLike": {
+      "export": "kalmanLike",
+      "factors": ["T", "Z", "h", "V", "a", "P", "Pn", "phi", "theta", "Delta", "nit", "update", "model", "@na", "@ties", "@constant", "@single", "@smallN", "@scaleHuge", "@scaleTiny", "@pow2", "@offset", "@outlier"],
+      "custom": ["T", "Z", "h", "V", "a", "P", "Pn", "phi", "theta", "Delta", "nit"],
+      "extra": {"model": ["default", "trend", "arma", "arima110"]}
+    },
+    "KalmanRun": {
+      "export": "kalmanRun",
+      "factors": ["T", "Z", "h", "V", "a", "P", "Pn", "phi", "theta", "Delta", "nit", "update", "model", "@na", "@ties", "@constant", "@single", "@smallN", "@scaleHuge", "@scaleTiny", "@pow2", "@offset", "@outlier"],
+      "custom": ["T", "Z", "h", "V", "a", "P", "Pn", "phi", "theta", "Delta", "nit"],
+      "extra": {"model": ["default", "trend", "arma", "arima110"]}
+    },
+    "KalmanSmooth": {
+      "export": "kalmanSmooth",
+      "factors": ["T", "Z", "h", "V", "a", "P", "Pn", "phi", "theta", "Delta", "nit", "model", "@na", "@ties", "@constant", "@single", "@smallN", "@scaleHuge", "@scaleTiny", "@pow2", "@offset", "@outlier"],
+      "custom": ["T", "Z", "h", "V", "a", "P", "Pn", "phi", "theta", "Delta", "nit"],
+      "extra": {"model": ["default", "trend", "arma", "arima110"]}
+    },
+    "KalmanForecast": {
+      "export": "kalmanForecast",
+      "factors": ["T", "Z", "h", "V", "a", "P", "Pn", "phi", "theta", "Delta", "update", "model", "nAhead"],
+      "custom": ["T", "Z", "h", "V", "a", "P", "Pn", "phi", "theta", "Delta"],
+      "extra": {"model": ["default", "trend", "arma", "arima110"], "nAhead": ["default", "0", "10"]}
+    },
+    "StructTS": {
+      "export": "structTS",
+      "factors": ["type", "frequency", "init", "fixed", "optimControl.maxit", "optimControl.reltol", "optimControl.abstol", "optimControl.parscale", "optimControl.fnscale", "optimControl.ndeps", "optimControl.alpha", "optimControl.beta", "optimControl.gamma", "optimControl.type", "optimControl.lmm", "optimControl.factr", "optimControl.pgtol", "optimControl.temp", "optimControl.tmax", "@na", "@ties", "@constant", "@single", "@smallN", "@scaleHuge", "@scaleTiny", "@pow2", "@offset", "@outlier"],
+      "custom": ["frequency", "init", "fixed", "optimControl.parscale", "optimControl.ndeps"],
+      "r": {"optimControl.maxit": "optim.control.maxit", "optimControl.reltol": "optim.control.reltol", "optimControl.abstol": "optim.control.abstol", "optimControl.fnscale": "optim.control.fnscale", "optimControl.alpha": "optim.control.alpha", "optimControl.beta": "optim.control.beta", "optimControl.gamma": "optim.control.gamma", "optimControl.type": "optim.control.type", "optimControl.lmm": "optim.control.lmm", "optimControl.factr": "optim.control.factr", "optimControl.pgtol": "optim.control.pgtol", "optimControl.temp": "optim.control.temp", "optimControl.tmax": "optim.control.tmax"}
+    },
+    "tsSmooth": {
+      "export": "tsSmooth",
+      "factors": ["type", "frequency", "@na", "@ties", "@constant", "@single", "@smallN", "@scaleHuge", "@scaleTiny", "@pow2", "@offset", "@outlier"],
+      "extra": {"type": ["default", "trend", "BSM"], "frequency": ["default", "4"]}
+    }
+  }
+}

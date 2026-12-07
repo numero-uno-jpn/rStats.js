@@ -1,0 +1,41 @@
+{
+  "$comment": "The covering arrays of experiments/fuzz1351-timeseries-arima.R (1.35.1 P2, time series: ARIMA fits and their tools). The series is 20 plus an AR(1) filter of a sample (coefficient 0.5 or 0.9), plus a seasonal wave of the frequency when it is 2 or more, 20 to 60 values unless the row asks for one or 2 to 5 values, rounded to 3 digits, with the row's axes; the frequency is the ts'. arima's given order is one of (1,0,0), (0,0,1), (1,0,1), (2,0,0), (1,1,0), (0,1,1), its given seasonal order one of (1,0,0), (0,0,1), (0,1,0), its given seasonal period 4 (2 for a frequency of 4); xreg one or two columns (a trend scaled to (0, 1], a normal sample); xregNames the columns' names; fixed the first coefficient at 0.3 (the rest NA), init 0.1 for every coefficient; hessian is rStats.js's (R's numerical Hessian is its default; with exact the variance matrix is not compared). predict.Arima fits arima of the extra factor fit ((1,0,0), (0,1,1), (1,0,0)(0,1,1) of period 4 on a frequency 4 series) with a regressor when newxreg is given, sigma2 replaces the fit's (R: fit$sigma2), n.ahead of the extra factor nAhead (1 or 5). arima0's given order and seasonal order as arima's (its seasonal period the frequency). arimaorder and tsdiag take arima of an order of the extra factor fit; tsdiag's extra fit StructTS is StructTS of type level. makeARIMA takes the coefficients of the extra factor model.",
+  "seeds": [1351001, 1351002, 1351003],
+  "functions": {
+    "arima": {
+      "export": "arima",
+      "factors": ["order", "frequency", "xreg", "xregNames", "includeMean", "transformPars", "fixed", "init", "method", "nCond", "kappa", "hessian", "seasonal.order", "seasonal.period", "@na", "@ties", "@constant", "@single", "@smallN", "@scaleHuge", "@scaleTiny", "@pow2", "@offset", "@outlier"],
+      "custom": ["order", "frequency", "xreg", "xregNames", "fixed", "init", "hessian", "seasonal.order", "seasonal.period"],
+      "r": { "includeMean": "include.mean", "transformPars": "transform.pars", "nCond": "n.cond" }
+    },
+    "predict.Arima": {
+      "export": "predictArima",
+      "factors": ["newxreg", "sigma2", "fit", "nAhead", "@na", "@ties", "@constant", "@single", "@smallN", "@scaleHuge", "@scaleTiny", "@pow2", "@offset", "@outlier"],
+      "custom": ["newxreg", "sigma2"],
+      "extra": { "fit": ["default", "011", "seasonal"], "nAhead": ["default", "5"] }
+    },
+    "arima0": {
+      "export": "arima0",
+      "factors": ["order", "seasonal", "frequency", "includeMean", "delta", "@na", "@ties", "@constant", "@single", "@smallN", "@scaleHuge", "@scaleTiny", "@pow2", "@offset", "@outlier"],
+      "custom": ["order", "seasonal", "frequency"],
+      "r": { "includeMean": "include.mean" }
+    },
+    "arimaorder": {
+      "export": "arimaorder",
+      "factors": ["fit", "@na", "@ties", "@constant", "@single", "@smallN", "@scaleHuge", "@scaleTiny", "@pow2", "@offset", "@outlier"],
+      "extra": { "fit": ["default", "011", "seasonal"] }
+    },
+    "tsdiag": {
+      "export": "tsdiag",
+      "factors": ["gofLag", "fit", "@na", "@ties", "@constant", "@single", "@smallN", "@scaleHuge", "@scaleTiny", "@pow2", "@offset", "@outlier"],
+      "r": { "gofLag": "gof.lag" },
+      "extra": { "fit": ["default", "011", "StructTS"] }
+    },
+    "makeARIMA": {
+      "export": "makeArima",
+      "factors": ["kappa", "ssInit", "model"],
+      "r": { "ssInit": "SSinit" },
+      "extra": { "model": ["default", "ma1", "arma11", "arma21", "d1", "d2", "seasonal", "white"] }
+    }
+  }
+}

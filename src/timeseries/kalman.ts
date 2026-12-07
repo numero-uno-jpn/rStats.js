@@ -271,7 +271,7 @@ export interface KalmanForecastResult {
   pred: number[];
   /** Their variances Z P Z' + h (unscaled: multiply by s2 for the variance of a fitted model). */
   var: number[];
-  /** With `update`: the model advanced by nAhead steps. */
+  /** With `update`: the model advanced by nAhead steps (a and P; Pn as given, as R's). */
   mod?: StateSpaceModel;
 }
 
@@ -302,7 +302,8 @@ export function kalmanForecast(nAhead: number, mod: StateSpaceModel, options: { 
     pred.push(dot(mod.Z, a));
     vr.push(dot(mod.Z, mv(P, mod.Z)) + mod.h);
   }
-  return { pred, var: vr, ...(options.update === true ? { mod: updated(mod, a, P, copyM(P)) } : {}) };
+  // R's update leaves Pn as given (experiments/fuzz1351-timeseries-kalman.json: mod_Pn 2 after 10 steps of a local level)
+  return { pred, var: vr, ...(options.update === true ? { mod: updated(mod, a, P, copyM(mod.Pn)) } : {}) };
 }
 
 /**

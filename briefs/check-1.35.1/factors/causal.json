@@ -1,0 +1,121 @@
+{
+  "$comment": "The factors of the combinatorial coverage of the area causal (written by node scripts/fuzz-coverage.mjs --write-factors; scripts/fuzz-factors.mjs has the rules). A person may correct a factor's levels (mark it \"edited\": true), the axes (\"axesEdited\": true) or the groups (\"groupsEdited\": true); those are kept.",
+  "functions": {
+    "match": {
+      "axes": ["na","ties","constant","smallN","scaleHuge","scaleTiny","pow2","offset","outlier","optionsCombined"],
+      "axesEdited": true,
+      "groups": [],
+      "forbidden": [{"levels":{"@constant":"yes","@ties":"yes"},"reason":"a constant covariate has only ties"},{"levels":{"@constant":"yes","@outlier":"yes"},"reason":"a constant covariate has no outlier"}],
+      "factors": {
+        "estimand": {"levels":[{"level":"default","absent":true},{"level":"ATC","eq":["ATC"]},{"level":"ATE","eq":["ATE"]},{"level":"ATT","eq":["ATT"]}]},
+        "M": {"levels":[{"level":"default","absent":true},{"level":"<0","range":[null,0],"rep":-1},{"level":"0","eq":[0],"rep":0},{"level":"(0,1)","range":[0,1],"rep":0.5},{"level":">=1","range":[1,null],"rep":2}]},
+        "caliper": {"levels":[{"level":"default","absent":true},{"level":"<0","range":[null,0],"rep":-1},{"level":"0","eq":[0],"rep":0},{"level":"(0,1)","range":[0,1],"rep":0.5},{"level":">=1","range":[1,null],"rep":2}]}
+      }
+    },
+    "matchWeights": {
+      "axes": ["na","ties","constant","smallN","scaleHuge","scaleTiny","pow2","offset","outlier"],
+      "axesEdited": true,
+      "groups": [],
+      "forbidden": [{"levels":{"@constant":"yes","@ties":"yes"},"reason":"a constant covariate has only ties"},{"levels":{"@constant":"yes","@outlier":"yes"},"reason":"a constant covariate has no outlier"}],
+      "factors": {}
+    },
+    "balTab": {
+      "axes": ["na","ties","constant","smallN","scaleHuge","scaleTiny","pow2","offset","outlier","weights0","weightsExtreme","weightsFrac","optionsCombined"],
+      "axesEdited": true,
+      "groups": [["estimand","weights"]],
+      "forbidden": [{"levels":{"@constant":"yes","@ties":"yes"},"reason":"a constant covariate has only ties"},{"levels":{"@constant":"yes","@outlier":"yes"},"reason":"a constant covariate has no outlier"},{"levels":{"match":"given","weightit":"given"},"reason":"match and weightit are alternatives (the weights of one call)"},{"levels":{"match":"given","weights":"given"},"reason":"match and weights are alternatives (the weights of one call)"},{"levels":{"weightit":"given","weights":"given"},"reason":"weightit and weights are alternatives (the weights of one call)"},{"levels":{"@weights0":"yes","weights":"default"},"reason":"a weight axis needs the weights given"},{"levels":{"@weightsExtreme":"yes","weights":"default"},"reason":"a weight axis needs the weights given"},{"levels":{"@weightsFrac":"yes","weights":"default"},"reason":"a weight axis needs the weights given"},{"levels":{"@weights0":"yes","match":"given"},"reason":"a weight axis needs the weights given (match and weightit give their own)"},{"levels":{"@weights0":"yes","weightit":"given"},"reason":"a weight axis needs the weights given (match and weightit give their own)"},{"levels":{"@weightsExtreme":"yes","match":"given"},"reason":"a weight axis needs the weights given (match and weightit give their own)"},{"levels":{"@weightsExtreme":"yes","weightit":"given"},"reason":"a weight axis needs the weights given (match and weightit give their own)"},{"levels":{"@weightsFrac":"yes","match":"given"},"reason":"a weight axis needs the weights given (match and weightit give their own)"},{"levels":{"@weightsFrac":"yes","weightit":"given"},"reason":"a weight axis needs the weights given (match and weightit give their own)"}],
+      "factors": {
+        "match": {"levels":[{"level":"default","absent":true},{"level":"given","type":"any"}]},
+        "weightit": {"levels":[{"level":"default","absent":true},{"level":"given","type":"any"}]},
+        "weights": {"levels":[{"level":"default","absent":true},{"level":"given","type":"any"}]},
+        "estimand": {"levels":[{"level":"default","absent":true},{"level":"ATC","eq":["ATC"]},{"level":"ATE","eq":["ATE"]},{"level":"ATO","eq":["ATO"]},{"level":"ATT","eq":["ATT"]}]},
+        "levels": {"levels":[{"level":"default","absent":true},{"level":"given","type":"any"}]},
+        "binary": {"levels":[{"level":"default","absent":true},{"level":"raw","eq":["raw"]},{"level":"std","eq":["std"]}]}
+      }
+    },
+    "tableOneSmd": {
+      "axes": ["na","ties","constant","smallN","scaleHuge","scaleTiny","pow2","offset","outlier"],
+      "axesEdited": true,
+      "groups": [],
+      "forbidden": [{"levels":{"@constant":"yes","@ties":"yes"},"reason":"a constant covariate has only ties"},{"levels":{"@constant":"yes","@outlier":"yes"},"reason":"a constant covariate has no outlier"}],
+      "factors": {
+        "factor": {"levels":[{"level":"default","absent":true},{"level":"true","eq":[true]},{"level":"false","eq":[false]}]}
+      }
+    },
+    "weightit": {
+      "axes": ["na","ties","constant","smallN","scaleHuge","scaleTiny","pow2","offset","outlier","optionsCombined"],
+      "axesEdited": true,
+      "groups": [["link","method"],["estimand","method"],["estimand","method","stabilize"],["method","stabilize"]],
+      "forbidden": [{"levels":{"@constant":"yes","@ties":"yes"},"reason":"a constant covariate has only ties"},{"levels":{"@constant":"yes","@outlier":"yes"},"reason":"a constant covariate has no outlier"},{"levels":{"method":"default","estimand":"ATT","stabilize":"true"},"reason":"R's error: stabilize only with estimand ATE (ps/glm); compared on rows of their own outside the arrays"},{"levels":{"method":"default","estimand":"ATC","stabilize":"true"},"reason":"R's error: stabilize only with estimand ATE (ps/glm); compared on rows of their own outside the arrays"},{"levels":{"method":"default","estimand":"ATO","stabilize":"true"},"reason":"R's error: stabilize only with estimand ATE (ps/glm); compared on rows of their own outside the arrays"},{"levels":{"method":"glm","estimand":"ATT","stabilize":"true"},"reason":"R's error: stabilize only with estimand ATE (ps/glm); compared on rows of their own outside the arrays"},{"levels":{"method":"glm","estimand":"ATC","stabilize":"true"},"reason":"R's error: stabilize only with estimand ATE (ps/glm); compared on rows of their own outside the arrays"},{"levels":{"method":"glm","estimand":"ATO","stabilize":"true"},"reason":"R's error: stabilize only with estimand ATE (ps/glm); compared on rows of their own outside the arrays"},{"levels":{"method":"ps","estimand":"ATT","stabilize":"true"},"reason":"R's error: stabilize only with estimand ATE (ps/glm); compared on rows of their own outside the arrays"},{"levels":{"method":"ps","estimand":"ATC","stabilize":"true"},"reason":"R's error: stabilize only with estimand ATE (ps/glm); compared on rows of their own outside the arrays"},{"levels":{"method":"ps","estimand":"ATO","stabilize":"true"},"reason":"R's error: stabilize only with estimand ATE (ps/glm); compared on rows of their own outside the arrays"},{"levels":{"method":"ipt","estimand":"ATO"},"reason":"R's error: ATO is not an estimand of ipt or ebal; compared on rows of their own outside the arrays"},{"levels":{"method":"ebal","estimand":"ATO"},"reason":"R's error: ATO is not an estimand of ipt or ebal; compared on rows of their own outside the arrays"}],
+      "factors": {
+        "method": {"levels":[{"level":"default","absent":true},{"level":"cbps","eq":["cbps"]},{"level":"ebal","eq":["ebal"]},{"level":"glm","eq":["glm"]},{"level":"ipt","eq":["ipt"]},{"level":"ps","eq":["ps"]}]},
+        "link": {"levels":[{"level":"default","absent":true},{"level":"cauchit","eq":["cauchit"]},{"level":"cloglog","eq":["cloglog"]},{"level":"logit","eq":["logit"]},{"level":"probit","eq":["probit"]}]},
+        "estimand": {"levels":[{"level":"default","absent":true},{"level":"ATC","eq":["ATC"]},{"level":"ATE","eq":["ATE"]},{"level":"ATO","eq":["ATO"]},{"level":"ATT","eq":["ATT"]}]},
+        "stabilize": {"levels":[{"level":"default","absent":true},{"level":"true","eq":[true]},{"level":"false","eq":[false]}]}
+      }
+    },
+    "trimWeights": {
+      "axes": ["na","ties","constant","single","smallN","scaleHuge","scaleTiny","pow2","offset","outlier","optionsCombined"],
+      "axesEdited": true,
+      "groups": [],
+      "forbidden": [{"levels":{"@single":"yes","@smallN":"yes"},"reason":"one unit is not 2 to 5 units"},{"levels":{"@single":"yes","@ties":"yes"},"reason":"ties need more than one value"},{"levels":{"@single":"yes","@constant":"yes"},"reason":"one value is constant anyway"},{"levels":{"@single":"yes","@outlier":"yes"},"reason":"an outlier needs other values"},{"levels":{"@constant":"yes","@ties":"yes"},"reason":"a constant covariate has only ties"},{"levels":{"@constant":"yes","@outlier":"yes"},"reason":"a constant covariate has no outlier"}],
+      "factors": {
+        "at": {"levels":[{"level":"default","absent":true},{"level":"<0","range":[null,0],"rep":-1,"error":true},{"level":"0","eq":[0],"rep":0},{"level":"(0,1)","range":[0,1],"rep":0.5},{"level":">=1","range":[1,null],"rep":2}],"edited":true},
+        "lower": {"levels":[{"level":"default","absent":true},{"level":"true","eq":[true]},{"level":"false","eq":[false]}]},
+        "treat": {"levels":[{"level":"default","absent":true},{"level":"given","type":"any"}]}
+      }
+    },
+    "weightSummary": {
+      "axes": ["na","ties","constant","smallN","scaleHuge","scaleTiny","pow2","offset","outlier"],
+      "axesEdited": true,
+      "groups": [],
+      "forbidden": [{"levels":{"@constant":"yes","@ties":"yes"},"reason":"a constant covariate has only ties"},{"levels":{"@constant":"yes","@outlier":"yes"},"reason":"a constant covariate has no outlier"}],
+      "factors": {}
+    },
+    "mediate": {
+      "axes": ["na","ties","constant","smallN","scaleHuge","scaleTiny","pow2","offset","outlier","optionsCombined"],
+      "axesEdited": true,
+      "groups": [["mediator","treat"]],
+      "forbidden": [{"levels":{"@constant":"yes","@ties":"yes"},"reason":"a constant covariate has only ties"},{"levels":{"@constant":"yes","@outlier":"yes"},"reason":"a constant covariate has no outlier"}],
+      "factors": {
+        "treat": {"levels":[{"level":"default","absent":true,"error":true},{"level":"string","type":"string"}],"edited":true},
+        "mediator": {"levels":[{"level":"default","absent":true,"error":true},{"level":"string","type":"string"}],"edited":true},
+        "treatValue": {"levels":[{"level":"default","absent":true},{"level":"<0","range":[null,0],"rep":-1},{"level":"0","eq":[0],"rep":0},{"level":"(0,1)","range":[0,1],"rep":0.5},{"level":">=1","range":[1,null],"rep":2}]},
+        "controlValue": {"levels":[{"level":"default","absent":true},{"level":"<0","range":[null,0],"rep":-1},{"level":"0","eq":[0],"rep":0},{"level":"(0,1)","range":[0,1],"rep":0.5},{"level":">=1","range":[1,null],"rep":2}]},
+        "covariates": {"levels":[{"level":"default","absent":true},{"level":"given","type":"any"}]},
+        "sims": {"levels":[{"level":"default","absent":true},{"level":"<0","range":[null,0],"rep":-1,"error":true},{"level":"0","eq":[0],"rep":0},{"level":"(0,1)","range":[0,1],"rep":0.5,"error":true},{"level":">=1","range":[1,null],"rep":2}],"edited":true},
+        "boot": {"levels":[{"level":"default","absent":true},{"level":"true","eq":[true]},{"level":"false","eq":[false]}]},
+        "bootCiType": {"levels":[{"level":"default","absent":true},{"level":"bca","eq":["bca"]},{"level":"perc","eq":["perc"]}]},
+        "confLevel": {"levels":[{"level":"default","absent":true},{"level":"<0.9","range":[0,0.9],"rep":0.5},{"level":"0.9..0.98","range":[0.9,0.98],"rep":0.9},{"level":">=0.98","range":[0.98,1.0000001],"rep":0.99}]},
+        "robustSE": {"levels":[{"level":"default","absent":true},{"level":"true","eq":[true]},{"level":"false","eq":[false]}]}
+      }
+    },
+    "simSlopes": {
+      "axes": ["na","ties","constant","smallN","scaleHuge","scaleTiny","pow2","offset","outlier","optionsCombined"],
+      "axesEdited": true,
+      "groups": [["modx","pred"]],
+      "forbidden": [{"levels":{"@constant":"yes","@ties":"yes"},"reason":"a constant covariate has only ties"},{"levels":{"@constant":"yes","@outlier":"yes"},"reason":"a constant covariate has no outlier"}],
+      "factors": {
+        "pred": {"levels":[{"level":"default","absent":true,"error":true},{"level":"string","type":"string"}],"edited":true},
+        "modx": {"levels":[{"level":"default","absent":true,"error":true},{"level":"string","type":"string"}],"edited":true},
+        "modxValues": {"levels":[{"level":"default","absent":true},{"level":"mean-plus-minus","eq":["mean-plus-minus"]},{"level":"given","type":"any"}]},
+        "johnsonNeyman": {"levels":[{"level":"default","absent":true},{"level":"true","eq":[true]},{"level":"false","eq":[false]}]},
+        "jnAlpha": {"levels":[{"level":"default","absent":true},{"level":"<0","range":[null,0],"rep":-1,"error":true},{"level":"0","eq":[0],"rep":0,"error":true},{"level":"(0,1)","range":[0,1],"rep":0.5},{"level":">=1","range":[1,null],"rep":2}],"edited":true},
+        "ciWidth": {"levels":[{"level":"default","absent":true},{"level":"<0","range":[null,0],"rep":-1},{"level":"0","eq":[0],"rep":0},{"level":"(0,1)","range":[0,1],"rep":0.5},{"level":">=1","range":[1,null],"rep":2}]},
+        "robust": {"levels":[{"level":"default","absent":true},{"level":"HC3","eq":["HC3"]},{"level":"true","eq":[true]},{"level":"false","eq":[false]}]}
+      }
+    },
+    "johnsonNeyman": {
+      "axes": ["na","ties","constant","smallN","scaleHuge","scaleTiny","pow2","offset","outlier","optionsCombined"],
+      "axesEdited": true,
+      "groups": [["modx","pred"]],
+      "forbidden": [{"levels":{"@constant":"yes","@ties":"yes"},"reason":"a constant covariate has only ties"},{"levels":{"@constant":"yes","@outlier":"yes"},"reason":"a constant covariate has no outlier"}],
+      "factors": {
+        "pred": {"levels":[{"level":"default","absent":true,"error":true},{"level":"string","type":"string"}],"edited":true},
+        "modx": {"levels":[{"level":"default","absent":true,"error":true},{"level":"string","type":"string"}],"edited":true},
+        "alpha": {"levels":[{"level":"default","absent":true},{"level":"<0","range":[null,0],"rep":-1,"error":true},{"level":"0","eq":[0],"rep":0,"error":true},{"level":"(0,1)","range":[0,1],"rep":0.5},{"level":">=1","range":[1,null],"rep":2}],"edited":true},
+        "robust": {"levels":[{"level":"default","absent":true},{"level":"HC3","eq":["HC3"]},{"level":"false","eq":[false]}],"edited":true}
+      }
+    }
+  }
+}

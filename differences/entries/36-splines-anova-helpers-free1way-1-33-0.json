@@ -772,6 +772,443 @@
       "tags": [
         "area:general"
       ]
+    },
+    {
+      "id": "D1321",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Splines, ANOVA helpers, free1way, medpolish and line (1.33.0)"
+        ],
+        "ja": [
+          "スプライン・ANOVA の補助・free1way・medpolish・line (1.33.0)"
+        ]
+      },
+      "version": "1.35.1",
+      "text": {
+        "en": "- **free1way where R's code stops** (`free1way`, 1.35.1): R's Newton iterations fail (\"step size ... has reduced below minstepsize\") and stop below the maximum, at the start with a weight of 1e8; exact = TRUE with censored responses stops (\"invalid 'times' argument\"), where rStats.js warns \"cannot compute exact permutation distribution in free1way\" (as R for three groups) and uses the asymptotic distribution; and a block with no steps stops R (\"argument must be coercible to non-negative integer\"), where rStats.js leaves it out (it carries no information on the shifts).",
+        "ja": "- **R のコードが停止する free1way** (`free1way`, 1.35.1): R の Newton 反復は失敗し (\"step size ... has reduced below minstepsize\")、最大値の手前で停止し、1e8 の重みでは開始点で止まります。打ち切りのある応答で exact = TRUE は停止します (\"invalid 'times' argument\")が、rStats.js は \"cannot compute exact permutation distribution in free1way\" と警告して (3 群での R と同じ)、漸近分布を使います。また歩みのないブロックでは R は停止しますが (\"argument must be coercible to non-negative integer\")、rStats.js はそれを除外します (シフトについての情報を持たないため)。"
+      },
+      "functions": [
+        "free1way"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-fails",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/check1351-p3t-fwtimes1.txt",
+        "experiments/fuzz1351-tests-htestA2fw.json"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-06"
+      },
+      "notes": "",
+      "tags": [
+        "area:hypothesis-tests",
+        "pkg:base-r",
+        "topic:convergence",
+        "topic:interface",
+        "topic:random",
+        "topic:validation",
+        "topic:weights"
+      ]
+    },
+    {
+      "id": "D1322",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Splines, ANOVA helpers, free1way, medpolish and line (1.33.0)"
+        ],
+        "ja": [
+          "スプライン・ANOVA の補助・free1way・medpolish・line (1.33.0)"
+        ]
+      },
+      "version": "1.35.1",
+      "text": {
+        "en": "- **free1way's optimiser warnings and likelihood-ratio and Rao limits** (`free1way`, 1.35.1): R warns (\"NA/NaN function evaluation\", \"unsuccessful optimisation in free1way\") at an estimate that agrees with rStats.js's; R's likelihood-ratio and Rao limits are about 1e-6 from rStats.js's, which are closer to the roots.",
+        "ja": "- **free1way の最適化の警告と、尤度比および Rao の限界** (`free1way`, 1.35.1): R は rStats.js と一致する推定値で警告します (\"NA/NaN function evaluation\"、\"unsuccessful optimisation in free1way\")。R の尤度比と Rao の限界は rStats.js のものから約 1e-6 離れており、rStats.js のほうが根に近いです。"
+      },
+      "functions": [
+        "free1way"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-inaccurate",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/fuzz1351-tests-htestA2fw.json"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-06"
+      },
+      "notes": "",
+      "tags": [
+        "area:hypothesis-tests",
+        "pkg:base-r",
+        "topic:convergence",
+        "topic:output"
+      ]
+    },
+    {
+      "id": "D1260",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Splines, ANOVA helpers, free1way, medpolish and line (1.33.0)"
+        ],
+        "ja": [
+          "スプライン・ANOVA の補助・free1way・medpolish・line (1.33.0)"
+        ]
+      },
+      "version": "1.35.1",
+      "text": {
+        "en": "- **seContrast of a fit with a missing response** (`seContrast`, 1.35.1): R's groups over the rows of the data do not match the fit's rows (\"'qr' and 'y' must have the same number of rows\"); rStats.js takes the groups on the fit's rows (its value is that of the data without the row).",
+        "ja": "- **応答が欠測の当てはめの seContrast** (`seContrast`, 1.35.1): R のデータの行にわたる群は、当てはめの行と一致しません (\"'qr' and 'y' must have the same number of rows\")。rStats.js は当てはめの行で群をとります (その値はその行を除いたデータのものです)。"
+      },
+      "functions": [
+        "seContrast"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-fails",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/fuzz1351-regression-aovtools.json"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-06"
+      },
+      "notes": "",
+      "tags": [
+        "area:linear-models-and-anova",
+        "pkg:base-r",
+        "topic:missing"
+      ]
+    },
+    {
+      "id": "D1224",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Splines, ANOVA helpers, free1way, medpolish and line (1.33.0)"
+        ],
+        "ja": [
+          "スプライン・ANOVA の補助・free1way・medpolish・line (1.33.0)"
+        ]
+      },
+      "version": "1.35.1",
+      "text": {
+        "en": "- **predict of a periodic spline with deriv = −1** (1.35.1): R ends with \"segfault from C stack overflow\" (reported as R069); rStats.js's `predictSpline` refuses a deriv outside 0 to 3, as R does for the other kinds (\"'deriv' must be between 0 and 3\").",
+        "ja": "- **deriv = −1 での周期スプラインの predict** (1.35.1): R は \"segfault from C stack overflow\" で終わります (R069 として報告)。rStats.js の `predictSpline` は、0 から 3 の外の deriv を、R がほかの種類で行うのと同じく拒否します (\"'deriv' must be between 0 and 3\")。"
+      },
+      "functions": [
+        "predictSpline"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-bug",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "confirmed",
+        "basis": "R ends with a segfault (experiments/check1351-p2g-splinederiv1.R): a crash is a bug whatever the input"
+      },
+      "reports": [
+        "R069"
+      ],
+      "evidence": [
+        "experiments/check1351-p2g-splinederiv1.R"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-06"
+      },
+      "notes": "",
+      "tags": [
+        "area:smoothing",
+        "topic:overflow",
+        "topic:validation"
+      ]
+    },
+    {
+      "id": "D1225",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Splines, ANOVA helpers, free1way, medpolish and line (1.33.0)"
+        ],
+        "ja": [
+          "スプライン・ANOVA の補助・free1way・medpolish・line (1.33.0)"
+        ]
+      },
+      "version": "1.35.1",
+      "text": {
+        "en": "- **backSpline of a back spline** (`backSpline`, 1.35.1): R has no method for a polySpline (\"no applicable method for 'backSpline' ...\"); rStats.js inverts it as any monotone spline in polynomial form, giving the spline through the original points.",
+        "ja": "- **逆スプラインの backSpline** (`backSpline`, 1.35.1): R には polySpline のメソッドがありません (\"no applicable method for 'backSpline' ...\")。rStats.js はこれを多項式形式の任意の単調スプラインと同じく反転し、元の点を通るスプラインを返します。"
+      },
+      "functions": [
+        "backSpline"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/fuzz1351-smoothing-splines.json"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-06"
+      },
+      "notes": "",
+      "tags": [
+        "area:smoothing"
+      ]
+    },
+    {
+      "id": "D1226",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Splines, ANOVA helpers, free1way, medpolish and line (1.33.0)"
+        ],
+        "ja": [
+          "スプライン・ANOVA の補助・free1way・medpolish・line (1.33.0)"
+        ]
+      },
+      "version": "1.35.1",
+      "text": {
+        "en": "- **Spline bases with a constant x or an interior knot outside the boundary knots** (`bs`, `ns`, `splineDesign`; 1.35.1; as D0997): for a constant x R places the quantile knots on the boundary with its warnings (\"all interior knots match left boundary knot\", \"'df' was too small; have used 4\"), where rStats.js's bs basis is (1, 0, …, 0) per row and its ns stops; an interior knot outside the boundary knots is an error in rStats.js's ns, where R returns a basis (or stops with \"NA/NaN/Inf in foreign function call\").",
+        "ja": "- **x が定数、または内部の結節点が境界の結節点の外にあるスプライン基底** (`bs`、`ns`、`splineDesign`; 1.35.1; D0997 と同じ): x が定数のとき、R は分位点の結節点を境界に置き、警告を出します (\"all interior knots match left boundary knot\"、\"'df' was too small; have used 4\")。rStats.js の bs の基底は行ごとに (1, 0, …, 0) で、ns は停止します。内部の結節点が境界の結節点の外にあると、rStats.js の ns ではエラーですが、R は基底を返します (または \"NA/NaN/Inf in foreign function call\" で停止します)。"
+      },
+      "functions": [
+        "bs",
+        "ns",
+        "splineDesign"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/fuzz1351-smoothing-splines.json"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-06"
+      },
+      "notes": "",
+      "tags": [
+        "area:smoothing",
+        "pkg:base-r",
+        "topic:degenerate",
+        "topic:output",
+        "topic:validation"
+      ]
+    },
+    {
+      "id": "D1227",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Splines, ANOVA helpers, free1way, medpolish and line (1.33.0)"
+        ],
+        "ja": [
+          "スプライン・ANOVA の補助・free1way・medpolish・line (1.33.0)"
+        ]
+      },
+      "version": "1.35.1",
+      "text": {
+        "en": "- **A missing value in the data of an interpolating spline or splineDesign** (`interpSpline`, `periodicSpline`, `splineDesign`; 1.35.1): an error in rStats.js (\"missing values in object\", \"missing values in 'knots' or 'x'\"); R fits with NA coefficients or NA rows.",
+        "ja": "- **補間スプラインまたは splineDesign のデータの欠測値** (`interpSpline`、`periodicSpline`、`splineDesign`; 1.35.1): rStats.js ではエラーです (\"missing values in object\"、\"missing values in 'knots' or 'x'\")。R は NA の係数または NA の行で当てはめます。"
+      },
+      "functions": [
+        "interpSpline",
+        "periodicSpline",
+        "splineDesign"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/fuzz1351-smoothing-splines.json"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-06"
+      },
+      "notes": "",
+      "tags": [
+        "area:smoothing",
+        "topic:missing",
+        "topic:validation"
+      ]
+    },
+    {
+      "id": "D1159",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Splines, ANOVA helpers, free1way, medpolish and line (1.33.0)"
+        ],
+        "ja": [
+          "スプライン・ANOVA の補助・free1way・medpolish・line (1.33.0)"
+        ]
+      },
+      "version": "1.35.1",
+      "text": {
+        "en": "- **The \"hyman\" spline of data that regularize to one point** (`spline`, `splinefun`; 1.35.1): R gives NA (and values such as 1.4e-312 for the derivatives); rStats.js gives the constant and derivatives 0, as for the other methods.",
+        "ja": "- **1 点に正則化されるデータの \"hyman\" スプライン** (`spline`、`splinefun`; 1.35.1): R は NA を返します (導関数は 1.4e-312 のような値)。rStats.js は、ほかの方法と同じく定数と 0 の導関数を返します。"
+      },
+      "functions": [
+        "spline",
+        "splinefun"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-fails",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/fuzz1351-numerics-interp.json"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-06"
+      },
+      "notes": "",
+      "tags": [
+        "area:numerical-methods",
+        "pkg:base-r",
+        "topic:degenerate"
+      ]
+    },
+    {
+      "id": "D1160",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Splines, ANOVA helpers, free1way, medpolish and line (1.33.0)"
+        ],
+        "ja": [
+          "スプライン・ANOVA の補助・free1way・medpolish・line (1.33.0)"
+        ]
+      },
+      "version": "1.35.1",
+      "text": {
+        "en": "- **The periodic spline with knots more than about 1.3e154 apart** (`spline`, `splinefun`; 1.35.1): the square of a spacing overflows and R gives Inf, −Inf or NaN; rStats.js gives finite values.",
+        "ja": "- **結節点が約 1.3e154 より離れている周期スプライン** (`spline`、`splinefun`; 1.35.1): 間隔の二乗がオーバーフローし、R は Inf、−Inf、または NaN を返します。rStats.js は有限の値を返します。"
+      },
+      "functions": [
+        "spline",
+        "splinefun"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-fails",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/fuzz1351-numerics-interp.json"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-06"
+      },
+      "notes": "",
+      "tags": [
+        "area:numerical-methods",
+        "pkg:base-r",
+        "topic:overflow"
+      ]
     }
   ]
 }

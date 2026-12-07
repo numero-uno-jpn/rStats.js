@@ -1,0 +1,19 @@
+{
+  "$comment": "The covering arrays of experiments/fuzz1351-tests-Btt.R (1.35.1 P3v, the tests area's group B: TOSTER's t_TOST and tsum_TOST). eqb is set by the maker (given: c(-0.4, 0.6) as numbers of the data's scale); extra factor sample (t_TOST: default two samples, one = y left out). tsum_TOST's statistics are the levels' values (>=1: a typical size, mean or SD drawn by the maker). largeN is one case of t_TOST outside the arrays (the owner's decision of 2026-12-04).",
+  "seeds": [1352201, 1352202, 1352203, 1352204, 1352205],
+  "functions": {
+    "t_TOST": {
+      "export": "tTOST",
+      "factors": ["eqb", "lowEqbound", "highEqbound", "hypothesis", "paired", "varEqual", "alpha", "mu", "eqboundType", "biasCorrection", "rmCorrection", "glass", "smdCi", "@na", "@ties", "@constant", "@single", "@smallN", "@scaleHuge", "@scaleTiny", "@pow2", "@offset", "@outlier", "sample"],
+      "custom": ["eqb"],
+      "r": { "lowEqbound": "low_eqbound", "highEqbound": "high_eqbound", "varEqual": "var.equal", "eqboundType": "eqbound_type", "biasCorrection": "bias_correction", "rmCorrection": "rm_correction", "smdCi": "smd_ci" },
+      "extra": { "sample": ["default", "one"] }
+    },
+    "tsum_TOST": {
+      "export": "tsumTOST",
+      "factors": ["m1", "sd1", "n1", "m2", "sd2", "n2", "r12", "eqb", "lowEqbound", "highEqbound", "hypothesis", "paired", "varEqual", "alpha", "mu", "eqboundType", "biasCorrection", "rmCorrection", "glass", "smdCi"],
+      "custom": ["eqb", "n1", "n2", "sd1", "sd2", "m1", "m2"],
+      "r": { "lowEqbound": "low_eqbound", "highEqbound": "high_eqbound", "varEqual": "var.equal", "eqboundType": "eqbound_type", "biasCorrection": "bias_correction", "rmCorrection": "rm_correction", "smdCi": "smd_ci" }
+    }
+  }
+}

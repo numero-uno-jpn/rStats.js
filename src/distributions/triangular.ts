@@ -132,19 +132,24 @@ export function qtriang1(p: number, a: number, b: number, c: number, lowerTail: 
   // tail, exp(p), underflows: w exp(p / 2)^2 then, exp(p / 2) being normal (qtriang(-1000, { a: 0, b: 1e308, c: 0,
   // logP: true }) was 0 for 2.5e-127; issue #121)
   const tinyTail = logP && pv < 2 ** -1022;
+  // The side of the mode is decided on the smaller part (its share and its tail have small absolute errors), and near
+  // the mode 1 - t is taken from the pair with the smaller absolute error: where a part's share was below the rounding
+  // of 1, the other part's share and tail (both 1 there) put the quantile on the wrong side or at the mode
+  // (qtriang(-370.7, { b: 3.4e-35, c: 0, lowerTail: false, logP: true }) was b / 2 for b, at log p = -80 c for 9.05e-36;
+  // 1.35.1, experiments/check1351-p3c-extra-mpmath1.txt)
   let x: number;
-  if (cl > 0 && lower <= cl) {
+  if (cl > 0 && (cr < cl ? upper >= cr : lower <= cl)) {
     const t = lower / cl;
     x =
       t <= 0.5
         ? a + (lowerTail ? sqrtP : Math.sqrt(lower)) * Math.sqrt(w) * Math.sqrt(c - a)
-        : c - (cr === 0 && !lowerTail && tinyTail ? w * sqrtP * sqrtP : (c - a) * ((upper - cr) / cl)) / (1 + Math.sqrt(t));
+        : c - (cr === 0 && !lowerTail && tinyTail ? w * sqrtP * sqrtP : (c - a) * ((upper > 1e3 * cl ? cl - lower : upper - cr) / cl)) / (1 + Math.sqrt(t));
   } else {
     const t = upper / cr;
     x =
       t <= 0.5
         ? b - (lowerTail ? Math.sqrt(upper) : sqrtP) * Math.sqrt(w) * Math.sqrt(b - c)
-        : c + (cl === 0 && lowerTail && tinyTail ? w * sqrtP * sqrtP : (b - c) * ((lower - cl) / cr)) / (1 + Math.sqrt(t));
+        : c + (cl === 0 && lowerTail && tinyTail ? w * sqrtP * sqrtP : (b - c) * ((lower > 1e3 * cr ? cr - upper : lower - cl) / cr)) / (1 + Math.sqrt(t));
   }
   // Rounding must not take x out of the support
   return Math.min(Math.max(x, a), b);

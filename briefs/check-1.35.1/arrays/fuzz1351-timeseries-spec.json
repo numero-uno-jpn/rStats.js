@@ -1,0 +1,142 @@
+{
+  "$comment": "The covering arrays of experiments/fuzz1351-timeseries-spec.R (1.35.1 P2, time series: spectra). Extra factor: specPgram's and spectrum's series (one or two columns). The kernel options (kernel.coef, kernel.m, kernel.name) make a kernel the experiment passes as R's kernel; spans and na.action are set by the experiment too (custom). largeN: one case per function outside the arrays.",
+  "seeds": [
+    1351001,
+    1351002,
+    1351003
+  ],
+  "functions": {
+    "spec.pgram": {
+      "export": "specPgram",
+      "factors": [
+        "spans",
+        "taper",
+        "pad",
+        "fast",
+        "demean",
+        "detrend",
+        "frequency",
+        "naAction",
+        "kernel.coef",
+        "kernel.m",
+        "kernel.name",
+        "series",
+        "@na",
+        "@ties",
+        "@constant",
+        "@single",
+        "@smallN",
+        "@scaleHuge",
+        "@scaleTiny",
+        "@pow2",
+        "@offset",
+        "@outlier"
+      ],
+      "r": {
+        "naAction": "na.action"
+      },
+      "custom": [
+        "spans",
+        "naAction",
+        "kernel.coef",
+        "kernel.m",
+        "kernel.name",
+        "frequency"
+      ],
+      "extra": {
+        "series": [
+          "default",
+          "2"
+        ]
+      }
+    },
+    "spectrum": {
+      "export": "spectrum",
+      "factors": [
+        "method",
+        "nFreq",
+        "order",
+        "arMethod",
+        "spans",
+        "taper",
+        "pad",
+        "fast",
+        "demean",
+        "detrend",
+        "frequency",
+        "naAction",
+        "kernel.coef",
+        "kernel.m",
+        "kernel.name",
+        "@na",
+        "@ties",
+        "@constant",
+        "@single",
+        "@smallN",
+        "@scaleHuge",
+        "@scaleTiny",
+        "@pow2",
+        "@offset",
+        "@outlier"
+      ],
+      "r": {
+        "naAction": "na.action",
+        "nFreq": "n.freq"
+      },
+      "custom": [
+        "spans",
+        "naAction",
+        "kernel.coef",
+        "kernel.m",
+        "kernel.name",
+        "frequency",
+        "arMethod"
+      ]
+    },
+    "spec.ar": {
+      "export": "specAr",
+      "factors": [
+        "nFreq",
+        "order",
+        "method",
+        "frequency",
+        "@na",
+        "@ties",
+        "@constant",
+        "@single",
+        "@smallN",
+        "@scaleHuge",
+        "@scaleTiny",
+        "@pow2",
+        "@offset",
+        "@outlier"
+      ],
+      "r": {
+        "nFreq": "n.freq"
+      },
+      "custom": [
+        "frequency"
+      ]
+    },
+    "cpgram": {
+      "export": "cpgram",
+      "factors": [
+        "taper",
+        "frequency",
+        "@na",
+        "@ties",
+        "@constant",
+        "@single",
+        "@smallN",
+        "@scaleHuge",
+        "@scaleTiny",
+        "@pow2",
+        "@offset",
+        "@outlier"
+      ],
+      "custom": [
+        "frequency"
+      ]
+    }
+  }
+}

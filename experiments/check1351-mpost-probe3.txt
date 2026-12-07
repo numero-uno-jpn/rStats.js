@@ -1,0 +1,29 @@
+fixed-effect model matrix is rank deficient so dropping 1 column / coefficient
+fixed-effect model matrix is rank deficient so dropping 1 column / coefficient
+fixed-effect model matrix is rank deficient so dropping 1 column / coefficient
+fixed-effect model matrix is rank deficient so dropping 1 column / coefficient
+fixed-effect model matrix is rank deficient so dropping 1 column / coefficient
+case 29: lme4's fit 189.224298731 ; one evaluation at lme4's estimates 189.224300621  at rStats.js's 189.224299028  difference (rStats.js - lme4) -1.59e-06 
+   theta R 1.174767  rStats.js 1.1741734 ; -2 logLik R 189.224298731  rStats.js 189.224302869
+case 73: lme4's fit 246.630456092 ; one evaluation at lme4's estimates 246.630508295  at rStats.js's 246.630507279  difference (rStats.js - lme4) -1.02e-06 
+   theta R 0.82105268  rStats.js 0.82127142 ; -2 logLik R 246.630456092  rStats.js 246.630470409
+fixed-effect model matrix is rank deficient so dropping 1 column / coefficient
+fixed-effect model matrix is rank deficient so dropping 1 column / coefficient
+fixed-effect model matrix is rank deficient so dropping 1 column / coefficient
+fixed-effect model matrix is rank deficient so dropping 1 column / coefficient
+fixed-effect model matrix is rank deficient so dropping 1 column / coefficient
+case 142: lme4's fit 297.953705174 ; one evaluation at lme4's estimates 297.953742708  at rStats.js's 297.953725509  difference (rStats.js - lme4) -1.72e-05 
+   theta R 1.5506868  rStats.js 1.552079 ; -2 logLik R 297.953705174  rStats.js 297.953718523
+fixed-effect model matrix is rank deficient so dropping 1 column / coefficient
+fixed-effect model matrix is rank deficient so dropping 1 column / coefficient
+fixed-effect model matrix is rank deficient so dropping 1 column / coefficient
+fixed-effect model matrix is rank deficient so dropping 1 column / coefficient
+fixed-effect model matrix is rank deficient so dropping 1 column / coefficient
+case 156: lme4's fit 221.937404182 ; one evaluation at lme4's estimates 221.937458206  at rStats.js's 221.937430213  difference (rStats.js - lme4) -2.8e-05 
+   theta R 1.2600853  rStats.js 1.2582048 ; -2 logLik R 221.937404182  rStats.js 221.937482415
+Warning message:
+In checkConv(attr(opt, "derivs"), opt$par, ctrl = control$checkConv,  :
+  Model failed to converge with max|grad| = 0.0161169 (tol = 0.002, component 1)
+  See ?lme4::convergence and ?lme4::troubleshooting.
+case 181: lme4's fit 107.299007209 ; one evaluation at lme4's estimates 107.300230344  at rStats.js's 107.300195881  difference (rStats.js - lme4) -3.45e-05 
+   theta R 1.5333925  rStats.js 1.5308749 ; -2 logLik R 107.299007209  rStats.js 107.299783862

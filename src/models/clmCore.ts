@@ -390,13 +390,18 @@ export interface NewtonResult {
  * Newton-Raphson with step halving and the regularisation H + (1 + |min eigenvalue|) I when H is not positive definite
  * (ordinal's algorithm, vignette appendix A), iterated to the optimum: until the Newton step is below 1e−10 relative to
  * the parameters (two in a row), not ordinal's stopping at |g| < 1e−6. Parameters in `fixed` stay at their values.
+ * `ridge` is the 1 of the regularisation in the objective's own units: a caller that scaled the weights by 2^−e passes
+ * 2^−e, so that the regularisation is R's in R's units (with the 1 a weight of 1e8 scaled down to 14 left a Hessian of
+ * 1e−3 under a shift of 1: steps of the gradient's size, thousands of iterations; 1.35.1, the ordinal models' seed
+ * 1351015, case 2331).
  */
 export function newtonFit(
   evaluate: (psi: readonly number[]) => ClmEvaluation,
   start: readonly number[],
-  options: { maxIter?: number; fixed?: readonly boolean[] } = {},
+  options: { maxIter?: number; fixed?: readonly boolean[]; ridge?: number } = {},
 ): NewtonResult {
   const maxIter = options.maxIter ?? 200;
+  const ridge = options.ridge ?? 1;
   const free = start.map((_, j) => !(options.fixed?.[j] ?? false));
   const idx = free.flatMap((f, j) => (f ? [j] : []));
   let psi = start.slice();
@@ -411,7 +416,7 @@ export function newtonFit(
     let regularised = false;
     if (h === undefined || h.some((v) => !Number.isFinite(v))) {
       const { min } = eigenRange(Hr);
-      const shift = (Number.isFinite(min) ? Math.abs(min) : 0) + 1;
+      const shift = (Number.isFinite(min) ? Math.abs(min) : 0) + ridge;
       h = cholSolve(Hr.map((row, i) => row.map((v, j) => (i === j ? v + shift : v))), gr);
       regularised = true;
       if (h === undefined) { status = 2; break; }

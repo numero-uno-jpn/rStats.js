@@ -150,9 +150,9 @@
     "ja": "検出したいシフトで、標準誤差で表します (既定は 1)。参照値はその半分です。"
   },
   "CusumOptions.sizes#summary": {
-    "hash": "8f8380174428",
-    "en": "The group sizes (individual values: 1).",
-    "ja": "群の大きさです (個別値は 1)。"
+    "hash": "bca7b391cbe5",
+    "en": "The group sizes (individual values: 1; for a matrix the rows' numbers of values, which sizes given replace, as\nqcc).",
+    "ja": "群の大きさです (個別値は 1。行列では行の値の数で、指定した大きさがあればそれが置き換えます。qcc と同じ)。"
   },
   "CusumOptions.stdDev#summary": {
     "hash": "f5169e85a783",
@@ -310,9 +310,9 @@
     "ja": "管理限界の標準偏差の数です (既定は 3)。"
   },
   "EwmaOptions.sizes#summary": {
-    "hash": "8f8380174428",
-    "en": "The group sizes (individual values: 1).",
-    "ja": "群の大きさです (個別値は 1)。"
+    "hash": "bca7b391cbe5",
+    "en": "The group sizes (individual values: 1; for a matrix the rows' numbers of values, which sizes given replace, as\nqcc).",
+    "ja": "群の大きさです (個別値は 1。行列では行の値の数で、指定した大きさがあればそれが置き換えます。qcc と同じ)。"
   },
   "EwmaOptions.stdDev#summary": {
     "hash": "f5169e85a783",
@@ -845,14 +845,14 @@
     "ja": "{@link mqcc} のオプションです。"
   },
   "MqccOptions.center#summary": {
-    "hash": "7a216d15c89f",
-    "en": "The center of the variables (default estimated).",
-    "ja": "変数の中心です (既定は推定)。"
+    "hash": "c7663dbcb27f",
+    "en": "The center of the variables (default estimated); for `\"T2.single\"` the covariance estimated is about it.",
+    "ja": "変数の中心です (既定は推定)。`\"T2.single\"` では、推定する共分散はその中心のまわりのものです。"
   },
   "MqccOptions.confidenceLevel#summary": {
-    "hash": "cf040f678491",
-    "en": "The confidence level of the limits (default (1 - 0.0027)^p).",
-    "ja": "管理限界の信頼水準です (既定は (1 - 0.0027)^p)。"
+    "hash": "557da8c74fe2",
+    "en": "The confidence level of the limits, in (0, 1) (default (1 - 0.0027)^p).",
+    "ja": "管理限界の信頼水準で、(0, 1) の範囲です (既定は (1 - 0.0027)^p)。"
   },
   "MqccOptions.cov#summary": {
     "hash": "265d65ee9d68",
@@ -1040,9 +1040,9 @@
     "ja": "度数です。"
   },
   "ParetoChartResult.names#summary": {
-    "hash": "2bbb8579e77a",
-    "en": "The categories in decreasing order of frequency (ties in the given order).",
-    "ja": "度数の降順に並べたカテゴリです (同じ度数は与えられた順)。"
+    "hash": "2bac127d11d7",
+    "en": "The categories in decreasing order of frequency (ties in the given order, missing frequencies last).",
+    "ja": "度数の降順に並べたカテゴリーです (同じ度数は与えられた順で、欠測の度数は最後)。"
   },
   "ParetoChartResult.percentage#summary": {
     "hash": "0c9cdc95b85b",
@@ -1095,9 +1095,9 @@
     "ja": "{@link processCapability} のオプションです。"
   },
   "ProcessCapabilityOptions.confidenceLevel#summary": {
-    "hash": "d19ad1600fec",
-    "en": "The level of the confidence intervals (default 0.95).",
-    "ja": "信頼区間の水準です (既定は 0.95)。"
+    "hash": "82c90ae55809",
+    "en": "The level of the confidence intervals, in (0, 1) (default 0.95).",
+    "ja": "信頼区間の水準で、(0, 1) の範囲です (既定は 0.95)。"
   },
   "ProcessCapabilityOptions.nsigmas#summary": {
     "hash": "e951f327f3e4",
@@ -1225,9 +1225,9 @@
     "ja": "(0, 1) の確率です: `nsigmas` の代わりに、この水準の確率限界を用います。"
   },
   "QccOptions.k#summary": {
-    "hash": "d2d387ff912e",
-    "en": "The number of points of the moving ranges for xbar.one with `\"MR\"` (default 2, qcc's `k`).",
-    "ja": "`\"MR\"` を用いる xbar.one の移動範囲の点の数です (既定は 2、qcc の `k`)。"
+    "hash": "efc6bce3ee11",
+    "en": "The number of points of the moving ranges for xbar.one with `\"MR\"`: an integer of at least 2 (default 2, qcc's `k`).",
+    "ja": "`\"MR\"` を用いる xbar.one の移動範囲の点の数です: 2 以上の整数 (既定は 2、qcc の `k`)。"
   },
   "QccOptions.labels#summary": {
     "hash": "2439dad11b07",
@@ -1250,24 +1250,24 @@
     "ja": "`newdata` の群のラベルです。"
   },
   "QccOptions.newsizes#summary": {
-    "hash": "2a3d98ce2d8e",
-    "en": "The sizes of the groups of `newdata` (default: as `sizes` when that is one number).",
-    "ja": "`newdata` の群の大きさです (既定は、`sizes` が 1 つの数のときそれと同じ)。"
+    "hash": "a3618f56455a",
+    "en": "The sizes of the groups of `newdata` (default: as `sizes` when that is one number; for a matrix the numbers of\nnon-missing values of its rows).",
+    "ja": "`newdata` の群の大きさです (既定は、`sizes` が 1 つの数のときそれと同じ。行列では行の欠測でない値の数)。"
   },
   "QccOptions.nsigmas#summary": {
-    "hash": "9c5703dbb6df",
-    "en": "The number of standard deviations of the limits (default 3); ignored when `confidenceLevel` is given.",
-    "ja": "管理限界の標準偏差の数です (既定は 3)。`confidenceLevel` が与えられたときは無視されます。"
+    "hash": "491daa6bd9c8",
+    "en": "The number of standard deviations of the limits: positive (default 3); ignored when `confidenceLevel` or `limits` is\ngiven.",
+    "ja": "管理限界の標準偏差の数です: 正の数 (既定は 3)。`confidenceLevel` または `limits` が与えられたときは無視されます。"
   },
   "QccOptions.runLength#summary": {
-    "hash": "f80626d29c8b",
-    "en": "The length of a run on one side of the center that signals (default 7, qcc's `run.length` option).",
-    "ja": "中心線の片側の連が管理外れを知らせる長さです (既定は 7、qcc の `run.length` オプション)。"
+    "hash": "89f232a8c921",
+    "en": "The length of a run on one side of the center that signals: a positive integer (default 7, qcc's `run.length`\noption).",
+    "ja": "中心線の片側の連が管理外れを知らせる長さです: 正の整数 (既定は 7、qcc の `run.length` オプション)。"
   },
   "QccOptions.sizes#summary": {
-    "hash": "8b4277dc7acf",
-    "en": "The group sizes: one number for all groups or one per group. Required for `\"p\"`, `\"np\"` and `\"u\"`; for a matrix\nthe sizes are the numbers of non-missing values of the rows.",
-    "ja": "群の大きさです: すべての群で 1 つの数、または群ごとに 1 つです。`\"p\"`、`\"np\"`、`\"u\"` では必須です。行列では、行の欠測でない値の数が大きさになります。"
+    "hash": "1ebfa0c44a6d",
+    "en": "The group sizes: one number for all groups or one per group. Required for `\"p\"`, `\"np\"` and `\"u\"`. For a matrix\nthey default to the numbers of non-missing values of the rows; sizes given there are used in their place in the\ncenter, the standard deviation and the limits (the statistics are those of the rows' values), as qcc does.",
+    "ja": "群の大きさです: すべての群で 1 つの数、または群ごとに 1 つです。`\"p\"`、`\"np\"`、`\"u\"` では必須です。行列では、行の欠測でない値の数が既定の大きさになります。そこで大きさを与えた場合は、qcc と同じく、中心、標準偏差、管理限界ではそれが代わりに使われます (統計量は行の値のものです)。"
   },
   "QccOptions.stdDev#summary": {
     "hash": "479a48ea61b6",
@@ -1275,9 +1275,9 @@
     "ja": "工程の標準偏差、またはそれを推定する方法です。既定は、xbar と R では `\"UWAVE-R\"` (xbar で群が 25 より大きいときは qcc と同じく `\"RMSDF\"`)、S では `\"UWAVE-SD\"`、xbar.one では `\"MR\"` です。"
   },
   "QccOptions.type#summary": {
-    "hash": "60acaede243a",
-    "en": "The chart (required).",
-    "ja": "管理図の種類です (必須)。"
+    "hash": "538c4167cbac",
+    "en": "The chart. Without it an xbar chart, with qcc's warning \"chart 'type' not specified, assuming \"xbar\"\".",
+    "ja": "管理図の種類です。指定しないと xbar 管理図になり、qcc の警告 \"chart 'type' not specified, assuming \"xbar\"\" が出ます。"
   },
   "QccOverdispersionTestOptions#summary": {
     "hash": "064b96623343",
@@ -1335,9 +1335,9 @@
     "ja": "{@link qcc} の結果です。"
   },
   "QccResult.center#summary": {
-    "hash": "89871a84e10c",
-    "en": "The center: one number, or one per group for an np chart with unequal sizes.",
-    "ja": "中心線です: 1 つの数、または群の大きさが等しくない np 管理図では群ごとに 1 つです。"
+    "hash": "6c046679e70f",
+    "en": "The center: one number, or one per group for an np chart with unequal sizes and no center given.",
+    "ja": "中心線です: 1 つの数、または中心を与えていない、群の大きさが等しくない np 管理図では群ごとに 1 つです。"
   },
   "QccResult.confidenceLevel#summary": {
     "hash": "d9df3275ce1e",
@@ -1590,9 +1590,9 @@
     "ja": "欠測値を、最後の水準 `\"NA\"` として数えます (R の `addNA = TRUE`)。既定は `false` で、その場合はそのような行を除外します。"
   },
   "XtabsOptions.dropUnusedLevels#summary": {
-    "hash": "f4785832f4ef",
-    "en": "Leave out the levels with no row (R's `drop.unused.levels`). Default `false`.",
-    "ja": "該当する行がない水準を除きます (R の `drop.unused.levels`)。既定は `false` です。"
+    "hash": "c341b3b35b9f",
+    "en": "Leave out the levels with no row (R's `drop.unused.levels`; a row left out for a missing value in another factor still counts, as in R). Default `false`.",
+    "ja": "該当する行がない水準を除きます (R の `drop.unused.levels`。ほかの因子の欠測値のために除かれた行は、R と同じくやはり数えます)。既定は `false` です。"
   },
   "XtabsOptions.levels#summary": {
     "hash": "f9e382b09682",
@@ -1820,9 +1820,9 @@
     "ja": "EWMA 管理図です: 群の平均または個別値の指数重み付き移動平均で、中心線から始めます。管理限界は `center +- nsigmas sigma_i` で、`sigma_i = sd / sqrt(n_i) sqrt(lambda / (2 - lambda) (1 - (1 - lambda)^(2 i)))` という qcc の形です。群の大きさが異なるときも、各点自身の大きさを用います。\n\nR の `qcc::ewma()` と同等です。"
   },
   "ewmaSmooth#summary": {
-    "hash": "98db2d1ca228",
-    "en": "EWMA smoothing of y in the order of x. It computes `z_t = lambda y_t + (1 - lambda) z_{t-1}` from `z_0 = start`.\n\nEquivalent to `qcc::ewmaSmooth()` in R.",
-    "ja": "x の順に並べた y の EWMA 平滑化です。`z_0 = start` から `z_t = lambda y_t + (1 - lambda) z_{t-1}` を計算します。\n\nR の `qcc::ewmaSmooth()` と同等です。"
+    "hash": "e74cc0899d06",
+    "en": "EWMA smoothing of y in the order of x. It computes `z_t = lambda y_t + (1 - lambda) z_{t-1}` from `z_0 = start`.\nA lambda outside [0, 1] is an error, as in qcc.\n\nEquivalent to `qcc::ewmaSmooth()` in R.",
+    "ja": "x の順に並べた y の EWMA 平滑化です。`z_0 = start` から `z_t = lambda y_t + (1 - lambda) z_{t-1}` を計算します。[0, 1] の外の lambda は、qcc と同じくエラーです。\n\nR の `qcc::ewmaSmooth()` と同等です。"
   },
   "findInterval#@example": {
     "hash": "f2167be5edf2",

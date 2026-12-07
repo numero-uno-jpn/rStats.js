@@ -206,6 +206,31 @@ function zeroErrorPath(spec: EtsSpec, par: EtsParameters, state: readonly number
 const LOWER = { alpha: 1e-4, beta: 1e-4, gamma: 1e-4, phi: 0.8 };
 const UPPER = { alpha: 0.9999, beta: 0.9999, gamma: 0.9999, phi: 0.98 };
 
+/**
+ * Fixed smoothing parameters within the usual bounds, beta at most alpha and gamma at most 1 - alpha: whether the model
+ * has the component or not, as R's (ets(model = "ANN", phi = 0.5) and ets(beta = -1) of a non-seasonal series are
+ * "No model able to be fitted": experiments/check1351-p2i-expsmooth-probe1.txt)
+ */
+function fixedFeasible(fixed: Partial<Record<"alpha" | "beta" | "gamma" | "phi", number>>): boolean {
+  const inside = (k: "alpha" | "beta" | "gamma" | "phi"): boolean => fixed[k] === undefined || (fixed[k]! >= LOWER[k] && fixed[k]! <= UPPER[k]);
+  if (!inside("alpha") || !inside("beta") || !inside("gamma") || !inside("phi")) return false;
+  if (fixed.beta !== undefined && fixed.alpha !== undefined && fixed.beta > fixed.alpha) return false;
+  if (fixed.gamma !== undefined && fixed.alpha !== undefined && fixed.gamma > 1 - fixed.alpha) return false;
+  return true;
+}
+
+/**
+ * Whether a series is constant as forecast's ets sees it (R's mean absolute difference from the first value within
+ * 1.5e-8 of it): relative only, so that the decision does not depend on the scale (R compares absolutely where the first
+ * value is below 1.5e-8 in size: 1e-305 (1 + (0, 1, 0, 1, ...)) is constant there; experiments/
+ * check1351-p2i-expsmooth-probe1.txt)
+ */
+function etsConstant(x: readonly number[]): boolean {
+  const a = x[0]!;
+  let d = 0; for (const v of x) d += Math.abs(v - a);
+  return a === 0 ? d === 0 : d / x.length <= 1.5e-8 * Math.abs(a);
+}
+
 /** The admissible region (Hyndman et al. 2008, ch. 10): the discount matrix F - g w' of the linear model is stable. */
 export function admissible(spec: EtsSpec, al: number, be: number, ga: number, ph: number): boolean {
   const { trend, season, m } = spec;
@@ -399,7 +424,7 @@ export interface EtsOptions {
   frequency?: number;
   /** Three letters (error, trend, season) of A, M, N and Z (chosen); default "ZZZ". */
   model?: string;
-  /** true / false, or undefined to try both when the trend is chosen. */
+  /** true / false, or undefined to try both (for a trend given by its letter too, as R's). */
   damped?: boolean;
   /** A fixed value of the level smoothing parameter. Estimated when undefined. */
   alpha?: number;
@@ -529,7 +554,10 @@ function unscaleFit(fs: EtsResult, c: number, lambda: number | null, biasadj: bo
 /**
  * Exponential smoothing state space model (forecast's `ets()`): one model, or the smallest information criterion
  * among the allowed models for the letters given as "Z". The parameters are estimated to the optimum of the
- * likelihood within the usual bounds and the admissible region (R's optimiser can stop earlier).
+ * likelihood within the usual bounds and the admissible region (R's optimiser can stop earlier). As R's, a constant
+ * series without missing values and with no model given is simple exponential smoothing (method "Simple exponential
+ * smoothing", alpha 0.99999, the criteria NaN), and fixed smoothing parameters outside the usual bounds are an error
+ * whether the model has the component or not.
  * Equivalent to `forecast::ets()` in R.
  *
  * @category Time series
@@ -553,6 +581,28 @@ export function ets(y: readonly number[], options: EtsOptions = {}): EtsResult {
   const fixed: Partial<Record<"alpha" | "beta" | "gamma" | "phi", number>> = {};
   for (const k of ["alpha", "beta", "gamma", "phi"] as const) if (options[k] !== undefined) fixed[k] = options[k]!;
   const ic = options.ic ?? "aicc"; const nmse = options.nmse ?? 3; const biasadj = options.biasadj ?? false;
+  // a constant series without missing values and no model given: forecast's simple exponential smoothing with alpha
+  // 0.99999 started at the first value, no likelihood (R's NULL: NaN), the options left unused (lambda too) except
+  // that rStats.js still checks them (R does not: ets(rep(20, 20), nmse = -1) is the same fit); a model given, also
+  // "ZZZ", or a missing value: the fit below (experiments/check1351-p2i-expsmooth-probe1.txt, UNRESOLVED-ts-4)
+  const constantSes = options.model === undefined && x.every((v) => !Number.isNaN(v)) && etsConstant(x);
+  // (R's checks: experiments/check1351-p2f-expsmooth-probe1.txt, check1351-p2i-expsmooth-probe1.txt)
+  if (!(m0 > 0)) throw new RangeError("'frequency' must be positive");
+  if (!(nmse >= 1 && nmse <= 30)) throw new RangeError("nmse out of range");
+  if (!fixedFeasible(fixed)) throw new Error("ets: no model able to be fitted");
+  if (!constantSes) {
+    // the letters given: a damped trend without a trend, M with additive only, the restricted combinations and a
+    // seasonal letter on non-seasonal data are R's errors
+    const given = (i: number, k: string): boolean => model[i] === k;
+    if ((options.damped === true && given(1, "N")) || (additiveOnly && /M/.test(model))
+      || (restrict && ((given(0, "A") && (given(1, "M") || given(2, "M"))) || (given(0, "M") && given(1, "M") && given(2, "A"))))) throw new RangeError("Forbidden model combination");
+    if ((given(2, "A") || given(2, "M")) && m0 <= 1) throw new RangeError("Nonseasonal data");
+  } else {
+    const spec: EtsSpec = { error: "A", trend: "N", damped: false, season: "N", m: 1 };
+    const f = etsAt(x, spec, { alpha: 0.99999, l: x[0]! }, 2);
+    const sse = f.residuals.reduce((a, v) => a + v * v, 0);
+    return withEtsWarnings({ ...f, method: "Simple exponential smoothing", loglik: NaN, aic: NaN, bic: NaN, aicc: NaN, sigma2: sse / x.length, mse: NaN, x: x.slice() }, []);
+  }
   // a large common value (beyond 1024 times the range) taken out when every candidate model is additive (they are
   // exactly shift equivariant; the level then sits near 0, where the optimiser resolves it: AAdN on Nile + 1e8 had
   // stopped 5e-4 lower in log-likelihood and 3e-4 off in the forecasts; log 110), added back to the level
@@ -573,7 +623,10 @@ export function ets(y: readonly number[], options: EtsOptions = {}): EtsResult {
     const start = { alpha: 0.5, ...(trend !== "N" ? { beta: 0.05 } : {}), ...(season !== "N" ? { gamma: 0.05 } : {}), ...(spec.damped ? { phi: 0.95 } : {}), ...fixed };
     const f = fitModel(zs, spec, start, init);
     if (!f) throw new Error("ets: no model able to be fitted");
-    return withEtsWarnings(unscaleFit(finish(zs, { ...f, nParams: Object.keys(start).length - Object.keys(fixed).length + 1 + (trend !== "N" ? 1 : 0) + (season !== "N" ? m0 - 1 : 0) }, nmse, null, false, zs), c, lambda, biasadj, x, sh), warnings);
+    // the errors are 0: sigma2 0 (the sum of squares over n - p was 0 / 0 for few values, which left the intervals
+    // and the simulated paths NaN; R's are the point forecasts: experiments/fuzz1351-timeseries-expsmooth.json)
+    const fc = finish(zs, { ...f, nParams: Object.keys(start).length - Object.keys(fixed).length + 1 + (trend !== "N" ? 1 : 0) + (season !== "N" ? m0 - 1 : 0) }, nmse, null, false, zs);
+    return withEtsWarnings(unscaleFit({ ...fc, sigma2: 0 }, c, lambda, biasadj, x, sh), warnings);
   }
   // short series as R's (log 107-108): with n <= m the seasonal component is dropped; a model with n <= npars + 4
   // (npars = the smoothing parameters and the initial states) is not fitted by the likelihood but by the one-step
@@ -589,7 +642,10 @@ export function ets(y: readonly number[], options: EtsOptions = {}): EtsResult {
     if (season0 !== "N" && !seasonal) continue;
     if ((error0 === "M" || trend0 === "M" || season0 === "M") && !positive) continue;
     if (restrict && ((error0 === "A" && (trend0 === "M" || season0 === "M")) || (error0 === "M" && trend0 === "M" && season0 === "A"))) continue;
-    const dampedSet = trend0 === "N" ? [false] : options.damped === undefined ? (model[1] === "Z" ? [true, false] : [false]) : [options.damped];
+    // damped undefined: both tried for any trend, a given letter too, as R's (forecast's help: "If NULL, both damped and
+    // non-damped trends will be tried"; ets(model = "AAA") of experiments/fuzz1351-timeseries-expsmooth.json's largeN
+    // case is R's ETS(A,Ad,A); rStats.js tried the damped trend only for the letter Z)
+    const dampedSet = trend0 === "N" ? [false] : options.damped === undefined ? [true, false] : [options.damped];
     for (const damped0 of dampedSet) {
       const season = n <= m0 ? "N" : season0; const m = season === "N" ? 1 : m0;
       const nSmooth = 1 + (trend0 !== "N" ? 1 : 0) + (season !== "N" ? 1 : 0) + (damped0 ? 1 : 0)
@@ -635,6 +691,9 @@ export function ets(y: readonly number[], options: EtsOptions = {}): EtsResult {
   if (!best) { let mse = Infinity; for (const f of fits) if (f.simple && f.r.mse < mse) { mse = f.r.mse; best = f.r; } }
   if (!best && firstError) throw firstError;
   if (!best) throw new Error("ets: no model able to be fitted");
+  // a damped trend asked for where the simple fits drop it: forecast's warning (holt(damped = TRUE) of 2 to 5 values:
+  // experiments/fuzz1351-timeseries-expsmooth.json)
+  if (options.damped === true && fits.some((f) => f.r === best && f.simple)) warnings.unshift("Not enough data to use damping");
   return withEtsWarnings(unscaleFit(best, c, lambda, biasadj, x, sh), warnings);
 }
 
@@ -720,7 +779,10 @@ export function forecastEts(fit: EtsResult, options: { h?: number; level?: reado
 
 /** forecastEts on the fit's own scale, before the inverse Box-Cox transformation. */
 function forecastEtsScaled(fit: EtsResult, options: { h?: number; level?: readonly number[]; npaths?: number; seed?: number }): { mean: number[]; lower: number[][]; upper: number[][]; level: number[]; variance: number[] | null } {
-  const spec = fit.spec; const m = spec.m; const h = options.h ?? (m > 1 ? 2 * m : 10); const level = [...(options.level ?? [80, 95])];
+  const spec = fit.spec; const m = spec.m; const h0 = options.h ?? (m > 1 ? 2 * m : 10); const level = [...(options.level ?? [80, 95])];
+  // (R's errors: "Forecast horizon out of bounds" at 0 and below, "cannot assign 'tsp'" below 1; a fraction truncated)
+  if (!(h0 >= 1)) throw new RangeError("Forecast horizon out of bounds");
+  const h = Math.floor(h0);
   const par = fit.par; const last = fit.states[fit.states.length - 1]!; const s2 = fit.sigma2;
   const al = par.alpha, be = par.beta ?? 0, ga = par.gamma ?? 0, ph = spec.damped ? par.phi ?? 1 : 1;
   let mean = zeroErrorPath(spec, par, last, h);

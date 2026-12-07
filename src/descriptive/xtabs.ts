@@ -100,7 +100,7 @@ export interface XtabsOptions {
   weights?: Sample | string;
   /** Count missing values as a level `"NA"`, the last (R's `addNA = TRUE`). Default `false`: such rows are left out. */
   addNA?: boolean;
-  /** Leave out the levels with no row (R's `drop.unused.levels`). Default `false`. */
+  /** Leave out the levels with no row (R's `drop.unused.levels`; a row left out for a missing value in another factor still counts, as in R). Default `false`. */
   dropUnusedLevels?: boolean;
   /** The levels of factors, by column (as `factor(x, levels = ...)`); values not among them are missing. */
   levels?: Record<string, readonly string[]>;
@@ -191,9 +191,12 @@ export function xtabs(formula: string, data: DataFrame, options: XtabsOptions = 
   });
   const keep = Array.from({ length: n }, (_, i) => factors.every((f) => f.codes[i]! >= 0));
   if (options.dropUnusedLevels === true) {
+    // a level is used where any row has it, also a row left out for a missing value in another factor (R drops the
+    // unused levels of each factor before the missing rows: experiments/check1351-p3c-tables-probe1.txt; with the
+    // complete rows only, xtabs(~ g + h) of g = c("a", NA), h = c("p", "q") lost the level q; 1.35.1)
     factors.forEach((f) => {
       const used = f.levels.map(() => false);
-      f.codes.forEach((c, i) => { if (keep[i]) used[c] = true; });
+      f.codes.forEach((c) => { if (c >= 0) used[c] = true; });
       const map = new Map<number, number>();
       f.levels = f.levels.filter((_, k) => { if (used[k]) map.set(k, map.size); return used[k]; });
       f.codes = f.codes.map((c) => map.get(c) ?? -1);

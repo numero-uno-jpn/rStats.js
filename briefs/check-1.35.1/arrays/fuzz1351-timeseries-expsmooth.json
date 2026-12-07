@@ -1,0 +1,265 @@
+{
+  "$comment": "The covering arrays of experiments/fuzz1351-timeseries-expsmooth.R (1.35.1 P2, time series: exponential smoothing). The series is 20 plus an AR(1) filter of a sample (coefficient 0.5 or 1) and a wave of period 4 (or of the row's frequency), 3 to 8 seasons unless the row asks for one or 2 to 5 values, with the row's axes; frequency is the ts' (custom). HoltWinters' s.start (given) is the first period's deviations from its mean. predict.HoltWinters takes HoltWinters of a series of frequency 4 (custom: the fit); forecast.ets takes ets of the series with the model of the extra factor model (ANN analytic, MAM exact moments, MMN simulated: npaths and seed set.seed before the call). ets' model (string) is one of ANN, AAN, AAA, MNM, ZZZ chosen by the row's seed. level given is c(50, 90). largeN: one case per function outside the arrays.",
+  "seeds": [
+    1351001,
+    1351002,
+    1351003
+  ],
+  "functions": {
+    "HoltWinters": {
+      "export": "holtWinters",
+      "factors": [
+        "frequency",
+        "alpha",
+        "beta",
+        "gamma",
+        "seasonal",
+        "startPeriods",
+        "lStart",
+        "bStart",
+        "sStart",
+        "@na",
+        "@ties",
+        "@constant",
+        "@single",
+        "@smallN",
+        "@scaleHuge",
+        "@scaleTiny",
+        "@pow2",
+        "@offset",
+        "@outlier"
+      ],
+      "custom": [
+        "frequency",
+        "sStart"
+      ],
+      "r": {
+        "startPeriods": "start.periods",
+        "lStart": "l.start",
+        "bStart": "b.start",
+        "sStart": "s.start"
+      },
+      "levels": {
+        "beta": [
+          "default",
+          "false",
+          "<0",
+          "0",
+          "(0,1)",
+          ">=1"
+        ],
+        "gamma": [
+          "default",
+          "false",
+          "<0",
+          "0",
+          "(0,1)",
+          ">=1"
+        ]
+      }
+    },
+    "predict.HoltWinters": {
+      "export": "predictHoltWinters",
+      "factors": [
+        "nAhead",
+        "predictionInterval",
+        "level",
+        "@na",
+        "@ties",
+        "@constant",
+        "@single",
+        "@smallN",
+        "@scaleHuge",
+        "@scaleTiny",
+        "@pow2",
+        "@offset",
+        "@outlier"
+      ],
+      "r": {
+        "nAhead": "n.ahead",
+        "predictionInterval": "prediction.interval"
+      }
+    },
+    "ets": {
+      "export": "ets",
+      "factors": [
+        "frequency",
+        "model",
+        "damped",
+        "alpha",
+        "beta",
+        "gamma",
+        "phi",
+        "additiveOnly",
+        "allowMultiplicativeTrend",
+        "restrict",
+        "ic",
+        "lambda",
+        "biasadj",
+        "nmse",
+        "optCrit",
+        "@na",
+        "@ties",
+        "@constant",
+        "@single",
+        "@smallN",
+        "@scaleHuge",
+        "@scaleTiny",
+        "@pow2",
+        "@offset",
+        "@outlier"
+      ],
+      "custom": [
+        "frequency",
+        "model"
+      ],
+      "r": {
+        "additiveOnly": "additive.only",
+        "allowMultiplicativeTrend": "allow.multiplicative.trend",
+        "optCrit": "opt.crit"
+      }
+    },
+    "forecast.ets": {
+      "export": "forecastEts",
+      "factors": [
+        "h",
+        "level",
+        "npaths",
+        "seed",
+        "biasadj",
+        "model",
+        "@na",
+        "@ties",
+        "@constant",
+        "@single",
+        "@smallN",
+        "@scaleHuge",
+        "@scaleTiny",
+        "@pow2",
+        "@offset",
+        "@outlier"
+      ],
+      "custom": [
+        "level",
+        "seed"
+      ],
+      "extra": {
+        "model": [
+          "default",
+          "MAM",
+          "MMN"
+        ]
+      }
+    },
+    "ses": {
+      "export": "ses",
+      "factors": [
+        "h",
+        "level",
+        "initial",
+        "alpha",
+        "@na",
+        "@ties",
+        "@constant",
+        "@single",
+        "@smallN",
+        "@scaleHuge",
+        "@scaleTiny",
+        "@pow2",
+        "@offset",
+        "@outlier"
+      ],
+      "custom": [
+        "level"
+      ]
+    },
+    "holt": {
+      "export": "holt",
+      "factors": [
+        "h",
+        "level",
+        "damped",
+        "exponential",
+        "initial",
+        "@na",
+        "@ties",
+        "@constant",
+        "@single",
+        "@smallN",
+        "@scaleHuge",
+        "@scaleTiny",
+        "@pow2",
+        "@offset",
+        "@outlier"
+      ],
+      "custom": [
+        "level"
+      ]
+    },
+    "hw": {
+      "export": "hw",
+      "factors": [
+        "frequency",
+        "h",
+        "level",
+        "seasonal",
+        "damped",
+        "initial",
+        "@na",
+        "@ties",
+        "@constant",
+        "@single",
+        "@smallN",
+        "@scaleHuge",
+        "@scaleTiny",
+        "@pow2",
+        "@offset",
+        "@outlier"
+      ],
+      "custom": [
+        "frequency",
+        "level"
+      ]
+    },
+    "croston": {
+      "export": "croston",
+      "factors": [
+        "h",
+        "alpha",
+        "type",
+        "@na",
+        "@ties",
+        "@constant",
+        "@single",
+        "@smallN",
+        "@scaleHuge",
+        "@scaleTiny",
+        "@pow2",
+        "@offset",
+        "@outlier"
+      ]
+    },
+    "thetaf": {
+      "export": "thetaf",
+      "factors": [
+        "frequency",
+        "h",
+        "level",
+        "@na",
+        "@ties",
+        "@constant",
+        "@single",
+        "@smallN",
+        "@scaleHuge",
+        "@scaleTiny",
+        "@pow2",
+        "@offset",
+        "@outlier"
+      ],
+      "custom": [
+        "frequency",
+        "level"
+      ]
+    }
+  }
+}

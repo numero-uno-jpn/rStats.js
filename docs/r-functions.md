@@ -264,7 +264,7 @@ each function in detail: [the API reference](https://numero-uno-jpn.github.io/rS
 | `fft()` | `fft` | The discrete Fourier transform y[h] = sum_k z[k] exp(-2 pi i k h / n) of a real or complex vector of any length. |
 | `filter()` | `tsFilter` | Linear filtering of a series (stats' `filter()`): convolution, y_i = sum_j f_j x_{i + o - (j - 1)} with o = 0 for `sides: 1` and floor(p / 2) for `sides: 2`, or recursive, y_i = x_i + sum_j f_j y_{i - j} with `init`. |
 | `forecast::findfrequency()` | `findfrequency` | The dominant period of a series (forecast's `findfrequency()`): 1 unless the maximum of the AR spectrum of the detrended series exceeds 10; then round(1 / f) at the maximum, or, when the maximum is at the lowest frequency, at the largest value after the spectrum first rises. |
-| `forecast::forecast()` | `forecast` | Forecasts from a series or a fitted model (forecast's `forecast()`): - a series: ets, or stlf when the period is 13 or more and the series is longer than two periods; - an `ets` fit, a `forecastArima` / `autoArima` fit, a stats `arima` fit, an `stlm` fit, a `holtWinters` fit or an `ar` fit. |
+| `forecast::forecast()` | `forecast` | Forecasts from a series or a fitted model (forecast's `forecast()`): - a series: ets, or stlf when the period is 13 or more and the series is longer than two periods, and `meanf` for a series of at most three values (as R's); - an `ets` fit, a `forecastArima` / `autoArima` fit, a stats `arima` fit, an `stlm` fit, a `holtWinters` fit or an `ar` fit. |
 | `forecast::forecast()` | `forecastEts` | Point forecasts and prediction intervals from an `ets` fit (forecast's `forecast.ets()`): the analytic variances of classes 1 and 2, the exact moments of class 3, and simulation otherwise (npaths paths with rStats.js's R-compatible generator, seeded by `seed`: the same draws as R after `set.seed(seed)`, and the intervals the type 8 quantiles of the paths, as forecast). |
 | `forecast::forecast()` | `forecastFromArima` | Point forecasts and prediction intervals from a `forecastArima` fit (forecast's `forecast.Arima()`). |
 | `forecast::forecast()` | `forecastStlm` | Forecasts from an `stlm` fit (forecast's `forecast.stlm()`): the model's forecasts of the seasonally adjusted series plus the last cycle of the seasonal component, back-transformed with the fit's lambda. |
@@ -272,7 +272,7 @@ each function in detail: [the API reference](https://numero-uno-jpn.github.io/rS
 | `forecast::holt()` | `holt` | Holt's linear trend method (forecast's `holt()`): ets AAN; `initial: "simple"` starts at l = y_1, b = y_2 - y_1. |
 | `HoltWinters()` | `holtWinters` | Holt-Winters filtering (stats' `HoltWinters()`): exponential smoothing with optional trend and seasonal components, the start values from decompose() of the first start.periods periods, the parameters minimising the SSE. |
 | `forecast::hw()` | `hw` | Holt-Winters seasonal method (forecast's `hw()`): ets AAA or MAM (damped. |
-| `forecast::InvBoxCox()` | `invBoxCox` | The inverse Box-Cox transformation, with forecast's bias adjustment when `fvar` is given and `biasadj` is true. |
+| `forecast::InvBoxCox()` | `invBoxCox` | The inverse Box-Cox transformation, with forecast's bias adjustment when `biasadj` is true. |
 | `tseries::jarque.bera.test()` | `jarqueBeraTest` | The Jarque-Bera test for normality (tseries' `jarque.bera.test()`): n (S^2/6 + (K - 3)^2/24) with the moments over n, chi-squared with 2 df. |
 | `KalmanForecast()` | `kalmanForecast` | Forecasts nAhead observations from the model's current state. |
 | `KalmanLike()` | `kalmanLike` | The likelihood of a series under a state-space model by the Kalman filter. |
@@ -304,7 +304,7 @@ each function in detail: [the API reference](https://numero-uno-jpn.github.io/rS
 | `forecast::rwf()` | `rwf` | Random walk forecasts (forecast's `rwf()`), with a drift (y_n - y_1)/(n - 1) when `drift`. sigma = sqrt(mean(res^2)) without a drift, sd(res) with one; se_h = sigma sqrt(h) or sigma sqrt(h (1 + h/(n - 1))). |
 | `forecast::seasadj()` | `seasadj` | The seasonally adjusted series of an mstl / stl decomposition. |
 | `forecast::seasonal()` | `seasonalComponent` | The seasonal component of an `mstl` decomposition (forecast's `seasonal()`; zeros without one). |
-| `forecast::seasonaldummy()` | `seasonaldummy` | Seasonal dummies (forecast's `seasonaldummy()`): m - 1 columns, the last period omitted; `start` the cycle position of the first row. |
+| `forecast::seasonaldummy()` | `seasonaldummy` | Seasonal dummies (forecast's `seasonaldummy()`): m - 1 columns, the last period omitted; `start` the cycle position (1-based; 0 is the last period of the cycle before, as R's start c(1, 0)) of the first row. |
 | `forecast::ses()` | `ses` | Simple exponential smoothing (forecast's `ses()`): ets(y, "ANN"), or with `initial: "simple"` the level started at y_1 and alpha minimising the one-step SSE. |
 | `forecast::snaive()` | `snaive` | Seasonal naive forecasts (forecast's `snaive()`): y_{n - m + ...}, se_h = sigma sqrt(floor((h - 1)/m) + 1). |
 | `spec.ar()` | `specAr` | The spectral density of an autoregression fitted to x: var.pred / \|1 - sum a_k e^{-2 pi i f k}\|^2 / frequency at nFreq frequencies from 0 to frequency / 2. |
@@ -442,7 +442,7 @@ each function in detail: [the API reference](https://numero-uno-jpn.github.io/rS
 | `qlnorm()` | `qlnorm` | Quantile function of the log-normal distribution. |
 | `qlogis()` | `qlogis` | Quantile function of the logistic distribution. |
 | `mvtnorm::qmvnorm()` | `qmvnorm` | The equicoordinate quantile of the multivariate normal, as mvtnorm's `qmvnorm(p, tail, corr)`. |
-| `mvtnorm::qmvt()` | `qmvt` | The equicoordinate quantile of the multivariate t: the c with P(−c ≤ T ≤ c) = p, as mvtnorm's `qmvt(p, tail, df, corr)`. |
+| `mvtnorm::qmvt()` | `qmvt` | The equicoordinate quantile of the multivariate t: the c with P(−c ≤ T ≤ c) = p, as mvtnorm's `qmvt(p, tail, df, corr)` (df 0 or Infinity: the normal; a negative df. |
 | `qnbinom()` | `qnbinom` | Quantile function of the negative binomial distribution. |
 | `qnorm()` | `qnorm` | Quantile function of the normal distribution. |
 | `extraDistr::qpareto()` | `qpareto` | Quantile function of the Pareto distribution. |
@@ -641,7 +641,7 @@ each function in detail: [the API reference](https://numero-uno-jpn.github.io/rS
 | `pROC::multiclass.roc()` | `multiclassRoc` | The multi-class area under the ROC curve of Hand and Till (2001). |
 | `netmeta::netcomb()` | `netcomb` | `discomb` for a fitted network (netmeta's `netcomb()`). |
 | `netmeta::netconnection()` | `netconnection` | The connected components of a network (netmeta's `netconnection()`): the number of subnets, the numbers of studies k, treatments n and comparisons, and the distance matrix. |
-| `netmeta::netleague()` | `netleague` | The league table (netmeta's `netleague()`): the diagonal the treatments, the lower triangle [i][j] the network estimate of the column treatment against the row treatment (TE[j][i]) with its interval, the upper triangle the direct estimates; "est" with `digits` decimals, the bounds of a table padded to a common width. |
+| `netmeta::netleague()` | `netleague` | The league table (netmeta's `netleague()`): the diagonal the treatments, the lower triangle [i][j] the network estimate of the column treatment against the row treatment (TE[j][i]) with its interval, the upper triangle the direct estimates; "est" by default, the estimate with `digits` decimals and the bounds as netmeta prints them: rounded to `digits` and formatted as R's format() does a vector, one for the lower bounds and one for the upper bounds of the network estimates and of the direct ones: common decimals with trailing zeros dropped, a common width, scientific notation where it is narrower (1e+08). |
 | `netmeta::netmeasures()` | `netmeasures` | Network measures (netmeta's `netmeasures()`): the direct evidence proportion of each comparison, v_network / v_direct, for the random-effects model or the common-effect model. netmeta's mean path length and minimal parallelism are not provided. |
 | `netmeta::netmeta()` | `netmeta` | Frequentist network meta-analysis (netmeta's `netmeta()`): contrasts TE with standard errors seTE from studies studlab; the common effects by weighted least squares on the network graph, Q on sum(arms - 1) - (n - 1) df, tau2 by the DL generalisation of Jackson, White and Riley (2012), the random effects with seTE^2 + tau2, the direct estimates, the prediction interval (t on df.Q), and Q split into heterogeneity and inconsistency. |
 | `netmeta::netposet()` | `netposet` | The partial order of treatments over several outcomes (netmeta's `netposet()`). |
@@ -657,7 +657,7 @@ each function in detail: [the API reference](https://numero-uno-jpn.github.io/rS
 | `pairwise.prop.test()` | `pairwisePropTest` | Pairwise two-group tests of equal proportions, with adjusted p-values. |
 | `pairwise.t.test()` | `pairwiseTTest` | Pairwise t tests between groups, with adjusted p-values. |
 | `pairwise.wilcox.test()` | `pairwiseWilcoxTest` | Pairwise Wilcoxon rank sum tests between groups, with adjusted p-values. |
-| `netmeta::pairwise()` | `pairwise` | Contrasts from arm-level data (netmeta's `pairwise()`): every pair of arms of each study. |
+| `netmeta::pairwise()` | `pairwise` | Contrasts from arm-level data (netmeta's `pairwise()`): every pair of arms of each study, the studies in the order of their sorted labels. |
 | `psych::partial.r()` | `partialR` | Partial correlation of columns `i` and `j` of `x` given all its other columns. |
 | `nortest::pearson.test()` | `pearsonTest` | Pearson chi-square test for normality, with classes of equal probability under the fitted normal distribution. |
 | `outliers::pgrubbs()` | `pgrubbs` | Cumulative distribution of the type-10 Grubbs statistic. |

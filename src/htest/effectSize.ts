@@ -162,8 +162,12 @@ function standardizedDifference(x: Sample, y: Sample | undefined, options: Cohen
   if (ci === null) return { name, value, warnings };
   const level = alt === "two.sided" ? ci : 2 * ci - 1;
   const t = (d - muS) / se;
-  let ciLow = ncpOfT(t, df, (1 + level) / 2) * Math.sqrt(h) * j;
-  let ciHigh = ncpOfT(t, df, (1 - level) / 2) * Math.sqrt(h) * j;
+  // a constant sample (s = 0): d is ±Infinity (NaN at mu) and the interval is not defined, NaN as effectsize's NA but
+  // for the open side of a one-sided interval (the root search threw "lower < upper is not fulfilled";
+  // experiments/fuzz1351-tests-Bes.json)
+  const finite = Number.isFinite(t);
+  let ciLow = finite ? ncpOfT(t, df, (1 + level) / 2) * Math.sqrt(h) * j : NaN;
+  let ciHigh = finite ? ncpOfT(t, df, (1 - level) / 2) * Math.sqrt(h) * j : NaN;
   if (alt === "less") ciLow = -Infinity;
   if (alt === "greater") ciHigh = Infinity;
   return { name, value, ci, ciLow, ciHigh, warnings };
@@ -410,6 +414,10 @@ function normalizeSS(rows: { ss: number }[]): void {
 
 const NEEDS = "needs a table of anova() or Anova(), a fit from lm() or aov() with a formula, its aovSummary(), or a result of aovEz()";
 
+/** The warnings of the effect sizes of a fit: its own but summary.lm's and anova's, and summary.aov's */
+const OF_TABLE = new Set(["essentially perfect fit: summary may be unreliable", "ANOVA F-tests on an essentially perfect fit are unreliable"]);
+const fitWarnings = (fit: LmFormulaResult): string[] => unreported(() => aovSummary(fit)).warnings.filter((w) => !OF_TABLE.has(w));
+
 function anovaEffectSize(model: AnovaEffectSizeModel, kind: Kind, options: EtaSquaredOptions): AnovaEffectSizeTable {
   if (typeof model !== "object" || model === null) throw new TypeError(NEEDS);
   if (isStrataFit(model) || isStrataSummary(model) || isEz(model)) return strataEffectSize(model, kind, options);
@@ -457,13 +465,16 @@ function anovaEffectSize(model: AnovaEffectSizeModel, kind: Kind, options: EtaSq
     const v = mode === "partial" ? (ss - df * mse) / (ss + sse) : (ss - df * mse) / ssTot;
     return Math.max(0, v);
   };
-  const column = `${kind}${mode === "plain" ? "" : `_${mode}`}`;
+  // (a single term with generalized: eta squared itself, named as effectsize names it)
+  const column = `${kind}${mode === "plain" ? (single && gen !== false ? "_generalized" : "") : `_${mode}`}`;
   return {
     colNames: ci === null ? [column] : [column, "CI", "CI_low", "CI_high"],
     rowNames: terms.map((t) => t.name),
     table: terms.map((t) => (ci === null ? [value(t)] : withInterval(value(t), t.df, dfe, ci, alt))),
-    // the warnings of the table (and so of the fit it came from), as for models with error strata
-    warnings: Array.isArray(given.warnings) ? [...given.warnings] : [],
+    // the warnings of the table (and so of the fit it came from), as for models with error strata; of a fit, those of
+    // its summary as aov (R 4.6's summary.aov "essentially perfect fit for ‘1’"), not those of summary.lm and anova
+    // (effectsize gives none of them; experiments/fuzz1351-tests-Bes.json)
+    warnings: isFit(model) ? fitWarnings(model) : Array.isArray(given.warnings) ? [...given.warnings] : [],
   };
 }
 

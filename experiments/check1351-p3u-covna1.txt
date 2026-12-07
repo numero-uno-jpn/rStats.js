@@ -1,0 +1,6 @@
+case 413 full 0.000168351508093457 
+case 413 complete 0.000111851312502642 
+case 326 full incompatible dimensions 
+case 326 complete -0.00242195092322643 
+case 390 full NA 
+case 390 complete 0.00466489103926963 

@@ -156,6 +156,54 @@
       ]
     },
     {
+      "id": "D1148",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Plot data (1.21.0)",
+          "`density`, `bwNrd0`, `bwNrd`"
+        ],
+        "ja": [
+          "描画用のデータ (1.21.0)",
+          "`density`、`bwNrd0`、`bwNrd`"
+        ]
+      },
+      "version": "1.35.1",
+      "text": {
+        "en": "- **density with n below 1** (`density`, 1.35.1): an error in rStats.js ('n' must be a positive number); R estimates on max(n, 512) points and returns ceiling(n) = 1 point.",
+        "ja": "- **n が 1 未満の density** (`density`, 1.35.1): rStats.js ではエラーです ('n' must be a positive number)。R は max(n, 512) 点で推定し、ceiling(n) = 1 点を返します。"
+      },
+      "functions": [
+        "density"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/fuzz1351-descriptive-basic.json"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-06"
+      },
+      "notes": "",
+      "tags": [
+        "area:descriptive-statistics",
+        "topic:validation"
+      ]
+    },
+    {
       "id": "D0820",
       "kind": "item",
       "section": {

@@ -94,7 +94,10 @@ export interface CaSummary {
  * @category Multivariate analysis
  */
 export interface CaCoordOptions {
-  /** Coordinate scaling convention for the row and column maps. */
+  /**
+   * Coordinate scaling convention for the row and column maps. Default `"standard"` (R's cacoord: the first of its
+   * types). "symbiplot" scales both sides by the square roots of the singular values.
+   */
   type?:
     | "standard"
     | "principal"
@@ -108,9 +111,13 @@ export interface CaCoordOptions {
     | "colgreen";
   /** One-based dimensions to include. */
   dim?: readonly number[];
-  /** Whether to return only row coordinates. */
+  /**
+   * The rows only (`true`, unless `cols` is `true` too). As R's cacoord: both sides when `rows` and `cols` are both
+   * left out or both `true`; the row coordinates when `rows` is `true`; the column coordinates in every other case
+   * (also `rows: false` with `cols` left out or `false`).
+   */
   rows?: boolean;
-  /** Whether to return only column coordinates. */
+  /** The columns only (`true`, unless `rows` is `true` too); see `rows`. */
   cols?: boolean;
 }
 
@@ -437,7 +444,7 @@ export interface CaCoordMaps {
  */
 export function caCoord(result: CaFit, options: CaCoordOptions = {}): CaMatrix | CaCoordMaps {
   checkOptions(options, CA_COORD_KEYS, "caCoord"); // generated: option-keys.mjs
-  const type = options.type ?? "symmetric",
+  const type = options.type ?? "standard",
     allowed = [
       "standard",
       "principal",
@@ -476,7 +483,7 @@ export function caCoord(result: CaFit, options: CaCoordOptions = {}): CaMatrix |
   if (type === "symmetric") rm = cm = "principal";
   if (type === "rowprincipal") rm = "principal";
   if (type === "colprincipal") cm = "principal";
-  if (type === "symbiplot") rm = cm = "standard";
+  if (type === "symbiplot") rm = cm = "symmetric";
   if (type === "rowgab") {
     rm = "principal";
     cm = "gab";
@@ -495,7 +502,8 @@ export function caCoord(result: CaFit, options: CaCoordOptions = {}): CaMatrix |
   }
   const rows = make(result.rowcoord.values, result.rowmass, "row", rm),
     columns = make(result.colcoord.values, result.colmass, "col", cm);
-  if (options.rows === true && options.cols !== true) return rows;
-  if (options.cols === true && options.rows !== true) return columns;
-  return { rows, columns };
+  // R's cacoord gives both sides only for rows and cols both NA or both TRUE, the rows for rows = TRUE, and the columns
+  // otherwise, also for rows = FALSE and cols = FALSE (experiments/check1351-p2g-cacoord1)
+  if ((options.rows === undefined && options.cols === undefined) || (options.rows === true && options.cols === true)) return { rows, columns };
+  return options.rows === true ? rows : columns;
 }

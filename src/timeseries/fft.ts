@@ -192,7 +192,7 @@ const toComplex = (z: readonly number[] | ComplexVector): [Float64Array, Float64
  * The discrete Fourier transform y[h] = sum_k z[k] exp(-2 pi i k h / n) of a real or complex vector of any length (the
  * inverse with +, not divided by n). Equivalent to R's `fft()`. A vector only; agrees with R to 1e-12 relative (R's
  * error for a length with a large prime factor is about 1e-13; rStats.js's stays about 1e-15). A missing value makes
- * every value NaN, as R.
+ * every value NaN (R leaves some values finite).
  *
  * @example
  * ```ts
@@ -206,6 +206,9 @@ export function fft(z: readonly number[] | ComplexVector, options: FftOptions = 
   if (isOptionsObject(z)) checkOptions(z, FFT_KEYS_0, "fft"); // generated: option-keys.mjs
   checkOptions(options, FFT_KEYS_1, "fft"); // generated: option-keys.mjs
   const [re, im] = toComplex(z);
+  // every value of the transform depends on every input: a missing value makes them all NaN (the sums gave finite
+  // values where a twiddle factor is exact; experiments/fuzz1351-timeseries-filter.json)
+  if (re.some(Number.isNaN) || im.some(Number.isNaN)) return { re: new Array<number>(re.length).fill(NaN), im: new Array<number>(re.length).fill(NaN) };
   const [r, i] = transform(re, im, options.inverse === true ? 1 : -1);
   return { re: Array.from(r), im: Array.from(i) };
 }

@@ -267,6 +267,287 @@
         "topic:degenerate",
         "topic:p-values"
       ]
+    },
+    {
+      "id": "D1325",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Small tests: Tamhane's T2, Page's test and Grubbs' test"
+        ],
+        "ja": [
+          "小さな検定: Tamhane の T2・Page の検定・Grubbs の検定"
+        ]
+      },
+      "version": "1.35.1",
+      "text": {
+        "en": "- **pageTest with a missing value or one block** (`pageTest`, 1.35.1): PMCMRplus ranks NA as the largest value of its block and stops on one block (\"dim(X) must have a positive length\"); rStats.js stops on a missing value (\"missing or non-finite values are not allowed in a block\") and returns NaN for one block (no degrees of freedom).",
+        "ja": "- **欠測値または 1 ブロックでの pageTest** (`pageTest`, 1.35.1): PMCMRplus は NA をそのブロックの最大値として順位づけし、1 ブロックでは停止します (\"dim(X) must have a positive length\")。rStats.js は欠測値で停止し (\"missing or non-finite values are not allowed in a block\")、1 ブロックでは NaN を返します (自由度がないため)。"
+      },
+      "functions": [
+        "pageTest"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/fuzz1351-tests-htestAfrd.json"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-06"
+      },
+      "notes": "",
+      "tags": [
+        "area:hypothesis-tests",
+        "pkg:PMCMRplus",
+        "topic:missing",
+        "topic:validation"
+      ]
+    },
+    {
+      "id": "D1326",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Small tests: Tamhane's T2, Page's test and Grubbs' test"
+        ],
+        "ja": [
+          "小さな検定: Tamhane の T2・Page の検定・Grubbs の検定"
+        ]
+      },
+      "version": "1.35.1",
+      "text": {
+        "en": "- **Multiple comparisons on degenerate groups** (`tukeyTest`, `dunnTest` and the other PMCMRplus-style tests, 1.35.1): mvtnorm stops (\"'upper' (or 'lower') not specified or contains NA\") where a statistic is NaN; PMCMRplus' studentized-range p-values are NaN for Welch degrees of freedom below 2; its tukeyTest gives NA everywhere with a group of one value (rStats.js pools the other groups' variance); dunn.test stops on all values equal. rStats.js returns the statistics and p-values (NaN where they are not defined).",
+        "ja": "- **退化した群での多重比較** (`tukeyTest`、`dunnTest` とそのほかの PMCMRplus 方式の検定, 1.35.1): 統計量が NaN のとき、mvtnorm は停止します (\"'upper' (or 'lower') not specified or contains NA\")。PMCMRplus のスチューデント化された範囲の p 値は、Welch の自由度が 2 未満のとき NaN になります。その tukeyTest は、値が 1 つの群があるとすべてで NA を返します (rStats.js はほかの群の分散を併合します)。dunn.test はすべての値が等しいと停止します。rStats.js は統計量と p 値を返します (定義されないところでは NaN)。"
+      },
+      "functions": [
+        "dunnTest",
+        "tukeyTest"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-fails",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/fuzz1351-tests-htestAmc.json"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-06"
+      },
+      "notes": "",
+      "tags": [
+        "area:multiple-comparisons",
+        "pkg:PMCMRplus",
+        "pkg:dunn.test",
+        "pkg:mvtnorm",
+        "topic:degenerate",
+        "topic:p-values"
+      ]
+    },
+    {
+      "id": "D1327",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Small tests: Tamhane's T2, Page's test and Grubbs' test"
+        ],
+        "ja": [
+          "小さな検定: Tamhane の T2・Page の検定・Grubbs の検定"
+        ]
+      },
+      "version": "1.35.1",
+      "text": {
+        "en": "- **williamsTest and tukeyTest with a missing value** (1.35.1): PMCMRplus does not drop it (the statistics of its group, for williamsTest all, are NA); rStats.js drops it, as the other tests.",
+        "ja": "- **欠測値がある williamsTest と tukeyTest** (1.35.1): PMCMRplus は欠測値を除外しません (その群の統計量は NA で、williamsTest ではすべて NA)。rStats.js はほかの検定と同じく除外します。"
+      },
+      "functions": [],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/fuzz1351-tests-htestAmc.json"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-06"
+      },
+      "notes": "",
+      "tags": [
+        "area:hypothesis-tests",
+        "pkg:PMCMRplus",
+        "topic:missing"
+      ]
+    },
+    {
+      "id": "D1328",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Small tests: Tamhane's T2, Page's test and Grubbs' test"
+        ],
+        "ja": [
+          "小さな検定: Tamhane の T2・Page の検定・Grubbs の検定"
+        ]
+      },
+      "version": "1.35.1",
+      "text": {
+        "en": "- **The permutation p-value of the first dose in the step-down trend tests** (1.35.1): PMCMRplus takes min(1, 2 P(Z ≥ z)), 1 for every negative statistic, whatever the alternative; rStats.js gives the two-sided normal p-value 2Φ(−|z|) (documented).",
+        "ja": "- **段階的減少の傾向検定での最初の用量の置換 p 値** (1.35.1): PMCMRplus は対立仮説にかかわらず min(1, 2 P(Z ≥ z)) をとり、負の統計量ではすべて 1 になります。rStats.js は両側の正規 p 値 2Φ(−|z|) を返します (文書化済み)。"
+      },
+      "functions": [],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-bug",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "suspected",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/check1351-p3n-swt1.txt"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-06"
+      },
+      "notes": "",
+      "tags": [
+        "area:hypothesis-tests",
+        "pkg:PMCMRplus",
+        "topic:p-values",
+        "topic:random"
+      ]
+    },
+    {
+      "id": "D1329",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Small tests: Tamhane's T2, Page's test and Grubbs' test"
+        ],
+        "ja": [
+          "小さな検定: Tamhane の T2・Page の検定・Grubbs の検定"
+        ]
+      },
+      "version": "1.35.1",
+      "text": {
+        "en": "- **dunnTest's step-down and step-up adjustments of equal p-values** (`dunnTest`, 1.35.1, documented): dunn.test ranks equal p-values in the order of the comparisons, so they get different adjusted values (0.7327 and 1 for two p-values of 0.3663 with hochberg); rStats.js gives a run of equal p-values its first rank (p-values equal to a few ulps are ranked by those ulps).",
+        "ja": "- **等しい p 値に対する dunnTest の段階的減少と段階的増加の調整** (`dunnTest`, 1.35.1, 文書化済み): dunn.test は等しい p 値を比較の順に順位づけするので、調整後の値が異なります (hochberg で 0.3663 が 2 つのとき 0.7327 と 1)。rStats.js は等しい p 値の並びに最初の順位を与えます (数 ulp 以内で等しい p 値は、その ulp によって順位づけします)。"
+      },
+      "functions": [
+        "dunnTest"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/fuzz1351-tests-htestAmc.json"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-06"
+      },
+      "notes": "",
+      "tags": [
+        "area:multiple-comparisons",
+        "pkg:dunn.test",
+        "topic:p-values"
+      ]
+    },
+    {
+      "id": "D1330",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Small tests: Tamhane's T2, Page's test and Grubbs' test"
+        ],
+        "ja": [
+          "小さな検定: Tamhane の T2・Page の検定・Grubbs の検定"
+        ]
+      },
+      "version": "1.35.1",
+      "text": {
+        "en": "- **pgrubbs and qgrubbs outside their support** (1.35.1): R's pgrubbs at q NaN is 1 and below 0 comes from its formula outside the support (0.5 for n = 3), and qgrubbs at p 0 and 1 is NaN; rStats.js's distribution function is 0 below 0 (G is not negative) and its quantiles at 0 and 1 are the ends of G's support.",
+        "ja": "- **台の外での pgrubbs と qgrubbs** (1.35.1): R の pgrubbs は q が NaN のとき 1 で、0 未満では台の外での式の値になり (n = 3 で 0.5)、qgrubbs は p が 0 と 1 のとき NaN です。rStats.js の分布関数は 0 未満で 0 (G は負でない) で、0 と 1 での分位点は G の台の端です。"
+      },
+      "functions": [],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/fuzz1351-tests-htestAnorm.json"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-06"
+      },
+      "notes": "",
+      "tags": [
+        "area:hypothesis-tests",
+        "pkg:base-r"
+      ]
     }
   ]
 }

@@ -1,0 +1,56 @@
+x = 1 2 3 opposite FALSE two.sided FALSE: G 1 U 0.25 p 0.49999999999999989 | highest value 3 is an outlier
+x = 1 2 3 opposite FALSE two.sided TRUE: G 1 U 0.25 p 0.99999999999999978 | highest value 3 is an outlier
+x = 1 2 3 opposite TRUE two.sided FALSE: G 1 U 0.25 p 0.49999999999999989 | lowest value 1 is an outlier
+x = 1 2 3 opposite TRUE two.sided TRUE: G 1 U 0.25 p 0.99999999999999978 | lowest value 1 is an outlier
+x =  1  2  3 10 opposite FALSE two.sided FALSE: G 1.4696938456699067 U 0.040000000000000001 p 0.040408205773457606 | highest value 10 is an outlier
+x =  1  2  3 10 opposite FALSE two.sided TRUE: G 1.4696938456699067 U 0.040000000000000001 p 0.080816411546915212 | highest value 10 is an outlier
+x =  1  2  3 10 opposite TRUE two.sided FALSE: G 0.73484692283495334 U 0.7599999999999999 p 1 | lowest value 1 is an outlier
+x =  1  2  3 10 opposite TRUE two.sided TRUE: G 0.73484692283495334 U 0.7599999999999999 p 0 | lowest value 1 is an outlier
+x = -10   1   2   3 opposite FALSE two.sided FALSE: G 1.4863010829205867 U 0.018181818181818184 p 0.018265222772551049 | lowest value -10 is an outlier
+x = -10   1   2   3 opposite FALSE two.sided TRUE: G 1.4863010829205867 U 0.018181818181818184 p 0.036530445545102097 | lowest value -10 is an outlier
+x = -10   1   2   3 opposite TRUE two.sided FALSE: G 0.66057825907581635 U 0.80606060606060614 p 1 | highest value 3 is an outlier
+x = -10   1   2   3 opposite TRUE two.sided TRUE: G 0.66057825907581635 U 0.80606060606060614 p 0 | highest value 3 is an outlier
+x = 1 2 3 4 opposite FALSE two.sided FALSE: G 1.1618950038622251 U 0.39999999999999997 p 0.45080666151703319 | highest value 4 is an outlier
+x = 1 2 3 4 opposite FALSE two.sided TRUE: G 1.1618950038622251 U 0.39999999999999997 p 0.90161332303406638 | highest value 4 is an outlier
+x = 1 2 3 4 opposite TRUE two.sided FALSE: G 1.1618950038622251 U 0.39999999999999997 p 0.45080666151703319 | lowest value 1 is an outlier
+x = 1 2 3 4 opposite TRUE two.sided TRUE: G 1.1618950038622251 U 0.39999999999999997 p 0.90161332303406638 | lowest value 1 is an outlier
+x =  0.0000000000000e+00  0.0000000000000e+00  0.0000000000000e+00 -1.9073486328125e-06 opposite FALSE two.sided FALSE: G 1.5 U 0 p 0 | lowest value -1.9073486328125e-06 is an outlier
+x =  0.0000000000000e+00  0.0000000000000e+00  0.0000000000000e+00 -1.9073486328125e-06 opposite FALSE two.sided TRUE: G 1.5 U 0 p 0 | lowest value -1.9073486328125e-06 is an outlier
+x =  0.0000000000000e+00  0.0000000000000e+00  0.0000000000000e+00 -1.9073486328125e-06 opposite TRUE two.sided FALSE: G 0.5 U 0.88888888888888884 p 1 | highest value 0 is an outlier
+x =  0.0000000000000e+00  0.0000000000000e+00  0.0000000000000e+00 -1.9073486328125e-06 opposite TRUE two.sided TRUE: G 0.5 U 0.88888888888888884 p 0 | highest value 0 is an outlier
+x = 95.367431090354913 95.367431872367860 95.367432332992550 opposite FALSE two.sided FALSE: G 1.0743004020314901 U 0.13440897249521069 p 0.35845350336357473 | lowest value 95.3674310903549 is an outlier
+x = 95.367431090354913 95.367431872367860 95.367432332992550 opposite FALSE two.sided TRUE: G 1.0743004020314901 U 0.13440897249521069 p 0.71690700672714947 | lowest value 95.3674310903549 is an outlier
+x = 95.367431090354913 95.367431872367860 95.367432332992550 opposite TRUE two.sided FALSE: G 0.90376850496221273 U 0.38740187730097386 p 0.64154650362678933 | highest value 95.3674323329925 is an outlier
+x = 95.367431090354913 95.367431872367860 95.367432332992550 opposite TRUE two.sided TRUE: G 0.90376850496221273 U 0.38740187730097386 p 0.71690699274642133 | highest value 95.3674323329925 is an outlier
+x = 1 5 9 opposite FALSE two.sided FALSE: G 1 U 0.25 p 0.49999999999999989 | highest value 9 is an outlier
+x = 1 5 9 opposite FALSE two.sided TRUE: G 1 U 0.25 p 0.99999999999999978 | highest value 9 is an outlier
+x = 1 5 9 opposite TRUE two.sided FALSE: G 1 U 0.25 p 0.49999999999999989 | lowest value 1 is an outlier
+x = 1 5 9 opposite TRUE two.sided TRUE: G 1 U 0.25 p 0.99999999999999978 | lowest value 1 is an outlier
+x = 2.5000000000000000 3.1000000000000001 1.2000000000000000 8.6999999999999993 4.4000000000000004 opposite FALSE two.sided FALSE: G 1.639620460722242 U 0.15988898274405702 p 0.07140064534319257 | highest value 8.7 is an outlier
+x = 2.5000000000000000 3.1000000000000001 1.2000000000000000 8.6999999999999993 4.4000000000000004 opposite FALSE two.sided TRUE: G 1.639620460722242 U 0.15988898274405702 p 0.14280129068638514 | highest value 8.7 is an outlier
+x = 2.5000000000000000 3.1000000000000001 1.2000000000000000 8.6999999999999993 4.4000000000000004 opposite TRUE two.sided FALSE: G 0.9657086611881005 U 0.70856461928321457 p 0.86917178936918416 | lowest value 1.2 is an outlier
+x = 2.5000000000000000 3.1000000000000001 1.2000000000000000 8.6999999999999993 4.4000000000000004 opposite TRUE two.sided TRUE: G 0.9657086611881005 U 0.70856461928321457 p 0.26165642126163169 | lowest value 1.2 is an outlier
+x = -3.0  1.0  1.0  1.0  0.5 opposite FALSE two.sided FALSE: G 1.7750548363729914 U 0.015368852459016395 p 0.0020309788020322905 | lowest value -3 is an outlier
+x = -3.0  1.0  1.0  1.0  0.5 opposite FALSE two.sided TRUE: G 1.7750548363729914 U 0.015368852459016395 p 0.0040619576040645811 | lowest value -3 is an outlier
+x = -3.0  1.0  1.0  1.0  0.5 opposite TRUE two.sided FALSE: G 0.51533850088248145 U 0.91700819672131151 p 1 | highest value 1 is an outlier
+x = -3.0  1.0  1.0  1.0  0.5 opposite TRUE two.sided TRUE: G 0.51533850088248145 U 0.91700819672131151 p 0 | highest value 1 is an outlier
+Warning messages:
+1: In sqrt(s) : NaNs produced
+2: In sqrt(s) : NaNs produced
+as.character:
+  4.0821532e-298
+  2.486e-300
+  0.3
+  0.333333333333333
+  123456789012345680
+  1e-05
+  1e+05
+  1e+05
+  1e+15
+  1e+16
+  123456.7
+  -0.5
+  1.0000024726e+308
+Error in if (is.nan(t)) { : the condition has length > 1
+Calls: cat -> format -> pgrubbs -> qgrubbs
+Execution halted

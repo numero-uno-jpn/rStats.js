@@ -34,11 +34,23 @@ const nrowOf = (data: DataFrame): number => Object.values(data)[0]?.length ?? 0;
 export interface SurvSplitOptions {
   /** The times to cut at (finite numbers). */
   cut: readonly number[];
-  /** The name of the start variable for `Surv(time, status)` data (created). Default `"tstart"`. */
+  /**
+   * The name of the start variable: created for `Surv(time, status)` data (default `"tstart"`); for
+   * `Surv(start, stop, status)` data, when given, a new variable with the split start times (the response's start
+   * keeps its values), else the response's start variable.
+   */
   start?: string;
-  /** The name of the stop variable when the response's time is not a plain variable. Default `"tstop"`. */
+  /**
+   * The name of the stop variable. When given, it holds the split stop times and the response's time variable keeps
+   * its values (as R's survSplit with `end`, also for a plain variable; a name of another variable of the data replaces
+   * it). Not given: the response's time variable when it is a plain variable, else `"tstop"`.
+   */
   end?: string;
-  /** The name of the event variable when the response's event is not a plain variable. Default `"event"`. */
+  /**
+   * The name of the event variable. When given, it holds the split events and the response's status variable keeps its
+   * values (as R's survSplit with `event`). Not given: the response's status variable when it is a plain variable,
+   * else `"event"`.
+   */
   event?: string;
   /** The name of a new episode variable: 1 before the first cut point, 2 between the first and the second, ... */
   episode?: string;
@@ -77,7 +89,10 @@ const simpleName = (e: Expr): string | undefined => (e.t === "name" ? e.v : unde
 export function survSplit(formula: string, data: DataFrame, options: SurvSplitOptions): DataFrame {
   checkOptions(options, SURV_SPLIT_KEYS, "survSplit"); // generated: option-keys.mjs
   if (typeof data !== "object" || data === null) throw new TypeError("data must be an object of columns");
-  const { cut, start: startName = "tstart", end = "tstop", event = "event", episode, id, zero = 0 } = options;
+  const { cut, start: startGiven, end: endGiven, episode, id, zero = 0 } = options;
+  const startName = startGiven ?? "tstart";
+  const end = endGiven ?? "tstop";
+  const event = options.event ?? "event";
   if (!Array.isArray(cut) || cut.some((c) => typeof c !== "number" || !Number.isFinite(c))) throw new RangeError("cut must be a vector of finite numbers");
   const cuts = [...new Set(cut as number[])].sort((a, b) => a - b);
   const parsed = parseFormula(formula);
@@ -96,9 +111,12 @@ export function survSplit(formula: string, data: DataFrame, options: SurvSplitOp
   const counting = args.length === 3;
   const tExpr = args[counting ? 1 : 0]!;
   const sExpr = args[counting ? 2 : 1]!;
-  const stopName = simpleName(tExpr) ?? end;
-  const eventName = simpleName(sExpr) ?? event;
-  const sName = counting ? (simpleName(args[0]!) ?? startName) : startName;
+  // a name given for the stop, event or (counting) start variable is a new variable beside the response's own, which
+  // keeps its values, also when the response's variable is a plain name (R's survSplit with end, event or start given:
+  // experiments/check1351-p3w-split1.txt)
+  const stopName = endGiven ?? simpleName(tExpr) ?? end;
+  const eventName = options.event ?? simpleName(sExpr) ?? event;
+  const sName = counting ? (startGiven ?? simpleName(args[0]!) ?? startName) : startName;
   const time = num(tExpr);
   const statusRaw = simpleName(sExpr) !== undefined ? colOf(data, simpleName(sExpr)!) : num(sExpr);
   const startVals = counting ? num(args[0]!) : new Array<number>(n).fill(zero);
@@ -144,10 +162,9 @@ export function survSplit(formula: string, data: DataFrame, options: SurvSplitOp
       for (const c of order) {
         let v: Cell;
         if (c === sName) v = p0;
-        else if (c === stopName) v = missing && simpleName(tExpr) !== undefined ? (data[c] as ArrayLike<Cell>)[i]! : p1;
+        else if (c === stopName) v = missing && c === simpleName(tExpr) ? (data[c] as ArrayLike<Cell>)[i]! : p1;
         else if (c === eventName) {
-          const ev = simpleName(sExpr) !== undefined ? s : (s as number);
-          v = last ? ev : isBoolStatus ? false : 0;
+          v = last ? s : isBoolStatus ? false : 0;
         } else if (c === episode) v = missing ? NaN : 1 + cuts.filter((x) => x <= p0).length;
         else if (newId && c === id) v = i + 1;
         else v = (data[c] as ArrayLike<Cell>)[i]!;
@@ -172,7 +189,10 @@ export interface TmergeOperation {
   time: string;
   /** The column of `data2` with the values (optional). */
   value?: string;
-  /** tdc's value before the first time (R's `init`; default the option `tdcstart`, else NaN). */
+  /**
+   * The value of tdc and cumtdc (with `value`) before the first time (R's `init`; default the option `tdcstart`, else
+   * NaN); a cumtdc's sum starts from it. A count (cumtdc without `value`) starts at 0.
+   */
   init?: number;
 }
 
@@ -184,8 +204,8 @@ export interface TmergeOperation {
 export interface TmergeOptions {
   /** The subject identifier: a column name, in both data sets. */
   id: string;
-  /** The operations, by the name of the new variable. */
-  ops: Record<string, TmergeOperation>;
+  /** The operations, by the name of the new variable. None: no new variable (a later call gives `data1`'s rows). */
+  ops?: Record<string, TmergeOperation>;
   /** First call: the column of `data1` with each subject's start (default 0). */
   tstart?: string;
   /** First call: the column of `data1` with each subject's stop (default the subject's last event time). */
@@ -196,11 +216,11 @@ export interface TmergeOptions {
   tstartname?: string;
   /** First call: the name of the stop column (R's tstopname). Default `"tstop"`. */
   tstopname?: string;
-  /** A tdc's change is delayed by this much (not one at or before the subject's start). Default 0. */
+  /** A tdc's change is delayed by this much (not one at or before the subject's start): a number >= 0. Default 0. */
   delay?: number;
   /** Whether a missing tdc value is dropped (the last value carried forward). Default true. */
   naRm?: boolean;
-  /** tdc's value before the first time (default NaN). */
+  /** The value of tdc and cumtdc before the first time (default NaN); a cumtdc's sum starts from it (0 when NaN). */
   tdcstart?: number;
 }
 
@@ -273,8 +293,10 @@ export function tmerge(data1: DataFrame, data2: DataFrame, options: TmergeOption
   checkOptions(options, TMERGE_KEYS, "tmerge"); // generated: option-keys.mjs
   if (typeof data1 !== "object" || data1 === null || typeof data2 !== "object" || data2 === null) throw new TypeError("data1 and data2 must be objects of columns");
   const prev = TMERGE.get(data1);
-  const { id, ops, delay = 0, naRm = true, tdcstart = NaN } = options;
+  const { id, ops = {}, delay = 0, naRm = true, tdcstart = NaN } = options;
   if (typeof ops !== "object" || ops === null) throw new TypeError("'ops' must be an object of operations");
+  // R: "delay option must be a number >= 0"
+  if (typeof delay !== "number" || !(delay >= 0)) throw new RangeError("delay option must be a number >= 0");
   const idname = prev?.idname ?? options.idname ?? id;
   const tstartname = prev?.tstartname ?? options.tstartname ?? "tstart";
   const tstopname = prev?.tstopname ?? options.tstopname ?? "tstop";
@@ -287,6 +309,8 @@ export function tmerge(data1: DataFrame, data2: DataFrame, options: TmergeOption
   if (prev === undefined) {
     // first call: one interval per subject
     if (new Set(id1.map(key)).size !== n1) throw new RangeError("the first call to tmerge needs one row per subject in data1");
+    // a start without a stop: R's error (1.35.1 P3u, experiments/fuzz1351-tests-Csurv.json)
+    if (options.tstart !== undefined && options.tstop === undefined) throw new RangeError("argument \"tstop\" is missing, with no default");
     const starts = options.tstart === undefined ? new Array<number>(n1).fill(0) : colOf(data1, options.tstart).map(Number);
     let stops: number[];
     if (options.tstop !== undefined) stops = colOf(data1, options.tstop).map(Number);
@@ -403,13 +427,16 @@ export function tmerge(data1: DataFrame, data2: DataFrame, options: TmergeOption
           }
         } else if (op.type === "cumtdc") {
           const before = eff.filter((o) => o.t <= a);
-          if (before.length === 0) v = vals === undefined ? (op.init ?? 0) : (op.init ?? tdcstart);
+          // a count (no values) starts at 0 whatever init and tdcstart; a sum starts at init, else tdcstart (0 when
+          // missing), and a missing value kept (naRm false) makes the sum missing from there on, as R's
+          // (experiments/check1351-p3w-cumtdc1.txt)
+          if (before.length === 0) v = vals === undefined ? 0 : (op.init ?? tdcstart);
           else {
             // (a compensated sum: R accumulates in extended precision, 1.1 + 2.2 + 2.5 = 5.8)
-            let sum = op.init ?? 0;
+            let sum = vals === undefined ? 0 : (op.init ?? (Number.isNaN(tdcstart) ? 0 : tdcstart));
             let comp = 0;
             for (const o of before) {
-              const x = vals === undefined ? 1 : Number.isNaN(o.v) ? 0 : o.v;
+              const x = vals === undefined ? 1 : o.v;
               const t = sum + x;
               comp += Math.abs(sum) >= Math.abs(x) ? sum - t + x : x - t + sum;
               sum = t;

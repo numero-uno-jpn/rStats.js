@@ -42,6 +42,28 @@ const ALLOWED_PACKAGES = new Set([
   // since oracle/mcreg.R and oracle/toster.R): 1.35.0, added while the owner was away, as recommended (the owner's
   // confirmation pending). Their public functions are only called
   "mcr", "TOSTER",
+  // pracma and deSolve (the references of oracle/numerics.R for barylag and ode; in the oracle image since then): 1.35.1,
+  // added while the owner was away, as recommended (the owner's decision of 2026-12-04). Their public functions are only
+  // called
+  "pracma", "deSolve",
+  // extraDistr, parallel and tidyr (the references of oracle/extradist.R, rextradist.R, distsummary.R, rngkind.R and
+  // pivot.R; in the oracle image since then): 1.35.1 P3, added while the owner was away, as recommended (the integrator's
+  // decision of 2026-12-04). Their public functions are only called
+  "extraDistr", "parallel", "tidyr",
+  // polycor, lawstat, coin, car, BSDA and epitools (the references of the tests area; in the oracle image): 1.35.1 P3s,
+  // added while the owner was away, as recommended (the integrator's decision of 2026-12-05). Their public functions are
+  // only called
+  "polycor", "lawstat", "coin", "car", "BSDA", "epitools",
+  // effectsize and equivalence (the references of the tests area's cohensD, hedgesG, etaSquared, omegaSquared,
+  // epsilonSquared and tost; in the oracle image): 1.35.1 P3v, added while the owner was away, as recommended (the
+  // integrator's decision of 2026-12-05). Their public functions are only called
+  "effectsize", "equivalence",
+  // afex (the reference of the tests area's aovEz; in the oracle image, 1.5.1): 1.35.1 P3, the owner's decision of
+  // 2026-12-05. Its public functions are only called
+  "afex",
+  // survRM2 (the reference of the tests area's rmst2; in the oracle image): 1.35.1 P3v, added while the owner was away,
+  // as recommended (the integrator's decision of 2026-12-05). Its public functions are only called
+  "survRM2",
 ]);
 
 /**
@@ -50,6 +72,13 @@ const ALLOWED_PACKAGES = new Set([
  * match.fun or eval, which stay forbidden.
  */
 const EMMEANS_METHOD_NAMES = new Set(["pairwise", "poly", "boschloo"]);
+
+/**
+ * Argument names that are also forbidden functions, written as strings by the generated arrays of the fuzz1351
+ * experiments (the option names of FZ_ARRAYS): sandwich::vcovCL's `fix` (1.35.1 P3, experiments/fuzz1351-tests-Bsw.R).
+ * The string names the argument; reaching the function from it needs get, match.fun or eval, which stay forbidden.
+ */
+const ARGUMENT_NAME_STRINGS = new Set(["fix"]);
 
 /** Functions of the reference packages: they may only be called. */
 const REFERENCE_FUNCTIONS = [
@@ -826,6 +855,183 @@ const REFERENCE_FUNCTIONS = [
   "plot_cor", "plot_pes", "plot_smd", "powerTOSTone", "powerTOSTpaired", "powerTOSTtwo", "power_eq_f",
   "power_t_TOST", "power_twoprop", "power_z_cor", "ses_calc", "simple_htest", "smd_calc", "t_TOST", "tsum_TOST",
   "twoprop_test", "wilcox_TOST", "z_cor_test",
+  // pracma 2.4.6 and deSolve 1.42 (1.35.1, added while the owner was away, as recommended): their exported functions
+  // (getNamespaceExports; none is also a function of base, stats, utils, graphics, grDevices or methods), not pracma's
+  // cd, disp, eps, midpoint, null, psi, rats and size nor deSolve's rk: earlier experiments use them as variable names,
+  // strings or survival's data set rats
+  "abm3pc", "accumarray", "acosd", "acot", "acotd", "acoth", "acsc", "acscd", "acsch", "affineproj", "agmean",
+  "aitken", "akimaInterp", "and", "andrewsplot", "angle", "anms", "approx_entropy", "arclength", "arnoldi",
+  "arrayfun", "asec", "asecd", "asech", "asind", "atan2d", "atand", "barylag", "barylag2d", "beep", "bernoulli",
+  "bernstein", "bernsteinb", "bisect", "bits", "blanks", "blkdiag", "brent", "brentDekker", "broyden", "bsxfun",
+  "bubbleSort", "bulirsch_stoer", "bvp", "cart2pol", "cart2sph", "ceil", "charpoly", "chebApprox", "chebCoeff",
+  "chebPoly", "Ci", "circlefit", "circshift", "clear", "clenshaw_curtis", "combs", "compan", "complexstep", "cond",
+  "conv", "cosd", "cot", "cotd", "cotes", "coth", "cranknic", "cross", "crossn", "csc", "cscd", "csch",
+  "cubicspline", "cumtrapz", "curvefit", "cutpoints", "dblquad", "deblank", "deconv", "deeve", "deg2rad", "detrend",
+  "deval", "Diag", "distmat", "dot", "eig", "eigjacobi", "einsteinF", "ellipj", "ellipke", "erf", "erfc", "erfcinv",
+  "erfcx", "erfi", "erfinv", "erfz", "errorbar", "eta", "euler_heun", "expint", "expint_E1", "expint_Ei", "expm",
+  "eye", "ezcontour", "ezmesh", "ezplot", "ezpolar", "ezsurf", "fact", "factorial2", "factors", "fderiv", "fftshift",
+  "fibsearch", "figure", "findintervals", "findmins", "findpeaks", "finds", "findstr", "findzeros", "Fix",
+  "fletcher_powell", "flipdim", "fliplr", "flipud", "fminbnd", "fmincon", "fminsearch", "fminunc", "fnorm",
+  "fornberg", "fplot", "fprintf", "fractalcurve", "fresnelC", "fresnelS", "fsolve", "fzero", "fzsolve", "gammainc",
+  "gammaz", "gauss_kronrod", "gaussHermite", "gaussLaguerre", "gaussLegendre", "gaussNewton", "gcd", "geo_median",
+  "geomean", "givens", "gmres", "golden_ratio", "grad", "grad_csd", "gradient", "gramSchmidt", "hadamard", "halley",
+  "hampel", "hankel", "harmmean", "hausdorff_dist", "haversine", "heapSort", "hessdiag", "hessenberg", "hessian",
+  "hessian_csd", "hessvec", "hilb", "histc", "histss", "hooke_jeeves", "horner", "hornerdefl", "householder",
+  "humps", "hurstexp", "hypot", "idivide", "ifft", "ifftshift", "Imag", "incgam", "inpolygon", "insertionSort",
+  "integral", "integral2", "integral3", "interp1", "interp2", "inv", "invlap", "is.sorted", "isempty", "isposdef",
+  "isprime", "itersolve", "jacobian", "jacobian_csd", "kabsch", "kriging", "kron", "L1linreg", "lagrangeInterp",
+  "laguerre", "lambertWn", "lambertWp", "laplacian", "laplacian_csd", "Lcm", "lebesgue", "legendre", "li",
+  "line_integral", "linearproj", "linprog", "linspace", "logit", "loglog", "logm", "logseq", "logspace",
+  "lsqcurvefit", "lsqlin", "lsqlincon", "lsqnonlin", "lsqnonneg", "lsqsep", "lu", "lu_crout", "lufact", "lusys",
+  "magic", "matlab", "mergeOrdered", "mergeSort", "meshgrid", "mexpfit", "mkpp", "mldivide", "mod", "Mode", "moler",
+  "movavg", "mrdivide", "muller", "nchoosek", "ndims", "nearest_spd", "nelder_mead", "neville", "newmark", "newton",
+  "newtonHorner", "newtonInterp", "newtonRaphson", "newtonsys", "nextpow2", "nnz", "Norm", "normest", "nthroot",
+  "nullspace", "num2str", "numderiv", "numdiff", "numel", "ode23", "ode23s", "ode45", "ode78", "odregress", "ones",
+  "or", "orth", "pade", "pascal", "pchip", "pchipfun", "pdist", "pdist2", "peaks", "perms", "piecewise", "pinv",
+  "plotyy", "poisson2disk", "pol2cart", "polar", "Poly", "poly2str", "poly_center", "poly_crossings", "poly_length",
+  "polyadd", "polyApprox", "polyarea", "polyder", "polydiv", "polyfit", "polyfix", "polygcf", "polyint", "polylog",
+  "polymul", "polypow", "polyroots", "polytrans", "polyval", "polyvalm", "pow2", "ppfit", "ppval", "primes",
+  "procrustes", "psinc", "pwd", "qpsolve", "qpspecial", "qrSolve", "quad", "quad2d", "quadcc", "quadgk", "quadgr",
+  "quadinf", "quadl", "quadprog", "quadv", "quickSort", "quickSortx", "quiver", "rad2deg", "rand", "randcomb",
+  "randi", "randn", "randortho", "randp", "randperm", "rands", "randsample", "Rank", "rat", "ratinterp",
+  "rationalfit", "Real", "rectint", "refindall", "regexp", "regexpi", "regexprep", "regulaFalsi", "rem", "repmat",
+  "Reshape", "ridders", "rk4", "rk4sys", "rkf54", "rmserr", "romberg", "rootm", "roots", "rootsmult", "rosser",
+  "rot90", "rref", "runge", "sample_entropy", "savgol", "sec", "secant", "secd", "sech", "segm_distance",
+  "segm_intersect", "selectionSort", "semilogx", "semilogy", "shellSort", "shooting", "shubert", "Si", "sigmoid",
+  "signm", "simpadpt", "simpson", "simpson2d", "sinc", "sind", "softline", "sortrows", "sph2cart", "spinterp",
+  "sqrtm", "squareform", "std", "std_err", "steep_descent", "stereographic", "stereographic_inv", "str2num",
+  "strcat", "strcmp", "strcmpi", "strfind", "strfindi", "strjust", "strRep", "strTrim", "subspace", "sumalt", "tand",
+  "taylor", "testSort", "tic", "toc", "Toeplitz", "Trace", "trapz", "trapzfun", "trigApprox", "trigPoly", "tril",
+  "trimmean", "triplequad", "triquad", "trisolve", "triu", "uniq", "vander", "vectorfield", "ver", "what",
+  "whittaker", "who", "whos", "wilkinson", "zeros", "zeta",
+  "aquaphy", "ccl4model", "checkDLL", "cleanEventTimes", "daspk", "dede", "diagnostics", "diagnostics.default",
+  "diagnostics.deSolve", "DLLfunc", "DLLres", "euler", "euler.1D", "lagderiv", "lagvalue", "lsoda", "lsodar",
+  "lsode", "lsodes", "matplot.0D", "matplot.1D", "matplot.deSolve", "nearestEvent", "ode", "ode.1D", "ode.2D",
+  "ode.3D", "ode.band", "plot.1D", "radau", "rk4", "rkMethod", "SCOC", "timestep", "vode", "zvode",
+  // extraDistr 1.10.0.5, parallel (R 4.6.2) and tidyr 1.3.2 (1.35.1 P3, added while the owner was away, as recommended):
+  // their exported functions (getNamespaceExports; none is also a function of base, stats, utils, graphics, grDevices or
+  // methods, and none is used as a variable name or a string by an earlier experiment)
+  "dbbinom", "dbern", "dbetapr", "dbhatt", "dbnbinom", "dbvnorm", "dbvpois", "dcat", "ddgamma", "ddirichlet",
+  "ddirmnom", "ddlaplace", "ddnorm", "ddunif", "ddweibull", "dfatigue", "dfrechet", "dgev", "dgompertz", "dgpd",
+  "dgpois", "dgumbel", "dhcauchy", "dhnorm", "dht", "dhuber", "dinvchisq", "dinvgamma", "dkumar", "dlaplace",
+  "dlgser", "dlomax", "dlst", "dmixnorm", "dmixpois", "dmnom", "dmvhyper", "dnhyper", "dnsbeta", "dpareto", "dpower",
+  "dprop", "drayleigh", "dsgomp", "dskellam", "dslash", "dtbinom", "dtnorm", "dtpois", "dtriang", "dwald", "dzib",
+  "dzinb", "dzip", "pbbinom", "pbern", "pbetapr", "pbhatt", "pbnbinom", "pcat", "pdgamma", "pdlaplace", "pdnorm",
+  "pdunif", "pdweibull", "pfatigue", "pfrechet", "pgev", "pgompertz", "pgpd", "pgpois", "pgumbel", "phcauchy",
+  "phnorm", "pht", "phuber", "pinvchisq", "pinvgamma", "pkumar", "plaplace", "plgser", "plomax", "plst", "pmixnorm",
+  "pmixpois", "pnhyper", "pnsbeta", "ppareto", "ppower", "pprop", "prayleigh", "psgomp", "pslash", "ptbinom",
+  "ptnorm", "ptpois", "ptriang", "pwald", "pzib", "pzinb", "pzip", "qbern", "qbetapr", "qcat", "qdunif", "qdweibull",
+  "qfatigue", "qfrechet", "qgev", "qgompertz", "qgpd", "qgumbel", "qhcauchy", "qhnorm", "qht", "qhuber", "qinvchisq",
+  "qinvgamma", "qkumar", "qlaplace", "qlgser", "qlomax", "qlst", "qnhyper", "qnsbeta", "qpareto", "qpower", "qprop",
+  "qrayleigh", "qtbinom", "qtlambda", "qtnorm", "qtpois", "qtriang", "qzib", "qzinb", "qzip", "rbbinom", "rbern",
+  "rbetapr", "rbhatt", "rbnbinom", "rbvnorm", "rbvpois", "rcat", "rcatlp", "rdgamma", "rdirichlet", "rdirmnom",
+  "rdlaplace", "rdnorm", "rdunif", "rdweibull", "rfatigue", "rfrechet", "rgev", "rgompertz", "rgpd", "rgpois",
+  "rgumbel", "rhcauchy", "rhnorm", "rht", "rhuber", "rinvchisq", "rinvgamma", "rkumar", "rlaplace", "rlgser",
+  "rlomax", "rlst", "rmixnorm", "rmixpois", "rmnom", "rmvhyper", "rnhyper", "rnsbeta", "rpareto", "rpower", "rprop",
+  "rrayleigh", "rsgomp", "rsign", "rskellam", "rslash", "rtbinom", "rtlambda", "rtnorm", "rtpois", "rtriang", "rwald",
+  "rzib", "rzinb", "rzip",
+  "closeNode", "clusterApply", "clusterApplyLB", "clusterCall", "clusterEvalQ", "clusterExport", "clusterMap",
+  "clusterSetRNGStream", "clusterSplit", "detectCores", "getDefaultCluster", "makeCluster", "makeForkCluster",
+  "makePSOCKcluster", "mc.reset.stream", "mcaffinity", "mccollect", "mclapply", "mcMap", "mcmapply", "mcparallel",
+  "nextRNGStream", "nextRNGSubStream", "parApply", "parCapply", "parLapply", "parLapplyLB", "parRapply", "parSapply",
+  "parSapplyLB", "pvec", "recvData", "recvOneData", "registerClusterType", "sendData", "setDefaultCluster",
+  "splitIndices", "stopCluster",
+  "%>%", "all_of", "any_of", "as_tibble", "build_longer_spec", "build_wider_spec", "check_pivot_spec", "chop",
+  "complete", "complete_", "contains", "crossing", "crossing_", "drop_na", "drop_na_", "ends_with", "everything",
+  "expand", "expand_", "expand_grid", "extract", "extract_", "extract_numeric", "fill", "fill_", "full_seq", "gather",
+  "gather_", "hoist", "last_col", "matches", "nest", "nest_", "nest_legacy", "nesting", "nesting_", "num_range",
+  "one_of", "pack", "pivot_longer", "pivot_longer_spec", "pivot_wider", "pivot_wider_spec", "replace_na", "separate",
+  "separate_", "separate_longer_delim", "separate_longer_position", "separate_rows", "separate_rows_",
+  "separate_wider_delim", "separate_wider_position", "separate_wider_regex", "spread", "spread_", "starts_with",
+  "tibble", "tidyr_legacy", "tribble", "unchop", "uncount", "unite", "unite_", "unnest", "unnest_", "unnest_auto",
+  "unnest_legacy", "unnest_longer", "unnest_wider", "unpack",
+  // polycor 0.8.2, lawstat 3.6, coin 1.4.6, car 3.1.5, BSDA 1.2.2 and epitools 0.5.10.1 (the references of the tests
+  // area's polychor, polyserial, brunnerMunzelTest, lblTest, leveneTest, zTest and oddsRatio; in the oracle image since
+  // their oracle files): 1.35.1 P3s, added while the owner was away, as recommended (the integrator's decision of
+  // 2026-12-05). Their exported functions (getNamespaceExports; coin's confint, initialize and show are base R's, its
+  // classes and method tables left out), not car's S, coin's exact, covariance and size nor lawstat's cd: earlier
+  // experiments use them as variable names or strings (pracma's cd likewise). polycor's detectCores, lawstat's runs.test
+  // and car's logit, Recode and vif are listed above
+  "hetcor", "polychor", "polyserial",
+  "bartels.test", "brunner.munzel.test", "cmh.test", "gini.index", "j.maad", "laplace.test", "levene.test",
+  "lnested.test", "lorenz.curve", "ltrend.test", "mma.test", "neuhauser.hothorn.test", "nig.parameter", "rjb.test",
+  "rlm.test", "robust.mmm.test", "rqq", "sj.test", "symmetry.test",
+  "ansari_test", "ansari_trafo", "approximate", "ApproxNullDistribution", "AsymptNullDistribution", "asymptotic",
+  "chisq_test", "cmh_test", "conover_test", "consal_trafo", "dperm", "ExactNullDistribution", "expectation", "f_trafo",
+  "fisyat_test", "fligner_test", "fligner_trafo", "fmaxstat_trafo", "friedman_test", "id_trafo", "independence_test",
+  "klotz_test", "klotz_trafo", "koziol_test", "koziol_trafo", "kruskal_test", "lbl_test", "logrank_test",
+  "logrank_trafo", "logrank_weight", "maxstat_test", "maxstat_trafo", "mcp_trafo", "median_test", "median_trafo",
+  "mh_test", "midpvalue", "mood_test", "mood_trafo", "normal_test", "normal_trafo", "of_trafo", "ofmaxstat_trafo",
+  "oneway_test", "pperm", "pvalue", "pvalue_interval", "qperm", "quade_test", "quadrant_test", "rank_trafo", "rperm",
+  "savage_test", "savage_trafo", "sign_test", "spearman_test", "statistic", "support", "surv_test", "symmetry_test",
+  "taha_test", "trafo", "variance", "wilcox_test", "wilcoxsign_test", "zheng_trafo",
+  "adaptiveKernel", "Anova", "av.plot", "av.plots", "avPlot", "avPlot3d", "avPlots", "basicPower", "basicPowerAxis",
+  "bc", "bcnPower", "bcnPowerAxis", "bcnPowerInverse", "bcPower", "bcPowerAxis", "Boot", "bootCase", "box.cox",
+  "box.cox.powers", "box.cox.var", "box.tidwell", "boxCox", "boxCox2d", "boxCoxVariable", "Boxplot", "boxTidwell",
+  "brief", "carHexsticker", "carPalette", "carWeb", "ceres.plot", "ceres.plots", "ceresPlot", "ceresPlots",
+  "compareCoefs", "confidence.ellipse", "confidenceEllipse", "confidenceEllipses", "Confint", "contr.Helmert",
+  "contr.Sum", "contr.Treatment", "cookd", "cr.plot", "cr.plots", "crp", "crPlot", "crPlot3d", "crPlots",
+  "data.ellipse", "dataEllipse", "dbiwt", "deltaMethod", "densityPlot", "depan", "dfbetaPlots", "dfbetasPlots",
+  "durbin.watson", "durbinWatsonTest", "dwt", "ellipse", "Export", "gamLine", "hccm", "Identify3d", "Import",
+  "infIndexPlot", "influenceIndexPlot", "influencePlot", "inverseResponsePlot", "invResPlot", "invTranEstimate",
+  "invTranPlot", "levene.test", "leveneTest", "leverage.plot", "leverage.plots", "leveragePlot", "leveragePlots",
+  "lht", "linear.hypothesis", "linearHypothesis", "linearHypothesis.default", "loessLine", "makeHypothesis", "Manova",
+  "marginalModelPlot", "marginalModelPlots", "matchCoefs", "mcPlot", "mcPlots", "mmp", "mmps", "ncv.test", "ncvTest",
+  "nextBoot", "outlier.test", "outlierTest", "panel.car", "pointLabel", "poTest", "powerTransform", "Predict",
+  "printHypothesis", "probabilityAxis", "qq.plot", "qqp", "qqPlot", "quantregLine", "recode", "regLine",
+  "residualPlot", "residualPlots", "scatter3d", "scatterplot", "scatterplotMatrix", "showLabels", "sigmaHat",
+  "skewPower", "slp", "some", "sp", "spm", "spread.level.plot", "spreadLevelPlot", "strings2factors", "subsets",
+  "symbox", "Tapply", "testTransform", "wcrossprod", "which.names", "whichNames", "yjPower", "yjPowerAxis",
+  "CIsim", "Combinations", "EDA", "normarea", "nsize", "ntester", "SIGN.test", "SRS", "tsum.test", "z.test",
+  "zsum.test",
+  "ageadjust.direct", "ageadjust.indirect", "as.hour", "as.month", "as.week", "binom.approx", "binom.exact",
+  "binom.wilson", "colorbrewer.data", "colorbrewer.display", "colorbrewer.palette", "colors.matrix", "colors.plot",
+  "epicurve.dates", "epicurve.hours", "epicurve.months", "epicurve.table", "epicurve.weeks", "epidate", "epitab",
+  "epitable", "expand.table", "expected", "julian2date", "kapmeier", "oddsratio", "oddsratio.fisher", "oddsratio.midp",
+  "oddsratio.small", "oddsratio.wald", "or.midp", "ormidp.test", "pois.approx", "pois.byar", "pois.daly", "pois.exact",
+  "probratio", "rate2by2.test", "rateratio", "rateratio.midp", "rateratio.wald", "ratetable", "riskratio",
+  "riskratio.boot", "riskratio.small", "riskratio.wald", "tab2by2.test", "table.margins",
+  // effectsize 1.0.3 and equivalence 0.8.2 (the references of cohensD, hedgesG, etaSquared, omegaSquared,
+  // epsilonSquared and tost): 1.35.1 P3v, added while the owner was away, as recommended (the integrator's decision of
+  // 2026-12-05). Their exported functions (getNamespaceExports; effectsize's internal .es_aov_* left out); nnt,
+  // oddsratio, riskratio and standardize are listed above. Not phi: an earlier experiment uses it as a string (a
+  // parameter of ets)
+  "arr", "arr_to_logoddsratio", "arr_to_nnt", "arr_to_oddsratio", "arr_to_probs", "arr_to_riskratio", "c_to_w",
+  "chisq_to_cohens_w", "chisq_to_cramers_v", "chisq_to_fei", "chisq_to_pearsons_c", "chisq_to_phi",
+  "chisq_to_tschuprows_t", "cliffs_delta", "cohens_d", "cohens_f", "cohens_f_squared", "cohens_g", "cohens_h",
+  "cohens_u1", "cohens_u2", "cohens_u3", "cohens_w", "cov_pooled", "cramers_v", "d_to_logoddsratio", "d_to_oddsratio",
+  "d_to_overlap", "d_to_p_superiority", "d_to_r", "d_to_u1", "d_to_u2", "d_to_u3", "display", "effectsize",
+  "epsilon_squared", "equivalence_test", "eta_squared", "eta_squared_posterior", "eta2_to_f", "eta2_to_f2", "F_to_d",
+  "F_to_epsilon2", "f_to_eta2", "F_to_eta2", "F_to_eta2_adj", "F_to_f", "F_to_f2", "F_to_omega2", "F_to_r",
+  "f2_to_eta2", "fei", "fei_to_w", "format_standardize", "get_effectsize_label", "get_effectsize_name", "glass_delta",
+  "hedges_g", "interpret", "interpret_agfi", "interpret_bf", "interpret_cfi", "interpret_cohens_d",
+  "interpret_cohens_g", "interpret_cramers_v", "interpret_direction", "interpret_epsilon_squared", "interpret_ess",
+  "interpret_eta_squared", "interpret_fei", "interpret_gfi", "interpret_glass_delta", "interpret_hedges_g",
+  "interpret_icc", "interpret_ifi", "interpret_kendalls_w", "interpret_nfi", "interpret_nnfi", "interpret_oddsratio",
+  "interpret_omega_squared", "interpret_p", "interpret_pd", "interpret_phi", "interpret_pnfi", "interpret_r",
+  "interpret_r2", "interpret_r2_semipartial", "interpret_rank_biserial", "interpret_rfi", "interpret_rhat",
+  "interpret_rmsea", "interpret_rope", "interpret_srmr", "interpret_vif", "is_effectsize_name", "is.rules",
+  "kendalls_w", "logoddsratio_to_arr", "logoddsratio_to_d", "logoddsratio_to_nnt", "logoddsratio_to_probs",
+  "logoddsratio_to_r", "logoddsratio_to_riskratio", "mad_pooled", "mahalanobis_d", "means_ratio", "nnt_to_arr",
+  "nnt_to_logoddsratio", "nnt_to_oddsratio", "nnt_to_probs", "nnt_to_riskratio", "odds_to_probs", "oddsratio_to_arr",
+  "oddsratio_to_d", "oddsratio_to_nnt", "oddsratio_to_probs", "oddsratio_to_r", "oddsratio_to_riskratio",
+  "omega_squared", "p_overlap", "p_superiority", "pearsons_c", "phi_to_chisq", "print_html", "print_md",
+  "probs_to_odds", "r_to_d", "r_to_logoddsratio", "r_to_oddsratio", "r2_semipartial", "rank_biserial",
+  "rank_epsilon_squared", "rank_eta_squared", "rb_to_p_superiority", "rb_to_vda", "rb_to_wmw_odds",
+  "repeated_measures_d", "riskratio_to_arr", "riskratio_to_logoddsratio", "riskratio_to_nnt",
+  "riskratio_to_oddsratio", "riskratio_to_probs", "rm_d", "rules", "sd_pooled", "standardise", "standardize_info",
+  "standardize_parameters", "standardize_posteriors", "t_to_d", "t_to_epsilon2", "t_to_eta2", "t_to_eta2_adj",
+  "t_to_f", "t_to_f2", "t_to_omega2", "t_to_r", "t_to_v", "t_to_w", "tschuprows_t", "v_to_t", "v_to_w", "vd_a",
+  "w_to_c", "w_to_fei", "w_to_t", "w_to_v", "wmw_odds", "z_to_d", "z_to_r", "equiv.boot", "equiv.p",
+  "equivalence.xyplot", "print.tost", "ptte.data", "ptte.stat", "rtost", "tost", "tost.data", "tost.stat",
+  // survRM2 1.0.4 (the reference of rmst2): 1.35.1 P3v, added while the owner was away, as recommended (the
+  // integrator's decision of 2026-12-05). Its exported functions (getNamespaceExports)
+  "rmst2", "rmst2.sample.data",
+  // afex 1.5.1 (the reference of aovEz): 1.35.1 P3, the owner's decision of 2026-12-05. Its exported functions
+  // (getNamespaceExports; lmer is listed above)
+  "afex_options", "afex_plot", "aov_4", "aov_car", "aov_ez", "compare.2.vectors", "ems", "interaction_plot", "lmer_alt",
+  "mixed", "nice", "oneway_plot", "round_ps", "round_ps_apa", "set_default_contrasts", "set_deviation_contrasts",
+  "set_effects_contrasts", "set_sum_contrasts", "set_treatment_contrasts", "test_levene", "test_sphericity",
 ];
 
 /** Names that reach code, namespaces, compiled routines, other programs or files: not allowed at all. */
@@ -1072,6 +1278,7 @@ function check(file) {
       // emmeans' contrast methods are given by name (contrast(emm, "pairwise"), interaction = "poly"); the same
       // words are functions of meta and stats, but the string alone reaches no code (that needs get or match.fun)
       if (EMMEANS_METHOD_NAMES.has(t)) continue;
+      if (ARGUMENT_NAME_STRINGS.has(t)) continue;
       // Naming a function in a string is only a way to reach it when something resolves the string: a line without
       // do.call, sapply and the like cannot (a label, a method name, a column name). A forbidden name or a "pkg::name"
       // is refused wherever it stands.

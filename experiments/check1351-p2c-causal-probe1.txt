@@ -1,0 +1,144 @@
+Match M -1 | ok 13 10 16 20 | W: User set 'M' to less than 1.  Resetting to the default which is 1. 
+Match M 0 | ok 13 10 16 20 | W: User set 'M' to less than 1.  Resetting to the default which is 1. 
+Match M 0.5 | ok 13 10 16 20 | W: User set 'M' to less than 1.  Resetting to the default which is 1. 
+Match M 1.5 | ok 13 10 16 20 | W: User set 'M' to an illegal value.  Resetting to the default which is 1. 
+Match M 2 | ok 10 13  2 16  
+Match caliper -1 | ERROR: $ operator is invalid for atomic vectors | W: 'Match' object contains no valid matches (probably because of the caliper or the exact option). 
+Match caliper 0 | ERROR: $ operator is invalid for atomic vectors | W: 'Match' object contains no valid matches (probably because of the caliper or the exact option). 
+Match caliper 0.5 | ok 13 20  4 16  
+Match caliper 2 | ok 13 10 16 20  
+Match NA | ERROR: formal argument "X" matched by multiple actual arguments  
+trim at -0.5 | ERROR: `at` must be greater than or equal to 0.  
+trim at 0 | ok 2.266450 2.210773 1.636184 1.159984  
+Trimming weights to 50%.
+trim at 0.5 | ok 3.007990 3.007990 2.247297 3.007990  
+Trimming weights to 90%.
+trim at 0.9 | ok 4.132484 1.167429 2.268729 1.055000  
+Trimming the top 2 weights.
+trim at 2 | ok 4.594322 2.887639 1.570461 3.177079  
+Trimming the top 3 weights.
+trim at 3.5 | ok 1.141827 3.260304 2.121031 1.816785  
+Trimming weights to 90%.
+trim at 0.9 treat | ok 3.977109 4.663897 4.769443 4.769443  
+Trimming weights to 10% and 90%.
+trim at 0.9 lower | ok 3.010999 4.934540 2.297544 2.925500  
+weightit glm ATE stab FALSE | ok 1.570078 1.830518 1.469622 1.225788  
+weightit glm ATE stab TRUE | ok 0.6280312 1.0983110 0.5878488 0.7354729  
+weightit glm ATT stab FALSE | ok 1.0000000 0.8305183 1.0000000 0.2257881  
+weightit glm ATT stab TRUE | ERROR: `stabilize` can only be supplied when `estimand = "ATE"`.  
+weightit glm ATC stab FALSE | ok 0.5700780 1.0000000 0.4696221 1.0000000  
+weightit glm ATC stab TRUE | ERROR: `stabilize` can only be supplied when `estimand = "ATE"`.  
+weightit glm ATO stab FALSE | ok 0.3630890 0.4537066 0.3195530 0.1841983  
+weightit glm ATO stab TRUE | ERROR: `stabilize` can only be supplied when `estimand = "ATE"`.  
+weightit ps ATE stab FALSE | ok 1.570078 1.830518 1.469622 1.225788  
+weightit ps ATE stab TRUE | ok 0.6280312 1.0983110 0.5878488 0.7354729  
+weightit ps ATT stab FALSE | ok 1.0000000 0.8305183 1.0000000 0.2257881  
+weightit ps ATT stab TRUE | ERROR: `stabilize` can only be supplied when `estimand = "ATE"`.  
+weightit ps ATC stab FALSE | ok 0.5700780 1.0000000 0.4696221 1.0000000  
+weightit ps ATC stab TRUE | ERROR: `stabilize` can only be supplied when `estimand = "ATE"`.  
+weightit ps ATO stab FALSE | ok 0.3630890 0.4537066 0.3195530 0.1841983  
+weightit ps ATO stab TRUE | ERROR: `stabilize` can only be supplied when `estimand = "ATE"`.  
+weightit cbps ATE stab FALSE | ok 1.596565 1.844915 1.499483 1.256168  
+weightit cbps ATE stab TRUE | ok 1.596565 1.844915 1.499483 1.256168 | W: `stabilize` cannot be used with covariate balancing propensity score weighting and will be ignored. 
+weightit cbps ATT stab FALSE | ok 1.00000000 0.80088616 1.00000000 0.01616651  
+weightit cbps ATT stab TRUE | ok 1.00000000 0.80088616 1.00000000 0.01616651 | W: `stabilize` cannot be used with covariate balancing propensity score weighting and will be ignored. 
+weightit cbps ATC stab FALSE | ok 0.8635909 1.0000000 0.7692420 1.0000000  
+weightit cbps ATC stab TRUE | ok 0.8635909 1.0000000 0.7692420 1.0000000 | W: `stabilize` cannot be used with covariate balancing propensity score weighting and will be ignored. 
+weightit cbps ATO stab FALSE | ok 0.3630890 0.4537066 0.3195530 0.1841983  
+weightit cbps ATO stab TRUE | ok 0.3630890 0.4537066 0.3195530 0.1841983 | W: `stabilize` cannot be used with covariate balancing propensity score weighting and will be ignored. 
+weightit ipt ATE stab FALSE | ok 1.863591 1.800886 1.769242 1.016167  
+weightit ipt ATE stab TRUE | ok 1.863591 1.800886 1.769242 1.016167 | W: `stabilize` cannot be used with inverse probability tilting and will be ignored. 
+weightit ipt ATT stab FALSE | ok 1.00000000 0.80088616 1.00000000 0.01616651  
+weightit ipt ATT stab TRUE | ok 1.00000000 0.80088616 1.00000000 0.01616651 | W: `stabilize` cannot be used with inverse probability tilting and will be ignored. 
+weightit ipt ATC stab FALSE | ok 0.8635909 1.0000000 0.7692420 1.0000000  
+weightit ipt ATC stab TRUE | ok 0.8635909 1.0000000 0.7692420 1.0000000 | W: `stabilize` cannot be used with inverse probability tilting and will be ignored. 
+weightit ipt ATO stab FALSE | ERROR: "ATO" is not an allowable estimand for inverse probability tilting with a binary treatment. ℹ Only "ATE", "ATT", and "ATC" are allowed.  
+weightit ipt ATO stab TRUE | ERROR: "ATO" is not an allowable estimand for inverse probability tilting with a binary treatment. ℹ Only "ATE", "ATT", and "ATC" are allowed.  
+weightit ebal ATE stab FALSE | ok 1.855910 2.166443 1.735864 0.685163  
+weightit ebal ATE stab TRUE | ok 1.855910 2.166443 1.735864 0.685163 | W: `stabilize` cannot be used with entropy balancing and will be ignored. 
+weightit ebal ATT stab FALSE | ok 1.00000000 0.80088616 1.00000000 0.01616651  
+weightit ebal ATT stab TRUE | ok 1.00000000 0.80088616 1.00000000 0.01616651 | W: `stabilize` cannot be used with entropy balancing and will be ignored. 
+weightit ebal ATC stab FALSE | ok 0.8635909 1.0000000 0.7692420 1.0000000  
+weightit ebal ATC stab TRUE | ok 0.8635909 1.0000000 0.7692420 1.0000000 | W: `stabilize` cannot be used with entropy balancing and will be ignored. 
+weightit ebal ATO stab FALSE | ERROR: "ATO" is not an allowable estimand for entropy balancing with a binary treatment. ℹ Only "ATE", "ATT", and "ATC" are allowed.  
+weightit ebal ATO stab TRUE | ERROR: "ATO" is not an allowable estimand for entropy balancing with a binary treatment. ℹ Only "ATE", "ATT", and "ATC" are allowed.  
+weightit link glm probit | ok 1.590230 1.838794 1.490402 1.235926  
+weightit link glm cauchit | ok 1.517277 1.691610 1.413149 1.197013  
+weightit link glm cloglog | ok 1.439742 1.830734 1.322002 1.205683  
+weightit link cbps probit | ok 1.608556 1.845124 1.510889 1.255663  
+weightit link cbps cauchit | ok 1.518790 1.844622 1.431942 1.261636  
+weightit link cbps cloglog | ok 1.566153 1.821747 1.452047 1.269810  
+weightit link ipt probit | ok 1.869454 1.823317 1.776224 1.007352  
+weightit link ipt cauchit | ok 1.821399 1.638296 1.720290 1.070245  
+weightit link ipt cloglog | ok 1.858483 1.693509 1.753730 1.028582  
+weightit link ebal probit | ok 1.855910 2.166443 1.735864 0.685163  
+weightit link ebal cauchit | ok 1.855910 2.166443 1.735864 0.685163  
+weightit link ebal cloglog | ok 1.855910 2.166443 1.735864 0.685163  
+weightit NA | ok 1.464791 1.000000 1.382964 1.277515 | W: Missing values are present in the covariates. See `?method_glm` (`?WeightIt::method_glm()`) for information on how these are handled. 
+bal.tab weights est ATT | ok -0.4338481  0.1248854  
+bal.tab weights est ATC | ok -1.02294339  0.04872566  
+bal.tab weights est ATE | ok -0.8279593  0.0535378  
+bal.tab weights est ATO | ok -0.70902594  0.09862785  
+bal.tab noweights est ATT | ok -0.5554523  0.1250000  
+bal.tab noweights est ATC | ok -1.059117  0.125000  
+bal.tab noweights est ATE | ok -0.6956629  0.1250000  
+bal.tab noweights est ATO | ok -0.7137615  0.1250000  
+bal.tab weightit est | ok -0.07293418  0.12781058 -0.08689864  
+bal.tab match est | ok -0.4339516  0.1250000  
+jn alpha -0.1 | ERROR: missing value where TRUE/FALSE needed | W: NaNs produced 
+jn alpha 0 | ERROR: missing value where TRUE/FALSE needed  
+jn alpha 0.5 | ok -0.339274  1.901340  
+jn alpha 1 | ok -1.191664 -1.191664  
+jn alpha 1.5 | ok -0.339274  1.901340  
+jn robust FALSE | ERROR: unused argument (robust = r)  
+jn robust TRUE | ERROR: unused argument (robust = r)  
+jn robust HC3 | ERROR: unused argument (robust = r)  
+ss jnalpha -0.1 | ERROR: missing value where TRUE/FALSE needed | W: NaNs produced 
+ss jnalpha 0 | ERROR: missing value where TRUE/FALSE needed  
+ss jnalpha 0.5 | ok  0.03901067 -0.13549007 -0.30999082  
+ss jnalpha 1 | ok  0.03901067 -0.13549007 -0.30999082  
+ss jnalpha 1.5 | ok  0.03901067 -0.13549007 -0.30999082  
+ss ci.width -0.1 | ok -0.02054152 -0.17070520 -0.35814584  
+ss ci.width 0 | ok  0.03901067 -0.13549007 -0.30999082  
+ss ci.width 0.5 | ok -0.2829012 -0.3258469 -0.5702948  
+ss ci.width 1 | ok -Inf -Inf -Inf  
+ss ci.width 1.5 | ok NaN NaN NaN | W: NaNs produced 
+ss robust FALSE | ok 0.4664495 0.2758266 0.3771798  
+ss robust TRUE | ok 0.4908826 0.2700536 0.4979875  
+ss robust HC3 | ok 0.4908826 0.2700536 0.4979875  
+mediate sims -1 | ERROR: invalid arguments  
+mediate sims 0 | ERROR: non-conformable arguments  
+mediate sims 0.5 | ERROR: data is too long  
+mediate sims 1 | ERROR: dim(X) must have a positive length  
+mediate sims 2 | ok -0.1493287  
+mediate sims 5 | ok -0.1181391  
+Running nonparametric bootstrap
+
+mediate boot sims -1 | ERROR: invalid 'size' argument  
+Running nonparametric bootstrap
+
+mediate boot sims 0 | ok -0.1571239  
+Running nonparametric bootstrap
+
+mediate boot sims 0.5 | ERROR: dims [product 0] do not match the length of object [10]  
+Running nonparametric bootstrap
+
+mediate boot sims 1 | ok -0.1571239  
+Running nonparametric bootstrap
+
+mediate boot sims 2 | ok -0.1571239  
+Running nonparametric bootstrap
+
+mediate boot sims 5 | ok -0.1571239  
+mediate conf.level -0.5 | ok -0.02115152 -0.33557953  
+mediate conf.level 0 | ok -0.1915825 -0.1915825  
+mediate conf.level 0.5 | ok -0.33557953 -0.02115152  
+mediate conf.level 1 | ok -0.65557127  0.09779414  
+mediate conf.level 1.5 | ERROR: 'probs' outside [0,1]  
+Running nonparametric bootstrap
+
+mediate robust boot | ok -0.1571239 | W: 'robustSE' is ignored for nonparametric bootstrap 
+mediate bca noboot | ok -0.54498009  0.09391333  
+mediate no treat | ERROR: undefined columns selected  
+mediate cov | ok -0.1898743  
+mediate tv=cv | ERROR: missing value where TRUE/FALSE needed  

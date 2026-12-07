@@ -88,7 +88,11 @@ export interface BtmResult {
   refcat: string;
   /** The link. */
   link: "logit" | "probit" | "cauchit";
-  /** The standard deviation of the random player effects (null without them; 0 at the boundary). */
+  /**
+   * The standard deviation of the random player effects (null without them; 0 at the boundary; NaN where the
+   * covariates saturate the abilities, at least as many as the players of the contests less one: the fit is then the
+   * glm's, with BTm's warning "Player ability saturated", and BTm reports 0.1).
+   */
   sigma: number | null;
   /** The variance of sigma (null without random effects or at sigma = 0). */
   varSigma: number | null;
@@ -167,7 +171,10 @@ const numberOf = (v: unknown): number => (v === null || v === undefined ? NaN : 
  * difference. With player covariates and random player effects (`"~ x[..] + (1 | ..)"`) the abilities are
  * `x_j' beta + e_j`, `e ~ N(0, sigma^2)`, fitted by PQL to the fixed point where sigma maximizes the REML likelihood of
  * the working linear mixed model (BTm stops at its tolerance, about 1e-7 from it); sigma at the boundary 0 gives the
- * glm. A player with a missing covariate gets an ability of its own (as BTm).
+ * glm. A player with a missing covariate gets an ability of its own (as BTm). With at least as many covariates as the
+ * players of the contests less one, the covariates fit every difference of abilities: the fit is the glm's, with
+ * BTm's warning "Player ability saturated - equivalent to fitting separate abilities." (also with random effects,
+ * whose sigma is then NaN).
  *
  * Equivalent to `BradleyTerry2::BTm()` in R.
  *
@@ -212,7 +219,13 @@ export function btm(contests: DataFrame, options: BtmOptions): BtmResult {
     return c;
   });
   const separateIdx = levels.map((_, j) => j).filter((j) => covs.some((c) => Number.isNaN(c[j]!)));
-  if (covs.length > 0 && !terms.random) warnings.add("Ability modelled by predictors but no random effects");
+  // As BTm (experiments/check1351-p3s-btmsat1.txt): with at least as many covariates as the players of the contests
+  // less one, the covariates fit every difference of abilities (saturated): BTm warns so, also with random effects,
+  // where it fits the glm (sigma is not identified)
+  const played = new Set([...i1, ...i2].filter((_, k) => Number.isFinite(win1[k % K]! + win2[k % K]!))).size;
+  const saturated = covs.length > 0 && covs.length >= played - 1;
+  if (saturated) warnings.add("Player ability saturated - equivalent to fitting separate abilities.");
+  else if (covs.length > 0 && !terms.random) warnings.add("Ability modelled by predictors but no random effects");
 
   // the fixed design (contests x coefficients) and how the abilities are formed (players x coefficients)
   const names: string[] = [], Xcols: number[][] = [], abilityRows: number[][] = levels.map(() => []);
@@ -249,14 +262,16 @@ export function btm(contests: DataFrame, options: BtmOptions): BtmResult {
     coefNames: names, levels, refcat, link: linkName, abilityDesign: abilityRows,
     separate: separateIdx.map((j) => levels[j]!),
   };
-  if (!terms.random) {
+  if (!terms.random || saturated) {
     for (const w of g.warnings) warnings.add(w);
+    // saturated with random effects: the glm, with sigma NaN (BTm reports 0.1 there) and no random effects
+    const rnd = terms.random ? { sigma: NaN, random: levels.map(() => 0), deviance: NaN, nullDeviance: NaN, aic: NaN } : { sigma: null, random: null };
     return reported("btm", {
       ...base, coefficients: g.coef, stdError: g.se, statistic: g.coef.map((b, i) => b / g.se[i]!),
       pValue: g.coef.map((b, i) => 2 * pnorm(-Math.abs(b / g.se[i]!))), vcov: g.vcov, deviance: g.deviance,
       nullDeviance: g.nullDeviance, aic: g.aic, dfResidual: g.dfResidual, dfNull: g.dfNull, iter: g.iter,
-      converged: g.converged, fittedValues: g.fitted, linearPredictors: g.eta, sigma: null, varSigma: null,
-      random: null, warnings: warnings.list,
+      converged: g.converged, fittedValues: g.fitted, linearPredictors: g.eta, varSigma: null, ...rnd,
+      warnings: warnings.list,
     });
   }
 
@@ -519,7 +534,7 @@ export interface QvcalcResult {
   estimate: number[];
   /** Their standard errors. */
   se: number[];
-  /** The quasi standard errors. */
+  /** The quasi standard errors (NaN for a negative quasi variance). */
   quasiSE: number[];
   /** The quasi variances. */
   quasiVar: number[];
@@ -538,7 +553,8 @@ export interface QvcalcResult {
 
 /**
  * Quasi variances (Firth 2003). They are the q_j minimizing `sum_{i<j} (log(q_i + q_j) - log var(b_i - b_j))^2`,
- * so that `q_i + q_j` approximates the variance of every simple contrast. Accepts the abilities of a Bradley-Terry
+ * so that `q_i + q_j` approximates the variance of every simple contrast; the q_j range over all values with every
+ * q_i + q_j positive, so that one may be negative (its quasi standard error NaN), as qvcalc's. Accepts the abilities of a Bradley-Terry
  * model or estimates with their covariance matrix.
  *
  * Equivalent to `qvcalc::qvcalc()` in R.
@@ -556,33 +572,58 @@ export function qvcalc(object: BtAbilitiesResult | { estimate: readonly number[]
   const v = pairs.map(([i, j]) => V[i]![i]! + V[j]![j]! - 2 * V[i]![j]!);
   // Gauss-Newton with damping on log q (the least squares problem is smooth and small)
   let lq = names.map((_, i) => Math.log(Math.max(V[i]![i]!, 1e-12 * Math.max(...v)) || Math.max(...v) / 2));
-  const resid = (l: number[]) => pairs.map(([i, j], t) => Math.log(Math.exp(l[i]!) + Math.exp(l[j]!)) - Math.log(v[t]!));
-  let r = resid(lq), ss = dot(r, r), lambda = 1e-3;
-  for (let it = 0; it < 500; it++) {
-    const J = pairs.map(([i, j]) => {
-      const qi = Math.exp(lq[i]!), qj = Math.exp(lq[j]!), row = new Array<number>(k).fill(0);
-      row[i] = qi / (qi + qj); row[j] = qj / (qi + qj);
-      return row;
-    });
-    const JtJ = tr(J).map((c) => tr(J).map((d) => dot(c, d)));
-    const Jtr = tr(J).map((c) => dot(c, r));
-    let improved = false;
-    for (let tries = 0; tries < 60; tries++) {
-      const Aa = JtJ.map((row, i) => row.map((x, j) => x + (i === j ? lambda * (1 + JtJ[i]![i]!) : 0)));
-      const step = cholSolve(cholesky(Aa), Jtr);
-      const next = lq.map((x, i) => x - step[i]!);
-      const rn = resid(next), sn = dot(rn, rn);
-      if (sn <= ss) {
-        const done = Math.max(...step.map(Math.abs)) < 1e-14;
-        lq = next; r = rn; ss = sn; lambda = Math.max(lambda / 10, 1e-12); improved = true;
-        if (done) it = 1e9;
-        break;
+  const lm = (x0: number[], resid: (x: number[]) => number[], jac: (x: number[]) => number[][], ok: (x: number[]) => boolean, tol: (x: number[]) => number): number[] => {
+    let x = x0, r = resid(x), ss = dot(r, r), lambda = 1e-3;
+    for (let it = 0; it < 500; it++) {
+      const J = jac(x);
+      const JtJ = tr(J).map((c) => tr(J).map((d) => dot(c, d)));
+      const Jtr = tr(J).map((c) => dot(c, r));
+      let improved = false;
+      for (let tries = 0; tries < 60; tries++) {
+        const Aa = JtJ.map((row, i) => row.map((y, j) => y + (i === j ? lambda * (1 + JtJ[i]![i]!) : 0)));
+        const step = cholSolve(cholesky(Aa), Jtr);
+        const next = x.map((y, i) => y - step[i]!);
+        const rn = ok(next) ? resid(next) : [];
+        const sn = ok(next) ? dot(rn, rn) : Infinity;
+        if (sn <= ss) {
+          const done = Math.max(...step.map(Math.abs)) < tol(x);
+          x = next; r = rn; ss = sn; lambda = Math.max(lambda / 10, 1e-12); improved = true;
+          if (done) it = 1e9;
+          break;
+        }
+        lambda *= 10;
       }
-      lambda *= 10;
+      if (!improved) break;
     }
-    if (!improved) break;
+    return x;
+  };
+  const residLog = (l: number[]) => pairs.map(([i, j], t) => Math.log(Math.exp(l[i]!) + Math.exp(l[j]!)) - Math.log(v[t]!));
+  lq = lm(lq, residLog, (l) => pairs.map(([i, j]) => {
+    const qi = Math.exp(l[i]!), qj = Math.exp(l[j]!), row = new Array<number>(k).fill(0);
+    row[i] = qi / (qi + qj); row[j] = qj / (qi + qj);
+    return row;
+  }), () => true, () => 1e-14);
+  // then on q itself, from that solution, over the region where every q_i + q_j > 0: a quasi variance may be negative
+  // (its quasi standard error NaN), as qvcalc's. On the log scale the fit is held to positive values, and where the
+  // best q_i is near 0 or below it stalls at the boundary (two players with one contest among them: relative errors
+  // 1e-5 where qvcalc's, with a negative quasi variance, are 3e-11; a sum of squares 0.0615 for qvcalc's 0.0581).
+  // A step is taken only where it lowers the sum of squares, so the result is never worse than on the log scale
+  // (in units of the largest, so that the variances' scale, 1e-300 or 1e300, does not enter the Jacobian)
+  const unit = Math.max(...lq.map(Math.exp));
+  const logV = v.map((x) => Math.log(x) - Math.log(unit));
+  let u = lq.map((l) => Math.exp(l) / unit);
+  try {
+    u = lm(u, (x) => pairs.map(([i, j], t) => Math.log(x[i]! + x[j]!) - logV[t]!),
+      (x) => pairs.map(([i, j]) => {
+        const row = new Array<number>(k).fill(0);
+        row[i] = row[j] = 1 / (x[i]! + x[j]!);
+        return row;
+      }), (x) => pairs.every(([i, j]) => x[i]! + x[j]! > 0), (x) => 1e-14 * Math.max(...x.map(Math.abs)));
+  } catch {
+    // a singular step: the solution on the log scale stays
   }
-  const quasiVar = lq.map(Math.exp);
+  const q = u.map((x) => x * unit);
+  const quasiVar = q;
   const relerrs = pairs.map(([i, j], t) => Math.sqrt((quasiVar[i]! + quasiVar[j]!) / v[t]!) - 1);
   return {
     names: [...names], estimate: [...est], se: names.map((_, i) => Math.sqrt(V[i]![i]!)), quasiSE: quasiVar.map(Math.sqrt),

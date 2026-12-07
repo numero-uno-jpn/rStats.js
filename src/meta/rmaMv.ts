@@ -9,7 +9,7 @@ import { pchisq } from "../distributions/chisq.js";
 import { pf1 } from "../distributions/f.js";
 import { pnorm, qnorm } from "../distributions/normal.js";
 import { pt1, qt1 } from "../distributions/t.js";
-import { buildDesign, withFormula, type ModeratorMatrix } from "../models/metaAnalysis.js";
+import { buildDesign, metaforLevel, withFormula, type ModeratorMatrix } from "../models/metaAnalysis.js";
 import type { DataFrame } from "../models/modelFrame.js";
 import { compareCodePoints } from "../models/modelFrame.js";
 import type { MatrixInput } from "../linalg/matrix.js";
@@ -58,7 +58,7 @@ export interface RmaMvOptions {
   mods?: MatrixInput | readonly number[] | string | ModeratorMatrix;
   /** The data of the formulas (mods and random). */
   data?: DataFrame;
-  /** Add an intercept to the moderators given as numbers (default true; a formula decides for itself). */
+  /** Add an intercept to the moderators given as numbers (default true; a formula decides for itself; without moderators the intercept is fitted, as metafor). */
   intercept?: boolean;
   /** The random effects: one formula or a list, `"~ 1 | id"`, `"~ 1 | a/b"`, `"~ inner | outer"` (at most two of these). */
   random?: string | readonly string[];
@@ -96,9 +96,9 @@ export interface RmaMvOptions {
   method?: "REML" | "ML";
   /** "z" (default) or "t". */
   test?: "z" | "t";
-  /** Degrees of freedom of the t tests: "residual" (k - p, default), "contain", or one number per coefficient. */
+  /** Degrees of freedom of the t tests: "residual" (k - p, default), "contain", or one number per coefficient (a single number is used for every coefficient, as metafor). */
   dfs?: "residual" | "contain" | readonly number[];
-  /** Confidence level in percent (default 95). */
+  /** Confidence level in percent (default 95); as metafor, a value in (0.5, 1) is a proportion and one in (0, 0.5] an alpha. */
   level?: number;
   /** The coefficients of the omnibus test (1-based; default all but the intercept). */
   btt?: readonly number[];
@@ -314,6 +314,12 @@ const toVec = (x: number | readonly (number | null)[] | undefined, n: number, na
   if (x === undefined) return Array.from({ length: n }, () => null);
   const v = typeof x === "number" ? [x] : Array.from(x, (z) => (z === null || Number.isNaN(z) ? null : z));
   if (v.length === 1 && n > 1) return Array.from({ length: n }, () => v[0]!);
+  // one value for a structure without that component (rho of ID or DIAG): metafor ignores it (1.35.1: an error)
+  if (v.length === 1 && n === 0) {
+    // (metafor checks the range all the same)
+    if ((name === "rho" || name === "phi") && v[0] !== null && !(v[0]! >= -1 && v[0]! <= 1)) throw new RangeError(`Specified value(s) of ${name} must be in [-1,1].`);
+    return [];
+  }
   if (v.length !== n) throw new RangeError(`Length of '${name}' argument (${v.length}) does not match actual number of variance components (${n}).`);
   return v;
 };
@@ -957,7 +963,7 @@ export function rmaMv(yi: readonly number[], V: readonly number[] | readonly (re
   const warnings: string[] = [];
   const method = options.method ?? "REML";
   if (method !== "REML" && method !== "ML") throw new RangeError("Unknown 'method' specified.");
-  const level = options.level ?? 95;
+  const level = metaforLevel(options.level ?? 95);
   if (!(level > 0 && level < 100)) throw new RangeError("level must be between 0 and 100");
   const dfsOpt = options.dfs ?? "residual";
   const test = dfsOpt === "contain" || Array.isArray(dfsOpt) ? "t" : options.test ?? "z";
@@ -984,7 +990,8 @@ export function rmaMv(yi: readonly number[], V: readonly number[] | readonly (re
   const keepIdx = ok.map((o, i) => (o ? i : -1)).filter((i) => i >= 0);
   // the random terms of the rows kept (R's warnings about the known correlation matrices come before the one of the NAs)
   const { sigma2Terms, innerTerms } = parseRandom(options, kAll, keepIdx, structs, warnings);
-  if (keepIdx.length < kAll) warnings.push("Rows with NAs omitted from model fitting.");
+  // (metafor's count of the rows: "1 row with NAs ...", "3 rows with NAs ..."; 1.35.1, the text was "Rows with NAs ...")
+  if (keepIdx.length < kAll) warnings.push(`${kAll - keepIdx.length} row${kAll - keepIdx.length === 1 ? "" : "s"} with NAs omitted from model fitting.`);
   const k = keepIdx.length;
   if (k <= 1) throw new RangeError("Processing terminated since k <= 1.");
   for (let a = 0; a < k; a++) if (!(Vfull[keepIdx[a]! * kAll + keepIdx[a]!]! >= 0)) throw new RangeError("Sampling variances must be non-negative.");
@@ -1114,6 +1121,8 @@ export function rmaMv(yi: readonly number[], V: readonly number[] | readonly (re
   // dfs
   let ddf: number[];
   if (test === "z") ddf = new Array<number>(p).fill(NaN);
+  // (one number is recycled to every coefficient, as metafor: 1.35.1)
+  else if (Array.isArray(dfsOpt) && dfsOpt.length === 1) ddf = Array.from({ length: p }, () => Number(dfsOpt[0]));
   else if (Array.isArray(dfsOpt)) { if (dfsOpt.length !== p) throw new RangeError(`Length of 'dfs' argument (${dfsOpt.length}) does not match the number of model coefficient (${p}).`); ddf = Array.from(dfsOpt, Number); }
   else if (dfsOpt === "contain") {
     // the fewest levels of a random effect within whose levels the column is constant; else k - p

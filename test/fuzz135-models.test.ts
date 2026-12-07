@@ -299,6 +299,10 @@ const KNOWN: KnownFuzz[] = [
   { fn: "residuals.glm", when: glmIs((g) => g.tinyUnits), reason: TINY_UNITS },
   { fn: "predict.glm", when: glmIs((g) => g.tinyUnits), reason: TINY_UNITS },
   { fn: "anova.glm", when: glmIs((g) => g.tinyUnits), reason: TINY_UNITS },
+  // (influence.glm #1540, gaussian inverse link on y near 1e-8: was taken by SEP_REASON until 1.35.1 P3/p3l, when glm's
+  // separation test took the inverse link's eta, near 1e8 here, as unitless (BUG-reg-14; R's glm gives no such warning:
+  // experiments/check1351-p3l-fixes1.json, glm))
+  { fn: "influence.glm", when: glmIs((g) => g.tinyUnits), reason: TINY_UNITS },
   { fn: "glm", when: (c) => rNums(c, "aic")[0] === Infinity, reason: "D0101: the gaussian AIC with rows of weight 0: R Inf" },
   { fn: "glm", when: (c) => rValue(c).df === 0, reason: "D0975: no residual degrees of freedom: the deviance is rounding residue, and the AIC of Gamma and inverse.gaussian takes its logarithm" },
   { fn: "glm", when: glmIs((g) => g.zeroWeight), reason: "D0090: a working weight below the range of the doubles is 0 in rStats.js (\"observations with zero weight not used for calculating dispersion\"); R clamps mu.eta at eps" },
@@ -332,7 +336,7 @@ const KNOWN: KnownFuzz[] = [
   { fn: "confint.glm", when: (c) => /x4|x3|I\(x1\^2\)/.test(c.input.formula) && (bigX1(c) || c.input.formula.includes("x4")) && confintZ(c).r.some((z) => Number.isNaN(z) || z === 0), reason: "D0121: nearly collinear columns (x4 = x1 + x2 rounded, or x1 near 1e8 with x3 or x1^2): the profile of a coefficient is not identified to rounding (probe 1: the likelihood ratio statistic at both programs' limits is 0); R's limits and rStats.js's (NaN) both unreliable" },
   { fn: "confint.glm", when: rError(/NA\/NaN\/Inf in 'x'/), reason: "D0471: the inverse Gaussian family with a step to a negative mean in a refit of R's profile (case 1884): R fails, rStats.js halves the step (it threw before 1.35.0's BUG-models-4)" },
   { fn: "confint.glm", when: (c) => { const z = confintZ(c); return z.js.some((v, k) => Number.isNaN(v) && !Number.isNaN(z.r[k]!)); }, reason: "D0470 (unresolved): NaN limits where the restricted fits of the profile still fail after the 1.35.0 fixes of BUG-models-4 and 5 (no valid start even halfway back, or no convergence by either rule: cases 1800 and 1840 with test = \"Rao\", 1852 x1 + x3 nearly collinear, 1907 cloglog); experiments/check135-fix-probe3.R could not check R's limits there (its own refits fail at them), and where it could (1907) R's other limits are off the cutoff (z -0.42 against 1.96)" },
-  { fn: "confint.glm", when: (c) => { const z = confintZ(c); return z.r.some((v, k) => Number.isNaN(v) && !Number.isNaN(z.js[k]!)); }, reason: "NEW-models-6 (unresolved): R's limit NA where rStats.js gives one (logit, cauchit; cases 1868, 1870, 1893, 1908); R's clamped deviance at rStats.js's limit (probe 1: statistic 12 to 30) cannot confirm it" },
+  { fn: "confint.glm", when: (c) => { const z = confintZ(c); return z.r.some((v, k) => Number.isNaN(v) && !Number.isNaN(z.js[k]!)); }, reason: "UNRESOLVED-models-1 (was NEW-models-6): R's limit NA where rStats.js gives one (logit, cauchit; cases 1868, 1870, 1893, 1908); R's clamped deviance at rStats.js's limit (probe 1: statistic 12 to 30) cannot confirm it" },
   { fn: "confint.glm", when: (c) => { const z = confintZ(c); return z.js.every((v, k) => Number.isNaN(v) === Number.isNaN(z.r[k]!)); }, reason: "D0514: R's spline through its profile is off by more than the 4.5e-4 standard errors seen before: up to 0.26 standard errors (probe 1, case 1854; also 1838, 1840, 1862, 1869, 1898); rStats.js's limits give the likelihood ratio statistic of the cutoff exactly" },
 ];
 

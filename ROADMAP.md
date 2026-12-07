@@ -9,7 +9,8 @@ TypeScript, with R's function names, defaults and numerical results: distributio
 statistics, hypothesis tests, linear models, special functions, numerical methods and the basics
 of linear algebra; and beyond it the analyses of medical, biological and psychological research. R is the oracle:
 every function is tested against R's output, and against high-precision reference values where R itself is
-inaccurate (see [docs/accuracy.md](docs/accuracy.md)).
+inaccurate (see [docs/accuracy.md](docs/accuracy.md)). From 1.35.1 a new function is also compared with R on covering arrays
+of its options and input axes before the version that adds it is published ([CONTRIBUTING.md](CONTRIBUTING.md)).
 
 The point is to fill a gap. JavaScript has libraries for distributions and special functions
 (such as [stdlib-js](https://github.com/stdlib-js/stdlib), which is accurate and broad) and for
@@ -28,7 +29,9 @@ against R and are not a priority.
 
 ## Status
 
-1.35.0: the parts of four areas that earlier versions left out by decision (estimated marginal means, mixed models,
+1.35.1: comparisons with R of every exported function (805) on covering arrays of its options and input axes (about
+120000 calls in fourteen areas), and the errors they found (some of which changed the results of ordinary calls; see the
+CHANGELOG). 1.35.0: the parts of four areas that earlier versions left out by decision (estimated marginal means, mixed models,
 metafor, and diagnostic accuracy, survival and power; 22 new functions and many new options). 1.34.1: comparisons with R on random inputs with combinations of options and on the data sets of R and its packages
 (15311 calls in seven areas), and the errors they found. 1.34.0 (2026-12-03): a check of the whole repository (every function compared with R or a reference, also on degenerate
 inputs; R's warnings in every result; a demo that runs any code). Before it, the ten items of the plan of 2026-11-24 (propensity scores to plot data, 1.12.0 to 1.21.0) and
@@ -82,6 +85,23 @@ and much used in 1.29.0, smoothing in 1.30.0, optimisation and likelihood in 1.3
 are mostly there under other names (`lmSummary` for `summary.lm`), terms of formulas (`poly`, `ns`, `bs`) or R's
 machinery (generics, `model.frame`).
 
+Candidates, in this order (the user, 2026-12-05): first **classification and clustering**, to cover what
+[simple-statistics](https://simple-statistics.github.io/) has beyond rStats.js's `kmeans`, `hclust`, `cutree` and
+`lda`: silhouette widths (`cluster::silhouette`), class breaks (`classInt::classIntervals`: Fisher-Jenks, Jenks, equal
+intervals), a naive Bayes classifier with its predictions (`e1071::naiveBayes`, `predict`: Gaussian for numbers, counts
+with Laplace smoothing for categories) and optimal one-dimensional k-means (`Ckmeans.1d.dp`, which is not in the
+reference image yet: whether to add it is to be decided; without it the function cannot be compared with R). About 6 to
+8 functions, one version. simple-statistics' perceptron is left out (see Out of scope). Second, **reading data files** (the user, 2026-12-05), as R's
+haven, foreign and readxl read them: the file's bytes (an ArrayBuffer, so that it works in browsers) to a data frame
+with the value and variable labels, in a new entry point (`/io` or similar) so that the other areas do not grow; in two
+versions: first the formats with published specifications (CSV and TSV with `read.csv`'s type conversion, Stata `.dta`
+102 to 119, SPSS `.sav`, `.zsav` and `.por`, SAS transport `.xpt`), then SAS `.sas7bdat` (ReadStat, MIT, as the
+source) and Excel `.xlsx`. Compared with haven and readxl on files that they write or that are published. After them,
+the candidates of the plan of 2026-12-04:
+count regression (MASS's `glm.nb`, `negative.binomial`, lme4's `glmer.nb`), correlated errors and repeated measures
+(nlme's `gls` and `lme`), the bootstrap (boot's `boot` and `boot.ci`) and generalised additive models (mgcv's `gam`),
+their order among themselves not decided.
+
 ## Left out by decision
 
 Each version's behaviour document (`oracle/*-behaviour.md`, "Choices" or "rStats.js's choices") records what was left
@@ -114,7 +134,8 @@ multiple imputation [mice] and Gaussian mixture models [mclust]. Recycling distr
 (`rnorm(3, mean = c(0, 10, 100))`), since `map` does the same with R's results and random stream (see
 [docs/differences-from-r.md](docs/differences-from-r.md#design-choice-random-numbers)). The other RNG kinds (Wichmann-Hill,
 Marsaglia-Multicarry, Super-Duper, Knuth-TAOCP) and normal kinds (Kinderman-Ramberg, Ahrens-Dieter, Box-Muller): they
-serve only to reproduce old code.
+serve only to reproduce old code. Learning algorithms with no counterpart in R, such as simple-statistics' online perceptron
+(`PerceptronModel`): nothing to compare them with.
 
 ## Speed
 

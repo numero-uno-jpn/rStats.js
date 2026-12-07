@@ -65,7 +65,8 @@ export function tsFilter(x: readonly number[], f: readonly number[], options: { 
 /**
  * Box-Pierce or Ljung-Box test of white noise (stats' `Box.test()`): r_k the autocorrelations (mean removed, divided by
  * n), Q = n sum r_k^2 or n (n + 2) sum r_k^2 / (n - k), chi-squared on lag - fitdf degrees of freedom.
- * Equivalent to R's `Box.test()`.
+ * Equivalent to R's `Box.test()`. As R, `lag` is truncated toward zero, a negative lag is an error, and lag 0 or a lag of
+ * n or more (one observation, too) gives a statistic and p-value of NaN (R's NA).
  *
  * @category Time series
  */
@@ -82,10 +83,18 @@ export function boxTest(x: readonly number[], options: { lag?: number; type?: "B
   warnings: string[];
 } {
   checkOptions(options, BOX_TEST_KEYS, "boxTest"); // generated: option-keys.mjs
-  const lag = options.lag ?? 1; const type = options.type ?? "Box-Pierce"; const fitdf = options.fitdf ?? 0;
+  const type = options.type ?? "Box-Pierce"; const fitdf = options.fitdf ?? 0;
+  // as R: the lag truncated toward zero (lag 2.5 uses two lags and 2 - fitdf degrees of freedom), below 0 an error, and
+  // a statistic of NaN (R's NA) for lag 0 or a lag of n or more, also for one observation
+  // (experiments/check1351-p2f-acf-probe2.txt)
+  const lag = Math.trunc(options.lag ?? 1);
+  if (!(lag >= 0)) throw new RangeError("'lag.max' must be at least 0");
+  const input = tsInput(x, "boxTest", { missing: "allow", minLength: 0 });
+  const method = type === "Box-Pierce" ? "Box-Pierce test" : "Box-Ljung test";
+  if (lag < 1 || lag > input.length - 1) return reported("boxTest", { statistic: NaN, parameter: lag - fitdf, pValue: NaN, method, warnings: [] });
   // divided by a power of two (exact; the statistic does not depend on the scale), so that 1e+-300 works. Missing
   // values as R's (acf with na.pass: the products over the pairs both observed; n the number observed; log 107)
-  const v0 = standardise(centred(tsInput(x, "boxTest", { missing: "allow", minLength: 2 })));
+  const v0 = standardise(centred(input));
   const missing = v0.some((a) => Number.isNaN(a)); const ra = missing ? unreported(() => acf(v0, { lagMax: lag, naAction: "pass" })).acf : [];
   const v = v0.filter((a) => !Number.isNaN(a)); const n = v.length; const mean = v.reduce((a, b) => a + b, 0) / n;
   const c0 = v.reduce((a, b) => a + (b - mean) ** 2, 0) / n;
@@ -94,10 +103,11 @@ export function boxTest(x: readonly number[], options: { lag?: number; type?: "B
     let ck = 0; for (let t = k; t < n; t++) ck += (v[t]! - mean) * (v[t - k]! - mean); ck /= n;
     const r = missing ? ra[k]! : ck / c0; q += type === "Box-Pierce" ? r * r : (r * r) / (n - k);
   }
-  const statistic = type === "Box-Pierce" ? n * q : n * (n + 2) * q;
+  // a constant series has no autocorrelation (0 / 0): NaN, as R (the rounding of the mean above would leave residues)
+  const statistic = v.every((a) => a === v[0]) ? NaN : type === "Box-Pierce" ? n * q : n * (n + 2) * q;
   const df = lag - fitdf;
   // (R's Box.test gives no warning: experiments/check134-C-log.md, 3)
-  return reported("boxTest", { statistic, parameter: df, pValue: pchisq(statistic, df, { lowerTail: false }) as number, method: type === "Box-Pierce" ? "Box-Pierce test" : "Box-Ljung test", warnings: [] });
+  return reported("boxTest", { statistic, parameter: df, pValue: pchisq(statistic, df, { lowerTail: false }) as number, method, warnings: [] });
 }
 
 // ---------------------------------------------------------------------------------------------------------------
@@ -106,13 +116,15 @@ export function boxTest(x: readonly number[], options: { lag?: number; type?: "B
 /**
  * The inverse of differencing (stats' `diffinv()`): the cumulative sums at the given lag, repeated `differences`
  * times, starting from `xi` (zeros by default).
- * Equivalent to R's `diffinv()`.
+ * Equivalent to R's `diffinv()`. As R, a lag or a number of differences below 1 is an error.
  *
  * @category Time series
  */
 export function diffinv(x: readonly number[], options: { lag?: number; differences?: number; xi?: readonly number[] } = {}): number[] {
   checkOptions(options, DIFFINV_KEYS, "diffinv"); // generated: option-keys.mjs
   const lag = options.lag ?? 1; const d = options.differences ?? 1;
+  // as R: a lag or a number of differences below 1 is an error (experiments/fuzz1351-timeseries-filter.json)
+  if (!(lag >= 1) || !(d >= 1)) throw new RangeError("bad value for 'lag' or 'differences'");
   const xi = options.xi ?? new Array<number>(lag * d).fill(0);
   if (xi.length !== lag * d) throw new RangeError("'xi' does not have the right length");
   if (d === 1) {
@@ -163,7 +175,7 @@ export function decompose(x: readonly number[], options: { frequency: number; ty
   const f = options.frequency; const type = options.type ?? "additive"; const n = x.length;
   // missing values: an error, as R's (log 107)
   x = tsInput(x, "decompose");
-  if (f <= 1 || n < 2 * f) throw new RangeError("time series has no or less than 2 periods");
+  if (!(f > 1) || n < 2 * f) throw new RangeError("time series has no or less than 2 periods");
   const filt = options.filter ?? (f % 2 === 0 ? [0.5, ...new Array<number>(f - 1).fill(1), 0.5].map((v) => v / f) : new Array<number>(f).fill(1 / f));
   const trend = tsFilter(x, filt, { sides: 2 });
   const detr = x.map((v, i) => (type === "additive" ? v - trend[i]! : v / trend[i]!));
@@ -218,7 +230,8 @@ export interface ArResult {
 
 /**
  * Fits an autoregressive model with the order chosen by AIC (stats' `ar()`): Yule-Walker (default), Burg, OLS or MLE
- * (arima0 for each order).
+ * (arima0 for each order; OLS and MLE with `aic: false` fit the order `orderMax` alone). As R's, a given `orderMax` is truncated and
+ * must be below the number of values, and OLS fits an intercept only with `demean`.
  * Equivalent to R's `ar()`.
  *
  * @category Time series
@@ -247,10 +260,21 @@ function arFit(x: readonly number[], options: { method?: "yule-walker" | "burg" 
   const xMean = demean ? xs.reduce((a, b) => a + b, 0) / n : 0; const z = xs.map((v) => v - xMean);
   // R's error for Yule-Walker and Burg on a series without variance (the autocovariances are 0 / 0; 1.34.0,
   // experiments/check134-X3-log.md)
-  if ((method === "yule-walker" || method === "burg") && z.every((v) => v === 0)) throw new Error("zero-variance series");
-  const orderMax = Math.min(options.orderMax ?? Math.floor(Math.min(n - 1, 10 * Math.log10(n))), method === "mle" ? 12 : Infinity, n - 1);
+  // (a demeaned constant series is tested as such: the rounding of its mean can leave residues, 4.9e-300 x 50;
+  // experiments/fuzz1351-timeseries-spec.json)
+  // (Burg's constant is that also without demeaning: R's burg(demean = FALSE) of a constant; its Yule-Walker gives NaN
+  // there; experiments/fuzz1351-timeseries-arsim.json)
+  if ((method === "yule-walker" || method === "burg") && (demean || method === "burg" ? xs.every((v) => v === xs[0]) : z.every((v) => v === 0))) throw new Error("zero-variance series");
+  // R's Yule-Walker and Burg fits need an order of at least 1; OLS and MLE fit order 0 (experiments/fuzz1351-timeseries-spec.json)
+  if ((method === "yule-walker" || method === "burg") && options.orderMax !== undefined && !(options.orderMax >= 1)) throw new RangeError("'order.max' must be >= 1");
+  // a given order.max truncated (R's: OLS with 0.5 fits order 0; rStats.js threw reading the fit of order 0.5) and
+  // below the number of values (R's error; rStats.js limited it; experiments/fuzz1351-timeseries-arsim.json)
+  if (options.orderMax !== undefined && Math.floor(options.orderMax) >= n) throw new RangeError("'order.max' must be < 'n.used'");
+  const orderMax = Math.min(options.orderMax !== undefined ? Math.floor(options.orderMax) : Math.floor(Math.min(n - 1, 10 * Math.log10(n))), method === "mle" ? 12 : Infinity, n - 1);
   const pickOrder = (aic: number[]): number => { if (!useAic) return orderMax; let b = 0; for (let k = 1; k < aic.length; k++) if (aic[k]! < aic[b]!) b = k; return b; };
-  const rel = (a: number[]): number[] => { const m = Math.min(...a); return a.map((v) => v - m); };
+  // (an exact fit's -Inf is 0 and every other order Inf, as R's: OLS of a constant; experiments/
+  // fuzz1351-timeseries-arsim.json)
+  const rel = (a: number[]): number[] => { const m = Math.min(...a); return a.map((v) => (m === -Infinity ? (v === -Infinity ? 0 : Infinity) : v - m)); };
   const residualsOf = (coef: number[], mean: number, intercept = 0): number[] => xs.map((_, t) => {
     if (t < coef.length) return NaN; let v = xs[t]! - mean - intercept; for (let j = 0; j < coef.length; j++) v -= coef[j]! * (xs[t - j - 1]! - mean); return v;
   });
@@ -290,23 +314,32 @@ function arFit(x: readonly number[], options: { method?: "yule-walker" | "burg" 
     return { order, ar: coef, varPred: vv[order]!, xMean, aic: rel(aicB), partialacf: pacf, residuals: residualsOf(coef, xMean), method: "Burg", orderMax, x: xs, warnings: [] };
   }
   if (method === "ols") {
-    // each order on its own n - k rows: aic = n log(RSS_k / (n - k)) + 2k (log 11)
+    // each order on its own n - k rows: aic = n log(RSS_k / (n - k)) + 2k (log 11); the intercept with demean only
+    // (R's: ar(method = "ols", demean = FALSE) of order 0 leaves the residuals the series itself; experiments/
+    // fuzz1351-timeseries-arsim.json)
     const fits: { coef: number[]; intercept: number; rss: number }[] = [];
     const aicO: number[] = [];
-    for (let k = 0; k <= orderMax; k++) {
+    // with aic false the order order.max alone (R's aic then has one element, 0)
+    for (let k = useAic ? 0 : orderMax; k <= orderMax; k++) {
       const rows: number[][] = [], resp: number[] = [];
       for (let t = k; t < n; t++) { rows.push(Array.from({ length: k }, (_, j) => z[t - j - 1]!)); resp.push(z[t]!); }
-      let coef: number[] = [], intercept: number, rss: number;
-      if (k === 0) { intercept = resp.reduce((a, b) => a + b, 0) / resp.length; rss = resp.reduce((a, b) => a + (b - intercept) ** 2, 0); }
-      else { const f = unreported(() => lm(rows, resp, {})); intercept = f.coefficients[0]!; coef = f.coefficients.slice(1); rss = f.residuals.reduce((a, b) => a + b * b, 0); }
+      let coef: number[] = [], intercept = 0, rss: number;
+      if (k === 0) { if (demean) intercept = resp.reduce((a, b) => a + b, 0) / resp.length; rss = resp.reduce((a, b) => a + (b - intercept) ** 2, 0); }
+      else {
+        const f = unreported(() => lm(rows, resp, { intercept: demean }));
+        if (demean) { intercept = f.coefficients[0]!; coef = f.coefficients.slice(1); } else coef = f.coefficients.slice();
+        rss = f.residuals.reduce((a, b) => a + b * b, 0);
+      }
       fits.push({ coef, intercept, rss }); aicO.push(n * Math.log(rss / (n - k)) + 2 * k);
     }
-    const order = pickOrder(aicO); const ff = fits[order]!;
-    return { order, ar: ff.coef, varPred: ff.rss / (n - order), xMean, xIntercept: ff.intercept, aic: rel(aicO), residuals: residualsOf(ff.coef, xMean, ff.intercept), method: "Unconstrained LS", orderMax, x: xs, warnings: [] };
+    const order = useAic ? pickOrder(aicO) : orderMax; const ff = fits[useAic ? order : 0]!;
+    return { order, ar: ff.coef, varPred: ff.rss / (n - order), xMean, ...(demean ? { xIntercept: ff.intercept } : {}), aic: rel(aicO), residuals: residualsOf(ff.coef, xMean, ff.intercept), method: "Unconstrained LS", orderMax, x: xs, warnings: [] };
   }
-  // mle: arima0 for each order (log 12)
-  const fits = Array.from({ length: orderMax + 1 }, (_, k) => unreported(() => arima0(xs, { order: [k, 0, 0], includeMean: demean })));
-  const aicM = fits.map((f) => f.aic); const order = pickOrder(aicM); const ff = fits[order]!;
+  // mle: arima0 for each order (log 12); with aic false the order order.max alone (R's aic then has one element, 0:
+  // experiments/fuzz1351-timeseries-arsim.json)
+  const fits = useAic ? Array.from({ length: orderMax + 1 }, (_, k) => unreported(() => arima0(xs, { order: [k, 0, 0], includeMean: demean })))
+    : [unreported(() => arima0(xs, { order: [orderMax, 0, 0], includeMean: demean }))];
+  const aicM = fits.map((f) => f.aic); const order = useAic ? pickOrder(aicM) : orderMax; const ff = fits[useAic ? order : 0]!;
   const mean = demean ? ff.coef[ff.coef.length - 1]! : 0;
   return { order, ar: ff.coef.slice(0, order), varPred: ff.sigma2, xMean: mean, aic: rel(aicM), residuals: residualsOf(ff.coef.slice(0, order), mean), method: "MLE", orderMax, x: xs,
     warnings: [...new Set(fits.flatMap((f) => f.warnings))] };
@@ -386,8 +419,13 @@ function arima0Filter(w: readonly number[], phi: readonly number[], theta: reado
 export function arima0(x: readonly number[], options: { order?: readonly [number, number, number]; seasonal?: readonly [number, number, number]; frequency?: number; includeMean?: boolean; delta?: number } = {}): ArimaResult {
   checkOptions(options, ARIMA0_KEYS, "arima0"); // generated: option-keys.mjs
   const order = options.order ?? [0, 0, 0]; const seasonal = options.seasonal ?? [0, 0, 0]; const s = options.frequency ?? 1;
-  const delta = options.delta ?? 0.01;
+  // R's ts() refuses a frequency of 0 or below (experiments/fuzz1351-timeseries-arima.json)
+  if (!(s > 0)) throw new RangeError("'frequency' must be positive");
+  const delta0 = options.delta ?? 0.01;
   let w = tsInput(x, "arima0", { missing: "allow" });
+  // R's warning where missing values make it use the exact likelihood (experiments/fuzz1351-timeseries-arima.json)
+  const naWarning = delta0 >= 0 && w.some((v) => Number.isNaN(v)) ? ["NAs present: setting 'delta' to -1"] : [];
+  const delta = naWarning.length > 0 ? -1 : delta0;
   for (let k = 0; k < order[1]; k++) w = w.slice(1).map((v, i) => v - w[i]!);
   for (let k = 0; k < seasonal[1]; k++) w = w.slice(s).map((v, i) => v - w[i]!);
   const includeMean = (options.includeMean ?? true) && order[1] + seasonal[1] === 0;
@@ -413,7 +451,7 @@ export function arima0(x: readonly number[], options: { order?: readonly [number
   }
   // R's warning of a convergence code other than 0 (experiments/check134-C-log.md, 3); here only when the last
   // Nelder-Mead run that improved the fit stopped at its iteration limit (R's single run stops earlier)
-  const warnings = code === 0 ? [] : [`possible convergence problem: optim gave code = ${code}`];
+  const warnings = [...naWarning, ...(code === 1 ? [`possible convergence problem: optim gave code = ${code}`] : [])];
   const ar = coef.slice(0, p), ma = coef.slice(p, p + q), sar = coef.slice(p + q, p + q + P), sma = coef.slice(p + q + P, narma);
   const { phi, theta } = expandArma(ar, ma, sar, sma, s);
   const mu = includeMean ? coef[narma]! : 0;

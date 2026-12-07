@@ -1,0 +1,632 @@
+{
+  "$comment": "The covering arrays of experiments/fuzz1351-special-fns.R (1.35.1 P2: the special functions). The functions take single numbers; each case is one call at one point. Extra factors: the class of each argument (x, a, b, n, k, nu, y, deriv; the experiment draws the point from the class) and rep (a second and third draw of each class of a one-argument function, so that each class is tried at several points). rCompatible (rStats.js only; R gives the values of rCompatible = true) is varied between default and true and is not passed to R; false has no R counterpart.",
+  "seeds": [
+    1351001,
+    1351002,
+    1351003
+  ],
+  "functions": {
+    "gamma": {
+      "export": "gamma",
+      "factors": [
+        "x",
+        "rep"
+      ],
+      "extra": {
+        "x": [
+          "default",
+          "small",
+          "int",
+          "halfInt",
+          "negNonInt",
+          "negHalfInt",
+          "negInt",
+          "zero",
+          "large",
+          "huge",
+          "tiny",
+          "negLarge",
+          "nonFinite"
+        ],
+        "rep": [
+          "default",
+          "r2",
+          "r3"
+        ]
+      }
+    },
+    "lgamma": {
+      "export": "lgamma",
+      "factors": [
+        "x",
+        "rep"
+      ],
+      "extra": {
+        "x": [
+          "default",
+          "small",
+          "int",
+          "halfInt",
+          "negNonInt",
+          "negHalfInt",
+          "negInt",
+          "zero",
+          "large",
+          "huge",
+          "tiny",
+          "negLarge",
+          "nonFinite"
+        ],
+        "rep": [
+          "default",
+          "r2",
+          "r3"
+        ]
+      }
+    },
+    "factorial": {
+      "export": "factorial",
+      "factors": [
+        "x",
+        "rep"
+      ],
+      "extra": {
+        "x": [
+          "default",
+          "small",
+          "int",
+          "halfInt",
+          "negNonInt",
+          "negHalfInt",
+          "negInt",
+          "zero",
+          "large",
+          "huge",
+          "tiny",
+          "negLarge",
+          "nonFinite"
+        ],
+        "rep": [
+          "default",
+          "r2",
+          "r3"
+        ]
+      }
+    },
+    "lfactorial": {
+      "export": "lfactorial",
+      "factors": [
+        "x",
+        "rep"
+      ],
+      "extra": {
+        "x": [
+          "default",
+          "small",
+          "int",
+          "halfInt",
+          "negNonInt",
+          "negHalfInt",
+          "negInt",
+          "zero",
+          "large",
+          "huge",
+          "tiny",
+          "negLarge",
+          "nonFinite"
+        ],
+        "rep": [
+          "default",
+          "r2",
+          "r3"
+        ]
+      }
+    },
+    "digamma": {
+      "export": "digamma",
+      "factors": [
+        "x",
+        "rep"
+      ],
+      "extra": {
+        "x": [
+          "default",
+          "small",
+          "int",
+          "halfInt",
+          "negNonInt",
+          "negHalfInt",
+          "negInt",
+          "zero",
+          "large",
+          "huge",
+          "tiny",
+          "negLarge",
+          "nonFinite"
+        ],
+        "rep": [
+          "default",
+          "r2",
+          "r3"
+        ]
+      }
+    },
+    "trigamma": {
+      "export": "trigamma",
+      "factors": [
+        "x",
+        "rep",
+        "rCompatible"
+      ],
+      "extra": {
+        "x": [
+          "default",
+          "small",
+          "int",
+          "halfInt",
+          "negNonInt",
+          "negHalfInt",
+          "negInt",
+          "zero",
+          "large",
+          "huge",
+          "tiny",
+          "negLarge",
+          "nonFinite"
+        ],
+        "rep": [
+          "default",
+          "r2",
+          "r3"
+        ]
+      },
+      "custom": [
+        "rCompatible"
+      ],
+      "levels": {
+        "rCompatible": [
+          "default",
+          "true"
+        ]
+      }
+    },
+    "psigamma": {
+      "export": "psigamma",
+      "factors": [
+        "x",
+        "deriv",
+        "rCompatible"
+      ],
+      "extra": {
+        "x": [
+          "default",
+          "small",
+          "int",
+          "halfInt",
+          "negNonInt",
+          "negHalfInt",
+          "negInt",
+          "zero",
+          "large",
+          "huge",
+          "tiny",
+          "negLarge",
+          "nonFinite"
+        ],
+        "deriv": [
+          "default",
+          "low",
+          "mid",
+          "high",
+          "nonInt",
+          "out"
+        ]
+      },
+      "custom": [
+        "rCompatible"
+      ],
+      "levels": {
+        "rCompatible": [
+          "default",
+          "true"
+        ]
+      }
+    },
+    "beta": {
+      "export": "beta",
+      "factors": [
+        "a",
+        "b"
+      ],
+      "extra": {
+        "a": [
+          "default",
+          "small",
+          "int",
+          "halfInt",
+          "negNonInt",
+          "negHalfInt",
+          "negInt",
+          "zero",
+          "large",
+          "huge",
+          "tiny",
+          "negLarge",
+          "nonFinite"
+        ],
+        "b": [
+          "default",
+          "small",
+          "int",
+          "halfInt",
+          "negNonInt",
+          "negHalfInt",
+          "negInt",
+          "zero",
+          "large",
+          "huge",
+          "tiny",
+          "negLarge",
+          "nonFinite"
+        ]
+      }
+    },
+    "lbeta": {
+      "export": "lbeta",
+      "factors": [
+        "a",
+        "b"
+      ],
+      "extra": {
+        "a": [
+          "default",
+          "small",
+          "int",
+          "halfInt",
+          "negNonInt",
+          "negHalfInt",
+          "negInt",
+          "zero",
+          "large",
+          "huge",
+          "tiny",
+          "negLarge",
+          "nonFinite"
+        ],
+        "b": [
+          "default",
+          "small",
+          "int",
+          "halfInt",
+          "negNonInt",
+          "negHalfInt",
+          "negInt",
+          "zero",
+          "large",
+          "huge",
+          "tiny",
+          "negLarge",
+          "nonFinite"
+        ]
+      }
+    },
+    "choose": {
+      "export": "choose",
+      "factors": [
+        "n",
+        "k",
+        "rCompatible"
+      ],
+      "extra": {
+        "n": [
+          "default",
+          "small",
+          "int",
+          "halfInt",
+          "negNonInt",
+          "negHalfInt",
+          "negInt",
+          "zero",
+          "large",
+          "huge",
+          "tiny",
+          "negLarge",
+          "nonFinite",
+          "nearInt"
+        ],
+        "k": [
+          "default",
+          "zero",
+          "neg",
+          "large",
+          "nonInt",
+          "huge",
+          "nonFinite"
+        ]
+      },
+      "custom": [
+        "rCompatible"
+      ],
+      "levels": {
+        "rCompatible": [
+          "default",
+          "true"
+        ]
+      }
+    },
+    "lchoose": {
+      "export": "lchoose",
+      "factors": [
+        "n",
+        "k",
+        "rCompatible"
+      ],
+      "extra": {
+        "n": [
+          "default",
+          "small",
+          "int",
+          "halfInt",
+          "negNonInt",
+          "negHalfInt",
+          "negInt",
+          "zero",
+          "large",
+          "huge",
+          "tiny",
+          "negLarge",
+          "nonFinite",
+          "nearInt"
+        ],
+        "k": [
+          "default",
+          "zero",
+          "neg",
+          "large",
+          "nonInt",
+          "huge",
+          "nonFinite"
+        ]
+      },
+      "custom": [
+        "rCompatible"
+      ],
+      "levels": {
+        "rCompatible": [
+          "default",
+          "true"
+        ]
+      }
+    },
+    "besselI": {
+      "export": "besselI",
+      "factors": [
+        "x",
+        "nu",
+        "exponScaled"
+      ],
+      "extra": {
+        "x": [
+          "default",
+          "zero",
+          "tiny",
+          "small",
+          "large",
+          "huge",
+          "negative",
+          "nonFinite"
+        ],
+        "nu": [
+          "default",
+          "zero",
+          "int",
+          "negNonInt",
+          "negInt",
+          "large",
+          "veryLarge",
+          "nan",
+          "inf"
+        ]
+      },
+      "r": {
+        "exponScaled": "expon.scaled"
+      },
+      "forbidden": [
+        {
+          "levels": {
+            "nu": "inf"
+          },
+          "reason": "an infinite order: R asks for a vector of 7.5 GB (\"cannot allocate vector of size 7.5 Gb\" in the reference image with 1.2 GB, 1.35.1 P2 first run): R gives nothing to compare with (besselY takes it)"
+        }
+      ]
+    },
+    "besselK": {
+      "export": "besselK",
+      "factors": [
+        "x",
+        "nu",
+        "exponScaled"
+      ],
+      "extra": {
+        "x": [
+          "default",
+          "zero",
+          "tiny",
+          "small",
+          "large",
+          "huge",
+          "negative",
+          "nonFinite"
+        ],
+        "nu": [
+          "default",
+          "zero",
+          "int",
+          "negNonInt",
+          "negInt",
+          "large",
+          "veryLarge",
+          "nan",
+          "inf"
+        ]
+      },
+      "r": {
+        "exponScaled": "expon.scaled"
+      },
+      "forbidden": [
+        {
+          "levels": {
+            "nu": "inf"
+          },
+          "reason": "an infinite order: R asks for a vector of 7.5 GB (\"cannot allocate vector of size 7.5 Gb\" in the reference image with 1.2 GB, 1.35.1 P2 first run): R gives nothing to compare with (besselY takes it)"
+        }
+      ]
+    },
+    "besselJ": {
+      "export": "besselJ",
+      "factors": [
+        "x",
+        "nu"
+      ],
+      "extra": {
+        "x": [
+          "default",
+          "zero",
+          "tiny",
+          "small",
+          "large",
+          "huge",
+          "negative",
+          "nonFinite"
+        ],
+        "nu": [
+          "default",
+          "zero",
+          "int",
+          "negNonInt",
+          "negInt",
+          "large",
+          "veryLarge",
+          "nan",
+          "inf"
+        ]
+      },
+      "forbidden": [
+        {
+          "levels": {
+            "nu": "inf"
+          },
+          "reason": "an infinite order: R asks for a vector of 7.5 GB (\"cannot allocate vector of size 7.5 Gb\" in the reference image with 1.2 GB, 1.35.1 P2 first run): R gives nothing to compare with (besselY takes it)"
+        }
+      ]
+    },
+    "besselY": {
+      "export": "besselY",
+      "factors": [
+        "x",
+        "nu"
+      ],
+      "extra": {
+        "x": [
+          "default",
+          "zero",
+          "tiny",
+          "small",
+          "large",
+          "huge",
+          "negative",
+          "nonFinite"
+        ],
+        "nu": [
+          "default",
+          "zero",
+          "int",
+          "negNonInt",
+          "negInt",
+          "large",
+          "veryLarge",
+          "nan",
+          "inf"
+        ]
+      }
+    },
+    "gammainc": {
+      "export": "gammainc",
+      "factors": [
+        "x",
+        "a"
+      ],
+      "extra": {
+        "x": [
+          "default",
+          "zero",
+          "tiny",
+          "large",
+          "huge",
+          "negative",
+          "nonFinite"
+        ],
+        "a": [
+          "default",
+          "small",
+          "zero",
+          "tiny",
+          "large",
+          "huge",
+          "negative",
+          "nonFinite"
+        ]
+      }
+    },
+    "erfinv": {
+      "export": "erfinv",
+      "factors": [
+        "y",
+        "rep"
+      ],
+      "extra": {
+        "y": [
+          "default",
+          "mid",
+          "nearOne",
+          "tiny",
+          "zero",
+          "one",
+          "out",
+          "nonFinite"
+        ],
+        "rep": [
+          "default",
+          "r2",
+          "r3",
+          "r4"
+        ]
+      }
+    },
+    "erfcinv": {
+      "export": "erfcinv",
+      "factors": [
+        "y",
+        "rep"
+      ],
+      "extra": {
+        "y": [
+          "default",
+          "small",
+          "nearTwo",
+          "subnormal",
+          "zero",
+          "two",
+          "out",
+          "nonFinite"
+        ],
+        "rep": [
+          "default",
+          "r2",
+          "r3",
+          "r4"
+        ]
+      }
+    }
+  }
+}

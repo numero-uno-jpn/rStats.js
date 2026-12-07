@@ -19,7 +19,7 @@ const SSIZE_EPI_INT_KEYS_4 = ["alpha"] as const;
 const POWER_STRATIFY_KEYS = ["alpha"] as const;
 const SSIZE_STRATIFY_KEYS = ["alpha"] as const;
 const SSIZE_PAIRED2X2_KEYS = [
-  "nullOddsRatio", "errbound", "nmax", "sigLevel", "alternative", "strict", "tsmethod",
+  "sigLevel", "alternative", "strict", "nmax", "nullOddsRatio", "errbound", "tsmethod",
 ] as const;
 const EPI_SSSIMPLEESTB_KEYS = ["N", "error", "se", "sp", "nfractional", "confLevel"] as const;
 const EPI_SSSIMPLEESTC_KEYS = ["N", "error", "nfractional", "confLevel"] as const;
@@ -259,6 +259,8 @@ function stratifyMu2(timeUnit: number, gVec: readonly number[], PVec: readonly n
     const V = P * v(HR * l0) + (1 - P) * v(l0);
     sum += g * P * (1 - P) * V;
   }
+  // T below 1 makes the entry period T − 1 negative and V can be negative: R's NaN ("NaNs produced"), an error here
+  need(sum > 0, `${name}: the formula's fraction of events is not positive (timeUnit too short: entry over timeUnit − 1)`);
   return Math.log(HR) ** 2 * sum;
 }
 
@@ -271,7 +273,9 @@ function stratifyMu2(timeUnit: number, gVec: readonly number[], PVec: readonly n
  * Differences from R: R finds the power by optim on (ssize(power) − n)², whose rounded-up sample size makes every power
  * of a plateau a minimum: R returns a point of the plateau (0.900399 where the formula gives 0.901213 at n = 146), and
  * stops at its bounds 0.001 or 0.999 where its start is far from the plateau (n = 50 and n = 5000 of
- * oracle/powersurvepi2.R, the objective then 23 and 4710, not 0). rStats.js solves the formula exactly.
+ * oracle/powersurvepi2.R, the objective then 23 and 4710, not 0). rStats.js solves the formula exactly. A `timeUnit` for
+ * which Σ g P (1 − P) V is not positive (below 1 the entry period T − 1 is negative) is an error, where R returns NaN
+ * with a warning (a negative sample size before 1.35.1).
  *
  * Equivalent to `powerSurvEpi::power.stratify()` in R.
  *

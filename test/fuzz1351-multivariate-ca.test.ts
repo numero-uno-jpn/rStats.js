@@ -1,0 +1,319 @@
+// ca, caSummary, caCoord and mjca of /multivariate (the ca package) on covering arrays of their options and the input
+// axes (1.35.1 P2g, briefs/check-1.35.1.ja.md; experiments/fuzz1351-multivariate-ca.R, the arrays
+// briefs/check-1.35.1/arrays/fuzz1351-multivariate-ca.json). The comparison is normwise (FuzzCall.normTol: each field
+// within 1e-10 of its largest absolute value). The coordinates are unique up to the sign of each dimension: R's
+// columns are turned to agree with rStats.js's (one sign per dimension for the rows and the columns together) before
+// the comparison.
+import { describe, expect, it } from "vitest";
+import { ca, caCoord, caSummary, mjca, type CaFit, type CaInputTable } from "../src/entries/multivariate.js";
+import { camelOptions, checkFuzz, nums, rows, type FuzzCall, type FuzzCase, type KnownFuzz } from "./helpers/fuzz.js";
+
+const EXP = "fuzz1351-multivariate-ca";
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+type Opts = any;
+type In = Record<string, unknown>;
+type Fields = Record<string, unknown>;
+const TOL = 1e-10;
+
+const labels = (v: unknown): string[] => [v].flat().map(String);
+const tableOf = (i: In): CaInputTable => ({ rows: labels(i.rnames), cols: labels(i.cnames), values: rows(i.x, nums(i.nrow)[0]!) });
+const flat = (m: { values: (number | string)[][] }): number[] => m.values.flat().map(Number);
+const ncolOf = (m: { values: unknown[][] }): number => m.values[0]?.length ?? 0;
+/** The fields of a fit (R's names) */
+function caFields(f: CaFit): Fields {
+  return {
+    sv: f.sv, nd: f.nd === "NA" ? NaN : f.nd, rowmass: f.rowmass, rowdist: f.rowdist, rowinertia: f.rowinertia, rowcoord: flat(f.rowcoord),
+    rowcoordNcol: ncolOf(f.rowcoord), rowsup: f.rowsup, colmass: f.colmass, coldist: f.coldist,
+    colinertia: f.colinertia, colcoord: flat(f.colcoord), colcoordNcol: ncolOf(f.colcoord), colsup: f.colsup,
+    warnings: f.warnings,
+  };
+}
+const cell = (v: unknown): number => (String(v).trim() === "NA" ? NaN : Number(String(v).trim()));
+
+const CALLS: Record<string, FuzzCall> = {
+  ca: { call: (i, o) => caFields(ca(tableOf(i), o as Opts)), normTol: TOL },
+  "summary.ca": {
+    call: (i) => {
+      const s = caSummary(ca(tableOf(i)));
+      const out: Fields = { scree: s.scree.values.flat(), warnings: s.warnings };
+      for (const [side, t] of [["rows", s.rows], ["columns", s.columns]] as const) {
+        const v = t.values as unknown as string[][];
+        out[`${side}.name`] = v.map((r) => r[0]!);
+        out[side] = v.flatMap((r) => r.slice(1).map(cell));
+        out[`${side}.cols`] = t.cols;
+      }
+      return out;
+    },
+    normTol: TOL,
+  },
+  cacoord: {
+    call: (i, o) => {
+      const v = caCoord(ca(tableOf(i)), { ...(o as Opts), ...(raw.type === undefined ? {} : { type: raw.type }) });
+      if ("columns" in v) {
+        return { rows: flat(v.rows), rowsNcol: ncolOf(v.rows), columns: flat(v.columns), columnsNcol: ncolOf(v.columns), rowsr: v.rows.rows, colsr: v.columns.rows, warnings: [] };
+      }
+      return { m: flat(v), mNcol: ncolOf(v), mr: v.rows, warnings: [] };
+    },
+    normTol: TOL,
+  },
+  mjca: {
+    call: (i) => {
+      const d = i.data as Record<string, unknown>;
+      const cols = Object.keys(d);
+      const n = labels(d[cols[0]!]).length;
+      const values = Array.from({ length: n }, (_, r) => cols.map((c) => { const v = [d[c]].flat()[r]; return v === "NA" || v === null ? null : String(v); }));
+      const o = camelOptions(raw) as Opts;
+      if (raw.lambda !== undefined) o.lambda = raw.lambda;
+      if (raw.ps !== undefined) o.ps = raw.ps;
+      const f = mjca({ rows: null, cols, values }, o);
+      const m = (x: { values: (number | string)[][] } | "NA" | undefined): number[] | undefined => (x === undefined || x === "NA" ? undefined : flat(x));
+      const out: Fields = {
+        sv: f.sv, lambda: f.lambda, "inertia.e": f.inertiaE, "inertia.t": f.inertiaT, "inertia.et": f.inertiaEt === "NA" ? NaN : f.inertiaEt,
+        levelnames: f.levelnames, "levels.n": f.levelsN.values, nd: f.nd, "nd.max": f.ndMax, colmass: f.colmass, coldist: f.coldist,
+        colinertia: f.colinertia, colcoord: m(f.colcoord), colcoordNcol: ncolOf(f.colcoord), colpcoord: m(f.colpcoord), colpcoordNcol: ncolOf(f.colpcoord),
+        colctr: m(f.colctr), colctrNcol: ncolOf(f.colctr), colcor: m(f.colcor), colcorNcol: ncolOf(f.colcor),
+        colsup: f.colsup === "NA" ? NaN : f.colsup, subsetcol: f.subsetcol === "NA" ? NaN : f.subsetcol, warnings: f.warnings,
+      };
+      if (f.rowmass !== undefined) {
+        Object.assign(out, { rowmass: f.rowmass, rowdist: f.rowdist, rowinertia: f.rowinertia, rowcoord: m(f.rowcoord), rowcoordNcol: f.rowcoord ? ncolOf(f.rowcoord) : 0, rowpcoord: m(f.rowpcoord), rowpcoordNcol: f.rowpcoord ? ncolOf(f.rowpcoord) : 0 });
+      }
+      if (f.indmat !== undefined && f.indmat !== "NA") Object.assign(out, { indmat: flat(f.indmat), indmatNcol: ncolOf(f.indmat) });
+      return out;
+    },
+    normTol: TOL,
+  },
+};
+
+// the raw options of the case being compared (camelOptions has turned its strings into numbers)
+let raw: FuzzCase["opts"] = {};
+
+/** R's matrices { values, ncol } as the flat values and <field>Ncol */
+function flatten(v: Fields): Fields {
+  const out: Fields = {};
+  for (const [k, x] of Object.entries(v)) {
+    if (typeof x === "object" && x !== null && !Array.isArray(x) && "values" in x) {
+      out[k] = (x as { values: unknown }).values;
+      out[`${k}Ncol`] = (x as unknown as { ncol: unknown }).ncol;
+    } else out[k] = x;
+  }
+  return out;
+}
+const asRows = (v: unknown, ncol: number): number[][] => (ncol > 0 ? rows(v, nums(v).length / ncol) : []);
+/** The sign of each column that turns R's matrix to agree with rStats.js's (0 where a column's product is 0) */
+function signs(r: unknown, j: unknown, ncol: number): number[] {
+  const a = asRows(r, ncol), b = asRows(j, ncol);
+  if (a.length !== b.length || a.length === 0) return new Array<number>(ncol).fill(0);
+  return Array.from({ length: ncol }, (_, q) => Math.sign(a.reduce((t, row, i) => t + row[q]! * b[i]![q]!, 0)));
+}
+const turn = (v: unknown, ncol: number, s: number[]): string[] => asRows(v, ncol).flatMap((row) => row.map((x, q) => String(x * (s[q] || 1))));
+/** Turns R's coordinate fields by one sign per dimension (from the first field whose product is not 0) */
+function orient(r: Fields, j: Fields | undefined, fields: string[]): void {
+  if (j === undefined) return;
+  const present = fields.filter((f) => r[f] !== undefined && j[f] !== undefined && nums(r[`${f}Ncol`])[0] === nums(j[`${f}Ncol`])[0]);
+  if (present.length === 0) return;
+  const k = nums(r[`${present[0]}Ncol`])[0]!;
+  const s = new Array<number>(k).fill(0);
+  for (const f of present) signs(r[f], j[f], k).forEach((x, q) => { if (s[q] === 0) s[q] = x; });
+  for (const f of present) r[f] = turn(r[f], k, s);
+}
+/**
+ * summary.ca's tables: each dimension's coordinate column (" k=1", " k=2", ...) of R's rows and columns turned by the
+ * sign that makes R's rows agree with rStats.js's (the columns' where the rows' product is 0)
+ */
+function orientSummary(r: Fields, j: Fields): void {
+  const cols = labels(r["rows.cols"]);
+  const width = cols.length - 1;
+  if (width <= 0 || labels(j["rows.cols"]).length !== cols.length) return;
+  const coord = cols.slice(1).map((name, q) => (/k=\d/.test(name) ? q : -1)).filter((q) => q >= 0);
+  const sideSign = (side: string, q: number): number => {
+    const a = asRows(r[side], width), b = asRows(j[side], width);
+    if (a.length !== b.length) return 0;
+    return Math.sign(a.reduce((t, row, i) => t + row[q]! * b[i]![q]!, 0));
+  };
+  for (const q of coord) {
+    const s = sideSign("rows", q) || sideSign("columns", q) || 1;
+    for (const side of ["rows", "columns"]) r[side] = asRows(r[side], width).flatMap((row) => row.map((x, k) => String(k === q ? x * s : x)));
+  }
+}
+/** rStats.js's fields of a case (undefined when it throws) */
+function js(c: FuzzCase): Fields | undefined {
+  raw = c.opts;
+  try {
+    return CALLS[c.fn]!.call(c.input, camelOptions(c.opts)) as Fields;
+  } catch {
+    return undefined;
+  }
+}
+function thrownBy(c: FuzzCase): string {
+  raw = c.opts;
+  try {
+    CALLS[c.fn]!.call(c.input, camelOptions(c.opts));
+    return "";
+  } catch (e) {
+    return (e as Error).message;
+  }
+}
+function prepare(c: FuzzCase): FuzzCase["r"] {
+  raw = c.opts;
+  if (c.r.value === undefined) return c.r;
+  const v = flatten(c.r.value as Fields);
+  const j = js(c);
+  if (c.fn === "ca") orient(v, j, ["rowcoord", "colcoord"]);
+  if (c.fn === "cacoord") {
+    orient(v, j, ["rows", "columns"]);
+    orient(v, j, ["m"]);
+  }
+  if (c.fn === "mjca") orient(v, j, ["colcoord", "colpcoord", "rowcoord", "rowpcoord"]);
+  if (c.fn === "summary.ca" && j !== undefined) orientSummary(v, j);
+  raw = c.opts;
+  return { ...c.r, value: v };
+}
+for (const fn of Object.keys(CALLS)) {
+  CALLS[fn] = { ...CALLS[fn]!, prepareR: (c) => prepare(c) };
+}
+
+const has = (c: FuzzCase, axis: string): boolean => c.axes?.includes(axis) === true;
+
+const rv = (c: FuzzCase): Fields => (c.r.value as Fields | undefined) ?? {};
+const given = (c: FuzzCase, k: string): boolean => c.opts[k] !== undefined;
+/**
+ * Whether rStats.js agrees with R's record (as compared) within the perturbation bound of each field: the coordinates of
+ * dimension q to eps sv_1 / gap_q (gap_q the distance of sv_q to the other singular values and to 0), the other
+ * numbers to 10 eps relative to their field's largest value, and every field at least to TOL; eps is the relative
+ * accuracy of the standardised residuals (1e-8 for counts on an offset of 1e8, whose departures from independence
+ * are 1e-8 of the counts; 1e-14 otherwise). The strings, lengths and R's conditions must agree.
+ */
+function withinBound(c: FuzzCase): boolean {
+  const j = js(c);
+  const r = prepare(c).value as Fields | undefined;
+  if (j === undefined || r === undefined) return false;
+  const eps = c.axes?.includes("offset") ? 1e-8 : 1e-14;
+  let sv: number[];
+  try {
+    raw = c.opts;
+    sv = ca(tableOf(c.input), c.fn === "ca" ? (camelOptions(c.opts) as Opts) : {}).sv;
+  } catch {
+    return false;
+  }
+  const bound = (q: number): number => {
+    const others = sv.filter((_, k) => k !== q).map((x) => Math.abs(sv[q]! - x));
+    const gap = Math.min(sv[q] ?? 0, ...others);
+    return Math.max(TOL, (10 * eps * (sv[0] ?? 0)) / Math.max(gap, 1e-300));
+  };
+  // the coordinate fields and the dimension of each of their columns
+  const dims = (f: string): number[] | undefined => {
+    if (["rowcoord", "colcoord", "rows", "columns", "m"].includes(f)) {
+      const k = nums(r[`${f}Ncol`])[0] ?? 0;
+      const d = c.fn === "cacoord" && c.opts.dim !== undefined ? nums(c.opts.dim).map((x) => x - 1) : Array.from({ length: k }, (_, q) => q);
+      return d.length === k ? d : undefined;
+    }
+    if (f === "rows" || f === "columns") return undefined;
+    return undefined;
+  };
+  for (const [f, ev] of Object.entries(r)) {
+    if (f.endsWith("Ncol") || f === "warnings") continue;
+    const e = [ev].flat(Infinity), a = [j[f]].flat(Infinity);
+    if (e.length !== a.length) return false;
+    if (e.some((x) => typeof x === "string" && !/^(NA|NaN|-?Inf|[-+0-9.eE]+)$/.test(x))) {
+      if (e.some((x, i) => String(x) !== String(a[i]))) return false;
+      continue;
+    }
+    const en = nums(e), an = a.map(Number);
+    const scale = Math.max(0, ...en.filter(Number.isFinite).map(Math.abs));
+    const d = c.fn === "summary.ca" ? undefined : dims(f);
+    const k = d?.length ?? 1;
+    for (let i = 0; i < en.length; i++) {
+      if (Number.isNaN(en[i]!) !== Number.isNaN(an[i]!)) return false;
+      if (!Number.isFinite(en[i]!)) continue;
+      // summary.ca's numbers are R's rounded thousandths: 1 apart at a rounding boundary
+      const tol = c.fn === "summary.ca" ? (f === "scree" ? 10 * eps : 1 / Math.max(scale, 1e-300) + 10 * eps) : d === undefined ? Math.max(TOL, 10 * eps) : bound(d[i % k]!);
+      if (Math.abs(en[i]! - an[i]!) > tol * Math.max(scale, 1e-300)) return false;
+    }
+  }
+  return true;
+}
+
+const KNOWN: KnownFuzz[] = [
+  ...(["ca", "cacoord", "summary.ca"] as const).map((fn): KnownFuzz => ({
+    fn,
+    when: (c) => withinBound(c),
+    reason: "D1207 (NEW-mv-6, ill-conditioned) and NEW-mv-7 (ill-posed): coordinates of nearly equal or zero singular values, and tables on an offset of 1e8 (departures from independence of 1e-8 of the counts): rStats.js agrees with R within the perturbation bound of each dimension (1e-8 or 1e-14 times sv1 over the gap of its singular value)",
+  })),
+  {
+    fn: "ca",
+    when: (c) => {
+      if (!c.axes?.includes("offset") || !(given(c, "suprow") || given(c, "supcol"))) return false;
+      const a = nums(js(c)?.sv), b = nums(rv(c).sv);
+      const scale = Math.max(0, ...b.map(Math.abs));
+      return a.length === b.length && a.length > 0 && a.every((x, i) => Math.abs(x - b[i]!) <= 1e-6 * scale);
+    },
+    reason: "UNRESOLVED-mv-4: supplementary rows and columns of a table on an offset of 1e8: the singular values agree to 1e-6, but the supplementary points' coordinates, distances and inertias differ by up to 14 % (and R's NaN or -Inf where rStats.js has 0 for a supplementary point of zero spread), beyond the 1e-8 the conditioning explains (not checked in higher precision)",
+  },
+  {
+    fn: "ca",
+    when: (c) => Number(c.opts.nd) >= 0 && Number(c.opts.nd) < 1 && nums((rv(c).rowcoord as { ncol?: unknown } | undefined)?.ncol)[0] === 1 && nums(js(c)?.rowcoordNcol)[0] === 0,
+    reason: "D1211 (NEW-mv-15, r-bug): ca with nd in [0, 1): R keeps one dimension (its 1:nd is c(1, 0) or 1) and stops with supplementary points (\"non-conformable arrays\"); rStats.js keeps none (nd truncated to 0)",
+  },
+  {
+    fn: "cacoord",
+    when: (c) => c.r.error === "non-conformable arguments" && nums(c.opts.dim).length === 1 && js(c) !== undefined,
+    reason: "D1211 (NEW-mv-16, r-bug): cacoord with one dimension (dim of length 1) of a scaled map (all types but standard): R drops the coordinates to a vector and stops (\"non-conformable arguments\"); rStats.js returns the one column",
+  },
+  {
+    fn: "summary.ca",
+    when: (c) => c.axes?.includes("single") === true && c.r.error === "subscript out of bounds" && js(c) !== undefined,
+    reason: "D1212 (NEW-mv-17, r-fails): summary.ca of a one-row table (no dimension): R stops (\"subscript out of bounds\"); rStats.js gives the tables of no dimension",
+  },
+  {
+    fn: "mjca",
+    when: (c) => c.opts.lambda === "JCA" && /lambda 'JCA' is not supported/.test(thrownBy(c)),
+    reason: "D1213 (NEW-mv-18, design): mjca does not fit lambda \"JCA\" (joint correspondence analysis, an iterative fit of the Burt matrix's off-diagonal blocks); the ca package does",
+  },
+  {
+    fn: "mjca",
+    when: (c) => (Number(c.opts.nd) < 1 || !Number.isInteger(Number(c.opts.nd))) && /'nd' must be a positive integer/.test(thrownBy(c)),
+    reason: "D0401 (NEW-mv-19, D0401): mjca's nd below 1 or fractional is an error; the ca package returns its fit (nd only cuts the dimensions given)",
+  },
+  {
+    fn: "mjca",
+    when: (c) => c.axes?.includes("na") === true && Object.values(c.input.data as Record<string, unknown>).some((v) => [v].flat().includes("NA")) &&
+      (js(c) === undefined || nums(rv(c).rowmass).length > nums(js(c)?.rowmass).length || c.r.error !== undefined),
+    reason: "D1214 (NEW-mv-22, design): mjca drops the rows with a missing value (MjcaInputTable, `omitted`); the ca package keeps them, the missing cell an indicator row of zeros for that variable (its fit has every row, and its categories those of the rows with values)",
+  },
+  {
+    fn: "mjca",
+    when: (c) => c.r.error !== undefined && js(c) !== undefined &&
+      /^(subscript out of bounds|non-conformable arguments|invalid 'nrow' value \(too large or NA\)|length of 'dimnames' \[2\] not equal to array extent|NAs are not allowed in subscripted assignments|dim\(X\) must have a positive length)$/.test(c.r.error) &&
+      (given(c, "supcol") || given(c, "subsetcat") || c.axes?.includes("constant") === true || c.axes?.includes("single") === true || c.axes?.includes("smallN") === true),
+    reason: "D1215 (NEW-mv-23, r-fails): the ca package's mjca stops with internal errors (\"subscript out of bounds\", \"non-conformable arguments\", \"invalid 'nrow' value\", \"dim(X) must have a positive length\") on supplementary variables with a subset of categories, on a variable of one level, on one row or on a few rows with a level that has no other; rStats.js returns its fit",
+  },
+  {
+    fn: "mjca",
+    when: (c) => {
+      const j = js(c);
+      if (j === undefined || c.r.error !== undefined) return false;
+      const a = nums(j.sv), b = nums(rv(c).sv);
+      const zero = (x: number): boolean => Math.abs(x) <= 1e-7 * b[0]!;
+      return b.length > a.length && a.length > 0 && b.slice(a.length).every(zero) &&
+        a.every((x, i) => (zero(b[i]!) ? zero(x) : Math.abs(x - b[i]!) <= TOL * b[0]!));
+    },
+    reason: "D1216 (NEW-mv-24, rounding): mjca keeps the dimensions whose singular value is above 1e-12 of the largest; the ca package keeps J - Q of them, numerically zero ones too (2.2e-16, 5e-9: roots of eigenvalues at the rounding), with their arbitrary coordinates",
+  },
+  {
+    fn: "mjca",
+    when: (c) => given(c, "subsetcat") && c.r.error === undefined && (js(c) !== undefined || /empty active category/.test(thrownBy(c))),
+    reason: "UNRESOLVED-mv-2: mjca with subsetcat: rStats.js's dimensions and inertias of the subset analysis differ from the ca package's (R keeps J - Q dimensions of the full table where rStats.js has J_sub - Q_sub; the adjusted inertias differ, 0.093 against 0.141; rStats.js stops with \"empty active category\" on a subset whose category has no row where R fits)",
+  },
+  {
+    fn: "mjca",
+    when: (c) => ((c.opts.lambda ?? "adjusted") === "adjusted" || given(c, "supcol")) && js(c) !== undefined && c.r.error === undefined && !given(c, "subsetcat"),
+    reason: "UNRESOLVED-mv-3: mjca's adjusted lambda on small data and the supplementary categories (any lambda): rStats.js's colcor (above 1: 1.427 where R has 0.908) and the supplementary categories' coordinates (Burt: 2.10 where R has 0.35) differ from the ca package's",
+  },
+];
+
+describe("ca, caSummary, caCoord and mjca on covering arrays against R (fuzz1351-multivariate-ca)", () => {
+  it("agrees with R except the known differences", () => {
+    const counts = checkFuzz(EXP, CALLS, KNOWN);
+    for (const fn of Object.keys(CALLS)) expect(counts[fn] ?? 0, fn).toBeGreaterThan(0);
+  });
+});

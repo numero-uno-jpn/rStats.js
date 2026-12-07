@@ -1,0 +1,6 @@
+s1e150-DL seconds 0.174 tau2 1.6074e+298 
+  s1e150-DL exit 0
+  s1e100 exit 137
+s1e50 seconds 0.202 tau2 1.98019e+98 
+  s1e50 exit 0
+  s1e120 exit 137

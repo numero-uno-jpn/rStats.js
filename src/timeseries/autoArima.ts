@@ -4,7 +4,7 @@
 // models with a root of modulus below 1.01. No R or package source was read.
 
 import { minRootModulus } from "./arima.js";
-import { forecastArima, forecastArimaFixed, ndiffs, type ForecastArimaResult } from "./forecastArima.js";
+import { boxCoxLambda, forecastArima, forecastArimaFixed, ndiffs, type ForecastArimaResult } from "./forecastArima.js";
 import { nsdiffs } from "./stl.js";
 import { tsInput } from "./input.js";
 import { reported, unreported } from "../internal/warnings.js";
@@ -25,17 +25,24 @@ const AUTO_ARIMA_KEYS = /* @__PURE__ */ new Set([
 export interface AutoArimaOptions {
   /** The seasonal period. Default 1. */
   frequency?: number;
-  /** The order of non-seasonal differencing. Default: chosen by a unit-root test. */
+  /**
+   * The order of non-seasonal differencing. Default: chosen by a unit-root test. A fraction above 1 is truncated (as
+   * R's differences); below 0, or between 0 and 1, it is an error (as R's).
+   */
   d?: number;
-  /** The order of seasonal differencing. Default: chosen by a seasonal test. */
+  /**
+   * The order of seasonal differencing. Default: chosen by a seasonal test. A fraction above 1 is truncated; between 0
+   * and 1 it is an error (as R's) unless the model is not seasonal (D is then ignored), and below 0 always (R ignores
+   * it, fits a model without the seasonal difference and without a mean, or fails).
+   */
   D?: number;
-  /** The largest non-seasonal AR order p. Default 5. */
+  /** The largest non-seasonal AR order p (a negative one is 0, as in R). Default 5. */
   maxP?: number;
-  /** The largest non-seasonal MA order q. Default 5. */
+  /** The largest non-seasonal MA order q (a negative one is 0, as in R). Default 5. */
   maxQ?: number;
-  /** The largest seasonal AR order P. Default 2. */
+  /** The largest seasonal AR order P (a negative one is 0, as in R). Default 2. */
   maxSeasonalP?: number;
-  /** The largest seasonal MA order Q. Default 2. */
+  /** The largest seasonal MA order Q (a negative one is 0, as in R). Default 2. */
   maxSeasonalQ?: number;
   /** The largest p + q + P + Q of the models tried. Default 5. */
   maxOrder?: number;
@@ -51,7 +58,7 @@ export interface AutoArimaOptions {
   startSeasonalP?: number;
   /** The Q of the model where the stepwise search starts. Default 1. */
   startSeasonalQ?: number;
-  /** Restrict the search to stationary models (no differencing). Default `false`. */
+  /** Restrict the search to stationary models (no differencing, also where `d` or `D` is given, as R's). Default `false`. */
   stationary?: boolean;
   /** Allow seasonal models (needs a frequency above 1). Default `true`. */
   seasonal?: boolean;
@@ -59,7 +66,10 @@ export interface AutoArimaOptions {
   ic?: "aicc" | "aic" | "bic";
   /** Search stepwise rather than over all models. Default `true`. */
   stepwise?: boolean;
-  /** The largest number of models fitted in the stepwise search. Default 94. */
+  /**
+   * The largest number of models fitted in the stepwise search (not negative). Default 94. Below the number of its
+   * starting models (4 or 5) rStats.js fits the first `nmodels` of them; R fails there ("subscript out of bounds").
+   */
   nmodels?: number;
   /** Rank the models by their CSS fits (default: n > 150 or frequency > 12), then refit the best without it. */
   approximation?: boolean;
@@ -67,7 +77,7 @@ export interface AutoArimaOptions {
   allowdrift?: boolean;
   /** Allow models with a mean. Default `true`. */
   allowmean?: boolean;
-  /** A Box-Cox lambda, or "auto" to choose it. Default: no transformation. */
+  /** A Box-Cox lambda, or "auto" to choose it (`boxCoxLambda` between -0.9 and 2, as R's). Default: no transformation. */
   lambda?: number | "auto";
   /** Adjust the back-transformed values for bias (with `lambda`). Default `false`. */
   biasadj?: boolean;
@@ -75,7 +85,7 @@ export interface AutoArimaOptions {
   test?: "kpss" | "adf" | "pp";
   /** The test used to choose `D`. Default `"seas"`. */
   seasonalTest?: "seas" | "ocsb";
-  /** The significance level of the unit-root test. Default 0.05. */
+  /** The significance level of the unit-root test, limited to [0.01, 0.1] with R's warning. Default 0.05. */
   alpha?: number;
   /** The external regressors, one array per column. */
   xreg?: readonly (readonly number[])[];
@@ -114,7 +124,8 @@ interface Spec { p: number; d: number; q: number; P: number; D: number; Q: numbe
 /**
  * Chooses and fits an ARIMA model by forecast's `auto.arima()` rules: d by {@link ndiffs} (after the seasonal
  * differences), D by {@link nsdiffs}, then the stepwise search on the AICc (or all models up to maxOrder with
- * `stepwise: false`).
+ * `stepwise: false`). A constant series is ARIMA(0,0,0) with the constant as its mean (sigma2 0), whatever the options,
+ * as R's.
  * Equivalent to `forecast::auto.arima()` in R.
  *
  * With approximation, models are ranked by the CSS fits' AICc; R's printed trace adds a constant per series whose origin
@@ -126,24 +137,76 @@ export function autoArima(y: readonly number[], options: AutoArimaOptions = {}):
   checkOptions(options, AUTO_ARIMA_KEYS, "autoArima"); // generated: option-keys.mjs
   const m = options.frequency ?? 1; const seasonalOn = (options.seasonal ?? true) && m > 1;
   const x = tsInput(y, "autoArima", { missing: "allow" }); const n = x.filter(Number.isFinite).length;
-  const maxP = options.maxP ?? 5, maxQ = options.maxQ ?? 5;
+  // a constant series: forecast's ARIMA(0,0,0) with the constant as its mean (sigma2 0, the log-likelihood Inf), before
+  // any option is used (the differencing orders, xreg and lambda ignored; experiments/fuzz1351-timeseries-fcarima.json)
+  const obs = x.filter(Number.isFinite);
+  // R: "Not enough data to proceed" for one observed value (experiments/fuzz1351-timeseries-fcarima.json)
+  if (obs.length < 2) throw new RangeError("Not enough data to proceed");
+  if (obs.every((v) => v === obs[0])) {
+    const fit = forecastArimaFixed(x, { frequency: m, includeConstant: true }, [obs[0]!]);
+    return reported("autoArima", { ...fit, trace: [{ order: [0, 0, 0], seasonal: [0, 0, 0], constant: true, ic: fit.aicc }] });
+  }
+  // R's errors for a negative d or one between 0 and 1 (no model found; "bad value for 'lag' or 'differences'"), and a
+  // fraction above 1 truncated by R's differences (experiments/check1351-p2k-autoarima-probe1.txt); D the same where
+  // the model is seasonal (R ignores it otherwise), and a negative D an error here (R fits a model without the seasonal
+  // difference and without a mean there, whose likelihood is far below that of D = 0: probe 1). A negative nmodels is
+  // R's error; negative maximum orders are 0 as in R (probe 1 and fuzz1351-timeseries-fcarima)
+  const order = (v: number | undefined, name: string): number | undefined => {
+    if (v === undefined) return undefined;
+    if (!(v >= 0)) throw new RangeError(`'${name}' must not be negative`);
+    if (v > 0 && v < 1) throw new RangeError("bad value for 'lag' or 'differences'");
+    return Math.floor(v);
+  };
+  if (options.D !== undefined && !(options.D >= 0)) throw new RangeError("'D' must not be negative");
+  const dGiven = order(options.d, "d"), DGiven = seasonalOn ? order(options.D, "D") : undefined;
+  if (options.nmodels !== undefined && !(options.nmodels >= 0)) throw new RangeError("invalid 'nrow' value (< 0)");
+  const warnings: string[] = [];
+  const atLeast0 = (v: number | undefined, def: number): number => Math.max(0, v ?? def);
+  const maxP = atLeast0(options.maxP, 5), maxQ = atLeast0(options.maxQ, 5);
   // short series (R's limits, read off its traces; log 107): the seasonal orders at most floor(n / (3 m)) (none
   // below three periods), and below four observations the AIC instead of the AICc (undefined there for a model with
   // a mean); a model whose AICc has no positive denominator n - k - 1 is not a candidate
   const maxSeasonal = Math.floor(n / (3 * m));
-  const maxSP = seasonalOn ? Math.min(options.maxSeasonalP ?? 2, maxSeasonal) : 0, maxSQ = seasonalOn ? Math.min(options.maxSeasonalQ ?? 2, maxSeasonal) : 0;
+  const maxSP = seasonalOn ? Math.min(atLeast0(options.maxSeasonalP, 2), maxSeasonal) : 0, maxSQ = seasonalOn ? Math.min(atLeast0(options.maxSeasonalQ, 2), maxSeasonal) : 0;
   const maxOrder = options.maxOrder ?? 5; const ic = options.ic ?? (n <= 3 ? "aic" : "aicc");
   const nmodels = options.nmodels ?? 94; const stationary = options.stationary ?? false;
   const approximation = options.approximation ?? (n > 150 || m > 12);
   const allowdrift = options.allowdrift ?? true, allowmean = options.allowmean ?? true;
-  const lambda = options.lambda === undefined ? null : options.lambda;
+  // "auto": Guerrero's lambda chosen once, with its warning for data not strictly positive passed on (R's auto.arima
+  // gives it once; the fits of the search do not report)
+  if (options.lambda === "auto" && x.length > 2 * m && x.some((v) => v <= 0)) warnings.push("Guerrero's method for selecting a Box-Cox parameter (lambda) is given for strictly positive data.");
+  const lambda = options.lambda === undefined ? null : options.lambda === "auto" ? unreported(() => boxCoxLambda(x, { frequency: m, lower: -0.9 })) : options.lambda;
   const z0 = x;
   // differencing orders
-  let D = options.D ?? (stationary || !seasonalOn ? 0 : unreported(() => nsdiffs(z0, { frequency: m, test: options.seasonalTest ?? "seas", maxD: options.maxSeasonalD ?? 1 })));
+  // stationary: no differencing, also where d or D is given (R: ARIMA(1,0,0) for d = 2, D = 2; fuzz1351-timeseries-fcarima)
+  let D = stationary ? 0 : DGiven ?? (!seasonalOn ? 0 : unreported(() => nsdiffs(z0, { frequency: m, test: options.seasonalTest ?? "seas", maxD: options.maxSeasonalD ?? 1 })));
   if (!seasonalOn) D = 0;
+  // R's warnings of the orders given (probe 1: D 2.5 warns, 1.5 does not; d 1.5 with a D of 1 warns, the sum taken
+  // before d is truncated)
+  // (not for a model that is not seasonal, whose D is 0: fuzz1351-timeseries-fcarima)
+  if (!stationary && seasonalOn && options.D !== undefined && options.D >= 2) warnings.push("Having more than one seasonal differences is not recommended. Please consider using only one seasonal difference.");
+  if (!stationary && options.d !== undefined && options.d + (seasonalOn ? options.D ?? D : 0) > 2) warnings.push("Having 3 or more differencing operations is not recommended. Please consider reducing the total number of differences.");
   let dx = z0.filter(Number.isFinite);
   for (let k = 0; k < D; k++) dx = dx.slice(m).map((v, i) => v - dx[i]!);
-  const d = options.d ?? (stationary ? 0 : unreported(() => ndiffs(dx, { test: options.test ?? "kpss", alpha: options.alpha ?? 0.05, maxD: options.maxD ?? 2 })));
+  // the unit-root test's alpha limited to [0.01, 0.1] with ndiffs' warnings, passed on as R's auto.arima does
+  const alpha = options.alpha ?? 0.05;
+  if (!stationary && dGiven === undefined) {
+    if (alpha < 0.01) warnings.push("Specified alpha value is less than the minimum, setting alpha=0.01");
+    else if (alpha > 0.1) warnings.push("Specified alpha value is larger than the maximum, setting alpha=0.1");
+  }
+  const d = stationary ? 0 : dGiven ?? unreported(() => ndiffs(dx, { test: options.test ?? "kpss", alpha, maxD: options.maxD ?? 2 }));
+  // with regressors R first regresses the differenced series on the differenced regressors (lm): a differenced series
+  // without a complete observation is lm's error (fuzz1351-timeseries-fcarima: 4 values with one missing and d = 2)
+  if (options.xreg) {
+    const diffNA = (v: readonly number[]): number[] => {
+      let z = v.slice();
+      for (let k = 0; k < D; k++) z = z.slice(m).map((w, i) => w - z[i]!);
+      for (let k = 0; k < d; k++) z = z.slice(1).map((w, i) => w - z[i]!);
+      return z;
+    };
+    const dy = diffNA(x); const dr = options.xreg.map((col) => diffNA(col.map(Number)));
+    if (!dy.some((v, i) => Number.isFinite(v) && dr.every((col) => Number.isFinite(col[i]!)))) throw new RangeError("0 (non-NA) cases");
+  }
   const constantAllowed = d + D <= 1 && (d + D === 0 ? allowmean : allowdrift);
   // an exact fit (the differenced series constant: a constant series, a straight line, an exact seasonal pattern):
   // ARIMA(0,d,0)(0,D,0) with the constant (mean or drift) equal to that value and sigma2 = 0, as R's (log 108); the
@@ -151,7 +214,7 @@ export function autoArima(y: readonly number[], options: AutoArimaOptions = {}):
   let ddx = dx; for (let k = 0; k < d; k++) ddx = ddx.slice(1).map((v, i) => v - ddx[i]!);
   if (!options.xreg && lambda === null && ddx.length > 0 && ddx.every((v) => v === ddx[0])) {
     const fit = forecastArimaFixed(z0, { order: [0, d, 0], seasonal: [0, D, 0], frequency: m, includeConstant: constantAllowed }, constantAllowed ? [ddx[0]!] : []);
-    return reported("autoArima", { ...fit, trace: [{ order: [0, d, 0], seasonal: [0, D, 0], constant: constantAllowed, ic: fit.aicc }] });
+    return reported("autoArima", { ...fit, warnings: [...warnings, ...fit.warnings], trace: [{ order: [0, d, 0], seasonal: [0, D, 0], constant: constantAllowed, ic: fit.aicc }] });
   }
 
   const fitted = new Map<string, { ic: number; fit?: ForecastArimaResult }>();
@@ -201,8 +264,9 @@ export function autoArima(y: readonly number[], options: AutoArimaOptions = {}):
   if (stepwise) {
     const c = constantAllowed;
     const sp = (p: number, q: number, P: number, Q: number, constant: boolean): Spec => ({ p, d, q, P: seasonalOn ? P : 0, D, Q: seasonalOn ? Q : 0, constant });
-    const p0 = Math.min(options.startP ?? 2, maxP), q0 = Math.min(options.startQ ?? 2, maxQ);
-    const P0 = Math.min(options.startSeasonalP ?? 1, maxSP), Q0 = Math.min(options.startSeasonalQ ?? 1, maxSQ);
+    // (a fractional start truncated, as the orders of a fit)
+    const p0 = Math.floor(Math.min(options.startP ?? 2, maxP)), q0 = Math.floor(Math.min(options.startQ ?? 2, maxQ));
+    const P0 = Math.floor(Math.min(options.startSeasonalP ?? 1, maxSP)), Q0 = Math.floor(Math.min(options.startSeasonalQ ?? 1, maxSQ));
     for (const s of [sp(p0, q0, P0, Q0, c), sp(0, 0, 0, 0, c), sp(1, 0, 1, 0, c), sp(0, 1, 0, 1, c)]) consider(s);
     // when this model becomes the best, the search goes on from it, without the constant. R continues from its orders
     // with the constant flag of the earlier best (16 of 16 traces, log 81) and so skips neighbours; not imitated
@@ -241,5 +305,5 @@ export function autoArima(y: readonly number[], options: AutoArimaOptions = {}):
     if (!chosen) throw new Error("auto.arima: no suitable ARIMA model found");
   } else chosen = fitted.get(key(best))!.fit!;
   // (the warnings of the chosen model's fit; R's auto.arima gave none on the series of experiments/check134-C-log.md, 3)
-  return reported("autoArima", { ...chosen, trace });
+  return reported("autoArima", { ...chosen, warnings: [...warnings, ...chosen.warnings], trace });
 }

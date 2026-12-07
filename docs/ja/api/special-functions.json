@@ -335,9 +335,9 @@
     "ja": "⟦code1⟧"
   },
   "gammainc#summary": {
-    "hash": "38ac0f807785",
-    "en": "The non-regularized incomplete gamma functions gamma(a, x) and Gamma(a, x) and their logs.\nEquivalent to `pracma::gammainc()` in R. `pracma::gammainc(x, a)` returns them as `lowinc` and `uppinc`;\nin base R they are `pgamma(x, a) * gamma(a)` and `pgamma(x, a, lower.tail = FALSE) * gamma(a)`.",
-    "ja": "正則化しない不完全ガンマ関数 gamma(a, x) と Gamma(a, x)、およびそれらの対数です。\nR の `pracma::gammainc()` と同等です。`pracma::gammainc(x, a)` はそれらを `lowinc` と `uppinc` として返します。\nベース R では、それぞれ `pgamma(x, a) * gamma(a)` と `pgamma(x, a, lower.tail = FALSE) * gamma(a)` です。"
+    "hash": "0d9cd327ed00",
+    "en": "The non-regularized incomplete gamma functions gamma(a, x) and Gamma(a, x) and their logs.\nEquivalent to `pracma::gammainc()` in R. `pracma::gammainc(x, a)` returns them as `lowinc` and `uppinc`;\nin base R they are `pgamma(x, a) * gamma(a)` and `pgamma(x, a, lower.tail = FALSE) * gamma(a)`.\nAll four are `NaN` for `x < 0` and for `a <= 0`. For `a = Infinity` they are the limits: `lower` 0 for `x <= 1` and\n`Infinity` above, `upper` `Infinity` (0 at `x = Infinity`).",
+    "ja": "正則化しない不完全ガンマ関数 gamma(a, x) と Gamma(a, x)、およびそれらの対数です。R の `pracma::gammainc()` と同等です。`pracma::gammainc(x, a)` はそれらを `lowinc` と `uppinc` として返します。ベース R では、それぞれ `pgamma(x, a) * gamma(a)` と `pgamma(x, a, lower.tail = FALSE) * gamma(a)` です。4 つすべてが、`x < 0` と `a <= 0` では `NaN` です。`a = Infinity` では極限になります: `lower` は `x <= 1` で 0、それより大きいと `Infinity`、`upper` は `Infinity` です (`x = Infinity` では 0)。"
   },
   "lbeta#@example": {
     "hash": "f2167be5edf2",

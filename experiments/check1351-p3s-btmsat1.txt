@@ -1,0 +1,16 @@
+2 players x | coef 0.198952  | warnings: Player ability saturated - equivalent to fitting separate abilities. 
+2 players xz | coef 0.198952 NA  | warnings: Player ability saturated - equivalent to fitting separate abilities. 
+2 players xR | coef 0.198952 sigma 0.1 | warnings: Player ability saturated - equivalent to fitting separate abilities. 
+2 players xzR | coef 0.198952 NA sigma 0.1 | warnings: Player ability saturated - equivalent to fitting separate abilities. 
+3 players x | coef -0.402913  | warnings: Ability modelled by predictors but no random effects 
+3 players xz | coef -2.95176 1.99647  | warnings: Player ability saturated - equivalent to fitting separate abilities. 
+3 players xR | coef -0.402913 sigma 0 | warnings:  
+3 players xzR | coef -2.95176 1.99647 sigma 0.1 | warnings: Player ability saturated - equivalent to fitting separate abilities. 
+4 players x | coef -0.0424098  | warnings: Ability modelled by predictors but no random effects 
+4 players xz | coef -0.00615745 0.094049  | warnings: Ability modelled by predictors but no random effects 
+4 players xR | coef -0.0429636 sigma 0.416484 | warnings:  
+4 players xzR | coef -0.00640586 0.098307 sigma 0.850343 | warnings:  
+5 players x | coef 0.208573  | warnings: Ability modelled by predictors but no random effects 
+5 players xz | coef 0.969953 -0.436032  | warnings: Ability modelled by predictors but no random effects 
+5 players xR | coef 0.208573 sigma 0 | warnings:  
+5 players xzR | coef 0.969953 -0.436032 sigma 0 | warnings:  

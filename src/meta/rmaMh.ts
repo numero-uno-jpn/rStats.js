@@ -6,7 +6,7 @@
 
 import { pchisq } from "../distributions/chisq.js";
 import { pnorm, qnorm } from "../distributions/normal.js";
-import { escalc, type EscalcMeasure } from "../models/metaAnalysis.js";
+import { escalc, metaforLevel, type EscalcMeasure } from "../models/metaAnalysis.js";
 import { ddSub, twoProd } from "../special/dd.js";
 import { powerOfTwoScale } from "../timeseries/scale.js";
 import { reported, unreported } from "../internal/warnings.js";
@@ -59,7 +59,7 @@ export interface RmaTableOptions {
   to?: RmaCorrectionTo | readonly RmaCorrectionTo[];
   /** Drop the tables with no events (or only events) in both groups, one value or two as `add`. Default true. */
   drop00?: boolean | readonly boolean[];
-  /** Confidence level in percent (default 95). */
+  /** Confidence level in percent (default 95); as metafor, a value in (0.5, 1) is a proportion and one in (0, 0.5] an alpha. */
   level?: number;
   /** Study labels. */
   slab?: readonly string[];
@@ -189,7 +189,7 @@ function prepare(measure: RmaMhMeasure | "PETO", options: RmaMhOptions) {
   const add = pair(options.add as number | readonly number[] | undefined, 0.5, 0);
   const to = pair<RmaCorrectionTo>(options.to as RmaCorrectionTo | readonly RmaCorrectionTo[] | undefined, "only0", "none");
   const drop00 = pair(options.drop00 as boolean | readonly boolean[] | undefined, true, false);
-  const level = options.level ?? 95;
+  const level = metaforLevel(options.level ?? 95);
   if (!(level > 0 && level < 100)) throw new RangeError("level must be between 0 and 100");
   for (const v of add) if (!(v >= 0)) throw new RangeError("Argument 'add' must be non-negative.");
   const person = measure === "IRR" || measure === "IRD";

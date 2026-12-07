@@ -1,0 +1,23 @@
+{
+  "$comment": "The covering arrays of experiments/fuzz1351-smoothing-models.R (1.35.1 P2, smoothing models): smooth.spline (predict.smooth.spline with deriv 0 to 3 on each fit) and loess (predict.loess with and without se, anova.loess against span 0.95 on each fit). Extra factor pred (loess): one predictor x (default) or two (x + x2). largeN: one case per function outside the arrays.",
+  "seeds": [1351001, 1351002, 1351003],
+  "functions": {
+    "smooth.spline": {
+      "export": "smoothSpline",
+      "factors": ["w", "df", "spar", "lambda", "cv", "allKnots", "nknots", "dfOffset", "penalty", "tol", "controlSpar.low", "controlSpar.high", "controlSpar.tol", "controlSpar.eps", "controlSpar.maxit", "@na", "@ties", "@constant", "@single", "@smallN", "@scaleHuge", "@scaleTiny", "@pow2", "@offset", "@outlier"],
+      "custom": ["w", "controlSpar.low", "controlSpar.high", "controlSpar.tol", "controlSpar.eps", "controlSpar.maxit"],
+      "r": { "allKnots": "all.knots", "dfOffset": "df.offset" }
+    },
+    "loess": {
+      "export": "loess",
+      "factors": ["span", "enpTarget", "degree", "parametric", "dropSquare", "normalize", "family", "weights", "surface", "statistics", "traceHat", "cell", "iterations", "pred", "@na", "@ties", "@constant", "@single", "@smallN", "@scaleHuge", "@scaleTiny", "@pow2", "@offset", "@outlier", "@weights0", "@weightsExtreme", "@weightsFrac"],
+      "custom": ["parametric", "dropSquare", "weights"],
+      "r": { "enpTarget": "enp.target", "traceHat": "trace.hat" },
+      "extra": { "pred": ["default", "two"] },
+      "forbidden": [
+        { "levels": { "parametric": "given", "pred": "default" }, "reason": "parametric names x2 (two predictors)" },
+        { "levels": { "dropSquare": "given", "pred": "default" }, "reason": "drop.square names x2 (two predictors)" }
+      ]
+    }
+  }
+}

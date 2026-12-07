@@ -598,6 +598,494 @@
         "pkg:emmeans",
         "topic:convergence"
       ]
+    },
+    {
+      "id": "D1279",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Ordinal models (1.25.0)"
+        ],
+        "ja": [
+          "順序のあるモデル (1.25.0)"
+        ]
+      },
+      "version": "1.35.1",
+      "text": {
+        "en": "- **Ordinal and log-linear fits on extreme data** (`polr`, `clm`, `loglm`, `rq`; 1.35.1): R's fit stops on a non-finite number (\"infinite or missing values in 'x'\", \"NA/NaN/Inf in 'x'\", \"non-finite ...\": a covariate near 1e300, or a weight of 1e8 with an outlier that puts a log-probability below the doubles), also at clm's own default start; rStats.js divides the columns by powers of 2 and takes the log-probabilities on the log scale (as D0684).",
+        "ja": "- **極端なデータでの順序モデルと対数線形モデルの当てはめ** (`polr`、`clm`、`loglm`、`rq`; 1.35.1): R の当てはめは有限でない数で停止します (\"infinite or missing values in 'x'\"、\"NA/NaN/Inf in 'x'\"、\"non-finite ...\": 1e300 付近の共変量、または対数確率が倍精度の範囲を下回る外れ値がある 1e8 の重み)。clm 自身の既定の開始値でも同じです。rStats.js は列を 2 のべきで割り、対数確率を対数尺度でとります (D0684 と同じ)。"
+      },
+      "functions": [
+        "clm",
+        "loglm",
+        "polr",
+        "rq"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-fails",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/fuzz1351-regression-ordinal.json"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-06"
+      },
+      "notes": "",
+      "tags": [
+        "area:regression",
+        "pkg:base-r",
+        "topic:missing",
+        "topic:overflow",
+        "topic:scale",
+        "topic:weights"
+      ]
+    },
+    {
+      "id": "D1286",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Ordinal models (1.25.0)"
+        ],
+        "ja": [
+          "順序のあるモデル (1.25.0)"
+        ]
+      },
+      "version": "1.35.1",
+      "text": {
+        "en": "- **The drop1 and anova refits of ordinal models that fail** (1.35.1): both give NaN (R's NA) for the term's row; rStats.js also warns (\"x1: Model failed to converge ...\", \"g: Not all thresholds are increasing ...\").",
+        "ja": "- **失敗する順序モデルの drop1 と anova の再当てはめ** (1.35.1): どちらも項の行に NaN (R の NA) を返します。rStats.js は警告も出します (\"x1: Model failed to converge ...\"、\"g: Not all thresholds are increasing ...\")。"
+      },
+      "functions": [],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/fuzz1351-regression-ordinal.json"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-06"
+      },
+      "notes": "",
+      "tags": [
+        "area:regression",
+        "pkg:ordinal",
+        "topic:convergence"
+      ]
+    },
+    {
+      "id": "D1288",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Ordinal models (1.25.0)"
+        ],
+        "ja": [
+          "順序のあるモデル (1.25.0)"
+        ]
+      },
+      "version": "1.35.1",
+      "text": {
+        "en": "- **Ordinal follow-up functions where R stops** (`polrConfint`, `polrPredict`, `clm`, `clmNominalTest`, `clmScaleTest`; 1.35.1): R's profile refuses a fit with an aliased coefficient (\"Cannot profile model where standard errors are NA\") or a covariance with NA; predict.polr with newdata fails on a fit with a dropped column (\"non-conformable arguments\"); nominal_test and scale_test stop with \"'length = 2' in coercion to 'logical(1)'\" where a refit has two convergence messages; and clm stops with \"Cannot compute Newton step at iteration k\" where its Hessian cannot be factorized. rStats.js profiles and predicts from the estimable coefficients, tests, and regularises the Newton step (H + (|its smallest eigenvalue| + 1) I).",
+        "ja": "- **R が停止する順序モデルの後続関数** (`polrConfint`、`polrPredict`、`clm`、`clmNominalTest`、`clmScaleTest`; 1.35.1): R のプロファイルは、別名の係数のある当てはめ (\"Cannot profile model where standard errors are NA\") や NA を含む共分散を拒否します。newdata を指定した predict.polr は、列が落ちた当てはめで失敗します (\"non-conformable arguments\")。nominal_test と scale_test は、再当てはめに収束メッセージが 2 つあると \"'length = 2' in coercion to 'logical(1)'\" で停止します。clm は、ヘッセ行列を分解できないと \"Cannot compute Newton step at iteration k\" で停止します。rStats.js は、推定可能な係数からプロファイルと予測と検定を行い、Newton 法の歩みを正則化します (H + (|その最小固有値| + 1) I)。"
+      },
+      "functions": [
+        "clm",
+        "clmNominalTest",
+        "clmScaleTest",
+        "polrConfint",
+        "polrPredict"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-fails",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/fuzz1351-regression-ordinal.json"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-06"
+      },
+      "notes": "",
+      "tags": [
+        "area:regression",
+        "pkg:base-r",
+        "topic:convergence",
+        "topic:degenerate",
+        "topic:interface",
+        "topic:intervals",
+        "topic:output"
+      ]
+    },
+    {
+      "id": "D1289",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Ordinal models (1.25.0)"
+        ],
+        "ja": [
+          "順序のあるモデル (1.25.0)"
+        ]
+      },
+      "version": "1.35.1",
+      "text": {
+        "en": "- **clm's profile intervals where R took too few steps** (`clmConfint` with method profile, 1.35.1): R warns \"profile may be unreliable for x1 because only 5 steps were taken down\" and its limits are those of a spline through those steps; rStats.js solves for the exact limits.",
+        "ja": "- **R の歩みが少なすぎる場合の clm のプロファイル区間** (method が profile の `clmConfint`, 1.35.1): R は \"profile may be unreliable for x1 because only 5 steps were taken down\" と警告し、その限界はそれらの歩みを通るスプラインのものです。rStats.js は厳密な限界を解きます。"
+      },
+      "functions": [
+        "clmConfint"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-inaccurate",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/fuzz1351-regression-ordinal.json"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-06"
+      },
+      "notes": "",
+      "tags": [
+        "area:regression",
+        "topic:intervals"
+      ]
+    },
+    {
+      "id": "D1290",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Ordinal models (1.25.0)"
+        ],
+        "ja": [
+          "順序のあるモデル (1.25.0)"
+        ]
+      },
+      "version": "1.35.1",
+      "text": {
+        "en": "- **Ordinal models' outer linear predictors, confint's parm and aliased terms** (`clm`, `clmConfint`, `clmAnova`; 1.35.1): the linear predictors at the first and last categories' outer thresholds are ±Infinity (R's ±1e5 less xβ, its stand-in for the infinite thresholds); confint.clm ignores parm (its help) where rStats.js's parm selects rows (a position below 1, a fraction or an aliased name an error); and the Type I–III tables leave out a term whose coefficients are all aliased, which R lists with NA.",
+        "ja": "- **順序モデルの外側の線形予測子、confint の parm、別名の項** (`clm`、`clmConfint`、`clmAnova`; 1.35.1): 最初と最後のカテゴリーの外側の閾値での線形予測子は ±Infinity です (R は ±1e5 から xβ を引いたもので、無限の閾値の代わりです)。confint.clm は (ヘルプにあるとおり) parm を無視しますが、rStats.js の parm は行を選びます (1 未満の位置、小数、または別名の名前はエラー)。Type I〜III の表は、係数がすべて別名の項を除きますが、R はそれを NA つきで列挙します。"
+      },
+      "functions": [
+        "clm",
+        "clmAnova",
+        "clmConfint"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/fuzz1351-regression-ordinal.json"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-06"
+      },
+      "notes": "",
+      "tags": [
+        "area:regression",
+        "topic:degenerate",
+        "topic:intervals"
+      ]
+    },
+    {
+      "id": "D1291",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Ordinal models (1.25.0)"
+        ],
+        "ja": [
+          "順序のあるモデル (1.25.0)"
+        ]
+      },
+      "version": "1.35.1",
+      "text": {
+        "en": "- **Ordinal fits on ill-conditioned or separated data** (`clm`, `polr`; 1.35.1): R judges the Hessian singular or the model nearly unidentifiable (codes 1 to 3, \"Rescale variables?\") on the Hessian in its own parameters, which depends on the scale of the columns, where rStats.js judges on the columns centred and scaled by powers of 2; on separated data neither converges and the points where they stop differ; near separation the maximum is almost flat along a direction and the coefficients are other points of it (the deviances agree within 1e-7).",
+        "ja": "- **条件の悪いまたは分離したデータでの順序モデルの当てはめ** (`clm`、`polr`; 1.35.1): R は、自身のパラメータでのヘッセ行列 (列の尺度に依存する) でヘッセ行列が特異、またはモデルがほぼ識別できないと判定します (コード 1〜3、\"Rescale variables?\")。rStats.js は、中心化して 2 のべきでスケーリングした列で判定します。分離したデータではどちらも収束せず、止まる点が異なります。分離に近いと最大値はある方向にほぼ平坦で、係数はその上の別の点です (逸脱度は 1e-7 以内で一致します)。"
+      },
+      "functions": [
+        "clm",
+        "polr"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/fuzz1351-regression-ordinal.json"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-06"
+      },
+      "notes": "",
+      "tags": [
+        "area:regression",
+        "topic:convergence",
+        "topic:degenerate",
+        "topic:scale"
+      ]
+    },
+    {
+      "id": "D1292",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Ordinal models (1.25.0)"
+        ],
+        "ja": [
+          "順序のあるモデル (1.25.0)"
+        ]
+      },
+      "version": "1.35.1",
+      "text": {
+        "en": "- **clm's maxIter** (`clm`, 1.35.1): maxIter 0 evaluates the model at the start without a step (used to evaluate a fit at given estimates), where R's clm takes one Newton step and warns \"iteration limit reached\"; stopped by maxIter before the maximum, the point reached depends on the path of the Newton steps, which rStats.js follows as R on a simple model but not with step halving, a scale model's start or structured thresholds.",
+        "ja": "- **clm の maxIter** (`clm`, 1.35.1): maxIter が 0 のとき、歩みなしで開始値でモデルを評価します (与えた推定値で当てはめを評価するのに使います)が、R の clm は Newton 法の歩みを 1 つ進めて \"iteration limit reached\" と警告します。最大値の手前で maxIter により止まるとき、到達する点は Newton 法の歩みの経路によります。rStats.js は単純なモデルでは R と同じ経路をたどりますが、ステップ半減、尺度モデルの開始値、構造のある閾値では異なります。"
+      },
+      "functions": [
+        "clm"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "test/clmIterationLimit134.test.ts"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-06"
+      },
+      "notes": "",
+      "tags": [
+        "area:regression",
+        "pkg:base-r",
+        "topic:convergence"
+      ]
+    },
+    {
+      "id": "D1096",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Ordinal models (1.25.0)"
+        ],
+        "ja": [
+          "順序のあるモデル (1.25.0)"
+        ]
+      },
+      "version": "1.35.1",
+      "text": {
+        "en": "- **ordinal's clmm with one scalar random term swaps the loglog and cloglog links** (`clmm`, 1.35.1): at a standard deviation near 0 R's clmm with link \"loglog\" gives the cloglog model's log-likelihood to 8 digits (and the other way round); its clm, and its clmm with two random terms, are right. `clmm` fits the link asked for.",
+        "ja": "- **スカラーの変量項が 1 つの ordinal の clmm は loglog と cloglog のリンクを入れ替える** (`clmm`, 1.35.1): 標準偏差が 0 付近のとき、リンクが \"loglog\" の R の clmm は cloglog モデルの対数尤度を 8 桁まで返します (逆も同じ)。その clm と、変量項が 2 つの clmm は正しいです。`clmm` は指定したリンクで当てはめます。"
+      },
+      "functions": [
+        "clmm"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-bug",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "suspected",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/check1351-mclmm-probe3.txt"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-06"
+      },
+      "notes": "",
+      "tags": [
+        "area:mixed-models",
+        "pkg:ordinal",
+        "topic:random"
+      ]
+    },
+    {
+      "id": "D1097",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Ordinal models (1.25.0)"
+        ],
+        "ja": [
+          "順序のあるモデル (1.25.0)"
+        ]
+      },
+      "version": "1.35.1",
+      "text": {
+        "en": "- **clmm on degenerate data** (few rows, extreme or zero weights, a constant covariate, a variance at 0; 1.35.1): R's clmm stops (nlminb \"terminated with an error\" or \"failed to converge\", \"non-finite likelihood at starting value\", \"non-conformable arguments\"); `clmm` returns the fit.",
+        "ja": "- **退化したデータでの clmm** (少数の行、極端または 0 の重み、定数の共変量、分散が 0; 1.35.1): R の clmm は停止します (nlminb が \"terminated with an error\" または \"failed to converge\"、\"non-finite likelihood at starting value\"、\"non-conformable arguments\")。`clmm` は当てはめを返します。"
+      },
+      "functions": [
+        "clmm"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-fails",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/fuzz1351-mixed-clmm.json"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-06"
+      },
+      "notes": "",
+      "tags": [
+        "area:mixed-models",
+        "pkg:base-r",
+        "topic:convergence",
+        "topic:degenerate",
+        "topic:interface",
+        "topic:weights"
+      ]
+    },
+    {
+      "id": "D1098",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Ordinal models (1.25.0)"
+        ],
+        "ja": [
+          "順序のあるモデル (1.25.0)"
+        ]
+      },
+      "version": "1.35.1",
+      "text": {
+        "en": "- **clmm's start with two random terms** (1.35.1): R's clmm refuses a numeric start (\"is.list(start) && length(start) == 2 is not TRUE\") although its help gives start as c(alpha, beta, tau); `clmm` takes it.",
+        "ja": "- **変量項が 2 つの clmm の開始値** (1.35.1): R の clmm は、ヘルプでは start を c(alpha, beta, tau) としているにもかかわらず、数値の開始値を拒否します (\"is.list(start) && length(start) == 2 is not TRUE\")。`clmm` は受け付けます。"
+      },
+      "functions": [
+        "clmm"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-fails",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/fuzz1351-mixed-clmm.json"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-06"
+      },
+      "notes": "",
+      "tags": [
+        "area:mixed-models",
+        "pkg:base-r",
+        "topic:random"
+      ]
     }
   ]
 }

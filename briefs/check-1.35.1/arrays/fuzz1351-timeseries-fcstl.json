@@ -1,0 +1,33 @@
+{
+  "$comment": "The covering arrays of experiments/fuzz1351-timeseries-fcstl.R (1.35.1 P2, time series: forecast's STL forecasts, the generic forecast of a series, tslm). The series is 20 plus an AR(1) filter of a sample (coefficient 0.5 or 0.9), plus a seasonal wave at a frequency of 2 or more, 3 to 8 seasons long (a frequency below 2 counted as 4; 20 to 60 values for forecast and tslm) unless the row asks for one or 2 to 5 values, rounded to 3 digits, with the row's axes; the frequency is the ts'. level given is c(50, 99). stlm's etsModel given is one of ZZN, AAN, ANN; its sWindow numbers are those of the levels (2 for >=1: R's stl takes odd windows of at least 3 after rounding up). forecast.stlm forecasts stlm of a series of frequency 4 with the method of the extra factor fit (default ets, arima). forecast takes a series: of frequency 13 and more than two periods it is stlf in both, of at most three values meanf in both. tslm's season left at its default is rStats.js's (the season of a series of frequency above 1 only): R's formula leaves it out below. stlf, stlm and forecast record the log-likelihood of the model behind them (for the check that rStats.js's fit is at least as good where they differ). forecast's largeN is at frequency 1 (rStats.js's search of the seasonal ets models of 10000 values takes 190 s).",
+  "seeds": [1351001, 1351002, 1351003, 1351004, 1351005, 1351006],
+  "functions": {
+    "stlf": {
+      "export": "stlf",
+      "factors": ["frequency", "h", "level", "@na", "@ties", "@constant", "@single", "@smallN", "@scaleHuge", "@scaleTiny", "@pow2", "@offset", "@outlier"],
+      "custom": ["frequency", "level"]
+    },
+    "stlm": {
+      "export": "stlm",
+      "factors": ["frequency", "method", "etsModel", "sWindow", "robust", "lambda", "biasadj", "@na", "@ties", "@constant", "@single", "@smallN", "@scaleHuge", "@scaleTiny", "@pow2", "@offset", "@outlier"],
+      "custom": ["frequency", "etsModel"],
+      "r": { "sWindow": "s.window" }
+    },
+    "forecast.stlm": {
+      "export": "forecastStlm",
+      "factors": ["h", "level", "fit", "@na", "@ties", "@constant", "@single", "@smallN", "@scaleHuge", "@scaleTiny", "@pow2", "@offset", "@outlier"],
+      "custom": ["level"],
+      "extra": { "fit": ["default", "arima"] }
+    },
+    "forecast": {
+      "export": "forecast",
+      "factors": ["h", "level", "frequency", "@na", "@ties", "@constant", "@single", "@smallN", "@scaleHuge", "@scaleTiny", "@pow2", "@offset", "@outlier"],
+      "custom": ["level", "frequency"]
+    },
+    "tslm": {
+      "export": "tslm",
+      "factors": ["frequency", "trend", "season", "@na", "@ties", "@constant", "@single", "@smallN", "@scaleHuge", "@scaleTiny", "@pow2", "@offset", "@outlier"],
+      "custom": ["frequency", "trend", "season"]
+    }
+  }
+}

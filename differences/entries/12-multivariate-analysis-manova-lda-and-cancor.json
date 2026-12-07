@@ -90,6 +90,394 @@
         "area:multivariate-analysis",
         "topic:ties"
       ]
+    },
+    {
+      "id": "D1203",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Multivariate analysis: manova, lda and cancor"
+        ],
+        "ja": [
+          "多変量解析: manova・lda・cancor"
+        ]
+      },
+      "version": "1.35.1",
+      "text": {
+        "en": "- **varimax and promax of loadings of 1e-300 or 1e294** (`varimax`, `promax`; 1.35.1): R's row lengths, cubes or powers underflow or overflow, and it stops (\"infinite or missing values in 'x'\", \"NA/NaN/Inf in 'x'\"), returns NaN loadings or leaves them unrotated; rStats.js rotates them as the same loadings scaled by a power of 2.",
+        "ja": "- **負荷量が 1e-300 または 1e294 のときの varimax と promax** (`varimax`、`promax`; 1.35.1): R の行の長さ、3 乗、べきがアンダーフローまたはオーバーフローし、停止する (\"infinite or missing values in 'x'\"、\"NA/NaN/Inf in 'x'\")、NaN の負荷量を返す、または回転しないままにします。rStats.js は同じ負荷量を 2 のべきでスケーリングしたものとして回転します。"
+      },
+      "functions": [
+        "promax",
+        "varimax"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-fails",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/fuzz1351-multivariate-basic.json"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-06"
+      },
+      "notes": "",
+      "tags": [
+        "area:multivariate-analysis",
+        "pkg:base-r",
+        "topic:missing",
+        "topic:overflow",
+        "topic:scale"
+      ]
+    },
+    {
+      "id": "D1204",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Multivariate analysis: manova, lda and cancor"
+        ],
+        "ja": [
+          "多変量解析: manova・lda・cancor"
+        ]
+      },
+      "version": "1.35.1",
+      "text": {
+        "en": "- **varimax of loadings whose rows all point within 1e-4 radians of one direction** (`varimax`, 1.35.1): the criterion is flat to rounding (its terms cancel), so the rotation is not determined and R's and rStats.js's iterations end at different rotations.",
+        "ja": "- **すべての行が 1e-4 ラジアン以内で 1 つの方向を向く負荷量の varimax** (`varimax`, 1.35.1): 基準は丸めの範囲で平坦で (項が打ち消し合う)、回転が定まらず、R と rStats.js の反復は別の回転で終わります。"
+      },
+      "functions": [
+        "varimax"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "note",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/fuzz1351-multivariate-basic.json"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-06"
+      },
+      "notes": "",
+      "tags": [
+        "area:multivariate-analysis",
+        "pkg:base-r",
+        "topic:cancellation",
+        "topic:convergence"
+      ]
+    },
+    {
+      "id": "D1205",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Multivariate analysis: manova, lda and cancor"
+        ],
+        "ja": [
+          "多変量解析: manova・lda・cancor"
+        ]
+      },
+      "version": "1.35.1",
+      "text": {
+        "en": "- **The coefficients of cancor and the scaling of lda** (`cancor`, `lda`; 1.35.1): cancor's coefficient matrices have the columns of the canonical pairs only (R appends the rest of a basis), and each column of lda's scaling has its largest absolute element positive (R's signs are those of its SVD).",
+        "ja": "- **cancor の係数と lda のスケーリング** (`cancor`、`lda`; 1.35.1): cancor の係数行列は正準対の列だけを持ちます (R は基底の残りを付け加えます)。lda のスケーリングの各列は絶対値が最大の要素が正です (R の符号は SVD のものです)。"
+      },
+      "functions": [
+        "cancor",
+        "lda"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/check1351-p2-log.md"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-06"
+      },
+      "notes": "",
+      "tags": [
+        "area:multivariate-analysis",
+        "pkg:base-r"
+      ]
+    },
+    {
+      "id": "D1206",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Multivariate analysis: manova, lda and cancor"
+        ],
+        "ja": [
+          "多変量解析: manova・lda・cancor"
+        ]
+      },
+      "version": "1.35.1",
+      "text": {
+        "en": "- **cancor, lda and manova of values near 1e300 or 1e308** (1.35.1): R's cross-products or sums of squares overflow, and its QR stops (\"NA/NaN/Inf in foreign function call (arg 1)\") or lda stops (\"rank = 0: variables are numerically constant\"); rStats.js scales each column by a power of 2 first.",
+        "ja": "- **1e300 または 1e308 付近の値での cancor、lda、manova** (1.35.1): R の交差積または平方和はオーバーフローし、その QR は停止する (\"NA/NaN/Inf in foreign function call (arg 1)\")、または lda が停止します (\"rank = 0: variables are numerically constant\")。rStats.js はまず各列を 2 のべきでスケーリングします。"
+      },
+      "functions": [],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-fails",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/fuzz1351-multivariate-models.json"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-06"
+      },
+      "notes": "",
+      "tags": [
+        "area:multivariate-analysis",
+        "pkg:base-r",
+        "topic:degenerate",
+        "topic:overflow",
+        "topic:scale"
+      ]
+    },
+    {
+      "id": "D1207",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Multivariate analysis: manova, lda and cancor"
+        ],
+        "ja": [
+          "多変量解析: manova・lda・cancor"
+        ]
+      },
+      "version": "1.35.1",
+      "text": {
+        "en": "- **Directions that the data do not determine** (`prcomp`, `cancor`, `ca`, `mjca`; 1.35.1): coordinates of nearly equal or zero singular values, tables on an offset of 1e8 (departures from independence of 1e-8 of the counts), a canonical correlation of 0 to rounding or two equal ones: rStats.js agrees with R within the perturbation bound of each dimension (1e-8 or 1e-14 times the first singular value over the gap of its own), and where a direction is not determined at all (any rotation within a pair) the coefficients differ.",
+        "ja": "- **データで定まらない方向** (`prcomp`、`cancor`、`ca`、`mjca`; 1.35.1): ほぼ等しいまたは 0 の特異値の座標、1e8 のオフセットがある表 (度数の 1e-8 の独立からのずれ)、丸めで 0 の正準相関、または等しい 2 つの正準相関: rStats.js は各次元の摂動の上界 (自身のギャップに対する最初の特異値の 1e-8 倍または 1e-14 倍) の範囲で R と一致し、方向がまったく定まらない (ある対の中の任意の回転) ときは係数が異なります。"
+      },
+      "functions": [
+        "ca",
+        "cancor",
+        "mjca",
+        "prcomp"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "note",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/fuzz1351-multivariate-basic.json",
+        "experiments/fuzz1351-multivariate-ca.json"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-06"
+      },
+      "notes": "",
+      "tags": [
+        "area:linear-algebra",
+        "area:multivariate-analysis",
+        "pkg:ca",
+        "topic:cancellation",
+        "topic:degenerate"
+      ]
+    },
+    {
+      "id": "D1208",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Multivariate analysis: manova, lda and cancor"
+        ],
+        "ja": [
+          "多変量解析: manova・lda・cancor"
+        ]
+      },
+      "version": "1.35.1",
+      "text": {
+        "en": "- **manova of a response constant within groups on an offset of 1e8** (`manova`, 1.35.1): R's decision of the residual rank is at the rounding (3 of 35 decisions differ at 1e8) and its statistics where it goes on are garbage (Pillai 1.0000000019, above 1, an F of −2.7e9 and NA p-values); rStats.js stops (\"residuals have rank 1 < 2\", R's own message) or keeps the rank with finite statistics.",
+        "ja": "- **オフセット 1e8 で群内で定数の応答の manova** (`manova`, 1.35.1): R の残差のランクの判定は丸めの範囲にあり (1e8 では 35 回の判定のうち 3 回が異なる)、続行したときの統計量は無意味です (Pillai が 1 を超える 1.0000000019、F が −2.7e9、NA の p 値)。rStats.js は停止する (\"residuals have rank 1 < 2\"、R 自身のメッセージ) か、ランクを保って有限の統計量を返します。"
+      },
+      "functions": [
+        "manova"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-bug",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "suspected",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/fuzz1351-multivariate-models.json"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-06"
+      },
+      "notes": "",
+      "tags": [
+        "area:multivariate-analysis",
+        "pkg:base-r",
+        "topic:degenerate",
+        "topic:output",
+        "topic:p-values"
+      ]
+    },
+    {
+      "id": "D1209",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Multivariate analysis: manova, lda and cancor"
+        ],
+        "ja": [
+          "多変量解析: manova・lda・cancor"
+        ]
+      },
+      "version": "1.35.1",
+      "text": {
+        "en": "- **lda with a declared level that is empty and a prior for every level** (`lda`, 1.35.1): R keeps the other levels' priors without renormalising them (0.3, 0.2) and fits one discriminant dimension too many (singular values 7.67 and 0.236 where the two-group fit has 9.66); rStats.js renormalises the priors of the non-empty levels.",
+        "ja": "- **空の宣言された水準があり、すべての水準に事前確率を与える lda** (`lda`, 1.35.1): R はほかの水準の事前確率を再正規化せずに保ち (0.3、0.2)、判別次元を 1 つ多く当てはめます (2 群の当てはめでは 9.66 のところ、特異値は 7.67 と 0.236)。rStats.js は空でない水準の事前確率を再正規化します。"
+      },
+      "functions": [
+        "lda"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-bug",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "suspected",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/check1351-p2g-ldaprior1.txt"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-06"
+      },
+      "notes": "",
+      "tags": [
+        "area:multivariate-analysis",
+        "topic:degenerate"
+      ]
+    },
+    {
+      "id": "D1210",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Multivariate analysis: manova, lda and cancor"
+        ],
+        "ja": [
+          "多変量解析: manova・lda・cancor"
+        ]
+      },
+      "version": "1.35.1",
+      "text": {
+        "en": "- **lda with no more within-group degrees of freedom than variables** (`lda`, also with CV; 1.35.1): the within-group covariance is singular or nearly so, and R's fits (its collinearity warning, NaN posteriors of CV) and rStats.js's (\"appear to be constant within groups\") differ.",
+        "ja": "- **群内の自由度が変数の数以下の lda** (`lda`、CV も含む; 1.35.1): 群内共分散が特異またはほぼ特異で、R の当てはめ (その共線性の警告、CV の NaN の事後確率) と rStats.js の (\"appear to be constant within groups\") は異なります。"
+      },
+      "functions": [
+        "lda"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "note",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/fuzz1351-multivariate-models.json"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-06"
+      },
+      "notes": "",
+      "tags": [
+        "area:multivariate-analysis",
+        "pkg:base-r",
+        "topic:degenerate",
+        "topic:output"
+      ]
     }
   ]
 }

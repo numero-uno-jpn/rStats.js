@@ -1,0 +1,24 @@
+ANN n 6 missing none : error: non-numeric argument to mathematical function 
+ANN n 6 missing second : error: non-numeric argument to mathematical function 
+ANN n 6 missing last : error: non-numeric argument to mathematical function 
+ANN n 6 missing three : error: non-numeric argument to mathematical function 
+ANN n 12 missing none : alpha 0.4568839 sigma2 1.1997534 loglik -14.908207 sse 11.997534 nres 12 mean 23.051046 lower 21.647321 
+ANN n 12 missing second : error: No model able to be fitted 
+ANN n 12 missing last : alpha 0.40733916 sigma2 1.0034473 loglik -13.836159 sse 10.034473 nres 11 mean 22.369572 lower 21.085813 
+ANN n 12 missing three : error: No model able to be fitted 
+ANN n 30 missing none : alpha 0.56134037 sigma2 0.91467007 loglik -48.64519 sse 25.610762 nres 30 mean 28.488401 lower 27.262746 
+ANN n 30 missing second : error: No model able to be fitted 
+ANN n 30 missing last : alpha 0.5537766 sigma2 0.86592689 loglik -47.823746 sse 24.245953 nres 29 mean 27.829638 lower 26.637088 
+ANN n 30 missing three : error: No model able to be fitted 
+AAN n 6 missing none : error: non-numeric argument to mathematical function 
+AAN n 6 missing second : error: non-numeric argument to mathematical function 
+AAN n 6 missing last : error: non-numeric argument to mathematical function 
+AAN n 6 missing three : error: non-numeric argument to mathematical function 
+AAN n 12 missing none : alpha 0.00010008252 sigma2 0.64733788 loglik -9.8673278 sse 5.178703 nres 12 mean 23.570301 lower 22.539199 
+AAN n 12 missing second : alpha 0.000246688 sigma2 0.52965101 loglik -8.6634275 sse 4.2372081 nres 11 mean 23.659926 lower 22.72725 
+AAN n 12 missing last : alpha 0.00017941911 sigma2 0.60061524 loglik -9.4178447 sse 4.8049219 nres 11 mean 23.235222 lower 22.242027 
+AAN n 12 missing three : alpha 0.00010000524 sigma2 0.28662712 loglik -4.9792105 sse 2.293017 nres 9 mean 23.741165 lower 23.055053 
+AAN n 30 missing none : alpha 0.0016973707 sigma2 0.37572929 loglik -34.188153 sse 9.7689616 nres 30 mean 28.805185 lower 28.019635 
+AAN n 30 missing second : alpha 0.0046801675 sigma2 0.33609267 loglik -32.515923 sse 8.7384093 nres 29 mean 28.804103 lower 28.061143 
+AAN n 30 missing last : alpha 0.00010001036 sigma2 0.36126435 loglik -33.599268 sse 9.3928732 nres 29 mean 28.741439 lower 27.971159 
+AAN n 30 missing three : alpha 0.0001000155 sigma2 0.2623758 loglik -28.801787 sse 6.8217709 nres 27 mean 28.949122 lower 28.292678 

@@ -1,0 +1,20 @@
+(1) the session's fdev after a call with control = list(fdev = 0.5)
+  none               fdev now 1e-05, devmax now 0.999
+  lower_0            fdev now 0.5, devmax now 0.999
+  lower_0_col3       fdev now 0.5, devmax now 0.999
+  upper_0_col1       fdev now 0.5, devmax now 0.999
+  lower_m1e10        fdev now 1e-05, devmax now 0.999
+  upper_1e10         fdev now 1e-05, devmax now 0.999
+  lower_m1           fdev now 1e-05, devmax now 0.999
+  lower_m1_upper_1   fdev now 1e-05, devmax now 0.999
+  devmax 0.5 and fdev 0.5 with lower 0: fdev now 0.5, devmax now 0.999
+(2) path lengths (factory control before each fit)
+  gaussian default     none=62(0.7909) lower_0=100(0.5682) lower_0_col3=100(0.791) upper_0_col1=100(0.1888) lower_m1e10=55(0.5682) upper_1e10=5(7.287e-11) lower_m1=53(0.787) lower_m1_upper_1=34(0.7026)
+  gaussian fdev_half   none=5(0.2983) lower_0=100(0.5682) lower_0_col3=100(0.791) upper_0_col1=100(0.1888) lower_m1e10=5(0.2983) upper_1e10=5(7.287e-11) lower_m1=5(0.2983) lower_m1_upper_1=5(0.2983)
+  gaussian devmax_half none=9(0.5205) lower_0=13(0.5073) lower_0_col3=9(0.5205) upper_0_col1=100(0.1888) lower_m1e10=13(0.5073) upper_1e10=5(7.287e-11) lower_m1=9(0.5205) lower_m1_upper_1=9(0.5205)
+  binomial default     none=63(0.41) lower_0=100(0.3183) lower_0_col3=100(0.41) upper_0_col1=100(0.0462) lower_m1e10=55(0.3183) upper_1e10=5(3.979e-11) lower_m1=57(0.4048) lower_m1_upper_1=49(0.3203)
+  binomial fdev_half   none=5(0.1423) lower_0=100(0.3183) lower_0_col3=100(0.41) upper_0_col1=100(0.0462) lower_m1e10=5(0.1423) upper_1e10=5(3.979e-11) lower_m1=5(0.1423) lower_m1_upper_1=5(0.1423)
+  binomial devmax_half none=63(0.41) lower_0=100(0.3183) lower_0_col3=100(0.41) upper_0_col1=100(0.0462) lower_m1e10=55(0.3183) upper_1e10=5(3.979e-11) lower_m1=57(0.4048) lower_m1_upper_1=49(0.3203)
+  poisson  default     none=60(0.2629) lower_0=100(0.2559) lower_0_col3=100(0.2629) upper_0_col1=11(0) lower_m1e10=57(0.2559) upper_1e10=6(7.034e-11) lower_m1=60(0.2629) lower_m1_upper_1=60(0.2629)
+  poisson  fdev_half   none=5(0.1141) lower_0=100(0.2559) lower_0_col3=100(0.2629) upper_0_col1=11(0) lower_m1e10=5(0.1141) upper_1e10=5(7.034e-11) lower_m1=5(0.1141) lower_m1_upper_1=5(0.1141)
+  poisson  devmax_half none=60(0.2629) lower_0=100(0.2559) lower_0_col3=100(0.2629) upper_0_col1=11(0) lower_m1e10=57(0.2559) upper_1e10=6(7.034e-11) lower_m1=60(0.2629) lower_m1_upper_1=60(0.2629)

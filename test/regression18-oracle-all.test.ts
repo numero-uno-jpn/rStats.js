@@ -270,8 +270,11 @@ describe("rStats.js 1.8.0 public-output completeness against the pinned R oracle
     vector(cv.cvlo, cvExpected.groupedFalse.cvm.map((v: number, i: number) => v - cvExpected.groupedFalse.cvsd[i]!), 1e-7);
     let minIndex = 0;
     for (let i = 1; i < cv.cvm.length; i++) if (cv.cvm[i]! < cv.cvm[minIndex]!) minIndex = i;
+    // (lambda.1se: the largest lambda within one standard error of the minimum, ?cv.glmnet; this took the smallest,
+    // as rStats.js did, which here is the same index: 1.35.1 P3, p3p, R's value in
+    // experiments/fuzz1351-regression-glmnet.json case 751)
     let oneSeIndex = minIndex;
-    for (let i = 0; i < cv.lambda.length; i++) if (cv.cvm[i]! <= cv.cvm[minIndex]! + cv.cvsd[minIndex]!) oneSeIndex = i;
+    for (let i = cv.lambda.length - 1; i >= 0; i--) if (cv.cvm[i]! <= cv.cvm[minIndex]! + cv.cvsd[minIndex]!) oneSeIndex = i;
     close(cv.lambdaMin, cv.lambda[minIndex]!, 1e-10);
     close(cv.lambda1se, cv.lambda[oneSeIndex]!, 1e-10);
     expect(cv.lambdaMin).toBeGreaterThan(0);

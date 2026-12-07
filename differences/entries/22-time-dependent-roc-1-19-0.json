@@ -474,6 +474,57 @@
       ]
     },
     {
+      "id": "D1362",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Time-dependent ROC (1.19.0)",
+          "`timeROC`, `timeROCConfint`, `timeROCCompare`, `seSpPPVNPV`"
+        ],
+        "ja": [
+          "時間依存 ROC (1.19.0)",
+          "`timeROC`・`timeROCConfint`・`timeROCCompare`・`seSpPPVNPV`"
+        ]
+      },
+      "version": "1.35.1",
+      "text": {
+        "en": "- **The simultaneous band of time-dependent AUCs where the marker separates the cases** (`timeROCConfint`, 1.35.1): at a time with AUC 1 or 0 the standard error is 0 up to rounding, so the band's quantile C.alpha takes a ratio 0/0, rounding noise in both (2.84 in R, 7.32 in rStats.js), or R stops where every standard error is exactly 0 (\"missing values and NaN's not allowed if 'na.rm' is FALSE\").",
+        "ja": "- **マーカーが症例を分離するときの時間依存 AUC の同時バンド** (`timeROCConfint`, 1.35.1): AUC が 1 または 0 の時点では標準誤差は丸めを除いて 0 なので、バンドの分位点 C.alpha は比 0/0 をとり、どちらでも丸めの雑音になります (R では 2.84、rStats.js では 7.32)。またすべての標準誤差がちょうど 0 のとき、R は停止します (\"missing values and NaN's not allowed if 'na.rm' is FALSE\")。"
+      },
+      "functions": [
+        "timeROCConfint"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "note",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/fuzz1351-tests-Ctdroc.json"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-06"
+      },
+      "notes": "",
+      "tags": [
+        "area:survival-analysis",
+        "pkg:base-r",
+        "topic:intervals",
+        "topic:missing",
+        "topic:validation"
+      ]
+    },
+    {
       "id": "D0796",
       "kind": "item",
       "section": {
@@ -614,6 +665,54 @@
       "notes": "",
       "tags": [
         "area:survival-analysis"
+      ]
+    },
+    {
+      "id": "D1370",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Time-dependent ROC (1.19.0)",
+          "`survivalROC`"
+        ],
+        "ja": [
+          "時間依存 ROC (1.19.0)",
+          "`survivalROC`"
+        ]
+      },
+      "version": "1.35.1",
+      "text": {
+        "en": "- **survivalROC where the marker has one value among those at risk** (`survivalROC`, 1.35.1): R stops (error \"0\"); rStats.js gives the curve.",
+        "ja": "- **リスク集合の中でマーカーの値が 1 つの survivalROC** (`survivalROC`, 1.35.1): R は停止します (エラー \"0\")。rStats.js は曲線を返します。"
+      },
+      "functions": [
+        "survivalROC"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-fails",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/fuzz1351-tests-surv.json"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-06"
+      },
+      "notes": "",
+      "tags": [
+        "area:survival-analysis",
+        "pkg:survivalROC"
       ]
     }
   ]

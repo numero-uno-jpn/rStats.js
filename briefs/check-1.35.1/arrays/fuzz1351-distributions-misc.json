@@ -1,0 +1,704 @@
+{
+  "$comment": "The covering arrays of experiments/fuzz1351-distributions-misc.R (1.35.1 P3): dmultinom, the birthday problem, the two-sample Smirnov distribution and mvtnorm's multivariate normal and t probabilities and quantiles (pbvnorm is pmvnorm in two dimensions). Extra factors: the classes of the arguments (the experiment draws the values), the dimension and the form of the correlation (dim one with a form other than the default is forbidden: a 1 x 1 correlation is 1). pbirthday's and qbirthday's exact is rStats.js's own (briefs/check-1.35.1/exempt.json), not varied. The heavy budgets (1.35.1 P3j): abseps at its default, below 0 or 0 with maxpts at its default in three and five dimensions are forbidden in the arrays, and the arrays draw only the light values of abseps in (0, 1) (1e-3, 1e-4) and maxpts >= 1 (1, 100); each forbidden triple, and the heavy values abseps 1e-6 and maxpts 25000 and 1e5, are run once outside the arrays (cases without a set).",
+  "seeds": [
+    1351011,
+    1351012,
+    1351013,
+    1351014,
+    1351015
+  ],
+  "functions": {
+    "dmultinom": {
+      "export": "dmultinom",
+      "factors": [
+        "size",
+        "log",
+        "k",
+        "x",
+        "prob"
+      ],
+      "custom": [
+        "size"
+      ],
+      "extra": {
+        "k": [
+          "default",
+          "one",
+          "two",
+          "many"
+        ],
+        "x": [
+          "default",
+          "zeros",
+          "large",
+          "huge",
+          "nonInt",
+          "invalid"
+        ],
+        "prob": [
+          "default",
+          "random",
+          "withZero",
+          "tiny",
+          "unnorm",
+          "invalid"
+        ]
+      }
+    },
+    "pbirthday": {
+      "export": "pbirthday",
+      "factors": [
+        "classes",
+        "coincident",
+        "n"
+      ],
+      "custom": [
+        "classes",
+        "coincident"
+      ],
+      "extra": {
+        "n": [
+          "default",
+          "small",
+          "large",
+          "huge",
+          "nonInt",
+          "invalid"
+        ]
+      }
+    },
+    "qbirthday": {
+      "export": "qbirthday",
+      "factors": [
+        "classes",
+        "coincident",
+        "p"
+      ],
+      "custom": [
+        "classes",
+        "coincident"
+      ],
+      "extra": {
+        "p": [
+          "default",
+          "small",
+          "large",
+          "edge",
+          "invalid"
+        ]
+      }
+    },
+    "psmirnov": {
+      "export": "psmirnov",
+      "factors": [
+        "z",
+        "alternative",
+        "exact",
+        "lowerTail",
+        "logP",
+        "sizes",
+        "q"
+      ],
+      "r": {
+        "lowerTail": "lower.tail",
+        "logP": "log.p"
+      },
+      "custom": [
+        "z"
+      ],
+      "extra": {
+        "sizes": [
+          "default",
+          "small",
+          "large",
+          "unequal",
+          "invalid"
+        ],
+        "q": [
+          "default",
+          "between",
+          "edge",
+          "out",
+          "nonFinite"
+        ]
+      }
+    },
+    "qsmirnov": {
+      "export": "qsmirnov",
+      "factors": [
+        "z",
+        "alternative",
+        "sizes",
+        "p"
+      ],
+      "custom": [
+        "z"
+      ],
+      "extra": {
+        "sizes": [
+          "default",
+          "small",
+          "large",
+          "unequal",
+          "invalid"
+        ],
+        "p": [
+          "default",
+          "tail",
+          "edge",
+          "invalid"
+        ]
+      }
+    },
+    "pmvnorm": {
+      "export": "pmvnorm",
+      "factors": [
+        "corr",
+        "sigma",
+        "abseps",
+        "maxpts",
+        "dim",
+        "cform",
+        "limits"
+      ],
+      "custom": [
+        "corr",
+        "sigma",
+        "abseps",
+        "maxpts"
+      ],
+      "extra": {
+        "dim": [
+          "default",
+          "one",
+          "three",
+          "five"
+        ],
+        "cform": [
+          "default",
+          "identity",
+          "equi",
+          "negative",
+          "nearSingular",
+          "singular"
+        ],
+        "limits": [
+          "default",
+          "halfInf",
+          "allInf",
+          "tail",
+          "equal",
+          "reversed"
+        ]
+      },
+      "forbidden": [
+        {
+          "levels": {
+            "dim": "one",
+            "cform": "identity"
+          },
+          "reason": "a 1 x 1 correlation is 1 whatever the form"
+        },
+        {
+          "levels": {
+            "dim": "one",
+            "cform": "equi"
+          },
+          "reason": "a 1 x 1 correlation is 1 whatever the form"
+        },
+        {
+          "levels": {
+            "dim": "one",
+            "cform": "negative"
+          },
+          "reason": "a 1 x 1 correlation is 1 whatever the form"
+        },
+        {
+          "levels": {
+            "dim": "one",
+            "cform": "nearSingular"
+          },
+          "reason": "a 1 x 1 correlation is 1 whatever the form"
+        },
+        {
+          "levels": {
+            "dim": "one",
+            "cform": "singular"
+          },
+          "reason": "a 1 x 1 correlation is 1 whatever the form"
+        },
+        {
+          "levels": {
+            "abseps": "default",
+            "maxpts": "default",
+            "dim": "three"
+          },
+          "reason": "the heavy budget (1.35.1 P3j): abseps at its default (rStats.js 1e-6), below 0 or 0 with maxpts at its default make rStats.js integrate to its full number of points in three and five dimensions, many times per quantile; each such triple is run once outside the arrays (experiments/fuzz1351-distributions-misc.R, heavy_cover)"
+        },
+        {
+          "levels": {
+            "abseps": "<0",
+            "maxpts": "default",
+            "dim": "three"
+          },
+          "reason": "the heavy budget (1.35.1 P3j): abseps at its default (rStats.js 1e-6), below 0 or 0 with maxpts at its default make rStats.js integrate to its full number of points in three and five dimensions, many times per quantile; each such triple is run once outside the arrays (experiments/fuzz1351-distributions-misc.R, heavy_cover)"
+        },
+        {
+          "levels": {
+            "abseps": "0",
+            "maxpts": "default",
+            "dim": "three"
+          },
+          "reason": "the heavy budget (1.35.1 P3j): abseps at its default (rStats.js 1e-6), below 0 or 0 with maxpts at its default make rStats.js integrate to its full number of points in three and five dimensions, many times per quantile; each such triple is run once outside the arrays (experiments/fuzz1351-distributions-misc.R, heavy_cover)"
+        },
+        {
+          "levels": {
+            "abseps": "default",
+            "maxpts": "default",
+            "dim": "five"
+          },
+          "reason": "the heavy budget (1.35.1 P3j): abseps at its default (rStats.js 1e-6), below 0 or 0 with maxpts at its default make rStats.js integrate to its full number of points in three and five dimensions, many times per quantile; each such triple is run once outside the arrays (experiments/fuzz1351-distributions-misc.R, heavy_cover)"
+        },
+        {
+          "levels": {
+            "abseps": "<0",
+            "maxpts": "default",
+            "dim": "five"
+          },
+          "reason": "the heavy budget (1.35.1 P3j): abseps at its default (rStats.js 1e-6), below 0 or 0 with maxpts at its default make rStats.js integrate to its full number of points in three and five dimensions, many times per quantile; each such triple is run once outside the arrays (experiments/fuzz1351-distributions-misc.R, heavy_cover)"
+        },
+        {
+          "levels": {
+            "abseps": "0",
+            "maxpts": "default",
+            "dim": "five"
+          },
+          "reason": "the heavy budget (1.35.1 P3j): abseps at its default (rStats.js 1e-6), below 0 or 0 with maxpts at its default make rStats.js integrate to its full number of points in three and five dimensions, many times per quantile; each such triple is run once outside the arrays (experiments/fuzz1351-distributions-misc.R, heavy_cover)"
+        }
+      ]
+    },
+    "pmvt": {
+      "export": "pmvt",
+      "factors": [
+        "corr",
+        "sigma",
+        "abseps",
+        "maxpts",
+        "dim",
+        "cform",
+        "limits",
+        "df"
+      ],
+      "custom": [
+        "corr",
+        "sigma",
+        "abseps",
+        "maxpts"
+      ],
+      "extra": {
+        "dim": [
+          "default",
+          "one",
+          "three",
+          "five"
+        ],
+        "cform": [
+          "default",
+          "identity",
+          "equi",
+          "negative",
+          "nearSingular",
+          "singular"
+        ],
+        "limits": [
+          "default",
+          "halfInf",
+          "allInf",
+          "tail",
+          "equal",
+          "reversed"
+        ],
+        "df": [
+          "default",
+          "small",
+          "large",
+          "inf",
+          "invalid"
+        ]
+      },
+      "forbidden": [
+        {
+          "levels": {
+            "dim": "one",
+            "cform": "identity"
+          },
+          "reason": "a 1 x 1 correlation is 1 whatever the form"
+        },
+        {
+          "levels": {
+            "dim": "one",
+            "cform": "equi"
+          },
+          "reason": "a 1 x 1 correlation is 1 whatever the form"
+        },
+        {
+          "levels": {
+            "dim": "one",
+            "cform": "negative"
+          },
+          "reason": "a 1 x 1 correlation is 1 whatever the form"
+        },
+        {
+          "levels": {
+            "dim": "one",
+            "cform": "nearSingular"
+          },
+          "reason": "a 1 x 1 correlation is 1 whatever the form"
+        },
+        {
+          "levels": {
+            "dim": "one",
+            "cform": "singular"
+          },
+          "reason": "a 1 x 1 correlation is 1 whatever the form"
+        },
+        {
+          "levels": {
+            "abseps": "default",
+            "maxpts": "default",
+            "dim": "three"
+          },
+          "reason": "the heavy budget (1.35.1 P3j): abseps at its default (rStats.js 1e-6), below 0 or 0 with maxpts at its default make rStats.js integrate to its full number of points in three and five dimensions, many times per quantile; each such triple is run once outside the arrays (experiments/fuzz1351-distributions-misc.R, heavy_cover)"
+        },
+        {
+          "levels": {
+            "abseps": "<0",
+            "maxpts": "default",
+            "dim": "three"
+          },
+          "reason": "the heavy budget (1.35.1 P3j): abseps at its default (rStats.js 1e-6), below 0 or 0 with maxpts at its default make rStats.js integrate to its full number of points in three and five dimensions, many times per quantile; each such triple is run once outside the arrays (experiments/fuzz1351-distributions-misc.R, heavy_cover)"
+        },
+        {
+          "levels": {
+            "abseps": "0",
+            "maxpts": "default",
+            "dim": "three"
+          },
+          "reason": "the heavy budget (1.35.1 P3j): abseps at its default (rStats.js 1e-6), below 0 or 0 with maxpts at its default make rStats.js integrate to its full number of points in three and five dimensions, many times per quantile; each such triple is run once outside the arrays (experiments/fuzz1351-distributions-misc.R, heavy_cover)"
+        },
+        {
+          "levels": {
+            "abseps": "default",
+            "maxpts": "default",
+            "dim": "five"
+          },
+          "reason": "the heavy budget (1.35.1 P3j): abseps at its default (rStats.js 1e-6), below 0 or 0 with maxpts at its default make rStats.js integrate to its full number of points in three and five dimensions, many times per quantile; each such triple is run once outside the arrays (experiments/fuzz1351-distributions-misc.R, heavy_cover)"
+        },
+        {
+          "levels": {
+            "abseps": "<0",
+            "maxpts": "default",
+            "dim": "five"
+          },
+          "reason": "the heavy budget (1.35.1 P3j): abseps at its default (rStats.js 1e-6), below 0 or 0 with maxpts at its default make rStats.js integrate to its full number of points in three and five dimensions, many times per quantile; each such triple is run once outside the arrays (experiments/fuzz1351-distributions-misc.R, heavy_cover)"
+        },
+        {
+          "levels": {
+            "abseps": "0",
+            "maxpts": "default",
+            "dim": "five"
+          },
+          "reason": "the heavy budget (1.35.1 P3j): abseps at its default (rStats.js 1e-6), below 0 or 0 with maxpts at its default make rStats.js integrate to its full number of points in three and five dimensions, many times per quantile; each such triple is run once outside the arrays (experiments/fuzz1351-distributions-misc.R, heavy_cover)"
+        }
+      ]
+    },
+    "pbvnorm": {
+      "export": "pbvnorm",
+      "factors": [
+        "limits",
+        "rho"
+      ],
+      "extra": {
+        "limits": [
+          "default",
+          "halfInf",
+          "allInf",
+          "tail",
+          "equal",
+          "reversed"
+        ],
+        "rho": [
+          "default",
+          "zero",
+          "near1",
+          "one",
+          "invalid"
+        ]
+      }
+    },
+    "qmvnorm": {
+      "export": "qmvnorm",
+      "factors": [
+        "tail",
+        "corr",
+        "sigma",
+        "abseps",
+        "maxpts",
+        "dim",
+        "cform",
+        "p"
+      ],
+      "custom": [
+        "tail",
+        "corr",
+        "sigma",
+        "abseps",
+        "maxpts"
+      ],
+      "extra": {
+        "dim": [
+          "default",
+          "one",
+          "three",
+          "five"
+        ],
+        "cform": [
+          "default",
+          "identity",
+          "equi",
+          "negative",
+          "nearSingular",
+          "singular"
+        ],
+        "p": [
+          "default",
+          "small",
+          "large",
+          "edge",
+          "invalid"
+        ]
+      },
+      "forbidden": [
+        {
+          "levels": {
+            "dim": "one",
+            "cform": "identity"
+          },
+          "reason": "a 1 x 1 correlation is 1 whatever the form"
+        },
+        {
+          "levels": {
+            "dim": "one",
+            "cform": "equi"
+          },
+          "reason": "a 1 x 1 correlation is 1 whatever the form"
+        },
+        {
+          "levels": {
+            "dim": "one",
+            "cform": "negative"
+          },
+          "reason": "a 1 x 1 correlation is 1 whatever the form"
+        },
+        {
+          "levels": {
+            "dim": "one",
+            "cform": "nearSingular"
+          },
+          "reason": "a 1 x 1 correlation is 1 whatever the form"
+        },
+        {
+          "levels": {
+            "dim": "one",
+            "cform": "singular"
+          },
+          "reason": "a 1 x 1 correlation is 1 whatever the form"
+        },
+        {
+          "levels": {
+            "abseps": "default",
+            "maxpts": "default",
+            "dim": "three"
+          },
+          "reason": "the heavy budget (1.35.1 P3j): abseps at its default (rStats.js 1e-6), below 0 or 0 with maxpts at its default make rStats.js integrate to its full number of points in three and five dimensions, many times per quantile; each such triple is run once outside the arrays (experiments/fuzz1351-distributions-misc.R, heavy_cover)"
+        },
+        {
+          "levels": {
+            "abseps": "<0",
+            "maxpts": "default",
+            "dim": "three"
+          },
+          "reason": "the heavy budget (1.35.1 P3j): abseps at its default (rStats.js 1e-6), below 0 or 0 with maxpts at its default make rStats.js integrate to its full number of points in three and five dimensions, many times per quantile; each such triple is run once outside the arrays (experiments/fuzz1351-distributions-misc.R, heavy_cover)"
+        },
+        {
+          "levels": {
+            "abseps": "0",
+            "maxpts": "default",
+            "dim": "three"
+          },
+          "reason": "the heavy budget (1.35.1 P3j): abseps at its default (rStats.js 1e-6), below 0 or 0 with maxpts at its default make rStats.js integrate to its full number of points in three and five dimensions, many times per quantile; each such triple is run once outside the arrays (experiments/fuzz1351-distributions-misc.R, heavy_cover)"
+        },
+        {
+          "levels": {
+            "abseps": "default",
+            "maxpts": "default",
+            "dim": "five"
+          },
+          "reason": "the heavy budget (1.35.1 P3j): abseps at its default (rStats.js 1e-6), below 0 or 0 with maxpts at its default make rStats.js integrate to its full number of points in three and five dimensions, many times per quantile; each such triple is run once outside the arrays (experiments/fuzz1351-distributions-misc.R, heavy_cover)"
+        },
+        {
+          "levels": {
+            "abseps": "<0",
+            "maxpts": "default",
+            "dim": "five"
+          },
+          "reason": "the heavy budget (1.35.1 P3j): abseps at its default (rStats.js 1e-6), below 0 or 0 with maxpts at its default make rStats.js integrate to its full number of points in three and five dimensions, many times per quantile; each such triple is run once outside the arrays (experiments/fuzz1351-distributions-misc.R, heavy_cover)"
+        },
+        {
+          "levels": {
+            "abseps": "0",
+            "maxpts": "default",
+            "dim": "five"
+          },
+          "reason": "the heavy budget (1.35.1 P3j): abseps at its default (rStats.js 1e-6), below 0 or 0 with maxpts at its default make rStats.js integrate to its full number of points in three and five dimensions, many times per quantile; each such triple is run once outside the arrays (experiments/fuzz1351-distributions-misc.R, heavy_cover)"
+        }
+      ]
+    },
+    "qmvt": {
+      "export": "qmvt",
+      "factors": [
+        "tail",
+        "corr",
+        "sigma",
+        "abseps",
+        "maxpts",
+        "dim",
+        "cform",
+        "p",
+        "df"
+      ],
+      "custom": [
+        "tail",
+        "corr",
+        "sigma",
+        "abseps",
+        "maxpts"
+      ],
+      "extra": {
+        "dim": [
+          "default",
+          "one",
+          "three",
+          "five"
+        ],
+        "cform": [
+          "default",
+          "identity",
+          "equi",
+          "negative",
+          "nearSingular",
+          "singular"
+        ],
+        "p": [
+          "default",
+          "small",
+          "large",
+          "edge",
+          "invalid"
+        ],
+        "df": [
+          "default",
+          "small",
+          "large",
+          "inf",
+          "invalid"
+        ]
+      },
+      "forbidden": [
+        {
+          "levels": {
+            "dim": "one",
+            "cform": "identity"
+          },
+          "reason": "a 1 x 1 correlation is 1 whatever the form"
+        },
+        {
+          "levels": {
+            "dim": "one",
+            "cform": "equi"
+          },
+          "reason": "a 1 x 1 correlation is 1 whatever the form"
+        },
+        {
+          "levels": {
+            "dim": "one",
+            "cform": "negative"
+          },
+          "reason": "a 1 x 1 correlation is 1 whatever the form"
+        },
+        {
+          "levels": {
+            "dim": "one",
+            "cform": "nearSingular"
+          },
+          "reason": "a 1 x 1 correlation is 1 whatever the form"
+        },
+        {
+          "levels": {
+            "dim": "one",
+            "cform": "singular"
+          },
+          "reason": "a 1 x 1 correlation is 1 whatever the form"
+        },
+        {
+          "levels": {
+            "abseps": "default",
+            "maxpts": "default",
+            "dim": "three"
+          },
+          "reason": "the heavy budget (1.35.1 P3j): abseps at its default (rStats.js 1e-6), below 0 or 0 with maxpts at its default make rStats.js integrate to its full number of points in three and five dimensions, many times per quantile; each such triple is run once outside the arrays (experiments/fuzz1351-distributions-misc.R, heavy_cover)"
+        },
+        {
+          "levels": {
+            "abseps": "<0",
+            "maxpts": "default",
+            "dim": "three"
+          },
+          "reason": "the heavy budget (1.35.1 P3j): abseps at its default (rStats.js 1e-6), below 0 or 0 with maxpts at its default make rStats.js integrate to its full number of points in three and five dimensions, many times per quantile; each such triple is run once outside the arrays (experiments/fuzz1351-distributions-misc.R, heavy_cover)"
+        },
+        {
+          "levels": {
+            "abseps": "0",
+            "maxpts": "default",
+            "dim": "three"
+          },
+          "reason": "the heavy budget (1.35.1 P3j): abseps at its default (rStats.js 1e-6), below 0 or 0 with maxpts at its default make rStats.js integrate to its full number of points in three and five dimensions, many times per quantile; each such triple is run once outside the arrays (experiments/fuzz1351-distributions-misc.R, heavy_cover)"
+        },
+        {
+          "levels": {
+            "abseps": "default",
+            "maxpts": "default",
+            "dim": "five"
+          },
+          "reason": "the heavy budget (1.35.1 P3j): abseps at its default (rStats.js 1e-6), below 0 or 0 with maxpts at its default make rStats.js integrate to its full number of points in three and five dimensions, many times per quantile; each such triple is run once outside the arrays (experiments/fuzz1351-distributions-misc.R, heavy_cover)"
+        },
+        {
+          "levels": {
+            "abseps": "<0",
+            "maxpts": "default",
+            "dim": "five"
+          },
+          "reason": "the heavy budget (1.35.1 P3j): abseps at its default (rStats.js 1e-6), below 0 or 0 with maxpts at its default make rStats.js integrate to its full number of points in three and five dimensions, many times per quantile; each such triple is run once outside the arrays (experiments/fuzz1351-distributions-misc.R, heavy_cover)"
+        },
+        {
+          "levels": {
+            "abseps": "0",
+            "maxpts": "default",
+            "dim": "five"
+          },
+          "reason": "the heavy budget (1.35.1 P3j): abseps at its default (rStats.js 1e-6), below 0 or 0 with maxpts at its default make rStats.js integrate to its full number of points in three and five dimensions, many times per quantile; each such triple is run once outside the arrays (experiments/fuzz1351-distributions-misc.R, heavy_cover)"
+        }
+      ]
+    }
+  }
+}

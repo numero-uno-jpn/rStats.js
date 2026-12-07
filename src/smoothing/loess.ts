@@ -61,7 +61,7 @@ export interface LoessOptions {
   traceHat?: "exact" | "approximate";
   /** The cells of the k-d tree hold at most floor(n span cell) points. Default `0.2`. */
   cell?: number;
-  /** The number of iterations of the symmetric family (the Gaussian fit and iterations - 1 robust rounds). Default `4`. */
+  /** The number of iterations of the symmetric family (the Gaussian fit and iterations - 1 robust rounds; truncated, as R, and below 1 an error for either family). Default `4`. */
   iterations?: number;
 }
 
@@ -289,7 +289,7 @@ function interpRow(vert: { v: number[]; ops: LocalOps[] }, x: number): number[] 
   return A.value.map((_, i) => h0 * A.value[i]! + h1 * A.slope[i]! + h2 * B.value[i]! + h3 * B.slope[i]!);
 }
 
-function parseFormula(formula: string, data: Record<string, readonly (number | null)[]>): { x: number[][]; y: number[]; names: string[] } {
+function parseFormula(formula: string, data: Record<string, readonly (number | null)[]>): { x: number[][]; y: number[]; names: string[]; rows: number[]; total: number } {
   const [lhs, rhs] = formula.split("~").map((s) => s.trim());
   if (!lhs || !rhs) throw new RangeError("loess: the formula must be 'y ~ x' or 'y ~ x1 + x2' (or '*')");
   const names = rhs.split(/[+*]/).map((s) => s.trim()).filter((s) => s !== "");
@@ -300,14 +300,15 @@ function parseFormula(formula: string, data: Record<string, readonly (number | n
   });
   const keep = cols[0]!.map((_, i) => cols.every((c) => !Number.isNaN(c[i]!)));
   const rows = keep.flatMap((k, i) => (k ? [i] : []));
-  return { y: rows.map((i) => cols[0]![i]!), x: rows.map((i) => names.map((_, j) => cols[j + 1]![i]!)), names };
+  return { y: rows.map((i) => cols[0]![i]!), x: rows.map((i) => names.map((_, j) => cols[j + 1]![i]!)), names, rows, total: keep.length };
 }
 
 /**
  * Local polynomial regression (LOESS). Equivalent to R's `loess()`. With one predictor the default surface interpolates
  * the local fits at the vertices of a k-d tree as R does; with two to four predictors the surface is computed directly
  * at every point (R's two-dimensional interpolation is not reproduced). The statistics (trace of the hat matrix,
- * one.delta, two.delta and the residual standard error) are exact, where R's default approximates them.
+ * one.delta, two.delta and the residual standard error) are exact, where R's default approximates them. With a formula,
+ * rows with a missing value are left out with their weights (R's na.omit); one observation is an error, as R.
  *
  * @example
  * ```ts
@@ -332,8 +333,14 @@ export function loess(formula: string, data: Record<string, readonly (number | n
 export function loess(xIn: string | readonly number[] | readonly (readonly number[])[], yIn: readonly number[] | Record<string, readonly (number | null)[]>, options: LoessOptions = {}): LoessResult {
   checkOptions(options, LOESS_KEYS, "loess"); // generated: option-keys.mjs
   let X: number[][], Y: number[];
-  if (typeof xIn === "string") ({ x: X, y: Y } = parseFormula(xIn, yIn as Record<string, readonly (number | null)[]>));
-  else {
+  // the weights of the rows kept: a formula's rows with a missing value are left out with their weights, as R's
+  // na.omit (1.35.1, experiments/fuzz1351-smoothing-models.R)
+  let wIn = options.weights;
+  if (typeof xIn === "string") {
+    const f = parseFormula(xIn, yIn as Record<string, readonly (number | null)[]>);
+    X = f.x; Y = f.y;
+    if (wIn !== undefined && wIn.length === f.total && f.rows.length < f.total) wIn = f.rows.map((i) => wIn![i]!);
+  } else {
     Y = Array.from(yIn as readonly number[]);
     X = (xIn as readonly unknown[]).map((r) => (typeof r === "number" ? [r] : Array.from(r as readonly number[])));
   }
@@ -341,6 +348,8 @@ export function loess(xIn: string | readonly number[] | readonly (readonly numbe
   if (X.length !== n) throw new RangeError("loess: 'x' and 'y' lengths differ");
   if (X.some((r) => r.some((v) => !Number.isFinite(v))) || Y.some((v) => !Number.isFinite(v))) throw new RangeError("NA/NaN/Inf in foreign function call (arg 2)");
   const p = X[0]?.length ?? 0;
+  // one observation: R's "span is too small" whatever the span (1.35.1, experiments/fuzz1351-smoothing-models.R)
+  if (n === 1) throw new RangeError("span is too small");
   if (p < 1 || p > 4) throw new RangeError("only 1-4 predictors are allowed");
   const degree = options.degree ?? 2;
   if (degree !== 0 && degree !== 1 && degree !== 2) throw new RangeError("'degree' must be 0, 1 or 2");
@@ -363,7 +372,7 @@ export function loess(xIn: string | readonly number[] | readonly (readonly numbe
   X = X.map((r) => r.map((v, j) => v - centre[j]!));
   const normalize = options.normalize ?? true;
   const scale = X[0]!.map((_, j) => (normalize && p > 1 ? trimmedSd(X.map((r) => r[j]!)) || 1 : 1));
-  const w = options.weights === undefined ? new Array<number>(n).fill(1) : Array.from(options.weights);
+  const w = wIn === undefined ? new Array<number>(n).fill(1) : Array.from(wIn);
   if (w.length !== n) throw new RangeError("loess: 'weights' must have one value per observation");
   const model: Model = {
     x: X, xs: X.map((r) => r.map((v, j) => v / scale[j]!)), scale, distVars, w, span, degree,
@@ -373,8 +382,9 @@ export function loess(xIn: string | readonly number[] | readonly (readonly numbe
   const surface = (options.surface ?? "interpolate") === "interpolate" && p === 1 && xRange > 0 ? "interpolate" : "direct";
   const family = options.family ?? "gaussian";
   if (family !== "gaussian" && family !== "symmetric") throw new RangeError("'family' must be \"gaussian\" or \"symmetric\"");
-  const iterations = family === "symmetric" ? (options.iterations ?? 4) : 1;
-  if (!(iterations >= 1)) throw new RangeError("'iterations' must be at least 1");
+  // (R checks as.integer(iterations) > 0 for either family: 0.5 is an error; 1.35.1, experiments/fuzz1351-smoothing-models.R)
+  if (options.iterations !== undefined && !(Math.trunc(options.iterations) > 0)) throw new RangeError("as.integer(iterations) > 0L is not TRUE");
+  const iterations = family === "symmetric" ? Math.trunc(options.iterations ?? 4) : 1;
   const cell = options.cell ?? 0.2;
   // the operator of the fitted values for given robustness weights
   const operator = (robust: readonly number[]): { L: number[][]; vertices?: { v: number[]; ops: LocalOps[] }; H?: number[][]; G?: number[][] } => {
@@ -595,7 +605,8 @@ export interface LoessSmoothOptions {
 
 /**
  * The loess curve at evenly spaced points over the range of x (R's scatter.smooth curve). Equivalent to R's
- * `loess.smooth()`. A symmetric loess of degree 1 and span 2/3 by default, evaluated at 50 points.
+ * `loess.smooth()`. A symmetric loess of degree 1 and span 2/3 by default, evaluated at 50 points. Pairs with a
+ * missing or infinite value are left out, as R.
  *
  * @example
  * ```ts
@@ -611,8 +622,14 @@ export function loessSmooth(x: readonly number[], y: readonly number[], options:
   y: number[];
 } {
   checkOptions(options, LOESS_SMOOTH_KEYS, "loessSmooth"); // generated: option-keys.mjs
+  // pairs with a missing or infinite value are left out, as R (1.35.1, experiments/check1351-p2c-smooth-probe1.R)
+  const keep = x.map((_, i) => i).filter((i) => Number.isFinite(x[i]!) && Number.isFinite(y[i]!));
+  if (keep.length < x.length) { x = keep.map((i) => x[i]!); y = keep.map((i) => y[i]!); }
+  // R's errors: a negative number of points (seq's), one observation (loess's "span is too small")
+  if (options.evaluation !== undefined && !(options.evaluation >= 0)) throw new RangeError("'length.out' must be a non-negative number");
+  if (x.length < 2) throw new RangeError("span is too small");
   const fit = loess(x, y, { span: options.span ?? 2 / 3, degree: options.degree ?? 1, family: options.family ?? "symmetric" });
-  const m = options.evaluation ?? 50;
+  const m = Math.ceil(options.evaluation ?? 50); // (a fraction rounded up, as seq(length.out))
   const lo = Math.min(...x), hi = Math.max(...x);
   const grid = Array.from({ length: m }, (_, i) => (m === 1 ? lo : lo + ((hi - lo) * i) / (m - 1)));
   return { x: grid, y: predictLoess(fit, grid).fit };

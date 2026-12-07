@@ -368,12 +368,22 @@ function deriv(
       et: (h1 + zu * hp) / sigma,
     };
   }
+  const extremeFamily = d === "extreme" || d === "weibull" || d === "exponential" || d === "rayleigh";
+  if (kind === 0 && extremeFamily && Math.exp(zl) > 1e4) {
+    // right-censored, extreme value far in the upper tail: log S = -w with w = exp(z), whose derivatives are closed
+    // forms in w. The general ones below take the square of the hazard (w here) and cancel it, which loses digits (a
+    // relative error near w times the rounding) and overflows from z near 355 (NaN; 1.35.1 P3, BUG-reg-15: a row of
+    // weight 1e8 far in the upper tail). Below w = 1e4 (error under 2e-12) the general ones are kept, so that the
+    // iterations stop where R's do
+    const w = Math.exp(zl);
+    return { g: -w, e: w / sigma, ee: -w / (sigma * sigma), t: zl * w, tt: -zl * w * (1 + zl), et: (-w * (1 + zl)) / sigma };
+  }
   const lf = logF(zu, d, nu),
     ll = logF(zl, d, nu),
     ls = logS(zl, d, nu),
     lu = logS(zu, d, nu);
   const lp = kind === 0 ? ls : kind === 2 ? lf : logDiff(zl > 0 ? ls : lf, zl > 0 ? lu : ll);
-  const extreme = d === "extreme" || d === "weibull" || d === "exponential" || d === "rayleigh";
+  const extreme = extremeFamily;
   const rl = zl === -Infinity ? 0 : kind === 0 && extreme ? Math.exp(zl) : Math.exp(logDensity(zl, d, nu) - lp);
   const ru = zu === Infinity ? 0 : Math.exp(logDensity(zu, d, nu) - lp);
   const [hl1] = hValues(zl, d, nu),
@@ -543,37 +553,80 @@ function fitCore(
     design = scaled.values,
     xExponent = scaled.exponent;
   const b = start.map((v, j) => (j < p ? ldexpWide(v, xExponent[j]!) : v));
+  // The scores, the information and the outer product of the scores of a row of weight 1e8 far in a tail (z near 500:
+  // terms near 1e230, their squares out of range) overflow (1.35.1 P3, BUG-reg-15: NaN steps, or a zero step taken as
+  // convergence). Where a sum's largest term would pass 2^900, each of u, H and B is summed divided by a power of 2
+  // (kU, kH, kB; the Newton step, the step from the scores and the covariance are taken back from them); below that the
+  // sums are the plain ones
   const evaluate = (v: number[], withH: boolean) => {
     let ll = 0;
     const u = Array(q).fill(0),
       H = Array.from({ length: q }, () => Array(q).fill(0)),
       B = Array.from({ length: q }, () => Array(q).fill(0));
-    for (let i = 0; i < y.length; i++) {
+    const rowsOf = Array.from({ length: y.length }, (_, i) => {
       const s = strata[i]!,
         eta = dot(design[i]!, v.slice(0, p)) + offset[i]!,
         sig = fixed ?? Math.exp(v[p + s]!);
       const g = deriv(lo[i]!, hi[i]!, status[i]!, eta, sig, d, nu);
-      const wi = weights[i]!;
-      ll += wi * g.g;
       const si = Array(q).fill(0);
       for (let j = 0; j < p; j++) si[j] = design[i]![j]! * g.e;
       if (fixed === undefined) si[p + s] = g.t;
-      for (let aa = 0; aa < q; aa++) {
-        u[aa] += wi * si[aa]!;
-        for (let cc = 0; cc < q; cc++) B[aa]![cc] += wi * si[aa]! * si[cc]!;
+      return { s, g, si, wi: weights[i]! };
+    });
+    // the binary exponents of the largest terms of u, B and H
+    const log2Of = (x: number): number => (x === 0 || !Number.isFinite(x) ? -Infinity : Math.log2(Math.abs(x)));
+    let topU = -Infinity,
+      topB = -Infinity,
+      topH = -Infinity;
+    for (let i = 0; i < y.length; i++) {
+      const { g, si, wi } = rowsOf[i]!;
+      const lw = log2Of(wi),
+        xMax = Math.max(0, ...design[i]!.map((x) => log2Of(x)));
+      for (const x of si) {
+        topU = Math.max(topU, lw + log2Of(x));
+        topB = Math.max(topB, lw + 2 * log2Of(x));
+      }
+      if (withH) topH = Math.max(topH, lw + 2 * xMax + Math.max(log2Of(g.ee), log2Of(g.et), log2Of(g.tt)));
+    }
+    const kU = topU > 900 ? Math.ceil(topU) : 0,
+      kH = topH > 900 ? Math.ceil(topH) : 0,
+      kB = topB > 900 ? Math.ceil(topB) : 0;
+    for (let i = 0; i < y.length; i++) {
+      const { s, g, si, wi } = rowsOf[i]!;
+      ll += wi * g.g;
+      if (kU === 0 && kB === 0) {
+        for (let aa = 0; aa < q; aa++) {
+          u[aa] += wi * si[aa]!;
+          for (let cc = 0; cc < q; cc++) B[aa]![cc] += wi * si[aa]! * si[cc]!;
+        }
+      } else {
+        // the weight brought near 1 first, the rest of the exponent taken from the scores
+        const kw = wi > 0 && Number.isFinite(wi) ? Math.floor(Math.log2(wi)) : 0,
+          w1 = ldexpWide(wi, -kw),
+          half = Math.floor((kB - kw) / 2);
+        for (let aa = 0; aa < q; aa++) {
+          u[aa] += w1 * ldexpWide(si[aa]!, kw - kU);
+          const sa = ldexpWide(si[aa]!, -half);
+          for (let cc = 0; cc < q; cc++) B[aa]![cc] += w1 * sa * ldexpWide(si[cc]!, kw + half - kB);
+        }
       }
       if (withH) {
+        const ee = kH === 0 ? g.ee : ldexpWide(g.ee, -kH),
+          et = kH === 0 ? g.et : ldexpWide(g.et, -kH),
+          tt = kH === 0 ? g.tt : ldexpWide(g.tt, -kH);
         for (let aa = 0; aa < p; aa++) {
-          for (let cc = 0; cc < p; cc++) H[aa]![cc] += wi * design[i]![aa]! * design[i]![cc]! * g.ee;
-          if (fixed === undefined) H[aa]![p + s] += wi * design[i]![aa]! * g.et;
+          for (let cc = 0; cc < p; cc++) H[aa]![cc] += wi * design[i]![aa]! * design[i]![cc]! * ee;
+          if (fixed === undefined) H[aa]![p + s] += wi * design[i]![aa]! * et;
         }
         if (fixed === undefined) {
-          for (let cc = 0; cc < p; cc++) H[p + s]![cc] += wi * design[i]![cc]! * g.et;
-          H[p + s]![p + s] += wi * g.tt;
+          for (let cc = 0; cc < p; cc++) H[p + s]![cc] += wi * design[i]![cc]! * et;
+          H[p + s]![p + s] += wi * tt;
         }
       }
     }
-    return { ll, u, H, B };
+    // (the scores as they are, for the result: out of range only where the fit is)
+    const score = kU === 0 ? u : u.map((x) => ldexpWide(x, kU));
+    return { ll, u, H, B, kU, kH, kB, score };
   };
   const factorAt = (e: ReturnType<typeof evaluate>) => {
     const f = e.H.map((r) => r.map((x) => -x));
@@ -593,8 +646,9 @@ function fitCore(
   }
   const kept = Array.from({ length: q }, (_, j) => j).filter((j) => !aliased.has(j));
   const scoreStep = (e: ReturnType<typeof evaluate>): number[] => {
-    if (aliased.size === 0) return matVec(inv(e.B), e.u);
-    const sub = matVec(inv(kept.map((a) => kept.map((c) => e.B[a]![c]!))), kept.map((a) => e.u[a]!));
+    const back = (x: number[]): number[] => (e.kU === e.kB ? x : x.map((t) => ldexpWide(t, e.kU - e.kB)));
+    if (aliased.size === 0) return back(matVec(inv(e.B), e.u));
+    const sub = back(matVec(inv(kept.map((a) => kept.map((c) => e.B[a]![c]!))), kept.map((a) => e.u[a]!)));
     const delta = Array(q).fill(0);
     kept.forEach((j, k) => (delta[j] = sub[k]!));
     return delta;
@@ -602,7 +656,8 @@ function fitCore(
   const stepAt = (v: number[]) => {
     const e = evaluate(v, true),
       f = factorAt(e);
-    const delta = f.rank >= 0 ? cholSolve(f.factor, e.u) : scoreStep(e);
+    const newton = (x: number[]): number[] => (e.kU === e.kH ? x : x.map((t) => ldexpWide(t, e.kU - e.kH)));
+    const delta = f.rank >= 0 ? newton(cholSolve(f.factor, e.u)) : scoreStep(e);
     return { e, delta };
   };
   let cur = evaluate(b, true),
@@ -615,16 +670,63 @@ function fitCore(
     // (which runs out of iterations there); it was reported converged at the next iteration, the trial being the point
     // itself (1.34.0, experiments/check134-X3b-log.md)
     stalled = false;
-  let initial: { e: ReturnType<typeof evaluate>; delta: number[] };
-  try {
-    initial = stepAt(b);
-  } catch {
-    initial = { e: cur, delta: Array(q).fill(0) };
+  const firstStep = (): { e: ReturnType<typeof evaluate>; delta: number[] } => {
+    try {
+      return stepAt(b);
+    } catch {
+      return { e: cur, delta: Array(q).fill(0) };
+    }
+  };
+  // a step of exactly 0 where the scores are not (they or the information out of range, or no step from either): the
+  // iterations have stalled, not converged (1.35.1 P3, BUG-reg-15: the next trial was the point itself, taken as
+  // converged with no warning)
+  const zeroStep = (delta: number[], e: ReturnType<typeof evaluate>): boolean =>
+    delta.every((x) => x === 0) && kept.some((j) => e.u[j] !== 0 && !Number.isNaN(e.u[j]));
+  let initial = firstStep();
+  // A start where a row's probability is out of range (its log-likelihood -Infinity, or its score beyond the largest
+  // number: z near 700 for the extreme value distribution, e.g. a weight of 1e8 that makes the start's scale tiny and an
+  // outlier) or so steep that the step underflows to 0 gives no step: the scales are raised (by 16 times at a time)
+  // until the log-likelihood and the scores are finite, and on (twice at a time) while the log-likelihood rises (from
+  // such a start the likelihood is too steep for the iterations to reach its maximum in the usual 30). R's survreg puts
+  // -200 for such a row's term instead (an experiment of 1.35.1 P3, experiments/check1351-p3m-survprobe3.txt), which
+  // is not the likelihood (1.35.1 P3, BUG-reg-15). Starts with a step are not touched
+  const outOfRange = (e: ReturnType<typeof evaluate>): boolean => !Number.isFinite(e.ll) || e.u.some((x) => !Number.isFinite(x));
+  if (maxiter > 0 && fixed === undefined && (outOfRange(cur) || zeroStep(initial.delta, initial.e))) {
+    const raised = b.slice();
+    const raise = (by: number): ReturnType<typeof evaluate> => {
+      for (let ss = 0; ss < k; ss++) raised[p + ss] = raised[p + ss]! + by;
+      return evaluate(raised, true);
+    };
+    if (outOfRange(cur)) {
+      for (let tries = 0; tries < 300; tries++) {
+        const e = raise(4 * Math.LN2);
+        if (!outOfRange(e)) {
+          b.splice(0, b.length, ...raised);
+          cur = e;
+          best = e.ll;
+          break;
+        }
+      }
+    }
+    while (!outOfRange(cur)) {
+      const e = raise(Math.LN2);
+      if (outOfRange(e) || !(e.ll > best)) break;
+      b.splice(0, b.length, ...raised);
+      cur = e;
+      best = e.ll;
+    }
+    initial = firstStep();
   }
   let trial = b.map((x, j) => x + initial.delta[j]!);
+  if (maxiter > 0 && zeroStep(initial.delta, initial.e)) stalled = true;
+  // the covariance from the information summed divided by 2^kH
+  const inverseOf = (f: ReturnType<typeof factorAt>, e: ReturnType<typeof evaluate>): number[][] => {
+    const V = cholInverse(f.factor);
+    return e.kH === 0 ? V : V.map((row) => row.map((x) => ldexpWide(x, -e.kH)));
+  };
   if (maxiter === 0) {
     const f = factorAt(cur);
-    const V = cholInverse(f.factor),
+    const V = inverseOf(f, cur),
       VScaled = V.map((row) => row.slice()),
       z = V.map((row, j) => (row[j] === 0 ? NaN : b[j]! / Math.sqrt(Math.max(0, row[j]!))));
     return {
@@ -636,7 +738,7 @@ function fitCore(
       ),
       VScaled,
       xExponent,
-      score: cur.u.map((v, j) => (j < p ? ldexpWide(v, xExponent[j]!) : v)),
+      score: cur.score.map((v, j) => (j < p ? ldexpWide(v, xExponent[j]!) : v)),
       z,
       warn,
     };
@@ -670,6 +772,7 @@ function fitCore(
       try {
         const nstep = stepAt(b);
         trial = b.map((x, j) => x + nstep.delta[j]!);
+        if (zeroStep(nstep.delta, nstep.e)) stalled = true;
       } catch {
         trial = b.slice();
         stalled = true;
@@ -687,7 +790,7 @@ function fitCore(
   if ((iter === maxiter && maxiter >= 2 && !converged) || stalled) warn = true;
   const final = evaluate(b, true),
     f = factorAt(final),
-    V = cholInverse(f.factor),
+    V = inverseOf(f, final),
     VScaled = V.map((row) => row.slice());
   const z = V.map((row, j) => (row[j] === 0 ? NaN : b[j]! / Math.sqrt(Math.max(0, row[j]!))));
   return {
@@ -697,7 +800,7 @@ function fitCore(
     V: V.map((row, i) => row.map((v, j) => ldexpWide(v, (i < p ? -xExponent[i]! : 0) + (j < p ? -xExponent[j]! : 0)))),
     VScaled,
     xExponent,
-    score: final.u.map((v, j) => (j < p ? ldexpWide(v, xExponent[j]!) : v)),
+    score: final.score.map((v, j) => (j < p ? ldexpWide(v, xExponent[j]!) : v)),
     z,
     warn,
   };
@@ -1072,7 +1175,9 @@ function survregArraysAsIs(
         l = lower;
         u = upper;
         s = 1;
-      } else if (!Number.isFinite(lower) || lower === 0) {
+      } else if (!Number.isFinite(lower) || (lower === 0 && (logTime || Number.isFinite(upper)))) {
+        // (a lower bound of 0 with an infinite upper one is right censoring at 0 on the scale of a location-scale
+        // distribution: tobit's right = 0 failed with "initial iteration failed"; 1.35.1 P3/p3l)
         l = -Infinity;
         u = upper;
         s = 2;

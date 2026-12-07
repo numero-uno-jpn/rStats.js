@@ -1,0 +1,113 @@
+{
+ "$comment": "The covering arrays of experiments/fuzz1351-numerics-optim.R (1.35.1 P2d: optim and optimHess of /numerics). The axes act on the start (na: one NA parameter, constant, single: one parameter, smallN: two, outlier: one far off) or on the problem (the scales of the function values, offset: the optimum moved by 1e8). Extra factor fn (the objective, the same in R and in the test: quad, rosen, quartic, abs, flat). gr given is the analytic gradient (SANN takes gr as its generator of candidates in R). Brent takes one parameter (the maker sets it). The control keys are nested in control = list(...) by the maker; lower/upper, parscale and ndeps given are vectors (set by the maker); optimHess gr is the extra factor gr. Seeds 1351004 and 1351005 added after the known differences of the first three were placed (the final check of new kinds). The vector options (lower, upper, parscale, ndeps, typsize, scale) are custom: the maker gives a level's value (repeated per parameter where R needs it) or a vector for \"given\", recorded as one number or as {values} (an object, the level given for scripts/fuzz-coverage.mjs).",
+ "seeds": [
+  1351001,
+  1351002,
+  1351003,
+  1351004,
+  1351005,
+  1351006,
+  1351007
+ ],
+ "functions": {
+  "optim": {
+   "export": "optim",
+   "factors": [
+    "gr",
+    "method",
+    "lower",
+    "upper",
+    "hessian",
+    "control.maxit",
+    "control.reltol",
+    "control.abstol",
+    "control.parscale",
+    "control.fnscale",
+    "control.ndeps",
+    "control.alpha",
+    "control.beta",
+    "control.gamma",
+    "control.type",
+    "control.lmm",
+    "control.factr",
+    "control.pgtol",
+    "control.temp",
+    "control.tmax",
+    "fn",
+    "@na",
+    "@constant",
+    "@single",
+    "@smallN",
+    "@scaleHuge",
+    "@scaleTiny",
+    "@pow2",
+    "@offset",
+    "@outlier"
+   ],
+   "custom": [
+    "gr",
+    "lower",
+    "upper",
+    "control.parscale",
+    "control.ndeps"
+   ],
+   "extra": {
+    "fn": [
+     "default",
+     "rosen",
+     "quartic",
+     "abs",
+     "flat"
+    ]
+   }
+  },
+  "optimHess": {
+   "export": "optimHess",
+   "factors": [
+    "maxit",
+    "reltol",
+    "abstol",
+    "parscale",
+    "fnscale",
+    "ndeps",
+    "alpha",
+    "beta",
+    "gamma",
+    "type",
+    "lmm",
+    "factr",
+    "pgtol",
+    "temp",
+    "tmax",
+    "gr",
+    "fn",
+    "@na",
+    "@constant",
+    "@single",
+    "@smallN",
+    "@scaleHuge",
+    "@scaleTiny",
+    "@pow2",
+    "@offset",
+    "@outlier"
+   ],
+   "extra": {
+    "gr": [
+     "default",
+     "given"
+    ],
+    "fn": [
+     "default",
+     "rosen",
+     "quartic",
+     "abs",
+     "flat"
+    ]
+   },
+   "custom": [
+    "parscale",
+    "ndeps"
+   ]
+  }
+ }
+}

@@ -1,0 +1,7 @@
+strict FALSE central  0.2266975281088121
+strict FALSE minlike  0.2266975281088121
+strict FALSE blaker   0.2266975281088121
+strict TRUE  central  0.2268620693029368
+strict TRUE  minlike  0.2268620693029368
+strict TRUE  blaker   0.2268620693029368
+exact2x2 1.7.0

@@ -1,0 +1,10 @@
+Nelder-Mead 0 : par 0 0 value 5.5 counts 0 NA conv 0 msg NULL 
+Nelder-Mead -1 : par 0 0 value 5.5 counts 0 NA conv 0 msg NULL 
+BFGS 0 : par 0.5 0.5 value 5.5 counts 0 0 conv 0 msg NULL 
+BFGS -1 : par 0.5 0.5 value 5.5 counts 0 0 conv 0 msg NULL 
+CG 0 : par 0 0 value 5.5 counts 0 0 conv 0 msg NULL 
+CG -1 : par 0 0 value 5.5 counts 0 0 conv 0 msg NULL 
+L-BFGS-B 0 : par 0.816227766016838 1.4486832980505138 value 3.3377223398316209 counts 2 2 conv 1 msg NEW_X 
+L-BFGS-B -1 : par 0.5 0.5 value 1.361752297241074e-312 counts 0 0 conv 52 msg ERROR: M .LE. 0 
+SANN 0 : par 0.5 0.5 value 5.5 counts 0 NA conv 0 msg NULL 
+SANN -1 : par 0.5 0.5 value 5.5 counts -1 NA conv 0 msg NULL 

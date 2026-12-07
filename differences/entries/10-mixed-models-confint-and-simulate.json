@@ -490,6 +490,496 @@
         "pkg:lme4",
         "topic:random"
       ]
+    },
+    {
+      "id": "D1099",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Mixed models: confint and simulate"
+        ],
+        "ja": [
+          "混合モデルの confint と simulate"
+        ]
+      },
+      "version": "1.35.1",
+      "text": {
+        "en": "- **lme4 on covariates at 1e300, 1e-300 or 1e8 + x** (`lmer`, `glmer` and the functions on their fits; 1.35.1): lme4 fails to fit (\"objective in x0 returns NA\", \"Downdated VtV is not positive definite\", \"PIRLS loop resulted in NaN value\", \"pwrssUpdate did not converge\"; at 1e300 after \"Some predictor variables are on very different scales\"), also with a random slope of x at 1e8 + x; rStats.js fits (as D0560).",
+        "ja": "- **共変量が 1e300、1e-300、または 1e8 + x のときの lme4** (`lmer`、`glmer` とそれらの当てはめに対する関数; 1.35.1): lme4 は当てはめに失敗します (\"objective in x0 returns NA\"、\"Downdated VtV is not positive definite\"、\"PIRLS loop resulted in NaN value\"、\"pwrssUpdate did not converge\"。1e300 では \"Some predictor variables are on very different scales\" の後)。x が 1e8 + x のランダム傾きでも同じです。rStats.js は当てはめます (D0560 と同じ)。"
+      },
+      "functions": [
+        "glmer",
+        "lmer"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-fails",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/fuzz1351-mixed-new.json"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-06"
+      },
+      "notes": "",
+      "tags": [
+        "area:mixed-models",
+        "pkg:lme4",
+        "topic:convergence",
+        "topic:overflow",
+        "topic:random",
+        "topic:scale"
+      ]
+    },
+    {
+      "id": "D1100",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Mixed models: confint and simulate"
+        ],
+        "ja": [
+          "混合モデルの confint と simulate"
+        ]
+      },
+      "version": "1.35.1",
+      "text": {
+        "en": "- **confint of a mixed model with a seed and a method other than boot** (`confintLmer`, `confintGlmer`; 1.35.1): lme4 passes seed on to profile or the Wald intervals, which stop (\"unused argument (seed = ...)\"); rStats.js ignores the seed there.",
+        "ja": "- **seed を指定し、方法が boot 以外の混合モデルの confint** (`confintLmer`、`confintGlmer`; 1.35.1): lme4 は seed を profile または Wald 区間に渡し、それらは停止します (\"unused argument (seed = ...)\")。rStats.js はそこでは seed を無視します。"
+      },
+      "functions": [
+        "confintGlmer",
+        "confintLmer"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-fails",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/fuzz1351-mixed-new.json"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-06"
+      },
+      "notes": "",
+      "tags": [
+        "area:mixed-models",
+        "pkg:lme4",
+        "topic:interface",
+        "topic:intervals",
+        "topic:random"
+      ]
+    },
+    {
+      "id": "D1101",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Mixed models: confint and simulate"
+        ],
+        "ja": [
+          "混合モデルの confint と simulate"
+        ]
+      },
+      "version": "1.35.1",
+      "text": {
+        "en": "- **confint of a mixed model with parm one name** (`confintLmer`, `confintGlmer`; 1.35.1): lme4 stops for every method (\"attempt to set an attribute on NULL\" for parm \"x\" or \".sig01\"), and with numbers for a glmer fit (\"subscript out of bounds\"); rStats.js gives the rows.",
+        "ja": "- **parm が 1 つの名前の混合モデルの confint** (`confintLmer`、`confintGlmer`; 1.35.1): lme4 はすべての方法で停止し (parm が \"x\" または \".sig01\" のとき \"attempt to set an attribute on NULL\")、glmer の当てはめで数値を与えたときも停止します (\"subscript out of bounds\")。rStats.js は行を返します。"
+      },
+      "functions": [
+        "confintGlmer",
+        "confintLmer"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-fails",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/fuzz1351-mixed-new.json"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-06"
+      },
+      "notes": "",
+      "tags": [
+        "area:mixed-models",
+        "pkg:lme4",
+        "topic:intervals"
+      ]
+    },
+    {
+      "id": "D1102",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Mixed models: confint and simulate"
+        ],
+        "ja": [
+          "混合モデルの confint と simulate"
+        ]
+      },
+      "version": "1.35.1",
+      "text": {
+        "en": "- **glmer on a few binary or binomial rows in groups of one or two** (`glmer` and its bootstrap refits; 1.35.1; a limitation): rStats.js's minimiser of the deviance does not finish (\"did not converge\"; a bootstrap replicate fails) where lme4 returns a fit, often on separated data.",
+        "ja": "- **1 つまたは 2 つのグループの少数の 2 値または二項の行での glmer** (`glmer` とそのブートストラップの再当てはめ; 1.35.1; 制限事項): rStats.js の逸脱度の最小化は終わりません (\"did not converge\"; ブートストラップの反復が失敗)。lme4 は当てはめを返し、しばしば分離したデータです。"
+      },
+      "functions": [
+        "glmer"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/fuzz1351-mixed-new.json"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-06"
+      },
+      "notes": "",
+      "tags": [
+        "area:mixed-models",
+        "pkg:lme4",
+        "topic:convergence",
+        "topic:random"
+      ]
+    },
+    {
+      "id": "D1103",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Mixed models: confint and simulate"
+        ],
+        "ja": [
+          "混合モデルの confint と simulate"
+        ]
+      },
+      "version": "1.35.1",
+      "text": {
+        "en": "- **The bootstrap of a binomial cbind() glmer fit with a missing row** (`bootMerGlmer`, `confintGlmer` with method boot; 1.35.1): every lme4 refit stops (\"replacement has 32 rows, data has 33\"), so bootMer gives NA and confint stops (\"*all* bootstrap runs failed!\"); rStats.js refits.",
+        "ja": "- **欠測行のある二項 cbind() の glmer の当てはめのブートストラップ** (`bootMerGlmer`、method が boot の `confintGlmer`; 1.35.1): lme4 の再当てはめはすべて停止し (\"replacement has 32 rows, data has 33\")、bootMer は NA を返し、confint は停止します (\"*all* bootstrap runs failed!\")。rStats.js は再当てはめします。"
+      },
+      "functions": [
+        "bootMerGlmer",
+        "confintGlmer"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-fails",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/check1351-emmixed-mixedprobe1.txt"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-06"
+      },
+      "notes": "",
+      "tags": [
+        "area:mixed-models",
+        "pkg:lme4",
+        "topic:intervals",
+        "topic:missing",
+        "topic:random"
+      ]
+    },
+    {
+      "id": "D1104",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Mixed models: confint and simulate"
+        ],
+        "ja": [
+          "混合モデルの confint と simulate"
+        ]
+      },
+      "version": "1.35.1",
+      "text": {
+        "en": "- **The profile of a glmer fit** (`confintGlmer` with method profile; 1.35.1): lme4 stops (\"profiling detected new, lower deviance\" where its fit had stopped short, D0542; \"Profiling over both the residual variance and fixed effects is not numerically consistent with profiling over the fixed effects only\"); rStats.js gives the limits.",
+        "ja": "- **glmer の当てはめのプロファイル** (method が profile の `confintGlmer`; 1.35.1): lme4 は停止します (当てはめが途中で止まっていた場合 (D0542) は \"profiling detected new, lower deviance\"、\"Profiling over both the residual variance and fixed effects is not numerically consistent with profiling over the fixed effects only\")。rStats.js は限界を返します。"
+      },
+      "functions": [
+        "confintGlmer"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-fails",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/fuzz1351-mixed-new.json"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-06"
+      },
+      "notes": "",
+      "tags": [
+        "area:mixed-models",
+        "pkg:lme4",
+        "topic:intervals"
+      ]
+    },
+    {
+      "id": "D1105",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Mixed models: confint and simulate"
+        ],
+        "ja": [
+          "混合モデルの confint と simulate"
+        ]
+      },
+      "version": "1.35.1",
+      "text": {
+        "en": "- **simulate and bootMer with re.form keeping the first of two random terms** (`simulateLmer`, `bootMerLmer`; 1.35.1): for y ~ A + (1 | S) + (1 | I) with re.form ~ (1 | S), lme4 draws the second term's effects with the first term's θ (0.507 for I's 2.223, so its draws are 0.228 times rStats.js's); rStats.js uses each term's own θ.",
+        "ja": "- **2 つの変量項のうち最初を残す re.form での simulate と bootMer** (`simulateLmer`、`bootMerLmer`; 1.35.1): re.form が ~ (1 | S) の y ~ A + (1 | S) + (1 | I) では、lme4 は 2 番目の項の効果を最初の項の θ で生成します (I の 2.223 に対して 0.507 なので、その乱数は rStats.js の 0.228 倍)。rStats.js は各項自身の θ を使います。"
+      },
+      "functions": [
+        "bootMerLmer",
+        "simulateLmer"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-bug",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "suspected",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/check1351-emmixed-mixedprobe1.txt"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-06"
+      },
+      "notes": "",
+      "tags": [
+        "area:mixed-models",
+        "pkg:lme4",
+        "topic:large",
+        "topic:random"
+      ]
+    },
+    {
+      "id": "D1106",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Mixed models: confint and simulate"
+        ],
+        "ja": [
+          "混合モデルの confint と simulate"
+        ]
+      },
+      "version": "1.35.1",
+      "text": {
+        "en": "- **A bootstrap refit of lmer on a few rows fitted nearly exactly** (`bootMerLmer`; 1.35.1): on 5 rows with sigma 0.026 lme4 reports a −2 log L 1.9e-6 below rStats.js's, which is the minimum of the profiled criterion (rStats.js's criterion at lme4's θ and from 1e-8 to 1e-2 is not lower).",
+        "ja": "- **ほぼ厳密に当てはまる少数の行での lmer のブートストラップの再当てはめ** (`bootMerLmer`; 1.35.1): sigma が 0.026 の 5 行で、lme4 は rStats.js より 1.9e-6 小さい −2 log L を報告します。これはプロファイル化した基準の最小値です (lme4 の θ での、および 1e-8 から 1e-2 からの rStats.js の基準は、それより低くありません)。"
+      },
+      "functions": [
+        "bootMerLmer"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-inaccurate",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/check1351-p1-emmixed-log.md"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-06"
+      },
+      "notes": "",
+      "tags": [
+        "area:mixed-models",
+        "pkg:lme4",
+        "topic:random"
+      ]
+    },
+    {
+      "id": "D1107",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Mixed models: confint and simulate"
+        ],
+        "ja": [
+          "混合モデルの confint と simulate"
+        ]
+      },
+      "version": "1.35.1",
+      "text": {
+        "en": "- **The profile intervals of a fit whose random-effect standard deviation is 0 at the estimate** (`confintLmer`, `confintGlmer` with method profile; 1.35.1): away from the estimate the minimum over that standard deviation is inside, where rStats.js finds it; lme4's limits there are not roots of the signed root of the deviance (by the likelihood itself, ζ 1.651 for 1.960 at its sigma limit, 1.905, 2.380, 1.542 and 1.584 at its intercept limits for 1.960, 2.576, 1.645 and 1.645; rStats.js's within 5e-8).",
+        "ja": "- **推定値で変量効果の標準偏差が 0 の当てはめのプロファイル区間** (method が profile の `confintLmer`、`confintGlmer`; 1.35.1): 推定値から離れると、その標準偏差についての最小値は内側にあり、rStats.js はそれを見つけます。そこでの lme4 の限界は、逸脱度の符号付き平方根の根ではありません (尤度そのものでは、sigma の限界で 1.960 に対して ζ は 1.651、切片の限界で 1.960、2.576、1.645、1.645 に対してそれぞれ 1.905、2.380、1.542、1.584。rStats.js は 5e-8 以内)。"
+      },
+      "functions": [
+        "confintGlmer",
+        "confintLmer"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-inaccurate",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/check1351-p3j-mixedprobe3.txt"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-06"
+      },
+      "notes": "",
+      "tags": [
+        "area:mixed-models",
+        "pkg:lme4",
+        "topic:intervals",
+        "topic:r-version",
+        "topic:random"
+      ]
+    },
+    {
+      "id": "D1108",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Mixed models: confint and simulate"
+        ],
+        "ja": [
+          "混合モデルの confint と simulate"
+        ]
+      },
+      "version": "1.35.1",
+      "text": {
+        "en": "- **The bootstrap of an lmer fit whose criterion decreases without bound as θ grows** (`confintLmer` with method boot; 1.35.1; as D0988): a refit has no estimate and fails in rStats.js, where lme4's refits stop at sd/sigma near 6500 with a convergence warning.",
+        "ja": "- **θ が大きくなるにつれ基準が際限なく減少する lmer の当てはめのブートストラップ** (method が boot の `confintLmer`; 1.35.1; D0988 と同じ): 再当てはめには推定値がなく、rStats.js では失敗しますが、lme4 の再当てはめは sd/sigma が 6500 付近で収束の警告つきで停止します。"
+      },
+      "functions": [
+        "confintLmer"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/fuzz1351-mixed-new.json"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-06"
+      },
+      "notes": "",
+      "tags": [
+        "area:mixed-models",
+        "pkg:lme4",
+        "topic:convergence",
+        "topic:intervals",
+        "topic:output",
+        "topic:random"
+      ]
     }
   ]
 }

@@ -2,7 +2,7 @@
   "function": "samplesizeSurvival",
   "r_version": "R version 4.6.2 (2026-10-29)",
   "packages": {"epiR":"3.0.0","exact2x2":"1.7.0","clinfun":"1.1.6","powerSurvEpi":"0.1.5"},
-  "generated": "2026-11-16T12:20:40+0000",
+  "generated": "2026-12-04T04:59:34+0000",
   "cases": [
     {"fn":"powerCT.default","args":{"nE":"200","nC":"200","pE":"0.37069999999999997","pC":"0.48899999999999999","RR":"0.69999999999999996","alpha":"0.050000000000000003"},"expected":{"value":"0.63833894252503964","warnings":[]}},
     {"fn":"powerCT.default","args":{"nE":"240","nC":"120","pE":"0.37069999999999997","pC":"0.48899999999999999","RR":"0.69999999999999996","alpha":"0.050000000000000003"},"expected":{"value":"0.5745845493969276","warnings":[]}},

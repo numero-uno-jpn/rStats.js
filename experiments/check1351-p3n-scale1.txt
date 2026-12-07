@@ -1,0 +1,88 @@
+126 pearson.test 0 NaN
+Warning message:
+In pchisq(P, n.classes - dfd - 1, lower.tail = FALSE) : NaNs produced
+Warning message:
+138 pearson.test 11.266666666666667 NaN
+In pchisq(P, n.classes - dfd - 1, lower.tail = FALSE) : NaNs produced
+Warning message:
+146 pearson.test 0 NaN
+In pchisq(P, n.classes - dfd - 1, lower.tail = FALSE) : NaNs produced
+150 pearson.test 0 NaN
+Warning message:
+In pchisq(P, n.classes - dfd - 1, lower.tail = FALSE) : NaNs produced
+Warning message:
+155 pearson.test 0.33333333333333331 NaN
+In pchisq(P, n.classes - dfd - 1, lower.tail = FALSE) : NaNs produced
+160 pearson.test 0 NaN
+Warning message:
+In pchisq(P, n.classes - dfd - 1, lower.tail = FALSE) : NaNs produced
+162 pearson.test 0 NaN
+Warning message:
+In pchisq(P, n.classes - dfd - 1, lower.tail = FALSE) : NaNs produced
+Warning message:
+170 pearson.test 0 NaN
+In pchisq(P, n.classes - dfd - 1, lower.tail = FALSE) : NaNs produced
+Warning message:
+In cvm.test(x) :31 cvm.test 1.3710952560938698 7.3700000000000004e-10
+
+  p-value is smaller than 7.37e-10, cannot be computed more accurately
+Warning message:
+35 cvm.test 2.5414466883490103 7.3700000000000004e-10
+In cvm.test(x) :
+  p-value is smaller than 7.37e-10, cannot be computed more accurately
+41 cvm.test 3.6935338037469547 7.3700000000000004e-10
+Warning message:
+In cvm.test(x) :
+  p-value is smaller than 7.37e-10, cannot be computed more accurately
+45 cvm.test 1.864405005190799 7.3700000000000004e-10
+Warning message:
+In cvm.test(x) :
+  p-value is smaller than 7.37e-10, cannot be computed more accurately
+57 cvm.test 1.3328494938402986 7.3700000000000004e-10
+Warning message:
+In cvm.test(x) :
+  p-value is smaller than 7.37e-10, cannot be computed more accurately
+58 cvm.test 2.0587354077801185 7.3700000000000004e-10
+Warning message:
+In cvm.test(x) :
+  p-value is smaller than 7.37e-10, cannot be computed more accurately
+1 ad.test 5.7278340167975728 1.0023700023050234e-14
+8 ad.test 10.242536841646 3.6999999999999998e-24
+12 ad.test 2.6603477464736187 2.0114228108594579e-07
+17 ad.test 10.089716871689831 3.6999999999999998e-24
+22 ad.test 4.1363349098366733 6.2503974176965247e-11
+188 grubbs.test 3.471692136559434 0
+208 grubbs.test 2.8452832329697975 1.1546319456101628e-13
+210 grubbs.test 4.0491081952907688 1.7711254685082167e-09
+219 grubbs.test 3.6135435876324515 0
+118 pearson.test 11.266666666666667 0.00078911298901562993
+166 pearson.test 7.1428571428571432 0.0075263151664578922
+172 pearson.test 5 0.54381311588332959
+123 pearson.test 138.85714285714286 1.7462638045301776e-27
+142 pearson.test 25.137931034482758 5.3372636003390851e-07
+180 pearson.test 94.100000000000009 4.2558810180276632e-18
+185 grubbs.test 1.8046465497144462 0.22624574101233774
+191 grubbs.test 0.24816196416309383 1
+206 grubbs.test 2.844396168003545 2.4913404672588513e-12
+6 ad.test 2.156288010717585 3.7520777540353636e-06
+14 ad.test 2.3117589254492472 1.4004274771885997e-06
+61 lillie.test 0.52537936312531341 1.0980470931865865e-12
+78 lillie.test 0.46857471536399914 1.7250846490801074e-18
+67 lillie.test 0.23051007801043905 0.51503981831372947
+71 lillie.test 0.43519338957438558 0.00021914377370723639
+72 lillie.test 0.48818496173681286 7.8093976562043924e-21
+87 lillie.test 0.47171351701562381 1.5381435622762089e-12
+128 pearson.test 23.250000000000004 8.9397762236836235e-06
+141 pearson.test 23.250000000000004 8.9397762236836235e-06
+203 grubbs.test 2.8415575347081377 2.7107205369247822e-10
+215 grubbs.test 3.4740966649211416 0
+29 ad.test 4.2608036720600033 2.9978039729513616e-11
+38 cvm.test 0.47144521625439456 2.7020925376988025e-06
+62 lillie.test 0.50799929042069647 1.5107245519113177e-07
+83 lillie.test 0.4590382750070649 1.7009864018244879e-05
+Error in if (pval > 1) pval <- 2 - pval : 
+  missing value where TRUE/FALSE needed
+Calls: one -> f -> grubbs.test
+In addition: Warning message:
+In pt(t, n - 2) : NaNs produced
+Execution halted

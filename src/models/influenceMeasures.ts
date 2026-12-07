@@ -232,7 +232,11 @@ export interface LmInfluence {
 
 function influenceOf(b: InfluenceBase): LmInfluence {
   const { s, ratio } = sigmaRatios(b);
-  return { hat: b.h, coefficients: dfbetaOf(b), names: b.coefNames, sigma: ratio.map((v) => v * s), wtRes: b.r };
+  // sigma and the weighted residuals have the units of the response: a glm fitted to the response scaled by 2^-k
+  // (gaussian on the identity link, scaledView) gave them 2^-k times R's (1.35.1 P3v, experiments/fuzz1351-tests-Binf.json:
+  // sigma 0.1702 for R's 1.3613); coefScale is that 2^k (1 for lm)
+  const u = b.coefScale;
+  return { hat: b.h, coefficients: dfbetaOf(b), names: b.coefNames, sigma: ratio.map((v) => v * s * u), wtRes: b.r.map((v) => v * u) };
 }
 
 /**

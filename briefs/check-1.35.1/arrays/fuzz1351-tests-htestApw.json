@@ -1,0 +1,162 @@
+{
+  "$comment": "The covering arrays of experiments/fuzz1351-tests-htestApw.R (1.35.1 P3n, the tests area's group A): netmeta's pairwise of arm-level data (binary: event and n; continuous: mean, sd and n) with sm and incr, on the input axes (one study, 2 to 5 studies, equal arms) and extra factors: the form of the data and edge counts (an arm without events, or with only events).",
+  "seeds": [
+    1351091,
+    1351092,
+    1351093
+  ],
+  "functions": {
+    "pairwise": {
+      "export": "pairwise",
+      "factors": [
+        "sm",
+        "incr",
+        "@constant",
+        "@single",
+        "@smallN",
+        "form",
+        "edge"
+      ],
+      "extra": {
+        "form": [
+          "default",
+          "continuous"
+        ],
+        "edge": [
+          "default",
+          "zero",
+          "all",
+          "zeroBoth"
+        ]
+      },
+      "forbidden": [
+        {
+          "levels": {
+            "form": "default",
+            "sm": "MD"
+          },
+          "reason": "MD is for continuous data (the default form is binary)"
+        },
+        {
+          "levels": {
+            "form": "continuous",
+            "sm": "OR"
+          },
+          "reason": "OR is for binary data"
+        },
+        {
+          "levels": {
+            "form": "continuous",
+            "sm": "RR"
+          },
+          "reason": "RR is for binary data"
+        },
+        {
+          "levels": {
+            "form": "continuous",
+            "sm": "RD"
+          },
+          "reason": "RD is for binary data"
+        },
+        {
+          "levels": {
+            "form": "continuous",
+            "edge": "zero"
+          },
+          "reason": "edge counts are of binary data"
+        },
+        {
+          "levels": {
+            "form": "continuous",
+            "edge": "all"
+          },
+          "reason": "edge counts are of binary data"
+        },
+        {
+          "levels": {
+            "form": "continuous",
+            "edge": "zeroBoth"
+          },
+          "reason": "edge counts are of binary data"
+        },
+        {
+          "levels": {
+            "form": "continuous",
+            "incr": "<0"
+          },
+          "reason": "incr is for binary data"
+        },
+        {
+          "levels": {
+            "form": "continuous",
+            "incr": "0"
+          },
+          "reason": "incr is for binary data"
+        },
+        {
+          "levels": {
+            "form": "continuous",
+            "incr": "(0,1)"
+          },
+          "reason": "incr is for binary data"
+        },
+        {
+          "levels": {
+            "form": "continuous",
+            "incr": ">=1"
+          },
+          "reason": "incr is for binary data"
+        },
+        {
+          "levels": {
+            "sm": "MD",
+            "incr": "<0"
+          },
+          "reason": "incr is for binary data, MD for continuous"
+        },
+        {
+          "levels": {
+            "sm": "MD",
+            "incr": "0"
+          },
+          "reason": "incr is for binary data, MD for continuous"
+        },
+        {
+          "levels": {
+            "sm": "MD",
+            "incr": "(0,1)"
+          },
+          "reason": "incr is for binary data, MD for continuous"
+        },
+        {
+          "levels": {
+            "sm": "MD",
+            "incr": ">=1"
+          },
+          "reason": "incr is for binary data, MD for continuous"
+        },
+        {
+          "levels": {
+            "sm": "MD",
+            "edge": "zero"
+          },
+          "reason": "edge counts are of binary data, MD for continuous"
+        },
+        {
+          "levels": {
+            "sm": "MD",
+            "edge": "all"
+          },
+          "reason": "edge counts are of binary data, MD for continuous"
+        },
+        {
+          "levels": {
+            "sm": "MD",
+            "edge": "zeroBoth"
+          },
+          "reason": "edge counts are of binary data, MD for continuous"
+        }
+      ]
+    }
+  }
+}

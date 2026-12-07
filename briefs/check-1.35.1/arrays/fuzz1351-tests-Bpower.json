@@ -1,0 +1,97 @@
+{
+  "$comment": "The covering arrays of experiments/fuzz1351-tests-Bpower.R (1.35.1 P3t, the tests area's group B: power): R's power.t.test, power.prop.test and power.anova.test on their options with an extra factor `solve`, the quantity left NULL (default: power; sd and sig.level passed as NULL; the others at their default level get typical values).",
+  "seeds": [
+    1351651,
+    1351652,
+    1351653,
+    1351654,
+    1351655,
+    1351656,
+    1351657
+  ],
+  "functions": {
+    "power.t.test": {
+      "export": "powerTTest",
+      "factors": [
+        "n",
+        "delta",
+        "sd",
+        "sigLevel",
+        "power",
+        "type",
+        "alternative",
+        "strict",
+        "tol",
+        "@optionsCombined",
+        "solve"
+      ],
+      "r": {
+        "sigLevel": "sig.level"
+      },
+      "extra": {
+        "solve": [
+          "default",
+          "n",
+          "delta",
+          "sd",
+          "sigLevel"
+        ]
+      }
+    },
+    "power.prop.test": {
+      "export": "powerPropTest",
+      "factors": [
+        "n",
+        "p1",
+        "p2",
+        "sigLevel",
+        "power",
+        "alternative",
+        "strict",
+        "tol",
+        "@optionsCombined",
+        "solve"
+      ],
+      "r": {
+        "sigLevel": "sig.level"
+      },
+      "extra": {
+        "solve": [
+          "default",
+          "n",
+          "p1",
+          "p2",
+          "sigLevel"
+        ]
+      }
+    },
+    "power.anova.test": {
+      "export": "powerAnovaTest",
+      "factors": [
+        "groups",
+        "n",
+        "betweenVar",
+        "withinVar",
+        "sigLevel",
+        "power",
+        "@optionsCombined",
+        "solve"
+      ],
+      "r": {
+        "sigLevel": "sig.level",
+        "betweenVar": "between.var",
+        "withinVar": "within.var"
+      },
+      "extra": {
+        "solve": [
+          "default",
+          "groups",
+          "n",
+          "betweenVar",
+          "withinVar",
+          "sigLevel"
+        ]
+      }
+    }
+  }
+}

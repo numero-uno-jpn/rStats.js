@@ -1,0 +1,172 @@
+{
+ "$comment": "The covering arrays of experiments/fuzz1351-numerics-nlm.R (1.35.1 P2d: nlm, nlminb and constrOptim of /numerics). The axes as fuzz1351-numerics-optim (on the start or the problem). Extra factor fn (the objective: quad, rosen, quartic, abs, flat); nlm: grad (the analytic gradient as R's attribute \"gradient\"). nlminb gradient and hessian given are the analytic ones, lower/upper and scale given vectors; constrOptim grad given is the analytic gradient, its constraints a box of half-width 5 about the optimum (ui, ci). The control keys are nested by the maker; nlminb's trace output is captured (R prints it). Seeds 1351004 to 1351006 added after the known differences of the first three were placed (the final check of new kinds). The vector options (lower, upper, parscale, ndeps, typsize, scale) are custom: the maker gives a level's value (repeated per parameter where R needs it) or a vector for \"given\", recorded as one number or as {values} (an object, the level given for scripts/fuzz-coverage.mjs).",
+ "seeds": [
+  1351001,
+  1351002,
+  1351003,
+  1351004,
+  1351005,
+  1351006,
+  1351007,
+  1351008,
+  1351009,
+  1351010
+ ],
+ "functions": {
+  "nlm": {
+   "export": "nlm",
+   "factors": [
+    "hessian",
+    "typsize",
+    "fscale",
+    "ndigit",
+    "gradtol",
+    "stepmax",
+    "steptol",
+    "iterlim",
+    "grad",
+    "fn",
+    "@na",
+    "@constant",
+    "@single",
+    "@smallN",
+    "@scaleHuge",
+    "@scaleTiny",
+    "@pow2",
+    "@offset",
+    "@outlier"
+   ],
+   "extra": {
+    "grad": [
+     "default",
+     "given"
+    ],
+    "fn": [
+     "default",
+     "rosen",
+     "quartic",
+     "abs",
+     "flat"
+    ]
+   },
+   "custom": [
+    "typsize"
+   ]
+  },
+  "nlminb": {
+   "export": "nlminb",
+   "factors": [
+    "gradient",
+    "hessian",
+    "scale",
+    "lower",
+    "upper",
+    "control.evalMax",
+    "control.iterMax",
+    "control.absTol",
+    "control.relTol",
+    "control.xTol",
+    "control.xfTol",
+    "control.stepMin",
+    "control.stepMax",
+    "control.singTol",
+    "control.scaleInit",
+    "control.diffG",
+    "control.trace",
+    "fn",
+    "@na",
+    "@constant",
+    "@single",
+    "@smallN",
+    "@scaleHuge",
+    "@scaleTiny",
+    "@pow2",
+    "@offset",
+    "@outlier"
+   ],
+   "custom": [
+    "gradient",
+    "hessian",
+    "scale",
+    "lower",
+    "upper"
+   ],
+   "r": {
+    "control.evalMax": "control.eval.max",
+    "control.iterMax": "control.iter.max",
+    "control.absTol": "control.abs.tol",
+    "control.relTol": "control.rel.tol",
+    "control.xTol": "control.x.tol",
+    "control.xfTol": "control.xf.tol",
+    "control.stepMin": "control.step.min",
+    "control.stepMax": "control.step.max",
+    "control.singTol": "control.sing.tol",
+    "control.scaleInit": "control.scale.init",
+    "control.diffG": "control.diff.g"
+   },
+   "extra": {
+    "fn": [
+     "default",
+     "rosen",
+     "quartic",
+     "abs",
+     "flat"
+    ]
+   }
+  },
+  "constrOptim": {
+   "export": "constrOptim",
+   "factors": [
+    "grad",
+    "mu",
+    "method",
+    "outerIterations",
+    "outerEps",
+    "hessian",
+    "control.maxit",
+    "control.reltol",
+    "control.abstol",
+    "control.parscale",
+    "control.fnscale",
+    "control.ndeps",
+    "control.alpha",
+    "control.beta",
+    "control.gamma",
+    "control.type",
+    "control.lmm",
+    "control.factr",
+    "control.pgtol",
+    "control.temp",
+    "control.tmax",
+    "fn",
+    "@na",
+    "@constant",
+    "@single",
+    "@smallN",
+    "@scaleHuge",
+    "@scaleTiny",
+    "@pow2",
+    "@offset",
+    "@outlier"
+   ],
+   "custom": [
+    "grad",
+    "control.parscale",
+    "control.ndeps"
+   ],
+   "r": {
+    "outerIterations": "outer.iterations",
+    "outerEps": "outer.eps"
+   },
+   "extra": {
+    "fn": [
+     "default",
+     "rosen",
+     "quartic",
+     "abs",
+     "flat"
+    ]
+   }
+  }
+ }
+}

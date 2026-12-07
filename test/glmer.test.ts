@@ -228,7 +228,9 @@ describe("glmer", () => {
       expect(() => fit({ REML: false })).toThrow(RangeError);
       expect(() => fit({ REML: false })).toThrow(unknown("REML"));
       expect(() => fit({ start: { par: [1] } })).toThrow(unknown("start.par"));
-      expect(() => fit({ start: [1] })).toThrow(unknown("start.0"));
+      // an array is not a nested options object (src/internal/checkOptions.ts nestedOptions, 1.35.1 P2k): glmer's own
+      // check of start's form refuses it (it was "unknown option 'start.0'" from the generated key check)
+      expect(() => fit({ start: [1] })).toThrow(new TypeError("start must be an object with theta and fixef"));
       expect(() => fit({ start: { theta: ["1"] } })).toThrow(TypeError);
     });
 

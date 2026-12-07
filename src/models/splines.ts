@@ -8,7 +8,7 @@
 // its trunc(nk + 2)-th element (so a fractional df behaves as R's), and a knot equal to a boundary knot is moved inside
 // by 1/8 of the gap to the nearest knot not on that boundary (designed probes: rest133-shove.json, 15 cases). The
 // interpolating splines: the natural cubic spline (second derivative 0 at the ends) in Taylor form at each knot
-// (npolySpline) or as B-spline coefficients on the knots reflected about the ends (nbSpline); the periodic spline on
+// (npolySpline) or as B-spline coefficients on knots beyond the ends shifted from the first and last three (nbSpline); the periodic spline on
 // knots wrapped by the period (pbSpline). backSpline inverts a monotone spline with cubic Hermite pieces (slopes
 // 1 / f') and, at the two ends, R's quadratic or linear pieces (the rule found empirically: experiments/rest133-log.md
 // 3.5, checked on designed datasets); a decreasing spline is inverted correctly here (R's result is garbage).
@@ -420,8 +420,11 @@ export function interpSpline(x: readonly number[], y: readonly number[], options
   });
   const poly: PolySpline = { kind: "npolySpline", knots: xs, coefficients };
   if (options.bSpline !== true) return poly;
-  // the B-spline form: knots reflected about the ends; coefficients from the interpolation and the natural rows
-  const t = [2 * xs[0]! - xs[3]!, 2 * xs[0]! - xs[2]!, 2 * xs[0]! - xs[1]!, ...xs, 2 * xs[n - 1]! - xs[n - 2]!, 2 * xs[n - 1]! - xs[n - 3]!, 2 * xs[n - 1]! - xs[n - 4]!];
+  // the B-spline form: R's knots beyond the ends are the first three knots shifted down by x[4] - x[1] and the last three
+  // shifted up by x[n] - x[n-3] (R's output, experiments/fuzz1351-smoothing-splines; reflecting them about the ends
+  // agreed only for equal gaps); coefficients from the interpolation and the natural rows
+  const left = xs[3]! - xs[0]!, right = xs[n - 1]! - xs[n - 4]!;
+  const t = [xs[0]! - left, xs[1]! - left, xs[2]! - left, ...xs, xs[n - 3]! + right, xs[n - 2]! + right, xs[n - 1]! + right];
   const hi = xs[n - 1]!;
   const rows = [...xs.map((u) => bsplineAll(t, 4, u, 0, hi)), bsplineAll(t, 4, xs[0]!, 2, hi), bsplineAll(t, 4, hi, 2, hi)];
   const coef = solveDense(rows, [...ys, 0, 0]);
@@ -579,7 +582,8 @@ export function predictSpline(s: SplineObject, x: readonly number[], options: { 
  * The inverse of a monotone interpolation spline, as a spline in polynomial form on the fitted values. Equivalent to
  * `splines::backSpline()` in R. The interior pieces are cubic Hermite pieces with the slopes 1 / f'; the end pieces are
  * R's quadratic or linear pieces (found from R's output). Unlike R, a decreasing spline is inverted correctly (R's
- * result is garbage).
+ * result is garbage), and a spline in polynomial form that backSpline returned is taken too (its inverse is the spline
+ * through the original points; R has no method for it).
  *
  * @example
  * ```ts

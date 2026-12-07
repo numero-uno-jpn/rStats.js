@@ -16,7 +16,7 @@
 // which keeps its relative accuracy for large df.
 
 import { dqagie } from "../integrate/quadpack.js";
-import { pnorm } from "../distributions/normal.js";
+import { pnorm1 } from "../distributions/normal.js";
 import { stirlerr } from "../special/loader.js";
 
 const LOG_2PI = Math.log(2 * Math.PI);
@@ -27,9 +27,12 @@ function phi(z: number): number {
   return Math.exp(-0.5 * z * z - 0.5 * LOG_2PI);
 }
 
+// (the scalar pnorm1, the same function as pnorm of a number without its options' check and object: those were a
+// third of the time of a two-sided p-value; 1.35.1 P3q)
+
 /** log(Phi(x)) */
 function logPhi(x: number): number {
-  return pnorm(x, { logP: true });
+  return pnorm1(x, 0, 1, true, true);
 }
 
 /**
@@ -63,11 +66,11 @@ function conditionalUpper(w: number, lambda: readonly number[], twoSided: boolea
       }
       const b = (sl[i]! * z - w) / s[i]!;
       // probability outside (b, a): Phi(b) + (1 - Phi(a))
-      const q = pnorm(b) + pnorm(a, { lowerTail: false });
+      const q = pnorm1(b, 0, 1, true, false) + pnorm1(a, 0, 1, false, false);
       if (q < 0.5) logIn += Math.log1p(-q);
       // (b, a) is narrower than the rounding of the tail probabilities when w is tiny: their difference may come out
       // below 0 (it gave NaN, and a NaN p-value: glhtDunnett two-sided at t = 1.55); it is at least 0
-      else logIn += Math.log(Math.max(0, a + b < 0 ? pnorm(a) - pnorm(b) : pnorm(b, { lowerTail: false }) - pnorm(a, { lowerTail: false })));
+      else logIn += Math.log(Math.max(0, a + b < 0 ? pnorm1(a, 0, 1, true, false) - pnorm1(b, 0, 1, true, false) : pnorm1(b, 0, 1, false, false) - pnorm1(a, 0, 1, false, false)));
     }
     return phi(z) * -Math.expm1(logIn);
   };

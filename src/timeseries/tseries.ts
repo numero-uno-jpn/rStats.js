@@ -132,7 +132,7 @@ function kpssMissing(y: readonly number[], type: "level" | "trend", lag: number)
 /**
  * The KPSS test (tseries' `kpss.test()`): the null "Level" or "Trend", truncation lag trunc(4 (n/100)^0.25) (`lshort`)
  * or trunc(12 (n/100)^0.25); p interpolated in the KPSS table (clamped to [0.01, 0.10]).
- * Equivalent to `tseries::kpss.test()` in R.
+ * Equivalent to `tseries::kpss.test()` in R. A constant series gives NaN.
  *
  * @category Time series
  */
@@ -140,7 +140,10 @@ export function kpssTest(x: readonly number[], options: { null?: "Level" | "Tren
   checkOptions(options, KPSS_TEST_KEYS, "kpssTest"); // generated: option-keys.mjs
   const y = standardise(centred(tsInput(x, "kpssTest", { missing: "allow", minLength: 2 }))); const n = y.length; const type = options.null === "Trend" ? "trend" : "level";
   const l = Math.trunc((options.lshort ?? true ? 4 : 12) * (n / 100) ** 0.25);
-  const statistic = y.some((v) => Number.isNaN(v)) ? kpssMissing(y, type, l) : kpssStatistic(y, type, l);
+  // a constant series has no variance about its level (0 / 0): NaN, as R where the residuals are exactly 0 (the rounding
+  // of the mean left residues that the standardisation made a statistic; experiments/fuzz1351-timeseries-urtest.json)
+  const observed = y.filter((v) => !Number.isNaN(v));
+  const statistic = observed.every((v) => v === observed[0]) ? NaN : y.some((v) => Number.isNaN(v)) ? kpssMissing(y, type, l) : kpssStatistic(y, type, l);
   const pValue = kpssPValue(statistic, type);
   // tseries' warning of an essentially perfect fit of the series on 1 (or 1 and t), as summary.lm's, from the series
   // as given (a constant other than 0; a line for "Trend"): the statistic is then NaN or rounding noise, so not the
@@ -246,12 +249,14 @@ export function jarqueBeraTest(x: readonly number[]): TseriesTest {
  * The Wald-Wolfowitz runs test (tseries' `runs.test()`) of a two-valued sequence: z = (R - mean) / sd with mean 1 +
  * 2 n1 n2 / n and variance 2 n1 n2 (2 n1 n2 - n) / (n^2 (n - 1)), normal p for "two.sided" (default), "less" or
  * "greater".
- * Equivalent to `tseries::runs.test()` in R.
+ * Equivalent to `tseries::runs.test()` in R. A missing value is an error, as R.
  *
  * @category Time series
  */
 export function runsTest(x: readonly (boolean | number | string)[], options: { alternative?: "two.sided" | "less" | "greater" } = {}): TseriesTest {
   checkOptions(options, RUNS_TEST_KEYS, "runsTest"); // generated: option-keys.mjs
+  // (tseries' error for missing values; experiments/fuzz1351-timeseries-urtest.json)
+  if (x.some((v) => v === null || v === undefined || (typeof v === "number" && Number.isNaN(v)))) throw new RangeError("NAs in x");
   const levels = [...new Set(x)];
   if (levels.length !== 2) throw new RangeError("runsTest: x must take exactly two values");
   const n = x.length; const n1 = x.filter((v) => v === levels[0]).length; const n2 = n - n1;
@@ -290,13 +295,19 @@ function nonlinearityResult(n: number, m: number, df: number, ssr0: number, ssr1
  * Teraesvirta's neural network test for neglected nonlinearity (tseries' `terasvirta.test()`): y_t on 1 and its lags,
  * then also on the second and third order products of the lags; Chisq = n log(SSR0 / SSR1) (n the series length) or
  * F on (df, n - lag - df) (log 14). The series is standardised when `scale` (default).
- * Equivalent to `tseries::terasvirta.test()` in R.
+ * Equivalent to `tseries::terasvirta.test()` in R. A lag below 1 is an error and a constant series gives NaN, as R.
  *
  * @category Time series
  */
 export function terasvirtaTest(x: readonly number[], options: { lag?: number; type?: "Chisq" | "F"; scale?: boolean } = {}): TseriesTest {
   checkOptions(options, TERASVIRTA_TEST_KEYS, "terasvirtaTest"); // generated: option-keys.mjs
-  let y = finite(x, "terasvirtaTest"); const lag = options.lag ?? 1; y = standardise((options.scale ?? true) ? centred(y) : y); if (options.scale ?? true) y = scaleSeries(y);
+  let y = finite(x, "terasvirtaTest"); const lag = options.lag ?? 1;
+  // (tseries' check; experiments/fuzz1351-timeseries-urtest.json)
+  if (!(lag >= 1)) throw new RangeError("minimum lag is 1");
+  // a constant series has nothing to test (0 / 0): the statistic NaN, as R (experiments/fuzz1351-timeseries-urtest.json)
+  const constant = y.every((v) => v === y[0]);
+  if (constant) y = y.map(() => 0);
+  else { y = standardise((options.scale ?? true) ? centred(y) : y); if (options.scale ?? true) y = scaleSeries(y); }
   const { resp, lags } = embedLags(y, lag); const m = resp.length;
   const prods = lags.map((r) => {
     const out: number[] = [];
@@ -305,7 +316,8 @@ export function terasvirtaTest(x: readonly number[], options: { lag?: number; ty
     return out;
   });
   const df = prods[0]!.length;
-  return reported("terasvirtaTest", nonlinearityResult(y.length, m, df, ssr(lags, resp), ssr(lags.map((r, t) => [...r, ...prods[t]!]), resp), options.type ?? "Chisq", "Teraesvirta Neural Network Test", lag));
+  const result = nonlinearityResult(y.length, m, df, ssr(lags, resp), ssr(lags.map((r, t) => [...r, ...prods[t]!]), resp), options.type ?? "Chisq", "Teraesvirta Neural Network Test", lag);
+  return reported("terasvirtaTest", constant ? { ...result, statistic: NaN, pValue: NaN } : result);
 }
 
 /**

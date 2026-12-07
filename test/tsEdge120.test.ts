@@ -165,15 +165,21 @@ describe("time series: degenerate and short series (log 107)", () => {
     expect(() => tsFilter([1, 2], [1 / 3, 1 / 3, 1 / 3])).toThrow(/longer/);
     expect(() => ar([9007])).toThrow(/at least 2/);
     expect(() => croston([0, 0, 3, 0])).toThrow(/two non-zero/);
-    expect(() => tslm([9007], { frequency: 12 })).toThrow(/at least 2/);
+    // R's error for one value is that of the season factor of a single level (1.35.1 P2k: experiments/
+    // fuzz1351-timeseries-fcstl.json, tslm with trend and season of one value at frequency 12: "contrasts can be applied
+    // only to factors with 2 or more levels"); without the season R fits the one value (the intercept)
+    expect(() => tslm([9007], { frequency: 12 })).toThrow(/2 or more levels/);
   });
   it("ets on 12 = m values: the seasonal component dropped, as R's", () => {
     const x = y0.slice(0, 12);
     expect(ets(x, { frequency: 12, model: "AAA", damped: false }).method).toBe(R2.runs.len12.ets_AAA.method);
     expect(ets(x, { frequency: 12 }).method).toBe(R2.runs.len12.ets_ZZZ.method);
   });
-  it("stlf on fewer than two periods: forecasts without a seasonal component (no NaN)", () => {
-    expect(stlf(y0.slice(0, 20), { frequency: 12, h: 3 }).mean.every(Number.isFinite)).toBe(true);
+  it("stlf on two periods or fewer: R's error (1.35.1 P2j)", () => {
+    // was: forecasts without a seasonal component. R's stlf stops there ("series is not periodic or has less than two
+    // periods": experiments/fuzz1351-timeseries-fcstl.json, frequencies 4 and 12 with up to 1.25 periods; the threshold,
+    // two periods or fewer, that of forecast's mstl: experiments/check1351-p2f-decomp-probe1.txt)
+    expect(() => stlf(y0.slice(0, 20), { frequency: 12, h: 3 })).toThrow("series is not periodic or has less than two periods");
   });
   it("ndiffs and nsdiffs: a test that fails stops the differencing (R warns and does the same)", () => {
     for (const n of [2, 3]) for (const test of ["kpss", "adf", "pp"] as const) expect(ndiffs(y0.slice(0, n), { test }), `${n} ${test}`).toBe(0);

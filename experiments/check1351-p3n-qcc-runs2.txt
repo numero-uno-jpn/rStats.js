@@ -1,0 +1,7 @@
+all : runs  
+without sizes : runs  
+without center : runs  
+without std.dev : runs  
+without newsizes : runs  
+without confidence.level : runs  
+without k : runs  

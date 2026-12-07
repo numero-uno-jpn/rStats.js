@@ -195,14 +195,14 @@
     "ja": "絶対誤差の許容値 (標準誤差の 3.5 倍)。既定は 1e-6 (qmvt と qmvnorm では 1e-5)。"
   },
   "MvtOptions.corr#summary": {
-    "hash": "22a2659845f7",
-    "en": "The correlation matrix (array of rows); give this or `sigma`.",
-    "ja": "相関行列 (行の配列)。これまたは `sigma` のどちらかを指定します。"
+    "hash": "7aafe44be9c7",
+    "en": "The correlation matrix (array of rows); give this or `sigma` (with both, `sigma` is ignored with a warning, as\nmvtnorm; with neither, the identity in pmvnorm and pmvt and the one-dimensional identity in qmvt, as mvtnorm, and\nan error in qmvnorm, as mvtnorm).",
+    "ja": "相関行列 (行の配列)。これまたは `sigma` のどちらかを指定します (両方を指定すると、mvtnorm と同じく警告つきで `sigma` は無視されます。どちらも指定しないと、pmvnorm と pmvt では単位行列、qmvt では 1 次元の単位行列で (mvtnorm と同じ)、qmvnorm ではエラーです (mvtnorm と同じ))。"
   },
   "MvtOptions.maxpts#summary": {
-    "hash": "615587d2ea23",
-    "en": "Maximum number of points per shift. Default 1e6 / 12 (about 83,000).",
-    "ja": "1 つのシフトあたりの点の最大数。既定は 1e6 / 12 (約 83,000)。"
+    "hash": "fd60fc614877",
+    "en": "Maximum number of points per shift (at least 64 are used). Default 1e6 / 12 (about 83,000).",
+    "ja": "1 つのシフトあたりの点の最大数 (少なくとも 64 が使われます)。既定は 1e6 / 12 (約 83,000)。"
   },
   "MvtOptions.sigma#summary": {
     "hash": "1d5929f0e6d1",
@@ -325,9 +325,9 @@
     "ja": "{@link qmvt} と {@link qmvnorm} のオプション。"
   },
   "QmvtOptions.tail#summary": {
-    "hash": "cf36779134c0",
-    "en": "\"both.tails\" (P(−c ≤ T ≤ c) = p, the default), \"lower.tail\" (P(T ≤ c) = p) or \"upper.tail\" (P(T ≥ c) = p).",
-    "ja": "\"both.tails\" (P(−c ≤ T ≤ c) = p、既定)、\"lower.tail\" (P(T ≤ c) = p)、または \"upper.tail\" (P(T ≥ c) = p)。"
+    "hash": "9404c0ca0126",
+    "en": "\"both.tails\" (P(−c ≤ T ≤ c) = p, the default), \"lower.tail\" (P(T ≤ c) = p) or \"upper.tail\" (P(T ≥ c) = p). At p = 0\nand 1 the ends of the support (0 or ±Infinity).",
+    "ja": "\"both.tails\" (P(−c ≤ T ≤ c) = p、既定)、\"lower.tail\" (P(T ≤ c) = p)、または \"upper.tail\" (P(T ≥ c) = p)。p = 0 と 1 では台の端 (0 または ±Infinity)。"
   },
   "QsmirnovOptions#summary": {
     "hash": "1aa9959e7b07",
@@ -1660,9 +1660,9 @@
     "ja": "⟦code1⟧"
   },
   "pmvt#@param df": {
-    "hash": "00674d80aaa7",
-    "en": "The degrees of freedom (Infinity gives the normal).",
-    "ja": "自由度 (Infinity の場合は正規分布になります)。"
+    "hash": "92c03230dc96",
+    "en": "The degrees of freedom (Infinity or 0 gives the normal, as mvtnorm).",
+    "ja": "自由度 (Infinity または 0 の場合は、mvtnorm と同じく正規分布になります)。"
   },
   "pmvt#@param lower": {
     "hash": "8f50af6e8169",
@@ -2445,9 +2445,9 @@
     "ja": "⟦code1⟧"
   },
   "qmvt#summary": {
-    "hash": "493b497e059e",
-    "en": "The equicoordinate quantile of the multivariate t: the c with P(−c ≤ T ≤ c) = p (or the one-sided versions by\n`tail`), as mvtnorm's `qmvt(p, tail, df, corr)`. With `sigma` instead of `corr`, c is common to the coordinates on\ntheir own scales (the limits ±c of every coordinate of T with scale matrix `sigma`), as mvtnorm's\n`qmvt(p, tail, df, sigma = )` (before 1.34.0 the standard deviations were ignored). Deterministic, see\n{@link pmvt}; the probabilities are computed to `abseps` (default 1e-5 here, R's 1e-3), which puts c within about\n1e-4. Equivalent to `mvtnorm::qmvt()` in R.",
-    "ja": "多変量 t 分布の等座標の分位点です: `tail` により、P(−c ≤ T ≤ c) = p となる c (または片側版) です。mvtnorm の `qmvt(p, tail, df, corr)` と同じです。`corr` の代わりに `sigma` を指定すると、c は各座標の尺度での共通の値になります (尺度行列 `sigma` を持つ T のすべての座標の限界 ±c)。mvtnorm の `qmvt(p, tail, df, sigma = )` と同じです (1.34.0 より前は標準偏差が無視されていました)。決定的です ({@link pmvt} を参照)。確率は `abseps` (ここでの既定は 1e-5、R は 1e-3) まで計算するので、c の誤差はおよそ 1e-4 以内です。R の `mvtnorm::qmvt()` と同等です。"
+    "hash": "4cc619ec98d2",
+    "en": "The equicoordinate quantile of the multivariate t: the c with P(−c ≤ T ≤ c) = p (or the one-sided versions by\n`tail`), as mvtnorm's `qmvt(p, tail, df, corr)` (df 0 or Infinity: the normal; a negative df: NaN; as mvtnorm).\nWith `sigma` instead of `corr`, c is common to the coordinates on their own scales (the limits ±c of every\ncoordinate of T with scale matrix `sigma`), as mvtnorm's\n`qmvt(p, tail, df, sigma = )` (before 1.34.0 the standard deviations were ignored). Deterministic, see\n{@link pmvt}; the probabilities are computed to `abseps` (default 1e-5 here, R's 1e-3), which puts c within about\n1e-4. Equivalent to `mvtnorm::qmvt()` in R.",
+    "ja": "多変量 t 分布の等座標の分位点です: `tail` により、P(−c ≤ T ≤ c) = p となる c (または片側版) です。mvtnorm の `qmvt(p, tail, df, corr)` と同じです (df が 0 または Infinity: 正規分布。df が負: NaN。mvtnorm と同じ)。`corr` の代わりに `sigma` を指定すると、c は各座標の尺度での共通の値になります (尺度行列 `sigma` を持つ T のすべての座標の限界 ±c)。mvtnorm の `qmvt(p, tail, df, sigma = )` と同じです (1.34.0 より前は標準偏差が無視されていました)。決定的です ({@link pmvt} を参照)。確率は `abseps` (ここでの既定は 1e-5、R は 1e-3) まで計算するので、c の誤差はおよそ 1e-4 以内です。R の `mvtnorm::qmvt()` と同等です。"
   },
   "qnbinom#@example": {
     "hash": "f2167be5edf2",
@@ -2585,14 +2585,9 @@
     "ja": "Wilcoxon の符号付き順位統計量の分布の分位点関数。R の `qsignrank(p, n, lower.tail = TRUE, log.p = FALSE)` と同等です。"
   },
   "qsmirnov(0)#@example": {
-    "hash": "f2167be5edf2",
-    "en": "⟦code1⟧",
-    "ja": "⟦code1⟧"
-  },
-  "qsmirnov(0)#@throws": {
-    "hash": "44f140d502d8",
-    "en": "RangeError for a probability outside [0, 1].",
-    "ja": "確率が [0, 1] の範囲外の場合は RangeError を投げます。"
+    "hash": "f0f4af682918",
+    "en": "⟦code1⟧\n\nA probability outside [0, 1] gives NaN, as R.",
+    "ja": "⟦code1⟧\n\n[0, 1] の外の確率は、R と同じく NaN になります。"
   },
   "qsmirnov(0)#summary": {
     "hash": "6d6c5e303c6e",
@@ -2600,14 +2595,9 @@
     "ja": "厳密な 2 標本 Smirnov 統計量の分位関数で、R の定義による {@link psmirnov} の下側確率の逆関数です。P(D < q) >= p を満たす、台の最小の値 q です。R の `qsmirnov()` と同等です。厳密です。p = 1 では台の最大値、p = 0 では最小値を返します (R では、1 で Inf、片側統計量の 0 で -1)。"
   },
   "qsmirnov(1)#@example": {
-    "hash": "f2167be5edf2",
-    "en": "⟦code1⟧",
-    "ja": "⟦code1⟧"
-  },
-  "qsmirnov(1)#@throws": {
-    "hash": "44f140d502d8",
-    "en": "RangeError for a probability outside [0, 1].",
-    "ja": "確率が [0, 1] の範囲外の場合は RangeError を投げます。"
+    "hash": "f0f4af682918",
+    "en": "⟦code1⟧\n\nA probability outside [0, 1] gives NaN, as R.",
+    "ja": "⟦code1⟧\n\n[0, 1] の外の確率は、R と同じく NaN になります。"
   },
   "qsmirnov(1)#summary": {
     "hash": "6d6c5e303c6e",

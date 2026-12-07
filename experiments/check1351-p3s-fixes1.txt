@@ -1,0 +1,6 @@
+z1 8.0829037686547606e+300 0 2.3333333333333338e+300 2.3333333333333338e+300 
+z2 -5.600350048583273e+300 0 -2.2863333333333333e+300 -2.2863333333333333e+300 
+z3 8.401680768933017e+307 0 1.0000000315133334e+308 NA 
+polychor NA 1 row with zero marginal removed | 1 column with zero marginal removed | the table has fewer than 2 rows 
+polychor1row NA the table has fewer than 2 rows 
+lbl -Inf 1 The conditional covariance matrix has zero diagonal elements 
