@@ -6,6 +6,7 @@ import { readdirSync, readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { asFactor, readDta } from "../../src/entries/io.js";
 import { tCToTc } from "../../src/io/stata-dta.js";
+// @ts-expect-error: a JavaScript module of the repository's oracles
 import { dta } from "../../oracle/io-dta.mjs";
 
 const DIR = new URL("../fixtures/io/dta/synth/", import.meta.url);
