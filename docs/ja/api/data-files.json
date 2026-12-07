@@ -39,6 +39,11 @@
     "en": "The data: one array per column, in the file's order (or the order of `colSelect`'s selection kept in the file's\norder, as haven does). Numbers, strings, and `null` for a missing value.",
     "ja": ""
   },
+  "DataFileResult.encoding#summary": {
+    "hash": "722b72cc966f",
+    "en": "The character encoding the strings were read in (TextDecoder's name: \"utf-8\", \"shift_jis\", \"windows-1252\", ...):\nthe one given, the one the file declares, or the one found for a file that declares none; null for a portable\nfile (its characters are the portable set)",
+    "ja": ""
+  },
   "DataFileResult.label#summary": {
     "hash": "58e950edbe50",
     "en": "The file's label (the data set label of SAS, the file label of SPSS); null when empty",
@@ -55,8 +60,8 @@
     "ja": ""
   },
   "DataFileResult.warnings#summary": {
-    "hash": "bc3e72da19d4",
-    "en": "Warnings about the reading (an ambiguous end of a transport file); empty when none",
+    "hash": "ecc9df76c143",
+    "en": "Warnings about the reading (an ambiguous end of a transport file, an encoding found); empty when none",
     "ja": ""
   },
   "FileBytes#summary": {
@@ -145,8 +150,8 @@
     "ja": ""
   },
   "ReadSasOptions.encoding#summary": {
-    "hash": "61691926847a",
-    "en": "The character encoding of the strings (haven's `encoding` of read_sas; read_xpt has none), a name that TextDecoder\nknows. By default the encoding a .sas7bdat file declares, else UTF-8.",
+    "hash": "4991debe0961",
+    "en": "The character encoding of the strings (haven's `encoding` of read_sas; read_xpt has none): R's and iconv's names\n(\"UTF-8\", \"CP932\", \"SJIS\", \"EUC-JP\", \"latin1\") or TextDecoder's, or `\"auto\"`: UTF-8 or Shift_JIS as the strings'\nbytes are valid in (else windows-1252). By default the encoding a .sas7bdat file declares, else (a transport file\ndeclares none) as `\"auto\"`. Not in R: the automatic choice (haven reads a transport file's Shift_JIS strings as\nbroken UTF-8).",
     "ja": ""
   },
   "ReadSavOptions#summary": {
@@ -155,8 +160,8 @@
     "ja": ""
   },
   "ReadSavOptions.encoding#summary": {
-    "hash": "ea9b04c1941e",
-    "en": "The character encoding of the strings (haven's `encoding`), a name that TextDecoder knows (\"windows-1252\",\n\"shift_jis\", ...). By default the encoding the file declares, else UTF-8.",
+    "hash": "566c16734832",
+    "en": "The character encoding of the strings (haven's `encoding`): R's and iconv's names (\"UTF-8\", \"CP932\", \"SJIS\",\n\"EUC-JP\", \"latin1\") or TextDecoder's (\"shift_jis\", \"windows-1252\", ...), or `\"auto\"`: UTF-8 or Shift_JIS as the\nstrings' bytes are valid in (else windows-1252), whatever the file declares. By default the encoding the file\ndeclares, else as `\"auto\"` (haven: windows-1252). Not in R: the automatic choice.",
     "ja": ""
   },
   "ReadSpssOptions#summary": {
