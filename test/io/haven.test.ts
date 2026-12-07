@@ -4,7 +4,7 @@
 // differences has them).
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { asFactor, readSas, readSav, readXpt, type DataFileResult, type FileVariableType } from "../../src/entries/io.js";
+import { asFactor, readPor, readSas, readSav, readXpt, type DataFileResult, type FileVariableType } from "../../src/entries/io.js";
 
 const DIR = new URL("../fixtures/io/", import.meta.url);
 
@@ -27,6 +27,9 @@ interface Case {
 }
 
 const fixture = JSON.parse(readFileSync(new URL("haven.json", DIR), "utf8")) as { haven: string; cases: Case[] };
+// the portable files that oracle/io-por.mjs wrote (haven cannot write them), read by haven's read_por
+const porFixture = JSON.parse(readFileSync(new URL("por.json", DIR), "utf8")) as { haven: string; cases: Case[] };
+fixture.cases.push(...porFixture.cases);
 const arr = <T>(x: T | T[] | null | undefined): T[] => (x === null || x === undefined ? [] : Array.isArray(x) ? x : [x]);
 const num = (s: string | null): number | null =>
   s === null ? null : s === "Inf" ? Infinity : s === "-Inf" ? -Infinity : Number(s);
@@ -59,7 +62,7 @@ const FORMAT_DIFFERENCES = new Set(["DATEAMPM", "TOD", "MONYY", "YEAR", "WORDDAT
   "WKYR", "YMDHMS", "MTIME"]);
 
 function read(c: Case): DataFileResult {
-  const bytes = readFileSync(new URL(`haven/${c.file}`, DIR));
+  const bytes = readFileSync(new URL(`${c.fn === "read_por" ? "por" : "haven"}/${c.file}`, DIR));
   const o = c.options;
   const opts: Record<string, unknown> = {};
   if ("col_select" in o) opts.colSelect = arr(o.col_select as string | string[]);
@@ -69,6 +72,7 @@ function read(c: Case): DataFileResult {
   if ("encoding" in o) opts.encoding = o.encoding;
   if (c.fn === "read_sav") return readSav(bytes, opts);
   if (c.fn === "read_xpt") return readXpt(bytes, opts);
+  if (c.fn === "read_por") return readPor(bytes, opts);
   return readSas(bytes, opts);
 }
 

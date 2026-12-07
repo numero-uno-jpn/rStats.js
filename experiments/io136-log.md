@@ -73,3 +73,11 @@ as_factor in its four modes. What the first run found, in the readers that came 
 - Kept as differences (the database of differences): .sas7bdat formats with their width (SAS's BEST12, haven's
   BEST); the SAS and SPSS formats that rStats.js reads as dates, times and date-times beyond haven's list (DATEAMPM a
   date-time, not a date; lower-case names; MONYY, YEAR, TOD, ...; SPSS QYR, MOYR, WKYR, YMDHMS, MTIME).
+
+## 4. POR (oracle/io-por.mjs, oracle/io-por.R, 2026-12-07)
+
+haven cannot write .por, so `oracle/io-por.mjs` writes five portable files from the format's records (numbers in
+base 30 from the doubles' exact values, 16 fraction digits; numeric and string variables, user-missing values of
+every kind (discrete, range, LO THRU, THRU HI), value labels, DATE/DATETIME/TIME formats, no rows, one row) and
+haven's `read_por` reads them under four option sets (16 reads). rStats.js agreed on the first run: values (the
+base-30 conversion included), labels, user-missing values, formats and as_factor.
