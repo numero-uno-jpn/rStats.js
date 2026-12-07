@@ -1,5 +1,24 @@
 # 引継ぎ: rStats.js (外部レビュー対応 2026-10-30〜11-04、1.0.0 への準備 11-04〜)
 
+## 1.37.0 (Stata `.dta` の読み込み) の範囲を決めた (2026-12-08、セッション 62)
+
+ユーザーの決定 (すべて推奨どおり)。設計は `briefs/dta-1.37.ja.md`、ROADMAP (英日) に記入。作業ブランチ `dev/dta-1.37`
+(main 33081494 から、手元だけ)。
+- 関数 `readDta` (haven の read_dta のオプション)。書き出しなし。
+- 形式 **104〜121**。113〜121 は Stata の公式の online help (`help.cgi?dta`・`dta_113`〜`dta_121`、12-08 に読めることを確認。
+  rDataIO.js では「仕様がない」と止まっていた) から書く。104〜112 は Stata の説明がないので ReadStat (MIT、固定のコミット
+  0fc1b47a) の DTA 読み込み器を読んで告知つきで移植。102・103 はエラーで止める。120・121 (Stata 18 の別名変数) は R の上位互換で
+  Stata の説明とだけ照らす。
+- 拡張欠測 .a〜.z はデータでは null、種類を metadata に (asFactor は haven と同じく水準に)。
+- %td は日付、%tc・%tC は日時、%tw〜%ty は haven と同じく数のまま。
+- 118 より前の文字コードは 1.36.0 の自動判定、haven と同じは `encoding: "windows-1252"` (readSav・readSas と同じ形)。
+
+### 次のセッション
+1. (ユーザーの承認待ち) Issue を立てる、手元の main の未 push の HANDOFF コミット 33081494 を push。
+2. 設計書の「材料」: SOURCE_REGISTER に Stata の help を登録、ReadStat の DTA 3 ファイルを固定のコミットで取得して読む。
+3. 実験 (experiments/dta137-log.md): haven・foreign で書けるファイルの照合の土台 (oracle/io-dta.R)、haven が 120 を読めるか。
+4. 低水準 src/io/stata-dta.ts → readDta → 網羅の配列 → 配線 → デモ → 公開 (1.36.0 と同じ順)。
+
 ## 1.36.0 を公開した (2026-12-07、セッション 61 の終わり)
 
 - main 11600480 (作業ブランチのツリーそのもの、commit-tree、親 29ade368)、タグ v1.36.0、`archive/io-1.36` (= dev/io-1.36 の
