@@ -1,5 +1,5 @@
 {
-  "$comment": "The factors of the combinatorial coverage of the area descriptive (written by node scripts/fuzz-coverage.mjs --write-factors; scripts/fuzz-factors.mjs has the rules). A person may correct a factor's levels (mark it \"edited\": true), the axes (\"axesEdited\": true) or the groups (\"groupsEdited\": true); those are kept.",
+  "$comment": "The factors of the combinatorial coverage of the area descriptive (written by node scripts/fuzz-coverage.mjs --write-factors; scripts/fuzz-factors.mjs has the rules). A person may correct a factor's levels (mark it \"edited\": true), the axes (\"axesEdited\": true) or the groups (\"groupsEdited\": true); those are kept. 1.35.1 P3 (experiments/fuzz1351-descriptive-*.R): largeN is out of the axes of the functions compared there (one case per function outside the arrays, briefs/check-1.35.1.ja.md section 4), the pairs of axes no sample can have together (single with smallN, ties, constant or outlier; constant with ties or outlier) are forbidden, and ppoints, whose input is a count, has no axes.",
   "functions": {
     "sum": {
       "axes": ["na","ties","constant","single","smallN","scaleHuge","scaleTiny","pow2","offset","outlier"],

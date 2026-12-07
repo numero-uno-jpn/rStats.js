@@ -1,5 +1,5 @@
 {
-  "$comment": "The factors of the combinatorial coverage of the area distributions (written by node scripts/fuzz-coverage.mjs --write-factors; scripts/fuzz-factors.mjs has the rules). A person may correct a factor's levels (mark it \"edited\": true), the axes (\"axesEdited\": true) or the groups (\"groupsEdited\": true); those are kept.",
+  "$comment": "The factors of the combinatorial coverage of the area distributions (written by node scripts/fuzz-coverage.mjs --write-factors; scripts/fuzz-factors.mjs has the rules). A person may correct a factor's levels (mark it \"edited\": true), the axes (\"axesEdited\": true) or the groups (\"groupsEdited\": true); those are kept. 1.35.1 P3: the distribution functions are elementwise in their points and parameters (or take a few numbers: the generators, the multivariate probabilities), so the input axes of samples (ties, constant, smallN, outlier, ...) do not apply: axes [] (axesEdited) for every function; the classes of the points and of the positional parameters (far tails, log tails, the edges of the support, 1e-300 and 1e300, NaN/NA/Inf, non-integers) are extra factors of the arrays (briefs/check-1.35.1/arrays/fuzz1351-distributions-*.json), covered pairwise with the options there.",
   "functions": {
     "dnorm": {
       "axes": [],
