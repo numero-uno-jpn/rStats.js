@@ -62,8 +62,13 @@ haven の read_por で読んで照合。XLSX は R の外 (Python など) で作
 - 1dcb6aa4 ReadStat の監査 (固定のコミットの 16 blob が告知どおり、独自の告知なし)。公開の条件 3 は済み。
 - 7d59f437 TypeDoc の警告 0。
 
+- a0081fd5 **日本語 (UTF-8・Shift_JIS) への完全対応** (ユーザーの要望 12-07、R の上位互換。決定: 宣言のないファイルは自動判定で
+  Shift_JIS のとき警告、R・iconv の名前 (CP932 など) を受ける、1.36.0 に入れる)。src/io/encoding.ts、encoding: "auto"、
+  結果の encoding、UTF-8 と宣言して中身が違うときの警告。haven に CP932 のバイトで書かせて encoding = "CP932" で読んだ結果と
+  照合 (oracle/io-japanese.R、test/io/japanese.test.ts)。D1378、記録の 9 節。POR は日本語を持てない形式、XLSX は UTF-8。
+
 **1.36.0 の残り (この順)**
-1. 全体の試験 (Node 22・24) を緑に、Linux (scripts/linux-test.sh) でも。
+1. 全体の試験 (Node 24 は Mac、Node 22 は この Mac に無いので Linux の Docker: scripts/linux-test.sh 22) を緑に。
 2. 日本語 API の訳 73 項目 (docs/ja/api/data-files.json)。誰が訳すかユーザーに確認。差異 DB の日本語は書いた。
 3. デモの例 (公開の時: バイト列を埋め込んだ例と R の結果、NOT_IN_DEMO_YET を空に)、README の大きさの表
    (`node scripts/size-tables.mjs`)、版上げ、CHANGELOG の日付。
