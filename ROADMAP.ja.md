@@ -29,6 +29,7 @@ SciPy (`scipy.stats`、`scipy.special`、`scipy.linalg`) は移植元のコー�
 
 ## 現状
 
+1.37.1: 長いベクトルの `mean`・`variance`・`sd`・`cov`・`cor` を 1.5〜3.8 倍速く (結果のビットは同じ)。
 1.37.0: Stata のファイルの読み込み (`readDta`、Stata 4〜19 の形式 104〜121)。Stata 自身の説明から書き、Stata の拡張欠測値とそのラベルにも対応。
 haven・foreign・試験が書いたファイルと網羅の配列で haven と照合。haven を超えて、形式 120・121、2 進の strL、`%tC` のうるう秒、古い形式の
 文字コードにも対応。1.36.0: データファイルの読み込み、新しい入口 `/io`。SAS (`.sas7bdat`・`.xpt`)・SPSS (`.sav`・`.zsav`・`.por`)・Excel (`.xlsx`) を haven と

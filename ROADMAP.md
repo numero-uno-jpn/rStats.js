@@ -29,6 +29,7 @@ against R and are not a priority.
 
 ## Status
 
+1.37.1: `mean`, `variance`, `sd`, `cov` and `cor` 1.5 to 3.8 times faster on long vectors, with the same bits.
 1.37.0: reading Stata files (`readDta`, the formats 104 to 121 of Stata 4 to 19) from Stata's own documentation, with Stata's
 extended missing values and their labels, compared with haven on files that haven, foreign and the tests wrote and on
 covering arrays; beyond haven, the formats 120 and 121, binary strLs, `%tC`'s leap seconds and the encodings of the old
