@@ -22,8 +22,210 @@
 // 4. In the ordinary range the results are those of the unscaled formulas (scaling by a power of 2 changes no bit).
 //    See centered, groupMoments, pairedDifferences, standardize and scaleToUnit.
 
-import { ddAdd, ddDivNum, ddMul, ddSub, type DD } from "../special/dd.js";
+import { ddAdd, ddDivNum, ddMul, ddSub, prodErrScaled, SPLITTER, type DD } from "../special/dd.js";
 import { isDoubleDouble } from "../special/dd.js";
+
+/** Values read by the sums: an array, or the Float64Array of scaled values that a centering makes (1.37.1) */
+export type Values = readonly number[] | Float64Array;
+
+// ---- double-double steps on scalars (1.37.1) ----
+// The loops over long vectors (the mean's correction, the deviations, the sums of products) ran ddAdd, ddSub and ddMul
+// on [hi, lo] arrays, three new arrays per value: 30 to 80 times the time of a plain sum on a million values. These are
+// the same operations in the same order (so the same bits: test/summaryBits.test.ts) on numbers, the result in rHi and
+// rLo. `on` is isDoubleDouble(), read once per loop.
+let rHi = 0;
+let rLo = 0;
+
+/** ddAdd([a0, a1], [b0, b1]) into rHi, rLo */
+function addS(a0: number, a1: number, b0: number, b1: number, on: boolean): void {
+  if (!on) {
+    rHi = a0 + b0;
+    rLo = 0;
+    return;
+  }
+  const s1 = a0 + b0;
+  if (!Number.isFinite(s1)) {
+    rHi = s1;
+    rLo = 0;
+    return;
+  }
+  const bb2 = s1 - a0;
+  const e3 = a0 - (s1 - bb2) + (b0 - bb2);
+  const s4 = a1 + b1;
+  const bb5 = s4 - a1;
+  const e6 = a1 - (s4 - bb5) + (b1 - bb5);
+  const u7 = e3 + s4;
+  const s8 = s1 + u7;
+  const e9 = u7 - (s8 - s1);
+  const w10 = e9 + e6;
+  const s11 = s8 + w10;
+  rHi = s11;
+  rLo = w10 - (s11 - s8);
+}
+
+/** ddSub([a0, a1], [b0, b1]) into rHi, rLo */
+function subS(a0: number, a1: number, b0: number, b1: number, on: boolean): void {
+  if (!on) {
+    rHi = a0 - b0;
+    rLo = 0;
+    return;
+  }
+  const n1 = -b0;
+  const n2 = -b1;
+  const s3 = a0 + n1;
+  if (!Number.isFinite(s3)) {
+    rHi = s3;
+    rLo = 0;
+    return;
+  }
+  const bb4 = s3 - a0;
+  const e5 = a0 - (s3 - bb4) + (n1 - bb4);
+  const s6 = a1 + n2;
+  const bb7 = s6 - a1;
+  const e8 = a1 - (s6 - bb7) + (n2 - bb7);
+  const u9 = e5 + s6;
+  const s10 = s3 + u9;
+  const e11 = u9 - (s10 - s3);
+  const w12 = e11 + e8;
+  const s13 = s10 + w12;
+  rHi = s13;
+  rLo = w12 - (s13 - s10);
+}
+
+/** ddMul([a0, a1], [b0, b1]) into rHi, rLo */
+function mulS(a0: number, a1: number, b0: number, b1: number, on: boolean): void {
+  if (!on) {
+    rHi = a0 * b0;
+    rLo = 0;
+    return;
+  }
+  const p1 = a0 * b0;
+  if (!Number.isFinite(p1)) {
+    rHi = p1;
+    rLo = 0;
+    return;
+  }
+  const t2 = SPLITTER * a0;
+  const ah3 = t2 - (t2 - a0);
+  const al4 = a0 - ah3;
+  const t5 = SPLITTER * b0;
+  const bh6 = t5 - (t5 - b0);
+  const bl7 = b0 - bh6;
+  let e8 = ah3 * bh6 - p1 + ah3 * bl7 + al4 * bh6 + al4 * bl7;
+  if (!Number.isFinite(e8) && Number.isFinite(p1)) e8 = prodErrScaled(a0, b0);
+  const u9 = e8 + (a0 * b1 + a1 * b0);
+  const s10 = p1 + u9;
+  rHi = s10;
+  rLo = u9 - (s10 - p1);
+}
+
+/**
+ * ddSub([v, 0], [m0, m1]) into rHi, rLo, with s6 = 0 + -m1 and e8 = the error term of that sum (+0) computed once for
+ * all v (they do not depend on v): the steps of subS(v, 0, m0, m1, true) that do
+ */
+function subFromS(v: number, m0: number, s6: number, e8: number): void {
+  const n1 = -m0;
+  const s3 = v + n1;
+  if (!Number.isFinite(s3)) {
+    rHi = s3;
+    rLo = 0;
+    return;
+  }
+  const bb4 = s3 - v;
+  const e5 = v - (s3 - bb4) + (n1 - bb4);
+  const u9 = e5 + s6;
+  const s10 = s3 + u9;
+  const e11 = u9 - (s10 - s3);
+  const w12 = e11 + e8;
+  const s13 = s10 + w12;
+  rHi = s13;
+  rLo = w12 - (s13 - s10);
+}
+
+/** The terms s6 and e8 of ddSub([v, 0], [m0, m1]) that depend on m1 alone (subS's steps with a1 = 0) */
+function subFromTerms(m1: number): [number, number] {
+  const n2 = -m1;
+  const s6 = 0 + n2;
+  const bb7 = s6 - 0;
+  const e8 = 0 - (s6 - bb7) + (n2 - bb7);
+  return [s6, e8];
+}
+
+/** Whether every value is finite (a plain loop: every() with a callback is slow on long vectors) */
+function allFinite(x: Values): boolean {
+  for (let i = 0; i < x.length; i++) if (!Number.isFinite(x[i])) return false;
+  return true;
+}
+
+/** The deviations of a centering as two arrays (high and low parts of the double-double values) */
+interface Deviations {
+  hi: Float64Array;
+  lo: Float64Array;
+}
+
+/** sum a[i] b[i] in double-double over deviations held as arrays (crossSum's steps) */
+function crossSumParts(a: Deviations, b: Deviations): DD {
+  const on = isDoubleDouble();
+  const { hi: ah, lo: al } = a;
+  const { hi: bh, lo: bl } = b;
+  let s0 = 0;
+  let s1 = 0;
+  if (!on) {
+    for (let i = 0; i < ah.length; i++) {
+      mulS(ah[i]!, al[i]!, bh[i]!, bl[i]!, on);
+      addS(s0, s1, rHi, rLo, on);
+      s0 = rHi;
+      s1 = rLo;
+    }
+    return [s0, s1];
+  }
+  // mulS and addS written out with local variables (the same operations)
+  for (let i = 0; i < ah.length; i++) {
+    const x0 = ah[i]!;
+    const x1 = al[i]!;
+    const y0 = bh[i]!;
+    const y1 = bl[i]!;
+    {
+      let mh: number;
+      let ml: number;
+      const mp1 = x0 * y0;
+      if (!Number.isFinite(mp1)) {
+        mh = mp1;
+        ml = 0;
+      } else {
+        const mt2 = SPLITTER * x0;
+        const mah = mt2 - (mt2 - x0);
+        const mal = x0 - mah;
+        const mt5 = SPLITTER * y0;
+        const mbh = mt5 - (mt5 - y0);
+        const mbl = y0 - mbh;
+        let me8 = mah * mbh - mp1 + mah * mbl + mal * mbh + mal * mbl;
+        if (!Number.isFinite(me8) && Number.isFinite(mp1)) me8 = prodErrScaled(x0, y0);
+        const mu9 = me8 + (x0 * y1 + x1 * y0);
+        mh = mp1 + mu9;
+        ml = mu9 - (mh - mp1);
+      }
+      const ms1 = s0 + mh;
+      if (!Number.isFinite(ms1)) {
+        s0 = ms1;
+        s1 = 0;
+      } else {
+        const mbb2 = ms1 - s0;
+        const me3 = s0 - (ms1 - mbb2) + (mh - mbb2);
+        const ms4 = s1 + ml;
+        const mbb5 = ms4 - s1;
+        const me6 = s1 - (ms4 - mbb5) + (ml - mbb5);
+        const mu7 = me3 + ms4;
+        const ms8 = ms1 + mu7;
+        const me9 = mu7 - (ms8 - ms1);
+        const mw10 = me9 + me6;
+        s0 = ms8 + mw10;
+        s1 = mw10 - (s0 - ms8);
+      }
+    }
+  }
+  return [s0, s1];
+}
 import { roundScaled, splitDouble } from "../linalg/dot.js";
 
 /**
@@ -94,17 +296,17 @@ export function ldexpWide(v: number, k: number): number {
 }
 
 /** Sum of values that are not all finite, as in double arithmetic (NaN propagates, Inf and -Inf give NaN) */
-function nonFiniteSum(x: readonly number[]): number {
+function nonFiniteSum(x: Values): number {
   let s = 0;
   for (const v of x) if (!Number.isFinite(v)) s += v;
   return s;
 }
 
 /** Mean as double-double. x contains no NaN and has length >= 1 */
-export function meanDD(x: readonly number[]): DD {
+export function meanDD(x: Values): DD {
   const n = x.length;
   // With Inf present the double-double sum becomes NaN; the mean is the (infinite or NaN) sum divided by n
-  if (!x.every(Number.isFinite)) return [nonFiniteSum(x) / n, 0];
+  if (!allFinite(x)) return [nonFiniteSum(x) / n, 0];
   if (!isDoubleDouble()) {
     const acc = wideSum();
     for (const v of x) wideSumAdd(acc, v, n);
@@ -120,10 +322,10 @@ export function meanDD(x: readonly number[]): DD {
 }
 
 /** The mean of values whose sum overflows a double: the mean of the values scaled by a power of 2, scaled back */
-function scaledMean(x: readonly number[]): DD {
+function scaledMean(x: Values): DD {
   const k = overflowShift(x.length);
   const f = 2 ** -k;
-  const m = meanDD(x.map((v) => v * f));
+  const m = meanDD(Array.from(x, (v) => v * f));
   return [ldexp(m[0], k), ldexp(m[1], k)];
 }
 
@@ -148,7 +350,7 @@ function mayMissMean(b: { hi: number; lo: number; shift: number; lost: number },
  * The mean of finite values from their exact sum (integers times 2^-1074 in BigInt): the quotient by n to 128 bits
  * beyond its leading bit, with a sticky bit for a remainder, rounded once for the high part and once more for the low
  */
-function exactMean(x: readonly number[]): DD {
+function exactMean(x: Values): DD {
   let low = Infinity;
   const parts: [bigint, number][] = [];
   for (const v of x) {
@@ -176,12 +378,65 @@ function exactMean(x: readonly number[]): DD {
 }
 
 /** The double-double mean from the double-double sum s of x (finite, not overflowing): s / n corrected by the deviations */
-function meanFromSum(x: readonly number[], s: DD): DD {
+function meanFromSum(x: Values, s: DD): DD {
   const n = x.length;
   const m = ddDivNum(s, n);
   if (!Number.isFinite(m[0])) return [s[0] / n, 0];
-  let t: DD = [0, 0];
-  for (const v of x) t = ddAdd(t, ddSub([v, 0], m));
+  // t = sum of ddSub([v, 0], m) by ddAdd, on scalars
+  const on = isDoubleDouble();
+  const m0 = m[0];
+  const m1 = m[1];
+  const [s6, e8] = subFromTerms(m1);
+  let t0 = 0;
+  let t1 = 0;
+  if (on) {
+    // subFromS and addS written out with local variables (the same operations: no store to rHi, rLo per value)
+    const n1 = -m0;
+    for (let i = 0; i < n; i++) {
+      const v = x[i]!;
+      let d0: number;
+      let d1: number;
+      const s3 = v + n1;
+      if (!Number.isFinite(s3)) {
+        d0 = s3;
+        d1 = 0;
+      } else {
+        const bb4 = s3 - v;
+        const e5 = v - (s3 - bb4) + (n1 - bb4);
+        const u9 = e5 + s6;
+        const s10 = s3 + u9;
+        const e11 = u9 - (s10 - s3);
+        const w12 = e11 + e8;
+        d0 = s10 + w12;
+        d1 = w12 - (d0 - s10);
+      }
+      const a1 = t0 + d0;
+      if (!Number.isFinite(a1)) {
+        t0 = a1;
+        t1 = 0;
+        continue;
+      }
+      const bb2 = a1 - t0;
+      const e3 = t0 - (a1 - bb2) + (d0 - bb2);
+      const s4 = t1 + d1;
+      const bb5 = s4 - t1;
+      const e6 = t1 - (s4 - bb5) + (d1 - bb5);
+      const u7 = e3 + s4;
+      const s8 = a1 + u7;
+      const e9 = u7 - (s8 - a1);
+      const w10 = e9 + e6;
+      t0 = s8 + w10;
+      t1 = w10 - (t0 - s8);
+    }
+  } else {
+    for (let i = 0; i < n; i++) {
+      subS(x[i]!, 0, m0, m1, on);
+      addS(t0, t1, rHi, rLo, on);
+      t0 = rHi;
+      t1 = rLo;
+    }
+  }
+  const t: DD = [t0, t1];
   // A deviation v - m beyond the double range (values near both ends of it) leaves the correction infinite: m, the
   // double-double quotient of the exact sum, is kept
   if (!Number.isFinite(t[0])) return m;
@@ -206,19 +461,19 @@ export function variance(x: readonly number[]): number {
 export function standardDeviation(x: readonly number[]): number {
   const n = x.length;
   if (n < 2) return NaN;
-  const c = centered(x);
+  const c = center(x);
   if (c === undefined) return NaN;
-  return ldexp(Math.sqrt(ddDivNum(crossSum(c.d, c.d), n - 1)[0]), c.k);
+  return ldexp(Math.sqrt(ddDivNum(sumProducts(c, c), n - 1)[0]), c.k);
 }
 
 /** Unbiased covariance. x and y have the same length and contain no NaN */
 export function covariance(x: readonly number[], y: readonly number[]): number {
   const n = x.length;
   if (n < 2) return NaN;
-  const cx = centered(x);
-  const cy = x === y ? cx : centered(y);
+  const cx = center(x);
+  const cy = x === y ? cx : center(y);
   if (cx === undefined || cy === undefined) return NaN;
-  const s = crossSum(cx.d, cy.d);
+  const s = sumProducts(cx, cy);
   // Scaled back by 2^(kx + ky) at once: by 2^kx first could overflow (or underflow) where 2^ky would bring it back,
   // and cov(x, y) would then differ from cov(y, x)
   return ldexp(ddDivNum(s, n - 1)[0], cx.k + cy.k);
@@ -231,23 +486,521 @@ function unitExponent(groups: readonly (readonly number[])[]): number {
   return m === 0 ? 0 : Math.floor(Math.log2(m));
 }
 
-/** sum a[i] b[i] in double-double */
-function crossSum(a: readonly DD[], b: readonly DD[]): DD {
-  let s: DD = [0, 0];
-  for (let i = 0; i < a.length; i++) s = ddAdd(s, ddMul(a[i]!, b[i]!));
-  return s;
-}
 
 /**
  * The deviations from the mean of x scaled by 2^-k (the scaling first, see the rules above), in double-double, with k
  * and the scaled mean. undefined when x has an infinite value (the mean is not finite)
  */
 export function centered(x: readonly number[]): { d: DD[]; k: number; mean: DD } | undefined {
-  if (!x.every(Number.isFinite)) return undefined;
+  const c = centeredParts(x);
+  if (c === undefined) return undefined;
+  return { d: Array.from(c.hi, (h, i): DD => [h, c.lo[i]!]), k: c.k, mean: c.mean };
+}
+
+/**
+ * The scaling and the mean of a centering ({@link centered}) without the deviations: the values scaled by 2^-k (as a
+ * Float64Array when k != 0), the double-double mean, and the terms of ddSub([v, 0], mean) that do not depend on v
+ * (n1 = -mean[0], s6 and e8 of subFromTerms). undefined when x has an infinite value
+ */
+export interface Center {
+  xs: Values;
+  k: number;
+  mean: DD;
+  n1: number;
+  s6: number;
+  e8: number;
+}
+
+export function center(x: readonly number[]): Center | undefined {
+  if (!allFinite(x)) return undefined;
   const k = unitExponent([x]);
-  const xs = k === 0 ? x : x.map((v) => ldexp(v, -k));
+  let xs: Values = x;
+  if (k !== 0) {
+    const t = new Float64Array(x.length);
+    for (let i = 0; i < x.length; i++) t[i] = ldexp(x[i]!, -k);
+    xs = t;
+  }
   const mean = meanDD(xs);
-  return { d: xs.map((v) => ddSub([v, 0], mean)), k, mean };
+  const [s6, e8] = subFromTerms(mean[1]);
+  return { xs, k, mean, n1: -mean[0], s6, e8 };
+}
+
+/** {@link centered} with the deviations as two arrays (no array per value) */
+export function centeredParts(x: readonly number[]): (Deviations & { k: number; mean: DD }) | undefined {
+  const c = center(x);
+  if (c === undefined) return undefined;
+  const { xs, mean } = c;
+  const on = isDoubleDouble();
+  const n = xs.length;
+  const hi = new Float64Array(n);
+  const lo = new Float64Array(n);
+  for (let i = 0; i < n; i++) {
+    if (on) subFromS(xs[i]!, mean[0], c.s6, c.e8);
+    else subS(xs[i]!, 0, mean[0], mean[1], on);
+    hi[i] = rHi;
+    lo[i] = rLo;
+  }
+  return { hi, lo, k: c.k, mean };
+}
+
+/**
+ * sum dx[i] dy[i] in double-double over two centerings, the deviations formed in the loop (crossSum's steps on the
+ * deviations of centered, without storing them); cx === cy for the sum of squares
+ */
+export function sumProducts(cx: Center, cy: Center | undefined): DD {
+  if (cy === undefined) return sumProducts(cx, cx);
+  if (!isDoubleDouble()) {
+    const a = centeredOf(cx);
+    return crossSumParts(a, cx === cy ? a : centeredOf(cy));
+  }
+  const xs = cx.xs;
+  const ys = cy.xs;
+  let s0 = 0;
+  let s1 = 0;
+  const same = cx === cy;
+  for (let i = 0; i < xs.length; i++) {
+    const xv = xs[i]!;
+    let dx0: number;
+      let dx1: number;
+      {
+        const xs3 = xv + cx.n1;
+        if (!Number.isFinite(xs3)) {
+          dx0 = xs3;
+          dx1 = 0;
+        } else {
+          const xbb4 = xs3 - xv;
+          const xe5 = xv - (xs3 - xbb4) + (cx.n1 - xbb4);
+          const xu9 = xe5 + cx.s6;
+          const xs10 = xs3 + xu9;
+          const xe11 = xu9 - (xs10 - xs3);
+          const xw12 = xe11 + cx.e8;
+          dx0 = xs10 + xw12;
+          dx1 = xw12 - (dx0 - xs10);
+        }
+      }
+    if (same) {
+      {
+        let mh: number;
+        let ml: number;
+        const mp1 = dx0 * dx0;
+        if (!Number.isFinite(mp1)) {
+          mh = mp1;
+          ml = 0;
+        } else {
+          const mt2 = SPLITTER * dx0;
+          const mah = mt2 - (mt2 - dx0);
+          const mal = dx0 - mah;
+          const mt5 = SPLITTER * dx0;
+          const mbh = mt5 - (mt5 - dx0);
+          const mbl = dx0 - mbh;
+          let me8 = mah * mbh - mp1 + mah * mbl + mal * mbh + mal * mbl;
+          if (!Number.isFinite(me8) && Number.isFinite(mp1)) me8 = prodErrScaled(dx0, dx0);
+          const mu9 = me8 + (dx0 * dx1 + dx1 * dx0);
+          mh = mp1 + mu9;
+          ml = mu9 - (mh - mp1);
+        }
+        const ms1 = s0 + mh;
+        if (!Number.isFinite(ms1)) {
+          s0 = ms1;
+          s1 = 0;
+        } else {
+          const mbb2 = ms1 - s0;
+          const me3 = s0 - (ms1 - mbb2) + (mh - mbb2);
+          const ms4 = s1 + ml;
+          const mbb5 = ms4 - s1;
+          const me6 = s1 - (ms4 - mbb5) + (ml - mbb5);
+          const mu7 = me3 + ms4;
+          const ms8 = ms1 + mu7;
+          const me9 = mu7 - (ms8 - ms1);
+          const mw10 = me9 + me6;
+          s0 = ms8 + mw10;
+          s1 = mw10 - (s0 - ms8);
+        }
+      }
+    } else {
+      const yv = ys[i]!;
+      let dy0: number;
+      let dy1: number;
+      {
+        const ys3 = yv + cy.n1;
+        if (!Number.isFinite(ys3)) {
+          dy0 = ys3;
+          dy1 = 0;
+        } else {
+          const ybb4 = ys3 - yv;
+          const ye5 = yv - (ys3 - ybb4) + (cy.n1 - ybb4);
+          const yu9 = ye5 + cy.s6;
+          const ys10 = ys3 + yu9;
+          const ye11 = yu9 - (ys10 - ys3);
+          const yw12 = ye11 + cy.e8;
+          dy0 = ys10 + yw12;
+          dy1 = yw12 - (dy0 - ys10);
+        }
+      }
+      {
+        let mh: number;
+        let ml: number;
+        const mp1 = dx0 * dy0;
+        if (!Number.isFinite(mp1)) {
+          mh = mp1;
+          ml = 0;
+        } else {
+          const mt2 = SPLITTER * dx0;
+          const mah = mt2 - (mt2 - dx0);
+          const mal = dx0 - mah;
+          const mt5 = SPLITTER * dy0;
+          const mbh = mt5 - (mt5 - dy0);
+          const mbl = dy0 - mbh;
+          let me8 = mah * mbh - mp1 + mah * mbl + mal * mbh + mal * mbl;
+          if (!Number.isFinite(me8) && Number.isFinite(mp1)) me8 = prodErrScaled(dx0, dy0);
+          const mu9 = me8 + (dx0 * dy1 + dx1 * dy0);
+          mh = mp1 + mu9;
+          ml = mu9 - (mh - mp1);
+        }
+        const ms1 = s0 + mh;
+        if (!Number.isFinite(ms1)) {
+          s0 = ms1;
+          s1 = 0;
+        } else {
+          const mbb2 = ms1 - s0;
+          const me3 = s0 - (ms1 - mbb2) + (mh - mbb2);
+          const ms4 = s1 + ml;
+          const mbb5 = ms4 - s1;
+          const me6 = s1 - (ms4 - mbb5) + (ml - mbb5);
+          const mu7 = me3 + ms4;
+          const ms8 = ms1 + mu7;
+          const me9 = mu7 - (ms8 - ms1);
+          const mw10 = me9 + me6;
+          s0 = ms8 + mw10;
+          s1 = mw10 - (s0 - ms8);
+        }
+      }
+    }
+  }
+  return [s0, s1];
+}
+
+/** The deviations of a centering as arrays (subS's steps; for the double-precision mode) */
+function centeredOf(c: Center): Deviations {
+  const n = c.xs.length;
+  const hi = new Float64Array(n);
+  const lo = new Float64Array(n);
+  for (let i = 0; i < n; i++) {
+    subS(c.xs[i]!, 0, c.mean[0], c.mean[1], false);
+    hi[i] = rHi;
+    lo[i] = rLo;
+  }
+  return { hi, lo };
+}
+
+/**
+ * The sums of products sxy, sxx, syy of two centerings in double-double (pearsonDD's loop), the deviations formed in
+ * the loop
+ */
+export function sumProducts3(cx: Center, cy: Center): [DD, DD, DD] {
+  if (!isDoubleDouble()) return crossSums3(centeredOf(cx), centeredOf(cy));
+  const xs = cx.xs;
+  const ys = cy.xs;
+  let a0 = 0, a1 = 0, b0 = 0, b1 = 0, c0 = 0, c1 = 0;
+  for (let i = 0; i < xs.length; i++) {
+    const xv = xs[i]!;
+    const yv = ys[i]!;
+    let xh: number;
+      let xl: number;
+      {
+        const xs3 = xv + cx.n1;
+        if (!Number.isFinite(xs3)) {
+          xh = xs3;
+          xl = 0;
+        } else {
+          const xbb4 = xs3 - xv;
+          const xe5 = xv - (xs3 - xbb4) + (cx.n1 - xbb4);
+          const xu9 = xe5 + cx.s6;
+          const xs10 = xs3 + xu9;
+          const xe11 = xu9 - (xs10 - xs3);
+          const xw12 = xe11 + cx.e8;
+          xh = xs10 + xw12;
+          xl = xw12 - (xh - xs10);
+        }
+      }
+    let yh: number;
+      let yl: number;
+      {
+        const ys3 = yv + cy.n1;
+        if (!Number.isFinite(ys3)) {
+          yh = ys3;
+          yl = 0;
+        } else {
+          const ybb4 = ys3 - yv;
+          const ye5 = yv - (ys3 - ybb4) + (cy.n1 - ybb4);
+          const yu9 = ye5 + cy.s6;
+          const ys10 = ys3 + yu9;
+          const ye11 = yu9 - (ys10 - ys3);
+          const yw12 = ye11 + cy.e8;
+          yh = ys10 + yw12;
+          yl = yw12 - (yh - ys10);
+        }
+      }
+    {
+        let ph: number;
+        let pl: number;
+        const pp1 = xh * yh;
+        if (!Number.isFinite(pp1)) {
+          ph = pp1;
+          pl = 0;
+        } else {
+          const pt2 = SPLITTER * xh;
+          const pah = pt2 - (pt2 - xh);
+          const pal = xh - pah;
+          const pt5 = SPLITTER * yh;
+          const pbh = pt5 - (pt5 - yh);
+          const pbl = yh - pbh;
+          let pe8 = pah * pbh - pp1 + pah * pbl + pal * pbh + pal * pbl;
+          if (!Number.isFinite(pe8) && Number.isFinite(pp1)) pe8 = prodErrScaled(xh, yh);
+          const pu9 = pe8 + (xh * yl + xl * yh);
+          ph = pp1 + pu9;
+          pl = pu9 - (ph - pp1);
+        }
+        const ps1 = a0 + ph;
+        if (!Number.isFinite(ps1)) {
+          a0 = ps1;
+          a1 = 0;
+        } else {
+          const pbb2 = ps1 - a0;
+          const pe3 = a0 - (ps1 - pbb2) + (ph - pbb2);
+          const ps4 = a1 + pl;
+          const pbb5 = ps4 - a1;
+          const pe6 = a1 - (ps4 - pbb5) + (pl - pbb5);
+          const pu7 = pe3 + ps4;
+          const ps8 = ps1 + pu7;
+          const pe9 = pu7 - (ps8 - ps1);
+          const pw10 = pe9 + pe6;
+          a0 = ps8 + pw10;
+          a1 = pw10 - (a0 - ps8);
+        }
+      }
+    {
+        let qh: number;
+        let ql: number;
+        const qp1 = xh * xh;
+        if (!Number.isFinite(qp1)) {
+          qh = qp1;
+          ql = 0;
+        } else {
+          const qt2 = SPLITTER * xh;
+          const qah = qt2 - (qt2 - xh);
+          const qal = xh - qah;
+          const qt5 = SPLITTER * xh;
+          const qbh = qt5 - (qt5 - xh);
+          const qbl = xh - qbh;
+          let qe8 = qah * qbh - qp1 + qah * qbl + qal * qbh + qal * qbl;
+          if (!Number.isFinite(qe8) && Number.isFinite(qp1)) qe8 = prodErrScaled(xh, xh);
+          const qu9 = qe8 + (xh * xl + xl * xh);
+          qh = qp1 + qu9;
+          ql = qu9 - (qh - qp1);
+        }
+        const qs1 = b0 + qh;
+        if (!Number.isFinite(qs1)) {
+          b0 = qs1;
+          b1 = 0;
+        } else {
+          const qbb2 = qs1 - b0;
+          const qe3 = b0 - (qs1 - qbb2) + (qh - qbb2);
+          const qs4 = b1 + ql;
+          const qbb5 = qs4 - b1;
+          const qe6 = b1 - (qs4 - qbb5) + (ql - qbb5);
+          const qu7 = qe3 + qs4;
+          const qs8 = qs1 + qu7;
+          const qe9 = qu7 - (qs8 - qs1);
+          const qw10 = qe9 + qe6;
+          b0 = qs8 + qw10;
+          b1 = qw10 - (b0 - qs8);
+        }
+      }
+    {
+        let rh: number;
+        let rl: number;
+        const rp1 = yh * yh;
+        if (!Number.isFinite(rp1)) {
+          rh = rp1;
+          rl = 0;
+        } else {
+          const rt2 = SPLITTER * yh;
+          const rah = rt2 - (rt2 - yh);
+          const ral = yh - rah;
+          const rt5 = SPLITTER * yh;
+          const rbh = rt5 - (rt5 - yh);
+          const rbl = yh - rbh;
+          let re8 = rah * rbh - rp1 + rah * rbl + ral * rbh + ral * rbl;
+          if (!Number.isFinite(re8) && Number.isFinite(rp1)) re8 = prodErrScaled(yh, yh);
+          const ru9 = re8 + (yh * yl + yl * yh);
+          rh = rp1 + ru9;
+          rl = ru9 - (rh - rp1);
+        }
+        const rs1 = c0 + rh;
+        if (!Number.isFinite(rs1)) {
+          c0 = rs1;
+          c1 = 0;
+        } else {
+          const rbb2 = rs1 - c0;
+          const re3 = c0 - (rs1 - rbb2) + (rh - rbb2);
+          const rs4 = c1 + rl;
+          const rbb5 = rs4 - c1;
+          const re6 = c1 - (rs4 - rbb5) + (rl - rbb5);
+          const ru7 = re3 + rs4;
+          const rs8 = rs1 + ru7;
+          const re9 = ru7 - (rs8 - rs1);
+          const rw10 = re9 + re6;
+          c0 = rs8 + rw10;
+          c1 = rw10 - (c0 - rs8);
+        }
+      }
+  }
+  return [[a0, a1], [b0, b1], [c0, c1]];
+}
+
+/** The sums of products sxy, sxx, syy of two centerings, in double-double (pearsonDD's loop, on scalars) */
+export function crossSums3(x: Deviations, y: Deviations): [DD, DD, DD] {
+  const on = isDoubleDouble();
+  let a0 = 0, a1 = 0, b0 = 0, b1 = 0, c0 = 0, c1 = 0;
+  if (!on) {
+    for (let i = 0; i < x.hi.length; i++) {
+      const xh = x.hi[i]!, xl = x.lo[i]!, yh = y.hi[i]!, yl = y.lo[i]!;
+      mulS(xh, xl, yh, yl, on);
+      addS(a0, a1, rHi, rLo, on);
+      a0 = rHi;
+      a1 = rLo;
+      mulS(xh, xl, xh, xl, on);
+      addS(b0, b1, rHi, rLo, on);
+      b0 = rHi;
+      b1 = rLo;
+      mulS(yh, yl, yh, yl, on);
+      addS(c0, c1, rHi, rLo, on);
+      c0 = rHi;
+      c1 = rLo;
+    }
+    return [[a0, a1], [b0, b1], [c0, c1]];
+  }
+  // mulS and addS written out with local variables (the same operations, in the same order per value)
+  const xhA = x.hi, xlA = x.lo, yhA = y.hi, ylA = y.lo;
+  for (let i = 0; i < xhA.length; i++) {
+    const xh = xhA[i]!, xl = xlA[i]!, yh = yhA[i]!, yl = ylA[i]!;
+    {
+      let ph: number;
+      let pl: number;
+      const pp1 = xh * yh;
+      if (!Number.isFinite(pp1)) {
+        ph = pp1;
+        pl = 0;
+      } else {
+        const pt2 = SPLITTER * xh;
+        const pah = pt2 - (pt2 - xh);
+        const pal = xh - pah;
+        const pt5 = SPLITTER * yh;
+        const pbh = pt5 - (pt5 - yh);
+        const pbl = yh - pbh;
+        let pe8 = pah * pbh - pp1 + pah * pbl + pal * pbh + pal * pbl;
+        if (!Number.isFinite(pe8) && Number.isFinite(pp1)) pe8 = prodErrScaled(xh, yh);
+        const pu9 = pe8 + (xh * yl + xl * yh);
+        ph = pp1 + pu9;
+        pl = pu9 - (ph - pp1);
+      }
+      const ps1 = a0 + ph;
+      if (!Number.isFinite(ps1)) {
+        a0 = ps1;
+        a1 = 0;
+      } else {
+        const pbb2 = ps1 - a0;
+        const pe3 = a0 - (ps1 - pbb2) + (ph - pbb2);
+        const ps4 = a1 + pl;
+        const pbb5 = ps4 - a1;
+        const pe6 = a1 - (ps4 - pbb5) + (pl - pbb5);
+        const pu7 = pe3 + ps4;
+        const ps8 = ps1 + pu7;
+        const pe9 = pu7 - (ps8 - ps1);
+        const pw10 = pe9 + pe6;
+        a0 = ps8 + pw10;
+        a1 = pw10 - (a0 - ps8);
+      }
+    }
+    {
+      let qh: number;
+      let ql: number;
+      const qp1 = xh * xh;
+      if (!Number.isFinite(qp1)) {
+        qh = qp1;
+        ql = 0;
+      } else {
+        const qt2 = SPLITTER * xh;
+        const qah = qt2 - (qt2 - xh);
+        const qal = xh - qah;
+        const qt5 = SPLITTER * xh;
+        const qbh = qt5 - (qt5 - xh);
+        const qbl = xh - qbh;
+        let qe8 = qah * qbh - qp1 + qah * qbl + qal * qbh + qal * qbl;
+        if (!Number.isFinite(qe8) && Number.isFinite(qp1)) qe8 = prodErrScaled(xh, xh);
+        const qu9 = qe8 + (xh * xl + xl * xh);
+        qh = qp1 + qu9;
+        ql = qu9 - (qh - qp1);
+      }
+      const qs1 = b0 + qh;
+      if (!Number.isFinite(qs1)) {
+        b0 = qs1;
+        b1 = 0;
+      } else {
+        const qbb2 = qs1 - b0;
+        const qe3 = b0 - (qs1 - qbb2) + (qh - qbb2);
+        const qs4 = b1 + ql;
+        const qbb5 = qs4 - b1;
+        const qe6 = b1 - (qs4 - qbb5) + (ql - qbb5);
+        const qu7 = qe3 + qs4;
+        const qs8 = qs1 + qu7;
+        const qe9 = qu7 - (qs8 - qs1);
+        const qw10 = qe9 + qe6;
+        b0 = qs8 + qw10;
+        b1 = qw10 - (b0 - qs8);
+      }
+    }
+    {
+      let rh: number;
+      let rl: number;
+      const rp1 = yh * yh;
+      if (!Number.isFinite(rp1)) {
+        rh = rp1;
+        rl = 0;
+      } else {
+        const rt2 = SPLITTER * yh;
+        const rah = rt2 - (rt2 - yh);
+        const ral = yh - rah;
+        const rt5 = SPLITTER * yh;
+        const rbh = rt5 - (rt5 - yh);
+        const rbl = yh - rbh;
+        let re8 = rah * rbh - rp1 + rah * rbl + ral * rbh + ral * rbl;
+        if (!Number.isFinite(re8) && Number.isFinite(rp1)) re8 = prodErrScaled(yh, yh);
+        const ru9 = re8 + (yh * yl + yl * yh);
+        rh = rp1 + ru9;
+        rl = ru9 - (rh - rp1);
+      }
+      const rs1 = c0 + rh;
+      if (!Number.isFinite(rs1)) {
+        c0 = rs1;
+        c1 = 0;
+      } else {
+        const rbb2 = rs1 - c0;
+        const re3 = c0 - (rs1 - rbb2) + (rh - rbb2);
+        const rs4 = c1 + rl;
+        const rbb5 = rs4 - c1;
+        const re6 = c1 - (rs4 - rbb5) + (rl - rbb5);
+        const ru7 = re3 + rs4;
+        const rs8 = rs1 + ru7;
+        const re9 = ru7 - (rs8 - rs1);
+        const rw10 = re9 + re6;
+        c0 = rs8 + rw10;
+        c1 = rw10 - (c0 - rs8);
+      }
+    }
+  }
+  return [[a0, a1], [b0, b1], [c0, c1]];
 }
 
 /**
@@ -255,13 +1008,13 @@ export function centered(x: readonly number[]): { d: DD[]; k: number; mean: DD }
  * deviation is 0 or x has fewer than 2 values or an infinite one
  */
 export function standardize(x: readonly number[]): number[] {
-  const c = x.length < 2 ? undefined : centered(x);
+  const c = x.length < 2 ? undefined : centeredParts(x);
   if (c === undefined) return x.map(() => NaN);
-  const variance = ddDivNum(crossSum(c.d, c.d), x.length - 1);
+  const variance = ddDivNum(crossSumParts(c, c), x.length - 1);
   const sd = Math.sqrt(variance[0] + variance[1]);
-  return c.d.map((v) => {
+  return Array.from(c.hi, (h, i) => {
     if (!(sd > 0)) return NaN;
-    const z = ddDivNum(v, sd);
+    const z = ddDivNum([h, c.lo[i]!], sd);
     return z[0] + z[1];
   });
 }
@@ -301,11 +1054,9 @@ export function groupMoments(groups: readonly (readonly number[])[]): GroupMomen
       continue;
     }
     const m = meanDD(g);
-    let s: DD = [0, 0];
-    for (const v of g) {
-      const e = ddSub([v, 0], m);
-      s = ddAdd(s, ddMul(e, e));
-    }
+    // the sum of ddMul(e, e) for e = ddSub([v, 0], m) by ddAdd, on scalars (sumProducts's steps: 1.37.1)
+    const [s6, e8] = subFromTerms(m[1]);
+    const s = sumProducts({ xs: g, k: 0, mean: m, n1: -m[0], s6, e8 }, undefined);
     const d = ddSub(m, grand);
     ssb = ddAdd(ssb, ddMul(ddMul(d, d), [g.length, 0]));
     ssw = ddAdd(ssw, s);
@@ -427,7 +1178,7 @@ export function sum(x: readonly number[]): number {
  * value (hi + lo) 2^shift has the same bits, and an upper bound `lost` (in units of 2^shift) on what those steps
  * rounded away (#374)
  */
-function boundedSum(x: readonly number[]): { hi: number; lo: number; shift: number; lost: number } {
+function boundedSum(x: Values): { hi: number; lo: number; shift: number; lost: number } {
   const n = x.length;
   let hi = 0;
   let lo = 0;

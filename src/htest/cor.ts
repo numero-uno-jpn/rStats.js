@@ -31,7 +31,7 @@
 import { pt1 } from "../distributions/t.js";
 import { pnorm, qnorm } from "../distributions/normal.js";
 import { ddAdd, ddDiv, ddMul, ddSub, twoProd, twoSum, type DD } from "../special/dd.js";
-import { centered, completePairs, rank, tieCounts } from "../internal/summary.js";
+import { center, completePairs, rank, tieCounts, sumProducts3 } from "../internal/summary.js";
 import type { DataFrame } from "../models/modelFrame.js";
 import { correlationData } from "./testFormula.js";
 import { reported } from "../internal/warnings.js";
@@ -148,17 +148,11 @@ export function pearsonDD(x: readonly number[], y: readonly number[]): DD {
   const n = x.length;
   if (n < 2) return [NaN, 0];
   // deviations of the values scaled by a power of 2 first (the correlation does not depend on the scales)
-  const dx = centered(x)?.d;
-  const dy = centered(y)?.d;
+  const dx = center(x);
+  const dy = center(y);
   if (dx === undefined || dy === undefined) return [NaN, 0];
-  let sxy: DD = [0, 0];
-  let sxx: DD = [0, 0];
-  let syy: DD = [0, 0];
-  for (let i = 0; i < n; i++) {
-    sxy = ddAdd(sxy, ddMul(dx[i]!, dy[i]!));
-    sxx = ddAdd(sxx, ddMul(dx[i]!, dx[i]!));
-    syy = ddAdd(syy, ddMul(dy[i]!, dy[i]!));
-  }
+  // (the sums sxy, sxx, syy of ddAdd and ddMul on the deviations, formed in one loop: 1.37.1)
+  const [sxy, sxx, syy] = sumProducts3(dx, dy);
   if (sxx[0] === 0 || syy[0] === 0) return [NaN, 0];
   const r = ddDiv(sxy, ddMul(ddSqrt(sxx), ddSqrt(syy)));
   if (r[0] >= 1) return [1, 0];
