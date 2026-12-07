@@ -57,8 +57,9 @@ NEW-ts-50 と同じ)。
   網羅の確認・Node 22・CHANGELOG の Changed results、ROADMAP (英日) の目標に 1 文 (b0217647)。
 
 ### 残りの作業 (この順)
-1. P6 の機械の点検の結果を見る (39618de7 で Node 22 の全体の試験・TypeDoc・r-experiment-check、
-   `~/.claude/jobs/e76da9c2/tmp/p6-checks.txt`)。その後のコミットでも全体の試験 (Node 24)。
+1. (済) P6 の機械の点検: 39618de7 で Node 22 の全体の試験 (環境変数なし、1019 ファイル緑)、TypeDoc (エラーなし)、
+   r-experiment-check (1055 本すべて通過)。60b9ddb5 で Node 24 の全体の試験 (環境変数なし) も緑。
+   残る P6: exempt の combos の点検、ブラウザの試験、デモ (NOT_IN_DEMO_YET)、公開の手順 (CONTRIBUTING のリリースの節)。
 2. P5 (未解明の依頼文、ChatGPT): UNRESOLVED-* の一覧から分野ごとに 1 通 (クリーンルームを毎回)。
 3. P6 の残り: exempt の combos の点検、Node 22 の全体の試験、ブラウザの試験、TypeDoc、索引、r-experiment-check。
 4. R への報告の残り (セッション 59 の節の順)、公開の前の相談 (セッション 59 の節の 3)。
