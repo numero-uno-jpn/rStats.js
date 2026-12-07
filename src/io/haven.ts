@@ -354,13 +354,15 @@ function checkBytes(bytes: unknown, fn: string): asserts bytes is FileBytes {
  * Reads a SAS data set (`.sas7bdat`), as haven's `read_sas` does (without a format catalog): the data, the variable
  * labels, the formats, and dates (by the column's format) as days since 1970-01-01, date-times as seconds since 1970
  * UTC and times as seconds. Character columns lose their trailing blanks; a numeric missing value, special ones
- * (.A to .Z, ._) included, is null. Compressed data sets (RLE and RDC) are read.
+ * (.A to .Z, ._) included, is null. Compressed data sets (RLE and RDC) are read. Equivalent to `haven::read_sas()`
+ * in R.
  *
  * @param bytes - the file's bytes
  * @category Data files
  * @example
- * ```ts
- * const bytes = new Uint8Array(await file.arrayBuffer());   // a File from an <input type="file">
+ * ```js
+ * // (not run: it needs a file) in a browser, a File from an <input type="file">; in Node, readFileSync(path)
+ * const bytes = new Uint8Array(await file.arrayBuffer());
  * const { data, variables } = readSas(bytes);
  * ```
  */
@@ -386,7 +388,7 @@ export function readSas(bytes: FileBytes, options: ReadSasOptions = {}): DataFil
  * first member's data, labels and formats, with dates, date-times and times converted as in {@link readSas}.
  *
  * When the file ends in blanks that could be either padding or rows whose values are all blank strings, they are
- * read as padding, as haven reads them, and a warning says so.
+ * read as padding, as haven reads them, and a warning says so. Equivalent to `haven::read_xpt()` in R.
  *
  * @param bytes - the file's bytes
  * @category Data files
@@ -452,12 +454,14 @@ function spssColumns(variables: readonly {
  * haven), date-times (DATETIME, YMDHMS) as seconds since 1970 UTC, times (TIME, DTIME, MTIME) as seconds.
  *
  * User-defined missing values are null unless `userNa` is true (haven's `user_na`). The value labels stay beside
- * the data, as in haven; {@link asFactor} turns labelled columns into factors.
+ * the data, as in haven; {@link asFactor} turns labelled columns into factors. Equivalent to `haven::read_sav()` in
+ * R.
  *
  * @param bytes - the file's bytes
  * @category Data files
  * @example
- * ```ts
+ * ```js
+ * // (not run: it needs a file)
  * import { readFileSync } from "node:fs";
  * const survey = readSav(readFileSync("survey.sav"));
  * const { data, levels } = asFactor(survey);
@@ -474,7 +478,8 @@ export function readSav(bytes: FileBytes, options: ReadSavOptions = {}): DataFil
 }
 
 /**
- * Reads an SPSS portable file (`.por`), as haven's `read_por` does; the rest as {@link readSav}.
+ * Reads an SPSS portable file (`.por`), as haven's `read_por` does; the rest as {@link readSav}. Equivalent to
+ * `haven::read_por()` in R.
  *
  * @param bytes - the file's bytes
  * @category Data files
@@ -526,15 +531,23 @@ function compareValues(a: number | string, b: number | string): number {
  * value is replaced by its label (`levels: "default"`, the default; values without a label stay as their text), by
  * its label alone (`"labels"`), by its text (`"values"`) or by both (`"both"`). The levels are ordered by value
  * (`"labels"`: in the file's order) and include the labels of values that the data do not contain; labels given
- * to more than one value are one level. Numbers are written as R's as.character writes them.
+ * to more than one value are one level. Numbers are written as R's as.character writes them. Equivalent to
+ * `haven::as_factor()` in R.
  *
  * @param file - a result of {@link readSav}, {@link readPor}, {@link readSas} or {@link readXpt}
  * @category Data files
  * @example
  * ```ts
- * const survey = readSav(bytes);
- * const { data, levels } = asFactor(survey);
- * const fit = lm("score ~ group", data, { levels });
+ * // what readSav gives for a column of codes 1 and 2 labelled "male" and "female" (written out here)
+ * const file = {
+ *   data: { sex: [1, 2, 2, null] }, label: null, nrow: 4, warnings: [],
+ *   variables: [{ name: "sex", label: "Sex", type: "numeric", format: "F1.0",
+ *     valueLabels: [{ value: 1, label: "male" }, { value: 2, label: "female" }] }],
+ * };
+ * const f = asFactor(file);
+ * f.data.sex;     // ["male", "female", "female", null]
+ * f.levels.sex;   // ["male", "female"]
+ * asFactor(file, { levels: "both" }).levels.sex;   // ["[1] male", "[2] female"]
  * ```
  */
 export function asFactor(file: DataFileResult, options: AsFactorOptions = {}): AsFactorResult {

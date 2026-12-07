@@ -7,6 +7,26 @@ While the version is 0.x, a minor release (0.y.0) may contain breaking changes;
 they are listed under **Breaking** for each release. From 1.0.0 the project follows
 [Semantic Versioning](https://semver.org/).
 
+## Unreleased
+
+Reading data files: a new entry point `/io` (Issue #586) with the readers of the author's working repository
+rDataIO.js, brought in without its history (`oracle/io/README.md`), made synchronous, and shaped as R's haven and
+readxl read the files.
+
+### Added
+
+- `readSas`, `readXpt`, `readSav`, `readPor` and `asFactor` (haven's `read_sas`, `read_xpt`, `read_sav`, `read_por`,
+  `as_factor`): SAS data sets (`.sas7bdat`, RLE and RDC compression included), SAS transport files (`.xpt` V5 and
+  V8), SPSS files (`.sav`, `.zsav`, `.por`), from the file's bytes, with the options `colSelect`, `skip`, `nMax`,
+  `userNa`, `encoding` and `dates`. Variable labels, value labels (in the file's order), user-defined missing values
+  and formats beside the data; dates, date-times and times as R holds them (days and seconds since 1970-01-01 UTC)
+  or as ISO strings. Compared with haven 2.5.5 on files it wrote and on portable files written for the comparison.
+- `readXlsx` and `excelSheets` (readxl's `read_excel`, `excel_sheets`): Excel workbooks (`.xlsx`) with `sheet`,
+  `range`, `colNames`, `colTypes`, `na`, `trimWs`, `skip`, `nMax`, `guessMax` and `dates`; readxl's guess of the
+  column types, its repair of names, its coercions and warnings. Compared with readxl 1.6.0 on workbooks written for
+  the comparison and on readxl's own examples.
+- ReadStat (MIT) in THIRD_PARTY_NOTICES: the readers of SAS and SPSS files adapt it.
+
 ## 1.35.1 - 2026-12-07
 
 Comparisons with R of every exported function on covering arrays of its options and input axes (pairs of options and

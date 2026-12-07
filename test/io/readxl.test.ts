@@ -1,4 +1,4 @@
-// readXlsx and excelSheets against readxl 1.6.0 (oracle/io-readxl.R): the workbooks of oracle/io-xlsx.mjs and
+// readXlsx and excelSheets against readxl 1.6.0 (oracle/io-readxl.R, the fixture io-readxl): the workbooks of oracle/io-xlsx.mjs and
 // readxl's own examples, read by both under the same options; names, column types, values and warnings.
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
@@ -18,7 +18,7 @@ interface Case {
   error?: string;
   result?: { names: string[]; nrow: number; cols: Col[] };
 }
-const fixture = JSON.parse(readFileSync(new URL("readxl.json", DIR), "utf8")) as {
+const fixture = JSON.parse(readFileSync(new URL("../fixtures/io-readxl.json", import.meta.url), "utf8")) as {
   readxl: string; sheets: Record<string, string[]>; cases: Case[];
 };
 const arr = <T>(x: T | T[] | null | undefined): T[] => (x === null || x === undefined ? [] : Array.isArray(x) ? x : [x]);

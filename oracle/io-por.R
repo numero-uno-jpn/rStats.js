@@ -1,11 +1,11 @@
 # The fixtures of readPor (1.36.0, Issue #586): what haven 2.5.5's read_por reads from the portable files that
-# oracle/io-por.mjs writes (haven cannot write .por), in test/fixtures/io/por.json. Black box, as oracle/io-haven.R
+# oracle/io-por.mjs writes (haven cannot write .por), in test/fixtures/io-por.json. Black box, as oracle/io-haven.R
 # (whose reading and printing functions are repeated here). Run after `node oracle/io-por.mjs test/fixtures/io/por`:
-# docker run ... -v <repo>/test/fixtures/io:/out ... Rscript - < oracle/io-por.R
+# docker run ... -v <repo>/test/fixtures:/out ... Rscript - < oracle/io-por.R
 # oracle-platform: amd64
 # Written for rStats.js (no ported code).
 suppressMessages({ library(haven); library(jsonlite) })
-out <- "/out/por"
+out <- "/out/io/por"
 # ---- reading, and what haven gives ----
 num <- function(v) ifelse(is.na(v), NA, ifelse(is.infinite(v), ifelse(v > 0, "Inf", "-Inf"), sprintf("%.17g", v)))
 column <- function(x) {
@@ -50,5 +50,5 @@ for (f in c("basic.por", "labels.por", "empty.por", "one.por", "numbers.por")) {
   }
 }
 writeLines(toJSON(list(haven = as.character(packageVersion("haven")), cases = cases), auto_unbox = TRUE,
-  null = "null", na = "null", digits = NA, pretty = FALSE), "/out/por.json")
+  null = "null", na = "null", digits = NA, pretty = FALSE), "/out/io-por.json")
 cat("cases:", length(cases), "\n")

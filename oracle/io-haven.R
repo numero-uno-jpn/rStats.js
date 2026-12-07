@@ -1,11 +1,11 @@
 # The fixtures of the haven readers of /io (readSav, readPor, readSas, readXpt, asFactor; 1.36.0, Issue #586):
 # data sets written with haven 2.5.5 in each format, the files kept in test/fixtures/io/haven/, and what haven reads
-# from them under several options in test/fixtures/io/haven.json. haven is called only through its public functions
-# (black box). Run: docker run ... -v <repo>/test/fixtures/io:/out ... Rscript - < oracle/io-haven.R
+# from them under several options in test/fixtures/io-haven.json. haven is called only through its public functions
+# (black box). Run: docker run ... -v <repo>/test/fixtures:/out ... Rscript - < oracle/io-haven.R
 # oracle-platform: amd64
 # Written for rStats.js (no ported code).
 suppressMessages({ library(haven); library(jsonlite) })
-out <- "/out/haven"
+out <- "/out/io/haven"
 dir.create(out, showWarnings = FALSE)
 
 # ---- the data sets ----
@@ -155,5 +155,5 @@ for (ex in c("iris.sav", "iris.sas7bdat")) {
   add(paste0("haven-", ex), if (grepl("sav$", ex)) "read_sav" else "read_sas", list())
 }
 writeLines(toJSON(list(haven = as.character(packageVersion("haven")), cases = cases), auto_unbox = TRUE,
-  null = "null", na = "null", digits = NA, pretty = FALSE), "/out/haven.json")
+  null = "null", na = "null", digits = NA, pretty = FALSE), "/out/io-haven.json")
 cat("files:", length(files), " cases:", length(cases), "\n")

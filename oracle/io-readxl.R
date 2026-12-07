@@ -1,12 +1,12 @@
 # The fixtures of readXlsx and excelSheets (1.36.0, Issue #586): what readxl 1.6.0 reads from the workbooks that
 # oracle/io-xlsx.mjs writes (the image has no package that writes .xlsx) and from readxl's own example workbooks, under
-# the options, in test/fixtures/io/readxl.json: names, column types, values, warnings. readxl is called only through
+# the options, in test/fixtures/io-readxl.json: names, column types, values, warnings. readxl is called only through
 # its public functions (black box). Run after `node oracle/io-xlsx.mjs test/fixtures/io/xlsx`:
-# docker run ... -v <repo>/test/fixtures/io:/out ... Rscript - < oracle/io-readxl.R
+# docker run ... -v <repo>/test/fixtures:/out ... Rscript - < oracle/io-readxl.R
 # oracle-platform: amd64
 # Written for rStats.js (no ported code).
 suppressMessages({ library(readxl); library(jsonlite) })
-dir <- "/out/xlsx"
+dir <- "/out/io/xlsx"
 num <- function(v) ifelse(is.na(v), NA, ifelse(is.infinite(v), ifelse(v > 0, "Inf", "-Inf"), sprintf("%.17g", v)))
 value <- function(x) {
   if (inherits(x, "POSIXct")) list(class = "POSIXct", values = I(num(as.numeric(x))))
@@ -86,5 +86,5 @@ for (ex in c("datasets.xlsx", "deaths.xlsx", "type-me.xlsx", "clippy.xlsx", "geo
 add("readxl-deaths.xlsx", list(range = "arts!A5:F15"))
 add("readxl-deaths.xlsx", list(sheet = "other", range = cell_rows(5:15)))
 writeLines(toJSON(list(readxl = as.character(packageVersion("readxl")), sheets = sheetsOf, cases = cases),
-  auto_unbox = TRUE, null = "null", na = "null", digits = NA, pretty = FALSE), "/out/readxl.json")
+  auto_unbox = TRUE, null = "null", na = "null", digits = NA, pretty = FALSE), "/out/io-readxl.json")
 cat("cases:", length(cases), "\n")

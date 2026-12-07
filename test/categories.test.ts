@@ -17,6 +17,7 @@ const CATEGORIES = [
   "Random numbers",
   "Descriptive statistics",
   "Data frames",
+  "Data files",
   "Hypothesis tests",
   "Multiple comparisons",
   "Effect sizes and power",

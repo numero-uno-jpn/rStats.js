@@ -1,4 +1,5 @@
-// readSav, readPor, readSas, readXpt and asFactor against haven 2.5.5 (oracle/io-haven.R): the files haven wrote, read
+// readSav, readPor, readSas, readXpt and asFactor against haven 2.5.5 (oracle/io-haven.R, oracle/io-por.R; the fixtures
+// io-haven and io-por, the files in test/fixtures/io/): the files haven wrote, read
 // by both under the same options. Where rStats.js converts a format that haven leaves as a number (or reads it as
 // another kind), the numbers are compared after the conversion (FORMAT_DIFFERENCES below; the database of
 // differences has them).
@@ -26,9 +27,9 @@ interface Case {
   factors?: { column: string; levels: string; values: (string | null)[] | string | null; lev: string[] | string }[];
 }
 
-const fixture = JSON.parse(readFileSync(new URL("haven.json", DIR), "utf8")) as { haven: string; cases: Case[] };
+const fixture = JSON.parse(readFileSync(new URL("../fixtures/io-haven.json", import.meta.url), "utf8")) as { haven: string; cases: Case[] };
 // the portable files that oracle/io-por.mjs wrote (haven cannot write them), read by haven's read_por
-const porFixture = JSON.parse(readFileSync(new URL("por.json", DIR), "utf8")) as { haven: string; cases: Case[] };
+const porFixture = JSON.parse(readFileSync(new URL("../fixtures/io-por.json", import.meta.url), "utf8")) as { haven: string; cases: Case[] };
 fixture.cases.push(...porFixture.cases);
 const arr = <T>(x: T | T[] | null | undefined): T[] => (x === null || x === undefined ? [] : Array.isArray(x) ? x : [x]);
 const num = (s: string | null): number | null =>

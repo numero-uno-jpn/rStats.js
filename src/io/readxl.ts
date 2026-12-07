@@ -98,6 +98,7 @@ function bytesOf(bytes: unknown, fn: string): BinaryBufferInput {
 
 /**
  * The names of the sheets of an Excel workbook (`.xlsx`), in order, as readxl's `excel_sheets` gives them.
+ * Equivalent to `readxl::excel_sheets()` in R.
  *
  * @param bytes - the file's bytes
  * @category Data files
@@ -161,12 +162,14 @@ const RANK: Record<Kind, number> = { logical: 0, date: 1, numeric: 2, text: 3 };
  * trailing ones are left out (unless `range` gives the cells). Dates are date-times: seconds since 1970-01-01 UTC
  * (readxl's POSIXct), in the workbook's date system (1900 or 1904).
  *
- * Not read: the older `.xls` format, formulas (their last computed values are read), cell formatting.
+ * Not read: the older `.xls` format, formulas (their last computed values are read), cell formatting. Equivalent to
+ * `readxl::read_excel()` in R. (readxl's `read_xlsx` is the same for .xlsx files.)
  *
  * @param bytes - the file's bytes
  * @category Data files
  * @example
- * ```ts
+ * ```js
+ * // (not run: it needs a file)
  * const sheet = readXlsx(bytes, { sheet: "data", na: ["", "NA"] });
  * sheet.data;     // { id: [1, 2, 3], group: ["a", "b", "a"], ... }
  * sheet.columns;  // [{ name: "id", type: "numeric" }, ...]

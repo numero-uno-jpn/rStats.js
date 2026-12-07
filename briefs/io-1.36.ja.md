@@ -51,7 +51,7 @@ interface FileVariable {
 ## 照合
 
 - R の台本 (experiments/io136-cases-*.R) が haven で網羅の配列のファイルを書き、haven で読んだ結果を JSON に。
-  ファイルと JSON を test/fixtures/io/ に置き、試験が rStats.js で読んで比べる。
+  ファイルを test/fixtures/io/、JSON を test/fixtures/io-haven.json などに置き、試験が rStats.js で読んで比べる。
 - POR は haven が書けない → rStats.js の試験側で合成したファイルを R に渡して read_por で読む (要: ファイルを
   コンテナに渡す方法、--network none のまま -v で)。
 - XLSX は試験側の小さな生成器 (無圧縮・deflate の ZIP) で作り readxl で読む。readxl の同梱の例と Microsoft の

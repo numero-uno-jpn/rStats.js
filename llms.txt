@@ -21,6 +21,8 @@ exports, not in the main entry point:
   `modelTables`, `seContrast`, `replications`, `alias`, `dummyCoef`), `line` and their methods;
 - `/emmeans`: `emmeans`, `refGrid`, `contrast`, `pairs`, `emtrends`, `jointTests`, `regrid`, the summaries,
   `kenwardRoger` and `emmprep`;
+- `/io`: `readSas`, `readXpt`, `readSav`, `readPor`, `asFactor` (haven) and `readXlsx`, `excelSheets` (readxl): data
+  files from their bytes (an ArrayBuffer or typed array, in browsers and Node);
 - `/multivariate`: `mahalanobis`, `covWt`, `cov2cor`, `princomp`, `varimax`, `promax`, `dist`, `asDist`, `hclust`,
   `cutree`, `kmeans`, `cmdscale`, `manova`, `lda`, `cancor`, `ca`, `mjca`, `sammon`, `isoMDS` and their methods;
 - `/timeseries`: `acf`, `pacf`, `ccf`, `arima`, `autoArima`, `ets`, `forecast`, `holtWinters`, `stl`, the simple

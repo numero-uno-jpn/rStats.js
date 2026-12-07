@@ -14,6 +14,7 @@ import * as smoothing from "../src/entries/smoothing.js";
 import * as causal from "../src/entries/causal.js";
 import * as plot from "../src/entries/plot.js";
 import * as emm from "../src/entries/emmeans.js";
+import * as io from "../src/entries/io.js";
 import * as lib from "../src/index.js";
 
 interface Example {
@@ -34,7 +35,7 @@ const rResults = (JSON.parse(readFileSync(path("demo/r-results.json"), "utf8")) 
 }).results;
 
 /** Every export of the areas: src/index.ts and the areas that are not in it (src/entries/mixed.ts) */
-const scope: Record<string, unknown> = { ...lib, ...mixed, ...regression, ...multivariate, ...timeseries, ...smoothing, ...causal, ...plot, ...emm };
+const scope: Record<string, unknown> = { ...lib, ...mixed, ...regression, ...multivariate, ...timeseries, ...smoothing, ...causal, ...plot, ...emm, ...io };
 const names = Object.keys(scope);
 
 /**
@@ -42,7 +43,7 @@ const names = Object.keys(scope);
  * (with R results from `npm run demo:r`) are added when the next version is tagged; until then they are listed here.
  * A name may stay here only while it is new: it must appear in CHANGELOG.md's Unreleased section and in no released one
  */
-const NOT_IN_DEMO_YET: string[] = [];
+const NOT_IN_DEMO_YET: string[] = ["readSas", "readXpt", "readSav", "readPor", "asFactor", "readXlsx", "excelSheets"];
 
 /**
  * Exports that have no demo example: they return no value to compare with R's (an example evaluates to numbers).

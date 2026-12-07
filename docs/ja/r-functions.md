@@ -41,6 +41,18 @@ R の関数から、rStats.js でそれに当たる関数を引くための一�
 | `emmeans::test.emmGrid()` | `emmTest` | 推定周辺平均・対比の検定 (同時検定も) |
 | `pbkrtest::vcovAdj()`, `pbkrtest::get_Lb_ddf()` | `kenwardRoger` | Kenward-Roger の調整した共分散と分母の自由度 |
 
+## データファイルの読み込み (`rStats.js/io`)
+
+| R | rStats.js | 説明 |
+| --- | --- | --- |
+| `haven::as_factor()` | `asFactor` | 値ラベルのある列を、haven の as_factor と同じように因子 (文字列の列とその水準) にする |
+| `readxl::excel_sheets()` | `excelSheets` | Excel のブックのシートの名前を、readxl の excel_sheets と同じ順で返す |
+| `readxl::read_excel()` | `readXlsx` | Excel のブックのシートを readxl の read_excel と同じように読む: 名前とその修復、列の型の推定、na、型に合わないセルの変換と readxl の警告 |
+| `haven::read_por()` | `readPor` | SPSS の portable ファイルを haven の read_por と同じように読む。ほかは readSav と同じ |
+| `haven::read_sas()` | `readSas` | SAS のデータセットを haven の read_sas と同じように読む: データ、変数ラベル、書式、日付は 1970-01-01 からの日数、日時は 1970 年からの秒 (UTC)、時刻は秒 |
+| `haven::read_sav()` | `readSav` | SPSS のデータファイルを haven の read_sav と同じように読む: データ、変数ラベル、値ラベル、利用者欠測、書式。日付は 1970-01-01 からの日数、日時は 1970 年からの秒 (UTC)、時刻は秒 |
+| `haven::read_xpt()` | `readXpt` | SAS transport ファイルを haven の read_xpt と同じように読む: 最初のメンバーのデータ、ラベル、書式。日付・日時・時刻は readSas と同じ |
+
 ## Multivariate analysis (`rStats.js/multivariate`)
 
 | R | rStats.js | 説明 |
