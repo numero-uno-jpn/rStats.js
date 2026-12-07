@@ -179,3 +179,27 @@ character set code is 0. haven's files declare UTF-8 whatever their bytes: by de
 haven), now with a warning that points to "auto". The V5 transport reader read the labels byte by byte whatever the
 encoding: they are decoded in the strings' encoding now. POR files hold the portable character set only (no
 Japanese). XLSX is UTF-8 by its format (a Japanese sheet and texts were already compared).
+
+## 10. CSV and TSV: base R's read.table family (2026-12-07; moved into 1.36.0 by the user)
+
+`src/io/delim.ts` (readTable, readCsv, readCsv2, readDelim, readDelim2), written anew from R's documentation and
+these probes (`io136-probe9`: read.table on text =, `io136-probe10`: on files); the quarantined readers of rDataIO.js
+were not used. The oracle `oracle/io-delim.R` writes each text to a file byte for byte (writeChar) and reads it (text =
+adds an empty last line when the text ends in a newline, which a file does not). What R does:
+
+- The number of columns is the most fields in the header and the first five data lines (col.names longer counts too;
+  with flush, col.names gives it). A header one field short makes the first column the row names. A later line with
+  more fields wraps into further rows (fill), or is an error ("line N did not have K elements") without fill.
+- In a separated file a quote opens anywhere in a field (ab"c"d is abcd); a doubled quote inside is one; a field may
+  span lines. A quote left open within the first five lines (header included) loses all data with "incomplete final
+  line found by readTableHeader"; later it takes the rest of the text into its field ("EOF within quoted string").
+  A missing final newline warns only when the last line is among those five lines.
+- type.convert: logical only for T, F, TRUE, FALSE (not true or True); integer only for signed digits without blanks
+  within 32 bits (" 7" is a double); doubles with blanks around, hex, Inf/inf, exponents; more than 15 digits:
+  numerals; "3i" is the complex 0+3i; an empty field, quoted or not, is NA in a number column and "" in a text one;
+  na.strings matches quoted fields too; a column of NA only is logical.
+- make.names: "my col" -> my.col, "1x" -> X1x, "" -> X, "if" -> if., duplicates .1; with check.names = FALSE R keeps
+  duplicated names, which rStats.js's object of columns cannot (D1379: suffixed).
+- The clean-room check refuses `quote` as an argument name (it is an R function): the oracle passes it by position.
+
+68 cases agree.

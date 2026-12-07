@@ -25,6 +25,12 @@ readxl read the files.
   `range`, `colNames`, `colTypes`, `na`, `trimWs`, `skip`, `nMax`, `guessMax` and `dates`; readxl's guess of the
   column types, its repair of names, its coercions and warnings. Compared with readxl 1.6.0 on workbooks written for
   the comparison and on readxl's own examples.
+- `readTable`, `readCsv`, `readCsv2`, `readDelim`, `readDelim2` (base R's `read.table`, `read.csv`, `read.csv2`,
+  `read.delim`, `read.delim2`): delimited text from a string or a file's bytes, written anew (the earlier readers of
+  rDataIO.js are not used): scan's tokenizing (separators, quotes, comments, blank lines), the header and row names,
+  the number of columns from the first five lines, fill and flush, type.convert (logical, integer, double, complex,
+  character, factors), make.names, and R's warnings; UTF-8 or Shift_JIS found automatically, a byte-order mark
+  dropped. Compared with R on files.
 - Japanese text (beyond haven): a file that declares no character encoding (every SAS transport file; SPSS and SAS
   files without the record) is read as UTF-8 or Shift_JIS as its strings fit, with a warning when Shift_JIS;
   `encoding: "auto"` does so whatever the file declares; `encoding` takes R's names ("CP932", "SJIS", "EUC-JP"); a

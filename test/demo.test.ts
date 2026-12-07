@@ -43,7 +43,7 @@ const names = Object.keys(scope);
  * (with R results from `npm run demo:r`) are added when the next version is tagged; until then they are listed here.
  * A name may stay here only while it is new: it must appear in CHANGELOG.md's Unreleased section and in no released one
  */
-const NOT_IN_DEMO_YET: string[] = ["readSas", "readXpt", "readSav", "readPor", "asFactor", "readXlsx", "excelSheets"];
+const NOT_IN_DEMO_YET: string[] = ["readSas", "readXpt", "readSav", "readPor", "asFactor", "readXlsx", "excelSheets", "readTable", "readCsv", "readCsv2", "readDelim", "readDelim2"];
 
 /**
  * Exports that have no demo example: they return no value to compare with R's (an example evaluates to numbers).

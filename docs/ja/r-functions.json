@@ -887,5 +887,10 @@
   "readSas": "SAS のデータセットを haven の read_sas と同じように読む: データ、変数ラベル、書式、日付は 1970-01-01 からの日数、日時は 1970 年からの秒 (UTC)、時刻は秒",
   "readSav": "SPSS のデータファイルを haven の read_sav と同じように読む: データ、変数ラベル、値ラベル、利用者欠測、書式。日付は 1970-01-01 からの日数、日時は 1970 年からの秒 (UTC)、時刻は秒",
   "readXlsx": "Excel のブックのシートを readxl の read_excel と同じように読む: 名前とその修復、列の型の推定、na、型に合わないセルの変換と readxl の警告",
-  "readXpt": "SAS transport ファイルを haven の read_xpt と同じように読む: 最初のメンバーのデータ、ラベル、書式。日付・日時・時刻は readSas と同じ"
+  "readXpt": "SAS transport ファイルを haven の read_xpt と同じように読む: 最初のメンバーのデータ、ラベル、書式。日付・日時・時刻は readSas と同じ",
+  "readCsv": "カンマ区切りの値 (CSV) を R の read.csv と同じように読む",
+  "readCsv2": "セミコロン区切りで小数点がカンマの値を R の read.csv2 と同じように読む",
+  "readDelim": "タブ区切りの値 (TSV) を R の read.delim と同じように読む",
+  "readDelim2": "タブ区切りで小数点がカンマの値を R の read.delim2 と同じように読む",
+  "readTable": "区切りのある文字の表を R の read.table と同じように読む: 区切り・引用符・注釈・見出しと行の名前・列の型の変換 (type.convert)。バイト列は UTF-8 か Shift_JIS を自動で判定"
 }

@@ -52,6 +52,11 @@ each function in detail: [the API reference](https://numero-uno-jpn.github.io/rS
 | `haven::read_sas()` | `readSas` | Reads a SAS data set, as haven's `read_sas` does: the data, the variable labels, the formats, and dates as days since 1970-01-01, date-times as seconds since 1970 UTC and times as seconds. |
 | `haven::read_sav()` | `readSav` | Reads an SPSS data file, as haven's `read_sav` does: the data, variable labels, value labels, user-defined missing values and formats; dates as days since 1970-01-01, date-times as seconds since 1970 UTC, times as seconds. |
 | `haven::read_xpt()` | `readXpt` | Reads a SAS transport file, as haven's `read_xpt` does: the first member's data, labels and formats, with dates, date-times and times converted as in `readSas`. |
+| `read.csv()` | `readCsv` | Reads comma-separated values, as R's `read.csv` does. |
+| `read.csv2()` | `readCsv2` | Reads semicolon-separated values with a decimal comma, as R's `read.csv2` does. |
+| `read.delim()` | `readDelim` | Reads tab-separated values, as R's `read.delim` does. |
+| `read.delim2()` | `readDelim2` | Reads tab-separated values with a decimal comma, as R's `read.delim2` does. |
+| `read.table()` | `readTable` | Reads a table of delimited text, as R's `read.table` does. |
 
 ## Multivariate analysis (`rStats.js/multivariate`)
 
