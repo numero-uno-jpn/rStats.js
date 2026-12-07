@@ -83,7 +83,7 @@ Every entry has one or more `area:` tags: the API category of the functions it n
 | Special functions (`special-functions`) | 31 | 10 | 16 |  | 1 | 4 |  |  |
 | Descriptive statistics (`descriptive-statistics`) | 54 | 5 | 19 | 1 | 25 | 3 |  | 1 |
 | Data frames (`data-frames`) | 12 |  |  | 1 | 9 |  | 2 |  |
-| Data files (`data-files`) | 13 |  |  |  | 13 |  |  |  |
+| Data files (`data-files`) | 18 |  | 1 | 1 | 16 |  |  |  |
 | Hypothesis tests (`hypothesis-tests`) | 168 | 37 | 42 | 20 | 57 | 9 | 1 | 2 |
 | Multiple comparisons (`multiple-comparisons`) | 25 | 4 | 5 | 1 | 13 | 1 | 1 |  |
 | Effect sizes, power and sample size (`effect-sizes-and-power`) | 42 | 8 | 17 | 5 | 12 |  |  |  |
@@ -104,7 +104,7 @@ Every entry has one or more `area:` tags: the API category of the functions it n
 | Linear algebra (`linear-algebra`) | 56 | 1 | 21 | 1 | 21 | 8 | 2 | 2 |
 | Numerical methods (`numerical-methods`) | 64 | 2 | 32 | 11 | 10 | 6 | 2 | 1 |
 | Model formulas (`formulas`) | 6 |  | 1 |  | 3 | 1 | 1 |  |
-| General (the whole library) (`general`) | 13 |  | 1 | 1 | 7 |  | 4 |  |
+| General (the whole library) (`general`) | 8 |  |  |  | 4 |  | 4 |  |
 
 ## By R package
 

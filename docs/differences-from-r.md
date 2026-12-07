@@ -65,6 +65,14 @@ R (or the package) computes a wrong result or uses a wrong formula; rStats.js co
 |---|---|---|---|---|
 | D0261 |  | `merge()` on several keys whose values contain "\r", or `NA` against the text "NA" | **R:** rows with different keys matched (the keys are pasted with "\r")<br>**rStats.js:** matched only on equal keys | error of R: confirmed; reports: R031 |
 
+<a id="r-bug-data-files"></a>
+
+### Data files
+
+| Id | Version | Subject | Difference | Related |
+|---|---|---|---|---|
+| D1386 | 1.37.0 | readDta | : `%tC` (milliseconds since 1960 counting UTC's leap seconds) has the leap seconds inserted since 1972 taken out before it becomes seconds since 1970, as Stata's `help datetime` defines it (its example: 1,579,598,146,120 in `%tC` is 1,579,598,122,120 in `%tc`, 24 seconds in 2010). haven 2.5.5 converts `%tC` as `%tc`, so its times are up to 27 seconds late (after 2016). A time inside a leap second is read as the start of the next day. | R: haven; error of R: confirmed |
+
 <a id="r-bug-hypothesis-tests"></a>
 
 ### Hypothesis tests
@@ -270,14 +278,6 @@ R (or the package) computes a wrong result or uses a wrong formula; rStats.js co
 | D1168 | 1.35.1 | L-BFGS-B with gradients above 1e154 | (`optim`, 1.35.1): R's line search ends after another number of evaluations than on the same problem scaled below 1e150 (112 against 132), where products of the gradients overflow; rStats.js counts 132 at every scale, with R's par, value, convergence and message. | R: base R; error of R: suspected |
 | D1169 | 1.35.1 | SANN with a negative maxit | (`optim`, 1.35.1): R makes no evaluation but reports maxit (−1) as its count; rStats.js reports 0. | error of R: suspected |
 
-<a id="r-bug-general"></a>
-
-### General (the whole library)
-
-| Id | Version | Subject | Difference | Related |
-|---|---|---|---|---|
-| D1386 | 1.37.0 | readDta | : `%tC` (milliseconds since 1960 counting UTC's leap seconds) has the leap seconds inserted since 1972 taken out before it becomes seconds since 1970, as Stata's `help datetime` defines it (its example: 1,579,598,146,120 in `%tC` is 1,579,598,122,120 in `%tc`, 24 seconds in 2010). haven 2.5.5 converts `%tC` as `%tc`, so its times are up to 27 seconds late (after 2016). A time inside a leap second is read as the start of the next day. | R: haven; error of R: confirmed |
-
 <a id="r-fails"></a>
 
 ## Where R fails and rStats.js returns a value
@@ -421,6 +421,14 @@ R stops, returns NA, NaN or Inf, or does not finish where a value exists.
 | D1188 | 1.35.1 | processCapability of a chart with a missing value and a target | (`processCapability`, 1.35.1): qcc stops ("missing value where TRUE/FALSE needed"), also with LSL = USL = the target and a standard deviation of 0; rStats.js leaves the missing values out. | R: qcc |
 | D1191 | 1.35.1 | OC curves of a p chart with a count above its size | (`ocCurves`, 1.35.1): qcc stops in its plot ("'x' and 'y' lengths differ", with NaN from the binomial); rStats.js gives the curves of the valid counts. | R: qcc |
 | D1192 | 1.35.1 | mqcc of type T2 with a center, a covariance or newdata given | (`mqcc`, 1.35.1): qcc stops ("'names' attribute must be the same length as the vector"), and the covariance of data near 1e-300 is "exactly singular" in R's solve; rStats.js gives the chart. | R: qcc |
+
+<a id="r-fails-data-files"></a>
+
+### Data files
+
+| Id | Version | Subject | Difference | Related |
+|---|---|---|---|---|
+| D1388 | 1.37.0 | readDta | : files haven 2.5.5 refuses are read: formats 120 and 121 (Stata 18's alias variables; an alias's values are in another frame and are read as missing, with a warning), binary strLs (GSO type 129; read as they are, NULs included, as the format says), and files without variables. haven 2.5.5 also misreads two things that the newer ReadStat (commit 0fc1b47a) reads as Stata documents them: format 119's strL references, which haven writes and reads as 2 + 6 bytes where Stata's `dta_119` says 3 + 5 (rStats.js reads Stata's layout, and haven's files with a warning), and the value labels of formats 104 to 108, which haven does not read (105 in LSF order fails with "Unable to allocate memory"; foreign's `write.dta(version = 6)` files keep their labels in rStats.js). | R: haven; error of R: confirmed |
 
 <a id="r-fails-hypothesis-tests"></a>
 
@@ -806,14 +814,6 @@ R stops, returns NA, NaN or Inf, or does not finish where a value exists.
 | Id | Version | Subject | Difference | Related |
 |---|---|---|---|---|
 | D0831 | 1.22.0 | The bases do not depend on the units | For x × 1e300, x × 1e-300 and 1e15 + x, `poly`, `scale`, `ns` and `bs` give the coefficients and predictions of x, in every entry point (lm, glm, multinom, polr, rlm, rq, geeglm, betareg, tobit, lmer, glmer, coxph, survreg). R fails there: poly stops ("NA/NaN/Inf in foreign function call", "0 (non-NA) cases"), scale's coefficient is NA, ns's coefficients change, bs predicts NaN beyond the boundary knots; at x × 1e300 most of R's model functions stop, at x × 1e-300 all but rq; and at 1e15 + x R's knots and centres are rounded to the spacing of 1e15 (poly's predictions off by 4e-2, scale's intercept by 1e-2). rStats.js computes the knots and the centre as differences from the smallest x. | R: betareg |
-
-<a id="r-fails-general"></a>
-
-### General (the whole library)
-
-| Id | Version | Subject | Difference | Related |
-|---|---|---|---|---|
-| D1388 | 1.37.0 | readDta | : files haven 2.5.5 refuses are read: formats 120 and 121 (Stata 18's alias variables; an alias's values are in another frame and are read as missing, with a warning), binary strLs (GSO type 129; read as they are, NULs included, as the format says), and files without variables. haven 2.5.5 also misreads two things that the newer ReadStat (commit 0fc1b47a) reads as Stata documents them: format 119's strL references, which haven writes and reads as 2 + 6 bytes where Stata's `dta_119` says 3 + 5 (rStats.js reads Stata's layout, and haven's files with a warning), and the value labels of formats 104 to 108, which haven does not read (105 in LSF order fails with "Unable to allocate memory"; foreign's `write.dta(version = 6)` files keep their labels in rStats.js). | R: haven; error of R: confirmed |
 
 <a id="r-inaccurate"></a>
 
@@ -1309,6 +1309,9 @@ rStats.js deliberately differs: interface, defaults, stricter checks, convention
 | D1381 | 1.36.0 | readTable, readCsv, readCsv2, readDelim, readDelim2 | a complex column (R's type.convert of "1+2i", "3i", or `colClasses: "complex"`) has the type "complex" and holds texts in R's printed form ("1+2i", "0+3i"), as JavaScript has no complex numbers. | R: base R |
 | D1382 | 1.36.0 | readTable, readCsv, readCsv2, readDelim, readDelim2 | (Japanese text): the text may be given as bytes; without `encoding` they are read as UTF-8, Shift_JIS (Windows-31J) or EUC-JP, the one they fit, with a warning when not UTF-8; a few broken bytes are read as U+FFFD with a warning naming their lines, the rest as it is; a short text that is valid both as UTF-8 and as Shift_JIS (half-width katakana) is read as UTF-8 with a warning; text that fits none is read as windows-1252; with `encoding` given, broken bytes are U+FFFD with a warning; `encoding` takes R's and iconv's names ("CP932", "SJIS", "EUC-JP", "latin1"); the result gives the encoding used. R without `fileEncoding` reads the bytes in the locale's encoding: Shift_JIS in a UTF-8 locale stops with "invalid multibyte string" (R 4.6.2). | R: base R |
 | D1383 | 1.36.0 | readTable, readCsv, readCsv2, readDelim, readDelim2 | (broken text): by default broken text is read as far as it goes, with a warning naming the lines, where R stops or loses data: a quote that is never closed is read as a character (R: no data when it is in the first lines, else the rest of the text in one field); a short line without `fill` is filled (R: "line N did not have K elements"); a line with more fields than the columns adds columns named V and their position (R wraps it into the next row, or stops), as do more fields than names in the first lines (R: "more columns than column names"); a value not of its `colClasses` is missing (R: "scan() expected ..."); missing row names are "NA" and repeated ones are made unique as make.unique does (R: an error). `strict: true` gives R's behaviour; text that R reads without such trouble is read the same either way (the comparisons with R use `strict: true`). | R: base R |
+| D1384 | 1.37.0 | readDta | : strings keep their trailing blanks, which Stata's documentation of the format calls significant ("Leading and trailing blanks are significant"). haven 2.5.5 drops the trailing blanks of str# columns (and keeps those of strLs). | R: haven |
+| D1385 | 1.37.0 | readDta | : the left-aligned date formats (`%-td`, `%-d`, `%-tc`, `%-tC`) are dates and date-times, as in Stata, where the "-" only aligns the text; haven 2.5.5 leaves them as numbers. The weekly to yearly formats (`%tw`, `%tm`, `%tq`, `%th`, `%ty`) and the business calendars (`%tb`) stay numbers in both (the user's decision of 2026-12-08: a month is not a day). | R: haven |
+| D1387 | 1.37.0 | readDta | (1.37.0, Japanese text): the files before format 118 (Stata 13 and earlier) do not declare their encoding; their strings are read as UTF-8, Shift_JIS or EUC-JP, the one their bytes fit (with a warning for Shift_JIS and EUC-JP; windows-1252 when none fits), as the other readers of `/io`. haven reads them as windows-1252: the Japanese files that haven itself writes in versions 8 to 13 (UTF-8 bytes) fail to read ("Unable to convert string to the requested encoding"), and Shift_JIS files of Japanese Stata come back garbled. `encoding: "windows-1252"` reads as haven does. haven's `encoding` does not apply to strLs (it gives their bytes as UTF-8 whatever it says); rStats.js decodes every string in the same encoding. | R: haven |
 
 <a id="design-choice-hypothesis-tests"></a>
 
@@ -1942,9 +1945,6 @@ rStats.js deliberately differs: interface, defaults, stricter checks, convention
 | D0399 |  | NA is represented by NaN | R tells `NA` from `NaN` (for example `table` and `unique` count them apart); rStats.js has one `NaN`. |  |
 | D0402 |  | Computation limits | A call that would allocate more than 2^24 values in one array, or run for more than about 10 seconds, throws a RangeError before it allocates or computes (exact tests suggest `exact: false`); R computes most of these however long they take, or runs out of memory. The bounds are listed in [performance.md](performance.md#limits) and described with R's behaviour under [Hypothesis tests](#design-choice-hypothesis-tests) and [Random numbers](#design-choice-random-numbers) below. | R: base R |
 | D1147 | 1.35.1 | skewness, kurtosis, meanAD and modes drop missing values | (1.35.1, documented): DescTools' Skew, Kurt, MeanAD and Mode (na.rm = FALSE by default) return NA (`Skew(c(0, NA, 0, 3.8e294))`, `Mode(c(1, 1, 2, NA))`); with nothing left rStats.js's type 2 stops as e1071 ("Need at least 3 complete observations."). | R: DescTools, e1071 |
-| D1384 | 1.37.0 | readDta | : strings keep their trailing blanks, which Stata's documentation of the format calls significant ("Leading and trailing blanks are significant"). haven 2.5.5 drops the trailing blanks of str# columns (and keeps those of strLs). | R: haven |
-| D1385 | 1.37.0 | readDta | : the left-aligned date formats (`%-td`, `%-d`, `%-tc`, `%-tC`) are dates and date-times, as in Stata, where the "-" only aligns the text; haven 2.5.5 leaves them as numbers. The weekly to yearly formats (`%tw`, `%tm`, `%tq`, `%th`, `%ty`) and the business calendars (`%tb`) stay numbers in both (the user's decision of 2026-12-08: a month is not a day). | R: haven |
-| D1387 | 1.37.0 | readDta | (1.37.0, Japanese text): the files before format 118 (Stata 13 and earlier) do not declare their encoding; their strings are read as UTF-8, Shift_JIS or EUC-JP, the one their bytes fit (with a warning for Shift_JIS and EUC-JP; windows-1252 when none fits), as the other readers of `/io`. haven reads them as windows-1252: the Japanese files that haven itself writes in versions 8 to 13 (UTF-8 bytes) fail to read ("Unable to convert string to the requested encoding"), and Shift_JIS files of Japanese Stata come back garbled. `encoding: "windows-1252"` reads as haven does. haven's `encoding` does not apply to strLs (it gives their bytes as UTF-8 whatever it says); rStats.js decodes every string in the same encoding. | R: haven |
 
 <a id="matched"></a>
 

@@ -748,7 +748,7 @@
       },
       "notes": "",
       "tags": [
-        "area:general",
+        "area:data-files",
         "pkg:haven"
       ]
     },
@@ -796,7 +796,7 @@
       },
       "notes": "",
       "tags": [
-        "area:general",
+        "area:data-files",
         "pkg:haven",
         "topic:dates-calendar"
       ]
@@ -847,7 +847,7 @@
       },
       "notes": "",
       "tags": [
-        "area:general",
+        "area:data-files",
         "pkg:haven",
         "topic:large"
       ]
@@ -896,7 +896,7 @@
       },
       "notes": "",
       "tags": [
-        "area:general",
+        "area:data-files",
         "pkg:haven",
         "topic:output"
       ]
@@ -947,7 +947,7 @@
       },
       "notes": "",
       "tags": [
-        "area:general",
+        "area:data-files",
         "pkg:haven",
         "topic:large",
         "topic:missing",
