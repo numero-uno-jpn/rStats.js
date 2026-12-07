@@ -152,3 +152,12 @@ were read here only: haven 2.5.5's read_sas against readSas.
   the numbers near 1e-315): its header has 0x32 at byte 35, an alignment mark the reader had treated as 0x22.
   readSas now stops on any mark but 0x22 or 0x33 (test/io/io136.test.ts).
 - crimestats: the download stopped short twice (curl: partial file); both readers refuse the truncated file.
+
+## 8. The audit of the ReadStat port (2026-12-07; the condition 3 of records/PROVENANCE_AUDIT.md)
+
+ReadStat cloned at the pinned commit 0fc1b47a6728ad9f195f535bf9192e0da20e6895 (MIT, readable under the clean-room
+rules): the LICENSE blob 2e12343c and all 16 source blobs named in oracle/io/records/THIRD_PARTY_NOTICES.md exist at
+that commit with exactly those hashes; none of the 16 files carries a copyright or license notice of its own (the
+LICENSE's "except where otherwise noted" applies to none of them). The five ported files of src/io/ name ReadStat and
+THIRD_PARTY_NOTICES.md at their top (sas7bdat.ts had it below the imports; moved up), and the repository's
+THIRD_PARTY_NOTICES.md has the ReadStat section with the MIT text. No other file of src/io/ ports code.

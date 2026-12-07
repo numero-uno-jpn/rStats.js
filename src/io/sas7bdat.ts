@@ -1,3 +1,8 @@
+/**
+ * SAS7BDAT reader. The page/subheader state machine and the format constants are adapted from MIT-licensed ReadStat
+ * (commit 0fc1b47: src/sas/readstat_sas7bdat_read.c, readstat_sas.c, readstat_sas.h); see THIRD_PARTY_NOTICES.md
+ * (ReadStat) for the pinned upstream files and the required notice.
+ */
 import type { BinaryBufferInput } from "./binary.js";
 import type { DataValue, ImportMetadata, ImportResult } from "./types.js";
 import { decompressSasRdc, decompressSasRle } from "./sas-compression.js";
