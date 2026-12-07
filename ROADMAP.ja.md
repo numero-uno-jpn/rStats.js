@@ -106,11 +106,14 @@ Stata が説明を載せていない 104〜112 は ReadStat (MIT、告知つき)
 (`asFactor` は haven の `as_factor` と同じくその値ラベルを水準にする)。`%td` は日付、`%tc`・`%tC` は日時、週〜年の書式は
 haven と同じく数のまま。形式 118 より前 (文字コードを宣言しない) は 1.36.0 の自動判定 (UTF-8・Shift_JIS・EUC-JP・
 windows-1252、警告つき) で読み、`encoding: "windows-1252"` で haven と同じに (`readSav`・`readSas` と同じ形)。
-次に **分類とクラスタリング**。[simple-statistics](https://simple-statistics.github.io/) にあって rStats.js の `kmeans`・
+次に (ユーザーの決定、2026-12-08) **1.37.1: 長いベクトルの記述統計の速さ**: `mean`・`variance`・`sd`・`cov`・`cor` (と同じ和を使うもの) が、
+100 万個でほかの JavaScript のライブラリの 30〜80 倍の時間がかかっていた (2026-12-08 の記事の測定。double-double の和のため)。結果の
+ビットを 1 つも変えずに速くする (全体の試験と、乱数の入力での新旧の一致で確かめる)。その後 (1.38.0) **分類とクラスタリング**。[simple-statistics](https://simple-statistics.github.io/) にあって rStats.js の `kmeans`・
 `hclust`・`cutree`・`lda` で足りないもの: シルエット幅 (`cluster::silhouette`)、階級の区切り (`classInt::classIntervals`:
 Fisher-Jenks・Jenks・等間隔)、単純ベイズの分類器とその予測 (`e1071::naiveBayes`・`predict`: 数値の列は正規分布、
-カテゴリの列は Laplace 平滑化つきの度数)、1 次元の最適な k-means (`Ckmeans.1d.dp`。参照のイメージにまだないので、
-足すかを決める。足さなければ R と照合できない)。関数 6〜8 個、1 版の大きさ。simple-statistics のパーセプトロンは入れない
+カテゴリの列は Laplace 平滑化つきの度数)、1 次元の最適な k-means (`Ckmeans.1d.dp`。参照のイメージに
+足して、関数を呼ぶだけの黒箱として照合する: ユーザーの決定、2026-12-08)。関数 6〜8 個、1 版の大きさ。`classIntervals` は R にある
+style をすべて (ユーザーの決定、2026-12-08: 案どおりの範囲)。simple-statistics のパーセプトロンは入れない
 (対象外の節)。その後に 2026-12-04 の計画の候補: 計数データの回帰 (MASS の
 `glm.nb`・`negative.binomial`、lme4 の `glmer.nb`)、相関のある誤差と反復測定 (nlme の `gls`・`lme`)、ブートストラップ (boot の
 `boot`・`boot.ci`)、一般化加法モデル (mgcv の `gam`)。この 4 つの間の順番は未定。

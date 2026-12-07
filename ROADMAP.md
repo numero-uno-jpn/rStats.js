@@ -120,13 +120,18 @@ values `.a` to `.z` null in the data with their letters kept beside it, so that 
 haven's `as_factor` does; `%td` as dates and `%tc` and `%tC` as date-times, the weekly to yearly formats left as numbers
 as haven leaves them; files before format 118 (which do not declare their encoding) read with the automatic choice of
 1.36.0 (UTF-8, Shift_JIS, EUC-JP or windows-1252, with a warning), and as haven reads them with
-`encoding: "windows-1252"`, as in `readSav` and `readSas`. Then
+`encoding: "windows-1252"`, as in `readSav` and `readSas`. Then (the user, 2026-12-08) **1.37.1: the speed of the
+descriptive statistics on long vectors**: `mean`, `variance`, `sd`, `cov` and `cor` (and what shares their summation)
+took 30 to 80 times as long as the other JavaScript libraries on a million values (an article's measurement of
+2026-12-08), because of their double-double sums; made faster without changing a single bit of their results (every
+test, and old against new on random inputs). Then (1.38.0)
 **classification and clustering**, to cover what [simple-statistics](https://simple-statistics.github.io/) has beyond
 rStats.js's `kmeans`, `hclust`, `cutree` and `lda`: silhouette widths (`cluster::silhouette`), class breaks
 (`classInt::classIntervals`: Fisher-Jenks, Jenks, equal intervals), a naive Bayes classifier with its predictions
 (`e1071::naiveBayes`, `predict`: Gaussian for numbers, counts with Laplace smoothing for categories) and optimal
-one-dimensional k-means (`Ckmeans.1d.dp`, which is not in the reference image yet: whether to add it is to be decided;
-without it the function cannot be compared with R). About 6 to 8 functions, one version. simple-statistics' perceptron
+one-dimensional k-means (`Ckmeans.1d.dp`, added to the reference image and called as a black box: the user,
+2026-12-08). About 6 to 8 functions, one version; `classIntervals` with all of R's styles (the user, 2026-12-08: the
+scope as proposed). simple-statistics' perceptron
 is left out (see Out of scope). After them, the candidates of the plan of 2026-12-04:
 count regression (MASS's `glm.nb`, `negative.binomial`, lme4's `glmer.nb`), correlated errors and repeated measures
 (nlme's `gls` and `lme`), the bootstrap (boot's `boot` and `boot.ci`) and generalised additive models (mgcv's `gam`),
