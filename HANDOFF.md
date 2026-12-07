@@ -29,7 +29,35 @@ haven の read_por で読んで照合。XLSX は R の外 (Python など) で作
    テキストの fixture は持ち込まない (records/PROVENANCE_AUDIT.md の条件)。THIRD_PARTY_NOTICES に ReadStat。全体の試験
    (Node 22 の既定、環境変数なし) 緑: 1031 ファイル・9608 件。Pages から oracle/io/experiments を除外。
    **公開の前に**: ReadStat を移植した 5 ファイルを固定のコミットの ReadStat と突き合わせる (監査の条件 3、MIT なので読んでよい)。
-   次: 仕様の差 (返す形・日付・オプション) → inflate → 網羅の配列での照合。
+
+### 1.36.0 の進み (12-07、セッション 61 の続き)。作業ブランチ dev/io-1.36 (手元だけ)
+設計は `briefs/io-1.36.ja.md`、実験の記録は `experiments/io136-log.md` (1〜5 節)。
+- 93507f6d inflate (RFC 1951/1950 から、Node の zlib と照合) で SAV・XLSX を同期に。
+- 6030a5c3 haven の層 `src/io/haven.ts` (readSas・readXpt・readSav・readPor・asFactor) と入口 `/io`。haven 2.5.5 と
+  38 ファイル・317 件で照合 (`oracle/io-haven.R`)。rDataIO.js 由来の誤りを 3 つ直した: SAS7BDAT の文字コードは見出しの
+  70 バイト目 (47 ではない)、SPSS の非常に長い文字列の実際の配置、XPT の IBM 最大値を Inf に (haven と同じ)。
+- b0480a7f POR: haven は書けないので `oracle/io-por.mjs` で書いて read_por で照合 (16 件、一度で一致)。
+- d8b31832 readxl の層 `src/io/readxl.ts` (readXlsx・excelSheets)。`oracle/io-xlsx.mjs` で 10 冊を書き readxl 1.6.0 と
+  readxl 同梱の例で 156 件照合 (`oracle/io-readxl.R`)。readxl の規則 (型の推定の順、na は元の文字列と比べる、
+  数→論理は C の atoi の下位 32 ビット、1900-02-29 と 1899-12-30 より前は NA と警告、ミリ秒に丸め) は記録の 5 節。
+- 79a484b6 repo の点検への配線 (R の名前の文、分類 Data files、照合の台帳 (fixture は test/fixtures/io-*.json)、
+  README・llms.txt、R の索引、doc の例、デモの NOT_IN_DEMO_YET、CHANGELOG Unreleased)。rDataIO の入口は削除。
+- 4d1301f0 差異 DB D1371〜D1375 (分野 Data files)、docs/ja/api/data-files.json の骨組み (70 項目、未訳)。
+- c0b7d695 ISO の日付・オプションの誤り・入力の型の試験。
+
+**haven と違えたところ (推奨で決めた。ユーザーの確認待ち)**: SAS・SPSS の日付の書式は SAS・SPSS 自身の一覧で読む
+(haven は一部だけ。DATEAMPM は haven では日付、rStats.js は日時)、.sas7bdat の書式に幅をつける (BEST12)、XPT の
+あいまいな末尾に警告。readxl の数→論理の atoi などの癖は**真似た** (誤りとまでは言えないため)。
+
+**1.36.0 の残り (この順)**
+1. 全体の試験 (79a484b6 で流し中) を緑に。
+2. 網羅の配列を強める: 今の照合はファイル × オプションの組を並べたもの。haven (skip × n_max × col_select ×
+   user_na × encoding × ファイルの種類)、readxl (colTypes × colNames × skip × nMax × na × trimWs × guessMax × range) を
+   scripts/fuzz-array.mjs の対の網羅で R に流す。文字コード (windows-1252・Shift_JIS の SAV・SAS) も。
+3. SAS の RLE・RDC で圧縮した公開のファイル (oracle/io/records/FIXTURE_PROVENANCE.md) の照合。
+4. ReadStat の 5 ファイルの突き合わせ (公開の条件)。
+5. TypeDoc、日本語 API の訳 70 項目 (誰が訳すかユーザーに確認)、デモの例 (公開の時に、バイト列を埋め込んだ例と R の結果)、
+   README の大きさの表、Linux の試験、公開 (ユーザーの承認)。
 3. 宿題 (クリーンルーム前のコードの棚卸し)、P5、R への報告の残りは下の節のまま。
 
 ## 1.35.1 を公開した (2026-12-07、セッション 60 の終わり)
