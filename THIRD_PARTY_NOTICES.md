@@ -299,6 +299,59 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 ---
 
+## L-BFGS-B
+
+- Source: L-BFGS-B version 2.1 by Ciyou Zhu, Richard H. Byrd, Peihuang Lu-Chen and Jorge Nocedal, `routines.f`
+  (`setulb`/`mainlb` and their subroutines: the generalized Cauchy point, the subspace minimisation and the
+  limited-memory BFGS matrices; the MINPACK-2 line search `dcsrch`/`dcstep` of J. J. Moré and D. J. Thuente; and the
+  LINPACK/BLAS routines shipped with it). The port was made from the copy on Netlib
+  (https://www.netlib.org/opt/lbfgs_bcm.shar); the authors distribute the same version with its license at
+  https://users.iems.northwestern.edu/~nocedal/lbfgsb.html (`Software/Lbfgsb.2.1.tar.gz`, SHA-256
+  343b566b5b3bd3d762bfafcebf873a1c3285ef49e66711c6853098ab6ec43c62, checked 2026-12-07).
+- Used in: `src/optim/lbfgsb.ts` (the method "L-BFGS-B" of `optim`, and the minimisers built on it)
+- License: BSD-3-Clause. The authors' page: "This software is released under the "New BSD License" (aka "Modified BSD
+  License" or "3-clause license")"; the `License.txt` of their 2.1 distribution is the 3-clause text below, with the
+  copyright holder left blank (here: the authors named above).
+- Condition for use stated by the authors: publications describing work that uses this software, and commercial
+  products using it, quote at least one of: R. H. Byrd, P. Lu and J. Nocedal, "A Limited Memory Algorithm for Bound
+  Constrained Optimization", SIAM Journal on Scientific and Statistical Computing 16 (5) (1995) 1190-1208; C. Zhu,
+  R. H. Byrd and J. Nocedal, "Algorithm 778: L-BFGS-B, FORTRAN routines for large scale bound constrained
+  optimization", ACM Transactions on Mathematical Software 23 (4) (1997) 550-560; J. L. Morales and J. Nocedal,
+  "Remark on Algorithm 778: L-BFGS-B, FORTRAN routines for large scale bound constrained optimization", ACM
+  Transactions on Mathematical Software (2011).
+
+```
+Copyright (c) <year>, <copyright holder>
+All rights reserved.
+
+Redistribution and use in source and binary forms, with or without
+modification, are permitted provided that the following conditions are met:
+    * Redistributions of source code must retain the above copyright
+      notice, this list of conditions and the following disclaimer.
+    * Redistributions in binary form must reproduce the above copyright
+      notice, this list of conditions and the following disclaimer in the
+      documentation and/or other materials provided with the distribution.
+    * Neither the name of the <organization> nor the
+      names of its contributors may be used to endorse or promote products
+      derived from this software without specific prior written permission.
+
+THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" AND
+ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED
+WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE
+DISCLAIMED. IN NO EVENT SHALL <COPYRIGHT HOLDER> BE LIABLE FOR ANY
+DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES
+(INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES;
+LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND
+ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
+(INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS
+SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+```
+
+(The text as in the authors' `License.txt`, its placeholders unfilled; the copyright holders are the authors named
+above.)
+
+---
+
 ## Public-domain sources (listed for attribution)
 
 The following algorithms come from public-domain software. No license terms apply;
@@ -318,11 +371,6 @@ they are listed so that readers can find the originals.
 - netlib fmm (https://netlib.org/fmm/fmin.f; Brent, "Algorithms for Minimization without Derivatives",
   1973, chapter 5): `fmin` (Brent's localmin, golden-section search with parabolic interpolation),
   the minimiser of `optimize` — `src/optim/localmin.ts`
-- L-BFGS-B version 2.1 (C. Zhu, R. H. Byrd, P. Lu-Chen and J. Nocedal; netlib
-  https://www.netlib.org/opt/lbfgs_bcm.shar, `routines.f`, distributed without a copyright notice): `setulb`/`mainlb`
-  and their subroutines (generalized Cauchy point, subspace minimisation, limited-memory BFGS matrices), with the
-  MINPACK-2 line search `dcsrch`/`dcstep` (Moré and Thuente) and the LINPACK/BLAS routines it ships with, the method
-  "L-BFGS-B" of `optim` — `src/optim/lbfgsb.ts`
 - QUADPACK (Piessens, de Doncker-Kapenga, Überhuber, Kahaner 1983): `dqagse` and `dqagie` (adaptive
   Gauss–Kronrod quadrature with extrapolation), behind `integrate` — `src/integrate/quadpack.ts`,
   ported from SciPy's C translation (see SciPy above); and the nodes and weights of its 7-15 Gauss–Kronrod rule,
