@@ -9,9 +9,8 @@
 // Written for rStats.js (no ported code).
 import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
+import { pathToFileURL } from "node:url";
 
-const out = process.argv[2] ?? "test/fixtures/io/por";
-mkdirSync(out, { recursive: true });
 
 // The portable character set: position 64 + i holds the i-th character of this string (the positions that
 // src/io/spss-por.ts reads); the table written maps each position to the byte used for it, here the position itself
@@ -90,7 +89,7 @@ const str = (s) => enc(base30(s.length) + "/" + s);
 const tag = (t) => enc(t);
 
 /** The records of a data set: variables { name, width (0 numeric), fmt [type, width, dec], label, missing, labels } */
-function dataset(vars, rows) {
+export function dataset(vars, rows) {
   const r = [];
   r.push(...str("20261207"), ...str("120000"));
   r.push(...tag("1"), ...str("rStats.js io136"));
@@ -126,43 +125,48 @@ function dataset(vars, rows) {
   return por(r);
 }
 
-const SPSS_EPOCH = 12219379200;
-const day = (iso) => Date.parse(iso + "T00:00:00Z") / 1000 + SPSS_EPOCH;
+// (run directly: the files; imported (scripts/demo-samples.mjs): the writer only)
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+  const out = process.argv[2] ?? "test/fixtures/io/por";
+  mkdirSync(out, { recursive: true });
+  const SPSS_EPOCH = 12219379200;
+  const day = (iso) => Date.parse(iso + "T00:00:00Z") / 1000 + SPSS_EPOCH;
 
-const files = {
-  "basic.por": dataset([
-    { name: "id", width: 0, fmt: [5, 8, 0] },
-    { name: "x", width: 0, label: "A number" },
-    { name: "s", width: 10, label: "Some text" },
-    { name: "d", width: 0, fmt: [20, 11, 0] },
-    { name: "t", width: 0, fmt: [22, 20, 0] },
-    { name: "h", width: 0, fmt: [21, 8, 0] },
-  ], [
-    [1, 0.1, "a", day("2026-12-07"), day("2026-12-07") + 45296.5, 45296.5],
-    [2, -1234.5678, "  lead", day("1960-01-01"), day("1970-01-01"), 0],
-    [3, 1e15, "trail  ", day("1582-10-15"), day("2000-02-29") + 1, 86399],
-    [4, null, "", null, null, null],
-    [5, 1 / 3, "x y", day("2100-02-28"), day("1959-12-31") + 86399, 3600 * 30],
-  ]),
-  "labels.por": dataset([
-    { name: "yn", width: 0, label: "Answer", missing: { values: [8, 9] }, labels: [[1, "Yes"], [2, "No"], [9, "Refused"]] },
-    { name: "rng", width: 0, missing: { range: [97, 99] }, labels: [[1, "Low"], [98, "DK"]] },
-    { name: "lo", width: 0, missing: { lo: -2 }, labels: [[-1, "Neg"]] },
-    { name: "hi", width: 0, missing: { hi: 100 } },
-    { name: "st", width: 4, missing: { values: ["x", "zz"] }, labels: [["a", "Alpha"], ["x", "Missing"]] },
-    { name: "un", width: 0, labels: [[3, "c"], [1, "a"], [2, "same"], [4, "same"], [70, "unused"], [2.5, "half"]] },
-  ], [
-    [1, 1, -5, 1, "a", 3],
-    [2, 50, -1, 99, "b", 1],
-    [8, 97, 0, 100, "x", 2],
-    [9, 98, -2, 101, "", 5],
-    [null, 99, 2, null, "zz", 2.5],
-    [3, -1, -100, 1000, "a", null],
-  ]),
-  "empty.por": dataset([{ name: "a", width: 0 }, { name: "b", width: 3 }], []),
-  "one.por": dataset([{ name: "a", width: 0 }, { name: "b", width: 3 }], [[1.5, "one"]]),
-  "numbers.por": dataset([{ name: "v", width: 0 }],
-    [0.1, 0.2, 0.3, 1e-10, 123456789.123, 2 ** 52 + 1, -0.5, 1e100, 7e-300, Math.PI, Math.E, 1 / 7].map((x) => [x])),
-};
-for (const [name, bytes] of Object.entries(files)) writeFileSync(join(out, name), bytes);
-console.log(`wrote ${Object.keys(files).length} files to ${out}`);
+  const files = {
+    "basic.por": dataset([
+      { name: "id", width: 0, fmt: [5, 8, 0] },
+      { name: "x", width: 0, label: "A number" },
+      { name: "s", width: 10, label: "Some text" },
+      { name: "d", width: 0, fmt: [20, 11, 0] },
+      { name: "t", width: 0, fmt: [22, 20, 0] },
+      { name: "h", width: 0, fmt: [21, 8, 0] },
+    ], [
+      [1, 0.1, "a", day("2026-12-07"), day("2026-12-07") + 45296.5, 45296.5],
+      [2, -1234.5678, "  lead", day("1960-01-01"), day("1970-01-01"), 0],
+      [3, 1e15, "trail  ", day("1582-10-15"), day("2000-02-29") + 1, 86399],
+      [4, null, "", null, null, null],
+      [5, 1 / 3, "x y", day("2100-02-28"), day("1959-12-31") + 86399, 3600 * 30],
+    ]),
+    "labels.por": dataset([
+      { name: "yn", width: 0, label: "Answer", missing: { values: [8, 9] }, labels: [[1, "Yes"], [2, "No"], [9, "Refused"]] },
+      { name: "rng", width: 0, missing: { range: [97, 99] }, labels: [[1, "Low"], [98, "DK"]] },
+      { name: "lo", width: 0, missing: { lo: -2 }, labels: [[-1, "Neg"]] },
+      { name: "hi", width: 0, missing: { hi: 100 } },
+      { name: "st", width: 4, missing: { values: ["x", "zz"] }, labels: [["a", "Alpha"], ["x", "Missing"]] },
+      { name: "un", width: 0, labels: [[3, "c"], [1, "a"], [2, "same"], [4, "same"], [70, "unused"], [2.5, "half"]] },
+    ], [
+      [1, 1, -5, 1, "a", 3],
+      [2, 50, -1, 99, "b", 1],
+      [8, 97, 0, 100, "x", 2],
+      [9, 98, -2, 101, "", 5],
+      [null, 99, 2, null, "zz", 2.5],
+      [3, -1, -100, 1000, "a", null],
+    ]),
+    "empty.por": dataset([{ name: "a", width: 0 }, { name: "b", width: 3 }], []),
+    "one.por": dataset([{ name: "a", width: 0 }, { name: "b", width: 3 }], [[1.5, "one"]]),
+    "numbers.por": dataset([{ name: "v", width: 0 }],
+      [0.1, 0.2, 0.3, 1e-10, 123456789.123, 2 ** 52 + 1, -0.5, 1e100, 7e-300, Math.PI, Math.E, 1 / 7].map((x) => [x])),
+  };
+  for (const [name, bytes] of Object.entries(files)) writeFileSync(join(out, name), bytes);
+  console.log(`wrote ${Object.keys(files).length} files to ${out}`);
+}

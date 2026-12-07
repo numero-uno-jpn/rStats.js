@@ -28,15 +28,21 @@ readxl read the files.
 - `readTable`, `readCsv`, `readCsv2`, `readDelim`, `readDelim2` (base R's `read.table`, `read.csv`, `read.csv2`,
   `read.delim`, `read.delim2`): delimited text from a string or a file's bytes, written anew (the earlier readers of
   rDataIO.js are not used): scan's tokenizing (separators, quotes, comments, blank lines), the header and row names,
-  the number of columns from the first five lines, fill and flush, type.convert (logical, integer, double, complex,
-  character, factors), make.names, and R's warnings; UTF-8 or Shift_JIS found automatically, a byte-order mark
-  dropped. Compared with R on files.
+  the number of columns (the first line's fields, or col.names, and the next four lines), fill and flush,
+  type.convert (logical, integer, double, complex, character, factors), make.names, and R's warnings; UTF-8 or
+  Shift_JIS found automatically, a byte-order mark dropped. Compared with R on files and on covering arrays of the
+  options (986 cases).
 - Japanese text (beyond haven): a file that declares no character encoding (every SAS transport file; SPSS and SAS
   files without the record) is read as UTF-8 or Shift_JIS as its strings fit, with a warning when Shift_JIS;
   `encoding: "auto"` does so whatever the file declares; `encoding` takes R's names ("CP932", "SJIS", "EUC-JP"); a
   file that declares UTF-8 with other bytes gets a warning; the result's `encoding` says which was used. Excel
   workbooks are UTF-8 by their format. Compared with haven reading Shift_JIS files with encoding = "CP932".
 - ReadStat (MIT) in THIRD_PARTY_NOTICES: the readers of SAS and SPSS files adapt it.
+- The demo's Data files tab: reads a file the user chooses (in the browser; nothing is sent) or one of the sample
+  files in `demo/samples/` (one small survey as CSV in UTF-8 and Shift_JIS, TSV, SPSS `.sav`, `.zsav` and `.por`, SAS
+  `.sas7bdat` and `.xpt`, Excel `.xlsx`; offered for download, written by `scripts/demo-samples.R` and
+  `scripts/demo-samples.mjs`), with the options that change the result, and shows the columns, the first rows, the
+  warnings and the same reading in R and in JavaScript.
 
 ## 1.35.1 - 2026-12-07
 

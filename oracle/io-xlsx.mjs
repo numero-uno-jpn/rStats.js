@@ -10,10 +10,9 @@
 // or null (no cell). Written for rStats.js (no ported code).
 import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
+import { pathToFileURL } from "node:url";
 import { deflateRawSync } from "node:zlib";
 
-const out = process.argv[2] ?? "test/fixtures/io/xlsx";
-mkdirSync(out, { recursive: true });
 
 // ---- ZIP ----
 const CRC_TABLE = new Uint32Array(256).map((_, n) => {
@@ -77,7 +76,7 @@ const colName = (j) => {
 };
 
 /** sheets: [{ name, rows: [[cell, ...], ...], merged?: ["A1:B1"] }]; options: { date1904, deflate } */
-function workbook(sheets, options = {}) {
+export function workbook(sheets, options = {}) {
   const shared = [];
   const sharedIndex = new Map();
   const si = (s) => {
@@ -148,86 +147,91 @@ function workbook(sheets, options = {}) {
   return zip(files, options.deflate ?? true);
 }
 
-// ---- the workbooks ----
-const D = (date, fmt) => ({ date, fmt });
-const books = {
-  // every kind of cell under a header
-  "types.xlsx": [{ name: "types", rows: [
-    ["num", "text", "bool", "date", "datetime", "time", "mixed", "blank", "err", "formula"],
-    [1, "a", true, D(46363, 14), D(46363.5234375, 22), D(0.5, "h:mm"), 1, null, { error: "#DIV/0!" }, { formula: "1+1", value: 2 }],
-    [2.5, " b ", false, D(1, 14), D(60, 22), D(1.75, "[h]:mm:ss"), "x", null, 3, { formula: "\"a\"&\"b\"", value: "ab" }],
-    [-1e10, { inline: "inline" }, null, D(61, "yyyy-mm-dd"), D(0, 22), D(0.000011574, "h:mm:ss"), true, null, { error: "#N/A" }, { formula: "A2", value: 1 }],
-    [null, "", true, null, D(2958465.99999, 22), null, D(46363, 14), null, null, null],
-    [0, "NA", false, D(46000, "d-mmm-yy"), D(46000.25, "m/d/yy h:mm"), D(0.25, "hh:mm AM/PM"), null, null, 4, { formula: "1/3", value: 1 / 3 }],
-  ] }],
-  // the 1904 date system
-  "date1904.xlsx": [{ name: "d", rows: [["d", "n"], [D(0, 14), 0], [D(44897, 14), 1], [D(1.5, 22), 2]] }],
-  // headers: blank, duplicated, numbers, padded, a date
-  "names.xlsx": [{ name: "names", rows: [
-    ["x", null, "x", " y ", 12, D(46363, 14), "", "x"],
-    [1, 2, 3, 4, 5, 6, 7, 8],
-    [9, 10, 11, 12, 13, 14, 15, 16],
-  ] }],
-  // empty leading rows and columns, trailing empties, a gap row, merged cells
-  "layout.xlsx": [{ name: "layout", rows: [
-    [],
-    [null, null],
-    [null, "a", "b", null, "d"],
-    [null, 1, "u", null, 4],
-    [],
-    [null, 2, "v", null, null],
-    [null, null, null, null, { blankStyled: 14 }],
-  ], merged: ["B3:C3"] }],
-  // several sheets, sheet names with spaces and non-ASCII
-  "sheets.xlsx": [
-    { name: "first", rows: [["a"], [1]] },
-    { name: "second sheet", rows: [["b", "c"], [2, "x"], [3, "y"]] },
-    { name: "日本語", rows: [["名前", "値"], ["一", 1], ["二", 2]] },
-    { name: "empty", rows: [] },
-  ],
-  // the type guess over many rows: a column that turns to text late, numbers stored as text, NA strings
-  "guess.xlsx": [{ name: "g", rows: [
-    ["late", "numtext", "nas", "logi", "allblank", "numlogi"],
-    ...Array.from({ length: 1500 }, (_, i) => [
-      i === 1200 ? "late text" : i, String(i), i % 3 === 0 ? "NA" : i % 3 === 1 ? "" : i, i % 2 === 0, null, i === 5 ? 1 : true,
-    ]),
-  ] }],
-  // more of the type guess: booleans and dates, dates and numbers, numbers and booleans; numbers written as text
-  "guess2.xlsx": [{ name: "g2", rows: [
-    ["booldate", "datenum", "numbool", "numtext", "datebool", "errs", "spaces"],
-    [true, D(46363, 14), 1, 1e21, D(1, 14), { error: "#VALUE!" }, "  "],
-    [D(46363, 14), 1, false, "t", true, { error: "#REF!" }, " a"],
-    [null, null, null, 1e-7, null, null, null],
-    [false, D(2, 22), 2, 123456789012345680, D(3, 14), null, "b "],
-    [null, null, null, 0.30000000000000004, null, null, null],
-    [null, null, null, 1 / 3, null, null, null],
-    [null, null, null, -0, null, null, null],
-    [null, null, null, 1e15, null, null, null],
-    [null, null, null, 100000, null, null, null],
-    [null, null, null, 1234567.1, null, null, null],
-    [null, null, null, 9007199254740993, null, null, null],
-    [null, null, null, -2.5e-300, null, null, null],
-    [null, null, null, 0.1, null, null, null],
-  ] }],
-  // na against numbers, booleans and dates; an empty string cell
-  "na.xlsx": [{ name: "na", rows: [
-    ["n", "b", "d", "t"],
-    [0, true, D(46363, 14), "0"],
-    [1.5, false, D(1, 14), "1.5"],
-    [-1, true, D(46363, 14), "TRUE"],
-    [1e5, false, null, ""],
-  ] }],
-  // serials around the limits of dates, and texts in typed columns
-  "serials.xlsx": [{ name: "s", rows: [
-    ["serial", "asdate", "text"],
-    ...[-1, -2, -100, -693593, -693594, -1e6, 2958465, 2958466, 1e7, 0.5, 59.999999, 60.5, 61, -0.5].map((x, i) =>
-      [x, D(x, 14), ["1", "1.5e3", " 2 ", "0x10", "Inf", "TRUE", "true", "T", "F", "false", "2026-12-07", "1,000", "", "NA"][i]]),
-  ] }],
-  // stored (not deflated) parts
-  "stored.xlsx": [{ name: "s", rows: [["a", "b"], [1, "x"], [2, "y"]] }],
-};
-for (const [name, sheets] of Object.entries(books)) {
-  const opts = name === "date1904.xlsx" ? { date1904: true } : name === "stored.xlsx" ? { deflate: false } : {};
-  writeFileSync(join(out, name), workbook(sheets, opts));
+// (run directly: the files; imported (scripts/demo-samples.mjs): the writer only)
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+  const out = process.argv[2] ?? "test/fixtures/io/xlsx";
+  mkdirSync(out, { recursive: true });
+  // ---- the workbooks ----
+  const D = (date, fmt) => ({ date, fmt });
+  const books = {
+    // every kind of cell under a header
+    "types.xlsx": [{ name: "types", rows: [
+      ["num", "text", "bool", "date", "datetime", "time", "mixed", "blank", "err", "formula"],
+      [1, "a", true, D(46363, 14), D(46363.5234375, 22), D(0.5, "h:mm"), 1, null, { error: "#DIV/0!" }, { formula: "1+1", value: 2 }],
+      [2.5, " b ", false, D(1, 14), D(60, 22), D(1.75, "[h]:mm:ss"), "x", null, 3, { formula: "\"a\"&\"b\"", value: "ab" }],
+      [-1e10, { inline: "inline" }, null, D(61, "yyyy-mm-dd"), D(0, 22), D(0.000011574, "h:mm:ss"), true, null, { error: "#N/A" }, { formula: "A2", value: 1 }],
+      [null, "", true, null, D(2958465.99999, 22), null, D(46363, 14), null, null, null],
+      [0, "NA", false, D(46000, "d-mmm-yy"), D(46000.25, "m/d/yy h:mm"), D(0.25, "hh:mm AM/PM"), null, null, 4, { formula: "1/3", value: 1 / 3 }],
+    ] }],
+    // the 1904 date system
+    "date1904.xlsx": [{ name: "d", rows: [["d", "n"], [D(0, 14), 0], [D(44897, 14), 1], [D(1.5, 22), 2]] }],
+    // headers: blank, duplicated, numbers, padded, a date
+    "names.xlsx": [{ name: "names", rows: [
+      ["x", null, "x", " y ", 12, D(46363, 14), "", "x"],
+      [1, 2, 3, 4, 5, 6, 7, 8],
+      [9, 10, 11, 12, 13, 14, 15, 16],
+    ] }],
+    // empty leading rows and columns, trailing empties, a gap row, merged cells
+    "layout.xlsx": [{ name: "layout", rows: [
+      [],
+      [null, null],
+      [null, "a", "b", null, "d"],
+      [null, 1, "u", null, 4],
+      [],
+      [null, 2, "v", null, null],
+      [null, null, null, null, { blankStyled: 14 }],
+    ], merged: ["B3:C3"] }],
+    // several sheets, sheet names with spaces and non-ASCII
+    "sheets.xlsx": [
+      { name: "first", rows: [["a"], [1]] },
+      { name: "second sheet", rows: [["b", "c"], [2, "x"], [3, "y"]] },
+      { name: "日本語", rows: [["名前", "値"], ["一", 1], ["二", 2]] },
+      { name: "empty", rows: [] },
+    ],
+    // the type guess over many rows: a column that turns to text late, numbers stored as text, NA strings
+    "guess.xlsx": [{ name: "g", rows: [
+      ["late", "numtext", "nas", "logi", "allblank", "numlogi"],
+      ...Array.from({ length: 1500 }, (_, i) => [
+        i === 1200 ? "late text" : i, String(i), i % 3 === 0 ? "NA" : i % 3 === 1 ? "" : i, i % 2 === 0, null, i === 5 ? 1 : true,
+      ]),
+    ] }],
+    // more of the type guess: booleans and dates, dates and numbers, numbers and booleans; numbers written as text
+    "guess2.xlsx": [{ name: "g2", rows: [
+      ["booldate", "datenum", "numbool", "numtext", "datebool", "errs", "spaces"],
+      [true, D(46363, 14), 1, 1e21, D(1, 14), { error: "#VALUE!" }, "  "],
+      [D(46363, 14), 1, false, "t", true, { error: "#REF!" }, " a"],
+      [null, null, null, 1e-7, null, null, null],
+      [false, D(2, 22), 2, 123456789012345680, D(3, 14), null, "b "],
+      [null, null, null, 0.30000000000000004, null, null, null],
+      [null, null, null, 1 / 3, null, null, null],
+      [null, null, null, -0, null, null, null],
+      [null, null, null, 1e15, null, null, null],
+      [null, null, null, 100000, null, null, null],
+      [null, null, null, 1234567.1, null, null, null],
+      [null, null, null, 9007199254740993, null, null, null],
+      [null, null, null, -2.5e-300, null, null, null],
+      [null, null, null, 0.1, null, null, null],
+    ] }],
+    // na against numbers, booleans and dates; an empty string cell
+    "na.xlsx": [{ name: "na", rows: [
+      ["n", "b", "d", "t"],
+      [0, true, D(46363, 14), "0"],
+      [1.5, false, D(1, 14), "1.5"],
+      [-1, true, D(46363, 14), "TRUE"],
+      [1e5, false, null, ""],
+    ] }],
+    // serials around the limits of dates, and texts in typed columns
+    "serials.xlsx": [{ name: "s", rows: [
+      ["serial", "asdate", "text"],
+      ...[-1, -2, -100, -693593, -693594, -1e6, 2958465, 2958466, 1e7, 0.5, 59.999999, 60.5, 61, -0.5].map((x, i) =>
+        [x, D(x, 14), ["1", "1.5e3", " 2 ", "0x10", "Inf", "TRUE", "true", "T", "F", "false", "2026-12-07", "1,000", "", "NA"][i]]),
+    ] }],
+    // stored (not deflated) parts
+    "stored.xlsx": [{ name: "s", rows: [["a", "b"], [1, "x"], [2, "y"]] }],
+  };
+  for (const [name, sheets] of Object.entries(books)) {
+    const opts = name === "date1904.xlsx" ? { date1904: true } : name === "stored.xlsx" ? { deflate: false } : {};
+    writeFileSync(join(out, name), workbook(sheets, opts));
+  }
+  console.log(`wrote ${Object.keys(books).length} workbooks to ${out}`);
 }
-console.log(`wrote ${Object.keys(books).length} workbooks to ${out}`);

@@ -1,5 +1,6 @@
 // rStats.js demo: loads the library (jsDelivr by default, ../dist/rstats.js with ?src=local) and the area bundles that
-// are separate files (mixed, regression, multivariate, timeseries, smoothing, causal, plot, emmeans), and builds the tabs.
+// are separate files (mixed, regression, multivariate, timeseries, smoothing, causal, plot, emmeans, io), and builds the
+// tabs.
 
 import { applyI18n, getLang, initLang, setLang, t } from "./i18n.js";
 import { h, setChildren, setCodeRunner, storage } from "./util.js";
@@ -14,6 +15,7 @@ import { createAreaTab } from "./areas.js";
 import { createDescriptiveTab } from "./descriptive.js";
 import { createNumericsTab } from "./numerics.js";
 import { createCompareTab } from "./examples.js";
+import { createDataFilesTab } from "./dataFiles.js";
 import { mergeLib } from "./exampleEval.js";
 
 /** The release whose build is loaded from jsDelivr. */
@@ -43,19 +45,21 @@ const causalUrl = `${distUrl}causal.js`;
 const plotUrl = `${distUrl}plot.js`;
 /** The estimated-marginal-means area (emmeans, contrast, from 1.23.0): a separate file, since it is not in dist/rstats.js */
 const emmeansUrl = `${distUrl}emmeans.js`;
+/** The data-file readers (readCsv, readSav, readXlsx, from 1.36.0): a separate file, since it is not in dist/rstats.js */
+const ioUrl = `${distUrl}io.js`;
 /**
  * The random numbers of the per-area bundles (their shared chunks): the areas above have a generator of their own,
  * apart from dist/rstats.js's, so setSeed seeds both (mediate in causal.js draws from the area generator, from 1.16.0)
  */
 const areaRandomUrl = `${distUrl}distributions.js`;
 
-const ALL_TABS = ["distributions", "descriptive", "special", "random", "tests", "models", "survival", "meta", "multivariate", "timeseries", "smoothing", "causal", "linalg", "numerics", "plots", "compare"];
+const ALL_TABS = ["distributions", "descriptive", "files", "special", "random", "tests", "models", "survival", "meta", "multivariate", "timeseries", "smoothing", "causal", "linalg", "numerics", "plots", "compare"];
 /**
  * Tabs that need functions newer than some builds: shown only when the loaded build has them (the area tabs need
  * their area files, which older builds lack: mixed and regression from 1.7.0, timeseries from 1.11.0, causal from
- * 1.12.0, plot from 1.21.0, smoothing from 1.30.0)
+ * 1.12.0, plot from 1.21.0, smoothing from 1.30.0, io from 1.36.0)
  */
-const NEEDS = { descriptive: "quantile", numerics: "integrate", plots: "survPlotData", models: "lm", survival: "survfit", meta: "rma", multivariate: "hclust", timeseries: "acf", smoothing: "loess", causal: "match" };
+const NEEDS = { files: "readCsv", descriptive: "quantile", numerics: "integrate", plots: "survPlotData", models: "lm", survival: "survfit", meta: "rma", multivariate: "hclust", timeseries: "acf", smoothing: "loess", causal: "match" };
 let TAB_IDS = ALL_TABS;
 
 const statusEl = document.getElementById("status");
@@ -172,6 +176,7 @@ function buildTabs(ctx) {
   const factories = {
     distributions: createDistributionsTab,
     descriptive: createDescriptiveTab,
+    files: createDataFilesTab,
     numerics: createNumericsTab,
     special: createSpecialTab,
     random: createRandomTab,
@@ -254,9 +259,10 @@ async function start() {
   let causal;
   let plot;
   let emm;
+  let io;
   let areaRandom;
   try {
-    [lib, mixed, regression, multivariate, timeseries, smoothing, causal, plot, emm, areaRandom] = await Promise.all([
+    [lib, mixed, regression, multivariate, timeseries, smoothing, causal, plot, emm, io, areaRandom] = await Promise.all([
       import(libUrl), import(mixedUrl), import(regressionUrl), import(multivariateUrl),
       // a release before 1.11.0 has no timeseries.js: the demo then runs without it
       import(timeseriesUrl).catch(() => ({})),
@@ -268,6 +274,8 @@ async function start() {
       import(plotUrl).catch(() => ({})),
       // and a release before 1.23.0 no emmeans.js
       import(emmeansUrl).catch(() => ({})),
+      // and a release before 1.36.0 no io.js
+      import(ioUrl).catch(() => ({})),
       import(areaRandomUrl).catch(() => ({})),
     ]);
   } catch (err) {
@@ -283,11 +291,12 @@ async function start() {
   const causalNames = new Set(Object.keys(causal));
   const plotNames = new Set(Object.keys(plot));
   const emmNames = new Set(Object.keys(emm));
+  const ioNames = new Set(Object.keys(io));
   const [examplesFile, rResults] = await Promise.all([fetchJSON("examples.json"), fetchJSON("r-results.json")]);
   const ctx = {
-    lib: mergeLib(lib, [mixed, regression, multivariate, timeseries, smoothing, causal, plot, emm], areaRandom),
+    lib: mergeLib(lib, [mixed, regression, multivariate, timeseries, smoothing, causal, plot, emm, io], areaRandom),
     // the same files for demo/exampleWorker.js, which computes the examples off the page's thread
-    libUrls: { lib: libUrl, areas: [mixedUrl, regressionUrl, multivariateUrl, timeseriesUrl, smoothingUrl, causalUrl, plotUrl, emmeansUrl], areaRandom: areaRandomUrl },
+    libUrls: { lib: libUrl, areas: [mixedUrl, regressionUrl, multivariateUrl, timeseriesUrl, smoothingUrl, causalUrl, plotUrl, emmeansUrl, ioUrl], areaRandom: areaRandomUrl },
     // ?worker=0: the examples computed on the page itself (the fallback, also for tests)
     noWorker: params.get("worker") === "0",
     examples: Array.isArray(examplesFile?.examples) ? examplesFile.examples : null,
@@ -305,8 +314,9 @@ async function start() {
       const fromCausal = unique.filter((n) => causalNames.has(n));
       const fromPlot = unique.filter((n) => plotNames.has(n));
       const fromEmm = unique.filter((n) => emmNames.has(n));
+      const fromIo = unique.filter((n) => ioNames.has(n));
       const fromMain = unique.filter((n) => !mixedNames.has(n) && !regressionNames.has(n) && !multivariateNames.has(n) &&
-        !timeseriesNames.has(n) && !smoothingNames.has(n) && !causalNames.has(n) && !plotNames.has(n) && !emmNames.has(n));
+        !timeseriesNames.has(n) && !smoothingNames.has(n) && !causalNames.has(n) && !plotNames.has(n) && !emmNames.has(n) && !ioNames.has(n));
       return [
         ...(fromMain.length ? [`const { ${fromMain.join(", ")} } = await import("${libUrl}");`] : []),
         ...(fromMixed.length ? [`const { ${fromMixed.join(", ")} } = await import("${mixedUrl}");`] : []),
@@ -317,6 +327,7 @@ async function start() {
         ...(fromCausal.length ? [`const { ${fromCausal.join(", ")} } = await import("${causalUrl}");`] : []),
         ...(fromPlot.length ? [`const { ${fromPlot.join(", ")} } = await import("${plotUrl}");`] : []),
         ...(fromEmm.length ? [`const { ${fromEmm.join(", ")} } = await import("${emmeansUrl}");`] : []),
+        ...(fromIo.length ? [`const { ${fromIo.join(", ")} } = await import("${ioUrl}");`] : []),
       ].join("\n");
     },
   };

@@ -84,6 +84,16 @@ haven の read_por で読んで照合。XLSX は R の外 (Python など) で作
 2. (済 12-07) 日本語 API の訳 120 項目 (docs/ja/api/data-files.json): ユーザーの指示で Sonnet のエージェントが訳した (25a9fbeb、
    用語集に 15 語を追記)。「詰め物」(padding) を「パディング」に直すかはユーザーに確認中。
    差異 DB の日本語は書いた。
+2b. (済 12-07) **デモの「データファイル」タブ** (ユーザーの指示: 実際にファイルを読む機能、サンプルは repo に置いて
+   ダウンロードできるように)。`demo/dataFiles.js`: 手元のファイルを選ぶか `demo/samples/` のサンプル 11 個 (調査 12 人分を
+   CSV UTF-8・Shift_JIS、TSV、sav・zsav・por、sas7bdat・xpt、xlsx で。`scripts/demo-samples.R` (haven) と
+   `scripts/demo-samples.mjs` (oracle の POR・XLSX の書き出しを関数にして使う) で作る) を読み、列・最初の 50 行・警告・R と JS の
+   コードを出す。形式に応じたオプション (文字コード、header、asFactor、userNa、dates: "iso"、シート)。`test/io/demoSamples.test.ts`
+   で全サンプルが同じ値に読めることを確認。タブは io.js のある版でだけ出る (CDN は 1.35.1 なので公開までは ?src=local で確認、
+   playwright で英日・スマホ幅を確認済み)。
+   **未解明 (POR の文字集合)**: oracle/io-por.mjs の書き出しで ":" を書くと、rStats.js も haven (ReadStat) も "`" と読む。
+   書き出しの表が 1 つずれているのか、ReadStat の表がずれているのか (位置 148 の "?" の有無) は未確認。R との違いではない。
+   サンプルではその記号を使わない。
 3. デモの例 (公開の時: バイト列を埋め込んだ例と R の結果、NOT_IN_DEMO_YET を空に)、README の大きさの表
    (`node scripts/size-tables.mjs`)、版上げ、CHANGELOG の日付。
 4. 公開 (ユーザーの承認): 1.35.1 と同じ手順。
