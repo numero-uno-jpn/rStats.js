@@ -33,15 +33,28 @@ NEW-ts-50 と同じ)。
 鋭く上がり推定値の最大を超える (tau2 1000・rho -0.3333 で +0.32)。R と rStats.js の推定値は同じ局所的な最大で、profile の
 再当てはめがこの尾根に乗るかどうかで上限が違う。rStats.js は変えていない。
 
+### P6 の進み (12-06〜07、同じセッション)
+- **差異 DB**: 試験の仮の番号 NEW-* 422 個 (と記録だけの案 34 個) を D1088〜D1370 (283 項目、関連する番号はまとめた) と
+  既存の項目 (D0401・D0979・D0809・D1084・D0926 など) に写した。試験の理由は `D1234 (NEW-x-1, ...)` の形 (元の番号を
+  括弧に残す)。英文は私、**日本語は `- (未訳) ` + 英文の仮の文** (ユーザーの決定: 和訳は ChatGPT)。未解明と書かれていた
+  NEW-reg-60b・73・77・78、NEW-models-6、NEW-htestA-9、NEW-qcc-29 は UNRESOLVED-* に改名 (P5 へ)。R068・R069 を項目に
+  つないだ。道具は `~/.claude/jobs/e76da9c2/tmp/p6/` (apply.mjs: バッチの JSON → `differences.mjs add` と理由の置き換え、
+  move.mjs: 項目の移動)。試験の中で理由の先頭で既知を見分ける所 (numerics-deriv の STALE、fcarima の OWNERS、glmnet の
+  CV3_ONLY) は合わせて直した。
+- **svyglm の向きの訂正**: 欠測のある行で survey の標準誤差は rStats.js の √(N(n−1)/((N−1)n)) 倍 (小さい、case 357 で
+  0.997775 を実測)。以前の記録 (この HANDOFF のセッション 56 の節を含む) の「大きい」は逆だった。TSDoc・D1315・試験の理由を直した。
+- **CHANGELOG**: 1.35.1 (unreleased) を書いた (397f99ca)。「Changed results」を先頭に。
+- **和訳の依頼**: 入口 `briefs/check-1.35.1/translate-ja.md` (差異 DB 283 件、API 263 件、書き込みは `dev/check-1.35.1-ja`
+  だけ)。ChatGPT は GitHub から読むので **dev/check-1.35.1 の push の許可がユーザーから要る** (dev/** は Actions なし)。
+- 全体の試験: b8995c5f で緑 (1019 ファイル)。**PATH で Node 18 (/usr/local/bin) が先に来ることがある**: 試験と scripts は
+  `fnm exec --using default -- ...` で流す (r-index.mjs は Node 18 で失敗する)。
+
 ### 残りの作業 (この順)
-1. 3da11541・f2d2d384・cbc5cff8 の全体の試験 (3da11541 は流し中だった: `~/.claude/jobs/e76da9c2/tmp/full-3da11541.txt`)。
-2. P6 (差異 DB・CHANGELOG・訳。各記録の NEW-* と「結果が変わる修正」、今回の NEW-mpost-4・NEW-mcoxme-3/4・NEW-Cmv-10・
-   clmm の正則化・coxme の分離)。各報告の「直していない誤り」BUG-reg-1・6・14・15・18・19 は
-   P3 の途中ですでに直してあった (check1351Fixes-p3b に回帰の試験)。P4 で残るのは rStats.js の「限界」として既知にある
-   NEW-emm-5 (1e8 + x の共分散を陽な行列で持つ桁落ち)・NEW-mixed-4 (少数の 2 値の glmer が収束しない) と、lmer(REML: false)
-   が θ 0 の局所解に止まる case 197 (lme4 も同じ。profile では直した) だけ。どれも直すなら大きめの改造なので、**ユーザーの決定
-   (12-06、推奨どおり): 1.35.1 では差異 DB の「限界」に書いて次の版へ**。次は P6。
-3. 以降はセッション 59 の節の 2〜3 のまま (R への報告の残り、公開の前の相談)。
+1. 和訳: push の許可 → ユーザーが ChatGPT に依頼 → 取り込み (`git fetch`、`dev/check-1.35.1-ja` を確かめて取り込み、
+   `node scripts/differences.mjs render` と `check`、`node scripts/api-ja-extract.mjs` で stale 0、全体の試験)。
+2. P5 (未解明の依頼文、ChatGPT): UNRESOLVED-* の一覧から分野ごとに 1 通 (クリーンルームを毎回)。
+3. P6 の残り: exempt の combos の点検、Node 22 の全体の試験、ブラウザの試験、TypeDoc、索引、r-experiment-check。
+4. R への報告の残り (セッション 59 の節の順)、公開の前の相談 (セッション 59 の節の 3)。
 
 ## セッション 59 (2026-12-06): 小さな残りを済ませた。エージェントなし
 
