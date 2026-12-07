@@ -7,7 +7,7 @@ While the version is 0.x, a minor release (0.y.0) may contain breaking changes;
 they are listed under **Breaking** for each release. From 1.0.0 the project follows
 [Semantic Versioning](https://semver.org/).
 
-## Unreleased
+## 1.36.0 - 2026-12-07
 
 Reading data files: a new entry point `/io` (Issue #586) with the readers of the author's working repository
 rDataIO.js, brought in without its history (`oracle/io/README.md`), made synchronous, and shaped as R's haven and
