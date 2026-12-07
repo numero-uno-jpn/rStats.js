@@ -581,6 +581,44 @@ thead th {
   white-space: normal;
   overflow-wrap: anywhere;
 }
+/* the sample files of the Data files tab: one row each, wrapping on a narrow screen */
+.sample-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.sample-item {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px 16px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--border);
+}
+.sample-item:last-child {
+  border-bottom: 0;
+}
+.sample-main {
+  flex: 1 1 260px;
+  min-width: 0;
+}
+.sample-main .hint {
+  margin: 2px 0 0;
+}
+.sample-format {
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+.sample-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.files-warning-list {
+  margin: 4px 0 0;
+  padding-left: 1.2em;
+}
 .matrix-wrap {
   width: fit-content;
 }

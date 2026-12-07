@@ -7,6 +7,47 @@ While the version is 0.x, a minor release (0.y.0) may contain breaking changes;
 they are listed under **Breaking** for each release. From 1.0.0 the project follows
 [Semantic Versioning](https://semver.org/).
 
+## 1.36.0 - 2026-12-07
+
+Reading data files: a new entry point `/io` (Issue #586) with the readers of the author's working repository
+rDataIO.js, brought in without its history (`oracle/io/README.md`), made synchronous, and shaped as R's haven and
+readxl read the files.
+
+### Added
+
+- `readSas`, `readXpt`, `readSav`, `readPor` and `asFactor` (haven's `read_sas`, `read_xpt`, `read_sav`, `read_por`,
+  `as_factor`): SAS data sets (`.sas7bdat`, RLE and RDC compression included), SAS transport files (`.xpt` V5 and
+  V8), SPSS files (`.sav`, `.zsav`, `.por`), from the file's bytes, with the options `colSelect`, `skip`, `nMax`,
+  `userNa`, `encoding` and `dates`. Variable labels, value labels (in the file's order), user-defined missing values
+  and formats beside the data; dates, date-times and times as R holds them (days and seconds since 1970-01-01 UTC)
+  or as ISO strings. Compared with haven 2.5.5 on files it wrote and on portable files written for the comparison.
+- `readXlsx` and `excelSheets` (readxl's `read_excel`, `excel_sheets`): Excel workbooks (`.xlsx`) with `sheet`,
+  `range`, `colNames`, `colTypes`, `na`, `trimWs`, `skip`, `nMax`, `guessMax` and `dates`; readxl's guess of the
+  column types, its repair of names, its coercions and warnings. Compared with readxl 1.6.0 on workbooks written for
+  the comparison and on readxl's own examples.
+- `readTable`, `readCsv`, `readCsv2`, `readDelim`, `readDelim2` (base R's `read.table`, `read.csv`, `read.csv2`,
+  `read.delim`, `read.delim2`): delimited text from a string or a file's bytes, written anew (the earlier readers of
+  rDataIO.js are not used): scan's tokenizing (separators, quotes, comments, blank lines), the header and row names,
+  the number of columns (the first line's fields, or col.names, and the next four lines), fill and flush,
+  type.convert (logical, integer, double, complex, character, factors), make.names, and R's warnings; UTF-8 or
+  Shift_JIS found automatically, a byte-order mark dropped. Compared with R on files and on covering arrays of the
+  options (986 cases). Beyond R, broken text is read as far as it goes, with warnings naming the lines, where R stops
+  or loses data (a quote never closed, short and long lines, more fields than names, values not of their
+  `colClasses`, missing or repeated row names); `strict: true` gives R's behaviour.
+- Japanese text (beyond haven and R): text or a file that declares no character encoding (CSV; every SAS transport
+  file; SPSS and SAS files without the record) is read as UTF-8, Shift_JIS or EUC-JP, the one its bytes fit, with a
+  warning when not UTF-8; a few broken bytes are read as U+FFFD with a warning, the rest as it is; a short text valid
+  in both UTF-8 and Shift_JIS is read as UTF-8 with a warning; `encoding: "auto"` does so whatever the file
+  declares; `encoding` takes R's names ("CP932", "SJIS", "EUC-JP"); a file that declares UTF-8 with other bytes is
+  read as `"auto"`, with a warning; the result's `encoding` says which was used. Excel workbooks are UTF-8 by their
+  format. Compared with haven reading Shift_JIS files with encoding = "CP932".
+- ReadStat (MIT) in THIRD_PARTY_NOTICES: the readers of SAS and SPSS files adapt it.
+- The demo's Data files tab: reads a file the user chooses (in the browser; nothing is sent) or one of the sample
+  files in `demo/samples/` (one small survey as CSV in UTF-8 and Shift_JIS, TSV, SPSS `.sav`, `.zsav` and `.por`, SAS
+  `.sas7bdat` and `.xpt`, Excel `.xlsx`; offered for download, written by `scripts/demo-samples.R` and
+  `scripts/demo-samples.mjs`), with the options that change the result, and shows the columns, the first rows, the
+  warnings and the same reading in R and in JavaScript.
+
 ## 1.35.1 - 2026-12-07
 
 Comparisons with R of every exported function on covering arrays of its options and input axes (pairs of options and

@@ -990,3 +990,24 @@
 | semiparametric one-way layout | セミパラメトリックな一元配置 | 1.33.0。`free1way` |
 | Jeffreys prior penalisation | Jeffreys 事前分布による罰則 | 1.33.0。`free1way` の `MPL_Jeffreys` |
 | projection pursuit regression / ridge function | 射影追跡回帰 / リッジ関数 | 1.33.0。`ppr` |
+
+### データファイルの読み込み (1.36.0)
+
+| 英語 | 日本語 | 注記 |
+|---|---|---|
+| value label | 値ラベル | `docs/ja` で使用。`readSav` など |
+| variable label | 変数ラベル | `docs/ja` で使用 |
+| user-defined missing values | 利用者欠測値 | `docs/ja` の「利用者欠測」に合わせた。「欠測値」は上の規則どおり |
+| character encoding | 文字コード | `docs/ja` で使用。引数名 `encoding` は英字 |
+| byte-order mark | バイト順マーク | 新規 |
+| transport file (SAS) | 転送ファイル | 新規。`.xpt` |
+| portable file (SPSS) | ポータブルファイル | 新規。`.por` |
+| data set (SAS) | データセット | 新規 |
+| format catalog | 書式カタログ | 新規。`readSas` |
+| display format | 表示書式 | 新規 |
+| workbook / sheet (Excel) | ブック / シート | 新規 |
+| header (line) | 見出し行 | 新規。`header` |
+| row names | 行名 | 新規 |
+| quote (character) | 引用符 | 新規 |
+| separator | 区切り文字 | 新規。`sep` |
+| padding | パディング | 新規。`readXpt` の警告 (ユーザーの指定 2026-12-07) |

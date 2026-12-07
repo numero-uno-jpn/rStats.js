@@ -1,0 +1,9 @@
+-- empty
+bom                            1x2 names=[a,b] cls=[integer,integer] rn=[auto] warn=[]
+bom UTF-8                      1x2 names=[a,b] cls=[integer,integer] rn=[auto] warn=[]
+bom UTF-8-BOM                  1x2 names=[a,b] cls=[integer,integer] rn=[auto] warn=[]
+bom check.names F              1x2 names=[a,b] cls=[integer,integer] rn=[auto] warn=[]
+first name bytes: 61 
+sjis no enc: ERROR invalid multibyte string at '<8e><81><96><bc>' 
+sjis no enc, check.names F: first value bytes: ERROR invalid multibyte string at '<82><a0>' 
+sjis CP932: names 氏名 b | a: あ 

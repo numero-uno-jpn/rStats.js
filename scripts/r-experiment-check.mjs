@@ -58,6 +58,9 @@ const ALLOWED_PACKAGES = new Set([
   // epsilonSquared and tost; in the oracle image): 1.35.1 P3v, added while the owner was away, as recommended (the
   // integrator's decision of 2026-12-05). Their public functions are only called
   "effectsize", "equivalence",
+  // haven, readxl and hms (the references of the readers of data files, src/io, 1.36.0, Issue #586; in the oracle image):
+  // the owner's go-ahead of 2026-12-07. Their public functions are only called, on files the script writes or is given
+  "haven", "readxl", "hms",
   // afex (the reference of the tests area's aovEz; in the oracle image, 1.5.1): 1.35.1 P3, the owner's decision of
   // 2026-12-05. Its public functions are only called
   "afex",
@@ -75,10 +78,11 @@ const EMMEANS_METHOD_NAMES = new Set(["pairwise", "poly", "boschloo"]);
 
 /**
  * Argument names that are also forbidden functions, written as strings by the generated arrays of the fuzz1351
- * experiments (the option names of FZ_ARRAYS): sandwich::vcovCL's `fix` (1.35.1 P3, experiments/fuzz1351-tests-Bsw.R).
+ * experiments (the option names of FZ_ARRAYS): sandwich::vcovCL's `fix` (1.35.1 P3, experiments/fuzz1351-tests-Bsw.R),
+ * read.table's `quote`, `row.names` and `flush` (1.36.0, experiments/fuzz1351-io-delim.R, oracle/io-delim.R).
  * The string names the argument; reaching the function from it needs get, match.fun or eval, which stay forbidden.
  */
-const ARGUMENT_NAME_STRINGS = new Set(["fix"]);
+const ARGUMENT_NAME_STRINGS = new Set(["fix", "quote", "row.names", "flush"]);
 
 /** Functions of the reference packages: they may only be called. */
 const REFERENCE_FUNCTIONS = [

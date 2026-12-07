@@ -1,7 +1,7 @@
 // Bundles the built dist/ for loading from a CDN with <script type="module">:
 // - dist/rstats.js: everything in one minified ES module (one request instead of one per module)
 // - dist/<area>.js for each area of scripts/areas.mjs (distributions, tests, linalg, descriptive, numerics, special, mixed,
-//   regression, multivariate, timeseries, smoothing, causal, plot, emmeans): one minified module per area, sharing code
+//   regression, multivariate, timeseries, smoothing, causal, plot, emmeans, io): one minified module per area, sharing code
 //   through dist/chunks/ (esbuild code splitting), so that a page loads only the areas it imports
 //
 //   npm run build   (runs tsc, then this script)

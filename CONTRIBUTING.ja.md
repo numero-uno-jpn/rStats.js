@@ -214,7 +214,9 @@ rStats.js は MIT ライセンスです。それを保つために、次のこ�
    (`node scripts/api-ja-extract.mjs` の後、`stale` の項目を訳し直す。`docs/ja/api/TRANSLATING.md` を参照)、差異の
    データベースを確かめます (`node scripts/differences.mjs check`)。網羅の配列の照合に照合していないものが残っていないこと
    (`node scripts/fuzz-coverage.mjs --no-write --from-experiments`) を確かめ、全体の試験を Node 24 に加えて Node 22 でも流します
-   (`npx --yes node@22 node_modules/vitest/vitest.mjs run`)。`CHANGELOG.md` では、普通の呼び出しの結果が変わる修正を
+   (`npx --yes node@22 node_modules/vitest/vitest.mjs run`)。照合の試験は CI と同じく Linux x86_64 でも流します
+   (`sh scripts/linux-test.sh 22 <ファイル>` と `24`、Docker で。最後の桁が macOS arm64 と違います)。大きさの表は
+   `npm run build` の後に `node scripts/size-tables.mjs` で書きます。`CHANGELOG.md` では、普通の呼び出しの結果が変わる修正を
    "Changed results" の見出しで先頭に置き、関数と条件を書きます。コミットし、タグを付けて push します:
    `git tag vX.Y.Z && git push origin vX.Y.Z`。
 2. `.github/workflows/release.yml` がビルドし (型検査とテストは、タグを付けたコミットで CI が成功していれば省きます。

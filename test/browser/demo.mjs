@@ -689,6 +689,33 @@ async function linalgOk(page, name) {
   check(`${name}: code`, js.includes("const A = ["), js);
 }
 
+/** The Data files tab: every sample file read (12 rows), its options, a file of the user's own */
+async function testDataFiles(page) {
+  await page.click(tid("tab-files"));
+  const samples = await page.$$eval('[data-testid^="files-sample-"]', (bs) => bs.map((b) => b.dataset.testid.slice("files-sample-".length)));
+  check("files: the eleven sample files listed", samples.length === 11, samples.join());
+  for (const file of samples) {
+    await page.click(tid(`files-sample-${file}`));
+    await page.waitForFunction((f) => document.querySelector('[data-testid="files-summary"]')?.textContent.startsWith(f), file, { timeout: 20000 }).catch(() => {});
+    const summary = await page.textContent(tid("files-summary")).catch(() => "");
+    const error = await page.$eval(tid("files-error"), (e) => (e.hidden ? "" : e.textContent));
+    check(`files: ${file} read`, summary.startsWith(file) && /12 (rows|行)/.test(summary) && !error, `${summary} ${error}`);
+  }
+  // the value labels of the Japanese .sav, then the second sheet of the workbook
+  await page.click(tid("files-sample-survey-ja.sav"));
+  await page.check(tid("files-asfactor"));
+  const row = await page.$$eval(`${tid("files-data")} tbody tr:first-child td`, (tds) => tds.map((td) => td.textContent));
+  check("files: asFactor gives the labels", row.includes("男性"), row.join("|"));
+  await page.click(tid("files-sample-survey.xlsx"));
+  await page.selectOption(tid("files-sheet"), "日本語");
+  check("files: the second sheet", (await page.textContent(tid("files-summary"))).includes("日本語"));
+  // a download link per sample, and a file chosen by the user
+  check("files: download links", (await page.$$('[data-testid="files-samples"] a[download]')).length === 11);
+  await page.setInputFiles(tid("files-input"), fileURLToPath(new URL("../../demo/samples/survey.por", import.meta.url)));
+  await page.waitForFunction(() => document.querySelector('[data-testid="files-summary"]')?.textContent.startsWith("survey.por"), null, { timeout: 20000 }).catch(() => {});
+  check("files: a file chosen by the user", (await page.textContent(tid("files-summary"))).startsWith("survey.por"));
+}
+
 async function testLinalg(page) {
   await page.click(tid("tab-linalg"));
   const ops = await page.$$eval(`${tid("linalg-op")} option`, (os) => os.map((o) => o.value));
@@ -854,7 +881,7 @@ try {
     // names exported by both files (setWarningHandler) count once, as in the demo's merged library
     const exportCount = new Set(
       (
-        await Promise.all(["rstats.js", "mixed.js", "regression.js", "multivariate.js", "timeseries.js", "smoothing.js", "causal.js", "plot.js", "emmeans.js"].map((f) => import(new URL(`../../dist/${f}`, import.meta.url).href)))
+        await Promise.all(["rstats.js", "mixed.js", "regression.js", "multivariate.js", "timeseries.js", "smoothing.js", "causal.js", "plot.js", "emmeans.js", "io.js"].map((f) => import(new URL(`../../dist/${f}`, import.meta.url).href)))
       ).flatMap((m) => Object.keys(m)),
     ).size;
     check(`status mentions ${exportCount} functions`, (await page.textContent(tid("status"))).includes(String(exportCount)));
@@ -865,6 +892,7 @@ try {
       ["special functions", testSpecial],
       ["random numbers", testRandom],
       ["descriptive statistics", testDescriptive],
+      ["data files", testDataFiles],
       ["hypothesis tests", testTests],
       ["area tabs", testAreas],
       ["area forms", testAreaForms],

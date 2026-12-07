@@ -1,0 +1,50 @@
+# io136 probe 13: nrows and the class of a column with no values or only missing ones; the row names' column found from the
+# header under colClasses; read.table's header found with col.names and flush. Written for rStats.js (no ported code).
+rd <- function(tag, text, reader = read.csv, ...) {
+  p <- tempfile(); writeChar(text, p, eos = NULL, useBytes = TRUE)
+  w <- character(0)
+  r <- withCallingHandlers(tryCatch(reader(p, ...), error = function(e) paste("ERROR", conditionMessage(e))),
+    warning = function(x) { w <<- c(w, sub(" on '.*'$", "", conditionMessage(x))); invokeRestart("muffleWarning") })
+  if (is.character(r)) cat(sprintf("%-30s %s\n", tag, r)) else
+    cat(sprintf("%-30s %dx%d names=[%s] cls=[%s] rn=[%s] warn=[%s]\n", tag, nrow(r), ncol(r), paste(names(r), collapse = ","),
+      paste(vapply(r, function(x) class(x)[1], ""), collapse = ","),
+      if (.row_names_info(r) > 0) paste(rownames(r), collapse = ",") else "auto", paste(w, collapse = " // ")))
+}
+cat("-- empty\n")
+cat("-- nrows\n")
+rd("header only nrows2", "a,b\n", nrows = 2)
+rd("header only nrows1", "a,b\n", nrows = 1)
+rd("header only nrows5", "a,b\n", nrows = 5)
+rd("header only nrows6", "a,b\n", nrows = 6)
+rd("blank nrows2", "a,b\n,1\n,2\n", nrows = 2)
+rd("blank nrows3", "a,b\n,1\n,2\n", nrows = 3)
+rd("blank nrows1", "a,b\n,1\n,2\n", nrows = 1)
+rd("blank nrows10", "a,b\n,1\n,2\n", nrows = 10)
+rd("NA nrows2", "a,b\nNA,1\nNA,2\n", nrows = 2)
+rd("text nrows2", "a,b\nx,1\ny,2\n", nrows = 2)
+rd("text NA nrows2", "a,b\nx,1\nNA,2\n", nrows = 2)
+rd("lgl nrows2", "a,b\nT,1\nNA,2\n", nrows = 2)
+rd("cc NA nrows2 skip all", "a,b\n", skip = 1, header = FALSE, col.names = c("p", "q"), nrows = 2)
+cat("-- row names column\n")
+rd("rlabp NULL cc1", "a,b\nx,1,2\ny,3,4\n", row.names = NULL, colClasses = "factor")
+rd("rlabp NULL cc2", "a,b\nx,1,2\ny,3,4\n", row.names = NULL, colClasses = c("factor", "character"))
+rd("rlabp NULL cc3", "a,b\nx,1,2\ny,3,4\n", row.names = NULL, colClasses = c("factor", "character", "logical"))
+rd("rlabp NULL num", "a,b\n1,1,2\n2,3,4\n", row.names = NULL)
+rd("rlabp NULL num ccNA", "a,b\n1,1,2\n2,3,4\n", row.names = NULL, colClasses = c(NA, "factor", "factor"))
+rd("rlabp NULL num ccint", "a,b\n1,1,2\n2,3,4\n", row.names = NULL, colClasses = "integer")
+rd("rlabp NULL num ccnamed", "a,b\n1,1,2\n2,3,4\n", row.names = NULL, colClasses = c(row.names = "integer"))
+rd("rlabp rn2 num", "a,b\n1,1,2\n2,3,4\n", row.names = 2)
+rd("rlabp rn3 num", "a,b\n1,1,2\n2,3,4\n", row.names = 3)
+rd("rlabp NULL nastr", "a,b\nNA,1,2\n2,3,4\n", row.names = NULL)
+cat("-- case 59 (its text has no single quote: the default quotes as its \"\")\n")
+t59 <- "\"F\" \" 7\" 35 \"4.809\"\n\"8 \" 2,5 -19 3.912\nalpha \"say \"\"hi\"\"\" -48 15.028\ntab\there \"\" 10 \"8.117\"\ntrue NA -18 10.707\n"
+print(count.fields(textConnection(t59), "", "\""))
+rd("59", t59, read.table, flush = TRUE, col.names = c("n1", "n2", "n3"))
+rd("59 hdrF", t59, read.table, header = FALSE, flush = TRUE, col.names = c("n1", "n2", "n3"))
+rd("t flush 3of6", "1 2 x y z w\n3 4 5\n", read.table, flush = TRUE, col.names = c("p", "q", "r"))
+rd("t flush 3of4,5", "1 2 x y\n3 4 5 6 7\n", read.table, flush = TRUE, col.names = c("p", "q", "r"))
+rd("t flush 3of4,5 hdrF", "1 2 x y\n3 4 5 6 7\n", read.table, header = FALSE, flush = TRUE, col.names = c("p", "q", "r"))
+rd("t flush 3of3,5", "1 2 x\n3 4 5 6 7\n", read.table, flush = TRUE, col.names = c("p", "q", "r"))
+rd("t flush 3of4,4 hdrF", "1 2 x y\n3 4 5 6\n", read.table, header = FALSE, flush = TRUE, col.names = c("p", "q", "r"))
+rd("csv flush 3of5", "1,2,x,y,z\n3,4,5\n", read.csv, header = FALSE, flush = TRUE, col.names = c("p", "q", "r"))
+rd("csv flush 3of5,5", "1,2,x,y,z\n3,4,5,6,7\n", read.csv, header = FALSE, flush = TRUE, col.names = c("p", "q", "r"))

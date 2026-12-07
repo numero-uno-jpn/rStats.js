@@ -1,0 +1,35 @@
+-- empty
+header only                    0x2 names=[a,b] cls=[logical,logical] rn=[auto] warn=[]
+header only colnames           0x2 names=[p,q] cls=[logical,logical] rn=[auto] warn=[]
+skip all colnames              0x2 names=[p,q] cls=[logical,logical] rn=[auto] warn=[]
+skip all colnames hdr          0x2 names=[p,q] cls=[logical,logical] rn=[auto] warn=[]
+skip all cc NA                 0x2 names=[p,q] cls=[logical,logical] rn=[auto] warn=[]
+header only cc                 0x2 names=[a,b] cls=[character,logical] rn=[auto] warn=[]
+-- all missing
+NA NA                          2x1 names=[a] cls=[logical] rn=[auto] warn=[]
+blank blank                    2x2 names=[a,b] cls=[logical,integer] rn=[auto] warn=[]
+nastr alpha                    2x2 names=[a,b] cls=[logical,integer] rn=[auto] warn=[]
+nastr alpha+NA                 2x2 names=[a,b] cls=[logical,integer] rn=[auto] warn=[]
+nastr x, NA text               2x2 names=[a,b] cls=[character,integer] rn=[auto] warn=[]
+nastr x, blank                 2x2 names=[a,b] cls=[logical,integer] rn=[auto] warn=[]
+nastr empty, blank             2x2 names=[a,b] cls=[logical,integer] rn=[auto] warn=[]
+filled short fill              2x3 names=[a,b,c] cls=[integer,integer,logical] rn=[auto] warn=[]
+filled short fill nastr x      2x3 names=[a,b,c] cls=[integer,integer,logical] rn=[auto] warn=[]
+-- row names column
+rlabp plain                    2x2 names=[a,b] cls=[integer,integer] rn=[F,TRUE] warn=[]
+rlabp blank                    2x3 names=[row.names,a,b] cls=[character,integer,integer] rn=[auto] warn=[]
+rlabp cc1                      2x2 names=[a,b] cls=[factor,factor] rn=[x,y] warn=[]
+rlabp cc2                      2x2 names=[a,b] cls=[character,factor] rn=[x,y] warn=[]
+rlabp cc3                      ERROR scan() expected 'a real', got 'x'
+rlabp cc3 rnNULL               3x3 names=[V1,V2,V3] cls=[numeric,factor,character] rn=[auto] warn=[]
+rlabp ccnamed                  2x2 names=[a,b] cls=[integer,character] rn=[x,y] warn=[]
+rlabp rn2                      2x2 names=[row.names,b] cls=[character,integer] rn=[1,3] warn=[]
+rlabp rn2 cc                   2x2 names=[row.names,b] cls=[character,factor] rn=[1,3] warn=[]
+-- flush and col.names
+t flush 2of4                   2x2 names=[p,q] cls=[integer,integer] rn=[auto] warn=[]
+t flush 3of4                   2x3 names=[p,q,r] cls=[integer,integer,character] rn=[auto] warn=[]
+t flush 3of5                   2x3 names=[p,q,r] cls=[integer,integer,character] rn=[auto] warn=[]
+t flush 3of4 all4              1x3 names=[p,q,r] cls=[integer,integer,integer] rn=[3] warn=[header and 'col.names' are of different lengths]
+t noflush 3of4                 ERROR line 1 did not have 3 elements
+t flush 2of3                   1x2 names=[p,q] cls=[integer,integer] rn=[3] warn=[header and 'col.names' are of different lengths]
+t flush 2of3b                  2x2 names=[p,q] cls=[integer,integer] rn=[auto] warn=[]

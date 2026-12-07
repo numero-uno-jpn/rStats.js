@@ -1,0 +1,707 @@
+{
+  "section": {
+    "en": "Reading data files (1.36.0)",
+    "ja": "データファイルの読み込み (1.36.0)"
+  },
+  "entries": [
+    {
+      "id": "D1371",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Reading data files (1.36.0)"
+        ],
+        "ja": [
+          "データファイルの読み込み (1.36.0)"
+        ]
+      },
+      "version": "1.36.0",
+      "text": {
+        "en": "- **readSas, readXpt**: the SAS formats read as dates, times and date-times are SAS's own lists (DATE, DAY, MONYY, YEAR,\n  WORDDATE, JULIAN, the YYQ and NLDATE families, ...; TOD, HOUR, MMSS, ...; DTDATE, E8601DZ, ...), in any case. haven reads\n  fewer as dates (DATE, the DDMMYY/MMDDYY/YYMMDD families, the ISO 8601 date formats, WEEKDATE), none in lower case, and\n  DATEAMPM, a date-time format (seconds), as a date (days); rStats.js reads DATEAMPM as a date-time.",
+        "ja": "- **readSas・readXpt**: 日付・時刻・日時として読む SAS の書式は SAS 自身の一覧 (DATE・DAY・MONYY・YEAR・WORDDATE・JULIAN・YYQ と\n  NLDATE の系統など、TOD・HOUR・MMSS など、DTDATE・E8601DZ など) で、大文字小文字を問いません。haven が日付とするのはより少なく\n  (DATE、DDMMYY・MMDDYY・YYMMDD の系統、ISO 8601 の日付の書式、WEEKDATE)、小文字の名前は認めず、日時の書式 (秒) の DATEAMPM を日付\n  (日数) として読みます。rStats.js は DATEAMPM を日時として読みます。"
+      },
+      "functions": [
+        "readSas",
+        "readXpt"
+      ],
+      "rFunctions": [
+        "haven::read_sas()",
+        "haven::read_xpt()"
+      ],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/io136-log.md"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-07"
+      },
+      "notes": "",
+      "tags": [
+        "area:data-files",
+        "pkg:haven",
+        "topic:large"
+      ]
+    },
+    {
+      "id": "D1372",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Reading data files (1.36.0)"
+        ],
+        "ja": [
+          "データファイルの読み込み (1.36.0)"
+        ]
+      },
+      "version": "1.36.0",
+      "text": {
+        "en": "- **readSav, readPor**: SPSS's QYR, MOYR and WKYR formats are dates, YMDHMS a date-time and MTIME a time, as in SPSS;\n  haven leaves them as numbers (seconds since 1582-10-14 or seconds). haven's DATE, ADATE, EDATE, JDATE, SDATE, DATETIME,\n  TIME and DTIME are converted as haven converts them (dates with the fraction of a day, unrounded).",
+        "ja": "- **readSav・readPor**: SPSS の QYR・MOYR・WKYR の書式は日付、YMDHMS は日時、MTIME は時間として、SPSS と同じく変換します。haven は\n  数 (1582-10-14 からの秒、または秒) のまま返します。haven が変換する DATE・ADATE・EDATE・JDATE・SDATE・DATETIME・TIME・DTIME は haven と\n  同じに変換します (日付は 1 日未満の端数を丸めません)。"
+      },
+      "functions": [
+        "readSav",
+        "readPor"
+      ],
+      "rFunctions": [
+        "haven::read_sav()",
+        "haven::read_por()"
+      ],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/io136-log.md"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-07"
+      },
+      "notes": "",
+      "tags": [
+        "area:data-files",
+        "pkg:haven",
+        "topic:large"
+      ]
+    },
+    {
+      "id": "D1373",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Reading data files (1.36.0)"
+        ],
+        "ja": [
+          "データファイルの読み込み (1.36.0)"
+        ]
+      },
+      "version": "1.36.0",
+      "text": {
+        "en": "- **readSas**: a .sas7bdat file's format keeps the width that SAS stores beside its name (`BEST12`, `$6`); haven gives the\n  name alone (`BEST`, `$`). The files that haven writes hold the whole format in the name, so both give `DATE9` for them.",
+        "ja": "- **readSas**: .sas7bdat の書式は、SAS が名前とは別に持つ幅をつけて返します (`BEST12`・`$6`)。haven は名前だけです (`BEST`・`$`)。\n  haven が書いたファイルは書式全体を名前に持つので、どちらも `DATE9` などを返します。"
+      },
+      "functions": [
+        "readSas"
+      ],
+      "rFunctions": [
+        "haven::read_sas()"
+      ],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/io136-log.md"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-07"
+      },
+      "notes": "",
+      "tags": [
+        "area:data-files",
+        "pkg:haven"
+      ]
+    },
+    {
+      "id": "D1374",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Reading data files (1.36.0)"
+        ],
+        "ja": [
+          "データファイルの読み込み (1.36.0)"
+        ]
+      },
+      "version": "1.36.0",
+      "text": {
+        "en": "- **readXpt**: when a transport file ends in blanks that could be padding or rows of blank strings, they are read as\n  padding, as haven reads them, and rStats.js says so in a warning (haven is silent and the rows are lost).",
+        "ja": "- **readXpt**: transport ファイルの末尾の空白が、詰め物とも空白の文字列だけの行とも読めるとき、haven と同じく詰め物として読み、\n  rStats.js はそのことを警告で知らせます (haven は何も言わず、その行は失われます)。"
+      },
+      "functions": [
+        "readXpt"
+      ],
+      "rFunctions": [
+        "haven::read_xpt()"
+      ],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/io136-log.md"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-07"
+      },
+      "notes": "",
+      "tags": [
+        "area:data-files",
+        "pkg:haven",
+        "topic:output"
+      ]
+    },
+    {
+      "id": "D1375",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Reading data files (1.36.0)"
+        ],
+        "ja": [
+          "データファイルの読み込み (1.36.0)"
+        ]
+      },
+      "version": "1.36.0",
+      "text": {
+        "en": "- **readSas, readXpt, readSav, readPor, readXlsx**: the options take names and A1 ranges only: `colSelect` lists column\n  names (haven's `col_select` also takes positions and tidyselect helpers), `range` is \"B3:E6\" or \"Sheet!B3:E6\" (readxl's\n  also takes cellranger's `cell_rows`, `cell_cols`), `colNames` is a boolean or the names. readXlsx gives each warning once\n  (R gives a repeated one once per cell).",
+        "ja": "- **readSas・readXpt・readSav・readPor・readXlsx**: オプションは名前と A1 の範囲だけを受けます。`colSelect` は列名の並び (haven の\n  `col_select` は位置や tidyselect の補助関数も受けます)、`range` は \"B3:E6\" か \"Sheet!B3:E6\" (readxl は cellranger の `cell_rows`・\n  `cell_cols` も受けます)、`colNames` は真偽値か名前の並びです。readXlsx は同じ警告を 1 回だけ返します (R はセルごとに繰り返します)。"
+      },
+      "functions": [
+        "readSas",
+        "readXpt",
+        "readSav",
+        "readPor",
+        "readXlsx"
+      ],
+      "rFunctions": [
+        "haven::read_sas()",
+        "readxl::read_excel()"
+      ],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/io136-log.md"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-07"
+      },
+      "notes": "",
+      "tags": [
+        "area:data-files",
+        "pkg:haven",
+        "pkg:readxl",
+        "topic:interface",
+        "topic:output"
+      ]
+    },
+    {
+      "id": "D1376",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Reading data files (1.36.0)"
+        ],
+        "ja": [
+          "データファイルの読み込み (1.36.0)"
+        ]
+      },
+      "version": "1.36.0",
+      "text": {
+        "en": "- **readSav, asFactor**: `encoding: \"windows-1252\"` decodes every byte (the WHATWG encoding of TextDecoder); haven's iconv\n  refuses the five bytes that the code page leaves undefined (0x81, 0x8D, 0x8F, 0x90, 0x9D: \"Unable to convert string to the\n  requested encoding\"). asFactor applies `levels` to a column without value labels too (its values; none for \"labels\");\n  haven's as_factor takes `levels` only for labelled vectors (\"Arguments in `...` must be used\").",
+        "ja": "- **readSav・asFactor**: `encoding: \"windows-1252\"` はすべてのバイトを解読します (TextDecoder の WHATWG の符号化)。haven の iconv は\n  そのコードページが定めない 5 つのバイト (0x81・0x8D・0x8F・0x90・0x9D) を拒みます (\"Unable to convert string to the requested\n  encoding\")。asFactor は値ラベルのない列にも `levels` を当てます (値、\"labels\" では何もなし)。haven の as_factor が `levels` を\n  受けるのはラベルつきのベクトルだけです (\"Arguments in `...` must be used\")。"
+      },
+      "functions": [
+        "readSav",
+        "asFactor"
+      ],
+      "rFunctions": [
+        "haven::read_sav()",
+        "haven::as_factor()"
+      ],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/io136-log.md"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-07"
+      },
+      "notes": "",
+      "tags": [
+        "area:data-files",
+        "pkg:haven",
+        "topic:interface",
+        "topic:output",
+        "topic:validation"
+      ]
+    },
+    {
+      "id": "D1377",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Reading data files (1.36.0)"
+        ],
+        "ja": [
+          "データファイルの読み込み (1.36.0)"
+        ]
+      },
+      "version": "1.36.0",
+      "text": {
+        "en": "- **readXlsx**: a list column's cells are plain values: a date is its seconds since 1970 (or its ISO string with `dates:\n  \"iso\"`), so the cell does not say it was a date, where R's list keeps a POSIXct. With `nMax: 0` and a \"skip\" column\n  type, readxl stops (\"All columns in a tibble must be vectors\"); rStats.js gives the empty data.",
+        "ja": "- **readXlsx**: list の列のセルはただの値です。日付は 1970 年からの秒 (`dates: \"iso\"` では ISO の文字列) なので、日付だったことは\n  セルに残りません (R の list は POSIXct を保ちます)。`nMax: 0` で列の型に \"skip\" があると readxl は止まります (\"All columns in a\n  tibble must be vectors\")。rStats.js は空のデータを返します。"
+      },
+      "functions": [
+        "readXlsx"
+      ],
+      "rFunctions": [
+        "readxl::read_excel()"
+      ],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/io136-log.md"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-07"
+      },
+      "notes": "",
+      "tags": [
+        "area:data-files",
+        "pkg:readxl",
+        "topic:degenerate",
+        "topic:large",
+        "topic:validation"
+      ]
+    },
+    {
+      "id": "D1378",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Reading data files (1.36.0)"
+        ],
+        "ja": [
+          "データファイルの読み込み (1.36.0)"
+        ]
+      },
+      "version": "1.36.0",
+      "text": {
+        "en": "- **readSas, readXpt, readSav** (Japanese text): a file that does not declare its character encoding (every transport\n  file; an SPSS or SAS file without the record) is read as UTF-8, Shift_JIS or EUC-JP, the one its strings' bytes fit,\n  with a warning when not UTF-8; a few broken bytes (a string cut in the middle of a character) are read as U+FFFD\n  with a warning, the other strings as they are; `encoding: \"auto\"` does the same whatever the file declares;\n  `encoding` also takes R's and iconv's names (\"CP932\", \"SJIS\", \"EUC-JP\", \"latin1\"); a file that declares UTF-8 with\n  strings that are not (R writes such files from Shift_JIS strings) is read as `\"auto\"`, with a warning\n  (`encoding: \"UTF-8\"` reads it as declared); the result gives the encoding used. haven's read_xpt has no encoding\n  (Shift_JIS strings come out as broken UTF-8), haven reads an undeclared SPSS or SAS file as windows-1252, and a\n  wrong declaration as declared.",
+        "ja": "- **readSas・readXpt・readSav** (日本語): 文字コードを宣言しないファイル (transport ファイルはすべて、記録のない SPSS・SAS の\n  ファイル) は、文字列のバイトが合う UTF-8・Shift_JIS・EUC-JP のどれかで読み、UTF-8 でないときは警告します。少しの壊れたバイト\n  (文字の途中で切れた文字列など) は U+FFFD として警告し、ほかの文字列はそのまま読みます。`encoding: \"auto\"` は宣言にかかわらず\n  同じことをします。`encoding` は R・iconv の名前 (\"CP932\"・\"SJIS\"・\"EUC-JP\"・\"latin1\") も受けます。UTF-8 と宣言しているのに\n  文字列が UTF-8 でないファイル (R が Shift_JIS の文字列から書くもの) は `\"auto\"` で読み、警告します (`encoding: \"UTF-8\"` で\n  宣言どおりに読めます)。結果は使った文字コードを返します。haven の read_xpt には encoding がなく (Shift_JIS の文字列は壊れた\n  UTF-8 になります)、haven は宣言のない SPSS・SAS のファイルを windows-1252 で、誤った宣言は宣言どおりに読みます。"
+      },
+      "functions": [
+        "readSas",
+        "readXpt",
+        "readSav"
+      ],
+      "rFunctions": [
+        "haven::read_sas()",
+        "haven::read_xpt()",
+        "haven::read_sav()"
+      ],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/io136-log.md"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-07"
+      },
+      "notes": "",
+      "tags": [
+        "area:data-files",
+        "pkg:haven",
+        "topic:output"
+      ]
+    },
+    {
+      "id": "D1379",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Reading data files (1.36.0)"
+        ],
+        "ja": [
+          "データファイルの読み込み (1.36.0)"
+        ]
+      },
+      "version": "1.36.0",
+      "text": {
+        "en": "- **readTable, readCsv, readCsv2, readDelim, readDelim2**: with `checkNames: false` R keeps a repeated column name\n  twice (and stops with \"subscript out of bounds\" when `rowNames` names it); rStats.js's columns are an object's keys,\n  so the second gets \".1\" as with `checkNames: true`.",
+        "ja": "- **readTable・readCsv・readCsv2・readDelim・readDelim2**: `checkNames: false` のとき、R は重なった列の名前をそのまま 2 つ残します\n  (`rowNames` でその名前を指すと \"subscript out of bounds\" で止まります)。rStats.js の列はオブジェクトのキーなので、2 つ目には\n  `checkNames: true` と同じく \".1\" が付きます。"
+      },
+      "functions": [
+        "readTable",
+        "readCsv",
+        "readCsv2",
+        "readDelim",
+        "readDelim2"
+      ],
+      "rFunctions": [
+        "utils::read.table()",
+        "utils::read.csv()",
+        "utils::read.csv2()",
+        "utils::read.delim()",
+        "utils::read.delim2()"
+      ],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/io136-log.md"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-07"
+      },
+      "notes": "",
+      "tags": [
+        "area:data-files",
+        "pkg:base-r",
+        "topic:large"
+      ]
+    },
+    {
+      "id": "D1380",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Reading data files (1.36.0)"
+        ],
+        "ja": [
+          "データファイルの読み込み (1.36.0)"
+        ]
+      },
+      "version": "1.36.0",
+      "text": {
+        "en": "- **readTable, readCsv, readCsv2, readDelim, readDelim2**: `rowNames` as a number must be a column's position (1 to\n  the number of columns); R takes a number below 1 as R's index (-1: the column left when the first is dropped; 0: an\n  error), rStats.js stops (\"no column\").",
+        "ja": "- **readTable・readCsv・readCsv2・readDelim・readDelim2**: 数の `rowNames` は列の位置 (1 から列の数まで) に限ります。R は 1 未満の数を\n  R の添字として読みます (-1 は最初の列を除いて残る列、0 は誤り)。rStats.js は止まります (\"no column\")。"
+      },
+      "functions": [
+        "readTable",
+        "readCsv",
+        "readCsv2",
+        "readDelim",
+        "readDelim2"
+      ],
+      "rFunctions": [
+        "utils::read.table()",
+        "utils::read.csv()",
+        "utils::read.csv2()",
+        "utils::read.delim()",
+        "utils::read.delim2()"
+      ],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/io136-log.md"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-07"
+      },
+      "notes": "",
+      "tags": [
+        "area:data-files",
+        "pkg:base-r",
+        "topic:validation"
+      ]
+    },
+    {
+      "id": "D1381",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Reading data files (1.36.0)"
+        ],
+        "ja": [
+          "データファイルの読み込み (1.36.0)"
+        ]
+      },
+      "version": "1.36.0",
+      "text": {
+        "en": "- **readTable, readCsv, readCsv2, readDelim, readDelim2**: a complex column (R's type.convert of \"1+2i\", \"3i\", or\n  `colClasses: \"complex\"`) has the type \"complex\" and holds texts in R's printed form (\"1+2i\", \"0+3i\"), as JavaScript\n  has no complex numbers.",
+        "ja": "- **readTable・readCsv・readCsv2・readDelim・readDelim2**: 複素数の列 (R の type.convert が \"1+2i\"・\"3i\" を変換するとき、または\n  `colClasses: \"complex\"`) は型が \"complex\" で、値は R の表示の形の文字列 (\"1+2i\"・\"0+3i\") です。JavaScript に複素数がないためです。"
+      },
+      "functions": [
+        "readTable",
+        "readCsv",
+        "readCsv2",
+        "readDelim",
+        "readDelim2"
+      ],
+      "rFunctions": [
+        "utils::read.table()",
+        "utils::read.csv()",
+        "utils::read.csv2()",
+        "utils::read.delim()",
+        "utils::read.delim2()"
+      ],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/io136-log.md"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-07"
+      },
+      "notes": "",
+      "tags": [
+        "area:data-files",
+        "pkg:base-r",
+        "topic:output"
+      ]
+    },
+    {
+      "id": "D1382",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Reading data files (1.36.0)"
+        ],
+        "ja": [
+          "データファイルの読み込み (1.36.0)"
+        ]
+      },
+      "version": "1.36.0",
+      "text": {
+        "en": "- **readTable, readCsv, readCsv2, readDelim, readDelim2** (Japanese text): the text may be given as bytes; without\n  `encoding` they are read as UTF-8, Shift_JIS (Windows-31J) or EUC-JP, the one they fit, with a warning when not\n  UTF-8; a few broken bytes are read as U+FFFD with a warning naming their lines, the rest as it is; a short text that\n  is valid both as UTF-8 and as Shift_JIS (half-width katakana) is read as UTF-8 with a warning; text that fits none\n  is read as windows-1252; with `encoding` given, broken bytes are U+FFFD with a warning; `encoding` takes R's and\n  iconv's names (\"CP932\", \"SJIS\", \"EUC-JP\", \"latin1\"); the result gives the encoding used. R without `fileEncoding`\n  reads the bytes in the locale's encoding: Shift_JIS in a UTF-8 locale stops with \"invalid multibyte string\" (R\n  4.6.2).",
+        "ja": "- **readTable・readCsv・readCsv2・readDelim・readDelim2** (日本語): テキストはバイト列でも渡せます。`encoding` がなければ、合う\n  UTF-8・Shift_JIS (Windows-31J)・EUC-JP のどれかで読み、UTF-8 でないときは警告します。少しの壊れたバイトは U+FFFD として\n  その行を警告で示し、残りはそのまま読みます。UTF-8 としても Shift_JIS としても正しい短いテキスト (半角カナ) は UTF-8 で読んで\n  警告します。どれにも合わないテキストは windows-1252 で読みます。`encoding` を与えたときも、壊れたバイトは U+FFFD として\n  警告します。`encoding` は R・iconv の名前 (\"CP932\"・\"SJIS\"・\"EUC-JP\"・\"latin1\") も受けます。結果は使った文字コードを\n  返します。R は `fileEncoding` がなければロケールの文字コードで読み、UTF-8 のロケールでは Shift_JIS のファイルが\n  \"invalid multibyte string\" で止まります (R 4.6.2)。"
+      },
+      "functions": [
+        "readTable",
+        "readCsv",
+        "readCsv2",
+        "readDelim",
+        "readDelim2"
+      ],
+      "rFunctions": [
+        "utils::read.table()",
+        "utils::read.csv()",
+        "utils::read.csv2()",
+        "utils::read.delim()",
+        "utils::read.delim2()"
+      ],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/io136-log.md"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-07"
+      },
+      "notes": "",
+      "tags": [
+        "area:data-files",
+        "pkg:base-r",
+        "topic:output"
+      ]
+    },
+    {
+      "id": "D1383",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Reading data files (1.36.0)"
+        ],
+        "ja": [
+          "データファイルの読み込み (1.36.0)"
+        ]
+      },
+      "version": "1.36.0",
+      "text": {
+        "en": "- **readTable, readCsv, readCsv2, readDelim, readDelim2** (broken text): by default broken text is read as far as it\n  goes, with a warning naming the lines, where R stops or loses data: a quote that is never closed is read as a\n  character (R: no data when it is in the first lines, else the rest of the text in one field); a short line without\n  `fill` is filled (R: \"line N did not have K elements\"); a line with more fields than the columns adds columns named\n  V and their position (R wraps it into the next row, or stops), as do more fields than names in the first lines (R:\n  \"more columns than column names\"); a value not of its `colClasses` is missing (R: \"scan() expected ...\"); missing\n  row names are \"NA\" and repeated ones are made unique as make.unique does (R: an error). `strict: true` gives R's\n  behaviour; text that R reads without such trouble is read the same either way (the comparisons with R use\n  `strict: true`).",
+        "ja": "- **readTable・readCsv・readCsv2・readDelim・readDelim2** (壊れたテキスト): 既定では、R が止まるかデータを失う所で、壊れた\n  テキストを読めるだけ読み、その行を警告で示します。閉じない引用符は文字として読みます (R: 最初の数行にあればデータなし、\n  それより後なら残りのテキストが 1 つの欄に入ります)。`fill` のない短い行は埋めます (R: \"line N did not have K elements\")。\n  列より欄の多い行は V と位置の名前の列を足します (R は次の行に折り返すか止まります)。最初の数行で名前より欄が多いときも\n  同じです (R: \"more columns than column names\")。`colClasses` に合わない値は欠測にします (R: \"scan() expected ...\")。欠けた\n  行名は \"NA\" に、重なった行名は make.unique と同じく一意にします (R: エラー)。`strict: true` で R と同じ動きになります。\n  R が問題なく読むテキストはどちらでも同じ結果です (R との照合は `strict: true` で行います)。"
+      },
+      "functions": [
+        "readTable",
+        "readCsv",
+        "readCsv2",
+        "readDelim",
+        "readDelim2"
+      ],
+      "rFunctions": [
+        "utils::read.table()",
+        "utils::read.csv()",
+        "utils::read.csv2()",
+        "utils::read.delim()",
+        "utils::read.delim2()"
+      ],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/io136-log.md"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-07"
+      },
+      "notes": "",
+      "tags": [
+        "area:data-files",
+        "pkg:base-r",
+        "topic:interface",
+        "topic:missing",
+        "topic:output"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,92 @@
+== SPSS user-missing: discrete and range, numeric and string, user_na FALSE and TRUE
+user_na=FALSE id           class=numeric values=1,2,3,4,5,6
+                             format.spss = F8.0
+user_na=FALSE a            class=haven_labelled/vctrs_vctr/double values= 1, 2,NA,NA,NA, 3
+                             label = Answer
+                             format.spss = F8.2
+                             labels = 1,2,9 names: Yes,No,Refused
+user_na=FALSE b            class=haven_labelled/vctrs_vctr/double values= 1,50,NA,NA,NA,-1
+                             label = Range
+                             format.spss = F8.2
+                             labels =  1,98 names: Low,DK
+user_na=FALSE s            class=haven_labelled/vctrs_vctr/character values=a ,b ,NA,  ,y ,a 
+                             format.spss = A1
+                             labels = a,x names: Alpha,Missing
+user_na=FALSE c            class=haven_labelled/vctrs_vctr/double values= 1, 2, 3, 1, 2,NA
+                             format.spss = F8.2
+                             labels = 1.0,2.0,2.5 names: One,Two,Two2
+user_na=TRUE id            class=numeric values=1,2,3,4,5,6
+                             format.spss = F8.0
+user_na=TRUE a             class=haven_labelled_spss/haven_labelled/vctrs_vctr/double values= 1, 2,NA,NA,NA, 3
+                             label = Answer
+                             na_values = 8,9
+                             format.spss = F8.2
+                             labels = 1,2,9 names: Yes,No,Refused
+user_na=TRUE b             class=haven_labelled_spss/haven_labelled/vctrs_vctr/double values= 1,50,NA,NA,NA,-1
+                             label = Range
+                             na_range =  97,Inf
+                             format.spss = F8.2
+                             labels =  1,98 names: Low,DK
+user_na=TRUE s             class=haven_labelled_spss/haven_labelled/vctrs_vctr/character values=a,b,NA, ,y,a
+                             na_values = x
+                             format.spss = A1
+                             labels = a,x names: Alpha,Missing
+user_na=TRUE c             class=haven_labelled/vctrs_vctr/double values= 1, 2, 3, 1, 2,NA
+                             format.spss = F8.2
+                             labels = 1.0,2.0,2.5 names: One,Two,Two2
+== as_factor on the user_na=TRUE result, levels = default, labels, values, both; ordered
+a   default  levels=[Yes|No|3|8|Refused] values=[Yes|No|8|Refused|NA|3]
+a   labels   levels=[Yes|No|Refused] values=[Yes|No|NA|Refused|NA|NA]
+a   values   levels=[1|2|3|8|9] values=[1|2|8|9|NA|3]
+a   both     levels=[[1] Yes|[2] No|3|8|[9] Refused] values=[[1] Yes|[2] No|8|[9] Refused|NA|3]
+b   default  levels=[-1|Low|50|97|DK|99] values=[Low|50|97|DK|99|-1]
+b   labels   levels=[Low|DK] values=[Low|NA|NA|DK|NA|NA]
+b   values   levels=[-1|1|50|97|98|99] values=[1|50|97|98|99|-1]
+b   both     levels=[-1|[1] Low|50|97|[98] DK|99] values=[[1] Low|50|97|[98] DK|99|-1]
+s   default  levels=[|Alpha|b|Missing|y] values=[Alpha|b|Missing||y|Alpha]
+s   labels   levels=[Alpha|Missing] values=[Alpha|NA|Missing|NA|NA|Alpha]
+s   values   levels=[|a|b|x|y] values=[a|b|x||y|a]
+s   both     levels=[|[a] Alpha|b|[x] Missing|y] values=[[a] Alpha|b|[x] Missing||y|[a] Alpha]
+c   default  levels=[One|Two|Two2|3] values=[One|Two|3|One|Two|NA]
+c   labels   levels=[One|Two|Two2] values=[One|Two|NA|One|Two|NA]
+c   values   levels=[1|2|3] values=[1|2|3|1|2|NA]
+c   both     levels=[[1] One|[2] Two|[2.5] Two2|3] values=[[1] One|[2] Two|3|[1] One|[2] Two|NA]
+user_na=F a   levels=[Yes|No|3|Refused] values=[Yes|No|NA|NA|NA|3]
+user_na=F b   levels=[-1|Low|50|DK] values=[Low|50|NA|NA|NA|-1]
+user_na=F s   levels=[|Alpha|b|Missing|y] values=[Alpha|b|NA||y|Alpha]
+user_na=F c   levels=[One|Two|Two2|3] values=[One|Two|3|One|Two|NA]
+ordered: ordered/factor 
+data frame: numeric,factor,factor,factor,factor 
+== value labels out of order, duplicated labels, labels on values absent from the data
+x                          class=haven_labelled/vctrs_vctr/double values=3,1,2,5
+                             format.spss = F8.2
+                             labels = 3,1,2,4,7 names: c,a,same,same,unused
+default  levels=[a|same|c|5|unused] values=[c|a|same|5]
+labels   levels=[c|a|same|unused] values=[c|a|same|NA]
+values   levels=[1|2|3|5] values=[3|1|2|5]
+both     levels=[[1] a|[2] same|[3] c|[4] same|5|[7] unused] values=[[3] c|[1] a|[2] same|5]
+== SAS special missing values (tagged_na) written to xpt and sas7bdat
+xpt ERROR Failed to insert value [2, 1]: A provided tag value was outside the range of allowed values in the specified file format. 
+sas7bdat ERROR Failed to insert value [2, 1]: A provided tag value was outside the range of allowed values in the specified file format. 
+== col_select, skip, n_max
+default                            names=a,b,c nrow=5 a=1,2,3,4,5
+col_select c(c, a)                 names=a,c nrow=5 a=1,2,3,4,5
+col_select 2                       names=b nrow=5 a=-
+skip 2                             names=a,b,c nrow=3 a=3,4,5
+skip 5                             names=a,b,c nrow=0 a=
+skip 9                             names=a,b,c nrow=0 a=
+n_max 2                            names=a,b,c nrow=2 a=1,2
+n_max 0                            names=a,b,c nrow=0 a=
+n_max -1                           names=a,b,c nrow=5 a=1,2,3,4,5
+n_max Inf                          names=a,b,c nrow=5 a=1,2,3,4,5
+skip 1 n_max 2                     names=a,b,c nrow=2 a=2,3
+skip -1                            names=a,b,c nrow=5 a=1,2,3,4,5
+n_max 2.5                          names=a,b,c nrow=2 a=1,2
+skip 1.5 ERROR Expected single integer value 
+col_select zz ERROR Can't select columns that don't exist.
+✖ Column `zz` doesn't exist. 
+n_max NA                           names=a,b,c nrow=5 a=1,2,3,4,5
+== strings: trailing blanks, empty strings, width
+sav : [ab] [] [ c] []  width= A4 
+xpt : [ab] [] [ c]  width= NULL 
+sas7bdat : [ab] [] [ c] []  width= NULL 

@@ -71,6 +71,10 @@
       "Data frames",
       "データフレーム"
     ],
+    "data-files": [
+      "Data files",
+      "データファイル"
+    ],
     "hypothesis-tests": [
       "Hypothesis tests",
       "検定"

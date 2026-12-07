@@ -1,5 +1,136 @@
 # 引継ぎ: rStats.js (外部レビュー対応 2026-10-30〜11-04、1.0.0 への準備 11-04〜)
 
+## 1.36.0 (データファイルの読み込みの 1 版目) の範囲を決めた (2026-12-07、セッション 61)
+
+ユーザーの決定 (すべて推奨どおり)。材料は rDataIO.js の src の写し (`~/.claude/jobs/e76da9c2/tmp/rdataio/src`、main fe9c72f)。
+- **入口 `/io`、版 1.36.0**。6 形式 (SAS7BDAT、XPT V5・V8、SAV・ZSAV、POR、XLSX) を rStats.js の DataFrame で返す。
+- **関数名は haven・readxl の形**: `readSas`・`readXpt` (V5/V8 は自動判定、haven と同じ)・`readSav` (sav と zsav)・`readPor`・
+  `readXlsx`、と `asFactor` (haven の as_factor)。docs/r-functions の対応表に載せる。
+- **値ラベルは haven と同じ**: 既定は数値の符号のまま、値ラベル・変数ラベルは metadata。`asFactor` (またはオプション) で
+  文字列の列 + levels に。
+- **日付・時刻は R の内部の数値**: Date は 1970-01-01 からの日数、POSIXct は秒 (UTC)。metadata に日付の列の印。
+  `dates: "iso"` で文字列にもできる。
+- **同期**: SAV (zsav) と XLSX の解凍は RFC 1951 から inflate を新しく書く (rDataIO.js は DecompressionStream で async だった。
+  記憶にあった「XLSX の自前の inflate」は実際にはなかった)。
+- **オプションは結果を変えるものを広く**: haven の col_select・skip・n_max・user_na・encoding・catalog_file、readxl の
+  sheet・range・col_names・col_types・na・skip・n_max・trim_ws・guess_max。すべて網羅の配列で照合。書き出しは入れない。
+- **低水準の部品 (BinaryReader、RLE/RDC、IBM の浮動小数点、SPSS の解凍、構造化したエラーの型) は公開しない**。エラーは
+  SyntaxError・RangeError の子のまま。
+
+**照合の材料で分かっている制約** (参照のイメージにあるのは haven・readxl・foreign・labelled・readr。writexl・openxlsx はない):
+haven が書けるのは sav・zsav・xpt V5/V8・sas7bdat (非圧縮のみ)。POR は haven も foreign も書けない → 合成のファイルを
+haven の read_por で読んで照合。XLSX は R の外 (Python など) で作って readxl で照合。SAS の RLE・RDC 圧縮は公開のファイル。
+
+### 次のセッション
+1. (済 12-07) ROADMAP (英日) の書き換え (dfd85f54)、Issue #586、作業ブランチ `dev/io-1.36` (dev/check-1.35.1 の 61034de4 から、
+   手元だけ)。
+2. (済 12-07) 取り込み 755abb0e: rDataIO.js の work/post-merge-por-dta-audit 4692fe6 (src・試験は main fe9c72f と同じ、
+   記録だけ新しい) を src/io・test/io・oracle/io (specs・records・experiments) に。隔離中のテキストの読み込み器と手作りの
+   テキストの fixture は持ち込まない (records/PROVENANCE_AUDIT.md の条件)。THIRD_PARTY_NOTICES に ReadStat。全体の試験
+   (Node 22 の既定、環境変数なし) 緑: 1031 ファイル・9608 件。Pages から oracle/io/experiments を除外。
+   **公開の前に**: ReadStat を移植した 5 ファイルを固定のコミットの ReadStat と突き合わせる (監査の条件 3、MIT なので読んでよい)。
+
+### 1.36.0 の進み (12-07、セッション 61 の続き)。作業ブランチ dev/io-1.36 (手元だけ)
+設計は `briefs/io-1.36.ja.md`、実験の記録は `experiments/io136-log.md` (1〜5 節)。
+- 93507f6d inflate (RFC 1951/1950 から、Node の zlib と照合) で SAV・XLSX を同期に。
+- 6030a5c3 haven の層 `src/io/haven.ts` (readSas・readXpt・readSav・readPor・asFactor) と入口 `/io`。haven 2.5.5 と
+  38 ファイル・317 件で照合 (`oracle/io-haven.R`)。rDataIO.js 由来の誤りを 3 つ直した: SAS7BDAT の文字コードは見出しの
+  70 バイト目 (47 ではない)、SPSS の非常に長い文字列の実際の配置、XPT の IBM 最大値を Inf に (haven と同じ)。
+- b0480a7f POR: haven は書けないので `oracle/io-por.mjs` で書いて read_por で照合 (16 件、一度で一致)。
+- d8b31832 readxl の層 `src/io/readxl.ts` (readXlsx・excelSheets)。`oracle/io-xlsx.mjs` で 10 冊を書き readxl 1.6.0 と
+  readxl 同梱の例で 156 件照合 (`oracle/io-readxl.R`)。readxl の規則 (型の推定の順、na は元の文字列と比べる、
+  数→論理は C の atoi の下位 32 ビット、1900-02-29 と 1899-12-30 より前は NA と警告、ミリ秒に丸め) は記録の 5 節。
+- 79a484b6 repo の点検への配線 (R の名前の文、分類 Data files、照合の台帳 (fixture は test/fixtures/io-*.json)、
+  README・llms.txt、R の索引、doc の例、デモの NOT_IN_DEMO_YET、CHANGELOG Unreleased)。rDataIO の入口は削除。
+- 4d1301f0 差異 DB D1371〜D1375 (分野 Data files)、docs/ja/api/data-files.json の骨組み (70 項目、未訳)。
+- c0b7d695 ISO の日付・オプションの誤り・入力の型の試験。
+
+**haven と違えたところ (推奨で決めた。ユーザーの確認待ち)**: SAS・SPSS の日付の書式は SAS・SPSS 自身の一覧で読む
+(haven は一部だけ。DATEAMPM は haven では日付、rStats.js は日時)、.sas7bdat の書式に幅をつける (BEST12)、XPT の
+あいまいな末尾に警告。readxl の数→論理の atoi などの癖は**真似た** (誤りとまでは言えないため)。
+
+**ユーザーの決定 (12-07)**: haven と違えたところは推奨どおり (D1371〜D1377)。
+
+**その後 (12-07、同じセッション)**
+- acd05307〜eee85a42 網羅の配列: fuzz1351-io-haven (haven 497 件)・fuzz1351-io-readxl (readxl 561 件)、fixture
+  test/fixtures/fuzz1351/io.json (`FUZZ1351_ONLY='^fuzz1351-io-' npm run oracle -- fuzz1351`)。io の網羅は未到達 0
+  (dates と readXpt の encoding は除外)。readxl の規則をさらに 4 つ見つけて直した (記録の 6 節)。差異 D1376・D1377。
+  注意: `fuzz-coverage --write-factors` は他の分野の factors の手書きの $comment を消すので、io.json 以外は戻した。
+- a2328905 公開の SAS ファイル (RLE・RDC の例、SAS Viya の census・class) を haven と比べた (取得は一時フォルダ、
+  コミットしない)。RLE・RDC・census は一致。class は見出しの並びの印が 0x32 で、readSas がでたらめを返していた →
+  0x22・0x33 以外は止める (haven も止まる)。
+- 1dcb6aa4 ReadStat の監査 (固定のコミットの 16 blob が告知どおり、独自の告知なし)。公開の条件 3 は済み。
+- 7d59f437 TypeDoc の警告 0。
+
+- a0081fd5 **日本語 (UTF-8・Shift_JIS) への完全対応** (ユーザーの要望 12-07、R の上位互換。決定: 宣言のないファイルは自動判定で
+  Shift_JIS のとき警告、R・iconv の名前 (CP932 など) を受ける、1.36.0 に入れる)。src/io/encoding.ts、encoding: "auto"、
+  結果の encoding、UTF-8 と宣言して中身が違うときの警告。haven に CP932 のバイトで書かせて encoding = "CP932" で読んだ結果と
+  照合 (oracle/io-japanese.R、test/io/japanese.test.ts)。D1378、記録の 9 節。POR は日本語を持てない形式、XLSX は UTF-8。
+- **CSV・TSV を 1.36.0 に入れた** (ユーザーの決定 12-07: base R の read.csv・read.table の族、結果を変えるオプションを広く、
+  ROADMAP と Issue を書き直す。Stata .dta は次の版)。4688e0bf ROADMAP (英日)、623ed251 `src/io/delim.ts` (readTable・readCsv・
+  readCsv2・readDelim・readDelim2、新しく書いた。rDataIO.js の隔離中の読み込み器は使わない)。R と 68 件で照合 (oracle/io-delim.R)。
+- bf35b777 **網羅の配列 fuzz1351-io-delim** (986 件、5 関数 × 21 因子、CP932 と日本語の中身も因子)。最初 100 件違い → 規則を
+  実験 (probe 11〜17) で切り分けて直し、残りは設計の違い 2 つだけ。対・3 つ組の未網羅 0。見つけた規則は記録の 11 節
+  (列の数は「1 行目の数 (col.names があればその長さ) と 2〜5 行目」、tryLogical = FALSE で欠測だけの列は integer、見出しから
+  見つけた行名の列は文字列で読む、など。10 節の「最初の 5 行」は誤りだったので 11 節で訂正)。差異 D1379 (checkNames false の
+  重なった名前)・D1380 (1 未満の rowNames)・D1381 (複素数は文字列)・D1382 (日本語のバイト列。R は UTF-8 のロケールで
+  宣言のない Shift_JIS に止まる)。BOM は R 4.6.2 も落とすので違いではない。
+
+**1.36.0 の残り (この順)**
+1. (済 12-07) 全体の試験: Mac (bf35b777) 1039 ファイル・10204 件 緑。Linux の Node 22 (scripts/linux-test.sh 22) は io・網羅・
+   配線の 23 ファイルで緑。docExamples だけは Docker の x86_64 エミュレーションで esbuild (Go) が "fatal error: fault" で
+   落ちて流せない (2 回とも。qemu の問題で、コードではない。CI の本物の Linux では流れる)。公開前に src/io 以外を変えたら
+   その試験を Linux でも。
+2. (済 12-07) 日本語 API の訳 120 項目 (docs/ja/api/data-files.json): ユーザーの指示で Sonnet のエージェントが訳した (25a9fbeb、
+   用語集に 15 語を追記)。「詰め物」(padding) を「パディング」に直すかはユーザーに確認中。
+   差異 DB の日本語は書いた。
+2b. (済 12-07) **デモの「データファイル」タブ** (ユーザーの指示: 実際にファイルを読む機能、サンプルは repo に置いて
+   ダウンロードできるように)。`demo/dataFiles.js`: 手元のファイルを選ぶか `demo/samples/` のサンプル 11 個 (調査 12 人分を
+   CSV UTF-8・Shift_JIS、TSV、sav・zsav・por、sas7bdat・xpt、xlsx で。`scripts/demo-samples.R` (haven) と
+   `scripts/demo-samples.mjs` (oracle の POR・XLSX の書き出しを関数にして使う) で作る) を読み、列・最初の 50 行・警告・R と JS の
+   コードを出す。形式に応じたオプション (文字コード、header、asFactor、userNa、dates: "iso"、シート)。`test/io/demoSamples.test.ts`
+   で全サンプルが同じ値に読めることを確認。タブは io.js のある版でだけ出る (CDN は 1.35.1 なので公開までは ?src=local で確認、
+   playwright で英日・スマホ幅を確認済み)。
+   **未解明 (POR の文字集合)**: oracle/io-por.mjs の書き出しで ":" を書くと、rStats.js も haven (ReadStat) も "`" と読む。
+   書き出しの表が 1 つずれているのか、ReadStat の表がずれているのか (位置 148 の "?" の有無) は未確認。R との違いではない。
+   サンプルではその記号を使わない。
+2c. (済 12-07) **日本語と壊れたテキストの上位互換** (ユーザーの指摘: 自動判定の失敗、少し壊れたデータ。決定: 既定で救済、
+   R と同じ動きは `strict: true`; 文字コードの改善は全部 1.36.0)。`chooseEncoding` (UTF-8・Shift_JIS・EUC-JP を不正な列の
+   数と日本語らしさで選ぶ、少しの壊れたバイトは U+FFFD と警告、短い半角カナのあいまいさに警告)、SPSS・SAS の宣言違いの
+   UTF-8 は自動で読み直す、CSV の救済 (閉じない引用符・短い行・長い行・名前のない列・colClasses に合わない値・行名)。
+   R との照合は strict: true で全部一致のまま、救済は test/io/delimRescue.test.ts。差異 D1378・D1382 書き直し、D1383。
+   記録の 12 節。網羅は strict を除外 (dates と同じ形)。
+   **ユーザーの決定 (12-07)**: SPSS・SAS・Excel のファイルそのものが壊れているときはエラーで止めるままでよい (中途半端に
+   読めるほうが悪い)。救済は CSV の構造と文字コードだけ。
+3. (済 12-07) 公開の準備: デモの例 (CSV の 5 関数に 6 枚、タブ files。バイト列の要る 7 関数はユーザーの選択で「データファイル」
+   タブで見せる (test/demo.test.ts の ON_FILES_TAB、理由つき)。NOT_IN_DEMO_YET は空)、R の値 (npm run demo:r、479 例)、版 1.36.0
+   (package・lock・demo の VERSION・README/ROADMAP 英日・CDN の URL・API 文書に dist/io.js)、大きさの表 (性能の文書に io の行を
+   足した)、ブラウザの試験 (16/16、デモ 1523/1523、データファイルのタブの確認を追加)、TypeDoc 警告 0、差異の check、訳 0 未訳。
+   CHANGELOG は公開の日まで Unreleased。
+   全体の試験 (847ca414): Mac 1041 ファイル・10230 件 緑、Linux の Node 22 は io・配線・差異・網羅・デモの 27 ファイル 緑
+   (docExamples はエミュレーションで esbuild が落ちるので CI に任せる)。
+4. 公開 (ユーザーの承認): 1.35.1 と同じ手順。
+3. 宿題 (クリーンルーム前のコードの棚卸し)、P5、R への報告の残りは下の節のまま。
+
+## 1.35.1 を公開した (2026-12-07、セッション 60 の終わり)
+
+- main 29ade368 (作業ブランチのツリーそのもの、commit-tree。Pages の 2 コミットを先に取り込み)、タグ v1.35.1 (→ dist 入りの
+  48fc24b5)、`archive/check-1.35.1` (= dev/check-1.35.1 の 289af25b)、GitHub の Release、npm 承認済み (latest 1.35.1)。
+- **事故**: 手元の macOS だけで確かめて main に push し、CI の Linux x86_64 の Node 22 で 3 件、直した後にさらに 3 件の「環境で
+  違う」違いが出た (coxme の case 16 ほか)。Docker の Linux (`sh scripts/linux-test.sh <node> <files>`、ac78d5cc で repo に入れた。
+  `--testTimeout=3600000` が要る: エミュレーションは遅い) で確かめてから optional の印で直した。その間 (約 3 時間) 公開中の
+  デモが壊れていた。記憶 feedback-rstats-linux-before-release: 次から公開の前に Linux でも流す。
+- 公開後の確認: jsDelivr 200、Pages の API 英日に 1.35.1 の内容 (svyglm の追記)、公開中のデモが v1.35.1 を読んでエラーなし。
+- その後 (作業ブランチだけ、次の版に入る): L-BFGS-B の告知を BSD-3 に (e060b001)、HANDOFF の宿題 (b4e1dda6)、ROADMAP の
+  Next の書き直し (2cad1ba1: データファイルの読み込みを先頭に、rDataIO.js の 6 形式 → CSV・TSV と DTA)。dev/check-1.35.1 は
+  289af25b より後のコミットが手元だけ。
+
+### 次のセッション
+1. 次の版の範囲をユーザーと決める (ROADMAP の Next の 1 番目: データファイルの読み込みの 1 版目。始める前に決めること 3 つは
+   ROADMAP と記憶 rdataio-js-integration)。
+2. 宿題: 2026-10-24〜11-09 に作ったコードの棚卸し (下のセッション 60 の節の 2b、記憶 rstats-precleanroom-audit)。
+3. P5 (未解明の依頼文) と R への報告の残り。
+
 ## セッション 60 (2026-12-06): P4 の候補を済ませた。エージェントなし
 
 作業ブランチ `dev/check-1.35.1` (手元だけ、push していない)。セッション 59 の節の「残りの作業」の 1 のうち、P4 の候補
@@ -38,8 +169,8 @@ NEW-ts-50 と同じ)。
   既存の項目 (D0401・D0979・D0809・D1084・D0926 など) に写した。試験の理由は `D1234 (NEW-x-1, ...)` の形 (元の番号を
   括弧に残す)。英文は私、**日本語は `- (未訳) ` + 英文の仮の文** (ユーザーの決定: 和訳は ChatGPT)。未解明と書かれていた
   NEW-reg-60b・73・77・78、NEW-models-6、NEW-htestA-9、NEW-qcc-29 は UNRESOLVED-* に改名 (P5 へ)。R068・R069 を項目に
-  つないだ。道具は `~/.claude/jobs/e76da9c2/tmp/p6/` (apply.mjs: バッチの JSON → `differences.mjs add` と理由の置き換え、
-  move.mjs: 項目の移動)。試験の中で理由の先頭で既知を見分ける所 (numerics-deriv の STALE、fcarima の OWNERS、glmnet の
+  つないだ。道具は `scripts/differences-batch.mjs` (バッチの JSON → `differences.mjs add` と理由の置き換え) と
+  `scripts/differences-move.mjs` (項目の移動)。試験の中で理由の先頭で既知を見分ける所 (numerics-deriv の STALE、fcarima の OWNERS、glmnet の
   CV3_ONLY) は合わせて直した。
 - **svyglm の向きの訂正**: 欠測のある行で survey の標準誤差は rStats.js の √(N(n−1)/((N−1)n)) 倍 (小さい、case 357 で
   0.997775 を実測)。以前の記録 (この HANDOFF のセッション 56 の節を含む) の「大きい」は逆だった。TSDoc・D1315・試験の理由を直した。
@@ -64,10 +195,13 @@ NEW-ts-50 と同じ)。
    そのまま。理由なく届かない組を隠す除外はなし。
    (済) ブラウザの試験 (8267d9d4): ES モジュール 16/16、デモ 1507/1507。NOT_IN_DEMO_YET は空 (新しい export なし)。
    (済) 版上げ 719e090c: package (.json/-lock)、demo の VERSION、README・ROADMAP の状態、CDN の URL、大きさの表 (`npm run size`
-   の出力を `~/.claude/jobs/e76da9c2/tmp/sizetab.py` で表に写した)。CHANGELOG は公開の日まで unreleased。
+   の出力を表に写した。今は `node scripts/size-tables.mjs`)。CHANGELOG は公開の日まで unreleased。
 2. **公開 (ユーザーの承認が要る)**: 1.35.0 と同じ手順。main に 1 コミット (作業ブランチのツリーそのもの、commit-tree) → push
    → CI → CHANGELOG の日付 → タグ v1.35.1・`archive/check-1.35.1` → release.yml → **push の後すぐ npm の承認** (デモが壊れる
    時間を短く) → 公開後の確認 (jsDelivr、Pages の API 英日、公開中のデモ)。
+2b. **【宿題、ユーザーが後でやると指示 (12-07)】2026-10-24〜11-09 (R のソースを読んでよかった期間) に作ったコードの棚卸し**:
+   作成日で一覧にし、R のソースを読んだ形跡と、R のソース以外の出典の有無を点検 (範囲は一覧を見てからユーザーと決める)。
+   L-BFGS-B は済み: Fortran 版 2.1 の移植で R の C 版の跡なし、告知を BSD-3 に直した (e060b001)。記憶 rstats-precleanroom-audit。
 3. P5 (未解明の依頼文、ChatGPT): UNRESOLVED-* の一覧から分野ごとに 1 通 (クリーンルームを毎回)。公開の前でも後でもよい。
 4. R への報告の残り (セッション 59 の節の順)。
 

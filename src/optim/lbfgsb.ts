@@ -1,7 +1,8 @@
 // L-BFGS-B: limited-memory quasi-Newton minimisation with bounds on the variables (the method "L-BFGS-B" of optim).
-// Ported from the Fortran code of C. Zhu, R. H. Byrd, P. Lu-Chen and J. Nocedal, "L-BFGS-B" version 2.1 on Netlib
-// (https://www.netlib.org/opt/lbfgs_bcm.shar, routines.f; no copyright notice), with the MINPACK-2 line search
-// dcsrch/dcstep and the LINPACK/BLAS routines it ships with; written for rStats.js. References: R. H. Byrd, P. Lu,
+// Ported from the Fortran code of C. Zhu, R. H. Byrd, P. Lu-Chen and J. Nocedal, "L-BFGS-B" version 2.1 (routines.f,
+// from the copy on Netlib, https://www.netlib.org/opt/lbfgs_bcm.shar; the authors distribute it under the 3-clause
+// BSD license, see THIRD_PARTY_NOTICES.md), with the MINPACK-2 line search dcsrch/dcstep and the LINPACK/BLAS routines
+// it ships with; written for rStats.js from the Fortran itself (its indexing kept, below). References: R. H. Byrd, P. Lu,
 // J. Nocedal and C. Zhu, "A limited memory algorithm for bound constrained optimization", SIAM J. Sci. Comput. 16
 // (1995) 1190-1208; C. Zhu, R. H. Byrd, P. Lu, J. Nocedal, "L-BFGS-B: Fortran subroutines for large-scale
 // bound-constrained optimization", ACM TOMS 23 (1997) 550-560.

@@ -29,7 +29,10 @@ SciPy (`scipy.stats`、`scipy.special`、`scipy.linalg`) は移植元のコー�
 
 ## 現状
 
-1.35.1: export しているすべての関数 (805 個) の、オプションと入力の軸の網羅の配列での R との照合 (14 分野・約 12 万件) と、
+1.36.0: データファイルの読み込み、新しい入口 `/io`。SAS (`.sas7bdat`・`.xpt`)・SPSS (`.sav`・`.zsav`・`.por`)・Excel (`.xlsx`) を haven と
+readxl と同じく、CSV・TSV を base R の `read.csv` の仲間と同じく読み、網羅の配列で R と照合。R を超えて、日本語の UTF-8・
+Shift_JIS・EUC-JP の自動判定と、壊れた CSV を読めるだけ読むこと (R と同じ動きは `strict: true`)。デモの「データファイル」タブで
+ファイルやサンプルファイルを読めます。1.35.1: export しているすべての関数 (805 個) の、オプションと入力の軸の網羅の配列での R との照合 (14 分野・約 12 万件) と、
 見つかった誤りの修正 (普通の呼び出しの結果が変わったものもあります。CHANGELOG を参照)。1.35.0: それまでの版で決めて含めていなかった 4 分野の残り (推定周辺平均、混合モデル、metafor、診断の精度・生存時間解析・検出力。
 新しい関数 22 個と多くの新しいオプション)。1.34.1: 乱数で作った入力とオプションの組み合わせ、R とパッケージの実データでの R との照合 (7 分野・15311 件) と、見つかった誤りの
 修正。1.34.0 (2026-12-03): repo 全体の点検 (すべての関数を R か参照値と、退化した入力でも照合、すべての結果に R の警告、どのコードも
@@ -77,17 +80,28 @@ rStats.js の名前の対応は [docs/ja/r-functions.md](docs/ja/r-functions.md)
 457 個の関数のうち [docs/ja/r-functions.md](docs/ja/r-functions.md) にないものの多くは、別の名前 (`summary.lm` に対する
 `lmSummary`)、式の中の関数 (`poly`・`ns`・`bs`)、R の仕組みの関数 (総称関数、`model.frame`) です。
 
-候補 (この順。ユーザーの決定、2026-12-05): まず **分類とクラスタリング**。[simple-statistics](https://simple-statistics.github.io/) にあって
-rStats.js の `kmeans`・`hclust`・`cutree`・`lda` で足りないもの: シルエット幅 (`cluster::silhouette`)、階級の区切り
-(`classInt::classIntervals`: Fisher-Jenks・Jenks・等間隔)、単純ベイズの分類器とその予測 (`e1071::naiveBayes`・`predict`:
-数値の列は正規分布、カテゴリの列は Laplace 平滑化つきの度数)、1 次元の最適な k-means (`Ckmeans.1d.dp`。参照のイメージに
-まだないので、足すかを決める。足さなければ R と照合できない)。関数 6〜8 個、1 版の大きさ。simple-statistics の
-パーセプトロンは入れない (対象外の節)。次に **データファイルの読み込み** (ユーザーの決定、2026-12-05)。R の haven・
-foreign・readxl と同じように読む: ファイルの中身 (ArrayBuffer。ブラウザでも動くように) から、値ラベル・変数ラベルつきの
-データフレームを返す。新しい入口 (`/io` など) にして、ほかの分野の大きさを増やさない。2 つの版で: 先に仕様が公開された形式
-(CSV・TSV (`read.csv` の型の変換)、Stata の `.dta` (102〜119)、SPSS の `.sav`・`.zsav`・`.por`、SAS transport の `.xpt`)、
-次に SAS の `.sas7bdat` (移植元は ReadStat、MIT) と Excel の `.xlsx`。haven・readxl が書いたファイルと公開のファイルで照合
-する。その後に 2026-12-04 の計画の候補: 計数データの回帰 (MASS の
+候補 (この順。ユーザーの決定、2026-12-05。データファイルを 2026-12-07 に先頭へ。その 1 版目は 1.36.0 で済み、次は Stata の `.dta`): まず **データファイルの読み込み**。
+R の haven・foreign・readxl と同じように読む: ファイルの中身 (ArrayBuffer。ブラウザでも動くように) から、値ラベル・変数
+ラベルつきのデータフレームを返す。新しい入口 (`/io` など) にして、ほかの分野の大きさを増やさない。読み込み器は同じ作者の
+作業用のリポジトリ rDataIO.js (非公開。MIT。クリーンルームの記録もコードと一緒に取り込む。
+ReadStat (MIT) を告知つきで移植) で書いたもので、そのリポジトリの履歴は持ち込まずに取り込む。2 つの版で (ユーザーの決定、
+2026-12-07: CSV・TSV を 1 版目へ): 先にそこで読める 6 形式 (SAS の `.sas7bdat`、SAS transport の `.xpt` V5・V8、SPSS の
+`.sav`・`.zsav`・`.por`、Excel の `.xlsx`) を rStats.js のデータフレームにして、haven・readxl が書いたファイルの網羅の配列
+(と公開のファイル) で照合し、日本語 (UTF-8・Shift_JIS。宣言のないファイルは自動で判定。R の上位互換) に対応する。同じ版で
+CSV・TSV を base R の `read.csv`・`read.csv2`・`read.delim`・`read.table` と同じように読む (`type.convert`。RFC 4180・R の文書・
+実験から新しく書く。結果を変えるオプションを広く入れて網羅の配列で照合する。日本語の扱いは同じで BOM にも対応)。次の版で
+Stata の `.dta` (102〜119)。1 版目 (1.36.0、入口 `/io`) で決めたこと (ユーザーの決定、2026-12-07): 関数は haven・readxl
+の名前 (`readSas`・`readXpt` (V5・V8 は自動で判定)・`readSav` (`.sav` と `.zsav`)・`readPor`・`readXlsx`、`asFactor`)。値ラベルは
+haven と同じく数値の符号のまま返し、ラベルは別に持つ (`asFactor` で文字列の列と水準に)。日付と時刻は R の内部の数値
+(Date は 1970-01-01 からの日数、POSIXct は秒、UTC。文字列にもできる)。すべて同期 (解凍は RFC 1951 から新しく書く。
+ブラウザの DecompressionStream は使わない)。haven・readxl のオプションのうち結果を変えるものを広く入れ、網羅の配列で照合する。
+書き出しと低水準の部品 (解凍・浮動小数点の変換など) は公開しない。
+次に **分類とクラスタリング**。[simple-statistics](https://simple-statistics.github.io/) にあって rStats.js の `kmeans`・
+`hclust`・`cutree`・`lda` で足りないもの: シルエット幅 (`cluster::silhouette`)、階級の区切り (`classInt::classIntervals`:
+Fisher-Jenks・Jenks・等間隔)、単純ベイズの分類器とその予測 (`e1071::naiveBayes`・`predict`: 数値の列は正規分布、
+カテゴリの列は Laplace 平滑化つきの度数)、1 次元の最適な k-means (`Ckmeans.1d.dp`。参照のイメージにまだないので、
+足すかを決める。足さなければ R と照合できない)。関数 6〜8 個、1 版の大きさ。simple-statistics のパーセプトロンは入れない
+(対象外の節)。その後に 2026-12-04 の計画の候補: 計数データの回帰 (MASS の
 `glm.nb`・`negative.binomial`、lme4 の `glmer.nb`)、相関のある誤差と反復測定 (nlme の `gls`・`lme`)、ブートストラップ (boot の
 `boot`・`boot.ci`)、一般化加法モデル (mgcv の `gam`)。この 4 つの間の順番は未定。
 

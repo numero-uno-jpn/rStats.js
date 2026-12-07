@@ -1,0 +1,304 @@
+{
+  "$comment": "The covering arrays of experiments/fuzz1351-io-delim.R (1.36.0, Issue #586): base R's read.table, read.csv, read.csv2, read.delim and read.delim2 on their options and the text read (extra factor content: the kind of text the maker writes: numbers and words, mixed types with NA tokens and blanks, ragged lines with blank and comment lines, odd header names, Japanese, more than five lines, quotes and separators inside fields).",
+  "seeds": [
+    1351001,
+    1351002
+  ],
+  "functions": {
+    "read.table": {
+      "export": "readTable",
+      "factors": [
+        "header",
+        "sep",
+        "quote",
+        "dec",
+        "numerals",
+        "rowNames",
+        "colNames",
+        "naStrings",
+        "colClasses",
+        "nrows",
+        "skip",
+        "checkNames",
+        "fill",
+        "stripWhite",
+        "blankLinesSkip",
+        "commentChar",
+        "allowEscapes",
+        "flush",
+        "stringsAsFactors",
+        "tryLogical",
+        "encoding",
+        "content"
+      ],
+      "r": {
+        "rowNames": "row.names",
+        "colNames": "col.names",
+        "naStrings": "na.strings",
+        "checkNames": "check.names",
+        "stripWhite": "strip.white",
+        "blankLinesSkip": "blank.lines.skip",
+        "commentChar": "comment.char",
+        "encoding": "fileEncoding"
+      },
+      "custom": [
+        "sep",
+        "quote",
+        "dec",
+        "rowNames",
+        "colNames",
+        "naStrings",
+        "colClasses",
+        "commentChar",
+        "encoding"
+      ],
+      "extra": {
+        "content": [
+          "default",
+          "mixed",
+          "ragged",
+          "header",
+          "japanese",
+          "wide",
+          "quotes"
+        ]
+      }
+    },
+    "read.csv": {
+      "export": "readCsv",
+      "factors": [
+        "header",
+        "sep",
+        "quote",
+        "dec",
+        "numerals",
+        "rowNames",
+        "colNames",
+        "naStrings",
+        "colClasses",
+        "nrows",
+        "skip",
+        "checkNames",
+        "fill",
+        "stripWhite",
+        "blankLinesSkip",
+        "commentChar",
+        "allowEscapes",
+        "flush",
+        "stringsAsFactors",
+        "tryLogical",
+        "encoding",
+        "content"
+      ],
+      "r": {
+        "rowNames": "row.names",
+        "colNames": "col.names",
+        "naStrings": "na.strings",
+        "checkNames": "check.names",
+        "stripWhite": "strip.white",
+        "blankLinesSkip": "blank.lines.skip",
+        "commentChar": "comment.char",
+        "encoding": "fileEncoding"
+      },
+      "custom": [
+        "sep",
+        "quote",
+        "dec",
+        "rowNames",
+        "colNames",
+        "naStrings",
+        "colClasses",
+        "commentChar",
+        "encoding"
+      ],
+      "extra": {
+        "content": [
+          "default",
+          "mixed",
+          "ragged",
+          "header",
+          "japanese",
+          "wide",
+          "quotes"
+        ]
+      }
+    },
+    "read.csv2": {
+      "export": "readCsv2",
+      "factors": [
+        "header",
+        "sep",
+        "quote",
+        "dec",
+        "numerals",
+        "rowNames",
+        "colNames",
+        "naStrings",
+        "colClasses",
+        "nrows",
+        "skip",
+        "checkNames",
+        "fill",
+        "stripWhite",
+        "blankLinesSkip",
+        "commentChar",
+        "allowEscapes",
+        "flush",
+        "stringsAsFactors",
+        "tryLogical",
+        "encoding",
+        "content"
+      ],
+      "r": {
+        "rowNames": "row.names",
+        "colNames": "col.names",
+        "naStrings": "na.strings",
+        "checkNames": "check.names",
+        "stripWhite": "strip.white",
+        "blankLinesSkip": "blank.lines.skip",
+        "commentChar": "comment.char",
+        "encoding": "fileEncoding"
+      },
+      "custom": [
+        "sep",
+        "quote",
+        "dec",
+        "rowNames",
+        "colNames",
+        "naStrings",
+        "colClasses",
+        "commentChar",
+        "encoding"
+      ],
+      "extra": {
+        "content": [
+          "default",
+          "mixed",
+          "ragged",
+          "header",
+          "japanese",
+          "wide",
+          "quotes"
+        ]
+      }
+    },
+    "read.delim": {
+      "export": "readDelim",
+      "factors": [
+        "header",
+        "sep",
+        "quote",
+        "dec",
+        "numerals",
+        "rowNames",
+        "colNames",
+        "naStrings",
+        "colClasses",
+        "nrows",
+        "skip",
+        "checkNames",
+        "fill",
+        "stripWhite",
+        "blankLinesSkip",
+        "commentChar",
+        "allowEscapes",
+        "flush",
+        "stringsAsFactors",
+        "tryLogical",
+        "encoding",
+        "content"
+      ],
+      "r": {
+        "rowNames": "row.names",
+        "colNames": "col.names",
+        "naStrings": "na.strings",
+        "checkNames": "check.names",
+        "stripWhite": "strip.white",
+        "blankLinesSkip": "blank.lines.skip",
+        "commentChar": "comment.char",
+        "encoding": "fileEncoding"
+      },
+      "custom": [
+        "sep",
+        "quote",
+        "dec",
+        "rowNames",
+        "colNames",
+        "naStrings",
+        "colClasses",
+        "commentChar",
+        "encoding"
+      ],
+      "extra": {
+        "content": [
+          "default",
+          "mixed",
+          "ragged",
+          "header",
+          "japanese",
+          "wide",
+          "quotes"
+        ]
+      }
+    },
+    "read.delim2": {
+      "export": "readDelim2",
+      "factors": [
+        "header",
+        "sep",
+        "quote",
+        "dec",
+        "numerals",
+        "rowNames",
+        "colNames",
+        "naStrings",
+        "colClasses",
+        "nrows",
+        "skip",
+        "checkNames",
+        "fill",
+        "stripWhite",
+        "blankLinesSkip",
+        "commentChar",
+        "allowEscapes",
+        "flush",
+        "stringsAsFactors",
+        "tryLogical",
+        "encoding",
+        "content"
+      ],
+      "r": {
+        "rowNames": "row.names",
+        "colNames": "col.names",
+        "naStrings": "na.strings",
+        "checkNames": "check.names",
+        "stripWhite": "strip.white",
+        "blankLinesSkip": "blank.lines.skip",
+        "commentChar": "comment.char",
+        "encoding": "fileEncoding"
+      },
+      "custom": [
+        "sep",
+        "quote",
+        "dec",
+        "rowNames",
+        "colNames",
+        "naStrings",
+        "colClasses",
+        "commentChar",
+        "encoding"
+      ],
+      "extra": {
+        "content": [
+          "default",
+          "mixed",
+          "ragged",
+          "header",
+          "japanese",
+          "wide",
+          "quotes"
+        ]
+      }
+    }
+  }
+}

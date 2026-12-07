@@ -222,7 +222,9 @@ rStats.js is MIT licensed. To keep it that way:
    then translate the entries marked `stale`; see `docs/ja/api/TRANSLATING.md`) and check the database of differences
    (`node scripts/differences.mjs check`). Check that the comparisons on covering arrays leave nothing unverified
    (`node scripts/fuzz-coverage.mjs --no-write --from-experiments`) and run the whole suite on Node 22 as well as 24
-   (`npx --yes node@22 node_modules/vitest/vitest.mjs run`). In `CHANGELOG.md`, put the fixes that change the results
+   (`npx --yes node@22 node_modules/vitest/vitest.mjs run`), and the comparison tests on Linux x86_64 too, as the CI
+   runs them (`sh scripts/linux-test.sh 22 <files>` and `24`, in Docker; the last bits differ from macOS arm64). The size
+   tables are written by `node scripts/size-tables.mjs` after `npm run build`. In `CHANGELOG.md`, put the fixes that change the results
    of ordinary calls first, under "Changed results", with the functions and the conditions. Commit, then tag and push:
    `git tag vX.Y.Z && git push origin vX.Y.Z`.
 2. `.github/workflows/release.yml` builds (and runs the typecheck and the tests, unless CI already passed on the

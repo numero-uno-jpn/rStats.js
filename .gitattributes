@@ -1,1 +1,3 @@
 * text=auto eol=lf
+# the demo's sample files are offered for download byte for byte (a Shift_JIS CSV among them)
+demo/samples/** -text

@@ -879,5 +879,18 @@
   "ssizeStratify": "二値の予測変数と指数生存での層別ログランク検定の標本サイズ (Palta と Amini の式)",
   "ssizePaired2x2": "正確な McNemar 検定で目標の検出力に届く最小の対の数",
   "epiSssimpleestb": "単純無作為抽出で割合を推定するための標本サイズ (感度と特異度を考慮)",
-  "epiSssimpleestc": "単純無作為抽出で平均を推定するための標本サイズ"
+  "epiSssimpleestc": "単純無作為抽出で平均を推定するための標本サイズ",
+  "#io": "データファイルの読み込み",
+  "asFactor": "値ラベルのある列を、haven の as_factor と同じように因子 (文字列の列とその水準) にする",
+  "excelSheets": "Excel のブックのシートの名前を、readxl の excel_sheets と同じ順で返す",
+  "readPor": "SPSS の portable ファイルを haven の read_por と同じように読む。ほかは readSav と同じ",
+  "readSas": "SAS のデータセットを haven の read_sas と同じように読む: データ、変数ラベル、書式、日付は 1970-01-01 からの日数、日時は 1970 年からの秒 (UTC)、時刻は秒",
+  "readSav": "SPSS のデータファイルを haven の read_sav と同じように読む: データ、変数ラベル、値ラベル、利用者欠測、書式。日付は 1970-01-01 からの日数、日時は 1970 年からの秒 (UTC)、時刻は秒",
+  "readXlsx": "Excel のブックのシートを readxl の read_excel と同じように読む: 名前とその修復、列の型の推定、na、型に合わないセルの変換と readxl の警告",
+  "readXpt": "SAS transport ファイルを haven の read_xpt と同じように読む: 最初のメンバーのデータ、ラベル、書式。日付・日時・時刻は readSas と同じ",
+  "readCsv": "カンマ区切りの値 (CSV) を R の read.csv と同じように読む",
+  "readCsv2": "セミコロン区切りで小数点がカンマの値を R の read.csv2 と同じように読む",
+  "readDelim": "タブ区切りの値 (TSV) を R の read.delim と同じように読む",
+  "readDelim2": "タブ区切りで小数点がカンマの値を R の read.delim2 と同じように読む",
+  "readTable": "区切りのある文字の表を R の read.table と同じように読む: 区切り・引用符・注釈・見出しと行の名前・列の型の変換 (type.convert)。バイト列は UTF-8 か Shift_JIS を自動で判定"
 }

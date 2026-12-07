@@ -268,9 +268,12 @@ function block(name, spec) {
       const seeds = rows.map(() => 1 + Math.floor(rand() * 2147483646));
       summary.push(`${fn} seed ${seed}: ${rows.length} rows, ${m.required} tuples`);
       const cols = d.factors.map((f, i) => `          ${rString(f.name)} = c(${rows.map((r) => rString(r[i])).join(", ")})`);
+      // a factor named as one of data.frame's own arguments (read.table's stringsAsFactors, 1.36.0) would be taken as
+      // that argument: then the columns go in a list (the other experiments' code stays as it was)
+      const clash = d.factors.some((f) => ["stringsAsFactors", "check.names", "row.names", "check.rows", "fix.empty.names"].includes(f.name));
       return [
-        `      ${rString(String(seed))} = list(tuples = ${m.required}L, seeds = c(${seeds.map((x) => `${x}L`).join(", ")}), rows = data.frame(`,
-        `${cols.join(",\n")},`,
+        `      ${rString(String(seed))} = list(tuples = ${m.required}L, seeds = c(${seeds.map((x) => `${x}L`).join(", ")}), rows = data.frame(${clash ? "list(" : ""}`,
+        `${cols.join(",\n")}${clash ? ")" : ""},`,
         "          check.names = FALSE, stringsAsFactors = FALSE))",
       ].join("\n");
     });

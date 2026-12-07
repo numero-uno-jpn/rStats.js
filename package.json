@@ -1,6 +1,6 @@
 {
   "name": "@numero-uno-jpn/rstats",
-  "version": "1.35.1",
+  "version": "1.36.0",
   "description": "R-compatible statistics for JavaScript and the browser: distributions, random numbers that match set.seed(), hypothesis tests, linear and mixed models, estimated marginal means, regression, survival, meta-analysis, multivariate analysis, time series, smoothing and splines, causal inference and plot data, tested against R.",
   "keywords": [
     "statistics",
@@ -101,6 +101,11 @@
       "types": "./dist/entries/emmeans.d.ts",
       "import": "./dist/entries/emmeans.js",
       "default": "./dist/entries/emmeans.js"
+    },
+    "./io": {
+      "types": "./dist/entries/io.d.ts",
+      "import": "./dist/entries/io.js",
+      "default": "./dist/entries/io.js"
     },
     "./package.json": "./package.json"
   },

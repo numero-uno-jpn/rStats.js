@@ -1,0 +1,208 @@
+== csv basic 
+ dim 2 x 3  names: [a] [b] [c]  rownames: [1] [2] 
+  a        integer    <1> <2>
+  b        character  <x> <y>
+  c        logical    < TRUE> <FALSE>
+== csv no final newline 
+ dim 1 x 2  names: [a] [b]  rownames: [1] 
+  a        integer    <1>
+  b        integer    <2>
+== table no final newline 
+ dim 1 x 2  names: [a] [b]  rownames: [1] 
+  a        integer    <1>
+  b        integer    <2>
+== rownames auto 
+ dim 2 x 2  names: [a] [b]  rownames: [r1] [r2] 
+  a        integer    <1> <3>
+  b        integer    <2> <4>
+== rownames auto table 
+ dim 2 x 2  names: [a] [b]  rownames: [r1] [r2] 
+  a        integer    <1> <3>
+  b        integer    <2> <4>
+== ragged fill 
+ dim 2 x 3  names: [a] [b] [c]  rownames: [1] [2] 
+  a        integer    <1> <3>
+  b        integer    <2> <4>
+  c        integer    <NA> < 5>
+== ragged longer 
+ dim 2 x 2  names: [a] [b]  rownames: [1] [4] 
+  a        integer    <2> <5>
+  b        integer    < 3> <NA>
+== ragged after 5 
+ dim 7 x 2  names: [a] [b]  rownames: [1] [2] [3] [4] [5] [6] [7] 
+  a        integer    <1> <1> <1> <1> <1> <1> <3>
+  b        integer    < 2> < 2> < 2> < 2> < 2> < 2> <NA>
+== table ragged no fill 
+ERROR line 2 did not have 3 elements 
+== quotes doubled 
+ dim 2 x 2  names: [a] [b]  rownames: [1] [2] 
+  a        character  <x "q" y     > <line1
+line2>
+  b        integer    <2> <3>
+== quote in middle 
+ERROR incomplete final line found by readTableHeader on 'text' 
+== unclosed quote 
+ERROR incomplete final line found by readTableHeader on 'text' 
+== single quote csv 
+ dim 1 x 2  names: [a] [b]  rownames: [1] 
+  a        character  <'x'>
+  b        integer    <2>
+== single quote table 
+ dim 1 x 2  names: [a] [b]  rownames: [1] 
+  a        character  <x y>
+  b        integer    <2>
+== whitespace sep 
+ dim 1 x 2  names: [a] [b]  rownames: [1] 
+  a        integer    <1>
+  b        integer    <2>
+== strip.white F 
+ dim 1 x 2  names: [a] [b]  rownames: [1] 
+  a        character  < x >
+  b        numeric    <1>
+== strip.white T 
+ dim 1 x 2  names: [a] [b]  rownames: [1] 
+  a        character  <x>
+  b        integer    <1>
+== blank lines 
+ dim 2 x 2  names: [a] [b]  rownames: [1] [2] 
+  a        integer    <1> <3>
+  b        integer    <2> <4>
+== blank lines no skip 
+ dim 4 x 2  names: [a] [b]  rownames: [1] [2] [3] [4] 
+  a        integer    < 1> <NA> < 3> <NA>
+  b        integer    < 2> <NA> < 4> <NA>
+== comment table 
+ dim 2 x 2  names: [a] [b]  rownames: [1] [2] 
+  a        integer    <1> <3>
+  b        integer    <2> <4>
+== comment csv off 
+ dim 1 x 2  names: [a] [b]  rownames: [1] 
+  a        integer    <1>
+  b        character  <#2>
+== comment in quotes 
+ dim 1 x 2  names: [a] [b]  rownames: [1] 
+  a        character  <#x>
+  b        integer    <2>
+== skip nrows 
+ dim 2 x 2  names: [a] [b]  rownames: [1] [2] 
+  a        integer    <1> <3>
+  b        integer    <2> <4>
+== types 
+ dim 2 x 11  names: [i] [d] [l] [c] [e] [h] [inf] [big] [lead] [neg] [dot]  rownames: [1] [2] 
+  i        integer    <1> <2>
+  d        numeric    <1.5> <NA>
+  l        character  <T    > <false>
+  c        character  <x> < >
+  e        numeric    <1e+05> <1e-03>
+  h        numeric    <26> <16>
+  inf      numeric    < Inf> <-Inf>
+  big      numeric    <3e+09> <1e+00>
+  lead     numeric    <7> <8>
+  neg      integer    <-3> < 4>
+  dot      numeric    <0.5> <5.0>
+== logical words 
+ dim 2 x 4  names: [a] [b] [c] [d]  rownames: [1] [2] 
+  a        logical    < TRUE> <FALSE>
+  b        character  <True > <False>
+  c        character  <true > <false>
+  d        logical    < TRUE> <FALSE>
+== logical NA only 
+ dim 2 x 2  names: [a] [b]  rownames: [1] [2] 
+  a        logical    <NA> <NA>
+  b        logical    <NA> <NA>
+== na.strings 
+ dim 2 x 2  names: [a] [b]  rownames: [1] [2] 
+  a        integer    <NA> < 1>
+  b        character  <x > <NA>
+== na quoted 
+ dim 2 x 2  names: [a] [b]  rownames: [1] [2] 
+  a        integer    <NA> < 1>
+  b        logical    <NA> <NA>
+== empty strings 
+ dim 2 x 2  names: [a] [b]  rownames: [1] [2] 
+  a        character  < > <x>
+  b        integer    < 1> <NA>
+== dec comma csv2 
+ dim 2 x 2  names: [a] [b]  rownames: [1] [2] 
+  a        numeric    <1.50> <2.25>
+  b        character  <x> <y>
+== dec comma table 
+ dim 1 x 2  names: [a] [b]  rownames: [1] 
+  a        numeric    <1.5>
+  b        integer    <2>
+== numerals loss 
+ dim 1 x 1  names: [a]  rownames: [1] 
+  a        numeric    <0.12345678901234568>
+== numerals no.loss 
+ dim 1 x 1  names: [a]  rownames: [1] 
+  a        character  <0.1234567890123456789>
+== complex 
+ dim 2 x 1  names: [a]  rownames: [1] [2] 
+  a        complex    <1+2i> <0+3i>
+== check.names 
+ dim 1 x 7  names: [my.col] [X1x] [X] [a] [a.1] [if.] [é]  rownames: [1] 
+  my.col   integer    <1>
+  X1x      integer    <2>
+  X        integer    <3>
+  a        integer    <4>
+  a.1      integer    <5>
+  if.      integer    <6>
+  é       integer    <7>
+== check.names F 
+ dim 1 x 5  names: [my col] [1x] [] [a] [a]  rownames: [1] 
+  my col   integer    <1>
+  1x       integer    <2>
+           NULL       <>
+  a        integer    <4>
+  a        integer    <4>
+== header only 
+ dim 0 x 2  names: [a] [b]  rownames: [] 
+  a        logical    <>
+  b        logical    <>
+== empty text 
+ERROR no lines available in input 
+== stringsAsFactors 
+ dim 3 x 2  names: [a] [b]  rownames: [1] [2] [3] 
+  a        factor     <z> <y> <z>
+  b        integer    <1> <2> <3>
+== colClasses 
+ dim 2 x 3  names: [a] [b] [d]  rownames: [1] [2] 
+  a        character  <1> <5>
+  b        numeric    <2> <6>
+  d        factor     <4> <8>
+== colClasses int bad 
+ERROR scan() expected 'an integer', got '1.5' 
+== row.names 1 
+ dim 2 x 1  names: [v]  rownames: [x] [y] 
+  v        integer    <1> <2>
+== row.names dup 
+ERROR duplicate 'row.names' are not allowed 
+== col.names 
+ dim 2 x 2  names: [p] [q]  rownames: [1] [2] 
+  p        integer    <1> <3>
+  q        integer    <2> <4>
+== no header 
+ dim 2 x 2  names: [V1] [V2]  rownames: [1] [2] 
+  V1       integer    <1> <3>
+  V2       integer    <2> <4>
+== delim 
+ dim 1 x 2  names: [a] [b]  rownames: [1] 
+  a        integer    <1>
+  b        character  <'x'>
+== trailing sep 
+ dim 1 x 3  names: [a] [b] [X]  rownames: [1] 
+  a        integer    <1>
+  b        integer    <2>
+  X        logical    <NA>
+== CRLF 
+ dim 1 x 2  names: [a] [b]  rownames: [1] 
+  a        integer    <1>
+  b        integer    <2>
+== embedded nul 
+ dim 1 x 1  names: [a]  rownames: [1] 
+  a        character  <x>
+== allowEscapes 
+ dim 1 x 1  names: [a]  rownames: [1] 
+  a        character  <x	y>
+== flush 
+ERROR more columns than column names 

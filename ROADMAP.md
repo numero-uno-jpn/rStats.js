@@ -29,7 +29,10 @@ against R and are not a priority.
 
 ## Status
 
-1.35.1: comparisons with R of every exported function (805) on covering arrays of its options and input axes (about
+1.36.0: reading data files, in a new entry point `/io`: SAS (`.sas7bdat`, `.xpt`), SPSS (`.sav`, `.zsav`, `.por`) and Excel
+(`.xlsx`) as haven and readxl read them, and CSV and TSV as base R's `read.csv` family reads them, compared with R on
+covering arrays; beyond R, Japanese text in UTF-8, Shift_JIS or EUC-JP found automatically, and broken CSV read as far as
+it goes (`strict: true` for R's behaviour); the demo's Data files tab reads a file or the sample files. 1.35.1: comparisons with R of every exported function (805) on covering arrays of its options and input axes (about
 120000 calls in fourteen areas), and the errors they found (some of which changed the results of ordinary calls; see the
 CHANGELOG). 1.35.0: the parts of four areas that earlier versions left out by decision (estimated marginal means, mixed models,
 metafor, and diagnostic accuracy, survival and power; 22 new functions and many new options). 1.34.1: comparisons with R on random inputs with combinations of options and on the data sets of R and its packages
@@ -85,19 +88,32 @@ and much used in 1.29.0, smoothing in 1.30.0, optimisation and likelihood in 1.3
 are mostly there under other names (`lmSummary` for `summary.lm`), terms of formulas (`poly`, `ns`, `bs`) or R's
 machinery (generics, `model.frame`).
 
-Candidates, in this order (the user, 2026-12-05): first **classification and clustering**, to cover what
-[simple-statistics](https://simple-statistics.github.io/) has beyond rStats.js's `kmeans`, `hclust`, `cutree` and
-`lda`: silhouette widths (`cluster::silhouette`), class breaks (`classInt::classIntervals`: Fisher-Jenks, Jenks, equal
-intervals), a naive Bayes classifier with its predictions (`e1071::naiveBayes`, `predict`: Gaussian for numbers, counts
-with Laplace smoothing for categories) and optimal one-dimensional k-means (`Ckmeans.1d.dp`, which is not in the
-reference image yet: whether to add it is to be decided; without it the function cannot be compared with R). About 6 to
-8 functions, one version. simple-statistics' perceptron is left out (see Out of scope). Second, **reading data files** (the user, 2026-12-05), as R's
-haven, foreign and readxl read them: the file's bytes (an ArrayBuffer, so that it works in browsers) to a data frame
-with the value and variable labels, in a new entry point (`/io` or similar) so that the other areas do not grow; in two
-versions: first the formats with published specifications (CSV and TSV with `read.csv`'s type conversion, Stata `.dta`
-102 to 119, SPSS `.sav`, `.zsav` and `.por`, SAS transport `.xpt`), then SAS `.sas7bdat` (ReadStat, MIT, as the
-source) and Excel `.xlsx`. Compared with haven and readxl on files that they write or that are published. After them,
-the candidates of the plan of 2026-12-04:
+Candidates, in this order (the user, 2026-12-05; data files moved first on 2026-12-07; their first version is 1.36.0,
+done, and Stata `.dta` is next): first **reading data files**,
+as R's haven, foreign and readxl read them: the file's bytes (an ArrayBuffer, so that it works in browsers) to a data
+frame with the value and variable labels, in a new entry point (`/io` or similar) so that the other areas do not grow.
+Its readers are written in rDataIO.js, the same author's working repository (private;
+MIT; its clean-room records come with the code; ReadStat, MIT, ported with its notices), and are brought in without that
+repository's history. In two versions (the user, 2026-12-07: CSV and TSV moved into the first): first the six formats it
+already reads (SAS `.sas7bdat`, SAS transport `.xpt` V5 and V8, SPSS `.sav`, `.zsav` and `.por`, Excel `.xlsx`), turned
+into rStats.js's data frames and compared with haven and readxl on covering arrays of files that they write (and on
+published files), Japanese text in UTF-8 and Shift_JIS (found automatically where a file does not declare it; beyond
+R), and CSV and TSV as base R's `read.csv`, `read.csv2`, `read.delim` and `read.table` read them (`type.convert`;
+written anew from RFC 4180, R's documentation and experiments; the options that change the result, compared on
+covering arrays; the same Japanese handling with a byte-order mark); then Stata `.dta` 102 to 119. Decided for the first version (1.36.0, entry point `/io`; the
+user, 2026-12-07): haven's and readxl's names (`readSas`, `readXpt` (V5 or V8 detected), `readSav` (`.sav` and `.zsav`),
+`readPor`, `readXlsx`, `asFactor`); value labels as haven has them, the numeric codes with the labels kept beside them
+(`asFactor` turns a column into strings with its levels); dates and times as R's internal numbers (Date: days since
+1970-01-01; POSIXct: seconds, UTC; strings on request); every reader synchronous (an inflate written anew from RFC 1951,
+not the browser's DecompressionStream); the options of haven and readxl that change the result, all compared on covering
+arrays; no writers, and no low-level parts (decompression, floating-point conversion, ...) exported. Then
+**classification and clustering**, to cover what [simple-statistics](https://simple-statistics.github.io/) has beyond
+rStats.js's `kmeans`, `hclust`, `cutree` and `lda`: silhouette widths (`cluster::silhouette`), class breaks
+(`classInt::classIntervals`: Fisher-Jenks, Jenks, equal intervals), a naive Bayes classifier with its predictions
+(`e1071::naiveBayes`, `predict`: Gaussian for numbers, counts with Laplace smoothing for categories) and optimal
+one-dimensional k-means (`Ckmeans.1d.dp`, which is not in the reference image yet: whether to add it is to be decided;
+without it the function cannot be compared with R). About 6 to 8 functions, one version. simple-statistics' perceptron
+is left out (see Out of scope). After them, the candidates of the plan of 2026-12-04:
 count regression (MASS's `glm.nb`, `negative.binomial`, lme4's `glmer.nb`), correlated errors and repeated measures
 (nlme's `gls` and `lme`), the bootstrap (boot's `boot` and `boot.ci`) and generalised additive models (mgcv's `gam`),
 their order among themselves not decided.

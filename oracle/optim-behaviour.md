@@ -4,7 +4,7 @@ What R 4.5.2's `optim` computes, in words, for an implementation that must not r
 (`oracle/optim.R`) and `optimSANN` (`oracle/optimsann.R`, x86_64); the test functions are in `oracle/_optimfns.R`
 (write their TypeScript equivalents in the test). The methods are published algorithms: Nelder-Mead, BFGS and CG are
 J. C. Nash's Algorithms 19, 21 and 22 (Compact Numerical Methods for Computers, 2nd ed., 1990); L-BFGS-B is the
-Fortran code of Zhu, Byrd, Lu and Nocedal on Netlib (`opt/lbfgs_bcm.shar`, version 2.1; no copyright notice, so it
+Fortran code of Zhu, Byrd, Lu and Nocedal on Netlib (`opt/lbfgs_bcm.shar`, version 2.1; its authors release it under the 3-clause BSD license, so it
 may be ported); SANN is Bélisle's (1992) simulated annealing. R's versions differ from the books in the details
 listed here, and the results must follow R's (the same iterations, so the same counts).
 
