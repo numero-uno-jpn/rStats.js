@@ -77,17 +77,22 @@ rStats.js の名前の対応は [docs/ja/r-functions.md](docs/ja/r-functions.md)
 457 個の関数のうち [docs/ja/r-functions.md](docs/ja/r-functions.md) にないものの多くは、別の名前 (`summary.lm` に対する
 `lmSummary`)、式の中の関数 (`poly`・`ns`・`bs`)、R の仕組みの関数 (総称関数、`model.frame`) です。
 
-候補 (この順。ユーザーの決定、2026-12-05): まず **分類とクラスタリング**。[simple-statistics](https://simple-statistics.github.io/) にあって
-rStats.js の `kmeans`・`hclust`・`cutree`・`lda` で足りないもの: シルエット幅 (`cluster::silhouette`)、階級の区切り
-(`classInt::classIntervals`: Fisher-Jenks・Jenks・等間隔)、単純ベイズの分類器とその予測 (`e1071::naiveBayes`・`predict`:
-数値の列は正規分布、カテゴリの列は Laplace 平滑化つきの度数)、1 次元の最適な k-means (`Ckmeans.1d.dp`。参照のイメージに
-まだないので、足すかを決める。足さなければ R と照合できない)。関数 6〜8 個、1 版の大きさ。simple-statistics の
-パーセプトロンは入れない (対象外の節)。次に **データファイルの読み込み** (ユーザーの決定、2026-12-05)。R の haven・
-foreign・readxl と同じように読む: ファイルの中身 (ArrayBuffer。ブラウザでも動くように) から、値ラベル・変数ラベルつきの
-データフレームを返す。新しい入口 (`/io` など) にして、ほかの分野の大きさを増やさない。2 つの版で: 先に仕様が公開された形式
-(CSV・TSV (`read.csv` の型の変換)、Stata の `.dta` (102〜119)、SPSS の `.sav`・`.zsav`・`.por`、SAS transport の `.xpt`)、
-次に SAS の `.sas7bdat` (移植元は ReadStat、MIT) と Excel の `.xlsx`。haven・readxl が書いたファイルと公開のファイルで照合
-する。その後に 2026-12-04 の計画の候補: 計数データの回帰 (MASS の
+候補 (この順。ユーザーの決定、2026-12-05。データファイルを 2026-12-07 に先頭へ): まず **データファイルの読み込み**。
+R の haven・foreign・readxl と同じように読む: ファイルの中身 (ArrayBuffer。ブラウザでも動くように) から、値ラベル・変数
+ラベルつきのデータフレームを返す。新しい入口 (`/io` など) にして、ほかの分野の大きさを増やさない。読み込み器は同じ作者の
+作業用のリポジトリ rDataIO.js (非公開。MIT。クリーンルームの記録もコードと一緒に取り込む。
+ReadStat (MIT) を告知つきで移植) で書いたもので、そのリポジトリの履歴は持ち込まずに取り込む。2 つの版で: 先にそこで
+読める 6 形式 (SAS の `.sas7bdat`、SAS transport の `.xpt` V5・V8、SPSS の `.sav`・`.zsav`・`.por`、Excel の `.xlsx`) を
+rStats.js のデータフレームにして、haven・readxl が書いたファイルの網羅の配列 (と公開のファイル) で照合する。次に CSV・TSV
+(`read.csv` の型の変換。RFC 4180・R の文書・実験から新しく書く。作者の以前の読み込み器の日本語の扱いは使ってよい) と
+Stata の `.dta` (102〜119)。始める前に決めること: 結果の形 (欠測、値ラベルを因子にするか、日付)、読み込み器を同期にするか
+(ブラウザの DecompressionStream の代わりに自前の解凍)、関数の名前 (`readSav`・`readXpt`・`readSas`・`readExcel` など)。
+次に **分類とクラスタリング**。[simple-statistics](https://simple-statistics.github.io/) にあって rStats.js の `kmeans`・
+`hclust`・`cutree`・`lda` で足りないもの: シルエット幅 (`cluster::silhouette`)、階級の区切り (`classInt::classIntervals`:
+Fisher-Jenks・Jenks・等間隔)、単純ベイズの分類器とその予測 (`e1071::naiveBayes`・`predict`: 数値の列は正規分布、
+カテゴリの列は Laplace 平滑化つきの度数)、1 次元の最適な k-means (`Ckmeans.1d.dp`。参照のイメージにまだないので、
+足すかを決める。足さなければ R と照合できない)。関数 6〜8 個、1 版の大きさ。simple-statistics のパーセプトロンは入れない
+(対象外の節)。その後に 2026-12-04 の計画の候補: 計数データの回帰 (MASS の
 `glm.nb`・`negative.binomial`、lme4 の `glmer.nb`)、相関のある誤差と反復測定 (nlme の `gls`・`lme`)、ブートストラップ (boot の
 `boot`・`boot.ci`)、一般化加法モデル (mgcv の `gam`)。この 4 つの間の順番は未定。
 
