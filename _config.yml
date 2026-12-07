@@ -1,12 +1,32 @@
-# Jekyll configuration for GitHub Pages (.github/workflows/pages.yml). The only setting is `exclude`: what Jekyll must
-# not copy into the site. The repository is about 200 MB and most of it is not part of the site (test fixtures, the
-# experiments' output, sources), so without this list every Pages run copied it all.
+# Jekyll configuration for GitHub Pages (.github/workflows/pages.yml). `plugins` adds jekyll-sitemap, which writes
+# sitemap.xml for Google Search Console (the pages Jekyll renders; the API reference, added later by the workflow, is
+# not in it); `defaults` keeps the Search Console verification file and the working records (experiments/, oracle/)
+# out of the sitemap, though those pages stay on the site. `exclude` is what Jekyll must not copy into the site. The
+# repository is about 200 MB and most of it is not part of the site (test fixtures, the experiments' output, sources),
+# so without this list every Pages run copied it all.
 #
 # The site is: README (the front page), the Markdown documents (docs/, CONTRIBUTING, ROADMAP, CHANGELOG,
 # THIRD_PARTY_NOTICES), demo/, llms.txt, the differences viewer (docs/differences/index.html) and the pages of
 # differences/ that the documents link to (README, STATUS), plus oracle/*.md and experiments/*-log.md, which the
 # documents link to. The API reference (api/, ja/api/) is added later by the workflow.
-#
+
+plugins:
+  - jekyll-sitemap
+
+defaults:
+  - scope:
+      path: google2d1dd5a3df179e2d.html
+    values:
+      sitemap: false
+  - scope:
+      path: experiments
+    values:
+      sitemap: false
+  - scope:
+      path: oracle
+    values:
+      sitemap: false
+
 # Setting `exclude` replaces Jekyll's own default list, so the defaults (the last block) are written out again.
 # When a document starts to link to a file that is excluded here, take it out of this list.
 exclude:
