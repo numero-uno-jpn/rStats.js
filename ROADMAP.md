@@ -29,7 +29,9 @@ against R and are not a priority.
 
 ## Status
 
-1.35.0: the parts of four areas that earlier versions left out by decision (estimated marginal means, mixed models,
+1.35.1: comparisons with R of every exported function (805) on covering arrays of its options and input axes (about
+120000 calls in fourteen areas), and the errors they found (some of which changed the results of ordinary calls; see the
+CHANGELOG). 1.35.0: the parts of four areas that earlier versions left out by decision (estimated marginal means, mixed models,
 metafor, and diagnostic accuracy, survival and power; 22 new functions and many new options). 1.34.1: comparisons with R on random inputs with combinations of options and on the data sets of R and its packages
 (15311 calls in seven areas), and the errors they found. 1.34.0 (2026-12-03): a check of the whole repository (every function compared with R or a reference, also on degenerate
 inputs; R's warnings in every result; a demo that runs any code). Before it, the ten items of the plan of 2026-11-24 (propensity scores to plot data, 1.12.0 to 1.21.0) and
