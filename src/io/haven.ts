@@ -48,8 +48,8 @@ export type FileBytes = ArrayBuffer | ArrayBufferView;
 export type FileVariableType = "numeric" | "character" | "date" | "datetime" | "time";
 
 /**
- * A column of a file read by {@link readSav}, {@link readPor}, {@link readSas} or {@link readXpt}: what haven keeps in
- * the column's attributes.
+ * A column of a file read by {@link readSav}, {@link readPor}, {@link readSas}, {@link readXpt} or {@link readDta}:
+ * what haven keeps in the column's attributes.
  *
  * @category Data files
  */
@@ -97,7 +97,7 @@ export interface FileVariable {
 }
 
 /**
- * The result of {@link readSav}, {@link readPor}, {@link readSas} and {@link readXpt}.
+ * The result of {@link readSav}, {@link readPor}, {@link readSas}, {@link readXpt} and {@link readDta}.
  *
  * @category Data files
  */
@@ -124,8 +124,8 @@ export interface DataFileResult {
 }
 
 /**
- * Options of {@link readSav}, {@link readPor}, {@link readSas} and {@link readXpt}: haven's `col_select`, `skip`,
- * `n_max`, and the conversion of dates.
+ * Options of {@link readSav}, {@link readPor}, {@link readSas}, {@link readXpt} and {@link readDta}: haven's
+ * `col_select`, `skip`, `n_max`, and the conversion of dates.
  *
  * @category Data files
  */

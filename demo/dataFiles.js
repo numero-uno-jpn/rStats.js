@@ -1,6 +1,6 @@
 // Data files tab: reads a file the user chooses (or one of the sample files of demo/samples/, which can also be
 // downloaded) with the readers of the io area: CSV and TSV (readCsv, readCsv2, readDelim, readTable), SPSS (readSav,
-// readPor), SAS (readSas, readXpt) and Excel (readXlsx, excelSheets), and shows the columns, the first rows, the
+// readPor), SAS (readSas, readXpt), Stata (readDta) and Excel (readXlsx, excelSheets), and shows the columns, the first rows, the
 // warnings and the code to do the same in JavaScript and in R. The file is read in the browser and sent nowhere.
 
 import { t } from "./i18n.js";
@@ -19,6 +19,8 @@ const SAMPLES = [
   { file: "survey.por", format: "por", label: "SPSS .por" },
   { file: "survey.sas7bdat", format: "sas", label: "SAS .sas7bdat" },
   { file: "survey.xpt", format: "xpt", label: "SAS .xpt (v5)" },
+  { file: "survey.dta", format: "dta", label: "Stata .dta" },
+  { file: "survey-ja.dta", format: "dta", label: "Stata .dta" },
   { file: "survey.xlsx", format: "xlsx", label: "Excel .xlsx" },
 ];
 
@@ -32,9 +34,10 @@ const FORMATS = {
   por: { fn: "readPor", r: "haven::read_por", spss: true, labelled: true },
   sas: { fn: "readSas", r: "haven::read_sas", labelled: true, encoding: true },
   xpt: { fn: "readXpt", r: "haven::read_xpt", labelled: true, encoding: true },
+  dta: { fn: "readDta", r: "haven::read_dta", labelled: true, encoding: true },
   xlsx: { fn: "readXlsx", r: "readxl::read_excel", sheets: true },
 };
-const EXTENSIONS = { csv: "csv", tsv: "tsv", tab: "tsv", txt: "table", dat: "table", sav: "sav", zsav: "sav", por: "por", sas7bdat: "sas", xpt: "xpt", xlsx: "xlsx" };
+const EXTENSIONS = { csv: "csv", tsv: "tsv", tab: "tsv", txt: "table", dat: "table", sav: "sav", zsav: "sav", por: "por", sas7bdat: "sas", xpt: "xpt", dta: "dta", xlsx: "xlsx" };
 const ACCEPT = Object.keys(EXTENSIONS).map((e) => `.${e}`).join(",");
 const PREVIEW_ROWS = 50;
 /** R's names of the encodings offered (rStats.js takes them as R does) */

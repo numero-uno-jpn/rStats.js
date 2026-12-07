@@ -7,6 +7,31 @@ While the version is 0.x, a minor release (0.y.0) may contain breaking changes;
 they are listed under **Breaking** for each release. From 1.0.0 the project follows
 [Semantic Versioning](https://semver.org/).
 
+## Unreleased
+
+Reading Stata files: the second version of the data files of `/io` (ROADMAP; the user's decisions of 2026-12-08).
+
+### Added
+
+- `readDta` (haven's `read_dta`): Stata data files (`.dta`) of Stata 4 to Stata 19, the formats 104 to 121, in both
+  byte orders, with the options `colSelect`, `skip`, `nMax`, `encoding` and `dates`. Formats 113 to 121 are read from
+  Stata's own programmer documentation (its online help `dta`, `dta_113` to `dta_121`); 104 to 111, which Stata no
+  longer documents, from ReadStat's reader (MIT, the notice in THIRD_PARTY_NOTICES.md). Variable labels, value labels
+  (in the file's order) and display formats beside the data; `%td` as days since 1970-01-01, `%tc` and `%tC` (its
+  leap seconds taken out, as Stata defines it) as seconds since 1970 UTC, the weekly to yearly formats as numbers;
+  long strings (strL, shared, binary); Stata's extended missing values `.a` to `.z` as null with their letters in the
+  column's new `missingTags` (haven's `tagged_na`), their value labels kept (`valueLabels` entries with `tag`).
+  Formats 120 and 121 (Stata 18's alias variables) are read beyond haven; 102 and 103 stop with an error that says
+  why. Compared with haven 2.5.5 on files that haven and foreign wrote (formats 108 to 119) and on files written for
+  the comparison from Stata's documentation (every format, both byte orders), and on covering arrays of the options.
+- `asFactor` turns the labels of Stata's extended missing values into levels as haven's `as_factor` does (after the
+  values; those in the data in the order they occur, then the others).
+- The files before format 118 do not declare their encoding: their strings are read as UTF-8, Shift_JIS or EUC-JP,
+  the one their bytes fit (haven reads them as windows-1252 and cannot read its own Japanese files of those formats).
+- The demo's Data files tab reads Stata files; two sample files (`survey.dta`, `survey-ja.dta`).
+- Differences D1384 to D1388 (trailing blanks kept, left-aligned date formats, `%tC`'s leap seconds, the encoding of
+  the old formats, what haven 2.5.5 refuses or misreads).
+
 ## 1.36.0 - 2026-12-07
 
 Reading data files: a new entry point `/io` (Issue #586) with the readers of the author's working repository

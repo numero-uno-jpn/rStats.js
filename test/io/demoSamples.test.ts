@@ -2,7 +2,7 @@
 // same survey in every format: the Data files tab offers them for download and reads them.
 import { readdirSync, readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { asFactor, excelSheets, readCsv, readDelim, readPor, readSas, readSav, readXlsx, readXpt } from "../../src/entries/io.js";
+import { asFactor, excelSheets, readCsv, readDelim, readDta, readPor, readSas, readSav, readXlsx, readXpt } from "../../src/entries/io.js";
 
 const dir = new URL("../../demo/samples/", import.meta.url);
 const bytes = (name: string) => new Uint8Array(readFileSync(new URL(name, dir)));
@@ -23,8 +23,8 @@ const CODED = { id: ID, group: GROUP, sex: SEX, age: AGE, score: SCORE, visit: D
 describe("the demo's sample files", () => {
   it("are the files the tab lists", () => {
     expect(readdirSync(dir).sort()).toEqual([
-      "survey-ja-sjis.csv", "survey-ja.csv", "survey-ja.sav", "survey.csv", "survey.por", "survey.sas7bdat", "survey.sav",
-      "survey.tsv", "survey.xlsx", "survey.xpt", "survey.zsav",
+      "survey-ja-sjis.csv", "survey-ja.csv", "survey-ja.dta", "survey-ja.sav", "survey.csv", "survey.dta", "survey.por",
+      "survey.sas7bdat", "survey.sav", "survey.tsv", "survey.xlsx", "survey.xpt", "survey.zsav",
     ]);
   });
 
@@ -57,6 +57,19 @@ describe("the demo's sample files", () => {
     expect(readXpt(bytes("survey.xpt")).data).toEqual(CODED);
     expect(readSas(bytes("survey.sas7bdat")).data).toEqual(CODED);
     expect(readSas(bytes("survey.sas7bdat"), { dates: "iso" }).data.visit).toEqual(ISO);
+  });
+
+  it("Stata (.dta): codes, value labels, the refused age as .a with its label, a date", () => {
+    for (const [name, sexNames, refused] of [["survey.dta", ["Male", "Female"], "Refused"], ["survey-ja.dta", ["男性", "女性"], "回答拒否"]] as const) {
+      const r = readDta(bytes(name));
+      expect(r.data, name).toEqual(CODED);
+      expect(r.variables.find((v) => v.name === "age")!.missingTags, name).toEqual(AGE.map((a) => (a === null ? "a" : null)));
+      const f = asFactor(r);
+      expect(f.data.sex, name).toEqual(sexText(sexNames));
+      expect(f.data.age, name).toEqual(AGE.map((a) => (a === null ? refused : String(a))));
+      expect(readDta(bytes(name), { dates: "iso" }).data.visit, name).toEqual(ISO);
+    }
+    expect(readDta(bytes("survey-ja.dta")).variables.map((v) => v.label)).toEqual(["回答者", "群", "性別", "年齢 (99 は回答拒否)", "得点", "来院日"]);
   });
 
   it("Excel (.xlsx): two sheets, dates as date-times", () => {

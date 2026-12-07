@@ -51,7 +51,7 @@ const NOT_IN_DEMO_YET: string[] = [];
  * reads every one), and compared with haven and readxl in test/io and test/fuzz1351-io-*.test.ts (the user's choice,
  * 2026-12-07)
  */
-const ON_FILES_TAB = ["readSas", "readXpt", "readSav", "readPor", "asFactor", "readXlsx", "excelSheets"];
+const ON_FILES_TAB = ["readSas", "readXpt", "readSav", "readPor", "readDta", "asFactor", "readXlsx", "excelSheets"];
 
 /**
  * Exports that have no demo example: they return no value to compare with R's (an example evaluates to numbers).

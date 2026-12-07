@@ -367,8 +367,15 @@ above.)
     `src/spss/readstat_sav_parse.rl`, `src/spss/readstat_sav.h`, `src/spss/readstat_spss.h`
   - SPSS portable files: `src/spss/readstat_por_read.c`, `src/spss/readstat_por.c` (the character tables),
     `src/spss/readstat_por_parse.rl`, `src/spss/readstat_por.h`
+  - Stata .dta formats 104 to 111, which Stata no longer documents (1.37.0, read directly at the same commit, not
+    through rDataIO.js): the widths of the names, formats and labels, the storage-type codes, the missing values
+    without the extended ones, the expansion fields and the value-label table of 104 and 105, from
+    `src/stata/readstat_dta.c` (blob 0f35aaa7970c0c9f3c98822c691b10ba6a5e077d), `src/stata/readstat_dta.h` (blob
+    61e2bf8189734b066aac21fc64e84c3091b4c7c7) and `src/stata/readstat_dta_read.c` (blob
+    5fdb34891ff56a53e67f37721e4f535a28d81e58). Formats 113 to 121 follow Stata's own documentation (its online help
+    `dta`, `dta_113` to `dta_121`).
 - Used in: `src/io/sas-compression.ts`, `src/io/sas7bdat.ts`, `src/io/spss-compression.ts`, `src/io/spss-sav.ts`,
-  `src/io/spss-por.ts` (the readers of SAS and SPSS files). The other files of `src/io/` (XPT, XLSX, the IBM floating
+  `src/io/spss-por.ts` (the readers of SAS and SPSS files), `src/io/stata-dta.ts` (the reader of Stata files). The other files of `src/io/` (XPT, XLSX, the IBM floating
   point, the byte reader, the errors and types) were written from the formats' public specifications, without ported
   code.
 - License: MIT

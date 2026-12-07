@@ -460,3 +460,20 @@ Discovery note: the dataset was first identified by a web search result before t
 ### Acquisition attempt result — 2026-12-06
 
 The University of Southampton landing-page search record explicitly lists `lifelabtrial.por` (939 kB) under Creative Commons Attribution. It is a materially stronger candidate than the earlier unlicensed/inaccessible leads. However, the ePrints landing page, official REST metadata endpoint, and OAI-PMH GetRecord endpoint all returned inaccessible/bot-protection errors from the current web/container environment. The direct binary URL and stable file ID could not be recovered from an accessible official response. No guessed URL was attempted, and no POR bytes were downloaded, hashed, parsed, or committed. The file is therefore a rights-cleared candidate but not yet an acquired fixture. Because the dataset contains de-identified adolescent trial responses, any future validation must remain ephemeral, avoid exposing row-level data, and preserve the required dataset attribution.
+
+## 2026-12-08 (rStats.js 1.37.0): the Stata DTA gate resolved
+
+The complete programmer documentation is public as Stata's online help (the same text as the installed `help dta`
+files): it was read, not copied into the repository (StataCorp's work).
+
+| ID | Source | Content | Use |
+|---|---|---|---|
+| STATA-DTA-HELP-118 | StataCorp, Stata online help `dta` (StataNow 19), https://www.stata.com/help.cgi?dta (read 2026-12-08) | Format 118 in full: header, map, types, names, sort list, formats, value-label names, variable labels, characteristics, data, strLs (GSO), value labels; missing-value codes; byte orders | Implementation of 117 to 121 (src/io/stata-dta.ts) |
+| STATA-DTA-HELP-OLD | The same help for `dta_113`, `dta_114`, `dta_115`, `dta_117` (read 2026-12-08) | Formats 113, 114, 115 (fixed layout, expansion fields, value labels) and 117 | Implementation of 113 to 117 |
+| STATA-DTA-HELP-NEW | The same help for `dta_119`, `dta_120`, `dta_121` (read 2026-12-08) | Format 119 (4-byte K, 4-byte sort list, 3 + 5-byte strL references), 120 and 121 (alias variables, type 65525) | Implementation of 119 to 121 |
+| STATA-DATETIME-HELP | Stata online help `datetime`, https://www.stata.com/help.cgi?datetime (read 2026-12-08) | %td, %tc, %tC (leap seconds; the example 1,579,598,146,120 %tC = 1,579,598,122,120 %tc) | The conversion of dates in readDta |
+
+`dta_102` to `dta_112` are not published ("help for dta_1xx not found"): formats 104 to 111 were adapted from the
+ReadStat files READSTAT-DTA-READER-001 and READSTAT-DTA-STRUCT-001 above (read at the pinned commit, blob hashes
+checked on 2026-12-08); 102 and 103 are not read. The timestamp grammar (READSTAT-DTA-TIMESTAMP-001) was not used: the
+timestamp is skipped. See experiments/dta137-log.md and THIRD_PARTY_NOTICES.md.

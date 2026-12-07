@@ -47,6 +47,7 @@ R の関数から、rStats.js でそれに当たる関数を引くための一�
 | --- | --- | --- |
 | `haven::as_factor()` | `asFactor` | 値ラベルのある列を、haven の as_factor と同じように因子 (文字列の列とその水準) にする |
 | `readxl::excel_sheets()` | `excelSheets` | Excel のブックのシートの名前を、readxl の excel_sheets と同じ順で返す |
+| `haven::read_dta()` | `readDta` | Stata の .dta (形式 104〜121) を haven の read_dta と同じように読む: データ、変数ラベル、値ラベル、書式、日付は 1970-01-01 からの日数、日時は 1970 年からの秒 (UTC)、拡張欠測 .a〜.z の種類 |
 | `readxl::read_excel()` | `readXlsx` | Excel のブックのシートを readxl の read_excel と同じように読む: 名前とその修復、列の型の推定、na、型に合わないセルの変換と readxl の警告 |
 | `haven::read_por()` | `readPor` | SPSS の portable ファイルを haven の read_por と同じように読む。ほかは readSav と同じ |
 | `haven::read_sas()` | `readSas` | SAS のデータセットを haven の read_sas と同じように読む: データ、変数ラベル、書式、日付は 1970-01-01 からの日数、日時は 1970 年からの秒 (UTC)、時刻は秒 |

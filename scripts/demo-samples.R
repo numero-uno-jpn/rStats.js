@@ -1,7 +1,7 @@
 # The demo's sample files (demo/samples/, offered for download on the Data files tab): one small survey, written by
 # R and haven in the formats they write: CSV (UTF-8, and a Japanese one in UTF-8 and in Shift_JIS), TSV, SPSS .sav and
 # .zsav (value labels, a user-defined missing value, variable labels, a date), SAS transport .xpt (version 5) and
-# .sas7bdat. scripts/demo-samples.mjs writes the same survey as SPSS portable (.por) and Excel (.xlsx), which R cannot
+# .sas7bdat, Stata .dta (format 118; the refused age as the extended missing value .a, its label "Refused"). scripts/demo-samples.mjs writes the same survey as SPSS portable (.por) and Excel (.xlsx), which R cannot
 # write here; the two scripts must keep the same values (test/io/demoSamples.test.ts reads every file).
 #   docker run --rm -i --network none --platform linux/amd64 -e LANGUAGE=en -e LC_ALL=C.UTF-8 \
 #     -v "$PWD/demo/samples":/out --entrypoint Rscript rstats-oracle-amd64:4.6.2 - < scripts/demo-samples.R
@@ -48,4 +48,17 @@ sas <- data.frame(id = id, group = group, sex = sex, age = ageNA, score = score,
 for (n in names(sas)) attr(sas[[n]], "label") <- attr(en[[n]], "label")
 write_xpt(sas, "/out/survey.xpt", version = 5)
 suppressWarnings(write_sas(sas, "/out/survey.sas7bdat"))
-cat("wrote 9 files\n")
+
+# Stata: value labels on sex, the refused age as .a with its label (Stata's extended missing values), variable labels
+stata <- function(sexLabels, refused, labels) {
+  d <- data.frame(id = id, group = group)
+  d$sex <- labelled(sex, sexLabels)
+  d$age <- labelled(ifelse(age == 99, tagged_na("a"), age), setNames(tagged_na("a"), refused))
+  d$score <- score
+  d$visit <- visit
+  for (n in names(labels)) attr(d[[n]], "label") <- labels[[n]]
+  d
+}
+write_dta(stata(c(Male = 1, Female = 2), "Refused", lapply(en, attr, "label")), "/out/survey.dta", version = 14)
+write_dta(stata(c("男性" = 1, "女性" = 2), "回答拒否", lapply(jp, attr, "label")), "/out/survey-ja.dta", version = 14)
+cat("wrote 11 files\n")

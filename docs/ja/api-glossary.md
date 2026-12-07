@@ -1008,6 +1008,9 @@
 | workbook / sheet (Excel) | ブック / シート | 新規 |
 | header (line) | 見出し行 | 新規。`header` |
 | row names | 行名 | 新規 |
+| extended missing values (Stata `.a`–`.z`) | 拡張欠測値 | 1.37.0。`readDta`。haven の `tagged_na` |
+| alias variable (Stata 18) | 別名変数 | 1.37.0。`readDta`。frame は英字のまま |
+| leap second | うるう秒 | 1.37.0。`%tC` |
 | quote (character) | 引用符 | 新規 |
 | separator | 区切り文字 | 新規。`sep` |
 | padding | パディング | 新規。`readXpt` の警告 (ユーザーの指定 2026-12-07) |
