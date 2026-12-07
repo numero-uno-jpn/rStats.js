@@ -174,7 +174,8 @@ function readHeader(input:Bytes,options:ReadSas7bdatOptions) {
   const pad=input[35]===0x33?4:0;
   const le=input[37]===1;
   if(!le && input[37]!==0) throw new BinaryFormatSyntaxError("SAS7BDAT: invalid byte-order marker.", { format: "SAS7BDAT", code: "INVALID_BYTE_ORDER_MARKER", offset: 37, section: "file-header" });
-  const encodingCode=input[47]!;
+  // the character set code is byte 70 of the header (byte 47 is 0 in the files of SAS and haven; experiments/io136-log.md, 3)
+  const encodingCode=input[70]!;
   const {decoder, name}=decoderFor(encodingCode,options.encoding);
   const start=164+pad;
   checked(input,start,48,"file header fields",0,"file-header");

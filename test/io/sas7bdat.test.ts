@@ -22,7 +22,7 @@ function makeFile(): Uint8Array {
   const headerSize=1024,pageSize=4096;
   const file=new Uint8Array(headerSize+pageSize*2);
   const magic=[0,0,0,0,0,0,0,0,0,0,0,0,0xc2,0xea,0x81,0x60,0xb3,0x14,0x11,0xcf,0xbd,0x92,0x08,0,0x09,0xc7,0x31,0x8c,0x18,0x1f,0x10,0x11];
-  file.set(magic,0); file[32]=0x22; file[35]=0x22; file[37]=1; file[47]=20;
+  file.set(magic,0); file[32]=0x22; file[35]=0x22; file[37]=1; file[47]=20; // byte 47, not the character set byte (70): kept so that the archived fixture stays byte-for-byte
   file.set(new TextEncoder().encode("WORK.TEST"),92);
   putU32(file,196,headerSize); putU32(file,200,pageSize); putU32(file,204,2);
 
@@ -283,7 +283,7 @@ function make64File(): Uint8Array {
   const headerSize=8192,pageSize=4096;
   const file=new Uint8Array(headerSize+pageSize*2);
   const magic=[0,0,0,0,0,0,0,0,0,0,0,0,0xc2,0xea,0x81,0x60,0xb3,0x14,0x11,0xcf,0xbd,0x92,0x08,0,0x09,0xc7,0x31,0x8c,0x18,0x1f,0x10,0x11];
-  file.set(magic,0); file[32]=0x33; file[35]=0x33; file[37]=1; file[47]=20;
+  file.set(magic,0); file[32]=0x33; file[35]=0x33; file[37]=1; file[70]=20;
   file.set(new TextEncoder().encode("WORK.TEST64"),92);
   putU32(file,200,headerSize); putU32(file,204,pageSize); putU64(file,208,2n);
 
@@ -326,7 +326,7 @@ function make64BigEndianFile():Uint8Array {
   const headerSize=8192,pageSize=4096;
   const file=new Uint8Array(headerSize+pageSize*2);
   const magic=[0,0,0,0,0,0,0,0,0,0,0,0,0xc2,0xea,0x81,0x60,0xb3,0x14,0x11,0xcf,0xbd,0x92,0x08,0,0x09,0xc7,0x31,0x8c,0x18,0x1f,0x10,0x11];
-  file.set(magic,0); file[32]=0x33; file[35]=0x33; file[37]=0; file[47]=20;
+  file.set(magic,0); file[32]=0x33; file[35]=0x33; file[37]=0; file[70]=20;
   file.set(new TextEncoder().encode("WORK.BIG64"),92);
   putU32be(file,200,headerSize); putU32be(file,204,pageSize); putU64be(file,208,2n);
 
@@ -365,7 +365,7 @@ function makeBigEndian32File():Uint8Array {
   const headerSize=1024,pageSize=4096;
   const file=new Uint8Array(headerSize+pageSize*2);
   const magic=[0,0,0,0,0,0,0,0,0,0,0,0,0xc2,0xea,0x81,0x60,0xb3,0x14,0x11,0xcf,0xbd,0x92,0x08,0,0x09,0xc7,0x31,0x8c,0x18,0x1f,0x10,0x11];
-  file.set(magic,0); file[32]=0x22; file[35]=0x22; file[37]=0; file[47]=20;
+  file.set(magic,0); file[32]=0x22; file[35]=0x22; file[37]=0; file[70]=20;
   file.set(new TextEncoder().encode("WORK.BIG"),92);
   putU32be(file,196,headerSize); putU32be(file,200,pageSize); putU32be(file,204,2);
   const page=file.subarray(headerSize,headerSize+pageSize);

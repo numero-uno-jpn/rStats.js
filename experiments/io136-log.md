@@ -28,3 +28,48 @@ misses included. The R scripts call only the packages' public functions on files
 
 Open: the whole list of SAS formats that haven reads as dates (with and without widths, lower case, the variants
 such as MMDDYYS), DATEAMPM's class in a .sas7bdat, SPSS MTIME, and fractional days in SPSS dates.
+
+## 2. haven: SAS formats, labels, user-missing values, as_factor, options (probes 2-6, 2026-12-07)
+
+- Probe 2 (`io136-probe2`): of SAS's documented date, time and date-time formats, haven reads as Date only DATE,
+  DDMMYY/MMDDYY/YYMMDD with their separator letters (B, C, D, N, P, S), E8601DA, B8601DA, IS8601DA, WEEKDATE and
+  DATEAMPM; as POSIXct DATETIME, E8601DT, B8601DT, IS8601DT; as hms TIME, TIMEAMPM, HHMM, E8601TM, B8601TM, IS8601TM.
+  The width and decimals do not matter; **a lower-case name is not recognised** (written by haven itself, read back
+  as a number). The rest (DAY, MONYY, YEAR, WORDDATE, JULIAN, TOD, HOUR, DTDATE, E8601DZ, ...) stay numbers.
+  Same in .xpt (V8) and .sas7bdat. SPSS MTIME stays a number; DATE keeps fractions of a day.
+- Probe 3 (`io136-probe3`): user_na = FALSE makes user-missing values NA and keeps the labels (also of the missing
+  values); user_na = TRUE keeps the values, with `na_values` / `na_range` (a range to Inf kept as Inf). as_factor:
+  "default" levels are all values present and all labelled values, sorted by value, each its label when it has one,
+  duplicated labels one level; "labels" the labels in the file's order (unlabelled values NA); "both" "[v] label".
+  col_select keeps the file's order (c("c", "a") gives a, c); skip < 0 is 0, skip beyond the end gives 0 rows,
+  n_max < 0, Inf and NA read all, n_max 2.5 reads 2, skip 1.5 is an error, an unknown column an error. Strings lose
+  trailing blanks, keep leading ones; NA strings are written as "". **An .xpt whose last row is all blank strings
+  comes back one row short** (haven reads the blank row as padding); tagged NA cannot be written to SAS files.
+- Probes 4-5 (`io136-probe4`, `-5`): the SPSS format codes of the files haven writes (1 A, 2 AHEX, 3 COMMA, 4 DOLLAR,
+  5 F, 6 IB, 7 PIBHEX, 8 P, 9 PIB, 10 PK, 11 RB, 12 RBHEX, 15 Z, 16 N, 17 E, 20 DATE, 21 TIME, 22 DATETIME, 23 ADATE,
+  24 JDATE, 25 DTIME, 26 WKDAY, 27 MONTH, 28 MOYR, 29 QYR, 30 WKYR, 31 PCT, 32 DOT, 33-37 CCA-CCE, 38 EDATE,
+  39 SDATE, 40 MTIME, 41 YMDHMS). haven writes F with its decimals always ("F8.0"), the others only when not 0.
+- Probe 6 (`io136-probe6`): as_factor(levels = "values") gives the labelled values (in the labels' order) when
+  every element of the data, a missing one included, has a label (so also for no data), else the values present,
+  sorted. An all-NA column gives no levels. rStats.js follows this.
+
+## 3. The comparison with haven (oracle/io-haven.R, test/io/haven.test.ts, 2026-12-07)
+
+38 files written by haven (12 data sets: SAV byte-compressed, uncompressed and ZSAV, XPT V5 and V8, SAS7BDAT) and
+haven's own iris.sav and iris.sas7bdat; 317 reads under the options (skip, n_max, col_select, user_na, encoding) and
+as_factor in its four modes. What the first run found, in the readers that came from rDataIO.js:
+
+- **SAS7BDAT's character set is byte 70 of the header**; the reader took byte 47 (0 in every real file, read as
+  windows-1252), so the UTF-8 strings of haven's files were garbled. Its synthetic tests had the same offset; the
+  test of the archived manual fixture keeps its byte 47 so that the fixture stays byte for byte.
+- **SPSS very long strings** (wider than 255 bytes): a real file stores ceil(width / 252) segment variables, each with
+  its own variable record (the first ones 255 wide, the last width - 252 x (n - 1)), each holding 255 bytes of the
+  string, and the display record has an entry per segment. The reader took one record with 32 slots per 255 bytes
+  (its synthetic test built the file that way) and failed on haven's file ("dictionary row width 142 disagrees with
+  nominal case size 78"). The synthetic test now builds the real layout. haven reports the format as A + the width.
+- XPT: haven writes Inf, -Inf and numbers too large for IBM floating point (1e300) as the largest IBM number and
+  reads that back as Inf; rStats.js reads it the same way.
+- R side: `attr(x, "label")` matched "labels" partially (the label came out as the label values): `exact = TRUE`.
+- Kept as differences (the database of differences): .sas7bdat formats with their width (SAS's BEST12, haven's
+  BEST); the SAS and SPSS formats that rStats.js reads as dates, times and date-times beyond haven's list (DATEAMPM a
+  date-time, not a date; lower-case names; MONYY, YEAR, TOD, ...; SPSS QYR, MOYR, WKYR, YMDHMS, MTIME).

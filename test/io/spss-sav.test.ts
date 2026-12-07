@@ -278,7 +278,7 @@ function makeLongStringFile(): Uint8Array {
   header.set(fixed("SPSS long string fixture", 60), 4);
   const hv = new DataView(header.buffer);
   hv.setInt32(64, 2, little);
-  hv.setInt32(68, 65, little);
+  hv.setInt32(68, 39, little);
   hv.setInt32(72, 0, little);
   hv.setInt32(76, 0, little);
   hv.setInt32(80, 2, little);
@@ -309,13 +309,17 @@ function makeLongStringFile(): Uint8Array {
     i32(missingValue.length, little), missingValue
   );
 
-  const continuations = Array.from({ length: 63 }, () => variableRecord(-1, "", "", 0, [], little));
+  // the layout of SPSS's and haven's files: a 300-byte string is two segment variables, 255 bytes wide (32 slots)
+  // and 300 - 252 = 48 bytes wide (6 slots), each followed by its continuation records
+  const continuations = (n: number) => Array.from({ length: n }, () => variableRecord(-1, "", "", 0, [], little));
   const prefix = concat(
     header,
     variableRecord(255, "vlong", "", 0, [], little),
-    ...continuations,
+    ...continuations(31),
+    variableRecord(48, "vlong1", "", 0, [], little),
+    ...continuations(5),
     variableRecord(0, "score", "", 0, [], little),
-    valueLabelRecord(little, 1, 65),
+    valueLabelRecord(little, 1, 39),
     infoRecord(3, machine, 4, little),
     infoRecord(4, fp, 8, little),
     infoRecord(14, widthInfo, 1, little),
@@ -323,12 +327,12 @@ function makeLongStringFile(): Uint8Array {
     infoRecord(22, longMissing, 1, little),
     i32(999, little), i32(0, little)
   );
-  const row1 = new Uint8Array(520).fill(0x20);
-  const row2 = new Uint8Array(520).fill(0x20);
+  const row1 = new Uint8Array(312).fill(0x20);
+  const row2 = new Uint8Array(312).fill(0x20);
   row1.set(encoder.encode("abc"), 0);
   row2.set(encoder.encode("xyz"), 0);
-  row1.set(numericBytes(7, little, 1), 512);
-  row2.set(numericBytes(8, little, 1), 512);
+  row1.set(numericBytes(7, little, 1), 304);
+  row2.set(numericBytes(8, little, 1), 304);
   return concat(prefix, row1, row2);
 }
 
@@ -810,7 +814,7 @@ describe("SPSS SAV / ZSAV reader", () => {
     expect(data.columns.score).toEqual([7, 8]);
     expect(data.metadata.variables[1]?.valueLabels).toEqual({ "1": "Low", "2": "High" });
     expect(data.metadata.variables[0]?.width).toBe(300);
-    expect(data.metadata.variables[0]?.segments).toBe(64);
+    expect(data.metadata.variables[0]?.segments).toBe(38);
     expect(data.metadata.variables[0]?.valueLabels).toEqual({ abc: "Alpha" });
     expect(data.metadata.variables[0]?.userMissing).toEqual({ kind: "discrete", values: ["xyz"] });
   });

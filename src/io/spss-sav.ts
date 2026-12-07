@@ -144,6 +144,8 @@ interface ParsedVariable {
   type: "numeric" | "string";
   width: number;
   segments: number;
+  /** The slots of each segment variable of a very long string (absent for other variables) */
+  segmentSlots?: number[];
   printFormat: { type: number; width: number; decimals: number };
   writeFormat: { type: number; width: number; decimals: number };
   missingKind: "discrete" | "range" | null;
@@ -800,12 +802,30 @@ function makeVariables(
   const longMissing = parseLongStringMissingValues(info, decoder, littleEndian);
   const longLabels = parseLongStringValueLabels(info, decoder, littleEndian);
   const variables: ParsedVariable[] = [];
-  for (const record of raw) {
+  for (let r = 0; r < raw.length; r++) {
+    const record = raw[r]!;
     const shortName = trimField(decoder.decode(record.nameBytes));
     if (!shortName) throw savSyntax("SPSS SAV: variable has an empty name.", "EMPTY_VARIABLE_NAME", record.nameOffset, "variable-record", record.record);
     const width = record.type === 0 ? 0 : (longWidths.get(shortName.toUpperCase()) ?? record.type);
     const type = width === 0 ? "numeric" : "string";
-    const segments = type === "numeric" ? 1 : (width > 255 ? Math.ceil(width / 252) * 32 : Math.ceil(width / 8));
+    // A string wider than 255 bytes (a very long string) is stored as ceil(width / 252) string variables of their
+    // own, the first ones 255 bytes wide (the last the rest of width - 252 per segment), each holding 255 bytes of the
+    // string; their records follow the first's (the files of SPSS and haven; experiments/io136-log.md, 3). Their
+    // slots are the variable's, and they are not columns of their own
+    let segments = type === "numeric" ? 1 : Math.ceil(width / 8);
+    let segmentSlots: number[] | undefined;
+    if (width > 255) {
+      const count = Math.ceil(width / 252);
+      if (r + count > raw.length) throw savSyntax("SPSS SAV: a very long string has fewer segment variables than its width needs.", "MISSING_VLS_SEGMENTS", record.nameOffset, "variable-record", record.record);
+      segmentSlots = [];
+      for (let k = 0; k < count; k++) {
+        const seg = raw[r + k]!;
+        if (seg.type <= 0) throw savSyntax("SPSS SAV: a segment of a very long string is not a string variable.", "INVALID_VLS_SEGMENT", seg.nameOffset, "variable-record", seg.record);
+        segmentSlots.push(Math.ceil(seg.type / 8));
+      }
+      segments = segmentSlots.reduce((a, b) => a + b, 0);
+      r += count - 1;
+    }
     const name = longNames.get(shortName.toUpperCase()) ?? shortName;
     let missingValues: (number | string | null)[] = [];
     if (record.missingCount !== 0) {
@@ -834,7 +854,7 @@ function makeVariables(
       dictionaryIndex: record.dictionaryIndex,
       shortName, name,
       label: trimField(decoder.decode(record.labelBytes)),
-      type, width, segments,
+      type, width, segments, ...(segmentSlots ? { segmentSlots } : {}),
       printFormat: formatInfo(record.print),
       writeFormat: formatInfo(record.write),
       missingKind: extendedMissing ? "discrete" : (record.missingCount < 0 ? "range" : (record.missingCount > 0 ? "discrete" : null)),
@@ -865,10 +885,12 @@ function applyVariableDisplayParameters(info: RawInfo[], variables: ParsedVariab
   if (records.length === 0) return;
 
   const record = records[0]!;
-  if (record.size !== 4 || (record.count !== variables.length * 2 && record.count !== variables.length * 3)) {
+  // one entry per variable record: a very long string has one per segment, the first of which is its own
+  const entries = variables.reduce((n, v) => n + (v.segmentSlots?.length ?? 1), 0);
+  if (record.size !== 4 || (record.count !== entries * 2 && record.count !== entries * 3)) {
     throw savSyntax("SPSS SAV: malformed variable display parameter record.", "INVALID_DISPLAY_PARAMETER_LAYOUT", record.offset, "info-record:11", record.record);
   }
-  const hasWidth = record.count === variables.length * 3;
+  const hasWidth = record.count === entries * 3;
   const view = new DataView(record.data.buffer, record.data.byteOffset, record.data.byteLength);
   const measures = ["unknown", "nominal", "ordinal", "scale"] as const;
   const alignments = ["left", "right", "center"] as const;
@@ -892,6 +914,8 @@ function applyVariableDisplayParameters(info: RawInfo[], variables: ParsedVariab
       width,
       alignment: alignments[alignmentCode]!
     };
+    // the entries of the other segments of a very long string
+    offset += ((variable.segmentSlots?.length ?? 1) - 1) * (hasWidth ? 12 : 8);
   }
 }
 
@@ -1175,15 +1199,17 @@ export function readSpssSav(
         values.push(value === null || (!keepUserMissing && isUserMissing(variable, value)) ? null : value);
       } else {
         let value: string;
-        if (variable.width > 255) {
+        if (variable.segmentSlots) {
+          // 255 bytes of the string from each segment (the number of segments counts 252 per segment)
           const raw = new Uint8Array(variable.width);
           let written = 0;
-          for (let group = 0; written < variable.width; group++) {
+          let start = 0;
+          for (const slots of variable.segmentSlots) {
             const count = Math.min(255, variable.width - written);
-            const start = group * 256;
             if (start + count > field.length) throw savRange("SPSS SAV: long-string row segment is truncated.", "TRUNCATED_LONG_STRING_ROW_SEGMENT", sourceOffset === undefined ? undefined : sourceOffset + offset + start, "case-data", recordNumber);
             raw.set(field.subarray(start, start + count), written);
             written += count;
+            start += slots * 8;
           }
           value = trimEndField(decoder.decode(raw));
         } else {

@@ -24,7 +24,7 @@ const PERF = [
   ["polr (from /regression)", "polr with all its methods (from /regression)"],
   ["rlm (from /regression)", "rlm with all its methods (from /regression)"],
   ["nls (from /regression)", "nls with all its methods (from /regression)"],
-  ...["regression", "multivariate", "timeseries", "smoothing", "causal", "plot", "emmeans"].map((a) => [A(a)]),
+  ...["regression", "multivariate", "timeseries", "smoothing", "causal", "plot", "emmeans", "io"].map((a) => [A(a)]),
 ];
 const README = [
   ["pnorm"], ["setSeed, rnorm"], ["solve", "svd", "eigen"], ["wilcoxTest", "fisherTest", "tTest"], ["qbeta", "pt, qt"],
