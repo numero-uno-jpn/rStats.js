@@ -2,601 +2,601 @@
   "AsFactorOptions#summary": {
     "hash": "cbe6bbc7a661",
     "en": "Options of {@link asFactor}.",
-    "ja": ""
+    "ja": "{@link asFactor} のオプションです。"
   },
   "AsFactorOptions.columns#summary": {
     "hash": "9900579a3922",
     "en": "The columns to turn into factors; by default every column with value labels (as haven's as_factor on a data frame)",
-    "ja": ""
+    "ja": "因子にする列です。既定では値ラベルのあるすべての列です (haven のデータフレームに対する as_factor と同じ)。"
   },
   "AsFactorOptions.levels#summary": {
     "hash": "2553adad4d7c",
     "en": "The levels (haven's `levels`): `\"default\"` (the labels, and the values that have none; ordered by value),\n`\"labels\"` (only the labels, in the file's order; a value without a label is missing), `\"values\"` (the values\npresent in the data, sorted), `\"both\"` (\"[value] label\", ordered by value)",
-    "ja": ""
+    "ja": "水準の作り方です (haven の `levels`)。`\"default\"` (ラベルと、ラベルのない値。値の順に並べる)、\n`\"labels\"` (ラベルだけ。ファイルの順に並べ、ラベルのない値は欠測値になる)、`\"values\"` (データにある値。昇順に並べる)、\n`\"both\"` (\"[値] ラベル\" の形。値の順に並べる)"
   },
   "AsFactorResult#summary": {
     "hash": "60c97a4be114",
     "en": "The result of {@link asFactor}: the data with the factors as columns of strings, and their levels in the form\nthat the models take (`lm(formula, data, { levels })`).",
-    "ja": ""
+    "ja": "{@link asFactor} の結果です。因子を文字列の列にしたデータと、モデルが受け取る形の水準 (`lm(formula, data, { levels })`) を返します。"
   },
   "AsFactorResult.data#summary": {
     "hash": "b047b63632d4",
     "en": "The data, the chosen columns replaced by the text of their levels (null for a missing value)",
-    "ja": ""
+    "ja": "データです。選んだ列は水準の文字列に置き換わります (欠測値は null)。"
   },
   "AsFactorResult.levels#summary": {
     "hash": "1d523041ab80",
     "en": "The levels of each factor made, in order",
-    "ja": ""
+    "ja": "作った各因子の水準です。順序付きです。"
   },
   "DataFileResult#summary": {
     "hash": "8bb58b3d997e",
     "en": "The result of {@link readSav}, {@link readPor}, {@link readSas} and {@link readXpt}.",
-    "ja": ""
+    "ja": "{@link readSav}、{@link readPor}、{@link readSas}、{@link readXpt} の結果です。"
   },
   "DataFileResult.data#summary": {
     "hash": "f8d9b011cdda",
     "en": "The data: one array per column, in the file's order (or the order of `colSelect`'s selection kept in the file's\norder, as haven does). Numbers, strings, and `null` for a missing value.",
-    "ja": ""
+    "ja": "データです。列ごとに 1 つの配列で、ファイルの順に並びます (`colSelect` を指定した場合も、haven と同じくファイルの順のまま)。値は数値、文字列、欠測値は `null` です。"
   },
   "DataFileResult.encoding#summary": {
     "hash": "722b72cc966f",
     "en": "The character encoding the strings were read in (TextDecoder's name: \"utf-8\", \"shift_jis\", \"windows-1252\", ...):\nthe one given, the one the file declares, or the one found for a file that declares none; null for a portable\nfile (its characters are the portable set)",
-    "ja": ""
+    "ja": "文字列を読んだ文字コードです (TextDecoder の名前: \"utf-8\"、\"shift_jis\"、\"windows-1252\" など)。指定した文字コード、ファイルが宣言している文字コード、または宣言のないファイルで見つかった文字コードです。ポータブルファイルでは null です (文字はポータブル文字集合)。"
   },
   "DataFileResult.label#summary": {
     "hash": "58e950edbe50",
     "en": "The file's label (the data set label of SAS, the file label of SPSS); null when empty",
-    "ja": ""
+    "ja": "ファイルのラベルです (SAS のデータセットラベル、SPSS のファイルラベル)。空のときは null です。"
   },
   "DataFileResult.nrow#summary": {
     "hash": "b0506bbc362d",
     "en": "The number of rows of `data`",
-    "ja": ""
+    "ja": "`data` の行数です。"
   },
   "DataFileResult.variables#summary": {
     "hash": "71fee9deb96d",
     "en": "One entry per column of `data`, in the same order",
-    "ja": ""
+    "ja": "`data` の列ごとに 1 つの要素で、同じ順序です。"
   },
   "DataFileResult.warnings#summary": {
     "hash": "ecc9df76c143",
     "en": "Warnings about the reading (an ambiguous end of a transport file, an encoding found); empty when none",
-    "ja": ""
+    "ja": "読み込みについての警告です (転送ファイルの終わりが曖昧な場合、文字コードを推定した場合)。ないときは空です。"
   },
   "FileBytes#summary": {
     "hash": "1830abdaea89",
     "en": "The bytes of a file: an ArrayBuffer, or a typed array or DataView over one (a Node Buffer, the result of a\nbrowser File's `arrayBuffer()` wrapped in a Uint8Array).",
-    "ja": ""
+    "ja": "ファイルのバイト列です。ArrayBuffer、またはその上の型付き配列か DataView です (Node の Buffer、ブラウザーの File の `arrayBuffer()` の結果を Uint8Array で包んだもの)。"
   },
   "FileVariable#summary": {
     "hash": "16da0ef0157a",
     "en": "A column of a file read by {@link readSav}, {@link readPor}, {@link readSas} or {@link readXpt}: what haven keeps in\nthe column's attributes.",
-    "ja": ""
+    "ja": "{@link readSav}、{@link readPor}、{@link readSas}、{@link readXpt} で読んだファイルの列です。haven が列の属性に保持する情報を持ちます。"
   },
   "FileVariable.format#summary": {
     "hash": "2967971aa11f",
     "en": "The display format as haven writes it (`format.sas`, `format.spss`: \"DATE9\", \"F8.2\", \"A20\"); null without",
-    "ja": ""
+    "ja": "haven が書く形の表示書式です (`format.sas`、`format.spss`: \"DATE9\"、\"F8.2\"、\"A20\")。ないときは null です。"
   },
   "FileVariable.label#summary": {
     "hash": "2f19f41d8aaa",
     "en": "The variable label (haven's attribute `label`); null when the file has none",
-    "ja": ""
+    "ja": "変数ラベルです (haven の属性 `label`)。ファイルにないときは null です。"
   },
   "FileVariable.name#summary": {
     "hash": "0a9860b3cc05",
     "en": "The column's name",
-    "ja": ""
+    "ja": "列の名前です。"
   },
   "FileVariable.type#summary": {
     "hash": "c8d3ccc5d98b",
     "en": "What the column holds (with `dates: \"iso\"`, dates, date-times and times are strings, the type says which)",
-    "ja": ""
+    "ja": "列が持つ内容です (`dates: \"iso\"` では日付・日時・時刻は文字列になり、型でどれかを区別します)。"
   },
   "FileVariable.userMissing#summary": {
     "hash": "5c9b8215fc48",
     "en": "SPSS's user-defined missing values: discrete values (haven's `na_values`) and a range (`na_range`, inclusive).\nAbsent when the column has none. With `userNa: false` (the default) the values themselves are null in the data;\nwith `userNa: true` they are kept.",
-    "ja": ""
+    "ja": "SPSS の利用者欠測値です。個別の値 (haven の `na_values`) と範囲 (`na_range`、両端を含む) があります。列にないときは存在しません。`userNa: false` (既定) ではその値自体がデータでは null になり、`userNa: true` では保持されます。"
   },
   "FileVariable.userMissing.range#summary": {
     "hash": "8553896b2110",
     "en": "The range of missing values, both ends included (-Infinity or Infinity for LO and HI)",
-    "ja": ""
+    "ja": "欠測値の範囲です。両端を含みます (LO と HI は -Infinity と Infinity)。"
   },
   "FileVariable.userMissing.values#summary": {
     "hash": "2bddbbff3e40",
     "en": "The discrete missing values (none when the column has only a range)",
-    "ja": ""
+    "ja": "個別の欠測値です (列に範囲しかないときはありません)。"
   },
   "FileVariable.valueLabels#summary": {
     "hash": "ea0393268859",
     "en": "The value labels in the file's order (haven's `labels`): the value and its label. Absent when the column has\nnone. A label may name a value the data do not contain.",
-    "ja": ""
+    "ja": "値ラベルです。ファイルの順で、値とそのラベルの組です (haven の `labels`)。列にないときは存在しません。ラベルがデータにない値を指していることもあります。"
   },
   "FileVariableType#summary": {
     "hash": "88e5abf5acc5",
     "en": "What a column holds: numbers, strings, or numbers that are dates (days since 1970-01-01, R's Date), date-times\n(seconds since 1970-01-01 00:00 UTC, R's POSIXct) or times of day or durations (seconds, hms).",
-    "ja": ""
+    "ja": "列が持つ内容です。数値、文字列、または日付 (1970-01-01 からの日数、R の Date)、日時 (1970-01-01 00:00 UTC からの秒数、R の POSIXct)、時刻または時間間隔 (秒、hms) である数値です。"
   },
   "ReadDataFileOptions#summary": {
     "hash": "0c5c029817db",
     "en": "Options of {@link readSav}, {@link readPor}, {@link readSas} and {@link readXpt}: haven's `col_select`, `skip`,\n`n_max`, and the conversion of dates.",
-    "ja": ""
+    "ja": "{@link readSav}、{@link readPor}、{@link readSas}、{@link readXpt} のオプションです。haven の `col_select`、`skip`、`n_max` と、日付の変換です。"
   },
   "ReadDataFileOptions.colSelect#summary": {
     "hash": "485d3ab39c25",
     "en": "The columns to read, by name (haven's `col_select` with names). The columns come in the file's order, as haven\ngives them. An unknown name is an error.",
-    "ja": ""
+    "ja": "読む列を名前で指定します (名前を使う haven の `col_select`)。列は haven と同じくファイルの順に並びます。未知の名前はエラーです。"
   },
   "ReadDataFileOptions.dates#summary": {
     "hash": "fc4e0c7e0045",
     "en": "How dates, date-times and times are given: `\"number\"` (the default; days since 1970-01-01, seconds since\n1970-01-01 UTC, seconds, as R holds Date, POSIXct and hms) or `\"iso\"` (strings \"2026-12-07\",\n\"2026-12-07T12:34:56Z\", \"12:34:56\"; a fraction of a second when there is one)",
-    "ja": ""
+    "ja": "日付・日時・時刻の与え方です。`\"number\"` (既定。1970-01-01 からの日数、1970-01-01 UTC からの秒数、秒。R の Date、POSIXct、hms と同じ) または `\"iso\"` (文字列 \"2026-12-07\"、\n\"2026-12-07T12:34:56Z\"、\"12:34:56\"。秒の小数部があればそれも含む)"
   },
   "ReadDataFileOptions.nMax#summary": {
     "hash": "1983e513ce19",
     "en": "The most rows to read (haven's `n_max`; a negative number or Infinity reads all, as in haven). Default all",
-    "ja": ""
+    "ja": "読む行数の上限です (haven の `n_max`。負の数または Infinity ではすべてを読み、haven と同じ)。既定はすべてです。"
   },
   "ReadDataFileOptions.skip#summary": {
     "hash": "3a3573fb1116",
     "en": "The number of rows to skip at the start (haven's `skip`; a negative number is 0, as in haven). Default 0",
-    "ja": ""
+    "ja": "先頭で読み飛ばす行数です (haven の `skip`。負の数は 0 になり、haven と同じ)。既定は 0 です。"
   },
   "ReadSasOptions#summary": {
     "hash": "c8b6bab3791f",
     "en": "Options of {@link readSas} and {@link readXpt}: those of every reader, and the character encoding.",
-    "ja": ""
+    "ja": "{@link readSas} と {@link readXpt} のオプションです。すべての読み込み関数に共通のオプションと、文字コードです。"
   },
   "ReadSasOptions.encoding#summary": {
     "hash": "4991debe0961",
     "en": "The character encoding of the strings (haven's `encoding` of read_sas; read_xpt has none): R's and iconv's names\n(\"UTF-8\", \"CP932\", \"SJIS\", \"EUC-JP\", \"latin1\") or TextDecoder's, or `\"auto\"`: UTF-8 or Shift_JIS as the strings'\nbytes are valid in (else windows-1252). By default the encoding a .sas7bdat file declares, else (a transport file\ndeclares none) as `\"auto\"`. Not in R: the automatic choice (haven reads a transport file's Shift_JIS strings as\nbroken UTF-8).",
-    "ja": ""
+    "ja": "文字列の文字コードです (haven の read_sas の `encoding`。read_xpt にはありません)。R と iconv の名前 (\"UTF-8\"、\"CP932\"、\"SJIS\"、\"EUC-JP\"、\"latin1\") か TextDecoder の名前、または `\"auto\"` (文字列のバイトが正しく読める UTF-8 か Shift_JIS を選び、どちらでもなければ windows-1252) です。既定では .sas7bdat ファイルが宣言する文字コードで、宣言のない転送ファイルでは `\"auto\"` と同じです。R にはありません: 自動選択 (haven は転送ファイルの Shift_JIS の文字列を壊れた UTF-8 として読みます)。"
   },
   "ReadSavOptions#summary": {
     "hash": "56b549ac6ae1",
     "en": "Options of {@link readSav}: those of {@link readPor}, and the character encoding.",
-    "ja": ""
+    "ja": "{@link readSav} のオプションです。{@link readPor} のオプションと、文字コードです。"
   },
   "ReadSavOptions.encoding#summary": {
     "hash": "566c16734832",
     "en": "The character encoding of the strings (haven's `encoding`): R's and iconv's names (\"UTF-8\", \"CP932\", \"SJIS\",\n\"EUC-JP\", \"latin1\") or TextDecoder's (\"shift_jis\", \"windows-1252\", ...), or `\"auto\"`: UTF-8 or Shift_JIS as the\nstrings' bytes are valid in (else windows-1252), whatever the file declares. By default the encoding the file\ndeclares, else as `\"auto\"` (haven: windows-1252). Not in R: the automatic choice.",
-    "ja": ""
+    "ja": "文字列の文字コードです (haven の `encoding`)。R と iconv の名前 (\"UTF-8\"、\"CP932\"、\"SJIS\"、\"EUC-JP\"、\"latin1\") か TextDecoder の名前 (\"shift_jis\"、\"windows-1252\" など)、または `\"auto\"` (文字列のバイトが正しく読める UTF-8 か Shift_JIS を選び、どちらでもなければ windows-1252。ファイルの宣言は無視する) です。既定ではファイルが宣言する文字コードで、宣言がなければ `\"auto\"` と同じです (haven: windows-1252)。R にはありません: 自動選択。"
   },
   "ReadSpssOptions#summary": {
     "hash": "37a96c408475",
     "en": "Options of {@link readSav} and {@link readPor}: those of every reader, and haven's `user_na`.",
-    "ja": ""
+    "ja": "{@link readSav} と {@link readPor} のオプションです。すべての読み込み関数に共通のオプションと、haven の `user_na` です。"
   },
   "ReadSpssOptions.userNa#summary": {
     "hash": "2f9ed62bf8a9",
     "en": "Keep the values that are user-defined missing values (haven's `user_na = TRUE`); by default (`false`) they are\nnull, as in haven. Either way the missing values are listed in the column's `userMissing`.",
-    "ja": ""
+    "ja": "利用者欠測値になっている値を保持します (haven の `user_na = TRUE`)。既定 (`false`) ではそれらは null になり、haven と同じです。どちらの場合も、欠測値は列の `userMissing` に一覧されます。"
   },
   "ReadTableOptions#summary": {
     "hash": "dbb54d01fc87",
     "en": "Options of {@link readTable} and its forms {@link readCsv}, {@link readCsv2}, {@link readDelim}, {@link readDelim2}:\nR's arguments of read.table under camelCase names, and the encoding of bytes.",
-    "ja": ""
+    "ja": "{@link readTable} と、その形である {@link readCsv}、{@link readCsv2}、{@link readDelim}、{@link readDelim2} のオプションです。R の read.table の引数を camelCase の名前にしたものと、バイト列の文字コードです。"
   },
   "ReadTableOptions.allowEscapes#summary": {
     "hash": "94f42701722f",
     "en": "Read C-style escapes such as \\t and \\n in the fields (R's `allowEscapes`); default false",
-    "ja": ""
+    "ja": "フィールド中の \\t や \\n など C 言語形式のエスケープを読みます (R の `allowEscapes`)。既定は false です。"
   },
   "ReadTableOptions.blankLinesSkip#summary": {
     "hash": "85cc53f110de",
     "en": "Skip blank lines (R's `blank.lines.skip`); default true",
-    "ja": ""
+    "ja": "空行を読み飛ばします (R の `blank.lines.skip`)。既定は true です。"
   },
   "ReadTableOptions.checkNames#summary": {
     "hash": "ce2a823c28c5",
     "en": "Repair the names as make.names does, unique (R's `check.names`); default true",
-    "ja": ""
+    "ja": "名前を make.names と同じく修正し、一意にします (R の `check.names`)。既定は true です。"
   },
   "ReadTableOptions.colClasses#summary": {
     "hash": "25587d37be90",
     "en": "The class of every column, or one per column, or by column name (R's `colClasses`); default by the values",
-    "ja": ""
+    "ja": "すべての列のクラス、列ごとのクラス、または列名による指定です (R の `colClasses`)。既定は値からの判定です。"
   },
   "ReadTableOptions.colNames#summary": {
     "hash": "28a2a697a0b7",
     "en": "The column names (R's `col.names`); by default the header's, else \"V1\", \"V2\", ...",
-    "ja": ""
+    "ja": "列名です (R の `col.names`)。既定では見出し行の名前で、なければ \"V1\"、\"V2\"、...です。"
   },
   "ReadTableOptions.commentChar#summary": {
     "hash": "ded47438f733",
     "en": "The comment character (R's `comment.char`): readTable's default \"#\", readCsv's and readDelim's \"\"; \"\" for none",
-    "ja": ""
+    "ja": "コメント文字です (R の `comment.char`)。readTable の既定は \"#\"、readCsv と readDelim の既定は \"\" です。\"\" でコメントなしになります。"
   },
   "ReadTableOptions.dec#summary": {
     "hash": "455c1eb16796",
     "en": "The decimal mark (R's `dec`): \".\" (readCsv2 and readDelim2: \",\")",
-    "ja": ""
+    "ja": "小数点の記号です (R の `dec`)。\".\" (readCsv2 と readDelim2 では \",\")"
   },
   "ReadTableOptions.encoding#summary": {
     "hash": "518a4b2d8fb8",
     "en": "The encoding of bytes given (R's `fileEncoding`): R's and iconv's names (\"UTF-8\", \"CP932\", \"SJIS\", \"latin1\") or\nTextDecoder's, or \"auto\" (the default): UTF-8 or Shift_JIS as the bytes are valid in. Not used for a string",
-    "ja": ""
+    "ja": "与えたバイト列の文字コードです (R の `fileEncoding`)。R と iconv の名前 (\"UTF-8\"、\"CP932\"、\"SJIS\"、\"latin1\") か TextDecoder の名前、または \"auto\" (既定。バイト列が正しく読める UTF-8 か Shift_JIS を選ぶ) です。文字列を与えたときは使いません。"
   },
   "ReadTableOptions.fill#summary": {
     "hash": "615d70fd7a92",
     "en": "Fill short rows with missing values (R's `fill`); readTable's default false, readCsv's and readDelim's true",
-    "ja": ""
+    "ja": "短い行を欠測値で埋めます (R の `fill`)。readTable の既定は false、readCsv と readDelim の既定は true です。"
   },
   "ReadTableOptions.flush#summary": {
     "hash": "240e563ac134",
     "en": "Ignore the fields after the last column (R's `flush`); default false",
-    "ja": ""
+    "ja": "最後の列より後のフィールドを無視します (R の `flush`)。既定は false です。"
   },
   "ReadTableOptions.header#summary": {
     "hash": "e5347eab4daf",
     "en": "The first line holds the names (R's `header`); readTable's default false, readCsv's and readDelim's true",
-    "ja": ""
+    "ja": "最初の行が名前であることを示します (R の `header`)。readTable の既定は false、readCsv と readDelim の既定は true です。"
   },
   "ReadTableOptions.naStrings#summary": {
     "hash": "5546ebf268cb",
     "en": "The texts that are missing values (R's `na.strings`); default [\"NA\"]",
-    "ja": ""
+    "ja": "欠測値を表す文字列です (R の `na.strings`)。既定は [\"NA\"] です。"
   },
   "ReadTableOptions.nrows#summary": {
     "hash": "768175dde6ee",
     "en": "The most rows to read (R's `nrows`); a negative number reads all",
-    "ja": ""
+    "ja": "読む行数の上限です (R の `nrows`)。負の数ではすべてを読みます。"
   },
   "ReadTableOptions.numerals#summary": {
     "hash": "f4562bca317d",
     "en": "Numbers with more digits than a double holds (R's `numerals`): \"allow.loss\" (default), \"warn.loss\", \"no.loss\" (kept as text)",
-    "ja": ""
+    "ja": "double が保持できる桁数より多い桁の数の扱いです (R の `numerals`)。\"allow.loss\" (既定)、\"warn.loss\"、\"no.loss\" (テキストのまま保持する)"
   },
   "ReadTableOptions.quote#summary": {
     "hash": "3725a3b3b502",
     "en": "The quoting characters (R's `quote`): readTable's default \"\\\"'\", readCsv's \"\\\"\"; \"\" for none",
-    "ja": ""
+    "ja": "引用符の文字です (R の `quote`)。readTable の既定は \"\\\"'\"、readCsv は \"\\\"\" です。\"\" で引用符なしになります。"
   },
   "ReadTableOptions.rowNames#summary": {
     "hash": "4ca77538ccc8",
     "en": "The row names (R's `row.names`): a column given by its position from 1 or its name, or the names themselves; null\nfor none (numbered). By default a first column without a name in the header gives them",
-    "ja": ""
+    "ja": "行名です (R の `row.names`)。1 から数える位置か名前で指定した列、または名前そのものです。null では行名なし (番号を付ける)。既定では、見出し行に名前のない最初の列が行名になります。"
   },
   "ReadTableOptions.sep#summary": {
     "hash": "a3d3bd8e7e4c",
     "en": "The separator (R's `sep`): one character, or \"\" for runs of white space (readTable's default)",
-    "ja": ""
+    "ja": "区切り文字です (R の `sep`)。1 文字、または空白の連続を表す \"\" (readTable の既定)"
   },
   "ReadTableOptions.skip#summary": {
     "hash": "cf7e4042f2d8",
     "en": "The lines to skip before reading (R's `skip`)",
-    "ja": ""
+    "ja": "読む前に読み飛ばす行数です (R の `skip`)。"
   },
   "ReadTableOptions.stringsAsFactors#summary": {
     "hash": "cf5875b82003",
     "en": "Text columns as factors (R's `stringsAsFactors`); default false",
-    "ja": ""
+    "ja": "文字列の列を因子にします (R の `stringsAsFactors`)。既定は false です。"
   },
   "ReadTableOptions.stripWhite#summary": {
     "hash": "ce36a8c79a0a",
     "en": "Drop the blanks around unquoted fields (R's `strip.white`); default false",
-    "ja": ""
+    "ja": "引用符のないフィールドの前後の空白を取り除きます (R の `strip.white`)。既定は false です。"
   },
   "ReadTableOptions.tryLogical#summary": {
     "hash": "e43669f5dc95",
     "en": "\"TRUE\"/\"FALSE\"/\"T\"/\"F\" columns as logical (R's `tryLogical`, R 4.3); default true",
-    "ja": ""
+    "ja": "\"TRUE\"/\"FALSE\"/\"T\"/\"F\" の列を論理値にします (R の `tryLogical`、R 4.3)。既定は true です。"
   },
   "ReadTableResult#summary": {
     "hash": "5358ffc5852d",
     "en": "The result of {@link readTable} and its forms.",
-    "ja": ""
+    "ja": "{@link readTable} とその形の結果です。"
   },
   "ReadTableResult.columns#summary": {
     "hash": "11b233394c3d",
     "en": "The columns, in the order of `data`",
-    "ja": ""
+    "ja": "列です。`data` と同じ順序です。"
   },
   "ReadTableResult.data#summary": {
     "hash": "c4ef9862e368",
     "en": "The data: one array per column (numbers, strings, booleans; null for a missing value)",
-    "ja": ""
+    "ja": "データです。列ごとに 1 つの配列です (数値、文字列、真偽値。欠測値は null)。"
   },
   "ReadTableResult.encoding#summary": {
     "hash": "cdb45d8c432b",
     "en": "The encoding of bytes given (\"utf-8\", \"shift_jis\", ...); null for a string",
-    "ja": ""
+    "ja": "与えたバイト列の文字コードです (\"utf-8\"、\"shift_jis\" など)。文字列を与えたときは null です。"
   },
   "ReadTableResult.levels#summary": {
     "hash": "38f1481a607d",
     "en": "The levels of the factor columns (stringsAsFactors or colClasses \"factor\"), in the form the models take",
-    "ja": ""
+    "ja": "因子の列 (stringsAsFactors または colClasses の \"factor\") の水準です。モデルが受け取る形です。"
   },
   "ReadTableResult.nrow#summary": {
     "hash": "df9b8c63647d",
     "en": "The number of rows",
-    "ja": ""
+    "ja": "行数です。"
   },
   "ReadTableResult.rowNames#summary": {
     "hash": "6f8853602e5c",
     "en": "The row names when the file or rowNames gives them, else null",
-    "ja": ""
+    "ja": "ファイルまたは rowNames が与える行名です。なければ null です。"
   },
   "ReadTableResult.warnings#summary": {
     "hash": "9f1a9aa255a2",
     "en": "R's warnings (and one when bytes were read as Shift_JIS automatically)",
-    "ja": ""
+    "ja": "R の警告です (バイト列を自動で Shift_JIS として読んだときは、その旨の警告も 1 つ)。"
   },
   "ReadXlsxOptions#summary": {
     "hash": "96b7b836a9cb",
     "en": "Options of {@link readXlsx}: readxl's arguments of read_excel.",
-    "ja": ""
+    "ja": "{@link readXlsx} のオプションです。readxl の read_excel の引数です。"
   },
   "ReadXlsxOptions.colNames#summary": {
     "hash": "88b790096779",
     "en": "`true` (the default): the first row holds the names; `false`: no names, the columns are \"...1\", \"...2\", ...;\nan array of strings: the names (one per column)",
-    "ja": ""
+    "ja": "`true` (既定): 最初の行が名前です。`false`: 名前なしで、列は \"...1\"、\"...2\"、...になります。文字列の配列: 名前です (列ごとに 1 つ)。"
   },
   "ReadXlsxOptions.colTypes#summary": {
     "hash": "a8586b862caf",
     "en": "The type of every column, or one per column (readxl's `col_types`). Default \"guess\"",
-    "ja": ""
+    "ja": "すべての列の型、または列ごとの型です (readxl の `col_types`)。既定は \"guess\" です。"
   },
   "ReadXlsxOptions.dates#summary": {
     "hash": "313398b4b624",
     "en": "Date-times as numbers (`\"number\"`, the default: seconds since 1970-01-01 UTC) or strings (`\"iso\"`)",
-    "ja": ""
+    "ja": "日時を数値 (`\"number\"`、既定: 1970-01-01 UTC からの秒数) か文字列 (`\"iso\"`) で与えます。"
   },
   "ReadXlsxOptions.guessMax#summary": {
     "hash": "6d917a2e380e",
     "en": "The data rows the guess of the types looks at (readxl's `guess_max`). Default the smaller of 1000 and `nMax`",
-    "ja": ""
+    "ja": "型の推定で見るデータ行の数です (readxl の `guess_max`)。既定は 1000 と `nMax` の小さいほうです。"
   },
   "ReadXlsxOptions.nMax#summary": {
     "hash": "6dfe8cc1e2a7",
     "en": "The most data rows to read (readxl's `n_max`). Default all",
-    "ja": ""
+    "ja": "読むデータ行数の上限です (readxl の `n_max`)。既定はすべてです。"
   },
   "ReadXlsxOptions.na#summary": {
     "hash": "60d838f031e6",
     "en": "The texts that are missing values (readxl's `na`), compared with the cell's text as stored. Default [\"\"]",
-    "ja": ""
+    "ja": "欠測値を表す文字列です (readxl の `na`)。セルに保存されたテキストと比べます。既定は [\"\"] です。"
   },
   "ReadXlsxOptions.range#summary": {
     "hash": "bb03a3c3d8a8",
     "en": "The cells to read, in A1 notation (readxl's `range`): \"B3:E6\", \"Sheet2!A1:C10\". It overrides `skip` and `nMax`;\nthe rows and columns are read as given, empty ones included.",
-    "ja": ""
+    "ja": "読むセルを A1 形式で指定します (readxl の `range`): \"B3:E6\"、\"Sheet2!A1:C10\"。`skip` と `nMax` より優先されます。行と列は空のものも含め、指定のとおりに読みます。"
   },
   "ReadXlsxOptions.sheet#summary": {
     "hash": "e67840f688e1",
     "en": "The sheet: its name, or its position from 1 (readxl's `sheet`). Default the first, or the one `range` names",
-    "ja": ""
+    "ja": "シートです。名前、または 1 から数える位置で指定します (readxl の `sheet`)。既定は最初のシート、または `range` が名指しするシートです。"
   },
   "ReadXlsxOptions.skip#summary": {
     "hash": "3fef86b78edf",
     "en": "The rows to skip before the names (readxl's `skip`); empty rows after them are skipped too. Default 0",
-    "ja": ""
+    "ja": "名前の前に読み飛ばす行数です (readxl の `skip`)。その後の空行も読み飛ばします。既定は 0 です。"
   },
   "ReadXlsxOptions.trimWs#summary": {
     "hash": "590ae120bcb4",
     "en": "Drop the blanks around texts and names (readxl's `trim_ws`). Default true",
-    "ja": ""
+    "ja": "テキストと名前の前後の空白を取り除きます (readxl の `trim_ws`)。既定は true です。"
   },
   "ReadXlsxResult#summary": {
     "hash": "d361d8444b93",
     "en": "The result of {@link readXlsx}.",
-    "ja": ""
+    "ja": "{@link readXlsx} の結果です。"
   },
   "ReadXlsxResult.columns#summary": {
     "hash": "11b233394c3d",
     "en": "The columns, in the order of `data`",
-    "ja": ""
+    "ja": "列です。`data` と同じ順序です。"
   },
   "ReadXlsxResult.data#summary": {
     "hash": "c4ef9862e368",
     "en": "The data: one array per column (numbers, strings, booleans; null for a missing value)",
-    "ja": ""
+    "ja": "データです。列ごとに 1 つの配列です (数値、文字列、真偽値。欠測値は null)。"
   },
   "ReadXlsxResult.nrow#summary": {
     "hash": "b0506bbc362d",
     "en": "The number of rows of `data`",
-    "ja": ""
+    "ja": "`data` の行数です。"
   },
   "ReadXlsxResult.sheet#summary": {
     "hash": "5399be13eea3",
     "en": "The name of the sheet read",
-    "ja": ""
+    "ja": "読んだシートの名前です。"
   },
   "ReadXlsxResult.warnings#summary": {
     "hash": "b6d5811028e6",
     "en": "readxl's warnings: each cell coerced to its column's type, with its address (\"Expecting numeric in B2 / R2C2: got 'a'\")",
-    "ja": ""
+    "ja": "readxl の警告です。列の型に強制変換した各セルについて、そのアドレスを付けます (\"Expecting numeric in B2 / R2C2: got 'a'\")。"
   },
   "TableColClass#summary": {
     "hash": "9d9659675875",
     "en": "The class of a column of {@link readTable} (R's colClasses): \"logical\", \"integer\", \"numeric\" (doubles), \"complex\"\n(kept as its text), \"character\", \"factor\" (strings with levels), or \"NULL\" (the column left out); null: convert by\nthe values (type.convert).",
-    "ja": ""
+    "ja": "{@link readTable} の列のクラスです (R の colClasses): \"logical\"、\"integer\"、\"numeric\" (double)、\"complex\" (テキストのまま保持)、\"character\"、\"factor\" (水準を持つ文字列)、\"NULL\" (その列を除く)。null: 値から変換します (type.convert)。"
   },
   "TableColumn#summary": {
     "hash": "a8ec72b0e13c",
     "en": "A column of {@link readTable}: its name and the class it was read as.",
-    "ja": ""
+    "ja": "{@link readTable} の列です。名前と、読んだときのクラスです。"
   },
   "TableColumn.name#summary": {
     "hash": "0a9860b3cc05",
     "en": "The column's name",
-    "ja": ""
+    "ja": "列の名前です。"
   },
   "TableColumn.type#summary": {
     "hash": "8dbc3b37bd50",
     "en": "\"logical\", \"integer\", \"numeric\", \"complex\" (its text), \"character\" or \"factor\"",
-    "ja": ""
+    "ja": "\"logical\"、\"integer\"、\"numeric\"、\"complex\" (テキスト)、\"character\"、\"factor\" のいずれかです。"
   },
   "XlsxColType#summary": {
     "hash": "1a93855f119c",
     "en": "The type of a column of {@link readXlsx} (readxl's col_types): `\"guess\"` (from the cells), `\"logical\"`,\n`\"numeric\"`, `\"date\"` (date-times, seconds since 1970-01-01 UTC), `\"text\"`, `\"list\"` (each cell as it is) or\n`\"skip\"` (left out).",
-    "ja": ""
+    "ja": "{@link readXlsx} の列の型です (readxl の col_types): `\"guess\"` (セルから推定)、`\"logical\"`、\n`\"numeric\"`、`\"date\"` (日時。1970-01-01 UTC からの秒数)、`\"text\"`、`\"list\"` (各セルをそのまま)、\n`\"skip\"` (除く)。"
   },
   "XlsxColumn#summary": {
     "hash": "aa7c192660c2",
     "en": "A column of {@link readXlsx}: its name and the type it was read as.",
-    "ja": ""
+    "ja": "{@link readXlsx} の列です。名前と、読んだときの型です。"
   },
   "XlsxColumn.name#summary": {
     "hash": "82688b6fb2c5",
     "en": "The column's name (repaired as readxl repairs it)",
-    "ja": ""
+    "ja": "列の名前です (readxl と同じ方法で修正されます)。"
   },
   "XlsxColumn.type#summary": {
     "hash": "bd9f4f128f04",
     "en": "\"logical\" (true/false), \"numeric\", \"date\" (seconds since 1970-01-01 UTC, or ISO strings), \"text\", \"list\"",
-    "ja": ""
+    "ja": "\"logical\" (true/false)、\"numeric\"、\"date\" (1970-01-01 UTC からの秒数、または ISO 文字列)、\"text\"、\"list\" のいずれかです。"
   },
   "asFactor#@example": {
     "hash": "f2167be5edf2",
     "en": "⟦code1⟧",
-    "ja": ""
+    "ja": "⟦code1⟧"
   },
   "asFactor#@param file": {
     "hash": "c7cf167439fe",
     "en": "a result of {@link readSav}, {@link readPor}, {@link readSas} or {@link readXpt}",
-    "ja": ""
+    "ja": "{@link readSav}、{@link readPor}、{@link readSas}、{@link readXpt} の結果"
   },
   "asFactor#summary": {
     "hash": "7fef47660d36",
     "en": "Turns labelled columns into factors, as haven's `as_factor` does: the column of strings and its levels. Each\nvalue is replaced by its label (`levels: \"default\"`, the default; values without a label stay as their text), by\nits label alone (`\"labels\"`), by its text (`\"values\"`) or by both (`\"both\"`). The levels are ordered by value\n(`\"labels\"`: in the file's order) and include the labels of values that the data do not contain; labels given\nto more than one value are one level. Numbers are written as R's as.character writes them. Equivalent to\n`haven::as_factor()` in R.",
-    "ja": ""
+    "ja": "ラベル付きの列を因子にします。haven の `as_factor` と同じく、文字列の列とその水準を返します。各値は、そのラベル (`levels: \"default\"`、既定。ラベルのない値はそのテキストのまま)、ラベルだけ (`\"labels\"`)、値のテキスト (`\"values\"`)、または両方 (`\"both\"`) に置き換わります。水準は値の順に並び (`\"labels\"` ではファイルの順)、データにない値のラベルも含みます。複数の値に付いた同じラベルは 1 つの水準になります。数値は R の as.character と同じ書き方になります。R の `haven::as_factor()` と同等です。"
   },
   "excelSheets#@param bytes": {
     "hash": "a00cfe11a8d9",
     "en": "the file's bytes",
-    "ja": ""
+    "ja": "ファイルのバイト列"
   },
   "excelSheets#summary": {
     "hash": "0b3efc36e380",
     "en": "The names of the sheets of an Excel workbook (`.xlsx`), in order, as readxl's `excel_sheets` gives them.\nEquivalent to `readxl::excel_sheets()` in R.",
-    "ja": ""
+    "ja": "Excel のブック (`.xlsx`) のシート名を、順に返します。readxl の `excel_sheets` と同じです。R の `readxl::excel_sheets()` と同等です。"
   },
   "readCsv#@example": {
     "hash": "f2167be5edf2",
     "en": "⟦code1⟧",
-    "ja": ""
+    "ja": "⟦code1⟧"
   },
   "readCsv#@param input": {
     "hash": "b09c279e200f",
     "en": "the text, or the bytes of a file (UTF-8 or Shift_JIS, found automatically)",
-    "ja": ""
+    "ja": "テキスト、またはファイルのバイト列 (UTF-8 か Shift_JIS を自動で判定)"
   },
   "readCsv#summary": {
     "hash": "1ae80f46c0e3",
     "en": "Reads comma-separated values (CSV), as R's `read.csv` does: {@link readTable} with a header, \",\" between the\nfields, quotes \", rows filled, no comments. Equivalent to R's `read.csv()`.",
-    "ja": ""
+    "ja": "カンマ区切りの値 (CSV) を、R の `read.csv` と同じく読みます。{@link readTable} に、見出し行あり、フィールドの区切りは \",\"、引用符は \"、短い行は埋める、コメントなし、を指定したものです。R の `read.csv()` と同等です。"
   },
   "readCsv2#@param input": {
     "hash": "b09c279e200f",
     "en": "the text, or the bytes of a file (UTF-8 or Shift_JIS, found automatically)",
-    "ja": ""
+    "ja": "テキスト、またはファイルのバイト列 (UTF-8 か Shift_JIS を自動で判定)"
   },
   "readCsv2#summary": {
     "hash": "1e07b7654e98",
     "en": "Reads semicolon-separated values with a decimal comma, as R's `read.csv2` does. Equivalent to R's `read.csv2()`.",
-    "ja": ""
+    "ja": "小数点がカンマでセミコロン区切りの値を、R の `read.csv2` と同じく読みます。R の `read.csv2()` と同等です。"
   },
   "readDelim#@param input": {
     "hash": "b09c279e200f",
     "en": "the text, or the bytes of a file (UTF-8 or Shift_JIS, found automatically)",
-    "ja": ""
+    "ja": "テキスト、またはファイルのバイト列 (UTF-8 か Shift_JIS を自動で判定)"
   },
   "readDelim#summary": {
     "hash": "04a4033f2886",
     "en": "Reads tab-separated values (TSV), as R's `read.delim` does. Equivalent to R's `read.delim()`.",
-    "ja": ""
+    "ja": "タブ区切りの値 (TSV) を、R の `read.delim` と同じく読みます。R の `read.delim()` と同等です。"
   },
   "readDelim2#@param input": {
     "hash": "b09c279e200f",
     "en": "the text, or the bytes of a file (UTF-8 or Shift_JIS, found automatically)",
-    "ja": ""
+    "ja": "テキスト、またはファイルのバイト列 (UTF-8 か Shift_JIS を自動で判定)"
   },
   "readDelim2#summary": {
     "hash": "b9c180a863a1",
     "en": "Reads tab-separated values with a decimal comma, as R's `read.delim2` does. Equivalent to R's `read.delim2()`.",
-    "ja": ""
+    "ja": "小数点がカンマでタブ区切りの値を、R の `read.delim2` と同じく読みます。R の `read.delim2()` と同等です。"
   },
   "readPor#@param bytes": {
     "hash": "a00cfe11a8d9",
     "en": "the file's bytes",
-    "ja": ""
+    "ja": "ファイルのバイト列"
   },
   "readPor#summary": {
     "hash": "23bba604f1ef",
     "en": "Reads an SPSS portable file (`.por`), as haven's `read_por` does; the rest as {@link readSav}. Equivalent to\n`haven::read_por()` in R.",
-    "ja": ""
+    "ja": "SPSS のポータブルファイル (`.por`) を、haven の `read_por` と同じく読みます。そのほかは {@link readSav} と同じです。R の `haven::read_por()` と同等です。"
   },
   "readSas#@example": {
     "hash": "f2167be5edf2",
     "en": "⟦code1⟧",
-    "ja": ""
+    "ja": "⟦code1⟧"
   },
   "readSas#@param bytes": {
     "hash": "a00cfe11a8d9",
     "en": "the file's bytes",
-    "ja": ""
+    "ja": "ファイルのバイト列"
   },
   "readSas#summary": {
     "hash": "5551e225b9d2",
     "en": "Reads a SAS data set (`.sas7bdat`), as haven's `read_sas` does (without a format catalog): the data, the variable\nlabels, the formats, and dates (by the column's format) as days since 1970-01-01, date-times as seconds since 1970\nUTC and times as seconds. Character columns lose their trailing blanks; a numeric missing value, special ones\n(.A to .Z, ._) included, is null. Compressed data sets (RLE and RDC) are read. Equivalent to `haven::read_sas()`\nin R.",
-    "ja": ""
+    "ja": "SAS のデータセット (`.sas7bdat`) を、haven の `read_sas` と同じく読みます (書式カタログは使いません)。データ、変数ラベル、書式を読み、日付は (列の書式で判定して) 1970-01-01 からの日数、日時は 1970 UTC からの秒数、時刻は秒数になります。文字列の列は末尾の空白が取り除かれます。数値の欠測値は、特殊なもの (.A から .Z、._) も含めて null です。圧縮されたデータセット (RLE と RDC) も読めます。R の `haven::read_sas()` と同等です。"
   },
   "readSav#@example": {
     "hash": "f2167be5edf2",
     "en": "⟦code1⟧",
-    "ja": ""
+    "ja": "⟦code1⟧"
   },
   "readSav#@param bytes": {
     "hash": "a00cfe11a8d9",
     "en": "the file's bytes",
-    "ja": ""
+    "ja": "ファイルのバイト列"
   },
   "readSav#summary": {
     "hash": "7e3c8b2961e1",
     "en": "Reads an SPSS data file (`.sav`, or `.zsav` with its compressed blocks), as haven's `read_sav` does: the data,\nvariable labels, value labels (in the file's order), user-defined missing values and formats; dates (DATE, ADATE,\nEDATE, JDATE, SDATE, QYR, MOYR, WKYR) as days since 1970-01-01 (with the fraction of a day the number has, as\nhaven), date-times (DATETIME, YMDHMS) as seconds since 1970 UTC, times (TIME, DTIME, MTIME) as seconds.\n\nUser-defined missing values are null unless `userNa` is true (haven's `user_na`). The value labels stay beside\nthe data, as in haven; {@link asFactor} turns labelled columns into factors. Equivalent to `haven::read_sav()` in\nR.",
-    "ja": ""
+    "ja": "SPSS のデータファイル (`.sav`、または圧縮ブロックの `.zsav`) を、haven の `read_sav` と同じく読みます。データ、変数ラベル、値ラベル (ファイルの順)、利用者欠測値、書式を読みます。日付 (DATE、ADATE、EDATE、JDATE、SDATE、QYR、MOYR、WKYR) は 1970-01-01 からの日数 (数値に小数部があれば haven と同じく日の小数部を保つ)、日時 (DATETIME、YMDHMS) は 1970 UTC からの秒数、時刻 (TIME、DTIME、MTIME) は秒数になります。\n\n利用者欠測値は、`userNa` が true でない限り null になります (haven の `user_na`)。値ラベルは haven と同じくデータとは別に保持され、ラベル付きの列は {@link asFactor} で因子にできます。R の `haven::read_sav()` と同等です。"
   },
   "readTable#@example": {
     "hash": "f2167be5edf2",
     "en": "⟦code1⟧",
-    "ja": ""
+    "ja": "⟦code1⟧"
   },
   "readTable#@param input": {
     "hash": "5ce92c8d7c20",
     "en": "the text, or the bytes of a file",
-    "ja": ""
+    "ja": "テキスト、またはファイルのバイト列"
   },
   "readTable#summary": {
     "hash": "926c51509a73",
     "en": "Reads a table of delimited text, as R's `read.table` does (by default whitespace-separated, no header, quotes \" and\n', comments after #). The input is the text, or the bytes of a file (UTF-8 or Shift_JIS, found automatically, or as\n`encoding` says; a byte-order mark is dropped). Each column is converted as R's type.convert does: logical (T, F,\nTRUE, FALSE), integer, double, complex (kept as its text), else character (or a factor with stringsAsFactors).\nEquivalent to R's `read.table()`.",
-    "ja": ""
+    "ja": "区切られたテキストの表を、R の `read.table` と同じく読みます (既定では空白区切り、見出し行なし、引用符は \" と '、# 以降はコメント)。入力はテキスト、またはファイルのバイト列です (UTF-8 か Shift_JIS を自動で判定するか、`encoding` の指定に従います。バイト順マークは取り除きます)。各列は R の type.convert と同じく変換します: logical (T、F、TRUE、FALSE)、integer、double、complex (テキストのまま保持)、それ以外は character (stringsAsFactors では因子)。R の `read.table()` と同等です。"
   },
   "readXlsx#@example": {
     "hash": "f2167be5edf2",
     "en": "⟦code1⟧",
-    "ja": ""
+    "ja": "⟦code1⟧"
   },
   "readXlsx#@param bytes": {
     "hash": "a00cfe11a8d9",
     "en": "the file's bytes",
-    "ja": ""
+    "ja": "ファイルのバイト列"
   },
   "readXlsx#summary": {
     "hash": "f34718a1cf65",
     "en": "Reads a sheet of an Excel workbook (`.xlsx`), as readxl's `read_excel` does: the names from the first row\n(repaired as readxl repairs them: \"...3\" for an empty name, \"x...1\", \"x...3\" for a repeated one), the type of each\ncolumn guessed from its first `guessMax` cells (logical, date, numeric, text, the most general found), and each\ncell coerced to its column's type with readxl's warning when it does not fit. Leading empty rows and columns and\ntrailing ones are left out (unless `range` gives the cells). Dates are date-times: seconds since 1970-01-01 UTC\n(readxl's POSIXct), in the workbook's date system (1900 or 1904).\n\nNot read: the older `.xls` format, formulas (their last computed values are read), cell formatting. Equivalent to\n`readxl::read_excel()` in R. (readxl's `read_xlsx` is the same for .xlsx files.)",
-    "ja": ""
+    "ja": "Excel のブック (`.xlsx`) の 1 つのシートを、readxl の `read_excel` と同じく読みます。名前は最初の行から取り (readxl と同じく修正: 空の名前は \"...3\"、重複した名前は \"x...1\"、\"x...3\")、各列の型は最初の `guessMax` 個のセルから推定し (logical、date、numeric、text のうち、見つかった中で最も一般的なもの)、各セルは列の型に強制変換して、合わないときは readxl の警告を出します。先頭と末尾の空の行と列は除きます (`range` でセルを指定した場合を除く)。日付は日時で、ブックの日付システム (1900 または 1904) による 1970-01-01 UTC からの秒数です (readxl の POSIXct)。\n\n読まないもの: 古い `.xls` 形式、数式 (最後に計算された値は読む)、セルの書式設定。R の `readxl::read_excel()` と同等です。(readxl の `read_xlsx` は .xlsx ファイルでは同じです。)"
   },
   "readXpt#@param bytes": {
     "hash": "a00cfe11a8d9",
     "en": "the file's bytes",
-    "ja": ""
+    "ja": "ファイルのバイト列"
   },
   "readXpt#summary": {
     "hash": "e5e5fc14ca20",
     "en": "Reads a SAS transport file (`.xpt`, version 5 or 8, told apart by its header), as haven's `read_xpt` does: the\nfirst member's data, labels and formats, with dates, date-times and times converted as in {@link readSas}.\n\nWhen the file ends in blanks that could be either padding or rows whose values are all blank strings, they are\nread as padding, as haven reads them, and a warning says so. Equivalent to `haven::read_xpt()` in R.",
-    "ja": ""
+    "ja": "SAS の転送ファイル (`.xpt`、バージョン 5 または 8。ヘッダーで判別) を、haven の `read_xpt` と同じく読みます。最初のメンバーのデータ、ラベル、書式を読み、日付・日時・時刻は {@link readSas} と同じく変換します。\n\nファイルの末尾が空白で終わり、それが詰め物なのか、値がすべて空白文字列の行なのか区別できないときは、haven と同じく詰め物として読み、警告でそのことを知らせます。R の `haven::read_xpt()` と同等です。"
   }
 }
