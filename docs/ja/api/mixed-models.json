@@ -22,8 +22,7 @@
   "ClmmOptions.nAGQ#summary": {
     "hash": "6bb4c1f35f51",
     "en": "1 (default): the Laplace approximation; K > 1: adaptive Gauss-Hermite quadrature with K points; K < −1:\nnon-adaptive with |K| points (one scalar random-effects term only). Rounded to an integer as R's (half to even:\n0.5 is 0, 1.5 is 2); 0 is the Laplace approximation, as in R. −1 (after rounding) is a RangeError: R's\nnon-adaptive rule with one point does not depend on the variance, which stays at its start.",
-    "ja": "1 (既定) の場合は Laplace 近似です。K > 1 の場合は、K 個の点による適応的 Gauss-Hermite 求積です。K < −1 の場合は、|K| 個の点による非適応的な求積です (変量効果の項が 1 つのスカラーの場合のみ)。",
-    "stale": true
+    "ja": "1 (既定) の場合は Laplace 近似です。K > 1 の場合は、K 個の点による適応的 Gauss-Hermite 求積です。K < −1 の場合は、|K| 個の点による非適応的な求積です (変量効果の項が 1 つのスカラーの場合のみ)。R と同じく整数に丸められます (偶数への丸め: 0.5 は 0、1.5 は 2)。0 は、R と同じく Laplace 近似です。(丸めた後で) −1 は RangeError です: R の 1 点の非適応的な規則は分散に依存せず、分散は開始値のままになります。"
   },
   "ClmmOptions.start#summary": {
     "hash": "27d2a1634d1f",
@@ -418,8 +417,7 @@
   "CoxmeOptions.control.iterMax#summary": {
     "hash": "5961d7b9f080",
     "en": "The most Newton-Raphson iterations of the final fit at the estimated variances, started from 0 (R's\n`coxme.control(iter.max)`; truncated to an integer, as R's; a negative value is an error). The search over the\nvariances is not limited by it (as R's, whose search has its own count of inner iterations): at each variance\nthe inner iterations run to convergence. Without it the final fit also runs to convergence, from the search's\nlast solution. R warns (\"Ran out of iterations and did not converge\") when the final fit stops at the limit\n(not for 0); R's inner iterations stop at a relative change of the penalized likelihood of 1e-8, rStats.js's at\na step of 1e-11, so a small limit can stop rStats.js where R has converged.",
-    "ja": "分散ごとの内側の反復の最大回数です (既定は 100)。",
-    "stale": true
+    "ja": "推定した分散での最終的な当てはめの、Newton-Raphson 反復の最大回数です。0 から始まります (R の `coxme.control(iter.max)`。R と同じく整数に切り捨てられ、負の値はエラー)。分散の探索はこれで制限されません (R と同じで、R の探索には内側の反復の独自の回数があります): 各分散で内側の反復は収束まで実行されます。これがない場合、最終的な当てはめも、探索の最後の解から収束まで実行されます。最終的な当てはめが上限で止まったとき、R は警告します (\"Ran out of iterations and did not converge\"。0 では警告しません)。R の内側の反復は罰則付き尤度の相対変化 1e-8 で止まり、rStats.js は歩み 1e-11 で止まるので、小さな上限では、R が収束しているところで rStats.js が止まることがあります。"
   },
   "CoxmeOptions.sparse#summary": {
     "hash": "9c418ae7a456",
@@ -1654,8 +1652,7 @@
   "MixedBootOptions.useU#summary": {
     "hash": "3fee232774b3",
     "en": "Keep the fitted random effects and simulate only the responses (`true`), or draw new random effects (`false`,\nthe default). Ignored when `reForm` is given (as R's bootMer). As in {@link simulateLmer}.",
-    "ja": "当てはめた変量効果をそのまま使って応答だけをシミュレーションするか (`true`)、新しい変量効果を生成するか (`false`、\n既定) です。`reForm` と同時には指定できません。{@link simulateLmer} と同じです。",
-    "stale": true
+    "ja": "当てはめた変量効果をそのまま使って応答だけをシミュレーションするか (`true`)、新しい変量効果を生成するか (`false`、既定) です。`reForm` を指定したときは無視されます (R の bootMer と同じ)。{@link simulateLmer} と同じです。"
   },
   "MixedBootResult#summary": {
     "hash": "17d647bb32eb",
@@ -1810,8 +1807,7 @@
   "MixedSimulateOptions.newparams#summary": {
     "hash": "40eec9e28901",
     "en": "Parameters in place of the fit's (R's `newparams`): `theta` (the covariance parameters, as the fit's `theta`),\n`beta` (the fixed effects) and `sigma` (the residual standard deviation of lmer, the dispersion's square root of\nthe glmer families that have one). A part left out is the fit's; leaving out theta or beta gives R's warning\n(sigma: none). A conditioned term keeps the fit's spherical conditional modes u, so its effects are Λ(θ) u.",
-    "ja": "当てはめの値の代わりに使うパラメータです (R の `newparams`)。`theta` (共分散パラメータ。当てはめの `theta` と同じ形)、\n`beta` (固定効果)、`sigma` (lmer の残差標準偏差、分散パラメータを持つ glmer の family では分散パラメータの平方根)\nです。省いた部分は当てはめの値を使い、R の警告を出します。条件付けする項は当てはめの\n球面化された条件付きモード u を保つので、その効果は Λ(θ) u です。",
-    "stale": true
+    "ja": "当てはめの値の代わりに使うパラメータです (R の `newparams`)。`theta` (共分散パラメータ。当てはめの `theta` と同じ形)、`beta` (固定効果)、`sigma` (lmer の残差標準偏差、分散パラメータを持つ glmer の family では分散パラメータの平方根) です。省いた部分は当てはめの値を使います。theta または beta を省くと R の警告が出ます (sigma では出ません)。条件付けする項は当てはめの球面化された条件付きモード u を保つので、その効果は Λ(θ) u です。"
   },
   "MixedSimulateOptions.newparams.beta#summary": {
     "hash": "7bcd9f5f1271",
@@ -1821,8 +1817,7 @@
   "MixedSimulateOptions.newparams.sigma#summary": {
     "hash": "499f303de2a5",
     "en": "The residual standard deviation (lmer) or the square root of the dispersion (glmer Gamma, inverse.gaussian,\ngaussian). A negative value is an error (R simulates with it); given for a binomial or poisson fit, R's error.",
-    "ja": "残差標準偏差 (lmer)、または分散パラメータの平方根 (glmer の Gamma、inverse.gaussian、gaussian) です。",
-    "stale": true
+    "ja": "残差標準偏差 (lmer)、または分散パラメータの平方根 (glmer の Gamma、inverse.gaussian、gaussian) です。負の値はエラーです (R はそれでシミュレーションします)。二項分布またはポアソン分布の当てはめに与えると、R のエラーになります。"
   },
   "MixedSimulateOptions.newparams.theta#summary": {
     "hash": "362c6a9f4a0d",
@@ -2562,8 +2557,7 @@
   "coxme#summary": {
     "hash": "a45fbd015add",
     "en": "Fit a Cox model with Gaussian random effects. Equivalent to R's `coxme::coxme()`.\n\nWhere the partial likelihood is monotone in a fixed effect (a binary covariate whose subjects with 1 all fail\nfirst), the fit is returned with R's warning \"Loglik converged before variable j ; coefficient may be infinite.\":\nthat coefficient, its variance and what depends on it are where the iterations stopped, not estimates (R stops at\nother values).",
-    "ja": "ガウス分布の変量効果を持つ Cox モデルを当てはめます。R の `coxme::coxme()` と同等です。",
-    "stale": true
+    "ja": "ガウス分布の変量効果を持つ Cox モデルを当てはめます。R の `coxme::coxme()` と同等です。\n\n部分尤度が固定効果について単調な場合 (1 を持つ対象者が最初にすべて失敗する 2 値の共変量) は、R の警告 \"Loglik converged before variable j ; coefficient may be infinite.\" つきで当てはめが返されます。その係数、その分散、それに依存するものは、反復が止まったところの値であり、推定値ではありません (R は別の値で止まります)。"
   },
   "coxmeAnova#@example": {
     "hash": "f2167be5edf2",
@@ -2723,8 +2717,7 @@
   "lmer#summary": {
     "hash": "4484f60af654",
     "en": "Fit a linear mixed model by REML (default) or maximum likelihood. Equivalent to `lme4::lmer()` in R. With the\nquantities of its methods: `fixef()`, `coef(summary())` (without p-values), `vcov()`, `sigma()`, `VarCorr()`,\n`ranef()`, `fitted()`, `residuals()`, `logLik()`, `AIC()`, `BIC()`, `deviance()`, `REMLcrit()` and `isSingular()`.\n\nThe formula has random-effects terms `(lhs | group)` (correlated effects of the columns of `lhs` within each level\nof `group`) or `(lhs || group)` (uncorrelated); `group` may be `a:b` (the combinations), `a/b` (nested: `b:a` and\n`a`) and so on, as in lme4. The fixed-effects part is coded as in {@link lm}; aliased columns are dropped (with a\nmessage). Rows with a missing value in a variable of the formula are dropped (`rows` lists those used).\n\nThe covariance parameters θ are the lower triangles of the relative covariance factors of the terms; the estimate\nis the exact minimiser of the profiled criterion (lme4's optimiser stops close to it, so lme4's values typically\ndiffer in the 5th to 9th significant digit). Elements on the boundary are exactly 0, and the fit is then singular.\nElements on which the criterion does not depend at the estimate (a random slope of a level that occurs in one group\nonly, once the intercept's element is 0) stay at the start, 1 on the diagonal and 0 off it, as in lme4.\nWhere the fixed and random effects fit the response exactly (the criterion decreases without bound as θ grows and\nthe residual variance tends to 0) there is no estimate: an Error (lme4 stops with a convergence warning that\ndepends on the case). A column of a random-effects term beyond 2^±500 in size whose estimate cannot be evaluated in\nthe units of the data (θ overflows there) is a RangeError: rescale that predictor. The computation is sparse (a sparse Cholesky factorisation, as in lme4), so many groups are handled quickly.\n\nThe functions that take the fit ({@link lmerSummary}, {@link lmerAnova}, {@link lmerContest} and the others) need\nthe object `lmer` returned itself: a copy of it (`structuredClone`, `{ ...fit }`, JSON or `postMessage`) lacks the\ninternal values they use and is a TypeError. The fields of a copy keep their values.",
-    "ja": "REML (既定) または最尤法で線形混合モデルを当てはめます。R の `lme4::lmer()` と同等です。メソッドに対応する量として、\n次を持ちます:\n`fixef()`、`coef(summary())` (p 値なし)、`vcov()`、`sigma()`、`VarCorr()`、`ranef()`、`fitted()`、`residuals()`、`logLik()`、`AIC()`、`BIC()`、`deviance()`、`REMLcrit()`、`isSingular()`。\n\n式の変量効果の項は、`(lhs | group)` (`group` の各水準の中での `lhs` の列の、\n相関のある効果) または `(lhs || group)` (相関なし) です。`group` は `a:b` (組み合わせ)、`a/b` (入れ子: `b:a` と `a`) などでもよく、\nlme4 と同じです。固定効果の部分は {@link lm} と同じように符号化されます。\n縮退した列は (メッセージとともに) 除かれます。式の変数に欠測値がある行は除かれます (使った行は `rows` に示されます)。\n\n共分散パラメータ θ は、項の相対共分散因子の下三角部分です。推定値は、\nプロファイルされた基準の厳密な最小化点です (lme4 の最適化はその近くで止まるため、lme4 の値は通常、\n5 から 9 桁目の有効数字が異なります)。境界上の要素は厳密に 0 になり、そのとき当てはめは特異になります。\n推定値で基準が依存しない要素 (切片の要素が 0 のとき、1 つの群にしかない水準の変量傾き) は、lme4 と同じく、\n出発点 (対角は 1、非対角は 0) のままです。\n固定効果と変量効果が応答に厳密に当てはまる場合 (θ が大きくなるにつれて基準が際限なく小さくなり、\n残差分散が 0 に近づく場合) は、推定値がなく、Error になります (lme4 は、場合によって異なる収束の警告を出して止まります)。\n計算は疎です (lme4 と同じく、疎な Cholesky 分解を使います)。そのため、多くのグループも速く扱えます。\n\n{@link lmerSummary}、{@link lmerAnova}、{@link lmerContest} など、\n当てはめを受け取る関数には、`lmer` が返したオブジェクトそのものが必要です。そのコピー (`structuredClone`、`{ ...fit }`、\nJSON、`postMessage`) は、それらが使う内部の値を持たず、TypeError になります。コピーのフィールドは、値を保ちます。",
-    "stale": true
+    "ja": "REML (既定) または最尤法で線形混合モデルを当てはめます。R の `lme4::lmer()` と同等です。メソッドに対応する量として、次を持ちます: `fixef()`、`coef(summary())` (p 値なし)、`vcov()`、`sigma()`、`VarCorr()`、`ranef()`、`fitted()`、`residuals()`、`logLik()`、`AIC()`、`BIC()`、`deviance()`、`REMLcrit()`、`isSingular()`。\n\n式の変量効果の項は、`(lhs | group)` (`group` の各水準の中での `lhs` の列の、相関のある効果) または `(lhs || group)` (相関なし) です。`group` は `a:b` (組み合わせ)、`a/b` (入れ子: `b:a` と `a`) などでもよく、lme4 と同じです。固定効果の部分は {@link lm} と同じように符号化されます。別名の列は (メッセージとともに) 除かれます。式の変数に欠測値がある行は除かれます (使った行は `rows` に示されます)。\n\n共分散パラメータ θ は、項の相対共分散因子の下三角部分です。推定値は、プロファイルされた基準の厳密な最小化点です (lme4 の最適化はその近くで止まるため、lme4 の値は通常、5 から 9 桁目の有効数字が異なります)。境界上の要素は厳密に 0 になり、そのとき当てはめは特異になります。推定値で基準が依存しない要素 (切片の要素が 0 のとき、1 つの群にしかない水準の変量傾き) は、lme4 と同じく、開始値 (対角は 1、非対角は 0) のままです。固定効果と変量効果が応答に厳密に当てはまる場合 (θ が大きくなるにつれて基準が際限なく小さくなり、残差分散が 0 に近づく場合) は、推定値がなく、Error になります (lme4 は、場合によって異なる収束の警告を出して止まります)。変量効果の項の列で大きさが 2^±500 を超え、その推定値がデータの単位では評価できない (θ がそこでオーバーフローする) ものは RangeError です: その説明変数を再スケーリングしてください。計算は疎です (lme4 と同じく、疎な Cholesky 分解を使います)。そのため、多くの群も速く扱えます。\n\n{@link lmerSummary}、{@link lmerAnova}、{@link lmerContest} など、当てはめを受け取る関数には、`lmer` が返したオブジェクトそのものが必要です。そのコピー (`structuredClone`、`{ ...fit }`、JSON、`postMessage`) は、それらが使う内部の値を持たず、TypeError になります。コピーのフィールドは、値を保ちます。"
   },
   "lmerAnova(0)#@example": {
     "hash": "f2167be5edf2",

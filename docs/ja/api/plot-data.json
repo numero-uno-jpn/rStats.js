@@ -917,8 +917,7 @@
   "emmPlotData#summary": {
     "hash": "2eb33c6a06f9",
     "en": "Plot data for estimated marginal means with their confidence intervals, as R's `plot(emm, plotit = FALSE)`: one\nrow per mean with the variables, `the.emmean`, `SE`, `df`, `lower.CL`, `upper.CL` and `pri.fac` (the label of the\nmean's primary variables). Draw the points with horizontal interval bars, one row of the axis per `pri.fac`. With\n`type: \"response\"` the means and limits are back-transformed and `SE` stays on the linear-predictor scale, as R's.\n\nWith `comparisons: true` (R's `comparisons = TRUE`) each row also has `lcmpl` and `rcmpl`, the ends of the mean's\ncomparison arrows (NaN for the left arrow of the lowest mean and the right arrow of the highest, and of the means\ntied with them): two means differ significantly in the pairwise comparisons (`comparisonAdjust`, `alpha`) when\ntheir arrows do not overlap, as far as arrows can show it. The arrows are computed within each `by` group on the\nlinear-predictor scale (their ends back-transformed with `type: \"response\"`) by R's rule, found from its outputs\n(emmeans documents only the aim): a weighted least-squares fit of R_i + L_j = e_ij, the\nmargins of error of the comparisons, that pulls both arrows of each mean towards half its smallest margin, with\nthe arrows that would pass the lowest or highest mean set to the end of the range widened by 2%. Comparisons the\narrows contradict are listed in `meta.warnings` (R's warnings); a negative arrow is an error, as in R.\nEquivalent to `emmeans::plot.emmGrid()` in R.",
-    "ja": "信頼区間つきの推定周辺平均のプロットデータです。R の `plot(emm, plotit = FALSE)` と同じく、平均ごとに 1 行あり、変数、`the.emmean`、`SE`、`df`、`lower.CL`、`upper.CL`、`pri.fac` (平均の主要な変数のラベル) を含みます。点を水平な区間の棒で描くには、`pri.fac` ごとに軸の 1 行を使います。\n\n`comparisons: true` (R の `comparisons = TRUE`) では、各行に `lcmpl` と `rcmpl` も加わります。平均の比較の矢印の先端です (最も低い平均の左の矢印と最も高い平均の右の矢印、およびそれらと同点の平均の矢印は NaN)。2 つの平均は、矢印で示せる範囲で、矢印が重ならないときにペアごとの比較 (`comparisonAdjust`、`alpha`) で有意に異なります。矢印は `by` の群ごとに線形予測子の尺度で計算し (`type: \"response\"` では先端を逆変換します)、R の出力から特定した R の規則に従います (emmeans が文書にしているのは目的だけです): 比較の誤差の幅 e_ij に対する R_i + L_j = e_ij の重み付き最小二乗のあてはめで、各平均の 2 本の矢印を、その平均の最小の誤差の幅の半分へ引き寄せます。最も低い平均または最も高い平均を越える矢印は、範囲を両端で 2% 広げた端までにします。矢印が比較と食い違うものは `meta.warnings` に挙げます (R の警告)。負の長さの矢印は、R と同じくエラーです。R の `emmeans::plot.emmGrid()` と同等です。",
-    "stale": true
+    "ja": "信頼区間つきの推定周辺平均のプロットデータです。R の `plot(emm, plotit = FALSE)` と同じく、平均ごとに 1 行あり、変数、`the.emmean`、`SE`、`df`、`lower.CL`、`upper.CL`、`pri.fac` (平均の主要な変数のラベル) を含みます。点を水平な区間の棒で描くには、`pri.fac` ごとに軸の 1 行を使います。`type: \"response\"` では、平均と限界は逆変換され、`SE` は R と同じく線形予測子の尺度のままです。\n\n`comparisons: true` (R の `comparisons = TRUE`) では、各行に `lcmpl` と `rcmpl` も加わります。平均の比較の矢印の先端です (最も低い平均の左の矢印と最も高い平均の右の矢印、およびそれらと同点の平均の矢印は NaN)。2 つの平均は、矢印で示せる範囲で、矢印が重ならないときにペアごとの比較 (`comparisonAdjust`、`alpha`) で有意に異なります。矢印は `by` の群ごとに線形予測子の尺度で計算し (`type: \"response\"` では先端を逆変換します)、R の出力から特定した R の規則に従います (emmeans が文書にしているのは目的だけです): 比較の誤差の幅 e_ij に対する R_i + L_j = e_ij の重み付き最小二乗の当てはめで、各平均の 2 本の矢印を、その平均の最小の誤差の幅の半分へ引き寄せます。最も低い平均または最も高い平均を越える矢印は、範囲を 2% 広げた端にします。矢印が比較と食い違うものは `meta.warnings` に挙げます (R の警告)。負の矢印は、R と同じくエラーです。R の `emmeans::plot.emmGrid()` と同等です。"
   },
   "emmPlotData.layers#summary": {
     "hash": "fa52cf89fb10",
@@ -998,7 +997,7 @@
   "emmipData.meta.warnings#summary": {
     "hash": "973c31be1bdc",
     "en": "R's warnings (of the grid and its summary, such as a bias adjustment without a valid sigma).",
-    "ja": ""
+    "ja": "R の警告です (グリッドとその summary のもの。たとえば有効な sigma のないバイアス調整)。"
   },
   "emmipData.meta.xLabel#summary": {
     "hash": "5d8ef3183bd9",

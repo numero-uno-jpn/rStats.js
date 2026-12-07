@@ -1297,8 +1297,7 @@
   "Free1wayDesign.allocRatio#summary": {
     "hash": "4014465e9a08",
     "en": "The size of each but the first group relative to the control group: one value, or one per group after the first (as R). Default `1`.",
-    "ja": "最初の群 (対照群) に対する、それ以外の各群の大きさの比です (循環して使います)。既定は `1`。",
-    "stale": true
+    "ja": "最初の群を除く各群の、対照群に対する大きさです: 1 つの値、または最初の群の後の群ごとに 1 つ (R と同じ)。既定は `1`。"
   },
   "Free1wayDesign.blocks#summary": {
     "hash": "dfef6b7a37c1",
@@ -1323,8 +1322,7 @@
   "Free1wayDesign.strataRatio#summary": {
     "hash": "22c717e89441",
     "en": "The size of each block after the first relative to the first: one value (recycled over the blocks after the first), or one per block after the first (as R). Default `1`.",
-    "ja": "最初のブロックに対する、2 つ目以降の各ブロックの大きさの比です (2 つ目以降のブロックに循環して使います。R と同じ)。既定は `1`。",
-    "stale": true
+    "ja": "最初のブロックの後の各ブロックの、最初のブロックに対する大きさです: 1 つの値 (最初のブロックの後のブロックに循環して使います)、または最初のブロックの後のブロックごとに 1 つ (R と同じ)。既定は `1`。"
   },
   "Free1wayLink#summary": {
     "hash": "a9331aca54b0",
@@ -1339,8 +1337,7 @@
   "Free1wayOptions.B#summary": {
     "hash": "02c203307f9c",
     "en": "The number of Monte Carlo permutations for the permutation p-value (0: asymptotic; negative: an error, as R's). Default `0`. The permutations\ncome from rStats.js's random stream (see {@link setSeed}) but not in R's way: the p-values differ from R's for the\nsame seed (R's use of its stream was not found).",
-    "ja": "並べ替え検定の p 値のための、モンテカルロ並べ替えの回数です (0: 漸近)。既定は `0` です。並べ替えは rStats.js の乱数ストリーム ({@link setSeed} を参照) から作りますが、R とは違う方法です: 同じ乱数の種でも p 値は R と異なります (R の乱数ストリームの使い方は分かりませんでした)。",
-    "stale": true
+    "ja": "並べ替え検定の p 値のための、モンテカルロ並べ替えの回数です (0: 漸近。負の値は R と同じくエラー)。既定は `0` です。並べ替えは rStats.js の乱数ストリーム ({@link setSeed} を参照) から作りますが、R とは違う方法です: 同じ乱数の種でも p 値は R と異なります (R の乱数ストリームの使い方は分かりませんでした)。"
   },
   "Free1wayOptions.MPL_Jeffreys#summary": {
     "hash": "a3146ee21d70",
@@ -1375,8 +1372,7 @@
   "Free1wayOptions.nbins#summary": {
     "hash": "766bc81b56a6",
     "en": "Coarsen a numeric response into nbins + 1 classes of about equal size before the fit (as R's): the breaks are the\nresponse's quantiles (R's default type 7, of every response that is not missing, also those of weight 0) at the\nprobabilities k / (nbins + 1), repeated values once, the classes closed on the right; empty classes drop out (a large nbins keeps every distinct value). As R's, 0 (the default)\ncoarsens nothing, a fraction counts as the next integer (1.5 as 2), and a response with `event` is not coarsened.",
-    "ja": "当てはめの前に、数値の応答をほぼ同じ大きさの nbins + 1 個の区間にまとめます (R と同じ)。区切りは確率 k / (nbins + 1) での応答の分位点 (R の既定の型 7) で、同じ値は 1 つにし、区間は右端を含みます。空の区間は除きます (nbins が大きいと異なる値がすべて残ります)。打ち切りのあるデータには使えません。",
-    "stale": true
+    "ja": "当てはめの前に、数値の応答をほぼ同じ大きさの nbins + 1 個の区間にまとめます (R と同じ)。区切りは確率 k / (nbins + 1) での応答の分位点 (R の既定の型 7。欠測でないすべての応答、重みが 0 のものも含む) で、同じ値は 1 つにし、区間は右端を含みます。空の区間は除きます (nbins が大きいと異なる値がすべて残ります)。R と同じく、0 (既定) は何もまとめず、小数は次の整数として数え (1.5 は 2)、`event` のある応答はまとめません。"
   },
   "Free1wayOptions.weights#summary": {
     "hash": "fec90003f099",
@@ -1491,8 +1487,7 @@
   "Free1waySummary.test#summary": {
     "hash": "532e1bc0a48d",
     "en": "The test asked for: its statistic (z for one coefficient with Permutation, or with Wald or Rao and a one-sided alternative; else chi-squared), df, p.",
-    "ja": "指定した検定です: その統計量 (係数が 1 つで Permutation または Wald のときは z、それ以外はカイ二乗)、自由度、p 値です。",
-    "stale": true
+    "ja": "指定した検定です: その統計量 (係数が 1 つで Permutation のとき、または Wald か Rao で片側の対立仮説のときは z、それ以外はカイ二乗)、自由度、p 値です。"
   },
   "Free1waySummary.test.alternative#summary": {
     "hash": "4ab4525ab0cf",
@@ -1637,8 +1632,7 @@
   "GrubbsTestOptions.opposite#summary": {
     "hash": "86e4350fc3cd",
     "en": "Test the value at the other end of the sample from the one farthest from the mean (the lowest when the highest is\nfarther). Default false.",
-    "ja": "最大値ではなく最小値を検定します。既定: false。",
-    "stale": true
+    "ja": "平均から最も遠い値ではなく、標本の反対側の端の値を検定します (最大値のほうが遠いときは最小値)。既定は false です。"
   },
   "GrubbsTestOptions.twoSided#summary": {
     "hash": "f3cd9fe09fee",
@@ -2028,8 +2022,7 @@
   "LogTOSTResult.warnings#summary": {
     "hash": "69a507c43792",
     "en": "TOSTER's notes and R's warnings of the call, as warnings.",
-    "ja": "TOSTER の注記を、警告として示します。",
-    "stale": true
+    "ja": "TOSTER の注記と、呼び出しでの R の警告を、警告として示します。"
   },
   "MantelhaenTestOptions#summary": {
     "hash": "896b0e107f80",
@@ -3009,8 +3002,7 @@
   "TTOSTResult.method#summary": {
     "hash": "c3021c3819ec",
     "en": "The t test's method (`\"Welch Two Sample t-test\"`, `\" Two Sample t-test\"`, `\"Paired t-test\"`, `\"One Sample t-test\"`;\n{@link tsumTOST}: `\"Two Sample t-test\"` and `\"One-sample t-test\"`, as TOSTER's tsum_TOST).",
-    "ja": "t 検定の方法です (`\"Welch Two Sample t-test\"`、`\" Two Sample t-test\"`、`\"Paired t-test\"`、`\"One Sample t-test\"`)。",
-    "stale": true
+    "ja": "t 検定の方法です (`\"Welch Two Sample t-test\"`、`\" Two Sample t-test\"`、`\"Paired t-test\"`、`\"One Sample t-test\"`。{@link tsumTOST} では TOSTER の tsum_TOST と同じく `\"Two Sample t-test\"` と `\"One-sample t-test\"`)。"
   },
   "TTOSTResult.pValue#summary": {
     "hash": "ff5626c196bb",
@@ -3575,8 +3567,7 @@
   "WilcoxTOSTResult.warnings#summary": {
     "hash": "69a507c43792",
     "en": "TOSTER's notes and R's warnings of the call, as warnings.",
-    "ja": "TOSTER の注記を、警告として示します。",
-    "stale": true
+    "ja": "TOSTER の注記と、呼び出しでの R の警告を、警告として示します。"
   },
   "WilcoxTOSTTest#summary": {
     "hash": "940fedf1be81",
@@ -4361,8 +4352,7 @@
   "free1wayConfint#summary": {
     "hash": "42d62674e350",
     "en": "Confidence intervals for the coefficients of a {@link free1way} fit by inverting a test (or the Wald interval), on\nthe shift scale or mapped to PI/AUC or OVL. Equivalent to R's `confint()`. For free1way fits. Where the test\ncannot be inverted (its statistic never reaches the quantile, as for separated groups) the limits are NaN with R's\nwarning \"failed to compute confidence interval in confint.free1way\" (passed to the warning handler, see\n{@link setWarningHandler}). The limits of the likelihood ratio and Rao intervals solve their equations to 1e-10;\nR's stop earlier (differences of about 1e-6 from rStats.js's, which are closer to the roots).",
-    "ja": "{@link free1way} の当てはめの係数について、検定を反転して (または Wald 区間で) 求めた信頼区間です。ずれの尺度か、PI/AUC または OVL に変換した尺度で返します。R の `confint()` と同等です。free1way の当てはめに使います。",
-    "stale": true
+    "ja": "{@link free1way} の当てはめの係数について、検定を反転して (または Wald 区間で) 求めた信頼区間です。ずれの尺度か、PI/AUC または OVL に変換した尺度で返します。R の `confint()` と同等です。free1way の当てはめに使います。検定を反転できない場合 (分離した群のように、統計量が分位点に届かない場合) は、限界は NaN になり、R の警告 \"failed to compute confidence interval in confint.free1way\" が出ます (警告ハンドラーに渡されます。{@link setWarningHandler} を参照)。尤度比と Rao の区間の限界は、方程式を 1e-10 まで解きます。R のものはそれより早く止まります (rStats.js のものとは約 1e-6 の差があり、rStats.js のほうが根に近いです)。"
   },
   "free1waySummary#@example": {
     "hash": "f2167be5edf2",
@@ -4372,14 +4362,12 @@
   "free1waySummary#@throws": {
     "hash": "7ae5323980ca",
     "en": "RangeError for a one-sided alternative with several coefficients or with the likelihood ratio test.",
-    "ja": "係数が複数のときに片側の対立仮説を指定すると RangeError です。",
-    "stale": true
+    "ja": "係数が複数のとき、または尤度比検定で片側の対立仮説を指定すると RangeError です。"
   },
   "free1waySummary#summary": {
     "hash": "dd995177bf7a",
     "en": "The coefficient table of a {@link free1way} fit and, with `test`, one of the four tests of delta = mu. Equivalent to\nR's `summary()`. For free1way fits. For one coefficient the permutation statistic is z, the Wald and Rao statistics\nz (Rao's: the signed root, the sign of the score at mu) for a one-sided alternative and chi-squared otherwise, the\nlikelihood ratio chi-squared (two-sided only, as R's). With mu other than 0 the\npermutation statistic is that of the null model's residuals with the offset mu; R's differs (its rule was not found\nfrom its output: experiments/rest133-free1way-mu.json), and so does the permutation interval of\n{@link free1wayConfint}.",
-    "ja": "{@link free1way} の当てはめの係数の表と、`test` を指定したときは、delta = mu の 4 つの検定のうちの 1 つです。R の `summary()` と同等です。free1way の当てはめに使います。係数が 1 つのとき、並べ替え検定の統計量は z、Wald 統計量は片側の対立仮説では z、そうでなければカイ二乗、尤度比と Rao はカイ二乗です。mu が 0 以外のとき、並べ替え検定の統計量は、オフセット mu を付けた帰無モデルの残差のものです。R のものとは異なり (R の規則は出力から分かりませんでした: experiments/rest133-free1way-mu.json)、{@link free1wayConfint} の並べ替え検定の区間も同様に異なります。",
-    "stale": true
+    "ja": "{@link free1way} の当てはめの係数の表と、`test` を指定したときは、delta = mu の 4 つの検定のうちの 1 つです。R の `summary()` と同等です。free1way の当てはめに使います。係数が 1 つのとき、並べ替え検定の統計量は z、Wald と Rao の統計量は片側の対立仮説では z (Rao のものは符号付きの平方根で、符号は mu でのスコアの符号)、そうでなければカイ二乗、尤度比はカイ二乗です (R と同じく両側のみ)。mu が 0 以外のとき、並べ替え検定の統計量は、オフセット mu を付けた帰無モデルの残差のものです。R のものとは異なり (R の規則は出力から分かりませんでした: experiments/rest133-free1way-mu.json)、{@link free1wayConfint} の並べ替え検定の区間も同様に異なります。"
   },
   "friedmanTest(0)#@example": {
     "hash": "f2167be5edf2",
@@ -4484,8 +4472,7 @@
   "grubbsTest#summary": {
     "hash": "dae240b72ecc",
     "en": "Grubbs' test for one outlier. Type 10 tests the value farthest from the mean (the highest or the lowest; the highest\non a tie), or with `opposite` the value at the other end, and reports G and U. The alternative names the value as R\nprints it (15 significant digits). NaN observations are omitted; infinities are rejected. A constant sample has undefined statistics and p = NaN.\n\nEquivalent to R's `outliers::grubbs.test()`. Type 10 only.",
-    "ja": "1 つの外れ値に対する Grubbs 検定です。タイプ 10 では最大値または最小値を選び、G 統計量と U 統計量を報告します。\nNaN の観測値は除外し、無限大は受け付けません。定数標本では統計量は未定義となり、p = NaN です。\n\nR の `outliers::grubbs.test()` と同等です。タイプ 10 のみをサポートします。",
-    "stale": true
+    "ja": "1 つの外れ値に対する Grubbs 検定です。タイプ 10 では平均から最も遠い値 (最大値または最小値。同じ距離なら最大値) を検定し、`opposite` を指定すると反対側の端の値を検定して、G 統計量と U 統計量を報告します。対立仮説には、R が表示するとおりに (有効数字 15 桁で) その値を示します。NaN の観測値は除外し、無限大は受け付けません。定数標本では統計量は未定義となり、p = NaN です。\n\nR の `outliers::grubbs.test()` と同等です。タイプ 10 のみをサポートします。"
   },
   "jonckheereTest#@example": {
     "hash": "f2167be5edf2",
@@ -4950,8 +4937,7 @@
   "powerFree1wayTest#@throws": {
     "hash": "26e63518d07e",
     "en": "RangeError for a design that is not valid (also a `mu` of another length than 1 or the number of shifts), n\n  and power both missing, or n, delta and power all given (as R).",
-    "ja": "計画が正しくない場合、または n と検出力の両方がない場合は RangeError です。",
-    "stale": true
+    "ja": "計画が正しくない場合 (`mu` の長さが 1 でもシフトの数でもない場合も含む)、n と検出力の両方がない場合、または n、delta、検出力のすべてが与えられた場合は RangeError です (R と同じ)。"
   },
   "powerFree1wayTest#summary": {
     "hash": "d8a38bba1321",
@@ -5006,8 +4992,7 @@
   "powerRocTest(0)#summary": {
     "hash": "24c6f8cadf15",
     "en": "Power and sample size of tests of the area under ROC curves. Equivalent to `pROC::power.roc.test()` in R. It has\npROC's three forms:\n- one curve (options with `auc`, or a curve from {@link roc}: its full AUC and sizes): the test of the AUC against\n  0.5 with Obuchowski et al. (2004)'s variance;\n- two paired curves from {@link roc}: the test of their difference, the first curve the reference, with the\n  variances and covariance of {@link varRoc}/{@link covRoc} (DeLong's by default, the bootstrap for partial AUCs:\n  pROC stops there, contrary to its help);\n- two curves given by their binormal parameters ({@link BinormalPairParameters}): Obuchowski and McClish (1997).\n\nExactly one of power, the sizes, `sigLevel` (`null`) and (one curve) `auc` is computed (`sigLevel: null` without the\nsizes is an error, as pROC's). A corrected partial AUC (`correct` with `partialAuc`) is refused for one or two\ncurves, as pROC; `correct` alone leaves the full AUCs. The AUC is solved to full\nprecision (R's uniroot stops at about 1e−4); a level outside (0, 1) is an error (R returns it), and so is a variance\nof 0 under the alternative (an AUC of 0 or 1, where pROC returns NaN).",
-    "ja": "ROC 曲線の下の面積の検定の検出力と標本サイズです。R の `pROC::power.roc.test()` と同等です。pROC と同じく 3 つの形式があります。\n- 曲線 1 本 (`auc` を指定したオプション、または {@link roc} から得た曲線。全体の AUC と標本サイズを使います): AUC の 0.5 に対する検定を、Obuchowski et al. (2004) の分散で行います。\n- {@link roc} から得た対になった 2 本の曲線: 差の検定を行います (1 本目の曲線を基準とします)。分散と共分散は {@link varRoc} と {@link covRoc} によります (既定は DeLong の方法、部分 AUC の場合はブートストラップです。pROC は部分 AUC の場合そこで止まり、ヘルプの記述とは異なります)。\n- 二正規パラメータで与えられた 2 本の曲線 ({@link BinormalPairParameters}): Obuchowski and McClish (1997)。\n\n検出力、標本サイズ、`sigLevel` (`null`)、(曲線 1 本の場合) `auc` のうち、ちょうど 1 つが計算されます。AUC は完全な精度まで解きます (R の uniroot は約 1e−4 で止まります)。(0, 1) の外の水準はエラーになります (R は値を返します)。対立仮説の下で分散が 0 になる場合 (AUC が 0 または 1 で、pROC は NaN を返します) もエラーです。",
-    "stale": true
+    "ja": "ROC 曲線の下の面積の検定の検出力と標本サイズです。R の `pROC::power.roc.test()` と同等です。pROC と同じく 3 つの形式があります。\n- 曲線 1 本 (`auc` を指定したオプション、または {@link roc} から得た曲線。全体の AUC と標本サイズを使います): AUC の 0.5 に対する検定を、Obuchowski et al. (2004) の分散で行います。\n- {@link roc} から得た対になった 2 本の曲線: 差の検定を行います (1 本目の曲線を基準とします)。分散と共分散は {@link varRoc} と {@link covRoc} によります (既定は DeLong の方法、部分 AUC の場合はブートストラップです。pROC は部分 AUC の場合そこで止まり、ヘルプの記述とは異なります)。\n- 二正規パラメータで与えられた 2 本の曲線 ({@link BinormalPairParameters}): Obuchowski and McClish (1997)。\n\n検出力、標本サイズ、`sigLevel` (`null`)、(曲線 1 本の場合) `auc` のうち、ちょうど 1 つが計算されます (標本サイズなしで `sigLevel: null` とするのは、pROC と同じくエラーです)。補正した部分 AUC (`partialAuc` を伴う `correct`) は、pROC と同じく曲線が 1 本でも 2 本でも拒否されます。`correct` だけなら全体の AUC のままです。AUC は完全な精度まで解きます (R の uniroot は約 1e−4 で止まります)。(0, 1) の外の水準はエラーになります (R は値を返します)。対立仮説の下で分散が 0 になる場合 (AUC が 0 または 1 で、pROC は NaN を返します) もエラーです。"
   },
   "powerRocTest(1)#summary": {
     "hash": "78dc455e918c",
@@ -5122,14 +5107,12 @@
   "rfree1way#@throws": {
     "hash": "2ad012cd75e9",
     "en": "RangeError for a negative size, n not a positive integer, or an unknown link.",
-    "ja": "大きさが正の整数でない場合、またはリンクが不明な場合は RangeError です。",
-    "stale": true
+    "ja": "大きさが負の場合、n が正の整数でない場合、またはリンクが不明な場合は RangeError です。"
   },
   "rfree1way#summary": {
     "hash": "ec0f38c6860b",
     "en": "Samples from a semiparametric one-way layout: in each block the control group's outcomes are uniform on (0, 1), or\nclasses with the probabilities `prob`, and group k's are G(Q(U) + delta_k) for a uniform U (a latent shift on the\nlink's scale). Equivalent to R's `rfree1way()`. The outcomes come from rStats.js's random stream in R's order (one\nuniform per row: the groups in order, within them the blocks), so they are R's after the same {@link setSeed}.\nEach group of a block has n * strataRatio * allocRatio rows, truncated towards 0 as R's (a size of 2.5 gives 2 rows,\n0.5 none). Returns the columns: y (numbers, or the class labels \"Y1\", \"Y2\", ...), groups (\"Control\", \"B\", \"C\", ...)\nand blocks (\"block1\", ...) when there are several; with `prob` the rows come block by block (as R's). ({@link free1way} sorts string groups, \"B\" before \"Control\": give it the\ngroups as numbers, Control 1, to keep the control as the reference, as R's factor does.)",
-    "ja": "半パラメトリックな一元配置からの標本です。各ブロックで、対照群の値は (0, 1) の一様分布 (または確率 `prob` の区分) で、群 k の値は一様乱数 U に対する G(Q(U) + delta_k) です (リンクの尺度での潜在的なずれ)。R の `rfree1way()` と同等です。値は rStats.js の乱数の流れから R と同じ順序 (行ごとに一様乱数を 1 つ。群の順に、その中でブロックの順) で取るので、同じ {@link setSeed} の後は R と同じ値になります。列 y (数値、または区分のラベル \"Y1\"、\"Y2\"、…)、groups (\"Control\"、\"B\"、\"C\"、…)、ブロックが複数あれば blocks (\"block1\"、…) を返します。({@link free1way} は文字列の群を並べ替えるので \"B\" が \"Control\" より先になります。R の因子と同じく対照群を基準にするには、群を数 (Control を 1) にして渡してください。)",
-    "stale": true
+    "ja": "半パラメトリックな一元配置からの標本です。各ブロックで、対照群の値は (0, 1) の一様分布 (または確率 `prob` の区分) で、群 k の値は一様乱数 U に対する G(Q(U) + delta_k) です (リンクの尺度での潜在的なずれ)。R の `rfree1way()` と同等です。値は rStats.js の乱数の流れから R と同じ順序 (行ごとに一様乱数を 1 つ。群の順に、その中でブロックの順) で取るので、同じ {@link setSeed} の後は R と同じ値になります。ブロックの各群は n * strataRatio * allocRatio 行で、R と同じく 0 に向かって切り捨てます (大きさ 2.5 は 2 行、0.5 は 0 行)。列 y (数値、または区分のラベル \"Y1\"、\"Y2\"、…)、groups (\"Control\"、\"B\"、\"C\"、…)、ブロックが複数あれば blocks (\"block1\"、…) を返します。`prob` を指定すると、行はブロックごとに並びます (R と同じ)。({@link free1way} は文字列の群を並べ替えるので \"B\" が \"Control\" より先になります。R の因子と同じく対照群を基準にするには、群を数 (Control を 1) にして渡してください。)"
   },
   "rfree1way.blocks#summary": {
     "hash": "b9779fc2a823",

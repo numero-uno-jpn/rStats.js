@@ -327,7 +327,7 @@
       "version": "1.35.1",
       "text": {
         "en": "- **Missing covariate values in weightit and balTab** (1.35.1, documented): an error in rStats.js; WeightIt 2.1.0 and cobalt take them (\"Missing values are present in the covariates\": each method's handling of missingness, and bal.tab's rows for the missing values).",
-        "ja": "- (未訳) **Missing covariate values in weightit and balTab** (1.35.1, documented): an error in rStats.js; WeightIt 2.1.0 and cobalt take them (\"Missing values are present in the covariates\": each method's handling of missingness, and bal.tab's rows for the missing values)."
+        "ja": "- **weightit と balTab での共変量の欠測値** (1.35.1, 文書化済み): rStats.js ではエラーです。WeightIt 2.1.0 と cobalt はこれを受け付けます (\"Missing values are present in the covariates\": 各方法の欠測の扱い、および bal.tab の欠測値の行)。"
       },
       "functions": [],
       "rFunctions": [],
@@ -376,7 +376,7 @@
       "version": "1.35.1",
       "text": {
         "en": "- **weightit's links** (1.35.1): method cbps takes the links logit and probit, ipt logit only; WeightIt takes cauchit and cloglog too.",
-        "ja": "- (未訳) **weightit's links** (1.35.1): method cbps takes the links logit and probit, ipt logit only; WeightIt takes cauchit and cloglog too."
+        "ja": "- **weightit のリンク** (1.35.1): 方法 cbps はリンク logit と probit、ipt は logit だけを受け付けます。WeightIt は cauchit と cloglog も受け付けます。"
       },
       "functions": [],
       "rFunctions": [],
@@ -422,7 +422,7 @@
       "version": "1.35.1",
       "text": {
         "en": "- **A degenerate weighting** (`weightit`, 1.35.1): where R's own optimiser does not converge, the scores reach 0 or 1 or the weights are all equal, the scores at the bounds depend on where each optimiser stops (rStats.js solves the conditions by Newton's method), and R adds warnings of its optimisers (rootSolve's dgefa and steady-state).",
-        "ja": "- (未訳) **A degenerate weighting** (`weightit`, 1.35.1): where R's own optimiser does not converge, the scores reach 0 or 1 or the weights are all equal, the scores at the bounds depend on where each optimiser stops (rStats.js solves the conditions by Newton's method), and R adds warnings of its optimisers (rootSolve's dgefa and steady-state)."
+        "ja": "- **退化した重み付け** (`weightit`, 1.35.1): R 自身の最適化が収束しない、スコアが 0 または 1 に達する、または重みがすべて等しい場合、境界でのスコアは各最適化がどこで止まるかによります (rStats.js は条件を Newton 法で解きます)。また R は最適化の警告を加えます (rootSolve の dgefa と steady-state)。"
       },
       "functions": [
         "weightit"
@@ -474,7 +474,7 @@
       "version": "1.35.1",
       "text": {
         "en": "- **trimWeights of a vector with treat of one value** (`trimWeights`, 1.35.1): rStats.js does not use treat beyond its length; WeightIt's trim stops (\"The treatment must have at least two unique values.\").",
-        "ja": "- (未訳) **trimWeights of a vector with treat of one value** (`trimWeights`, 1.35.1): rStats.js does not use treat beyond its length; WeightIt's trim stops (\"The treatment must have at least two unique values.\")."
+        "ja": "- **treat が 1 つの値のベクトルの trimWeights** (`trimWeights`, 1.35.1): rStats.js は treat をその長さを超えて使いません。WeightIt の trim は停止します (\"The treatment must have at least two unique values.\")。"
       },
       "functions": [
         "trimWeights"
@@ -757,7 +757,7 @@
       "version": "1.35.1",
       "text": {
         "en": "- **svyglm with a weight of 0 or missing values** (`svyglm`, 1.35.1): a sampling weight of 0 (an infinite inverse probability) is an error in rStats.js, where survey fits without the row but counts it in n; rStats.js takes the complete rows and n their number, where survey's design keeps every row in its n, so with m of N rows missing survey's standard errors are √(N (n − 1) / ((N − 1) n)) times rStats.js's, √((n² − 1) / n²) for one missing row (slightly smaller).",
-        "ja": "- (未訳) **svyglm with a weight of 0 or missing values** (`svyglm`, 1.35.1): a sampling weight of 0 (an infinite inverse probability) is an error in rStats.js, where survey fits without the row but counts it in n; rStats.js takes the complete rows and n their number, where survey's design keeps every row in its n, so with m of N rows missing survey's standard errors are √(N (n − 1) / ((N − 1) n)) times rStats.js's, √((n² − 1) / n²) for one missing row (slightly smaller)."
+        "ja": "- **重み 0 または欠測値のある svyglm** (`svyglm`, 1.35.1): 標本抽出の重み 0 (無限大の逆確率) は rStats.js ではエラーですが、survey はその行なしで当てはめつつ n には数えます。rStats.js は完全な行を取り、n をその数とします。survey のデザインはすべての行を n に残すので、N 行のうち m 行が欠測のとき、survey の標準誤差は rStats.js の √(N (n − 1) / ((N − 1) n)) 倍で、1 行の欠測では √((n² − 1) / n²) 倍 (わずかに小さい) になります。"
       },
       "functions": [
         "svyglm"

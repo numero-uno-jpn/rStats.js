@@ -325,7 +325,7 @@
       "version": "1.35.1",
       "text": {
         "en": "- **step, drop1 and add1 with a negative scale or test \"LRT\" for lm** (1.35.1): a negative scale is an error in rStats.js, where R ignores it for lm and extractAIC of a glm and divides the glm tables' changes of deviance by it; test \"LRT\" for an lm fit is taken as \"Chisq\" (as for glm), where R's drop1 and add1 for lm accept only \"none\", \"Chisq\" and \"F\".",
-        "ja": "- (未訳) **step, drop1 and add1 with a negative scale or test \"LRT\" for lm** (1.35.1): a negative scale is an error in rStats.js, where R ignores it for lm and extractAIC of a glm and divides the glm tables' changes of deviance by it; test \"LRT\" for an lm fit is taken as \"Chisq\" (as for glm), where R's drop1 and add1 for lm accept only \"none\", \"Chisq\" and \"F\"."
+        "ja": "- **負の scale、または lm で test が \"LRT\" の step、drop1、add1** (1.35.1): 負の scale は rStats.js ではエラーですが、R は lm と glm の extractAIC ではこれを無視し、glm の表の逸脱度の変化をこれで割ります。lm の当てはめでの test \"LRT\" は (glm と同じく) \"Chisq\" として扱われますが、R の lm の drop1 と add1 は \"none\"、\"Chisq\"、\"F\" だけを受け付けます。"
       },
       "functions": [],
       "rFunctions": [],

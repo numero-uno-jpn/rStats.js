@@ -338,7 +338,7 @@
       "version": "1.35.1",
       "text": {
         "en": "- **emmeans and emmip options that do not apply** (`emmeans`, `emmipData`; 1.35.1): rStats.js stops on options that do not apply to the fit (mode and rescale but for ordinal fits, multLevs and multName but for multivariate responses, counterfactuals of ordinal or multivariate fits or with nuisance, nesting or regrid) and on a nuisance factor that the formula or by names; emmeans ignores or combines them. rStats.js takes regrid \"identity\", which emmeans 2.0.4 refuses.",
-        "ja": "- (未訳) **emmeans and emmip options that do not apply** (`emmeans`, `emmipData`; 1.35.1): rStats.js stops on options that do not apply to the fit (mode and rescale but for ordinal fits, multLevs and multName but for multivariate responses, counterfactuals of ordinal or multivariate fits or with nuisance, nesting or regrid) and on a nuisance factor that the formula or by names; emmeans ignores or combines them. rStats.js takes regrid \"identity\", which emmeans 2.0.4 refuses."
+        "ja": "- **適用されない emmeans と emmip のオプション** (`emmeans`、`emmipData`; 1.35.1): rStats.js は、当てはめに適用されないオプション (順序の当てはめ以外での mode と rescale、多変量の応答以外での multLevs と multName、順序または多変量の当てはめ、あるいは nuisance、nesting、regrid を伴う counterfactuals) と、式または by が挙げる nuisance 因子で停止します。emmeans はそれらを無視するか組み合わせます。rStats.js は regrid \"identity\" を受け付けますが、emmeans 2.0.4 は拒否します。"
       },
       "functions": [
         "emmeans",
@@ -388,7 +388,7 @@
       "version": "1.35.1",
       "text": {
         "en": "- **Counterfactual means of an lmer fit** (`emmeans` with counterfactuals, 1.35.1): emmeans stops (\"argument \\\"options\\\" is missing, with no default\"); rStats.js gives them.",
-        "ja": "- (未訳) **Counterfactual means of an lmer fit** (`emmeans` with counterfactuals, 1.35.1): emmeans stops (\"argument \\\"options\\\" is missing, with no default\"); rStats.js gives them."
+        "ja": "- **lmer の当てはめの反事実の平均** (counterfactuals を指定する `emmeans`, 1.35.1): emmeans は停止します (\"argument \\\"options\\\" is missing, with no default\")。rStats.js は返します。"
       },
       "functions": [
         "emmeans"
@@ -436,7 +436,7 @@
       "version": "1.35.1",
       "text": {
         "en": "- **A covariate kept as a factor that is nested in the other factors** (`emmeans` with covKeep, 1.35.1): emmeans detects that x is nested in A:B (each value in one cell) and averages over each cell's own values; rStats.js averages over all values (3.1946 against 3.1453).",
-        "ja": "- (未訳) **A covariate kept as a factor that is nested in the other factors** (`emmeans` with covKeep, 1.35.1): emmeans detects that x is nested in A:B (each value in one cell) and averages over each cell's own values; rStats.js averages over all values (3.1946 against 3.1453)."
+        "ja": "- **ほかの因子の中に入れ子になった因子として保持された共変量** (covKeep を指定する `emmeans`, 1.35.1): emmeans は x が A:B に入れ子になっている (各値が 1 つのセルにある) ことを検出し、各セル自身の値で平均します。rStats.js はすべての値で平均します (3.1453 に対して 3.1946)。"
       },
       "functions": [
         "emmeans"

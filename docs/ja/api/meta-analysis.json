@@ -7,8 +7,7 @@
   "ConfintRmaMvOptions.level#summary": {
     "hash": "967773e3c4bc",
     "en": "Confidence level in percent (default: the fit's); as metafor, a value in (0.5, 1) is a proportion and one in (0, 0.5] an alpha.",
-    "ja": "百分率で表した信頼水準です (既定は当てはめのもの)。",
-    "stale": true
+    "ja": "百分率で表した信頼水準です (既定は当てはめのもの)。metafor と同じく、(0.5, 1) の値は割合、(0, 0.5] の値は alpha として扱います。"
   },
   "ConfintRmaMvResult#summary": {
     "hash": "0d55f0c200fd",
@@ -38,8 +37,7 @@
   "ConfintRmaOptions.level#summary": {
     "hash": "967773e3c4bc",
     "en": "Confidence level in percent (default: the fit's); as metafor, a value in (0.5, 1) is a proportion and one in (0, 0.5] an alpha.",
-    "ja": "百分率で表した信頼水準です (既定は当てはめのもの)。",
-    "stale": true
+    "ja": "百分率で表した信頼水準です (既定は当てはめのもの)。metafor と同じく、(0.5, 1) の値は割合、(0, 0.5] の値は alpha として扱います。"
   },
   "ConfintRmaOptions.type#summary": {
     "hash": "f15d0ca657de",
@@ -794,8 +792,7 @@
   "NetcombResult.Comb.common#summary": {
     "hash": "16a6a8ca32f2",
     "en": "The common-effect estimate of each treatment, the sum of its components (NaN when one of them is not identified).",
-    "ja": "各治療の共通効果推定値です。その成分の和です。",
-    "stale": true
+    "ja": "各治療の共通効果推定値です。その成分の和です (成分のどれかが識別されないときは NaN)。"
   },
   "NetcombResult.Comb.random#summary": {
     "hash": "1876eb360e4a",
@@ -805,8 +802,7 @@
   "NetcombResult.Comp.common#summary": {
     "hash": "dc67c42ee9ac",
     "en": "The common-effect estimate of each component (NaN for a component the comparisons do not identify, as netmeta's NA).",
-    "ja": "各成分の共通効果推定値です。",
-    "stale": true
+    "ja": "各成分の共通効果推定値です (比較で識別されない成分は、netmeta の NA と同じく NaN)。"
   },
   "NetcombResult.Comp.random#summary": {
     "hash": "bf12a9bebd72",
@@ -881,8 +877,7 @@
   "NetmetaResult.Q.heterogeneity#summary": {
     "hash": "e264afaff9df",
     "en": "Q within designs (NaN for a network of one design, as netmeta's NA; so are the next three).",
-    "ja": "デザイン内の Q です。",
-    "stale": true
+    "ja": "デザイン内の Q です (1 つのデザインだけのネットワークでは、netmeta の NA と同じく NaN。次の 3 つも同じ)。"
   },
   "NetmetaResult.Q.inconsistency#summary": {
     "hash": "6d10f6399dd7",
@@ -1142,8 +1137,7 @@
   "PredictRmaMvOptions.level#summary": {
     "hash": "967773e3c4bc",
     "en": "Confidence level in percent (default: the fit's); as metafor, a value in (0.5, 1) is a proportion and one in (0, 0.5] an alpha.",
-    "ja": "百分率で表した信頼水準です (既定は当てはめのもの)。",
-    "stale": true
+    "ja": "百分率で表した信頼水準です (既定は当てはめのもの)。metafor と同じく、(0.5, 1) の値は割合、(0, 0.5] の値は alpha として扱います。"
   },
   "PredictRmaMvOptions.newmods#summary": {
     "hash": "84922d7fc69b",
@@ -1168,8 +1162,7 @@
   "PredictRmaOptions.level#summary": {
     "hash": "967773e3c4bc",
     "en": "Confidence level in percent (default: the fit's); as metafor, a value in (0.5, 1) is a proportion and one in (0, 0.5] an alpha.",
-    "ja": "百分率で表した信頼水準です (既定は当てはめのもの)。",
-    "stale": true
+    "ja": "百分率で表した信頼水準です (既定は当てはめのもの)。metafor と同じく、(0.5, 1) の値は割合、(0, 0.5] の値は alpha として扱います。"
   },
   "PredictRmaOptions.newmods#summary": {
     "hash": "84a75b74624b",
@@ -1289,8 +1282,7 @@
   "RegtestOptions.level#summary": {
     "hash": "904cb6df22e2",
     "en": "Confidence level in percent (default 95); as metafor, a value in (0.5, 1) is a proportion and one in (0, 0.5] an alpha.",
-    "ja": "百分率で表した信頼水準です (既定 95)。",
-    "stale": true
+    "ja": "百分率で表した信頼水準です (既定 95)。metafor と同じく、(0.5, 1) の値は割合、(0, 0.5] の値は alpha として扱います。"
   },
   "RegtestOptions.model#summary": {
     "hash": "c427e11beacc",
@@ -1455,8 +1447,7 @@
   "RmaGlmmOptions.coding#summary": {
     "hash": "fa3a094c30a3",
     "en": "The coding of the group in the random part of UM.FS and UM.RS: 1/2 (default: +-1/2), 1 or 0 (other values are an error, as metafor).",
-    "ja": "UM.FS と UM.RS の変量部分での群の符号化です: 1/2 (既定は ±1/2)、1 または 0。",
-    "stale": true
+    "ja": "UM.FS と UM.RS の変量部分での群の符号化です: 1/2 (既定は ±1/2)、1 または 0 (それ以外の値は、metafor と同じくエラー)。"
   },
   "RmaGlmmOptions.cor#summary": {
     "hash": "ac69527d3d24",
@@ -1481,14 +1472,12 @@
   "RmaGlmmOptions.intercept#summary": {
     "hash": "0f261038e2e9",
     "en": "Whether the model has an intercept (default true; without moderators it has one whatever this says, as metafor).",
-    "ja": "モデルに切片を含めるかどうかです (既定 true)。",
-    "stale": true
+    "ja": "モデルに切片を含めるかどうかです (既定 true。モデレーターがなければ、この指定にかかわらず切片があります。metafor と同じ)。"
   },
   "RmaGlmmOptions.level#summary": {
     "hash": "904cb6df22e2",
     "en": "Confidence level in percent (default 95); as metafor, a value in (0.5, 1) is a proportion and one in (0, 0.5] an alpha.",
-    "ja": "百分率で表した信頼水準です (既定 95)。",
-    "stale": true
+    "ja": "百分率で表した信頼水準です (既定 95)。metafor と同じく、(0.5, 1) の値は割合、(0, 0.5] の値は alpha として扱います。"
   },
   "RmaGlmmOptions.measure#summary": {
     "hash": "3e9df8f0c664",
@@ -2108,8 +2097,7 @@
   "RmaMvOptions.dfs#summary": {
     "hash": "ecb38db70997",
     "en": "Degrees of freedom of the t tests: \"residual\" (k - p, default), \"contain\", or one number per coefficient (a single number is used for every coefficient, as metafor).",
-    "ja": "t 検定の自由度です: \"residual\" (k - p、既定)、\"contain\"、または係数ごとの数値。",
-    "stale": true
+    "ja": "t 検定の自由度です: \"residual\" (k - p、既定)、\"contain\"、または係数ごとの数値 (1 つの数値は、metafor と同じく、すべての係数に使われます)。"
   },
   "RmaMvOptions.dist#summary": {
     "hash": "d63c1918aeb2",
@@ -2124,14 +2112,12 @@
   "RmaMvOptions.intercept#summary": {
     "hash": "a8a0377e1d5f",
     "en": "Add an intercept to the moderators given as numbers (default true; a formula decides for itself; without moderators the intercept is fitted, as metafor).",
-    "ja": "数値で与えたモデレーターに切片を加えます (既定 true。式の場合は式が決めます)。",
-    "stale": true
+    "ja": "数値で与えたモデレーターに切片を加えます (既定 true。式の場合は式が決めます。モデレーターがなければ、metafor と同じく切片を当てはめます)。"
   },
   "RmaMvOptions.level#summary": {
     "hash": "904cb6df22e2",
     "en": "Confidence level in percent (default 95); as metafor, a value in (0.5, 1) is a proportion and one in (0, 0.5] an alpha.",
-    "ja": "百分率で表した信頼水準です (既定 95)。",
-    "stale": true
+    "ja": "百分率で表した信頼水準です (既定 95)。metafor と同じく、(0.5, 1) の値は割合、(0, 0.5] の値は alpha として扱います。"
   },
   "RmaMvOptions.method#summary": {
     "hash": "d234681deaae",
@@ -2456,14 +2442,12 @@
   "RmaOptions.intercept#summary": {
     "hash": "0f261038e2e9",
     "en": "Whether the model has an intercept (default true; without moderators it has one whatever this says, as metafor).",
-    "ja": "モデルに切片を含めるかどうかです (既定 true)。",
-    "stale": true
+    "ja": "モデルに切片を含めるかどうかです (既定 true。モデレーターがなければ、この指定にかかわらず切片があります。metafor と同じ)。"
   },
   "RmaOptions.level#summary": {
     "hash": "904cb6df22e2",
     "en": "Confidence level in percent (default 95); as metafor, a value in (0.5, 1) is a proportion and one in (0, 0.5] an alpha.",
-    "ja": "百分率で表した信頼水準です (既定 95)。",
-    "stale": true
+    "ja": "百分率で表した信頼水準です (既定 95)。metafor と同じく、(0.5, 1) の値は割合、(0, 0.5] の値は alpha として扱います。"
   },
   "RmaOptions.method#summary": {
     "hash": "34746b1bf052",
@@ -2678,8 +2662,7 @@
   "RmaTableOptions.level#summary": {
     "hash": "904cb6df22e2",
     "en": "Confidence level in percent (default 95); as metafor, a value in (0.5, 1) is a proportion and one in (0, 0.5] an alpha.",
-    "ja": "百分率で表した信頼水準です (既定 95)。",
-    "stale": true
+    "ja": "百分率で表した信頼水準です (既定 95)。metafor と同じく、(0.5, 1) の値は割合、(0, 0.5] の値は alpha として扱います。"
   },
   "RmaTableOptions.n1i#summary": {
     "hash": "bc33cbb9ae34",
@@ -3244,8 +3227,7 @@
   "netleague#summary": {
     "hash": "0696c4c5f467",
     "en": "The league table (netmeta's `netleague()`): the diagonal the treatments, the lower triangle [i][j] the network\nestimate of the column treatment against the row treatment (TE[j][i]) with its interval, the upper triangle the direct\nestimates (TE[i][j]; \".\" where there is none); \"est (lower to upper)\" by default (netmeta's defaults are \"[\", \"; \" and\n4 digits), the estimate with `digits` decimals (default 2) and the bounds as netmeta prints them: rounded to `digits` and formatted as R's format() does\na vector, one for the lower bounds and one for the upper bounds of the network estimates (all pairs, both ways, the\ndiagonal 0) and of the direct ones (all pairs, both ways, NA on the diagonal and where there is no direct evidence):\ncommon decimals with trailing zeros dropped, a common width, scientific notation where it is narrower (1e+08).\nEquivalent to `netmeta::netleague()` in R.",
-    "ja": "リーグテーブルです (netmeta の `netleague()`): 対角には治療名、下三角 [i][j] には列の治療と行の治療のネットワーク推定値 (TE[j][i]) とその区間、上三角には直接推定値 (TE[i][j]。存在しない場合は \".\") を表示します。\"est (lower to upper)\" の形式で `digits` 桁を表示し、テーブルの幅が共通になるよう境界をそろえます。\nR の `netmeta::netleague()` と同等です。",
-    "stale": true
+    "ja": "リーグテーブルです (netmeta の `netleague()`): 対角には治療名、下三角 [i][j] には列の治療と行の治療のネットワーク推定値 (TE[j][i]) とその区間、上三角には直接推定値 (TE[i][j]。存在しない場合は \".\") を表示します。既定は \"est (lower to upper)\" の形式で (netmeta の既定は \"[\"、\"; \"、4 桁)、推定値は `digits` 桁の小数 (既定 2) で表し、境界は netmeta が表示するとおりにします: `digits` に丸め、R の format() がベクトルに対して行うように整形します。これを、ネットワーク推定値 (すべての対、両方向、対角は 0) と直接推定値 (すべての対、両方向、対角と直接のエビデンスがないところは NA) のそれぞれについて、下限に 1 つ、上限に 1 つ行います: 共通の小数桁数にして末尾の 0 は落とし、共通の幅にし、その方が狭いときは科学表記 (1e+08) にします。\nR の `netmeta::netleague()` と同等です。"
   },
   "netmeasures#summary": {
     "hash": "637de985ace7",
@@ -3280,8 +3262,7 @@
   "netsplit#summary": {
     "hash": "eb696d2eb921",
     "en": "Direct and indirect evidence for each comparison (netmeta's `netsplit()`, back-calculation): the direct estimate (the\ninverse-variance pooling of the comparison's contrasts), the indirect one from the network estimate and the direct\none, their difference, and the direct evidence proportion v_network / v_direct. The comparisons are the pairs of\ntreatments in treatment order, \"first:second\", except that a pair with the reference group (the first treatment\nwhen the fit has none) is written \"other:reference\", as netmeta.\nEquivalent to `netmeta::netsplit()` in R.",
-    "ja": "各比較の直接エビデンスと間接エビデンスです (netmeta の `netsplit()`、back-calculation): 直接推定値 (その比較の対比を逆分散で統合)、ネットワーク推定値と直接推定値から得られる間接推定値、その差、および直接エビデンス割合 v_network / v_direct を求めます。\nR の `netmeta::netsplit()` と同等です。",
-    "stale": true
+    "ja": "各比較の直接エビデンスと間接エビデンスです (netmeta の `netsplit()`、back-calculation): 直接推定値 (その比較の対比を逆分散で統合)、ネットワーク推定値と直接推定値から得られる間接推定値、その差、および直接エビデンス割合 v_network / v_direct を求めます。比較は治療の順に並べた治療の対 \"first:second\" ですが、参照群 (当てはめにないときは最初の治療) との対は、netmeta と同じく \"other:reference\" と書きます。\nR の `netmeta::netsplit()` と同等です。"
   },
   "pWeightedChisq#summary": {
     "hash": "82feb07b4414",
@@ -3291,8 +3272,7 @@
   "pairwise#summary": {
     "hash": "a269ddcf119b",
     "en": "Contrasts from arm-level data (netmeta's `pairwise()`): every pair of arms of each study (treat1 the earlier arm),\nthe studies in the order of their sorted labels. A contrast without a finite estimate is NaN, and so is a standard\nerror of 0 or infinite (as netmeta's NA).\nBinary outcomes (`event`, `n`; sm \"RR\" by default, as netmeta, \"OR\" or \"RD\"): all arms of a study get `incr` (0.5;\nat least 0) when any arm has 0 or n events (log 74); continuous (`mean`, `sd`, `n`; sm \"MD\").\nEquivalent to `netmeta::pairwise()` in R.",
-    "ja": "アーム単位のデータから対比を作成します (netmeta の `pairwise()`): 各研究のアームのすべてのペアを作ります (treat1 は先に指定されたアーム)。二値アウトカム (`event`、`n`。sm は \"OR\"、\"RR\"、または \"RD\") では、いずれかのアームでイベント数が 0 または n の場合、研究のすべてのアームに 0.5 を加えます (log 74)。連続アウトカム (`mean`、`sd`、`n`) では sm は \"MD\" です。\nR の `netmeta::pairwise()` と同等です。",
-    "stale": true
+    "ja": "アーム単位のデータから対比を作成します (netmeta の `pairwise()`): 各研究のアームのすべての対を作ります (treat1 は先のアーム)。研究はラベルを整列した順に並べます。有限の推定値のない対比は NaN で、標準誤差が 0 または無限大の場合も NaN です (netmeta の NA と同じ)。\n二値アウトカム (`event`、`n`。sm は netmeta と同じく既定が \"RR\"、または \"OR\"、\"RD\") では、いずれかのアームでイベント数が 0 または n の場合、研究のすべてのアームに `incr` (0.5。0 以上) を加えます (log 74)。連続アウトカム (`mean`、`sd`、`n`) では sm は \"MD\" です。\nR の `netmeta::pairwise()` と同等です。"
   },
   "pairwise.TE#summary": {
     "hash": "819fa6fcd871",
@@ -3377,8 +3357,7 @@
   "predictRmaMv#summary": {
     "hash": "22e2670e531c",
     "en": "Predicted values of an {@link rmaMv} fit with confidence and prediction intervals. Equivalent to `metafor::predict.rma()` in R.\nWithout `newmods` a model with moderators gives its fitted values (one per row used; the inner levels are then\nignored, with metafor's warning, and an inner term with several tau^2 gives no prediction interval), and an\nintercept-only model one prediction per given inner level.\nThe prediction intervals add the sum of the sigma^2 components and the tau^2 (gamma^2) of the given inner levels (or\nof the only one: CAR and the spatial structures); a GEN term's variance depends on its columns, and its fits have no\nprediction interval (NaN; R gives none).",
-    "ja": "{@link rmaMv} の当てはめの予測値を、信頼区間と予測区間とともに返します。R の `metafor::predict.rma()` と同等です。\n予測区間には、sigma^2 成分の和と、与えた内側の水準 (または唯一の水準: CAR と空間構造) の tau^2 (gamma^2) を\n加えます。GEN の項の分散は列の値によるので、その当てはめには予測区間がありません (NaN。R も返しません)。",
-    "stale": true
+    "ja": "{@link rmaMv} の当てはめの予測値を、信頼区間と予測区間とともに返します。R の `metafor::predict.rma()` と同等です。\n`newmods` がない場合、モデレーターのあるモデルは当てはめ値 (使った行ごとに 1 つ) を返し (このとき内側の水準は metafor の警告とともに無視され、tau^2 が複数ある内側の項には予測区間がありません)、切片だけのモデルは与えた内側の水準ごとに 1 つの予測を返します。\n予測区間には、sigma^2 成分の和と、与えた内側の水準 (または唯一の水準: CAR と空間構造) の tau^2 (gamma^2) を加えます。GEN の項の分散は列の値によるので、その当てはめには予測区間がありません (NaN。R も返しません)。"
   },
   "predictRmaMv.ci.lb#summary": {
     "hash": "7e8bde5ca266",

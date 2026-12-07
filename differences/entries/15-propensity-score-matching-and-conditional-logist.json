@@ -458,7 +458,7 @@
       "version": "1.35.1",
       "text": {
         "en": "- **Covariates near 1e±300 or of 1e8 plus differences of 1e-5 in the propensity models** (`weightit`, `match`, `balTab`; 1.35.1): R's fits lose the covariate (cross products out of range, lost digits: scores of 0.5 or the treated share, or a few digits off); rStats.js rescales each column exactly (as D0719).",
-        "ja": "- (未訳) **Covariates near 1e±300 or of 1e8 plus differences of 1e-5 in the propensity models** (`weightit`, `match`, `balTab`; 1.35.1): R's fits lose the covariate (cross products out of range, lost digits: scores of 0.5 or the treated share, or a few digits off); rStats.js rescales each column exactly (as D0719)."
+        "ja": "- **傾向スコアモデルでの 1e±300 付近、または 1e8 に 1e-5 の差を加えた共変量** (`weightit`、`match`、`balTab`; 1.35.1): R の当てはめは共変量を失います (交差積が範囲外、桁落ち: スコアが 0.5 または処置群の割合になる、または数桁ずれる)。rStats.js は各列を厳密に再スケーリングします (D0719 と同じ)。"
       },
       "functions": [
         "balTab",
@@ -659,7 +659,7 @@
       "version": "1.35.1",
       "text": {
         "en": "- **clogit with a covariate constant but for rounding, or on a scale of 1e±200** (`clogit`, 1.35.1): R stops (the exact likelihood: \"NA/NaN/Inf in foreign function call\"; the approximate one's Wald test overflows: \"infinite argument in coxph.wtest\"); rStats.js gives the fit, a constant covariate aliased (NaN) as in R's approximate likelihood.",
-        "ja": "- (未訳) **clogit with a covariate constant but for rounding, or on a scale of 1e±200** (`clogit`, 1.35.1): R stops (the exact likelihood: \"NA/NaN/Inf in foreign function call\"; the approximate one's Wald test overflows: \"infinite argument in coxph.wtest\"); rStats.js gives the fit, a constant covariate aliased (NaN) as in R's approximate likelihood."
+        "ja": "- **丸めを除いて定数の共変量、または 1e±200 の尺度での clogit** (`clogit`, 1.35.1): R は停止します (厳密な尤度では \"NA/NaN/Inf in foreign function call\"、近似の尤度の Wald 検定はオーバーフロー: \"infinite argument in coxph.wtest\")。rStats.js は当てはめを返し、定数の共変量は R の近似尤度と同じく別名 (NaN) になります。"
       },
       "functions": [
         "clogit"

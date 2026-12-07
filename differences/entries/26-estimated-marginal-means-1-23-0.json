@@ -1048,7 +1048,7 @@
       "version": "1.35.1",
       "text": {
         "en": "- **emmeans with a covariate at 1e±300** (1.35.1): R's lm, glm and emmeans lose digits (as D0121, D0122, D0839); rStats.js's means and standard errors are its own with the covariate in ordinary units, scaled back.",
-        "ja": "- (未訳) **emmeans with a covariate at 1e±300** (1.35.1): R's lm, glm and emmeans lose digits (as D0121, D0122, D0839); rStats.js's means and standard errors are its own with the covariate in ordinary units, scaled back."
+        "ja": "- **共変量が 1e±300 の emmeans** (1.35.1): R の lm、glm、emmeans は桁を失います (D0121、D0122、D0839 と同じ)。rStats.js の平均と標準誤差は、共変量を通常の単位にした自前のもので、元に戻したものです。"
       },
       "functions": [],
       "rFunctions": [],
@@ -1095,7 +1095,7 @@
       "version": "1.35.1",
       "text": {
         "en": "- **emmeans with a covariate at 1e8 + x** (1.35.1; a limitation): the grid's covariance is held as an explicit matrix whose entries are 1e16 times the variances of the means, so l'Vl cancels and the standard errors keep only a few digits (in R too, whose lm and glm lose digits there, D0121, D0122, D0839), and rows whose covariate is nearly aliased with the intercept (a relative spread of 2e-8) are not estimable in rStats.js's check.",
-        "ja": "- (未訳) **emmeans with a covariate at 1e8 + x** (1.35.1; a limitation): the grid's covariance is held as an explicit matrix whose entries are 1e16 times the variances of the means, so l'Vl cancels and the standard errors keep only a few digits (in R too, whose lm and glm lose digits there, D0121, D0122, D0839), and rows whose covariate is nearly aliased with the intercept (a relative spread of 2e-8) are not estimable in rStats.js's check."
+        "ja": "- **共変量が 1e8 + x の emmeans** (1.35.1; 制限事項): グリッドの共分散は、成分が平均の分散の 1e16 倍の明示的な行列で保持されるので、l'Vl が桁落ちし、標準誤差は数桁しか保てません (R でも同じで、その lm と glm はそこで桁を失います。D0121、D0122、D0839)。共変量が切片とほぼ別名になる行 (相対的な広がり 2e-8) は、rStats.js の検査では推定できません。"
       },
       "functions": [],
       "rFunctions": [],
@@ -1142,7 +1142,7 @@
       "version": "1.35.1",
       "text": {
         "en": "- **emmeans of a multivariate lm with fewer residual degrees of freedom than responses** (1.35.1): rStats.js's multivariate fit is manova's, which needs residuals of full rank; R's lm(cbind()) gives the grid.",
-        "ja": "- (未訳) **emmeans of a multivariate lm with fewer residual degrees of freedom than responses** (1.35.1): rStats.js's multivariate fit is manova's, which needs residuals of full rank; R's lm(cbind()) gives the grid."
+        "ja": "- **応答の数より残差の自由度が少ない多変量 lm の emmeans** (1.35.1): rStats.js の多変量の当てはめは manova のもので、フルランクの残差が必要です。R の lm(cbind()) はグリッドを返します。"
       },
       "functions": [],
       "rFunctions": [],
@@ -1186,7 +1186,7 @@
       "version": "1.35.1",
       "text": {
         "en": "- **joint tests by a factor of a fit with an empty cell and a covariate at 1e300** (`jointTests`, 1.35.1): emmeans' joint_tests(by = \"B\") stops (\"factor level [2] is duplicated\"); rStats.js gives the table.",
-        "ja": "- (未訳) **joint tests by a factor of a fit with an empty cell and a covariate at 1e300** (`jointTests`, 1.35.1): emmeans' joint_tests(by = \"B\") stops (\"factor level [2] is duplicated\"); rStats.js gives the table."
+        "ja": "- **空のセルがあり共変量が 1e300 の当てはめの因子ごとの同時検定** (`jointTests`, 1.35.1): emmeans の joint_tests(by = \"B\") は停止します (\"factor level [2] is duplicated\")。rStats.js は表を返します。"
       },
       "functions": [
         "jointTests"
@@ -1234,7 +1234,7 @@
       "version": "1.35.1",
       "text": {
         "en": "- **joint tests with by where the empty cells nest a factor in the by variable** (`jointTests`, 1.35.1): rStats.js stops (\"'by' is not supported with nested factors\"); R gives the table.",
-        "ja": "- (未訳) **joint tests with by where the empty cells nest a factor in the by variable** (`jointTests`, 1.35.1): rStats.js stops (\"'by' is not supported with nested factors\"); R gives the table."
+        "ja": "- **空のセルによって by 変数の中に因子が入れ子になる場合の by つきの同時検定** (`jointTests`, 1.35.1): rStats.js は停止します (\"'by' is not supported with nested factors\")。R は表を返します。"
       },
       "functions": [
         "jointTests"
@@ -1281,7 +1281,7 @@
       "version": "1.35.1",
       "text": {
         "en": "- **Counterfactual means of a fit with non-estimable combinations** (1.35.1): R gives NA for every mean and contrast of the grid (the regrid of a grid with an NA row, as D1040), with asymptotic columns; rStats.js gives the estimable ones.",
-        "ja": "- (未訳) **Counterfactual means of a fit with non-estimable combinations** (1.35.1): R gives NA for every mean and contrast of the grid (the regrid of a grid with an NA row, as D1040), with asymptotic columns; rStats.js gives the estimable ones."
+        "ja": "- **推定できない組み合わせがある当てはめの反事実の平均** (1.35.1): R はグリッドのすべての平均と対比に NA を返し (NA の行があるグリッドの regrid。D1040 と同じ)、漸近の列があります。rStats.js は推定可能なものを返します。"
       },
       "functions": [],
       "rFunctions": [],

@@ -323,7 +323,7 @@
 
 | 番号 | 判定 | パッケージ | 報告 | 本文 |
 |---|---|---|---|---|
-| D1121 | 疑い | base-r |  | (未訳) pbirthday with a non-integer number of classes and more people than classes (pbirthday, 1.35.1): R's … |
+| D1121 | 疑い | base-r |  | クラス数が整数でなく、人数がクラス数より多いときの pbirthday (pbirthday, 1.35.1): R の積 1 − Π(1 − i/c) は負の因子を通って Inf になります … |
 | D0061 | 確定 | base-r | R043 | fisher.test (2 x 2) と mantelhaen.test(exact = TRUE) の条件付き最尤推定値と信頼限界 — psi の [0, 1] か 1/psi の [eps, 1] … |
 | D0068 | 確定 | epiR | R016 | epiR のオッズ比のスコア区間 (epi.2by2 の OR.strata.score) — 推定値の 1.1 倍 (または 1/1.1 倍) から 0.1% 刻みで進むので、大きな表では区間がちょうど … |
 | D0071 | 確定 | Exact | R017 | Exact の両側 "square" の Boschloo 検定 — 棄却域を Barnard の凸性で補うが、両側の統計量はこの性質を持たない。20/60 対 9/25 では Fisher の p 値が 1 の表 … |
@@ -355,11 +355,11 @@
 | D1082 | 疑い | TOSTER | R067 | bootTTOST (TOSTER の boot_t_TOST、1.35.0) は、各再標本をそれ自身の標準誤差でスチューデント化します (Efron and Tibshirani 1993 のアルゴリズム … |
 | D1087 | 確定 | mcr |  | 傾きが数千の大きさの "TS" の mcreg: mcr の既定の準線形のアルゴリズム (methodlarge = TRUE) は、2 点間の傾きの中央値を外すことがあります。20 点で y を 1000 … |
 | D1069 | 疑い | mcr |  | 点の少ない "PaBaLarge" の mcreg (1.35.0): Passing-Bablok の順位区間が定義されない所で、mcr の階級版は数え上げの外を読み、意味のない限界を返します (4 点で、傾き … |
-| D1317 | 疑い | TOSTER |  | (未訳) Paired summary statistics with n1 ≠ n2 (the TOSTER-style tests, 1.35.1): TOSTER's t test uses the … |
-| D1263 | 疑い | geepack |  | (未訳) geeglm with scaleFix true (geeglm, 1.35.1): geepack's scale.fix = TRUE holds the scale at the starting … |
-| D1274 | 疑い | glmnet |  | (未訳) glmnet with coefficient limits of 0, and cv.glmnet on short fold paths (glmnet, cvGlmnet; 1.35.1): with … |
-| D1296 | 疑い |  |  | (未訳) rq's rho with weights (rq, 1.35.1): R reports the unweighted sum of the check losses at its solution … |
-| D1093 | 疑い | lmerTest |  | (未訳) lmerTest's contest with a rank-deficient L and a right-hand side not 0 (lmerContest, 1.35.1): lmerTest … |
+| D1317 | 疑い | TOSTER |  | n1 ≠ n2 の対応のある要約統計量 (TOSTER 方式の検定, 1.35.1): TOSTER の t 検定は小さいほうの n を使います ("Unequal number of pairs; using … |
+| D1263 | 疑い | geepack |  | scaleFix が true のときの geeglm (geeglm, 1.35.1): geepack の scale.fix = TRUE は、そのヘルプページに反して、scale.value … |
+| D1274 | 疑い | glmnet |  | 係数の上下限が 0 の glmnet と、短い分割パスでの cv.glmnet (glmnet、cvGlmnet; 1.35.1): ある列の限界がちょうど 0 のとき、R はパスを fdev で終えず (fdev … |
+| D1296 | 疑い |  |  | 重み付きの rq の rho (rq, 1.35.1): R は、最小化している重み付きの目的関数ではなく、解でのチェック損失の重みなしの和を報告します (ヘルプ: "the value(s) of objective … |
+| D1093 | 疑い | lmerTest |  | ランク落ちの L と 0 でない右辺での lmerTest の contest (lmerContest, 1.35.1): lmerTest は回転した推定値 P'Lβ を P'rhs … |
 | D0574 | 疑い |  | R011 | 3 次 Hermite スプラインの 3 階微分 (splinefunH と、method: "monoH.FC" の splinefun で deriv = 3): rStats.js は数学的に正しい値、幅 h … |
 | D0631 | 確定 | survival |  | id のある区切りの時刻と survival 3.8-12 より前の版: 計数過程データで id を指定したとき、同じ被験者の次の行が始まる時刻で終わる行は、打ち切りでも曲線の時刻でもありません。survival … |
 | D0644 | 疑い | cmprsk |  | cengroup のある crr の分散 (1.35.0。それまでは cengroup を拒否): cmprsk は打ち切りの群の項で、微分するリスク集合の平均にその群自身の失敗だけを数えます (群の q を、時点 u … |
@@ -370,15 +370,15 @@
 | D1076 | 疑い | powerSurvEpi |  | パイロットデータの powerCT と ssizeCT (1.35.0): powerSurvEpi は対照群の最初の時間の lambda で、その時間の打ち切りを失敗として数えます ((d_1 + c_1) / … |
 | D1051 | 疑い | lme4 |  | 分散パラメータのある family のブートストラップの標準偏差 (method: "boot" の confintGlmer、1.35.0): lme4 の confint(method = "boot") … |
 | D1053 | 疑い | lme4 |  | 二項分布の cbind() の応答で newdata を与えた simulate (simulateGlmer、1.35.0): lme4 は試行回数を newdata ではなく当てはめから取ります (当てはめの 56 … |
-| D1105 | 疑い | lme4 |  | (未訳) simulate and bootMer with re.form keeping the first of two random terms (simulateLmer, bootMerLmer … |
-| D1328 | 疑い | PMCMRplus |  | (未訳) The permutation p-value of the first dose in the step-down trend tests (1.35.1): PMCMRplus takes min(1 … |
-| D1208 | 疑い | base-r |  | (未訳) manova of a response constant within groups on an offset of 1e8 (manova, 1.35.1): R's decision of the … |
-| D1209 | 疑い |  |  | (未訳) lda with a declared level that is empty and a prior for every level (lda, 1.35.1): R keeps the other … |
-| D1198 | 疑い | base-r |  | (未訳) cutree with several k and h also given (cutree, 1.35.1): R's help says k overrides h, but R names the … |
-| D1199 | 疑い | base-r | R068 | (未訳) kmeans with algorithm "MacQueen" where squared distances overflow (kmeans, 1.35.1): with ties, an … |
-| D1233 | 疑い |  |  | (未訳) The cross-correlation of one observation (ccf, acf; 1.35.1): NaN (0/0) in rStats.js; R leaves the cross … |
-| D1211 | 疑い | ca |  | (未訳) ca with nd in [0, 1) and caCoord of one dimension (ca, caCoord; 1.35.1): R's ca keeps one dimension (its … |
-| D1190 | 疑い | qcc |  | (未訳) OC curves of attribute charts with a lower limit that is not an integer (ocCurves, 1.35.1): qcc's beta … |
+| D1105 | 疑い | lme4 |  | 2 つの変量項のうち最初を残す re.form での simulate と bootMer (simulateLmer、bootMerLmer; 1.35.1): re.form が ~ (1 — S) の y ~ A … |
+| D1328 | 疑い | PMCMRplus |  | 段階的減少の傾向検定での最初の用量の置換 p 値 (1.35.1): PMCMRplus は対立仮説にかかわらず min(1, 2 P(Z ≥ z)) をとり、負の統計量ではすべて 1 になります。rStats.js … |
+| D1208 | 疑い | base-r |  | オフセット 1e8 で群内で定数の応答の manova (manova, 1.35.1): R の残差のランクの判定は丸めの範囲にあり (1e8 では 35 回の判定のうち 3 … |
+| D1209 | 疑い |  |  | 空の宣言された水準があり、すべての水準に事前確率を与える lda (lda, 1.35.1): R はほかの水準の事前確率を再正規化せずに保ち (0.3、0.2)、判別次元を 1 つ多く当てはめます (2 … |
+| D1198 | 疑い | base-r |  | h も与えた複数の k での cutree (cutree, 1.35.1): R のヘルプには k が h より優先されるとありますが、R は列を h で名づけ、その数が異なると停止します ("length of … |
+| D1199 | 疑い | base-r | R068 | 平方距離がオーバーフローするときの algorithm が "MacQueen" の kmeans (kmeans, 1.35.1): 同順位、外れ値、1e294 付近の値があると R のメモリが壊れます (後の … |
+| D1233 | 疑い |  |  | 観測が 1 つのときの相互相関 (ccf、acf; 1.35.1): rStats.js では NaN (0/0) です。R は相互の項を正規化せずに残します (ccf(3, 5, lag.max = 0) は … |
+| D1211 | 疑い | ca |  | nd が [0, 1) の ca と 1 次元の caCoord (ca、caCoord; 1.35.1): R の ca は 1 次元を保ち (その 1:nd は c(1, 0) または … |
+| D1190 | 疑い | qcc |  | 整数でない下限を持つ計数値管理図の OC 曲線 (ocCurves, 1.35.1): qcc の beta は、小数の限界での P(X ≤ UCL) − P(X ≤ LCL − 1) なので、floor(LCL) … |
 | D0799 | 確定 |  | R001 | predictHoltWinters の乗法の区間: 季節の係数を巡回的にとります (R は固定の位置から読みます。R Bugzilla 19369)。 |
 | D0800 | 確定 |  | R002 | stl の頑健化の重み: \|R\| の正しい中央値の 6 倍 (R は偶数の長さの一部で違う順序統計量をとります。R Bugzilla 19370)。 |
 | D0801 | 確定 |  | R008, R044 | forecastEts: クラス 3 の減衰傾向の h = 1 と、ANA・MNA の区間の係数の季節の項を、模型の定義どおりにします。 ets の減衰傾向の amse も同じです。 |
@@ -386,39 +386,39 @@
 | D0804 | 確定 | forecast | R006, R007 | ndiffs(test = "pp") は 1 期前の水準を使う Phillips と Perron の統計量 (urca の ur.pp は今期の値を使います)。 ラグの選び方を指定した ocsbTest は … |
 | D0805 | 確定 |  | R009, R040, R041, R042 | croston は最後の観測の後の状態から予測します。四半期の easter(easterMon = true) は各四半期に割り当てます。 holt(initial = "simple") と hw(initial … |
 | D0807 | 確定 | base-r | R014 | 欠損のある meanf: 区間に観測値の数を使います (R は長さを使います)。 |
-| D1248 | 疑い | base-r |  | (未訳) Calendars of the years before 1000 (easter, bizdays; 1.35.1): R's dates of those years do not parse … |
-| D1249 | 疑い | base-r |  | (未訳) cvLm on one observation or on a constant response (cvLm, 1.35.1): of one observation the adjusted R² is … |
-| D1251 | 疑い | base-r |  | (未訳) fourier with h below 1 (fourier, 1.35.1): an error in rStats.js; R's rows n + 1 to n + h count down (h = … |
-| D1252 | 疑い |  |  | (未訳) invBoxCox's bias adjustment where lambda·z + 1 < 0 (invBoxCox, 1.35.1): rStats.js's b (1 + fvar (1 − … |
+| D1248 | 疑い | base-r |  | 1000 年より前の暦 (easter、bizdays; 1.35.1): R のその年の日付は解釈できないので ("character string is not in a standard unambiguous … |
+| D1249 | 疑い | base-r |  | 観測が 1 つ、または定数の応答での cvLm (cvLm, 1.35.1): 観測が 1 つのとき、自由度調整済み R² は rStats.js では NaN (残差の自由度がない)、R では 0 です。R の QR … |
+| D1251 | 疑い | base-r |  | h が 1 未満の fourier (fourier, 1.35.1): rStats.js ではエラーです。R の行 n + 1 から n + h は逆順に数えます (h = 0 では行 n + 1 と n、h = … |
+| D1252 | 疑い |  |  | lambda·z + 1 < 0 での invBoxCox のバイアス調整 (invBoxCox, 1.35.1): rStats.js の b (1 + fvar (1 − lambda) / (2 (lambda … |
 | D0962 | 確定 | meta | R064 | 平均 0 の研究がある sm: "ROM" の metacont と sm: "MLN" の metamean: meta はその研究に TE -Inf・重み 0 を与えますが、k には数えます。Q の自由度と … |
 | D0845 | 確定 | equivalence | R003 | 同等性の検定の mvt は統計量の相関を使います (R の誤りは模倣しません)。delta と side 0 の統計量は (\|Q − θ₀\| − δ)/SE で、 境界の近くでは s_j (Q_j − … |
-| D1096 | 疑い | ordinal |  | (未訳) ordinal's clmm with one scalar random term swaps the loglog and cloglog links (clmm, 1.35.1): at a … |
+| D1096 | 疑い | ordinal |  | スカラーの変量項が 1 つの ordinal の clmm は loglog と cloglog のリンクを入れ替える (clmm, 1.35.1): 標準偏差が 0 付近のとき、リンクが "loglog" の R の … |
 | D0866 | 確定 | coxme | R004 | coxme の疎な近似は既定で R と同じです (sparse: [50, 0.02])。50 水準以上の最初のランダム項で、行の 2 % 以下の 水準どうしの切片の情報行列の要素を 0 とするので、IPL と推定値は … |
-| D1357 | 疑い | base-r |  | (未訳) survSplit's event of a row with a missing time (survSplit, 1.35.1): R's event there is 0 or the row's … |
-| D1360 | 疑い | base-r |  | (未訳) tmerge's cumevent and options (tmerge, 1.35.1): R's cumevent counts the events at or before a subject's … |
+| D1357 | 疑い | base-r |  | 時刻が欠測の行の survSplit の event (survSplit, 1.35.1): R のそこでの event は 0 であるか、同じ呼び出しでも呼び出しごとにその行の status … |
+| D1360 | 疑い | base-r |  | tmerge の cumevent とオプション (tmerge, 1.35.1): R の cumevent は、対象者の開始時点以前の事象を数えますが、そのヘルプページでは破棄されるとあります (event() … |
 | D1064 | 疑い | metafor |  | GEN の 1 列の rma.mv の AIC (rmaMv、1.35.0): rmaMv は推定したパラメータを数えます。metafor は 1 列の GEN の項 (~ 0 + x — outer) で 1 … |
 | D1066 | 疑い | Matrix, metafor |  | rma.mv の R・dist・sparse (rmaMv、1.35.0): R と dist の行列の名前は 1 組です ({ names, values }。metafor … |
 | D0890 | 確定 | pROC | R005 | pROC: 部分 AUC のブートストラップは、各反復に McClish の補正を線形の写像として当てます (R と同じ)。ciAuc の median は pROC の中央の値 (反復の中央値) です … |
 | D1067 | 疑い | pROC |  | roc.test の対応のない Venkatraman の検定 (method: "venkatraman" の rocTest、1.35.0): pROC は症例の割合を (m₁ + m₂)/(N₁ + N₂) … |
 | D1068 | 疑い | pROC |  | 最良の閾値での ci.coords (ciCoords、1.35.0): best.policy = "omit" で pROC は反復の列をずらします (警告 "'drop' argument will be … |
 | D0990 | 確定 | PMCMRplus | R063 | 2 群 (比較 1 つ) の dunnettTest と williamsTest: PMCMRplus は "subscript out of bounds" で失敗します。rStats.js はその 1 … |
-| D1353 | 疑い | pROC |  | (未訳) The power of two ROC curves with the bootstrap (powerRocTest, 1.35.1): pROC draws one bootstrap only … |
+| D1353 | 疑い | pROC |  | ブートストラップを使った 2 つの ROC 曲線の検出力 (powerRocTest, 1.35.1): pROC はブートストラップを 1 回だけ引き (その次の一様乱数は最初の曲線の var … |
 | D0893 | 疑い | base-r | R045 | てこ比が 1 の行 (観測が 1 つの因子の水準): その sigma(i) は rStats.js では s です。R は残差 0 を削除の公式に入れた sqrt(d / (d - 1)) s … |
 | D0898 | 疑い |  | R046 | psmirnov の log.p: rStats.js は正確な確率の対数を返します (0 のところは -Inf)。R は確率が 0 になる q > 0 が 1 つでもあると、 「computation of … |
 | D1003 | 疑い | base-r |  | psmirnov(exact = FALSE, lower.tail = FALSE): R は z = √(m n / (m + n)) q が 2.4 以上で 0 を返します (Kolmogorov の極限は z … |
 | D0904 | 疑い | base-r | R047 | span > 1 の loess: 近傍の半径は、R のヘルプのとおり最大の距離の span^(1/p) 倍です。R は予測変数の数 p によらず sqrt(span) を 使います (p = 2 のときだけ同じ。p … |
 | D0907 | 疑い | base-r | R048 | smooth (tukeySmooth): R は S の段の「変わったか」の印を誤ることがあり、そのときは後の段を飛ばします (3R の段を返す)。また endrule "copy" の複合の種類では、S を … |
 | D0908 | 疑い |  | R049 | na.action = "na.omit" の runmed: R 4.6.2 はずれた値と初期化されていないメモリを返します。rStats.js はヘルプにある結果 (欠測でない値の平滑を、その位置に) を返します。 |
-| D1219 | 疑い | base-r |  | (未訳) smooth's kind "3" on three values (tukeySmooth, 1.35.1): R's Tukey end rule reads beyond the vector … |
-| D1220 | 疑い | base-r |  | (未訳) loess.smooth with evaluation in (0, 1) (loessSmooth, 1.35.1): R returns one x and no y; rStats.js the … |
+| D1219 | 疑い | base-r |  | 3 つの値での smooth の種類 "3" (tukeySmooth, 1.35.1): R の Tukey の端の規則はベクトルの外を読みます (smooth(c(559.78, 18, 12), "3") … |
+| D1220 | 疑い | base-r |  | 評価が (0, 1) の loess.smooth (loessSmooth, 1.35.1): R は x を 1 つ返し y は返しません。rStats.js はその x での当てはめを返します (seq … |
 | D0913 | 疑い | base-r | R050 | 始点で有限でない nlm と nlminb: R は始点を解として返します (nlm は最大の倍精度数を最小値として符号 1、nlminb は目的関数 Inf で convergence 0)。rStats.js … |
 | D0915 | 疑い |  | R051 | ちょうど 2 次の目的関数の nlminb: R は最適点にいるのに "false convergence (8)" と convergence 1 を返します。rStats.js は収束 (convergence … |
 | D0917 | 疑い |  | R052 | constrOptim: 許された最後の外側の反復で判定が成り立てば convergence 0 (R は 7、"Barrier algorithm ran out of iterations")。 長さの違う ci … |
-| D1163 | 疑い |  |  | (未訳) nlminb of an objective of size 1e-20 or below (nlminb, 1.35.1): R's PORT ends at the start after one … |
-| D1164 | 疑い | base-r |  | (未訳) L-BFGS-B refusing its control (optim, structTS; 1.35.1): where R's L-BFGS-B stops before evaluating the … |
-| D1167 | 疑い | base-r |  | (未訳) Nelder-Mead and CG with maxit 0 or negative (optim, mle; 1.35.1): R's par is memory never set … |
-| D1168 | 疑い | base-r |  | (未訳) L-BFGS-B with gradients above 1e154 (optim, 1.35.1): R's line search ends after another number of … |
-| D1169 | 疑い |  |  | (未訳) SANN with a negative maxit (optim, 1.35.1): R makes no evaluation but reports maxit (−1) as its count … |
+| D1163 | 疑い |  |  | 目的関数の大きさが 1e-20 以下の nlminb (nlminb, 1.35.1): R の PORT は 1 回の反復の後に開始点で終わり、"both X-convergence and relative … |
+| D1164 | 疑い | base-r |  | 制御を拒否する L-BFGS-B (optim、structTS; 1.35.1): R の L-BFGS-B が目的関数を評価する前に停止する場合 (lmm が 1 未満で "ERROR: M .LE. … |
+| D1167 | 疑い | base-r |  | maxit が 0 または負の Nelder-Mead と CG (optim、mle; 1.35.1): R の par は設定されないメモリ … |
+| D1168 | 疑い | base-r |  | 勾配が 1e154 を超える L-BFGS-B (optim, 1.35.1): 勾配の積がオーバーフローするところで、R の直線探索は、1e150 未満にスケーリングした同じ問題とは異なる評価回数で終わります … |
+| D1169 | 疑い |  |  | maxit が負の SANN (optim, 1.35.1): R は評価を行いませんが、回数として maxit (−1) を報告します。rStats.js は 0 を報告します。 |
 | D0923 | 疑い |  | R053 | nextn: R は整数でない n を切り捨て (nextn(10.5) は n より小さい 10)、負の n に 1 を返し、互いに素でない因数では最小でない積を 返します (nextn(91, c(2, 6)) は … |
 | D0924 | 疑い | base-r | R054 | convolve の "filter": R は長さ 1 の y で値を落とし (convolve(1:4, 2, type = "f") が (2, 4, 6, 8) でなく (4, 6))、n = m = 1 と … |
 | D0929 | 疑い | base-r | R055 | 欠測のある structTS: R の loglik は -0.5 (n / N)(sum log F + sum v^2 / F) - 0.5 N log(2 pi) で、前半が n / N 倍に膨らみます (欠測 … |
@@ -427,7 +427,7 @@
 | D0936 | 疑い | splines | R059 | splineDesign の負の derivs: R は黙って 0 にします。rStats.js は誤りにします。疎な出力 (R の sparse = TRUE) は含めません。 |
 | D0938 | 疑い | splines | R061 | 減少するスプラインの backSpline: R の結果は意味がありません (先頭に NA の行、3.4 のところで 76 のような値)。rStats.js は正しく 逆にします (y -> -y … |
 | D0943 | 疑い | base-r | R062 | R の free1way と options(contrasts): Helmert の対比を全体に設定すると、R の並べ替えの統計量は既定の半分になります (Perm Z 0.752 対 … |
-| D1224 | 確定 |  | R069 | (未訳) predict of a periodic spline with deriv = −1 (1.35.1): R ends with "segfault from C stack overflow" … |
+| D1224 | 確定 |  | R069 | deriv = −1 での周期スプラインの predict (1.35.1): R は "segfault from C stack overflow" で終わります (R069 として報告)。rStats.js の … |
 
 ## 対応が必要なもの
 

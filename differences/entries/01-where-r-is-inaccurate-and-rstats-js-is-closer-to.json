@@ -280,7 +280,7 @@
       "version": "1.35.1",
       "text": {
         "en": "- **The central F density at x = 1e300 with a degree of freedom below 1e-100** (`df`, 1.35.1): R's log density is −Inf (`df(1e300, 6.1e-117, 4.5e-273, log = TRUE)`; mpmath −1318.574129436); rStats.js gives the value (as D0034).",
-        "ja": "- (未訳) **The central F density at x = 1e300 with a degree of freedom below 1e-100** (`df`, 1.35.1): R's log density is −Inf (`df(1e300, 6.1e-117, 4.5e-273, log = TRUE)`; mpmath −1318.574129436); rStats.js gives the value (as D0034)."
+        "ja": "- **自由度が 1e-100 未満のときの x = 1e300 での中心 F 分布の密度** (`df`, 1.35.1): R の対数密度は −Inf です (`df(1e300, 6.1e-117, 4.5e-273, log = TRUE)`; mpmath は −1318.574129436)。rStats.js は値を返します (D0034 と同じ)。"
       },
       "functions": [
         "df"
@@ -329,7 +329,7 @@
       "version": "1.35.1",
       "text": {
         "en": "- **The noncentral beta density with huge shapes or noncentrality** (`dbeta`, 1.35.1): R is NaN at x = 0 or 1 with a shape of 1e10 or more, where the density is 0 (`dbeta(1, 21.2, 1.2e69, ncp = 52531)`), and at every x with an ncp above 1e100, where the log density is about −ncp (1 − x) / 2 (rStats.js −1.4694e176 at x = 0.75, ncp = 1.18e177); as D0363 and D0036.",
-        "ja": "- (未訳) **The noncentral beta density with huge shapes or noncentrality** (`dbeta`, 1.35.1): R is NaN at x = 0 or 1 with a shape of 1e10 or more, where the density is 0 (`dbeta(1, 21.2, 1.2e69, ncp = 52531)`), and at every x with an ncp above 1e100, where the log density is about −ncp (1 − x) / 2 (rStats.js −1.4694e176 at x = 0.75, ncp = 1.18e177); as D0363 and D0036."
+        "ja": "- **形状または非心度が非常に大きいときの非心ベータ分布の密度** (`dbeta`, 1.35.1): 形状が 1e10 以上のとき、R は x = 0 または 1 で NaN になりますが、密度は 0 です (`dbeta(1, 21.2, 1.2e69, ncp = 52531)`)。また ncp が 1e100 を超えると、R はすべての x で NaN になりますが、対数密度は約 −ncp (1 − x) / 2 です (rStats.js は x = 0.75、ncp = 1.18e177 で −1.4694e176)。D0363 および D0036 と同じです。"
       },
       "functions": [
         "dbeta"
@@ -377,7 +377,7 @@
       "version": "1.35.1",
       "text": {
         "en": "- **Uniform quantiles where one end is 1e15 times the other** (`qunif`, 1.35.1): R's min + p (max − min) cancels: 0 for `qunif(1, -2.5e198, 2.787)`, where rStats.js gives 2.787 (and −1.6e135 and −3.4e-73 in two more cases R gives 0 for); as D0407.",
-        "ja": "- (未訳) **Uniform quantiles where one end is 1e15 times the other** (`qunif`, 1.35.1): R's min + p (max − min) cancels: 0 for `qunif(1, -2.5e198, 2.787)`, where rStats.js gives 2.787 (and −1.6e135 and −3.4e-73 in two more cases R gives 0 for); as D0407."
+        "ja": "- **一方の端がもう一方の 1e15 倍のときの一様分布の分位点** (`qunif`, 1.35.1): R の min + p (max − min) は桁落ちします。`qunif(1, -2.5e198, 2.787)` は 0 ですが、rStats.js は 2.787 を返します (R が 0 を返すほかの 2 つの場合、−1.6e135 と −3.4e-73 も同様)。D0407 と同じです。"
       },
       "functions": [
         "qunif"
@@ -426,7 +426,7 @@
       "version": "1.35.1",
       "text": {
         "en": "- **The central t quantile at a log p below −300** (`qt`, 1.35.1): R loses digits (`qt(-468.0916, 1.66, log.p = TRUE)` R −1.7025e122, mpmath and rStats.js −1.6957486969319e122); as D0193.",
-        "ja": "- (未訳) **The central t quantile at a log p below −300** (`qt`, 1.35.1): R loses digits (`qt(-468.0916, 1.66, log.p = TRUE)` R −1.7025e122, mpmath and rStats.js −1.6957486969319e122); as D0193."
+        "ja": "- **log p が −300 未満のときの中心 t 分布の分位点** (`qt`, 1.35.1): R は桁を失います (`qt(-468.0916, 1.66, log.p = TRUE)` は R が −1.7025e122、mpmath と rStats.js が −1.6957486969319e122)。D0193 と同じです。"
       },
       "functions": [
         "qt"
@@ -475,7 +475,7 @@
       "version": "1.35.1",
       "text": {
         "en": "- **The hypergeometric log density near 0 with m or n above 1e10** (`dhyper`, 1.35.1): R is 4e-6 relative off (`dhyper(1, 412141592897, 7, 1, log = TRUE)`; mpmath and rStats.js −1.69844541792945e-11).",
-        "ja": "- (未訳) **The hypergeometric log density near 0 with m or n above 1e10** (`dhyper`, 1.35.1): R is 4e-6 relative off (`dhyper(1, 412141592897, 7, 1, log = TRUE)`; mpmath and rStats.js −1.69844541792945e-11)."
+        "ja": "- **m または n が 1e10 を超えるときの 0 付近での超幾何分布の対数密度** (`dhyper`, 1.35.1): R は相対で 4e-6 ずれます (`dhyper(1, 412141592897, 7, 1, log = TRUE)`; mpmath と rStats.js は −1.69844541792945e-11)。"
       },
       "functions": [
         "dhyper"
@@ -522,7 +522,7 @@
       "version": "1.35.1",
       "text": {
         "en": "- **The logistic density with a tiny scale** (`dlogis`, 1.35.1): where exp(−|x − location| / scale) underflows but the density, divided by the scale, does not, R gives 0 (`dlogis(2.05e-185, 0, 2.41e-188)`; mpmath and rStats.js 9.5767931725e-182); as D0368.",
-        "ja": "- (未訳) **The logistic density with a tiny scale** (`dlogis`, 1.35.1): where exp(−|x − location| / scale) underflows but the density, divided by the scale, does not, R gives 0 (`dlogis(2.05e-185, 0, 2.41e-188)`; mpmath and rStats.js 9.5767931725e-182); as D0368."
+        "ja": "- **尺度が非常に小さいときのロジスティック分布の密度** (`dlogis`, 1.35.1): exp(−|x − location| / scale) はアンダーフローしますが、尺度で割った密度はアンダーフローしない場合に、R は 0 を返します (`dlogis(2.05e-185, 0, 2.41e-188)`; mpmath と rStats.js は 9.5767931725e-182)。D0368 と同じです。"
       },
       "functions": [
         "dlogis"
@@ -571,7 +571,7 @@
       "version": "1.35.1",
       "text": {
         "en": "- **The log-normal distribution function with sdlog 0 or below 1e-15** (`plnorm`, 1.35.1): R's rounded log q − meanlog decides the side of the point mass (`plnorm(922.41939924003941, 6.827, 0)` R 1, where log q − meanlog is −1.57e-17 and rStats.js gives 0), and for a tiny sdlog R gives 0.5 where the probability is 1 or 8.4e-8188839562352687201473018201778219286817341 (mpmath).",
-        "ja": "- (未訳) **The log-normal distribution function with sdlog 0 or below 1e-15** (`plnorm`, 1.35.1): R's rounded log q − meanlog decides the side of the point mass (`plnorm(922.41939924003941, 6.827, 0)` R 1, where log q − meanlog is −1.57e-17 and rStats.js gives 0), and for a tiny sdlog R gives 0.5 where the probability is 1 or 8.4e-8188839562352687201473018201778219286817341 (mpmath)."
+        "ja": "- **sdlog が 0 または 1e-15 未満のときの対数正規分布の分布関数** (`plnorm`, 1.35.1): R は丸められた log q − meanlog で点質量のどちら側かを決めます (`plnorm(922.41939924003941, 6.827, 0)` は R が 1 で、log q − meanlog は −1.57e-17 であり、rStats.js は 0 を返します)。sdlog が非常に小さいときは、確率が 1 または 8.4e-8188839562352687201473018201778219286817341 (mpmath) の場合に、R は 0.5 を返します。"
       },
       "functions": [
         "plnorm"
@@ -620,7 +620,7 @@
       "version": "1.35.1",
       "text": {
         "en": "- **The gamma density with a shape below 1e-100** (`dgamma`, 1.35.1): R underflows on the way to 0 where its own log density is finite (`dgamma(7.98e-282, 1.45e-120, scale = 9.56e-285)` R 0, its log −463.595033739635; rStats.js e^−463.595).",
-        "ja": "- (未訳) **The gamma density with a shape below 1e-100** (`dgamma`, 1.35.1): R underflows on the way to 0 where its own log density is finite (`dgamma(7.98e-282, 1.45e-120, scale = 9.56e-285)` R 0, its log −463.595033739635; rStats.js e^−463.595)."
+        "ja": "- **形状が 1e-100 未満のときのガンマ分布の密度** (`dgamma`, 1.35.1): R 自身の対数密度は有限なのに、R は 0 に向かう途中でアンダーフローします (`dgamma(7.98e-282, 1.45e-120, scale = 9.56e-285)` は R が 0、その対数が −463.595033739635 で、rStats.js は e^−463.595)。"
       },
       "functions": [
         "dgamma"
@@ -668,7 +668,7 @@
       "version": "1.35.1",
       "text": {
         "en": "- **The Weibull log upper tail where x / scale overflows and the shape is tiny** (`pweibull`, 1.35.1): R gives −Inf where the value is −(x / scale)^shape = −1 (`pweibull(1e300, 2.26e-89, 2.37e-267, lower.tail = FALSE, log.p = TRUE)`).",
-        "ja": "- (未訳) **The Weibull log upper tail where x / scale overflows and the shape is tiny** (`pweibull`, 1.35.1): R gives −Inf where the value is −(x / scale)^shape = −1 (`pweibull(1e300, 2.26e-89, 2.37e-267, lower.tail = FALSE, log.p = TRUE)`)."
+        "ja": "- **x / scale がオーバーフローし、形状が非常に小さいときのワイブル分布の対数上側確率** (`pweibull`, 1.35.1): 値は −(x / scale)^shape = −1 なのに、R は −Inf を返します (`pweibull(1e300, 2.26e-89, 2.37e-267, lower.tail = FALSE, log.p = TRUE)`)。"
       },
       "functions": [
         "pweibull"
@@ -718,7 +718,7 @@
       "version": "1.35.1",
       "text": {
         "en": "- **The central F distribution function with df2 below 1e-100** (`pf`, 1.35.1): where df1 q / (df1 q + df2) rounds to 1 R gives 1 (`pf(1e300, 16.653, 8.8e-117, log.p = TRUE)` R 0; mpmath at 800 digits and rStats.js −261.0566871132975).",
-        "ja": "- (未訳) **The central F distribution function with df2 below 1e-100** (`pf`, 1.35.1): where df1 q / (df1 q + df2) rounds to 1 R gives 1 (`pf(1e300, 16.653, 8.8e-117, log.p = TRUE)` R 0; mpmath at 800 digits and rStats.js −261.0566871132975)."
+        "ja": "- **df2 が 1e-100 未満のときの中心 F 分布の分布関数** (`pf`, 1.35.1): df1 q / (df1 q + df2) が丸められて 1 になる場合に、R は 1 を返します (`pf(1e300, 16.653, 8.8e-117, log.p = TRUE)` は R が 0、800 桁の mpmath と rStats.js は −261.0566871132975)。"
       },
       "functions": [
         "pf"
@@ -768,7 +768,7 @@
       "version": "1.35.1",
       "text": {
         "en": "- **The negative binomial density at 0 with a size below 1e-100 and mu above 1e100** (`dnbinom`, 1.35.1): R gives 0 (−Inf on the log scale) where the density is (size / (size + mu))^size (log −1.0089864742682863e-196 by mpmath and rStats.js).",
-        "ja": "- (未訳) **The negative binomial density at 0 with a size below 1e-100 and mu above 1e100** (`dnbinom`, 1.35.1): R gives 0 (−Inf on the log scale) where the density is (size / (size + mu))^size (log −1.0089864742682863e-196 by mpmath and rStats.js)."
+        "ja": "- **size が 1e-100 未満で mu が 1e100 を超えるときの 0 での負の二項分布の密度** (`dnbinom`, 1.35.1): 密度は (size / (size + mu))^size なのに、R は 0 (対数尺度では −Inf) を返します (mpmath と rStats.js では対数が −1.0089864742682863e-196)。"
       },
       "functions": [
         "dnbinom"
@@ -816,7 +816,7 @@
       "version": "1.35.1",
       "text": {
         "en": "- **The log-normal density where x · sdlog overflows** (`dlnorm`, 1.35.1): R gives 0 and −Inf on the log scale (`dlnorm(1e300, 11.927, 8.99e52, log = TRUE)`; mpmath and rStats.js −813.62493416352314); as D0279.",
-        "ja": "- (未訳) **The log-normal density where x · sdlog overflows** (`dlnorm`, 1.35.1): R gives 0 and −Inf on the log scale (`dlnorm(1e300, 11.927, 8.99e52, log = TRUE)`; mpmath and rStats.js −813.62493416352314); as D0279."
+        "ja": "- **x · sdlog がオーバーフローするときの対数正規分布の密度** (`dlnorm`, 1.35.1): R は 0 を返し、対数尺度では −Inf を返します (`dlnorm(1e300, 11.927, 8.99e52, log = TRUE)`; mpmath と rStats.js は −813.62493416352314)。D0279 と同じです。"
       },
       "functions": [
         "dlnorm"
@@ -865,7 +865,7 @@
       "version": "1.35.1",
       "text": {
         "en": "- **The gamma quantile with a shape below 1e-100 and a scale above 1** (`qgamma`, 1.35.1): where the quantile underflows R returns the smallest normal double 2.225e-308 (`qgamma(0.912, 9.28e-158, scale = 1.31e17, lower.tail = FALSE)`; 0 with scale 1); rStats.js 0 (mpmath log q −2.6e157).",
-        "ja": "- (未訳) **The gamma quantile with a shape below 1e-100 and a scale above 1** (`qgamma`, 1.35.1): where the quantile underflows R returns the smallest normal double 2.225e-308 (`qgamma(0.912, 9.28e-158, scale = 1.31e17, lower.tail = FALSE)`; 0 with scale 1); rStats.js 0 (mpmath log q −2.6e157)."
+        "ja": "- **形状が 1e-100 未満で尺度が 1 を超えるときのガンマ分布の分位点** (`qgamma`, 1.35.1): 分位点がアンダーフローする場合に、R は最小の正規化数の倍精度値 2.225e-308 を返します (`qgamma(0.912, 9.28e-158, scale = 1.31e17, lower.tail = FALSE)`; 尺度が 1 のときは 0)。rStats.js は 0 です (mpmath の log q は −2.6e157)。"
       },
       "functions": [
         "qgamma"
@@ -915,7 +915,7 @@
       "version": "1.35.1",
       "text": {
         "en": "- **extraDistr's inverse gamma distribution function for a large alpha** (`pinvgamma`, 1.35.1): for alpha above 1e15 extraDistr works at the rounded beta / x, whose rounding is up to eps √alpha standard deviations: 0.5 for `pinvgamma(1.28e-243, 1.23e244, 15.67, log.p = TRUE)` where the probability is 1, 0.7 % off at `pinvgamma(5.0577820892055301e-26, 1.98e25)` (R 1.7781e-244, mpmath and rStats.js 1.765456058876596e-244); beta ≤ 0 is an error in rStats.js (as D0142).",
-        "ja": "- (未訳) **extraDistr's inverse gamma distribution function for a large alpha** (`pinvgamma`, 1.35.1): for alpha above 1e15 extraDistr works at the rounded beta / x, whose rounding is up to eps √alpha standard deviations: 0.5 for `pinvgamma(1.28e-243, 1.23e244, 15.67, log.p = TRUE)` where the probability is 1, 0.7 % off at `pinvgamma(5.0577820892055301e-26, 1.98e25)` (R 1.7781e-244, mpmath and rStats.js 1.765456058876596e-244); beta ≤ 0 is an error in rStats.js (as D0142)."
+        "ja": "- **extraDistr の逆ガンマ分布の分布関数で alpha が大きいとき** (`pinvgamma`, 1.35.1): alpha が 1e15 を超えると、extraDistr は丸められた beta / x で計算し、その丸めは最大で eps √alpha 標準偏差分になります。`pinvgamma(1.28e-243, 1.23e244, 15.67, log.p = TRUE)` は確率が 1 なのに 0.5 になり、`pinvgamma(5.0577820892055301e-26, 1.98e25)` は 0.7 % ずれます (R は 1.7781e-244、mpmath と rStats.js は 1.765456058876596e-244)。rStats.js では beta ≤ 0 はエラーです (D0142 と同じ)。"
       },
       "functions": [
         "pinvgamma"
@@ -967,7 +967,7 @@
       "version": "1.35.1",
       "text": {
         "en": "- **extraDistr's quantile functions just outside [0, 1]** (`qkumar`, `qlaplace` and the others, 1.35.1): extraDistr takes −1e-300 (or a log p of 1e-300) as an end of the support (`qkumar(-1e-300, 260.5, 0.0022, lower.tail = FALSE)` 1, `qlaplace(1e-300, -19.4, log.p = TRUE)` Inf), with a warning for some; rStats.js gives NaN, as R's own quantile functions.",
-        "ja": "- (未訳) **extraDistr's quantile functions just outside [0, 1]** (`qkumar`, `qlaplace` and the others, 1.35.1): extraDistr takes −1e-300 (or a log p of 1e-300) as an end of the support (`qkumar(-1e-300, 260.5, 0.0022, lower.tail = FALSE)` 1, `qlaplace(1e-300, -19.4, log.p = TRUE)` Inf), with a warning for some; rStats.js gives NaN, as R's own quantile functions."
+        "ja": "- **extraDistr の分位点関数で [0, 1] のすぐ外の値のとき** (`qkumar`、`qlaplace` などすべて, 1.35.1): extraDistr は −1e-300 (または 1e-300 の log p) を台の端として扱い (`qkumar(-1e-300, 260.5, 0.0022, lower.tail = FALSE)` は 1、`qlaplace(1e-300, -19.4, log.p = TRUE)` は Inf)、一部では警告も出ます。rStats.js は R 自身の分位点関数と同じく NaN を返します。"
       },
       "functions": [
         "qkumar",
@@ -1019,7 +1019,7 @@
       "version": "1.35.1",
       "text": {
         "en": "- **extraDistr's inverse gamma quantile with alpha below 1e-100** (`qinvgamma`, 1.35.1): 1.3 % off or more (`qinvgamma(-363.0, 8.5e-116, 5.3e-284, log.p = TRUE)` R 5.733e-286, mpmath and rStats.js 5.6596523345297122e-286), and 2^1022 = 4.49e307 where the quantile is Inf.",
-        "ja": "- (未訳) **extraDistr's inverse gamma quantile with alpha below 1e-100** (`qinvgamma`, 1.35.1): 1.3 % off or more (`qinvgamma(-363.0, 8.5e-116, 5.3e-284, log.p = TRUE)` R 5.733e-286, mpmath and rStats.js 5.6596523345297122e-286), and 2^1022 = 4.49e307 where the quantile is Inf."
+        "ja": "- **extraDistr の逆ガンマ分布の分位点で alpha が 1e-100 未満のとき** (`qinvgamma`, 1.35.1): 1.3 % 以上ずれます (`qinvgamma(-363.0, 8.5e-116, 5.3e-284, log.p = TRUE)` は R が 5.733e-286、mpmath と rStats.js が 5.6596523345297122e-286)。分位点が Inf になるべき場合には 2^1022 = 4.49e307 を返します。"
       },
       "functions": [
         "qinvgamma"
@@ -1070,7 +1070,7 @@
       "version": "1.35.1",
       "text": {
         "en": "- **extraDistr's Kumaraswamy density where a · b overflows** (`dkumar`, 1.35.1): NaN (`dkumar(c(0, 0.5, 1), 2.59e290, 1.28e131)`), also at 0 where the density is 0 for a > 1; rStats.js gives the values.",
-        "ja": "- (未訳) **extraDistr's Kumaraswamy density where a · b overflows** (`dkumar`, 1.35.1): NaN (`dkumar(c(0, 0.5, 1), 2.59e290, 1.28e131)`), also at 0 where the density is 0 for a > 1; rStats.js gives the values."
+        "ja": "- **a · b がオーバーフローするときの extraDistr のクマラスワミ分布の密度** (`dkumar`, 1.35.1): NaN を返し (`dkumar(c(0, 0.5, 1), 2.59e290, 1.28e131)`)、a > 1 で密度が 0 になる 0 でも NaN です。rStats.js は値を返します。"
       },
       "functions": [
         "dkumar"
@@ -1119,7 +1119,7 @@
       "version": "1.35.1",
       "text": {
         "en": "- **extraDistr's Pareto density for a large a** (`dpareto`, 1.35.1): at x = b the density is a / b, but extraDistr gives 1.3997e15 for a = 1e15 (1.3774e15), 1.17e16 for 1e16 and 1 for 1e20 (`dpareto(0.726, a, 0.726)`); rStats.js a / b.",
-        "ja": "- (未訳) **extraDistr's Pareto density for a large a** (`dpareto`, 1.35.1): at x = b the density is a / b, but extraDistr gives 1.3997e15 for a = 1e15 (1.3774e15), 1.17e16 for 1e16 and 1 for 1e20 (`dpareto(0.726, a, 0.726)`); rStats.js a / b."
+        "ja": "- **a が大きいときの extraDistr のパレート分布の密度** (`dpareto`, 1.35.1): x = b での密度は a / b ですが、extraDistr は a = 1e15 で 1.3997e15 (1.3774e15)、1e16 で 1.17e16、1e20 で 1 を返します (`dpareto(0.726, a, 0.726)`)。rStats.js は a / b を返します。"
       },
       "functions": [
         "dpareto"
@@ -1167,7 +1167,7 @@
       "version": "1.35.1",
       "text": {
         "en": "- **extraDistr's triangular distribution function at x = a = c** (`ptriang`, 1.35.1): NaN (0/0, `ptriang(0, 0, 1, 0)`) where the probability is 0; rStats.js 0 (−Inf on the log scale).",
-        "ja": "- (未訳) **extraDistr's triangular distribution function at x = a = c** (`ptriang`, 1.35.1): NaN (0/0, `ptriang(0, 0, 1, 0)`) where the probability is 0; rStats.js 0 (−Inf on the log scale)."
+        "ja": "- **x = a = c での extraDistr の三角分布の分布関数** (`ptriang`, 1.35.1): 確率が 0 なのに NaN (0/0、`ptriang(0, 0, 1, 0)`) を返します。rStats.js は 0 (対数尺度では −Inf) を返します。"
       },
       "functions": [
         "ptriang"
@@ -1215,7 +1215,7 @@
       "version": "1.35.1",
       "text": {
         "en": "- **psmirnov's log of a lower tail of 1** (`psmirnov`, 1.35.1): where P(D ≥ z) is 0, R's log of the lower tail is −2.2e-16 (a rounding); rStats.js gives 0.",
-        "ja": "- (未訳) **psmirnov's log of a lower tail of 1** (`psmirnov`, 1.35.1): where P(D ≥ z) is 0, R's log of the lower tail is −2.2e-16 (a rounding); rStats.js gives 0."
+        "ja": "- **psmirnov の下側確率が 1 のときの対数** (`psmirnov`, 1.35.1): P(D ≥ z) が 0 のとき、R の下側確率の対数は −2.2e-16 (丸め) になります。rStats.js は 0 を返します。"
       },
       "functions": [
         "psmirnov"
@@ -1264,7 +1264,7 @@
       "version": "1.35.1",
       "text": {
         "en": "- **The bivariate normal at a correlation just below 1** (`pbvnorm`, 1.35.1): at rho = 1 − 8.2e-11 R gives 0.20688134649787, 9.5e-12 off (mpmath 0.20688134648837963; rStats.js 0.2068813464883797).",
-        "ja": "- (未訳) **The bivariate normal at a correlation just below 1** (`pbvnorm`, 1.35.1): at rho = 1 − 8.2e-11 R gives 0.20688134649787, 9.5e-12 off (mpmath 0.20688134648837963; rStats.js 0.2068813464883797)."
+        "ja": "- **相関がちょうど 1 未満のときの 2 変量正規分布** (`pbvnorm`, 1.35.1): rho = 1 − 8.2e-11 で R は 0.20688134649787 を返し、9.5e-12 ずれます (mpmath は 0.20688134648837963、rStats.js は 0.2068813464883797)。"
       },
       "functions": [
         "pbvnorm"
@@ -1313,7 +1313,7 @@
       "version": "1.35.1",
       "text": {
         "en": "- **Multivariate normal and t probabilities far in the upper tail** (`pmvnorm`, `pmvt`; 1.35.1): mvtnorm returns NaN (with an error estimate NaN and \"Normal Completion\") for rectangles whose lower limits are all above 5 and upper limits Inf, where the probability is 2.4e-40 (mpmath) or 4.6e-4 for df = 2; rStats.js gives the values.",
-        "ja": "- (未訳) **Multivariate normal and t probabilities far in the upper tail** (`pmvnorm`, `pmvt`; 1.35.1): mvtnorm returns NaN (with an error estimate NaN and \"Normal Completion\") for rectangles whose lower limits are all above 5 and upper limits Inf, where the probability is 2.4e-40 (mpmath) or 4.6e-4 for df = 2; rStats.js gives the values."
+        "ja": "- **多変量正規分布と多変量 t 分布の上側の裾の奥での確率** (`pmvnorm`, `pmvt`; 1.35.1): 下限がすべて 5 を超え、上限が Inf の矩形では、確率が 2.4e-40 (mpmath) または df = 2 のとき 4.6e-4 であるのに、mvtnorm は NaN を返します (誤差推定も NaN で、状態は \"Normal Completion\")。rStats.js は値を返します。"
       },
       "functions": [
         "pmvnorm",
@@ -1364,7 +1364,7 @@
       "version": "1.35.1",
       "text": {
         "en": "- **qmvnorm and qmvt with maxpts below 1000 and abseps of 0 or below** (`qmvnorm`, `qmvt`; 1.35.1): mvtnorm integrates with its minimum number of points (752 in three dimensions), and its probability at its quantile is 1e-3 off the target, more than its tolerances.",
-        "ja": "- (未訳) **qmvnorm and qmvt with maxpts below 1000 and abseps of 0 or below** (`qmvnorm`, `qmvt`; 1.35.1): mvtnorm integrates with its minimum number of points (752 in three dimensions), and its probability at its quantile is 1e-3 off the target, more than its tolerances."
+        "ja": "- **maxpts が 1000 未満で abseps が 0 以下のときの qmvnorm と qmvt** (`qmvnorm`, `qmvt`; 1.35.1): mvtnorm は最小の点数 (3 次元で 752) で積分し、その分位点での確率は目標から 1e-3 ずれて、許容誤差を超えます。"
       },
       "functions": [
         "qmvnorm",
@@ -1414,7 +1414,7 @@
       "version": "1.35.1",
       "text": {
         "en": "- **A two-dimensional t far in the upper tail with a large df** (`pmvt`, 1.35.1): for df 89651, lower limits 5.658 and 6.889 and rho 0.5 mvtnorm gives 3.54e-14 (error 1e-15), where the normal's probability is 1.9151e-14 and the t's can be only a few per mille above it at that df (rStats.js 1.9318e-14).",
-        "ja": "- (未訳) **A two-dimensional t far in the upper tail with a large df** (`pmvt`, 1.35.1): for df 89651, lower limits 5.658 and 6.889 and rho 0.5 mvtnorm gives 3.54e-14 (error 1e-15), where the normal's probability is 1.9151e-14 and the t's can be only a few per mille above it at that df (rStats.js 1.9318e-14)."
+        "ja": "- **df が大きいときの上側の裾の奥での 2 次元 t 分布** (`pmvt`, 1.35.1): df が 89651、下限が 5.658 と 6.889、rho が 0.5 のとき、mvtnorm は 3.54e-14 (誤差 1e-15) を返しますが、正規分布の確率は 1.9151e-14 で、この df での t 分布の確率はそれより数パーミル大きいだけのはずです (rStats.js は 1.9318e-14)。"
       },
       "functions": [
         "pmvt"
@@ -1463,7 +1463,7 @@
       "version": "1.35.1",
       "text": {
         "en": "- **pbirthday with a non-integer number of classes and more people than classes** (`pbirthday`, 1.35.1): R's product 1 − Π(1 − i/c) runs through negative factors and gives Inf (pbirthday(691805, classes = 365.5)); rStats.js gives 1 (a coincidence is certain).",
-        "ja": "- (未訳) **pbirthday with a non-integer number of classes and more people than classes** (`pbirthday`, 1.35.1): R's product 1 − Π(1 − i/c) runs through negative factors and gives Inf (pbirthday(691805, classes = 365.5)); rStats.js gives 1 (a coincidence is certain)."
+        "ja": "- **クラス数が整数でなく、人数がクラス数より多いときの pbirthday** (`pbirthday`, 1.35.1): R の積 1 − Π(1 − i/c) は負の因子を通って Inf になります (pbirthday(691805, classes = 365.5))。rStats.js は 1 を返します (一致は確実です)。"
       },
       "functions": [
         "pbirthday"
@@ -4191,7 +4191,7 @@
       "version": "1.35.1",
       "text": {
         "en": "- **R's gamma and beta lose up to 1e-13 relative** (`gamma`, `beta`; 1.35.1): gamma above x = 10 and for negative non-integers (its Stirling and reflection steps: `gamma(-29.03)` 1.4e-14, `gamma(163.2)` 5e-14 relative off), beta where a or b is above about 10 or negative; rStats.js is within 3e-16 (as D0052).",
-        "ja": "- (未訳) **R's gamma and beta lose up to 1e-13 relative** (`gamma`, `beta`; 1.35.1): gamma above x = 10 and for negative non-integers (its Stirling and reflection steps: `gamma(-29.03)` 1.4e-14, `gamma(163.2)` 5e-14 relative off), beta where a or b is above about 10 or negative; rStats.js is within 3e-16 (as D0052)."
+        "ja": "- **R の gamma と beta は相対で最大 1e-13 を失います** (`gamma`, `beta`; 1.35.1): gamma は x = 10 超と負の非整数で (Stirling と反射の段階のため。`gamma(-29.03)` は相対で 1.4e-14、`gamma(163.2)` は相対で 5e-14 ずれます)、beta は a または b が約 10 を超えるか負のときです。rStats.js は 3e-16 以内です (D0052 と同じ)。"
       },
       "functions": [
         "beta",
@@ -4241,7 +4241,7 @@
       "version": "1.35.1",
       "text": {
         "en": "- **pracma's erfcinv where z / 2 is subnormal** (`erfcinv`, 1.35.1): pracma computes it through qnorm(z / 2) and loses digits there; rStats.js keeps them.",
-        "ja": "- (未訳) **pracma's erfcinv where z / 2 is subnormal** (`erfcinv`, 1.35.1): pracma computes it through qnorm(z / 2) and loses digits there; rStats.js keeps them."
+        "ja": "- **z / 2 が非正規化数のときの pracma の erfcinv** (`erfcinv`, 1.35.1): pracma は qnorm(z / 2) 経由で計算するため、そこで桁を失います。rStats.js は桁を保ちます。"
       },
       "functions": [
         "erfcinv"

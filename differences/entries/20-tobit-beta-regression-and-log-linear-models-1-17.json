@@ -228,7 +228,7 @@
       "version": "1.35.1",
       "text": {
         "en": "- **survreg's floor on a row's log-likelihood** (`survreg`, `tobit`; 1.35.1): R puts −200 for the log-likelihood of a row whose probability underflows (a weight of 1e8 that makes the start's scale tiny, an outlier, x of extreme units), so its iterations climb a likelihood that is not the model's and stop elsewhere (its reported log-likelihood is not the true one at its own estimates); rStats.js keeps the true likelihood.",
-        "ja": "- (未訳) **survreg's floor on a row's log-likelihood** (`survreg`, `tobit`; 1.35.1): R puts −200 for the log-likelihood of a row whose probability underflows (a weight of 1e8 that makes the start's scale tiny, an outlier, x of extreme units), so its iterations climb a likelihood that is not the model's and stop elsewhere (its reported log-likelihood is not the true one at its own estimates); rStats.js keeps the true likelihood."
+        "ja": "- **survreg の 1 行の対数尤度の下限** (`survreg`、`tobit`; 1.35.1): 確率がアンダーフローする行の対数尤度を R は −200 とします (開始値の尺度を小さくする 1e8 の重み、外れ値、極端な単位の x)。そのため R の反復はモデルのものではない尤度を登って別の場所で止まります (報告される対数尤度は、R 自身の推定値での真の値ではありません)。rStats.js は真の尤度を保ちます。"
       },
       "functions": [
         "survreg",
@@ -281,7 +281,7 @@
       "version": "1.35.1",
       "text": {
         "en": "- **The summary of a tobit fit with an aliased coefficient or no residual df** (`tobitSummary`, 1.35.1): AER's summary.tobit fails in its Wald test (\"there are aliased coefficients in the model\", \"residual df = 0\"); rStats.js gives the table and the Wald test of the estimable coefficients.",
-        "ja": "- (未訳) **The summary of a tobit fit with an aliased coefficient or no residual df** (`tobitSummary`, 1.35.1): AER's summary.tobit fails in its Wald test (\"there are aliased coefficients in the model\", \"residual df = 0\"); rStats.js gives the table and the Wald test of the estimable coefficients."
+        "ja": "- **別名の係数または残差の自由度がない tobit の当てはめの summary** (`tobitSummary`, 1.35.1): AER の summary.tobit は Wald 検定で失敗します (\"there are aliased coefficients in the model\"、\"residual df = 0\")。rStats.js は推定可能な係数の表と Wald 検定を返します。"
       },
       "functions": [
         "tobitSummary"
@@ -330,7 +330,7 @@
       "version": "1.35.1",
       "text": {
         "en": "- **survreg's toler.chol and responses near 1e8 on a log scale** (`survreg`, `tobit`; 1.35.1; as D0987): toler.chol decides which columns are aliased in both, on different scales (rStats.js: Cholesky pivots below toler.chol times the largest diagonal entry of the information; R: a column's squared residual on the earlier columns relative to its sum of squares, below about 1.2 toler.chol divided by the sum of the weights); a log-scale distribution of a response near 1e8 is conditioned to about 1e-7 with a scale near 1e-8, and with tied responses the likelihood rises without bound as the scale falls, so the two stop at different points.",
-        "ja": "- (未訳) **survreg's toler.chol and responses near 1e8 on a log scale** (`survreg`, `tobit`; 1.35.1; as D0987): toler.chol decides which columns are aliased in both, on different scales (rStats.js: Cholesky pivots below toler.chol times the largest diagonal entry of the information; R: a column's squared residual on the earlier columns relative to its sum of squares, below about 1.2 toler.chol divided by the sum of the weights); a log-scale distribution of a response near 1e8 is conditioned to about 1e-7 with a scale near 1e-8, and with tied responses the likelihood rises without bound as the scale falls, so the two stop at different points."
+        "ja": "- **survreg の toler.chol と、対数尺度で 1e8 付近の応答** (`survreg`、`tobit`; 1.35.1; D0987 と同じ): toler.chol はどちらでも別名の列を決めますが、尺度が異なります (rStats.js: 情報行列の最大の対角成分の toler.chol 倍を下回る Cholesky のピボット。R: 前の列に対する列の平方残差が、その平方和に対して、重みの和で割った toler.chol の約 1.2 倍を下回ること)。1e8 付近の応答の対数尺度の分布は尺度が 1e-8 付近で約 1e-7 の条件になり、応答に同順位があると尺度が下がるにつれて尤度が際限なく上がるので、両者は別の点で止まります。"
       },
       "functions": [
         "survreg",
@@ -667,7 +667,7 @@
       "version": "1.35.1",
       "text": {
         "en": "- **Contrasts and absent levels in betareg and tobit** (`betareg`, `tobit`; 1.35.1): R's betareg and tobit have no contrasts argument (passed on and ignored), where rStats.js applies them, and rStats.js's factor levels are those of the rows used, where R keeps the declared levels (with the baseline absent, R's other levels are aliased with the intercept): the same fit in another parameterization (the log-likelihoods and scales agree).",
-        "ja": "- (未訳) **Contrasts and absent levels in betareg and tobit** (`betareg`, `tobit`; 1.35.1): R's betareg and tobit have no contrasts argument (passed on and ignored), where rStats.js applies them, and rStats.js's factor levels are those of the rows used, where R keeps the declared levels (with the baseline absent, R's other levels are aliased with the intercept): the same fit in another parameterization (the log-likelihoods and scales agree)."
+        "ja": "- **betareg と tobit での対比と存在しない水準** (`betareg`、`tobit`; 1.35.1): R の betareg と tobit には contrasts 引数がありません (渡されても無視されます)が、rStats.js はそれを適用します。また rStats.js の因子の水準は使った行のものですが、R は宣言された水準を保ちます (基準が存在しないと、R のほかの水準は切片と別名になります)。同じ当てはめを別のパラメータ化にしたものです (対数尤度と尺度は一致します)。"
       },
       "functions": [
         "betareg",
@@ -718,7 +718,7 @@
       "version": "1.35.1",
       "text": {
         "en": "- **betareg on x of extreme units or of 1e8 + x** (`betareg`, 1.35.1): R's optim of the starting values fails (\"non-finite value supplied by optim\", \"missing value where TRUE/FALSE needed\") or its covariance is not positive definite (\"the leading minor of order 2 is not positive\"); rStats.js does not depend on x's units nor shift.",
-        "ja": "- (未訳) **betareg on x of extreme units or of 1e8 + x** (`betareg`, 1.35.1): R's optim of the starting values fails (\"non-finite value supplied by optim\", \"missing value where TRUE/FALSE needed\") or its covariance is not positive definite (\"the leading minor of order 2 is not positive\"); rStats.js does not depend on x's units nor shift."
+        "ja": "- **極端な単位の x または 1e8 + x での betareg** (`betareg`, 1.35.1): R の開始値の optim は失敗する (\"non-finite value supplied by optim\"、\"missing value where TRUE/FALSE needed\") か、その共分散が正定値になりません (\"the leading minor of order 2 is not positive\")。rStats.js は x の単位にもシフトにも依存しません。"
       },
       "functions": [
         "betareg"
@@ -958,7 +958,7 @@
       "version": "1.35.1",
       "text": {
         "en": "- **loglm residuals of a table with a missing count or counts near 1e300** (`loglmResiduals`, 1.35.1): MASS stops (\"NAs are not allowed in subscripted assignments\"); rStats.js gives the residuals (NaN with a missing count).",
-        "ja": "- (未訳) **loglm residuals of a table with a missing count or counts near 1e300** (`loglmResiduals`, 1.35.1): MASS stops (\"NAs are not allowed in subscripted assignments\"); rStats.js gives the residuals (NaN with a missing count)."
+        "ja": "- **欠測の度数または 1e300 付近の度数がある表の loglm の残差** (`loglmResiduals`, 1.35.1): MASS は停止します (\"NAs are not allowed in subscripted assignments\")。rStats.js は残差を返します (欠測の度数では NaN)。"
       },
       "functions": [
         "loglmResiduals"
@@ -1009,7 +1009,7 @@
       "version": "1.35.1",
       "text": {
         "en": "- **loglin on counts near 1e300** (`loglin`, 1.35.1): the absolute eps 0.1 is below their rounding, so rStats.js's iterative proportional scaling warns \"algorithm did not converge\"; R's does not (its deviation overflowed).",
-        "ja": "- (未訳) **loglin on counts near 1e300** (`loglin`, 1.35.1): the absolute eps 0.1 is below their rounding, so rStats.js's iterative proportional scaling warns \"algorithm did not converge\"; R's does not (its deviation overflowed)."
+        "ja": "- **1e300 付近の度数での loglin** (`loglin`, 1.35.1): 絶対の eps 0.1 はその丸めより小さいので、rStats.js の反復比例尺度法は \"algorithm did not converge\" と警告します。R は警告しません (その偏差がオーバーフローしたため)。"
       },
       "functions": [
         "loglin"
@@ -1059,7 +1059,7 @@
       "version": "1.35.1",
       "text": {
         "en": "- **loglin's parameters with a fitted 0 or of a table of one level in every dimension** (`loglin`, 1.35.1): a fitted value of 0 leaves log(fit) without a finite zero-sum parameterisation, and rStats.js reports every parameter NaN (R's NA) where R gives some −Inf, Inf or NaN; of a table with one level in every dimension R's parameters are the intercept only, where rStats.js lists every term with its single parameter 0.",
-        "ja": "- (未訳) **loglin's parameters with a fitted 0 or of a table of one level in every dimension** (`loglin`, 1.35.1): a fitted value of 0 leaves log(fit) without a finite zero-sum parameterisation, and rStats.js reports every parameter NaN (R's NA) where R gives some −Inf, Inf or NaN; of a table with one level in every dimension R's parameters are the intercept only, where rStats.js lists every term with its single parameter 0."
+        "ja": "- **当てはめ値が 0、またはすべての次元で水準が 1 つの表の loglin のパラメータ** (`loglin`, 1.35.1): 当てはめ値が 0 だと log(fit) には和が 0 の有限なパラメータ化がなく、rStats.js はすべてのパラメータを NaN (R の NA) と報告しますが、R は −Inf、Inf、NaN をいくつか返します。すべての次元で水準が 1 つの表では、R のパラメータは切片だけですが、rStats.js はすべての項を、その唯一のパラメータ 0 とともに列挙します。"
       },
       "functions": [
         "loglin"

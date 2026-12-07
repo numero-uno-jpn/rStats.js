@@ -1362,8 +1362,7 @@
   "SurvSplitOptions.end#summary": {
     "hash": "ce3e8d4c98ed",
     "en": "The name of the stop variable. When given, it holds the split stop times and the response's time variable keeps\nits values (as R's survSplit with `end`, also for a plain variable; a name of another variable of the data replaces\nit). Not given: the response's time variable when it is a plain variable, else `\"tstop\"`.",
-    "ja": "応答の時刻が単純な変数でないときの、終了変数の名前です。既定は `\"tstop\"` です。",
-    "stale": true
+    "ja": "終了変数の名前です。指定すると、分割した終了時刻をそこに入れ、応答の時刻の変数は値を保ちます (`end` を指定した R の survSplit と同じ。単純な変数でも同じで、データの別の変数の名前を指定するとそれを置き換えます)。指定しない場合は、応答の時刻が単純な変数ならその変数、そうでなければ `\"tstop\"` です。"
   },
   "SurvSplitOptions.episode#summary": {
     "hash": "7e1361a569c0",
@@ -1373,8 +1372,7 @@
   "SurvSplitOptions.event#summary": {
     "hash": "718429f55c3b",
     "en": "The name of the event variable. When given, it holds the split events and the response's status variable keeps its\nvalues (as R's survSplit with `event`). Not given: the response's status variable when it is a plain variable,\nelse `\"event\"`.",
-    "ja": "応答のイベントが単純な変数でないときの、イベント変数の名前です。既定は `\"event\"` です。",
-    "stale": true
+    "ja": "イベント変数の名前です。指定すると、分割したイベントをそこに入れ、応答の状態の変数は値を保ちます (`event` を指定した R の survSplit と同じ)。指定しない場合は、応答の状態が単純な変数ならその変数、そうでなければ `\"event\"` です。"
   },
   "SurvSplitOptions.id#summary": {
     "hash": "304d65975754",
@@ -1384,8 +1382,7 @@
   "SurvSplitOptions.start#summary": {
     "hash": "17fe9c9c1b8d",
     "en": "The name of the start variable: created for `Surv(time, status)` data (default `\"tstart\"`); for\n`Surv(start, stop, status)` data, when given, a new variable with the split start times (the response's start\nkeeps its values), else the response's start variable.",
-    "ja": "`Surv(time, status)` のデータの開始変数の名前です (作成されます)。既定は `\"tstart\"` です。",
-    "stale": true
+    "ja": "開始変数の名前です: `Surv(time, status)` のデータでは作成されます (既定は `\"tstart\"`)。`Surv(start, stop, status)` のデータでは、指定すると分割した開始時刻を持つ新しい変数になり (応答の開始は値を保ちます)、指定しなければ応答の開始変数です。"
   },
   "SurvSplitOptions.zero#summary": {
     "hash": "934d0224e3af",
@@ -2375,8 +2372,7 @@
   "TimeROCAucCurveOptions.fp#summary": {
     "hash": "77269310d072",
     "en": "With competing risks, the definition of the controls: 1 or 2 (default, as R's `plotAUCcurve` and `plotAUCcurveDiff`;\n1 until 1.35.0).",
-    "ja": "競合リスクがある場合の対照の定義です。1 (既定値) または 2 です。",
-    "stale": true
+    "ja": "競合リスクがある場合の対照の定義です: 1 または 2 (既定。R の `plotAUCcurve` と `plotAUCcurveDiff` と同じ。1.35.0 までは 1)。"
   },
   "TimeROCAucCurveResult#summary": {
     "hash": "c90beace0ba1",
@@ -2871,8 +2867,7 @@
   "TmergeOperation.init#summary": {
     "hash": "c67b311bbb9e",
     "en": "The value of tdc and cumtdc (with `value`) before the first time (R's `init`; default the option `tdcstart`, else\nNaN); a cumtdc's sum starts from it. A count (cumtdc without `value`) starts at 0.",
-    "ja": "tdc の最初の時刻より前の値です (R の `init`。既定はオプション `tdcstart`、なければ NaN です)。",
-    "stale": true
+    "ja": "tdc と cumtdc (`value` を指定した場合) の最初の時刻より前の値です (R の `init`。既定はオプション `tdcstart`、なければ NaN です)。cumtdc の和はそこから始まります。度数 (`value` を指定しない cumtdc) は 0 から始まります。"
   },
   "TmergeOperation.time#summary": {
     "hash": "f468cd0e8b26",
@@ -2897,8 +2892,7 @@
   "TmergeOptions.delay#summary": {
     "hash": "4c6946c59709",
     "en": "A tdc's change is delayed by this much (not one at or before the subject's start): a number >= 0. Default 0.",
-    "ja": "tdc の変化をこの分だけ遅らせます (被験者の開始時刻以前の変化は遅らせません)。既定は 0 です。",
-    "stale": true
+    "ja": "tdc の変化をこの分だけ遅らせます (被験者の開始時刻以前の変化は遅らせません): 0 以上の数です。既定は 0 です。"
   },
   "TmergeOptions.id#summary": {
     "hash": "8cc7ede1f519",
@@ -2918,14 +2912,12 @@
   "TmergeOptions.ops#summary": {
     "hash": "488e76ce1830",
     "en": "The operations, by the name of the new variable. None: no new variable (a later call gives `data1`'s rows).",
-    "ja": "操作です。新しい変数の名前で指定します。",
-    "stale": true
+    "ja": "操作です。新しい変数の名前で指定します。指定しないと新しい変数はありません (後の呼び出しは `data1` の行を返します)。"
   },
   "TmergeOptions.tdcstart#summary": {
     "hash": "a8ca94e3fd02",
     "en": "The value of tdc and cumtdc before the first time (default NaN); a cumtdc's sum starts from it (0 when NaN).",
-    "ja": "tdc の最初の時刻より前の値です (既定は NaN です)。",
-    "stale": true
+    "ja": "tdc と cumtdc の最初の時刻より前の値です (既定は NaN です)。cumtdc の和はそこから始まります (NaN のときは 0)。"
   },
   "TmergeOptions.tstart#summary": {
     "hash": "247c3626abfa",
@@ -2955,8 +2947,7 @@
   "clogit#summary": {
     "hash": "df618f9f5735",
     "en": "Conditional logistic regression for matched sets (1:1, 1:M or several cases per set). Equivalent to\n`survival::clogit()` in R. The call followed is `clogit(y ~ x1 + ... + strata(set), method)`.\n\n`y` is 1 for a case and 0 for a control, `x` one row of covariates per observation, `strata` the matched set of\neach observation (for matched pairs from {@link match}, the pair number). Sets with only cases or only controls\ncarry no information. `\"exact\"` (R's default) uses the exact conditional likelihood, summing over the subsets of each\nset with as many members as it has cases; `\"approximate\"` is Breslow's approximation, the same as {@link coxph}\nwith equal times, `ties: \"breslow\"` and these strata. Rows with a missing response, covariate (NaN) or set (`null`\nor NaN) are dropped, as R's. The tests' degrees of freedom are the number of coefficients not aliased.",
-    "ja": "マッチした組 (1:1、1:M、または組あたり複数の症例) の条件付きロジスティック回帰です。R の `survival::clogit()` と同等です。`clogit(y ~ x1 + ... + strata(set), method)` の呼び方に従います。\n\n`y` は症例なら 1、対照なら 0、`x` は観測値ごとに 1 行の共変量、`strata` は各観測値のマッチした組です ({@link match} からの組では組の番号)。症例だけ、または対照だけの組は情報を持ちません。`\"exact\"` (R の既定) は正確な条件付き尤度を使い、各組の中で症例の数と同じ大きさの部分集合すべてについて和を取ります。`\"approximate\"` は Breslow の近似で、等しい時間、`ties: \"breslow\"`、これらの層での {@link coxph} と同じです。",
-    "stale": true
+    "ja": "マッチした組 (1:1、1:M、または組あたり複数の症例) の条件付きロジスティック回帰です。R の `survival::clogit()` と同等です。`clogit(y ~ x1 + ... + strata(set), method)` の呼び方に従います。\n\n`y` は症例なら 1、対照なら 0、`x` は観測値ごとに 1 行の共変量、`strata` は各観測値のマッチした組です ({@link match} からの組では組の番号)。症例だけ、または対照だけの組は情報を持ちません。`\"exact\"` (R の既定) は正確な条件付き尤度を使い、各組の中で症例の数と同じ大きさの部分集合すべてについて和を取ります。`\"approximate\"` は Breslow の近似で、等しい時間、`ties: \"breslow\"`、これらの層での {@link coxph} と同じです。応答、共変量 (NaN)、組 (`null` または NaN) が欠測の行は、R と同じく除かれます。検定の自由度は、別名でない係数の数です。"
   },
   "coxZph#@param fit": {
     "hash": "84e59f1f2192",

@@ -288,7 +288,7 @@
       "version": "1.35.1",
       "text": {
         "en": "- **mediate with fewer than 2 simulations** (`mediate`, 1.35.1): an error in rStats.js; mediation's bootstrap with sims = 0 returns the point estimates with NA intervals.",
-        "ja": "- (未訳) **mediate with fewer than 2 simulations** (`mediate`, 1.35.1): an error in rStats.js; mediation's bootstrap with sims = 0 returns the point estimates with NA intervals."
+        "ja": "- **シミュレーションが 2 未満の mediate** (`mediate`, 1.35.1): rStats.js ではエラーです。mediation のブートストラップは sims = 0 で点推定値と NA の区間を返します。"
       },
       "functions": [
         "mediate"
@@ -384,7 +384,7 @@
       "version": "1.35.1",
       "text": {
         "en": "- **simSlopes and johnsonNeyman on a constant predictor, or with ciWidth or jnAlpha outside (0, 1)** (1.35.1, documented): errors in rStats.js (the predictor's and the interaction's coefficients are aliased); interactions gives NA, or intervals of −Inf or NaN.",
-        "ja": "- (未訳) **simSlopes and johnsonNeyman on a constant predictor, or with ciWidth or jnAlpha outside (0, 1)** (1.35.1, documented): errors in rStats.js (the predictor's and the interaction's coefficients are aliased); interactions gives NA, or intervals of −Inf or NaN."
+        "ja": "- **定数の説明変数、または ciWidth や jnAlpha が (0, 1) の外での simSlopes と johnsonNeyman** (1.35.1, 文書化済み): rStats.js ではエラーです (説明変数と交互作用の係数が別名になる)。interactions は NA、または −Inf や NaN の区間を返します。"
       },
       "functions": [],
       "rFunctions": [],

@@ -727,7 +727,7 @@
       "version": "1.35.1",
       "text": {
         "en": "- **lowess with a missing value** (`lowess`, 1.35.1): an error in rStats.js; R returns the input with its NA unsmoothed.",
-        "ja": "- (未訳) **lowess with a missing value** (`lowess`, 1.35.1): an error in rStats.js; R returns the input with its NA unsmoothed."
+        "ja": "- **欠測値のある lowess** (`lowess`, 1.35.1): rStats.js ではエラーです。R は NA を平滑化せずに入力を返します。"
       },
       "functions": [
         "lowess"
@@ -775,7 +775,7 @@
       "version": "1.35.1",
       "text": {
         "en": "- **smooth of one value** (`tukeySmooth`, 1.35.1): R returns it without the attribute iter; rStats.js's result has iter.",
-        "ja": "- (未訳) **smooth of one value** (`tukeySmooth`, 1.35.1): R returns it without the attribute iter; rStats.js's result has iter."
+        "ja": "- **値が 1 つの smooth** (`tukeySmooth`, 1.35.1): R は属性 iter なしでそれを返します。rStats.js の結果には iter があります。"
       },
       "functions": [
         "tukeySmooth"
@@ -821,7 +821,7 @@
       "version": "1.35.1",
       "text": {
         "en": "- **smooth's kind \"3\" on three values** (`tukeySmooth`, 1.35.1): R's Tukey end rule reads beyond the vector (`smooth(c(559.78, 18, 12), \"3\")` gives 54 = 3 × 18 − 2 × 0 at the first end; other runs leave the ends); rStats.js leaves the ends of three values.",
-        "ja": "- (未訳) **smooth's kind \"3\" on three values** (`tukeySmooth`, 1.35.1): R's Tukey end rule reads beyond the vector (`smooth(c(559.78, 18, 12), \"3\")` gives 54 = 3 × 18 − 2 × 0 at the first end; other runs leave the ends); rStats.js leaves the ends of three values."
+        "ja": "- **3 つの値での smooth の種類 \"3\"** (`tukeySmooth`, 1.35.1): R の Tukey の端の規則はベクトルの外を読みます (`smooth(c(559.78, 18, 12), \"3\")` は最初の端で 54 = 3 × 18 − 2 × 0 を返し、ほかの実行では端を残す)。rStats.js は 3 つの値の端を残します。"
       },
       "functions": [
         "tukeySmooth"
@@ -869,7 +869,7 @@
       "version": "1.35.1",
       "text": {
         "en": "- **loess.smooth with evaluation in (0, 1)** (`loessSmooth`, 1.35.1): R returns one x and no y; rStats.js the fit at that x (seq's rounding up).",
-        "ja": "- (未訳) **loess.smooth with evaluation in (0, 1)** (`loessSmooth`, 1.35.1): R returns one x and no y; rStats.js the fit at that x (seq's rounding up)."
+        "ja": "- **評価が (0, 1) の loess.smooth** (`loessSmooth`, 1.35.1): R は x を 1 つ返し y は返しません。rStats.js はその x での当てはめを返します (seq の切り上げ)。"
       },
       "functions": [
         "loessSmooth"
@@ -915,7 +915,7 @@
       "version": "1.35.1",
       "text": {
         "en": "- **loess with too few points for the local fits, or degree 0 with the vertex influence matrix** (`loess`, `loessSmooth`; 1.35.1; as D1039): R warns (\"span too small. fewer data values than degrees of freedom.\", \"pseudoinverse used at ...\", \"degree must be at least 1 for vertex influence matrix\") and gives the values of its pseudoinverse (often 0 or NA); rStats.js gives its own least-squares values without those warnings.",
-        "ja": "- (未訳) **loess with too few points for the local fits, or degree 0 with the vertex influence matrix** (`loess`, `loessSmooth`; 1.35.1; as D1039): R warns (\"span too small. fewer data values than degrees of freedom.\", \"pseudoinverse used at ...\", \"degree must be at least 1 for vertex influence matrix\") and gives the values of its pseudoinverse (often 0 or NA); rStats.js gives its own least-squares values without those warnings."
+        "ja": "- **局所的な当てはめに対して点が少なすぎる、または頂点の影響行列で次数が 0 の loess** (`loess`、`loessSmooth`; 1.35.1; D1039 と同じ): R は警告し (\"span too small. fewer data values than degrees of freedom.\"、\"pseudoinverse used at ...\"、\"degree must be at least 1 for vertex influence matrix\")、その擬似逆行列の値 (しばしば 0 または NA) を返します。rStats.js はそれらの警告なしで、自前の最小二乗の値を返します。"
       },
       "functions": [
         "loess",
@@ -963,7 +963,7 @@
       "version": "1.35.1",
       "text": {
         "en": "- **Smoothers and spline bases of data near 1e±300** (`loess`, `smoothSpline`, `bs`, `ns`, `splineDesign`; 1.35.1): R's loess and smooth.spline stop (\"NA/NaN/Inf in foreign function call\") or lose the fit, and its bases overflow or underflow (\"non-finite knots\", NaN, or bases far from those of the unscaled data); rStats.js's fits are exact there and its bases are those of the data divided by the scale (as D0684).",
-        "ja": "- (未訳) **Smoothers and spline bases of data near 1e±300** (`loess`, `smoothSpline`, `bs`, `ns`, `splineDesign`; 1.35.1): R's loess and smooth.spline stop (\"NA/NaN/Inf in foreign function call\") or lose the fit, and its bases overflow or underflow (\"non-finite knots\", NaN, or bases far from those of the unscaled data); rStats.js's fits are exact there and its bases are those of the data divided by the scale (as D0684)."
+        "ja": "- **1e±300 付近のデータでの平滑化器とスプライン基底** (`loess`、`smoothSpline`、`bs`、`ns`、`splineDesign`; 1.35.1): R の loess と smooth.spline は停止する (\"NA/NaN/Inf in foreign function call\") か当てはめを失い、その基底はオーバーフローまたはアンダーフローします (\"non-finite knots\"、NaN、またはスケーリングしないデータの基底から大きく外れる)。rStats.js の当てはめはそこで厳密で、その基底は尺度で割ったデータのものです (D0684 と同じ)。"
       },
       "functions": [
         "bs",
@@ -1016,7 +1016,7 @@
       "version": "1.35.1",
       "text": {
         "en": "- **ppr on predictors near 1e±300, and pprPredict with a missing value** (`ppr`, `pprPredict`; 1.35.1): R's SMART Fortran stops (\"NA/NaN/Inf in foreign function call\"), where rStats.js fits; a missing value in a new row gives NaN for that row in rStats.js, where R stops.",
-        "ja": "- (未訳) **ppr on predictors near 1e±300, and pprPredict with a missing value** (`ppr`, `pprPredict`; 1.35.1): R's SMART Fortran stops (\"NA/NaN/Inf in foreign function call\"), where rStats.js fits; a missing value in a new row gives NaN for that row in rStats.js, where R stops."
+        "ja": "- **1e±300 付近の予測変数での ppr と、欠測値のある pprPredict** (`ppr`、`pprPredict`; 1.35.1): R の SMART の Fortran は停止します (\"NA/NaN/Inf in foreign function call\")が、rStats.js は当てはめます。新しい行の欠測値は、rStats.js ではその行が NaN になり、R は停止します。"
       },
       "functions": [
         "ppr",

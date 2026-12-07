@@ -717,7 +717,7 @@
       "version": "1.35.1",
       "text": {
         "en": "- **powerFree1wayTest's blocks and shifts** (`powerFree1wayTest`, 1.35.1): a strata ratio of 0 (an empty block) is an error, where R computes the power without that block; rStats.js returns the shifts given, where R's result often has no delta (always with more than two groups); and solving for the shift where the power asked for is below the significance level, which only a negative shift reaches, rStats.js searches positive shifts and fails (\"f() values at end points not of opposite sign\"; a limitation), where R returns a shift.",
-        "ja": "- (未訳) **powerFree1wayTest's blocks and shifts** (`powerFree1wayTest`, 1.35.1): a strata ratio of 0 (an empty block) is an error, where R computes the power without that block; rStats.js returns the shifts given, where R's result often has no delta (always with more than two groups); and solving for the shift where the power asked for is below the significance level, which only a negative shift reaches, rStats.js searches positive shifts and fails (\"f() values at end points not of opposite sign\"; a limitation), where R returns a shift."
+        "ja": "- **powerFree1wayTest のブロックとシフト** (`powerFree1wayTest`, 1.35.1): 層の比が 0 (空のブロック) はエラーですが、R はそのブロックなしで検出力を計算します。rStats.js は与えたシフトを返しますが、R の結果にはしばしば delta がありません (3 群以上では常にありません)。また、求める検出力が有意水準未満で、負のシフトでしか到達できないときのシフトの探索では、rStats.js は正のシフトを探して失敗します (\"f() values at end points not of opposite sign\"; 制限事項) が、R はシフトを返します。"
       },
       "functions": [
         "powerFree1wayTest"
@@ -765,7 +765,7 @@
       "version": "1.35.1",
       "text": {
         "en": "- **Solving for a quantity the power reaches only in a limit** (`powerTTest`, the pwr functions; 1.35.1): a power of 0 for delta (one-sided) or equal to the level for sd is reached only as delta → −∞ or sd → ∞, and R and rStats.js stop at different ends of their searches; n where the power is reached below n = 2 differs (1.00026 and 1.000007); R returns a negative sd (−1.4e-11) for a negative delta and a one-sided alternative, where rStats.js searches the other way and returns the sd with that power; and where no finite effect size has the power asked for, pwr returns an end of its interval (1e-10, −5) where rStats.js says there is no root.",
-        "ja": "- (未訳) **Solving for a quantity the power reaches only in a limit** (`powerTTest`, the pwr functions; 1.35.1): a power of 0 for delta (one-sided) or equal to the level for sd is reached only as delta → −∞ or sd → ∞, and R and rStats.js stop at different ends of their searches; n where the power is reached below n = 2 differs (1.00026 and 1.000007); R returns a negative sd (−1.4e-11) for a negative delta and a one-sided alternative, where rStats.js searches the other way and returns the sd with that power; and where no finite effect size has the power asked for, pwr returns an end of its interval (1e-10, −5) where rStats.js says there is no root."
+        "ja": "- **検出力が極限でしか到達しない量の探索** (`powerTTest`、pwr の関数; 1.35.1): delta (片側) について検出力 0、または sd について水準に等しい検出力は、delta → −∞ または sd → ∞ でしか到達せず、R と rStats.js は探索の別の端で停止します。n = 2 未満で検出力に到達する場合の n は異なります (1.00026 と 1.000007)。R は負の delta と片側対立仮説で負の sd (−1.4e-11) を返しますが、rStats.js は逆向きに探索し、その検出力を持つ sd を返します。求める検出力を持つ有限の効果量がないとき、pwr は区間の端 (1e-10、−5) を返しますが、rStats.js は根がないとします。"
       },
       "functions": [
         "powerTTest"
@@ -814,7 +814,7 @@
       "version": "1.35.1",
       "text": {
         "en": "- **esW2 of a matrix with an empty row or column** (`esW2`, 1.35.1): those cells (p0 = p = 0) add nothing in rStats.js; R's sum has 0/0 and gives NaN.",
-        "ja": "- (未訳) **esW2 of a matrix with an empty row or column** (`esW2`, 1.35.1): those cells (p0 = p = 0) add nothing in rStats.js; R's sum has 0/0 and gives NaN."
+        "ja": "- **空の行または列を持つ行列の esW2** (`esW2`, 1.35.1): rStats.js ではそれらのセル (p0 = p = 0) は何も加えません。R の和には 0/0 があり、NaN になります。"
       },
       "functions": [
         "esW2"
@@ -861,7 +861,7 @@
       "version": "1.35.1",
       "text": {
         "en": "- **epiR's sample sizes and powers** (`epiSsequb`, `epiSssupb`, `epiSsninfb` and the other epiR sample sizes, 1.35.1): a power or alpha outside (0, 1), an r of 0 or less, and a total n of 0 or less or too small for a treatment group of at least one are errors, where epiR returns sizes for power 0, negative sizes or NaN; solving for n without nfractional, rStats.js rounds each group up to an integer, where epiR's sizes are inconsistent (halves such as 454.5, or the control group rounded after r).",
-        "ja": "- (未訳) **epiR's sample sizes and powers** (`epiSsequb`, `epiSssupb`, `epiSsninfb` and the other epiR sample sizes, 1.35.1): a power or alpha outside (0, 1), an r of 0 or less, and a total n of 0 or less or too small for a treatment group of at least one are errors, where epiR returns sizes for power 0, negative sizes or NaN; solving for n without nfractional, rStats.js rounds each group up to an integer, where epiR's sizes are inconsistent (halves such as 454.5, or the control group rounded after r)."
+        "ja": "- **epiR の標本サイズと検出力** (`epiSsequb`、`epiSssupb`、`epiSsninfb` とそのほかの epiR の標本サイズ, 1.35.1): (0, 1) の外の検出力または alpha、0 以下の r、0 以下、または処理群が 1 以上になるには小さすぎる総 n はエラーですが、epiR は検出力 0 のサイズ、負のサイズ、または NaN を返します。nfractional なしで n を解くとき、rStats.js は各群を整数に切り上げますが、epiR のサイズは一貫しません (454.5 のような半端な値、または r の後に丸めた対照群)。"
       },
       "functions": [
         "epiSsequb",
@@ -910,7 +910,7 @@
       "version": "1.35.1",
       "text": {
         "en": "- **Pilot life tables with one distinct time in the control group** (1.35.1): powerSurvEpi stops (\"replacement has length zero\", \"non-character argument\"), also where survival's timefix merges nearly equal times; rStats.js gives the one-row life table.",
-        "ja": "- (未訳) **Pilot life tables with one distinct time in the control group** (1.35.1): powerSurvEpi stops (\"replacement has length zero\", \"non-character argument\"), also where survival's timefix merges nearly equal times; rStats.js gives the one-row life table."
+        "ja": "- **対照群に相異なる時刻が 1 つのパイロットの生命表** (1.35.1): powerSurvEpi は停止します (\"replacement has length zero\"、\"non-character argument\")。survival の timefix がほぼ等しい時刻を併合する場合も同じです。rStats.js は 1 行の生命表を返します。"
       },
       "functions": [],
       "rFunctions": [],

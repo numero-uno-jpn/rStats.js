@@ -489,7 +489,7 @@
       "version": "1.35.1",
       "text": {
         "en": "- **Calendars of the years before 1000** (`easter`, `bizdays`; 1.35.1): R's dates of those years do not parse (\"character string is not in a standard unambiguous format\"), so easter stops and bizdays counts other days or overflows its stack; rStats.js's calendar is the proleptic Gregorian one (from the year 1000 R agrees).",
-        "ja": "- (未訳) **Calendars of the years before 1000** (`easter`, `bizdays`; 1.35.1): R's dates of those years do not parse (\"character string is not in a standard unambiguous format\"), so easter stops and bizdays counts other days or overflows its stack; rStats.js's calendar is the proleptic Gregorian one (from the year 1000 R agrees)."
+        "ja": "- **1000 年より前の暦** (`easter`、`bizdays`; 1.35.1): R のその年の日付は解釈できないので (\"character string is not in a standard unambiguous format\")、easter は停止し、bizdays はほかの日を数えるかスタックがあふれます。rStats.js の暦は先発のグレゴリオ暦です (1000 年から R は一致します)。"
       },
       "functions": [
         "bizdays",
@@ -540,7 +540,7 @@
       "version": "1.35.1",
       "text": {
         "en": "- **cvLm on one observation or on a constant response** (`cvLm`, 1.35.1): of one observation the adjusted R² is NaN in rStats.js (no residual degrees of freedom), 0 in R; of a constant response that R's QR does not fit exactly (1e8 plus a constant, multiples of 2^-k, values near 1e-300) rStats.js's residuals are 0 (CV 0, criteria −Inf, adjusted R² NaN and summary.lm's warning, as R for an exact constant), where R's are rounding noise (finite criteria) or overflow near 1e300.",
-        "ja": "- (未訳) **cvLm on one observation or on a constant response** (`cvLm`, 1.35.1): of one observation the adjusted R² is NaN in rStats.js (no residual degrees of freedom), 0 in R; of a constant response that R's QR does not fit exactly (1e8 plus a constant, multiples of 2^-k, values near 1e-300) rStats.js's residuals are 0 (CV 0, criteria −Inf, adjusted R² NaN and summary.lm's warning, as R for an exact constant), where R's are rounding noise (finite criteria) or overflow near 1e300."
+        "ja": "- **観測が 1 つ、または定数の応答での cvLm** (`cvLm`, 1.35.1): 観測が 1 つのとき、自由度調整済み R² は rStats.js では NaN (残差の自由度がない)、R では 0 です。R の QR が厳密に当てはめない定数の応答 (1e8 に定数を加えたもの、2^-k の倍数、1e-300 付近の値) では、rStats.js の残差は 0 (CV 0、基準 −Inf、自由度調整済み R² は NaN で summary.lm の警告つき。厳密な定数での R と同じ) ですが、R の残差は丸めの雑音 (有限の基準) か、1e300 付近ではオーバーフローします。"
       },
       "functions": [
         "cvLm"
@@ -591,7 +591,7 @@
       "version": "1.35.1",
       "text": {
         "en": "- **fourier with h below 1** (`fourier`, 1.35.1): an error in rStats.js; R's rows n + 1 to n + h count down (h = 0 gives the rows n + 1 and n, h = −1 three rows).",
-        "ja": "- (未訳) **fourier with h below 1** (`fourier`, 1.35.1): an error in rStats.js; R's rows n + 1 to n + h count down (h = 0 gives the rows n + 1 and n, h = −1 three rows)."
+        "ja": "- **h が 1 未満の fourier** (`fourier`, 1.35.1): rStats.js ではエラーです。R の行 n + 1 から n + h は逆順に数えます (h = 0 では行 n + 1 と n、h = −1 では 3 行)。"
       },
       "functions": [
         "fourier"
@@ -640,7 +640,7 @@
       "version": "1.35.1",
       "text": {
         "en": "- **invBoxCox's bias adjustment where lambda·z + 1 < 0** (`invBoxCox`, 1.35.1): rStats.js's b (1 + fvar (1 − lambda) / (2 (lambda z + 1)²)) is the Taylor adjustment of the sign-preserving inverse; R divides by b^(2 lambda), whose sign is wrong for an odd 2 lambda and NaN for a fractional one (lambda 1.5, z = −3: R −2.3287, rStats.js −2.2817, unadjusted −2.3052).",
-        "ja": "- (未訳) **invBoxCox's bias adjustment where lambda·z + 1 < 0** (`invBoxCox`, 1.35.1): rStats.js's b (1 + fvar (1 − lambda) / (2 (lambda z + 1)²)) is the Taylor adjustment of the sign-preserving inverse; R divides by b^(2 lambda), whose sign is wrong for an odd 2 lambda and NaN for a fractional one (lambda 1.5, z = −3: R −2.3287, rStats.js −2.2817, unadjusted −2.3052)."
+        "ja": "- **lambda·z + 1 < 0 での invBoxCox のバイアス調整** (`invBoxCox`, 1.35.1): rStats.js の b (1 + fvar (1 − lambda) / (2 (lambda z + 1)²)) は、符号を保つ逆変換の Taylor 調整です。R は b^(2 lambda) で割りますが、その符号は 2 lambda が奇数のとき誤りで、小数のとき NaN です (lambda 1.5、z = −3: R は −2.3287、rStats.js は −2.2817、調整なしは −2.3052)。"
       },
       "functions": [
         "invBoxCox"
@@ -800,7 +800,7 @@
       "version": "1.35.1",
       "text": {
         "en": "- **netmeta with a missing contrast of a multi-arm study** (`netmeta`, 1.35.1): R fails inside (\"object 'allstudies' not found\"); rStats.js leaves the contrast out with netmeta's warning, as for a two-arm study.",
-        "ja": "- (未訳) **netmeta with a missing contrast of a multi-arm study** (`netmeta`, 1.35.1): R fails inside (\"object 'allstudies' not found\"); rStats.js leaves the contrast out with netmeta's warning, as for a two-arm study."
+        "ja": "- **多群研究の対比が欠測の netmeta** (`netmeta`, 1.35.1): R は内部で失敗します (\"object 'allstudies' not found\")。rStats.js は 2 群研究と同じく、netmeta の警告つきでその対比を除外します。"
       },
       "functions": [
         "netmeta"
@@ -850,7 +850,7 @@
       "version": "1.35.1",
       "text": {
         "en": "- **netmeta's preset tau2 negative or NaN** (`netmeta`, 1.35.1): an error in rStats.js (\"Argument 'tau2' must be larger equal 0.\"); R's tau.preset is tau, so the square root of a negative tau2 is NaN, which R takes as tau 0 (the random effects those of the common ones).",
-        "ja": "- (未訳) **netmeta's preset tau2 negative or NaN** (`netmeta`, 1.35.1): an error in rStats.js (\"Argument 'tau2' must be larger equal 0.\"); R's tau.preset is tau, so the square root of a negative tau2 is NaN, which R takes as tau 0 (the random effects those of the common ones)."
+        "ja": "- **netmeta のあらかじめ決めた tau2 が負または NaN** (`netmeta`, 1.35.1): rStats.js ではエラーです (\"Argument 'tau2' must be larger equal 0.\")。R の tau.preset は tau なので、負の tau2 の平方根は NaN で、R はこれを tau 0 として扱います (変量効果は共通効果と同じになります)。"
       },
       "functions": [
         "netmeta"
@@ -901,7 +901,7 @@
       "version": "1.35.1",
       "text": {
         "en": "- **netconnection's order of the treatments** (`netconnection`, 1.35.1): rStats.js lists the treatments sorted; netmeta orders those of a disconnected network by subnetwork.",
-        "ja": "- (未訳) **netconnection's order of the treatments** (`netconnection`, 1.35.1): rStats.js lists the treatments sorted; netmeta orders those of a disconnected network by subnetwork."
+        "ja": "- **netconnection の処置の順序** (`netconnection`, 1.35.1): rStats.js は処置を整列して並べます。netmeta は連結していないネットワークの処置をサブネットワークごとに並べます。"
       },
       "functions": [
         "netconnection"
@@ -949,7 +949,7 @@
       "version": "1.35.1",
       "text": {
         "en": "- **netleague's −0.00** (`netleague`, 1.35.1): an estimate that rounds to 0 is \"-0.00\" in one and \"0.00\" in the other (the sign of a difference near 1e-17).",
-        "ja": "- (未訳) **netleague's −0.00** (`netleague`, 1.35.1): an estimate that rounds to 0 is \"-0.00\" in one and \"0.00\" in the other (the sign of a difference near 1e-17)."
+        "ja": "- **netleague の −0.00** (`netleague`, 1.35.1): 0 に丸められる推定値は、一方では \"-0.00\"、他方では \"0.00\" です (1e-17 付近の差の符号)。"
       },
       "functions": [
         "netleague"
@@ -1043,7 +1043,7 @@
       "version": "1.35.1",
       "text": {
         "en": "- **A series of 1e8 plus differences of 1e-5** (`arima`, `forecastArima`, `stlm` and the others, 1.35.1): the level's rounding (1.5e-8) is a visible part of the innovations, so both likelihoods are rough and the fits differ (residuals 5 % apart, log-likelihoods 238.048 and 238.039), or R's arima0 finds its system singular.",
-        "ja": "- (未訳) **A series of 1e8 plus differences of 1e-5** (`arima`, `forecastArima`, `stlm` and the others, 1.35.1): the level's rounding (1.5e-8) is a visible part of the innovations, so both likelihoods are rough and the fits differ (residuals 5 % apart, log-likelihoods 238.048 and 238.039), or R's arima0 finds its system singular."
+        "ja": "- **1e8 に 1e-5 の差を加えた系列** (`arima`、`forecastArima`、`stlm` とそのほか, 1.35.1): 水準の丸め (1.5e-8) がイノベーションの目に見える部分になるので、どちらの尤度も粗く、当てはめが異なります (残差が 5 % 異なり、対数尤度が 238.048 と 238.039)。または R の arima0 が系を特異と判定します。"
       },
       "functions": [
         "arima",
@@ -1094,7 +1094,7 @@
       "version": "1.35.1",
       "text": {
         "en": "- **Decompositions and simple forecasts near 1e±300** (`stl`, `mstl`, `naInterp`, `tsoutliers`, `tsclean`, `findfrequency`, `meanf`, `rwf`, `naive`, `snaive`; 1.35.1): R's loess sums overflow or underflow (mstl's trend 1.62e301 where its fit of the series divided by 1e300 gives −9.36; \"zero-variance series\" at 1e-300) or fail (\"missing value where TRUE/FALSE needed\", \"NA/NaN/Inf in foreign function call\"), and the intervals of the simple forecasts are −Inf and Inf (the sd of the residuals overflows); rStats.js's results do not depend on the scale.",
-        "ja": "- (未訳) **Decompositions and simple forecasts near 1e±300** (`stl`, `mstl`, `naInterp`, `tsoutliers`, `tsclean`, `findfrequency`, `meanf`, `rwf`, `naive`, `snaive`; 1.35.1): R's loess sums overflow or underflow (mstl's trend 1.62e301 where its fit of the series divided by 1e300 gives −9.36; \"zero-variance series\" at 1e-300) or fail (\"missing value where TRUE/FALSE needed\", \"NA/NaN/Inf in foreign function call\"), and the intervals of the simple forecasts are −Inf and Inf (the sd of the residuals overflows); rStats.js's results do not depend on the scale."
+        "ja": "- **1e±300 付近での分解と単純予測** (`stl`、`mstl`、`naInterp`、`tsoutliers`、`tsclean`、`findfrequency`、`meanf`、`rwf`、`naive`、`snaive`; 1.35.1): R の loess の和はオーバーフローまたはアンダーフローし (系列を 1e300 で割った当てはめが −9.36 のところ、mstl のトレンドは 1.62e301。1e-300 では \"zero-variance series\")、または失敗し (\"missing value where TRUE/FALSE needed\"、\"NA/NaN/Inf in foreign function call\")、単純予測の区間は −Inf と Inf になります (残差の sd がオーバーフローするため)。rStats.js の結果は尺度に依存しません。"
       },
       "functions": [
         "findfrequency",
@@ -1156,7 +1156,7 @@
       "version": "1.35.1",
       "text": {
         "en": "- **The decomposition of a constant series near 1e300** (`stl`, `mstl`; 1.35.1): the seasonal and remainder components are rounding noise in both (2.2e278 and 4.5e278 beside values of 1e294).",
-        "ja": "- (未訳) **The decomposition of a constant series near 1e300** (`stl`, `mstl`; 1.35.1): the seasonal and remainder components are rounding noise in both (2.2e278 and 4.5e278 beside values of 1e294)."
+        "ja": "- **1e300 付近の定数系列の分解** (`stl`、`mstl`; 1.35.1): 季節成分と残りの成分は、どちらでも丸めの雑音です (1e294 の値のそばで 2.2e278 と 4.5e278)。"
       },
       "functions": [
         "mstl",
@@ -1206,7 +1206,7 @@
       "version": "1.35.1",
       "text": {
         "en": "- **nsdiffs of a series near 1e-305** (`nsdiffs`, 1.35.1): R takes a series whose first value is below 1.5e-8 in size as constant when its mean absolute difference from that value is below 1.5e-8 (all.equal compares absolutely there), so it gives 0 for any such series; rStats.js compares relatively (the decision does not depend on the scale).",
-        "ja": "- (未訳) **nsdiffs of a series near 1e-305** (`nsdiffs`, 1.35.1): R takes a series whose first value is below 1.5e-8 in size as constant when its mean absolute difference from that value is below 1.5e-8 (all.equal compares absolutely there), so it gives 0 for any such series; rStats.js compares relatively (the decision does not depend on the scale)."
+        "ja": "- **1e-305 付近の系列の nsdiffs** (`nsdiffs`, 1.35.1): R は、最初の値の大きさが 1.5e-8 未満の系列を、その値からの平均絶対差が 1.5e-8 未満のとき定数とみなす (all.equal はそこでは絶対的に比較する) ので、そのような系列ではすべて 0 を返します。rStats.js は相対的に比較します (判定は尺度に依存しません)。"
       },
       "functions": [
         "nsdiffs"
@@ -2215,7 +2215,7 @@
       "version": "1.35.1",
       "text": {
         "en": "- **ARIMA fits of a constant series or of at most five values** (`arima`, `forecastArima`, `autoArima`; 1.35.1): on a constant series (also after differencing) R stops in its optimiser or its linear algebra (\"Lapack routine dgesv: system is exactly singular\", \"non-finite value supplied by optim\", \"initial value in 'vmmin' is not finite\", \"system is computationally singular\"), where rStats.js returns the fit of the constant; on at most five values, about as many as the coefficients, the likelihood is flat or unbounded, so R's CSS start or optimiser fails (\"non-stationary AR part from CSS\") or stops elsewhere than rStats.js.",
-        "ja": "- (未訳) **ARIMA fits of a constant series or of at most five values** (`arima`, `forecastArima`, `autoArima`; 1.35.1): on a constant series (also after differencing) R stops in its optimiser or its linear algebra (\"Lapack routine dgesv: system is exactly singular\", \"non-finite value supplied by optim\", \"initial value in 'vmmin' is not finite\", \"system is computationally singular\"), where rStats.js returns the fit of the constant; on at most five values, about as many as the coefficients, the likelihood is flat or unbounded, so R's CSS start or optimiser fails (\"non-stationary AR part from CSS\") or stops elsewhere than rStats.js."
+        "ja": "- **定数の系列、または 5 個以下の値での ARIMA の当てはめ** (`arima`、`forecastArima`、`autoArima`; 1.35.1): 定数の系列 (差分後も) では、R は最適化または線形代数で停止しますが (\"Lapack routine dgesv: system is exactly singular\"、\"non-finite value supplied by optim\"、\"initial value in 'vmmin' is not finite\"、\"system is computationally singular\")、rStats.js は定数の当てはめを返します。係数の数と同程度の 5 個以下の値では、尤度は平坦または非有界なので、R の CSS の開始値または最適化は失敗する (\"non-stationary AR part from CSS\") か、rStats.js とは別の場所で止まります。"
       },
       "functions": [
         "arima",
@@ -2267,7 +2267,7 @@
       "version": "1.35.1",
       "text": {
         "en": "- **arima with a seasonal order and a period below 1** (`arima`, 1.35.1): an error in rStats.js; R fits a seasonal lag of 0 (the seasonal AR repeats the AR), truncates a period of 0.5, and crashes for a negative period with a seasonal AR part.",
-        "ja": "- (未訳) **arima with a seasonal order and a period below 1** (`arima`, 1.35.1): an error in rStats.js; R fits a seasonal lag of 0 (the seasonal AR repeats the AR), truncates a period of 0.5, and crashes for a negative period with a seasonal AR part."
+        "ja": "- **季節次数があり周期が 1 未満の arima** (`arima`, 1.35.1): rStats.js ではエラーです。R は季節ラグ 0 を当てはめ (季節 AR は AR を繰り返す)、周期 0.5 を切り捨て、季節 AR 部分があって周期が負のときはクラッシュします。"
       },
       "functions": [
         "arima"
@@ -2315,7 +2315,7 @@
       "version": "1.35.1",
       "text": {
         "en": "- **ar of degenerate series** (`ar`, 1.35.1): with method \"ols\" on a constant series or too few values for the order R warns (\"model order: k singularities in the computation of the projection matrix\"), gives the singular orders an AIC of Inf or fails (\"argument is not a matrix\", \"non-conformable arguments\"); with method \"mle\" and order.max below 1 R stops (\"argument must be coercible to non-negative integer\", \"all parameters were fixed\"). rStats.js fits them (the mean for order 0).",
-        "ja": "- (未訳) **ar of degenerate series** (`ar`, 1.35.1): with method \"ols\" on a constant series or too few values for the order R warns (\"model order: k singularities in the computation of the projection matrix\"), gives the singular orders an AIC of Inf or fails (\"argument is not a matrix\", \"non-conformable arguments\"); with method \"mle\" and order.max below 1 R stops (\"argument must be coercible to non-negative integer\", \"all parameters were fixed\"). rStats.js fits them (the mean for order 0)."
+        "ja": "- **退化した系列の ar** (`ar`, 1.35.1): method が \"ols\" で、定数の系列または次数に対して値が少なすぎるとき、R は警告し (\"model order: k singularities in the computation of the projection matrix\")、特異な次数の AIC を Inf にするか失敗します (\"argument is not a matrix\"、\"non-conformable arguments\")。method が \"mle\" で order.max が 1 未満のとき、R は停止します (\"argument must be coercible to non-negative integer\"、\"all parameters were fixed\")。rStats.js はこれらを当てはめます (次数 0 では平均)。"
       },
       "functions": [
         "ar"
@@ -2366,7 +2366,7 @@
       "version": "1.35.1",
       "text": {
         "en": "- **ets on at most five values, and models whose criteria nearly tie** (`ets`, 1.35.1): on clean short series R and rStats.js give the same model, warnings and forecasts (162 of 192 designed calls); they differ on two values with a trend (the squared errors are minimal along a valley and each optimiser stops at another point of it: sigma² equal, alpha and beta not) and for AAA on m < n < 2m values (R keeps its starting parameters with sigma² NaN and NA forecasts). Where two models' criteria differ by less than 1e-4 relative, the choice follows the optimisers' last digits.",
-        "ja": "- (未訳) **ets on at most five values, and models whose criteria nearly tie** (`ets`, 1.35.1): on clean short series R and rStats.js give the same model, warnings and forecasts (162 of 192 designed calls); they differ on two values with a trend (the squared errors are minimal along a valley and each optimiser stops at another point of it: sigma² equal, alpha and beta not) and for AAA on m < n < 2m values (R keeps its starting parameters with sigma² NaN and NA forecasts). Where two models' criteria differ by less than 1e-4 relative, the choice follows the optimisers' last digits."
+        "ja": "- **5 個以下の値での ets と、基準がほぼ並ぶモデル** (`ets`, 1.35.1): きれいな短い系列では、R と rStats.js は同じモデル、警告、予測を返します (設計した 192 回の呼び出しのうち 162 回)。トレンドのある 2 つの値 (二乗誤差は谷に沿って最小で、各最適化がその谷の別の点で止まる: sigma² は等しく、alpha と beta は等しくない)、および m < n < 2m 個の値での AAA (R は開始パラメータを保ち、sigma² は NaN、予測は NA) では異なります。2 つのモデルの基準の差が相対で 1e-4 未満のとき、選択は最適化の最後の桁によります。"
       },
       "functions": [
         "ets"
@@ -2416,7 +2416,7 @@
       "version": "1.35.1",
       "text": {
         "en": "- **ets on series with missing values** (`ets`, `ses`, `holt`, `hw`; 1.35.1): R fails (\"No model able to be fitted\"); rStats.js fits, the missing values skipped by the filter (D0812).",
-        "ja": "- (未訳) **ets on series with missing values** (`ets`, `ses`, `holt`, `hw`; 1.35.1): R fails (\"No model able to be fitted\"); rStats.js fits, the missing values skipped by the filter (D0812)."
+        "ja": "- **欠測値のある系列での ets** (`ets`、`ses`、`holt`、`hw`; 1.35.1): R は失敗します (\"No model able to be fitted\")。rStats.js は当てはめ、欠測値はフィルタで飛ばします (D0812)。"
       },
       "functions": [
         "ets",
@@ -2467,7 +2467,7 @@
       "version": "1.35.1",
       "text": {
         "en": "- **ets's MAM on a series whose first value is 20 times the others** (`ets`, 1.35.1): rStats.js finds no admissible fit (\"no model able to be fitted\"); R's fit forecasts values that go negative.",
-        "ja": "- (未訳) **ets's MAM on a series whose first value is 20 times the others** (`ets`, 1.35.1): rStats.js finds no admissible fit (\"no model able to be fitted\"); R's fit forecasts values that go negative."
+        "ja": "- **最初の値がほかの 20 倍の系列での ets の MAM** (`ets`, 1.35.1): rStats.js は許容できる当てはめを見つけません (\"no model able to be fitted\")。R の当てはめは負になる値を予測します。"
       },
       "functions": [
         "ets"
@@ -2515,7 +2515,7 @@
       "version": "1.35.1",
       "text": {
         "en": "- **forecastArima and autoArima where R's code stops** (1.35.1): with a drift and a regressor collinear with it up to rounding R's optimiser stops (\"non-finite value supplied by optim\"); where the chosen model has no ARMA coefficient, mean or drift (ARIMA(0,d,0) with allowmean or allowdrift false) auto.arima fails (\"attempt to set an attribute on NULL\"); and its stepwise search with nmodels below the number of its starting models fails (\"subscript out of bounds\"), where rStats.js fits the first nmodels of them. rStats.js returns the fits.",
-        "ja": "- (未訳) **forecastArima and autoArima where R's code stops** (1.35.1): with a drift and a regressor collinear with it up to rounding R's optimiser stops (\"non-finite value supplied by optim\"); where the chosen model has no ARMA coefficient, mean or drift (ARIMA(0,d,0) with allowmean or allowdrift false) auto.arima fails (\"attempt to set an attribute on NULL\"); and its stepwise search with nmodels below the number of its starting models fails (\"subscript out of bounds\"), where rStats.js fits the first nmodels of them. rStats.js returns the fits."
+        "ja": "- **R のコードが停止する場合の forecastArima と autoArima** (1.35.1): ドリフトと、丸めを除いてそれと共線の回帰変数があると、R の最適化は停止します (\"non-finite value supplied by optim\")。選ばれたモデルに ARMA 係数、平均、ドリフトがないとき (allowmean または allowdrift が false の ARIMA(0,d,0))、auto.arima は失敗します (\"attempt to set an attribute on NULL\")。nmodels が開始モデルの数より小さいときの段階的探索は失敗しますが (\"subscript out of bounds\")、rStats.js はそのうち最初の nmodels 個を当てはめます。rStats.js は当てはめを返します。"
       },
       "functions": [],
       "rFunctions": [],
@@ -2563,7 +2563,7 @@
       "version": "1.35.1",
       "text": {
         "en": "- **autoArima's maximum orders and D out of range** (`autoArima`, 1.35.1): a fractional maximum order is a bound in rStats.js, where R's stepwise search raises an order while it is below the maximum and so reaches one above it (AR(1) for max.p 0.5); negative maximum orders are 0 (R's choice in every probe, but R finds no model with max.p and max.q −1 and allowmean false); a negative D is an error, which R ignores for a model that is not seasonal, fits without the seasonal difference and the mean for a seasonal one, or fails on.",
-        "ja": "- (未訳) **autoArima's maximum orders and D out of range** (`autoArima`, 1.35.1): a fractional maximum order is a bound in rStats.js, where R's stepwise search raises an order while it is below the maximum and so reaches one above it (AR(1) for max.p 0.5); negative maximum orders are 0 (R's choice in every probe, but R finds no model with max.p and max.q −1 and allowmean false); a negative D is an error, which R ignores for a model that is not seasonal, fits without the seasonal difference and the mean for a seasonal one, or fails on."
+        "ja": "- **autoArima の最大次数と範囲外の D** (`autoArima`, 1.35.1): 小数の最大次数は rStats.js では上限ですが、R の段階的探索は最大より小さい間は次数を上げるので、それを超える次数に達します (max.p が 0.5 で AR(1))。負の最大次数は 0 です (R のどの試行でもそうですが、max.p と max.q が −1 で allowmean が false のとき、R はモデルを見つけません)。負の D はエラーですが、R は季節でないモデルでは無視し、季節のモデルでは季節差分と平均なしで当てはめるか、失敗します。"
       },
       "functions": [
         "autoArima"
@@ -2612,7 +2612,7 @@
       "version": "1.35.1",
       "text": {
         "en": "- **stlm with a Box-Cox lambda, biasadj and a missing value** (`stlm`, 1.35.1): R's bias adjustment takes the variance of the residuals with the missing one (NA), so every fitted value is NA; rStats.js takes the variance of the observed residuals.",
-        "ja": "- (未訳) **stlm with a Box-Cox lambda, biasadj and a missing value** (`stlm`, 1.35.1): R's bias adjustment takes the variance of the residuals with the missing one (NA), so every fitted value is NA; rStats.js takes the variance of the observed residuals."
+        "ja": "- **Box-Cox の lambda、biasadj、欠測値がある stlm** (`stlm`, 1.35.1): R のバイアス調整は欠測のある残差の分散 (NA) をとるので、すべての当てはめ値が NA になります。rStats.js は観測された残差の分散をとります。"
       },
       "functions": [
         "stlm"
@@ -2661,7 +2661,7 @@
       "version": "1.35.1",
       "text": {
         "en": "- **Frequencies below 1 and inverted bounds** (`snaive`, `accuracy`, `boxCoxLambda`; 1.35.1): errors in rStats.js; R's snaive takes a vector's frequency 1 (the naive forecasts) and below 1 warns that the lag is not an integer and returns NA, its accuracy rounds a seasonal lag of 0.5 to 0 (a MASE of 0.0196 where the lag-1 scale gives 0.586), and BoxCox.lambda with lower above upper returns a value near upper (Guerrero, with \"NA/NaN replaced by maximum positive value\") or stops (\"wrong sign in 'by' argument\").",
-        "ja": "- (未訳) **Frequencies below 1 and inverted bounds** (`snaive`, `accuracy`, `boxCoxLambda`; 1.35.1): errors in rStats.js; R's snaive takes a vector's frequency 1 (the naive forecasts) and below 1 warns that the lag is not an integer and returns NA, its accuracy rounds a seasonal lag of 0.5 to 0 (a MASE of 0.0196 where the lag-1 scale gives 0.586), and BoxCox.lambda with lower above upper returns a value near upper (Guerrero, with \"NA/NaN replaced by maximum positive value\") or stops (\"wrong sign in 'by' argument\")."
+        "ja": "- **1 未満の周波数と逆転した限界** (`snaive`、`accuracy`、`boxCoxLambda`; 1.35.1): rStats.js ではエラーです。R の snaive はベクトルの周波数を 1 とし (naive の予測)、1 未満ではラグが整数でないと警告して NA を返します。その accuracy は季節ラグ 0.5 を 0 に丸めます (ラグ 1 の尺度では 0.586 のところ、MASE は 0.0196)。lower が upper より大きい BoxCox.lambda は、upper に近い値を返す (Guerrero で \"NA/NaN replaced by maximum positive value\") か、停止します (\"wrong sign in 'by' argument\")。"
       },
       "functions": [
         "accuracy",
@@ -2712,7 +2712,7 @@
       "version": "1.35.1",
       "text": {
         "en": "- **Too few values for the estimate** (`structTS`, `specPgram`, the unit-root tests, `ndiffs`, `nsdiffs`; 1.35.1): an error in rStats.js (fewer than two observed values for structTS and spec.pgram, too few for a test's regression); R returns NaN, the start, a value of an underdetermined fit, or 0 (ndiffs, nsdiffs).",
-        "ja": "- (未訳) **Too few values for the estimate** (`structTS`, `specPgram`, the unit-root tests, `ndiffs`, `nsdiffs`; 1.35.1): an error in rStats.js (fewer than two observed values for structTS and spec.pgram, too few for a test's regression); R returns NaN, the start, a value of an underdetermined fit, or 0 (ndiffs, nsdiffs)."
+        "ja": "- **推定には少なすぎる値** (`structTS`、`specPgram`、単位根検定、`ndiffs`、`nsdiffs`; 1.35.1): rStats.js ではエラーです (structTS と spec.pgram では観測値が 2 つ未満、検定の回帰では少なすぎる場合)。R は NaN、開始値、不足決定の当てはめの値、または 0 (ndiffs、nsdiffs) を返します。"
       },
       "functions": [
         "ndiffs",
@@ -2765,7 +2765,7 @@
       "version": "1.35.1",
       "text": {
         "en": "- **ar with missing values** (`ar`, 1.35.1): an error in rStats.js; R's Yule-Walker fit with na.pass uses the autocovariances of the pairs both observed.",
-        "ja": "- (未訳) **ar with missing values** (`ar`, 1.35.1): an error in rStats.js; R's Yule-Walker fit with na.pass uses the autocovariances of the pairs both observed."
+        "ja": "- **欠測値のある ar** (`ar`, 1.35.1): rStats.js ではエラーです。R の na.pass を使った Yule-Walker の当てはめは、両方が観測された対の自己共分散を使います。"
       },
       "functions": [
         "ar"
@@ -2814,7 +2814,7 @@
       "version": "1.35.1",
       "text": {
         "en": "- **Unit-root tests of constant or exactly fitted series** (`kpssTest`, `poTest`, the tests' long-run variance; 1.35.1): the KPSS test of a constant series is NaN (no variance about the level), poTest of columns that fit exactly is an error, and a long-run variance that is 0 up to rounding is 0 in rStats.js; R's values come from the rounding residues (0.833 for three values of 1e8; a statistic of −1.02e8), with or without summary.lm's warning \"essentially perfect fit\".",
-        "ja": "- (未訳) **Unit-root tests of constant or exactly fitted series** (`kpssTest`, `poTest`, the tests' long-run variance; 1.35.1): the KPSS test of a constant series is NaN (no variance about the level), poTest of columns that fit exactly is an error, and a long-run variance that is 0 up to rounding is 0 in rStats.js; R's values come from the rounding residues (0.833 for three values of 1e8; a statistic of −1.02e8), with or without summary.lm's warning \"essentially perfect fit\"."
+        "ja": "- **定数または厳密に当てはまる系列の単位根検定** (`kpssTest`、`poTest`、検定の長期分散; 1.35.1): 定数の系列の KPSS 検定は NaN (水準のまわりの分散がない) で、厳密に当てはまる列の poTest はエラーで、丸めを除いて 0 の長期分散は rStats.js では 0 です。R の値は丸めの残りから出ており (1e8 の 3 つの値で 0.833、統計量が −1.02e8)、summary.lm の警告 \"essentially perfect fit\" が出る場合も出ない場合もあります。"
       },
       "functions": [
         "kpssTest",
@@ -2866,7 +2866,7 @@
       "version": "1.35.1",
       "text": {
         "en": "- **ndiffs and nsdiffs where the test fails** (1.35.1): rStats.js stops the differencing silently on a series too short for the test; forecast warns with the test's own error (\"The chosen unit root test encountered an error ... From embed(): wrong embedding dimension\").",
-        "ja": "- (未訳) **ndiffs and nsdiffs where the test fails** (1.35.1): rStats.js stops the differencing silently on a series too short for the test; forecast warns with the test's own error (\"The chosen unit root test encountered an error ... From embed(): wrong embedding dimension\")."
+        "ja": "- **検定が失敗する場合の ndiffs と nsdiffs** (1.35.1): rStats.js は検定には短すぎる系列で黙って差分を止めます。forecast は検定自身のエラーとともに警告します (\"The chosen unit root test encountered an error ... From embed(): wrong embedding dimension\")。"
       },
       "functions": [],
       "rFunctions": [],
@@ -2912,7 +2912,7 @@
       "version": "1.35.1",
       "text": {
         "en": "- **dmTest's parameter** (`dmTest`, 1.35.1): rStats.js reports the t's degrees of freedom; forecast 9.0.2's parameter is c(h, power).",
-        "ja": "- (未訳) **dmTest's parameter** (`dmTest`, 1.35.1): rStats.js reports the t's degrees of freedom; forecast 9.0.2's parameter is c(h, power)."
+        "ja": "- **dmTest のパラメータ** (`dmTest`, 1.35.1): rStats.js は t の自由度を報告します。forecast 9.0.2 のパラメータは c(h, power) です。"
       },
       "functions": [
         "dmTest"

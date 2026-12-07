@@ -171,7 +171,7 @@
       "version": "1.35.1",
       "text": {
         "en": "- **density with n below 1** (`density`, 1.35.1): an error in rStats.js ('n' must be a positive number); R estimates on max(n, 512) points and returns ceiling(n) = 1 point.",
-        "ja": "- (未訳) **density with n below 1** (`density`, 1.35.1): an error in rStats.js ('n' must be a positive number); R estimates on max(n, 512) points and returns ceiling(n) = 1 point."
+        "ja": "- **n が 1 未満の density** (`density`, 1.35.1): rStats.js ではエラーです ('n' must be a positive number)。R は max(n, 512) 点で推定し、ceiling(n) = 1 点を返します。"
       },
       "functions": [
         "density"

@@ -248,7 +248,7 @@
       "version": "1.35.1",
       "text": {
         "en": "- **acf's ci** (`acf`, `ccf`; 1.35.1): rStats.js takes ci, the coverage of the band clim, which must be in (0, 1); R's ci is an argument of plot.acf, which acf without a plot ignores.",
-        "ja": "- (未訳) **acf's ci** (`acf`, `ccf`; 1.35.1): rStats.js takes ci, the coverage of the band clim, which must be in (0, 1); R's ci is an argument of plot.acf, which acf without a plot ignores."
+        "ja": "- **acf の ci** (`acf`、`ccf`; 1.35.1): rStats.js の ci は帯 clim の被覆率で、(0, 1) になければなりません。R の ci は plot.acf の引数で、プロットなしの acf はこれを無視します。"
       },
       "functions": [
         "acf",
@@ -299,7 +299,7 @@
       "version": "1.35.1",
       "text": {
         "en": "- **acf of type \"partial\" with demean false** (`acf`, 1.35.1): rStats.js takes the partial autocorrelations of the covariances about 0; R's acf hands the partial type to pacf without demean (`acf(u, type = \"partial\", demean = FALSE)` is `pacf(u)`).",
-        "ja": "- (未訳) **acf of type \"partial\" with demean false** (`acf`, 1.35.1): rStats.js takes the partial autocorrelations of the covariances about 0; R's acf hands the partial type to pacf without demean (`acf(u, type = \"partial\", demean = FALSE)` is `pacf(u)`)."
+        "ja": "- **demean が false で type が \"partial\" の acf** (`acf`, 1.35.1): rStats.js は 0 まわりの共分散の偏自己相関を返します。R の acf は partial の type を demean なしで pacf に渡します (`acf(u, type = \"partial\", demean = FALSE)` は `pacf(u)` です)。"
       },
       "functions": [
         "acf",
@@ -348,7 +348,7 @@
       "version": "1.35.1",
       "text": {
         "en": "- **The cross-correlation of one observation** (`ccf`, `acf`; 1.35.1): NaN (0/0) in rStats.js; R leaves the cross term unnormalised (`ccf(3, 5, lag.max = 0)` is 0, `acf(cbind(3, 5), demean = FALSE)` has the cross-correlation 15).",
-        "ja": "- (未訳) **The cross-correlation of one observation** (`ccf`, `acf`; 1.35.1): NaN (0/0) in rStats.js; R leaves the cross term unnormalised (`ccf(3, 5, lag.max = 0)` is 0, `acf(cbind(3, 5), demean = FALSE)` has the cross-correlation 15)."
+        "ja": "- **観測が 1 つのときの相互相関** (`ccf`、`acf`; 1.35.1): rStats.js では NaN (0/0) です。R は相互の項を正規化せずに残します (`ccf(3, 5, lag.max = 0)` は 0、`acf(cbind(3, 5), demean = FALSE)` の相互相関は 15)。"
       },
       "functions": [
         "acf",
@@ -549,7 +549,7 @@
       "version": "1.35.1",
       "text": {
         "en": "- **ca with nd in [0, 1) and caCoord of one dimension** (`ca`, `caCoord`; 1.35.1): R's ca keeps one dimension (its 1:nd is c(1, 0) or 1) and stops with supplementary points (\"non-conformable arrays\"), where rStats.js keeps none (nd truncated to 0); R's cacoord of a scaled map with one dimension drops the coordinates to a vector and stops (\"non-conformable arguments\"), where rStats.js returns the one column.",
-        "ja": "- (未訳) **ca with nd in [0, 1) and caCoord of one dimension** (`ca`, `caCoord`; 1.35.1): R's ca keeps one dimension (its 1:nd is c(1, 0) or 1) and stops with supplementary points (\"non-conformable arrays\"), where rStats.js keeps none (nd truncated to 0); R's cacoord of a scaled map with one dimension drops the coordinates to a vector and stops (\"non-conformable arguments\"), where rStats.js returns the one column."
+        "ja": "- **nd が [0, 1) の ca と 1 次元の caCoord** (`ca`、`caCoord`; 1.35.1): R の ca は 1 次元を保ち (その 1:nd は c(1, 0) または 1)、補助点があると停止します (\"non-conformable arrays\")。rStats.js は次元を残しません (nd は 0 に切り捨てられます)。R の cacoord は、1 次元のスケーリングされた地図では座標をベクトルに落として停止します (\"non-conformable arguments\")。rStats.js は 1 列を返します。"
       },
       "functions": [
         "ca",
@@ -599,7 +599,7 @@
       "version": "1.35.1",
       "text": {
         "en": "- **The summary of ca of a one-row table** (`caSummary`, 1.35.1): R stops (\"subscript out of bounds\"); rStats.js gives the tables of no dimension.",
-        "ja": "- (未訳) **The summary of ca of a one-row table** (`caSummary`, 1.35.1): R stops (\"subscript out of bounds\"); rStats.js gives the tables of no dimension."
+        "ja": "- **1 行の表の ca の summary** (`caSummary`, 1.35.1): R は停止します (\"subscript out of bounds\")。rStats.js は次元のない表を返します。"
       },
       "functions": [
         "caSummary"
@@ -807,7 +807,7 @@
       "version": "1.35.1",
       "text": {
         "en": "- **mjca's lambda \"JCA\"** (`mjca`, 1.35.1): joint correspondence analysis (an iterative fit of the Burt matrix's off-diagonal blocks) is not available; the ca package fits it.",
-        "ja": "- (未訳) **mjca's lambda \"JCA\"** (`mjca`, 1.35.1): joint correspondence analysis (an iterative fit of the Burt matrix's off-diagonal blocks) is not available; the ca package fits it."
+        "ja": "- **mjca の lambda が \"JCA\"** (`mjca`, 1.35.1): 同時対応分析 (Burt 行列の非対角ブロックの反復による当てはめ) は使えません。ca パッケージが当てはめます。"
       },
       "functions": [
         "mjca"
@@ -856,7 +856,7 @@
       "version": "1.35.1",
       "text": {
         "en": "- **mjca with missing values** (`mjca`, 1.35.1): rStats.js drops the rows with a missing value (listed in `omitted`); the ca package keeps them, the missing cell an indicator row of zeros for that variable.",
-        "ja": "- (未訳) **mjca with missing values** (`mjca`, 1.35.1): rStats.js drops the rows with a missing value (listed in `omitted`); the ca package keeps them, the missing cell an indicator row of zeros for that variable."
+        "ja": "- **欠測値のある mjca** (`mjca`, 1.35.1): rStats.js は欠測値のある行を除外します (`omitted` に列挙)。ca パッケージはそれらを残し、欠測のセルはその変数の 0 の指示行になります。"
       },
       "functions": [
         "mjca"
@@ -905,7 +905,7 @@
       "version": "1.35.1",
       "text": {
         "en": "- **mjca on supplementary variables with a subset of categories, a variable of one level or a few rows** (`mjca`, 1.35.1): the ca package stops with internal errors (\"subscript out of bounds\", \"non-conformable arguments\", \"invalid 'nrow' value\", \"dim(X) must have a positive length\"); rStats.js returns the fit.",
-        "ja": "- (未訳) **mjca on supplementary variables with a subset of categories, a variable of one level or a few rows** (`mjca`, 1.35.1): the ca package stops with internal errors (\"subscript out of bounds\", \"non-conformable arguments\", \"invalid 'nrow' value\", \"dim(X) must have a positive length\"); rStats.js returns the fit."
+        "ja": "- **カテゴリーの部分集合、水準が 1 つの変数、または行が少ない補助変数での mjca** (`mjca`, 1.35.1): ca パッケージは内部エラー (\"subscript out of bounds\"、\"non-conformable arguments\"、\"invalid 'nrow' value\"、\"dim(X) must have a positive length\") で停止します。rStats.js は当てはめを返します。"
       },
       "functions": [
         "mjca"
@@ -954,7 +954,7 @@
       "version": "1.35.1",
       "text": {
         "en": "- **mjca's numerically zero dimensions** (`mjca`, 1.35.1): rStats.js keeps the dimensions whose singular value is above 1e-12 of the largest; the ca package keeps J − Q of them, numerically zero ones (2.2e-16, 5e-9) too, with their arbitrary coordinates.",
-        "ja": "- (未訳) **mjca's numerically zero dimensions** (`mjca`, 1.35.1): rStats.js keeps the dimensions whose singular value is above 1e-12 of the largest; the ca package keeps J − Q of them, numerically zero ones (2.2e-16, 5e-9) too, with their arbitrary coordinates."
+        "ja": "- **mjca の数値的に 0 の次元** (`mjca`, 1.35.1): rStats.js は特異値が最大のものの 1e-12 を超える次元を残します。ca パッケージは J − Q 個を残し、数値的に 0 のもの (2.2e-16、5e-9) も任意の座標のまま含みます。"
       },
       "functions": [
         "mjca"
@@ -1299,7 +1299,7 @@
       "version": "1.35.1",
       "text": {
         "en": "- **A perfect fit of sammon or isoMDS** (1.35.1): R's stress is its rounding (1e-14 where rStats.js has 0); the configurations agree to 1e-6.",
-        "ja": "- (未訳) **A perfect fit of sammon or isoMDS** (1.35.1): R's stress is its rounding (1e-14 where rStats.js has 0); the configurations agree to 1e-6."
+        "ja": "- **sammon または isoMDS の完全な当てはめ** (1.35.1): R のストレスはその丸めです (rStats.js が 0 のところで 1e-14)。配置は 1e-6 まで一致します。"
       },
       "functions": [],
       "rFunctions": [],

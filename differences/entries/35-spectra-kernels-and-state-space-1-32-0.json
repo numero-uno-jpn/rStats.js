@@ -728,7 +728,7 @@
       "version": "1.35.1",
       "text": {
         "en": "- **The Fourier transform of a vector with a missing value** (`fft`, `mvfft`; 1.35.1): NaN everywhere in rStats.js (every value depends on every input); R's fft and mvfft leave some values finite (or NA only in part of them).",
-        "ja": "- (未訳) **The Fourier transform of a vector with a missing value** (`fft`, `mvfft`; 1.35.1): NaN everywhere in rStats.js (every value depends on every input); R's fft and mvfft leave some values finite (or NA only in part of them)."
+        "ja": "- **欠測値のあるベクトルの Fourier 変換** (`fft`、`mvfft`; 1.35.1): rStats.js ではすべてが NaN です (どの値もすべての入力に依存するため)。R の fft と mvfft は一部の値を有限のままにします (または一部だけ NA)。"
       },
       "functions": [
         "fft",
@@ -776,7 +776,7 @@
       "version": "1.35.1",
       "text": {
         "en": "- **The smoothed periodogram of a series near 1e8 neither demeaned nor detrended** (`specPgram`, 1.35.1): R's kernel smoothing goes through fft, so the values far below the largest (1e16) are its rounding (−0.133 where the value is 4.6e-17); rStats.js sums directly.",
-        "ja": "- (未訳) **The smoothed periodogram of a series near 1e8 neither demeaned nor detrended** (`specPgram`, 1.35.1): R's kernel smoothing goes through fft, so the values far below the largest (1e16) are its rounding (−0.133 where the value is 4.6e-17); rStats.js sums directly."
+        "ja": "- **平均を引かず、トレンドも除かない 1e8 付近の系列の平滑化ピリオドグラム** (`specPgram`, 1.35.1): R のカーネル平滑化は fft を通るので、最大値 (1e16) よりずっと小さい値はその丸めです (値が 4.6e-17 のところ −0.133)。rStats.js は直接和をとります。"
       },
       "functions": [
         "specPgram"

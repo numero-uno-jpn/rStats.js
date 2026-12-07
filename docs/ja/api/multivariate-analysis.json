@@ -42,8 +42,7 @@
   "CaCoordOptions.cols#summary": {
     "hash": "63b3ef78cd5e",
     "en": "The columns only (`true`, unless `rows` is `true` too); see `rows`.",
-    "ja": "列座標のみを返すかどうか。",
-    "stale": true
+    "ja": "列座標のみを返します (`true`。`rows` も `true` の場合を除く)。`rows` を参照してください。"
   },
   "CaCoordOptions.dim#summary": {
     "hash": "584d328d78a0",
@@ -53,14 +52,12 @@
   "CaCoordOptions.rows#summary": {
     "hash": "051b8c6cc4be",
     "en": "The rows only (`true`, unless `cols` is `true` too). As R's cacoord: both sides when `rows` and `cols` are both\nleft out or both `true`; the row coordinates when `rows` is `true`; the column coordinates in every other case\n(also `rows: false` with `cols` left out or `false`).",
-    "ja": "行座標のみを返すかどうか。",
-    "stale": true
+    "ja": "行座標のみを返します (`true`。`cols` も `true` の場合を除く)。R の cacoord と同じく、`rows` と `cols` がどちらも省略されたか、どちらも `true` のときは両側、`rows` が `true` のときは行座標、それ以外のすべての場合は列座標です (`rows: false` で `cols` が省略または `false` の場合も同じ)。"
   },
   "CaCoordOptions.type#summary": {
     "hash": "d6bee75a5a58",
     "en": "Coordinate scaling convention for the row and column maps. Default `\"standard\"` (R's cacoord: the first of its\ntypes). \"symbiplot\" scales both sides by the square roots of the singular values.",
-    "ja": "行マップと列マップの座標の尺度化方式。",
-    "stale": true
+    "ja": "行マップと列マップの座標の尺度化方式です。既定は `\"standard\"` です (R の cacoord: その最初の種類)。\"symbiplot\" は両側を特異値の平方根でスケーリングします。"
   },
   "CaFit#summary": {
     "hash": "1cbc6c50435b",
@@ -425,8 +422,7 @@
   "CovWtResult.cor#summary": {
     "hash": "446342d2304f",
     "en": "The correlation matrix, with `cor: true`: cov_ij / (sd_i sd_j) as R's cov.wt forms it (the diagonal 1 to rounding;\nNaN where a variance is 0 or not finite, unlike {@link cov2cor}).",
-    "ja": "相関行列です。`cor: true` のときに返されます。",
-    "stale": true
+    "ja": "相関行列です。`cor: true` のときに返されます。R の cov.wt が作るとおりに cov_ij / (sd_i sd_j) で、対角成分は丸めを除いて 1 です。分散が 0 または有限でないところは NaN です ({@link cov2cor} とは異なります)。"
   },
   "CovWtResult.cov#summary": {
     "hash": "01973cd2a0a4",
@@ -886,8 +882,7 @@
   "LdaOptions.tol#summary": {
     "hash": "911aae60975e",
     "en": "Numerical tolerance for rank determination and within-class covariance calculations. Default 1e-4. As MASS's lda,\nthe linear combinations of unit-variance variables whose within-groups variance is below tol^2 are rejected.",
-    "ja": "階数の判定およびクラス内共分散の計算に用いる数値許容誤差です。既定: 1e-4。",
-    "stale": true
+    "ja": "ランクの判定およびクラス内共分散の計算に用いる数値許容誤差です。既定は 1e-4 です。MASS の lda と同じく、群内分散が tol^2 より小さい、単位分散の変数の線形結合は棄却されます。"
   },
   "LdaOptions.xNames#summary": {
     "hash": "6fe4a6c35bdd",
@@ -922,8 +917,7 @@
   "LdaPredictionOptions.dimen#summary": {
     "hash": "bca1822ffd0f",
     "en": "Number of discriminant score dimensions to return (an integer of 1 or more). Defaults to all available dimensions; a larger value uses them all, as R.",
-    "ja": "返す判別得点の次元数です。既定では、利用可能なすべての次元を返します。",
-    "stale": true
+    "ja": "返す判別得点の次元数です (1 以上の整数)。既定では、利用可能なすべての次元を返します。それより大きい値は、R と同じくすべてを使います。"
   },
   "LdaPredictionOptions.method#summary": {
     "hash": "0ed5c4176e98",
@@ -1533,8 +1527,7 @@
   "SammonOptions.tol#summary": {
     "hash": "92fa04a37402",
     "en": "Stop when the stress has fallen by less than tol over the last 10 iterations (tested every 10, as R). Default `1e-4`.",
-    "ja": "少なくとも 20 回反復した後の停止判定に使用するストレスの絶対減少量です。",
-    "stale": true
+    "ja": "ストレスが直近の 10 回の反復で tol 未満しか下がらなかったとき停止します (R と同じく 10 回ごとに判定)。既定は `1e-4` です。"
   },
   "SammonOptions.y#summary": {
     "hash": "5275cbd3ff70",
@@ -1654,8 +1647,7 @@
   "cov2cor#summary": {
     "hash": "e4d48d289770",
     "en": "The correlation matrix of a covariance matrix: V_ij / sqrt(V_ii V_jj), with exact 1 on the diagonal. Equivalent to\nR's `cov2cor()`. Where a diagonal entry is not positive (or NaN), R's warning \"diag(V) had non-positive or NA\nentries; the non-finite result may be dubious\" goes to the warning handler ({@link setWarningHandler}).",
-    "ja": "共分散行列から求めた相関行列です。V_ij / sqrt(V_ii V_jj) で、対角成分は厳密に 1 です。R の `cov2cor()` と同等です。",
-    "stale": true
+    "ja": "共分散行列から求めた相関行列です。V_ij / sqrt(V_ii V_jj) で、対角成分は厳密に 1 です。R の `cov2cor()` と同等です。対角成分が正でない (または NaN の) ところでは、R の警告 \"diag(V) had non-positive or NA entries; the non-finite result may be dubious\" が警告ハンドラー ({@link setWarningHandler}) に渡されます。"
   },
   "covWt#@example": {
     "hash": "f2167be5edf2",
@@ -1665,8 +1657,7 @@
   "covWt#@throws": {
     "hash": "014fb1fe8aa1",
     "en": "RangeError for a value of `x` that is not finite (NaN, ±Infinity; R's \"'x' must contain finite values\n  only\"), negative weights or weights that do not sum to a positive number.",
-    "ja": "重みが負の場合、または重みの和が正でない場合は RangeError を投げます。",
-    "stale": true
+    "ja": "`x` の値が有限でない場合 (NaN、±Infinity。R の \"'x' must contain finite values only\")、重みが負の場合、または重みの和が正でない場合は RangeError を投げます。"
   },
   "covWt#summary": {
     "hash": "1b309b84d0e1",
@@ -1891,13 +1882,12 @@
   "promax#@example": {
     "hash": "dbf3aba9a4c0",
     "en": "⟦code1⟧\n\nScale-equivariant as {@link varimax} (R stops where its powers of the loadings underflow or overflow).",
-    "ja": "⟦code1⟧",
-    "stale": true
+    "ja": "⟦code1⟧\n\n{@link varimax} と同じく尺度に対して同変です (R は、負荷量のべきがアンダーフローまたはオーバーフローすると停止します)。"
   },
   "promax#@throws": {
     "hash": "2e8f403632ed",
     "en": "RangeError for loadings that are not finite (NaN, ±Infinity), as R: \"infinite or missing values in 'x'\".",
-    "ja": ""
+    "ja": "R と同じく、負荷量が有限でない場合 (NaN、±Infinity) は RangeError で、メッセージは \"infinite or missing values in 'x'\" です。"
   },
   "promax#summary": {
     "hash": "b8fdfe0de046",
@@ -1922,13 +1912,12 @@
   "varimax#@example": {
     "hash": "f1d53d219ef4",
     "en": "⟦code1⟧\n\nThe rotation is scale-equivariant: loadings beyond about 1e±30 are rotated as the same loadings scaled by a power\nof 2 (R stops with \"infinite or missing values in 'x'\" where its row lengths or cubes underflow or overflow, as for\nloadings of 1e-300 or 1e294).",
-    "ja": "⟦code1⟧",
-    "stale": true
+    "ja": "⟦code1⟧\n\n回転は尺度に対して同変です。約 1e±30 を超える負荷量は、同じ負荷量を 2 のべきでスケーリングしたものとして回転されます (R は、負荷量が 1e-300 や 1e294 のように行の長さや 3 乗がアンダーフローまたはオーバーフローするところで、\"infinite or missing values in 'x'\" で停止します)。"
   },
   "varimax#@throws": {
     "hash": "2e8f403632ed",
     "en": "RangeError for loadings that are not finite (NaN, ±Infinity), as R: \"infinite or missing values in 'x'\".",
-    "ja": ""
+    "ja": "R と同じく、負荷量が有限でない場合 (NaN、±Infinity) は RangeError で、メッセージは \"infinite or missing values in 'x'\" です。"
   },
   "varimax#summary": {
     "hash": "562c98fe898a",

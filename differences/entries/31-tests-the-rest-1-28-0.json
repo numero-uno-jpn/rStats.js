@@ -682,7 +682,7 @@
       "version": "1.35.1",
       "text": {
         "en": "- **The covariance of two ROC curves of one response with a missing predictor value** (`covRoc`, 1.35.1): rStats.js pairs the curves on the complete observations (as rocTest and pROC's roc.test); pROC's cov stops (\"incompatible dimensions\", \"subscript out of bounds\") or takes the curves as they are (1.6835e-4, where its value on the complete cases is rStats.js's 1.1185e-4).",
-        "ja": "- (未訳) **The covariance of two ROC curves of one response with a missing predictor value** (`covRoc`, 1.35.1): rStats.js pairs the curves on the complete observations (as rocTest and pROC's roc.test); pROC's cov stops (\"incompatible dimensions\", \"subscript out of bounds\") or takes the curves as they are (1.6835e-4, where its value on the complete cases is rStats.js's 1.1185e-4)."
+        "ja": "- **予測変数に欠測値がある 1 つの応答の 2 つの ROC 曲線の共分散** (`covRoc`, 1.35.1): rStats.js は (rocTest や pROC の roc.test と同じく) 完全な観測で曲線を対にします。pROC の cov は停止する (\"incompatible dimensions\"、\"subscript out of bounds\") か、曲線をそのまま取ります (完全な症例での値が rStats.js の 1.1185e-4 のところ、1.6835e-4)。"
       },
       "functions": [
         "covRoc"
@@ -729,7 +729,7 @@
       "version": "1.35.1",
       "text": {
         "en": "- **The power of two ROC curves with the bootstrap** (`powerRocTest`, 1.35.1): pROC draws one bootstrap only (its next uniform is that after var of the first curve) and its variance of the difference is negative or off (power NaN with \"NaNs produced\"); rStats.js bootstraps var, var and cov.",
-        "ja": "- (未訳) **The power of two ROC curves with the bootstrap** (`powerRocTest`, 1.35.1): pROC draws one bootstrap only (its next uniform is that after var of the first curve) and its variance of the difference is negative or off (power NaN with \"NaNs produced\"); rStats.js bootstraps var, var and cov."
+        "ja": "- **ブートストラップを使った 2 つの ROC 曲線の検出力** (`powerRocTest`, 1.35.1): pROC はブートストラップを 1 回だけ引き (その次の一様乱数は最初の曲線の var の後のもの)、差の分散は負または外れています (検出力は \"NaNs produced\" とともに NaN)。rStats.js は var、var、cov をブートストラップします。"
       },
       "functions": [
         "powerRocTest"
@@ -777,7 +777,7 @@
       "version": "1.35.1",
       "text": {
         "en": "- **rocTest of two curves with partialAuc** (`rocTest`, 1.35.1): rStats.js applies partialAuc (and refuses it with DeLong's test); pROC's roc.test of two roc objects reuses each curve's own AUC (reuse.auc = TRUE: the curves were made without a partial AUC), so it tests the full AUCs (estimates 0.5 and 0.645 where the partial AUCs are 0.02 and 0.054).",
-        "ja": "- (未訳) **rocTest of two curves with partialAuc** (`rocTest`, 1.35.1): rStats.js applies partialAuc (and refuses it with DeLong's test); pROC's roc.test of two roc objects reuses each curve's own AUC (reuse.auc = TRUE: the curves were made without a partial AUC), so it tests the full AUCs (estimates 0.5 and 0.645 where the partial AUCs are 0.02 and 0.054)."
+        "ja": "- **partialAuc を指定した 2 つの曲線の rocTest** (`rocTest`, 1.35.1): rStats.js は partialAuc を適用します (DeLong の検定では拒否します)。pROC の 2 つの roc オブジェクトの roc.test は各曲線自身の AUC を再利用するので (reuse.auc = TRUE: 曲線は部分 AUC なしで作られている)、全体の AUC を検定します (部分 AUC が 0.02 と 0.054 のところ、推定値は 0.5 と 0.645)。"
       },
       "functions": [
         "rocTest"
@@ -823,7 +823,7 @@
       "version": "1.35.1",
       "text": {
         "en": "- **Method comparison on an offset of 1e8** (`mcreg`, 1.35.1): mcr's sums of squares about the means lose their digits (intercepts 1e-6 to 1e-1 relative off); rStats.js subtracts a reference value first.",
-        "ja": "- (未訳) **Method comparison on an offset of 1e8** (`mcreg`, 1.35.1): mcr's sums of squares about the means lose their digits (intercepts 1e-6 to 1e-1 relative off); rStats.js subtracts a reference value first."
+        "ja": "- **1e8 のオフセットでの方法比較** (`mcreg`, 1.35.1): mcr の平均まわりの平方和は桁を失います (切片が相対で 1e-6 から 1e-1 ずれる)。rStats.js はまず基準値を引きます。"
       },
       "functions": [
         "mcreg"
@@ -869,7 +869,7 @@
       "version": "1.35.1",
       "text": {
         "en": "- **Deming regression with a negative error ratio** (`mcreg`, 1.35.1): the ratio has no meaning; mcr and rStats.js both return Deming fits, which differ (rStats.js may make it an error, as D0401).",
-        "ja": "- (未訳) **Deming regression with a negative error ratio** (`mcreg`, 1.35.1): the ratio has no meaning; mcr and rStats.js both return Deming fits, which differ (rStats.js may make it an error, as D0401)."
+        "ja": "- **誤差比が負の Deming 回帰** (`mcreg`, 1.35.1): 比には意味がありません。mcr と rStats.js はどちらも Deming の当てはめを返しますが、それらは異なります (rStats.js はエラーにすることがあります。D0401 と同じ)。"
       },
       "functions": [
         "mcreg"
@@ -915,7 +915,7 @@
       "version": "1.35.1",
       "text": {
         "en": "- **The nested bootstrap of equivariant Passing-Bablok with Student intervals** (`mcreg`, 1.35.1): mcr stops (\"missing value where TRUE/FALSE needed\"); rStats.js gives the intervals.",
-        "ja": "- (未訳) **The nested bootstrap of equivariant Passing-Bablok with Student intervals** (`mcreg`, 1.35.1): mcr stops (\"missing value where TRUE/FALSE needed\"); rStats.js gives the intervals."
+        "ja": "- **Student 区間を使う同変な Passing-Bablok の入れ子のブートストラップ** (`mcreg`, 1.35.1): mcr は停止します (\"missing value where TRUE/FALSE needed\")。rStats.js は区間を返します。"
       },
       "functions": [
         "mcreg"
@@ -964,7 +964,7 @@
       "version": "1.35.1",
       "text": {
         "en": "- **Cohen's d of data with a large common offset** (`cohensD` and the other standardized differences, 1.35.1): on 1e8 plus values of 1e-5 R's d is up to 1.5e-5 relative off; rStats.js's is the exact d.",
-        "ja": "- (未訳) **Cohen's d of data with a large common offset** (`cohensD` and the other standardized differences, 1.35.1): on 1e8 plus values of 1e-5 R's d is up to 1.5e-5 relative off; rStats.js's is the exact d."
+        "ja": "- **共通のオフセットが大きいデータでの Cohen の d** (`cohensD` とそのほかの標準化された差, 1.35.1): 1e8 に 1e-5 の値を加えたデータでは、R の d は相対で最大 1.5e-5 ずれます。rStats.js のものは厳密な d です。"
       },
       "functions": [
         "cohensD"
@@ -1010,7 +1010,7 @@
       "version": "1.35.1",
       "text": {
         "en": "- **Effect sizes at the edges** (`hedgesG`, `etaSquared` and the others, 1.35.1): Hedges' J of 1 degree of freedom is 0, so R's open side of a one-sided interval is J times an infinity, NaN, where rStats.js keeps it ±Inf; and a term whose stratum has a residual sum of squares of 0 (F infinite) has rStats.js's limits as F grows (1), where effectsize gives NA (\"Some CIs could not be estimated due to non-finite F, df, or df_error values.\").",
-        "ja": "- (未訳) **Effect sizes at the edges** (`hedgesG`, `etaSquared` and the others, 1.35.1): Hedges' J of 1 degree of freedom is 0, so R's open side of a one-sided interval is J times an infinity, NaN, where rStats.js keeps it ±Inf; and a term whose stratum has a residual sum of squares of 0 (F infinite) has rStats.js's limits as F grows (1), where effectsize gives NA (\"Some CIs could not be estimated due to non-finite F, df, or df_error values.\")."
+        "ja": "- **端での効果量** (`hedgesG`、`etaSquared` とそのほか, 1.35.1): 自由度 1 の Hedges の J は 0 なので、R の片側区間の開いた側は J 倍の無限大、すなわち NaN になりますが、rStats.js は ±Inf を保ちます。また層の残差平方和が 0 の項 (F が無限大) では、rStats.js の限界は F が大きくなるときの極限 (1) ですが、effectsize は NA を返します (\"Some CIs could not be estimated due to non-finite F, df, or df_error values.\")。"
       },
       "functions": [
         "etaSquared",

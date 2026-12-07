@@ -705,7 +705,7 @@
       "version": "1.35.1",
       "text": {
         "en": "- **Data of 1e8 with spreads of 1e-6 or a few units** (`lmInfluence`, `glmInfluence`, `tsumTOST` and the others, 1.35.1): the design, the residuals or the rounding of the means are at the limit of the doubles, and R's QR and long double sums and rStats.js's round differently (a t of −0.49908 in both where the exact one is −0.48245).",
-        "ja": "- (未訳) **Data of 1e8 with spreads of 1e-6 or a few units** (`lmInfluence`, `glmInfluence`, `tsumTOST` and the others, 1.35.1): the design, the residuals or the rounding of the means are at the limit of the doubles, and R's QR and long double sums and rStats.js's round differently (a t of −0.49908 in both where the exact one is −0.48245)."
+        "ja": "- **標準偏差が 1e-6 または数単位で、値が 1e8 のデータ** (`lmInfluence`、`glmInfluence`、`tsumTOST` などすべて, 1.35.1): 計画行列、残差、平均の丸めが倍精度の限界にあり、R の QR と long double の和と、rStats.js とでは丸めが異なります (どちらも t は −0.49908 ですが、厳密な値は −0.48245)。"
       },
       "functions": [
         "glmInfluence",
@@ -758,7 +758,7 @@
       "version": "1.35.1",
       "text": {
         "en": "- **skewness, kurtosis, meanAD and modes drop missing values** (1.35.1, documented): DescTools' Skew, Kurt, MeanAD and Mode (na.rm = FALSE by default) return NA (`Skew(c(0, NA, 0, 3.8e294))`, `Mode(c(1, 1, 2, NA))`); with nothing left rStats.js's type 2 stops as e1071 (\"Need at least 3 complete observations.\").",
-        "ja": "- (未訳) **skewness, kurtosis, meanAD and modes drop missing values** (1.35.1, documented): DescTools' Skew, Kurt, MeanAD and Mode (na.rm = FALSE by default) return NA (`Skew(c(0, NA, 0, 3.8e294))`, `Mode(c(1, 1, 2, NA))`); with nothing left rStats.js's type 2 stops as e1071 (\"Need at least 3 complete observations.\")."
+        "ja": "- **skewness、kurtosis、meanAD、modes は欠測値を除外します** (1.35.1, 文書化済み): DescTools の Skew、Kurt、MeanAD、Mode (na.rm の既定は FALSE) は NA を返します (`Skew(c(0, NA, 0, 3.8e294))`、`Mode(c(1, 1, 2, NA))`)。何も残らないとき、rStats.js の type 2 は e1071 と同じく停止します (\"Need at least 3 complete observations.\")。"
       },
       "functions": [],
       "rFunctions": [],
@@ -2004,7 +2004,7 @@
       "version": "1.35.1",
       "text": {
         "en": "- **pmvt in two dimensions far in the upper tail with maxpts below 1000** (`pmvt`, 1.35.1; a limitation): for probabilities of 1e-11 to 1e-8 rStats.js's quasi-Monte Carlo with 64 to 100 points a shift misses the small values of the chi factor that carry the tail, and its value and error estimate are too small (3.2e-13 with 7.7e-13 for R's 3.94e-11; with maxpts 1e6 3.52e-11); mvtnorm computes the two-dimensional t exactly.",
-        "ja": "- (未訳) **pmvt in two dimensions far in the upper tail with maxpts below 1000** (`pmvt`, 1.35.1; a limitation): for probabilities of 1e-11 to 1e-8 rStats.js's quasi-Monte Carlo with 64 to 100 points a shift misses the small values of the chi factor that carry the tail, and its value and error estimate are too small (3.2e-13 with 7.7e-13 for R's 3.94e-11; with maxpts 1e6 3.52e-11); mvtnorm computes the two-dimensional t exactly."
+        "ja": "- **maxpts が 1000 未満のときの、上側の裾の奥での 2 次元の pmvt** (`pmvt`, 1.35.1; 制限事項): 確率が 1e-11 から 1e-8 のとき、rStats.js の準モンテカルロは 64 から 100 点のシフトで、裾を担うカイ因子の小さな値を取りこぼし、値も誤差推定も小さすぎます (R の 3.94e-11 に対して 3.2e-13 で、誤差推定は 7.7e-13。maxpts が 1e6 では 3.52e-11)。mvtnorm は 2 次元の t 分布を厳密に計算します。"
       },
       "functions": [
         "pmvt"
@@ -2512,7 +2512,7 @@
       "version": "1.35.1",
       "text": {
         "en": "- **Random normal values with a negative sd** (`rnorm`, `arimaSim`; 1.35.1): NaN in both; R warns \"NAs produced\", rStats.js's generators give no warning.",
-        "ja": "- (未訳) **Random normal values with a negative sd** (`rnorm`, `arimaSim`; 1.35.1): NaN in both; R warns \"NAs produced\", rStats.js's generators give no warning."
+        "ja": "- **sd が負のときの正規乱数** (`rnorm`、`arimaSim`; 1.35.1): どちらも NaN です。R は \"NAs produced\" と警告しますが、rStats.js の生成器は警告を出しません。"
       },
       "functions": [
         "arimaSim",
@@ -2563,7 +2563,7 @@
       "version": "1.35.1",
       "text": {
         "en": "- **rlogis with a negative scale** (`rlogis`, 1.35.1): R draws location + scale · logit(u), the mirror image, where its dlogis, plogis and qlogis are NaN; rStats.js gives NaN, as its density (the stream of uniforms is the same).",
-        "ja": "- (未訳) **rlogis with a negative scale** (`rlogis`, 1.35.1): R draws location + scale · logit(u), the mirror image, where its dlogis, plogis and qlogis are NaN; rStats.js gives NaN, as its density (the stream of uniforms is the same)."
+        "ja": "- **scale が負のときの rlogis** (`rlogis`, 1.35.1): R は鏡像である location + scale · logit(u) を生成しますが、R の dlogis、plogis、qlogis は NaN です。rStats.js は密度と同じく NaN を返します (一様乱数の流れは同じです)。"
       },
       "functions": [
         "rlogis"
@@ -2610,7 +2610,7 @@
       "version": "1.35.1",
       "text": {
         "en": "- **rweibull with scale 0** (`rweibull`, 1.35.1): R gives 0 whatever the shape, also for shape 0, which defines no distribution; rStats.js gives NaN for a shape that is not positive.",
-        "ja": "- (未訳) **rweibull with scale 0** (`rweibull`, 1.35.1): R gives 0 whatever the shape, also for shape 0, which defines no distribution; rStats.js gives NaN for a shape that is not positive."
+        "ja": "- **scale が 0 のときの rweibull** (`rweibull`, 1.35.1): R は形状が何であっても 0 を返します。分布を定めない形状 0 のときも同じです。rStats.js は形状が正でないとき NaN を返します。"
       },
       "functions": [
         "rweibull"
@@ -2658,7 +2658,7 @@
       "version": "1.35.1",
       "text": {
         "en": "- **rWishart with df NaN or n not a positive count** (`rWishart`, 1.35.1): R returns NaN matrices for df NaN, and one matrix (using its draws) for n = 0, −1, NA or NaN; rStats.js stops for df NaN (\"inconsistent degrees of freedom and dimension\", as for any df below the dimension), returns no matrix for n = 0 and stops for the others.",
-        "ja": "- (未訳) **rWishart with df NaN or n not a positive count** (`rWishart`, 1.35.1): R returns NaN matrices for df NaN, and one matrix (using its draws) for n = 0, −1, NA or NaN; rStats.js stops for df NaN (\"inconsistent degrees of freedom and dimension\", as for any df below the dimension), returns no matrix for n = 0 and stops for the others."
+        "ja": "- **df が NaN、または n が正の個数でないときの rWishart** (`rWishart`, 1.35.1): R は df が NaN のとき NaN の行列を返し、n = 0、−1、NA、NaN のときは (乱数を使って) 行列を 1 つ返します。rStats.js は df が NaN のとき停止し (\"inconsistent degrees of freedom and dimension\"、次元より小さい df と同じ)、n = 0 では行列を返さず、それ以外では停止します。"
       },
       "functions": [
         "rWishart"
@@ -2706,7 +2706,7 @@
       "version": "1.35.1",
       "text": {
         "en": "- **mvrnorm's check of a nearly singular Sigma with tol below 1e-8** (`mvrnorm`, 1.35.1): it is decided by the sign of eigenvalues of the order of 1e-17, which R's LAPACK and rStats.js round differently, so either may accept a Sigma the other refuses.",
-        "ja": "- (未訳) **mvrnorm's check of a nearly singular Sigma with tol below 1e-8** (`mvrnorm`, 1.35.1): it is decided by the sign of eigenvalues of the order of 1e-17, which R's LAPACK and rStats.js round differently, so either may accept a Sigma the other refuses."
+        "ja": "- **tol が 1e-8 未満のときの、ほぼ特異な Sigma に対する mvrnorm の検査** (`mvrnorm`, 1.35.1): 1e-17 程度の固有値の符号で決まり、R の LAPACK と rStats.js とでは丸めが異なるため、一方が受け入れる Sigma を他方が拒否することがあります。"
       },
       "functions": [
         "mvrnorm"
@@ -3985,7 +3985,7 @@
       "version": "1.35.1",
       "text": {
         "en": "- **aovEz on a response far from 1** (`aovEz`, 1.35.1; as D0733): car and afex fail (\"infinite or missing values in 'x'\" near 1e300, \"residual sum of squares is 0\") or judge with absolute tolerances (an exact scaling by 2^-20 gives R's uncorrected df 2 for rStats.js's GG-corrected 1.53; near 1e-300 R's F is NaN); rStats.js's results are those of the response rescaled, and its check of a zero residual is relative.",
-        "ja": "- (未訳) **aovEz on a response far from 1** (`aovEz`, 1.35.1; as D0733): car and afex fail (\"infinite or missing values in 'x'\" near 1e300, \"residual sum of squares is 0\") or judge with absolute tolerances (an exact scaling by 2^-20 gives R's uncorrected df 2 for rStats.js's GG-corrected 1.53; near 1e-300 R's F is NaN); rStats.js's results are those of the response rescaled, and its check of a zero residual is relative."
+        "ja": "- **1 から遠い応答での aovEz** (`aovEz`, 1.35.1; D0733 と同じ): car と afex は失敗する (\"infinite or missing values in 'x'\" (1e300 付近)、\"residual sum of squares is 0\") か、絶対許容誤差で判定します (2^-20 による厳密なスケーリングで、rStats.js の GG 補正済みの 1.53 に対して R の未補正の df は 2。1e-300 付近では R の F は NaN)。rStats.js の結果は応答を再スケーリングしたものの結果であり、残差 0 の検査は相対です。"
       },
       "functions": [
         "aovEz"
@@ -4037,7 +4037,7 @@
       "version": "1.35.1",
       "text": {
         "en": "- **aovEz's warning for subjects removed for a missing response** (1.35.1): rStats.js's warning names the removal; afex's goes on to print the first rows of the removed cases (R's print of a data frame).",
-        "ja": "- (未訳) **aovEz's warning for subjects removed for a missing response** (1.35.1): rStats.js's warning names the removal; afex's goes on to print the first rows of the removed cases (R's print of a data frame)."
+        "ja": "- **応答の欠測で除外された被験者に対する aovEz の警告** (1.35.1): rStats.js の警告は除外されたことを示します。afex の警告は続けて除外された症例の最初の行を表示します (R のデータフレームの表示)。"
       },
       "functions": [],
       "rFunctions": [],
@@ -6984,7 +6984,7 @@
       "version": "1.35.1",
       "text": {
         "en": "- **TOSTER's bootstrap and Wilcoxon tests where R stops or does not converge** (`bootTTOST`, `wilcoxTOST`; 1.35.1): TOSTER stops (\"'mu' must be a single number\" with eqbound_type SMD, \"'partial' index 0 outside bounds\" in its quantiles, \"missing values and NaN's not allowed\", \"missing value where TRUE/FALSE needed\"), and on data of about 1e300 with zeros and ties the root search of R's normal-approximation interval (absolute tolerance 1e-4) does not converge in 1000 iterations and stops anywhere near the jump at 0 (a limit −2.46e58 where at scale 1 it is 8.8e-5); rStats.js gives the results.",
-        "ja": "- (未訳) **TOSTER's bootstrap and Wilcoxon tests where R stops or does not converge** (`bootTTOST`, `wilcoxTOST`; 1.35.1): TOSTER stops (\"'mu' must be a single number\" with eqbound_type SMD, \"'partial' index 0 outside bounds\" in its quantiles, \"missing values and NaN's not allowed\", \"missing value where TRUE/FALSE needed\"), and on data of about 1e300 with zeros and ties the root search of R's normal-approximation interval (absolute tolerance 1e-4) does not converge in 1000 iterations and stops anywhere near the jump at 0 (a limit −2.46e58 where at scale 1 it is 8.8e-5); rStats.js gives the results."
+        "ja": "- **R が停止または収束しない場合の TOSTER のブートストラップ検定と Wilcoxon 検定** (`bootTTOST`, `wilcoxTOST`; 1.35.1): TOSTER は停止します (eqbound_type が SMD のとき \"'mu' must be a single number\"、その分位点で \"'partial' index 0 outside bounds\"、\"missing values and NaN's not allowed\"、\"missing value where TRUE/FALSE needed\")。また 0 と同順位を含む 1e300 程度のデータでは、R の正規近似の区間の根探索 (絶対許容誤差 1e-4) が 1000 回の反復で収束せず、0 での跳びの付近のどこかで停止します (限界が −2.46e58 になります。尺度 1 では 8.8e-5 です)。rStats.js は結果を返します。"
       },
       "functions": [
         "bootTTOST",
@@ -7041,7 +7041,7 @@
       "version": "1.35.1",
       "text": {
         "en": "- **TOSTER's t tests on constant data or with a second group half given** (`tsumTOST`, 1.35.1): constant data are an error (\"data are essentially constant\", as t.test), where TOSTER gives infinite or NaN statistics; n2 or sd2 without m2, or paired without m2, is an error, where TOSTER ignores them and tests one sample.",
-        "ja": "- (未訳) **TOSTER's t tests on constant data or with a second group half given** (`tsumTOST`, 1.35.1): constant data are an error (\"data are essentially constant\", as t.test), where TOSTER gives infinite or NaN statistics; n2 or sd2 without m2, or paired without m2, is an error, where TOSTER ignores them and tests one sample."
+        "ja": "- **定数データ、または第 2 群の指定が半端な場合の TOSTER の t 検定** (`tsumTOST`, 1.35.1): 定数データはエラーです (t.test と同じく \"data are essentially constant\")。TOSTER は無限大または NaN の統計量を返します。m2 なしの n2 または sd2、あるいは m2 なしの paired はエラーですが、TOSTER はそれらを無視して 1 標本を検定します。"
       },
       "functions": [
         "tsumTOST"
@@ -7092,7 +7092,7 @@
       "version": "1.35.1",
       "text": {
         "en": "- **Paired summary statistics with n1 ≠ n2** (the TOSTER-style tests, 1.35.1): TOSTER's t test uses the smaller n (\"Unequal number of pairs; using smallest n\") but its standardized difference uses n1 (df 39 against the t test's 19); rStats.js uses the smaller n throughout.",
-        "ja": "- (未訳) **Paired summary statistics with n1 ≠ n2** (the TOSTER-style tests, 1.35.1): TOSTER's t test uses the smaller n (\"Unequal number of pairs; using smallest n\") but its standardized difference uses n1 (df 39 against the t test's 19); rStats.js uses the smaller n throughout."
+        "ja": "- **n1 ≠ n2 の対応のある要約統計量** (TOSTER 方式の検定, 1.35.1): TOSTER の t 検定は小さいほうの n を使います (\"Unequal number of pairs; using smallest n\") が、標準化された差は n1 を使います (t 検定の df 19 に対して df 39)。rStats.js は全体で小さいほうの n を使います。"
       },
       "functions": [],
       "rFunctions": [],
@@ -7138,7 +7138,7 @@
       "version": "1.35.1",
       "text": {
         "en": "- **polychor on degenerate tables** (`polychor`, 1.35.1): with constant x polycor stops (\"missing value where TRUE/FALSE needed\") where rStats.js returns rho NaN; with ML and std.err where the correlation stops at polycor's bound 0.9999 its finite-difference Hessian is singular and it stops (\"Lapack routine dgesv: system is exactly singular\") where rStats.js returns 0.9999 with its warnings and var NaN; and near ±1 the two-step likelihood is flat to 1e-13 over an interval, so the two stop at different points of it (polycor's once 3.6e-6 below the maximum).",
-        "ja": "- (未訳) **polychor on degenerate tables** (`polychor`, 1.35.1): with constant x polycor stops (\"missing value where TRUE/FALSE needed\") where rStats.js returns rho NaN; with ML and std.err where the correlation stops at polycor's bound 0.9999 its finite-difference Hessian is singular and it stops (\"Lapack routine dgesv: system is exactly singular\") where rStats.js returns 0.9999 with its warnings and var NaN; and near ±1 the two-step likelihood is flat to 1e-13 over an interval, so the two stop at different points of it (polycor's once 3.6e-6 below the maximum)."
+        "ja": "- **退化した表での polychor** (`polychor`, 1.35.1): x が定数のとき、polycor は停止します (\"missing value where TRUE/FALSE needed\") が、rStats.js は rho が NaN を返します。ML と std.err で相関が polycor の境界 0.9999 で止まるとき、その有限差分のヘッセ行列は特異で、polycor は停止します (\"Lapack routine dgesv: system is exactly singular\") が、rStats.js は警告つきで 0.9999 を返し、var は NaN です。また ±1 付近では 2 段階の尤度がある区間で 1e-13 まで平坦なので、両者はその区間の別の点で止まります (polycor は最大値より 3.6e-6 下で止まったことがあります)。"
       },
       "functions": [
         "polychor"
@@ -7191,7 +7191,7 @@
       "version": "1.35.1",
       "text": {
         "en": "- **The open end of BSDA's one-sided intervals** (1.35.1, documented): BSDA reports NA; rStats.js −Inf or Inf.",
-        "ja": "- (未訳) **The open end of BSDA's one-sided intervals** (1.35.1, documented): BSDA reports NA; rStats.js −Inf or Inf."
+        "ja": "- **BSDA の片側区間の開いた端** (1.35.1, 文書化済み): BSDA は NA を報告し、rStats.js は −Inf または Inf を返します。"
       },
       "functions": [],
       "rFunctions": [],
@@ -7238,7 +7238,7 @@
       "version": "1.35.1",
       "text": {
         "en": "- **The score interval of the odds ratio of a table with an empty row or column** (`oddsRatio` with method \"score\", epiR's epi.2by2; 1.35.1): epiR stops (\"missing value where TRUE/FALSE needed\", \"f() values at end points not of opposite sign\", \"object 'ceval.p' not found\"); rStats.js gives the estimate NaN and [0, Inf] (0 and its upper limit for the zero cell).",
-        "ja": "- (未訳) **The score interval of the odds ratio of a table with an empty row or column** (`oddsRatio` with method \"score\", epiR's epi.2by2; 1.35.1): epiR stops (\"missing value where TRUE/FALSE needed\", \"f() values at end points not of opposite sign\", \"object 'ceval.p' not found\"); rStats.js gives the estimate NaN and [0, Inf] (0 and its upper limit for the zero cell)."
+        "ja": "- **空の行または列を持つ表のオッズ比のスコア区間** (method が \"score\" の `oddsRatio`、epiR の epi.2by2; 1.35.1): epiR は停止します (\"missing value where TRUE/FALSE needed\"、\"f() values at end points not of opposite sign\"、\"object 'ceval.p' not found\")。rStats.js は推定値 NaN と [0, Inf] を返します (0 のセルでは 0 とその上限)。"
       },
       "functions": [
         "oddsRatio"
@@ -7289,7 +7289,7 @@
       "version": "1.35.1",
       "text": {
         "en": "- **icc, kappamFleiss and partialR with missing ratings** (1.35.1, documented): an error in rStats.js; irr gives NA or stops (\"subscript out of bounds\"), psych's partial.r uses pairwise complete correlations.",
-        "ja": "- (未訳) **icc, kappamFleiss and partialR with missing ratings** (1.35.1, documented): an error in rStats.js; irr gives NA or stops (\"subscript out of bounds\"), psych's partial.r uses pairwise complete correlations."
+        "ja": "- **評価の欠測がある icc、kappamFleiss、partialR** (1.35.1, 文書化済み): rStats.js ではエラーです。irr は NA を返すか停止し (\"subscript out of bounds\")、psych の partial.r は対ごとの完全な相関を使います。"
       },
       "functions": [],
       "rFunctions": [],
@@ -7338,7 +7338,7 @@
       "version": "1.35.1",
       "text": {
         "en": "- **R's warnings not given** (`cronbachAlpha`, `grubbsTest`, `propTrendTest`; 1.35.1): psych's alpha of 10000 rows warns \"Number of categories should be increased in order to count frequencies\" (its table of response frequencies); outliers' Grubbs p-value at G's largest value takes the square root of a rounding residue below 0 (\"NaNs produced\"); prop.trend.test's internal anova warns \"ANOVA F-tests on an essentially perfect fit are unreliable\" where the proportions lie on the line of the scores. The values agree; rStats.js does not warn.",
-        "ja": "- (未訳) **R's warnings not given** (`cronbachAlpha`, `grubbsTest`, `propTrendTest`; 1.35.1): psych's alpha of 10000 rows warns \"Number of categories should be increased in order to count frequencies\" (its table of response frequencies); outliers' Grubbs p-value at G's largest value takes the square root of a rounding residue below 0 (\"NaNs produced\"); prop.trend.test's internal anova warns \"ANOVA F-tests on an essentially perfect fit are unreliable\" where the proportions lie on the line of the scores. The values agree; rStats.js does not warn."
+        "ja": "- **出さない R の警告** (`cronbachAlpha`、`grubbsTest`、`propTrendTest`; 1.35.1): psych の alpha は 10000 行で \"Number of categories should be increased in order to count frequencies\" と警告します (反応度数の表について)。outliers の Grubbs の p 値は、G の最大値のところで 0 未満の丸めの残りの平方根をとります (\"NaNs produced\")。prop.trend.test の内部の anova は、割合がスコアの直線上にあるとき \"ANOVA F-tests on an essentially perfect fit are unreliable\" と警告します。値は一致します。rStats.js は警告しません。"
       },
       "functions": [
         "cronbachAlpha",
@@ -7396,7 +7396,7 @@
       "version": "1.35.1",
       "text": {
         "en": "- **omega of a correlation matrix that is not positive definite** (`omega`, 1.35.1): with fewer observations than items psych smooths the matrix and its minres fit is ill-determined there; R's values differ from rStats.js's by 1e-5 to 1e-2, with R's notes and warnings of its own.",
-        "ja": "- (未訳) **omega of a correlation matrix that is not positive definite** (`omega`, 1.35.1): with fewer observations than items psych smooths the matrix and its minres fit is ill-determined there; R's values differ from rStats.js's by 1e-5 to 1e-2, with R's notes and warnings of its own."
+        "ja": "- **正定値でない相関行列の omega** (`omega`, 1.35.1): 観測数が項目数より少ないとき、psych は行列を平滑化し、その minres の当てはめはそこで定まりません。R の値は rStats.js の値と 1e-5 から 1e-2 異なり、R 独自の注記と警告が出ます。"
       },
       "functions": [
         "omega"
@@ -7689,7 +7689,7 @@
       "version": "1.35.1",
       "text": {
         "en": "- **pivotWider's values_fill in a counted column** (`pivotWider` with valuesFn length, 1.35.1): tidyr stops where values_fill cannot be cast to the integer column (\"Can't convert from `fill` <double> to <integer> due to loss of precision\"); rStats.js's columns are numbers, so a fill of −1.5 goes in.",
-        "ja": "- (未訳) **pivotWider's values_fill in a counted column** (`pivotWider` with valuesFn length, 1.35.1): tidyr stops where values_fill cannot be cast to the integer column (\"Can't convert from `fill` <double> to <integer> due to loss of precision\"); rStats.js's columns are numbers, so a fill of −1.5 goes in."
+        "ja": "- **度数の列での pivotWider の values_fill** (長さの `pivotWider` と valuesFn, 1.35.1): values_fill が整数の列に変換できないとき、tidyr は停止します (\"Can't convert from `fill` <double> to <integer> due to loss of precision\")。rStats.js の列は数値なので、−1.5 の穴埋めが入ります。"
       },
       "functions": [
         "pivotWider"
@@ -7985,7 +7985,7 @@
       "version": "1.35.1",
       "text": {
         "en": "- **Influence measures of a glm with a constant covariate** (`glmInfluence`, 1.35.1): R's influence functions fail (\"NA/NaN/Inf in foreign function call\") or give the leverage-1 sigma; rStats.js leaves the aliased column out.",
-        "ja": "- (未訳) **Influence measures of a glm with a constant covariate** (`glmInfluence`, 1.35.1): R's influence functions fail (\"NA/NaN/Inf in foreign function call\") or give the leverage-1 sigma; rStats.js leaves the aliased column out."
+        "ja": "- **定数の共変量を持つ glm の影響尺度** (`glmInfluence`, 1.35.1): R の影響関数は失敗する (\"NA/NaN/Inf in foreign function call\") か、てこ比 1 の sigma を返します。rStats.js は別名の列を除きます。"
       },
       "functions": [
         "glmInfluence"
@@ -8034,7 +8034,7 @@
       "version": "1.35.1",
       "text": {
         "en": "- **Responses and inputs near 1e300, 1e308 or 1e-300 in the ANOVA helpers, the self-starting models and rlm** (`seContrast`, `modelTables`, `SSlogis` and the other self-starting models, `rlm`; 1.35.1): R's QR, sums of squares and products overflow or underflow (\"NA/NaN/Inf in foreign function call\", NaN, Inf; Vm·input / (K + input) Inf and 0·Inf NaN in a gradient), and MASS's rlm loses accuracy or stops; rStats.js's results are those of the data scaled by a power of 2 and scaled back (as D0684), or the limits (Vm, 0) of a self-starting model.",
-        "ja": "- (未訳) **Responses and inputs near 1e300, 1e308 or 1e-300 in the ANOVA helpers, the self-starting models and rlm** (`seContrast`, `modelTables`, `SSlogis` and the other self-starting models, `rlm`; 1.35.1): R's QR, sums of squares and products overflow or underflow (\"NA/NaN/Inf in foreign function call\", NaN, Inf; Vm·input / (K + input) Inf and 0·Inf NaN in a gradient), and MASS's rlm loses accuracy or stops; rStats.js's results are those of the data scaled by a power of 2 and scaled back (as D0684), or the limits (Vm, 0) of a self-starting model."
+        "ja": "- **ANOVA の補助関数、自己開始モデル、rlm での 1e300、1e308、1e-300 付近の応答と入力** (`seContrast`、`modelTables`、`SSlogis` とそのほかの自己開始モデル、`rlm`; 1.35.1): R の QR、平方和、積はオーバーフローまたはアンダーフローし (\"NA/NaN/Inf in foreign function call\"、NaN、Inf。勾配で Vm·input / (K + input) が Inf、0·Inf が NaN)、MASS の rlm は精度を失うか停止します。rStats.js の結果は、データを 2 のべきでスケーリングして元に戻したものの結果か、自己開始モデルの極限 (Vm, 0) です (D0684 と同じ)。"
       },
       "functions": [
         "SSlogis",
@@ -8510,7 +8510,7 @@
       "version": "1.35.1",
       "text": {
         "en": "- **A power link with a family other than quasi** (`glm`, `geeglm`, `svyglm`; 1.35.1, documented): an error in rStats.js ({ power } is quasi's only); R's families take any link object (power(λ) with λ ≤ 0 is the log link, which geepack fits).",
-        "ja": "- (未訳) **A power link with a family other than quasi** (`glm`, `geeglm`, `svyglm`; 1.35.1, documented): an error in rStats.js ({ power } is quasi's only); R's families take any link object (power(λ) with λ ≤ 0 is the log link, which geepack fits)."
+        "ja": "- **quasi 以外の分布族でのべき乗リンク** (`glm`、`geeglm`、`svyglm`; 1.35.1, 文書化済み): rStats.js ではエラーです ({ power } は quasi だけのものです)。R の分布族は任意のリンクオブジェクトを受け付けます (λ ≤ 0 の power(λ) は対数リンクで、geepack はこれを当てはめます)。"
       },
       "functions": [
         "geeglm",
@@ -9478,7 +9478,7 @@
       "version": "1.35.1",
       "text": {
         "en": "- **nls where R's Gauss-Newton or PORT run does not converge** (`nls`, 1.35.1; as D0532): with a small tol, a large minFactor or a few iterations R stops (\"step factor ... reduced below 'minFactor'\", \"number of iterations exceeded\", or with warnOnly a warning) where its steps were, and it stops on a singular gradient, a model evaluated out of range or (PORT) a start it finds outside the bounds; rStats.js's damped iteration reaches the least-squares solution (ties, an outlier, a few rows) or stops elsewhere.",
-        "ja": "- (未訳) **nls where R's Gauss-Newton or PORT run does not converge** (`nls`, 1.35.1; as D0532): with a small tol, a large minFactor or a few iterations R stops (\"step factor ... reduced below 'minFactor'\", \"number of iterations exceeded\", or with warnOnly a warning) where its steps were, and it stops on a singular gradient, a model evaluated out of range or (PORT) a start it finds outside the bounds; rStats.js's damped iteration reaches the least-squares solution (ties, an outlier, a few rows) or stops elsewhere."
+        "ja": "- **R の Gauss-Newton 法または PORT が収束しない場合の nls** (`nls`, 1.35.1; D0532 と同じ): tol が小さい、minFactor が大きい、または反復が少ないとき、R は (\"step factor ... reduced below 'minFactor'\"、\"number of iterations exceeded\"、または warnOnly では警告で) 停止しますが、その歩みは進んでいました。また特異な勾配、範囲外で評価されたモデル、(PORT では) 境界の外にあると判定した開始値でも停止します。rStats.js の減衰反復は、最小二乗解に到達する (同順位、外れ値、少数の行) か、別の場所で停止します。"
       },
       "functions": [
         "nls"
@@ -9530,7 +9530,7 @@
       "version": "1.35.1",
       "text": {
         "en": "- **nls's covariance of a formula without a gradient on a response far from 0** (`nls`, `nlsVcov`; 1.35.1): R differentiates numerically by forward differences, which lose digits on 1e8 + y, so its covariance is off (var(b) 2.9e-4 where it is 4.73e-4; 4.75e-4 with central differences); rStats.js differentiates the formula analytically.",
-        "ja": "- (未訳) **nls's covariance of a formula without a gradient on a response far from 0** (`nls`, `nlsVcov`; 1.35.1): R differentiates numerically by forward differences, which lose digits on 1e8 + y, so its covariance is off (var(b) 2.9e-4 where it is 4.73e-4; 4.75e-4 with central differences); rStats.js differentiates the formula analytically."
+        "ja": "- **0 から遠い応答での勾配なしの式の nls の共分散** (`nls`、`nlsVcov`; 1.35.1): R は前進差分で数値微分し、1e8 + y では桁を失うので、その共分散はずれます (var(b) は 4.73e-4 のところ 2.9e-4。中心差分では 4.75e-4)。rStats.js は式を解析的に微分します。"
       },
       "functions": [
         "nls",
@@ -9580,7 +9580,7 @@
       "version": "1.35.1",
       "text": {
         "en": "- **getInitial of SSlogis** (`getInitial`, 1.35.1): rStats.js's start is the least-squares fit of every row; R's self-starting routine works on the means of y at each distinct x, so its values move where x has ties (here by up to 0.1), and it stops with fewer than four distinct x (\"too few distinct input values to fit a logistic model\").",
-        "ja": "- (未訳) **getInitial of SSlogis** (`getInitial`, 1.35.1): rStats.js's start is the least-squares fit of every row; R's self-starting routine works on the means of y at each distinct x, so its values move where x has ties (here by up to 0.1), and it stops with fewer than four distinct x (\"too few distinct input values to fit a logistic model\")."
+        "ja": "- **SSlogis の getInitial** (`getInitial`, 1.35.1): rStats.js の開始値はすべての行の最小二乗の当てはめです。R の自己開始ルーチンは相異なる x ごとの y の平均で動くので、x に同順位があると値が動き (ここでは最大 0.1)、相異なる x が 4 未満のときは停止します (\"too few distinct input values to fit a logistic model\")。"
       },
       "functions": [
         "getInitial"
@@ -9629,7 +9629,7 @@
       "version": "1.35.1",
       "text": {
         "en": "- **polr's fits that stop short and its Hessian** (`polr`, `polrSummary`, `polrConfint`; 1.35.1; as D0985): R's BFGS takes no step with maxit below 1, stops early with reltol 1e-4, and on a covariate near 1e8 or a weight 1e8 times the others stops on its relative criterion; its finite-difference Hessian is further off where the third derivatives are large (a standard error 0.2 % apart), and with a weight of 1e8 its deviance is off by the heavy row's rounding times 1e8; rStats.js polishes with Newton steps and takes the exact Hessian (its deviance the larger by at most 1e-8 relative).",
-        "ja": "- (未訳) **polr's fits that stop short and its Hessian** (`polr`, `polrSummary`, `polrConfint`; 1.35.1; as D0985): R's BFGS takes no step with maxit below 1, stops early with reltol 1e-4, and on a covariate near 1e8 or a weight 1e8 times the others stops on its relative criterion; its finite-difference Hessian is further off where the third derivatives are large (a standard error 0.2 % apart), and with a weight of 1e8 its deviance is off by the heavy row's rounding times 1e8; rStats.js polishes with Newton steps and takes the exact Hessian (its deviance the larger by at most 1e-8 relative)."
+        "ja": "- **途中で止まる polr の当てはめとそのヘッセ行列** (`polr`、`polrSummary`、`polrConfint`; 1.35.1; D0985 と同じ): R の BFGS は maxit が 1 未満では 1 歩も進まず、reltol が 1e-4 では早く止まり、1e8 付近の共変量や他の 1e8 倍の重みでは相対基準で止まります。その有限差分のヘッセ行列は 3 階微分が大きいところでさらにずれ (標準誤差が 0.2 % 異なる)、重みが 1e8 では重い行の丸めの 1e8 倍だけ逸脱度がずれます。rStats.js は Newton 法の歩みで仕上げ、厳密なヘッセ行列を使います (逸脱度は大きくても相対で 1e-8 だけ大きい)。"
       },
       "functions": [
         "polr",
@@ -9683,7 +9683,7 @@
       "version": "1.35.1",
       "text": {
         "en": "- **polr's start** (`polr`, 1.35.1): R's start is a binomial glm of a split of the response, and where that fails (separation, few rows, weights of 0 or 1e8: \"attempt to find suitable starting values failed\", \"initial value in 'vmmin' is not finite\") R stops; rStats.js starts from the cumulative proportions (slopes 0) and fits.",
-        "ja": "- (未訳) **polr's start** (`polr`, 1.35.1): R's start is a binomial glm of a split of the response, and where that fails (separation, few rows, weights of 0 or 1e8: \"attempt to find suitable starting values failed\", \"initial value in 'vmmin' is not finite\") R stops; rStats.js starts from the cumulative proportions (slopes 0) and fits."
+        "ja": "- **polr の開始値** (`polr`, 1.35.1): R の開始値は応答を分割した二項 glm で、それが失敗する場合 (分離、行が少ない、重みが 0 または 1e8: \"attempt to find suitable starting values failed\"、\"initial value in 'vmmin' is not finite\") R は停止します。rStats.js は累積割合 (傾き 0) から始めて当てはめます。"
       },
       "functions": [
         "polr"
@@ -9734,7 +9734,7 @@
       "version": "1.35.1",
       "text": {
         "en": "- **rlm's tuning constants, stopping rule and redescending psi** (`rlm`, 1.35.1): a constant the chosen psi does not use is ignored silently (MASS warns \"some of ... do not match\"); rStats.js stops on the estimating equations' relative score and the scale's relative change (acc, default 1e-10), MASS on the change of the residuals (default 1e-4), so with acc 1 or more they stop at different points; for Hampel's and the bisquare psi rStats.js takes half steps (staying in the start's basin) where MASS takes full steps, and the two can end at different roots (MASS's solves rStats.js's equations).",
-        "ja": "- (未訳) **rlm's tuning constants, stopping rule and redescending psi** (`rlm`, 1.35.1): a constant the chosen psi does not use is ignored silently (MASS warns \"some of ... do not match\"); rStats.js stops on the estimating equations' relative score and the scale's relative change (acc, default 1e-10), MASS on the change of the residuals (default 1e-4), so with acc 1 or more they stop at different points; for Hampel's and the bisquare psi rStats.js takes half steps (staying in the start's basin) where MASS takes full steps, and the two can end at different roots (MASS's solves rStats.js's equations)."
+        "ja": "- **rlm のチューニング定数、停止規則、再下降する psi** (`rlm`, 1.35.1): 選んだ psi が使わない定数は黙って無視されます (MASS は \"some of ... do not match\" と警告)。rStats.js は推定方程式の相対スコアと尺度の相対変化 (acc、既定 1e-10) で停止し、MASS は残差の変化 (既定 1e-4) で停止するので、acc が 1 以上ではそれぞれ別の点で止まります。Hampel と bisquare の psi では、MASS が全歩幅で進むのに対し rStats.js は半歩幅で進み (開始値の吸引域にとどまる)、両者は別の根で終わることがあります (MASS の根は rStats.js の方程式を解きます)。"
       },
       "functions": [
         "rlm"
@@ -9784,7 +9784,7 @@
       "version": "1.35.1",
       "text": {
         "en": "- **rlm with init \"lts\" on a few complete rows** (`rlm`, 1.35.1): MASS's lqs stops (\"'quantile' must be at most ...\"); rStats.js's deterministic LTS search starts the fit.",
-        "ja": "- (未訳) **rlm with init \"lts\" on a few complete rows** (`rlm`, 1.35.1): MASS's lqs stops (\"'quantile' must be at most ...\"); rStats.js's deterministic LTS search starts the fit."
+        "ja": "- **完全な行が少ないときの init が \"lts\" の rlm** (`rlm`, 1.35.1): MASS の lqs は停止します (\"'quantile' must be at most ...\")。rStats.js の決定的な LTS 探索は当てはめを開始します。"
       },
       "functions": [
         "rlm"
@@ -10478,7 +10478,7 @@
       "version": "1.35.1",
       "text": {
         "en": "- **geeglm's warning at maxit** (`geeglm`, 1.35.1): rStats.js warns \"geeglm did not converge in <maxit> iterations\" where its iterations stop at maxit; geepack gives no warning however its iterations stop (the values agree: geeglm's stopping rule is geepack's).",
-        "ja": "- (未訳) **geeglm's warning at maxit** (`geeglm`, 1.35.1): rStats.js warns \"geeglm did not converge in <maxit> iterations\" where its iterations stop at maxit; geepack gives no warning however its iterations stop (the values agree: geeglm's stopping rule is geepack's)."
+        "ja": "- **maxit での geeglm の警告** (`geeglm`, 1.35.1): 反復が maxit で止まったとき、rStats.js は \"geeglm did not converge in <maxit> iterations\" と警告します。geepack は反復がどう止まっても警告しません (値は一致します。geeglm の停止規則は geepack のものです)。"
       },
       "functions": [
         "geeglm"
@@ -10528,7 +10528,7 @@
       "version": "1.35.1",
       "text": {
         "en": "- **geeglm with scaleFix true** (`geeglm`, 1.35.1): geepack's scale.fix = TRUE holds the scale at the starting glm's Pearson moment whatever scale.value, against its help page; rStats.js holds scaleValue (with scaleValue set to the scale geepack held, the two agree).",
-        "ja": "- (未訳) **geeglm with scaleFix true** (`geeglm`, 1.35.1): geepack's scale.fix = TRUE holds the scale at the starting glm's Pearson moment whatever scale.value, against its help page; rStats.js holds scaleValue (with scaleValue set to the scale geepack held, the two agree)."
+        "ja": "- **scaleFix が true のときの geeglm** (`geeglm`, 1.35.1): geepack の scale.fix = TRUE は、そのヘルプページに反して、scale.value が何であっても尺度を開始時の glm の Pearson のモーメントに固定します。rStats.js は scaleValue に固定します (scaleValue を geepack が固定した尺度に設定すると、両者は一致します)。"
       },
       "functions": [
         "geeglm"
@@ -10576,7 +10576,7 @@
       "version": "1.35.1",
       "text": {
         "en": "- **geepack's refusals** (`geeglm`, 1.35.1): geepack refuses the quasi families and inverse.gaussian (\"variance invalid.\") and links it does not list (cauchit, sqrt, power(λ) with λ > 0: \"mean.link invalid.\"), fails on data with a missing value (\"nrow(zsca) and length(y) not match\": its model frame drops the row, its cluster data do not) or a zcor of the rows given, and fails with the unstructured structure on clusters of two rows (\"contrasts can be applied only to factors with 2 or more levels\"); rStats.js fits them (the complete rows; the one correlation of the pair).",
-        "ja": "- (未訳) **geepack's refusals** (`geeglm`, 1.35.1): geepack refuses the quasi families and inverse.gaussian (\"variance invalid.\") and links it does not list (cauchit, sqrt, power(λ) with λ > 0: \"mean.link invalid.\"), fails on data with a missing value (\"nrow(zsca) and length(y) not match\": its model frame drops the row, its cluster data do not) or a zcor of the rows given, and fails with the unstructured structure on clusters of two rows (\"contrasts can be applied only to factors with 2 or more levels\"); rStats.js fits them (the complete rows; the one correlation of the pair)."
+        "ja": "- **geepack の拒否** (`geeglm`, 1.35.1): geepack は quasi の分布族と inverse.gaussian (\"variance invalid.\")、およびリストにないリンク (cauchit、sqrt、λ > 0 の power(λ): \"mean.link invalid.\") を拒否し、欠測値のあるデータ (\"nrow(zsca) and length(y) not match\": モデルフレームは行を落とすが、クラスターのデータは落とさない) や、与えた行の zcor で失敗し、2 行のクラスターで unstructured を使うと失敗します (\"contrasts can be applied only to factors with 2 or more levels\")。rStats.js はこれらを当てはめます (完全な行で。対の 1 つの相関)。"
       },
       "functions": [
         "geeglm"
@@ -10626,7 +10626,7 @@
       "version": "1.35.1",
       "text": {
         "en": "- **geeglm's clusters and zcor** (`geeglm`, 1.35.1): rStats.js forms the clusters from the rows used (a row with a missing value or a weight of 0 left out), so a zcor must have one row per pair of those, and uses zcor only with the userdefined and fixed structures; geepack keeps the rows of weight 0 (its values there NaN or its own) and reads a given zcor with the other structures too (independence: alpha reported as zeros; exchangeable and ar1: an error unless one row per cluster; unstructured: one alpha per column).",
-        "ja": "- (未訳) **geeglm's clusters and zcor** (`geeglm`, 1.35.1): rStats.js forms the clusters from the rows used (a row with a missing value or a weight of 0 left out), so a zcor must have one row per pair of those, and uses zcor only with the userdefined and fixed structures; geepack keeps the rows of weight 0 (its values there NaN or its own) and reads a given zcor with the other structures too (independence: alpha reported as zeros; exchangeable and ar1: an error unless one row per cluster; unstructured: one alpha per column)."
+        "ja": "- **geeglm のクラスターと zcor** (`geeglm`, 1.35.1): rStats.js は使った行 (欠測値のある行や重み 0 の行は除く) からクラスターをつくるので、zcor はそれらの対ごとに 1 行を持つ必要があり、zcor は userdefined と fixed の構造でだけ使います。geepack は重み 0 の行を残し (その値は NaN か独自の値)、与えた zcor をほかの構造でも読みます (independence: alpha はゼロとして報告。exchangeable と ar1: クラスターごとに 1 行でなければエラー。unstructured: 列ごとに 1 つの alpha)。"
       },
       "functions": [
         "geeglm"
@@ -10676,7 +10676,7 @@
       "version": "1.35.1",
       "text": {
         "en": "- **geeglm on a covariate near 1e300 with a non-identity link** (`geeglm`, 1.35.1): geepack's compiled fit does not return (or its process ends); rStats.js fits.",
-        "ja": "- (未訳) **geeglm on a covariate near 1e300 with a non-identity link** (`geeglm`, 1.35.1): geepack's compiled fit does not return (or its process ends); rStats.js fits."
+        "ja": "- **恒等でないリンクで共変量が 1e300 付近の geeglm** (`geeglm`, 1.35.1): geepack のコンパイル済みの当てはめは戻らない (またはプロセスが終了する) ことがあります。rStats.js は当てはめます。"
       },
       "functions": [
         "geeglm"
@@ -10725,7 +10725,7 @@
       "version": "1.35.1",
       "text": {
         "en": "- **geeglm on covariates near 1e±300 or of 1e8 + x** (`geeglm` and its anova and QIC; 1.35.1): geepack's iterations lose the column near 1e±300 (NaN, Inf or zero covariances, estimates far off), and at 1e8 + x its rank check refuses the model matrix (\"Model matrix is rank deficient; geeglm can not proceed\"), its Wald test's solve fails (\"system is computationally singular\") or its sandwich loses digits (a standard error 0.0050007 against 0.0050367 of geepack's own fit of x − 1e8); rStats.js fits the column scaled by its power of 2 and is equivariant (as D0654).",
-        "ja": "- (未訳) **geeglm on covariates near 1e±300 or of 1e8 + x** (`geeglm` and its anova and QIC; 1.35.1): geepack's iterations lose the column near 1e±300 (NaN, Inf or zero covariances, estimates far off), and at 1e8 + x its rank check refuses the model matrix (\"Model matrix is rank deficient; geeglm can not proceed\"), its Wald test's solve fails (\"system is computationally singular\") or its sandwich loses digits (a standard error 0.0050007 against 0.0050367 of geepack's own fit of x − 1e8); rStats.js fits the column scaled by its power of 2 and is equivariant (as D0654)."
+        "ja": "- **共変量が 1e±300 付近または 1e8 + x の geeglm** (`geeglm` とその anova と QIC; 1.35.1): geepack の反復は 1e±300 付近の列を失い (共分散が NaN、Inf、ゼロで、推定値が大きくずれる)、1e8 + x ではランクの検査がモデル行列を拒否する (\"Model matrix is rank deficient; geeglm can not proceed\")、Wald 検定の solve が失敗する (\"system is computationally singular\")、またはサンドイッチ分散が桁を失います (x − 1e8 を geepack 自身で当てはめた標準誤差 0.0050367 に対して 0.0050007)。rStats.js は 2 のべきでスケーリングした列を当てはめ、同変です (D0654 と同じ)。"
       },
       "functions": [
         "geeglm"
@@ -10781,7 +10781,7 @@
       "version": "1.35.1",
       "text": {
         "en": "- **A constant response in geeglm's follow-up functions** (`geeglm` and its follow-up functions; 1.35.1; as D0979): the scale or the fitted means are degenerate (a constant count of 0 has no finite estimate; a constant gaussian response a scale of 0); the Wald statistics, CIC and QICC are Inf, 0 or NaN where each one's iterations stop.",
-        "ja": "- (未訳) **A constant response in geeglm's follow-up functions** (`geeglm` and its follow-up functions; 1.35.1; as D0979): the scale or the fitted means are degenerate (a constant count of 0 has no finite estimate; a constant gaussian response a scale of 0); the Wald statistics, CIC and QICC are Inf, 0 or NaN where each one's iterations stop."
+        "ja": "- **geeglm の後続関数での定数の応答** (`geeglm` とその後続関数; 1.35.1; D0979 と同じ): 尺度または当てはめ平均が退化します (定数 0 の度数には有限の推定値がなく、定数のガウス応答は尺度が 0)。Wald 統計量、CIC、QICC は、それぞれの反復が止まる場所で Inf、0、NaN になります。"
       },
       "functions": [
         "geeglm"
@@ -10830,7 +10830,7 @@
       "version": "1.35.1",
       "text": {
         "en": "- **geeglm's moment estimate of alpha** (`geeglm`, 1.35.1): rStats.js bounds it to [−0.99, 0.99], so the working correlation stays positive definite; on three clusters of two rows the estimate reaches the bound where geepack lets alpha reach −1 or pass it (alpha −1.0000000000000002 with covariances near 1e-26 and anova's df 0 with \"NaNs produced\").",
-        "ja": "- (未訳) **geeglm's moment estimate of alpha** (`geeglm`, 1.35.1): rStats.js bounds it to [−0.99, 0.99], so the working correlation stays positive definite; on three clusters of two rows the estimate reaches the bound where geepack lets alpha reach −1 or pass it (alpha −1.0000000000000002 with covariances near 1e-26 and anova's df 0 with \"NaNs produced\")."
+        "ja": "- **geeglm の alpha のモーメント推定** (`geeglm`, 1.35.1): rStats.js はこれを [−0.99, 0.99] に制限し、作業相関が正定値のままになるようにします。2 行のクラスターが 3 つあるとき、推定値は境界に達しますが、geepack は alpha が −1 に達する、またはそれを超えることを許します (共分散が 1e-26 付近で alpha が −1.0000000000000002、anova の df が 0 で \"NaNs produced\")。"
       },
       "functions": [
         "geeglm"
@@ -10878,7 +10878,7 @@
       "version": "1.35.1",
       "text": {
         "en": "- **glmnet's predictions with newoffset of a fit without an offset** (`glmnetPredict`, 1.35.1): R's predict.glmnet ignores newoffset there; rStats.js adds the offset given (without it rStats.js gives R's predictions).",
-        "ja": "- (未訳) **glmnet's predictions with newoffset of a fit without an offset** (`glmnetPredict`, 1.35.1): R's predict.glmnet ignores newoffset there; rStats.js adds the offset given (without it rStats.js gives R's predictions)."
+        "ja": "- **オフセットなしの当てはめで newoffset を与えた glmnet の予測** (`glmnetPredict`, 1.35.1): R の predict.glmnet はそこで newoffset を無視します。rStats.js は与えられたオフセットを加えます (これを与えなければ、rStats.js は R の予測を返します)。"
       },
       "functions": [
         "glmnetPredict"
@@ -10926,7 +10926,7 @@
       "version": "1.35.1",
       "text": {
         "en": "- **cvGlmnet on an automatic path of 2 points** (`cvGlmnet`, 1.35.1): R's first lambda of the master path is 9.9e35, so each fold is lined up at its own null fit and second lambda; rStats.js lines the folds up at the master path's lambdas, so cvm, cvsd and the choices differ (with nlambda 3 both agree).",
-        "ja": "- (未訳) **cvGlmnet on an automatic path of 2 points** (`cvGlmnet`, 1.35.1): R's first lambda of the master path is 9.9e35, so each fold is lined up at its own null fit and second lambda; rStats.js lines the folds up at the master path's lambdas, so cvm, cvsd and the choices differ (with nlambda 3 both agree)."
+        "ja": "- **2 点の自動パスでの cvGlmnet** (`cvGlmnet`, 1.35.1): R の master パスの最初の lambda は 9.9e35 なので、各分割は自分自身の帰無の当てはめと 2 番目の lambda にそろえられます。rStats.js は分割を master パスの lambda にそろえるので、cvm、cvsd と選択が異なります (nlambda が 3 では両者は一致します)。"
       },
       "functions": [
         "cvGlmnet"
@@ -10975,7 +10975,7 @@
       "version": "1.35.1",
       "text": {
         "en": "- **glmnet on columns of extreme scale** (`glmnet`, `cvGlmnet`; 1.35.1): R does not fit a column near 1e154 or larger (its sums of squares overflow) or whose deviations are below 1e-60 (the coefficient 0, or 9.9e35, at every lambda), and its standardization of a column whose mean is a million times its standard deviation or more loses digits (a variance of exactly 84 for the column's 84.51), so the lambdas and all that follows differ; rStats.js fits the column by its size, the standardized fit not depending on the column's units.",
-        "ja": "- (未訳) **glmnet on columns of extreme scale** (`glmnet`, `cvGlmnet`; 1.35.1): R does not fit a column near 1e154 or larger (its sums of squares overflow) or whose deviations are below 1e-60 (the coefficient 0, or 9.9e35, at every lambda), and its standardization of a column whose mean is a million times its standard deviation or more loses digits (a variance of exactly 84 for the column's 84.51), so the lambdas and all that follows differ; rStats.js fits the column by its size, the standardized fit not depending on the column's units."
+        "ja": "- **極端な尺度の列での glmnet** (`glmnet`、`cvGlmnet`; 1.35.1): R は 1e154 付近以上の列 (平方和がオーバーフローする) や、偏差が 1e-60 未満の列 (すべての lambda で係数が 0 または 9.9e35) を当てはめず、平均が標準偏差の百万倍以上の列の標準化では桁を失う (列の 84.51 に対して分散がちょうど 84) ので、lambda とそれ以降のすべてが異なります。rStats.js は列をその大きさで当てはめ、標準化した当てはめは列の単位に依存しません。"
       },
       "functions": [
         "cvGlmnet",
@@ -11028,7 +11028,7 @@
       "version": "1.35.1",
       "text": {
         "en": "- **glmnet with coefficient limits of 0, and cv.glmnet on short fold paths** (`glmnet`, `cvGlmnet`; 1.35.1): with a limit of exactly 0 on some column R does not end its path by fdev (100 lambdas against 62 at fdev's default) and leaves its control settings in the session; with lower and upper limits 0 on every column R returns NaN for the first lambda of its automatic path and Inf for the others; and cv.glmnet fails where its folds' paths are short (\"length of 'dimnames' [2] not equal to array extent\", \"need at least two non-NA values to interpolate\"). rStats.js ends the path by fdev, takes the path from the gradient at the null fit and cross-validates.",
-        "ja": "- (未訳) **glmnet with coefficient limits of 0, and cv.glmnet on short fold paths** (`glmnet`, `cvGlmnet`; 1.35.1): with a limit of exactly 0 on some column R does not end its path by fdev (100 lambdas against 62 at fdev's default) and leaves its control settings in the session; with lower and upper limits 0 on every column R returns NaN for the first lambda of its automatic path and Inf for the others; and cv.glmnet fails where its folds' paths are short (\"length of 'dimnames' [2] not equal to array extent\", \"need at least two non-NA values to interpolate\"). rStats.js ends the path by fdev, takes the path from the gradient at the null fit and cross-validates."
+        "ja": "- **係数の上下限が 0 の glmnet と、短い分割パスでの cv.glmnet** (`glmnet`、`cvGlmnet`; 1.35.1): ある列の限界がちょうど 0 のとき、R はパスを fdev で終えず (fdev の既定では 62 のところ 100 個の lambda)、制御の設定をセッションに残します。すべての列で下限と上限が 0 のとき、R は自動パスの最初の lambda に NaN、それ以外に Inf を返します。cv.glmnet は分割のパスが短いと失敗します (\"length of 'dimnames' [2] not equal to array extent\"、\"need at least two non-NA values to interpolate\")。rStats.js はパスを fdev で終え、帰無の当てはめでの勾配からパスを取り、交差検証します。"
       },
       "functions": [
         "cvGlmnet",
@@ -11077,7 +11077,7 @@
       "version": "1.35.1",
       "text": {
         "en": "- **glmnet's null fits** (`glmnet`, `cvGlmnet`; 1.35.1): where every coefficient is 0 the fit is the null model and its deviance ratio 0 in rStats.js, where R's is the difference between its two fits of the intercept (2e-8, 3e-10); cv.glmnet's nzero at the first lambda of a ridge path counts R's coefficients near 1e-36, where rStats.js has 0.",
-        "ja": "- (未訳) **glmnet's null fits** (`glmnet`, `cvGlmnet`; 1.35.1): where every coefficient is 0 the fit is the null model and its deviance ratio 0 in rStats.js, where R's is the difference between its two fits of the intercept (2e-8, 3e-10); cv.glmnet's nzero at the first lambda of a ridge path counts R's coefficients near 1e-36, where rStats.js has 0."
+        "ja": "- **glmnet の帰無の当てはめ** (`glmnet`、`cvGlmnet`; 1.35.1): すべての係数が 0 のとき、当てはめは帰無モデルで、rStats.js では逸脱度比は 0 ですが、R では切片の 2 つの当てはめの差 (2e-8、3e-10) になります。cv.glmnet の ridge パスの最初の lambda での nzero は、R の 1e-36 付近の係数を数えますが、rStats.js は 0 です。"
       },
       "functions": [
         "cvGlmnet",
@@ -11126,7 +11126,7 @@
       "version": "1.35.1",
       "text": {
         "en": "- **rq where the solution is not unique** (`rq` and its summary, predictions and tests; 1.35.1): R warns \"Solution may be nonunique\" and returns a vertex, rStats.js another point of the same minimum (the same objective) and warns only where it detects the degeneracy itself; the coefficients and what follows from them differ.",
-        "ja": "- (未訳) **rq where the solution is not unique** (`rq` and its summary, predictions and tests; 1.35.1): R warns \"Solution may be nonunique\" and returns a vertex, rStats.js another point of the same minimum (the same objective) and warns only where it detects the degeneracy itself; the coefficients and what follows from them differ."
+        "ja": "- **解が一意でない場合の rq** (`rq` とその summary、予測、検定; 1.35.1): R は \"Solution may be nonunique\" と警告して頂点を返し、rStats.js は同じ最小値 (同じ目的関数) の別の点を返して、退化を自分で検出したときだけ警告します。係数とそこから導かれるものは異なります。"
       },
       "functions": [
         "rq"
@@ -11173,7 +11173,7 @@
       "version": "1.35.1",
       "text": {
         "en": "- **rq's rho with weights** (`rq`, 1.35.1): R reports the unweighted sum of the check losses at its solution, not the weighted objective it minimises (its help: \"the value(s) of objective function at the solution\"); rStats.js reports the weighted objective.",
-        "ja": "- (未訳) **rq's rho with weights** (`rq`, 1.35.1): R reports the unweighted sum of the check losses at its solution, not the weighted objective it minimises (its help: \"the value(s) of objective function at the solution\"); rStats.js reports the weighted objective."
+        "ja": "- **重み付きの rq の rho** (`rq`, 1.35.1): R は、最小化している重み付きの目的関数ではなく、解でのチェック損失の重みなしの和を報告します (ヘルプ: \"the value(s) of objective function at the solution\")。rStats.js は重み付きの目的関数を報告します。"
       },
       "functions": [
         "rq"
@@ -11221,7 +11221,7 @@
       "version": "1.35.1",
       "text": {
         "en": "- **rq where R stops or crashes** (`rq`, `rqSummary`, `rqPredict`; 1.35.1): with a weight 1e8 times the others R's simplex judges the full-rank design singular (\"Singular design matrix\"); its nid or direct interval stops on \"singular matrix in 'backsolve'\" for a constant or tied response with few rows; its rank intervals of an exactly fitted constant response stop (\"NA/NaN/Inf in foreign function call (arg 23)\"); and predict.rq with type \"percentile\" and no interval crashes R. rStats.js returns the fit, the intervals (unbounded where the rank statistic cannot reach the critical value) and the predictions.",
-        "ja": "- (未訳) **rq where R stops or crashes** (`rq`, `rqSummary`, `rqPredict`; 1.35.1): with a weight 1e8 times the others R's simplex judges the full-rank design singular (\"Singular design matrix\"); its nid or direct interval stops on \"singular matrix in 'backsolve'\" for a constant or tied response with few rows; its rank intervals of an exactly fitted constant response stop (\"NA/NaN/Inf in foreign function call (arg 23)\"); and predict.rq with type \"percentile\" and no interval crashes R. rStats.js returns the fit, the intervals (unbounded where the rank statistic cannot reach the critical value) and the predictions."
+        "ja": "- **R が停止またはクラッシュする場合の rq** (`rq`、`rqSummary`、`rqPredict`; 1.35.1): 重みが他の 1e8 倍のとき、R の単体法は フルランクの計画を特異と判定します (\"Singular design matrix\")。nid または direct の区間は、行が少ない定数または同順位の応答で \"singular matrix in 'backsolve'\" で停止します。厳密に当てはまる定数の応答の順位区間は停止します (\"NA/NaN/Inf in foreign function call (arg 23)\")。type が \"percentile\" で区間なしの predict.rq は R をクラッシュさせます。rStats.js は当てはめ、区間 (順位統計量が臨界値に届かないところでは無限)、予測を返します。"
       },
       "functions": [
         "rq",
@@ -11276,7 +11276,7 @@
       "version": "1.35.1",
       "text": {
         "en": "- **rq's eps with the simplex method** (`rq`, 1.35.1): taken by both methods (\"br\" does not use it); R's rq.fit.br refuses it (\"unused argument (eps = ...)\").",
-        "ja": "- (未訳) **rq's eps with the simplex method** (`rq`, 1.35.1): taken by both methods (\"br\" does not use it); R's rq.fit.br refuses it (\"unused argument (eps = ...)\")."
+        "ja": "- **単体法での rq の eps** (`rq`, 1.35.1): どちらの方法でも受け取ります (\"br\" は使いません)。R の rq.fit.br はこれを拒否します (\"unused argument (eps = ...)\")。"
       },
       "functions": [
         "rq"
@@ -12598,7 +12598,7 @@
       "version": "1.35.1",
       "text": {
         "en": "- **glmer predictions of the random part with no random terms left** (`glmerPredict` with newdata, `randomOnly: true` and `reForm: \"~0\"`; 1.35.1): lme4's predict stops (\"object 'X' not found\"); rStats.js returns 0, the random part of no terms.",
-        "ja": "- (未訳) **glmer predictions of the random part with no random terms left** (`glmerPredict` with newdata, `randomOnly: true` and `reForm: \"~0\"`; 1.35.1): lme4's predict stops (\"object 'X' not found\"); rStats.js returns 0, the random part of no terms."
+        "ja": "- **変量項が残らない場合の glmer の変量部分の予測** (newdata、`randomOnly: true`、`reForm: \"~0\"` の `glmerPredict`; 1.35.1): lme4 の predict は停止します (\"object 'X' not found\")。rStats.js は 0 を返し、項がないときの変量部分とします。"
       },
       "functions": [
         "glmerPredict"
@@ -12647,7 +12647,7 @@
       "version": "1.35.1",
       "text": {
         "en": "- **lmerTest's contest with a rank-deficient L and a right-hand side not 0** (`lmerContest`, 1.35.1): lmerTest compares the rotated estimates P'Lβ with the right-hand side itself, not with P'rhs, so a consistent hypothesis written twice (L = rbind(l, l), rhs = c(2, 2)) gives F 254.6 where the one row gives 179.4 (lmerTest also warns \"Contrast is rank deficient and test may be affected\"). `lmerContest` gives the one row's test.",
-        "ja": "- (未訳) **lmerTest's contest with a rank-deficient L and a right-hand side not 0** (`lmerContest`, 1.35.1): lmerTest compares the rotated estimates P'Lβ with the right-hand side itself, not with P'rhs, so a consistent hypothesis written twice (L = rbind(l, l), rhs = c(2, 2)) gives F 254.6 where the one row gives 179.4 (lmerTest also warns \"Contrast is rank deficient and test may be affected\"). `lmerContest` gives the one row's test."
+        "ja": "- **ランク落ちの L と 0 でない右辺での lmerTest の contest** (`lmerContest`, 1.35.1): lmerTest は回転した推定値 P'Lβ を P'rhs ではなく右辺そのものと比べるので、整合する仮説を 2 回書くと (L = rbind(l, l)、rhs = c(2, 2)) F は 254.6 になり、1 行では 179.4 になります (lmerTest は \"Contrast is rank deficient and test may be affected\" とも警告します)。`lmerContest` は 1 行の検定を返します。"
       },
       "functions": [
         "lmerContest"
@@ -12696,7 +12696,7 @@
       "version": "1.35.1",
       "text": {
         "en": "- **lmerTest's contest with `joint = FALSE` and one right-hand side per row** (`lmerContest`, 1.35.1): lmerTest stops (\"length(rhs) == 1L is not TRUE\": each row's test is given the whole vector); `lmerContest` tests each row against its own value.",
-        "ja": "- (未訳) **lmerTest's contest with `joint = FALSE` and one right-hand side per row** (`lmerContest`, 1.35.1): lmerTest stops (\"length(rhs) == 1L is not TRUE\": each row's test is given the whole vector); `lmerContest` tests each row against its own value."
+        "ja": "- **`joint = FALSE` で行ごとに右辺が 1 つの lmerTest の contest** (`lmerContest`, 1.35.1): lmerTest は停止します (\"length(rhs) == 1L is not TRUE\": 各行の検定にはベクトル全体が渡される)。`lmerContest` は各行をその行自身の値で検定します。"
       },
       "functions": [
         "lmerContest"
@@ -12744,7 +12744,7 @@
       "version": "1.35.1",
       "text": {
         "en": "- **A random-effects column beyond 2^±500 whose estimate overflows** (`lmer`, 1.35.1; a limitation): θ is minimised on the column rescaled, but where an element of θ near 2^±1000 overflows in the units of the data (y ~ x + (x | S) with x a constant near 4e-306) `lmer` stops with \"the estimate of theta overflows in the units of the data ... rescale that predictor\"; lme4 returns its start, θ (0, 0, 1), with convergence warnings (the slope's variance is not identified there).",
-        "ja": "- (未訳) **A random-effects column beyond 2^±500 whose estimate overflows** (`lmer`, 1.35.1; a limitation): θ is minimised on the column rescaled, but where an element of θ near 2^±1000 overflows in the units of the data (y ~ x + (x | S) with x a constant near 4e-306) `lmer` stops with \"the estimate of theta overflows in the units of the data ... rescale that predictor\"; lme4 returns its start, θ (0, 0, 1), with convergence warnings (the slope's variance is not identified there)."
+        "ja": "- **推定値がオーバーフローする 2^±500 を超える変量効果の列** (`lmer`, 1.35.1; 制限事項): θ は再スケーリングした列で最小化されますが、θ の要素が 2^±1000 付近でデータの単位ではオーバーフローする場合 (x が 4e-306 付近の定数の y ~ x + (x | S))、`lmer` は \"the estimate of theta overflows in the units of the data ... rescale that predictor\" で停止します。lme4 は収束の警告つきで開始値 θ (0, 0, 1) を返します (傾きの分散はそこでは識別されません)。"
       },
       "functions": [
         "lmer"
@@ -13195,7 +13195,7 @@
       "version": "1.35.1",
       "text": {
         "en": "- **diag without x** (`diag`, 1.35.1): R's diag() with neither x nor nrow stops (argument \"nrow\" is missing); rStats.js's `diag` always takes x (`diag(1, options)` for an identity).",
-        "ja": "- (未訳) **diag without x** (`diag`, 1.35.1): R's diag() with neither x nor nrow stops (argument \"nrow\" is missing); rStats.js's `diag` always takes x (`diag(1, options)` for an identity)."
+        "ja": "- **x なしの diag** (`diag`, 1.35.1): x も nrow もない R の diag() は停止します (argument \"nrow\" is missing)。rStats.js の `diag` は常に x を取ります (単位行列は `diag(1, options)`)。"
       },
       "functions": [
         "diag"
@@ -13245,7 +13245,7 @@
       "version": "1.35.1",
       "text": {
         "en": "- **Matrices with no rows** (1.35.1): a matrix of no rows is [] in rStats.js (an array of rows has no column count); R's 0 × k matrix keeps its k columns.",
-        "ja": "- (未訳) **Matrices with no rows** (1.35.1): a matrix of no rows is [] in rStats.js (an array of rows has no column count); R's 0 × k matrix keeps its k columns."
+        "ja": "- **行のない行列** (1.35.1): 行のない行列は rStats.js では [] です (行の配列には列数がありません)。R の 0 × k 行列は k 列を保ちます。"
       },
       "functions": [],
       "rFunctions": [],
@@ -13290,7 +13290,7 @@
       "version": "1.35.1",
       "text": {
         "en": "- **A 1 × 1 matrix with a longer vector** (1.35.1): an error in rStats.js (\"dims do not match\"); R recycles it with a warning that the recycling is deprecated.",
-        "ja": "- (未訳) **A 1 × 1 matrix with a longer vector** (1.35.1): an error in rStats.js (\"dims do not match\"); R recycles it with a warning that the recycling is deprecated."
+        "ja": "- **1 × 1 行列と長いベクトル** (1.35.1): rStats.js ではエラーです (\"dims do not match\")。R は、リサイクルが非推奨であるという警告つきでリサイクルします。"
       },
       "functions": [],
       "rFunctions": [],
@@ -13337,7 +13337,7 @@
       "version": "1.35.1",
       "text": {
         "en": "- **qrQy and qrQty of a LAPACK decomposition with a vector** (`qrQy`, `qrQty`; 1.35.1): R returns a one-column matrix (with LINPACK a vector); rStats.js returns a vector for both.",
-        "ja": "- (未訳) **qrQy and qrQty of a LAPACK decomposition with a vector** (`qrQy`, `qrQty`; 1.35.1): R returns a one-column matrix (with LINPACK a vector); rStats.js returns a vector for both."
+        "ja": "- **ベクトルを与えた LAPACK 分解の qrQy と qrQty** (`qrQy`、`qrQty`; 1.35.1): R は 1 列の行列を返します (LINPACK ではベクトル)。rStats.js はどちらもベクトルを返します。"
       },
       "functions": [
         "qrQty",
@@ -13386,7 +13386,7 @@
       "version": "1.35.1",
       "text": {
         "en": "- **Rounding at the edges of linear algebra** (`kappa`, `rcond`, `solve`, `lu`, `crossprod` and the products; 1.35.1): the condition number of a numerically singular matrix (1e15 and above) is rounding noise in both (both call it singular above 1/eps); whether the elimination of an exactly singular matrix ends on an exact 0, and so R's warning \"exactly singular\", depends on the rounding of the updates (R's BLAS; rStats.js's pivot may be a rounding error such as 1.5e284 for entries of 4e300); and where a sum of products overflows, Inf or NaN (Inf − Inf) depends on the order of the summation.",
-        "ja": "- (未訳) **Rounding at the edges of linear algebra** (`kappa`, `rcond`, `solve`, `lu`, `crossprod` and the products; 1.35.1): the condition number of a numerically singular matrix (1e15 and above) is rounding noise in both (both call it singular above 1/eps); whether the elimination of an exactly singular matrix ends on an exact 0, and so R's warning \"exactly singular\", depends on the rounding of the updates (R's BLAS; rStats.js's pivot may be a rounding error such as 1.5e284 for entries of 4e300); and where a sum of products overflows, Inf or NaN (Inf − Inf) depends on the order of the summation."
+        "ja": "- **線形代数の端での丸め** (`kappa`、`rcond`、`solve`、`lu`、`crossprod` と積; 1.35.1): 数値的に特異な行列 (1e15 以上) の条件数は、どちらでも丸めの雑音です (どちらも 1/eps より大きいと特異とします)。厳密に特異な行列の消去がちょうど 0 で終わるか、したがって R の警告 \"exactly singular\" が出るかは、更新の丸めによります (R の BLAS。rStats.js のピボットは、成分が 4e300 のとき 1.5e284 のような丸め誤差になることがあります)。積の和がオーバーフローするとき、Inf になるか NaN (Inf − Inf) になるかは、和をとる順序によります。"
       },
       "functions": [
         "crossprod",
@@ -13442,7 +13442,7 @@
       "version": "1.35.1",
       "text": {
         "en": "- **kappa's estimate of a matrix with NA** (`kappa`, 1.35.1): R stops (\"NA/NaN/Inf in foreign function call\"); rStats.js gives NaN or a number.",
-        "ja": "- (未訳) **kappa's estimate of a matrix with NA** (`kappa`, 1.35.1): R stops (\"NA/NaN/Inf in foreign function call\"); rStats.js gives NaN or a number."
+        "ja": "- **NA を含む行列の kappa の推定** (`kappa`, 1.35.1): R は停止します (\"NA/NaN/Inf in foreign function call\")。rStats.js は NaN または数値を返します。"
       },
       "functions": [
         "kappa"
@@ -13490,7 +13490,7 @@
       "version": "1.35.1",
       "text": {
         "en": "- **prcomp where tol leaves no component** (`prcomp`, 1.35.1): of a one-column or rank-0 matrix R stops (\"length of 'dimnames' [2] not equal to array extent\"); rStats.js gives the components it keeps.",
-        "ja": "- (未訳) **prcomp where tol leaves no component** (`prcomp`, 1.35.1): of a one-column or rank-0 matrix R stops (\"length of 'dimnames' [2] not equal to array extent\"); rStats.js gives the components it keeps."
+        "ja": "- **tol により成分が残らない prcomp** (`prcomp`, 1.35.1): 1 列またはランク 0 の行列では R は停止します (\"length of 'dimnames' [2] not equal to array extent\")。rStats.js は残した成分を返します。"
       },
       "functions": [
         "prcomp"
@@ -13538,7 +13538,7 @@
       "version": "1.35.1",
       "text": {
         "en": "- **expm's Taylor method of order 1** (`expm`, 1.35.1): R is off by 2e-3 (exp(0.3923) is 1.480431, R 1.476904); rStats.js is within 1e-15.",
-        "ja": "- (未訳) **expm's Taylor method of order 1** (`expm`, 1.35.1): R is off by 2e-3 (exp(0.3923) is 1.480431, R 1.476904); rStats.js is within 1e-15."
+        "ja": "- **1 次の expm の Taylor 法** (`expm`, 1.35.1): R は 2e-3 ずれます (exp(0.3923) は 1.480431 ですが、R は 1.476904)。rStats.js は 1e-15 以内です。"
       },
       "functions": [
         "expm"
@@ -13703,7 +13703,7 @@
       "version": "1.35.1",
       "text": {
         "en": "- **Richardson's derivative with r = 1** (`grad`, `jacobian`; 1.35.1): numDeriv stops (\"subscript out of bounds\"); rStats.js returns the central difference.",
-        "ja": "- (未訳) **Richardson's derivative with r = 1** (`grad`, `jacobian`; 1.35.1): numDeriv stops (\"subscript out of bounds\"); rStats.js returns the central difference."
+        "ja": "- **r = 1 での Richardson の導関数** (`grad`、`jacobian`; 1.35.1): numDeriv は停止します (\"subscript out of bounds\")。rStats.js は中心差分を返します。"
       },
       "functions": [
         "grad",
@@ -13752,7 +13752,7 @@
       "version": "1.35.1",
       "text": {
         "en": "- **ode with one time** (`ode`, 1.35.1): deSolve stops (\"'hmax' must be a non-negative value\": no interval to take a step from); rStats.js returns the one row [t, y].",
-        "ja": "- (未訳) **ode with one time** (`ode`, 1.35.1): deSolve stops (\"'hmax' must be a non-negative value\": no interval to take a step from); rStats.js returns the one row [t, y]."
+        "ja": "- **時刻が 1 つの ode** (`ode`, 1.35.1): deSolve は停止します (\"'hmax' must be a non-negative value\": 歩みを進める区間がない)。rStats.js は 1 行 [t, y] を返します。"
       },
       "functions": [
         "ode"
@@ -13802,7 +13802,7 @@
       "version": "1.35.1",
       "text": {
         "en": "- **barylag with a missing node or value** (`barylag`, 1.35.1): pracma stops (\"missing value where TRUE/FALSE needed\"); rStats.js returns NaN where the missing value reaches.",
-        "ja": "- (未訳) **barylag with a missing node or value** (`barylag`, 1.35.1): pracma stops (\"missing value where TRUE/FALSE needed\"); rStats.js returns NaN where the missing value reaches."
+        "ja": "- **欠測の節点または値がある barylag** (`barylag`, 1.35.1): pracma は停止します (\"missing value where TRUE/FALSE needed\")。rStats.js は欠測値が届くところで NaN を返します。"
       },
       "functions": [
         "barylag"
@@ -13851,7 +13851,7 @@
       "version": "1.35.1",
       "text": {
         "en": "- **Root finding on a function of values near 1e-300** (`uniroot`, 1.35.1): the products of their differences in Brent's parabolic step are subnormal or 0, so the path follows their rounding; R and rStats.js stop at points within the requested tol of each other.",
-        "ja": "- (未訳) **Root finding on a function of values near 1e-300** (`uniroot`, 1.35.1): the products of their differences in Brent's parabolic step are subnormal or 0, so the path follows their rounding; R and rStats.js stop at points within the requested tol of each other."
+        "ja": "- **1e-300 付近の値の関数での求根** (`uniroot`, 1.35.1): Brent の放物線の歩みにおける差の積は非正規化数または 0 になるので、経路はその丸めに従います。R と rStats.js は、指定した tol 以内の点で停止します。"
       },
       "functions": [
         "uniroot"

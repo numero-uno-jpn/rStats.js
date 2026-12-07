@@ -467,7 +467,7 @@
       "version": "1.35.1",
       "text": {
         "en": "- **cutree with several k and h also given** (`cutree`, 1.35.1): R's help says k overrides h, but R names the columns by h and stops where their numbers differ (\"length of 'dimnames' [2] not equal to array extent\"); rStats.js returns the clusters for k.",
-        "ja": "- (未訳) **cutree with several k and h also given** (`cutree`, 1.35.1): R's help says k overrides h, but R names the columns by h and stops where their numbers differ (\"length of 'dimnames' [2] not equal to array extent\"); rStats.js returns the clusters for k."
+        "ja": "- **h も与えた複数の k での cutree** (`cutree`, 1.35.1): R のヘルプには k が h より優先されるとありますが、R は列を h で名づけ、その数が異なると停止します (\"length of 'dimnames' [2] not equal to array extent\")。rStats.js は k でのクラスターを返します。"
       },
       "functions": [
         "cutree"
@@ -513,7 +513,7 @@
       "version": "1.35.1",
       "text": {
         "en": "- **kmeans with algorithm \"MacQueen\" where squared distances overflow** (`kmeans`, 1.35.1): with ties, an outlier and values near 1e294 R's memory is corrupted (a later gc() stops with \"unknown SEXP type\"; reported as R068); rStats.js's distances keep their scale.",
-        "ja": "- (未訳) **kmeans with algorithm \"MacQueen\" where squared distances overflow** (`kmeans`, 1.35.1): with ties, an outlier and values near 1e294 R's memory is corrupted (a later gc() stops with \"unknown SEXP type\"; reported as R068); rStats.js's distances keep their scale."
+        "ja": "- **平方距離がオーバーフローするときの algorithm が \"MacQueen\" の kmeans** (`kmeans`, 1.35.1): 同順位、外れ値、1e294 付近の値があると R のメモリが壊れます (後の gc() が \"unknown SEXP type\" で停止。R068 として報告)。rStats.js の距離は尺度を保ちます。"
       },
       "functions": [
         "kmeans"
@@ -564,7 +564,7 @@
       "version": "1.35.1",
       "text": {
         "en": "- **kmeans at 1e300 or 1e-300** (`kmeans`, 1.35.1): R's squared distances overflow to Inf or underflow to 0, so its clusters empty (\"empty cluster: try a better set of initial centers\", an error with Hartigan-Wong), its centres are NaN and its sums Inf or NaN; rStats.js's distances keep their scale (as D0684).",
-        "ja": "- (未訳) **kmeans at 1e300 or 1e-300** (`kmeans`, 1.35.1): R's squared distances overflow to Inf or underflow to 0, so its clusters empty (\"empty cluster: try a better set of initial centers\", an error with Hartigan-Wong), its centres are NaN and its sums Inf or NaN; rStats.js's distances keep their scale (as D0684)."
+        "ja": "- **1e300 または 1e-300 での kmeans** (`kmeans`, 1.35.1): R の平方距離は Inf にオーバーフローするか 0 にアンダーフローするので、クラスターが空になり (\"empty cluster: try a better set of initial centers\"、Hartigan-Wong ではエラー)、中心は NaN、和は Inf または NaN になります。rStats.js の距離は尺度を保ちます (D0684 と同じ)。"
       },
       "functions": [
         "kmeans"
@@ -613,7 +613,7 @@
       "version": "1.35.1",
       "text": {
         "en": "- **cmdscale and the scalings at 1e300 or 1e-300, and configurations of fewer dimensions than k** (`cmdscale`, `isoMDS`, `sammon`; 1.35.1): R's squared distances overflow (\"infinite or missing values in 'x'\") or underflow to 0 (every eigenvalue 0, \"only 0 of the first 2 eigenvalues are > 0\"), where rStats.js keeps their scale (as D0684, D0692). Where the configuration has fewer dimensions than k, the next eigenvalue is a rounding of 0 of either sign, so R may keep one column where rStats.js keeps a second of about 1e-14, or the reverse; the eigenvalues, the goodness of fit and the other columns agree.",
-        "ja": "- (未訳) **cmdscale and the scalings at 1e300 or 1e-300, and configurations of fewer dimensions than k** (`cmdscale`, `isoMDS`, `sammon`; 1.35.1): R's squared distances overflow (\"infinite or missing values in 'x'\") or underflow to 0 (every eigenvalue 0, \"only 0 of the first 2 eigenvalues are > 0\"), where rStats.js keeps their scale (as D0684, D0692). Where the configuration has fewer dimensions than k, the next eigenvalue is a rounding of 0 of either sign, so R may keep one column where rStats.js keeps a second of about 1e-14, or the reverse; the eigenvalues, the goodness of fit and the other columns agree."
+        "ja": "- **1e300 または 1e-300 での cmdscale と各種のスケーリング、および k より次元の少ない配置** (`cmdscale`、`isoMDS`、`sammon`; 1.35.1): R の平方距離はオーバーフローする (\"infinite or missing values in 'x'\") か 0 にアンダーフローします (すべての固有値が 0、\"only 0 of the first 2 eigenvalues are > 0\")。rStats.js は尺度を保ちます (D0684、D0692 と同じ)。配置が k より少ない次元しか持たないとき、次の固有値はどちらの符号にもなりうる 0 の丸めなので、R が 1 列を残すところで rStats.js が約 1e-14 の 2 列目を残す、またはその逆になることがあります。固有値、適合度、ほかの列は一致します。"
       },
       "functions": [
         "cmdscale",

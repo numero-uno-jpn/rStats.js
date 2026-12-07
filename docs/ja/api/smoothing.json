@@ -132,8 +132,7 @@
   "KsmoothOptions.nPoints#summary": {
     "hash": "6b8d73ccd8db",
     "en": "The number of evaluation points, evenly spaced over `rangeX` (a fraction rounded up, as R; negative: an error). Default max(100, n).",
-    "ja": "評価点の数です。`rangeX` の範囲に等間隔に置きます。既定は max(100, n) です。",
-    "stale": true
+    "ja": "評価点の数です。`rangeX` の範囲に等間隔に置きます (小数は R と同じく切り上げ。負の値はエラー)。既定は max(100, n) です。"
   },
   "KsmoothOptions.rangeX#summary": {
     "hash": "d1b030d6d7f1",
@@ -178,8 +177,7 @@
   "LoessOptions.iterations#summary": {
     "hash": "2654dc34ca75",
     "en": "The number of iterations of the symmetric family (the Gaussian fit and iterations - 1 robust rounds; truncated, as R, and below 1 an error for either family). Default `4`.",
-    "ja": "symmetric の分布族での反復の回数です (Gaussian の当てはめと、iterations - 1 回の頑健化の反復)。既定は `4` です。",
-    "stale": true
+    "ja": "symmetric の分布族での反復の回数です (Gaussian の当てはめと、iterations - 1 回の頑健化の反復。R と同じく切り捨てられ、どちらの分布族でも 1 未満はエラー)。既定は `4` です。"
   },
   "LoessOptions.normalize#summary": {
     "hash": "e004d6679946",
@@ -544,8 +542,7 @@
   "SmoothSplineControl.maxit#summary": {
     "hash": "1d7c842fb9e0",
     "en": "The largest number of iterations (0 or below: R's error \"invalid 'control.spar'\"). Default `500`.",
-    "ja": "反復の最大回数です。既定は `500` です。",
-    "stale": true
+    "ja": "反復の最大回数です (0 以下: R のエラー \"invalid 'control.spar'\")。既定は `500` です。"
   },
   "SmoothSplineControl.tol#summary": {
     "hash": "8fb549aa3159",
@@ -580,8 +577,7 @@
   "SmoothSplineOptions.dfOffset#summary": {
     "hash": "6b9a4adfe922",
     "en": "Added to the degrees of freedom in GCV (not negative). Default `0`.",
-    "ja": "GCV で自由度に加える値です。既定は `0` です。",
-    "stale": true
+    "ja": "GCV で自由度に加える値です (負でない値)。既定は `0` です。"
   },
   "SmoothSplineOptions.lambda#summary": {
     "hash": "0ceffc7cac94",
@@ -596,8 +592,7 @@
   "SmoothSplineOptions.penalty#summary": {
     "hash": "2dc183e5f302",
     "en": "The weight of the degrees of freedom in GCV (positive). Default `1`.",
-    "ja": "GCV での自由度の重みです。既定は `1` です。",
-    "stale": true
+    "ja": "GCV での自由度の重みです (正の値)。既定は `1` です。"
   },
   "SmoothSplineOptions.spar#summary": {
     "hash": "88cbcb4f0a20",
@@ -932,8 +927,7 @@
   "backSpline#summary": {
     "hash": "ed2b8b0d0e45",
     "en": "The inverse of a monotone interpolation spline, as a spline in polynomial form on the fitted values. Equivalent to\n`splines::backSpline()` in R. The interior pieces are cubic Hermite pieces with the slopes 1 / f'; the end pieces are\nR's quadratic or linear pieces (found from R's output). Unlike R, a decreasing spline is inverted correctly (R's\nresult is garbage), and a spline in polynomial form that backSpline returned is taken too (its inverse is the spline\nthrough the original points; R has no method for it).",
-    "ja": "単調な補間スプラインの逆関数で、当てはめ値の上の多項式形式のスプラインとして返します。`splines::backSpline()` と同等です。内部の区間は傾き 1 / f' の Hermite 3 次の区間で、両端の区間は R の 2 次または 1 次の区間です (R の出力から求めました)。R と違い、減少するスプラインも正しく逆変換できます (R の結果は無意味な値になります)。",
-    "stale": true
+    "ja": "単調な補間スプラインの逆関数で、当てはめ値の上の多項式形式のスプラインとして返します。R の `splines::backSpline()` と同等です。内部の区間は傾き 1 / f' の Hermite 3 次の区間で、両端の区間は R の 2 次または 1 次の区間です (R の出力から求めました)。R と違い、減少するスプラインも正しく逆変換できます (R の結果は無意味な値になります)。また backSpline が返した多項式形式のスプラインも受け付けます (その逆関数は元の点を通るスプラインです。R にはそのメソッドがありません)。"
   },
   "bs#@example": {
     "hash": "f2167be5edf2",
@@ -1018,8 +1012,7 @@
   "loess(0)#summary": {
     "hash": "435120707160",
     "en": "Local polynomial regression (LOESS). Equivalent to R's `loess()`. With one predictor the default surface interpolates\nthe local fits at the vertices of a k-d tree as R does; with two to four predictors the surface is computed directly\nat every point (R's two-dimensional interpolation is not reproduced). The statistics (trace of the hat matrix,\none.delta, two.delta and the residual standard error) are exact, where R's default approximates them. With a formula,\nrows with a missing value are left out with their weights (R's na.omit); one observation is an error, as R.",
-    "ja": "局所多項式回帰 (LOESS) です。R の `loess()` と同等です。説明変数が 1 つのときは、既定の曲面が R と同じく k-d 木の頂点での局所的な当てはめを補間します。説明変数が 2 つから 4 つのときは、すべての点で曲面を直接計算します (R の 2 次元の補間は再現しません)。統計量 (ハット行列のトレース、one.delta、two.delta、残差の標準誤差) は、R の既定が近似するのに対して正確な値です。",
-    "stale": true
+    "ja": "局所多項式回帰 (LOESS) です。R の `loess()` と同等です。説明変数が 1 つのときは、既定の曲面が R と同じく k-d 木の頂点での局所的な当てはめを補間します。説明変数が 2 つから 4 つのときは、すべての点で曲面を直接計算します (R の 2 次元の補間は再現しません)。統計量 (ハット行列のトレース、one.delta、two.delta、残差の標準誤差) は、R の既定が近似するのに対して正確な値です。式を使うと、欠測値のある行は重みとともに除かれます (R の na.omit)。観測が 1 つのときは R と同じくエラーです。"
   },
   "loess(1)#@example": {
     "hash": "f2167be5edf2",
@@ -1039,8 +1032,7 @@
   "loessSmooth#summary": {
     "hash": "f676e466c0e2",
     "en": "The loess curve at evenly spaced points over the range of x (R's scatter.smooth curve). Equivalent to R's\n`loess.smooth()`. A symmetric loess of degree 1 and span 2/3 by default, evaluated at 50 points. Pairs with a\nmissing or infinite value are left out, as R.",
-    "ja": "x の範囲を等間隔に区切った点での loess 曲線です (R の scatter.smooth の曲線)。R の `loess.smooth()` と同等です。既定は次数 1、スパン 2/3 の symmetric な loess で、50 点で評価します。",
-    "stale": true
+    "ja": "x の範囲を等間隔に区切った点での loess 曲線です (R の scatter.smooth の曲線)。R の `loess.smooth()` と同等です。既定は次数 1、スパン 2/3 の symmetric な loess で、50 点で評価します。欠測値または無限大の値を含む組は、R と同じく除かれます。"
   },
   "loessSmooth.x#summary": {
     "hash": "625287b1cbca",
@@ -1305,8 +1297,7 @@
   "supsmu#summary": {
     "hash": "6e76e1e00964",
     "en": "Friedman's super smoother (running lines with a cross-validated variable span). Equivalent to R's `supsmu()`.\nObservations with a missing or infinite value are left out with R's warning. The\nresult has the unique x; tied x are ordered by y (as R) and their fits averaged. With tied x and the span `\"cv\"` the\nresult differs from R's (R's cross-validation with ties was not found): give a fixed span for such data.",
-    "ja": "Friedman のスーパースムーザー (クロスバリデーションで選ぶ可変のスパンによる移動直線) です。R の `supsmu()` と同等です。結果は相異なる x を持ちます。x が同じ観測は R と同じく y の順に並べ、その当てはめを平均します。x が同じ値を持ち span が `\"cv\"` のときは、結果が R と違います (同じ値があるときの R の交差検証の規則は見つかっていません)。そのようなデータには固定の span を与えてください。",
-    "stale": true
+    "ja": "Friedman のスーパースムーザー (クロスバリデーションで選ぶ可変のスパンによる移動直線) です。R の `supsmu()` と同等です。欠測値または無限大の値を含む観測は、R の警告とともに除かれます。結果は相異なる x を持ちます。x が同じ観測は R と同じく y の順に並べ、その当てはめを平均します。x が同じ値を持ち span が `\"cv\"` のときは、結果が R と違います (同じ値があるときの R の交差検証の規則は見つかっていません)。そのようなデータには固定の span を与えてください。"
   },
   "supsmu.x#summary": {
     "hash": "6b8c2c3917e5",

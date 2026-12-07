@@ -1276,7 +1276,7 @@
       "version": "1.35.1",
       "text": {
         "en": "- **baujat where R's fit fails** (`baujat`, 1.35.1): on one study meta's baujat stops (\"'x' and 'y' lengths differ\", after metagen's \"Nothing calculated\"), and the fit under it fails on standard errors that underflow (\"non-positive sampling variances\"), the PM estimator's search (\"Value of 'tau2.max' too low\") or REML's Fisher scoring on effects near 1e8 with an outlier (\"did not converge\"); rStats.js gives the coordinates.",
-        "ja": "- (未訳) **baujat where R's fit fails** (`baujat`, 1.35.1): on one study meta's baujat stops (\"'x' and 'y' lengths differ\", after metagen's \"Nothing calculated\"), and the fit under it fails on standard errors that underflow (\"non-positive sampling variances\"), the PM estimator's search (\"Value of 'tau2.max' too low\") or REML's Fisher scoring on effects near 1e8 with an outlier (\"did not converge\"); rStats.js gives the coordinates."
+        "ja": "- **R の当てはめが失敗する場合の baujat** (`baujat`, 1.35.1): 研究が 1 つのとき、meta の baujat は停止します (metagen の \"Nothing calculated\" の後、\"'x' and 'y' lengths differ\")。その下の当てはめは、アンダーフローする標準誤差 (\"non-positive sampling variances\")、PM 推定量の探索 (\"Value of 'tau2.max' too low\")、または外れ値のある 1e8 付近の効果での REML の Fisher スコアリング (\"did not converge\") で失敗します。rStats.js は座標を返します。"
       },
       "functions": [
         "baujat"
@@ -1324,7 +1324,7 @@
       "version": "1.35.1",
       "text": {
         "en": "- **baujat and influence on effects near 1e8 with tiny standard errors** (`baujat`, `metainf`; 1.35.1): R's contributions and influences of equal effects are rounding noise of the pooled estimate (rStats.js's 0), and for effects 1e-4 or less apart they lose up to 2 % in TE − TE.common; rStats.js works on the effects' differences.",
-        "ja": "- (未訳) **baujat and influence on effects near 1e8 with tiny standard errors** (`baujat`, `metainf`; 1.35.1): R's contributions and influences of equal effects are rounding noise of the pooled estimate (rStats.js's 0), and for effects 1e-4 or less apart they lose up to 2 % in TE − TE.common; rStats.js works on the effects' differences."
+        "ja": "- **標準誤差が非常に小さく効果が 1e8 付近での baujat と影響** (`baujat`、`metainf`; 1.35.1): R の等しい効果の寄与と影響は、併合推定値の丸めの雑音です (rStats.js は 0)。効果の差が 1e-4 以下では、TE − TE.common で最大 2 % を失います。rStats.js は効果の差で計算します。"
       },
       "functions": [
         "baujat",
@@ -1371,7 +1371,7 @@
       "version": "1.35.1",
       "text": {
         "en": "- **A missing estimate, variance or count in the meta-analysis fits** (`rma` and the meta functions, 1.35.1; as D1057): an error in rStats.js (\"NA/NaN/Inf in foreign function call\", \"One or more counts or times are negative or missing.\"); metafor leaves the study out with its warning (\"1 study with NAs omitted from model fitting.\").",
-        "ja": "- (未訳) **A missing estimate, variance or count in the meta-analysis fits** (`rma` and the meta functions, 1.35.1; as D1057): an error in rStats.js (\"NA/NaN/Inf in foreign function call\", \"One or more counts or times are negative or missing.\"); metafor leaves the study out with its warning (\"1 study with NAs omitted from model fitting.\")."
+        "ja": "- **メタ分析の当てはめでの欠測の推定値、分散、度数** (`rma` と meta の関数, 1.35.1; D1057 と同じ): rStats.js ではエラーです (\"NA/NaN/Inf in foreign function call\"、\"One or more counts or times are negative or missing.\")。metafor は警告つきでその研究を除外します (\"1 study with NAs omitted from model fitting.\")。"
       },
       "functions": [
         "rma"
@@ -1421,7 +1421,7 @@
       "version": "1.35.1",
       "text": {
         "en": "- **The standard error of tau2 with as many coefficients as studies left** (`metareg`, 1.35.1): where redundant moderators are dropped metafor's standard error of tau2 is NA; rStats.js's is the inverse of the information.",
-        "ja": "- (未訳) **The standard error of tau2 with as many coefficients as studies left** (`metareg`, 1.35.1): where redundant moderators are dropped metafor's standard error of tau2 is NA; rStats.js's is the inverse of the information."
+        "ja": "- **研究の数だけ係数が残るときの tau2 の標準誤差** (`metareg`, 1.35.1): 冗長なモデレーターが落とされる場合、metafor の tau2 の標準誤差は NA です。rStats.js のものは情報量の逆数です。"
       },
       "functions": [
         "metareg"
@@ -1467,7 +1467,7 @@
       "version": "1.35.1",
       "text": {
         "en": "- **One study** (`metabin`, `rma` with GENQ or GENQM; 1.35.1): rStats.js needs two studies after a missing count, where metafor's fit fails (\"Number of parameters to be estimated is larger than the number of observations\") and meta reports the common-effect fit as the random one; GENQ and GENQM without weights are an error also for one study, where metafor fits the single study before it asks for the weights.",
-        "ja": "- (未訳) **One study** (`metabin`, `rma` with GENQ or GENQM; 1.35.1): rStats.js needs two studies after a missing count, where metafor's fit fails (\"Number of parameters to be estimated is larger than the number of observations\") and meta reports the common-effect fit as the random one; GENQ and GENQM without weights are an error also for one study, where metafor fits the single study before it asks for the weights."
+        "ja": "- **研究が 1 つ** (GENQ または GENQM を指定する `metabin`、`rma`; 1.35.1): rStats.js は欠測の度数の後に研究が 2 つ必要ですが、metafor の当てはめは失敗し (\"Number of parameters to be estimated is larger than the number of observations\")、meta は共通効果の当てはめを変量効果として報告します。重みなしの GENQ と GENQM は、研究が 1 つでもエラーですが、metafor は重みを求める前に 1 つの研究を当てはめます。"
       },
       "functions": [
         "metabin",
@@ -1519,7 +1519,7 @@
       "version": "1.35.1",
       "text": {
         "en": "- **Warnings of R's own machinery** (`metabin`, `rmaMv`; 1.35.1): R's glm warns \"algorithm did not converge\" for a study of 5000 with 90 % events beside small ones where the values agree, and with sparse = TRUE the Matrix package warns \"Setting class(x) to multiple strings ...\" about R's own objects; rStats.js gives neither.",
-        "ja": "- (未訳) **Warnings of R's own machinery** (`metabin`, `rmaMv`; 1.35.1): R's glm warns \"algorithm did not converge\" for a study of 5000 with 90 % events beside small ones where the values agree, and with sparse = TRUE the Matrix package warns \"Setting class(x) to multiple strings ...\" about R's own objects; rStats.js gives neither."
+        "ja": "- **R 自身の仕組みの警告** (`metabin`、`rmaMv`; 1.35.1): R の glm は、小さな研究のそばに 90 % の事象を持つ 5000 の研究があると、値は一致するのに \"algorithm did not converge\" と警告し、sparse = TRUE では Matrix パッケージが R 自身のオブジェクトについて \"Setting class(x) to multiple strings ...\" と警告します。rStats.js はどちらも出しません。"
       },
       "functions": [
         "metabin",
@@ -1569,7 +1569,7 @@
       "version": "1.35.1",
       "text": {
         "en": "- **Meta-analyses of estimates near 1e±150, with an offset of 1e8 or a weight of 1e8** (`rma`, `rmaMv` and the rest, 1.35.1): metafor's sums lose their digits (QM, H², tau2 and the standard errors off, NA where rStats.js is finite; rma.mv's coefficients 1e133 apart, NaN at 1e-150); rStats.js scales by powers of 2 and subtracts the common value (as D0809).",
-        "ja": "- (未訳) **Meta-analyses of estimates near 1e±150, with an offset of 1e8 or a weight of 1e8** (`rma`, `rmaMv` and the rest, 1.35.1): metafor's sums lose their digits (QM, H², tau2 and the standard errors off, NA where rStats.js is finite; rma.mv's coefficients 1e133 apart, NaN at 1e-150); rStats.js scales by powers of 2 and subtracts the common value (as D0809)."
+        "ja": "- **1e±150 付近の推定値、1e8 のオフセット、または 1e8 の重みでのメタ分析** (`rma`、`rmaMv` とそのほか, 1.35.1): metafor の和は桁を失います (QM、H²、tau2、標準誤差がずれ、rStats.js が有限のところで NA。rma.mv の係数は 1e133 ずれ、1e-150 では NaN)。rStats.js は 2 のべきでスケーリングし、共通の値を引きます (D0809 と同じ)。"
       },
       "functions": [
         "rma",
@@ -1619,7 +1619,7 @@
       "version": "1.35.1",
       "text": {
         "en": "- **metafor fits that fail** (`rma` with its glm-based models, `rmaMv`; 1.35.1): metafor's equal-effects glm fits stop (\"0 (non-NA) cases\", \"Cannot fit FE model\", \"NA/NaN/Inf in foreign function call\": the identity link of PR and RD, small samples), its nlminb does not converge (also with rel.tol 1e-12 and iter.max 1000: small samples, constant data or the scales 1e±150), or it returns NaN coefficients (fixed components of 0 at a scale of 2^-20); rStats.js's fits converge.",
-        "ja": "- (未訳) **metafor fits that fail** (`rma` with its glm-based models, `rmaMv`; 1.35.1): metafor's equal-effects glm fits stop (\"0 (non-NA) cases\", \"Cannot fit FE model\", \"NA/NaN/Inf in foreign function call\": the identity link of PR and RD, small samples), its nlminb does not converge (also with rel.tol 1e-12 and iter.max 1000: small samples, constant data or the scales 1e±150), or it returns NaN coefficients (fixed components of 0 at a scale of 2^-20); rStats.js's fits converge."
+        "ja": "- **失敗する metafor の当てはめ** (glm に基づくモデルの `rma`、`rmaMv`; 1.35.1): metafor の等効果の glm の当てはめは停止し (\"0 (non-NA) cases\"、\"Cannot fit FE model\"、\"NA/NaN/Inf in foreign function call\": PR と RD の恒等リンク、小標本)、その nlminb は収束せず (rel.tol 1e-12、iter.max 1000 でも: 小標本、定数のデータ、または 1e±150 の尺度)、または NaN の係数を返します (尺度 2^-20 での 0 の固定成分)。rStats.js の当てはめは収束します。"
       },
       "functions": [
         "rma",
@@ -1671,7 +1671,7 @@
       "version": "1.35.1",
       "text": {
         "en": "- **A singular cluster-robust covariance in rma.mv's predictions** (`predictRmaMv` with robust, 1.35.1): where the residuals are 0 or nearly (constant or tied effects) metafor warns and its standard errors are NA; rStats.js gives the (near) zero ones.",
-        "ja": "- (未訳) **A singular cluster-robust covariance in rma.mv's predictions** (`predictRmaMv` with robust, 1.35.1): where the residuals are 0 or nearly (constant or tied effects) metafor warns and its standard errors are NA; rStats.js gives the (near) zero ones."
+        "ja": "- **rma.mv の予測での特異なクラスターロバスト共分散** (robust を指定する `predictRmaMv`, 1.35.1): 残差が 0 またはほぼ 0 のとき (定数または同順位の効果)、metafor は警告し、その標準誤差は NA です。rStats.js は (ほぼ) 0 の値を返します。"
       },
       "functions": [
         "predictRmaMv"
@@ -1719,7 +1719,7 @@
       "version": "1.35.1",
       "text": {
         "en": "- **rma.mv's tolerances** (`rmaMv`, `confintRmaMv`, `profileRmaMv`, `predictRmaMv`; 1.35.1): metafor finds the profile bounds with uniroot's default tolerance (about 1.2e-4) and its estimates at nlminb's default tolerance (a large component 2e-5 off, 6.16842 for 6.16853, with the profile's default range following it; prediction intervals about 1e-6 apart); rStats.js's are to 1e-10.",
-        "ja": "- (未訳) **rma.mv's tolerances** (`rmaMv`, `confintRmaMv`, `profileRmaMv`, `predictRmaMv`; 1.35.1): metafor finds the profile bounds with uniroot's default tolerance (about 1.2e-4) and its estimates at nlminb's default tolerance (a large component 2e-5 off, 6.16842 for 6.16853, with the profile's default range following it; prediction intervals about 1e-6 apart); rStats.js's are to 1e-10."
+        "ja": "- **rma.mv の許容誤差** (`rmaMv`、`confintRmaMv`、`profileRmaMv`、`predictRmaMv`; 1.35.1): metafor は uniroot の既定の許容誤差 (約 1.2e-4) でプロファイルの限界を見つけ、nlminb の既定の許容誤差で推定値を求めます (大きな成分が 2e-5 ずれ、6.16853 に対して 6.16842 で、プロファイルの既定の範囲もそれに従います。予測区間は約 1e-6 異なります)。rStats.js は 1e-10 までです。"
       },
       "functions": [
         "confintRmaMv",
@@ -1771,7 +1771,7 @@
       "version": "1.35.1",
       "text": {
         "en": "- **The upper bound of a variance component in confint of rma.mv** (`confintRmaMv`, 1.35.1): metafor's search stops at max(10, 100 est) and reports that end, without a warning, where the profile is still above the cut; rStats.js widens until it crosses.",
-        "ja": "- (未訳) **The upper bound of a variance component in confint of rma.mv** (`confintRmaMv`, 1.35.1): metafor's search stops at max(10, 100 est) and reports that end, without a warning, where the profile is still above the cut; rStats.js widens until it crosses."
+        "ja": "- **rma.mv の confint での分散成分の上限** (`confintRmaMv`, 1.35.1): metafor の探索は max(10, 100 est) で停止し、プロファイルがまだ切断より上にあるのに、警告なしでその端を報告します。rStats.js は交差するまで広げます。"
       },
       "functions": [
         "confintRmaMv"
@@ -1820,7 +1820,7 @@
       "version": "1.35.1",
       "text": {
         "en": "- **A CS correlation below −1/(J − 1)** (`rmaMv`, `confintRmaMv`; 1.35.1): rStats.js keeps it at or above −1/(J − 1) (G positive semi-definite); metafor takes any rho in [−1, 1] while the marginal covariance stays positive definite, so its lower bound can be −1, and near the boundary its search stops elsewhere (−0.288 where the profile at −0.3 is still above the cut).",
-        "ja": "- (未訳) **A CS correlation below −1/(J − 1)** (`rmaMv`, `confintRmaMv`; 1.35.1): rStats.js keeps it at or above −1/(J − 1) (G positive semi-definite); metafor takes any rho in [−1, 1] while the marginal covariance stays positive definite, so its lower bound can be −1, and near the boundary its search stops elsewhere (−0.288 where the profile at −0.3 is still above the cut)."
+        "ja": "- **−1/(J − 1) 未満の CS 相関** (`rmaMv`、`confintRmaMv`; 1.35.1): rStats.js は −1/(J − 1) 以上に保ちます (G は半正定値)。metafor は周辺共分散が正定値のままである限り [−1, 1] の任意の rho を受け付けるので、その下限は −1 になりえ、境界付近では探索が別の場所で止まります (−0.3 でのプロファイルがまだ切断より上にあるところで −0.288)。"
       },
       "functions": [
         "confintRmaMv",
@@ -1868,7 +1868,7 @@
       "version": "1.35.1",
       "text": {
         "en": "- **rma.mv fits that the data do not determine** (`rmaMv`, `profileRmaMv`, `confintRmaMv`; 1.35.1): with two inner terms on the same studies the likelihood is flat in the split between them (the same log-likelihood for rho from −0.9 to 0.276), so the estimates and intervals are each optimiser's; and with an outlier the likelihood of a CS model can rise sharply near rho = −1/(J − 1) above the maximum both fits reach (both are the same local maximum), so the refits of the profile reach that ridge or not and the upper bounds differ.",
-        "ja": "- (未訳) **rma.mv fits that the data do not determine** (`rmaMv`, `profileRmaMv`, `confintRmaMv`; 1.35.1): with two inner terms on the same studies the likelihood is flat in the split between them (the same log-likelihood for rho from −0.9 to 0.276), so the estimates and intervals are each optimiser's; and with an outlier the likelihood of a CS model can rise sharply near rho = −1/(J − 1) above the maximum both fits reach (both are the same local maximum), so the refits of the profile reach that ridge or not and the upper bounds differ."
+        "ja": "- **データで定まらない rma.mv の当てはめ** (`rmaMv`、`profileRmaMv`、`confintRmaMv`; 1.35.1): 同じ研究に 2 つの内側の項があると、尤度はそれらの間の分割について平坦になり (rho が −0.9 から 0.276 まで同じ対数尤度)、推定値と区間は各最適化のものです。外れ値があると、CS モデルの尤度は rho = −1/(J − 1) 付近で、両方の当てはめが達する最大値より急に上がることがあり (両方とも同じ局所最大)、プロファイルの再当てはめがその尾根に達するかどうかで上限が異なります。"
       },
       "functions": [
         "confintRmaMv",

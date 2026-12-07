@@ -192,8 +192,7 @@
   "BetaregOptions.maxit#summary": {
     "hash": "bb41221aaa8b",
     "en": "R's limit on the iterations of its optimiser (BFGS, default 5000), which R follows by up to 200 Fisher scoring\niterations (its `fsmaxit`), so that a small `maxit` does not stop the fit short of the maximum. rStats.js has no\nBFGS phase: it runs up to `maxit` Fisher scoring iterations and then up to 200 more, for ML and BR alike. Any finite\nnumber is taken (below 1, or its fraction: no iteration of the first phase), as by R. A fit that has not converged\nat the end warns \"the Fisher scoring did not converge\".",
-    "ja": "反復回数です: ML と BR では Fisher スコアリングの最大 `maxit` ステップ (既定は 5000) です。",
-    "stale": true
+    "ja": "R の最適化 (BFGS) の反復回数の上限です (既定は 5000)。R はこれに続けて最大 200 回の Fisher スコアリングの反復 (その `fsmaxit`) を行うので、小さな `maxit` でも当てはめが最大値の手前で止まることはありません。rStats.js には BFGS の段階がなく、ML でも BR でも、最大 `maxit` 回の Fisher スコアリングの反復の後、さらに最大 200 回行います。有限の数ならどれでも受け付けます (1 未満やその小数部: 最初の段階の反復なし。R と同じ)。最後に収束していない当てはめは \"the Fisher scoring did not converge\" と警告します。"
   },
   "BetaregOptions.type#summary": {
     "hash": "2888779babfa",
@@ -608,8 +607,7 @@
   "BtmResult.sigma#summary": {
     "hash": "92dec137113c",
     "en": "The standard deviation of the random player effects (null without them; 0 at the boundary; NaN where the\ncovariates saturate the abilities, at least as many as the players of the contests less one: the fit is then the\nglm's, with BTm's warning \"Player ability saturated\", and BTm reports 0.1).",
-    "ja": "対象の変量効果の標準偏差です (変量効果がなければ null、境界では 0)。",
-    "stale": true
+    "ja": "対象の変量効果の標準偏差です (変量効果がなければ null、境界では 0。共変量が能力を飽和させる場合、つまり対戦の対象の数から 1 を引いた数以上ある場合は NaN: そのとき当てはめは glm のもので、BTm の警告 \"Player ability saturated\" が出て、BTm は 0.1 を報告します)。"
   },
   "BtmResult.statistic#summary": {
     "hash": "e2b22f76a694",
@@ -749,8 +747,7 @@
   "ClmOptions.maxIter#summary": {
     "hash": "14d3df393ca7",
     "en": "Maximum Newton iterations, counted as R's `clm.control(maxIter)` (experiments/check134-final-clm.R). Default 199\n(the same fit as before 1.34.0); 0 evaluates the model at `start` without a step (R takes one Newton step). A fit\nstopped by it with max|gradient| above 1e-6 has R's code -1 and warning. A negative or fractional value is an error.",
-    "ja": "Newton 法の最大の反復回数です。R の `clm.control(maxIter)` と同じ数え方です (experiments/check134-final-clm.R)。既定は 199 (1.34.0 より前と同じ当てはめ)。0 にすると反復せずに `start` で評価します。この上限で止まり max|gradient| が 1e-6 を超える当てはめは、R と同じ code -1 と警告になります。",
-    "stale": true
+    "ja": "Newton 法の最大の反復回数です。R の `clm.control(maxIter)` と同じ数え方です (experiments/check134-final-clm.R)。既定は 199 (1.34.0 より前と同じ当てはめ)。0 にすると歩みを進めずに `start` でモデルを評価します (R は Newton 法の歩みを 1 つ進めます)。この上限で止まり max|gradient| が 1e-6 を超える当てはめは、R と同じ code -1 と警告になります。負の値または小数はエラーです。"
   },
   "ClmOptions.nominal#summary": {
     "hash": "6d93ca855f94",
@@ -845,8 +842,7 @@
   "ClmPredictResult.lwr1#summary": {
     "hash": "55f8f65f6498",
     "en": "`cum.prob` or `linear.predictor`: the lower confidence limits of `cprob1` or `eta1`, when `interval` is asked (Wald\nlimits, value − z se, on the probability scale for `cum.prob` as R, so they can leave [0, 1]).",
-    "ja": "`cum.prob` または `linear.predictor`: `cprob1` または `eta1` の信頼下限です。`interval` を指定した場合にあります。",
-    "stale": true
+    "ja": "`cum.prob` または `linear.predictor`: `interval` を指定した場合の、`cprob1` または `eta1` の信頼下限です (Wald 限界で、値 − z se。`cum.prob` では R と同じく確率の尺度なので、[0, 1] の外に出ることがあります)。"
   },
   "ClmPredictResult.lwr2#summary": {
     "hash": "b9b97da103e7",
@@ -1026,8 +1022,7 @@
   "ClmResult.fittedValues#summary": {
     "hash": "64ec0472fcff",
     "en": "The fitted probabilities of the observed categories, of the rows of positive weight (as R).",
-    "ja": "観測されたカテゴリの当てはめ確率です。",
-    "stale": true
+    "ja": "観測されたカテゴリーの当てはめ確率です (重みが正の行について。R と同じ)。"
   },
   "ClmResult.formula#summary": {
     "hash": "b0def051d655",
@@ -1287,8 +1282,7 @@
   "CvGlmnetOptions.typeMeasure#summary": {
     "hash": "b62f3f7e2ee9",
     "en": "Loss or performance measure evaluated on held-out folds. One the family has not is replaced, with R's warning:\n\"class\" and \"auc\" by \"mse\" for gaussian and by \"deviance\" for poisson, \"auc\" by \"deviance\" for multinomial. The\nmultinomial \"mse\" and \"mae\" are summed over the classes, as R; the binomial ones likewise over the two classes\n(twice the response's).",
-    "ja": "検証用データで評価する損失または性能の指標です。",
-    "stale": true
+    "ja": "検証用データ (保留したフォールド) で評価する損失または性能の指標です。分布族にない指標は、R の警告とともに置き換えられます: gaussian では \"class\" と \"auc\" が \"mse\" に、poisson では \"deviance\" に、multinomial では \"auc\" が \"deviance\" になります。multinomial の \"mse\" と \"mae\" は、R と同じくクラスにわたって合計されます。binomial のものも同様に 2 つのクラスにわたって合計されます (応答の 2 倍)。"
   },
   "CvGlmnetResult#summary": {
     "hash": "ac7c80e99e89",
@@ -1303,14 +1297,12 @@
   "CvGlmnetResult.cvm#summary": {
     "hash": "b9491265b9a1",
     "en": "Mean cross-validated loss at each penalty value, weighted by the observation weights (grouped: the folds' weighted\nmeans weighted by the folds' sums of weights), as R; the AUC is the plain mean of the folds' AUCs.",
-    "ja": "各ペナルティ値における交差検証した損失の平均です。",
-    "stale": true
+    "ja": "各ペナルティ値における交差検証した損失の平均で、観測値の重みで重み付けされます (grouped: フォールドの重み付き平均を、フォールドの重みの和で重み付け)。R と同じです。AUC はフォールドの AUC の単純な平均です。"
   },
   "CvGlmnetResult.cvsd#summary": {
     "hash": "24c1b27a4404",
     "en": "Estimated standard error of the cross-validated loss: the square root of the weighted mean of the squared\ndeviations from `cvm` over n - 1 (grouped: over the number of folds - 1), as R.",
-    "ja": "交差検証した損失の推定標準誤差です。",
-    "stale": true
+    "ja": "交差検証した損失の推定標準誤差です: `cvm` からの偏差の二乗の重み付き平均を n - 1 で割った (grouped: フォールドの数 - 1 で割った) ものの平方根です。R と同じです。"
   },
   "CvGlmnetResult.cvup#summary": {
     "hash": "2effed816942",
@@ -1335,8 +1327,7 @@
   "CvGlmnetResult.lambda#summary": {
     "hash": "37dc775a25d9",
     "en": "The full fit's penalty values, the whole path (as R): each fold's fit is taken at them, past the end of the fold's\nown path at its last lambda.",
-    "ja": "当てはめた正則化パスを定義する、降順のペナルティ値です。",
-    "stale": true
+    "ja": "全体の当てはめのペナルティ値で、パス全体です (R と同じ)。各フォールドの当てはめはそれらでとられ、そのフォールド自身のパスの終わりより先では、その最後の lambda でとられます。"
   },
   "CvGlmnetResult.lambda1se#summary": {
     "hash": "0e9543884c7e",
@@ -1356,14 +1347,12 @@
   "CvGlmnetResult.nzero#summary": {
     "hash": "f3c0490b4ff0",
     "en": "Number of nonzero coefficients at each penalty value. Multinomial, as R: ungrouped, the median over the classes of\ntheir counts; grouped, the number of rows of the coefficient matrix nonzero in some class, the intercepts' among them.",
-    "ja": "各ペナルティ値における 0 でない係数の数です。",
-    "stale": true
+    "ja": "各ペナルティ値における 0 でない係数の数です。multinomial では R と同じく、grouped でなければクラスごとの個数の中央値、grouped であれば、いずれかのクラスで 0 でない係数行列の行の数 (切片も含む) です。"
   },
   "CvGlmnetResult.warnings#summary": {
     "hash": "fc392de6ca38",
     "en": "R's warnings, each once, in R's order (an empty array when there are none): those of the fit, the replacement of\na measure the family has not (`typeMeasure`), those of the folds' fits (a class of fewer than 8 observations),\nthen cv.glmnet's: the change of `typeMeasure` from \"auc\" to\n\"deviance\" when the folds have fewer than 10 observations on average, and `grouped` set to false when they have\nfewer than 3. With a mean of 10 or more, a fold under 10 observations or with one class also changes \"auc\" to\n\"deviance\" (`name` says so), without a warning; R computes the AUC there.",
-    "ja": "R の警告です。各警告は 1 回ずつ、R と同じ順序で並びます (なければ空の配列): 当てはめと各フォールドの当てはめの警告 (観測が 8 件未満のクラス)、続いて cv.glmnet の警告です: フォールドの観測数が平均で 10 件未満のときの `typeMeasure` の \"auc\" から \"deviance\" への変更と、3 件未満のときの `grouped` の false への変更です。平均が 10 件以上でも、観測が 10 件未満、またはクラスが 1 つのフォールドがあると \"auc\" が \"deviance\" に変わります (`name` に示されます)。このときは警告が付きません。R はそこで AUC を計算します。",
-    "stale": true
+    "ja": "R の警告です。各警告は 1 回ずつ、R と同じ順序で並びます (なければ空の配列): 当てはめの警告、分布族にない指標の置き換え (`typeMeasure`) の警告、各フォールドの当てはめの警告 (観測が 8 件未満のクラス)、続いて cv.glmnet の警告です: フォールドの観測数が平均で 10 件未満のときの `typeMeasure` の \"auc\" から \"deviance\" への変更と、3 件未満のときの `grouped` の false への変更です。平均が 10 件以上でも、観測が 10 件未満、またはクラスが 1 つのフォールドがあると \"auc\" が \"deviance\" に変わります (`name` に示されます)。このときは警告が付きません。R はそこで AUC を計算します。"
   },
   "DesignContrast#summary": {
     "hash": "a60d441d2578",
@@ -1428,8 +1417,7 @@
   "GeeOptions.epsilon#summary": {
     "hash": "3064b80c1234",
     "en": "Convergence tolerance: the iterations stop when every change of the coefficients, the correlation parameters and the scale is at most epsilon (absolute, as geepack's).",
-    "ja": "係数更新の収束許容誤差です。",
-    "stale": true
+    "ja": "収束の許容誤差です: 係数、相関パラメータ、尺度のどの変化も epsilon 以下になったとき反復が止まります (geepack と同じく絶対値)。"
   },
   "GeeOptions.family#summary": {
     "hash": "ae9889eec53a",
@@ -1474,8 +1462,7 @@
   "GeeOptions.waves#summary": {
     "hash": "d781481a3703",
     "en": "Within-cluster observation order or wave values; they enter by their rank among the distinct values (as geepack's: the AR(1) distance of waves 1, 2, 4, 5 is that of 1, 2, 3, 4).",
-    "ja": "クラスター内の観測順序または時点の値です。",
-    "stale": true
+    "ja": "クラスター内の観測順序または時点の値です。相異なる値の中での順位として使われます (geepack と同じ: 時点 1、2、4、5 の AR(1) の距離は、1、2、3、4 のものと同じ)。"
   },
   "GeeOptions.weights#summary": {
     "hash": "578942b05ef2",
@@ -1715,8 +1702,7 @@
   "GeeResult.model.waves#summary": {
     "hash": "a72c82f541af",
     "en": "Within-cluster observation order (0-based), or the rank of each given wave among the distinct wave values.",
-    "ja": "クラスター内の観測順序または時点の値です。",
-    "stale": true
+    "ja": "クラスター内の観測順序 (0 始まり)、または与えた各時点の、相異なる時点の値の中での順位です。"
   },
   "GeeResult.model.weights#summary": {
     "hash": "578942b05ef2",
@@ -1776,8 +1762,7 @@
   "GeeResult.waves#summary": {
     "hash": "a72c82f541af",
     "en": "Within-cluster observation order (0-based), or the rank of each given wave among the distinct wave values.",
-    "ja": "クラスター内の観測順序または時点の値です。",
-    "stale": true
+    "ja": "クラスター内の観測順序 (0 始まり)、または与えた各時点の、相異なる時点の値の中での順位です。"
   },
   "GeeStdErr#summary": {
     "hash": "5e270c353c03",
@@ -1987,8 +1972,7 @@
   "GlmnetMultinomialResult.nullDev#summary": {
     "hash": "a7e8b29fc759",
     "en": "Null-model deviance, with the weights as given (as R's `nulldev`).",
-    "ja": "当てはめた分布族に対する帰無モデルの逸脱度です。",
-    "stale": true
+    "ja": "帰無モデルの逸脱度です。重みは与えたとおりです (R の `nulldev` と同じ)。"
   },
   "GlmnetMultinomialResult.warnings#summary": {
     "hash": "3616592204e4",
@@ -2008,14 +1992,12 @@
   "GlmnetOptions.devmax#summary": {
     "hash": "da9c3c85f986",
     "en": "Maximum fraction of null deviance explained before path stopping (from the 5th lambda on, as R's mnlam).",
-    "ja": "パスを停止する前に説明する帰無モデルの逸脱度の割合の最大値です。",
-    "stale": true
+    "ja": "パスを停止する前に説明する帰無モデルの逸脱度の割合の最大値です (R の mnlam と同じく、5 番目の lambda から)。"
   },
   "GlmnetOptions.dfmax#summary": {
     "hash": "e9f8715a7c5e",
     "en": "Maximum number of active coefficients: an automatic path (no `lambda` given) ends after the first lambda, from the\n5th on (as R's mnlam), with more nonzero coefficients; a path of given lambdas is not ended by it (as R).",
-    "ja": "パスで許容されるアクティブな係数の最大数です。",
-    "stale": true
+    "ja": "アクティブな係数の最大数です: 自動のパス (`lambda` を与えない) は、0 でない係数がそれより多くなると、5 番目から (R の mnlam と同じ) 最初の lambda の後で終わります。与えた lambda のパスはこれでは終わりません (R と同じ)。"
   },
   "GlmnetOptions.family#summary": {
     "hash": "7f9922d708b0",
@@ -2025,8 +2007,7 @@
   "GlmnetOptions.fdev#summary": {
     "hash": "629ec24aba7b",
     "en": "Minimum fractional deviance improvement used for path stopping (from the 5th lambda on, as R's mnlam).",
-    "ja": "パスの停止に使用する逸脱度改善率の最小値です。",
-    "stale": true
+    "ja": "パスの停止に使用する逸脱度改善率の最小値です (R の mnlam と同じく、5 番目の lambda から)。"
   },
   "GlmnetOptions.intercept#summary": {
     "hash": "45b375ca099b",
@@ -2046,14 +2027,12 @@
   "GlmnetOptions.lowerLimits#summary": {
     "hash": "8687f0d0720c",
     "en": "Lower bounds imposed on coefficient values (each at most 0: R's error \"Lower limits should be non-positive\").",
-    "ja": "係数値に課す下限です。",
-    "stale": true
+    "ja": "係数値に課す下限です (どれも 0 以下: R のエラー \"Lower limits should be non-positive\")。"
   },
   "GlmnetOptions.maxit#summary": {
     "hash": "a5877472072d",
     "en": "Maximum number of coordinate-descent passes over the data per penalty value (default 100000; R's glmnet counts\nthem over the whole path).",
-    "ja": "各ペナルティ値に対する最適化反復回数の最大値です。",
-    "stale": true
+    "ja": "各ペナルティ値でのデータに対する座標降下の反復の最大回数です (既定は 100000。R の glmnet はこれをパス全体で数えます)。"
   },
   "GlmnetOptions.nlambda#summary": {
     "hash": "40eebd93521f",
@@ -2073,14 +2052,12 @@
   "GlmnetOptions.pmax#summary": {
     "hash": "9e54e1deef6c",
     "en": "Maximum number of ever-active coefficients: the path ends before the lambda where more coefficients have been\nnonzero, with R's warning (\"... exceeds pmax=... at ...th lambda value; solutions for larger lambdas returned\"); an\nerror when that is the first lambda (R returns an empty model).",
-    "ja": "パスで許容される、これまでにアクティブになった係数の最大数です。",
-    "stale": true
+    "ja": "これまでにアクティブになった係数の最大数です: 0 でなかった係数がそれより多くなる lambda の手前でパスが終わり、R の警告 (\"... exceeds pmax=... at ...th lambda value; solutions for larger lambdas returned\") が出ます。それが最初の lambda のときはエラーです (R は空のモデルを返します)。"
   },
   "GlmnetOptions.standardize#summary": {
     "hash": "d1249eee2a06",
     "en": "Whether predictor columns are standardized before fitting: each divided by its weighted standard deviation about\nits weighted mean, also without an intercept (where the columns are not centered), as R.",
-    "ja": "当てはめる前に説明変数の列を標準化するかどうかです。",
-    "stale": true
+    "ja": "当てはめる前に説明変数の列を標準化するかどうかです: 各列を、重み付き平均のまわりの重み付き標準偏差で割ります。切片がなく列が中心化されない場合も、R と同じです。"
   },
   "GlmnetOptions.thresh#summary": {
     "hash": "5c48ded8453a",
@@ -2095,8 +2072,7 @@
   "GlmnetOptions.upperLimits#summary": {
     "hash": "a74022e64968",
     "en": "Upper bounds imposed on coefficient values (each at least 0: R's error \"Upper limits should be non-negative\").",
-    "ja": "係数値に課す上限です。",
-    "stale": true
+    "ja": "係数値に課す上限です (どれも 0 以上: R のエラー \"Upper limits should be non-negative\")。"
   },
   "GlmnetOptions.weights#summary": {
     "hash": "a9288ebe2d8e",
@@ -2236,8 +2212,7 @@
   "GlmnetScalarResult.nullDev#summary": {
     "hash": "38c0ea449f77",
     "en": "Null-model deviance for the fitted family, with the weights as given (as R's `nulldev`).",
-    "ja": "当てはめた分布族に対する帰無モデルの逸脱度です。",
-    "stale": true
+    "ja": "当てはめた分布族に対する帰無モデルの逸脱度です。重みは与えたとおりです (R の `nulldev` と同じ)。"
   },
   "GlmnetScalarResult.warnings#summary": {
     "hash": "3616592204e4",
@@ -2432,8 +2407,7 @@
   "LoglmOptions.start#summary": {
     "hash": "27f35e5ec815",
     "en": "Starting table (R's order of the table), zeros for structural zeros (each takes one degree of freedom off); with a\ntable `data` only.",
-    "ja": "開始時の表です (表の R の順序)。構造的ゼロには 0 を置きます。`data` が表のときだけ使えます。",
-    "stale": true
+    "ja": "開始時の表です (表の R の順序)。構造的ゼロには 0 を置きます (それぞれ自由度を 1 減らします)。`data` が表のときだけ使えます。"
   },
   "LoglmResidualsOptions#summary": {
     "hash": "ea1326f6e771",
@@ -2583,8 +2557,7 @@
   "MleOptions.nobs#summary": {
     "hash": "c2ca8cfff49f",
     "en": "The number of observations (for BIC): a whole number, as R's slot of class integer (a fraction is an error).",
-    "ja": "観測数です (BIC 用)。",
-    "stale": true
+    "ja": "観測数です (BIC 用): 整数 (R の整数クラスのスロットと同じ。小数はエラー)。"
   },
   "MleOptions.start#summary": {
     "hash": "9e0a23951582",
@@ -3129,8 +3102,7 @@
   "NlsControl.scaleOffset#summary": {
     "hash": "de682b1c2589",
     "en": "Positive offset used in the convergence scaling criterion (not with algorithm \"port\", as R).",
-    "ja": "収束判定のスケーリング基準に使う正のオフセットです。",
-    "stale": true
+    "ja": "収束判定のスケーリング基準に使う正のオフセットです (アルゴリズムが \"port\" では使いません。R と同じ)。"
   },
   "NlsControl.tol#summary": {
     "hash": "80499540d6da",
@@ -3560,8 +3532,7 @@
   "PolrModel.theta#summary": {
     "hash": "6c2db39ef415",
     "en": "Internal unconstrained optimisation parameters (the slopes, the first cut-point and the logs of the gaps), about the\ncolumns centred at `centre`: the first cut-point less `centre` times the slopes.",
-    "ja": "内部の制約なし最適化パラメータです。",
-    "stale": true
+    "ja": "内部の制約なし最適化パラメータです (傾き、最初の切断点、間隔の対数)。`centre` で中心化した列についてのもので、最初の切断点から `centre` に傾きを掛けたものを引いたものです。"
   },
   "PolrModel.weights#summary": {
     "hash": "55484eab8f1c",
@@ -3596,8 +3567,7 @@
   "PolrOptions.maxit#summary": {
     "hash": "457a56133154",
     "en": "Maximum optimisation iterations, a positive integer (as multinom's; R's polr takes 0 or less and returns its start). Default `2000`.",
-    "ja": "最適化の最大反復回数です。既定は `2000` です。",
-    "stale": true
+    "ja": "最適化の最大反復回数で、正の整数です (multinom と同じ。R の polr は 0 以下を受け付け、開始値を返します)。既定は `2000` です。"
   },
   "PolrOptions.method#summary": {
     "hash": "aab36f9c6edf",
@@ -3837,8 +3807,7 @@
   "QvcalcResult.quasiSE#summary": {
     "hash": "e96b0cbccf0f",
     "en": "The quasi standard errors (NaN for a negative quasi variance).",
-    "ja": "準標準誤差です。",
-    "stale": true
+    "ja": "準標準誤差です (負の準分散では NaN)。"
   },
   "QvcalcResult.quasiVar#summary": {
     "hash": "6d5bdfe94a79",
@@ -3963,8 +3932,7 @@
   "RlmOptions.c#summary": {
     "hash": "ce35fb8d449a",
     "en": "Hampel rejection point or bisquare tuning constant. Default 8 or 4.685. With method \"MM\" a value below the S\nstart's 1.548 is ignored with a warning (the default 4.685 is used), as MASS.",
-    "ja": "Hampel の棄却点、または bisquare の調整定数です。既定は 8 または 4.685 です。",
-    "stale": true
+    "ja": "Hampel の棄却点、または bisquare の調整定数です。既定は 8 または 4.685 です。method が \"MM\" のとき、S 推定の開始値の 1.548 より小さい値は、MASS と同じく警告とともに無視されます (既定の 4.685 を使います)。"
   },
   "RlmOptions.init#summary": {
     "hash": "515db0ea77aa",
@@ -4244,8 +4212,7 @@
   "RqCoefficientSummary.lower#summary": {
     "hash": "47718799f69d",
     "en": "The confidence limits of `se = \"rank\"` (R's `lower bd` and `upper bd`); an unbounded limit (few rows) is\n`-Infinity`, where R reports `-.Machine$double.xmax`.",
-    "ja": "`se = \"rank\"` の信頼限界です (R の `lower bd` と `upper bd`)。",
-    "stale": true
+    "ja": "`se = \"rank\"` の信頼限界です (R の `lower bd` と `upper bd`)。限界が有界でない場合 (行が少ない) は `-Infinity` ですが、R は `-.Machine$double.xmax` を報告します。"
   },
   "RqCoefficientSummary.pValue#summary": {
     "hash": "f71f87259103",
@@ -4275,8 +4242,7 @@
   "RqCoefficientSummary.upper#summary": {
     "hash": "79c5052873ef",
     "en": "Upper confidence limit of `se = \"rank\"`; an unbounded limit is `Infinity`, where R reports `.Machine$double.xmax`.",
-    "ja": "係数の上側信頼限界です。",
-    "stale": true
+    "ja": "`se = \"rank\"` の信頼上限です。限界が有界でない場合は `Infinity` ですが、R は `.Machine$double.xmax` を報告します。"
   },
   "RqMethod#summary": {
     "hash": "a4768dafba17",
@@ -4381,8 +4347,7 @@
   "RqPredictOptions.level#summary": {
     "hash": "634cda360607",
     "en": "Confidence level of the intervals (default 0.95). With `type: \"none\"` it sets the t quantile only: the nid\ncovariance is that of {@link rqSummary} (its bandwidth that of level 0.95), as R's.",
-    "ja": "報告する区間の信頼水準です。",
-    "stale": true
+    "ja": "区間の信頼水準です (既定は 0.95)。`type: \"none\"` では t の分位点だけを決めます: nid の共分散は {@link rqSummary} のものです (その帯域幅は水準 0.95 のもの)。R と同じです。"
   },
   "RqPredictOptions.type#summary": {
     "hash": "424347b701fd",
@@ -4437,8 +4402,7 @@
   "RqResult.fittedValues#summary": {
     "hash": "5dc7097ed5bc",
     "en": "Fitted conditional quantiles for the rows of the model frame (the complete rows, those of weight 0 included).",
-    "ja": "入力行に対する当てはめた条件付き平均または分位点です。",
-    "stale": true
+    "ja": "モデルフレームの行に対する、当てはめた条件付き分位点です (完全な行で、重み 0 のものも含む)。"
   },
   "RqResult.iterations#summary": {
     "hash": "7cd8c62a9d13",
@@ -4453,8 +4417,7 @@
   "RqResult.residuals#summary": {
     "hash": "1e0cf8e6e75c",
     "en": "Response residuals for the rows of the model frame (the complete rows, those of weight 0 included).",
-    "ja": "入力行に対する応答残差です。",
-    "stale": true
+    "ja": "モデルフレームの行に対する、応答の残差です (完全な行で、重み 0 のものも含む)。"
   },
   "RqResult.rho#summary": {
     "hash": "3c49f14f8ea4",
@@ -4479,14 +4442,12 @@
   "RqSummaryOptions.iid#summary": {
     "hash": "f5c26cbd52ce",
     "en": "The iid form of the rank test (R's `iid`). Only `true` (the default) is supported with `se: \"rank\"`; `\"nid\"` does not use it.",
-    "ja": "順位検定の iid 形式です (R の `iid`)。`true` (既定) のみサポートされます。",
-    "stale": true
+    "ja": "順位検定の iid 形式です (R の `iid`)。`se: \"rank\"` では `true` (既定) のみサポートされます。`\"nid\"` ではこれを使いません。"
   },
   "RqSummaryOptions.level#summary": {
     "hash": "4d3fc36a9285",
     "en": "Confidence level of the rank intervals (`se: \"rank\"`, default 0.9). The `\"nid\"` standard errors do not depend on it:\ntheir bandwidth is that of level 0.95, as R's (whose `alpha` changes the rank intervals only).",
-    "ja": "報告する区間の信頼水準です。",
-    "stale": true
+    "ja": "順位区間の信頼水準です (`se: \"rank\"`、既定は 0.9)。`\"nid\"` の標準誤差はこれに依存しません: その帯域幅は、R と同じく水準 0.95 のものです (R の `alpha` は順位区間だけを変えます)。"
   },
   "RqSummaryOptions.se#summary": {
     "hash": "d56af1f5cff6",
@@ -4916,8 +4877,7 @@
   "btm#summary": {
     "hash": "4b14f65e4847",
     "en": "A Bradley-Terry model for paired comparisons: the probability that player1 beats player2 is\n`link^-1(lambda_1 - lambda_2)`. With `\"~ ..\"` each player has an ability (the reference's is 0) and the model is the\nbinomial glm without intercept on the +1 / -1 design of the two players; contest-level variables add their\ndifference. With player covariates and random player effects (`\"~ x[..] + (1 | ..)\"`) the abilities are\n`x_j' beta + e_j`, `e ~ N(0, sigma^2)`, fitted by PQL to the fixed point where sigma maximizes the REML likelihood of\nthe working linear mixed model (BTm stops at its tolerance, about 1e-7 from it); sigma at the boundary 0 gives the\nglm. A player with a missing covariate gets an ability of its own (as BTm). With at least as many covariates as the\nplayers of the contests less one, the covariates fit every difference of abilities: the fit is the glm's, with\nBTm's warning \"Player ability saturated - equivalent to fitting separate abilities.\" (also with random effects,\nwhose sigma is then NaN).\n\nEquivalent to `BradleyTerry2::BTm()` in R.",
-    "ja": "一対比較のための Bradley-Terry モデルです: player1 が player2 に勝つ確率は `link^-1(lambda_1 - lambda_2)` です。`\"~ ..\"` では各対象が能力 (基準の能力は 0) を持ち、モデルは 2 つの対象の +1 / -1 のデザインに対する切片なしの二項 glm です。対戦レベルの変数はその差を加えます。対象の共変量と対象の変量効果 (`\"~ x[..] + (1 | ..)\"`) では、能力は `x_j' beta + e_j`、`e ~ N(0, sigma^2)` で、作業用の線形混合モデルの REML 尤度を sigma が最大にする固定点まで PQL で当てはめます (BTm は許容誤差で止まり、固定点から 1e-7 程度離れます)。sigma が境界 0 のときは glm になります。共変量が欠測の対象には、BTm と同じく固有の能力を与えます。\n\nR の `BradleyTerry2::BTm()` と同等です。",
-    "stale": true
+    "ja": "一対比較のための Bradley-Terry モデルです: player1 が player2 に勝つ確率は `link^-1(lambda_1 - lambda_2)` です。`\"~ ..\"` では各対象が能力 (基準の能力は 0) を持ち、モデルは 2 つの対象の +1 / -1 のデザインに対する切片なしの二項 glm です。対戦レベルの変数はその差を加えます。対象の共変量と対象の変量効果 (`\"~ x[..] + (1 | ..)\"`) では、能力は `x_j' beta + e_j`、`e ~ N(0, sigma^2)` で、作業用の線形混合モデルの REML 尤度を sigma が最大にする固定点まで PQL で当てはめます (BTm は許容誤差で止まり、固定点から 1e-7 程度離れます)。sigma が境界 0 のときは glm になります。共変量が欠測の対象には、BTm と同じく固有の能力を与えます。共変量が、対戦の対象の数から 1 を引いた数以上あると、共変量が能力のすべての差に当てはまります: 当てはめは glm のもので、BTm の警告 \"Player ability saturated - equivalent to fitting separate abilities.\" が出ます (変量効果があるときも同じで、その sigma は NaN になります)。\n\nR の `BradleyTerry2::BTm()` と同等です。"
   },
   "clm#@example": {
     "hash": "f2167be5edf2",
@@ -5172,8 +5132,7 @@
   "getInitial#summary": {
     "hash": "cfc504641382",
     "en": "The starting values of a self-starting nls model: the least-squares estimates of its parameters. Equivalent to R's\n`getInitial()`. R's starting routines give values that agree with these to about 1e-7 (they fit the model in their\nown steps) where x has no ties; with ties R's routines work on the mean of y at each distinct x, and their values\nmove away from the least squares fit of the rows given here. rStats.js also fits exact (noise-free) data, where R's\nroutines fail.",
-    "ja": "自己開始モデルの nls の初期値で、そのパラメータの最小二乗推定値です。R の `getInitial()` と同等です。R の初期値ルーチンは、これと約 1e-7 の範囲で一致する値を返します (R のルーチンは独自の段階でモデルを当てはめます)。rStats.js は、R のルーチンが失敗する厳密な (ノイズのない) データも当てはめます。",
-    "stale": true
+    "ja": "自己開始モデルの nls の初期値で、そのパラメータの最小二乗推定値です。R の `getInitial()` と同等です。x に同じ値がないとき、R の初期値ルーチンは、これと約 1e-7 の範囲で一致する値を返します (R のルーチンは独自の段階でモデルを当てはめます)。同じ値があると、R のルーチンは相異なる x ごとの y の平均で動き、その値は、ここで与える行の最小二乗の当てはめから離れます。rStats.js は、R のルーチンが失敗する厳密な (ノイズのない) データも当てはめます。"
   },
   "glmnet(0)#summary": {
     "hash": "692d4eef9734",
@@ -5238,8 +5197,7 @@
   "loglin#summary": {
     "hash": "7cf66f054de2",
     "en": "Fits a hierarchical log-linear model to a contingency table by iterative proportional fitting (Haberman 1972),\ngiven the margins to fit (the maximal terms, e.g. `[[\"A\", \"B\"], [\"A\", \"C\"]]` for [AB][AC]). Margins are names of\ndimensions or 1-based numbers, as in R. Equivalent to R's `loglin()`. It returns the fit and\nthe parameters (R's `fit = TRUE, param = TRUE`).\n\nThe iterations stop when the largest absolute difference between observed and fitted margins falls below `eps`\n(0.1 by default, a loose bound, as R) or after `iter` cycles. A missing count (NaN) makes the statistics, the fit and\nthe parameters NaN, as R's NA; a negative count is an error.",
-    "ja": "分割表に階層的な対数線形モデルを反復比例当てはめ (Haberman 1972) で当てはめます。当てはめる周辺 (極大の項。たとえば [AB][AC] なら `[[\"A\", \"B\"], [\"A\", \"C\"]]`) を与えます。周辺は R と同じく次元の名前か 1 始まりの番号です。R の `loglin()` と同等です。当てはめとパラメータ (R の `fit = TRUE, param = TRUE`) を返します。\n\n反復は、観測された周辺と当てはめた周辺の差の絶対値の最大が `eps` (既定は 0.1 で、R と同じくゆるい境界) を下回るか、`iter` 回で止まります。",
-    "stale": true
+    "ja": "分割表に階層的な対数線形モデルを反復比例当てはめ (Haberman 1972) で当てはめます。当てはめる周辺 (極大の項。たとえば [AB][AC] なら `[[\"A\", \"B\"], [\"A\", \"C\"]]`) を与えます。周辺は R と同じく次元の名前か 1 始まりの番号です。R の `loglin()` と同等です。当てはめとパラメータ (R の `fit = TRUE, param = TRUE`) を返します。\n\n反復は、観測された周辺と当てはめた周辺の差の絶対値の最大が `eps` (既定は 0.1 で、R と同じくゆるい境界) を下回るか、`iter` 回で止まります。欠測の度数 (NaN) があると、統計量、当てはめ、パラメータは、R の NA と同じく NaN になります。負の度数はエラーです。"
   },
   "loglm#@example": {
     "hash": "f2167be5edf2",
@@ -5249,8 +5207,7 @@
   "loglm#summary": {
     "hash": "82d5b70f8c94",
     "en": "Log-linear model given by a formula: a front end to {@link loglin}. The right-hand side gives the margins (its\nmaximal terms; `a:b`, `a*b` and `a/b` are the same margin). `data` is a table with named dimensions (numbers in\nthe formula stand for dimensions), or a data frame with the frequencies on the left of the formula, where cells\nabsent from the data are structural zeros and each takes one degree of freedom off (rows with a missing frequency or\nfactor are left out). With a table, each zero of `start` is a structural zero and takes one degree of freedom off\ntoo. Equivalent to R's\n`MASS::loglm()`.",
-    "ja": "式で与える対数線形モデルです: {@link loglin} のフロントエンドです。右辺が周辺 (その極大の項) を与えます (`a:b`、`a*b`、`a/b` は同じ周辺です)。`data` は次元に名前のある表 (式の数値は次元を表します)、または式の左辺に度数を持つデータフレームで、後者ではデータにないセルは構造的ゼロとなり、それぞれ自由度を 1 減らします。R の `MASS::loglm()` と同等です。",
-    "stale": true
+    "ja": "式で与える対数線形モデルです: {@link loglin} のフロントエンドです。右辺が周辺 (その極大の項) を与えます (`a:b`、`a*b`、`a/b` は同じ周辺です)。`data` は次元に名前のある表 (式の数値は次元を表します)、または式の左辺に度数を持つデータフレームで、後者ではデータにないセルは構造的ゼロとなり、それぞれ自由度を 1 減らします (度数または因子が欠測の行は除かれます)。表では、`start` の 0 はそれぞれ構造的ゼロで、やはり自由度を 1 減らします。R の `MASS::loglm()` と同等です。"
   },
   "loglmAnova#@example": {
     "hash": "f2167be5edf2",
@@ -5685,8 +5642,7 @@
   "psiBisquare#@returns": {
     "hash": "47585c0741ba",
     "en": "The IRLS weight psi(u)/u, or psi'(u) when deriv is 1; NaN for a missing (NaN) residual, as R's NA.",
-    "ja": "IRLS 重み ψ(u)/u、または deriv が 1 の場合は ψ'(u) を返します。",
-    "stale": true
+    "ja": "IRLS 重み psi(u)/u、または deriv が 1 の場合は psi'(u) です。欠測 (NaN) の残差には、R の NA と同じく NaN を返します。"
   },
   "psiBisquare#summary": {
     "hash": "f673bbe4c95d",
@@ -5711,8 +5667,7 @@
   "psiHampel#@returns": {
     "hash": "47585c0741ba",
     "en": "The IRLS weight psi(u)/u, or psi'(u) when deriv is 1; NaN for a missing (NaN) residual, as R's NA.",
-    "ja": "IRLS 重み ψ(u)/u、または deriv が 1 の場合は ψ'(u) を返します。",
-    "stale": true
+    "ja": "IRLS 重み psi(u)/u、または deriv が 1 の場合は psi'(u) です。欠測 (NaN) の残差には、R の NA と同じく NaN を返します。"
   },
   "psiHampel#summary": {
     "hash": "ed8e7daedea9",
@@ -5737,8 +5692,7 @@
   "psiHuber#@returns": {
     "hash": "47585c0741ba",
     "en": "The IRLS weight psi(u)/u, or psi'(u) when deriv is 1; NaN for a missing (NaN) residual, as R's NA.",
-    "ja": "IRLS 重み ψ(u)/u、または deriv が 1 の場合は ψ'(u) を返します。",
-    "stale": true
+    "ja": "IRLS 重み psi(u)/u、または deriv が 1 の場合は psi'(u) です。欠測 (NaN) の残差には、R の NA と同じく NaN を返します。"
   },
   "psiHuber#summary": {
     "hash": "fedcdbdc44f8",
@@ -5748,8 +5702,7 @@
   "qvcalc#summary": {
     "hash": "103104fbde66",
     "en": "Quasi variances (Firth 2003). They are the q_j minimizing `sum_{i<j} (log(q_i + q_j) - log var(b_i - b_j))^2`,\nso that `q_i + q_j` approximates the variance of every simple contrast; the q_j range over all values with every\nq_i + q_j positive, so that one may be negative (its quasi standard error NaN), as qvcalc's. Accepts the abilities of a Bradley-Terry\nmodel or estimates with their covariance matrix.\n\nEquivalent to `qvcalc::qvcalc()` in R.",
-    "ja": "準分散 (Firth 2003) です。`sum_{i<j} (log(q_i + q_j) - log var(b_i - b_j))^2` を最小にする q_j で、`q_i + q_j` がすべての単純な対比の分散を近似します。Bradley-Terry モデルの能力、または推定値とその共分散行列を受け取ります。\n\nR の `qvcalc::qvcalc()` と同等です。",
-    "stale": true
+    "ja": "準分散 (Firth 2003) です。`sum_{i<j} (log(q_i + q_j) - log var(b_i - b_j))^2` を最小にする q_j で、`q_i + q_j` がすべての単純な対比の分散を近似します。q_j は、すべての q_i + q_j が正になるあらゆる値をとるので、1 つが負になることがあります (その準標準誤差は NaN)。qvcalc と同じです。Bradley-Terry モデルの能力、または推定値とその共分散行列を受け取ります。\n\nR の `qvcalc::qvcalc()` と同等です。"
   },
   "rlm#@example": {
     "hash": "f2167be5edf2",
