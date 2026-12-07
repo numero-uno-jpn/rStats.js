@@ -1,0 +1,357 @@
+// Estimated marginal means of ordinal models (1.25.0): emmeans' support of clm, clmm and polr fits, the modes latent,
+// linear.predictor, cum.prob, exc.prob, prob, mean.class and scale (with `rescale` for latent).
+//
+// Written for rStats.js (no ported code) from emmeans' documentation (the vignettes "models", group O, and
+// "sophisticated", section "Ordinal models") and experiments/ordinal125-log.md (experiment 7).
+import { design } from "./modelMatrix.js";
+import { formulaInfoOf, predictionMatrix, predictionState } from "./formulaPredict.js";
+import { ldexp } from "../internal/summary.js";
+import { termsOf } from "./formula.js";
+import { clmState, independentColumns } from "./clm.js";
+import { clmmState } from "./clmm.js";
+import { polrVcov } from "./polr.js";
+import { linkCdf, linkLogCdf, linkLogDensity } from "./clmCore.js";
+import { nullBasisOf } from "./emmGrid.js";
+import { dot } from "./emmLinalg.js";
+import { unreported } from "../internal/warnings.js";
+/**
+ * The non-estimability test of new rows of a full location design (intercept included) whose columns `aliased` were
+ * dropped: a row is not estimable when it is not orthogonal to the null basis of the training rows (emmeans' rule,
+ * as rowInference's for lm)
+ */
+function nonEstimableBy(train, aliased, rowsOf) {
+    if (!aliased.some(Boolean))
+        return undefined;
+    const { basis, scales } = nullBasisOf(train, aliased);
+    return (nd) => rowsOf(nd).map((l) => {
+        if (l.some((v) => Number.isNaN(v)))
+            return true;
+        const ls = l.map((v, j) => v / scales[j]);
+        const size = Math.max(...ls.map(Math.abs));
+        return size > 0 && basis.some((nb) => Math.abs(dot(ls, nb)) > 1e-8 * size);
+    });
+}
+export const ORDINAL_MODES = ["latent", "linear.predictor", "cum.prob", "exc.prob", "prob", "mean.class", "scale"];
+const LINK_NAMES = { logit: "logit", probit: "probit", cloglog: "cloglog", loglog: "loglog", cauchit: "cauchit" };
+export const ordinalLinkName = (l) => LINK_NAMES[l];
+/** The pieces of an EmmModel for an ordinal fit, or undefined if the fit is not one */
+export function ordinalParts(fit) {
+    const cs = clmState(fit);
+    if (cs !== undefined) {
+        const f = fit;
+        const nAlpha = Object.keys(f.alpha).length;
+        const freeIdx = f.coefNames.map((_, i) => i).filter((i) => cs.free[i]);
+        const pos = (full) => freeIdx.indexOf(full);
+        const a = cs.problem.tJac[0].length;
+        const nAll = cs.nNames.length, xAll = cs.xNames.length;
+        const info = {
+            kind: "clm", link: f.link, cuts: f.Theta.columns.slice(), response: cs.response, categories: f.yLevels.slice(),
+            tJac: f.tJac, a,
+            alphaAt: (c, q) => pos(cs.nKeep[c] * a + q), betaAt: (r) => pos(nAlpha + cs.xKeep[r]), zetaAt: (t) => pos(nAlpha + xAll + cs.sKeep[t]),
+            nN: cs.nKeep.length, pX: cs.xKeep.length, pS: cs.sKeep.length,
+            ...(cs.scaleInfo === undefined ? {} : { scaleRhs: cs.scaleInfo.rhs }),
+            rows: (nd, scaleOnly = false) => {
+                const nRows = Object.values(nd)[0]?.length ?? 0;
+                const pm = scaleOnly ? { x: Array.from({ length: nRows }, () => cs.xNames.map(() => 0).concat(cs.hasIntercept ? [0] : [])), offset: new Array(nRows).fill(0) } : predictionMatrix(cs.location, nd);
+                const x = pm.x.map((r) => cs.xKeep.map((j) => r[(cs.hasIntercept ? 1 : 0) + j]));
+                let n = x.map(() => [1]);
+                if (cs.nominalInfo !== undefined && !scaleOnly) {
+                    const pn = predictionMatrix(cs.nominalInfo, nd);
+                    n = pn.x.map((r) => { const row = cs.nominalInfo.intercept ? r : [1, ...r]; return cs.nKeep.map((j) => row[j]); });
+                }
+                let s = x.map(() => []), sOffset = x.map(() => 0);
+                if (cs.scaleInfo !== undefined) {
+                    const ps = predictionMatrix(cs.scaleInfo, nd);
+                    s = ps.x.map((r) => cs.sKeep.map((j) => r[(cs.scaleInfo.intercept ? 1 : 0) + j]));
+                    sOffset = ps.offset;
+                }
+                return { x, n, s, offset: pm.offset, sOffset };
+            },
+        };
+        void nAll;
+        {
+            // estimability within the location design (columns aliased by the nominal part are estimable through it)
+            const full = (nd) => predictionMatrix(cs.location, nd).x.map((r) => (cs.hasIntercept ? r : [1, ...r]));
+            const train = full(atRows(cs.data, f.rows));
+            const xcols = train[0].slice(1).map((_, j) => train.map((r) => r[j + 1]));
+            const keepX = independentColumns(xcols, [train.map(() => 1)]);
+            const ne = nonEstimableBy(train, [false, ...xcols.map((_, j) => !keepX.includes(j))], full);
+            if (ne !== undefined)
+                info.nonEstimable = ne;
+        }
+        // the variables of all three formulas
+        const parts = [cs.location.rhs];
+        if (cs.scaleInfo !== undefined)
+            parts.push(cs.scaleInfo.rhs);
+        if (cs.nominalInfo !== undefined)
+            parts.push(cs.nominalInfo.rhs);
+        const rhs = parts.reduce((l, r) => ({ type: "binary", op: "+", left: l, right: r }));
+        const data = atRows(cs.data, f.rows);
+        return {
+            info, bhat: f.coefficients.filter((_, i) => cs.free[i]), coefNames: f.coefNames.filter((_, i) => cs.free[i]),
+            cov: cs.cov, covExp: cs.exps.slice(), data, rows: f.rows, rhs,
+            terms: cs.description.terms,
+        };
+    }
+    const ms = clmmState(fit);
+    if (ms !== undefined) {
+        const f = fit;
+        const a = f.tJac[0].length, pX = ms.xNames.length;
+        const info = {
+            kind: "clmm", link: f.link, cuts: f.yLevels.slice(0, -1).map((l, j) => `${l}|${f.yLevels[j + 1]}`), response: ms.location.rhs === undefined ? "" : responseOf(f.formula),
+            categories: f.yLevels.slice(), tJac: f.tJac, a, alphaAt: (_c, q) => q, betaAt: (r) => a + r, zetaAt: () => -1, nN: 1, pX, pS: 0,
+            rows: (nd) => {
+                const pm = predictionMatrix(ms.location, nd);
+                const idx = ms.xNames.map((nm) => ms.location.colNames.indexOf(nm));
+                const x = pm.x.map((r) => idx.map((j) => r[j]));
+                return { x, n: x.map(() => [1]), s: x.map(() => []), offset: pm.offset, sOffset: x.map(() => 0) };
+            },
+        };
+        {
+            const names = ms.location.colNames;
+            const train = predictionMatrix(ms.location, atRows(dataOfLocation(ms.location), f.rows)).x;
+            const ne = nonEstimableBy(train, names.map((nm) => nm !== "(Intercept)" && !ms.xNames.includes(nm)), (nd) => predictionMatrix(ms.location, nd).x);
+            if (ne !== undefined)
+                info.nonEstimable = ne;
+        }
+        const k = ms.nFixed;
+        return {
+            info, bhat: f.coefficients.slice(), coefNames: f.coefNames.slice(),
+            cov: ms.cov.slice(0, k).map((r) => r.slice(0, k)), covExp: ms.exps.slice(0, k),
+            data: atRows(dataOfLocation(ms.location), f.rows), rows: f.rows, rhs: fixedRhs(ms.location.rhs),
+            terms: termList(ms.location.rhs),
+        };
+    }
+    const p = fit;
+    if (p.model !== undefined && p.zeta !== undefined && typeof p.model.method === "string" && Array.isArray(p.model.responseLevels)) {
+        const pf = fit, m = pf.model;
+        const pX = m.columnNames.length, J = m.responseLevels.length;
+        const link = m.method === "logistic" ? "logit" : m.method;
+        const tJac = Array.from({ length: J - 1 }, (_, j) => Array.from({ length: J - 1 }, (_, k) => (j === k ? 1 : 0)));
+        const info = {
+            kind: "polr", link, cuts: Object.keys(pf.zeta), response: m.response, categories: m.responseLevels.slice(), tJac, a: J - 1,
+            alphaAt: (_c, q) => pX + q, betaAt: (r) => r, zetaAt: () => -1, nN: 1, pX, pS: 0,
+            rows: (nd) => {
+                const d = design({ response: undefined, rhs: m.rhs }, nd, { levels: m.factorLevels, contrasts: m.contrasts, ...predictionState(fit) });
+                const first = d.terms.intercept ? 1 : 0;
+                const names = d.colNames.slice(first);
+                const cols = m.columnNames.map((nm) => names.indexOf(nm));
+                const x = d.x.map((r) => cols.map((j) => r[first + j]));
+                const off = m.offsetColumn === undefined ? x.map(() => 0) : Array.from(nd[m.offsetColumn], Number);
+                return { x, n: x.map(() => [1]), s: x.map(() => []), offset: off, sOffset: x.map(() => 0) };
+            },
+        };
+        {
+            const fullRows = (nd) => {
+                const d = design({ response: undefined, rhs: m.rhs }, nd, { levels: m.factorLevels, contrasts: m.contrasts, ...predictionState(fit) });
+                return { x: d.terms.intercept ? d.x : d.x.map((r) => [1, ...r]), names: d.terms.intercept ? d.colNames : ["(Intercept)", ...d.colNames] };
+            };
+            const tr = fullRows(atRows(polrData(pf), m.rows));
+            const ne = nonEstimableBy(tr.x, tr.names.map((nm) => nm !== "(Intercept)" && !m.columnNames.includes(nm)), (nd) => fullRows(nd).x);
+            if (ne !== undefined)
+                info.nonEstimable = ne;
+        }
+        const v = unreported(() => polrVcov(pf));
+        const data = atRows(polrData(pf), m.rows);
+        return {
+            info, bhat: [...Object.values(pf.coefficients), ...Object.values(pf.zeta)], coefNames: v.rows.slice(), cov: v.values, covExp: v.rows.map(() => 0),
+            data, rows: m.rows, rhs: m.rhs, terms: termList(m.rhs),
+        };
+    }
+    return undefined;
+}
+function responseOf(formula) {
+    return formula.slice(0, formula.indexOf("~")).trim();
+}
+function fixedRhs(rhs) {
+    return rhs;
+}
+function termList(rhs) {
+    const t = termsOf({ response: undefined, rhs }, []);
+    return t.terms.map((tt, k) => ({ label: t.termLabels[k], variables: tt.map((v) => t.variables[v]) }));
+}
+function dataOfLocation(info) {
+    if (info.data === undefined)
+        throw new TypeError("the fit has no data");
+    return info.data;
+}
+function polrData(fit) {
+    const info = formulaInfoOf(fit);
+    if (info?.data === undefined)
+        throw new TypeError("emmeans: the polr fit's data are not available (not a fit returned by polr)");
+    return info.data;
+}
+function atRows(data, rows) {
+    const n = Object.values(data)[0]?.length ?? 0;
+    return Object.fromEntries(Object.entries(data).filter(([, c]) => c.length === n).map(([k, col]) => [k, col instanceof Float64Array ? Float64Array.from(rows, (i) => col[i]) : rows.map((i) => col[i])]));
+}
+/** One grid row's quantities: the thresholds' predictors η_j = (θ_j − xβ − o)/σ and their gradients in the coefficients */
+function etas(info, b, r, i, scaleBar) {
+    const P = b.length, m = info.tJac.length;
+    const x = r.x[i], nr = r.n[i];
+    let lin = r.offset[i];
+    for (let k = 0; k < info.pX; k++)
+        lin += x[k] * b[info.betaAt(k)];
+    let ls = r.sOffset[i];
+    const sg = new Array(P).fill(0);
+    if (scaleBar !== undefined) {
+        ls = scaleBar.value;
+        scaleBar.grad.forEach((v, j) => { sg[j] = v; });
+    }
+    else {
+        for (let t = 0; t < info.pS; t++) {
+            ls += r.s[i][t] * b[info.zetaAt(t)];
+            sg[info.zetaAt(t)] = r.s[i][t];
+        }
+    }
+    const sigma = Math.exp(ls);
+    const eta = [], grad = [];
+    for (let j = 0; j < m; j++) {
+        let th = 0;
+        const g = new Array(P).fill(0);
+        for (let c = 0; c < info.nN; c++)
+            for (let q = 0; q < info.a; q++) {
+                const coef = nr[c] * info.tJac[j][q];
+                if (coef === 0)
+                    continue;
+                th += coef * b[info.alphaAt(c, q)];
+                g[info.alphaAt(c, q)] = g[info.alphaAt(c, q)] + coef / sigma;
+            }
+        for (let k = 0; k < info.pX; k++)
+            g[info.betaAt(k)] = g[info.betaAt(k)] - x[k] / sigma;
+        const e = (th - lin) / sigma;
+        for (let q = 0; q < P; q++)
+            if (sg[q] !== 0)
+                g[q] = g[q] - e * sg[q];
+        eta.push(e);
+        grad.push(g);
+    }
+    return { eta, grad };
+}
+/**
+ * The estimates and gradients of each grid row for a mode (pseudo = the level of `cut` or of the response on each
+ * row), or the linear functions (linear: latent without scale, linear.predictor without scale, scale)
+ */
+export function ordinalRowsFor(info, mode, b, rows, pseudo, rescale) {
+    const nRows = rows.x.length, P = b.length, m = info.tJac.length, J = m + 1;
+    const hasScale = info.pS > 0;
+    // the grid average of the nominal rows (latent) and of the log scale (latent with scale)
+    const nBar = Array.from({ length: info.nN }, (_, c) => rows.n.reduce((s, r) => s + r[c], 0) / nRows);
+    if (mode === "scale") {
+        return {
+            linear: true, offset: rows.sOffset.slice(),
+            linfct: rows.s.map((sr) => { const l = new Array(P).fill(0); sr.forEach((v, t) => { l[info.zetaAt(t)] = v; }); return l; }),
+        };
+    }
+    if (mode === "latent") {
+        // xβ + o − mean_j θ_j (nominal effects at their grid average), / exp(the grid average of the log scale)
+        const base = (i) => {
+            const g = new Array(P).fill(0);
+            let v = rows.offset[i];
+            for (let k = 0; k < info.pX; k++) {
+                v += rows.x[i][k] * b[info.betaAt(k)];
+                g[info.betaAt(k)] = rows.x[i][k];
+            }
+            for (let c = 0; c < info.nN; c++)
+                for (let q = 0; q < info.a; q++) {
+                    const coef = (nBar[c] * info.tJac.reduce((s, row) => s + row[q], 0)) / m;
+                    v -= coef * b[info.alphaAt(c, q)];
+                    g[info.alphaAt(c, q)] = g[info.alphaAt(c, q)] - coef;
+                }
+            return { v, g };
+        };
+        if (!hasScale) {
+            return { linear: true, linfct: rows.x.map((_, i) => base(i).g.map((v) => v * rescale[1])), offset: rows.x.map((_, i) => rescale[0] + rescale[1] * rows.offset[i]) };
+        }
+        const sgrad = new Array(P).fill(0);
+        let sbar = 0;
+        for (let i = 0; i < nRows; i++) {
+            sbar += rows.sOffset[i] / nRows;
+            for (let t = 0; t < info.pS; t++) {
+                sbar += (rows.s[i][t] * b[info.zetaAt(t)]) / nRows;
+                sgrad[info.zetaAt(t)] = sgrad[info.zetaAt(t)] + rows.s[i][t] / nRows;
+            }
+        }
+        const e = Math.exp(-sbar);
+        const values = [], jac = [];
+        for (let i = 0; i < nRows; i++) {
+            const { v, g } = base(i);
+            values.push(rescale[0] + rescale[1] * v * e);
+            jac.push(g.map((gj, j) => rescale[1] * (gj * e - v * e * sgrad[j])));
+        }
+        return { linear: false, values, jac };
+    }
+    const cutIndex = (i) => info.cuts.indexOf(pseudo[i]);
+    if (mode === "linear.predictor" && !hasScale) {
+        const linfct = [], offset = [];
+        for (let i = 0; i < nRows; i++) {
+            const { grad } = etas(info, b, rows, i);
+            linfct.push(grad[cutIndex(i)]);
+            offset.push(-rows.offset[i]);
+        }
+        return { linear: true, linfct, offset };
+    }
+    const values = [], jac = [];
+    for (let i = 0; i < nRows; i++) {
+        const { eta, grad } = etas(info, b, rows, i);
+        const F = (j) => {
+            if (j < 0)
+                return { v: 0, g: new Array(P).fill(0) };
+            if (j >= m)
+                return { v: 1, g: new Array(P).fill(0) };
+            const f = Math.exp(linkLogDensity(eta[j], info.link));
+            return { v: linkCdf(eta[j], info.link), g: grad[j].map((x) => f * x) };
+        };
+        if (mode === "linear.predictor") {
+            const j = cutIndex(i);
+            values.push(eta[j]);
+            jac.push(grad[j]);
+            continue;
+        }
+        if (mode === "cum.prob") {
+            const r = F(cutIndex(i));
+            values.push(r.v);
+            jac.push(r.g);
+            continue;
+        }
+        if (mode === "exc.prob") {
+            const j = cutIndex(i);
+            const f = Math.exp(linkLogDensity(eta[j], info.link));
+            values.push(Math.exp(linkLogCdf(eta[j], info.link, true)));
+            jac.push(grad[j].map((x) => -f * x));
+            continue;
+        }
+        if (mode === "prob") {
+            const k = info.categories.indexOf(pseudo[i]);
+            const up = F(k), lo = F(k - 1);
+            values.push(up.v - lo.v);
+            jac.push(up.g.map((v, j) => v - lo.g[j]));
+            continue;
+        }
+        // mean.class: Σ_k k P_k = J − Σ_{j<J} F_j
+        let v = J;
+        const g = new Array(P).fill(0);
+        for (let j = 0; j < m; j++) {
+            const r = F(j);
+            v -= r.v;
+            r.g.forEach((x, q) => { g[q] = g[q] - x; });
+        }
+        values.push(v);
+        jac.push(g);
+    }
+    return { linear: false, values, jac };
+}
+/** The covariance of rows J b (cov in 2^(−e_a − e_b) cov_ab form) */
+export function jacobianCovariance(jac, cov, covExp) {
+    const Js = jac.map((r) => r.map((v, j) => ldexp(v, -covExp[j])));
+    return Js.map((ri) => Js.map((rj) => {
+        let s = 0;
+        for (let a = 0; a < ri.length; a++) {
+            if (ri[a] === 0)
+                continue;
+            for (let c = 0; c < rj.length; c++)
+                s += ri[a] * cov[a][c] * rj[c];
+        }
+        return s;
+    }));
+}
