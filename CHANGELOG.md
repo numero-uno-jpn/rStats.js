@@ -7,6 +7,88 @@ While the version is 0.x, a minor release (0.y.0) may contain breaking changes;
 they are listed under **Breaking** for each release. From 1.0.0 the project follows
 [Semantic Versioning](https://semver.org/).
 
+## 1.35.1 - unreleased
+
+Comparisons with R of every exported function on covering arrays of its options and input axes (pairs of options and
+axes, triples within groups of related options; `test/fuzz1351-*.test.ts`, the experiments `experiments/fuzz1351-*.R`,
+x86_64 R 4.6.2), and the errors they found. No new functions. The differences from R that they found are entries
+D1088 to D1370 of the database of differences.
+
+### Changed results
+
+These fixes change the values of ordinary calls (not only of extreme or degenerate input); if you use these functions
+under the conditions given, we recommend updating.
+
+- **Meta-analysis**: metafor's `level` given as a proportion (0.95) was read as a percentage; `rma` without moderators
+  and `intercept: false`; `rmaMv`'s degrees of freedom and its rho; `vcalc`'s covariance of a shared group;
+  `metapropGlmm`'s pooled test and Hartung-Knapp interval; `pairwise` (netmeta) takes the risk ratio by default for
+  binary data, as netmeta; `netsplit`'s comparison labels without a reference group ("B:A", R's) and netmeta's
+  multi-arm decomposition; `predictRmaMv` without newmods on a model with moderators gives the fitted values.
+- **Power and sample size**: `gsdesign`'s two-sided futility boundary (the Z statistic itself, as clinfun);
+  `powerPaired2x2`'s two-sided strict rule; `powerStratify` with a short time unit; epiR's sample sizes with r ≠ 1 and a
+  given n; `rfree1way`'s group sizes (truncated towards 0, as R) and row order; `free1way`'s nbins and one-sided Rao
+  score.
+- **Causal inference**: `balTab`'s default standard deviation, its observation rows and binary covariates.
+- **Regression**: `glmnet` without an intercept (the standardisation's scale), `cvGlmnet`'s weights in cvm and cvsd,
+  lambda.1se (the largest lambda within one standard error), its lambda sequence (the whole main path) and its
+  multinomial nzero; `geeglm`'s order of the pairs (geepack's), its weighted scale and alpha, and its stopping rule;
+  `rqPredict`'s coding of newdata and `rq`'s fitted values with weights of 0; `glmInfluence`'s sigma and weighted
+  residuals for gaussian glm fits; `drop1`, `add1` and `step` of glm fits with a given scale (the changes of deviance
+  divided by it, "scaled dev."), lm's Chisq with a scale; `vcovCL` with one clustering dimension and `multi0`;
+  `betareg`'s maxit (the optimiser's limit, as R; the scoring goes on to the maximum).
+- **Survival**: `survSplit`'s end, event and start columns; `timeROCAucCurve` and `timeROCAucDiff`'s default fp (R's 2);
+  `coxme`'s `control.iterMax` is R's iter.max (it limited the search over the variances too).
+- **Time series**: `kalmanForecast` with update (Pn); `stlm`'s residuals on the Box-Cox scale; `lambda: "auto"`'s lower
+  bound −0.9; `forecastArima`'s drift before the regressors; `ets`'s damped search and fixed parameters; `stlf` on a
+  series with missing values (the seasonally adjusted series interpolated as forecast's before the ets fit).
+- **Control charts and tests**: `qcc`, `cusum` and `ewma` use the sizes given with a matrix (data one row per group), as
+  qcc; the np chart with unequal sizes and a center given (qcc's reading); `grubbsTest` tests the value farthest from the
+  mean (not always the maximum).
+- **Ordinal and mixed models**: `clmm` rounds nAGQ as R (0 the Laplace approximation) and, where a variance stopped at 0
+  or the search failed, returns the better fit (a start from small variances, Nelder-Mead where L-BFGS-B meets an
+  undefined approximation, a regularised inner Newton step where the conditional modes' Hessian is not positive
+  definite, as for the cauchit link); `polr` and `clm` keep R's columns beside the intercept (R's own thresholds); the
+  profile intervals of `lmer` and `glmer` fits with a standard deviation estimated as 0, and REML fits refitted by ML.
+
+### Fixed
+
+- **Errors where R returns a value**: `coxme` with a fixed effect tending to infinity (separation, also a binary
+  covariate in ordinary units) returns the fit with R's warning "Loglik converged before variable j ; coefficient may be
+  infinite." (it stopped with "the penalized information is numerically singular"); `survreg` and `tobit` with weights
+  near 1e8 and an outlier reach the maximum (NaN or a stop at the start before); `glmnet` with columns near 1e±300 (it
+  did not return or gave NaN); `rlm` and `nls` near 1e8; `geeglm` near 1e8 and 1e-300; `se.contrast` and `modelTables`
+  near 1e301; `zTest` near 1e300; `rmst2` near 1e-300; the matrix functions, `mqcc` and `processCapability` near
+  overflow.
+- **R's warnings that were missing**: the recycling warnings of the matrix operations, `matrix`, `kappa`, `chol` with
+  pivoting and `lu`; `approx`, `spline`, `optimize` and `uniroot`; `cov2cor` and `princomp`; optim's Brent and
+  L-BFGS-B messages; the F-test warning of binomial and Poisson `drop1`; summary.lm's perfect-fit warning in the
+  sandwich functions; `btm`'s saturation warning; `polychor`'s, `structTS`'s and `autoArima`'s warnings.
+- **Checks as R's**: the options of the time-series functions (`acf`, `pacf`, `ccf`, `boxTest`, `diffinv`, `ets`,
+  `holtWinters`, `ar`, `arima`, `stl`, `mstl`, `decompose`, the unit-root tests, `ndiffs`, `nsdiffs`), of `nlminb`
+  (its control ranges), of the numerical derivatives, of `qcc` and the other charts, of `processCapability` and of
+  `lmer` (a random-effects column whose estimate overflows in the data's units is now a RangeError that says so).
+- **Edge cases**: `plnorm` at sdlog 0, `qtriang` near the mode, `dinvgamma` and `pinvgamma` at a large alpha, `df` with
+  small shapes, `gamma` above 33, `gammainc` at a = Inf, `rmultinom`'s remaining probability, `psmirnov`'s upper tail,
+  `qsmirnov` outside [0, 1], `qmvnorm` and `qmvt` at p 0 and 1, `pmvnorm` with corr and sigma; `fft` with missing
+  values, `specPgram` of a constant series, `rwf` with a lag below 1 (it did not return); `caCoord`'s default type and
+  symbiplot, `lda`'s rank rules and `ldaPredict`'s dimen, `isoMDS`' and `sammon`'s centring, `interpSpline`'s knots
+  outside the ends, `cancor` by QR, `manova`'s residual rank; `tableOneSmd` with one-valued groups, `ksmooth`'s
+  nPoints, `loess` with missing values and weights; `clogit`'s missing rows and df, `tmerge`'s cumtdc, na.rm, delay and
+  options, `cuminc`, `timepoints` and `rmst2` without merging close times, `crr` with failcode equal to cencode;
+  `wilcoxTest` with two constant samples; the effect sizes of constant samples; `emmeans`' standard errors with an
+  aliased column of zero covariance, `refGrid`'s default infer, `bootMerLmer`'s useU with reForm, the lmer minimiser
+  on a flat criterion.
+- **Speed**: `clmm`'s inner Newton stops at the rounding of its criterion (69 s to 8 s on 10000 rows), `free1way` on
+  large n (a tridiagonal Hessian), the bounded multinomial `cvGlmnet` (it did not return).
+
+### Documentation
+
+- The database of differences: entries D1088 to D1370 for the differences these comparisons found (the Japanese texts
+  of these entries to come).
+- TSDoc: `lmer` (a column beyond 2^±500), `coxme` (a coefficient tending to infinity), `svyglm` (complete rows and
+  survey's n), `backSpline` (a spline in polynomial form), `stlf` (missing values), and the options whose behaviour
+  changed above.
+
 ## 1.35.0 - 2026-12-03
 
 1.35.0: the parts of four areas that the earlier versions left out by decision (ROADMAP's "Left out by decision"):
