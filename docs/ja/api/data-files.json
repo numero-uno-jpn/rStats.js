@@ -174,6 +174,156 @@
     "en": "Keep the values that are user-defined missing values (haven's `user_na = TRUE`); by default (`false`) they are\nnull, as in haven. Either way the missing values are listed in the column's `userMissing`.",
     "ja": ""
   },
+  "ReadTableOptions#summary": {
+    "hash": "dbb54d01fc87",
+    "en": "Options of {@link readTable} and its forms {@link readCsv}, {@link readCsv2}, {@link readDelim}, {@link readDelim2}:\nR's arguments of read.table under camelCase names, and the encoding of bytes.",
+    "ja": ""
+  },
+  "ReadTableOptions.allowEscapes#summary": {
+    "hash": "94f42701722f",
+    "en": "Read C-style escapes such as \\t and \\n in the fields (R's `allowEscapes`); default false",
+    "ja": ""
+  },
+  "ReadTableOptions.blankLinesSkip#summary": {
+    "hash": "85cc53f110de",
+    "en": "Skip blank lines (R's `blank.lines.skip`); default true",
+    "ja": ""
+  },
+  "ReadTableOptions.checkNames#summary": {
+    "hash": "ce2a823c28c5",
+    "en": "Repair the names as make.names does, unique (R's `check.names`); default true",
+    "ja": ""
+  },
+  "ReadTableOptions.colClasses#summary": {
+    "hash": "25587d37be90",
+    "en": "The class of every column, or one per column, or by column name (R's `colClasses`); default by the values",
+    "ja": ""
+  },
+  "ReadTableOptions.colNames#summary": {
+    "hash": "28a2a697a0b7",
+    "en": "The column names (R's `col.names`); by default the header's, else \"V1\", \"V2\", ...",
+    "ja": ""
+  },
+  "ReadTableOptions.commentChar#summary": {
+    "hash": "ded47438f733",
+    "en": "The comment character (R's `comment.char`): readTable's default \"#\", readCsv's and readDelim's \"\"; \"\" for none",
+    "ja": ""
+  },
+  "ReadTableOptions.dec#summary": {
+    "hash": "455c1eb16796",
+    "en": "The decimal mark (R's `dec`): \".\" (readCsv2 and readDelim2: \",\")",
+    "ja": ""
+  },
+  "ReadTableOptions.encoding#summary": {
+    "hash": "518a4b2d8fb8",
+    "en": "The encoding of bytes given (R's `fileEncoding`): R's and iconv's names (\"UTF-8\", \"CP932\", \"SJIS\", \"latin1\") or\nTextDecoder's, or \"auto\" (the default): UTF-8 or Shift_JIS as the bytes are valid in. Not used for a string",
+    "ja": ""
+  },
+  "ReadTableOptions.fill#summary": {
+    "hash": "615d70fd7a92",
+    "en": "Fill short rows with missing values (R's `fill`); readTable's default false, readCsv's and readDelim's true",
+    "ja": ""
+  },
+  "ReadTableOptions.flush#summary": {
+    "hash": "240e563ac134",
+    "en": "Ignore the fields after the last column (R's `flush`); default false",
+    "ja": ""
+  },
+  "ReadTableOptions.header#summary": {
+    "hash": "e5347eab4daf",
+    "en": "The first line holds the names (R's `header`); readTable's default false, readCsv's and readDelim's true",
+    "ja": ""
+  },
+  "ReadTableOptions.naStrings#summary": {
+    "hash": "5546ebf268cb",
+    "en": "The texts that are missing values (R's `na.strings`); default [\"NA\"]",
+    "ja": ""
+  },
+  "ReadTableOptions.nrows#summary": {
+    "hash": "768175dde6ee",
+    "en": "The most rows to read (R's `nrows`); a negative number reads all",
+    "ja": ""
+  },
+  "ReadTableOptions.numerals#summary": {
+    "hash": "f4562bca317d",
+    "en": "Numbers with more digits than a double holds (R's `numerals`): \"allow.loss\" (default), \"warn.loss\", \"no.loss\" (kept as text)",
+    "ja": ""
+  },
+  "ReadTableOptions.quote#summary": {
+    "hash": "3725a3b3b502",
+    "en": "The quoting characters (R's `quote`): readTable's default \"\\\"'\", readCsv's \"\\\"\"; \"\" for none",
+    "ja": ""
+  },
+  "ReadTableOptions.rowNames#summary": {
+    "hash": "4ca77538ccc8",
+    "en": "The row names (R's `row.names`): a column given by its position from 1 or its name, or the names themselves; null\nfor none (numbered). By default a first column without a name in the header gives them",
+    "ja": ""
+  },
+  "ReadTableOptions.sep#summary": {
+    "hash": "a3d3bd8e7e4c",
+    "en": "The separator (R's `sep`): one character, or \"\" for runs of white space (readTable's default)",
+    "ja": ""
+  },
+  "ReadTableOptions.skip#summary": {
+    "hash": "cf7e4042f2d8",
+    "en": "The lines to skip before reading (R's `skip`)",
+    "ja": ""
+  },
+  "ReadTableOptions.stringsAsFactors#summary": {
+    "hash": "cf5875b82003",
+    "en": "Text columns as factors (R's `stringsAsFactors`); default false",
+    "ja": ""
+  },
+  "ReadTableOptions.stripWhite#summary": {
+    "hash": "ce36a8c79a0a",
+    "en": "Drop the blanks around unquoted fields (R's `strip.white`); default false",
+    "ja": ""
+  },
+  "ReadTableOptions.tryLogical#summary": {
+    "hash": "e43669f5dc95",
+    "en": "\"TRUE\"/\"FALSE\"/\"T\"/\"F\" columns as logical (R's `tryLogical`, R 4.3); default true",
+    "ja": ""
+  },
+  "ReadTableResult#summary": {
+    "hash": "5358ffc5852d",
+    "en": "The result of {@link readTable} and its forms.",
+    "ja": ""
+  },
+  "ReadTableResult.columns#summary": {
+    "hash": "11b233394c3d",
+    "en": "The columns, in the order of `data`",
+    "ja": ""
+  },
+  "ReadTableResult.data#summary": {
+    "hash": "c4ef9862e368",
+    "en": "The data: one array per column (numbers, strings, booleans; null for a missing value)",
+    "ja": ""
+  },
+  "ReadTableResult.encoding#summary": {
+    "hash": "cdb45d8c432b",
+    "en": "The encoding of bytes given (\"utf-8\", \"shift_jis\", ...); null for a string",
+    "ja": ""
+  },
+  "ReadTableResult.levels#summary": {
+    "hash": "38f1481a607d",
+    "en": "The levels of the factor columns (stringsAsFactors or colClasses \"factor\"), in the form the models take",
+    "ja": ""
+  },
+  "ReadTableResult.nrow#summary": {
+    "hash": "df9b8c63647d",
+    "en": "The number of rows",
+    "ja": ""
+  },
+  "ReadTableResult.rowNames#summary": {
+    "hash": "6f8853602e5c",
+    "en": "The row names when the file or rowNames gives them, else null",
+    "ja": ""
+  },
+  "ReadTableResult.warnings#summary": {
+    "hash": "9f1a9aa255a2",
+    "en": "R's warnings (and one when bytes were read as Shift_JIS automatically)",
+    "ja": ""
+  },
   "ReadXlsxOptions#summary": {
     "hash": "96b7b836a9cb",
     "en": "Options of {@link readXlsx}: readxl's arguments of read_excel.",
@@ -259,6 +409,26 @@
     "en": "readxl's warnings: each cell coerced to its column's type, with its address (\"Expecting numeric in B2 / R2C2: got 'a'\")",
     "ja": ""
   },
+  "TableColClass#summary": {
+    "hash": "9d9659675875",
+    "en": "The class of a column of {@link readTable} (R's colClasses): \"logical\", \"integer\", \"numeric\" (doubles), \"complex\"\n(kept as its text), \"character\", \"factor\" (strings with levels), or \"NULL\" (the column left out); null: convert by\nthe values (type.convert).",
+    "ja": ""
+  },
+  "TableColumn#summary": {
+    "hash": "a8ec72b0e13c",
+    "en": "A column of {@link readTable}: its name and the class it was read as.",
+    "ja": ""
+  },
+  "TableColumn.name#summary": {
+    "hash": "0a9860b3cc05",
+    "en": "The column's name",
+    "ja": ""
+  },
+  "TableColumn.type#summary": {
+    "hash": "8dbc3b37bd50",
+    "en": "\"logical\", \"integer\", \"numeric\", \"complex\" (its text), \"character\" or \"factor\"",
+    "ja": ""
+  },
   "XlsxColType#summary": {
     "hash": "1a93855f119c",
     "en": "The type of a column of {@link readXlsx} (readxl's col_types): `\"guess\"` (from the cells), `\"logical\"`,\n`\"numeric\"`, `\"date\"` (date-times, seconds since 1970-01-01 UTC), `\"text\"`, `\"list\"` (each cell as it is) or\n`\"skip\"` (left out).",
@@ -304,6 +474,51 @@
     "en": "The names of the sheets of an Excel workbook (`.xlsx`), in order, as readxl's `excel_sheets` gives them.\nEquivalent to `readxl::excel_sheets()` in R.",
     "ja": ""
   },
+  "readCsv#@example": {
+    "hash": "f2167be5edf2",
+    "en": "⟦code1⟧",
+    "ja": ""
+  },
+  "readCsv#@param input": {
+    "hash": "b09c279e200f",
+    "en": "the text, or the bytes of a file (UTF-8 or Shift_JIS, found automatically)",
+    "ja": ""
+  },
+  "readCsv#summary": {
+    "hash": "1ae80f46c0e3",
+    "en": "Reads comma-separated values (CSV), as R's `read.csv` does: {@link readTable} with a header, \",\" between the\nfields, quotes \", rows filled, no comments. Equivalent to R's `read.csv()`.",
+    "ja": ""
+  },
+  "readCsv2#@param input": {
+    "hash": "b09c279e200f",
+    "en": "the text, or the bytes of a file (UTF-8 or Shift_JIS, found automatically)",
+    "ja": ""
+  },
+  "readCsv2#summary": {
+    "hash": "1e07b7654e98",
+    "en": "Reads semicolon-separated values with a decimal comma, as R's `read.csv2` does. Equivalent to R's `read.csv2()`.",
+    "ja": ""
+  },
+  "readDelim#@param input": {
+    "hash": "b09c279e200f",
+    "en": "the text, or the bytes of a file (UTF-8 or Shift_JIS, found automatically)",
+    "ja": ""
+  },
+  "readDelim#summary": {
+    "hash": "04a4033f2886",
+    "en": "Reads tab-separated values (TSV), as R's `read.delim` does. Equivalent to R's `read.delim()`.",
+    "ja": ""
+  },
+  "readDelim2#@param input": {
+    "hash": "b09c279e200f",
+    "en": "the text, or the bytes of a file (UTF-8 or Shift_JIS, found automatically)",
+    "ja": ""
+  },
+  "readDelim2#summary": {
+    "hash": "b9c180a863a1",
+    "en": "Reads tab-separated values with a decimal comma, as R's `read.delim2` does. Equivalent to R's `read.delim2()`.",
+    "ja": ""
+  },
   "readPor#@param bytes": {
     "hash": "a00cfe11a8d9",
     "en": "the file's bytes",
@@ -342,6 +557,21 @@
   "readSav#summary": {
     "hash": "7e3c8b2961e1",
     "en": "Reads an SPSS data file (`.sav`, or `.zsav` with its compressed blocks), as haven's `read_sav` does: the data,\nvariable labels, value labels (in the file's order), user-defined missing values and formats; dates (DATE, ADATE,\nEDATE, JDATE, SDATE, QYR, MOYR, WKYR) as days since 1970-01-01 (with the fraction of a day the number has, as\nhaven), date-times (DATETIME, YMDHMS) as seconds since 1970 UTC, times (TIME, DTIME, MTIME) as seconds.\n\nUser-defined missing values are null unless `userNa` is true (haven's `user_na`). The value labels stay beside\nthe data, as in haven; {@link asFactor} turns labelled columns into factors. Equivalent to `haven::read_sav()` in\nR.",
+    "ja": ""
+  },
+  "readTable#@example": {
+    "hash": "f2167be5edf2",
+    "en": "⟦code1⟧",
+    "ja": ""
+  },
+  "readTable#@param input": {
+    "hash": "5ce92c8d7c20",
+    "en": "the text, or the bytes of a file",
+    "ja": ""
+  },
+  "readTable#summary": {
+    "hash": "926c51509a73",
+    "en": "Reads a table of delimited text, as R's `read.table` does (by default whitespace-separated, no header, quotes \" and\n', comments after #). The input is the text, or the bytes of a file (UTF-8 or Shift_JIS, found automatically, or as\n`encoding` says; a byte-order mark is dropped). Each column is converted as R's type.convert does: logical (T, F,\nTRUE, FALSE), integer, double, complex (kept as its text), else character (or a factor with stringsAsFactors).\nEquivalent to R's `read.table()`.",
     "ja": ""
   },
   "readXlsx#@example": {
