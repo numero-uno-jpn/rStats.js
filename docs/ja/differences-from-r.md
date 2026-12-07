@@ -23,7 +23,7 @@ R の誤りかどうかの判定・R やパッケージの作者への報告・�
 - [R の誤り](#r-bug) (102)
 - [R が失敗し、rStats.js は値を返す場合](#r-fails) (369)
 - [R が不正確で、rStats.js のほうが真値に近い場合](#r-inaccurate) (214)
-- [意図的な違い](#design-choice) (574)
+- [意図的な違い](#design-choice) (579)
 - [R に合わせた挙動](#matched) (47)
 - [対応していないもの](#unsupported) (33)
 - [補足](#note) (31)
@@ -1274,6 +1274,18 @@ rStats.js が意図して R と違う: 入出力、既定値、より厳しい�
 | D0509 |  | `merge` と `cbind` | は列の名前が重なるとエラーにします。R は許しますが、列のオブジェクトでは同じ名前の列を2 つ持てないためです。 | 線形代数 |
 | D0649 |  | `subset` | 公開 API は `subset` と `na.action = "fail"` を提供しない。呼び出し前に行を抽出すること。欠損行は除外し、その数を `<k> cases omitted due to missing values` という `warnings` で返す。R はこの文を標準出力に表示するが、rStats.js では選択された API に従って warnings に格納する。 |  |
 | D1149 | 1.35.1 | 度数の列での pivotWider の values_fill | (長さの `pivotWider` と valuesFn, 1.35.1): values_fill が整数の列に変換できないとき、tidyr は停止します ("Can't convert from `fill` <double> to <integer> due to loss of precision")。rStats.js の列は数値なので、−1.5 の穴埋めが入ります。 | R: tidyr |
+
+<a id="design-choice-data-files"></a>
+
+### データファイル
+
+| 番号 | 版 | 対象 | 違い | 関連 |
+|---|---|---|---|---|
+| D1371 | 1.36.0 | readSas・readXpt | 日付・時刻・日時として読む SAS の書式は SAS 自身の一覧 (DATE・DAY・MONYY・YEAR・WORDDATE・JULIAN・YYQ とNLDATE の系統など、TOD・HOUR・MMSS など、DTDATE・E8601DZ など) で、大文字小文字を問いません。haven が日付とするのはより少なく(DATE、DDMMYY・MMDDYY・YYMMDD の系統、ISO 8601 の日付の書式、WEEKDATE)、小文字の名前は認めず、日時の書式 (秒) の DATEAMPM を日付(日数) として読みます。rStats.js は DATEAMPM を日時として読みます。 | R: haven |
+| D1372 | 1.36.0 | readSav・readPor | SPSS の QYR・MOYR・WKYR の書式は日付、YMDHMS は日時、MTIME は時間として、SPSS と同じく変換します。haven は数 (1582-10-14 からの秒、または秒) のまま返します。haven が変換する DATE・ADATE・EDATE・JDATE・SDATE・DATETIME・TIME・DTIME は haven と同じに変換します (日付は 1 日未満の端数を丸めません)。 | R: haven |
+| D1373 | 1.36.0 | readSas | sas7bdat の書式は、SAS が名前とは別に持つ幅をつけて返します (`BEST12`・`$6`)。haven は名前だけです (`BEST`・`$`)。haven が書いたファイルは書式全体を名前に持つので、どちらも `DATE9` などを返します。 | R: haven |
+| D1374 | 1.36.0 | readXpt | transport ファイルの末尾の空白が、詰め物とも空白の文字列だけの行とも読めるとき、haven と同じく詰め物として読み、rStats.js はそのことを警告で知らせます (haven は何も言わず、その行は失われます)。 | R: haven |
+| D1375 | 1.36.0 | readSas・readXpt・readSav・readPor・readXlsx | オプションは名前と A1 の範囲だけを受けます。`colSelect` は列名の並び (haven の`col_select` は位置や tidyselect の補助関数も受けます)、`range` は "B3:E6" か "Sheet!B3:E6" (readxl は cellranger の `cell_rows`・`cell_cols` も受けます)、`colNames` は真偽値か名前の並びです。readXlsx は同じ警告を 1 回だけ返します (R はセルごとに繰り返します)。 | R: haven, readxl |
 
 <a id="design-choice-hypothesis-tests"></a>
 

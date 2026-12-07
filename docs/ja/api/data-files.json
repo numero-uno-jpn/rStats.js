@@ -1,0 +1,352 @@
+{
+  "AsFactorOptions#summary": {
+    "hash": "cbe6bbc7a661",
+    "en": "Options of {@link asFactor}.",
+    "ja": ""
+  },
+  "AsFactorOptions.columns#summary": {
+    "hash": "9900579a3922",
+    "en": "The columns to turn into factors; by default every column with value labels (as haven's as_factor on a data frame)",
+    "ja": ""
+  },
+  "AsFactorOptions.levels#summary": {
+    "hash": "2553adad4d7c",
+    "en": "The levels (haven's `levels`): `\"default\"` (the labels, and the values that have none; ordered by value),\n`\"labels\"` (only the labels, in the file's order; a value without a label is missing), `\"values\"` (the values\npresent in the data, sorted), `\"both\"` (\"[value] label\", ordered by value)",
+    "ja": ""
+  },
+  "AsFactorResult#summary": {
+    "hash": "60c97a4be114",
+    "en": "The result of {@link asFactor}: the data with the factors as columns of strings, and their levels in the form\nthat the models take (`lm(formula, data, { levels })`).",
+    "ja": ""
+  },
+  "AsFactorResult.data#summary": {
+    "hash": "b047b63632d4",
+    "en": "The data, the chosen columns replaced by the text of their levels (null for a missing value)",
+    "ja": ""
+  },
+  "AsFactorResult.levels#summary": {
+    "hash": "1d523041ab80",
+    "en": "The levels of each factor made, in order",
+    "ja": ""
+  },
+  "DataFileResult#summary": {
+    "hash": "8bb58b3d997e",
+    "en": "The result of {@link readSav}, {@link readPor}, {@link readSas} and {@link readXpt}.",
+    "ja": ""
+  },
+  "DataFileResult.data#summary": {
+    "hash": "f8d9b011cdda",
+    "en": "The data: one array per column, in the file's order (or the order of `colSelect`'s selection kept in the file's\norder, as haven does). Numbers, strings, and `null` for a missing value.",
+    "ja": ""
+  },
+  "DataFileResult.label#summary": {
+    "hash": "58e950edbe50",
+    "en": "The file's label (the data set label of SAS, the file label of SPSS); null when empty",
+    "ja": ""
+  },
+  "DataFileResult.nrow#summary": {
+    "hash": "b0506bbc362d",
+    "en": "The number of rows of `data`",
+    "ja": ""
+  },
+  "DataFileResult.variables#summary": {
+    "hash": "71fee9deb96d",
+    "en": "One entry per column of `data`, in the same order",
+    "ja": ""
+  },
+  "DataFileResult.warnings#summary": {
+    "hash": "bc3e72da19d4",
+    "en": "Warnings about the reading (an ambiguous end of a transport file); empty when none",
+    "ja": ""
+  },
+  "FileBytes#summary": {
+    "hash": "1830abdaea89",
+    "en": "The bytes of a file: an ArrayBuffer, or a typed array or DataView over one (a Node Buffer, the result of a\nbrowser File's `arrayBuffer()` wrapped in a Uint8Array).",
+    "ja": ""
+  },
+  "FileVariable#summary": {
+    "hash": "16da0ef0157a",
+    "en": "A column of a file read by {@link readSav}, {@link readPor}, {@link readSas} or {@link readXpt}: what haven keeps in\nthe column's attributes.",
+    "ja": ""
+  },
+  "FileVariable.format#summary": {
+    "hash": "2967971aa11f",
+    "en": "The display format as haven writes it (`format.sas`, `format.spss`: \"DATE9\", \"F8.2\", \"A20\"); null without",
+    "ja": ""
+  },
+  "FileVariable.label#summary": {
+    "hash": "2f19f41d8aaa",
+    "en": "The variable label (haven's attribute `label`); null when the file has none",
+    "ja": ""
+  },
+  "FileVariable.name#summary": {
+    "hash": "0a9860b3cc05",
+    "en": "The column's name",
+    "ja": ""
+  },
+  "FileVariable.type#summary": {
+    "hash": "c8d3ccc5d98b",
+    "en": "What the column holds (with `dates: \"iso\"`, dates, date-times and times are strings, the type says which)",
+    "ja": ""
+  },
+  "FileVariable.userMissing#summary": {
+    "hash": "5c9b8215fc48",
+    "en": "SPSS's user-defined missing values: discrete values (haven's `na_values`) and a range (`na_range`, inclusive).\nAbsent when the column has none. With `userNa: false` (the default) the values themselves are null in the data;\nwith `userNa: true` they are kept.",
+    "ja": ""
+  },
+  "FileVariable.valueLabels#summary": {
+    "hash": "ea0393268859",
+    "en": "The value labels in the file's order (haven's `labels`): the value and its label. Absent when the column has\nnone. A label may name a value the data do not contain.",
+    "ja": ""
+  },
+  "FileVariableType#summary": {
+    "hash": "88e5abf5acc5",
+    "en": "What a column holds: numbers, strings, or numbers that are dates (days since 1970-01-01, R's Date), date-times\n(seconds since 1970-01-01 00:00 UTC, R's POSIXct) or times of day or durations (seconds, hms).",
+    "ja": ""
+  },
+  "ReadDataFileOptions#summary": {
+    "hash": "0c5c029817db",
+    "en": "Options of {@link readSav}, {@link readPor}, {@link readSas} and {@link readXpt}: haven's `col_select`, `skip`,\n`n_max`, and the conversion of dates.",
+    "ja": ""
+  },
+  "ReadDataFileOptions.colSelect#summary": {
+    "hash": "485d3ab39c25",
+    "en": "The columns to read, by name (haven's `col_select` with names). The columns come in the file's order, as haven\ngives them. An unknown name is an error.",
+    "ja": ""
+  },
+  "ReadDataFileOptions.dates#summary": {
+    "hash": "fc4e0c7e0045",
+    "en": "How dates, date-times and times are given: `\"number\"` (the default; days since 1970-01-01, seconds since\n1970-01-01 UTC, seconds, as R holds Date, POSIXct and hms) or `\"iso\"` (strings \"2026-12-07\",\n\"2026-12-07T12:34:56Z\", \"12:34:56\"; a fraction of a second when there is one)",
+    "ja": ""
+  },
+  "ReadDataFileOptions.nMax#summary": {
+    "hash": "1983e513ce19",
+    "en": "The most rows to read (haven's `n_max`; a negative number or Infinity reads all, as in haven). Default all",
+    "ja": ""
+  },
+  "ReadDataFileOptions.skip#summary": {
+    "hash": "3a3573fb1116",
+    "en": "The number of rows to skip at the start (haven's `skip`; a negative number is 0, as in haven). Default 0",
+    "ja": ""
+  },
+  "ReadSasOptions#summary": {
+    "hash": "c8b6bab3791f",
+    "en": "Options of {@link readSas} and {@link readXpt}: those of every reader, and the character encoding.",
+    "ja": ""
+  },
+  "ReadSasOptions.encoding#summary": {
+    "hash": "61691926847a",
+    "en": "The character encoding of the strings (haven's `encoding` of read_sas; read_xpt has none), a name that TextDecoder\nknows. By default the encoding a .sas7bdat file declares, else UTF-8.",
+    "ja": ""
+  },
+  "ReadSavOptions#summary": {
+    "hash": "56b549ac6ae1",
+    "en": "Options of {@link readSav}: those of {@link readPor}, and the character encoding.",
+    "ja": ""
+  },
+  "ReadSavOptions.encoding#summary": {
+    "hash": "ea9b04c1941e",
+    "en": "The character encoding of the strings (haven's `encoding`), a name that TextDecoder knows (\"windows-1252\",\n\"shift_jis\", ...). By default the encoding the file declares, else UTF-8.",
+    "ja": ""
+  },
+  "ReadSpssOptions#summary": {
+    "hash": "37a96c408475",
+    "en": "Options of {@link readSav} and {@link readPor}: those of every reader, and haven's `user_na`.",
+    "ja": ""
+  },
+  "ReadSpssOptions.userNa#summary": {
+    "hash": "2f9ed62bf8a9",
+    "en": "Keep the values that are user-defined missing values (haven's `user_na = TRUE`); by default (`false`) they are\nnull, as in haven. Either way the missing values are listed in the column's `userMissing`.",
+    "ja": ""
+  },
+  "ReadXlsxOptions#summary": {
+    "hash": "96b7b836a9cb",
+    "en": "Options of {@link readXlsx}: readxl's arguments of read_excel.",
+    "ja": ""
+  },
+  "ReadXlsxOptions.colNames#summary": {
+    "hash": "88b790096779",
+    "en": "`true` (the default): the first row holds the names; `false`: no names, the columns are \"...1\", \"...2\", ...;\nan array of strings: the names (one per column)",
+    "ja": ""
+  },
+  "ReadXlsxOptions.colTypes#summary": {
+    "hash": "a8586b862caf",
+    "en": "The type of every column, or one per column (readxl's `col_types`). Default \"guess\"",
+    "ja": ""
+  },
+  "ReadXlsxOptions.dates#summary": {
+    "hash": "313398b4b624",
+    "en": "Date-times as numbers (`\"number\"`, the default: seconds since 1970-01-01 UTC) or strings (`\"iso\"`)",
+    "ja": ""
+  },
+  "ReadXlsxOptions.guessMax#summary": {
+    "hash": "6d917a2e380e",
+    "en": "The data rows the guess of the types looks at (readxl's `guess_max`). Default the smaller of 1000 and `nMax`",
+    "ja": ""
+  },
+  "ReadXlsxOptions.nMax#summary": {
+    "hash": "6dfe8cc1e2a7",
+    "en": "The most data rows to read (readxl's `n_max`). Default all",
+    "ja": ""
+  },
+  "ReadXlsxOptions.na#summary": {
+    "hash": "60d838f031e6",
+    "en": "The texts that are missing values (readxl's `na`), compared with the cell's text as stored. Default [\"\"]",
+    "ja": ""
+  },
+  "ReadXlsxOptions.range#summary": {
+    "hash": "bb03a3c3d8a8",
+    "en": "The cells to read, in A1 notation (readxl's `range`): \"B3:E6\", \"Sheet2!A1:C10\". It overrides `skip` and `nMax`;\nthe rows and columns are read as given, empty ones included.",
+    "ja": ""
+  },
+  "ReadXlsxOptions.sheet#summary": {
+    "hash": "e67840f688e1",
+    "en": "The sheet: its name, or its position from 1 (readxl's `sheet`). Default the first, or the one `range` names",
+    "ja": ""
+  },
+  "ReadXlsxOptions.skip#summary": {
+    "hash": "3fef86b78edf",
+    "en": "The rows to skip before the names (readxl's `skip`); empty rows after them are skipped too. Default 0",
+    "ja": ""
+  },
+  "ReadXlsxOptions.trimWs#summary": {
+    "hash": "590ae120bcb4",
+    "en": "Drop the blanks around texts and names (readxl's `trim_ws`). Default true",
+    "ja": ""
+  },
+  "ReadXlsxResult#summary": {
+    "hash": "d361d8444b93",
+    "en": "The result of {@link readXlsx}.",
+    "ja": ""
+  },
+  "ReadXlsxResult.columns#summary": {
+    "hash": "11b233394c3d",
+    "en": "The columns, in the order of `data`",
+    "ja": ""
+  },
+  "ReadXlsxResult.data#summary": {
+    "hash": "c4ef9862e368",
+    "en": "The data: one array per column (numbers, strings, booleans; null for a missing value)",
+    "ja": ""
+  },
+  "ReadXlsxResult.nrow#summary": {
+    "hash": "b0506bbc362d",
+    "en": "The number of rows of `data`",
+    "ja": ""
+  },
+  "ReadXlsxResult.sheet#summary": {
+    "hash": "5399be13eea3",
+    "en": "The name of the sheet read",
+    "ja": ""
+  },
+  "ReadXlsxResult.warnings#summary": {
+    "hash": "b6d5811028e6",
+    "en": "readxl's warnings: each cell coerced to its column's type, with its address (\"Expecting numeric in B2 / R2C2: got 'a'\")",
+    "ja": ""
+  },
+  "XlsxColType#summary": {
+    "hash": "1a93855f119c",
+    "en": "The type of a column of {@link readXlsx} (readxl's col_types): `\"guess\"` (from the cells), `\"logical\"`,\n`\"numeric\"`, `\"date\"` (date-times, seconds since 1970-01-01 UTC), `\"text\"`, `\"list\"` (each cell as it is) or\n`\"skip\"` (left out).",
+    "ja": ""
+  },
+  "XlsxColumn#summary": {
+    "hash": "aa7c192660c2",
+    "en": "A column of {@link readXlsx}: its name and the type it was read as.",
+    "ja": ""
+  },
+  "XlsxColumn.type#summary": {
+    "hash": "bd9f4f128f04",
+    "en": "\"logical\" (true/false), \"numeric\", \"date\" (seconds since 1970-01-01 UTC, or ISO strings), \"text\", \"list\"",
+    "ja": ""
+  },
+  "asFactor#@example": {
+    "hash": "f2167be5edf2",
+    "en": "⟦code1⟧",
+    "ja": ""
+  },
+  "asFactor#@param file": {
+    "hash": "c7cf167439fe",
+    "en": "a result of {@link readSav}, {@link readPor}, {@link readSas} or {@link readXpt}",
+    "ja": ""
+  },
+  "asFactor#summary": {
+    "hash": "7fef47660d36",
+    "en": "Turns labelled columns into factors, as haven's `as_factor` does: the column of strings and its levels. Each\nvalue is replaced by its label (`levels: \"default\"`, the default; values without a label stay as their text), by\nits label alone (`\"labels\"`), by its text (`\"values\"`) or by both (`\"both\"`). The levels are ordered by value\n(`\"labels\"`: in the file's order) and include the labels of values that the data do not contain; labels given\nto more than one value are one level. Numbers are written as R's as.character writes them. Equivalent to\n`haven::as_factor()` in R.",
+    "ja": ""
+  },
+  "excelSheets#@param bytes": {
+    "hash": "a00cfe11a8d9",
+    "en": "the file's bytes",
+    "ja": ""
+  },
+  "excelSheets#summary": {
+    "hash": "0b3efc36e380",
+    "en": "The names of the sheets of an Excel workbook (`.xlsx`), in order, as readxl's `excel_sheets` gives them.\nEquivalent to `readxl::excel_sheets()` in R.",
+    "ja": ""
+  },
+  "readPor#@param bytes": {
+    "hash": "a00cfe11a8d9",
+    "en": "the file's bytes",
+    "ja": ""
+  },
+  "readPor#summary": {
+    "hash": "23bba604f1ef",
+    "en": "Reads an SPSS portable file (`.por`), as haven's `read_por` does; the rest as {@link readSav}. Equivalent to\n`haven::read_por()` in R.",
+    "ja": ""
+  },
+  "readSas#@example": {
+    "hash": "f2167be5edf2",
+    "en": "⟦code1⟧",
+    "ja": ""
+  },
+  "readSas#@param bytes": {
+    "hash": "a00cfe11a8d9",
+    "en": "the file's bytes",
+    "ja": ""
+  },
+  "readSas#summary": {
+    "hash": "5551e225b9d2",
+    "en": "Reads a SAS data set (`.sas7bdat`), as haven's `read_sas` does (without a format catalog): the data, the variable\nlabels, the formats, and dates (by the column's format) as days since 1970-01-01, date-times as seconds since 1970\nUTC and times as seconds. Character columns lose their trailing blanks; a numeric missing value, special ones\n(.A to .Z, ._) included, is null. Compressed data sets (RLE and RDC) are read. Equivalent to `haven::read_sas()`\nin R.",
+    "ja": ""
+  },
+  "readSav#@example": {
+    "hash": "f2167be5edf2",
+    "en": "⟦code1⟧",
+    "ja": ""
+  },
+  "readSav#@param bytes": {
+    "hash": "a00cfe11a8d9",
+    "en": "the file's bytes",
+    "ja": ""
+  },
+  "readSav#summary": {
+    "hash": "7e3c8b2961e1",
+    "en": "Reads an SPSS data file (`.sav`, or `.zsav` with its compressed blocks), as haven's `read_sav` does: the data,\nvariable labels, value labels (in the file's order), user-defined missing values and formats; dates (DATE, ADATE,\nEDATE, JDATE, SDATE, QYR, MOYR, WKYR) as days since 1970-01-01 (with the fraction of a day the number has, as\nhaven), date-times (DATETIME, YMDHMS) as seconds since 1970 UTC, times (TIME, DTIME, MTIME) as seconds.\n\nUser-defined missing values are null unless `userNa` is true (haven's `user_na`). The value labels stay beside\nthe data, as in haven; {@link asFactor} turns labelled columns into factors. Equivalent to `haven::read_sav()` in\nR.",
+    "ja": ""
+  },
+  "readXlsx#@example": {
+    "hash": "f2167be5edf2",
+    "en": "⟦code1⟧",
+    "ja": ""
+  },
+  "readXlsx#@param bytes": {
+    "hash": "a00cfe11a8d9",
+    "en": "the file's bytes",
+    "ja": ""
+  },
+  "readXlsx#summary": {
+    "hash": "f34718a1cf65",
+    "en": "Reads a sheet of an Excel workbook (`.xlsx`), as readxl's `read_excel` does: the names from the first row\n(repaired as readxl repairs them: \"...3\" for an empty name, \"x...1\", \"x...3\" for a repeated one), the type of each\ncolumn guessed from its first `guessMax` cells (logical, date, numeric, text, the most general found), and each\ncell coerced to its column's type with readxl's warning when it does not fit. Leading empty rows and columns and\ntrailing ones are left out (unless `range` gives the cells). Dates are date-times: seconds since 1970-01-01 UTC\n(readxl's POSIXct), in the workbook's date system (1900 or 1904).\n\nNot read: the older `.xls` format, formulas (their last computed values are read), cell formatting. Equivalent to\n`readxl::read_excel()` in R. (readxl's `read_xlsx` is the same for .xlsx files.)",
+    "ja": ""
+  },
+  "readXpt#@param bytes": {
+    "hash": "a00cfe11a8d9",
+    "en": "the file's bytes",
+    "ja": ""
+  },
+  "readXpt#summary": {
+    "hash": "e5e5fc14ca20",
+    "en": "Reads a SAS transport file (`.xpt`, version 5 or 8, told apart by its header), as haven's `read_xpt` does: the\nfirst member's data, labels and formats, with dates, date-times and times converted as in {@link readSas}.\n\nWhen the file ends in blanks that could be either padding or rows whose values are all blank strings, they are\nread as padding, as haven reads them, and a warning says so. Equivalent to `haven::read_xpt()` in R.",
+    "ja": ""
+  }
+}

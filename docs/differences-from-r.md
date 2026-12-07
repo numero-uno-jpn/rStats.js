@@ -22,7 +22,7 @@ values give R's value, the true value where it was computed, and rStats.js's.
 - [Where R is in error](#r-bug) (102)
 - [Where R fails and rStats.js returns a value](#r-fails) (369)
 - [Where R is inaccurate and rStats.js is closer to the truth](#r-inaccurate) (214)
-- [Deliberate differences](#design-choice) (574)
+- [Deliberate differences](#design-choice) (579)
 - [Behaviour matched to R](#matched) (47)
 - [Not supported](#unsupported) (33)
 - [Notes](#note) (31)
@@ -1273,6 +1273,18 @@ rStats.js deliberately differs: interface, defaults, stricter checks, convention
 | D0509 |  | `merge` and `cbind` | throw on a duplicated column name, which R allows but an object of columns cannot hold. | Linear algebra |
 | D0649 |  | `subset` | The public API does not include `subset` or `na.action = "fail"`. Filter observations before calling; missing rows are omitted and their count is reported in `warnings` as `<k> cases omitted due to missing values`, following the selected rStats.js API even though R prints this text to standard output. |  |
 | D1149 | 1.35.1 | pivotWider's values_fill in a counted column | (`pivotWider` with valuesFn length, 1.35.1): tidyr stops where values_fill cannot be cast to the integer column ("Can't convert from `fill` <double> to <integer> due to loss of precision"); rStats.js's columns are numbers, so a fill of −1.5 goes in. | R: tidyr |
+
+<a id="design-choice-data-files"></a>
+
+### Data files
+
+| Id | Version | Subject | Difference | Related |
+|---|---|---|---|---|
+| D1371 | 1.36.0 | readSas, readXpt | the SAS formats read as dates, times and date-times are SAS's own lists (DATE, DAY, MONYY, YEAR, WORDDATE, JULIAN, the YYQ and NLDATE families, ...; TOD, HOUR, MMSS, ...; DTDATE, E8601DZ, ...), in any case. haven reads fewer as dates (DATE, the DDMMYY/MMDDYY/YYMMDD families, the ISO 8601 date formats, WEEKDATE), none in lower case, and DATEAMPM, a date-time format (seconds), as a date (days); rStats.js reads DATEAMPM as a date-time. | R: haven |
+| D1372 | 1.36.0 | readSav, readPor | SPSS's QYR, MOYR and WKYR formats are dates, YMDHMS a date-time and MTIME a time, as in SPSS; haven leaves them as numbers (seconds since 1582-10-14 or seconds). haven's DATE, ADATE, EDATE, JDATE, SDATE, DATETIME, TIME and DTIME are converted as haven converts them (dates with the fraction of a day, unrounded). | R: haven |
+| D1373 | 1.36.0 | readSas | a .sas7bdat file's format keeps the width that SAS stores beside its name (`BEST12`, `$6`); haven gives the name alone (`BEST`, `$`). The files that haven writes hold the whole format in the name, so both give `DATE9` for them. | R: haven |
+| D1374 | 1.36.0 | readXpt | when a transport file ends in blanks that could be padding or rows of blank strings, they are read as padding, as haven reads them, and rStats.js says so in a warning (haven is silent and the rows are lost). | R: haven |
+| D1375 | 1.36.0 | readSas, readXpt, readSav, readPor, readXlsx | the options take names and A1 ranges only: `colSelect` lists column names (haven's `col_select` also takes positions and tidyselect helpers), `range` is "B3:E6" or "Sheet!B3:E6" (readxl's also takes cellranger's `cell_rows`, `cell_cols`), `colNames` is a boolean or the names. readXlsx gives each warning once (R gives a repeated one once per cell). | R: haven, readxl |
 
 <a id="design-choice-hypothesis-tests"></a>
 
