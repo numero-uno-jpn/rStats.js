@@ -693,7 +693,7 @@ async function linalgOk(page, name) {
 async function testDataFiles(page) {
   await page.click(tid("tab-files"));
   const samples = await page.$$eval('[data-testid^="files-sample-"]', (bs) => bs.map((b) => b.dataset.testid.slice("files-sample-".length)));
-  check("files: the eleven sample files listed", samples.length === 11, samples.join());
+  check("files: the thirteen sample files listed", samples.length === 13, samples.join());
   for (const file of samples) {
     await page.click(tid(`files-sample-${file}`));
     await page.waitForFunction((f) => document.querySelector('[data-testid="files-summary"]')?.textContent.startsWith(f), file, { timeout: 20000 }).catch(() => {});
@@ -706,11 +706,16 @@ async function testDataFiles(page) {
   await page.check(tid("files-asfactor"));
   const row = await page.$$eval(`${tid("files-data")} tbody tr:first-child td`, (tds) => tds.map((td) => td.textContent));
   check("files: asFactor gives the labels", row.includes("男性"), row.join("|"));
+  // the Japanese Stata file: the value labels, and the label of the extended missing value .a (the fourth row)
+  await page.click(tid("files-sample-survey-ja.dta"));
+  await page.check(tid("files-asfactor"));
+  const rows = await page.$$eval(`${tid("files-data")} tbody tr`, (trs) => trs.slice(0, 4).map((tr) => [...tr.querySelectorAll("td")].map((td) => td.textContent).join("|")));
+  check("files: Stata's labels and .a's label", rows[0]?.includes("男性") && rows[3]?.includes("回答拒否"), rows.join(" / "));
   await page.click(tid("files-sample-survey.xlsx"));
   await page.selectOption(tid("files-sheet"), "日本語");
   check("files: the second sheet", (await page.textContent(tid("files-summary"))).includes("日本語"));
   // a download link per sample, and a file chosen by the user
-  check("files: download links", (await page.$$('[data-testid="files-samples"] a[download]')).length === 11);
+  check("files: download links", (await page.$$('[data-testid="files-samples"] a[download]')).length === 13);
   await page.setInputFiles(tid("files-input"), fileURLToPath(new URL("../../demo/samples/survey.por", import.meta.url)));
   await page.waitForFunction(() => document.querySelector('[data-testid="files-summary"]')?.textContent.startsWith("survey.por"), null, { timeout: 20000 }).catch(() => {});
   check("files: a file chosen by the user", (await page.textContent(tid("files-summary"))).startsWith("survey.por"));

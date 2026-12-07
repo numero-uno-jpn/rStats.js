@@ -29,7 +29,10 @@ against R and are not a priority.
 
 ## Status
 
-1.36.0: reading data files, in a new entry point `/io`: SAS (`.sas7bdat`, `.xpt`), SPSS (`.sav`, `.zsav`, `.por`) and Excel
+1.37.0: reading Stata files (`readDta`, the formats 104 to 121 of Stata 4 to 19) from Stata's own documentation, with Stata's
+extended missing values and their labels, compared with haven on files that haven, foreign and the tests wrote and on
+covering arrays; beyond haven, the formats 120 and 121, binary strLs, `%tC`'s leap seconds and the encodings of the old
+formats. 1.36.0: reading data files, in a new entry point `/io`: SAS (`.sas7bdat`, `.xpt`), SPSS (`.sav`, `.zsav`, `.por`) and Excel
 (`.xlsx`) as haven and readxl read them, and CSV and TSV as base R's `read.csv` family reads them, compared with R on
 covering arrays; beyond R, Japanese text in UTF-8, Shift_JIS or EUC-JP found automatically, and broken CSV read as far as
 it goes (`strict: true` for R's behaviour); the demo's Data files tab reads a file or the sample files. 1.35.1: comparisons with R of every exported function (805) on covering arrays of its options and input axes (about
@@ -89,7 +92,7 @@ are mostly there under other names (`lmSummary` for `summary.lm`), terms of form
 machinery (generics, `model.frame`).
 
 Candidates, in this order (the user, 2026-12-05; data files moved first on 2026-12-07; their first version is 1.36.0,
-done, and Stata `.dta` is next): first **reading data files**,
+the second, Stata `.dta`, 1.37.0): first **reading data files**,
 as R's haven, foreign and readxl read them: the file's bytes (an ArrayBuffer, so that it works in browsers) to a data
 frame with the value and variable labels, in a new entry point (`/io` or similar) so that the other areas do not grow.
 Its readers are written in rDataIO.js, the same author's working repository (private;

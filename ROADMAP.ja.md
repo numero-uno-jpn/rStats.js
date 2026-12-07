@@ -29,7 +29,9 @@ SciPy (`scipy.stats`、`scipy.special`、`scipy.linalg`) は移植元のコー�
 
 ## 現状
 
-1.36.0: データファイルの読み込み、新しい入口 `/io`。SAS (`.sas7bdat`・`.xpt`)・SPSS (`.sav`・`.zsav`・`.por`)・Excel (`.xlsx`) を haven と
+1.37.0: Stata のファイルの読み込み (`readDta`、Stata 4〜19 の形式 104〜121)。Stata 自身の説明から書き、Stata の拡張欠測値とそのラベルにも対応。
+haven・foreign・試験が書いたファイルと網羅の配列で haven と照合。haven を超えて、形式 120・121、2 進の strL、`%tC` のうるう秒、古い形式の
+文字コードにも対応。1.36.0: データファイルの読み込み、新しい入口 `/io`。SAS (`.sas7bdat`・`.xpt`)・SPSS (`.sav`・`.zsav`・`.por`)・Excel (`.xlsx`) を haven と
 readxl と同じく、CSV・TSV を base R の `read.csv` の仲間と同じく読み、網羅の配列で R と照合。R を超えて、日本語の UTF-8・
 Shift_JIS・EUC-JP の自動判定と、壊れた CSV を読めるだけ読むこと (R と同じ動きは `strict: true`)。デモの「データファイル」タブで
 ファイルやサンプルファイルを読めます。1.35.1: export しているすべての関数 (805 個) の、オプションと入力の軸の網羅の配列での R との照合 (14 分野・約 12 万件) と、
@@ -80,7 +82,7 @@ rStats.js の名前の対応は [docs/ja/r-functions.md](docs/ja/r-functions.md)
 457 個の関数のうち [docs/ja/r-functions.md](docs/ja/r-functions.md) にないものの多くは、別の名前 (`summary.lm` に対する
 `lmSummary`)、式の中の関数 (`poly`・`ns`・`bs`)、R の仕組みの関数 (総称関数、`model.frame`) です。
 
-候補 (この順。ユーザーの決定、2026-12-05。データファイルを 2026-12-07 に先頭へ。その 1 版目は 1.36.0 で済み、次は Stata の `.dta`): まず **データファイルの読み込み**。
+候補 (この順。ユーザーの決定、2026-12-05。データファイルを 2026-12-07 に先頭へ。その 1 版目は 1.36.0、2 版目の Stata の `.dta` は 1.37.0): まず **データファイルの読み込み**。
 R の haven・foreign・readxl と同じように読む: ファイルの中身 (ArrayBuffer。ブラウザでも動くように) から、値ラベル・変数
 ラベルつきのデータフレームを返す。新しい入口 (`/io` など) にして、ほかの分野の大きさを増やさない。読み込み器は同じ作者の
 作業用のリポジトリ rDataIO.js (非公開。MIT。クリーンルームの記録もコードと一緒に取り込む。
