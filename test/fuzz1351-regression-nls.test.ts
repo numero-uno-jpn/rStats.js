@@ -144,6 +144,12 @@ function initialRss(c: FuzzCase, who: "js" | "r"): number {
 const FITS = ["nls", "summary.nls", "vcov.nls", "predict.nls", "confint.nls", "anova.nls", "getInitial"] as const;
 
 const KNOWN: KnownFuzz[] = [
+  {
+    fn: "getInitial",
+    when: (c) => has(c, "offset") && has(c, "outlier") && c.r.error === undefined && /step factor reduced below minFactor/.test(thrownBy(c)),
+    optional: true,
+    reason: "Linux only (1.35.1's CI, Node 22 on x86_64; never on macOS arm64 with Node 22 or 24): SSlogis' start on x with an offset and an outlier (case 1035, the plinear fit of a nearly flat logistic: R's xmid -43621) stops in rStats.js's damped iteration (\"step factor reduced below minFactor\") where the last bits of the platform's Math take it to R's values elsewhere",
+  },
   ...(["nls"] as const).map((fn): KnownFuzz => ({
     fn,
     when: (c) => /number of observations must exceed the number of parameters|start must be supplied/.test(thrownBy(c)),
