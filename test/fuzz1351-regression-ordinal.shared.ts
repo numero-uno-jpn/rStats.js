@@ -521,6 +521,8 @@ const FOLLOW: KnownFuzz[] = [
   ...["nominal_test", "scale_test"].map((fn): KnownFuzz => ({
     fn,
     when: (c) => ((jsFields(c)?.warnings as string[] | undefined) ?? []).some((w) => /^[^:]+: /.test(w)) && c.r.warnings.length === 0,
+    // (scale_test's one case does not differ on Linux's Node 22 (1.35.1's CI): the refit converges there)
+    ...(fn === "scale_test" ? { optional: true } : {}),
     reason: "D1286 (NEW-reg-48, design): where the refit of a term fails or does not converge both give NA (NaN) for its row; rStats.js also warns (\"x1: Model failed to converge ...\", \"g: Not all thresholds are increasing ...\"), R does not",
   })),
   {
