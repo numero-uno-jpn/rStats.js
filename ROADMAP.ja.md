@@ -85,8 +85,12 @@ ReadStat (MIT) を告知つきで移植) で書いたもので、そのリポジ
 読める 6 形式 (SAS の `.sas7bdat`、SAS transport の `.xpt` V5・V8、SPSS の `.sav`・`.zsav`・`.por`、Excel の `.xlsx`) を
 rStats.js のデータフレームにして、haven・readxl が書いたファイルの網羅の配列 (と公開のファイル) で照合する。次に CSV・TSV
 (`read.csv` の型の変換。RFC 4180・R の文書・実験から新しく書く。作者の以前の読み込み器の日本語の扱いは使ってよい) と
-Stata の `.dta` (102〜119)。始める前に決めること: 結果の形 (欠測、値ラベルを因子にするか、日付)、読み込み器を同期にするか
-(ブラウザの DecompressionStream の代わりに自前の解凍)、関数の名前 (`readSav`・`readXpt`・`readSas`・`readExcel` など)。
+Stata の `.dta` (102〜119)。1 版目 (1.36.0、入口 `/io`) で決めたこと (ユーザーの決定、2026-12-07): 関数は haven・readxl
+の名前 (`readSas`・`readXpt` (V5・V8 は自動で判定)・`readSav` (`.sav` と `.zsav`)・`readPor`・`readXlsx`、`asFactor`)。値ラベルは
+haven と同じく数値の符号のまま返し、ラベルは別に持つ (`asFactor` で文字列の列と水準に)。日付と時刻は R の内部の数値
+(Date は 1970-01-01 からの日数、POSIXct は秒、UTC。文字列にもできる)。すべて同期 (解凍は RFC 1951 から新しく書く。
+ブラウザの DecompressionStream は使わない)。haven・readxl のオプションのうち結果を変えるものを広く入れ、網羅の配列で照合する。
+書き出しと低水準の部品 (解凍・浮動小数点の変換など) は公開しない。
 次に **分類とクラスタリング**。[simple-statistics](https://simple-statistics.github.io/) にあって rStats.js の `kmeans`・
 `hclust`・`cutree`・`lda` で足りないもの: シルエット幅 (`cluster::silhouette`)、階級の区切り (`classInt::classIntervals`:
 Fisher-Jenks・Jenks・等間隔)、単純ベイズの分類器とその予測 (`e1071::naiveBayes`・`predict`: 数値の列は正規分布、

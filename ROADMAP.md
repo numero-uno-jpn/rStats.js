@@ -94,9 +94,13 @@ repository's history. In two versions: first the six formats it already reads (S
 V5 and V8, SPSS `.sav`, `.zsav` and `.por`, Excel `.xlsx`), turned into rStats.js's data frames and compared with haven
 and readxl on covering arrays of files that they write (and on published files); then CSV and TSV with `read.csv`'s
 type conversion (written anew from RFC 4180, R's documentation and experiments; the Japanese handling of the author's
-earlier reader may be reused) and Stata `.dta` 102 to 119. To decide before it starts: the form of the result (missing
-values, value labels as factors, dates), whether the readers are synchronous (an own inflate in place of the browser's
-DecompressionStream), and the functions' names (`readSav`, `readXpt`, `readSas`, `readExcel`, ...). Then
+earlier reader may be reused) and Stata `.dta` 102 to 119. Decided for the first version (1.36.0, entry point `/io`; the
+user, 2026-12-07): haven's and readxl's names (`readSas`, `readXpt` (V5 or V8 detected), `readSav` (`.sav` and `.zsav`),
+`readPor`, `readXlsx`, `asFactor`); value labels as haven has them, the numeric codes with the labels kept beside them
+(`asFactor` turns a column into strings with its levels); dates and times as R's internal numbers (Date: days since
+1970-01-01; POSIXct: seconds, UTC; strings on request); every reader synchronous (an inflate written anew from RFC 1951,
+not the browser's DecompressionStream); the options of haven and readxl that change the result, all compared on covering
+arrays; no writers, and no low-level parts (decompression, floating-point conversion, ...) exported. Then
 **classification and clustering**, to cover what [simple-statistics](https://simple-statistics.github.io/) has beyond
 rStats.js's `kmeans`, `hclust`, `cutree` and `lda`: silhouette widths (`cluster::silhouette`), class breaks
 (`classInt::classIntervals`: Fisher-Jenks, Jenks, equal intervals), a naive Bayes classifier with its predictions
