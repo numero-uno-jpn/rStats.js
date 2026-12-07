@@ -7,9 +7,9 @@ While the version is 0.x, a minor release (0.y.0) may contain breaking changes;
 they are listed under **Breaking** for each release. From 1.0.0 the project follows
 [Semantic Versioning](https://semver.org/).
 
-## Unreleased
+## 1.37.0 - 2026-12-08
 
-Reading Stata files: the second version of the data files of `/io` (ROADMAP; the user's decisions of 2026-12-08).
+Reading Stata files: the second version of the data files of `/io` (Issue #587; the user's decisions of 2026-12-08).
 
 ### Added
 
