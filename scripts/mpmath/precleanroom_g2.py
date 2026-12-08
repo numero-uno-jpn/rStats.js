@@ -47,7 +47,7 @@ def quantile_kumar(Q, a, b):
     return (1 - Q ** (1 / mp.mpf(b))) ** (1 / mp.mpf(a))
 
 
-FAMILIES = {"kumar": ("a", "b")}
+FAMILIES = {"kumar": ("a", "b"), "invgamma": ("alpha", "beta")}
 
 
 def parse(name):
@@ -71,7 +71,55 @@ def ulps(x, ref):
     return float(abs(mp.mpf(x) - ref) / u)
 
 
+def invgamma_d(x, alpha, beta):
+    x, a, b = mp.mpf(x), mp.mpf(alpha), mp.mpf(beta)
+    if x <= 0 or not mp.isfinite(x):
+        return None
+    return mp.exp(a * mp.log(b) - (a + 1) * mp.log(x) - b / x - mp.loggamma(a))
+
+
+def invgamma_upper(x, alpha, beta):
+    """P[X > x] = P[Gamma(alpha) < beta / x]"""
+    return mp.gammainc(mp.mpf(alpha), 0, mp.mpf(beta) / mp.mpf(x), regularized=True)
+
+
+def quantile_error(x, target_lower, upper_fn, density_fn):
+    """ulps of x from the true quantile: (F(x) - p) / f(x) over ulp(x)"""
+    if not math.isfinite(x) or x <= 0:
+        return None
+    F = 1 - upper_fn(x)
+    f = density_fn(x)
+    if f is None or f == 0:
+        return None
+    return float(abs((F - target_lower) / f) / math.ulp(x))
+
+
 def reference(kind, fam, params, log, lower, logp, index):
+    if fam == "invgamma":
+        al, be = params.get("alpha"), params.get("beta")
+        be = 1.0 if be is None else be
+        if not (al > 0 and be > 0 and math.isfinite(al) and math.isfinite(be)):
+            return None
+        if kind == "d":
+            x = points(0, math.inf)[index]
+            r = invgamma_d(x, al, be)
+            return None if r is None else (mp.log(r) if log else r)
+        if kind == "p":
+            x = points(0, math.inf)[index]
+            if not (x > 0 and math.isfinite(x)):
+                return None
+            Q = invgamma_upper(x, al, be)
+            v = 1 - Q if lower else Q
+            return mp.log(v) if logp else v
+        if kind == "q":
+            p = (LOGPS if logp else PS)[index]
+            if not math.isfinite(p):
+                return None
+            pr = mp.exp(mp.mpf(p)) if logp else mp.mpf(p)
+            if not (0 < pr < 1):
+                return None
+            return ("residual", (pr if lower else 1 - pr), lambda x: invgamma_upper(x, al, be), lambda x: invgamma_d(x, al, be))
+        return None
     if fam != "kumar":
         return None
     a, b = params.get("a"), params.get("b")
@@ -123,6 +171,11 @@ def main():
             old, new = float(d["old"]), float(d["new"])
         except ValueError:
             print(f"{d['name']:60} {d['field']:6} old {d['old']} new {d['new']} (not numbers)")
+            continue
+        if isinstance(ref, tuple):
+            _, target, upper_fn, density_fn = ref
+            o, n = quantile_error(old, target, upper_fn, density_fn), quantile_error(new, target, upper_fn, density_fn)
+            print(f"{d['name']:60} {d['field']:6} ref {'(residual)':>26}  old {o if not isinstance(o, float) else round(o, 2)} ({d['old']})  new {n if not isinstance(n, float) else round(n, 2)} ({d['new']})")
             continue
         o, n = ulps(old, ref), ulps(new, ref)
         rs = mp.nstr(ref, 17) if ref is not None else "None"
