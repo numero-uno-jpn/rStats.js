@@ -21,7 +21,7 @@ values give R's value, the true value where it was computed, and rStats.js's.
 
 - [Where R is in error](#r-bug) (106)
 - [Where R fails and rStats.js returns a value](#r-fails) (371)
-- [Where R is inaccurate and rStats.js is closer to the truth](#r-inaccurate) (215)
+- [Where R is inaccurate and rStats.js is closer to the truth](#r-inaccurate) (216)
 - [Deliberate differences](#design-choice) (590)
 - [Behaviour matched to R](#matched) (47)
 - [Not supported](#unsupported) (33)
@@ -942,6 +942,7 @@ Both give a value; R's loses digits (rounding, approximations, early stopping), 
 | D0058 |  | Variance and correlation of data with a large mean and small spread (1e8 + noise of 1e-3) | **R:** variance off by 1.4e-11, `cor` by 2e-10<br>**rStats.js:** sums in double-double |  |
 | D0118 |  | `skewness`, `kurtosis` and `cv` of data with a large mean and small spread | **R:** e1071 subtracts a mean rounded to double: skewness off by 8e-5, kurtosis by 2e-6 relative (1e8 + noise of 1e-3)<br>**rStats.js:** deviations from the double-double mean; agree with 60-digit values | R: e1071 |
 | D1024 | 1.34.1 | `lowess(c(4.807, 5.816, 1.83), c(3.62, 2.548, 4.998), f = 1)` (three points that the local lines fit exactly; the default iter = 3) | **R:** 4.998, 2.548, 2.548 (the robustness weights come from rounding residues and drop the point at 4.807)<br>**Truth (Rmpfr):** 4.998, 3.62, 2.548 (the data)<br>**rStats.js:** the data (1.34.1: the iterations stop when every residual is rounding residue of the scale of y) | R: base R |
+| D1394 | 1.38.1 | `geometricMean` | (R's `exp(mean(log(x)))`, 1.38.1): the logarithms and their mean are rounded before `exp`, which turns a rounding of the mean into a relative error up to its size times the logarithm: R gives 9.999999999999763e+299 for `c(1e300, 1e300)`, 2.4e-14 below the exact 1e300. rStats.js rounds once and returns 1e300 (the clean-room rewrite of the descriptive statistics, experiments/precleanroom-log.md 9). | R: base R |
 
 <a id="r-inaccurate-hypothesis-tests"></a>
 

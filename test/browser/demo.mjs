@@ -20,7 +20,10 @@ import { fileURLToPath } from "node:url";
 
 const root = fileURLToPath(new URL("../../", import.meta.url));
 const origin = "http://rstats.test";
-const CDN = /^https:\/\/cdn\.jsdelivr\.net\/npm\/@numero-uno-jpn\/rstats@[^/]+\/dist\/(.+\.js)$/;
+const CDN = /^https:\/\/cdn\.jsdelivr\.net\/npm\/@numero-uno-jpn\/rstats@([^/]+)\/dist\/(.+\.js)$/;
+/** The release the demo loads and the one before it (demo/app.js) */
+const appSource = readFileSync(join(root, "demo", "app.js"), "utf8");
+const [VERSION, PREVIOUS] = ["VERSION", "PREVIOUS"].map((k) => new RegExp(`^const ${k} = "v([^"]+)";`, "m").exec(appSource)?.[1]);
 /** The plotting libraries of the Plots tab (demo/plotLibs.js): answered with the same versions from node_modules */
 const PLOT_LIBS = {
   "https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js": "node_modules/d3/dist/d3.min.js",
@@ -80,13 +83,14 @@ async function openDemo(browser, { cdn = "ok", query = "", contextOptions = {}, 
     if (m.type() === "error" && cdn === "ok") errors.push(`console: ${m.text()}`);
   });
   await page.route(`${origin}/**`, serveFile);
+  // cdn: "ok", "404", or "new404" (the new release not yet on npm: its URLs 404, the previous release's are served)
   await page.route(CDN, (route) =>
-    cdn === "ok"
+    cdn === "ok" || (cdn === "new404" && CDN.exec(route.request().url())[1] !== VERSION)
       ? route.fulfill({
           status: 200,
           contentType: "text/javascript; charset=utf-8",
           headers: { "access-control-allow-origin": "*" },
-          body: readFileSync(join(root, "dist", ...CDN.exec(route.request().url())[1].split("/"))),
+          body: readFileSync(join(root, "dist", ...CDN.exec(route.request().url())[2].split("/"))),
         })
       : route.fulfill({ status: 404, contentType: "text/plain", headers: { "access-control-allow-origin": "*" }, body: "Couldn't find the requested file" }),
   );
@@ -985,6 +989,15 @@ try {
     await page.waitForSelector(`${tid("status")}[data-state="ready"]`, { timeout: 20000 });
     await testCodeBlocks(page, { libs: false });
     check("code libraries 404: no page errors", errors.filter((e) => !e.includes("Failed to load resource")).length === 0, errors.join(" | "));
+    await context.close();
+  }
+  // the new release not yet on npm: the previous release is loaded and the status line says so
+  if (PREVIOUS !== VERSION) {
+    const { context, page } = await openDemo(browser, { cdn: "new404" });
+    await page.waitForSelector(`${tid("status")}[data-state="ready"]`, { timeout: 60000 });
+    check("new release missing: the previous release is loaded", (await page.getAttribute(tid("status"), "data-version")) === `v${PREVIOUS}`);
+    const text = await page.textContent(tid("status-previous"));
+    check("new release missing: the status line says so", text.includes(VERSION), text);
     await context.close();
   }
   // jsDelivr answering 404 (e.g. while the repository is private): a clear message, no uncaught error
