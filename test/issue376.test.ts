@@ -30,6 +30,7 @@ describe("issue #376", () => {
     expect(distSummary("logis", { location: 0, scale: 2 }).variance).toBe((4 * Math.PI * Math.PI) / 3);
     const big = distSummary("unif", { min: 0, max: 1e308 });
     expect(big.variance).toBe(Infinity);
-    expect(big.sd).toBe(1e308 / 2 * (2 / Math.sqrt(12)));
+    // the clean-room rewrite of 2026-12: correctly rounded, against mpmath at 400 digits on the exact doubles (experiments/precleanroom-log.md); the plain 1e308 / 2 * (2 / Math.sqrt(12)) before
+    expect(big.sd).toBe(2.8867513459481287e307);
   });
 });

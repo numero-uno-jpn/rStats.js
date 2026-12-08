@@ -3,6 +3,11 @@
 // - "Not an integer" means |x - round(x)| > 1e-9 max(1, |x|)
 //   (e.g. R's dhyper(2 + 2e-9, ...) is 0, while dhyper(2 + 1.1e-9, ...) is treated as an integer)
 // - Parameters are rounded half to even (R's nearbyint: 4.5 -> 4, 5.5 -> 6)
+//
+// Provenance (audit of 2026-12-08, briefs/precleanroom-audit.ja.md): first written in the preliminary repository
+// rStats.js-dev (2026-10-20 and 21) under its rule of not reading R's source; no ported code. Its lines from
+// 2026-10-24 to 11-09 are fixes from the external reviews and issues (docs/review-logs) and API documentation,
+// made from R's output and the reports, not from R's source.
 
 /** Whether x is not an integer (relative slack 1e-9) */
 export function nonInt(x: number): boolean {

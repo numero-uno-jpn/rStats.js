@@ -1,6 +1,10 @@
 // The check that an options object has no key the function does not know: a misspelt key ({ lowertail: false })
 // would otherwise be ignored and give a wrong result without a sign. The key lists are generated from the option
 // types by scripts/option-keys.mjs.
+//
+// Provenance (audit of 2026-12-08, briefs/precleanroom-audit.ja.md): written for rStats.js, no ported code. Its
+// lines from 2026-10-24 to 11-09 are fixes from the external reviews and issues (docs/review-logs) and API
+// documentation, made from R's output and the reports, not from R's source.
 
 /**
  * Throws a RangeError if `options` has an enumerable key that is not in `keys`. `undefined` and `null` options, and

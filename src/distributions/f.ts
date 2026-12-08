@@ -5,6 +5,11 @@
 // (derived by rewriting the F density in terms of Gamma functions); m < 2 (or n < 2) is computed from the log of the
 // density with the small-shape prefactor (fLogDensity).
 // The distribution function is P[F <= x] = I_p(m/2, n/2); quantiles use Newton's method in u = log x.
+//
+// Provenance (audit of 2026-12-08, briefs/precleanroom-audit.ja.md): first written in the preliminary repository
+// rStats.js-dev (2026-10-20 and 21) under its rule of not reading R's source; no ported code. Its lines from
+// 2026-10-24 to 11-09 are fixes from the external reviews and issues (docs/review-logs) and API documentation,
+// made from R's output and the reports, not from R's source.
 
 import { vectorize, type Vectorizable, type VectorResult } from "../internal/vectorize.js";
 import { d0, dt0, dt1, quantileBoundaries, smallerTail, type DensityOptions, type TailOptions } from "../internal/dpq.js";

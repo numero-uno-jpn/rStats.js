@@ -21,6 +21,11 @@
 //    2^k, sums of squares and variances by 2^2k (ldexp). Nothing without units is computed from scaled-back values.
 // 4. In the ordinary range the results are those of the unscaled formulas (scaling by a power of 2 changes no bit).
 //    See centered, groupMoments, pairedDifferences, standardize and scaleToUnit.
+//
+// Provenance (audit of 2026-12-08, briefs/precleanroom-audit.ja.md): first written in the preliminary repository
+// rStats.js-dev (2026-10-20 and 21) under its rule of not reading R's source; no ported code. Its lines from
+// 2026-10-24 to 11-09 are fixes from the external reviews and issues (docs/review-logs) and API documentation,
+// made from R's output and the reports, not from R's source.
 
 import { ddAdd, ddDivNum, ddMul, ddSub, prodErrScaled, SPLITTER, type DD } from "../special/dd.js";
 import { isDoubleDouble } from "../special/dd.js";

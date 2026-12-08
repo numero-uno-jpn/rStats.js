@@ -14,7 +14,7 @@ R-compatible statistical functions for JavaScript and the browser, written in Ty
 - **Runs anywhere.** ESM only, no dependencies, no Node-specific APIs, tree-shakable
   (`pnorm` alone is 1.6 KB gzipped).
 
-Status: **1.38.0.** The goal is to cover the numerical core of R's
+Status: **1.38.1.** The goal is to cover the numerical core of R's
 `stats` package (distributions, descriptive statistics, hypothesis tests, linear models, special
 functions, numerical methods and the basics of linear algebra) with R-compatible results, and beyond it the analyses of medical and psychological research (regression models, survival, meta-analysis, multivariate analysis, time series, causal inference, plot data); see [ROADMAP.md](ROADMAP.md) for what has been done and what is left out. See [CHANGELOG.md](CHANGELOG.md).
 
@@ -334,7 +334,7 @@ removed. Approximate sizes after minification and gzip:
 | `nlm`, `nlminb` and `constrOptim` (from `/numerics`) / `mle` with its methods (from `/regression`) | 17.2 / 25.7 KB |
 | `fft` and `specPgram` / `structTS` with `tsSmooth` (from `/timeseries`) | 4.3 / 15.3 KB |
 | `bs`, `ns` and `interpSpline` (from `/smoothing`) / `free1way` with its summary, intervals and power (from `/tests`) | 3.8 / 58.2 KB |
-| everything in the main entry point (`dist/rstats.js`) | 505.8 KB |
+| everything in the main entry point (`dist/rstats.js`) | 505.1 KB |
 | everything in `/emmeans` | 121.4 KB |
 
 (`npm run size` measures these.)
@@ -353,7 +353,7 @@ function of the main entry point, that is, all but those of `/mixed`, `/regressi
 
 ```html
 <script type="module">
-  import { pnorm } from "https://cdn.jsdelivr.net/npm/@numero-uno-jpn/rstats@1.38.0/dist/rstats.js";
+  import { pnorm } from "https://cdn.jsdelivr.net/npm/@numero-uno-jpn/rstats@1.38.1/dist/rstats.js";
   console.log(pnorm(1.96)); // ≈ 0.9750021049
 </script>
 ```

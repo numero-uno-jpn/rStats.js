@@ -7,6 +7,11 @@
 // When mu is given, p = n / (n + mu) and q = mu / (n + mu) are formed in double-double
 // (for n ≫ mu, rounding 1 - p gives q a large relative error). size = Inf is the Poisson distribution.
 // Quantiles use an integer search from a Cornish-Fisher starting value.
+//
+// Provenance (audit of 2026-12-08, briefs/precleanroom-audit.ja.md): first written in the preliminary repository
+// rStats.js-dev (2026-10-20 and 21) under its rule of not reading R's source; no ported code. Its lines from
+// 2026-10-24 to 11-09 are fixes from the external reviews and issues (docs/review-logs) and API documentation,
+// made from R's output and the reports, not from R's source.
 
 import { logAddExp, logSubExp } from "../internal/ddexp.js";
 import { vectorize, type Vectorizable, type VectorResult } from "../internal/vectorize.js";

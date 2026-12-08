@@ -3,6 +3,11 @@
 // The relative error of exp(-t) equals the absolute error of t. At t = 700 the rounding of t (0.5 ulp ≈ 6e-14)
 // becomes the relative error of the probability directly, so the parts that build t are computed in double-double.
 // The method is the standard argument reduction (x = n log 2 + r, Taylor series on r scaled by 2^-10, then repeated squaring).
+//
+// Provenance (audit of 2026-12-08, briefs/precleanroom-audit.ja.md): first written in the preliminary repository
+// rStats.js-dev (2026-10-20 and 21) under its rule of not reading R's source; no ported code. Its lines from
+// 2026-10-24 to 11-09 are fixes from the external reviews and issues (docs/review-logs) and API documentation,
+// made from R's output and the reports, not from R's source.
 
 import { ddAdd, ddLog, ddMul, ddMulNum, ddSub, isDoubleDouble, twoProd, twoSum, type DD } from "../special/dd.js";
 

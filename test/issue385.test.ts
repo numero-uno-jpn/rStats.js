@@ -25,10 +25,10 @@ describe("issue #385", () => {
 
   it("keeps the values where the closed forms are in range", () => {
     const s = distSummary("beta", { shape1: 2, shape2: 3 });
-    expect(s.skewness).toBe(0.28571428571428575);
+    expect(s.skewness).toBe(0.2857142857142857); // the clean-room rewrite of 2026-12: correctly rounded, against mpmath at 400 digits on the exact doubles (experiments/precleanroom-log.md); 0.28571428571428575 before
     expect(s.kurtosis).toBe(-0.6428571428571429);
-    expect(distSummary("beta", { shape1: 1e-3, shape2: 1e100 }).kurtosis).toBe(
-      (6 * ((1e-3 - 1e100) ** 2 * (1e100 + 1) - 1e97 * (1e100 + 2))) / (1e97 * (1e100 + 2) * (1e100 + 3)),
-    );
+    // 5999.99999999999987509991 at 300 digits: 6000 correctly rounded (the clean-room rewrite of 2026-12; the plain
+    // closed form, 5999.999999999999, before)
+    expect(distSummary("beta", { shape1: 1e-3, shape2: 1e100 }).kurtosis).toBe(6000);
   });
 });

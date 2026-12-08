@@ -8,6 +8,8 @@
 // Diaconis' (1981) rule, or as given, takes pretty break points over the data range, and counts after moving the
 // breaks by 1e-7 times a typical cell width, so that values lying on a break up to rounding fall on the intended side.
 // The order of floating-point operations follows R where the results are compared bit for bit.
+// The function bodies were rewritten in the clean-room rewrite of 2026-12 (experiments/precleanroom-log.md, G3)
+// from R's help, the published definitions, the tests and the outputs of the earlier code, without its bodies.
 
 import { median, range, sd } from "./basic.js";
 import { IQR, quantile } from "./quantile.js";
@@ -59,109 +61,109 @@ export interface PrettyOptions {
  *
  * @category Descriptive statistics
  */
-export function pretty(x: Sample, options: PrettyOptions = {}): number[] {
-  checkOptions(options, PRETTY_KEYS, "pretty"); // generated: option-keys.mjs
-  const finite = Array.from(x).filter(Number.isFinite);
+export function pretty(x: Sample, options: PrettyOptions = {}): number[]
+ {
+   checkOptions(options, PRETTY_KEYS, "pretty"); // generated: option-keys.mjs
+  const n0 = options.n ?? 5;
+  const finite = Array.from(x).filter((v) => Number.isFinite(v));
   if (finite.length === 0) return [];
-  // R converts n and minN to integers (truncating towards 0) and checks them in this order
-  const nGiven = options.n ?? 5;
-  if (Number.isNaN(nGiven) || Math.abs(nGiven) >= 2 ** 31 || Math.trunc(nGiven) < 0) throw new RangeError("invalid 'n' argument");
-  const n = Math.trunc(nGiven);
-  const minNGiven = options.minN ?? Math.floor(nGiven / 3);
-  if (Number.isNaN(minNGiven) || Math.trunc(minNGiven) < 0 || Math.trunc(minNGiven) > n) {
-    throw new RangeError("invalid 'min.n' argument");
-  }
-  const minN = Math.trunc(minNGiven);
-  // R's checks (after n and min.n): shrink.sml finite and positive, the biases finite and non-negative. A NaN or
-  // non-positive shrink.sml left the unit NaN, and the search for a finite multiple of it did not end (#330)
+  if (Number.isNaN(n0) || Math.trunc(n0) < 0 || Math.abs(n0) >= 2 ** 31) throw new RangeError("invalid 'n' argument");
+  const n = Math.trunc(n0) + 0;
+  const minN0 = options.minN ?? Math.floor(n0 / 3);
+  if (Number.isNaN(minN0) || Math.trunc(minN0) < 0 || Math.trunc(minN0) > n) throw new RangeError("invalid 'min.n' argument");
+  const minN = Math.trunc(minN0) + 0;
   const shrink = options.shrinkSml ?? 0.75;
-  if (!Number.isFinite(shrink) || shrink <= 0) throw new RangeError("invalid 'shrink.sml' argument");
+  if (!(Number.isFinite(shrink) && shrink > 0)) throw new RangeError("invalid 'shrink.sml' argument");
   const h = options.highUBias ?? 1.5;
-  if (!Number.isFinite(h) || h < 0) throw new RangeError("invalid 'high.u.bias' argument");
+  if (!(Number.isFinite(h) && h >= 0)) throw new RangeError("invalid 'high.u.bias' argument");
   const h5 = options.u5Bias ?? 0.5 + 1.5 * h;
-  if (!Number.isFinite(h5) || h5 < 0) throw new RangeError("invalid 'u5.bias' argument");
+  if (!(Number.isFinite(h5) && h5 >= 0)) throw new RangeError("invalid 'u5.bias' argument");
   let lo = Infinity;
   let up = -Infinity;
   for (const v of finite) {
     if (v < lo) lo = v;
     if (v > up) up = v;
   }
-  const d = up - lo;
-
-  // Step 1: the scale (target cell width)
-  let c: number;
+  // the range, in halves where it overflows
+  const dx = up - lo;
+  const half = dx === Infinity;
+  const d = half ? up / 2 - lo / 2 : dx;
+  // a range tiny next to the magnitude (within a few rounding errors of the biased cell) is treated as zero: the cell
+  // then comes from the magnitude (9 + m / 10 above 10), shrunk and divided over min.n
+  let cell: number;
   let small: boolean;
   if (d === 0 && up === 0) {
-    c = 1;
+    cell = 1;
     small = true;
   } else {
-    c = Math.max(Math.abs(lo), Math.abs(up));
-    const t = h5 >= 1.5 * h + 0.5 ? 1 / (1 + h) : 1.5 / (1 + h5);
-    const bound = (1 + t) * Math.max(1, n) * Number.EPSILON;
-    small = d < c * bound * 3;
+    cell = Math.max(Math.abs(lo), Math.abs(up));
+    const w = h5 >= 1.5 * h + 0.5 ? 1 / (1 + h) : 1.5 / (1 + h5);
+    const u = (1 + w) * Math.max(1, n) * Number.EPSILON;
+    small = (half ? 2 * d : d) < cell * u * 3;
   }
   if (small) {
-    if (c > 10) c = 9 + c / 10;
-    c *= shrink;
-    if (minN > 1) c /= minN;
+    if (cell > 10) cell = 9 + cell / 10;
+    cell *= shrink;
+    if (minN > 1) cell /= minN;
   } else {
-    c = n > 1 ? d / n : d;
-    if (d === Infinity && n >= 2) c = up / n - lo / n;
+    cell = half ? d : dx;
+    if (n > 1) cell /= n;
+    // (a cell beyond the double range is the largest double)
+    if (half) cell = Math.min(2 * cell, Number.MAX_VALUE);
   }
-  const tiny = 2 ** -20 * DBL_MIN;
-  if (c < tiny) c = tiny;
-  else if (c > Number.MAX_VALUE / 1.25) c = Number.MAX_VALUE / 1.25;
-
-  // Step 2: the unit, walking up b, 2b, 5b, 10b while the larger unit is close enough
-  const b = 10 ** Math.floor(Math.log10(c));
-  const steps: [number, number][] = [
-    [2 * b, h],
-    [5 * b, h5],
-    [10 * b, h],
-  ];
-  let u = b;
-  for (const [next, w] of steps) {
-    if (next - c < w * (c - u)) u = next;
-    else break;
+  // a floor for the cell, found from the outputs of the earlier code (a black box): cells below 2^-1042 (DBL_MIN 2^-20,
+  // where the powers of 10 are subnormal) give the unit of that cell
+  if (cell < DBL_MIN / 2 ** 20) cell = DBL_MIN / 2 ** 20;
+  // the unit: 1, 2, 5 or 10 times the power of 10 at or below the cell, moving up while the next unit is closer than
+  // the bias times the distance to the current one
+  const base = 10 ** Math.floor(Math.log10(cell));
+  let unit = base;
+  if (2 * base - cell < h * (cell - unit)) {
+    unit = 2 * base;
+    if (5 * base - cell < h5 * (cell - unit)) {
+      unit = 5 * base;
+      if (10 * base - cell < h * (cell - unit)) unit = 10 * base;
+    }
   }
-
-  // Step 3: integer multiples of the unit covering the data
-  const rho = 1e-10;
-  let s = Math.floor(lo / u + rho);
-  while (s * u > lo + rho * u) s--;
-  while (!Number.isFinite(s * u)) s++;
-  let t = Math.ceil(up / u - rho);
-  while (t * u < up - rho * u) t++;
-  while (!Number.isFinite(t * u)) t--;
-
-  // Step 4: at least minN cells
-  let k = Math.trunc(0.5 + t - s);
+  // the integer multiples of the unit that cover the data, within a relative 1e-10 of the unit
+  const eps = 1e-10;
+  let ns = Math.floor(lo / unit + eps);
+  let nu = Math.ceil(up / unit - eps);
+  while (ns * unit > lo + eps * unit) ns--;
+  while (Number.isFinite(nu * unit) && nu * unit < up - eps * unit) nu++;
+  // a multiple beyond the double range is brought back (the end is then the data)
+  while (!Number.isFinite(ns * unit)) ns++;
+  while (!Number.isFinite(nu * unit)) nu--;
+  let k = Math.floor(0.5 + nu - ns);
   if (k < minN) {
-    const e = minN - k;
-    const half = Math.floor(e / 2);
-    const odd = e % 2;
-    if (lo === 0 && s === 0 && up !== 0) t += e;
-    else if (up === 0 && t === 0 && lo !== 0) s -= e;
-    else if (s >= 0) {
-      t += half;
-      s -= half + odd;
+    const extra = minN - k;
+    if (ns >= 0) {
+      nu += Math.floor(extra / 2);
+      ns -= Math.floor(extra / 2) + (extra % 2);
     } else {
-      s -= half;
-      t += half + odd;
+      ns -= Math.floor(extra / 2);
+      nu += Math.floor(extra / 2) + (extra % 2);
+    }
+    // no cell beyond 0 where the data end at 0 (from the outputs of the earlier code, a black box: pretty of [0, 3]
+    // with 8 cells is 0..4 and of [-3, 0] -4..0, while [0.5, 3] gives -0.5..3.5 and [1, 10] with 3 cells -5..10)
+    if (!small && lo === 0 && ns < 0) {
+      nu -= ns;
+      ns = 0;
+    } else if (!small && up === 0 && nu > 0) {
+      ns -= nu;
+      nu = 0;
     }
     k = minN;
   }
-
-  // Step 5: end points (kept at the data ends when the multiples are within the rounding allowance)
-  const L = s * u < lo ? s * u : lo;
-  const U = t * u > up ? t * u : up;
-
-  // Step 6: the sequence, with values that are zero up to rounding set to 0
-  if (k <= 0) return [L];
-  // seqLength works in half coordinates when U - L overflows (L + i (U/k - L/k) overflowed at interior points, #81)
-  const out = seqLength(L, U, k + 1);
-  const delta = U / k - L / k;
-  return out.map((v) => (Math.abs(v) < 1e-14 * delta ? 0 : v));
+  const from = Math.min(lo, ns * unit);
+  const to = Math.max(up, nu * unit);
+  const s = seqLength(from, to, k + 1);
+  // points within 1e-14 of a cell of zero are zero (as R's output shows: rounding in the sequence leaves 5.6e-17)
+  if (k > 0) {
+    const delta = (to / 2 - from / 2) / k;
+    for (let i = 0; i < s.length; i++) if (Math.abs(s[i]!) < 2e-14 * delta) s[i] = 0;
+  }
+  return s;
 }
 
 /**
@@ -201,51 +203,44 @@ export interface HistResult {
 const DBL_MIN = 2.2250738585072014e-308;
 
 /** Rounding to 5 significant decimal digits (0 and non-finite values unchanged) */
-function round5(v: number): number {
+function round5(v: number): number
+ {
   return v === 0 || !Number.isFinite(v) ? v : Number(v.toPrecision(5));
 }
 
 /** Suggested number of classes for the data `xs` (finite values) by the named rule */
-function classCount(xs: readonly number[], rule: string): number {
+function classCount(xs: readonly number[], rule: string): number
+ {
   const n = xs.length;
-  switch (rule.toLowerCase()) {
-    case "sturges":
-      return Math.ceil(Math.log2(n) + 1);
-    case "scott": {
-      const scott = (v: readonly number[]) => [range(v), 3.5 * sd(v) * n ** (-1 / 3)] as const;
-      let [[a, b], h] = scott(xs);
-      // the range or the width overflows (#230): both from the data divided by a power of 2 (the ratio is scale free)
-      if (!(Number.isFinite(b - a) && Number.isFinite(h))) [[a, b], h] = scott(scaleToUnit([xs]).groups[0]!);
-      return h > 0 ? Math.max(1, Math.ceil((b - a) / h)) : 1;
-    }
-    case "fd":
-    case "freedman-diaconis": {
-      // the range and the width from the data v and the data rounded to 5 significant digits vr
-      const fd = (v: readonly number[], vr: readonly number[]) => {
-        let h = 2 * IQR(vr);
-        for (let alpha = 1 / 8; h === 0 && alpha >= 1 / 512; alpha /= 2) {
-          const [qa, qb] = quantile(vr, [alpha, 1 - alpha]);
-          h = (qb! - qa!) / (1 - 2 * alpha);
-        }
-        if (h === 0) h = 3.5 * sd(v);
-        return [range(v), h] as const;
-      };
-      const xr = xs.map(round5);
-      let [[a, b], h] = fd(xs, xr);
-      // the range or the width overflows (#231): both from the data divided by a power of 2, the rounding to 5 digits
-      // (not scale free) done first
-      if (!(Number.isFinite(b - a) && Number.isFinite(h))) {
-        const { k } = scaleToUnit([xs]);
-        [[a, b], h] = fd(
-          xs.map((v) => ldexp(v, -k)),
-          xr.map((v) => ldexp(v, -k)),
-        );
-      }
-      return h > 0 ? Math.ceil(((b - a) / h) * n ** (1 / 3)) : 1;
-    }
-    default:
-      throw new RangeError("unknown 'breaks' algorithm");
+  if (rule === "sturges") return Math.ceil(Math.log2(n) + 1);
+  let lo = Infinity;
+  let hi = -Infinity;
+  for (const v of xs) {
+    if (v < lo) lo = v;
+    if (v > hi) hi = v;
   }
+  // the class width h; the count is ceil(range / h), in units scaled by a power of 2 so that neither overflows
+  const { groups, k } = scaleToUnit([xs]);
+  const s = groups[0]!;
+  let w: number;
+  const scott = (): number => 3.5 * sd(s) * n ** (-1 / 3);
+  if (rule === "scott") {
+    w = scott();
+  } else {
+    // Freedman and Diaconis (?nclass.FD): the IQR of the data rounded to 5 significant digits; where it is 0, the
+    // symmetric quantiles further out (1/8, 1/16, ... down to 1/512), their difference taken over the IQR's span of
+    // probability (0.5 / (1 - 2 al), checked against R's outputs); where all are 0, Scott's choice
+    const r = s.map((v) => round5(ldexp(round5(ldexp(v, k)), -k)));
+    let iqr = IQR(r);
+    for (let al = 1 / 8; iqr === 0 && al >= 1 / 512; al /= 2) {
+      const q = quantile(r, [al, 1 - al]);
+      iqr = ((q[1]! - q[0]!) * 0.5) / (1 - 2 * al);
+    }
+    w = iqr === 0 ? scott() : 2 * iqr * n ** (-1 / 3);
+  }
+  if (!(w > 0)) return 1;
+  const range = ldexp(hi, -k) - ldexp(lo, -k);
+  return Math.max(1, Math.ceil(range / w));
 }
 
 /**
@@ -270,55 +265,61 @@ function fuzz(br: readonly number[], lo: number, hi: number): number {
  *
  * @category Descriptive statistics
  */
-export function hist(x: Sample, options: HistOptions = {}): HistResult {
-  checkOptions(options, HIST_KEYS, "hist"); // generated: option-keys.mjs
-  const xs = Array.from(x).filter(Number.isFinite);
-  const n = xs.length;
+export function hist(x: Sample, options: HistOptions = {}): HistResult
+ {
+   checkOptions(options, HIST_KEYS, "hist"); // generated: option-keys.mjs
   const right = options.right ?? true;
-  let includeLowest = options.includeLowest ?? true;
+  const includeLowest = options.includeLowest ?? true;
+  const xs = Array.from(x).filter((v) => Number.isFinite(v));
+  const n = xs.length;
   const spec = options.breaks ?? "Sturges";
   let br: number[];
-  if (typeof spec !== "string" && typeof spec !== "number" && spec.length > 1) {
-    // an infinite cell has density 0 and an infinite or NaN midpoint (R returns them; #229)
-    if (!spec.every(Number.isFinite)) throw new RangeError("'breaks' are not finite");
-    br = [...spec].sort((a, b) => a - b);
-    if (br.some((v, i) => i > 0 && !(v > br[i - 1]!))) throw new RangeError("'breaks' are not strictly increasing");
+  if (Array.isArray(spec)) {
+    if (spec.length < 2) throw new RangeError("invalid number of 'breaks'");
+    if (spec.some((v: number) => !Number.isFinite(v))) throw new RangeError("'breaks' are not finite");
+    br = Array.from(spec as readonly number[]).sort((a, b) => a - b);
+    for (let i = 1; i < br.length; i++) if (!(br[i]! > br[i - 1]!)) throw new RangeError("'breaks' are not strictly increasing");
   } else {
-    includeLowest = true;
-    let k = typeof spec === "string" ? classCount(xs, spec) : typeof spec === "number" ? spec : spec[0]!;
-    if (!Number.isFinite(k) || k < 1) throw new RangeError("invalid number of 'breaks'");
-    k = Math.min(k, 1e6);
-    const [lo, hi] = range(xs);
-    br = pretty([lo, hi], { n: k, minN: 1 });
-    for (let i = 1; i < br.length; i++) {
-      if (!(br[i]! - br[i - 1]! > 0)) throw new RangeError("'breaks' are not strictly increasing");
+    let nb: number;
+    // (a number of cells above 1e6 is taken as 1e6, as the earlier code does)
+    if (typeof spec === "number") nb = Math.min(spec, 1e6);
+    else {
+      const rule = (spec as string).toLowerCase();
+      nb = classCount(xs, rule === "freedman-diaconis" ? "fd" : rule);
     }
+    if (!Number.isFinite(nb) || nb < 1) throw new RangeError("invalid number of 'breaks'");
+    br = pretty(range(xs), { n: nb, minN: 1 });
   }
   const nb = br.length;
-
-  // Breaks moved by a small tolerance so that values on a break up to rounding fall on the intended side
-  const [dlo, dhi] = n > 0 ? range(xs) : [0, 0];
-  const tau = fuzz(br, dlo, dhi);
-  const f = br.map((v, i) => {
-    if (right) return i === 0 && includeLowest ? v - tau : v + tau;
-    if (i < nb - 1) return v - tau;
-    return includeLowest ? v + tau : v - tau;
-  });
-
-  const counts = new Array<number>(Math.max(0, nb - 1)).fill(0);
-  let total = 0;
+  // no data (pretty gives no points): no cells
+  if (nb < 2) return { breaks: br, counts: [], density: [], mids: [] };
+  let lo = Infinity;
+  let hi = -Infinity;
   for (const v of xs) {
-    const cell = cellOf(v, f, right, includeLowest);
-    if (cell >= 0) {
-      counts[cell]!++;
-      total++;
-    }
+    if (v < lo) lo = v;
+    if (v > hi) hi = v;
   }
-  if (total < n) throw new RangeError("some 'x' not counted; maybe 'breaks' do not span range of 'x'");
-
-  const density = counts.map((c, i) => cellDensity(c, n, br[i]!, br[i + 1]!));
-  const mids = counts.map((_, i) => midpoint(br[i + 1]!, br[i]!));
-  return { breaks: br, counts, density, mids };
+  // the breaks moved by the fuzz towards the closed side of each cell, the outer closed end outwards. includeLowest
+  // applies to given breaks; the breaks made from the data always close the outer end (as the earlier code, a black
+  // box, counts)
+  const lowest = Array.isArray(spec) ? includeLowest : true;
+  const diddle = fuzz(br, lo, hi);
+  const f = br.map((b, i) => {
+    if (right) return i === 0 && lowest ? b - diddle : b + diddle;
+    return i === nb - 1 && lowest ? b + diddle : b - diddle;
+  });
+  const counts = new Array<number>(nb - 1).fill(0);
+  for (const v of xs) {
+    const c = cellOf(v, f, right, lowest);
+    if (c < 0) throw new RangeError("some 'x' not counted; maybe 'breaks' do not span range of 'x'");
+    counts[c]!++;
+  }
+  return {
+    breaks: br,
+    counts,
+    density: counts.map((c, i) => cellDensity(c, n, br[i]!, br[i + 1]!)),
+    mids: br.slice(1).map((b, i) => midpoint(br[i]!, b)),
+  };
 }
 
 /**
@@ -338,31 +339,21 @@ function cellDensity(count: number, n: number, a: number, b: number): number {
 }
 
 /** 0-based cell of `v` among the (shifted) breaks `f`, or -1 when it is in no cell */
-function cellOf(v: number, f: readonly number[], right: boolean, includeLowest: boolean): number {
-  const last = f.length - 1;
-  if (last < 1) return -1;
-  if (right) {
-    if (v === f[0] && includeLowest) return 0;
-    if (!(v > f[0]! && v <= f[last]!)) return -1;
-    // smallest j with v <= f[j]; the cell is j - 1
-    let a = 1;
-    let b = last;
-    while (a < b) {
-      const m = Math.floor((a + b) / 2); // not >> 1, which wraps beyond 2^31 breaks (issue #333)
-      if (v <= f[m]!) b = m;
-      else a = m + 1;
-    }
-    return a - 1;
-  }
-  if (v === f[last] && includeLowest) return last - 1;
-  if (!(v >= f[0]! && v < f[last]!)) return -1;
-  // largest j with f[j] <= v; the cell is j
+function cellOf(v: number, f: readonly number[], right: boolean, includeLowest: boolean): number
+ {
+  const nb = f.length;
+  const lo = f[0]!;
+  const hi = f[nb - 1]!;
+  if (v < lo || v > hi) return -1;
+  // the open outer end (on the moved break, so only where the fuzz is 0)
+  if (v === lo && right && !includeLowest) return -1;
+  if (v === hi && !right && !includeLowest) return -1;
   let a = 0;
-  let b = last - 1;
-  while (a < b) {
-    const m = Math.floor((a + b + 1) / 2);
-    if (f[m]! <= v) a = m;
-    else b = m - 1;
+  let b = nb - 1;
+  while (b - a > 1) {
+    const m = Math.floor((a + b) / 2);
+    if (v > f[m]! || (!right && v === f[m]!)) a = m;
+    else b = m;
   }
   return a;
 }
@@ -378,21 +369,24 @@ function cellOf(v: number, f: readonly number[], right: boolean, includeLowest: 
  *
  * @category Descriptive statistics
  */
-export function ecdf(x: Sample): (q: number) => number {
+export function ecdf(x: Sample): (q: number) => number
+ {
   const s = Array.from(x)
     .filter((v) => !Number.isNaN(v))
     .sort((a, b) => a - b);
   const n = s.length;
-  if (n < 1) throw new RangeError("'x' must have 1 or more non-missing values");
-  return (q: number) => {
+  if (n === 0) throw new RangeError("'x' must have 1 or more non-missing values");
+  return (q: number): number => {
     if (Number.isNaN(q)) return NaN;
-    let lo = 0;
-    let hi = n;
-    while (lo < hi) {
-      const mid = Math.floor((lo + hi) / 2); // not >> 1, which wraps beyond 2^31 elements (issue #332)
-      if (s[mid]! <= q) lo = mid + 1;
-      else hi = mid;
+    // the number of values at or below q
+    let a = 0;
+    let b = n;
+    while (a < b) {
+      const m = Math.floor((a + b) / 2);
+      if (s[m]! <= q) a = m + 1;
+      else b = m;
     }
-    return lo / n;
+    return a / n;
   };
 }
+

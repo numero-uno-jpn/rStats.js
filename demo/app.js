@@ -19,39 +19,42 @@ import { createDataFilesTab } from "./dataFiles.js";
 import { mergeLib } from "./exampleEval.js";
 
 /** The release whose build is loaded from jsDelivr. */
-const VERSION = "v1.38.0";
+const VERSION = "v1.38.1";
+/**
+ * The release before VERSION. Pages rebuilds the demo from main as soon as a new VERSION is pushed, before that
+ * version is approved on npm: until then jsDelivr has no files for it, and the demo loads this one instead (the
+ * status line says so). Raised with VERSION at every release.
+ */
+const PREVIOUS = "v1.38.0";
 // jsDelivr's npm route: its GitHub route (cdn.jsdelivr.net/gh/...) does not serve release tags from v0.12.0 on, since
 // the repository with its test fixtures exceeds its size limit of 50 MB
-const CDN_DIST = `https://cdn.jsdelivr.net/npm/@numero-uno-jpn/rstats@${VERSION.slice(1)}/dist/`;
+const cdnDist = (version) => `https://cdn.jsdelivr.net/npm/@numero-uno-jpn/rstats@${version.slice(1)}/dist/`;
 const LOCAL_DIST = "../dist/";
 
 const params = new URLSearchParams(location.search);
 const source = params.get("src") === "local" ? "local" : "cdn";
-const distUrl = new URL(source === "local" ? LOCAL_DIST : CDN_DIST, location.href).href;
-const libUrl = `${distUrl}rstats.js`;
-/** The mixed-models area (lmer): a separate file, since it is not in dist/rstats.js */
-const mixedUrl = `${distUrl}mixed.js`;
-/** The regression area (polr, rlm, nls): a separate file, since it is not in dist/rstats.js */
-const regressionUrl = `${distUrl}regression.js`;
-/** The multivariate area (manova, lda, cancor): a separate file, since it is not in dist/rstats.js */
-const multivariateUrl = `${distUrl}multivariate.js`;
-/** The time-series area (acf, pacf, ccf, from 1.11.0): a separate file, since it is not in dist/rstats.js */
-const timeseriesUrl = `${distUrl}timeseries.js`;
-/** The smoothing area (loess, smoothSpline, runmed, from 1.30.0): a separate file, since it is not in dist/rstats.js */
-const smoothingUrl = `${distUrl}smoothing.js`;
-/** The causal-inference area (match, balTab, from 1.12.0): a separate file, since it is not in dist/rstats.js */
-const causalUrl = `${distUrl}causal.js`;
-/** The plot-data area (survPlotData, forestPlotData, from 1.21.0): a separate file, since it is not in dist/rstats.js */
-const plotUrl = `${distUrl}plot.js`;
-/** The estimated-marginal-means area (emmeans, contrast, from 1.23.0): a separate file, since it is not in dist/rstats.js */
-const emmeansUrl = `${distUrl}emmeans.js`;
-/** The data-file readers (readCsv, readSav, readXlsx, from 1.36.0): a separate file, since it is not in dist/rstats.js */
-const ioUrl = `${distUrl}io.js`;
+/** The release whose files are loaded: VERSION, or PREVIOUS while VERSION is not on npm */
+let loaded = VERSION;
+let distUrl;
+let libUrl;
+/** The areas that are not in dist/rstats.js, in the order of start(): mixed (lmer), regression (polr, rlm, nls),
+ * multivariate (manova, lda, cancor), timeseries (from 1.11.0), smoothing (from 1.30.0), causal (from 1.12.0), plot
+ * (from 1.21.0), emmeans (from 1.23.0), io (from 1.36.0) */
+let areaUrls;
 /**
  * The random numbers of the per-area bundles (their shared chunks): the areas above have a generator of their own,
  * apart from dist/rstats.js's, so setSeed seeds both (mediate in causal.js draws from the area generator, from 1.16.0)
  */
-const areaRandomUrl = `${distUrl}distributions.js`;
+let areaRandomUrl;
+/** Points the URLs at a release's files (or at the local build) */
+function useRelease(version) {
+  loaded = version;
+  distUrl = new URL(source === "local" ? LOCAL_DIST : cdnDist(version), location.href).href;
+  libUrl = `${distUrl}rstats.js`;
+  areaUrls = ["mixed", "regression", "multivariate", "timeseries", "smoothing", "causal", "plot", "emmeans", "io"].map((a) => `${distUrl}${a}.js`);
+  areaRandomUrl = `${distUrl}distributions.js`;
+}
+useRelease(VERSION);
 
 const ALL_TABS = ["distributions", "descriptive", "files", "special", "random", "tests", "models", "survival", "meta", "multivariate", "timeseries", "smoothing", "causal", "linalg", "numerics", "plots", "compare"];
 /**
@@ -109,6 +112,7 @@ let state = { phase: "loading" };
 function renderStatus() {
   statusEl.dataset.state = state.phase;
   statusEl.dataset.source = source;
+  statusEl.dataset.version = loaded;
   const where = t(source === "local" ? "status.local" : "status.cdn");
   // the local build is for developers serving the repository themselves: offered only on such a host
   const switchLink =
@@ -123,7 +127,8 @@ function renderStatus() {
     setChildren(
       statusEl,
       h("span", { class: "status-dot", "aria-hidden": "true" }),
-      h("span", {}, t("status.loaded", VERSION, where, state.count)),
+      h("span", {}, t("status.loaded", loaded, where, state.count)),
+      loaded !== VERSION ? [" ", h("span", { class: "status-previous", "data-testid": "status-previous", text: t("status.previous", VERSION) })] : null,
       " ",
       h("code", { class: "status-url", text: libUrl }),
       switchLink ? [" · ", switchLink] : null,
@@ -247,41 +252,43 @@ function buildTabs(ctx) {
   });
 }
 
+/**
+ * Imports the library and its areas from the current URLs. mixed, regression and multivariate are in every release
+ * the demo loads; the others are missing from older ones (timeseries before 1.11.0, causal before 1.12.0, plot before
+ * 1.21.0, emmeans before 1.23.0, smoothing before 1.30.0, io before 1.36.0), and the demo then runs without them
+ */
+function loadRelease() {
+  const [mixedUrl, regressionUrl, multivariateUrl, ...optional] = areaUrls;
+  return Promise.all([
+    import(libUrl), import(mixedUrl), import(regressionUrl), import(multivariateUrl),
+    ...optional.map((u) => import(u).catch(() => ({}))),
+    import(areaRandomUrl).catch(() => ({})),
+  ]);
+}
+
 async function start() {
   initLang(storage.get("rstats-demo-lang"), navigator.language);
   applyLang();
-  let lib;
-  let mixed;
-  let regression;
-  let multivariate;
-  let timeseries;
-  let smoothing;
-  let causal;
-  let plot;
-  let emm;
-  let io;
-  let areaRandom;
+  let modules;
   try {
-    [lib, mixed, regression, multivariate, timeseries, smoothing, causal, plot, emm, io, areaRandom] = await Promise.all([
-      import(libUrl), import(mixedUrl), import(regressionUrl), import(multivariateUrl),
-      // a release before 1.11.0 has no timeseries.js: the demo then runs without it
-      import(timeseriesUrl).catch(() => ({})),
-      // and a release before 1.30.0 no smoothing.js
-      import(smoothingUrl).catch(() => ({})),
-      // and a release before 1.12.0 no causal.js
-      import(causalUrl).catch(() => ({})),
-      // and a release before 1.21.0 no plot.js
-      import(plotUrl).catch(() => ({})),
-      // and a release before 1.23.0 no emmeans.js
-      import(emmeansUrl).catch(() => ({})),
-      // and a release before 1.36.0 no io.js
-      import(ioUrl).catch(() => ({})),
-      import(areaRandomUrl).catch(() => ({})),
-    ]);
+    modules = await loadRelease();
   } catch (err) {
-    showLoadError(err);
-    return;
+    // the new release not yet on npm (main is pushed before its approval): the previous release from jsDelivr
+    if (source !== "cdn" || PREVIOUS === VERSION) {
+      showLoadError(err);
+      return;
+    }
+    try {
+      useRelease(PREVIOUS);
+      modules = await loadRelease();
+    } catch {
+      useRelease(VERSION);
+      showLoadError(err);
+      return;
+    }
   }
+  const [lib, mixed, regression, multivariate, timeseries, smoothing, causal, plot, emm, io, areaRandom] = modules;
+  const [mixedUrl, regressionUrl, multivariateUrl, timeseriesUrl, smoothingUrl, causalUrl, plotUrl, emmeansUrl, ioUrl] = areaUrls;
   const mixedNames = new Set(Object.keys(mixed));
   const regressionNames = new Set(Object.keys(regression));
   const multivariateNames = new Set(Object.keys(multivariate));

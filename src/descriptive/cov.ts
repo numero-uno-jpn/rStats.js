@@ -7,6 +7,8 @@
 // `use` follows R: "everything" (a missing value makes the entry NaN), "all.obs" (missing values are an error),
 // "complete.obs" and "na.or.complete" (rows with any missing value are dropped) and "pairwise.complete.obs" (each
 // pair of variables uses the rows where both are present).
+// The function bodies were rewritten in the clean-room rewrite of 2026-12 (experiments/precleanroom-log.md, G3)
+// from R's help, the published definitions, the tests and the outputs of the earlier code, without its bodies.
 
 import { kendall, pearsonDD, type CorMethod } from "../htest/cor.js";
 import type { Sample } from "../htest/types.js";
@@ -43,89 +45,75 @@ export interface CovOptions {
 const METHODS: CorMethod[] = ["pearson", "kendall", "spearman"];
 const USES: CorUse[] = ["all.obs", "complete.obs", "pairwise.complete.obs", "everything", "na.or.complete"];
 
-function match<T extends string>(v: string | undefined, all: readonly T[], dflt: T, what: string): T {
+function match<T extends string>(v: string | undefined, all: readonly T[], dflt: T, what: string): T
+ {
   if (v === undefined) return dflt;
   if ((all as readonly string[]).includes(v)) return v as T;
-  const hit = all.filter((a) => a.startsWith(v));
-  if (v.length === 0 || hit.length !== 1) throw new RangeError(`invalid '${what}' argument`);
-  return hit[0]!;
+  // an unambiguous abbreviation, as R's match.arg
+  const hits = all.filter((a) => a.startsWith(v));
+  if (v !== "" && hits.length === 1) return hits[0]!;
+  throw new RangeError(`invalid '${what}' argument`);
 }
 
 type Input = Sample | readonly (readonly number[])[];
 
-function isMatrix(x: Input): x is readonly (readonly number[])[] {
-  return x.length > 0 && Array.isArray(x[0]);
+function isMatrix(x: Input): x is readonly (readonly number[])[]
+ {
+  return x.length > 0 && typeof x[0] !== "number";
 }
 
 /** Columns of a matrix (array of rows), or the vector as one column */
-function columns(x: Input): number[][] {
+function columns(x: Input): number[][]
+ {
   if (!isMatrix(x)) return [Array.from(x as Sample)];
-  const ncol = x[0]!.length;
-  if (x.some((r) => !Array.isArray(r) || r.length !== ncol)) throw new TypeError("all rows of the matrix must have the same length");
-  return Array.from({ length: ncol }, (_, j) => x.map((r) => r[j]!));
+  const p = x[0]!.length;
+  for (const r of x) if (r.length !== p) throw new TypeError("all rows of the matrix must have the same length");
+  return Array.from({ length: p }, (_, j) => x.map((r) => r[j]!));
 }
 
-function compute(x: Input, y: Input | undefined, options: CovOptions, correlation: boolean): number | number[][] {
+function compute(x: Input, y: Input | undefined, options: CovOptions, correlation: boolean): number | number[][]
+ {
   const method = match(options.method, METHODS, "pearson", "method");
   const use = match(options.use, USES, "everything", "use");
+  if (!correlation && use === "pairwise.complete.obs" && method !== "pearson") throw new RangeError("cannot handle 'pairwise.complete.obs'");
   if (y === undefined && !isMatrix(x)) throw new TypeError("supply both 'x' and 'y' or a matrix-like 'x'");
-  const cx = columns(x);
-  const cy = y === undefined ? cx : columns(y);
-  const n = cx[0]?.length ?? 0;
-  if (cy.some((c) => c.length !== n)) throw new RangeError("incompatible dimensions");
-  const all = [...cx, ...cy];
-  if (use === "all.obs" && all.some((c) => c.some(Number.isNaN))) throw new RangeError("missing observations in cov/cor");
-  if (!correlation && use === "pairwise.complete.obs" && method !== "pearson") {
-    throw new RangeError("cannot handle 'pairwise.complete.obs'");
-  }
-  let keepRows: boolean[] | undefined;
+  const xc = columns(x);
+  const yc = y === undefined ? xc : columns(y);
+  const n = xc[0]!.length;
+  if (yc[0]!.length !== n) throw new RangeError("incompatible dimensions");
+  const all = [...xc, ...(y === undefined ? [] : yc)];
+  const anyMissing = all.some((c) => c.some((v) => Number.isNaN(v)));
+  if (use === "all.obs" && anyMissing) throw new RangeError("missing observations in cov/cor");
+  let rows: number[] | undefined;
   if (use === "complete.obs" || use === "na.or.complete") {
-    keepRows = Array.from({ length: n }, (_, i) => all.every((c) => !Number.isNaN(c[i]!)));
-    if (!keepRows.some(Boolean)) {
-      if (use === "complete.obs") throw new RangeError("no complete element pairs");
-      return y === undefined || isMatrix(x) || isMatrix(y) ? cx.map(() => cy.map(() => NaN)) : NaN;
-    }
+    rows = [];
+    for (let i = 0; i < n; i++) if (all.every((c) => !Number.isNaN(c[i]!))) rows.push(i);
+    if (rows.length === 0 && use === "complete.obs") throw new RangeError("no complete element pairs");
   }
-  const prep = (c: number[]): number[] => {
-    const v = keepRows === undefined ? c : c.filter((_, i) => keepRows![i]);
-    // ranks for Spearman, missing values kept in place (pairwise ranks are taken per pair below)
-    return method === "spearman" && use !== "pairwise.complete.obs" ? rank(v, { naLast: "keep" }) : v;
-  };
-  const px = cx.map(prep);
-  const py = y === undefined ? px : cy.map(prep);
-  const entry = (a: number[], b: number[]): number => {
-    let u = a;
-    let v = b;
+  const pick = (c: readonly number[]): number[] => (rows === undefined ? c.slice() : rows.map((i) => c[i]!));
+  /** The entry of one pair of variables */
+  const entry = (a0: readonly number[], b0: readonly number[]): number => {
+    let a = pick(a0);
+    let b = pick(b0);
     if (use === "pairwise.complete.obs") {
-      const ok = a.map((t, i) => !Number.isNaN(t) && !Number.isNaN(b[i]!));
-      u = a.filter((_, i) => ok[i]);
-      v = b.filter((_, i) => ok[i]);
-      if (method === "spearman") {
-        u = rank(u);
-        v = rank(v);
-      }
-    } else if (u.some(Number.isNaN) || v.some(Number.isNaN)) return NaN;
-    // fewer than 2 observations (for "pairwise.complete.obs", in this pair): NaN, as in R, for every method
-    if (u.length < 2) return NaN;
+      const keep = a.map((v, i) => !Number.isNaN(v) && !Number.isNaN(b[i]!));
+      a = a.filter((_, i) => keep[i]);
+      b = b.filter((_, i) => keep[i]);
+    } else if (a.some((v) => Number.isNaN(v)) || b.some((v) => Number.isNaN(v))) return NaN;
     if (method === "kendall") {
-      if (correlation) return kendall(u, v).tau;
-      return 2 * kendall(u, v).s;
+      if (a.length < 2) return NaN;
+      const k = kendall(a, b);
+      return correlation ? k.tau : 2 * k.s;
     }
-    if (correlation) return pearsonDD(u, v)[0];
-    return covariance(u, v);
+    if (method === "spearman") {
+      a = rank(a);
+      b = rank(b);
+    }
+    if (correlation) return pearsonDD(a, b)[0];
+    return a.length < 2 ? NaN : covariance(a, b);
   };
-  const out = px.map((a) => py.map((b) => entry(a, b)));
-  // the correlation matrix of x alone has 1 on the diagonal (a computed 0.9999999999999998 made 1, as in R) where the
-  // correlation of a column with itself is defined; it stays NaN for a constant column (0/0) and, with "everything", for
-  // a column with a missing value (R puts 1 there too, whatever the column holds). With fewer than 2 observations
-  // used, all is NaN
-  const used = keepRows === undefined ? n : keepRows.filter(Boolean).length;
-  if (correlation && y === undefined && use !== "pairwise.complete.obs" && used >= 2) {
-    out.forEach((r, i) => {
-      if (!Number.isNaN(r[i]!)) r[i] = 1;
-    });
-  }
-  return (y === undefined ? false : !isMatrix(x) && !isMatrix(y)) ? out[0]![0]! : out;
+  if (y !== undefined && !isMatrix(x) && !isMatrix(y)) return entry(xc[0]!, yc[0]!);
+  return xc.map((a) => yc.map((b) => entry(a, b)));
 }
 
 /**
@@ -142,10 +130,11 @@ function compute(x: Input, y: Input | undefined, options: CovOptions, correlatio
  */
 export function cov(x: Sample, y: Sample, options?: CovOptions): number;
 export function cov(x: Sample | readonly (readonly number[])[], y?: Sample | readonly (readonly number[])[], options?: CovOptions): number | number[][];
-export function cov(x: Sample | readonly (readonly number[])[], y?: Sample | readonly (readonly number[])[] | CovOptions, options: CovOptions = {}): number | number[][] {
-  if (isOptionsObject(y)) checkOptions(y, COV_KEYS, "cov"); // generated: option-keys.mjs
-  checkOptions(options, COV_KEYS, "cov"); // generated: option-keys.mjs
-  if (y !== undefined && !Array.isArray(y) && !ArrayBuffer.isView(y)) return compute(x, undefined, y as CovOptions, false);
+export function cov(x: Sample | readonly (readonly number[])[], y?: Sample | readonly (readonly number[])[] | CovOptions, options: CovOptions = {}): number | number[][]
+ {
+   if (isOptionsObject(y)) checkOptions(y, COV_KEYS, "cov"); // generated: option-keys.mjs
+   checkOptions(options, COV_KEYS, "cov"); // generated: option-keys.mjs
+  if (isOptionsObject(y)) return compute(x, undefined, y as CovOptions, false);
   return compute(x, y as Input | undefined, options, false);
 }
 
@@ -164,9 +153,11 @@ export function cov(x: Sample | readonly (readonly number[])[], y?: Sample | rea
  */
 export function cor(x: Sample, y: Sample, options?: CovOptions): number;
 export function cor(x: Sample | readonly (readonly number[])[], y?: Sample | readonly (readonly number[])[], options?: CovOptions): number | number[][];
-export function cor(x: Sample | readonly (readonly number[])[], y?: Sample | readonly (readonly number[])[] | CovOptions, options: CovOptions = {}): number | number[][] {
-  if (isOptionsObject(y)) checkOptions(y, COR_KEYS, "cor"); // generated: option-keys.mjs
-  checkOptions(options, COR_KEYS, "cor"); // generated: option-keys.mjs
-  if (y !== undefined && !Array.isArray(y) && !ArrayBuffer.isView(y)) return compute(x, undefined, y as CovOptions, true);
+export function cor(x: Sample | readonly (readonly number[])[], y?: Sample | readonly (readonly number[])[] | CovOptions, options: CovOptions = {}): number | number[][]
+ {
+   if (isOptionsObject(y)) checkOptions(y, COR_KEYS, "cor"); // generated: option-keys.mjs
+   checkOptions(options, COR_KEYS, "cor"); // generated: option-keys.mjs
+  if (isOptionsObject(y)) return compute(x, undefined, y as CovOptions, true);
   return compute(x, y as Input | undefined, options, true);
 }
+

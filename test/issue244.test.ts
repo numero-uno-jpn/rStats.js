@@ -30,7 +30,7 @@ describe("issue #244", () => {
   it("keeps the values where the products are finite", () => {
     // (these are the values of the closed form before the fix)
     expect(kurt(10, 7, 5)).toBe(-0.22786394557823128);
-    expect(kurt(1e15, 1e6, 40)).toBe(24999999.899995122);
-    expect(kurt(1e6, 1e15, 1e6)).toBe(999.9999910000049);
+    expect(kurt(1e15, 1e6, 40)).toBe(24999999.899995126); // the clean-room rewrite of 2026-12: correctly rounded, against mpmath at 400 digits on the exact doubles (experiments/precleanroom-log.md); 24999999.899995122 before
+    expect(kurt(1e6, 1e15, 1e6)).toBe(999.999991000005); // the clean-room rewrite of 2026-12: correctly rounded, against mpmath at 300 digits on the exact doubles (experiments/precleanroom-log.md); 999.9999910000049 before
   });
 });

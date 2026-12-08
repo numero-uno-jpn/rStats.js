@@ -5,6 +5,11 @@
 // (dlange does the same via dlassq). LAPACK is modified BSD; see THIRD_PARTY_NOTICES.md.
 // Accepted type values follow observed R output (a single character, case-insensitive;
 // "1" is the same as "O", "E" the same as "F").
+//
+// Provenance (audit of 2026-12-08, briefs/precleanroom-audit.ja.md): first written in the preliminary repository
+// rStats.js-dev (2026-10-20 and 21) under its rule of not reading R's source; no ported code. Its lines from
+// 2026-10-24 to 11-09 are fixes from the external reviews and issues (docs/review-logs) and API documentation,
+// made from R's output and the reports, not from R's source.
 
 import { toMat, type Mat, type MatrixInput } from "./matrix.js";
 import { svdValues } from "./svd.js";

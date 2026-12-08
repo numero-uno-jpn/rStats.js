@@ -34,7 +34,9 @@ describe("review 24", () => {
   });
   it("darcsine where pi sqrt(x - a) sqrt(b - x) overflows", () => {
     expect(rel(darcsine(8.5e307, { a: 0, b: 1.7e308 }), 1 / Math.PI / 8.5e307)).toBeLessThan(1e-12); // was 0
-    expect(darcsine(0.25, { a: 0, b: 1 })).toBe(1 / (Math.PI * Math.sqrt(0.25) * Math.sqrt(0.75))); // unchanged
+    // 1 / (pi sqrt(0.25) sqrt(0.75)) = 0.735105193895722733 (mpmath): 0.7351051938957227 correctly rounded since the
+    // clean-room rewrite of 2026-12 (the plain formula's 0.7351051938957228 before)
+    expect(darcsine(0.25, { a: 0, b: 1 })).toBe(0.7351051938957227);
   });
   it("quantiles at the median for an infinite scale are the location", () => {
     expect(qnorm(0.5, { mean: 3, sd: Infinity })).toBe(3); // R 4.5.2: NaN

@@ -3,6 +3,11 @@
 // The building blocks are ports of xsf (Cephes) erf / erfc / ndtri / ndtri_exp
 // (src/special/). Argument handling (NaN, ±Inf, sd <= 0, lowerTail, logP) is matched to
 // R's output (test/fixtures/). R's source code was not consulted.
+//
+// Provenance (audit of 2026-12-08, briefs/precleanroom-audit.ja.md): first written in the preliminary repository
+// rStats.js-dev (2026-10-20 and 21) under its rule of not reading R's source; no ported code. Its lines from
+// 2026-10-24 to 11-09 are fixes from the external reviews and issues (docs/review-logs) and API documentation,
+// made from R's output and the reports, not from R's source.
 
 import { erf, erfcxNonNegative } from "../special/erf.js";
 import { ndtri, ndtriExp } from "../special/ndtri.js";

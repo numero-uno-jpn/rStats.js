@@ -4,6 +4,11 @@
 // exp(-z^2/2) is also computed in double-double (for large |log x|, the rounding of log x becomes an absolute
 // error in z^2/2 and hence a relative error in the density and tail probabilities).
 // Tail probabilities use Φ(-a) = erfcx(a/√2) exp(-a^2/2) / 2 (xsf's erfcx, src/special/erf.ts).
+//
+// Provenance (audit of 2026-12-08, briefs/precleanroom-audit.ja.md): first written in the preliminary repository
+// rStats.js-dev (2026-10-20 and 21) under its rule of not reading R's source; no ported code. Its lines from
+// 2026-10-24 to 11-09 are fixes from the external reviews and issues (docs/review-logs) and API documentation,
+// made from R's output and the reports, not from R's source.
 
 import { vectorize, type Vectorizable, type VectorResult } from "../internal/vectorize.js";
 import { d0, dt0, type DensityOptions, type TailOptions } from "../internal/dpq.js";

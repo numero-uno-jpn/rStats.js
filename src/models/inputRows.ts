@@ -1,5 +1,9 @@
 // The number of input rows a fit was given (before the rows with a missing value were dropped), for the functions that
 // take one value per input row of a fit (vcovCL's cluster). Kept beside the result, not in it.
+//
+// Provenance (audit of 2026-12-08, briefs/precleanroom-audit.ja.md): written for rStats.js, no ported code. Its
+// lines from 2026-10-24 to 11-09 are fixes from the external reviews and issues (docs/review-logs) and API
+// documentation, made from R's output and the reports, not from R's source.
 
 import type { DataFrame } from "./modelFrame.js";
 

@@ -52,11 +52,13 @@ describe("issue #240", () => {
   });
 
   it("keeps the values for shapes up to 100", () => {
+    // references: mpmath at 400 digits from the raw moments (the clean-room rewrite of 2026-12; experiments/
+    // precleanroom-log.md). The values before it were up to 1.8e-14 off (skewness -1.081073759807247).
     expectClose(W(100), {
-      mean: 0.994325851191506, variance: 0.00016030491620026098, sd: 0.012661157774874341, median: 0.9963415791820257,
-      mode: 0.9998995016917583, skewness: -1.081073759807247, kurtosis: 2.1254458865865518,
+      mean: 0.99432585119150604, variance: 0.00016030491620026113, sd: 0.012661157774874347, median: 0.9963415791820257,
+      mode: 0.9998995016917583, skewness: -1.0810737598072663, kurtosis: 2.1254458865865714,
     });
-    expect(rel(W(50).skewness, -1.02485299116763)).toBeLessThan(4e-15);
-    expect(rel(W(3.7, 2.5).kurtosis, -0.2775243017556308)).toBeLessThan(4e-15);
+    expect(rel(W(50).skewness, -1.0248529911676383)).toBeLessThan(4e-15);
+    expect(rel(W(3.7, 2.5).kurtosis, -0.27752430175562979)).toBeLessThan(4e-15);
   });
 });

@@ -17,12 +17,14 @@ describe("issue #386", () => {
   });
 
   it("keeps the values where the powers are in range", () => {
-    // the values before the change
+    // numerical integration: within 1e-15 of mpmath at 400 digits (the clean-room rewrite of 2026-12; before it,
+    // 0.07111942528060262 and -0.7342475021245347, 1e-15 and 2e-16 off)
     const s = distSummary("kumar", { a: 2, b: 3 });
-    expect(s.skewness).toBe(0.07111942528060262);
-    expect(s.kurtosis).toBe(-0.7342475021245347);
+    expect(Math.abs(s.skewness - 0.071119425280601616)).toBeLessThan(1e-15);
+    expect(Math.abs(s.kurtosis - -0.73424750212453487)).toBeLessThan(1e-15);
     const t = distSummary("kumar", { a: 1e-5, b: 1 });
-    expect(t.skewness).toBe(298.13916712638473);
-    expect(t.kurtosis).toBe(99996.41668173634);
+    // Kumaraswamy(a, 1) is Beta(a, 1): its closed forms, the clean-room rewrite of 2026-12: correctly rounded, against mpmath at 400 digits on the exact doubles (experiments/precleanroom-log.md) (298.13916712638473 and 99996.41668173634 before)
+    expect(t.skewness).toBe(298.1391671263855);
+    expect(t.kurtosis).toBe(99996.4166817361);
   });
 });

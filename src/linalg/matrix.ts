@@ -3,6 +3,11 @@
 // Matrices in the public API are arrays of rows (number[][], as in chisqTest; rows may also be Float64Array).
 // Internally, computation uses column-major Float64Array as in LAPACK (most traversals run along contiguous columns).
 // An array of rows cannot express the column count of a 0-row matrix, so a 0-row matrix is treated as 0x0.
+//
+// Provenance (audit of 2026-12-08, briefs/precleanroom-audit.ja.md): first written in the preliminary repository
+// rStats.js-dev (2026-10-20 and 21) under its rule of not reading R's source; no ported code. Its lines from
+// 2026-10-24 to 11-09 are fixes from the external reviews and issues (docs/review-logs) and API documentation,
+// made from R's output and the reports, not from R's source.
 
 /**
  * A matrix given as an array of rows. Each row may be a plain array or a `Float64Array`;

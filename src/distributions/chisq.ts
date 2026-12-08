@@ -1,6 +1,11 @@
 // χ² distribution dchisq / pchisq / qchisq, computed as the gamma distribution with shape = df/2, scale = 2.
 // Passing ncp gives the noncentral χ² (src/distributions/nchisq.ts). As in R, when ncp is omitted the
 // central distribution is used.
+//
+// Provenance (audit of 2026-12-08, briefs/precleanroom-audit.ja.md): first written in the preliminary repository
+// rStats.js-dev (2026-10-20 and 21) under its rule of not reading R's source; no ported code. Its lines from
+// 2026-10-24 to 11-09 are fixes from the external reviews and issues (docs/review-logs) and API documentation,
+// made from R's output and the reports, not from R's source.
 
 import { vectorize, type Vectorizable, type VectorResult } from "../internal/vectorize.js";
 import type { DensityOptions, TailOptions } from "../internal/dpq.js";

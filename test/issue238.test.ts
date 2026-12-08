@@ -39,7 +39,7 @@ describe("issue #238", () => {
     expect(distSummary("invgamma", { alpha: 10, beta: 1e300 })).toEqual({
       mean: 1.1111111111111112e299,
       variance: Infinity,
-      sd: 3.9283710065919305e298,
+      sd: 3.928371006591931e298, // the clean-room rewrite of 2026-12: correctly rounded, against mpmath at 400 digits on the exact doubles (experiments/precleanroom-log.md); 3.9283710065919305e298 before
       median: 1.0342636429439868e299,
       mode: 9.090909090909092e298,
       skewness: 1.6162440712835373,

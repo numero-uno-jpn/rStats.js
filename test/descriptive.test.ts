@@ -162,6 +162,15 @@ const known: Record<string, (a: A, expected: number, actual: number) => string |
   kurtosis: (a) => largeMean(a) ?? overflow(1e75)(a) ?? underflow(1e-150)(a),
   // the variance of data around 1e200 overflows in R (sd Inf); the CV has no units, rStats.js scales first
   cv: (a) => largeMean(a) ?? overflow(1e150)(a) ?? underflow(1e-150)(a),
+  // exp(mean(log x)) in R carries the rounding of each log (|log x| near 690 for 1e300 or 1e-300, 1e-13 of it);
+  // rStats.js sums the logs in double-double: 1e300 for c(1e300, 1e300), R 9.999999999999763e+299 (the clean-room
+  // rewrite of 2026-12, experiments/precleanroom-log.md G3)
+  geometricMean: (a, e, v) => {
+    const xs = x(a).filter((t) => t > 0);
+    return xs.some((t) => Math.abs(Math.log(t)) > 300) && Math.abs(v - e) <= 1e-12 * Math.abs(e)
+      ? "R's logs of values far from 1 round to 1e-13 relative; rStats.js sums them in double-double"
+      : undefined;
+  },
   table: naAndNaN,
   unique: naAndNaN,
 };

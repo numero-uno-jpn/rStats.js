@@ -9,6 +9,11 @@
 //      D(a, B) = (B - 1/2) log1p(a/B) + a log(B + a) - a + [stirlerr(B + a) - stirlerr(B)]
 //    and compute the stirlerr difference with expm1 from the differences of the Stirling series terms,
 //    B^-k ((1 + a/B)^-k - 1)
+//
+// Provenance (audit of 2026-12-08, briefs/precleanroom-audit.ja.md): first written in the preliminary repository
+// rStats.js-dev (2026-10-20 and 21) under its rule of not reading R's source; no ported code. Its lines from
+// 2026-10-24 to 11-09 are fixes from the external reviews and issues (docs/review-logs) and API documentation,
+// made from R's output and the reports, not from R's source.
 
 import { ddAdd, ddLog, ddMulNum, twoSum, type DD } from "./dd.js";
 

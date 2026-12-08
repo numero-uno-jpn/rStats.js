@@ -1,5 +1,40 @@
 # 引継ぎ: rStats.js (外部レビュー対応 2026-10-30〜11-04、1.0.0 への準備 11-04〜)
 
+## クリーンルーム前のコードの棚卸し (完了) と /format (完成、未公開) (2026-12-08、セッション 64)
+
+### 棚卸し: 完了 (作業ブランチ `dev/audit-precleanroom`、手元だけ、最新 4b28f69b)
+- 記録 `experiments/precleanroom-log.md` (1〜12 節)、台帳 `briefs/precleanroom-audit.ja.md` (`node scripts/precleanroom-audit.mjs`)。
+- ①〜④ は機械の確認と記録で閉じた (10cadf5f、④ の 49 ファイルに出所の注記)。
+- ⑤ (session_01SEuAxZnCvKsqSE7TDvmstX のコード):
+  - G1 distSummary・G2 標準の R の外の分布と乱数 (私、triangular は独立のエージェント)・G3 記述統計・G4 線形代数 (独立のエージェント)
+    をクリーンルームで書き直して確定。全体の試験 11,200 件 緑。
+  - **G5〜G9 は書き直さず記録で閉じた (ユーザーの決定)**: 「本当に必要な部分だけ。そもそもクリーンルームは破っていない」。残る
+    53 ファイルはどれも冒頭に出典 (論文・教科書・パブリックドメインや BSD の移植元) と「移植したコードはない」を書いている
+    (記録 12 節に表)。G5 の未完成の書き直しは捨てた (写しは $TMPDIR/pcr/g5wip2)。
+- エージェントが「前から知っていた」と申告した R の 5 つの決まりは、ヘルプと R (Docker) の観測で確かめた (記録 11 節)。
+  quantile と FD は書き直しで R から外れていたので、R の観測を仕様に直した (9b)。**教訓: 古いコードとだけでなく R そのものとも照合する。**
+- ptriang の TSDoc の例は正しく丸めた 0.6666666666666666 に直した (ユーザー承認、90b20fab。訳は古くならない)。
+- CONTRIBUTING (英日) のクリーンルームの段落に棚卸しの 1 文。
+- 手元のブランチ dev/precleanroom-g3 (取り込み済み) は未削除 (消す前にユーザーに確認)。
+- **1.38.1 の準備済み (ユーザーの決定「それで進めて」、2026-12-08)**: 棚卸し + デモのフォールバック (demo/app.js の
+  PREVIOUS、状態の行の注、ブラウザの試験 new404)。版の番号・CHANGELOG・D1394 (geometricMean)・サイズの表 (8e3e50ea)。
+  全体の試験 11,200・ブラウザ 1528/1528・Linux Node 22 (書き直した分野 31 ファイル) 緑。**次は main への squash → push →
+  CI → タグ → npm の承認 (ユーザー)**。公開のたびに demo/app.js の PREVIOUS も VERSION と一緒に上げる。
+
+### /format: 完成、未公開 (作業ブランチ `dev/format`、作業ツリー `~/.claude/jobs/e76da9c2/tmp/wt-format`、main 94c27d4b から、最新 3d3bbaf4)
+- ユーザーの方針: R と同じ出力でなく「R の print と同じように手軽」、多言語。結果に目印は付けず形で見分ける。
+- `format`・`print`・`toBlocks`・`localeJa`。汎用の規則 (名前の配列・並んだ列・base.suffix・表) と族の並べ方 (htest・検出力・
+  lm/glm・lmer/glmer・coxph・survfit・survdiff・rma・emmeans・arima・prcomp)。辞書 en・ja。手引き 12 章 (英日)。
+  docs/ja/api/output.json の訳は私が書いた (ユーザーの指示)。
+- 試験: test/format.test.ts (スナップショット)、test/formatAll.test.ts (全例の 1586 値を 4 通り、手法名の訳の網羅)、test/guide12.test.ts。
+  全体の試験・Linux Node 22・ブラウザ (1526/1526) 緑。
+- **公開はユーザーの決定で「棚卸しの版を公開した、その次の版」。** CHANGELOG は Unreleased。dev/format は棚卸しの版の公開後に
+  main に合わせ直す。dev/print-htest (R と 1 行ずつ照合する以前の案) は使っていない。
+
+### 次のセッション
+1. 棚卸しの版の公開 (版の番号とデモのフォールバックを一緒にするかをユーザーに聞く)。
+2. その次の版で /format を公開。
+
 ## 1.38.0 を公開した (2026-12-08、セッション 63)
 
 - ユーザーの承認。Issue #589 (記録して閉じた)。main d4db370d (作業ブランチのツリー、commit-tree)、CI 緑 (一度で)、タグ v1.38.0、

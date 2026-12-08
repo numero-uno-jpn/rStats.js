@@ -677,6 +677,7 @@
       "axes": [],
       "axesEdited": true,
       "groups": [["logP","lowerTail"]],
+      "groupsEdited": true,
       "factors": {
         "lowerTail": {"levels":[{"level":"default","absent":true},{"level":"true","eq":[true]},{"level":"false","eq":[false]}]},
         "logP": {"levels":[{"level":"default","absent":true},{"level":"true","eq":[true]},{"level":"false","eq":[false]}]}
@@ -686,6 +687,7 @@
       "axes": [],
       "axesEdited": true,
       "groups": [["logP","lowerTail"]],
+      "groupsEdited": true,
       "factors": {
         "lowerTail": {"levels":[{"level":"default","absent":true},{"level":"true","eq":[true]},{"level":"false","eq":[false]}]},
         "logP": {"levels":[{"level":"default","absent":true},{"level":"true","eq":[true]},{"level":"false","eq":[false]}]}

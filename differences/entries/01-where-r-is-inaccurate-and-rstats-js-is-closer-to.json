@@ -4374,6 +4374,59 @@
       ]
     },
     {
+      "id": "D1394",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Where R is inaccurate and rStats.js is closer to the truth",
+          "Sums"
+        ],
+        "ja": [
+          "R が不正確で、rStats.js のほうが真値に近い場合",
+          "和"
+        ]
+      },
+      "version": "1.38.1",
+      "text": {
+        "en": "- **`geometricMean`** (R's `exp(mean(log(x)))`, 1.38.1): the logarithms and their mean are rounded before `exp`,\n  which turns a rounding of the mean into a relative error up to its size times the logarithm: R gives\n  9.999999999999763e+299 for `c(1e300, 1e300)`, 2.4e-14 below the exact 1e300. rStats.js rounds once and returns\n  1e300 (the clean-room rewrite of the descriptive statistics, experiments/precleanroom-log.md 9).",
+        "ja": "- **`geometricMean`** (R の `exp(mean(log(x)))`、1.38.1): 対数とその平均を丸めてから `exp` を取るので、平均の丸めが対数の\n  大きさを掛けた相対誤差になります。R は `c(1e300, 1e300)` に 9.999999999999763e+299 を返し、正しい 1e300 より 2.4e-14 小さく\n  なります。rStats.js は丸めを 1 回にして 1e300 を返します (記述統計のクリーンルームでの書き直し、experiments/precleanroom-log.md 9)。"
+      },
+      "functions": [
+        "geometricMean",
+        "geometricMean"
+      ],
+      "rFunctions": [
+        "c",
+        "exp"
+      ],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-inaccurate",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/precleanroom-log.md"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-08"
+      },
+      "notes": "",
+      "tags": [
+        "area:descriptive-statistics",
+        "pkg:base-r",
+        "topic:overflow"
+      ]
+    },
+    {
       "id": "D0973",
       "kind": "item",
       "section": {

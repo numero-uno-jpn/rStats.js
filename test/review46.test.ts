@@ -29,7 +29,9 @@ describe("review 46", () => {
     // limit is a guard, test/helpers/timing.ts)
     expectWithin(1000, () => {
       expect(distSummary("nbinom", { size: 3, prob: 4e-201 }).mode).toBe(5e200);
-      expect(distSummary("nbinom", { size: 3, prob: 1e-17 }).mode).toBe(2e17);
+      // floor(2 (1 - p) / p) = 199999999999999983 for the double p = 1e-17, rounded to 1.9999999999999997e17 (the
+      // clean-room rewrite of 2026-12; 2e17 before)
+      expect(distSummary("nbinom", { size: 3, prob: 1e-17 }).mode).toBe(1.9999999999999997e17);
       expect(distSummary("nbinom", { size: 1e300, mu: 1e300 }).mode).toBe(1e300);
     }, "nbinom mode");
     // below 2^53 the exact search: floor(2 (1 - 1e-15) / 1e-15) = 1999999999999998 is not the mode, 1999999999999997 is

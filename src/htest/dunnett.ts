@@ -14,6 +14,10 @@
 // times du is, with a = df / 2 and Stirling's error term stirlerr (Loader 2000),
 //   2 sqrt(a / (2 pi)) exp(-stirlerr(a) - a (expm1(2 v) - 2 v)) dv,
 // which keeps its relative accuracy for large df.
+//
+// Provenance (audit of 2026-12-08, briefs/precleanroom-audit.ja.md): written for rStats.js, no ported code. Its
+// lines from 2026-10-24 to 11-09 are fixes from the external reviews and issues (docs/review-logs) and API
+// documentation, made from R's output and the reports, not from R's source.
 
 import { dqagie } from "../integrate/quadpack.js";
 import { pnorm1 } from "../distributions/normal.js";

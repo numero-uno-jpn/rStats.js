@@ -7,6 +7,34 @@ While the version is 0.x, a minor release (0.y.0) may contain breaking changes;
 they are listed under **Breaking** for each release. From 1.0.0 the project follows
 [Semantic Versioning](https://semver.org/).
 
+## 1.38.1 - 2026-12-08
+
+The inventory of the code written before the clean room of 2026-11-09 (the user's decisions of 2026-12-08), and the
+demo's fallback to the previous release.
+
+### Changed
+
+- The code that one early session wrote without separating the reading of R's source from the writing was rewritten
+  in the clean room where it followed R's own conventions, and checked bit for bit against the old results and
+  against high-precision references (experiments/precleanroom-log.md): `distSummary`; the distributions outside base
+  R (`*kumar`, `*invgamma`, `*laplace`, `*pareto`, `*triang`, `*arcsine` and their generators); the descriptive
+  statistics (`sum` to `diff`, the moments, `table`, `cut`, `cov` and `cor`, `pretty`, `hist`, `ecdf`, `quantile`,
+  `IQR`, `fivenum`, `mad`, `rank`); `lu`, `prcomp` and the matrix operations. Every other file of that period names
+  its published source and is recorded with it.
+- Values that change: most of them are now correctly rounded where they were within a few ulp (`distSummary`'s
+  closed forms, the d/p/q functions of the six distributions, `weightedMean`, `skewness`, `kurtosis`,
+  `geometricMean`; D1394), and some extreme cases that were wrong are right (`distSummary` of pareto(a = 1e300),
+  hyper(1, 1e300, k), beta(1e-300, 1e300); the old `weightedMean` was off by up to 4.8e-15 relative). The random
+  streams are unchanged.
+- As R: the error of `cbind` and `rbind` names the right argument ("(see arg 2)"), `outer` with `"^"` gives 1 for
+  `1^Inf` and `1^NaN`, `seq` longer than 2^31 says "'by' argument is much too small", and `prcomp` of a matrix
+  without rows or columns throws "a dimension is zero" (it threw a TypeError).
+
+### Added
+
+- The demo loads the previous release from jsDelivr while a new release is not yet on npm (main is published to Pages
+  before the approval), and says so in its status line.
+
 ## 1.38.0 - 2026-12-08
 
 Classification and clustering in `/multivariate` (Issue #589; the user's decisions of 2026-12-08).

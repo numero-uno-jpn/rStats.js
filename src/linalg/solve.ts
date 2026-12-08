@@ -10,6 +10,11 @@
 // - For a non-square matrix, rcond estimates from the upper triangle of R of the QR decomposition (transposed first if wide)
 // - Triangular solves use plain substitution rather than dlatrs (which rescales to avoid overflow),
 //   so values may differ from R for matrices on the verge of overflow
+//
+// Provenance (audit of 2026-12-08, briefs/precleanroom-audit.ja.md): first written in the preliminary repository
+// rStats.js-dev (2026-10-20 and 21) under its rule of not reading R's source; no ported code. Its lines from
+// 2026-10-24 to 11-09 are fixes from the external reviews and issues (docs/review-logs) and API documentation,
+// made from R's output and the reports, not from R's source.
 
 import { decompositionExponent, fromMat, isMatrixInput, newMat, requireSquare, toMat, toMatOrColumn, transpose, type Mat, type MatrixInput, type VectorOrMatrix } from "./matrix.js";
 import { ldexp } from "../internal/summary.js";
