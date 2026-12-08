@@ -39,6 +39,9 @@ function messages(blocks: readonly Block[]): Set<string> {
 }
 
 describe("format on the values of the doc examples", () => {
+  it("the examples run (test/docExamples.test.ts checks their values)", () => {
+    expect(all.filter((f) => f.errors.length > 0).map((f) => `${f.name}: ${f.errors[0]!.slice(0, 200)}`)).toEqual([]);
+  });
   for (const { name, values } of all) {
     if (values.length === 0) continue;
     it(name, () => {

@@ -52,8 +52,8 @@ function statements(code: string): string[] {
   return out;
 }
 
-/** The values of the statements of one example block (those before an error, if one is thrown) */
-export function blockValues(block: string): unknown[] {
+/** The values of the statements of one example block (those before an error, if one is thrown, and the error) */
+export function blockValues(block: string): { values: unknown[]; error?: string } {
   const out: unknown[] = [];
   let js = "";
   for (const s of statements(block)) {
@@ -63,16 +63,28 @@ export function blockValues(block: string): unknown[] {
     else js += `__v((${s}));\n`;
   }
   try {
-    const code = transformSync(js, { loader: "ts" }).code;
-    (new Function(...names, "__v", `{\n${code}\n}`) as (...a: unknown[]) => void)(...values, (v: unknown) => out.push(v));
-  } catch {
+    // (plain JavaScript runs as it is; only TypeScript goes through esbuild, whose service stops under the x86_64
+    // emulation of scripts/linux-test.sh)
+    let fn: (...a: unknown[]) => void;
+    try {
+      fn = new Function(...names, "__v", `{\n${js}\n}`) as typeof fn;
+    } catch (err) {
+      if (!(err instanceof SyntaxError)) throw err;
+      fn = new Function(...names, "__v", `{\n${transformSync(js, { loader: "ts" }).code}\n}`) as typeof fn;
+    }
+    fn(...values, (v: unknown) => out.push(v));
+  } catch (err) {
     // (an example that throws keeps the values before the error)
+    return { values: out, error: String(err) };
   }
-  return out;
+  return { values: out };
 }
 
-/** Every exported function with the values of its examples */
-export function exampleValues(): { name: string; values: unknown[] }[] {
+/** Every exported function with the values of its examples (and the errors of the blocks that threw) */
+export function exampleValues(): { name: string; blocks: number; values: unknown[]; errors: string[] }[] {
   const root = fileURLToPath(new URL("../..", import.meta.url));
-  return collectFunctions(root).map((f) => ({ name: f.name, values: f.comments.flatMap(exampleBlocks).flatMap(blockValues) }));
+  return collectFunctions(root).map((f) => {
+    const runs = f.comments.flatMap(exampleBlocks).map(blockValues);
+    return { name: f.name, blocks: runs.length, values: runs.flatMap((r) => r.values), errors: runs.flatMap((r) => (r.error !== undefined ? [r.error] : [])) };
+  });
 }
