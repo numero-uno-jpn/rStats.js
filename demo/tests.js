@@ -7,6 +7,8 @@ import {
   parseNumbers, parseOptional, rMat, rNum, rStr, rVec, segmented, select, setChildren, table, textArea, textInput,
 } from "./util.js";
 import { exampleSection } from "./examples.js";
+import { describeValue } from "./inputStats.js";
+import { inputsView } from "./inputSummary.js";
 
 // ---------- R-style number formatting (format() with a number of significant digits) ----------
 
@@ -115,11 +117,15 @@ function readConf(input) {
   return parseNumber(input.value);
 }
 
-/** Form + result card for one test. build(ctx, ui) returns { form children, compute() -> { result, dataName, js, r } }. */
+/**
+ * Form + result card for one test. build(ctx, ui) returns { form children, compute() -> { result, dataName, js, r,
+ * inputs } }; inputs ([{ name, value, kind }]) are summarised under the result ("Input data", demo/inputSummary.js).
+ */
 function testSection(ctx, id, titleText, build) {
   const err = errorBox(`${id}-error`);
   const printed = h("pre", { class: "htest", "data-testid": `${id}-print`, tabindex: "0" });
   const extra = h("div", { class: "output" });
+  const inputsHost = h("div");
   const jsonHost = h("div");
   const code = codePanel(`${id}-code`);
   const run = debounce(update, 150);
@@ -129,10 +135,12 @@ function testSection(ctx, id, titleText, build) {
     spec.sync?.();
     err.clear();
     try {
-      const { result, dataName, js, r, extraEl, noPrint } = spec.compute();
+      const { result, dataName, js, r, extraEl, noPrint, inputs } = spec.compute();
       printed.hidden = Boolean(noPrint);
       printed.textContent = noPrint ? "" : printHtest(result, dataName);
       setChildren(extra, extraEl ?? null);
+      const described = (inputs ?? []).map((i) => ({ name: i.name, desc: describeValue(i.value, i.kind) })).filter((i) => i.desc);
+      setChildren(inputsHost, inputsView(described, `${id}-inputs`));
       setChildren(jsonHost, jsonDetails(result, `${id}-json`));
       jsonHost.querySelector("details").open = true;
       code.set(r, js);
@@ -140,6 +148,7 @@ function testSection(ctx, id, titleText, build) {
       err.show(e);
       printed.textContent = "";
       setChildren(extra);
+      setChildren(inputsHost);
       setChildren(jsonHost);
     }
   }
@@ -157,7 +166,7 @@ function testSection(ctx, id, titleText, build) {
     "div",
     { class: "workbench" },
     form,
-    h("div", { class: "card result-card" }, h("h3", { class: "sub-heading", i18n: "results" }), extra, printed, jsonHost, code.el),
+    h("div", { class: "card result-card" }, h("h3", { class: "sub-heading", i18n: "results" }), extra, printed, inputsHost, jsonHost, code.el),
   );
   update();
   return { el, update };
@@ -219,6 +228,7 @@ function tTestSection(ctx) {
         return {
           result,
           dataName: ys ? "x and y" : "x",
+          inputs: [{ name: "x", value: xs, kind: "vector" }, ys && { name: "y", value: ys, kind: "vector" }].filter(Boolean),
           js: `${ctx.importLine(["tTest"])}\n${dx.js}\n${dy ? `${dy.js}\n` : ""}tTest(${args("x", ys && "y", jsObj(jsO))});`,
           r: `${dx.r}\n${dy ? `${dy.r}\n` : ""}t.test(${args("x", ys && "y", ...rO)})`,
         };
@@ -266,6 +276,7 @@ function chisqSection(ctx) {
           return {
             result,
             dataName: "x",
+            inputs: [{ name: "x", value: x, kind: "matrix" }],
             js: `${ctx.importLine(["chisqTest"])}\nconst x = ${jsMat(x)};\nchisqTest(${args("x", correct.input.checked ? "" : "{ correct: false }")});`,
             r: `x <- ${rMat(x)}\nchisq.test(${args("x", correct.input.checked ? "" : "correct = FALSE")})`,
           };
@@ -278,6 +289,7 @@ function chisqSection(ctx) {
         return {
           result,
           dataName: "x",
+          inputs: [{ name: "x", value: x, kind: "vector" }],
           js: `${ctx.importLine(["chisqTest"])}\nconst x = ${jsArr(x)};\nchisqTest(${args("x", jsO)});`,
           r: `x <- ${rVec(x)}\nchisq.test(${args("x", pr && `p = ${rVec(pr)}`, rescale.input.checked && "rescale.p = TRUE")})`,
         };
@@ -322,6 +334,7 @@ function fisherSection(ctx) {
         return {
           result,
           dataName: "x",
+          inputs: [{ name: "x", value: x, kind: "matrix" }],
           js: `${ctx.importLine(["fisherTest"])}\nconst x = ${jsMat(x)};\nfisherTest(${args("x", jsObj(jsO))});`,
           r: `x <- ${rMat(x)}\nfisher.test(${args("x", ...rO)})`,
         };
@@ -390,6 +403,7 @@ function wilcoxSection(ctx) {
         return {
           result,
           dataName: ys ? "x and y" : "x",
+          inputs: [{ name: "x", value: xs, kind: "vector" }, ys && { name: "y", value: ys, kind: "vector" }].filter(Boolean),
           js: `${ctx.importLine(["wilcoxTest"])}\n${dx.js}\n${dy ? `${dy.js}\n` : ""}wilcoxTest(${args("x", ys && "y", jsObj(jsO))});`,
           r: `${dx.r}\n${dy ? `${dy.r}\n` : ""}wilcox.test(${args("x", ys && "y", ...rO)})`,
         };
@@ -446,6 +460,7 @@ function corSection(ctx) {
         return {
           result,
           dataName: "x and y",
+          inputs: [{ name: "x", value: xs, kind: "vector" }, { name: "y", value: ys, kind: "vector" }],
           extraEl: h("p", { class: "mono", "data-testid": "cor-value" }, `${corJs} = `, h("strong", { text: fmt(r) })),
           js: `${ctx.importLine(["cor", "corTest"])}\n${dx.js}\n${dy.js}\n${corJs};\ncorTest(${args("x", "y", jsObj(jsO))});`,
           r: `${dx.r}\n${dy.r}\nprint(${corR}, digits = 17)\ncor.test(${args("x", "y", ...rO)})`,
@@ -527,11 +542,13 @@ function pairwiseTable(r) {
  */
 const MORE = [
   { id: "binomTest", inputs: ["counts"], counts: [["x", "7"], ["n", "20"], ["p", "0.3"]],
+    dataName: (d) => `${rNum(d.x)} and ${rNum(d.n)}`,
     run: (l, d) => l.binomTest(d.x, d.n, { p: d.p }), code: (d) => ({ js: `binomTest(${d.x}, ${d.n}, { p: ${jsNum(d.p)} })`, r: `binom.test(${d.x}, ${d.n}, p = ${rNum(d.p)})` }) },
   { id: "poissonTest", inputs: ["counts"], counts: [["x", "10"], ["T", "2"], ["r", "3"]],
+    dataName: (d) => `${rNum(d.x)} time base: ${rNum(d.T)}`,
     run: (l, d) => l.poissonTest(d.x, { T: d.T, r: d.r }), code: (d) => ({ js: `poissonTest(${d.x}, { T: ${jsNum(d.T)}, r: ${jsNum(d.r)} })`, r: `poisson.test(${d.x}, ${rNum(d.T)}, r = ${rNum(d.r)})` }) },
   { id: "propTest", inputs: ["x", "y"], labels: ["x", "n"], x: "83, 90, 129, 70", y: "86, 93, 136, 82",
-    run: (l, d) => l.propTest(d.x, d.y), code: () => ({ js: "propTest(x, n)", r: "prop.test(x, n)" }), names: ["x", "n"] },
+    dataName: () => "x out of n", run: (l, d) => l.propTest(d.x, d.y), code: () => ({ js: "propTest(x, n)", r: "prop.test(x, n)" }), names: ["x", "n"] },
   { id: "mcnemarTest", inputs: ["matrix"], matrix: "794 86\n150 570", run: (l, d) => l.mcnemarTest(d.m), code: () => ({ js: "mcnemarTest(m)", r: "mcnemar.test(m)" }) },
   { id: "varTest", inputs: ["x", "y"], run: (l, d) => l.varTest(d.x, d.y), code: () => same2("varTest(x, y)", "var.test(x, y)") },
   { id: "moodTest", inputs: ["x", "y"], run: (l, d) => l.moodTest(d.x, d.y), code: () => same2("moodTest(x, y)", "mood.test(x, y)") },
@@ -546,7 +563,7 @@ const MORE = [
   { id: "onewayTest", inputs: ["groups"], long: true, run: (l, d) => l.onewayTest(d.g), code: () => same2("onewayTest(groups)", "oneway.test(x ~ g)") },
   { id: "friedmanTest", inputs: ["blocks"], run: (l, d) => l.friedmanTest(d.m), code: () => same2("friedmanTest(m)", "friedman.test(m)") },
   { id: "quadeTest", inputs: ["blocks"], run: (l, d) => l.quadeTest(d.m), code: () => same2("quadeTest(m)", "quade.test(m)") },
-  { id: "mantelhaenTest", inputs: ["strata"], run: (l, d) => l.mantelhaenTest(d.k), code: (d) => ({ js: "mantelhaenTest(strata)", r: `mantelhaen.test(${rStrata(d.k)})` }) },
+  { id: "mantelhaenTest", inputs: ["strata"], run: (l, d) => l.mantelhaenTest(d.k), code: () => same2("mantelhaenTest(strata)", "mantelhaen.test(strata)") },
   { id: "pairwiseTTest", inputs: ["groups"], long: true, noPrint: true, run: (l, d) => l.pairwiseTTest(d.g.flat(), labelsOf(d.g)), code: () => same2("pairwiseTTest(x, g)", "pairwise.t.test(x, g)"), view: pairwiseTable },
   { id: "pairwiseWilcoxTest", inputs: ["groups"], long: true, noPrint: true, run: (l, d) => l.pairwiseWilcoxTest(d.g.flat(), labelsOf(d.g)), code: () => same2("pairwiseWilcoxTest(x, g)", "pairwise.wilcox.test(x, g)"), view: pairwiseTable },
   { id: "pairwisePropTest", inputs: ["x", "y"], labels: ["x", "n"], x: "83, 90, 129, 70", y: "86, 93, 136, 82", noPrint: true,
@@ -565,6 +582,18 @@ const MORE = [
     ) },
 ];
 const same2 = (js, r) => ({ js, r });
+
+/**
+ * The "data:" line of R's print for the form's R code: the names of its arguments as R deparses them (spec.dataName
+ * where R writes something else, such as binom.test's "7 and 20")
+ */
+function rDataName(spec, d, nx, ny) {
+  if (spec.dataName) return spec.dataName(d);
+  if (spec.inputs.includes("groups")) return spec.long ? "x and g" : "groups";
+  if (spec.inputs.includes("matrix") || spec.inputs.includes("blocks")) return "m";
+  if (spec.inputs.includes("strata")) return "strata";
+  return [nx, ny].filter((n, i) => spec.inputs.includes(i ? "y" : "x")).join(" and ");
+}
 const labelsOf = (g) => g.flatMap((s, i) => s.map(() => i + 1));
 
 /**
@@ -639,13 +668,20 @@ export function moreSection(ctx, kind, title) {
         if (spec.inputs.includes("groups")) d.g = parseGroups(groups.value), decl.push(spec.long ? longDecl(d.g) : groupsDecl(d.g));
         if (spec.inputs.includes("matrix")) d.m = parseMatrix(matrix.value), decl.push({ js: `const m = ${jsMat(d.m)};`, r: `m <- ${rMat(d.m)}` });
         if (spec.inputs.includes("blocks")) d.m = parseMatrix(blocks.value), decl.push({ js: `const m = ${jsMat(d.m)};`, r: `m <- ${rMat(d.m)}` });
-        if (spec.inputs.includes("strata")) d.k = parseStrata(strata.value), decl.push({ js: `const strata = [${d.k.map(jsMat).join(", ")}];`, r: "" });
+        if (spec.inputs.includes("strata")) d.k = parseStrata(strata.value), decl.push({ js: `const strata = [${d.k.map(jsMat).join(", ")}];`, r: `strata <- ${rStrata(d.k)}` });
         (spec.counts ?? []).forEach(([name], i) => (d[name] = parseNumber(countInputs[i].value)));
         const result = spec.run(ctx.lib, d);
         const c = spec.code(d);
         return {
           result,
-          dataName: [nx, ny].filter((n, i) => spec.inputs.includes(i ? "y" : "x")).join(" and ") || "data",
+          dataName: rDataName(spec, d, nx, ny),
+          inputs: [
+            spec.inputs.includes("x") && { name: nx, value: d.x, kind: "vector" },
+            spec.inputs.includes("y") && { name: ny, value: d.y, kind: "vector" },
+            spec.inputs.includes("groups") && { name: "groups", value: d.g, kind: "groups" },
+            (spec.inputs.includes("matrix") || spec.inputs.includes("blocks")) && { name: "m", value: d.m, kind: "matrix" },
+            spec.inputs.includes("strata") && { name: "strata", value: d.k, kind: "array3" },
+          ].filter(Boolean),
           noPrint: spec.noPrint,
           extraEl: spec.view?.(result),
           js: `${ctx.importLine([spec.id])}\n${decl.map((v) => v.js).filter(Boolean).join("\n")}${decl.length ? "\n" : ""}${c.js};`,

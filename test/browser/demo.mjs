@@ -367,6 +367,14 @@ async function runMore(page, kind, panel, expected) {
     const tables = await page.$$(`${tid(panel)} [data-testid^="more-"] tbody tr`);
     check(`${m}: result`, printed.includes("data:") || tables.length > 0, printed.slice(0, 60));
     check(`${m}: code`, ((await page.textContent(`${tid(`${key}-code-js`)} code`)) ?? "").includes(`${m}(`));
+    // R's "data:" line names the R code's arguments (not a placeholder), and the data are summarised under the result
+    check(`${m}: data line`, !printed.includes("data:  data\n"), printed.slice(0, 80));
+    const inputs = (await page.$$(tid(`${key}-inputs`))).length;
+    check(`${m}: input data`, inputs === (["binomTest", "poissonTest"].includes(m) ? 0 : 1));
+    if (m === "kruskalTest") {
+      const summary = await page.textContent(tid(`${key}-inputs`));
+      check("kruskalTest: data:  groups, and the groups summarised", printed.includes("data:  groups\n") && /groups: \d+ groups, n = /.test(summary) && summary.includes("group 1: n = "), `${printed}\n${summary}`);
+    }
   }
   return more.length;
 }
@@ -436,10 +444,15 @@ async function testRunModal(page) {
 
   // a model: the coefficient table
   await runCode('lm("y ~ x", { x: [1, 2, 3, 4, 5, 6], y: [2.1, 3.9, 6.2, 7.8, 10.1, 12.2] });');
-  check("run: lm's Readable tab has its coefficients", (await page.textContent(tid("run-readable"))).includes("(Intercept)"));
+  const lmReadable = await page.textContent(tid("run-readable"));
+  check("run: lm's Readable tab has its coefficients and its data frame", lmReadable.includes("(Intercept)") && lmReadable.includes("argument 2: 6 rows × 2 columns") && lmReadable.includes("x: n = 6, mean 3.5"), lmReadable);
   await page.click(tid("run-tab-summary"));
   const coef = await page.$$eval(`${tid("run-coef")} tbody tr`, (rows) => rows.map((r) => r.textContent));
   check("run: lm gives a coefficient table", coef.length === 2 && coef[0].includes("(Intercept)"), coef.join(" | "));
+  // several calls: each result in order, and a callback's calls are not recorded
+  await runCode("const a = tTest([1, 2, 3, 4], [2, 4, 6, 9]);\nconst b = wilcoxTest([1, 2, 3, 4], [2, 4, 6, 9]);\nintegrate((x) => dnorm(x), -1, 1);\n[a.pValue, b.pValue];");
+  const names = await page.$$eval('[data-testid="run-readable-item"] h4', (els) => els.map((e) => e.textContent));
+  check("run: the results of several calls, in order", names.join() === "tTest,wilcoxTest,integrate", names.join());
 
   // numbers and matrices as tables, special values and typed arrays in the JSON tree
   await runCode("[[1, 2, 3], [4, 5, 6]];");
@@ -492,7 +505,11 @@ async function testRunModal(page) {
   await page.click(tid("tab-tests"));
   await page.locator('[data-testid="panel-tests"] [data-testid="example-card"] .run-btn').first().click();
   await done();
-  check("run: an example card's code runs", (await page.$$(tid("run-error"))).length === 0 && (await page.$$(tid("run-summary"))).length === 1);
+  // its code returns two numbers; the Readable tab shows the tTest it called, with the data given to it
+  const cardReadable = (await page.textContent(tid("run-readable"))) ?? "";
+  check("run: an example card's code runs, its call's result on the Readable tab with the input data", (await page.$$(tid("run-error"))).length === 0 && cardReadable.includes("Welch Two Sample t-test") && cardReadable.includes("argument 1: n = 8, mean 5.612"), cardReadable);
+  await page.click(tid("run-tab-summary"));
+  check("run: and its value on the Summary tab", (await page.$$(tid("run-summary"))).length === 1);
   await page.setViewportSize({ width: 360, height: 700 });
   await page.waitForTimeout(100);
   const fits = await page.evaluate(() => {
@@ -511,7 +528,7 @@ async function testRunModal(page) {
   check("run: format's example first on the tests tab", (await page.$eval('[data-testid="panel-tests"] [data-testid="example-card"]', (c) => c.dataset.id)) === "format-print");
   await runCode("tTest([5.1, 4.9, 6.2, 5.8], [4.1, 4.5, 5.0, 4.8]);");
   const ja = await page.textContent(tid("run-readable"));
-  check("run: the Readable tab in Japanese", (await page.textContent(tid("run-tab-readable"))) === "読みやすい表示" && ja.includes("Welch の 2 標本 t 検定") && ja.includes("p 値"), ja);
+  check("run: the Readable tab in Japanese", (await page.textContent(tid("run-tab-readable"))) === "読みやすい表示" && ja.includes("Welch の 2 標本 t 検定") && ja.includes("p 値") && ja.includes("1 番目の引数: n = 4, 平均"), ja);
   await page.keyboard.press("Escape");
   await page.click(tid("lang-toggle"));
   await noErrors(page, "run");

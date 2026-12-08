@@ -20,6 +20,12 @@
   demo/exampleEval.js の readableText・demo/runModal.js)、(b) format の例を検定タブの先頭に。ブラウザ試験 1533/1533、demo.test 緑
   (src は不変なので全体の試験は流していない)。CHANGELOG の Unreleased に 1 行。**ユーザーの指示で Actions を走らせずに公開**:
   main のコミットに [skip ci] (CI と Pages の push の起動を止める)、Pages だけ workflow_dispatch で 1 回。
+- **その続き (ユーザーの指示)**: (1) 検定タブの R 風の表示 (demo/tests.js の printHtest) の data の行が群・行列・層で仮の
+  「data」だった → フォームの R のコードの引数の名前 (groups・m・strata・x and g、binom の「7 and 20」など。mantelhaen の R のコードは
+  strata <- array(...) に)。(2) フォームの結果の下に「入力データ」の要約 (demo/inputStats.js が数える、demo/inputSummary.js が
+  画面の言語の文に)。(3) [実行] で rStats.js の関数の外側の呼び出しを Proxy で記録し (demo/exampleEval.js)、返した結果ごとに
+  format の出力と引数のデータの要約を読みやすい表示のタブに (8 件まで)。ブラウザ試験 1582/1582、demo.test 緑。同じく [skip ci] と
+  Pages の手動で公開。
 - 手元のブランチ dev/format・dev/print-htest・dev/audit-precleanroom と作業ツリー wt-format は未削除 (消す前にユーザーに確認)。
 - 次の版は未定 (ROADMAP の候補: glm.nb・nlme・boot・mgcv。表示の R との照合は保留の計画のまま)。
 - **この shell の既定の node は v18 (/usr/local/bin)**。`export PATH=~/.local/share/fnm/node-versions/v24.19.0/installation/bin:$PATH`。

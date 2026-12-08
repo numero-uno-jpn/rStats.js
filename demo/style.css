@@ -706,6 +706,7 @@ thead th {
 
 .htest,
 .json,
+.input-summary-lines,
 .code-block pre {
   margin: 0;
   padding: 12px 14px;
@@ -717,8 +718,26 @@ thead th {
   line-height: 1.5;
   tab-size: 8;
 }
-.htest {
+.htest,
+.input-summary-lines {
   white-space: pre;
+}
+/* the "Input data" lines under a result (demo/inputSummary.js) */
+.input-summary {
+  margin-top: 10px;
+}
+.input-summary-title {
+  display: block;
+  margin-bottom: 4px;
+  font-size: 0.95rem;
+}
+/* the [Run] modal's Readable tab: one section per result */
+.run-readable-item + .run-readable-item {
+  margin-top: 18px;
+}
+.run-readable-name {
+  margin: 0 0 6px;
+  font-size: 1rem;
 }
 .json {
   max-height: 340px;
