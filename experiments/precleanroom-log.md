@@ -160,3 +160,48 @@
   1 回の丸めに。NaN の決まり (引かずに NaN と、R と同じだけ引いてから NaN) は古い出力と既存の試験 (issue 92・428) から。
   乱数列は全件で古いのと同じ (引いた後の runif が一致)。値の違いは書き直した分位点と rtriang の丸めだけ (相対 3.3e-14 以下)。
   既存の試験 103 件 緑 (R の乱数との照合を含む)。G2 を確定として記録し直した (990341c6)。
+
+## 9. G3: 記述統計 (2026-12-08、独立の実装者)
+
+- 古い結果 16355 件 (db90f691): sum・prod・mean (trim)・weightedMean・variance・sd・median・range・cum*・diff・skewness・
+  kurtosis・geometricMean・modes・meanAD・cv・scale・tabulate・table・unique・cut・findInterval・cov・cor・pretty・hist・ecdf・
+  quantile (9 型)・IQR・fivenum・mad・rank を、37 本の設計したベクトル (空・長さ 1・-0・NaN・±Inf・溢れ・非正規化数・打ち消し・
+  同順位・長いもの) と選択肢の格子で。v28 の Scott・FD の hist は (外れ値で数百万の区間になるので) 外した。
+- 読み方: 書き直す前に、マスクした表示 (precleanroom-mask.mjs) と古い結果 (黒箱) だけ。誤りの文言も古い結果から取った。
+  複数行の返り値の型 (modes・scale・table) は、tsc で一時に出した宣言ファイル (.d.ts、本体なし) の該当の宣言だけを見た。
+- **事故 (小)**: pretty の黒箱の探り (下) で、古い pretty が投げた RangeError のスタックトレースに古い hist.ts の 1 行
+  (`throw new RangeError("invalid 'min.n' argument");`、72 行目) が出た。文言は黒箱の結果で既に分かっていたもので、式ではない。
+  以後の探りは try/catch でメッセージだけを出した。
+- basic: 総和と積は倍精度二重 (積は指数を別に、丸めは最後の 1 回を BigInt で厳密に)。違い 30 か所はすべて weightedMean で、
+  新しい値はどれも正しく丸めた値 (厳密な有理数の参照値、precleanroom_g3.py)。古い値は相対 4.8e-15 まで外れていた
+  (例: weightedMean([0.1, 0.2, 0.3], [1, 1, 1]) は古い 0.19999999999999998、正しくは 0.2)。外れ: (1) mean の trim の検査を
+  先にして、空 (naRm の後) の NaN が誤りになった → 古い順 (空なら NaN、次に trim) に。(2) 0 の加重平均の符号 → 0 / sum(w)。
+- moments: 中心の和を倍精度二重で、歪度・尖度の比も倍精度二重で 1 回の丸め。違い 109 か所 (skewness 47・kurtosis 47・
+  geometricMean 15) は mpmath (120 桁、厳密な有理の積率から) で、正しく丸めた値 101・古いより悪くない 8。外れ: (1) 最初の
+  double の版は古いより 1 ulp 悪い所が 78 → 倍精度二重に。(2) 非正規化数のデータで cv の平均が桁を失った → 2 の冪で位取り
+  してから。(3) meanAD と scale で x - 中心が溢れた → 半分の座標で (古いのと同じ値)。
+- table・cov・quantile・rank: 古いのとビットで同じ。quantile は R の位置の作り方 (1 + (n - 1) p の整数部と端数) と
+  (1 - h) a + h b の形でないとビットが合わなかった (最初の a + h (b - a) は 600 か所違った)。型 4〜9 の端数の切り捨ては
+  相対の 4 eps (絶対では 37 個の型 8 で 1 か所外れた)。等しい隣は低い方 (-0 と 0 の符号)。findInterval の allInside と
+  rightmostClosed の順、空の vec は黒箱から。
+- hist・pretty・ecdf: 古いのとビットで同じ。pretty の単位の選び方 (2 は 2b - c < h (c - b)、5 は 5b - c < f (c - 2b)、
+  10 は 10b - c < h (c - 5b)) と、小さな幅の判定 (幅 < 3 |x|max (1 + w) max(1, n) eps、w は h5 >= 1.5h + 0.5 なら 1/(1 + h)、
+  でなければ 1.5/(1 + h5))、定数の時の 9 + m/10、min.n の足し方、0 から 1e-14 区間以内の点を 0 にすること、細胞の下限
+  2^-1042 は、?pretty の説明を式にしたものを古い pretty (黒箱) の設計した入力 (c の格子、偏りの値を変えて、境目を二分) で
+  確かめて決めた。hist の includeLowest は与えた区切りにだけ効く (データから作った区切りは常に端を閉じる) のも黒箱から。
+  外れ: (1) 範囲が溢れる時の単位が Infinity になり無限ループ → 細胞を最大の double で止める。(2) 非正規化数の範囲で
+  単位 0 の無限ループ → 下限。(3) 空のデータの Scott・FD は空の結果 (誤りではない)。
+- 判定: 違い 139 か所 (weightedMean 30・skewness 47・kurtosis 47・geometricMean 15)、参照値で正しく丸めた値 131・古いより
+  悪くない 8。それ以外の関数は古いのとビットで同じ。
+- 全体の試験 (書き直しの後、この作業ツリーで): 11228 件のうち 19 件 赤 → 直した (時系列): (1) cov の kendall・spearman と
+  pairwise は R の誤り "cannot handle 'pairwise.complete.obs'" (格子が method と use の組を一部しか持っていなかった)。
+  (2) tabulate の nbins は先に 0 の方へ切り捨て (-0.5 は 0)。(3) table の useNA の検査 (issue18)。(4) hist の区切りの数の
+  検査は有限の検査より先 (issue229)。(5) quantile の probs は 100 eps 以内なら端に (issue257)。(6) 二分探索の中点を
+  `>> 1` で書いた (issue332・333・340 が原文を検査) → Math.floor。(7) scale の不揃いな行の TypeError (issue38)。
+  (8) pretty の min.n の足し方: データの端が 0 ちょうどなら 0 の先へは足さない ([0, 3] の 8 区間は 0..4、[-3, 0] は -4..0、
+  [0.5, 3] は -0.5..3.5、[1, 10] の 3 区間は -5..10。古い pretty を黒箱に設計した入力で確かめた)。n = -0.2 は切り捨てて 0。
+  (9) hist の区間の数は 1e6 まで (古いのと同じ、警告なし)。(10) quantile の型 1〜3 の端数の判定は絶対の 4 eps
+  (classIntervals の fuzz で R と 1 か所違った。型 4〜9 は相対のまま)。(11) geometricMean は R の exp(mean(log x)) より
+  正確 (c(1e300, 1e300) で 1e300、R は 9.999999999999763e+299、相対 2.4e-14) → descriptive.test.ts の既知の違いに足した
+  (差異の DB への登録はまだ)。(12) fuzzCoverage: cut と hist の枝の組を手で保つ (groupsEdited)。
+- G3 を確定として記録し直した。
