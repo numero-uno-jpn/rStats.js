@@ -1,0 +1,321 @@
+import { columnTable, isBoolArray, isMatrix, isNumArray, isObj, isPName, isScalar, isStrArray, namedMatrix, namesByLength, NAME_ARRAYS, sameArray, scalarText } from "./shape.js";
+/** Names of properties that only label others (shown through them) */
+const LABEL_KEYS = new Set([...NAME_ARRAYS, "statisticName", "parameterName", "nullValueName", "colNames", "columnNames"]);
+/** Pairs that hold the same scalar under two names (the second is not shown when it equals the first) */
+const ALIASES = { stdError: "stdErr", stdErr: "stdError", PVAL: "pValue", STATISTIC: "statistic", nObs: "nobs", AIC: "aic", BIC: "bic", logLik: "loglik" };
+/** Lists of sentences shown as lists */
+const LIST_KEYS = new Set(["warnings", "messages", "notes"]);
+/** Vectors shown on one line up to this length; tables up to `MAX_ROWS` rows (more with `full`) */
+const SHORT = 10;
+const MAX_ROWS = 20;
+/** The blocks of the properties of `x` not in `used` */
+export function generic(x, used, ctx, g) {
+    const { o } = ctx;
+    const fields = [];
+    const tables = [];
+    const lists = [];
+    const hidden = [];
+    const shownScalars = new Map();
+    const shownArrays = [];
+    const done = new Set(used);
+    const names = namesByLength(x);
+    const showAll = o.full;
+    const room = (n) => showAll || n <= MAX_ROWS;
+    // Lists of sentences (warnings, messages, notes)
+    for (const k of LIST_KEYS) {
+        if (done.has(k))
+            continue;
+        const v = x[k];
+        done.add(k);
+        if (Array.isArray(v)) {
+            const items = v.filter((w) => typeof w === "string" && w !== "");
+            if (items.length > 0)
+                lists.push({ type: "list", title: { label: k }, items });
+        }
+        else if (typeof v === "string" && v !== "")
+            lists.push({ type: "list", title: { label: k }, items: [v] });
+    }
+    const skip = (k, v) => done.has(k) || v === undefined || v === null || typeof v === "function" || LABEL_KEYS.has(k) && isStrArray(v);
+    const restricted = (k) => g.only !== undefined && !showAll && !g.only.has(k);
+    // Parallel columns: vectors of one length make one table (with the names of that length, or three or more vectors)
+    const byLength = new Map();
+    for (const [k, v] of Object.entries(x)) {
+        if (skip(k, v) || restricted(k))
+            continue;
+        if ((isNumArray(v) && !isMatrix(v)) || isStrArray(v) || isBoolArray(v)) {
+            const n = v.length;
+            if (n >= 2)
+                byLength.set(n, [...(byLength.get(n) ?? []), k]);
+        }
+    }
+    for (const [n, keys0] of byLength) {
+        const nm = names.get(n);
+        // the same values under two names (se and stdError) once
+        const keys = [];
+        for (const k of keys0) {
+            const v = x[k];
+            if (isNumArray(v) && keys.some((j) => isNumArray(x[j]) && sameArray(x[j], v))) {
+                done.add(k);
+                continue;
+            }
+            keys.push(k);
+        }
+        const numeric = keys.filter((k) => isNumArray(x[k]));
+        if (numeric.length === 0 || (nm === undefined && numeric.length < 3))
+            continue;
+        for (const k of keys)
+            done.add(k);
+        if (g.depth > 0 && !showAll) {
+            hidden.push(...keys);
+            continue;
+        }
+        if (!room(n) || (g.brief && nm === undefined && !showAll)) {
+            hidden.push(...keys);
+            continue;
+        }
+        tables.push(columnsBlock(x, keys, n, nm?.names, ctx));
+    }
+    for (const [k, v0] of Object.entries(x)) {
+        if (skip(k, v0))
+            continue;
+        done.add(k);
+        if (restricted(k)) {
+            hidden.push(k);
+            continue;
+        }
+        try {
+            const v = v0 instanceof Map ? Object.fromEntries(v0) : v0 instanceof Set ? Array.from(v0) : v0;
+            // scalars
+            if (isScalar(v) || typeof v === "bigint") {
+                const alias = ALIASES[k];
+                if (alias !== undefined && shownScalars.has(alias) && shownScalars.get(alias) === v)
+                    continue;
+                if (g.brief && g.depth === 0 && typeof v === "string" && v.length > 80)
+                    continue;
+                fields.push({ label: { label: k }, value: typeof v === "string" ? { term: v } : scalarText(v, ctx) });
+                shownScalars.set(k, v);
+                continue;
+            }
+            if (Array.isArray(v) && v.length === 0)
+                continue;
+            // matrices, with the names of their sizes
+            if (isMatrix(v)) {
+                const r = v.length;
+                const c = v[0].length;
+                if ((room(r) && c <= 12 && !g.brief) || showAll) {
+                    const rn = explicitNames(x, "rowNames", r) ?? names.get(r)?.names;
+                    const cn = explicitNames(x, "colNames", c) ?? (r === c ? rn : undefined) ?? names.get(c)?.names;
+                    tables.push(matrixBlock(v, rn, cn, ctx, k));
+                }
+                else
+                    hidden.push(k);
+                continue;
+            }
+            // vectors not in a table of parallel columns
+            if (isNumArray(v)) {
+                if (shownArrays.some((a) => sameArray(a, v)))
+                    continue;
+                shownArrays.push(v);
+                if ((v.length <= SHORT && !(g.brief && v.length > 4)) || showAll)
+                    fields.push({ label: { label: k }, value: Array.from(v, ctx.num).join(", ") });
+                else
+                    hidden.push(k);
+                continue;
+            }
+            if (Array.isArray(v) && v.every((y) => y === null || isScalar(y))) {
+                if (v.length <= SHORT || showAll)
+                    fields.push({ label: { label: k }, value: { join: v.map((y) => scalarText(y, ctx)), sep: ", " } });
+                else
+                    hidden.push(k);
+                continue;
+            }
+            // arrays of row objects
+            if (Array.isArray(v) && v.every(isObj)) {
+                if (room(v.length) && (!g.brief || v.length <= 6 || showAll) && (g.depth === 0 || showAll))
+                    tables.push(rowsBlock(v, ctx, k));
+                else
+                    hidden.push(k);
+                continue;
+            }
+            if (isObj(v)) {
+                if (ctx.seen.has(v)) {
+                    fields.push({ label: { label: k }, value: "<circular>" });
+                    continue;
+                }
+                const t = objectTable(v, ctx, k);
+                if (t !== undefined) {
+                    if ((room(t.cells.length) && (!g.brief || t.cells.length <= 8) && (g.depth === 0 || showAll)) || showAll)
+                        tables.push(t);
+                    else
+                        hidden.push(k);
+                    continue;
+                }
+                const scalarsOnly = Object.values(v).every((y) => y === null || y === undefined || isScalar(y));
+                const flat = Object.values(v).every((y) => y === null || y === undefined || isScalar(y) || isNumArray(y) || isStrArray(y));
+                if ((scalarsOnly && Object.keys(v).length <= 12) || (showAll && g.depth < 3) || (!g.brief && g.depth < 1 && flat && Object.keys(v).length <= 12)) {
+                    ctx.seen.add(v);
+                    const sub = generic(v, new Set(), ctx, { brief: g.brief, depth: g.depth + 1 });
+                    ctx.seen.delete(v);
+                    if (sub.length > 0) {
+                        const first = sub[0];
+                        if (first.type === "fields" && first.title === undefined)
+                            tables.push({ ...first, title: { label: k } }, ...sub.slice(1));
+                        else
+                            tables.push({ type: "fields", title: { label: k }, rows: [] }, ...sub);
+                    }
+                }
+                else
+                    hidden.push(k);
+                continue;
+            }
+            hidden.push(k);
+        }
+        catch {
+            hidden.push(k);
+        }
+    }
+    // Suffix groups: scalar fields named "base.suffix" sharing bases make tables (rows by suffix)
+    const blocks = [];
+    const rest = suffixTables(fields, x, ctx, blocks);
+    if (rest.length > 0)
+        blocks.unshift({ type: "fields", rows: rest });
+    blocks.push(...tables, ...lists);
+    if (hidden.length > 0 && g.depth === 0)
+        blocks.push({ type: "note", text: { msg: "notShown", params: { names: hidden.join(", ") } } });
+    return blocks;
+}
+/** Names given explicitly for a matrix's rows or columns (rowNames, colNames), when their length fits */
+function explicitNames(x, key, n) {
+    const v = x[key];
+    return isStrArray(v) && v.length === n ? v : undefined;
+}
+function cell(v, ctx, p) {
+    if (typeof v === "number")
+        return p && !Number.isNaN(v) ? ctx.pval(v) : ctx.num(v);
+    return scalarText(v, ctx);
+}
+/** A table of parallel columns */
+export function columnsBlock(x, keys, n, rowNames, ctx, title) {
+    const cols = keys.map((k) => ({ k, v: x[k], p: isPName(k) }));
+    return {
+        type: "table",
+        ...(title !== undefined && { title }),
+        columns: keys.map((k) => ({ label: k })),
+        rowNames: rowNames ?? Array.from({ length: n }, (_, i) => String(i + 1)),
+        cells: Array.from({ length: n }, (_, i) => cols.map((c) => cell(c.v[i], ctx, c.p))),
+    };
+}
+export function matrixBlock(v, rowNames, colNames, ctx, title) {
+    const c = v[0].length;
+    const p = title !== undefined && isPName(title);
+    return {
+        type: "table",
+        ...(title !== undefined && { title: { label: title } }),
+        columns: colNames !== undefined ? colNames.map((s) => s) : Array.from({ length: c }, (_, j) => `[,${j + 1}]`),
+        rowNames: rowNames !== undefined ? [...rowNames] : v.map((_, i) => `[${i + 1},]`),
+        // (a matrix of p-values leaves the cells not computed blank, as R's pairwise tests print "-")
+        cells: v.map((r) => Array.from(r, (y) => (p && Number.isNaN(y) ? "-" : p ? ctx.pval(y) : ctx.num(y)))),
+    };
+}
+/** A table from an object: an analysis-of-variance table, a named matrix, or a table given by columns */
+export function objectTable(v, ctx, title) {
+    const t = title !== undefined ? { label: title } : undefined;
+    if (isStrArray(v.colNames) && isMatrix(v.table)) {
+        const rows = v.table;
+        const rn = isStrArray(v.rowNames) ? v.rowNames : undefined;
+        // (the rows are the table's rows, or its columns when the names say so)
+        const byRow = rows[0].length === v.colNames.length;
+        const cells = byRow ? rows.map((r) => Array.from(r)) : Array.from({ length: rows[0].length }, (_, i) => rows.map((r) => r[i]));
+        const ps = v.colNames.map(isPName);
+        return {
+            type: "table",
+            ...(t !== undefined && { title: t }),
+            columns: v.colNames.map((c) => ({ label: c })),
+            ...(rn !== undefined && rn.length === cells.length && { rowNames: rn }),
+            cells: cells.map((r) => r.map((y, j) => (Number.isNaN(y) ? "" : ps[j] ? ctx.pval(y) : ctx.num(y)))),
+        };
+    }
+    const m = namedMatrix(v);
+    if (m !== undefined)
+        return { ...matrixBlock(m.rows, m.rowNames, m.colNames, ctx), ...(t !== undefined && { title: t }) };
+    const cols = columnTable(v);
+    if (cols !== undefined && cols.keys.some((k) => isNumArray(v[k]) || isStrArray(v[k]))) {
+        const names = namesByLength(v).get(cols.n);
+        const keys = names !== undefined ? cols.keys.filter((k) => k !== names.key) : cols.keys;
+        if (keys.length === 0)
+            return undefined;
+        return columnsBlock(v, keys, cols.n, names?.names, ctx, t);
+    }
+    return undefined;
+}
+/** A table from an array of row objects (the union of their keys; nested values shortly) */
+export function rowsBlock(rows, ctx, title) {
+    const keys = [];
+    for (const r of rows)
+        for (const k of Object.keys(r))
+            if (!keys.includes(k) && typeof r[k] !== "function")
+                keys.push(k);
+    const ps = keys.map(isPName);
+    return {
+        type: "table",
+        ...(title !== undefined && { title: { label: title } }),
+        columns: keys.map((k) => ({ label: k })),
+        cells: rows.map((r) => keys.map((k, j) => (r[k] === undefined ? "" : cell(r[k], ctx, ps[j])))),
+    };
+}
+/**
+ * Scalars named "base.suffix" (meta's TE.common, lower.random, pval.Q) grouped by suffix: suffixes sharing two or more
+ * bases make one table (a plain scalar named as the suffix, as tau2 beside lower.tau2, is its estimate). Returns the
+ * fields left.
+ */
+function suffixTables(fields, x, ctx, out) {
+    const re = /^([A-Za-z][A-Za-z0-9]*)\.([A-Za-z][A-Za-z0-9]*)$/;
+    const bySuffix = new Map();
+    for (const f of fields) {
+        const k = typeof f.label === "object" && "label" in f.label ? f.label.label : undefined;
+        const m = k !== undefined && typeof x[k] === "number" ? re.exec(k) : null;
+        if (m === null)
+            continue;
+        const s = bySuffix.get(m[2]) ?? new Map();
+        s.set(m[1], k);
+        bySuffix.set(m[2], s);
+    }
+    // clusters of suffixes that share at least two bases
+    const suffixes = [...bySuffix.keys()];
+    const clusters = [];
+    for (const s of suffixes) {
+        const bases = new Set(bySuffix.get(s).keys());
+        const own = typeof x[s] === "number";
+        const c = clusters.find((cl) => (typeof x[cl[0]] === "number") === own && cl.some((t) => [...bySuffix.get(t).keys()].filter((b) => bases.has(b)).length >= 2));
+        if (c !== undefined)
+            c.push(s);
+        else
+            clusters.push([s]);
+    }
+    const taken = new Set();
+    for (const cl of clusters) {
+        if (cl.length < 2)
+            continue;
+        const withValue = cl.some((s) => typeof x[s] === "number");
+        const bases = withValue ? ["estimate"] : [];
+        for (const s of cl)
+            for (const b of bySuffix.get(s).keys())
+                if (!bases.includes(b))
+                    bases.push(b);
+        const cells = cl.map((s) => bases.map((b) => {
+            if (b === "estimate" && withValue) {
+                if (typeof x[s] !== "number")
+                    return "";
+                taken.add(s);
+                return ctx.num(x[s]);
+            }
+            const k = bySuffix.get(s).get(b);
+            if (k === undefined)
+                return "";
+            taken.add(k);
+            return cell(x[k], ctx, isPName(b));
+        }));
+        out.push({ type: "table", columns: bases.map((b) => ({ label: b })), rowNames: cl.map((s) => ({ label: s })), cells });
+    }
+    return fields.filter((f) => !(typeof f.label === "object" && "label" in f.label && taken.has(f.label.label)));
+}
