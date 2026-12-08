@@ -413,6 +413,24 @@ function g3(): PrecleanroomCase[] {
   add("tabulate nbins", () => [0, -1, NaN, Infinity, 1e10].map((n) => outcome(() => tabulate([1, 2], n))));
   add("pretty minN>n", () => pretty([0, 1], { n: 2, minN: 3 }));
   add("pretty tiny range", () => [[1, 1 + 1e-15], [1e300, 1e300], [0, 0], [-1e-300, 1e-300], [1e308, -1e308], [-5e-324, 5e-324], [123456789, 123456789.000001]].map((x) => outcome(() => pretty(x))));
+  // quantile at the positions k / n (np an integer up to rounding) and k / 101, and hist with FD where the IQR is 0
+  // (more extreme quantiles, then Scott): the designs of the comparison with R of 2026-12-08 (log section 9)
+  for (const n of [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 17, 30, 101]) {
+    const x = Array.from({ length: n }, (_, i) => Math.round(10 * Math.sin(i * 2.3 + n)) / 10);
+    const probs = [...Array.from({ length: n + 1 }, (_, k) => k / n), ...Array.from({ length: 102 }, (_, k) => k / 101)];
+    for (let type = 1; type <= 9; type++) add(`quantileR n${n} type${type}`, () => quantile(x, probs, { type }));
+  }
+  for (const tail of [0, 2, 4, 8, 16, 32, 64, 128, 256, 600]) {
+    for (const n of [40, 200, 1100]) {
+      const x = new Array<number>(n).fill(5);
+      if (tail > 0 && 2 * tail < n) for (let i = 0; i < tail; i++) {
+        x[i] = 1;
+        x[n - 1 - i] = 9;
+      }
+      x[Math.floor(n / 2) - 1] = 5.3;
+      add(`histFD tail${tail} n${n}`, () => hist(x, { breaks: "FD" }).breaks);
+    }
+  }
   add("hist small", () => [[1, 2, 2, 3, 3, 3, 4], [1, 1, 1], [0], [1e308, -1e308], [1e-300, 2e-300]].map((x) => outcome(() => hist(x))));
   return out;
 }

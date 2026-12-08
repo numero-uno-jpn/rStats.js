@@ -223,18 +223,20 @@ function classCount(xs: readonly number[], rule: string): number
   const { groups, k } = scaleToUnit([xs]);
   const s = groups[0]!;
   let w: number;
+  const scott = (): number => 3.5 * sd(s) * n ** (-1 / 3);
   if (rule === "scott") {
-    w = 3.5 * sd(s) * n ** (-1 / 3);
+    w = scott();
   } else {
-    // Freedman and Diaconis: the IQR of the data rounded to 5 digits; where it is 0, symmetric quantiles further out
-    // (1/8, 1/16, ... down to 1/512); where all are 0, 1 class
+    // Freedman and Diaconis (?nclass.FD): the IQR of the data rounded to 5 significant digits; where it is 0, the
+    // symmetric quantiles further out (1/8, 1/16, ... down to 1/512), their difference taken over the IQR's span of
+    // probability (0.5 / (1 - 2 al), checked against R's outputs); where all are 0, Scott's choice
     const r = s.map((v) => round5(ldexp(round5(ldexp(v, k)), -k)));
     let iqr = IQR(r);
     for (let al = 1 / 8; iqr === 0 && al >= 1 / 512; al /= 2) {
       const q = quantile(r, [al, 1 - al]);
-      iqr = (q[1]! - q[0]!) / (1 - 2 * al);
+      iqr = ((q[1]! - q[0]!) * 0.5) / (1 - 2 * al);
     }
-    w = 2 * iqr * n ** (-1 / 3);
+    w = iqr === 0 ? scott() : 2 * iqr * n ** (-1 / 3);
   }
   if (!(w > 0)) return 1;
   const range = ldexp(hi, -k) - ldexp(lo, -k);

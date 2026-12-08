@@ -59,30 +59,32 @@ function quantileOfSorted(s: readonly number[], p: number, type: number): number
     if (a === b) return a;
     return between(a, b, g);
   }
-  let gamma: number;
-  if (type <= 3) {
-    // Hyndman and Fan's discontinuous types: j = floor(n p + m), g its fractional part
-    const np = type === 3 ? n * p - 0.5 : n * p;
-    j = Math.floor(np + FUZZ);
-    g = np - j;
-    if (Math.abs(g) < FUZZ) g = 0;
-    if (type === 1) gamma = g > 0 ? 1 : 0;
-    else if (type === 2) gamma = g > 0 ? 1 : 0.5;
-    else gamma = g === 0 && j % 2 === 0 ? 0 : 1;
-  } else {
+  // ?quantile: j = floor(np + m) and g = np + m - j with m of the type (0, 0, -1/2; 0, 1/2, p, -, (p + 1)/3,
+  // p/4 + 3/8; 1-based), j protected by the fuzz 4 eps (relative here: R's outputs take n p = 28.999999999999996 for
+  // p = 29/101 as 29); a g below 4 eps in size, or below 0, counts as 0
+  // (for the continuous types np + m formed as Hyndman and Fan's a + p (n + 1 - a - b), whose rounding R's outputs
+  // show)
+  let nppm: number;
+  if (type <= 3) nppm = type === 3 ? n * p - 0.5 : n * p;
+  else {
     const [a, b] = CONTINUOUS[type]!;
-    const pos = a + p * (n + 1 - a - b);
-    j = Math.floor(pos * (1 + FUZZ));
-    g = pos - j;
-    if (Math.abs(g) < FUZZ * pos) g = 0;
-    gamma = g;
+    nppm = a + p * (n + 1 - a - b);
   }
+  j = Math.floor(nppm + FUZZ * Math.max(1, Math.abs(nppm)));
+  g = nppm - j;
+  if (Math.abs(g) < FUZZ) g = 0;
+  let gamma: number;
+  if (type === 1) gamma = g > 0 ? 1 : 0;
+  else if (type === 2) gamma = g > 0 ? 1 : 0.5;
+  else if (type === 3) gamma = g <= 0 && j % 2 === 0 ? 0 : 1;
+  else gamma = g > 0 ? g : 0;
   // (1 - gamma) X(j) + gamma X(j + 1), 1-based, with X(0) = X(1) and X(n + 1) = X(n)
   const lo = s[Math.min(Math.max(j, 1), n) - 1]!;
   const hi = s[Math.min(Math.max(j + 1, 1), n) - 1]!;
   if (gamma === 0) return lo;
   if (gamma === 1) return hi;
-  if (lo === hi) return lo;
+  // (equal neighbours: the upper one, which gives the sign of a zero as R does more often)
+  if (lo === hi) return hi;
   return between(lo, hi, gamma);
 }
 
