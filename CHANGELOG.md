@@ -7,7 +7,9 @@ While the version is 0.x, a minor release (0.y.0) may contain breaking changes;
 they are listed under **Breaking** for each release. From 1.0.0 the project follows
 [Semantic Versioning](https://semver.org/).
 
-## Unreleased (1.37.1)
+## 1.37.1 - 2026-12-08
+
+Issue #588.
 
 ### Changed
 
