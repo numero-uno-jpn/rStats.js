@@ -7,7 +7,7 @@ import { en, type FormatLocale } from "./locale.js";
 /** A label from a property's name: camelCase and dots split into words ("residDf" -> "resid df"); names with spaces
  * or other punctuation (R's column names such as "F value") as they are */
 function humanize(name: string): string {
-  if (/\s|[()>]/.test(name)) return name;
+  if (!/^[A-Za-z][A-Za-z0-9._]*$/.test(name)) return name;
   return name
     .replace(/([a-z0-9])([A-Z])/g, "$1 $2")
     .replace(/[._]+/g, " ")
@@ -68,7 +68,7 @@ export function renderText(blocks: readonly Block[], locale: FormatLocale): stri
         if (b.title !== undefined) out.push(r(b.title));
         const head = b.columns.map(r);
         const cells = b.cells.map((row) => row.map(r));
-        const names = b.rowNames ?? [];
+        const names = (b.rowNames ?? []).map(r);
         const nw = Math.max(0, ...names.map(displayWidth));
         const widths = head.map((h, j) => Math.max(displayWidth(h), ...cells.map((row) => displayWidth(row[j] ?? ""))));
         const line = (first: string, cols: string[]): string =>
@@ -113,7 +113,7 @@ export function renderMarkdown(blocks: readonly Block[], locale: FormatLocale): 
         const named = b.rowNames !== undefined;
         out.push(`| ${[...(named ? [""] : []), ...b.columns.map(r)].map(cell).join(" | ")} |`);
         out.push(`|${[...(named ? ["---"] : []), ...b.columns.map(() => "---:")].join("|")}|`);
-        b.cells.forEach((row, i) => out.push(`| ${[...(named ? [b.rowNames![i] ?? ""] : []), ...row.map(r)].map(cell).join(" | ")} |`));
+        b.cells.forEach((row, i) => out.push(`| ${[...(named ? [r(b.rowNames![i] ?? "")] : []), ...row.map(r)].map(cell).join(" | ")} |`));
         out.push("");
         break;
       }

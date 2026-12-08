@@ -30,7 +30,7 @@ export type Block =
   /** Rows of "label: value", aligned */
   | { type: "fields"; title?: Text; rows: { label: Text; value: Text }[] }
   /** A table of strings with column heads and optional row names */
-  | { type: "table"; title?: Text; columns: Text[]; rowNames?: string[]; cells: Text[][] }
+  | { type: "table"; title?: Text; columns: Text[]; rowNames?: Text[]; cells: Text[][] }
   /** A list under a heading (warnings) */
   | { type: "list"; title: Text; items: string[] }
   /** A remark in smaller print (what was not shown) */

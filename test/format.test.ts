@@ -1,12 +1,15 @@
 // format() and print() (rStats.js/format): the number formatting, the labels and the alignment, and the text of
 // representative results in English and Japanese (snapshots; the intermediate blocks do not depend on the language).
 import { describe, expect, it, vi } from "vitest";
-import { anova, chisqTest, corTest, distSummary, fisherTest, glm, lm, tTest, wilcoxTest } from "../src/index.js";
+import { anova, chisqTest, corTest, coxph, distSummary, fisherTest, glm, lm, metagen, pairwiseTTest, powerTTest, prcomp, rma, survdiff, survfit, tTest, TukeyHSD, wilcoxTest } from "../src/index.js";
+import { lmer } from "../src/entries/mixed.js";
+import { arima } from "../src/entries/timeseries.js";
+import { emmeans, emmSummary } from "../src/entries/emmeans.js";
 import { format, localeJa, print, toBlocks, type FormatLocale } from "../src/entries/format.js";
 import { formatNumber } from "../src/format/number.js";
+import { displayWidth, resolve } from "../src/format/render.js";
 
 const ja = localeJa();
-import { displayWidth, resolve } from "../src/format/render.js";
 
 const x = [5.1, 4.9, 6.2, 5.8, 6.0, 5.5, 5.3, 6.1];
 const y = [4.1, 4.5, 5.0, 4.8, 5.2, 4.4, 4.9, 5.6];
@@ -32,8 +35,8 @@ describe("labels and alignment", () => {
   it("looks a label up in the locale, then in English, then splits the property's name", () => {
     expect(resolve({ label: "pValue" }, ja)).toBe("p 値");
     expect(resolve({ label: "power" }, { ...ja, labels: {} })).toBe("power");
-    expect(resolve({ label: "residDf" }, ja)).toBe("resid df");
-    expect(resolve({ label: "pval.Q" }, ja)).toBe("pval Q");
+    expect(resolve({ label: "fooBarDf" }, ja)).toBe("foo bar df");
+    expect(resolve({ label: "pval.foo" }, ja)).toBe("pval foo");
     expect(resolve({ label: "F value" }, { tag: "xx", labels: {}, messages: {}, terms: {} })).toBe("F value");
   });
   it("counts East Asian wide characters as two columns", () => {
@@ -94,4 +97,55 @@ describe("format", () => {
     expect(log).toHaveBeenCalledWith(format(tTest(x, y), { locale: ja }));
     log.mockRestore();
   });
+  it("never throws: a family's layout that fails falls back to the generic walk", () => {
+    const odd = { pValue: 0.5, method: "a test", statistic: 1, estimate: { not: "numbers" }, confInt: [1], parameter: "x" };
+    expect(() => format(odd)).not.toThrow();
+    const cyc: Record<string, unknown> = { a: 1 };
+    cyc.self = cyc;
+    expect(format(cyc, { full: true })).toContain("<circular>");
+    expect(format(new Map([["a", 1], ["b", 2]]))).toBe("a  1\nb  2");
+    expect(format(null)).toBe("NA");
+  });
 });
+
+// The families with a layout of their own, and the generic rules, in English and Japanese
+describe("families", () => {
+  const n = 24;
+  const d = {
+    y: Array.from({ length: n }, (_, i) => 3 + 0.4 * (i % 6) + ((i * 7) % 5) * 0.3 + (i % 3 === 0 ? 1 : 0)),
+    x: Array.from({ length: n }, (_, i) => i % 6),
+    g: Array.from({ length: n }, (_, i) => "abcd"[i % 4]!),
+    s: Array.from({ length: n }, (_, i) => `s${Math.floor(i / 4)}`),
+    time: Array.from({ length: n }, (_, i) => 1 + ((i * 13) % 17)),
+    status: Array.from({ length: n }, (_, i) => (i % 3 === 0 ? 0 : 1)),
+  };
+  const cases: [string, () => unknown][] = [
+    ["lmer", () => lmer("y ~ x + (1 | s)", d)],
+    ["coxph", () => coxph("Surv(time, status) ~ x", d)],
+    ["survfit", () => survfit("Surv(time, status) ~ g", d)],
+    ["survdiff", () => survdiff(d.time, d.status, d.g)],
+    ["rma", () => rma([0.1, 0.3, 0.25, 0.5, 0.05], [0.01, 0.0144, 0.04, 0.0225, 0.01])],
+    ["metagen", () => metagen([0.1, 0.3, 0.25, 0.5, 0.05], [0.1, 0.12, 0.2, 0.15, 0.1])],
+    ["TukeyHSD", () => TukeyHSD(d.y, d.g)],
+    ["pairwiseTTest", () => pairwiseTTest(d.y, d.g)],
+    ["powerTTest", () => powerTTest({ n: 20, delta: 1 })],
+    ["emmeans", () => emmeans(lm("y ~ g", d), "~ g")],
+    ["emmSummary", () => emmSummary(emmeans(lm("y ~ g", d), "~ g"))],
+    ["arima", () => arima(d.y, { order: [1, 0, 0] })],
+    ["prcomp", () => prcomp([[1, 2], [2, 3.5], [3, 3], [4, 6], [5, 5.5]])],
+    ["a data frame", () => ({ g: ["a", "b", "c"], n: [3, 5, 2], share: [0.3, 0.5, 0.2] })],
+  ];
+  for (const [name, f] of cases) {
+    it(name, () => {
+      const v = f();
+      expect(format(v)).toMatchSnapshot();
+      expect(format(v, { locale: ja })).toMatchSnapshot();
+    });
+  }
+  it("cuts a long table and says how many rows are left", () => {
+    const s = format({ i: Array.from({ length: 60 }, (_, k) => k), v: Array.from({ length: 60 }, (_, k) => k / 2) });
+    expect(s).toContain("… 10 more rows");
+  });
+});
+
+
