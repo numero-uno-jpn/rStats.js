@@ -1,0 +1,102 @@
+{
+  "Block#summary": {
+    "hash": "7c88e6b66359",
+    "en": "One block of {@link toBlocks}' output: a heading, a line, aligned fields, a table, a list or a note.",
+    "ja": ""
+  },
+  "FormatLocale#summary": {
+    "hash": "19b50904b5eb",
+    "en": "The words of one language for format() and print().",
+    "ja": ""
+  },
+  "FormatLocale.explain#summary": {
+    "hash": "a2af24f54097",
+    "en": "Explanations of the properties a family's layout shows (`{ htest: { pValue: \"...\" } }`), for `explain: true`",
+    "ja": ""
+  },
+  "FormatLocale.labels#summary": {
+    "hash": "e156e90896d0",
+    "en": "Labels of result properties by their names (`pValue` -> `\"p-value\"`)",
+    "ja": ""
+  },
+  "FormatLocale.messages#summary": {
+    "hash": "26bd78fa617a",
+    "en": "Messages with `{name}` placeholders",
+    "ja": ""
+  },
+  "FormatLocale.tag#summary": {
+    "hash": "9317f6a7c681",
+    "en": "The language's tag (BCP 47), e.g. `\"en\"`, `\"ja\"`",
+    "ja": ""
+  },
+  "FormatLocale.terms#summary": {
+    "hash": "949f2febf135",
+    "en": "Translations of English strings carried by results (methods, names of estimates and null values)",
+    "ja": ""
+  },
+  "FormatOptions#summary": {
+    "hash": "b8c8d93cb934",
+    "en": "Options of {@link format} and {@link print}.",
+    "ja": ""
+  },
+  "FormatOptions.as#summary": {
+    "hash": "a61e594bef06",
+    "en": "`\"text\"` (default, for a console or a `<pre>`) or `\"markdown\"`.",
+    "ja": ""
+  },
+  "FormatOptions.digits#summary": {
+    "hash": "887201df1c27",
+    "en": "Significant digits of numbers. Default `4`.",
+    "ja": ""
+  },
+  "FormatOptions.explain#summary": {
+    "hash": "6945972f0b98",
+    "en": "Add explanations of what is shown (where the locale has them). Default `false`.",
+    "ja": ""
+  },
+  "FormatOptions.full#summary": {
+    "hash": "0896df866d9b",
+    "en": "Show long vectors and nested objects too. Default `false` (they are listed by name).",
+    "ja": ""
+  },
+  "FormatOptions.locale#summary": {
+    "hash": "2c7377eb235b",
+    "en": "The words to use: English by default, `localeJa()`, or a locale of your own.",
+    "ja": ""
+  },
+  "Text#summary": {
+    "hash": "68316416d5cf",
+    "en": "A final string, or a key of the locale's dictionaries (a label, a message with parameters, a term carried by a\nresult, an explanation), or a join of such texts.",
+    "ja": ""
+  },
+  "format#@example": {
+    "hash": "f2167be5edf2",
+    "en": "⟦code1⟧",
+    "ja": ""
+  },
+  "format#summary": {
+    "hash": "ff22a954a570",
+    "en": "A result as readable text: a test as R prints it, a fitted model with its coefficient table, any other object field\nby field.\nNot an R function. It gives what print gives in R, as easily, without the exact layout.",
+    "ja": ""
+  },
+  "localeJa#@example": {
+    "hash": "f2167be5edf2",
+    "en": "⟦code1⟧",
+    "ja": ""
+  },
+  "localeJa#summary": {
+    "hash": "d328e479261a",
+    "en": "The Japanese words of {@link format} and {@link print}: pass `{ locale: localeJa() }`.\nNot an R function.",
+    "ja": ""
+  },
+  "print#summary": {
+    "hash": "37b44d658b47",
+    "en": "Writes {@link format}'s text to the console.\nNot an R function. It is the counterpart of print in R.",
+    "ja": ""
+  },
+  "toBlocks#summary": {
+    "hash": "b62429038a35",
+    "en": "The language-neutral blocks of a result (headings, lines, fields, tables), for a renderer of your own.\nNot an R function.",
+    "ja": ""
+  }
+}

@@ -49,7 +49,11 @@ const padStart = (s: string, n: number): string => " ".repeat(Math.max(0, n - di
 export function renderText(blocks: readonly Block[], locale: FormatLocale): string {
   const r = (t: Text): string => resolve(t, locale);
   const out: string[] = [];
+  let prev: Block["type"] | undefined;
   for (const b of blocks) {
+    // (fields or a table without a heading after other fields or tables start after a blank line)
+    if ((b.type === "fields" || b.type === "table") && b.title === undefined && (prev === "fields" || prev === "table")) out.push("");
+    prev = b.type;
     switch (b.type) {
       case "title":
         out.push("", `\t${r(b.text)}`, "");

@@ -7,6 +7,25 @@ While the version is 0.x, a minor release (0.y.0) may contain breaking changes;
 they are listed under **Breaking** for each release. From 1.0.0 the project follows
 [Semantic Versioning](https://semver.org/).
 
+## Unreleased
+
+Readable output of results: `@numero-uno-jpn/rstats/format` (the user's decisions of 2026-12-08: as easy as R's
+`print` without its exact layout, in several languages).
+
+### Added
+
+- `format` and `print`: any result of rStats.js as readable text or Markdown. No result carries a tag: tests, power
+  calculations, linear, generalized linear and mixed models, Cox models, survival curves and log-rank tests,
+  metafor's models, estimated marginal means, ARIMA fits and principal components are recognised by their shape and
+  laid out much as R prints them; every other result is shown property by property, with rules for names (an array
+  of names labels the vectors of its length), parallel vectors (one table), "base.suffix" scalars (meta's common and
+  random effects), tables and long vectors (listed by name; `full: true` shows them). Options: `locale`, `as`
+  (`"text"` or `"markdown"`), `digits`, `full`, `explain`.
+- `localeJa`: the Japanese dictionaries (labels, sentences, the names of the methods of tests, of estimates and of
+  families), and `FormatLocale` for a language of one's own (a word it lacks is taken from English).
+- `toBlocks`: the language-neutral blocks behind `format`, for a renderer of one's own.
+- The analysis guide's chapter 12, "Printing results", in English and Japanese.
+
 ## 1.38.1 - 2026-12-08
 
 The inventory of the code written before the clean room of 2026-11-09 (the user's decisions of 2026-12-08), and the
