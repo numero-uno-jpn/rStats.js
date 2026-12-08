@@ -900,6 +900,10 @@
     "zTest": [{ "test": "test/anova.test.ts", "fixture": "test/fixtures/zTest.json" }]
   },
   "exempt": {
+    "format": "Readable text of a result for people (no R output to compare with: R's print layout is not reproduced on purpose); the text of representative results in English and Japanese is checked by snapshots in test/format.test.ts.",
+    "print": "Writes format's text to the console; checked with format in test/format.test.ts.",
+    "toBlocks": "The language-neutral blocks behind format; checked in test/format.test.ts (the same blocks for every locale).",
+    "localeJa": "The Japanese dictionaries of format; checked in test/format.test.ts.",
     "binomDiffEquivalenceTest": "No R function gives this test (differences D0500); its dual binomDiffCI is compared with R, and the test is checked against an independent solution of the score equations in test/equivalence.test.ts.",
     "fromRows": "Turns rows of records into columns (the layout of rStats.js's data arguments); R's data frames have no counterpart to compare with.",
     "rarcsine": "Neither R nor the reference packages have the arcsine distribution (darcsine, parcsine and qarcsine are compared with mpmath); the variates are checked against parcsine by a goodness-of-fit test in test/extradist.test.ts.",

@@ -37,6 +37,7 @@ const CATEGORIES = [
   "Smoothing",
   "Causal inference",
   "Plot data",
+  "Output",
 ];
 
 /** The values of the `@category` tags of a doc comment (as returned by the helpers: no leading ` * `). */

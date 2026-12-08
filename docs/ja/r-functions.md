@@ -41,6 +41,15 @@ R の関数から、rStats.js でそれに当たる関数を引くための一�
 | `emmeans::test.emmGrid()` | `emmTest` | 推定周辺平均・対比の検定 (同時検定も) |
 | `pbkrtest::vcovAdj()`, `pbkrtest::get_Lb_ddf()` | `kenwardRoger` | Kenward-Roger の調整した共分散と分母の自由度 |
 
+## Readable text of results (`rStats.js/format`)
+
+| R | rStats.js | 説明 |
+| --- | --- | --- |
+| (R にない) | `format` | 結果を読みやすい文字に (検定は R の表示のように、当てはめたモデルは係数の表、ほかは項目ごと) |
+| (R にない) | `localeJa` | format と print の日本語の辞書 |
+| (R にない) | `print` | format の文字をコンソールに書く |
+| (R にない) | `toBlocks` | 結果の言語に依らない中間の形 (見出し・行・項目・表)。独自の描画に |
+
 ## データファイルの読み込み (`rStats.js/io`)
 
 | R | rStats.js | 説明 |

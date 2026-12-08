@@ -18,9 +18,7 @@ const TO_BLOCKS_LOCALE_KEYS = ["tag", "labels", "messages", "terms", "explain"] 
 
 export type { Block, Text } from "./ir.js";
 export type { FormatLocale } from "./locale.js";
-export { en } from "./locale.js";
-export { ja } from "./ja.js";
-export { formatNumber } from "./number.js";
+export { localeJa } from "./ja.js";
 
 /**
  * Options of {@link format} and {@link print}.
@@ -28,7 +26,7 @@ export { formatNumber } from "./number.js";
  * @category Output
  */
 export interface FormatOptions {
-  /** The words to use (`en`, the default, or `ja`, or a locale of your own). */
+  /** The words to use: English by default, `localeJa()`, or a locale of your own. */
   locale?: FormatLocale;
   /** `"text"` (default, for a console or a `<pre>`) or `"markdown"`. */
   as?: "text" | "markdown";
@@ -42,6 +40,7 @@ export interface FormatOptions {
 
 /**
  * The language-neutral blocks of a result (headings, lines, fields, tables), for a renderer of your own.
+ * Not an R function.
  *
  * @category Output
  */
@@ -53,14 +52,13 @@ export function toBlocks(x: unknown, options: FormatOptions = {}): Block[] {
 
 /**
  * A result as readable text: a test as R prints it, a fitted model with its coefficient table, any other object field
- * by field. Not an R function (R's `print` and `format` methods, without their exact layout).
+ * by field.
+ * Not an R function. It gives what print gives in R, as easily, without the exact layout.
  *
  * @example
  * ```ts
- * import { tTest } from "rStats.js/tests";
- * import { format, ja } from "rStats.js/format";
  * format(tTest([5.1, 4.9, 6.2, 5.8], [4.1, 4.5, 5.0, 4.8]));
- * format(tTest([5.1, 4.9, 6.2, 5.8], [4.1, 4.5, 5.0, 4.8]), { locale: ja });
+ * format(tTest([5.1, 4.9, 6.2, 5.8], [4.1, 4.5, 5.0, 4.8]), { locale: localeJa() });
  * ```
  *
  * @category Output
@@ -74,7 +72,8 @@ export function format(x: unknown, options: FormatOptions = {}): string {
 }
 
 /**
- * Writes {@link format}'s text to the console. Not an R function (R's `print`).
+ * Writes {@link format}'s text to the console.
+ * Not an R function. It is the counterpart of print in R.
  *
  * @category Output
  */

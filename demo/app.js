@@ -1,5 +1,5 @@
 // rStats.js demo: loads the library (jsDelivr by default, ../dist/rstats.js with ?src=local) and the area bundles that
-// are separate files (mixed, regression, multivariate, timeseries, smoothing, causal, plot, emmeans, io), and builds the
+// are separate files (mixed, regression, multivariate, timeseries, smoothing, causal, plot, emmeans, io, format), and builds the
 // tabs.
 
 import { applyI18n, getLang, initLang, setLang, t } from "./i18n.js";
@@ -39,7 +39,7 @@ let distUrl;
 let libUrl;
 /** The areas that are not in dist/rstats.js, in the order of start(): mixed (lmer), regression (polr, rlm, nls),
  * multivariate (manova, lda, cancor), timeseries (from 1.11.0), smoothing (from 1.30.0), causal (from 1.12.0), plot
- * (from 1.21.0), emmeans (from 1.23.0), io (from 1.36.0) */
+ * (from 1.21.0), emmeans (from 1.23.0), io (from 1.36.0), format (from 1.39.0) */
 let areaUrls;
 /**
  * The random numbers of the per-area bundles (their shared chunks): the areas above have a generator of their own,
@@ -51,7 +51,7 @@ function useRelease(version) {
   loaded = version;
   distUrl = new URL(source === "local" ? LOCAL_DIST : cdnDist(version), location.href).href;
   libUrl = `${distUrl}rstats.js`;
-  areaUrls = ["mixed", "regression", "multivariate", "timeseries", "smoothing", "causal", "plot", "emmeans", "io"].map((a) => `${distUrl}${a}.js`);
+  areaUrls = ["mixed", "regression", "multivariate", "timeseries", "smoothing", "causal", "plot", "emmeans", "io", "format"].map((a) => `${distUrl}${a}.js`);
   areaRandomUrl = `${distUrl}distributions.js`;
 }
 useRelease(VERSION);
@@ -255,7 +255,8 @@ function buildTabs(ctx) {
 /**
  * Imports the library and its areas from the current URLs. mixed, regression and multivariate are in every release
  * the demo loads; the others are missing from older ones (timeseries before 1.11.0, causal before 1.12.0, plot before
- * 1.21.0, emmeans before 1.23.0, smoothing before 1.30.0, io before 1.36.0), and the demo then runs without them
+ * 1.21.0, emmeans before 1.23.0, smoothing before 1.30.0, io before 1.36.0, format before 1.39.0), and the demo then runs
+ * without them
  */
 function loadRelease() {
   const [mixedUrl, regressionUrl, multivariateUrl, ...optional] = areaUrls;
@@ -287,8 +288,8 @@ async function start() {
       return;
     }
   }
-  const [lib, mixed, regression, multivariate, timeseries, smoothing, causal, plot, emm, io, areaRandom] = modules;
-  const [mixedUrl, regressionUrl, multivariateUrl, timeseriesUrl, smoothingUrl, causalUrl, plotUrl, emmeansUrl, ioUrl] = areaUrls;
+  const [lib, mixed, regression, multivariate, timeseries, smoothing, causal, plot, emm, io, fmt, areaRandom] = modules;
+  const [mixedUrl, regressionUrl, multivariateUrl, timeseriesUrl, smoothingUrl, causalUrl, plotUrl, emmeansUrl, ioUrl, formatUrl] = areaUrls;
   const mixedNames = new Set(Object.keys(mixed));
   const regressionNames = new Set(Object.keys(regression));
   const multivariateNames = new Set(Object.keys(multivariate));
@@ -299,11 +300,12 @@ async function start() {
   const plotNames = new Set(Object.keys(plot));
   const emmNames = new Set(Object.keys(emm));
   const ioNames = new Set(Object.keys(io));
+  const fmtNames = new Set(Object.keys(fmt));
   const [examplesFile, rResults] = await Promise.all([fetchJSON("examples.json"), fetchJSON("r-results.json")]);
   const ctx = {
-    lib: mergeLib(lib, [mixed, regression, multivariate, timeseries, smoothing, causal, plot, emm, io], areaRandom),
+    lib: mergeLib(lib, [mixed, regression, multivariate, timeseries, smoothing, causal, plot, emm, io, fmt], areaRandom),
     // the same files for demo/exampleWorker.js, which computes the examples off the page's thread
-    libUrls: { lib: libUrl, areas: [mixedUrl, regressionUrl, multivariateUrl, timeseriesUrl, smoothingUrl, causalUrl, plotUrl, emmeansUrl, ioUrl], areaRandom: areaRandomUrl },
+    libUrls: { lib: libUrl, areas: [mixedUrl, regressionUrl, multivariateUrl, timeseriesUrl, smoothingUrl, causalUrl, plotUrl, emmeansUrl, ioUrl, formatUrl], areaRandom: areaRandomUrl },
     // ?worker=0: the examples computed on the page itself (the fallback, also for tests)
     noWorker: params.get("worker") === "0",
     examples: Array.isArray(examplesFile?.examples) ? examplesFile.examples : null,
@@ -322,8 +324,10 @@ async function start() {
       const fromPlot = unique.filter((n) => plotNames.has(n));
       const fromEmm = unique.filter((n) => emmNames.has(n));
       const fromIo = unique.filter((n) => ioNames.has(n));
+      const fromFmt = unique.filter((n) => fmtNames.has(n));
       const fromMain = unique.filter((n) => !mixedNames.has(n) && !regressionNames.has(n) && !multivariateNames.has(n) &&
-        !timeseriesNames.has(n) && !smoothingNames.has(n) && !causalNames.has(n) && !plotNames.has(n) && !emmNames.has(n) && !ioNames.has(n));
+        !timeseriesNames.has(n) && !smoothingNames.has(n) && !causalNames.has(n) && !plotNames.has(n) && !emmNames.has(n) && !ioNames.has(n) &&
+        !fmtNames.has(n));
       return [
         ...(fromMain.length ? [`const { ${fromMain.join(", ")} } = await import("${libUrl}");`] : []),
         ...(fromMixed.length ? [`const { ${fromMixed.join(", ")} } = await import("${mixedUrl}");`] : []),
@@ -335,6 +339,7 @@ async function start() {
         ...(fromPlot.length ? [`const { ${fromPlot.join(", ")} } = await import("${plotUrl}");`] : []),
         ...(fromEmm.length ? [`const { ${fromEmm.join(", ")} } = await import("${emmeansUrl}");`] : []),
         ...(fromIo.length ? [`const { ${fromIo.join(", ")} } = await import("${ioUrl}");`] : []),
+        ...(fromFmt.length ? [`const { ${fromFmt.join(", ")} } = await import("${formatUrl}");`] : []),
       ].join("\n");
     },
   };

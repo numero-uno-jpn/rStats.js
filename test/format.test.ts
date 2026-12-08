@@ -2,7 +2,10 @@
 // representative results in English and Japanese (snapshots; the intermediate blocks do not depend on the language).
 import { describe, expect, it, vi } from "vitest";
 import { anova, chisqTest, corTest, distSummary, fisherTest, glm, lm, tTest, wilcoxTest } from "../src/index.js";
-import { format, formatNumber, ja, print, toBlocks, type FormatLocale } from "../src/entries/format.js";
+import { format, localeJa, print, toBlocks, type FormatLocale } from "../src/entries/format.js";
+import { formatNumber } from "../src/format/number.js";
+
+const ja = localeJa();
 import { displayWidth, resolve } from "../src/format/render.js";
 
 const x = [5.1, 4.9, 6.2, 5.8, 6.0, 5.5, 5.3, 6.1];

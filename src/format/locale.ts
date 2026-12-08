@@ -2,7 +2,11 @@
 // such as a test's method or the name of its estimate). English is the default and the fallback of every other
 // locale; a label in no dictionary is the property's name split into words. Written for rStats.js (no ported code).
 
-/** The words of one language for format() and print() */
+/**
+ * The words of one language for format() and print().
+ *
+ * @category Output
+ */
 export interface FormatLocale {
   /** The language's tag (BCP 47), e.g. `"en"`, `"ja"` */
   tag: string;

@@ -23,7 +23,7 @@ exports, not in the main entry point:
   `kenwardRoger` and `emmprep`;
 - `/io`: `readSas`, `readXpt`, `readSav`, `readPor`, `readDta`, `asFactor` (haven) and `readXlsx`, `excelSheets` (readxl), `readCsv`, `readCsv2`, `readDelim`, `readDelim2`, `readTable` (base R): data
   files from their bytes (an ArrayBuffer or typed array, in browsers and Node);
-- `/format`: `format`, `print` and `toBlocks`: any result as readable text or Markdown (tests and fitted models in their own layout, the rest field by field), in English or Japanese (`ja`) or a locale of your own
+- `/format`: `format`, `print`, `toBlocks` and `localeJa`: any result as readable text or Markdown (tests and fitted models in their own layout, the rest field by field), in English or Japanese (`localeJa`) or a locale of your own
 - `/multivariate`: `mahalanobis`, `covWt`, `cov2cor`, `princomp`, `varimax`, `promax`, `dist`, `asDist`, `hclust`,
   `cutree`, `kmeans`, `silhouette`, `ckmeans`, `classIntervals`, `naiveBayes`, `naiveBayesPredict`, `cmdscale`, `manova`,
   `lda`, `cancor`, `ca`, `mjca`, `sammon`, `isoMDS` and their methods;
