@@ -7,9 +7,9 @@ While the version is 0.x, a minor release (0.y.0) may contain breaking changes;
 they are listed under **Breaking** for each release. From 1.0.0 the project follows
 [Semantic Versioning](https://semver.org/).
 
-## 1.38.0 - Unreleased
+## 1.38.0 - 2026-12-08
 
-Classification and clustering in `/multivariate` (the user's decisions of 2026-12-08).
+Classification and clustering in `/multivariate` (Issue #589; the user's decisions of 2026-12-08).
 
 ### Added
 

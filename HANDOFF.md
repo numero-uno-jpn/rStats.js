@@ -15,7 +15,7 @@
   D1389〜D1393 (Ckmeans の NA と等しい値の重み、e1071 の文字列の列の laplace、classInt の jenks の精度と fisher の範囲外の区切り)
   と既存の D0305・D0684・D1200。報告は未送付 (送るかはユーザーが決める)。
 - 配線: 台帳、因子の表 (手で追加、naiveBayesPredict は edited)、fn-map、exempt (naiveBayes の names)、todo、R の索引 (英日)、
-  日本語の API 90 件と用語集、README・llms.txt、デモの例 4 つ (R の結果も)、CHANGELOG (1.38.0 - Unreleased)、ROADMAP、大きさの表、
+  日本語の API 90 件と用語集、README・llms.txt、デモの例 4 つ (R の結果も)、CHANGELOG (1.38.0)、ROADMAP、大きさの表、
   版 1.38.0。差異の DB のタグ: `cluster` は普通の単語なので本文からは `cluster::` の形だけ (scripts/differences/tags.mjs)。
 - 試験: Mac の全体 (7776fa01、きれいな作業ツリー) 1047 ファイル・11185 件 緑、tsc 通る。Linux Node 22 で新しい試験 4 ファイル・
   205 件 緑 (adddcbee)。
