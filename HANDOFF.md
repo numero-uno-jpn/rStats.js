@@ -1,31 +1,36 @@
 # 引継ぎ: rStats.js (外部レビュー対応 2026-10-30〜11-04、1.0.0 への準備 11-04〜)
 
-## クリーンルーム前のコードの棚卸しと書き直し (2026-12-08〜、セッション 64)
+## クリーンルーム前のコードの棚卸し (完了) と /format (完成、未公開) (2026-12-08、セッション 64)
 
-作業ブランチ `dev/audit-precleanroom` (手元だけ)。計画 `~/.claude/plans/elegant-booping-wozniak.md`、記録 `experiments/precleanroom-log.md`
-(1〜7 節)、台帳 `briefs/precleanroom-audit.ja.md` (`node scripts/precleanroom-audit.mjs`、`--check` で ⑤ の残り)。
-- **ユーザーの決定 (2026-12-08)**: 期間 (10-24〜11-09) のコードは ①〜④ を機械の確認と記録で閉じる (済み、10cadf5f。④ の 49
-  ファイルに出所の注記)。⑤ = R のソースを読んで二者分離なしに書いたクラウドのセッション session_01SEuAxZnCvKsqSE7TDvmstX が残す
-  コード全体 (78 ファイル・9,130 行) を今のクリーンルームで書き直す (移植 8 ファイルは移植元と突き合わせ、独自の部分だけ)。
-  予備作業の repo (rStats.js-dev) と突き合わせ、期間の前の行は対象外と確定 (記録 4 節)。
-- **書き直しの手順 (記録 6 節)**: 古い本体は読まない (型・TSDoc・冒頭の散文・試験・差異の DB・R のヘルプだけ)。古いコードは黒箱:
-  `test/helpers/precleanroomCases.ts` のグループの格子で古い結果を `scripts/precleanroom-bits.mjs` で記録 → 書き直し →
-  `scripts/precleanroom-diff.ts` で差 → `scripts/mpmath/precleanroom_<g>.py` で高精度の参照値と比べて判定 → 新しい方が正確か
-  同等なら "settled" で記録し直す。古い値をビットで固定した試験は参照値に直し、古い値をコメントに残す。
-- **済み**: G1 distSummary (記録 7 節) と G2 (記録 8 節: kumaraswamy・invgamma・laplace・pareto・arcsine を私、triangular を
-  独立のエージェント、乱数 random/extra を私)。G2 は確定として記録し直し済み (990341c6)。共通の部品: `src/internal/scaled.ts`
-  (位取りの倍精度二重の数と exp・log・log1p・expm1・log1mexp)、`src/internal/tails.ts`。判定の道具:
-  `scripts/precleanroom-diff.ts`、`scripts/mpmath/precleanroom_g1.py`・`precleanroom_g2.py` (`uv run --with mpmath`)。
-- **手続きの事故 (記録 8 節)**: TSDoc を抜き出す正規表現の誤りで古い triangular.ts の本体を私が読んだ → ユーザーの決定で
-  triangular は独立のエージェント (fork でない、別の作業ツリー、依頼文 `briefs/precleanroom-triangular.md`) が書いた。
-  抜き出しの道具は直した。**以後の注意**: TSDoc は `/** */` の塊だけ ("*/" を含まない形) で抜き出し、書き直したファイルの
-  TSDoc は古い版と機械で比べる (日本語の API の訳は TSDoc の文で引く)。
-- **未決 (ユーザーに相談)**: ptriang の TSDoc の例 `// 0.6666666666666667` は新しい値 (正しく丸めた 0.6666666666666666) と
-  合わない。TSDoc を直すと訳が古くなる。
-- **次**: 全体の試験 (G2 の後) の結果を確かめる → G3 記述統計 (basic・moments・table・cov・hist・quantile・rank) → G4 線形代数
-  (ops・lu) → G5 数値計算 (interp・integrate・deriv・ode・special/extra) → G6 lm・aov → G7 検定 → G8 特殊関数と移植の独自部分 →
-  G9 乱数と分布の残り。⑤ の残りは `node scripts/precleanroom-audit.mjs --check`。Node は `eval "$(fnm env)"; fnm use 24`。
-- 公開 (版・Issue・push) はまだ。終わってからユーザーに 1.38.1 (デモのフォールバックと一緒か) を聞く。
+### 棚卸し: 完了 (作業ブランチ `dev/audit-precleanroom`、手元だけ、最新 4b28f69b)
+- 記録 `experiments/precleanroom-log.md` (1〜12 節)、台帳 `briefs/precleanroom-audit.ja.md` (`node scripts/precleanroom-audit.mjs`)。
+- ①〜④ は機械の確認と記録で閉じた (10cadf5f、④ の 49 ファイルに出所の注記)。
+- ⑤ (session_01SEuAxZnCvKsqSE7TDvmstX のコード):
+  - G1 distSummary・G2 標準の R の外の分布と乱数 (私、triangular は独立のエージェント)・G3 記述統計・G4 線形代数 (独立のエージェント)
+    をクリーンルームで書き直して確定。全体の試験 11,200 件 緑。
+  - **G5〜G9 は書き直さず記録で閉じた (ユーザーの決定)**: 「本当に必要な部分だけ。そもそもクリーンルームは破っていない」。残る
+    53 ファイルはどれも冒頭に出典 (論文・教科書・パブリックドメインや BSD の移植元) と「移植したコードはない」を書いている
+    (記録 12 節に表)。G5 の未完成の書き直しは捨てた (写しは $TMPDIR/pcr/g5wip2)。
+- エージェントが「前から知っていた」と申告した R の 5 つの決まりは、ヘルプと R (Docker) の観測で確かめた (記録 11 節)。
+  quantile と FD は書き直しで R から外れていたので、R の観測を仕様に直した (9b)。**教訓: 古いコードとだけでなく R そのものとも照合する。**
+- ptriang の TSDoc の例は正しく丸めた 0.6666666666666666 に直した (ユーザー承認、90b20fab。訳は古くならない)。
+- CONTRIBUTING (英日) のクリーンルームの段落に棚卸しの 1 文。
+- 手元のブランチ dev/precleanroom-g3 (取り込み済み) は未削除 (消す前にユーザーに確認)。
+- **公開はまだ**: 次の版 (1.38.1?) で出す。デモのフォールバック (記憶 `rstats-demo-fallback`) と一緒にするか、ユーザーに聞く。
+
+### /format: 完成、未公開 (作業ブランチ `dev/format`、作業ツリー `~/.claude/jobs/e76da9c2/tmp/wt-format`、main 94c27d4b から、最新 3d3bbaf4)
+- ユーザーの方針: R と同じ出力でなく「R の print と同じように手軽」、多言語。結果に目印は付けず形で見分ける。
+- `format`・`print`・`toBlocks`・`localeJa`。汎用の規則 (名前の配列・並んだ列・base.suffix・表) と族の並べ方 (htest・検出力・
+  lm/glm・lmer/glmer・coxph・survfit・survdiff・rma・emmeans・arima・prcomp)。辞書 en・ja。手引き 12 章 (英日)。
+  docs/ja/api/output.json の訳は私が書いた (ユーザーの指示)。
+- 試験: test/format.test.ts (スナップショット)、test/formatAll.test.ts (全例の 1586 値を 4 通り、手法名の訳の網羅)、test/guide12.test.ts。
+  全体の試験・Linux Node 22・ブラウザ (1526/1526) 緑。
+- **公開はユーザーの決定で「棚卸しの版を公開した、その次の版」。** CHANGELOG は Unreleased。dev/format は棚卸しの版の公開後に
+  main に合わせ直す。dev/print-htest (R と 1 行ずつ照合する以前の案) は使っていない。
+
+### 次のセッション
+1. 棚卸しの版の公開 (版の番号とデモのフォールバックを一緒にするかをユーザーに聞く)。
+2. その次の版で /format を公開。
 
 ## 1.38.0 を公開した (2026-12-08、セッション 63)
 
