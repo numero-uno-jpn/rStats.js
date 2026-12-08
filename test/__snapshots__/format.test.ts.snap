@@ -1,0 +1,571 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`families > TukeyHSD 1`] = `
+"     i  j  difference    lower   upper  adjusted p-value
+b-a  2  1         0.5  -0.7183   1.718            0.6647
+c-a  3  1         0.2   -1.018   1.418             0.967
+d-a  4  1        0.45  -0.7683   1.668             0.732
+c-b  3  2        -0.3   -1.518  0.9183               0.9
+d-b  4  2       -0.05   -1.268   1.168            0.9994
+d-c  4  3        0.25  -0.9683   1.468            0.9386"
+`;
+
+exports[`families > TukeyHSD 2`] = `
+"     i  j     差     下限    上限  調整済み p 値
+b-a  2  1    0.5  -0.7183   1.718         0.6647
+c-a  3  1    0.2   -1.018   1.418          0.967
+d-a  4  1   0.45  -0.7683   1.668          0.732
+c-b  3  2   -0.3   -1.518  0.9183            0.9
+d-b  4  2  -0.05   -1.268   1.168         0.9994
+d-c  4  3   0.25  -0.9683   1.468         0.9386"
+`;
+
+exports[`families > a data frame 1`] = `
+"   g  n  share
+1  a  3    0.3
+2  b  5    0.5
+3  c  2    0.2"
+`;
+
+exports[`families > a data frame 2`] = `
+"   g  n  share
+1  a  3    0.3
+2  b  5    0.5
+3  c  2    0.2"
+`;
+
+exports[`families > arima 1`] = `
+"Coefficients:
+          ar1  intercept
+coef  0.07416      4.919
+s.e.   0.2077     0.1572
+sigma² = 0.5113, log likelihood = -26.01, AIC = 58.02
+method        CSS-ML
+observations  24
+
+Not shown: arma, residuals, nCond, code, mask, model, x, xreg, includeMean (format(x, { full: true }) shows them)"
+`;
+
+exports[`families > arima 2`] = `
+"係数:
+          ar1  intercept
+coef  0.07416      4.919
+s.e.   0.2077     0.1572
+sigma² = 0.5113、対数尤度 = -26.01、AIC = 58.02
+手法    CSS-ML
+観測数  24
+
+表示していないもの: arma, residuals, nCond, code, mask, model, x, xreg, includeMean (format(x, { full: true }) で表示)"
+`;
+
+exports[`families > coxph 1`] = `
+"Formula: Surv(time, status) ~ x
+   coefficients  exp(coef)  se(coef)      z  p-value
+x        0.2165      1.242    0.1579  1.371   0.1703
+Likelihood ratio test = 1.948 on 1 df, p = 0.1628
+Wald test = 1.88 on 1 df, p = 0.1703
+Score (log-rank) test = 1.938 on 1 df, p = 0.1639
+n = 24, number of events = 16
+iterations  3
+R-squared
+R-squared          0.07797
+maximum R-squared  0.9495
+
+Not shown: usedRobust, termLabels, assign, rows (format(x, { full: true }) shows them)"
+`;
+
+exports[`families > coxph 2`] = `
+"式: Surv(time, status) ~ x
+     係数  exp(coef)  se(coef)      z    p 値
+x  0.2165      1.242    0.1579  1.371  0.1703
+尤度比検定 = 1.948 (自由度 1)、p = 0.1628
+Wald 検定 = 1.88 (自由度 1)、p = 0.1703
+スコア (ログランク) 検定 = 1.938 (自由度 1)、p = 0.1639
+n = 24、事象数 = 16
+反復回数  3
+決定係数
+決定係数          0.07797
+決定係数の最大値  0.9495
+
+表示していないもの: usedRobust, termLabels, assign, rows (format(x, { full: true }) で表示)"
+`;
+
+exports[`families > emmSummary 1`] = `
+"g  emmean      SE  df  lower CL  upper CL
+a   4.633  0.3078  20     3.991     5.275
+b   5.133  0.3078  20     4.491     5.775
+c   4.833  0.3078  20     4.191     5.475
+d   5.083  0.3078  20     4.441     5.725
+messages
+  - Confidence level used: 0.95"
+`;
+
+exports[`families > emmSummary 2`] = `
+"g  emmean  標準誤差  自由度  下側信頼限界  上側信頼限界
+a   4.633    0.3078      20         3.991         5.275
+b   5.133    0.3078      20         4.491         5.775
+c   4.833    0.3078      20         4.191         5.475
+d   5.083    0.3078      20         4.441         5.725
+メッセージ
+  - Confidence level used: 0.95"
+`;
+
+exports[`families > emmeans 1`] = `
+"g  emmean      SE
+a   4.633  0.3078
+b   5.133  0.3078
+c   4.833  0.3078
+d   5.083  0.3078
+
+Degrees of freedom, confidence intervals and tests: format(emmSummary(x))"
+`;
+
+exports[`families > emmeans 2`] = `
+"g  emmean  標準誤差
+a   4.633    0.3078
+b   5.133    0.3078
+c   4.833    0.3078
+d   5.083    0.3078
+
+自由度・信頼区間・検定: format(emmSummary(x))"
+`;
+
+exports[`families > lmer 1`] = `
+"Formula: y ~ x + (1 | s)
+REML criterion at convergence: 44.81
+  AIC    BIC  log-likelihood  df
+52.81  57.52          -22.41   4
+Random effects:
+                 name  variance  standard deviation
+s         (Intercept)         0                   0
+Residual                 0.3203              0.5659
+Fixed effects:
+             estimate  standard error  t value
+(Intercept)     4.233          0.2048    20.67
+x               0.275         0.06764    4.066
+
+observations  24
+singular      yes
+messages
+  - boundary (singular) fit: see help('isSingular')
+
+Not shown: rows, theta, vcov, ranef, fitted, residuals (format(x, { full: true }) shows them)"
+`;
+
+exports[`families > lmer 2`] = `
+"式: y ~ x + (1 | s)
+収束時の REML 基準: 44.81
+  AIC    BIC  対数尤度  自由度
+52.81  57.52    -22.41       4
+変量効果:
+                 名前    分散  標準偏差
+s         (Intercept)       0         0
+Residual               0.3203    0.5659
+固定効果:
+             推定値  標準誤差   t 値
+(Intercept)   4.233    0.2048  20.67
+x             0.275   0.06764  4.066
+
+観測数  24
+特異    はい
+メッセージ
+  - boundary (singular) fit: see help('isSingular')
+
+表示していないもの: rows, theta, vcov, ranef, fitted, residuals (format(x, { full: true }) で表示)"
+`;
+
+exports[`families > metagen 1`] = `
+"k                         5
+Q                         7.971
+df of Q                   4
+p-value of Q              0.09263
+tau² estimator            REML
+CI of the random effects  classic
+CI of tau²                QP
+
+            estimate       SE    lower   upper  statistic    p-value  df
+common        0.1898  0.05432  0.08329  0.2962      3.493  0.0004773    
+random        0.2158  0.08138  0.05627  0.3753      2.651   0.008017    
+prediction             0.1522  -0.2068  0.6383                         4
+
+      estimate  lower   upper
+tau²   0.01654      0  0.2454
+tau     0.1286      0  0.4954
+H        1.412      1   2.331
+I²      0.4982      0   0.816
+
+   estimate    SE  weights (common)  weights (random)
+1       0.1   0.1               100             37.68
+2       0.3  0.12             69.44             32.32
+3      0.25   0.2                25             17.69
+4       0.5  0.15             44.44             25.62
+5      0.05   0.1               100             37.68"
+`;
+
+exports[`families > metagen 2`] = `
+"k                   5
+Q                   7.971
+Q の自由度          4
+Q の p 値           0.09263
+tau² の推定法       REML
+変量効果の信頼区間  classic
+tau² の信頼区間     QP
+
+          推定値  標準誤差     下限    上限  統計量       p 値  自由度
+共通効果  0.1898   0.05432  0.08329  0.2962   3.493  0.0004773        
+変量効果  0.2158   0.08138  0.05627  0.3753   2.651   0.008017        
+予測                0.1522  -0.2068  0.6383                          4
+
+       推定値  下限    上限
+tau²  0.01654     0  0.2454
+tau    0.1286     0  0.4954
+H       1.412     1   2.331
+I²     0.4982     0   0.816
+
+   推定値  標準誤差  重み (共通効果)  重み (変量効果)
+1     0.1       0.1              100            37.68
+2     0.3      0.12            69.44            32.32
+3    0.25       0.2               25            17.69
+4     0.5      0.15            44.44            25.62
+5    0.05       0.1              100            37.68"
+`;
+
+exports[`families > pairwiseTTest 1`] = `
+"method              t tests with pooled SD
+p-value adjustment  holm
+p-value
+   a  b  c
+b  1  -  -
+c  1  1  -
+d  1  1  1"
+`;
+
+exports[`families > pairwiseTTest 2`] = `
+"手法          併合した標準偏差による t 検定
+p 値の調整法  holm
+p 値
+   a  b  c
+b  1  -  -
+c  1  1  -
+d  1  1  1"
+`;
+
+exports[`families > powerTTest 1`] = `
+"	Two-sample t test power calculation
+
+n                   20
+delta               1
+standard deviation  1
+significance level  0.05
+power               0.869
+alternative         two.sided
+NOTE: n is number in *each* group"
+`;
+
+exports[`families > powerTTest 2`] = `
+"	2 標本 t 検定の検出力の計算
+
+n         20
+差        1
+標準偏差  1
+有意水準  0.05
+検出力    0.869
+対立仮説  two.sided
+注: n は各群の数"
+`;
+
+exports[`families > prcomp 1`] = `
+"Standard deviations:
+ 2.252  0.5524
+Rotation:
+         PC1      PC2
+[1,]  0.6787  -0.7344
+[2,]  0.7344   0.6787
+
+center  3, 4
+
+Not shown: x (format(x, { full: true }) shows them)"
+`;
+
+exports[`families > prcomp 2`] = `
+"標準偏差:
+ 2.252  0.5524
+回転:
+         PC1      PC2
+[1,]  0.6787  -0.7344
+[2,]  0.7344   0.6787
+
+中心  3, 4
+
+表示していないもの: x (format(x, { full: true }) で表示)"
+`;
+
+exports[`families > rma 1`] = `
+"	Random-effects model (k = 5; tau² estimator: REML)
+
+tau²  0.01654 (SE = 0.02317)
+tau   0.1286
+I²    51.61%
+H²    2.066
+Test for heterogeneity: Q(df = 4) = 7.971, p = 0.09263
+Model results:
+         estimate  standard error  z value   p-value  CI lower  CI upper
+intrcpt    0.2158         0.08138    2.651  0.008017   0.05627    0.3753
+
+Not shown: yi, vi, mods, intercept, covariance, tau2Null (format(x, { full: true }) shows them)"
+`;
+
+exports[`families > rma 2`] = `
+"	変量効果モデル (k = 5、tau² の推定法: REML)
+
+tau²  0.01654 (SE = 0.02317)
+tau   0.1286
+I²    51.61%
+H²    2.066
+異質性の検定: Q(自由度 4) = 7.971、p = 0.09263
+モデルの結果:
+         推定値  標準誤差   z 値      p 値  信頼区間の下限  信頼区間の上限
+intrcpt  0.2158   0.08138  2.651  0.008017         0.05627          0.3753
+
+表示していないもの: yi, vi, mods, intercept, covariance, tau2Null (format(x, { full: true }) で表示)"
+`;
+
+exports[`families > survdiff 1`] = `
+"         N  observed  expected  (O-E)^2/E  (O-E)^2/V
+group=a  6         4    0.8472      11.73      14.68
+group=b  6         4     6.992       1.28      3.101
+group=c  6         4     5.599     0.4569     0.7987
+group=d  6         4     2.561      0.808       1.14
+Chisq = 18.9 on 3 degrees of freedom, p = 0.0002866"
+`;
+
+exports[`families > survdiff 2`] = `
+"         N  観測    期待  (O-E)^2/E  (O-E)^2/V
+group=a  6     4  0.8472      11.73      14.68
+group=b  6     4   6.992       1.28      3.101
+group=c  6     4   5.599     0.4569     0.7987
+group=d  6     4   2.561      0.808       1.14
+カイ二乗 = 18.9 (自由度 3)、p = 0.0002866"
+`;
+
+exports[`families > survfit 1`] = `
+"     records  n max  n start  events  restricted mean  se(rmean)  median  0.95LCL  0.95UCL
+g=a        6      6        6       4              4.3      0.705       5        3         
+g=b        6      6        6       4            13.29      2.308      15       14         
+g=c        6      6        6       4            13.13     0.7864      13       12         
+g=d        6      6        6       4              9.3      0.705      10        8         
+
+Not shown: time, nRisk, nEvent, nCensor, surv, stdErr, stdError, lower, upper, cumhaz, stdChaz, logse, n, records, nMax, nStart, events, rmean, seRmean, median (format(x, { full: true }) shows them)"
+`;
+
+exports[`families > survfit 2`] = `
+"     記録数  n の最大値  開始時の n  事象数  制限付き平均  se(rmean)  中央値  0.95LCL  0.95UCL
+g=a       6           6           6       4           4.3      0.705       5        3         
+g=b       6           6           6       4         13.29      2.308      15       14         
+g=c       6           6           6       4         13.13     0.7864      13       12         
+g=d       6           6           6       4           9.3      0.705      10        8         
+
+表示していないもの: time, nRisk, nEvent, nCensor, surv, stdErr, stdError, lower, upper, cumhaz, stdChaz, logse, n, records, nMax, nStart, events, rmean, seRmean, median (format(x, { full: true }) で表示)"
+`;
+
+exports[`format > a test as R prints it, in English and Japanese, with explanations, and as Markdown 1`] = `
+"	Welch Two Sample t-test
+
+t = 3.327, df = 14, p-value = 0.004987
+alternative hypothesis: true difference in means is not equal to 0
+95 percent confidence interval:
+ 0.2843  1.316
+sample estimates:
+mean of x  5.612
+mean of y  4.813
+
+standard error  0.2404"
+`;
+
+exports[`format > a test as R prints it, in English and Japanese, with explanations, and as Markdown 2`] = `
+"	Welch の 2 標本 t 検定
+
+t = 3.327, df = 14, p 値 = 0.004987
+対立仮説: 真の平均の差は 0 と等しくない
+95 パーセント信頼区間:
+ 0.2843  1.316
+推定値:
+x の平均  5.612
+y の平均  4.813
+
+標準誤差  0.2404"
+`;
+
+exports[`format > a test as R prints it, in English and Japanese, with explanations, and as Markdown 3`] = `
+"	Welch の 2 標本 t 検定
+
+t = 3.327, df = 14, p 値 = 0.004987
+対立仮説: 真の平均の差は 0 と等しくない
+95 パーセント信頼区間:
+ 0.2843  1.316
+推定値:
+x の平均  5.612
+y の平均  4.813
+
+標準誤差  0.2404
+説明:
+統計量    検定統計量の値です。
+母数      統計量の帰無分布のパラメータです。自由度など。
+p 値      検定の p 値です。
+対立仮説  対立仮説です。
+信頼区間  信頼区間 [下限, 上限]。
+推定値    検定の対象となる母数の推定値です。"
+`;
+
+exports[`format > a test as R prints it, in English and Japanese, with explanations, and as Markdown 4`] = `
+"### Welch の 2 標本 t 検定
+
+t = 3.327, df = 14, p 値 = 0.004987
+
+対立仮説: 真の平均の差は 0 と等しくない
+
+**95 パーセント信頼区間:**
+
+- 0.2843  1.316
+
+**推定値:**
+
+- x の平均: 5.612
+- y の平均: 4.813
+
+- 標準誤差: 0.2404
+"
+`;
+
+exports[`format > any other object field by field, and plain vectors 1`] = `
+"平均         1.25
+分散         0.625
+標準偏差     0.7906
+中央値       1.088
+最頻値       0.75
+歪度         1.265
+尖度 (超過)  2.4"
+`;
+
+exports[`format > fitted models and an analysis-of-variance table 1`] = `
+"Formula: y ~ x + g
+Coefficients:
+             estimate  standard error  t value   p-value
+(Intercept)      0.13          0.1711   0.7597    0.4817
+x              0.9925         0.03356    29.57  < 0.0001
+gb             0.0325          0.1538   0.2113     0.841
+F statistic: 460.6 on 2 and 5 df, p-value: < 0.0001
+residual df              5
+residual standard error  0.2122
+R-squared                0.9946
+adjusted R-squared       0.9924
+residual sum of squares  0.2253
+observations             8
+
+Not shown: residuals, fittedValues, rank, intercept, qr, x, rows, response, assign, termLabels, order, variables, factors, y, effects, aov (format(x, { full: true }) shows them)"
+`;
+
+exports[`format > fitted models and an analysis-of-variance table 2`] = `
+"式: y ~ x + g
+係数:
+             推定値  標準誤差    t 値      p 値
+(Intercept)    0.13    0.1711  0.7597    0.4817
+x            0.9925   0.03356   29.57  < 0.0001
+gb           0.0325    0.1538  0.2113     0.841
+F 統計量: 460.6 (自由度 2 と 5)、p 値: < 0.0001
+残差の自由度            5
+残差の標準誤差          0.2122
+決定係数                0.9946
+自由度調整済み決定係数  0.9924
+残差平方和              0.2253
+観測数                  8
+
+表示していないもの: residuals, fittedValues, rank, intercept, qr, x, rows, response, assign, termLabels, order, variables, factors, y, effects, aov (format(x, { full: true }) で表示)"
+`;
+
+exports[`format > fitted models and an analysis-of-variance table 3`] = `
+"           自由度    平方和  平均平方     F 値    Pr(>F)
+x               1      41.5      41.5    921.2  < 0.0001
+g               1  0.002012  0.002012  0.04466     0.841
+Residuals       5    0.2253   0.04505                   "
+`;
+
+exports[`format > fitted models and an analysis-of-variance table 4`] = `
+"式: k ~ x
+分布族: 二項 (リンク関数: logit)
+係数:
+              推定値
+(Intercept)  -0.6492
+x             0.2681
+
+逸脱度              9.933
+帰無逸脱度          10.59
+AIC                 13.93
+残差の自由度        6
+帰無モデルの自由度  7
+反復回数            4
+収束                はい
+
+表示していないもの: fittedValues, linearPredictors, rank, boundary, y, priorWeights, weights, residuals, qr, model, response, assign, termLabels, order, variables, factors (format(x, { full: true }) で表示)"
+`;
+
+exports[`format > fitted models and an analysis-of-variance table 5`] = `
+"Formula: y ~ x + g
+
+**Coefficients:**
+
+|  | estimate | standard error | t value | p-value |
+|---|---:|---:|---:|---:|
+| (Intercept) | 0.13 | 0.1711 | 0.7597 | 0.4817 |
+| x | 0.9925 | 0.03356 | 29.57 | < 0.0001 |
+| gb | 0.0325 | 0.1538 | 0.2113 | 0.841 |
+
+F statistic: 460.6 on 2 and 5 df, p-value: < 0.0001
+
+- residual df: 5
+- residual standard error: 0.2122
+- R-squared: 0.9946
+- adjusted R-squared: 0.9924
+- residual sum of squares: 0.2253
+- observations: 8
+
+*Not shown: residuals, fittedValues, rank, intercept, qr, x, rows, response, assign, termLabels, order, variables, factors, y, effects, aov (format(x, { full: true }) shows them)*
+"
+`;
+
+exports[`format > other tests 1`] = `
+"	Pearson のカイ二乗検定 (Yates の連続性補正)
+
+X-squared = 6.752, df = 1, p 値 = 0.009363
+
+表示していないもの: observed, expected, residuals, stdres, ftResiduals (format(x, { full: true }) で表示)"
+`;
+
+exports[`format > other tests 2`] = `
+"	Wilcoxon の順位和検定 (正確)
+
+W = 56.5, p 値 = 0.007615
+対立仮説: 真の位置のずれは 0 と等しくない"
+`;
+
+exports[`format > other tests 3`] = `
+"	Fisher の正確検定 (度数データ)
+
+p 値 = 0.4857
+対立仮説: 真のオッズ比は 1 と等しくない
+95 パーセント信頼区間:
+ 0.2117  626.2
+推定値:
+オッズ比  6.408"
+`;
+
+exports[`format > other tests 4`] = `
+"	Pearson's product-moment correlation
+
+t = 2.971, df = 6, p-value = 0.02493
+alternative hypothesis: true correlation is not equal to 0
+95 percent confidence interval:
+ 0.1466  0.9563
+sample estimates:
+cor  0.7716"
+`;

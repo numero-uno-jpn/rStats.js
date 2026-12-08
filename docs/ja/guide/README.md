@@ -28,5 +28,7 @@ R の分析の書き方に慣れていない場合は、[JavaScript の開発者
 11. [スプライン、分散分析の表、free1way、抵抗性のある方法](11-splines-anova-free1way.md): モデルの中の自然スプラインと
     補間スプライン、誤差層のある `model.tables` と `se.contrast`、`free1way` とそのデータと検出力、`medpolish` と Tukey の
     直線、射影追跡回帰。
+12. [結果の表示](12-printing-results.md): どの結果も `format` と `print` で、英語・日本語・独自の言語で。Markdown と、独自の
+    描画のためのブロック (出力は `test/guide12.test.ts` が確かめています)。
 
 [モデル式](../formulas.md)、[結果の描画](../plotting.md)、[R との違い](../differences-from-r.md) も見てください。

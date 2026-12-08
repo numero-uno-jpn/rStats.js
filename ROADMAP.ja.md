@@ -116,7 +116,10 @@ Fisher-Jenks・Jenks・等間隔)、単純ベイズの分類器とその予測 (
 足して、関数を呼ぶだけの黒箱として照合する: ユーザーの決定、2026-12-08)。関数 6〜8 個、1 版の大きさ。`classIntervals` は R にある
 style をすべて (ユーザーの決定、2026-12-08: 案どおりの範囲)。1.38.0 で済み: `silhouette`・`ckmeans`・`classIntervals` (14 の style すべて。
 乱数を使う style も R と同じ乱数の状態を残す)・`naiveBayes`・`naiveBayesPredict`。simple-statistics のパーセプトロンは入れない
-(対象外の節)。その後に 2026-12-04 の計画の候補: 計数データの回帰 (MASS の
+(対象外の節)。その後 (1.39.0) 新しい入口 `/format` で**結果の読みやすい出力** (ユーザーの決定、2026-12-08: R の `print` と
+同じくらい手軽に、ただし R の書式そのものは写さず、多言語で): どの結果にも使える `format`・`print`・`toBlocks`。検定と
+当てはめたモデルは R の表示に近い並べ方、ほかは項目ごと。英語と日本語 (`localeJa`)、または自分で作る言語。1.39.0 で済み。
+その後に 2026-12-04 の計画の候補: 計数データの回帰 (MASS の
 `glm.nb`・`negative.binomial`、lme4 の `glmer.nb`)、相関のある誤差と反復測定 (nlme の `gls`・`lme`)、ブートストラップ (boot の
 `boot`・`boot.ci`)、一般化加法モデル (mgcv の `gam`)。この 4 つの間の順番は未定。
 

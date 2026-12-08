@@ -134,7 +134,11 @@ one-dimensional k-means (`Ckmeans.1d.dp`, added to the reference image and calle
 2026-12-08). About 6 to 8 functions, one version; `classIntervals` with all of R's styles (the user, 2026-12-08: the
 scope as proposed). Done in 1.38.0: `silhouette`, `ckmeans`, `classIntervals` (all 14 styles; the random ones leave
 R's random stream where R leaves it), `naiveBayes` and `naiveBayesPredict`. simple-statistics' perceptron
-is left out (see Out of scope). After them, the candidates of the plan of 2026-12-04:
+is left out (see Out of scope). Then (1.39.0) **readable output of results** in a new entry point `/format` (the user,
+2026-12-08: as easy as R's `print` without copying its exact layout, in several languages): `format`, `print` and
+`toBlocks` for any result, tests and fitted models laid out much as R prints them and everything else field by field,
+in English and Japanese (`localeJa`) or a locale of one's own. Done in 1.39.0. After them, the candidates of the plan
+of 2026-12-04:
 count regression (MASS's `glm.nb`, `negative.binomial`, lme4's `glmer.nb`), correlated errors and repeated measures
 (nlme's `gls` and `lme`), the bootstrap (boot's `boot` and `boot.ci`) and generalised additive models (mgcv's `gam`),
 their order among themselves not decided.

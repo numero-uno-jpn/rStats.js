@@ -898,5 +898,9 @@
   "readCsv2": "セミコロン区切りで小数点がカンマの値を R の read.csv2 と同じように読む",
   "readDelim": "タブ区切りの値 (TSV) を R の read.delim と同じように読む",
   "readDelim2": "タブ区切りで小数点がカンマの値を R の read.delim2 と同じように読む",
-  "readTable": "区切りのある文字の表を R の read.table と同じように読む: 区切り・引用符・注釈・見出しと行の名前・列の型の変換 (type.convert)。バイト列は UTF-8 か Shift_JIS を自動で判定"
+  "readTable": "区切りのある文字の表を R の read.table と同じように読む: 区切り・引用符・注釈・見出しと行の名前・列の型の変換 (type.convert)。バイト列は UTF-8 か Shift_JIS を自動で判定",
+  "format": "結果を読みやすい文字に (検定は R の表示のように、当てはめたモデルは係数の表、ほかは項目ごと)",
+  "print": "format の文字をコンソールに書く",
+  "toBlocks": "結果の言語に依らない中間の形 (見出し・行・項目・表)。独自の描画に",
+  "localeJa": "format と print の日本語の辞書"
 }

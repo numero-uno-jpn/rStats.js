@@ -32,6 +32,9 @@ Common analyses written in R and in rStats.js side by side, on R's example data 
 11. [Splines, ANOVA tables, free1way and resistant methods](11-splines-anova-free1way.md): natural splines in models
     and interpolating splines, `model.tables` and `se.contrast` with error strata, `free1way` with its data and power,
     `medpolish` and Tukey's line, projection pursuit regression.
+12. [Printing results](12-printing-results.md): `format` and `print` for any result, in English, Japanese or a
+    language of one's own, as Markdown, and the blocks for a renderer of one's own (its outputs are checked by
+    `test/guide12.test.ts`).
 
 See also [model formulas](../formulas.md), [plotting the results](../plotting.md) and the
 [differences from R](../differences-from-r.md).

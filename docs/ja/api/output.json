@@ -1,0 +1,102 @@
+{
+  "Block#summary": {
+    "hash": "7c88e6b66359",
+    "en": "One block of {@link toBlocks}' output: a heading, a line, aligned fields, a table, a list or a note.",
+    "ja": "{@link toBlocks} の出力の 1 つのブロックです。見出し・行・揃えた項目・表・リスト・注のいずれかです。"
+  },
+  "FormatLocale#summary": {
+    "hash": "19b50904b5eb",
+    "en": "The words of one language for format() and print().",
+    "ja": "format() と print() の 1 つの言語の語です。"
+  },
+  "FormatLocale.explain#summary": {
+    "hash": "a2af24f54097",
+    "en": "Explanations of the properties a family's layout shows (`{ htest: { pValue: \"...\" } }`), for `explain: true`",
+    "ja": "族の並べ方が示すプロパティの説明 (`{ htest: { pValue: \"...\" } }`)。`explain: true` のときに使います。"
+  },
+  "FormatLocale.labels#summary": {
+    "hash": "e156e90896d0",
+    "en": "Labels of result properties by their names (`pValue` -> `\"p-value\"`)",
+    "ja": "結果のプロパティの名前ごとのラベル (`pValue` -> `\"p-value\"`)"
+  },
+  "FormatLocale.messages#summary": {
+    "hash": "26bd78fa617a",
+    "en": "Messages with `{name}` placeholders",
+    "ja": "`{name}` の差し込みのある文"
+  },
+  "FormatLocale.tag#summary": {
+    "hash": "9317f6a7c681",
+    "en": "The language's tag (BCP 47), e.g. `\"en\"`, `\"ja\"`",
+    "ja": "言語のタグ (BCP 47)。例: `\"en\"`・`\"ja\"`"
+  },
+  "FormatLocale.terms#summary": {
+    "hash": "949f2febf135",
+    "en": "Translations of English strings carried by results (methods, names of estimates and null values)",
+    "ja": "結果が持つ英語の文字列 (手法名、推定値と帰無仮説の値の名前) の訳"
+  },
+  "FormatOptions#summary": {
+    "hash": "b8c8d93cb934",
+    "en": "Options of {@link format} and {@link print}.",
+    "ja": "{@link format} と {@link print} のオプションです。"
+  },
+  "FormatOptions.as#summary": {
+    "hash": "a61e594bef06",
+    "en": "`\"text\"` (default, for a console or a `<pre>`) or `\"markdown\"`.",
+    "ja": "`\"text\"` (既定。コンソールや `<pre>` 向け) または `\"markdown\"`。"
+  },
+  "FormatOptions.digits#summary": {
+    "hash": "887201df1c27",
+    "en": "Significant digits of numbers. Default `4`.",
+    "ja": "数の有効桁数。既定は `4`。"
+  },
+  "FormatOptions.explain#summary": {
+    "hash": "6945972f0b98",
+    "en": "Add explanations of what is shown (where the locale has them). Default `false`.",
+    "ja": "表示したものの説明を足す (言語の辞書にあるとき)。既定は `false`。"
+  },
+  "FormatOptions.full#summary": {
+    "hash": "0896df866d9b",
+    "en": "Show long vectors and nested objects too. Default `false` (they are listed by name).",
+    "ja": "長いベクトルや入れ子のオブジェクトも表示する。既定は `false` (名前だけを並べます)。"
+  },
+  "FormatOptions.locale#summary": {
+    "hash": "2c7377eb235b",
+    "en": "The words to use: English by default, `localeJa()`, or a locale of your own.",
+    "ja": "使う語: 既定は英語。`localeJa()` または独自の言語の辞書。"
+  },
+  "Text#summary": {
+    "hash": "68316416d5cf",
+    "en": "A final string, or a key of the locale's dictionaries (a label, a message with parameters, a term carried by a\nresult, an explanation), or a join of such texts.",
+    "ja": "確定した文字列、言語の辞書の鍵 (ラベル、差し込みのある文、結果が持つ用語、説明)、またはそれらをつないだものです。"
+  },
+  "format#@example": {
+    "hash": "f2167be5edf2",
+    "en": "⟦code1⟧",
+    "ja": "⟦code1⟧"
+  },
+  "format#summary": {
+    "hash": "ff22a954a570",
+    "en": "A result as readable text: a test as R prints it, a fitted model with its coefficient table, any other object field\nby field.\nNot an R function. It gives what print gives in R, as easily, without the exact layout.",
+    "ja": "結果を読みやすい文字にします。検定は R の表示のように、当てはめたモデルは係数の表で、ほかのオブジェクトは項目ごとに出します。\nR の関数ではありません。R の print が出すものを、同じように手軽に出します (並べ方は R と同じではありません)。"
+  },
+  "localeJa#@example": {
+    "hash": "f2167be5edf2",
+    "en": "⟦code1⟧",
+    "ja": "⟦code1⟧"
+  },
+  "localeJa#summary": {
+    "hash": "d328e479261a",
+    "en": "The Japanese words of {@link format} and {@link print}: pass `{ locale: localeJa() }`.\nNot an R function.",
+    "ja": "{@link format} と {@link print} の日本語の語です。`{ locale: localeJa() }` と渡します。\nR の関数ではありません。"
+  },
+  "print#summary": {
+    "hash": "37b44d658b47",
+    "en": "Writes {@link format}'s text to the console.\nNot an R function. It is the counterpart of print in R.",
+    "ja": "{@link format} の文字をコンソールに書きます。\nR の関数ではありません。R の print にあたります。"
+  },
+  "toBlocks#summary": {
+    "hash": "b62429038a35",
+    "en": "The language-neutral blocks of a result (headings, lines, fields, tables), for a renderer of your own.\nNot an R function.",
+    "ja": "結果の、言語に依らないブロック (見出し・行・項目・表)。独自の描画に使います。\nR の関数ではありません。"
+  }
+}

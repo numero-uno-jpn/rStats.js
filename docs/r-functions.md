@@ -41,6 +41,15 @@ each function in detail: [the API reference](https://numero-uno-jpn.github.io/rS
 | `emmeans::test.emmGrid()` | `emmTest` | Tests of a grid's rows, or with `joint: true` the joint Wald test of each `by` group, as R's `test(emm, joint = TRUE)`. |
 | `pbkrtest::vcovAdj()`, `pbkrtest::get_Lb_ddf()` | `kenwardRoger` | The Kenward-Roger approximation of an lmer fit: the adjusted covariance of the fixed effects, the covariance of the variance parameters (`W`) and the denominator df of a hypothesis L β = 0 (`ddf(L)`), which emmeans uses for lmer fits by default. |
 
+## Readable text of results (`rStats.js/format`)
+
+| R | rStats.js | Description |
+| --- | --- | --- |
+| (not in R) | `format` | A result as readable text: a test as R prints it, a fitted model with its coefficient table, any other object field by field. |
+| (not in R) | `localeJa` | The Japanese words of `format` and `print`: pass `{ locale: localeJa() }`. |
+| (not in R) | `print` | Writes `format`'s text to the console. |
+| (not in R) | `toBlocks` | The language-neutral blocks of a result, for a renderer of your own. |
+
 ## Reading data files (`rStats.js/io`)
 
 | R | rStats.js | Description |
