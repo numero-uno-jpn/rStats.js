@@ -26,7 +26,7 @@ const decided: Record<string, Record<string, string>> = {};
  * are compared with the high-precision references (scripts/mpmath/precleanroom_<group>.py) instead, until the group
  * is recorded again. The log records each step.
  */
-const inProgress: Record<string, readonly string[]> = { G2: ["dkumar ", "pkumar ", "qkumar ", "rkumar ", "dinvgamma ", "pinvgamma ", "qinvgamma ", "rinvgamma ", "dlaplace ", "plaplace ", "qlaplace ", "rlaplace ", "dpareto ", "ppareto ", "qpareto ", "rpareto "] };
+const inProgress: Record<string, readonly string[]> = { G2: ["dkumar ", "pkumar ", "qkumar ", "rkumar ", "dinvgamma ", "pinvgamma ", "qinvgamma ", "rinvgamma ", "dlaplace ", "plaplace ", "qlaplace ", "rlaplace ", "dpareto ", "ppareto ", "qpareto ", "rpareto ", "darcsine ", "parcsine ", "qarcsine ", "rarcsine "] };
 
 const cases = precleanroomCases();
 for (const [group, rec] of Object.entries(fixture.groups)) {

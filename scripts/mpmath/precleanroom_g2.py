@@ -153,7 +153,39 @@ def pareto_ref(kind, params, log, lower, logp, index):
     return B * Q ** (-1 / A)
 
 
+def arcsine_ref(kind, params, log, lower, logp, index):
+    a = params.get("a")
+    b = params.get("b")
+    a = 0.0 if a is None else a
+    b = 1.0 if b is None else b
+    if not (math.isfinite(a) and math.isfinite(b) and a < b):
+        return None
+    A, B = mp.mpf(a), mp.mpf(b)
+    W = B - A
+    if kind in ("d", "p"):
+        x = points(a, b)[index]
+        if not (math.isfinite(x) and a < x < b):
+            return None
+        X = mp.mpf(x)
+        if kind == "d":
+            f = 1 / (mp.pi * mp.sqrt((X - A) * (B - X)))
+            return mp.log(f) if log else f
+        P = 2 / mp.pi * mp.asin(mp.sqrt((X - A) / W))
+        v = P if lower else 1 - P
+        return mp.log(v) if logp else v
+    p = (LOGPS if logp else PS)[index]
+    if not math.isfinite(p):
+        return None
+    pr = mp.exp(mp.mpf(p)) if logp else mp.mpf(p)
+    if not (0 < pr < 1):
+        return None
+    P = pr if lower else 1 - pr
+    return A + W * mp.sin(mp.pi * P / 2) ** 2
+
+
 def reference(kind, fam, params, log, lower, logp, index):
+    if fam == "arcsine":
+        return arcsine_ref(kind, params, log, lower, logp, index)
     if fam == "pareto":
         return pareto_ref(kind, params, log, lower, logp, index)
     if fam == "laplace":
