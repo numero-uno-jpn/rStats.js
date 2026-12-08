@@ -421,20 +421,29 @@ async function testRunModal(page) {
 
   // an htest: R-like print, warnings, the JSON tab
   await runCode("const x = [1, 2, 3, 4, 5];\nconst y = [2, 4, 5, 4, 6.5];\ntTest(x, y);");
+  // an object result opens on the Readable tab: what rStats.js/format prints (from 1.39.0)
+  const firstTab = await page.$eval('[data-testid="run-out"] [role="tab"][aria-selected="true"]', (b) => b.dataset.testid);
+  const readable = await page.textContent(tid("run-readable"));
+  check("run: an object result opens on the Readable tab (format)", firstTab === "run-tab-readable" && readable.includes("Welch Two Sample t-test") && /p-value = [\d.]+/.test(readable), `${firstTab} ${readable}`);
+  await page.click(tid("run-tab-summary"));
   const ht = await page.textContent(tid("run-htest"));
   check("run: htest printed like R", ht.includes("Welch Two Sample t-test") && /t = -?[\d.]+, df = [\d.]+, p-value = [\d.]+/.test(ht) && ht.includes("percent confidence interval") && ht.includes("mean of x"), ht);
   await page.click(tid("run-tab-json"));
   check("run: JSON tab shows the raw fields", (await page.textContent(tid("run-json"))).includes("pValue"));
   await runCode("chisqTest([[1, 2], [3, 4]]);");
+  await page.click(tid("run-tab-summary"));
   check("run: warnings shown prominently", (await page.$$(tid("run-warnings"))).length === 1 && (await page.textContent(tid("run-warnings"))).length > 12);
 
   // a model: the coefficient table
   await runCode('lm("y ~ x", { x: [1, 2, 3, 4, 5, 6], y: [2.1, 3.9, 6.2, 7.8, 10.1, 12.2] });');
+  check("run: lm's Readable tab has its coefficients", (await page.textContent(tid("run-readable"))).includes("(Intercept)"));
+  await page.click(tid("run-tab-summary"));
   const coef = await page.$$eval(`${tid("run-coef")} tbody tr`, (rows) => rows.map((r) => r.textContent));
   check("run: lm gives a coefficient table", coef.length === 2 && coef[0].includes("(Intercept)"), coef.join(" | "));
 
   // numbers and matrices as tables, special values and typed arrays in the JSON tree
   await runCode("[[1, 2, 3], [4, 5, 6]];");
+  check("run: no Readable tab for an array", (await page.$$(tid("run-tab-readable"))).length === 0);
   check("run: a matrix as a table", (await page.$$(`${tid("run-summary")} table.matrix tbody tr`)).length === 2);
   await runCode("new Float64Array([1, NaN, Infinity, -0]);");
   const vec = await page.textContent(tid("run-summary"));
@@ -498,6 +507,11 @@ async function testRunModal(page) {
   await page.locator('[data-testid="panel-tests"] [data-testid="example-card"] .run-btn').first().click();
   await done();
   check("run: Japanese text", (await page.textContent(tid("run-again"))) === "もう一度実行" && (await page.textContent(tid("run-stop"))) === "中止");
+  // the first example of the tests tab is format's; the Readable tab in Japanese (localeJa)
+  check("run: format's example first on the tests tab", (await page.$eval('[data-testid="panel-tests"] [data-testid="example-card"]', (c) => c.dataset.id)) === "format-print");
+  await runCode("tTest([5.1, 4.9, 6.2, 5.8], [4.1, 4.5, 5.0, 4.8]);");
+  const ja = await page.textContent(tid("run-readable"));
+  check("run: the Readable tab in Japanese", (await page.textContent(tid("run-tab-readable"))) === "読みやすい表示" && ja.includes("Welch の 2 標本 t 検定") && ja.includes("p 値"), ja);
   await page.keyboard.press("Escape");
   await page.click(tid("lang-toggle"));
   await noErrors(page, "run");

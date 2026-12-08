@@ -11,6 +11,17 @@
 - 試験: Mac の全体 (Node 24) 1051 ファイル・11922 件 緑、tsc 通る。ブラウザ 1528/1528。Linux Node 22 (Docker) で format・
   formatAll・guide12・demo・categories の 1205 件中 1204 件 緑。赤の 1 件と docExamples は x86_64 のエミュレーションで esbuild が
   "fatal error: fault" で止まる既知の環境要因 (TypeScript の例 6 つ)、CI に任せる。
+- **公開した (2026-12-09)**: Issue #591 (記録して閉じた)、main a368dc56 (作業ブランチのツリー、commit-tree)、CI 緑 (一度で。
+  本物の Linux では docExamples も通る)、タグ v1.39.0、Release 成功、npm 承認済み (latest 1.39.0、stage id
+  bedd0c64-ada6-4c38-b01d-dc8fa018e083)、`archive/format-1.39`。公開後の確認: jsDelivr 200 (rstats.js・format.js)、Pages の API
+  (英日) v1.39.0 に format の頁、公開中のデモが v1.39.0 を読みエラーなし、例 484 件すべて一致 (format-print も)。
+- **公開後のデモの改善 (2026-12-09、ユーザーの指示)**: ユーザーが format の例を見つけられなかった (検定タブの 81 件の 80 番目、
+  出力はコンソールのタブだけ)。(a) [実行] の結果がオブジェクトなら最初に「読みやすい表示」のタブ (format の出力、画面の言語。
+  demo/exampleEval.js の readableText・demo/runModal.js)、(b) format の例を検定タブの先頭に。ブラウザ試験 1533/1533、demo.test 緑
+  (src は不変なので全体の試験は流していない)。CHANGELOG の Unreleased に 1 行。**ユーザーの指示で Actions を走らせずに公開**:
+  main のコミットに [skip ci] (CI と Pages の push の起動を止める)、Pages だけ workflow_dispatch で 1 回。
+- 手元のブランチ dev/format・dev/print-htest・dev/audit-precleanroom と作業ツリー wt-format は未削除 (消す前にユーザーに確認)。
+- 次の版は未定 (ROADMAP の候補: glm.nb・nlme・boot・mgcv。表示の R との照合は保留の計画のまま)。
 - **この shell の既定の node は v18 (/usr/local/bin)**。`export PATH=~/.local/share/fnm/node-versions/v24.19.0/installation/bin:$PATH`。
 
 ## クリーンルーム前のコードの棚卸し (完了) と /format (完成、未公開) (2026-12-08、セッション 64)

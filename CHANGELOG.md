@@ -7,6 +7,14 @@ While the version is 0.x, a minor release (0.y.0) may contain breaking changes;
 they are listed under **Breaking** for each release. From 1.0.0 the project follows
 [Semantic Versioning](https://semver.org/).
 
+## Unreleased
+
+### Changed
+
+- The demo (published from main, with 1.39.0): the result of [Run] opens on a "Readable" tab for an object result (a
+  test, a model): what `format` prints for it, in the page's language; and the example of `format` and `print` is the
+  first of the tests tab.
+
 ## 1.39.0 - 2026-12-09
 
 Readable output of results: `@numero-uno-jpn/rstats/format` (the user's decisions of 2026-12-08: as easy as R's

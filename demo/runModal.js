@@ -1,9 +1,10 @@
 // The [Run] button of the JavaScript code blocks: a modal dialog with the code (editable), [Run again] and [Stop], and
-// the result in a "Summary" and a "JSON" tab (demo/resultView.js). The code runs in a module worker of its own
+// the result in a "Summary" and a "JSON" tab (demo/resultView.js), and first, for an object result, a "Readable" tab with
+// what rStats.js/format prints for it in the page's language (from 1.39.0). The code runs in a module worker of its own
 // (demo/exampleWorker.js, the same library files as the page), so the page never blocks; [Stop] terminates the worker
 // and starts a fresh one. Without Worker support (or with ?worker=0) the code runs on the page itself.
 
-import { t } from "./i18n.js";
+import { getLang, t } from "./i18n.js";
 import { jsonTree, summaryView } from "./resultView.js";
 import { h, setChildren, uid } from "./util.js";
 import { runCode } from "./exampleEval.js";
@@ -191,6 +192,14 @@ export function createRunModal(ctx) {
     }
     const views = [];
     if (data.ok) {
+      const text = data.readable && (getLang() === "ja" ? (data.readable.ja ?? data.readable.en) : data.readable.en);
+      if (text) {
+        views.push([
+          "readable",
+          "run.tab.readable",
+          () => h("div", {}, h("p", { class: "hint", i18n: "run.readable.note" }), h("pre", { class: "run-console run-readable", tabindex: "0", "data-testid": "run-readable", text })),
+        ]);
+      }
       views.push(["summary", "run.tab.summary", () => summaryView(data.value)], ["json", "run.tab.json", () => jsonTree(data.value)]);
     }
     if (data.logs?.length) {

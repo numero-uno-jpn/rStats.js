@@ -83,10 +83,25 @@ export function sanitize(v, seen = new Set(), depth = 0) {
 }
 
 /**
+ * The result as format prints it (rStats.js/format, from 1.39.0), in English and Japanese, for the [Run] modal's
+ * "Readable" tab: only for an object (a test, a model, a list of values), not for numbers, arrays, maps or errors; null
+ * when the loaded release has no format or format throws
+ */
+function readableText(lib, value) {
+  if (typeof lib.format !== "function" || value === null || typeof value !== "object") return null;
+  if (Array.isArray(value) || ArrayBuffer.isView(value) || value instanceof Map || value instanceof Set || value instanceof Date || value instanceof Error) return null;
+  try {
+    return { en: lib.format(value), ja: typeof lib.localeJa === "function" ? lib.format(value, { locale: lib.localeJa() }) : null };
+  } catch {
+    return null;
+  }
+}
+
+/**
  * Runs code as it would run pasted into a console that has the library's functions in scope: statements, then the value
  * of the last expression is the result (a global eval, whose completion value that is). The import lines of the demo's
- * code are dropped (the names are in scope already). Returns { ok: true, value, logs, ms } or { ok: false, name,
- * message, logs, ms }; the value can be posted (sanitize).
+ * code are dropped (the names are in scope already). Returns { ok: true, value, readable, logs, ms } or { ok: false,
+ * name, message, logs, ms }; the value can be posted (sanitize), readable is readableText's.
  */
 export function runCode(lib, code) {
   for (const n of Object.keys(lib)) {
@@ -114,7 +129,8 @@ export function runCode(lib, code) {
       if (!(e instanceof SyntaxError) || !trimmed.startsWith("{")) throw e;
       value = (0, eval)(src);
     }
-    return { ok: true, value: sanitize(value), logs, ms: performance.now() - t0 };
+    const ms = performance.now() - t0;
+    return { ok: true, value: sanitize(value), readable: readableText(lib, value), logs, ms };
   } catch (e) {
     return { ok: false, name: e?.name ?? "Error", message: String(e?.message ?? e), logs, ms: performance.now() - t0 };
   } finally {
