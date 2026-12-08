@@ -56,7 +56,7 @@ export interface CkmeansFit {
   readonly betweenss: number;
   /** The BIC of each k tried (one value for a fixed k), with its k */
   readonly bic: readonly { readonly k: number; readonly bic: number }[];
-  /** Warnings (k reduced to the number of distinct values) */
+  /** Warnings (k reduced to the number of distinct values, a choice at an end of the range of k) */
   readonly warnings: readonly string[];
 }
 

@@ -1014,3 +1014,14 @@
 | quote (character) | 引用符 | 新規 |
 | separator | 区切り文字 | 新規。`sep` |
 | padding | パディング | 新規。`readXpt` の警告 (ユーザーの指定 2026-12-07) |
+| silhouette (width) | シルエット (幅) | 1.38.0。`silhouette` |
+| neighbor (silhouette) | 隣 (最も近い他のクラスタ) | 1.38.0。`silhouette` |
+| class intervals | 階級区分 | 1.38.0。`classIntervals`。style は英字のまま |
+| choropleth map | 階級区分図 | 1.38.0 |
+| natural breaks | 自然な区切り | 1.38.0。fisher・jenks |
+| head/tail breaks | 頭部 (head)・裾 | 1.38.0。style "headtails" |
+| bagged clustering | バギングによるクラスタリング | 1.38.0。style "bclust" |
+| jitter | 揺らす | 1.38.0。classInt の rtimes |
+| naive Bayes classifier | 単純ベイズ分類器 | 1.38.0。`naiveBayes` |
+| Laplace smoothing | ラプラス平滑化 | 1.38.0。`laplace` |
+| optimal one-dimensional k-means | 1 次元の最適な k-means | 1.38.0。`ckmeans` |

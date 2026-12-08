@@ -324,6 +324,236 @@
     "en": "The coefficients: one row per y variable, one column per canonical variate.",
     "ja": "係数です。行が y の変数、列が正準変量に対応します。"
   },
+  "CkmeansFit#summary": {
+    "hash": "68706782de01",
+    "en": "The result of {@link ckmeans}: the clusters as Ckmeans.1d.dp gives them, numbered by increasing center.",
+    "ja": "{@link ckmeans} の結果です。Ckmeans.1d.dp と同じ形のクラスタで、中心の小さい順に番号が付きます。"
+  },
+  "CkmeansFit.betweenss#summary": {
+    "hash": "216562a534e9",
+    "en": "`totss - totWithinss`",
+    "ja": "`totss - totWithinss`"
+  },
+  "CkmeansFit.bic#summary": {
+    "hash": "d321b0cd2e38",
+    "en": "The BIC of each k tried (one value for a fixed k), with its k",
+    "ja": "試した各 k の BIC と、その k です (k を固定したときは 1 つ)"
+  },
+  "CkmeansFit.centers#summary": {
+    "hash": "3bafbbf88874",
+    "en": "The (weighted) mean of each cluster, increasing",
+    "ja": "各クラスタの (重み付き) 平均です。小さい順です"
+  },
+  "CkmeansFit.cluster#summary": {
+    "hash": "ee228db897a9",
+    "en": "The cluster (1 to k) of each value, in the order given",
+    "ja": "各値のクラスタ (1〜k) です。値を与えた順です"
+  },
+  "CkmeansFit.size#summary": {
+    "hash": "b667f294f2a0",
+    "en": "The size of each cluster: the number of its values, or the sum of their weights",
+    "ja": "各クラスタの大きさです。値の個数、または重みの和です"
+  },
+  "CkmeansFit.totWithinss#summary": {
+    "hash": "8534284ab6bf",
+    "en": "The sum of `withinss`",
+    "ja": "`withinss` の和です"
+  },
+  "CkmeansFit.totss#summary": {
+    "hash": "25a530d643d4",
+    "en": "The (weighted) total sum of squares about the mean",
+    "ja": "平均のまわりの (重み付き) 全平方和です"
+  },
+  "CkmeansFit.warnings#summary": {
+    "hash": "33adcb17c7d8",
+    "en": "Warnings (k reduced to the number of distinct values, a choice at an end of the range of k)",
+    "ja": "警告です (k を異なる値の数まで減らしたとき、k の範囲の端を選んだとき)"
+  },
+  "CkmeansFit.withinss#summary": {
+    "hash": "b0280b3b5f80",
+    "en": "The (weighted) sum of squares within each cluster",
+    "ja": "各クラスタの (重み付き) クラスタ内平方和です"
+  },
+  "CkmeansOptions#summary": {
+    "hash": "c9cdf6f5fb9f",
+    "en": "Options of {@link ckmeans}.",
+    "ja": "{@link ckmeans} のオプションです。"
+  },
+  "CkmeansOptions.estimateK#summary": {
+    "hash": "578681f359fc",
+    "en": "How a range of k is chosen: \"BIC\" (the default: the normal mixture of the clusters) or \"BIC 3.4.12\" (each value in\nits own cluster only, the criterion of Ckmeans.1d.dp 3.4.12)",
+    "ja": "k の範囲からの選び方です。\"BIC\" (既定: クラスタの正規混合) または \"BIC 3.4.12\" (値がそれぞれ\n1 つだけのクラスタの扱いのみ異なる、Ckmeans.1d.dp 3.4.12 の基準) です"
+  },
+  "CkmeansOptions.method#summary": {
+    "hash": "ff5794fabc93",
+    "en": "Ckmeans.1d.dp's `method` (\"linear\", \"loglinear\", \"quadratic\"): the speed of its dynamic programming; the clusters\nare the same. Accepted for compatibility (rStats.js always uses its divide and conquer)",
+    "ja": "Ckmeans.1d.dp の `method` (\"linear\"、\"loglinear\"、\"quadratic\") です。動的計画法の速さの違いで、クラスタは\n同じです。互換のために受け付けます (rStats.js は常に分割統治法を使います)"
+  },
+  "CkmeansOptions.y#summary": {
+    "hash": "f3ea3b8b6731",
+    "en": "Weights of the values (Ckmeans.1d.dp's `y`): one per value, or one for all. Default 1",
+    "ja": "値の重みです (Ckmeans.1d.dp の `y`)。値ごとに 1 つ、またはすべてに 1 つです。既定は 1 です"
+  },
+  "ClassIntervalStyle#summary": {
+    "hash": "4f29927c078e",
+    "en": "The styles of {@link classIntervals}",
+    "ja": "{@link classIntervals} の style です"
+  },
+  "ClassIntervalsOptions#summary": {
+    "hash": "157cd534dd35",
+    "en": "Options of {@link classIntervals}: classInt's arguments, and those it passes on to the style's method.",
+    "ja": "{@link classIntervals} のオプションです。classInt の引数と、classInt が style の手法に渡す引数です。"
+  },
+  "ClassIntervalsOptions.algorithm#summary": {
+    "hash": "b5e674076888",
+    "en": "style \"kmeans\": kmeans's `algorithm`",
+    "ja": "style \"kmeans\": kmeans の `algorithm` です"
+  },
+  "ClassIntervalsOptions.baseCenters#summary": {
+    "hash": "c0d4866537d4",
+    "en": "style \"bclust\": the number of k-means centers in each sample (e1071's `base.centers`). Default 20",
+    "ja": "style \"bclust\": 各標本での k-means の中心の数です (e1071 の `base.centers`)。既定は 20 です"
+  },
+  "ClassIntervalsOptions.dataPrecision#summary": {
+    "hash": "d4da9adf58ef",
+    "en": "The number of decimals of the data (classInt's `dataPrecision`): kept in the result, the breaks are not rounded",
+    "ja": "データの小数点以下の桁数です (classInt の `dataPrecision`)。結果に残すだけで、区切りは丸めません"
+  },
+  "ClassIntervalsOptions.fixedBreaks#summary": {
+    "hash": "dae8def7127b",
+    "en": "style \"fixed\": the breaks",
+    "ja": "style \"fixed\": 区切りです"
+  },
+  "ClassIntervalsOptions.gridsize#summary": {
+    "hash": "4825cb5dc910",
+    "en": "style \"dpih\": the number of points of the binning grid (KernSmooth's `gridsize`). Default 401",
+    "ja": "style \"dpih\": ビン化の格子の点の数です (KernSmooth の `gridsize`)。既定は 401 です"
+  },
+  "ClassIntervalsOptions.hclustMethod#summary": {
+    "hash": "bc5d4aa26494",
+    "en": "style \"bclust\": the linkage of the tree of the centers (e1071's `hclust.method`). Default \"average\"",
+    "ja": "style \"bclust\": 中心の木の連結法です (e1071 の `hclust.method`)。既定は \"average\" です"
+  },
+  "ClassIntervalsOptions.intervalClosure#summary": {
+    "hash": "db053b8bcb3b",
+    "en": "Whether the intervals are closed on the left (the default, \"[a, b)\") or the right (\"(a, b]\"); jenks gives \"right\"",
+    "ja": "区間を左で閉じる (既定、\"[a, b)\") か右で閉じる (\"(a, b]\") かです。jenks は \"right\" になります"
+  },
+  "ClassIntervalsOptions.iqrMult#summary": {
+    "hash": "df98600ac4de",
+    "en": "style \"box\": the multiple of the interquartile range for the fences (classInt's `iqr_mult`). Default 1.5",
+    "ja": "style \"box\": 柵に使う四分位範囲の倍数です (classInt の `iqr_mult`)。既定は 1.5 です"
+  },
+  "ClassIntervalsOptions.iterBase#summary": {
+    "hash": "1dcacc84445a",
+    "en": "style \"bclust\": the number of bootstrap samples (e1071's `iter.base`). Default 10",
+    "ja": "style \"bclust\": ブートストラップ標本の数です (e1071 の `iter.base`)。既定は 10 です"
+  },
+  "ClassIntervalsOptions.iterMax#summary": {
+    "hash": "90ed3dbac427",
+    "en": "style \"kmeans\": kmeans's `iter.max`",
+    "ja": "style \"kmeans\": kmeans の `iter.max` です"
+  },
+  "ClassIntervalsOptions.largeN#summary": {
+    "hash": "eda3a76a820e",
+    "en": "Above this many distinct values, styles \"fisher\" and \"jenks\" work on a random sample (classInt's `largeN`). Default 3000",
+    "ja": "異なる値がこの数を超えると、style \"fisher\" と \"jenks\" は無作為標本で計算します (classInt の `largeN`)。既定は 3000 です"
+  },
+  "ClassIntervalsOptions.level#summary": {
+    "hash": "71fe4e13eca9",
+    "en": "style \"dpih\": the levels of the plug-in (KernSmooth's `level`, 0 to 5). Default 2",
+    "ja": "style \"dpih\": プラグインの段数です (KernSmooth の `level`、0〜5)。既定は 2 です"
+  },
+  "ClassIntervalsOptions.method#summary": {
+    "hash": "80ec348d3038",
+    "en": "style \"hclust\": the linkage (hclust's `method`). Default \"complete\"",
+    "ja": "style \"hclust\": 連結法です (hclust の `method`)。既定は \"complete\" です"
+  },
+  "ClassIntervalsOptions.nstart#summary": {
+    "hash": "44e2bc16eb05",
+    "en": "style \"kmeans\": kmeans's `nstart`",
+    "ja": "style \"kmeans\": kmeans の `nstart` です"
+  },
+  "ClassIntervalsOptions.rangeX#summary": {
+    "hash": "9bcad334c476",
+    "en": "style \"dpih\": the range of the grid, and the first break (KernSmooth's `range.x`). Default the range of the values",
+    "ja": "style \"dpih\": 格子の範囲で、最初の区切りでもあります (KernSmooth の `range.x`)。既定は値の範囲です"
+  },
+  "ClassIntervalsOptions.rtimes#summary": {
+    "hash": "80d4f45e6cc2",
+    "en": "styles \"kmeans\" and \"bclust\": the number of copies of the values to jitter and cluster together. Default 3",
+    "ja": "style \"kmeans\" と \"bclust\": 揺らして一緒にクラスタリングする値の複製の数です。既定は 3 です"
+  },
+  "ClassIntervalsOptions.sampProp#summary": {
+    "hash": "803d481acc89",
+    "en": "The share of the distinct values in that sample (classInt's `samp_prop`). Default 0.1",
+    "ja": "その標本の大きさの、異なる値の数に対する割合です (classInt の `samp_prop`)。既定は 0.1 です"
+  },
+  "ClassIntervalsOptions.scalest#summary": {
+    "hash": "fdaaacdafb7c",
+    "en": "style \"dpih\": the scale estimate (KernSmooth's `scalest`). Default \"minim\" (the smaller of the two)",
+    "ja": "style \"dpih\": 尺度の推定量です (KernSmooth の `scalest`)。既定は \"minim\" (2 つの小さい方) です"
+  },
+  "ClassIntervalsOptions.sdM#summary": {
+    "hash": "151e2715465c",
+    "en": "style \"sd\": the multiples of the standard deviation about the mean (classInt's `sd_m`); default from pretty()",
+    "ja": "style \"sd\": 平均のまわりの標準偏差の倍数です (classInt の `sd_m`)。既定は pretty() で決めます"
+  },
+  "ClassIntervalsOptions.style#summary": {
+    "hash": "99149d9a7ca0",
+    "en": "The style (classInt's `style`). Default \"quantile\"",
+    "ja": "style です (classInt の `style`)。既定は \"quantile\" です"
+  },
+  "ClassIntervalsOptions.thr#summary": {
+    "hash": "fc94b7f64b99",
+    "en": "style \"headtails\": the largest share of the values in the head for another break. Default 0.4",
+    "ja": "style \"headtails\": さらに区切るための、頭部に入る値の割合の上限です。既定は 0.4 です"
+  },
+  "ClassIntervalsOptions.truncate#summary": {
+    "hash": "5721991d70a5",
+    "en": "style \"dpih\": leave out values outside rangeX (true, the default) or count them at its ends",
+    "ja": "style \"dpih\": rangeX の外の値を除く (true、既定) か、両端に数える かです"
+  },
+  "ClassIntervalsOptions.type#summary": {
+    "hash": "1cb12912fa63",
+    "en": "style \"quantile\": the type of the quantiles (1 to 9). Default 7",
+    "ja": "style \"quantile\": 分位点の type (1〜9) です。既定は 7 です"
+  },
+  "ClassIntervalsOptions.warnLargeN#summary": {
+    "hash": "400f59f3c064",
+    "en": "false: no sampling (and no warning) for large inputs (classInt's `warnLargeN`). Default true",
+    "ja": "false のとき、大きな入力でも標本化しません (警告も出しません) (classInt の `warnLargeN`)。既定は true です"
+  },
+  "ClassIntervalsOptions.warnSmallN#summary": {
+    "hash": "16e2c39c556f",
+    "en": "false: no warnings when n reaches the number of distinct values (classInt's `warnSmallN`). Default true",
+    "ja": "false のとき、n が異なる値の数に達しても警告しません (classInt の `warnSmallN`)。既定は true です"
+  },
+  "ClassIntervalsResult#summary": {
+    "hash": "deecd86bfdbd",
+    "en": "The class intervals of a variable (classInt's `classIntervals` object).",
+    "ja": "変数の階級区分です (classInt の `classIntervals` オブジェクト)。"
+  },
+  "ClassIntervalsResult.brks#summary": {
+    "hash": "a7c6427df24e",
+    "en": "The breaks, increasing",
+    "ja": "区切りです。小さい順です"
+  },
+  "ClassIntervalsResult.nobs#summary": {
+    "hash": "afdcc014cd20",
+    "en": "The number of distinct values",
+    "ja": "異なる値の数です"
+  },
+  "ClassIntervalsResult.parameters#summary": {
+    "hash": "1c40c3b046e5",
+    "en": "style \"sd\": the mean and standard deviation",
+    "ja": "style \"sd\": 平均と標準偏差です"
+  },
+  "ClassIntervalsResult.var#summary": {
+    "hash": "31dbbf359c9a",
+    "en": "The values (missing values dropped)",
+    "ja": "値です (欠測値を除いたもの)"
+  },
   "CmdscaleInputTable.cols#summary": {
     "hash": "3b457c8626c6",
     "en": "Coordinate labels, or null for an unlabeled coordinate matrix.",
@@ -1394,6 +1624,66 @@
     "en": "One-based variable indices treated as supplementary.",
     "ja": "補助として扱う変数の 1 始まりのインデックスです。"
   },
+  "NaiveBayesFit#summary": {
+    "hash": "f9cb0e5842ce",
+    "en": "A naive Bayes classifier (e1071's `naiveBayes`).",
+    "ja": "単純ベイズ分類器です (e1071 の `naiveBayes`)。"
+  },
+  "NaiveBayesFit.apriori#summary": {
+    "hash": "1371e6aa6c90",
+    "en": "The number of training rows of each class (e1071's `apriori`)",
+    "ja": "各級の学習データの行数です (e1071 の `apriori`)"
+  },
+  "NaiveBayesFit.levels#summary": {
+    "hash": "10519f4feae3",
+    "en": "The classes (the levels of the response)",
+    "ja": "級 (応答の水準) です"
+  },
+  "NaiveBayesFit.predictors#summary": {
+    "hash": "b6ad1e645891",
+    "en": "The predictors in order, each with its table",
+    "ja": "予測変数を順に並べたもので、それぞれに表があります"
+  },
+  "NaiveBayesOptions#summary": {
+    "hash": "e6b0b17a405c",
+    "en": "Options of {@link naiveBayes}.",
+    "ja": "{@link naiveBayes} のオプションです。"
+  },
+  "NaiveBayesOptions.laplace#summary": {
+    "hash": "966f741bfcd9",
+    "en": "Laplace smoothing of the categorical predictors (e1071's `laplace`): added to every count. Default 0",
+    "ja": "カテゴリの予測変数のラプラス平滑化です (e1071 の `laplace`)。すべての度数に足します。既定は 0 です"
+  },
+  "NaiveBayesOptions.levels#summary": {
+    "hash": "8667e51c8ce3",
+    "en": "The levels of categorical columns (and of the class), in order; otherwise their sorted distinct values",
+    "ja": "カテゴリの列 (と級) の水準を順に与えます。与えないときは、異なる値を並べ替えたものです"
+  },
+  "NaiveBayesPredictOptions#summary": {
+    "hash": "7e2c5099ceb7",
+    "en": "Options of {@link naiveBayesPredict}.",
+    "ja": "{@link naiveBayesPredict} のオプションです。"
+  },
+  "NaiveBayesPredictOptions.eps#summary": {
+    "hash": "807408964bf7",
+    "en": "The bound under which a probability or standard deviation is replaced by `threshold`. Default 0",
+    "ja": "確率や標準偏差をこれ以下なら `threshold` に置き換える境目です。既定は 0 です"
+  },
+  "NaiveBayesPredictOptions.threshold#summary": {
+    "hash": "aedf0fffc218",
+    "en": "The value that replaces probabilities (and standard deviations) at most `eps`. Default 0.001",
+    "ja": "`eps` 以下の確率 (と標準偏差) を置き換える値です。既定は 0.001 です"
+  },
+  "NaiveBayesPredictOptions.type#summary": {
+    "hash": "ba166af9baf9",
+    "en": "`\"class\"` (the default: the most probable class of each row) or `\"raw\"` (the posterior probabilities)",
+    "ja": "`\"class\"` (既定: 各行の最も確からしい級) または `\"raw\"` (事後確率) です"
+  },
+  "NaiveBayesTable#summary": {
+    "hash": "342d191564e8",
+    "en": "A predictor of a {@link NaiveBayesFit}",
+    "ja": "{@link NaiveBayesFit} の予測変数です"
+  },
   "PrincompOptions#summary": {
     "hash": "292ea5a34b61",
     "en": "Options for {@link princomp}.",
@@ -1579,6 +1869,51 @@
     "en": "Normalized Sammon stress at this iteration.",
     "ja": "この反復における正規化された Sammon ストレスです。"
   },
+  "SilhouetteResult#summary": {
+    "hash": "7fc651888d77",
+    "en": "The silhouette of a clustering: per observation its cluster, its neighbour (the nearest other cluster) and its\nsilhouette width, and the summary of cluster's `summary.silhouette`.",
+    "ja": "クラスタリングのシルエットです。観測値ごとのクラスタ、隣 (最も近い他のクラスタ)、\nシルエット幅と、cluster の `summary.silhouette` の要約です。"
+  },
+  "SilhouetteResult.avgWidth#summary": {
+    "hash": "00ec48811fba",
+    "en": "The mean silhouette width of all observations (R's avg.width)",
+    "ja": "全観測値のシルエット幅の平均です (R の avg.width)"
+  },
+  "SilhouetteResult.clusAvgWidths#summary": {
+    "hash": "8d249728af35",
+    "en": "The mean silhouette width of each cluster (R's clus.avg.widths)",
+    "ja": "各クラスタのシルエット幅の平均です (R の clus.avg.widths)"
+  },
+  "SilhouetteResult.clusSizes#summary": {
+    "hash": "236561b8e595",
+    "en": "The number of observations of each cluster (R's clus.sizes)",
+    "ja": "各クラスタの観測値の数です (R の clus.sizes)"
+  },
+  "SilhouetteResult.cluster#summary": {
+    "hash": "d8174404e227",
+    "en": "The cluster of each observation (the codes given)",
+    "ja": "各観測値のクラスタです (与えた番号)"
+  },
+  "SilhouetteResult.clusters#summary": {
+    "hash": "c7c7a24585d2",
+    "en": "The cluster codes in increasing order (the order of the next two)",
+    "ja": "クラスタの番号を小さい順に並べたものです (次の 2 つの並び順)"
+  },
+  "SilhouetteResult.neighbor#summary": {
+    "hash": "5f68cfe5fe07",
+    "en": "The neighbour of each observation: the cluster, other than its own, at the smallest mean dissimilarity",
+    "ja": "各観測値の隣です。自分のクラスタ以外で、非類似度の平均が最も小さいクラスタです"
+  },
+  "SilhouetteResult.siSummary#summary": {
+    "hash": "f3f718823db7",
+    "en": "R's si.summary: the minimum, first quartile, median, mean, third quartile and maximum of the widths",
+    "ja": "R の si.summary です。幅の最小値、第 1 四分位数、中央値、平均、第 3 四分位数、最大値です"
+  },
+  "SilhouetteResult.silWidth#summary": {
+    "hash": "4e0a04a2150e",
+    "en": "The silhouette width of each observation, in [-1, 1] (R's sil_width)",
+    "ja": "各観測値のシルエット幅で、[-1, 1] にあります (R の sil_width)"
+  },
   "VarimaxOptions#summary": {
     "hash": "e91cdc454363",
     "en": "Options for {@link varimax}.",
@@ -1633,6 +1968,46 @@
     "hash": "ce7e0599090b",
     "en": "Canonical correlation analysis. Equivalent to R's `stats::cancor()`. Coefficients use the unscaled cross-products, with deterministic paired signs.",
     "ja": "正準相関分析です。R の `stats::cancor()` と同等です。係数には尺度化していない交差積を使用し、対応する符号を決定的に定めます。"
+  },
+  "ckmeans#@example": {
+    "hash": "f2167be5edf2",
+    "en": "⟦code1⟧",
+    "ja": "⟦code1⟧"
+  },
+  "ckmeans#@param k": {
+    "hash": "c861502f712f",
+    "en": "the number of clusters, or the range `[kmin, kmax]` to choose from (default `[1, 9]`)",
+    "ja": "クラスタの数、または選ぶ範囲 `[kmin, kmax]` (既定 `[1, 9]`)"
+  },
+  "ckmeans#@param x": {
+    "hash": "c5ae90b90b1c",
+    "en": "the values",
+    "ja": "値"
+  },
+  "ckmeans#summary": {
+    "hash": "e1170e7c5c6b",
+    "en": "Optimal one-dimensional k-means: the split of the values into k clusters of consecutive values that minimises the\nwithin-cluster sum of squares, by dynamic programming (no random start, unlike {@link kmeans}); with a range of k\n(`[kmin, kmax]`), the k of the largest Bayesian information criterion. Weights give a weighted clustering.\nEquivalent to `Ckmeans.1d.dp::Ckmeans.1d.dp()` in R.",
+    "ja": "1 次元の最適な k-means です。値を連続した値からなる k 個のクラスタに分け、クラスタ内平方和を最小にする\n分け方を動的計画法で求めます ({@link kmeans} と違い、無作為な初期値はありません)。k の範囲\n(`[kmin, kmax]`) を与えると、ベイズ情報量規準が最大の k を選びます。重みを与えると重み付きでクラスタリングします。\nR の `Ckmeans.1d.dp::Ckmeans.1d.dp()` と同等です。"
+  },
+  "classIntervals#@example": {
+    "hash": "f2167be5edf2",
+    "en": "⟦code1⟧",
+    "ja": "⟦code1⟧"
+  },
+  "classIntervals#@param n": {
+    "hash": "672b51fea48e",
+    "en": "the number of classes (default: Sturges' rule); styles \"fixed\", \"headtails\" and \"box\" do not use it",
+    "ja": "階級の数 (既定: Sturges の規則)。style \"fixed\"、\"headtails\"、\"box\" は使いません"
+  },
+  "classIntervals#@param x": {
+    "hash": "c5ae90b90b1c",
+    "en": "the values",
+    "ja": "値"
+  },
+  "classIntervals#summary": {
+    "hash": "df3f3f56ff7d",
+    "en": "Class intervals of a numeric variable, as for a choropleth map: the breaks of n classes by one of classInt's 14\nstyles. The styles are \"equal\" (equal widths), \"quantile\" (equal counts), \"pretty\" (round numbers), \"sd\" (multiples of the standard\ndeviation about the mean), \"fixed\" (`fixedBreaks`), \"maximum\" (at the largest gaps), \"headtails\" (repeated means of\nthe head, for heavy tails), \"box\" (the quartiles and the box plot's fences), \"fisher\" and \"jenks\" (the natural\nbreaks: the partition with the least within sum of squares), \"kmeans\" and \"hclust\" (the clusters of {@link kmeans}\nand {@link hclust}), \"dpih\" (the bin width of KernSmooth's dpih) and \"bclust\" (e1071's bagged clustering).\nMissing values are dropped with a warning; n defaults to Sturges' number of classes. Equivalent to\n`classInt::classIntervals()` in R.",
+    "ja": "階級区分図などのための、数値変数の階級区分です。classInt の 14 の style のいずれかで n 個の階級の区切りを\n求めます。style は \"equal\" (等幅)、\"quantile\" (等度数)、\"pretty\" (きりのよい数)、\"sd\" (平均のまわりの標準\n偏差の倍数)、\"fixed\" (`fixedBreaks`)、\"maximum\" (最も大きい隙間)、\"headtails\" (頭部の平均の繰り返し、裾の\n重い分布向け)、\"box\" (四分位数と箱ひげ図の柵)、\"fisher\" と \"jenks\" (自然な区切り: クラスタ内平方和が最小の\n分け方)、\"kmeans\" と \"hclust\" ({@link kmeans} と {@link hclust} のクラスタ)、\"dpih\" (KernSmooth の dpih のビン幅)、\n\"bclust\" (e1071 のバギングによるクラスタリング) です。\n欠測値は警告して除きます。n の既定は Sturges の階級数です。\nR の `classInt::classIntervals()` と同等です。"
   },
   "cmdscale#summary": {
     "hash": "8eeb2e2817e3",
@@ -1824,6 +2199,61 @@
     "en": "Computes multiple correspondence analysis for categorical columns.\nEquivalent to R's `ca::mjca()`.",
     "ja": "カテゴリ列の多重対応分析を計算します。\nR の `ca::mjca()` と同等です。"
   },
+  "naiveBayes(0)#@example": {
+    "hash": "f2167be5edf2",
+    "en": "⟦code1⟧",
+    "ja": "⟦code1⟧"
+  },
+  "naiveBayes(0)#@param data": {
+    "hash": "58ac757d9b08",
+    "en": "the training rows: the class column and the predictors",
+    "ja": "学習データの行: 級の列と予測変数"
+  },
+  "naiveBayes(0)#@param formula": {
+    "hash": "43c693df8db6",
+    "en": "`\"y ~ .\"` or `\"y ~ x1 + x2\"` (no transformations)",
+    "ja": "`\"y ~ .\"` または `\"y ~ x1 + x2\"` (変換は使えません)"
+  },
+  "naiveBayes(0)#summary": {
+    "hash": "f29d60e9813f",
+    "en": "A naive Bayes classifier: class priors from the class counts, a normal density within each class for each numeric\npredictor (its mean and standard deviation) and the proportions of the levels within each class for each\ncategorical one (strings, logicals; smoothed by `laplace`). Missing values are left out per predictor. Use\n{@link naiveBayesPredict} for the classes or posterior probabilities of new rows. Equivalent to `e1071::naiveBayes()`\nin R.",
+    "ja": "単純ベイズ分類器です。級の事前確率は級の度数から、数値の予測変数は級ごとの正規密度 (平均と標準偏差)、\nカテゴリの予測変数 (文字列、論理値) は級ごとの水準の割合 (`laplace` で平滑化) から求めます。欠測値は\n予測変数ごとに除きます。新しい行の級や事後確率には\n{@link naiveBayesPredict} を使います。R の `e1071::naiveBayes()`\nと同等です。"
+  },
+  "naiveBayes(1)#summary": {
+    "hash": "906c45090b5f",
+    "en": "A naive Bayes classifier from the predictors (columns of a data frame, or a matrix whose columns are named by\n`names`) and the classes, as e1071's `naiveBayes(x, y)`.",
+    "ja": "予測変数 (データフレームの列、または `names` で列に名前を付けた行列) と級から作る単純ベイズ分類器です。\ne1071 の `naiveBayes(x, y)` と同じです。"
+  },
+  "naiveBayesPredict(0)#@param fit": {
+    "hash": "8ad1db9a9cf5",
+    "en": "a result of {@link naiveBayes}",
+    "ja": "{@link naiveBayes} の結果"
+  },
+  "naiveBayesPredict(0)#@param newdata": {
+    "hash": "c55cedc04e2c",
+    "en": "the new rows: a column per predictor (or rows of a matrix in the order of the predictors)",
+    "ja": "新しい行: 予測変数ごとの列 (または予測変数の順の行列の行)"
+  },
+  "naiveBayesPredict(0)#summary": {
+    "hash": "607bbb7d6ef3",
+    "en": "The classes (or, with `type: \"raw\"`, the posterior probabilities of the classes) of new rows from a\n{@link naiveBayes} classifier. A missing value, or a level that training did not see, leaves its predictor out;\nprobabilities (and standard deviations) at most `eps` are replaced by `threshold`. Equivalent to\n`e1071::predict.naiveBayes()` in R.",
+    "ja": "{@link naiveBayes} の分類器による新しい行の級 (`type: \"raw\"` のときは級の事後確率) です。\n欠測値や、学習で現れなかった水準は、その予測変数を除きます。\n`eps` 以下の確率 (と標準偏差) は `threshold` に置き換えます。\nR の `e1071::predict.naiveBayes()` と同等です。"
+  },
+  "naiveBayesPredict(1)#@param fit": {
+    "hash": "8ad1db9a9cf5",
+    "en": "a result of {@link naiveBayes}",
+    "ja": "{@link naiveBayes} の結果"
+  },
+  "naiveBayesPredict(1)#@param newdata": {
+    "hash": "c55cedc04e2c",
+    "en": "the new rows: a column per predictor (or rows of a matrix in the order of the predictors)",
+    "ja": "新しい行: 予測変数ごとの列 (または予測変数の順の行列の行)"
+  },
+  "naiveBayesPredict(1)#summary": {
+    "hash": "607bbb7d6ef3",
+    "en": "The classes (or, with `type: \"raw\"`, the posterior probabilities of the classes) of new rows from a\n{@link naiveBayes} classifier. A missing value, or a level that training did not see, leaves its predictor out;\nprobabilities (and standard deviations) at most `eps` are replaced by `threshold`. Equivalent to\n`e1071::predict.naiveBayes()` in R.",
+    "ja": "{@link naiveBayes} の分類器による新しい行の級 (`type: \"raw\"` のときは級の事後確率) です。\n欠測値や、学習で現れなかった水準は、その予測変数を除きます。\n`eps` 以下の確率 (と標準偏差) は `threshold` に置き換えます。\nR の `e1071::predict.naiveBayes()` と同等です。"
+  },
   "princomp#@example": {
     "hash": "f2167be5edf2",
     "en": "⟦code1⟧",
@@ -1908,6 +2338,26 @@
     "hash": "f6d67282fe04",
     "en": "Maps dissimilarities into a lower-dimensional configuration by minimizing Sammon stress.\nEquivalent to R's `MASS::sammon()`.",
     "ja": "Sammon ストレスを最小化して、非類似度を低次元の配置に写像します。\nR の `MASS::sammon()` と同等です。"
+  },
+  "silhouette#@example": {
+    "hash": "f2167be5edf2",
+    "en": "⟦code1⟧",
+    "ja": "⟦code1⟧"
+  },
+  "silhouette#@param clusters": {
+    "hash": "548d1cd72a5c",
+    "en": "the cluster code of each observation (integers)",
+    "ja": "各観測値のクラスタの番号 (整数)"
+  },
+  "silhouette#@param d": {
+    "hash": "aaacdae9d20b",
+    "en": "the dissimilarities between the observations",
+    "ja": "観測値の間の非類似度"
+  },
+  "silhouette#summary": {
+    "hash": "2f8b103280ae",
+    "en": "Silhouette widths of a clustering: for each observation, how much closer it is to its own cluster than to the\nnearest other one (Rousseeuw 1987), with the summary of `summary.silhouette` (the mean width of each cluster and of\nall). `clusters` are integer codes, one per observation (the `cluster` of {@link kmeans} or the result of\n{@link cutree} can be given as they are); `d` the dissimilarities of the same observations ({@link dist}). Returns\nnull (R's NA) for a single cluster, or as many clusters as observations (with the `summary()` of R's result).\nEquivalent to `cluster::silhouette()` in R.",
+    "ja": "クラスタリングのシルエット幅です。各観測値が、最も近い他のクラスタより自分のクラスタにどれだけ近いか\n(Rousseeuw 1987) を、`summary.silhouette` の要約 (各クラスタと全体の幅の平均) とともに返します。\n`clusters` は観測値ごとの整数の番号です ({@link kmeans} の `cluster` や {@link cutree} の結果をそのまま\n与えられます)。`d` は同じ観測値の非類似度です ({@link dist})。\nクラスタが 1 つ、または観測値と同じ数のときは null (R の NA) を返します (R の結果の `summary()` とともに)。\nR の `cluster::silhouette()` と同等です。"
   },
   "varimax#@example": {
     "hash": "f1d53d219ef4",

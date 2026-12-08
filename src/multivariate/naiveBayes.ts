@@ -27,7 +27,11 @@ export interface NaiveBayesOptions {
   levels?: Record<string, readonly string[]>;
 }
 
-/** A predictor of a {@link NaiveBayesFit} */
+/**
+ * A predictor of a {@link NaiveBayesFit}
+ *
+ * @category Multivariate analysis
+ */
 export type NaiveBayesTable =
   | {
       /** A numeric predictor: its mean and standard deviation within each class (NaN for a class without values) */
