@@ -105,7 +105,7 @@ export function ckmeans(x: readonly number[], k: number | readonly [number, numb
   const warnings: string[] = [];
   const distinct = new Set(xs).size;
   if (kmax > distinct) {
-    warnings.push("Max number of clusters is greater than the unique number of elements in the input vector, and k.max is set to the number of unique number of input values.");
+    warnings.push("Max number of clusters is greater than the unique number of\nelements in the input vector, and k.max is set to the number of\nunique number of input values.\n");
     kmax = distinct;
     kmin = Math.min(kmin, kmax);
   }

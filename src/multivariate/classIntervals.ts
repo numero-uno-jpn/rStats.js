@@ -217,15 +217,16 @@ export function classIntervals(x: readonly (number | null)[], n?: number, option
   if (n !== undefined && !(Number.isInteger(n) && n >= 1)) throw new RangeError("n must be a whole number of classes");
   let brks: number[] | undefined;
   let parameters: { mean: number; sd: number } | undefined;
-  // the styles that use n: n at most the number of distinct values; at it, each value its own class
+  // the styles that use n: n at most the number of distinct values; at it, each value its own class. (classInt's
+  // messages have a backslash and "n" where a line break was meant: kept as R gives them)
   if (style !== "fixed" && style !== "headtails" && style !== "box" && style !== "dpih") {
     const small = options.warnSmallN ?? true;
     if (nn > nobs) {
-      if (small) warnings.push("n greater than number of different finite values\nn reset to number of different finite values");
+      if (small) warnings.push("n greater than number of different finite values\\nn reset to number of different finite values");
       nn = nobs;
     }
     if (nn === nobs) {
-      if (small) warnings.push("n same as number of different finite values\neach different finite value is a separate class");
+      if (small) warnings.push("n same as number of different finite values\\neach different finite value is a separate class");
       const d = distinct.slice(1).map((u, i) => u - distinct[i]!);
       brks = [distinct[0]! - d[0]! / 2, ...distinct.slice(1).map((u, i) => u - d[i]! / 2), distinct[nobs - 1]! + d[nobs - 2]! / 2];
       closure = options.intervalClosure ?? "left";
