@@ -641,8 +641,9 @@ function g5(): PrecleanroomCase[] {
   const GX = [0, 1e-300, 1e-10, 0.1, 0.5, 1, 2, 3, 10, 100, 170, 172, 200, 1000, 1e5, 1e10, 1e300, Infinity, -1, NaN];
   for (const x of GX) for (const a of GX) add5(`gammainc ${x} ${a}`, () => gammainc(x, a));
   for (const v of [-2, -1, -0.9999999, -0.5, -0.3, -1e-10, -1e-300, -0, 0, 1e-300, 1e-20, 1e-8, 0.1, 0.25, 0.4999999, 0.5, 0.75, 0.9, 0.999, 1 - 1e-10, 1 - 2 ** -53, 1, 1.5, 2, 2.5, NaN, 5e-324]) {
-    add5(`erfinv ${v}`, () => erfinv(v));
-    add5(`erfcinv ${v}`, () => erfcinv(v));
+    const t = Object.is(v, -0) ? "-0" : String(v);
+    add5(`erfinv ${t}`, () => erfinv(v));
+    add5(`erfcinv ${t}`, () => erfcinv(v));
   }
   const PN = [0, 1, 2, 2.5, 5, 10, 20, 100, 170, 171, 1000, 1e6, 1e15, 1e300, Infinity, -1, NaN, 0.5, 1e-10];
   for (const n of PN) for (const k of PN) add5(`perm ${n} ${k}`, () => perm(n, k));
@@ -676,7 +677,8 @@ function g5interp(): PrecleanroomCase[] {
   const XO = [-1, 0, 0.5, 1, 1.5, 2, 2.5, 3, 3.999, 4, 5, 1e-300, 2.5e-300, -1e308, 5e307, 1e308, NaN];
   for (const [name, x, y] of XY) {
     for (const o of [{}, { method: "constant" }, { method: "constant", f: 0.5 }, { method: "constant", f: 1 }, { method: "c" }, { method: "x" }, { rule: 2 }, { rule: [1, 2] }, { rule: 3 }, { yleft: -7, yright: 7 }, { f: 2, method: "constant" }, { ties: "min" }, { ties: "max" }, { ties: "ordered" }, { ties: (v: number[]) => v[v.length - 1]! }, { n: 4 }, { n: 0.5 }]) {
-      add5(`approx ${name} ${key(o)}`, () => approx(x, y, U({ xout: XO, ...o })));
+      const label = "ties" in o && typeof o.ties === "function" ? "tiesFn" : key(o);
+      add5(`approx ${name} ${label}`, () => approx(x, y, U({ xout: XO, ...o })));
     }
     add5(`approxN ${name}`, () => approx(x, y));
     for (const method of [undefined, "fmm", "natural", "periodic", "hyman", "foo"]) {
