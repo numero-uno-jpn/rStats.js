@@ -24,6 +24,10 @@ import { cor, cov } from "../../src/descriptive/cov.js";
 import { ecdf, hist, pretty } from "../../src/descriptive/hist.js";
 import { IQR, fivenum, mad, quantile } from "../../src/descriptive/quantile.js";
 import { rank } from "../../src/descriptive/rank.js";
+import { add, cbind, diag, divide, kronecker, matMul, matrix, multiply, outer, rbind, seq, subtract, t, type Operand } from "../../src/linalg/ops.js";
+import { lu, prcomp, type PrcompOptions } from "../../src/linalg/lu.js";
+import { setWarningHandler } from "../../src/internal/warnings.js";
+import type { Sample } from "../../src/htest/types.js";
 
 /** A result as a JSON value with the bits of every number (so that -0, NaN and the last bit count) */
 export function serial(v: unknown): unknown {
@@ -408,7 +412,139 @@ function g3(): PrecleanroomCase[] {
   return out;
 }
 
+
+/** The result of f and the warnings it reported (through the warning handler) */
+function warned(f: () => unknown): () => unknown {
+  return () => {
+    const w: string[] = [];
+    const prev = setWarningHandler((m, s) => w.push(`${s}: ${m}`));
+    try {
+      return [outcome(f), w];
+    } finally {
+      setWarningHandler(prev);
+    }
+  };
+}
+
+function g4(): PrecleanroomCase[] {
+  const G = "G4";
+  const out: PrecleanroomCase[] = [];
+  const add2 = (name: string, run: () => unknown) => out.push({ group: G, name, run: warned(run) });
+  const OPS: [string, Operand][] = [
+    ["s2", 2],
+    ["s0", 0],
+    ["sNaN", NaN],
+    ["v0", []],
+    ["v1", [3]],
+    ["v2", [1, 2]],
+    ["v3", [1, 2, 3]],
+    ["v4", [1, -2, 3.5, 0]],
+    ["v6", [1, 2, 3, 4, 5, 6]],
+    ["vInf", [Infinity, -1, NaN]],
+    ["vBig", [1e200, -1e200, 1e-200]],
+    ["f64", Float64Array.from([2, 4, 8])],
+    ["m22", [[1, 2], [3, 4]]],
+    ["m23", [[1, 2, 3], [4, 5, 6]]],
+    ["m32", [[1, 2], [3, 4], [5, 6]]],
+    ["m11", [[7]]],
+    ["m13", [[1, 2, 3]]],
+    ["m31", [[1], [2], [3]]],
+    ["mBig", [[1e300, 1e300], [-1e300, 1e300]]],
+    ["mCancel", [[1e16, 1, -1e16], [1, 1, 1]]],
+    ["mTiny", [[1e-200, 1e-200], [3e-200, 1]]],
+    ["mNaN", [[1, NaN], [Infinity, 0]]],
+    ["m0", []],
+    ["mRagged", [[1, 2], [3]]],
+    ["m20", [[], []]],
+  ];
+  for (const [a, x] of OPS) {
+    for (const [b, y] of OPS) {
+      add2(`matMul ${a} ${b}`, () => matMul(x, y));
+      add2(`add ${a} ${b}`, () => add(x, y));
+      add2(`subtract ${a} ${b}`, () => subtract(x, y));
+      add2(`multiply ${a} ${b}`, () => multiply(x, y));
+      add2(`divide ${a} ${b}`, () => divide(x, y));
+      add2(`kronecker ${a} ${b}`, () => kronecker(x, y));
+      add2(`cbind ${a} ${b}`, () => cbind(x, y));
+      add2(`rbind ${a} ${b}`, () => rbind(x, y));
+    }
+    add2(`t ${a}`, () => t(x));
+    add2(`diag ${a}`, () => diag(x));
+    for (const o of [{ nrow: 3 }, { ncol: 2 }, { nrow: 2, ncol: 3 }, { nrow: 0 }, { nrow: 2.5 }, { nrow: -1 }, { nrow: NaN }]) add2(`diag ${a} ${key(o)}`, () => diag(x, o));
+    add2(`cbind1 ${a}`, () => cbind(x));
+    add2(`rbind1 ${a}`, () => rbind(x));
+    add2(`cbind3 ${a}`, () => cbind(x, [9, 8], 0));
+    add2(`rbind3 ${a}`, () => rbind(x, [9, 8], 0));
+  }
+  add2("cbind0", () => cbind());
+  add2("rbind0", () => rbind());
+  add2("cbind frames", () => cbind({ a: [1, 2] }, { b: [3, 4] }));
+  add2("rbind frames", () => rbind({ a: [1, 2], b: [3, 4] }, { b: [5], a: [6] }));
+  add2("cbind mix", () => (cbind as (...a: unknown[]) => unknown)({ a: [1, 2] }, [3, 4]));
+  const VS: [string, Sample][] = [["v0", []], ["v1", [3]], ["v2", [1, 2]], ["v3", [1, -2, 0.5]], ["vInf", [Infinity, 0, NaN]], ["f64", Float64Array.from([2, 4])]];
+  for (const [a, x] of VS) {
+    for (const [b, y] of VS) {
+      for (const fun of [undefined, "*", "+", "-", "/", "^", (p: number, q: number) => p * 10 + q] as const) {
+        add2(`outer ${a} ${b} ${typeof fun === "function" ? "fn" : fun}`, () => outer(x, y, fun));
+      }
+      add2(`outerO ${a} ${b}`, () => outer(x, y, { fun: "-" }));
+    }
+  }
+  add2("outer both", () => (outer as (...a: unknown[]) => unknown)([1], [2], "+", { fun: "-" }));
+  add2("outer bad fun", () => outer([1], [2], "%" as "+"));
+  for (const data of [[1, 2, 3, 4, 5, 6], [1, 2, 3, 4, 5], [7], [], 0, 2.5, NaN, Float64Array.from([1, 2])] as (number | Sample)[]) {
+    for (const o of [{}, { nrow: 2 }, { ncol: 2 }, { nrow: 2, ncol: 3 }, { nrow: 3, ncol: 4 }, { nrow: 4, ncol: 1 }, { nrow: 0 }, { ncol: 0 }, { nrow: 0, ncol: 0 }, { nrow: 2, byrow: true }, { nrow: 3, ncol: 2, byrow: true }, { nrow: 2.7 }, { nrow: -1 }, { nrow: Infinity }, { nrow: 5, ncol: 4 }]) {
+      add2(`matrix ${key(typeof data === "number" ? [data] : Array.from(data))} ${typeof data === "number" ? "n" : "v"} ${key(o)}`, () => matrix(data, o));
+    }
+  }
+  const S = [undefined, 0, 1, 2.5, -3, 10, 1e15, NaN, Infinity] as const;
+  for (const from of S) {
+    for (const to of S) {
+      add2(`seq ${from} ${to}`, () => seq(from, to));
+      for (const o of [{ by: 0.25 }, { by: -1 }, { by: 0 }, { by: 3 }, { by: 0.1 }, { lengthOut: 3 }, { lengthOut: 1 }, { lengthOut: 0 }, { lengthOut: 2.5 }, { lengthOut: -1 }, { by: 2, lengthOut: 4 }, { by: NaN }, { lengthOut: NaN }]) {
+        add2(`seq ${from} ${to} ${key(o)}`, () => seq(from, to, o));
+      }
+    }
+  }
+  const LU: [string, number[][]][] = [
+    ["2", [[1, 2], [3, 4]]],
+    ["3", [[2, 1, 1], [4, -6, 0], [-2, 7, 2]]],
+    ["sing", [[1, 2], [2, 4]]],
+    ["zero", [[0, 0], [0, 0]]],
+    ["wide", [[1, 2, 3], [4, 5, 6]]],
+    ["tall", [[1, 2], [3, 4], [5, 6]]],
+    ["one", [[5]]],
+    ["zero1", [[0]]],
+    ["ties", [[1, 2], [-1, 3]]],
+    ["tiny", [[1e-310, 1], [1e-311, 2]]],
+    ["big", [[1e308, 1], [1e300, 1e308]]],
+    ["nan", [[1, NaN], [2, 3]]],
+    ["inf", [[1, Infinity], [2, 3]]],
+    ["empty", []],
+    ["ragged", [[1, 2], [3]]],
+    ["sing3", [[1, 2, 3], [2, 4, 6], [1, 0, 1]]],
+    ["f64", [Float64Array.from([4, 3]), Float64Array.from([6, 3])] as unknown as number[][]],
+    ["hilbert", Array.from({ length: 6 }, (_, i) => Array.from({ length: 6 }, (_, j) => 1 / (i + j + 1)))],
+  ];
+  for (const [name, m] of LU) add2(`lu ${name}`, () => lu(m));
+  const PC: [string, number[][]][] = [
+    ["a", [[1, 2], [2, 1], [3, 4], [4, 3]]],
+    ["b", [[2.5, 1, 0], [0.5, 3, 1], [1, 1, 1], [4, 0, 2], [3, 2, 5]]],
+    ["wide", [[1, 2, 3], [4, 6, 5]]],
+    ["const", [[1, 2], [1, 3], [1, 5]]],
+    ["one", [[1, 2, 3]]],
+    ["nan", [[1, NaN], [2, 3], [4, 4]]],
+    ["big", [[1e300, 1], [-1e300, 2], [3e299, 4]]],
+  ];
+  for (const [name, m] of PC) {
+    for (const o of [{}, { scale: true }, { center: false }, { center: [1, 1] }, { scale: [2, 1] }, { rank: 1 }, { rank: 1.9 }, { rank: 0 }, { rank: 10 }, { tol: 0.5 }, { tol: 0 }, { rank: NaN }, { center: [1, 2, 3, 4, 5] }]) {
+      add2(`prcomp ${name} ${key(o)}`, () => prcomp(m, o as PrcompOptions));
+    }
+  }
+  return out;
+}
+
 /** The cases of every group, in a fixed order */
 export function precleanroomCases(): PrecleanroomCase[] {
-  return [...g1(), ...g2(), ...g3()];
+  return [...g1(), ...g2(), ...g3(), ...g4()];
 }
