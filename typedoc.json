@@ -43,7 +43,8 @@
     "Linear algebra",
     "Numerical methods",
     "Special functions",
-    "*"
+    "*",
+    "Output"
   ],
   "navigation": {
     "includeCategories": true,
