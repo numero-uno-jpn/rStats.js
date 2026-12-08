@@ -189,7 +189,7 @@ export function dtriang<T extends Vectorizable>(x: T, options: TriangParams & De
  * @example
  * ```ts
  * ptriang(0);                            // 0.5
- * ptriang(2, { a: 0, b: 4, c: 1 });      // 0.6666666666666667
+ * ptriang(2, { a: 0, b: 4, c: 1 });      // 0.6666666666666666
  * ```
  *
  * @category Distributions
