@@ -137,3 +137,9 @@
   が、注釈の終わりを越えて次の export までを一つの塊として拾い、`src/distributions/triangular.ts` の古い本体 (dtriang1・
   tails・logFar・ptriang1・qtriang1、1.35.1 の修正を含む) が出力に出て、私が読んだ。書き直しの決まり (古い本体を読まない)
   に反する。抜き出しは塊の中に "*/" を含まない形に直した。triangular をどう書き直すかはユーザーに相談する (下)。
+- **dpareto・ppareto・qpareto**: 外れ: x / b が溢れる所 (1.7e308 / 0.147) で r が Infinity → 比が溢れたら log x - log b。
+  a が非正規化数の大きさで -a log r が非正規化数になり下側の裾の log が桁を失う → log a + log log r。参照値のある 1292 か所の
+  うち 1286 が正しく丸めた値、6 が 1 ulp 以内。既存の試験 923 件 緑。TSDoc は古い版と一致 (機械で確認)。
+- **triangular は独立のエージェントに依頼** (ユーザーの決定、上の事故のため): 依頼文 `briefs/precleanroom-triangular.md`
+  (公開の型・元の TSDoc・式・境目の決まり・精度・試験)。別の作業ツリー (古い triangular.ts を消したもの) で書かせ、古い本体と
+  R・GPL のソースを開かないことを依頼文で縛る。判定と統合は私がする。
