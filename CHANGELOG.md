@@ -7,7 +7,7 @@ While the version is 0.x, a minor release (0.y.0) may contain breaking changes;
 they are listed under **Breaking** for each release. From 1.0.0 the project follows
 [Semantic Versioning](https://semver.org/).
 
-## Unreleased
+## 1.39.0 - 2026-12-09
 
 Readable output of results: `@numero-uno-jpn/rstats/format` (the user's decisions of 2026-12-08: as easy as R's
 `print` without its exact layout, in several languages).
@@ -25,6 +25,8 @@ Readable output of results: `@numero-uno-jpn/rstats/format` (the user's decision
   families), and `FormatLocale` for a language of one's own (a word it lacks is taken from English).
 - `toBlocks`: the language-neutral blocks behind `format`, for a renderer of one's own.
 - The analysis guide's chapter 12, "Printing results", in English and Japanese.
+- The demo loads `dist/format.js` (an example of `format`, `print` and `toBlocks`; its [Run] code imports them from
+  that file).
 
 ## 1.38.1 - 2026-12-08
 

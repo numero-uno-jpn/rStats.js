@@ -14,7 +14,7 @@ R-compatible statistical functions for JavaScript and the browser, written in Ty
 - **Runs anywhere.** ESM only, no dependencies, no Node-specific APIs, tree-shakable
   (`pnorm` alone is 1.6 KB gzipped).
 
-Status: **1.38.1.** The goal is to cover the numerical core of R's
+Status: **1.39.0.** The goal is to cover the numerical core of R's
 `stats` package (distributions, descriptive statistics, hypothesis tests, linear models, special
 functions, numerical methods and the basics of linear algebra) with R-compatible results, and beyond it the analyses of medical and psychological research (regression models, survival, meta-analysis, multivariate analysis, time series, causal inference, plot data); see [ROADMAP.md](ROADMAP.md) for what has been done and what is left out. See [CHANGELOG.md](CHANGELOG.md).
 
@@ -345,16 +345,16 @@ Each area is also a subpath export, for importing one area without the rest:
 `predict`, and `glm` with its methods), `/linalg`, `/descriptive`, `/numerics` and `/special` (these six make up
 the main entry point), and `/mixed` (`lmer`, `glmer` and their methods), `/regression` (`polr`, `rlm`, `nls`, `rq`,
 `geeglm`, `glmnet`, `multinom`, `tobit`, `betareg`, ... and their methods), `/multivariate`, `/timeseries`,
-`/smoothing`, `/causal`, `/plot`, `/emmeans` and `/io` (reading SAS, SPSS and Excel files); these last nine areas are only available
+`/smoothing`, `/causal`, `/plot`, `/emmeans`, `/io` (reading SAS, SPSS and Excel files) and `/format` (readable output); these last ten areas are only available
 this way, not from the main entry point.
 
 Without a bundler, load the single-file build `dist/rstats.js` (one minified ES module with every
 function of the main entry point, that is, all but those of `/mixed`, `/regression`, `/multivariate`, `/timeseries`,
-`/smoothing`, `/causal`, `/plot`, `/emmeans` and `/io`; 495 KB gzipped) from jsDelivr, which serves each npm release:
+`/smoothing`, `/causal`, `/plot`, `/emmeans`, `/io` and `/format`; 495 KB gzipped) from jsDelivr, which serves each npm release:
 
 ```html
 <script type="module">
-  import { pnorm } from "https://cdn.jsdelivr.net/npm/@numero-uno-jpn/rstats@1.38.1/dist/rstats.js";
+  import { pnorm } from "https://cdn.jsdelivr.net/npm/@numero-uno-jpn/rstats@1.39.0/dist/rstats.js";
   console.log(pnorm(1.96)); // ≈ 0.9750021049
 </script>
 ```
@@ -368,13 +368,13 @@ browser console, assign `window.rs = rs` yourself.
 
 A page that needs only some areas can load the per-area bundles instead: `dist/distributions.js`,
 `dist/tests.js`, `dist/linalg.js`, `dist/descriptive.js`, `dist/numerics.js`, `dist/special.js`,
-`dist/mixed.js`, `dist/regression.js`, `dist/multivariate.js`, `dist/timeseries.js`, `dist/smoothing.js`, `dist/causal.js`, `dist/plot.js`, `dist/emmeans.js` and `dist/io.js` export the same functions as the subpaths above, and share their common code through
+`dist/mixed.js`, `dist/regression.js`, `dist/multivariate.js`, `dist/timeseries.js`, `dist/smoothing.js`, `dist/causal.js`, `dist/plot.js`, `dist/emmeans.js`, `dist/io.js` and `dist/format.js` export the same functions as the subpaths above, and share their common code through
 `dist/chunks/`, so loading two areas does not load that code twice. With its chunks, one area
 transfers 38 KB (`special`) to 472 KB (`tests`) gzipped.
 
 Use either `dist/rstats.js` or the per-area bundles on one page, not both: they are separate sets of modules, so a
 page that mixes them loads the common code twice and has two random number states (`setSeed` from one does not seed
-the generators of the other). The same holds for `dist/rstats.js` with `dist/mixed.js`, `dist/regression.js`, `dist/multivariate.js`, `dist/timeseries.js`, `dist/smoothing.js`, `dist/causal.js`, `dist/plot.js`, `dist/emmeans.js` or `dist/io.js`, which bring their own copy
+the generators of the other). The same holds for `dist/rstats.js` with `dist/mixed.js`, `dist/regression.js`, `dist/multivariate.js`, `dist/timeseries.js`, `dist/smoothing.js`, `dist/causal.js`, `dist/plot.js`, `dist/emmeans.js`, `dist/io.js` or `dist/format.js`, which bring their own copy
 of the common code. (Fits pass between the copies: an `lm` fit from `dist/rstats.js` can be given to `emmeans` from
 `dist/emmeans.js`, from 1.23.0.)
 

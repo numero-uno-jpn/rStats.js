@@ -16,7 +16,7 @@ JavaScript とブラウザで使える、R と互換の統計関数のライブ�
 - **どこでも動きます。** ESM のみで、依存パッケージはなく、Node 専用の API も使っていません。
   tree-shaking が効きます (`pnorm` だけなら gzip で 1.6 KB)。
 
-状態: **1.38.1。** R の stats パッケージの数値計算の中心
+状態: **1.39.0。** R の stats パッケージの数値計算の中心
 (分布・記述統計・検定・線形モデル・特殊関数・数値計算・線形代数の基本) を、R と同じ結果でカバーすることを目指しています。その先の、医学・心理学の研究の分析 (回帰モデル・生存時間解析・
 メタ分析・多変量解析・時系列・因果推論・描画用のデータ) も扱います。済んだことと対象外のことは
 [ROADMAP.ja.md](ROADMAP.ja.md)、変更履歴は [CHANGELOG.md](CHANGELOG.md) (英語) にあります。
@@ -341,17 +341,17 @@ double-double 演算で計算しているためです。詳しくは [docs/ja/ac
 `@numero-uno-jpn/rstats/distributions`、`/tests` (検定、`lm`・`confint`・`predict`、`glm` とその関数)、`/linalg`、
 `/descriptive`、`/numerics`、`/special` (この 6 つでメインの入口を作ります)、`/mixed` (`lmer`・`glmer` とその関数)、
 `/regression` (`polr`・`rlm`・`nls`・`rq`・`geeglm`・`glmnet`・`multinom`・`tobit`・`betareg` などとその関数)、
-`/multivariate`、`/timeseries`、`/smoothing`、`/causal`、`/plot`、`/emmeans`、`/io` (SAS・SPSS・Excel のファイルの読み込み) です。後の 9 つの
+`/multivariate`、`/timeseries`、`/smoothing`、`/causal`、`/plot`、`/emmeans`、`/io` (SAS・SPSS・Excel のファイルの読み込み)、`/format` (読みやすい出力) です。後の 10 の
 分野は、この方法でしか import できません
 (メインの入口には含めていません)。
 
 バンドラを使わない場合は、1 ファイルにまとめたビルド `dist/rstats.js` (メインの入口のすべての関数、つまり `/mixed`・`/regression`・`/multivariate`・
-`/timeseries`・`/smoothing`・`/causal`・`/plot`・`/emmeans`・`/io` 以外のすべての関数を含む minify 済みの ES モジュール、gzip で 495 KB) を jsDelivr から読み込めます。jsDelivr は、npm のリリースを
+`/timeseries`・`/smoothing`・`/causal`・`/plot`・`/emmeans`・`/io`・`/format` 以外のすべての関数を含む minify 済みの ES モジュール、gzip で 495 KB) を jsDelivr から読み込めます。jsDelivr は、npm のリリースを
 そのまま配信します。
 
 ```html
 <script type="module">
-  import { pnorm } from "https://cdn.jsdelivr.net/npm/@numero-uno-jpn/rstats@1.38.1/dist/rstats.js";
+  import { pnorm } from "https://cdn.jsdelivr.net/npm/@numero-uno-jpn/rstats@1.39.0/dist/rstats.js";
   console.log(pnorm(1.96)); // ≈ 0.9750021049
 </script>
 ```
@@ -365,13 +365,13 @@ double-double 演算で計算しているためです。詳しくは [docs/ja/ac
 
 一部の分野だけを使うページでは、代わりに分野ごとのバンドルを読み込めます。`dist/distributions.js`、
 `dist/tests.js`、`dist/linalg.js`、`dist/descriptive.js`、`dist/numerics.js`、`dist/special.js`、
-`dist/mixed.js`、`dist/regression.js`、`dist/multivariate.js`、`dist/timeseries.js`、`dist/smoothing.js`、`dist/causal.js`、`dist/plot.js`、`dist/emmeans.js`、`dist/io.js` は上のサブパスと同じ関数を export し、共通のコードを `dist/chunks/` で共有します。そのため、
+`dist/mixed.js`、`dist/regression.js`、`dist/multivariate.js`、`dist/timeseries.js`、`dist/smoothing.js`、`dist/causal.js`、`dist/plot.js`、`dist/emmeans.js`、`dist/io.js`、`dist/format.js` は上のサブパスと同じ関数を export し、共通のコードを `dist/chunks/` で共有します。そのため、
 2 つの分野を読み込んでも共通部分は 1 回しか読み込まれません。chunk を含めた 1 分野の転送量は、gzip で
 38 KB (`special`) から 472 KB (`tests`) です。
 
 1 つのページでは、`dist/rstats.js` か分野ごとのバンドルのどちらか一方だけを使ってください。両者は別々の
 モジュールの集まりなので、混ぜると共通のコードが 2 回読み込まれ、乱数の状態も 2 つになります (一方の `setSeed`
-は他方の乱数に効きません)。`dist/rstats.js` と `dist/mixed.js`・`dist/regression.js`・`dist/multivariate.js`・`dist/timeseries.js`・`dist/smoothing.js`・`dist/causal.js`・`dist/plot.js`・`dist/emmeans.js`・`dist/io.js` を一緒に読み込む場合も、
+は他方の乱数に効きません)。`dist/rstats.js` と `dist/mixed.js`・`dist/regression.js`・`dist/multivariate.js`・`dist/timeseries.js`・`dist/smoothing.js`・`dist/causal.js`・`dist/plot.js`・`dist/emmeans.js`・`dist/io.js`・`dist/format.js` を一緒に読み込む場合も、
 これらは共通のコードを別に持ち込みます (1.23.0 から、当てはめの結果は別のコピーにも渡せます: `dist/rstats.js` の `lm`
 の結果を `dist/emmeans.js` の `emmeans` に渡せます)。
 

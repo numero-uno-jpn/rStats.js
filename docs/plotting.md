@@ -176,8 +176,8 @@ with the confidence band and the prediction band over `xs`.
 
 ```html
 <script type="module">
-  import * as R from "https://cdn.jsdelivr.net/npm/@numero-uno-jpn/rstats@1.38.1/dist/tests.js";
-  import * as P from "https://cdn.jsdelivr.net/npm/@numero-uno-jpn/rstats@1.38.1/dist/plot.js";
+  import * as R from "https://cdn.jsdelivr.net/npm/@numero-uno-jpn/rstats@1.39.0/dist/tests.js";
+  import * as P from "https://cdn.jsdelivr.net/npm/@numero-uno-jpn/rstats@1.39.0/dist/plot.js";
   import * as Plot from "https://cdn.jsdelivr.net/npm/@observablehq/plot@0.6.19/+esm";
   const fit = R.survfit([5, 8, 12, 12, 20], [1, 0, 1, 1, 0]);
   const km = P.survPlotData(fit);
