@@ -137,7 +137,10 @@ R's random stream where R leaves it), `naiveBayes` and `naiveBayesPredict`. simp
 is left out (see Out of scope). After them, the candidates of the plan of 2026-12-04:
 count regression (MASS's `glm.nb`, `negative.binomial`, lme4's `glmer.nb`), correlated errors and repeated measures
 (nlme's `gls` and `lme`), the bootstrap (boot's `boot` and `boot.ci`) and generalised additive models (mgcv's `gam`),
-their order among themselves not decided.
+their order among themselves not decided. Also a candidate (the user, 2026-12-08): **printing results as R prints
+them**, a `format` that returns R's `print()` text, first for the hypothesis tests (`print.htest`, the pairwise and
+power tests), compared line by line with R's `capture.output(print(...))`; its fixtures are prepared ahead
+(`oracle/print-htest.R`, `test/fixtures/print-htest.json`, branch `dev/print-htest`).
 
 ## Left out by decision
 

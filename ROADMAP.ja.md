@@ -118,7 +118,10 @@ style をすべて (ユーザーの決定、2026-12-08: 案どおりの範囲)�
 乱数を使う style も R と同じ乱数の状態を残す)・`naiveBayes`・`naiveBayesPredict`。simple-statistics のパーセプトロンは入れない
 (対象外の節)。その後に 2026-12-04 の計画の候補: 計数データの回帰 (MASS の
 `glm.nb`・`negative.binomial`、lme4 の `glmer.nb`)、相関のある誤差と反復測定 (nlme の `gls`・`lme`)、ブートストラップ (boot の
-`boot`・`boot.ci`)、一般化加法モデル (mgcv の `gam`)。この 4 つの間の順番は未定。
+`boot`・`boot.ci`)、一般化加法モデル (mgcv の `gam`)。この 4 つの間の順番は未定。ほかに候補 (ユーザーの決定、2026-12-08):
+**結果を R の print と同じに表示する**。R の `print()` の文字列を返す `format` を、まず検定 (`print.htest`、pairwise と power の検定)
+から。R の `capture.output(print(...))` と 1 行ずつ照合する。fixture は先に用意する (`oracle/print-htest.R`、
+`test/fixtures/print-htest.json`、ブランチ `dev/print-htest`)。
 
 ## 決めて含めていないもの
 
