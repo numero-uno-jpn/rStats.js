@@ -6,7 +6,8 @@
 // Written for rStats.js in the clean-room rewrite of 2026-12 (experiments/precleanroom-log.md). The double-double steps
 // are those of src/special/dd.ts (Dekker 1971, Knuth TAOCP 4.2.2).
 
-import { ddAdd, ddDiv, ddMul, ddSub, twoProd, twoSum, type DD } from "../special/dd.js";
+import { ddAdd, ddDiv, ddDivNum, ddLog, ddMul, ddMulNum, ddNeg, ddSub, twoProd, twoSum, type DD } from "../special/dd.js";
+import { ddExp } from "./ddexp.js";
 
 /** (h + l) 2^e: a double-double mantissa h + l with 1 <= |h| < 2 (or h = 0, or h not finite with e = 0) */
 export interface Sc {
@@ -133,3 +134,67 @@ export function scExp(x: number): Sc {
   for (let i = 0; i < n; i++) r = mul(r, Math.exp(x / n));
   return r;
 }
+
+// ---------------------------------------------------------------------------------------------------------------
+// exp and log in double-double over the whole range (through the scaled numbers)
+
+/** log 2 as a double-double */
+export const LN2_DD: DD = [0.6931471805599453, 2.3190468138462996e-17];
+
+const ddOf = (x: number): DD => [x, 0];
+
+/** exp(x) of a double-double as a scaled number: x = n log 2 + r with |r| <= log 2 / 2, exp(r) in double-double */
+export function expSc(x: DD): Sc {
+  if (Number.isNaN(x[0])) return sc(NaN);
+  if (x[0] === Infinity) return sc(Infinity);
+  if (x[0] === -Infinity) return sc(0);
+  // (beyond any product with doubles that comes back into the range)
+  if (Math.abs(x[0]) > 1e6) return sc(x[0] > 0 ? Infinity : 0);
+  const n = Math.round(x[0] / LN2_DD[0]);
+  const r = ddSub(x, ddMulNum(LN2_DD, n));
+  const e = ddExp(r);
+  return norm(e[0], e[1], n);
+}
+
+/** log of a scaled number in double-double */
+export function logSc(s: Sc | number): DD {
+  const x = asSc(s);
+  if (!(x.h > 0) || !Number.isFinite(x.h)) return ddOf(Math.log(x.h));
+  return ddAdd(ddLog([x.h, x.l]), ddMulNum(LN2_DD, x.e));
+}
+
+/** log(1 + y) in double-double for a double-double y > -1 (a series for small y, where log of 1 + y would lose y) */
+export function ddLog1p(y: DD): DD {
+  // (compared as a double-double: y = -1 + a tiny positive low part is above -1)
+  if (Number.isNaN(y[0]) || y[0] < -1 || (y[0] === -1 && y[1] < 0)) return ddOf(NaN);
+  if (y[0] === -1 && y[1] === 0) return ddOf(-Infinity);
+  if (Math.abs(y[0]) < 1e-4) {
+    // y - y^2/2 + y^3/3 - ... to y^8 (the next term is below 1e-32 relative)
+    let term: DD = y;
+    let sum: DD = y;
+    for (let k = 2; k <= 9; k++) {
+      term = ddMul(term, y);
+      sum = ddAdd(sum, ddDivNum(term, k % 2 === 0 ? -k : k));
+    }
+    return sum;
+  }
+  return ddLog(ddAdd([1, 0], y));
+}
+
+/** exp(x) - 1 in double-double (a series for tiny x, where exp(x) - 1 would lose x) */
+export function ddExpm1(x: DD): DD {
+  if (Number.isNaN(x[0])) return ddOf(NaN);
+  if (x[0] === -Infinity) return ddOf(-1);
+  if (Math.abs(x[0]) < 1e-12) return ddMul(x, ddAdd([1, 0], ddMul(x, ddAdd([0.5, 0], ddDivNum(x, 6)))));
+  return ddSub(ddExp(x), [1, 0]);
+}
+
+/** log(1 - e^x) in double-double for x <= 0 (the two forms of log1mexp) */
+export function ddLog1mExp(x: DD): DD {
+  if (Number.isNaN(x[0]) || x[0] > 0) return ddOf(NaN);
+  if (x[0] === 0) return ddOf(-Infinity);
+  return x[0] > -Math.LN2 ? ddLog(ddNeg(ddExpm1(x))) : ddLog1p(ddNeg(ddExp(x)));
+}
+
+/** The double nearest to a double-double */
+export const ddNum = (x: DD): number => x[0] + x[1];

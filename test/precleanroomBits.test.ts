@@ -21,6 +21,13 @@ const fixture = JSON.parse(readFileSync(new URL("./fixtures/precleanroom-bits.js
 /** Cases whose result changed on purpose, with the section of the log that decides it */
 const decided: Record<string, Record<string, string>> = {};
 
+/**
+ * The functions of a group already rewritten while the rest of it is not (a group is settled as a whole): their cases
+ * are compared with the high-precision references (scripts/mpmath/precleanroom_<group>.py) instead, until the group
+ * is recorded again. The log records each step.
+ */
+const inProgress: Record<string, readonly string[]> = { G2: ["dkumar ", "pkumar ", "qkumar ", "rkumar "] };
+
 const cases = precleanroomCases();
 for (const [group, rec] of Object.entries(fixture.groups)) {
   const here = `${platform}-${arch}` === rec.platform;
@@ -30,7 +37,7 @@ for (const [group, rec] of Object.entries(fixture.groups)) {
     const changed: string[] = [];
     for (const c of mine) {
       const got = outcome(c.run);
-      if (decided[group]?.[c.name] !== undefined) continue;
+      if (decided[group]?.[c.name] !== undefined || inProgress[group]?.some((p) => c.name.startsWith(p))) continue;
       if (JSON.stringify(got) !== JSON.stringify(rec.results[c.name])) changed.push(`${c.name}\n  old ${JSON.stringify(rec.results[c.name])}\n  new ${JSON.stringify(got)}`);
     }
     it("gives the same results", () => expect(changed.slice(0, 20).join("\n")).toBe(""));

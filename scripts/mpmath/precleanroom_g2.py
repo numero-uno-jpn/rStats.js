@@ -1,0 +1,132 @@
+"""High-precision d/p/q of the distributions outside base R (G2 of the clean-room rewrite of 2026-12,
+experiments/precleanroom-log.md), from the exact doubles of the inputs, for deciding the differences between the old
+and new code. Reads the differences JSON of scripts/precleanroom-diff.ts and prints, per difference of a finite value,
+the reference and the errors of old and new in units of the reference's ulp.
+
+    uv run --with mpmath python scripts/mpmath/precleanroom_g2.py <differences.json> [name filter]
+"""
+import json, math, re, sys
+import mpmath as mp
+
+mp.mp.dps = 700
+
+# the inputs of test/helpers/precleanroomCases.ts
+FIXED = [-math.inf, -1e308, -3, -1, -0.5, 0, 5e-324, 1e-300, 0.1, 0.25, 0.5, 0.75, 0.9, 1 - 2**-53, 1, 1.5, 3, 1e308, math.inf, math.nan]
+PS = [0, 5e-324, 1e-300, 1e-10, 0.1, 0.5, 0.9, 1 - 1e-10, 1 - 2**-53, 1, -0.1, 1.1, math.nan]
+LOGPS = [-math.inf, -745, -700, -23, -2.3, -0.69, -0.105, -1e-10, -1e-300, 0, 0.1, math.nan]
+
+
+def points(lo, hi):
+    inner = []
+    if math.isfinite(lo) and math.isfinite(hi) and lo < hi:
+        inner = [lo + (hi - lo) * t for t in [0, 1e-12, 1e-3, 0.3, 0.5, 0.7, 1 - 1e-3, 1 - 1e-12, 1]]
+    return FIXED + inner
+
+
+def kumar_cdf_upper(x, a, b):
+    return (1 - x**a) ** b
+
+
+def kumar(kind, v, a, b):
+    a, b = mp.mpf(a), mp.mpf(b)
+    if kind == "d":
+        x = mp.mpf(v)
+        if x <= 0 or x >= 1:
+            return None
+        return a * b * x ** (a - 1) * (1 - x**a) ** (b - 1)
+    if kind == "p":
+        x = mp.mpf(v)
+        if x <= 0 or x >= 1:
+            return None
+        return kumar_cdf_upper(x, a, b)  # the upper tail; the caller takes the requested form
+    return None
+
+
+def quantile_kumar(Q, a, b):
+    """x with upper tail Q"""
+    return (1 - Q ** (1 / mp.mpf(b))) ** (1 / mp.mpf(a))
+
+
+FAMILIES = {"kumar": ("a", "b")}
+
+
+def parse(name):
+    m = re.match(r"^([dpq])(\w+) (\{.*?\})( log)?( lowerTail (true|false) logP (true|false))?$", name)
+    if not m:
+        return None
+    kind, fam, js = m.group(1), m.group(2), m.group(3)
+    params = json.loads(js.replace('"Infinity"', "1e999").replace('"-Infinity"', "-1e999").replace('"NaN"', "NaN"))
+    return kind, fam, params, bool(m.group(4)), m.group(6) == "true", m.group(7) == "true"
+
+
+def ulps(x, ref):
+    if ref is None:
+        return None
+    if isinstance(x, float) and math.isnan(x):
+        return "nan"
+    r = float(ref)
+    if math.isinf(r) or r == 0 and ref != 0:
+        return 0 if x == r else "range"
+    u = math.ulp(r) if r != 0 else 5e-324
+    return float(abs(mp.mpf(x) - ref) / u)
+
+
+def reference(kind, fam, params, log, lower, logp, index):
+    if fam != "kumar":
+        return None
+    a, b = params.get("a"), params.get("b")
+    if not (isinstance(a, float) or isinstance(a, int)) or not (a > 0 and b > 0 and math.isfinite(a) and math.isfinite(b)):
+        return None
+    if kind == "d":
+        x = points(0, 1)[index]
+        r = kumar("d", x, a, b)
+        if r is None:
+            return None
+        return mp.log(r) if log else r
+    if kind == "p":
+        x = points(0, 1)[index]
+        Q = kumar("p", x, a, b)
+        if Q is None:
+            return None
+        P = 1 - Q
+        v = P if lower else Q
+        return mp.log(v) if logp else v
+    if kind == "q":
+        p = (LOGPS if logp else PS)[index]
+        if not math.isfinite(p):
+            return None
+        pr = mp.exp(mp.mpf(p)) if logp else mp.mpf(p)
+        if not (0 < pr < 1):
+            return None
+        Q = 1 - pr if lower else pr
+        return quantile_kumar(Q, a, b)
+    return None
+
+
+def main():
+    diffs = json.load(open(sys.argv[1]))
+    pat = sys.argv[2] if len(sys.argv) > 2 else ""
+    for d in diffs:
+        if pat and pat not in d["name"]:
+            continue
+        p = parse(d["name"])
+        m = re.match(r"^\[(\d+)\]$", d["field"])
+        if not p or not m:
+            continue
+        kind, fam, params, log, lower, logp = p
+        try:
+            ref = reference(kind, fam, params, log, lower, logp, int(m.group(1)))
+        except Exception as e:
+            print(d["name"], d["field"], "ref error", e)
+            continue
+        try:
+            old, new = float(d["old"]), float(d["new"])
+        except ValueError:
+            print(f"{d['name']:60} {d['field']:6} old {d['old']} new {d['new']} (not numbers)")
+            continue
+        o, n = ulps(old, ref), ulps(new, ref)
+        rs = mp.nstr(ref, 17) if ref is not None else "None"
+        print(f"{d['name']:60} {d['field']:6} ref {rs[:26]:>26}  old {o if not isinstance(o, float) else round(o, 2)} ({d['old']})  new {n if not isinstance(n, float) else round(n, 2)} ({d['new']})")
+
+
+main()
