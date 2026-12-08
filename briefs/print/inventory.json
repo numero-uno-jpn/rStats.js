@@ -1,0 +1,6589 @@
+{
+ "generated": "node scripts/print-inventory.mjs",
+ "rows": [
+  {
+   "area": "Causal inference (`rStats.js/causal`)",
+   "export": "balTab",
+   "r": "cobalt::bal.tab()",
+   "returns": "BalTabResult",
+   "kind": "table",
+   "cases": 0
+  },
+  {
+   "area": "Causal inference (`rStats.js/causal`)",
+   "export": "johnsonNeyman",
+   "r": "interactions::johnson_neyman()",
+   "returns": "JohnsonNeymanResult",
+   "kind": "own",
+   "cases": 0
+  },
+  {
+   "area": "Causal inference (`rStats.js/causal`)",
+   "export": "match",
+   "r": "Matching::Match()",
+   "returns": "MatchResult",
+   "kind": "own",
+   "cases": 0
+  },
+  {
+   "area": "Causal inference (`rStats.js/causal`)",
+   "export": "matchWeights",
+   "r": "cobalt::get.w()",
+   "returns": "number[]",
+   "kind": "vector",
+   "cases": 0
+  },
+  {
+   "area": "Causal inference (`rStats.js/causal`)",
+   "export": "mediate",
+   "r": "mediation::mediate()",
+   "returns": "MediateResult",
+   "kind": "own",
+   "cases": 0
+  },
+  {
+   "area": "Causal inference (`rStats.js/causal`)",
+   "export": "simSlopes",
+   "r": "interactions::sim_slopes()",
+   "returns": "SimSlopesResult",
+   "kind": "htest",
+   "cases": 0
+  },
+  {
+   "area": "Causal inference (`rStats.js/causal`)",
+   "export": "tableOneSmd",
+   "r": "tableone::ExtractSmd()",
+   "returns": "number",
+   "kind": "vector",
+   "cases": 0
+  },
+  {
+   "area": "Causal inference (`rStats.js/causal`)",
+   "export": "trimWeights",
+   "r": "WeightIt::trim()",
+   "returns": "WeightitResult",
+   "kind": "own",
+   "cases": 0
+  },
+  {
+   "area": "Causal inference (`rStats.js/causal`)",
+   "export": "weightit",
+   "r": "WeightIt::weightit()",
+   "returns": "WeightitResult",
+   "kind": "own",
+   "cases": 0
+  },
+  {
+   "area": "Causal inference (`rStats.js/causal`)",
+   "export": "weightSummary",
+   "r": "WeightIt::summary.weightit()",
+   "returns": "WeightSummaryResult",
+   "kind": "own",
+   "cases": 0
+  },
+  {
+   "area": "Descriptive statistics (`rStats.js/descriptive`)",
+   "export": "addmargins",
+   "r": "addmargins()",
+   "returns": "ContingencyTable",
+   "kind": "table",
+   "cases": 0
+  },
+  {
+   "area": "Descriptive statistics (`rStats.js/descriptive`)",
+   "export": "aggregate",
+   "r": "aggregate()",
+   "returns": "DataFrame",
+   "kind": "table",
+   "cases": 0
+  },
+  {
+   "area": "Descriptive statistics (`rStats.js/descriptive`)",
+   "export": "boxplotStats",
+   "r": "boxplot.stats()",
+   "returns": "BoxplotStatsResult",
+   "kind": "own",
+   "cases": 0
+  },
+  {
+   "area": "Descriptive statistics (`rStats.js/descriptive`)",
+   "export": "bwNrd",
+   "r": "bw.nrd()",
+   "returns": "number",
+   "kind": "vector",
+   "cases": 0
+  },
+  {
+   "area": "Descriptive statistics (`rStats.js/descriptive`)",
+   "export": "bwNrd0",
+   "r": "bw.nrd0()",
+   "returns": "number",
+   "kind": "vector",
+   "cases": 0
+  },
+  {
+   "area": "Descriptive statistics (`rStats.js/descriptive`)",
+   "export": "completeCases",
+   "r": "complete.cases()",
+   "returns": "boolean[]",
+   "kind": "vector",
+   "cases": 0
+  },
+  {
+   "area": "Descriptive statistics (`rStats.js/descriptive`)",
+   "export": "cor",
+   "r": "cor()",
+   "returns": "number",
+   "kind": "vector",
+   "cases": 0
+  },
+  {
+   "area": "Descriptive statistics (`rStats.js/descriptive`)",
+   "export": "cov",
+   "r": "cov()",
+   "returns": "number",
+   "kind": "vector",
+   "cases": 0
+  },
+  {
+   "area": "Descriptive statistics (`rStats.js/descriptive`)",
+   "export": "cummax",
+   "r": "cummax()",
+   "returns": "number[]",
+   "kind": "vector",
+   "cases": 0
+  },
+  {
+   "area": "Descriptive statistics (`rStats.js/descriptive`)",
+   "export": "cummin",
+   "r": "cummin()",
+   "returns": "number[]",
+   "kind": "vector",
+   "cases": 0
+  },
+  {
+   "area": "Descriptive statistics (`rStats.js/descriptive`)",
+   "export": "cumprod",
+   "r": "cumprod()",
+   "returns": "number[]",
+   "kind": "vector",
+   "cases": 0
+  },
+  {
+   "area": "Descriptive statistics (`rStats.js/descriptive`)",
+   "export": "cumsum",
+   "r": "cumsum()",
+   "returns": "number[]",
+   "kind": "vector",
+   "cases": 0
+  },
+  {
+   "area": "Descriptive statistics (`rStats.js/descriptive`)",
+   "export": "cusum",
+   "r": "qcc::cusum()",
+   "returns": "CusumResult",
+   "kind": "own",
+   "cases": 0
+  },
+  {
+   "area": "Descriptive statistics (`rStats.js/descriptive`)",
+   "export": "cut",
+   "r": "cut()",
+   "returns": "number[]",
+   "kind": "vector",
+   "cases": 0
+  },
+  {
+   "area": "Descriptive statistics (`rStats.js/descriptive`)",
+   "export": "cv",
+   "r": "DescTools::CoefVar()",
+   "returns": "number",
+   "kind": "vector",
+   "cases": 0
+  },
+  {
+   "area": "Descriptive statistics (`rStats.js/descriptive`)",
+   "export": "density",
+   "r": "density()",
+   "returns": "KernelDensityResult",
+   "kind": "own",
+   "cases": 0
+  },
+  {
+   "area": "Descriptive statistics (`rStats.js/descriptive`)",
+   "export": "diff",
+   "r": "diff()",
+   "returns": "number[]",
+   "kind": "vector",
+   "cases": 0
+  },
+  {
+   "area": "Descriptive statistics (`rStats.js/descriptive`)",
+   "export": "ecdf",
+   "r": "ecdf()",
+   "returns": "{...}",
+   "kind": "own",
+   "cases": 0
+  },
+  {
+   "area": "Descriptive statistics (`rStats.js/descriptive`)",
+   "export": "ewma",
+   "r": "qcc::ewma()",
+   "returns": "EwmaResult",
+   "kind": "own",
+   "cases": 0
+  },
+  {
+   "area": "Descriptive statistics (`rStats.js/descriptive`)",
+   "export": "ewmaSmooth",
+   "r": "qcc::ewmaSmooth()",
+   "returns": "EwmaSmoothResult",
+   "kind": "own",
+   "cases": 0
+  },
+  {
+   "area": "Descriptive statistics (`rStats.js/descriptive`)",
+   "export": "findInterval",
+   "r": "findInterval()",
+   "returns": "number[]",
+   "kind": "vector",
+   "cases": 0
+  },
+  {
+   "area": "Descriptive statistics (`rStats.js/descriptive`)",
+   "export": "fivenum",
+   "r": "fivenum()",
+   "returns": "tuple",
+   "kind": "vector",
+   "cases": 0
+  },
+  {
+   "area": "Descriptive statistics (`rStats.js/descriptive`)",
+   "export": "ftable",
+   "r": "ftable()",
+   "returns": "FlatTable",
+   "kind": "table",
+   "cases": 0
+  },
+  {
+   "area": "Descriptive statistics (`rStats.js/descriptive`)",
+   "export": "geometricMean",
+   "r": "DescTools::Gmean()",
+   "returns": "number",
+   "kind": "vector",
+   "cases": 0
+  },
+  {
+   "area": "Descriptive statistics (`rStats.js/descriptive`)",
+   "export": "hist",
+   "r": "hist()",
+   "returns": "HistResult",
+   "kind": "own",
+   "cases": 0
+  },
+  {
+   "area": "Descriptive statistics (`rStats.js/descriptive`)",
+   "export": "IQR",
+   "r": "IQR()",
+   "returns": "number",
+   "kind": "vector",
+   "cases": 0
+  },
+  {
+   "area": "Descriptive statistics (`rStats.js/descriptive`)",
+   "export": "kurtosis",
+   "r": "e1071::kurtosis()",
+   "returns": "number",
+   "kind": "vector",
+   "cases": 0
+  },
+  {
+   "area": "Descriptive statistics (`rStats.js/descriptive`)",
+   "export": "lowess",
+   "r": "lowess()",
+   "returns": "{...}",
+   "kind": "own",
+   "cases": 0
+  },
+  {
+   "area": "Descriptive statistics (`rStats.js/descriptive`)",
+   "export": "mad",
+   "r": "mad()",
+   "returns": "number",
+   "kind": "vector",
+   "cases": 0
+  },
+  {
+   "area": "Descriptive statistics (`rStats.js/descriptive`)",
+   "export": "marginTable",
+   "r": "margin.table(), marginSums()",
+   "returns": "ContingencyTable",
+   "kind": "table",
+   "cases": 0
+  },
+  {
+   "area": "Descriptive statistics (`rStats.js/descriptive`)",
+   "export": "mean",
+   "r": "mean()",
+   "returns": "number",
+   "kind": "vector",
+   "cases": 0
+  },
+  {
+   "area": "Descriptive statistics (`rStats.js/descriptive`)",
+   "export": "meanAD",
+   "r": "DescTools::MeanAD()",
+   "returns": "number",
+   "kind": "vector",
+   "cases": 0
+  },
+  {
+   "area": "Descriptive statistics (`rStats.js/descriptive`)",
+   "export": "median",
+   "r": "median()",
+   "returns": "number",
+   "kind": "vector",
+   "cases": 0
+  },
+  {
+   "area": "Descriptive statistics (`rStats.js/descriptive`)",
+   "export": "medpolish",
+   "r": "medpolish()",
+   "returns": "MedpolishResult",
+   "kind": "own",
+   "cases": 0
+  },
+  {
+   "area": "Descriptive statistics (`rStats.js/descriptive`)",
+   "export": "merge",
+   "r": "merge()",
+   "returns": "DataFrame",
+   "kind": "table",
+   "cases": 0
+  },
+  {
+   "area": "Descriptive statistics (`rStats.js/descriptive`)",
+   "export": "modes",
+   "r": "DescTools::Mode()",
+   "returns": "{...}",
+   "kind": "own",
+   "cases": 0
+  },
+  {
+   "area": "Descriptive statistics (`rStats.js/descriptive`)",
+   "export": "mqcc",
+   "r": "qcc::mqcc()",
+   "returns": "MqccResult",
+   "kind": "own",
+   "cases": 0
+  },
+  {
+   "area": "Descriptive statistics (`rStats.js/descriptive`)",
+   "export": "naOmit",
+   "r": "na.omit()",
+   "returns": "number[]",
+   "kind": "vector",
+   "cases": 0
+  },
+  {
+   "area": "Descriptive statistics (`rStats.js/descriptive`)",
+   "export": "ocCurves",
+   "r": "qcc::oc.curves()",
+   "returns": "OcCurvesResult",
+   "kind": "own",
+   "cases": 0
+  },
+  {
+   "area": "Descriptive statistics (`rStats.js/descriptive`)",
+   "export": "paretoChart",
+   "r": "qcc::pareto.chart()",
+   "returns": "ParetoChartResult",
+   "kind": "own",
+   "cases": 0
+  },
+  {
+   "area": "Descriptive statistics (`rStats.js/descriptive`)",
+   "export": "pivotLonger",
+   "r": "tidyr::pivot_longer()",
+   "returns": "DataFrame",
+   "kind": "table",
+   "cases": 0
+  },
+  {
+   "area": "Descriptive statistics (`rStats.js/descriptive`)",
+   "export": "pivotWider",
+   "r": "tidyr::pivot_wider()",
+   "returns": "DataFrame",
+   "kind": "table",
+   "cases": 0
+  },
+  {
+   "area": "Descriptive statistics (`rStats.js/descriptive`)",
+   "export": "ppoints",
+   "r": "ppoints()",
+   "returns": "number[]",
+   "kind": "vector",
+   "cases": 0
+  },
+  {
+   "area": "Descriptive statistics (`rStats.js/descriptive`)",
+   "export": "pretty",
+   "r": "pretty()",
+   "returns": "number[]",
+   "kind": "vector",
+   "cases": 0
+  },
+  {
+   "area": "Descriptive statistics (`rStats.js/descriptive`)",
+   "export": "processCapability",
+   "r": "qcc::process.capability()",
+   "returns": "ProcessCapabilityResult",
+   "kind": "own",
+   "cases": 0
+  },
+  {
+   "area": "Descriptive statistics (`rStats.js/descriptive`)",
+   "export": "prod",
+   "r": "prod()",
+   "returns": "number",
+   "kind": "vector",
+   "cases": 0
+  },
+  {
+   "area": "Descriptive statistics (`rStats.js/descriptive`)",
+   "export": "propTable",
+   "r": "prop.table(), proportions()",
+   "returns": "ContingencyTable",
+   "kind": "table",
+   "cases": 0
+  },
+  {
+   "area": "Descriptive statistics (`rStats.js/descriptive`)",
+   "export": "qcc",
+   "r": "qcc::qcc()",
+   "returns": "QccResult",
+   "kind": "own",
+   "cases": 0
+  },
+  {
+   "area": "Descriptive statistics (`rStats.js/descriptive`)",
+   "export": "qccGroups",
+   "r": "qcc::qcc.groups()",
+   "returns": "QccGroupsResult",
+   "kind": "own",
+   "cases": 0
+  },
+  {
+   "area": "Descriptive statistics (`rStats.js/descriptive`)",
+   "export": "qccOverdispersionTest",
+   "r": "qcc::qcc.overdispersion.test()",
+   "returns": "QccOverdispersionTestResult",
+   "kind": "htest",
+   "cases": 0
+  },
+  {
+   "area": "Descriptive statistics (`rStats.js/descriptive`)",
+   "export": "qqline",
+   "r": "qqline()",
+   "returns": "{...}",
+   "kind": "own",
+   "cases": 0
+  },
+  {
+   "area": "Descriptive statistics (`rStats.js/descriptive`)",
+   "export": "qqnorm",
+   "r": "qqnorm()",
+   "returns": "QqnormResult",
+   "kind": "own",
+   "cases": 0
+  },
+  {
+   "area": "Descriptive statistics (`rStats.js/descriptive`)",
+   "export": "quantile",
+   "r": "quantile()",
+   "returns": "number",
+   "kind": "vector",
+   "cases": 0
+  },
+  {
+   "area": "Descriptive statistics (`rStats.js/descriptive`)",
+   "export": "range",
+   "r": "range()",
+   "returns": "tuple",
+   "kind": "vector",
+   "cases": 0
+  },
+  {
+   "area": "Descriptive statistics (`rStats.js/descriptive`)",
+   "export": "rank",
+   "r": "rank()",
+   "returns": "number[]",
+   "kind": "vector",
+   "cases": 0
+  },
+  {
+   "area": "Descriptive statistics (`rStats.js/descriptive`)",
+   "export": "scale",
+   "r": "scale()",
+   "returns": "{...}",
+   "kind": "own",
+   "cases": 0
+  },
+  {
+   "area": "Descriptive statistics (`rStats.js/descriptive`)",
+   "export": "sd",
+   "r": "sd()",
+   "returns": "number",
+   "kind": "vector",
+   "cases": 0
+  },
+  {
+   "area": "Descriptive statistics (`rStats.js/descriptive`)",
+   "export": "shewhartRules",
+   "r": "qcc::shewhart.rules()",
+   "returns": "QccViolations",
+   "kind": "own",
+   "cases": 0
+  },
+  {
+   "area": "Descriptive statistics (`rStats.js/descriptive`)",
+   "export": "skewness",
+   "r": "e1071::skewness()",
+   "returns": "number",
+   "kind": "vector",
+   "cases": 0
+  },
+  {
+   "area": "Descriptive statistics (`rStats.js/descriptive`)",
+   "export": "split",
+   "r": "split()",
+   "returns": "Map<string, DataFrame>",
+   "kind": "table",
+   "cases": 0
+  },
+  {
+   "area": "Descriptive statistics (`rStats.js/descriptive`)",
+   "export": "subset",
+   "r": "subset()",
+   "returns": "DataFrame",
+   "kind": "table",
+   "cases": 0
+  },
+  {
+   "area": "Descriptive statistics (`rStats.js/descriptive`)",
+   "export": "sum",
+   "r": "sum()",
+   "returns": "number",
+   "kind": "vector",
+   "cases": 0
+  },
+  {
+   "area": "Descriptive statistics (`rStats.js/descriptive`)",
+   "export": "table",
+   "r": "table()",
+   "returns": "{...}",
+   "kind": "own",
+   "cases": 0
+  },
+  {
+   "area": "Descriptive statistics (`rStats.js/descriptive`)",
+   "export": "tabulate",
+   "r": "tabulate()",
+   "returns": "number[]",
+   "kind": "vector",
+   "cases": 0
+  },
+  {
+   "area": "Descriptive statistics (`rStats.js/descriptive`)",
+   "export": "tapply",
+   "r": "tapply()",
+   "returns": "TapplyResult<R>",
+   "kind": "own",
+   "cases": 0
+  },
+  {
+   "area": "Descriptive statistics (`rStats.js/descriptive`)",
+   "export": "unique",
+   "r": "unique()",
+   "returns": "number[]",
+   "kind": "vector",
+   "cases": 0
+  },
+  {
+   "area": "Descriptive statistics (`rStats.js/descriptive`)",
+   "export": "variance",
+   "r": "var()",
+   "returns": "number",
+   "kind": "vector",
+   "cases": 0
+  },
+  {
+   "area": "Descriptive statistics (`rStats.js/descriptive`)",
+   "export": "weightedMean",
+   "r": "weighted.mean()",
+   "returns": "number",
+   "kind": "vector",
+   "cases": 0
+  },
+  {
+   "area": "Descriptive statistics (`rStats.js/descriptive`)",
+   "export": "xtabs",
+   "r": "xtabs()",
+   "returns": "ContingencyTable",
+   "kind": "table",
+   "cases": 0
+  },
+  {
+   "area": "Estimated marginal means and contrasts (`rStats.js/emmeans`)",
+   "export": "contrast",
+   "r": "emmeans::contrast()",
+   "returns": "EmmGrid",
+   "kind": "own",
+   "cases": 0
+  },
+  {
+   "area": "Estimated marginal means and contrasts (`rStats.js/emmeans`)",
+   "export": "emmConfint",
+   "r": "emmeans::confint.emmGrid()",
+   "returns": "EmmSummary",
+   "kind": "table",
+   "cases": 0
+  },
+  {
+   "area": "Estimated marginal means and contrasts (`rStats.js/emmeans`)",
+   "export": "emmeans",
+   "r": "emmeans::emmeans()",
+   "returns": "EmmGrid",
+   "kind": "own",
+   "cases": 0
+  },
+  {
+   "area": "Estimated marginal means and contrasts (`rStats.js/emmeans`)",
+   "export": "emmprep",
+   "r": "metafor::emmprep()",
+   "returns": "EmmprepObject",
+   "kind": "own",
+   "cases": 0
+  },
+  {
+   "area": "Estimated marginal means and contrasts (`rStats.js/emmeans`)",
+   "export": "emmSummary",
+   "r": "emmeans::summary.emmGrid()",
+   "returns": "EmmSummary",
+   "kind": "table",
+   "cases": 0
+  },
+  {
+   "area": "Estimated marginal means and contrasts (`rStats.js/emmeans`)",
+   "export": "emmTest",
+   "r": "emmeans::test.emmGrid()",
+   "returns": "EmmSummary",
+   "kind": "table",
+   "cases": 0
+  },
+  {
+   "area": "Estimated marginal means and contrasts (`rStats.js/emmeans`)",
+   "export": "emtrends",
+   "r": "emmeans::emtrends()",
+   "returns": "EmmGrid",
+   "kind": "own",
+   "cases": 0
+  },
+  {
+   "area": "Estimated marginal means and contrasts (`rStats.js/emmeans`)",
+   "export": "jointTests",
+   "r": "emmeans::joint_tests()",
+   "returns": "EmmSummary",
+   "kind": "table",
+   "cases": 0
+  },
+  {
+   "area": "Estimated marginal means and contrasts (`rStats.js/emmeans`)",
+   "export": "kenwardRoger",
+   "r": "pbkrtest::vcovAdj(), pbkrtest::get_Lb_ddf()",
+   "returns": "KenwardRoger",
+   "kind": "own",
+   "cases": 0
+  },
+  {
+   "area": "Estimated marginal means and contrasts (`rStats.js/emmeans`)",
+   "export": "pairs",
+   "r": "emmeans::pairs.emmGrid()",
+   "returns": "EmmGrid",
+   "kind": "own",
+   "cases": 0
+  },
+  {
+   "area": "Estimated marginal means and contrasts (`rStats.js/emmeans`)",
+   "export": "refGrid",
+   "r": "emmeans::ref_grid()",
+   "returns": "EmmGrid",
+   "kind": "own",
+   "cases": 0
+  },
+  {
+   "area": "Estimated marginal means and contrasts (`rStats.js/emmeans`)",
+   "export": "regrid",
+   "r": "emmeans::regrid()",
+   "returns": "EmmGrid",
+   "kind": "own",
+   "cases": 0
+  },
+  {
+   "area": "Hypothesis tests and models (`rStats.js/tests`)",
+   "export": "add1",
+   "r": "add1()",
+   "returns": "AddDropTable",
+   "kind": "htest",
+   "cases": 0
+  },
+  {
+   "area": "Hypothesis tests and models (`rStats.js/tests`)",
+   "export": "adTest",
+   "r": "nortest::ad.test()",
+   "returns": "NormalityTestResult",
+   "kind": "own",
+   "cases": 1
+  },
+  {
+   "area": "Hypothesis tests and models (`rStats.js/tests`)",
+   "export": "anova",
+   "r": "anova()",
+   "returns": "AnovaTable",
+   "kind": "table",
+   "cases": 0
+  },
+  {
+   "area": "Hypothesis tests and models (`rStats.js/tests`)",
+   "export": "Anova",
+   "r": "car::Anova()",
+   "returns": "AnovaTable",
+   "kind": "table",
+   "cases": 0
+  },
+  {
+   "area": "Hypothesis tests and models (`rStats.js/tests`)",
+   "export": "ansariTest",
+   "r": "ansari.test()",
+   "returns": "HTest",
+   "kind": "htest",
+   "cases": 2
+  },
+  {
+   "area": "Hypothesis tests and models (`rStats.js/tests`)",
+   "export": "aov",
+   "r": "aov()",
+   "returns": "LmFormulaResult",
+   "kind": "model",
+   "cases": 0
+  },
+  {
+   "area": "Hypothesis tests and models (`rStats.js/tests`)",
+   "export": "aovEz",
+   "r": "afex::aov_ez()",
+   "returns": "AovEzResult",
+   "kind": "own",
+   "cases": 0
+  },
+  {
+   "area": "Hypothesis tests and models (`rStats.js/tests`)",
+   "export": "aovSummary",
+   "r": "summary()",
+   "returns": "AovStrataSummary",
+   "kind": "own",
+   "cases": 0
+  },
+  {
+   "area": "Hypothesis tests and models (`rStats.js/tests`)",
+   "export": "auc",
+   "r": "pROC::auc()",
+   "returns": "AucResult",
+   "kind": "own",
+   "cases": 0
+  },
+  {
+   "area": "Hypothesis tests and models (`rStats.js/tests`)",
+   "export": "bartlettTest",
+   "r": "bartlett.test()",
+   "returns": "BartlettTestResult",
+   "kind": "htest",
+   "cases": 1
+  },
+  {
+   "area": "Hypothesis tests and models (`rStats.js/tests`)",
+   "export": "baujat",
+   "r": "meta::baujat()",
+   "returns": "{...}",
+   "kind": "own",
+   "cases": 0
+  },
+  {
+   "area": "Hypothesis tests and models (`rStats.js/tests`)",
+   "export": "binomCI",
+   "r": "DescTools::BinomCI()",
+   "returns": "BinomCIResult",
+   "kind": "own",
+   "cases": 0
+  },
+  {
+   "area": "Hypothesis tests and models (`rStats.js/tests`)",
+   "export": "binomDiffCI",
+   "r": "DescTools::BinomDiffCI()",
+   "returns": "BinomDiffCIResult",
+   "kind": "own",
+   "cases": 0
+  },
+  {
+   "area": "Hypothesis tests and models (`rStats.js/tests`)",
+   "export": "binomRatioCI",
+   "r": "DescTools::BinomRatioCI()",
+   "returns": "BinomRatioCIResult",
+   "kind": "own",
+   "cases": 0
+  },
+  {
+   "area": "Hypothesis tests and models (`rStats.js/tests`)",
+   "export": "binomTest",
+   "r": "binom.test()",
+   "returns": "BinomTestResult",
+   "kind": "htest",
+   "cases": 3
+  },
+  {
+   "area": "Hypothesis tests and models (`rStats.js/tests`)",
+   "export": "blandAltman",
+   "r": "BlandAltmanLeh::bland.altman.stats()",
+   "returns": "BlandAltmanResult",
+   "kind": "own",
+   "cases": 0
+  },
+  {
+   "area": "Hypothesis tests and models (`rStats.js/tests`)",
+   "export": "bootTTOST",
+   "r": "TOSTER::boot_t_TOST()",
+   "returns": "BootTTOSTResult",
+   "kind": "own",
+   "cases": 0
+  },
+  {
+   "area": "Hypothesis tests and models (`rStats.js/tests`)",
+   "export": "boschlooTest",
+   "r": "Exact::exact.test()",
+   "returns": "BoschlooTestResult",
+   "kind": "htest",
+   "cases": 0
+  },
+  {
+   "area": "Hypothesis tests and models (`rStats.js/tests`)",
+   "export": "brunnerMunzelTest",
+   "r": "lawstat::brunner.munzel.test()",
+   "returns": "HTest",
+   "kind": "htest",
+   "cases": 1
+  },
+  {
+   "area": "Hypothesis tests and models (`rStats.js/tests`)",
+   "export": "chisqTest",
+   "r": "chisq.test()",
+   "returns": "ChisqTestResult",
+   "kind": "htest",
+   "cases": 6
+  },
+  {
+   "area": "Hypothesis tests and models (`rStats.js/tests`)",
+   "export": "ciAuc",
+   "r": "pROC::ci.auc()",
+   "returns": "CiAucResult",
+   "kind": "own",
+   "cases": 0
+  },
+  {
+   "area": "Hypothesis tests and models (`rStats.js/tests`)",
+   "export": "ciCoords",
+   "r": "pROC::ci.coords()",
+   "returns": "CiCoordsResult",
+   "kind": "own",
+   "cases": 0
+  },
+  {
+   "area": "Hypothesis tests and models (`rStats.js/tests`)",
+   "export": "clogit",
+   "r": "survival::clogit()",
+   "returns": "ClogitResult",
+   "kind": "model",
+   "cases": 0
+  },
+  {
+   "area": "Hypothesis tests and models (`rStats.js/tests`)",
+   "export": "cochranQTest",
+   "r": "DescTools::CochranQTest()",
+   "returns": "ChisqStatTestResult",
+   "kind": "htest",
+   "cases": 0
+  },
+  {
+   "area": "Hypothesis tests and models (`rStats.js/tests`)",
+   "export": "coefci",
+   "r": "lmtest::coefci()",
+   "returns": "CoefciResult",
+   "kind": "own",
+   "cases": 0
+  },
+  {
+   "area": "Hypothesis tests and models (`rStats.js/tests`)",
+   "export": "coeftest",
+   "r": "lmtest::coeftest()",
+   "returns": "CoeftestResult",
+   "kind": "htest",
+   "cases": 0
+  },
+  {
+   "area": "Hypothesis tests and models (`rStats.js/tests`)",
+   "export": "cohenES",
+   "r": "pwr::cohen.ES()",
+   "returns": "CohenESResult",
+   "kind": "own",
+   "cases": 0
+  },
+  {
+   "area": "Hypothesis tests and models (`rStats.js/tests`)",
+   "export": "cohensD",
+   "r": "effectsize::cohens_d()",
+   "returns": "CohensDResult",
+   "kind": "own",
+   "cases": 0
+  },
+  {
+   "area": "Hypothesis tests and models (`rStats.js/tests`)",
+   "export": "confint",
+   "r": "confint()",
+   "returns": "{...}",
+   "kind": "own",
+   "cases": 0
+  },
+  {
+   "area": "Hypothesis tests and models (`rStats.js/tests`)",
+   "export": "confintRma",
+   "r": "metafor::confint.rma()",
+   "returns": "{...}",
+   "kind": "own",
+   "cases": 0
+  },
+  {
+   "area": "Hypothesis tests and models (`rStats.js/tests`)",
+   "export": "confintRmaMv",
+   "r": "metafor::confint.rma.mv()",
+   "returns": "ConfintRmaMvResult",
+   "kind": "own",
+   "cases": 0
+  },
+  {
+   "area": "Hypothesis tests and models (`rStats.js/tests`)",
+   "export": "coords",
+   "r": "pROC::coords()",
+   "returns": "CoordsResult",
+   "kind": "own",
+   "cases": 0
+  },
+  {
+   "area": "Hypothesis tests and models (`rStats.js/tests`)",
+   "export": "corTest",
+   "r": "cor.test()",
+   "returns": "CorTestResult",
+   "kind": "htest",
+   "cases": 5
+  },
+  {
+   "area": "Hypothesis tests and models (`rStats.js/tests`)",
+   "export": "covRoc",
+   "r": "pROC::cov()",
+   "returns": "VarRocResult",
+   "kind": "own",
+   "cases": 0
+  },
+  {
+   "area": "Hypothesis tests and models (`rStats.js/tests`)",
+   "export": "coxph",
+   "r": "survival::coxph()",
+   "returns": "CoxphResult",
+   "kind": "model",
+   "cases": 0
+  },
+  {
+   "area": "Hypothesis tests and models (`rStats.js/tests`)",
+   "export": "coxphResiduals",
+   "r": "residuals.coxph()",
+   "returns": "number[][]",
+   "kind": "vector",
+   "cases": 0
+  },
+  {
+   "area": "Hypothesis tests and models (`rStats.js/tests`)",
+   "export": "coxZph",
+   "r": "survival::cox.zph()",
+   "returns": "CoxZphResult",
+   "kind": "own",
+   "cases": 0
+  },
+  {
+   "area": "Hypothesis tests and models (`rStats.js/tests`)",
+   "export": "cronbachAlpha",
+   "r": "psych::alpha()",
+   "returns": "CronbachAlphaResult",
+   "kind": "own",
+   "cases": 0
+  },
+  {
+   "area": "Hypothesis tests and models (`rStats.js/tests`)",
+   "export": "crr",
+   "r": "cmprsk::crr()",
+   "returns": "CrrResult",
+   "kind": "model",
+   "cases": 0
+  },
+  {
+   "area": "Hypothesis tests and models (`rStats.js/tests`)",
+   "export": "cuminc",
+   "r": "cmprsk::cuminc()",
+   "returns": "CumincResult",
+   "kind": "own",
+   "cases": 0
+  },
+  {
+   "area": "Hypothesis tests and models (`rStats.js/tests`)",
+   "export": "cvmTest",
+   "r": "nortest::cvm.test()",
+   "returns": "CvmTestResult",
+   "kind": "htest",
+   "cases": 1
+  },
+  {
+   "area": "Hypothesis tests and models (`rStats.js/tests`)",
+   "export": "decompDesign",
+   "r": "netmeta::decomp.design()",
+   "returns": "DecompDesignResult",
+   "kind": "own",
+   "cases": 0
+  },
+  {
+   "area": "Hypothesis tests and models (`rStats.js/tests`)",
+   "export": "diagnosticTests",
+   "r": "epiR::epi.tests()",
+   "returns": "DiagnosticTestsResult",
+   "kind": "own",
+   "cases": 0
+  },
+  {
+   "area": "Hypothesis tests and models (`rStats.js/tests`)",
+   "export": "discomb",
+   "r": "netmeta::discomb()",
+   "returns": "NetcombResult",
+   "kind": "own",
+   "cases": 0
+  },
+  {
+   "area": "Hypothesis tests and models (`rStats.js/tests`)",
+   "export": "drop1",
+   "r": "drop1()",
+   "returns": "AddDropTable",
+   "kind": "htest",
+   "cases": 0
+  },
+  {
+   "area": "Hypothesis tests and models (`rStats.js/tests`)",
+   "export": "dscfAllPairsTest",
+   "r": "PMCMRplus::dscfAllPairsTest()",
+   "returns": "PMCMRResult",
+   "kind": "htest",
+   "cases": 0
+  },
+  {
+   "area": "Hypothesis tests and models (`rStats.js/tests`)",
+   "export": "dunnettTest",
+   "r": "PMCMRplus::dunnettTest()",
+   "returns": "PMCMRResult",
+   "kind": "htest",
+   "cases": 0
+  },
+  {
+   "area": "Hypothesis tests and models (`rStats.js/tests`)",
+   "export": "dunnTest",
+   "r": "dunn.test::dunn.test()",
+   "returns": "DunnTestResult",
+   "kind": "own",
+   "cases": 0
+  },
+  {
+   "area": "Hypothesis tests and models (`rStats.js/tests`)",
+   "export": "epiSsequb",
+   "r": "epiR::epi.ssequb()",
+   "returns": "EpiResult",
+   "kind": "own",
+   "cases": 0
+  },
+  {
+   "area": "Hypothesis tests and models (`rStats.js/tests`)",
+   "export": "epiSsequc",
+   "r": "epiR::epi.ssequc()",
+   "returns": "EpiResult",
+   "kind": "own",
+   "cases": 0
+  },
+  {
+   "area": "Hypothesis tests and models (`rStats.js/tests`)",
+   "export": "epiSsninfb",
+   "r": "epiR::epi.ssninfb()",
+   "returns": "EpiResult",
+   "kind": "own",
+   "cases": 0
+  },
+  {
+   "area": "Hypothesis tests and models (`rStats.js/tests`)",
+   "export": "epiSsninfc",
+   "r": "epiR::epi.ssninfc()",
+   "returns": "EpiResult",
+   "kind": "own",
+   "cases": 0
+  },
+  {
+   "area": "Hypothesis tests and models (`rStats.js/tests`)",
+   "export": "epiSssimpleestb",
+   "r": "epiR::epi.sssimpleestb()",
+   "returns": "number",
+   "kind": "vector",
+   "cases": 0
+  },
+  {
+   "area": "Hypothesis tests and models (`rStats.js/tests`)",
+   "export": "epiSssimpleestc",
+   "r": "epiR::epi.sssimpleestc()",
+   "returns": "number",
+   "kind": "vector",
+   "cases": 0
+  },
+  {
+   "area": "Hypothesis tests and models (`rStats.js/tests`)",
+   "export": "epiSssupb",
+   "r": "epiR::epi.sssupb()",
+   "returns": "EpiResult",
+   "kind": "own",
+   "cases": 0
+  },
+  {
+   "area": "Hypothesis tests and models (`rStats.js/tests`)",
+   "export": "epiSssupc",
+   "r": "epiR::epi.sssupc()",
+   "returns": "EpiResult",
+   "kind": "own",
+   "cases": 0
+  },
+  {
+   "area": "Hypothesis tests and models (`rStats.js/tests`)",
+   "export": "epsilonSquared",
+   "r": "effectsize::epsilon_squared()",
+   "returns": "AnovaEffectSizeTable",
+   "kind": "table",
+   "cases": 0
+  },
+  {
+   "area": "Hypothesis tests and models (`rStats.js/tests`)",
+   "export": "escalc",
+   "r": "metafor::escalc()",
+   "returns": "EscalcResult",
+   "kind": "own",
+   "cases": 0
+  },
+  {
+   "area": "Hypothesis tests and models (`rStats.js/tests`)",
+   "export": "esH",
+   "r": "pwr::ES.h()",
+   "returns": "number",
+   "kind": "vector",
+   "cases": 0
+  },
+  {
+   "area": "Hypothesis tests and models (`rStats.js/tests`)",
+   "export": "esW1",
+   "r": "pwr::ES.w1()",
+   "returns": "number",
+   "kind": "vector",
+   "cases": 0
+  },
+  {
+   "area": "Hypothesis tests and models (`rStats.js/tests`)",
+   "export": "esW2",
+   "r": "pwr::ES.w2()",
+   "returns": "number",
+   "kind": "vector",
+   "cases": 0
+  },
+  {
+   "area": "Hypothesis tests and models (`rStats.js/tests`)",
+   "export": "etaSquared",
+   "r": "effectsize::eta_squared()",
+   "returns": "AnovaEffectSizeTable",
+   "kind": "table",
+   "cases": 0
+  },
+  {
+   "area": "Hypothesis tests and models (`rStats.js/tests`)",
+   "export": "extractAIC",
+   "r": "extractAIC()",
+   "returns": "tuple",
+   "kind": "vector",
+   "cases": 0
+  },
+  {
+   "area": "Hypothesis tests and models (`rStats.js/tests`)",
+   "export": "factanal",
+   "r": "factanal()",
+   "returns": "FactanalResult",
+   "kind": "htest",
+   "cases": 0
+  },
+  {
+   "area": "Hypothesis tests and models (`rStats.js/tests`)",
+   "export": "fisherTest",
+   "r": "fisher.test()",
+   "returns": "FisherTestResult",
+   "kind": "own",
+   "cases": 3
+  },
+  {
+   "area": "Hypothesis tests and models (`rStats.js/tests`)",
+   "export": "flignerTest",
+   "r": "fligner.test()",
+   "returns": "ChisqStatTestResult",
+   "kind": "htest",
+   "cases": 1
+  },
+  {
+   "area": "Hypothesis tests and models (`rStats.js/tests`)",
+   "export": "frdAllPairsConoverTest",
+   "r": "PMCMRplus::frdAllPairsConoverTest()",
+   "returns": "PMCMRResult",
+   "kind": "htest",
+   "cases": 0
+  },
+  {
+   "area": "Hypothesis tests and models (`rStats.js/tests`)",
+   "export": "frdAllPairsNemenyiTest",
+   "r": "PMCMRplus::frdAllPairsNemenyiTest()",
+   "returns": "PMCMRResult",
+   "kind": "htest",
+   "cases": 0
+  },
+  {
+   "area": "Hypothesis tests and models (`rStats.js/tests`)",
+   "export": "frdManyOneNemenyiTest",
+   "r": "PMCMRplus::frdManyOneNemenyiTest()",
+   "returns": "PMCMRResult",
+   "kind": "htest",
+   "cases": 0
+  },
+  {
+   "area": "Hypothesis tests and models (`rStats.js/tests`)",
+   "export": "free1way",
+   "r": "free1way()",
+   "returns": "Free1wayResult",
+   "kind": "model",
+   "cases": 0
+  },
+  {
+   "area": "Hypothesis tests and models (`rStats.js/tests`)",
+   "export": "free1wayConfint",
+   "r": "confint()",
+   "returns": "number[][]",
+   "kind": "vector",
+   "cases": 0
+  },
+  {
+   "area": "Hypothesis tests and models (`rStats.js/tests`)",
+   "export": "free1waySummary",
+   "r": "summary()",
+   "returns": "Free1waySummary",
+   "kind": "summary",
+   "cases": 0
+  },
+  {
+   "area": "Hypothesis tests and models (`rStats.js/tests`)",
+   "export": "friedmanTest",
+   "r": "friedman.test()",
+   "returns": "ChisqStatTestResult",
+   "kind": "htest",
+   "cases": 1
+  },
+  {
+   "area": "Hypothesis tests and models (`rStats.js/tests`)",
+   "export": "gamesHowellTest",
+   "r": "PMCMRplus::gamesHowellTest()",
+   "returns": "PMCMRResult",
+   "kind": "htest",
+   "cases": 0
+  },
+  {
+   "area": "Hypothesis tests and models (`rStats.js/tests`)",
+   "export": "glhtDunnett",
+   "r": "multcomp::glht()",
+   "returns": "GlhtDunnettResult",
+   "kind": "own",
+   "cases": 0
+  },
+  {
+   "area": "Hypothesis tests and models (`rStats.js/tests`)",
+   "export": "glm",
+   "r": "glm()",
+   "returns": "GlmFormulaResult",
+   "kind": "model",
+   "cases": 0
+  },
+  {
+   "area": "Hypothesis tests and models (`rStats.js/tests`)",
+   "export": "glmAnova",
+   "r": "anova()",
+   "returns": "GlmAnovaResult",
+   "kind": "table",
+   "cases": 0
+  },
+  {
+   "area": "Hypothesis tests and models (`rStats.js/tests`)",
+   "export": "glmConfint",
+   "r": "confint()",
+   "returns": "{...}",
+   "kind": "own",
+   "cases": 0
+  },
+  {
+   "area": "Hypothesis tests and models (`rStats.js/tests`)",
+   "export": "glmCooksDistance",
+   "r": "cooks.distance()",
+   "returns": "number[]",
+   "kind": "vector",
+   "cases": 0
+  },
+  {
+   "area": "Hypothesis tests and models (`rStats.js/tests`)",
+   "export": "glmCovratio",
+   "r": "covratio()",
+   "returns": "number[]",
+   "kind": "vector",
+   "cases": 0
+  },
+  {
+   "area": "Hypothesis tests and models (`rStats.js/tests`)",
+   "export": "glmDfbeta",
+   "r": "dfbeta()",
+   "returns": "number[][]",
+   "kind": "vector",
+   "cases": 0
+  },
+  {
+   "area": "Hypothesis tests and models (`rStats.js/tests`)",
+   "export": "glmDfbetas",
+   "r": "dfbetas()",
+   "returns": "number[][]",
+   "kind": "vector",
+   "cases": 0
+  },
+  {
+   "area": "Hypothesis tests and models (`rStats.js/tests`)",
+   "export": "glmDffits",
+   "r": "dffits()",
+   "returns": "number[]",
+   "kind": "vector",
+   "cases": 0
+  },
+  {
+   "area": "Hypothesis tests and models (`rStats.js/tests`)",
+   "export": "glmHatvalues",
+   "r": "hatvalues()",
+   "returns": "number[]",
+   "kind": "vector",
+   "cases": 0
+  },
+  {
+   "area": "Hypothesis tests and models (`rStats.js/tests`)",
+   "export": "glmInfluence",
+   "r": "lm.influence(), influence()",
+   "returns": "LmInfluence",
+   "kind": "model",
+   "cases": 0
+  },
+  {
+   "area": "Hypothesis tests and models (`rStats.js/tests`)",
+   "export": "glmInfluenceMeasures",
+   "r": "influence.measures()",
+   "returns": "InfluenceMeasures",
+   "kind": "own",
+   "cases": 0
+  },
+  {
+   "area": "Hypothesis tests and models (`rStats.js/tests`)",
+   "export": "glmPredict",
+   "r": "predict()",
+   "returns": "{...}",
+   "kind": "own",
+   "cases": 0
+  },
+  {
+   "area": "Hypothesis tests and models (`rStats.js/tests`)",
+   "export": "glmResiduals",
+   "r": "residuals()",
+   "returns": "number[]",
+   "kind": "vector",
+   "cases": 0
+  },
+  {
+   "area": "Hypothesis tests and models (`rStats.js/tests`)",
+   "export": "glmRstandard",
+   "r": "rstandard()",
+   "returns": "number[]",
+   "kind": "vector",
+   "cases": 0
+  },
+  {
+   "area": "Hypothesis tests and models (`rStats.js/tests`)",
+   "export": "glmRstudent",
+   "r": "rstudent()",
+   "returns": "number[]",
+   "kind": "vector",
+   "cases": 0
+  },
+  {
+   "area": "Hypothesis tests and models (`rStats.js/tests`)",
+   "export": "glmSummary",
+   "r": "summary()",
+   "returns": "GlmSummary",
+   "kind": "htest",
+   "cases": 0
+  },
+  {
+   "area": "Hypothesis tests and models (`rStats.js/tests`)",
+   "export": "goodmanKruskalGamma",
+   "r": "DescTools::GoodmanKruskalGamma()",
+   "returns": "GoodmanKruskalGammaResult",
+   "kind": "own",
+   "cases": 0
+  },
+  {
+   "area": "Hypothesis tests and models (`rStats.js/tests`)",
+   "export": "grubbsTest",
+   "r": "outliers::grubbs.test()",
+   "returns": "GrubbsTestResult",
+   "kind": "htest",
+   "cases": 1
+  },
+  {
+   "area": "Hypothesis tests and models (`rStats.js/tests`)",
+   "export": "gsdesignBinomial",
+   "r": "clinfun::gsdesign.binomial()",
+   "returns": "GsdesignResult",
+   "kind": "power",
+   "cases": 0
+  },
+  {
+   "area": "Hypothesis tests and models (`rStats.js/tests`)",
+   "export": "gsdesignNormal",
+   "r": "clinfun::gsdesign.normal()",
+   "returns": "GsdesignResult",
+   "kind": "power",
+   "cases": 0
+  },
+  {
+   "area": "Hypothesis tests and models (`rStats.js/tests`)",
+   "export": "gsdesignSurvival",
+   "r": "clinfun::gsdesign.survival()",
+   "returns": "GsdesignResult",
+   "kind": "power",
+   "cases": 0
+  },
+  {
+   "area": "Hypothesis tests and models (`rStats.js/tests`)",
+   "export": "gTest",
+   "r": "DescTools::GTest()",
+   "returns": "GTestResult",
+   "kind": "htest",
+   "cases": 0
+  },
+  {
+   "area": "Hypothesis tests and models (`rStats.js/tests`)",
+   "export": "hedgesG",
+   "r": "effectsize::hedges_g()",
+   "returns": "CohensDResult",
+   "kind": "own",
+   "cases": 0
+  },
+  {
+   "area": "Hypothesis tests and models (`rStats.js/tests`)",
+   "export": "icc",
+   "r": "irr::icc()",
+   "returns": "IccResult",
+   "kind": "own",
+   "cases": 0
+  },
+  {
+   "area": "Hypothesis tests and models (`rStats.js/tests`)",
+   "export": "ICC",
+   "r": "psych::ICC()",
+   "returns": "ICCResult",
+   "kind": "own",
+   "cases": 0
+  },
+  {
+   "area": "Hypothesis tests and models (`rStats.js/tests`)",
+   "export": "jonckheereTest",
+   "r": "DescTools::JonckheereTerpstraTest()",
+   "returns": "JonckheereTestResult",
+   "kind": "htest",
+   "cases": 0
+  },
+  {
+   "area": "Hypothesis tests and models (`rStats.js/tests`)",
+   "export": "kappa2",
+   "r": "irr::kappa2()",
+   "returns": "Required<KappaResult>",
+   "kind": "own",
+   "cases": 0
+  },
+  {
+   "area": "Hypothesis tests and models (`rStats.js/tests`)",
+   "export": "kappamFleiss",
+   "r": "irr::kappam.fleiss()",
+   "returns": "KappaResult",
+   "kind": "htest",
+   "cases": 0
+  },
+  {
+   "area": "Hypothesis tests and models (`rStats.js/tests`)",
+   "export": "kendallW",
+   "r": "irr::kendall()",
+   "returns": "KendallWResult",
+   "kind": "htest",
+   "cases": 0
+  },
+  {
+   "area": "Hypothesis tests and models (`rStats.js/tests`)",
+   "export": "kruskalTest",
+   "r": "kruskal.test()",
+   "returns": "ChisqStatTestResult",
+   "kind": "htest",
+   "cases": 1
+  },
+  {
+   "area": "Hypothesis tests and models (`rStats.js/tests`)",
+   "export": "ksTest",
+   "r": "ks.test()",
+   "returns": "KsTestResult",
+   "kind": "htest",
+   "cases": 3
+  },
+  {
+   "area": "Hypothesis tests and models (`rStats.js/tests`)",
+   "export": "kwAllPairsConoverTest",
+   "r": "PMCMRplus::kwAllPairsConoverTest()",
+   "returns": "PMCMRResult",
+   "kind": "htest",
+   "cases": 0
+  },
+  {
+   "area": "Hypothesis tests and models (`rStats.js/tests`)",
+   "export": "kwAllPairsDunnTest",
+   "r": "PMCMRplus::kwAllPairsDunnTest()",
+   "returns": "PMCMRResult",
+   "kind": "htest",
+   "cases": 0
+  },
+  {
+   "area": "Hypothesis tests and models (`rStats.js/tests`)",
+   "export": "kwAllPairsNemenyiTest",
+   "r": "PMCMRplus::kwAllPairsNemenyiTest()",
+   "returns": "PMCMRResult",
+   "kind": "htest",
+   "cases": 0
+  },
+  {
+   "area": "Hypothesis tests and models (`rStats.js/tests`)",
+   "export": "kwManyOneConoverTest",
+   "r": "PMCMRplus::kwManyOneConoverTest()",
+   "returns": "PMCMRResult",
+   "kind": "htest",
+   "cases": 0
+  },
+  {
+   "area": "Hypothesis tests and models (`rStats.js/tests`)",
+   "export": "kwManyOneDunnTest",
+   "r": "PMCMRplus::kwManyOneDunnTest()",
+   "returns": "PMCMRResult",
+   "kind": "htest",
+   "cases": 0
+  },
+  {
+   "area": "Hypothesis tests and models (`rStats.js/tests`)",
+   "export": "lblTest",
+   "r": "coin::lbl_test()",
+   "returns": "HTest",
+   "kind": "htest",
+   "cases": 0
+  },
+  {
+   "area": "Hypothesis tests and models (`rStats.js/tests`)",
+   "export": "leveneTest",
+   "r": "car::leveneTest()",
+   "returns": "LeveneTestResult",
+   "kind": "own",
+   "cases": 0
+  },
+  {
+   "area": "Hypothesis tests and models (`rStats.js/tests`)",
+   "export": "lillieTest",
+   "r": "nortest::lillie.test()",
+   "returns": "NormalityTestResult",
+   "kind": "own",
+   "cases": 1
+  },
+  {
+   "area": "Hypothesis tests and models (`rStats.js/tests`)",
+   "export": "lm",
+   "r": "lm()",
+   "returns": "LmFormulaResult",
+   "kind": "model",
+   "cases": 0
+  },
+  {
+   "area": "Hypothesis tests and models (`rStats.js/tests`)",
+   "export": "lmCooksDistance",
+   "r": "cooks.distance()",
+   "returns": "number[]",
+   "kind": "vector",
+   "cases": 0
+  },
+  {
+   "area": "Hypothesis tests and models (`rStats.js/tests`)",
+   "export": "lmCovratio",
+   "r": "covratio()",
+   "returns": "number[]",
+   "kind": "vector",
+   "cases": 0
+  },
+  {
+   "area": "Hypothesis tests and models (`rStats.js/tests`)",
+   "export": "lmDfbeta",
+   "r": "dfbeta()",
+   "returns": "number[][]",
+   "kind": "vector",
+   "cases": 0
+  },
+  {
+   "area": "Hypothesis tests and models (`rStats.js/tests`)",
+   "export": "lmDfbetas",
+   "r": "dfbetas()",
+   "returns": "number[][]",
+   "kind": "vector",
+   "cases": 0
+  },
+  {
+   "area": "Hypothesis tests and models (`rStats.js/tests`)",
+   "export": "lmDffits",
+   "r": "dffits()",
+   "returns": "number[]",
+   "kind": "vector",
+   "cases": 0
+  },
+  {
+   "area": "Hypothesis tests and models (`rStats.js/tests`)",
+   "export": "lmHatvalues",
+   "r": "hatvalues()",
+   "returns": "number[]",
+   "kind": "vector",
+   "cases": 0
+  },
+  {
+   "area": "Hypothesis tests and models (`rStats.js/tests`)",
+   "export": "lmInfluence",
+   "r": "lm.influence(), influence()",
+   "returns": "LmInfluence",
+   "kind": "model",
+   "cases": 0
+  },
+  {
+   "area": "Hypothesis tests and models (`rStats.js/tests`)",
+   "export": "lmInfluenceMeasures",
+   "r": "influence.measures()",
+   "returns": "InfluenceMeasures",
+   "kind": "own",
+   "cases": 0
+  },
+  {
+   "area": "Hypothesis tests and models (`rStats.js/tests`)",
+   "export": "lmRstandard",
+   "r": "rstandard()",
+   "returns": "number[]",
+   "kind": "vector",
+   "cases": 0
+  },
+  {
+   "area": "Hypothesis tests and models (`rStats.js/tests`)",
+   "export": "lmRstudent",
+   "r": "rstudent()",
+   "returns": "number[]",
+   "kind": "vector",
+   "cases": 0
+  },
+  {
+   "area": "Hypothesis tests and models (`rStats.js/tests`)",
+   "export": "logTOST",
+   "r": "TOSTER::log_TOST()",
+   "returns": "LogTOSTResult",
+   "kind": "own",
+   "cases": 0
+  },
+  {
+   "area": "Hypothesis tests and models (`rStats.js/tests`)",
+   "export": "mantelhaenTest",
+   "r": "mantelhaen.test()",
+   "returns": "MantelhaenTestResult",
+   "kind": "htest",
+   "cases": 2
+  },
+  {
+   "area": "Hypothesis tests and models (`rStats.js/tests`)",
+   "export": "manyOneUTest",
+   "r": "PMCMRplus::manyOneUTest()",
+   "returns": "PMCMRResult",
+   "kind": "htest",
+   "cases": 0
+  },
+  {
+   "area": "Hypothesis tests and models (`rStats.js/tests`)",
+   "export": "mauchlyTest",
+   "r": "mauchly.test()",
+   "returns": "MauchlyTestResult",
+   "kind": "htest",
+   "cases": 0
+  },
+  {
+   "area": "Hypothesis tests and models (`rStats.js/tests`)",
+   "export": "mcnemarTest",
+   "r": "mcnemar.test()",
+   "returns": "McnemarTestResult",
+   "kind": "htest",
+   "cases": 2
+  },
+  {
+   "area": "Hypothesis tests and models (`rStats.js/tests`)",
+   "export": "mcreg",
+   "r": "mcr::mcreg()",
+   "returns": "McregResult",
+   "kind": "own",
+   "cases": 0
+  },
+  {
+   "area": "Hypothesis tests and models (`rStats.js/tests`)",
+   "export": "metabias",
+   "r": "meta::metabias()",
+   "returns": "MetabiasResult",
+   "kind": "htest",
+   "cases": 0
+  },
+  {
+   "area": "Hypothesis tests and models (`rStats.js/tests`)",
+   "export": "metabin",
+   "r": "meta::metabin()",
+   "returns": "MetaResult",
+   "kind": "own",
+   "cases": 0
+  },
+  {
+   "area": "Hypothesis tests and models (`rStats.js/tests`)",
+   "export": "metacont",
+   "r": "meta::metacont()",
+   "returns": "MetaResult",
+   "kind": "own",
+   "cases": 0
+  },
+  {
+   "area": "Hypothesis tests and models (`rStats.js/tests`)",
+   "export": "metacor",
+   "r": "meta::metacor()",
+   "returns": "MetaResult",
+   "kind": "own",
+   "cases": 0
+  },
+  {
+   "area": "Hypothesis tests and models (`rStats.js/tests`)",
+   "export": "metacum",
+   "r": "meta::metacum()",
+   "returns": "MetaInfluenceResult",
+   "kind": "own",
+   "cases": 0
+  },
+  {
+   "area": "Hypothesis tests and models (`rStats.js/tests`)",
+   "export": "metagen",
+   "r": "meta::metagen()",
+   "returns": "MetaResult",
+   "kind": "own",
+   "cases": 0
+  },
+  {
+   "area": "Hypothesis tests and models (`rStats.js/tests`)",
+   "export": "metainc",
+   "r": "meta::metainc()",
+   "returns": "MetaResult",
+   "kind": "own",
+   "cases": 0
+  },
+  {
+   "area": "Hypothesis tests and models (`rStats.js/tests`)",
+   "export": "metainf",
+   "r": "meta::metainf()",
+   "returns": "MetaInfluenceResult",
+   "kind": "own",
+   "cases": 0
+  },
+  {
+   "area": "Hypothesis tests and models (`rStats.js/tests`)",
+   "export": "metamean",
+   "r": "meta::metamean()",
+   "returns": "MetaResult",
+   "kind": "own",
+   "cases": 0
+  },
+  {
+   "area": "Hypothesis tests and models (`rStats.js/tests`)",
+   "export": "metaprop",
+   "r": "meta::metaprop()",
+   "returns": "MetaResult",
+   "kind": "own",
+   "cases": 0
+  },
+  {
+   "area": "Hypothesis tests and models (`rStats.js/tests`)",
+   "export": "metapropGlmm",
+   "r": "meta::metaprop()",
+   "returns": "MetapropGlmmResult",
+   "kind": "own",
+   "cases": 0
+  },
+  {
+   "area": "Hypothesis tests and models (`rStats.js/tests`)",
+   "export": "metarate",
+   "r": "meta::metarate()",
+   "returns": "MetaResult",
+   "kind": "own",
+   "cases": 0
+  },
+  {
+   "area": "Hypothesis tests and models (`rStats.js/tests`)",
+   "export": "metareg",
+   "r": "meta::metareg()",
+   "returns": "RmaResult",
+   "kind": "own",
+   "cases": 0
+  },
+  {
+   "area": "Hypothesis tests and models (`rStats.js/tests`)",
+   "export": "modelMatrix",
+   "r": "model.matrix()",
+   "returns": "ModelMatrixResult",
+   "kind": "table",
+   "cases": 0
+  },
+  {
+   "area": "Hypothesis tests and models (`rStats.js/tests`)",
+   "export": "moodTest",
+   "r": "mood.test()",
+   "returns": "HTest",
+   "kind": "htest",
+   "cases": 1
+  },
+  {
+   "area": "Hypothesis tests and models (`rStats.js/tests`)",
+   "export": "multiclassRoc",
+   "r": "pROC::multiclass.roc()",
+   "returns": "MulticlassRocResult",
+   "kind": "own",
+   "cases": 0
+  },
+  {
+   "area": "Hypothesis tests and models (`rStats.js/tests`)",
+   "export": "netcomb",
+   "r": "netmeta::netcomb()",
+   "returns": "NetcombResult",
+   "kind": "own",
+   "cases": 0
+  },
+  {
+   "area": "Hypothesis tests and models (`rStats.js/tests`)",
+   "export": "netconnection",
+   "r": "netmeta::netconnection()",
+   "returns": "{...}",
+   "kind": "own",
+   "cases": 0
+  },
+  {
+   "area": "Hypothesis tests and models (`rStats.js/tests`)",
+   "export": "netleague",
+   "r": "netmeta::netleague()",
+   "returns": "string[][]",
+   "kind": "vector",
+   "cases": 0
+  },
+  {
+   "area": "Hypothesis tests and models (`rStats.js/tests`)",
+   "export": "netmeasures",
+   "r": "netmeta::netmeasures()",
+   "returns": "{...}",
+   "kind": "own",
+   "cases": 0
+  },
+  {
+   "area": "Hypothesis tests and models (`rStats.js/tests`)",
+   "export": "netmeta",
+   "r": "netmeta::netmeta()",
+   "returns": "NetmetaResult",
+   "kind": "own",
+   "cases": 0
+  },
+  {
+   "area": "Hypothesis tests and models (`rStats.js/tests`)",
+   "export": "netposet",
+   "r": "netmeta::netposet()",
+   "returns": "number[][]",
+   "kind": "vector",
+   "cases": 0
+  },
+  {
+   "area": "Hypothesis tests and models (`rStats.js/tests`)",
+   "export": "netrank",
+   "r": "netmeta::netrank()",
+   "returns": "Record<string, number>",
+   "kind": "vector",
+   "cases": 0
+  },
+  {
+   "area": "Hypothesis tests and models (`rStats.js/tests`)",
+   "export": "netsplit",
+   "r": "netmeta::netsplit()",
+   "returns": "intersection",
+   "kind": "own",
+   "cases": 0
+  },
+  {
+   "area": "Hypothesis tests and models (`rStats.js/tests`)",
+   "export": "numDEpi",
+   "r": "powerSurvEpi::numDEpi.default(), powerSurvEpi::numDEpi()",
+   "returns": "number",
+   "kind": "vector",
+   "cases": 0
+  },
+  {
+   "area": "Hypothesis tests and models (`rStats.js/tests`)",
+   "export": "oddsRatio",
+   "r": "epitools::oddsratio()",
+   "returns": "OddsRatioResult",
+   "kind": "own",
+   "cases": 0
+  },
+  {
+   "area": "Hypothesis tests and models (`rStats.js/tests`)",
+   "export": "omega",
+   "r": "psych::omega()",
+   "returns": "OmegaResult",
+   "kind": "own",
+   "cases": 0
+  },
+  {
+   "area": "Hypothesis tests and models (`rStats.js/tests`)",
+   "export": "omegaSquared",
+   "r": "effectsize::omega_squared()",
+   "returns": "AnovaEffectSizeTable",
+   "kind": "table",
+   "cases": 0
+  },
+  {
+   "area": "Hypothesis tests and models (`rStats.js/tests`)",
+   "export": "onewayTest",
+   "r": "oneway.test()",
+   "returns": "OnewayTestResult",
+   "kind": "htest",
+   "cases": 2
+  },
+  {
+   "area": "Hypothesis tests and models (`rStats.js/tests`)",
+   "export": "pAdjust",
+   "r": "p.adjust()",
+   "returns": "number[]",
+   "kind": "vector",
+   "cases": 0
+  },
+  {
+   "area": "Hypothesis tests and models (`rStats.js/tests`)",
+   "export": "pageTest",
+   "r": "PMCMRplus::pageTest()",
+   "returns": "HTest",
+   "kind": "htest",
+   "cases": 0
+  },
+  {
+   "area": "Hypothesis tests and models (`rStats.js/tests`)",
+   "export": "pairwise",
+   "r": "netmeta::pairwise()",
+   "returns": "{...}",
+   "kind": "own",
+   "cases": 0
+  },
+  {
+   "area": "Hypothesis tests and models (`rStats.js/tests`)",
+   "export": "pairwisePropTest",
+   "r": "pairwise.prop.test()",
+   "returns": "PairwiseResult",
+   "kind": "pairwise",
+   "cases": 1
+  },
+  {
+   "area": "Hypothesis tests and models (`rStats.js/tests`)",
+   "export": "pairwiseTTest",
+   "r": "pairwise.t.test()",
+   "returns": "PairwiseResult",
+   "kind": "pairwise",
+   "cases": 2
+  },
+  {
+   "area": "Hypothesis tests and models (`rStats.js/tests`)",
+   "export": "pairwiseWilcoxTest",
+   "r": "pairwise.wilcox.test()",
+   "returns": "PairwiseResult",
+   "kind": "pairwise",
+   "cases": 1
+  },
+  {
+   "area": "Hypothesis tests and models (`rStats.js/tests`)",
+   "export": "partialR",
+   "r": "psych::partial.r()",
+   "returns": "number",
+   "kind": "vector",
+   "cases": 0
+  },
+  {
+   "area": "Hypothesis tests and models (`rStats.js/tests`)",
+   "export": "pearsonTest",
+   "r": "nortest::pearson.test()",
+   "returns": "NormalityTestResult",
+   "kind": "own",
+   "cases": 1
+  },
+  {
+   "area": "Hypothesis tests and models (`rStats.js/tests`)",
+   "export": "pgrubbs",
+   "r": "outliers::pgrubbs()",
+   "returns": "VectorResult<T>",
+   "kind": "vector",
+   "cases": 0
+  },
+  {
+   "area": "Hypothesis tests and models (`rStats.js/tests`)",
+   "export": "ph2simon",
+   "r": "clinfun::ph2simon()",
+   "returns": "SimonDesignResult",
+   "kind": "own",
+   "cases": 0
+  },
+  {
+   "area": "Hypothesis tests and models (`rStats.js/tests`)",
+   "export": "ph2single",
+   "r": "clinfun::ph2single()",
+   "returns": "Ph2singleResult",
+   "kind": "own",
+   "cases": 0
+  },
+  {
+   "area": "Hypothesis tests and models (`rStats.js/tests`)",
+   "export": "poissonTest",
+   "r": "poisson.test()",
+   "returns": "PoissonTestResult",
+   "kind": "htest",
+   "cases": 2
+  },
+  {
+   "area": "Hypothesis tests and models (`rStats.js/tests`)",
+   "export": "polychor",
+   "r": "polycor::polychor()",
+   "returns": "PolychorStdErrResult",
+   "kind": "own",
+   "cases": 0
+  },
+  {
+   "area": "Hypothesis tests and models (`rStats.js/tests`)",
+   "export": "polyserial",
+   "r": "polycor::polyserial()",
+   "returns": "PolyserialStdErrResult",
+   "kind": "own",
+   "cases": 0
+  },
+  {
+   "area": "Hypothesis tests and models (`rStats.js/tests`)",
+   "export": "powerAnovaTest",
+   "r": "power.anova.test()",
+   "returns": "PowerAnovaTestResult",
+   "kind": "power",
+   "cases": 1
+  },
+  {
+   "area": "Hypothesis tests and models (`rStats.js/tests`)",
+   "export": "powerCT",
+   "r": "powerSurvEpi::powerCT.default(), powerSurvEpi::powerCT()",
+   "returns": "number",
+   "kind": "vector",
+   "cases": 0
+  },
+  {
+   "area": "Hypothesis tests and models (`rStats.js/tests`)",
+   "export": "powerEpi",
+   "r": "powerSurvEpi::powerEpi.default(), powerSurvEpi::powerEpi()",
+   "returns": "number",
+   "kind": "vector",
+   "cases": 0
+  },
+  {
+   "area": "Hypothesis tests and models (`rStats.js/tests`)",
+   "export": "powerEpiInt",
+   "r": "powerSurvEpi::powerEpiInt.default0(), powerSurvEpi::powerEpiInt.default1(), powerSurvEpi::powerEpiInt2()",
+   "returns": "PowerEpiIntResult",
+   "kind": "own",
+   "cases": 0
+  },
+  {
+   "area": "Hypothesis tests and models (`rStats.js/tests`)",
+   "export": "powerFree1wayTest",
+   "r": "power.free1way.test()",
+   "returns": "{...}",
+   "kind": "power",
+   "cases": 0
+  },
+  {
+   "area": "Hypothesis tests and models (`rStats.js/tests`)",
+   "export": "powerPaired2x2",
+   "r": "exact2x2::powerPaired2x2()",
+   "returns": "PowerPaired2x2Result",
+   "kind": "own",
+   "cases": 0
+  },
+  {
+   "area": "Hypothesis tests and models (`rStats.js/tests`)",
+   "export": "powerPropTest",
+   "r": "power.prop.test()",
+   "returns": "PowerPropTestResult",
+   "kind": "power",
+   "cases": 2
+  },
+  {
+   "area": "Hypothesis tests and models (`rStats.js/tests`)",
+   "export": "powerRocTest",
+   "r": "pROC::power.roc.test()",
+   "returns": "PowerRocTestResult",
+   "kind": "own",
+   "cases": 0
+  },
+  {
+   "area": "Hypothesis tests and models (`rStats.js/tests`)",
+   "export": "powerStratify",
+   "r": "powerSurvEpi::power.stratify()",
+   "returns": "number",
+   "kind": "vector",
+   "cases": 0
+  },
+  {
+   "area": "Hypothesis tests and models (`rStats.js/tests`)",
+   "export": "powerTTest",
+   "r": "power.t.test()",
+   "returns": "PowerTTestResult",
+   "kind": "power",
+   "cases": 3
+  },
+  {
+   "area": "Hypothesis tests and models (`rStats.js/tests`)",
+   "export": "predict",
+   "r": "predict()",
+   "returns": "{...}",
+   "kind": "own",
+   "cases": 0
+  },
+  {
+   "area": "Hypothesis tests and models (`rStats.js/tests`)",
+   "export": "predictCrr",
+   "r": "cmprsk::predict.crr()",
+   "returns": "number[][]",
+   "kind": "vector",
+   "cases": 0
+  },
+  {
+   "area": "Hypothesis tests and models (`rStats.js/tests`)",
+   "export": "predictRma",
+   "r": "metafor::predict.rma()",
+   "returns": "{...}",
+   "kind": "own",
+   "cases": 0
+  },
+  {
+   "area": "Hypothesis tests and models (`rStats.js/tests`)",
+   "export": "predictRmaMv",
+   "r": "metafor::predict.rma()",
+   "returns": "{...}",
+   "kind": "own",
+   "cases": 0
+  },
+  {
+   "area": "Hypothesis tests and models (`rStats.js/tests`)",
+   "export": "profileRmaMv",
+   "r": "metafor::profile.rma.mv()",
+   "returns": "ProfileRmaMvResult",
+   "kind": "own",
+   "cases": 0
+  },
+  {
+   "area": "Hypothesis tests and models (`rStats.js/tests`)",
+   "export": "propTest",
+   "r": "prop.test()",
+   "returns": "PropTestResult",
+   "kind": "htest",
+   "cases": 4
+  },
+  {
+   "area": "Hypothesis tests and models (`rStats.js/tests`)",
+   "export": "propTrendTest",
+   "r": "prop.trend.test()",
+   "returns": "PropTrendTestResult",
+   "kind": "htest",
+   "cases": 1
+  },
+  {
+   "area": "Hypothesis tests and models (`rStats.js/tests`)",
+   "export": "pwr2p2nTest",
+   "r": "pwr::pwr.2p2n.test()",
+   "returns": "Pwr2p2nTestResult",
+   "kind": "own",
+   "cases": 0
+  },
+  {
+   "area": "Hypothesis tests and models (`rStats.js/tests`)",
+   "export": "pwr2pTest",
+   "r": "pwr::pwr.2p.test()",
+   "returns": "Pwr2pTestResult",
+   "kind": "power",
+   "cases": 1
+  },
+  {
+   "area": "Hypothesis tests and models (`rStats.js/tests`)",
+   "export": "pwrAnovaTest",
+   "r": "pwr::pwr.anova.test()",
+   "returns": "PwrAnovaTestResult",
+   "kind": "power",
+   "cases": 0
+  },
+  {
+   "area": "Hypothesis tests and models (`rStats.js/tests`)",
+   "export": "pwrChisqTest",
+   "r": "pwr::pwr.chisq.test()",
+   "returns": "PwrChisqTestResult",
+   "kind": "own",
+   "cases": 1
+  },
+  {
+   "area": "Hypothesis tests and models (`rStats.js/tests`)",
+   "export": "pwrF2Test",
+   "r": "pwr::pwr.f2.test()",
+   "returns": "PwrF2TestResult",
+   "kind": "own",
+   "cases": 0
+  },
+  {
+   "area": "Hypothesis tests and models (`rStats.js/tests`)",
+   "export": "pwrNormTest",
+   "r": "pwr::pwr.norm.test()",
+   "returns": "PwrNormTestResult",
+   "kind": "power",
+   "cases": 0
+  },
+  {
+   "area": "Hypothesis tests and models (`rStats.js/tests`)",
+   "export": "pwrPTest",
+   "r": "pwr::pwr.p.test()",
+   "returns": "Pwr2pTestResult",
+   "kind": "power",
+   "cases": 0
+  },
+  {
+   "area": "Hypothesis tests and models (`rStats.js/tests`)",
+   "export": "pwrRTest",
+   "r": "pwr::pwr.r.test()",
+   "returns": "PwrRTestResult",
+   "kind": "power",
+   "cases": 1
+  },
+  {
+   "area": "Hypothesis tests and models (`rStats.js/tests`)",
+   "export": "pwrT2nTest",
+   "r": "pwr::pwr.t2n.test()",
+   "returns": "PwrT2nTestResult",
+   "kind": "own",
+   "cases": 0
+  },
+  {
+   "area": "Hypothesis tests and models (`rStats.js/tests`)",
+   "export": "pwrTTest",
+   "r": "pwr::pwr.t.test()",
+   "returns": "PwrTTestResult",
+   "kind": "power",
+   "cases": 1
+  },
+  {
+   "area": "Hypothesis tests and models (`rStats.js/tests`)",
+   "export": "qgrubbs",
+   "r": "outliers::qgrubbs()",
+   "returns": "VectorResult<T>",
+   "kind": "vector",
+   "cases": 0
+  },
+  {
+   "area": "Hypothesis tests and models (`rStats.js/tests`)",
+   "export": "quadeTest",
+   "r": "quade.test()",
+   "returns": "QuadeTestResult",
+   "kind": "htest",
+   "cases": 1
+  },
+  {
+   "area": "Hypothesis tests and models (`rStats.js/tests`)",
+   "export": "ranktest",
+   "r": "metafor::ranktest()",
+   "returns": "RanktestResult",
+   "kind": "own",
+   "cases": 0
+  },
+  {
+   "area": "Hypothesis tests and models (`rStats.js/tests`)",
+   "export": "regtest",
+   "r": "metafor::regtest()",
+   "returns": "{...}",
+   "kind": "own",
+   "cases": 0
+  },
+  {
+   "area": "Hypothesis tests and models (`rStats.js/tests`)",
+   "export": "rfree1way",
+   "r": "rfree1way()",
+   "returns": "{...}",
+   "kind": "own",
+   "cases": 0
+  },
+  {
+   "area": "Hypothesis tests and models (`rStats.js/tests`)",
+   "export": "rma",
+   "r": "metafor::rma.uni()",
+   "returns": "RmaResult",
+   "kind": "own",
+   "cases": 0
+  },
+  {
+   "area": "Hypothesis tests and models (`rStats.js/tests`)",
+   "export": "rmaGlmm",
+   "r": "metafor::rma.glmm()",
+   "returns": "RmaGlmmResult",
+   "kind": "own",
+   "cases": 0
+  },
+  {
+   "area": "Hypothesis tests and models (`rStats.js/tests`)",
+   "export": "rmaMh",
+   "r": "metafor::rma.mh()",
+   "returns": "RmaMhResult",
+   "kind": "own",
+   "cases": 0
+  },
+  {
+   "area": "Hypothesis tests and models (`rStats.js/tests`)",
+   "export": "rmaMv",
+   "r": "metafor::rma.mv()",
+   "returns": "RmaMvResult",
+   "kind": "own",
+   "cases": 0
+  },
+  {
+   "area": "Hypothesis tests and models (`rStats.js/tests`)",
+   "export": "rmaPeto",
+   "r": "metafor::rma.peto()",
+   "returns": "RmaMhResult",
+   "kind": "own",
+   "cases": 0
+  },
+  {
+   "area": "Hypothesis tests and models (`rStats.js/tests`)",
+   "export": "rmst2",
+   "r": "survRM2::rmst2()",
+   "returns": "Rmst2Result",
+   "kind": "model",
+   "cases": 0
+  },
+  {
+   "area": "Hypothesis tests and models (`rStats.js/tests`)",
+   "export": "robustRma",
+   "r": "metafor::robust()",
+   "returns": "RobustRmaResult",
+   "kind": "own",
+   "cases": 0
+  },
+  {
+   "area": "Hypothesis tests and models (`rStats.js/tests`)",
+   "export": "roc",
+   "r": "pROC::roc()",
+   "returns": "RocResult",
+   "kind": "own",
+   "cases": 0
+  },
+  {
+   "area": "Hypothesis tests and models (`rStats.js/tests`)",
+   "export": "rocTest",
+   "r": "pROC::roc.test()",
+   "returns": "RocTestResult",
+   "kind": "htest",
+   "cases": 0
+  },
+  {
+   "area": "Hypothesis tests and models (`rStats.js/tests`)",
+   "export": "scheffePostHoc",
+   "r": "DescTools::ScheffeTest()",
+   "returns": "ScheffePostHocResult",
+   "kind": "own",
+   "cases": 0
+  },
+  {
+   "area": "Hypothesis tests and models (`rStats.js/tests`)",
+   "export": "scheffeTest",
+   "r": "PMCMRplus::scheffeTest()",
+   "returns": "PMCMRResult",
+   "kind": "htest",
+   "cases": 0
+  },
+  {
+   "area": "Hypothesis tests and models (`rStats.js/tests`)",
+   "export": "seSpPPVNPV",
+   "r": "timeROC::SeSpPPVNPV()",
+   "returns": "SeSpPPVNPVResult",
+   "kind": "own",
+   "cases": 0
+  },
+  {
+   "area": "Hypothesis tests and models (`rStats.js/tests`)",
+   "export": "sfTest",
+   "r": "nortest::sf.test()",
+   "returns": "NormalityTestResult",
+   "kind": "own",
+   "cases": 1
+  },
+  {
+   "area": "Hypothesis tests and models (`rStats.js/tests`)",
+   "export": "shapiroTest",
+   "r": "shapiro.test()",
+   "returns": "Omit<HTest, \"alternative\">",
+   "kind": "own",
+   "cases": 2
+  },
+  {
+   "area": "Hypothesis tests and models (`rStats.js/tests`)",
+   "export": "shirleyWilliamsTest",
+   "r": "PMCMRplus::shirleyWilliamsTest()",
+   "returns": "WilliamsTestResult",
+   "kind": "htest",
+   "cases": 0
+  },
+  {
+   "area": "Hypothesis tests and models (`rStats.js/tests`)",
+   "export": "smoothRoc",
+   "r": "pROC::smooth()",
+   "returns": "SmoothRocResult",
+   "kind": "model",
+   "cases": 0
+  },
+  {
+   "area": "Hypothesis tests and models (`rStats.js/tests`)",
+   "export": "ssizeCT",
+   "r": "powerSurvEpi::ssizeCT.default(), powerSurvEpi::ssizeCT()",
+   "returns": "SSizeCTResult",
+   "kind": "own",
+   "cases": 0
+  },
+  {
+   "area": "Hypothesis tests and models (`rStats.js/tests`)",
+   "export": "ssizeEpi",
+   "r": "powerSurvEpi::ssizeEpi.default(), powerSurvEpi::ssizeEpi()",
+   "returns": "number",
+   "kind": "vector",
+   "cases": 0
+  },
+  {
+   "area": "Hypothesis tests and models (`rStats.js/tests`)",
+   "export": "ssizeEpiInt",
+   "r": "powerSurvEpi::ssizeEpiInt.default0(), powerSurvEpi::ssizeEpiInt.default1(), powerSurvEpi::ssizeEpiInt2()",
+   "returns": "SsizeEpiIntResult",
+   "kind": "own",
+   "cases": 0
+  },
+  {
+   "area": "Hypothesis tests and models (`rStats.js/tests`)",
+   "export": "ssizeStratify",
+   "r": "powerSurvEpi::ssize.stratify()",
+   "returns": "number",
+   "kind": "vector",
+   "cases": 0
+  },
+  {
+   "area": "Hypothesis tests and models (`rStats.js/tests`)",
+   "export": "step",
+   "r": "step()",
+   "returns": "StepResult<F>",
+   "kind": "own",
+   "cases": 0
+  },
+  {
+   "area": "Hypothesis tests and models (`rStats.js/tests`)",
+   "export": "stepAIC",
+   "r": "MASS::stepAIC()",
+   "returns": "StepResult<F>",
+   "kind": "own",
+   "cases": 0
+  },
+  {
+   "area": "Hypothesis tests and models (`rStats.js/tests`)",
+   "export": "stuartMaxwellTest",
+   "r": "DescTools::StuartMaxwellTest()",
+   "returns": "StuartMaxwellTestResult",
+   "kind": "htest",
+   "cases": 0
+  },
+  {
+   "area": "Hypothesis tests and models (`rStats.js/tests`)",
+   "export": "survdiff",
+   "r": "survival::survdiff()",
+   "returns": "SurvdiffResult",
+   "kind": "own",
+   "cases": 0
+  },
+  {
+   "area": "Hypothesis tests and models (`rStats.js/tests`)",
+   "export": "survfit",
+   "r": "survival::survfit()",
+   "returns": "SurvfitResult",
+   "kind": "own",
+   "cases": 0
+  },
+  {
+   "area": "Hypothesis tests and models (`rStats.js/tests`)",
+   "export": "survfitCoxph",
+   "r": "survival::survfit.coxph()",
+   "returns": "SurvfitCoxphResult",
+   "kind": "own",
+   "cases": 0
+  },
+  {
+   "area": "Hypothesis tests and models (`rStats.js/tests`)",
+   "export": "survivalROC",
+   "r": "survivalROC::survivalROC()",
+   "returns": "SurvivalROCResult",
+   "kind": "own",
+   "cases": 0
+  },
+  {
+   "area": "Hypothesis tests and models (`rStats.js/tests`)",
+   "export": "survreg",
+   "r": "survival::survreg()",
+   "returns": "SurvregResult",
+   "kind": "summary",
+   "cases": 0
+  },
+  {
+   "area": "Hypothesis tests and models (`rStats.js/tests`)",
+   "export": "survregPredict",
+   "r": "predict.survreg()",
+   "returns": "number[] | number[][] | SurvregPredictionResult",
+   "kind": "own",
+   "cases": 0
+  },
+  {
+   "area": "Hypothesis tests and models (`rStats.js/tests`)",
+   "export": "survregResiduals",
+   "r": "residuals.survreg()",
+   "returns": "number[] | number[][]",
+   "kind": "vector",
+   "cases": 0
+  },
+  {
+   "area": "Hypothesis tests and models (`rStats.js/tests`)",
+   "export": "survSplit",
+   "r": "survival::survSplit()",
+   "returns": "DataFrame",
+   "kind": "table",
+   "cases": 0
+  },
+  {
+   "area": "Hypothesis tests and models (`rStats.js/tests`)",
+   "export": "svyglm",
+   "r": "survey::svyglm()",
+   "returns": "SvyglmResult",
+   "kind": "model",
+   "cases": 0
+  },
+  {
+   "area": "Hypothesis tests and models (`rStats.js/tests`)",
+   "export": "tamhaneT2Test",
+   "r": "PMCMRplus::tamhaneT2Test()",
+   "returns": "PMCMRResult",
+   "kind": "htest",
+   "cases": 0
+  },
+  {
+   "area": "Hypothesis tests and models (`rStats.js/tests`)",
+   "export": "timepoints",
+   "r": "cmprsk::timepoints()",
+   "returns": "TimepointsResult",
+   "kind": "own",
+   "cases": 0
+  },
+  {
+   "area": "Hypothesis tests and models (`rStats.js/tests`)",
+   "export": "timeROC",
+   "r": "timeROC::timeROC()",
+   "returns": "TimeROCResult",
+   "kind": "own",
+   "cases": 0
+  },
+  {
+   "area": "Hypothesis tests and models (`rStats.js/tests`)",
+   "export": "timeROCAucCurve",
+   "r": "timeROC::plotAUCcurve()",
+   "returns": "TimeROCAucCurveResult",
+   "kind": "own",
+   "cases": 0
+  },
+  {
+   "area": "Hypothesis tests and models (`rStats.js/tests`)",
+   "export": "timeROCCompare",
+   "r": "timeROC::compare()",
+   "returns": "TimeROCCompareResult",
+   "kind": "own",
+   "cases": 0
+  },
+  {
+   "area": "Hypothesis tests and models (`rStats.js/tests`)",
+   "export": "timeROCConfint",
+   "r": "timeROC::confint.ipcwsurvivalROC()",
+   "returns": "TimeROCConfintResult",
+   "kind": "own",
+   "cases": 0
+  },
+  {
+   "area": "Hypothesis tests and models (`rStats.js/tests`)",
+   "export": "tmerge",
+   "r": "survival::tmerge()",
+   "returns": "DataFrame",
+   "kind": "table",
+   "cases": 0
+  },
+  {
+   "area": "Hypothesis tests and models (`rStats.js/tests`)",
+   "export": "tost",
+   "r": "equivalence::tost()",
+   "returns": "TostResult",
+   "kind": "own",
+   "cases": 0
+  },
+  {
+   "area": "Hypothesis tests and models (`rStats.js/tests`)",
+   "export": "trimfill",
+   "r": "meta::trimfill()",
+   "returns": "TrimfillResult",
+   "kind": "own",
+   "cases": 0
+  },
+  {
+   "area": "Hypothesis tests and models (`rStats.js/tests`)",
+   "export": "tsumTOST",
+   "r": "TOSTER::tsum_TOST()",
+   "returns": "TTOSTResult",
+   "kind": "own",
+   "cases": 0
+  },
+  {
+   "area": "Hypothesis tests and models (`rStats.js/tests`)",
+   "export": "tTest",
+   "r": "t.test()",
+   "returns": "TTestResult",
+   "kind": "htest",
+   "cases": 13
+  },
+  {
+   "area": "Hypothesis tests and models (`rStats.js/tests`)",
+   "export": "tTOST",
+   "r": "TOSTER::t_TOST()",
+   "returns": "TTOSTResult",
+   "kind": "own",
+   "cases": 0
+  },
+  {
+   "area": "Hypothesis tests and models (`rStats.js/tests`)",
+   "export": "TukeyHSD",
+   "r": "TukeyHSD()",
+   "returns": "TukeyHSDResult",
+   "kind": "own",
+   "cases": 0
+  },
+  {
+   "area": "Hypothesis tests and models (`rStats.js/tests`)",
+   "export": "tukeyTest",
+   "r": "PMCMRplus::tukeyTest()",
+   "returns": "PMCMRResult",
+   "kind": "htest",
+   "cases": 0
+  },
+  {
+   "area": "Hypothesis tests and models (`rStats.js/tests`)",
+   "export": "varRoc",
+   "r": "pROC::var()",
+   "returns": "VarRocResult",
+   "kind": "own",
+   "cases": 0
+  },
+  {
+   "area": "Hypothesis tests and models (`rStats.js/tests`)",
+   "export": "varTest",
+   "r": "var.test()",
+   "returns": "VarTestResult",
+   "kind": "htest",
+   "cases": 2
+  },
+  {
+   "area": "Hypothesis tests and models (`rStats.js/tests`)",
+   "export": "vcalc",
+   "r": "metafor::vcalc()",
+   "returns": "VcalcResult",
+   "kind": "own",
+   "cases": 0
+  },
+  {
+   "area": "Hypothesis tests and models (`rStats.js/tests`)",
+   "export": "vcovCL",
+   "r": "sandwich::vcovCL()",
+   "returns": "VcovResult",
+   "kind": "own",
+   "cases": 0
+  },
+  {
+   "area": "Hypothesis tests and models (`rStats.js/tests`)",
+   "export": "vcovHC",
+   "r": "sandwich::vcovHC()",
+   "returns": "VcovResult",
+   "kind": "own",
+   "cases": 0
+  },
+  {
+   "area": "Hypothesis tests and models (`rStats.js/tests`)",
+   "export": "wilcoxTest",
+   "r": "wilcox.test()",
+   "returns": "WilcoxTestResult",
+   "kind": "htest",
+   "cases": 9
+  },
+  {
+   "area": "Hypothesis tests and models (`rStats.js/tests`)",
+   "export": "wilcoxTOST",
+   "r": "TOSTER::wilcox_TOST()",
+   "returns": "WilcoxTOSTResult",
+   "kind": "own",
+   "cases": 0
+  },
+  {
+   "area": "Hypothesis tests and models (`rStats.js/tests`)",
+   "export": "williamsTest",
+   "r": "PMCMRplus::williamsTest()",
+   "returns": "WilliamsTestResult",
+   "kind": "htest",
+   "cases": 0
+  },
+  {
+   "area": "Hypothesis tests and models (`rStats.js/tests`)",
+   "export": "zTest",
+   "r": "BSDA::z.test()",
+   "returns": "HTest",
+   "kind": "htest",
+   "cases": 1
+  },
+  {
+   "area": "Linear algebra (`rStats.js/linalg`)",
+   "export": "add",
+   "r": "+",
+   "returns": "number[] | number[][]",
+   "kind": "vector",
+   "cases": 0
+  },
+  {
+   "area": "Linear algebra (`rStats.js/linalg`)",
+   "export": "backsolve",
+   "r": "backsolve()",
+   "returns": "number[]",
+   "kind": "vector",
+   "cases": 0
+  },
+  {
+   "area": "Linear algebra (`rStats.js/linalg`)",
+   "export": "cbind",
+   "r": "cbind()",
+   "returns": "number[][]",
+   "kind": "vector",
+   "cases": 0
+  },
+  {
+   "area": "Linear algebra (`rStats.js/linalg`)",
+   "export": "chol",
+   "r": "chol()",
+   "returns": "number[][]",
+   "kind": "vector",
+   "cases": 0
+  },
+  {
+   "area": "Linear algebra (`rStats.js/linalg`)",
+   "export": "chol2inv",
+   "r": "chol2inv()",
+   "returns": "number[][]",
+   "kind": "vector",
+   "cases": 0
+  },
+  {
+   "area": "Linear algebra (`rStats.js/linalg`)",
+   "export": "crossprod",
+   "r": "crossprod()",
+   "returns": "number[][]",
+   "kind": "vector",
+   "cases": 0
+  },
+  {
+   "area": "Linear algebra (`rStats.js/linalg`)",
+   "export": "det",
+   "r": "det()",
+   "returns": "number",
+   "kind": "vector",
+   "cases": 0
+  },
+  {
+   "area": "Linear algebra (`rStats.js/linalg`)",
+   "export": "determinant",
+   "r": "determinant()",
+   "returns": "Determinant",
+   "kind": "own",
+   "cases": 0
+  },
+  {
+   "area": "Linear algebra (`rStats.js/linalg`)",
+   "export": "diag",
+   "r": "diag()",
+   "returns": "number[] | number[][]",
+   "kind": "vector",
+   "cases": 0
+  },
+  {
+   "area": "Linear algebra (`rStats.js/linalg`)",
+   "export": "divide",
+   "r": "/",
+   "returns": "number[] | number[][]",
+   "kind": "vector",
+   "cases": 0
+  },
+  {
+   "area": "Linear algebra (`rStats.js/linalg`)",
+   "export": "eigen",
+   "r": "eigen()",
+   "returns": "EigenResult",
+   "kind": "own",
+   "cases": 0
+  },
+  {
+   "area": "Linear algebra (`rStats.js/linalg`)",
+   "export": "expm",
+   "r": "expm::expm()",
+   "returns": "number[][]",
+   "kind": "vector",
+   "cases": 0
+  },
+  {
+   "area": "Linear algebra (`rStats.js/linalg`)",
+   "export": "forwardsolve",
+   "r": "forwardsolve()",
+   "returns": "number[]",
+   "kind": "vector",
+   "cases": 0
+  },
+  {
+   "area": "Linear algebra (`rStats.js/linalg`)",
+   "export": "ginv",
+   "r": "MASS::ginv()",
+   "returns": "number[][]",
+   "kind": "vector",
+   "cases": 0
+  },
+  {
+   "area": "Linear algebra (`rStats.js/linalg`)",
+   "export": "kappa",
+   "r": "kappa()",
+   "returns": "number",
+   "kind": "vector",
+   "cases": 0
+  },
+  {
+   "area": "Linear algebra (`rStats.js/linalg`)",
+   "export": "kronecker",
+   "r": "kronecker()",
+   "returns": "number[] | number[][]",
+   "kind": "vector",
+   "cases": 0
+  },
+  {
+   "area": "Linear algebra (`rStats.js/linalg`)",
+   "export": "lu",
+   "r": "Matrix::lu()",
+   "returns": "LuResult",
+   "kind": "own",
+   "cases": 0
+  },
+  {
+   "area": "Linear algebra (`rStats.js/linalg`)",
+   "export": "matMul",
+   "r": "%*%",
+   "returns": "number[][]",
+   "kind": "vector",
+   "cases": 0
+  },
+  {
+   "area": "Linear algebra (`rStats.js/linalg`)",
+   "export": "matrix",
+   "r": "matrix()",
+   "returns": "number[][]",
+   "kind": "vector",
+   "cases": 0
+  },
+  {
+   "area": "Linear algebra (`rStats.js/linalg`)",
+   "export": "multiply",
+   "r": "*",
+   "returns": "number[] | number[][]",
+   "kind": "vector",
+   "cases": 0
+  },
+  {
+   "area": "Linear algebra (`rStats.js/linalg`)",
+   "export": "norm",
+   "r": "norm()",
+   "returns": "number",
+   "kind": "vector",
+   "cases": 0
+  },
+  {
+   "area": "Linear algebra (`rStats.js/linalg`)",
+   "export": "outer",
+   "r": "outer()",
+   "returns": "number[][]",
+   "kind": "vector",
+   "cases": 0
+  },
+  {
+   "area": "Linear algebra (`rStats.js/linalg`)",
+   "export": "prcomp",
+   "r": "prcomp()",
+   "returns": "PrcompResult",
+   "kind": "own",
+   "cases": 0
+  },
+  {
+   "area": "Linear algebra (`rStats.js/linalg`)",
+   "export": "qr",
+   "r": "qr()",
+   "returns": "QR",
+   "kind": "own",
+   "cases": 0
+  },
+  {
+   "area": "Linear algebra (`rStats.js/linalg`)",
+   "export": "qrCoef",
+   "r": "qr.coef()",
+   "returns": "number[]",
+   "kind": "vector",
+   "cases": 0
+  },
+  {
+   "area": "Linear algebra (`rStats.js/linalg`)",
+   "export": "qrFitted",
+   "r": "qr.fitted()",
+   "returns": "number[]",
+   "kind": "vector",
+   "cases": 0
+  },
+  {
+   "area": "Linear algebra (`rStats.js/linalg`)",
+   "export": "qrQ",
+   "r": "qr.Q()",
+   "returns": "number[][]",
+   "kind": "vector",
+   "cases": 0
+  },
+  {
+   "area": "Linear algebra (`rStats.js/linalg`)",
+   "export": "qrQty",
+   "r": "qr.qty()",
+   "returns": "number[]",
+   "kind": "vector",
+   "cases": 0
+  },
+  {
+   "area": "Linear algebra (`rStats.js/linalg`)",
+   "export": "qrQy",
+   "r": "qr.qy()",
+   "returns": "number[]",
+   "kind": "vector",
+   "cases": 0
+  },
+  {
+   "area": "Linear algebra (`rStats.js/linalg`)",
+   "export": "qrR",
+   "r": "qr.R()",
+   "returns": "number[][]",
+   "kind": "vector",
+   "cases": 0
+  },
+  {
+   "area": "Linear algebra (`rStats.js/linalg`)",
+   "export": "qrResid",
+   "r": "qr.resid()",
+   "returns": "number[]",
+   "kind": "vector",
+   "cases": 0
+  },
+  {
+   "area": "Linear algebra (`rStats.js/linalg`)",
+   "export": "qrSolve",
+   "r": "qr.solve()",
+   "returns": "number[] | number[][]",
+   "kind": "vector",
+   "cases": 0
+  },
+  {
+   "area": "Linear algebra (`rStats.js/linalg`)",
+   "export": "qrX",
+   "r": "qr.X()",
+   "returns": "number[][]",
+   "kind": "vector",
+   "cases": 0
+  },
+  {
+   "area": "Linear algebra (`rStats.js/linalg`)",
+   "export": "rbind",
+   "r": "rbind()",
+   "returns": "number[][]",
+   "kind": "vector",
+   "cases": 0
+  },
+  {
+   "area": "Linear algebra (`rStats.js/linalg`)",
+   "export": "rcond",
+   "r": "rcond()",
+   "returns": "number",
+   "kind": "vector",
+   "cases": 0
+  },
+  {
+   "area": "Linear algebra (`rStats.js/linalg`)",
+   "export": "schur",
+   "r": "Matrix::Schur()",
+   "returns": "SchurResult",
+   "kind": "own",
+   "cases": 0
+  },
+  {
+   "area": "Linear algebra (`rStats.js/linalg`)",
+   "export": "seq",
+   "r": "seq()",
+   "returns": "number[]",
+   "kind": "vector",
+   "cases": 0
+  },
+  {
+   "area": "Linear algebra (`rStats.js/linalg`)",
+   "export": "solve",
+   "r": "solve()",
+   "returns": "number[][]",
+   "kind": "vector",
+   "cases": 0
+  },
+  {
+   "area": "Linear algebra (`rStats.js/linalg`)",
+   "export": "subtract",
+   "r": "-",
+   "returns": "number[] | number[][]",
+   "kind": "vector",
+   "cases": 0
+  },
+  {
+   "area": "Linear algebra (`rStats.js/linalg`)",
+   "export": "svd",
+   "r": "svd()",
+   "returns": "SvdResult",
+   "kind": "own",
+   "cases": 0
+  },
+  {
+   "area": "Linear algebra (`rStats.js/linalg`)",
+   "export": "t",
+   "r": "t()",
+   "returns": "number[][]",
+   "kind": "vector",
+   "cases": 0
+  },
+  {
+   "area": "Linear algebra (`rStats.js/linalg`)",
+   "export": "tcrossprod",
+   "r": "tcrossprod()",
+   "returns": "number[][]",
+   "kind": "vector",
+   "cases": 0
+  },
+  {
+   "area": "Mixed models (`rStats.js/mixed`)",
+   "export": "bootMerGlmer",
+   "r": "lme4::bootMer()",
+   "returns": "MixedBootResult",
+   "kind": "own",
+   "cases": 0
+  },
+  {
+   "area": "Mixed models (`rStats.js/mixed`)",
+   "export": "bootMerLmer",
+   "r": "lme4::bootMer()",
+   "returns": "MixedBootResult",
+   "kind": "own",
+   "cases": 0
+  },
+  {
+   "area": "Mixed models (`rStats.js/mixed`)",
+   "export": "clmm",
+   "r": "ordinal::clmm()",
+   "returns": "ClmmResult",
+   "kind": "model",
+   "cases": 0
+  },
+  {
+   "area": "Mixed models (`rStats.js/mixed`)",
+   "export": "clmmAnova",
+   "r": "ordinal::anova.clmm()",
+   "returns": "ClmAnovaResult",
+   "kind": "table",
+   "cases": 0
+  },
+  {
+   "area": "Mixed models (`rStats.js/mixed`)",
+   "export": "clmmSummary",
+   "r": "ordinal::summary.clmm()",
+   "returns": "ClmmSummaryResult",
+   "kind": "table",
+   "cases": 0
+  },
+  {
+   "area": "Mixed models (`rStats.js/mixed`)",
+   "export": "clmmVcov",
+   "r": "ordinal::vcov.clmm()",
+   "returns": "ClmmVcovResult",
+   "kind": "table",
+   "cases": 0
+  },
+  {
+   "area": "Mixed models (`rStats.js/mixed`)",
+   "export": "confintGlmer",
+   "r": "lme4::confint.merMod()",
+   "returns": "MixedConfintResult",
+   "kind": "own",
+   "cases": 0
+  },
+  {
+   "area": "Mixed models (`rStats.js/mixed`)",
+   "export": "confintLmer",
+   "r": "lme4::confint.merMod()",
+   "returns": "MixedConfintResult",
+   "kind": "own",
+   "cases": 0
+  },
+  {
+   "area": "Mixed models (`rStats.js/mixed`)",
+   "export": "coxme",
+   "r": "coxme::coxme()",
+   "returns": "CoxmeResult",
+   "kind": "model",
+   "cases": 0
+  },
+  {
+   "area": "Mixed models (`rStats.js/mixed`)",
+   "export": "coxmeAnova",
+   "r": "coxme::anova.coxme()",
+   "returns": "CoxmeAnovaResult",
+   "kind": "table",
+   "cases": 0
+  },
+  {
+   "area": "Mixed models (`rStats.js/mixed`)",
+   "export": "coxmePredict",
+   "r": "coxme::predict.coxme()",
+   "returns": "number[]",
+   "kind": "vector",
+   "cases": 0
+  },
+  {
+   "area": "Mixed models (`rStats.js/mixed`)",
+   "export": "glmer",
+   "r": "lme4::glmer()",
+   "returns": "GlmerResult",
+   "kind": "table",
+   "cases": 0
+  },
+  {
+   "area": "Mixed models (`rStats.js/mixed`)",
+   "export": "glmerAnova",
+   "r": "lme4::anova()",
+   "returns": "GlmerAnovaTable",
+   "kind": "table",
+   "cases": 0
+  },
+  {
+   "area": "Mixed models (`rStats.js/mixed`)",
+   "export": "glmerPredict",
+   "r": "lme4::predict()",
+   "returns": "MixedPrediction",
+   "kind": "own",
+   "cases": 0
+  },
+  {
+   "area": "Mixed models (`rStats.js/mixed`)",
+   "export": "glmerSummary",
+   "r": "lme4::summary()",
+   "returns": "GlmerSummary",
+   "kind": "htest",
+   "cases": 0
+  },
+  {
+   "area": "Mixed models (`rStats.js/mixed`)",
+   "export": "lmer",
+   "r": "lme4::lmer()",
+   "returns": "LmerResult",
+   "kind": "table",
+   "cases": 0
+  },
+  {
+   "area": "Mixed models (`rStats.js/mixed`)",
+   "export": "lmerAnova",
+   "r": "lmerTest::anova()",
+   "returns": "LmerAnovaTable",
+   "kind": "table",
+   "cases": 0
+  },
+  {
+   "area": "Mixed models (`rStats.js/mixed`)",
+   "export": "lmerContest",
+   "r": "lmerTest::contest()",
+   "returns": "LmerContestF",
+   "kind": "own",
+   "cases": 0
+  },
+  {
+   "area": "Mixed models (`rStats.js/mixed`)",
+   "export": "lmerPredict",
+   "r": "lme4::predict()",
+   "returns": "MixedPrediction",
+   "kind": "own",
+   "cases": 0
+  },
+  {
+   "area": "Mixed models (`rStats.js/mixed`)",
+   "export": "lmerSummary",
+   "r": "lmerTest::summary()",
+   "returns": "LmerSummary",
+   "kind": "own",
+   "cases": 0
+  },
+  {
+   "area": "Mixed models (`rStats.js/mixed`)",
+   "export": "simulateGlmer",
+   "r": "lme4::simulate.merMod()",
+   "returns": "MixedSimulations",
+   "kind": "own",
+   "cases": 0
+  },
+  {
+   "area": "Mixed models (`rStats.js/mixed`)",
+   "export": "simulateLmer",
+   "r": "lme4::simulate.merMod()",
+   "returns": "MixedSimulations",
+   "kind": "own",
+   "cases": 0
+  },
+  {
+   "area": "Multivariate analysis (`rStats.js/multivariate`)",
+   "export": "asDist",
+   "r": "as.dist()",
+   "returns": "DistResult",
+   "kind": "own",
+   "cases": 0
+  },
+  {
+   "area": "Multivariate analysis (`rStats.js/multivariate`)",
+   "export": "ca",
+   "r": "ca::ca()",
+   "returns": "CaFit",
+   "kind": "model",
+   "cases": 0
+  },
+  {
+   "area": "Multivariate analysis (`rStats.js/multivariate`)",
+   "export": "caCoord",
+   "r": "ca::cacoord()",
+   "returns": "CaMatrix | CaCoordMaps",
+   "kind": "table",
+   "cases": 0
+  },
+  {
+   "area": "Multivariate analysis (`rStats.js/multivariate`)",
+   "export": "cancor",
+   "r": "stats::cancor()",
+   "returns": "CancorResult",
+   "kind": "own",
+   "cases": 0
+  },
+  {
+   "area": "Multivariate analysis (`rStats.js/multivariate`)",
+   "export": "caSummary",
+   "r": "summary.ca()",
+   "returns": "CaSummary",
+   "kind": "table",
+   "cases": 0
+  },
+  {
+   "area": "Multivariate analysis (`rStats.js/multivariate`)",
+   "export": "ckmeans",
+   "r": "Ckmeans.1d.dp::Ckmeans.1d.dp()",
+   "returns": "CkmeansFit",
+   "kind": "model",
+   "cases": 0
+  },
+  {
+   "area": "Multivariate analysis (`rStats.js/multivariate`)",
+   "export": "classIntervals",
+   "r": "classInt::classIntervals()",
+   "returns": "ClassIntervalsResult",
+   "kind": "own",
+   "cases": 0
+  },
+  {
+   "area": "Multivariate analysis (`rStats.js/multivariate`)",
+   "export": "cmdscale",
+   "r": "cmdscale()",
+   "returns": "CmdscaleResult",
+   "kind": "own",
+   "cases": 0
+  },
+  {
+   "area": "Multivariate analysis (`rStats.js/multivariate`)",
+   "export": "cov2cor",
+   "r": "cov2cor()",
+   "returns": "number[][]",
+   "kind": "vector",
+   "cases": 0
+  },
+  {
+   "area": "Multivariate analysis (`rStats.js/multivariate`)",
+   "export": "covWt",
+   "r": "cov.wt()",
+   "returns": "CovWtResult",
+   "kind": "own",
+   "cases": 0
+  },
+  {
+   "area": "Multivariate analysis (`rStats.js/multivariate`)",
+   "export": "cutree",
+   "r": "cutree()",
+   "returns": "CutreeResult",
+   "kind": "table",
+   "cases": 0
+  },
+  {
+   "area": "Multivariate analysis (`rStats.js/multivariate`)",
+   "export": "dist",
+   "r": "dist()",
+   "returns": "DistResult",
+   "kind": "own",
+   "cases": 0
+  },
+  {
+   "area": "Multivariate analysis (`rStats.js/multivariate`)",
+   "export": "hclust",
+   "r": "hclust()",
+   "returns": "HclustFit",
+   "kind": "model",
+   "cases": 0
+  },
+  {
+   "area": "Multivariate analysis (`rStats.js/multivariate`)",
+   "export": "isoMDS",
+   "r": "MASS::isoMDS()",
+   "returns": "IsoMDSResult",
+   "kind": "own",
+   "cases": 0
+  },
+  {
+   "area": "Multivariate analysis (`rStats.js/multivariate`)",
+   "export": "kmeans",
+   "r": "kmeans()",
+   "returns": "KmeansFit",
+   "kind": "model",
+   "cases": 0
+  },
+  {
+   "area": "Multivariate analysis (`rStats.js/multivariate`)",
+   "export": "lda",
+   "r": "MASS::lda()",
+   "returns": "LdaFit",
+   "kind": "model",
+   "cases": 0
+  },
+  {
+   "area": "Multivariate analysis (`rStats.js/multivariate`)",
+   "export": "ldaPredict",
+   "r": "predict.lda()",
+   "returns": "LdaPrediction",
+   "kind": "own",
+   "cases": 0
+  },
+  {
+   "area": "Multivariate analysis (`rStats.js/multivariate`)",
+   "export": "mahalanobis",
+   "r": "mahalanobis()",
+   "returns": "number[]",
+   "kind": "vector",
+   "cases": 0
+  },
+  {
+   "area": "Multivariate analysis (`rStats.js/multivariate`)",
+   "export": "manova",
+   "r": "stats::manova()",
+   "returns": "ManovaFit",
+   "kind": "model",
+   "cases": 0
+  },
+  {
+   "area": "Multivariate analysis (`rStats.js/multivariate`)",
+   "export": "manovaSummary",
+   "r": "summary.manova()",
+   "returns": "ManovaSummary",
+   "kind": "model",
+   "cases": 0
+  },
+  {
+   "area": "Multivariate analysis (`rStats.js/multivariate`)",
+   "export": "mjca",
+   "r": "ca::mjca()",
+   "returns": "MjcaFit",
+   "kind": "model",
+   "cases": 0
+  },
+  {
+   "area": "Multivariate analysis (`rStats.js/multivariate`)",
+   "export": "naiveBayes",
+   "r": "e1071::naiveBayes()",
+   "returns": "NaiveBayesFit",
+   "kind": "model",
+   "cases": 0
+  },
+  {
+   "area": "Multivariate analysis (`rStats.js/multivariate`)",
+   "export": "naiveBayesPredict",
+   "r": "e1071::predict.naiveBayes()",
+   "returns": "number[][]",
+   "kind": "vector",
+   "cases": 0
+  },
+  {
+   "area": "Multivariate analysis (`rStats.js/multivariate`)",
+   "export": "princomp",
+   "r": "princomp()",
+   "returns": "PrincompResult",
+   "kind": "own",
+   "cases": 0
+  },
+  {
+   "area": "Multivariate analysis (`rStats.js/multivariate`)",
+   "export": "princompPredict",
+   "r": "predict.princomp()",
+   "returns": "number[][]",
+   "kind": "vector",
+   "cases": 0
+  },
+  {
+   "area": "Multivariate analysis (`rStats.js/multivariate`)",
+   "export": "princompSummary",
+   "r": "summary.princomp()",
+   "returns": "{...}",
+   "kind": "own",
+   "cases": 0
+  },
+  {
+   "area": "Multivariate analysis (`rStats.js/multivariate`)",
+   "export": "promax",
+   "r": "promax()",
+   "returns": "{...}",
+   "kind": "own",
+   "cases": 0
+  },
+  {
+   "area": "Multivariate analysis (`rStats.js/multivariate`)",
+   "export": "sammon",
+   "r": "MASS::sammon()",
+   "returns": "SammonResult",
+   "kind": "own",
+   "cases": 0
+  },
+  {
+   "area": "Multivariate analysis (`rStats.js/multivariate`)",
+   "export": "silhouette",
+   "r": "cluster::silhouette()",
+   "returns": "SilhouetteResult | null",
+   "kind": "own",
+   "cases": 0
+  },
+  {
+   "area": "Multivariate analysis (`rStats.js/multivariate`)",
+   "export": "varimax",
+   "r": "varimax()",
+   "returns": "{...}",
+   "kind": "own",
+   "cases": 0
+  },
+  {
+   "area": "Numerical methods (`rStats.js/numerics`)",
+   "export": "approx",
+   "r": "approx()",
+   "returns": "{...}",
+   "kind": "own",
+   "cases": 0
+  },
+  {
+   "area": "Numerical methods (`rStats.js/numerics`)",
+   "export": "barylag",
+   "r": "pracma::barylag()",
+   "returns": "number[]",
+   "kind": "vector",
+   "cases": 0
+  },
+  {
+   "area": "Numerical methods (`rStats.js/numerics`)",
+   "export": "constrOptim",
+   "r": "constrOptim()",
+   "returns": "ConstrOptimResult",
+   "kind": "own",
+   "cases": 0
+  },
+  {
+   "area": "Numerical methods (`rStats.js/numerics`)",
+   "export": "grad",
+   "r": "numDeriv::grad()",
+   "returns": "number[]",
+   "kind": "vector",
+   "cases": 0
+  },
+  {
+   "area": "Numerical methods (`rStats.js/numerics`)",
+   "export": "hessian",
+   "r": "numDeriv::hessian()",
+   "returns": "number[][]",
+   "kind": "vector",
+   "cases": 0
+  },
+  {
+   "area": "Numerical methods (`rStats.js/numerics`)",
+   "export": "integrate",
+   "r": "integrate()",
+   "returns": "IntegrateResult",
+   "kind": "own",
+   "cases": 0
+  },
+  {
+   "area": "Numerical methods (`rStats.js/numerics`)",
+   "export": "jacobian",
+   "r": "numDeriv::jacobian()",
+   "returns": "number[][]",
+   "kind": "vector",
+   "cases": 0
+  },
+  {
+   "area": "Numerical methods (`rStats.js/numerics`)",
+   "export": "nlm",
+   "r": "nlm()",
+   "returns": "NlmResult",
+   "kind": "own",
+   "cases": 0
+  },
+  {
+   "area": "Numerical methods (`rStats.js/numerics`)",
+   "export": "nlminb",
+   "r": "nlminb()",
+   "returns": "NlminbResult",
+   "kind": "own",
+   "cases": 0
+  },
+  {
+   "area": "Numerical methods (`rStats.js/numerics`)",
+   "export": "ode",
+   "r": "deSolve::ode()",
+   "returns": "number[][]",
+   "kind": "vector",
+   "cases": 0
+  },
+  {
+   "area": "Numerical methods (`rStats.js/numerics`)",
+   "export": "optim",
+   "r": "optim()",
+   "returns": "OptimResult",
+   "kind": "own",
+   "cases": 0
+  },
+  {
+   "area": "Numerical methods (`rStats.js/numerics`)",
+   "export": "optimHess",
+   "r": "optimHess()",
+   "returns": "number[][]",
+   "kind": "vector",
+   "cases": 0
+  },
+  {
+   "area": "Numerical methods (`rStats.js/numerics`)",
+   "export": "optimize",
+   "r": "optimize()",
+   "returns": "{...}",
+   "kind": "own",
+   "cases": 0
+  },
+  {
+   "area": "Numerical methods (`rStats.js/numerics`)",
+   "export": "polyroot",
+   "r": "polyroot()",
+   "returns": "{...}",
+   "kind": "own",
+   "cases": 0
+  },
+  {
+   "area": "Numerical methods (`rStats.js/numerics`)",
+   "export": "spline",
+   "r": "spline()",
+   "returns": "{...}",
+   "kind": "own",
+   "cases": 0
+  },
+  {
+   "area": "Numerical methods (`rStats.js/numerics`)",
+   "export": "splinefun",
+   "r": "splinefun()",
+   "returns": "SplineFunction",
+   "kind": "own",
+   "cases": 0
+  },
+  {
+   "area": "Numerical methods (`rStats.js/numerics`)",
+   "export": "splinefunH",
+   "r": "splinefunH()",
+   "returns": "SplineFunction",
+   "kind": "own",
+   "cases": 0
+  },
+  {
+   "area": "Numerical methods (`rStats.js/numerics`)",
+   "export": "uniroot",
+   "r": "uniroot()",
+   "returns": "UnirootResult",
+   "kind": "own",
+   "cases": 0
+  },
+  {
+   "area": "Plot data (`rStats.js/plot`)",
+   "export": "emmipData",
+   "r": "emmeans::emmip()",
+   "returns": "{...}",
+   "kind": "own",
+   "cases": 0
+  },
+  {
+   "area": "Plot data (`rStats.js/plot`)",
+   "export": "emmPlotData",
+   "r": "emmeans::plot.emmGrid()",
+   "returns": "{...}",
+   "kind": "own",
+   "cases": 0
+  },
+  {
+   "area": "Probability distributions and random numbers (`rStats.js/distributions`)",
+   "export": "dbeta",
+   "r": "dbeta()",
+   "returns": "VectorResult<T>",
+   "kind": "vector",
+   "cases": 0
+  },
+  {
+   "area": "Probability distributions and random numbers (`rStats.js/distributions`)",
+   "export": "dbinom",
+   "r": "dbinom()",
+   "returns": "VectorResult<T>",
+   "kind": "vector",
+   "cases": 0
+  },
+  {
+   "area": "Probability distributions and random numbers (`rStats.js/distributions`)",
+   "export": "dcauchy",
+   "r": "dcauchy()",
+   "returns": "VectorResult<T>",
+   "kind": "vector",
+   "cases": 0
+  },
+  {
+   "area": "Probability distributions and random numbers (`rStats.js/distributions`)",
+   "export": "dchisq",
+   "r": "dchisq()",
+   "returns": "VectorResult<T>",
+   "kind": "vector",
+   "cases": 0
+  },
+  {
+   "area": "Probability distributions and random numbers (`rStats.js/distributions`)",
+   "export": "dexp",
+   "r": "dexp()",
+   "returns": "VectorResult<T>",
+   "kind": "vector",
+   "cases": 0
+  },
+  {
+   "area": "Probability distributions and random numbers (`rStats.js/distributions`)",
+   "export": "df",
+   "r": "df()",
+   "returns": "VectorResult<T>",
+   "kind": "vector",
+   "cases": 0
+  },
+  {
+   "area": "Probability distributions and random numbers (`rStats.js/distributions`)",
+   "export": "dgamma",
+   "r": "dgamma()",
+   "returns": "VectorResult<T>",
+   "kind": "vector",
+   "cases": 0
+  },
+  {
+   "area": "Probability distributions and random numbers (`rStats.js/distributions`)",
+   "export": "dgeom",
+   "r": "dgeom()",
+   "returns": "VectorResult<T>",
+   "kind": "vector",
+   "cases": 0
+  },
+  {
+   "area": "Probability distributions and random numbers (`rStats.js/distributions`)",
+   "export": "dhyper",
+   "r": "dhyper()",
+   "returns": "VectorResult<T>",
+   "kind": "vector",
+   "cases": 0
+  },
+  {
+   "area": "Probability distributions and random numbers (`rStats.js/distributions`)",
+   "export": "dinvgamma",
+   "r": "extraDistr::dinvgamma()",
+   "returns": "VectorResult<T>",
+   "kind": "vector",
+   "cases": 0
+  },
+  {
+   "area": "Probability distributions and random numbers (`rStats.js/distributions`)",
+   "export": "dkumar",
+   "r": "extraDistr::dkumar()",
+   "returns": "VectorResult<T>",
+   "kind": "vector",
+   "cases": 0
+  },
+  {
+   "area": "Probability distributions and random numbers (`rStats.js/distributions`)",
+   "export": "dlaplace",
+   "r": "extraDistr::dlaplace()",
+   "returns": "VectorResult<T>",
+   "kind": "vector",
+   "cases": 0
+  },
+  {
+   "area": "Probability distributions and random numbers (`rStats.js/distributions`)",
+   "export": "dlnorm",
+   "r": "dlnorm()",
+   "returns": "VectorResult<T>",
+   "kind": "vector",
+   "cases": 0
+  },
+  {
+   "area": "Probability distributions and random numbers (`rStats.js/distributions`)",
+   "export": "dlogis",
+   "r": "dlogis()",
+   "returns": "VectorResult<T>",
+   "kind": "vector",
+   "cases": 0
+  },
+  {
+   "area": "Probability distributions and random numbers (`rStats.js/distributions`)",
+   "export": "dmultinom",
+   "r": "dmultinom()",
+   "returns": "number",
+   "kind": "vector",
+   "cases": 0
+  },
+  {
+   "area": "Probability distributions and random numbers (`rStats.js/distributions`)",
+   "export": "dnbinom",
+   "r": "dnbinom()",
+   "returns": "VectorResult<T>",
+   "kind": "vector",
+   "cases": 0
+  },
+  {
+   "area": "Probability distributions and random numbers (`rStats.js/distributions`)",
+   "export": "dnorm",
+   "r": "dnorm()",
+   "returns": "VectorResult<T>",
+   "kind": "vector",
+   "cases": 0
+  },
+  {
+   "area": "Probability distributions and random numbers (`rStats.js/distributions`)",
+   "export": "dpareto",
+   "r": "extraDistr::dpareto()",
+   "returns": "VectorResult<T>",
+   "kind": "vector",
+   "cases": 0
+  },
+  {
+   "area": "Probability distributions and random numbers (`rStats.js/distributions`)",
+   "export": "dpois",
+   "r": "dpois()",
+   "returns": "VectorResult<T>",
+   "kind": "vector",
+   "cases": 0
+  },
+  {
+   "area": "Probability distributions and random numbers (`rStats.js/distributions`)",
+   "export": "dsignrank",
+   "r": "dsignrank()",
+   "returns": "VectorResult<T>",
+   "kind": "vector",
+   "cases": 0
+  },
+  {
+   "area": "Probability distributions and random numbers (`rStats.js/distributions`)",
+   "export": "dt",
+   "r": "dt()",
+   "returns": "VectorResult<T>",
+   "kind": "vector",
+   "cases": 0
+  },
+  {
+   "area": "Probability distributions and random numbers (`rStats.js/distributions`)",
+   "export": "dtriang",
+   "r": "extraDistr::dtriang()",
+   "returns": "VectorResult<T>",
+   "kind": "vector",
+   "cases": 0
+  },
+  {
+   "area": "Probability distributions and random numbers (`rStats.js/distributions`)",
+   "export": "dunif",
+   "r": "dunif()",
+   "returns": "VectorResult<T>",
+   "kind": "vector",
+   "cases": 0
+  },
+  {
+   "area": "Probability distributions and random numbers (`rStats.js/distributions`)",
+   "export": "dweibull",
+   "r": "dweibull()",
+   "returns": "VectorResult<T>",
+   "kind": "vector",
+   "cases": 0
+  },
+  {
+   "area": "Probability distributions and random numbers (`rStats.js/distributions`)",
+   "export": "dwilcox",
+   "r": "dwilcox()",
+   "returns": "VectorResult<T>",
+   "kind": "vector",
+   "cases": 0
+  },
+  {
+   "area": "Probability distributions and random numbers (`rStats.js/distributions`)",
+   "export": "getRandomSeed",
+   "r": ".Random.seed",
+   "returns": "Int32Array",
+   "kind": "vector",
+   "cases": 0
+  },
+  {
+   "area": "Probability distributions and random numbers (`rStats.js/distributions`)",
+   "export": "mvrnorm",
+   "r": "MASS::mvrnorm()",
+   "returns": "number[][]",
+   "kind": "vector",
+   "cases": 0
+  },
+  {
+   "area": "Probability distributions and random numbers (`rStats.js/distributions`)",
+   "export": "nextRNGStream",
+   "r": "parallel::nextRNGStream()",
+   "returns": "Int32Array",
+   "kind": "vector",
+   "cases": 0
+  },
+  {
+   "area": "Probability distributions and random numbers (`rStats.js/distributions`)",
+   "export": "nextRNGSubStream",
+   "r": "parallel::nextRNGSubStream()",
+   "returns": "Int32Array",
+   "kind": "vector",
+   "cases": 0
+  },
+  {
+   "area": "Probability distributions and random numbers (`rStats.js/distributions`)",
+   "export": "pbeta",
+   "r": "pbeta()",
+   "returns": "VectorResult<T>",
+   "kind": "vector",
+   "cases": 0
+  },
+  {
+   "area": "Probability distributions and random numbers (`rStats.js/distributions`)",
+   "export": "pbinom",
+   "r": "pbinom()",
+   "returns": "VectorResult<T>",
+   "kind": "vector",
+   "cases": 0
+  },
+  {
+   "area": "Probability distributions and random numbers (`rStats.js/distributions`)",
+   "export": "pbirthday",
+   "r": "pbirthday()",
+   "returns": "number",
+   "kind": "vector",
+   "cases": 0
+  },
+  {
+   "area": "Probability distributions and random numbers (`rStats.js/distributions`)",
+   "export": "pbvnorm",
+   "r": "mvtnorm::pmvnorm()",
+   "returns": "number",
+   "kind": "vector",
+   "cases": 0
+  },
+  {
+   "area": "Probability distributions and random numbers (`rStats.js/distributions`)",
+   "export": "pcauchy",
+   "r": "pcauchy()",
+   "returns": "VectorResult<T>",
+   "kind": "vector",
+   "cases": 0
+  },
+  {
+   "area": "Probability distributions and random numbers (`rStats.js/distributions`)",
+   "export": "pchisq",
+   "r": "pchisq()",
+   "returns": "VectorResult<T>",
+   "kind": "vector",
+   "cases": 0
+  },
+  {
+   "area": "Probability distributions and random numbers (`rStats.js/distributions`)",
+   "export": "pexp",
+   "r": "pexp()",
+   "returns": "VectorResult<T>",
+   "kind": "vector",
+   "cases": 0
+  },
+  {
+   "area": "Probability distributions and random numbers (`rStats.js/distributions`)",
+   "export": "pf",
+   "r": "pf()",
+   "returns": "VectorResult<T>",
+   "kind": "vector",
+   "cases": 0
+  },
+  {
+   "area": "Probability distributions and random numbers (`rStats.js/distributions`)",
+   "export": "pgamma",
+   "r": "pgamma()",
+   "returns": "VectorResult<T>",
+   "kind": "vector",
+   "cases": 0
+  },
+  {
+   "area": "Probability distributions and random numbers (`rStats.js/distributions`)",
+   "export": "pgeom",
+   "r": "pgeom()",
+   "returns": "VectorResult<T>",
+   "kind": "vector",
+   "cases": 0
+  },
+  {
+   "area": "Probability distributions and random numbers (`rStats.js/distributions`)",
+   "export": "phyper",
+   "r": "phyper()",
+   "returns": "VectorResult<T>",
+   "kind": "vector",
+   "cases": 0
+  },
+  {
+   "area": "Probability distributions and random numbers (`rStats.js/distributions`)",
+   "export": "pinvgamma",
+   "r": "extraDistr::pinvgamma()",
+   "returns": "VectorResult<T>",
+   "kind": "vector",
+   "cases": 0
+  },
+  {
+   "area": "Probability distributions and random numbers (`rStats.js/distributions`)",
+   "export": "pkumar",
+   "r": "extraDistr::pkumar()",
+   "returns": "VectorResult<T>",
+   "kind": "vector",
+   "cases": 0
+  },
+  {
+   "area": "Probability distributions and random numbers (`rStats.js/distributions`)",
+   "export": "plaplace",
+   "r": "extraDistr::plaplace()",
+   "returns": "VectorResult<T>",
+   "kind": "vector",
+   "cases": 0
+  },
+  {
+   "area": "Probability distributions and random numbers (`rStats.js/distributions`)",
+   "export": "plnorm",
+   "r": "plnorm()",
+   "returns": "VectorResult<T>",
+   "kind": "vector",
+   "cases": 0
+  },
+  {
+   "area": "Probability distributions and random numbers (`rStats.js/distributions`)",
+   "export": "plogis",
+   "r": "plogis()",
+   "returns": "VectorResult<T>",
+   "kind": "vector",
+   "cases": 0
+  },
+  {
+   "area": "Probability distributions and random numbers (`rStats.js/distributions`)",
+   "export": "pmvnorm",
+   "r": "mvtnorm::pmvnorm()",
+   "returns": "MvtProbability",
+   "kind": "own",
+   "cases": 0
+  },
+  {
+   "area": "Probability distributions and random numbers (`rStats.js/distributions`)",
+   "export": "pmvt",
+   "r": "mvtnorm::pmvt()",
+   "returns": "MvtProbability",
+   "kind": "own",
+   "cases": 0
+  },
+  {
+   "area": "Probability distributions and random numbers (`rStats.js/distributions`)",
+   "export": "pnbinom",
+   "r": "pnbinom()",
+   "returns": "VectorResult<T>",
+   "kind": "vector",
+   "cases": 0
+  },
+  {
+   "area": "Probability distributions and random numbers (`rStats.js/distributions`)",
+   "export": "pnorm",
+   "r": "pnorm()",
+   "returns": "VectorResult<T>",
+   "kind": "vector",
+   "cases": 0
+  },
+  {
+   "area": "Probability distributions and random numbers (`rStats.js/distributions`)",
+   "export": "ppareto",
+   "r": "extraDistr::ppareto()",
+   "returns": "VectorResult<T>",
+   "kind": "vector",
+   "cases": 0
+  },
+  {
+   "area": "Probability distributions and random numbers (`rStats.js/distributions`)",
+   "export": "ppois",
+   "r": "ppois()",
+   "returns": "VectorResult<T>",
+   "kind": "vector",
+   "cases": 0
+  },
+  {
+   "area": "Probability distributions and random numbers (`rStats.js/distributions`)",
+   "export": "psignrank",
+   "r": "psignrank()",
+   "returns": "VectorResult<T>",
+   "kind": "vector",
+   "cases": 0
+  },
+  {
+   "area": "Probability distributions and random numbers (`rStats.js/distributions`)",
+   "export": "psmirnov",
+   "r": "psmirnov()",
+   "returns": "number",
+   "kind": "vector",
+   "cases": 0
+  },
+  {
+   "area": "Probability distributions and random numbers (`rStats.js/distributions`)",
+   "export": "pt",
+   "r": "pt()",
+   "returns": "VectorResult<T>",
+   "kind": "vector",
+   "cases": 0
+  },
+  {
+   "area": "Probability distributions and random numbers (`rStats.js/distributions`)",
+   "export": "ptriang",
+   "r": "extraDistr::ptriang()",
+   "returns": "VectorResult<T>",
+   "kind": "vector",
+   "cases": 0
+  },
+  {
+   "area": "Probability distributions and random numbers (`rStats.js/distributions`)",
+   "export": "ptukey",
+   "r": "ptukey()",
+   "returns": "VectorResult<T>",
+   "kind": "vector",
+   "cases": 0
+  },
+  {
+   "area": "Probability distributions and random numbers (`rStats.js/distributions`)",
+   "export": "punif",
+   "r": "punif()",
+   "returns": "VectorResult<T>",
+   "kind": "vector",
+   "cases": 0
+  },
+  {
+   "area": "Probability distributions and random numbers (`rStats.js/distributions`)",
+   "export": "pweibull",
+   "r": "pweibull()",
+   "returns": "VectorResult<T>",
+   "kind": "vector",
+   "cases": 0
+  },
+  {
+   "area": "Probability distributions and random numbers (`rStats.js/distributions`)",
+   "export": "pwilcox",
+   "r": "pwilcox()",
+   "returns": "VectorResult<T>",
+   "kind": "vector",
+   "cases": 0
+  },
+  {
+   "area": "Probability distributions and random numbers (`rStats.js/distributions`)",
+   "export": "qbeta",
+   "r": "qbeta()",
+   "returns": "VectorResult<T>",
+   "kind": "vector",
+   "cases": 0
+  },
+  {
+   "area": "Probability distributions and random numbers (`rStats.js/distributions`)",
+   "export": "qbinom",
+   "r": "qbinom()",
+   "returns": "VectorResult<T>",
+   "kind": "vector",
+   "cases": 0
+  },
+  {
+   "area": "Probability distributions and random numbers (`rStats.js/distributions`)",
+   "export": "qbirthday",
+   "r": "qbirthday()",
+   "returns": "number",
+   "kind": "vector",
+   "cases": 0
+  },
+  {
+   "area": "Probability distributions and random numbers (`rStats.js/distributions`)",
+   "export": "qcauchy",
+   "r": "qcauchy()",
+   "returns": "VectorResult<T>",
+   "kind": "vector",
+   "cases": 0
+  },
+  {
+   "area": "Probability distributions and random numbers (`rStats.js/distributions`)",
+   "export": "qchisq",
+   "r": "qchisq()",
+   "returns": "VectorResult<T>",
+   "kind": "vector",
+   "cases": 0
+  },
+  {
+   "area": "Probability distributions and random numbers (`rStats.js/distributions`)",
+   "export": "qexp",
+   "r": "qexp()",
+   "returns": "VectorResult<T>",
+   "kind": "vector",
+   "cases": 0
+  },
+  {
+   "area": "Probability distributions and random numbers (`rStats.js/distributions`)",
+   "export": "qf",
+   "r": "qf()",
+   "returns": "VectorResult<T>",
+   "kind": "vector",
+   "cases": 0
+  },
+  {
+   "area": "Probability distributions and random numbers (`rStats.js/distributions`)",
+   "export": "qgamma",
+   "r": "qgamma()",
+   "returns": "VectorResult<T>",
+   "kind": "vector",
+   "cases": 0
+  },
+  {
+   "area": "Probability distributions and random numbers (`rStats.js/distributions`)",
+   "export": "qgeom",
+   "r": "qgeom()",
+   "returns": "VectorResult<T>",
+   "kind": "vector",
+   "cases": 0
+  },
+  {
+   "area": "Probability distributions and random numbers (`rStats.js/distributions`)",
+   "export": "qhyper",
+   "r": "qhyper()",
+   "returns": "VectorResult<T>",
+   "kind": "vector",
+   "cases": 0
+  },
+  {
+   "area": "Probability distributions and random numbers (`rStats.js/distributions`)",
+   "export": "qinvgamma",
+   "r": "extraDistr::qinvgamma()",
+   "returns": "VectorResult<T>",
+   "kind": "vector",
+   "cases": 0
+  },
+  {
+   "area": "Probability distributions and random numbers (`rStats.js/distributions`)",
+   "export": "qkumar",
+   "r": "extraDistr::qkumar()",
+   "returns": "VectorResult<T>",
+   "kind": "vector",
+   "cases": 0
+  },
+  {
+   "area": "Probability distributions and random numbers (`rStats.js/distributions`)",
+   "export": "qlaplace",
+   "r": "extraDistr::qlaplace()",
+   "returns": "VectorResult<T>",
+   "kind": "vector",
+   "cases": 0
+  },
+  {
+   "area": "Probability distributions and random numbers (`rStats.js/distributions`)",
+   "export": "qlnorm",
+   "r": "qlnorm()",
+   "returns": "VectorResult<T>",
+   "kind": "vector",
+   "cases": 0
+  },
+  {
+   "area": "Probability distributions and random numbers (`rStats.js/distributions`)",
+   "export": "qlogis",
+   "r": "qlogis()",
+   "returns": "VectorResult<T>",
+   "kind": "vector",
+   "cases": 0
+  },
+  {
+   "area": "Probability distributions and random numbers (`rStats.js/distributions`)",
+   "export": "qmvnorm",
+   "r": "mvtnorm::qmvnorm()",
+   "returns": "number",
+   "kind": "vector",
+   "cases": 0
+  },
+  {
+   "area": "Probability distributions and random numbers (`rStats.js/distributions`)",
+   "export": "qmvt",
+   "r": "mvtnorm::qmvt()",
+   "returns": "number",
+   "kind": "vector",
+   "cases": 0
+  },
+  {
+   "area": "Probability distributions and random numbers (`rStats.js/distributions`)",
+   "export": "qnbinom",
+   "r": "qnbinom()",
+   "returns": "VectorResult<T>",
+   "kind": "vector",
+   "cases": 0
+  },
+  {
+   "area": "Probability distributions and random numbers (`rStats.js/distributions`)",
+   "export": "qnorm",
+   "r": "qnorm()",
+   "returns": "VectorResult<T>",
+   "kind": "vector",
+   "cases": 0
+  },
+  {
+   "area": "Probability distributions and random numbers (`rStats.js/distributions`)",
+   "export": "qpareto",
+   "r": "extraDistr::qpareto()",
+   "returns": "VectorResult<T>",
+   "kind": "vector",
+   "cases": 0
+  },
+  {
+   "area": "Probability distributions and random numbers (`rStats.js/distributions`)",
+   "export": "qpois",
+   "r": "qpois()",
+   "returns": "VectorResult<T>",
+   "kind": "vector",
+   "cases": 0
+  },
+  {
+   "area": "Probability distributions and random numbers (`rStats.js/distributions`)",
+   "export": "qsignrank",
+   "r": "qsignrank()",
+   "returns": "VectorResult<T>",
+   "kind": "vector",
+   "cases": 0
+  },
+  {
+   "area": "Probability distributions and random numbers (`rStats.js/distributions`)",
+   "export": "qsmirnov",
+   "r": "qsmirnov()",
+   "returns": "number",
+   "kind": "vector",
+   "cases": 0
+  },
+  {
+   "area": "Probability distributions and random numbers (`rStats.js/distributions`)",
+   "export": "qt",
+   "r": "qt()",
+   "returns": "VectorResult<T>",
+   "kind": "vector",
+   "cases": 0
+  },
+  {
+   "area": "Probability distributions and random numbers (`rStats.js/distributions`)",
+   "export": "qtriang",
+   "r": "extraDistr::qtriang()",
+   "returns": "VectorResult<T>",
+   "kind": "vector",
+   "cases": 0
+  },
+  {
+   "area": "Probability distributions and random numbers (`rStats.js/distributions`)",
+   "export": "qtukey",
+   "r": "qtukey()",
+   "returns": "VectorResult<T>",
+   "kind": "vector",
+   "cases": 0
+  },
+  {
+   "area": "Probability distributions and random numbers (`rStats.js/distributions`)",
+   "export": "qunif",
+   "r": "qunif()",
+   "returns": "VectorResult<T>",
+   "kind": "vector",
+   "cases": 0
+  },
+  {
+   "area": "Probability distributions and random numbers (`rStats.js/distributions`)",
+   "export": "qweibull",
+   "r": "qweibull()",
+   "returns": "VectorResult<T>",
+   "kind": "vector",
+   "cases": 0
+  },
+  {
+   "area": "Probability distributions and random numbers (`rStats.js/distributions`)",
+   "export": "qwilcox",
+   "r": "qwilcox()",
+   "returns": "VectorResult<T>",
+   "kind": "vector",
+   "cases": 0
+  },
+  {
+   "area": "Probability distributions and random numbers (`rStats.js/distributions`)",
+   "export": "r2dtable",
+   "r": "r2dtable()",
+   "returns": "number[][][]",
+   "kind": "vector",
+   "cases": 0
+  },
+  {
+   "area": "Probability distributions and random numbers (`rStats.js/distributions`)",
+   "export": "rbeta",
+   "r": "rbeta()",
+   "returns": "number[]",
+   "kind": "vector",
+   "cases": 0
+  },
+  {
+   "area": "Probability distributions and random numbers (`rStats.js/distributions`)",
+   "export": "rbinom",
+   "r": "rbinom()",
+   "returns": "number[]",
+   "kind": "vector",
+   "cases": 0
+  },
+  {
+   "area": "Probability distributions and random numbers (`rStats.js/distributions`)",
+   "export": "rcauchy",
+   "r": "rcauchy()",
+   "returns": "number[]",
+   "kind": "vector",
+   "cases": 0
+  },
+  {
+   "area": "Probability distributions and random numbers (`rStats.js/distributions`)",
+   "export": "rchisq",
+   "r": "rchisq()",
+   "returns": "number[]",
+   "kind": "vector",
+   "cases": 0
+  },
+  {
+   "area": "Probability distributions and random numbers (`rStats.js/distributions`)",
+   "export": "rexp",
+   "r": "rexp()",
+   "returns": "number[]",
+   "kind": "vector",
+   "cases": 0
+  },
+  {
+   "area": "Probability distributions and random numbers (`rStats.js/distributions`)",
+   "export": "rf",
+   "r": "rf()",
+   "returns": "number[]",
+   "kind": "vector",
+   "cases": 0
+  },
+  {
+   "area": "Probability distributions and random numbers (`rStats.js/distributions`)",
+   "export": "rgamma",
+   "r": "rgamma()",
+   "returns": "number[]",
+   "kind": "vector",
+   "cases": 0
+  },
+  {
+   "area": "Probability distributions and random numbers (`rStats.js/distributions`)",
+   "export": "rgeom",
+   "r": "rgeom()",
+   "returns": "number[]",
+   "kind": "vector",
+   "cases": 0
+  },
+  {
+   "area": "Probability distributions and random numbers (`rStats.js/distributions`)",
+   "export": "rhyper",
+   "r": "rhyper()",
+   "returns": "number[]",
+   "kind": "vector",
+   "cases": 0
+  },
+  {
+   "area": "Probability distributions and random numbers (`rStats.js/distributions`)",
+   "export": "rinvgamma",
+   "r": "extraDistr::rinvgamma()",
+   "returns": "number[]",
+   "kind": "vector",
+   "cases": 0
+  },
+  {
+   "area": "Probability distributions and random numbers (`rStats.js/distributions`)",
+   "export": "rkumar",
+   "r": "extraDistr::rkumar()",
+   "returns": "number[]",
+   "kind": "vector",
+   "cases": 0
+  },
+  {
+   "area": "Probability distributions and random numbers (`rStats.js/distributions`)",
+   "export": "rlaplace",
+   "r": "extraDistr::rlaplace()",
+   "returns": "number[]",
+   "kind": "vector",
+   "cases": 0
+  },
+  {
+   "area": "Probability distributions and random numbers (`rStats.js/distributions`)",
+   "export": "rlnorm",
+   "r": "rlnorm()",
+   "returns": "number[]",
+   "kind": "vector",
+   "cases": 0
+  },
+  {
+   "area": "Probability distributions and random numbers (`rStats.js/distributions`)",
+   "export": "rlogis",
+   "r": "rlogis()",
+   "returns": "number[]",
+   "kind": "vector",
+   "cases": 0
+  },
+  {
+   "area": "Probability distributions and random numbers (`rStats.js/distributions`)",
+   "export": "rmultinom",
+   "r": "rmultinom()",
+   "returns": "number[][]",
+   "kind": "vector",
+   "cases": 0
+  },
+  {
+   "area": "Probability distributions and random numbers (`rStats.js/distributions`)",
+   "export": "rnbinom",
+   "r": "rnbinom()",
+   "returns": "number[]",
+   "kind": "vector",
+   "cases": 0
+  },
+  {
+   "area": "Probability distributions and random numbers (`rStats.js/distributions`)",
+   "export": "RNGkind",
+   "r": "RNGkind()",
+   "returns": "RNGKinds",
+   "kind": "own",
+   "cases": 0
+  },
+  {
+   "area": "Probability distributions and random numbers (`rStats.js/distributions`)",
+   "export": "rnorm",
+   "r": "rnorm()",
+   "returns": "number[]",
+   "kind": "vector",
+   "cases": 0
+  },
+  {
+   "area": "Probability distributions and random numbers (`rStats.js/distributions`)",
+   "export": "rpareto",
+   "r": "extraDistr::rpareto()",
+   "returns": "number[]",
+   "kind": "vector",
+   "cases": 0
+  },
+  {
+   "area": "Probability distributions and random numbers (`rStats.js/distributions`)",
+   "export": "rpois",
+   "r": "rpois()",
+   "returns": "number[]",
+   "kind": "vector",
+   "cases": 0
+  },
+  {
+   "area": "Probability distributions and random numbers (`rStats.js/distributions`)",
+   "export": "rsignrank",
+   "r": "rsignrank()",
+   "returns": "number[]",
+   "kind": "vector",
+   "cases": 0
+  },
+  {
+   "area": "Probability distributions and random numbers (`rStats.js/distributions`)",
+   "export": "rsmirnov",
+   "r": "rsmirnov()",
+   "returns": "number[]",
+   "kind": "vector",
+   "cases": 0
+  },
+  {
+   "area": "Probability distributions and random numbers (`rStats.js/distributions`)",
+   "export": "rt",
+   "r": "rt()",
+   "returns": "number[]",
+   "kind": "vector",
+   "cases": 0
+  },
+  {
+   "area": "Probability distributions and random numbers (`rStats.js/distributions`)",
+   "export": "rtriang",
+   "r": "extraDistr::rtriang()",
+   "returns": "number[]",
+   "kind": "vector",
+   "cases": 0
+  },
+  {
+   "area": "Probability distributions and random numbers (`rStats.js/distributions`)",
+   "export": "runif",
+   "r": "runif()",
+   "returns": "number[]",
+   "kind": "vector",
+   "cases": 0
+  },
+  {
+   "area": "Probability distributions and random numbers (`rStats.js/distributions`)",
+   "export": "rweibull",
+   "r": "rweibull()",
+   "returns": "number[]",
+   "kind": "vector",
+   "cases": 0
+  },
+  {
+   "area": "Probability distributions and random numbers (`rStats.js/distributions`)",
+   "export": "rwilcox",
+   "r": "rwilcox()",
+   "returns": "number[]",
+   "kind": "vector",
+   "cases": 0
+  },
+  {
+   "area": "Probability distributions and random numbers (`rStats.js/distributions`)",
+   "export": "rWishart",
+   "r": "rWishart()",
+   "returns": "number[][][]",
+   "kind": "vector",
+   "cases": 0
+  },
+  {
+   "area": "Probability distributions and random numbers (`rStats.js/distributions`)",
+   "export": "sample",
+   "r": "sample()",
+   "returns": "T[]",
+   "kind": "own",
+   "cases": 0
+  },
+  {
+   "area": "Probability distributions and random numbers (`rStats.js/distributions`)",
+   "export": "sampleInt",
+   "r": "sample.int()",
+   "returns": "number[]",
+   "kind": "vector",
+   "cases": 0
+  },
+  {
+   "area": "Probability distributions and random numbers (`rStats.js/distributions`)",
+   "export": "setRandomSeed",
+   "r": ".Random.seed",
+   "returns": "void",
+   "kind": "none",
+   "cases": 0
+  },
+  {
+   "area": "Probability distributions and random numbers (`rStats.js/distributions`)",
+   "export": "setSeed",
+   "r": "set.seed()",
+   "returns": "void",
+   "kind": "none",
+   "cases": 0
+  },
+  {
+   "area": "Reading data files (`rStats.js/io`)",
+   "export": "asFactor",
+   "r": "haven::as_factor()",
+   "returns": "AsFactorResult",
+   "kind": "own",
+   "cases": 0
+  },
+  {
+   "area": "Reading data files (`rStats.js/io`)",
+   "export": "excelSheets",
+   "r": "readxl::excel_sheets()",
+   "returns": "string[]",
+   "kind": "vector",
+   "cases": 0
+  },
+  {
+   "area": "Reading data files (`rStats.js/io`)",
+   "export": "readCsv",
+   "r": "read.csv()",
+   "returns": "ReadTableResult",
+   "kind": "table",
+   "cases": 0
+  },
+  {
+   "area": "Reading data files (`rStats.js/io`)",
+   "export": "readCsv2",
+   "r": "read.csv2()",
+   "returns": "ReadTableResult",
+   "kind": "table",
+   "cases": 0
+  },
+  {
+   "area": "Reading data files (`rStats.js/io`)",
+   "export": "readDelim",
+   "r": "read.delim()",
+   "returns": "ReadTableResult",
+   "kind": "table",
+   "cases": 0
+  },
+  {
+   "area": "Reading data files (`rStats.js/io`)",
+   "export": "readDelim2",
+   "r": "read.delim2()",
+   "returns": "ReadTableResult",
+   "kind": "table",
+   "cases": 0
+  },
+  {
+   "area": "Reading data files (`rStats.js/io`)",
+   "export": "readDta",
+   "r": "haven::read_dta()",
+   "returns": "DataFileResult",
+   "kind": "own",
+   "cases": 0
+  },
+  {
+   "area": "Reading data files (`rStats.js/io`)",
+   "export": "readPor",
+   "r": "haven::read_por()",
+   "returns": "DataFileResult",
+   "kind": "own",
+   "cases": 0
+  },
+  {
+   "area": "Reading data files (`rStats.js/io`)",
+   "export": "readSas",
+   "r": "haven::read_sas()",
+   "returns": "DataFileResult",
+   "kind": "own",
+   "cases": 0
+  },
+  {
+   "area": "Reading data files (`rStats.js/io`)",
+   "export": "readSav",
+   "r": "haven::read_sav()",
+   "returns": "DataFileResult",
+   "kind": "own",
+   "cases": 0
+  },
+  {
+   "area": "Reading data files (`rStats.js/io`)",
+   "export": "readTable",
+   "r": "read.table()",
+   "returns": "ReadTableResult",
+   "kind": "table",
+   "cases": 0
+  },
+  {
+   "area": "Reading data files (`rStats.js/io`)",
+   "export": "readXlsx",
+   "r": "readxl::read_excel()",
+   "returns": "ReadXlsxResult",
+   "kind": "table",
+   "cases": 0
+  },
+  {
+   "area": "Reading data files (`rStats.js/io`)",
+   "export": "readXpt",
+   "r": "haven::read_xpt()",
+   "returns": "DataFileResult",
+   "kind": "own",
+   "cases": 0
+  },
+  {
+   "area": "Regression models (`rStats.js/regression`)",
+   "export": "alias",
+   "r": "alias()",
+   "returns": "AliasResult",
+   "kind": "own",
+   "cases": 0
+  },
+  {
+   "area": "Regression models (`rStats.js/regression`)",
+   "export": "betareg",
+   "r": "betareg::betareg()",
+   "returns": "BetaregResult",
+   "kind": "model",
+   "cases": 0
+  },
+  {
+   "area": "Regression models (`rStats.js/regression`)",
+   "export": "betaregConfint",
+   "r": "confint()",
+   "returns": "BetaregConfintResult",
+   "kind": "own",
+   "cases": 0
+  },
+  {
+   "area": "Regression models (`rStats.js/regression`)",
+   "export": "betaregPredict",
+   "r": "betareg::predict.betareg()",
+   "returns": "number[] | number[][]",
+   "kind": "vector",
+   "cases": 0
+  },
+  {
+   "area": "Regression models (`rStats.js/regression`)",
+   "export": "betaregResiduals",
+   "r": "betareg::residuals.betareg()",
+   "returns": "number[]",
+   "kind": "vector",
+   "cases": 0
+  },
+  {
+   "area": "Regression models (`rStats.js/regression`)",
+   "export": "betaregSummary",
+   "r": "betareg::summary.betareg()",
+   "returns": "BetaregSummaryResult",
+   "kind": "own",
+   "cases": 0
+  },
+  {
+   "area": "Regression models (`rStats.js/regression`)",
+   "export": "btAbilities",
+   "r": "BradleyTerry2::BTabilities()",
+   "returns": "BtAbilitiesResult",
+   "kind": "own",
+   "cases": 0
+  },
+  {
+   "area": "Regression models (`rStats.js/regression`)",
+   "export": "btm",
+   "r": "BradleyTerry2::BTm()",
+   "returns": "BtmResult",
+   "kind": "htest",
+   "cases": 0
+  },
+  {
+   "area": "Regression models (`rStats.js/regression`)",
+   "export": "clm",
+   "r": "ordinal::clm()",
+   "returns": "ClmResult",
+   "kind": "model",
+   "cases": 0
+  },
+  {
+   "area": "Regression models (`rStats.js/regression`)",
+   "export": "clmAnova",
+   "r": "ordinal::anova.clm()",
+   "returns": "ClmAnovaResult",
+   "kind": "table",
+   "cases": 0
+  },
+  {
+   "area": "Regression models (`rStats.js/regression`)",
+   "export": "clmConfint",
+   "r": "ordinal::confint.clm()",
+   "returns": "ClmConfintResult",
+   "kind": "table",
+   "cases": 0
+  },
+  {
+   "area": "Regression models (`rStats.js/regression`)",
+   "export": "clmNominalTest",
+   "r": "ordinal::nominal_test()",
+   "returns": "ClmTestResult",
+   "kind": "table",
+   "cases": 0
+  },
+  {
+   "area": "Regression models (`rStats.js/regression`)",
+   "export": "clmPredict",
+   "r": "ordinal::predict.clm()",
+   "returns": "ClmPredictResult",
+   "kind": "own",
+   "cases": 0
+  },
+  {
+   "area": "Regression models (`rStats.js/regression`)",
+   "export": "clmScaleTest",
+   "r": "ordinal::scale_test()",
+   "returns": "ClmTestResult",
+   "kind": "table",
+   "cases": 0
+  },
+  {
+   "area": "Regression models (`rStats.js/regression`)",
+   "export": "clmSummary",
+   "r": "ordinal::summary.clm()",
+   "returns": "ClmSummaryResult",
+   "kind": "table",
+   "cases": 0
+  },
+  {
+   "area": "Regression models (`rStats.js/regression`)",
+   "export": "clmVcov",
+   "r": "ordinal::vcov.clm()",
+   "returns": "ClmVcovResult",
+   "kind": "table",
+   "cases": 0
+  },
+  {
+   "area": "Regression models (`rStats.js/regression`)",
+   "export": "countsToBinomial",
+   "r": "BradleyTerry2::countsToBinomial()",
+   "returns": "CountsToBinomialResult",
+   "kind": "own",
+   "cases": 0
+  },
+  {
+   "area": "Regression models (`rStats.js/regression`)",
+   "export": "cvGlmnet",
+   "r": "cv.glmnet()",
+   "returns": "CvGlmnetResult",
+   "kind": "own",
+   "cases": 0
+  },
+  {
+   "area": "Regression models (`rStats.js/regression`)",
+   "export": "dummyCoef",
+   "r": "dummy.coef()",
+   "returns": "Record<string, {...}>",
+   "kind": "own",
+   "cases": 0
+  },
+  {
+   "area": "Regression models (`rStats.js/regression`)",
+   "export": "geeAnova",
+   "r": "anova()",
+   "returns": "GeeAnovaResult",
+   "kind": "table",
+   "cases": 0
+  },
+  {
+   "area": "Regression models (`rStats.js/regression`)",
+   "export": "geeglm",
+   "r": "geepack::geeglm()",
+   "returns": "GeeResult",
+   "kind": "model",
+   "cases": 0
+  },
+  {
+   "area": "Regression models (`rStats.js/regression`)",
+   "export": "geePredict",
+   "r": "predict.geeglm()",
+   "returns": "number[]",
+   "kind": "vector",
+   "cases": 0
+  },
+  {
+   "area": "Regression models (`rStats.js/regression`)",
+   "export": "geeQIC",
+   "r": "geepack::QIC()",
+   "returns": "GeeQICResult",
+   "kind": "own",
+   "cases": 0
+  },
+  {
+   "area": "Regression models (`rStats.js/regression`)",
+   "export": "geeSummary",
+   "r": "summary.geeglm()",
+   "returns": "GeeSummaryResult",
+   "kind": "table",
+   "cases": 0
+  },
+  {
+   "area": "Regression models (`rStats.js/regression`)",
+   "export": "geeVcov",
+   "r": "vcov()",
+   "returns": "GeeVcovResult",
+   "kind": "table",
+   "cases": 0
+  },
+  {
+   "area": "Regression models (`rStats.js/regression`)",
+   "export": "getInitial",
+   "r": "getInitial()",
+   "returns": "Record<string, number>",
+   "kind": "vector",
+   "cases": 0
+  },
+  {
+   "area": "Regression models (`rStats.js/regression`)",
+   "export": "glmnet",
+   "r": "glmnet::glmnet()",
+   "returns": "GlmnetScalarResult",
+   "kind": "own",
+   "cases": 0
+  },
+  {
+   "area": "Regression models (`rStats.js/regression`)",
+   "export": "glmnetCoef",
+   "r": "coef.glmnet()",
+   "returns": "number[][]",
+   "kind": "vector",
+   "cases": 0
+  },
+  {
+   "area": "Regression models (`rStats.js/regression`)",
+   "export": "glmnetPredict",
+   "r": "predict.glmnet()",
+   "returns": "number[][]",
+   "kind": "vector",
+   "cases": 0
+  },
+  {
+   "area": "Regression models (`rStats.js/regression`)",
+   "export": "line",
+   "r": "line()",
+   "returns": "LineResult",
+   "kind": "model",
+   "cases": 0
+  },
+  {
+   "area": "Regression models (`rStats.js/regression`)",
+   "export": "loglin",
+   "r": "loglin()",
+   "returns": "LoglinResult",
+   "kind": "own",
+   "cases": 0
+  },
+  {
+   "area": "Regression models (`rStats.js/regression`)",
+   "export": "loglm",
+   "r": "MASS::loglm()",
+   "returns": "LoglmResult",
+   "kind": "own",
+   "cases": 0
+  },
+  {
+   "area": "Regression models (`rStats.js/regression`)",
+   "export": "loglmAnova",
+   "r": "MASS::anova.loglm()",
+   "returns": "LoglmAnovaResult",
+   "kind": "table",
+   "cases": 0
+  },
+  {
+   "area": "Regression models (`rStats.js/regression`)",
+   "export": "loglmResiduals",
+   "r": "MASS::residuals.loglm()",
+   "returns": "number[]",
+   "kind": "vector",
+   "cases": 0
+  },
+  {
+   "area": "Regression models (`rStats.js/regression`)",
+   "export": "mle",
+   "r": "stats4::mle()",
+   "returns": "MleFit",
+   "kind": "model",
+   "cases": 0
+  },
+  {
+   "area": "Regression models (`rStats.js/regression`)",
+   "export": "mleConfint",
+   "r": "stats4::confint()",
+   "returns": "{...}",
+   "kind": "own",
+   "cases": 0
+  },
+  {
+   "area": "Regression models (`rStats.js/regression`)",
+   "export": "mleProfile",
+   "r": "stats4::profile()",
+   "returns": "MleProfile[]",
+   "kind": "own",
+   "cases": 0
+  },
+  {
+   "area": "Regression models (`rStats.js/regression`)",
+   "export": "mleSummary",
+   "r": "stats4::summary()",
+   "returns": "{...}",
+   "kind": "own",
+   "cases": 0
+  },
+  {
+   "area": "Regression models (`rStats.js/regression`)",
+   "export": "modelTables",
+   "r": "model.tables()",
+   "returns": "ModelTablesResult",
+   "kind": "table",
+   "cases": 0
+  },
+  {
+   "area": "Regression models (`rStats.js/regression`)",
+   "export": "multinom",
+   "r": "nnet::multinom()",
+   "returns": "MultinomResult",
+   "kind": "model",
+   "cases": 0
+  },
+  {
+   "area": "Regression models (`rStats.js/regression`)",
+   "export": "multinomAnova",
+   "r": "nnet::anova.multinom()",
+   "returns": "MultinomAnovaResult",
+   "kind": "table",
+   "cases": 0
+  },
+  {
+   "area": "Regression models (`rStats.js/regression`)",
+   "export": "multinomConfint",
+   "r": "nnet::confint.multinom()",
+   "returns": "MultinomConfintResult",
+   "kind": "own",
+   "cases": 0
+  },
+  {
+   "area": "Regression models (`rStats.js/regression`)",
+   "export": "multinomPredict",
+   "r": "nnet::predict.multinom()",
+   "returns": "string[] | number[][]",
+   "kind": "vector",
+   "cases": 0
+  },
+  {
+   "area": "Regression models (`rStats.js/regression`)",
+   "export": "multinomSummary",
+   "r": "nnet::summary.multinom()",
+   "returns": "MultinomSummaryResult",
+   "kind": "summary",
+   "cases": 0
+  },
+  {
+   "area": "Regression models (`rStats.js/regression`)",
+   "export": "multinomVcov",
+   "r": "nnet::vcov.multinom()",
+   "returns": "MultinomVcovResult",
+   "kind": "own",
+   "cases": 0
+  },
+  {
+   "area": "Regression models (`rStats.js/regression`)",
+   "export": "nls",
+   "r": "nls()",
+   "returns": "NlsResult",
+   "kind": "model",
+   "cases": 0
+  },
+  {
+   "area": "Regression models (`rStats.js/regression`)",
+   "export": "nlsAnova",
+   "r": "anova.nls()",
+   "returns": "NlsAnovaResult",
+   "kind": "table",
+   "cases": 0
+  },
+  {
+   "area": "Regression models (`rStats.js/regression`)",
+   "export": "nlsConfint",
+   "r": "confint.nls()",
+   "returns": "NlsConfintResult",
+   "kind": "table",
+   "cases": 0
+  },
+  {
+   "area": "Regression models (`rStats.js/regression`)",
+   "export": "nlsPredict",
+   "r": "predict.nls()",
+   "returns": "number[]",
+   "kind": "vector",
+   "cases": 0
+  },
+  {
+   "area": "Regression models (`rStats.js/regression`)",
+   "export": "nlsSummary",
+   "r": "summary.nls()",
+   "returns": "NlsSummaryResult",
+   "kind": "summary",
+   "cases": 0
+  },
+  {
+   "area": "Regression models (`rStats.js/regression`)",
+   "export": "nlsVcov",
+   "r": "vcov.nls()",
+   "returns": "number[][]",
+   "kind": "vector",
+   "cases": 0
+  },
+  {
+   "area": "Regression models (`rStats.js/regression`)",
+   "export": "polr",
+   "r": "MASS::polr()",
+   "returns": "PolrResult",
+   "kind": "model",
+   "cases": 0
+  },
+  {
+   "area": "Regression models (`rStats.js/regression`)",
+   "export": "polrAnova",
+   "r": "anova.polr()",
+   "returns": "PolrAnovaResult",
+   "kind": "table",
+   "cases": 0
+  },
+  {
+   "area": "Regression models (`rStats.js/regression`)",
+   "export": "polrConfint",
+   "r": "confint.polr()",
+   "returns": "PolrConfintResult",
+   "kind": "table",
+   "cases": 0
+  },
+  {
+   "area": "Regression models (`rStats.js/regression`)",
+   "export": "polrPredict",
+   "r": "predict.polr()",
+   "returns": "PolrPredictResult",
+   "kind": "table",
+   "cases": 0
+  },
+  {
+   "area": "Regression models (`rStats.js/regression`)",
+   "export": "polrSummary",
+   "r": "summary.polr()",
+   "returns": "PolrSummaryResult",
+   "kind": "table",
+   "cases": 0
+  },
+  {
+   "area": "Regression models (`rStats.js/regression`)",
+   "export": "polrVcov",
+   "r": "vcov.polr()",
+   "returns": "PolrVcovResult",
+   "kind": "table",
+   "cases": 0
+  },
+  {
+   "area": "Regression models (`rStats.js/regression`)",
+   "export": "proj",
+   "r": "proj()",
+   "returns": "ProjResult",
+   "kind": "own",
+   "cases": 0
+  },
+  {
+   "area": "Regression models (`rStats.js/regression`)",
+   "export": "psiBisquare",
+   "r": "MASS::psi.bisquare()",
+   "returns": "number | number[]",
+   "kind": "vector",
+   "cases": 0
+  },
+  {
+   "area": "Regression models (`rStats.js/regression`)",
+   "export": "psiHampel",
+   "r": "MASS::psi.hampel()",
+   "returns": "number | number[]",
+   "kind": "vector",
+   "cases": 0
+  },
+  {
+   "area": "Regression models (`rStats.js/regression`)",
+   "export": "psiHuber",
+   "r": "MASS::psi.huber()",
+   "returns": "PsiResult",
+   "kind": "own",
+   "cases": 0
+  },
+  {
+   "area": "Regression models (`rStats.js/regression`)",
+   "export": "qvcalc",
+   "r": "qvcalc::qvcalc()",
+   "returns": "QvcalcResult",
+   "kind": "own",
+   "cases": 0
+  },
+  {
+   "area": "Regression models (`rStats.js/regression`)",
+   "export": "replications",
+   "r": "replications()",
+   "returns": "ReplicationsResult",
+   "kind": "own",
+   "cases": 0
+  },
+  {
+   "area": "Regression models (`rStats.js/regression`)",
+   "export": "rlm",
+   "r": "MASS::rlm()",
+   "returns": "RlmResult",
+   "kind": "model",
+   "cases": 0
+  },
+  {
+   "area": "Regression models (`rStats.js/regression`)",
+   "export": "rlmSummary",
+   "r": "summary.rlm()",
+   "returns": "RlmSummaryResult",
+   "kind": "table",
+   "cases": 0
+  },
+  {
+   "area": "Regression models (`rStats.js/regression`)",
+   "export": "rlmVcov",
+   "r": "vcov.rlm()",
+   "returns": "RlmVcovResult",
+   "kind": "table",
+   "cases": 0
+  },
+  {
+   "area": "Regression models (`rStats.js/regression`)",
+   "export": "rq",
+   "r": "quantreg::rq()",
+   "returns": "RqResult",
+   "kind": "model",
+   "cases": 0
+  },
+  {
+   "area": "Regression models (`rStats.js/regression`)",
+   "export": "rqAnova",
+   "r": "anova.rq()",
+   "returns": "RqWaldResult",
+   "kind": "htest",
+   "cases": 0
+  },
+  {
+   "area": "Regression models (`rStats.js/regression`)",
+   "export": "rqPredict",
+   "r": "quantreg::predict.rq()",
+   "returns": "number[] | number[][]",
+   "kind": "vector",
+   "cases": 0
+  },
+  {
+   "area": "Regression models (`rStats.js/regression`)",
+   "export": "rqPredictInterval",
+   "r": "predict.rq()",
+   "returns": "RqPredictResult",
+   "kind": "own",
+   "cases": 0
+  },
+  {
+   "area": "Regression models (`rStats.js/regression`)",
+   "export": "rqSummary",
+   "r": "summary.rq()",
+   "returns": "RqSummaryResult",
+   "kind": "summary",
+   "cases": 0
+  },
+  {
+   "area": "Regression models (`rStats.js/regression`)",
+   "export": "seContrast",
+   "r": "se.contrast()",
+   "returns": "number | number[]",
+   "kind": "vector",
+   "cases": 0
+  },
+  {
+   "area": "Regression models (`rStats.js/regression`)",
+   "export": "SSasymp",
+   "r": "SSasymp()",
+   "returns": "SelfStartValue",
+   "kind": "vector",
+   "cases": 0
+  },
+  {
+   "area": "Regression models (`rStats.js/regression`)",
+   "export": "SSasympOff",
+   "r": "SSasympOff()",
+   "returns": "SelfStartValue",
+   "kind": "vector",
+   "cases": 0
+  },
+  {
+   "area": "Regression models (`rStats.js/regression`)",
+   "export": "SSasympOrig",
+   "r": "SSasympOrig()",
+   "returns": "SelfStartValue",
+   "kind": "vector",
+   "cases": 0
+  },
+  {
+   "area": "Regression models (`rStats.js/regression`)",
+   "export": "SSbiexp",
+   "r": "SSbiexp()",
+   "returns": "SelfStartValue",
+   "kind": "vector",
+   "cases": 0
+  },
+  {
+   "area": "Regression models (`rStats.js/regression`)",
+   "export": "SSfol",
+   "r": "SSfol()",
+   "returns": "SelfStartValue",
+   "kind": "vector",
+   "cases": 0
+  },
+  {
+   "area": "Regression models (`rStats.js/regression`)",
+   "export": "SSfpl",
+   "r": "SSfpl()",
+   "returns": "SelfStartValue",
+   "kind": "vector",
+   "cases": 0
+  },
+  {
+   "area": "Regression models (`rStats.js/regression`)",
+   "export": "SSgompertz",
+   "r": "SSgompertz()",
+   "returns": "SelfStartValue",
+   "kind": "vector",
+   "cases": 0
+  },
+  {
+   "area": "Regression models (`rStats.js/regression`)",
+   "export": "SSlogis",
+   "r": "SSlogis()",
+   "returns": "SelfStartValue",
+   "kind": "vector",
+   "cases": 0
+  },
+  {
+   "area": "Regression models (`rStats.js/regression`)",
+   "export": "SSmicmen",
+   "r": "SSmicmen()",
+   "returns": "SelfStartValue",
+   "kind": "vector",
+   "cases": 0
+  },
+  {
+   "area": "Regression models (`rStats.js/regression`)",
+   "export": "SSweibull",
+   "r": "SSweibull()",
+   "returns": "SelfStartValue",
+   "kind": "vector",
+   "cases": 0
+  },
+  {
+   "area": "Regression models (`rStats.js/regression`)",
+   "export": "tobit",
+   "r": "AER::tobit()",
+   "returns": "TobitResult",
+   "kind": "summary",
+   "cases": 0
+  },
+  {
+   "area": "Regression models (`rStats.js/regression`)",
+   "export": "tobitSummary",
+   "r": "AER::summary.tobit()",
+   "returns": "TobitSummaryResult",
+   "kind": "own",
+   "cases": 0
+  },
+  {
+   "area": "Regression models (`rStats.js/regression`)",
+   "export": "worstErrors",
+   "r": "qvcalc::worstErrors()",
+   "returns": "tuple",
+   "kind": "vector",
+   "cases": 0
+  },
+  {
+   "area": "Smoothing (`rStats.js/smoothing`)",
+   "export": "anovaLoess",
+   "r": "anova.loess()",
+   "returns": "AnovaLoessResult",
+   "kind": "table",
+   "cases": 0
+  },
+  {
+   "area": "Smoothing (`rStats.js/smoothing`)",
+   "export": "backSpline",
+   "r": "splines::backSpline()",
+   "returns": "PolySpline",
+   "kind": "model",
+   "cases": 0
+  },
+  {
+   "area": "Smoothing (`rStats.js/smoothing`)",
+   "export": "bs",
+   "r": "splines::bs()",
+   "returns": "SplineBasis",
+   "kind": "vector",
+   "cases": 0
+  },
+  {
+   "area": "Smoothing (`rStats.js/smoothing`)",
+   "export": "interpSpline",
+   "r": "splines::interpSpline()",
+   "returns": "SplineObject",
+   "kind": "model",
+   "cases": 0
+  },
+  {
+   "area": "Smoothing (`rStats.js/smoothing`)",
+   "export": "isoreg",
+   "r": "isoreg()",
+   "returns": "IsoregResult",
+   "kind": "own",
+   "cases": 0
+  },
+  {
+   "area": "Smoothing (`rStats.js/smoothing`)",
+   "export": "ksmooth",
+   "r": "ksmooth()",
+   "returns": "{...}",
+   "kind": "own",
+   "cases": 0
+  },
+  {
+   "area": "Smoothing (`rStats.js/smoothing`)",
+   "export": "loess",
+   "r": "loess()",
+   "returns": "LoessResult",
+   "kind": "own",
+   "cases": 0
+  },
+  {
+   "area": "Smoothing (`rStats.js/smoothing`)",
+   "export": "loessSmooth",
+   "r": "loess.smooth()",
+   "returns": "{...}",
+   "kind": "own",
+   "cases": 0
+  },
+  {
+   "area": "Smoothing (`rStats.js/smoothing`)",
+   "export": "nknotsSmspl",
+   "r": ".nknots.smspl()",
+   "returns": "number",
+   "kind": "vector",
+   "cases": 0
+  },
+  {
+   "area": "Smoothing (`rStats.js/smoothing`)",
+   "export": "ns",
+   "r": "splines::ns()",
+   "returns": "SplineBasis",
+   "kind": "vector",
+   "cases": 0
+  },
+  {
+   "area": "Smoothing (`rStats.js/smoothing`)",
+   "export": "periodicSpline",
+   "r": "splines::periodicSpline()",
+   "returns": "BSpline",
+   "kind": "model",
+   "cases": 0
+  },
+  {
+   "area": "Smoothing (`rStats.js/smoothing`)",
+   "export": "polySpline",
+   "r": "splines::polySpline()",
+   "returns": "PolySpline",
+   "kind": "model",
+   "cases": 0
+  },
+  {
+   "area": "Smoothing (`rStats.js/smoothing`)",
+   "export": "ppr",
+   "r": "ppr()",
+   "returns": "PprResult",
+   "kind": "own",
+   "cases": 0
+  },
+  {
+   "area": "Smoothing (`rStats.js/smoothing`)",
+   "export": "pprPredict",
+   "r": "predict.ppr()",
+   "returns": "number[]",
+   "kind": "vector",
+   "cases": 0
+  },
+  {
+   "area": "Smoothing (`rStats.js/smoothing`)",
+   "export": "predictBasis",
+   "r": "predict()",
+   "returns": "SplineBasis",
+   "kind": "vector",
+   "cases": 0
+  },
+  {
+   "area": "Smoothing (`rStats.js/smoothing`)",
+   "export": "predictLoess",
+   "r": "predict.loess()",
+   "returns": "{...}",
+   "kind": "own",
+   "cases": 0
+  },
+  {
+   "area": "Smoothing (`rStats.js/smoothing`)",
+   "export": "predictSmoothSpline",
+   "r": "predict.smooth.spline()",
+   "returns": "number[]",
+   "kind": "vector",
+   "cases": 0
+  },
+  {
+   "area": "Smoothing (`rStats.js/smoothing`)",
+   "export": "predictSpline",
+   "r": "predict()",
+   "returns": "{...}",
+   "kind": "own",
+   "cases": 0
+  },
+  {
+   "area": "Smoothing (`rStats.js/smoothing`)",
+   "export": "runmed",
+   "r": "runmed()",
+   "returns": "RunmedResult",
+   "kind": "own",
+   "cases": 0
+  },
+  {
+   "area": "Smoothing (`rStats.js/smoothing`)",
+   "export": "smoothEnds",
+   "r": "smoothEnds()",
+   "returns": "number[]",
+   "kind": "vector",
+   "cases": 0
+  },
+  {
+   "area": "Smoothing (`rStats.js/smoothing`)",
+   "export": "smoothSpline",
+   "r": "smooth.spline()",
+   "returns": "SmoothSplineResult",
+   "kind": "own",
+   "cases": 0
+  },
+  {
+   "area": "Smoothing (`rStats.js/smoothing`)",
+   "export": "splineDesign",
+   "r": "splines::splineDesign()",
+   "returns": "number[][]",
+   "kind": "vector",
+   "cases": 0
+  },
+  {
+   "area": "Smoothing (`rStats.js/smoothing`)",
+   "export": "splineKnots",
+   "r": "splines::splineKnots()",
+   "returns": "number[]",
+   "kind": "vector",
+   "cases": 0
+  },
+  {
+   "area": "Smoothing (`rStats.js/smoothing`)",
+   "export": "splineOrder",
+   "r": "splines::splineOrder()",
+   "returns": "number",
+   "kind": "vector",
+   "cases": 0
+  },
+  {
+   "area": "Smoothing (`rStats.js/smoothing`)",
+   "export": "tukeySmooth",
+   "r": "smooth()",
+   "returns": "TukeySmoothResult",
+   "kind": "own",
+   "cases": 0
+  },
+  {
+   "area": "Special functions (`rStats.js/special`)",
+   "export": "besselI",
+   "r": "besselI()",
+   "returns": "number",
+   "kind": "vector",
+   "cases": 0
+  },
+  {
+   "area": "Special functions (`rStats.js/special`)",
+   "export": "besselJ",
+   "r": "besselJ()",
+   "returns": "number",
+   "kind": "vector",
+   "cases": 0
+  },
+  {
+   "area": "Special functions (`rStats.js/special`)",
+   "export": "besselK",
+   "r": "besselK()",
+   "returns": "number",
+   "kind": "vector",
+   "cases": 0
+  },
+  {
+   "area": "Special functions (`rStats.js/special`)",
+   "export": "besselY",
+   "r": "besselY()",
+   "returns": "number",
+   "kind": "vector",
+   "cases": 0
+  },
+  {
+   "area": "Special functions (`rStats.js/special`)",
+   "export": "beta",
+   "r": "beta()",
+   "returns": "number",
+   "kind": "vector",
+   "cases": 0
+  },
+  {
+   "area": "Special functions (`rStats.js/special`)",
+   "export": "choose",
+   "r": "choose()",
+   "returns": "number",
+   "kind": "vector",
+   "cases": 0
+  },
+  {
+   "area": "Special functions (`rStats.js/special`)",
+   "export": "digamma",
+   "r": "digamma()",
+   "returns": "number",
+   "kind": "vector",
+   "cases": 0
+  },
+  {
+   "area": "Special functions (`rStats.js/special`)",
+   "export": "erfcinv",
+   "r": "pracma::erfcinv()",
+   "returns": "number",
+   "kind": "vector",
+   "cases": 0
+  },
+  {
+   "area": "Special functions (`rStats.js/special`)",
+   "export": "erfinv",
+   "r": "pracma::erfinv()",
+   "returns": "number",
+   "kind": "vector",
+   "cases": 0
+  },
+  {
+   "area": "Special functions (`rStats.js/special`)",
+   "export": "factorial",
+   "r": "factorial()",
+   "returns": "number",
+   "kind": "vector",
+   "cases": 0
+  },
+  {
+   "area": "Special functions (`rStats.js/special`)",
+   "export": "gamma",
+   "r": "gamma()",
+   "returns": "number",
+   "kind": "vector",
+   "cases": 0
+  },
+  {
+   "area": "Special functions (`rStats.js/special`)",
+   "export": "gammainc",
+   "r": "pracma::gammainc()",
+   "returns": "GammaincResult",
+   "kind": "own",
+   "cases": 0
+  },
+  {
+   "area": "Special functions (`rStats.js/special`)",
+   "export": "lbeta",
+   "r": "lbeta()",
+   "returns": "number",
+   "kind": "vector",
+   "cases": 0
+  },
+  {
+   "area": "Special functions (`rStats.js/special`)",
+   "export": "lchoose",
+   "r": "lchoose()",
+   "returns": "number",
+   "kind": "vector",
+   "cases": 0
+  },
+  {
+   "area": "Special functions (`rStats.js/special`)",
+   "export": "lfactorial",
+   "r": "lfactorial()",
+   "returns": "number",
+   "kind": "vector",
+   "cases": 0
+  },
+  {
+   "area": "Special functions (`rStats.js/special`)",
+   "export": "lgamma",
+   "r": "lgamma()",
+   "returns": "number",
+   "kind": "vector",
+   "cases": 0
+  },
+  {
+   "area": "Special functions (`rStats.js/special`)",
+   "export": "psigamma",
+   "r": "psigamma()",
+   "returns": "number",
+   "kind": "vector",
+   "cases": 0
+  },
+  {
+   "area": "Special functions (`rStats.js/special`)",
+   "export": "trigamma",
+   "r": "trigamma()",
+   "returns": "number",
+   "kind": "vector",
+   "cases": 0
+  },
+  {
+   "area": "Time series analysis (`rStats.js/timeseries`)",
+   "export": "accuracy",
+   "r": "forecast::accuracy()",
+   "returns": "{...}",
+   "kind": "own",
+   "cases": 0
+  },
+  {
+   "area": "Time series analysis (`rStats.js/timeseries`)",
+   "export": "acf",
+   "r": "stats::acf()",
+   "returns": "AcfResult",
+   "kind": "own",
+   "cases": 0
+  },
+  {
+   "area": "Time series analysis (`rStats.js/timeseries`)",
+   "export": "acf2Ar",
+   "r": "acf2AR()",
+   "returns": "number[][]",
+   "kind": "vector",
+   "cases": 0
+  },
+  {
+   "area": "Time series analysis (`rStats.js/timeseries`)",
+   "export": "adfTest",
+   "r": "tseries::adf.test()",
+   "returns": "TseriesTest",
+   "kind": "htest",
+   "cases": 1
+  },
+  {
+   "area": "Time series analysis (`rStats.js/timeseries`)",
+   "export": "ar",
+   "r": "ar()",
+   "returns": "ArResult",
+   "kind": "own",
+   "cases": 0
+  },
+  {
+   "area": "Time series analysis (`rStats.js/timeseries`)",
+   "export": "arima",
+   "r": "arima()",
+   "returns": "ArimaResult",
+   "kind": "model",
+   "cases": 0
+  },
+  {
+   "area": "Time series analysis (`rStats.js/timeseries`)",
+   "export": "arima0",
+   "r": "arima0()",
+   "returns": "ArimaResult",
+   "kind": "model",
+   "cases": 0
+  },
+  {
+   "area": "Time series analysis (`rStats.js/timeseries`)",
+   "export": "arimaorder",
+   "r": "forecast::arimaorder()",
+   "returns": "Record<string, number>",
+   "kind": "vector",
+   "cases": 0
+  },
+  {
+   "area": "Time series analysis (`rStats.js/timeseries`)",
+   "export": "arimaSim",
+   "r": "arima.sim()",
+   "returns": "number[]",
+   "kind": "vector",
+   "cases": 0
+  },
+  {
+   "area": "Time series analysis (`rStats.js/timeseries`)",
+   "export": "armaAcf",
+   "r": "ARMAacf()",
+   "returns": "number[]",
+   "kind": "vector",
+   "cases": 0
+  },
+  {
+   "area": "Time series analysis (`rStats.js/timeseries`)",
+   "export": "armaToMa",
+   "r": "ARMAtoMA()",
+   "returns": "number[]",
+   "kind": "vector",
+   "cases": 0
+  },
+  {
+   "area": "Time series analysis (`rStats.js/timeseries`)",
+   "export": "autoArima",
+   "r": "forecast::auto.arima()",
+   "returns": "AutoArimaResult",
+   "kind": "model",
+   "cases": 0
+  },
+  {
+   "area": "Time series analysis (`rStats.js/timeseries`)",
+   "export": "bandwidthKernel",
+   "r": "bandwidth.kernel()",
+   "returns": "number",
+   "kind": "vector",
+   "cases": 0
+  },
+  {
+   "area": "Time series analysis (`rStats.js/timeseries`)",
+   "export": "bizdays",
+   "r": "forecast::bizdays()",
+   "returns": "number[]",
+   "kind": "vector",
+   "cases": 0
+  },
+  {
+   "area": "Time series analysis (`rStats.js/timeseries`)",
+   "export": "boxCox",
+   "r": "forecast::BoxCox()",
+   "returns": "number[]",
+   "kind": "vector",
+   "cases": 0
+  },
+  {
+   "area": "Time series analysis (`rStats.js/timeseries`)",
+   "export": "boxCoxLambda",
+   "r": "forecast::BoxCox.lambda()",
+   "returns": "number",
+   "kind": "vector",
+   "cases": 0
+  },
+  {
+   "area": "Time series analysis (`rStats.js/timeseries`)",
+   "export": "boxTest",
+   "r": "Box.test()",
+   "returns": "{...}",
+   "kind": "htest",
+   "cases": 2
+  },
+  {
+   "area": "Time series analysis (`rStats.js/timeseries`)",
+   "export": "ccf",
+   "r": "stats::ccf()",
+   "returns": "AcfResult",
+   "kind": "own",
+   "cases": 0
+  },
+  {
+   "area": "Time series analysis (`rStats.js/timeseries`)",
+   "export": "checkresiduals",
+   "r": "forecast::checkresiduals()",
+   "returns": "{...}",
+   "kind": "htest",
+   "cases": 0
+  },
+  {
+   "area": "Time series analysis (`rStats.js/timeseries`)",
+   "export": "convolve",
+   "r": "convolve()",
+   "returns": "number[]",
+   "kind": "vector",
+   "cases": 0
+  },
+  {
+   "area": "Time series analysis (`rStats.js/timeseries`)",
+   "export": "cpgram",
+   "r": "cpgram()",
+   "returns": "CpgramResult",
+   "kind": "own",
+   "cases": 0
+  },
+  {
+   "area": "Time series analysis (`rStats.js/timeseries`)",
+   "export": "croston",
+   "r": "forecast::croston()",
+   "returns": "{...}",
+   "kind": "own",
+   "cases": 0
+  },
+  {
+   "area": "Time series analysis (`rStats.js/timeseries`)",
+   "export": "cvLm",
+   "r": "forecast::CV()",
+   "returns": "{...}",
+   "kind": "own",
+   "cases": 0
+  },
+  {
+   "area": "Time series analysis (`rStats.js/timeseries`)",
+   "export": "decompose",
+   "r": "decompose()",
+   "returns": "DecomposeResult",
+   "kind": "own",
+   "cases": 0
+  },
+  {
+   "area": "Time series analysis (`rStats.js/timeseries`)",
+   "export": "dfKernel",
+   "r": "df.kernel()",
+   "returns": "number",
+   "kind": "vector",
+   "cases": 0
+  },
+  {
+   "area": "Time series analysis (`rStats.js/timeseries`)",
+   "export": "diffinv",
+   "r": "diffinv()",
+   "returns": "number[]",
+   "kind": "vector",
+   "cases": 0
+  },
+  {
+   "area": "Time series analysis (`rStats.js/timeseries`)",
+   "export": "dmTest",
+   "r": "forecast::dm.test()",
+   "returns": "{...}",
+   "kind": "htest",
+   "cases": 0
+  },
+  {
+   "area": "Time series analysis (`rStats.js/timeseries`)",
+   "export": "easter",
+   "r": "forecast::easter()",
+   "returns": "number[]",
+   "kind": "vector",
+   "cases": 0
+  },
+  {
+   "area": "Time series analysis (`rStats.js/timeseries`)",
+   "export": "ets",
+   "r": "forecast::ets()",
+   "returns": "EtsResult",
+   "kind": "own",
+   "cases": 0
+  },
+  {
+   "area": "Time series analysis (`rStats.js/timeseries`)",
+   "export": "fft",
+   "r": "fft()",
+   "returns": "ComplexVector",
+   "kind": "own",
+   "cases": 0
+  },
+  {
+   "area": "Time series analysis (`rStats.js/timeseries`)",
+   "export": "findfrequency",
+   "r": "forecast::findfrequency()",
+   "returns": "number",
+   "kind": "vector",
+   "cases": 0
+  },
+  {
+   "area": "Time series analysis (`rStats.js/timeseries`)",
+   "export": "forecast",
+   "r": "forecast::forecast()",
+   "returns": "ForecastOutput",
+   "kind": "own",
+   "cases": 0
+  },
+  {
+   "area": "Time series analysis (`rStats.js/timeseries`)",
+   "export": "forecastArima",
+   "r": "forecast::Arima()",
+   "returns": "ForecastArimaResult",
+   "kind": "model",
+   "cases": 0
+  },
+  {
+   "area": "Time series analysis (`rStats.js/timeseries`)",
+   "export": "forecastEts",
+   "r": "forecast::forecast()",
+   "returns": "EtsForecast",
+   "kind": "own",
+   "cases": 0
+  },
+  {
+   "area": "Time series analysis (`rStats.js/timeseries`)",
+   "export": "forecastFromArima",
+   "r": "forecast::forecast()",
+   "returns": "ForecastResult",
+   "kind": "own",
+   "cases": 0
+  },
+  {
+   "area": "Time series analysis (`rStats.js/timeseries`)",
+   "export": "forecastStlm",
+   "r": "forecast::forecast()",
+   "returns": "ForecastOutput",
+   "kind": "own",
+   "cases": 0
+  },
+  {
+   "area": "Time series analysis (`rStats.js/timeseries`)",
+   "export": "fourier",
+   "r": "forecast::fourier()",
+   "returns": "{...}",
+   "kind": "table",
+   "cases": 0
+  },
+  {
+   "area": "Time series analysis (`rStats.js/timeseries`)",
+   "export": "holt",
+   "r": "forecast::holt()",
+   "returns": "SimpleForecast",
+   "kind": "own",
+   "cases": 0
+  },
+  {
+   "area": "Time series analysis (`rStats.js/timeseries`)",
+   "export": "holtWinters",
+   "r": "HoltWinters()",
+   "returns": "HoltWintersResult",
+   "kind": "model",
+   "cases": 0
+  },
+  {
+   "area": "Time series analysis (`rStats.js/timeseries`)",
+   "export": "hw",
+   "r": "forecast::hw()",
+   "returns": "SimpleForecast",
+   "kind": "own",
+   "cases": 0
+  },
+  {
+   "area": "Time series analysis (`rStats.js/timeseries`)",
+   "export": "invBoxCox",
+   "r": "forecast::InvBoxCox()",
+   "returns": "number[]",
+   "kind": "vector",
+   "cases": 0
+  },
+  {
+   "area": "Time series analysis (`rStats.js/timeseries`)",
+   "export": "jarqueBeraTest",
+   "r": "tseries::jarque.bera.test()",
+   "returns": "TseriesTest",
+   "kind": "htest",
+   "cases": 1
+  },
+  {
+   "area": "Time series analysis (`rStats.js/timeseries`)",
+   "export": "kalmanForecast",
+   "r": "KalmanForecast()",
+   "returns": "KalmanForecastResult",
+   "kind": "own",
+   "cases": 0
+  },
+  {
+   "area": "Time series analysis (`rStats.js/timeseries`)",
+   "export": "kalmanLike",
+   "r": "KalmanLike()",
+   "returns": "KalmanLikeResult",
+   "kind": "own",
+   "cases": 0
+  },
+  {
+   "area": "Time series analysis (`rStats.js/timeseries`)",
+   "export": "kalmanRun",
+   "r": "KalmanRun()",
+   "returns": "KalmanRunResult",
+   "kind": "own",
+   "cases": 0
+  },
+  {
+   "area": "Time series analysis (`rStats.js/timeseries`)",
+   "export": "kalmanSmooth",
+   "r": "KalmanSmooth()",
+   "returns": "KalmanSmoothResult",
+   "kind": "own",
+   "cases": 0
+  },
+  {
+   "area": "Time series analysis (`rStats.js/timeseries`)",
+   "export": "kernapply",
+   "r": "kernapply()",
+   "returns": "number[]",
+   "kind": "vector",
+   "cases": 0
+  },
+  {
+   "area": "Time series analysis (`rStats.js/timeseries`)",
+   "export": "kernel",
+   "r": "kernel()",
+   "returns": "Kernel",
+   "kind": "model",
+   "cases": 0
+  },
+  {
+   "area": "Time series analysis (`rStats.js/timeseries`)",
+   "export": "kpssTest",
+   "r": "tseries::kpss.test()",
+   "returns": "TseriesTest",
+   "kind": "htest",
+   "cases": 1
+  },
+  {
+   "area": "Time series analysis (`rStats.js/timeseries`)",
+   "export": "ma",
+   "r": "forecast::ma()",
+   "returns": "number[]",
+   "kind": "vector",
+   "cases": 0
+  },
+  {
+   "area": "Time series analysis (`rStats.js/timeseries`)",
+   "export": "makeArima",
+   "r": "makeARIMA()",
+   "returns": "StateSpaceModel",
+   "kind": "own",
+   "cases": 0
+  },
+  {
+   "area": "Time series analysis (`rStats.js/timeseries`)",
+   "export": "meanf",
+   "r": "forecast::meanf()",
+   "returns": "SimpleForecast",
+   "kind": "own",
+   "cases": 0
+  },
+  {
+   "area": "Time series analysis (`rStats.js/timeseries`)",
+   "export": "monthdays",
+   "r": "forecast::monthdays()",
+   "returns": "number[]",
+   "kind": "vector",
+   "cases": 0
+  },
+  {
+   "area": "Time series analysis (`rStats.js/timeseries`)",
+   "export": "mstl",
+   "r": "forecast::mstl()",
+   "returns": "MstlResult",
+   "kind": "own",
+   "cases": 0
+  },
+  {
+   "area": "Time series analysis (`rStats.js/timeseries`)",
+   "export": "mvfft",
+   "r": "mvfft()",
+   "returns": "ComplexVector[]",
+   "kind": "own",
+   "cases": 0
+  },
+  {
+   "area": "Time series analysis (`rStats.js/timeseries`)",
+   "export": "naInterp",
+   "r": "forecast::na.interp()",
+   "returns": "number[]",
+   "kind": "vector",
+   "cases": 0
+  },
+  {
+   "area": "Time series analysis (`rStats.js/timeseries`)",
+   "export": "naive",
+   "r": "forecast::naive()",
+   "returns": "SimpleForecast",
+   "kind": "own",
+   "cases": 0
+  },
+  {
+   "area": "Time series analysis (`rStats.js/timeseries`)",
+   "export": "ndiffs",
+   "r": "forecast::ndiffs()",
+   "returns": "number",
+   "kind": "vector",
+   "cases": 0
+  },
+  {
+   "area": "Time series analysis (`rStats.js/timeseries`)",
+   "export": "nextn",
+   "r": "nextn()",
+   "returns": "number",
+   "kind": "vector",
+   "cases": 0
+  },
+  {
+   "area": "Time series analysis (`rStats.js/timeseries`)",
+   "export": "nsdiffs",
+   "r": "forecast::nsdiffs()",
+   "returns": "number",
+   "kind": "vector",
+   "cases": 0
+  },
+  {
+   "area": "Time series analysis (`rStats.js/timeseries`)",
+   "export": "ocsbTest",
+   "r": "forecast::ocsb.test()",
+   "returns": "{...}",
+   "kind": "own",
+   "cases": 0
+  },
+  {
+   "area": "Time series analysis (`rStats.js/timeseries`)",
+   "export": "pacf",
+   "r": "stats::pacf()",
+   "returns": "AcfResult",
+   "kind": "own",
+   "cases": 0
+  },
+  {
+   "area": "Time series analysis (`rStats.js/timeseries`)",
+   "export": "poTest",
+   "r": "tseries::po.test()",
+   "returns": "TseriesTest",
+   "kind": "htest",
+   "cases": 0
+  },
+  {
+   "area": "Time series analysis (`rStats.js/timeseries`)",
+   "export": "ppTest",
+   "r": "tseries::pp.test()",
+   "returns": "TseriesTest",
+   "kind": "htest",
+   "cases": 0
+  },
+  {
+   "area": "Time series analysis (`rStats.js/timeseries`)",
+   "export": "predictAr",
+   "r": "predict()",
+   "returns": "{...}",
+   "kind": "own",
+   "cases": 0
+  },
+  {
+   "area": "Time series analysis (`rStats.js/timeseries`)",
+   "export": "predictArima",
+   "r": "predict.Arima()",
+   "returns": "PredictArimaResult",
+   "kind": "own",
+   "cases": 0
+  },
+  {
+   "area": "Time series analysis (`rStats.js/timeseries`)",
+   "export": "predictHoltWinters",
+   "r": "predict()",
+   "returns": "{...}",
+   "kind": "own",
+   "cases": 0
+  },
+  {
+   "area": "Time series analysis (`rStats.js/timeseries`)",
+   "export": "remainder",
+   "r": "forecast::remainder()",
+   "returns": "number[]",
+   "kind": "vector",
+   "cases": 0
+  },
+  {
+   "area": "Time series analysis (`rStats.js/timeseries`)",
+   "export": "runsTest",
+   "r": "tseries::runs.test()",
+   "returns": "TseriesTest",
+   "kind": "htest",
+   "cases": 1
+  },
+  {
+   "area": "Time series analysis (`rStats.js/timeseries`)",
+   "export": "rwf",
+   "r": "forecast::rwf()",
+   "returns": "SimpleForecast",
+   "kind": "own",
+   "cases": 0
+  },
+  {
+   "area": "Time series analysis (`rStats.js/timeseries`)",
+   "export": "seasadj",
+   "r": "forecast::seasadj()",
+   "returns": "number[]",
+   "kind": "vector",
+   "cases": 0
+  },
+  {
+   "area": "Time series analysis (`rStats.js/timeseries`)",
+   "export": "seasonalComponent",
+   "r": "forecast::seasonal()",
+   "returns": "number[]",
+   "kind": "vector",
+   "cases": 0
+  },
+  {
+   "area": "Time series analysis (`rStats.js/timeseries`)",
+   "export": "seasonaldummy",
+   "r": "forecast::seasonaldummy()",
+   "returns": "number[][]",
+   "kind": "vector",
+   "cases": 0
+  },
+  {
+   "area": "Time series analysis (`rStats.js/timeseries`)",
+   "export": "ses",
+   "r": "forecast::ses()",
+   "returns": "SimpleForecast",
+   "kind": "own",
+   "cases": 0
+  },
+  {
+   "area": "Time series analysis (`rStats.js/timeseries`)",
+   "export": "snaive",
+   "r": "forecast::snaive()",
+   "returns": "SimpleForecast",
+   "kind": "own",
+   "cases": 0
+  },
+  {
+   "area": "Time series analysis (`rStats.js/timeseries`)",
+   "export": "specAr",
+   "r": "spec.ar()",
+   "returns": "SpecArResult",
+   "kind": "own",
+   "cases": 0
+  },
+  {
+   "area": "Time series analysis (`rStats.js/timeseries`)",
+   "export": "specPgram",
+   "r": "spec.pgram()",
+   "returns": "SpecResult",
+   "kind": "own",
+   "cases": 0
+  },
+  {
+   "area": "Time series analysis (`rStats.js/timeseries`)",
+   "export": "specTaper",
+   "r": "spec.taper()",
+   "returns": "number[]",
+   "kind": "vector",
+   "cases": 0
+  },
+  {
+   "area": "Time series analysis (`rStats.js/timeseries`)",
+   "export": "spectrum",
+   "r": "spectrum()",
+   "returns": "SpecArResult | SpecResult",
+   "kind": "own",
+   "cases": 0
+  },
+  {
+   "area": "Time series analysis (`rStats.js/timeseries`)",
+   "export": "stl",
+   "r": "stl()",
+   "returns": "StlResult",
+   "kind": "own",
+   "cases": 0
+  },
+  {
+   "area": "Time series analysis (`rStats.js/timeseries`)",
+   "export": "stlf",
+   "r": "forecast::stlf()",
+   "returns": "SimpleForecast",
+   "kind": "own",
+   "cases": 0
+  },
+  {
+   "area": "Time series analysis (`rStats.js/timeseries`)",
+   "export": "stlm",
+   "r": "forecast::stlm()",
+   "returns": "StlmResult",
+   "kind": "own",
+   "cases": 0
+  },
+  {
+   "area": "Time series analysis (`rStats.js/timeseries`)",
+   "export": "structTS",
+   "r": "StructTS()",
+   "returns": "StructTSResult",
+   "kind": "model",
+   "cases": 0
+  },
+  {
+   "area": "Time series analysis (`rStats.js/timeseries`)",
+   "export": "supsmu",
+   "r": "supsmu()",
+   "returns": "{...}",
+   "kind": "own",
+   "cases": 0
+  },
+  {
+   "area": "Time series analysis (`rStats.js/timeseries`)",
+   "export": "terasvirtaTest",
+   "r": "tseries::terasvirta.test()",
+   "returns": "TseriesTest",
+   "kind": "htest",
+   "cases": 0
+  },
+  {
+   "area": "Time series analysis (`rStats.js/timeseries`)",
+   "export": "thetaf",
+   "r": "forecast::thetaf()",
+   "returns": "SimpleForecast",
+   "kind": "own",
+   "cases": 0
+  },
+  {
+   "area": "Time series analysis (`rStats.js/timeseries`)",
+   "export": "trendcycle",
+   "r": "forecast::trendcycle()",
+   "returns": "number[]",
+   "kind": "vector",
+   "cases": 0
+  },
+  {
+   "area": "Time series analysis (`rStats.js/timeseries`)",
+   "export": "tsclean",
+   "r": "forecast::tsclean()",
+   "returns": "number[]",
+   "kind": "vector",
+   "cases": 0
+  },
+  {
+   "area": "Time series analysis (`rStats.js/timeseries`)",
+   "export": "tsCV",
+   "r": "forecast::tsCV()",
+   "returns": "number[][]",
+   "kind": "vector",
+   "cases": 0
+  },
+  {
+   "area": "Time series analysis (`rStats.js/timeseries`)",
+   "export": "tsdiag",
+   "r": "tsdiag()",
+   "returns": "TsdiagResult",
+   "kind": "own",
+   "cases": 0
+  },
+  {
+   "area": "Time series analysis (`rStats.js/timeseries`)",
+   "export": "tsFilter",
+   "r": "filter()",
+   "returns": "number[]",
+   "kind": "vector",
+   "cases": 0
+  },
+  {
+   "area": "Time series analysis (`rStats.js/timeseries`)",
+   "export": "tslm",
+   "r": "forecast::tslm()",
+   "returns": "TslmResult",
+   "kind": "model",
+   "cases": 0
+  },
+  {
+   "area": "Time series analysis (`rStats.js/timeseries`)",
+   "export": "tsoutliers",
+   "r": "forecast::tsoutliers()",
+   "returns": "{...}",
+   "kind": "own",
+   "cases": 0
+  },
+  {
+   "area": "Time series analysis (`rStats.js/timeseries`)",
+   "export": "tsSmooth",
+   "r": "tsSmooth()",
+   "returns": "Record<string, number[]>",
+   "kind": "own",
+   "cases": 0
+  },
+  {
+   "area": "Time series analysis (`rStats.js/timeseries`)",
+   "export": "whiteTest",
+   "r": "tseries::white.test()",
+   "returns": "TseriesTest",
+   "kind": "htest",
+   "cases": 0
+  }
+ ]
+}
