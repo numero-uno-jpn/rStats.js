@@ -183,7 +183,40 @@ def arcsine_ref(kind, params, log, lower, logp, index):
     return A + W * mp.sin(mp.pi * P / 2) ** 2
 
 
+def triang_ref(kind, params, log, lower, logp, index):
+    a = params.get("a"); b = params.get("b"); c = params.get("c")
+    a = -1.0 if a is None else a
+    b = 1.0 if b is None else b
+    if c is None:
+        c = (a + b) / 2 if math.isfinite(a + b) else a / 2 + b / 2
+    if not (math.isfinite(a) and math.isfinite(b) and math.isfinite(c) and a < b and a <= c <= b):
+        return None
+    A, B, C = mp.mpf(a), mp.mpf(b), mp.mpf(c)
+    W = B - A
+    if kind in ("d", "p"):
+        x = points(a, b)[index]
+        if not (math.isfinite(x) and a < x < b):
+            return None
+        X = mp.mpf(x)
+        if kind == "d":
+            f = 2 * (X - A) / (W * (C - A)) if X < C else (2 / W if X == C else 2 * (B - X) / (W * (B - C)))
+            return mp.log(f) if log else f
+        P = (X - A) ** 2 / (W * (C - A)) if X <= C and C > A else 1 - (B - X) ** 2 / (W * (B - C))
+        v = P if lower else 1 - P
+        return mp.log(v) if logp else v
+    p = (LOGPS if logp else PS)[index]
+    if not math.isfinite(p):
+        return None
+    pr = mp.exp(mp.mpf(p)) if logp else mp.mpf(p)
+    if not (0 < pr < 1):
+        return None
+    P = pr if lower else 1 - pr
+    return A + mp.sqrt(P * W * (C - A)) if P <= (C - A) / W else B - mp.sqrt((1 - P) * W * (B - C))
+
+
 def reference(kind, fam, params, log, lower, logp, index):
+    if fam == "triang":
+        return triang_ref(kind, params, log, lower, logp, index)
     if fam == "arcsine":
         return arcsine_ref(kind, params, log, lower, logp, index)
     if fam == "pareto":
