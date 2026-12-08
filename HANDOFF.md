@@ -1,5 +1,31 @@
 # 引継ぎ: rStats.js (外部レビュー対応 2026-10-30〜11-04、1.0.0 への準備 11-04〜)
 
+## 1.38.0 (分類とクラスタリング) の実装と公開の準備 (2026-12-08、セッション 62〜63)
+
+作業ブランチ `dev/cluster-1.38` (手元だけ、HEAD 7776fa01)。設計とユーザーの決定は `briefs/cluster-1.38.ja.md`、実験の記録は
+`experiments/cluster138-log.md` (1〜8 節、probe 1〜20)。
+- 新しい関数 (`/multivariate`): `silhouette` (cluster)、`ckmeans` (Ckmeans.1d.dp、参照のイメージに足した)、`classIntervals`
+  (classInt の 14 の style すべて)、`naiveBayes`・`naiveBayesPredict` (e1071)。kmeans の修正: 異なる値が足りないエラーの前に
+  R と同じく初期値を引く。
+- 乱数: classIntervals の kmeans・bclust・fisher/jenks の標本は R と同じ乱数の状態を残す (次の runif まで照合)。bclust は
+  class::knn1 の同点の規則 (相対 1e-4、級を順に走査する貯水池抽出)、jitter の丸め、maxcluster (= base.centers) の上限を外から測った。
+- 外部の読み手 (ChatGPT) の答え 2 本 (Ckmeans の BIC、dpih・bclust・largeN) を R で確かめて使った。誤りは R の値で直した
+  (BIC 3.4.12 の重み、largeN の標本の大きさは切り上げで正しかった、dpih の truncate は記録の 6 節)。
+- 照合: `oracle/cluster138.R` (x86_64、197 件)、網羅の配列 `fuzz1351-multivariate-cluster` (708 件、すべて一致か既知)。違いは
+  D1389〜D1393 (Ckmeans の NA と等しい値の重み、e1071 の文字列の列の laplace、classInt の jenks の精度と fisher の範囲外の区切り)
+  と既存の D0305・D0684・D1200。報告は未送付 (送るかはユーザーが決める)。
+- 配線: 台帳、因子の表 (手で追加、naiveBayesPredict は edited)、fn-map、exempt (naiveBayes の names)、todo、R の索引 (英日)、
+  日本語の API 90 件と用語集、README・llms.txt、デモの例 4 つ (R の結果も)、CHANGELOG (1.38.0 - Unreleased)、ROADMAP、大きさの表、
+  版 1.38.0。差異の DB のタグ: `cluster` は普通の単語なので本文からは `cluster::` の形だけ (scripts/differences/tags.mjs)。
+- 試験: Mac の全体 (7776fa01、きれいな作業ツリー) 1047 ファイル・11185 件 緑、tsc 通る。Linux Node 22 で新しい試験 4 ファイル・
+  205 件 緑 (adddcbee)。
+
+### 次のセッション
+1. (ユーザーの承認) 公開: Issue、CHANGELOG の日付、main に作業ブランチのツリー (commit-tree)、push、CI、タグ v1.38.0、npm の承認、
+   公開後の確認 (npm → jsDelivr → Pages → デモ)。`archive/cluster-1.38` に push。
+2. その次: クリーンルーム前 (2026-10-24〜11-09) のコードの棚卸し (ユーザーの指示 2026-12-08。前提: クリーンルームは一度も
+   破っていない)。
+
 ## 1.37.1 を公開した (2026-12-08、セッション 62)
 
 - ユーザーの承認。Issue #588 (記録して閉じた)。main ed56d272 (作業ブランチのツリー、commit-tree)、CI 緑 (一度で)、タグ v1.37.1、
