@@ -285,7 +285,12 @@ export function kmeans(
     const k = Math.trunc(centersInput);
     if (k < 1 || k > n) throw new RangeError("centers must be between 1 and nrow(x)");
     const distinct = new Set(rows.map((r) => JSON.stringify(r))).size;
-    if (k > distinct) throw new RangeError("more cluster centers than distinct data points.");
+    if (k > distinct) {
+      // R draws the k starting rows before it finds them not distinct, so the error leaves the random stream k draws
+      // on (experiments/cluster138-probe15: what classInt's bclust relies on when it retries)
+      if (nstart === 1) sampleInt(n, { size: k });
+      throw new RangeError("more cluster centers than distinct data points.");
+    }
     // R's first start (kmeans_dup_start_seed_1..12, checked by the random state afterwards): k rows by
     // sample.int(nrow, k); when those rows are not distinct, one draw of k rows from the distinct rows (in order of
     // first appearance)

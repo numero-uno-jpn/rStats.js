@@ -1,0 +1,12 @@
+w                            n=40 distinct=38 total=2751 base=1193 extra=1558
+w seed 5                     n=40 distinct=38 total=2784 base=1238 extra=1546
+w k=2                        n=40 distinct=38 total=2751 base=1193 extra=1558
+w iter.base 5                n=40 distinct=38 total=1223 base=605 extra=618
+w iter.base 3                n=40 distinct=38 total=585 base=374 extra=211
+w base.centers 8             n=40 distinct=38 total=875 base=872 extra=3
+w base.centers 4             n=40 distinct=38 total=733 base=733 extra=0
+w80 no ties                  n=80 distinct=80 total=2878 base=1972 extra=906
+w80 bc 4                     n=80 distinct=80 total=1423 base=1423 extra=0
+w80 bc 4 ib 3                n=80 distinct=80 total=442 base=442 extra=0
+u60                          n=60 distinct=60 total=66 base=66 extra=0
+u60 ib 2                     n=60 distinct=60 total=134 base=134 extra=0

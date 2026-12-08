@@ -1,0 +1,22 @@
+dup: n 5000 distinct 1843 
+dup fisher n=4 brks=0,49.650000000000006,99.75,149.75,199.90000000000001 | next runif 0.27724979422055185
+many: n 3500 distinct 3492 
+   warning: N is large, and some styles will run very slowly; sampling imposed 
+many fisher samp_prop 0.1 brks=2.1600000000000001,2566.085,5162.8249999999998,7825.7950000000001,9995.3600000000006 | next runif 0.82611462194472551
+   warning: N is large, and some styles will run very slowly; sampling imposed 
+many fisher samp_prop 0.0995 brks=2.1600000000000001,2566.085,5162.8249999999998,7825.7950000000001,9995.3600000000006 | next runif 0.99520411808043718
+   warning: N is large, and some styles will run very slowly; sampling imposed 
+many fisher samp_prop 0.10005 brks=2.1600000000000001,2566.085,5162.8249999999998,7825.7950000000001,9995.3600000000006 | next runif 0.82611462194472551
+many fisher largeN 3499 brks=2.1600000000000001,2402.5599999999999,4873.7399999999998,7399.0650000000005,9995.3600000000006 | next runif 0.27724979422055185
+many fisher largeN 3500 brks=2.1600000000000001,2402.5599999999999,4873.7399999999998,7399.0650000000005,9995.3600000000006 | next runif 0.27724979422055185
+   warning: n same as number of different finite values\neach different finite value is a separate class 
+few bclust n=3 brks=5,15,25,35 | next runif 0.26550866314209998
+   warning: n greater than number of different finite values\nn reset to number of different finite values 
+   warning: n same as number of different finite values\neach different finite value is a separate class 
+few bclust n=5 brks=5,15,25,35 | next runif 0.26550866314209998
+   warning: n same as number of different finite values\neach different finite value is a separate class 
+few kmeans n=3 brks=5,15,25,35 | next runif 0.26550866314209998
+few kmeans n=2 brks=10,25,30 | next runif 0.90820778999477625
+v6 kmeans n=2 brks=1,5.5,9 | next runif 0.57285336335189641
+v6 kmeans n=2 seed 5 brks=1,5.5,9 | next runif 0.10465012793429196
+v6 kmeans n=2 nstart 3 brks=1,5.5,9 | next runif 0.94467526860535145

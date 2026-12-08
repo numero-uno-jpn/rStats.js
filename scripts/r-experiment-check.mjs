@@ -67,7 +67,7 @@ const ALLOWED_PACKAGES = new Set([
   // cluster, classInt, e1071, KernSmooth and Ckmeans.1d.dp (the references of 1.38.0's classification and clustering:
   // silhouette, classIntervals with its styles, naiveBayes, ckmeans; in the oracle image): the owner's decision of
   // 2026-12-08. GPL and LGPL: their public functions are only called, their source is not read
-  "cluster", "classInt", "e1071", "KernSmooth", "Ckmeans.1d.dp",
+  "cluster", "classInt", "e1071", "KernSmooth", "Ckmeans.1d.dp", "class",
   // afex (the reference of the tests area's aovEz; in the oracle image, 1.5.1): 1.35.1 P3, the owner's decision of
   // 2026-12-05. Its public functions are only called
   "afex",

@@ -53,3 +53,55 @@ missing value or a level unseen in training leaves its predictor out; the poster
 L_i) (so threshold = 0 gives NaN where a log is -Inf); missing values in training are left out per predictor (the class
 counts keep every row); a number given for a factor is the index of its level, with e1071's warning; ties go to the
 first class.
+
+## 5. Probes 5, 6 and 16: classIntervals' deterministic styles, kmeans and the large inputs
+
+`cluster138-probe5.R` / `.txt` (107 cases, every style but kmeans, bclust and dpih, with each style's options) matched
+at once with these rules: missing values dropped with a warning; nobs the number of distinct values; one distinct value
+an error; n by Sturges' rule; for the styles that use n, n above nobs reset with a warning and n equal to nobs giving each
+value its own class (breaks at the midpoints, the ends half a gap out); sd from pretty() of the standardised values (or
+sd_m); equal, pretty, quantile (type passed on); maximum at the midpoints of the n - 1 largest gaps (ties all kept);
+headtails by repeated means of the head while it holds at most thr of the values; box at the quartiles and fences with
+infinite ends when nothing lies beyond; fisher and jenks the optimal partition (on ties the earlier classes shortest),
+fisher's breaks at midpoints between classes, jenks' at each class's largest value (closure "right"); hclust's groups cut
+at midpoints.
+
+`cluster138-probe6.R` / `.txt`: kmeans' breaks with set.seed matched rStats.js's kmeans (R's random starts) for three
+seeds and nstart 5. The fixedBreaks warning: when the breaks leave out values at either end (the first guess, "both ends
+beyond", was wrong: "covers min only" and "covers max only" warn, "covers both" does not).
+
+The large inputs (probes 6 and 16): fisher and jenks only; the condition compares the number of **distinct** values with
+largeN (5000 values with 1843 distinct: no sampling; 3500 with 3492: none at largeN 3499). The sample: indices from all
+the values, ceiling(samp_prop x distinct) of them, with min and max added. Two misses on the way: floor() first matched
+the breaks of probe 6 (one more point did not move them) but not the random state after (probe 16, +1 and +2 uniforms);
+indices from 1..distinct matched the random state's count by coincidence but not the breaks. ceiling matches both, as
+the outside reader said.
+
+## 6. dpih (probes 7 and 8, and the outside reader)
+
+Two guesses from Wand (1997) were about 10% off. The question went to the outside reader
+(`cluster138-dpih-bclust-question.md`): the scale min(sd, IQR / 1.349), the standardised data, the pilot bandwidths
+sqrt(2) (2 / (5n))^(1/7) for psi_4 and (sqrt(2 / pi) / (n psi_4))^(1/5) for psi_2, h = s (6 / (-n psi_2))^(1/3), linear
+binning on 401 points, kernel sums cut at 4 + r bandwidths. Checked: with KernSmooth's public bkfe on those bandwidths R
+gives dpih to the last digit, and our binned sums gave dpih(truncate = FALSE) to the last digit, but not the default.
+Probe 8 and the arithmetic then showed the rule of truncate = TRUE: the largest value sits exactly on the grid's last
+point and is left out, and bkfe divides by the count kept (11, not 12) while the bandwidths and h use n. With that,
+levels 0 to 3, scalest, gridsize, range.x and truncate all match (to an ulp or two: R sums by FFT). The general level L:
+psi_(2L+2) of the normal, then psi_2L ... psi_2 each with the pilot (-2 phi^(r)(0) / (psi_(r+2) n))^(1/(r+3)).
+classIntervals' breaks: seq(range.x[1], range.x[2], by = h); n is not used and not checked (no warnings).
+
+## 7. bclust (probes 9 to 15)
+
+The outside reader's description (bootstrap samples of n with replacement, kmeans with 20 centers each, up to 20 tries,
+the 200 centers' average-linkage tree cut into n groups, each value to its nearest center's group, breaks at the
+midpoints of neighbouring groups' ranges in order of the group centers, jitter of rtimes copies only after a failure)
+matched: all 200 centers in order, the clusters and the centers (probe 9). The random state after it did not: R used
+1558 more uniforms. Probe 10 measured the excess from outside (it grows with the number of centers, 0 with few), probe
+11 found it exactly in class::knn1(centers, data, each center its own class), and probes 12 to 14 its rule: with one
+nearest center no random number; with several within a relative 1e-4 of the least squared distance, the classes scanned
+in order, each equal to the best so far (votes, including 0 while the best is 0) takes a uniform u and wins when
+(number equal) x u < 1. With that, all of probe 9's bclust cases match, breaks and the random state after, but one: x30,
+where a bootstrap sample has fewer than 20 distinct values. Probe 15: R's kmeans draws the k starting rows before it
+stops for "more cluster centers than distinct data points" (k <= rows); rStats.js's kmeans now does the same (the error
+leaves the stream as R does). Then x30 matches too. jitter: a fifth of the least gap between distinct values (R's
+documentation), matched in the three jittered cases (and "bclust failed after jittering" for seed 2).
