@@ -16,7 +16,10 @@
 - ptriang の TSDoc の例は正しく丸めた 0.6666666666666666 に直した (ユーザー承認、90b20fab。訳は古くならない)。
 - CONTRIBUTING (英日) のクリーンルームの段落に棚卸しの 1 文。
 - 手元のブランチ dev/precleanroom-g3 (取り込み済み) は未削除 (消す前にユーザーに確認)。
-- **公開はまだ**: 次の版 (1.38.1?) で出す。デモのフォールバック (記憶 `rstats-demo-fallback`) と一緒にするか、ユーザーに聞く。
+- **1.38.1 の準備済み (ユーザーの決定「それで進めて」、2026-12-08)**: 棚卸し + デモのフォールバック (demo/app.js の
+  PREVIOUS、状態の行の注、ブラウザの試験 new404)。版の番号・CHANGELOG・D1394 (geometricMean)・サイズの表 (8e3e50ea)。
+  全体の試験 11,200・ブラウザ 1528/1528・Linux Node 22 (書き直した分野 31 ファイル) 緑。**次は main への squash → push →
+  CI → タグ → npm の承認 (ユーザー)**。公開のたびに demo/app.js の PREVIOUS も VERSION と一緒に上げる。
 
 ### /format: 完成、未公開 (作業ブランチ `dev/format`、作業ツリー `~/.claude/jobs/e76da9c2/tmp/wt-format`、main 94c27d4b から、最新 3d3bbaf4)
 - ユーザーの方針: R と同じ出力でなく「R の print と同じように手軽」、多言語。結果に目印は付けず形で見分ける。
