@@ -211,6 +211,7 @@
       "axes": ["na","ties","constant","single","smallN","scaleHuge","scaleTiny","pow2","offset","outlier","optionsCombined"],
       "axesEdited": true,
       "groups": [],
+      "groupsEdited": true,
       "forbidden": [{"levels":{"@single":"yes","@smallN":"yes"},"reason":"impossible input: one sample cannot be both single and smallN"},{"levels":{"@single":"yes","@ties":"yes"},"reason":"impossible input: one sample cannot be both single and ties"},{"levels":{"@single":"yes","@constant":"yes"},"reason":"impossible input: one sample cannot be both single and constant"},{"levels":{"@single":"yes","@outlier":"yes"},"reason":"impossible input: one sample cannot be both single and outlier"},{"levels":{"@constant":"yes","@ties":"yes"},"reason":"impossible input: one sample cannot be both constant and ties"},{"levels":{"@constant":"yes","@outlier":"yes"},"reason":"impossible input: one sample cannot be both constant and outlier"}],
       "factors": {
         "right": {"levels":[{"level":"default","absent":true},{"level":"true","eq":[true]},{"level":"false","eq":[false]}]},
@@ -311,6 +312,7 @@
       "axes": ["na","ties","constant","single","smallN","scaleHuge","scaleTiny","pow2","offset","outlier","optionsCombined"],
       "axesEdited": true,
       "groups": [],
+      "groupsEdited": true,
       "forbidden": [{"levels":{"@single":"yes","@smallN":"yes"},"reason":"impossible input: one sample cannot be both single and smallN"},{"levels":{"@single":"yes","@ties":"yes"},"reason":"impossible input: one sample cannot be both single and ties"},{"levels":{"@single":"yes","@constant":"yes"},"reason":"impossible input: one sample cannot be both single and constant"},{"levels":{"@single":"yes","@outlier":"yes"},"reason":"impossible input: one sample cannot be both single and outlier"},{"levels":{"@constant":"yes","@ties":"yes"},"reason":"impossible input: one sample cannot be both constant and ties"},{"levels":{"@constant":"yes","@outlier":"yes"},"reason":"impossible input: one sample cannot be both constant and outlier"}],
       "factors": {
         "breaks": {"levels":[{"level":"default","absent":true},{"level":"FD","eq":["FD"]},{"level":"Freedman-Diaconis","eq":["Freedman-Diaconis"]},{"level":"Scott","eq":["Scott"]},{"level":"Sturges","eq":["Sturges"]},{"level":"<0","range":[null,0],"rep":-1},{"level":"0","eq":[0],"rep":0},{"level":"(0,1)","range":[0,1],"rep":0.5},{"level":">=1","range":[1,null],"rep":2},{"level":"given","type":"any"}]},

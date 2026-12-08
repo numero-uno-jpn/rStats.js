@@ -228,7 +228,7 @@ function g2(): PrecleanroomCase[] {
 
 
 /** Vectors for the descriptive statistics: scales, signs, zeros, NaN, infinities, empty, length 1, ties, extremes */
-const VECS: readonly (readonly number[])[] = [
+export const VECS: readonly (readonly number[])[] = [
   [],
   [5],
   [-0],

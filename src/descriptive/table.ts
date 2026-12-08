@@ -4,6 +4,8 @@
 // over the range, ends widened by 1/1000 of the range, and a special case for a zero range. NaN stands for R's NA:
 // unique keeps one NaN; table counts it according to `useNA`; cut and findInterval return NaN for it. table's levels
 // are made as R's factor() makes them: numbers with the same 15-digit text are one level (src/internal/levels.ts).
+// The function bodies were rewritten in the clean-room rewrite of 2026-12 (experiments/precleanroom-log.md, G3)
+// from R's help, the published definitions, the tests and the outputs of the earlier code, without its bodies.
 
 import { numberLevels } from "../internal/levels.js";
 import { seqLength } from "../internal/seq.js";
@@ -53,24 +55,25 @@ export function tabulate(bin: Sample, nbins?: number): number[];
  * ```
  */
 export function tabulate(bin: Sample, options: TabulateOptions): number[];
-export function tabulate(bin: Sample, ...args: unknown[]): number[] {
-  checkOptions(optionsIn(args), TABULATE_KEYS, "tabulate"); // generated: option-keys.mjs
-  const { nbins } = optionalArgs<TabulateOptions>(["nbins"], args);
-  // as R's as.integer: truncated, and NA (here NaN) when infinite or outside the integer range, so such a value is
-  // not counted and does not set the default nbins (Infinity was an array of infinite length, 3e9 ran out of memory,
-  // #225)
-  const b = Array.from(bin, (v) => {
-    const t = Math.trunc(v);
-    return t >= -2147483647 && t <= 2147483647 ? t : NaN;
-  });
-  if (nbins !== undefined) {
-    if (Number.isNaN(nbins)) throw new RangeError("missing value where TRUE/FALSE needed");
-    if (Math.trunc(nbins) < 0) throw new RangeError("invalid 'nbin' argument");
-    if (Math.trunc(nbins) >= 2 ** 31) throw new RangeError("attempt to make a table with >= 2^31 elements");
+export function tabulate(bin: Sample, ...args: unknown[]): number[]
+ {
+   checkOptions(optionsIn(args), TABULATE_KEYS, "tabulate"); // generated: option-keys.mjs
+  const { nbins: given } = optionalArgs<TabulateOptions>(["nbins"], args);
+  // R's integers: truncated towards 0; NaN, infinite values and values beyond the integer range are missing
+  const bins = Array.from(bin, (v) => (Number.isFinite(v) && Math.abs(Math.trunc(v)) < 2 ** 31 ? Math.trunc(v) : NaN));
+  let nbins: number;
+  if (given === undefined) {
+    nbins = 1;
+    for (const b of bins) if (b > nbins) nbins = b;
+  } else {
+    if (Number.isNaN(given)) throw new RangeError("missing value where TRUE/FALSE needed");
+    // (truncated towards 0 first, as R's as.integer: -0.5 is 0 bins)
+    if (Math.trunc(given) < 0) throw new RangeError("invalid 'nbin' argument");
+    if (given >= 2 ** 31) throw new RangeError("attempt to make a table with >= 2^31 elements");
+    nbins = Math.trunc(given) + 0;
   }
-  const nb = nbins === undefined ? Math.max(1, maxOf(b.filter((v) => !Number.isNaN(v)))) : Math.trunc(nbins);
-  const out = new Array<number>(Math.max(0, nb)).fill(0);
-  for (const v of b) if (v >= 1 && v <= nb) out[v - 1]!++;
+  const out = new Array<number>(nbins).fill(0);
+  for (const b of bins) if (b >= 1 && b <= nbins) out[b - 1]!++;
   return out;
 }
 
@@ -107,22 +110,21 @@ export function table(
 } {
   checkOptions(options, TABLE_KEYS, "table"); // generated: option-keys.mjs
   const useNA = options.useNA ?? "no";
-  // (as R's match.arg; any other value was taken as "no", silently dropping the count of missing values; issue #18)
   if (useNA !== "no" && useNA !== "ifany" && useNA !== "always") throw new RangeError("'arg' should be one of “no”, “ifany”, “always”");
-  const xs = numberLevels(Array.from(x));
-  const map = new Map<number, number>();
-  let nas = 0;
-  for (const v of xs) {
-    if (Number.isNaN(v)) nas++;
-    else map.set(v, (map.get(v) ?? 0) + 1);
+  const levels = numberLevels(Array.from(x));
+  const counts = new Map<number, number>();
+  let missing = 0;
+  for (const v of levels) {
+    if (Number.isNaN(v)) missing++;
+    else counts.set(v, (counts.get(v) ?? 0) + 1);
   }
-  const values = Array.from(map.keys()).sort((a, b) => a - b);
-  const counts = values.map((v) => map.get(v)!);
-  if (useNA === "always" || (useNA === "ifany" && nas > 0)) {
-    values.push(NaN);
-    counts.push(nas);
+  const values = [...counts.keys()].sort((a, b) => a - b);
+  const out = { values, counts: values.map((v) => counts.get(v)!) };
+  if (useNA === "always" || (useNA === "ifany" && missing > 0)) {
+    out.values.push(NaN);
+    out.counts.push(missing);
   }
-  return { values, counts };
+  return out;
 }
 
 /**
@@ -135,15 +137,16 @@ export function table(
  *
  * @category Descriptive statistics
  */
-export function unique(x: Sample): number[] {
+export function unique(x: Sample): number[]
+ {
   const seen = new Set<number>();
   const out: number[] = [];
-  for (const v of Array.from(x)) {
-    const k = v === 0 ? 0 : v; // -0 and 0 are the same value
-    if (!seen.has(k)) {
-      seen.add(k);
-      out.push(v);
-    }
+  for (let i = 0; i < x.length; i++) {
+    const v = x[i]!;
+    // a Set compares as R does here: -0 equals 0, NaN equals NaN; the first of each is kept as written
+    if (seen.has(v)) continue;
+    seen.add(v);
+    out.push(v);
   }
   return out;
 }
@@ -175,60 +178,69 @@ export interface CutOptions {
  *
  * @category Descriptive statistics
  */
-export function cut(x: Sample, breaks: number | readonly number[], options: CutOptions = {}): number[] {
-  checkOptions(options, CUT_KEYS, "cut"); // generated: option-keys.mjs
+export function cut(x: Sample, breaks: number | readonly number[], options: CutOptions = {}): number[]
+ {
+   checkOptions(options, CUT_KEYS, "cut"); // generated: option-keys.mjs
   const right = options.right ?? true;
   const includeLowest = options.includeLowest ?? false;
   const xs = Array.from(x);
   let br: number[];
-  if (typeof breaks === "number" || breaks.length === 1) {
-    const k = typeof breaks === "number" ? breaks : breaks[0]!;
-    if (!(k >= 2)) throw new RangeError("invalid number of intervals");
-    const nb = Math.trunc(k + 1);
-    const present = xs.filter((v) => !Number.isNaN(v));
-    const lo = minOf(present);
-    const hi = maxOf(present);
-    // R's errors for a range that is not finite: the same infinity everywhere fails before the checks of the ends
-    if (present.length > 0 && lo === hi && !Number.isFinite(lo)) throw new RangeError("missing value where TRUE/FALSE needed");
-    if (present.length === 0 || lo === -Infinity) throw new RangeError("'from' must be a finite number");
-    if (hi === Infinity) throw new RangeError("'to' must be a finite number");
-    let dx = hi - lo;
+  if (typeof breaks === "number") {
+    if (Number.isNaN(breaks) || breaks < 2) throw new RangeError("invalid number of intervals");
+    const nb = Math.trunc(breaks + 1);
+    let lo = Infinity;
+    let hi = -Infinity;
+    for (const v of xs) {
+      if (Number.isNaN(v)) continue;
+      if (v < lo) lo = v;
+      if (v > hi) hi = v;
+    }
+    const dx = hi - lo;
+    if (Number.isNaN(dx)) throw new RangeError("missing value where TRUE/FALSE needed");
     if (dx === 0) {
-      dx = lo !== 0 ? Math.abs(lo) : 1;
-      br = seqLength(lo - dx / 1000, hi + dx / 1000, nb);
+      // a constant: equal intervals of total width 2 |x| / 1000 (2 / 1000 around 0), centred on it
+      const d = lo !== 0 ? Math.abs(lo) : 1;
+      br = seqChecked(lo - d / 1000, hi + d / 1000, nb);
     } else {
-      br = seqLength(lo, hi, nb);
+      br = seqChecked(lo, hi, nb);
       br[0] = lo - dx / 1000;
       br[nb - 1] = hi + dx / 1000;
     }
   } else {
     br = breaks.filter((v) => !Number.isNaN(v)).sort((a, b) => a - b);
-    // no interval to code: the error of one break (R gives NA codes for none, or one left after dropping NaN; #227)
     if (br.length < 2) throw new RangeError("invalid number of intervals");
   }
-  if (new Set(br).size < br.length) throw new RangeError("'breaks' are not unique");
+  for (let i = 1; i < br.length; i++) if (br[i] === br[i - 1]) throw new RangeError("'breaks' are not unique");
   return binCode(xs, br, right, includeLowest);
 }
 
+/** seq(from, to, length.out = n) with R's checks of the ends */
+function seqChecked(from: number, to: number, n: number): number[] {
+  if (!Number.isFinite(from)) throw new RangeError("'from' must be a finite number");
+  if (!Number.isFinite(to)) throw new RangeError("'to' must be a finite number");
+  return seqLength(from, to, n);
+}
+
 /** Interval codes as R's .bincode */
-function binCode(xs: readonly number[], br: readonly number[], right: boolean, includeLowest: boolean): number[] {
+function binCode(xs: readonly number[], br: readonly number[], right: boolean, includeLowest: boolean): number[]
+ {
   const nb = br.length;
+  const lo = br[0]!;
+  const hi = br[nb - 1]!;
   return xs.map((v) => {
     if (Number.isNaN(v)) return NaN;
-    // first index i with br[i] >= v (right) or br[i] > v (left)
-    let lo = 0;
-    let hi = nb;
-    while (lo < hi) {
-      const mid = Math.floor((lo + hi) / 2); // not >> 1, which wraps beyond 2^31 breaks (issue #340)
-      if (right ? br[mid]! < v : br[mid]! <= v) lo = mid + 1;
-      else hi = mid;
+    if (v < lo || v > hi) return NaN;
+    if (v === lo && !(right ? includeLowest : true)) return NaN;
+    if (v === hi && !(right ? true : includeLowest)) return NaN;
+    // bisection for the interval (br[k], br[k + 1]] (right) or [br[k], br[k + 1]) (left)
+    let a = 0;
+    let b = nb - 1;
+    while (b - a > 1) {
+      const m = Math.floor((a + b) / 2);
+      if (v > br[m]! || (!right && v === br[m]!)) a = m;
+      else b = m;
     }
-    let code = lo; // v in (br[code - 1], br[code]] (right) or [br[code - 1], br[code]) (left)
-    if (includeLowest) {
-      if (right && v === br[0]) code = 1;
-      if (!right && v === br[nb - 1]) code = nb - 1;
-    }
-    return code >= 1 && code <= nb - 1 ? code : NaN;
+    return a + 1;
   });
 }
 
@@ -257,28 +269,36 @@ export interface FindIntervalOptions {
  *
  * @category Descriptive statistics
  */
-export function findInterval(x: Sample, vec: readonly number[], options: FindIntervalOptions = {}): number[] {
-  checkOptions(options, FIND_INTERVAL_KEYS, "findInterval"); // generated: option-keys.mjs
+export function findInterval(x: Sample, vec: readonly number[], options: FindIntervalOptions = {}): number[]
+ {
+   checkOptions(options, FIND_INTERVAL_KEYS, "findInterval"); // generated: option-keys.mjs
   const n = vec.length;
-  for (let i = 1; i < n; i++) {
-    if (!(vec[i]! >= vec[i - 1]!)) throw new RangeError("'vec' must be sorted non-decreasingly and not contain NAs");
-  }
-  if (vec.some(Number.isNaN)) throw new RangeError("'vec' must be sorted non-decreasingly and not contain NAs");
-  const { rightmostClosed = false, allInside = false, leftOpen = false } = options;
-  return Array.from(x).map((v) => {
-    if (Number.isNaN(v)) return NaN;
-    if (n === 0) return 0;
-    // The two ends are separate rules, as in R (with n = 1 the second can give 0 and the first 1)
-    if (leftOpen ? v <= vec[0]! : v < vec[0]!) return allInside || (rightmostClosed && leftOpen && v === vec[0]) ? 1 : 0;
-    if (leftOpen ? v > vec[n - 1]! : v >= vec[n - 1]!) return allInside || (rightmostClosed && !leftOpen && v === vec[n - 1]) ? n - 1 : n;
-    // count of vec <= v (or < v when left-open)
-    let lo = 0;
-    let hi = n;
-    while (lo < hi) {
-      const mid = Math.floor((lo + hi) / 2); // not >> 1 (issue #340)
-      if (leftOpen ? vec[mid]! < v : vec[mid]! <= v) lo = mid + 1;
-      else hi = mid;
+  for (let i = 0; i < n; i++) {
+    if (Number.isNaN(vec[i]!) || (i > 0 && vec[i]! < vec[i - 1]!)) {
+      throw new RangeError("'vec' must be sorted non-decreasingly and not contain NAs");
     }
-    return lo;
+  }
+  const { rightmostClosed = false, allInside = false, leftOpen = false } = options;
+  return Array.from(x, (v) => {
+    if (Number.isNaN(v)) return NaN;
+    // the number of points at or below v (below v when leftOpen), by bisection
+    let a = 0;
+    let b = n;
+    while (a < b) {
+      const m = Math.floor((a + b) / 2);
+      if (leftOpen ? vec[m]! < v : vec[m]! <= v) a = m + 1;
+      else b = m;
+    }
+    let i = a;
+    // allInside maps 0 to 1 and N to N - 1 (which covers the closed end of rightmostClosed)
+    if (allInside && n > 0) {
+      if (i === 0) i = 1;
+      else if (i === n) i = n - 1;
+    } else if (rightmostClosed && n > 0) {
+      if (!leftOpen && i === n && v === vec[n - 1]) i = n - 1;
+      if (leftOpen && i === 0 && v === vec[0]) i = 1;
+    }
+    return i;
   });
 }
+
