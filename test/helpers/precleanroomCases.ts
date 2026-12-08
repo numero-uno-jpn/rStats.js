@@ -8,6 +8,15 @@
 // Written for rStats.js.
 import { bits } from "./summaryBitsInputs.js";
 import { distSummary, type DistName } from "../../src/distributions/summary.js";
+import { dkumar, pkumar, qkumar } from "../../src/distributions/kumaraswamy.js";
+import { dinvgamma, pinvgamma, qinvgamma } from "../../src/distributions/invgamma.js";
+import { dlaplace, plaplace, qlaplace } from "../../src/distributions/laplace.js";
+import { dtriang, ptriang, qtriang } from "../../src/distributions/triangular.js";
+import { dpareto, ppareto, qpareto } from "../../src/distributions/pareto.js";
+import { darcsine, parcsine, qarcsine } from "../../src/distributions/arcsine.js";
+import { rarcsine, rinvgamma, rkumar, rlaplace, rpareto, rtriang } from "../../src/random/extra.js";
+import { runif } from "../../src/random/continuous.js";
+import { setSeed } from "../../src/random/rng.js";
 
 /** A result as a JSON value with the bits of every number (so that -0, NaN and the last bit count) */
 export function serial(v: unknown): unknown {
@@ -100,7 +109,117 @@ function g1(): PrecleanroomCase[] {
   return out;
 }
 
+const key = (o: object): string => JSON.stringify(o, (_, v) => (typeof v === "number" && !Number.isFinite(v) ? String(v) : v));
+
+/** Points of x: fixed ones and fractions of the support [lo, hi] where it is finite */
+function points(lo: number, hi: number): number[] {
+  const fixed = [-Infinity, -1e308, -3, -1, -0.5, 0, 5e-324, 1e-300, 0.1, 0.25, 0.5, 0.75, 0.9, 1 - 2 ** -53, 1, 1.5, 3, 1e308, Infinity, NaN];
+  const inner = Number.isFinite(lo) && Number.isFinite(hi) && lo < hi ? [0, 1e-12, 1e-3, 0.3, 0.5, 0.7, 1 - 1e-3, 1 - 1e-12, 1].map((t) => lo + (hi - lo) * t) : [];
+  return [...fixed, ...inner];
+}
+
+const PS = [0, 5e-324, 1e-300, 1e-10, 0.1, 0.5, 0.9, 1 - 1e-10, 1 - 2 ** -53, 1, -0.1, 1.1, NaN];
+const LOGPS = [-Infinity, -745, -700, -23, -2.3, -0.69, -0.105, -1e-10, -1e-300, 0, 0.1, NaN];
+
+/** d (and log), p (four tails) and q (four tails) of a distribution at the points of its support */
+function dpq(
+  group: string,
+  name: string,
+  params: Record<string, number | undefined>,
+  lo: number,
+  hi: number,
+  d: (x: number[], o: object) => unknown,
+  p: (x: number[], o: object) => unknown,
+  q: (x: number[], o: object) => unknown,
+): PrecleanroomCase[] {
+  const x = points(lo, hi);
+  const k = `${name} ${key(params)}`;
+  const out: PrecleanroomCase[] = [
+    { group, name: `d${k}`, run: () => d(x, {}) },
+    { group, name: `d${k} log`, run: () => d(x, { log: true }) },
+  ];
+  for (const lowerTail of [true, false]) {
+    for (const logP of [false, true]) {
+      const t = ` lowerTail ${lowerTail} logP ${logP}`;
+      out.push({ group, name: `p${k}${t}`, run: () => p(x, { lowerTail, logP }) });
+      out.push({ group, name: `q${k}${t}`, run: () => q(logP ? LOGPS : PS, { lowerTail, logP }) });
+    }
+  }
+  return out;
+}
+
+/** G2: the distributions outside base R (extraDistr's names) and their random numbers */
+function g2(): PrecleanroomCase[] {
+  const G = "G2";
+  const out: PrecleanroomCase[] = [];
+  const SH = [0.3, 1, 2.5, 40, 1e-300, 1e300, 0, -1, Infinity, NaN];
+  for (const [a, b] of grid({ a: SH, b: SH }).map((o) => [o.a!, o.b!])) {
+    out.push(...dpq(G, "kumar", { a, b }, 0, 1, (x, o) => dkumar(x, a!, b!, o), (x, o) => pkumar(x, a!, b!, o), (x, o) => qkumar(x, a!, b!, o)));
+  }
+  for (const { alpha, beta } of grid({ alpha: SH, beta: [undefined, ...POSITIVE] })) {
+    const o = beta === undefined ? {} : { beta };
+    out.push(...dpq(G, "invgamma", { alpha, beta }, 0, Infinity, (x, t) => dinvgamma(x, alpha!, { ...o, ...t }), (x, t) => pinvgamma(x, alpha!, { ...o, ...t }), (x, t) => qinvgamma(x, alpha!, { ...o, ...t })));
+  }
+  for (const pr of grid({ mu: [undefined, ...LOCATION], sigma: [undefined, ...POSITIVE] })) {
+    const o = Object.fromEntries(Object.entries(pr).filter(([, v]) => v !== undefined));
+    const mu = pr.mu ?? 0;
+    out.push(...dpq(G, "laplace", pr, mu - 20, mu + 20, (x, t) => dlaplace(x, { ...o, ...t }), (x, t) => plaplace(x, { ...o, ...t }), (x, t) => qlaplace(x, { ...o, ...t })));
+  }
+  for (const pr of grid({ a: [undefined, -1e308, -2, 0, 1, NaN], b: [undefined, -1, 0, 2, 1e308, NaN], c: [undefined, -2, -0.5, 0, 0.5, 1, 2, NaN] })) {
+    const o = Object.fromEntries(Object.entries(pr).filter(([, v]) => v !== undefined));
+    out.push(...dpq(G, "triang", pr, pr.a ?? -1, pr.b ?? 1, (x, t) => dtriang(x, { ...o, ...t }), (x, t) => ptriang(x, { ...o, ...t }), (x, t) => qtriang(x, { ...o, ...t })));
+  }
+  for (const pr of grid({ a: [undefined, ...SH], b: [undefined, ...POSITIVE] })) {
+    const o = Object.fromEntries(Object.entries(pr).filter(([, v]) => v !== undefined));
+    const b = pr.b ?? 1;
+    out.push(...dpq(G, "pareto", pr, b, b * 100, (x, t) => dpareto(x, { ...o, ...t }), (x, t) => ppareto(x, { ...o, ...t }), (x, t) => qpareto(x, { ...o, ...t })));
+  }
+  for (const pr of grid({ a: [undefined, ...LOCATION], b: [undefined, ...LOCATION] })) {
+    const o = Object.fromEntries(Object.entries(pr).filter(([, v]) => v !== undefined));
+    out.push(...dpq(G, "arcsine", pr, pr.a ?? 0, pr.b ?? 1, (x, t) => darcsine(x, { ...o, ...t }), (x, t) => parcsine(x, { ...o, ...t }), (x, t) => qarcsine(x, { ...o, ...t })));
+  }
+  // random numbers: five draws and the next uniform (the stream after them), for three seeds
+  const draw = (f: () => unknown) => (): unknown => {
+    const r: unknown[] = [];
+    for (const seed of [1, 42, 2026]) {
+      setSeed(seed);
+      let v: unknown;
+      try {
+        v = f();
+      } catch (e) {
+        v = { $error: `${(e as Error).constructor?.name}: ${(e as Error).message}` };
+      }
+      r.push(v, runif(1));
+    }
+    return r;
+  };
+  for (const n of [0, 1, 5]) {
+    for (const [a, b] of grid({ a: SH, b: SH }).map((o) => [o.a!, o.b!])) out.push({ group: G, name: `rkumar ${n} ${key({ a, b })}`, run: draw(() => rkumar(n, a!, b!)) });
+    for (const { alpha, beta } of grid({ alpha: SH, beta: [undefined, ...POSITIVE] }))
+      out.push({ group: G, name: `rinvgamma ${n} ${key({ alpha, beta })}`, run: draw(() => rinvgamma(n, alpha!, beta === undefined ? {} : { beta })) });
+    for (const pr of grid({ mu: [undefined, ...LOCATION], sigma: [undefined, ...POSITIVE] })) {
+      const o = Object.fromEntries(Object.entries(pr).filter(([, v]) => v !== undefined));
+      out.push({ group: G, name: `rlaplace ${n} ${key(pr)}`, run: draw(() => rlaplace(n, o)) });
+    }
+    for (const pr of grid({ a: [undefined, -1e308, -2, 0, 1, NaN], b: [undefined, -1, 0, 2, 1e308, NaN], c: [undefined, -2, -0.5, 0, 0.5, 1, 2, NaN] })) {
+      const o = Object.fromEntries(Object.entries(pr).filter(([, v]) => v !== undefined));
+      out.push({ group: G, name: `rtriang ${n} ${key(pr)}`, run: draw(() => rtriang(n, o)) });
+    }
+    for (const pr of grid({ a: [undefined, ...SH], b: [undefined, ...POSITIVE] })) {
+      const o = Object.fromEntries(Object.entries(pr).filter(([, v]) => v !== undefined));
+      out.push({ group: G, name: `rpareto ${n} ${key(pr)}`, run: draw(() => rpareto(n, o)) });
+    }
+    for (const pr of grid({ a: [undefined, ...LOCATION], b: [undefined, ...LOCATION] })) {
+      const o = Object.fromEntries(Object.entries(pr).filter(([, v]) => v !== undefined));
+      out.push({ group: G, name: `rarcsine ${n} ${key(pr)}`, run: draw(() => rarcsine(n, o)) });
+    }
+  }
+  for (const n of [-1, 2.5, NaN, Infinity]) out.push({ group: G, name: `rkumar n ${n}`, run: draw(() => rkumar(n, 2, 3)) });
+  out.push({ group: G, name: "unknown key", run: () => outcome(() => dkumar(0.5, 2, 3, { foo: 1 } as object)) });
+  return out;
+}
+
 /** The cases of every group, in a fixed order */
 export function precleanroomCases(): PrecleanroomCase[] {
-  return [...g1()];
+  return [...g1(), ...g2()];
 }
