@@ -94,7 +94,39 @@ def quantile_error(x, target_lower, upper_fn, density_fn):
     return float(abs((F - target_lower) / f) / math.ulp(x))
 
 
+def laplace_ref(kind, params, log, lower, logp, index):
+    mu = params.get("mu")
+    sg = params.get("sigma")
+    mu = 0.0 if mu is None else mu
+    sg = 1.0 if sg is None else sg
+    if not (math.isfinite(mu) and math.isfinite(sg) and sg > 0):
+        return None
+    M, S = mp.mpf(mu), mp.mpf(sg)
+    if kind in ("d", "p"):
+        x = points(mu - 20, mu + 20)[index]
+        if not math.isfinite(x):
+            return None
+        z = (mp.mpf(x) - M) / S
+        if kind == "d":
+            f = mp.exp(-abs(z)) / (2 * S)
+            return mp.log(f) if log else f
+        small = mp.exp(-abs(z)) / 2
+        P = small if z < 0 else 1 - small
+        v = P if lower else 1 - P
+        return mp.log(v) if logp else v
+    p = (LOGPS if logp else PS)[index]
+    if not math.isfinite(p):
+        return None
+    pr = mp.exp(mp.mpf(p)) if logp else mp.mpf(p)
+    if not (0 < pr < 1):
+        return None
+    P = pr if lower else 1 - pr
+    return M + S * mp.log(2 * P) if P <= 0.5 else M - S * mp.log(2 * (1 - P))
+
+
 def reference(kind, fam, params, log, lower, logp, index):
+    if fam == "laplace":
+        return laplace_ref(kind, params, log, lower, logp, index)
     if fam == "invgamma":
         al, be = params.get("alpha"), params.get("beta")
         be = 1.0 if be is None else be
