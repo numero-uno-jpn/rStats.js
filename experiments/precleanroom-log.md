@@ -206,3 +206,29 @@
   (差異の DB への登録はまだ)。(12) fuzzCoverage: cut と hist の枝の組を手で保つ (groupsEdited)。
 - G3 を確定として記録し直した。
 - 確定の後の全体の試験: 11228 件 緑 (34 件は他の環境向けの skip)。
+
+## 10. G4: 線形代数 (ops・lu) (2026-12-08、独立の実装者)
+
+- 古い結果 6983 件 (7c3cb56f): matMul・add・subtract・multiply・divide・kronecker・cbind・rbind を 25 個の被演算子 (スカラー・
+  空・長さ 1〜6・NaN と ±Inf・溢れと打ち消し・非正規化数に近い値・1 x 1・行と列・不揃いな行・2 x 0) の全部の組で、t・diag
+  (nrow・ncol)、outer (5 つの演算と関数)、matrix (データの長さと次元と byrow)、seq (from・to・by・lengthOut の格子)、lu
+  (正方・長方・特異・0・小さな軸・Hilbert)、prcomp (中心・尺度・rank・tol)。警告は setWarningHandler で結果と一緒に記録した。
+- lu は LAPACK の dgetf2 (netlib、許諾の緩い) の列ごとの消去 (最初の最大の軸、1/軸 の掛け算、SFMIN より小さければ割り算、
+  階数 1 の更新) で、古いのとビットで同じ。prcomp も同じ (svdScaled で特異値の溢れを避け、中心化で溢れる時は 2^k で割って
+  から: review49)。
+- ops は誤りの順と文言を古い結果 (黒箱) から合わせた: matMul は形を最初の行から決め、形が合ってから不揃いな行の誤り (x が
+  行列の時は先に x)。要素ごとの演算は行の数 → x の不揃い → y の不揃い → 列の数。空のベクトルと行列は NaN の行列。cbind・rbind
+  は不揃いの検査が先、警告 "number of rows of result is not a multiple of vector length (arg k)" は最初の 1 つだけ、行列が
+  0 行 (0 列) の時は警告なし、空のベクトルだけの時は警告。diag は単一の数で恒等行列 (NaN か負は "invalid 'nrow' value (< 0)")、
+  空のベクトルに正の nrow は "'x' must have positive length"。kronecker は行ごと (不揃いな行もそのまま)。2 x 0 の行列と
+  ベクトルの積は 0 の列。seq の誤りの順 (from を省いた to の有限性が最初、del = 0 かつ to = 0 は by を見る前に [to])。
+- 古いのと違うまま残したもの (174 か所、どれも R の挙動に合わせた方): (1) cbind・rbind の行列の次元の誤りの引数番号
+  "(see arg 3)" → R と同じ "(see arg 2)" (146 か所。古いのは 1 つずれていた)。(2) outer の "^" で 1^Inf と 1^NaN を 1 に
+  (R の ^ の決まり。古いのは NaN、4 か所)。(3) seq の 2^31 を超える長さは R と同じ "'by' argument is much too small"
+  (古いのは JavaScript の "Invalid array length"、24 か所)。
+- 試験の後で直したもの (時系列): seq の by = ±Infinity (issue274: 向きが逆なら誤り、そうでなければ [from])、差が溢れる
+  from・to の by (issue70: 半分の座標で、2 倍して戻す)、lengthOut の (-1, 0) は 0 (issue98)、from・to・by と lengthOut 0 は
+  空 (fuzz1351-linalg-fns)、prcomp の 0 行・0 列は "a dimension is zero" (whiteTest の q = 0、R も誤り。古いのは TypeError)。
+- 道具: `scripts/precleanroom-mask.mjs` に `--no-regex` を足した (interp.ts の割り算を正規表現と読んで、linearAt から
+  ファイルの終わりまでを一つの宣言として隠していた。数だけを出す深さの表で原因を確かめた。本体は見ていない)。
+- 全体の試験 (確定の前): 11231 件のうち赤は precleanroomBits の G4 の 2 件だけ (上の 174 か所)。G4 を確定として記録し直した。
