@@ -6,6 +6,11 @@
 // - Welch is the default (scipy's default is equal variance)
 // - If the standard error is below 10 eps times the absolute mean, the data are treated as constant and an error is raised (as in R),
 //   and also if it is 0 (R lets through samples of zeros with NaN results; #314)
+//
+// Provenance (audit of 2026-12-08, briefs/precleanroom-audit.ja.md): first written in the preliminary repository
+// rStats.js-dev (2026-10-20 and 21) under its rule of not reading R's source; no ported code. Its lines from
+// 2026-10-24 to 11-09 are fixes from the external reviews and issues (docs/review-logs) and API documentation,
+// made from R's output and the reports, not from R's source.
 
 import { pt1, qt1 } from "../distributions/t.js";
 import { completePairs, dropNaN, ldexp, mean, pairedDifferences, satterthwaiteDfSe, scaleToUnit, variance } from "../internal/summary.js";

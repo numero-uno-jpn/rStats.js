@@ -17,6 +17,11 @@
 //   (LAPACK's dgeev only makes that component real; signs may differ from R)
 // - If a nonsymmetric matrix has all real eigenvalues, valuesIm and vectorsIm are omitted (R also returns real results)
 // - NaN or Inf is an error
+//
+// Provenance (audit of 2026-12-08, briefs/precleanroom-audit.ja.md): first written in the preliminary repository
+// rStats.js-dev (2026-10-20 and 21) under its rule of not reading R's source; no ported code. Its lines from
+// 2026-10-24 to 11-09 are fixes from the external reviews and issues (docs/review-logs) and API documentation,
+// made from R's output and the reports, not from R's source.
 
 import { ldexp } from "../internal/summary.js";
 import { gebak, gebal } from "./balance.js";

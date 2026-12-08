@@ -11,6 +11,11 @@
 //   from the stopping point on is zeroed (R 4.6: x[pivot, pivot] = t(R) R then holds for positive semi-definite x)
 // - pivot is 0-based to suit JS (R's pivot minus 1)
 // - chol2inv uses only the upper-left size x size upper triangle of x. A zero on the diagonal is an error
+//
+// Provenance (audit of 2026-12-08, briefs/precleanroom-audit.ja.md): first written in the preliminary repository
+// rStats.js-dev (2026-10-20 and 21) under its rule of not reading R's source; no ported code. Its lines from
+// 2026-10-24 to 11-09 are fixes from the external reviews and issues (docs/review-logs) and API documentation,
+// made from R's output and the reports, not from R's source.
 
 import { fromMat, newMat, requireSquare, toMat, toMatOrColumn, type Mat, type MatrixInput } from "./matrix.js";
 import { reportWarnings } from "../internal/warnings.js";

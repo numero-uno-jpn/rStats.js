@@ -1,5 +1,9 @@
 // Optional arguments that a function takes either by position (R's order) or in an options object: the object in
 // place of the first optional argument, or after the positional ones. A value given both ways is a RangeError.
+//
+// Provenance (audit of 2026-12-08, briefs/precleanroom-audit.ja.md): written for rStats.js, no ported code. Its
+// lines from 2026-10-24 to 11-09 are fixes from the external reviews and issues (docs/review-logs) and API
+// documentation, made from R's output and the reports, not from R's source.
 
 import { checkOptions } from "./checkOptions.js";
 

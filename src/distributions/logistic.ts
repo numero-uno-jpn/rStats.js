@@ -4,6 +4,11 @@
 //   f(x) = e / (scale (1 + e)^2), probability of the larger side 1 / (1 + e), of the smaller side e / (1 + e)
 // z is formed in double-double (the relative error of exp(-a) equals the absolute error of a).
 // Quantiles compute logit(p) = log(p / (1 - p)) in a cancellation-free form.
+//
+// Provenance (audit of 2026-12-08, briefs/precleanroom-audit.ja.md): first written in the preliminary repository
+// rStats.js-dev (2026-10-20 and 21) under its rule of not reading R's source; no ported code. Its lines from
+// 2026-10-24 to 11-09 are fixes from the external reviews and issues (docs/review-logs) and API documentation,
+// made from R's output and the reports, not from R's source.
 
 import { vectorize, type Vectorizable, type VectorResult } from "../internal/vectorize.js";
 import { quantileBoundaries, type DensityOptions, type TailOptions } from "../internal/dpq.js";

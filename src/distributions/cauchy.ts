@@ -4,6 +4,11 @@
 // P[X <= x] = 1/2 + atan(z)/π. For |z| > 1 the smaller tail is computed directly as atan(1/|z|)/π,
 // avoiding subtraction from 1/2 and overflow of z^2. Quantiles compute tan(π (p - 1/2)) as
 // -1/tan(π p) for p < 1/4 and -tan(π (1/2 - p)) for 1/4 <= p <= 1/2.
+//
+// Provenance (audit of 2026-12-08, briefs/precleanroom-audit.ja.md): first written in the preliminary repository
+// rStats.js-dev (2026-10-20 and 21) under its rule of not reading R's source; no ported code. Its lines from
+// 2026-10-24 to 11-09 are fixes from the external reviews and issues (docs/review-logs) and API documentation,
+// made from R's output and the reports, not from R's source.
 
 import { vectorize, type Vectorizable, type VectorResult } from "../internal/vectorize.js";
 import { type DensityOptions, type TailOptions } from "../internal/dpq.js";

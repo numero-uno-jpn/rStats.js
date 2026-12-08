@@ -6,6 +6,11 @@
 // - A vector right-hand side gives a vector of length k; a matrix gives a matrix with k rows
 // - Only the upper-left k x k triangle of r is used. Only the first k rows of the right-hand side are used
 // - A zero on the diagonal is an error (as in R, only when exactly 0)
+//
+// Provenance (audit of 2026-12-08, briefs/precleanroom-audit.ja.md): first written in the preliminary repository
+// rStats.js-dev (2026-10-20 and 21) under its rule of not reading R's source; no ported code. Its lines from
+// 2026-10-24 to 11-09 are fixes from the external reviews and issues (docs/review-logs) and API documentation,
+// made from R's output and the reports, not from R's source.
 
 import { checkDot, checkedDot } from "./dot.js";
 import { fromMat, isMatrixInput, newMat, toMat, toMatOrColumn, type Mat, type MatrixInput, type VectorOrMatrix } from "./matrix.js";

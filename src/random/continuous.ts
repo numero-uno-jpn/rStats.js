@@ -2,6 +2,11 @@
 //
 // Parameter handling (whether a uniform is consumed for NaN, 0 or Inf) follows observed R output
 // (verified by next in test/fixtures/random*.json).
+//
+// Provenance (audit of 2026-12-08, briefs/precleanroom-audit.ja.md): first written in the preliminary repository
+// rStats.js-dev (2026-10-20 and 21) under its rule of not reading R's source; no ported code. Its lines from
+// 2026-10-24 to 11-09 are fixes from the external reviews and issues (docs/review-logs) and API documentation,
+// made from R's output and the reports, not from R's source.
 
 import { expRand, normRand, unifRand } from "./rng.js";
 import { generate } from "./common.js";

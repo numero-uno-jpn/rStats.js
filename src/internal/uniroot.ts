@@ -1,6 +1,11 @@
 // Univariate root finding for internal callers (the confidence limits and estimates of fisherTest, wilcoxTest and
 // mantelhaenTest): a thin wrapper around the public uniroot's body unirootCore (src/numerics/integrate.ts, Brent's method with R's
 // conventions), returning just the root, and the root of an odds ratio on the log scale (logScaleRoot).
+//
+// Provenance (audit of 2026-12-08, briefs/precleanroom-audit.ja.md): first written in the preliminary repository
+// rStats.js-dev (2026-10-20 and 21) under its rule of not reading R's source; no ported code. Its lines from
+// 2026-10-24 to 11-09 are fixes from the external reviews and issues (docs/review-logs) and API documentation,
+// made from R's output and the reports, not from R's source.
 
 import { unirootCore as unirootFull } from "../numerics/integrate.js";
 

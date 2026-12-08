@@ -2,6 +2,10 @@
 // rStats.js: a row x of the model matrix gives an estimable prediction when it is orthogonal to the null space of the
 // fit's model matrix, whose basis follows from the pivoted QR decomposition: for each aliased column k (pivoted
 // position >= rank), the vector with 1 at k and -R11^-1 R12[, k] on the first rank pivoted positions.
+//
+// Provenance (audit of 2026-12-08, briefs/precleanroom-audit.ja.md): written for rStats.js, no ported code. Its
+// lines from 2026-10-24 to 11-09 are fixes from the external reviews and issues (docs/review-logs) and API
+// documentation, made from R's output and the reports, not from R's source.
 
 import { qr, type QR } from "../linalg/qr.js";
 import { scaleToUnit } from "../internal/summary.js";

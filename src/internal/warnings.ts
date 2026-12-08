@@ -8,6 +8,10 @@
 // that takes a fit or a table (anova, glmSummary, etaSquared) keeps the given object's warnings in its result but
 // passes only those it adds: `reported("anova", table, fit)`; the fit's were passed when it was fitted. Nothing runs
 // at the top level (package.json has sideEffects: false).
+//
+// Provenance (audit of 2026-12-08, briefs/precleanroom-audit.ja.md): written for rStats.js, no ported code. Its
+// lines from 2026-10-24 to 11-09 are fixes from the external reviews and issues (docs/review-logs) and API
+// documentation, made from R's output and the reports, not from R's source.
 
 /**
  * A function that receives R's warnings: the warning's text and the name of the function that gave it, once per

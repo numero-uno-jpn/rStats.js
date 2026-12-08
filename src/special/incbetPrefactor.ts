@@ -1,6 +1,10 @@
 // The factor x^a (1-x)^b / B(a, b) in front of the series, continued fractions and expansions of the incomplete beta
 // function (incbet.ts, incbetLargeA.ts) where Loader's binomial form (loader.ts), used elsewhere, loses digits: when one
 // shape is small, or one is huge and the other moderate. Derived from Γ(1 + s) = s Γ(s) and Stirling's series.
+//
+// Provenance (audit of 2026-12-08, briefs/precleanroom-audit.ja.md): written for rStats.js, no ported code. Its
+// lines from 2026-10-24 to 11-09 are fixes from the external reviews and issues (docs/review-logs) and API
+// documentation, made from R's output and the reports, not from R's source.
 
 import { ddAdd, ddLog, ddMulNum, ddNeg, ddSub, type DD } from "./dd.js";
 import { gamma, lgamma1p } from "./gamma.js";

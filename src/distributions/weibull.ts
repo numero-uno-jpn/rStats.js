@@ -5,6 +5,11 @@
 // t is formed in double-double (the relative error of exp(-t) equals the absolute error of t, and the rounding
 // of t^shape is amplified shape times). For infinite parameters the defining formula is evaluated as is, to match
 // R's output (where Inf and NaN appear).
+//
+// Provenance (audit of 2026-12-08, briefs/precleanroom-audit.ja.md): first written in the preliminary repository
+// rStats.js-dev (2026-10-20 and 21) under its rule of not reading R's source; no ported code. Its lines from
+// 2026-10-24 to 11-09 are fixes from the external reviews and issues (docs/review-logs) and API documentation,
+// made from R's output and the reports, not from R's source.
 
 import { vectorize, type Vectorizable, type VectorResult } from "../internal/vectorize.js";
 import { d0, dt0, quantileBoundaries, type DensityOptions, type TailOptions } from "../internal/dpq.js";

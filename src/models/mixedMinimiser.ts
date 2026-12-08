@@ -6,6 +6,10 @@
 // src/models/lmer.ts; this file only makes them independent of the criterion, so that glmer uses them as they are.
 //
 // Written for rStats.js (no ported code); moved from src/models/lmer.ts without changing lmer's computation.
+//
+// Provenance (audit of 2026-12-08, briefs/precleanroom-audit.ja.md): written for rStats.js, no ported code. Its
+// lines from 2026-10-24 to 11-09 are fixes from the external reviews and issues (docs/review-logs) and API
+// documentation, made from R's output and the reports, not from R's source.
 
 import { dot } from "../internal/denseHelpers.js";
 import { ldexp, norm2 } from "../internal/summary.js";
