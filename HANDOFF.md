@@ -1,5 +1,23 @@
 # 引継ぎ: rStats.js (外部レビュー対応 2026-10-30〜11-04、1.0.0 への準備 11-04〜)
 
+## クリーンルーム前のコードの棚卸しと書き直し (2026-12-08〜、セッション 64)
+
+作業ブランチ `dev/audit-precleanroom` (手元だけ)。計画 `~/.claude/plans/elegant-booping-wozniak.md`、記録 `experiments/precleanroom-log.md`
+(1〜7 節)、台帳 `briefs/precleanroom-audit.ja.md` (`node scripts/precleanroom-audit.mjs`、`--check` で ⑤ の残り)。
+- **ユーザーの決定 (2026-12-08)**: 期間 (10-24〜11-09) のコードは ①〜④ を機械の確認と記録で閉じる (済み、10cadf5f。④ の 49
+  ファイルに出所の注記)。⑤ = R のソースを読んで二者分離なしに書いたクラウドのセッション session_01SEuAxZnCvKsqSE7TDvmstX が残す
+  コード全体 (78 ファイル・9,130 行) を今のクリーンルームで書き直す (移植 8 ファイルは移植元と突き合わせ、独自の部分だけ)。
+  予備作業の repo (rStats.js-dev) と突き合わせ、期間の前の行は対象外と確定 (記録 4 節)。
+- **書き直しの手順 (記録 6 節)**: 古い本体は読まない (型・TSDoc・冒頭の散文・試験・差異の DB・R のヘルプだけ)。古いコードは黒箱:
+  `test/helpers/precleanroomCases.ts` のグループの格子で古い結果を `scripts/precleanroom-bits.mjs` で記録 → 書き直し →
+  `scripts/precleanroom-diff.ts` で差 → `scripts/mpmath/precleanroom_<g>.py` で高精度の参照値と比べて判定 → 新しい方が正確か
+  同等なら "settled" で記録し直す。古い値をビットで固定した試験は参照値に直し、古い値をコメントに残す。
+- **済み**: G1 distSummary (fd078fbe・66f80ceb、記録 7 節。閉じた式は double-double の仮数で正しく丸め、Weibull・Kumaraswamy は
+  対数の変数で積分。試験の固定値 17 か所を参照値に)。G2 の古い結果を記録 (ef7567c3、10392 件)。
+- **次**: 全体の試験 (別の作業ツリー) の結果を確認 → G2 (kumaraswamy・invgamma・laplace・triangular・pareto・arcsine・
+  random/extra) → G3〜G9 (計画のとおり)。Node は `eval "$(fnm env)"; fnm use 24` (PATH 先頭の node は v18 で tsc が動かない)。
+- 公開 (版・Issue・push) はまだ。終わってからユーザーに 1.38.1 (デモのフォールバックと一緒か) を聞く。
+
 ## 1.38.0 を公開した (2026-12-08、セッション 63)
 
 - ユーザーの承認。Issue #589 (記録して閉じた)。main d4db370d (作業ブランチのツリー、commit-tree)、CI 緑 (一度で)、タグ v1.38.0、
