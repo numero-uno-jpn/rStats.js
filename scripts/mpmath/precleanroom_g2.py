@@ -124,7 +124,38 @@ def laplace_ref(kind, params, log, lower, logp, index):
     return M + S * mp.log(2 * P) if P <= 0.5 else M - S * mp.log(2 * (1 - P))
 
 
+def pareto_ref(kind, params, log, lower, logp, index):
+    a = params.get("a")
+    b = params.get("b")
+    a = 1.0 if a is None else a
+    b = 1.0 if b is None else b
+    if not (math.isfinite(a) and math.isfinite(b) and a > 0 and b > 0):
+        return None
+    A, B = mp.mpf(a), mp.mpf(b)
+    if kind in ("d", "p"):
+        x = points(b, b * 100)[index]
+        if not (math.isfinite(x) and x > b):
+            return None
+        X = mp.mpf(x)
+        if kind == "d":
+            f = A / B * (B / X) ** (A + 1)
+            return mp.log(f) if log else f
+        Q = (B / X) ** A
+        v = 1 - Q if lower else Q
+        return mp.log(v) if logp else v
+    p = (LOGPS if logp else PS)[index]
+    if not math.isfinite(p):
+        return None
+    pr = mp.exp(mp.mpf(p)) if logp else mp.mpf(p)
+    if not (0 < pr < 1):
+        return None
+    Q = 1 - pr if lower else pr
+    return B * Q ** (-1 / A)
+
+
 def reference(kind, fam, params, log, lower, logp, index):
+    if fam == "pareto":
+        return pareto_ref(kind, params, log, lower, logp, index)
     if fam == "laplace":
         return laplace_ref(kind, params, log, lower, logp, index)
     if fam == "invgamma":
