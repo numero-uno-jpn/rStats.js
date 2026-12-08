@@ -64,6 +64,10 @@ const ALLOWED_PACKAGES = new Set([
   // foreign (GPL; in the oracle image, 0.8.92): only its write.dta, to write the old Stata formats 108 and 110 that haven
   // reads back (1.37.0, readDta; the owner's go-ahead of 2026-12-08 to work on as recommended). Called, never read
   "foreign",
+  // cluster, classInt, e1071, KernSmooth and Ckmeans.1d.dp (the references of 1.38.0's classification and clustering:
+  // silhouette, classIntervals with its styles, naiveBayes, ckmeans; in the oracle image): the owner's decision of
+  // 2026-12-08. GPL and LGPL: their public functions are only called, their source is not read
+  "cluster", "classInt", "e1071", "KernSmooth", "Ckmeans.1d.dp",
   // afex (the reference of the tests area's aovEz; in the oracle image, 1.5.1): 1.35.1 P3, the owner's decision of
   // 2026-12-05. Its public functions are only called
   "afex",
