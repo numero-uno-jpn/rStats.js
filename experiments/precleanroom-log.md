@@ -116,3 +116,14 @@
   log(-ly) = log a + log(-log x)。最後に、参照値のある 1081 か所の違いのうち 1071 が正しく丸めた値、9 が 1 ulp 以内か古いより
   悪くない、1 が 4 ulp 以内。Kumaraswamy の既存の試験 872 件 緑。G1 の kumar の中央値 37 か所が 1 ulp 以内で変わった
   (新しい qkumar から) → G1 を記録し直した (5b1e272e)。
+- **dinvgamma・pinvgamma・qinvgamma** (ed45335a): z = beta / x のガンマ分布で。外れ: (1) exp(log f) の密度は |log f| 倍の誤差
+  (1000 ulp) → 密度はガンマの密度との積、log は倍精度二重。(2) z が非正規化数以下で NaN や 0 → z を位取りの数に、小さな z の
+  近似 (P[Z < z] = z^alpha / Gamma(alpha + 1))。(3) z の低い部分の補正を log1p で入れ、補正が 1 を超えて NaN → 対数で足す。
+  (4) alpha = 1e300 で z の低い部分が密度を桁で変える → log1p(dz/z) を正確に、(alpha - z) r - alpha (r - log1p r) の形で。
+  (5) 密度の log が数百の項の差になる所 (既存の試験 extremeParameters、2e-15) → Loader の形 (stirlerr と bd0 を倍精度二重)。
+  alpha < 1 は Stirling の形が log alpha の大きさの項を引くので lgamma1p で。(6) alpha > 1e15 の裾 (既存の試験 check1351 の
+  P3a): z の低い部分が裾を何十標準偏差も動かす → Temme の一様漸近展開 (Phi(-t) + phi(t) C0 / sqrt(alpha)) で、t^2/2 を
+  倍精度二重、Mills の比を連分数で。(7) z が alpha よりずっと小さいと v が -1 に丸まり log1p(v) が -Infinity → 商の log、
+  商が範囲の外なら log の差。最後に参照値のある 426 か所のうち 374 が正しく丸めた値、44 が 1 ulp 以内か古いより悪くない、
+  1 が 4 ulp 以内。mpmath が計算できない 7 か所 (alpha = 1e300 の裾の log) は古いのが -Infinity、新しいのが有限の値で、
+  alpha (log alpha - 1 - log z) と手で合う。既存の試験 875 件 緑。
