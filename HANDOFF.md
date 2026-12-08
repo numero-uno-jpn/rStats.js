@@ -1,5 +1,18 @@
 # 引継ぎ: rStats.js (外部レビュー対応 2026-10-30〜11-04、1.0.0 への準備 11-04〜)
 
+## 1.39.0 (/format) の公開 (2026-12-09、セッション 65)
+
+- ユーザーの確認 (2026-12-09): R と同じ文字列ではない今の方針 (R の print と同じくらい手軽、多言語) のまま 1.39.0 で出す。
+- dev/format を 1.38.1 の main (9cbd3b63) に rebase。衝突は demo/app.js (1.38.1 のフォールバックの形を採り、areaUrls・
+  取り込み・libUrls に format を足した。[実行] の import 行も format の関数を dist/format.js から読むように) と CHANGELOG だけ。
+- 版上げ 7a646fc3: VERSION 1.39.0・PREVIOUS 1.38.1、package・lock、README と CDN の行、サイズの表に /format の行
+  (75.1 KB、gzip 25.0 KB。scripts/size-tables.mjs の対応にも追加)、README (英日) と api-reference (英日) の「入口に無い分野」の
+  列挙に /format、ROADMAP (英日) に 1.39.0、CHANGELOG 1.39.0 - 2026-12-09。
+- 試験: Mac の全体 (Node 24) 1051 ファイル・11922 件 緑、tsc 通る。ブラウザ 1528/1528。Linux Node 22 (Docker) で format・
+  formatAll・guide12・demo・categories の 1205 件中 1204 件 緑。赤の 1 件と docExamples は x86_64 のエミュレーションで esbuild が
+  "fatal error: fault" で止まる既知の環境要因 (TypeScript の例 6 つ)、CI に任せる。
+- **この shell の既定の node は v18 (/usr/local/bin)**。`export PATH=~/.local/share/fnm/node-versions/v24.19.0/installation/bin:$PATH`。
+
 ## クリーンルーム前のコードの棚卸し (完了) と /format (完成、未公開) (2026-12-08、セッション 64)
 
 ### 棚卸し: 完了 (作業ブランチ `dev/audit-precleanroom`、手元だけ、最新 4b28f69b)
@@ -15,11 +28,13 @@
   quantile と FD は書き直しで R から外れていたので、R の観測を仕様に直した (9b)。**教訓: 古いコードとだけでなく R そのものとも照合する。**
 - ptriang の TSDoc の例は正しく丸めた 0.6666666666666666 に直した (ユーザー承認、90b20fab。訳は古くならない)。
 - CONTRIBUTING (英日) のクリーンルームの段落に棚卸しの 1 文。
-- 手元のブランチ dev/precleanroom-g3 (取り込み済み) は未削除 (消す前にユーザーに確認)。
-- **1.38.1 の準備済み (ユーザーの決定「それで進めて」、2026-12-08)**: 棚卸し + デモのフォールバック (demo/app.js の
-  PREVIOUS、状態の行の注、ブラウザの試験 new404)。版の番号・CHANGELOG・D1394 (geometricMean)・サイズの表 (8e3e50ea)。
-  全体の試験 11,200・ブラウザ 1528/1528・Linux Node 22 (書き直した分野 31 ファイル) 緑。**次は main への squash → push →
-  CI → タグ → npm の承認 (ユーザー)**。公開のたびに demo/app.js の PREVIOUS も VERSION と一緒に上げる。
+- **1.38.1 を公開した (2026-12-09、ユーザーの承認)**: main 9cbd3b63 (作業ブランチのツリー、commit-tree)、CI 緑 (一度で)、
+  タグ v1.38.1、Release 成功、npm 承認済み (latest 1.38.1、stage id e775935a-0b55-4d36-b445-7d91fc3fa7a4)。公開後の確認:
+  jsDelivr 200 (rstats.js・multivariate.js・descriptive.js)、Pages の API (英日) v1.38.1、公開中のデモが v1.38.1 を読みエラーなし。
+  **承認前のデモはフォールバックで v1.38.0 を読み「v1.38.1 は npm で公開前」と表示した (エラーなし)。**
+  archive/precleanroom-1.38.1 (push 済み)、Issue #590 (記録して閉じた)。dev/precleanroom-g3 と作業ツリー wt-g3 はユーザーが
+  消した (2026-12-09)。
+  公開のたびに demo/app.js の PREVIOUS も VERSION と一緒に上げる。
 
 ### /format: 完成、未公開 (作業ブランチ `dev/format`、作業ツリー `~/.claude/jobs/e76da9c2/tmp/wt-format`、main 94c27d4b から、最新 3d3bbaf4)
 - ユーザーの方針: R と同じ出力でなく「R の print と同じように手軽」、多言語。結果に目印は付けず形で見分ける。
@@ -32,8 +47,10 @@
   main に合わせ直す。dev/print-htest (R と 1 行ずつ照合する以前の案) は使っていない。
 
 ### 次のセッション
-1. 棚卸しの版の公開 (版の番号とデモのフォールバックを一緒にするかをユーザーに聞く)。
-2. その次の版で /format を公開。
+- **/format を 1.39.0 として出す (ユーザーの決定 2026-12-09、新しいセッションで)**: dev/format を新しい main (9cbd3b63) に
+  合わせ直す (demo/app.js の読み込みは 1.38.1 でフォールバックの形に変わったので、format.js の読み込みを areaUrls に足す)、
+  版の番号 (VERSION 1.39.0・PREVIOUS 1.38.1)・CHANGELOG の Unreleased を 1.39.0 に・サイズの表、全体の試験・Linux・ブラウザ、
+  ユーザーの確認の後に公開。
 
 ## 1.38.0 を公開した (2026-12-08、セッション 63)
 
