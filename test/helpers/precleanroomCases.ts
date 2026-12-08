@@ -28,6 +28,11 @@ import { add, cbind, diag, divide, kronecker, matMul, matrix, multiply, outer, r
 import { lu, prcomp, type PrcompOptions } from "../../src/linalg/lu.js";
 import { setWarningHandler } from "../../src/internal/warnings.js";
 import type { Sample } from "../../src/htest/types.js";
+import { integrate, optimize, uniroot, unirootCore, type UnirootOptions } from "../../src/numerics/integrate.js";
+import { grad, hessian, jacobian, type DerivOptions } from "../../src/numerics/deriv.js";
+import { ode, type OdeFunc } from "../../src/numerics/ode.js";
+import { erfcinv, erfinv, gammainc, perm } from "../../src/special/extra.js";
+import { approx, barylag, hermiteInterp, spline, splinefun, splinefunH } from "../../src/numerics/interp.js";
 
 /** A result as a JSON value with the bits of every number (so that -0, NaN and the last bit count) */
 export function serial(v: unknown): unknown {
@@ -544,7 +549,164 @@ function g4(): PrecleanroomCase[] {
   return out;
 }
 
+
+function g5(): PrecleanroomCase[] {
+  const G = "G5";
+  const out: PrecleanroomCase[] = [];
+  const add5 = (name: string, run: () => unknown) => out.push({ group: G, name, run: warned(run) });
+  // integrate: integrands with known behaviour, finite and infinite ranges, options and errors
+  const FN: [string, (x: number) => number][] = [
+    ["gauss", (x) => Math.exp((-x * x) / 2)],
+    ["poly", (x) => x * x - 3 * x + 1],
+    ["sqrt", (x) => Math.sqrt(Math.abs(x))],
+    ["inv", (x) => 1 / x],
+    ["invsqrt", (x) => 1 / Math.sqrt(Math.abs(x))],
+    ["osc", (x) => Math.sin(50 * x)],
+    ["cauchy", (x) => 1 / (1 + x * x)],
+    ["exp", (x) => Math.exp(-x)],
+    ["const", () => 2.5],
+    ["nan", (x) => (x > 0.5 ? NaN : 1)],
+    ["inf", (x) => (x === 0 ? Infinity : 1)],
+    ["tiny", (x) => 1e-300 * Math.exp(-x * x)],
+  ];
+  const LIM: [number, number][] = [[0, 1], [-1, 1], [1, 0], [0, 0], [-Infinity, Infinity], [0, Infinity], [-Infinity, 0], [Infinity, -Infinity], [Infinity, Infinity], [NaN, 1], [0, 1e10], [-1e300, 1e300]];
+  for (const [fn, f] of FN) {
+    for (const [a, b] of LIM) add5(`integrate ${fn} ${a} ${b}`, () => integrate(f, a, b));
+    for (const o of [{ subdivisions: 2 }, { subdivisions: 0 }, { relTol: 1e-12 }, { relTol: 1e-20, absTol: 0 }, { absTol: 1e-3 }, { stopOnError: false, subdivisions: 1 }, { stopOnError: false }, { subdivisions: 2.5 }]) {
+      add5(`integrate ${fn} 0 1 ${key(o)}`, () => integrate(f, 0, 1, o));
+      add5(`integrate ${fn} 0 Inf ${key(o)}`, () => integrate(f, 0, Infinity, o));
+    }
+  }
+  // optimize and uniroot
+  const OF: [string, (x: number) => number][] = [
+    ["quad", (x) => (x - 1 / 3) ** 2],
+    ["sin", (x) => Math.sin(x)],
+    ["abs", (x) => Math.abs(x - 0.7)],
+    ["flat", () => 1],
+    ["nan", (x) => (x > 0.5 ? NaN : x)],
+    ["inf", (x) => (x > 0.5 ? Infinity : -x)],
+    ["minf", (x) => (x < 0.2 ? -Infinity : x)],
+    ["cubic", (x) => x * x * x - 2 * x - 5],
+    ["lin", (x) => 2 * x - 1],
+    ["sq2", (x) => x * x - 2],
+    ["step", (x) => (x < 0.3 ? -1 : 1)],
+    ["root0", (x) => x],
+  ];
+  const RNG: [number, number][] = [[0, 1], [-3, 3], [1, 0], [0, 0], [-Infinity, 1], [0, NaN], [1, 2], [2, 3], [-1e300, 1e300]];
+  for (const [fn, f] of OF) {
+    for (const [a, b] of RNG) {
+      for (const o of [{}, { maximum: true }, { tol: 1e-10 }, { tol: 0 }, { tol: -1 }]) add5(`optimize ${fn} ${a} ${b} ${key(o)}`, () => optimize(f, a, b, o));
+      for (const o of [{}, { tol: 1e-12 }, { tol: 0 }, { maxiter: 3 }, { extendInt: "yes" }, { extendInt: "upX" }, { extendInt: "downX" }, { extendInt: "y" }, { extendInt: "u" }, { extendInt: "x" }, { extendInt: "yes", maxiter: 5 }, { fLower: -1, fUpper: 1 }, { fLower: NaN }, { fLower: 1, fUpper: 2 }]) {
+        add5(`uniroot ${fn} ${a} ${b} ${key(o)}`, () => uniroot(f, a, b, o as UnirootOptions));
+        add5(`unirootCore ${fn} ${a} ${b} ${key(o)}`, () => unirootCore(f, a, b, o as UnirootOptions));
+      }
+    }
+  }
+  // derivatives
+  const DF: [string, (x: number[]) => number][] = [
+    ["sq", (x) => x[0]! ** 2 + Math.sin(x[1]!)],
+    ["prod", (x) => x[0]! ** 2 * x[1]! ** 2],
+    ["exp", (x) => Math.exp(x[0]! * x[1]!)],
+    ["one", (x) => Math.log(x[0]!)],
+    ["abs", (x) => Math.abs(x[0]!) + x[1]! ** 3],
+    ["three", (x) => x[0]! * x[1]! * x[2]! + x[2]! ** 4],
+  ];
+  const DX: number[][] = [[1, 0], [2, 3], [1e-8, 5], [0, 0], [1e8, -2], [-1.5, 0.25], [0.5], [1, 2, 3], []];
+  for (const [fn, f] of DF) {
+    for (const x of DX) {
+      for (const o of [{}, { method: "simple" }, { r: 2 }, { r: 1 }, { d: 1e-2 }, { eps: 1e-6 }, { zeroTol: 0 }, { d: 0 }, { eps: 0 }, { r: 0 }, { r: 600 }, { method: "complex" }, { eps: NaN }, { zeroTol: 10 }]) {
+        add5(`grad ${fn} ${key(x)} ${key(o)}`, () => grad(f, x, o as DerivOptions));
+        add5(`hessian ${fn} ${key(x)} ${key(o)}`, () => hessian(f, x, o as DerivOptions));
+        add5(`jacobian ${fn} ${key(x)} ${key(o)}`, () => jacobian((y) => [f(y), 2 * f(y) + y.length, Math.cos(y[0] ?? 0)], x, o as DerivOptions));
+      }
+    }
+  }
+  add5("jacobian empty out", () => jacobian(() => [], [1, 2]));
+  // ode
+  const OD: [string, number[], OdeFunc, number[]][] = [
+    ["decay", [1], (t, y, p) => [-p[0]! * y[0]!], [0.7]],
+    ["osc", [1, 0], (t, y) => [y[1]!, -y[0]!], []],
+    ["time", [0], (t) => [Math.cos(t)], []],
+    ["lv", [10, 5], (t, y, p) => [p[0]! * y[0]! - p[1]! * y[0]! * y[1]!, -p[2]! * y[1]! + p[1]! * y[0]! * y[1]!], [1.1, 0.4, 0.4]],
+    ["bad", [1, 2], () => [1], []],
+    ["zero", [3], () => [0], []],
+  ];
+  const TIMES: number[][] = [[0, 0.5, 1], [0, 0.1, 0.3, 0.7, 2], [0], [], [1, 0], [0, 0, 1], [-1e308, 1e308], [0, NaN, 1], [0, Infinity]];
+  for (const [fn, y, f, p] of OD) {
+    for (const times of TIMES) {
+      for (const method of [undefined, "euler", "rk2", "rk4", "rk45"]) add5(`ode ${fn} ${key(times)} ${method}`, () => ode(y, times, f, p, U({ method })));
+    }
+  }
+  // gammainc, erfinv, erfcinv, perm
+  const GX = [0, 1e-300, 1e-10, 0.1, 0.5, 1, 2, 3, 10, 100, 170, 172, 200, 1000, 1e5, 1e10, 1e300, Infinity, -1, NaN];
+  for (const x of GX) for (const a of GX) add5(`gammainc ${x} ${a}`, () => gammainc(x, a));
+  for (const v of [-2, -1, -0.9999999, -0.5, -0.3, -1e-10, -1e-300, -0, 0, 1e-300, 1e-20, 1e-8, 0.1, 0.25, 0.4999999, 0.5, 0.75, 0.9, 0.999, 1 - 1e-10, 1 - 2 ** -53, 1, 1.5, 2, 2.5, NaN, 5e-324]) {
+    add5(`erfinv ${v}`, () => erfinv(v));
+    add5(`erfcinv ${v}`, () => erfcinv(v));
+  }
+  const PN = [0, 1, 2, 2.5, 5, 10, 20, 100, 170, 171, 1000, 1e6, 1e15, 1e300, Infinity, -1, NaN, 0.5, 1e-10];
+  for (const n of PN) for (const k of PN) add5(`perm ${n} ${k}`, () => perm(n, k));
+  for (const [n, k] of [[1e6, 2.5], [30, 2.5], [10, 9.999999], [3.5, 4.5], [3.5, 5], [2.5, 4], [1001, 1001], [2000, 1500], [50, 49.5]]) add5(`perm2 ${n} ${k}`, () => perm(n!, k!));
+  return out;
+}
+
+function g5interp(): PrecleanroomCase[] {
+  const G = "G5";
+  const out: PrecleanroomCase[] = [];
+  const add5 = (name: string, run: () => unknown) => out.push({ group: G, name, run: warned(run) });
+  const XY: [string, number[], number[]][] = [
+    ["sq", [1, 2, 3, 4], [1, 4, 9, 16]],
+    ["uns", [3, 1, 2, 5, 4], [9, 1, 4, 25, 16]],
+    ["ties", [1, 2, 2, 3, 4, 4, 4], [1, 5, 3, 4, 6, 2, 7]],
+    ["nan", [1, NaN, 3, 4, 5], [2, 3, NaN, 1, 0]],
+    ["one", [2], [5]],
+    ["two", [0, 1], [0, 2]],
+    ["empty", [], []],
+    ["mono", [0, 1, 2, 3, 4, 5], [0, 0.1, 0.5, 2, 2.1, 5]],
+    ["dec", [0, 1, 2, 3, 4], [10, 8, 8, 3, 0]],
+    ["per", [0, 1, 2, 3, 4], [1, 2, 0, -1, 1]],
+    ["perd", [0, 1, 2, 3], [1, 2, 0, 3]],
+    ["huge", [-1e308, 0, 1e308], [0, 1, 1e308]],
+    ["hugey", [0, 1, 2], [-1e308, 1e308, 0]],
+    ["tiny", [0, 1e-300, 2e-300, 3e-300], [1, 2, 0, 1]],
+    ["inf", [1, 2, 3], [1, Infinity, 3]],
+    ["len", [1, 2, 3], [1, 2]],
+    ["osc", [0, 0.5, 1, 1.5, 2, 2.5, 3], [0, 1, 0, -1, 0, 1, 0]],
+  ];
+  const XO = [-1, 0, 0.5, 1, 1.5, 2, 2.5, 3, 3.999, 4, 5, 1e-300, 2.5e-300, -1e308, 5e307, 1e308, NaN];
+  for (const [name, x, y] of XY) {
+    for (const o of [{}, { method: "constant" }, { method: "constant", f: 0.5 }, { method: "constant", f: 1 }, { method: "c" }, { method: "x" }, { rule: 2 }, { rule: [1, 2] }, { rule: 3 }, { yleft: -7, yright: 7 }, { f: 2, method: "constant" }, { ties: "min" }, { ties: "max" }, { ties: "ordered" }, { ties: (v: number[]) => v[v.length - 1]! }, { n: 4 }, { n: 0.5 }]) {
+      add5(`approx ${name} ${key(o)}`, () => approx(x, y, U({ xout: XO, ...o })));
+    }
+    add5(`approxN ${name}`, () => approx(x, y));
+    for (const method of [undefined, "fmm", "natural", "periodic", "hyman", "foo"]) {
+      add5(`spline ${name} ${method}`, () => spline(x, y, U({ method, xout: XO })));
+      add5(`splineN ${name} ${method}`, () => spline(x, y, U({ method, n: 7 })));
+      add5(`splineMM ${name} ${method}`, () => spline(x, y, U({ method, n: 5, xmin: -1, xmax: 6 })));
+    }
+    for (const method of [undefined, "fmm", "natural", "periodic", "hyman", "monoH.FC"]) {
+      for (const ties of [undefined, "ordered", "max"]) {
+        add5(`splinefun ${name} ${method} ${ties}`, () => {
+          const s = splinefun(x, y, U({ method, ties }));
+          return [0, 1, 2, 3, 2.5, -1].map((d) => outcome(() => s(XO, d)));
+        });
+      }
+    }
+    add5(`splinefunH ${name}`, () => {
+      const s = splinefunH(x, y, x.map((v, i) => (i % 2 === 0 ? 1 : -0.5)));
+      return [0, 1, 2, 3, 4].map((d) => outcome(() => s(XO, { deriv: d })));
+    });
+    add5(`barylag ${name}`, () => barylag(x, y, XO.filter((v) => v >= 0 && v <= 4)));
+    add5(`barylagAll ${name}`, () => barylag(x, y, XO));
+    add5(`hermiteInterp ${name}`, () => hermiteInterp(x, y, y.map((v) => v / 2), XO));
+  }
+  add5("splinefun both", () => (splinefun([1, 2, 3], [1, 2, 3]) as (...a: unknown[]) => unknown)([1.5], 1, { deriv: 1 }));
+  add5("barylag many", () => barylag(Array.from({ length: 30 }, (_, i) => Math.cos((Math.PI * i) / 29)), Array.from({ length: 30 }, (_, i) => Math.exp(Math.cos((Math.PI * i) / 29))), [-0.99, -0.5, 0, 0.3, 0.999]));
+  add5("hermite many", () => hermiteInterp([0, 1, 2, 3, 4, 5], [1, 2, 0, 1, 3, 2], [0, 1, -1, 0.5, 2, 0], [0.25, 1.5, 4.75]));
+  return out;
+}
+
 /** The cases of every group, in a fixed order */
 export function precleanroomCases(): PrecleanroomCase[] {
-  return [...g1(), ...g2(), ...g3(), ...g4()];
+  return [...g1(), ...g2(), ...g3(), ...g4(), ...g5(), ...g5interp()];
 }
