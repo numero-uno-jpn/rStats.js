@@ -122,6 +122,24 @@ M シリーズの Mac で、10 個ずつのクラスタの `~ 1 | a/b`:
 
 全体が 1 つの大きなブロック (交差した変量効果や、すべてをつなぐ V) なら、反復ごとに O(k³) かかります。
 
+## 長いベクトルの記述統計 (1.37.1)
+
+`mean`・`variance`・`sd`・`cov`・`cor` は、R が long double で足すのと同じく double-double で足すので、結果は最後の桁まで正しくなります。
+100 万個での 1 回の時間 (Apple M1、Node.js 22):
+
+| 関数 | 1.37.0 | 1.37.1 |
+|---|---|---|
+| `mean` | 38 ms | 26 ms |
+| `variance` | 159 ms | 46 ms |
+| `sd` | 158 ms | 42 ms |
+| `cov` | 312 ms | 83 ms |
+| `cor` | 336 ms | 92 ms |
+
+1.37.1 では、double-double の計算を `[hi, lo]` の配列でなく数のまま書き、偏差を積和のループの中で作るようにしました。同じ演算を同じ順に
+行うので、結果のビットは変わりません (`test/summaryBits.test.ts` が 206 の入力で 1.37.0 と比べる)。double で足すライブラリ (jStat、
+simple-statistics、stdlib) は 100 万個の平均・分散が 1〜2 ms です。残りの差は、精度のための費用です (1 つの値ごとに、互いに依存する
+約 20 の演算を 2 回)。
+
 ## 多対一の p 値 (1.28.0)
 
 多対一の検定 (`dunnettTest`・`kwManyOneDunnTest`・`kwManyOneConoverTest`・`frdManyOneNemenyiTest`・`manyOneUTest`・

@@ -51,7 +51,9 @@ export interface NaRmOptions {
 export function values(x: Sample, naRm: boolean | undefined): number[] | undefined {
   const xs = Array.from(x);
   if (naRm) return xs.filter((v) => !Number.isNaN(v));
-  return xs.some(Number.isNaN) ? undefined : xs;
+  // (a plain loop: some() with a callback took as long as the mean's sum on long vectors, 1.37.1)
+  for (let i = 0; i < xs.length; i++) if (Number.isNaN(xs[i])) return undefined;
+  return xs;
 }
 
 /**

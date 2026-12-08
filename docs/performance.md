@@ -126,6 +126,25 @@ P and one k × k product per component and iteration. On an M-series Mac, `~ 1 |
 
 A single large block (crossed random effects or a V that links everything) costs O(k³) per iteration.
 
+## Descriptive statistics on long vectors (1.37.1)
+
+`mean`, `variance`, `sd`, `cov` and `cor` sum in double-double, as R sums in long double, so that their results are
+right to the last bit. On a million values, the time of one call (Apple M1, Node.js 22):
+
+| Function | 1.37.0 | 1.37.1 |
+|---|---|---|
+| `mean` | 38 ms | 26 ms |
+| `variance` | 159 ms | 46 ms |
+| `sd` | 158 ms | 42 ms |
+| `cov` | 312 ms | 83 ms |
+| `cor` | 336 ms | 92 ms |
+
+1.37.1 writes the double-double steps out on numbers instead of on `[hi, lo]` arrays and forms the deviations inside
+the loop of the sum of products, with the same operations in the same order: the results have the same bits
+(`test/summaryBits.test.ts` checks 206 inputs against 1.37.0). Libraries that sum in plain double (jStat,
+simple-statistics, stdlib) take 1 to 2 ms for the mean and the variance of a million values; the rest of the gap is
+the price of the extra precision (two passes of about twenty dependent operations per value).
+
 ## Many-to-one p-values (1.28.0)
 
 The single-step p-values of the many-to-one tests (`dunnettTest`, `kwManyOneDunnTest`, `kwManyOneConoverTest`,

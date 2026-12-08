@@ -57,7 +57,7 @@ function tinyDivisionShift(a: number, b: number): number {
  * The rounding error a * b - fl(a * b) for operands so large that Veltkamp splitting overflows: each operand is
  * scaled near 1 by a power of 2 (exact), and the error of the scaled product scaled back
  */
-function prodErrScaled(a: number, b: number): number {
+export function prodErrScaled(a: number, b: number): number {
   const ka = a === 0 ? 0 : Math.floor(Math.log2(Math.abs(a)));
   const kb = b === 0 ? 0 : Math.floor(Math.log2(Math.abs(b)));
   const x = scale2(a, -ka);

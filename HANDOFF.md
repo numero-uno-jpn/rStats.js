@@ -1,5 +1,28 @@
 # 引継ぎ: rStats.js (外部レビュー対応 2026-10-30〜11-04、1.0.0 への準備 11-04〜)
 
+## 1.37.1 (長いベクトルの記述統計の速さ) の実装と公開の準備 (2026-12-08、セッション 62)
+
+作業ブランチ `dev/speed-1.37.1` (手元だけ)。
+- 遅さの原因 (プロファイル): double-double の計算そのものより、(1) ddAdd・ddSub・ddMul が値ごとに作る配列、(2) 結果を受け渡す
+  モジュールの変数、(3) 偏差の配列と縮尺した値の配列 (GC が 28%)。同じ演算を同じ順に局所変数で書き下し、偏差は積和のループの中で
+  作る (`src/internal/summary.ts` の center・sumProducts・sumProducts3、meanFromSum、groupMoments)。`values()` と有限の確認は
+  コールバックのない for に。
+- 100 万個 (M1、Node 22): mean 38→26 ms、variance 159→46、sd 158→42、cov 312→83、cor 336→92 ms。n = 30 では var 1.3 倍、cor 1.5 倍、
+  t 検定はほぼ同じ (時間の大半は t 分布)。
+- **ビットが同じこと**: `test/summaryBits.test.ts` が 206 の入力 (長さ・尺度・位置・極端な値・非正規化数) で 1.37.0 の記録
+  (`scripts/summary-bits.mjs` を main の作業ツリーで流した `test/fixtures/summary-bits.json`) と比べる。mean・variance・sd・cov・cor・
+  meanDD・centered・pearsonDD・standardize・groupMoments・t 検定の統計量。途中で 2 つ学んだ: NaN のビット (符号・payload) は JIT で
+  変わるので "NaN" にまとめる。入力を Math.log・Math.cos で作ると macOS と Linux で最後の桁が違う (和だけで作るように)。t 検定の
+  p 値・区間も Math.pow などで違うので統計量だけ。Linux でも旧と新は全件同じ (Docker で確認)。
+- 文書: docs/performance.md (英日) に表、CHANGELOG (Unreleased (1.37.1))、ROADMAP の状態、版 1.37.1 (package・lock・demo・README・
+  CDN の URL)。
+- 試験: Mac の全体 (a66dc774) 1045 ファイル・10979 件 緑。Linux Node 22 で関係する 14 ファイル・438 件 緑 (c8431811)。最後の
+  コミット (c8431811) でも Mac の全体 1045 ファイル・10979 件 緑、tsc --noEmit も通る。
+
+### 次のセッション
+1. (ユーザーの承認) 公開: main に作業ブランチのツリー (commit-tree)、push、CI、CHANGELOG の日付、タグ v1.37.1、npm の承認、確認。
+2. 1.38.0 (分類とクラスタリング)。
+
 ## 次の 2 版の範囲を決めた (2026-12-08、セッション 62)
 
 ユーザーの決定 (すべて推奨どおり)。ROADMAP (英日) に記入。

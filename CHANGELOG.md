@@ -7,6 +7,18 @@ While the version is 0.x, a minor release (0.y.0) may contain breaking changes;
 they are listed under **Breaking** for each release. From 1.0.0 the project follows
 [Semantic Versioning](https://semver.org/).
 
+## 1.37.1 - 2026-12-08
+
+Issue #588.
+
+### Changed
+
+- `mean`, `variance`, `sd`, `cov` and `cor` are faster on long vectors (on a million values: `mean` 1.5 times, `variance`,
+  `sd`, `cov` and `cor` 3.4 to 3.8 times; docs/performance.md), and so are the moments of the groups inside the tests
+  (t tests, analyses of variance), with the same results to the last bit: the double-double steps are written out on
+  numbers instead of on arrays, and the deviations are formed inside the loop of the sum of products. A new test
+  compares the bits of 206 inputs (lengths, scales, offsets, extreme values, subnormals) with those of 1.37.0.
+
 ## 1.37.0 - 2026-12-08
 
 Reading Stata files: the second version of the data files of `/io` (Issue #587; the user's decisions of 2026-12-08).
