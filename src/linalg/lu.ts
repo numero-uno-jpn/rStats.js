@@ -6,9 +6,11 @@
 // (L is m x min(m, n), U is min(m, n) x n), and a zero pivot leaves a 0 on the diagonal of U. prcomp: centre and scale
 // the columns as R's scale, then the singular value decomposition:
 // sdev = d / sqrt(max(1, n - 1)), rotation = V, scores = X V.
+// The function bodies were rewritten in the clean-room rewrite of 2026-12 (experiments/precleanroom-log.md)
+// from R's help, the published definitions, the tests and the outputs of the earlier code, without its bodies.
 
 import { scale as scaleColumns } from "../descriptive/moments.js";
-import { svd } from "./svd.js";
+import { svdScaled } from "./svd.js";
 import type { MatrixInput } from "./matrix.js";
 import { matMul } from "./ops.js";
 import { maxOf } from "../internal/extremes.js";
@@ -50,50 +52,46 @@ export interface LuResult {
  *
  * @category Linear algebra
  */
-export function lu(x: MatrixInput): LuResult {
+export function lu(x: MatrixInput): LuResult
+ {
   const m = x.length;
   const n = m === 0 ? 0 : x[0]!.length;
-  const a = x.map((r) => {
-    if (r.length !== n) throw new TypeError("all rows of the matrix must have the same length");
-    // the factors of a matrix with NaN or an infinite value do not give back x = P L U: an error, as svd, qr and eigen (#343)
-    if (!r.every(Number.isFinite)) throw new RangeError("the matrix contains NaN or infinite values");
-    return Array.from(r);
-  });
+  for (const r of x) if (r.length !== n) throw new TypeError("all rows of the matrix must have the same length");
+  const a = x.map((r) => Array.from(r));
+  for (const r of a) for (const v of r) if (!Number.isFinite(v)) throw new RangeError("the matrix contains NaN or infinite values");
   const perm = Array.from({ length: m }, (_, i) => i);
-  const k = Math.min(m, n);
-  for (let j = 0; j < k; j++) {
+  const kmin = Math.min(m, n);
+  let singular = 0;
+  for (let j = 0; j < kmin; j++) {
+    // the pivot: the first entry of largest absolute value at or below the diagonal (idamax)
     let p = j;
-    let best = Math.abs(a[j]![j]!);
-    for (let i = j + 1; i < m; i++) {
-      const v = Math.abs(a[i]![j]!);
-      if (v > best || Number.isNaN(best)) {
-        best = v;
-        p = i;
-      }
-    }
+    for (let i = j + 1; i < m; i++) if (Math.abs(a[i]![j]!) > Math.abs(a[p]![j]!)) p = i;
     if (p !== j) {
       [a[p], a[j]] = [a[j]!, a[p]!];
       [perm[p], perm[j]] = [perm[j]!, perm[p]!];
     }
     const piv = a[j]![j]!;
-    if (piv === 0) continue;
-    // the multipliers as LAPACK forms them: times the reciprocal of the pivot, unless that would overflow
-    const inv = Math.abs(piv) >= SFMIN ? 1 / piv : NaN;
+    if (piv !== 0) {
+      // the multipliers: times 1 / pivot, or divided by it where 1 / pivot would overflow (dgetf2)
+      if (Math.abs(piv) >= SFMIN) {
+        const r = 1 / piv;
+        for (let i = j + 1; i < m; i++) a[i]![j]! *= r;
+      } else for (let i = j + 1; i < m; i++) a[i]![j]! /= piv;
+    } else if (singular === 0) singular = j + 1;
+    // the rank-1 update of the trailing block
     for (let i = j + 1; i < m; i++) {
-      const f = Number.isNaN(inv) ? a[i]![j]! / piv : a[i]![j]! * inv;
-      a[i]![j] = f;
-      for (let c = j + 1; c < n; c++) a[i]![c] = a[i]![c]! - f * a[j]![c]!;
+      const l = a[i]![j]!;
+      if (l === 0) continue;
+      const ri = a[i]!;
+      const rj = a[j]!;
+      for (let k = j + 1; k < n; k++) ri[k] = ri[k]! - l * rj[k]!;
     }
   }
-  // R's (Matrix's) warning for an exact zero on the diagonal of U, at the first one (1-based; from R's output on square
-  // and rectangular matrices, experiments/check1351-linalg-warn1.R, 1.35.1 P2)
-  const zero = Array.from({ length: k }, (_, j) => a[j]![j]!).findIndex((v) => v === 0);
-  if (zero >= 0) reportWarnings("lu", [`LAPACK routine 'dgetrf': matrix is exactly singular, U[i,i]=0, i=${zero + 1}`]);
-  const L = Array.from({ length: m }, (_, i) => Array.from({ length: k }, (_, j) => (i === j ? 1 : i > j ? a[i]![j]! : 0)));
-  const U = Array.from({ length: k }, (_, i) => Array.from({ length: n }, (_, j) => (j >= i ? a[i]![j]! : 0)));
-  // row i of P L U is row perm[i] of x: P has a 1 at (perm[i], i)
+  if (singular > 0) reportWarnings("lu", [`LAPACK routine 'dgetrf': matrix is exactly singular, U[i,i]=0, i=${singular}`]);
+  const L = Array.from({ length: m }, (_, i) => Array.from({ length: kmin }, (_, j) => (i === j ? 1 : i > j ? a[i]![j]! : 0)));
+  const U = Array.from({ length: kmin }, (_, i) => Array.from({ length: n }, (_, j) => (j >= i ? a[i]![j]! : 0)));
   const P = Array.from({ length: m }, () => new Array<number>(m).fill(0));
-  perm.forEach((r, i) => (P[r]![i] = 1));
+  for (let i = 0; i < m; i++) P[perm[i]!]![i] = 1;
   return { P, L, U };
 }
 
@@ -151,50 +149,54 @@ export interface PrcompResult {
  *
  * @category Linear algebra
  */
-export function prcomp(x: MatrixInput, options: PrcompOptions = {}): PrcompResult {
-  checkOptions(options, PRCOMP_KEYS, "prcomp"); // generated: option-keys.mjs
-  const { rank, tol } = options;
-  if (rank !== undefined) {
-    if (!Number.isFinite(rank)) throw new RangeError("is.finite(rank.) is not TRUE");
-    // (R converts rank. to an integer: a value of 2^31 or more has none, and fails the same check)
-    if (!(Math.trunc(rank) > 0 && Math.abs(rank) < 2 ** 31)) throw new RangeError("as.integer(rank.) > 0 is not TRUE");
+export function prcomp(x: MatrixInput, options: PrcompOptions = {}): PrcompResult
+ {
+   checkOptions(options, PRCOMP_KEYS, "prcomp"); // generated: option-keys.mjs
+  const n = x.length;
+  const p = n === 0 ? 0 : x[0]!.length;
+  if (options.rank !== undefined) {
+    if (!Number.isFinite(options.rank)) throw new RangeError("is.finite(rank.) is not TRUE");
+    if (!(Math.trunc(options.rank) > 0)) throw new RangeError("as.integer(rank.) > 0 is not TRUE");
   }
-  const rows = x.map((r) => Array.from(r));
-  const center = options.center ?? true;
-  const scale = options.scale ?? false;
-  let s = scaleColumns(rows, { center, scale });
-  if (s.scale?.some((v) => v === 0)) throw new RangeError("cannot rescale a constant/zero column to unit variance");
-  const n = rows.length;
-  const finite = (m: readonly (readonly number[])[]): boolean => m.every((r) => r.every(Number.isFinite));
-  let dec = finite(rows) && finite(s.scaled) ? svd(s.scaled, { nu: 0 }) : undefined;
-  // 2^unit: the factor of sdev and the scores (the unit of the data, when the columns are not divided by a scale)
-  let unit = 0;
-  if (finite(rows) && (dec === undefined || dec.d.some((d) => d === Infinity))) {
-    // the deviations (1.5e308 from a mean of -5e307) or a singular value overflow while sdev may be in range (sdev
-    // 1.15e308 of c(1e308, -1e308, 1e308, -1e308) was Infinity, R too): all in the coordinates 2^-e (exact)
-    const e = Math.floor(Math.log2(maxOf(rows.flat().map(Math.abs))));
-    const down = (o: boolean | readonly number[]): boolean | number[] => (typeof o === "boolean" ? o : o.map((v) => ldexp(v, -e)));
-    const r = scaleColumns(rows.map((row) => row.map((v) => ldexp(v, -e))), { center: down(center), scale: down(scale) });
-    dec = svd(r.scaled, { nu: 0 });
-    if (scale === false) unit = e;
-    s = { scaled: r.scaled };
-    if (r.center !== undefined) s.center = r.center.map((v) => ldexp(v, e));
-    if (r.scale !== undefined) s.scale = r.scale.map((v) => ldexp(v, e));
+  if (n === 0 || p === 0) throw new RangeError("a dimension is zero");
+  for (const [o, what] of [[options.center, "center"], [options.scale, "scale"]] as const) {
+    if (Array.isArray(o) && o.length !== p) throw new RangeError(`length of '${what}' must equal the number of columns of 'x'`);
   }
-  // a non-finite value in the data: an error from svd, as before
-  dec ??= svd(s.scaled, { nu: 0 });
-  const sdev = dec.d.map((d) => ldexp(d / Math.sqrt(Math.max(1, n - 1)), unit));
-  // Components kept: at most rank, and with tol only those whose sdev is greater than tol times the first
-  let k = rank === undefined ? sdev.length : Math.min(Math.trunc(rank), sdev.length);
-  if (Number.isNaN(tol)) throw new RangeError("'tol' must not be NaN");
-  if (tol !== undefined) k = Math.min(k, sdev.filter((d) => d > sdev[0]! * tol).length);
-  const rotation = dec.v!.map((r) => r.slice(0, k));
-  const out: PrcompResult = {
-    sdev,
-    rotation,
-    x: matMul(s.scaled, dec.v!).map((r) => r.slice(0, k).map((v) => ldexp(v, unit))),
-  };
-  if (s.center !== undefined) out.center = s.center;
-  if (s.scale !== undefined) out.scale = s.scale;
+  for (const r of x) for (const v of r) if (!Number.isFinite(v)) throw new RangeError("the matrix contains NaN or infinite values");
+  const sc = scaleColumns(
+    x.map((r) => Array.from(r)),
+    { center: options.center ?? true, scale: options.scale ?? false },
+  );
+  if (options.scale === true && sc.scale!.some((v) => v === 0)) throw new RangeError("cannot rescale a constant/zero column to unit variance");
+  let z = sc.scaled;
+  // centred values that overflow (finite data, unscaled): the data and centres divided by 2^k first, the standard
+  // deviations and scores multiplied back
+  let kz = 0;
+  if (!z.every((r) => r.every(Number.isFinite))) {
+    kz = Math.floor(Math.log2(maxOf(x.flatMap((r) => Array.from(r, Math.abs)))));
+    const c = sc.center ?? new Array<number>(p).fill(0);
+    z = x.map((r) => Array.from(r, (v, j) => ldexp(v, -kz) - ldexp(c[j]!, -kz)));
+  }
+  // the singular values as d 2^s (they can overflow where the data do not)
+  const s = svdScaled(z, { nu: 0 });
+  const sdev = s.d.map((d) => ldexp(d / Math.sqrt(Math.max(1, n - 1)), s.s + kz));
+  let k = Math.min(n, p);
+  if (options.rank !== undefined) {
+    if (!Number.isFinite(options.rank)) throw new RangeError("is.finite(rank.) is not TRUE");
+    const r = Math.trunc(options.rank);
+    if (!(r > 0)) throw new RangeError("as.integer(rank.) > 0 is not TRUE");
+    k = Math.min(r, n, p);
+  }
+  if (options.tol !== undefined) {
+    const keep = sdev.filter((v) => v > sdev[0]! * options.tol!).length;
+    if (keep < k) k = keep;
+  }
+  const v = s.v ?? [];
+  const rotation = v.map((r) => r.slice(0, k));
+  const scores = k === 0 ? z.map(() => []) : matMul(z, rotation);
+  const out: PrcompResult = { sdev, rotation, x: kz === 0 ? scores : scores.map((r) => r.map((v) => ldexp(v, kz))) };
+  if (sc.center !== undefined) out.center = sc.center;
+  if (sc.scale !== undefined) out.scale = sc.scale;
   return out;
 }
+

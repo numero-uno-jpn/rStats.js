@@ -7,6 +7,8 @@
 // NaN); the other types take the integer part of the position after enlarging it by a relative 4 eps, so that a
 // position meant to be an integer is not lost to rounding, and treat a fractional part below 4 eps as 0. fivenum is
 // Tukey's five-number summary; mad scales by 1.4826 by default.
+// The function bodies were rewritten in the clean-room rewrite of 2026-12 (experiments/precleanroom-log.md, G3)
+// from R's help, the published definitions, the tests and the outputs of the earlier code, without its bodies.
 
 import { median, values, type NaRmOptions } from "./basic.js";
 import type { Sample } from "../htest/types.js";
@@ -41,41 +43,54 @@ const CONTINUOUS: Record<number, [number, number]> = {
 };
 
 /** Quantile of type `type` at probability `p` (in [0, 1]) of the ascending values `s` (non-empty) */
-function quantileOfSorted(s: readonly number[], p: number, type: number): number {
+function quantileOfSorted(s: readonly number[], p: number, type: number): number
+ {
   const n = s.length;
-  // order statistic j (1-based), extended by the end values outside 1..n
-  const at = (j: number): number => s[Math.min(Math.max(j, 1), n) - 1]!;
-  if (type === 7) {
-    const m = 1 + (n - 1) * p;
-    const j = Math.floor(m);
-    const lower = at(j);
-    const upper = at(Math.ceil(m));
-    if (m > j && upper !== lower) {
-      const g = m - j;
-      return (1 - g) * lower + g * upper;
-    }
-    return lower;
-  }
   let j: number;
   let g: number;
-  if (type <= 3) {
-    const m = type === 3 ? n * p - 0.5 : n * p;
-    j = Math.floor(m * (1 + FUZZ));
-    if (type === 1) g = m > j ? 1 : 0;
-    else if (type === 2) g = m > j ? 1 : 0.5;
-    else g = m !== j || Math.abs(j % 2) === 1 ? 1 : 0;
-  } else {
-    const [a, b] = CONTINUOUS[type]!;
-    const m = a + p * (n + 1 - a - b);
-    j = Math.floor(m * (1 + FUZZ));
-    g = m - j;
-    if (Math.abs(g) < FUZZ) g = 0;
+  if (type === 7) {
+    // the 1-based position 1 + (n - 1) p, its integer part and fraction formed as in R (the same rounding)
+    const index = 1 + (n - 1) * p;
+    j = Math.floor(index);
+    g = index - j;
+    const a = s[j - 1]!;
+    if (g === 0 || j >= n) return a;
+    const b = s[j]!;
+    if (a === b) return a;
+    return between(a, b, g);
   }
-  const lower = at(j);
-  const upper = at(j + 1);
-  if (g === 1) return upper;
-  if (g > 0 && g < 1 && lower !== upper) return (1 - g) * lower + g * upper;
-  return lower;
+  // ?quantile: j = floor(np + m) and g = np + m - j with m of the type (0, 0, -1/2; 0, 1/2, p, -, (p + 1)/3,
+  // p/4 + 3/8; 1-based), j protected by the fuzz 4 eps (relative here: R's outputs take n p = 28.999999999999996 for
+  // p = 29/101 as 29); a g below 4 eps in size, or below 0, counts as 0
+  // (for the continuous types np + m formed as Hyndman and Fan's a + p (n + 1 - a - b), whose rounding R's outputs
+  // show)
+  let nppm: number;
+  if (type <= 3) nppm = type === 3 ? n * p - 0.5 : n * p;
+  else {
+    const [a, b] = CONTINUOUS[type]!;
+    nppm = a + p * (n + 1 - a - b);
+  }
+  j = Math.floor(nppm + FUZZ * Math.max(1, Math.abs(nppm)));
+  g = nppm - j;
+  if (Math.abs(g) < FUZZ) g = 0;
+  let gamma: number;
+  if (type === 1) gamma = g > 0 ? 1 : 0;
+  else if (type === 2) gamma = g > 0 ? 1 : 0.5;
+  else if (type === 3) gamma = g <= 0 && j % 2 === 0 ? 0 : 1;
+  else gamma = g > 0 ? g : 0;
+  // (1 - gamma) X(j) + gamma X(j + 1), 1-based, with X(0) = X(1) and X(n + 1) = X(n)
+  const lo = s[Math.min(Math.max(j, 1), n) - 1]!;
+  const hi = s[Math.min(Math.max(j + 1, 1), n) - 1]!;
+  if (gamma === 0) return lo;
+  if (gamma === 1) return hi;
+  // (equal neighbours: the upper one, which gives the sign of a zero as R does more often)
+  if (lo === hi) return hi;
+  return between(lo, hi, gamma);
+}
+
+/** (1 - g) a + g b */
+function between(a: number, b: number, g: number): number {
+  return (1 - g) * a + g * b;
 }
 
 /**
@@ -102,17 +117,19 @@ export function quantile(
 ): number | number[] {
   checkOptions(options, QUANTILE_KEYS, "quantile"); // generated: option-keys.mjs
   const type = options.type ?? 7;
-  if (!(Number.isInteger(type) && type >= 1 && type <= 9)) throw new RangeError("'type' must be an integer in 1..9");
-  const xs = values(x, options.naRm);
-  if (xs === undefined) throw new RangeError("missing values and NaN's not allowed if 'na.rm' is FALSE");
-  const sorted = xs.sort((a, b) => a - b);
+  if (!Number.isInteger(type) || type < 1 || type > 9) throw new RangeError("'type' must be an integer in 1..9");
+  const v = values(x, options.naRm);
+  if (v === undefined) throw new RangeError("missing values and NaN's not allowed if 'na.rm' is FALSE");
   const ps = typeof probs === "number" ? [probs] : Array.from(probs);
-  const tol = 100 * Number.EPSILON;
-  if (ps.some((p) => p < -tol || p > 1 + tol)) throw new RangeError("'probs' outside [0,1]");
-  const out = ps.map((p) => {
-    if (Number.isNaN(p) || sorted.length === 0) return NaN;
-    return quantileOfSorted(sorted, Math.min(Math.max(p, 0), 1), type);
-  });
+  // probabilities within 100 eps outside [0, 1] are the ends (rounding); beyond that an error, as R
+  const eps = 100 * Number.EPSILON;
+  for (let i = 0; i < ps.length; i++) {
+    const p = ps[i]!;
+    if (p < -eps || p > 1 + eps) throw new RangeError("'probs' outside [0,1]");
+    ps[i] = Math.min(1, Math.max(0, p));
+  }
+  const s = v.sort((a, b) => a - b);
+  const out = ps.map((p) => (Number.isNaN(p) || s.length === 0 ? NaN : quantileOfSorted(s, p, type)));
   return typeof probs === "number" ? out[0]! : out;
 }
 
@@ -126,10 +143,11 @@ export function quantile(
  *
  * @category Descriptive statistics
  */
-export function IQR(x: Sample, options: QuantileOptions = {}): number {
-  checkOptions(options, IQR_KEYS, "IQR"); // generated: option-keys.mjs
-  const [a, b] = quantile(x, [0.25, 0.75], options);
-  return b! - a!;
+export function IQR(x: Sample, options: QuantileOptions = {}): number
+ {
+   checkOptions(options, IQR_KEYS, "IQR"); // generated: option-keys.mjs
+  const q = quantile(x, [0.25, 0.75], options);
+  return q[1]! - q[0]!;
 }
 
 /**
@@ -143,15 +161,17 @@ export function IQR(x: Sample, options: QuantileOptions = {}): number {
  *
  * @category Descriptive statistics
  */
-export function fivenum(x: Sample): [number, number, number, number, number] {
+export function fivenum(x: Sample): [number, number, number, number, number]
+ {
   const s = Array.from(x)
     .filter((v) => !Number.isNaN(v))
     .sort((a, b) => a - b);
   const n = s.length;
   if (n === 0) return [NaN, NaN, NaN, NaN, NaN];
+  // Tukey's depths: 1, the hinge depth floor((n + 3) / 2) / 2, (n + 1) / 2 and their mirrors (1-based)
   const n4 = Math.floor((n + 3) / 2) / 2;
-  const d = [1, n4, (n + 1) / 2, n + 1 - n4, n];
-  return d.map((v) => midpoint(s[Math.floor(v) - 1]!, s[Math.ceil(v) - 1]!)) as [number, number, number, number, number];
+  const at = (d: number): number => midpoint(s[Math.floor(d) - 1]!, s[Math.ceil(d) - 1]!);
+  return [at(1), at(n4), at((n + 1) / 2), at(n + 1 - n4), at(n)];
 }
 
 /**
@@ -186,25 +206,25 @@ export interface MadOptions extends NaRmOptions {
  *
  * @category Descriptive statistics
  */
-export function mad(x: Sample, options: MadOptions = {}): number {
-  checkOptions(options, MAD_KEYS, "mad"); // generated: option-keys.mjs
-  // Missing values stay in (and count in n) unless naRm removes them, as in R
-  const given = Array.from(x);
-  const xs = given.filter((v) => !Number.isNaN(v));
-  const all = options.naRm ? xs : given;
-  const center = options.center ?? (all.length > xs.length ? NaN : median(xs));
+export function mad(x: Sample, options: MadOptions = {}): number
+ {
+   checkOptions(options, MAD_KEYS, "mad"); // generated: option-keys.mjs
+  const naRm = options.naRm ?? false;
   const constant = options.constant ?? 1.4826;
   const low = options.low ?? false;
   const high = options.high ?? false;
-  const dev = all.map((v) => Math.abs(v - center));
-  const n = dev.length;
-  if ((low || high) && n % 2 === 0) {
+  const v = naRm ? Array.from(x).filter((t) => !Number.isNaN(t)) : Array.from(x);
+  const n = v.length;
+  const center = options.center ?? median(v);
+  const dev = v.map((t) => Math.abs(t - center));
+  if (n % 2 === 0 && (low || high)) {
     if (low && high) throw new RangeError("'low' and 'high' cannot be both TRUE");
-    // The k-th smallest among the deviations that are not missing (R's partial sort drops the missing ones)
-    const k = n / 2 + (high ? 1 : 0);
-    const s = dev.filter((v) => !Number.isNaN(v)).sort((a, b) => a - b);
-    if (k === 0 || s.length < k) throw new RangeError(`'partial' index ${k} outside bounds`);
-    return constant * s[k - 1]!;
+    // the k-th smallest of the deviations that are not missing
+    const k = low ? n / 2 : n / 2 + 1;
+    const d = dev.filter((t) => !Number.isNaN(t)).sort((a, b) => a - b);
+    if (k === 0 || k > d.length) throw new RangeError(`'partial' index ${k} outside bounds`);
+    return constant * d[k - 1]!;
   }
   return constant * median(dev);
 }
+
