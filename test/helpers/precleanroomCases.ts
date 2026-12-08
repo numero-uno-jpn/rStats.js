@@ -17,6 +17,13 @@ import { darcsine, parcsine, qarcsine } from "../../src/distributions/arcsine.js
 import { rarcsine, rinvgamma, rkumar, rlaplace, rpareto, rtriang } from "../../src/random/extra.js";
 import { runif } from "../../src/random/continuous.js";
 import { setSeed } from "../../src/random/rng.js";
+import { cummax, cummin, cumprod, cumsum, diff, mean, median, prod, range, sd, sum, variance, weightedMean } from "../../src/descriptive/basic.js";
+import { cv, geometricMean, kurtosis, meanAD, modes, scale, skewness } from "../../src/descriptive/moments.js";
+import { cut, findInterval, table, tabulate, unique } from "../../src/descriptive/table.js";
+import { cor, cov } from "../../src/descriptive/cov.js";
+import { ecdf, hist, pretty } from "../../src/descriptive/hist.js";
+import { IQR, fivenum, mad, quantile } from "../../src/descriptive/quantile.js";
+import { rank } from "../../src/descriptive/rank.js";
 
 /** A result as a JSON value with the bits of every number (so that -0, NaN and the last bit count) */
 export function serial(v: unknown): unknown {
@@ -219,7 +226,189 @@ function g2(): PrecleanroomCase[] {
   return out;
 }
 
+
+/** Vectors for the descriptive statistics: scales, signs, zeros, NaN, infinities, empty, length 1, ties, extremes */
+const VECS: readonly (readonly number[])[] = [
+  [],
+  [5],
+  [-0],
+  [1, 2, 3, 4],
+  [3, 1, 2],
+  [4, 1, 3, 2],
+  [0.1, 0.2, 0.3],
+  [2, 4, 4, 4, 5, 5, 7, 9],
+  [1, 2, 3, 10],
+  [10, 20, 20, 30],
+  [2, 2, 3, 3, 3, 1, 1],
+  [1, 1, 1],
+  [-0, 0, -0],
+  [1, NaN, 3],
+  [NaN],
+  [NaN, NaN, 2],
+  [Infinity, 1],
+  [-Infinity, 1, Infinity],
+  [Infinity, Infinity, 3],
+  [-Infinity, -Infinity],
+  [1e308, 1e308, -1e308],
+  [1.7e308, 1.7e308, 1.7e308],
+  [-1e308, -1e308, -1e308, -1e308, 1.5e308],
+  [5e-324, 5e-324, 1e-323],
+  [1e-300, 2e-300, 3e-300, 1e-310],
+  [1e16, 1, -1e16, 3],
+  [1e300, 1e300, 1e-300, 1e-300],
+  [1e200, 1e200, 1e-200, -3],
+  [-3, 2.5, 7, -1e10, 0.001],
+  [0.30000000000000004, 0.1, 0.2],
+  [1 + 2 ** -52, 1, 1 - 2 ** -53, 1],
+  [3.5, -2, 0, 0, 9, -2, 3.5, 3.5],
+  Array.from({ length: 37 }, (_, i) => Math.round(1000 * Math.sin(i * 1.7)) / 100),
+  Array.from({ length: 200 }, (_, i) => (i * 7919) % 211 - 100.5),
+  [1, 2, 3, 4, 5, 6],
+  [1, 2, 3, 4, 100],
+  [0.1 + 0.2, 0.3, 0.3000000000000001, 0.29999999999999993],
+];
+
+/** The options without the keys set to undefined (as a caller leaves them out) */
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+const U = (o: object): any => Object.fromEntries(Object.entries(o).filter(([, v]) => v !== undefined));
+
+function g3(): PrecleanroomCase[] {
+  const G = "G3";
+  const out: PrecleanroomCase[] = [];
+  const add = (name: string, run: () => unknown) => out.push({ group: G, name, run });
+  const NA = [{}, { naRm: true }, { naRm: false }];
+  VECS.forEach((v, i) => {
+    const t = `v${i}`;
+    for (const o of NA) {
+      const k = key(o);
+      add(`sum ${t} ${k}`, () => sum(v, o));
+      add(`prod ${t} ${k}`, () => prod(v, o));
+      add(`variance ${t} ${k}`, () => variance(v, o));
+      add(`sd ${t} ${k}`, () => sd(v, o));
+      add(`median ${t} ${k}`, () => median(v, o));
+      add(`range ${t} ${k}`, () => range(v, o));
+      add(`geometricMean ${t} ${k}`, () => geometricMean(v, o));
+      for (const unbiased of [undefined, true, false]) add(`cv ${t} ${k} ${unbiased}`, () => cv(v, U({ ...o, unbiased })));
+      for (const trim of [undefined, 0, 0.1, 0.25, 0.4, 0.5, 0.6, -0.1, NaN]) add(`mean ${t} ${k} ${trim}`, () => mean(v, U({ ...o, trim })));
+      for (const type of [undefined, 1, 2, 3, 4, 5, 6, 7, 8, 9, 0, 10, 2.5]) {
+        add(`quantile ${t} ${k} ${type}`, () => quantile(v, [0, 1e-300, 0.1, 0.25, 1 / 3, 0.5, 2 / 3, 0.75, 0.9, 1 - 2 ** -53, 1], U({ ...o, type })));
+        add(`IQR ${t} ${k} ${type}`, () => IQR(v, U({ ...o, type })));
+      }
+      for (const mo of [{}, { center: 0 }, { constant: 1 }, { low: true }, { high: true }, { low: true, high: true }, { center: NaN }, { center: Infinity }]) {
+        add(`mad ${t} ${k} ${key(mo)}`, () => mad(v, { ...o, ...mo }));
+      }
+    }
+    add(`quantile1 ${t}`, () => quantile(v, 0.3));
+    add(`quantileDefault ${t}`, () => quantile(v));
+    add(`fivenum ${t}`, () => fivenum(v));
+    add(`cumsum ${t}`, () => cumsum(v));
+    add(`cumprod ${t}`, () => cumprod(v));
+    add(`cummax ${t}`, () => cummax(v));
+    add(`cummin ${t}`, () => cummin(v));
+    for (const lag of [undefined, 1, 2, 3, 0, 2.5, NaN]) for (const differences of [undefined, 1, 2, 3, 0]) add(`diff ${t} ${lag} ${differences}`, () => diff(v, U({ lag, differences })));
+    for (const type of [undefined, 1, 2, 3, 4]) {
+      add(`skewness ${t} ${type}`, () => skewness(v, U({ type })));
+      add(`kurtosis ${t} ${type}`, () => kurtosis(v, U({ type })));
+    }
+    add(`modes ${t}`, () => modes(v));
+    for (const center of [undefined, "mean", "median", 2, NaN]) add(`meanAD ${t} ${center}`, () => meanAD(v, U({ center })));
+    for (const so of [{}, { center: false }, { scale: false }, { center: false, scale: false }, { center: [1] }, { scale: [2] }, { center: [1, 2] }]) {
+      add(`scale ${t} ${key(so)}`, () => scale(v, so as never));
+    }
+    for (const [wi, w] of [v.map(() => 1), v.map((_, j) => j), v.map((_, j) => (j % 2 === 0 ? 0 : 2.5)), v.map((_, j) => (j === 0 ? NaN : 1)), v.map((_, j) => (j === 0 ? -1 : 1e300)), v.map(() => 1e-320), [1]].entries()) {
+      for (const o of NA) add(`weightedMean ${t} w${wi} ${key(o)}`, () => weightedMean(v, w, o));
+    }
+    add(`tabulate ${t}`, () => tabulate(v));
+    add(`tabulate3 ${t}`, () => tabulate(v, 3));
+    add(`tabulateO ${t}`, () => tabulate(v, { nbins: 2.7 }));
+    for (const useNA of [undefined, "no", "ifany", "always"] as const) add(`table ${t} ${useNA}`, () => table(v, U({ useNA })));
+    add(`unique ${t}`, () => unique(v));
+    for (const br of [[0, 2, 4, 6], [-Infinity, 0, Infinity], [3, 1, 2, NaN], [1], 2, 3, 1, [0, 0, 1]] as (number | number[])[]) {
+      for (const co of [{}, { right: false }, { includeLowest: true }, { right: false, includeLowest: true }]) add(`cut ${t} ${key(br as object)} ${key(co)}`, () => cut(v, br, co));
+    }
+    for (const vec of [[1, 2, 3], [], [2], [1, 1, 2, 3, 3], [-Infinity, 0, Infinity], [3, 2, 1]]) {
+      for (const fo of [{}, { rightmostClosed: true }, { allInside: true }, { leftOpen: true }, { leftOpen: true, rightmostClosed: true }, { rightmostClosed: true, allInside: true }]) {
+        add(`findInterval ${t} ${key(vec)} ${key(fo)}`, () => findInterval(v, vec, fo));
+      }
+    }
+    for (const po of [{}, { n: 10 }, { n: 1 }, { n: 0 }, { n: 3, minN: 3 }, { shrinkSml: 0.1 }, { highUBias: 0 }, { u5Bias: 3 }, { n: -1 }, { n: 2.5 }, { highUBias: 100 }]) {
+      add(`pretty ${t} ${key(po)}`, () => pretty(v, po));
+    }
+    for (const breaks of [undefined, "Sturges", "Scott", "FD", "Freedman-Diaconis", 3, 20, [-1e10, 0, 5, 1e10], [0, 10], [Infinity, 0]] as const) {
+      // the outlier of v28 gives millions of Scott and FD cells (as in R)
+      if (i === 28 && (breaks === "Scott" || breaks === "FD" || breaks === "Freedman-Diaconis")) continue;
+      for (const ho of [{}, { right: false }, { includeLowest: false }, { right: false, includeLowest: false }]) {
+        add(`hist ${t} ${key(breaks === undefined ? {} : { b: breaks })} ${key(ho)}`, () => hist(v, U({ breaks, ...ho })));
+      }
+    }
+    add(`ecdf ${t}`, () => {
+      const F = ecdf(v);
+      return [-Infinity, -1, 0, 1, 2, 2.5, 3, 4, 1e308, Infinity, NaN].map((q) => F(q));
+    });
+    for (const tiesMethod of [undefined, "average", "first", "last", "random", "max", "min"] as const) {
+      for (const naLast of [undefined, "last", "first", "keep"] as const) {
+        add(`rank ${t} ${tiesMethod} ${naLast}`, () => {
+          setSeed(7);
+          return [rank(v, U({ tiesMethod, naLast })), runif(1)];
+        });
+      }
+    }
+  });
+  // pairs and matrices for cov and cor
+  const M1 = [[1, 2], [2, 4], [3, 5], [4, 9]];
+  const M2 = [[1, NaN, 3], [2, 4, 1], [3, 5, NaN], [4, 9, 2], [0, 0, 0]];
+  const M3 = [[1e308, 1, 2], [-1e308, 2, 2], [1e308, 3, 2]];
+  const pairs: [string, unknown, unknown][] = [
+    ["xy", [1, 2, 3, 4], [2, 4, 5, 9]],
+    ["xyNaN", [1, NaN, 3, 4, 5], [2, 4, NaN, 9, 1]],
+    ["xyInf", [1, Infinity, 3], [2, 4, 5]],
+    ["xyTies", [1, 1, 2, 2, 3], [3, 3, 2, 1, 1]],
+    ["xyConst", [1, 1, 1], [1, 2, 3]],
+    ["xyShort", [1], [2]],
+    ["xyEmpty", [], []],
+    ["xyLen", [1, 2, 3], [1, 2]],
+    ["xyBig", [1e308, -1e308, 1e308, 0], [1, 2, 3, 4]],
+    ["xyTiny", [5e-324, 0, 1e-323, 5e-324], [1e-310, 2e-310, 0, 3e-310]],
+    ["M1", M1, undefined],
+    ["M2", M2, undefined],
+    ["M3", M3, undefined],
+    ["M1v", M1, [1, 0, 2, 5]],
+    ["vM1", [1, 0, 2, 5], M1],
+    ["M2M1", M2.slice(0, 4), M1],
+    ["Mrow", [[1, 2, 3]], undefined],
+    ["Mempty", [], undefined],
+    ["Mragged", [[1, 2], [3]], undefined],
+    ["F64", Float64Array.from([1, 2, 3]), Float64Array.from([3, 1, 2])],
+  ];
+  for (const [name, x, y] of pairs) {
+    for (const method of [undefined, "pearson", "kendall", "spearman", "p", "k", "s", "x", "", "kend"]) {
+      for (const use of [undefined, "everything", "all.obs", "complete.obs", "na.or.complete", "pairwise.complete.obs", "pair", "c", "e", "foo"]) {
+        if (method !== undefined && use !== undefined && !(method === "pearson" || use === "everything")) continue;
+        const o = U({ method, use });
+        add(`cov ${name} ${method} ${use}`, () => (y === undefined ? cov(x as number[][], o) : cov(x as number[], y as number[], o)));
+        add(`cor ${name} ${method} ${use}`, () => (y === undefined ? cor(x as number[][], o) : cor(x as number[], y as number[], o)));
+      }
+    }
+    add(`cov2 ${name}`, () => cov(x as number[], y as number[]));
+    add(`cor2 ${name}`, () => cor(x as number[], y as number[]));
+  }
+  for (const [name, m] of [["M1", M1], ["M2", M2], ["M3", M3], ["Mrow", [[1, 2, 3]]], ["one", [[2]]], ["Mempty", []]] as [string, number[][]][]) {
+    for (const so of [{}, { center: false }, { scale: false }, { center: [1, 2] }, { scale: [2, 0] }, { center: [1, 2, 3] }, { center: false, scale: [1, -1] }]) {
+      add(`scaleM ${name} ${key(so)}`, () => scale(m, so as never));
+    }
+  }
+  add("unknown key sum", () => sum([1], { foo: 1 } as object));
+  add("unknown key cov", () => cov([1, 2], [1, 2], { foo: 1 } as object));
+  add("tabulate both", () => (tabulate as (...a: unknown[]) => unknown)([1, 2], 3, { nbins: 3 }));
+  add("tabulate big", () => tabulate([1, 2.9, 3, -1, 0, 2 ** 31, 2 ** 31 - 1, -2.5], 4));
+  add("tabulate nbins", () => [0, -1, NaN, Infinity, 1e10].map((n) => outcome(() => tabulate([1, 2], n))));
+  add("pretty minN>n", () => pretty([0, 1], { n: 2, minN: 3 }));
+  add("pretty tiny range", () => [[1, 1 + 1e-15], [1e300, 1e300], [0, 0], [-1e-300, 1e-300], [1e308, -1e308], [-5e-324, 5e-324], [123456789, 123456789.000001]].map((x) => outcome(() => pretty(x))));
+  add("hist small", () => [[1, 2, 2, 3, 3, 3, 4], [1, 1, 1], [0], [1e308, -1e308], [1e-300, 2e-300]].map((x) => outcome(() => hist(x))));
+  return out;
+}
+
 /** The cases of every group, in a fixed order */
 export function precleanroomCases(): PrecleanroomCase[] {
-  return [...g1(), ...g2()];
+  return [...g1(), ...g2(), ...g3()];
 }
