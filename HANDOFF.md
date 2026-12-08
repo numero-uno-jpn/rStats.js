@@ -12,10 +12,19 @@
   `test/helpers/precleanroomCases.ts` のグループの格子で古い結果を `scripts/precleanroom-bits.mjs` で記録 → 書き直し →
   `scripts/precleanroom-diff.ts` で差 → `scripts/mpmath/precleanroom_<g>.py` で高精度の参照値と比べて判定 → 新しい方が正確か
   同等なら "settled" で記録し直す。古い値をビットで固定した試験は参照値に直し、古い値をコメントに残す。
-- **済み**: G1 distSummary (fd078fbe・66f80ceb、記録 7 節。閉じた式は double-double の仮数で正しく丸め、Weibull・Kumaraswamy は
-  対数の変数で積分。試験の固定値 17 か所を参照値に)。G2 の古い結果を記録 (ef7567c3、10392 件)。
-- **次**: 全体の試験 (別の作業ツリー) の結果を確認 → G2 (kumaraswamy・invgamma・laplace・triangular・pareto・arcsine・
-  random/extra) → G3〜G9 (計画のとおり)。Node は `eval "$(fnm env)"; fnm use 24` (PATH 先頭の node は v18 で tsc が動かない)。
+- **済み**: G1 distSummary (記録 7 節) と G2 (記録 8 節: kumaraswamy・invgamma・laplace・pareto・arcsine を私、triangular を
+  独立のエージェント、乱数 random/extra を私)。G2 は確定として記録し直し済み (990341c6)。共通の部品: `src/internal/scaled.ts`
+  (位取りの倍精度二重の数と exp・log・log1p・expm1・log1mexp)、`src/internal/tails.ts`。判定の道具:
+  `scripts/precleanroom-diff.ts`、`scripts/mpmath/precleanroom_g1.py`・`precleanroom_g2.py` (`uv run --with mpmath`)。
+- **手続きの事故 (記録 8 節)**: TSDoc を抜き出す正規表現の誤りで古い triangular.ts の本体を私が読んだ → ユーザーの決定で
+  triangular は独立のエージェント (fork でない、別の作業ツリー、依頼文 `briefs/precleanroom-triangular.md`) が書いた。
+  抜き出しの道具は直した。**以後の注意**: TSDoc は `/** */` の塊だけ ("*/" を含まない形) で抜き出し、書き直したファイルの
+  TSDoc は古い版と機械で比べる (日本語の API の訳は TSDoc の文で引く)。
+- **未決 (ユーザーに相談)**: ptriang の TSDoc の例 `// 0.6666666666666667` は新しい値 (正しく丸めた 0.6666666666666666) と
+  合わない。TSDoc を直すと訳が古くなる。
+- **次**: 全体の試験 (G2 の後) の結果を確かめる → G3 記述統計 (basic・moments・table・cov・hist・quantile・rank) → G4 線形代数
+  (ops・lu) → G5 数値計算 (interp・integrate・deriv・ode・special/extra) → G6 lm・aov → G7 検定 → G8 特殊関数と移植の独自部分 →
+  G9 乱数と分布の残り。⑤ の残りは `node scripts/precleanroom-audit.mjs --check`。Node は `eval "$(fnm env)"; fnm use 24`。
 - 公開 (版・Issue・push) はまだ。終わってからユーザーに 1.38.1 (デモのフォールバックと一緒か) を聞く。
 
 ## 1.38.0 を公開した (2026-12-08、セッション 63)
