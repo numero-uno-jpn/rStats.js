@@ -12,9 +12,10 @@ describe("issue #236", () => {
     expect(s.mean).toBe(1e308);
     expect(s.variance).toBe(Infinity); // 2e308
     expect(s.mode).toBe(1e308);
-    expect(s.sd).toBe(1.4142135623730953e154);
+    // (the clean-room rewrite of 2026-12: correctly rounded, against mpmath at 400 digits on the exact doubles; experiments/precleanroom-log.md)
+    expect(s.sd).toBe(1.414213562373095e154);
     expect(s.skewness).toBe(2.1213203435596425e-154);
-    expect(s.kurtosis).toBe(6.499999999999999e-308);
+    expect(s.kurtosis).toBe(6.5e-308);
     // qnbinom(0.5): the mean, a double here (P[X <= 1e308] is 1/2 within 1e-150; NaN before the check of 2026-12, when
     // the search needed pnbinom where size + y overflows)
     expect(s.median).toBe(1e308);
@@ -79,7 +80,7 @@ describe("issue #236 follow-up: unchanged values", () => {
       sd: 100000.000005,
       median: 10000000000,
       mode: 9999999999,
-      skewness: 0.000010000000001500001,
+      skewness: 0.0000100000000015, // (the clean-room rewrite of 2026-12: correctly rounded, against mpmath at 400 digits on the exact doubles; experiments/precleanroom-log.md)
       kurtosis: 1.0000000005e-10,
     });
     expect(distSummary("nbinom", { size: 1e100, mu: 2.5 }).mode).toBe(2);
@@ -129,24 +130,26 @@ describe("issue #236 follow-up 2: moments with mu / size below 2^-26", () => {
   });
 
   it("keeps the values at and above 2^-26 and for mu = 0", () => {
-    // values before the fix
+    // the values before the fix were up to 1.6e-9 off (mean 150.0000002281563 for mu = 150); since the clean-room
+    // rewrite of 2026-12 they are correctly rounded (mpmath at 400 digits on the exact doubles; experiments/
+    // precleanroom-log.md)
     expect(distSummary("nbinom", { size: 1e10, mu: 150 })).toEqual({
-      mean: 150.0000002281563,
-      variance: 150.00000247815632,
-      sd: 12.247448815086198,
+      mean: 150,
+      variance: 150.00000225,
+      sd: 12.247448805771755,
       median: 150,
       mode: 149,
-      skewness: 0.08164965986779363,
-      kurtosis: 0.0066666671565263885,
+      skewness: 0.0816496599298899,
+      kurtosis: 0.0066666671666666686,
     });
     expect(distSummary("nbinom", { size: 2 ** 26, mu: 1 })).toEqual({
-      mean: 0.9999999999999998,
-      variance: 1.000000014901161,
-      sd: 1.0000000074505804,
+      mean: 1,
+      variance: 1.0000000149011612,
+      sd: 1.0000000074505806,
       median: 1,
       mode: 0,
-      skewness: 1.0000000223517418,
-      kurtosis: 1.0000000745058064,
+      skewness: 1.0000000223517416,
+      kurtosis: 1.0000000745058062,
     });
     // a point mass at 0
     expect(distSummary("nbinom", { size: 1e10, mu: 0 })).toEqual({

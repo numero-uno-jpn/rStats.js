@@ -20,7 +20,7 @@ describe("issue #245", () => {
       sd: 0.7071067811865476,
       median: 0.8391734950083303,
       mode: 0.5,
-      skewness: 1.414213562373095,
+      skewness: 1.4142135623730951, // the clean-room rewrite of 2026-12: correctly rounded, against mpmath at 400 digits on the exact doubles (experiments/precleanroom-log.md); 1.414213562373095 before
       kurtosis: 3,
     };
     expect(distSummary("gamma", { shape: 2, rate: 2, scale: 0.5 })).toEqual(expected);

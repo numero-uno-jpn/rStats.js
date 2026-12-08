@@ -61,12 +61,13 @@ describe("issue #249", () => {
   });
 
   it("keeps the values for a up to 100", () => {
+    // references: mpmath at 400 digits from the raw moments b B(1 + r/a, b) (the clean-room rewrite of 2026-12;
+    // experiments/precleanroom-log.md). The values before it were up to 4e-14 off (K(50, 3) skewness -1.3517442829455675).
     expectClose(K(100, 3), {
-      mean: 0.9819001437010861, variance: 0.0001290321287602092, sd: 0.011359230993346741, median: 0.9843396545662624,
-      mode: 0.9890076253448646, skewness: -1.406422245384422, kurtosis: 3.1435878174730094,
+      mean: 0.98190014370108603, variance: 0.00012903212876020936, sd: 0.011359230993346749, median: 0.9843396545662624,
+      mode: 0.9890076253448646, skewness: -1.4064222453843921, kurtosis: 3.1435878174729481,
     });
-    // Linux's libm gives 9.445000209487072 (relative 1.1e-15), the Windows one 9.445000209487082
-    expect(rel(K(100, 0.5).kurtosis, 9.445000209487082)).toBeLessThan(4e-15);
-    expect(rel(K(50, 3).skewness, -1.3517442829455675)).toBeLessThan(4e-15);
+    expect(rel(K(100, 0.5).kurtosis, 9.4450002094873367)).toBeLessThan(4e-15);
+    expect(rel(K(50, 3).skewness, -1.3517442829455112)).toBeLessThan(4e-15);
   });
 });

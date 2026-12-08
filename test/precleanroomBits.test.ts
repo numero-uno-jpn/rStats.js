@@ -1,6 +1,8 @@
-// The clean-room rewrite of 2026-12 (experiments/precleanroom-log.md) keeps the results of the old code: the new code
-// gives, for the cases of test/helpers/precleanroomCases.ts, what scripts/precleanroom-bits.mjs recorded with the old
-// code (test/fixtures/precleanroom-bits.json), bit for bit, except the differences decided in the log (`decided`).
+// The clean-room rewrite of 2026-12 (experiments/precleanroom-log.md): for the cases of test/helpers/
+// precleanroomCases.ts, scripts/precleanroom-bits.mjs records the results of the old code of a group before it is
+// rewritten (test/fixtures/precleanroom-bits.json), and those of the new code once the differences are decided
+// against high-precision references (the group is then "settled"; experiments/precleanroom-<group>-differences.txt).
+// This test keeps them bit for bit, except the cases listed in `decided`.
 // The record is of one platform (the last bits of Math.log, Math.pow and the like differ between macOS and Linux), so
 // a group is compared only on the platform it was recorded on.
 import { readFileSync } from "node:fs";
@@ -10,6 +12,7 @@ import { outcome, precleanroomCases } from "./helpers/precleanroomCases.js";
 
 interface Group {
   commit: string;
+  settled?: boolean;
   platform: string;
   results: Record<string, unknown>;
 }
@@ -21,7 +24,7 @@ const decided: Record<string, Record<string, string>> = {};
 const cases = precleanroomCases();
 for (const [group, rec] of Object.entries(fixture.groups)) {
   const here = `${platform}-${arch}` === rec.platform;
-  describe.skipIf(!here)(`${group} keeps the results of ${rec.commit}`, () => {
+  describe.skipIf(!here)(`${group} keeps the results of ${rec.commit}${rec.settled ? " (settled)" : ""}`, () => {
     const mine = cases.filter((c) => c.group === group);
     it("has the recorded cases", () => expect(mine.map((c) => c.name).sort()).toEqual(Object.keys(rec.results).sort()));
     const changed: string[] = [];

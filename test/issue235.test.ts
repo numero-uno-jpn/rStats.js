@@ -42,16 +42,16 @@ describe("issue #235", () => {
   it("keeps the values where the closed forms are in range", () => {
     expect(distSummary("f", { df1: 3, df2: 9 })).toMatchObject({
       variance: 2.204081632653061,
-      sd: 1.4846149779161804,
+      sd: 1.4846149779161806, // (the clean-room rewrite of 2026-12: correctly rounded, against mpmath at 400 digits on the exact doubles; experiments/precleanroom-log.md)
       skewness: 5.003702332976757,
       kurtosis: 124.66666666666667,
     });
     expect(distSummary("f", { df1: 1e-300, df2: 1e10 })).toMatchObject({
-      variance: 2.0000000011999996e300,
-      sd: 1.4142135627973589e150,
-      skewness: 2.8284271255947178e150,
-      kurtosis: 1.20000000096e301,
+      variance: 2.0000000011999999e300,
+      sd: 1.414213562797359e150,
+      skewness: 2.828427125594718e150,
+      kurtosis: 1.2000000009599999e301,
     });
-    expect(distSummary("f", { df1: 1e-310, df2: 10 }).sd).toBe(2.0412414523193185e155);
+    expect(distSummary("f", { df1: 1e-310, df2: 10 }).sd).toBe(2.0412414523193182e155);
   });
 });

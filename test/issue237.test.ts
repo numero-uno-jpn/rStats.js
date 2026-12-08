@@ -46,7 +46,7 @@ describe("issue #237", () => {
       sd: 3.5355339059327377e74,
       mode: 5e149,
     });
-    expect(distSummary("hyper", { m: 1e300, n: 1e300, k: 7 })).toMatchObject({ mean: 3.4999999999999996, variance: 1.7499999999999998, mode: 4 });
+    expect(distSummary("hyper", { m: 1e300, n: 1e300, k: 7 })).toMatchObject({ mean: 3.5, variance: 1.75, mode: 4 }); // the clean-room rewrite of 2026-12: correctly rounded, against mpmath at 400 digits on the exact doubles (experiments/precleanroom-log.md); 3.4999999999999996 and 1.7499999999999998 before
     expect(distSummary("hyper", { m: 10, n: 7, k: 8 })).toMatchObject({ mode: 5 });
   });
 });

@@ -24,7 +24,7 @@ describe("issue #241", () => {
 
   it("keeps the values where both ratios are normal", () => {
     expect(sd(1e-320, 1e-300)).toBe(9.999944335758489e-11);
-    expect(sd(5e-324, 1)).toBe(1.5717277847026285e-162);
+    expect(sd(5e-324, 1)).toBe(1.5717277847026288e-162); // the clean-room rewrite of 2026-12: correctly rounded, against mpmath at 400 digits on the exact doubles (experiments/precleanroom-log.md); 1.5717277847026285e-162 before
     expect(sd(2, 3)).toBe(0.2);
   });
 });
