@@ -114,7 +114,8 @@ windows-1252、警告つき) で読み、`encoding: "windows-1252"` で haven �
 Fisher-Jenks・Jenks・等間隔)、単純ベイズの分類器とその予測 (`e1071::naiveBayes`・`predict`: 数値の列は正規分布、
 カテゴリの列は Laplace 平滑化つきの度数)、1 次元の最適な k-means (`Ckmeans.1d.dp`。参照のイメージに
 足して、関数を呼ぶだけの黒箱として照合する: ユーザーの決定、2026-12-08)。関数 6〜8 個、1 版の大きさ。`classIntervals` は R にある
-style をすべて (ユーザーの決定、2026-12-08: 案どおりの範囲)。simple-statistics のパーセプトロンは入れない
+style をすべて (ユーザーの決定、2026-12-08: 案どおりの範囲)。1.38.0 で済み: `silhouette`・`ckmeans`・`classIntervals` (14 の style すべて。
+乱数を使う style も R と同じ乱数の状態を残す)・`naiveBayes`・`naiveBayesPredict`。simple-statistics のパーセプトロンは入れない
 (対象外の節)。その後に 2026-12-04 の計画の候補: 計数データの回帰 (MASS の
 `glm.nb`・`negative.binomial`、lme4 の `glmer.nb`)、相関のある誤差と反復測定 (nlme の `gls`・`lme`)、ブートストラップ (boot の
 `boot`・`boot.ci`)、一般化加法モデル (mgcv の `gam`)。この 4 つの間の順番は未定。

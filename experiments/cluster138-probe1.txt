@@ -1,0 +1,120 @@
+
+== silhouette
+-- silhouette 
+ num [1:9, 1:3] 1 1 1 2 2 2 3 3 3 2 2 2 1 1 1 ...
+ - attr(*, "dimnames")=List of 2
+  ..$ : NULL
+  ..$ : chr [1:3] "cluster" "neighbor" "sil_width"
+-- silhouette attributes 
+List of 1
+ $ Ordered: logi FALSE
+-- summary 
+List of 7
+ $ si.summary     : 'summaryDefault' Named num [1:6] 0.672413793103 0.75 0.8125 0.803968654075 0.85 0.888888888889
+  ..- attr(*, "names")= chr [1:6] "Min." "1st Qu." "Median" "Mean" "3rd Qu." "Max."
+ $ clus.avg.widths: num [1:3(1d)] 0.850462962962963 0.850462962962963 0.710980036297641
+  ..- attr(*, "dimnames")=List of 1
+  .. ..$ : chr [1:3] "1" "2" "3"
+ $ clus.sizes     : 'table' int [1:3(1d)] 3 3 3
+  ..- attr(*, "dimnames")=List of 1
+  .. ..$ cl: chr [1:3] "1" "2" "3"
+ $ avg.width      : num 0.803968654074522
+ $ call           : language silhouette.default(x = cl, dist = dist(x))
+ $ codes          : NULL
+ $ Ordered        : logi FALSE
+ - attr(*, "class")= chr "summary.silhouette"
+-- singleton cluster 
+ num [1:5, 1:3] 1 1 2 3 3 2 2 1 2 2 0.75 0.666666666666667 0 0.75 0.8
+ - attr(*, "dimnames")=List of 2
+  ..$ : NULL
+  ..$ : chr [1:3] "cluster" "neighbor" "sil_width"
+-- one cluster 
+ logi NA
+
+== classIntervals
+fixed     brks=  0, 10, 50,150  attrs=style,nobs,call,intervalClosure
+sd        brks=-13.0098985502134, 31.4166666666667, 75.8432318835467,120.2697971004268,164.6963623173068  attrs=style,parameters,nobs,call,intervalClosure
+equal     brks=  1.00, 36.75, 72.50,108.25,144.00  attrs=style,nobs,call,intervalClosure
+pretty    brks=  0, 50,100,150  attrs=style,nobs,call,intervalClosure
+quantile  brks=  1.00,  2.75, 10.50, 39.25,144.00  attrs=style,nobs,call,intervalClosure
+kmeans    brks=  1.0, 27.5, 72.0,116.5,144.0  attrs=style,parameters,nobs,call,intervalClosure
+hclust    brks=  1.0, 27.5, 72.0,116.5,144.0  attrs=style,parameters,nobs,call,intervalClosure
+Committee Member: 1(1)(2)(3)(4)(5)(6)(7)(8)(9)(10)(11)(12)(13)(14)(15)(16)(17)(18)(19)(20)Error in bclust(x = var, centers = n, ...) : 
+  Could not find valid cluster solution in 20 replications
+
+Committee Member: 1(1) 2(1) 3(1) 4(1) 5(1) 6(1) 7(1) 8(1) 9(1) 10(1)
+Computing Hierarchical Clustering
+bclust    brks=  0.805356133263558, 27.462537486804649, 71.987137481383982,116.480436697322872,144.077092622593057  attrs=style,parameters,nobs,call,intervalClosure
+fisher    brks=  1.0, 27.5, 72.0,116.5,144.0  attrs=style,parameters,nobs,call,intervalClosure
+jenks     brks=  1, 21, 55, 89,144  attrs=style,nobs,call,intervalClosure
+dpih      brks=  1.0000000000000, 27.5331231988461, 54.0662463976922, 80.5993695965383,107.1324927953844,133.6656159942305  attrs=style,nobs,call,intervalClosure
+headtails brks=  1.0000000000000, 31.4166666666667, 80.5000000000000,144.0000000000000  attrs=style,nobs,call,intervalClosure
+maximum   brks=  1.0, 44.5, 72.0,116.5,144.0  attrs=style,nobs,call,intervalClosure
+box       brks=  -Inf,-52.00,  2.75, 10.50, 39.25, 94.00,144.00  attrs=style,nobs,call,intervalClosure
+Warning message:
+In classIntervals(v, n = 4, style = st) : jittering in bclust
+-- classIntervals object (quantile) 
+List of 5
+ $ var    : num [1:12] 1 2 2 3 5 8 13 21 34 55 89 144
+ $ brks   : num [1:5] 1 2.75 10.5 39.25 144
+ $ style  : chr "quantile"
+ $ nobs   : int 11
+ $ closure: chr "left"
+
+== naiveBayes
+-- model 
+List of 4
+ $ apriori  : 'table' int [1:2(1d)] 3 3
+  ..- attr(*, "dimnames")=List of 1
+  .. ..$ Y: chr [1:2] "a" "b"
+ $ tables   :List of 2
+  ..$ x1: num [1:2, 1:2] 1.5 4.16666666666667 0.5 1.25830573921179
+  .. ..- attr(*, "dimnames")=List of 2
+  .. .. ..$ Y : chr [1:2] "a" "b"
+  .. .. ..$ x1: NULL
+  ..$ x2: 'table' num [1:2, 1:2] 0.333333333333333 0.666666666666667 0.666666666666667 0.333333333333333
+  .. ..- attr(*, "dimnames")=List of 2
+  .. .. ..$ Y : chr [1:2] "a" "b"
+  .. .. ..$ x2: chr [1:2] "u" "v"
+ $ levels   : chr [1:2] "a" "b"
+ $ isnumeric: Named logi [1:2] TRUE FALSE
+  ..- attr(*, "names")= chr [1:2] "x1" "x2"
+-- predict class 
+ Factor w/ 2 levels "a","b": 1 2 2
+-- predict raw 
+ num [1:3, 1:2] 9.44226351632048e-01 1.98574275382351e-09 3.33333333333333e-01 5.57736483679521e-02 9.99999998014257e-01 6.66666666666667e-01
+ - attr(*, "dimnames")=List of 2
+  ..$ : NULL
+  ..$ : chr [1:2] "a" "b"
+-- laplace 1 tables$x2 
+ 'table' num [1:2, 1:2] 0.4 0.6 0.6 0.4
+ - attr(*, "dimnames")=List of 2
+  ..$ Y : chr [1:2] "a" "b"
+  ..$ x2: chr [1:2] "u" "v"
+
+== Ckmeans.1d.dp
+-- Ckmeans k=3 
+List of 8
+ $ cluster     : int [1:10] 1 2 1 2 3 3 3 1 2 1
+ $ centers     : num [1:3] -1 2 5
+ $ withinss    : num [1:3] 0 0 2
+ $ size        : num [1:3] 4 3 3
+ $ totss       : num 64.1
+ $ tot.withinss: num 2
+ $ betweenss   : num 62.1
+ $ BIC         : Named num -48.4184225034389
+  ..- attr(*, "names")= chr "k=3"
+-- Ckmeans k=1..9 (BIC) 
+Warning message:
+In cluster.1d.dp(x, k, y, method, estimate.k, "L2", deparse(substitute(x)),  :
+  Max number of clusters is greater than the unique number of
+elements in the input vector, and k.max is set to the number of
+unique number of input values.
+
+List of 5
+ $ cluster : int [1:10] 1 2 1 2 3 3 3 1 2 1
+ $ centers : num [1:3] -1 2 5
+ $ size    : num [1:3] 4 3 3
+ $ withinss: num [1:3] 0 0 2
+ $ BIC     : Named num [1:5] -51.6161387159856 -49.4661901138597 -48.4184225034389 -55.6497705425857 -62.9421350361136
+  ..- attr(*, "names")= chr [1:5] "k=1" "k=2" "k=3" "k=4" "k=5"

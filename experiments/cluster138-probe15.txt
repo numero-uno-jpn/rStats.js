@@ -1,0 +1,6 @@
+30 rows, 15 distinct, k 20               uses 24 : more cluster centers than distinct data points.
+30 rows, 19 distinct, k 20               uses 24 : more cluster centers than distinct data points.
+30 rows, 3 distinct, k 5                 uses 5 : more cluster centers than distinct data points.
+12 rows, k 20                            uses 0 : cannot take a sample larger than the population when 'replace = FALSE'
+6 rows 5 distinct, k 6                   uses 6 : more cluster centers than distinct data points.
+40 rows, 30 distinct, k 20 (ok)          uses 54 : ok

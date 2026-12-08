@@ -1,0 +1,26 @@
+base.centers 3 k 2: ok 2
+base.centers 3 k 3: ok 3
+base.centers 3 k 4: subscript out of bounds
+base.centers 3 k 5: subscript out of bounds
+base.centers 3 k 6: subscript out of bounds
+base.centers 3 k 9: subscript out of bounds
+base.centers 5 k 2: ok 2
+base.centers 5 k 3: ok 3
+base.centers 5 k 4: ok 4
+base.centers 5 k 5: ok 5
+base.centers 5 k 6: subscript out of bounds
+base.centers 5 k 9: subscript out of bounds
+base.centers 8 k 2: ok 2
+base.centers 8 k 3: ok 3
+base.centers 8 k 4: ok 4
+base.centers 8 k 5: ok 5
+base.centers 8 k 6: ok 6
+base.centers 8 k 9: subscript out of bounds
+maxcluster 3 k 3: ok 3
+maxcluster 3 k 4: subscript out of bounds
+maxcluster 3 k 6: subscript out of bounds
+maxcluster 5 k 3: ok 3
+maxcluster 5 k 4: ok 4
+maxcluster 5 k 6: subscript out of bounds
+k 25 (default maxcluster): subscript out of bounds 
+k 20: ok 

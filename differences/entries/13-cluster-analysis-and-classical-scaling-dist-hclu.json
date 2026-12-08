@@ -650,6 +650,251 @@
         "topic:overflow",
         "topic:tail"
       ]
+    },
+    {
+      "id": "D1389",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Cluster analysis and classical scaling: dist, hclust, kmeans and cmdscale"
+        ],
+        "ja": [
+          "クラスタ分析と古典的多次元尺度法: dist・hclust・kmeans・cmdscale"
+        ]
+      },
+      "version": "1.38.0",
+      "text": {
+        "en": "- **Ckmeans.1d.dp with missing values** (`ckmeans`, 1.38.0): Ckmeans.1d.dp 4.3.6 does not check for NA: it clusters\n  the other values and returns NA centers, sums of squares and BIC (a cluster that holds the NA); rStats.js refuses\n  missing values (\"x must have finite values only\").",
+        "ja": "- **欠測値のある Ckmeans.1d.dp** (`ckmeans`、1.38.0): Ckmeans.1d.dp 4.3.6 は NA を点検せず、残りの値を分けて、NA を含む群の\n  中心・平方和・BIC を NA で返します。rStats.js は欠測値を受け付けません (\"x must have finite values only\")。"
+      },
+      "functions": [
+        "ckmeans"
+      ],
+      "rFunctions": [
+        "Ckmeans.1d.dp::Ckmeans.1d.dp()"
+      ],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-fails",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/cluster138-log.md"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-08"
+      },
+      "notes": "",
+      "tags": [
+        "area:multivariate-analysis",
+        "pkg:Ckmeans.1d.dp",
+        "topic:missing"
+      ]
+    },
+    {
+      "id": "D1390",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Cluster analysis and classical scaling: dist, hclust, kmeans and cmdscale"
+        ],
+        "ja": [
+          "クラスタ分析と古典的多次元尺度法: dist・hclust・kmeans・cmdscale"
+        ]
+      },
+      "version": "1.38.0",
+      "text": {
+        "en": "- **Ckmeans.1d.dp on equal values with unequal weights** (`ckmeans`, 1.38.0): when every value is the same, the size of\n  the one cluster is n times the first weight (n = 5 and y = 4, 4, 2, 2, 5: 20) instead of the sum of the weights (17),\n  which it gives for any other data; rStats.js gives the sum of the weights.",
+        "ja": "- **等しくない重みで値がすべて等しい Ckmeans.1d.dp** (`ckmeans`、1.38.0): 値がすべて同じとき、ただ 1 つの群の大きさが重みの和\n  (17) でなく n × 最初の重み (n = 5、y = 4, 4, 2, 2, 5 で 20) になります。ほかのデータでは重みの和です。rStats.js は重みの和を\n  返します。"
+      },
+      "functions": [
+        "ckmeans"
+      ],
+      "rFunctions": [
+        "Ckmeans.1d.dp::Ckmeans.1d.dp()"
+      ],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-bug",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "confirmed",
+        "basis": "the size is the sum of the weights for every other input; for equal values it is n times the first weight (experiments/cluster138-log.md 8)"
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/cluster138-log.md"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-08"
+      },
+      "notes": "",
+      "tags": [
+        "area:multivariate-analysis",
+        "pkg:Ckmeans.1d.dp",
+        "topic:weights"
+      ]
+    },
+    {
+      "id": "D1391",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Cluster analysis and classical scaling: dist, hclust, kmeans and cmdscale"
+        ],
+        "ja": [
+          "クラスタ分析と古典的多次元尺度法: dist・hclust・kmeans・cmdscale"
+        ]
+      },
+      "version": "1.38.0",
+      "text": {
+        "en": "- **naiveBayes with a character predictor and laplace** (`naiveBayes`, 1.38.0): e1071 1.7.17 smooths a predictor's\n  conditional probabilities as (count + laplace) / (n + laplace × the number of levels), but for a character column\n  (not a factor) the number of levels is taken as 0, so its probabilities in a class add up to more than 1 (1.5 in one\n  case); factors and logicals are smoothed as documented. rStats.js smooths a character column like a factor of its\n  distinct values.",
+        "ja": "- **文字列の予測変数と laplace の naiveBayes** (`naiveBayes`、1.38.0): e1071 1.7.17 は条件つき確率を (度数 + laplace) /\n  (n + laplace × 水準の数) で平滑化しますが、文字列の列 (因子でない) では水準の数を 0 とするので、ある級での確率の和が 1 を超え\n  ます (1.5 の例も)。因子と論理値は説明どおりです。rStats.js は文字列の列を、その異なる値を水準とする因子と同じに平滑化します。"
+      },
+      "functions": [
+        "naiveBayes"
+      ],
+      "rFunctions": [
+        "e1071::naiveBayes()"
+      ],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-bug",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "confirmed",
+        "basis": "the smoothed probabilities of a character predictor in a class sum to more than 1; a factor of the same values is smoothed as documented (experiments/cluster138-log.md 8)"
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/cluster138-log.md"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-08"
+      },
+      "notes": "",
+      "tags": [
+        "area:multivariate-analysis",
+        "pkg:e1071"
+      ]
+    },
+    {
+      "id": "D1392",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Cluster analysis and classical scaling: dist, hclust, kmeans and cmdscale"
+        ],
+        "ja": [
+          "クラスタ分析と古典的多次元尺度法: dist・hclust・kmeans・cmdscale"
+        ]
+      },
+      "version": "1.38.0",
+      "text": {
+        "en": "- **classInt's jenks on values with a large common part** (`classIntervals`, 1.38.0): with values such as 95.3674404 to\n  95.3674444 (differences near 1e-6), classInt 0.4.11's jenks loses the digits of its sums of squares and chooses a\n  partition that is not the optimum (within sum of squares 4.33e-12 against 3.37e-12 by exact arithmetic,\n  experiments/cluster138-log.md 8); rStats.js's dynamic programming works about a central value and finds the optimum.",
+        "ja": "- **大きな共通部分のある値での classInt の jenks** (`classIntervals`、1.38.0): 95.3674404〜95.3674444 のような値 (差は 1e-6 程度)\n  では、classInt 0.4.11 の jenks は平方和の桁を失い、最適でない分け方を選びます (群内平方和 4.33e-12、厳密な計算での最適は\n  3.37e-12。experiments/cluster138-log.md 8)。rStats.js の動的計画法は中央の値からの差で計算し、最適を見つけます。"
+      },
+      "functions": [
+        "classIntervals"
+      ],
+      "rFunctions": [
+        "classInt::classIntervals()"
+      ],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-inaccurate",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "confirmed",
+        "basis": "exact rational arithmetic: the within sum of squares of R's partition is 4.33e-12, of the optimum 3.37e-12 (experiments/cluster138-log.md 8)"
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/cluster138-log.md"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-08"
+      },
+      "notes": "",
+      "tags": [
+        "area:multivariate-analysis",
+        "pkg:classInt",
+        "topic:intervals"
+      ]
+    },
+    {
+      "id": "D1393",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Cluster analysis and classical scaling: dist, hclust, kmeans and cmdscale"
+        ],
+        "ja": [
+          "クラスタ分析と古典的多次元尺度法: dist・hclust・kmeans・cmdscale"
+        ]
+      },
+      "version": "1.38.0",
+      "text": {
+        "en": "- **classInt's fisher with breaks outside the data** (`classIntervals`, 1.38.0): on small values (near 1e-5, with\n  ties, an outlier and largeN forcing the sample), classInt 0.4.11's fisher returned the breaks 0, 5.0e30, -5.0e30,\n  -5.7e-6, 3.8e-4: out of order and far outside the data. rStats.js returns the optimal breaks of the same sample.",
+        "ja": "- **データの外に区切りを返す classInt の fisher** (`classIntervals`、1.38.0): 小さな値 (1e-5 程度、同順位・外れ値あり、largeN で\n  標本化) で、classInt 0.4.11 の fisher は区切り 0, 5.0e30, -5.0e30, -5.7e-6, 3.8e-4 を返しました。順序が乱れ、データから遠く\n  外れています。rStats.js は同じ標本の最適な区切りを返します。"
+      },
+      "functions": [
+        "classIntervals"
+      ],
+      "rFunctions": [
+        "classInt::classIntervals()"
+      ],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-bug",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "confirmed",
+        "basis": "breaks out of order and 1e35 times outside the range of the data (experiments/cluster138-log.md 8)"
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/cluster138-log.md"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-08"
+      },
+      "notes": "",
+      "tags": [
+        "area:multivariate-analysis",
+        "pkg:classInt",
+        "topic:intervals",
+        "topic:ties"
+      ]
     }
   ]
 }

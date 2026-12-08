@@ -6,6 +6,10 @@ export { lda, ldaPredict, type LdaOptions, type LdaPredictionOptions, type LdaFi
 export { dist, asDist, type DistMethod, type DistResult, type DistOptions, type AsDistOptions } from "../multivariate/dist.js";
 export { hclust, cutree, type HclustMethod, type HclustFit, type HclustOptions, type CutreeOptions, type CutreeResult } from "../multivariate/hclust.js";
 export { kmeans, type KmeansFit, type KmeansOptions, type KmeansTable, type KmeansInputTable } from "../multivariate/kmeans.js";
+export { silhouette, type SilhouetteResult } from "../multivariate/silhouette.js";
+export { ckmeans, type CkmeansFit, type CkmeansOptions } from "../multivariate/ckmeans.js";
+export { classIntervals, type ClassIntervalsOptions, type ClassIntervalsResult, type ClassIntervalStyle } from "../multivariate/classIntervals.js";
+export { naiveBayes, naiveBayesPredict, type NaiveBayesFit, type NaiveBayesOptions, type NaiveBayesPredictOptions, type NaiveBayesTable } from "../multivariate/naiveBayes.js";
 export {
   mahalanobis, covWt, cov2cor, princomp, princompPredict, princompSummary, varimax, promax,
   type MahalanobisOptions, type CovWtOptions, type CovWtResult, type PrincompOptions, type PrincompResult, type VarimaxOptions, type PromaxOptions,

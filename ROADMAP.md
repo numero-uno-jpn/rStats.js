@@ -132,7 +132,8 @@ rStats.js's `kmeans`, `hclust`, `cutree` and `lda`: silhouette widths (`cluster:
 (`e1071::naiveBayes`, `predict`: Gaussian for numbers, counts with Laplace smoothing for categories) and optimal
 one-dimensional k-means (`Ckmeans.1d.dp`, added to the reference image and called as a black box: the user,
 2026-12-08). About 6 to 8 functions, one version; `classIntervals` with all of R's styles (the user, 2026-12-08: the
-scope as proposed). simple-statistics' perceptron
+scope as proposed). Done in 1.38.0: `silhouette`, `ckmeans`, `classIntervals` (all 14 styles; the random ones leave
+R's random stream where R leaves it), `naiveBayes` and `naiveBayesPredict`. simple-statistics' perceptron
 is left out (see Out of scope). After them, the candidates of the plan of 2026-12-04:
 count regression (MASS's `glm.nb`, `negative.binomial`, lme4's `glmer.nb`), correlated errors and repeated measures
 (nlme's `gls` and `lme`), the bootstrap (boot's `boot` and `boot.ci`) and generalised additive models (mgcv's `gam`),

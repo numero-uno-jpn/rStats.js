@@ -67,6 +67,8 @@ each function in detail: [the API reference](https://numero-uno-jpn.github.io/rS
 | `ca::ca()` | `ca` | Computes simple correspondence analysis of a contingency table. |
 | `ca::cacoord()` | `caCoord` | Computes row and column coordinates for a correspondence-analysis map. |
 | `stats::cancor()` | `cancor` | Canonical correlation analysis. |
+| `Ckmeans.1d.dp::Ckmeans.1d.dp()` | `ckmeans` | Optimal one-dimensional k-means: the split of the values into k clusters of consecutive values that minimises the within-cluster sum of squares, by dynamic programming; with a range of k, the k of the largest Bayesian information criterion. |
+| `classInt::classIntervals()` | `classIntervals` | Class intervals of a numeric variable, as for a choropleth map: the breaks of n classes by one of classInt's 14 styles. |
 | `cmdscale()` | `cmdscale` | Classical multidimensional scaling of a dissimilarity structure. |
 | `cov.wt()` | `covWt` | Weighted covariance matrix of the rows of `x`. |
 | `cov2cor()` | `cov2cor` | The correlation matrix of a covariance matrix. |
@@ -79,11 +81,14 @@ each function in detail: [the API reference](https://numero-uno-jpn.github.io/rS
 | `mahalanobis()` | `mahalanobis` | Squared Mahalanobis distances' cov^-1 of the rows of `x`. |
 | `stats::manova()` | `manova` | Fit a multivariate analysis of variance model with sequential terms. |
 | `ca::mjca()` | `mjca` | Computes multiple correspondence analysis for categorical columns. |
+| `e1071::naiveBayes()` | `naiveBayes` | A naive Bayes classifier: class priors from the class counts, a normal density within each class for each numeric predictor and the proportions of the levels within each class for each categorical one. |
 | `predict.lda()` | `ldaPredict` | Plug-in prediction for a fitted `lda` model. |
+| `e1071::predict.naiveBayes()` | `naiveBayesPredict` | The classes of new rows from a `naiveBayes` classifier. |
 | `predict.princomp()` | `princompPredict` | The scores of new rows on the components of a `princomp` fit. |
 | `princomp()` | `princomp` | Principal components analysis by the eigenvectors of the covariance or correlation matrix. |
 | `promax()` | `promax` | Promax rotation of a loadings matrix after a normalised varimax. |
 | `MASS::sammon()` | `sammon` | Maps dissimilarities into a lower-dimensional configuration by minimizing Sammon stress. |
+| `cluster::silhouette()` | `silhouette` | Silhouette widths of a clustering: for each observation, how much closer it is to its own cluster than to the nearest other one, with the summary of `summary.silhouette`. |
 | `summary.ca()` | `caSummary` | Summarizes eigenvalues and row and column contributions from correspondence analysis. |
 | `summary.manova()` | `manovaSummary` | Summary tables for all four MANOVA statistics, with optional sequential intercept row. |
 | `summary.princomp()` | `princompSummary` | The importance of the components of a `princomp` fit: their standard deviations, proportions of the variance and cumulative proportions. |

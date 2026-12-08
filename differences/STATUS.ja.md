@@ -2,15 +2,15 @@
 
 このディレクトリのデータベースから `node scripts/differences.mjs render` で生成しています。直接は編集しません。仕組みは [README.ja.md](README.ja.md)、文書は [docs/ja/differences-from-r.md](../docs/ja/differences-from-r.md)、[一覧の画面](../docs/differences/index.html)。
 
-項目 1388 件 (箇条書き 946、表の行 442)、報告 69 件。
+項目 1393 件 (箇条書き 951、表の行 442)、報告 69 件。
 
 ## 分類ごと
 
 | 分類 | 件数 | 意味 |
 |---|---|---|
-| `r-inaccurate` | 214 | R の数値が不正確 (rStats.js の方が真の値に近い) |
-| `r-fails` | 370 | R が止まる・NA などを返す (rStats.js は値を返す) |
-| `r-bug` | 103 | R の誤り (疑い・確定)。rStats.js は真似ない |
+| `r-inaccurate` | 215 | R の数値が不正確 (rStats.js の方が真の値に近い) |
+| `r-fails` | 371 | R が止まる・NA などを返す (rStats.js は値を返す) |
+| `r-bug` | 106 | R の誤り (疑い・確定)。rStats.js は真似ない |
 | `design-choice` | 590 | rStats.js の設計上の選択 |
 | `matched` | 47 | R に合わせたもの (R の癖も含む) |
 | `unsupported` | 33 | rStats.js にない R の機能 |
@@ -20,15 +20,15 @@
 
 | 判定 | 件数 | 意味 |
 |---|---|---|
-| `n/a` | 1275 | 該当しない |
+| `n/a` | 1276 | 該当しない |
 | `suspected` | 60 | 疑い |
-| `confirmed` | 46 | 確定 |
+| `confirmed` | 50 | 確定 |
 | `not-a-bug` | 6 | 誤りではない |
 | `undecided` | 1 | 調査中 |
 
 ## 確認
 
-確認済み 1388 件、未確認 0 件 (取り込み時の分類と判定は、確認するまでは節と語からの推定です)。
+確認済み 1393 件、未確認 0 件 (取り込み時の分類と判定は、確認するまでは節と語からの推定です)。
 
 ## 元の節ごと (表に組み直す前の文書の節)
 
@@ -46,7 +46,7 @@
 | 混合モデルの confint と simulate | 20 | 3 | 7 | 3 | 7 |  |  |  |
 | 小さな検定: Tamhane の T2・Page の検定・Grubbs の検定 | 12 |  | 1 | 1 | 10 |  |  |  |
 | 多変量解析: manova・lda・cancor | 10 |  | 2 | 2 | 3 |  |  | 3 |
-| クラスタ分析と古典的多次元尺度法: dist・hclust・kmeans・cmdscale | 14 |  | 2 | 2 | 10 |  |  |  |
+| クラスタ分析と古典的多次元尺度法: dist・hclust・kmeans・cmdscale | 19 | 1 | 3 | 5 | 10 |  |  |  |
 | 自己相関・対応分析・非計量の尺度法 (1.11.0) | 27 |  | 3 | 2 | 20 |  | 1 | 1 |
 | 傾向スコアのマッチングと条件付きロジスティック回帰 (1.12.0) | 14 | 1 | 2 |  | 11 |  |  |  |
 | 逆確率重み付け (1.13.0) | 21 |  |  |  | 18 |  | 2 | 1 |
@@ -97,7 +97,7 @@
 | メタ分析 (`meta-analysis`) | 64 | 12 | 11 | 3 | 30 | 3 | 3 | 2 |
 | 推定周辺平均 (`estimated-marginal-means`) | 37 | 6 | 9 | 1 | 17 |  | 4 |  |
 | 因果推論 (`causal-inference`) | 43 | 1 | 3 |  | 36 |  | 2 | 1 |
-| 多変量解析 (`multivariate-analysis`) | 43 |  | 7 | 5 | 27 |  | 1 | 3 |
+| 多変量解析 (`multivariate-analysis`) | 48 | 1 | 8 | 8 | 27 |  | 1 | 3 |
 | 時系列 (`time-series`) | 74 | 7 | 8 | 17 | 35 | 1 |  | 6 |
 | 平滑化 (`smoothing`) | 32 |  | 3 | 8 | 19 |  | 1 | 1 |
 | 描画用のデータ (`plot-data`) | 15 |  |  |  | 13 |  | 2 |  |
@@ -154,9 +154,9 @@
 | `betareg` | 5 |  | 2 |  | 2 |  | 1 |  |
 | `clinfun` | 5 | 4 |  | 1 |  |  |  |  |
 | `cmprsk` | 5 |  | 1 | 1 | 3 |  |  |  |
+| `e1071` | 5 | 1 | 2 | 1 | 1 |  |  |  |
 | `deSolve` | 4 |  | 2 |  |  | 1 | 1 |  |
 | `dunn.test` | 4 |  | 1 | 1 | 2 |  |  |  |
-| `e1071` | 4 | 1 | 2 |  | 1 |  |  |  |
 | `epitools` | 4 | 2 | 1 |  | 1 |  |  |  |
 | `equivalence` | 4 |  | 1 | 1 | 2 |  |  |  |
 | `nortest` | 4 |  | 1 | 1 | 2 |  |  |  |
@@ -168,6 +168,8 @@
 | `WeightIt` | 3 |  |  |  | 2 |  | 1 |  |
 | `AER` | 2 |  | 1 |  |  |  |  | 1 |
 | `BSDA` | 2 |  | 1 |  | 1 |  |  |  |
+| `Ckmeans.1d.dp` | 2 |  | 1 | 1 |  |  |  |  |
+| `classInt` | 2 | 1 |  | 1 |  |  |  |  |
 | `coin` | 2 | 1 |  |  | 1 |  |  |  |
 | `lawstat` | 2 | 1 |  |  | 1 |  |  |  |
 | `multcomp` | 2 | 1 |  |  | 1 |  |  |  |
@@ -198,9 +200,9 @@
 | `cancellation` | 79 | 引き算や近い値による桁落ち | 35 | 15 | 2 | 19 | 3 |  | 5 |
 | `overflow` | 299 | 倍精度の範囲を超える桁あふれ・アンダーフロー | 45 | 186 | 4 | 60 | 1 |  | 3 |
 | `scale` | 158 | 単位への不変性: 10 や 2 の冪倍したデータ、大きな共通の値 | 19 | 92 | 2 | 44 |  |  | 1 |
-| `ties` | 62 | 同順位 | 2 | 12 | 7 | 31 | 5 | 3 | 2 |
+| `ties` | 63 | 同順位 | 2 | 12 | 8 | 31 | 5 | 3 | 2 |
 | `degenerate` | 212 | 退化した入力: 分散 0、定数、完全な当てはめ、特異行列、1 群・1 観測、空 | 15 | 55 | 15 | 104 | 9 | 2 | 12 |
-| `missing` | 110 | 欠測値 (データの NA・NaN) | 1 | 42 | 5 | 55 | 3 | 2 | 2 |
+| `missing` | 111 | 欠測値 (データの NA・NaN) | 1 | 43 | 5 | 55 | 3 | 2 | 2 |
 | `infinite-input` | 17 | データの無限大 |  | 2 |  | 14 | 1 |  |  |
 | `validation` | 191 | 入力の検査: 一方でエラー、他方で通るもの | 5 | 24 | 12 | 139 | 9 | 1 | 1 |
 | `convergence` | 213 | 反復と最適化: 止まる所、最大点、初期値 | 40 | 47 | 14 | 87 | 9 | 4 | 12 |
@@ -209,12 +211,12 @@
 | `large` | 63 | 大きな規模: 速さ、メモリ、大きさの上限 | 8 | 11 | 7 | 36 | 1 |  |  |
 | `interface` | 85 | 入出力: 名前、引数、オプション、結果の形 | 1 | 15 | 4 | 59 | 4 | 2 |  |
 | `output` | 182 | メッセージ、警告、表示、ラベル | 6 | 33 | 12 | 114 | 7 | 2 | 8 |
-| `intervals` | 126 | 信頼区間と予測区間 | 13 | 31 | 15 | 54 | 6 | 5 | 2 |
+| `intervals` | 128 | 信頼区間と予測区間 | 14 | 31 | 16 | 54 | 6 | 5 | 2 |
 | `p-values` | 94 | p 値と検定統計量 | 18 | 14 | 11 | 45 | 6 |  |  |
 | `r-version` | 59 | R やパッケージの版による | 24 | 10 | 9 | 11 | 4 |  | 1 |
 | `platform` | 8 | 環境による (FMA、libm、x86_64 と arm64、BLAS) |  |  |  | 6 | 1 |  | 1 |
 | `lookup-table` | 1 | 定数や臨界値の表 |  |  |  | 1 |  |  |  |
-| `weights` | 128 | 重み (ケース・度数・抽出) | 9 | 35 | 6 | 67 | 4 | 4 | 3 |
+| `weights` | 129 | 重み (ケース・度数・抽出) | 9 | 35 | 7 | 67 | 4 | 4 | 3 |
 | `dates-calendar` | 4 | 日付と暦 |  | 1 | 1 | 2 |  |  |  |
 
 ## 版ごと
@@ -250,6 +252,7 @@
 | 1.35.1 | 283 | 42 | 83 | 30 | 102 |  | 5 | 21 |
 | 1.36.0 | 13 |  |  |  | 13 |  |  |  |
 | 1.37.0 | 5 |  | 1 | 1 | 3 |  |  |  |
+| 1.38.0 | 5 | 1 | 1 | 3 |  |  |  |  |
 
 ## R やパッケージの作者への報告
 
@@ -382,6 +385,10 @@
 | D1209 | 疑い |  |  | 空の宣言された水準があり、すべての水準に事前確率を与える lda (lda, 1.35.1): R はほかの水準の事前確率を再正規化せずに保ち (0.3、0.2)、判別次元を 1 つ多く当てはめます (2 … |
 | D1198 | 疑い | base-r |  | h も与えた複数の k での cutree (cutree, 1.35.1): R のヘルプには k が h より優先されるとありますが、R は列を h で名づけ、その数が異なると停止します ("length of … |
 | D1199 | 疑い | base-r | R068 | 平方距離がオーバーフローするときの algorithm が "MacQueen" の kmeans (kmeans, 1.35.1): 同順位、外れ値、1e294 付近の値があると R のメモリが壊れます (後の … |
+| D1390 | 確定 | Ckmeans.1d.dp |  | 等しくない重みで値がすべて等しい Ckmeans.1d.dp (ckmeans、1.38.0): 値がすべて同じとき、ただ 1 つの群の大きさが重みの和 (17) でなく n × 最初の重み (n = 5、y = 4 … |
+| D1391 | 確定 | e1071 |  | 文字列の予測変数と laplace の naiveBayes (naiveBayes、1.38.0): e1071 1.7.17 は条件つき確率を (度数 + laplace) / (n + laplace × … |
+| D1392 | 確定 | classInt |  | 大きな共通部分のある値での classInt の jenks (classIntervals、1.38.0): 95.3674404〜95.3674444 のような値 (差は 1e-6 程度) では、classInt … |
+| D1393 | 確定 | classInt |  | データの外に区切りを返す classInt の fisher (classIntervals、1.38.0): 小さな値 (1e-5 程度、同順位・外れ値あり、largeN で 標本化) で、classInt … |
 | D1233 | 疑い |  |  | 観測が 1 つのときの相互相関 (ccf、acf; 1.35.1): rStats.js では NaN (0/0) です。R は相互の項を正規化せずに残します (ccf(3, 5, lag.max = 0) は … |
 | D1211 | 疑い | ca |  | nd が [0, 1) の ca と 1 次元の caCoord (ca、caCoord; 1.35.1): R の ca は 1 次元を保ち (その 1:nd は c(1, 0) または … |
 | D1190 | 疑い | qcc |  | 整数でない下限を持つ計数値管理図の OC 曲線 (ocCurves, 1.35.1): qcc の beta は、小数の限界での P(X ≤ UCL) − P(X ≤ LCL − 1) なので、floor(LCL) … |
@@ -518,6 +525,9 @@
 - D1208 r-bug (suspected) without a report: - **manova of a response constant within groups on an offset of 1e8** (`manova`,
 - D1209 r-bug (suspected) without a report: - **lda with a declared level that is empty and a prior for every level** (`lda`
 - D1198 r-bug (suspected) without a report: - **cutree with several k and h also given** (`cutree`, 1.35.1): R's help says k
+- D1390 r-bug (confirmed) without a report: - **Ckmeans.1d.dp on equal values with unequal weights** (`ckmeans`, 1.38.0): wh
+- D1391 r-bug (confirmed) without a report: - **naiveBayes with a character predictor and laplace** (`naiveBayes`, 1.38.0): 
+- D1393 r-bug (confirmed) without a report: - **classInt's fisher with breaks outside the data** (`classIntervals`, 1.38.0):
 - D1233 r-bug (suspected) without a report: - **The cross-correlation of one observation** (`ccf`, `acf`; 1.35.1): NaN (0/0)
 - D1211 r-bug (suspected) without a report: - **ca with nd in [0, 1) and caCoord of one dimension** (`ca`, `caCoord`; 1.35.1
 - D1190 r-bug (suspected) without a report: - **OC curves of attribute charts with a lower limit that is not an integer** (`

@@ -11,6 +11,7 @@
   ],
   "functions": [],
   "options": [
+    { "fn": "naiveBayes", "key": "names", "reason": "rStats.js's own option (the names of a matrix's columns, which R takes from the matrix itself): the x, y form is compared with a data frame (1.38.0, experiments/fuzz1351-multivariate-cluster.R)" },
     {
       "fn": "glmerPredict",
       "key": "newoffset",

@@ -217,3 +217,10 @@ RUN install2.r --error --skipinstalled BiasedUrn \
                    got <- sapply(names(want), function(p) as.character(packageVersion(p))); \
                    cat(sprintf("%s %s\n", names(got), got), sep = ""); \
                    if (!identical(unname(got), unname(want))) quit(status = 1)'
+
+# 1.38.0 (classification and clustering): Ckmeans.1d.dp, the reference of ckmeans (optimal one-dimensional k-means;
+# LGPL: its functions are only called, its source is not read). cluster, classInt and e1071 are already installed
+# (silhouette, classIntervals, naiveBayes). Added by the owner's decision of 2026-12-08.
+RUN install2.r --error --skipinstalled Ckmeans.1d.dp \
+    && Rscript -e 'for (p in c("Ckmeans.1d.dp", "cluster", "classInt", "e1071", "KernSmooth")) \
+                     cat(p, as.character(packageVersion(p)), "\n")'

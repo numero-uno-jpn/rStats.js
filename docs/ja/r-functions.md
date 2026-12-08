@@ -67,6 +67,8 @@ R の関数から、rStats.js でそれに当たる関数を引くための一�
 | `ca::ca()` | `ca` | 単純対応分析 (行・列の座標、慣性、補助の行・列) |
 | `ca::cacoord()` | `caCoord` | 対応分析の地図の種類ごとの座標 (主・標準・対称・バイプロットなど) |
 | `stats::cancor()` | `cancor` | 正準相関分析 |
+| `Ckmeans.1d.dp::Ckmeans.1d.dp()` | `ckmeans` | 1 次元の値の最適な k-means (Ckmeans.1d.dp、動的計画法、BIC による k の選択と重み) |
+| `classInt::classIntervals()` | `classIntervals` | 階級区分図などのための数値変数の階級の区切り (classInt の 14 の style) |
 | `cmdscale()` | `cmdscale` | 古典的 (計量) 多次元尺度法 |
 | `cov.wt()` | `covWt` | 行の重み付き共分散行列 (と相関行列)。 |
 | `cov2cor()` | `cov2cor` | 共分散行列から相関行列を作る。対角はちょうど 1。 |
@@ -79,11 +81,14 @@ R の関数から、rStats.js でそれに当たる関数を引くための一�
 | `mahalanobis()` | `mahalanobis` | 行の (x - center)' cov^-1 (x - center)、平方マハラノビス距離。 |
 | `stats::manova()` | `manova` | 多変量分散分析 (逐次の型 I の項) |
 | `ca::mjca()` | `mjca` | 多重対応分析 (指示行列・Burt 行列・調整) |
+| `e1071::naiveBayes()` | `naiveBayes` | 単純ベイズ分類器 (数値は正規分布、カテゴリは水準の割合、laplace 平滑化) |
 | `predict.lda()` | `ldaPredict` | 線形判別分析によるクラス・事後確率・判別得点の予測 |
+| `e1071::predict.naiveBayes()` | `naiveBayesPredict` | 単純ベイズ分類器による新しい行の級または事後確率 |
 | `predict.princomp()` | `princompPredict` | `princomp` の当てはめの成分での新しい行の得点。 |
 | `princomp()` | `princomp` | 共分散行列 (除数 n) または相関行列の固有ベクトルによる主成分分析。 |
 | `promax()` | `promax` | 正規化したバリマックスの後の、負荷量行列のプロマックス (斜交) 回転。 |
 | `MASS::sammon()` | `sammon` | Sammon の非線形写像 |
+| `cluster::silhouette()` | `silhouette` | クラスタのシルエット幅 (各観測値の幅、最も近い他のクラスタ、要約) |
 | `summary.ca()` | `caSummary` | 対応分析の要約 (固有値の表、行・列の質・慣性・相関・寄与) |
 | `summary.manova()` | `manovaSummary` | 多変量分散分析の検定表 (Pillai・Wilks・Hotelling-Lawley・Roy) |
 | `summary.princomp()` | `princompSummary` | `princomp` の当てはめの成分の重要度: 標準偏差、分散の割合、累積の割合。 |

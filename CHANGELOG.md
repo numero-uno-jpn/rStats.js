@@ -7,6 +7,35 @@ While the version is 0.x, a minor release (0.y.0) may contain breaking changes;
 they are listed under **Breaking** for each release. From 1.0.0 the project follows
 [Semantic Versioning](https://semver.org/).
 
+## 1.38.0 - 2026-12-08
+
+Classification and clustering in `/multivariate` (Issue #589; the user's decisions of 2026-12-08).
+
+### Added
+
+- `silhouette` (cluster's `silhouette` with its `summary`): each observation's silhouette width and neighbour, the
+  mean width of each cluster and of all, from cluster codes and dissimilarities (`dist`).
+- `ckmeans` (Ckmeans.1d.dp's `Ckmeans.1d.dp`): optimal one-dimensional k-means by dynamic programming, with weights,
+  and k chosen from a range by the Bayesian information criterion ("BIC" and "BIC 3.4.12"); Ckmeans.1d.dp's warnings.
+- `classIntervals` (classInt's `classIntervals`): class intervals in all 14 styles: fixed, sd, equal, pretty,
+  quantile, maximum, headtails, box, fisher, jenks, hclust, kmeans, dpih (KernSmooth's plug-in bin width) and bclust
+  (e1071's bagged clustering). The random styles draw from R's stream as R does: kmeans, bclust (its bootstrap
+  samples, the ties of its nearest-centre step and the jitter after a failure) and the sample of fisher and jenks on
+  large inputs (`largeN`, `sampProp`) leave the generator where R leaves it.
+- `naiveBayes` and `naiveBayesPredict` (e1071's `naiveBayes` and `predict`): numeric predictors by a normal density
+  within each class, categorical ones (strings, logicals) by level proportions with `laplace`; `threshold` and `eps`;
+  the formula and the x, y forms.
+- Compared with R on 197 cases (oracle/cluster138.R) and on covering arrays of the options and input axes (708 cases,
+  experiments/fuzz1351-multivariate-cluster.R). Differences D1389 to D1393 (Ckmeans.1d.dp and missing values or
+  unequal weights on equal values, e1071's smoothing of a character predictor, classInt's jenks and fisher on
+  ill-conditioned values).
+- Demo examples for the five functions.
+
+### Fixed
+
+- `kmeans` draws its starting rows before it stops for "more cluster centers than distinct data points", as R does,
+  so the random stream after the error is R's.
+
 ## 1.37.1 - 2026-12-08
 
 Issue #588.

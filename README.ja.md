@@ -16,7 +16,7 @@ JavaScript とブラウザで使える、R と互換の統計関数のライブ�
 - **どこでも動きます。** ESM のみで、依存パッケージはなく、Node 専用の API も使っていません。
   tree-shaking が効きます (`pnorm` だけなら gzip で 1.6 KB)。
 
-状態: **1.37.1。** R の stats パッケージの数値計算の中心
+状態: **1.38.0。** R の stats パッケージの数値計算の中心
 (分布・記述統計・検定・線形モデル・特殊関数・数値計算・線形代数の基本) を、R と同じ結果でカバーすることを目指しています。その先の、医学・心理学の研究の分析 (回帰モデル・生存時間解析・
 メタ分析・多変量解析・時系列・因果推論・描画用のデータ) も扱います。済んだことと対象外のことは
 [ROADMAP.ja.md](ROADMAP.ja.md)、変更履歴は [CHANGELOG.md](CHANGELOG.md) (英語) にあります。
@@ -245,7 +245,7 @@ eigen([[2, 1], [1, 3]]).values;     // ≈ [3.618033989, 1.381966011]
 | 混合モデル (`/mixed`) | `lmer` (lme4: REML と最尤法、相関のある変量効果と相関のない変量効果、交差と入れ子の群。`fixef`、`vcov`、`VarCorr`、`ranef`、`logLik`、`AIC`、`BIC`、`REMLcrit`、`isSingular`)、`lmerSummary`・`lmerContest`・`lmerAnova` (lmerTest: Satterthwaite の t 検定と F 検定、Type I/II/III の分散分析表。当てはめどうしの尤度比検定)、`glmer` (lme4: glm のすべての族、ラプラス近似と適応的 Gauss-Hermite 求積)、`glmerSummary`・`glmerAnova`・`glmerPredict`・`lmerPredict`・`confintLmer`・`confintGlmer` (プロファイル、Wald、パラメトリック・ブートストラップ)・`simulateLmer`・`simulateGlmer` (`newdata`・`newparams` も)・`bootMerLmer`・`bootMerGlmer` (lme4 の `bootMer`)、`clmm`・`clmmSummary`・`clmmVcov`・`clmmPredict`・`clmmAnova` (ordinal: ラプラス近似または Gauss-Hermite 求積による累積リンク混合モデル、変量傾き、交差と入れ子の項)、`coxme`・`coxmePredict`・`coxmeAnova` (coxme: 変量切片と変量傾き、入れ子と交差の項を持つ Cox モデル、積分部分尤度のラプラス近似、R の疎な近似) |
 | 推定周辺平均 (`/emmeans`) | `emmeans`、`refGrid`、`contrast`、`pairs`、`emtrends`、`jointTests`、`regrid`、`emmSummary`、`emmConfint`、`emmTest` (emmeans: 重み・`at`・`by` つきの周辺平均、tukey・scheffe・sidak・bonferroni・dunnettx・mvt と p.adjust の調整つきの対比、glm と変換した応答の応答の尺度、R の "(confounded)" の行つきの同時検定、傾き、`mult.levs` つきの manova の多変量応答、偏りを補正した逆変換、`pairwise ~ A` のような両辺の式、反事実 (G 計算) のグリッド)。lm・aov・glm・lmer (Kenward-Roger・Satterthwaite・漸近の df: `kenwardRoger`)・glmer と、clm・clmm・polr (latent・linear.predictor・cum.prob・exc.prob・prob・mean.class・scale のモード)、coxph・coxme (対数ハザード比の尺度、ハザード比)、`emmprep` を通した metafor の当てはめに対応 |
 | データファイル (`/io`) | `readSas`・`readXpt`・`readSav`・`readPor`・`readDta`・`asFactor` (haven: SAS の `.sas7bdat`、SAS transport の `.xpt` V5・V8、SPSS の `.sav`・`.zsav`・`.por`、Stata 4〜19 の `.dta` (形式 104〜121、1.37.0)。変数ラベル・値ラベル・利用者欠測と Stata の拡張欠測つき、日付は R と同じ数) 、`readCsv`・`readCsv2`・`readDelim`・`readDelim2`・`readTable` (base R の read.csv の仲間: CSV・TSV などの区切りのある文字、type.convert の型の変換)、`readXlsx`・`excelSheets` (readxl: Excel の `.xlsx`。readxl の列の型の推定・`range`・`skip`・`na` とその警告)。ファイルのバイト列から同期で読み、ブラウザでも Node でも動く。日本語は UTF-8・Shift_JIS (CP932)・EUC-JP に対応し、文字コードを宣言しないファイルは自動で判定 (少し壊れたバイトがあっても残りは読める)。壊れた CSV も読めるだけ読み、直した行を警告で示す (R と同じ動きは `strict: true`) |
-| 多変量解析 (`/multivariate`) | `mahalanobis`・`covWt` (`cov.wt`)・`cov2cor`、`princomp` と `princompPredict`・`princompSummary`、`varimax`・`promax`、`manova`・`manovaSummary` (逐次 MANOVA: Pillai・Wilks・Hotelling-Lawley・Roy)、`lda`・`ldaPredict` (線形判別分析)、`cancor` (正準相関)、`dist`・`asDist`・`hclust`・`cutree`・`kmeans` (クラスタ分析)、`cmdscale` (古典的多次元尺度法)、`ca`・`caSummary`・`caCoord` (対応分析)、`mjca` (多重対応分析)、`sammon`・`isoMDS` (非計量多次元尺度法) |
+| 多変量解析 (`/multivariate`) | `mahalanobis`・`covWt` (`cov.wt`)・`cov2cor`、`princomp` と `princompPredict`・`princompSummary`、`varimax`・`promax`、`manova`・`manovaSummary` (逐次 MANOVA: Pillai・Wilks・Hotelling-Lawley・Roy)、`lda`・`ldaPredict` (線形判別分析)、`cancor` (正準相関)、`dist`・`asDist`・`hclust`・`cutree`・`kmeans` (クラスタ分析)、`silhouette` (cluster)、`ckmeans` (Ckmeans.1d.dp: 1 次元の最適な k-means、1.38.0)、`classIntervals` (classInt: 14 の style すべての階級区分、1.38.0)、`naiveBayes`・`naiveBayesPredict` (e1071: 単純ベイズ分類器、1.38.0)、`cmdscale` (古典的多次元尺度法)、`ca`・`caSummary`・`caCoord` (対応分析)、`mjca` (多重対応分析)、`sammon`・`isoMDS` (非計量多次元尺度法) |
 | 時系列 (`/timeseries`) | `acf`、`pacf`、`ccf`。`arima`、`predictArima`、`arima0`、`ar`、`specAr` (`spec.ar`)、`holtWinters`、`stl`、`decompose`、`tsFilter` (`filter`)、`diffinv`、`boxTest` (`Box.test`)、`supsmu` (stats)。`forecastArima` (`Arima`)、`autoArima` (`auto.arima`)、`ets`、`forecast`、`meanf`、`naive`、`snaive`、`rwf`、`ses`、`holt`、`hw`、`thetaf`、`croston`、`stlf`、`stlm`、`mstl`、`tslm`、`cvLm` (`CV`)、`boxCox`、`boxCoxLambda`、`ndiffs`、`nsdiffs`、`ocsbTest`、`accuracy`、`dmTest`、`tsCV`、`naInterp`、`tsoutliers`、`tsclean`、`fourier`、`easter`、`bizdays` などの補助関数 (forecast)。`adfTest`、`kpssTest`、`ppTest`、`poTest`、`jarqueBeraTest`、`runsTest`、`terasvirtaTest`、`whiteTest` (tseries)。`fft`、`mvfft`、`nextn`、`convolve`、`kernel`、`kernapply`、`dfKernel`、`bandwidthKernel`、`specTaper`、`specPgram`、`spectrum`、`cpgram`、`armaAcf`、`armaToMa`、`acf2Ar`、`arimaSim`、`makeArima`、`kalmanLike`、`kalmanRun`、`kalmanSmooth`、`kalmanForecast`、`structTS`、`tsSmooth`、`tsdiag` |
 | 平滑化 (`/smoothing`) | `loess` (1 変数では R と同じ補間面、正確な統計量) と `predictLoess`・`anovaLoess`・`loessSmooth` (`loess.smooth`)、`smoothSpline` (`smooth.spline`) と `predictSmoothSpline`・`nknotsSmspl` (`.nknots.smspl`)、`supsmu` (重みと周期つき)、`lowess`、`runmed`、`smoothEnds`、`tukeySmooth` (`smooth`)、`ksmooth`、`isoreg`。splines パッケージ: `bs`・`ns`・`predictBasis`・`splineDesign`・`interpSpline`・`periodicSpline`・`polySpline`・`predictSpline`・`backSpline`・`splineKnots`・`splineOrder`。`ppr` と `pprPredict` (射影追跡回帰) |
 | 因果推論 (`/causal`) | `match` (傾向スコアのマッチング: `ties = FALSE`・`replace = FALSE` の `Matching::Match`。ATT・ATE・ATC、1:M、キャリパー)、`matchWeights` (`cobalt::get.w`)、`weightit` (逆確率重み: glm・cbps・ipt・ebal の `WeightIt::weightit`。ATE・ATT・ATC・ATO)、`trimWeights`・`weightSummary`、`balTab` (マッチング・重み付けの前後の標準化平均差と分散比: `cobalt::bal.tab`)、`tableOneSmd` (`tableone::ExtractSmd`)、`mediate` (因果媒介分析: `mediation::mediate`、準ベイズ近似とブートストラップ)、`simSlopes`・`johnsonNeyman` (`interactions::sim_slopes`)、`sobelTest`・`mediationMonteCarlo`・`moderatedMediation` (index of moderated mediation) |
@@ -316,22 +316,22 @@ double-double 演算で計算しているためです。詳しくは [docs/ja/ac
 | `pnorm` | 1.6 KB |
 | `setSeed`, `rnorm` | 2.0 KB |
 | `solve` / `svd` / `eigen` | 2.4 / 2.4 / 5.1 KB |
-| `wilcoxTest` / `fisherTest` / `tTest` | 26.4 / 28.1 / 38.4 KB |
+| `wilcoxTest` / `fisherTest` / `tTest` | 26.8 / 28.1 / 39.7 KB |
 | `qbeta` / `pt` と `qt` | 43.8 / 40.3 KB |
-| `glm` と `glmSummary` / `glm` とそのすべての関数 | 49.0 / 66.5 KB |
+| `glm` と `glmSummary` / `glm` とそのすべての関数 | 48.9 / 66.5 KB |
 | `lmer` (`/mixed` から) / `lmerSummary`・`lmerContest`・`lmerAnova` も | 27.7 / 78.2 KB |
 | `glmer` (`/mixed` から) / `glmerSummary`・`glmerAnova`・`glmerPredict` も | 55.6 / 75.2 KB |
 | `polr` / `rlm` / `nls` (`/regression` から) | 57.1 / 22.7 / 8.4 KB |
 | `clm` (`/regression` から) / すべての関数つき、`clmm` とすべての関数 (`/mixed` から) | 29.9 / 66.9、73.6 KB |
-| `coxme` とすべての関数 (`/mixed` から) | 57.6 KB |
+| `coxme` とすべての関数 (`/mixed` から) | 58.0 KB |
 | `rmaMh` と `rmaPeto` / `rmaMv` とその関数 / `rmaGlmm` (`/tests` から) | 32.9 / 76.4 / 108.7 KB |
-| Conover と Nemenyi の検定 / `varRoc`・`covRoc`・`powerRocTest` (`/tests` から) | 52.1 / 15.6 KB |
+| Conover と Nemenyi の検定 / `varRoc`・`covRoc`・`powerRocTest` (`/tests` から) | 52.1 / 17.7 KB |
 | lm と glm の影響診断 (`/tests` から) | 48.2 KB |
 | `loess` とその関数 / `smoothSpline` とその予測 (`/smoothing` から) | 43.6 / 4.3 KB |
-| `nlm`・`nlminb`・`constrOptim` (`/numerics` から) / `mle` とその関数 (`/regression` から) | 17.2 / 25.3 KB |
+| `nlm`・`nlminb`・`constrOptim` (`/numerics` から) / `mle` とその関数 (`/regression` から) | 17.2 / 25.7 KB |
 | `fft` と `specPgram` / `structTS` と `tsSmooth` (`/timeseries` から) | 4.3 / 15.3 KB |
 | `bs`・`ns`・`interpSpline` (`/smoothing` から) / `free1way` とその要約・区間・検出力 (`/tests` から) | 3.8 / 58.2 KB |
-| メインの入口のすべて (`dist/rstats.js`) | 503.5 KB |
+| メインの入口のすべて (`dist/rstats.js`) | 505.8 KB |
 | `/emmeans` のすべて | 121.4 KB |
 
 (`npm run size` で測れます。)
@@ -350,7 +350,7 @@ double-double 演算で計算しているためです。詳しくは [docs/ja/ac
 
 ```html
 <script type="module">
-  import { pnorm } from "https://cdn.jsdelivr.net/npm/@numero-uno-jpn/rstats@1.37.1/dist/rstats.js";
+  import { pnorm } from "https://cdn.jsdelivr.net/npm/@numero-uno-jpn/rstats@1.38.0/dist/rstats.js";
   console.log(pnorm(1.96)); // ≈ 0.9750021049
 </script>
 ```
