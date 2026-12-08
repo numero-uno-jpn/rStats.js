@@ -254,3 +254,92 @@
 - 手続きの事故 (未遂): 比較の命令に誤って `git show <書き直し前のコミット>:src/descriptive/quantile.ts` を含め、権限の分類器
   に止められた (出力はなく、古い本体は見ていない)。
 - 全体の試験: 11234 件のうち 5 件が赤 (glmnet-cv・clm・tobit・smoothing・tdroc の重い照合)、単独で流し直して 50 件すべて緑 (同時に動いていた別の処理による時間切れ)。
+
+
+## 11. 5 つの「前から知っていた」決まりの確かめ (2026-12-08、私が R と照合)
+
+- 1 体目の実装者が、R の内部の決まりのうち 5 つ (pretty の単位の選び方、quantile の位置の式、cut の区切り、nclass.FD、
+  uniroot の extendInt) を作業の前から知っていたと申告した。ユーザーの決定: 「ヘルプの文章と R の観測だけで導けるかを
+  確かめ、導けない所だけ相談する」。
+- ヘルプ (Docker の R 4.6.2 の `tools::Rd2txt`): ?pretty は単位の選び方を "........." で省き、式は書いていない。?quantile は
+  9 型の式、?cut は 0.1% の広げ方、?nclass.FD は極端な分位点から Scott へ移る順、?uniroot は区間の広げ方の向きだけを書く。
+- R の観測 (設計した入力、`~/.claude/jobs/e76da9c2/tmp/memcheck/probe.R`。新しいコードとの照合は compare.mts):
+  - pretty: high.u.bias・u5.bias を 20 通りに変えて単位の境目 60 個を二分した。どれも式 (k + j h)/(1 + h) から相対
+    2.5e-16 以内で、式は観測だけで決まる。出力 7259 件が R と同じ。
+  - cut 108/108 件、uniroot の extendInt 72/72 件 (f を呼ぶ点の列と init.it) が R と同じ。
+  - quantile と hist の FD は、書き直した版が R から外れていた。古いコードは一致していた (FD は設計 30 件のうち 19 件、
+    quantile は約 40 か所)。古いコードとの比較のケースにこの形が無かったため、見落としていた。→ 9b で R の観測を仕様に直した。
+    直した後、FD 30/30、quantile 1072/1080 (残り 8 件は 0 の符号だけ) が R と同じ。
+- 教訓: 古いコードとのビット比較だけでなく、R そのものとも設計した入力で照合する。
+
+## 12. G5〜G9: 記録で閉じる (2026-12-08、ユーザーの決定)
+
+- ユーザー: 「本当に必要な部分だけ書き直す方針にしたい。そもそも、もともとクリーンルームは破っていない」。token の節約も
+  理由。2 体目の実装者は G5 の途中で止めた (コミットなし)。
+- 線引き (ユーザーの決定): 書き直すのは、R が GPL のコードで独自に実装していて、書き方が一通りに決まらないものだけ。
+  残りのファイルを、伏せた表示の冒頭のコメント (本体は見ない) で読んだ。どれも出典 (論文、教科書の式、パブリックドメインや
+  BSD の移植元) を挙げ、「移植したコードはない」と書いている。R に合わせた所 (乱数の種の作り方など) も、「R のヘルプと
+  観測した出力で確かめた」とある。→ G5〜G9 は書き直さず、①〜④ と同じく出典の記録で閉じる (ユーザーの決定、推奨どおり)。
+- G5 の書き直し (1 体目、未コミット: numerics の deriv・integrate・interp・ode と special/extra、mpmath のスクリプト 2 つ) は
+  捨てて HEAD に戻した (ユーザーの決定)。その時点で既存の試験 37 ファイルが赤だった。写しは `$TMPDIR/pcr/g5wip2` に置いた。
+  G5 のケースと古い結果のコミット (201ea559・e32e0331) は、回帰の見張りとして残す。
+- 移植のファイル (quadpack・incbet・besselJY・besselIK・psigamma・igam・erf・beta) は、移植元 (SciPy・xsf・Boost・Cephes)
+  と THIRD_PARTY_NOTICES.md の項目がある (台帳の②)。独自の部分の書き直しも、同じ理由で行わない。
+- 残るファイルとその出典 (`node scripts/precleanroom-audit.mjs --check` の行数。出典は冒頭のコメントから機械で抜き出した。
+  G1〜G4 で書き直したファイルは除く。entries と index は再輸出だけ):
+
+| ファイル | セッションの行 | 冒頭に書かれた出典 |
+|---|---:|---|
+| distributions/beta.ts | 19 | The density uses the relation to the binomial probability (Loader 2000) (dbetaCore). The distribution function uses the incomplete beta function (src/special/incbet.ts), and quantiles use Newton's method in u = log x (src/internal/invert.ts). Upper-tail quant |
+| distributions/multinomial.ts | 57 | + p_K), each from Loader's dbinomRawDD with q_k and 1 - q_k = (p_(k+1) + ... + p_K) / (p_k + ... + p_K) formed separately. The sums of the weights are kept in double-double: q_k is raised to the power x_k, so a rounded sum would give an error of x_k ε (1e-9 a |
+| distributions/nbeta.ts | 26 | The noncentral F is computed from the fact that X = m F / (n + m F) follows the noncentral beta (m/2, n/2, λ). Its density is f_F(q) = Σ_j w_j e_j (a + j) / q (dx/dq and x (1 - x) cancel). x and 1 - x are formed as a double-double pair (rounding is amplified |
+| distributions/nchisq.ts | 20 | The density components can be written dpois(a + j; y) (a + j) / y. Quantiles use Newton's method starting from Patnaik's (1949) approximation (c χ²_ν, c = (k + 2λ)/(k + λ), ν = (k + λ)^2/(k + 2λ)). With a huge λ the mixture is slow and inaccurate far from the |
+| entries/descriptive.ts | 13 | Descriptive statistics (rStats.js/descriptive): R's summaries of vectors and matrices, with naRm for missing values |
+| entries/distributions.ts | 50 | Probability distributions and random numbers (rStats.js/distributions): d/p/q/r functions with R's names |
+| entries/linalg.ts | 15 | Linear algebra (rStats.js/linalg): matrices are arrays of rows |
+| entries/numerics.ts | 10 | Numerical methods (rStats.js/numerics): integration, optimisation, root finding, interpolation, ODEs and numerical derivatives |
+| entries/special.ts | 12 | Special functions (rStats.js/special): gamma, beta and Bessel functions, erf, ... |
+| entries/tests.ts | 31 | Hypothesis tests and models (rStats.js/tests): R's htest results as plain objects |
+| htest/ansariTest.ts | 200 | Written for rStats.js from the published test (Ansari and Bradley, Ann. Math. Stat. 31, 1960; no ported code). Scores min(r, N + 1 - r) of the pooled ranks r (average ranks for ties); the statistic is the sum over the first sample. Small samples without ties |
+| htest/aov.ts | 128 | Written for rStats.js from the textbook formulas. The sums of squares of the one-way table and of TukeyHSD are accumulated in double-double: between groups sum n_i (m_i - m)^2, within groups sum (x - m_i)^2, so a within sum that is exactly 0 stays 0 (F = Inf; |
+| htest/binomTest.ts | 102 | Written for rStats.js from the textbook construction and R's documented behaviour. The two-sided p-value adds the probabilities of all outcomes no more likely than the observed one, with a relative slack of 1e-7 on that comparison so that outcomes of equal pr |
+| htest/chisqTest.ts | 149 | int with prob) and counts them n at a time; contingency tables are drawn with Patefield's algorithm (src/random/r2dtable.ts). The statistic is then the uncorrected one, and the parameter is NaN (R's NA). Tables with a zero margin are not simulated (ordinary te |
+| htest/cor.ts | 2 | Sources and basis: - Pearson's t statistic, the Fisher z interval and Kendall's tie-corrected variance use the same formulas as scipy.stats pearsonr (scipy/stats/_stats_py.py) and kendalltau (scipy/stats/_mstats_basic.py; SciPy commit a087e61, BSD-3-Clause, s |
+| htest/core/ansari.ts | 172 | Written for rStats.js from the definition (Ansari and Bradley, Annals of Mathematical Statistics 31, 1960; no ported code). The N = m + n pooled observations get the scores a_i = min(i, N + 1 - i) by rank, and the statistic is the sum of the scores of the fir |
+| htest/core/kolmogorov.ts | 205 | Written for rStats.js from the published methods (no ported code): - Exact distribution: Marsaglia, Tsang and Wang, "Evaluating Kolmogorov's distribution", Journal of Statistical Software 8(18), 2003. P(D_n < d) = n! / n^n (H^n)_(k,k) with k = floor(n d) + 1 |
+| htest/core/mantelhaen.ts | 58 | Written for rStats.js from the textbook construction and R's behaviour. With all margins fixed, the (1, 1) cell of stratum k follows Fisher's noncentral hypergeometric distribution with noncentrality psi, the common odds ratio (Mantel and Haenszel, JNCI 22, 1 |
+| htest/core/shapiro.ts | 140 | Written for rStats.js from the published approximations (no ported code): Royston, "Approximating the Shapiro-Wilk W-test for non-normality", Statistics and Computing 2, 1992, and Royston, "Remark AS R94: A remark on Algorithm AS 181: The W-test for normality |
+| htest/core/simulate.ts | 16 | Shared pieces of the Monte Carlo p-values of chisqTest and fisherTest. |
+| htest/core/smirnov.ts | 78 | Written for rStats.js from the published method (no ported code). Under the null hypothesis every arrangement of the m + n pooled observations is equally likely, i.e. every lattice path from (0, 0) to (m, n) (i steps for x, j steps for y). The statistic is th |
+| htest/fisherTest.ts | 49 | 2x2 tables, written for rStats.js from the textbook construction and R's documented behaviour: with the margins fixed, the (1, 1) cell follows Fisher's noncentral hypergeometric distribution, the central hypergeometric density tilted by psi^x (noncentrality p |
+| htest/groups.ts | 36 | ts); the group's label is the smallest of them, written as R writes it ("1e+15", "0.333333333333333"). When the labels mix numbers and strings, all are text, as R coerces such a vector to character (2 and "2" are one group); levels are then ordered by code poi |
+| htest/ksTest.ts | 115 | Written for rStats.js (no ported code); the distributions are in src/htest/core (kolmogorov.ts, smirnov.ts). One sample: D+ = max(i/n - F(x_(i))), D- = max(F(x_(i)) - (i - 1)/n); exact p-values (by default for n < 100 without ties) from Marsaglia, Tsang and W |
+| htest/mantelhaenTest.ts | 171 | Written for rStats.js from the published methods and R's behaviour: - 2 x 2 x K: the Mantel-Haenszel statistic (/sum a - sum E(a)/ - c)^2 / sum Var(a) with E(a) = r1 c1 / t and Var(a) = r1 r2 c1 c2 / (t^2 (t - 1)) per stratum (Mantel and Haenszel, JNCI 22, 19 |
+| htest/mcnemarTest.ts | 86 | Written for rStats.js from the textbook construction (McNemar, Psychometrika 12, 1947; no ported code): sum over i < j of (n_ij - n_ji)^2 / (n_ij + n_ji), chi-squared with r (r - 1) / 2 degrees of freedom. For a 2 x 2 table the continuity correction replaces |
+| htest/onewayTest.ts | 102 | Written for rStats.js from the published formulas (no ported code). oneway.test: with equal variances the classical F = (sum n_i (m_i - m)^2 / (k - 1)) / (sum (n_i - 1) s_i^2 / (N - k)); otherwise Welch's (Biometrika 38, 1951) weighted statistic with w_i = n_ |
+| htest/pairwise.ts | 164 | Written for rStats.js (no ported code). Every pair of groups (i, j), i after j in the order of the sorted labels, is compared, and the p-values of the lower triangle are adjusted together with pAdjust. The pooled-SD t tests use the standard deviation pooled o |
+| htest/poissonTest.ts | 109 | Written for rStats.js from the textbook construction and R's documented behaviour. One sample: the two-sided p-value adds the probabilities of all counts no more likely than the observed one (relative slack 1e-7, as in binomTest), the tail on the far side of |
+| htest/propTest.ts | 86 | Written for rStats.js from the textbook construction and R's documented behaviour (groups with a missing count are dropped; a given p has one value per group before dropping). The statistic is Pearson's chi-squared on the k x 2 table of successes and failures |
+| htest/rankTests.ts | 216 | Written for rStats.js from the published statistics (no ported code), with ties handled by average ranks: - Kruskal and Wallis (JASA 47, 1952): H = (12 / (N (N + 1)) sum R_i^2 / n_i - 3 (N + 1)) / (1 - sum (t^3 - t) / (N^3 - N)), chi-squared with k - 1 degree |
+| htest/types.ts | 7 | Test results (plain objects corresponding to R's htest). R's named values (statistic, parameter, estimate, null.value) are split into separate number and name fields. Only an estimate with two values |
+| htest/varTest.ts | 118 | Written for rStats.js from the textbook formulas (no ported code). var.test: F = (s_x^2 / s_y^2) / ratio with (n_x - 1, n_y - 1) degrees of freedom, and the interval for the ratio from F quantiles. Both tails of the p-value are computed directly (not as 1 - P |
+| index.ts | 9 | rStats.js: R's numerical core in TypeScript. Each area is also available on its own as a subpath export (rStats.js/distributions, /tests, /linalg, /descriptive, /numerics, /special; see src/entries/). |
+| internal/seq.ts | 3 |  |
+| models/lm.ts | 130 | Written for rStats.js (no ported code). The fit is the QR decomposition of the model matrix (a column of ones first unless `intercept` is false, rows scaled by sqrt(weights)) with R's LINPACK pivoting (src/linalg/qr.ts, tolerance 1e-7): columns that are linea |
+| numerics/deriv.ts | 149 | Written for rStats.js from the textbook methods (no ported code); the defaults and the choice of steps follow numDeriv's documentation so the results agree with it. Richardson: central differences with steps h, h/2, ..., h/2^(r-1), h = d /x_i/ (eps where /x_i |
+| numerics/integrate.ts | 170 | Written for rStats.js (the integration core is src/integrate/quadpack.ts, ported from SciPy's QUADPACK, and the minimiser src/optim/localmin.ts). integrate uses QUADPACK's dqags on finite ranges and dqagi on infinite ones with R's defaults (100 subdivisions, |
+| numerics/interp.ts | 206 | Sources. The "fmm" coefficients are a port of the public-domain netlib routine fmm/spline.f (Forsythe, Malcolm and Moler, "Computer Methods for Mathematical Computations", 1977, section 4.4): the end third derivatives are those of the cubics through the first |
+| numerics/ode.ts | 55 | Written for rStats.js from the textbook formulas (no ported code). The step is the spacing of `times` (one step per interval), as in deSolve's fixed-step methods. rk2 is Heun's method (deSolve's rkMethod("rk2")): the slopes at the start and at the Euler predi |
+| optim/localmin.ts | 94 | One-dimensional minimisation without derivatives (localmin from Brent 1973, "Algorithms for Minimization without Derivatives", chapter 5), the algorithm behind R's optimize(). Golden-section search combined with successive parabolic interpolation. The procedur |
+| random/lecuyer.ts | 71 | L'Ecuyer's MRG32k3a combined multiple recursive generator (R's RNGkind("L'Ecuyer-CMRG")). The recurrences and their constants are those of P. L'Ecuyer (1999) "Good parameters and implementations for combined multiple recursive random number generators" (Operat |
+| random/r2dtable.ts | 146 | Written for rStats.js from Patefield, W. M. (1981), "Algorithm AS 159: An efficient method of generating random R x C tables with given row and column totals", Applied Statistics 30, 91-97 (no ported code). The table is filled row by row, left to right. Given |
+| random/rng.ts | 147 | The default is R's RNGkind("Mersenne-Twister", "Inversion", "Rejection"); the uniform generator can be switched to "L'Ecuyer-CMRG" and the sample kind to "Rounding" (R before 3.6.0). The procedures were verified against R's ?RNG and ?Random documentation and |
+| random/sample.ts | 19 | Random sampling: sample and sampleInt. Uses uniforms the same way as R (with sample.kind "Rejection", the default, or "Rounding") and returns the same results as R. Weighted sampling sorts the weights |
+| random/streams.ts | 78 | Independent streams and substreams of L'Ecuyer-CMRG: R's parallel::nextRNGStream() and nextRNGSubStream(). Jumping ahead by 2^127 (stream) or 2^76 (substream) steps multiplies each component's state vector by a power of its transition matrix, modulo the compon |
+| special/besselSeries.ts | 23 | The power-series prefix shared by the Bessel functions I and J (besselIK.ts, besselJY.ts). |
+| special/choose.ts | 151 | Written for rStats.js from the definitions (no ported code): choose(n, k) = n (n - 1) ... (n - k + 1) / k! for integer k >= 1, 1 for k = 0, 0 for k < 0, with n any real number. For small k the product is formed in double-double. For larger k it is choose(n, k |
+| special/extra.ts | 94 | Written for rStats.js from the definitions (no ported code). - gammainc: gamma(a) times the regularized P(a, x) and Q(a, x) of src/special/igam.ts. Where the product over- or underflows but the value does not (a above 171.6), the smaller tail is x^a e^-x time |
+| special/incbetLargeA.ts | 194 | Written from A. R. DiDonato and A. H. Morris, "Algorithm 708: Significant digit computation of the incomplete beta function ratios", ACM TOMS 18 (1992) 360-373, eq. 9 to 9.6 (the published formulas; no code was taken from TOMS 708 or R), and N. M. Temme, "Spe |
+| special/incbetTemme.ts | 208 | Written from the method of N. M. Temme, "Incomplete Laplace integrals: uniform asymptotic expansion with application to the incomplete beta function", SIAM J. Math. Anal. 18 (1987) 1638-1663, and Temme, "Special Functions: An Introduction to the Classical Fun |
+| special/loader.ts | 146 | The method follows Catherine Loader (2000) "Fast and Accurate Computation of Binomial Probabilities". b(x; n, p) is split into the form exp(-[difference of stirlerr(n)] - bd0(x, np) - bd0(n-x, nq)) / sqrt(2 pi x (n-x) / n) and the error term of Stirling's app |
+| special/log1p.ts | 79 | log1pexp follows the switching points of Maechler (2012), "Accurately computing log(1 - exp(-/a/))", the Rmpfr package vignette. |
