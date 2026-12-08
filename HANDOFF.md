@@ -19,7 +19,7 @@
   タグ v1.38.1、Release 成功、npm 承認済み (latest 1.38.1、stage id e775935a-0b55-4d36-b445-7d91fc3fa7a4)。公開後の確認:
   jsDelivr 200 (rstats.js・multivariate.js・descriptive.js)、Pages の API (英日) v1.38.1、公開中のデモが v1.38.1 を読みエラーなし。
   **承認前のデモはフォールバックで v1.38.0 を読み「v1.38.1 は npm で公開前」と表示した (エラーなし)。**
-  未: archive のブランチと Issue (前の版ではしていた、ユーザーに聞く)。dev/precleanroom-g3 と作業ツリー wt-g3 はユーザーが
+  archive/precleanroom-1.38.1 (push 済み)、Issue #590 (記録して閉じた)。dev/precleanroom-g3 と作業ツリー wt-g3 はユーザーが
   消した (2026-12-09)。
   公開のたびに demo/app.js の PREVIOUS も VERSION と一緒に上げる。
 
@@ -34,8 +34,10 @@
   main に合わせ直す。dev/print-htest (R と 1 行ずつ照合する以前の案) は使っていない。
 
 ### 次のセッション
-1. 棚卸しの版の公開 (版の番号とデモのフォールバックを一緒にするかをユーザーに聞く)。
-2. その次の版で /format を公開。
+- **/format を 1.39.0 として出す (ユーザーの決定 2026-12-09、新しいセッションで)**: dev/format を新しい main (9cbd3b63) に
+  合わせ直す (demo/app.js の読み込みは 1.38.1 でフォールバックの形に変わったので、format.js の読み込みを areaUrls に足す)、
+  版の番号 (VERSION 1.39.0・PREVIOUS 1.38.1)・CHANGELOG の Unreleased を 1.39.0 に・サイズの表、全体の試験・Linux・ブラウザ、
+  ユーザーの確認の後に公開。
 
 ## 1.38.0 を公開した (2026-12-08、セッション 63)
 
