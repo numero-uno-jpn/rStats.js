@@ -8,6 +8,7 @@ export { hclust, cutree, type HclustMethod, type HclustFit, type HclustOptions, 
 export { kmeans, type KmeansFit, type KmeansOptions, type KmeansTable, type KmeansInputTable } from "../multivariate/kmeans.js";
 export { silhouette, type SilhouetteResult } from "../multivariate/silhouette.js";
 export { ckmeans, type CkmeansFit, type CkmeansOptions } from "../multivariate/ckmeans.js";
+export { classIntervals, type ClassIntervalsOptions, type ClassIntervalsResult, type ClassIntervalStyle } from "../multivariate/classIntervals.js";
 export { naiveBayes, naiveBayesPredict, type NaiveBayesFit, type NaiveBayesOptions, type NaiveBayesPredictOptions, type NaiveBayesTable } from "../multivariate/naiveBayes.js";
 export {
   mahalanobis, covWt, cov2cor, princomp, princompPredict, princompSummary, varimax, promax,
