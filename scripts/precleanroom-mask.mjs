@@ -6,6 +6,7 @@
 //
 //   node scripts/precleanroom-mask.mjs src/descriptive/basic.ts            (the masked file)
 //   node scripts/precleanroom-mask.mjs --list src/descriptive/basic.ts     (only the withheld declarations)
+//   node scripts/precleanroom-mask.mjs --no-regex src/numerics/interp.ts   (no regular expression literals)
 //
 // A declaration is a line at column 0 starting with export/function/const/let/class/interface/type/enum and runs to
 // the line where the braces, brackets and parentheses opened in it close again (strings, template literals,
@@ -16,6 +17,9 @@ import { readFileSync } from "node:fs";
 const SESSION = "session_01SEuAxZnCvKsqSE7TDvmstX";
 const args = process.argv.slice(2);
 const list = args.includes("--list");
+// --no-regex: every "/" outside strings and comments is a division (for a file whose divisions the regex-literal
+// rule below takes for regular expressions, which then hides the rest of the file: src/numerics/interp.ts)
+const noRegex = args.includes("--no-regex");
 const file = args.find((a) => !a.startsWith("--"));
 if (!file) throw new Error("usage: precleanroom-mask.mjs [--list] <file>");
 
@@ -63,7 +67,7 @@ function delta(line) {
       for (i++; i < line.length && line[i] !== "`"; i++) if (line[i] === "\\") i++;
       continue;
     }
-    if (ch === "/" && /[=(,:;!&|?{}[]\s*$|return\s*$/.test(line.slice(0, i))) {
+    if (!noRegex && ch === "/" && /[=(,:;!&|?{}[]\s*$|return\s*$/.test(line.slice(0, i))) {
       for (i++; i < line.length && line[i] !== "/"; i++) {
         if (line[i] === "\\") i++;
         else if (line[i] === "[") while (i < line.length && line[i] !== "]") i++;
