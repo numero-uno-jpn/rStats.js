@@ -886,11 +886,11 @@ try {
     });
     check("cursor: busy while loading, also over buttons", cursors.loading.every((c) => c === "wait"), JSON.stringify(cursors));
     check("cursor: normal once ready", cursors.ready !== "wait", cursors.ready);
-    // the demo loads dist/rstats.js and the areas that are not in it (dist/mixed.js, ..., dist/emmeans.js)
+    // the demo loads dist/rstats.js and the areas that are not in it (dist/mixed.js, ..., dist/emmeans.js, dist/format.js)
     // names exported by both files (setWarningHandler) count once, as in the demo's merged library
     const exportCount = new Set(
       (
-        await Promise.all(["rstats.js", "mixed.js", "regression.js", "multivariate.js", "timeseries.js", "smoothing.js", "causal.js", "plot.js", "emmeans.js", "io.js"].map((f) => import(new URL(`../../dist/${f}`, import.meta.url).href)))
+        await Promise.all(["rstats.js", "mixed.js", "regression.js", "multivariate.js", "timeseries.js", "smoothing.js", "causal.js", "plot.js", "emmeans.js", "io.js", "format.js"].map((f) => import(new URL(`../../dist/${f}`, import.meta.url).href)))
       ).flatMap((m) => Object.keys(m)),
     ).size;
     check(`status mentions ${exportCount} functions`, (await page.textContent(tid("status"))).includes(String(exportCount)));
