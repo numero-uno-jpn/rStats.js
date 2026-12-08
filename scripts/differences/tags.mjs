@@ -14,6 +14,9 @@ import { ROOT, exportedNames } from "./db.mjs";
 
 let cache;
 
+/** R packages whose names are ordinary words of the texts */
+const WORD_PACKAGES = new Set(["cluster"]);
+
 /** The taxonomy and the maps the rules use */
 export function tagContext() {
   if (cache) return cache;
@@ -112,7 +115,12 @@ export function autoTags(e) {
       if (hit) tags.add(`pkg:${hit.pkg}`);
     }
   }
-  for (const p of packages) if (new RegExp(`(^|[^\\w.])${esc(p)}('s|::|\\b)`).test(text)) tags.add(`pkg:${p}`);
+  // a package named by an ordinary word (cluster: "cluster-robust", "each cluster's residuals") counts in the text only as
+  // "cluster::" (1.38.0)
+  for (const p of packages) {
+    const end = WORD_PACKAGES.has(p) ? "::" : "('s|::|\\b)";
+    if (new RegExp(`(^|[^\\w.])${esc(p)}${end}`).test(text)) tags.add(`pkg:${p}`);
+  }
   if (/\bR's `|R's [a-z]|\bR (returns|gives|stops|computes|uses)|base R|`stats::/.test(text) && ![...tags].some((t) => t.startsWith("pkg:"))) tags.add("pkg:base-r");
   // topics
   for (const [k, re] of topicRes) if (re.test(text)) tags.add(`topic:${k}`);

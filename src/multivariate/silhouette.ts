@@ -49,7 +49,7 @@ export interface SilhouetteResult {
  * ```ts
  * const x = [1, 2, 3, 10, 11, 12, 30, 31, 40];
  * const s = silhouette([1, 1, 1, 2, 2, 2, 3, 3, 3], dist(x.map((v) => [v])))!;
- * s.silWidth[0];     // 0.875
+ * s.silWidth[0];     // 0.85
  * s.avgWidth;        // 0.80397
  * s.clusAvgWidths;   // [0.85046, 0.85046, 0.71098]
  * ```

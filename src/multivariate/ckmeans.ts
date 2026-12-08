@@ -79,7 +79,7 @@ interface Split {
  * const r = ckmeans([-1, 2, -1, 2, 4, 5, 6, -1, 2, -1], 3);
  * r.cluster;   // [1, 2, 1, 2, 3, 3, 3, 1, 2, 1]
  * r.centers;   // [-1, 2, 5]
- * ckmeans([1.1, 1.3, 0.9, 1.0, 5.2, 4.8, 5.0, 5.1, 9.9, 10.2, 10.0]).centers.length;   // 3, chosen by BIC
+ * ckmeans([1.1, 1.3, 0.9, 1.0, 5.2, 4.8, 5.0, 5.1, 9.9, 10.2, 10.0]).centers.length;   // 3 (chosen by BIC)
  * ```
  */
 export function ckmeans(x: readonly number[], k: number | readonly [number, number] = [1, 9], options: CkmeansOptions = {}): CkmeansFit {

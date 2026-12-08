@@ -117,8 +117,6 @@ export function naiveBayes(formula: string, data: DataFrame, options?: NaiveBaye
 /**
  * A naive Bayes classifier from the predictors (columns of a data frame, or a matrix whose columns are named by
  * `names`) and the classes, as e1071's `naiveBayes(x, y)`.
- *
- * @category Multivariate analysis
  */
 export function naiveBayes(x: DataFrame | readonly (readonly number[])[], y: readonly Cell[], options?: NaiveBayesOptions & { names?: readonly string[] }): NaiveBayesFit;
 export function naiveBayes(a: string | DataFrame | readonly (readonly number[])[], b: DataFrame | readonly Cell[], options: NaiveBayesOptions & { names?: readonly string[] } = {}): NaiveBayesFit {
