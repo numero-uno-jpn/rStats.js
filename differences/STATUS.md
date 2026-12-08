@@ -2,15 +2,15 @@
 
 Generated from the database in this directory by `node scripts/differences.mjs render`; do not edit. How the database works: [README.md](README.md). The documents: [docs/differences-from-r.md](../docs/differences-from-r.md), [viewer](../docs/differences/index.html).
 
-1388 entries (946 list items, 442 table rows) and 69 reports.
+1393 entries (951 list items, 442 table rows) and 69 reports.
 
 ## By class
 
 | Class | Entries | Meaning |
 |---|---|---|
-| `r-inaccurate` | 214 | R's value is numerically inaccurate; rStats.js is closer to the truth (checked against a high-precision reference) |
-| `r-fails` | 370 | R stops, returns NA/NaN/Inf or hangs where a value exists; rStats.js returns it |
-| `r-bug` | 103 | R (or the package) gives a wrong result: a suspected or confirmed bug; rStats.js does not imitate it |
+| `r-inaccurate` | 215 | R's value is numerically inaccurate; rStats.js is closer to the truth (checked against a high-precision reference) |
+| `r-fails` | 371 | R stops, returns NA/NaN/Inf or hangs where a value exists; rStats.js returns it |
+| `r-bug` | 106 | R (or the package) gives a wrong result: a suspected or confirmed bug; rStats.js does not imitate it |
 | `design-choice` | 590 | rStats.js deliberately differs (interface, defaults, conventions, scope, an exact method instead of an approximation) |
 | `matched` | 47 | rStats.js deliberately matches R, including R's quirks |
 | `unsupported` | 33 | a feature of R that rStats.js does not offer |
@@ -20,15 +20,15 @@ Generated from the database in this directory by `node scripts/differences.mjs r
 
 | Verdict | Entries | Meaning |
 |---|---|---|
-| `n/a` | 1275 | not a question of a bug in R |
+| `n/a` | 1276 | not a question of a bug in R |
 | `suspected` | 60 | an error in R is suspected (from the output; not yet confirmed) |
-| `confirmed` | 46 | an error in R confirmed (by reading R's source outside the clean room, by the maintainer, or by a fix in R) |
+| `confirmed` | 50 | an error in R confirmed (by reading R's source outside the clean room, by the maintainer, or by a fix in R) |
 | `not-a-bug` | 6 | R's behaviour is intended or defensible |
 | `undecided` | 1 | under investigation |
 
 ## Review
 
-1388 reviewed, 0 not yet (the classes and verdicts set at the import are guesses from the sections and keywords until reviewed).
+1393 reviewed, 0 not yet (the classes and verdicts set at the import are guesses from the sections and keywords until reviewed).
 
 ## By original section (of the documents before the tables)
 
@@ -46,7 +46,7 @@ Generated from the database in this directory by `node scripts/differences.mjs r
 | Mixed models: confint and simulate | 20 | 3 | 7 | 3 | 7 |  |  |  |
 | Small tests: Tamhane's T2, Page's test and Grubbs' test | 12 |  | 1 | 1 | 10 |  |  |  |
 | Multivariate analysis: manova, lda and cancor | 10 |  | 2 | 2 | 3 |  |  | 3 |
-| Cluster analysis and classical scaling: dist, hclust, kmeans and cmdscale | 14 |  | 2 | 2 | 10 |  |  |  |
+| Cluster analysis and classical scaling: dist, hclust, kmeans and cmdscale | 19 | 1 | 3 | 5 | 10 |  |  |  |
 | Autocorrelation, correspondence analysis and non-metric scaling (1.11.0) | 27 |  | 3 | 2 | 20 |  | 1 | 1 |
 | Propensity score matching and conditional logistic regression (1.12.0) | 14 | 1 | 2 |  | 11 |  |  |  |
 | Inverse probability of treatment weighting (1.13.0) | 21 |  |  |  | 18 |  | 2 | 1 |
@@ -97,7 +97,7 @@ Every entry has one or more `area:` tags: the API category of the functions it n
 | Meta-analysis (`meta-analysis`) | 64 | 12 | 11 | 3 | 30 | 3 | 3 | 2 |
 | Estimated marginal means (`estimated-marginal-means`) | 37 | 6 | 9 | 1 | 17 |  | 4 |  |
 | Causal inference (`causal-inference`) | 43 | 1 | 3 |  | 36 |  | 2 | 1 |
-| Multivariate analysis (`multivariate-analysis`) | 43 |  | 7 | 5 | 27 |  | 1 | 3 |
+| Multivariate analysis (`multivariate-analysis`) | 48 | 1 | 8 | 8 | 27 |  | 1 | 3 |
 | Time series (`time-series`) | 74 | 7 | 8 | 17 | 35 | 1 |  | 6 |
 | Smoothing (`smoothing`) | 32 |  | 3 | 8 | 19 |  | 1 | 1 |
 | Plot data (`plot-data`) | 15 |  |  |  | 13 |  | 2 |  |
@@ -154,9 +154,9 @@ The `pkg:` tags: the package whose behaviour is compared (`base-r` for R's base 
 | `betareg` | 5 |  | 2 |  | 2 |  | 1 |  |
 | `clinfun` | 5 | 4 |  | 1 |  |  |  |  |
 | `cmprsk` | 5 |  | 1 | 1 | 3 |  |  |  |
+| `e1071` | 5 | 1 | 2 | 1 | 1 |  |  |  |
 | `deSolve` | 4 |  | 2 |  |  | 1 | 1 |  |
 | `dunn.test` | 4 |  | 1 | 1 | 2 |  |  |  |
-| `e1071` | 4 | 1 | 2 |  | 1 |  |  |  |
 | `epitools` | 4 | 2 | 1 |  | 1 |  |  |  |
 | `equivalence` | 4 |  | 1 | 1 | 2 |  |  |  |
 | `nortest` | 4 |  | 1 | 1 | 2 |  |  |  |
@@ -168,6 +168,8 @@ The `pkg:` tags: the package whose behaviour is compared (`base-r` for R's base 
 | `WeightIt` | 3 |  |  |  | 2 |  | 1 |  |
 | `AER` | 2 |  | 1 |  |  |  |  | 1 |
 | `BSDA` | 2 |  | 1 |  | 1 |  |  |  |
+| `Ckmeans.1d.dp` | 2 |  | 1 | 1 |  |  |  |  |
+| `classInt` | 2 | 1 |  | 1 |  |  |  |  |
 | `coin` | 2 | 1 |  |  | 1 |  |  |  |
 | `lawstat` | 2 | 1 |  |  | 1 |  |  |  |
 | `multcomp` | 2 | 1 |  |  | 1 |  |  |  |
@@ -198,9 +200,9 @@ The `topic:` tags: properties across areas, from fixed patterns on the text and 
 | `cancellation` | 79 | digits lost by subtraction or near-equal values | 35 | 15 | 2 | 19 | 3 |  | 5 |
 | `overflow` | 299 | overflow and underflow beyond the double range | 45 | 186 | 4 | 60 | 1 |  | 3 |
 | `scale` | 158 | invariance under the units: data scaled by powers of ten or two, a large common value | 19 | 92 | 2 | 44 |  |  | 1 |
-| `ties` | 62 | ties and tied ranks | 2 | 12 | 7 | 31 | 5 | 3 | 2 |
+| `ties` | 63 | ties and tied ranks | 2 | 12 | 8 | 31 | 5 | 3 | 2 |
 | `degenerate` | 212 | degenerate input: zero variance, constant data, perfect fits, singular matrices, a single group or observation, empty input | 15 | 55 | 15 | 104 | 9 | 2 | 12 |
-| `missing` | 110 | missing values (NA, NaN in data) | 1 | 42 | 5 | 55 | 3 | 2 | 2 |
+| `missing` | 111 | missing values (NA, NaN in data) | 1 | 43 | 5 | 55 | 3 | 2 | 2 |
 | `infinite-input` | 17 | infinite values in the data |  | 2 |  | 14 | 1 |  |  |
 | `validation` | 191 | checking of the input: what is an error in one and accepted in the other | 5 | 24 | 12 | 139 | 9 | 1 | 1 |
 | `convergence` | 213 | iterations and optimisers: where they stop, maxima, starting values | 40 | 47 | 14 | 87 | 9 | 4 | 12 |
@@ -209,12 +211,12 @@ The `topic:` tags: properties across areas, from fixed patterns on the text and 
 | `large` | 63 | large sizes: performance, memory, limits on sizes | 8 | 11 | 7 | 36 | 1 |  |  |
 | `interface` | 85 | the interface: names, arguments, options, the shape of results | 1 | 15 | 4 | 59 | 4 | 2 |  |
 | `output` | 182 | messages, warnings, printing and labels | 6 | 33 | 12 | 114 | 7 | 2 | 8 |
-| `intervals` | 126 | confidence and prediction intervals | 13 | 31 | 15 | 54 | 6 | 5 | 2 |
+| `intervals` | 128 | confidence and prediction intervals | 14 | 31 | 16 | 54 | 6 | 5 | 2 |
 | `p-values` | 94 | p-values and test statistics | 18 | 14 | 11 | 45 | 6 |  |  |
 | `r-version` | 59 | depends on the version of R or of the package | 24 | 10 | 9 | 11 | 4 |  | 1 |
 | `platform` | 8 | depends on the platform (FMA, libm, x86_64 against arm64, BLAS) |  |  |  | 6 | 1 |  | 1 |
 | `lookup-table` | 1 | tables of constants or critical values |  |  |  | 1 |  |  |  |
-| `weights` | 128 | weights (case, frequency, sampling) | 9 | 35 | 6 | 67 | 4 | 4 | 3 |
+| `weights` | 129 | weights (case, frequency, sampling) | 9 | 35 | 7 | 67 | 4 | 4 | 3 |
 | `dates-calendar` | 4 | dates and calendars |  | 1 | 1 | 2 |  |  |  |
 
 ## By version
@@ -250,6 +252,7 @@ The `topic:` tags: properties across areas, from fixed patterns on the text and 
 | 1.35.1 | 283 | 42 | 83 | 30 | 102 |  | 5 | 21 |
 | 1.36.0 | 13 |  |  |  | 13 |  |  |  |
 | 1.37.0 | 5 |  | 1 | 1 | 3 |  |  |  |
+| 1.38.0 | 5 | 1 | 1 | 3 |  |  |  |  |
 
 ## Reports to R and package authors
 
@@ -382,6 +385,10 @@ The `topic:` tags: properties across areas, from fixed patterns on the text and 
 | D1209 | suspected |  |  | lda with a declared level that is empty and a prior for every level (lda, 1.35.1): R keeps the other levels' … |
 | D1198 | suspected | base-r |  | cutree with several k and h also given (cutree, 1.35.1): R's help says k overrides h, but R names the columns … |
 | D1199 | suspected | base-r | R068 | kmeans with algorithm "MacQueen" where squared distances overflow (kmeans, 1.35.1): with ties, an outlier and … |
+| D1390 | confirmed | Ckmeans.1d.dp |  | Ckmeans.1d.dp on equal values with unequal weights (ckmeans, 1.38.0): when every value is the same, the size … |
+| D1391 | confirmed | e1071 |  | naiveBayes with a character predictor and laplace (naiveBayes, 1.38.0): e1071 1.7.17 smooths a predictor's … |
+| D1392 | confirmed | classInt |  | classInt's jenks on values with a large common part (classIntervals, 1.38.0): with values such as 95.3674404 … |
+| D1393 | confirmed | classInt |  | classInt's fisher with breaks outside the data (classIntervals, 1.38.0): on small values (near 1e-5, with … |
 | D1233 | suspected |  |  | The cross-correlation of one observation (ccf, acf; 1.35.1): NaN (0/0) in rStats.js; R leaves the cross term … |
 | D1211 | suspected | ca |  | ca with nd in [0, 1) and caCoord of one dimension (ca, caCoord; 1.35.1): R's ca keeps one dimension (its 1:nd … |
 | D1190 | suspected | qcc |  | OC curves of attribute charts with a lower limit that is not an integer (ocCurves, 1.35.1): qcc's beta is P(X … |
@@ -518,6 +525,9 @@ The `topic:` tags: properties across areas, from fixed patterns on the text and 
 - D1208 r-bug (suspected) without a report: - **manova of a response constant within groups on an offset of 1e8** (`manova`,
 - D1209 r-bug (suspected) without a report: - **lda with a declared level that is empty and a prior for every level** (`lda`
 - D1198 r-bug (suspected) without a report: - **cutree with several k and h also given** (`cutree`, 1.35.1): R's help says k
+- D1390 r-bug (confirmed) without a report: - **Ckmeans.1d.dp on equal values with unequal weights** (`ckmeans`, 1.38.0): wh
+- D1391 r-bug (confirmed) without a report: - **naiveBayes with a character predictor and laplace** (`naiveBayes`, 1.38.0): 
+- D1393 r-bug (confirmed) without a report: - **classInt's fisher with breaks outside the data** (`classIntervals`, 1.38.0):
 - D1233 r-bug (suspected) without a report: - **The cross-correlation of one observation** (`ccf`, `acf`; 1.35.1): NaN (0/0)
 - D1211 r-bug (suspected) without a report: - **ca with nd in [0, 1) and caCoord of one dimension** (`ca`, `caCoord`; 1.35.1
 - D1190 r-bug (suspected) without a report: - **OC curves of attribute charts with a lower limit that is not an integer** (`

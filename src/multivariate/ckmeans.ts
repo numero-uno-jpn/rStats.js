@@ -94,9 +94,12 @@ export function ckmeans(x: readonly number[], k: number | readonly [number, numb
   const est = options.estimateK ?? "BIC";
   if (est !== "BIC" && est !== "BIC 3.4.12") throw new RangeError('estimateK must be "BIC" or "BIC 3.4.12"');
   const yIn = options.y ?? 1;
-  const w = typeof yIn === "number" ? new Array<number>(n).fill(yIn) : Array.from(yIn, Number);
+  let w = typeof yIn === "number" ? new Array<number>(n).fill(yIn) : Array.from(yIn, Number);
+  if (w.length === 1) w = new Array<number>(n).fill(w[0]!);
   if (w.length !== n) throw new RangeError("y must have one weight per value of x, or be one number");
   if (w.some((v) => !Number.isFinite(v) || v < 0)) throw new RangeError("y must be finite and nonnegative");
+  // weights all equal (one number among them) cluster as no weights: sizes are counts (experiments/cluster138-probe17)
+  if (w.every((v) => v === w[0])) w = new Array<number>(n).fill(1);
   let [kmin, kmax] = typeof k === "number" ? [k, k] : [k[0], k[1]];
   if (!Number.isInteger(kmin) || !Number.isInteger(kmax)) throw new RangeError("k must be whole numbers");
   // Ckmeans.1d.dp: "Can NOT classify vector into 0 or less cluster"
@@ -104,10 +107,12 @@ export function ckmeans(x: readonly number[], k: number | readonly [number, numb
   if (kmin > kmax) throw new RangeError("the range of k must be [kmin, kmax] with kmin <= kmax");
   const warnings: string[] = [];
   const distinct = new Set(xs).size;
-  if (kmax > distinct) {
+  if (kmin > distinct) {
+    warnings.push("Min number of clusters is greater than the unique number of elements in\nthe input vector, both k.min and k.max are set to the number of\nunique number of input values.\n");
+    kmin = kmax = distinct;
+  } else if (kmax > distinct) {
     warnings.push("Max number of clusters is greater than the unique number of\nelements in the input vector, and k.max is set to the number of\nunique number of input values.\n");
     kmax = distinct;
-    kmin = Math.min(kmin, kmax);
   }
   // the values sorted (stably: equal values keep their order), with their weights
   const order = xs.map((_, i) => i).sort((a, b) => xs[a]! - xs[b]! || a - b);
@@ -190,8 +195,14 @@ export function ckmeans(x: readonly number[], k: number | readonly [number, numb
         s += sw[i]! * sx[i]!;
       }
       const m = s / sw0;
+      // the sum of squares about the mean taken from the first value (exact for equal values: 0, where the mean's last
+      // bit would overflow the square of values near 1e300)
+      const x0 = sx[split.start[c]!]!;
+      let d = 0;
+      for (let i = split.start[c]!; i < split.start[c + 1]!; i++) d += sw[i]! * (sx[i]! - x0);
+      const mc = x0 + d / sw0;
       let ss = 0;
-      for (let i = split.start[c]!; i < split.start[c + 1]!; i++) ss += sw[i]! * (sx[i]! - m) ** 2;
+      for (let i = split.start[c]!; i < split.start[c + 1]!; i++) ss += sw[i]! * (sx[i]! - mc) ** 2;
       centers.push(m);
       withinss.push(ss);
       size.push(sw0);
@@ -213,6 +224,9 @@ export function ckmeans(x: readonly number[], k: number | readonly [number, numb
       bestK = kk;
     }
   }
+  // a choice at an end of a range (k = 1 aside): Ckmeans.1d.dp's advice to widen it
+  if (kmin < kmax && bestK === kmin && kmin > 1) warnings.push("Min number of clusters used. Consider decreasing k!\n");
+  if (kmin < kmax && bestK === kmax && kmax < n) warnings.push("Max number of clusters used. Consider increasing k!\n");
   const split = splitOf(bestK);
   const { centers, withinss, size } = stats(split);
   const cluster = new Array<number>(n);
@@ -223,7 +237,9 @@ export function ckmeans(x: readonly number[], k: number | readonly [number, numb
     wsum += sw[i]!;
     s += sw[i]! * sx[i]!;
   }
-  const gm = s / wsum;
+  let dev = 0;
+  for (let i = 0; i < n; i++) dev += sw[i]! * (sx[i]! - sx[0]!);
+  const gm = sx[0]! + dev / wsum;
   let totss = 0;
   for (let i = 0; i < n; i++) totss += sw[i]! * (sx[i]! - gm) ** 2;
   const totWithinss = withinss.reduce((a, b) => a + b, 0);

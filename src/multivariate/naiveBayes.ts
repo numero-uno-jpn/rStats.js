@@ -112,7 +112,7 @@ function isNumericColumn(col: ArrayLike<Cell>): boolean {
 export function naiveBayes(formula: string, data: DataFrame, options?: NaiveBayesOptions): NaiveBayesFit;
 /**
  * A naive Bayes classifier from the predictors (columns of a data frame, or a matrix whose columns are named by
- * `names`) and the classes. Equivalent to `e1071::naiveBayes(x, y)` in R.
+ * `names`) and the classes, as e1071's `naiveBayes(x, y)`.
  *
  * @category Multivariate analysis
  */
@@ -199,8 +199,8 @@ export function naiveBayes(a: string | DataFrame | readonly (readonly number[])[
 /**
  * The classes (or, with `type: "raw"`, the posterior probabilities of the classes) of new rows from a
  * {@link naiveBayes} classifier. A missing value, or a level that training did not see, leaves its predictor out;
- * probabilities (and standard deviations) at most `eps` are replaced by `threshold`. Equivalent to `predict()` of an
- * `e1071::naiveBayes` fit in R.
+ * probabilities (and standard deviations) at most `eps` are replaced by `threshold`. Equivalent to
+ * `e1071::predict.naiveBayes()` in R.
  *
  * @param fit - a result of {@link naiveBayes}
  * @param newdata - the new rows: a column per predictor (or rows of a matrix in the order of the predictors)

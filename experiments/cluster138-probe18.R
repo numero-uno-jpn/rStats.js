@@ -1,0 +1,26 @@
+# cluster138 probe 18: base R's jitter with the default amount, measured from outside: amount = (jitter(x) - x) / (2u - 1)
+# with u the uniforms of the same seed, for designed x whose least gap changes when the values are rounded ("apart from
+# fuzz" in ?jitter): the rounding's digits against the range. Black box. Written for rStats.js (no ported code).
+amt <- function(tag, x) {
+  set.seed(5); j <- jitter(x); set.seed(5); u <- runif(length(x))
+  a <- (j - x) / (2 * u - 1)
+  cat(sprintf("%-34s range %-8g amount %.17g (min gap raw %.6g)\n", tag, diff(range(x)), stats::median(a), min(diff(sort(unique(x))))))
+}
+amt("0, 1e-5, 1", c(0, 1e-5, 1))
+amt("0, 1e-3, 1", c(0, 1e-3, 1))
+amt("0, 4e-3, 1", c(0, 4e-3, 1))
+amt("0, 6e-3, 1", c(0, 6e-3, 1))
+amt("0, 0.04, 10", c(0, 0.04, 10))
+amt("0, 0.06, 10", c(0, 0.06, 10))
+amt("0, 0.4, 100", c(0, 0.4, 100))
+amt("0, 0.6, 100", c(0, 0.6, 100))
+amt("0, 0.4, 579", c(0, 0.4, 579))
+amt("0, 0.6, 579", c(0, 0.6, 579))
+amt("7.991 12.654 12.095 15.921 587.103 15.232", c(7.991, 12.654, 12.095, 15.921, 587.10302, 15.232))
+amt("0, 0.04, 9.99", c(0, 0.04, 9.99))
+amt("0.00012, 0.00013, 0.002", c(0.00012, 0.00013, 0.002))
+amt("1e8 + c(0, 0.4, 100)", 1e8 + c(0, 0.4, 100))
+amt("1, 1.04, 2 (range 1)", c(1, 1.004, 2))
+amt("constant 5,5", c(5, 5, 5))
+amt("constant 0", c(0, 0, 0))
+amt("single 3", 3)

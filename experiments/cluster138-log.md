@@ -105,3 +105,35 @@ where a bootstrap sample has fewer than 20 distinct values. Probe 15: R's kmeans
 stops for "more cluster centers than distinct data points" (k <= rows); rStats.js's kmeans now does the same (the error
 leaves the stream as R does). Then x30 matches too. jitter: a fifth of the least gap between distinct values (R's
 documentation), matched in the three jittered cases (and "bclust failed after jittering" for seed 2).
+
+## 8. The covering arrays (fuzz1351-multivariate-cluster) and what they found
+
+`experiments/fuzz1351-multivariate-cluster.R` (708 cases on x86_64 R; arrays from
+`briefs/check-1.35.1/arrays/fuzz1351-multivariate-cluster.json`; classIntervals split by style family, since R hands
+an option a style does not take to the style's function). The first comparison: 170 differing cases in 67 kinds. In
+order, what they showed:
+
+- **classIntervals, each value its own class** (n reaching the number of distinct values): the ends lie half the
+  *mean* gap out, (max - min) / (nobs - 1) / 2, not half the first and last gaps (probe 5 had only equal gaps).
+- **classIntervals, which styles check n**: all but headtails, box and dpih; fixed is checked (probe 5 had no fixed
+  case there).
+- **Ckmeans.1d.dp's weights** (probe 17): weights all equal, a single number or a vector, cluster as no weights (sizes
+  are counts, the BIC unweighted). Its warnings: k.min above the number of distinct values sets both ends to it ("Min
+  number of clusters is greater ..."); a choice at k.min of a range (k.min > 1) and at k.max (k.max below the number of
+  values) advise widening the range.
+- **classIntervals' midpoints near 1e308**: (a + b) / 2 overflowed; R's do not (taken as a / 2 + b / 2 there).
+- **dpih's warning** "Binning grid too coarse ...": when the kernel sum reaches no neighbouring grid point.
+- **jitter's "fuzz"** (probe 18, measured from outside): before the least gap, the values are rounded to
+  3 - floor(log10(z)) decimals (z the range, or |x|, or 1); one distinct value gives z / 50.
+- **bclust's limit** (probes 19 and 20): e1071 cuts the tree into at most maxcluster groups, base.centers by default;
+  more stop with "subscript out of bounds", which classInt meets as a failure (jitter, then "bclust failed after
+  jittering").
+- **Ckmeans' sums of squares at 1e300**: the mean's last bit overflowed the square; now taken about the first value.
+
+The rest are R's (the database entries, each with its predicate in test/fuzz1351-multivariate-cluster.test.ts):
+D1389 (Ckmeans.1d.dp does not check NA), D1390 (equal values with unequal weights: size n times the first weight),
+D1391 (e1071's laplace leaves a character column's levels out of the denominator: probabilities summing to 1.5),
+D1392 (classInt's jenks at 95.367 with differences near 1e-6 misses the optimum: by exact rational arithmetic the
+within sum of squares of its partition is 4.33e-12, of the optimum 3.37e-12), D1393 (classInt's fisher returned breaks
+0, 5.0e30, -5.0e30, -5.7e-6, 3.8e-4 for values near 1e-5), and the extreme scales of D0305 (sd), D0684 (dist) and D1200
+(kmeans). With these, all 708 cases agree or are known.

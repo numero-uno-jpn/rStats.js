@@ -20,9 +20,9 @@ R の誤りかどうかの判定・R やパッケージの作者への報告・�
 ほかの分野は「関連」に、比べている R のパッケージ、R の誤りでは判定と報告とともに書きます)。値を比べる行には、R の値、
 計算した場合は真の値、rStats.js の値を書きます。
 
-- [R の誤り](#r-bug) (103)
-- [R が失敗し、rStats.js は値を返す場合](#r-fails) (370)
-- [R が不正確で、rStats.js のほうが真値に近い場合](#r-inaccurate) (214)
+- [R の誤り](#r-bug) (106)
+- [R が失敗し、rStats.js は値を返す場合](#r-fails) (371)
+- [R が不正確で、rStats.js のほうが真値に近い場合](#r-inaccurate) (215)
 - [意図的な違い](#design-choice) (590)
 - [R に合わせた挙動](#matched) (47)
 - [対応していないもの](#unsupported) (33)
@@ -215,6 +215,9 @@ R (またはパッケージ) の結果や式が誤っている。rStats.js は�
 | D1208 | 1.35.1 | オフセット 1e8 で群内で定数の応答の manova | (`manova`, 1.35.1): R の残差のランクの判定は丸めの範囲にあり (1e8 では 35 回の判定のうち 3 回が異なる)、続行したときの統計量は無意味です (Pillai が 1 を超える 1.0000000019、F が −2.7e9、NA の p 値)。rStats.js は停止する ("residuals have rank 1 < 2"、R 自身のメッセージ) か、ランクを保って有限の統計量を返します。 | R: R 本体; R の誤り: 疑い |
 | D1209 | 1.35.1 | 空の宣言された水準があり、すべての水準に事前確率を与える lda | (`lda`, 1.35.1): R はほかの水準の事前確率を再正規化せずに保ち (0.3、0.2)、判別次元を 1 つ多く当てはめます (2 群の当てはめでは 9.66 のところ、特異値は 7.67 と 0.236)。rStats.js は空でない水準の事前確率を再正規化します。 | R の誤り: 疑い |
 | D1211 | 1.35.1 | nd が [0, 1) の ca と 1 次元の caCoord | (`ca`、`caCoord`; 1.35.1): R の ca は 1 次元を保ち (その 1:nd は c(1, 0) または 1)、補助点があると停止します ("non-conformable arrays")。rStats.js は次元を残しません (nd は 0 に切り捨てられます)。R の cacoord は、1 次元のスケーリングされた地図では座標をベクトルに落として停止します ("non-conformable arguments")。rStats.js は 1 列を返します。 | R: ca; R の誤り: 疑い |
+| D1390 | 1.38.0 | 等しくない重みで値がすべて等しい Ckmeans.1d.dp | (`ckmeans`、1.38.0): 値がすべて同じとき、ただ 1 つの群の大きさが重みの和(17) でなく n × 最初の重み (n = 5、y = 4, 4, 2, 2, 5 で 20) になります。ほかのデータでは重みの和です。rStats.js は重みの和を返します。 | R: Ckmeans.1d.dp; R の誤り: 確定 |
+| D1391 | 1.38.0 | 文字列の予測変数と laplace の naiveBayes | (`naiveBayes`、1.38.0): e1071 1.7.17 は条件つき確率を (度数 + laplace) / (n + laplace × 水準の数) で平滑化しますが、文字列の列 (因子でない) では水準の数を 0 とするので、ある級での確率の和が 1 を超えます (1.5 の例も)。因子と論理値は説明どおりです。rStats.js は文字列の列を、その異なる値を水準とする因子と同じに平滑化します。 | R: e1071; R の誤り: 確定 |
+| D1393 | 1.38.0 | データの外に区切りを返す classInt の fisher | (`classIntervals`、1.38.0): 小さな値 (1e-5 程度、同順位・外れ値あり、largeN で標本化) で、classInt 0.4.11 の fisher は区切り 0, 5.0e30, -5.0e30, -5.7e-6, 3.8e-4 を返しました。順序が乱れ、データから遠く外れています。rStats.js は同じ標本の最適な区切りを返します。 | R: classInt; R の誤り: 確定 |
 
 <a id="r-bug-time-series"></a>
 
@@ -720,6 +723,7 @@ R (またはパッケージ) の結果や式が誤っている。rStats.js は�
 | D1206 | 1.35.1 | 1e300 または 1e308 付近の値での cancor、lda、manova | : R の交差積または平方和はオーバーフローし、その QR は停止する ("NA/NaN/Inf in foreign function call (arg 1)")、または lda が停止します ("rank = 0: variables are numerically constant")。rStats.js はまず各列を 2 のべきでスケーリングします。 | R: R 本体 |
 | D1212 | 1.35.1 | 1 行の表の ca の summary | (`caSummary`, 1.35.1): R は停止します ("subscript out of bounds")。rStats.js は次元のない表を返します。 | R: ca |
 | D1215 | 1.35.1 | カテゴリーの部分集合、水準が 1 つの変数、または行が少ない補助変数での mjca | (`mjca`, 1.35.1): ca パッケージは内部エラー ("subscript out of bounds"、"non-conformable arguments"、"invalid 'nrow' value"、"dim(X) must have a positive length") で停止します。rStats.js は当てはめを返します。 | R: ca |
+| D1389 | 1.38.0 | 欠測値のある Ckmeans.1d.dp | (`ckmeans`、1.38.0): Ckmeans.1d.dp 4.3.6 は NA を点検せず、残りの値を分けて、NA を含む群の中心・平方和・BIC を NA で返します。rStats.js は欠測値を受け付けません ("x must have finite values only")。 | R: Ckmeans.1d.dp |
 
 <a id="r-fails-time-series"></a>
 
@@ -1131,6 +1135,14 @@ R (またはパッケージ) の結果や式が誤っている。rStats.js は�
 | 番号 | 版 | 対象 | 違い | 関連 |
 |---|---|---|---|---|
 | D1176 | 1.35.1 | 傾向スコアモデルでの 1e±300 付近、または 1e8 に 1e-5 の差を加えた共変量 | (`weightit`、`match`、`balTab`; 1.35.1): R の当てはめは共変量を失います (交差積が範囲外、桁落ち: スコアが 0.5 または処置群の割合になる、または数桁ずれる)。rStats.js は各列を厳密に再スケーリングします (D0719 と同じ)。 | R: R 本体 |
+
+<a id="r-inaccurate-multivariate-analysis"></a>
+
+### 多変量解析
+
+| 番号 | 版 | 対象 | 違い | 関連 |
+|---|---|---|---|---|
+| D1392 | 1.38.0 | 大きな共通部分のある値での classInt の jenks | (`classIntervals`、1.38.0): 95.3674404〜95.3674444 のような値 (差は 1e-6 程度)では、classInt 0.4.11 の jenks は平方和の桁を失い、最適でない分け方を選びます (群内平方和 4.33e-12、厳密な計算での最適は3.37e-12。experiments/cluster138-log.md 8)。rStats.js の動的計画法は中央の値からの差で計算し、最適を見つけます。 | R: classInt; R の誤り: 確定 |
 
 <a id="r-inaccurate-time-series"></a>
 

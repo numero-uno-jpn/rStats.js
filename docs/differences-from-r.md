@@ -19,9 +19,9 @@ within them the areas of rStats.js (an entry about several areas stands in its f
 "Related", with the R packages compared and, for the errors of R, the verdict and the reports). Rows that compare
 values give R's value, the true value where it was computed, and rStats.js's.
 
-- [Where R is in error](#r-bug) (103)
-- [Where R fails and rStats.js returns a value](#r-fails) (370)
-- [Where R is inaccurate and rStats.js is closer to the truth](#r-inaccurate) (214)
+- [Where R is in error](#r-bug) (106)
+- [Where R fails and rStats.js returns a value](#r-fails) (371)
+- [Where R is inaccurate and rStats.js is closer to the truth](#r-inaccurate) (215)
 - [Deliberate differences](#design-choice) (590)
 - [Behaviour matched to R](#matched) (47)
 - [Not supported](#unsupported) (33)
@@ -214,6 +214,9 @@ R (or the package) computes a wrong result or uses a wrong formula; rStats.js co
 | D1208 | 1.35.1 | manova of a response constant within groups on an offset of 1e8 | (`manova`, 1.35.1): R's decision of the residual rank is at the rounding (3 of 35 decisions differ at 1e8) and its statistics where it goes on are garbage (Pillai 1.0000000019, above 1, an F of −2.7e9 and NA p-values); rStats.js stops ("residuals have rank 1 < 2", R's own message) or keeps the rank with finite statistics. | R: base R; error of R: suspected |
 | D1209 | 1.35.1 | lda with a declared level that is empty and a prior for every level | (`lda`, 1.35.1): R keeps the other levels' priors without renormalising them (0.3, 0.2) and fits one discriminant dimension too many (singular values 7.67 and 0.236 where the two-group fit has 9.66); rStats.js renormalises the priors of the non-empty levels. | error of R: suspected |
 | D1211 | 1.35.1 | ca with nd in [0, 1) and caCoord of one dimension | (`ca`, `caCoord`; 1.35.1): R's ca keeps one dimension (its 1:nd is c(1, 0) or 1) and stops with supplementary points ("non-conformable arrays"), where rStats.js keeps none (nd truncated to 0); R's cacoord of a scaled map with one dimension drops the coordinates to a vector and stops ("non-conformable arguments"), where rStats.js returns the one column. | R: ca; error of R: suspected |
+| D1390 | 1.38.0 | Ckmeans.1d.dp on equal values with unequal weights | (`ckmeans`, 1.38.0): when every value is the same, the size of the one cluster is n times the first weight (n = 5 and y = 4, 4, 2, 2, 5: 20) instead of the sum of the weights (17), which it gives for any other data; rStats.js gives the sum of the weights. | R: Ckmeans.1d.dp; error of R: confirmed |
+| D1391 | 1.38.0 | naiveBayes with a character predictor and laplace | (`naiveBayes`, 1.38.0): e1071 1.7.17 smooths a predictor's conditional probabilities as (count + laplace) / (n + laplace × the number of levels), but for a character column (not a factor) the number of levels is taken as 0, so its probabilities in a class add up to more than 1 (1.5 in one case); factors and logicals are smoothed as documented. rStats.js smooths a character column like a factor of its distinct values. | R: e1071; error of R: confirmed |
+| D1393 | 1.38.0 | classInt's fisher with breaks outside the data | (`classIntervals`, 1.38.0): on small values (near 1e-5, with ties, an outlier and largeN forcing the sample), classInt 0.4.11's fisher returned the breaks 0, 5.0e30, -5.0e30, -5.7e-6, 3.8e-4: out of order and far outside the data. rStats.js returns the optimal breaks of the same sample. | R: classInt; error of R: confirmed |
 
 <a id="r-bug-time-series"></a>
 
@@ -719,6 +722,7 @@ R stops, returns NA, NaN or Inf, or does not finish where a value exists.
 | D1206 | 1.35.1 | cancor, lda and manova of values near 1e300 or 1e308 | : R's cross-products or sums of squares overflow, and its QR stops ("NA/NaN/Inf in foreign function call (arg 1)") or lda stops ("rank = 0: variables are numerically constant"); rStats.js scales each column by a power of 2 first. | R: base R |
 | D1212 | 1.35.1 | The summary of ca of a one-row table | (`caSummary`, 1.35.1): R stops ("subscript out of bounds"); rStats.js gives the tables of no dimension. | R: ca |
 | D1215 | 1.35.1 | mjca on supplementary variables with a subset of categories, a variable of one level or a few rows | (`mjca`, 1.35.1): the ca package stops with internal errors ("subscript out of bounds", "non-conformable arguments", "invalid 'nrow' value", "dim(X) must have a positive length"); rStats.js returns the fit. | R: ca |
+| D1389 | 1.38.0 | Ckmeans.1d.dp with missing values | (`ckmeans`, 1.38.0): Ckmeans.1d.dp 4.3.6 does not check for NA: it clusters the other values and returns NA centers, sums of squares and BIC (a cluster that holds the NA); rStats.js refuses missing values ("x must have finite values only"). | R: Ckmeans.1d.dp |
 
 <a id="r-fails-time-series"></a>
 
@@ -1130,6 +1134,14 @@ Both give a value; R's loses digits (rounding, approximations, early stopping), 
 | Id | Version | Subject | Difference | Related |
 |---|---|---|---|---|
 | D1176 | 1.35.1 | Covariates near 1e±300 or of 1e8 plus differences of 1e-5 in the propensity models | (`weightit`, `match`, `balTab`; 1.35.1): R's fits lose the covariate (cross products out of range, lost digits: scores of 0.5 or the treated share, or a few digits off); rStats.js rescales each column exactly (as D0719). | R: base R |
+
+<a id="r-inaccurate-multivariate-analysis"></a>
+
+### Multivariate analysis
+
+| Id | Version | Subject | Difference | Related |
+|---|---|---|---|---|
+| D1392 | 1.38.0 | classInt's jenks on values with a large common part | (`classIntervals`, 1.38.0): with values such as 95.3674404 to 95.3674444 (differences near 1e-6), classInt 0.4.11's jenks loses the digits of its sums of squares and chooses a partition that is not the optimum (within sum of squares 4.33e-12 against 3.37e-12 by exact arithmetic, experiments/cluster138-log.md 8); rStats.js's dynamic programming works about a central value and finds the optimum. | R: classInt; error of R: confirmed |
 
 <a id="r-inaccurate-time-series"></a>
 

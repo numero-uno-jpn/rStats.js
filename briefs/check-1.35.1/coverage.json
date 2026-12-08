@@ -118,6 +118,10 @@
    "cases": 629
   },
   {
+   "experiment": "fuzz1351-multivariate-cluster",
+   "cases": 708
+  },
+  {
    "experiment": "fuzz1351-multivariate-cmdscale",
    "cases": 62
   },
@@ -427,18 +431,18 @@
   }
  ],
  "totals": {
-  "functions": 817,
+  "functions": 823,
   "uncoveredFunctions": 0,
-  "keys": 2995,
+  "keys": 3032,
   "uncoveredKeys": 242,
-  "values": 1927,
+  "values": 1953,
   "uncoveredValues": 261,
-  "pairs": 463869,
-  "uncoveredPairs": 90471,
-  "triples": 177880,
-  "uncoveredTriples": 63882,
-  "axisGaps": 3403,
-  "functionsWithAxisGaps": 579
+  "pairs": 473381,
+  "uncoveredPairs": 95487,
+  "triples": 179755,
+  "uncoveredTriples": 65443,
+  "axisGaps": 3434,
+  "functionsWithAxisGaps": 585
  },
  "areas": {
   "causal": {
@@ -498,18 +502,18 @@
    "functionsWithAxisGaps": 12
   },
   "io": {
-   "functions": 12,
+   "functions": 13,
    "uncoveredFunctions": 0,
-   "keys": 132,
+   "keys": 136,
    "uncoveredKeys": 0,
    "values": 66,
    "uncoveredValues": 0,
-   "pairs": 11894,
+   "pairs": 11963,
    "uncoveredPairs": 0,
    "triples": 2790,
    "uncoveredTriples": 0,
-   "axisGaps": 132,
-   "functionsWithAxisGaps": 12
+   "axisGaps": 143,
+   "functionsWithAxisGaps": 13
   },
   "linalg": {
    "functions": 42,
@@ -540,18 +544,18 @@
    "functionsWithAxisGaps": 22
   },
   "multivariate": {
-   "functions": 25,
+   "functions": 30,
    "uncoveredFunctions": 0,
-   "keys": 70,
+   "keys": 103,
    "uncoveredKeys": 0,
-   "values": 16,
+   "values": 42,
    "uncoveredValues": 0,
-   "pairs": 8239,
-   "uncoveredPairs": 164,
-   "triples": 879,
-   "uncoveredTriples": 157,
-   "axisGaps": 6,
-   "functionsWithAxisGaps": 1
+   "pairs": 17682,
+   "uncoveredPairs": 5180,
+   "triples": 2754,
+   "uncoveredTriples": 1718,
+   "axisGaps": 26,
+   "functionsWithAxisGaps": 6
   },
   "numerics": {
    "functions": 18,
@@ -778,21 +782,7 @@
  },
  "exemptReached": [],
  "factorFiles": [],
- "problems": [
-  "exempt.json options: readDta dates is not in the list",
-  "exempt.json values: readDta dates=iso is not in the list",
-  "exempt.json values: readDta dates=number is not in the list",
-  "exempt.json combos: readDta has no factor level dates=*",
-  "exempt.json combos: readDta has no factor level encoding=*",
-  "exempt.json combos: readDta has no factor level dates=*",
-  "exempt.json combos: readDta has no factor level colSelect=*",
-  "exempt.json combos: readDta has no factor level dates=*",
-  "exempt.json combos: readDta has no factor level skip=*",
-  "exempt.json combos: readDta has no factor level dates=*",
-  "exempt.json combos: readDta has no factor level nMax=*",
-  "fn-map.json read_dta: readDta is not an export compared with R",
-  "fn-map.json as_factor: readDta is not an export compared with R"
- ],
+ "problems": [],
  "uncovered": {
   "functions": [],
   "options": [
@@ -3363,6 +3353,14 @@
     64,
     "7254895afa4c"
    ],
+   "ckmeans": [
+    55,
+    "4dda0102dbff"
+   ],
+   "classIntervals": [
+    4855,
+    "37c7850fc8f0"
+   ],
    "cmdscale": [
     58,
     "29e887d1fb10"
@@ -3374,6 +3372,14 @@
    "lda": [
     9,
     "3b6776b76e11"
+   ],
+   "naiveBayes": [
+    91,
+    "328b7fd584d6"
+   ],
+   "naiveBayesPredict": [
+    15,
+    "db6c029f35c8"
    ],
    "emmipData": [
     283,
@@ -4320,6 +4326,10 @@
    "simulateLmer": [
     423,
     "2cc8611ffc85"
+   ],
+   "classIntervals": [
+    1561,
+    "2360ce91d8f2"
    ],
    "cutree": [
     157,
@@ -14962,6 +14972,58 @@
     "uncovered": 0
    }
   },
+  "readDta": {
+   "area": "io",
+   "r": [
+    "haven::read_dta"
+   ],
+   "direct": 210,
+   "via": 140,
+   "keys": {
+    "encoding": 109,
+    "colSelect": 107,
+    "skip": 168,
+    "nMax": 168
+   },
+   "values": {},
+   "axes": {
+    "na": 0,
+    "ties": 0,
+    "constant": 0,
+    "single": 0,
+    "smallN": 0,
+    "largeN": 0,
+    "scaleHuge": 0,
+    "scaleTiny": 0,
+    "pow2": 0,
+    "offset": 0,
+    "outlier": 0,
+    "optionsCombined": 184
+   },
+   "axisGaps": [
+    "na",
+    "ties",
+    "constant",
+    "single",
+    "smallN",
+    "largeN",
+    "scaleHuge",
+    "scaleTiny",
+    "pow2",
+    "offset",
+    "outlier"
+   ],
+   "factors": 5,
+   "groups": 0,
+   "pairs": {
+    "total": 69,
+    "uncovered": 0
+   },
+   "triples": {
+    "total": 0,
+    "uncovered": 0
+   }
+  },
   "readPor": {
    "area": "io",
    "r": [
@@ -18244,6 +18306,136 @@
     "uncovered": 0
    }
   },
+  "ckmeans": {
+   "area": "multivariate",
+   "r": [
+    "Ckmeans.1d.dp::Ckmeans.1d.dp"
+   ],
+   "direct": 43,
+   "via": 0,
+   "keys": {
+    "y": 33,
+    "method": 34,
+    "estimateK": 30
+   },
+   "values": {
+    "method=linear": 11,
+    "method=loglinear": 11,
+    "method=quadratic": 12,
+    "estimateK=BIC": 14,
+    "estimateK=BIC 3.4.12": 16
+   },
+   "axes": {
+    "na": 18,
+    "ties": 14,
+    "constant": 15,
+    "single": 11,
+    "smallN": 20,
+    "largeN": 0,
+    "scaleHuge": 20,
+    "scaleTiny": 14,
+    "pow2": 22,
+    "offset": 22,
+    "outlier": 13,
+    "optionsCombined": 36
+   },
+   "axisGaps": [
+    "largeN"
+   ],
+   "factors": 13,
+   "groups": 0,
+   "pairs": {
+    "total": 486,
+    "uncovered": 55
+   },
+   "triples": {
+    "total": 0,
+    "uncovered": 0
+   }
+  },
+  "classIntervals": {
+   "area": "multivariate",
+   "r": [
+    "classInt::classIntervals"
+   ],
+   "direct": 522,
+   "via": 0,
+   "keys": {
+    "style": 491,
+    "intervalClosure": 99,
+    "dataPrecision": 100,
+    "fixedBreaks": 22,
+    "sdM": 15,
+    "thr": 13,
+    "iqrMult": 18,
+    "type": 90,
+    "method": 16,
+    "algorithm": 12,
+    "iterMax": 14,
+    "nstart": 15,
+    "rtimes": 10,
+    "largeN": 31,
+    "sampProp": 32,
+    "warnLargeN": 40,
+    "warnSmallN": 100,
+    "level": 35,
+    "scalest": 33,
+    "gridsize": 23,
+    "rangeX": 23,
+    "truncate": 30,
+    "iterBase": 11,
+    "baseCenters": 9,
+    "hclustMethod": 9
+   },
+   "values": {
+    "style=bclust": 29,
+    "style=box": 34,
+    "style=dpih": 53,
+    "style=equal": 10,
+    "style=fisher": 29,
+    "style=fixed": 33,
+    "style=hclust": 38,
+    "style=headtails": 29,
+    "style=jenks": 31,
+    "style=kmeans": 37,
+    "style=maximum": 10,
+    "style=pretty": 10,
+    "style=quantile": 110,
+    "style=sd": 38,
+    "intervalClosure=left": 53,
+    "intervalClosure=right": 46,
+    "scalest=iqr": 11,
+    "scalest=minim": 10,
+    "scalest=stdev": 12
+   },
+   "axes": {
+    "na": 226,
+    "ties": 206,
+    "constant": 187,
+    "single": 43,
+    "smallN": 251,
+    "largeN": 0,
+    "scaleHuge": 67,
+    "scaleTiny": 57,
+    "pow2": 258,
+    "offset": 255,
+    "outlier": 205,
+    "optionsCombined": 446
+   },
+   "axisGaps": [
+    "largeN"
+   ],
+   "factors": 35,
+   "groups": 1,
+   "pairs": {
+    "total": 8466,
+    "uncovered": 4855
+   },
+   "triples": {
+    "total": 1875,
+    "uncovered": 1561
+   }
+  },
   "cmdscale": {
    "area": "multivariate",
    "r": [
@@ -18804,6 +18996,103 @@
     "uncovered": 0
    }
   },
+  "naiveBayes": {
+   "area": "multivariate",
+   "r": [
+    "e1071::naiveBayes"
+   ],
+   "direct": 47,
+   "via": 36,
+   "keys": {
+    "laplace": 36,
+    "levels": 47
+   },
+   "values": {},
+   "axes": {
+    "na": 26,
+    "ties": 18,
+    "constant": 17,
+    "single": 0,
+    "smallN": 28,
+    "largeN": 0,
+    "scaleHuge": 22,
+    "scaleTiny": 20,
+    "pow2": 0,
+    "offset": 24,
+    "outlier": 20,
+    "optionsCombined": 0
+   },
+   "axisGaps": [
+    "single",
+    "largeN",
+    "pow2",
+    "optionsCombined"
+   ],
+   "factors": 12,
+   "groups": 0,
+   "pairs": {
+    "total": 327,
+    "uncovered": 91
+   },
+   "triples": {
+    "total": 0,
+    "uncovered": 0
+   }
+  },
+  "naiveBayesPredict": {
+   "area": "multivariate",
+   "r": [
+    "e1071::predict.naiveBayes"
+   ],
+   "direct": 36,
+   "via": 0,
+   "keys": {
+    "type": 24,
+    "threshold": 27,
+    "eps": 27
+   },
+   "values": {
+    "type=raw": 12,
+    "type=class": 12
+   },
+   "axes": {
+    "na": 0,
+    "ties": 0,
+    "constant": 0,
+    "single": 0,
+    "smallN": 0,
+    "largeN": 0,
+    "scaleHuge": 0,
+    "scaleTiny": 0,
+    "pow2": 0,
+    "offset": 0,
+    "outlier": 0,
+    "optionsCombined": 32
+   },
+   "axisGaps": [
+    "na",
+    "ties",
+    "constant",
+    "single",
+    "smallN",
+    "largeN",
+    "scaleHuge",
+    "scaleTiny",
+    "pow2",
+    "offset",
+    "outlier"
+   ],
+   "factors": 3,
+   "groups": 0,
+   "pairs": {
+    "total": 55,
+    "uncovered": 15
+   },
+   "triples": {
+    "total": 0,
+    "uncovered": 0
+   }
+  },
   "princomp": {
    "area": "multivariate",
    "r": [
@@ -18981,6 +19270,44 @@
    "groups": 0,
    "pairs": {
     "total": 308,
+    "uncovered": 0
+   },
+   "triples": {
+    "total": 0,
+    "uncovered": 0
+   }
+  },
+  "silhouette": {
+   "area": "multivariate",
+   "r": [
+    "cluster::silhouette"
+   ],
+   "direct": 60,
+   "via": 0,
+   "keys": {},
+   "values": {},
+   "axes": {
+    "na": 0,
+    "ties": 23,
+    "constant": 23,
+    "single": 0,
+    "smallN": 30,
+    "largeN": 0,
+    "scaleHuge": 25,
+    "scaleTiny": 23,
+    "pow2": 30,
+    "offset": 29,
+    "outlier": 23
+   },
+   "axisGaps": [
+    "na",
+    "single",
+    "largeN"
+   ],
+   "factors": 8,
+   "groups": 0,
+   "pairs": {
+    "total": 109,
     "uncovered": 0
    },
    "triples": {

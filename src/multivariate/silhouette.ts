@@ -39,8 +39,8 @@ export interface SilhouetteResult {
  * nearest other one (Rousseeuw 1987), with the summary of `summary.silhouette` (the mean width of each cluster and of
  * all). `clusters` are integer codes, one per observation (the `cluster` of {@link kmeans} or the result of
  * {@link cutree} can be given as they are); `d` the dissimilarities of the same observations ({@link dist}). Returns
- * null (R's NA) for a single cluster, or as many clusters as observations. Equivalent to `cluster::silhouette()` in R
- * (its default method) with `summary()`.
+ * null (R's NA) for a single cluster, or as many clusters as observations (with the `summary()` of R's result).
+ * Equivalent to `cluster::silhouette()` in R.
  *
  * @param clusters - the cluster code of each observation (integers)
  * @param d - the dissimilarities between the observations
