@@ -1,0 +1,27 @@
+{
+  "comment": "The heavy tests (1.40.0, from the CI's timings of 2026-12-09: the comparisons with R in test/fuzz*, and the other files over 10 s on GitHub Actions). A light run (RSTATS_TESTS=light) leaves them out: see .github/workflows/ci.yml for when the CI runs them.",
+  "globs": [
+    "test/fuzz*.test.ts",
+    "test/autoArima.test.ts",
+    "test/check1351Fixes-p2f.test.ts",
+    "test/cmdscale.test.ts",
+    "test/emmeans123edge.test.ts",
+    "test/equivalence.test.ts",
+    "test/ets.test.ts",
+    "test/glmnet.test.ts",
+    "test/metafor135.test.ts",
+    "test/mixedConfint.test.ts",
+    "test/mixedProfileAgq.test.ts",
+    "test/mvt.test.ts",
+    "test/nbinom.test.ts",
+    "test/options134.test.ts",
+    "test/rExperimentCheck.test.ts",
+    "test/regression18-edge.test.ts",
+    "test/resultWarnings134.test.ts",
+    "test/rmamv135.test.ts",
+    "test/statsTs.test.ts",
+    "test/tdroc119Edge.test.ts",
+    "test/tests128.test.ts",
+    "test/tsEdge120.test.ts"
+  ]
+}

@@ -8,6 +8,13 @@ name: CI
 # the guides, r-functions, differences-from-r), the README, CHANGELOG, differences/ and experiments/*.json, so those
 # are not ignored. A newer push to the same ref cancels the run still in progress.
 # (A skipped run leaves no CI result for that commit; release.yml then runs the tests itself.)
+#
+# Light and full runs (1.40.0, the user's decision of 2026-12-09): the full suite took 21 minutes on Node 24 and 26 on
+# Node 22, 82 % of it in the heavy files of test/heavy.json (the comparisons with R and the other files over 10 s).
+# Node 24 runs the full suite only when the push (or the pull request) changes what those tests check: the computing
+# code (src/, but for format's dictionaries and the entry points that only re-export), the fixtures, the test
+# helpers, the heavy tests themselves, the dependencies or the configuration; otherwise it runs the light suite
+# (RSTATS_TESTS=light). Node 22 always runs the light suite. "Run workflow" with "full" runs the full suite on both.
 on:
   push:
     branches: [main]
@@ -32,6 +39,12 @@ on:
       - experiments/**/*.R
       - docs/review-logs/**
       - docs/ja/api/**
+  workflow_dispatch:
+    inputs:
+      full:
+        description: Run the full suite (with the heavy tests) on both Node versions
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -54,7 +67,38 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run typecheck
+      - name: Choose the suite (full or light)
+        id: scope
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EVENT: ${{ github.event_name }}
+          FULL_INPUT: ${{ inputs.full }}
+          BEFORE: ${{ github.event.before }}
+          BASE: ${{ github.event.pull_request.base.sha }}
+          HEAD: ${{ github.event.pull_request.head.sha || github.sha }}
+          NODE: ${{ matrix.node }}
+        run: |
+          full=false
+          if [ "$EVENT" = "workflow_dispatch" ]; then
+            [ "$FULL_INPUT" = "true" ] && full=true
+          elif [ "$NODE" = "24" ]; then
+            from=${BASE:-$BEFORE}
+            files=""
+            if [ -n "$from" ] && [ "$from" != "0000000000000000000000000000000000000000" ]; then
+              files=$(gh api "repos/$GITHUB_REPOSITORY/compare/$from...$HEAD" --jq '.files | if length >= 300 then "TOO-MANY" else .[].filename end' || echo "TOO-MANY")
+            else
+              files="TOO-MANY"
+            fi
+            heavy=$(node -p 'require("./test/heavy.json").globs.map((g) => "^" + g.replace(/[.]/g, "[.]").replace(/[*]/g, "[^/]*") + "$").join("|")')
+            echo "$files" | grep -E '^TOO-MANY$|^src/|^test/fixtures/|^test/helpers/|^test/heavy[.]json$|^package(-lock)?[.]json$|^vitest[.]config[.]ts$|^tsconfig' \
+              | grep -vE '^src/format/|^src/entries/(format|locales)[.]ts$|^src/api-reference[.]ts$' | grep -q . && full=true
+            echo "$files" | grep -qE "$heavy" && full=true
+          fi
+          echo "full=$full" >> "$GITHUB_OUTPUT"
+          echo "Node $NODE: the $([ "$full" = true ] && echo full || echo light) suite"
       - run: npm test
+        env:
+          RSTATS_TESTS: ${{ steps.scope.outputs.full == 'true' && 'full' || 'light' }}
       - run: npm run build
 
   browser:
