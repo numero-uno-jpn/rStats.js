@@ -38,5 +38,40 @@
   "before": "대립가설: 참 {name}은(는) {value}보다 큼",
   "after": "대립가설: {name}의 참값은 {value}보다 큼",
   "why": "{name} is inserted with any gender (or Korean particle): phrased as 'the true value of {name}' so that the sentence agrees (review by Claude in the session)"
+ },
+ "t:One-way analysis of means": {
+  "before": "평균의 일원배치 분산분석",
+  "after": "평균의 일원배치 분석",
+  "why": "Gemini's review (pasted by the user, 2026-12-09), checked against the English and Japanese dictionaries: oneway.test is not an ANOVA table"
+ },
+ "t:One-way analysis of means (not assuming equal variances)": {
+  "before": "평균의 일원배치 분산분석 (등분산을 가정하지 않음)",
+  "after": "평균의 일원배치 분석 (등분산을 가정하지 않음)",
+  "why": "Gemini's review (pasted by the user, 2026-12-09), checked against the English and Japanese dictionaries: as above"
+ },
+ "t:Central Fisher's Exact Test (mid-p version)": {
+  "before": "중심 Fisher 정확 검정 (mid-p 버전)",
+  "after": "Fisher 정확 검정 (central 방법, mid-p 버전)",
+  "why": "Gemini's review (pasted by the user, 2026-12-09), checked against the English and Japanese dictionaries: exact2x2's central method, not a centre"
+ },
+ "l:linear predictor": {
+  "before": "선형 예측자",
+  "after": "선형 예측자",
+  "why": "Gemini's review (pasted by the user, 2026-12-09), checked against the English and Japanese dictionaries: the same term as 'linear predictors'"
+ },
+ "l:linear predictors": {
+  "before": "선형 예측값",
+  "after": "선형 예측자",
+  "why": "Gemini's review (pasted by the user, 2026-12-09), checked against the English and Japanese dictionaries: the same term as 'linear predictor' (ja 線形予測子 for both)"
+ },
+ "m:heterogeneityTest": {
+  "before": "이질성 검정: Q(df = {df}) = {value}, p = {p}",
+  "after": "이질성 검정: Q(자유도 {df}) = {value}, p = {p}",
+  "why": "Gemini's review (pasted by the user, 2026-12-09), checked against the English and Japanese dictionaries: df translated as in the other messages (ja 自由度)"
+ },
+ "m:moderatorsTest": {
+  "before": "조절변수 검정: QM(df = {df}) = {value}, p = {p}",
+  "after": "조절변수 검정: QM(자유도 {df}) = {value}, p = {p}",
+  "why": "Gemini's review (pasted by the user, 2026-12-09), checked against the English and Japanese dictionaries: as above"
  }
 }

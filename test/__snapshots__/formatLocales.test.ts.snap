@@ -47,7 +47,7 @@ Coeficientes:
              estimación  error estándar  valor t   valor p
 (Intercept)      -87.52           5.937   -14.74  < 0.0001
 height             3.45         0.09114    37.86  < 0.0001
-estadístico F: 1433 con 1 y 13 df, valor p: < 0.0001
+estadístico F: 1433 con 1 y 13 gl, valor p: < 0.0001
 gl residuales               13
 error estándar residual     1.525
 R cuadrado                  0.991

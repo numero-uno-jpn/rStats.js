@@ -485,7 +485,7 @@ const terms: Record<string, string> = {
   "Chi-squared test for given probabilities": "与えられた確率に対するカイ二乗検定",
   "Chi-squared Test for Trend in Proportions": "比率の傾向のカイ二乗検定",
   "Fisher's Exact Test for Count Data": "Fisher の正確検定 (度数データ)",
-  "Central Fisher's Exact Test (mid-p version)": "中央の Fisher の正確検定 (mid-p 版)",
+  "Central Fisher's Exact Test (mid-p version)": "Fisher の正確検定 (central 法、mid-p 版)",
   "One-sided Fisher's Exact Test (mid-p version)": "片側の Fisher の正確検定 (mid-p 版)",
   "Boschloo's Exact Test": "Boschloo の正確検定",
   "Exact binomial test": "正確二項検定",
