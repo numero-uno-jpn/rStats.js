@@ -1,12 +1,12 @@
 # 指示書: fit に付随する状態を WeakMap から結果オブジェクトへ移す (移植性)
 
-作成 2026-12-10 (Claude、rStats.cpp 側のセッションから)。ブランチ名・Issue 番号は依頼の文で指定します。
+作成 2026-12-10 (Claude、rStats.cpp 側のセッションから)。基準は origin/main `5b4aa183` (1.40.2)。ブランチ名・Issue 番号は依頼の文で指定します。
 
 ## 0. なぜやるか
 
 rStats.js は、fit (lm、glm、lmer、coxph、…) に付随する情報 (formula の情報、使った行、QR の重みの指数、内部状態、
 キャッシュ) を結果オブジェクトの中ではなく、モジュール内の `WeakMap` に **オブジェクトそのものを鍵として** 保存している
-(38 箇所、下の一覧)。`predict(fit, …)` や `lmerAnova(fit)` は受け取った fit で WeakMap を引く。
+(39 箇所、下の一覧)。`predict(fit, …)` や `lmerAnova(fit)` は受け取った fit で WeakMap を引く。
 
 この形は他言語への移植で最も扱いにくい:
 
@@ -64,7 +64,7 @@ R の lm オブジェクトが model frame を持つのと同じ考え方であ�
   `survInfo`、`measure`、`refit`、`tables`、`scaledTable` …)。既存のフィールドと衝突しないことを型で確かめる
 - B のキー名: `Symbol.for("rstats.js:<name>")`。ヘルパーの中だけで扱う
 
-## 3. 一覧 (38 の WeakMap と 6 の隠しプロパティ)
+## 3. 一覧 (39 の WeakMap と 6 の隠しプロパティ)
 
 書き手 (set) と読み手 (get / has) は `src/` の関数名。「提案」は §2.2 の A / B。
 B の提案は、値に関数や巨大な作業領域が入っている (入っていそうな) もの、または純粋なキャッシュ。実物の型を確かめて違えば A にする。
@@ -75,11 +75,11 @@ B の提案は、値に関数や巨大な作業領域が入っている (入っ�
 |---|---|---|---|---|
 | `src/models/formulaPredict.ts:33` `INFO` (shared) | fit → `FormulaModelInfo` (parsed、design、frame data、contrasts、offsetColumn) | `attachFormulaInfo` (lm.ts、glm.ts、他の formula 版から) | `formulaInfoOf`、`predictionState` | A: `formulaInfo` |
 | `src/models/formulaPredict.ts:110` `STATES` (shared) | fit → `FormulaState` (poly / ns / bs などの呼び出しの状態) | `setFormulaState` | `predictionState` | A: `formulaState` |
-| `src/models/inputRows.ts:6` `INPUT_ROWS` | fit → number (入力の行数) | `setInputRowCount` | `inputRowCount` | A: `inputRows` |
-| `src/models/glm.ts:957` `USED_ROWS` (shared) | GlmResult → boolean[] (使った行) | `withUsedRows` | `glmFormula`、`unscaledResult`、`glmHatvalues`、`glmQrRows` | A: `usedRows` |
+| `src/models/inputRows.ts:10` `INPUT_ROWS` | fit → number (入力の行数) | `setInputRowCount` | `inputRowCount` | A: `inputRows` |
+| `src/models/glm.ts:962` `USED_ROWS` (shared) | GlmResult → boolean[] (使った行) | `withUsedRows` | `glmFormula`、`unscaledResult`、`glmHatvalues`、`glmQrRows` | A: `usedRows` |
 | `src/models/lm.ts:424` `QR_WEIGHT_EXPONENT` (shared) | QR → number (重みのスケールの指数) | `fitLmUnit` | `qrWeightExponent`、`predict` | A: QR オブジェクトに `weightExponent` |
 | `src/models/fitOptions.ts:8,12` (隠しプロパティ `Symbol.for("rstats.js fit options")`) | fit → 与えられた options の凍結コピー | `setFitOptions` | `fitOptions` | A: `fitOptions` (または B のヘルパーに統一) |
-| `src/models/glm.ts:839,948` (隠しプロパティ `scaled`) | GlmFormulaResult / GlmResult → スケール済みの fit | `glmFormula`、`unscaledResult` | `scaledView` | B のヘルパーに統一 (値は fit で大きい。平文なので A も可) |
+| `src/models/glm.ts:844,953` (隠しプロパティ `scaled`) | GlmFormulaResult / GlmResult → スケール済みの fit | `glmFormula`、`unscaledResult` | `scaledView` | B のヘルパーに統一 (値は fit で大きい。平文なので A も可) |
 
 ### 3.2 生存時間解析
 
@@ -89,21 +89,21 @@ B の提案は、値に関数や巨大な作業領域が入っている (入っ�
 | `src/models/coxph.ts:852` `COX_RESIDUAL_INPUTS` (shared、export) | fit → `CoxphResidualInputs` | `coxph`、`coxphFormula` (3 箇所) | `coxphResiduals` (coxphResiduals.ts) | A: `residualInputs` |
 | `src/models/coxph.ts:1104` `COX_FRAMES` (shared) | fit → { frame, options } | `coxphFormula` | `coxphFrameOf` | A: `frame` と `fitOptions` に分ける (options は 3.1 の fitOptions と統一) |
 | `src/models/coxph.ts:1644,1649` (隠しプロパティ `varUnits`、`coxZphData`) | result → 単位・スケール、coxZph 用のデータ | `coxph` の仕上げ | `coxZph` ほか | A (平文) |
-| `src/models/coxme.ts:1035` (隠しプロパティ `varUnits`) | result → 単位・スケール | `fitCoxme` | 同上 | A |
-| `src/models/coxme.ts:1055` `FITS` (shared) | fit → { lhs, fixedTerms, strataTerms, bars, data, options } | `fitCoxme` | `coxmeAnova` | A: `formulaInfo` 相当 (3.1 と形を揃える) |
+| `src/models/coxme.ts:1101` (隠しプロパティ `varUnits`) | result → 単位・スケール | `fitCoxme` | 同上 | A |
+| `src/models/coxme.ts:1121` `FITS` (shared) | fit → { lhs, fixedTerms, strataTerms, bars, data, options } | `fitCoxme` | `coxmeAnova` | A: `formulaInfo` 相当 (3.1 と形を揃える) |
 | `src/models/survreg.ts:234` `survregNumericState` | SurvregResult → { V, xExponent } | `responseUnscaled`、`survregArraysAsIs` | `survregScaledState`、`survregPredict`、`survregResiduals` | A: `numericState` |
-| `src/models/survSplit.ts:225` `TMERGE` (shared) | **データフレーム (列のオブジェクト)** → `TmergeState` (eventVars、名前、counts: 平文) | `tmerge` | `tmergeCounts`、`tmerge` | 戻り値はデータフレームなので列として持てない。B (データフレームのオブジェクトに隠しプロパティ。列の列挙に影響しない) |
+| `src/models/survSplit.ts:245` `TMERGE` (shared) | **データフレーム (列のオブジェクト)** → `TmergeState` (eventVars、名前、counts: 平文) | `tmerge` | `tmergeCounts`、`tmerge` | 戻り値はデータフレームなので列として持てない。B (データフレームのオブジェクトに隠しプロパティ。列の列挙に影響しない) |
 | `src/models/tobit.ts:12` `waldState` | fit → { V, exponent, b } | `tobit` | `tobitSummary` | A |
 
 ### 3.3 混合モデル (lmer / glmer)
 
 | 場所 | 鍵 → 値 | 書き手 | 読み手 | 提案 |
 |---|---|---|---|---|
-| `src/models/lmer.ts:446` `internalsByFit` | LmerResult → `LmerInternals` (structure、data、snapshot、theta、beta …) | `lmerWithCriterion` | `lmerInternals` | 型を見ると平文 (関数は無い) なので A 可 (`internals`)。ただし data の写しを含み大きい。大きさを理由に B にするなら報告に書く |
+| `src/models/lmer.ts:467` `internalsByFit` | LmerResult → `LmerInternals` (structure、data、snapshot、theta、beta …) | `lmerWithCriterion` | `lmerInternals` | 型を見ると平文 (関数は無い) なので A 可 (`internals`)。ただし data の写しを含み大きい。大きさを理由に B にするなら報告に書く |
 | `src/models/glmer.ts:257` `internalsByFit` | GlmerResult → `GlmerInternals` (structure、data、snapshot、options、theta、beta) | `fitGlmer` | `isGlmerFit`、`glmerInternals` | lmer と同じ (A 可、大きさで B も可)。`isGlmerFit` は `"internals" in fit` などに置き換える |
 | `src/models/lmerTest.ts:74` `satterthwaiteByFit` | LmerResult → `LmerSatterthwaite` | `lmerSatterthwaite` | `lmerSatterthwaite` | B (キャッシュ) |
 | `src/models/kenwardRoger.ts:56` `CACHE` | LmerResult → `KenwardRoger` (`ddf` は関数) | `kenwardRoger` | `kenwardRoger` | B (キャッシュで、関数を含む) |
-| `src/models/mixedConfint.ts:557` `lmerCache` | LmerResult → Map<number, IntervalCache> | `confintLmerImpl` | 同 | B (キャッシュ) |
+| `src/models/mixedConfint.ts:609` `lmerCache` | LmerResult → Map<number, IntervalCache> | `confintLmerImpl` | 同 | B (キャッシュ) |
 | `src/models/mixedDeviance.ts:154` `systemCache` | MixedModelStructure → `SparseSystem` | `sparseSystemOf` | 同 | B (キャッシュ) |
 
 ### 3.4 順序・最尤・平滑化
@@ -111,9 +111,10 @@ B の提案は、値に関数や巨大な作業領域が入っている (入っ�
 | 場所 | 鍵 → 値 | 書き手 | 読み手 | 提案 |
 |---|---|---|---|---|
 | `src/models/clm.ts:208` `STATE` | ClmResult → `ClmState` (problem、psi、free、vInternal、exps、M、cov: 平文) | `clm` | `clmState`、`stateOf`、`isClmFit` | A: `state` (`isClmFit` は `"state" in fit` に) |
-| `src/models/clmm.ts:178` `STATE` | ClmmResult → `ClmmState` (problem、A、q、psi、cov、exps、nFixed、covNames: 平文) | `clmm` | `clmmState`、`stateOf` | A: `state` |
+| `src/models/clmm.ts:183` `STATE` | ClmmResult → `ClmmState` (problem、A、q、psi、cov、exps、nFixed、covNames: 平文) | `clmm` | `clmmState`、`stateOf` | A: `state` |
 | `src/models/mle.ts:96` `STATE` | MleFit → `MleState` (`f` は負の対数尤度の関数) | `mle` | `mleProfile`、`mleConfint` | B (関数を含む。`f` 以外の平文の部分だけ A にしてもよい) |
-| `src/models/polr.ts:768` `COVARIANCE` | PolrResult → number[][] | `polr` | `polrSummary`、`polrVcov`、`polrConfint` | A: `vcov` (R の polr は vcov() で出す) |
+| `src/models/polr.ts:835` `COVARIANCE` | PolrResult → number[][] | `polr` | `polrSummary`、`polrVcov`、`polrConfint` | A: `vcov` (R の polr は vcov() で出す) |
+| `src/models/polr.ts:573` `CENTRED` | `PolrModel` → number[][] (中心化した x) | `centredModelX`、`polr` | `centredModelX` | キャッシュ (model から毎回作れる)。B にするか、キャッシュを止めて毎回計算する |
 | `src/models/betareg.ts:41` `standardErrors` | fit → number[] | `betareg` | `betaregSummary`、`betaregConfint` | A: `standardErrors` |
 | `src/smoothing/loess.ts:118` `STATE` | LoessResult → `LoessState` | `loess` | `predictLoess` | A (平文なら。loess の予測に要る kd 木などは配列で表せる) |
 | `src/models/emmGrid.ts:111` `MODEL` | fit → `EmmModel` (bhat、cov、nullBasis …: 平文) | `emmModelOf` | `emmModelOf` | キャッシュ (fit から毎回作れる)。B にするか、キャッシュを止めて毎回作るかのどちらか。fit は他モジュールの結果なので A にはしない |
@@ -122,10 +123,10 @@ B の提案は、値に関数や巨大な作業領域が入っている (入っ�
 
 | 場所 | 鍵 → 値 | 書き手 | 読み手 | 提案 |
 |---|---|---|---|---|
-| `src/models/scaledTables.ts:14` `scaledTables` (export) | 表のオブジェクト (AnovaTable など) → `ScaledTable` または配列 | `sequentialTable`、`anova`、`aovSummary`、`aovEz` (2)、`aovStrataFit` | `anovaEffectSize`、`strataEffectSize` (effectSize.ts)、`anova`、`aovSummary` | A: 表に `scaled` |
-| `src/models/sandwich.ts:241` `scaledVcovs` (export) | **行列 `number[][]` そのもの** → { mant, exp } | `withScale` | `rescaled`、`scaledStandardError` | 鍵が配列なので A のフィールドは付けられない。案: (1) 配列に B の隠しプロパティ (JS では可能だが、移植先で「配列に付随する値」は扱いにくい)、(2) `mant` と `exp` を返す内部関数に分け、スケールの情報は呼び出し側 (fit やテーブル) のフィールドに置く。(2) を優先し、難しければ (1) と理由を報告 |
+| `src/models/scaledTables.ts:18` `scaledTables` (export) | 表のオブジェクト (AnovaTable など) → `ScaledTable` または配列 | `sequentialTable`、`anova`、`aovSummary`、`aovEz` (2)、`aovStrataFit` | `anovaEffectSize`、`strataEffectSize` (effectSize.ts)、`anova`、`aovSummary` | A: 表に `scaled` |
+| `src/models/sandwich.ts:245` `scaledVcovs` (export) | **行列 `number[][]` そのもの** → { mant, exp } | `withScale` | `rescaled`、`scaledStandardError` | 鍵が配列なので A のフィールドは付けられない。案: (1) 配列に B の隠しプロパティ (JS では可能だが、移植先で「配列に付随する値」は扱いにくい)、(2) `mant` と `exp` を返す内部関数に分け、スケールの情報は呼び出し側 (fit やテーブル) のフィールドに置く。(2) を優先し、難しければ (1) と理由を報告 |
 | `src/models/aovStrataTables.ts:38` `strataState` (export) | fit → `StrataState` | `aovStrataFit` | `stateOf` (aovTables.ts) | A |
-| `src/models/anovaSequential.ts:146` `strataSummaryWarnings` (export) | AovStrataFit → string[] | `aovStrataFit` | `aovSummary` | A: `summaryWarnings` |
+| `src/models/anovaSequential.ts:148` `strataSummaryWarnings` (export) | AovStrataFit → string[] | `aovStrataFit` | `aovSummary` | A: `summaryWarnings` |
 
 ### 3.6 メタ解析
 
@@ -134,7 +135,7 @@ B の提案は、値に関数や巨大な作業領域が入っている (入っ�
 | `src/internal/metaRefit.ts:16` `META_REFITS` (shared、export) | result → `MetaRefit` (**関数**: 行の部分集合で再フィット) | `metabin`、`metainc` | `sequenceOf` (metaextra.ts) | B。または関数の代わりに「再フィットに要る入力 (元の表と options)」を A のフィールドにして `sequenceOf` が再フィットを呼ぶ形に (移植にはこちらが良い) |
 | `src/meta/rmaMh.ts:27` `TABLES` (shared) | RmaMhResult → `RmaTables` | `finish` | `rmaTablesOf` | A: `tables` |
 | `src/meta/rmaMv.ts:291` `MODELS` (shared) | RmaMvResult → `RmaMvModel` (y、V、X、theta、params …: 平文、Float64Array を含む) | `rmaMv` | `rmaMvModel` | A: `model` |
-| `src/models/metaAnalysis.ts:1188` `RMA_MEASURE` (shared) | result → `EscalcMeasure` | `rma` | `rmaMeasureOf` | A: `measure` |
+| `src/models/metaAnalysis.ts:1205` `RMA_MEASURE` (shared) | result → `EscalcMeasure` | `rma` | `rmaMeasureOf` | A: `measure` |
 
 ### 3.7 ROC と時系列
 
@@ -142,9 +143,9 @@ B の提案は、値に関数や巨大な作業領域が入っている (入っ�
 |---|---|---|---|---|
 | `src/htest/roc.ts:125` `ROC_DATA` | RocResult → `RocData` | `buildRoc` | `rocData` | A: `data` (元の値と群) |
 | `src/htest/timeROC.ts:177` `fitData` | result → { time, delta } | `timeROC` | `timeROCCompare` | A |
-| `src/timeseries/arima.ts:545` `ARIMA_SCALED` | result → { fit, c } | `unscaleArima`、`registerScaledArima` | `scaledArima`、`predictArima` | A: `scaled` (3.1 の glm の `scaled` と同じ考え) |
-| `src/timeseries/ets.ts:507` `ETS_SCALED` | EtsResult → { fit, c, sh } | `unscaleFit` | `forecastEts` | A: `scaled` |
-| `src/timeseries/statsTs.ts:242` `AR_SCALED` | ArResult → { varPred, c } | `ar` | `predictAr` | A: `scaled` |
+| `src/timeseries/arima.ts:552` `ARIMA_SCALED` | result → { fit, c } | `unscaleArima`、`registerScaledArima` | `scaledArima`、`predictArima` | A: `scaled` (3.1 の glm の `scaled` と同じ考え) |
+| `src/timeseries/ets.ts:532` `ETS_SCALED` | EtsResult → { fit, c, sh } | `unscaleFit` | `forecastEts` | A: `scaled` |
+| `src/timeseries/statsTs.ts:255` `AR_SCALED` | ArResult → { varPred, c } | `ar` | `predictAr` | A: `scaled` |
 
 ### 3.8 WeakMap ではないが同じ性質のもの
 
