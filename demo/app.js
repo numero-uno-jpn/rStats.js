@@ -19,13 +19,13 @@ import { createDataFilesTab } from "./dataFiles.js";
 import { mergeLib } from "./exampleEval.js";
 
 /** The release whose build is loaded from jsDelivr. */
-const VERSION = "v1.39.0";
+const VERSION = "v1.40.0";
 /**
  * The release before VERSION. Pages rebuilds the demo from main as soon as a new VERSION is pushed, before that
  * version is approved on npm: until then jsDelivr has no files for it, and the demo loads this one instead (the
  * status line says so). Raised with VERSION at every release.
  */
-const PREVIOUS = "v1.38.1";
+const PREVIOUS = "v1.39.0";
 // jsDelivr's npm route: its GitHub route (cdn.jsdelivr.net/gh/...) does not serve release tags from v0.12.0 on, since
 // the repository with its test fixtures exceeds its size limit of 50 MB
 const cdnDist = (version) => `https://cdn.jsdelivr.net/npm/@numero-uno-jpn/rstats@${version.slice(1)}/dist/`;
