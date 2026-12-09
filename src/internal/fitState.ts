@@ -23,6 +23,8 @@ export const STATE_FIELDS: ReadonlySet<string> = new Set([
   "clmState", "clmmState", "polrCovariance", "standardErrors", "loessState",
   // analysis-of-variance tables and sandwich covariances
   "scaledTable", "strataState", "summaryWarnings", "scaledVcov",
+  // meta-analysis
+  "refitInputs", "mhTables", "mvModel", "escalcMeasure",
 ]);
 
 /** A shallow copy of a plain object without the fields of STATE_FIELDS (the object itself when it has none) */
