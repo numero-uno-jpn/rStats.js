@@ -17,6 +17,8 @@ on:
     branches: [main]
     paths:
       - "*.md"
+      # (the hand-over notes are not part of the site: a push of them alone does not rebuild it)
+      - "!HANDOFF.md"
       - llms.txt
       - _config.yml
       - docs/**
