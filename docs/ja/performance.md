@@ -178,10 +178,10 @@ M シリーズの Mac で 5〜10 群なら比較 1 つに約 1 秒、30 群 (自
 | `@numero-uno-jpn/rstats/regression`: `polr` だけ / その関数をすべて | 143.6 / 182.6 KB | 57.1 / 74.2 KB |
 | `@numero-uno-jpn/rstats/regression`: `rlm` だけ / その関数をすべて | 60.7 / 61.2 KB | 22.7 / 22.8 KB |
 | `@numero-uno-jpn/rstats/regression`: `nls` だけ / その関数をすべて | 22.8 / 108.8 KB | 8.4 / 46.1 KB |
-| `@numero-uno-jpn/rstats/regression` (全体) | 540.3 KB | 205.3 KB |
-| `@numero-uno-jpn/rstats/multivariate` (全体) | 234.9 KB | 92.0 KB |
+| `@numero-uno-jpn/rstats/regression` (全体) | 541.6 KB | 205.8 KB |
+| `@numero-uno-jpn/rstats/multivariate` (全体) | 235.0 KB | 92.0 KB |
 | `@numero-uno-jpn/rstats/timeseries` (全体) | 375.6 KB | 150.8 KB |
-| `@numero-uno-jpn/rstats/smoothing` (全体) | 168.9 KB | 71.6 KB |
+| `@numero-uno-jpn/rstats/smoothing` (全体) | 169.0 KB | 71.6 KB |
 | `@numero-uno-jpn/rstats/causal` (全体) | 246.9 KB | 99.1 KB |
 | `@numero-uno-jpn/rstats/plot` (全体) | 448.6 KB | 174.2 KB |
 | `@numero-uno-jpn/rstats/emmeans` (全体) | 307.7 KB | 121.4 KB |

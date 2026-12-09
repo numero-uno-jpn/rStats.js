@@ -7,7 +7,7 @@ While the version is 0.x, a minor release (0.y.0) may contain breaking changes;
 they are listed under **Breaking** for each release. From 1.0.0 the project follows
 [Semantic Versioning](https://semver.org/).
 
-## 1.40.2 - 2026-12-09
+## 1.40.2 - 2026-12-10
 
 The edge check of 1.38.0's functions on every axis with R (scales 1e±150 and 1e±300, a common part of 1e8 and 1e15,
 samples of 10000, a missing point, far new values, many predictors and classes; experiments/clusteredge-log.md). The
