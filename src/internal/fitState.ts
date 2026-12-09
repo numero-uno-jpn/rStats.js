@@ -19,6 +19,8 @@ export const STATE_FIELDS: ReadonlySet<string> = new Set([
   "formulaInfo", "formulaState", "fitOptions", "inputRowCount", "usedRows", "weightExponent",
   // survival
   "survInfo", "residualInputs", "coxFrame", "varUnits", "coxZphData", "formulaParts", "numericState", "waldState",
+  // ordinal, likelihood and smoothing
+  "clmState", "clmmState", "polrCovariance", "standardErrors", "loessState",
 ]);
 
 /** A shallow copy of a plain object without the fields of STATE_FIELDS (the object itself when it has none) */

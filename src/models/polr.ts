@@ -151,6 +151,8 @@ export interface PolrResult {
    * no such element.
    */
   formulaState?: FormulaState;
+  /** The covariance of the coefficients and the cut-points (in that order): `polrSummary`, `polrVcov` and `polrConfint` use it. R computes it from the Hessian in `vcov()`. */
+  polrCovariance?: number[][];
 }
 
 /** Table of slope and cut-point estimates, standard errors and Wald statistics.
@@ -583,14 +585,9 @@ const POLR_RANK_TOLERANCE = 1e-11;
 function centredColumns(x: readonly (readonly number[])[], centre: readonly number[]): number[][] {
   return x.map((row) => row.map((value, j) => value - centre[j]!));
 }
-const CENTRED = new WeakMap<PolrModel, number[][]>();
+/** The model's x less its centres (computed each time: no state kept with the model) */
 function centredModelX(model: PolrModel): number[][] {
-  let xc = CENTRED.get(model);
-  if (xc === undefined) {
-    xc = centredColumns(model.x, model.centre);
-    CENTRED.set(model, xc);
-  }
-  return xc;
+  return centredColumns(model.x, model.centre);
 }
 
 function rowPredictors(x: readonly (readonly number[])[], beta: readonly number[], offset: readonly number[]): number[] {
@@ -832,20 +829,20 @@ export function polr(formula: string, data: DataFrame, options: PolrOptions = {}
     response: parsed.response, x, columnNames, y, responseLevels, weights, offset,
     rows: d.frame.rows, method, logLikelihood: logLik, theta, rawHessian: hessian, centre,
   };
-  CENTRED.set(model, xc);
   const result: PolrResult = {
     coefficients, zeta, fittedValues: fitted, linearPredictors: eta, deviance: -2 * logLik,
     logLik, aic: -2 * logLik + 2 * edf, bic: -2 * logLik + Math.log(nobs) * edf,
     edf, nobs, converged: true, convergence: 0, warnings, model,
   };
   // Keep the covariance on the public result without exposing optimisation coordinates.
-  COVARIANCE.set(result, cov);
+  result.polrCovariance = cov;
   // (the data and rows for emmeans, 1.25.0)
   attachFormulaInfo(result, formulaModelInfo(parsed, d, data, options.contrasts));
   return setFormulaState(reported("polr", result), d.formulaState);
 }
 
-const COVARIANCE = new WeakMap<PolrResult, number[][]>();
+/** The covariance of a fit (its field `polrCovariance`), if it has one */
+const covarianceOf = (fit: PolrResult): number[][] | undefined => (typeof fit === "object" && fit !== null && Array.isArray(fit.polrCovariance) ? fit.polrCovariance : undefined);
 
 
 /**
@@ -965,7 +962,7 @@ export function polrPredict(fit: PolrResult, options: PolrPredictOptions = {}): 
 export function polrSummary(fit: PolrResult): PolrSummaryResult {
   const names = [...Object.keys(fit.coefficients), ...Object.keys(fit.zeta)];
   const estimates = [...Object.values(fit.coefficients), ...Object.values(fit.zeta)];
-  const covariance = COVARIANCE.get(fit);
+  const covariance = covarianceOf(fit);
   if (covariance === undefined) throw new TypeError("fit was not created by polr");
   const values = estimates.map((estimate, i) => {
     const se = Math.sqrt(covariance[i]![i]!);
@@ -983,7 +980,7 @@ export function polrSummary(fit: PolrResult): PolrSummaryResult {
  * @category Regression
  */
 export function polrVcov(fit: PolrResult): PolrVcovResult {
-  const covariance = COVARIANCE.get(fit);
+  const covariance = covarianceOf(fit);
   if (covariance === undefined) throw new TypeError("fit was not created by polr");
   const names = [...Object.keys(fit.coefficients), ...Object.keys(fit.zeta)];
   return reported("polrVcov", { rows: names, columns: names, values: covariance, warnings: fit.warnings }, fit);
@@ -1176,7 +1173,7 @@ export function polrConfint(fit: PolrResult, options: PolrConfintOptions = {}): 
   const lowerPercent = String(Number((100 * alpha).toPrecision(12)));
   const upperPercent = String(Number((100 * (1 - alpha)).toPrecision(12)));
   const columns = [`${lowerPercent} %`, `${upperPercent} %`];
-  const covariance = COVARIANCE.get(fit);
+  const covariance = covarianceOf(fit);
   if (covariance === undefined) throw new TypeError("fit was not created by polr");
   const z = qnorm(1 - alpha) as number;
   const warnings: string[] = [];

@@ -166,8 +166,19 @@ export interface ClmmResult {
    * the fit (a spread or JSON) works as the fit. R has no such element (R keeps the like in `terms` and `xlevels`).
    */
   formulaInfo?: FormulaModelInfo;
+  /**
+   * The fit in its own coordinates (the problem, the estimates, the covariance, the scaling, the random-effects
+   * structure, the modes): the functions on the fit (`clmmSummary`, `clmmPredict`, `emmeans`, ...) use it. Plain data,
+   * so a copy of the fit (a spread or JSON) works as the fit. R has no such element.
+   */
+  clmmState?: ClmmState;
 }
 
+/**
+ * The state of a {@link clmm} fit that the functions on it use (the result's field `clmmState`).
+ *
+ * @category Regression
+ */
 interface ClmmState {
   problem: ClmProblem;
   A: { cols: number[]; vals: number[] }[];
@@ -186,9 +197,10 @@ interface ClmmState {
   u: number[];
 }
 
-const STATE = new WeakMap<ClmmResult, ClmmState>();
+/** The state of a clmm fit (its field `clmmState`), or undefined */
 export function clmmState(fit: object): ClmmState | undefined {
-  return STATE.get(fit as ClmmResult);
+  const s = typeof fit === "object" && fit !== null ? (fit as { clmmState?: unknown }).clmmState : undefined;
+  return typeof s === "object" && s !== null ? (s as ClmmState) : undefined;
 }
 export type { ClmmState };
 
@@ -733,7 +745,7 @@ export function clmm(formula: string, data: DataFrame, options: ClmmOptions = {}
     convergence: { code, message }, rows: rows.slice(), warnings: [...new Set(warnings)],
   };
   const covNames = [...coefNames, ...tau.flatMap((_, k) => (tauBound[k] ? [] : [`ST${k + 1}`]))];
-  STATE.set(result, { problem, A, q, psi, cov, exps, nFixed: a + pX, covNames, location, xKeep: xIdx, xNames, xCentre, xExp, structure: s, u: fin.u });
+  result.clmmState = { problem, A, q, psi, cov, exps, nFixed: a + pX, covNames, location, xKeep: xIdx, xNames, xCentre, xExp, structure: s, u: fin.u };
   attachFormulaInfo(result, location);
   return reported("clmm", result);
 }
@@ -756,8 +768,8 @@ function startThresholds(y: readonly number[], w: readonly number[], J: number, 
 }
 
 function stateOf(fit: ClmmResult, fn: string): ClmmState {
-  const st = STATE.get(fit);
-  if (st === undefined) throw new TypeError(`${fn}: the first argument must be a fit returned by clmm (not a copy of one)`);
+  const st = clmmState(fit);
+  if (st === undefined) throw new TypeError(`${fn}: the first argument must be a fit returned by clmm`);
   return st;
 }
 
