@@ -14,7 +14,7 @@ import { anova, aovSummary, type AnovaTable, type AovStrataSummary } from "../mo
 import type { AovEzResult } from "../models/aovEz.js";
 import type { AovStrataFit } from "../models/aovStrata.js";
 import type { LmFormulaResult } from "../models/lm.js";
-import { scaledTables } from "../models/scaledTables.js";
+import { scaledTableOf } from "../models/scaledTables.js";
 import { unirootCore as uniroot } from "../numerics/integrate.js";
 import { lgammaDiff } from "../special/lgammaDiff.js";
 import { matchChoice } from "./power.js";
@@ -424,7 +424,7 @@ function anovaEffectSize(model: AnovaEffectSizeModel, kind: Kind, options: EtaSq
   const given = isFit(model) ? unreported(() => anova(model)) : model;
   if (!Array.isArray(given.colNames) || !Array.isArray(given.table)) throw new TypeError(NEEDS);
   // the sums of squares as fitted where the table has them (those returned can overflow: scaledTables.ts)
-  const scaled = scaledTables.get(given);
+  const scaled = scaledTableOf(given);
   const tab = scaled !== undefined && !Array.isArray(scaled) ? scaled : given;
   const ci = options.ci === undefined ? 0.95 : options.ci;
   checkCi(ci);
@@ -491,13 +491,13 @@ function strataEffectSize(model: StrataModel, kind: Kind, options: EtaSquaredOpt
   let subject: Stratum;
   let rows: { term: Term; stratum: Stratum }[];
   if (ez) {
-    const sc = scaledTables.get(model);
+    const sc = scaledTableOf(model);
     const s = ezStrata(sc !== undefined && !Array.isArray(sc) ? { ...model, univariate: sc } : model);
     ({ strata, subject } = s);
     rows = s.order.map((term) => ({ term, stratum: s.strata.find((st) => st.terms.includes(term))! }));
   } else {
     const summary = isStrataFit(model) ? unreported(() => aovSummary(model)) : model;
-    const sc = scaledTables.get(summary);
+    const sc = scaledTableOf(summary);
     ({ strata, subject } = summaryStrata(Array.isArray(sc) ? { ...summary, strata: sc.map((t, i) => ({ ...summary.strata[i]!, ...t })) } : summary));
     rows = strata.flatMap((stratum) => stratum.terms.map((term) => ({ term, stratum })));
   }

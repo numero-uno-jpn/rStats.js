@@ -33,6 +33,7 @@ import { chol2invColumns } from "../internal/scaledInverse.js";
 import { ldexp, ldexpWide } from "../internal/summary.js";
 import { levelText } from "../internal/levels.js";
 import { reported } from "../internal/warnings.js";
+import { attachState, stateOf } from "../internal/fitState.js";
 import { matchChoice } from "../htest/power.js";
 import { familyOf, glmDispersion, glmHatvalues, glmQrRows, scaledView, type GlmResult } from "./glm.js";
 import { PERFECT_FIT, qrWeightExponent, type LmResult } from "./lm.js";
@@ -69,6 +70,11 @@ export interface VcovResult {
   names: string[];
   /** R's warnings. */
   warnings: string[];
+  /**
+   * The covariance in units of powers of 2 (representable where `vcov` is not, responses near 1e±300): `coeftest` and
+   * `coefci` take the standard errors from it. Absent where the covariance was formed directly. R has no such element.
+   */
+  scaledVcov?: ScaledVcov;
 }
 
 /**
@@ -176,10 +182,10 @@ interface Parts {
   k: number;
 }
 
-/** A covariance (or meat) times 2^2k, kept in units of powers of 2 (scaledVcovs) */
-function rescaled(V: number[][], k: number): number[][] {
-  if (k === 0) return V;
-  const rec = scaledVcovs.get(V) ?? { mant: V, exp: V.map(() => 0) };
+/** A covariance (or meat) times 2^2k, kept in units of powers of 2 */
+function rescaled(s: Scaled, k: number): Scaled {
+  if (k === 0) return s;
+  const rec = s.rec ?? { mant: s.V, exp: s.V.map(() => 0) };
   return withScale(rec.mant, rec.exp.map((e) => e + k));
 }
 
@@ -233,30 +239,56 @@ function commonScale(p: readonly Pair[], even = false): { v: number[]; s: number
 const scaledEntry = (v: number, k: number): number => (Math.abs(k) <= 2046 ? ldexp(v, k) : ldexpWide(v, k));
 
 /**
- * A covariance in units of powers of 2: V_ab = mant_ab 2^(exp_a + exp_b). Kept by the matrix returned (whose entries
- * are those values rounded to double, Infinity or 0 where they are not representable), so that coeftest and coefci
- * take the standard errors sqrt(mant_aa) 2^exp_a, which are representable where V is not (responses near 1e±300)
+ * A covariance in units of powers of 2: V_ab = mant_ab 2^(exp_a + exp_b). Kept with the matrix returned (whose entries
+ * are those values rounded to double, Infinity or 0 where they are not representable: the field `scaledVcov` of the
+ * result of vcovHC and vcovCL), so that coeftest and coefci take the standard errors sqrt(mant_aa) 2^exp_a, which are
+ * representable where V is not (responses near 1e±300).
+ *
+ * @category Regression
  */
 export interface ScaledVcov {
   mant: number[][];
   exp: number[];
 }
 
-export const scaledVcovs = new WeakMap<object, ScaledVcov>();
+/** A covariance matrix and, where it was formed in units of powers of 2, that form */
+interface Scaled {
+  V: number[][];
+  rec?: ScaledVcov;
+}
 
-/** The matrix of a scaled covariance, recorded in scaledVcovs */
-function withScale(mant: number[][], exp: number[]): number[][] {
+/** The matrix of a scaled covariance, with its record */
+function withScale(mant: number[][], exp: number[]): Scaled {
   const V = mant.map((r, a) => r.map((v, b) => scaledEntry(v, exp[a]! + exp[b]!)));
-  scaledVcovs.set(V, { mant, exp });
-  return V;
+  return { V, rec: { mant, exp } };
 }
 
 /**
- * The standard error of row j of a covariance matrix kept in scaledVcovs: sqrt(mant_jj) 2^exp_j, or undefined if the
- * matrix has no record or was changed since
+ * (the record kept with the matrix itself too, not enumerable (attachState): a matrix given to coeftest without its
+ * result, `{ vcov: vcovHC(fit).vcov }`, keeps its standard errors; a copy of the matrix does not)
  */
-export function scaledStandardError(V: object, j: number, entry: number): number | undefined {
-  const rec = scaledVcovs.get(V);
+const SCALED_VCOV = "scaledVcov";
+
+/** The result of vcovHC and vcovCL from a covariance and its record */
+function vcovResult(s: Scaled, names: string[], warnings: string[]): VcovResult {
+  if (s.rec === undefined) return { vcov: s.V, names, warnings };
+  attachState(s.V, SCALED_VCOV, s.rec);
+  return { vcov: s.V, names, warnings, scaledVcov: s.rec };
+}
+
+/** The record of a covariance given to coeftest: the result's field scaledVcov, or the one kept with its matrix */
+export function scaledVcovOf(given: unknown): ScaledVcov | undefined {
+  if (typeof given !== "object" || given === null) return undefined;
+  if (Array.isArray(given)) return stateOf<ScaledVcov>(given, SCALED_VCOV);
+  const r = (given as { scaledVcov?: unknown }).scaledVcov;
+  return typeof r === "object" && r !== null ? (r as ScaledVcov) : scaledVcovOf((given as { vcov?: unknown }).vcov);
+}
+
+/**
+ * The standard error of row j of a covariance matrix with the record `rec`: sqrt(mant_jj) 2^exp_j, or undefined if
+ * there is no record or the matrix was changed since
+ */
+export function scaledStandardError(rec: ScaledVcov | undefined, j: number, entry: number): number | undefined {
   const m = rec?.mant[j]?.[j];
   if (rec === undefined || m === undefined || !Object.is(scaledEntry(m, 2 * rec.exp[j]!), entry)) return undefined;
   return scaledEntry(Math.sqrt(m), rec.exp[j]!);
@@ -369,7 +401,7 @@ export function coefficientNames(fit: RobustFit): string[] {
  * inv_ab d~ 2^(x - e_a - e_b - shift) with the dispersion d = d~ 2^x (x even), so that the standard errors are
  * representable where sigma^2 or the covariance is not (the same bits as A d wherever that is in range)
  */
-export function modelCovariance(fit: RobustFit): { vcov: number[][]; names: string[] } {
+export function modelCovariance(fit: RobustFit): { vcov: number[][]; names: string[]; scaledVcov?: ScaledVcov } {
   const names = coefficientNames(fit);
   if (fit.qr === undefined || fit.rank === 0) return { vcov: [], names: [] };
   const { inv, e, cols } = unscaledParts(fit.qr, fit.rank);
@@ -390,7 +422,8 @@ export function modelCovariance(fit: RobustFit): { vcov: number[][]; names: stri
   }
   const mant = inv.map((r) => r.map((v) => v * d));
   // (shift is even: twice an integer, see lm)
-  return { vcov: withScale(mant, e.map((ea) => (x - shift) / 2 - ea)), names: cols.map((j) => names[j]!) };
+  const s = withScale(mant, e.map((ea) => (x - shift) / 2 - ea));
+  return { vcov: s.V, names: cols.map((j) => names[j]!), scaledVcov: s.rec! };
 }
 
 /** The pieces of the sandwich of a fit (see the header) */
@@ -676,12 +709,14 @@ export function vcovHC(fit: RobustFit, options: VcovHCOptions = {}): VcovResult 
     };
     omega = omegaOf(res.map((r) => r * r));
   }
-  let vcov: number[][];
+  let vcov: Scaled;
   // (const: the model-based covariance itself, not A (X'WX) A, which loses digits for an ill-conditioned X)
-  if (sandwich && type === "const" && options.omega === undefined) vcov = modelCovariance(fit).vcov;
-  else if (!sandwich) {
+  if (sandwich && type === "const" && options.omega === undefined) {
+    const m = modelCovariance(fit);
+    vcov = m.scaledVcov === undefined ? { V: m.vcov } : { V: m.vcov, rec: m.scaledVcov };
+  } else if (!sandwich) {
     const M = weightedCrossprod(P.X, omega, n);
-    if (meatOk(M, (omegaOf === undefined ? omega : res).every((v) => v === 0))) vcov = M;
+    if (meatOk(M, (omegaOf === undefined ? omega : res).every((v) => v === 0))) vcov = { V: M };
     else {
       // in units of powers of 2 (scaledMeat): the type's omega from the scaled residual factors, a given omega by its
       // own power of 2 on X D^-1
@@ -697,8 +732,8 @@ export function vcovHC(fit: RobustFit, options: VcovHCOptions = {}): VcovResult 
     vcov = rescaled(vcov, -P.k);
   } else {
     const M = weightedCrossprod(P.X, omega, n);
-    vcov = sandwichOf(P.A, M, n * P.phiS * P.phiS);
-    if (!plainOk(P, M, vcov, (omegaOf === undefined ? omega : res).every((v) => v === 0))) {
+    vcov = { V: sandwichOf(P.A, M, n * P.phiS * P.phiS) };
+    if (!plainOk(P, M, vcov.V, (omegaOf === undefined ? omega : res).every((v) => v === 0))) {
       // in units of powers of 2 (ScaledParts)
       const S = P.scaled();
       if (omegaOf !== undefined) {
@@ -712,7 +747,7 @@ export function vcovHC(fit: RobustFit, options: VcovHCOptions = {}): VcovResult 
     }
     vcov = rescaled(vcov, P.k);
   }
-  return reported("vcovHC", { vcov, names: P.names, warnings }, fit);
+  return reported("vcovHC", vcovResult(vcov, P.names, warnings), fit);
 }
 
 const CL_TYPES = ["HC", "HC0", "HC1", "HC2", "HC3"] as const;
@@ -1069,14 +1104,14 @@ export function vcovCL(fit: RobustFit, options: VcovCLOptions = {}): VcovResult 
   const zero = P.res.every((v) => v === 0);
   // the plain sandwich where its pieces are in range (the adjusted sums of HC2 and HC3 would fail on NaN otherwise)
   const inRange = P.phiS >= SAFE && P.phiS < Infinity && P.A.every((r, a) => representable(r[a]!)) && P.res.every(Number.isFinite);
-  let vcov: number[][] | undefined;
+  let vcov: Scaled | undefined;
   if (inRange) {
     const M = meatOf(plainRows(P));
     if (!sandwich) {
-      if (meatOk(M, zero)) vcov = fix ? fixNegative(M) : M;
+      if (meatOk(M, zero)) vcov = { V: fix ? fixNegative(M) : M };
     } else {
       const V = sandwichOf(P.A, M, n * P.phiS * P.phiS);
-      if (plainOk(P, M, V, zero)) vcov = fix ? fixNegative(V) : V;
+      if (plainOk(P, M, V, zero)) vcov = { V: fix ? fixNegative(V) : V };
     }
   }
   if (vcov === undefined) {
@@ -1088,5 +1123,5 @@ export function vcovCL(fit: RobustFit, options: VcovCLOptions = {}): VcovResult 
     vcov = withScale(fixed.mant, fixed.exp);
   }
   vcov = rescaled(vcov, sandwich ? P.k : -P.k);
-  return reported("vcovCL", { vcov, names: P.names, warnings: sandwich ? breadWarnings(fit) : [] }, fit);
+  return reported("vcovCL", vcovResult(vcov, P.names, sandwich ? breadWarnings(fit) : []), fit);
 }

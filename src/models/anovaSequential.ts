@@ -10,7 +10,7 @@ import { ldexp, scaleToUnit } from "../internal/summary.js";
 import type { AovStrataFit, AovStratum } from "./aovStrata.js";
 import type { LmFormulaResult } from "./lm.js";
 import { nestedColumns } from "./estimable.js";
-import { scaledTables } from "./scaledTables.js";
+import { scaledTableOf, type ScaledTable } from "./scaledTables.js";
 import { reported } from "../internal/warnings.js";
 
 /**
@@ -27,6 +27,8 @@ export interface AnovaTable {
   table: number[][];
   /** R's warnings. */
   warnings: string[];
+  /** The table with its sums of squares in the units of the fit (not overflowing): the effect sizes use it. R has no such element. */
+  scaledTable?: ScaledTable;
 }
 
 /**
@@ -144,8 +146,6 @@ export function aovPerfectFit(f: readonly number[], rss: number, rdf: number): b
   return Number.isFinite(resvar) && resvar < (mean * mean + variance) * 1e-30;
 }
 
-/** The warnings of summary() that an aov() fit with Error() leaves for aovSummary (set in aovStrata.ts) */
-export const strataSummaryWarnings = new WeakMap<AovStrataFit, string[]>();
 
 /** The rows of the sequential table without the intercept, and the warning on a perfect fit */
 function sequentialRows(fit: LmFormulaResult): { names: string[]; rows: { df: number; ss: number }[]; rdf: number; rss: number; k: number; perfect: boolean } {
@@ -193,10 +193,10 @@ function sequentialTable(fit: LmFormulaResult): AnovaTable {
   const colNames = ["Df", "Sum Sq", "Mean Sq", "F value", "Pr(>F)"];
   const rowNames = [...names, "Residuals"];
   const result: AnovaTable = { colNames, rowNames, table, warnings: perfect ? [ANOVA_PERFECT_FIT] : [] };
-  // the sums of squares as fitted, for the effect sizes (scaledTables.ts)
+  // the sums of squares as fitted, for the effect sizes (scaledTables.ts; a copy of the table, `{ ...t }`, has them)
   const asFitted = rows.map(({ df, ss }) => [df, ss]);
   asFitted.push([rdf, rss]);
-  scaledTables.set(result, { colNames: ["Df", "Sum Sq"], rowNames, table: asFitted });
+  result.scaledTable = { colNames: ["Df", "Sum Sq"], rowNames, table: asFitted };
   return result;
 }
 
@@ -279,10 +279,8 @@ export function anova(fit: LmFormulaResult, ...fits: LmFormulaResult[]): AnovaTa
   }
   if (all.length === 1) {
     const t = sequentialTable(fit);
-    // (a new object keeps the registered table of the sums of squares as fitted)
+    // (a new object, with the table of the sums of squares as fitted, scaledTable)
     const out = { ...t, warnings: mergeWarnings(fit.warnings, t.warnings) };
-    const scaled = scaledTables.get(t);
-    if (scaled !== undefined) scaledTables.set(out, scaled);
     return reported("anova", out, fit);
   }
   if (all.some((f) => f.rows.length !== fit.rows.length)) throw new Error("models were not all fitted to the same size of dataset");
@@ -314,6 +312,8 @@ export interface AovStrataSummary {
   strata: AovStratum[];
   /** The fit's warnings (such as "Error() model is singular"), each once; R gives them when fitting. */
   warnings: string[];
+  /** The tables of the strata with their sums of squares in the units of the fit: the effect sizes use them. R has no such element. */
+  scaledTable?: ScaledTable[];
 }
 
 /**
@@ -345,10 +345,10 @@ export function aovSummary(fit: LmFormulaResult | AovStrataFit): AnovaTable | Ao
     const f = fit as AovStrataFit;
     // (with the fit's warnings, such as "Error() model is singular": they were left out)
     // (and summary.aov's warning on a stratum fitted essentially perfectly, R 4.6)
-    const warnings = mergeWarnings(f.warnings, strataSummaryWarnings.get(f));
+    const warnings = mergeWarnings(f.warnings, Array.isArray(f.summaryWarnings) ? f.summaryWarnings : undefined);
     const summary: AovStrataSummary = { strata: f.strata.filter((s) => s.stratum !== "Error: (Intercept)").map((s) => ({ ...s })), warnings };
-    const scaled = scaledTables.get(f);
-    if (Array.isArray(scaled)) scaledTables.set(summary, scaled.filter((_, i) => f.strata[i]!.stratum !== "Error: (Intercept)"));
+    const scaled = scaledTableOf(f);
+    if (Array.isArray(scaled)) summary.scaledTable = scaled.filter((_, i) => f.strata[i]!.stratum !== "Error: (Intercept)");
     return reported("aovSummary", summary, fit);
   }
   if (typeof fit !== "object" || fit === null || !Array.isArray((fit as Partial<LmFormulaResult>).effects)) {
@@ -364,9 +364,8 @@ export function aovSummary(fit: LmFormulaResult | AovStrataFit): AnovaTable | Ao
   // unreliable", which R's summary.aov does not give (experiments/fuzz1351-tests-Banova.json, summary.aov cases 94, 97, 98)
   const warnings = mergeWarnings(lmFit.warnings, t.warnings.filter((w) => w !== ANOVA_PERFECT_FIT), perfect ? [AOV_PERFECT_FIT] : []);
   if (lmFit.dfResidual > 0) {
+    // (with the table of the sums of squares as fitted, scaledTable)
     const out = { ...t, warnings };
-    const scaled = scaledTables.get(t);
-    if (scaled !== undefined) scaledTables.set(out, scaled);
     return reported("aovSummary", out, fit);
   }
   return reported("aovSummary", {
