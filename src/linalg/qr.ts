@@ -76,6 +76,12 @@ export interface QR {
   pivot: number[];
   /** Whether the decomposition was computed with `lapack: true` (R's `attr(, "useLAPACK")`). */
   useLapack: boolean;
+  /**
+   * Only in the `qr` of an {@link lm} fit with weights so large that the decomposition with them overflowed: the
+   * decomposition is that of the model matrix with the weights divided by 2^weightExponent (`predict`, `vcovHC` and
+   * `emmeans` use it). R has no such element.
+   */
+  weightExponent?: number;
 }
 
 /**

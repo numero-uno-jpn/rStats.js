@@ -9,6 +9,7 @@ import { reported, Warnings, withWarnings, unreported } from "../internal/warnin
 import { glm } from "./glm.js";
 import { makeFamily, type GlmFamilyName, type GlmFamilySpec, type GlmLink, type Family } from "./glmFamily.js";
 import { predictionState, setFormulaState } from "./formulaPredict.js";
+import type { FormulaState } from "./formulaExpr.js";
 import { design } from "./modelMatrix.js";
 import { parseFormula } from "./formula.js";
 import type { DataFrame } from "./modelFrame.js";
@@ -196,6 +197,12 @@ export interface GeeResult {
     /** Data frame retained for prediction and model comparisons. */
     data: DataFrame;
   };
+  /**
+   * The state of the formula's data-dependent calls (`poly()`, `scale()`, `ns()`, `bs()`, ...), with which the
+   * predictions on new data and `emmeans` rebuild the design (R's safe prediction). Absent without such calls. R has
+   * no such element.
+   */
+  formulaState?: FormulaState;
 }
 
 /** Coefficient and nuisance-parameter summary of a GEE fit.

@@ -160,6 +160,12 @@ export interface ClmmResult {
   rows: number[];
   /** Warnings raised by the fit. */
   warnings: string[];
+  /**
+   * What the fit's design is rebuilt from on new data (the terms, factor levels, contrasts, the state of calls such as
+   * `poly()`, the data and the rows used): the predictions on new data and `emmeans` use it. Plain data, so a copy of
+   * the fit (a spread or JSON) works as the fit. R has no such element (R keeps the like in `terms` and `xlevels`).
+   */
+  formulaInfo?: FormulaModelInfo;
 }
 
 interface ClmmState {

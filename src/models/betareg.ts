@@ -8,6 +8,7 @@ import { dbeta1, pbeta1, qbeta1 } from "../distributions/beta.js";
 import { digamma, trigamma, psigamma } from "../special/psigamma.js";
 import { parseFormula, type FormulaNode } from "./formula.js";
 import { predictionState, setFormulaState } from "./formulaPredict.js";
+import type { FormulaState } from "./formulaExpr.js";
 import { design, type DesignContrast } from "./modelMatrix.js";
 import type { DataFrame } from "./modelFrame.js";
 import { dataRowCount } from "./inputRows.js";
@@ -193,6 +194,12 @@ export interface BetaregResult {
   model: BetaregModel;
   /** Warnings. */
   warnings: string[];
+  /**
+   * The state of the formula's data-dependent calls (`poly()`, `scale()`, `ns()`, `bs()`, ...), with which the
+   * predictions on new data and `emmeans` rebuild the design (R's safe prediction). Absent without such calls. R has
+   * no such element.
+   */
+  formulaState?: FormulaState;
 }
 
 /**

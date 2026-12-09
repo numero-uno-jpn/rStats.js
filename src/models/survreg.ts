@@ -9,7 +9,7 @@ import { pchisq } from "../distributions/chisq.js";
 import { reported, unreported } from "../internal/warnings.js";
 import type { DataFrame } from "./modelFrame.js";
 import type { ContrastName } from "./modelMatrix.js";
-import { formulaInfoOf, predictionMatrix } from "./formulaPredict.js";
+import { formulaInfoOf, predictionMatrix, type FormulaModelInfo } from "./formulaPredict.js";
 import { attachSurvInfo, strataNamesOf, survFrame, survInfoOf } from "./survivalFormula.js";
 import { ldexpWide, scaleToUnit } from "../internal/summary.js";
 import { checkedDot } from "../linalg/dot.js";
@@ -186,6 +186,12 @@ export interface SurvregResult {
   type: SurvregType;
   /** Warnings. */
   warnings: string[];
+  /**
+   * What the fit's design is rebuilt from on new data (the terms, factor levels, contrasts, the state of calls such as
+   * `poly()`, the data and the rows used): the predictions on new data and `emmeans` use it. Plain data, so a copy of
+   * the fit (a spread or JSON) works as the fit. R has no such element (R keeps the like in `terms` and `xlevels`).
+   */
+  formulaInfo?: FormulaModelInfo;
 }
 /** Prediction options for {@link survregPredict}.
  * @category Survival analysis

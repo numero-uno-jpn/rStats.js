@@ -31,6 +31,7 @@ import { formatR } from "../htest/core/simulate.js";
 import { Warnings, reported, unreported } from "../internal/warnings.js";
 import { deparseFormula, parseFormula, splitBarTerms, type FormulaNode } from "./formula.js";
 import { deparseExpr, evalExpr, type Expr } from "./formulaExpr.js";
+import type { FormulaModelInfo } from "./formulaPredict.js";
 import type { DataFrame } from "./modelFrame.js";
 import type { ContrastName } from "./modelMatrix.js";
 import { LMER_SETTINGS, localMinimum, minimiseWithRestarts, type MinimiserProblem } from "./mixedMinimiser.js";
@@ -197,6 +198,12 @@ export interface CoxmeResult {
   converged: boolean;
   /** Warnings. */
   warnings: string[];
+  /**
+   * What the fit's design is rebuilt from on new data (the terms, factor levels, contrasts, the state of calls such as
+   * `poly()`, the data and the rows used): the predictions on new data and `emmeans` use it. Plain data, so a copy of
+   * the fit (a spread or JSON) works as the fit. R has no such element (R keeps the like in `terms` and `xlevels`).
+   */
+  formulaInfo?: FormulaModelInfo;
 }
 
 /** The number of coefficients up to which the Newton direction uses the exact information (see the inner fit) */

@@ -104,10 +104,13 @@ describe("step: the checks of the arguments", () => {
     expect(() => add1(fit, base)).toThrow("no terms in scope for adding to object");
     expect(() => drop1(fit, base, { scope: "~ x3" })).toThrow("scope is not a subset of term labels");
   });
-  it("refuses a fit that is not a formula fit, and a copied glm whose options are unknown", () => {
+  it("refuses a fit that is not a formula fit, and a glm whose options are unknown (a copy has them)", () => {
     expect(() => step(lm([1, 2, 3, 4], [2, 1, 4, 3]) as never, base)).toThrow("step needs a fit of lm or glm with a formula");
     const g = glm("yb ~ x1", base, { family: "binomial" });
-    expect(() => step({ ...g }, base)).toThrow("step needs the fit as returned by lm or glm");
+    // (a copy of the fit keeps its options, the field fitOptions: before, a copied glm was refused)
+    expect(step({ ...g }, base).fit.coefficients).toEqual(step(g, base).fit.coefficients);
+    const { fitOptions: _o, ...bare } = g;
+    expect(() => step(bare, base)).toThrow("step needs the fit as returned by lm or glm");
     // a copied lm without weights is fine (no options matter)
     expect(step({ ...fit }, base).fit.termLabels).toEqual(step(fit, base).fit.termLabels);
   });

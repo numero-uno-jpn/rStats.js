@@ -11,6 +11,7 @@ import { reported, unreported } from "../internal/warnings.js";
 import { ldexp } from "../internal/summary.js";
 import { dotColumns, expandDot, parseFormula, type FormulaNode } from "./formula.js";
 import { predictionState, setFormulaState } from "./formulaPredict.js";
+import type { FormulaState } from "./formulaExpr.js";
 import { design, type DesignContrast } from "./modelMatrix.js";
 import type { DataFrame } from "./modelFrame.js";
 import { dataRowCount } from "./inputRows.js";
@@ -113,6 +114,12 @@ export interface MultinomResult {
   model: MultinomModel;
   /** R's warnings, each once. */
   warnings: string[];
+  /**
+   * The state of the formula's data-dependent calls (`poly()`, `scale()`, `ns()`, `bs()`, ...), with which the
+   * predictions on new data and `emmeans` rebuild the design (R's safe prediction). Absent without such calls. R has
+   * no such element.
+   */
+  formulaState?: FormulaState;
 }
 
 /** The penalised −log L, its gradient and Hessian (unpenalised and penalised) at the coefficients `b` (category-major) */

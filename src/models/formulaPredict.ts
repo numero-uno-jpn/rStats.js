@@ -6,7 +6,6 @@
 // na.action = na.pass, a row with a missing value gets NaN columns (its prediction NaN), and a factor level not seen in
 // the fit is an error ("factor g has new level d").
 
-import { sharedWeakMap } from "../internal/sharedWeakMap.js";
 import { dotColumns, expandDot, type FormulaNode, type ParsedFormula } from "./formula.js";
 import type { FormulaState } from "./formulaExpr.js";
 import type { DataFrame } from "./modelFrame.js";
@@ -30,8 +29,6 @@ export interface FormulaModelInfo {
   rows?: number[];
 }
 
-const INFO = sharedWeakMap<object, FormulaModelInfo>("formulaInfo");
-
 /** The information of a fit's design for predictions (rhs as used, `.` expanded with the fit's data columns) */
 export function formulaModelInfo(parsed: ParsedFormula, d: Design, data: DataFrame, contrasts?: Record<string, DesignContrast>, rhs: FormulaNode | undefined = parsed.rhs): FormulaModelInfo {
   const xlevels: Record<string, string[]> = {};
@@ -52,15 +49,19 @@ export function formulaModelInfo(parsed: ParsedFormula, d: Design, data: DataFra
   return info;
 }
 
-/** Keeps the information with a fit (not enumerable: the fit's shape is unchanged) */
+/**
+ * Keeps the information with a fit, as its field `formulaInfo` (plain data: a copy of the fit, by a spread or JSON,
+ * has it too)
+ */
 export function attachFormulaInfo<T extends object>(fit: T, info: FormulaModelInfo): T {
-  INFO.set(fit, info);
+  (fit as { formulaInfo?: FormulaModelInfo }).formulaInfo = info;
   return fit;
 }
 
 /** The information kept with a fit, if it was fitted from a formula */
 export function formulaInfoOf(fit: object): FormulaModelInfo | undefined {
-  return INFO.get(fit);
+  const info = (fit as { formulaInfo?: unknown }).formulaInfo;
+  return typeof info === "object" && info !== null ? (info as FormulaModelInfo) : undefined;
 }
 
 /** Whether a value is a data frame (an object of columns) rather than a matrix or a vector */
@@ -107,16 +108,18 @@ export function predictionMatrix(info: FormulaModelInfo, newdata: DataFrame): { 
   return { x, offset, n, warnings: d.warnings };
 }
 
-const STATES = sharedWeakMap<object, FormulaState>("formulaStates");
-
-/** Keeps the state of a fit's calls with the fit (for the fits whose predictions rebuild their own design) */
+/**
+ * Keeps the state of a fit's calls with the fit, as its field `formulaState` (for the fits whose predictions rebuild
+ * their own design; nothing for a fit without calls)
+ */
 export function setFormulaState<T extends object>(fit: T, state: FormulaState): T {
-  if (Object.keys(state).length > 0) STATES.set(fit, state);
+  if (Object.keys(state).length > 0) (fit as { formulaState?: FormulaState }).formulaState = state;
   return fit;
 }
 
 /** The design option that makes a prediction reuse the state of the fit's calls (none for a fit without calls) */
 export function predictionState(fit: object): { formulaState?: FormulaState } {
-  const s = STATES.get(fit) ?? INFO.get(fit)?.state;
+  const own = (fit as { formulaState?: unknown }).formulaState;
+  const s = (typeof own === "object" && own !== null ? (own as FormulaState) : undefined) ?? formulaInfoOf(fit)?.state;
   return s === undefined || Object.keys(s).length === 0 ? {} : { formulaState: s };
 }

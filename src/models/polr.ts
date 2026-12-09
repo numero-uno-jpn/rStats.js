@@ -11,7 +11,8 @@ import { optim } from "../optim/optim.js";
 import { glm } from "./glm.js";
 import { reported, unreported } from "../internal/warnings.js";
 import { dotColumns, expandDot, parseFormula, type FormulaNode } from "./formula.js";
-import { attachFormulaInfo, formulaModelInfo, predictionState, setFormulaState } from "./formulaPredict.js";
+import { attachFormulaInfo, formulaModelInfo, predictionState, setFormulaState, type FormulaModelInfo } from "./formulaPredict.js";
+import type { FormulaState } from "./formulaExpr.js";
 import { design, type DesignContrast } from "./modelMatrix.js";
 import type { DataFrame } from "./modelFrame.js";
 import { dataRowCount } from "./inputRows.js";
@@ -138,6 +139,18 @@ export interface PolrResult {
   warnings: string[];
   /** Data and numerical state retained for the companion methods. */
   model: PolrModel;
+  /**
+   * What the fit's design is rebuilt from on new data (the terms, factor levels, contrasts, the state of calls such as
+   * `poly()`, the data and the rows used): the predictions on new data and `emmeans` use it. Plain data, so a copy of
+   * the fit (a spread or JSON) works as the fit. R has no such element (R keeps the like in `terms` and `xlevels`).
+   */
+  formulaInfo?: FormulaModelInfo;
+  /**
+   * The state of the formula's data-dependent calls (`poly()`, `scale()`, `ns()`, `bs()`, ...), with which the
+   * predictions on new data and `emmeans` rebuild the design (R's safe prediction). Absent without such calls. R has
+   * no such element.
+   */
+  formulaState?: FormulaState;
 }
 
 /** Table of slope and cut-point estimates, standard errors and Wald statistics.
