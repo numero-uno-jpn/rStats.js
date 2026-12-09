@@ -20,11 +20,11 @@ R の誤りかどうかの判定・R やパッケージの作者への報告・�
 ほかの分野は「関連」に、比べている R のパッケージ、R の誤りでは判定と報告とともに書きます)。値を比べる行には、R の値、
 計算した場合は真の値、rStats.js の値を書きます。
 
-- [R の誤り](#r-bug) (106)
-- [R が失敗し、rStats.js は値を返す場合](#r-fails) (371)
-- [R が不正確で、rStats.js のほうが真値に近い場合](#r-inaccurate) (216)
-- [意図的な違い](#design-choice) (590)
-- [R に合わせた挙動](#matched) (47)
+- [R の誤り](#r-bug) (107)
+- [R が失敗し、rStats.js は値を返す場合](#r-fails) (374)
+- [R が不正確で、rStats.js のほうが真値に近い場合](#r-inaccurate) (219)
+- [意図的な違い](#design-choice) (591)
+- [R に合わせた挙動](#matched) (48)
 - [対応していないもの](#unsupported) (33)
 - [補足](#note) (31)
 - [付録 A: 補足と参照](#appendix-a)
@@ -218,6 +218,7 @@ R (またはパッケージ) の結果や式が誤っている。rStats.js は�
 | D1390 | 1.38.0 | 等しくない重みで値がすべて等しい Ckmeans.1d.dp | (`ckmeans`、1.38.0): 値がすべて同じとき、ただ 1 つの群の大きさが重みの和(17) でなく n × 最初の重み (n = 5、y = 4, 4, 2, 2, 5 で 20) になります。ほかのデータでは重みの和です。rStats.js は重みの和を返します。 | R: Ckmeans.1d.dp; R の誤り: 確定 |
 | D1391 | 1.38.0 | 文字列の予測変数と laplace の naiveBayes | (`naiveBayes`、1.38.0): e1071 1.7.17 は条件つき確率を (度数 + laplace) / (n + laplace × 水準の数) で平滑化しますが、文字列の列 (因子でない) では水準の数を 0 とするので、ある級での確率の和が 1 を超えます (1.5 の例も)。因子と論理値は説明どおりです。rStats.js は文字列の列を、その異なる値を水準とする因子と同じに平滑化します。 | R: e1071; R の誤り: 確定 |
 | D1393 | 1.38.0 | データの外に区切りを返す classInt の fisher | (`classIntervals`、1.38.0): 小さな値 (1e-5 程度、同順位・外れ値あり、largeN で標本化) で、classInt 0.4.11 の fisher は区切り 0, 5.0e30, -5.0e30, -5.7e-6, 3.8e-4 を返しました。順序が乱れ、データから遠く外れています。rStats.js は同じ標本の最適な区切りを返します。 | R: classInt; R の誤り: 確定 |
+| D1400 | 1.38.0 | 1e300 や 1e-300 付近での classInt の bclust | (`classIntervals`、1.38.0): 1e300 付近では hclust が無限大の距離で 2 回止まり、R のメモリが壊れたまま残ります。後の `gc()` で R が abort します (x86_64 の R 4.6.2、classInt 0.4.11、e1071 1.7.17。e1071 の`bclust` だけでは起きません)。1e-300 付近では距離が 0 になり、"bclust failed after jittering" で失敗します。rStats.js は区切りを返します。 | R: classInt, e1071; R の誤り: 確定 |
 
 <a id="r-bug-time-series"></a>
 
@@ -724,6 +725,9 @@ R (またはパッケージ) の結果や式が誤っている。rStats.js は�
 | D1212 | 1.35.1 | 1 行の表の ca の summary | (`caSummary`, 1.35.1): R は停止します ("subscript out of bounds")。rStats.js は次元のない表を返します。 | R: ca |
 | D1215 | 1.35.1 | カテゴリーの部分集合、水準が 1 つの変数、または行が少ない補助変数での mjca | (`mjca`, 1.35.1): ca パッケージは内部エラー ("subscript out of bounds"、"non-conformable arguments"、"invalid 'nrow' value"、"dim(X) must have a positive length") で停止します。rStats.js は当てはめを返します。 | R: ca |
 | D1389 | 1.38.0 | 欠測値のある Ckmeans.1d.dp | (`ckmeans`、1.38.0): Ckmeans.1d.dp 4.3.6 は NA を点検せず、残りの値を分けて、NA を含む群の中心・平方和・BIC を NA で返します。rStats.js は欠測値を受け付けません ("x must have finite values only")。 | R: Ckmeans.1d.dp |
+| D1396 | 1.38.0 | 1e300 や 1e-300 付近での Ckmeans.1d.dp | (`ckmeans`、1.38.0): 2 乗が溢れるか 0 になり、BIC は NaN・Inf・-Inf になります。1e300 付近では、尺度をかける前のデータで 2〜5 個のクラスターがある所で 1 個を選びます。rStats.js は中央値からの差を 2 の冪で割って計算し、選択は尺度をかける前のデータと同じ、BIC はその BIC から 2 (重みの和) log(尺度) を引いた値になります (データを2^1000 倍した R と照合)。 | R: Ckmeans.1d.dp |
+| D1397 | 1.38.0 | 1e154 を超える値での classInt の jenks | (`classIntervals`、1.38.0): 平方和が溢れ、"missing value where TRUE/FALSE needed" で止まります。rStats.js は区切りを返します。 | R: classInt |
+| D1399 | 1.38.0 | 1e-300 や 1e300 付近での classInt の dpih | (`classIntervals`、1.38.0): 1e-300 付近では KernSmooth の尺度の推定が 0 になって止まり("scale estimate is zero for input data")、1e300 付近では帯域幅が変わります (143 個の区切りに対して 106 個)。rStats.js の区切りは、尺度をかける前のデータの区切りに尺度をかけたものです。 | R: classInt |
 
 <a id="r-fails-time-series"></a>
 
@@ -1144,6 +1148,9 @@ R (またはパッケージ) の結果や式が誤っている。rStats.js は�
 | 番号 | 版 | 対象 | 違い | 関連 |
 |---|---|---|---|---|
 | D1392 | 1.38.0 | 大きな共通部分のある値での classInt の jenks | (`classIntervals`、1.38.0): 95.3674404〜95.3674444 のような値 (差は 1e-6 程度)では、classInt 0.4.11 の jenks は平方和の桁を失い、最適でない分け方を選びます (群内平方和 4.33e-12、厳密な計算での最適は3.37e-12。experiments/cluster138-log.md 8)。rStats.js の動的計画法は中央の値からの差で計算し、最適を見つけます。 | R: classInt; R の誤り: 確定 |
+| D1395 | 1.38.0 | 大きな共通の値を持つ値での Ckmeans.1d.dp | (`ckmeans`、1.38.0): 値に 1e8 や 1e15 を足すと、Ckmeans.1d.dp は平方和をデータの格子に丸めた中心のまわりで取ります。データの群内平方和 248.98385 に対して 248.984375 を返し、BIC は最大 0.2 (1e15) や相対3e-10 (1e8) ずれます。rStats.js は中央値からの差 (そこでは正確) で計算し、共通の値を引いたデータの値を返します。 | R: Ckmeans.1d.dp |
+| D1398 | 1.38.0 | 大きな共通の値を持つ値での classInt の dpih と headtails | (`classIntervals`、1.38.0): 1e15 を足すと、dpih は区切りを 1 つだけ返すか (R の `seq` は範囲が値の 100 eps 未満のとき `from` だけを返します)、平均の丸めでずれた帯域幅を使います。headtails は平均の丸めで頭の部分を誤ります。rStats.js はどちらも最小値を引いた値で計算し、共通の値を引いたデータの区切りを返します。 | 線形代数; R: classInt |
+| D1403 | 1.38.0 | 1e15 付近の共通の値を持つときの R の `sd` と `var` | (`naiveBayes`、1.38.0): 1e15 付近の値の R の `var` は 5.0546875 で、同じ値から1e15 を引いたもの (正確) の 5.0538194 と違います。e1071 の表もこれを引き継ぎます。rStats.js の標準偏差は、共通の値を引いたデータのものです。 | 記述統計; R: e1071 |
 
 <a id="r-inaccurate-time-series"></a>
 
@@ -1817,6 +1824,7 @@ rStats.js が意図して R と違う: 入出力、既定値、より厳しい�
 | D1205 | 1.35.1 | cancor の係数と lda のスケーリング | (`cancor`、`lda`; 1.35.1): cancor の係数行列は正準対の列だけを持ちます (R は基底の残りを付け加えます)。lda のスケーリングの各列は絶対値が最大の要素が正です (R の符号は SVD のものです)。 | R: R 本体 |
 | D1214 | 1.35.1 | 欠測値のある mjca | (`mjca`, 1.35.1): rStats.js は欠測値のある行を除外します (`omitted` に列挙)。ca パッケージはそれらを残し、欠測のセルはその変数の 0 の指示行になります。 | R: ca |
 | D1216 | 1.35.1 | mjca の数値的に 0 の次元 | (`mjca`, 1.35.1): rStats.js は特異値が最大のものの 1e-12 を超える次元を残します。ca パッケージは J − Q 個を残し、数値的に 0 のもの (2.2e-16、5e-9) も任意の座標のまま含みます。 | R: ca |
+| D1402 | 1.38.0 | 事後確率が同点のときの e1071 の predict | (`naiveBayesPredict`、1.38.0): 2 つのクラスの事後確率が等しい (0.375 と 0.375) とき、e1071 は対数の事後確率の丸めで一方を選びます。rStats.js は先のクラスを選びます。 | R: e1071 |
 
 <a id="design-choice-time-series"></a>
 
@@ -2061,6 +2069,14 @@ rStats.js が意図して R と違う: 入出力、既定値、より厳しい�
 | D0667 |  | EB・PM・PMM の `se.tau2` | metafor と同じく、推定値での wᵢ = 1 / (vᵢ + τ²) から sqrt(2) k / (Σ wᵢ · sqrt(k − p)) (k は当てはめに入った研究の数、p は係数の数) です (1.35.0 から。それまでの rStats.js は Q-profile の一次のデルタ法で、乱数のデータでは R の値の最大 36 倍でした)。R との違いは τ² の違いだけで、R の EB と PM は根の手前で止まります (D0666)。 | R: metafor |
 | D0965 | 1.34.0 | R と同じく、`rmaGlmm` は内部の glm の当てはめ (等効果・飽和モデル) の警告を返しません | metafor の rma.glmm も出しません (データ・モデル・方法の 46 通りで確認)。内部の glm は、精度のための厳しい収束の設定のために警告しうる ("fitted probabilities numerically 0 or 1 occurred" と、分離したデータへの rStats.js 独自の警告) もので、同じ設定なら R の glm も前者を出しますが、既定の設定の R の glm は出しません。glmer の当てはめと escalc の警告は返します。 | R: metafor |
 | D1030 | 1.34.1 | Q-profile の信頼集合が空のときの `confintRma` | (tau2 = 0 の Q が下側の分位点より小さい): R と同じく [0, 0] (I2 0、H2 1)、`ci.null` true、符号 "<" です (?confint.rma「空集合 ... または限界 [0,0] の区間」)。1.34.1 より前は上限が NaN でした。 | R: metafor |
+
+<a id="matched-multivariate-analysis"></a>
+
+### 多変量解析
+
+| 番号 | 版 | 対象 | 違い | 関連 |
+|---|---|---|---|---|
+| D1401 | 1.38.0 | quick-transfer の段が落ち着かない k-means | (`kmeans`、`classIntervals`、1.38.0): 点が非常に近い (大きさの 1e-14 しか離れていない)と、丸めで点が行ったり来たりします。R はその段の 50 n 歩で全体を打ち切り、ifault 4 と警告 "Quick-TRANSfer stage steps exceeded maximum (= 50 n)" を返します。rStats.js も同じです。ただ、どこで止まるかは最後のビットで決まるので、クラスター (classInt のbclust では後の乱数の状態も) が違うことがあります。 | R: classInt |
 
 <a id="matched-time-series"></a>
 

@@ -7,6 +7,30 @@ While the version is 0.x, a minor release (0.y.0) may contain breaking changes;
 they are listed under **Breaking** for each release. From 1.0.0 the project follows
 [Semantic Versioning](https://semver.org/).
 
+## Unreleased
+
+The edge check of 1.38.0's functions on every axis with R (scales 1e±150 and 1e±300, a common part of 1e8 and 1e15,
+samples of 10000, a missing point, far new values, many predictors and classes; experiments/clusteredge-log.md). The
+new test test/fuzz1351-multivariate-clusteredge.test.ts also checks that every scaled case gives the unscaled answer,
+scaled, and that every case with a common part gives the answer of the data less it.
+
+### Fixed
+
+- `hclust` with more than 200 objects returned the merges in the order of a nearest-neighbour chain, not by height
+  (since 1.10.0): heights were not monotone and `cutree` (and `classIntervals` style "hclust") cut the wrong tree. It
+  now merges as with fewer objects, in O(n^2): on 1000 values with ties the heights equal R's bit for bit.
+- `kmeans` (Hartigan-Wong) never ended where its quick-transfer stage does not settle (points 1e-14 of their size
+  apart). It now stops after 50 n steps of the stage as R does, with ifault 4 and R's warning "Quick-TRANSfer stage
+  steps exceeded maximum (= 50 n)".
+- `kmeans` (Lloyd): the centre of a cluster that empties is NaN and takes no rows again, as R's (it could take rows
+  again). Extreme data are scaled by a power of 2 (exact), not by their largest value.
+- `ckmeans` near 1e300 chose one cluster with a NaN BIC (squares overflowed), and with a large common part (1e15) its
+  sums of squares and BIC were taken about centres rounded to the data's grid. It now computes on the differences
+  from the median divided by a power of 2.
+- `classIntervals`: styles "fisher" and "jenks" near 1e300 (squares overflowed); "dpih" and "headtails" with a large
+  common part (the mean rounded to the data's grid moved the bins and the head); styles "kmeans" and "bclust" now pass
+  on the k-means' warnings as R does.
+
 ## 1.40.1 - 2026-12-09
 
 The hints for the programmer out of `format`'s text (the user's decision of 2026-12-09).

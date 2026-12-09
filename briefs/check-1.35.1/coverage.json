@@ -122,6 +122,10 @@
    "cases": 708
   },
   {
+   "experiment": "fuzz1351-multivariate-clusteredge",
+   "cases": 843
+  },
+  {
    "experiment": "fuzz1351-multivariate-cmdscale",
    "cases": 62
   },
@@ -438,11 +442,11 @@
   "values": 1953,
   "uncoveredValues": 261,
   "pairs": 473381,
-  "uncoveredPairs": 95487,
+  "uncoveredPairs": 95384,
   "triples": 179755,
-  "uncoveredTriples": 65443,
-  "axisGaps": 3434,
-  "functionsWithAxisGaps": 585
+  "uncoveredTriples": 65441,
+  "axisGaps": 3424,
+  "functionsWithAxisGaps": 583
  },
  "areas": {
   "causal": {
@@ -551,11 +555,11 @@
    "values": 42,
    "uncoveredValues": 0,
    "pairs": 17682,
-   "uncoveredPairs": 5180,
+   "uncoveredPairs": 5077,
    "triples": 2754,
-   "uncoveredTriples": 1718,
-   "axisGaps": 26,
-   "functionsWithAxisGaps": 6
+   "uncoveredTriples": 1716,
+   "axisGaps": 16,
+   "functionsWithAxisGaps": 4
   },
   "numerics": {
    "functions": 18,
@@ -3358,8 +3362,8 @@
     "4dda0102dbff"
    ],
    "classIntervals": [
-    4855,
-    "37c7850fc8f0"
+    4771,
+    "ae1015f28690"
    ],
    "cmdscale": [
     58,
@@ -3374,8 +3378,8 @@
     "3b6776b76e11"
    ],
    "naiveBayes": [
-    91,
-    "328b7fd584d6"
+    72,
+    "7df5ba297bda"
    ],
    "naiveBayesPredict": [
     15,
@@ -4328,8 +4332,8 @@
     "2cc8611ffc85"
    ],
    "classIntervals": [
-    1561,
-    "2360ce91d8f2"
+    1559,
+    "15c2968085b1"
    ],
    "cutree": [
     157,
@@ -18311,37 +18315,35 @@
    "r": [
     "Ckmeans.1d.dp::Ckmeans.1d.dp"
    ],
-   "direct": 43,
+   "direct": 96,
    "via": 0,
    "keys": {
-    "y": 33,
-    "method": 34,
-    "estimateK": 30
+    "y": 56,
+    "method": 59,
+    "estimateK": 48
    },
    "values": {
-    "method=linear": 11,
-    "method=loglinear": 11,
-    "method=quadratic": 12,
-    "estimateK=BIC": 14,
-    "estimateK=BIC 3.4.12": 16
+    "method=linear": 19,
+    "method=loglinear": 20,
+    "method=quadratic": 20,
+    "estimateK=BIC": 23,
+    "estimateK=BIC 3.4.12": 25
    },
    "axes": {
-    "na": 18,
-    "ties": 14,
-    "constant": 15,
+    "na": 34,
+    "ties": 25,
+    "constant": 27,
     "single": 11,
-    "smallN": 20,
-    "largeN": 0,
-    "scaleHuge": 20,
-    "scaleTiny": 14,
-    "pow2": 22,
-    "offset": 22,
-    "outlier": 13,
-    "optionsCombined": 36
+    "smallN": 31,
+    "largeN": 12,
+    "scaleHuge": 32,
+    "scaleTiny": 26,
+    "pow2": 27,
+    "offset": 40,
+    "outlier": 26,
+    "optionsCombined": 59
    },
-   "axisGaps": [
-    "largeN"
-   ],
+   "axisGaps": [],
    "factors": 13,
    "groups": 0,
    "pairs": {
@@ -18358,82 +18360,80 @@
    "r": [
     "classInt::classIntervals"
    ],
-   "direct": 522,
+   "direct": 1155,
    "via": 0,
    "keys": {
-    "style": 491,
-    "intervalClosure": 99,
+    "style": 1070,
+    "intervalClosure": 157,
     "dataPrecision": 100,
-    "fixedBreaks": 22,
-    "sdM": 15,
-    "thr": 13,
-    "iqrMult": 18,
-    "type": 90,
-    "method": 16,
-    "algorithm": 12,
-    "iterMax": 14,
-    "nstart": 15,
-    "rtimes": 10,
-    "largeN": 31,
-    "sampProp": 32,
+    "fixedBreaks": 59,
+    "sdM": 35,
+    "thr": 30,
+    "iqrMult": 39,
+    "type": 153,
+    "method": 34,
+    "algorithm": 26,
+    "iterMax": 28,
+    "nstart": 31,
+    "rtimes": 24,
+    "largeN": 47,
+    "sampProp": 49,
     "warnLargeN": 40,
     "warnSmallN": 100,
-    "level": 35,
-    "scalest": 33,
-    "gridsize": 23,
-    "rangeX": 23,
-    "truncate": 30,
-    "iterBase": 11,
-    "baseCenters": 9,
-    "hclustMethod": 9
+    "level": 66,
+    "scalest": 62,
+    "gridsize": 36,
+    "rangeX": 39,
+    "truncate": 52,
+    "iterBase": 21,
+    "baseCenters": 19,
+    "hclustMethod": 23
    },
    "values": {
-    "style=bclust": 29,
-    "style=box": 34,
-    "style=dpih": 53,
-    "style=equal": 10,
-    "style=fisher": 29,
-    "style=fixed": 33,
-    "style=hclust": 38,
-    "style=headtails": 29,
-    "style=jenks": 31,
-    "style=kmeans": 37,
-    "style=maximum": 10,
-    "style=pretty": 10,
-    "style=quantile": 110,
-    "style=sd": 38,
-    "intervalClosure=left": 53,
-    "intervalClosure=right": 46,
-    "scalest=iqr": 11,
-    "scalest=minim": 10,
-    "scalest=stdev": 12
+    "style=bclust": 77,
+    "style=box": 81,
+    "style=dpih": 117,
+    "style=equal": 17,
+    "style=fisher": 49,
+    "style=fixed": 83,
+    "style=hclust": 97,
+    "style=headtails": 72,
+    "style=jenks": 49,
+    "style=kmeans": 94,
+    "style=maximum": 17,
+    "style=pretty": 17,
+    "style=quantile": 203,
+    "style=sd": 97,
+    "intervalClosure=left": 78,
+    "intervalClosure=right": 79,
+    "scalest=iqr": 18,
+    "scalest=minim": 21,
+    "scalest=stdev": 23
    },
    "axes": {
-    "na": 226,
-    "ties": 206,
-    "constant": 187,
+    "na": 435,
+    "ties": 369,
+    "constant": 343,
     "single": 43,
-    "smallN": 251,
-    "largeN": 0,
-    "scaleHuge": 67,
-    "scaleTiny": 57,
-    "pow2": 258,
-    "offset": 255,
-    "outlier": 205,
-    "optionsCombined": 446
+    "smallN": 408,
+    "largeN": 99,
+    "scaleHuge": 222,
+    "scaleTiny": 216,
+    "pow2": 337,
+    "offset": 516,
+    "outlier": 384,
+    "optionsCombined": 805
    },
-   "axisGaps": [
-    "largeN"
-   ],
+   "axisGaps": [],
    "factors": 35,
    "groups": 1,
    "pairs": {
     "total": 8466,
-    "uncovered": 4855
+    "uncovered": 4771
    },
    "triples": {
     "total": 1875,
-    "uncovered": 1561
+    "uncovered": 1559
    }
   },
   "cmdscale": {
@@ -19001,38 +19001,36 @@
    "r": [
     "e1071::naiveBayes"
    ],
-   "direct": 47,
-   "via": 36,
+   "direct": 94,
+   "via": 86,
    "keys": {
-    "laplace": 36,
-    "levels": 47
+    "laplace": 60,
+    "levels": 94
    },
    "values": {},
    "axes": {
-    "na": 26,
-    "ties": 18,
-    "constant": 17,
+    "na": 42,
+    "ties": 28,
+    "constant": 28,
     "single": 0,
     "smallN": 28,
-    "largeN": 0,
-    "scaleHuge": 22,
-    "scaleTiny": 20,
-    "pow2": 0,
-    "offset": 24,
-    "outlier": 20,
+    "largeN": 10,
+    "scaleHuge": 35,
+    "scaleTiny": 31,
+    "pow2": 5,
+    "offset": 40,
+    "outlier": 30,
     "optionsCombined": 0
    },
    "axisGaps": [
     "single",
-    "largeN",
-    "pow2",
     "optionsCombined"
    ],
    "factors": 12,
    "groups": 0,
    "pairs": {
     "total": 327,
-    "uncovered": 91
+    "uncovered": 72
    },
    "triples": {
     "total": 0,
@@ -19044,16 +19042,16 @@
    "r": [
     "e1071::predict.naiveBayes"
    ],
-   "direct": 36,
+   "direct": 86,
    "via": 0,
    "keys": {
-    "type": 24,
-    "threshold": 27,
-    "eps": 27
+    "type": 44,
+    "threshold": 51,
+    "eps": 51
    },
    "values": {
-    "type=raw": 12,
-    "type=class": 12
+    "type=raw": 22,
+    "type=class": 22
    },
    "axes": {
     "na": 0,
@@ -19061,13 +19059,13 @@
     "constant": 0,
     "single": 0,
     "smallN": 0,
-    "largeN": 0,
-    "scaleHuge": 0,
-    "scaleTiny": 0,
-    "pow2": 0,
-    "offset": 0,
+    "largeN": 14,
+    "scaleHuge": 11,
+    "scaleTiny": 11,
+    "pow2": 6,
+    "offset": 17,
     "outlier": 0,
-    "optionsCombined": 32
+    "optionsCombined": 55
    },
    "axisGaps": [
     "na",
@@ -19075,11 +19073,6 @@
     "constant",
     "single",
     "smallN",
-    "largeN",
-    "scaleHuge",
-    "scaleTiny",
-    "pow2",
-    "offset",
     "outlier"
    ],
    "factors": 3,
@@ -19282,25 +19275,24 @@
    "r": [
     "cluster::silhouette"
    ],
-   "direct": 60,
+   "direct": 120,
    "via": 0,
    "keys": {},
    "values": {},
    "axes": {
-    "na": 0,
-    "ties": 23,
-    "constant": 23,
+    "na": 20,
+    "ties": 43,
+    "constant": 33,
     "single": 0,
-    "smallN": 30,
+    "smallN": 39,
     "largeN": 0,
-    "scaleHuge": 25,
-    "scaleTiny": 23,
-    "pow2": 30,
-    "offset": 29,
-    "outlier": 23
+    "scaleHuge": 38,
+    "scaleTiny": 38,
+    "pow2": 37,
+    "offset": 54,
+    "outlier": 39
    },
    "axisGaps": [
-    "na",
     "single",
     "largeN"
    ],

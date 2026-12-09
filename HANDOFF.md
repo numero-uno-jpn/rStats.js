@@ -1,5 +1,35 @@
 # 引継ぎ: rStats.js (外部レビュー対応 2026-10-30〜11-04、1.0.0 への準備 11-04〜)
 
+## 1.38.0 の関数の端のケースの点検 (2026-12-09、セッション 66)
+
+作業ブランチ `dev/edge-1.38` (main f36514a4 から、手元だけ)。記録は `experiments/clusteredge-log.md` (設計・R の実行の
+外れ・直したもの・差異)。
+- ユーザーの問い「最近拡充した統計コードの端のケース・桁落ち・overflow・underflow の網羅的チェックはできているか」に、
+  点検済みと未点検を分けて答えた: A (全分野の軸に 1e±150・+1e15・大きな n・多数の水準がない)、B (1.38.0 の 5 関数の
+  関数ごとの抜け)、C (format の数値の表示の端)。**ユーザーの決定: B から**。A と C は未着手 (次に決める)。
+- 新しい実験 `fuzz1351-multivariate-clusteredge` (843 件、配列 briefs/check-1.35.1/arrays/、追加の factor scale・shift・
+  size・miss、形 manyPredictors・manyClasses20、newdata farOut)。入力は raw + shift + scale で記録 (試験が同じ double を
+  作る)。試験 `test/fuzz1351-multivariate-clusteredge.test.ts`: R との照合、尺度の不変性、共通の値の不変性 (データから
+  shift·scale を引いたものは正確)。1.38.0 の試験の呼び出しは `test/helpers/cluster138.ts` に移した (中身は同じ)。
+- **直した rStats.js の誤り** (CHANGELOG の Unreleased): hclust の n > 200 の併合の順 (1.10.0 から、cutree が誤った木を
+  切っていた)、kmeans Hartigan-Wong の無限ループ (50 n で打ち切り、ifault 4、R の警告)、kmeans Lloyd の空のクラスター
+  (中心 NaN)、kmeans の極端な値を 2 の冪で縮める、ckmeans の 1e300 と +1e15、classIntervals の fisher・jenks の 1e300、
+  dpih・headtails の +1e15、kmeans・bclust の警告を外に。
+- **R の側**: 差異 D1395〜D1403 (Ckmeans.1d.dp の共通の値と極端な尺度、classInt の jenks・dpih・headtails・bclust、
+  quick-transfer の行き詰まり、e1071 の predict の同点、R の sd・var の +1e15)。D1400: classInt の bclust の style が
+  1e300 で R のメモリを壊し、後の gc() で abort (probe 1・2、報告の候補。送るかはユーザー)。
+- R の実行の注意: x86_64 のエミュレーションで、classInt の jenks の大きな n (同点が多い) は数十分 → 配列で禁止。
+  segfault の後は container が終わらない → `docker kill`。
+- fixture: `FUZZ1351_ONLY='^fuzz1351-multivariate-' npm run oracle -- fuzz1351` で multivariate を作り直し、既存の 6 実験は
+  ビットで同じことを確かめた。網羅の一覧 (coverage.json・todo.json) を `--write-todo` で更新。
+- 試験: 関係する試験は緑。全体の試験・Linux は下の「次」。
+
+### 次
+1. 全体の試験 (Node 24) と `tsc --noEmit`、Linux Node 22 で関係する試験 (cluster138・fuzz1351-multivariate-cluster・
+   clusteredge・kmeans・hclust・fuzzCoverage)。手元でコミット。
+2. 公開するか・版の番号 (1.40.2 の案) をユーザーに確かめる。
+3. A (全分野に新しい軸) と C (format の端) の範囲をユーザーと決める。
+
 ## 1.40.1 (format の開発者向けの案内を本文の外に) の準備 (2026-12-09、セッション 65 の続き)
 
 作業ブランチ `dev/format-notes-1.40.1` (main 1e4d63e5 から、手元だけ)。

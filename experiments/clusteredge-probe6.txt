@@ -1,0 +1,4 @@
+k=7 iter.max=1 iter=2 ifault=2 size=5,13,5,7,5,10,5 warn=did not converge in 1 iteration
+k=7 iter.max=2 iter=3 ifault=2 size=5,13,7,5,5,10,5 warn=did not converge in 2 iterations
+k=7 iter.max=3 iter=3 ifault=0 size=5,13,7,5,5,10,5 warn=
+k=7 iter.max=4 iter=3 ifault=0 size=5,13,7,5,5,10,5 warn=

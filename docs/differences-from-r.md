@@ -19,11 +19,11 @@ within them the areas of rStats.js (an entry about several areas stands in its f
 "Related", with the R packages compared and, for the errors of R, the verdict and the reports). Rows that compare
 values give R's value, the true value where it was computed, and rStats.js's.
 
-- [Where R is in error](#r-bug) (106)
-- [Where R fails and rStats.js returns a value](#r-fails) (371)
-- [Where R is inaccurate and rStats.js is closer to the truth](#r-inaccurate) (216)
-- [Deliberate differences](#design-choice) (590)
-- [Behaviour matched to R](#matched) (47)
+- [Where R is in error](#r-bug) (107)
+- [Where R fails and rStats.js returns a value](#r-fails) (374)
+- [Where R is inaccurate and rStats.js is closer to the truth](#r-inaccurate) (219)
+- [Deliberate differences](#design-choice) (591)
+- [Behaviour matched to R](#matched) (48)
 - [Not supported](#unsupported) (33)
 - [Notes](#note) (31)
 - [Appendix A: notes and references](#appendix-a)
@@ -217,6 +217,7 @@ R (or the package) computes a wrong result or uses a wrong formula; rStats.js co
 | D1390 | 1.38.0 | Ckmeans.1d.dp on equal values with unequal weights | (`ckmeans`, 1.38.0): when every value is the same, the size of the one cluster is n times the first weight (n = 5 and y = 4, 4, 2, 2, 5: 20) instead of the sum of the weights (17), which it gives for any other data; rStats.js gives the sum of the weights. | R: Ckmeans.1d.dp; error of R: confirmed |
 | D1391 | 1.38.0 | naiveBayes with a character predictor and laplace | (`naiveBayes`, 1.38.0): e1071 1.7.17 smooths a predictor's conditional probabilities as (count + laplace) / (n + laplace × the number of levels), but for a character column (not a factor) the number of levels is taken as 0, so its probabilities in a class add up to more than 1 (1.5 in one case); factors and logicals are smoothed as documented. rStats.js smooths a character column like a factor of its distinct values. | R: e1071; error of R: confirmed |
 | D1393 | 1.38.0 | classInt's fisher with breaks outside the data | (`classIntervals`, 1.38.0): on small values (near 1e-5, with ties, an outlier and largeN forcing the sample), classInt 0.4.11's fisher returned the breaks 0, 5.0e30, -5.0e30, -5.7e-6, 3.8e-4: out of order and far outside the data. rStats.js returns the optimal breaks of the same sample. | R: classInt; error of R: confirmed |
+| D1400 | 1.38.0 | classInt's bclust near 1e300 and 1e-300 | (`classIntervals`, 1.38.0): near 1e300 its hclust stops twice on infinite distances and R's memory is left corrupted: a later `gc()` aborts R (x86_64 R 4.6.2, classInt 0.4.11, e1071 1.7.17; e1071's `bclust` alone does not). Near 1e-300 the distances underflow and it fails ("bclust failed after jittering"). rStats.js returns the breaks. | R: classInt, e1071; error of R: confirmed |
 
 <a id="r-bug-time-series"></a>
 
@@ -723,6 +724,9 @@ R stops, returns NA, NaN or Inf, or does not finish where a value exists.
 | D1212 | 1.35.1 | The summary of ca of a one-row table | (`caSummary`, 1.35.1): R stops ("subscript out of bounds"); rStats.js gives the tables of no dimension. | R: ca |
 | D1215 | 1.35.1 | mjca on supplementary variables with a subset of categories, a variable of one level or a few rows | (`mjca`, 1.35.1): the ca package stops with internal errors ("subscript out of bounds", "non-conformable arguments", "invalid 'nrow' value", "dim(X) must have a positive length"); rStats.js returns the fit. | R: ca |
 | D1389 | 1.38.0 | Ckmeans.1d.dp with missing values | (`ckmeans`, 1.38.0): Ckmeans.1d.dp 4.3.6 does not check for NA: it clusters the other values and returns NA centers, sums of squares and BIC (a cluster that holds the NA); rStats.js refuses missing values ("x must have finite values only"). | R: Ckmeans.1d.dp |
+| D1396 | 1.38.0 | Ckmeans.1d.dp near 1e300 and 1e-300 | (`ckmeans`, 1.38.0): the squares overflow or underflow, so its BIC is NaN, Inf or -Inf, and near 1e300 it chooses one cluster where the unscaled data have two to five. rStats.js computes on the differences from the median divided by a power of 2: its choice is that of the unscaled data and its BIC that BIC less 2 (sum of weights) log(scale) (checked against R on the data times 2^1000). | R: Ckmeans.1d.dp |
+| D1397 | 1.38.0 | classInt's jenks beyond 1e154 | (`classIntervals`, 1.38.0): its sums of squares overflow and it stops with "missing value where TRUE/FALSE needed". rStats.js returns the breaks. | R: classInt |
+| D1399 | 1.38.0 | classInt's dpih near 1e-300 and 1e300 | (`classIntervals`, 1.38.0): near 1e-300 KernSmooth's scale estimate underflows to 0 and it stops ("scale estimate is zero for input data"); near 1e300 the bandwidth differs (106 breaks for 143). rStats.js's breaks are those of the unscaled data, scaled. | R: classInt |
 
 <a id="r-fails-time-series"></a>
 
@@ -1143,6 +1147,9 @@ Both give a value; R's loses digits (rounding, approximations, early stopping), 
 | Id | Version | Subject | Difference | Related |
 |---|---|---|---|---|
 | D1392 | 1.38.0 | classInt's jenks on values with a large common part | (`classIntervals`, 1.38.0): with values such as 95.3674404 to 95.3674444 (differences near 1e-6), classInt 0.4.11's jenks loses the digits of its sums of squares and chooses a partition that is not the optimum (within sum of squares 4.33e-12 against 3.37e-12 by exact arithmetic, experiments/cluster138-log.md 8); rStats.js's dynamic programming works about a central value and finds the optimum. | R: classInt; error of R: confirmed |
+| D1395 | 1.38.0 | Ckmeans.1d.dp on values with a large common part | (`ckmeans`, 1.38.0): with 1e8 or 1e15 added to the values, Ckmeans.1d.dp takes its sums of squares about centres rounded to the data's grid: 248.984375 where the data's within sum of squares is 248.98385, and BICs off by up to 0.2 (1e15) or 3e-10 relative (1e8). rStats.js computes on the differences from the median, exact there, and gives the values of the data less the common part. | R: Ckmeans.1d.dp |
+| D1398 | 1.38.0 | classInt's dpih and headtails on values with a large common part | (`classIntervals`, 1.38.0): with 1e15 added, dpih returns a single break (R's `seq` returns `from` alone when the range is below 100 eps of the values) or a bandwidth moved by the rounding of the mean, and headtails a head misplaced by the mean's rounding. rStats.js computes both on the values less the smallest and gives the breaks of the data less the common part. | Linear algebra; R: classInt |
+| D1403 | 1.38.0 | R's `sd` and `var` with a common part near 1e15 | (`naiveBayes`, 1.38.0): R's `var` of values near 1e15 is 5.0546875 where that of the same values less 1e15 (exact) is 5.0538194, so e1071's tables carry it. rStats.js's standard deviation is that of the data less the common part. | Descriptive statistics; R: e1071 |
 
 <a id="r-inaccurate-time-series"></a>
 
@@ -1816,6 +1823,7 @@ rStats.js deliberately differs: interface, defaults, stricter checks, convention
 | D1205 | 1.35.1 | The coefficients of cancor and the scaling of lda | (`cancor`, `lda`; 1.35.1): cancor's coefficient matrices have the columns of the canonical pairs only (R appends the rest of a basis), and each column of lda's scaling has its largest absolute element positive (R's signs are those of its SVD). | R: base R |
 | D1214 | 1.35.1 | mjca with missing values | (`mjca`, 1.35.1): rStats.js drops the rows with a missing value (listed in `omitted`); the ca package keeps them, the missing cell an indicator row of zeros for that variable. | R: ca |
 | D1216 | 1.35.1 | mjca's numerically zero dimensions | (`mjca`, 1.35.1): rStats.js keeps the dimensions whose singular value is above 1e-12 of the largest; the ca package keeps J − Q of them, numerically zero ones (2.2e-16, 5e-9) too, with their arbitrary coordinates. | R: ca |
+| D1402 | 1.38.0 | e1071's predict with an exact tie | (`naiveBayesPredict`, 1.38.0): where two classes' posteriors are equal (0.375 and 0.375), e1071 picks one by the rounding of its log posteriors; rStats.js takes the first class. | R: e1071 |
 
 <a id="design-choice-time-series"></a>
 
@@ -2060,6 +2068,14 @@ rStats.js deliberately does what R does, also where that may surprise.
 | D0667 |  | EB, PM and PMM `se.tau2` | metafor's sqrt(2) k / (Σ wᵢ · sqrt(k − p)) with wᵢ = 1 / (vᵢ + τ²) at the estimate, k the studies in the fit and p the coefficients (since 1.35.0; before, rStats.js gave a first-order Q-profile delta method, up to 36 times R's value on random data). The values differ from R's only through τ², which R's EB and PM stop short of the root (D0666). | R: metafor |
 | D0965 | 1.34.0 | As R: `rmaGlmm` does not return the warnings of its inner glm fits | (the equal-effects and saturated models), as metafor's rma.glmm gives none (46 combinations of data, models and methods checked). The inner glm would warn ("fitted probabilities numerically 0 or 1 occurred", and rStats.js's own warning on separated data) because of the tighter convergence settings used for precise values, which make R's glm give the first too; with its default settings R's glm gives none. The warnings of the glmer fits and of escalc are returned. | R: metafor |
 | D1030 | 1.34.1 | `confintRma` with an empty Q-profile set | (Q at tau2 = 0 below the lower quantile): [0, 0] (I2 0, H2 1), `ci.null` true and the signs "<", as R (?confint.rma: "the null/empty set ... or a confidence interval with bounds [0,0]"); before 1.34.1 the upper bound was NaN. | R: metafor |
+
+<a id="matched-multivariate-analysis"></a>
+
+### Multivariate analysis
+
+| Id | Version | Subject | Difference | Related |
+|---|---|---|---|---|
+| D1401 | 1.38.0 | k-means whose quick-transfer stage does not settle | (`kmeans`, `classIntervals`, 1.38.0): where points are extremely close (1e-14 of their size apart), rounding moves a point back and forth. R stops the whole fit after 50 n steps of the stage with ifault 4 and the warning "Quick-TRANSfer stage steps exceeded maximum (= 50 n)", and so does rStats.js; where in the cycle it stops depends on the last bits, so the clusters (and in classInt's bclust the random state after) can differ. | R: classInt |
 
 <a id="matched-time-series"></a>
 
