@@ -388,7 +388,7 @@ const messages: Record<string, string> = {
   confInt: "{level} Prozent-Konfidenzintervall:",
   estimates: "Stichprobenschätzungen:",
   coefficients: "Koeffizienten:",
-  fStatistic: "F-Statistik: {value} bei {numdf} und {dendf} df, p-Wert: {p}",
+  fStatistic: "F-Statistik: {value} mit {numdf} und {dendf} Freiheitsgraden, p-Wert: {p}",
   formula: "Formel: {formula}",
   familyLink: "Verteilungsfamilie: {family} (Linkfunktion: {link})",
   warnings: "Warnungen:",

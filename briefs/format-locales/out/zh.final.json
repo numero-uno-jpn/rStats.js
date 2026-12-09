@@ -294,7 +294,7 @@
  "l:dispersion": "离散参数",
  "l:iteration": "迭代",
  "l:exact": "精确",
- "l:deviation": "偏差",
+ "l:deviation": "离差",
  "l:estimand": "估计目标",
  "l:total": "合计",
  "l:remainder": "余项",

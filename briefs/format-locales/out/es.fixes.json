@@ -63,5 +63,30 @@
   "before": "Prueba de puntuación (log-rank) = {value} con {df} df, p = {p}",
   "after": "Prueba de puntuación (log-rank) = {value} con {df} gl, p = {p}",
   "why": "Gemini's review (pasted by the user, 2026-12-09), checked against the English and Japanese dictionaries: gl as in the labels"
+ },
+ "l:range": {
+  "before": "rango",
+  "after": "amplitud",
+  "why": "Gemini's second review (pasted by the user, 2026-12-09), checked before it was taken: range vs rank, which were both 'rango'"
+ },
+ "t:standard deviation": {
+  "before": "desviación típica",
+  "after": "desviación estándar",
+  "why": "Gemini's second review (pasted by the user, 2026-12-09), checked before it was taken: the same variant as the labels"
+ },
+ "t:One-way analysis of means": {
+  "before": "Análisis de medias de una vía",
+  "after": "Análisis de medias de un factor",
+  "why": "Gemini's second review (pasted by the user, 2026-12-09), checked before it was taken: de un factor, as Spanish statistics says"
+ },
+ "t:One-way analysis of means (not assuming equal variances)": {
+  "before": "Análisis de medias de una vía (sin suponer varianzas iguales)",
+  "after": "Análisis de medias de un factor (sin suponer varianzas iguales)",
+  "why": "Gemini's second review (pasted by the user, 2026-12-09), checked before it was taken: as above"
+ },
+ "e:htest.pValue": {
+  "before": "valor p de la prueba.",
+  "after": "Valor p de la prueba.",
+  "why": "Gemini's second review (pasted by the user, 2026-12-09), checked before it was taken: capital as the other explanations"
  }
 }

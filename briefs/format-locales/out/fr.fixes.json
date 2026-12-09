@@ -48,5 +48,55 @@
   "before": "test d'indépendance du rapport de vraisemblance (test G) avec correction de Yates",
   "after": "test d'indépendance du rapport de log-vraisemblance (test G) avec correction de Yates",
   "why": "Gemini's review (pasted by the user, 2026-12-09), checked against the English and Japanese dictionaries: the 'log' of the log likelihood ratio (ja 対数尤度比)"
+ },
+ "l:frequency": {
+  "before": "fréquence",
+  "after": "effectif",
+  "why": "Gemini's second review (pasted by the user, 2026-12-09), checked before it was taken: a count is effectif in French (fréquence is relative)"
+ },
+ "l:SE of fit": {
+  "before": "erreur type de l'ajustement",
+  "after": "erreur standard de l'ajustement",
+  "why": "Gemini's second review (pasted by the user, 2026-12-09), checked before it was taken: one term, erreur standard, in the whole file"
+ },
+ "l:SE of restricted mean": {
+  "before": "erreur type de la moyenne restreinte",
+  "after": "erreur standard de la moyenne restreinte",
+  "why": "Gemini's second review (pasted by the user, 2026-12-09), checked before it was taken: as above"
+ },
+ "l:log SE": {
+  "before": "erreur type du log",
+  "after": "erreur standard du log",
+  "why": "Gemini's second review (pasted by the user, 2026-12-09), checked before it was taken: as above"
+ },
+ "l:SE of cumulative hazard": {
+  "before": "erreur type du risque cumulé",
+  "after": "erreur standard du risque cumulé",
+  "why": "Gemini's second review (pasted by the user, 2026-12-09), checked before it was taken: as above"
+ },
+ "l:SE of tau²": {
+  "before": "erreur type de tau²",
+  "after": "erreur standard de tau²",
+  "why": "Gemini's second review (pasted by the user, 2026-12-09), checked before it was taken: as above"
+ },
+ "m:chisqLine": {
+  "before": "Khi-deux = {value} avec {df} degrés de liberté, p = {p}",
+  "after": "Khi-deux = {value} avec {df} ddl, p = {p}",
+  "why": "Gemini's second review (pasted by the user, 2026-12-09), checked before it was taken: ddl as in the other messages"
+ },
+ "t:One-way analysis of means": {
+  "before": "analyse à un facteur des moyennes",
+  "after": "analyse des moyennes à un facteur",
+  "why": "Gemini's second review (pasted by the user, 2026-12-09), checked before it was taken: French word order"
+ },
+ "t:One-way analysis of means (not assuming equal variances)": {
+  "before": "analyse à un facteur des moyennes (sans hypothèse de variances égales)",
+  "after": "analyse des moyennes à un facteur (sans hypothèse de variances égales)",
+  "why": "Gemini's second review (pasted by the user, 2026-12-09), checked before it was taken: as above"
+ },
+ "t:Mood two-sample test of scale": {
+  "before": "test de Mood de dispersion à deux échantillons",
+  "after": "test de Mood à deux échantillons sur le paramètre d'échelle",
+  "why": "Gemini's second review (pasted by the user, 2026-12-09), checked before it was taken: scale as the label échelle"
  }
 }

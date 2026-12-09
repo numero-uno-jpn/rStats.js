@@ -363,7 +363,7 @@ const labels: Record<string, string> = {
   dispersion: "离散参数",
   iteration: "迭代",
   exact: "精确",
-  deviation: "偏差",
+  deviation: "离差",
   estimand: "估计目标",
   total: "合计",
   remainder: "余项",

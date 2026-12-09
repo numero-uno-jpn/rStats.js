@@ -13,5 +13,20 @@
   "before": "pesos (efeito aleatório)",
   "after": "pesos (efeitos aleatórios)",
   "why": "meta's two models, as the Japanese 変量効果 / 共通効果 and the label 'random effects' (consistency; review by Claude in the session)"
+ },
+ "l:standard deviation": {
+  "before": "desvio-padrão",
+  "after": "desvio padrão",
+  "why": "Gemini's second review (pasted by the user, 2026-12-09), checked before it was taken: one spelling (without the hyphen) in the whole file"
+ },
+ "l:deviance": {
+  "before": "desvio",
+  "after": "deviância",
+  "why": "Gemini's second review (pasted by the user, 2026-12-09), checked before it was taken: deviance (deviância) vs deviation (desvio), which collided"
+ },
+ "l:null deviance": {
+  "before": "desvio nulo",
+  "after": "deviância nula",
+  "why": "Gemini's second review (pasted by the user, 2026-12-09), checked before it was taken: deviance (deviância) vs deviation (desvio), which collided; feminine (deviância nula)"
  }
 }

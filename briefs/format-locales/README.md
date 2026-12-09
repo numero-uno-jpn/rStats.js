@@ -53,6 +53,17 @@ subpath `/locales` so that `dist/format.js` does not grow.
    as the method's name (Japanese, Chinese, Korean; the Japanese dictionary too: "Fisher の正確検定 (central 法、mid-p
    版)"). Not taken: `kurtosis` (its English label is "excess kurtosis", so the translations are right) and the
    Portuguese "postos sinalizados" (jamovi's pt_BR and Brazilian textbooks use it).
+10. Gemini's second review ("Gemini's second review" in `out/<lang>.fixes.json`), checked the same way. Taken: the
+    null distribution's `parameter` (Japanese パラメータ, Korean 매개변수, not a population parameter); collisions (Spanish
+    range "amplitud" vs rank "rango", Korean ratio "비" vs proportion "비율", Portuguese "deviância" vs "desvio", Chinese
+    deviation "离差" vs deviance "偏差"); one variant in a file (Spanish "desviación estándar", Portuguese "desvio padrão",
+    French "erreur standard", "ddl", "effectif" for counts, the Mood test's "paramètre d'échelle"); Korean "스코어" for
+    the score test; Spanish "de un factor" and the French word order of oneway.test; German "Freiheitsgraden" in the F
+    line; the explanations' endings and capitals; the Japanese dictionary's Observed/Expected (観測度数, 期待度数),
+    "n は*各*群の数", "条件付き正確検定" and "相関係数の近似検出力の計算". Not taken: Chinese `stress` 应力 (the Chinese term of
+    Kruskal's stress), `band` (a confidence band and a spectrum's band, 帯 in Japanese too), `margin` (marge, margen,
+    Rand: the standard words for a table's margins), and linear-by-linear (SPSS's own terms in French, Spanish and
+    Portuguese; the Japanese as SPSS's 線型と線型による連関).
 
 ## Checks
 
