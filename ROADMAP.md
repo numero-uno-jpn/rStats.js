@@ -137,8 +137,9 @@ R's random stream where R leaves it), `naiveBayes` and `naiveBayesPredict`. simp
 is left out (see Out of scope). Then (1.39.0) **readable output of results** in a new entry point `/format` (the user,
 2026-12-08: as easy as R's `print` without copying its exact layout, in several languages): `format`, `print` and
 `toBlocks` for any result, tests and fitted models laid out much as R prints them and everything else field by field,
-in English and Japanese (`localeJa`) or a locale of one's own. Done in 1.39.0. After them, the candidates of the plan
-of 2026-12-04:
+in English and Japanese (`localeJa`) or a locale of one's own. Done in 1.39.0. Then (1.40.0, the user, 2026-12-09) six more languages for it in `/locales`: Chinese
+(Simplified), Korean, Spanish, German, French and Portuguese (Brazil), machine-translated and checked against jamovi's
+translations. After them, the candidates of the plan of 2026-12-04:
 count regression (MASS's `glm.nb`, `negative.binomial`, lme4's `glmer.nb`), correlated errors and repeated measures
 (nlme's `gls` and `lme`), the bootstrap (boot's `boot` and `boot.ci`) and generalised additive models (mgcv's `gam`),
 their order among themselves not decided.

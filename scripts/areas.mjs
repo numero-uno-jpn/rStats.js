@@ -4,7 +4,7 @@
 // src/api-reference.ts, the README and llms.txt. Written for rStats.js (no ported code).
 
 /** Every area (also the package's subpath exports) */
-export const AREAS = ["distributions", "tests", "linalg", "descriptive", "numerics", "special", "mixed", "regression", "multivariate", "timeseries", "smoothing", "causal", "plot", "emmeans", "io", "format"];
+export const AREAS = ["distributions", "tests", "linalg", "descriptive", "numerics", "special", "mixed", "regression", "multivariate", "timeseries", "smoothing", "causal", "plot", "emmeans", "io", "format", "locales"];
 
 /** The areas that the main entry point (src/index.ts) re-exports; the others are only subpath exports */
 export const MAIN_AREAS = ["special", "distributions", "tests", "linalg", "descriptive", "numerics"];

@@ -187,6 +187,7 @@ M シリーズの Mac で 5〜10 群なら比較 1 つに約 1 秒、30 群 (自
 | `@numero-uno-jpn/rstats/emmeans` (全体) | 307.7 KB | 121.4 KB |
 | `@numero-uno-jpn/rstats/io` (全体) | 176.1 KB | 53.8 KB |
 | `@numero-uno-jpn/rstats/format` (全体) | 75.1 KB | 25.0 KB |
+| `@numero-uno-jpn/rstats/locales` (全体) | 151.2 KB | 30.6 KB |
 
 サブパスの行は、その分野だけをバンドルした大きさです。CDN 向けの分野ごとのファイル (`dist/<area>.js`) は分野の間でコードを
 `dist/chunks/` で共有するため、そこから 1 分野を読み込むと転送量はこれより多くなります。chunk を含めて gzip で 38 KB

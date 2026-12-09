@@ -1,0 +1,141 @@
+{
+ "l:lower": {
+  "en": "lower",
+  "before": "untere",
+  "after": "Untergrenze",
+  "why": "Als eigenständige Tabellenüberschrift braucht es ein Substantiv; passt zur Grenzen-Terminologie der CI-Labels.",
+  "jamovi": null
+ },
+ "l:upper": {
+  "en": "upper",
+  "before": "obere",
+  "after": "Obergrenze",
+  "why": "Gegenstück zu „Untergrenze“; ohne Substantiv ist „obere“ als Label unvollständig.",
+  "jamovi": null
+ },
+ "l:PPV": {
+  "en": "PPV",
+  "before": "PPV",
+  "after": "PPW",
+  "why": "Deutsche Abkürzung für positiver prädiktiver Wert ist PPW, nicht PPV",
+  "jamovi": null
+ },
+ "l:NPV": {
+  "en": "NPV",
+  "before": "NPV",
+  "after": "NPW",
+  "why": "Deutsche Abkürzung für negativer prädiktiver Wert ist NPW, nicht NPV",
+  "jamovi": null
+ },
+ "l:positive likelihood ratio": {
+  "en": "positive likelihood ratio",
+  "before": "positives Likelihood-Ratio",
+  "after": "positiver Likelihood-Quotient",
+  "why": "Ratio wird als Quotient übersetzt, wie in 'Likelihood-Quotienten-Test'; jamovi-Vorschlag 'Wahrscheinlichkeitsverhältnis' ist falsch",
+  "jamovi": [
+   [
+    "likelihood ratio",
+    "Wahrscheinlichkeitsverhältnis"
+   ]
+  ]
+ },
+ "l:negative likelihood ratio": {
+  "en": "negative likelihood ratio",
+  "before": "negatives Likelihood-Ratio",
+  "after": "negativer Likelihood-Quotient",
+  "why": "Wie oben: Quotient statt Ratio, einheitlich mit dem Test-Begriff; jamovi-Vorschlag verworfen",
+  "jamovi": [
+   [
+    "likelihood ratio",
+    "Wahrscheinlichkeitsverhältnis"
+   ]
+  ]
+ },
+ "l:mean square": {
+  "en": "mean square",
+  "before": "mittleres Quadrat",
+  "after": "Mittlere Quadratsumme",
+  "why": "Standardbegriff für MS in der Varianzanalyse-Tabelle; 'mittleres Quadrat' ist unüblich",
+  "jamovi": [
+   [
+    "mean square",
+    "Mittlere quad. Abw"
+   ]
+  ]
+ },
+ "l:n at start": {
+  "en": "n at start",
+  "before": "n am Start",
+  "after": "n zu Beginn",
+  "why": "'am Start' ist umgangssprachlich; 'zu Beginn' ist der übliche Ausdruck",
+  "jamovi": null
+ },
+ "l:SE of cumulative hazard": {
+  "en": "SE of cumulative hazard",
+  "before": "SE der kumulativen Hazard",
+  "after": "SE des kumulativen Hazards",
+  "why": "\"Hazard\" ist maskulin; Genitiv \"des Hazards\"",
+  "jamovi": null
+ },
+ "l:summary measure": {
+  "en": "summary measure",
+  "before": "Summenmaß",
+  "after": "Effektmaß",
+  "why": "In der Meta-Analyse ist das Effektmaß gemeint, nicht ein Summenmaß; jamovi-Vorschläge passen nicht",
+  "jamovi": [
+   [
+    "measure",
+    "Messung"
+   ],
+   [
+    "summary",
+    "Zusammenfassung"
+   ]
+  ]
+ },
+ "l:t ratio": {
+  "en": "t ratio",
+  "before": "t-Quotient",
+  "after": "t-Wert",
+  "why": "Standardbezeichnung der t-Teststatistik; \"Quotient\" ist unüblich",
+  "jamovi": [
+   [
+    "ratio",
+    "Verhältnis"
+   ]
+  ]
+ },
+ "l:z ratio": {
+  "en": "z ratio",
+  "before": "z-Quotient",
+  "after": "z-Wert",
+  "why": "Standardbezeichnung der z-Teststatistik; konsistent mit t-Wert",
+  "jamovi": [
+   [
+    "ratio",
+    "Verhältnis"
+   ]
+  ]
+ },
+ "l:random": {
+  "en": "random",
+  "before": "zufällig",
+  "after": "zufälliger Effekt",
+  "why": "Modelltyp in der Meta-Analyse; \"zufällig\" allein ist mehrdeutig",
+  "jamovi": null
+ },
+ "l:common": {
+  "en": "common",
+  "before": "fest",
+  "after": "fester Effekt",
+  "why": "Entspricht dem Fixed-Effect-Modell; \"fest\" allein ist mehrdeutig und passt zu \"zufälliger Effekt\"",
+  "jamovi": null
+ },
+ "m:fixedEffects": {
+  "en": "Fixed effects:",
+  "before": "Fixe Effekte:",
+  "after": "Feste Effekte:",
+  "why": "Adjektiv muss zu 'Effekte' flektiert werden (fest, nicht fix)",
+  "jamovi": null
+ }
+}

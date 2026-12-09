@@ -1,0 +1,42 @@
+{
+ "l:random": {
+  "before": "zufälliger Effekt",
+  "after": "Zufallseffekte",
+  "why": "meta's two models, as the Japanese 変量効果 / 共通効果 and the label 'random effects' (consistency; review by Claude in the session)"
+ },
+ "l:common": {
+  "before": "fester Effekt",
+  "after": "gemeinsamer Effekt",
+  "why": "meta's two models, as the Japanese 変量効果 / 共通効果 and the label 'random effects' (consistency; review by Claude in the session); 'fester Effekt' would be fixed, not common"
+ },
+ "l:weights (common)": {
+  "before": "Gewichte (fix)",
+  "after": "Gewichte (gemeinsamer Effekt)",
+  "why": "meta's two models, as the Japanese 変量効果 / 共通効果 and the label 'random effects' (consistency; review by Claude in the session)"
+ },
+ "l:weights (random)": {
+  "before": "Gewichte (zufällig)",
+  "after": "Gewichte (Zufallseffekte)",
+  "why": "meta's two models, as the Japanese 変量効果 / 共通効果 and the label 'random effects' (consistency; review by Claude in the session)"
+ },
+ "l:level": {
+  "before": "Stufe",
+  "after": "Niveau",
+  "why": "level is a confidence level (a number) in the results; levels are a factor's levels (review by Claude in the session)"
+ },
+ "m:alternative.two.sided": {
+  "before": "Alternativhypothese: wahres {name} ist ungleich {value}",
+  "after": "Alternativhypothese: der wahre Wert von {name} ist ungleich {value}",
+  "why": "{name} is inserted with any gender (or Korean particle): phrased as 'the true value of {name}' so that the sentence agrees (review by Claude in the session)"
+ },
+ "m:alternative.less": {
+  "before": "Alternativhypothese: wahres {name} ist kleiner als {value}",
+  "after": "Alternativhypothese: der wahre Wert von {name} ist kleiner als {value}",
+  "why": "{name} is inserted with any gender (or Korean particle): phrased as 'the true value of {name}' so that the sentence agrees (review by Claude in the session)"
+ },
+ "m:alternative.greater": {
+  "before": "Alternativhypothese: wahres {name} ist größer als {value}",
+  "after": "Alternativhypothese: der wahre Wert von {name} ist größer als {value}",
+  "why": "{name} is inserted with any gender (or Korean particle): phrased as 'the true value of {name}' so that the sentence agrees (review by Claude in the session)"
+ }
+}

@@ -129,6 +129,8 @@ examples <- list(
        value = function() { RNGkind("L'Ecuyer-CMRG"); set.seed(123); s <- parallel::nextRNGStream(.Random.seed); t <- parallel::nextRNGSubStream(s); assign(".Random.seed", t, envir = globalenv()); u <- runif(2); RNGkind("default"); c(s[-1], t[-1], u) }),
   list(id = "format-print", title = "Readable output of a test: format and print (in Japanese with localeJa), toBlocks",
        value = function() { t <- t.test(c(5.1, 4.9, 6.2, 5.8, 6.0, 5.5, 5.3, 6.1), c(4.1, 4.5, 5.0, 4.8, 5.2, 4.4, 4.9, 5.6)); c(unname(t$statistic), t$p.value) }),
+  list(id = "format-locales", title = "Readable output in six more languages (rStats.js/locales, 1.40.0): Chinese (Simplified), Korean, Spanish, German, French and Portuguese (Brazil)",
+       value = function() { t <- t.test(c(5.1, 4.9, 6.2, 5.8, 6.0, 5.5, 5.3, 6.1), c(4.1, 4.5, 5.0, 4.8, 5.2, 4.4, 4.9, 5.6)); rep(unname(t$statistic), 6) }),
   list(id = "ttest-one", title = "One-sample t-test (t, df, p, interval, mean)",
        value = function() { tt <- t.test(c(5.1, 4.9, 6.2, 5.8, 6.0, 5.5, 5.3, 6.1), mu = 5); c(tt$statistic, tt$parameter, tt$p.value, tt$conf.int, tt$estimate) }),
   list(id = "ttest-welch", title = "Welch two-sample t-test",

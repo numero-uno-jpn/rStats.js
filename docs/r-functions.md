@@ -68,6 +68,17 @@ each function in detail: [the API reference](https://numero-uno-jpn.github.io/rS
 | `read.delim2()` | `readDelim2` | Reads tab-separated values with a decimal comma, as R's `read.delim2` does. |
 | `read.table()` | `readTable` | Reads a table of delimited text, as R's `read.table` does. |
 
+## The words of format (`rStats.js/locales`)
+
+| R | rStats.js | Description |
+| --- | --- | --- |
+| (not in R) | `localeDe` | The German words of `format` and `print`: pass `{ locale: localeDe() }`. |
+| (not in R) | `localeEs` | The Spanish words of `format` and `print`: pass `{ locale: localeEs() }`. |
+| (not in R) | `localeFr` | The French words of `format` and `print`: pass `{ locale: localeFr() }`. |
+| (not in R) | `localeKo` | The Korean words of `format` and `print`: pass `{ locale: localeKo() }`. |
+| (not in R) | `localePt` | The Portuguese words of `format` and `print`: pass `{ locale: localePt() }`. |
+| (not in R) | `localeZh` | The Chinese words of `format` and `print`: pass `{ locale: localeZh() }`. |
+
 ## Multivariate analysis (`rStats.js/multivariate`)
 
 | R | rStats.js | Description |

@@ -16,7 +16,7 @@ JavaScript とブラウザで使える、R と互換の統計関数のライブ�
 - **どこでも動きます。** ESM のみで、依存パッケージはなく、Node 専用の API も使っていません。
   tree-shaking が効きます (`pnorm` だけなら gzip で 1.6 KB)。
 
-状態: **1.39.0。** R の stats パッケージの数値計算の中心
+状態: **1.40.0。** R の stats パッケージの数値計算の中心
 (分布・記述統計・検定・線形モデル・特殊関数・数値計算・線形代数の基本) を、R と同じ結果でカバーすることを目指しています。その先の、医学・心理学の研究の分析 (回帰モデル・生存時間解析・
 メタ分析・多変量解析・時系列・因果推論・描画用のデータ) も扱います。済んだことと対象外のことは
 [ROADMAP.ja.md](ROADMAP.ja.md)、変更履歴は [CHANGELOG.md](CHANGELOG.md) (英語) にあります。
@@ -246,6 +246,7 @@ eigen([[2, 1], [1, 3]]).values;     // ≈ [3.618033989, 1.381966011]
 | 推定周辺平均 (`/emmeans`) | `emmeans`、`refGrid`、`contrast`、`pairs`、`emtrends`、`jointTests`、`regrid`、`emmSummary`、`emmConfint`、`emmTest` (emmeans: 重み・`at`・`by` つきの周辺平均、tukey・scheffe・sidak・bonferroni・dunnettx・mvt と p.adjust の調整つきの対比、glm と変換した応答の応答の尺度、R の "(confounded)" の行つきの同時検定、傾き、`mult.levs` つきの manova の多変量応答、偏りを補正した逆変換、`pairwise ~ A` のような両辺の式、反事実 (G 計算) のグリッド)。lm・aov・glm・lmer (Kenward-Roger・Satterthwaite・漸近の df: `kenwardRoger`)・glmer と、clm・clmm・polr (latent・linear.predictor・cum.prob・exc.prob・prob・mean.class・scale のモード)、coxph・coxme (対数ハザード比の尺度、ハザード比)、`emmprep` を通した metafor の当てはめに対応 |
 | データファイル (`/io`) | `readSas`・`readXpt`・`readSav`・`readPor`・`readDta`・`asFactor` (haven: SAS の `.sas7bdat`、SAS transport の `.xpt` V5・V8、SPSS の `.sav`・`.zsav`・`.por`、Stata 4〜19 の `.dta` (形式 104〜121、1.37.0)。変数ラベル・値ラベル・利用者欠測と Stata の拡張欠測つき、日付は R と同じ数) 、`readCsv`・`readCsv2`・`readDelim`・`readDelim2`・`readTable` (base R の read.csv の仲間: CSV・TSV などの区切りのある文字、type.convert の型の変換)、`readXlsx`・`excelSheets` (readxl: Excel の `.xlsx`。readxl の列の型の推定・`range`・`skip`・`na` とその警告)。ファイルのバイト列から同期で読み、ブラウザでも Node でも動く。日本語は UTF-8・Shift_JIS (CP932)・EUC-JP に対応し、文字コードを宣言しないファイルは自動で判定 (少し壊れたバイトがあっても残りは読める)。壊れた CSV も読めるだけ読み、直した行を警告で示す (R と同じ動きは `strict: true`) |
 | 読みやすい出力 (`/format`) | `format`・`print` (どの結果も R の `print` のように手軽に文字や Markdown に。検定と当てはめたモデルは専用の並べ方、ほかは項目ごと)、`toBlocks` (言語に依らない中間の形。独自の描画に)。英語と日本語 (`localeJa`)、または独自の辞書 |
+| format の言語の追加 (`/locales`) | `localeZh`・`localeKo`・`localeEs`・`localeDe`・`localeFr`・`localePt`: `format` と `print` の中国語 (簡体字)・韓国語・スペイン語・ドイツ語・フランス語・ポルトガル語 (ブラジル) の辞書 (1.40.0。機械翻訳し jamovi の訳と照合) |
 | 多変量解析 (`/multivariate`) | `mahalanobis`・`covWt` (`cov.wt`)・`cov2cor`、`princomp` と `princompPredict`・`princompSummary`、`varimax`・`promax`、`manova`・`manovaSummary` (逐次 MANOVA: Pillai・Wilks・Hotelling-Lawley・Roy)、`lda`・`ldaPredict` (線形判別分析)、`cancor` (正準相関)、`dist`・`asDist`・`hclust`・`cutree`・`kmeans` (クラスタ分析)、`silhouette` (cluster)、`ckmeans` (Ckmeans.1d.dp: 1 次元の最適な k-means、1.38.0)、`classIntervals` (classInt: 14 の style すべての階級区分、1.38.0)、`naiveBayes`・`naiveBayesPredict` (e1071: 単純ベイズ分類器、1.38.0)、`cmdscale` (古典的多次元尺度法)、`ca`・`caSummary`・`caCoord` (対応分析)、`mjca` (多重対応分析)、`sammon`・`isoMDS` (非計量多次元尺度法) |
 | 時系列 (`/timeseries`) | `acf`、`pacf`、`ccf`。`arima`、`predictArima`、`arima0`、`ar`、`specAr` (`spec.ar`)、`holtWinters`、`stl`、`decompose`、`tsFilter` (`filter`)、`diffinv`、`boxTest` (`Box.test`)、`supsmu` (stats)。`forecastArima` (`Arima`)、`autoArima` (`auto.arima`)、`ets`、`forecast`、`meanf`、`naive`、`snaive`、`rwf`、`ses`、`holt`、`hw`、`thetaf`、`croston`、`stlf`、`stlm`、`mstl`、`tslm`、`cvLm` (`CV`)、`boxCox`、`boxCoxLambda`、`ndiffs`、`nsdiffs`、`ocsbTest`、`accuracy`、`dmTest`、`tsCV`、`naInterp`、`tsoutliers`、`tsclean`、`fourier`、`easter`、`bizdays` などの補助関数 (forecast)。`adfTest`、`kpssTest`、`ppTest`、`poTest`、`jarqueBeraTest`、`runsTest`、`terasvirtaTest`、`whiteTest` (tseries)。`fft`、`mvfft`、`nextn`、`convolve`、`kernel`、`kernapply`、`dfKernel`、`bandwidthKernel`、`specTaper`、`specPgram`、`spectrum`、`cpgram`、`armaAcf`、`armaToMa`、`acf2Ar`、`arimaSim`、`makeArima`、`kalmanLike`、`kalmanRun`、`kalmanSmooth`、`kalmanForecast`、`structTS`、`tsSmooth`、`tsdiag` |
 | 平滑化 (`/smoothing`) | `loess` (1 変数では R と同じ補間面、正確な統計量) と `predictLoess`・`anovaLoess`・`loessSmooth` (`loess.smooth`)、`smoothSpline` (`smooth.spline`) と `predictSmoothSpline`・`nknotsSmspl` (`.nknots.smspl`)、`supsmu` (重みと周期つき)、`lowess`、`runmed`、`smoothEnds`、`tukeySmooth` (`smooth`)、`ksmooth`、`isoreg`。splines パッケージ: `bs`・`ns`・`predictBasis`・`splineDesign`・`interpSpline`・`periodicSpline`・`polySpline`・`predictSpline`・`backSpline`・`splineKnots`・`splineOrder`。`ppr` と `pprPredict` (射影追跡回帰) |
@@ -341,17 +342,17 @@ double-double 演算で計算しているためです。詳しくは [docs/ja/ac
 `@numero-uno-jpn/rstats/distributions`、`/tests` (検定、`lm`・`confint`・`predict`、`glm` とその関数)、`/linalg`、
 `/descriptive`、`/numerics`、`/special` (この 6 つでメインの入口を作ります)、`/mixed` (`lmer`・`glmer` とその関数)、
 `/regression` (`polr`・`rlm`・`nls`・`rq`・`geeglm`・`glmnet`・`multinom`・`tobit`・`betareg` などとその関数)、
-`/multivariate`、`/timeseries`、`/smoothing`、`/causal`、`/plot`、`/emmeans`、`/io` (SAS・SPSS・Excel のファイルの読み込み)、`/format` (読みやすい出力) です。後の 10 の
+`/multivariate`、`/timeseries`、`/smoothing`、`/causal`、`/plot`、`/emmeans`、`/io` (SAS・SPSS・Excel のファイルの読み込み)、`/format` (読みやすい出力)、`/locales` (その言語の追加) です。後の 11 の
 分野は、この方法でしか import できません
 (メインの入口には含めていません)。
 
 バンドラを使わない場合は、1 ファイルにまとめたビルド `dist/rstats.js` (メインの入口のすべての関数、つまり `/mixed`・`/regression`・`/multivariate`・
-`/timeseries`・`/smoothing`・`/causal`・`/plot`・`/emmeans`・`/io`・`/format` 以外のすべての関数を含む minify 済みの ES モジュール、gzip で 495 KB) を jsDelivr から読み込めます。jsDelivr は、npm のリリースを
+`/timeseries`・`/smoothing`・`/causal`・`/plot`・`/emmeans`・`/io`・`/format`・`/locales` 以外のすべての関数を含む minify 済みの ES モジュール、gzip で 495 KB) を jsDelivr から読み込めます。jsDelivr は、npm のリリースを
 そのまま配信します。
 
 ```html
 <script type="module">
-  import { pnorm } from "https://cdn.jsdelivr.net/npm/@numero-uno-jpn/rstats@1.39.0/dist/rstats.js";
+  import { pnorm } from "https://cdn.jsdelivr.net/npm/@numero-uno-jpn/rstats@1.40.0/dist/rstats.js";
   console.log(pnorm(1.96)); // ≈ 0.9750021049
 </script>
 ```
@@ -365,13 +366,13 @@ double-double 演算で計算しているためです。詳しくは [docs/ja/ac
 
 一部の分野だけを使うページでは、代わりに分野ごとのバンドルを読み込めます。`dist/distributions.js`、
 `dist/tests.js`、`dist/linalg.js`、`dist/descriptive.js`、`dist/numerics.js`、`dist/special.js`、
-`dist/mixed.js`、`dist/regression.js`、`dist/multivariate.js`、`dist/timeseries.js`、`dist/smoothing.js`、`dist/causal.js`、`dist/plot.js`、`dist/emmeans.js`、`dist/io.js`、`dist/format.js` は上のサブパスと同じ関数を export し、共通のコードを `dist/chunks/` で共有します。そのため、
+`dist/mixed.js`、`dist/regression.js`、`dist/multivariate.js`、`dist/timeseries.js`、`dist/smoothing.js`、`dist/causal.js`、`dist/plot.js`、`dist/emmeans.js`、`dist/io.js`、`dist/format.js`、`dist/locales.js` は上のサブパスと同じ関数を export し、共通のコードを `dist/chunks/` で共有します。そのため、
 2 つの分野を読み込んでも共通部分は 1 回しか読み込まれません。chunk を含めた 1 分野の転送量は、gzip で
 38 KB (`special`) から 472 KB (`tests`) です。
 
 1 つのページでは、`dist/rstats.js` か分野ごとのバンドルのどちらか一方だけを使ってください。両者は別々の
 モジュールの集まりなので、混ぜると共通のコードが 2 回読み込まれ、乱数の状態も 2 つになります (一方の `setSeed`
-は他方の乱数に効きません)。`dist/rstats.js` と `dist/mixed.js`・`dist/regression.js`・`dist/multivariate.js`・`dist/timeseries.js`・`dist/smoothing.js`・`dist/causal.js`・`dist/plot.js`・`dist/emmeans.js`・`dist/io.js`・`dist/format.js` を一緒に読み込む場合も、
+は他方の乱数に効きません)。`dist/rstats.js` と `dist/mixed.js`・`dist/regression.js`・`dist/multivariate.js`・`dist/timeseries.js`・`dist/smoothing.js`・`dist/causal.js`・`dist/plot.js`・`dist/emmeans.js`・`dist/io.js`・`dist/format.js`・`dist/locales.js` を一緒に読み込む場合も、
 これらは共通のコードを別に持ち込みます (1.23.0 から、当てはめの結果は別のコピーにも渡せます: `dist/rstats.js` の `lm`
 の結果を `dist/emmeans.js` の `emmeans` に渡せます)。
 

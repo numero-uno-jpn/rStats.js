@@ -1,0 +1,37 @@
+{
+ "l:random": {
+  "before": "aleatorio",
+  "after": "efectos aleatorios",
+  "why": "meta's two models, as the Japanese 変量効果 / 共通効果 and the label 'random effects' (consistency; review by Claude in the session)"
+ },
+ "l:common": {
+  "before": "común",
+  "after": "efecto común",
+  "why": "meta's two models, as the Japanese 変量効果 / 共通効果 and the label 'random effects' (consistency; review by Claude in the session)"
+ },
+ "l:weights (common)": {
+  "before": "pesos (comunes)",
+  "after": "pesos (efecto común)",
+  "why": "meta's two models, as the Japanese 変量効果 / 共通効果 and the label 'random effects' (consistency; review by Claude in the session)"
+ },
+ "l:weights (random)": {
+  "before": "pesos (aleatorios)",
+  "after": "pesos (efectos aleatorios)",
+  "why": "meta's two models, as the Japanese 変量効果 / 共通効果 and the label 'random effects' (consistency; review by Claude in the session)"
+ },
+ "m:alternative.two.sided": {
+  "before": "hipótesis alternativa: el {name} verdadero no es igual a {value}",
+  "after": "hipótesis alternativa: el valor verdadero de {name} no es igual a {value}",
+  "why": "{name} is inserted with any gender (or Korean particle): phrased as 'the true value of {name}' so that the sentence agrees (review by Claude in the session)"
+ },
+ "m:alternative.less": {
+  "before": "hipótesis alternativa: el {name} verdadero es menor que {value}",
+  "after": "hipótesis alternativa: el valor verdadero de {name} es menor que {value}",
+  "why": "{name} is inserted with any gender (or Korean particle): phrased as 'the true value of {name}' so that the sentence agrees (review by Claude in the session)"
+ },
+ "m:alternative.greater": {
+  "before": "hipótesis alternativa: el {name} verdadero es mayor que {value}",
+  "after": "hipótesis alternativa: el valor verdadero de {name} es mayor que {value}",
+  "why": "{name} is inserted with any gender (or Korean particle): phrased as 'the true value of {name}' so that the sentence agrees (review by Claude in the session)"
+ }
+}

@@ -16,6 +16,7 @@ import * as plot from "../src/entries/plot.js";
 import * as emm from "../src/entries/emmeans.js";
 import * as io from "../src/entries/io.js";
 import * as fmt from "../src/entries/format.js";
+import * as locales from "../src/entries/locales.js";
 import * as lib from "../src/index.js";
 
 interface Example {
@@ -36,7 +37,7 @@ const rResults = (JSON.parse(readFileSync(path("demo/r-results.json"), "utf8")) 
 }).results;
 
 /** Every export of the areas: src/index.ts and the areas that are not in it (src/entries/mixed.ts) */
-const scope: Record<string, unknown> = { ...lib, ...mixed, ...regression, ...multivariate, ...timeseries, ...smoothing, ...causal, ...plot, ...emm, ...io, ...fmt };
+const scope: Record<string, unknown> = { ...lib, ...mixed, ...regression, ...multivariate, ...timeseries, ...smoothing, ...causal, ...plot, ...emm, ...io, ...fmt, ...locales };
 const names = Object.keys(scope);
 
 /**

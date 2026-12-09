@@ -68,6 +68,17 @@ R の関数から、rStats.js でそれに当たる関数を引くための一�
 | `read.delim2()` | `readDelim2` | タブ区切りで小数点がカンマの値を R の read.delim2 と同じように読む |
 | `read.table()` | `readTable` | 区切りのある文字の表を R の read.table と同じように読む: 区切り・引用符・注釈・見出しと行の名前・列の型の変換 (type.convert)。バイト列は UTF-8 か Shift_JIS を自動で判定 |
 
+## The words of format (`rStats.js/locales`)
+
+| R | rStats.js | 説明 |
+| --- | --- | --- |
+| (R にない) | `localeDe` | format と print のドイツ語の辞書 (rStats.js/locales) |
+| (R にない) | `localeEs` | format と print のスペイン語の辞書 (rStats.js/locales) |
+| (R にない) | `localeFr` | format と print のフランス語の辞書 (rStats.js/locales) |
+| (R にない) | `localeKo` | format と print の韓国語の辞書 (rStats.js/locales) |
+| (R にない) | `localePt` | format と print のポルトガル語 (ブラジル) の辞書 (rStats.js/locales) |
+| (R にない) | `localeZh` | format と print の中国語 (簡体字) の辞書 (rStats.js/locales) |
+
 ## Multivariate analysis (`rStats.js/multivariate`)
 
 | R | rStats.js | 説明 |

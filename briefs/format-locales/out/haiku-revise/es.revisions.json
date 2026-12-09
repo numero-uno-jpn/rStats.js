@@ -1,0 +1,762 @@
+{
+ "l:p-value": {
+  "en": "p-value",
+  "before": "valor p",
+  "jamovi": [
+   [
+    "p-value",
+    "p-valor"
+   ]
+  ],
+  "after": "p-valor",
+  "why": "jamovi term for p-value"
+ },
+ "l:estimate": {
+  "en": "estimate",
+  "before": "estimación",
+  "jamovi": [
+   [
+    "estimate",
+    "Estimador"
+   ]
+  ],
+  "after": "estimador",
+  "why": "jamovi term for estimate"
+ },
+ "l:estimates": {
+  "en": "estimates",
+  "before": "estimaciones",
+  "jamovi": [
+   [
+    "estimates",
+    "Estimadores"
+   ]
+  ],
+  "after": "estimadores",
+  "why": "jamovi term for estimates"
+ },
+ "l:lower": {
+  "en": "lower",
+  "before": "inferior",
+  "jamovi": [
+   [
+    "lower",
+    "Más bajo"
+   ]
+  ],
+  "after": "Más bajo",
+  "why": "jamovi term for lower bound"
+ },
+ "l:standard deviation": {
+  "en": "standard deviation",
+  "before": "desviación estándar",
+  "jamovi": [
+   [
+    "standard deviation",
+    "Desviación típica"
+   ]
+  ],
+  "after": "desviación típica",
+  "why": "jamovi term for standard deviation"
+ },
+ "l:p-value of F": {
+  "en": "p-value of F",
+  "before": "valor p de F",
+  "jamovi": [
+   [
+    "p-value",
+    "p-valor"
+   ]
+  ],
+  "after": "p-valor de F",
+  "why": "jamovi p-value term"
+ },
+ "l:intercept": {
+  "en": "intercept",
+  "before": "intercepto",
+  "jamovi": [
+   [
+    "intercept",
+    "Constante"
+   ]
+  ],
+  "after": "constante",
+  "why": "jamovi term for intercept"
+ },
+ "l:weights": {
+  "en": "weights",
+  "before": "pesos",
+  "jamovi": [
+   [
+    "weights",
+    "Ponderaciones"
+   ]
+  ],
+  "after": "ponderaciones",
+  "why": "jamovi term for weights"
+ },
+ "l:counts": {
+  "en": "counts",
+  "before": "recuentos",
+  "jamovi": [
+   [
+    "counts",
+    "Frecuencias"
+   ]
+  ],
+  "after": "frecuencias",
+  "why": "jamovi term for counts"
+ },
+ "l:Mean Sq": {
+  "en": "Mean Sq",
+  "before": "cuadrado medio",
+  "jamovi": [
+   [
+    "mean",
+    "Media"
+   ]
+  ],
+  "after": "media cuadrática",
+  "why": "jamovi term for mean square"
+ },
+ "l:CI lower": {
+  "en": "CI lower",
+  "before": "límite inferior IC",
+  "jamovi": [
+   [
+    "ci lower",
+    "IC Inferior"
+   ]
+  ],
+  "after": "IC inferior",
+  "why": "jamovi term for CI lower"
+ },
+ "l:CI upper": {
+  "en": "CI upper",
+  "before": "límite superior IC",
+  "jamovi": [
+   [
+    "ci upper",
+    "IC Superior"
+   ]
+  ],
+  "after": "IC superior",
+  "why": "jamovi term for CI upper"
+ },
+ "l:statistics": {
+  "en": "statistics",
+  "before": "estadísticos",
+  "jamovi": [
+   [
+    "statistics",
+    "Estadísticas"
+   ]
+  ],
+  "after": "estadísticas",
+  "why": "jamovi term for statistics"
+ },
+ "l:p-value of QM": {
+  "en": "p-value of QM",
+  "before": "valor p de QM",
+  "jamovi": [
+   [
+    "p-value",
+    "p-valor"
+   ]
+  ],
+  "after": "p-valor de QM",
+  "why": "jamovi p-value term"
+ },
+ "l:p-value of QE": {
+  "en": "p-value of QE",
+  "before": "valor p de QE",
+  "jamovi": [
+   [
+    "p-value",
+    "p-valor"
+   ]
+  ],
+  "after": "p-valor de QE",
+  "why": "jamovi p-value term"
+ },
+ "l:p-value of Q": {
+  "en": "p-value of Q",
+  "before": "valor p de Q",
+  "jamovi": [
+   [
+    "p-value",
+    "p-valor"
+   ]
+  ],
+  "after": "p-valor de Q",
+  "why": "jamovi p-value term"
+ },
+ "l:factor levels": {
+  "en": "factor levels",
+  "before": "niveles del factor",
+  "jamovi": [
+   [
+    "factor",
+    "Variable"
+   ]
+  ],
+  "after": "niveles del factor",
+  "why": "jamovi 'factor' means variable here"
+ },
+ "l:lower limit": {
+  "en": "lower limit",
+  "before": "límite inferior",
+  "jamovi": [
+   [
+    "lower",
+    "Más bajo"
+   ]
+  ],
+  "after": "Más bajo",
+  "why": "jamovi term for lower bound"
+ },
+ "l:mean square": {
+  "en": "mean square",
+  "before": "cuadrado medio",
+  "jamovi": [
+   [
+    "mean square",
+    "Media Cuadrática"
+   ]
+  ],
+  "after": "Media cuadrática",
+  "why": "jamovi term for mean square"
+ },
+ "l:fit statistics": {
+  "en": "fit statistics",
+  "before": "estadísticos de ajuste",
+  "jamovi": [
+   [
+    "statistics",
+    "Estadísticas"
+   ]
+  ],
+  "after": "estadísticas de ajuste",
+  "why": "jamovi term for statistics"
+ },
+ "l:total within sum of squares": {
+  "en": "total within sum of squares",
+  "before": "suma total de cuadrados intra-grupos",
+  "jamovi": [
+   [
+    "sum of squares",
+    "Suma de Cuadrados"
+   ]
+  ],
+  "after": "suma total de cuadrados intra-grupos",
+  "why": "qualifiers needed; jamovi term too short"
+ },
+ "l:p-value adjustment": {
+  "en": "p-value adjustment",
+  "before": "ajuste de valores p",
+  "jamovi": [
+   [
+    "p-value",
+    "p-valor"
+   ]
+  ],
+  "after": "ajuste de p-valores",
+  "why": "jamovi p-value term"
+ },
+ "l:adjusted p-value": {
+  "en": "adjusted p-value",
+  "before": "valor p ajustado",
+  "jamovi": [
+   [
+    "p-value",
+    "p-valor"
+   ]
+  ],
+  "after": "p-valor ajustado",
+  "why": "jamovi p-value term"
+ },
+ "l:prior weights": {
+  "en": "prior weights",
+  "before": "pesos a priori",
+  "jamovi": [
+   [
+    "prior",
+    "Valores a Priori"
+   ],
+   [
+    "weights",
+    "Ponderaciones"
+   ]
+  ],
+  "after": "ponderaciones a priori",
+  "why": "jamovi term for weights"
+ },
+ "l:weights (common)": {
+  "en": "weights (common)",
+  "before": "pesos (comunes)",
+  "jamovi": [
+   [
+    "weights",
+    "Ponderaciones"
+   ]
+  ],
+  "after": "ponderaciones (comunes)",
+  "why": "jamovi term for weights"
+ },
+ "l:weights (random)": {
+  "en": "weights (random)",
+  "before": "pesos (aleatorios)",
+  "jamovi": [
+   [
+    "weights",
+    "Ponderaciones"
+   ]
+  ],
+  "after": "ponderaciones (aleatorias)",
+  "why": "jamovi term for weights, agreement fixed"
+ },
+ "l:lower CL": {
+  "en": "lower CL",
+  "before": "CL inferior",
+  "jamovi": [
+   [
+    "lower",
+    "Más bajo"
+   ]
+  ],
+  "after": "Más bajo",
+  "why": "jamovi term for lower bound"
+ },
+ "l:accuracy": {
+  "en": "accuracy",
+  "before": "exactitud",
+  "jamovi": [
+   [
+    "accuracy",
+    "Precisión"
+   ]
+  ],
+  "after": "precisión",
+  "why": "jamovi term for accuracy"
+ },
+ "m:pLess": {
+  "en": "< {value}",
+  "before": "< {value}",
+  "jamovi": [
+   [
+    "value",
+    "Valor"
+   ]
+  ],
+  "after": "< {value}",
+  "why": "jamovi 'value' is a column sense"
+ },
+ "m:alternative.two.sided": {
+  "en": "alternative hypothesis: true {name} is not equal to {value}",
+  "before": "hipótesis alternativa: el {name} verdadero no es igual a {value}",
+  "jamovi": [
+   [
+    "alternative hypothesis",
+    "Hipótesis alternativas"
+   ],
+   [
+    "value",
+    "Valor"
+   ]
+  ],
+  "after": "hipótesis alternativa: el {name} verdadero no es igual a {value}",
+  "why": "sentence; singular fits"
+ },
+ "m:alternative.less": {
+  "en": "alternative hypothesis: true {name} is less than {value}",
+  "before": "hipótesis alternativa: el {name} verdadero es menor que {value}",
+  "jamovi": [
+   [
+    "alternative hypothesis",
+    "Hipótesis alternativas"
+   ],
+   [
+    "value",
+    "Valor"
+   ]
+  ],
+  "after": "hipótesis alternativa: el {name} verdadero es menor que {value}",
+  "why": "sentence; singular fits"
+ },
+ "m:alternative.greater": {
+  "en": "alternative hypothesis: true {name} is greater than {value}",
+  "before": "hipótesis alternativa: el {name} verdadero es mayor que {value}",
+  "jamovi": [
+   [
+    "alternative hypothesis",
+    "Hipótesis alternativas"
+   ],
+   [
+    "value",
+    "Valor"
+   ]
+  ],
+  "after": "hipótesis alternativa: el {name} verdadero es mayor que {value}",
+  "why": "sentence; singular fits"
+ },
+ "m:alternative.two.sided.plain": {
+  "en": "alternative hypothesis: two-sided",
+  "before": "hipótesis alternativa: bilateral",
+  "jamovi": [
+   [
+    "alternative hypothesis",
+    "Hipótesis alternativas"
+   ]
+  ],
+  "after": "hipótesis alternativa: bilateral",
+  "why": "sentence; singular fits"
+ },
+ "m:alternative.less.plain": {
+  "en": "alternative hypothesis: less",
+  "before": "hipótesis alternativa: menor",
+  "jamovi": [
+   [
+    "alternative hypothesis",
+    "Hipótesis alternativas"
+   ]
+  ],
+  "after": "hipótesis alternativa: menor",
+  "why": "sentence; singular fits"
+ },
+ "m:alternative.greater.plain": {
+  "en": "alternative hypothesis: greater",
+  "before": "hipótesis alternativa: mayor",
+  "jamovi": [
+   [
+    "alternative hypothesis",
+    "Hipótesis alternativas"
+   ]
+  ],
+  "after": "hipótesis alternativa: mayor",
+  "why": "sentence; singular fits"
+ },
+ "m:confInt": {
+  "en": "{level} percent confidence interval:",
+  "before": "intervalo de confianza al {level} por ciento:",
+  "jamovi": [
+   [
+    "level",
+    "Nivel"
+   ]
+  ],
+  "after": "intervalo de confianza al {level} por ciento:",
+  "why": "jamovi 'level' is a different sense"
+ },
+ "m:estimates": {
+  "en": "sample estimates:",
+  "before": "estimaciones muestrales:",
+  "jamovi": [
+   [
+    "estimates",
+    "Estimadores"
+   ]
+  ],
+  "after": "estimadores muestrales:",
+  "why": "jamovi term for estimates"
+ },
+ "m:fStatistic": {
+  "en": "F statistic: {value} on {numdf} and {dendf} df, p-value: {p}",
+  "before": "estadístico F: {value} con {numdf} y {dendf} df, valor p: {p}",
+  "jamovi": [
+   [
+    "p-value",
+    "p-valor"
+   ]
+  ],
+  "after": "estadístico F: {value} con {numdf} y {dendf} df, p-valor: {p}",
+  "why": "jamovi p-value term"
+ },
+ "m:remlCriterion": {
+  "en": "REML criterion at convergence: {value}",
+  "before": "Criterio REML en la convergencia: {value}",
+  "jamovi": [
+   [
+    "value",
+    "Valor"
+   ]
+  ],
+  "after": "Criterio REML en la convergencia: {value}",
+  "why": "jamovi 'value' is a column sense"
+ },
+ "m:likelihoodRatio": {
+  "en": "Likelihood ratio test = {value} on {df} df, p = {p}",
+  "before": "Prueba de razón de verosimilitudes = {value} con {df} df, p = {p}",
+  "jamovi": [
+   [
+    "value",
+    "Valor"
+   ]
+  ],
+  "after": "Prueba de razón de verosimilitudes = {value} con {df} df, p = {p}",
+  "why": "jamovi 'value' is a column sense"
+ },
+ "m:waldTest": {
+  "en": "Wald test = {value} on {df} df, p = {p}",
+  "before": "Prueba de Wald = {value} con {df} df, p = {p}",
+  "jamovi": [
+   [
+    "value",
+    "Valor"
+   ]
+  ],
+  "after": "Prueba de Wald = {value} con {df} df, p = {p}",
+  "why": "jamovi 'value' is a column sense"
+ },
+ "m:scoreTest": {
+  "en": "Score (log-rank) test = {value} on {df} df, p = {p}",
+  "before": "Prueba de puntuación (log-rank) = {value} con {df} df, p = {p}",
+  "jamovi": [
+   [
+    "value",
+    "Valor"
+   ]
+  ],
+  "after": "Prueba de puntuación (log-rank) = {value} con {df} df, p = {p}",
+  "why": "jamovi 'value' is a column sense"
+ },
+ "m:chisqLine": {
+  "en": "Chisq = {value} on {df} degrees of freedom, p = {p}",
+  "before": "Chisq = {value} con {df} grados de libertad, p = {p}",
+  "jamovi": [
+   [
+    "value",
+    "Valor"
+   ]
+  ],
+  "after": "Chisq = {value} con {df} grados de libertad, p = {p}",
+  "why": "jamovi 'value' is a column sense"
+ },
+ "m:rmaRandom": {
+  "en": "Random-effects model (k = {k}; tau² estimator: {method})",
+  "before": "Modelo de efectos aleatorios (k = {k}; estimador de tau²: {method})",
+  "jamovi": [
+   [
+    "method",
+    "Método"
+   ]
+  ],
+  "after": "Modelo de efectos aleatorios (k = {k}; estimador de tau²: {method})",
+  "why": "jamovi 'method' is a different sense"
+ },
+ "m:heterogeneityTest": {
+  "en": "Test for heterogeneity: Q(df = {df}) = {value}, p = {p}",
+  "before": "Prueba de heterogeneidad: Q(df = {df}) = {value}, p = {p}",
+  "jamovi": [
+   [
+    "value",
+    "Valor"
+   ]
+  ],
+  "after": "Prueba de heterogeneidad: Q(df = {df}) = {value}, p = {p}",
+  "why": "jamovi 'value' is a column sense"
+ },
+ "m:moderatorsTest": {
+  "en": "Test of moderators: QM(df = {df}) = {value}, p = {p}",
+  "before": "Prueba de moderadores: QM(df = {df}) = {value}, p = {p}",
+  "jamovi": [
+   [
+    "value",
+    "Valor"
+   ]
+  ],
+  "after": "Prueba de moderadores: QM(df = {df}) = {value}, p = {p}",
+  "why": "jamovi 'value' is a column sense"
+ },
+ "t:One Sample t-test": {
+  "en": "One Sample t-test",
+  "before": "Prueba t para una muestra",
+  "jamovi": [
+   [
+    "one sample t-test",
+    "Prueba t de una Muestra"
+   ]
+  ],
+  "after": "Prueba t de una muestra",
+  "why": "jamovi term for one-sample t-test"
+ },
+ "t:Fisher's Exact Test for Count Data": {
+  "en": "Fisher's Exact Test for Count Data",
+  "before": "Prueba exacta de Fisher para datos de recuento",
+  "jamovi": [
+   [
+    "fisher's exact test",
+    "Test exacto de Fisher"
+   ]
+  ],
+  "after": "Test exacto de Fisher para datos de recuento",
+  "why": "jamovi term for Fisher's exact test"
+ },
+ "t:Central Fisher's Exact Test (mid-p version)": {
+  "en": "Central Fisher's Exact Test (mid-p version)",
+  "before": "Prueba exacta de Fisher central (versión mid-p)",
+  "jamovi": [
+   [
+    "fisher's exact test",
+    "Test exacto de Fisher"
+   ]
+  ],
+  "after": "Test exacto de Fisher central (versión mid-p)",
+  "why": "jamovi term for Fisher's exact test"
+ },
+ "t:One-sided Fisher's Exact Test (mid-p version)": {
+  "en": "One-sided Fisher's Exact Test (mid-p version)",
+  "before": "Prueba exacta de Fisher unilateral (versión mid-p)",
+  "jamovi": [
+   [
+    "fisher's exact test",
+    "Test exacto de Fisher"
+   ]
+  ],
+  "after": "Test exacto de Fisher unilateral (versión mid-p)",
+  "why": "jamovi term for Fisher's exact test"
+ },
+ "t:DeLong's test for two correlated ROC curves": {
+  "en": "DeLong's test for two correlated ROC curves",
+  "before": "Prueba de DeLong para dos curvas ROC correlacionadas",
+  "jamovi": [
+   [
+    "correlated",
+    "Correlacionado"
+   ]
+  ],
+  "after": "Prueba de DeLong para dos curvas ROC correlacionadas",
+  "why": "jamovi 'correlated' is a single-word label"
+ },
+ "t:Bootstrap test for two correlated ROC curves": {
+  "en": "Bootstrap test for two correlated ROC curves",
+  "before": "Prueba bootstrap para dos curvas ROC correlacionadas",
+  "jamovi": [
+   [
+    "correlated",
+    "Correlacionado"
+   ]
+  ],
+  "after": "Prueba bootstrap para dos curvas ROC correlacionadas",
+  "why": "jamovi 'correlated' is a single-word label"
+ },
+ "t:Specificity test for two correlated ROC curves": {
+  "en": "Specificity test for two correlated ROC curves",
+  "before": "Prueba de especificidad para dos curvas ROC correlacionadas",
+  "jamovi": [
+   [
+    "correlated",
+    "Correlacionado"
+   ]
+  ],
+  "after": "Prueba de especificidad para dos curvas ROC correlacionadas",
+  "why": "jamovi 'correlated' is a single-word label"
+ },
+ "t:Sensitivity test for two correlated ROC curves": {
+  "en": "Sensitivity test for two correlated ROC curves",
+  "before": "Prueba de sensibilidad para dos curvas ROC correlacionadas",
+  "jamovi": [
+   [
+    "correlated",
+    "Correlacionado"
+   ]
+  ],
+  "after": "Prueba de sensibilidad para dos curvas ROC correlacionadas",
+  "why": "jamovi 'correlated' is a single-word label"
+ },
+ "t:Linear regression test of funnel plot asymmetry (based on sample size)": {
+  "en": "Linear regression test of funnel plot asymmetry (based on sample size)",
+  "before": "Prueba de regresión lineal de la asimetría del gráfico de embudo (basada en el tamaño muestral)",
+  "jamovi": [
+   [
+    "sample size",
+    "Tamaño de Muestra"
+   ]
+  ],
+  "after": "Prueba de regresión lineal de la asimetría del gráfico de embudo (basada en el tamaño de muestra)",
+  "why": "jamovi term for sample size"
+ },
+ "t:Difference of proportion power calculation for binomial distribution (arcsine transformation)": {
+  "en": "Difference of proportion power calculation for binomial distribution (arcsine transformation)",
+  "before": "Cálculo de potencia para la diferencia de proporciones de una distribución binomial (transformación arcoseno)",
+  "jamovi": [
+   [
+    "proportion",
+    "Proporción"
+   ]
+  ],
+  "after": "Cálculo de potencia para la diferencia de proporciones de una distribución binomial (transformación arcoseno)",
+  "why": "long title; current already matches"
+ },
+ "t:difference of proportion power calculation for binomial distribution (arcsine transformation)": {
+  "en": "difference of proportion power calculation for binomial distribution (arcsine transformation)",
+  "before": "cálculo de potencia para la diferencia de proporciones de una distribución binomial (transformación arcoseno)",
+  "jamovi": [
+   [
+    "proportion",
+    "Proporción"
+   ]
+  ],
+  "after": "cálculo de potencia para la diferencia de proporciones de una distribución binomial (transformación arcoseno)",
+  "why": "long title; current already matches"
+ },
+ "t:standard deviation": {
+  "en": "standard deviation",
+  "before": "desviación estándar",
+  "jamovi": [
+   [
+    "standard deviation",
+    "Desviación típica"
+   ]
+  ],
+  "after": "desviación típica",
+  "why": "jamovi term for standard deviation"
+ },
+ "e:htest.alternative": {
+  "en": "Alternative hypothesis.",
+  "before": "Hipótesis alternativa.",
+  "jamovi": [
+   [
+    "alternative hypothesis",
+    "Hipótesis alternativas"
+   ]
+  ],
+  "after": "Hipótesis alternativa.",
+  "why": "sentence; singular fits"
+ },
+ "e:htest.confInt": {
+  "en": "Confidence interval [lower, upper].",
+  "before": "Intervalo de confianza [inferior, superior].",
+  "jamovi": [
+   [
+    "lower",
+    "Más bajo"
+   ]
+  ],
+  "after": "Intervalo de confianza [inferior, superior].",
+  "why": "sentence; longer phrase"
+ },
+ "e:htest.estimate": {
+  "en": "Estimate(s) of the parameter being tested.",
+  "before": "Estimación(es) del parámetro que se contrasta.",
+  "jamovi": [
+   [
+    "estimate",
+    "Estimador"
+   ]
+  ],
+  "after": "Estimador(es) del parámetro que se contrasta.",
+  "why": "jamovi uses 'Estimador' for the same concept"
+ },
+ "e:htest.pValue": {
+  "en": "p-value of the test.",
+  "before": "valor p de la prueba.",
+  "jamovi": [
+   [
+    "p-value",
+    "p-valor"
+   ]
+  ],
+  "after": "p-valor de la prueba.",
+  "why": "jamovi uses 'p-valor' for the same concept"
+ }
+}

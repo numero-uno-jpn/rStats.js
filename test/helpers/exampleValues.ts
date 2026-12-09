@@ -6,6 +6,7 @@ import { fileURLToPath } from "node:url";
 import * as Causal from "../../src/entries/causal.js";
 import * as Emmeans from "../../src/entries/emmeans.js";
 import * as Format from "../../src/entries/format.js";
+import * as Locales from "../../src/entries/locales.js";
 import * as Io from "../../src/entries/io.js";
 import * as Mixed from "../../src/entries/mixed.js";
 import * as Multivariate from "../../src/entries/multivariate.js";
@@ -16,7 +17,7 @@ import * as Timeseries from "../../src/entries/timeseries.js";
 import * as R from "../../src/index.js";
 import { collectFunctions, exampleBlocks } from "./docComments.js";
 
-const scope: Record<string, unknown> = { ...R, ...Mixed, ...Regression, ...Multivariate, ...Timeseries, ...Smoothing, ...Causal, ...Plot, ...Emmeans, ...Io, ...Format };
+const scope: Record<string, unknown> = { ...R, ...Mixed, ...Regression, ...Multivariate, ...Timeseries, ...Smoothing, ...Causal, ...Plot, ...Emmeans, ...Io, ...Format, ...Locales };
 const names = Object.keys(scope);
 const values = names.map((n) => scope[n]);
 

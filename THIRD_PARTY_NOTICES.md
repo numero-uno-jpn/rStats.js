@@ -404,6 +404,44 @@ THE SOFTWARE.
 
 ---
 
+## jamovi: jmv-i18n (translations)
+
+- Source: https://github.com/jamovi/jmv-i18n (commit 9a387f744a0745447a6b6175dc45361c11643476, 2026-11-28), the
+  translations of jamovi's analyses, made on Weblate (https://hosted.weblate.org/projects/jamovi/jmv-i18n/), whose
+  project page gives their license as MIT (the repository has no license file of its own).
+- Used for: the words of the dictionaries of `format` and `print` in Chinese (Simplified), Korean, Spanish, German,
+  French and Portuguese (Brazil): `src/format/zh.ts`, `src/format/ko.ts`, `src/format/es.ts`, `src/format/de.ts`,
+  `src/format/fr.ts`, `src/format/pt.ts` (1.40.0). The dictionaries were machine-translated from rStats.js's English and
+  compared with jamovi's translations of the same English terms (`zh_Hans.po`, `ko.po`, `es.po`, `de.po`, `fr.po`,
+  `pt_BR.po`); where jamovi uses another word for the same concept, jamovi's word was taken. No code of jamovi is used.
+  The comparison and its decisions are recorded in `briefs/format-locales/`.
+
+```
+MIT License
+
+Copyright (c) the jamovi project and the translators of jmv-i18n
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+```
+
+---
+
 ## Public-domain sources (listed for attribution)
 
 The following algorithms come from public-domain software. No license terms apply;

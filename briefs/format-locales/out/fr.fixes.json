@@ -1,0 +1,32 @@
+{
+ "l:random": {
+  "before": "aléatoire",
+  "after": "effets aléatoires",
+  "why": "meta's two models, as the Japanese 変量効果 / 共通効果 and the label 'random effects' (consistency; review by Claude in the session)"
+ },
+ "l:common": {
+  "before": "commun",
+  "after": "effet commun",
+  "why": "meta's two models, as the Japanese 変量効果 / 共通効果 and the label 'random effects' (consistency; review by Claude in the session)"
+ },
+ "l:level": {
+  "before": "modalité",
+  "after": "niveau",
+  "why": "level is a confidence level (a number) in the results; levels are a factor's levels (review by Claude in the session)"
+ },
+ "m:alternative.two.sided": {
+  "before": "hypothèse alternative : le {name} vrai est différent de {value}",
+  "after": "hypothèse alternative : la vraie valeur de {name} est différente de {value}",
+  "why": "{name} is inserted with any gender (or Korean particle): phrased as 'the true value of {name}' so that the sentence agrees (review by Claude in the session)"
+ },
+ "m:alternative.less": {
+  "before": "hypothèse alternative : le {name} vrai est inférieur à {value}",
+  "after": "hypothèse alternative : la vraie valeur de {name} est inférieure à {value}",
+  "why": "{name} is inserted with any gender (or Korean particle): phrased as 'the true value of {name}' so that the sentence agrees (review by Claude in the session)"
+ },
+ "m:alternative.greater": {
+  "before": "hypothèse alternative : le {name} vrai est supérieur à {value}",
+  "after": "hypothèse alternative : la vraie valeur de {name} est supérieure à {value}",
+  "why": "{name} is inserted with any gender (or Korean particle): phrased as 'the true value of {name}' so that the sentence agrees (review by Claude in the session)"
+ }
+}

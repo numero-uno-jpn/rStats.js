@@ -1,0 +1,22 @@
+{
+ "l:random": {
+  "before": "随机",
+  "after": "随机效应",
+  "why": "meta's two models, as the Japanese 変量効果 / 共通効果 and the label 'random effects' (consistency; review by Claude in the session)"
+ },
+ "l:common": {
+  "before": "共同",
+  "after": "共同效应",
+  "why": "meta's two models, as the Japanese 変量効果 / 共通効果 and the label 'random effects' (consistency; review by Claude in the session)"
+ },
+ "l:Df": {
+  "before": "df",
+  "after": "自由度",
+  "why": "an ANOVA table's column, translated as the other df labels (review by Claude in the session)"
+ },
+ "l:n start": {
+  "before": "n 起始值",
+  "after": "起始人数",
+  "why": "the same as 'n at start' (review by Claude in the session)"
+ }
+}

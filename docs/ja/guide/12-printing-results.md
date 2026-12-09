@@ -62,6 +62,29 @@ y の平均  2.33
 標準誤差  0.8491
 ```
 
+ほかの 6 言語は `@numero-uno-jpn/rstats/locales` にあります (1.40.0): `localeZh` (中国語、簡体字)、`localeKo` (韓国語)、
+`localeEs` (スペイン語)、`localeDe` (ドイツ語)、`localeFr` (フランス語)、`localePt` (ポルトガル語、ブラジル)。機械翻訳し、
+jamovi の訳の語と照合しました。辞書にない語は英語で出ます。
+
+```js
+import { localeDe } from "@numero-uno-jpn/rstats/locales";
+format(t, { locale: localeDe() });
+```
+
+```text
+	Welch-t-Test für zwei Stichproben
+
+t = -1.861, df = 17.78, p-Wert = 0.07939
+Alternativhypothese: der wahre Wert von Mittelwertdifferenz ist ungleich 0
+95 Prozent-Konfidenzintervall:
+ -3.365  0.2055
+Stichprobenschätzungen:
+Mittelwert von x  0.75
+Mittelwert von y  2.33
+
+Standardfehler  0.8491
+```
+
 ## 3. 当てはめたモデル
 
 当てはめたモデルは、係数の表と主な統計量で出ます。長いベクトル (残差・当てはめ値) と内部の部分は、最後に名前だけを

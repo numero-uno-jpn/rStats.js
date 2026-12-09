@@ -1,0 +1,175 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`locale de > a test and a model in its words 1`] = `
+"	Welch-t-Test für zwei Stichproben
+
+t = 3.327, df = 14, p-Wert = 0.004987
+Alternativhypothese: der wahre Wert von Mittelwertdifferenz ist ungleich 0
+95 Prozent-Konfidenzintervall:
+ 0.2843  1.316
+Stichprobenschätzungen:
+Mittelwert von x  5.612
+Mittelwert von y  4.813
+
+Standardfehler  0.2404
+
+Formel: weight ~ height
+Koeffizienten:
+             Schätzwert  Standardfehler  t-Wert    p-Wert
+(Intercept)      -87.52           5.937  -14.74  < 0.0001
+height             3.45         0.09114   37.86  < 0.0001
+F-Statistik: 1433 bei 1 und 13 df, p-Wert: < 0.0001
+Residuen-df             13
+Residuenstandardfehler  1.525
+R-Quadrat               0.991
+adjustiertes R-Quadrat  0.9903
+Residuenquadratsumme    30.23
+Beobachtungen           15
+
+Nicht angezeigt: residuals, fittedValues, rank, intercept, qr, x, rows, response, assign, termLabels, order, variables, factors, y, effects, aov (format(x, { full: true }) zeigt sie an)"
+`;
+
+exports[`locale es > a test and a model in its words 1`] = `
+"	Prueba t de Welch para dos muestras
+
+t = 3.327, df = 14, valor p = 0.004987
+hipótesis alternativa: el valor verdadero de diferencia de medias no es igual a 0
+intervalo de confianza al 95 por ciento:
+ 0.2843  1.316
+estimaciones muestrales:
+media de x  5.612
+media de y  4.813
+
+error estándar  0.2404
+
+Fórmula: weight ~ height
+Coeficientes:
+             estimación  error estándar  valor t   valor p
+(Intercept)      -87.52           5.937   -14.74  < 0.0001
+height             3.45         0.09114    37.86  < 0.0001
+estadístico F: 1433 con 1 y 13 df, valor p: < 0.0001
+gl residuales               13
+error estándar residual     1.525
+R cuadrado                  0.991
+R cuadrado ajustado         0.9903
+suma de cuadrados residual  30.23
+observaciones               15
+
+No mostrados: residuals, fittedValues, rank, intercept, qr, x, rows, response, assign, termLabels, order, variables, factors, y, effects, aov (format(x, { full: true }) los muestra)"
+`;
+
+exports[`locale fr > a test and a model in its words 1`] = `
+"	Test t de Welch pour deux échantillons
+
+t = 3.327, df = 14, valeur p = 0.004987
+hypothèse alternative : la vraie valeur de différence de moyennes est différente de 0
+intervalle de confiance à 95 % :
+ 0.2843  1.316
+estimations de l'échantillon :
+moyenne de x  5.612
+moyenne de y  4.813
+
+erreur standard  0.2404
+
+Formule : weight ~ height
+Coefficients :
+             estimation  erreur standard  valeur t  valeur p
+(Intercept)      -87.52            5.937    -14.74  < 0.0001
+height             3.45          0.09114     37.86  < 0.0001
+Statistique F : 1433 avec 1 et 13 ddl, valeur p : < 0.0001
+ddl résiduels                13
+erreur standard résiduelle   1.525
+R²                           0.991
+R² ajusté                    0.9903
+somme des carrés résiduelle  30.23
+observations                 15
+
+Non affichés : residuals, fittedValues, rank, intercept, qr, x, rows, response, assign, termLabels, order, variables, factors, y, effects, aov (format(x, { full: true }) les affiche)"
+`;
+
+exports[`locale ko > a test and a model in its words 1`] = `
+"	Welch 2표본 t 검정
+
+t = 3.327, df = 14, p 값 = 0.004987
+대립가설: 평균의 차이의 참값은 0이(가) 아님
+95% 신뢰구간:
+ 0.2843  1.316
+표본 추정값:
+x의 평균  5.612
+y의 평균  4.813
+
+표준오차  0.2404
+
+식: weight ~ height
+계수:
+             추정값  표준오차    t 값      p 값
+(Intercept)  -87.52     5.937  -14.74  < 0.0001
+height         3.45   0.09114   37.86  < 0.0001
+F 통계량: 1433, 자유도 1, 13, p 값: < 0.0001
+잔차 자유도    13
+잔차 표준오차  1.525
+R²             0.991
+수정된 R²      0.9903
+잔차 제곱합    30.23
+관측값 수      15
+
+표시되지 않음: residuals, fittedValues, rank, intercept, qr, x, rows, response, assign, termLabels, order, variables, factors, y, effects, aov (format(x, { full: true })로 표시)"
+`;
+
+exports[`locale pt-BR > a test and a model in its words 1`] = `
+"	Teste t de Welch para duas amostras
+
+t = 3.327, df = 14, valor-p = 0.004987
+hipótese alternativa: o valor verdadeiro de diferença de médias é diferente de 0
+intervalo de confiança de 95 por cento:
+ 0.2843  1.316
+estimativas amostrais:
+média de x  5.612
+média de y  4.813
+
+erro padrão  0.2404
+
+Fórmula: weight ~ height
+Coeficientes:
+             estimativa  erro padrão  valor de t   valor-p
+(Intercept)      -87.52        5.937      -14.74  < 0.0001
+height             3.45      0.09114       37.86  < 0.0001
+estatística F: 1433 com 1 e 13 gl, valor-p: < 0.0001
+gl do resíduo                    13
+erro padrão residual             1.525
+R²                               0.991
+R² ajustado                      0.9903
+soma dos quadrados dos resíduos  30.23
+observações                      15
+
+Não exibidos: residuals, fittedValues, rank, intercept, qr, x, rows, response, assign, termLabels, order, variables, factors, y, effects, aov (format(x, { full: true }) os mostra)"
+`;
+
+exports[`locale zh-Hans > a test and a model in its words 1`] = `
+"	Welch 两样本 t 检验
+
+t = 3.327, df = 14, p 值 = 0.004987
+备择假设: 真实均值之差不等于0
+95% 置信区间:
+ 0.2843  1.316
+样本估计值:
+x 的均值  5.612
+y 的均值  4.813
+
+标准误  0.2404
+
+公式: weight ~ height
+系数:
+             估计值   标准误    t 值      p 值
+(Intercept)  -87.52    5.937  -14.74  < 0.0001
+height         3.45  0.09114   37.86  < 0.0001
+F 统计量: 1433，自由度为 1 和 13，p 值: < 0.0001
+残差 df     13
+残差标准误  1.525
+R²          0.991
+调整 R²     0.9903
+残差平方和  30.23
+观测数      15
+
+未显示: residuals, fittedValues, rank, intercept, qr, x, rows, response, assign, termLabels, order, variables, factors, y, effects, aov(format(x, { full: true }) 可显示全部)"
+`;
