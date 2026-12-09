@@ -18,7 +18,13 @@
   変数を 1 行足す)。format の 2 例は examples.json の `show` で手書き。demo.test が全 485 例で表示用のコードと元の js のビット一致を確かめる。
   `npm run demo:r` が作り直す。TypeScript 7 には JS の解析の API がないので Prettier の babel を使った。
   試験の待ち方の修正 1 件 (データファイルの Stata の表、前の .sav を読んでいた時間差)。ブラウザ 1587/1587、demo.test 490 緑。
-- 次: ユーザーの確認の後に公開 (Issue、main、CI (軽い実行)、タグ、npm の承認、公開後の確認)。
+- **公開した (2026-12-09)**: Issue #593 (閉)、main b20714b1、CI 緑 (package.json の版上げで Node 24 は全体を流した)、タグ v1.40.1、
+  Release、npm 承認済み (latest 1.40.1、stage id de05424c-fd86-4246-865a-d5df5d8a4649)。公開後の確認: jsDelivr 200、Pages の API (英日)、
+  公開中のデモが v1.40.1 を読みエラーなし、485 枚のカードはすべて小さく一致、modal の読みやすい表示で英語の案内が独語の本文の外。
+- **CI の判定の改良 (ユーザーの決定)**: scripts/ci-scope.mjs が判定。package.json と package-lock.json は中身で見る (依存・scripts.test・
+  lock のパッケージ。版の番号は除く) ので、版上げだけなら軽い実行。main 9e7283fd ([skip ci] と手動の軽い実行 1 回で確認)。push の
+  ときの判定が GitHub 上で使われるのは次の push から。
+- 次の版は未定 (ROADMAP の候補: glm.nb・nlme・boot・mgcv)。
 
 ## 1.40.0 (/locales: format の 6 言語) の準備 (2026-12-09、セッション 65 の続き)
 
