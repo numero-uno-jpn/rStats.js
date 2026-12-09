@@ -185,7 +185,7 @@ it. Tree-shaking keeps only the imported functions and their dependencies.
 | `@numero-uno-jpn/rstats/regression`: `rlm` alone / with all its methods | 60.7 / 61.2 KB | 22.7 / 22.8 KB |
 | `@numero-uno-jpn/rstats/regression`: `nls` alone / with all its methods | 22.8 / 108.8 KB | 8.4 / 46.1 KB |
 | `@numero-uno-jpn/rstats/regression` (all of it) | 540.3 KB | 205.3 KB |
-| `@numero-uno-jpn/rstats/multivariate` (all of it) | 233.8 KB | 91.6 KB |
+| `@numero-uno-jpn/rstats/multivariate` (all of it) | 234.9 KB | 92.0 KB |
 | `@numero-uno-jpn/rstats/timeseries` (all of it) | 375.6 KB | 150.8 KB |
 | `@numero-uno-jpn/rstats/smoothing` (all of it) | 168.9 KB | 71.6 KB |
 | `@numero-uno-jpn/rstats/causal` (all of it) | 246.9 KB | 99.1 KB |

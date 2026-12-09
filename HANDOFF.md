@@ -26,10 +26,15 @@
   cluster138・fuzz1351-multivariate-cluster・clusteredge・kmeans・hclust・cluster-mds-numerics・fuzzCoverage の 237 件 緑。
   手元のコミット 4bbbbf7a (dev/edge-1.38、push していない)。
 
+- **ユーザーの指示「1.40.2 として公開して」(2026-12-09)**。版上げ (package・lock・demo の VERSION v1.40.2 と PREVIOUS
+  v1.40.1・README と API・plotting の CDN・大きさの表 /multivariate 234.9 KB)、CHANGELOG 1.40.2 (Changed results: hclust、
+  Lloyd、classIntervals の警告)。Node 22 の全体の試験: 1053 ファイル中 precleanroomBits だけ赤 (4 件、integrate の absError の
+  最後のビット)。**origin/main でも Mac の Node 22 で同じく赤 (前からの差、今回の変更と無関係)**。CI では通っている。
+
 ### 次
-1. 公開するか・版の番号 (1.40.2 の案) をユーザーに確かめる (公開の手順はこれまでと同じ: Issue、main に作業ブランチの
-   ツリー、版上げ、CI、タグ、npm の承認、公開後の確認)。
+1. 公開の残り (Issue、main、CI、タグ、npm の承認、公開後の確認) を HANDOFF に記録。
 2. A (全分野に新しい軸) と C (format の端) の範囲をユーザーと決める。
+3. Mac の Node 22 の precleanroomBits の赤 (前から) を調べるか決める。
 
 ## 1.40.1 (format の開発者向けの案内を本文の外に) の準備 (2026-12-09、セッション 65 の続き)
 
