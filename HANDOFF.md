@@ -1,5 +1,19 @@
 # 引継ぎ: rStats.js (外部レビュー対応 2026-10-30〜11-04、1.0.0 への準備 11-04〜)
 
+## 1.40.1 (format の開発者向けの案内を本文の外に) の準備 (2026-12-09、セッション 65 の続き)
+
+作業ブランチ `dev/format-notes-1.40.1` (main 1e4d63e5 から、手元だけ)。
+- ユーザーの決定: 「表示していないもの: …」などはプログラムを書く人への案内で、訳さず (英語のまま)、format の文字に混ぜない。版は 1.40.1
+  (新しい選択肢は足さず、toBlocks の note に `developer: true` の印)。
+- 中身: format の戻り値は本文だけ。print は本文の後に案内を英語で 1 行。長い表の「… ほか n 行」は本文に残して訳し、`full` の案内だけ
+  開発者向け。辞書から notShown・emmSummaryNote を外し、moreRows はコードの案内を落とした (日英と 6 言語、6 言語は
+  briefs/format-locales/ の final.json と fixes.json を直して gen.mjs で書き出し)。デモの [実行] の読みやすい表示は枠の下に英語の案内。
+- 試験: format・formatLocales・formatAll・guide12・demo・docExamples・rNames・rIndexDoc・categories・comparisons・areas の 11 ファイル
+  1978 件緑、ブラウザ 1583/1583。計算のコードは不変なので Linux と全体の試験は CI の軽い実行に任せる。
+- 相談中 (未着手): 例題のカードを小さくして modal にする作り直し (案 c、例題のデータに「表示するコード」と「比べる値」を分ける)。
+  試作は artifact https://claude.ai/artifact/3u9Bn8S9rJBQeZfn378NUt の 4 節。
+- 次: ユーザーの確認の後に公開 (Issue、main、CI (軽い実行)、タグ、npm の承認、公開後の確認)。
+
 ## 1.40.0 (/locales: format の 6 言語) の準備 (2026-12-09、セッション 65 の続き)
 
 作業ブランチ `dev/locales-1.40` (dev/format から、手元だけ)。記録は `briefs/format-locales/README.md` (手順・判断・試行錯誤)。

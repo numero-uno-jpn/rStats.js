@@ -89,8 +89,13 @@ export type Block =
       items: string[];
     }
   | {
-      /** A remark after the rest (what was not shown) */
+      /** A remark after the rest (how many rows of a long table were left out) */
       type: "note";
       /** The remark */
       text: Text;
+      /**
+       * A hint for the programmer (the properties not shown, how to show them), in English whatever the locale: it is
+       * left out of {@link format}'s text, and {@link print} writes it after the text (from 1.40.1)
+       */
+      developer?: boolean;
     };

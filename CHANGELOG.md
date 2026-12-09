@@ -7,6 +7,20 @@ While the version is 0.x, a minor release (0.y.0) may contain breaking changes;
 they are listed under **Breaking** for each release. From 1.0.0 the project follows
 [Semantic Versioning](https://semver.org/).
 
+## 1.40.1 - 2026-12-09
+
+The hints for the programmer out of `format`'s text (the user's decision of 2026-12-09).
+
+### Changed
+
+- `format` gives only the result's text. The hints for the programmer, which named properties and code ("Not shown:
+  residuals, fittedValues, ... (format(x, { full: true }) shows them)", emmeans' "format(emmSummary(x))" and the
+  `full` hint of a long table), are no longer part of it, and are English in every locale: they were translated and
+  mixed with the text an application shows its users. `print` writes them after the text; `toBlocks` has them as
+  notes marked `developer: true`. That rows of a long table were left out ("… 20 more rows") stays in the text, in the
+  locale's words. The messages `notShown` and `emmSummaryNote` left the dictionaries.
+- The demo: the Readable tab of [Run] shows the hints under the text, in English.
+
 ## 1.40.0 - 2026-12-09
 
 ### Added

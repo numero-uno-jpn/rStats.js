@@ -178,7 +178,8 @@ export function generic(x: Obj, used: ReadonlySet<string>, ctx: Ctx, g: GenericO
   const rest = suffixTables(fields, x, ctx, blocks);
   if (rest.length > 0) blocks.unshift({ type: "fields", rows: rest });
   blocks.push(...tables, ...lists);
-  if (hidden.length > 0 && g.depth === 0) blocks.push({ type: "note", text: { msg: "notShown", params: { names: hidden.join(", ") } } });
+  // (a hint for the programmer, in English: not translated, left out of format's text; print writes it after)
+  if (hidden.length > 0 && g.depth === 0) blocks.push({ type: "note", developer: true, text: `Not shown: ${hidden.join(", ")} (format(x, { full: true }) shows them)` });
   return blocks;
 }
 

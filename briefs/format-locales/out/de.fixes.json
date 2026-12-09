@@ -68,5 +68,20 @@
   "before": "F-Statistik: {value} bei {numdf} und {dendf} df, p-Wert: {p}",
   "after": "F-Statistik: {value} mit {numdf} und {dendf} Freiheitsgraden, p-Wert: {p}",
   "why": "Gemini's second review (pasted by the user, 2026-12-09), checked before it was taken: German wording of the degrees of freedom"
+ },
+ "m:moreRows": {
+  "before": "… {n} weitere Zeilen (format(x, { full: true }) zeigt sie an)",
+  "after": "… {n} weitere Zeilen",
+  "why": "1.40.1 (the user's decision of 2026-12-09): the hints for the programmer (format(x, { full: true }), the properties not shown, emmSummary) are English, outside format's text; only that rows were left out stays in the locale's words"
+ },
+ "m:notShown": {
+  "before": "Nicht angezeigt: {names} (format(x, { full: true }) zeigt sie an)",
+  "after": null,
+  "why": "1.40.1 (the user's decision of 2026-12-09): the hints for the programmer (format(x, { full: true }), the properties not shown, emmSummary) are English, outside format's text; only that rows were left out stays in the locale's words (removed from the dictionary)"
+ },
+ "m:emmSummaryNote": {
+  "before": "Freiheitsgrade, Konfidenzintervalle und Tests: format(emmSummary(x))",
+  "after": null,
+  "why": "1.40.1 (the user's decision of 2026-12-09): the hints for the programmer (format(x, { full: true }), the properties not shown, emmSummary) are English, outside format's text; only that rows were left out stays in the locale's words (removed from the dictionary)"
  }
 }

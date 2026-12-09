@@ -63,5 +63,20 @@
   "before": "偏差",
   "after": "离差",
   "why": "Gemini's second review (pasted by the user, 2026-12-09), checked before it was taken: deviation (离差) vs deviance (偏差), which collided"
+ },
+ "m:moreRows": {
+  "before": "…… 另有 {n} 行(format(x, { full: true }) 可显示)",
+  "after": "…… 另有 {n} 行",
+  "why": "1.40.1 (the user's decision of 2026-12-09): the hints for the programmer (format(x, { full: true }), the properties not shown, emmSummary) are English, outside format's text; only that rows were left out stays in the locale's words"
+ },
+ "m:notShown": {
+  "before": "未显示: {names}(format(x, { full: true }) 可显示全部)",
+  "after": null,
+  "why": "1.40.1 (the user's decision of 2026-12-09): the hints for the programmer (format(x, { full: true }), the properties not shown, emmSummary) are English, outside format's text; only that rows were left out stays in the locale's words (removed from the dictionary)"
+ },
+ "m:emmSummaryNote": {
+  "before": "自由度、置信区间与检验: format(emmSummary(x))",
+  "after": null,
+  "why": "1.40.1 (the user's decision of 2026-12-09): the hints for the programmer (format(x, { full: true }), the properties not shown, emmSummary) are English, outside format's text; only that rows were left out stays in the locale's words (removed from the dictionary)"
  }
 }

@@ -3,103 +3,103 @@
   "s": "labels",
   "k": "pValue",
   "en": "p-value",
-  "ja": "p 値"
+  "ja": "p \u5024"
  },
  {
   "s": "labels",
   "k": "pvalue",
   "en": "p-value",
-  "ja": "p 値"
+  "ja": "p \u5024"
  },
  {
   "s": "labels",
   "k": "pval",
   "en": "p-value",
-  "ja": "p 値"
+  "ja": "p \u5024"
  },
  {
   "s": "labels",
   "k": "p",
   "en": "p-value",
-  "ja": "p 値"
+  "ja": "p \u5024"
  },
  {
   "s": "labels",
   "k": "P",
   "en": "p-value",
-  "ja": "p 値"
+  "ja": "p \u5024"
  },
  {
   "s": "labels",
   "k": "statistic",
   "en": "statistic",
-  "ja": "統計量"
+  "ja": "\u7d71\u8a08\u91cf"
  },
  {
   "s": "labels",
   "k": "parameter",
   "en": "parameter",
-  "ja": "母数"
+  "ja": "\u6bcd\u6570"
  },
  {
   "s": "labels",
   "k": "estimate",
   "en": "estimate",
-  "ja": "推定値"
+  "ja": "\u63a8\u5b9a\u5024"
  },
  {
   "s": "labels",
   "k": "estimates",
   "en": "estimates",
-  "ja": "推定値"
+  "ja": "\u63a8\u5b9a\u5024"
  },
  {
   "s": "labels",
   "k": "confInt",
   "en": "confidence interval",
-  "ja": "信頼区間"
+  "ja": "\u4fe1\u983c\u533a\u9593"
  },
  {
   "s": "labels",
   "k": "confLevel",
   "en": "confidence level",
-  "ja": "信頼水準"
+  "ja": "\u4fe1\u983c\u6c34\u6e96"
  },
  {
   "s": "labels",
   "k": "ci",
   "en": "confidence interval",
-  "ja": "信頼区間"
+  "ja": "\u4fe1\u983c\u533a\u9593"
  },
  {
   "s": "labels",
   "k": "lower",
   "en": "lower",
-  "ja": "下限"
+  "ja": "\u4e0b\u9650"
  },
  {
   "s": "labels",
   "k": "upper",
   "en": "upper",
-  "ja": "上限"
+  "ja": "\u4e0a\u9650"
  },
  {
   "s": "labels",
   "k": "df",
   "en": "df",
-  "ja": "自由度"
+  "ja": "\u81ea\u7531\u5ea6"
  },
  {
   "s": "labels",
   "k": "dfResidual",
   "en": "residual df",
-  "ja": "残差の自由度"
+  "ja": "\u6b8b\u5dee\u306e\u81ea\u7531\u5ea6"
  },
  {
   "s": "labels",
   "k": "dfNull",
   "en": "null df",
-  "ja": "帰無モデルの自由度"
+  "ja": "\u5e30\u7121\u30e2\u30c7\u30eb\u306e\u81ea\u7531\u5ea6"
  },
  {
   "s": "labels",
@@ -111,199 +111,199 @@
   "s": "labels",
   "k": "nobs",
   "en": "observations",
-  "ja": "観測数"
+  "ja": "\u89b3\u6e2c\u6570"
  },
  {
   "s": "labels",
   "k": "nObs",
   "en": "observations",
-  "ja": "観測数"
+  "ja": "\u89b3\u6e2c\u6570"
  },
  {
   "s": "labels",
   "k": "se",
   "en": "standard error",
-  "ja": "標準誤差"
+  "ja": "\u6a19\u6e96\u8aa4\u5dee"
  },
  {
   "s": "labels",
   "k": "stdErr",
   "en": "standard error",
-  "ja": "標準誤差"
+  "ja": "\u6a19\u6e96\u8aa4\u5dee"
  },
  {
   "s": "labels",
   "k": "stdError",
   "en": "standard error",
-  "ja": "標準誤差"
+  "ja": "\u6a19\u6e96\u8aa4\u5dee"
  },
  {
   "s": "labels",
   "k": "sd",
   "en": "standard deviation",
-  "ja": "標準偏差"
+  "ja": "\u6a19\u6e96\u504f\u5dee"
  },
  {
   "s": "labels",
   "k": "stdDev",
   "en": "standard deviation",
-  "ja": "標準偏差"
+  "ja": "\u6a19\u6e96\u504f\u5dee"
  },
  {
   "s": "labels",
   "k": "mean",
   "en": "mean",
-  "ja": "平均"
+  "ja": "\u5e73\u5747"
  },
  {
   "s": "labels",
   "k": "means",
   "en": "means",
-  "ja": "平均"
+  "ja": "\u5e73\u5747"
  },
  {
   "s": "labels",
   "k": "mode",
   "en": "mode",
-  "ja": "最頻値"
+  "ja": "\u6700\u983b\u5024"
  },
  {
   "s": "labels",
   "k": "skewness",
   "en": "skewness",
-  "ja": "歪度"
+  "ja": "\u6b6a\u5ea6"
  },
  {
   "s": "labels",
   "k": "kurtosis",
   "en": "excess kurtosis",
-  "ja": "尖度 (超過)"
+  "ja": "\u5c16\u5ea6 (\u8d85\u904e)"
  },
  {
   "s": "labels",
   "k": "median",
   "en": "median",
-  "ja": "中央値"
+  "ja": "\u4e2d\u592e\u5024"
  },
  {
   "s": "labels",
   "k": "variance",
   "en": "variance",
-  "ja": "分散"
+  "ja": "\u5206\u6563"
  },
  {
   "s": "labels",
   "k": "var",
   "en": "variance",
-  "ja": "分散"
+  "ja": "\u5206\u6563"
  },
  {
   "s": "labels",
   "k": "method",
   "en": "method",
-  "ja": "手法"
+  "ja": "\u624b\u6cd5"
  },
  {
   "s": "labels",
   "k": "alternative",
   "en": "alternative",
-  "ja": "対立仮説"
+  "ja": "\u5bfe\u7acb\u4eee\u8aac"
  },
  {
   "s": "labels",
   "k": "nullValue",
   "en": "null value",
-  "ja": "帰無仮説の値"
+  "ja": "\u5e30\u7121\u4eee\u8aac\u306e\u5024"
  },
  {
   "s": "labels",
   "k": "coefficients",
   "en": "coefficients",
-  "ja": "係数"
+  "ja": "\u4fc2\u6570"
  },
  {
   "s": "labels",
   "k": "coef",
   "en": "coefficients",
-  "ja": "係数"
+  "ja": "\u4fc2\u6570"
  },
  {
   "s": "labels",
   "k": "residuals",
   "en": "residuals",
-  "ja": "残差"
+  "ja": "\u6b8b\u5dee"
  },
  {
   "s": "labels",
   "k": "fitted",
   "en": "fitted values",
-  "ja": "当てはめ値"
+  "ja": "\u5f53\u3066\u306f\u3081\u5024"
  },
  {
   "s": "labels",
   "k": "fittedValues",
   "en": "fitted values",
-  "ja": "当てはめ値"
+  "ja": "\u5f53\u3066\u306f\u3081\u5024"
  },
  {
   "s": "labels",
   "k": "sigma",
   "en": "residual standard error",
-  "ja": "残差の標準誤差"
+  "ja": "\u6b8b\u5dee\u306e\u6a19\u6e96\u8aa4\u5dee"
  },
  {
   "s": "labels",
   "k": "rSquared",
   "en": "R-squared",
-  "ja": "決定係数"
+  "ja": "\u6c7a\u5b9a\u4fc2\u6570"
  },
  {
   "s": "labels",
   "k": "adjRSquared",
   "en": "adjusted R-squared",
-  "ja": "自由度調整済み決定係数"
+  "ja": "\u81ea\u7531\u5ea6\u8abf\u6574\u6e08\u307f\u6c7a\u5b9a\u4fc2\u6570"
  },
  {
   "s": "labels",
   "k": "fStatistic",
   "en": "F statistic",
-  "ja": "F 統計量"
+  "ja": "F \u7d71\u8a08\u91cf"
  },
  {
   "s": "labels",
   "k": "fPValue",
   "en": "p-value of F",
-  "ja": "F の p 値"
+  "ja": "F \u306e p \u5024"
  },
  {
   "s": "labels",
   "k": "value",
   "en": "value",
-  "ja": "値"
+  "ja": "\u5024"
  },
  {
   "s": "labels",
   "k": "numdf",
   "en": "numerator df",
-  "ja": "分子の自由度"
+  "ja": "\u5206\u5b50\u306e\u81ea\u7531\u5ea6"
  },
  {
   "s": "labels",
   "k": "dendf",
   "en": "denominator df",
-  "ja": "分母の自由度"
+  "ja": "\u5206\u6bcd\u306e\u81ea\u7531\u5ea6"
  },
  {
   "s": "labels",
   "k": "deviance",
   "en": "deviance",
-  "ja": "逸脱度"
+  "ja": "\u9038\u8131\u5ea6"
  },
  {
   "s": "labels",
   "k": "nullDeviance",
   "en": "null deviance",
-  "ja": "帰無逸脱度"
+  "ja": "\u5e30\u7121\u9038\u8131\u5ea6"
  },
  {
   "s": "labels",
@@ -333,79 +333,79 @@
   "s": "labels",
   "k": "loglik",
   "en": "log-likelihood",
-  "ja": "対数尤度"
+  "ja": "\u5bfe\u6570\u5c24\u5ea6"
  },
  {
   "s": "labels",
   "k": "logLik",
   "en": "log-likelihood",
-  "ja": "対数尤度"
+  "ja": "\u5bfe\u6570\u5c24\u5ea6"
  },
  {
   "s": "labels",
   "k": "converged",
   "en": "converged",
-  "ja": "収束"
+  "ja": "\u53ce\u675f"
  },
  {
   "s": "labels",
   "k": "iter",
   "en": "iterations",
-  "ja": "反復回数"
+  "ja": "\u53cd\u5fa9\u56de\u6570"
  },
  {
   "s": "labels",
   "k": "iterations",
   "en": "iterations",
-  "ja": "反復回数"
+  "ja": "\u53cd\u5fa9\u56de\u6570"
  },
  {
   "s": "labels",
   "k": "family",
   "en": "family",
-  "ja": "分布族"
+  "ja": "\u5206\u5e03\u65cf"
  },
  {
   "s": "labels",
   "k": "link",
   "en": "link",
-  "ja": "リンク関数"
+  "ja": "\u30ea\u30f3\u30af\u95a2\u6570"
  },
  {
   "s": "labels",
   "k": "formula",
   "en": "formula",
-  "ja": "式"
+  "ja": "\u5f0f"
  },
  {
   "s": "labels",
   "k": "response",
   "en": "response",
-  "ja": "応答変数"
+  "ja": "\u5fdc\u7b54\u5909\u6570"
  },
  {
   "s": "labels",
   "k": "intercept",
   "en": "intercept",
-  "ja": "切片"
+  "ja": "\u5207\u7247"
  },
  {
   "s": "labels",
   "k": "weights",
   "en": "weights",
-  "ja": "重み"
+  "ja": "\u91cd\u307f"
  },
  {
   "s": "labels",
   "k": "power",
   "en": "power",
-  "ja": "検出力"
+  "ja": "\u691c\u51fa\u529b"
  },
  {
   "s": "labels",
   "k": "sigLevel",
   "en": "significance level",
-  "ja": "有意水準"
+  "ja": "\u6709\u610f\u6c34\u6e96"
  },
  {
   "s": "labels",
@@ -423,43 +423,43 @@
   "s": "labels",
   "k": "level",
   "en": "level",
-  "ja": "水準"
+  "ja": "\u6c34\u6e96"
  },
  {
   "s": "labels",
   "k": "levels",
   "en": "levels",
-  "ja": "水準"
+  "ja": "\u6c34\u6e96"
  },
  {
   "s": "labels",
   "k": "type",
   "en": "type",
-  "ja": "種類"
+  "ja": "\u7a2e\u985e"
  },
  {
   "s": "labels",
   "k": "rank",
   "en": "rank",
-  "ja": "順位"
+  "ja": "\u9806\u4f4d"
  },
  {
   "s": "labels",
   "k": "tValue",
   "en": "t value",
-  "ja": "t 値"
+  "ja": "t \u5024"
  },
  {
   "s": "labels",
   "k": "zValue",
   "en": "z value",
-  "ja": "z 値"
+  "ja": "z \u5024"
  },
  {
   "s": "labels",
   "k": "zval",
   "en": "z value",
-  "ja": "z 値"
+  "ja": "z \u5024"
  },
  {
   "s": "labels",
@@ -471,67 +471,67 @@
   "s": "labels",
   "k": "correlation",
   "en": "correlation",
-  "ja": "相関"
+  "ja": "\u76f8\u95a2"
  },
  {
   "s": "labels",
   "k": "covariance",
   "en": "covariance",
-  "ja": "共分散"
+  "ja": "\u5171\u5206\u6563"
  },
  {
   "s": "labels",
   "k": "ratio",
   "en": "ratio",
-  "ja": "比"
+  "ja": "\u6bd4"
  },
  {
   "s": "labels",
   "k": "observed",
   "en": "observed",
-  "ja": "観測度数"
+  "ja": "\u89b3\u6e2c\u5ea6\u6570"
  },
  {
   "s": "labels",
   "k": "expected",
   "en": "expected",
-  "ja": "期待度数"
+  "ja": "\u671f\u5f85\u5ea6\u6570"
  },
  {
   "s": "labels",
   "k": "counts",
   "en": "counts",
-  "ja": "度数"
+  "ja": "\u5ea6\u6570"
  },
  {
   "s": "labels",
   "k": "frequency",
   "en": "frequency",
-  "ja": "度数"
+  "ja": "\u5ea6\u6570"
  },
  {
   "s": "labels",
   "k": "groups",
   "en": "groups",
-  "ja": "群"
+  "ja": "\u7fa4"
  },
  {
   "s": "labels",
   "k": "group",
   "en": "group",
-  "ja": "群"
+  "ja": "\u7fa4"
  },
  {
   "s": "labels",
   "k": "scale",
   "en": "scale",
-  "ja": "尺度"
+  "ja": "\u5c3a\u5ea6"
  },
  {
   "s": "labels",
   "k": "center",
   "en": "center",
-  "ja": "中心"
+  "ja": "\u4e2d\u5fc3"
  },
  {
   "s": "labels",
@@ -542,14 +542,14 @@
  {
   "s": "labels",
   "k": "tau2",
-  "en": "tau²",
-  "ja": "tau²"
+  "en": "tau\u00b2",
+  "ja": "tau\u00b2"
  },
  {
   "s": "labels",
   "k": "I2",
-  "en": "I²",
-  "ja": "I²"
+  "en": "I\u00b2",
+  "ja": "I\u00b2"
  },
  {
   "s": "labels",
@@ -561,37 +561,37 @@
   "s": "labels",
   "k": "rss",
   "en": "residual sum of squares",
-  "ja": "残差平方和"
+  "ja": "\u6b8b\u5dee\u5e73\u65b9\u548c"
  },
  {
   "s": "labels",
   "k": "effects",
   "en": "effects",
-  "ja": "効果"
+  "ja": "\u52b9\u679c"
  },
  {
   "s": "labels",
   "k": "Df",
   "en": "Df",
-  "ja": "自由度"
+  "ja": "\u81ea\u7531\u5ea6"
  },
  {
   "s": "labels",
   "k": "Sum Sq",
   "en": "Sum Sq",
-  "ja": "平方和"
+  "ja": "\u5e73\u65b9\u548c"
  },
  {
   "s": "labels",
   "k": "Mean Sq",
   "en": "Mean Sq",
-  "ja": "平均平方"
+  "ja": "\u5e73\u5747\u5e73\u65b9"
  },
  {
   "s": "labels",
   "k": "F value",
   "en": "F value",
-  "ja": "F 値"
+  "ja": "F \u5024"
  },
  {
   "s": "labels",
@@ -603,73 +603,73 @@
   "s": "labels",
   "k": "rows",
   "en": "rows",
-  "ja": "行"
+  "ja": "\u884c"
  },
  {
   "s": "labels",
   "k": "cols",
   "en": "columns",
-  "ja": "列"
+  "ja": "\u5217"
  },
  {
   "s": "labels",
   "k": "linearPredictors",
   "en": "linear predictors",
-  "ja": "線形予測子"
+  "ja": "\u7dda\u5f62\u4e88\u6e2c\u5b50"
  },
  {
   "s": "labels",
   "k": "linearPredictor",
   "en": "linear predictor",
-  "ja": "線形予測子"
+  "ja": "\u7dda\u5f62\u4e88\u6e2c\u5b50"
  },
  {
   "s": "labels",
   "k": "sigma2",
-  "en": "sigma²",
-  "ja": "sigma²"
+  "en": "sigma\u00b2",
+  "ja": "sigma\u00b2"
  },
  {
   "s": "labels",
   "k": "ci.lb",
   "en": "CI lower",
-  "ja": "信頼区間の下限"
+  "ja": "\u4fe1\u983c\u533a\u9593\u306e\u4e0b\u9650"
  },
  {
   "s": "labels",
   "k": "ci.ub",
   "en": "CI upper",
-  "ja": "信頼区間の上限"
+  "ja": "\u4fe1\u983c\u533a\u9593\u306e\u4e0a\u9650"
  },
  {
   "s": "labels",
   "k": "varCorr",
   "en": "random effects",
-  "ja": "変量効果"
+  "ja": "\u5909\u91cf\u52b9\u679c"
  },
  {
   "s": "labels",
   "k": "chisq",
   "en": "chi-squared",
-  "ja": "カイ二乗"
+  "ja": "\u30ab\u30a4\u4e8c\u4e57"
  },
  {
   "s": "labels",
   "k": "termLabels",
   "en": "terms",
-  "ja": "項"
+  "ja": "\u9805"
  },
  {
   "s": "labels",
   "k": "seTE",
   "en": "SE",
-  "ja": "標準誤差"
+  "ja": "\u6a19\u6e96\u8aa4\u5dee"
  },
  {
   "s": "labels",
   "k": "TE",
   "en": "estimate",
-  "ja": "推定値"
+  "ja": "\u63a8\u5b9a\u5024"
  },
  {
   "s": "labels",
@@ -681,109 +681,109 @@
   "s": "labels",
   "k": "edf",
   "en": "effective df",
-  "ja": "実効自由度"
+  "ja": "\u5b9f\u52b9\u81ea\u7531\u5ea6"
  },
  {
   "s": "labels",
   "k": "yi",
   "en": "effect sizes",
-  "ja": "効果量"
+  "ja": "\u52b9\u679c\u91cf"
  },
  {
   "s": "labels",
   "k": "vi",
   "en": "sampling variances",
-  "ja": "標本分散"
+  "ja": "\u6a19\u672c\u5206\u6563"
  },
  {
   "s": "labels",
   "k": "predict",
   "en": "prediction",
-  "ja": "予測"
+  "ja": "\u4e88\u6e2c"
  },
  {
   "s": "labels",
   "k": "nevent",
   "en": "events",
-  "ja": "事象数"
+  "ja": "\u4e8b\u8c61\u6570"
  },
  {
   "s": "labels",
   "k": "seFit",
   "en": "SE of fit",
-  "ja": "当てはめの標準誤差"
+  "ja": "\u5f53\u3066\u306f\u3081\u306e\u6a19\u6e96\u8aa4\u5dee"
  },
  {
   "s": "labels",
   "k": "ppv",
   "en": "PPV",
-  "ja": "陽性的中率"
+  "ja": "\u967d\u6027\u7684\u4e2d\u7387"
  },
  {
   "s": "labels",
   "k": "npv",
   "en": "NPV",
-  "ja": "陰性的中率"
+  "ja": "\u9670\u6027\u7684\u4e2d\u7387"
  },
  {
   "s": "labels",
   "k": "nEvent",
   "en": "events",
-  "ja": "事象数"
+  "ja": "\u4e8b\u8c61\u6570"
  },
  {
   "s": "labels",
   "k": "nRisk",
   "en": "at risk",
-  "ja": "リスク集合の大きさ"
+  "ja": "\u30ea\u30b9\u30af\u96c6\u5408\u306e\u5927\u304d\u3055"
  },
  {
   "s": "labels",
   "k": "nCensor",
   "en": "censored",
-  "ja": "打ち切り数"
+  "ja": "\u6253\u3061\u5207\u308a\u6570"
  },
  {
   "s": "labels",
   "k": "coefTable",
   "en": "coefficients",
-  "ja": "係数"
+  "ja": "\u4fc2\u6570"
  },
  {
   "s": "labels",
   "k": "stats",
   "en": "statistics",
-  "ja": "統計量"
+  "ja": "\u7d71\u8a08\u91cf"
  },
  {
   "s": "labels",
   "k": "ranef",
   "en": "random effects",
-  "ja": "変量効果"
+  "ja": "\u5909\u91cf\u52b9\u679c"
  },
  {
   "s": "labels",
   "k": "hessian",
   "en": "Hessian",
-  "ja": "ヘッセ行列"
+  "ja": "\u30d8\u30c3\u30bb\u884c\u5217"
  },
  {
   "s": "labels",
   "k": "par",
   "en": "parameters",
-  "ja": "パラメータ"
+  "ja": "\u30d1\u30e9\u30e1\u30fc\u30bf"
  },
  {
   "s": "labels",
   "k": "dist",
   "en": "distance",
-  "ja": "距離"
+  "ja": "\u8ddd\u96e2"
  },
  {
   "s": "labels",
   "k": "ddf",
   "en": "denominator df",
-  "ja": "分母の自由度"
+  "ja": "\u5206\u6bcd\u306e\u81ea\u7531\u5ea6"
  },
  {
   "s": "labels",
@@ -795,7 +795,7 @@
   "s": "labels",
   "k": "QMp",
   "en": "p-value of QM",
-  "ja": "QM の p 値"
+  "ja": "QM \u306e p \u5024"
  },
  {
   "s": "labels",
@@ -807,7 +807,7 @@
   "s": "labels",
   "k": "QEp",
   "en": "p-value of QE",
-  "ja": "QE の p 値"
+  "ja": "QE \u306e p \u5024"
  },
  {
   "s": "labels",
@@ -825,103 +825,103 @@
   "s": "labels",
   "k": "acf",
   "en": "ACF",
-  "ja": "自己相関"
+  "ja": "\u81ea\u5df1\u76f8\u95a2"
  },
  {
   "s": "labels",
   "k": "smd",
   "en": "SMD",
-  "ja": "標準化平均差"
+  "ja": "\u6a19\u6e96\u5316\u5e73\u5747\u5dee"
  },
  {
   "s": "labels",
   "k": "bw",
   "en": "bandwidth",
-  "ja": "バンド幅"
+  "ja": "\u30d0\u30f3\u30c9\u5e45"
  },
  {
   "s": "labels",
   "k": "df.Q",
   "en": "df of Q",
-  "ja": "Q の自由度"
+  "ja": "Q \u306e\u81ea\u7531\u5ea6"
  },
  {
   "s": "labels",
   "k": "pval.Q",
   "en": "p-value of Q",
-  "ja": "Q の p 値"
+  "ja": "Q \u306e p \u5024"
  },
  {
   "s": "labels",
   "k": "lwr",
   "en": "lower",
-  "ja": "下限"
+  "ja": "\u4e0b\u9650"
  },
  {
   "s": "labels",
   "k": "upr",
   "en": "upper",
-  "ja": "上限"
+  "ja": "\u4e0a\u9650"
  },
  {
   "s": "labels",
   "k": "pred",
   "en": "prediction",
-  "ja": "予測値"
+  "ja": "\u4e88\u6e2c\u5024"
  },
  {
   "s": "labels",
   "k": "sdev",
   "en": "standard deviations",
-  "ja": "標準偏差"
+  "ja": "\u6a19\u6e96\u504f\u5dee"
  },
  {
   "s": "labels",
   "k": "confidenceLevel",
   "en": "confidence level",
-  "ja": "信頼水準"
+  "ja": "\u4fe1\u983c\u6c34\u6e96"
  },
  {
   "s": "labels",
   "k": "est",
   "en": "estimate",
-  "ja": "推定値"
+  "ja": "\u63a8\u5b9a\u5024"
  },
  {
   "s": "labels",
   "k": "youden",
   "en": "Youden index",
-  "ja": "Youden 指数"
+  "ja": "Youden \u6307\u6570"
  },
  {
   "s": "labels",
   "k": "arma",
   "en": "ARMA orders",
-  "ja": "ARMA の次数"
+  "ja": "ARMA \u306e\u6b21\u6570"
  },
  {
   "s": "labels",
   "k": "includeMean",
   "en": "include mean",
-  "ja": "平均を含む"
+  "ja": "\u5e73\u5747\u3092\u542b\u3080"
  },
  {
   "s": "labels",
   "k": "nCond",
   "en": "conditioning points",
-  "ja": "条件付けの点の数"
+  "ja": "\u6761\u4ef6\u4ed8\u3051\u306e\u70b9\u306e\u6570"
  },
  {
   "s": "labels",
   "k": "varCoef",
   "en": "covariance of coefficients",
-  "ja": "係数の共分散"
+  "ja": "\u4fc2\u6570\u306e\u5171\u5206\u6563"
  },
  {
   "s": "labels",
   "k": "xreg",
   "en": "regressors",
-  "ja": "外生変数"
+  "ja": "\u5916\u751f\u5909\u6570"
  },
  {
   "s": "labels",
@@ -939,427 +939,427 @@
   "s": "labels",
   "k": "factorLevels",
   "en": "factor levels",
-  "ja": "因子の水準"
+  "ja": "\u56e0\u5b50\u306e\u6c34\u6e96"
  },
  {
   "s": "labels",
   "k": "pValues",
   "en": "p-values",
-  "ja": "p 値"
+  "ja": "p \u5024"
  },
  {
   "s": "labels",
   "k": "lowerLimit",
   "en": "lower limit",
-  "ja": "下限"
+  "ja": "\u4e0b\u9650"
  },
  {
   "s": "labels",
   "k": "upperLimit",
   "en": "upper limit",
-  "ja": "上限"
+  "ja": "\u4e0a\u9650"
  },
  {
   "s": "labels",
   "k": "tTest",
   "en": "t test",
-  "ja": "t 検定"
+  "ja": "t \u691c\u5b9a"
  },
  {
   "s": "labels",
   "k": "cor",
   "en": "correlation",
-  "ja": "相関"
+  "ja": "\u76f8\u95a2"
  },
  {
   "s": "labels",
   "k": "nAGQ",
   "en": "AGQ points",
-  "ja": "AGQ の点の数"
+  "ja": "AGQ \u306e\u70b9\u306e\u6570"
  },
  {
   "s": "labels",
   "k": "logtest",
   "en": "likelihood ratio test",
-  "ja": "尤度比検定"
+  "ja": "\u5c24\u5ea6\u6bd4\u691c\u5b9a"
  },
  {
   "s": "labels",
   "k": "wald",
   "en": "Wald statistic",
-  "ja": "Wald 統計量"
+  "ja": "Wald \u7d71\u8a08\u91cf"
  },
  {
   "s": "labels",
   "k": "waldtest",
   "en": "Wald test",
-  "ja": "Wald 検定"
+  "ja": "Wald \u691c\u5b9a"
  },
  {
   "s": "labels",
   "k": "sctest",
   "en": "score test",
-  "ja": "スコア検定"
+  "ja": "\u30b9\u30b3\u30a2\u691c\u5b9a"
  },
  {
   "s": "labels",
   "k": "freq",
   "en": "frequency",
-  "ja": "度数"
+  "ja": "\u5ea6\u6570"
  },
  {
   "s": "labels",
   "k": "hasOffset",
   "en": "has offset",
-  "ja": "オフセットあり"
+  "ja": "\u30aa\u30d5\u30bb\u30c3\u30c8\u3042\u308a"
  },
  {
   "s": "labels",
   "k": "meanSq",
   "en": "mean square",
-  "ja": "平均平方"
+  "ja": "\u5e73\u5747\u5e73\u65b9"
  },
  {
   "s": "labels",
   "k": "sumSq",
   "en": "sum of squares",
-  "ja": "平方和"
+  "ja": "\u5e73\u65b9\u548c"
  },
  {
   "s": "labels",
   "k": "coefficientNames",
   "en": "coefficient names",
-  "ja": "係数の名前"
+  "ja": "\u4fc2\u6570\u306e\u540d\u524d"
  },
  {
   "s": "labels",
   "k": "sims",
   "en": "simulations",
-  "ja": "シミュレーション"
+  "ja": "\u30b7\u30df\u30e5\u30ec\u30fc\u30b7\u30e7\u30f3"
  },
  {
   "s": "labels",
   "k": "H2",
-  "en": "H²",
-  "ja": "H²"
+  "en": "H\u00b2",
+  "ja": "H\u00b2"
  },
  {
   "s": "labels",
   "k": "parameterNames",
   "en": "parameter names",
-  "ja": "パラメータの名前"
+  "ja": "\u30d1\u30e9\u30e1\u30fc\u30bf\u306e\u540d\u524d"
  },
  {
   "s": "labels",
   "k": "nrow",
   "en": "rows",
-  "ja": "行数"
+  "ja": "\u884c\u6570"
  },
  {
   "s": "labels",
   "k": "fit.stats",
   "en": "fit statistics",
-  "ja": "当てはめの統計量"
+  "ja": "\u5f53\u3066\u306f\u3081\u306e\u7d71\u8a08\u91cf"
  },
  {
   "s": "labels",
   "k": "QMdf",
   "en": "df of QM",
-  "ja": "QM の自由度"
+  "ja": "QM \u306e\u81ea\u7531\u5ea6"
  },
  {
   "s": "labels",
   "k": "dev",
   "en": "deviance",
-  "ja": "逸脱度"
+  "ja": "\u9038\u8131\u5ea6"
  },
  {
   "s": "labels",
   "k": "diff",
   "en": "difference",
-  "ja": "差"
+  "ja": "\u5dee"
  },
  {
   "s": "labels",
   "k": "competingRisks",
   "en": "competing risks",
-  "ja": "競合リスク"
+  "ja": "\u7af6\u5408\u30ea\u30b9\u30af"
  },
  {
   "s": "labels",
   "k": "surv",
   "en": "survival",
-  "ja": "生存確率"
+  "ja": "\u751f\u5b58\u78ba\u7387"
  },
  {
   "s": "labels",
   "k": "rsq",
   "en": "R-squared",
-  "ja": "決定係数"
+  "ja": "\u6c7a\u5b9a\u4fc2\u6570"
  },
  {
   "s": "labels",
   "k": "maxrsq",
   "en": "maximum R-squared",
-  "ja": "決定係数の最大値"
+  "ja": "\u6c7a\u5b9a\u4fc2\u6570\u306e\u6700\u5927\u5024"
  },
  {
   "s": "labels",
   "k": "studlab",
   "en": "studies",
-  "ja": "研究"
+  "ja": "\u7814\u7a76"
  },
  {
   "s": "labels",
   "k": "min",
   "en": "minimum",
-  "ja": "最小値"
+  "ja": "\u6700\u5c0f\u5024"
  },
  {
   "s": "labels",
   "k": "max",
   "en": "maximum",
-  "ja": "最大値"
+  "ja": "\u6700\u5927\u5024"
  },
  {
   "s": "labels",
   "k": "residDf",
   "en": "residual df",
-  "ja": "残差の自由度"
+  "ja": "\u6b8b\u5dee\u306e\u81ea\u7531\u5ea6"
  },
  {
   "s": "labels",
   "k": "sumOfSq",
   "en": "sum of squares",
-  "ja": "平方和"
+  "ja": "\u5e73\u65b9\u548c"
  },
  {
   "s": "labels",
   "k": "nUsed",
   "en": "observations used",
-  "ja": "使った観測数"
+  "ja": "\u4f7f\u3063\u305f\u89b3\u6e2c\u6570"
  },
  {
   "s": "labels",
   "k": "fValue",
   "en": "F value",
-  "ja": "F 値"
+  "ja": "F \u5024"
  },
  {
   "s": "labels",
   "k": "anova",
   "en": "analysis of variance",
-  "ja": "分散分析"
+  "ja": "\u5206\u6563\u5206\u6790"
  },
  {
   "s": "labels",
   "k": "pseudoRSquared",
   "en": "pseudo R-squared",
-  "ja": "疑似決定係数"
+  "ja": "\u7591\u4f3c\u6c7a\u5b9a\u4fc2\u6570"
  },
  {
   "s": "labels",
   "k": "diffs",
   "en": "differences",
-  "ja": "差"
+  "ja": "\u5dee"
  },
  {
   "s": "labels",
   "k": "meanDiff",
   "en": "mean difference",
-  "ja": "平均の差"
+  "ja": "\u5e73\u5747\u306e\u5dee"
  },
  {
   "s": "labels",
   "k": "totss",
   "en": "total sum of squares",
-  "ja": "全平方和"
+  "ja": "\u5168\u5e73\u65b9\u548c"
  },
  {
   "s": "labels",
   "k": "withinss",
   "en": "within sum of squares",
-  "ja": "群内平方和"
+  "ja": "\u7fa4\u5185\u5e73\u65b9\u548c"
  },
  {
   "s": "labels",
   "k": "totWithinss",
   "en": "total within sum of squares",
-  "ja": "群内平方和の合計"
+  "ja": "\u7fa4\u5185\u5e73\u65b9\u548c\u306e\u5408\u8a08"
  },
  {
   "s": "labels",
   "k": "betweenss",
   "en": "between sum of squares",
-  "ja": "群間平方和"
+  "ja": "\u7fa4\u9593\u5e73\u65b9\u548c"
  },
  {
   "s": "labels",
   "k": "lrPos",
   "en": "positive likelihood ratio",
-  "ja": "陽性尤度比"
+  "ja": "\u967d\u6027\u5c24\u5ea6\u6bd4"
  },
  {
   "s": "labels",
   "k": "lrNeg",
   "en": "negative likelihood ratio",
-  "ja": "陰性尤度比"
+  "ja": "\u9670\u6027\u5c24\u5ea6\u6bd4"
  },
  {
   "s": "labels",
   "k": "cov",
   "en": "covariance",
-  "ja": "共分散"
+  "ja": "\u5171\u5206\u6563"
  },
  {
   "s": "labels",
   "k": "crit",
   "en": "critical value",
-  "ja": "臨界値"
+  "ja": "\u81e8\u754c\u5024"
  },
  {
   "s": "labels",
   "k": "nullDev",
   "en": "null deviance",
-  "ja": "帰無逸脱度"
+  "ja": "\u5e30\u7121\u9038\u8131\u5ea6"
  },
  {
   "s": "labels",
   "k": "pAdjustMethod",
   "en": "p-value adjustment",
-  "ja": "p 値の調整法"
+  "ja": "p \u5024\u306e\u8abf\u6574\u6cd5"
  },
  {
   "s": "labels",
   "k": "pAdjusted",
   "en": "adjusted p-value",
-  "ja": "調整済み p 値"
+  "ja": "\u8abf\u6574\u6e08\u307f p \u5024"
  },
  {
   "s": "labels",
   "k": "pAdj",
   "en": "adjusted p-value",
-  "ja": "調整済み p 値"
+  "ja": "\u8abf\u6574\u6e08\u307f p \u5024"
  },
  {
   "s": "labels",
   "k": "p adj",
   "en": "adjusted p-value",
-  "ja": "調整済み p 値"
+  "ja": "\u8abf\u6574\u6e08\u307f p \u5024"
  },
  {
   "s": "labels",
   "k": "pearsonResiduals",
   "en": "Pearson residuals",
-  "ja": "Pearson 残差"
+  "ja": "Pearson \u6b8b\u5dee"
  },
  {
   "s": "labels",
   "k": "priorWeights",
   "en": "prior weights",
-  "ja": "事前の重み"
+  "ja": "\u4e8b\u524d\u306e\u91cd\u307f"
  },
  {
   "s": "labels",
   "k": "fixef",
   "en": "fixed effects",
-  "ja": "固定効果"
+  "ja": "\u56fa\u5b9a\u52b9\u679c"
  },
  {
   "s": "labels",
   "k": "fixefNames",
   "en": "fixed effects",
-  "ja": "固定効果"
+  "ja": "\u56fa\u5b9a\u52b9\u679c"
  },
  {
   "s": "labels",
   "k": "df1",
   "en": "numerator df",
-  "ja": "分子の自由度"
+  "ja": "\u5206\u5b50\u306e\u81ea\u7531\u5ea6"
  },
  {
   "s": "labels",
   "k": "df2",
   "en": "denominator df",
-  "ja": "分母の自由度"
+  "ja": "\u5206\u6bcd\u306e\u81ea\u7531\u5ea6"
  },
  {
   "s": "labels",
   "k": "denDF",
   "en": "denominator df",
-  "ja": "分母の自由度"
+  "ja": "\u5206\u6bcd\u306e\u81ea\u7531\u5ea6"
  },
  {
   "s": "labels",
   "k": "numDF",
   "en": "numerator df",
-  "ja": "分子の自由度"
+  "ja": "\u5206\u5b50\u306e\u81ea\u7531\u5ea6"
  },
  {
   "s": "labels",
   "k": "lrt",
   "en": "likelihood ratio test",
-  "ja": "尤度比検定"
+  "ja": "\u5c24\u5ea6\u6bd4\u691c\u5b9a"
  },
  {
   "s": "labels",
   "k": "param",
   "en": "parameter",
-  "ja": "パラメータ"
+  "ja": "\u30d1\u30e9\u30e1\u30fc\u30bf"
  },
  {
   "s": "labels",
   "k": "paramNames",
   "en": "parameter names",
-  "ja": "パラメータの名前"
+  "ja": "\u30d1\u30e9\u30e1\u30fc\u30bf\u306e\u540d\u524d"
  },
  {
   "s": "labels",
   "k": "w.common",
   "en": "weights (common)",
-  "ja": "重み (共通効果)"
+  "ja": "\u91cd\u307f (\u5171\u901a\u52b9\u679c)"
  },
  {
   "s": "labels",
   "k": "w.random",
   "en": "weights (random)",
-  "ja": "重み (変量効果)"
+  "ja": "\u91cd\u307f (\u5909\u91cf\u52b9\u679c)"
  },
  {
   "s": "labels",
   "k": "exactFit",
   "en": "exact fit",
-  "ja": "完全な当てはめ"
+  "ja": "\u5b8c\u5168\u306a\u5f53\u3066\u306f\u3081"
  },
  {
   "s": "labels",
   "k": "nStart",
   "en": "n at start",
-  "ja": "開始時の n"
+  "ja": "\u958b\u59cb\u6642\u306e n"
  },
  {
   "s": "labels",
   "k": "nMax",
   "en": "maximum n",
-  "ja": "n の最大値"
+  "ja": "n \u306e\u6700\u5927\u5024"
  },
  {
   "s": "labels",
   "k": "cumhaz",
   "en": "cumulative hazard",
-  "ja": "累積ハザード"
+  "ja": "\u7d2f\u7a4d\u30cf\u30b6\u30fc\u30c9"
  },
  {
   "s": "labels",
   "k": "cumulativeIncidence",
   "en": "cumulative incidence",
-  "ja": "累積発生率"
+  "ja": "\u7d2f\u7a4d\u767a\u751f\u7387"
  },
  {
   "s": "labels",
   "k": "survProb",
   "en": "survival probability",
-  "ja": "生存確率"
+  "ja": "\u751f\u5b58\u78ba\u7387"
  },
  {
   "s": "labels",
@@ -1371,91 +1371,91 @@
   "s": "labels",
   "k": "REMLcrit",
   "en": "REML criterion",
-  "ja": "REML 基準"
+  "ja": "REML \u57fa\u6e96"
  },
  {
   "s": "labels",
   "k": "vcov",
   "en": "covariance matrix",
-  "ja": "共分散行列"
+  "ja": "\u5171\u5206\u6563\u884c\u5217"
  },
  {
   "s": "labels",
   "k": "vcovFrom",
   "en": "covariance from",
-  "ja": "共分散の出所"
+  "ja": "\u5171\u5206\u6563\u306e\u51fa\u6240"
  },
  {
   "s": "labels",
   "k": "seRmean",
   "en": "SE of restricted mean",
-  "ja": "制限付き平均の標準誤差"
+  "ja": "\u5236\u9650\u4ed8\u304d\u5e73\u5747\u306e\u6a19\u6e96\u8aa4\u5dee"
  },
  {
   "s": "labels",
   "k": "rmean",
   "en": "restricted mean",
-  "ja": "制限付き平均"
+  "ja": "\u5236\u9650\u4ed8\u304d\u5e73\u5747"
  },
  {
   "s": "labels",
   "k": "medianRows",
   "en": "strata",
-  "ja": "層"
+  "ja": "\u5c64"
  },
  {
   "s": "labels",
   "k": "logse",
   "en": "log SE",
-  "ja": "対数の標準誤差"
+  "ja": "\u5bfe\u6570\u306e\u6a19\u6e96\u8aa4\u5dee"
  },
  {
   "s": "labels",
   "k": "stdChaz",
   "en": "SE of cumulative hazard",
-  "ja": "累積ハザードの標準誤差"
+  "ja": "\u7d2f\u7a4d\u30cf\u30b6\u30fc\u30c9\u306e\u6a19\u6e96\u8aa4\u5dee"
  },
  {
   "s": "labels",
   "k": "usedRobust",
   "en": "robust variance",
-  "ja": "頑健な分散"
+  "ja": "\u9811\u5065\u306a\u5206\u6563"
  },
  {
   "s": "labels",
   "k": "tau2Null",
-  "en": "tau² of the null model",
-  "ja": "帰無モデルの tau²"
+  "en": "tau\u00b2 of the null model",
+  "ja": "\u5e30\u7121\u30e2\u30c7\u30eb\u306e tau\u00b2"
  },
  {
   "s": "labels",
   "k": "method.tau",
-  "en": "tau² estimator",
-  "ja": "tau² の推定法"
+  "en": "tau\u00b2 estimator",
+  "ja": "tau\u00b2 \u306e\u63a8\u5b9a\u6cd5"
  },
  {
   "s": "labels",
   "k": "methodTau",
-  "en": "tau² estimator",
-  "ja": "tau² の推定法"
+  "en": "tau\u00b2 estimator",
+  "ja": "tau\u00b2 \u306e\u63a8\u5b9a\u6cd5"
  },
  {
   "s": "labels",
   "k": "methodRandomCi",
   "en": "CI of the random effects",
-  "ja": "変量効果の信頼区間"
+  "ja": "\u5909\u91cf\u52b9\u679c\u306e\u4fe1\u983c\u533a\u9593"
  },
  {
   "s": "labels",
   "k": "methodTauCi",
-  "en": "CI of tau²",
-  "ja": "tau² の信頼区間"
+  "en": "CI of tau\u00b2",
+  "ja": "tau\u00b2 \u306e\u4fe1\u983c\u533a\u9593"
  },
  {
   "s": "labels",
   "k": "sm",
   "en": "summary measure",
-  "ja": "要約指標"
+  "ja": "\u8981\u7d04\u6307\u6a19"
  },
  {
   "s": "labels",
@@ -1467,37 +1467,37 @@
   "s": "labels",
   "k": "SE",
   "en": "SE",
-  "ja": "標準誤差"
+  "ja": "\u6a19\u6e96\u8aa4\u5dee"
  },
  {
   "s": "labels",
   "k": "lower.CL",
   "en": "lower CL",
-  "ja": "下側信頼限界"
+  "ja": "\u4e0b\u5074\u4fe1\u983c\u9650\u754c"
  },
  {
   "s": "labels",
   "k": "upper.CL",
   "en": "upper CL",
-  "ja": "上側信頼限界"
+  "ja": "\u4e0a\u5074\u4fe1\u983c\u9650\u754c"
  },
  {
   "s": "labels",
   "k": "t.ratio",
   "en": "t ratio",
-  "ja": "t 比"
+  "ja": "t \u6bd4"
  },
  {
   "s": "labels",
   "k": "z.ratio",
   "en": "z ratio",
-  "ja": "z 比"
+  "ja": "z \u6bd4"
  },
  {
   "s": "labels",
   "k": "p.value",
   "en": "p-value",
-  "ja": "p 値"
+  "ja": "p \u5024"
  },
  {
   "s": "labels",
@@ -1527,31 +1527,31 @@
   "s": "labels",
   "k": "Observed",
   "en": "observed",
-  "ja": "観測"
+  "ja": "\u89b3\u6e2c"
  },
  {
   "s": "labels",
   "k": "Expected",
   "en": "expected",
-  "ja": "期待"
+  "ja": "\u671f\u5f85"
  },
  {
   "s": "labels",
   "k": "corr",
   "en": "correlation",
-  "ja": "相関"
+  "ja": "\u76f8\u95a2"
  },
  {
   "s": "labels",
   "k": "n.max",
   "en": "n max",
-  "ja": "n の最大値"
+  "ja": "n \u306e\u6700\u5927\u5024"
  },
  {
   "s": "labels",
   "k": "n.start",
   "en": "n start",
-  "ja": "開始時の n"
+  "ja": "\u958b\u59cb\u6642\u306e n"
  },
  {
   "s": "labels",
@@ -1563,7 +1563,7 @@
   "s": "labels",
   "k": "tval",
   "en": "t value",
-  "ja": "t 値"
+  "ja": "t \u5024"
  },
  {
   "s": "labels",
@@ -1580,8 +1580,8 @@
  {
   "s": "labels",
   "k": "se.tau2",
-  "en": "SE of tau²",
-  "ja": "tau² の標準誤差"
+  "en": "SE of tau\u00b2",
+  "ja": "tau\u00b2 \u306e\u6a19\u6e96\u8aa4\u5dee"
  },
  {
   "s": "labels",
@@ -1599,13 +1599,13 @@
   "s": "labels",
   "k": "conf.int",
   "en": "confidence interval",
-  "ja": "信頼区間"
+  "ja": "\u4fe1\u983c\u533a\u9593"
  },
  {
   "s": "labels",
   "k": "statistic.common",
   "en": "statistic",
-  "ja": "統計量"
+  "ja": "\u7d71\u8a08\u91cf"
  },
  {
   "s": "labels",
@@ -1617,631 +1617,631 @@
   "s": "labels",
   "k": "names",
   "en": "names",
-  "ja": "名前"
+  "ja": "\u540d\u524d"
  },
  {
   "s": "labels",
   "k": "columns",
   "en": "columns",
-  "ja": "列"
+  "ja": "\u5217"
  },
  {
   "s": "labels",
   "k": "model",
   "en": "model",
-  "ja": "モデル"
+  "ja": "\u30e2\u30c7\u30eb"
  },
  {
   "s": "labels",
   "k": "table",
   "en": "table",
-  "ja": "表"
+  "ja": "\u8868"
  },
  {
   "s": "labels",
   "k": "fit",
   "en": "fit",
-  "ja": "当てはめ"
+  "ja": "\u5f53\u3066\u306f\u3081"
  },
  {
   "s": "labels",
   "k": "data",
   "en": "data",
-  "ja": "データ"
+  "ja": "\u30c7\u30fc\u30bf"
  },
  {
   "s": "labels",
   "k": "test",
   "en": "test",
-  "ja": "検定"
+  "ja": "\u691c\u5b9a"
  },
  {
   "s": "labels",
   "k": "variables",
   "en": "variables",
-  "ja": "変数"
+  "ja": "\u5909\u6570"
  },
  {
   "s": "labels",
   "k": "name",
   "en": "name",
-  "ja": "名前"
+  "ja": "\u540d\u524d"
  },
  {
   "s": "labels",
   "k": "times",
   "en": "times",
-  "ja": "時点"
+  "ja": "\u6642\u70b9"
  },
  {
   "s": "labels",
   "k": "time",
   "en": "time",
-  "ja": "時間"
+  "ja": "\u6642\u9593"
  },
  {
   "s": "labels",
   "k": "note",
   "en": "note",
-  "ja": "注"
+  "ja": "\u6ce8"
  },
  {
   "s": "labels",
   "k": "order",
   "en": "order",
-  "ja": "次数"
+  "ja": "\u6b21\u6570"
  },
  {
   "s": "labels",
   "k": "convergence",
   "en": "convergence",
-  "ja": "収束"
+  "ja": "\u53ce\u675f"
  },
  {
   "s": "labels",
   "k": "kind",
   "en": "kind",
-  "ja": "種類"
+  "ja": "\u7a2e\u985e"
  },
  {
   "s": "labels",
   "k": "code",
   "en": "code",
-  "ja": "コード"
+  "ja": "\u30b3\u30fc\u30c9"
  },
  {
   "s": "labels",
   "k": "offset",
   "en": "offset",
-  "ja": "オフセット"
+  "ja": "\u30aa\u30d5\u30bb\u30c3\u30c8"
  },
  {
   "s": "labels",
   "k": "message",
   "en": "message",
-  "ja": "メッセージ"
+  "ja": "\u30e1\u30c3\u30bb\u30fc\u30b8"
  },
  {
   "s": "labels",
   "k": "messages",
   "en": "messages",
-  "ja": "メッセージ"
+  "ja": "\u30e1\u30c3\u30bb\u30fc\u30b8"
  },
  {
   "s": "labels",
   "k": "notes",
   "en": "notes",
-  "ja": "注"
+  "ja": "\u6ce8"
  },
  {
   "s": "labels",
   "k": "warnings",
   "en": "warnings",
-  "ja": "警告"
+  "ja": "\u8b66\u544a"
  },
  {
   "s": "labels",
   "k": "factors",
   "en": "factors",
-  "ja": "因子"
+  "ja": "\u56e0\u5b50"
  },
  {
   "s": "labels",
   "k": "trace",
   "en": "trace",
-  "ja": "トレース"
+  "ja": "\u30c8\u30ec\u30fc\u30b9"
  },
  {
   "s": "labels",
   "k": "size",
   "en": "size",
-  "ja": "サイズ"
+  "ja": "\u30b5\u30a4\u30ba"
  },
  {
   "s": "labels",
   "k": "strata",
   "en": "strata",
-  "ja": "層"
+  "ja": "\u5c64"
  },
  {
   "s": "labels",
   "k": "seasonal",
   "en": "seasonal",
-  "ja": "季節"
+  "ja": "\u5b63\u7bc0"
  },
  {
   "s": "labels",
   "k": "bounds",
   "en": "bounds",
-  "ja": "範囲"
+  "ja": "\u7bc4\u56f2"
  },
  {
   "s": "labels",
   "k": "score",
   "en": "score",
-  "ja": "スコア"
+  "ja": "\u30b9\u30b3\u30a2"
  },
  {
   "s": "labels",
   "k": "points",
   "en": "points",
-  "ja": "点"
+  "ja": "\u70b9"
  },
  {
   "s": "labels",
   "k": "random",
   "en": "random",
-  "ja": "変量効果"
+  "ja": "\u5909\u91cf\u52b9\u679c"
  },
  {
   "s": "labels",
   "k": "common",
   "en": "common",
-  "ja": "共通効果"
+  "ja": "\u5171\u901a\u52b9\u679c"
  },
  {
   "s": "labels",
   "k": "measure",
   "en": "measure",
-  "ja": "指標"
+  "ja": "\u6307\u6a19"
  },
  {
   "s": "labels",
   "k": "limits",
   "en": "limits",
-  "ja": "限界"
+  "ja": "\u9650\u754c"
  },
  {
   "s": "labels",
   "k": "threshold",
   "en": "threshold",
-  "ja": "閾値"
+  "ja": "\u95be\u5024"
  },
  {
   "s": "labels",
   "k": "hypothesis",
   "en": "hypothesis",
-  "ja": "仮説"
+  "ja": "\u4eee\u8aac"
  },
  {
   "s": "labels",
   "k": "statistics",
   "en": "statistics",
-  "ja": "統計量"
+  "ja": "\u7d71\u8a08\u91cf"
  },
  {
   "s": "labels",
   "k": "gradient",
   "en": "gradient",
-  "ja": "勾配"
+  "ja": "\u52fe\u914d"
  },
  {
   "s": "labels",
   "k": "trend",
   "en": "trend",
-  "ja": "傾向"
+  "ja": "\u50be\u5411"
  },
  {
   "s": "labels",
   "k": "stress",
   "en": "stress",
-  "ja": "ストレス"
+  "ja": "\u30b9\u30c8\u30ec\u30b9"
  },
  {
   "s": "labels",
   "k": "band",
   "en": "band",
-  "ja": "帯"
+  "ja": "\u5e2f"
  },
  {
   "s": "labels",
   "k": "control",
   "en": "control",
-  "ja": "制御"
+  "ja": "\u5236\u5fa1"
  },
  {
   "s": "labels",
   "k": "index",
   "en": "index",
-  "ja": "指数"
+  "ja": "\u6307\u6570"
  },
  {
   "s": "labels",
   "k": "term",
   "en": "term",
-  "ja": "項"
+  "ja": "\u9805"
  },
  {
   "s": "labels",
   "k": "cause",
   "en": "cause",
-  "ja": "原因"
+  "ja": "\u539f\u56e0"
  },
  {
   "s": "labels",
   "k": "kernel",
   "en": "kernel",
-  "ja": "カーネル"
+  "ja": "\u30ab\u30fc\u30cd\u30eb"
  },
  {
   "s": "labels",
   "k": "hat",
   "en": "hat",
-  "ja": "てこ比"
+  "ja": "\u3066\u3053\u6bd4"
  },
  {
   "s": "labels",
   "k": "slope",
   "en": "slope",
-  "ja": "傾き"
+  "ja": "\u50be\u304d"
  },
  {
   "s": "labels",
   "k": "objective",
   "en": "objective",
-  "ja": "目的関数"
+  "ja": "\u76ee\u7684\u95a2\u6570"
  },
  {
   "s": "labels",
   "k": "curves",
   "en": "curves",
-  "ja": "曲線"
+  "ja": "\u66f2\u7dda"
  },
  {
   "s": "labels",
   "k": "loadings",
   "en": "loadings",
-  "ja": "負荷量"
+  "ja": "\u8ca0\u8377\u91cf"
  },
  {
   "s": "labels",
   "k": "status",
   "en": "status",
-  "ja": "状態"
+  "ja": "\u72b6\u614b"
  },
  {
   "s": "labels",
   "k": "specificity",
   "en": "specificity",
-  "ja": "特異度"
+  "ja": "\u7279\u7570\u5ea6"
  },
  {
   "s": "labels",
   "k": "sensitivity",
   "en": "sensitivity",
-  "ja": "感度"
+  "ja": "\u611f\u5ea6"
  },
  {
   "s": "labels",
   "k": "direction",
   "en": "direction",
-  "ja": "向き"
+  "ja": "\u5411\u304d"
  },
  {
   "s": "labels",
   "k": "range",
   "en": "range",
-  "ja": "範囲"
+  "ja": "\u7bc4\u56f2"
  },
  {
   "s": "labels",
   "k": "assign",
   "en": "assign",
-  "ja": "割り当て"
+  "ja": "\u5272\u308a\u5f53\u3066"
  },
  {
   "s": "labels",
   "k": "mask",
   "en": "mask",
-  "ja": "マスク"
+  "ja": "\u30de\u30b9\u30af"
  },
  {
   "s": "labels",
   "k": "drift",
   "en": "drift",
-  "ja": "ドリフト"
+  "ja": "\u30c9\u30ea\u30d5\u30c8"
  },
  {
   "s": "labels",
   "k": "knots",
   "en": "knots",
-  "ja": "節点"
+  "ja": "\u7bc0\u70b9"
  },
  {
   "s": "labels",
   "k": "precision",
   "en": "precision",
-  "ja": "精度"
+  "ja": "\u7cbe\u5ea6"
  },
  {
   "s": "labels",
   "k": "margin",
   "en": "margin",
-  "ja": "周辺"
+  "ja": "\u5468\u8fba"
  },
  {
   "s": "labels",
   "k": "cluster",
   "en": "cluster",
-  "ja": "クラスター"
+  "ja": "\u30af\u30e9\u30b9\u30bf\u30fc"
  },
  {
   "s": "labels",
   "k": "heading",
   "en": "heading",
-  "ja": "見出し"
+  "ja": "\u898b\u51fa\u3057"
  },
  {
   "s": "labels",
   "k": "sizes",
   "en": "sizes",
-  "ja": "サイズ"
+  "ja": "\u30b5\u30a4\u30ba"
  },
  {
   "s": "labels",
   "k": "start",
   "en": "start",
-  "ja": "開始値"
+  "ja": "\u958b\u59cb\u5024"
  },
  {
   "s": "labels",
   "k": "tables",
   "en": "tables",
-  "ja": "表"
+  "ja": "\u8868"
  },
  {
   "s": "labels",
   "k": "adjusted",
   "en": "adjusted",
-  "ja": "調整済み"
+  "ja": "\u8abf\u6574\u6e08\u307f"
  },
  {
   "s": "labels",
   "k": "inference",
   "en": "inference",
-  "ja": "推測"
+  "ja": "\u63a8\u6e2c"
  },
  {
   "s": "labels",
   "k": "lag",
   "en": "lag",
-  "ja": "ラグ"
+  "ja": "\u30e9\u30b0"
  },
  {
   "s": "labels",
   "k": "label",
   "en": "label",
-  "ja": "ラベル"
+  "ja": "\u30e9\u30d9\u30eb"
  },
  {
   "s": "labels",
   "k": "observations",
   "en": "observations",
-  "ja": "観測数"
+  "ja": "\u89b3\u6e2c\u6570"
  },
  {
   "s": "labels",
   "k": "within",
   "en": "within",
-  "ja": "群内"
+  "ja": "\u7fa4\u5185"
  },
  {
   "s": "labels",
   "k": "component",
   "en": "component",
-  "ja": "成分"
+  "ja": "\u6210\u5206"
  },
  {
   "s": "labels",
   "k": "stratum",
   "en": "stratum",
-  "ja": "層"
+  "ja": "\u5c64"
  },
  {
   "s": "labels",
   "k": "side",
   "en": "side",
-  "ja": "側"
+  "ja": "\u5074"
  },
  {
   "s": "labels",
   "k": "phase",
   "en": "phase",
-  "ja": "段階"
+  "ja": "\u6bb5\u968e"
  },
  {
   "s": "labels",
   "k": "proportion",
   "en": "proportion",
-  "ja": "割合"
+  "ja": "\u5272\u5408"
  },
  {
   "s": "labels",
   "k": "difference",
   "en": "difference",
-  "ja": "差"
+  "ja": "\u5dee"
  },
  {
   "s": "labels",
   "k": "length",
   "en": "length",
-  "ja": "長さ"
+  "ja": "\u9577\u3055"
  },
  {
   "s": "labels",
   "k": "criterion",
   "en": "criterion",
-  "ja": "基準"
+  "ja": "\u57fa\u6e96"
  },
  {
   "s": "labels",
   "k": "series",
   "en": "series",
-  "ja": "系列"
+  "ja": "\u7cfb\u5217"
  },
  {
   "s": "labels",
   "k": "period",
   "en": "period",
-  "ja": "周期"
+  "ja": "\u5468\u671f"
  },
  {
   "s": "labels",
   "k": "bias",
   "en": "bias",
-  "ja": "偏り"
+  "ja": "\u504f\u308a"
  },
  {
   "s": "labels",
   "k": "result",
   "en": "result",
-  "ja": "結果"
+  "ja": "\u7d50\u679c"
  },
  {
   "s": "labels",
   "k": "subjects",
   "en": "subjects",
-  "ja": "対象者"
+  "ja": "\u5bfe\u8c61\u8005"
  },
  {
   "s": "labels",
   "k": "degree",
   "en": "degree",
-  "ja": "次数"
+  "ja": "\u6b21\u6570"
  },
  {
   "s": "labels",
   "k": "centers",
   "en": "centers",
-  "ja": "中心"
+  "ja": "\u4e2d\u5fc3"
  },
  {
   "s": "labels",
   "k": "accuracy",
   "en": "accuracy",
-  "ja": "正解率"
+  "ja": "\u6b63\u89e3\u7387"
  },
  {
   "s": "labels",
   "k": "scores",
   "en": "scores",
-  "ja": "得点"
+  "ja": "\u5f97\u70b9"
  },
  {
   "s": "labels",
   "k": "error",
   "en": "error",
-  "ja": "誤差"
+  "ja": "\u8aa4\u5dee"
  },
  {
   "s": "labels",
   "k": "boundary",
   "en": "boundary",
-  "ja": "境界"
+  "ja": "\u5883\u754c"
  },
  {
   "s": "labels",
   "k": "singular",
   "en": "singular",
-  "ja": "特異"
+  "ja": "\u7279\u7570"
  },
  {
   "s": "labels",
   "k": "dispersion",
   "en": "dispersion",
-  "ja": "分散パラメータ"
+  "ja": "\u5206\u6563\u30d1\u30e9\u30e1\u30fc\u30bf"
  },
  {
   "s": "labels",
   "k": "iteration",
   "en": "iteration",
-  "ja": "反復"
+  "ja": "\u53cd\u5fa9"
  },
  {
   "s": "labels",
   "k": "exact",
   "en": "exact",
-  "ja": "正確"
+  "ja": "\u6b63\u78ba"
  },
  {
   "s": "labels",
   "k": "deviation",
   "en": "deviation",
-  "ja": "偏差"
+  "ja": "\u504f\u5dee"
  },
  {
   "s": "labels",
   "k": "estimand",
   "en": "estimand",
-  "ja": "推定対象"
+  "ja": "\u63a8\u5b9a\u5bfe\u8c61"
  },
  {
   "s": "labels",
   "k": "total",
   "en": "total",
-  "ja": "合計"
+  "ja": "\u5408\u8a08"
  },
  {
   "s": "labels",
   "k": "remainder",
   "en": "remainder",
-  "ja": "残り"
+  "ja": "\u6b8b\u308a"
  },
  {
   "s": "labels",
   "k": "cases",
   "en": "cases",
-  "ja": "症例"
+  "ja": "\u75c7\u4f8b"
  },
  {
   "s": "labels",
   "k": "algorithm",
   "en": "algorithm",
-  "ja": "アルゴリズム"
+  "ja": "\u30a2\u30eb\u30b4\u30ea\u30ba\u30e0"
  },
  {
   "s": "labels",
   "k": "events",
   "en": "events",
-  "ja": "事象数"
+  "ja": "\u4e8b\u8c61\u6570"
  },
  {
   "s": "labels",
   "k": "records",
   "en": "records",
-  "ja": "記録数"
+  "ja": "\u8a18\u9332\u6570"
  },
  {
   "s": "labels",
   "k": "left",
   "en": "left",
-  "ja": "左"
+  "ja": "\u5de6"
  },
  {
   "s": "labels",
   "k": "right",
   "en": "right",
-  "ja": "右"
+  "ja": "\u53f3"
  },
  {
   "s": "labels",
@@ -2253,19 +2253,19 @@
   "s": "labels",
   "k": "contrast",
   "en": "contrast",
-  "ja": "対比"
+  "ja": "\u5bfe\u6bd4"
  },
  {
   "s": "labels",
   "k": "prediction",
   "en": "prediction",
-  "ja": "予測"
+  "ja": "\u4e88\u6e2c"
  },
  {
   "s": "labels",
   "k": "delta",
   "en": "delta",
-  "ja": "差"
+  "ja": "\u5dee"
  },
  {
   "s": "messages",
@@ -2277,1147 +2277,1135 @@
   "s": "messages",
   "k": "alternative.two.sided",
   "en": "alternative hypothesis: true {name} is not equal to {value}",
-  "ja": "対立仮説: 真の{name}は {value} と等しくない"
+  "ja": "\u5bfe\u7acb\u4eee\u8aac: \u771f\u306e{name}\u306f {value} \u3068\u7b49\u3057\u304f\u306a\u3044"
  },
  {
   "s": "messages",
   "k": "alternative.less",
   "en": "alternative hypothesis: true {name} is less than {value}",
-  "ja": "対立仮説: 真の{name}は {value} より小さい"
+  "ja": "\u5bfe\u7acb\u4eee\u8aac: \u771f\u306e{name}\u306f {value} \u3088\u308a\u5c0f\u3055\u3044"
  },
  {
   "s": "messages",
   "k": "alternative.greater",
   "en": "alternative hypothesis: true {name} is greater than {value}",
-  "ja": "対立仮説: 真の{name}は {value} より大きい"
+  "ja": "\u5bfe\u7acb\u4eee\u8aac: \u771f\u306e{name}\u306f {value} \u3088\u308a\u5927\u304d\u3044"
  },
  {
   "s": "messages",
   "k": "alternative.two.sided.plain",
   "en": "alternative hypothesis: two-sided",
-  "ja": "対立仮説: 両側"
+  "ja": "\u5bfe\u7acb\u4eee\u8aac: \u4e21\u5074"
  },
  {
   "s": "messages",
   "k": "alternative.less.plain",
   "en": "alternative hypothesis: less",
-  "ja": "対立仮説: 片側 (小さい)"
+  "ja": "\u5bfe\u7acb\u4eee\u8aac: \u7247\u5074 (\u5c0f\u3055\u3044)"
  },
  {
   "s": "messages",
   "k": "alternative.greater.plain",
   "en": "alternative hypothesis: greater",
-  "ja": "対立仮説: 片側 (大きい)"
+  "ja": "\u5bfe\u7acb\u4eee\u8aac: \u7247\u5074 (\u5927\u304d\u3044)"
  },
  {
   "s": "messages",
   "k": "confInt",
   "en": "{level} percent confidence interval:",
-  "ja": "{level} パーセント信頼区間:"
+  "ja": "{level} \u30d1\u30fc\u30bb\u30f3\u30c8\u4fe1\u983c\u533a\u9593:"
  },
  {
   "s": "messages",
   "k": "estimates",
   "en": "sample estimates:",
-  "ja": "推定値:"
+  "ja": "\u63a8\u5b9a\u5024:"
  },
  {
   "s": "messages",
   "k": "coefficients",
   "en": "Coefficients:",
-  "ja": "係数:"
+  "ja": "\u4fc2\u6570:"
  },
  {
   "s": "messages",
   "k": "fStatistic",
   "en": "F statistic: {value} on {numdf} and {dendf} df, p-value: {p}",
-  "ja": "F 統計量: {value} (自由度 {numdf} と {dendf})、p 値: {p}"
+  "ja": "F \u7d71\u8a08\u91cf: {value} (\u81ea\u7531\u5ea6 {numdf} \u3068 {dendf})\u3001p \u5024: {p}"
  },
  {
   "s": "messages",
   "k": "formula",
   "en": "Formula: {formula}",
-  "ja": "式: {formula}"
+  "ja": "\u5f0f: {formula}"
  },
  {
   "s": "messages",
   "k": "familyLink",
   "en": "Family: {family} (link: {link})",
-  "ja": "分布族: {family} (リンク関数: {link})"
+  "ja": "\u5206\u5e03\u65cf: {family} (\u30ea\u30f3\u30af\u95a2\u6570: {link})"
  },
  {
   "s": "messages",
   "k": "warnings",
   "en": "Warnings:",
-  "ja": "警告:"
- },
- {
-  "s": "messages",
-  "k": "notShown",
-  "en": "Not shown: {names} (format(x, { full: true }) shows them)",
-  "ja": "表示していないもの: {names} (format(x, { full: true }) で表示)"
+  "ja": "\u8b66\u544a:"
  },
  {
   "s": "messages",
   "k": "values",
   "en": "{n} values",
-  "ja": "{n} 個の値"
+  "ja": "{n} \u500b\u306e\u5024"
  },
  {
   "s": "messages",
   "k": "yes",
   "en": "yes",
-  "ja": "はい"
+  "ja": "\u306f\u3044"
  },
  {
   "s": "messages",
   "k": "no",
   "en": "no",
-  "ja": "いいえ"
+  "ja": "\u3044\u3044\u3048"
  },
  {
   "s": "messages",
   "k": "explanations",
   "en": "Explanations:",
-  "ja": "説明:"
+  "ja": "\u8aac\u660e:"
  },
  {
   "s": "messages",
   "k": "remlCriterion",
   "en": "REML criterion at convergence: {value}",
-  "ja": "収束時の REML 基準: {value}"
+  "ja": "\u53ce\u675f\u6642\u306e REML \u57fa\u6e96: {value}"
  },
  {
   "s": "messages",
   "k": "randomEffects",
   "en": "Random effects:",
-  "ja": "変量効果:"
+  "ja": "\u5909\u91cf\u52b9\u679c:"
  },
  {
   "s": "messages",
   "k": "fixedEffects",
   "en": "Fixed effects:",
-  "ja": "固定効果:"
+  "ja": "\u56fa\u5b9a\u52b9\u679c:"
  },
  {
   "s": "messages",
   "k": "likelihoodRatio",
   "en": "Likelihood ratio test = {value} on {df} df, p = {p}",
-  "ja": "尤度比検定 = {value} (自由度 {df})、p = {p}"
+  "ja": "\u5c24\u5ea6\u6bd4\u691c\u5b9a = {value} (\u81ea\u7531\u5ea6 {df})\u3001p = {p}"
  },
  {
   "s": "messages",
   "k": "waldTest",
   "en": "Wald test = {value} on {df} df, p = {p}",
-  "ja": "Wald 検定 = {value} (自由度 {df})、p = {p}"
+  "ja": "Wald \u691c\u5b9a = {value} (\u81ea\u7531\u5ea6 {df})\u3001p = {p}"
  },
  {
   "s": "messages",
   "k": "scoreTest",
   "en": "Score (log-rank) test = {value} on {df} df, p = {p}",
-  "ja": "スコア (ログランク) 検定 = {value} (自由度 {df})、p = {p}"
+  "ja": "\u30b9\u30b3\u30a2 (\u30ed\u30b0\u30e9\u30f3\u30af) \u691c\u5b9a = {value} (\u81ea\u7531\u5ea6 {df})\u3001p = {p}"
  },
  {
   "s": "messages",
   "k": "nEvents",
   "en": "n = {n}, number of events = {events}",
-  "ja": "n = {n}、事象数 = {events}"
+  "ja": "n = {n}\u3001\u4e8b\u8c61\u6570 = {events}"
  },
  {
   "s": "messages",
   "k": "chisqLine",
   "en": "Chisq = {value} on {df} degrees of freedom, p = {p}",
-  "ja": "カイ二乗 = {value} (自由度 {df})、p = {p}"
+  "ja": "\u30ab\u30a4\u4e8c\u4e57 = {value} (\u81ea\u7531\u5ea6 {df})\u3001p = {p}"
  },
  {
   "s": "messages",
   "k": "rmaFixed",
   "en": "Fixed-effects model (k = {k})",
-  "ja": "固定効果モデル (k = {k})"
+  "ja": "\u56fa\u5b9a\u52b9\u679c\u30e2\u30c7\u30eb (k = {k})"
  },
  {
   "s": "messages",
   "k": "rmaRandom",
-  "en": "Random-effects model (k = {k}; tau² estimator: {method})",
-  "ja": "変量効果モデル (k = {k}、tau² の推定法: {method})"
+  "en": "Random-effects model (k = {k}; tau\u00b2 estimator: {method})",
+  "ja": "\u5909\u91cf\u52b9\u679c\u30e2\u30c7\u30eb (k = {k}\u3001tau\u00b2 \u306e\u63a8\u5b9a\u6cd5: {method})"
  },
  {
   "s": "messages",
   "k": "heterogeneityTest",
   "en": "Test for heterogeneity: Q(df = {df}) = {value}, p = {p}",
-  "ja": "異質性の検定: Q(自由度 {df}) = {value}、p = {p}"
+  "ja": "\u7570\u8cea\u6027\u306e\u691c\u5b9a: Q(\u81ea\u7531\u5ea6 {df}) = {value}\u3001p = {p}"
  },
  {
   "s": "messages",
   "k": "moderatorsTest",
   "en": "Test of moderators: QM(df = {df}) = {value}, p = {p}",
-  "ja": "調整変数の検定: QM(自由度 {df}) = {value}、p = {p}"
+  "ja": "\u8abf\u6574\u5909\u6570\u306e\u691c\u5b9a: QM(\u81ea\u7531\u5ea6 {df}) = {value}\u3001p = {p}"
  },
  {
   "s": "messages",
   "k": "modelResults",
   "en": "Model results:",
-  "ja": "モデルの結果:"
- },
- {
-  "s": "messages",
-  "k": "emmSummaryNote",
-  "en": "Degrees of freedom, confidence intervals and tests: format(emmSummary(x))",
-  "ja": "自由度・信頼区間・検定: format(emmSummary(x))"
+  "ja": "\u30e2\u30c7\u30eb\u306e\u7d50\u679c:"
  },
  {
   "s": "messages",
   "k": "arimaFit",
-  "en": "sigma² = {sigma2}, log likelihood = {loglik}, AIC = {aic}",
-  "ja": "sigma² = {sigma2}、対数尤度 = {loglik}、AIC = {aic}"
+  "en": "sigma\u00b2 = {sigma2}, log likelihood = {loglik}, AIC = {aic}",
+  "ja": "sigma\u00b2 = {sigma2}\u3001\u5bfe\u6570\u5c24\u5ea6 = {loglik}\u3001AIC = {aic}"
  },
  {
   "s": "messages",
   "k": "standardDeviations",
   "en": "Standard deviations:",
-  "ja": "標準偏差:"
+  "ja": "\u6a19\u6e96\u504f\u5dee:"
  },
  {
   "s": "messages",
   "k": "rotation",
   "en": "Rotation:",
-  "ja": "回転:"
+  "ja": "\u56de\u8ee2:"
  },
  {
   "s": "messages",
   "k": "noteLine",
   "en": "NOTE: {note}",
-  "ja": "注: {note}"
+  "ja": "\u6ce8: {note}"
  },
  {
   "s": "messages",
   "k": "moreRows",
-  "en": "… {n} more rows (format(x, { full: true }) shows them)",
-  "ja": "… ほか {n} 行 (format(x, { full: true }) で表示)"
+  "en": "\u2026 {n} more rows",
+  "ja": "\u2026 \u307b\u304b {n} \u884c"
  },
  {
   "s": "terms",
   "k": "Welch Two Sample t-test",
   "en": "Welch Two Sample t-test",
-  "ja": "Welch の 2 標本 t 検定"
+  "ja": "Welch \u306e 2 \u6a19\u672c t \u691c\u5b9a"
  },
  {
   "s": "terms",
   "k": " Two Sample t-test",
   "en": "Two Sample t-test",
-  "ja": "2 標本 t 検定"
+  "ja": "2 \u6a19\u672c t \u691c\u5b9a"
  },
  {
   "s": "terms",
   "k": "Two Sample t-test",
   "en": "Two Sample t-test",
-  "ja": "2 標本 t 検定"
+  "ja": "2 \u6a19\u672c t \u691c\u5b9a"
  },
  {
   "s": "terms",
   "k": "One Sample t-test",
   "en": "One Sample t-test",
-  "ja": "1 標本 t 検定"
+  "ja": "1 \u6a19\u672c t \u691c\u5b9a"
  },
  {
   "s": "terms",
   "k": "One-sample t-test",
   "en": "One-sample t-test",
-  "ja": "1 標本 t 検定"
+  "ja": "1 \u6a19\u672c t \u691c\u5b9a"
  },
  {
   "s": "terms",
   "k": "Paired t-test",
   "en": "Paired t-test",
-  "ja": "対応のある t 検定"
+  "ja": "\u5bfe\u5fdc\u306e\u3042\u308b t \u691c\u5b9a"
  },
  {
   "s": "terms",
   "k": "Two-sample z-Test",
   "en": "Two-sample z-Test",
-  "ja": "2 標本 z 検定"
+  "ja": "2 \u6a19\u672c z \u691c\u5b9a"
  },
  {
   "s": "terms",
   "k": "One-sample z-Test",
   "en": "One-sample z-Test",
-  "ja": "1 標本 z 検定"
+  "ja": "1 \u6a19\u672c z \u691c\u5b9a"
  },
  {
   "s": "terms",
   "k": "F test to compare two variances",
   "en": "F test to compare two variances",
-  "ja": "2 つの分散を比べる F 検定"
+  "ja": "2 \u3064\u306e\u5206\u6563\u3092\u6bd4\u3079\u308b F \u691c\u5b9a"
  },
  {
   "s": "terms",
   "k": "Welch Two Sample TOST",
   "en": "Welch Two Sample TOST",
-  "ja": "Welch の 2 標本 TOST"
+  "ja": "Welch \u306e 2 \u6a19\u672c TOST"
  },
  {
   "s": "terms",
   "k": " Two Sample TOST",
   "en": "Two Sample TOST",
-  "ja": "2 標本 TOST"
+  "ja": "2 \u6a19\u672c TOST"
  },
  {
   "s": "terms",
   "k": "Two Sample TOST",
   "en": "Two Sample TOST",
-  "ja": "2 標本 TOST"
+  "ja": "2 \u6a19\u672c TOST"
  },
  {
   "s": "terms",
   "k": "One Sample TOST",
   "en": "One Sample TOST",
-  "ja": "1 標本 TOST"
+  "ja": "1 \u6a19\u672c TOST"
  },
  {
   "s": "terms",
   "k": "Paired TOST",
   "en": "Paired TOST",
-  "ja": "対応のある TOST"
+  "ja": "\u5bfe\u5fdc\u306e\u3042\u308b TOST"
  },
  {
   "s": "terms",
   "k": "Log-transformed Welch Two Sample t-test",
   "en": "Log-transformed Welch Two Sample t-test",
-  "ja": "対数変換した Welch の 2 標本 t 検定"
+  "ja": "\u5bfe\u6570\u5909\u63db\u3057\u305f Welch \u306e 2 \u6a19\u672c t \u691c\u5b9a"
  },
  {
   "s": "terms",
   "k": "Bootstrapped Welch Two Sample t-test",
   "en": "Bootstrapped Welch Two Sample t-test",
-  "ja": "ブートストラップによる Welch の 2 標本 t 検定"
+  "ja": "\u30d6\u30fc\u30c8\u30b9\u30c8\u30e9\u30c3\u30d7\u306b\u3088\u308b Welch \u306e 2 \u6a19\u672c t \u691c\u5b9a"
  },
  {
   "s": "terms",
   "k": "Bartlett test of homogeneity of variances",
   "en": "Bartlett test of homogeneity of variances",
-  "ja": "分散の均一性の Bartlett 検定"
+  "ja": "\u5206\u6563\u306e\u5747\u4e00\u6027\u306e Bartlett \u691c\u5b9a"
  },
  {
   "s": "terms",
   "k": "Fligner-Killeen test of homogeneity of variances",
   "en": "Fligner-Killeen test of homogeneity of variances",
-  "ja": "分散の均一性の Fligner-Killeen 検定"
+  "ja": "\u5206\u6563\u306e\u5747\u4e00\u6027\u306e Fligner-Killeen \u691c\u5b9a"
  },
  {
   "s": "terms",
   "k": "Ansari-Bradley test",
   "en": "Ansari-Bradley test",
-  "ja": "Ansari-Bradley 検定"
+  "ja": "Ansari-Bradley \u691c\u5b9a"
  },
  {
   "s": "terms",
   "k": "Mood two-sample test of scale",
   "en": "Mood two-sample test of scale",
-  "ja": "尺度の Mood の 2 標本検定"
+  "ja": "\u5c3a\u5ea6\u306e Mood \u306e 2 \u6a19\u672c\u691c\u5b9a"
  },
  {
   "s": "terms",
   "k": "Levene's Test for Homogeneity of Variance",
   "en": "Levene's Test for Homogeneity of Variance",
-  "ja": "分散の均一性の Levene 検定"
+  "ja": "\u5206\u6563\u306e\u5747\u4e00\u6027\u306e Levene \u691c\u5b9a"
  },
  {
   "s": "terms",
   "k": "One-way analysis of means",
   "en": "One-way analysis of means",
-  "ja": "平均の一元配置分析"
+  "ja": "\u5e73\u5747\u306e\u4e00\u5143\u914d\u7f6e\u5206\u6790"
  },
  {
   "s": "terms",
   "k": "One-way analysis of means (not assuming equal variances)",
   "en": "One-way analysis of means (not assuming equal variances)",
-  "ja": "平均の一元配置分析 (等分散を仮定しない)"
+  "ja": "\u5e73\u5747\u306e\u4e00\u5143\u914d\u7f6e\u5206\u6790 (\u7b49\u5206\u6563\u3092\u4eee\u5b9a\u3057\u306a\u3044)"
  },
  {
   "s": "terms",
   "k": "Brunner-Munzel Test",
   "en": "Brunner-Munzel Test",
-  "ja": "Brunner-Munzel 検定"
+  "ja": "Brunner-Munzel \u691c\u5b9a"
  },
  {
   "s": "terms",
   "k": "Mauchly's test of sphericity",
   "en": "Mauchly's test of sphericity",
-  "ja": "球面性の Mauchly 検定"
+  "ja": "\u7403\u9762\u6027\u306e Mauchly \u691c\u5b9a"
  },
  {
   "s": "terms",
   "k": "Tamhane's T2-test for unequal variances",
   "en": "Tamhane's T2-test for unequal variances",
-  "ja": "不等分散の Tamhane の T2 検定"
+  "ja": "\u4e0d\u7b49\u5206\u6563\u306e Tamhane \u306e T2 \u691c\u5b9a"
  },
  {
   "s": "terms",
   "k": "Tamhane's T2'-test for unequal variances",
   "en": "Tamhane's T2'-test for unequal variances",
-  "ja": "不等分散の Tamhane の T2' 検定"
+  "ja": "\u4e0d\u7b49\u5206\u6563\u306e Tamhane \u306e T2' \u691c\u5b9a"
  },
  {
   "s": "terms",
   "k": "t tests with pooled SD",
   "en": "t tests with pooled SD",
-  "ja": "併合した標準偏差による t 検定"
+  "ja": "\u4f75\u5408\u3057\u305f\u6a19\u6e96\u504f\u5dee\u306b\u3088\u308b t \u691c\u5b9a"
  },
  {
   "s": "terms",
   "k": "t test of coefficients",
   "en": "t test of coefficients",
-  "ja": "係数の t 検定"
+  "ja": "\u4fc2\u6570\u306e t \u691c\u5b9a"
  },
  {
   "s": "terms",
   "k": "z test of coefficients",
   "en": "z test of coefficients",
-  "ja": "係数の z 検定"
+  "ja": "\u4fc2\u6570\u306e z \u691c\u5b9a"
  },
  {
   "s": "terms",
   "k": "Wilcoxon rank sum exact test",
   "en": "Wilcoxon rank sum exact test",
-  "ja": "Wilcoxon の順位和検定 (正確)"
+  "ja": "Wilcoxon \u306e\u9806\u4f4d\u548c\u691c\u5b9a (\u6b63\u78ba)"
  },
  {
   "s": "terms",
   "k": "Wilcoxon rank sum test with continuity correction",
   "en": "Wilcoxon rank sum test with continuity correction",
-  "ja": "Wilcoxon の順位和検定 (連続性補正)"
+  "ja": "Wilcoxon \u306e\u9806\u4f4d\u548c\u691c\u5b9a (\u9023\u7d9a\u6027\u88dc\u6b63)"
  },
  {
   "s": "terms",
   "k": "Wilcoxon rank sum test",
   "en": "Wilcoxon rank sum test",
-  "ja": "Wilcoxon の順位和検定"
+  "ja": "Wilcoxon \u306e\u9806\u4f4d\u548c\u691c\u5b9a"
  },
  {
   "s": "terms",
   "k": "Wilcoxon signed rank exact test",
   "en": "Wilcoxon signed rank exact test",
-  "ja": "Wilcoxon の符号付き順位検定 (正確)"
+  "ja": "Wilcoxon \u306e\u7b26\u53f7\u4ed8\u304d\u9806\u4f4d\u691c\u5b9a (\u6b63\u78ba)"
  },
  {
   "s": "terms",
   "k": "Wilcoxon signed rank test with continuity correction",
   "en": "Wilcoxon signed rank test with continuity correction",
-  "ja": "Wilcoxon の符号付き順位検定 (連続性補正)"
+  "ja": "Wilcoxon \u306e\u7b26\u53f7\u4ed8\u304d\u9806\u4f4d\u691c\u5b9a (\u9023\u7d9a\u6027\u88dc\u6b63)"
  },
  {
   "s": "terms",
   "k": "Wilcoxon signed rank test",
   "en": "Wilcoxon signed rank test",
-  "ja": "Wilcoxon の符号付き順位検定"
+  "ja": "Wilcoxon \u306e\u7b26\u53f7\u4ed8\u304d\u9806\u4f4d\u691c\u5b9a"
  },
  {
   "s": "terms",
   "k": "Kruskal-Wallis rank sum test",
   "en": "Kruskal-Wallis rank sum test",
-  "ja": "Kruskal-Wallis の順位和検定"
+  "ja": "Kruskal-Wallis \u306e\u9806\u4f4d\u548c\u691c\u5b9a"
  },
  {
   "s": "terms",
   "k": "Friedman rank sum test",
   "en": "Friedman rank sum test",
-  "ja": "Friedman の順位和検定"
+  "ja": "Friedman \u306e\u9806\u4f4d\u548c\u691c\u5b9a"
  },
  {
   "s": "terms",
   "k": "Quade test",
   "en": "Quade test",
-  "ja": "Quade 検定"
+  "ja": "Quade \u691c\u5b9a"
  },
  {
   "s": "terms",
   "k": "Jonckheere-Terpstra test",
   "en": "Jonckheere-Terpstra test",
-  "ja": "Jonckheere-Terpstra 検定"
+  "ja": "Jonckheere-Terpstra \u691c\u5b9a"
  },
  {
   "s": "terms",
   "k": "Page's ordered aligned rank sum test",
   "en": "Page's ordered aligned rank sum test",
-  "ja": "Page の順序付き整列順位和検定"
+  "ja": "Page \u306e\u9806\u5e8f\u4ed8\u304d\u6574\u5217\u9806\u4f4d\u548c\u691c\u5b9a"
  },
  {
   "s": "terms",
   "k": "Shirley-Williams test",
   "en": "Shirley-Williams test",
-  "ja": "Shirley-Williams 検定"
+  "ja": "Shirley-Williams \u691c\u5b9a"
  },
  {
   "s": "terms",
   "k": "Williams trend test",
   "en": "Williams trend test",
-  "ja": "Williams の傾向検定"
+  "ja": "Williams \u306e\u50be\u5411\u691c\u5b9a"
  },
  {
   "s": "terms",
   "k": "Conover's all-pairs test for a two-way balanced complete block design",
   "en": "Conover's all-pairs test for a two-way balanced complete block design",
-  "ja": "二元配置の釣り合い型完備ブロック計画での Conover の全対比較検定"
+  "ja": "\u4e8c\u5143\u914d\u7f6e\u306e\u91e3\u308a\u5408\u3044\u578b\u5b8c\u5099\u30d6\u30ed\u30c3\u30af\u8a08\u753b\u3067\u306e Conover \u306e\u5168\u5bfe\u6bd4\u8f03\u691c\u5b9a"
  },
  {
   "s": "terms",
   "k": "Nemenyi-Wilcoxon-Wilcox all-pairs test for a two-way balanced complete block design",
   "en": "Nemenyi-Wilcoxon-Wilcox all-pairs test for a two-way balanced complete block design",
-  "ja": "二元配置の釣り合い型完備ブロック計画での Nemenyi-Wilcoxon-Wilcox の全対比較検定"
+  "ja": "\u4e8c\u5143\u914d\u7f6e\u306e\u91e3\u308a\u5408\u3044\u578b\u5b8c\u5099\u30d6\u30ed\u30c3\u30af\u8a08\u753b\u3067\u306e Nemenyi-Wilcoxon-Wilcox \u306e\u5168\u5bfe\u6bd4\u8f03\u691c\u5b9a"
  },
  {
   "s": "terms",
   "k": "Nemenyi-Wilcoxon-Wilcox-Miller many-to-one test for a two-way balanced complete block design",
   "en": "Nemenyi-Wilcoxon-Wilcox-Miller many-to-one test for a two-way balanced complete block design",
-  "ja": "二元配置の釣り合い型完備ブロック計画での Nemenyi-Wilcoxon-Wilcox-Miller の対照との比較検定"
+  "ja": "\u4e8c\u5143\u914d\u7f6e\u306e\u91e3\u308a\u5408\u3044\u578b\u5b8c\u5099\u30d6\u30ed\u30c3\u30af\u8a08\u753b\u3067\u306e Nemenyi-Wilcoxon-Wilcox-Miller \u306e\u5bfe\u7167\u3068\u306e\u6bd4\u8f03\u691c\u5b9a"
  },
  {
   "s": "terms",
   "k": "Kendall's coefficient of concordance W",
   "en": "Kendall's coefficient of concordance W",
-  "ja": "Kendall の一致係数 W"
+  "ja": "Kendall \u306e\u4e00\u81f4\u4fc2\u6570 W"
  },
  {
   "s": "terms",
   "k": "Kendall's coefficient of concordance Wt",
   "en": "Kendall's coefficient of concordance Wt",
-  "ja": "Kendall の一致係数 Wt"
+  "ja": "Kendall \u306e\u4e00\u81f4\u4fc2\u6570 Wt"
  },
  {
   "s": "terms",
   "k": "Runs Test",
   "en": "Runs Test",
-  "ja": "連の検定"
+  "ja": "\u9023\u306e\u691c\u5b9a"
  },
  {
   "s": "terms",
   "k": "Exact one-sample Kolmogorov-Smirnov test",
   "en": "Exact one-sample Kolmogorov-Smirnov test",
-  "ja": "1 標本 Kolmogorov-Smirnov 検定 (正確)"
+  "ja": "1 \u6a19\u672c Kolmogorov-Smirnov \u691c\u5b9a (\u6b63\u78ba)"
  },
  {
   "s": "terms",
   "k": "Asymptotic one-sample Kolmogorov-Smirnov test",
   "en": "Asymptotic one-sample Kolmogorov-Smirnov test",
-  "ja": "1 標本 Kolmogorov-Smirnov 検定 (漸近)"
+  "ja": "1 \u6a19\u672c Kolmogorov-Smirnov \u691c\u5b9a (\u6f38\u8fd1)"
  },
  {
   "s": "terms",
   "k": "Exact two-sample Kolmogorov-Smirnov test",
   "en": "Exact two-sample Kolmogorov-Smirnov test",
-  "ja": "2 標本 Kolmogorov-Smirnov 検定 (正確)"
+  "ja": "2 \u6a19\u672c Kolmogorov-Smirnov \u691c\u5b9a (\u6b63\u78ba)"
  },
  {
   "s": "terms",
   "k": "Asymptotic two-sample Kolmogorov-Smirnov test",
   "en": "Asymptotic two-sample Kolmogorov-Smirnov test",
-  "ja": "2 標本 Kolmogorov-Smirnov 検定 (漸近)"
+  "ja": "2 \u6a19\u672c Kolmogorov-Smirnov \u691c\u5b9a (\u6f38\u8fd1)"
  },
  {
   "s": "terms",
   "k": "Shapiro-Wilk normality test",
   "en": "Shapiro-Wilk normality test",
-  "ja": "Shapiro-Wilk の正規性検定"
+  "ja": "Shapiro-Wilk \u306e\u6b63\u898f\u6027\u691c\u5b9a"
  },
  {
   "s": "terms",
   "k": "Shapiro-Francia normality test",
   "en": "Shapiro-Francia normality test",
-  "ja": "Shapiro-Francia の正規性検定"
+  "ja": "Shapiro-Francia \u306e\u6b63\u898f\u6027\u691c\u5b9a"
  },
  {
   "s": "terms",
   "k": "Anderson-Darling normality test",
   "en": "Anderson-Darling normality test",
-  "ja": "Anderson-Darling の正規性検定"
+  "ja": "Anderson-Darling \u306e\u6b63\u898f\u6027\u691c\u5b9a"
  },
  {
   "s": "terms",
   "k": "Cramer-von Mises normality test",
   "en": "Cramer-von Mises normality test",
-  "ja": "Cramer-von Mises の正規性検定"
+  "ja": "Cramer-von Mises \u306e\u6b63\u898f\u6027\u691c\u5b9a"
  },
  {
   "s": "terms",
   "k": "Lilliefors (Kolmogorov-Smirnov) normality test",
   "en": "Lilliefors (Kolmogorov-Smirnov) normality test",
-  "ja": "Lilliefors (Kolmogorov-Smirnov) の正規性検定"
+  "ja": "Lilliefors (Kolmogorov-Smirnov) \u306e\u6b63\u898f\u6027\u691c\u5b9a"
  },
  {
   "s": "terms",
   "k": "Pearson chi-square normality test",
   "en": "Pearson chi-square normality test",
-  "ja": "Pearson のカイ二乗正規性検定"
+  "ja": "Pearson \u306e\u30ab\u30a4\u4e8c\u4e57\u6b63\u898f\u6027\u691c\u5b9a"
  },
  {
   "s": "terms",
   "k": "Jarque Bera Test",
   "en": "Jarque Bera Test",
-  "ja": "Jarque-Bera 検定"
+  "ja": "Jarque-Bera \u691c\u5b9a"
  },
  {
   "s": "terms",
   "k": "Grubbs test for one outlier",
   "en": "Grubbs test for one outlier",
-  "ja": "1 つの外れ値の Grubbs 検定"
+  "ja": "1 \u3064\u306e\u5916\u308c\u5024\u306e Grubbs \u691c\u5b9a"
  },
  {
   "s": "terms",
   "k": "Pearson's Chi-squared test",
   "en": "Pearson's Chi-squared test",
-  "ja": "Pearson のカイ二乗検定"
+  "ja": "Pearson \u306e\u30ab\u30a4\u4e8c\u4e57\u691c\u5b9a"
  },
  {
   "s": "terms",
   "k": "Pearson's Chi-squared test with Yates' continuity correction",
   "en": "Pearson's Chi-squared test with Yates' continuity correction",
-  "ja": "Pearson のカイ二乗検定 (Yates の連続性補正)"
+  "ja": "Pearson \u306e\u30ab\u30a4\u4e8c\u4e57\u691c\u5b9a (Yates \u306e\u9023\u7d9a\u6027\u88dc\u6b63)"
  },
  {
   "s": "terms",
   "k": "Pearson's 'N-1' Chi-squared test",
   "en": "Pearson's 'N-1' Chi-squared test",
-  "ja": "Pearson の 'N-1' カイ二乗検定"
+  "ja": "Pearson \u306e 'N-1' \u30ab\u30a4\u4e8c\u4e57\u691c\u5b9a"
  },
  {
   "s": "terms",
   "k": "Chi-squared test for given probabilities",
   "en": "Chi-squared test for given probabilities",
-  "ja": "与えられた確率に対するカイ二乗検定"
+  "ja": "\u4e0e\u3048\u3089\u308c\u305f\u78ba\u7387\u306b\u5bfe\u3059\u308b\u30ab\u30a4\u4e8c\u4e57\u691c\u5b9a"
  },
  {
   "s": "terms",
   "k": "Chi-squared Test for Trend in Proportions",
   "en": "Chi-squared Test for Trend in Proportions",
-  "ja": "比率の傾向のカイ二乗検定"
+  "ja": "\u6bd4\u7387\u306e\u50be\u5411\u306e\u30ab\u30a4\u4e8c\u4e57\u691c\u5b9a"
  },
  {
   "s": "terms",
   "k": "Fisher's Exact Test for Count Data",
   "en": "Fisher's Exact Test for Count Data",
-  "ja": "Fisher の正確検定 (度数データ)"
+  "ja": "Fisher \u306e\u6b63\u78ba\u691c\u5b9a (\u5ea6\u6570\u30c7\u30fc\u30bf)"
  },
  {
   "s": "terms",
   "k": "Central Fisher's Exact Test (mid-p version)",
   "en": "Central Fisher's Exact Test (mid-p version)",
-  "ja": "中央の Fisher の正確検定 (mid-p 版)"
+  "ja": "\u4e2d\u592e\u306e Fisher \u306e\u6b63\u78ba\u691c\u5b9a (mid-p \u7248)"
  },
  {
   "s": "terms",
   "k": "One-sided Fisher's Exact Test (mid-p version)",
   "en": "One-sided Fisher's Exact Test (mid-p version)",
-  "ja": "片側の Fisher の正確検定 (mid-p 版)"
+  "ja": "\u7247\u5074\u306e Fisher \u306e\u6b63\u78ba\u691c\u5b9a (mid-p \u7248)"
  },
  {
   "s": "terms",
   "k": "Boschloo's Exact Test",
   "en": "Boschloo's Exact Test",
-  "ja": "Boschloo の正確検定"
+  "ja": "Boschloo \u306e\u6b63\u78ba\u691c\u5b9a"
  },
  {
   "s": "terms",
   "k": "Exact binomial test",
   "en": "Exact binomial test",
-  "ja": "正確二項検定"
+  "ja": "\u6b63\u78ba\u4e8c\u9805\u691c\u5b9a"
  },
  {
   "s": "terms",
   "k": "Exact Poisson test",
   "en": "Exact Poisson test",
-  "ja": "正確 Poisson 検定"
+  "ja": "\u6b63\u78ba Poisson \u691c\u5b9a"
  },
  {
   "s": "terms",
   "k": "Comparison of Poisson rates",
   "en": "Comparison of Poisson rates",
-  "ja": "Poisson 率の比較"
+  "ja": "Poisson \u7387\u306e\u6bd4\u8f03"
  },
  {
   "s": "terms",
   "k": "McNemar's Chi-squared test",
   "en": "McNemar's Chi-squared test",
-  "ja": "McNemar のカイ二乗検定"
+  "ja": "McNemar \u306e\u30ab\u30a4\u4e8c\u4e57\u691c\u5b9a"
  },
  {
   "s": "terms",
   "k": "McNemar's Chi-squared test with continuity correction",
   "en": "McNemar's Chi-squared test with continuity correction",
-  "ja": "McNemar のカイ二乗検定 (連続性補正)"
+  "ja": "McNemar \u306e\u30ab\u30a4\u4e8c\u4e57\u691c\u5b9a (\u9023\u7d9a\u6027\u88dc\u6b63)"
  },
  {
   "s": "terms",
   "k": "Cochran's Q test",
   "en": "Cochran's Q test",
-  "ja": "Cochran の Q 検定"
+  "ja": "Cochran \u306e Q \u691c\u5b9a"
  },
  {
   "s": "terms",
   "k": "Cochran-Mantel-Haenszel test",
   "en": "Cochran-Mantel-Haenszel test",
-  "ja": "Cochran-Mantel-Haenszel 検定"
+  "ja": "Cochran-Mantel-Haenszel \u691c\u5b9a"
  },
  {
   "s": "terms",
   "k": "Stuart-Maxwell test",
   "en": "Stuart-Maxwell test",
-  "ja": "Stuart-Maxwell 検定"
+  "ja": "Stuart-Maxwell \u691c\u5b9a"
  },
  {
   "s": "terms",
   "k": "Mantel-Haenszel chi-squared test with continuity correction",
   "en": "Mantel-Haenszel chi-squared test with continuity correction",
-  "ja": "Mantel-Haenszel のカイ二乗検定 (連続性補正)"
+  "ja": "Mantel-Haenszel \u306e\u30ab\u30a4\u4e8c\u4e57\u691c\u5b9a (\u9023\u7d9a\u6027\u88dc\u6b63)"
  },
  {
   "s": "terms",
   "k": "Mantel-Haenszel chi-squared test without continuity correction",
   "en": "Mantel-Haenszel chi-squared test without continuity correction",
-  "ja": "Mantel-Haenszel のカイ二乗検定 (連続性補正なし)"
+  "ja": "Mantel-Haenszel \u306e\u30ab\u30a4\u4e8c\u4e57\u691c\u5b9a (\u9023\u7d9a\u6027\u88dc\u6b63\u306a\u3057)"
  },
  {
   "s": "terms",
   "k": "Exact conditional test of independence in 2 x 2 x k tables",
   "en": "Exact conditional test of independence in 2 x 2 x k tables",
-  "ja": "2 x 2 x k 表の独立性の正確条件付き検定"
+  "ja": "2 x 2 x k \u8868\u306e\u72ec\u7acb\u6027\u306e\u6b63\u78ba\u6761\u4ef6\u4ed8\u304d\u691c\u5b9a"
  },
  {
   "s": "terms",
   "k": "Linear-by-Linear Association Test",
   "en": "Linear-by-Linear Association Test",
-  "ja": "線形と線形の連関の検定"
+  "ja": "\u7dda\u5f62\u3068\u7dda\u5f62\u306e\u9023\u95a2\u306e\u691c\u5b9a"
  },
  {
   "s": "terms",
   "k": "1-sample proportions test with continuity correction",
   "en": "1-sample proportions test with continuity correction",
-  "ja": "1 標本の比率の検定 (連続性補正)"
+  "ja": "1 \u6a19\u672c\u306e\u6bd4\u7387\u306e\u691c\u5b9a (\u9023\u7d9a\u6027\u88dc\u6b63)"
  },
  {
   "s": "terms",
   "k": "1-sample proportions test without continuity correction",
   "en": "1-sample proportions test without continuity correction",
-  "ja": "1 標本の比率の検定 (連続性補正なし)"
+  "ja": "1 \u6a19\u672c\u306e\u6bd4\u7387\u306e\u691c\u5b9a (\u9023\u7d9a\u6027\u88dc\u6b63\u306a\u3057)"
  },
  {
   "s": "terms",
   "k": "2-sample test for equality of proportions with continuity correction",
   "en": "2-sample test for equality of proportions with continuity correction",
-  "ja": "2 標本の比率の等しさの検定 (連続性補正)"
+  "ja": "2 \u6a19\u672c\u306e\u6bd4\u7387\u306e\u7b49\u3057\u3055\u306e\u691c\u5b9a (\u9023\u7d9a\u6027\u88dc\u6b63)"
  },
  {
   "s": "terms",
   "k": "2-sample test for equality of proportions without continuity correction",
   "en": "2-sample test for equality of proportions without continuity correction",
-  "ja": "2 標本の比率の等しさの検定 (連続性補正なし)"
+  "ja": "2 \u6a19\u672c\u306e\u6bd4\u7387\u306e\u7b49\u3057\u3055\u306e\u691c\u5b9a (\u9023\u7d9a\u6027\u88dc\u6b63\u306a\u3057)"
  },
  {
   "s": "terms",
   "k": "Log likelihood ratio (G-test) goodness of fit test",
   "en": "Log likelihood ratio (G-test) goodness of fit test",
-  "ja": "対数尤度比 (G 検定) の適合度検定"
+  "ja": "\u5bfe\u6570\u5c24\u5ea6\u6bd4 (G \u691c\u5b9a) \u306e\u9069\u5408\u5ea6\u691c\u5b9a"
  },
  {
   "s": "terms",
   "k": "Log likelihood ratio (G-test) test of independence without correction",
   "en": "Log likelihood ratio (G-test) test of independence without correction",
-  "ja": "対数尤度比 (G 検定) の独立性の検定 (補正なし)"
+  "ja": "\u5bfe\u6570\u5c24\u5ea6\u6bd4 (G \u691c\u5b9a) \u306e\u72ec\u7acb\u6027\u306e\u691c\u5b9a (\u88dc\u6b63\u306a\u3057)"
  },
  {
   "s": "terms",
   "k": "Log likelihood ratio (G-test) test of independence with Williams' correction",
   "en": "Log likelihood ratio (G-test) test of independence with Williams' correction",
-  "ja": "対数尤度比 (G 検定) の独立性の検定 (Williams の補正)"
+  "ja": "\u5bfe\u6570\u5c24\u5ea6\u6bd4 (G \u691c\u5b9a) \u306e\u72ec\u7acb\u6027\u306e\u691c\u5b9a (Williams \u306e\u88dc\u6b63)"
  },
  {
   "s": "terms",
   "k": "Log likelihood ratio (G-test) test of independence with Yates' correction",
   "en": "Log likelihood ratio (G-test) test of independence with Yates' correction",
-  "ja": "対数尤度比 (G 検定) の独立性の検定 (Yates の補正)"
+  "ja": "\u5bfe\u6570\u5c24\u5ea6\u6bd4 (G \u691c\u5b9a) \u306e\u72ec\u7acb\u6027\u306e\u691c\u5b9a (Yates \u306e\u88dc\u6b63)"
  },
  {
   "s": "terms",
   "k": "Pearson's product-moment correlation",
   "en": "Pearson's product-moment correlation",
-  "ja": "Pearson の積率相関"
+  "ja": "Pearson \u306e\u7a4d\u7387\u76f8\u95a2"
  },
  {
   "s": "terms",
   "k": "Spearman's rank correlation rho",
   "en": "Spearman's rank correlation rho",
-  "ja": "Spearman の順位相関 rho"
+  "ja": "Spearman \u306e\u9806\u4f4d\u76f8\u95a2 rho"
  },
  {
   "s": "terms",
   "k": "Kendall's rank correlation tau",
   "en": "Kendall's rank correlation tau",
-  "ja": "Kendall の順位相関 tau"
+  "ja": "Kendall \u306e\u9806\u4f4d\u76f8\u95a2 tau"
  },
  {
   "s": "terms",
   "k": "DeLong's test for two ROC curves",
   "en": "DeLong's test for two ROC curves",
-  "ja": "2 つの ROC 曲線の DeLong 検定"
+  "ja": "2 \u3064\u306e ROC \u66f2\u7dda\u306e DeLong \u691c\u5b9a"
  },
  {
   "s": "terms",
   "k": "DeLong's test for two correlated ROC curves",
   "en": "DeLong's test for two correlated ROC curves",
-  "ja": "相関のある 2 つの ROC 曲線の DeLong 検定"
+  "ja": "\u76f8\u95a2\u306e\u3042\u308b 2 \u3064\u306e ROC \u66f2\u7dda\u306e DeLong \u691c\u5b9a"
  },
  {
   "s": "terms",
   "k": "Venkatraman's test for two paired ROC curves",
   "en": "Venkatraman's test for two paired ROC curves",
-  "ja": "対応のある 2 つの ROC 曲線の Venkatraman 検定"
+  "ja": "\u5bfe\u5fdc\u306e\u3042\u308b 2 \u3064\u306e ROC \u66f2\u7dda\u306e Venkatraman \u691c\u5b9a"
  },
  {
   "s": "terms",
   "k": "Venkatraman's test for two unpaired ROC curves",
   "en": "Venkatraman's test for two unpaired ROC curves",
-  "ja": "対応のない 2 つの ROC 曲線の Venkatraman 検定"
+  "ja": "\u5bfe\u5fdc\u306e\u306a\u3044 2 \u3064\u306e ROC \u66f2\u7dda\u306e Venkatraman \u691c\u5b9a"
  },
  {
   "s": "terms",
   "k": "Bootstrap test for two correlated ROC curves",
   "en": "Bootstrap test for two correlated ROC curves",
-  "ja": "相関のある 2 つの ROC 曲線のブートストラップ検定"
+  "ja": "\u76f8\u95a2\u306e\u3042\u308b 2 \u3064\u306e ROC \u66f2\u7dda\u306e\u30d6\u30fc\u30c8\u30b9\u30c8\u30e9\u30c3\u30d7\u691c\u5b9a"
  },
  {
   "s": "terms",
   "k": "Bootstrap test for two ROC curves",
   "en": "Bootstrap test for two ROC curves",
-  "ja": "2 つの ROC 曲線のブートストラップ検定"
+  "ja": "2 \u3064\u306e ROC \u66f2\u7dda\u306e\u30d6\u30fc\u30c8\u30b9\u30c8\u30e9\u30c3\u30d7\u691c\u5b9a"
  },
  {
   "s": "terms",
   "k": "Specificity test for two correlated ROC curves",
   "en": "Specificity test for two correlated ROC curves",
-  "ja": "相関のある 2 つの ROC 曲線の特異度の検定"
+  "ja": "\u76f8\u95a2\u306e\u3042\u308b 2 \u3064\u306e ROC \u66f2\u7dda\u306e\u7279\u7570\u5ea6\u306e\u691c\u5b9a"
  },
  {
   "s": "terms",
   "k": "Specificity test for two ROC curves",
   "en": "Specificity test for two ROC curves",
-  "ja": "2 つの ROC 曲線の特異度の検定"
+  "ja": "2 \u3064\u306e ROC \u66f2\u7dda\u306e\u7279\u7570\u5ea6\u306e\u691c\u5b9a"
  },
  {
   "s": "terms",
   "k": "Sensitivity test for two correlated ROC curves",
   "en": "Sensitivity test for two correlated ROC curves",
-  "ja": "相関のある 2 つの ROC 曲線の感度の検定"
+  "ja": "\u76f8\u95a2\u306e\u3042\u308b 2 \u3064\u306e ROC \u66f2\u7dda\u306e\u611f\u5ea6\u306e\u691c\u5b9a"
  },
  {
   "s": "terms",
   "k": "Sensitivity test for two ROC curves",
   "en": "Sensitivity test for two ROC curves",
-  "ja": "2 つの ROC 曲線の感度の検定"
+  "ja": "2 \u3064\u306e ROC \u66f2\u7dda\u306e\u611f\u5ea6\u306e\u691c\u5b9a"
  },
  {
   "s": "terms",
   "k": "Linear regression test of funnel plot asymmetry",
   "en": "Linear regression test of funnel plot asymmetry",
-  "ja": "漏斗図の非対称性の線形回帰検定"
+  "ja": "\u6f0f\u6597\u56f3\u306e\u975e\u5bfe\u79f0\u6027\u306e\u7dda\u5f62\u56de\u5e30\u691c\u5b9a"
  },
  {
   "s": "terms",
   "k": "Linear regression test of funnel plot asymmetry (based on sample size)",
   "en": "Linear regression test of funnel plot asymmetry (based on sample size)",
-  "ja": "漏斗図の非対称性の線形回帰検定 (標本サイズによる)"
+  "ja": "\u6f0f\u6597\u56f3\u306e\u975e\u5bfe\u79f0\u6027\u306e\u7dda\u5f62\u56de\u5e30\u691c\u5b9a (\u6a19\u672c\u30b5\u30a4\u30ba\u306b\u3088\u308b)"
  },
  {
   "s": "terms",
   "k": "Linear regression test of funnel plot asymmetry (efficient score)",
   "en": "Linear regression test of funnel plot asymmetry (efficient score)",
-  "ja": "漏斗図の非対称性の線形回帰検定 (有効スコア)"
+  "ja": "\u6f0f\u6597\u56f3\u306e\u975e\u5bfe\u79f0\u6027\u306e\u7dda\u5f62\u56de\u5e30\u691c\u5b9a (\u6709\u52b9\u30b9\u30b3\u30a2)"
  },
  {
   "s": "terms",
   "k": "Linear regression test of funnel plot asymmetry (methods of moment)",
   "en": "Linear regression test of funnel plot asymmetry (methods of moment)",
-  "ja": "漏斗図の非対称性の線形回帰検定 (積率法)"
+  "ja": "\u6f0f\u6597\u56f3\u306e\u975e\u5bfe\u79f0\u6027\u306e\u7dda\u5f62\u56de\u5e30\u691c\u5b9a (\u7a4d\u7387\u6cd5)"
  },
  {
   "s": "terms",
   "k": "Rank correlation test of funnel plot asymmetry",
   "en": "Rank correlation test of funnel plot asymmetry",
-  "ja": "漏斗図の非対称性の順位相関検定"
+  "ja": "\u6f0f\u6597\u56f3\u306e\u975e\u5bfe\u79f0\u6027\u306e\u9806\u4f4d\u76f8\u95a2\u691c\u5b9a"
  },
  {
   "s": "terms",
   "k": "Box-Ljung test",
   "en": "Box-Ljung test",
-  "ja": "Box-Ljung 検定"
+  "ja": "Box-Ljung \u691c\u5b9a"
  },
  {
   "s": "terms",
   "k": "Box-Pierce test",
   "en": "Box-Pierce test",
-  "ja": "Box-Pierce 検定"
+  "ja": "Box-Pierce \u691c\u5b9a"
  },
  {
   "s": "terms",
   "k": "Augmented Dickey-Fuller Test",
   "en": "Augmented Dickey-Fuller Test",
-  "ja": "拡張 Dickey-Fuller 検定"
+  "ja": "\u62e1\u5f35 Dickey-Fuller \u691c\u5b9a"
  },
  {
   "s": "terms",
   "k": "Phillips-Perron Unit Root Test",
   "en": "Phillips-Perron Unit Root Test",
-  "ja": "Phillips-Perron の単位根検定"
+  "ja": "Phillips-Perron \u306e\u5358\u4f4d\u6839\u691c\u5b9a"
  },
  {
   "s": "terms",
   "k": "Phillips-Ouliaris Cointegration Test",
   "en": "Phillips-Ouliaris Cointegration Test",
-  "ja": "Phillips-Ouliaris の共和分検定"
+  "ja": "Phillips-Ouliaris \u306e\u5171\u548c\u5206\u691c\u5b9a"
  },
  {
   "s": "terms",
   "k": "KPSS Test for Level Stationarity",
   "en": "KPSS Test for Level Stationarity",
-  "ja": "水準の定常性の KPSS 検定"
+  "ja": "\u6c34\u6e96\u306e\u5b9a\u5e38\u6027\u306e KPSS \u691c\u5b9a"
  },
  {
   "s": "terms",
   "k": "KPSS Test for Trend Stationarity",
   "en": "KPSS Test for Trend Stationarity",
-  "ja": "傾向の定常性の KPSS 検定"
+  "ja": "\u50be\u5411\u306e\u5b9a\u5e38\u6027\u306e KPSS \u691c\u5b9a"
  },
  {
   "s": "terms",
   "k": "Two-sample t test power calculation",
   "en": "Two-sample t test power calculation",
-  "ja": "2 標本 t 検定の検出力の計算"
+  "ja": "2 \u6a19\u672c t \u691c\u5b9a\u306e\u691c\u51fa\u529b\u306e\u8a08\u7b97"
  },
  {
   "s": "terms",
   "k": "One-sample t test power calculation",
   "en": "One-sample t test power calculation",
-  "ja": "1 標本 t 検定の検出力の計算"
+  "ja": "1 \u6a19\u672c t \u691c\u5b9a\u306e\u691c\u51fa\u529b\u306e\u8a08\u7b97"
  },
  {
   "s": "terms",
   "k": "Paired t test power calculation",
   "en": "Paired t test power calculation",
-  "ja": "対応のある t 検定の検出力の計算"
+  "ja": "\u5bfe\u5fdc\u306e\u3042\u308b t \u691c\u5b9a\u306e\u691c\u51fa\u529b\u306e\u8a08\u7b97"
  },
  {
   "s": "terms",
   "k": "t test power calculation",
   "en": "t test power calculation",
-  "ja": "t 検定の検出力の計算"
+  "ja": "t \u691c\u5b9a\u306e\u691c\u51fa\u529b\u306e\u8a08\u7b97"
  },
  {
   "s": "terms",
   "k": "Two-sample comparison of proportions power calculation",
   "en": "Two-sample comparison of proportions power calculation",
-  "ja": "2 標本の比率の比較の検出力の計算"
+  "ja": "2 \u6a19\u672c\u306e\u6bd4\u7387\u306e\u6bd4\u8f03\u306e\u691c\u51fa\u529b\u306e\u8a08\u7b97"
  },
  {
   "s": "terms",
   "k": "Balanced one-way analysis of variance power calculation",
   "en": "Balanced one-way analysis of variance power calculation",
-  "ja": "釣り合い型一元配置分散分析の検出力の計算"
+  "ja": "\u91e3\u308a\u5408\u3044\u578b\u4e00\u5143\u914d\u7f6e\u5206\u6563\u5206\u6790\u306e\u691c\u51fa\u529b\u306e\u8a08\u7b97"
  },
  {
   "s": "terms",
   "k": "Chi squared power calculation",
   "en": "Chi squared power calculation",
-  "ja": "カイ二乗検定の検出力の計算"
+  "ja": "\u30ab\u30a4\u4e8c\u4e57\u691c\u5b9a\u306e\u691c\u51fa\u529b\u306e\u8a08\u7b97"
  },
  {
   "s": "terms",
   "k": "Multiple regression power calculation",
   "en": "Multiple regression power calculation",
-  "ja": "重回帰の検出力の計算"
+  "ja": "\u91cd\u56de\u5e30\u306e\u691c\u51fa\u529b\u306e\u8a08\u7b97"
  },
  {
   "s": "terms",
   "k": "Mean power calculation for normal distribution with known variance",
   "en": "Mean power calculation for normal distribution with known variance",
-  "ja": "分散既知の正規分布の平均の検出力の計算"
+  "ja": "\u5206\u6563\u65e2\u77e5\u306e\u6b63\u898f\u5206\u5e03\u306e\u5e73\u5747\u306e\u691c\u51fa\u529b\u306e\u8a08\u7b97"
  },
  {
   "s": "terms",
   "k": "Difference of proportion power calculation for binomial distribution (arcsine transformation)",
   "en": "Difference of proportion power calculation for binomial distribution (arcsine transformation)",
-  "ja": "二項分布の比率の差の検出力の計算 (逆正弦変換)"
+  "ja": "\u4e8c\u9805\u5206\u5e03\u306e\u6bd4\u7387\u306e\u5dee\u306e\u691c\u51fa\u529b\u306e\u8a08\u7b97 (\u9006\u6b63\u5f26\u5909\u63db)"
  },
  {
   "s": "terms",
   "k": "difference of proportion power calculation for binomial distribution (arcsine transformation)",
   "en": "difference of proportion power calculation for binomial distribution (arcsine transformation)",
-  "ja": "二項分布の比率の差の検出力の計算 (逆正弦変換)"
+  "ja": "\u4e8c\u9805\u5206\u5e03\u306e\u6bd4\u7387\u306e\u5dee\u306e\u691c\u51fa\u529b\u306e\u8a08\u7b97 (\u9006\u6b63\u5f26\u5909\u63db)"
  },
  {
   "s": "terms",
   "k": "proportion power calculation for binomial distribution (arcsine transformation)",
   "en": "proportion power calculation for binomial distribution (arcsine transformation)",
-  "ja": "二項分布の比率の検出力の計算 (逆正弦変換)"
+  "ja": "\u4e8c\u9805\u5206\u5e03\u306e\u6bd4\u7387\u306e\u691c\u51fa\u529b\u306e\u8a08\u7b97 (\u9006\u6b63\u5f26\u5909\u63db)"
  },
  {
   "s": "terms",
   "k": "approximate correlation power calculation (arctangh transformation)",
   "en": "approximate correlation power calculation (arctangh transformation)",
-  "ja": "相関の近似の検出力の計算 (逆双曲線正接変換)"
+  "ja": "\u76f8\u95a2\u306e\u8fd1\u4f3c\u306e\u691c\u51fa\u529b\u306e\u8a08\u7b97 (\u9006\u53cc\u66f2\u7dda\u6b63\u63a5\u5909\u63db)"
  },
  {
   "s": "terms",
   "k": "One ROC curve power calculation",
   "en": "One ROC curve power calculation",
-  "ja": "1 つの ROC 曲線の検出力の計算"
+  "ja": "1 \u3064\u306e ROC \u66f2\u7dda\u306e\u691c\u51fa\u529b\u306e\u8a08\u7b97"
  },
  {
   "s": "terms",
   "k": "Two ROC curves power calculation",
   "en": "Two ROC curves power calculation",
-  "ja": "2 つの ROC 曲線の検出力の計算"
+  "ja": "2 \u3064\u306e ROC \u66f2\u7dda\u306e\u691c\u51fa\u529b\u306e\u8a08\u7b97"
  },
  {
   "s": "terms",
   "k": "Power for McNemar's Exact Test",
   "en": "Power for McNemar's Exact Test",
-  "ja": "McNemar の正確検定の検出力"
+  "ja": "McNemar \u306e\u6b63\u78ba\u691c\u5b9a\u306e\u691c\u51fa\u529b"
  },
  {
   "s": "terms",
   "k": "n is number in *each* group",
   "en": "n is number in *each* group",
-  "ja": "n は各群の数"
+  "ja": "n \u306f\u5404\u7fa4\u306e\u6570"
  },
  {
   "s": "terms",
   "k": "n is number in each group",
   "en": "n is number in each group",
-  "ja": "n は各群の数"
+  "ja": "n \u306f\u5404\u7fa4\u306e\u6570"
  },
  {
   "s": "terms",
   "k": "N is the number of observations",
   "en": "N is the number of observations",
-  "ja": "N は観測数"
+  "ja": "N \u306f\u89b3\u6e2c\u6570"
  },
  {
   "s": "terms",
   "k": "different sample sizes",
   "en": "different sample sizes",
-  "ja": "標本サイズが異なる"
+  "ja": "\u6a19\u672c\u30b5\u30a4\u30ba\u304c\u7570\u306a\u308b"
  },
  {
   "s": "terms",
   "k": "same sample sizes",
   "en": "same sample sizes",
-  "ja": "標本サイズが同じ"
+  "ja": "\u6a19\u672c\u30b5\u30a4\u30ba\u304c\u540c\u3058"
  },
  {
   "s": "terms",
   "k": "difference in means",
   "en": "difference in means",
-  "ja": "平均の差"
+  "ja": "\u5e73\u5747\u306e\u5dee"
  },
  {
   "s": "terms",
   "k": "mean difference",
   "en": "mean difference",
-  "ja": "平均の差"
+  "ja": "\u5e73\u5747\u306e\u5dee"
  },
  {
   "s": "terms",
   "k": "mean",
   "en": "mean",
-  "ja": "平均"
+  "ja": "\u5e73\u5747"
  },
  {
   "s": "terms",
   "k": "mean of x",
   "en": "mean of x",
-  "ja": "x の平均"
+  "ja": "x \u306e\u5e73\u5747"
  },
  {
   "s": "terms",
   "k": "mean of y",
   "en": "mean of y",
-  "ja": "y の平均"
+  "ja": "y \u306e\u5e73\u5747"
  },
  {
   "s": "terms",
   "k": "mean of the differences",
   "en": "mean of the differences",
-  "ja": "差の平均"
+  "ja": "\u5dee\u306e\u5e73\u5747"
  },
  {
   "s": "terms",
   "k": "mean difference (x - y)",
   "en": "mean difference (x - y)",
-  "ja": "平均の差 (x - y)"
+  "ja": "\u5e73\u5747\u306e\u5dee (x - y)"
  },
  {
   "s": "terms",
   "k": "difference in location",
   "en": "difference in location",
-  "ja": "位置の差"
+  "ja": "\u4f4d\u7f6e\u306e\u5dee"
  },
  {
   "s": "terms",
   "k": "location shift",
   "en": "location shift",
-  "ja": "位置のずれ"
+  "ja": "\u4f4d\u7f6e\u306e\u305a\u308c"
  },
  {
   "s": "terms",
   "k": "location",
   "en": "location",
-  "ja": "位置"
+  "ja": "\u4f4d\u7f6e"
  },
  {
   "s": "terms",
   "k": "(pseudo)median",
   "en": "(pseudo)median",
-  "ja": "(疑似) 中央値"
+  "ja": "(\u7591\u4f3c) \u4e2d\u592e\u5024"
  },
  {
   "s": "terms",
   "k": "difference in (pseudo)median",
   "en": "difference in (pseudo)median",
-  "ja": "(疑似) 中央値の差"
+  "ja": "(\u7591\u4f3c) \u4e2d\u592e\u5024\u306e\u5dee"
  },
  {
   "s": "terms",
   "k": "odds ratio",
   "en": "odds ratio",
-  "ja": "オッズ比"
+  "ja": "\u30aa\u30c3\u30ba\u6bd4"
  },
  {
   "s": "terms",
   "k": "common odds ratio",
   "en": "common odds ratio",
-  "ja": "共通オッズ比"
+  "ja": "\u5171\u901a\u30aa\u30c3\u30ba\u6bd4"
  },
  {
   "s": "terms",
   "k": "ratio of variances",
   "en": "ratio of variances",
-  "ja": "分散比"
+  "ja": "\u5206\u6563\u6bd4"
  },
  {
   "s": "terms",
   "k": "ratio of scales",
   "en": "ratio of scales",
-  "ja": "尺度の比"
+  "ja": "\u5c3a\u5ea6\u306e\u6bd4"
  },
  {
   "s": "terms",
   "k": "probability of success",
   "en": "probability of success",
-  "ja": "成功の確率"
+  "ja": "\u6210\u529f\u306e\u78ba\u7387"
  },
  {
   "s": "terms",
   "k": "correlation",
   "en": "correlation",
-  "ja": "相関"
+  "ja": "\u76f8\u95a2"
  },
  {
   "s": "terms",
@@ -3435,25 +3423,25 @@
   "s": "terms",
   "k": "event rate",
   "en": "event rate",
-  "ja": "事象の率"
+  "ja": "\u4e8b\u8c61\u306e\u7387"
  },
  {
   "s": "terms",
   "k": "rate ratio",
   "en": "rate ratio",
-  "ja": "率の比"
+  "ja": "\u7387\u306e\u6bd4"
  },
  {
   "s": "terms",
   "k": "prop 1",
   "en": "prop 1",
-  "ja": "比率 1"
+  "ja": "\u6bd4\u7387 1"
  },
  {
   "s": "terms",
   "k": "prop 2",
   "en": "prop 2",
-  "ja": "比率 2"
+  "ja": "\u6bd4\u7387 2"
  },
  {
   "s": "terms",
@@ -3471,49 +3459,49 @@
   "s": "terms",
   "k": "difference in proportions",
   "en": "difference in proportions",
-  "ja": "比率の差"
+  "ja": "\u6bd4\u7387\u306e\u5dee"
  },
  {
   "s": "terms",
   "k": "AUC difference",
   "en": "AUC difference",
-  "ja": "AUC の差"
+  "ja": "AUC \u306e\u5dee"
  },
  {
   "s": "terms",
   "k": "difference in AUC",
   "en": "difference in AUC",
-  "ja": "AUC の差"
+  "ja": "AUC \u306e\u5dee"
  },
  {
   "s": "terms",
   "k": "variance",
   "en": "variance",
-  "ja": "分散"
+  "ja": "\u5206\u6563"
  },
  {
   "s": "terms",
   "k": "standard deviation",
   "en": "standard deviation",
-  "ja": "標準偏差"
+  "ja": "\u6a19\u6e96\u504f\u5dee"
  },
  {
   "s": "terms",
   "k": "median of x",
   "en": "median of x",
-  "ja": "x の中央値"
+  "ja": "x \u306e\u4e2d\u592e\u5024"
  },
  {
   "s": "terms",
   "k": "gaussian",
   "en": "gaussian",
-  "ja": "正規"
+  "ja": "\u6b63\u898f"
  },
  {
   "s": "terms",
   "k": "binomial",
   "en": "binomial",
-  "ja": "二項"
+  "ja": "\u4e8c\u9805"
  },
  {
   "s": "terms",
@@ -3525,60 +3513,60 @@
   "s": "terms",
   "k": "Gamma",
   "en": "Gamma",
-  "ja": "ガンマ"
+  "ja": "\u30ac\u30f3\u30de"
  },
  {
   "s": "terms",
   "k": "inverse.gaussian",
   "en": "inverse.gaussian",
-  "ja": "逆ガウス"
+  "ja": "\u9006\u30ac\u30a6\u30b9"
  },
  {
   "s": "terms",
   "k": "quasibinomial",
   "en": "quasibinomial",
-  "ja": "準二項"
+  "ja": "\u6e96\u4e8c\u9805"
  },
  {
   "s": "terms",
   "k": "quasipoisson",
   "en": "quasipoisson",
-  "ja": "準 Poisson"
+  "ja": "\u6e96 Poisson"
  },
  {
   "s": "explain",
   "k": "htest.alternative",
   "en": "Alternative hypothesis.",
-  "ja": "対立仮説です。"
+  "ja": "\u5bfe\u7acb\u4eee\u8aac\u3067\u3059\u3002"
  },
  {
   "s": "explain",
   "k": "htest.confInt",
   "en": "Confidence interval [lower, upper].",
-  "ja": "信頼区間 [下限, 上限]。"
+  "ja": "\u4fe1\u983c\u533a\u9593 [\u4e0b\u9650, \u4e0a\u9650]\u3002"
  },
  {
   "s": "explain",
   "k": "htest.estimate",
   "en": "Estimate(s) of the parameter being tested.",
-  "ja": "検定の対象となる母数の推定値です。"
+  "ja": "\u691c\u5b9a\u306e\u5bfe\u8c61\u3068\u306a\u308b\u6bcd\u6570\u306e\u63a8\u5b9a\u5024\u3067\u3059\u3002"
  },
  {
   "s": "explain",
   "k": "htest.pValue",
   "en": "p-value of the test.",
-  "ja": "検定の p 値です。"
+  "ja": "\u691c\u5b9a\u306e p \u5024\u3067\u3059\u3002"
  },
  {
   "s": "explain",
   "k": "htest.parameter",
   "en": "Parameter of the null distribution of the statistic, such as degrees of freedom.",
-  "ja": "統計量の帰無分布のパラメータです。自由度など。"
+  "ja": "\u7d71\u8a08\u91cf\u306e\u5e30\u7121\u5206\u5e03\u306e\u30d1\u30e9\u30e1\u30fc\u30bf\u3067\u3059\u3002\u81ea\u7531\u5ea6\u306a\u3069\u3002"
  },
  {
   "s": "explain",
   "k": "htest.statistic",
   "en": "Value of the test statistic.",
-  "ja": "検定統計量の値です。"
+  "ja": "\u691c\u5b9a\u7d71\u8a08\u91cf\u306e\u5024\u3067\u3059\u3002"
  }
 ]

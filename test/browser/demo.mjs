@@ -445,6 +445,9 @@ async function testRunModal(page) {
   // a model: the coefficient table
   await runCode('lm("y ~ x", { x: [1, 2, 3, 4, 5, 6], y: [2.1, 3.9, 6.2, 7.8, 10.1, 12.2] });');
   const lmReadable = await page.textContent(tid("run-readable"));
+  const lmHints = (await page.textContent(tid("run-hints"))) ?? "";
+  const lmBody = await page.$eval('[data-testid="run-readable"] pre.run-readable', (e) => e.textContent);
+  check("run: format's hints for the programmer under the text, in English, not in it (1.40.1)", lmHints.startsWith("Not shown: residuals") && !lmBody.includes("Not shown"), `${lmHints} | ${lmBody.slice(-80)}`);
   check("run: lm's Readable tab has its coefficients and its data frame", lmReadable.includes("(Intercept)") && lmReadable.includes("argument 2: 6 rows × 2 columns") && lmReadable.includes("x: n = 6, mean 3.5"), lmReadable);
   await page.click(tid("run-tab-summary"));
   const coef = await page.$$eval(`${tid("run-coef")} tbody tr`, (rows) => rows.map((r) => r.textContent));

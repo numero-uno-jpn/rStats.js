@@ -136,6 +136,8 @@ function readableOf(lib, calls, value) {
         name: c.name,
         en: lib.format(c.value),
         ja: typeof lib.localeJa === "function" ? lib.format(c.value, { locale: lib.localeJa() }) : null,
+        // the hints for the programmer (from 1.40.1 outside format's text, in English): shown under the text
+        hints: typeof lib.toBlocks === "function" ? lib.toBlocks(c.value).flatMap((b) => (b.type === "note" && b.developer === true && typeof b.text === "string" ? [b.text] : [])) : [],
         inputs: describeArgs(c.args),
       });
     } catch {

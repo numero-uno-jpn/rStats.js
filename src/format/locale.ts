@@ -309,7 +309,6 @@ const messages: Record<string, string> = {
   formula: "Formula: {formula}",
   familyLink: "Family: {family} (link: {link})",
   warnings: "Warnings:",
-  notShown: "Not shown: {names} (format(x, { full: true }) shows them)",
   values: "{n} values",
   yes: "yes",
   no: "no",
@@ -327,12 +326,11 @@ const messages: Record<string, string> = {
   heterogeneityTest: "Test for heterogeneity: Q(df = {df}) = {value}, p = {p}",
   moderatorsTest: "Test of moderators: QM(df = {df}) = {value}, p = {p}",
   modelResults: "Model results:",
-  emmSummaryNote: "Degrees of freedom, confidence intervals and tests: format(emmSummary(x))",
   arimaFit: "sigma² = {sigma2}, log likelihood = {loglik}, AIC = {aic}",
   standardDeviations: "Standard deviations:",
   rotation: "Rotation:",
   noteLine: "NOTE: {note}",
-  moreRows: "… {n} more rows (format(x, { full: true }) shows them)",
+  moreRows: "… {n} more rows",
 };
 
 /** English: the default locale, and the fallback of the others */

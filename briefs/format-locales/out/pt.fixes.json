@@ -28,5 +28,20 @@
   "before": "desvio nulo",
   "after": "deviância nula",
   "why": "Gemini's second review (pasted by the user, 2026-12-09), checked before it was taken: deviance (deviância) vs deviation (desvio), which collided; feminine (deviância nula)"
+ },
+ "m:moreRows": {
+  "before": "… mais {n} linhas (format(x, { full: true }) as mostra)",
+  "after": "… mais {n} linhas",
+  "why": "1.40.1 (the user's decision of 2026-12-09): the hints for the programmer (format(x, { full: true }), the properties not shown, emmSummary) are English, outside format's text; only that rows were left out stays in the locale's words"
+ },
+ "m:notShown": {
+  "before": "Não exibidos: {names} (format(x, { full: true }) os mostra)",
+  "after": null,
+  "why": "1.40.1 (the user's decision of 2026-12-09): the hints for the programmer (format(x, { full: true }), the properties not shown, emmSummary) are English, outside format's text; only that rows were left out stays in the locale's words (removed from the dictionary)"
+ },
+ "m:emmSummaryNote": {
+  "before": "Graus de liberdade, intervalos de confiança e testes: format(emmSummary(x))",
+  "after": null,
+  "why": "1.40.1 (the user's decision of 2026-12-09): the hints for the programmer (format(x, { full: true }), the properties not shown, emmSummary) are English, outside format's text; only that rows were left out stays in the locale's words (removed from the dictionary)"
  }
 }

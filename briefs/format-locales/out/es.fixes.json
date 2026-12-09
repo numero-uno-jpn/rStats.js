@@ -88,5 +88,20 @@
   "before": "valor p de la prueba.",
   "after": "Valor p de la prueba.",
   "why": "Gemini's second review (pasted by the user, 2026-12-09), checked before it was taken: capital as the other explanations"
+ },
+ "m:moreRows": {
+  "before": "… {n} filas más (format(x, { full: true }) las muestra)",
+  "after": "… {n} filas más",
+  "why": "1.40.1 (the user's decision of 2026-12-09): the hints for the programmer (format(x, { full: true }), the properties not shown, emmSummary) are English, outside format's text; only that rows were left out stays in the locale's words"
+ },
+ "m:notShown": {
+  "before": "No mostrados: {names} (format(x, { full: true }) los muestra)",
+  "after": null,
+  "why": "1.40.1 (the user's decision of 2026-12-09): the hints for the programmer (format(x, { full: true }), the properties not shown, emmSummary) are English, outside format's text; only that rows were left out stays in the locale's words (removed from the dictionary)"
+ },
+ "m:emmSummaryNote": {
+  "before": "Grados de libertad, intervalos de confianza y pruebas: format(emmSummary(x))",
+  "after": null,
+  "why": "1.40.1 (the user's decision of 2026-12-09): the hints for the programmer (format(x, { full: true }), the properties not shown, emmSummary) are English, outside format's text; only that rows were left out stays in the locale's words (removed from the dictionary)"
  }
 }

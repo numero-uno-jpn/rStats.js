@@ -72,7 +72,8 @@ export function format(x: unknown, options: FormatOptions = {}): string {
 }
 
 /**
- * Writes {@link format}'s text to the console.
+ * Writes {@link format}'s text to the console, then the hints for the programmer in English (the properties not
+ * shown and how to show them), which are not part of the text.
  * Not an R function. It is the counterpart of print in R.
  *
  * @category Output
@@ -81,4 +82,6 @@ export function print(x: unknown, options: FormatOptions = {}): void {
   checkOptions(options, PRINT_KEYS, "print"); // generated: option-keys.mjs
   checkOptions(nestedOptions(options, "locale"), PRINT_LOCALE_KEYS, "print", "locale"); // generated: option-keys.mjs
   console.log(format(x, options));
+  const hints = toBlocks(x, options).flatMap((b) => (b.type === "note" && b.developer === true && typeof b.text === "string" ? [b.text] : []));
+  if (hints.length > 0) console.log(hints.join("\n"));
 }

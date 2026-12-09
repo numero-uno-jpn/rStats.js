@@ -220,6 +220,7 @@ export function createRunModal(ctx) {
           { class: "run-readable-item", "data-testid": "run-readable-item" },
           h("h4", { class: "run-readable-name mono", text: e.name ?? t("run.readable.last") }),
           h("pre", { class: "run-console run-readable", tabindex: "0", text: ja ? (e.ja ?? e.en) : e.en }),
+          e.hints?.length ? h("p", { class: "run-hints mono", "data-testid": "run-hints", text: e.hints.join("\n") }) : null,
           inputsView(e.inputs, "run-inputs"),
         ),
       ),

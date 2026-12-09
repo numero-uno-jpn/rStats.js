@@ -47,7 +47,7 @@ each function in detail: [the API reference](https://numero-uno-jpn.github.io/rS
 | --- | --- | --- |
 | (not in R) | `format` | A result as readable text: a test as R prints it, a fitted model with its coefficient table, any other object field by field. |
 | (not in R) | `localeJa` | The Japanese words of `format` and `print`: pass `{ locale: localeJa() }`. |
-| (not in R) | `print` | Writes `format`'s text to the console. |
+| (not in R) | `print` | Writes `format`'s text to the console, then the hints for the programmer in English, which are not part of the text. |
 | (not in R) | `toBlocks` | The language-neutral blocks of a result, for a renderer of your own. |
 
 ## Reading data files (`rStats.js/io`)

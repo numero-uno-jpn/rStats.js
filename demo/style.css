@@ -735,6 +735,14 @@ thead th {
 .run-readable-item + .run-readable-item {
   margin-top: 18px;
 }
+/* format's hints for the programmer (English, outside its text, from 1.40.1), under the text */
+.run-hints {
+  margin: 4px 0 0;
+  font-size: 0.8rem;
+  color: var(--muted);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
 .run-readable-name {
   margin: 0 0 6px;
   font-size: 1rem;

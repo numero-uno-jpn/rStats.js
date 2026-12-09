@@ -50,11 +50,16 @@ export function walk(x0: unknown, o: WalkOptions): Block[] {
 function limitRows(t: Extract<Block, { type: "table" }>, full: boolean): Block[] {
   if (full || t.cells.length <= TOP_ROWS) return [t];
   const more = t.cells.length - TOP_ROWS;
-  return [{ ...t, cells: t.cells.slice(0, TOP_ROWS), ...(t.rowNames !== undefined && { rowNames: t.rowNames.slice(0, TOP_ROWS) }) }, { type: "note", text: { msg: "moreRows", params: { n: String(more) } } }];
+  // (that rows were left out is part of the result, in the locale's words; how to show them is a hint for the programmer)
+  return [
+    { ...t, cells: t.cells.slice(0, TOP_ROWS), ...(t.rowNames !== undefined && { rowNames: t.rowNames.slice(0, TOP_ROWS) }) },
+    { type: "note", text: { msg: "moreRows", params: { n: String(more) } } },
+    { type: "note", developer: true, text: "format(x, { full: true }) shows all the rows" },
+  ];
 }
 
-/** The note of what was not shown goes after a layout's tail */
+/** The hints for the programmer (what was not shown) go after a layout's tail */
 function moveNoteLast(blocks: Block[]): Block[] {
-  const notes = blocks.filter((b) => b.type === "note" && typeof b.text === "object" && "msg" in b.text && b.text.msg === "notShown");
+  const notes = blocks.filter((b) => b.type === "note" && b.developer === true);
   return [...blocks.filter((b) => !notes.includes(b)), ...notes];
 }

@@ -313,7 +313,7 @@ const emmGrid: Family = {
       ...(se !== undefined ? [Number.isNaN(est[i]!) ? "" : num(se[i]!)] : []),
     ]);
     const head: Block[] = [{ type: "table", columns, cells }];
-    head.push({ type: "note", text: msg("emmSummaryNote") });
+    head.push({ type: "note", developer: true, text: "Degrees of freedom, confidence intervals and tests: format(emmSummary(x))" });
     return { head, used: new Set(Object.keys(x)), only: new Set() };
   },
 };
