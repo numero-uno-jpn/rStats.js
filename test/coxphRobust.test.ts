@@ -161,15 +161,19 @@ describe("coxph with the robust variance", () => {
     const cl = [1, 1, 2, 2, 3, 3, 4, 4, 5, 5];
     const full = coxph(time, status, x, { cluster: cl });
     const withNA = coxph([...time, 3.5, 6.5], [...status, 1, 0], [...x, [0.2], [0.8]], { cluster: [...cl, null, NaN] });
-    expect(withNA).toEqual(full);
+    // (but for residualInputs, the arrays given, which coxphResiduals refits from)
+    const { residualInputs: _a, ...rest } = withNA;
+    const { residualInputs: _b, ...restFull } = full;
+    expect(rest).toEqual(restFull);
   });
 
   it("warns that a cluster is ignored without the robust variance", () => {
     const r = coxph(time, status, x, { cluster: [1, 1, 2, 2, 3, 3, 4, 4, 5, 5], robust: false });
     expect(r.usedRobust).toBe(false);
     expect(r.warnings).toEqual(["cluster specified with robust=FALSE, cluster ignored"]);
-    const { warnings, ...rest } = r;
-    const { warnings: none, ...plain } = coxph(time, status, x);
+    // (but for residualInputs, the arrays and options given, which coxphResiduals refits from)
+    const { warnings, residualInputs: _a, ...rest } = r;
+    const { warnings: none, residualInputs: _b, ...plain } = coxph(time, status, x);
     expect(rest).toEqual(plain);
     expect(none).toEqual([]);
   });

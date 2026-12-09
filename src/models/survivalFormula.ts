@@ -410,7 +410,7 @@ export function survfitGroups(formula: string, data: DataFrame): { frame: SurvFr
   return { frame: kept, groups: { codes: keep.map((r) => re.get(groupCodes.codes[r]!)!), names: used.map((c) => groupCodes.names[c]!) } };
 }
 
-/** What the formula fits of survival keep (not enumerable) */
+/** What the formula fits of survival keep (their field `survInfo`) */
 export interface SurvFormulaInfo {
   coefNames: string[];
   termLabels: string[];
@@ -427,18 +427,17 @@ export function strataNamesOf(info: SurvFormulaInfo, newdata: DataFrame): (strin
   return codes.map((c) => (c < 0 ? null : levels[c]!));
 }
 
-const SURV_INFO = new WeakMap<object, SurvFormulaInfo>();
-
-/** Keeps the formula information with a survival fit, and the prediction information */
+/** Keeps the formula information with a survival fit (its field `survInfo`), and the prediction information */
 export function attachSurvInfo<T extends object>(fit: T, f: SurvFrame): T {
   const info: SurvFormulaInfo = { coefNames: f.colNames, termLabels: f.termLabels, assign: f.assign };
   if (f.strata !== undefined) info.strataNames = f.strata.names;
   if (f.strataCall !== undefined) info.strataCall = f.strataCall;
-  SURV_INFO.set(fit, info);
+  (fit as { survInfo?: SurvFormulaInfo }).survInfo = info;
   const pi = formulaModelInfo({ response: undefined, rhs: f.rhs }, f.design, f.data, undefined, f.rhs);
   return attachFormulaInfo(fit, pi);
 }
 
 export function survInfoOf(fit: object): SurvFormulaInfo | undefined {
-  return SURV_INFO.get(fit);
+  const info = (fit as { survInfo?: unknown }).survInfo;
+  return typeof info === "object" && info !== null ? (info as SurvFormulaInfo) : undefined;
 }

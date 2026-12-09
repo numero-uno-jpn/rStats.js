@@ -146,8 +146,10 @@ describe("survreg", () => {
 
   it("retains finite prediction standard errors when exp(eta) overflows", () => {
     const fit = survreg([1, 2, 3, 4], [1, 1, 1, 1], [], { dist: "lognormal", scale: 1 });
+    // (without the fit's numericState, its covariance in scaled coordinates, which would be used instead of `var`)
+    const { numericState: _scaled, ...fields } = fit;
     const extreme = {
-      ...fit,
+      ...fields,
       linearPredictors: Array(fit.n).fill(710),
       var: [[1e-10]],
     };

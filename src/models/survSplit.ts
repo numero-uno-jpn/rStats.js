@@ -4,7 +4,7 @@
 // Written for rStats.js (no ported code) from oracle/survival126-behaviour.md (experiments/survival126-log.md,
 // experiment 6; the help pages of survSplit and tmerge read as documentation).
 
-import { sharedWeakMap } from "../internal/sharedWeakMap.js";
+import { attachState, stateOf } from "../internal/fitState.js";
 import { parseFormula } from "./formula.js";
 import { deparseExpr, evalExpr, type Expr } from "./formulaExpr.js";
 import type { DataFrame } from "./modelFrame.js";
@@ -242,7 +242,8 @@ interface TmergeState {
   tstopname: string;
   counts: Record<string, Record<TmergeMatchType, number>>;
 }
-const TMERGE = sharedWeakMap<object, TmergeState>("tmergeState");
+// (kept with the data frame returned, not enumerable (attachState): a field would be a column of the data frame)
+const TMERGE = "tmerge";
 
 /**
  * The counts of the match types of each operation of the calls that made a {@link tmerge} result (R's
@@ -259,7 +260,7 @@ const TMERGE = sharedWeakMap<object, TmergeState>("tmergeState");
  * @category Survival analysis
  */
 export function tmergeCounts(x: DataFrame): Record<string, Record<TmergeMatchType, number>> {
-  const s = TMERGE.get(x);
+  const s = typeof x === "object" && x !== null ? stateOf<TmergeState>(x, TMERGE) : undefined;
   if (s === undefined) throw new TypeError("not a result of tmerge");
   return structuredClone(s.counts);
 }
@@ -292,7 +293,7 @@ export function tmergeCounts(x: DataFrame): Record<string, Record<TmergeMatchTyp
 export function tmerge(data1: DataFrame, data2: DataFrame, options: TmergeOptions): DataFrame {
   checkOptions(options, TMERGE_KEYS, "tmerge"); // generated: option-keys.mjs
   if (typeof data1 !== "object" || data1 === null || typeof data2 !== "object" || data2 === null) throw new TypeError("data1 and data2 must be objects of columns");
-  const prev = TMERGE.get(data1);
+  const prev = stateOf<TmergeState>(data1, TMERGE);
   const { id, ops = {}, delay = 0, naRm = true, tdcstart = NaN } = options;
   if (typeof ops !== "object" || ops === null) throw new TypeError("'ops' must be an object of operations");
   // R: "delay option must be a number >= 0"
@@ -460,6 +461,6 @@ export function tmerge(data1: DataFrame, data2: DataFrame, options: TmergeOption
   const allCols: string[] = [];
   for (const r of rows) for (const c of Object.keys(r)) if (!allCols.includes(c)) allCols.push(c);
   const out: DataFrame = Object.fromEntries(allCols.map((c) => [c, rows.map((r) => (r[c] === undefined ? null : r[c]!))])) as DataFrame;
-  TMERGE.set(out, { eventVars, idname, tstartname, tstopname, counts });
+  attachState<TmergeState>(out, TMERGE, { eventVars, idname, tstartname, tstopname, counts });
   return out;
 }

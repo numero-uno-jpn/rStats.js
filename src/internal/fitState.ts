@@ -17,6 +17,8 @@ const keyOf = (name: string): symbol => Symbol.for(`rstats.js:${name}`);
  */
 export const STATE_FIELDS: ReadonlySet<string> = new Set([
   "formulaInfo", "formulaState", "fitOptions", "inputRowCount", "usedRows", "weightExponent",
+  // survival
+  "survInfo", "residualInputs", "coxFrame", "varUnits", "coxZphData", "formulaParts", "numericState", "waldState",
 ]);
 
 /** A shallow copy of a plain object without the fields of STATE_FIELDS (the object itself when it has none) */

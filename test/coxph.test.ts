@@ -74,7 +74,11 @@ describe("coxph", () => {
     const x = [[1.2], [0.3], [-0.5], [2], [0.7], [0.1], [-1.1], [0.4]];
     const full = coxph(time, status, x);
     const withNA = coxph([...time, NaN, 7], [...status, 1, 1], [...x, [0.2], [NaN]]);
-    expect(withNA).toEqual(full);
+    // (but for residualInputs, the arrays given, which coxphResiduals refits from)
+    const { residualInputs: inputs, ...rest } = withNA;
+    const { residualInputs: _full, ...restFull } = full;
+    expect(rest).toEqual(restFull);
+    expect(inputs?.nInput).toBe(10);
   });
 
   it("rejects invalid arguments", () => {
