@@ -100,8 +100,9 @@ function squared(a: readonly number[], b: readonly number[]): number {
   return s;
 }
 function nearest(row: readonly number[], centers: readonly (readonly number[])[]): number {
-  let best = 0, value = squared(row, centers[0]!);
-  for (let j = 1; j < centers.length; j++) {
+  // (a NaN distance, to the centre of a cluster that emptied, is never the least)
+  let best = 0, value = Infinity;
+  for (let j = 0; j < centers.length; j++) {
     const d = squared(row, centers[j]!);
     if (d < value) { best = j; value = d; }
   }
@@ -157,7 +158,9 @@ function lloyd(rows: number[][], initial: number[][], iterMax: number): { cluste
     cluster = next;
     if (!changed) return { cluster, iter, converged: true };
     const stats = means(rows, cluster, k, rows[0]!.length);
-    for (let g = 0; g < k; g++) if (stats.size[g]! > 0) centers[g] = stats.centers[g]!;
+    // a cluster that empties gets the mean of no rows, NaN, and takes no row again (as R's: on 10000 values with many
+    // ties, the sizes agree only so; experiments/clusteredge-probe8)
+    for (let g = 0; g < k; g++) centers[g] = stats.size[g]! > 0 ? stats.centers[g]! : centers[g]!.map(() => NaN);
   }
   return { cluster, iter: iterMax + 1, converged: false };
 }
@@ -193,11 +196,17 @@ function macqueen(rows: number[][], initial: number[][], iterMax: number): { clu
   }
   return { cluster, iter: converged ? iter : iterMax + 1, converged };
 }
-function hartiganWong(rows: number[][], initial: number[][], iterMax: number): { cluster: number[]; iter: number; converged: boolean } {
+function hartiganWong(rows: number[][], initial: number[][], iterMax: number): { cluster: number[]; iter: number; converged: boolean; stalled?: number } {
   // Hartigan & Wong (1979), from the paper's description (not from AS 136's code): an optimal-transfer stage over a
   // live set of clusters, then a quick-transfer stage between each point's closest and second-closest clusters,
   // repeated until an optimal-transfer pass moves nothing. iter counts the optimal-transfer passes; R reports
-  // iter.max + 1 at the limit (kmeans_iter_Hartigan-Wong_1..5)
+  // iter.max + 1 at the limit (kmeans_iter_Hartigan-Wong_1..5). A quick-transfer stage may not settle when points are
+  // extremely close (rounding in the centres' updates moves a point back and forth): R stops the whole fit after 50 n
+  // steps of the stage (one step per point looked at), returns the clusters as they are with ifault 4 and the warning
+  // "Quick-TRANSfer stage steps exceeded maximum (= 50 n)", whatever iter.max (experiments/clusteredge-probe4: 150000
+  // for 3000 rows, 100000 for 2000). Without the limit the loop never ended. Where the stage stops in its cycle
+  // depends on the last bits of the centres: on probe 4's 2000 rows the clusters are R's, on its 3000 rows the sizes
+  // of three clusters differ by 2 to 8. stalled is that maximum.
   const n = rows.length, k = initial.length, p = rows[0]!.length;
   const ic1 = new Array<number>(n), ic2 = new Array<number>(n);
   for (let i = 0; i < n; i++) {
@@ -243,8 +252,10 @@ function hartiganWong(rows: number[][], initial: number[][], iterMax: number): {
     }
     if (!moved) return { cluster: ic1, iter, converged: true };
     // quick transfer: until n consecutive steps move nothing
-    let quiet = 0;
+    let quiet = 0, steps = 0;
+    const maxSteps = 50 * n;
     for (let i = 0; quiet < n; i = (i + 1) % n) {
+      if (++steps > maxSteps) return { cluster: ic1, iter, converged: true, stalled: maxSteps };
       const l1 = ic1[i]!, l2 = ic2[i]!;
       if (size[l1]! > 1 && addCost(i, l2) < removeCost(i, l1)) { move(i, l1, l2); updated[l1] = t; updated[l2] = t; quiet = 0; }
       else quiet++;
@@ -332,11 +343,16 @@ export function kmeans(
   for (const row of rows) for (const value of row) magnitude = Math.max(magnitude, Math.abs(value));
   for (const initial of initialSets) for (const row of initial) for (const value of row) magnitude = Math.max(magnitude, Math.abs(value));
   const rescale = magnitude > 2 ** 512 || (magnitude > 0 && magnitude < 2 ** -512);
+  // by a power of 2, so that the division is exact: the same doubles, scaled, as R computes with where its squares
+  // stay in range (before 1.40.2 the largest value itself, whose division rounded every value: on 1e150 x (1e15 +
+  // values) the differences, 1e-14 of the values, moved by a percent; fuzz1351-multivariate-clusteredge)
+  if (rescale) magnitude = 2 ** Math.min(1023, Math.ceil(Math.log2(magnitude)));
   const workRows = rescale ? rows.map((row) => row.map((value) => value / magnitude)) : rows;
   const workInitialSets = rescale ? initialSets.map((set) => set.map((row) => row.map((value) => value / magnitude))) : initialSets;
   let best: KmeansFit | null = null;
   let bestW = Infinity;
   let anyNotConverged = false;
+  let stalled: number | undefined;
   for (const initial of workInitialSets) {
     // One cluster: R does no iteration (iter 1, ifault NULL for every algorithm; kmeans_k1_*)
     const result = k === 1 ? { cluster: new Array<number>(n).fill(0), iter: 1, converged: true }
@@ -349,8 +365,10 @@ export function kmeans(
       warnings.push("empty cluster: try a better set of initial centers", "empty cluster: try a better set of initial centers");
     }
     if (!result.converged) anyNotConverged = true;
+    const qtran = (result as { stalled?: number }).stalled;
+    if (qtran !== undefined) stalled = qtran;
     const fit = fitStats(workRows, result.cluster, k, data.colNames, data.rowNames, result.iter,
-      algorithm === "Hartigan-Wong" && k > 1 ? (result.converged ? 0 : 2) : (result.converged ? null : 2), warnings);
+      algorithm === "Hartigan-Wong" && k > 1 ? (qtran !== undefined ? 4 : result.converged ? 0 : 2) : (result.converged ? null : 2), warnings);
     if (fit.totWithinss < bestW) { best = fit; bestW = fit.totWithinss; }
   }
   // Return centers and sums of squares on the caller's original scale.
@@ -363,6 +381,7 @@ export function kmeans(
     best!.betweenss = restoreSquare(best!.betweenss);
   }
   // R warns once when any start stopped at iter.max, even when the kept start converged (kmeans_seed_nstart_lloyd)
+  if (stalled !== undefined) best!.warnings.push(`Quick-TRANSfer stage steps exceeded maximum (= ${stalled})`);
   if (anyNotConverged) best!.warnings.push(`did not converge in ${maxIterations} ${maxIterations === 1 ? "iteration" : "iterations"}`);
   return reported("kmeans", best!);
 }

@@ -127,43 +127,39 @@ export function hclust(d: DistResult, options: HclustOptions = {}): HclustFit {
   for (let i = 0; i < n; i++) { rank[i] = i; node[i] = i; sizes[i] = options.members?.[i] ?? 1; minLeaf[i] = i; }
   const merge = new Array<number[]>(n - 1);
   const height = new Array<number>(n - 1);
-  const nnc = n > 200;
-  let chain: number[] = [];
+  // Each step merges the pair of the least key (distance, then the smaller of the two clusters' least leaves, then the
+  // larger), the order of R's merges (the fixtures). Every active cluster keeps its nearest cluster by that key, so a
+  // step looks at n clusters and a merge renews only the clusters whose nearest was one of the two merged: the same
+  // merges as a search of all pairs at every step, in O(n^2). (Until 1.40.1 a nearest-neighbour chain was used above
+  // 200 objects: it returned the merges in the order of the chain, not by height, so heights were not monotone and
+  // cutree cut the wrong tree; experiments/clusteredge-probe5.)
+  const nearest = new Int32Array(n).fill(-1);
+  const nearestDistance = new Float64Array(n).fill(Infinity);
+  // whether the pair (i, j) at distance v comes before the pair (i, k) at distance w
+  const before = (i: number, j: number, v: number, k: number, w: number): boolean => {
+    if (k < 0 || v < w) return true;
+    if (v > w) return false;
+    const lo = Math.min(minLeaf[i]!, minLeaf[j]!), hi = Math.max(minLeaf[i]!, minLeaf[j]!);
+    const lo2 = Math.min(minLeaf[i]!, minLeaf[k]!), hi2 = Math.max(minLeaf[i]!, minLeaf[k]!);
+    return lo < lo2 || (lo === lo2 && hi < hi2);
+  };
+  const renew = (i: number): void => {
+    let best = -1, bestValue = Infinity;
+    for (let j = 0; j < n; j++) if (active[j] && j !== i) {
+      const value = distances[index(n, i, j)]!;
+      if (before(i, j, value, best, bestValue)) { best = j; bestValue = value; }
+    }
+    nearest[i] = best; nearestDistance[i] = bestValue;
+  };
+  for (let i = 0; i < n; i++) renew(i);
 
   for (let step = 0; step < n - 1; step++) {
-    let a = -1, b = -1, best = Infinity;
-    if (!nnc) {
-      let bestLo = Infinity, bestHi = Infinity;
-      for (let i = 0; i < n; i++) if (active[i]) {
-        for (let j = i + 1; j < n; j++) if (active[j]) {
-          const value = distances[index(n, i, j)]!;
-          const lo = Math.min(minLeaf[i]!, minLeaf[j]!);
-          const hi = Math.max(minLeaf[i]!, minLeaf[j]!);
-          if (value < best || (value === best && (lo < bestLo || (lo === bestLo && hi < bestHi)))) {
-            best = value; a = i; b = j; bestLo = lo; bestHi = hi;
-          }
-        }
-      }
-    } else {
-      if (chain.length === 0) {
-        let first = -1, firstRank = Infinity;
-        for (let i = 0; i < n; i++) if (active[i] && rank[i]! < firstRank) { first = i; firstRank = rank[i]!; }
-        chain.push(first);
-      }
-      while (true) {
-        const last = chain[chain.length - 1]!;
-        let nearest = -1, nearestDistance = Infinity, nearestLeaf = Infinity;
-        for (let j = 0; j < n; j++) if (active[j] && j !== last) {
-          const value = distances[index(n, last, j)]!;
-          if (value < nearestDistance || (value === nearestDistance && minLeaf[j]! < nearestLeaf)) {
-            nearest = j; nearestDistance = value; nearestLeaf = minLeaf[j]!;
-          }
-        }
-        if (chain.length > 1 && nearest === chain[chain.length - 2]) {
-          a = last; b = nearest; best = nearestDistance;
-          break;
-        }
-        chain.push(nearest);
+    let a = -1, b = -1, best = Infinity, bestLo = Infinity, bestHi = Infinity;
+    for (let i = 0; i < n; i++) if (active[i]) {
+      const j = nearest[i]!, value = nearestDistance[i]!;
+      const lo = Math.min(minLeaf[i]!, minLeaf[j]!), hi = Math.max(minLeaf[i]!, minLeaf[j]!);
+      if (a < 0 || value < best || (value === best && (lo < bestLo || (lo === bestLo && hi < bestHi)))) {
+        best = value; a = i; b = j; bestLo = lo; bestHi = hi;
       }
     }
     if (a < 0 || b < 0) throw new Error("unable to find a finite pair of clusters");
@@ -185,13 +181,15 @@ export function hclust(d: DistResult, options: HclustOptions = {}): HclustFit {
     sizes[a] = sizeA + sizeB;
     minLeaf[a] = Math.min(minLeaf[a]!, minLeaf[b]!);
     rank[a] = n + step;
-    if (nnc) {
-      // The prefix still describes the same nearest-neighbor path: only the last two
-      // clusters were merged, so resume from the preceding cluster instead of
-      // rebuilding the path from its first active leaf after every merge.
-      chain.length -= 2;
-    } else {
-      chain = [];
+    // the merged cluster (kept at a) and those whose nearest was a or b look again; the others compare their nearest
+    // with the merged cluster, the only distance of theirs that changed
+    renew(a);
+    for (let c = 0; c < n; c++) if (active[c] && c !== a) {
+      if (nearest[c] === a || nearest[c] === b) renew(c);
+      else {
+        const value = distances[index(n, a, c)]!;
+        if (before(c, a, value, nearest[c]!, nearestDistance[c]!)) { nearest[c] = a; nearestDistance[c] = value; }
+      }
     }
   }
 

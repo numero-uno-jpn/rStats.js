@@ -1,0 +1,8 @@
+case 71: k = 2  BIC: 1035.0066917050358 
+Warning message:
+In cluster.1d.dp(x, k, y, method, estimate.k, "L2", deparse(substitute(x)),  :
+  Max number of clusters is greater than the unique number of
+elements in the input vector, and k.max is set to the number of
+unique number of input values.
+
+case 93: k = 1  BIC: 383.52017878674349 353.83496887599682 303.37983966171015 

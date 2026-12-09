@@ -118,13 +118,27 @@ export function ckmeans(x: readonly number[], k: number | readonly [number, numb
   const order = xs.map((_, i) => i).sort((a, b) => xs[a]! - xs[b]! || a - b);
   const sx = order.map((i) => xs[i]!);
   const sw = order.map((i) => w[i]!);
-  // prefix sums of the weights, and of the weighted values and squares about the median (fewer cancellations)
+  // Everything is computed on z = (x - median) / unit, unit the power of 2 at or above the largest |x - median|: the
+  // differences from the median are exact where values share a large common part (1e15 + 10), and z keeps squares in
+  // range (values near 1e300 or 1e-300). Dividing by a power of 2 is exact, so the dynamic programme's choices are
+  // those on x - median. Centres, sums of squares and the BIC are taken back to x at the end: x = median + unit z, sums
+  // of squares times unit^2 (out of range they are Infinity or 0), log-likelihoods minus (sum of weights) log(unit).
+  // (Before 1.40.2 the squares about the median overflowed near 1e300, so one cluster was chosen with a NaN BIC, and
+  // the sums of squares were taken about centres rounded near 1e15: fuzz1351-multivariate-clusteredge.)
   const shift = sx[Math.floor(n / 2)]!;
+  // the differences halved first, so that they do not overflow (values of both signs near 1e308)
+  const big = Math.abs(sx[0]!) > 2 ** 1000 || Math.abs(sx[n - 1]!) > 2 ** 1000;
+  const diff = (v: number): number => (big ? v / 2 - shift / 2 : v - shift);
+  const span = Math.max(Math.abs(diff(sx[0]!)), Math.abs(diff(sx[n - 1]!)));
+  const unitExp = span > 0 ? Math.ceil(Math.log2(span)) + (big ? 1 : 0) : 0;
+  // (big: diff is (v - shift) / 2, and the unit may pass 2^1024: half of it is used)
+  const half = 2 ** (unitExp - 1);
+  const sz = sx.map((v) => (big ? diff(v) / half : diff(v) / (2 * half)));
   const W = new Float64Array(n + 1);
   const S1 = new Float64Array(n + 1);
   const S2 = new Float64Array(n + 1);
   for (let i = 0; i < n; i++) {
-    const v = sx[i]! - shift;
+    const v = sz[i]!;
     W[i + 1] = W[i]! + sw[i]!;
     S1[i + 1] = S1[i]! + sw[i]! * v;
     S2[i + 1] = S2[i]! + sw[i]! * v * v;
@@ -182,6 +196,7 @@ export function ckmeans(x: readonly number[], k: number | readonly [number, numb
     }
     return { start };
   };
+  // the centres and sums of squares of a split on z
   const stats = (split: Split) => {
     const kk = split.start.length - 1;
     const centers: number[] = [];
@@ -189,26 +204,26 @@ export function ckmeans(x: readonly number[], k: number | readonly [number, numb
     const size: number[] = [];
     for (let c = 0; c < kk; c++) {
       let sw0 = 0;
-      let s = 0;
-      for (let i = split.start[c]!; i < split.start[c + 1]!; i++) {
-        sw0 += sw[i]!;
-        s += sw[i]! * sx[i]!;
-      }
-      const m = s / sw0;
-      // the sum of squares about the mean taken from the first value (exact for equal values: 0, where the mean's last
-      // bit would overflow the square of values near 1e300)
-      const x0 = sx[split.start[c]!]!;
+      for (let i = split.start[c]!; i < split.start[c + 1]!; i++) sw0 += sw[i]!;
+      // the mean taken from the first value (equal values: their value, and a sum of squares of 0)
+      const z0 = sz[split.start[c]!]!;
       let d = 0;
-      for (let i = split.start[c]!; i < split.start[c + 1]!; i++) d += sw[i]! * (sx[i]! - x0);
-      const mc = x0 + d / sw0;
+      for (let i = split.start[c]!; i < split.start[c + 1]!; i++) d += sw[i]! * (sz[i]! - z0);
+      const mc = z0 + d / sw0;
       let ss = 0;
-      for (let i = split.start[c]!; i < split.start[c + 1]!; i++) ss += sw[i]! * (sx[i]! - mc) ** 2;
-      centers.push(m);
+      for (let i = split.start[c]!; i < split.start[c + 1]!; i++) ss += sw[i]! * (sz[i]! - mc) ** 2;
+      centers.push(mc);
       withinss.push(ss);
       size.push(sw0);
     }
     return { centers, withinss, size };
   };
+  // back to x: a location, and a sum of squares
+  const toX = (z: number): number => (big ? 2 * (shift / 2 + z * half) : shift + z * (2 * half));
+  const toSquares = (q: number): number => (big ? ((q * half) * half) * 4 : (q * (2 * half)) * (2 * half));
+  // the sum of the weights in the log-likelihoods (the weights when they differ, else one per value)
+  const weighted = sw.some((v) => v !== sw[0]);
+  const logUnit = 2 * (weighted ? sw.reduce((a, b) => a + b, 0) : n) * unitExp * Math.LN2;
   const bics: { k: number; bic: number }[] = [];
   let bestK = kmin;
   let bestBic = -Infinity;
@@ -216,7 +231,7 @@ export function ckmeans(x: readonly number[], k: number | readonly [number, numb
   if (distinct === 1) bics.push({ k: 1, bic: 0 });
   for (let kk = kmin; kk <= kmax && distinct > 1; kk++) {
     const st = stats(splitOf(kk));
-    const b = bic(sx, sw, splitOf(kk), st, est);
+    const b = bic(sz, sw, splitOf(kk), st, est) - logUnit;
     bics.push({ k: kk, bic: b });
     // (the first k of the largest BIC)
     if (b > bestBic) {
@@ -228,23 +243,21 @@ export function ckmeans(x: readonly number[], k: number | readonly [number, numb
   if (kmin < kmax && bestK === kmin && kmin > 1) warnings.push("Min number of clusters used. Consider decreasing k!\n");
   if (kmin < kmax && bestK === kmax && kmax < n) warnings.push("Max number of clusters used. Consider increasing k!\n");
   const split = splitOf(bestK);
-  const { centers, withinss, size } = stats(split);
+  const zs = stats(split);
+  const { size } = zs;
   const cluster = new Array<number>(n);
   for (let c = 0; c < bestK; c++) for (let i = split.start[c]!; i < split.start[c + 1]!; i++) cluster[order[i]!] = c + 1;
   let wsum = 0;
-  let s = 0;
-  for (let i = 0; i < n; i++) {
-    wsum += sw[i]!;
-    s += sw[i]! * sx[i]!;
-  }
+  for (let i = 0; i < n; i++) wsum += sw[i]!;
   let dev = 0;
-  for (let i = 0; i < n; i++) dev += sw[i]! * (sx[i]! - sx[0]!);
-  const gm = sx[0]! + dev / wsum;
-  let totss = 0;
-  for (let i = 0; i < n; i++) totss += sw[i]! * (sx[i]! - gm) ** 2;
-  const totWithinss = withinss.reduce((a, b) => a + b, 0);
+  for (let i = 0; i < n; i++) dev += sw[i]! * (sz[i]! - sz[0]!);
+  const gm = sz[0]! + dev / wsum;
+  let totZ = 0;
+  for (let i = 0; i < n; i++) totZ += sw[i]! * (sz[i]! - gm) ** 2;
+  const withinZ = zs.withinss.reduce((a, b) => a + b, 0);
   return reported("ckmeans", {
-    cluster, centers, withinss, size, totss, totWithinss, betweenss: totss - totWithinss,
+    cluster, centers: zs.centers.map(toX), withinss: zs.withinss.map(toSquares), size, totss: toSquares(totZ),
+    totWithinss: toSquares(withinZ), betweenss: toSquares(totZ - withinZ),
     bic: typeof k === "number" ? bics.filter((b) => b.k === bestK) : bics,
     warnings,
   });

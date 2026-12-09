@@ -9,7 +9,7 @@
 import { pretty } from "../descriptive/hist.js";
 import { quantile } from "../descriptive/quantile.js";
 import { mean as meanOf, standardDeviation } from "../internal/summary.js";
-import { reported } from "../internal/warnings.js";
+import { reported, unreported } from "../internal/warnings.js";
 import { dist } from "./dist.js";
 import { hclust, cutree } from "./hclust.js";
 import { kmeans } from "./kmeans.js";
@@ -137,10 +137,17 @@ function midpointBreaks(classes: readonly (readonly number[])[], min: number, ma
 function optimalRuns(x: readonly number[], k: number): number[] {
   const n = x.length;
   const m0 = x[Math.floor(n / 2)]!;
+  // the differences from the median divided by a power of 2 at or above the largest of them: the same choices as on
+  // the differences (the division is exact), with squares in range near 1e300 (before 1.40.2 they overflowed and
+  // the breaks were wrong: fuzz1351-multivariate-clusteredge); halved first where they could overflow
+  const big = Math.abs(x[0]!) > 2 ** 1000 || Math.abs(x[n - 1]!) > 2 ** 1000;
+  const diff = (v: number): number => (big ? v / 2 - m0 / 2 : v - m0);
+  const span = Math.max(Math.abs(diff(x[0]!)), Math.abs(diff(x[n - 1]!)));
+  const unit = span > 0 ? 2 ** Math.ceil(Math.log2(span)) : 1;
   const S1 = new Float64Array(n + 1);
   const S2 = new Float64Array(n + 1);
   for (let i = 0; i < n; i++) {
-    const v = x[i]! - m0;
+    const v = diff(x[i]!) / unit;
     S1[i + 1] = S1[i]! + v;
     S2[i + 1] = S2[i]! + v * v;
   }
@@ -279,11 +286,15 @@ export function classIntervals(x: readonly (number | null)[], n?: number, option
       case "headtails": {
         const thr = options.thr ?? 0.4;
         const out = [min];
+        // the break is the mean (as R's); which values are above it is decided on the values less the minimum
+        // (differences of the data: exact where they share a large common part, whose mean the doubles near 1e15 round
+        // to their grid, which would misplace the head; fuzz1351-multivariate-clusteredge)
         let cur = v;
         for (;;) {
-          const m = meanOf(cur);
-          out.push(m);
-          const head = cur.filter((t) => t > m);
+          out.push(meanOf(cur));
+          const y = cur.map((t) => t - min);
+          const m = meanOf(y);
+          const head = cur.filter((_, i) => y[i]! > m);
           if (head.length === 0 || head.length / cur.length > thr) break;
           cur = head;
         }
@@ -325,11 +336,14 @@ export function classIntervals(x: readonly (number | null)[], n?: number, option
         break;
       }
       case "kmeans": {
-        const fit = kmeans(v.map((t) => [t]), nn, {
+        const fit = unreported(() => kmeans(v.map((t) => [t]), nn, {
           ...(options.algorithm === undefined ? {} : { algorithm: options.algorithm }),
           ...(options.iterMax === undefined ? {} : { iterMax: options.iterMax }),
           ...(options.nstart === undefined ? {} : { nstart: options.nstart }),
-        });
+        }));
+        // kmeans's warnings ("did not converge in 2 iterations", ...) reach the caller, as in R
+        // (fuzz1351-multivariate-clusteredge)
+        addWarnings(warnings, fit.warnings);
         brks = midpointBreaks(groupBy(v, fit.cluster), min, max);
         break;
       }
@@ -344,12 +358,12 @@ export function classIntervals(x: readonly (number | null)[], n?: number, option
       case "bclust": {
         // e1071's bclust; when it fails (too few distinct values in the bootstrap samples), classInt clusters rtimes
         // jittered copies of the values (experiments/cluster138-log.md, 7)
-        let fit = bclust(v, nn, options);
+        let fit = bclust(v, nn, options, warnings);
         if (fit === null) {
-          warnings.push("jittering in bclust");
+          addWarnings(warnings, ["jittering in bclust"]);
           const copies = Array.from({ length: options.rtimes ?? 3 }, () => v).flat();
           const jv = jitter(copies);
-          fit = bclust(jv, nn, options);
+          fit = bclust(jv, nn, options, warnings);
           if (fit === null) throw new RangeError("bclust failed after jittering");
         }
         brks = fit;
@@ -381,25 +395,34 @@ function groupBy(v: readonly number[], g: readonly number[]): number[][] {
  * largest value sits on its last point and is one of them) are left out, and the sums are divided by the count kept
  * (KernSmooth's bkfe, experiments/cluster138-log.md, 7)
  */
+/** Adds warnings not yet in the list, in order (the fixtures keep R's warnings once each, in order of first appearance) */
+function addWarnings(list: string[], more: readonly string[]): void {
+  for (const w of more) if (!list.includes(w)) list.push(w);
+}
+
 function dpihWidth(v: readonly number[], lo: number, hi: number, options: ClassIntervalsOptions, warnings: string[]): number {
   const level = options.level ?? 2;
   if (!Number.isInteger(level) || level < 0 || level > 5) throw new RangeError("level must be a whole number from 0 to 5");
   const M = options.gridsize ?? 401;
   if (!Number.isInteger(M) || M < 2) throw new RangeError("gridsize must be a whole number of at least 2");
   const n = v.length;
-  const m = meanOf(v);
-  const sd = standardDeviation(v);
-  const [q1, q3] = quantile(v, [0.25, 0.75]) as [number, number];
+  // on the values less lo (differences of the data: exact where they share a large common part, whose mean and
+  // quartiles the doubles near 1e15 would round to their grid and so shift every value's bin; the bandwidth does not
+  // depend on the location: fuzz1351-multivariate-clusteredge)
+  const y = v.map((t) => t - lo);
+  const m = meanOf(y);
+  const sd = standardDeviation(y);
+  const [q1, q3] = quantile(y, [0.25, 0.75]) as [number, number];
   const iqr = (q3 - q1) / 1.349;
   const scalest = options.scalest ?? "minim";
   const sc = scalest === "stdev" ? sd : scalest === "iqr" ? iqr : scalest === "minim" ? Math.min(sd, iqr) : NaN;
   if (Number.isNaN(sc)) throw new RangeError('scalest must be "minim", "stdev" or "iqr"');
-  const a = (lo - m) / sc;
-  const b = (hi - m) / sc;
+  const a = (0 - m) / sc;
+  const b = (hi - lo - m) / sc;
   const delta = (b - a) / (M - 1);
   const g = new Float64Array(M);
   const truncate = options.truncate ?? true;
-  for (const t of v) {
+  for (const t of y) {
     const pos = ((t - m) / sc - a) / delta + 1;
     const li = Math.floor(pos);
     const rem = pos - li;
@@ -470,7 +493,7 @@ function normalDensityDerivAt0(r: number): number {
  * use random numbers, see knnTieDraws). The breaks: the groups in order of their mean center, cut at the midpoints
  * between one group's largest value and the next one's smallest
  */
-function bclust(v: readonly number[], k: number, options: ClassIntervalsOptions): number[] | null {
+function bclust(v: readonly number[], k: number, options: ClassIntervalsOptions, warnings: string[]): number[] | null {
   const iterBase = options.iterBase ?? 10;
   const baseCenters = options.baseCenters ?? 20;
   // e1071 cuts the tree into at most maxcluster (base.centers) groups: more stop with "subscript out of bounds"
@@ -483,7 +506,10 @@ function bclust(v: readonly number[], k: number, options: ClassIntervalsOptions)
     let done = false;
     for (let attempt = 0; attempt < 20 && !done; attempt++) {
       try {
-        all.push(...kmeans(xb, baseCenters).centers.values.map((r) => r[0]!));
+        // the warnings of every k-means that ends (also in a try that fails later) reach the caller, as in R
+        const fit = unreported(() => kmeans(xb, baseCenters));
+        addWarnings(warnings, fit.warnings);
+        all.push(...fit.centers.values.map((r) => r[0]!));
         done = true;
       } catch {
         // another try on the same sample

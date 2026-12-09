@@ -7,6 +7,42 @@ While the version is 0.x, a minor release (0.y.0) may contain breaking changes;
 they are listed under **Breaking** for each release. From 1.0.0 the project follows
 [Semantic Versioning](https://semver.org/).
 
+## 1.40.2 - 2026-12-09
+
+The edge check of 1.38.0's functions on every axis with R (scales 1e±150 and 1e±300, a common part of 1e8 and 1e15,
+samples of 10000, a missing point, far new values, many predictors and classes; experiments/clusteredge-log.md). The
+new test test/fuzz1351-multivariate-clusteredge.test.ts also checks that every scaled case gives the unscaled answer,
+scaled, and that every case with a common part gives the answer of the data less it.
+
+### Changed results
+
+These fixes change the values of ordinary calls (not only of extreme or degenerate input); if you use these functions
+under the conditions given, we recommend updating.
+
+- **`hclust` with more than 200 objects** (and `cutree` of its tree, `classIntervals` style "hclust" on more than 200
+  values): the merges were returned in the order of a nearest-neighbour chain, not by height (since 1.10.0), so the
+  heights were not monotone and the tree was cut wrongly. It now merges as with fewer objects, in O(n^2): on 1000
+  values with ties the heights equal R's bit for bit.
+- **`kmeans` with `algorithm: "Lloyd"` where a cluster empties**: its centre is now NaN and takes no rows again, as R's
+  (it could take rows again, so the clusters differed from R's).
+- **`classIntervals` styles "kmeans" and "bclust"**: the k-means' warnings ("did not converge in 2 iterations", ...)
+  now reach the result's warnings, as in R.
+
+### Fixed
+
+- `kmeans` (Hartigan-Wong) never ended where its quick-transfer stage does not settle (points 1e-14 of their size
+  apart). It now stops after 50 n steps of the stage as R does, with ifault 4 and R's warning "Quick-TRANSfer stage
+  steps exceeded maximum (= 50 n)". Extreme data are scaled by a power of 2 (exact), not by their largest value.
+- `ckmeans` near 1e300 chose one cluster with a NaN BIC (squares overflowed), and with a large common part (1e15) its
+  sums of squares and BIC were taken about centres rounded to the data's grid. It now computes on the differences
+  from the median divided by a power of 2.
+- `classIntervals`: styles "fisher" and "jenks" near 1e300 (squares overflowed); "dpih" and "headtails" with a large
+  common part (the mean rounded to the data's grid moved the bins and the head).
+- The differences from R D1395 to D1403 (docs/differences-from-r.md): Ckmeans.1d.dp with a large common part and at
+  extreme scales, classInt's jenks, dpih, headtails and bclust (near 1e300 it leaves R's memory corrupted), k-means
+  whose quick transfer does not settle, e1071's predict on an exact tie, R's `sd` and `var` with a common part near
+  1e15.
+
 ## 1.40.1 - 2026-12-09
 
 The hints for the programmer out of `format`'s text (the user's decision of 2026-12-09).
