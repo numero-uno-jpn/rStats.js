@@ -302,7 +302,7 @@ async function start() {
   const ioNames = new Set(Object.keys(io));
   const fmtNames = new Set(Object.keys(fmt));
   const localesNames = new Set(Object.keys(locales));
-  const [examplesFile, rResults] = await Promise.all([fetchJSON("examples.json"), fetchJSON("r-results.json")]);
+  const [examplesFile, rResults, display] = await Promise.all([fetchJSON("examples.json"), fetchJSON("r-results.json"), fetchJSON("examples-display.json")]);
   const ctx = {
     lib: mergeLib(lib, [mixed, regression, multivariate, timeseries, smoothing, causal, plot, emm, io, fmt, locales], areaRandom),
     // the same files for demo/exampleWorker.js, which computes the examples off the page's thread
@@ -310,6 +310,8 @@ async function start() {
     // ?worker=0: the examples computed on the page itself (the fallback, also for tests)
     noWorker: params.get("worker") === "0",
     examples: Array.isArray(examplesFile?.examples) ? examplesFile.examples : null,
+    // the code of each example as its modal shows it, and the values compared with R (scripts/demo-display.mjs)
+    display: display ?? {},
     rResults: rResults?.results ? rResults : null,
     refreshers: [],
     // the functions only the smoothing area has: the smoothing tab shows the examples that call them
@@ -348,6 +350,9 @@ async function start() {
   };
   const runModal = createRunModal(ctx);
   setCodeRunner((code, button) => runModal.open(code, button));
+  // an example card opens the same modal with its title, status and comparison with R
+  ctx.openExample = (code, button, example) => runModal.open(code, button, example);
+  ctx.replaceRunCode = (from, to) => runModal.replaceCode(from, to);
   buildTabs(ctx);
   state = { phase: "ready", count: Object.keys(ctx.lib).length };
   renderStatus();

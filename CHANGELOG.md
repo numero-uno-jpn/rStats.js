@@ -19,7 +19,14 @@ The hints for the programmer out of `format`'s text (the user's decision of 2026
   mixed with the text an application shows its users. `print` writes them after the text; `toBlocks` has them as
   notes marked `developer: true`. That rows of a long table were left out ("… 20 more rows") stays in the text, in the
   locale's words. The messages `notShown` and `emmSummaryNote` left the dictionaries.
-- The demo: the Readable tab of [Run] shows the hints under the text, in English.
+- The demo's example cards are small (the title, the function called, the status) and open a modal (the user's
+  decisions of 2026-12-09): Usage, the code as one writes it (the import line, then the statements up to the result,
+  without the wrapper that made it one expression for the comparison), to edit and run; Readable, format's text of the
+  results in the eight languages, as text or Markdown, with the hints for the programmer under it in English; Compared
+  with R, the values compared, both sides' numbers, the error and R's code. The code shown is derived from each
+  example's comparison code by scripts/demo-display.mjs (demo/examples-display.json), and test/demo.test.ts checks
+  that it gives the same numbers, bit for bit, for all 485 examples. The [Run] of the other code blocks opens the same
+  modal without the comparison.
 
 ## 1.40.0 - 2026-12-09
 

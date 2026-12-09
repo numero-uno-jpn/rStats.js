@@ -10,8 +10,14 @@
   briefs/format-locales/ の final.json と fixes.json を直して gen.mjs で書き出し)。デモの [実行] の読みやすい表示は枠の下に英語の案内。
 - 試験: format・formatLocales・formatAll・guide12・demo・docExamples・rNames・rIndexDoc・categories・comparisons・areas の 11 ファイル
   1978 件緑、ブラウザ 1583/1583。計算のコードは不変なので Linux と全体の試験は CI の軽い実行に任せる。
-- 相談中 (未着手): 例題のカードを小さくして modal にする作り直し (案 c、例題のデータに「表示するコード」と「比べる値」を分ける)。
-  試作は artifact https://claude.ai/artifact/3u9Bn8S9rJBQeZfn378NUt の 4 節。
+- **例題のカードを小さくして modal に (ユーザーの決定、1.40.1 に含めてから公開)**: 試作は artifact
+  https://claude.ai/artifact/3u9Bn8S9rJBQeZfn378NUt 。カードは題名・呼び出す関数・判定だけ、押すと modal (使い方: import の行から
+  結果までのコードを書き換えて実行、読みやすい表示: 8 言語と文字/Markdown と英語の案内、R との比較: 比べる値・両方の数・誤差・R のコード)。
+  表示するコードは scripts/demo-display.mjs が各例題の `js` を Prettier の babel で解析して作る (demo/examples-display.json、
+  `(() => {S; return X})()` → S と X、`(r => X)(A)` → `const r = A;` と X、`f(...).p` → `const r = f(...);` と `r.p`、最後が宣言なら
+  変数を 1 行足す)。format の 2 例は examples.json の `show` で手書き。demo.test が全 485 例で表示用のコードと元の js のビット一致を確かめる。
+  `npm run demo:r` が作り直す。TypeScript 7 には JS の解析の API がないので Prettier の babel を使った。
+  試験の待ち方の修正 1 件 (データファイルの Stata の表、前の .sav を読んでいた時間差)。ブラウザ 1587/1587、demo.test 490 緑。
 - 次: ユーザーの確認の後に公開 (Issue、main、CI (軽い実行)、タグ、npm の承認、公開後の確認)。
 
 ## 1.40.0 (/locales: format の 6 言語) の準備 (2026-12-09、セッション 65 の続き)

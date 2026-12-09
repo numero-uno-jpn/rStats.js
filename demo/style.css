@@ -928,16 +928,17 @@ thead th {
   color: var(--muted);
   font-weight: 500;
 }
+/* small cards (1.40.1): the title, the function called and the status; the card opens the modal */
 .example-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
-  gap: 14px;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 10px;
 }
 .example-card {
   display: flex;
   flex-direction: column;
-  gap: 10px;
-  padding: 16px;
+  gap: 6px;
+  padding: 0;
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius);
@@ -945,6 +946,46 @@ thead th {
 }
 .example-card.status-fail {
   border-color: var(--bad);
+}
+.example-open {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 12px 14px 0;
+  border: 0;
+  background: none;
+  color: var(--text);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  border-radius: var(--radius) var(--radius) 0 0;
+}
+.example-open:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+.example-card:hover {
+  border-color: var(--accent);
+}
+.example-title {
+  font-weight: 600;
+  font-size: 0.95rem;
+  line-height: 1.45;
+}
+.example-call {
+  font-family: var(--mono);
+  font-size: 0.8rem;
+  color: var(--muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.example-status-host {
+  padding: 0 14px 12px;
+}
+.example-status-host .badge {
+  cursor: help;
+  font-size: 0.78rem;
 }
 .example-head {
   display: flex;
@@ -1378,6 +1419,78 @@ tr.status-fail th {
 }
 .run-error {
   margin: 0;
+}
+/* the modal's top tabs (1.40.1): usage, readable text, comparison with R */
+.run-head-title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+.modal-tabs {
+  display: flex;
+  gap: 2px;
+  border-bottom: 1px solid var(--border);
+  overflow-x: auto;
+}
+.modal-tab {
+  font: inherit;
+  font-size: 0.95rem;
+  padding: 8px 12px;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  background: none;
+  color: var(--muted);
+  cursor: pointer;
+  white-space: nowrap;
+}
+.modal-tab[aria-selected="true"] {
+  color: var(--accent);
+  border-bottom-color: var(--accent);
+  font-weight: 600;
+}
+.modal-tab:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+.modal-tab[hidden],
+.modal-panel[hidden] {
+  display: none;
+}
+.modal-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+.run-read-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+}
+.run-read-controls select {
+  width: auto;
+}
+.run-read-seg {
+  display: inline-flex;
+  gap: 4px;
+}
+.run-read-seg [aria-pressed="true"] {
+  background: var(--accent);
+  color: var(--accent-text);
+  border-color: var(--accent);
+}
+.ex-compare {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+.ex-compare p {
+  margin: 0;
+  overflow-wrap: anywhere;
 }
 .run-tabs {
   display: flex;

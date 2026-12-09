@@ -3,6 +3,7 @@
 
 import { getLang, t } from "./i18n.js";
 import { codeBlock, fmt, fmtRelErr, fmtValue, h, select, setChildren, checkbox } from "./util.js";
+import { formatCode } from "./codeFormat.js";
 import { makeRunner } from "./exampleEval.js";
 
 export const TABS = ["distributions", "descriptive", "files", "special", "random", "tests", "models", "survival", "meta", "multivariate", "timeseries", "smoothing", "causal", "linalg", "numerics", "plots"];
@@ -201,47 +202,75 @@ const jsShown = (e) => (e.status === "pending" ? PENDING : e.jsError ? e.jsError
 const rShown = (e) => (e.rError ? `${t("cmp.rError")}: ${e.rError}` : e.rValue ? fmtValue(e.rValue.length === 1 ? e.rValue[0] : e.rValue) : "–");
 const errShown = (e) => (e.status === "pending" ? PENDING : `${fmtRelErr(e.relErr)} ${t("cmp.tolShown", fmt(e.tol))}`);
 
-/** An example's card; update() shows its result once it has arrived (the code blocks are kept) */
-function card(entry) {
+/** The library functions an example's code calls, in order (string literals left out) */
+const calls = (ctx, code) => [...new Set([...codeOnly(code).replace(/\.\.\./g, "   ").matchAll(/(?<![.\w$])([A-Za-z_$][\w$]*)\s*\(/g)].map((m) => m[1]).filter((n) => n in (ctx.lib ?? {})))];
+
+/** The function a card names: the first one the code calls, after setSeed */
+const mainCall = (ctx, code) => calls(ctx, code).find((n) => n !== "setSeed") ?? calls(ctx, code)[0] ?? null;
+
+/** An example's code as its modal shows it: the import line, the statements up to the result (scripts/demo-display.mjs) */
+function shownCode(ctx, ex) {
+  const d = ctx.display?.[ex.id] ?? { code: `${ex.js};`, values: null };
+  const used = calls(ctx, `${d.code}\n${d.values ?? ""}`);
+  return `${ctx.importLine(used)}\n\n${d.code}`;
+}
+
+/** The comparison with R in an example's modal: the values compared, both sides' numbers, the error, R's code */
+function comparePanel(ctx, entry) {
   const { ex } = entry;
-  const js = codeBlock("js", "code.js");
-  js.set(ex.js);
-  const r = codeBlock("r", "code.r");
+  const d = ctx.display?.[ex.id];
+  const r = codeBlock("r", "ex.rCode", "ex-r-code");
   r.set(ex.r);
-  const head = h("header", { class: "example-head" }, h("h4", {}, titleNodes(ex)), badge(entry));
-  const jsValue = h("dd", { class: "num", text: jsShown(entry) });
-  const relErr = h("dd", { class: "num", text: errShown(entry) });
-  const el = h(
-    "article",
-    { class: `example-card status-${entry.status}`, "data-testid": "example-card", "data-id": ex.id },
-    head,
-    js.el,
-    r.el,
+  return h(
+    "div",
+    { class: "ex-compare", "data-testid": "ex-compare" },
+    h("p", {}, h("strong", { i18n: "ex.values" }), ": ", d?.values ? h("code", { class: "mono", text: d.values }) : h("span", { i18n: "ex.valuesWhole" })),
     h(
       "dl",
       { class: "example-values" },
       h("dt", { text: "rStats.js" }),
-      jsValue,
+      h("dd", { class: "num", "data-testid": "ex-js-value", text: jsShown(entry) }),
       h("dt", { text: "R" }),
       h("dd", { class: "num", text: rShown(entry) }),
       h("dt", { i18n: "cmp.relErr" }),
-      relErr,
+      h("dd", { class: "num", text: errShown(entry) }),
     ),
+    ex.tolNote ? h("p", { class: "tol-note", "data-testid": "tol-note", text: `${t("cmp.tolNoteLead")}${ex.tolNote[getLang()] ?? ex.tolNote.en}` }) : null,
+    r.el,
   );
-  // why the tolerance is looser than 1e-8 (every such example has one; test/demo.test.ts checks it), after a lead
-  // that says what the sentence is
-  const tolNote = ex.tolNote ? h("p", { class: "tol-note", "data-testid": "tol-note" }) : null;
-  const noteText = () => `${t("cmp.tolNoteLead")}${ex.tolNote?.[getLang()] ?? ex.tolNote?.en ?? ""}`;
-  if (tolNote) {
-    tolNote.textContent = noteText();
-    el.append(tolNote);
-  }
+}
+
+/**
+ * An example's card: its title, the function it calls and its status; pressing it opens the modal (the code, the
+ * readable text of the result, the comparison with R). update() shows the status once the result has arrived
+ */
+function card(ctx, entry) {
+  const { ex } = entry;
+  const d = ctx.display?.[ex.id];
+  const fn = mainCall(ctx, d ? `${d.code}\n${d.values ?? ""}` : ex.js);
+  const open = h(
+    "button",
+    {
+      type: "button",
+      class: "example-open",
+      "data-testid": "example-open",
+      on: {
+        click: async (e) => {
+          // the code runs at once as it is; Prettier's layout replaces it when ready (codeFormat.js)
+          const raw = shownCode(ctx, ex);
+          ctx.openExample?.(raw, e.currentTarget, { title: title(ex), badge: badge(entry), compare: comparePanel(ctx, entry) });
+          ctx.replaceRunCode?.(raw, await formatCode("js", raw, 80));
+        },
+      },
+    },
+    h("span", { class: "example-title" }, titleNodes(ex)),
+    fn ? h("code", { class: "example-call", text: `${fn}(…)` }) : null,
+  );
+  const status = h("span", { class: "example-status-host" }, badge(entry));
+  const el = h("article", { class: `example-card status-${entry.status}`, "data-testid": "example-card", "data-id": ex.id }, open, status);
   const update = () => {
     el.className = `example-card status-${entry.status}`;
-    head.lastChild.replaceWith(badge(entry));
-    jsValue.textContent = jsShown(entry);
-    relErr.textContent = errShown(entry);
-    if (tolNote) tolNote.textContent = noteText();
+    setChildren(status, badge(entry));
   };
   return { el, update };
 }
@@ -293,7 +322,7 @@ export function exampleSection(ctx, tab) {
     }
     const list = evaluateAll(ctx).filter((e) => inTab(ctx, e.ex, tab));
     count.textContent = `(${list.length})`;
-    cards = new Map(list.map((e) => [e, card(e)]));
+    cards = new Map(list.map((e) => [e, card(ctx, e)]));
     setChildren(body, list.length ? [...cards.values()].map((c) => c.el) : h("p", { class: "notice", i18n: "examples.none" }));
   }
   let cards = new Map();

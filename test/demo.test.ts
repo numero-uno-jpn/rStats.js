@@ -32,6 +32,8 @@ interface Example {
 
 const path = (p: string) => fileURLToPath(new URL(`../${p}`, import.meta.url));
 const { examples } = JSON.parse(readFileSync(path("demo/examples.json"), "utf8")) as { examples: Example[] };
+/** The code of each example as the cards show it, and the values compared with R (scripts/demo-display.mjs) */
+const display = JSON.parse(readFileSync(path("demo/examples-display.json"), "utf8")) as Record<string, { code: string; values: string | null }>;
 const rResults = (JSON.parse(readFileSync(path("demo/r-results.json"), "utf8")) as {
   results: Record<string, string[] | { error: string }>;
 }).results;
@@ -62,6 +64,14 @@ const ON_FILES_TAB = ["readSas", "readXpt", "readSav", "readPor", "readDta", "as
 const NO_VALUE = ["setWarningHandler"];
 const fns = names.map((n) => scope[n]);
 
+/** Evaluates an example's shown code, then its values (or the code's last expression), as js is evaluated */
+function runShown(d: { code: string; values: string | null }): number[] {
+  // (the value of the last statement, as a console and the demo's [Run] give it: a direct eval in the exports' scope)
+  const src = d.values === null ? d.code : `${d.code}\n(${d.values});`;
+  const v = new Function(...names, "__src", "return eval(__src);")(...fns, `{\n${src}\n}`) as number | number[] | Float64Array;
+  return typeof v === "number" ? [v] : Array.from(v);
+}
+
 /** Evaluates an example's js with every export in scope and flattens the result to numbers */
 function run(js: string): number[] {
   const v = new Function(...names, `return (${js});`)(...fns) as number | number[] | Float64Array;
@@ -74,6 +84,10 @@ const parseR = (s: string) => ({ Inf: Infinity, "-Inf": -Infinity, NA: NaN, NaN:
 describe("demo examples", () => {
   it("demo/examples.R is up to date with demo/examples.json", () => {
     expect(() => execFileSync("node", [path("scripts/demo-examples.mjs"), "--check"], { stdio: "pipe" })).not.toThrow();
+  });
+
+  it("demo/examples-display.json is up to date with demo/examples.json", () => {
+    expect(() => execFileSync("node", [path("scripts/demo-display.mjs"), "--check"], { stdio: "pipe" })).not.toThrow();
   });
 
   it("ids are unique and every example has an R result", () => {
@@ -121,6 +135,10 @@ describe("demo examples", () => {
       const expected = (rResults[e.id] as string[]).map(parseR);
       const actual = run(e.js);
       expect(actual.length).toBe(expected.length);
+      // the code the card shows gives the same numbers, bit for bit (it is what a reader copies)
+      const shown = runShown(display[e.id]!);
+      expect(shown.length, `${e.id}: the shown code`).toBe(actual.length);
+      shown.forEach((x, i) => expect(Object.is(x, actual[i]) || (Number.isNaN(x) && Number.isNaN(actual[i])), `${e.id}[${i}]: shown ${x} vs js ${actual[i]}`).toBe(true));
       // Random examples must reproduce R's stream to the last bits
       const tol = e.tol ?? (e.tab === "random" ? 1e-15 : 1e-12);
       actual.forEach((a, i) => {
