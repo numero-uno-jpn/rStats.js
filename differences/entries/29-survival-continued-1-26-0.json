@@ -160,6 +160,56 @@
       ]
     },
     {
+      "id": "D1404",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Survival, continued (1.26.0)"
+        ],
+        "ja": [
+          "生存時間解析の続き (1.26.0)"
+        ]
+      },
+      "version": "1.26.0",
+      "text": {
+        "en": "- **coxme's sparse approximation stops short of the maximum** (`coxme`, 1.40.2): with 50 groups or more (each at most\n  2 % of the rows) R's inner Newton steps use the sparse, approximate information and stop at a relative change of\n  1e-8, before the maximum of the penalized partial likelihood: at a fixed variance its coefficient is 1e-5 off the\n  maximum (rStats.js's, equal to the dense fit's), and refitting R with `coxme.control(eps = 1e-14)` moves it there\n  (0.580903789 to 0.580902990; rStats.js 0.5809029864). With R refitted tightly inside and outside, rStats.js's IPL is\n  as high or higher; the IPL is flat in the variance, so the variance can differ by 3e-4. D0866's agreement holds where\n  R converges fast (the rats' litters).",
+        "ja": "- **最大点の手前で止まる coxme の疎な近似** (`coxme`、1.40.2): 群が 50 以上 (各群が行の 2% 以下) のとき、R の内側の Newton 法は疎な\n  近似の情報行列を使い、相対変化 1e-8 で止まります。これはペナルティ付き部分尤度の最大点の手前です。分散を固定すると、R の係数は\n  最大点 (rStats.js の値、密な計算と同じ) から相対 1e-5 ずれ、`coxme.control(eps = 1e-14)` で当て直すとそこへ近づきます\n  (0.580903789 から 0.580902990。rStats.js は 0.5809029864)。R を内側・外側とも厳しく当て直しても、rStats.js の IPL は同じか高く、\n  IPL が分散についてとても平らなので、分散は相対 3e-4 ほど違うことがあります。D0866 の一致は、R がすぐ収束するデータ (ラットの腹) の場合です。"
+      },
+      "functions": [
+        "coxme"
+      ],
+      "rFunctions": [
+        "coxme.control"
+      ],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-inaccurate",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/edgeall-log.md",
+        "experiments/edgeall-coxme-probe2.R"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-10"
+      },
+      "notes": "",
+      "tags": [
+        "area:mixed-models",
+        "pkg:coxme",
+        "topic:convergence"
+      ]
+    },
+    {
       "id": "D0867",
       "kind": "item",
       "section": {

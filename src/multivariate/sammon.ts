@@ -261,6 +261,9 @@ export function sammon(
   for (const value of d) magnitude = Math.max(magnitude, value);
   const rescale = magnitude > 2 ** 450 || (magnitude > 0 && magnitude < 2 ** -450);
   if (rescale) {
+    // (a power of 2, so that the division is exact: it was the largest value itself, whose division rounded every value;
+    // experiments/edgeall-log.md)
+    magnitude = 2 ** Math.min(1023, Math.ceil(Math.log2(magnitude)));
     d = d.map((value) => value / magnitude);
     y = y.map((row) => row.map((value) => value / magnitude));
   }

@@ -2,13 +2,13 @@
 
 Generated from the database in this directory by `node scripts/differences.mjs render`; do not edit. How the database works: [README.md](README.md). The documents: [docs/differences-from-r.md](../docs/differences-from-r.md), [viewer](../docs/differences/index.html).
 
-1403 entries (961 list items, 442 table rows) and 69 reports.
+1404 entries (962 list items, 442 table rows) and 69 reports.
 
 ## By class
 
 | Class | Entries | Meaning |
 |---|---|---|
-| `r-inaccurate` | 219 | R's value is numerically inaccurate; rStats.js is closer to the truth (checked against a high-precision reference) |
+| `r-inaccurate` | 220 | R's value is numerically inaccurate; rStats.js is closer to the truth (checked against a high-precision reference) |
 | `r-fails` | 374 | R stops, returns NA/NaN/Inf or hangs where a value exists; rStats.js returns it |
 | `r-bug` | 107 | R (or the package) gives a wrong result: a suspected or confirmed bug; rStats.js does not imitate it |
 | `design-choice` | 591 | rStats.js deliberately differs (interface, defaults, conventions, scope, an exact method instead of an approximation) |
@@ -20,7 +20,7 @@ Generated from the database in this directory by `node scripts/differences.mjs r
 
 | Verdict | Entries | Meaning |
 |---|---|---|
-| `n/a` | 1285 | not a question of a bug in R |
+| `n/a` | 1286 | not a question of a bug in R |
 | `suspected` | 60 | an error in R is suspected (from the output; not yet confirmed) |
 | `confirmed` | 51 | an error in R confirmed (by reading R's source outside the clean room, by the maintainer, or by a fix in R) |
 | `not-a-bug` | 6 | R's behaviour is intended or defensible |
@@ -28,7 +28,7 @@ Generated from the database in this directory by `node scripts/differences.mjs r
 
 ## Review
 
-1403 reviewed, 0 not yet (the classes and verdicts set at the import are guesses from the sections and keywords until reviewed).
+1404 reviewed, 0 not yet (the classes and verdicts set at the import are guesses from the sections and keywords until reviewed).
 
 ## By original section (of the documents before the tables)
 
@@ -62,7 +62,7 @@ Generated from the database in this directory by `node scripts/differences.mjs r
 | Estimated marginal means (1.23.0) | 25 | 4 | 5 |  | 13 |  | 3 |  |
 | Estimated marginal means, continued (1.24.0) | 10 |  | 2 | 1 | 6 |  | 1 |  |
 | Ordinal models (1.25.0) | 23 | 1 | 4 | 1 | 16 |  | 1 |  |
-| Survival, continued (1.26.0) | 22 | 1 | 6 | 3 | 11 |  |  | 1 |
+| Survival, continued (1.26.0) | 23 | 2 | 6 | 3 | 11 |  |  | 1 |
 | Meta-analysis, continued (1.27.0) | 38 | 8 | 7 | 1 | 18 | 1 | 2 | 1 |
 | Tests, the rest (1.28.0) | 20 | 3 | 3 | 5 | 7 |  | 1 | 1 |
 | R's own statistics, small and much used (1.29.0) | 10 |  |  | 3 | 5 |  | 1 | 1 |
@@ -92,7 +92,7 @@ Every entry has one or more `area:` tags: the API category of the functions it n
 | Generalized linear models (`generalized-linear-models`) | 70 | 9 | 25 | 4 | 24 | 4 | 1 | 3 |
 | Model selection (`model-selection`) | 9 |  |  |  | 7 | 1 | 1 |  |
 | Regression (`regression`) | 123 | 14 | 25 | 4 | 71 | 3 | 1 | 5 |
-| Mixed models (`mixed-models`) | 75 | 5 | 18 | 5 | 43 |  | 3 | 1 |
+| Mixed models (`mixed-models`) | 76 | 6 | 18 | 5 | 43 |  | 3 | 1 |
 | Survival analysis (`survival-analysis`) | 106 | 4 | 27 | 7 | 61 | 1 | 4 | 2 |
 | Meta-analysis (`meta-analysis`) | 64 | 12 | 11 | 3 | 30 | 3 | 3 | 2 |
 | Estimated marginal means (`estimated-marginal-means`) | 37 | 6 | 9 | 1 | 17 |  | 4 |  |
@@ -133,10 +133,10 @@ The `pkg:` tags: the package whose behaviour is compared (`base-r` for R's base 
 | `lmerTest` | 11 |  | 4 | 1 | 5 |  | 1 |  |
 | `stats4` | 11 | 2 | 5 |  | 4 |  |  |  |
 | `car` | 10 |  | 7 |  | 3 |  |  |  |
+| `coxme` | 10 | 1 | 2 | 1 | 5 |  |  | 1 |
 | `exact2x2` | 10 | 2 | 1 | 1 | 6 |  |  |  |
 | `geepack` | 10 | 1 | 2 | 1 | 6 |  |  |  |
 | `TOSTER` | 10 | 1 | 2 | 2 | 5 |  |  |  |
-| `coxme` | 9 |  | 2 | 1 | 5 |  |  | 1 |
 | `afex` | 8 |  | 4 |  | 4 |  |  |  |
 | `e1071` | 8 | 2 | 2 | 2 | 2 |  |  |  |
 | `effectsize` | 8 | 1 | 4 |  | 3 |  |  |  |
@@ -205,7 +205,7 @@ The `topic:` tags: properties across areas, from fixed patterns on the text and 
 | `missing` | 112 | missing values (NA, NaN in data) | 1 | 44 | 5 | 55 | 3 | 2 | 2 |
 | `infinite-input` | 17 | infinite values in the data |  | 2 |  | 14 | 1 |  |  |
 | `validation` | 192 | checking of the input: what is an error in one and accepted in the other | 5 | 25 | 12 | 139 | 9 | 1 | 1 |
-| `convergence` | 213 | iterations and optimisers: where they stop, maxima, starting values | 40 | 47 | 14 | 87 | 9 | 4 | 12 |
+| `convergence` | 214 | iterations and optimisers: where they stop, maxima, starting values | 41 | 47 | 14 | 87 | 9 | 4 | 12 |
 | `random` | 115 | random numbers: R's streams, randomised algorithms, simulations, bootstraps, permutations | 10 | 19 | 12 | 66 | 3 | 5 |  |
 | `exact` | 46 | exact computation where the other side approximates (exact distributions, rationals, double-double) | 20 | 8 | 3 | 12 | 3 |  |  |
 | `large` | 64 | large sizes: performance, memory, limits on sizes | 8 | 11 | 8 | 36 | 1 |  |  |
@@ -238,7 +238,7 @@ The `topic:` tags: properties across areas, from fixed patterns on the text and 
 | 1.23.0 | 9 |  | 1 |  | 7 |  | 1 |  |
 | 1.24.0 | 7 |  | 1 | 1 | 5 |  |  |  |
 | 1.25.0 | 12 |  |  |  | 11 |  | 1 |  |
-| 1.26.0 | 10 | 1 | 2 | 1 | 6 |  |  |  |
+| 1.26.0 | 11 | 2 | 2 | 1 | 6 |  |  |  |
 | 1.27.0 | 11 | 1 | 1 |  | 8 |  | 1 |  |
 | 1.28.0 | 7 | 1 | 1 | 1 | 3 |  | 1 |  |
 | 1.29.0 | 9 |  |  | 2 | 5 |  | 1 | 1 |

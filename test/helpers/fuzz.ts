@@ -21,6 +21,7 @@ import { expect } from "vitest";
 import { setWarningHandler } from "../../src/index.js";
 import { compareCall, rNumber, type CompareOptions, type Fields, type RCall } from "./degenerate.js";
 import { experimentR } from "./experimentFixture.js";
+import { metamorphicAudit } from "./metamorphic.js";
 
 /** One recorded case. */
 export interface FuzzCase {
@@ -389,6 +390,17 @@ export function checkFuzz(experiment: string, calls: Record<string, FuzzCall>, k
     }
   }
   setWarningHandler(() => undefined);
+  // FUZZ_METAMORPHIC=<file>: the audit of invariance without R instead of the comparison (test/helpers/metamorphic.ts)
+  if (process.env.FUZZ_METAMORPHIC) {
+    const cases = fuzzCases(experiment).filter((c) => part === undefined || part.select(c));
+    const audited = metamorphicAudit(experiment, cases, (fn) => {
+      const f = calls[fn];
+      return f === undefined ? undefined : { call: f.call, opts: (o) => camelOptions(o, f.keepStrings) };
+    }, process.env.FUZZ_METAMORPHIC, { perFunction: Number(process.env.FUZZ_METAMORPHIC_N ?? 30), ...(process.env.FUZZ_METAMORPHIC_KIND ? { kind: process.env.FUZZ_METAMORPHIC_KIND as "scale" | "translation" } : {}) });
+    // (every function counted, so that the tests' checks that each was reached still hold)
+    for (const c of cases) audited[c.fn] ??= 1;
+    return audited;
+  }
   const counts: Record<string, number> = {};
   try {
     const unexpected: string[] = [];

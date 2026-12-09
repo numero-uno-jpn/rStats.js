@@ -1,5 +1,31 @@
 # 引継ぎ: rStats.js (外部レビュー対応 2026-10-30〜11-04、1.0.0 への準備 11-04〜)
 
+## 全分野の端のケース A (2026-12-10、セッション 66 の続き)
+
+作業ブランチ `dev/edge-all` (main 5b4aa183 から、手元だけ)。記録は `experiments/edgeall-log.md`。
+- **ユーザーの決定**: 1.40.2 のタグ・npm は、このバグ出しが終わってからまとめる (main 5b4aa183 は push 済み・タグなし。
+  デモは npm に v1.40.2 がないので v1.40.1 を読む)。修正の範囲は「実用で効くものだけ」。極端な尺度 (2^±600) で黙って
+  NaN になる 102 関数は一覧 (`experiments/edgeall-scale-silent.txt`) だけ残し、今回は直さない。
+- A-1 (n の境目、`test/sizeedge.test.ts`・`oracle/sizeedge.R`・fixture `test/fixtures/sizeedge.json`): 検定の exact/漸近の
+  切り替えは境目の両側で R と一致。smooth.spline・auto.arima も一致。coxme は群 50 以上で R が疎な近似の内側の Newton を
+  早く止める (D1404、r-inaccurate、外部の読み手の答えの「50 超」は R で否定)。rlm の大きな n は D0531 (決まった S 推定) のまま。
+  外部の読み手の答え (lqs の乱数の抜き出し) は R で確かめ済み。R と同じ乱数の初期値にするかはユーザーの判断 (未決)。
+- A-2 (不変性の監査、`test/helpers/metamorphic.ts`、`FUZZ_METAMORPHIC=<file>` で checkFuzz が R との照合の代わりに監査):
+  偽の警報を何度も直した (記録 2〜3 節)。見つかった本物の誤り: **rq** (値の大きな共変量で誤った頂点。列を中心化して解き、
+  nid の共分散も戻す。anova.rq の y が 1e8 付近で特異)、**tukeySmooth** (twiceit で端に Inf が残ると無限ループ。R と同じ
+  エラーに)。cmdscale・sammon の縮め方を 2 の冪に。再発防止の試験 `test/edgeall.test.ts`。
+- 試験: Mac の全体 (Node 24) 1055 ファイル・11971 件 緑、`tsc` 通る。Linux Node 22 (scripts/linux-test.sh) で関係する 13 ファイル中
+  12 緑 (68 件)。赤の 1 件は regression18-edge の 10 万行の時間の試験がエミュレーションで 600 秒を超えたもの (Mac では
+  変更の前後とも 36 秒、heavy.json の試験で CI は本物の x86_64)。
+- 監査の流し方 (記録だけ): 試験ファイルを 1 つずつ、600 秒・5 GB で (`perl` の alarm でプロセスの群ごと止める)。
+  vitest の作業者が止まらないと親が死んでも残るので、`ps` で ppid 1 の node を確かめて止める。
+
+### 次
+1. (済) 手元でコミット。
+2. 公開: 版の番号 (1.40.2 のまま、または 1.41.0) をユーザーに確かめ、main に載せ、CI (browser の揺れも確かめる)、タグ、
+   npm の承認、公開後の確認、Issue #594 を更新。
+3. 残り: rlm の R と同じ乱数の初期値にするか (ユーザー)、極端な尺度の 102 関数、C (format の端)。
+
 ## 1.38.0 の関数の端のケースの点検 (2026-12-09、セッション 66)
 
 作業ブランチ `dev/edge-1.38` (main f36514a4 から、手元だけ)。記録は `experiments/clusteredge-log.md` (設計・R の実行の

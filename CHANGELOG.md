@@ -27,6 +27,12 @@ under the conditions given, we recommend updating.
   (it could take rows again, so the clusters differed from R's).
 - **`classIntervals` styles "kmeans" and "bclust"**: the k-means' warnings ("did not converge in 2 iterations", ...)
   now reach the result's warnings, as in R.
+- **`rq` with a covariate far from 0 against its spread** (1e6 + values spread over 10, such as a year times 1000 or
+  a time stamp): the simplex took the scaled column for the intercept and chose a wrong vertex (a slope of 0.379 for
+  0.414, another coefficient of the wrong sign; R's quantreg was right). Such a column is now taken about its midrange
+  (the fit is equivariant), and so is the nid covariance; anova.rq on a response near 1e8 no longer stops with
+  "singular covariance matrix" (the density's threshold was 2^-26 of the response's size). Ordinary columns are
+  untouched.
 
 ### Fixed
 
@@ -38,7 +44,17 @@ under the conditions given, we recommend updating.
   from the median divided by a power of 2.
 - `classIntervals`: styles "fisher" and "jenks" near 1e300 (squares overflowed); "dpih" and "headtails" with a large
   common part (the mean rounded to the data's grid moved the bins and the head).
-- The differences from R D1395 to D1403 (docs/differences-from-r.md): Ckmeans.1d.dp with a large common part and at
+- `tukeySmooth` with `twiceit` never ended where the first smooth kept an infinite value (an end copied, kind "S"):
+  the residual Inf - Inf made its running medians loop for ever. It now stops as R's does, "attempt to smooth NA
+  values", and its passes are capped.
+- `cmdscale` and `sammon` scale extreme data by a power of 2 (exact), not by their largest value, as `kmeans`.
+- The edge check of every area (experiments/edgeall-log.md): the sizes at which R changes its method, on both sides
+  (wilcox, ansari, Kendall, Spearman, ks and shapiro exact or not, smooth.spline's knots, auto.arima's approximation,
+  coxme's sparse fit, rlm's S start; test/sizeedge.test.ts, oracle/sizeedge.R), and an audit of invariance under the
+  scale and a common part, without R, over the cases of every fuzz experiment (test/helpers/metamorphic.ts, run by
+  `FUZZ_METAMORPHIC=<file>`; the normal comparison is unchanged without it).
+- The differences from R D1395 to D1404 (docs/differences-from-r.md): D1404, coxme's sparse fit stops short of the
+  maximum (R's inner steps on the approximate information); and Ckmeans.1d.dp with a large common part and at
   extreme scales, classInt's jenks, dpih, headtails and bclust (near 1e300 it leaves R's memory corrupted), k-means
   whose quick transfer does not settle, e1071's predict on an exact tie, R's `sd` and `var` with a common part near
   1e15.

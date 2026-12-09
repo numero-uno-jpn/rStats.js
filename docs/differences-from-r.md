@@ -21,7 +21,7 @@ values give R's value, the true value where it was computed, and rStats.js's.
 
 - [Where R is in error](#r-bug) (107)
 - [Where R fails and rStats.js returns a value](#r-fails) (374)
-- [Where R is inaccurate and rStats.js is closer to the truth](#r-inaccurate) (219)
+- [Where R is inaccurate and rStats.js is closer to the truth](#r-inaccurate) (220)
 - [Deliberate differences](#design-choice) (591)
 - [Behaviour matched to R](#matched) (48)
 - [Not supported](#unsupported) (33)
@@ -1084,6 +1084,7 @@ Both give a value; R's loses digits (rounding, approximations, early stopping), 
 
 | Id | Version | Subject | Difference | Related |
 |---|---|---|---|---|
+| D1404 | 1.26.0 | coxme's sparse approximation stops short of the maximum | (`coxme`, 1.40.2): with 50 groups or more (each at most 2 % of the rows) R's inner Newton steps use the sparse, approximate information and stop at a relative change of 1e-8, before the maximum of the penalized partial likelihood: at a fixed variance its coefficient is 1e-5 off the maximum (rStats.js's, equal to the dense fit's), and refitting R with `coxme.control(eps = 1e-14)` moves it there (0.580903789 to 0.580902990; rStats.js 0.5809029864). With R refitted tightly inside and outside, rStats.js's IPL is as high or higher; the IPL is flat in the variance, so the variance can differ by 3e-4. D0866's agreement holds where R converges fast (the rats' litters). | R: coxme |
 | D1050 | 1.35.0 | Profile intervals of glmer fits | : R's endpoints are interpolated in its profile table and are off by up to 1.7e-4 relative (cbpp, nAGQ 1, 5 and 25; a Poisson fit with nAGQ 7; a Bernoulli fit with nAGQ 3): at R's endpoints offset refits give ζ = 1.96019 (cbpp period2, nAGQ 1) and −1.960003 / 1.959937 (Bernoulli x), not ±1.959964. rStats.js finds the roots of ζ to 2e-10 (ζ = ±z to 1e-8 by its own offset refits). Since 1.35.0 the profiles of nAGQ > 1 fits are computed (on the AGQ deviance). | R: lme4 |
 | D1079 | 1.35.0 | glmer with the identity link of the binomial and nAGQ > 1 (rma.glmm's RD and PR with ML, dat.bcg; 1.35.0) | **R:** estimates with the warning about the finite-difference Hessian, and logLik −Inf at them (RD −0.02494, PR 0.01632) R's estimates are those of nAGQ = 0 to the bit, without a warning; it does not clip the probabilities, and a node outside [0, 1] makes the whole log-likelihood −∞ (an outside reader's account, checked on designed data: experiments/feat135-mixfix-agq1.R).<br>**rStats.js:** the optimum of the AGQ deviance in which a quadrature node whose probability is outside [0, 1] has likelihood 0 (RD −0.02454, PR 0.01738); its deviance at R's estimates is higher. The Laplace fits (nAGQ = 1) agree with R's to lme4's accuracy | R: lme4 |
 | D1084 | 1.35.0 | emmeans' Kenward-Roger (pbkrtest) on `lmer` fits with a random slope of a covariate in units near 1e-4 (1.35.0) | **R:** the inverse of the information of the variance parameters switches to a generalised inverse (MASS's ginv) where its smallest absolute eigenvalue is at most 1e-10, an absolute threshold in the units of the data: the slope's variance is dropped and the standard errors are 4 % lower<br>**rStats.js:** the inverse in any units; with the covariate in units near 1 R's values are rStats.js's (1e-7) | R: MASS, emmeans |

@@ -487,10 +487,60 @@ function fitBr(
   throw new Error("quantile regression vertex walk did not converge within maxit");
 }
 
+type RqFit = { beta: number[]; fitted: number[]; residuals: number[]; rho: number; converged: boolean; iterations: number; nonunique: boolean };
+
+/**
+ * A fit for one tau. With an intercept, a column whose values lie far from 0 against their spread (a covariate of
+ * 1e6 + values spread over 10) is first taken about its midrange: the quantile fit is equivariant under X -> X A
+ * (beta -> A^-1 beta), and the scaled simplex below could not tell such a column from the intercept (both near 1 after
+ * the scaling, 1e-5 apart), so that rounding chose a wrong vertex (slope 0.379 for 0.414 at x + 2^20, as R's quantreg
+ * did not; experiments/edgeall-rq-probe1). Ordinary columns are left as they are, so their fits, vertices included,
+ * do not change.
+ */
+/**
+ * The columns of a design with an intercept that lie far from 0 against their spread, and their midranges: x_c = C x
+ * with x_c,j = x_j - (m_j / c) x_k (k the intercept, of value c). The fit is equivariant (beta = C' beta_c), and so is
+ * the covariance (Cov(beta) = C' Cov(beta_c) C). Undefined when no column needs it
+ */
+function designCentering(x: readonly number[][]): { k: number; ratio: number[] } | undefined {
+  const p = x[0]?.length ?? 0;
+  const k = Array.from({ length: p }, (_, j) => j).find((j) => x[0]![j] !== 0 && x.every((row) => row[j] === x[0]![j]));
+  if (k === undefined) return undefined;
+  const ratio = new Array<number>(p).fill(0);
+  for (let j = 0; j < p; j++) {
+    if (j === k) continue;
+    let lo = Infinity, hi = -Infinity;
+    for (const row of x) { if (row[j]! < lo) lo = row[j]!; if (row[j]! > hi) hi = row[j]!; }
+    if (hi > lo && Math.min(Math.abs(lo), Math.abs(hi)) > 1024 * (hi - lo) && Math.sign(lo) === Math.sign(hi)) ratio[j] = (lo / 2 + hi / 2) / x[0]![k]!;
+  }
+  return ratio.every((v) => v === 0) ? undefined : { k, ratio };
+}
+const centerRows = (x: readonly number[][], cen: { k: number; ratio: number[] }): number[][] =>
+  x.map((row) => row.map((v, j) => (j === cen.k ? v : v - cen.ratio[j]! * row[cen.k]!)));
+
 function fitOne(
   x: readonly number[][], y: readonly number[], weights: readonly number[], tau: number,
   method: RqMethod, maxit: number, eps: number,
-): { beta: number[]; fitted: number[]; residuals: number[]; rho: number; converged: boolean; iterations: number; nonunique: boolean } {
+): RqFit {
+  const p = x[0]?.length ?? 0;
+  const cen = designCentering(x);
+  if (cen === undefined) return fitCore(x, y, weights, tau, method, maxit, eps);
+  const { k } = cen;
+  const centered = centerRows(x, cen);
+  const fit = fitCore(centered, y, weights, tau, method, maxit, eps);
+  const beta = [...fit.beta];
+  for (let j = 0; j < p; j++) if (j !== k) beta[k] = beta[k]! - cen.ratio[j]! * fit.beta[j]!;
+  const fitted = centered.map((row) => dot(row, fit.beta));
+  const residuals = y.map((v, i) => v - fitted[i]!);
+  let rho = 0;
+  for (let i = 0; i < y.length; i++) rho += weights[i]! * residuals[i]! * (tau - (residuals[i]! < 0 ? 1 : 0));
+  return { ...fit, beta, fitted, residuals, rho };
+}
+
+function fitCore(
+  x: readonly number[][], y: readonly number[], weights: readonly number[], tau: number,
+  method: RqMethod, maxit: number, eps: number,
+): RqFit {
   const n = y.length;
   const p = x[0]!.length;
   if (n === 0 || p === 0) throw new RangeError("the design matrix must have at least one column and one row");
@@ -845,10 +895,26 @@ function rqBread(model: RqModel, tau: number, level: number, warnings?: string[]
   // experiments/degenerate134b-models.R). Elsewhere h itself, as before (1.34.0, experiments/check134-X3b-log.md)
   let h = rqBandwidth(model.y.length, tau, level);
   while (tau - h <= 0 || tau + h >= 1) h /= 2;
+  // the response about its least-squares fit (the fits at tau -+ h are equivariant, so their difference is the same):
+  // on 1e8 + values the scale of y itself made the density's threshold (2^-26 of it, about 1.5 in the units of y) take
+  // every density for 0, and the covariance was singular (anova.rq; experiments/edgeall-log.md)
+  // (only where the response lies far from its fit: ordinary data keep their arithmetic, and their R-equal results)
+  let yc: readonly number[] = model.y;
+  try {
+    const ls = qrCoef(qr(model.x), model.y);
+    if (ls.every(Number.isFinite)) {
+      const centered = model.y.map((v, i) => v - dot(model.x[i]!, ls));
+      const top = (v: readonly number[]): number => v.reduce((m, t) => Math.max(m, Math.abs(t)), 0);
+      // (an exact fit, residuals at the rounding of y, keeps y: such data stop as R's do)
+      if (top(centered) > 1e-12 * top(model.y) && top(model.y) > 1024 * top(centered)) yc = centered;
+    }
+  } catch {
+    // (a design qr cannot fit keeps the response as it is)
+  }
   let responseScale = 0;
-  for (const value of model.y) responseScale = Math.max(responseScale, Math.abs(value));
+  for (const value of yc) responseScale = Math.max(responseScale, Math.abs(value));
   const yScale = responseScale > 0 ? responseScale : 1;
-  const normalizedY = model.y.map((value) => value / yScale);
+  const normalizedY = yc.map((value) => value / yScale);
   const minusFit = fitOne(model.x, normalizedY, model.weights, tau - h, model.method, 500, 1e-12);
   const plusFit = fitOne(model.x, normalizedY, model.weights, tau + h, model.method, 500, 1e-12);
   // (R's refits at tau -+ h give their own warning)
@@ -882,6 +948,19 @@ function rqMeat(model: RqModel): number[][] {
   return meat;
 }
 function rqNidCovariance(model: RqModel, tau: number, level: number, warnings?: string[]): number[][] {
+  // computed on the centred design where a column lies far from 0 (see designCentering), then taken back
+  const cen = designCentering(model.x);
+  if (cen !== undefined) {
+    const covC = rqNidCovarianceOf({ ...model, x: centerRows(model.x, cen) }, tau, level, warnings);
+    const p = covC.length;
+    // C: identity, with -ratio_j at (j, k)
+    const C = Array.from({ length: p }, (_, i) => Array.from({ length: p }, (_, j) => (i === j ? 1 : j === cen.k ? -cen.ratio[i]! : 0)));
+    const Ct = C[0]!.map((_, j) => C.map((row) => row[j]!));
+    return rqMul(rqMul(Ct, covC), C);
+  }
+  return rqNidCovarianceOf(model, tau, level, warnings);
+}
+function rqNidCovarianceOf(model: RqModel, tau: number, level: number, warnings?: string[]): number[][] {
   const inv = rqInverse(rqBread(model, tau, level, warnings));
   const middle = rqMul(rqMul(inv, rqMeat(model)), inv);
   const scale = tau * (1 - tau);
