@@ -1,0 +1,17 @@
+{
+ "l:random": {
+  "before": "aleatório",
+  "after": "efeitos aleatórios",
+  "why": "meta's two models, as the Japanese 変量効果 / 共通効果 and the label 'random effects' (consistency; review by Claude in the session)"
+ },
+ "l:common": {
+  "before": "comum",
+  "after": "efeito comum",
+  "why": "meta's two models, as the Japanese 変量効果 / 共通効果 and the label 'random effects' (consistency; review by Claude in the session)"
+ },
+ "l:weights (random)": {
+  "before": "pesos (efeito aleatório)",
+  "after": "pesos (efeitos aleatórios)",
+  "why": "meta's two models, as the Japanese 変量効果 / 共通効果 and the label 'random effects' (consistency; review by Claude in the session)"
+ }
+}

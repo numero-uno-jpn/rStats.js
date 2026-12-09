@@ -1,0 +1,822 @@
+[
+ {
+  "id": "l:lower",
+  "kind": "label",
+  "en": "lower",
+  "current": "inférieure",
+  "jamovi": [
+   [
+    "lower",
+    "Borne inf"
+   ]
+  ]
+ },
+ {
+  "id": "l:standard deviation",
+  "kind": "label",
+  "en": "standard deviation",
+  "current": "écart type",
+  "jamovi": [
+   [
+    "standard deviation",
+    "Déviation standard"
+   ]
+  ]
+ },
+ {
+  "id": "l:skewness",
+  "kind": "label",
+  "en": "skewness",
+  "current": "asymétrie",
+  "jamovi": [
+   [
+    "skewness",
+    "Coefficient d'asymétrie"
+   ]
+  ]
+ },
+ {
+  "id": "l:significance level",
+  "kind": "label",
+  "en": "significance level",
+  "current": "niveau de signification",
+  "jamovi": [
+   [
+    "level",
+    "Modalité"
+   ]
+  ]
+ },
+ {
+  "id": "l:level",
+  "kind": "label",
+  "en": "level",
+  "current": "niveau",
+  "jamovi": [
+   [
+    "level",
+    "Modalité"
+   ]
+  ]
+ },
+ {
+  "id": "l:ratio",
+  "kind": "label",
+  "en": "ratio",
+  "current": "rapport",
+  "jamovi": [
+   [
+    "ratio",
+    "Ratio"
+   ]
+  ]
+ },
+ {
+  "id": "l:counts",
+  "kind": "label",
+  "en": "counts",
+  "current": "effectifs",
+  "jamovi": [
+   [
+    "counts",
+    "Comptes"
+   ]
+  ]
+ },
+ {
+  "id": "l:Mean Sq",
+  "kind": "label",
+  "en": "Mean Sq",
+  "current": "carré moyen",
+  "jamovi": [
+   [
+    "mean",
+    "Moyenne"
+   ]
+  ]
+ },
+ {
+  "id": "l:CI lower",
+  "kind": "label",
+  "en": "CI lower",
+  "current": "IC inférieur",
+  "jamovi": [
+   [
+    "ci lower",
+    "Borne inférieure de l'IC"
+   ]
+  ]
+ },
+ {
+  "id": "l:CI upper",
+  "kind": "label",
+  "en": "CI upper",
+  "current": "IC supérieur",
+  "jamovi": [
+   [
+    "ci upper",
+    "Borne supérieure de l'IC"
+   ]
+  ]
+ },
+ {
+  "id": "l:lower limit",
+  "kind": "label",
+  "en": "lower limit",
+  "current": "limite inférieure",
+  "jamovi": [
+   [
+    "lower",
+    "Borne inf"
+   ]
+  ]
+ },
+ {
+  "id": "l:likelihood ratio test",
+  "kind": "label",
+  "en": "likelihood ratio test",
+  "current": "test du rapport de vraisemblance",
+  "jamovi": [
+   [
+    "likelihood ratio",
+    "Ratio de vraisemblance"
+   ]
+  ]
+ },
+ {
+  "id": "l:mean square",
+  "kind": "label",
+  "en": "mean square",
+  "current": "carré moyen",
+  "jamovi": [
+   [
+    "mean square",
+    "Carrés moyens"
+   ]
+  ]
+ },
+ {
+  "id": "l:maximum R-squared",
+  "kind": "label",
+  "en": "maximum R-squared",
+  "current": "R² maximal",
+  "jamovi": [
+   [
+    "maximum",
+    "Maximum"
+   ]
+  ]
+ },
+ {
+  "id": "l:total sum of squares",
+  "kind": "label",
+  "en": "total sum of squares",
+  "current": "somme totale des carrés",
+  "jamovi": [
+   [
+    "sum of squares",
+    "Somme des carrés"
+   ]
+  ]
+ },
+ {
+  "id": "l:total within sum of squares",
+  "kind": "label",
+  "en": "total within sum of squares",
+  "current": "somme totale des carrés intragroupes",
+  "jamovi": [
+   [
+    "sum of squares",
+    "Somme des carrés"
+   ]
+  ]
+ },
+ {
+  "id": "l:positive likelihood ratio",
+  "kind": "label",
+  "en": "positive likelihood ratio",
+  "current": "rapport de vraisemblance positif",
+  "jamovi": [
+   [
+    "likelihood ratio",
+    "Ratio de vraisemblance"
+   ]
+  ]
+ },
+ {
+  "id": "l:negative likelihood ratio",
+  "kind": "label",
+  "en": "negative likelihood ratio",
+  "current": "rapport de vraisemblance négatif",
+  "jamovi": [
+   [
+    "likelihood ratio",
+    "Ratio de vraisemblance"
+   ]
+  ]
+ },
+ {
+  "id": "l:p-value adjustment",
+  "kind": "label",
+  "en": "p-value adjustment",
+  "current": "ajustement des valeurs p",
+  "jamovi": [
+   [
+    "p-value",
+    "valeur p"
+   ]
+  ]
+ },
+ {
+  "id": "l:maximum n",
+  "kind": "label",
+  "en": "maximum n",
+  "current": "n maximal",
+  "jamovi": [
+   [
+    "maximum",
+    "Maximum"
+   ]
+  ]
+ },
+ {
+  "id": "l:summary measure",
+  "kind": "label",
+  "en": "summary measure",
+  "current": "mesure de synthèse",
+  "jamovi": [
+   [
+    "summary",
+    "Résumé"
+   ]
+  ]
+ },
+ {
+  "id": "l:lower CL",
+  "kind": "label",
+  "en": "lower CL",
+  "current": "limite inférieure IC",
+  "jamovi": [
+   [
+    "lower",
+    "Borne inf"
+   ]
+  ]
+ },
+ {
+  "id": "l:t ratio",
+  "kind": "label",
+  "en": "t ratio",
+  "current": "rapport t",
+  "jamovi": [
+   [
+    "ratio",
+    "Ratio"
+   ]
+  ]
+ },
+ {
+  "id": "l:z ratio",
+  "kind": "label",
+  "en": "z ratio",
+  "current": "rapport z",
+  "jamovi": [
+   [
+    "ratio",
+    "Ratio"
+   ]
+  ]
+ },
+ {
+  "id": "l:range",
+  "kind": "label",
+  "en": "range",
+  "current": "étendue",
+  "jamovi": [
+   [
+    "range",
+    "Etendue"
+   ]
+  ]
+ },
+ {
+  "id": "l:accuracy",
+  "kind": "label",
+  "en": "accuracy",
+  "current": "exactitude",
+  "jamovi": [
+   [
+    "accuracy",
+    "Précision"
+   ]
+  ]
+ },
+ {
+  "id": "l:deviation",
+  "kind": "label",
+  "en": "deviation",
+  "current": "écart",
+  "jamovi": [
+   [
+    "deviation",
+    "Déviation"
+   ]
+  ]
+ },
+ {
+  "id": "m:pLess",
+  "kind": "message",
+  "en": "< {value}",
+  "current": "< {value}",
+  "jamovi": [
+   [
+    "value",
+    "Valeur"
+   ]
+  ]
+ },
+ {
+  "id": "m:alternative.two.sided",
+  "kind": "message",
+  "en": "alternative hypothesis: true {name} is not equal to {value}",
+  "current": "hypothèse alternative : le {name} vrai est différent de {value}",
+  "jamovi": [
+   [
+    "value",
+    "Valeur"
+   ]
+  ]
+ },
+ {
+  "id": "m:alternative.less",
+  "kind": "message",
+  "en": "alternative hypothesis: true {name} is less than {value}",
+  "current": "hypothèse alternative : le {name} vrai est inférieur à {value}",
+  "jamovi": [
+   [
+    "value",
+    "Valeur"
+   ]
+  ]
+ },
+ {
+  "id": "m:alternative.greater",
+  "kind": "message",
+  "en": "alternative hypothesis: true {name} is greater than {value}",
+  "current": "hypothèse alternative : le {name} vrai est supérieur à {value}",
+  "jamovi": [
+   [
+    "value",
+    "Valeur"
+   ]
+  ]
+ },
+ {
+  "id": "m:confInt",
+  "kind": "message",
+  "en": "{level} percent confidence interval:",
+  "current": "intervalle de confiance à {level} % :",
+  "jamovi": [
+   [
+    "level",
+    "Modalité"
+   ]
+  ]
+ },
+ {
+  "id": "m:remlCriterion",
+  "kind": "message",
+  "en": "REML criterion at convergence: {value}",
+  "current": "Critère REML à la convergence : {value}",
+  "jamovi": [
+   [
+    "value",
+    "Valeur"
+   ]
+  ]
+ },
+ {
+  "id": "m:likelihoodRatio",
+  "kind": "message",
+  "en": "Likelihood ratio test = {value} on {df} df, p = {p}",
+  "current": "Test du rapport de vraisemblance = {value} avec {df} ddl, p = {p}",
+  "jamovi": [
+   [
+    "likelihood ratio",
+    "Ratio de vraisemblance"
+   ],
+   [
+    "value",
+    "Valeur"
+   ]
+  ]
+ },
+ {
+  "id": "m:waldTest",
+  "kind": "message",
+  "en": "Wald test = {value} on {df} df, p = {p}",
+  "current": "Test de Wald = {value} avec {df} ddl, p = {p}",
+  "jamovi": [
+   [
+    "value",
+    "Valeur"
+   ]
+  ]
+ },
+ {
+  "id": "m:scoreTest",
+  "kind": "message",
+  "en": "Score (log-rank) test = {value} on {df} df, p = {p}",
+  "current": "Test du score (log-rang) = {value} avec {df} ddl, p = {p}",
+  "jamovi": [
+   [
+    "value",
+    "Valeur"
+   ]
+  ]
+ },
+ {
+  "id": "m:chisqLine",
+  "kind": "message",
+  "en": "Chisq = {value} on {df} degrees of freedom, p = {p}",
+  "current": "Khi-deux = {value} avec {df} degrés de liberté, p = {p}",
+  "jamovi": [
+   [
+    "value",
+    "Valeur"
+   ]
+  ]
+ },
+ {
+  "id": "m:rmaRandom",
+  "kind": "message",
+  "en": "Random-effects model (k = {k}; tau² estimator: {method})",
+  "current": "Modèle à effets aléatoires (k = {k} ; estimateur de tau² : {method})",
+  "jamovi": [
+   [
+    "method",
+    "Méthode"
+   ]
+  ]
+ },
+ {
+  "id": "m:heterogeneityTest",
+  "kind": "message",
+  "en": "Test for heterogeneity: Q(df = {df}) = {value}, p = {p}",
+  "current": "Test d'hétérogénéité : Q(ddl = {df}) = {value}, p = {p}",
+  "jamovi": [
+   [
+    "value",
+    "Valeur"
+   ]
+  ]
+ },
+ {
+  "id": "m:moderatorsTest",
+  "kind": "message",
+  "en": "Test of moderators: QM(df = {df}) = {value}, p = {p}",
+  "current": "Test des modérateurs : QM(ddl = {df}) = {value}, p = {p}",
+  "jamovi": [
+   [
+    "value",
+    "Valeur"
+   ]
+  ]
+ },
+ {
+  "id": "t:F test to compare two variances",
+  "kind": "term",
+  "en": "F test to compare two variances",
+  "current": "Test F de comparaison de deux variances",
+  "jamovi": [
+   [
+    "compare",
+    "Comparer"
+   ]
+  ]
+ },
+ {
+  "id": "t:Wilcoxon rank sum exact test",
+  "kind": "term",
+  "en": "Wilcoxon rank sum exact test",
+  "current": "test exact de la somme des rangs de Wilcoxon",
+  "jamovi": [
+   [
+    "wilcoxon rank",
+    "Rangs signés de Wilcoxon"
+   ]
+  ]
+ },
+ {
+  "id": "t:Wilcoxon rank sum test with continuity correction",
+  "kind": "term",
+  "en": "Wilcoxon rank sum test with continuity correction",
+  "current": "test de la somme des rangs de Wilcoxon avec correction de continuité",
+  "jamovi": [
+   [
+    "wilcoxon rank",
+    "Rangs signés de Wilcoxon"
+   ]
+  ]
+ },
+ {
+  "id": "t:Wilcoxon rank sum test",
+  "kind": "term",
+  "en": "Wilcoxon rank sum test",
+  "current": "test de la somme des rangs de Wilcoxon",
+  "jamovi": [
+   [
+    "wilcoxon rank",
+    "Rangs signés de Wilcoxon"
+   ]
+  ]
+ },
+ {
+  "id": "t:Fisher's Exact Test for Count Data",
+  "kind": "term",
+  "en": "Fisher's Exact Test for Count Data",
+  "current": "test exact de Fisher pour données de comptage",
+  "jamovi": [
+   [
+    "count",
+    "Quantité"
+   ]
+  ]
+ },
+ {
+  "id": "t:Log likelihood ratio (G-test) goodness of fit test",
+  "kind": "term",
+  "en": "Log likelihood ratio (G-test) goodness of fit test",
+  "current": "test d'adéquation du rapport de vraisemblance (test G)",
+  "jamovi": [
+   [
+    "likelihood ratio",
+    "Ratio de vraisemblance"
+   ]
+  ]
+ },
+ {
+  "id": "t:Log likelihood ratio (G-test) test of independence without correction",
+  "kind": "term",
+  "en": "Log likelihood ratio (G-test) test of independence without correction",
+  "current": "test d'indépendance du rapport de vraisemblance (test G) sans correction",
+  "jamovi": [
+   [
+    "likelihood ratio",
+    "Ratio de vraisemblance"
+   ]
+  ]
+ },
+ {
+  "id": "t:Log likelihood ratio (G-test) test of independence with Williams' correction",
+  "kind": "term",
+  "en": "Log likelihood ratio (G-test) test of independence with Williams' correction",
+  "current": "test d'indépendance du rapport de vraisemblance (test G) avec correction de Williams",
+  "jamovi": [
+   [
+    "likelihood ratio",
+    "Ratio de vraisemblance"
+   ]
+  ]
+ },
+ {
+  "id": "t:Log likelihood ratio (G-test) test of independence with Yates' correction",
+  "kind": "term",
+  "en": "Log likelihood ratio (G-test) test of independence with Yates' correction",
+  "current": "test d'indépendance du rapport de vraisemblance (test G) avec correction de Yates",
+  "jamovi": [
+   [
+    "likelihood ratio",
+    "Ratio de vraisemblance"
+   ]
+  ]
+ },
+ {
+  "id": "t:Linear regression test of funnel plot asymmetry",
+  "kind": "term",
+  "en": "Linear regression test of funnel plot asymmetry",
+  "current": "test de régression linéaire de l'asymétrie du graphique en entonnoir",
+  "jamovi": [
+   [
+    "plot",
+    "Graphe"
+   ]
+  ]
+ },
+ {
+  "id": "t:Linear regression test of funnel plot asymmetry (based on sample size)",
+  "kind": "term",
+  "en": "Linear regression test of funnel plot asymmetry (based on sample size)",
+  "current": "test de régression linéaire de l'asymétrie du graphique en entonnoir (fondé sur la taille de l'échantillon)",
+  "jamovi": [
+   [
+    "plot",
+    "Graphe"
+   ]
+  ]
+ },
+ {
+  "id": "t:Linear regression test of funnel plot asymmetry (efficient score)",
+  "kind": "term",
+  "en": "Linear regression test of funnel plot asymmetry (efficient score)",
+  "current": "test de régression linéaire de l'asymétrie du graphique en entonnoir (score efficace)",
+  "jamovi": [
+   [
+    "plot",
+    "Graphe"
+   ]
+  ]
+ },
+ {
+  "id": "t:Linear regression test of funnel plot asymmetry (methods of moment)",
+  "kind": "term",
+  "en": "Linear regression test of funnel plot asymmetry (methods of moment)",
+  "current": "test de régression linéaire de l'asymétrie du graphique en entonnoir (méthode des moments)",
+  "jamovi": [
+   [
+    "plot",
+    "Graphe"
+   ]
+  ]
+ },
+ {
+  "id": "t:Rank correlation test of funnel plot asymmetry",
+  "kind": "term",
+  "en": "Rank correlation test of funnel plot asymmetry",
+  "current": "test de corrélation des rangs de l'asymétrie du graphique en entonnoir",
+  "jamovi": [
+   [
+    "plot",
+    "Graphe"
+   ]
+  ]
+ },
+ {
+  "id": "t:KPSS Test for Level Stationarity",
+  "kind": "term",
+  "en": "KPSS Test for Level Stationarity",
+  "current": "test KPSS de stationnarité en niveau",
+  "jamovi": [
+   [
+    "level",
+    "Modalité"
+   ]
+  ]
+ },
+ {
+  "id": "t:Mean power calculation for normal distribution with known variance",
+  "kind": "term",
+  "en": "Mean power calculation for normal distribution with known variance",
+  "current": "calcul de la puissance pour la moyenne d'une loi normale à variance connue",
+  "jamovi": [
+   [
+    "distribution",
+    "Distribution"
+   ]
+  ]
+ },
+ {
+  "id": "t:Difference of proportion power calculation for binomial distribution (arcsine transformation)",
+  "kind": "term",
+  "en": "Difference of proportion power calculation for binomial distribution (arcsine transformation)",
+  "current": "calcul de la puissance pour la différence de proportions d'une loi binomiale (transformation arcsinus)",
+  "jamovi": [
+   [
+    "distribution",
+    "Distribution"
+   ]
+  ]
+ },
+ {
+  "id": "t:difference of proportion power calculation for binomial distribution (arcsine transformation)",
+  "kind": "term",
+  "en": "difference of proportion power calculation for binomial distribution (arcsine transformation)",
+  "current": "calcul de la puissance pour la différence de proportions d'une loi binomiale (transformation arcsinus)",
+  "jamovi": [
+   [
+    "distribution",
+    "Distribution"
+   ]
+  ]
+ },
+ {
+  "id": "t:proportion power calculation for binomial distribution (arcsine transformation)",
+  "kind": "term",
+  "en": "proportion power calculation for binomial distribution (arcsine transformation)",
+  "current": "calcul de la puissance pour une proportion d'une loi binomiale (transformation arcsinus)",
+  "jamovi": [
+   [
+    "distribution",
+    "Distribution"
+   ]
+  ]
+ },
+ {
+  "id": "t:mean difference",
+  "kind": "term",
+  "en": "mean difference",
+  "current": "différence de moyennes",
+  "jamovi": [
+   [
+    "mean difference",
+    "Différence moyenne"
+   ]
+  ]
+ },
+ {
+  "id": "t:mean difference (x - y)",
+  "kind": "term",
+  "en": "mean difference (x - y)",
+  "current": "différence de moyennes (x - y)",
+  "jamovi": [
+   [
+    "mean difference",
+    "Différence moyenne"
+   ]
+  ]
+ },
+ {
+  "id": "t:odds ratio",
+  "kind": "term",
+  "en": "odds ratio",
+  "current": "rapport de cotes",
+  "jamovi": [
+   [
+    "odds ratio",
+    "Rapport des cotes (odds ratio)"
+   ]
+  ]
+ },
+ {
+  "id": "t:common odds ratio",
+  "kind": "term",
+  "en": "common odds ratio",
+  "current": "rapport de cotes commun",
+  "jamovi": [
+   [
+    "odds ratio",
+    "Rapport des cotes (odds ratio)"
+   ]
+  ]
+ },
+ {
+  "id": "t:ratio of variances",
+  "kind": "term",
+  "en": "ratio of variances",
+  "current": "rapport des variances",
+  "jamovi": [
+   [
+    "ratio",
+    "Ratio"
+   ]
+  ]
+ },
+ {
+  "id": "t:ratio of scales",
+  "kind": "term",
+  "en": "ratio of scales",
+  "current": "rapport des échelles",
+  "jamovi": [
+   [
+    "ratio",
+    "Ratio"
+   ]
+  ]
+ },
+ {
+  "id": "t:rate ratio",
+  "kind": "term",
+  "en": "rate ratio",
+  "current": "rapport de taux",
+  "jamovi": [
+   [
+    "ratio",
+    "Ratio"
+   ]
+  ]
+ },
+ {
+  "id": "t:difference in proportions",
+  "kind": "term",
+  "en": "difference in proportions",
+  "current": "différence de proportions",
+  "jamovi": [
+   [
+    "difference in proportions",
+    "Différence entre les proportions"
+   ]
+  ]
+ },
+ {
+  "id": "t:standard deviation",
+  "kind": "term",
+  "en": "standard deviation",
+  "current": "écart-type",
+  "jamovi": [
+   [
+    "standard deviation",
+    "Déviation standard"
+   ]
+  ]
+ }
+]

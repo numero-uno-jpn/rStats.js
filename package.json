@@ -112,6 +112,11 @@
       "types": "./dist/entries/format.d.ts",
       "import": "./dist/entries/format.js",
       "default": "./dist/entries/format.js"
+    },
+    "./locales": {
+      "types": "./dist/entries/locales.d.ts",
+      "import": "./dist/entries/locales.js",
+      "default": "./dist/entries/locales.js"
     }
   },
   "types": "./dist/index.d.ts",

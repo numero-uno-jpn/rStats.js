@@ -1,0 +1,1090 @@
+{
+ "l:p-value": {
+  "en": "p-value",
+  "before": "p 值",
+  "jamovi": [
+   [
+    "p-value",
+    "p值"
+   ]
+  ],
+  "after": "p值",
+  "why": "jamovi term for p-value"
+ },
+ "l:estimate": {
+  "en": "estimate",
+  "before": "估计值",
+  "jamovi": [
+   [
+    "estimate",
+    "系数"
+   ]
+  ],
+  "after": "估计值",
+  "why": "jamovi 系数 means regression coefficient, not generic estimate"
+ },
+ "l:estimates": {
+  "en": "estimates",
+  "before": "估计值",
+  "jamovi": [
+   [
+    "estimates",
+    "系数"
+   ]
+  ],
+  "after": "估计值",
+  "why": "jamovi 系数 means regression coefficient, not generic estimate"
+ },
+ "l:p-value of F": {
+  "en": "p-value of F",
+  "before": "F 的 p 值",
+  "jamovi": [
+   [
+    "p-value",
+    "p值"
+   ]
+  ],
+  "after": "F 的 p值",
+  "why": "jamovi term for p-value"
+ },
+ "l:deviance": {
+  "en": "deviance",
+  "before": "偏差",
+  "jamovi": [
+   [
+    "deviance",
+    "离差"
+   ]
+  ],
+  "after": "离差",
+  "why": "jamovi term for deviance"
+ },
+ "l:null deviance": {
+  "en": "null deviance",
+  "before": "零偏差",
+  "jamovi": [
+   [
+    "deviance",
+    "离差"
+   ]
+  ],
+  "after": "零离差",
+  "why": "jamovi deviance term with null"
+ },
+ "l:log-likelihood": {
+  "en": "log-likelihood",
+  "before": "对数似然",
+  "jamovi": [
+   [
+    "likelihood",
+    "似然法"
+   ]
+  ],
+  "after": "对数似然",
+  "why": "jamovi 似然法 is the likelihood-method sense"
+ },
+ "l:correlation": {
+  "en": "correlation",
+  "before": "相关",
+  "jamovi": [
+   [
+    "correlation",
+    "相关性"
+   ]
+  ],
+  "after": "相关性",
+  "why": "jamovi term for correlation"
+ },
+ "l:observed": {
+  "en": "observed",
+  "before": "观测值",
+  "jamovi": [
+   [
+    "observed",
+    "实际"
+   ]
+  ],
+  "after": "实际",
+  "why": "jamovi term for observed counts"
+ },
+ "l:expected": {
+  "en": "expected",
+  "before": "期望值",
+  "jamovi": [
+   [
+    "expected",
+    "理论"
+   ]
+  ],
+  "after": "理论",
+  "why": "jamovi term for expected counts"
+ },
+ "l:group": {
+  "en": "group",
+  "before": "组",
+  "jamovi": [
+   [
+    "group",
+    "分组"
+   ]
+  ],
+  "after": "分组",
+  "why": "jamovi term for group"
+ },
+ "l:scale": {
+  "en": "scale",
+  "before": "尺度",
+  "jamovi": [
+   [
+    "scale",
+    "标度"
+   ]
+  ],
+  "after": "标度",
+  "why": "jamovi term for scale parameter"
+ },
+ "l:Mean Sq": {
+  "en": "Mean Sq",
+  "before": "均方",
+  "jamovi": [
+   [
+    "mean",
+    "均值"
+   ]
+  ],
+  "after": "均方",
+  "why": "mean square is not the jamovi 均值 sense"
+ },
+ "l:linear predictors": {
+  "en": "linear predictors",
+  "before": "线性预测值",
+  "jamovi": [
+   [
+    "linear",
+    "线性的"
+   ],
+   [
+    "predictors",
+    "预测变量"
+   ]
+  ],
+  "after": "线性预测值",
+  "why": "jamovi 预测变量 means predictor variable, not value"
+ },
+ "l:linear predictor": {
+  "en": "linear predictor",
+  "before": "线性预测值",
+  "jamovi": [
+   [
+    "linear",
+    "线性的"
+   ],
+   [
+    "predictor",
+    "预测变量"
+   ]
+  ],
+  "after": "线性预测值",
+  "why": "jamovi 预测变量 means predictor variable, not value"
+ },
+ "l:p-value of QM": {
+  "en": "p-value of QM",
+  "before": "QM 的 p 值",
+  "jamovi": [
+   [
+    "p-value",
+    "p值"
+   ]
+  ],
+  "after": "QM 的 p值",
+  "why": "jamovi term for p-value"
+ },
+ "l:p-value of QE": {
+  "en": "p-value of QE",
+  "before": "QE 的 p 值",
+  "jamovi": [
+   [
+    "p-value",
+    "p值"
+   ]
+  ],
+  "after": "QE 的 p值",
+  "why": "jamovi term for p-value"
+ },
+ "l:p-value of Q": {
+  "en": "p-value of Q",
+  "before": "Q 的 p 值",
+  "jamovi": [
+   [
+    "p-value",
+    "p值"
+   ]
+  ],
+  "after": "Q 的 p值",
+  "why": "jamovi term for p-value"
+ },
+ "l:factor levels": {
+  "en": "factor levels",
+  "before": "因子水平",
+  "jamovi": [
+   [
+    "factor",
+    "因子分析"
+   ]
+  ],
+  "after": "因子水平",
+  "why": "jamovi 因子分析 is factor analysis, a different sense"
+ },
+ "l:difference": {
+  "en": "difference",
+  "before": "差值",
+  "jamovi": [
+   [
+    "difference",
+    "差异"
+   ]
+  ],
+  "after": "差异",
+  "why": "jamovi term for difference"
+ },
+ "l:maximum R-squared": {
+  "en": "maximum R-squared",
+  "before": "最大 R²",
+  "jamovi": [
+   [
+    "maximum",
+    "最大值"
+   ]
+  ],
+  "after": "R² 最大值",
+  "why": "jamovi term for maximum"
+ },
+ "l:total sum of squares": {
+  "en": "total sum of squares",
+  "before": "总平方和",
+  "jamovi": [
+   [
+    "total",
+    "合计"
+   ]
+  ],
+  "after": "总平方和",
+  "why": "compound term; jamovi 合计 is the total-row sense"
+ },
+ "l:total within sum of squares": {
+  "en": "total within sum of squares",
+  "before": "组内总平方和",
+  "jamovi": [
+   [
+    "total",
+    "合计"
+   ]
+  ],
+  "after": "组内总平方和",
+  "why": "compound term; jamovi 合计 is the total-row sense"
+ },
+ "l:p-value adjustment": {
+  "en": "p-value adjustment",
+  "before": "p 值校正",
+  "jamovi": [
+   [
+    "p-value",
+    "p值"
+   ]
+  ],
+  "after": "p值校正",
+  "why": "jamovi term for p-value"
+ },
+ "l:adjusted p-value": {
+  "en": "adjusted p-value",
+  "before": "校正后 p 值",
+  "jamovi": [
+   [
+    "p-value",
+    "p值"
+   ]
+  ],
+  "after": "校正后p值",
+  "why": "jamovi term for p-value"
+ },
+ "l:Pearson residuals": {
+  "en": "Pearson residuals",
+  "before": "Pearson 残差",
+  "jamovi": [
+   [
+    "pearson residuals",
+    "皮尔逊残差"
+   ]
+  ],
+  "after": "皮尔逊残差",
+  "why": "jamovi term for Pearson residuals"
+ },
+ "l:SE of restricted mean": {
+  "en": "SE of restricted mean",
+  "before": "限制平均数的标准误",
+  "jamovi": [
+   [
+    "mean",
+    "均值"
+   ]
+  ],
+  "after": "限制均值的标准误",
+  "why": "jamovi term for mean"
+ },
+ "l:restricted mean": {
+  "en": "restricted mean",
+  "before": "限制平均数",
+  "jamovi": [
+   [
+    "mean",
+    "均值"
+   ]
+  ],
+  "after": "限制均值",
+  "why": "jamovi term for mean"
+ },
+ "l:summary measure": {
+  "en": "summary measure",
+  "before": "汇总指标",
+  "jamovi": [
+   [
+    "measure",
+    "估算值"
+   ],
+   [
+    "summary",
+    "摘要"
+   ]
+  ],
+  "after": "汇总指标",
+  "why": "compound term; jamovi 估算值 is the estimate sense"
+ },
+ "l:measure": {
+  "en": "measure",
+  "before": "测度",
+  "jamovi": [
+   [
+    "measure",
+    "估算值"
+   ]
+  ],
+  "after": "测度",
+  "why": "jamovi 估算值 is the estimate sense, not measure"
+ },
+ "l:hypothesis": {
+  "en": "hypothesis",
+  "before": "假设",
+  "jamovi": [
+   [
+    "hypothesis",
+    "假设检验"
+   ]
+  ],
+  "after": "假设",
+  "why": "jamovi 假设检验 is a longer phrase"
+ },
+ "l:sensitivity": {
+  "en": "sensitivity",
+  "before": "敏感度",
+  "jamovi": [
+   [
+    "sensitivity",
+    "灵敏度"
+   ]
+  ],
+  "after": "灵敏度",
+  "why": "jamovi term for sensitivity"
+ },
+ "l:range": {
+  "en": "range",
+  "before": "范围",
+  "jamovi": [
+   [
+    "range",
+    "全距"
+   ]
+  ],
+  "after": "全距",
+  "why": "jamovi term for range"
+ },
+ "l:degree": {
+  "en": "degree",
+  "before": "次数",
+  "jamovi": [
+   [
+    "degree",
+    "度"
+   ]
+  ],
+  "after": "次数",
+  "why": "jamovi 度 is a different sense"
+ },
+ "l:accuracy": {
+  "en": "accuracy",
+  "before": "准确率",
+  "jamovi": [
+   [
+    "accuracy",
+    "准确度"
+   ]
+  ],
+  "after": "准确度",
+  "why": "jamovi term for accuracy"
+ },
+ "l:deviation": {
+  "en": "deviation",
+  "before": "偏差",
+  "jamovi": [
+   [
+    "deviation",
+    "离差"
+   ]
+  ],
+  "after": "离差",
+  "why": "jamovi term for deviation"
+ },
+ "m:pLess": {
+  "en": "< {value}",
+  "before": "< {value}",
+  "jamovi": [
+   [
+    "value",
+    "值"
+   ]
+  ],
+  "after": "< {value}",
+  "why": "jamovi 值 is the word value, not a placeholder"
+ },
+ "m:alternative.two.sided": {
+  "en": "alternative hypothesis: true {name} is not equal to {value}",
+  "before": "备择假设: 真实{name}不等于{value}",
+  "jamovi": [
+   [
+    "value",
+    "值"
+   ]
+  ],
+  "after": "备择假设: 真实{name}不等于{value}",
+  "why": "placeholder context, not the word value"
+ },
+ "m:alternative.less": {
+  "en": "alternative hypothesis: true {name} is less than {value}",
+  "before": "备择假设: 真实{name}小于{value}",
+  "jamovi": [
+   [
+    "value",
+    "值"
+   ]
+  ],
+  "after": "备择假设: 真实{name}小于{value}",
+  "why": "placeholder context, not the word value"
+ },
+ "m:alternative.greater": {
+  "en": "alternative hypothesis: true {name} is greater than {value}",
+  "before": "备择假设: 真实{name}大于{value}",
+  "jamovi": [
+   [
+    "value",
+    "值"
+   ]
+  ],
+  "after": "备择假设: 真实{name}大于{value}",
+  "why": "placeholder context, not the word value"
+ },
+ "m:confInt": {
+  "en": "{level} percent confidence interval:",
+  "before": "{level}% 置信区间:",
+  "jamovi": [
+   [
+    "level",
+    "水平"
+   ]
+  ],
+  "after": "{level}% 置信区间:",
+  "why": "jamovi 水平 is factor-level sense; confidence level differs"
+ },
+ "m:estimates": {
+  "en": "sample estimates:",
+  "before": "样本估计值:",
+  "jamovi": [
+   [
+    "estimates",
+    "系数"
+   ]
+  ],
+  "after": "样本估计值:",
+  "why": "jamovi 系数 means regression coefficient, not sample estimate"
+ },
+ "m:fStatistic": {
+  "en": "F statistic: {value} on {numdf} and {dendf} df, p-value: {p}",
+  "before": "F 统计量: {value}，自由度为 {numdf} 和 {dendf}，p 值: {p}",
+  "jamovi": [
+   [
+    "p-value",
+    "p值"
+   ]
+  ],
+  "after": "F 统计量: {value}，自由度为 {numdf} 和 {dendf}，p值: {p}",
+  "why": "jamovi term for p-value"
+ },
+ "m:remlCriterion": {
+  "en": "REML criterion at convergence: {value}",
+  "before": "收敛时的 REML 准则: {value}",
+  "jamovi": [
+   [
+    "value",
+    "值"
+   ]
+  ],
+  "after": "收敛时的 REML 准则: {value}",
+  "why": "jamovi 值 is the word value, not a placeholder"
+ },
+ "m:likelihoodRatio": {
+  "en": "Likelihood ratio test = {value} on {df} df, p = {p}",
+  "before": "似然比检验 = {value}，自由度 {df}，p = {p}",
+  "jamovi": [
+   [
+    "value",
+    "值"
+   ]
+  ],
+  "after": "似然比检验 = {value}，自由度 {df}，p = {p}",
+  "why": "jamovi 值 is the word value, not a placeholder"
+ },
+ "m:waldTest": {
+  "en": "Wald test = {value} on {df} df, p = {p}",
+  "before": "Wald 检验 = {value}，自由度 {df}，p = {p}",
+  "jamovi": [
+   [
+    "value",
+    "值"
+   ]
+  ],
+  "after": "Wald 检验 = {value}，自由度 {df}，p = {p}",
+  "why": "jamovi 值 is the word value, not a placeholder"
+ },
+ "m:scoreTest": {
+  "en": "Score (log-rank) test = {value} on {df} df, p = {p}",
+  "before": "得分(log-rank)检验 = {value}，自由度 {df}，p = {p}",
+  "jamovi": [
+   [
+    "value",
+    "值"
+   ]
+  ],
+  "after": "得分(log-rank)检验 = {value}，自由度 {df}，p = {p}",
+  "why": "jamovi 值 is the word value, not a placeholder"
+ },
+ "m:chisqLine": {
+  "en": "Chisq = {value} on {df} degrees of freedom, p = {p}",
+  "before": "卡方 = {value}，自由度 {df}，p = {p}",
+  "jamovi": [
+   [
+    "value",
+    "值"
+   ]
+  ],
+  "after": "卡方 = {value}，自由度 {df}，p = {p}",
+  "why": "jamovi 值 is the word value, not a placeholder"
+ },
+ "m:heterogeneityTest": {
+  "en": "Test for heterogeneity: Q(df = {df}) = {value}, p = {p}",
+  "before": "异质性检验: Q(自由度 {df}) = {value}，p = {p}",
+  "jamovi": [
+   [
+    "value",
+    "值"
+   ]
+  ],
+  "after": "异质性检验: Q(自由度 {df}) = {value}，p = {p}",
+  "why": "jamovi 值 is the word value, not a placeholder"
+ },
+ "m:moderatorsTest": {
+  "en": "Test of moderators: QM(df = {df}) = {value}, p = {p}",
+  "before": "调节变量检验: QM(自由度 {df}) = {value}，p = {p}",
+  "jamovi": [
+   [
+    "value",
+    "值"
+   ]
+  ],
+  "after": "调节变量检验: QM(自由度 {df}) = {value}，p = {p}",
+  "why": "jamovi 值 is the word value, not a placeholder"
+ },
+ "m:arimaFit": {
+  "en": "sigma² = {sigma2}, log likelihood = {loglik}, AIC = {aic}",
+  "before": "sigma² = {sigma2}，对数似然 = {loglik}，AIC = {aic}",
+  "jamovi": [
+   [
+    "likelihood",
+    "似然法"
+   ]
+  ],
+  "after": "sigma² = {sigma2}，对数似然 = {loglik}，AIC = {aic}",
+  "why": "jamovi 似然法 is the likelihood-method sense"
+ },
+ "t:One Sample t-test": {
+  "en": "One Sample t-test",
+  "before": "单样本 t 检验",
+  "jamovi": [
+   [
+    "one sample t-test",
+    "单样本T检验"
+   ]
+  ],
+  "after": "单样本 t 检验",
+  "why": "keep lowercase t symbol per rules"
+ },
+ "t:F test to compare two variances": {
+  "en": "F test to compare two variances",
+  "before": "比较两个方差的 F 检验",
+  "jamovi": [
+   [
+    "compare",
+    "对比"
+   ],
+   [
+    "f test",
+    "F检验"
+   ]
+  ],
+  "after": "对比两个方差的 F 检验",
+  "why": "jamovi term for compare"
+ },
+ "t:Bartlett test of homogeneity of variances": {
+  "en": "Bartlett test of homogeneity of variances",
+  "before": "方差齐性的 Bartlett 检验",
+  "jamovi": [
+   [
+    "bartlett",
+    "Bartlett 法"
+   ]
+  ],
+  "after": "方差齐性的 Bartlett 检验",
+  "why": "jamovi 法 is method sense; full test name kept"
+ },
+ "t:Mood two-sample test of scale": {
+  "en": "Mood two-sample test of scale",
+  "before": "尺度的 Mood 两样本检验",
+  "jamovi": [
+   [
+    "scale",
+    "标度"
+   ]
+  ],
+  "after": "标度的 Mood 两样本检验",
+  "why": "jamovi term for scale"
+ },
+ "t:Wilcoxon rank sum exact test": {
+  "en": "Wilcoxon rank sum exact test",
+  "before": "Wilcoxon 秩和精确检验",
+  "jamovi": [
+   [
+    "wilcoxon rank",
+    "Wilcoxon 秩和检验"
+   ]
+  ],
+  "after": "Wilcoxon 秩和精确检验",
+  "why": "exact test name is longer than jamovi term"
+ },
+ "t:Friedman rank sum test": {
+  "en": "Friedman rank sum test",
+  "before": "Friedman 秩和检验",
+  "jamovi": [
+   [
+    "friedman",
+    "Friedman检验"
+   ]
+  ],
+  "after": "Friedman 秩和检验",
+  "why": "rank sum part not covered by jamovi term"
+ },
+ "t:Shapiro-Wilk normality test": {
+  "en": "Shapiro-Wilk normality test",
+  "before": "Shapiro-Wilk 正态性检验",
+  "jamovi": [
+   [
+    "shapiro-wilk",
+    "Shapiro-Wilk检验"
+   ]
+  ],
+  "after": "Shapiro-Wilk 正态性检验",
+  "why": "longer test name than jamovi term"
+ },
+ "t:Pearson chi-square normality test": {
+  "en": "Pearson chi-square normality test",
+  "before": "Pearson 卡方正态性检验",
+  "jamovi": [
+   [
+    "pearson",
+    "Pearson系数"
+   ]
+  ],
+  "after": "Pearson 卡方正态性检验",
+  "why": "jamovi Pearson系数 is a coefficient sense"
+ },
+ "t:Pearson's Chi-squared test": {
+  "en": "Pearson's Chi-squared test",
+  "before": "Pearson 卡方检验",
+  "jamovi": [
+   [
+    "pearson",
+    "Pearson系数"
+   ]
+  ],
+  "after": "Pearson 卡方检验",
+  "why": "jamovi Pearson系数 is a coefficient sense"
+ },
+ "t:Pearson's Chi-squared test with Yates' continuity correction": {
+  "en": "Pearson's Chi-squared test with Yates' continuity correction",
+  "before": "Pearson 卡方检验 (Yates 连续性校正)",
+  "jamovi": [
+   [
+    "pearson",
+    "Pearson系数"
+   ]
+  ],
+  "after": "Pearson 卡方检验 (Yates 连续性校正)",
+  "why": "jamovi's 'Pearson系数' is a coefficient, not this test"
+ },
+ "t:Pearson's 'N-1' Chi-squared test": {
+  "en": "Pearson's 'N-1' Chi-squared test",
+  "before": "Pearson 的 'N-1' 卡方检验",
+  "jamovi": [
+   [
+    "pearson",
+    "Pearson系数"
+   ]
+  ],
+  "after": "Pearson 的 'N-1' 卡方检验",
+  "why": "jamovi's 'Pearson系数' is a different sense"
+ },
+ "t:Fisher's Exact Test for Count Data": {
+  "en": "Fisher's Exact Test for Count Data",
+  "before": "计数数据的 Fisher 精确检验",
+  "jamovi": [
+   [
+    "fisher's exact test",
+    "Fisher's精确检验"
+   ]
+  ],
+  "after": "计数数据的Fisher's精确检验",
+  "why": "use jamovi's 'Fisher's精确检验' spelling"
+ },
+ "t:Central Fisher's Exact Test (mid-p version)": {
+  "en": "Central Fisher's Exact Test (mid-p version)",
+  "before": "中心 Fisher 精确检验 (mid-p 版本)",
+  "jamovi": [
+   [
+    "fisher's exact test",
+    "Fisher's精确检验"
+   ]
+  ],
+  "after": "中心Fisher's精确检验 (mid-p 版本)",
+  "why": "use jamovi's 'Fisher's精确检验' spelling"
+ },
+ "t:One-sided Fisher's Exact Test (mid-p version)": {
+  "en": "One-sided Fisher's Exact Test (mid-p version)",
+  "before": "单侧 Fisher 精确检验 (mid-p 版本)",
+  "jamovi": [
+   [
+    "fisher's exact test",
+    "Fisher's精确检验"
+   ]
+  ],
+  "after": "单侧Fisher's精确检验 (mid-p 版本)",
+  "why": "use jamovi's 'Fisher's精确检验' spelling"
+ },
+ "t:Exact binomial test": {
+  "en": "Exact binomial test",
+  "before": "精确二项检验",
+  "jamovi": [
+   [
+    "binomial test",
+    "二项分布检验"
+   ]
+  ],
+  "after": "精确二项分布检验",
+  "why": "match jamovi's binomial test term"
+ },
+ "t:Cochran-Mantel-Haenszel test": {
+  "en": "Cochran-Mantel-Haenszel test",
+  "before": "Cochran-Mantel-Haenszel 检验",
+  "jamovi": [
+   [
+    "mantel-haenszel",
+    "Mantel-Haenszel检验"
+   ]
+  ],
+  "after": "Cochran-Mantel-Haenszel检验",
+  "why": "jamovi spacing for Mantel-Haenszel检验"
+ },
+ "t:Mantel-Haenszel chi-squared test with continuity correction": {
+  "en": "Mantel-Haenszel chi-squared test with continuity correction",
+  "before": "Mantel-Haenszel 卡方检验 (连续性校正)",
+  "jamovi": [
+   [
+    "mantel-haenszel",
+    "Mantel-Haenszel检验"
+   ]
+  ],
+  "after": "Mantel-Haenszel卡方检验 (连续性校正)",
+  "why": "match jamovi's Mantel-Haenszel检验 spacing"
+ },
+ "t:Mantel-Haenszel chi-squared test without continuity correction": {
+  "en": "Mantel-Haenszel chi-squared test without continuity correction",
+  "before": "Mantel-Haenszel 卡方检验 (无连续性校正)",
+  "jamovi": [
+   [
+    "mantel-haenszel",
+    "Mantel-Haenszel检验"
+   ]
+  ],
+  "after": "Mantel-Haenszel卡方检验 (无连续性校正)",
+  "why": "match jamovi's Mantel-Haenszel检验 spacing"
+ },
+ "t:Linear-by-Linear Association Test": {
+  "en": "Linear-by-Linear Association Test",
+  "before": "线性与线性关联检验",
+  "jamovi": [
+   [
+    "linear",
+    "线性的"
+   ]
+  ],
+  "after": "线性与线性关联检验",
+  "why": "jamovi's '线性的' is only an adjective"
+ },
+ "t:Pearson's product-moment correlation": {
+  "en": "Pearson's product-moment correlation",
+  "before": "Pearson 积矩相关",
+  "jamovi": [
+   [
+    "correlation",
+    "相关性"
+   ],
+   [
+    "pearson",
+    "Pearson系数"
+   ]
+  ],
+  "after": "Pearson积矩相关系数",
+  "why": "jamovi's 'Pearson系数' names this coefficient"
+ },
+ "t:Spearman's rank correlation rho": {
+  "en": "Spearman's rank correlation rho",
+  "before": "Spearman 秩相关 rho",
+  "jamovi": [
+   [
+    "correlation",
+    "相关性"
+   ],
+   [
+    "spearman",
+    "Spearman系数"
+   ]
+  ],
+  "after": "Spearman秩相关系数 rho",
+  "why": "jamovi's 'Spearman系数' names this coefficient"
+ },
+ "t:Kendall's rank correlation tau": {
+  "en": "Kendall's rank correlation tau",
+  "before": "Kendall 秩相关 tau",
+  "jamovi": [
+   [
+    "correlation",
+    "相关性"
+   ]
+  ],
+  "after": "Kendall 秩相关 tau",
+  "why": "jamovi's '相关性' is too generic"
+ },
+ "t:Rank correlation test of funnel plot asymmetry": {
+  "en": "Rank correlation test of funnel plot asymmetry",
+  "before": "漏斗图不对称性的秩相关检验",
+  "jamovi": [
+   [
+    "correlation",
+    "相关性"
+   ]
+  ],
+  "after": "漏斗图不对称性的秩相关检验",
+  "why": "longer phrase, jamovi term too generic"
+ },
+ "t:Difference of proportion power calculation for binomial distribution (arcsine transformation)": {
+  "en": "Difference of proportion power calculation for binomial distribution (arcsine transformation)",
+  "before": "二项分布比例差的功效计算 (反正弦变换)",
+  "jamovi": [
+   [
+    "binomial",
+    "二分类"
+   ],
+   [
+    "difference",
+    "差异"
+   ]
+  ],
+  "after": "二项分布比例差的功效计算 (反正弦变换)",
+  "why": "jamovi's '二分类' is a variable type, not distribution"
+ },
+ "t:difference of proportion power calculation for binomial distribution (arcsine transformation)": {
+  "en": "difference of proportion power calculation for binomial distribution (arcsine transformation)",
+  "before": "二项分布比例差的功效计算 (反正弦变换)",
+  "jamovi": [
+   [
+    "binomial",
+    "二分类"
+   ],
+   [
+    "difference",
+    "差异"
+   ]
+  ],
+  "after": "二项分布比例差的功效计算 (反正弦变换)",
+  "why": "jamovi's '二分类' is a variable type, not distribution"
+ },
+ "t:proportion power calculation for binomial distribution (arcsine transformation)": {
+  "en": "proportion power calculation for binomial distribution (arcsine transformation)",
+  "before": "二项分布比例的功效计算 (反正弦变换)",
+  "jamovi": [
+   [
+    "binomial",
+    "二分类"
+   ]
+  ],
+  "after": "二项分布比例的功效计算 (反正弦变换)",
+  "why": "jamovi's '二分类' is a variable type, not distribution"
+ },
+ "t:approximate correlation power calculation (arctangh transformation)": {
+  "en": "approximate correlation power calculation (arctangh transformation)",
+  "before": "相关近似的功效计算 (反双曲正切变换)",
+  "jamovi": [
+   [
+    "correlation",
+    "相关性"
+   ]
+  ],
+  "after": "相关近似的功效计算 (反双曲正切变换)",
+  "why": "jamovi's '相关性' is too generic for this phrase"
+ },
+ "t:One ROC curve power calculation": {
+  "en": "One ROC curve power calculation",
+  "before": "单条 ROC 曲线的功效计算",
+  "jamovi": [
+   [
+    "roc curve",
+    "ROC曲线"
+   ]
+  ],
+  "after": "单条ROC曲线的功效计算",
+  "why": "match jamovi's ROC曲线 spacing"
+ },
+ "t:n is number in *each* group": {
+  "en": "n is number in *each* group",
+  "before": "n 为*每组*的样本数",
+  "jamovi": [
+   [
+    "group",
+    "分组"
+   ]
+  ],
+  "after": "n 为*每组*的样本数",
+  "why": "jamovi's '分组' is a grouping sense"
+ },
+ "t:n is number in each group": {
+  "en": "n is number in each group",
+  "before": "n 为每组的样本数",
+  "jamovi": [
+   [
+    "group",
+    "分组"
+   ]
+  ],
+  "after": "n 为每组的样本数",
+  "why": "jamovi's '分组' is a grouping sense"
+ },
+ "t:difference in means": {
+  "en": "difference in means",
+  "before": "均值之差",
+  "jamovi": [
+   [
+    "difference",
+    "差异"
+   ]
+  ],
+  "after": "均值之差",
+  "why": "jamovi's '差异' is too generic"
+ },
+ "t:correlation": {
+  "en": "correlation",
+  "before": "相关",
+  "jamovi": [
+   [
+    "correlation",
+    "相关性"
+   ]
+  ],
+  "after": "相关性",
+  "why": "jamovi term for correlation"
+ },
+ "t:difference in proportions": {
+  "en": "difference in proportions",
+  "before": "比例差异",
+  "jamovi": [
+   [
+    "difference in proportions",
+    "比例间的差异"
+   ]
+  ],
+  "after": "比例间的差异",
+  "why": "jamovi term for this concept"
+ },
+ "t:binomial": {
+  "en": "binomial",
+  "before": "二项",
+  "jamovi": [
+   [
+    "binomial",
+    "二分类"
+   ]
+  ],
+  "after": "二项",
+  "why": "jamovi's '二分类' is a variable type"
+ },
+ "t:Gamma": {
+  "en": "Gamma",
+  "before": "Gamma",
+  "jamovi": [
+   [
+    "gamma",
+    "Gamma系数"
+   ]
+  ],
+  "after": "Gamma系数",
+  "why": "jamovi term for Gamma coefficient"
+ },
+ "e:htest.estimate": {
+  "en": "Estimate(s) of the parameter being tested.",
+  "before": "被检验参数的估计值。",
+  "jamovi": [
+   [
+    "estimate",
+    "系数"
+   ]
+  ],
+  "after": "被检验参数的估计值。",
+  "why": "jamovi's '系数' is a model coefficient sense"
+ },
+ "e:htest.pValue": {
+  "en": "p-value of the test.",
+  "before": "检验的 p 值。",
+  "jamovi": [
+   [
+    "p-value",
+    "p值"
+   ]
+  ],
+  "after": "检验的p值。",
+  "why": "match jamovi's p值 spacing"
+ }
+}

@@ -62,6 +62,29 @@ y の平均  2.33
 標準誤差  0.8491
 ```
 
+Six more languages are in `@numero-uno-jpn/rstats/locales` (1.40.0): `localeZh` (Chinese, Simplified), `localeKo`
+(Korean), `localeEs` (Spanish), `localeDe` (German), `localeFr` (French) and `localePt` (Portuguese, Brazil). They were
+machine-translated and checked against the words of jamovi's translations; a word they lack is shown in English.
+
+```js
+import { localeDe } from "@numero-uno-jpn/rstats/locales";
+format(t, { locale: localeDe() });
+```
+
+```text
+	Welch-t-Test für zwei Stichproben
+
+t = -1.861, df = 17.78, p-Wert = 0.07939
+Alternativhypothese: der wahre Wert von Mittelwertdifferenz ist ungleich 0
+95 Prozent-Konfidenzintervall:
+ -3.365  0.2055
+Stichprobenschätzungen:
+Mittelwert von x  0.75
+Mittelwert von y  2.33
+
+Standardfehler  0.8491
+```
+
 ## 3. A fitted model
 
 A fitted model is shown with its coefficient table and its main statistics. Long vectors (the residuals, the fitted

@@ -902,5 +902,11 @@
   "format": "結果を読みやすい文字に (検定は R の表示のように、当てはめたモデルは係数の表、ほかは項目ごと)",
   "print": "format の文字をコンソールに書く",
   "toBlocks": "結果の言語に依らない中間の形 (見出し・行・項目・表)。独自の描画に",
-  "localeJa": "format と print の日本語の辞書"
+  "localeJa": "format と print の日本語の辞書",
+  "localeZh": "format と print の中国語 (簡体字) の辞書 (rStats.js/locales)",
+  "localeKo": "format と print の韓国語の辞書 (rStats.js/locales)",
+  "localeEs": "format と print のスペイン語の辞書 (rStats.js/locales)",
+  "localeDe": "format と print のドイツ語の辞書 (rStats.js/locales)",
+  "localeFr": "format と print のフランス語の辞書 (rStats.js/locales)",
+  "localePt": "format と print のポルトガル語 (ブラジル) の辞書 (rStats.js/locales)"
 }

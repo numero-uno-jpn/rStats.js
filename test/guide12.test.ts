@@ -5,6 +5,7 @@ import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { lm, tTest, TukeyHSD } from "../src/index.js";
 import { format, localeJa, toBlocks, type FormatLocale } from "../src/entries/format.js";
+import { localeDe } from "../src/entries/locales.js";
 
 const extra1 = [0.7, -1.6, -0.2, -1.2, -0.1, 3.4, 3.7, 0.8, 0.0, 2.0];
 const extra2 = [1.9, 0.8, 1.1, 0.1, -0.1, 4.4, 5.5, 1.6, 4.6, 3.4];
@@ -17,6 +18,7 @@ const de: FormatLocale = { tag: "de", labels: { pValue: "p-Wert" }, messages: { 
 const outputs = [
   format(t),
   format(t, { locale: localeJa() }),
+  format(t, { locale: localeDe() }),
   format(lm("weight ~ height", women)),
   format(TukeyHSD(weight, group)),
   format(t, { locale: localeJa(), as: "markdown" }),

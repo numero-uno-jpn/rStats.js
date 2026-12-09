@@ -7,10 +7,13 @@ import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
 import { format, localeJa, toBlocks, type Block, type Text } from "../src/entries/format.js";
+import { localeDe, localeEs, localeFr, localeKo, localePt, localeZh } from "../src/entries/locales.js";
 import { en } from "../src/format/locale.js";
 import { exampleValues } from "./helpers/exampleValues.js";
 
 const ja = localeJa();
+/** The dictionaries of rStats.js/locales (1.40.0): each value is formatted in each once more */
+const others = [localeZh(), localeKo(), localeEs(), localeDe(), localeFr(), localePt()];
 const all = exampleValues();
 
 /** The message keys a value's blocks use */
@@ -47,7 +50,7 @@ describe("format on the values of the doc examples", () => {
     it(name, () => {
       const problems: string[] = [];
       for (const v of values) {
-        for (const options of [{}, { locale: ja }, { as: "markdown" as const, locale: ja }, { full: true }]) {
+        for (const options of [{}, { locale: ja }, { as: "markdown" as const, locale: ja }, { full: true }, ...others.map((locale) => ({ locale }))]) {
           let s = "";
           try {
             s = format(v, options);
@@ -62,6 +65,7 @@ describe("format on the values of the doc examples", () => {
         for (const m of messages(toBlocks(v))) {
           if (en.messages[m] === undefined) problems.push(`message "${m}" not in English`);
           if (ja.messages[m] === undefined) problems.push(`message "${m}" not in Japanese`);
+          for (const o of others) if (o.messages[m] === undefined) problems.push(`message "${m}" not in ${o.tag}`);
         }
       }
       expect(problems).toEqual([]);

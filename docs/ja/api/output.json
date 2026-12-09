@@ -79,6 +79,36 @@
     "en": "A result as readable text: a test as R prints it, a fitted model with its coefficient table, any other object field\nby field.\nNot an R function. It gives what print gives in R, as easily, without the exact layout.",
     "ja": "結果を読みやすい文字にします。検定は R の表示のように、当てはめたモデルは係数の表で、ほかのオブジェクトは項目ごとに出します。\nR の関数ではありません。R の print が出すものを、同じように手軽に出します (並べ方は R と同じではありません)。"
   },
+  "localeDe#@example": {
+    "hash": "f2167be5edf2",
+    "en": "⟦code1⟧",
+    "ja": "⟦code1⟧"
+  },
+  "localeDe#summary": {
+    "hash": "f2c861b94ed6",
+    "en": "The German words of {@link format} and {@link print}: pass `{ locale: localeDe() }`. Machine-translated and\nchecked against jamovi's translation; a word it lacks is taken from English.\nNot an R function.",
+    "ja": "{@link format} と {@link print} のドイツ語の語です。`{ locale: localeDe() }` と渡します。機械翻訳し、jamovi の訳と照合しました。辞書にない語は英語になります。\nR の関数ではありません。"
+  },
+  "localeEs#@example": {
+    "hash": "f2167be5edf2",
+    "en": "⟦code1⟧",
+    "ja": "⟦code1⟧"
+  },
+  "localeEs#summary": {
+    "hash": "4dbb942f1b39",
+    "en": "The Spanish words of {@link format} and {@link print}: pass `{ locale: localeEs() }`. Machine-translated and\nchecked against jamovi's translation; a word it lacks is taken from English.\nNot an R function.",
+    "ja": "{@link format} と {@link print} のスペイン語の語です。`{ locale: localeEs() }` と渡します。機械翻訳し、jamovi の訳と照合しました。辞書にない語は英語になります。\nR の関数ではありません。"
+  },
+  "localeFr#@example": {
+    "hash": "f2167be5edf2",
+    "en": "⟦code1⟧",
+    "ja": "⟦code1⟧"
+  },
+  "localeFr#summary": {
+    "hash": "fa8fe6d4bfc3",
+    "en": "The French words of {@link format} and {@link print}: pass `{ locale: localeFr() }`. Machine-translated and\nchecked against jamovi's translation; a word it lacks is taken from English.\nNot an R function.",
+    "ja": "{@link format} と {@link print} のフランス語の語です。`{ locale: localeFr() }` と渡します。機械翻訳し、jamovi の訳と照合しました。辞書にない語は英語になります。\nR の関数ではありません。"
+  },
   "localeJa#@example": {
     "hash": "f2167be5edf2",
     "en": "⟦code1⟧",
@@ -88,6 +118,36 @@
     "hash": "d328e479261a",
     "en": "The Japanese words of {@link format} and {@link print}: pass `{ locale: localeJa() }`.\nNot an R function.",
     "ja": "{@link format} と {@link print} の日本語の語です。`{ locale: localeJa() }` と渡します。\nR の関数ではありません。"
+  },
+  "localeKo#@example": {
+    "hash": "f2167be5edf2",
+    "en": "⟦code1⟧",
+    "ja": "⟦code1⟧"
+  },
+  "localeKo#summary": {
+    "hash": "4041599ec236",
+    "en": "The Korean words of {@link format} and {@link print}: pass `{ locale: localeKo() }`. Machine-translated and\nchecked against jamovi's translation; a word it lacks is taken from English.\nNot an R function.",
+    "ja": "{@link format} と {@link print} の韓国語の語です。`{ locale: localeKo() }` と渡します。機械翻訳し、jamovi の訳と照合しました。辞書にない語は英語になります。\nR の関数ではありません。"
+  },
+  "localePt#@example": {
+    "hash": "f2167be5edf2",
+    "en": "⟦code1⟧",
+    "ja": "⟦code1⟧"
+  },
+  "localePt#summary": {
+    "hash": "0b87bdf0a5eb",
+    "en": "The Portuguese (Brazil) words of {@link format} and {@link print}: pass `{ locale: localePt() }`. Machine-translated and\nchecked against jamovi's translation; a word it lacks is taken from English.\nNot an R function.",
+    "ja": "{@link format} と {@link print} のポルトガル語 (ブラジル) の語です。`{ locale: localePt() }` と渡します。機械翻訳し、jamovi の訳と照合しました。辞書にない語は英語になります。\nR の関数ではありません。"
+  },
+  "localeZh#@example": {
+    "hash": "f2167be5edf2",
+    "en": "⟦code1⟧",
+    "ja": "⟦code1⟧"
+  },
+  "localeZh#summary": {
+    "hash": "36cd3a3499d2",
+    "en": "The Chinese (Simplified) words of {@link format} and {@link print}: pass `{ locale: localeZh() }`. Machine-translated and\nchecked against jamovi's translation; a word it lacks is taken from English.\nNot an R function.",
+    "ja": "{@link format} と {@link print} の中国語 (簡体字) の語です。`{ locale: localeZh() }` と渡します。機械翻訳し、jamovi の訳と照合しました。辞書にない語は英語になります。\nR の関数ではありません。"
   },
   "print#summary": {
     "hash": "37b44d658b47",

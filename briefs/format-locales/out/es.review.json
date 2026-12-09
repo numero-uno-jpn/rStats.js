@@ -1,0 +1,108 @@
+{
+ "l:excess kurtosis": {
+  "en": "excess kurtosis",
+  "before": "curtosis (exceso)",
+  "after": "exceso de curtosis",
+  "why": "término estándar; 'curtosis (exceso)' es poco natural",
+  "jamovi": null
+ },
+ "l:deviance": {
+  "en": "deviance",
+  "before": "desvianza",
+  "after": "devianza",
+  "why": "forma habitual en estadística en español",
+  "jamovi": null
+ },
+ "l:null deviance": {
+  "en": "null deviance",
+  "before": "desvianza nula",
+  "after": "devianza nula",
+  "why": "coherencia con 'devianza'",
+  "jamovi": null
+ },
+ "l:null df": {
+  "en": "null df",
+  "before": "gl nulos",
+  "after": "gl del modelo nulo",
+  "why": "'gl nulos' es poco natural; se refiere al modelo nulo",
+  "jamovi": null
+ },
+ "l:within sum of squares": {
+  "en": "within sum of squares",
+  "before": "suma de cuadrados intra-grupos",
+  "after": "suma de cuadrados intragrupos",
+  "why": "prefijo 'intra' se escribe sin guion (RAE); consistencia con 'entre grupos'",
+  "jamovi": null
+ },
+ "l:total within sum of squares": {
+  "en": "total within sum of squares",
+  "before": "suma total de cuadrados intra-grupos",
+  "after": "suma total de cuadrados intragrupos",
+  "why": "prefijo 'intra' sin guion (RAE), igual que en el ítem anterior",
+  "jamovi": [
+   [
+    "sum of squares",
+    "Suma de Cuadrados"
+   ]
+  ]
+ },
+ "l:lower CL": {
+  "en": "lower CL",
+  "before": "CL inferior",
+  "after": "LC inferior",
+  "why": "en español el límite de confianza se abrevia LC, como IC para el intervalo",
+  "jamovi": [
+   [
+    "lower",
+    "Más bajo"
+   ]
+  ]
+ },
+ "l:upper CL": {
+  "en": "upper CL",
+  "before": "CL superior",
+  "after": "LC superior",
+  "why": "igual que 'lower CL', usar LC en lugar de CL",
+  "jamovi": null
+ },
+ "t:Levene's Test for Homogeneity of Variance": {
+  "en": "Levene's Test for Homogeneity of Variance",
+  "before": "Prueba de Levene de homogeneidad de varianza",
+  "after": "Prueba de Levene de homogeneidad de varianzas",
+  "why": "plural 'varianzas', consistent with the Fligner-Killeen item",
+  "jamovi": null
+ },
+ "t:(pseudo)median": {
+  "en": "(pseudo)median",
+  "before": "mediana (pseudo)",
+  "after": "pseudomediana",
+  "why": "término estándar; 'mediana (pseudo)' es poco natural",
+  "jamovi": null
+ },
+ "t:difference in (pseudo)median": {
+  "en": "difference in (pseudo)median",
+  "before": "diferencia de medianas (pseudo)",
+  "after": "diferencia de pseudomedianas",
+  "why": "coherencia con 'pseudomediana'",
+  "jamovi": null
+ },
+ "t:Power for McNemar's Exact Test": {
+  "en": "Power for McNemar's Exact Test",
+  "before": "Potencia de la prueba exacta de McNemar",
+  "after": "Cálculo de potencia de la prueba exacta de McNemar",
+  "why": "coherencia con el resto de títulos de potencia",
+  "jamovi": null
+ },
+ "t:standard deviation": {
+  "en": "standard deviation",
+  "before": "desviación estándar",
+  "after": "desviación típica",
+  "why": "término estándar en estadística en español, como indica jamovi",
+  "jamovi": [
+   [
+    "standard deviation",
+    "Desviación típica"
+   ]
+  ]
+ }
+}

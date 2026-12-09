@@ -1,0 +1,1458 @@
+[
+ {
+  "id": "l:p-value",
+  "kind": "label",
+  "en": "p-value",
+  "current": "p-값",
+  "jamovi": [
+   [
+    "p-value",
+    "p 값"
+   ]
+  ]
+ },
+ {
+  "id": "l:confidence level",
+  "kind": "label",
+  "en": "confidence level",
+  "current": "신뢰수준",
+  "jamovi": [
+   [
+    "confidence level",
+    "신뢰 수준"
+   ]
+  ]
+ },
+ {
+  "id": "l:lower",
+  "kind": "label",
+  "en": "lower",
+  "current": "하한",
+  "jamovi": [
+   [
+    "lower",
+    "하한계"
+   ]
+  ]
+ },
+ {
+  "id": "l:upper",
+  "kind": "label",
+  "en": "upper",
+  "current": "상한",
+  "jamovi": [
+   [
+    "upper",
+    "상한계"
+   ]
+  ]
+ },
+ {
+  "id": "l:fitted values",
+  "kind": "label",
+  "en": "fitted values",
+  "current": "적합값",
+  "jamovi": [
+   [
+    "fitted",
+    "적합된"
+   ],
+   [
+    "values",
+    "번는드"
+   ]
+  ]
+ },
+ {
+  "id": "l:p-value of F",
+  "kind": "label",
+  "en": "p-value of F",
+  "current": "F의 p-값",
+  "jamovi": [
+   [
+    "p-value",
+    "p 값"
+   ]
+  ]
+ },
+ {
+  "id": "l:observed",
+  "kind": "label",
+  "en": "observed",
+  "current": "관측 도수",
+  "jamovi": [
+   [
+    "observed",
+    "관찰값"
+   ]
+  ]
+ },
+ {
+  "id": "l:expected",
+  "kind": "label",
+  "en": "expected",
+  "current": "기대 도수",
+  "jamovi": [
+   [
+    "expected",
+    "기대값"
+   ]
+  ]
+ },
+ {
+  "id": "l:counts",
+  "kind": "label",
+  "en": "counts",
+  "current": "도수",
+  "jamovi": [
+   [
+    "counts",
+    "개수들"
+   ]
+  ]
+ },
+ {
+  "id": "l:group",
+  "kind": "label",
+  "en": "group",
+  "current": "집단",
+  "jamovi": [
+   [
+    "group",
+    "구성원들"
+   ]
+  ]
+ },
+ {
+  "id": "l:columns",
+  "kind": "label",
+  "en": "columns",
+  "current": "열",
+  "jamovi": [
+   [
+    "columns",
+    "열들"
+   ]
+  ]
+ },
+ {
+  "id": "l:linear predictors",
+  "kind": "label",
+  "en": "linear predictors",
+  "current": "선형 예측값",
+  "jamovi": [
+   [
+    "predictors",
+    "독립변수"
+   ]
+  ]
+ },
+ {
+  "id": "l:CI lower",
+  "kind": "label",
+  "en": "CI lower",
+  "current": "신뢰구간 하한",
+  "jamovi": [
+   [
+    "ci lower",
+    "신뢰구간 하한계"
+   ]
+  ]
+ },
+ {
+  "id": "l:CI upper",
+  "kind": "label",
+  "en": "CI upper",
+  "current": "신뢰구간 상한",
+  "jamovi": [
+   [
+    "ci upper",
+    "신뢰구간 상한계"
+   ]
+  ]
+ },
+ {
+  "id": "l:p-value of QM",
+  "kind": "label",
+  "en": "p-value of QM",
+  "current": "QM의 p-값",
+  "jamovi": [
+   [
+    "p-value",
+    "p 값"
+   ]
+  ]
+ },
+ {
+  "id": "l:p-value of QE",
+  "kind": "label",
+  "en": "p-value of QE",
+  "current": "QE의 p-값",
+  "jamovi": [
+   [
+    "p-value",
+    "p 값"
+   ]
+  ]
+ },
+ {
+  "id": "l:p-value of Q",
+  "kind": "label",
+  "en": "p-value of Q",
+  "current": "Q의 p-값",
+  "jamovi": [
+   [
+    "p-value",
+    "p 값"
+   ]
+  ]
+ },
+ {
+  "id": "l:factor levels",
+  "kind": "label",
+  "en": "factor levels",
+  "current": "요인 수준",
+  "jamovi": [
+   [
+    "factor",
+    "연디"
+   ]
+  ]
+ },
+ {
+  "id": "l:p-values",
+  "kind": "label",
+  "en": "p-values",
+  "current": "p 값",
+  "jamovi": [
+   [
+    "values",
+    "번는드"
+   ]
+  ]
+ },
+ {
+  "id": "l:lower limit",
+  "kind": "label",
+  "en": "lower limit",
+  "current": "하한",
+  "jamovi": [
+   [
+    "lower",
+    "하한계"
+   ]
+  ]
+ },
+ {
+  "id": "l:upper limit",
+  "kind": "label",
+  "en": "upper limit",
+  "current": "상한",
+  "jamovi": [
+   [
+    "upper",
+    "상한계"
+   ]
+  ]
+ },
+ {
+  "id": "l:mean square",
+  "kind": "label",
+  "en": "mean square",
+  "current": "평균제곱",
+  "jamovi": [
+   [
+    "mean square",
+    "평균 제곱"
+   ]
+  ]
+ },
+ {
+  "id": "l:simulations",
+  "kind": "label",
+  "en": "simulations",
+  "current": "시뮬레이션",
+  "jamovi": [
+   [
+    "simulations",
+    "모의 실험"
+   ]
+  ]
+ },
+ {
+  "id": "l:maximum R-squared",
+  "kind": "label",
+  "en": "maximum R-squared",
+  "current": "최대 R²",
+  "jamovi": [
+   [
+    "maximum",
+    "최대값"
+   ]
+  ]
+ },
+ {
+  "id": "l:total sum of squares",
+  "kind": "label",
+  "en": "total sum of squares",
+  "current": "총제곱합",
+  "jamovi": [
+   [
+    "total",
+    "전체"
+   ]
+  ]
+ },
+ {
+  "id": "l:total within sum of squares",
+  "kind": "label",
+  "en": "total within sum of squares",
+  "current": "군내 총제곱합",
+  "jamovi": [
+   [
+    "total",
+    "전체"
+   ]
+  ]
+ },
+ {
+  "id": "l:Pearson residuals",
+  "kind": "label",
+  "en": "Pearson residuals",
+  "current": "Pearson 잔차",
+  "jamovi": [
+   [
+    "pearson residuals",
+    "피어슨 잔차"
+   ]
+  ]
+ },
+ {
+  "id": "l:summary measure",
+  "kind": "label",
+  "en": "summary measure",
+  "current": "요약 측도",
+  "jamovi": [
+   [
+    "measure",
+    "측정값"
+   ]
+  ]
+ },
+ {
+  "id": "l:lower CL",
+  "kind": "label",
+  "en": "lower CL",
+  "current": "하측 CL",
+  "jamovi": [
+   [
+    "lower",
+    "하한계"
+   ]
+  ]
+ },
+ {
+  "id": "l:upper CL",
+  "kind": "label",
+  "en": "upper CL",
+  "current": "상측 CL",
+  "jamovi": [
+   [
+    "upper",
+    "상한계"
+   ]
+  ]
+ },
+ {
+  "id": "l:t ratio",
+  "kind": "label",
+  "en": "t ratio",
+  "current": "t 비",
+  "jamovi": [
+   [
+    "ratio",
+    "비율"
+   ]
+  ]
+ },
+ {
+  "id": "l:z ratio",
+  "kind": "label",
+  "en": "z ratio",
+  "current": "z 비",
+  "jamovi": [
+   [
+    "ratio",
+    "비율"
+   ]
+  ]
+ },
+ {
+  "id": "l:data",
+  "kind": "label",
+  "en": "data",
+  "current": "데이터",
+  "jamovi": [
+   [
+    "data",
+    "자료"
+   ]
+  ]
+ },
+ {
+  "id": "l:measure",
+  "kind": "label",
+  "en": "measure",
+  "current": "측도",
+  "jamovi": [
+   [
+    "measure",
+    "측정값"
+   ]
+  ]
+ },
+ {
+  "id": "l:threshold",
+  "kind": "label",
+  "en": "threshold",
+  "current": "임계값",
+  "jamovi": [
+   [
+    "threshold",
+    "경계점"
+   ]
+  ]
+ },
+ {
+  "id": "l:component",
+  "kind": "label",
+  "en": "component",
+  "current": "성분",
+  "jamovi": [
+   [
+    "component",
+    "구성요소"
+   ]
+  ]
+ },
+ {
+  "id": "l:degree",
+  "kind": "label",
+  "en": "degree",
+  "current": "차수",
+  "jamovi": [
+   [
+    "degree",
+    "정해"
+   ]
+  ]
+ },
+ {
+  "id": "l:dispersion",
+  "kind": "label",
+  "en": "dispersion",
+  "current": "산포모수",
+  "jamovi": [
+   [
+    "dispersion",
+    "분산"
+   ]
+  ]
+ },
+ {
+  "id": "l:total",
+  "kind": "label",
+  "en": "total",
+  "current": "합계",
+  "jamovi": [
+   [
+    "total",
+    "전체"
+   ]
+  ]
+ },
+ {
+  "id": "m:pLess",
+  "kind": "message",
+  "en": "< {value}",
+  "current": "< {value}",
+  "jamovi": [
+   [
+    "value",
+    "값"
+   ]
+  ]
+ },
+ {
+  "id": "m:alternative.two.sided",
+  "kind": "message",
+  "en": "alternative hypothesis: true {name} is not equal to {value}",
+  "current": "대립가설: 참 {name}은(는) {value}와 같지 않음",
+  "jamovi": [
+   [
+    "alternative hypothesis",
+    "대안가설"
+   ],
+   [
+    "value",
+    "값"
+   ]
+  ]
+ },
+ {
+  "id": "m:alternative.less",
+  "kind": "message",
+  "en": "alternative hypothesis: true {name} is less than {value}",
+  "current": "대립가설: 참 {name}은(는) {value}보다 작음",
+  "jamovi": [
+   [
+    "alternative hypothesis",
+    "대안가설"
+   ],
+   [
+    "value",
+    "값"
+   ]
+  ]
+ },
+ {
+  "id": "m:alternative.greater",
+  "kind": "message",
+  "en": "alternative hypothesis: true {name} is greater than {value}",
+  "current": "대립가설: 참 {name}은(는) {value}보다 큼",
+  "jamovi": [
+   [
+    "alternative hypothesis",
+    "대안가설"
+   ],
+   [
+    "value",
+    "값"
+   ]
+  ]
+ },
+ {
+  "id": "m:alternative.two.sided.plain",
+  "kind": "message",
+  "en": "alternative hypothesis: two-sided",
+  "current": "대립가설: 양측",
+  "jamovi": [
+   [
+    "alternative hypothesis",
+    "대안가설"
+   ]
+  ]
+ },
+ {
+  "id": "m:alternative.less.plain",
+  "kind": "message",
+  "en": "alternative hypothesis: less",
+  "current": "대립가설: 단측 (작음)",
+  "jamovi": [
+   [
+    "alternative hypothesis",
+    "대안가설"
+   ]
+  ]
+ },
+ {
+  "id": "m:alternative.greater.plain",
+  "kind": "message",
+  "en": "alternative hypothesis: greater",
+  "current": "대립가설: 단측 (큼)",
+  "jamovi": [
+   [
+    "alternative hypothesis",
+    "대안가설"
+   ]
+  ]
+ },
+ {
+  "id": "m:confInt",
+  "kind": "message",
+  "en": "{level} percent confidence interval:",
+  "current": "{level}% 신뢰구간:",
+  "jamovi": [
+   [
+    "level",
+    "수준"
+   ]
+  ]
+ },
+ {
+  "id": "m:fStatistic",
+  "kind": "message",
+  "en": "F statistic: {value} on {numdf} and {dendf} df, p-value: {p}",
+  "current": "F 통계량: {value}, 자유도 {numdf}, {dendf}, p-값: {p}",
+  "jamovi": [
+   [
+    "p-value",
+    "p 값"
+   ]
+  ]
+ },
+ {
+  "id": "m:values",
+  "kind": "message",
+  "en": "{n} values",
+  "current": "{n}개 값",
+  "jamovi": [
+   [
+    "values",
+    "번는드"
+   ]
+  ]
+ },
+ {
+  "id": "m:remlCriterion",
+  "kind": "message",
+  "en": "REML criterion at convergence: {value}",
+  "current": "수렴 시 REML 기준: {value}",
+  "jamovi": [
+   [
+    "value",
+    "값"
+   ]
+  ]
+ },
+ {
+  "id": "m:likelihoodRatio",
+  "kind": "message",
+  "en": "Likelihood ratio test = {value} on {df} df, p = {p}",
+  "current": "우도비 검정 = {value}, 자유도 {df}, p = {p}",
+  "jamovi": [
+   [
+    "value",
+    "값"
+   ]
+  ]
+ },
+ {
+  "id": "m:waldTest",
+  "kind": "message",
+  "en": "Wald test = {value} on {df} df, p = {p}",
+  "current": "Wald 검정 = {value}, 자유도 {df}, p = {p}",
+  "jamovi": [
+   [
+    "value",
+    "값"
+   ]
+  ]
+ },
+ {
+  "id": "m:scoreTest",
+  "kind": "message",
+  "en": "Score (log-rank) test = {value} on {df} df, p = {p}",
+  "current": "점수(로그순위) 검정 = {value}, 자유도 {df}, p = {p}",
+  "jamovi": [
+   [
+    "value",
+    "값"
+   ]
+  ]
+ },
+ {
+  "id": "m:chisqLine",
+  "kind": "message",
+  "en": "Chisq = {value} on {df} degrees of freedom, p = {p}",
+  "current": "카이제곱 = {value}, 자유도 {df}, p = {p}",
+  "jamovi": [
+   [
+    "value",
+    "값"
+   ]
+  ]
+ },
+ {
+  "id": "m:rmaRandom",
+  "kind": "message",
+  "en": "Random-effects model (k = {k}; tau² estimator: {method})",
+  "current": "변량효과 모형 (k = {k}; tau² 추정법: {method})",
+  "jamovi": [
+   [
+    "method",
+    "방법"
+   ]
+  ]
+ },
+ {
+  "id": "m:heterogeneityTest",
+  "kind": "message",
+  "en": "Test for heterogeneity: Q(df = {df}) = {value}, p = {p}",
+  "current": "이질성 검정: Q(df = {df}) = {value}, p = {p}",
+  "jamovi": [
+   [
+    "value",
+    "값"
+   ]
+  ]
+ },
+ {
+  "id": "m:moderatorsTest",
+  "kind": "message",
+  "en": "Test of moderators: QM(df = {df}) = {value}, p = {p}",
+  "current": "조절변수 검정: QM(df = {df}) = {value}, p = {p}",
+  "jamovi": [
+   [
+    "value",
+    "값"
+   ]
+  ]
+ },
+ {
+  "id": "m:emmSummaryNote",
+  "kind": "message",
+  "en": "Degrees of freedom, confidence intervals and tests: format(emmSummary(x))",
+  "current": "자유도, 신뢰구간 및 검정: format(emmSummary(x))",
+  "jamovi": [
+   [
+    "tests",
+    "검증"
+   ]
+  ]
+ },
+ {
+  "id": "t:One Sample t-test",
+  "kind": "term",
+  "en": "One Sample t-test",
+  "current": "1표본 t 검정",
+  "jamovi": [
+   [
+    "one sample t-test",
+    "단일표본 T 검증"
+   ]
+  ]
+ },
+ {
+  "id": "t:F test to compare two variances",
+  "kind": "term",
+  "en": "F test to compare two variances",
+  "current": "두 분산 비교 F 검정",
+  "jamovi": [
+   [
+    "compare",
+    "비교하다"
+   ],
+   [
+    "f test",
+    "F 검증"
+   ]
+  ]
+ },
+ {
+  "id": "t:Bartlett test of homogeneity of variances",
+  "kind": "term",
+  "en": "Bartlett test of homogeneity of variances",
+  "current": "분산 동질성 Bartlett 검정",
+  "jamovi": [
+   [
+    "bartlett",
+    "바틀렛"
+   ]
+  ]
+ },
+ {
+  "id": "t:t tests with pooled SD",
+  "kind": "term",
+  "en": "t tests with pooled SD",
+  "current": "통합 표준편차를 이용한 t 검정",
+  "jamovi": [
+   [
+    "tests",
+    "검증"
+   ]
+  ]
+ },
+ {
+  "id": "t:Wilcoxon rank sum exact test",
+  "kind": "term",
+  "en": "Wilcoxon rank sum exact test",
+  "current": "Wilcoxon 순위합 정확 검정",
+  "jamovi": [
+   [
+    "wilcoxon rank",
+    "윌콕슨 순위"
+   ]
+  ]
+ },
+ {
+  "id": "t:Wilcoxon rank sum test with continuity correction",
+  "kind": "term",
+  "en": "Wilcoxon rank sum test with continuity correction",
+  "current": "Wilcoxon 순위합 검정 (연속성 보정)",
+  "jamovi": [
+   [
+    "correction",
+    "교정"
+   ],
+   [
+    "wilcoxon rank",
+    "윌콕슨 순위"
+   ]
+  ]
+ },
+ {
+  "id": "t:Wilcoxon rank sum test",
+  "kind": "term",
+  "en": "Wilcoxon rank sum test",
+  "current": "Wilcoxon 순위합 검정",
+  "jamovi": [
+   [
+    "wilcoxon rank",
+    "윌콕슨 순위"
+   ]
+  ]
+ },
+ {
+  "id": "t:Wilcoxon signed rank test with continuity correction",
+  "kind": "term",
+  "en": "Wilcoxon signed rank test with continuity correction",
+  "current": "Wilcoxon 부호순위 검정 (연속성 보정)",
+  "jamovi": [
+   [
+    "correction",
+    "교정"
+   ],
+   [
+    "wilcoxon signed rank test",
+    "윌콕슨 부호 순위 검정"
+   ]
+  ]
+ },
+ {
+  "id": "t:Wilcoxon signed rank test",
+  "kind": "term",
+  "en": "Wilcoxon signed rank test",
+  "current": "Wilcoxon 부호순위 검정",
+  "jamovi": [
+   [
+    "wilcoxon signed rank test",
+    "윌콕슨 부호 순위 검정"
+   ]
+  ]
+ },
+ {
+  "id": "t:Kruskal-Wallis rank sum test",
+  "kind": "term",
+  "en": "Kruskal-Wallis rank sum test",
+  "current": "Kruskal-Wallis 순위합 검정",
+  "jamovi": [
+   [
+    "kruskal-wallis",
+    "크루스칼-발리스"
+   ]
+  ]
+ },
+ {
+  "id": "t:Friedman rank sum test",
+  "kind": "term",
+  "en": "Friedman rank sum test",
+  "current": "Friedman 순위합 검정",
+  "jamovi": [
+   [
+    "friedman",
+    "프리드만"
+   ]
+  ]
+ },
+ {
+  "id": "t:Shapiro-Wilk normality test",
+  "kind": "term",
+  "en": "Shapiro-Wilk normality test",
+  "current": "Shapiro-Wilk 정규성 검정",
+  "jamovi": [
+   [
+    "normality test",
+    "정규분포성 검증"
+   ],
+   [
+    "shapiro-wilk",
+    "샤피로-윌크"
+   ]
+  ]
+ },
+ {
+  "id": "t:Shapiro-Francia normality test",
+  "kind": "term",
+  "en": "Shapiro-Francia normality test",
+  "current": "Shapiro-Francia 정규성 검정",
+  "jamovi": [
+   [
+    "normality test",
+    "정규분포성 검증"
+   ]
+  ]
+ },
+ {
+  "id": "t:Anderson-Darling normality test",
+  "kind": "term",
+  "en": "Anderson-Darling normality test",
+  "current": "Anderson-Darling 정규성 검정",
+  "jamovi": [
+   [
+    "normality test",
+    "정규분포성 검증"
+   ]
+  ]
+ },
+ {
+  "id": "t:Cramer-von Mises normality test",
+  "kind": "term",
+  "en": "Cramer-von Mises normality test",
+  "current": "Cramér-von Mises 정규성 검정",
+  "jamovi": [
+   [
+    "normality test",
+    "정규분포성 검증"
+   ]
+  ]
+ },
+ {
+  "id": "t:Lilliefors (Kolmogorov-Smirnov) normality test",
+  "kind": "term",
+  "en": "Lilliefors (Kolmogorov-Smirnov) normality test",
+  "current": "Lilliefors (Kolmogorov-Smirnov) 정규성 검정",
+  "jamovi": [
+   [
+    "normality test",
+    "정규분포성 검증"
+   ]
+  ]
+ },
+ {
+  "id": "t:Pearson chi-square normality test",
+  "kind": "term",
+  "en": "Pearson chi-square normality test",
+  "current": "Pearson 카이제곱 정규성 검정",
+  "jamovi": [
+   [
+    "normality test",
+    "정규분포성 검증"
+   ],
+   [
+    "pearson",
+    "피어슨"
+   ]
+  ]
+ },
+ {
+  "id": "t:Pearson's Chi-squared test",
+  "kind": "term",
+  "en": "Pearson's Chi-squared test",
+  "current": "Pearson 카이제곱 검정",
+  "jamovi": [
+   [
+    "pearson",
+    "피어슨"
+   ]
+  ]
+ },
+ {
+  "id": "t:Pearson's Chi-squared test with Yates' continuity correction",
+  "kind": "term",
+  "en": "Pearson's Chi-squared test with Yates' continuity correction",
+  "current": "Pearson 카이제곱 검정 (Yates 연속성 보정)",
+  "jamovi": [
+   [
+    "correction",
+    "교정"
+   ],
+   [
+    "pearson",
+    "피어슨"
+   ]
+  ]
+ },
+ {
+  "id": "t:Pearson's 'N-1' Chi-squared test",
+  "kind": "term",
+  "en": "Pearson's 'N-1' Chi-squared test",
+  "current": "Pearson 'N-1' 카이제곱 검정",
+  "jamovi": [
+   [
+    "pearson",
+    "피어슨"
+   ]
+  ]
+ },
+ {
+  "id": "t:Fisher's Exact Test for Count Data",
+  "kind": "term",
+  "en": "Fisher's Exact Test for Count Data",
+  "current": "도수 자료에 대한 Fisher 정확 검정",
+  "jamovi": [
+   [
+    "count",
+    "개수"
+   ],
+   [
+    "fisher's exact test",
+    "피셔의 정확한 검정"
+   ]
+  ]
+ },
+ {
+  "id": "t:Central Fisher's Exact Test (mid-p version)",
+  "kind": "term",
+  "en": "Central Fisher's Exact Test (mid-p version)",
+  "current": "중심 Fisher 정확 검정 (mid-p 버전)",
+  "jamovi": [
+   [
+    "fisher's exact test",
+    "피셔의 정확한 검정"
+   ]
+  ]
+ },
+ {
+  "id": "t:One-sided Fisher's Exact Test (mid-p version)",
+  "kind": "term",
+  "en": "One-sided Fisher's Exact Test (mid-p version)",
+  "current": "단측 Fisher 정확 검정 (mid-p 버전)",
+  "jamovi": [
+   [
+    "fisher's exact test",
+    "피셔의 정확한 검정"
+   ]
+  ]
+ },
+ {
+  "id": "t:Exact binomial test",
+  "kind": "term",
+  "en": "Exact binomial test",
+  "current": "정확 이항 검정",
+  "jamovi": [
+   [
+    "binomial test",
+    "이항 검증"
+   ]
+  ]
+ },
+ {
+  "id": "t:McNemar's Chi-squared test with continuity correction",
+  "kind": "term",
+  "en": "McNemar's Chi-squared test with continuity correction",
+  "current": "McNemar 카이제곱 검정 (연속성 보정)",
+  "jamovi": [
+   [
+    "correction",
+    "교정"
+   ]
+  ]
+ },
+ {
+  "id": "t:Cochran-Mantel-Haenszel test",
+  "kind": "term",
+  "en": "Cochran-Mantel-Haenszel test",
+  "current": "Cochran-Mantel-Haenszel 검정",
+  "jamovi": [
+   [
+    "mantel-haenszel",
+    "맨틀-헨젤"
+   ]
+  ]
+ },
+ {
+  "id": "t:Mantel-Haenszel chi-squared test with continuity correction",
+  "kind": "term",
+  "en": "Mantel-Haenszel chi-squared test with continuity correction",
+  "current": "Mantel-Haenszel 카이제곱 검정 (연속성 보정)",
+  "jamovi": [
+   [
+    "correction",
+    "교정"
+   ],
+   [
+    "mantel-haenszel",
+    "맨틀-헨젤"
+   ]
+  ]
+ },
+ {
+  "id": "t:Mantel-Haenszel chi-squared test without continuity correction",
+  "kind": "term",
+  "en": "Mantel-Haenszel chi-squared test without continuity correction",
+  "current": "Mantel-Haenszel 카이제곱 검정 (연속성 보정 없음)",
+  "jamovi": [
+   [
+    "correction",
+    "교정"
+   ],
+   [
+    "mantel-haenszel",
+    "맨틀-헨젤"
+   ]
+  ]
+ },
+ {
+  "id": "t:1-sample proportions test with continuity correction",
+  "kind": "term",
+  "en": "1-sample proportions test with continuity correction",
+  "current": "1표본 비율 검정 (연속성 보정)",
+  "jamovi": [
+   [
+    "correction",
+    "교정"
+   ]
+  ]
+ },
+ {
+  "id": "t:1-sample proportions test without continuity correction",
+  "kind": "term",
+  "en": "1-sample proportions test without continuity correction",
+  "current": "1표본 비율 검정 (연속성 보정 없음)",
+  "jamovi": [
+   [
+    "correction",
+    "교정"
+   ]
+  ]
+ },
+ {
+  "id": "t:2-sample test for equality of proportions with continuity correction",
+  "kind": "term",
+  "en": "2-sample test for equality of proportions with continuity correction",
+  "current": "2표본 비율 동등성 검정 (연속성 보정)",
+  "jamovi": [
+   [
+    "correction",
+    "교정"
+   ]
+  ]
+ },
+ {
+  "id": "t:2-sample test for equality of proportions without continuity correction",
+  "kind": "term",
+  "en": "2-sample test for equality of proportions without continuity correction",
+  "current": "2표본 비율 동등성 검정 (연속성 보정 없음)",
+  "jamovi": [
+   [
+    "correction",
+    "교정"
+   ]
+  ]
+ },
+ {
+  "id": "t:Log likelihood ratio (G-test) test of independence without correction",
+  "kind": "term",
+  "en": "Log likelihood ratio (G-test) test of independence without correction",
+  "current": "로그우도비 (G 검정) 독립성 검정 (보정 없음)",
+  "jamovi": [
+   [
+    "correction",
+    "교정"
+   ]
+  ]
+ },
+ {
+  "id": "t:Log likelihood ratio (G-test) test of independence with Williams' correction",
+  "kind": "term",
+  "en": "Log likelihood ratio (G-test) test of independence with Williams' correction",
+  "current": "로그우도비 (G 검정) 독립성 검정 (Williams 보정)",
+  "jamovi": [
+   [
+    "correction",
+    "교정"
+   ]
+  ]
+ },
+ {
+  "id": "t:Log likelihood ratio (G-test) test of independence with Yates' correction",
+  "kind": "term",
+  "en": "Log likelihood ratio (G-test) test of independence with Yates' correction",
+  "current": "로그우도비 (G 검정) 독립성 검정 (Yates 보정)",
+  "jamovi": [
+   [
+    "correction",
+    "교정"
+   ]
+  ]
+ },
+ {
+  "id": "t:Pearson's product-moment correlation",
+  "kind": "term",
+  "en": "Pearson's product-moment correlation",
+  "current": "Pearson 적률 상관",
+  "jamovi": [
+   [
+    "pearson",
+    "피어슨"
+   ]
+  ]
+ },
+ {
+  "id": "t:Spearman's rank correlation rho",
+  "kind": "term",
+  "en": "Spearman's rank correlation rho",
+  "current": "Spearman 순위상관 rho",
+  "jamovi": [
+   [
+    "spearman",
+    "스피어만"
+   ]
+  ]
+ },
+ {
+  "id": "t:Linear regression test of funnel plot asymmetry",
+  "kind": "term",
+  "en": "Linear regression test of funnel plot asymmetry",
+  "current": "깔때기 그림 비대칭성에 대한 선형회귀 검정",
+  "jamovi": [
+   [
+    "linear regression",
+    "선형 회귀분석"
+   ],
+   [
+    "plot",
+    "평내"
+   ]
+  ]
+ },
+ {
+  "id": "t:Linear regression test of funnel plot asymmetry (based on sample size)",
+  "kind": "term",
+  "en": "Linear regression test of funnel plot asymmetry (based on sample size)",
+  "current": "깔때기 그림 비대칭성에 대한 선형회귀 검정 (표본 크기 기준)",
+  "jamovi": [
+   [
+    "linear regression",
+    "선형 회귀분석"
+   ],
+   [
+    "plot",
+    "평내"
+   ],
+   [
+    "sample size",
+    "표본크기"
+   ]
+  ]
+ },
+ {
+  "id": "t:Linear regression test of funnel plot asymmetry (efficient score)",
+  "kind": "term",
+  "en": "Linear regression test of funnel plot asymmetry (efficient score)",
+  "current": "깔때기 그림 비대칭성에 대한 선형회귀 검정 (효율 점수)",
+  "jamovi": [
+   [
+    "linear regression",
+    "선형 회귀분석"
+   ],
+   [
+    "plot",
+    "평내"
+   ]
+  ]
+ },
+ {
+  "id": "t:Linear regression test of funnel plot asymmetry (methods of moment)",
+  "kind": "term",
+  "en": "Linear regression test of funnel plot asymmetry (methods of moment)",
+  "current": "깔때기 그림 비대칭성에 대한 선형회귀 검정 (적률법)",
+  "jamovi": [
+   [
+    "linear regression",
+    "선형 회귀분석"
+   ],
+   [
+    "plot",
+    "평내"
+   ]
+  ]
+ },
+ {
+  "id": "t:Rank correlation test of funnel plot asymmetry",
+  "kind": "term",
+  "en": "Rank correlation test of funnel plot asymmetry",
+  "current": "깔때기 그림 비대칭성에 대한 순위상관 검정",
+  "jamovi": [
+   [
+    "plot",
+    "평내"
+   ]
+  ]
+ },
+ {
+  "id": "t:Mean power calculation for normal distribution with known variance",
+  "kind": "term",
+  "en": "Mean power calculation for normal distribution with known variance",
+  "current": "분산이 알려진 정규분포의 평균에 대한 검정력 계산",
+  "jamovi": [
+   [
+    "distribution",
+    "배포"
+   ]
+  ]
+ },
+ {
+  "id": "t:Difference of proportion power calculation for binomial distribution (arcsine transformation)",
+  "kind": "term",
+  "en": "Difference of proportion power calculation for binomial distribution (arcsine transformation)",
+  "current": "이항분포의 비율 차이에 대한 검정력 계산 (역사인 변환)",
+  "jamovi": [
+   [
+    "distribution",
+    "배포"
+   ]
+  ]
+ },
+ {
+  "id": "t:difference of proportion power calculation for binomial distribution (arcsine transformation)",
+  "kind": "term",
+  "en": "difference of proportion power calculation for binomial distribution (arcsine transformation)",
+  "current": "이항분포의 비율 차이에 대한 검정력 계산 (역사인 변환)",
+  "jamovi": [
+   [
+    "distribution",
+    "배포"
+   ]
+  ]
+ },
+ {
+  "id": "t:proportion power calculation for binomial distribution (arcsine transformation)",
+  "kind": "term",
+  "en": "proportion power calculation for binomial distribution (arcsine transformation)",
+  "current": "이항분포의 비율에 대한 검정력 계산 (역사인 변환)",
+  "jamovi": [
+   [
+    "distribution",
+    "배포"
+   ]
+  ]
+ },
+ {
+  "id": "t:n is number in *each* group",
+  "kind": "term",
+  "en": "n is number in *each* group",
+  "current": "n은 *각* 집단의 수",
+  "jamovi": [
+   [
+    "group",
+    "구성원들"
+   ]
+  ]
+ },
+ {
+  "id": "t:n is number in each group",
+  "kind": "term",
+  "en": "n is number in each group",
+  "current": "n은 각 집단의 수",
+  "jamovi": [
+   [
+    "group",
+    "구성원들"
+   ]
+  ]
+ },
+ {
+  "id": "t:ratio of variances",
+  "kind": "term",
+  "en": "ratio of variances",
+  "current": "분산비",
+  "jamovi": [
+   [
+    "ratio",
+    "비율"
+   ]
+  ]
+ },
+ {
+  "id": "t:ratio of scales",
+  "kind": "term",
+  "en": "ratio of scales",
+  "current": "척도비",
+  "jamovi": [
+   [
+    "ratio",
+    "비율"
+   ]
+  ]
+ },
+ {
+  "id": "t:rate ratio",
+  "kind": "term",
+  "en": "rate ratio",
+  "current": "율비",
+  "jamovi": [
+   [
+    "rate ratio",
+    "비율"
+   ]
+  ]
+ },
+ {
+  "id": "t:difference in proportions",
+  "kind": "term",
+  "en": "difference in proportions",
+  "current": "비율 차이",
+  "jamovi": [
+   [
+    "difference in proportions",
+    "비율차이"
+   ]
+  ]
+ },
+ {
+  "id": "t:Gamma",
+  "kind": "term",
+  "en": "Gamma",
+  "current": "Gamma",
+  "jamovi": [
+   [
+    "gamma",
+    "감마"
+   ]
+  ]
+ },
+ {
+  "id": "e:htest.alternative",
+  "kind": "explain",
+  "en": "Alternative hypothesis.",
+  "current": "대립가설입니다.",
+  "jamovi": [
+   [
+    "alternative hypothesis",
+    "대안가설"
+   ]
+  ]
+ },
+ {
+  "id": "e:htest.confInt",
+  "kind": "explain",
+  "en": "Confidence interval [lower, upper].",
+  "current": "신뢰구간 [하한, 상한].",
+  "jamovi": [
+   [
+    "lower",
+    "하한계"
+   ],
+   [
+    "upper",
+    "상한계"
+   ]
+  ]
+ },
+ {
+  "id": "e:htest.pValue",
+  "kind": "explain",
+  "en": "p-value of the test.",
+  "current": "검정의 p-값입니다.",
+  "jamovi": [
+   [
+    "p-value",
+    "p 값"
+   ]
+  ]
+ },
+ {
+  "id": "e:htest.parameter",
+  "kind": "explain",
+  "en": "Parameter of the null distribution of the statistic, such as degrees of freedom.",
+  "current": "검정통계량의 귀무분포 모수입니다. 자유도 등.",
+  "jamovi": [
+   [
+    "distribution",
+    "배포"
+   ]
+  ]
+ }
+]

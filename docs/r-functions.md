@@ -47,6 +47,12 @@ each function in detail: [the API reference](https://numero-uno-jpn.github.io/rS
 | --- | --- | --- |
 | (not in R) | `format` | A result as readable text: a test as R prints it, a fitted model with its coefficient table, any other object field by field. |
 | (not in R) | `localeJa` | The Japanese words of `format` and `print`: pass `{ locale: localeJa() }`. |
+| (not in R) | `localeZh` | The Chinese (Simplified) words of `format` and `print` (`rStats.js/locales`): pass `{ locale: localeZh() }`. |
+| (not in R) | `localeKo` | The Korean words of `format` and `print` (`rStats.js/locales`): pass `{ locale: localeKo() }`. |
+| (not in R) | `localeEs` | The Spanish words of `format` and `print` (`rStats.js/locales`): pass `{ locale: localeEs() }`. |
+| (not in R) | `localeDe` | The German words of `format` and `print` (`rStats.js/locales`): pass `{ locale: localeDe() }`. |
+| (not in R) | `localeFr` | The French words of `format` and `print` (`rStats.js/locales`): pass `{ locale: localeFr() }`. |
+| (not in R) | `localePt` | The Portuguese (Brazil) words of `format` and `print` (`rStats.js/locales`): pass `{ locale: localePt() }`. |
 | (not in R) | `print` | Writes `format`'s text to the console. |
 | (not in R) | `toBlocks` | The language-neutral blocks of a result, for a renderer of your own. |
 

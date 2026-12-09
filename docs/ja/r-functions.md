@@ -47,6 +47,12 @@ R の関数から、rStats.js でそれに当たる関数を引くための一�
 | --- | --- | --- |
 | (R にない) | `format` | 結果を読みやすい文字に (検定は R の表示のように、当てはめたモデルは係数の表、ほかは項目ごと) |
 | (R にない) | `localeJa` | format と print の日本語の辞書 |
+| (R にない) | `localeZh` | format と print の中国語 (簡体字) の辞書 (rStats.js/locales) |
+| (R にない) | `localeKo` | format と print の韓国語の辞書 (rStats.js/locales) |
+| (R にない) | `localeEs` | format と print のスペイン語の辞書 (rStats.js/locales) |
+| (R にない) | `localeDe` | format と print のドイツ語の辞書 (rStats.js/locales) |
+| (R にない) | `localeFr` | format と print のフランス語の辞書 (rStats.js/locales) |
+| (R にない) | `localePt` | format と print のポルトガル語 (ブラジル) の辞書 (rStats.js/locales) |
 | (R にない) | `print` | format の文字をコンソールに書く |
 | (R にない) | `toBlocks` | 結果の言語に依らない中間の形 (見出し・行・項目・表)。独自の描画に |
 

@@ -9,6 +9,17 @@ they are listed under **Breaking** for each release. From 1.0.0 the project foll
 
 ## Unreleased
 
+### Added
+
+- `@numero-uno-jpn/rstats/locales`: the words of `format` and `print` in six more languages, `localeZh` (Chinese,
+  Simplified), `localeKo` (Korean), `localeEs` (Spanish), `localeDe` (German), `localeFr` (French) and `localePt`
+  (Portuguese, Brazil), keyed as the Japanese dictionary (labels, messages, the names of the tests' methods and
+  estimates). Translated from the English by Claude Haiku 5.5, reviewed by it against the words of jamovi's
+  translations (jmv-i18n, MIT License: THIRD_PARTY_NOTICES.md), then corrected where needed (consistency, the sense of
+  a label in the results, sentences that agree whatever name is inserted); the steps and decisions are recorded in
+  briefs/format-locales/. A separate subpath, so that `dist/format.js` does not grow (151 KB, 31 KB gzipped, for the
+  six). The analysis guide's chapter 12 shows one.
+
 ### Changed
 
 - The demo (published from main, with 1.39.0): [Run] opens on a "Readable" tab with each result that the code's calls

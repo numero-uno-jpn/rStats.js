@@ -1,0 +1,42 @@
+{
+ "l:p-value": {
+  "before": "p-값",
+  "after": "p 값",
+  "why": "p-value as jamovi's label 'p 값', the same in every item (review by Claude in the session)"
+ },
+ "l:p-value of F": {
+  "before": "F의 p-값",
+  "after": "F의 p 값",
+  "why": "p-value as jamovi's label 'p 값', the same in every item (review by Claude in the session)"
+ },
+ "m:fStatistic": {
+  "before": "F 통계량: {value}, 자유도 {numdf}, {dendf}, p-값: {p}",
+  "after": "F 통계량: {value}, 자유도 {numdf}, {dendf}, p 값: {p}",
+  "why": "p-value as jamovi's label 'p 값', the same in every item (review by Claude in the session)"
+ },
+ "e:htest.pValue": {
+  "before": "검정의 p-값입니다.",
+  "after": "검정의 p 값입니다.",
+  "why": "p-value as jamovi's label 'p 값', the same in every item (review by Claude in the session)"
+ },
+ "l:score": {
+  "before": "점수",
+  "after": "스코어",
+  "why": "the score statistic (ja スコア), not a point score (review by Claude in the session)"
+ },
+ "m:alternative.two.sided": {
+  "before": "대립가설: 참 {name}은(는) {value}와 같지 않음",
+  "after": "대립가설: {name}의 참값은 {value}이(가) 아님",
+  "why": "{name} is inserted with any gender (or Korean particle): phrased as 'the true value of {name}' so that the sentence agrees (review by Claude in the session)"
+ },
+ "m:alternative.less": {
+  "before": "대립가설: 참 {name}은(는) {value}보다 작음",
+  "after": "대립가설: {name}의 참값은 {value}보다 작음",
+  "why": "{name} is inserted with any gender (or Korean particle): phrased as 'the true value of {name}' so that the sentence agrees (review by Claude in the session)"
+ },
+ "m:alternative.greater": {
+  "before": "대립가설: 참 {name}은(는) {value}보다 큼",
+  "after": "대립가설: {name}의 참값은 {value}보다 큼",
+  "why": "{name} is inserted with any gender (or Korean particle): phrased as 'the true value of {name}' so that the sentence agrees (review by Claude in the session)"
+ }
+}
