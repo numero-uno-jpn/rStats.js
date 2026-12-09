@@ -9,7 +9,25 @@ if (!requireNamespace("MASS", quietly = TRUE)) stop("package MASS is required (g
 .rstats_oracle <- TRUE
 source("/demo/examples.R")
 
+# DEMO_ONLY (in the container's environment): only some examples are computed, the others keep their line of the
+# current demo/r-results.json. A comma-separated list of ids, or "missing" for the examples without a result yet; an
+# example without a result is computed either way. Unset or empty: every example (as before).
+only <- Sys.getenv("DEMO_ONLY")
+old <- character(0)
+if (nzchar(only) && file.exists("/demo/r-results.json")) {
+  # this script's own format: one entry per line, '    "<id>": <value>' with a trailing comma but on the last
+  lines0 <- readLines("/demo/r-results.json")
+  m <- regmatches(lines0, regexec('^    "([^"]+)": (.*?),?$', lines0))
+  for (x in m) if (length(x) == 3) old[x[2]] <- x[3]
+}
+wanted <- if (nzchar(only) && only != "missing") trimws(strsplit(only, ",")[[1]]) else character(0)
+unknown <- setdiff(wanted, vapply(examples, function(ex) ex$id, ""))
+if (length(unknown)) stop("DEMO_ONLY names no example: ", paste(unknown, collapse = ", "))
+computed <- 0L
+
 entries <- vapply(examples, function(ex) {
+  if (nzchar(only) && !(ex$id %in% wanted) && !is.na(old[ex$id])) return(sprintf("    %s: %s", jstr(ex$id), old[ex$id]))
+  computed <<- computed + 1L
   value <- tryCatch(jarr(num2str(as.numeric(unlist(suppressWarnings(ex$value()))))),
     error = function(e) sprintf('{"error": %s}', jstr(gsub("[\r\n]+", " ", conditionMessage(e)))))
   if (startsWith(value, "{")) message(sprintf("%s: %s", ex$id, value))
@@ -24,4 +42,4 @@ lines <- c("{",
   paste0(entries, c(rep(",", length(entries) - 1), "")),
   "  }", "}")
 writeLines(lines, "/demo/r-results.json")
-cat(sprintf("demo: %d examples -> /demo/r-results.json (%s, %s)\n", length(examples), R.version.string, R.version$platform))
+cat(sprintf("demo: %d examples (%d computed) -> /demo/r-results.json (%s, %s)\n", length(examples), computed, R.version.string, R.version$platform))
