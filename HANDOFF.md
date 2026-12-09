@@ -15,7 +15,9 @@
   ブラウザ 1582/1582、Linux Node 22 で新しい 2 ファイル緑。版 1.40.0 (VERSION 1.40.0・PREVIOUS 1.39.0)、CHANGELOG 1.40.0 - 2026-12-09。
 - 公開: Issue #592、main 34bf0d10 → Gemini の指摘 2 回 (確かめて採ったものだけ、記録は briefs/format-locales/README.md の 9・10 と
   out/*.fixes.json) で e1071c57 → 80f9ffb3 (途中の CI は止めた)。CI 緑、タグ v1.40.0、Release 成功、npm の段階 7cfb4453-adc2-47f4-a69d-4e859ae35c6a
-  (承認待ち)、archive/locales-1.40。
+  (承認済み、latest 1.40.0)、archive/locales-1.40。公開後の確認: jsDelivr 200 (rstats.js・format.js・locales.js。npm に出る前に
+  問い合わせて 404 が残ったので purge)、Pages の API (英日) に locale の頁、公開中のデモが v1.40.0 を読みエラーなし・485 例すべて一致。
+  Issue #592 閉。
 - **CI を軽くした (ユーザーの決定 2026-12-09、案 2 と 3)**: 全体は Node 24 で 21 分・Node 22 で 26 分、82% が test/heavy.json の重い
   ファイル (fuzz* と CI で 10 秒を超える 22 個)。`RSTATS_TESTS=light` で外す (vitest.config.ts)。Node 24 は計算のコード (src/、ただし
   format の辞書と再 export だけの入口を除く)・fixture・helpers・重い試験・依存・設定が変わった push だけ全体、Node 22 はいつも軽い。
