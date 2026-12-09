@@ -1,6 +1,7 @@
 // The evaluation of the demo's examples, shared by the page (demo/examples.js, when no worker can be used) and the
 // worker (demo/exampleWorker.js): the library merged as the demo uses it, and one example run to a list of numbers.
 // No DOM and no i18n here: an error that needs words is returned as an i18n key, translated by the page.
+import { describeArgs } from "./inputStats.js";
 
 /**
  * The functions of the library and its area files, as one object (the demo's ctx.lib): the area files' names over
@@ -82,31 +83,78 @@ export function sanitize(v, seen = new Set(), depth = 0) {
   return out;
 }
 
+/** A result that format lays out: an object (a test, a model, a list of values), not numbers, arrays, maps or errors */
+const isResult = (v) =>
+  v !== null && typeof v === "object" && !Array.isArray(v) && !ArrayBuffer.isView(v) && !(v instanceof Map || v instanceof Set || v instanceof Date || v instanceof Error || v instanceof Promise);
+
+/** The results shown one by one on the Readable tab, and the calls recorded at most */
+const MAX_SHOWN = 8;
+const MAX_RECORDED = 200;
+
 /**
- * The result as format prints it (rStats.js/format, from 1.39.0), in English and Japanese, for the [Run] modal's
- * "Readable" tab: only for an object (a test, a model, a list of values), not for numbers, arrays, maps or errors; null
- * when the loaded release has no format or format throws
+ * The calls of the library's functions made by the code of a [Run]: while `recording` is an array, each outermost call
+ * (not those a callback of the code makes inside a function, such as integrate's integrand) that returns a result is
+ * pushed with its arguments. The functions are put in scope as proxies of the library's (made once), so that their
+ * properties and `new` work as before.
  */
-function readableText(lib, value) {
-  if (typeof lib.format !== "function" || value === null || typeof value !== "object") return null;
-  if (Array.isArray(value) || ArrayBuffer.isView(value) || value instanceof Map || value instanceof Set || value instanceof Date || value instanceof Error) return null;
-  try {
-    return { en: lib.format(value), ja: typeof lib.localeJa === "function" ? lib.format(value, { locale: lib.localeJa() }) : null };
-  } catch {
-    return null;
+let recording = null;
+let depth = 0;
+const proxies = new Map();
+function recorded(name, f) {
+  let p = proxies.get(f);
+  if (!p) {
+    p = new Proxy(f, {
+      apply(target, self, args) {
+        depth++;
+        let v;
+        try {
+          v = Reflect.apply(target, self, args);
+        } finally {
+          depth--;
+        }
+        if (recording && depth === 0 && recording.length < MAX_RECORDED && isResult(v)) recording.push({ name, args, value: v });
+        return v;
+      },
+    });
+    proxies.set(f, p);
   }
+  return p;
+}
+
+/**
+ * The Readable tab of the [Run] modal (from 1.39.0): each result of the recorded calls (and the last value, when it is
+ * a result of its own) as format prints it, in English and Japanese, with the descriptions of the data given to the
+ * call (demo/inputStats.js); null when there is none or the loaded release has no format
+ */
+function readableOf(lib, calls, value) {
+  if (typeof lib.format !== "function") return null;
+  const items = isResult(value) && !calls.some((c) => c.value === value) ? [...calls, { name: null, args: [], value }] : calls;
+  const entries = [];
+  for (const c of items.slice(0, MAX_SHOWN)) {
+    try {
+      entries.push({
+        name: c.name,
+        en: lib.format(c.value),
+        ja: typeof lib.localeJa === "function" ? lib.format(c.value, { locale: lib.localeJa() }) : null,
+        inputs: describeArgs(c.args),
+      });
+    } catch {
+      // a result format cannot lay out: left out
+    }
+  }
+  return entries.length ? { entries, more: items.length - Math.min(items.length, MAX_SHOWN) } : null;
 }
 
 /**
  * Runs code as it would run pasted into a console that has the library's functions in scope: statements, then the value
  * of the last expression is the result (a global eval, whose completion value that is). The import lines of the demo's
  * code are dropped (the names are in scope already). Returns { ok: true, value, readable, logs, ms } or { ok: false,
- * name, message, logs, ms }; the value can be posted (sanitize), readable is readableText's.
+ * name, message, logs, ms }; the value can be posted (sanitize), readable is readableOf's.
  */
 export function runCode(lib, code) {
   for (const n of Object.keys(lib)) {
     if (installed.has(n) || !(n in globalThis)) {
-      globalThis[n] = lib[n];
+      globalThis[n] = typeof lib[n] === "function" ? recorded(n, lib[n]) : lib[n];
       installed.add(n);
     }
   }
@@ -118,6 +166,8 @@ export function runCode(lib, code) {
       if (logs.length < 200) logs.push({ level: m, text: a.map((x) => (typeof x === "string" ? x : safeString(x))).join(" ") });
     };
   }
+  recording = [];
+  depth = 0;
   const t0 = performance.now();
   try {
     const src = code.replace(IMPORT_LINE, "");
@@ -130,11 +180,14 @@ export function runCode(lib, code) {
       value = (0, eval)(src);
     }
     const ms = performance.now() - t0;
-    return { ok: true, value: sanitize(value), readable: readableText(lib, value), logs, ms };
+    const calls = recording;
+    recording = null;
+    return { ok: true, value: sanitize(value), readable: readableOf(lib, calls, value), logs, ms };
   } catch (e) {
     return { ok: false, name: e?.name ?? "Error", message: String(e?.message ?? e), logs, ms: performance.now() - t0 };
   } finally {
     for (const [m, f] of Object.entries(saved)) console[m] = f;
+    recording = null;
   }
 }
 

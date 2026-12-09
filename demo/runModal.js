@@ -1,10 +1,12 @@
 // The [Run] button of the JavaScript code blocks: a modal dialog with the code (editable), [Run again] and [Stop], and
-// the result in a "Summary" and a "JSON" tab (demo/resultView.js), and first, for an object result, a "Readable" tab with
-// what rStats.js/format prints for it in the page's language (from 1.39.0). The code runs in a module worker of its own
+// the result in a "Summary" and a "JSON" tab (demo/resultView.js), and first, when the code's calls of the library
+// returned results (tests, models), a "Readable" tab with what rStats.js/format prints for each in the page's language
+// and the data given to each call (demo/exampleEval.js records the calls; from 1.39.0). The code runs in a module worker of its own
 // (demo/exampleWorker.js, the same library files as the page), so the page never blocks; [Stop] terminates the worker
 // and starts a fresh one. Without Worker support (or with ?worker=0) the code runs on the page itself.
 
 import { getLang, t } from "./i18n.js";
+import { inputsView } from "./inputSummary.js";
 import { jsonTree, summaryView } from "./resultView.js";
 import { h, setChildren, uid } from "./util.js";
 import { runCode } from "./exampleEval.js";
@@ -192,14 +194,7 @@ export function createRunModal(ctx) {
     }
     const views = [];
     if (data.ok) {
-      const text = data.readable && (getLang() === "ja" ? (data.readable.ja ?? data.readable.en) : data.readable.en);
-      if (text) {
-        views.push([
-          "readable",
-          "run.tab.readable",
-          () => h("div", {}, h("p", { class: "hint", i18n: "run.readable.note" }), h("pre", { class: "run-console run-readable", tabindex: "0", "data-testid": "run-readable", text })),
-        ]);
-      }
+      if (data.readable?.entries?.length) views.push(["readable", "run.tab.readable", () => readableView(data.readable)]);
       views.push(["summary", "run.tab.summary", () => summaryView(data.value)], ["json", "run.tab.json", () => jsonTree(data.value)]);
     }
     if (data.logs?.length) {
@@ -210,6 +205,26 @@ export function createRunModal(ctx) {
       ]);
     }
     if (views.length) ui.out.append(tabs(views));
+  }
+
+  /** The Readable tab: each result as format prints it, in the page's language, with the data given to its call */
+  function readableView(r) {
+    const ja = getLang() === "ja";
+    return h(
+      "div",
+      { "data-testid": "run-readable" },
+      h("p", { class: "hint", i18n: "run.readable.note" }),
+      r.entries.map((e) =>
+        h(
+          "section",
+          { class: "run-readable-item", "data-testid": "run-readable-item" },
+          h("h4", { class: "run-readable-name mono", text: e.name ?? t("run.readable.last") }),
+          h("pre", { class: "run-console run-readable", tabindex: "0", text: ja ? (e.ja ?? e.en) : e.en }),
+          inputsView(e.inputs, "run-inputs"),
+        ),
+      ),
+      r.more > 0 ? h("p", { class: "hint", "data-testid": "run-readable-more", text: t("run.readable.more", r.more) }) : null,
+    );
   }
 
   /** A tablist with the views built when first shown */

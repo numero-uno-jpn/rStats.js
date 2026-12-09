@@ -11,9 +11,12 @@ they are listed under **Breaking** for each release. From 1.0.0 the project foll
 
 ### Changed
 
-- The demo (published from main, with 1.39.0): the result of [Run] opens on a "Readable" tab for an object result (a
-  test, a model): what `format` prints for it, in the page's language; and the example of `format` and `print` is the
-  first of the tests tab.
+- The demo (published from main, with 1.39.0): [Run] opens on a "Readable" tab with each result that the code's calls
+  of rStats.js returned (a test, a model; also inside an example that returns only numbers): what `format` prints for
+  it, in the page's language, and a summary of the data given to the call (n, mean, SD, range; groups, tables, data
+  frames). The example of `format` and `print` is the first of the tests tab. The tests tab's R-like print names the
+  R code's arguments on its "data:" line (it said "data" for groups, matrices and strata), and its forms summarise
+  their input data the same way.
 
 ## 1.39.0 - 2026-12-09
 
