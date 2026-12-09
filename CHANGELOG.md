@@ -7,6 +7,52 @@ While the version is 0.x, a minor release (0.y.0) may contain breaking changes;
 they are listed under **Breaking** for each release. From 1.0.0 the project follows
 [Semantic Versioning](https://semver.org/).
 
+## Unreleased
+
+The state that a fit keeps for the functions that take it (the formula information for `predict` and `emmeans`, the
+inputs of `coxphResiduals`, covariances in scaled units, ...) was kept in module-level `WeakMap`s keyed by the result
+object (or in hidden properties). It is now a field of the result, plain data: a copy of a fit (`{ ...fit }`,
+`structuredClone`, or `JSON.parse(JSON.stringify(fit))` where the data have no missing or infinite value) works as the
+fit itself, and a fit made by one bundle of rStats.js is recognised by another without a shared registry (the
+`sharedWeakMap` of 1.23.0 is gone). No value changes. `format()` leaves the new fields out, so its text is unchanged.
+
+### Added fields
+
+These fields are for the functions that take the result; R has no such elements.
+
+- `lm` (formula): `formulaInfo`, `fitOptions`, `inputRowCount`; matrix form: `inputRowCount`. The `qr` of a fit
+  with overflowing weights: `weightExponent`.
+- `glm`: `usedRows`, `inputRowCount`; formula: `formulaInfo`, `fitOptions`.
+- `clm`: `formulaInfo`, `clmState`; `clmm`: `formulaInfo`, `clmmState`; `polr`: `formulaInfo`, `formulaState`,
+  `polrCovariance`; `multinom`, `betareg`, `geeglm`: `formulaState` (`betareg` also `standardErrors`); `rq`:
+  `formulaInfo`, `formulaState`; `manova`: `formulaInfo`; `loess`: `loessState`.
+- `coxph`: `residualInputs`, `varUnits`, `coxZphData` (before: a hidden property); formula: `formulaInfo`,
+  `survInfo`, `coxFrame`. `coxme`: `formulaInfo`, `survInfo`, `varUnits` (before: hidden), `formulaParts`.
+  `survreg`: `numericState`; formula: `formulaInfo`, `survInfo`. `tobit`: `waldState`.
+- `anova` and `aovSummary` of an lm or aov fit, `aovEz`: `scaledTable`; `aov` with `Error()`: `scaledTable`,
+  `strataState`, `summaryWarnings`; its `aovSummary`: `scaledTable`. `vcovHC`, `vcovCL`: `scaledVcov`.
+- `metabin` and `metainc` (Mantel-Haenszel, Peto): `refitInputs`; `rmaMh`, `rmaPeto`: `mhTables`; `rmaMv`:
+  `mvModel`; `rma` of an `escalc` result: `escalcMeasure`; `rma` with formula moderators: `formulaInfo`.
+- `roc`: `rocData`; `timeROC`: `timeRocData`; `arima` (and `forecastArima`) far from unit scale, `ets`:
+  `scaledFit`; `ar` far from unit scale: `arScale`.
+
+### Changed
+
+- A copy of a fit now works where it was refused or lost its state: `predict` (formula, new data), `emmeans`,
+  `step`, `drop1`, `add1` and `mediate` (a copied glm with options was refused),
+  `coxphResiduals` (refused), `coxZph`, `survfit` and `coxphForestData` of a coxph formula fit, `coxmeAnova`, the
+  `survreg` and `tobit` statistics in scaled units, `clmSummary` and the other functions on `clm`/`clmm` fits
+  (refused), `polrSummary`, `polrVcov`, `polrConfint` (refused), `betaregSummary`, `predictLoess` (refused),
+  `etaSquared` and the other effect sizes of analysis-of-variance tables, `proj`, `modelTables` and `seContrast` of
+  `aov` with `Error()` (refused), `coeftest` with the result of `vcovHC`/`vcovCL`, `metacum` and `metainf` of
+  Mantel-Haenszel and Peto fits, the plot data of `rmaMh`, `profile`/`confint`/`robust` of `rmaMv` (refused),
+  `emmprep`, `rocTest` and the other functions pairing ROC curves, `timeROCCompare`, `predictArima`, `forecast`,
+  `forecastEts` and `predictAr` of fits far from unit scale.
+- The error of `clm`'s and `clmm`'s functions for an object that is not a fit no longer says "(not a copy of one)".
+- `lmer` and `glmer` fits keep their internals (which hold functions) hidden with the object, as before: a copy of
+  such a fit is still a TypeError. So do `mle` fits, `tmerge`'s data frames and glm's scaled fit (a copy of a
+  gaussian glm computes on the fit itself).
+
 ## 1.40.2 - 2026-12-10
 
 The edge check of 1.38.0's functions on every axis with R (scales 1e±150 and 1e±300, a common part of 1e8 and 1e15,
