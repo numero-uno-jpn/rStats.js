@@ -22,11 +22,16 @@
 
 ### 次
 1. (済) 手元でコミット。
-2. 公開: 版の番号 (1.40.2 のまま、または 1.41.0) をユーザーに確かめ、main に載せ、CI (browser の揺れも確かめる)、タグ、
-   npm の承認、公開後の確認、Issue #594 を更新。
+2. (済) 1.40.2 を公開。
 3. 残り: 極端な尺度の 102 関数、C (format の端)。rlm は私のお勧め「今のまま (D0531)、要望が出たら init の選択肢として
    R と同じ乱数の方式を足す」をユーザーに伝えた (2026-12-10、決定はまだ)。
 - **ユーザーの指示「1.40.2 のまま公開して」(2026-12-10)**: CHANGELOG の日付を 2026-12-10 に、大きさの表を更新。
+- **1.40.2 を公開した (2026-12-10)**: main e32ec3f3 (dev/edge-all のツリー、commit-tree)、CI 緑 (Node 22・24・browser。前回の
+  browser の失敗は揺れで、今回は通った)、タグ v1.40.2、release.yml 成功、npm 承認済み (latest 1.40.2、stage id
+  cce9a16d-ff17-4589-917d-1b4f06602a3d)。公開後の確認: jsDelivr 200 (rstats・regression・multivariate・smoothing・mixed)、
+  Pages の API (英日) 1.40.2、公開中のデモが v1.40.2 を読み、フォールバックの表示なし・コンソールのエラー 0 (playwright)。
+  Issue #594 に後半を書いて閉じた。archive/edge-1.38・archive/edge-all を push。手元の dev/edge-1.38・dev/edge-all は
+  未削除 (消す前にユーザーに確認)。
 
 ## 1.38.0 の関数の端のケースの点検 (2026-12-09、セッション 66)
 
