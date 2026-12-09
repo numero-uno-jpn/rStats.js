@@ -22,13 +22,14 @@
   segfault の後は container が終わらない → `docker kill`。
 - fixture: `FUZZ1351_ONLY='^fuzz1351-multivariate-' npm run oracle -- fuzz1351` で multivariate を作り直し、既存の 6 実験は
   ビットで同じことを確かめた。網羅の一覧 (coverage.json・todo.json) を `--write-todo` で更新。
-- 試験: 関係する試験は緑。全体の試験・Linux は下の「次」。
+- 試験: Mac の全体 (Node 24) 1053 ファイル・11964 件 緑、`tsc --noEmit` 通る。Linux Node 22 (scripts/linux-test.sh) で
+  cluster138・fuzz1351-multivariate-cluster・clusteredge・kmeans・hclust・cluster-mds-numerics・fuzzCoverage の 237 件 緑。
+  手元のコミット 4bbbbf7a (dev/edge-1.38、push していない)。
 
 ### 次
-1. 全体の試験 (Node 24) と `tsc --noEmit`、Linux Node 22 で関係する試験 (cluster138・fuzz1351-multivariate-cluster・
-   clusteredge・kmeans・hclust・fuzzCoverage)。手元でコミット。
-2. 公開するか・版の番号 (1.40.2 の案) をユーザーに確かめる。
-3. A (全分野に新しい軸) と C (format の端) の範囲をユーザーと決める。
+1. 公開するか・版の番号 (1.40.2 の案) をユーザーに確かめる (公開の手順はこれまでと同じ: Issue、main に作業ブランチの
+   ツリー、版上げ、CI、タグ、npm の承認、公開後の確認)。
+2. A (全分野に新しい軸) と C (format の端) の範囲をユーザーと決める。
 
 ## 1.40.1 (format の開発者向けの案内を本文の外に) の準備 (2026-12-09、セッション 65 の続き)
 
