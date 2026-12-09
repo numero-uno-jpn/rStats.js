@@ -73,5 +73,35 @@
   "before": "조절변수 검정: QM(df = {df}) = {value}, p = {p}",
   "after": "조절변수 검정: QM(자유도 {df}) = {value}, p = {p}",
   "why": "Gemini's review (pasted by the user, 2026-12-09), checked against the English and Japanese dictionaries: as above"
+ },
+ "l:parameter": {
+  "before": "모수",
+  "after": "매개변수",
+  "why": "Gemini's second review (pasted by the user, 2026-12-09), checked before it was taken: the null distribution's parameter (df), not a population parameter (ja パラメータ)"
+ },
+ "e:htest.parameter": {
+  "before": "검정통계량의 귀무분포 모수입니다. 자유도 등.",
+  "after": "검정통계량의 귀무분포의 매개변수입니다(자유도 등).",
+  "why": "Gemini's second review (pasted by the user, 2026-12-09), checked before it was taken: the null distribution's parameter (df), not a population parameter (ja パラメータ); one sentence as the others"
+ },
+ "e:htest.confInt": {
+  "before": "신뢰구간 [하한, 상한].",
+  "after": "신뢰구간 [하한, 상한]입니다.",
+  "why": "Gemini's second review (pasted by the user, 2026-12-09), checked before it was taken: the same sentence ending as the other explanations"
+ },
+ "l:ratio": {
+  "before": "비율",
+  "after": "비",
+  "why": "Gemini's second review (pasted by the user, 2026-12-09), checked before it was taken: ratio vs proportion (비율): t 비, 오즈비"
+ },
+ "m:scoreTest": {
+  "before": "점수(로그순위) 검정 = {value}, 자유도 {df}, p = {p}",
+  "after": "스코어 (로그순위) 검정 = {value}, 자유도 {df}, p = {p}",
+  "why": "Gemini's second review (pasted by the user, 2026-12-09), checked before it was taken: the score test as 'score' (스코어), 'scores' stay 점수 (ja 得点)"
+ },
+ "t:Linear regression test of funnel plot asymmetry (efficient score)": {
+  "before": "깔때기 그림 비대칭성에 대한 선형회귀 검정 (효율 점수)",
+  "after": "깔때기 그림 비대칭성에 대한 선형회귀 검정 (효율적 스코어)",
+  "why": "Gemini's second review (pasted by the user, 2026-12-09), checked before it was taken: as above"
  }
 }

@@ -21,6 +21,9 @@ they are listed under **Breaking** for each release. From 1.0.0 the project foll
   six). The analysis guide's chapter 12 shows one.
 - The Japanese dictionary: exact2x2's "Central Fisher's Exact Test" is "Fisher の正確検定 (central 法、mid-p 版)" (it said
   "中央の", a centre).
+- The Japanese dictionary: a test's `parameter` (the null distribution's, such as df) is "パラメータ" (it said "母数", a
+  population parameter); survdiff's Observed and Expected are "観測度数" and "期待度数"; "n は*各*群の数" keeps R's
+  emphasis; "条件付き正確検定", "相関係数の近似検出力の計算"; the explanation of the confidence interval ends with "です".
 
 ### Changed
 

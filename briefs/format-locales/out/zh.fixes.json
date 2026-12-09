@@ -58,5 +58,10 @@
   "before": "估计边际均值",
   "after": "emmean",
   "why": "Gemini's review (pasted by the user, 2026-12-09), checked against the English and Japanese dictionaries: emmeans' column name, kept as in Japanese and the other languages"
+ },
+ "l:deviation": {
+  "before": "偏差",
+  "after": "离差",
+  "why": "Gemini's second review (pasted by the user, 2026-12-09), checked before it was taken: deviation (离差) vs deviance (偏差), which collided"
  }
 }

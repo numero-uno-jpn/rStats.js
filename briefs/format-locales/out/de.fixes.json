@@ -63,5 +63,10 @@
   "before": "KI obere Grenze",
   "after": "obere KI-Grenze",
   "why": "Gemini's review (pasted by the user, 2026-12-09), checked against the English and Japanese dictionaries: the same wording as 'upper CL'"
+ },
+ "m:fStatistic": {
+  "before": "F-Statistik: {value} bei {numdf} und {dendf} df, p-Wert: {p}",
+  "after": "F-Statistik: {value} mit {numdf} und {dendf} Freiheitsgraden, p-Wert: {p}",
+  "why": "Gemini's second review (pasted by the user, 2026-12-09), checked before it was taken: German wording of the degrees of freedom"
  }
 }

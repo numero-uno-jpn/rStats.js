@@ -316,7 +316,7 @@
  "m:confInt": "{level} Prozent-Konfidenzintervall:",
  "m:estimates": "Stichprobenschätzungen:",
  "m:coefficients": "Koeffizienten:",
- "m:fStatistic": "F-Statistik: {value} bei {numdf} und {dendf} df, p-Wert: {p}",
+ "m:fStatistic": "F-Statistik: {value} mit {numdf} und {dendf} Freiheitsgraden, p-Wert: {p}",
  "m:formula": "Formel: {formula}",
  "m:familyLink": "Verteilungsfamilie: {family} (Linkfunktion: {link})",
  "m:warnings": "Warnungen:",

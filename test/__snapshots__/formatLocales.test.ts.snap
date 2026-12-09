@@ -18,7 +18,7 @@ Koeffizienten:
              Schätzwert  Standardfehler  t-Wert    p-Wert
 (Intercept)      -87.52           5.937  -14.74  < 0.0001
 height             3.45         0.09114   37.86  < 0.0001
-F-Statistik: 1433 bei 1 und 13 df, p-Wert: < 0.0001
+F-Statistik: 1433 mit 1 und 13 Freiheitsgraden, p-Wert: < 0.0001
 Residuen-df             13
 Residuenstandardfehler  1.525
 R-Quadrat               0.991
