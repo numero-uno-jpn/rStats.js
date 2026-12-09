@@ -47,12 +47,6 @@ R の関数から、rStats.js でそれに当たる関数を引くための一�
 | --- | --- | --- |
 | (R にない) | `format` | 結果を読みやすい文字に (検定は R の表示のように、当てはめたモデルは係数の表、ほかは項目ごと) |
 | (R にない) | `localeJa` | format と print の日本語の辞書 |
-| (R にない) | `localeZh` | format と print の中国語 (簡体字) の辞書 (rStats.js/locales) |
-| (R にない) | `localeKo` | format と print の韓国語の辞書 (rStats.js/locales) |
-| (R にない) | `localeEs` | format と print のスペイン語の辞書 (rStats.js/locales) |
-| (R にない) | `localeDe` | format と print のドイツ語の辞書 (rStats.js/locales) |
-| (R にない) | `localeFr` | format と print のフランス語の辞書 (rStats.js/locales) |
-| (R にない) | `localePt` | format と print のポルトガル語 (ブラジル) の辞書 (rStats.js/locales) |
 | (R にない) | `print` | format の文字をコンソールに書く |
 | (R にない) | `toBlocks` | 結果の言語に依らない中間の形 (見出し・行・項目・表)。独自の描画に |
 
@@ -73,6 +67,17 @@ R の関数から、rStats.js でそれに当たる関数を引くための一�
 | `read.delim()` | `readDelim` | タブ区切りの値 (TSV) を R の read.delim と同じように読む |
 | `read.delim2()` | `readDelim2` | タブ区切りで小数点がカンマの値を R の read.delim2 と同じように読む |
 | `read.table()` | `readTable` | 区切りのある文字の表を R の read.table と同じように読む: 区切り・引用符・注釈・見出しと行の名前・列の型の変換 (type.convert)。バイト列は UTF-8 か Shift_JIS を自動で判定 |
+
+## The words of format (`rStats.js/locales`)
+
+| R | rStats.js | 説明 |
+| --- | --- | --- |
+| (R にない) | `localeDe` | format と print のドイツ語の辞書 (rStats.js/locales) |
+| (R にない) | `localeEs` | format と print のスペイン語の辞書 (rStats.js/locales) |
+| (R にない) | `localeFr` | format と print のフランス語の辞書 (rStats.js/locales) |
+| (R にない) | `localeKo` | format と print の韓国語の辞書 (rStats.js/locales) |
+| (R にない) | `localePt` | format と print のポルトガル語 (ブラジル) の辞書 (rStats.js/locales) |
+| (R にない) | `localeZh` | format と print の中国語 (簡体字) の辞書 (rStats.js/locales) |
 
 ## Multivariate analysis (`rStats.js/multivariate`)
 
