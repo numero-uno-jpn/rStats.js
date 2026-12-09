@@ -40,6 +40,7 @@ import { nonInteger } from "../distributions/poisson.js";
 import { potf2, potri } from "../linalg/chol.js";
 import { ldexp } from "../internal/summary.js";
 import { reported, Warnings } from "../internal/warnings.js";
+import { attachState, stateOf } from "../internal/fitState.js";
 import { familyAic, type GlmLinkName } from "./glmFamily.js";
 import { pearsonResidualOf, workingResidualOf, workingWeight, type GlmerFamilyName } from "./glmerFamily.js";
 import { glmerAgqDeviance, glmerDeviance, type GlmerDeviance } from "./glmerDeviance.js";
@@ -253,12 +254,15 @@ export interface GlmerInternals {
   sigma: number;
 }
 
-/** The internals of every result returned by {@link glmer}, keyed by the result object itself (a copy has none) */
-const internalsByFit = new WeakMap<GlmerResult, GlmerInternals>();
+/**
+ * The internals of every result returned by {@link glmer}, kept with the result object itself (attachState: a copy has
+ * none). Not a field: the structure holds the family's functions, and the data object given is compared by identity
+ */
+const INTERNALS = "glmerInternals";
 
 /** Whether an object is a result returned by {@link glmer} (internal) */
 export function isGlmerFit(fit: unknown): fit is GlmerResult {
-  return typeof fit === "object" && fit !== null && internalsByFit.has(fit as GlmerResult);
+  return typeof fit === "object" && fit !== null && stateOf<GlmerInternals>(fit, INTERNALS) !== undefined;
 }
 
 /**
@@ -266,7 +270,7 @@ export function isGlmerFit(fit: unknown): fit is GlmerResult {
  * returned by {@link glmer}.
  */
 export function glmerInternals(fit: GlmerResult): GlmerInternals {
-  const internals = typeof fit === "object" && fit !== null ? internalsByFit.get(fit) : undefined;
+  const internals = typeof fit === "object" && fit !== null ? stateOf<GlmerInternals>(fit, INTERNALS) : undefined;
   if (internals === undefined) throw new TypeError("fit must be a result returned by glmer (not a copy of one)");
   return internals;
 }
@@ -783,7 +787,7 @@ function fitGlmer(formula: string, data: DataFrame, options: GlmerOptions, refit
     if (options.weights !== undefined) given.weights = copyOf(options.weights);
     if (options.offset !== undefined) given.offset = copyOf(options.offset);
     const snapshot: DataFrame = Object.fromEntries(Object.entries(data).map(([k, v]) => [k, v.slice()]));
-    internalsByFit.set(result, { structure: s, data, snapshot, options: given, theta: [...theta],
+    attachState<GlmerInternals>(result, INTERNALS, { structure: s, data, snapshot, options: given, theta: [...theta],
       beta: [...fixef],
       rxtrx,
       b: [...bFit],

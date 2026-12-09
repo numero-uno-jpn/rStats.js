@@ -23,6 +23,7 @@ import { lmer, lmerInternals, type LmerResult } from "./lmer.js";
 import type { MixedModelStructure } from "./mixedStructure.js";
 import { add, columnScale, crossMul, identity, mul, scale, symInverse, trace, transpose, zeros, type Mat } from "./emmLinalg.js";
 import { reported, unreported } from "../internal/warnings.js";
+import { attachState, stateOf } from "../internal/fitState.js";
 
 /** A variance parameter's G = U S U' (U undefined: the identity, the residual variance) */
 interface Param {
@@ -53,7 +54,8 @@ export interface KenwardRoger {
   warnings: string[];
 }
 
-const CACHE = new WeakMap<LmerResult, KenwardRoger>();
+/** The cache of the Kenward-Roger quantities, kept with the fit (attachState: `ddf` is a function) */
+const CACHE = "kenwardRoger";
 
 /**
  * The Kenward-Roger approximation of an lmer fit: the adjusted covariance of the fixed effects (`vcovAdj`), the
@@ -83,7 +85,7 @@ const CACHE = new WeakMap<LmerResult, KenwardRoger>();
  * @category Estimated marginal means
  */
 export function kenwardRoger(fit: LmerResult): KenwardRoger {
-  const cached = CACHE.get(fit);
+  const cached = stateOf<KenwardRoger>(fit, CACHE);
   if (cached !== undefined) return cached;
   const internals = lmerInternals(fit);
   let reml = fit;
@@ -92,7 +94,7 @@ export function kenwardRoger(fit: LmerResult): KenwardRoger {
   const kr = kenwardRogerAt(ri.structure, ri.theta, reml.sigma, internals.reml ? undefined : fit.vcov);
   kr.warnings = [...new Set([...fit.warnings, ...(reml === fit ? [] : reml.warnings)])];
   reported("kenwardRoger", kr, fit);
-  CACHE.set(fit, kr);
+  attachState(fit, CACHE, kr);
   return kr;
 }
 
