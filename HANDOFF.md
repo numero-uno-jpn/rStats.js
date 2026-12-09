@@ -1,15 +1,51 @@
 # 引継ぎ: rStats.js (外部レビュー対応 2026-10-30〜11-04、1.0.0 への準備 11-04〜)
 
+## セッション 66 の終わり (2026-12-10): 次のセッションはここから
+
+**状態**: 公開済みの最新は **1.40.2** (main e32ec3f3、タグ v1.40.2、npm latest 1.40.2、公開後の確認済み、Issue #594 閉)。
+main の先頭は ec3a788f (HANDOFF だけ)。作業ツリーはきれいで、作業ブランチはない (archive/edge-1.38・archive/edge-all に残っている)。
+未コミット・未 push のものはない。
+
+**このセッションでやったこと** (詳しくは下の 2 節と `experiments/clusteredge-log.md`・`experiments/edgeall-log.md`)
+1. ユーザーの問い「最近の統計コードの端のケース・桁落ち・overflow・underflow の網羅的チェックはできているか」に、点検済みと
+   未点検を分けて答え、B → A の順で点検した。
+2. B (1.38.0 の 5 関数をすべての軸で R と照合、新しい実験 fuzz1351-multivariate-clusteredge): hclust の n > 200 の誤り
+   (1.10.0 から)、kmeans の無限ループと Lloyd の空のクラスター、ckmeans・classIntervals の溢れと桁落ちを直した。
+3. A-1 (n で R の方法が変わる境目の両側、test/sizeedge.test.ts): 一致。coxme の群 50 以上は R の不正確さ (D1404)。
+4. A-2 (R を使わない不変性の監査、test/helpers/metamorphic.ts): rq の値の大きな共変量、tukeySmooth の無限ループを直した。
+5. すべてを 1.40.2 として公開 (ユーザーの決定: バグ出しの後にまとめて)。差異 D1395〜D1404。
+
+**ユーザーの決定 (2026-12-10)**
+- rlm (MM) の S 推定の初期値は今のまま (乱数を使わない、D0531)。R と同じ値の要望が出たら init の選択肢として足す
+  (材料: `experiments/edgeall-lqs-question.md` の答えの要点は `experiments/edgeall-log.md` 3.1、R で確かめ済み)。
+- 修正の範囲は「実用で効くものだけ」。極端な尺度で黙って NaN になる関数は後回し。
+- 手元の作業ブランチは消した。
+
+**残っていること (候補。次のセッションでユーザーと範囲を決める)**
+1. 極端な尺度 (データを 2^±600 まで) で、エラーなしに NaN や誤った値を返す 102 関数: `experiments/edgeall-scale-silent.txt`。
+   偽の警報 (絶対の値を持つオプション: nls の self-start、glmnet の lambda、TOST の境界など) が混ざるので、関数ごとに確かめる。
+   直すなら「はっきりしたエラーにする」か「正しく計算する」。監査の使い方は記憶 `rstats-metamorphic-audit`。
+2. C: format の数値表示の端 (−0、5e-324、極小の p 値、表の中の NaN・Inf)。試験は NaN・−Inf・1.5e300 の 3 つだけ。
+3. A の残り: 全分野の網羅の配列に 1e±150・多数の水準の軸を足すか (効果は小さいと見ている)。
+4. 前からある: Mac の Node 22 で precleanroomBits が 4 件赤 (integrate の absError の最後のビット。CI では緑)。
+   classInt の bclust が 1e300 で R を abort させる件 (D1400) を報告するか (ユーザーが送る)。ROADMAP の候補の次の版
+   (glm.nb・nlme・boot・mgcv) も未定。
+
+**注意**
+- この shell の既定の node は v18。`export PATH=~/.local/share/fnm/node-versions/v24.19.0/installation/bin:$PATH`。
+- エミュレーションの x86_64 の R (oracle) で segfault すると container が終わらない (`docker kill`)。止まった vitest の作業者は
+  親が死んでも残る (ppid 1 の node を確かめて kill)。
+
 ## 全分野の端のケース A (2026-12-10、セッション 66 の続き)
 
-作業ブランチ `dev/edge-all` (main 5b4aa183 から、手元だけ)。記録は `experiments/edgeall-log.md`。
+作業ブランチ `dev/edge-all` (main 5b4aa183 から。公開後に削除、archive/edge-all)。記録は `experiments/edgeall-log.md`。
 - **ユーザーの決定**: 1.40.2 のタグ・npm は、このバグ出しが終わってからまとめる (main 5b4aa183 は push 済み・タグなし。
   デモは npm に v1.40.2 がないので v1.40.1 を読む)。修正の範囲は「実用で効くものだけ」。極端な尺度 (2^±600) で黙って
   NaN になる 102 関数は一覧 (`experiments/edgeall-scale-silent.txt`) だけ残し、今回は直さない。
 - A-1 (n の境目、`test/sizeedge.test.ts`・`oracle/sizeedge.R`・fixture `test/fixtures/sizeedge.json`): 検定の exact/漸近の
   切り替えは境目の両側で R と一致。smooth.spline・auto.arima も一致。coxme は群 50 以上で R が疎な近似の内側の Newton を
   早く止める (D1404、r-inaccurate、外部の読み手の答えの「50 超」は R で否定)。rlm の大きな n は D0531 (決まった S 推定) のまま。
-  外部の読み手の答え (lqs の乱数の抜き出し) は R で確かめ済み。R と同じ乱数の初期値にするかはユーザーの判断 (未決)。
+  外部の読み手の答え (lqs の乱数の抜き出し) は R で確かめ済み。R と同じ乱数の初期値にはしない (ユーザーの決定 2026-12-10)。
 - A-2 (不変性の監査、`test/helpers/metamorphic.ts`、`FUZZ_METAMORPHIC=<file>` で checkFuzz が R との照合の代わりに監査):
   偽の警報を何度も直した (記録 2〜3 節)。見つかった本物の誤り: **rq** (値の大きな共変量で誤った頂点。列を中心化して解き、
   nid の共分散も戻す。anova.rq の y が 1e8 付近で特異)、**tukeySmooth** (twiceit で端に Inf が残ると無限ループ。R と同じ
