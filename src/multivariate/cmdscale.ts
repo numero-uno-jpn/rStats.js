@@ -106,6 +106,9 @@ function cailliez(d: readonly (readonly number[])[]): number {
   let scale = 0;
   for (const row of d) for (const value of row) scale = Math.max(scale, Math.abs(value));
   const rescale = scale > 2 ** 450 || (scale > 0 && scale < 2 ** -450);
+  // (a power of 2, so that the division is exact: it was the largest value itself, whose division rounded every value;
+  // experiments/edgeall-log.md)
+  if (rescale) scale = 2 ** Math.min(1023, Math.ceil(Math.log2(scale)));
   const work = rescale ? d.map((row) => row.map((value) => value / scale)) : d;
   const multiplier = rescale ? scale : 1;
   // Cailliez (1983): c is the largest real eigenvalue of
@@ -167,6 +170,9 @@ export function cmdscale(
   let magnitude = 0;
   for (const row of parsed.matrix) for (const value of row) magnitude = Math.max(magnitude, Math.abs(value));
   const rescale = magnitude > 2 ** 512 || (magnitude > 0 && magnitude < 2 ** -512);
+  // (a power of 2, so that the division is exact: it was the largest value itself, whose division rounded every value;
+  // experiments/edgeall-log.md)
+  if (rescale) magnitude = 2 ** Math.min(1023, Math.ceil(Math.log2(magnitude)));
   const workMatrix = rescale ? parsed.matrix.map((row) => row.map((value) => value / magnitude)) : parsed.matrix;
   const acWork = options.add ? cailliez(workMatrix) : 0;
   const adjusted = workMatrix.map((row, i) => row.map((v, j) => i === j ? v : v + acWork));

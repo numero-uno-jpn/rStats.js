@@ -58,7 +58,8 @@ export interface TukeySmoothResult {
 }
 
 const med3 = (a: number, b: number, c: number): number => Math.max(Math.min(a, b), Math.min(Math.max(a, b), c));
-const sameValues = (a: readonly number[], b: readonly number[]): boolean => a.every((v, i) => v === b[i]);
+// (NaN equal to NaN, so that a pass that leaves a NaN does not count as a change for ever)
+const sameValues = (a: readonly number[], b: readonly number[]): boolean => a.every((v, i) => v === b[i] || (Number.isNaN(v) && Number.isNaN(b[i]!)));
 
 /** One pass of running medians of 3, the ends copied */
 function pass3(x: readonly number[]): number[] {
@@ -87,7 +88,8 @@ function smooth3R(x: readonly number[], tukey: boolean): { y: number[]; iter: nu
   if (x.length < 3) return { y: x.slice(), iter: 0 };
   let y = x.slice();
   let iter = 0;
-  for (;;) {
+  // (running medians settle within n passes; the cap only guards the loop)
+  for (let k = 0; k < x.length + 10; k++) {
     const z = pass3(y);
     if (sameValues(z, y)) break;
     y = z;
@@ -179,7 +181,12 @@ export function tukeySmooth(x: readonly number[], options: TukeySmoothOptions = 
   const tukey = endrule === "Tukey", doEnds = options.doEnds === true;
   const first = smoothOnce(x, kind, tukey, doEnds);
   if (options.twiceit !== true) return first;
-  const second = smoothOnce(x.map((v, i) => v - first.y[i]!), kind, tukey, doEnds);
+  // twicing smooths the residuals; an infinite value the first smooth kept (an end copied, kind "S") leaves Inf - Inf,
+  // where R stops ("attempt to smooth NA values"; before 1.40.2 rStats.js's 3R loop never ended there:
+  // experiments/edgeall-smooth-probe1)
+  const residuals = x.map((v, i) => v - first.y[i]!);
+  if (residuals.some((v) => Number.isNaN(v))) throw new RangeError("attempt to smooth NA values");
+  const second = smoothOnce(residuals, kind, tukey, doEnds);
   const out: TukeySmoothResult = { y: first.y.map((v, i) => v + second.y[i]!), iter: first.iter + second.iter };
   if (first.changed !== undefined) out.changed = first.changed || second.changed === true;
   return out;
