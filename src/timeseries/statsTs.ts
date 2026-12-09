@@ -5,7 +5,7 @@
 import { pchisq } from "../distributions/chisq.js";
 import { lm } from "../models/lm.js";
 import { reported, unreported } from "../internal/warnings.js";
-import { arima, expandArma, minRootModulus, stationaryCovariance, type ArimaResult } from "./arima.js";
+import { arima, arimaFields, expandArma, minRootModulus, stationaryCovariance, type ArimaResult } from "./arima.js";
 import { optim } from "../optim/optim.js";
 import { centred, powerOfTwoScale, standardise } from "./scale.js";
 import { tsInput } from "./input.js";
@@ -226,6 +226,8 @@ export interface ArResult {
    * of the orders.
    */
   warnings: string[];
+  /** The variance of the innovations of the standardised series and its scale c (a fit far from unit scale): `predictAr` uses it. R has no such element. */
+  arScale?: { varPred: number; c: number };
 }
 
 /**
@@ -248,11 +250,9 @@ export function ar(x: readonly number[], options: { method?: "yule-walker" | "bu
   const out = { ...r, varPred: r.varPred * c * c, xMean: r.xMean * c, ...(r.xIntercept !== undefined ? { xIntercept: r.xIntercept * c } : {}),
     residuals: r.residuals.map((v) => v * c), x: x.map(Number) };
   // the standardised variance kept for predictAr's standard errors, in range where varPred itself is not (log 110)
-  AR_SCALED.set(out, { varPred: r.varPred, c });
-  return reported("ar", out);
+  const result: ArResult = { ...out, arScale: { varPred: r.varPred, c } };
+  return reported("ar", result);
 }
-
-const AR_SCALED = new WeakMap<ArResult, { varPred: number; c: number }>();
 
 function arFit(x: readonly number[], options: { method?: "yule-walker" | "burg" | "ols" | "mle"; orderMax?: number; aic?: boolean; demean?: boolean; varMethod?: 1 | 2 }): ArResult {
   const method = options.method ?? "yule-walker"; const xs = x.map(Number); const n = xs.length;
@@ -364,7 +364,7 @@ export function predictAr(fit: ArResult, nAhead = 1): {
   }
   const psi = [1];
   for (let j = 1; j < nAhead; j++) { let v = 0; for (let k = 1; k <= Math.min(j, p); k++) v += fit.ar[k - 1]! * psi[j - k]!; psi.push(v); }
-  const sc = AR_SCALED.get(fit);
+  const sc = typeof fit.arScale === "object" && fit.arScale !== null ? fit.arScale : undefined;
   let acc = 0; const se = psi.map((ps) => { acc += ps * ps; return sc ? sc.c * Math.sqrt(sc.varPred * acc) : Math.sqrt(fit.varPred * acc); });
   return { pred, se };
 }
@@ -457,5 +457,6 @@ export function arima0(x: readonly number[], options: { order?: readonly [number
   const mu = includeMean ? coef[narma]! : 0;
   const f = arima0Filter(w.map((v) => v - mu), phi, theta, delta);
   const sigma2 = f.ssq / f.n; const loglik = -0.5 * (f.n * Math.log(2 * Math.PI * sigma2) + f.sumlog + f.n);
-  return reported("arima0", { ...fit, coef, sigma2, loglik, aic: -2 * loglik + 2 * (coef.length + 1), residuals: f.resid, arma: [p, q, P, Q, s, order[1], seasonal[1]], warnings });
+  // (not the scaled fit of arima's: arima0's result forecasts from itself, as before the scaled fit was a field)
+  return reported("arima0", { ...arimaFields(fit), coef, sigma2, loglik, aic: -2 * loglik + 2 * (coef.length + 1), residuals: f.resid, arma: [p, q, P, Q, s, order[1], seasonal[1]], warnings });
 }

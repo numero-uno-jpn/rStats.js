@@ -494,6 +494,8 @@ export interface EtsResult {
   biasadj: boolean;
   /** R's warnings, each once, in R's order (an empty array when there are none). */
   warnings: string[];
+  /** The fit of the standardised series (x - sh) / c: `forecastEts` forecasts from it. R has no such element. */
+  scaledFit?: EtsScaledFit;
 }
 
 function methodName(spec: EtsSpec): string {
@@ -529,7 +531,19 @@ function finish(y: readonly number[], f: FitOut, nmse: number, lambda: number | 
 // optimiser's stopping rule are otherwise absolute, and squares leave the range at 1e+-150). Dividing by a power of
 // two is exact; the result is mapped back below, and forecastEts forecasts from the standardised fit.
 
-const ETS_SCALED = new WeakMap<EtsResult, { fit: EtsResult; c: number; sh: number }>();
+/**
+ * The fit of the standardised series (x - sh) / c of an ets fit (its field `scaledFit`).
+ *
+ * @category Time series
+ */
+export interface EtsScaledFit {
+  /** The fit of the standardised series. */
+  fit: EtsResult;
+  /** The scale c. */
+  c: number;
+  /** The shift sh. */
+  sh: number;
+}
 
 /** The fit of the standardised series z / c expressed on the scale of z (the states and the additive quantities). */
 function unscaleFit(fs: EtsResult, c: number, lambda: number | null, biasadj: boolean, x: number[], sh = 0): EtsResult {
@@ -547,7 +561,7 @@ function unscaleFit(fs: EtsResult, c: number, lambda: number | null, biasadj: bo
   const r: EtsResult = { ...fs, par, loglik: fs.loglik - n * logc, aic: fs.aic + 2 * n * logc, bic: fs.bic + 2 * n * logc,
     aicc: fs.aicc + 2 * n * logc, sigma2, mse: fs.mse * c * c, amse: fs.amse * c * c, fitted,
     residuals: eA ? fs.residuals.map((v) => v * c) : fs.residuals.slice(), states, x, lambda, biasadj };
-  ETS_SCALED.set(r, { fit: fs, c, sh });
+  r.scaledFit = { fit: fs, c, sh };
   return r;
 }
 
@@ -761,7 +775,7 @@ export interface EtsForecast {
 export function forecastEts(fit: EtsResult, options: { h?: number; level?: readonly number[]; npaths?: number; seed?: number; biasadj?: boolean } = {}): EtsForecast {
   checkOptions(options, FORECAST_ETS_KEYS, "forecastEts"); // generated: option-keys.mjs
   // from the standardised fit when there is one (ets' fits), then back to the scale of the fit
-  const sc = ETS_SCALED.get(fit); const c = sc?.c ?? 1;
+  const sc = typeof fit.scaledFit === "object" && fit.scaledFit !== null ? fit.scaledFit : undefined; const c = sc?.c ?? 1;
   let { mean, lower, upper, level, variance } = forecastEtsScaled(sc?.fit ?? fit, options);
   const sh = sc?.sh ?? 0;
   if (c !== 1 || sh !== 0) {

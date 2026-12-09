@@ -113,6 +113,8 @@ interface TimeROCCommon {
   tp?: number[][];
   /** R's warnings: always an empty array (timeROC gives none; experiments/tdroc119-edge.json, check134-C2-roc.json). */
   warnings: string[];
+  /** The times and event indicators of the subjects: `timeROCCompare` checks that two fits come from the same subjects. R has no such element. */
+  timeRocData?: { time: readonly number[]; delta: readonly number[] };
 }
 
 /**
@@ -173,8 +175,11 @@ export interface TimeROCCompetingResult extends TimeROCCommon {
  */
 export type TimeROCResult = TimeROCSingleResult | TimeROCCompetingResult;
 
-/** What compare needs to check that two fits come from the same subjects. */
-const fitData = new WeakMap<object, { time: readonly number[]; delta: readonly number[] }>();
+/** What compare needs to check that two fits come from the same subjects (the field timeRocData), if a fit has it */
+const fitData = (r: TimeROCResult): { time: readonly number[]; delta: readonly number[] } | undefined => {
+  const d = typeof r === "object" && r !== null ? r.timeRocData : undefined;
+  return typeof d === "object" && d !== null ? d : undefined;
+};
 
 // ---------------------------------------------------------------------------------------------------------------
 // Data and the censoring Kaplan-Meier
@@ -735,7 +740,7 @@ export function timeROC(time: readonly number[], delta: readonly number[], marke
       ...(iid ? { inference: { iid1: r1.map((r) => sorted(data, r.inf)), sd1: r1.map((r) => sdOver(r.inf)), iid2: r2.map((r) => sorted(data, r.inf)), sd2: r2.map((r) => sdOver(r.inf)) } } : {}),
     };
   }
-  fitData.set(result, { time: data.time, delta: data.delta });
+  result.timeRocData = { time: data.time, delta: data.delta };
   return result;
 }
 
@@ -936,8 +941,8 @@ function comparison(x: { auc: number[]; iid: number[][] }, y: { auc: number[]; i
 export function timeROCCompare(x: TimeROCResult, y: TimeROCResult, options: TimeROCCompareOptions = {}): TimeROCCompareResult {
   checkOptions(options, TIME_ROCCOMPARE_KEYS, "timeROCCompare"); // generated: option-keys.mjs
   const adjusted = options.adjusted ?? false;
-  const dx = fitData.get(x);
-  const dy = fitData.get(y);
+  const dx = fitData(x);
+  const dy = fitData(y);
   iidOf(x, 1);
   iidOf(y, 1);
   if (x.n !== y.n || x.times.length !== y.times.length || x.times.some((t, j) => t !== y.times[j]) || x.competingRisks !== y.competingRisks

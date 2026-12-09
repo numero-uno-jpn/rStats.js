@@ -106,9 +106,15 @@ export interface RocResult {
   cases: number[];
   /** R's warnings, each once, in R's order (an empty array when there are none). */
   warnings: string[];
+  /** The data the curve was built from (the response, the predictor, the observations used): `rocTest`, `rocCi` and the comparisons pair and resample them. R has no such element (pROC keeps the like in `original.response` and `original.predictor`). */
+  rocData?: RocData;
 }
 
-/** What a curve keeps of its data besides its fields: the observations, for pairing and the bootstrap */
+/**
+ * What a curve keeps of its data (the result's field `rocData`): the observations, for pairing and the bootstrap.
+ *
+ * @category Hypothesis tests
+ */
 export interface RocData {
   /** The response as labels (null for a missing one), before any removal; null for the controls/cases form */
   labels: (string | null)[] | null;
@@ -122,11 +128,10 @@ export interface RocData {
   kept: number[];
 }
 
-const ROC_DATA = new WeakMap<RocResult, RocData>();
-
-/** The data a curve was built from (undefined for an object not made by roc, such as a copy) */
+/** The data a curve was built from (its field `rocData`; undefined for an object not made by roc) */
 export function rocData(r: RocResult): RocData | undefined {
-  return ROC_DATA.get(r);
+  const d = typeof r === "object" && r !== null ? r.rocData : undefined;
+  return typeof d === "object" && d !== null ? d : undefined;
 }
 
 const DIRECTIONS = ["auto", "<", ">"] as const;
@@ -295,7 +300,7 @@ export function buildRoc(
   const dir = direction === "auto" ? autoDirection(controls, cases) : direction;
   const curve = curveOf(controls, cases, dir);
   const result: RocResult = { ...curve, direction: dir, levels, controls, cases, warnings };
-  ROC_DATA.set(result, data);
+  result.rocData = data;
   return result;
 }
 
