@@ -87,6 +87,9 @@ export function sanitize(v, seen = new Set(), depth = 0) {
 const isResult = (v) =>
   v !== null && typeof v === "object" && !Array.isArray(v) && !ArrayBuffer.isView(v) && !(v instanceof Map || v instanceof Set || v instanceof Date || v instanceof Error || v instanceof Promise);
 
+/** The languages of format: [code, the locale function of the library (null for English)] */
+export const LOCALES = [["en", null], ["ja", "localeJa"], ["zh", "localeZh"], ["ko", "localeKo"], ["es", "localeEs"], ["de", "localeDe"], ["fr", "localeFr"], ["pt", "localePt"]];
+
 /** The results shown one by one on the Readable tab, and the calls recorded at most */
 const MAX_SHOWN = 8;
 const MAX_RECORDED = 200;
@@ -132,10 +135,22 @@ function readableOf(lib, calls, value) {
   const entries = [];
   for (const c of items.slice(0, MAX_SHOWN)) {
     try {
+      // the text in every language the loaded release has (Japanese from 1.39.0, the other six from 1.40.0), as text
+      // and as Markdown: the modal switches between them without running the code again
+      const out = {};
+      for (const [lang, fn] of LOCALES) {
+        if (fn !== null && typeof lib[fn] !== "function") continue;
+        const locale = fn === null ? {} : { locale: lib[fn]() };
+        out[`${lang}|text`] = lib.format(c.value, locale);
+        out[`${lang}|markdown`] = lib.format(c.value, { ...locale, as: "markdown" });
+      }
       entries.push({
         name: c.name,
-        en: lib.format(c.value),
-        ja: typeof lib.localeJa === "function" ? lib.format(c.value, { locale: lib.localeJa() }) : null,
+        out,
+        en: out["en|text"],
+        ja: out["ja|text"] ?? null,
+        // the hints for the programmer (from 1.40.1 outside format's text, in English): shown under the text
+        hints: typeof lib.toBlocks === "function" ? lib.toBlocks(c.value).flatMap((b) => (b.type === "note" && b.developer === true && typeof b.text === "string" ? [b.text] : [])) : [],
         inputs: describeArgs(c.args),
       });
     } catch {

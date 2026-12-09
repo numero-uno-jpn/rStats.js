@@ -150,9 +150,9 @@
     "ja": "{@link format} と {@link print} の中国語 (簡体字) の語です。`{ locale: localeZh() }` と渡します。機械翻訳し、jamovi の訳と照合しました。辞書にない語は英語になります。\nR の関数ではありません。"
   },
   "print#summary": {
-    "hash": "37b44d658b47",
-    "en": "Writes {@link format}'s text to the console.\nNot an R function. It is the counterpart of print in R.",
-    "ja": "{@link format} の文字をコンソールに書きます。\nR の関数ではありません。R の print にあたります。"
+    "hash": "ba9275712ef4",
+    "en": "Writes {@link format}'s text to the console, then the hints for the programmer in English (the properties not\nshown and how to show them), which are not part of the text.\nNot an R function. It is the counterpart of print in R.",
+    "ja": "{@link format} の文字をコンソールに書き、その後に、プログラムを書く人への案内 (表示していない項目とその出し方) を英語で書きます。案内は文字には含まれません。\nR の関数ではありません。R の print にあたります。"
   },
   "toBlocks#summary": {
     "hash": "b62429038a35",

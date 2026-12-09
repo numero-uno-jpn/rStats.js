@@ -88,7 +88,9 @@ Standardfehler  0.8491
 ## 3. A fitted model
 
 A fitted model is shown with its coefficient table and its main statistics. Long vectors (the residuals, the fitted
-values) and the internal parts are listed by name at the end; `{ full: true }` shows them too.
+values) and the internal parts are left out; `{ full: true }` shows them too. Which ones were left out is a hint for the
+programmer, not part of the text: `print` writes it after the text, in English ("Not shown: residuals, fittedValues,
+..."), and `toBlocks` has it as a note marked `developer` (from 1.40.1).
 
 ```js
 format(lm("weight ~ height", women));
@@ -107,8 +109,6 @@ R-squared                0.991
 adjusted R-squared       0.9903
 residual sum of squares  30.23
 observations             15
-
-Not shown: residuals, fittedValues, rank, intercept, qr, x, rows, response, assign, termLabels, order, variables, factors, y, effects, aov (format(x, { full: true }) shows them)
 ```
 
 ## 4. Any other result

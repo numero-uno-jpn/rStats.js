@@ -392,7 +392,6 @@ const messages: Record<string, string> = {
   formula: "Fórmula: {formula}",
   familyLink: "Familia: {family} (enlace: {link})",
   warnings: "Advertencias:",
-  notShown: "No mostrados: {names} (format(x, { full: true }) los muestra)",
   values: "{n} valores",
   yes: "sí",
   no: "no",
@@ -410,12 +409,11 @@ const messages: Record<string, string> = {
   heterogeneityTest: "Prueba de heterogeneidad: Q(gl = {df}) = {value}, p = {p}",
   moderatorsTest: "Prueba de moderadores: QM(gl = {df}) = {value}, p = {p}",
   modelResults: "Resultados del modelo:",
-  emmSummaryNote: "Grados de libertad, intervalos de confianza y pruebas: format(emmSummary(x))",
   arimaFit: "sigma² = {sigma2}, logaritmo de verosimilitud = {loglik}, AIC = {aic}",
   standardDeviations: "Desviaciones estándar:",
   rotation: "Rotación:",
   noteLine: "NOTA: {note}",
-  moreRows: "… {n} filas más (format(x, { full: true }) las muestra)",
+  moreRows: "… {n} filas más",
 };
 
 /** The method names and names of estimates of the tests (the English strings the results carry) */

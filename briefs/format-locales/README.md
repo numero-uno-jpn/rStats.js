@@ -65,6 +65,10 @@ subpath `/locales` so that `dist/format.js` does not grow.
     Rand: the standard words for a table's margins), and linear-by-linear (SPSS's own terms in French, Spanish and
     Portuguese; the Japanese as SPSS's 線型と線型による連関).
 
+11. 1.40.1 (the user's decision of 2026-12-09): the hints for the programmer left the dictionaries (`notShown`,
+    `emmSummaryNote`; `moreRows` without its code part): they are English strings outside format's text. `source.json`
+    and `out/<lang>.final.json` were edited accordingly (recorded in `out/<lang>.fixes.json`) and `gen.mjs` rerun.
+
 ## Checks
 
 `test/formatLocales.test.ts`: every key of the Japanese dictionary in each, no empty word, the placeholders of the

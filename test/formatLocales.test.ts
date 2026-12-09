@@ -29,7 +29,6 @@ describe.each(LOCALES)("locale %s", (tag, locale) => {
   });
   it("the placeholders of the English messages", () => {
     for (const [k, v] of Object.entries(locale.messages)) expect(placeholders(v), k).toEqual(placeholders(en.messages[k] ?? ""));
-    expect(locale.messages.notShown).toContain("format(x, { full: true })");
   });
   it("a test and a model in its words", () => {
     const t = tTest([5.1, 4.9, 6.2, 5.8, 6.0, 5.5, 5.3, 6.1], [4.1, 4.5, 5.0, 4.8, 5.2, 4.4, 4.9, 5.6]);

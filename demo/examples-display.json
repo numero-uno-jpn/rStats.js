@@ -1,0 +1,1942 @@
+{
+ "pnorm-tail": {
+  "code": "pnorm(5, { lowerTail: false });",
+  "values": null
+ },
+ "pnorm-far-tail": {
+  "code": "[pnorm(-30), pnorm(-40, { logP: true }), pnorm(10, { lowerTail: false, logP: true })];",
+  "values": null
+ },
+ "normal-dq": {
+  "code": "[dnorm(1.5, { mean: 1, sd: 2 }), qnorm(0.975), qnorm(1e-300), qnorm(0.9, { mean: 100, sd: 15 })];",
+  "values": null
+ },
+ "gamma-dist": {
+  "code": "[dgamma(2, 3, { rate: 2 }), pgamma(5, 2.5, { scale: 2 }), qgamma(0.01, 0.5), pgamma(100, 2, { lowerTail: false })];",
+  "values": null
+ },
+ "chisq-dist": {
+  "code": "[dchisq(3, 4), pchisq(300, 5, { lowerTail: false }), qchisq(0.95, 10)];",
+  "values": null
+ },
+ "chisq-ncp": {
+  "code": "[dchisq(3, 4, { ncp: 2 }), pchisq(5, 3, { ncp: 1.5 }), qchisq(0.9, 3, { ncp: 1.5 })];",
+  "values": null
+ },
+ "poisson-dist": {
+  "code": "[dpois(3, 2.5), ppois(10, 4, { lowerTail: false }), qpois(0.5, 100)];",
+  "values": null
+ },
+ "beta-dist": {
+  "code": "[dbeta(0.3, 2, 5), pbeta(0.5, 0.5, 0.5), qbeta(0.025, 10, 3)];",
+  "values": null
+ },
+ "beta-ncp": {
+  "code": "[dbeta(0.4, 2, 3, { ncp: 1 }), pbeta(0.4, 2, 3, { ncp: 1 }), qbeta(0.5, 2, 3, { ncp: 1 })];",
+  "values": null
+ },
+ "binom-dist": {
+  "code": "[dbinom(3, 10, 0.3), pbinom(30, 100, 0.5), qbinom(0.9, 50, 0.2), dbinom(0, 1000, 0.5, { log: true })];",
+  "values": null
+ },
+ "t-dist": {
+  "code": "[dt(1, 5), pt(-40, 3), qt(0.975, 10)];",
+  "values": null
+ },
+ "t-ncp": {
+  "code": "[dt(1, 5, { ncp: 1 }), pt(2, 10, { ncp: 1.5 }), qt(0.9, 10, { ncp: 1.5 })];",
+  "values": null
+ },
+ "f-dist": {
+  "code": "[df(1.2, 3, 10), pf(4, 2, 20, { lowerTail: false }), qf(0.95, 5, 15)];",
+  "values": null
+ },
+ "f-ncp": {
+  "code": "[df(1.2, 3, 10, { ncp: 2 }), pf(2, 3, 10, { ncp: 2 }), qf(0.5, 3, 10, { ncp: 2 })];",
+  "values": null
+ },
+ "unif-dist": {
+  "code": "[dunif(0.5, { min: 0, max: 2 }), punif(1.5, { min: 1, max: 3 }), qunif(0.25, { min: -1, max: 1 })];",
+  "values": null
+ },
+ "exp-dist": {
+  "code": "[dexp(1, { rate: 2 }), pexp(1e-10), qexp(0.5, { rate: 3 })];",
+  "values": null
+ },
+ "lnorm-dist": {
+  "code": "[dlnorm(1), plnorm(2, { meanlog: 0.5, sdlog: 0.8 }), qlnorm(0.9)];",
+  "values": null
+ },
+ "logis-dist": {
+  "code": "[dlogis(0.5), plogis(2, { location: 1, scale: 0.5 }), qlogis(0.1)];",
+  "values": null
+ },
+ "cauchy-dist": {
+  "code": "[dcauchy(0), pcauchy(-1e10), qcauchy(0.975, { location: 1, scale: 2 })];",
+  "values": null
+ },
+ "weibull-dist": {
+  "code": "[dweibull(1, 2, { scale: 1.5 }), pweibull(2, 1.5), qweibull(0.5, 3, { scale: 2 })];",
+  "values": null
+ },
+ "geom-dist": {
+  "code": "[dgeom(3, 0.2), pgeom(5, 0.1), qgeom(0.99, 0.05)];",
+  "values": null
+ },
+ "nbinom-dist": {
+  "code": "[dnbinom(4, 3, { prob: 0.4 }), pnbinom(10, 5, { mu: 8 }), qnbinom(0.5, 2, { prob: 0.3 })];",
+  "values": null
+ },
+ "hyper-dist": {
+  "code": "[dhyper(2, 10, 7, 8), phyper(1, 10, 7, 8), qhyper(0.5, 50, 30, 20)];",
+  "values": null
+ },
+ "signrank-dist": {
+  "code": "[dsignrank(10, 10), psignrank(15, 12), qsignrank(0.05, 20)];",
+  "values": null
+ },
+ "wilcox-dist": {
+  "code": "[dwilcox(12, 5, 6), pwilcox(10, 6, 8), qwilcox(0.025, 10, 12)];",
+  "values": null
+ },
+ "ptukey": {
+  "code": "[ptukey(3.5, 3, 20), ptukey(4, 5, 12, { nranges: 2, lowerTail: false })];",
+  "values": null
+ },
+ "qtukey": {
+  "code": "qtukey(0.95, 4, 30);",
+  "values": null
+ },
+ "vector-input": {
+  "code": "qnorm([0.001, 0.01, 0.05, 0.5, 0.95]);",
+  "values": null
+ },
+ "gamma-fn": {
+  "code": "[gamma(0.5), gamma(5.5), gamma(-1.5), gamma(171.5)];",
+  "values": null
+ },
+ "lgamma-fn": {
+  "code": "[lgamma(1e6), lgamma(0.001), lgamma(-2.5), lgamma(1e300)];",
+  "values": null
+ },
+ "beta-fn": {
+  "code": "[beta(2.5, 3.5), beta(1e-3, 1e3), beta(0.5, 0.5)];",
+  "values": null
+ },
+ "lbeta-fn": {
+  "code": "[lbeta(1000, 1000), lbeta(1e10, 0.5), lbeta(3, 4)];",
+  "values": null
+ },
+ "runif-seed": {
+  "code": "setSeed(42);\nrunif(5);",
+  "values": null
+ },
+ "runif-range": {
+  "code": "setSeed(1);\nrunif(3, { min: -5, max: 5 });",
+  "values": null
+ },
+ "rnorm-seed": {
+  "code": "setSeed(42);\nrnorm(5);",
+  "values": null
+ },
+ "rnorm-mean-sd": {
+  "code": "setSeed(2024);\nrnorm(4, { mean: 10, sd: 2 });",
+  "values": null
+ },
+ "rexp": {
+  "code": "setSeed(1);\nrexp(5, { rate: 2 });",
+  "values": null
+ },
+ "rgamma": {
+  "code": "setSeed(123);\n[...rgamma(3, 2.5, { rate: 2 }), ...rgamma(3, 0.5)];",
+  "values": null
+ },
+ "rchisq": {
+  "code": "setSeed(7);\n[...rchisq(3, 4), ...rchisq(3, 4, { ncp: 1.5 })];",
+  "values": null
+ },
+ "rt": {
+  "code": "setSeed(8);\n[...rt(3, 5), ...rt(2, 4, { ncp: 1 })];",
+  "values": null
+ },
+ "rf": {
+  "code": "setSeed(10);\n[...rf(3, 3, 7), ...rf(2, 3, 8, { ncp: 2 })];",
+  "values": null
+ },
+ "rbeta": {
+  "code": "setSeed(12);\n[...rbeta(3, 2, 5), ...rbeta(2, 0.5, 0.5)];",
+  "values": null
+ },
+ "rlnorm-rlogis": {
+  "code": "setSeed(3);\n[...rlnorm(3, { meanlog: 1, sdlog: 0.5 }), ...rlogis(3, { location: 2, scale: 0.5 })];",
+  "values": null
+ },
+ "rcauchy-rweibull": {
+  "code": "setSeed(4);\n[...rcauchy(3, { scale: 2 }), ...rweibull(3, 1.5, { scale: 2 })];",
+  "values": null
+ },
+ "rpois": {
+  "code": "setSeed(5);\n[...rpois(5, 3), ...rpois(3, 1000)];",
+  "values": null
+ },
+ "rbinom": {
+  "code": "setSeed(6);\n[...rbinom(5, 10, 0.3), ...rbinom(3, 1000, 0.5)];",
+  "values": null
+ },
+ "rgeom-rnbinom": {
+  "code": "setSeed(9);\n[...rgeom(3, 0.2), ...rnbinom(3, 3, { prob: 0.4 }), ...rnbinom(3, 2, { mu: 10 })];",
+  "values": null
+ },
+ "rhyper": {
+  "code": "setSeed(11);\n[...rhyper(4, 10, 7, 8), ...rhyper(2, 1000, 2000, 500)];",
+  "values": null
+ },
+ "rsignrank-rwilcox": {
+  "code": "setSeed(13);\n[...rsignrank(4, 10), ...rwilcox(4, 5, 6)];",
+  "values": null
+ },
+ "rmultinom": {
+  "code": "setSeed(14);\nrmultinom(3, 20, [0.2, 0.3, 0.5]).flat();",
+  "values": null
+ },
+ "r2dtable": {
+  "code": "setSeed(1);\nr2dtable(2, [10, 15, 5], [12, 8, 10]).flat(2);",
+  "values": null
+ },
+ "sample-array": {
+  "code": "setSeed(1);\nsample([10, 20, 30, 40, 50]);",
+  "values": null
+ },
+ "sample-prob": {
+  "code": "setSeed(3);\nsample([1.5, 2.5, 3.5], { size: 8, replace: true, prob: [0.2, 0.5, 0.3] });",
+  "values": null
+ },
+ "sampleint": {
+  "code": "setSeed(42);\nsampleInt(10).map((v) => v + 1);",
+  "values": null
+ },
+ "sampleint-large": {
+  "code": "setSeed(2026);\nsampleInt(1e6, { size: 4 });",
+  "values": null
+ },
+ "random-seed": {
+  "code": "setSeed(42);\nArray.from(getRandomSeed().slice(0, 4));",
+  "values": null
+ },
+ "restore-seed": {
+  "code": "setSeed(7);\nconst s = getRandomSeed();\nconst a = runif(2);\nsetRandomSeed(s);",
+  "values": "[...a, ...runif(2)]"
+ },
+ "rngkind-lecuyer": {
+  "code": "RNGkind({ kind: \"L'Ecuyer-CMRG\" });\nsetSeed(42);\nconst u = runif(4);\nRNGkind({ kind: \"default\" });",
+  "values": "u"
+ },
+ "rngkind-rounding": {
+  "code": "RNGkind({ sampleKind: \"Rounding\" });\nsetSeed(1);\nconst s = sampleInt(10, { size: 5 }).map((v) => v + 1);\nRNGkind({ sampleKind: \"default\" });",
+  "values": "s"
+ },
+ "rng-streams": {
+  "code": "RNGkind({ kind: \"L'Ecuyer-CMRG\" });\nsetSeed(123);\nconst s = nextRNGStream(getRandomSeed());\nconst t = nextRNGSubStream(s);\nsetRandomSeed(t);\nconst u = runif(2);\nRNGkind({ kind: \"default\" });",
+  "values": "[...Array.from(s.slice(1)), ...Array.from(t.slice(1)), ...u]"
+ },
+ "format-print": {
+  "code": "const t = tTest([5.1, 4.9, 6.2, 5.8, 6.0, 5.5, 5.3, 6.1], [4.1, 4.5, 5.0, 4.8, 5.2, 4.4, 4.9, 5.6]);\nprint(t, { locale: localeJa() });",
+  "values": "[t.statistic, t.pValue]"
+ },
+ "format-locales": {
+  "code": "const t = tTest([5.1, 4.9, 6.2, 5.8, 6.0, 5.5, 5.3, 6.1], [4.1, 4.5, 5.0, 4.8, 5.2, 4.4, 4.9, 5.6]);\nfor (const locale of [localeZh, localeKo, localeEs, localeDe, localeFr, localePt]) print(t, { locale: locale() });",
+  "values": "Array(6).fill(t.statistic)"
+ },
+ "ttest-one": {
+  "code": "const r = tTest([5.1, 4.9, 6.2, 5.8, 6.0, 5.5, 5.3, 6.1], { mu: 5 });\nr;",
+  "values": "[r.statistic, r.parameter, r.pValue, ...r.confInt, r.estimate]"
+ },
+ "ttest-welch": {
+  "code": "const r = tTest([5.1, 4.9, 6.2, 5.8, 6.0, 5.5, 5.3, 6.1], [4.8, 5.2, 4.3, 4.6, 5.4, 4.95, 4.7, 5.05]);\nr;",
+  "values": "[r.statistic, r.parameter, r.pValue, ...r.confInt]"
+ },
+ "ttest-equal-var": {
+  "code": "const r = tTest([5.1, 4.9, 6.2, 5.8, 6.0, 5.5, 5.3, 6.1], [4.8, 5.2, 4.3, 4.6, 5.4, 4.95, 4.7, 5.05], { varEqual: true, alternative: \"greater\" });\nr;",
+  "values": "[r.statistic, r.parameter, r.pValue, ...r.confInt]"
+ },
+ "ttest-paired": {
+  "code": "const r = tTest([12.1, 14.3, 11.8, 13.9, 12.7, 15.2], [13.0, 14.9, 12.5, 14.8, 12.9, 16.1], { paired: true, confLevel: 0.99 });\nr;",
+  "values": "[r.statistic, r.parameter, r.pValue, ...r.confInt]"
+ },
+ "chisq-gof": {
+  "code": "const r = chisqTest([43, 52, 61, 44], { p: [0.2, 0.3, 0.3, 0.2] });\nr;",
+  "values": "[r.statistic, r.parameter, r.pValue]"
+ },
+ "chisq-2x2-yates": {
+  "code": "const r = chisqTest([[12, 5], [7, 15]]);\nr;",
+  "values": "[r.statistic, r.parameter, r.pValue]"
+ },
+ "chisq-2x2-nocorrect": {
+  "code": "const r = chisqTest([[12, 5], [7, 15]], { correct: false });\nr;",
+  "values": "[r.statistic, r.parameter, r.pValue]"
+ },
+ "chisq-rxc": {
+  "code": "const r = chisqTest([[20, 15, 25], [30, 18, 12], [10, 22, 28]]);\nr;",
+  "values": "[r.statistic, r.parameter, r.pValue, ...r.expected.flat()]"
+ },
+ "chisq-sim": {
+  "code": "setSeed(1);\nconst r = chisqTest([[20, 15, 25], [30, 18, 12], [10, 22, 28]], { simulatePValue: true });\nr;",
+  "values": "[r.statistic, r.pValue]"
+ },
+ "chisq-factors": {
+  "code": "const r = chisqTest([\"m\", \"f\", \"f\", \"m\", \"f\", \"m\", \"m\", \"f\", \"f\", \"f\", \"m\", \"m\", \"f\", \"m\", \"f\", \"f\", \"m\", \"f\", \"m\", \"f\"], [\"yes\", \"no\", \"yes\", \"maybe\", \"yes\", \"no\", \"no\", \"yes\", \"maybe\", \"yes\", \"no\", \"maybe\", \"yes\", \"no\", \"yes\", \"maybe\", \"no\", \"yes\", \"no\", \"yes\"]);\nr;",
+  "values": "[r.statistic, r.parameter, r.pValue]"
+ },
+ "fisher-tea": {
+  "code": "const r = fisherTest([[3, 1], [1, 3]]);\nr;",
+  "values": "[r.pValue, ...r.confInt, r.estimate]"
+ },
+ "fisher-greater": {
+  "code": "const r = fisherTest([[10, 3], [4, 9]], { alternative: \"greater\", confLevel: 0.9 });\nr;",
+  "values": "[r.pValue, ...r.confInt, r.estimate]"
+ },
+ "fisher-rxc": {
+  "code": "const r = fisherTest([[3, 1, 4], [2, 6, 1], [5, 0, 2]]);\nr;",
+  "values": "r.pValue"
+ },
+ "fisher-sim": {
+  "code": "setSeed(2);\nconst r = fisherTest([[3, 1, 4], [2, 6, 1], [5, 0, 2]], { simulatePValue: true, B: 10000 });\nr;",
+  "values": "r.pValue"
+ },
+ "fisher-midp": {
+  "code": "const r = fisherTest([[8, 2], [1, 5]], { midp: true });\nr;",
+  "values": "r.pValue"
+ },
+ "boschloo": {
+  "code": "const r = boschlooTest([[7, 3], [2, 8]]);\nr;",
+  "values": "r.pValue"
+ },
+ "binom-ci": {
+  "code": "[\"wilson\", \"clopper-pearson\", \"jeffreys\"].flatMap(method => binomCI(15, 100, { method }).confInt);",
+  "values": null
+ },
+ "binom-diff-ci": {
+  "code": "[\"score\", \"wald\"].flatMap(method => (r => [r.estimate, ...r.confInt])(binomDiffCI(56, 70, 48, 80, { method })));",
+  "values": null
+ },
+ "binom-ratio-ci": {
+  "code": "const r = binomRatioCI(56, 70, 48, 80);\nr;",
+  "values": "[r.estimate, ...r.confInt]"
+ },
+ "odds-ratio-wald": {
+  "code": "const r = oddsRatio([[56, 14], [48, 32]], { method: \"wald\" });\nr;",
+  "values": "[r.estimate, ...r.confInt, r.pValue.midp, r.pValue.fisher, r.pValue.chiSquare]"
+ },
+ "g-test": {
+  "code": "const r = gTest([[12, 5, 9], [7, 11, 4]], { correct: \"williams\" });\nr;",
+  "values": "[r.statistic, r.parameter, r.pValue]"
+ },
+ "chisq-n1": {
+  "code": "const r = chisqTest([[8, 2], [1, 5]], { nMinus1: true });\nr;",
+  "values": "[r.statistic, r.pValue]"
+ },
+ "stuart-maxwell": {
+  "code": "const r = stuartMaxwellTest([[20, 10, 5], [3, 30, 15], [0, 5, 40]]);\nr;",
+  "values": "[r.statistic, r.parameter, r.pValue]"
+ },
+ "gk-gamma": {
+  "code": "const r = goodmanKruskalGamma([[20, 10, 5], [3, 30, 15], [0, 5, 40]]);\nr;",
+  "values": "[r.estimate, ...r.confInt]"
+ },
+ "lbl-test": {
+  "code": "const r = lblTest([[10, 5, 2], [3, 8, 6], [1, 4, 9]]);\nr;",
+  "values": "[r.statistic, r.pValue]"
+ },
+ "tost": {
+  "code": "const r = tost([5.1, 4.9, 6.2, 5.8, 6.0, 5.5, 5.3, 6.1], [5.4, 5.0, 5.9, 6.3, 5.6, 5.2, 6.4], { epsilon: 1 });\nr;",
+  "values": "[r.pValue, ...r.confInt]"
+ },
+ "wilcox-signed": {
+  "code": "const r = wilcoxTest([5.1, 4.9, 6.2, 5.8, 6.0, 5.5, 5.3, 6.1], { mu: 5.05, confInt: true });\nr;",
+  "values": "[r.statistic, r.pValue, ...r.confInt, r.estimate]"
+ },
+ "wilcox-ranksum": {
+  "code": "const r = wilcoxTest([5.1, 4.9, 6.2, 5.8, 6.0, 5.5, 5.3, 6.1], [4.8, 5.2, 4.3, 4.6, 5.4, 4.95, 4.7, 5.05], { confInt: true });\nr;",
+  "values": "[r.statistic, r.pValue, ...r.confInt, r.estimate]"
+ },
+ "wilcox-approx": {
+  "code": "const r = wilcoxTest([5.1, 4.9, 6.2, 5.8, 6.0, 5.5, 5.3, 6.1], [4.8, 5.2, 4.3, 4.6, 5.4, 4.95, 4.7, 5.05], { exact: false, correct: false, alternative: \"greater\" });\nr;",
+  "values": "[r.statistic, r.pValue]"
+ },
+ "wilcox-paired-ties": {
+  "code": "const r = wilcoxTest([12, 15, 11, 14, 13, 15, 12, 16, 14, 13], [14, 15, 13, 17, 13, 18, 14, 17, 16, 15], { paired: true, confInt: true });\nr;",
+  "values": "[r.statistic, r.pValue, ...r.confInt, r.estimate]"
+ },
+ "cor-methods": {
+  "code": "[cor([5.1, 4.9, 6.2, 5.8, 6.0, 5.5, 5.3, 6.1], [4.8, 5.2, 4.3, 4.6, 5.4, 4.95, 4.7, 5.05]), cor([5.1, 4.9, 6.2, 5.8, 6.0, 5.5, 5.3, 6.1], [4.8, 5.2, 4.3, 4.6, 5.4, 4.95, 4.7, 5.05], { method: \"kendall\" }), cor([5.1, 4.9, 6.2, 5.8, 6.0, 5.5, 5.3, 6.1], [4.8, 5.2, 4.3, 4.6, 5.4, 4.95, 4.7, 5.05], { method: \"spearman\" })];",
+  "values": null
+ },
+ "cortest-pearson": {
+  "code": "const r = corTest([1.2, 2.3, 2.9, 4.1, 5.2, 5.8, 7.1, 8.3], [2.0, 2.9, 3.1, 4.8, 4.9, 6.3, 6.8, 8.9]);\nr;",
+  "values": "[r.statistic, r.parameter, r.pValue, ...r.confInt, r.estimate]"
+ },
+ "cortest-kendall": {
+  "code": "const r = corTest([1.2, 2.3, 2.9, 4.1, 5.2, 5.8, 7.1, 8.3], [2.0, 3.1, 2.9, 4.8, 4.9, 6.3, 8.9, 6.8], { method: \"kendall\", alternative: \"greater\" });\nr;",
+  "values": "[r.statistic, r.pValue, r.estimate]"
+ },
+ "cortest-spearman": {
+  "code": "const r = corTest([5.1, 4.9, 6.2, 5.8, 6.0, 5.5, 5.3, 6.1], [4.8, 5.2, 4.3, 4.6, 5.4, 4.95, 4.7, 5.05], { method: \"spearman\" });\nr;",
+  "values": "[r.statistic, r.pValue, r.estimate]"
+ },
+ "padjust-holm-bonferroni": {
+  "code": "[...pAdjust([0.001, 0.008, 0.039, 0.041, 0.042, 0.06, 0.074, 0.205], \"holm\"), ...pAdjust([0.001, 0.008, 0.039, 0.041, 0.042, 0.06, 0.074, 0.205], \"bonferroni\")];",
+  "values": null
+ },
+ "padjust-hochberg-hommel": {
+  "code": "[...pAdjust([0.001, 0.008, 0.039, 0.041, 0.042, 0.06, 0.074, 0.205], \"hochberg\"), ...pAdjust([0.001, 0.008, 0.039, 0.041, 0.042, 0.06, 0.074, 0.205], \"hommel\")];",
+  "values": null
+ },
+ "padjust-bh-by": {
+  "code": "[...pAdjust([0.001, 0.008, 0.039, 0.041, 0.042, 0.06, 0.074, 0.205], \"BH\"), ...pAdjust([0.001, 0.008, 0.039, 0.041, 0.042, 0.06, 0.074, 0.205], \"BY\")];",
+  "values": null
+ },
+ "padjust-n": {
+  "code": "[...pAdjust([0.01, 0.02, 0.03], { method: \"fdr\", n: 10 }), ...pAdjust([0.01, 0.02, 0.03], { method: \"none\" })];",
+  "values": null
+ },
+ "crossprod": {
+  "code": "[...crossprod([[1, 2], [3, 4], [5, 6]]).flat(), ...tcrossprod([[1, 2], [3, 4]]).flat()];",
+  "values": null
+ },
+ "solve-inverse": {
+  "code": "solve([[2, -1, 0], [1, 3, 1], [0, 1, 4]]).flat();",
+  "values": null
+ },
+ "solve-system": {
+  "code": "solve([[2, -1, 0], [1, 3, 1], [0, 1, 4]], [1, 2, 3]);",
+  "values": null
+ },
+ "det": {
+  "code": "const d = determinant([[0, 1, 2], [3, 4, 5], [6, 7, 9]]);\nd;",
+  "values": "[det([[2, -1, 0], [1, 3, 1], [0, 1, 4]]), d.modulus, d.sign]"
+ },
+ "determinant-linear": {
+  "code": "const d = determinant([[0, 1, 2], [3, 4, 5], [6, 7, 9]], { logarithm: false });\nd;",
+  "values": "[d.modulus, d.sign]"
+ },
+ "rcond": {
+  "code": "[rcond([[2, -1, 0], [1, 3, 1], [0, 1, 4]]), rcond([[2, -1, 0], [1, 3, 1], [0, 1, 4]], { norm: \"I\" })];",
+  "values": null
+ },
+ "norm-types": {
+  "code": "[\"O\", \"I\", \"F\", \"M\", \"2\"].map((type) => norm([[2, -1, 0], [1, 3, 1], [0, 1, 4]], { type }));",
+  "values": null
+ },
+ "kappa-hilbert": {
+  "code": "const h = Array.from({ length: 4 }, (_, i) => Array.from({ length: 4 }, (_, j) => 1 / (i + j + 1)));\nh;",
+  "values": "[kappa(h), kappa(h, { exact: true })]"
+ },
+ "chol": {
+  "code": "const r = chol([[4, 2, 0.6], [2, 5, 1.5], [0.6, 1.5, 3]]);\nr;",
+  "values": "[...r.flat(), ...chol2inv(r).flat()]"
+ },
+ "chol-pivot": {
+  "code": "const c = chol([[1, 2, 3], [2, 8, 4], [3, 4, 14]], { pivot: true });\nc;",
+  "values": "[...c.r.flat(), ...c.pivot.map((v) => v + 1), c.rank]"
+ },
+ "backsolve": {
+  "code": "[...backsolve([[2, 1, -1], [0, 3, 2], [0, 0, 4]], [1, 2, 8]), ...backsolve([[2, 1, -1], [0, 3, 2], [0, 0, 4]], [1, 2, 8], { transpose: true }), ...forwardsolve([[2, 0, 0], [1, 3, 0], [-1, 2, 4]], [1, 2, 8])];",
+  "values": null
+ },
+ "qr-rank": {
+  "code": "const q = qr([[1, 2, 1, 1], [1, 4, 2, 0], [1, 6, 3, 0], [1, 8, 4, 1]]);\nq;",
+  "values": "[q.rank, ...q.pivot.map((v) => v + 1)]"
+ },
+ "qr-x": {
+  "code": "qrX(qr([[1, 2, 1, 1], [1, 4, 2, 0], [1, 6, 3, 0], [1, 8, 4, 1]])).flat();",
+  "values": null
+ },
+ "qr-q-r": {
+  "code": "const q = qr([[1, 1], [1, 2], [1, 4], [1, 7], [1, 11]]);\nq;",
+  "values": "[...qrQ(q).flat(), ...qrR(q).flat()]"
+ },
+ "qr-regression": {
+  "code": "const q = qr([[1, 1], [1, 2], [1, 3], [1, 4], [1, 5]]);\nq;",
+  "values": "[...qrCoef(q, [2.1, 3.9, 6.2, 7.8, 10.1]), ...qrFitted(q, [2.1, 3.9, 6.2, 7.8, 10.1]), ...qrResid(q, [2.1, 3.9, 6.2, 7.8, 10.1])]"
+ },
+ "qr-qy": {
+  "code": "const q = qr([[1, 1], [1, 2], [1, 3], [1, 4], [1, 5]]);\nq;",
+  "values": "[...qrQty(q, [2.1, 3.9, 6.2, 7.8, 10.1]), ...qrQy(q, [1, 0, 0, 0, 0])]"
+ },
+ "qr-solve": {
+  "code": "qrSolve([[1, 1], [1, 2], [1, 3], [1, 4], [1, 5]], [2.1, 3.9, 6.2, 7.8, 10.1]);",
+  "values": null
+ },
+ "svd": {
+  "code": "[...svd([[1, 1], [1, 2], [1, 3], [1, 4], [1, 5]]).d, ...svd([[2, -1, 0], [1, 3, 1], [0, 1, 4]]).d];",
+  "values": null
+ },
+ "eigen-symmetric": {
+  "code": "const e = eigen([[4, 2, 0.6], [2, 5, 1.5], [0.6, 1.5, 3]]);\ne;",
+  "values": "[...e.values, ...e.vectors.flat().map(Math.abs)]"
+ },
+ "eigen-complex": {
+  "code": "const e = eigen([[1, -2, 0], [3, 1, 0], [0, 0, 0.5]], { onlyValues: true });\ne;",
+  "values": "[...e.values, ...e.valuesIm]"
+ },
+ "ginv": {
+  "code": "ginv([[1, 2], [2, 4], [3, 6]]).flat();",
+  "values": null
+ },
+ "choose": {
+  "code": "[choose(5, 2), choose(50, 25), choose(-2.5, 3), lchoose(1000, 500)];",
+  "values": null
+ },
+ "factorial": {
+  "code": "[factorial(10), factorial(4.5), lfactorial(100)];",
+  "values": null
+ },
+ "polygamma": {
+  "code": "[digamma(0.5), digamma(-1.5), trigamma(2), psigamma(3, 2)];",
+  "values": null
+ },
+ "bessel": {
+  "code": "[besselJ(2.5, 0), besselY(2.5, 1), besselI(1.5, 2), besselK(1.5, 0.5), besselI(30, 1, { exponScaled: true })];",
+  "values": null
+ },
+ "erf": {
+  "code": "[erf(0.5), erfc(3), erfinv(0.5), erfcinv(1e-10)];",
+  "values": null
+ },
+ "gammainc-perm": {
+  "code": "[gammainc(2, 3).lower, gammainc(2, 3).upper, gammainc(50, 10).logUpper, perm(10, 3), perm(5.5, 2)];",
+  "values": null
+ },
+ "log1p-type": {
+  "code": "[log1pmx(1e-5), lgamma1p(1e-10), log1mexp(1e-10), log1mexp(40), log1pexp(-40), log1pexp(800)];",
+  "values": null
+ },
+ "dmultinom": {
+  "code": "[dmultinom([3, 5, 2], [0.2, 0.5, 0.3]), dmultinom([3, 5, 2], [0.2, 0.5, 0.3], { log: true })];",
+  "values": null
+ },
+ "invgamma-dist": {
+  "code": "[dinvgamma(0.5, 3, { beta: 2 }), pinvgamma(1, 3, { beta: 2 }), qinvgamma(0.9, 3, { beta: 2 })];",
+  "values": null
+ },
+ "kumar-dist": {
+  "code": "[dkumar(0.3, 2, 3), pkumar(0.5, 2, 3), qkumar(0.25, 2, 3)];",
+  "values": null
+ },
+ "pareto-dist": {
+  "code": "[dpareto(2, { a: 3, b: 1 }), ppareto(1.5, { a: 3, b: 1 }), qpareto(0.99, { a: 3, b: 1 })];",
+  "values": null
+ },
+ "triang-dist": {
+  "code": "[dtriang(0.5, { a: 0, b: 2, c: 1 }), ptriang(1.5, { a: 0, b: 2, c: 1 }), qtriang(0.3, { a: 0, b: 2, c: 1 })];",
+  "values": null
+ },
+ "laplace-dist": {
+  "code": "[dlaplace(1, { mu: 0, sigma: 2 }), plaplace(-1, { mu: 0, sigma: 2 }), qlaplace(0.975, { mu: 0, sigma: 2 })];",
+  "values": null
+ },
+ "arcsine-dist": {
+  "code": "[darcsine(0.3, { a: 0, b: 2 }), parcsine(0.5, { a: 0, b: 2 }), qarcsine(0.9, { a: 0, b: 2 })];",
+  "values": null
+ },
+ "distsummary-gamma": {
+  "code": "const s = distSummary(\"gamma\", { shape: 2.5, rate: 2 });\ns;",
+  "values": "[s.mean, s.variance, s.sd, s.median, s.mode, s.skewness, s.kurtosis]"
+ },
+ "distsummary-weibull-binom": {
+  "code": "[...(s => [s.mean, s.variance, s.median, s.mode, s.skewness, s.kurtosis])(distSummary(\"weibull\", { shape: 2, scale: 3 })), ...(s => [s.mean, s.variance, s.median, s.mode, s.kurtosis])(distSummary(\"binom\", { size: 9, prob: 0.5 }))];",
+  "values": null
+ },
+ "rextradist": {
+  "code": "setSeed(1);\n[...rinvgamma(3, 3, { beta: 2 }), ...rkumar(3, 2, 3), ...rpareto(3, { a: 2, b: 1.5 })];",
+  "values": null
+ },
+ "rtriang-rlaplace": {
+  "code": "setSeed(42);\n[...rtriang(3, { a: 0, b: 3, c: 1 }), ...rlaplace(3, { mu: 1, sigma: 2 })];",
+  "values": null
+ },
+ "rarcsine": {
+  "code": "setSeed(7);\nrarcsine(4, { a: -1, b: 3 });",
+  "values": null
+ },
+ "summaries": {
+  "code": "[sum([0.1, 0.2, 0.3]), prod([1.5, 2, 4]), mean([1, 2, 3, 100], { trim: 0.25 }), weightedMean([1, 2, 3], [3, 1, 1]), variance([2, 4, 4, 5]), sd([2, 4, 4, 5]), median([5, 3, 1, 4])];",
+  "values": null
+ },
+ "cumulative": {
+  "code": "[...range([3, 1, 2]), ...cumsum([1, 2, 3]), ...cumprod([1, 2, 3]), ...cummax([1, 3, 2]), ...cummin([3, 1, 2]), ...diff([1, 4, 9, 16], { differences: 2 })];",
+  "values": null
+ },
+ "quantile-types": {
+  "code": "const x = [2.5, 3.1, 4.7, 1.8, 5.2, 3.3, 2.9, 4.1, 3.3, 6.8];\nx;",
+  "values": "[...quantile(x, [0.1, 0.5, 0.9]), ...quantile(x, [0.1, 0.5, 0.9], { type: 6 }), IQR(x), ...fivenum(x), mad(x)]"
+ },
+ "rank-table": {
+  "code": "[...rank([3, 1, 4, 1, 5]), ...rank([3, 1, 4, 1, 5], { tiesMethod: \"min\" }), ...tabulate([1, 2, 2, 5]), ...table([3, 1, 3, 2]).counts];",
+  "values": null
+ },
+ "unique-cut": {
+  "code": "[...unique([3, 1, 3, 2]), ...cut([0.5, 2.5, 4], [0, 1, 3, 5]), ...findInterval([0.5, 2.5, 4], [0, 1, 3, 5])];",
+  "values": null
+ },
+ "hist-ecdf": {
+  "code": "[...pretty([0.3, 7.9]), ...hist([2.5, 3.1, 4.7, 1.8, 5.2, 3.3, 2.9, 4.1, 3.3, 6.8]).counts, ecdf([1, 2, 2, 3])(2)];",
+  "values": null
+ },
+ "cov-cor-matrix": {
+  "code": "[...cov([[1, 2], [2, 3.5], [3, 3], [4, 5.5]]).flat(), ...cor([[1, 2], [2, 3.5], [3, 3], [4, 5.5]], { method: \"spearman\" }).flat(), cor([1, 2, 3, 4, 5], [2, 1, 4, 3, 5], { method: \"kendall\" })];",
+  "values": null
+ },
+ "scale": {
+  "code": "scale([[1, 2], [3, 5], [5, 11]]).scaled.flat();",
+  "values": null
+ },
+ "moments": {
+  "code": "[...(x => [skewness(x), kurtosis(x), skewness(x, { type: 2 }), geometricMean(x), cv(x), meanAD(x)])([2.5, 3.1, 4.7, 1.8, 5.2, 3.3, 2.9, 4.1, 3.3, 6.8]), ...modes([1, 2, 2, 3, 3]).value];",
+  "values": null
+ },
+ "binom-test": {
+  "code": "const r = binomTest(682, 925, { p: 0.75 });\nr;",
+  "values": "[r.statistic, r.parameter, r.pValue, ...r.confInt, r.estimate]"
+ },
+ "poisson-test": {
+  "code": "const r = poissonTest(137, { T: 24.19893 });\nr;",
+  "values": "[r.statistic, r.parameter, r.pValue, ...r.confInt, r.estimate]"
+ },
+ "prop-test": {
+  "code": "const r = propTest([83, 90, 129, 70], [86, 93, 136, 82]);\nr;",
+  "values": "[r.statistic, r.parameter, r.pValue, ...r.estimate]"
+ },
+ "mcnemar-test": {
+  "code": "const r = mcnemarTest([[794, 86], [150, 570]]);\nr;",
+  "values": "[r.statistic, r.parameter, r.pValue]"
+ },
+ "var-bartlett": {
+  "code": "[...(r => [r.statistic, r.pValue, ...r.confInt, r.estimate])(varTest([0.61, 0.29, 0.06, 0.59, -1.73, -0.74, 0.51, -0.56, 0.39, 1.64, 0.05, -0.06, 0.64, -0.82, 0.37, 1.77, 1.09, -1.28, 2.36, 1.31, 1.05, -0.32, -0.4, 1.06, -2.47], [2.2, 1.66, 1.38, 0.2, 0.36, 0, 0.96, 1.56, 0.44, 1.5, -0.3, 0.66, 2.31, 3.29, -0.27, -0.37, 0.38, 0.7, 0.52, -0.71])), ...(r => [r.statistic, r.pValue])(bartlettTest([[2.9, 3.0, 2.5, 2.6, 3.2], [3.8, 2.7, 4.0, 2.4], [2.8, 3.4, 3.7, 2.2, 2.0]]))];",
+  "values": null
+ },
+ "kruskal-fligner-oneway": {
+  "code": "const g = [[2.9, 3.0, 2.5, 2.6, 3.2], [3.8, 2.7, 4.0, 2.4], [2.8, 3.4, 3.7, 2.2, 2.0]];\ng;",
+  "values": "[kruskalTest(g).statistic, kruskalTest(g).pValue, flignerTest(g).statistic, flignerTest(g).pValue, onewayTest(g).statistic, onewayTest(g).pValue]"
+ },
+ "friedman-quade": {
+  "code": "const m = [[31, 27, 24], [31, 28, 31], [45, 29, 46], [21, 18, 48], [42, 36, 46], [32, 17, 40]];\nm;",
+  "values": "[friedmanTest(m).statistic, friedmanTest(m).pValue, quadeTest(m).statistic, quadeTest(m).pValue]"
+ },
+ "mood-ansari-ks": {
+  "code": "((x, y) => [moodTest(x, y).statistic, moodTest(x, y).pValue, ansariTest(x, y).statistic, ansariTest(x, y).pValue, ksTest(x, y).statistic, ksTest(x, y).pValue])([0.61, 0.29, 0.06, 0.59, -1.73, -0.74, 0.51, -0.56, 0.39, 1.64, 0.05, -0.06, 0.64, -0.82, 0.37, 1.77, 1.09, -1.28, 2.36, 1.31, 1.05, -0.32, -0.4, 1.06, -2.47], [2.2, 1.66, 1.38, 0.2, 0.36, 0, 0.96, 1.56, 0.44, 1.5, -0.3, 0.66, 2.31, 3.29, -0.27, -0.37, 0.38, 0.7, 0.52, -0.71]);",
+  "values": null
+ },
+ "ansari-confint": {
+  "code": "((x, y) => [...ansariTest(x, y, { confInt: true }).confInt, ansariTest(x, y, { confInt: true }).estimate, ...ansariTest(x, y, { confInt: true, exact: false }).confInt, ansariTest(x, y, { confInt: true, exact: false }).estimate])([-1.2, 0.4, 2.1, -0.7, 1.5, 0.9, -2.3], [0.3, -0.5, 0.8, -0.1, 0.6, -0.9, 0.2, 1.1]);",
+  "values": null
+ },
+ "brunner-munzel": {
+  "code": "const r = brunnerMunzelTest([1, 2, 1, 1, 1, 1, 1, 1, 1, 1, 2, 4, 1, 1], [3, 3, 4, 3, 1, 2, 3, 1, 1, 5, 4]);\nr;",
+  "values": "[r.statistic, r.parameter, r.pValue, ...r.confInt, r.estimate]"
+ },
+ "shapiro-ztest": {
+  "code": "[...(r => [r.statistic, r.pValue])(shapiroTest([0.61, 0.29, 0.06, 0.59, -1.73, -0.74, 0.51, -0.56, 0.39, 1.64, 0.05, -0.06, 0.64, -0.82, 0.37, 1.77, 1.09, -1.28, 2.36, 1.31, 1.05, -0.32, -0.4, 1.06, -2.47])), ...(r => [r.statistic, r.pValue, ...r.confInt])(zTest([0.61, 0.29, 0.06, 0.59, -1.73, -0.74, 0.51, -0.56, 0.39, 1.64, 0.05, -0.06, 0.64, -0.82, 0.37, 1.77, 1.09, -1.28, 2.36, 1.31, 1.05, -0.32, -0.4, 1.06, -2.47], { mu: 0, sigmaX: 1 }))];",
+  "values": null
+ },
+ "mantelhaen-test": {
+  "code": "const r = mantelhaenTest([[[0, 6], [0, 5]], [[3, 3], [0, 6]], [[6, 0], [2, 4]], [[5, 1], [6, 0]], [[2, 0], [5, 0]]]);\nr;",
+  "values": "[r.statistic, r.parameter, r.pValue, ...r.confInt, r.estimate]"
+ },
+ "pairwise": {
+  "code": "[...pairwiseTTest([2.9, 3.0, 2.5, 2.6, 3.2, 3.8, 2.7, 4.0, 2.4, 2.8, 3.4, 3.7, 2.2, 2.0], [1, 1, 1, 1, 1, 2, 2, 2, 2, 3, 3, 3, 3, 3]).pValue.flat(), ...pairwiseWilcoxTest([2.9, 3.0, 2.5, 2.6, 3.2, 3.8, 2.7, 4.0, 2.4, 2.8, 3.4, 3.7, 2.2, 2.0], [1, 1, 1, 1, 1, 2, 2, 2, 2, 3, 3, 3, 3, 3]).pValue.flat(), ...pairwisePropTest([83, 90, 129, 70], [86, 93, 136, 82]).pValue.flat()];",
+  "values": null
+ },
+ "aov-tukey": {
+  "code": "const g = [[2.9, 3.0, 2.5, 2.6, 3.2], [3.8, 2.7, 4.0, 2.4], [2.8, 3.4, 3.7, 2.2, 2.0]];\ng;",
+  "values": "[...(t => [t[0][0], t[1][0], t[0][1], t[1][1], t[0][2], t[1][2], t[0][3], t[0][4]])(aovSummary(aov(g)).table), ...(r => [...r.diff, ...r.pAdj])(TukeyHSD(g))]"
+ },
+ "lm": {
+  "code": "const f = lm([[1, 3.2], [2, 2.9], [3, 4.1], [4, 3.3], [5, 5.0], [6, 4.4], [7, 6.1], [8, 5.6]], [2.1, 3.0, 4.6, 4.8, 6.9, 7.1, 8.8, 9.0]);\nf;",
+  "values": "[...f.coefficients, ...f.coefTable.stdError, ...f.coefTable.tValue, ...f.coefTable.pValue, f.sigma, f.rSquared, f.adjRSquared, f.fStatistic.value, f.fPValue]"
+ },
+ "confint-predict": {
+  "code": "const f = lm([1, 2, 3, 4, 5, 6, 7, 8], [2.1, 3.0, 4.6, 4.8, 6.9, 7.1, 8.8, 9.0]);\nf;",
+  "values": "[...confint(f).lower, ...confint(f).upper, ...(p => [...p.fit, ...p.lwr, ...p.upr])(predict(f, [2.5, 6.5], { interval: \"prediction\" }))]"
+ },
+ "lm-formula-calls": {
+  "code": "const f = lm(\"log(y) ~ poly(x, 2) + factor(g)\", { y: [3.1, 4.5, 2.2, 6.8, 5.0, 7.7, 3.9, 8.1, 6.2, 9.4, 4.4, 7.0], x: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], g: [\"b\", \"a\", \"c\", \"b\", \"a\", \"c\", \"b\", \"a\", \"c\", \"b\", \"a\", \"c\"], t: [1, 2, 1, 3, 2, 3, 1, 2, 2, 4, 1, 3], cnt: [2, 5, 1, 7, 4, 9, 3, 8, 6, 12, 4, 10] });\nf;",
+  "values": "[...f.coefficients, ...predict(f, { x: [2.5, 13], g: [\"a\", \"c\"] }).fit]"
+ },
+ "glm-formula-ns-offset": {
+  "code": "const f = glm(\"cnt ~ ns(x, df = 2) + offset(log(t))\", { y: [3.1, 4.5, 2.2, 6.8, 5.0, 7.7, 3.9, 8.1, 6.2, 9.4, 4.4, 7.0], x: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], g: [\"b\", \"a\", \"c\", \"b\", \"a\", \"c\", \"b\", \"a\", \"c\", \"b\", \"a\", \"c\"], t: [1, 2, 1, 3, 2, 3, 1, 2, 2, 4, 1, 3], cnt: [2, 5, 1, 7, 4, 9, 3, 8, 6, 12, 4, 10] }, { family: \"poisson\" });\nf;",
+  "values": "[...f.coefficients, ...glmPredict(f, { newdata: { x: [2.5, 13], t: [2, 5] }, type: \"response\" }).fit]"
+ },
+ "glm-logistic": {
+  "code": "const f = glm([0.5, 1, 1.5, 2, 2.5, 3, 3.5, 4, 4.5, 5, 5.5, 6], [0, 0, 0, 1, 0, 1, 0, 1, 1, 1, 1, 1], { family: \"binomial\" });\nf;",
+  "values": "(s => [...f.coefficients, ...s.stdError, ...s.statistic, ...s.pValue, f.deviance, f.aic])(glmSummary(f))"
+ },
+ "glm-poisson-diagnostics": {
+  "code": "((y, t) => (f => [...glmResiduals(f, \"pearson\"), ...glmHatvalues(f), ...glmRstandard(f), ...glmCooksDistance(f), ...(p => [...p.fit, ...p.seFit])(glmPredict(f, { newdata: [10, 12], newoffset: [Math.log(20), Math.log(25)], type: \"response\" }))])(glm([1, 2, 3, 4, 5, 6, 7, 8, 9], y, { family: \"poisson\", offset: t.map(Math.log) })))([2, 3, 6, 7, 8, 9, 10, 12, 15], [10, 12, 15, 14, 16, 15, 18, 17, 20]);",
+  "values": null
+ },
+ "glm-confint": {
+  "code": "const r = glmConfint(glm([0.5, 1, 1.5, 2, 2.5, 3, 3.5, 4, 4.5, 5, 5.5, 6], [0, 0, 0, 1, 0, 1, 0, 1, 1, 1, 1, 1], { family: \"binomial\" }));\nr;",
+  "values": "[...r.lower, ...r.upper]"
+ },
+ "glm-anova": {
+  "code": "glmAnova(glm([1, 2, 3, 4, 5, 6, 7, 8, 9].map((v, i) => [v, [0, 1, 0, 1, 0, 1, 0, 1, 0][i]]), [2, 3, 6, 7, 8, 9, 10, 12, 15], { family: \"poisson\" }), { test: \"Chisq\" }).table.flat();",
+  "values": null
+ },
+ "matrix-arith": {
+  "code": "[...matMul([[1, 2], [3, 4]], [[5, 6], [7, 8]]).flat(), ...add([[1, 2], [3, 4]], 10).flat(), ...subtract([1, 2, 3], [3, 2, 1]), ...multiply([[1, 2], [3, 4]], [[2, 2], [2, 2]]).flat(), ...divide([1, 2, 3], 4)];",
+  "values": null
+ },
+ "matrix-build": {
+  "code": "[...outer([1, 2, 3], [1, 10]).flat(), ...t([[1, 2, 3], [4, 5, 6]]).flat(), ...diag([[1, 2], [3, 4]]), ...diag([1, 2]).flat(), ...kronecker([[1, 2], [3, 4]], [[0, 1], [1, 0]]).flat()];",
+  "values": null
+ },
+ "matrix-bind": {
+  "code": "[...cbind([[1, 2], [3, 4]], [5, 6]).flat(), ...rbind([1, 2], [3, 4]).flat(), ...matrix([1, 2, 3, 4, 5, 6], { nrow: 2 }).flat(), ...seq(0, 1, { by: 0.25 }), ...seq(1, 10, { lengthOut: 4 })];",
+  "values": null
+ },
+ "lu": {
+  "code": "const r = lu([[1, 2, 3], [4, 5, 6], [7, 8, 10]]);\nr;",
+  "values": "[...r.L.flat(), ...r.U.flat(), ...r.P.flat()]"
+ },
+ "prcomp": {
+  "code": "const p = prcomp([[2.5, 2.4], [0.5, 0.7], [2.2, 2.9], [1.9, 2.2], [3.1, 3.0], [2.3, 2.7], [2, 1.6], [1, 1.1], [1.5, 1.6], [1.1, 0.9]]);\np;",
+  "values": "[...p.sdev, ...p.rotation.flat().map(Math.abs)]"
+ },
+ "integrate": {
+  "code": "[integrate((x) => Math.exp(-x * x / 2), -Infinity, Infinity).value, integrate((x) => 1 / Math.sqrt(x), 0, 1).value, integrate((x) => Math.exp(-x) * Math.cos(x), 0, Infinity).value];",
+  "values": null
+ },
+ "optimize-uniroot": {
+  "code": "[optimize((x) => (x - 1 / 3) * (x - 1 / 3), 0, 1).optimum, optimize((x) => x * Math.exp(-x), 0, 5, { maximum: true }).optimum, uniroot((x) => x * x - 2, 0, 2, { tol: 1e-10 }).root, uniroot((x) => Math.cos(x) - x, 0, 0.5, { extendInt: \"yes\" }).root];",
+  "values": null
+ },
+ "approx-spline": {
+  "code": "[...approx([1, 2, 3, 4], [1, 4, 9, 16], { xout: [1.5, 3.2] }).y, ...spline([1, 2, 3, 4], [1, 4, 9, 16], { xout: [1.5, 3.2] }).y, ...splinefun([1, 2, 3, 4], [1, 4, 9, 16], { method: \"natural\" })([1.5, 3.2], 1), ...splinefunH([0, 1, 2], [0, 1, 0], [1, 0, -1])([0.5, 1.5])];",
+  "values": null
+ },
+ "barylag-hermite": {
+  "code": "[...barylag([0, 1, 2, 4], [1, 3, 2, 5], [0.5, 3]), ...hermiteInterp([0, 1, 2], [0, 1, 0], [1, 0, -1], [0.5, 1.5])];",
+  "values": null
+ },
+ "ode": {
+  "code": "ode([1], [0, 0.5, 1, 1.5, 2], (t, y, p) => [-p[0] * y[0]], [0.7], { method: \"rk4\" }).map((r) => r[1]);",
+  "values": null
+ },
+ "derivatives": {
+  "code": "[...grad((x) => x[0] * x[0] * x[1], [1, 2]), ...jacobian((x) => [x[0] * x[1], x[0] + x[1] * x[1]], [1, 2]).flat(), ...hessian((x) => x[0] * x[0] * x[1] + x[1] * x[1] * x[1], [1, 2]).flat()];",
+  "values": null
+ },
+ "lm-formula-anova": {
+  "code": "const d = { y: [4.2, 5.1, 6.3, 5.8, 7.2, 6.9, 5.5, 6.1, 7.8, 8.4, 6.6, 7.0], A: [\"a\", \"a\", \"a\", \"a\", \"b\", \"b\", \"b\", \"b\", \"c\", \"c\", \"c\", \"c\"], x: [1.2, 2.3, 3.1, 0.8, 2.2, 1.9, 3.5, 2.8, 1.1, 2.6, 3.0, 1.7] };\nconst fit = lm(\"y ~ A * x\", d, { contrasts: { A: \"contr.sum\" } });\nfit;",
+  "values": "[...anova(fit).table.flat(), ...Anova(fit, { type: 3 }).table.flat(), ...modelMatrix(\"y ~ A * x\", d).x.flat()]"
+ },
+ "aov-error-strata": {
+  "code": "const d = { id: [1, 1, 1, 2, 2, 2, 3, 3, 3, 4, 4, 4, 5, 5, 5, 6, 6, 6].map(String), B: [\"p\", \"p\", \"p\", \"p\", \"p\", \"p\", \"p\", \"p\", \"p\", \"q\", \"q\", \"q\", \"q\", \"q\", \"q\", \"q\", \"q\", \"q\"], W: [\"w1\", \"w2\", \"w3\", \"w1\", \"w2\", \"w3\", \"w1\", \"w2\", \"w3\", \"w1\", \"w2\", \"w3\", \"w1\", \"w2\", \"w3\", \"w1\", \"w2\", \"w3\"], y: [5.1, 6.3, 7.2, 4.8, 6.9, 6.5, 5.6, 6.0, 8.1, 6.2, 6.8, 9.4, 5.9, 7.7, 8.8, 6.6, 7.1, 10.2] };\nconst s = aovSummary(aov(\"y ~ B * W + Error(id/W)\", d));\ns;",
+  "values": "[...s.strata.flatMap((t) => t.table.flat()), ...aovEz(d, { id: \"id\", dv: \"y\", between: \"B\", within: \"W\" }).anova.table.flat()]"
+ },
+ "lmer": {
+  "code": "const d = { subj: [\"s1\", \"s2\", \"s3\", \"s4\", \"s5\", \"s6\"].flatMap((s) => [s, s, s, s]), day: [0, 1, 2, 3, 0, 1, 2, 3, 0, 1, 2, 3, 0, 1, 2, 3, 0, 1, 2, 3, 0, 1, 2, 3], rt: [251, 262, 280, 293, 230, 251, 265, 282, 270, 275, 290, 318, 242, 263, 270, 296, 260, 284, 309, 330, 238, 245, 262, 268] };\nconst fit = lmer(\"rt ~ day + (day | subj)\", d);\nfit;",
+  "values": "[...fit.fixef, ...fit.coefTable.stdError, ...fit.varCorr[0].sd, fit.varCorr[0].corr[0][1], fit.sigma, fit.REMLcrit]"
+ },
+ "lmer-test": {
+  "code": "const d = { subj: [\"s1\", \"s2\", \"s3\", \"s4\", \"s5\", \"s6\"].flatMap((s) => [s, s, s, s]), day: [0, 1, 2, 3, 0, 1, 2, 3, 0, 1, 2, 3, 0, 1, 2, 3, 0, 1, 2, 3, 0, 1, 2, 3], rt: [251, 262, 280, 293, 230, 251, 265, 282, 270, 275, 290, 318, 242, 263, 270, 296, 260, 284, 309, 330, 238, 245, 262, 268] };\nconst fit = lmer(\"rt ~ day + (day | subj)\", d);\nconst s = lmerSummary(fit);\nconst c = lmerContest(fit, [0, 1], { rhs: 10, joint: false });\nconst a = lmerAnova(fit);\na;",
+  "values": "[...s.df, ...s.tValue, ...s.pValue, ...c.df, ...c.tValue, ...c.pValue, ...c.lower, ...c.upper, ...a.F, ...a.denDF, ...a.pValue]"
+ },
+ "lmer-compare": {
+  "code": "const d = { subj: [\"s1\", \"s2\", \"s3\", \"s4\", \"s5\", \"s6\"].flatMap((s) => [s, s, s, s]), day: [0, 1, 2, 3, 0, 1, 2, 3, 0, 1, 2, 3, 0, 1, 2, 3, 0, 1, 2, 3, 0, 1, 2, 3], rt: [251, 262, 280, 293, 230, 251, 265, 282, 270, 275, 290, 318, 242, 263, 270, 296, 260, 284, 309, 330, 238, 245, 262, 268] };\nconst m1 = lmer(\"rt ~ day + (1 | subj)\", d);\nconst m2 = lmer(\"rt ~ day + (day | subj)\", d);\nconst t = lmerAnova([m1, m2], { names: [\"m1\", \"m2\"] });\nt;",
+  "values": "[...t.AIC, ...t.logLik, t.Chisq[1], t.Df[1], t.pValue[1]]"
+ },
+ "glmer": {
+  "code": "const d = { herd: [\"h1\", \"h2\", \"h3\", \"h4\", \"h5\", \"h6\", \"h7\", \"h8\"].flatMap((h) => [h, h, h]), period: [\"1\", \"2\", \"3\", \"1\", \"2\", \"3\", \"1\", \"2\", \"3\", \"1\", \"2\", \"3\", \"1\", \"2\", \"3\", \"1\", \"2\", \"3\", \"1\", \"2\", \"3\", \"1\", \"2\", \"3\"], inc: [6, 4, 2, 3, 3, 1, 9, 6, 4, 2, 1, 1, 7, 5, 2, 5, 4, 3, 4, 2, 2, 8, 5, 3], notinc: [14, 14, 13, 13, 11, 11, 13, 14, 13, 13, 12, 10, 12, 12, 12, 16, 14, 13, 13, 13, 11, 10, 11, 9] };\nconst fit = glmer(\"cbind(inc, notinc) ~ period + (1 | herd)\", d, { family: \"binomial\" });\nfit;",
+  "values": "[...fit.fixef, fit.logLik, fit.varCorr[0].sd[0]]"
+ },
+ "glmer-summary": {
+  "code": "const d = { herd: [\"h1\", \"h2\", \"h3\", \"h4\", \"h5\", \"h6\", \"h7\", \"h8\"].flatMap((h) => [h, h, h]), period: [\"1\", \"2\", \"3\", \"1\", \"2\", \"3\", \"1\", \"2\", \"3\", \"1\", \"2\", \"3\", \"1\", \"2\", \"3\", \"1\", \"2\", \"3\", \"1\", \"2\", \"3\", \"1\", \"2\", \"3\"], inc: [6, 4, 2, 3, 3, 1, 9, 6, 4, 2, 1, 1, 7, 5, 2, 5, 4, 3, 4, 2, 2, 8, 5, 3], notinc: [14, 14, 13, 13, 11, 11, 13, 14, 13, 13, 12, 10, 12, 12, 12, 16, 14, 13, 13, 13, 11, 10, 11, 9] };\nconst fit = glmer(\"cbind(inc, notinc) ~ period + (1 | herd)\", d, { family: \"binomial\" });\nconst s = glmerSummary(fit);\ns;",
+  "values": "[...s.estimate, ...s.stdError, ...s.statistic]"
+ },
+ "glmer-compare": {
+  "code": "const d = { herd: [\"h1\", \"h2\", \"h3\", \"h4\", \"h5\", \"h6\", \"h7\", \"h8\"].flatMap((h) => [h, h, h]), period: [\"1\", \"2\", \"3\", \"1\", \"2\", \"3\", \"1\", \"2\", \"3\", \"1\", \"2\", \"3\", \"1\", \"2\", \"3\", \"1\", \"2\", \"3\", \"1\", \"2\", \"3\", \"1\", \"2\", \"3\"], inc: [6, 4, 2, 3, 3, 1, 9, 6, 4, 2, 1, 1, 7, 5, 2, 5, 4, 3, 4, 2, 2, 8, 5, 3], notinc: [14, 14, 13, 13, 11, 11, 13, 14, 13, 13, 12, 10, 12, 12, 12, 16, 14, 13, 13, 13, 11, 10, 11, 9] };\nconst m0 = glmer(\"cbind(inc, notinc) ~ 1 + (1 | herd)\", d, { family: \"binomial\" });\nconst fit = glmer(\"cbind(inc, notinc) ~ period + (1 | herd)\", d, { family: \"binomial\" });\nconst t = glmerAnova([m0, fit], { names: [\"m0\", \"m1\"] });\nt;",
+  "values": "[...t.AIC, ...t.logLik, t.Chisq[1], t.Df[1], t.pValue[1]]"
+ },
+ "glmer-predict": {
+  "code": "const d = { herd: [\"h1\", \"h2\", \"h3\", \"h4\", \"h5\", \"h6\", \"h7\", \"h8\"].flatMap((h) => [h, h, h]), period: [\"1\", \"2\", \"3\", \"1\", \"2\", \"3\", \"1\", \"2\", \"3\", \"1\", \"2\", \"3\", \"1\", \"2\", \"3\", \"1\", \"2\", \"3\", \"1\", \"2\", \"3\", \"1\", \"2\", \"3\"], inc: [6, 4, 2, 3, 3, 1, 9, 6, 4, 2, 1, 1, 7, 5, 2, 5, 4, 3, 4, 2, 2, 8, 5, 3], notinc: [14, 14, 13, 13, 11, 11, 13, 14, 13, 13, 12, 10, 12, 12, 12, 16, 14, 13, 13, 13, 11, 10, 11, 9] };\nconst fit = glmer(\"cbind(inc, notinc) ~ period + (1 | herd)\", d, { family: \"binomial\" });\nfit;",
+  "values": "glmerPredict(fit, { newdata: { herd: [\"h1\", \"h4\", \"h8\"], period: [\"1\", \"2\", \"3\"] }, type: \"response\" }).fit"
+ },
+ "lmer-predict": {
+  "code": "const d = { subj: [\"s1\", \"s2\", \"s3\", \"s4\", \"s5\", \"s6\"].flatMap((s) => [s, s, s, s]), day: [0, 1, 2, 3, 0, 1, 2, 3, 0, 1, 2, 3, 0, 1, 2, 3, 0, 1, 2, 3, 0, 1, 2, 3], rt: [251, 262, 280, 293, 230, 251, 265, 282, 270, 275, 290, 318, 242, 263, 270, 296, 260, 284, 309, 330, 238, 245, 262, 268] };\nconst fit = lmer(\"rt ~ day + (day | subj)\", d);\nfit;",
+  "values": "lmerPredict(fit, { newdata: { subj: [\"s1\", \"s3\", \"s6\"], day: [4, 4, 5] } }).fit"
+ },
+ "mauchly": {
+  "code": "const r = mauchlyTest([[5.1, 6.3, 7.2, 7.9], [4.8, 6.9, 6.5, 7.1], [5.6, 6.0, 8.1, 8.8], [6.2, 6.8, 9.4, 9.0], [5.9, 7.7, 8.8, 10.1], [6.6, 7.1, 10.2, 9.5], [5.0, 6.1, 7.0, 8.2]], { X: \"~1\" });\nr;",
+  "values": "[r.statistic, r.pValue]"
+ },
+ "effect-sizes": {
+  "code": "const x = [5.1, 6.3, 7.2, 4.8, 6.9, 6.5, 5.6, 6.0];\nconst y = [6.2, 6.8, 9.4, 5.9, 7.7, 8.8, 6.6, 7.1, 8.0];\nconst d = { y: [...x, ...y], g: [...x.map(() => \"a\"), ...y.map(() => \"b\")] };\nconst tab = anova(lm(\"y ~ g\", d));\nconst es = (t) => t.table.flat();\nes;",
+  "values": "[cohensD(x, y).value, cohensD(x, y).ciLow, cohensD(x, y).ciHigh, hedgesG(x, y).value, ...es(etaSquared(tab)), ...es(omegaSquared(tab)), ...es(epsilonSquared(tab))]"
+ },
+ "power-stats": {
+  "code": "[powerTTest({ n: 20, delta: 1 }).power, powerTTest({ delta: 0.5, power: 0.8 }).n, powerPropTest({ p1: 0.5, p2: 0.75, power: 0.9 }).n, powerAnovaTest({ groups: 4, betweenVar: 1, withinVar: 3, power: 0.8 }).n];",
+  "values": null
+ },
+ "power-pwr": {
+  "code": "[pwrTTest({ d: 0.5, power: 0.8 }).n, pwrT2nTest({ n1: 20, n2: 30, d: 0.6 }).power, pwrNormTest({ d: 0.3, n: 50 }).power];",
+  "values": null
+ },
+ "pwr-proportions": {
+  "code": "[esH(0.65, 0.45), pwr2pTest({ h: esH(0.65, 0.45), n: 60 }).power, pwr2p2nTest({ h: 0.3, n1: 80, n2: 100 }).power, pwrPTest({ h: esH(0.75, 0.5), power: 0.9 }).n];",
+  "values": null
+ },
+ "pwr-chisq": {
+  "code": "[esW1([0.25, 0.25, 0.5], [0.2, 0.3, 0.5]), pwrChisqTest({ w: esW1([0.25, 0.25, 0.5], [0.2, 0.3, 0.5]), df: 2, N: 200 }).power, esW2([[0.1, 0.2], [0.3, 0.4]])];",
+  "values": null
+ },
+ "pwr-anova-f2-r": {
+  "code": "[cohenES(\"anov\", \"medium\").effectSize, pwrAnovaTest({ k: 3, f: cohenES(\"anov\", \"medium\").effectSize, power: 0.8 }).n, pwrF2Test({ u: 3, f2: 0.15, power: 0.8 }).v, pwrRTest({ r: 0.3, power: 0.8 }).n];",
+  "values": null
+ },
+ "steel-dwass-dunn": {
+  "code": "const x = [10.1, 9.8, 11.2, 10.5, 9.9, 10.8, 11.5, 12.1, 11.8, 10.9, 12.6, 11.4, 12.9, 13.4, 12.2, 13.8, 12.7, 14.1];\nconst g = [...Array(6).fill(\"a\"), ...Array(6).fill(\"b\"), ...Array(6).fill(\"c\")];\ng;",
+  "values": "[...dscfAllPairsTest(x, g).statistic.flat(), ...dscfAllPairsTest(x, g).pValue.flat(), ...kwAllPairsDunnTest(x, g).pValue.flat(), ...dunnTest(x, g, { method: \"bonferroni\", altp: true }).PAdjusted]"
+ },
+ "many-one": {
+  "code": "const x = [10.1, 9.8, 11.2, 10.5, 9.9, 10.8, 11.5, 12.1, 11.8, 10.9, 12.6, 11.4, 12.9, 13.4, 12.2, 13.8, 12.7, 14.1];\nconst g = [...Array(6).fill(\"a\"), ...Array(6).fill(\"b\"), ...Array(6).fill(\"c\")];\ng;",
+  "values": "[...dunnettTest(x, g).statistic.flat(), ...dunnettTest(x, g).pValue.flat(), ...kwManyOneDunnTest(x, g).statistic.flat(), ...manyOneUTest(x, g).statistic.flat(), ...manyOneUTest(x, g).pValue.flat(), ...glhtDunnett(x, g).t, ...glhtDunnett(x, g).p]"
+ },
+ "games-howell-tukey": {
+  "code": "const x = [10.1, 9.8, 11.2, 10.5, 9.9, 10.8, 11.5, 12.1, 11.8, 10.9, 12.6, 11.4, 12.9, 13.4, 12.2, 13.8, 12.7, 14.1];\nconst g = [...Array(6).fill(\"a\"), ...Array(6).fill(\"b\"), ...Array(6).fill(\"c\")];\ng;",
+  "values": "[...gamesHowellTest(x, g).statistic.flat(), ...gamesHowellTest(x, g).pValue.flat(), ...tukeyTest(x, g).statistic.flat(), ...tukeyTest(x, g).pValue.flat()]"
+ },
+ "survival": {
+  "code": "const time = [6, 6, 6, 7, 10, 13, 16, 22, 23, 6, 9, 10, 11, 17, 19, 20, 25, 32, 32, 34, 35, 1, 1, 2, 2, 3, 4, 4, 5, 5, 8, 8, 8, 8, 11, 11, 12, 12, 15, 17, 22, 23];\nconst status = [1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1];\nconst g = [...Array(21).fill(\"drug\"), ...Array(21).fill(\"placebo\")];\nconst km = survfit(time, status, { group: g });\nconst cox = coxph(time, status, g.map((v) => [v === \"drug\" ? 1 : 0]));\ncox;",
+  "values": "[survdiff(time, status, g).chisq, survdiff(time, status, g).pvalue, ...km.surv, ...km.median.flat(), ...cox.coefficients, ...cox.se, cox.logtest.statistic, cox.sctest.statistic]"
+ },
+ "more-tests": {
+  "code": "const x = [10.1, 9.8, 11.2, 10.5, 9.9, 10.8, 11.5, 12.1, 11.8, 10.9, 12.6, 11.4, 12.9, 13.4, 12.2, 13.8, 12.7, 14.1];\nconst g = [...Array(6).fill(1), ...Array(6).fill(2), ...Array(6).fill(3)];\nconst q = cochranQTest([[1, 1, 0], [1, 0, 0], [1, 1, 1], [0, 0, 0], [1, 1, 0], [1, 0, 1], [1, 1, 0], [1, 0, 0]]);\nconst pt = propTrendTest([15, 10, 8, 4], [30, 30, 30, 30]);\nconst jt = jonckheereTest(x, g);\njt;",
+  "values": "[...leveneTest(x, g).table.flat(), pt.statistic, pt.pValue, jt.statistic, jt.pValue, q.statistic, q.pValue]"
+ },
+ "normality-nortest": {
+  "code": "const x = [2.1, 3.4, 1.9, 5.6, 4.4, 3.3, 2.8, 6.9, 3.1, 4.0, 2.5, 3.8, 7.7, 3.6, 2.9, 4.8, 3.0, 5.2, 2.2, 3.5];\nx;",
+  "values": "[adTest(x).statistic, adTest(x).pValue, lillieTest(x).statistic, lillieTest(x).pValue, cvmTest(x).statistic, cvmTest(x).pValue, sfTest(x).statistic, sfTest(x).pValue, pearsonTest(x).statistic, pearsonTest(x).pValue]"
+ },
+ "agreement": {
+  "code": "const r = [[1, 1, 2], [2, 2, 2], [3, 2, 3], [1, 1, 1], [2, 3, 2], [3, 3, 3], [2, 2, 1], [1, 2, 1], [3, 3, 2], [2, 2, 2]];\nconst k2 = kappa2(r.map((v) => [v[0], v[1]]), { weight: \"squared\" });\nconst kf = kappamFleiss(r);\nconst ic = icc(r, { model: \"twoway\", type: \"agreement\" });\nconst a = cronbachAlpha(r);\na;",
+  "values": "[k2.value, k2.statistic, kf.value, kf.statistic, ic.value, ic.Fvalue, ic.pValue, ic.lbound, ic.ubound, a.rawAlpha, a.stdAlpha, a.G6, partialR(r, 0, 1)]"
+ },
+ "polychoric": {
+  "code": "const t = [[20, 5, 2], [8, 30, 6], [1, 9, 25]];\nconst ml = polychor(t, { ML: true, stdErr: true });\nml;",
+  "values": "[polychor(t).rho, ml.rho, ml.var[0][0], pbvnorm([-1, -Infinity], [0.5, 1], 0.6), polyserial([1.2, -0.3, 0.8, 2.1, -1.4, 0.2, 1.7, -0.6, 0.9, -0.1, 1.1, -0.9], [2, 1, 2, 3, 1, 2, 3, 1, 2, 1, 3, 1]).rho]"
+ },
+ "factor-analysis": {
+  "code": "const R = [[1, 0.52, 0.48, 0.44, 0.31, 0.30], [0.52, 1, 0.55, 0.40, 0.28, 0.33], [0.48, 0.55, 1, 0.37, 0.35, 0.29], [0.44, 0.40, 0.37, 1, 0.50, 0.47], [0.31, 0.28, 0.35, 0.50, 1, 0.53], [0.30, 0.33, 0.29, 0.47, 0.53, 1]];\nconst fa = factanal(null, 2, { covmat: R, nObs: 200 });\nconst om = omega(null, { covmat: R, nfactors: 2 });\nom;",
+  "values": "[...fa.uniquenesses, fa.STATISTIC, fa.PVAL, om.omegaH, om.omegaTot, om.alpha]"
+ },
+ "schur-expm": {
+  "code": "const A = [[1, 2, 0], [-1, 0.5, 1], [0, 0.3, -1]];\nconst s = schur(A);\ns;",
+  "values": "[...s.valuesRe, ...s.valuesIm, ...expm(A).flat(), ...expm(A, { method: \"Pade\" }).flat()]"
+ },
+ "optim": {
+  "code": "const f = (p) => 100 * (p[1] - p[0] * p[0]) ** 2 + (1 - p[0]) ** 2;\nconst gr = (p) => [-400 * p[0] * (p[1] - p[0] * p[0]) - 2 * (1 - p[0]), 200 * (p[1] - p[0] * p[0])];\nconst nm = optim([-1.2, 1], f);\nconst bf = optim([-1.2, 1], f, { gr, method: \"BFGS\" });\nconst lb = optim([-1.2, 1], f, { gr, method: \"L-BFGS-B\", lower: [-2, -2], upper: [0.5, 2] });\nlb;",
+  "values": "[...nm.par, nm.value, ...nm.counts.slice(0, 1), ...bf.par, ...bf.counts, ...lb.par, lb.value, ...optimHess(bf.par, f, gr).flat()]"
+ },
+ "data-frames": {
+  "code": "const d = fromRows([{ id: 1, arm: \"drug\", age: 34, score: 7.1 }, { id: 2, arm: \"drug\", age: 51, score: 6.4 }, { id: 3, arm: \"drug\", age: 17, score: 8.2 }, { id: 4, arm: \"drug\", age: 45, score: null }, { id: 5, arm: \"placebo\", age: 38, score: 5.2 }, { id: 6, arm: \"placebo\", age: 44, score: 6.0 }, { id: 7, arm: \"placebo\", age: 23, score: 5.6 }, { id: 8, arm: \"placebo\", age: 36, score: 5.1 }]);\nconst a = naOmit(subset(d, (r) => r.age >= 18));\na;",
+  "values": "[...completeCases(d).map(Number), ...a.id, ...a.score, toRows(a).length]"
+ },
+ "group-summaries": {
+  "code": "const d = naOmit(fromRows([{ id: 1, arm: \"drug\", age: 34, score: 7.1 }, { id: 2, arm: \"drug\", age: 51, score: 6.4 }, { id: 3, arm: \"drug\", age: 17, score: 8.2 }, { id: 4, arm: \"drug\", age: 45, score: null }, { id: 5, arm: \"placebo\", age: 38, score: 5.2 }, { id: 6, arm: \"placebo\", age: 44, score: 6.0 }, { id: 7, arm: \"placebo\", age: 23, score: 5.6 }, { id: 8, arm: \"placebo\", age: 36, score: 5.1 }]));\nconst s = split(d.score, d.arm);\ns;",
+  "values": "[...tapply(d.score, d.arm, mean).values, ...s.get(\"placebo\"), ...aggregate(\"score ~ arm\", d, (v) => ({ m: mean(v), s: sd(v) }))[\"score.s\"]]"
+ },
+ "merge-pivot": {
+  "code": "const wide = { subject: [\"p1\", \"p2\", \"p3\"], week0: [21, 25, 18], week4: [18, null, 17], week8: [15, 20, 16] };\nconst long = pivotLonger(wide, { cols: [\"week0\", \"week4\", \"week8\"], namesTo: \"week\", valuesTo: \"score\", valuesDropNa: true });\nconst back = pivotWider(long, { namesFrom: \"week\", valuesFrom: \"score\", valuesFill: -1 });\nconst m = merge({ subject: [\"p3\", \"p1\", \"p4\"], age: [40, 52, 33] }, wide, { by: \"subject\", all: true });\nm;",
+  "values": "[...long.score, ...back.week4, ...[...m.age, ...m.week0].map((v) => v ?? NaN)]"
+ },
+ "formula-tests": {
+  "code": "const d = fromRows([{ id: 1, arm: \"drug\", age: 34, score: 7.1 }, { id: 2, arm: \"drug\", age: 51, score: 6.4 }, { id: 3, arm: \"drug\", age: 17, score: 8.2 }, { id: 4, arm: \"drug\", age: 45, score: null }, { id: 5, arm: \"placebo\", age: 38, score: 5.2 }, { id: 6, arm: \"placebo\", age: 44, score: 6.0 }, { id: 7, arm: \"placebo\", age: 23, score: 5.6 }, { id: 8, arm: \"placebo\", age: 36, score: 5.1 }]);\nconst t = tTest(\"score ~ arm\", d);\nconst b = { y: [21, 18, 15, 25, 22, 20, 18, 17, 16, 30, 26, 22], w: [\"w0\", \"w4\", \"w8\", \"w0\", \"w4\", \"w8\", \"w0\", \"w4\", \"w8\", \"w0\", \"w4\", \"w8\"], s: [\"a\", \"a\", \"a\", \"b\", \"b\", \"b\", \"c\", \"c\", \"c\", \"d\", \"d\", \"d\"] };\nb;",
+  "values": "[t.statistic, t.parameter, t.pValue, ...t.confInt, kruskalTest(\"score ~ arm\", d).pValue, friedmanTest(\"y ~ w | s\", b).statistic, corTest(\"~ age + score\", d).estimate]"
+ },
+ "robust-poisson-rr": {
+  "code": "const smoke = [...Array(15).fill(1), ...Array(15).fill(0)];\nconst age = [62, 55, 70, 48, 66, 59, 73, 51, 68, 57, 64, 60, 71, 53, 58, 61, 50, 67, 45, 63, 56, 69, 49, 65, 54, 72, 52, 59, 47, 60];\nconst y = [1, 0, 1, 0, 1, 1, 1, 0, 1, 0, 0, 1, 1, 0, 1, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 0];\nconst f = glm(smoke.map((s, i) => [s, age[i] - 60]), y, { family: \"poisson\" });\nconst v = vcovHC(f, { type: \"HC0\" });\nconst ct = coeftest(f, { vcov: v });\nconst ci = coefci(f, { vcov: v });\nci;",
+  "values": "[...f.coefficients.map(Math.exp), ...ct.stdError, ...ct.pValue, ...ci.lower.map(Math.exp), ...ci.upper.map(Math.exp), ...v.vcov.flat()]"
+ },
+ "cluster-robust-did": {
+  "code": "const sbp = [152, 148, 155, 140, 137, 143, 160, 157, 163, 147, 143, 150, 150, 153, 147, 141, 143, 138, 151, 154, 149, 148, 150, 145, 158, 161, 156, 151, 149, 154, 147, 144, 150, 145, 146, 144];\nconst clinic = Array.from({ length: 36 }, (_, i) => Math.floor(i / 6) + 1);\nconst d = { sbp, treat: clinic.map((c) => (c <= 3 ? 1 : 0)), post: Array.from({ length: 36 }, (_, i) => Math.floor(i / 3) % 2) };\nconst f = lm(\"sbp ~ treat * post\", d);\nconst v = vcovCL(f, { cluster: clinic });\nconst ct = coeftest(f, { vcov: v });\nconst ci = coefci(f, { vcov: v, parm: \"treat:post\" });\nci;",
+  "values": "[...ct.estimate, ...ct.stdError, ...ct.statistic, ...ct.pValue, ci.lower[0], ci.upper[0], ...coeftest(f, { vcov: (g) => vcovHC(g) }).stdError]"
+ },
+ "coxph-cluster": {
+  "code": "const time = [12, 8, 20, 15, 7, 5, 30, 22, 18, 9, 25, 14, 10, 10, 28, 19, 16, 6, 21, 13, 9, 4, 26, 17];\nconst status = [1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 1, 0, 1, 1, 0, 1, 1, 1, 1, 1];\nconst coated = time.map((_, i) => (i % 2 === 0 ? 1 : 0));\nconst patient = time.map((_, i) => Math.floor(i / 2) + 1);\nconst cox = coxph(time, status, coated.map((v) => [v]), { cluster: patient });\ncox;",
+  "values": "[...cox.coefficients, ...cox.se, ...cox.robustSe, ...cox.z, ...cox.p, ...cox.lower, ...cox.upper]"
+ },
+ "roc-auc": {
+  "code": "const y = [...Array(14).fill(0), ...Array(10).fill(1)];\nconst pct = [0.08, 0.12, 0.3, 0.05, 0.21, 0.15, 0.45, 0.1, 0.62, 0.18, 0.09, 0.27, 0.35, 0.14, 1.8, 0.55, 3.2, 0.95, 0.4, 2.6, 0.75, 5.1, 0.33, 1.2];\nconst crp = [12, 35, 48, 8, 60, 22, 95, 18, 40, 30, 15, 110, 55, 27, 140, 70, 160, 45, 88, 210, 52, 180, 65, 120];\nconst r1 = roc(y, pct);\nconst r2 = roc(y, crp);\nconst t = rocTest(r1, r2);\nconst b = coords(r1, \"best\");\nb;",
+  "values": "[r1.auc, ...ciAuc(r1).confInt, auc(r1, { partialAuc: [1, 0.8], correct: true }).auc, r2.auc, t.statistic, t.pValue, ...t.confInt, ...b.threshold, ...b.sensitivity, ...b.specificity]"
+ },
+ "diagnostic-2x2": {
+  "code": "const r = diagnosticTests([[86, 9], [14, 391]]);\nr;",
+  "values": "[\"sensitivity\", \"specificity\", \"ppv\", \"npv\", \"lrPos\", \"lrNeg\", \"accuracy\", \"diagnosticOR\", \"prevalence\", \"apparentPrevalence\"].flatMap((k) => [r[k].estimate, ...r[k].confInt])"
+ },
+ "method-comparison": {
+  "code": "const lab = [5.4, 6.1, 7.3, 5.9, 8.2, 6.6, 9.1, 5.6, 7.0, 6.3, 10.4, 7.8, 6.0, 8.7, 5.2, 6.9, 7.5, 9.6, 6.4, 5.8];\nconst poc = [5.6, 6.0, 7.6, 6.1, 8.5, 6.7, 9.5, 5.7, 7.2, 6.2, 10.9, 8.0, 6.2, 9.0, 5.3, 7.1, 7.6, 10.0, 6.6, 5.9];\nconst b = blandAltman(poc, lab);\nconst m = mcreg(lab, poc);\nm;",
+  "values": "[b.meanDiff, b.lowerLimit, b.upperLimit, ...b.meanDiffConfInt, ...b.lowerLimitConfInt, ...b.upperLimitConfInt, b.criticalDiff, m.intercept.estimate, ...m.intercept.confInt, m.slope.estimate, ...m.slope.confInt]"
+ },
+ "icc-raters": {
+  "code": "ICC([[9, 2, 5, 8], [6, 1, 3, 2], [8, 4, 6, 8], [7, 1, 2, 6], [10, 5, 6, 9], [6, 2, 4, 7]], { lmer: false }).results.flatMap((r) => [r.ICC, r.F, r.df1, r.df2, r.pValue, r.lower, r.upper]);",
+  "values": null
+ },
+ "equivalence-tost": {
+  "code": "const generic = [38, 42, 35, 47, 40, 44, 36, 41, 39, 45, 43, 37];\nconst brand = [40, 44, 39, 46, 42, 38, 45, 41, 43, 47, 40, 44];\nconst t = tTOST(generic, brand, { eqb: 5 });\nconst s = tsumTOST({ m1: 41.2, sd1: 6.1, n1: 40, m2: 42.0, sd2: 5.8, n2: 38 }, { eqb: 4 });\nconst w = binomDiffEquivalenceTest(68, 85, 66, 82, { margin: 0.1, method: \"wald\" });\nw;",
+  "values": "[t.tTest.t, t.tTest.df, t.tTest.pValue, t.lower.t, t.lower.pValue, t.upper.t, t.upper.pValue, t.raw.estimate, ...t.raw.confInt, t.smd.estimate, s.lower.pValue, s.upper.pValue, ...s.raw.confInt, ...w.confInt, ...w.statistic, ...w.pValues]"
+ },
+ "survfit-extended": {
+  "code": "const time = [1, 2, 2, 3, 4, 4];\nconst status = [1, 1, 0, 1, 0, 1];\nconst group = [\"A\", \"A\", \"A\", \"B\", \"B\", \"B\"];\nconst weights = [2, 1, 1, 2, 1, 1];\nconst f = survfit(time, status, { group, weights, stype: 2, ctype: 2, robust: true, confType: \"logit\", rmean: \"common\" });\nf;",
+  "values": "[...f.surv, ...f.cumhaz, ...f.lower, ...f.upper, ...f.rmean]"
+ },
+ "coxph-counting-zph": {
+  "code": "const time = [2, 4, 3, 5, 4, 6, 5, 7, 6, 8, 7, 9, 8, 10, 9, 11];\nconst start = [0, 2, 0, 3, 0, 4, 0, 5, 0, 6, 0, 7, 0, 8, 0, 9];\nconst status = [0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1];\nconst id = [1, 1, 2, 2, 3, 3, 4, 4, 5, 5, 6, 6, 7, 7, 8, 8];\nconst x = [[0], [0], [1], [1], [0], [0], [1], [1], [0], [0], [1], [1], [0], [0], [1], [1]];\nconst group = x.map(r => r[0] === 0 ? \"A\" : \"B\");\nconst sf = survfit(time, status, { start, id, group, stype: 2, ctype: 2, robust: true, confType: \"logit\", rmean: \"common\" });\nconst fit = coxph(time, status, x, { start, id, robust: true });\nconst z = coxZph(fit);\nz;",
+  "values": "[...sf.surv, ...sf.cumhaz, ...sf.lower, ...sf.upper, ...sf.rmean, ...fit.coefficients, ...fit.robustSe, ...z.chisq, ...z.p]"
+ },
+ "rmst2-contrast": {
+  "code": "const time = [1, 2, 3, 4, 5, 6, 1.5, 2.5, 3.5, 4.5, 7, 8];\nconst status = [1, 0, 1, 1, 0, 1, 1, 1, 0, 1, 1, 0];\nconst arm = [1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0];\nconst r = rmst2(time, status, arm);\nr;",
+  "values": "[r.arm1.rmst.estimate, r.arm0.rmst.estimate, r.arm1.rmtl.estimate, r.arm0.rmtl.estimate, r.difference.estimate, r.ratio.estimate, r.rmtlRatio.estimate]"
+ },
+ "competing-incidence-gray": {
+  "code": "const time = [1, 2, 3, 4, 5, 6, 2, 3, 4, 5, 6, 7];\nconst status = [1, 0, 2, 1, 0, 1, 0, 1, 2, 0, 1, 0];\nconst group = [...Array(6).fill(\"A\"), ...Array(6).fill(\"B\")];\nconst f = cuminc(time, status, { group });\nconst p = timepoints(f, [2, 4]);\np;",
+  "values": "[...f.curves[0].est, f.tests[0].stat, f.tests[0].pValue, ...p.est.flat()]"
+ },
+ "fine-gray-regression": {
+  "code": "const time = [1, 2, 3, 4, 5, 6, 2, 3, 4, 5, 6, 7, 3, 4, 5, 6];\nconst status = [1, 0, 2, 1, 0, 1, 0, 1, 2, 0, 1, 0, 1, 2, 0, 1];\nconst x = [[0], [1], [0], [1], [0], [1], [0], [1], [0], [1], [0], [1], [0], [1], [0], [1]];\nconst f = crr(time, status, x);\nconst p = predictCrr(f, [[0], [1]]);\np;",
+  "values": "[...f.coefficients, f.loglik, ...p.slice(0, 2).flat()]"
+ },
+ "survreg-aft": {
+  "code": "const time = [1, 2, 3, 4, 5, 6, 7, 8];\nconst status = [1, 1, 0, 1, 1, 0, 1, 0];\nconst x = [[0], [0], [0], [1], [1], [1], [0], [1]];\nconst f = survreg(time, status, x, { dist: \"weibull\" });\nconst p = survregPredict(f, { type: \"response\" });\nconst r = survregResiduals(f, { type: \"working\" });\nr;",
+  "values": "[...f.coefficients, ...p, ...r]"
+ },
+ "trial-design-sample-sizes": {
+  "code": "const a = epiSsequb(0.5, 0.45, 0.1, { power: 0.8, r: 1.5, nfractional: true });\nconst b = epiSsequc(20, 21, 10, 5, { power: 0.8, r: 1.5, nfractional: true });\nconst c = epiSsninfb(0.85, 0.65, 0.1, { power: 0.8, r: 1.5, nfractional: true });\nconst d = epiSsninfc(0.22, 0.2, 0.1, 0.05, { power: 0.8, r: 1.5, nfractional: true });\nconst e = epiSssupb(0.5, 0.3, 0.05, { power: 0.8, r: 1.5, sidedTest: 1, nfractional: true });\nconst f = epiSssupc(20, 15, 10, 2, { power: 0.8, r: 1.5, sidedTest: 1, nfractional: true });\nf;",
+  "values": "[a.nTotal, a.nTreat, a.nControl, b.nTotal, b.nTreat, b.nControl, c.nTotal, c.nTreat, c.nControl, d.nTotal, d.nTreat, d.nControl, e.nTotal, e.nTreat, e.nControl, f.nTotal, f.nTreat, f.nControl]"
+ },
+ "mcnemar-exact-power": {
+  "code": "const r = powerPaired2x2(0.5, 0.3, 20);\nr;",
+  "values": "r.power"
+ },
+ "survival-sample-size-and-power": {
+  "code": "const s = ssizeCT(0.8, 1, 0.3707, 0.489, 0.7);\nconst c = powerCT(s.nE, s.nC, 0.3707, 0.489, 0.7);\nconst n = ssizeEpi(0.8, 2, 0.39, 0.505, 0.132 ** 2);\nconst p = powerEpi(139, 2, 0.39, 0.505, 0.132 ** 2);\nconst d = numDEpi(0.8, 2, 0.39, 0.132 ** 2);\nd;",
+  "values": "[s.nE, s.nC, c, n, p, d]"
+ },
+ "coxph-formula-strata": {
+  "code": "const f = coxph(\"Surv(time, status) ~ I(age / 10) + strata(sex)\", { time: [5, 3, 8, 1, 9, 4, 7, 2, 6, 11, 10, 12], status: [2, 2, 1, 2, 1, 2, 2, 2, 1, 2, 1, 2], age: [61, 70, 55, 74, 58, 66, 60, 72, 59, 52, 64, 50], sex: [1, 1, 1, 2, 2, 2, 1, 2, 1, 2, 1, 2] });\nf;",
+  "values": "[...f.coefficients, f.var[0][0], ...f.loglik]"
+ },
+ "survfit-formula": {
+  "code": "const r = survfit(\"Surv(time, status) ~ sex\", { time: [5, 3, 8, 1, 9, 4, 7, 2, 6, 11, 10, 12], status: [2, 2, 1, 2, 1, 2, 2, 2, 1, 2, 1, 2], age: [61, 70, 55, 74, 58, 66, 60, 72, 59, 52, 64, 50], sex: [1, 1, 1, 2, 2, 2, 1, 2, 1, 2, 1, 2] });\nr;",
+  "values": "r.surv"
+ },
+ "simon-two-stage-design": {
+  "code": "const s = ph2simon(0.2, 0.4, 0.05, 0.1, { nmax: 100 });\nconst a = s.out[0];\nconst b = s.out[s.out.length - 1];\nconst m = s.minimax, o = s.optimal;\nm;",
+  "values": "[s.out.length, a.r1, a.n1, a.r, a.n, a.enP0, a.petP0, b.r1, b.n1, b.r, b.n, b.enP0, b.petP0, m.r1, m.n1, m.r, m.n, m.enP0, m.petP0, o.r1, o.n1, o.r, o.n, o.enP0, o.petP0]"
+ },
+ "meta-analysis-effects-model-and-inference": {
+  "code": "const ai = [4, 6, 3, 62, 33, 180], bi = [119, 300, 228, 13536, 5036, 1361], ci = [11, 29, 11, 248, 47, 372], di = [128, 274, 209, 12619, 5761, 1079];\nconst e = escalc(\"RR\", { ai, bi, ci, di });\nconst f = rma(e, { method: \"REML\" });\nconst q = confintRma(f);\nconst p = predictRma(f);\nconst pr = predictRma(f, { predtype: \"riley\" });\nconst g = regtest(f);\nconst h = regtest(e.yi, e.vi, { model: \"lm\" });\nh;",
+  "values": "[...e.yi, ...e.vi, f.beta.rows[0][0], f.tau2, f.QE, f.QEp, q.random.rows[0].estimate, p.pred, p.se, p[\"ci.lb\"], p[\"ci.ub\"], p[\"pi.lb\"], p[\"pi.ub\"], pr[\"pi.lb\"], pr[\"pi.ub\"], g.zval, g.pval, g.est, g[\"ci.lb\"], g[\"ci.ub\"], h.zval, h.pval, h.est]"
+ },
+ "lmer-confint-sim": {
+  "code": "const d = {\"subj\":[\"s1\",\"s1\",\"s1\",\"s1\",\"s2\",\"s2\",\"s2\",\"s2\",\"s3\",\"s3\",\"s3\",\"s3\",\"s4\",\"s4\",\"s4\",\"s4\",\"s5\",\"s5\",\"s5\",\"s5\",\"s6\",\"s6\",\"s6\",\"s6\"],\"day\":[0,1,2,3,0,1,2,3,0,1,2,3,0,1,2,3,0,1,2,3,0,1,2,3],\"rt\":[251,262,280,293,230,251,265,282,270,275,290,318,242,263,270,296,260,284,309,330,238,245,262,268]};\nconst fit = lmer(\"rt ~ day + (day | subj)\", d);\nconst ci = confintLmer(fit, { parm: [\"(Intercept)\", \"day\"] });\nconst w = confintLmer(fit, { method: \"Wald\" });\nconst s = simulateLmer(fit, { nsim: 3, seed: 1 });\ns;",
+  "values": "[...ci.lower, ...ci.upper, ...w.lower, ...w.upper, ...s.flat()]"
+ },
+ "glmer-confint-sim": {
+  "code": "const d = {\"herd\":[\"h1\",\"h1\",\"h1\",\"h2\",\"h2\",\"h2\",\"h3\",\"h3\",\"h3\",\"h4\",\"h4\",\"h4\",\"h5\",\"h5\",\"h5\",\"h6\",\"h6\",\"h6\",\"h7\",\"h7\",\"h7\",\"h8\",\"h8\",\"h8\"],\"period\":[\"1\",\"2\",\"3\",\"1\",\"2\",\"3\",\"1\",\"2\",\"3\",\"1\",\"2\",\"3\",\"1\",\"2\",\"3\",\"1\",\"2\",\"3\",\"1\",\"2\",\"3\",\"1\",\"2\",\"3\"],\"y\":[0,1,0,0,0,1,1,1,0,0,1,0,1,0,1,0,1,1,1,0,0,0,0,1]};\nconst fit = glmer(\"y ~ period + (1 | herd)\", d, { family: \"binomial\" });\nconst ci = confintGlmer(fit);\nconst w = confintGlmer(fit, { method: \"Wald\" });\nconst s = simulateGlmer(fit, { nsim: 3, seed: 1 });\ns;",
+  "values": "[...ci.lower, ...ci.upper, ...w.lower, ...w.upper, ...s.flat()]"
+ },
+ "polr-summary-predict-intervals": {
+  "code": "const d = { rating: [\"low\",\"low\",\"medium\",\"low\",\"low\",\"medium\",\"low\",\"medium\",\"low\",\"medium\",\"medium\",\"high\",\"medium\",\"medium\",\"high\",\"medium\",\"medium\",\"high\",\"high\",\"high\",\"high\",\"high\",\"medium\",\"high\"], x: [1,1,1,1,2,2,2,2,3,3,3,3,4,4,4,4,5,5,5,5,6,6,6,6] };\nconst f = polr(\"rating ~ x\", d, { levels: { rating: [\"low\", \"medium\", \"high\"] } });\nconst s = polrSummary(f);\nconst v = polrVcov(f);\nconst p = polrPredict(f, { type: \"probs\", newdata: { x: [2,4,6] } });\nconst ci = polrConfint(f, { method: \"wald\" });\nci;",
+  "values": "[...Object.values(f.coefficients), ...Object.values(f.zeta), ...s.values.flat(), ...v.values.flat(), ...p.values.flat(), ...ci.values.flat()]"
+ },
+ "polr-nested-model-comparison": {
+  "code": "const d = { rating: [\"low\",\"low\",\"medium\",\"low\",\"low\",\"medium\",\"low\",\"medium\",\"low\",\"medium\",\"medium\",\"high\",\"medium\",\"medium\",\"high\",\"medium\",\"medium\",\"high\",\"high\",\"high\",\"high\",\"high\",\"medium\",\"high\"], x: [1,1,1,1,2,2,2,2,3,3,3,3,4,4,4,4,5,5,5,5,6,6,6,6], z: [0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1] };\nconst a = polr(\"rating ~ x\", d, { levels: { rating: [\"low\", \"medium\", \"high\"] } });\nconst b = polr(\"rating ~ x + z\", d, { levels: { rating: [\"low\", \"medium\", \"high\"] } });\nconst z = polrAnova(a, b).table;\nz;",
+  "values": "[z[\"Resid. Dev\"][0], z[\"Resid. Dev\"][1], z[\"LR stat.\"][1], z[\"Pr(Chi)\"][1]]"
+ },
+ "rlm-robust-fit-summary": {
+  "code": "const d = { x: [1,2,3,4,5,6,7,8,9,10,11,12], y: [2.2,3.8,6.1,7.9,10.2,11.8,14.1,15.9,18.2,19.8,22.1,40] };\nconst f = rlm(\"y ~ x\", d);\nconst s = rlmSummary(f);\nconst v = rlmVcov(f);\nv;",
+  "values": "[...Object.values(f.coefficients), f.scale, ...f.robustWeights, ...s.values.flat(), ...v.values.flat()]"
+ },
+ "rlm-psi-functions": {
+  "code": "const u = [-5,-2,0,2,5];\nu;",
+  "values": "[...psiHuber(u), ...psiHampel(u), ...psiBisquare(u)]"
+ },
+ "nls-self-starting-michaelis-menten": {
+  "code": "const d = { conc: [0.02,0.06,0.11,0.22,0.56,1.1], rate: [76,97,123,159,191,207] };\nconst f = nls(\"rate ~ SSmicmen(conc, Vm, K)\", d);\nconst s = nlsSummary(f);\nconst v = nlsVcov(f);\nconst p = nlsPredict(f, { newdata: { conc: [0.1,0.5] } });\nconst ci = nlsConfint(f, { method: \"wald\" });\nci;",
+  "values": "[...Object.values(f.coefficients), ...s.coefficients.values.flat(), ...v.flat(), ...p, ...ci.values.flat()]"
+ },
+ "nls-nested-model-comparison": {
+  "code": "const d = { conc: [0.02,0.06,0.11,0.22,0.56,1.1], rate: [76,97,123,159,191,207] };\nconst a = nls(\"rate ~ Vm * conc / (K + conc)\", d, { start: { Vm: 200, K: 0.05 } });\nconst b = nls(\"rate ~ Vm * conc / (K + conc) + baseline\", d, { start: { Vm: 200, K: 0.05, baseline: 0 } });\nconst z = nlsAnova(a, b).table;\nz;",
+  "values": "[z[\"F value\"][1], z[\"Pr(>F)\"][1], ...Object.values(b.coefficients)]"
+ },
+ "rq-summary-prediction-and-interval": {
+  "code": "const d = { x: [0.5,1.1,1.7,2.3,2.9,3.5,4.1,4.7,5.3,5.9,6.5,7.1], y: [1.2,2.1,1.9,3.6,3.3,4.8,5.1,6.2,5.9,7.4,7.9,8.6] };\nconst fit = rq(\"y ~ x\", d, { tau: 0.5, method: \"fn\" });\nconst summary = rqSummary(fit, { se: \"nid\", covariance: true });\nconst newdata = { x: [2,4,6] };\nconst prediction = rqPredict(fit, newdata);\nconst interval = rqPredictInterval(fit, newdata, { interval: \"confidence\", type: \"none\" });\ninterval;",
+  "values": "[...Object.values(fit.coefficients).flat(), ...summary.coefficients.flatMap(row => [row.estimate, row.stdError, row.statistic, row.pValue]), ...summary.covariance.flat(2), ...prediction, ...interval.fit, ...interval.lower, ...interval.upper]"
+ },
+ "rq-multiple-quantiles-wald-test": {
+  "code": "const x = Array.from({ length: 50 }, (_, i) => i / 10);\nconst y = x.map((v, i) => 1 + 0.8 * v + ((i * 17) % 11 - 5) / 10);\nconst fit = rq(\"y ~ x\", { x, y }, { tau: [0.25,0.5,0.75], method: \"fn\" });\nconst test = rqAnova(fit);\ntest;",
+  "values": "[test.statistic, test.df, test.dfResidual, test.pValue]"
+ },
+ "gee-gaussian-summary-prediction-qic": {
+  "code": "const u = [-0.3,0.2,0.1,-0.4,0.5,-0.1,0.3,-0.2,0.4,-0.5,0.15,0.25];\nconst wave = [1,2,3];\nconst d = { id: u.flatMap((_,i) => [i+1,i+1,i+1]), wave: Array.from({ length: 12 }, () => wave).flat(), x: Array.from({ length: 12 }, () => [0,1,2]).flat(), z: u.flatMap((_,i) => [i%2,i%2,i%2]), y: u.flatMap((v,i) => [0,1,2].map((x,j) => 2 + 0.7*x + 0.4*(i%2) + v + [0.05,-0.04,0.02][j] * [0.5,1,1.5,2][i%4])) };\nconst fit = geeglm(\"y ~ x\", d, { id: \"id\", waves: \"wave\", corstr: \"independence\" });\nconst summary = geeSummary(fit);\nconst covariance = geeVcov(fit);\nconst prediction = geePredict(fit, { newdata: { x: [0,1,2] } });\nprediction;",
+  "values": "[...Object.values(fit.coefficients), ...summary.values.flat(), summary.scale, ...covariance.values.flat(), ...prediction]"
+ },
+ "gee-qic": {
+  "code": "const u = [-0.3,0.2,0.1,-0.4,0.5,-0.1,0.3,-0.2,0.4,-0.5,0.15,0.25];\nconst wave = [1,2,3];\nconst d = { id: u.flatMap((_,i) => [i+1,i+1,i+1]), wave: Array.from({ length: 12 }, () => wave).flat(), x: Array.from({ length: 12 }, () => [0,1,2]).flat(), z: u.flatMap((_,i) => [i%2,i%2,i%2]), y: u.flatMap((v,i) => [0,1,2].map((x,j) => 2 + 0.7*x + 0.4*(i%2) + v + [0.05,-0.04,0.02][j] * [0.5,1,1.5,2][i%4])) };\nconst fit = geeglm(\"y ~ x\", d, { id: \"id\", waves: \"wave\", corstr: \"independence\" });\nconst qic = geeQIC(fit);\nqic;",
+  "values": "[qic.QIC, qic.QICu, qic.Q, qic.CIC, qic.params, qic.QICC]"
+ },
+ "gee-nested-model-wald-test": {
+  "code": "const u = [-0.3,0.2,0.1,-0.4,0.5,-0.1,0.3,-0.2,0.4,-0.5,0.15,0.25];\nconst wave = [1,2,3];\nconst d = { id: u.flatMap((_,i) => [i+1,i+1,i+1]), wave: Array.from({ length: 12 }, () => wave).flat(), x: Array.from({ length: 12 }, () => [0,1,2]).flat(), z: u.flatMap((_,i) => [i%2,i%2,i%2]), y: u.flatMap((v,i) => [0,1,2].map((x,j) => 2 + 0.7*x + 0.4*(i%2) + v + [0.05,-0.04,0.02][j] * [0.5,1,1.5,2][i%4])) };\nconst options = { id: \"id\", corstr: \"independence\" };\nconst reduced = geeglm(\"y ~ x\", d, options);\nconst full = geeglm(\"y ~ x + z\", d, options);\nconst test = geeAnova(full, reduced);\ntest;",
+  "values": "test.values.flat()"
+ },
+ "glmnet-gaussian-path-coefficients-prediction": {
+  "code": "const x = Array.from({ length: 24 }, (_,i) => [Math.sin(2*Math.PI*i/24), Math.cos(2*Math.PI*i/24)]);\nconst y = x.map((v,i) => 2.5 + 1.1*v[0] - 0.6*v[1] + 0.04*Math.sin(6*Math.PI*i/24));\nconst fit = glmnet(x, y, { family: \"gaussian\", alpha: 0.5, nlambda: 6, lambdaMinRatio: 0.05 });\nconst lambda = fit.lambda[2];\nconst coefficients = glmnetCoef(fit, lambda);\nconst predictions = glmnetPredict(fit, x.slice(0,4), { s: lambda, type: \"response\" });\npredictions;",
+  "values": "[...fit.lambda, ...coefficients.flat(), ...predictions.flat()]"
+ },
+ "glmnet-gaussian-cross-validation": {
+  "code": "const x = Array.from({ length: 24 }, (_,i) => [Math.sin(2*Math.PI*i/24), Math.cos(2*Math.PI*i/24)]);\nconst y = x.map((v,i) => 2.5 + 1.1*v[0] - 0.6*v[1] + 0.04*Math.sin(6*Math.PI*i/24));\nconst foldid = Array.from({ length: 24 }, (_,i) => i%4+1);\nconst cv = cvGlmnet(x, y, { family: \"gaussian\", alpha: 0.5, nlambda: 6, lambdaMinRatio: 0.05, foldid });\ncv;",
+  "values": "[...cv.lambda, ...cv.cvm, ...cv.cvsd, cv.lambdaMin, cv.lambda1se]"
+ },
+ "tamhane-t2-demo": {
+  "code": "const r = tamhaneT2Test([[12, 13, 14, 15], [15, 16, 17, 18], [18, 19, 20, 21]]);\nr;",
+  "values": "[r.pValue[0][0], r.pValue[1][0], r.pValue[1][1]]"
+ },
+ "page-test-demo": {
+  "code": "const y = [[3, 5, 4], [4, 6, 5], [2, 4, 3], [5, 7, 6], [4, 6, 5]];\nconst r = pageTest(y, { alternative: \"greater\" });\nr;",
+  "values": "[r.statistic, r.pValue]"
+ },
+ "grubbs-type10-demo": {
+  "code": "const x = [10.1, 10.3, 9.9, 10.2, 10.0, 10.4, 9.8, 11.2];\nconst r = grubbsTest(x);\nr;",
+  "values": "[...r.statistic, r.pValue, pgrubbs(r.statistic[0], x.length), qgrubbs(0.95, x.length)]"
+ },
+ "manova-two-responses-demo": {
+  "code": "const d = { group: [\"A\", \"A\", \"A\", \"A\", \"B\", \"B\", \"B\", \"B\", \"C\", \"C\", \"C\", \"C\"], y1: [2.1, 2.4, 1.8, 2.2, 4.2, 4.5, 3.9, 4.3, 6.1, 6.4, 5.8, 6.2], y2: [1.2, 1.5, 1.0, 1.4, 2.8, 2.5, 3.0, 2.7, 3.9, 4.2, 3.7, 4.0] };\nconst s = manovaSummary(manova(\"cbind(y1, y2) ~ group\", d));\ns;",
+  "values": "[s.Pillai.values[0][1], s.Pillai.values[0][2], s.Pillai.values[0][5], s.Wilks.values[0][1], s[\"Hotelling-Lawley\"].values[0][1], s.Roy.values[0][1]]"
+ },
+ "lda-posterior-demo": {
+  "code": "const x = [[1, 2], [1.2, 1.8], [0.8, 2.1], [1.1, 2.2], [3, 3], [3.2, 2.8], [2.8, 3.1], [3.1, 3.2], [5, 1], [5.2, 0.8], [4.8, 1.1], [5.1, 1.2]];\nconst g = [\"A\", \"A\", \"A\", \"A\", \"B\", \"B\", \"B\", \"B\", \"C\", \"C\", \"C\", \"C\"];\nconst fit = lda(x, g);\nconst pred = ldaPredict(fit, { newdata: [[1, 2], [3, 3], [5, 1]] });\npred;",
+  "values": "pred.posterior.values.flat()"
+ },
+ "cancor-demo": {
+  "code": "const x = [[1, 2], [2, 1], [3, 4], [4, 3], [5, 6], [6, 5], [7, 8], [8, 7]];\nconst y = [[2, 1], [1, 3], [4, 2], [3, 5], [6, 4], [5, 7], [8, 6], [7, 9]];\nconst r = cancor(x, y);\nr;",
+  "values": "r.cor"
+ },
+ "dist-hclust-cutree-demo": {
+  "code": "const x = [[13.2, 236, 58, 21.2], [10, 263, 48, 44.5], [8.1, 294, 80, 31], [8.8, 190, 50, 19.5], [9, 276, 91, 40.6], [7.9, 204, 78, 38.7]];\nconst d = dist(x);\nconst h = hclust(d, { method: \"average\" });\nconst g = cutree(h, { k: 3 });\ng;",
+  "values": "[...d.values.slice(0, 5), ...h.height, ...h.merge.flat(), ...g.values]"
+ },
+ "kmeans-fixed-centers-demo": {
+  "code": "const x = [[5.1, 3.5], [4.9, 3.0], [4.7, 3.2], [4.6, 3.1], [5.0, 3.6], [5.4, 3.9], [4.6, 3.4], [5.0, 3.4], [4.4, 2.9]];\nconst centers = [[5.1, 3.5], [4.6, 3.1], [4.6, 3.4]];\nconst f = kmeans(x, centers, { algorithm: \"Hartigan-Wong\" });\nf;",
+  "values": "[...f.cluster, ...f.centers.values.flat(), ...f.withinss, f.totWithinss]"
+ },
+ "cmdscale-eurodist-demo": {
+  "code": "const m = [[0,3313,2963,3175,3339,2762], [3313,0,1318,1326,1294,1498], [2963,1318,0,204,583,206], [3175,1326,204,0,460,409], [3339,1294,583,460,0,785], [2762,1498,206,409,785,0]];\nconst f = cmdscale(asDist(m), { k: 2 });\nf;",
+  "values": "[...f.eig.slice(0, 3), ...f.GOF]"
+ },
+ "acf-pacf-monthly-series": {
+  "code": "const x = [4, 5, 7, 6, 9, 8, 11, 10, 12, 13, 11, 14];\nx;",
+  "values": "[...acf(x, { lagMax: 5 }).acf, ...pacf(x, { lagMax: 5 }).acf]"
+ },
+ "ccf-two-monthly-series": {
+  "code": "const x = [4, 5, 7, 6, 9, 8, 11, 10, 12, 13, 11, 14];\nconst y = [3, 4, 5, 7, 6, 8, 9, 8, 10, 11, 9, 12];\ny;",
+  "values": "ccf(x, y, { lagMax: 3 }).acf"
+ },
+ "ca-contingency-summary": {
+  "code": "const smoke = [[4, 2, 3, 2], [4, 3, 7, 4], [25, 10, 12, 4], [18, 24, 33, 13], [10, 6, 7, 2]];\nconst fit = ca(smoke);\nfit;",
+  "values": "[...fit.sv, ...caSummary(fit).scree.values[0]]"
+ },
+ "ca-coord": {
+  "code": "const fit = ca([[4, 2, 3, 2], [4, 3, 7, 4], [25, 10, 12, 4], [18, 24, 33, 13], [10, 6, 7, 2]]);\nconst p = caCoord(fit, { type: \"principal\", dim: [1, 2] });\nconst s = caCoord(fit, { type: \"standard\", dim: [1, 2] });\ns;",
+  "values": "[...p.rows.values.flat(), ...p.columns.values.flat(), ...s.rows.values.flat(), ...s.columns.values.flat()].map(Math.abs)"
+ },
+ "mjca-wg93": {
+  "code": "const rows = [\"2343 3423 2324 2222 3333 3445 3424 3442 3221 3322\", \"4534 4414 3432 4522 3434 2524 2521 2223 2531 3414\", \"2212 5443 4224 1552 1233 3445 5434 5533 4454 2414\", \"5333 4332 1334 4442 5443 1343 5533 3434 4542 3244\"].join(\" \").split(\" \").map((s) => [...s]);\nconst m = mjca({ rows: null, cols: [\"A\", \"B\", \"C\", \"D\"], values: rows });\nm;",
+  "values": "[...m.sv, m.inertiaT, ...m.colpcoord.values.flatMap((r) => r.slice(0, 2)).map(Math.abs)]"
+ },
+ "sammon-small-configuration": {
+  "code": "const x = [[0, 0, 1], [1, 0, 3], [0, 2, 0], [1, 1, 2], [3, 2, 1], [2, 4, 3]];\nx;",
+  "values": "sammon(dist(x), { k: 2, niter: 20 }).stress"
+ },
+ "isomds-usarrests": {
+  "code": "const f = isoMDS(dist([[13.2, 236, 58, 21.2], [10, 263, 48, 44.5], [8.1, 294, 80, 31], [8.8, 190, 50, 19.5], [9, 276, 91, 40.6], [7.9, 204, 78, 38.7], [3.3, 110, 77, 11.1], [5.9, 238, 72, 15.8], [15.4, 335, 80, 31.9], [17.4, 211, 60, 25.8], [5.3, 46, 83, 20.2], [2.6, 120, 54, 14.2]]));\nf;",
+  "values": "[f.stress, ...f.points.values.slice(0, 4).flat().map(Math.abs)]"
+ },
+ "match-propensity-caliper": {
+  "code": "setSeed(1234);\nconst m = match([1, 0, 1, 0, 0, 1, 0, 0, 1, 0], [0.31, -0.42, 1.25, 0.97, -1.6, 0.05, 0.28, -0.21, 0.66, 0.6], { caliper: 0.5 });\nm;",
+  "values": "[...m.indexTreated, ...m.indexControl, m.ecaliper]"
+ },
+ "baltab-before-after-matching": {
+  "code": "const tr = [1, 0, 1, 0, 0, 1, 0, 0, 1, 0];\nsetSeed(1234);\nconst m = match(tr, [0.31, -0.42, 1.25, 0.97, -1.6, 0.05, 0.28, -0.21, 0.66, 0.6]);\nconst b = balTab(tr, { age: [52, 40, 61, 58, 33, 47, 50, 45, 39, 55] }, { match: m });\nb;",
+  "values": "[...matchWeights(m), b.diffUn[0], b.diffAdj[0], b.vRatioUn[0], b.vRatioAdj[0]]"
+ },
+ "tableone-smd-numeric-factor": {
+  "code": "[tableOneSmd([1, 2, 4, 3, 5, 4, 6, 7], [0, 0, 0, 0, 1, 1, 1, 1]), tableOneSmd([\"a\", \"b\", \"a\", \"c\", \"b\", \"c\", \"c\", \"b\"], [0, 0, 0, 0, 1, 1, 1, 1], { factor: true })];",
+  "values": null
+ },
+ "clogit-matched-pairs": {
+  "code": "const f = clogit([1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0], [[1], [0], [1], [1], [0], [1], [1], [0], [1], [0], [0], [0]], [1, 1, 2, 2, 3, 3, 4, 4, 5, 5, 6, 6]);\nf;",
+  "values": "[...f.coefficients, ...f.se, ...f.loglik]"
+ },
+ "weightit-glm-cbps": {
+  "code": "const tr = [1, 0, 1, 0, 0, 1, 0, 0, 1, 0, 1, 0];\nconst cov = { age: [52, 40, 61, 58, 33, 47, 50, 45, 39, 55, 49, 36], smoker: [\"yes\", \"no\", \"yes\", \"yes\", \"no\", \"no\", \"yes\", \"no\", \"yes\", \"no\", \"no\", \"no\"] };\ncov;",
+  "values": "[...weightit(tr, cov, { estimand: \"ATE\" }).weights, ...weightit(tr, cov, { method: \"cbps\", estimand: \"ATT\" }).weights]"
+ },
+ "weightit-trim-summary-balance": {
+  "code": "const tr = [1, 0, 1, 0, 0, 1, 0, 0, 1, 0, 1, 0];\nconst cov = { age: [52, 40, 61, 58, 33, 47, 50, 45, 39, 55, 49, 36], smoker: [\"yes\", \"no\", \"yes\", \"yes\", \"no\", \"no\", \"yes\", \"no\", \"yes\", \"no\", \"no\", \"no\"] };\nconst w = weightit(tr, cov);\nconst s = weightSummary(w);\nconst o = weightit(tr, cov, { estimand: \"ATO\" });\nconst b = balTab(tr, cov, { weightit: o, binary: \"std\" });\nb;",
+  "values": "[...trimWeights(w, { at: 0.9, lower: true }).weights, s.control.ess, s.treated.ess, ...b.diffUn, b.diffAdj[0]]"
+ },
+ "svyglm-iptw-logistic": {
+  "code": "const tr = [1, 0, 1, 0, 0, 1, 0, 0, 1, 0, 1, 0];\nconst w = weightit(tr, { age: [52, 40, 61, 58, 33, 47, 50, 45, 39, 55, 49, 36], smoker: [\"yes\", \"no\", \"yes\", \"yes\", \"no\", \"no\", \"yes\", \"no\", \"yes\", \"no\", \"no\", \"no\"] }).weights;\nconst f = svyglm(tr.map((t) => [t]), [1, 0, 0, 1, 0, 1, 1, 0, 1, 0, 0, 1], { weights: w, family: \"quasibinomial\" });\nf;",
+  "values": "[...f.coefficients, ...f.se, ...f.pValue]"
+ },
+ "survfit-coxph-adjusted": {
+  "code": "const tr = [1, 0, 1, 0, 0, 1, 0, 0, 1, 0, 1, 0];\nconst age = [52, 40, 61, 58, 33, 47, 50, 45, 39, 55, 49, 36];\nconst w = weightit(tr, { age, smoker: [\"yes\", \"no\", \"yes\", \"yes\", \"no\", \"no\", \"yes\", \"no\", \"yes\", \"no\", \"no\", \"no\"] }).weights;\nconst s = survfitCoxph([5, 8, 3, 12, 7, 9, 4, 11, 6, 10, 2, 13], [1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0], tr.map((t, i) => [t, age[i]]), { weights: w, robust: true, newdata: [[0, 49], [1, 49]] });\ns;",
+  "values": "[...s.surv[0], ...s.surv[1], ...s.stdErr[1]]"
+ },
+ "multinom-summary": {
+  "code": "const f = multinom(\"y ~ x + g\", { y: [\"a\", \"b\", \"c\", \"b\", \"a\", \"c\", \"c\", \"a\", \"b\", \"a\", \"c\", \"b\"], x: [1, 2, 3, 1.5, 2.2, 2.8, 1.9, 1.2, 3.1, 2.5, 2, 1.7], g: [\"u\", \"v\", \"u\", \"v\", \"u\", \"v\", \"u\", \"v\", \"u\", \"v\", \"v\", \"u\"] });\nconst s = multinomSummary(f);\ns;",
+  "values": "[...f.coefficients.flat(), ...f.se.flat(), ...s.zValue.flat(), f.deviance, s.mcFadden]"
+ },
+ "multinom-confint-predict": {
+  "code": "const f = multinom(\"y ~ x + g\", { y: [\"a\", \"b\", \"c\", \"b\", \"a\", \"c\", \"c\", \"a\", \"b\", \"a\", \"c\", \"b\"], x: [1, 2, 3, 1.5, 2.2, 2.8, 1.9, 1.2, 3.1, 2.5, 2, 1.7], g: [\"u\", \"v\", \"u\", \"v\", \"u\", \"v\", \"u\", \"v\", \"u\", \"v\", \"v\", \"u\"] });\nconst ci = multinomConfint(f);\nconst v = multinomVcov(f).vcov;\nv;",
+  "values": "[...ci.lower.flat(), ...ci.upper.flat(), v[0][0], v[1][4], ...multinomPredict(f, { newdata: { x: [1.5, 2.5], g: [\"u\", \"v\"] }, type: \"probs\" }).flat()]"
+ },
+ "multinom-anova": {
+  "code": "const d = { y: [\"a\", \"b\", \"c\", \"b\", \"a\", \"c\", \"c\", \"a\", \"b\", \"a\", \"c\", \"b\"], x: [1, 2, 3, 1.5, 2.2, 2.8, 1.9, 1.2, 3.1, 2.5, 2, 1.7], g: [\"u\", \"v\", \"u\", \"v\", \"u\", \"v\", \"u\", \"v\", \"u\", \"v\", \"v\", \"u\"] };\nconst a = multinomAnova(multinom(\"y ~ x\", d), multinom(\"y ~ x + g\", d));\na;",
+  "values": "[...a.residDf, ...a.residDev, a.lrStat[1], a.pValue[1]]"
+ },
+ "step-lm-both": {
+  "code": "const d = { y: [3.1, 4.2, 2.8, 5.9, 6.1, 4.4, 7.2, 5.5, 3.9, 6.8, 5.1, 7.9], x1: [1, 2, 1.5, 3, 3.2, 2.1, 4, 2.9, 1.8, 3.6, 2.5, 4.4], x2: [0.5, -0.2, 0.9, 0.1, -0.7, 0.3, 0.8, -0.4, 0.2, -0.1, 0.6, -0.5], g: [\"u\", \"v\", \"u\", \"v\", \"u\", \"v\", \"u\", \"v\", \"u\", \"v\", \"v\", \"u\"] };\nconst s = step(lm(\"y ~ 1\", d), d, { scope: \"~ x1 + x2 + g\" });\ns;",
+  "values": "[...s.anova.aic, ...s.anova.residDeviance, ...s.fit.coefficients]"
+ },
+ "step-glm-bic": {
+  "code": "const d = { ...{ y: [3.1, 4.2, 2.8, 5.9, 6.1, 4.4, 7.2, 5.5, 3.9, 6.8, 5.1, 7.9], x1: [1, 2, 1.5, 3, 3.2, 2.1, 4, 2.9, 1.8, 3.6, 2.5, 4.4], x2: [0.5, -0.2, 0.9, 0.1, -0.7, 0.3, 0.8, -0.4, 0.2, -0.1, 0.6, -0.5], g: [\"u\", \"v\", \"u\", \"v\", \"u\", \"v\", \"u\", \"v\", \"u\", \"v\", \"v\", \"u\"] }, z: [0, 0, 1, 0, 1, 0, 1, 1, 0, 1, 0, 1] };\nconst full = glm(\"z ~ x1 + x2 + g\", d, { family: \"binomial\" });\nconst s = step(full, d, { direction: \"backward\", k: Math.log(12) });\nconst a = stepAIC(full, d);\na;",
+  "values": "[...s.anova.aic, ...s.anova.df.slice(1), ...a.anova.aic, ...a.anova.df.slice(1), ...a.fit.coefficients]"
+ },
+ "drop1-add1-extractaic": {
+  "code": "const d = { y: [3.1, 4.2, 2.8, 5.9, 6.1, 4.4, 7.2, 5.5, 3.9, 6.8, 5.1, 7.9], x1: [1, 2, 1.5, 3, 3.2, 2.1, 4, 2.9, 1.8, 3.6, 2.5, 4.4], x2: [0.5, -0.2, 0.9, 0.1, -0.7, 0.3, 0.8, -0.4, 0.2, -0.1, 0.6, -0.5], g: [\"u\", \"v\", \"u\", \"v\", \"u\", \"v\", \"u\", \"v\", \"u\", \"v\", \"v\", \"u\"] };\nconst f = lm(\"y ~ x1 + x2 + g\", d);\nconst t = drop1(f, d, { test: \"F\" });\nconst a = add1(lm(\"y ~ x1\", d), d, { scope: \"~ x1 + x2 + g\", test: \"F\" });\na;",
+  "values": "[...t.aic, ...t.statistic.slice(1), ...t.pValue.slice(1), ...a.aic, ...a.statistic.slice(1), ...extractAIC(f), extractAIC(f, { k: Math.log(12) })[1]]"
+ },
+ "mediate-quasi-bayes": {
+  "code": "const d = { X: [0, 0, 0, 0, 0, 1, 1, 1, 1, 1], C: [1.2, -0.4, 0.3, 0.8, -1.1, 0.5, -0.2, 1.4, -0.7, 0.1], M: [1.1, 0.4, 0.9, 1.6, 0.2, 1.9, 1.3, 2.6, 1.0, 1.8], Y: [2.0, 1.1, 1.5, 2.4, 0.8, 3.1, 2.2, 3.9, 1.9, 2.8], W: [3.1, 2.2, 4.0, 2.8, 3.5, 2.9, 3.8, 2.4, 3.3, 4.2], B: [0, 0, 1, 1, 0, 1, 1, 1, 0, 1] };\nsetSeed(1234);\nconst r = mediate(lm(\"M ~ X + C\", d), lm(\"Y ~ X + M + C\", d), d, { treat: \"X\", mediator: \"M\", sims: 500 });\nr;",
+  "values": "[r.d0.estimate, ...r.d0.ci, r.d0.p, r.z0.estimate, ...r.z0.ci, r.tau.estimate, r.n0.estimate]"
+ },
+ "mediate-binary-and-bootstrap-bca": {
+  "code": "const d = { X: [0, 0, 0, 0, 0, 1, 1, 1, 1, 1], C: [1.2, -0.4, 0.3, 0.8, -1.1, 0.5, -0.2, 1.4, -0.7, 0.1], M: [1.1, 0.4, 0.9, 1.6, 0.2, 1.9, 1.3, 2.6, 1.0, 1.8], Y: [2.0, 1.1, 1.5, 2.4, 0.8, 3.1, 2.2, 3.9, 1.9, 2.8], W: [3.1, 2.2, 4.0, 2.8, 3.5, 2.9, 3.8, 2.4, 3.3, 4.2], B: [0, 0, 1, 1, 0, 1, 1, 1, 0, 1] };\nsetSeed(1234);\nconst r = mediate(glm(\"B ~ X\", d, { family: \"binomial\" }), lm(\"Y ~ X + B\", d), d, { treat: \"X\", mediator: \"B\", sims: 500 });\nsetSeed(1234);\nconst b = mediate(lm(\"M ~ X\", d), lm(\"Y ~ X + M\", d), d, { treat: \"X\", mediator: \"M\", sims: 200, boot: true, bootCiType: \"bca\" });\nb;",
+  "values": "[r.dAvg.estimate, ...r.dAvg.ci, r.zAvg.estimate, ...r.zAvg.ci, b.d0.estimate, ...b.d0.ci, ...b.tau.ci]"
+ },
+ "sim-slopes-johnson-neyman": {
+  "code": "const d = { X: [0, 0, 0, 0, 0, 1, 1, 1, 1, 1], C: [1.2, -0.4, 0.3, 0.8, -1.1, 0.5, -0.2, 1.4, -0.7, 0.1], M: [1.1, 0.4, 0.9, 1.6, 0.2, 1.9, 1.3, 2.6, 1.0, 1.8], Y: [2.0, 1.1, 1.5, 2.4, 0.8, 3.1, 2.2, 3.9, 1.9, 2.8], W: [3.1, 2.2, 4.0, 2.8, 3.5, 2.9, 3.8, 2.4, 3.3, 4.2], B: [0, 0, 1, 1, 0, 1, 1, 1, 0, 1] };\nconst f = lm(\"Y ~ X * W\", d);\nconst s = simSlopes(f, d, { pred: \"X\", modx: \"W\" });\nconst j = johnsonNeyman(f, d, { pred: \"X\", modx: \"W\", alpha: 0.1 });\nj;",
+  "values": "[...s.estimate, ...s.se, ...s.p, ...s.jn.bounds, ...j.bounds]"
+ },
+ "sobel-monte-carlo-moderated": {
+  "code": "const d = { X: [0, 0, 0, 0, 0, 1, 1, 1, 1, 1], C: [1.2, -0.4, 0.3, 0.8, -1.1, 0.5, -0.2, 1.4, -0.7, 0.1], M: [1.1, 0.4, 0.9, 1.6, 0.2, 1.9, 1.3, 2.6, 1.0, 1.8], Y: [2.0, 1.1, 1.5, 2.4, 0.8, 3.1, 2.2, 3.9, 1.9, 2.8], W: [3.1, 2.2, 4.0, 2.8, 3.5, 2.9, 3.8, 2.4, 3.3, 4.2], B: [0, 0, 1, 1, 0, 1, 1, 1, 0, 1] };\nconst s = sobelTest(lm(\"M ~ X\", d), lm(\"Y ~ X + M\", d), { treat: \"X\", mediator: \"M\" });\nsetSeed(1234);\nconst mc = mediationMonteCarlo(lm(\"M ~ X\", d), lm(\"Y ~ X + M\", d), { treat: \"X\", mediator: \"M\" });\nsetSeed(1234);\nconst mm = moderatedMediation(glm(\"B ~ X + W\", d, { family: \"binomial\" }), lm(\"Y ~ X + B * W\", d), d, { treat: \"X\", mediator: \"B\", moderator: \"W\", sims: 200 });\nmm;",
+  "values": "[s.ab, s.se, s.p, ...mc.indirect.ci, ...mc.proportion.ci, mm.index.estimate, ...mm.index.ci]"
+ },
+ "mvrnorm-seed": {
+  "code": "setSeed(42);\nmvrnorm(3, [1, 2], [[2, 0.6], [0.6, 1]]).flat();",
+  "values": null
+ },
+ "tobit-summary": {
+  "code": "const f = tobit(\"y ~ x\", { y: [0, 0.4, 1.3, 0, 2.2, 0.9, 0, 3.1, 1.7, 0, 2.6, 1.1], x: [0.5, 1.2, 2.1, 0.3, 3.4, 1.8, 0.9, 4.2, 2.6, 0.2, 3.8, 2.3] });\nconst s = tobitSummary(f);\ns;",
+  "values": "[...f.coefficients, f.scale[0], ...f.loglik, ...s.se, s.wald.statistic, s.wald.p]"
+ },
+ "betareg-ml": {
+  "code": "const f = betareg(\"y ~ x\", { y: [0.21, 0.35, 0.3, 0.52, 0.48, 0.66, 0.6, 0.81, 0.44, 0.73, 0.27, 0.58], x: [1, 2, 3, 4, 5, 6, 7, 8, 4.5, 7.5, 2.5, 5.5] });\nconst s = betaregSummary(f);\nconst ci = betaregConfint(f);\nci;",
+  "values": "[...f.coefficients.mean, ...f.coefficients.precision, ...s.mean.se, ...s.precision.se, f.loglik, f.pseudoRSquared, ...ci.lower, ...ci.upper]"
+ },
+ "betareg-br": {
+  "code": "const f = betareg(\"y ~ x | z\", { y: [0.21, 0.35, 0.3, 0.52, 0.48, 0.66, 0.6, 0.81, 0.44, 0.73, 0.27, 0.58], x: [1, 2, 3, 4, 5, 6, 7, 8, 4.5, 7.5, 2.5, 5.5], z: [0, 1, 0, 1, 0, 1, 0, 1, 1, 0, 0, 1] }, { type: \"BR\" });\nf;",
+  "values": "[...f.coefficients.mean, ...f.coefficients.precision, ...betaregPredict(f, { newdata: { x: [2, 6], z: [0, 1] } }), ...betaregPredict(f, { newdata: { x: [2, 6], z: [0, 1] }, type: \"precision\" }), ...betaregResiduals(f, { type: \"sweighted2\" }).slice(0, 4)]"
+ },
+ "loglin-ipf": {
+  "code": "const r = loglin({ counts: [32, 11, 10, 3, 53, 50, 25, 15, 10, 10, 7, 7, 3, 30, 5, 8], dim: [2, 2, 4], names: [\"A\", \"B\", \"C\"] }, [[\"A\", \"B\"], [\"A\", \"C\"], [\"B\", \"C\"]]);\nr;",
+  "values": "[r.lrt, r.pearson, r.df, r.iterations, ...r.fit.slice(0, 4), ...r.param[\"A.B\"]]"
+ },
+ "loglm-anova": {
+  "code": "const t = { counts: [32, 11, 10, 3, 53, 50, 25, 15, 10, 10, 7, 7, 3, 30, 5, 8], dim: [2, 2, 4], names: [\"A\", \"B\", \"C\"] };\nconst m1 = loglm(\"~ A + B + C\", t), m2 = loglm(\"~ A*B + C\", t), m3 = loglm(\"~ (A + B + C)^2\", t);\nconst a = loglmAnova(m1, m2, m3);\na;",
+  "values": "[m1.deviance, m2.deviance, m3.deviance, m3.pearson, ...loglmResiduals(m3).slice(0, 4), ...a.p.slice(1)]"
+ },
+ "qcc-xbar-r": {
+  "code": "const d = [[10.2, 9.8, 10.1, 10.4], [9.9, 10.3, 10, 9.7], [10.5, 10.6, 10.2, 10.4], [9.6, 9.9, 10.1, 9.8], [10, 10.2, 9.9, 10.1], [11.2, 11, 11.4, 10.9], [10.1, 9.7, 10, 10.2], [9.8, 10, 10.3, 9.9]];\nconst q = qcc(d, { type: \"xbar\" });\nconst r = qcc(d, { type: \"R\" });\nconst v = shewhartRules(q.statistics, q.center, q.limits, { runLength: 3 });\nconst g = qccGroups([5, 1, 2, 7, 3, 9], [2, 1, 2, 1, 1, 2]);\ng;",
+  "values": "[...q.statistics.slice(0, 3), q.center, q.stdDev, q.limits.lcl[0], q.limits.ucl[0], r.center, r.limits.ucl[0], ...q.violations.beyondLimits, ...v.violatingRuns, ...g.groups.flat()]"
+ },
+ "qcc-attributes": {
+  "code": "const D = [3, 5, 2, 8, 4, 6, 3, 2, 5, 4], n = [50, 55, 48, 60, 52, 50, 49, 51, 58, 50];\nconst p = qcc(D, { type: \"p\", sizes: n, confidenceLevel: 0.99 });\nconst c = qcc(D, { type: \"c\" });\nconst oc = ocCurves(qcc(D, { type: \"np\", sizes: 50 }));\nconst od = qccOverdispersionTest(D, { size: n });\nconst pa = paretoChart({ a: 10, b: 30, c: 20 });\npa;",
+  "values": "[p.center, ...p.limits.ucl.slice(0, 3), c.center, c.limits.ucl[0], oc.beta[5], oc.beta[10], oc.beta[20], od.ratio, od.statistic, ...pa.frequency, ...pa.cumPercentage]"
+ },
+ "cusum-ewma": {
+  "code": "const x = [5.1, 4.8, 5.3, 5, 4.7, 5.2, 5.6, 5.9, 5.4, 5.8, 6.1, 5.7];\nconst cs = cusum(x);\nconst ew = ewma(x, { lambda: 0.3 });\nconst sm = ewmaSmooth([3, 1, 2], [10, 12, 9]);\nsm;",
+  "values": "[...cs.pos, ...cs.neg, ...ew.y, ...ew.limits.ucl, ...sm.y]"
+ },
+ "capability-mqcc": {
+  "code": "const q = qcc([[10.2, 9.8, 10.1, 10.4], [9.9, 10.3, 10, 9.7], [10.5, 10.6, 10.2, 10.4], [9.6, 9.9, 10.1, 9.8], [10, 10.2, 9.9, 10.1], [11.2, 11, 11.4, 10.9], [10.1, 9.7, 10, 10.2], [9.8, 10, 10.3, 9.9]], { type: \"xbar\" });\nconst pc = processCapability(q, [9, 12], { target: 10.2 });\nconst X = [[1.2, 3.1], [0.8, 2.7], [1.5, 3.6], [1.1, 2.9], [0.9, 3.3], [1.4, 3.0], [1.0, 2.6], [2.4, 3.2], [1.3, 3.4], [0.7, 2.8], [1.1, 3.1], [1.2, 2.9]];\nconst m = mqcc(X, { type: \"T2.single\" });\nm;",
+  "values": "[...pc.indices.value, ...pc.indices.lower, ...pc.indices.upper, ...pc.exp, ...m.statistics, m.limits.ucl]"
+ },
+ "median-chart": {
+  "code": "const m = medianChart([5.2, 4.9, 5.5, 5.1, 5.0, 4.7, 5.3, 5.8, 5.0, 4.9, 5.6, 5.4, 5.1, 6.0, 5.2], [1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 3, 3, 3, 3, 3]);\nm;",
+  "values": "[...m.medians, ...m.ranges, m.median.center, m.median.lcl, m.median.ucl, m.range.center, m.range.ucl]"
+ },
+ "bradley-terry": {
+  "code": "const d = { p1: [\"A\", \"A\", \"A\", \"B\", \"B\", \"C\"], p2: [\"B\", \"C\", \"D\", \"C\", \"D\", \"D\"], w1: [7, 6, 9, 4, 6, 5], w2: [3, 5, 2, 6, 4, 5] };\nconst f = btm(d, { outcome: [\"w1\", \"w2\"], player1: \"p1\", player2: \"p2\" });\nconst a = btAbilities(f);\na;",
+  "values": "[...f.coefficients, ...f.stdError, f.deviance, ...a.ability, ...a.se]"
+ },
+ "qvcalc": {
+  "code": "const d = { p1: [\"A\", \"A\", \"A\", \"B\", \"B\", \"C\"], p2: [\"B\", \"C\", \"D\", \"C\", \"D\", \"D\"], w1: [7, 6, 9, 4, 6, 5], w2: [3, 5, 2, 6, 4, 5] };\nconst f = btm(d, { outcome: [\"w1\", \"w2\"], player1: \"p1\", player2: \"p2\" });\nconst a = btAbilities(f);\nconst q = qvcalc(a);\nq;",
+  "values": "[...q.quasiVar, ...worstErrors(q)]"
+ },
+ "counts-to-binomial": {
+  "code": "const cb = countsToBinomial([[0, 3, 2], [1, 0, 4], [5, 2, 0]], [\"x\", \"y\", \"z\"]);\ncb;",
+  "values": "[...cb.win1, ...cb.win2]"
+ },
+ "bradley-terry-pql": {
+  "code": "const d = { p1: [\"a\", \"a\", \"a\", \"a\", \"a\", \"b\", \"b\", \"b\", \"b\", \"c\", \"c\", \"c\", \"d\", \"d\", \"e\"], p2: [\"b\", \"c\", \"d\", \"e\", \"f\", \"c\", \"d\", \"e\", \"f\", \"d\", \"e\", \"f\", \"e\", \"f\", \"f\"], w1: [9, 2, 7, 1, 8, 1, 9, 2, 6, 3, 4, 9, 1, 4, 9], w2: [1, 8, 3, 9, 2, 9, 1, 8, 4, 7, 6, 1, 9, 6, 1] };\nconst f = btm(d, { outcome: [\"w1\", \"w2\"], player1: \"p1\", player2: \"p2\", formula: \"~ x[..] + (1 | ..)\", predictors: { x: [0.2, -0.5, 1.1, -0.8, 0.6, -0.3] } });\nf;",
+  "values": "[f.coefficients[0], f.stdError[0], f.sigma, Math.sqrt(f.varSigma), ...btAbilities(f).ability]"
+ },
+ "time-roc": {
+  "code": "const T = [2.3, 5.1, 1.7, 8.4, 3.9, 6.6, 10.2, 4.4, 7.7, 1.1, 9.3, 5.8, 2.9, 12.5, 6.1, 3.3], D = [1, 0, 1, 1, 0, 1, 0, 1, 0, 1, 1, 0, 1, 0, 1, 1];\nconst f = timeROC(T, D, [0.9, 0.7, 1.2, 0.3, -0.2, 1.4, -0.5, 0.2, 0.6, 1.9, 0.1, -0.9, 0.4, -1.1, 1.6, -0.3], { times: [4, 7], iid: true });\nconst g = timeROC(T, D, [0.5, -0.2, 1.0, 0.8, 0.3, 0.1, -0.4, 0.9, 0.2, 1.1, -0.6, 0.4, 0.6, -0.8, -0.1, 1.2], { times: [4, 7], iid: true });\nsetSeed(1);\nconst c = timeROCConfint(f);\nconst k = timeROCCompare(f, g);\nsetSeed(1);\nconst a = timeROCAucCurve(f);\nconst df = timeROCAucDiff(f, g);\ndf;",
+  "values": "[...f.auc, ...f.inference.sd, ...f.cumulativeIncidence, ...f.survProb, c.auc.cAlpha, ...k.auc.pValues, ...a.lower, ...a.bandUpper, ...df.diff, ...df.lower]"
+ },
+ "sespppv": {
+  "code": "const s = seSpPPVNPV(0.5, [2.3, 5.1, 1.7, 8.4, 3.9, 6.6, 10.2, 4.4, 7.7, 1.1, 9.3, 5.8, 2.9, 12.5, 6.1, 3.3], [1, 0, 1, 1, 0, 1, 0, 1, 0, 1, 1, 0, 1, 0, 1, 1], [0.9, 0.7, 1.2, 0.3, -0.2, 1.4, -0.5, 0.2, 0.6, 1.9, 0.1, -0.9, 0.4, -1.1, 1.6, -0.3], { times: [4, 7], iid: true });\ns;",
+  "values": "[...s.tp, ...s.fp, ...s.ppv, ...s.npv, ...s.inference.se.se, ...s.inference.se.sp1, ...s.inference.se.ppv, ...s.inference.se.npv1]"
+ },
+ "survival-roc": {
+  "code": "const r = survivalROC([2.3, 5.1, 1.7, 8.4, 3.9, 6.6, 10.2, 4.4, 7.7, 1.1, 9.3, 5.8, 2.9, 12.5, 6.1, 3.3], [1, 0, 1, 1, 0, 1, 0, 1, 0, 1, 1, 0, 1, 0, 1, 1], [0.9, 0.7, 1.2, 0.3, -0.2, 1.4, -0.5, 0.2, 0.6, 1.9, 0.1, -0.9, 0.4, -1.1, 1.6, -0.3], { predictTime: 5 });\nr;",
+  "values": "[r.auc, r.survival, ...r.tp, ...r.fp]"
+ },
+ "ts-arima-airline": {
+  "code": "const y = [9007, 8106, 8928, 9137, 10017, 10826, 11317, 10744, 9713, 9938, 9161, 8927, 7750, 6981, 8038, 8422, 8714, 9512, 10120, 9823, 8743, 9129, 8710, 8680, 8162, 7306, 8124, 7870, 9387, 9556, 10093, 9620, 8285, 8466, 8160, 8034, 7717, 7461, 7767, 7925, 8623, 8945, 10078, 9179, 8037, 8488, 7874, 8647];\nconst f = arima(y, { order: [0, 1, 1], seasonal: { order: [0, 1, 1], period: 12 }, frequency: 12 });\nconst p = predictArima(f, 3);\np;",
+  "values": "[...f.coef, f.sigma2, f.loglik, ...p.pred, ...p.se]"
+ },
+ "ts-arima0": {
+  "code": "const y = [9007, 8106, 8928, 9137, 10017, 10826, 11317, 10744, 9713, 9938, 9161, 8927, 7750, 6981, 8038, 8422, 8714, 9512, 10120, 9823, 8743, 9129, 8710, 8680, 8162, 7306, 8124, 7870, 9387, 9556, 10093, 9620, 8285, 8466, 8160, 8034, 7717, 7461, 7767, 7925, 8623, 8945, 10078, 9179, 8037, 8488, 7874, 8647];\nconst g = arima0(y, { order: [1, 0, 0] });\ng;",
+  "values": "[...g.coef, g.sigma2, g.loglik, minRootModulus([-0.5, 0.06])]"
+ },
+ "ts-forecast-arima": {
+  "code": "const x = [1120, 1160, 963, 1210, 1160, 1160, 813, 1230, 1370, 1140, 995, 935, 1110, 994, 1020, 960, 1180, 799, 958, 1140, 1100, 1210, 1150, 1250, 1260, 1220, 1030, 1100, 774, 840, 874, 694, 940, 833, 701, 916, 692, 1020, 1050, 969];\nconst f = forecastArima(x, { order: [1, 1, 0], includeDrift: true });\nconst fc = forecastFromArima(f, { h: 3 });\nconst g = forecastArima(x, { order: [0, 1, 1], lambda: 0.5 });\nconst gc = forecastFromArima(g, { h: 2 });\nconst o = arimaorder(f);\no;",
+  "values": "[...f.coef, f.sigma2, f.aicc, ...fc.mean, ...fc.upper.map((r) => r[1]), ...g.coef, ...gc.mean, o.p, o.d, o.q]"
+ },
+ "ts-auto-arima": {
+  "code": "const x = [1120, 1160, 963, 1210, 1160, 1160, 813, 1230, 1370, 1140, 995, 935, 1110, 994, 1020, 960, 1180, 799, 958, 1140, 1100, 1210, 1150, 1250, 1260, 1220, 1030, 1100, 774, 840, 874, 694, 940, 833, 701, 916, 692, 1020, 1050, 969];\nconst f = autoArima(x);\nconst fc = forecastFromArima(f, { h: 3 });\nfc;",
+  "values": "[...f.arma, ...f.coef, f.aicc, ...fc.mean]"
+ },
+ "ts-ets": {
+  "code": "const y = [9007, 8106, 8928, 9137, 10017, 10826, 11317, 10744, 9713, 9938, 9161, 8927, 7750, 6981, 8038, 8422, 8714, 9512, 10120, 9823, 8743, 9129, 8710, 8680, 8162, 7306, 8124, 7870, 9387, 9556, 10093, 9620, 8285, 8466, 8160, 8034, 7717, 7461, 7767, 7925, 8623, 8945, 10078, 9179, 8037, 8488, 7874, 8647];\nconst x = [1120, 1160, 963, 1210, 1160, 1160, 813, 1230, 1370, 1140, 995, 935, 1110, 994, 1020, 960, 1180, 799, 958, 1140, 1100, 1210, 1150, 1250, 1260, 1220, 1030, 1100, 774, 840, 874, 694, 940, 833, 701, 916, 692, 1020, 1050, 969];\nconst f = ets(y, { frequency: 12, model: \"MNN\" });\nconst fc = forecastEts(f, { h: 3 });\nconst g = ets(x, { model: \"ANN\" });\nconst gc = forecastEts(g, { h: 3 });\ngc;",
+  "values": "[f.loglik, ...fc.mean, g.loglik, ...gc.mean, ...gc.upper.map((r) => r[1])]"
+ },
+ "ts-holt-winters": {
+  "code": "const y = [9007, 8106, 8928, 9137, 10017, 10826, 11317, 10744, 9713, 9938, 9161, 8927, 7750, 6981, 8038, 8422, 8714, 9512, 10120, 9823, 8743, 9129, 8710, 8680, 8162, 7306, 8124, 7870, 9387, 9556, 10093, 9620, 8285, 8466, 8160, 8034, 7717, 7461, 7767, 7925, 8623, 8945, 10078, 9179, 8037, 8488, 7874, 8647];\nconst f = holtWinters(y, { frequency: 12 });\nconst p = predictHoltWinters(f, { nAhead: 3, predictionInterval: true });\np;",
+  "values": "[f.alpha, f.beta, f.gamma, f.SSE, ...p.fit, ...p.upr]"
+ },
+ "ts-stl": {
+  "code": "const y = [9007, 8106, 8928, 9137, 10017, 10826, 11317, 10744, 9713, 9938, 9161, 8927, 7750, 6981, 8038, 8422, 8714, 9512, 10120, 9823, 8743, 9129, 8710, 8680, 8162, 7306, 8124, 7870, 9387, 9556, 10093, 9620, 8285, 8466, 8160, 8034, 7717, 7461, 7767, 7925, 8623, 8945, 10078, 9179, 8037, 8488, 7874, 8647];\nconst s = stl(y, { frequency: 12, sWindow: 7 });\ns;",
+  "values": "[...s.seasonal.slice(0, 12), ...s.trend.slice(0, 12), ...s.remainder.slice(0, 12)]"
+ },
+ "ts-stl-mstl": {
+  "code": "const y = [9007, 8106, 8928, 9137, 10017, 10826, 11317, 10744, 9713, 9938, 9161, 8927, 7750, 6981, 8038, 8422, 8714, 9512, 10120, 9823, 8743, 9129, 8710, 8680, 8162, 7306, 8124, 7870, 9387, 9556, 10093, 9620, 8285, 8466, 8160, 8034, 7717, 7461, 7767, 7925, 8623, 8945, 10078, 9179, 8037, 8488, 7874, 8647];\nconst m = mstl(y, { frequency: 12 });\nm;",
+  "values": "[...seasonalComponent(m).slice(0, 6), ...trendcycle(m).slice(0, 6), ...remainder(m).slice(0, 6), ...seasadj(m).slice(0, 6)]"
+ },
+ "ts-stlm-forecast": {
+  "code": "const y = [9007, 8106, 8928, 9137, 10017, 10826, 11317, 10744, 9713, 9938, 9161, 8927, 7750, 6981, 8038, 8422, 8714, 9512, 10120, 9823, 8743, 9129, 8710, 8680, 8162, 7306, 8124, 7870, 9387, 9556, 10093, 9620, 8285, 8466, 8160, 8034, 7717, 7461, 7767, 7925, 8623, 8945, 10078, 9179, 8037, 8488, 7874, 8647];\nconst a = forecastStlm(stlm(y, { frequency: 12 }), { h: 3 });\na;",
+  "values": "[...a.mean, ...a.upper.map((r) => r[1])]"
+ },
+ "ts-stlf": {
+  "code": "const y = [9007, 8106, 8928, 9137, 10017, 10826, 11317, 10744, 9713, 9938, 9161, 8927, 7750, 6981, 8038, 8422, 8714, 9512, 10120, 9823, 8743, 9129, 8710, 8680, 8162, 7306, 8124, 7870, 9387, 9556, 10093, 9620, 8285, 8466, 8160, 8034, 7717, 7461, 7767, 7925, 8623, 8945, 10078, 9179, 8037, 8488, 7874, 8647];\nconst b = stlf(y, { frequency: 12, h: 3 });\nb;",
+  "values": "[...b.mean, ...b.lower.map((r) => r[1])]"
+ },
+ "ts-forecast-generic": {
+  "code": "const x = [1120, 1160, 963, 1210, 1160, 1160, 813, 1230, 1370, 1140, 995, 935, 1110, 994, 1020, 960, 1180, 799, 958, 1140, 1100, 1210, 1150, 1250, 1260, 1220, 1030, 1100, 774, 840, 874, 694, 940, 833, 701, 916, 692, 1020, 1050, 969];\nconst c = forecast(ets(x, { model: \"ANN\" }), { h: 2 });\nc;",
+  "values": "[...c.mean, ...c.lower.flat(), ...c.upper.flat()]"
+ },
+ "ts-decompose-filter": {
+  "code": "const y = [9007, 8106, 8928, 9137, 10017, 10826, 11317, 10744, 9713, 9938, 9161, 8927, 7750, 6981, 8038, 8422, 8714, 9512, 10120, 9823, 8743, 9129, 8710, 8680, 8162, 7306, 8124, 7870, 9387, 9556, 10093, 9620, 8285, 8466, 8160, 8034, 7717, 7461, 7767, 7925, 8623, 8945, 10078, 9179, 8037, 8488, 7874, 8647];\nconst d = decompose(y, { frequency: 12, type: \"multiplicative\" });\nd;",
+  "values": "[...d.figure, ...d.trend.slice(6, 10), ...tsFilter(y.slice(0, 6), [0.5, 0.3], { method: \"recursive\" }), ...tsFilter(y.slice(0, 6), [0.25, 0.5, 0.25]).slice(1, 5)]"
+ },
+ "ts-ma": {
+  "code": "const y = [9007, 8106, 8928, 9137, 10017, 10826, 11317, 10744, 9713, 9938, 9161, 8927, 7750, 6981, 8038, 8422, 8714, 9512, 10120, 9823, 8743, 9129, 8710, 8680, 8162, 7306, 8124, 7870, 9387, 9556, 10093, 9620, 8285, 8466, 8160, 8034, 7717, 7461, 7767, 7925, 8623, 8945, 10078, 9179, 8037, 8488, 7874, 8647];\ny;",
+  "values": "[...ma(y.slice(0, 16), 12).slice(6, 10), ...ma(y.slice(0, 8), 3).slice(1, 7)]"
+ },
+ "ts-diffinv": {
+  "code": "[...diffinv([1, 2, 3, 4], { lag: 2, xi: [1, 1] }), ...diffinv([1, -1, 2, 0.5], { differences: 2, xi: [3, 5] })];",
+  "values": null
+ },
+ "ts-ar": {
+  "code": "const x = [1120, 1160, 963, 1210, 1160, 1160, 813, 1230, 1370, 1140, 995, 935, 1110, 994, 1020, 960, 1180, 799, 958, 1140, 1100, 1210, 1150, 1250, 1260, 1220, 1030, 1100, 774, 840, 874, 694, 940, 833, 701, 916, 692, 1020, 1050, 969];\nconst f = ar(x);\nconst b = ar(x, { method: \"burg\" });\nconst p = predictAr(f, 3);\nconst s = specAr(x, { nFreq: 4 });\ns;",
+  "values": "[f.order, ...f.ar, f.varPred, ...b.ar, ...p.pred, ...p.se, ...s.spec]"
+ },
+ "ts-residual-tests": {
+  "code": "const x = [1120, 1160, 963, 1210, 1160, 1160, 813, 1230, 1370, 1140, 995, 935, 1110, 994, 1020, 960, 1180, 799, 958, 1140, 1100, 1210, 1150, 1250, 1260, 1220, 1030, 1100, 774, 840, 874, 694, 940, 833, 701, 916, 692, 1020, 1050, 969];\nconst a = boxTest(x, { lag: 5 });\nconst b = boxTest(x, { lag: 5, type: \"Ljung-Box\", fitdf: 1 });\nb;",
+  "values": "[a.statistic, a.pValue, b.statistic, b.pValue]"
+ },
+ "ts-checkresiduals": {
+  "code": "const x = [1120, 1160, 963, 1210, 1160, 1160, 813, 1230, 1370, 1140, 995, 935, 1110, 994, 1020, 960, 1180, 799, 958, 1140, 1100, 1210, 1150, 1250, 1260, 1220, 1030, 1100, 774, 840, 874, 694, 940, 833, 701, 916, 692, 1020, 1050, 969];\nconst f = forecastArima(x, { order: [1, 1, 0] });\nconst c = checkresiduals(f.residuals, { df: 1 });\nc;",
+  "values": "[c.statistic, c.pValue, c.lag]"
+ },
+ "ts-simple-forecasts": {
+  "code": "const y = [9007, 8106, 8928, 9137, 10017, 10826, 11317, 10744, 9713, 9938, 9161, 8927, 7750, 6981, 8038, 8422, 8714, 9512, 10120, 9823, 8743, 9129, 8710, 8680, 8162, 7306, 8124, 7870, 9387, 9556, 10093, 9620, 8285, 8466, 8160, 8034, 7717, 7461, 7767, 7925, 8623, 8945, 10078, 9179, 8037, 8488, 7874, 8647];\nconst a = meanf(y, { h: 2 });\nconst b = naive(y, { h: 2 });\nconst c = snaive(y, { frequency: 12, h: 2 });\nconst d = rwf(y, { h: 2, drift: true });\nd;",
+  "values": "[...a.mean, ...a.upper.map((r) => r[1]), ...b.upper.map((r) => r[1]), ...c.mean, ...c.upper.map((r) => r[1]), ...d.mean, ...d.upper.map((r) => r[1])]"
+ },
+ "ts-smoothing-methods": {
+  "code": "const x = [1120, 1160, 963, 1210, 1160, 1160, 813, 1230, 1370, 1140, 995, 935, 1110, 994, 1020, 960, 1180, 799, 958, 1140, 1100, 1210, 1150, 1250, 1260, 1220, 1030, 1100, 774, 840, 874, 694, 940, 833, 701, 916, 692, 1020, 1050, 969];\nconst a = ses(x, { h: 2 });\nconst b = holt(x, { h: 2 });\nb;",
+  "values": "[...a.mean, ...a.upper.map((r) => r[1]), ...b.mean, ...b.upper.map((r) => r[1])]"
+ },
+ "ts-hw": {
+  "code": "const y = [9007, 8106, 8928, 9137, 10017, 10826, 11317, 10744, 9713, 9938, 9161, 8927, 7750, 6981, 8038, 8422, 8714, 9512, 10120, 9823, 8743, 9129, 8710, 8680, 8162, 7306, 8124, 7870, 9387, 9556, 10093, 9620, 8285, 8466, 8160, 8034, 7717, 7461, 7767, 7925, 8623, 8945, 10078, 9179, 8037, 8488, 7874, 8647];\ny;",
+  "values": "hw(y, { frequency: 12, h: 6, initial: \"simple\" }).mean"
+ },
+ "ts-thetaf": {
+  "code": "const x = [1120, 1160, 963, 1210, 1160, 1160, 813, 1230, 1370, 1140, 995, 935, 1110, 994, 1020, 960, 1180, 799, 958, 1140, 1100, 1210, 1150, 1250, 1260, 1220, 1030, 1100, 774, 840, 874, 694, 940, 833, 701, 916, 692, 1020, 1050, 969];\nconst f = thetaf(x, { h: 3 });\nf;",
+  "values": "[...f.mean, ...f.lower.map((r) => r[1]), ...f.upper.map((r) => r[1])]"
+ },
+ "ts-croston": {
+  "code": "const d = [0, 2, 0, 0, 3, 0, 1, 0, 0, 4, 2, 0];\nd;",
+  "values": "[...croston(d, { h: 1 }).mean, ...croston(d, { h: 1, alpha: 0.3 }).mean]"
+ },
+ "ts-tslm": {
+  "code": "const y = [9007, 8106, 8928, 9137, 10017, 10826, 11317, 10744, 9713, 9938, 9161, 8927, 7750, 6981, 8038, 8422, 8714, 9512, 10120, 9823, 8743, 9129, 8710, 8680, 8162, 7306, 8124, 7870, 9387, 9556, 10093, 9620, 8285, 8466, 8160, 8034, 7717, 7461, 7767, 7925, 8623, 8945, 10078, 9179, 8037, 8488, 7874, 8647];\ny;",
+  "values": "tslm(y, { frequency: 12 }).coefficients"
+ },
+ "ts-box-cox": {
+  "code": "const y = [9007, 8106, 8928, 9137, 10017, 10826, 11317, 10744, 9713, 9938, 9161, 8927, 7750, 6981, 8038, 8422, 8714, 9512, 10120, 9823, 8743, 9129, 8710, 8680, 8162, 7306, 8124, 7870, 9387, 9556, 10093, 9620, 8285, 8466, 8160, 8034, 7717, 7461, 7767, 7925, 8623, 8945, 10078, 9179, 8037, 8488, 7874, 8647];\nconst z = boxCox(y.slice(0, 3), 0.3);\nz;",
+  "values": "[...z, ...invBoxCox(z, 0.3, { biasadj: true, fvar: 0.01 }), boxCoxLambda(y, { frequency: 12 }), boxCoxLambda(y, { frequency: 12, method: \"loglik\" })]"
+ },
+ "ts-differencing": {
+  "code": "const x = [1120, 1160, 963, 1210, 1160, 1160, 813, 1230, 1370, 1140, 995, 935, 1110, 994, 1020, 960, 1180, 799, 958, 1140, 1100, 1210, 1150, 1250, 1260, 1220, 1030, 1100, 774, 840, 874, 694, 940, 833, 701, 916, 692, 1020, 1050, 969];\nconst l = Math.trunc(4 * (x.length / 100) ** 0.25);\nconst s = kpssStatistic(x, \"level\", l);\ns;",
+  "values": "[ndiffs(x), ndiffs(x, { test: \"adf\" }), ndiffs(x, { test: \"pp\" }), s, kpssPValue(s, \"level\")]"
+ },
+ "ts-nsdiffs-ocsb": {
+  "code": "const y = [9007, 8106, 8928, 9137, 10017, 10826, 11317, 10744, 9713, 9938, 9161, 8927, 7750, 6981, 8038, 8422, 8714, 9512, 10120, 9823, 8743, 9129, 8710, 8680, 8162, 7306, 8124, 7870, 9387, 9556, 10093, 9620, 8285, 8466, 8160, 8034, 7717, 7461, 7767, 7925, 8623, 8945, 10078, 9179, 8037, 8488, 7874, 8647];\nconst o = ocsbTest(y, { frequency: 12 });\no;",
+  "values": "[nsdiffs(y, { frequency: 12 }), nsdiffs(y, { frequency: 12, test: \"ocsb\" }), o.statistic, ocsbCritical(12)]"
+ },
+ "ts-accuracy-cv": {
+  "code": "const x = [1120, 1160, 963, 1210, 1160, 1160, 813, 1230, 1370, 1140, 995, 935, 1110, 994, 1020, 960, 1180, 799, 958, 1140, 1100, 1210, 1150, 1250, 1260, 1220, 1030, 1100, 774, 840, 874, 694, 940, 833, 701, 916, 692, 1020, 1050, 969];\nconst f = forecastArima(x, { order: [0, 1, 1] });\nconst a = accuracy({ y: x, fitted: f.fitted }).training;\na;",
+  "values": "[a.ME, a.RMSE, a.MAE, a.MPE, a.MAPE, a.MASE, a.ACF1]"
+ },
+ "ts-dm-test": {
+  "code": "const x = [1120, 1160, 963, 1210, 1160, 1160, 813, 1230, 1370, 1140, 995, 935, 1110, 994, 1020, 960, 1180, 799, 958, 1140, 1100, 1210, 1150, 1250, 1260, 1220, 1030, 1100, 774, 840, 874, 694, 940, 833, 701, 916, 692, 1020, 1050, 969];\nconst f = forecastArima(x, { order: [0, 1, 1] });\nconst e1 = f.residuals.slice(1), e2 = x.slice(1).map((v, i) => v - x[i]);\nconst a = dmTest(e1, e2);\nconst b = dmTest(e1, e2, { alternative: \"less\", power: 1 });\nb;",
+  "values": "[a.statistic, a.pValue, b.statistic, b.pValue]"
+ },
+ "ts-cv-lm": {
+  "code": "const x = [1120, 1160, 963, 1210, 1160, 1160, 813, 1230, 1370, 1140, 995, 935, 1110, 994, 1020, 960, 1180, 799, 958, 1140, 1100, 1210, 1150, 1250, 1260, 1220, 1030, 1100, 774, 840, 874, 694, 940, 833, 701, 916, 692, 1020, 1050, 969];\nconst cv = cvLm(x.map((_, t) => [t + 1]), x);\ncv;",
+  "values": "[cv.CV, cv.AIC, cv.AICc, cv.BIC, cv.AdjR2]"
+ },
+ "ts-tscv": {
+  "code": "const x = [1120, 1160, 963, 1210, 1160, 1160, 813, 1230, 1370, 1140, 995, 935, 1110, 994, 1020, 960, 1180, 799, 958, 1140, 1100, 1210, 1150, 1250, 1260, 1220, 1030, 1100, 774, 840, 874, 694, 940, 833, 701, 916, 692, 1020, 1050, 969];\nconst t = tsCV(x.slice(0, 12), (s, h) => naive(s, { h }).mean, { h: 2 });\nt;",
+  "values": "t.flat().filter((v) => !Number.isNaN(v))"
+ },
+ "ts-calendar-regressors": {
+  "code": "[...fourier({ frequency: 12, K: 2, n: 3 }).columns.flat(), ...seasonaldummy({ frequency: 4, n: 5 }).flat()];",
+  "values": null
+ },
+ "ts-monthdays-bizdays": {
+  "code": "[...monthdays({ startYear: 2024, n: 12 }), ...bizdays({ startYear: 2024, n: 12 })];",
+  "values": null
+ },
+ "ts-easter": {
+  "code": "[...easter({ startYear: 2024, n: 4 }), ...easterSunday(2025), ...easterSunday(2038)];",
+  "values": null
+ },
+ "ts-missing-outliers": {
+  "code": "const y = [9007, 8106, 8928, 9137, 10017, 10826, 11317, 10744, 9713, 9938, 9161, 8927, 7750, 6981, 8038, 8422, 8714, 9512, 10120, 9823, 8743, 9129, 8710, 8680, 8162, 7306, 8124, 7870, 9387, 9556, 10093, 9620, 8285, 8466, 8160, 8034, 7717, 7461, 7767, 7925, 8623, 8945, 10078, 9179, 8037, 8488, 7874, 8647];\nconst z = y.slice(0, 47).map((v, i) => (i === 20 ? NaN : i === 30 ? v + 4000 : v));\nconst o = tsoutliers(z, { frequency: 12 });\no;",
+  "values": "[...o.index.map((i) => i + 1), ...o.replacements, ...tsclean(z, { frequency: 12 }).slice(19, 32)]"
+ },
+ "ts-findfrequency": {
+  "code": "const y = [9007, 8106, 8928, 9137, 10017, 10826, 11317, 10744, 9713, 9938, 9161, 8927, 7750, 6981, 8038, 8422, 8714, 9512, 10120, 9823, 8743, 9129, 8710, 8680, 8162, 7306, 8124, 7870, 9387, 9556, 10093, 9620, 8285, 8466, 8160, 8034, 7717, 7461, 7767, 7925, 8623, 8945, 10078, 9179, 8037, 8488, 7874, 8647];\nconst x = [1120, 1160, 963, 1210, 1160, 1160, 813, 1230, 1370, 1140, 995, 935, 1110, 994, 1020, 960, 1180, 799, 958, 1140, 1100, 1210, 1150, 1250, 1260, 1220, 1030, 1100, 774, 840, 874, 694, 940, 833, 701, 916, 692, 1020, 1050, 969];\nx;",
+  "values": "[findfrequency(y), findfrequency(x)]"
+ },
+ "ts-na-interp": {
+  "code": "const y = [9007, 8106, 8928, 9137, 10017, 10826, 11317, 10744, 9713, 9938, 9161, 8927, 7750, 6981, 8038, 8422, 8714, 9512, 10120, 9823, 8743, 9129, 8710, 8680, 8162, 7306, 8124, 7870, 9387, 9556, 10093, 9620, 8285, 8466, 8160, 8034, 7717, 7461, 7767, 7925, 8623, 8945, 10078, 9179, 8037, 8488, 7874, 8647];\nconst x = [1120, 1160, 963, 1210, 1160, 1160, 813, 1230, 1370, 1140, 995, 935, 1110, 994, 1020, 960, 1180, 799, 958, 1140, 1100, 1210, 1150, 1250, 1260, 1220, 1030, 1100, 774, 840, 874, 694, 940, 833, 701, 916, 692, 1020, 1050, 969];\nconst z = y.slice(0, 47).map((v, i) => (i === 20 || i === 33 ? NaN : v));\nconst w = x.map((v, i) => (i === 5 || i === 6 ? NaN : v));\nconst a = naInterp(z, { frequency: 12 });\nconst b = naInterp(w);\nb;",
+  "values": "[a[20], a[33], b[5], b[6]]"
+ },
+ "ts-tseries-tests": {
+  "code": "const x = [1120, 1160, 963, 1210, 1160, 1160, 813, 1230, 1370, 1140, 995, 935, 1110, 994, 1020, 960, 1180, 799, 958, 1140, 1100, 1210, 1150, 1250, 1260, 1220, 1030, 1100, 774, 840, 874, 694, 940, 833, 701, 916, 692, 1020, 1050, 969];\nx;",
+  "values": "[adfTest(x), kpssTest(x), ppTest(x)].flatMap((r) => [r.statistic, r.parameter, r.pValue])"
+ },
+ "ts-po-test": {
+  "code": "const x = [1120, 1160, 963, 1210, 1160, 1160, 813, 1230, 1370, 1140, 995, 935, 1110, 994, 1020, 960, 1180, 799, 958, 1140, 1100, 1210, 1150, 1250, 1260, 1220, 1030, 1100, 774, 840, 874, 694, 940, 833, 701, 916, 692, 1020, 1050, 969];\nconst z = x.map((v, i) => v * 0.5 + 30 * Math.sin(i));\nconst r = poTest(x.map((v, i) => [v, z[i]]));\nr;",
+  "values": "[r.statistic, r.parameter, r.pValue]"
+ },
+ "ts-jarque-bera": {
+  "code": "const x = [1120, 1160, 963, 1210, 1160, 1160, 813, 1230, 1370, 1140, 995, 935, 1110, 994, 1020, 960, 1180, 799, 958, 1140, 1100, 1210, 1150, 1250, 1260, 1220, 1030, 1100, 774, 840, 874, 694, 940, 833, 701, 916, 692, 1020, 1050, 969];\nconst r = jarqueBeraTest(x);\nr;",
+  "values": "[r.statistic, r.parameter, r.pValue]"
+ },
+ "ts-runs-test": {
+  "code": "const x = [1120, 1160, 963, 1210, 1160, 1160, 813, 1230, 1370, 1140, 995, 935, 1110, 994, 1020, 960, 1180, 799, 958, 1140, 1100, 1210, 1150, 1250, 1260, 1220, 1030, 1100, 774, 840, 874, 694, 940, 833, 701, 916, 692, 1020, 1050, 969];\nconst r = runsTest(x.map((v) => v > 1000));\nr;",
+  "values": "[r.statistic, r.pValue]"
+ },
+ "ts-nonlinearity-tests": {
+  "code": "const x = [1120, 1160, 963, 1210, 1160, 1160, 813, 1230, 1370, 1140, 995, 935, 1110, 994, 1020, 960, 1180, 799, 958, 1140, 1100, 1210, 1150, 1250, 1260, 1220, 1030, 1100, 774, 840, 874, 694, 940, 833, 701, 916, 692, 1020, 1050, 969];\nx;",
+  "values": "[terasvirtaTest(x), whiteTest(x, { seed: 1 })].flatMap((r) => [r.statistic, r.parameter, r.pValue])"
+ },
+ "ts-supsmu": {
+  "code": "const x = [1120, 1160, 963, 1210, 1160, 1160, 813, 1230, 1370, 1140, 995, 935, 1110, 994, 1020, 960, 1180, 799, 958, 1140, 1100, 1210, 1150, 1250, 1260, 1220, 1030, 1100, 774, 840, 874, 694, 940, 833, 701, 916, 692, 1020, 1050, 969];\nconst t = x.map((_, i) => i + 1);\nt;",
+  "values": "[...supsmu(t, x).y.slice(0, 4), ...supsmu(t, x, { bass: 5 }).y.slice(0, 4), ...supsmu(t, x, { span: 0.3 }).y.slice(0, 4)]"
+ },
+ "meta-generic": {
+  "code": "const m = metagen([0.12, -0.35, 0.08, -0.51, -0.22, 0.31, -0.18, -0.44], [0.21, 0.18, 0.25, 0.3, 0.15, 0.27, 0.19, 0.22]);\nconst h = heterogeneityIntervals(m.Q, m.k, 0.95);\nconst j = genqInterval([0.12, -0.35, 0.08, -0.51, -0.22, 0.31, -0.18, -0.44], [0.21, 0.18, 0.25, 0.3, 0.15, 0.27, 0.19, 0.22].map((s) => s * s), [0.21, 0.18, 0.25, 0.3, 0.15, 0.27, 0.19, 0.22].map((s) => 1 / s), 0.95);\nj;",
+  "values": "[m[\"TE.common\"], m[\"TE.random\"], m[\"seTE.random\"], m.tau2, m[\"lower.tau2\"], m[\"upper.tau2\"], m.Q, m.I2, h.lH, h.uH, h.lI2, h.uI2, ...j, pWeightedChisq(3, [0.5, 0.5, 0.5])]"
+ },
+ "meta-binary-continuous": {
+  "code": "const b = metabin([12, 8, 20, 5], [100, 80, 150, 60], [20, 15, 28, 10], [100, 85, 148, 62]);\nconst c = metacont([30, 25, 40], [5.1, 4.8, 6.0], [1.2, 1.1, 1.5], [32, 24, 41], [5.6, 5.5, 6.3], [1.3, 1.0, 1.4], { sm: \"SMD\" });\nconst i = metainc([5, 8, 3], [1000, 1500, 800], [10, 12, 9], [1100, 1400, 900]);\nconst r = metacor([0.3, 0.45, 0.2, 0.5], [50, 80, 40, 60]);\nr;",
+  "values": "[b[\"TE.common\"], b[\"TE.random\"], b.tau2, c[\"TE.random\"], c[\"seTE.random\"], i[\"TE.common\"], i[\"TE.random\"], r[\"TE.random\"], r.I2]"
+ },
+ "meta-single-groups": {
+  "code": "const a = metamean([20, 30, 25], [5.2, 4.9, 5.5], [1.1, 1.3, 0.9]);\nconst b = metarate([4, 9, 6], [200, 350, 260]);\nconst c = metaprop([12, 30, 8, 22], [80, 120, 60, 100]);\nconst g = metapropGlmm([12, 30, 8, 22], [80, 120, 60, 100]);\ng;",
+  "values": "[a[\"TE.random\"], b[\"TE.random\"], b.tau2, c[\"TE.common\"], c[\"TE.random\"], g[\"TE.random\"], g.tau2]"
+ },
+ "meta-bias-influence": {
+  "code": "const te = [0.12, -0.35, 0.08, -0.51, -0.22, 0.31, -0.18, -0.44], se = [0.21, 0.18, 0.25, 0.3, 0.15, 0.27, 0.19, 0.22];\nconst m = metagen(te, se);\nconst g = [1, 1, 2, 2, 1, 2, 1, 2];\nconst s = metaSubgroup(m, g, (rows) => metagen(rows.map((i) => te[i]), rows.map((i) => se[i])));\nconst e = metabias(m);\nconst r = metareg(m, [1, 2, 3, 4, 5, 6, 7, 8].map((v) => [v]));\nconst l = metainf(m, { pooled: \"random\" });\nconst c = metacum(m, { pooled: \"random\" });\nconst b = baujat(m);\nconst t = trimfill(m);\nt;",
+  "values": "[...s[\"TE.random.w\"], e.statistic, e.pValue, r.beta.rows[1][0], l.TE[0], c.TE[7], ...b.x.slice(0, 2), t.k0, t.meta[\"TE.random\"]]"
+ },
+ "netmeta-basic": {
+  "code": "const TE = [0.25, 0.4, 0.15, 0.3, 0.55, 0.2, 0.1], seTE = [0.1, 0.12, 0.11, 0.14, 0.13, 0.1, 0.15], t1 = [\"A\", \"A\", \"B\", \"A\", \"C\", \"B\", \"A\"], t2 = [\"B\", \"C\", \"C\", \"D\", \"D\", \"D\", \"B\"], st = [\"s1\", \"s2\", \"s3\", \"s4\", \"s5\", \"s6\", \"s7\"];\nconst n = netmeta(TE, seTE, t1, t2, st, { referenceGroup: \"A\" });\nconst v = (k) => n[k].values.map((r) => r[0]);\nconst p = netrank(n);\nconst s = netsplit(n);\nconst l = netleague(n, { digits: 4 });\nconst d = decompDesign(n);\nconst pr = netmeasures(n).proportion;\npr;",
+  "values": "[...v(\"TE.random\"), ...v(\"seTE.random\"), n.tau2, n.Q, p.A, p.B, p.C, p.D, ...s[\"indirect.random\"].TE, ...s[\"prop.random\"], parseFloat(l[1][0]), ...d[\"Q.decomp\"].Q, pr[\"A:B\"]]"
+ },
+ "netmeta-components": {
+  "code": "const p = pairwise({ treat: [\"A\", \"B\", \"A\", \"C\", \"B\", \"C\"], studlab: [\"p1\", \"p1\", \"p2\", \"p2\", \"p3\", \"p3\"], n: [50, 48, 30, 32, 40, 42], event: [10, 6, 8, 3, 4, 9] }, { sm: \"OR\" });\nconst c = netconnection([\"A\", \"A\", \"C\", \"E\"], [\"B\", \"C\", \"D\", \"F\"]);\nconst te = [-0.8, -0.35, -0.4, -0.45, -0.95, -0.25], se = [0.2, 0.22, 0.18, 0.25, 0.21, 0.19];\nconst t1 = [\"A+B\", \"A+B\", \"A\", \"B\", \"A+C\", \"C\"], t2 = [\"P\", \"A\", \"P\", \"P\", \"P\", \"P\"], st = [\"c1\", \"c2\", \"c3\", \"c4\", \"c5\", \"c6\"];\nconst k = netcomb(netmeta(te, se, t1, t2, st, { referenceGroup: \"P\" }), { inactive: \"P\" });\nconst d = discomb(te, se, t1, t2, st, { inactive: \"P\" });\nconst o = netposet([[0.9, 0.2], [0.5, 0.6], [0.1, 0.7]]);\no;",
+  "values": "[...p.TE, ...p.seTE, c[\"n.subnets\"], ...k[\"Comp.random\"], ...d[\"Comp.common\"], ...o.flat()]"
+ },
+ "desc-density": {
+  "code": "const y = [3.1, 1.2, 5.5, 1.2, 9.0, 4.4, 6.3, 2.8, 7.7, 0.4];\nconst d = density(y);\nconst e = density(y, { kernel: \"epanechnikov\" });\nconst w = density(y, { weights: y.map((v) => v / 41.6) });\nw;",
+  "values": "[d.bw, d.y[100], d.y[255], d.y[400], e.y[255], w.y[255], bwNrd0(y), bwNrd(y)]"
+ },
+ "desc-qq-boxplot": {
+  "code": "const y = [3.1, 1.2, 5.5, 1.2, 9.0, 4.4, 6.3, 2.8, 7.7, 0.4];\nconst q = qqnorm(y);\nconst l = qqline(y);\nconst b = boxplotStats([...y, 30]);\nb;",
+  "values": "[...ppoints(4), ...q.x, l.intercept, l.slope, ...b.stats, b.n, ...b.conf, ...b.out]"
+ },
+ "desc-lowess": {
+  "code": "const x = [1, 2, 3, 4, 10, 6, 7], y = [1.1, 1.9, 3.2, 3.9, 7, 5.5, 6.1];\nx;",
+  "values": "[...lowess(x, y).y, ...lowess(x, y, { f: 0.5, iter: 0 }).y]"
+ },
+ "lm-influence": {
+  "code": "const fit = lm([1, 2, 3, 4, 10, 6, 7], [1.1, 1.9, 3.2, 3.9, 7, 5.5, 6.1]);\nfit;",
+  "values": "[...lmHatvalues(fit), ...lmRstandard(fit), ...lmRstandard(fit, { type: \"predictive\" }), ...lmRstudent(fit), ...lmCooksDistance(fit)]"
+ },
+ "plot-survival": {
+  "code": "const d = survPlotData(survfit([5, 8, 12, 12, 20, 3, 9, 9, 15, 22, 30, 4], [1, 0, 1, 1, 0, 1, 1, 0, 1, 0, 1, 1], { group: [\"a\", \"a\", \"a\", \"a\", \"a\", \"b\", \"b\", \"b\", \"b\", \"b\", \"b\", \"b\"] }));\nd;",
+  "values": "[...d.layers.steps.map((r) => r.y), ...d.layers.riskTable.map((r) => r.nRisk)]"
+ },
+ "plot-cuminc": {
+  "code": "const c = cumincPlotData(cuminc([1, 2, 3, 4, 5, 6, 7, 8], [1, 2, 1, 0, 2, 1, 1, 0]));\nc;",
+  "values": "c.layers.steps.map((r) => r.y)"
+ },
+ "plot-meta": {
+  "code": "const m = metagen([0.21, 0.52, -0.08, 0.35, 0.11, 0.62], [0.11, 0.21, 0.16, 0.12, 0.09, 0.3]);\nconst f = forestPlotData(m);\nf;",
+  "values": "[...f.layers.studies.map((s) => s.lower), ...f.layers.studies.map((s) => s.upper), ...f.layers.studies.map((s) => s.weight), ...f.layers.pooled.map((p) => p.estimate)]"
+ },
+ "plot-funnel": {
+  "code": "const m = metagen([0.21, 0.52, -0.08, 0.35, 0.11, 0.62], [0.11, 0.21, 0.16, 0.12, 0.09, 0.3]);\nconst f = funnelPlotData(m);\nconst u = f.layers.region.at(-1);\nu;",
+  "values": "[...f.layers.studies.map((s) => s.x), ...f.layers.studies.map((s) => s.y), u.xmin, u.xmax]"
+ },
+ "plot-netgraph": {
+  "code": "const n = netgraphData(netmeta([0.3, 0.5, 0.2, 0.4], [0.1, 0.2, 0.15, 0.2], [\"A\", \"A\", \"B\", \"A\"], [\"B\", \"C\", \"C\", \"B\"], [\"s1\", \"s2\", \"s3\", \"s4\"]));\nn;",
+  "values": "n.layers.edges.map((e) => e.studies)"
+ },
+ "plot-distributions": {
+  "code": "const y = [3.1, 1.2, 5.5, 1.2, 9.0, 4.4, 6.3, 2.8, 7.7, 0.4];\nconst q = qqPlotData(y);\nconst d = densityPlotData(y);\nd;",
+  "values": "[...q.layers.points.map((p) => p.x), ...q.layers.points.map((p) => p.y), d.layers.curve[0].x, d.layers.curve[255].y, d.layers.curve[511].x]"
+ },
+ "plot-boxplot": {
+  "code": "const y = [3.1, 1.2, 5.5, 1.2, 9.0, 4.4, 6.3, 2.8, 7.7, 0.4];\nconst b = boxplotData({ a: y, b: [2, 3, 3, 5, 12] });\nb;",
+  "values": "[...b.layers.boxes.flatMap((r) => [r.lower, r.q1, r.median, r.q3, r.upper]), ...b.layers.outliers.map((r) => r.y)]"
+ },
+ "plot-ecdf-hist": {
+  "code": "const y = [3.1, 1.2, 5.5, 1.2, 9.0, 4.4, 6.3, 2.8, 7.7, 0.4];\nconst e = ecdfPlotData(y);\nconst h = histPlotData(y);\nh;",
+  "values": "[...e.layers.steps.map((r) => r.y), ...h.layers.bars.map((r) => r.count), ...h.layers.bars.map((r) => r.density)]"
+ },
+ "plot-models": {
+  "code": "const fit = lm([1, 2, 3, 4, 10, 6, 7], [1.1, 1.9, 3.2, 3.9, 7, 5.5, 6.1]);\nconst g = lmDiagnosticsData(fit);\ng;",
+  "values": "[...g.layers.residualsFittedSmooth.map((r) => r.y), ...g.layers.leverage.map((r) => r.x), ...g.layers.leverage.map((r) => r.cooks)]"
+ },
+ "plot-coef": {
+  "code": "const fit = lm([1, 2, 3, 4, 10, 6, 7], [1.1, 1.9, 3.2, 3.9, 7, 5.5, 6.1]);\nconst c = coefPlotData(fit).layers.coefficients;\nc;",
+  "values": "[...c.map((r) => r.estimate), ...c.map((r) => r.lower), ...c.map((r) => r.upper)]"
+ },
+ "plot-prediction-band": {
+  "code": "const fit = lm([1, 2, 3, 4, 10, 6, 7], [1.1, 1.9, 3.2, 3.9, 7, 5.5, 6.1]);\nconst p = predictionBandData(fit, [2, 8]).layers.band;\np;",
+  "values": "p.flatMap((r) => [r.fit, r.confLower, r.confUpper, r.predLower, r.predUpper])"
+ },
+ "plot-roc-acf": {
+  "code": "const r = rocPlotData(roc([0, 0, 1, 1, 0, 1, 0, 1], [0.1, 0.4, 0.35, 0.8, 0.2, 0.9, 0.5, 0.7]));\nr;",
+  "values": "[r.meta.auc, r.layers.best[0].youden, ...r.layers.curve.map((p) => p.x), ...r.layers.curve.map((p) => p.y)]"
+ },
+ "plot-acf": {
+  "code": "const a = acfPlotData(acf([1, 3, 2, 5, 4, 6, 5, 8, 7, 9, 8, 10]));\na;",
+  "values": "[...a.layers.bars.map((r) => r.acf), a.meta.clim]"
+ },
+ "plot-forecast": {
+  "code": "const s = [1, 3, 2, 5, 4, 6, 5, 8, 7, 9, 8, 10];\nconst f = forecastPlotData(s, meanf(s, { h: 2 }));\nf;",
+  "values": "[...f.layers.mean.map((m) => m.y), ...f.layers.intervals.map((r) => r.lower), ...f.layers.intervals.map((r) => r.upper)]"
+ },
+ "plot-multivariate": {
+  "code": "const hc = hclust(dist([1, 2, 6, 7, 15, 16.5, 30, 3.5].map((v) => [v])));\nconst n = dendrogramData(hc).layers.nodes;\nn;",
+  "values": "[...n.map((r) => r.x).sort((u, v) => u - v), ...n.map((r) => r.y).sort((u, v) => u - v)]"
+ },
+ "plot-biplot": {
+  "code": "const b = biplotData(prcomp([[1, 2], [2, 3.5], [3, 3], [4, 6], [5, 5.5]]));\nb;",
+  "values": "[...b.layers.observations.map((r) => Math.abs(r.x)), ...b.layers.variables.map((r) => Math.abs(r.x))]"
+ },
+ "emm-means-pairs": {
+  "code": "(e => { const s = emmSummary(e).data; const p = emmSummary(pairs(e)).data; return [...s.emmean, ...s.SE, ...s[\"lower.CL\"], ...p.estimate, ...p[\"p.value\"]]; })(emmeans(lm(\"y ~ A * B\", { A: [\"a1\",\"a1\",\"a1\",\"a1\",\"a2\",\"a2\",\"a2\",\"a2\",\"a3\",\"a3\",\"a3\",\"a3\",\"a1\",\"a1\",\"a2\",\"a2\",\"a2\",\"a3\",\"a3\",\"a3\"], B: [\"b1\",\"b2\",\"b1\",\"b2\",\"b1\",\"b2\",\"b1\",\"b2\",\"b1\",\"b2\",\"b1\",\"b2\",\"b1\",\"b2\",\"b1\",\"b2\",\"b1\",\"b2\",\"b1\",\"b2\"], x: [1.2, 2.5, 3.1, 4.8, 5.0, 6.3, 1.0, 2.2, 3.9, 4.1, 5.7, 0.8, 1.9, 2.8, 3.3, 4.6, 5.2, 6.9, 2.4, 3.6], y: [5.1, 6.4, 6.9, 8.2, 7.4, 9.9, 5.8, 7.1, 9.3, 9.0, 11.2, 7.4, 5.6, 7.0, 7.9, 9.6, 8.8, 12.1, 8.3, 9.9], z: [0, 1, 0, 1, 1, 1, 0, 1, 1, 1, 1, 0, 0, 0, 1, 1, 0, 1, 1, 1], s: [\"s1\",\"s1\",\"s2\",\"s2\",\"s3\",\"s3\",\"s4\",\"s4\",\"s5\",\"s5\",\"s6\",\"s6\",\"s7\",\"s7\",\"s8\",\"s8\",\"s9\",\"s9\",\"s10\",\"s10\"] }), \"A\"));",
+  "values": null
+ },
+ "emm-contrast-adjust": {
+  "code": "(e => { const c = contrast(e, \"trt.vs.ctrl\"); return [...[\"sidak\", \"bonferroni\", \"holm\", \"scheffe\"].flatMap((a) => emmSummary(c, { adjust: a }).data[\"p.value\"]), ...emmSummary(contrast(e, \"poly\")).data.estimate]; })(emmeans(lm(\"y ~ A + B + x\", { A: [\"a1\",\"a1\",\"a1\",\"a1\",\"a2\",\"a2\",\"a2\",\"a2\",\"a3\",\"a3\",\"a3\",\"a3\",\"a1\",\"a1\",\"a2\",\"a2\",\"a2\",\"a3\",\"a3\",\"a3\"], B: [\"b1\",\"b2\",\"b1\",\"b2\",\"b1\",\"b2\",\"b1\",\"b2\",\"b1\",\"b2\",\"b1\",\"b2\",\"b1\",\"b2\",\"b1\",\"b2\",\"b1\",\"b2\",\"b1\",\"b2\"], x: [1.2, 2.5, 3.1, 4.8, 5.0, 6.3, 1.0, 2.2, 3.9, 4.1, 5.7, 0.8, 1.9, 2.8, 3.3, 4.6, 5.2, 6.9, 2.4, 3.6], y: [5.1, 6.4, 6.9, 8.2, 7.4, 9.9, 5.8, 7.1, 9.3, 9.0, 11.2, 7.4, 5.6, 7.0, 7.9, 9.6, 8.8, 12.1, 8.3, 9.9], z: [0, 1, 0, 1, 1, 1, 0, 1, 1, 1, 1, 0, 0, 0, 1, 1, 0, 1, 1, 1], s: [\"s1\",\"s1\",\"s2\",\"s2\",\"s3\",\"s3\",\"s4\",\"s4\",\"s5\",\"s5\",\"s6\",\"s6\",\"s7\",\"s7\",\"s8\",\"s8\",\"s9\",\"s9\",\"s10\",\"s10\"] }), \"A\"));",
+  "values": null
+ },
+ "emm-glm-response": {
+  "code": "(e => { const r = emmSummary(e, { type: \"response\" }).data; const o = emmSummary(pairs(e), { type: \"response\" }).data; const g = emmSummary(pairs(regrid(e))).data; return [...r.prob, ...r[\"asymp.LCL\"], ...o[\"odds.ratio\"], ...g.estimate, ...g.SE]; })(emmeans(glm(\"z ~ A + x\", { A: [\"a1\",\"a1\",\"a1\",\"a1\",\"a2\",\"a2\",\"a2\",\"a2\",\"a3\",\"a3\",\"a3\",\"a3\",\"a1\",\"a1\",\"a2\",\"a2\",\"a2\",\"a3\",\"a3\",\"a3\"], B: [\"b1\",\"b2\",\"b1\",\"b2\",\"b1\",\"b2\",\"b1\",\"b2\",\"b1\",\"b2\",\"b1\",\"b2\",\"b1\",\"b2\",\"b1\",\"b2\",\"b1\",\"b2\",\"b1\",\"b2\"], x: [1.2, 2.5, 3.1, 4.8, 5.0, 6.3, 1.0, 2.2, 3.9, 4.1, 5.7, 0.8, 1.9, 2.8, 3.3, 4.6, 5.2, 6.9, 2.4, 3.6], y: [5.1, 6.4, 6.9, 8.2, 7.4, 9.9, 5.8, 7.1, 9.3, 9.0, 11.2, 7.4, 5.6, 7.0, 7.9, 9.6, 8.8, 12.1, 8.3, 9.9], z: [0, 1, 0, 1, 1, 1, 0, 1, 1, 1, 1, 0, 0, 0, 1, 1, 0, 1, 1, 1], s: [\"s1\",\"s1\",\"s2\",\"s2\",\"s3\",\"s3\",\"s4\",\"s4\",\"s5\",\"s5\",\"s6\",\"s6\",\"s7\",\"s7\",\"s8\",\"s8\",\"s9\",\"s9\",\"s10\",\"s10\"] }, { family: \"binomial\" }), \"A\"));",
+  "values": null
+ },
+ "emm-lmer-kr": {
+  "code": "(f => { const k = emmSummary(emmeans(f, \"A\")).data; const s = emmSummary(emmeans(f, \"A\", { lmerDf: \"satterthwaite\" })).data; return [...k.emmean, ...k.SE, ...k.df, ...s.df]; })(lmer(\"y ~ A + x + (1 | s)\", { A: [\"a1\",\"a1\",\"a1\",\"a1\",\"a2\",\"a2\",\"a2\",\"a2\",\"a3\",\"a3\",\"a3\",\"a3\",\"a1\",\"a1\",\"a2\",\"a2\",\"a2\",\"a3\",\"a3\",\"a3\"], B: [\"b1\",\"b2\",\"b1\",\"b2\",\"b1\",\"b2\",\"b1\",\"b2\",\"b1\",\"b2\",\"b1\",\"b2\",\"b1\",\"b2\",\"b1\",\"b2\",\"b1\",\"b2\",\"b1\",\"b2\"], x: [1.2, 2.5, 3.1, 4.8, 5.0, 6.3, 1.0, 2.2, 3.9, 4.1, 5.7, 0.8, 1.9, 2.8, 3.3, 4.6, 5.2, 6.9, 2.4, 3.6], y: [5.1, 6.4, 6.9, 8.2, 7.4, 9.9, 5.8, 7.1, 9.3, 9.0, 11.2, 7.4, 5.6, 7.0, 7.9, 9.6, 8.8, 12.1, 8.3, 9.9], z: [0, 1, 0, 1, 1, 1, 0, 1, 1, 1, 1, 0, 0, 0, 1, 1, 0, 1, 1, 1], s: [\"s1\",\"s1\",\"s2\",\"s2\",\"s3\",\"s3\",\"s4\",\"s4\",\"s5\",\"s5\",\"s6\",\"s6\",\"s7\",\"s7\",\"s8\",\"s8\",\"s9\",\"s9\",\"s10\",\"s10\"] }));",
+  "values": null
+ },
+ "emm-joint-trends": {
+  "code": "(f => { const j = jointTests(f).data; const t = emmSummary(emtrends(f, \"A\", { var: \"x\" })).data; return [...j.df1, ...j.df2, ...j[\"p.value\"], ...t[\"x.trend\"], ...t.SE]; })(lm(\"y ~ A * x + B\", { A: [\"a1\",\"a1\",\"a1\",\"a1\",\"a2\",\"a2\",\"a2\",\"a2\",\"a3\",\"a3\",\"a3\",\"a3\",\"a1\",\"a1\",\"a2\",\"a2\",\"a2\",\"a3\",\"a3\",\"a3\"], B: [\"b1\",\"b2\",\"b1\",\"b2\",\"b1\",\"b2\",\"b1\",\"b2\",\"b1\",\"b2\",\"b1\",\"b2\",\"b1\",\"b2\",\"b1\",\"b2\",\"b1\",\"b2\",\"b1\",\"b2\"], x: [1.2, 2.5, 3.1, 4.8, 5.0, 6.3, 1.0, 2.2, 3.9, 4.1, 5.7, 0.8, 1.9, 2.8, 3.3, 4.6, 5.2, 6.9, 2.4, 3.6], y: [5.1, 6.4, 6.9, 8.2, 7.4, 9.9, 5.8, 7.1, 9.3, 9.0, 11.2, 7.4, 5.6, 7.0, 7.9, 9.6, 8.8, 12.1, 8.3, 9.9], z: [0, 1, 0, 1, 1, 1, 0, 1, 1, 1, 1, 0, 0, 0, 1, 1, 0, 1, 1, 1], s: [\"s1\",\"s1\",\"s2\",\"s2\",\"s3\",\"s3\",\"s4\",\"s4\",\"s5\",\"s5\",\"s6\",\"s6\",\"s7\",\"s7\",\"s8\",\"s8\",\"s9\",\"s9\",\"s10\",\"s10\"] }));",
+  "values": null
+ },
+ "emm-refgrid-plotdata": {
+  "code": "(f => { const g = refGrid(f); return [...emmSummary(g).data.prediction, ...g.weights, ...emmipData(f, \"A ~ B\").layers.lines.map((r) => r.yvar), ...emmPlotData(emmeans(f, \"B\")).layers.means.map((r) => r[\"upper.CL\"])]; })(lm(\"y ~ A * B\", { A: [\"a1\",\"a1\",\"a1\",\"a1\",\"a2\",\"a2\",\"a2\",\"a2\",\"a3\",\"a3\",\"a3\",\"a3\",\"a1\",\"a1\",\"a2\",\"a2\",\"a2\",\"a3\",\"a3\",\"a3\"], B: [\"b1\",\"b2\",\"b1\",\"b2\",\"b1\",\"b2\",\"b1\",\"b2\",\"b1\",\"b2\",\"b1\",\"b2\",\"b1\",\"b2\",\"b1\",\"b2\",\"b1\",\"b2\",\"b1\",\"b2\"], x: [1.2, 2.5, 3.1, 4.8, 5.0, 6.3, 1.0, 2.2, 3.9, 4.1, 5.7, 0.8, 1.9, 2.8, 3.3, 4.6, 5.2, 6.9, 2.4, 3.6], y: [5.1, 6.4, 6.9, 8.2, 7.4, 9.9, 5.8, 7.1, 9.3, 9.0, 11.2, 7.4, 5.6, 7.0, 7.9, 9.6, 8.8, 12.1, 8.3, 9.9], z: [0, 1, 0, 1, 1, 1, 0, 1, 1, 1, 1, 0, 0, 0, 1, 1, 0, 1, 1, 1], s: [\"s1\",\"s1\",\"s2\",\"s2\",\"s3\",\"s3\",\"s4\",\"s4\",\"s5\",\"s5\",\"s6\",\"s6\",\"s7\",\"s7\",\"s8\",\"s8\",\"s9\",\"s9\",\"s10\",\"s10\"] }));",
+  "values": null
+ },
+ "mvt-probabilities": {
+  "code": "const R = [[1, 0.5, -0.5], [0.5, 1, 0.5], [-0.5, 0.5, 1]];\nR;",
+  "values": "[pmvnorm([-1.96, -1.96], [1.96, 1.96], { corr: [[1, 0], [0, 1]] }).value, pmvt([-2.5, -2.5, -2.5], [2.5, 2.5, 2.5], 12, { corr: R }).value, qmvt(0.95, 12, { corr: R }), qmvnorm(0.95, { corr: R })]"
+ },
+ "emm-confint-joint-kr": {
+  "code": "(d => { const e = emmeans(lm(\"y ~ A + B + x\", d), \"A\"); const c = emmConfint(e, { adjust: \"sidak\" }).data; const j = emmTest(pairs(e), { joint: true }).data; const kr = kenwardRoger(lmer(\"y ~ A + x + (1 | s)\", d)); return [...c[\"lower.CL\"], ...c[\"upper.CL\"], j.df1[0], j.df2[0], j[\"p.value\"][0], kr.ddf([[0, 1, 0, 0]])]; })({ A: [\"a1\",\"a1\",\"a1\",\"a1\",\"a2\",\"a2\",\"a2\",\"a2\",\"a3\",\"a3\",\"a3\",\"a3\",\"a1\",\"a1\",\"a2\",\"a2\",\"a2\",\"a3\",\"a3\",\"a3\"], B: [\"b1\",\"b2\",\"b1\",\"b2\",\"b1\",\"b2\",\"b1\",\"b2\",\"b1\",\"b2\",\"b1\",\"b2\",\"b1\",\"b2\",\"b1\",\"b2\",\"b1\",\"b2\",\"b1\",\"b2\"], x: [1.2, 2.5, 3.1, 4.8, 5.0, 6.3, 1.0, 2.2, 3.9, 4.1, 5.7, 0.8, 1.9, 2.8, 3.3, 4.6, 5.2, 6.9, 2.4, 3.6], y: [5.1, 6.4, 6.9, 8.2, 7.4, 9.9, 5.8, 7.1, 9.3, 9.0, 11.2, 7.4, 5.6, 7.0, 7.9, 9.6, 8.8, 12.1, 8.3, 9.9], z: [0, 1, 0, 1, 1, 1, 0, 1, 1, 1, 1, 0, 0, 0, 1, 1, 0, 1, 1, 1], s: [\"s1\",\"s1\",\"s2\",\"s2\",\"s3\",\"s3\",\"s4\",\"s4\",\"s5\",\"s5\",\"s6\",\"s6\",\"s7\",\"s7\",\"s8\",\"s8\",\"s9\",\"s9\",\"s10\",\"s10\"] });",
+  "values": null
+ },
+ "emm-equivalence": {
+  "code": "(d => { const p = pairs(emmeans(lm(\"y ~ A + B + x\", d), \"A\")); const eq = emmTest(p, { delta: 1, adjust: \"none\" }).data; const ni = emmTest(p, { delta: 1, side: \"noninferiority\", adjust: \"none\" }).data; const ns = emmTest(p, { delta: 1, side: \"nonsuperiority\", adjust: \"sidak\" }).data; return [...eq[\"t.ratio\"], ...eq[\"p.value\"], ...ni[\"p.value\"], ...ns[\"p.value\"]]; })({ A: [\"a1\",\"a1\",\"a1\",\"a1\",\"a2\",\"a2\",\"a2\",\"a2\",\"a3\",\"a3\",\"a3\",\"a3\",\"a1\",\"a1\",\"a2\",\"a2\",\"a2\",\"a3\",\"a3\",\"a3\"], B: [\"b1\",\"b2\",\"b1\",\"b2\",\"b1\",\"b2\",\"b1\",\"b2\",\"b1\",\"b2\",\"b1\",\"b2\",\"b1\",\"b2\",\"b1\",\"b2\",\"b1\",\"b2\",\"b1\",\"b2\"], x: [1.2, 2.5, 3.1, 4.8, 5.0, 6.3, 1.0, 2.2, 3.9, 4.1, 5.7, 0.8, 1.9, 2.8, 3.3, 4.6, 5.2, 6.9, 2.4, 3.6], y: [5.1, 6.4, 6.9, 8.2, 7.4, 9.9, 5.8, 7.1, 9.3, 9.0, 11.2, 7.4, 5.6, 7.0, 7.9, 9.6, 8.8, 12.1, 8.3, 9.9], z: [0, 1, 0, 1, 1, 1, 0, 1, 1, 1, 1, 0, 0, 0, 1, 1, 0, 1, 1, 1], s: [\"s1\",\"s1\",\"s2\",\"s2\",\"s3\",\"s3\",\"s4\",\"s4\",\"s5\",\"s5\",\"s6\",\"s6\",\"s7\",\"s7\",\"s8\",\"s8\",\"s9\",\"s9\",\"s10\",\"s10\"] });",
+  "values": null
+ },
+ "emm-nesting-exclude": {
+  "code": "(d => { const f = lm(\"resp ~ route + drug\", d); const r = emmSummary(emmeans(f, \"route\")).data; const p = emmSummary(pairs(emmeans(f, \"drug\", { by: \"route\" }))).data; const jt = jointTests(f).data; const x = emmSummary(pairs(emmeans(f, \"drug\"), { exclude: [\"Mollycoddle oral\"] })).data; return [...r.emmean, ...r.SE, ...p.estimate, ...p[\"p.value\"], ...jt.df1, ...jt[\"p.value\"], ...x.estimate]; })({ route: [\"injection\",\"injection\",\"injection\",\"injection\",\"injection\",\"oral\",\"oral\",\"oral\",\"oral\",\"oral\",\"oral\",\"oral\",\"oral\",\"oral\"], drug: [\"Bovineumab\",\"Bovineumab\",\"Bovineumab\",\"Charloisazepam\",\"Charloisazepam\",\"Angustatin\",\"Angustatin\",\"Angustatin\",\"Angustatin\",\"Herefordmycin\",\"Herefordmycin\",\"Mollycoddle\",\"Mollycoddle\",\"Mollycoddle\"], resp: [34, 35, 34, 44, 43, 36, 33, 36, 32, 26, 25, 25, 24, 24] });",
+  "values": null
+ },
+ "clm-fit": {
+  "code": "const d = { rating: [...(\"233444551213235423325544323232532343\" + \"333332322454112223232223333412323244\")], temp: Array.from({ length: 72 }, (_, i) => (i & 4 ? \"warm\" : \"cold\")), contact: Array.from({ length: 72 }, (_, i) => (i & 2 ? \"yes\" : \"no\")) };\nconst lv = { rating: [\"1\", \"2\", \"3\", \"4\", \"5\"] };\nconst f = clm(\"rating ~ temp + contact\", d, { levels: lv });\nf;",
+  "values": "[...f.coefficients, ...clmSummary(f).values.map((r) => r[1]), ...clmVcov(f).values.map((r, i) => r[i]), f.logLik]"
+ },
+ "clm-nominal-scale-tests": {
+  "code": "const d = { rating: [...(\"233444551213235423325544323232532343\" + \"333332322454112223232223333412323244\")], temp: Array.from({ length: 72 }, (_, i) => (i & 4 ? \"warm\" : \"cold\")), contact: Array.from({ length: 72 }, (_, i) => (i & 2 ? \"yes\" : \"no\")) };\nconst lv = { rating: [\"1\", \"2\", \"3\", \"4\", \"5\"] };\nconst f = clm(\"rating ~ temp + contact\", d, { levels: lv });\nconst n = clm(\"rating ~ temp\", d, { levels: lv, nominal: \"~ contact\", scale: \"~ temp\" });\nconst nt = clmNominalTest(f).values.slice(1).map((r) => r[3]);\nconst st = clmScaleTest(f).values.slice(1).map((r) => r[3]);\nst;",
+  "values": "[...n.coefficients, n.logLik, ...nt, ...st]"
+ },
+ "clm-anova-confint": {
+  "code": "const d = { rating: [...(\"233444551213235423325544323232532343\" + \"333332322454112223232223333412323244\")], temp: Array.from({ length: 72 }, (_, i) => (i & 4 ? \"warm\" : \"cold\")), contact: Array.from({ length: 72 }, (_, i) => (i & 2 ? \"yes\" : \"no\")) };\nconst lv = { rating: [\"1\", \"2\", \"3\", \"4\", \"5\"] };\nconst a = clmAnova(clm(\"rating ~ temp * contact\", d, { levels: lv }), { type: \"II\" }).values.map((r) => r[1]);\nconst ci = clmConfint(clm(\"rating ~ temp + contact\", d, { levels: lv }), { method: \"wald\" }).values.flat();\nci;",
+  "values": "[...a, ...ci]"
+ },
+ "clm-predict": {
+  "code": "const d = { rating: [...(\"233444551213235423325544323232532343\" + \"333332322454112223232223333412323244\")], temp: Array.from({ length: 72 }, (_, i) => (i & 4 ? \"warm\" : \"cold\")), contact: Array.from({ length: 72 }, (_, i) => (i & 2 ? \"yes\" : \"no\")) };\nconst lv = { rating: [\"1\", \"2\", \"3\", \"4\", \"5\"] };\nconst f = clm(\"rating ~ temp + contact\", d, { levels: lv });\nf;",
+  "values": "clmPredict(f, { newdata: { temp: [\"cold\", \"warm\", \"cold\", \"warm\"], contact: [\"no\", \"no\", \"yes\", \"yes\"] } }).fit.flat()"
+ },
+ "clmm-judges": {
+  "code": "(d => { const lv = { rating: [\"1\", \"2\", \"3\", \"4\", \"5\"] }; const m = clmm(\"rating ~ temp + contact + (1 | judge)\", d, { levels: lv }); const q = clmm(\"rating ~ temp + contact + (1 | judge)\", d, { levels: lv, nAGQ: 10 }); const m0 = clmm(\"rating ~ temp + (1 | judge)\", d, { levels: lv }); const se = clmmSummary(m).values.map((r) => r[1]); const v = clmmVcov(m).values[6][6]; const lr = clmmAnova(m0, m).values[1][3]; const p = clmmPredict(m, { newdata: { temp: [\"warm\"], contact: [\"no\"] } }).values[0]; return [...m.coefficients, ...m.stDev, m.logLik, ...q.coefficients, ...q.stDev, q.logLik, ...se, v, lr, ...p]; })({ rating: [\"2\", \"3\", \"3\", \"4\", \"4\", \"4\", \"5\", \"5\", \"1\", \"2\", \"1\", \"3\", \"2\", \"3\", \"5\", \"4\", \"2\", \"3\", \"3\", \"2\", \"5\", \"5\", \"4\", \"4\", \"3\", \"2\", \"3\", \"2\", \"3\", \"2\", \"5\", \"3\", \"2\", \"3\", \"4\", \"3\", \"3\", \"3\", \"3\", \"3\", \"3\", \"2\", \"3\", \"2\", \"2\", \"4\", \"5\", \"4\", \"1\", \"1\", \"2\", \"2\", \"2\", \"3\", \"2\", \"3\", \"2\", \"2\", \"2\", \"3\", \"3\", \"3\", \"3\", \"4\", \"1\", \"2\", \"3\", \"2\", \"3\", \"2\", \"4\", \"4\"], temp: [\"cold\", \"cold\", \"cold\", \"cold\", \"warm\", \"warm\", \"warm\", \"warm\", \"cold\", \"cold\", \"cold\", \"cold\", \"warm\", \"warm\", \"warm\", \"warm\", \"cold\", \"cold\", \"cold\", \"cold\", \"warm\", \"warm\", \"warm\", \"warm\", \"cold\", \"cold\", \"cold\", \"cold\", \"warm\", \"warm\", \"warm\", \"warm\", \"cold\", \"cold\", \"cold\", \"cold\", \"warm\", \"warm\", \"warm\", \"warm\", \"cold\", \"cold\", \"cold\", \"cold\", \"warm\", \"warm\", \"warm\", \"warm\", \"cold\", \"cold\", \"cold\", \"cold\", \"warm\", \"warm\", \"warm\", \"warm\", \"cold\", \"cold\", \"cold\", \"cold\", \"warm\", \"warm\", \"warm\", \"warm\", \"cold\", \"cold\", \"cold\", \"cold\", \"warm\", \"warm\", \"warm\", \"warm\"], contact: [\"no\", \"no\", \"yes\", \"yes\", \"no\", \"no\", \"yes\", \"yes\", \"no\", \"no\", \"yes\", \"yes\", \"no\", \"no\", \"yes\", \"yes\", \"no\", \"no\", \"yes\", \"yes\", \"no\", \"no\", \"yes\", \"yes\", \"no\", \"no\", \"yes\", \"yes\", \"no\", \"no\", \"yes\", \"yes\", \"no\", \"no\", \"yes\", \"yes\", \"no\", \"no\", \"yes\", \"yes\", \"no\", \"no\", \"yes\", \"yes\", \"no\", \"no\", \"yes\", \"yes\", \"no\", \"no\", \"yes\", \"yes\", \"no\", \"no\", \"yes\", \"yes\", \"no\", \"no\", \"yes\", \"yes\", \"no\", \"no\", \"yes\", \"yes\", \"no\", \"no\", \"yes\", \"yes\", \"no\", \"no\", \"yes\", \"yes\"], judge: [\"1\", \"1\", \"1\", \"1\", \"1\", \"1\", \"1\", \"1\", \"2\", \"2\", \"2\", \"2\", \"2\", \"2\", \"2\", \"2\", \"3\", \"3\", \"3\", \"3\", \"3\", \"3\", \"3\", \"3\", \"4\", \"4\", \"4\", \"4\", \"4\", \"4\", \"4\", \"4\", \"5\", \"5\", \"5\", \"5\", \"5\", \"5\", \"5\", \"5\", \"6\", \"6\", \"6\", \"6\", \"6\", \"6\", \"6\", \"6\", \"7\", \"7\", \"7\", \"7\", \"7\", \"7\", \"7\", \"7\", \"8\", \"8\", \"8\", \"8\", \"8\", \"8\", \"8\", \"8\", \"9\", \"9\", \"9\", \"9\", \"9\", \"9\", \"9\", \"9\"] });",
+  "values": null
+ },
+ "emm-ordinal-modes": {
+  "code": "(d => { const f = clm(\"rating ~ temp + contact\", d, { levels: { rating: [\"1\", \"2\", \"3\", \"4\", \"5\"] } }); const l = emmSummary(emmeans(f, \"temp\")).data; const m = emmSummary(emmeans(f, \"temp\", { mode: \"mean.class\" })).data; const p = emmSummary(emmeans(f, \"rating\", { by: \"temp\", mode: \"prob\" })).data; const e = emmSummary(emmeans(f, \"temp\", { mode: \"exc.prob\", at: { cut: [\"3|4\"] } })).data; const c = ordinalProbData(f, \"temp\").layers.curves.map((r) => r.prob); return [...l.emmean, ...l.SE, ...m[\"mean.class\"], ...m.SE, ...p.prob, ...e[\"exc.prob\"], ...e.SE, ...c]; })({ rating: [\"2\", \"3\", \"3\", \"4\", \"4\", \"4\", \"5\", \"5\", \"1\", \"2\", \"1\", \"3\", \"2\", \"3\", \"5\", \"4\", \"2\", \"3\", \"3\", \"2\", \"5\", \"5\", \"4\", \"4\", \"3\", \"2\", \"3\", \"2\", \"3\", \"2\", \"5\", \"3\", \"2\", \"3\", \"4\", \"3\", \"3\", \"3\", \"3\", \"3\", \"3\", \"2\", \"3\", \"2\", \"2\", \"4\", \"5\", \"4\", \"1\", \"1\", \"2\", \"2\", \"2\", \"3\", \"2\", \"3\", \"2\", \"2\", \"2\", \"3\", \"3\", \"3\", \"3\", \"4\", \"1\", \"2\", \"3\", \"2\", \"3\", \"2\", \"4\", \"4\"], temp: [\"cold\", \"cold\", \"cold\", \"cold\", \"warm\", \"warm\", \"warm\", \"warm\", \"cold\", \"cold\", \"cold\", \"cold\", \"warm\", \"warm\", \"warm\", \"warm\", \"cold\", \"cold\", \"cold\", \"cold\", \"warm\", \"warm\", \"warm\", \"warm\", \"cold\", \"cold\", \"cold\", \"cold\", \"warm\", \"warm\", \"warm\", \"warm\", \"cold\", \"cold\", \"cold\", \"cold\", \"warm\", \"warm\", \"warm\", \"warm\", \"cold\", \"cold\", \"cold\", \"cold\", \"warm\", \"warm\", \"warm\", \"warm\", \"cold\", \"cold\", \"cold\", \"cold\", \"warm\", \"warm\", \"warm\", \"warm\", \"cold\", \"cold\", \"cold\", \"cold\", \"warm\", \"warm\", \"warm\", \"warm\", \"cold\", \"cold\", \"cold\", \"cold\", \"warm\", \"warm\", \"warm\", \"warm\"], contact: [\"no\", \"no\", \"yes\", \"yes\", \"no\", \"no\", \"yes\", \"yes\", \"no\", \"no\", \"yes\", \"yes\", \"no\", \"no\", \"yes\", \"yes\", \"no\", \"no\", \"yes\", \"yes\", \"no\", \"no\", \"yes\", \"yes\", \"no\", \"no\", \"yes\", \"yes\", \"no\", \"no\", \"yes\", \"yes\", \"no\", \"no\", \"yes\", \"yes\", \"no\", \"no\", \"yes\", \"yes\", \"no\", \"no\", \"yes\", \"yes\", \"no\", \"no\", \"yes\", \"yes\", \"no\", \"no\", \"yes\", \"yes\", \"no\", \"no\", \"yes\", \"yes\", \"no\", \"no\", \"yes\", \"yes\", \"no\", \"no\", \"yes\", \"yes\", \"no\", \"no\", \"yes\", \"yes\", \"no\", \"no\", \"yes\", \"yes\"], judge: [\"1\", \"1\", \"1\", \"1\", \"1\", \"1\", \"1\", \"1\", \"2\", \"2\", \"2\", \"2\", \"2\", \"2\", \"2\", \"2\", \"3\", \"3\", \"3\", \"3\", \"3\", \"3\", \"3\", \"3\", \"4\", \"4\", \"4\", \"4\", \"4\", \"4\", \"4\", \"4\", \"5\", \"5\", \"5\", \"5\", \"5\", \"5\", \"5\", \"5\", \"6\", \"6\", \"6\", \"6\", \"6\", \"6\", \"6\", \"6\", \"7\", \"7\", \"7\", \"7\", \"7\", \"7\", \"7\", \"7\", \"8\", \"8\", \"8\", \"8\", \"8\", \"8\", \"8\", \"8\", \"9\", \"9\", \"9\", \"9\", \"9\", \"9\", \"9\", \"9\"] });",
+  "values": null
+ },
+ "coxme-groups": {
+  "code": "(d => { const m = coxme(\"Surv(time, status) ~ x + z + (1 | g)\", d, { vfixed: [0.5] }); const c = coxph(\"Surv(time, status) ~ x + z\", d); const a = coxmeAnova(c, m); const r = coxmePredict(m, \"risk\"); return [...m.coefficients, ...m.loglik, ...m.df, ...m.vcov.map((row, i) => row[i]), ...m.ranef[0].values.map((v) => v[0]), a.rows[1].chisq, ...r.slice(0, 4)]; })({ time: [5, 8, 2, 9, 4, 7, 3, 6, 10, 1, 12, 11, 15, 14, 13, 16, 18, 17, 20, 19, 22, 21, 24, 23], status: [1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 0, 1, 1, 1, 0, 1, 1, 0, 1, 1, 1, 0, 1, 1], x: [0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0], z: [1.2, 0.3, -0.5, 2, 0.7, 0.1, -1.1, 0.4, 1.5, -0.2, 0.9, -0.8, 0.6, 1.1, -0.3, 0.2, -1.4, 0.8, 0.5, -0.6, 1.3, -0.9, 0.0, 0.4], g: [\"a\", \"a\", \"a\", \"a\", \"b\", \"b\", \"b\", \"b\", \"c\", \"c\", \"c\", \"c\", \"d\", \"d\", \"d\", \"d\", \"e\", \"e\", \"e\", \"e\", \"f\", \"f\", \"f\", \"f\"] });",
+  "values": null
+ },
+ "frailty-tt-split": {
+  "code": "(d => { const f = coxph(\"Surv(time, status) ~ x + frailty(g, theta = 0.5)\", d); const fg = coxph(\"Surv(time, status) ~ x + frailty.gaussian(g, theta = 0.5)\", d); return [...f.coefficients, ...f.coefDf, f.frailty.df, f.loglik[1], f.frailty.iLoglik, f.frailty.chisq, ...fg.coefficients, fg.frailty.df]; })({ time: [5, 8, 2, 9, 4, 7, 3, 6, 10, 1, 12, 11, 15, 14, 13, 16, 18, 17, 20, 19, 22, 21, 24, 23], status: [1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 0, 1, 1, 1, 0, 1, 1, 0, 1, 1, 1, 0, 1, 1], x: [0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0], z: [1.2, 0.3, -0.5, 2, 0.7, 0.1, -1.1, 0.4, 1.5, -0.2, 0.9, -0.8, 0.6, 1.1, -0.3, 0.2, -1.4, 0.8, 0.5, -0.6, 1.3, -0.9, 0.0, 0.4], g: [\"a\", \"a\", \"a\", \"a\", \"b\", \"b\", \"b\", \"b\", \"c\", \"c\", \"c\", \"c\", \"d\", \"d\", \"d\", \"d\", \"e\", \"e\", \"e\", \"e\", \"f\", \"f\", \"f\", \"f\"] });",
+  "values": null
+ },
+ "coxph-tt": {
+  "code": "(d => { const t = coxph(\"Surv(time, status) ~ z + tt(z)\", d, { tt: (v, s) => v.map((a, i) => a * Math.log(s[i])) }); return [...t.coefficients, ...t.se, t.loglik[1]]; })({ time: [5, 8, 2, 9, 4, 7, 3, 6, 10, 1, 12, 11, 15, 14, 13, 16, 18, 17, 20, 19, 22, 21, 24, 23], status: [1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 0, 1, 1, 1, 0, 1, 1, 0, 1, 1, 1, 0, 1, 1], x: [0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0], z: [1.2, 0.3, -0.5, 2, 0.7, 0.1, -1.1, 0.4, 1.5, -0.2, 0.9, -0.8, 0.6, 1.1, -0.3, 0.2, -1.4, 0.8, 0.5, -0.6, 1.3, -0.9, 0.0, 0.4], g: [\"a\", \"a\", \"a\", \"a\", \"b\", \"b\", \"b\", \"b\", \"c\", \"c\", \"c\", \"c\", \"d\", \"d\", \"d\", \"d\", \"e\", \"e\", \"e\", \"e\", \"f\", \"f\", \"f\", \"f\"] });",
+  "values": null
+ },
+ "surv-split": {
+  "code": "(d => { const s = survSplit(\"Surv(time, status) ~ .\", d, { cut: [5, 10, 15], episode: \"ep\" }); return [s.time.length, ...s.ep.slice(0, 8), ...s.tstart.slice(0, 8), ...s.status.slice(0, 8)]; })({ time: [5, 8, 2, 9, 4, 7, 3, 6, 10, 1, 12, 11, 15, 14, 13, 16, 18, 17, 20, 19, 22, 21, 24, 23], status: [1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 0, 1, 1, 1, 0, 1, 1, 0, 1, 1, 1, 0, 1, 1], x: [0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0], z: [1.2, 0.3, -0.5, 2, 0.7, 0.1, -1.1, 0.4, 1.5, -0.2, 0.9, -0.8, 0.6, 1.1, -0.3, 0.2, -1.4, 0.8, 0.5, -0.6, 1.3, -0.9, 0.0, 0.4], g: [\"a\", \"a\", \"a\", \"a\", \"b\", \"b\", \"b\", \"b\", \"c\", \"c\", \"c\", \"c\", \"d\", \"d\", \"d\", \"d\", \"e\", \"e\", \"e\", \"e\", \"f\", \"f\", \"f\", \"f\"] });",
+  "values": null
+ },
+ "tmerge": {
+  "code": "const b = { id: [1, 2, 3], fu: [10, 20, 15], st: [1, 0, 1] };\nconst t1 = tmerge(b, b, { id: \"id\", ops: { death: { type: \"event\", time: \"fu\", value: \"st\" } } });\nconst t2 = tmerge(t1, { id: [1, 2, 2, 3], day: [4, 3, 12, 20], v: [1, 2, 3, 4] }, { id: \"id\", ops: { v: { type: \"tdc\", time: \"day\", value: \"v\", init: 0 } } });\nconst n = tmergeCounts(t2).v;\nn;",
+  "values": "[...t2.tstart, ...t2.tstop, ...t2.death, ...t2.v, n.within, n.late]"
+ },
+ "plot-survival-tables": {
+  "code": "(d => { const t = survTableData(survfit(\"Surv(time, status) ~ x\", d), { times: [0, 5, 10, 15, 20] }).layers.rows; return [...t.map((r) => r.nRisk), ...t.map((r) => r.nEvent), ...t.map((r) => r.nCensor), ...t.map((r) => r.surv)]; })({ time: [5, 8, 2, 9, 4, 7, 3, 6, 10, 1, 12, 11, 15, 14, 13, 16, 18, 17, 20, 19, 22, 21, 24, 23], status: [1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 0, 1, 1, 1, 0, 1, 1, 0, 1, 1, 1, 0, 1, 1], x: [0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0], z: [1.2, 0.3, -0.5, 2, 0.7, 0.1, -1.1, 0.4, 1.5, -0.2, 0.9, -0.8, 0.6, 1.1, -0.3, 0.2, -1.4, 0.8, 0.5, -0.6, 1.3, -0.9, 0.0, 0.4], g: [\"a\", \"a\", \"a\", \"a\", \"b\", \"b\", \"b\", \"b\", \"c\", \"c\", \"c\", \"c\", \"d\", \"d\", \"d\", \"d\", \"e\", \"e\", \"e\", \"e\", \"f\", \"f\", \"f\", \"f\"] });",
+  "values": null
+ },
+ "plot-coxph-forest": {
+  "code": "(d => { const f = coxphForestData(coxph(\"Surv(time, status) ~ factor(x) + z\", d)).layers.rows; const e = f.filter((r) => !r.reference); return [...f.map((r) => r.estimate), ...e.map((r) => r.lower), ...e.map((r) => r.upper)]; })({ time: [5, 8, 2, 9, 4, 7, 3, 6, 10, 1, 12, 11, 15, 14, 13, 16, 18, 17, 20, 19, 22, 21, 24, 23], status: [1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 0, 1, 1, 1, 0, 1, 1, 0, 1, 1, 1, 0, 1, 1], x: [0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0], z: [1.2, 0.3, -0.5, 2, 0.7, 0.1, -1.1, 0.4, 1.5, -0.2, 0.9, -0.8, 0.6, 1.1, -0.3, 0.2, -1.4, 0.8, 0.5, -0.6, 1.3, -0.9, 0.0, 0.4], g: [\"a\", \"a\", \"a\", \"a\", \"b\", \"b\", \"b\", \"b\", \"c\", \"c\", \"c\", \"c\", \"d\", \"d\", \"d\", \"d\", \"e\", \"e\", \"e\", \"e\", \"f\", \"f\", \"f\", \"f\"] });",
+  "values": null
+ },
+ "meta-mh-peto": {
+  "code": "(t => { const o = rmaMh({ measure: \"OR\", ...t }); const r = rmaMh({ measure: \"RR\", ...t }); const p = rmaPeto(t); const e = escalc(\"OR\", t); const k = ranktest(e.yi, { vi: e.vi }); return [o.beta, o.se, o.QE, o.MH, o.TA, r.beta, r.se, p.beta, p.se, p.QE, k.tau, k.pval]; })({ ai: [4, 6, 3, 62, 33, 180], bi: [119, 300, 228, 13536, 5036, 1361], ci: [11, 29, 11, 248, 47, 372], di: [128, 274, 209, 12619, 5761, 1079] });",
+  "values": null
+ },
+ "meta-mv-fixed": {
+  "code": "(d => { const f = rmaMv(d.y, d.v, { random: \"~ 1 | district/school\", data: d, sigma2: [0.02, 0.01] }); const g = rmaMv(d.y, d.v, { random: \"~ 1 | district/school\", data: d, sigma2: [0.02, 0.01], method: \"ML\" }); const V = vcalc(d.v, { cluster: d.district, obs: d.obs, rho: 0.6 }).V; const h = rmaMv(d.y, V, { random: \"~ 1 | district\", data: d, sigma2: [0.03] }); const rb = robustRma(f, d.district); const pr = predictRmaMv(f); return [f.beta[0], f.se[0], f['fit.stats'].REML.ll, g['fit.stats'].ML.ll, f.QE, V[0][1], V[1][2], h.beta[0], h.se[0], rb.se[0], rb.pval[0], pr['pi.lb'][0], pr['pi.ub'][0]]; })({ y: [0.1, 0.3, 0.2, -0.1, 0.0, 0.1, 0.5, 0.4, 0.35, 0.2], v: [0.02, 0.03, 0.02, 0.04, 0.02, 0.03, 0.05, 0.02, 0.03, 0.04], district: [1, 1, 1, 2, 2, 2, 3, 3, 4, 4], school: [1, 2, 3, 1, 2, 3, 1, 2, 1, 2], obs: [1, 2, 3, 1, 2, 3, 1, 2, 1, 2] });",
+  "values": null
+ },
+ "meta-mv-profile": {
+  "code": "(d => { const f = rmaMv(d.y, d.v, { random: \"~ 1 | district\", data: d }); const p = profileRmaMv(f, { sigma2: 1, steps: [0.005, 0.02, 0.05] }); const c = confintRmaMv(f).random[0]; return [f.sigma2[0], f.beta[0], ...p.ll, c['ci.lb'], c['ci.ub']]; })({ y: [0.1, 0.3, 0.2, -0.1, 0.0, 0.1, 0.5, 0.4, 0.35, 0.2], v: [0.02, 0.03, 0.02, 0.04, 0.02, 0.03, 0.05, 0.02, 0.03, 0.04], district: [1, 1, 1, 2, 2, 2, 3, 3, 4, 4] });",
+  "values": null
+ },
+ "meta-glmm-emmprep": {
+  "code": "(t => { const u = rmaGlmm({ measure: \"OR\", ...t, method: \"EE\" }); const c = rmaGlmm({ measure: \"OR\", ...t, model: \"CM.EL\", method: \"EE\" }); const e = escalc(\"OR\", t); const d = { g: [\"a\", \"b\", \"a\", \"b\", \"a\", \"b\"] }; const f = rma(e, { mods: \"~ g\", data: d }); const m = emmSummary(emmeans(emmprep(f), \"g\")); return [u.beta[0], u.se[0], u['QE.LRT'], c.beta[0], c['QE.LRT'], ...m.data.emmean, ...m.data.SE]; })({ ai: [4, 6, 3, 62, 33, 180], bi: [119, 300, 228, 13536, 5036, 1361], ci: [11, 29, 11, 248, 47, 372], di: [128, 274, 209, 12619, 5761, 1079] });",
+  "values": null
+ },
+ "plot-meta-labbe-baujat": {
+  "code": "const f = rmaMh({ measure: \"OR\", ai: [4, 6, 3, 62, 33, 180], bi: [119, 300, 228, 13536, 5036, 1361], ci: [11, 29, 11, 248, 47, 372], di: [128, 274, 209, 12619, 5761, 1079] });\nconst l = labbePlotData(f).layers.studies;\nl;",
+  "values": "[...l.map((s) => s.x), ...l.map((s) => s.y), ...l.map((s) => s.size)]"
+ },
+ "plot-baujat": {
+  "code": "const f = rmaMh({ measure: \"OR\", ai: [4, 6, 3, 62, 33, 180], bi: [119, 300, 228, 13536, 5036, 1361], ci: [11, 29, 11, 248, 47, 372], di: [128, 274, 209, 12619, 5761, 1079] });\nconst b = baujatPlotData(f).layers.studies;\nb;",
+  "values": "[...b.map((s) => s.x), ...b.map((s) => s.y)]"
+ },
+ "posthoc-conover-nemenyi": {
+  "code": "const x = [2.9, 3.0, 2.5, 2.6, 3.2, 3.8, 2.7, 4.0, 2.4, 2.8, 3.4, 3.7, 2.2, 2.0, 1.1, 0.5, 4.4];\nconst g = [\"a\", \"a\", \"a\", \"a\", \"a\", \"b\", \"b\", \"b\", \"b\", \"c\", \"c\", \"c\", \"c\", \"c\", \"d\", \"d\", \"d\"];\nconst y = [[1.2, 3.4, 2.2], [0.8, 2.9, 1.9], [1.5, 3.1, 2.5], [2.0, 3.3, 2.1], [0.9, 2.2, 3.0]];\nconst v = (m) => m[0].map((_, j) => m.map((r) => r[j])).flat().filter((a) => !Number.isNaN(a));\nv;",
+  "values": "[...v(kwAllPairsConoverTest(x, g).pValue), ...v(kwAllPairsConoverTest(x, g, { pAdjustMethod: \"holm\" }).pValue), ...v(kwManyOneConoverTest(x, g, { pAdjustMethod: \"holm\" }).pValue), ...v(kwAllPairsNemenyiTest(x, g, { dist: \"Chisquare\" }).pValue), ...v(frdAllPairsConoverTest(y, { pAdjustMethod: \"none\" }).pValue), ...v(frdAllPairsNemenyiTest(y).pValue), ...v(frdManyOneNemenyiTest(y).pValue)]"
+ },
+ "williams-scheffe-kendall": {
+  "code": "const x = [106, 114, 116, 127, 145, 110, 125, 143, 148, 151, 136, 139, 149, 160, 174];\nconst g = [\"0\", \"0\", \"0\", \"0\", \"0\", \"I\", \"I\", \"I\", \"I\", \"I\", \"II\", \"II\", \"II\", \"II\", \"II\"];\nconst w = williamsTest(x, g);\nconst s = shirleyWilliamsTest(x, g, { alternative: \"greater\" });\nconst f = scheffeTest(x, g);\nconst c = scheffePostHoc(x, g, { contrasts: [[1], [-0.5], [-0.5]] });\nconst k = kendallW([[1, 2, 1], [2, 1, 3], [3, 3, 2], [4, 5, 4], [5, 4, 6], [6, 6, 5]], { correct: true });\nk;",
+  "values": "[...w.statistic, ...w.critValue, ...s.statistic, ...s.critValue, ...f.pValue.flat().filter((a) => !Number.isNaN(a)), c.diff[0], c.lower[0], c.upper[0], c.pValue[0], k.value, k.pValue]"
+ },
+ "roc-partial-var-power": {
+  "code": "const resp = [0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1];\nconst a = roc(resp, [1.2, 2.3, 0.7, 3.1, 1.9, 2.8, 0.4, 2.2, 3.4, 2.9, 4.1, 2.5, 3.8, 5.0, 1.8, 4.4]);\nconst b = roc(resp, [0.9, 2.6, 1.1, 2.7, 2.2, 3.3, 0.8, 1.7, 3.1, 3.5, 3.9, 2.0, 4.2, 4.6, 2.4, 3.7]);\nsetSeed(1);\nconst c = ciAuc(a, { partialAuc: [1, 0.8], bootN: 200 });\nsetSeed(2);\nconst t = rocTest(a, b, { method: \"specificity\", specificity: 0.75, bootN: 200 });\nt;",
+  "values": "[c.confInt[0], c.median, c.confInt[1], varRoc(a, { method: \"obuchowski\" }).value, covRoc(a, b, { method: \"obuchowski\" }).value, t.statistic, t.pValue, powerRocTest({ auc: 0.8, ncontrols: 30, ncases: 25 }).power, powerRocTest(a, b).power]"
+ },
+ "plot-quality-charts": {
+  "code": "const x = [10.1, 12.3, 9.8, 15.2, 11.1, 13.4, 14.8, 9.9, 12.0, 16.3];\nconst y = [10.6, 12.0, 10.4, 15.9, 11.0, 14.1, 15.3, 10.3, 12.9, 16.8];\nconst ba = blandAltmanPlotData(blandAltman(x, y));\nba;",
+  "values": "[...ba.layers.lines.map((r) => r.y), ...ba.layers.intervals.map((r) => r.lower), ...ba.layers.intervals.map((r) => r.upper)]"
+ },
+ "plot-qcc": {
+  "code": "const d = [[72, 84, 79], [56, 87, 33], [55, 73, 22], [44, 80, 54], [97, 26, 48], [83, 89, 91], [12, 31, 45]];\nconst q = qccPlotData(qcc(d, { type: \"xbar\" }));\nq;",
+  "values": "[...q.layers.points.map((r) => r.y), q.layers.limits[0].lcl, q.layers.limits[0].center, q.layers.limits[0].ucl]"
+ },
+ "plot-cusum-ewma": {
+  "code": "const d = [[72, 84, 79], [56, 87, 33], [55, 73, 22], [44, 80, 54], [97, 26, 48], [83, 89, 91], [12, 31, 45]];\nconst c = cusumPlotData(cusum(d));\nconst e = ewmaPlotData(ewma(d));\ne;",
+  "values": "[...c.layers.sums.map((r) => r.y), ...e.layers.smooth.map((r) => r.y), ...e.layers.smooth.map((r) => r.ucl)]"
+ },
+ "influence-measures-129": {
+  "code": "const x = [[1, 0.5], [2, 1.7], [3, 0.2], [4, 2.2], [5, 1.1], [6, 0.9], [7, 3.1], [8, 0.4], [9, 1.6], [10, 2.5]];\nconst y = [2.1, 3.9, 6.2, 7.8, 10.1, 12.2, 13.8, 16.1, 18.3, 30];\nconst fit = lm(x, y);\nconst im = lmInfluenceMeasures(fit);\nim;",
+  "values": "[...im.cookD, ...im.isInfluential.covRatio.map(Number), ...lmInfluence(fit).sigma, ...lmInfluence(fit).hat]"
+ },
+ "lm-dfbeta-dffits": {
+  "code": "const x = [[1, 0.5], [2, 1.7], [3, 0.2], [4, 2.2], [5, 1.1], [6, 0.9], [7, 3.1], [8, 0.4], [9, 1.6], [10, 2.5]];\nconst y = [2.1, 3.9, 6.2, 7.8, 10.1, 12.2, 13.8, 16.1, 18.3, 30];\nconst fit = lm(x, y);\nfit;",
+  "values": "[...lmDfbeta(fit).flat(), ...lmDfbetas(fit).flat(), ...lmDffits(fit), ...lmCovratio(fit)]"
+ },
+ "glm-influence-measures": {
+  "code": "const g = glm([1, 2, 3, 4, 5, 6, 7, 8, 9, 10], [0, 0, 1, 0, 1, 1, 0, 1, 1, 1], { family: \"binomial\" });\ng;",
+  "values": "[...glmInfluenceMeasures(g).cookD, ...glmRstudent(g), ...glmInfluence(g).sigma]"
+ },
+ "glm-dfbeta-dffits": {
+  "code": "const g = glm([1, 2, 3, 4, 5, 6, 7, 8, 9, 10], [0, 0, 1, 0, 1, 1, 0, 1, 1, 1], { family: \"binomial\" });\ng;",
+  "values": "[...glmDfbeta(g).flat(), ...glmDfbetas(g).flat(), ...glmDffits(g), ...glmCovratio(g)]"
+ },
+ "contingency-tables-129": {
+  "code": "const d = { a: [\"x\", \"y\", \"x\", \"z\", \"y\", \"x\", null, \"z\"], b: [\"p\", \"q\", \"q\", \"p\", \"p\", \"q\", \"p\", null], c: [\"u\", \"u\", \"v\", \"v\", \"u\", \"v\", \"u\", \"v\"], n: [3, 1, 2, 5, 4, 2, 7, 1] };\nconst t2 = xtabs(\"n ~ a + b\", d);\nconst t3 = xtabs(\"~ a + b + c\", d);\nt3;",
+  "values": "[...xtabs(\"~ a + b\", d).counts, ...t2.counts, ...ftable(t3).values.flat(), ...addmargins(t2).counts, ...propTable(t2, 1).counts, ...marginTable(t3, [1, 3]).counts]"
+ },
+ "princomp-rotations-129": {
+  "code": "const X = [[2.1, 1.0, 10], [3.4, 0.7, 12], [1.9, 1.5, 9], [5.2, 2.2, 15], [4.4, 1.9, 14], [3.3, 1.1, 11], [2.8, 0.9, 10], [6.1, 2.8, 18]];\nconst pc = princomp(X);\npc;",
+  "values": "[...pc.sdev, ...pc.loadings.flat().map(Math.abs), ...princompSummary(pc).proportion, ...princompPredict(pc, [[3, 1, 12], [4, 2, 13]]).flat().map((v) => v * v)]"
+ },
+ "mahalanobis-covwt": {
+  "code": "const X = [[2.1, 1.0, 10], [3.4, 0.7, 12], [1.9, 1.5, 9], [5.2, 2.2, 15], [4.4, 1.9, 14], [3.3, 1.1, 11], [2.8, 0.9, 10], [6.1, 2.8, 18]];\nconst m = X[0].map((_, j) => X.reduce((s, r) => s + r[j], 0) / X.length);\nconst S = cov(X);\nconst w = covWt(X, { wt: [1, 2, 1, 0.5, 3, 1, 0, 2] });\nw;",
+  "values": "[...mahalanobis(X, m, S), ...w.cov.flat(), ...w.center, ...cov2cor(S).flat()]"
+ },
+ "varimax-promax": {
+  "code": "const L = [[0.8, 0.2], [0.7, 0.3], [0.6, 0.1], [0.2, 0.7], [0.1, 0.8], [0.3, 0.6]];\nconst v = varimax(L);\nconst p = promax(L);\np;",
+  "values": "[...v.loadings.flat(), ...v.rotmat.flat(), ...p.loadings.flat(), ...p.rotmat.flat()]"
+ },
+ "silhouette-hclust": {
+  "code": "const X = [[1.0, 2.1], [1.4, 1.8], [0.8, 2.4], [5.1, 6.0], [5.6, 5.4], [4.9, 6.3], [9.2, 1.1], [8.7, 0.6], [9.6, 1.5], [3.0, 3.9]];\nconst d = dist(X);\nconst g = cutree(hclust(d), { k: 3 }).values;\nconst s = silhouette(g, d);\ns;",
+  "values": "[...s.neighbor, ...s.silWidth, s.avgWidth, ...s.clusAvgWidths]"
+ },
+ "ckmeans-bic": {
+  "code": "const x = [1.1, 1.3, 0.9, 1.0, 5.2, 4.8, 5.0, 5.1, 9.9, 10.2, 10.0, 4.6];\nconst f = ckmeans(x, [1, 5]);\nf;",
+  "values": "[...f.cluster, ...f.centers, ...f.withinss, ...f.bic.map((b) => b.bic)]"
+ },
+ "classintervals-styles": {
+  "code": "const v = [1, 2, 2, 3, 5, 8, 13, 21, 34, 55, 89, 144, 233, 4, 7];\nv;",
+  "values": "[...classIntervals(v, 4, { style: \"quantile\" }).brks, ...classIntervals(v, 4, { style: \"fisher\" }).brks, ...classIntervals(v, 4, { style: \"jenks\" }).brks, ...classIntervals(v, undefined, { style: \"headtails\" }).brks]"
+ },
+ "naivebayes-predict": {
+  "code": "const d = { y: [\"a\", \"a\", \"a\", \"b\", \"b\", \"b\", \"c\", \"c\"], x1: [1, 2, 1.5, 3, 4, 5.5, 7, 7.4], x2: [\"u\", \"v\", \"v\", \"u\", \"u\", \"v\", \"w\", \"w\"] };\nconst fit = naiveBayes(\"y ~ .\", d, { laplace: 1 });\nconst p = naiveBayesPredict(fit, { x1: [2, 4.5, 7], x2: [\"u\", \"v\", \"w\"] }, { type: \"raw\" });\np;",
+  "values": "[...fit.apriori, ...p.flat()]"
+ },
+ "smirnov-birthday-129": {
+  "code": "const z = [1, 2, 2, 3, 3, 3, 4, 5, 5, 6, 7, 7];\nz;",
+  "values": "[...psmirnov([0.25, 0.5, 0.75], [5, 7]), ...psmirnov([0.25, 0.5, 0.75], [5, 7], { lowerTail: false }), ...psmirnov([0.25, 0.5], [5, 7], { alternative: \"greater\" }), ...psmirnov([0.25, 0.5], [5, 7], { z }), ...qsmirnov([0.05, 0.5, 0.95], [5, 7]), ...qsmirnov([0.1, 0.9], [5, 7], { z }), pbirthday(23), pbirthday(23, { coincident: 3 }), pbirthday(50, { classes: 100 }), qbirthday(0.5), qbirthday(0.5, { coincident: 3 }), qbirthday(0.9, { classes: 30, coincident: 4 })]"
+ },
+ "rwishart-seed-129": {
+  "code": "setSeed(42);\n[...rWishart(2, 5.5, [[2, 0.5, 0.2], [0.5, 1, 0.3], [0.2, 0.3, 1.5]]).flat(2), ...rsmirnov(5, [5, 7]), ...rsmirnov(5, [5, 7], { z: [1, 2, 2, 3, 3, 3, 4, 5, 5, 6, 7, 7], alternative: \"less\" })];",
+  "values": null
+ },
+ "runmed-tukey-130": {
+  "code": "const x = [5, 3, 8, 1, 9, 2, 7, 4, 6, 10, 0, 12, 11];\nx;",
+  "values": "[...runmed(x, 5).y, ...runmed(x, 5, { endrule: \"constant\" }).y, ...smoothEnds(x, 5)]"
+ },
+ "tukey-smooth": {
+  "code": "const h = [4, 1, 3, 6, 6, 4, 1, 6, 2, 4, 2];\nh;",
+  "values": "[...tukeySmooth(h).y, ...tukeySmooth(h, { kind: \"3R\" }).y, ...tukeySmooth(h, { twiceit: true }).y]"
+ },
+ "ksmooth-isoreg-130": {
+  "code": "const speed = [4, 4, 7, 7, 8, 9, 10, 10, 10, 11, 11, 12, 12, 12, 12, 13, 13, 13, 13, 14, 14, 14, 14, 15, 15, 15, 16, 16, 17, 17, 17, 18, 18, 18, 18, 19, 19, 19, 20, 20, 20, 20, 20, 22, 23, 24, 24, 24, 24, 25];\nconst dist = [2, 10, 4, 22, 16, 10, 18, 26, 34, 17, 28, 14, 20, 24, 28, 26, 34, 34, 46, 26, 36, 60, 80, 20, 26, 54, 32, 40, 32, 40, 50, 42, 56, 76, 84, 36, 46, 68, 32, 48, 52, 56, 64, 66, 54, 70, 92, 93, 120, 85];\ndist;",
+  "values": "[...ksmooth(speed, dist, { kernel: \"box\", bandwidth: 3, nPoints: 8 }).y, ...ksmooth(speed, dist, { kernel: \"normal\", bandwidth: 2, nPoints: 8 }).y]"
+ },
+ "isoreg": {
+  "code": "const iso = isoreg([1, 0, 4, 3, 3, 5, 4, 2, 3]);\niso;",
+  "values": "[...iso.yf, ...iso.iKnots]"
+ },
+ "smooth-spline-130": {
+  "code": "const speed = [4,  4,  7,  7,  8,  9,  10,  10,  10,  11,  11,  12,  12,  12,  12,  13,  13,  13,  13,  14,  14,  14,  14,  15,  15,  15,  16,  16,  17,  17,  17,  18,  18,  18,  18,  19,  19,  19,  20,  20,  20,  20,  20,  22,  23,  24,  24,  24,  24,  25];\nconst dist = [2,  10,  4,  22,  16,  10,  18,  26,  34,  17,  28,  14,  20,  24,  28,  26,  34,  34,  46,  26,  36,  60,  80,  20,  26,  54,  32,  40,  32,  40,  50,  42,  56,  76,  84,  36,  46,  68,  32,  48,  52,  56,  64,  66,  54,  70,  92,  93,  120,  85];\nconst f = smoothSpline(speed, dist, { df: 10 });\nf;",
+  "values": "[f.df, f.spar, f.lambda, ...f.y, ...predictSmoothSpline(f, [5, 15.5, 30]), ...predictSmoothSpline(f, [15], { deriv: 1 }), nknotsSmspl(100), nknotsSmspl(5000)]"
+ },
+ "loess-130": {
+  "code": "const speed = [4, 4, 7, 7, 8, 9, 10, 10, 10, 11, 11, 12, 12, 12, 12, 13, 13, 13, 13, 14, 14, 14, 14, 15, 15, 15, 16, 16, 17, 17, 17, 18, 18, 18, 18, 19, 19, 19, 20, 20, 20, 20, 20, 22, 23, 24, 24, 24, 24, 25];\nconst dist = [2, 10, 4, 22, 16, 10, 18, 26, 34, 17, 28, 14, 20, 24, 28, 26, 34, 34, 46, 26, 36, 60, 80, 20, 26, 54, 32, 40, 32, 40, 50, 42, 56, 76, 84, 36, 46, 68, 32, 48, 52, 56, 64, 66, 54, 70, 92, 93, 120, 85];\nconst f = loess(speed, dist, { statistics: \"exact\" });\nconst p = predictLoess(f, [5, 10, 20], { se: true });\np;",
+  "values": "[f.enp, f.s, f.traceHat, ...f.fitted, ...p.fit, ...p.se, p.df, ...loess(speed, dist, { family: \"symmetric\" }).fitted]"
+ },
+ "anova-loess": {
+  "code": "const speed = [4, 4, 7, 7, 8, 9, 10, 10, 10, 11, 11, 12, 12, 12, 12, 13, 13, 13, 13, 14, 14, 14, 14, 15, 15, 15, 16, 16, 17, 17, 17, 18, 18, 18, 18, 19, 19, 19, 20, 20, 20, 20, 20, 22, 23, 24, 24, 24, 24, 25];\nconst dist = [2, 10, 4, 22, 16, 10, 18, 26, 34, 17, 28, 14, 20, 24, 28, 26, 34, 34, 46, 26, 36, 60, 80, 20, 26, 54, 32, 40, 32, 40, 50, 42, 56, 76, 84, 36, 46, 68, 32, 48, 52, 56, 64, 66, 54, 70, 92, 93, 120, 85];\nconst f = loess(speed, dist, { statistics: \"exact\" });\nconst g = loess(speed, dist, { span: 0.5, statistics: \"exact\" });\nconst a = anovaLoess(f, g);\na;",
+  "values": "[a.fValue[1], a.pValue[1]]"
+ },
+ "loess-smooth": {
+  "code": "const speed = [4, 4, 7, 7, 8, 9, 10, 10, 10, 11, 11, 12, 12, 12, 12, 13, 13, 13, 13, 14, 14, 14, 14, 15, 15, 15, 16, 16, 17, 17, 17, 18, 18, 18, 18, 19, 19, 19, 20, 20, 20, 20, 20, 22, 23, 24, 24, 24, 24, 25];\nconst dist = [2, 10, 4, 22, 16, 10, 18, 26, 34, 17, 28, 14, 20, 24, 28, 26, 34, 34, 46, 26, 36, 60, 80, 20, 26, 54, 32, 40, 32, 40, 50, 42, 56, 76, 84, 36, 46, 68, 32, 48, 52, 56, 64, 66, 54, 70, 92, 93, 120, 85];\ndist;",
+  "values": "[...loessSmooth(speed, dist, { evaluation: 10 }).y, ...loessSmooth(speed, dist, { evaluation: 10, degree: 2, span: 0.5 }).y]"
+ },
+ "optim-131": {
+  "code": "const fr = (x) => 100 * (x[1] - x[0] * x[0]) ** 2 + (1 - x[0]) ** 2;\nconst a = nlm(fr, [-1.2, 1]);\nconst b = nlminb([-1.2, 1], fr);\nb;",
+  "values": "[...a.estimate, ...b.par, ...nlminb([3, 3], (x) => (x[0] + 1) ** 2 + (x[1] - 2) ** 2, { lower: 0 }).par]"
+ },
+ "constr-optim": {
+  "code": "const fr = (x) => 100 * (x[1] - x[0] * x[0]) ** 2 + (1 - x[0]) ** 2;\nconst grr = (x) => [-400 * x[0] * (x[1] - x[0] * x[0]) - 2 * (1 - x[0]), 200 * (x[1] - x[0] * x[0])];\nconst c = constrOptim([0.5, 0], fr, [[-1, 0], [1, -1]], [-0.9, 0.1], { grad: grr });\nc;",
+  "values": "[...c.par, c.value, c.barrierValue]"
+ },
+ "polyroot": {
+  "code": "const r = polyroot([6, -5, 1, 0.5]);\nconst s = polyroot([-6, 11, -6, 1]);\ns;",
+  "values": "[...r.re, ...r.im, ...s.re]"
+ },
+ "mle-selfstart-131": {
+  "code": "const xs = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10];\nconst ys = [26, 17, 13, 12, 20, 5, 9, 8, 5, 4, 8];\nconst nll = (p) => p.ymax > 0 && p.xhalf > 0 ? -ys.reduce((s, v, i) => { const l = p.ymax / (1 + xs[i] / p.xhalf); return s + v * Math.log(l) - l - lgamma(v + 1); }, 0) : NaN;\nconst f = mle(nll, { start: { ymax: 15, xhalf: 6 } });\nf;",
+  "values": "[f.coef.ymax, f.coef.xhalf, ...mleSummary(f).stdError, f.logLik, f.aic]"
+ },
+ "mle-profile": {
+  "code": "const xs = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10];\nconst ys = [26, 17, 13, 12, 20, 5, 9, 8, 5, 4, 8];\nconst nll = (p) => p.ymax > 0 && p.xhalf > 0 ? -ys.reduce((s, v, i) => { const l = p.ymax / (1 + xs[i] / p.xhalf); return s + v * Math.log(l) - l - lgamma(v + 1); }, 0) : NaN;\nconst f = mle(nll, { start: { ymax: 15, xhalf: 6 } });\nconst ci = mleConfint(f, { method: \"spline\" });\nci;",
+  "values": "[...ci.lower, ...ci.upper, ...mleProfile(f, { which: [\"ymax\"] })[0].z]"
+ },
+ "selfstart-growth": {
+  "code": "const g = SSlogis([4, 5, 6], 10, 5, 1.2);\ng;",
+  "values": "[...g.value, ...SSfpl([4, 5, 6], 1, 10, 5, 1.2).value, ...SSgompertz([0, 1, 5], 10, 2, 0.7).value, ...SSweibull([1, 2, 5], 10, 8, -1, 1.5).value]"
+ },
+ "selfstart-asymptotic": {
+  "code": "[...SSmicmen([0.02, 0.1, 1], 200, 0.06).value, ...SSasymp([0, 1, 10], 3, -2, -1).value, ...SSasympOff([1, 2, 10], 8, -0.5, 1).value, ...SSasympOrig([0, 1, 10], 6, -1).value];",
+  "values": null
+ },
+ "selfstart-pk": {
+  "code": "[...SSbiexp([0, 1, 5], 4, 0, 1.5, -2).value, ...SSfol(4, [0.5, 2, 12], -2.5, 0.4, -3).value];",
+  "values": null
+ },
+ "get-initial": {
+  "code": "const d = { x: [1, 2, 3, 4, 5, 6, 7, 8, 9], y: [0.4, 0.9, 1.9, 3.1, 5.0, 6.8, 8.2, 9.0, 9.6] };\nconst gi = getInitial(\"y ~ SSlogis(x, Asym, xmid, scal)\", d);\nconst p = { conc: [0.02, 0.02, 0.06, 0.06, 0.11, 0.11, 0.22, 0.22, 0.56, 0.56, 1.1, 1.1], rate: [76, 47, 97, 107, 123, 139, 159, 152, 191, 201, 207, 200] };\nconst gm = getInitial(\"rate ~ SSmicmen(conc, Vm, K)\", p);\ngm;",
+  "values": "[gi.Asym, gi.xmid, gi.scal, gm.Vm, gm.K]"
+ },
+ "ts-fft-kernel-132": {
+  "code": "const f = fft([1, 2, 3, 4, 5]);\nconst b = fft([1, 2, 3, 4, 5], { inverse: true });\nconst m = mvfft([[1, 4, 2], [8, 5, 7]]);\nm;",
+  "values": "[...f.re, ...f.im, ...b.re, ...b.im, ...m[1].re, ...m[1].im, nextn(1001), nextn(91, [2, 3])]"
+ },
+ "ts-convolve": {
+  "code": "[...convolve([1, 2, 3, 4, 5], [1, 2, 0, 0, 3]), ...convolve([1, 2, 3, 4, 5], [1, 0, -1], { type: \"open\" }), ...convolve([1, 2, 3, 4, 5, 6], [1, 1], { type: \"filter\" })];",
+  "values": null
+ },
+ "ts-kernel": {
+  "code": "const k = kernel(\"modified.daniell\", { m: [1, 2] });\nconst d1 = kernel(\"daniell\", { m: 1 });\nd1;",
+  "values": "[...k.coef, kernelValue(k, -2), ...kernelCoefficients(d1), dfKernel(k), bandwidthKernel(k), ...kernel(\"fejer\", { m: 3, r: 2 }).coef]"
+ },
+ "ts-kernapply": {
+  "code": "const x = [3, 1, 4, 1, 5, 9, 2, 6, 5, 3];\nconst d1 = kernel(\"daniell\", { m: 1 });\nd1;",
+  "values": "[...kernapply(x, d1), ...kernapply(x, d1, { circular: true })]"
+ },
+ "ts-spectrum-arma-132": {
+  "code": "const lh = [2.4, 2.4, 2.4, 2.2, 2.1, 1.5, 2.3, 2.3, 2.5, 2, 1.9, 1.7, 2.2, 1.8, 3.2, 3.2, 2.7, 2.2, 2.2, 1.9, 1.9, 1.8, 2.7, 3, 2.3, 2, 2, 2.9, 2.9, 2.7, 2.7, 2.3, 2.6, 2.4, 1.8, 1.7, 1.5, 1.4, 2.1, 3.3, 3.5, 3.5, 3.1, 2.6, 2.1, 3.4, 3, 2.9];\nconst s = specPgram(lh, { spans: [3, 3] });\nconst mf = specPgram([lh.slice(0, 24), lh.slice(24)], { spans: 3 });\nconst a = spectrum(lh, { method: \"ar\", nFreq: 5 });\na;",
+  "values": "[...s.spec[0].slice(0, 5), s.df, s.bandwidth, ...mf.coh[0].slice(0, 3), ...mf.phase[0].slice(0, 3), ...a.spec]"
+ },
+ "ts-spec-taper": {
+  "code": "[...specTaper([1, 1, 1, 1, 1, 1, 1, 1, 1, 1], 0.2), ...specTaper([2, 4, 6, 8, 10, 12, 14, 16, 18, 20], 0.1)];",
+  "values": null
+ },
+ "ts-cpgram": {
+  "code": "const lh = [2.4, 2.4, 2.4, 2.2, 2.1, 1.5, 2.3, 2.3, 2.5, 2, 1.9, 1.7, 2.2, 1.8, 3.2, 3.2, 2.7, 2.2, 2.2, 1.9, 1.9, 1.8, 2.7, 3, 2.3, 2, 2, 2.9, 2.9, 2.7, 2.7, 2.3, 2.6, 2.4, 1.8, 1.7, 1.5, 1.4, 2.1, 3.3, 3.5, 3.5, 3.1, 2.6, 2.1, 3.4, 3, 2.9];\nconst c = cpgram(lh);\nc;",
+  "values": "[c.crit, ...c.cum]"
+ },
+ "ts-arma-acf": {
+  "code": "[...armaAcf([0.5, -0.3], [0.4], { lagMax: 4 }), ...armaAcf([0.5, -0.3], [0.4], { lagMax: 4, pacf: true }), ...armaToMa([1, -0.25], [1], 5), ...acf2Ar([1, 0.5, 0.2, 0.1]).flat()];",
+  "values": null
+ },
+ "ts-arima-sim": {
+  "code": "setSeed(42);\nconst a = arimaSim({ ar: [0.7], ma: [0.3] }, 5);\nsetSeed(1);\nconst b = arimaSim({ order: [1, 1, 0], ar: [0.5] }, 4);\nb;",
+  "values": "[...a, ...b]"
+ },
+ "ts-statespace-132": {
+  "code": "const y = [1.2, 0.8, 1.9, 2.2, 1.7, 2.6, 3.1, 2.8];\nconst mod = { T: [[1]], Z: [1], h: 0.5, V: [[0.3]], a: [1.2], P: [[2]], Pn: [[2]] };\nconst l = kalmanLike(y, mod);\nconst r = kalmanRun(y, mod);\nconst sm = kalmanSmooth(y, mod);\nconst fc = kalmanForecast(3, mod);\nfc;",
+  "values": "[l.Lik, l.s2, ...r.resid, ...sm.smooth.map((v) => v[0]), ...sm.var.map((v) => v[0][0]), ...fc.pred, ...fc.var]"
+ },
+ "ts-make-arima": {
+  "code": "const m = makeArima([0.6], [0.3], [1]);\nconst s = makeArima([0.5, -0.2], [], []);\ns;",
+  "values": "[...m.Pn.flat(), ...m.T.flat(), ...m.Z, ...s.Pn.flat()]"
+ },
+ "ts-structts": {
+  "code": "const nile = [1120, 1160, 963, 1210, 1160, 1160, 813, 1230, 1370, 1140, 995, 935, 1110, 994, 1020, 960, 1180, 799, 958, 1140, 1100, 1210, 1150, 1250, 1260, 1220, 1030, 1100, 774, 840, 874, 694, 940, 833, 701, 916, 692, 1020, 1050, 969, 831, 726, 456, 824, 702, 1120, 1100, 832, 764, 821, 768, 845, 864, 862, 698, 845, 744, 796, 1040, 759, 781, 865, 845, 944, 984, 897, 822, 1010, 771, 676, 649, 846, 812, 742, 801, 1040, 860, 874, 848, 890, 744, 749, 838, 1050, 918, 986, 797, 923, 975, 815, 1020, 906, 901, 1170, 912, 746, 919, 718, 714, 740];\nconst f = structTS(nile, { type: \"level\" });\nconst ts = tsSmooth(f);\nts;",
+  "values": "[f.coef.level, f.coef.epsilon, f.loglik, ...ts.level.slice(0, 5)]"
+ },
+ "ts-tsdiag": {
+  "code": "const nile = [1120, 1160, 963, 1210, 1160, 1160, 813, 1230, 1370, 1140, 995, 935, 1110, 994, 1020, 960, 1180, 799, 958, 1140, 1100, 1210, 1150, 1250, 1260, 1220, 1030, 1100, 774, 840, 874, 694, 940, 833, 701, 916, 692, 1020, 1050, 969, 831, 726, 456, 824, 702, 1120, 1100, 832, 764, 821, 768, 845, 864, 862, 698, 845, 744, 796, 1040, 759, 781, 865, 845, 944, 984, 897, 822, 1010, 771, 676, 649, 846, 812, 742, 801, 1040, 860, 874, 848, 890, 744, 749, 838, 1050, 918, 986, 797, 923, 975, 815, 1020, 906, 901, 1170, 912, 746, 919, 718, 714, 740];\nnile;",
+  "values": "tsdiag(structTS(nile, { type: \"level\" }), { gofLag: 5 }).pValues"
+ },
+ "splines-eda-133": {
+  "code": "const x = [1, 2, 2, 3, 5, 8, 9, 12, 14, 15, 17, 20];\nconst b = bs(x, { df: 5 });\nconst n = ns(x, { df: 3 });\nconst pb = predictBasis(n, [0, 25]);\npb;",
+  "values": "[...b.knots, ...b.basis[4], ...n.knots, ...n.basis[7], ...pb.basis.flat()]"
+ },
+ "medpolish": {
+  "code": "const m = medpolish([[14, 15, 14], [7, 4, 7], [8, 2, 10], [15, 9, 10], [0, 2, 0]]);\nm;",
+  "values": "[m.overall, ...m.row, ...m.col, ...m.residuals.flat()]"
+ },
+ "resistant-line": {
+  "code": "const x = [4, 4, 7, 7, 8, 9, 10, 10, 10, 11, 11, 12], y = [2, 10, 4, 22, 16, 10, 18, 26, 34, 17, 28, 14];\nx;",
+  "values": "[...line(x, y).coefficients, ...line(x, y, { iter: 3 }).coefficients, ...line(x, y, { iter: 3 }).residuals]"
+ },
+ "spline-design": {
+  "code": "[...splineDesign([1, 2, 3, 4, 5, 6, 7, 8, 9, 10], [4, 4.5, 6.2]).flat(), ...splineDesign([1, 2, 3, 4, 5, 6, 7, 8, 9, 10], [4.5], { derivs: 1 })[0]];",
+  "values": null
+ },
+ "interp-spline": {
+  "code": "const ip = interpSpline([1, 2, 4, 5, 7, 8, 10], [1, 3, 2, 6, 5, 8, 9]);\nconst pp = polySpline(interpSpline([1, 2, 4, 5, 7, 8, 10], [1, 3, 2, 6, 5, 8, 9], { bSpline: true }));\npp;",
+  "values": "[...predictSpline(ip, [0, 1.5, 6, 12]).y, ...predictSpline(ip, [3], { deriv: 2 }).y, splineOrder(ip), ...pp.coefficients[2]]"
+ },
+ "back-spline": {
+  "code": "const back = backSpline(interpSpline([1, 2, 3, 5, 8], [1, 2.5, 3, 6, 9]));\nback;",
+  "values": "[...predictSpline(back, [2, 3.5, 7]).y, ...splineKnots(back)]"
+ },
+ "periodic-spline": {
+  "code": "const xs = Array.from({ length: 15 }, (_, i) => -Math.PI + ((i + 1) * 2 * Math.PI) / 15);\nconst ps = periodicSpline(xs, xs.map(Math.sin));\nps;",
+  "values": "predictSpline(ps, [1, 7, -2, 2 * Math.PI - 2]).y"
+ },
+ "aov-helpers-free1way-133": {
+  "code": "const npk = { block: [\"1\", \"1\", \"1\", \"1\", \"2\", \"2\", \"2\", \"2\", \"3\", \"3\", \"3\", \"3\", \"4\", \"4\", \"4\", \"4\", \"5\", \"5\", \"5\", \"5\", \"6\", \"6\", \"6\", \"6\"], N: [\"0\", \"1\", \"0\", \"1\", \"1\", \"1\", \"0\", \"0\", \"0\", \"1\", \"1\", \"0\", \"1\", \"1\", \"0\", \"0\", \"1\", \"0\", \"1\", \"0\", \"1\", \"1\", \"0\", \"0\"], P: [\"1\", \"1\", \"0\", \"0\", \"0\", \"1\", \"0\", \"1\", \"1\", \"1\", \"0\", \"0\", \"0\", \"1\", \"0\", \"1\", \"1\", \"0\", \"0\", \"1\", \"0\", \"1\", \"1\", \"0\"], K: [\"1\", \"0\", \"0\", \"1\", \"0\", \"1\", \"1\", \"0\", \"0\", \"1\", \"0\", \"1\", \"0\", \"1\", \"1\", \"0\", \"0\", \"0\", \"1\", \"1\", \"1\", \"0\", \"1\", \"0\"], yield: [49.5, 62.8, 46.8, 57, 59.8, 58.5, 55.5, 56, 62.8, 55.8, 69.5, 55, 62, 48.8, 45.5, 44.2, 52, 51.5, 49.8, 48.8, 57.2, 59, 53.2, 56] };\nconst ct = { block: \"contr.helmert\", N: \"contr.helmert\", P: \"contr.helmert\", K: \"contr.helmert\" };\nconst fit = aov(\"yield ~ block + N * P * K\", npk, { contrasts: ct });\nconst e = modelTables(fit, npk, { se: true });\nconst m = modelTables(fit, npk, { type: \"means\" });\nm;",
+  "values": "[...e.tables.block.values, ...e.tables[\"N:P\"].values, e.se.N, e.se[\"N:P\"], ...m.tables.N.values, ...m.tables[\"N:P\"].values, m.grandMean]"
+ },
+ "se-contrast": {
+  "code": "const npk = { block: [\"1\", \"1\", \"1\", \"1\", \"2\", \"2\", \"2\", \"2\", \"3\", \"3\", \"3\", \"3\", \"4\", \"4\", \"4\", \"4\", \"5\", \"5\", \"5\", \"5\", \"6\", \"6\", \"6\", \"6\"], N: [\"0\", \"1\", \"0\", \"1\", \"1\", \"1\", \"0\", \"0\", \"0\", \"1\", \"1\", \"0\", \"1\", \"1\", \"0\", \"0\", \"1\", \"0\", \"1\", \"0\", \"1\", \"1\", \"0\", \"0\"], P: [\"1\", \"1\", \"0\", \"0\", \"0\", \"1\", \"0\", \"1\", \"1\", \"1\", \"0\", \"0\", \"0\", \"1\", \"0\", \"1\", \"1\", \"0\", \"0\", \"1\", \"0\", \"1\", \"1\", \"0\"], K: [\"1\", \"0\", \"0\", \"1\", \"0\", \"1\", \"1\", \"0\", \"0\", \"1\", \"0\", \"1\", \"0\", \"1\", \"1\", \"0\", \"0\", \"0\", \"1\", \"1\", \"1\", \"0\", \"1\", \"0\"], yield: [49.5, 62.8, 46.8, 57, 59.8, 58.5, 55.5, 56, 62.8, 55.8, 69.5, 55, 62, 48.8, 45.5, 44.2, 52, 51.5, 49.8, 48.8, 57.2, 59, 53.2, 56] };\nconst ct = { block: \"contr.helmert\", N: \"contr.helmert\", P: \"contr.helmert\", K: \"contr.helmert\" };\nconst f1 = aov(\"yield ~ block + N + K\", npk, { contrasts: ct });\nf1;",
+  "values": "seContrast(f1, [npk.N.map((v) => v === \"0\"), npk.N.map((v) => v === \"1\")])"
+ },
+ "aov-proj": {
+  "code": "const npk = { block: [\"1\", \"1\", \"1\", \"1\", \"2\", \"2\", \"2\", \"2\", \"3\", \"3\", \"3\", \"3\", \"4\", \"4\", \"4\", \"4\", \"5\", \"5\", \"5\", \"5\", \"6\", \"6\", \"6\", \"6\"], N: [\"0\", \"1\", \"0\", \"1\", \"1\", \"1\", \"0\", \"0\", \"0\", \"1\", \"1\", \"0\", \"1\", \"1\", \"0\", \"0\", \"1\", \"0\", \"1\", \"0\", \"1\", \"1\", \"0\", \"0\"], P: [\"1\", \"1\", \"0\", \"0\", \"0\", \"1\", \"0\", \"1\", \"1\", \"1\", \"0\", \"0\", \"0\", \"1\", \"0\", \"1\", \"1\", \"0\", \"0\", \"1\", \"0\", \"1\", \"1\", \"0\"], K: [\"1\", \"0\", \"0\", \"1\", \"0\", \"1\", \"1\", \"0\", \"0\", \"1\", \"0\", \"1\", \"0\", \"1\", \"1\", \"0\", \"0\", \"0\", \"1\", \"1\", \"1\", \"0\", \"1\", \"0\"], yield: [49.5, 62.8, 46.8, 57, 59.8, 58.5, 55.5, 56, 62.8, 55.8, 69.5, 55, 62, 48.8, 45.5, 44.2, 52, 51.5, 49.8, 48.8, 57.2, 59, 53.2, 56] };\nconst ct = { block: \"contr.helmert\", N: \"contr.helmert\", P: \"contr.helmert\", K: \"contr.helmert\" };\nconst p = proj(aov(\"yield ~ block + N * P * K\", npk, { contrasts: ct }));\np;",
+  "values": "[...p.values[0], ...p.values[1]]"
+ },
+ "replications": {
+  "code": "const npk = { block: [\"1\", \"1\", \"1\", \"1\", \"2\", \"2\", \"2\", \"2\", \"3\", \"3\", \"3\", \"3\", \"4\", \"4\", \"4\", \"4\", \"5\", \"5\", \"5\", \"5\", \"6\", \"6\", \"6\", \"6\"], N: [\"0\", \"1\", \"0\", \"1\", \"1\", \"1\", \"0\", \"0\", \"0\", \"1\", \"1\", \"0\", \"1\", \"1\", \"0\", \"0\", \"1\", \"0\", \"1\", \"0\", \"1\", \"1\", \"0\", \"0\"], P: [\"1\", \"1\", \"0\", \"0\", \"0\", \"1\", \"0\", \"1\", \"1\", \"1\", \"0\", \"0\", \"0\", \"1\", \"0\", \"1\", \"1\", \"0\", \"0\", \"1\", \"0\", \"1\", \"1\", \"0\"], K: [\"1\", \"0\", \"0\", \"1\", \"0\", \"1\", \"1\", \"0\", \"0\", \"1\", \"0\", \"1\", \"0\", \"1\", \"1\", \"0\", \"0\", \"0\", \"1\", \"1\", \"1\", \"0\", \"1\", \"0\"], yield: [49.5, 62.8, 46.8, 57, 59.8, 58.5, 55.5, 56, 62.8, 55.8, 69.5, 55, 62, 48.8, 45.5, 44.2, 52, 51.5, 49.8, 48.8, 57.2, 59, 53.2, 56] };\nconst ct = { block: \"contr.helmert\", N: \"contr.helmert\", P: \"contr.helmert\", K: \"contr.helmert\" };\nconst r = replications(\"yield ~ block + N * P\", npk);\nr;",
+  "values": "[r.replications.block, r.replications.N, r.replications.P, r.replications[\"N:P\"]]"
+ },
+ "aov-alias": {
+  "code": "const npk = { block: [\"1\", \"1\", \"1\", \"1\", \"2\", \"2\", \"2\", \"2\", \"3\", \"3\", \"3\", \"3\", \"4\", \"4\", \"4\", \"4\", \"5\", \"5\", \"5\", \"5\", \"6\", \"6\", \"6\", \"6\"], N: [\"0\", \"1\", \"0\", \"1\", \"1\", \"1\", \"0\", \"0\", \"0\", \"1\", \"1\", \"0\", \"1\", \"1\", \"0\", \"0\", \"1\", \"0\", \"1\", \"0\", \"1\", \"1\", \"0\", \"0\"], P: [\"1\", \"1\", \"0\", \"0\", \"0\", \"1\", \"0\", \"1\", \"1\", \"1\", \"0\", \"0\", \"0\", \"1\", \"0\", \"1\", \"1\", \"0\", \"0\", \"1\", \"0\", \"1\", \"1\", \"0\"], K: [\"1\", \"0\", \"0\", \"1\", \"0\", \"1\", \"1\", \"0\", \"0\", \"1\", \"0\", \"1\", \"0\", \"1\", \"1\", \"0\", \"0\", \"0\", \"1\", \"1\", \"1\", \"0\", \"1\", \"0\"], yield: [49.5, 62.8, 46.8, 57, 59.8, 58.5, 55.5, 56, 62.8, 55.8, 69.5, 55, 62, 48.8, 45.5, 44.2, 52, 51.5, 49.8, 48.8, 57.2, 59, 53.2, 56] };\nconst ct = { block: \"contr.helmert\", N: \"contr.helmert\", P: \"contr.helmert\", K: \"contr.helmert\" };\nconst al = alias(aov(\"yield ~ block + N * P * K\", npk, { contrasts: ct }));\nal;",
+  "values": "al.complete.values.flat()"
+ },
+ "dummy-coef": {
+  "code": "const npk = { block: [\"1\", \"1\", \"1\", \"1\", \"2\", \"2\", \"2\", \"2\", \"3\", \"3\", \"3\", \"3\", \"4\", \"4\", \"4\", \"4\", \"5\", \"5\", \"5\", \"5\", \"6\", \"6\", \"6\", \"6\"], N: [\"0\", \"1\", \"0\", \"1\", \"1\", \"1\", \"0\", \"0\", \"0\", \"1\", \"1\", \"0\", \"1\", \"1\", \"0\", \"0\", \"1\", \"0\", \"1\", \"0\", \"1\", \"1\", \"0\", \"0\"], P: [\"1\", \"1\", \"0\", \"0\", \"0\", \"1\", \"0\", \"1\", \"1\", \"1\", \"0\", \"0\", \"0\", \"1\", \"0\", \"1\", \"1\", \"0\", \"0\", \"1\", \"0\", \"1\", \"1\", \"0\"], K: [\"1\", \"0\", \"0\", \"1\", \"0\", \"1\", \"1\", \"0\", \"0\", \"1\", \"0\", \"1\", \"0\", \"1\", \"1\", \"0\", \"0\", \"0\", \"1\", \"1\", \"1\", \"0\", \"1\", \"0\"], yield: [49.5, 62.8, 46.8, 57, 59.8, 58.5, 55.5, 56, 62.8, 55.8, 69.5, 55, 62, 48.8, 45.5, 44.2, 52, 51.5, 49.8, 48.8, 57.2, 59, 53.2, 56] };\nconst ct = { block: \"contr.helmert\", N: \"contr.helmert\", P: \"contr.helmert\", K: \"contr.helmert\" };\nconst dc = dummyCoef(aov(\"yield ~ block + N * P * K\", npk, { contrasts: ct }), npk, { contrasts: ct });\ndc;",
+  "values": "[...dc.block.values, ...dc.N.values, ...dc[\"N:P\"].values]"
+ },
+ "free1way-wilcoxon": {
+  "code": "const v = [1.1, 2.3, 2.9, 3.4, 4.8, 5.2, 6.7, 7.1, 2.2, 3.8, 5.9, 6.4, 8.0, 8.8, 9.5];\nconst fw = free1way(v, [...\"aaaaaaaabbbbbbb\"]);\nconst st = [\"Permutation\", \"Wald\", \"LRT\", \"Rao\"].map((t) => free1waySummary(fw, { test: t }).test.statistic);\nst;",
+  "values": "[fw.coefficients[0], fw.logLik, fw.vcov[0][0], ...st, ...free1wayConfint(fw, { test: \"Wald\" })[0]]"
+ },
+ "free1way-power-133": {
+  "code": "setSeed(29);\nconst x = rfree1way(15, { delta: Math.log(3), allocRatio: 2 });\nconst f = free1way(x.y, x.groups.map((g) => (g === \"Control\" ? 1 : 2)));\nf;",
+  "values": "[...x.y.slice(0, 3), f.coefficients[0], powerFree1wayTest(15, { delta: Math.log(3), allocRatio: 2 }).power, powerFree1wayTest(null, { delta: Math.log(3), power: 0.8 }).n]"
+ },
+ "ppr-133": {
+  "code": "const x = Array.from({ length: 80 }, (_, i) => [Math.sin(i + 1), Math.cos(1.7 * (i + 1))]);\nconst y = x.map(([a, b]) => (a + b) ** 2 + 0.5 * Math.sin(3 * (a - b)));\nconst f = ppr(x, y, { nterms: 2, maxTerms: 3 });\nconst p = pprPredict(f, x);\np;",
+  "values": "[f.yb, f.ys, f.gof, p.reduce((s, v) => s + v, 0) / p.length]"
+ },
+ "emm-bias-twosided-cf": {
+  "code": "(d => { const b = emmSummary(emmeans(lm(\"log(y) ~ A\", d), \"A\"), { type: \"response\", biasAdjust: true }).data; const p = emmeans(lm(\"y ~ A * B\", d), \"pairwise ~ A | B\"); const c = emmSummary(p.contrasts).data; const cf = emmSummary(emmeans(refGrid(glm(\"z ~ A + x\", d, { family: \"binomial\" }), { counterfactuals: \"A\" }), \"A\")).data; return [...b.response, ...b.SE, ...b[\"lower.CL\"], ...b[\"upper.CL\"], ...c.estimate, ...c.SE, ...c[\"p.value\"], ...cf.prob, ...cf.SE]; })({ A: [\"a1\",\"a1\",\"a1\",\"a1\",\"a2\",\"a2\",\"a2\",\"a2\",\"a3\",\"a3\",\"a3\",\"a3\",\"a1\",\"a1\",\"a2\",\"a2\",\"a2\",\"a3\",\"a3\",\"a3\"], B: [\"b1\",\"b2\",\"b1\",\"b2\",\"b1\",\"b2\",\"b1\",\"b2\",\"b1\",\"b2\",\"b1\",\"b2\",\"b1\",\"b2\",\"b1\",\"b2\",\"b1\",\"b2\",\"b1\",\"b2\"], x: [1.2, 2.5, 3.1, 4.8, 5.0, 6.3, 1.0, 2.2, 3.9, 4.1, 5.7, 0.8, 1.9, 2.8, 3.3, 4.6, 5.2, 6.9, 2.4, 3.6], y: [5.1, 6.4, 6.9, 8.2, 7.4, 9.9, 5.8, 7.1, 9.3, 9.0, 11.2, 7.4, 5.6, 7.0, 7.9, 9.6, 8.8, 12.1, 8.3, 9.9], z: [0, 1, 0, 1, 1, 1, 0, 1, 1, 1, 1, 0, 0, 0, 1, 1, 0, 1, 1, 1] });",
+  "values": null
+ },
+ "emm-comparison-arrows": {
+  "code": "(d => { const m = emmPlotData(emmeans(lm(\"y ~ A\", d), \"A\"), { comparisons: true }).layers.means; return [...m.map((r) => r.lcmpl), ...m.map((r) => r.rcmpl)]; })({ A: [\"a1\",\"a1\",\"a1\",\"a1\",\"a2\",\"a2\",\"a2\",\"a2\",\"a3\",\"a3\",\"a3\",\"a3\",\"a1\",\"a1\",\"a2\",\"a2\",\"a2\",\"a3\",\"a3\",\"a3\"], B: [\"b1\",\"b2\",\"b1\",\"b2\",\"b1\",\"b2\",\"b1\",\"b2\",\"b1\",\"b2\",\"b1\",\"b2\",\"b1\",\"b2\",\"b1\",\"b2\",\"b1\",\"b2\",\"b1\",\"b2\"], x: [1.2, 2.5, 3.1, 4.8, 5.0, 6.3, 1.0, 2.2, 3.9, 4.1, 5.7, 0.8, 1.9, 2.8, 3.3, 4.6, 5.2, 6.9, 2.4, 3.6], y: [5.1, 6.4, 6.9, 8.2, 7.4, 9.9, 5.8, 7.1, 9.3, 9.0, 11.2, 7.4, 5.6, 7.0, 7.9, 9.6, 8.8, 12.1, 8.3, 9.9], z: [0, 1, 0, 1, 1, 1, 0, 1, 1, 1, 1, 0, 0, 0, 1, 1, 0, 1, 1, 1] });",
+  "values": null
+ },
+ "lmer-bootmer": {
+  "code": "const d = {\"subj\":[\"s1\",\"s1\",\"s1\",\"s1\",\"s2\",\"s2\",\"s2\",\"s2\",\"s3\",\"s3\",\"s3\",\"s3\",\"s4\",\"s4\",\"s4\",\"s4\",\"s5\",\"s5\",\"s5\",\"s5\",\"s6\",\"s6\",\"s6\",\"s6\"],\"day\":[0,1,2,3,0,1,2,3,0,1,2,3,0,1,2,3,0,1,2,3,0,1,2,3],\"rt\":[251,262,280,293,230,251,265,282,270,275,290,318,242,263,270,296,260,284,309,330,238,245,262,268]};\nconst fit = lmer(\"rt ~ day + (1 | subj)\", d);\nconst b = bootMerLmer(fit, (f) => f.fixef, { nsim: 3, seed: 1 });\nconst ci = confintLmer(fit, { method: \"boot\", nsim: 20, seed: 2 });\nconst s = simulateLmer(fit, { nsim: 2, seed: 3, newdata: { subj: [\"s1\", \"s9\"], day: [4, 4] }, allowNewLevels: true });\nconst p = simulateLmer(fit, { nsim: 1, seed: 4, newparams: { theta: [0.8], beta: [250, 10], sigma: 5 } });\np;",
+  "values": "[...b.t.flat(), ...ci.lower, ...ci.upper, ...s.flat(), ...p.flat()]"
+ },
+ "glmer-agq-profile-boot": {
+  "code": "const d = { herd: [\"h1\", \"h2\", \"h3\", \"h4\", \"h5\", \"h6\", \"h7\", \"h8\"].flatMap((h) => [h, h, h]), period: [\"1\", \"2\", \"3\", \"1\", \"2\", \"3\", \"1\", \"2\", \"3\", \"1\", \"2\", \"3\", \"1\", \"2\", \"3\", \"1\", \"2\", \"3\", \"1\", \"2\", \"3\", \"1\", \"2\", \"3\"], inc: [6, 4, 2, 3, 3, 1, 9, 6, 4, 2, 1, 1, 7, 5, 2, 5, 4, 3, 4, 2, 2, 8, 5, 3], notinc: [14, 14, 13, 13, 11, 11, 13, 14, 13, 13, 12, 10, 12, 12, 12, 16, 14, 13, 13, 13, 11, 10, 11, 9] };\nconst fit = glmer(\"cbind(inc, notinc) ~ period + (1 | herd)\", d, { family: \"binomial\", nAGQ: 5 });\nconst ci = confintGlmer(fit);\nconst b = bootMerGlmer(fit, (f) => f.fixef, { nsim: 3, seed: 1 });\nb;",
+  "values": "[...ci.lower, ...ci.upper, ...b.t.flat()]"
+ },
+ "coxph-residuals-crr-cengroup": {
+  "code": "const time = [61, 92, 30, 245, 182, 400, 120, 300, 15, 210, 150, 365, 75, 270, 45, 330];\nconst status = [1, 1, 1, 0, 1, 0, 1, 1, 1, 0, 1, 0, 1, 1, 1, 0];\nconst age = [62, 55, 70, 48, 66, 51, 59, 73, 68, 45, 57, 50, 64, 61, 71, 53];\nconst sex = [1, 0, 1, 0, 1, 1, 0, 0, 1, 0, 1, 0, 0, 1, 1, 0];\nconst d = { time, status, age, sex };\nconst fit = coxph(\"Surv(time, status) ~ age + sex\", d);\nconst sf = survfit(\"Surv(time, status) ~ sex\", d, { scale: 30 });\nconst fs = [1, 2, 1, 0, 2, 0, 1, 1, 2, 0, 1, 0, 1, 2, 1, 0];\nconst cg = [\"a\", \"a\", \"b\", \"b\", \"a\", \"b\", \"a\", \"b\", \"a\", \"b\", \"a\", \"b\", \"a\", \"b\", \"a\", \"b\"];\nconst f = crr(time, fs, age.map((v) => [v]), { cengroup: cg });\nf;",
+  "values": "[...coxphResiduals(fit, { type: \"score\" }).flat(), ...coxphResiduals(fit, { type: \"dfbeta\" }).flat(), ...coxphResiduals(fit, { type: \"dfbetas\" }).flat(), ...sf.time, ...sf.rmean, ...sf.seRmean, ...f.coefficients]"
+ },
+ "survival-roc-nne": {
+  "code": "const t = [2.3, 5.1, 1.7, 8.4, 3.9, 6.6, 10.2, 4.4, 7.7, 1.1, 9.3, 5.8, 2.9, 12.5, 6.1, 3.3], s = [1, 0, 1, 1, 0, 1, 0, 1, 0, 1, 1, 0, 1, 0, 1, 1], m = [0.9, 0.7, 1.2, 0.3, -0.2, 1.4, -0.5, 0.2, 0.6, 1.9, 0.1, -0.9, 0.4, -1.1, 1.6, -0.3];\nconst a = survivalROC(t, s, m, { predictTime: 5, span: 0.25 });\nconst b = survivalROC(t, s, m, { predictTime: 5, span: 0.25, window: \"asymmetric\" });\nconst c = survivalROC(t, s, m, { predictTime: 5, lambda: 0.05 });\nc;",
+  "values": "[a.auc, ...a.tp, ...a.fp, b.auc, ...b.tp, c.auc, ...c.tp]"
+ },
+ "roc-venkatraman-multiclass": {
+  "code": "const resp = [0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1];\nconst a = roc(resp, [1.2, 2.3, 0.7, 3.1, 1.9, 2.8, 0.4, 2.2, 3.4, 2.9, 4.1, 2.5, 3.8, 5.0, 1.8, 4.4]);\nconst b = roc(resp, [0.9, 2.6, 1.1, 2.7, 2.2, 3.3, 0.8, 1.7, 3.1, 3.5, 3.9, 2.0, 4.2, 4.6, 2.4, 3.7]);\nsetSeed(1);\nconst v = rocTest(a, b, { method: \"venkatraman\", bootN: 200 });\nconst m = multiclassRoc([\"a\", \"a\", \"b\", \"b\", \"c\", \"c\", \"a\", \"b\", \"c\", \"a\", \"b\", \"c\"], [1, 2, 3, 5, 6, 8, 4, 2.5, 7, 1.5, 4.5, 5.5]);\nconst s = smoothRoc(a);\nsetSeed(2);\nconst c = ciCoords(a, 2.6, { bootN: 200, ret: [\"specificity\", \"sensitivity\"] });\nc;",
+  "values": "[v.statistic, v.pValue, m.auc, s.auc, ...c.ci.specificity[0], ...c.ci.sensitivity[0]]"
+ },
+ "diagnostic-youden-nnd": {
+  "code": "const r = diagnosticTests([[86, 9], [14, 391]]);\nr;",
+  "values": "[r.youden.estimate, ...r.youden.confInt, r.nnd.estimate, ...r.nnd.confInt]"
+ },
+ "method-comparison-agreement": {
+  "code": "const lab = [5.4, 6.1, 7.3, 5.9, 8.2, 6.6, 9.1, 5.6, 7.0, 6.3, 10.4, 7.8, 6.0, 8.7, 5.2, 6.9, 7.5, 9.6, 6.4, 5.8];\nconst poc = [5.6, 6.0, 7.6, 6.1, 8.5, 6.7, 9.5, 5.7, 7.2, 6.2, 10.9, 8.0, 6.2, 9.0, 5.3, 7.1, 7.6, 10.0, 6.6, 5.9];\nconst est = (m) => [m.intercept.estimate, ...m.intercept.confInt, m.slope.estimate, ...m.slope.confInt];\nconst l = mcreg(lab, poc, { methodReg: \"LinReg\" });\nconst w = mcreg(lab, poc, { methodReg: \"WLinReg\" });\nconst t = mcreg(lab, poc, { methodReg: \"TS\", methodCi: \"jackknife\" });\nconst p = mcreg(lab, poc, { methodReg: \"PaBaLarge\" });\nconst r = blandAltmanRegression(poc, lab);\nconst subject = [1, 1, 1, 2, 2, 3, 3, 3, 4, 4];\nconst q = blandAltmanRepeated([5.2, 5.6, 5.1, 7.9, 8.4, 6.1, 6.5, 6.0, 9.2, 9.0], [5.0, 5.9, 5.4, 7.2, 7.8, 6.3, 6.1, 5.6, 8.8, 9.1], subject);\nq;",
+  "values": "[...est(l), ...est(w), ...est(t), ...est(p), r.bias.intercept, r.bias.slope, r.lower.intercept, r.lower.slope, r.upper.intercept, r.upper.slope, q.meanDiff, q.components.between, q.components.within, q.lowerLimit, q.upperLimit]"
+ },
+ "tost-log-wilcox": {
+  "code": "const x = [5.1, 4.9, 5.6, 5.8, 6.0, 5.4, 5.2, 6.1], y = [5.3, 5.0, 5.5, 5.7, 5.9, 5.2, 4.8, 5.6, 5.0];\nconst l = logTOST(x, y);\nconst w = wilcoxTOST(x, y, { eqb: 0.5 });\nw;",
+  "values": "[l.tTest.t, l.tTest.df, l.tTest.pValue, l.lower.pValue, l.upper.pValue, l.ratio.estimate, ...l.ratio.confInt, w.test.statistic, w.test.pValue, w.lower.pValue, w.upper.pValue, w.ses.estimate, ...w.ses.confInt]"
+ },
+ "tost-boot": {
+  "code": "const generic = [38, 42, 35, 47, 40, 44, 36, 41, 39, 45, 43, 37];\nconst brand = [40, 44, 39, 46, 42, 38, 45, 41, 43, 47, 40, 44];\nsetSeed(12);\nconst b = bootTTOST(generic, brand, { eqb: 5, R: 499 });\nconst pre = [142, 150, 138, 161, 147, 155, 149, 158, 144, 152], post = [139, 148, 140, 155, 145, 150, 147, 152, 143, 149];\nsetSeed(13);\nconst p = bootTTOST(pre, post, { paired: true, eqb: 4, R: 499, bootCi: \"perc\" });\np;",
+  "values": "[b.tTest.t, b.tTest.df, b.tTest.pValue, b.lower.pValue, b.upper.pValue, b.raw.estimate, b.raw.se, ...b.raw.confInt, b.smd.estimate, ...b.smd.confInt, p.tTest.t, p.tTest.pValue, p.lower.pValue, p.upper.pValue, p.raw.se, ...p.raw.confInt, ...p.smd.confInt]"
+ },
+ "trial-designs-power": {
+  "code": "const ph = ph2single(0.2, 0.4, 0.1, 0.1, { nsoln: 2 }).designs.flatMap((d) => [d.n, d.r, d.typeIError, d.typeIIError]);\nconst mc = ssizePaired2x2(0.1, 0.3, 0.8).npairs;\nconst eb = [epiSssimpleestb(0.15, 0.2), epiSssimpleestb(0.15, 0.2, { se: 0.94, sp: 0.88 }), epiSssimpleestc(200, 30, 10, { N: 278, error: \"absolute\" })];\nconst i1 = powerEpiInt(184, 3, 139 / 184, { p: 0.61, G: 4.79177, rho2: 0.015 ** 2 }).power;\nconst i2 = powerEpiInt(184, 3, 139 / 184, { mya: 50, myb: 21, myc: 78, myd: 35 });\nconst i3 = ssizeEpiInt(0.8, 2, 0.3, { p00: 0.1, p01: 0.4, p10: 0.3, p11: 0.2 }).n;\nconst st = [ssizeStratify(0.9, 1.25, [0.5, 0.5], [0.5, 0.5], 1 / 1.91, [2.303, 1.139]), powerStratify(146, 1.25, [0.5, 0.5], [0.5, 0.5], 1 / 1.91, [2.303, 1.139])];\nconst pilot = { time: [1, 2, 2, 3, 4, 5, 6, 1, 2, 3, 4, 5], status: [1, 1, 0, 1, 0, 1, 1, 1, 0, 1, 1, 0], group: [\"C\", \"C\", \"C\", \"C\", \"C\", \"C\", \"C\", \"E\", \"E\", \"E\", \"E\", \"E\"] };\nconst ct = powerCT(pilot, 80, 120, 2);\nconst sc = ssizeCT(pilot, 0.8, 1, 2);\nconst ep = powerEpi({ x1: [1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 1, 0], x2: [0.5, 1.2, 0.8, 1.6, 0.3, -0.2, 0.1, 0.9, -0.5, 0.4, 1.1, 0.0], failureFlag: [1, 0, 1, 1, 0, 1, 0, 0, 1, 0, 1, 0] }, 139, 2).power;\nep;",
+  "values": "[...ph, mc, ...eb, i1, i2.power, i2.pilot.G, i3, ...st, ct.power, ct.pC, ct.pE, sc.nE, sc.nC, ep]"
+ },
+ "gsdesign": {
+  "code": "const n = gsdesignNormal([0.5, 1], 0.5);\nconst f = gsdesignNormal([0.5, 1], 0.5, { deltaFb: 0.5 });\nconst b = gsdesignBinomial([0.5, 1], 0.3, 0.5);\nconst s = gsdesignSurvival([0.5, 1], 1.5);\ns;",
+  "values": "[...n.efficacyBoundary, n.sampleSize, ...f.efficacyBoundary, ...f.futilityBoundary, f.sampleSize, ...b.efficacyBoundary, b.sampleSize, s.numEvents]"
+ },
+ "meta-genq-car-vcalc": {
+  "code": "const ai = [4, 6, 3, 62, 33, 180, 8, 505, 29, 17], bi = [119, 300, 228, 13536, 5036, 1361, 2537, 87886, 7470, 1699], ci = [11, 29, 11, 248, 47, 372, 10, 499, 45, 65], di = [128, 274, 209, 12619, 5761, 1079, 619, 87892, 7232, 1600];\nconst e = escalc(\"RR\", { ai, bi, ci, di });\nconst n = ai.map((v, i) => v + bi[i] + ci[i] + di[i]);\nconst pm = rma(e.yi, e.vi, { method: \"PMM\" });\nconst gq = rma(e.yi, e.vi, { method: \"GENQ\", weights: n });\nconst gm = rma(e.yi, e.vi, { method: \"GENQM\", weights: e.vi.map((v) => 1 / v) });\nconst sp = { species: [\"s1\", \"s1\", \"s2\", \"s3\", \"s3\", \"s4\"], yi: [0.3, 0.5, 0.1, 0.4, 0.6, 0.2], vi: [0.02, 0.03, 0.02, 0.04, 0.03, 0.02] };\nconst C = { names: [\"s1\", \"s2\", \"s3\", \"s4\"], values: [[1, 0.6, 0.3, 0.1], [0.6, 1, 0.3, 0.1], [0.3, 0.3, 1, 0.2], [0.1, 0.1, 0.2, 1]] };\nconst r = rmaMv(sp.yi, sp.vi, { random: \"~ 1 | species\", R: { species: C }, data: sp, sigma2: 0.05 });\nconst ts = { study: [1, 1, 1, 2, 2, 3, 3, 3], months: [3, 6, 12, 3, 12, 6, 12, 24], yi: [-0.8, -1.1, -1.3, -0.6, -1.0, -0.9, -1.2, -1.4], vi: [0.05, 0.06, 0.08, 0.04, 0.07, 0.05, 0.06, 0.09] };\nconst car = rmaMv(ts.yi, ts.vi, { random: \"~ months | study\", struct: \"CAR\", data: ts, tau2: 0.05, rho: 0.9 });\nconst V = vcalc([0.02, 0.03, 0.04, 0.02, 0.03, 0.04], { cluster: [1, 1, 1, 2, 2, 2], grp1: [1, 1, 1, 1, 1, 1], grp2: [1, 1, 1, 1, 1, 1], time1: [2, 3, 4, 2, 3, 4], time2: [1, 1, 1, 1, 1, 1], phi: 0.8 }).V;\nV;",
+  "values": "[pm.tau2, pm.beta.rows[0][0], gq.tau2, gq.beta.rows[0][0], gq.se, gm.tau2, r.beta[0], r.se[0], r[\"fit.stats\"].REML.ll, car.beta[0], car.se[0], car[\"fit.stats\"].REML.ll, V[0][1], V[0][2], V[1][2]]"
+ },
+ "io-read-csv": {
+  "code": "const r = readCsv(\"id,score,pass\\n1,72.5,TRUE\\n2,NA,FALSE\\n3,64.5,T\\n\");\nr;",
+  "values": "[r.nrow, ...r.data.id, ...r.data.score.map((v) => v ?? -1), ...r.data.pass.map(Number)]"
+ },
+ "io-read-csv-options": {
+  "code": "const r = readCsv(\"exported 2026-04-01\\nx,y\\n1,-99\\n2,7\\n3,8\\n\", { skip: 1, naStrings: [\"-99\"], colClasses: [\"numeric\", \"integer\"] });\nr;",
+  "values": "[...r.data.x, ...r.data.y.map((v) => v ?? -1)]"
+ },
+ "io-read-csv2": {
+  "code": "const r = readCsv2(\"a;b\\n1,5;2\\n3,25;4\\n\");\nr;",
+  "values": "[...r.data.a, ...r.data.b]"
+ },
+ "io-read-delim": {
+  "code": "const r = readDelim(\"v\\tw\\n0x1A\\t1\\n1e3\\t2\\n.5\\t3\\n\");\nr;",
+  "values": "[...r.data.v, ...r.data.w]"
+ },
+ "io-read-delim2": {
+  "code": "const r = readDelim2(\"x\\ty\\n1,5\\t2,25\\n-0,5\\t4\\n\");\nr;",
+  "values": "[...r.data.x, ...r.data.y]"
+ },
+ "io-read-table": {
+  "code": "const r = readTable(\"a b\\nr1 1 2\\nr2 3 4\\nr3 5 6\\n\");\nr;",
+  "values": "[r.nrow, r.columns.length, ...r.data.a, ...r.data.b]"
+ }
+}

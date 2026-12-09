@@ -392,7 +392,6 @@ const messages: Record<string, string> = {
   formula: "公式: {formula}",
   familyLink: "分布族: {family}(连接函数: {link})",
   warnings: "警告:",
-  notShown: "未显示: {names}(format(x, { full: true }) 可显示全部)",
   values: "{n} 个值",
   yes: "是",
   no: "否",
@@ -410,12 +409,11 @@ const messages: Record<string, string> = {
   heterogeneityTest: "异质性检验: Q(自由度 {df}) = {value}，p = {p}",
   moderatorsTest: "调节变量检验: QM(自由度 {df}) = {value}，p = {p}",
   modelResults: "模型结果:",
-  emmSummaryNote: "自由度、置信区间与检验: format(emmSummary(x))",
   arimaFit: "sigma² = {sigma2}，对数似然 = {loglik}，AIC = {aic}",
   standardDeviations: "标准差:",
   rotation: "旋转:",
   noteLine: "注: {note}",
-  moreRows: "…… 另有 {n} 行(format(x, { full: true }) 可显示)",
+  moreRows: "…… 另有 {n} 行",
 };
 
 /** The method names and names of estimates of the tests (the English strings the results carry) */

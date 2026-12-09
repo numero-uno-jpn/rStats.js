@@ -50,7 +50,8 @@ export function renderText(blocks: readonly Block[], locale: FormatLocale): stri
   const r = (t: Text): string => resolve(t, locale);
   const out: string[] = [];
   let prev: Block["type"] | undefined;
-  for (const b of blocks) {
+  // (the hints for the programmer are not part of the text: print writes them after it)
+  for (const b of blocks.filter((x) => !(x.type === "note" && x.developer === true))) {
     // (fields or a table without a heading after other fields or tables start after a blank line)
     if ((b.type === "fields" || b.type === "table") && b.title === undefined && (prev === "fields" || prev === "table")) out.push("");
     prev = b.type;
@@ -96,7 +97,7 @@ export function renderMarkdown(blocks: readonly Block[], locale: FormatLocale): 
   const r = (t: Text): string => resolve(t, locale);
   const cell = (s: string): string => s.replace(/\|/g, "\\|");
   const out: string[] = [];
-  for (const b of blocks) {
+  for (const b of blocks.filter((x) => !(x.type === "note" && x.developer === true))) {
     switch (b.type) {
       case "title":
         out.push(`### ${r(b.text)}`, "");

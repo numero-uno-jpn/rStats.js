@@ -81,12 +81,13 @@ describe("format", () => {
     expect(format([1.5, 2.25, 1e-7])).toBe("1.5  2.25  1e-07");
     expect(format({ a: 1, b: "x", c: true }, { locale: ja })).toBe("a  1\nb  x\nc  はい");
   });
-  it("lists what it leaves out, and shows it with full", () => {
+  it("lists what it leaves out (a hint for the programmer, from 1.40.1 outside the text), and shows it with full", () => {
     const fit = lm("y ~ x + g", data);
-    expect(format(fit)).toContain("Not shown: residuals, fittedValues");
-    const all = format(fit, { full: true });
-    expect(all).toContain("residuals");
-    expect(all).not.toContain("Not shown");
+    const hints = (o?: { full: boolean }) => toBlocks(fit, o).flatMap((b) => (b.type === "note" && b.developer === true ? [b.text] : []));
+    expect(hints()[0]).toMatch(/^Not shown: residuals, fittedValues/);
+    expect(format(fit)).not.toContain("Not shown");
+    expect(format(fit, { full: true })).toContain("residuals");
+    expect(hints({ full: true })).toEqual([]);
   });
   it("the blocks do not depend on the language", () => {
     expect(toBlocks(tTest(x, y))).toEqual(toBlocks(tTest(x, y), { locale: ja }));
@@ -96,6 +97,27 @@ describe("format", () => {
     print(tTest(x, y), { locale: ja });
     expect(log).toHaveBeenCalledWith(format(tTest(x, y), { locale: ja }));
     log.mockRestore();
+  });
+  it("the hints for the programmer are English, outside format's text, and print writes them after it (1.40.1)", () => {
+    const c = chisqTest([[12, 5, 9], [7, 11, 4], [3, 6, 10]]);
+    const hint = "Not shown: observed, expected, residuals, stdres, ftResiduals (format(x, { full: true }) shows them)";
+    expect(toBlocks(c).filter((b) => b.type === "note" && b.developer === true).map((b) => (b as { text: unknown }).text)).toEqual([hint]);
+    for (const locale of [undefined, ja]) {
+      const s = format(c, locale && { locale });
+      expect(s).not.toContain("observed, expected");
+      expect(format(c, { ...(locale && { locale }), as: "markdown" })).not.toContain("observed, expected");
+      const log = vi.spyOn(console, "log").mockImplementation(() => {});
+      print(c, locale && { locale });
+      expect(log.mock.calls).toEqual([[s], [hint]]);
+      log.mockRestore();
+    }
+    // a long table: that rows were left out is in the text, in the locale's words; how to show them is a hint
+    const long = { values: Array.from({ length: 30 }, (_, i) => i + 0.5), labels: Array.from({ length: 30 }, (_, i) => `r${i}`), other: Array.from({ length: 30 }, (_, i) => i * 2) };
+    const blocks = toBlocks(long);
+    if (blocks.some((b) => b.type === "note" && b.developer !== true)) {
+      expect(format(long, { locale: ja })).toMatch(/… ほか \d+ 行$/);
+      expect(blocks.filter((b) => b.type === "note" && b.developer === true).map((b) => (b as { text: unknown }).text)).toContain("format(x, { full: true }) shows all the rows");
+    }
   });
   it("never throws: a family's layout that fails falls back to the generic walk", () => {
     const odd = { pValue: 0.5, method: "a test", statistic: 1, estimate: { not: "numbers" }, confInt: [1], parameter: "x" };

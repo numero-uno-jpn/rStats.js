@@ -392,7 +392,6 @@ const messages: Record<string, string> = {
   formula: "식: {formula}",
   familyLink: "분포족: {family} (연결함수: {link})",
   warnings: "경고:",
-  notShown: "표시되지 않음: {names} (format(x, { full: true })로 표시)",
   values: "{n}개 값",
   yes: "예",
   no: "아니오",
@@ -410,12 +409,11 @@ const messages: Record<string, string> = {
   heterogeneityTest: "이질성 검정: Q(자유도 {df}) = {value}, p = {p}",
   moderatorsTest: "조절변수 검정: QM(자유도 {df}) = {value}, p = {p}",
   modelResults: "모형 결과:",
-  emmSummaryNote: "자유도, 신뢰구간 및 검정: format(emmSummary(x))",
   arimaFit: "sigma² = {sigma2}, 로그우도 = {loglik}, AIC = {aic}",
   standardDeviations: "표준편차:",
   rotation: "회전:",
   noteLine: "주: {note}",
-  moreRows: "… {n}개 행 더 (format(x, { full: true })로 표시)",
+  moreRows: "… {n}개 행 더",
 };
 
 /** The method names and names of estimates of the tests (the English strings the results carry) */

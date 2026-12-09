@@ -87,8 +87,9 @@ Standardfehler  0.8491
 
 ## 3. 当てはめたモデル
 
-当てはめたモデルは、係数の表と主な統計量で出ます。長いベクトル (残差・当てはめ値) と内部の部分は、最後に名前だけを
-並べます。`{ full: true }` でそれらも出ます。
+当てはめたモデルは、係数の表と主な統計量で出ます。長いベクトル (残差・当てはめ値) と内部の部分は、出しません。
+`{ full: true }` でそれらも出ます。何を省いたかはプログラムを書く人への案内で、文字には含めません。`print` が文字の後に英語で
+書き ("Not shown: residuals, fittedValues, ...")、`toBlocks` には `developer` の印の付いた note として入っています (1.40.1 から)。
 
 ```js
 format(lm("weight ~ height", women));
@@ -107,8 +108,6 @@ R-squared                0.991
 adjusted R-squared       0.9903
 residual sum of squares  30.23
 observations             15
-
-Not shown: residuals, fittedValues, rank, intercept, qr, x, rows, response, assign, termLabels, order, variables, factors, y, effects, aov (format(x, { full: true }) shows them)
 ```
 
 ## 4. ほかの結果

@@ -1,5 +1,25 @@
 # 引継ぎ: rStats.js (外部レビュー対応 2026-10-30〜11-04、1.0.0 への準備 11-04〜)
 
+## 1.40.1 (format の開発者向けの案内を本文の外に) の準備 (2026-12-09、セッション 65 の続き)
+
+作業ブランチ `dev/format-notes-1.40.1` (main 1e4d63e5 から、手元だけ)。
+- ユーザーの決定: 「表示していないもの: …」などはプログラムを書く人への案内で、訳さず (英語のまま)、format の文字に混ぜない。版は 1.40.1
+  (新しい選択肢は足さず、toBlocks の note に `developer: true` の印)。
+- 中身: format の戻り値は本文だけ。print は本文の後に案内を英語で 1 行。長い表の「… ほか n 行」は本文に残して訳し、`full` の案内だけ
+  開発者向け。辞書から notShown・emmSummaryNote を外し、moreRows はコードの案内を落とした (日英と 6 言語、6 言語は
+  briefs/format-locales/ の final.json と fixes.json を直して gen.mjs で書き出し)。デモの [実行] の読みやすい表示は枠の下に英語の案内。
+- 試験: format・formatLocales・formatAll・guide12・demo・docExamples・rNames・rIndexDoc・categories・comparisons・areas の 11 ファイル
+  1978 件緑、ブラウザ 1583/1583。計算のコードは不変なので Linux と全体の試験は CI の軽い実行に任せる。
+- **例題のカードを小さくして modal に (ユーザーの決定、1.40.1 に含めてから公開)**: 試作は artifact
+  https://claude.ai/artifact/3u9Bn8S9rJBQeZfn378NUt 。カードは題名・呼び出す関数・判定だけ、押すと modal (使い方: import の行から
+  結果までのコードを書き換えて実行、読みやすい表示: 8 言語と文字/Markdown と英語の案内、R との比較: 比べる値・両方の数・誤差・R のコード)。
+  表示するコードは scripts/demo-display.mjs が各例題の `js` を Prettier の babel で解析して作る (demo/examples-display.json、
+  `(() => {S; return X})()` → S と X、`(r => X)(A)` → `const r = A;` と X、`f(...).p` → `const r = f(...);` と `r.p`、最後が宣言なら
+  変数を 1 行足す)。format の 2 例は examples.json の `show` で手書き。demo.test が全 485 例で表示用のコードと元の js のビット一致を確かめる。
+  `npm run demo:r` が作り直す。TypeScript 7 には JS の解析の API がないので Prettier の babel を使った。
+  試験の待ち方の修正 1 件 (データファイルの Stata の表、前の .sav を読んでいた時間差)。ブラウザ 1587/1587、demo.test 490 緑。
+- 次: ユーザーの確認の後に公開 (Issue、main、CI (軽い実行)、タグ、npm の承認、公開後の確認)。
+
 ## 1.40.0 (/locales: format の 6 言語) の準備 (2026-12-09、セッション 65 の続き)
 
 作業ブランチ `dev/locales-1.40` (dev/format から、手元だけ)。記録は `briefs/format-locales/README.md` (手順・判断・試行錯誤)。
@@ -15,7 +35,14 @@
   ブラウザ 1582/1582、Linux Node 22 で新しい 2 ファイル緑。版 1.40.0 (VERSION 1.40.0・PREVIOUS 1.39.0)、CHANGELOG 1.40.0 - 2026-12-09。
 - 公開: Issue #592、main 34bf0d10 → Gemini の指摘 2 回 (確かめて採ったものだけ、記録は briefs/format-locales/README.md の 9・10 と
   out/*.fixes.json) で e1071c57 → 80f9ffb3 (途中の CI は止めた)。CI 緑、タグ v1.40.0、Release 成功、npm の段階 7cfb4453-adc2-47f4-a69d-4e859ae35c6a
-  (承認待ち)、archive/locales-1.40。
+  (承認済み、latest 1.40.0)、archive/locales-1.40。公開後の確認: jsDelivr 200 (rstats.js・format.js・locales.js。npm に出る前に
+  問い合わせて 404 が残ったので purge)、Pages の API (英日) に locale の頁、公開中のデモが v1.40.0 を読みエラーなし・485 例すべて一致。
+  Issue #592 閉。
+- 片付け (ユーザーの指示 2026-12-09): 手元のブランチ dev/format・dev/locales-1.40・dev/print-htest・dev/audit-precleanroom と作業ツリー
+  wt-format を消した。dev/print-htest だけはリモートに無かったので、消す前に `archive/print-htest` に push した (表示を R と照合する
+  保留の計画の準備: oracle/print-htest.R、検定 95 件の fixture、briefs/print/inventory)。ほかは archive/format-1.39・
+  archive/locales-1.40・archive/precleanroom-1.38.1 にある。
+- 次の版は未定 (ROADMAP の候補: glm.nb・nlme・boot・mgcv)。
 - **CI を軽くした (ユーザーの決定 2026-12-09、案 2 と 3)**: 全体は Node 24 で 21 分・Node 22 で 26 分、82% が test/heavy.json の重い
   ファイル (fuzz* と CI で 10 秒を超える 22 個)。`RSTATS_TESTS=light` で外す (vitest.config.ts)。Node 24 は計算のコード (src/、ただし
   format の辞書と再 export だけの入口を除く)・fixture・helpers・重い試験・依存・設定が変わった push だけ全体、Node 22 はいつも軽い。

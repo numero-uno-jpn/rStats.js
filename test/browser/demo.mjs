@@ -381,22 +381,29 @@ async function runMore(page, kind, panel, expected) {
 
 /** The code blocks: R formatted by demo/rformat.js, JavaScript by Prettier, both highlighted (demo/codeFormat.js) */
 async function testCodeBlocks(page, { libs = true } = {}) {
+  // an example's code is in its modal (1.40.1): JavaScript in the code area of Usage, R on Compared with R
   const card = '[data-testid="example-card"][data-id="clm-nominal-scale-tests"]';
-  const code = (lang) => `${card} code.lang-${lang}`;
-  await page.waitForFunction((sel) => document.querySelector(sel)?.textContent.includes("\n"), code("r"), { timeout: 20000 });
-  const r = await page.textContent(code("r"));
+  await page.click(tid("tab-models"));
+  await page.click(`${card} [data-testid="example-open"]`);
+  await page.waitForSelector(`${tid("run-modal")}[open]`);
+  await page.click(tid("modal-tab-compare"));
+  const code = '[data-testid="ex-r-code"] code.lang-r';
+  await page.waitForFunction((sel) => document.querySelector(sel)?.textContent.includes("\n"), code, { timeout: 20000 });
+  const r = await page.textContent(code);
   check("code: R formatted on several lines", r.split("\n").length > 20 && r.includes("\n  d <- data.frame("), r.slice(0, 60));
   check("code: R lines within the width (bar long atoms)", r.split("\n").filter((l) => l.length > 90).length === 0);
   if (libs) {
-    await page.waitForFunction((sel) => document.querySelector(sel)?.classList.contains("hljs"), code("js"), { timeout: 20000 });
-    const js = await page.textContent(code("js"));
-    check("code: JS formatted by Prettier", js.split("\n").length > 10 && js.includes("\n  const "), js.slice(0, 60));
-    check("code: JS highlighted", (await page.$$(`${code("js")} .hljs-keyword`)).length > 0);
-    check("code: R highlighted", (await page.$$(`${code("r")} [class^="hljs-"]`)).length > 0);
+    await page.waitForFunction(() => /\n {2}\S/.test(document.querySelector('[data-testid="run-code"]')?.value ?? ""), null, { timeout: 20000 });
+    const js = await page.inputValue(tid("run-code"));
+    check("code: JS formatted by Prettier in the code area, after its import line", js.startsWith("const {") && js.includes("await import(") && js.split("\n").length > 10, js.slice(0, 80));
+    check("code: R highlighted", (await page.$$(`${code} [class^="hljs-"]`)).length > 0);
   } else {
     await settle(page);
-    check("code libraries 404: JS shown as it is", !(await page.getAttribute(code("js"), "class")).includes("hljs") && !(await page.textContent(code("js"))).includes("\n"));
+    const js = await page.inputValue(tid("run-code"));
+    check("code libraries 404: JS shown as it is", !/\n {2}\S/.test(js), js.slice(0, 80));
   }
+  await page.keyboard.press("Escape");
+  await page.waitForFunction(() => !document.querySelector('[data-testid="run-modal"]').open);
 }
 
 /** The [Run] button of the JavaScript code blocks: the modal, the result views, errors, Stop, Esc, focus */
@@ -414,10 +421,8 @@ async function testRunModal(page) {
   // R blocks have no [Run]; JavaScript blocks do; the plots' own code (it needs the DOM) does not
   check("run: no button on the R code", (await page.$$(`${tid("dist-code-r")} .run-btn`)).length === 0);
   check("run: button on the JS code of a form", (await page.$$(tid("dist-code-js-run"))).length === 1);
-  const cards = await page.$$eval('[data-testid="example-card"]', (els) =>
-    els.map((e) => [e.querySelectorAll("code.lang-js").length, e.querySelectorAll(".run-btn").length, e.querySelectorAll(".code-block:has(code.lang-r) .run-btn").length]),
-  );
-  check("run: every example card has a [Run] on its JS code, none on R", cards.length > 100 && cards.every(([j, r, onR]) => j === 1 && r === 1 && onR === 0), JSON.stringify(cards.find(([j, r, onR]) => !(j === 1 && r === 1 && onR === 0))));
+  const cards = await page.$$eval('[data-testid="example-card"]', (els) => els.map((e) => [e.querySelectorAll('[data-testid="example-open"]').length, e.querySelectorAll(".code-block").length]));
+  check("run: every example card is small (no code) and opens its modal", cards.length > 100 && cards.every(([o, c]) => o === 1 && c === 0), JSON.stringify(cards.find(([o, c]) => !(o === 1 && c === 0))));
 
   await page.click(tid("dist-code-js-run"));
   await page.waitForSelector(`${modal}[open]`);
@@ -429,10 +434,19 @@ async function testRunModal(page) {
 
   // an htest: R-like print, warnings, the JSON tab
   await runCode("const x = [1, 2, 3, 4, 5];\nconst y = [2, 4, 5, 4, 6.5];\ntTest(x, y);");
-  // an object result opens on the Readable tab: what rStats.js/format prints (from 1.39.0)
-  const firstTab = await page.$eval('[data-testid="run-out"] [role="tab"][aria-selected="true"]', (b) => b.dataset.testid);
+  // the Readable tab of the modal: what rStats.js/format prints (from 1.39.0; a tab of the modal from 1.40.1)
+  check("run: the modal opens on Usage, no comparison tab for a code block", (await page.getAttribute(tid("modal-tab-use"), "aria-selected")) === "true" && (await page.isHidden(tid("modal-tab-compare"))));
+  await page.click(tid("modal-tab-readable"));
   const readable = await page.textContent(tid("run-readable"));
-  check("run: an object result opens on the Readable tab (format)", firstTab === "run-tab-readable" && readable.includes("Welch Two Sample t-test") && /p-value = [\d.]+/.test(readable), `${firstTab} ${readable}`);
+  check("run: the Readable tab shows format's text (format)", readable.includes("Welch Two Sample t-test") && /p-value = [\d.]+/.test(readable), readable);
+  await page.selectOption(tid("run-read-lang"), "de");
+  const de = await page.textContent(tid("run-readable"));
+  check("run: the Readable tab in another language (localeDe)", de.includes("Welch-t-Test") && de.includes("locale: localeDe()"), de.slice(0, 200));
+  await page.click(tid("run-read-markdown"));
+  check("run: the Readable tab as Markdown", (await page.textContent(tid("run-readable"))).includes("### Welch-t-Test"));
+  await page.click(tid("run-read-text"));
+  await page.selectOption(tid("run-read-lang"), "en");
+  await page.click(tid("modal-tab-use"));
   await page.click(tid("run-tab-summary"));
   const ht = await page.textContent(tid("run-htest"));
   check("run: htest printed like R", ht.includes("Welch Two Sample t-test") && /t = -?[\d.]+, df = [\d.]+, p-value = [\d.]+/.test(ht) && ht.includes("percent confidence interval") && ht.includes("mean of x"), ht);
@@ -444,8 +458,13 @@ async function testRunModal(page) {
 
   // a model: the coefficient table
   await runCode('lm("y ~ x", { x: [1, 2, 3, 4, 5, 6], y: [2.1, 3.9, 6.2, 7.8, 10.1, 12.2] });');
+  await page.click(tid("modal-tab-readable"));
   const lmReadable = await page.textContent(tid("run-readable"));
+  const lmHints = (await page.textContent(tid("run-hints"))) ?? "";
+  const lmBody = await page.$eval('[data-testid="run-readable"] pre.run-readable', (e) => e.textContent);
+  check("run: format's hints for the programmer under the text, in English, not in it (1.40.1)", lmHints.startsWith("Not shown: residuals") && !lmBody.includes("Not shown"), `${lmHints} | ${lmBody.slice(-80)}`);
   check("run: lm's Readable tab has its coefficients and its data frame", lmReadable.includes("(Intercept)") && lmReadable.includes("argument 2: 6 rows × 2 columns") && lmReadable.includes("x: n = 6, mean 3.5"), lmReadable);
+  await page.click(tid("modal-tab-use"));
   await page.click(tid("run-tab-summary"));
   const coef = await page.$$eval(`${tid("run-coef")} tbody tr`, (rows) => rows.map((r) => r.textContent));
   check("run: lm gives a coefficient table", coef.length === 2 && coef[0].includes("(Intercept)"), coef.join(" | "));
@@ -453,10 +472,11 @@ async function testRunModal(page) {
   await runCode("const a = tTest([1, 2, 3, 4], [2, 4, 6, 9]);\nconst b = wilcoxTest([1, 2, 3, 4], [2, 4, 6, 9]);\nintegrate((x) => dnorm(x), -1, 1);\n[a.pValue, b.pValue];");
   const names = await page.$$eval('[data-testid="run-readable-item"] h4', (els) => els.map((e) => e.textContent));
   check("run: the results of several calls, in order", names.join() === "tTest,wilcoxTest,integrate", names.join());
+  await page.click(tid("modal-tab-use"));
 
   // numbers and matrices as tables, special values and typed arrays in the JSON tree
   await runCode("[[1, 2, 3], [4, 5, 6]];");
-  check("run: no Readable tab for an array", (await page.$$(tid("run-tab-readable"))).length === 0);
+  check("run: an array has no readable text (a notice instead)", (await page.$$(tid("run-readable-none"))).length === 1);
   check("run: a matrix as a table", (await page.$$(`${tid("run-summary")} table.matrix tbody tr`)).length === 2);
   await runCode("new Float64Array([1, NaN, Infinity, -0]);");
   const vec = await page.textContent(tid("run-summary"));
@@ -503,13 +523,19 @@ async function testRunModal(page) {
 
   // an example card: its code runs too; 360 px; Japanese text
   await page.click(tid("tab-tests"));
-  await page.locator('[data-testid="panel-tests"] [data-testid="example-card"] .run-btn').first().click();
+  await page.locator('[data-testid="panel-tests"] [data-testid="example-card"][data-id="ttest-welch"] [data-testid="example-open"]').click();
   await done();
-  // its code returns two numbers; the Readable tab shows the tTest it called, with the data given to it
+  // the card's modal: its title, the code up to the result with its import line, the readable text, the comparison
+  const cardCode = await page.inputValue(tid("run-code"));
+  check("run: an example's modal: its title and the code up to the result", (await page.textContent(tid("run-title"))).includes("Welch") && cardCode.includes("tTest") && cardCode.includes("await import(") && !cardCode.includes("=>"), cardCode.slice(0, 160));
+  check("run: an example card's code runs to its result", (await page.$$(tid("run-error"))).length === 0 && (await page.$$(tid("run-htest"))).length === 1);
+  await page.click(tid("modal-tab-readable"));
   const cardReadable = (await page.textContent(tid("run-readable"))) ?? "";
-  check("run: an example card's code runs, its call's result on the Readable tab with the input data", (await page.$$(tid("run-error"))).length === 0 && cardReadable.includes("Welch Two Sample t-test") && cardReadable.includes("argument 1: n = 8, mean 5.612"), cardReadable);
-  await page.click(tid("run-tab-summary"));
-  check("run: and its value on the Summary tab", (await page.$$(tid("run-summary"))).length === 1);
+  check("run: the example's result on the Readable tab with the input data", cardReadable.includes("Welch Two Sample t-test") && cardReadable.includes("argument 1: n = 8, mean 5.612"), cardReadable);
+  await page.click(tid("modal-tab-compare"));
+  const cmp = (await page.textContent(tid("ex-compare"))) ?? "";
+  check("run: Compared with R: the values compared, both sides, R's code", cmp.includes("r.statistic") && cmp.includes("t.test(") && (await page.$$(`${tid("ex-compare")} dd`)).length === 3, cmp.slice(0, 160));
+  await page.click(tid("modal-tab-use"));
   await page.setViewportSize({ width: 360, height: 700 });
   await page.waitForTimeout(100);
   const fits = await page.evaluate(() => {
@@ -521,14 +547,15 @@ async function testRunModal(page) {
   await page.setViewportSize({ width: 1280, height: 900 });
   await page.keyboard.press("Escape");
   await page.click(tid("lang-toggle"));
-  await page.locator('[data-testid="panel-tests"] [data-testid="example-card"] .run-btn').first().click();
+  await page.locator('[data-testid="panel-tests"] [data-testid="example-card"] [data-testid="example-open"]').first().click();
   await done();
   check("run: Japanese text", (await page.textContent(tid("run-again"))) === "もう一度実行" && (await page.textContent(tid("run-stop"))) === "中止");
   // the first example of the tests tab is format's; the Readable tab in Japanese (localeJa)
   check("run: format's example first on the tests tab", (await page.$eval('[data-testid="panel-tests"] [data-testid="example-card"]', (c) => c.dataset.id)) === "format-print");
   await runCode("tTest([5.1, 4.9, 6.2, 5.8], [4.1, 4.5, 5.0, 4.8]);");
+  await page.click(tid("modal-tab-readable"));
   const ja = await page.textContent(tid("run-readable"));
-  check("run: the Readable tab in Japanese", (await page.textContent(tid("run-tab-readable"))) === "読みやすい表示" && ja.includes("Welch の 2 標本 t 検定") && ja.includes("p 値") && ja.includes("1 番目の引数: n = 4, 平均"), ja);
+  check("run: the Readable tab in Japanese", (await page.textContent(tid("modal-tab-readable"))) === "読みやすい表示" && ja.includes("Welch の 2 標本 t 検定") && ja.includes("p 値") && ja.includes("1 番目の引数: n = 4, 平均"), ja);
   await page.keyboard.press("Escape");
   await page.click(tid("lang-toggle"));
   await noErrors(page, "run");
@@ -743,6 +770,8 @@ async function testDataFiles(page) {
   check("files: asFactor gives the labels", row.includes("男性"), row.join("|"));
   // the Japanese Stata file: the value labels, and the label of the extended missing value .a (the fourth row)
   await page.click(tid("files-sample-survey-ja.dta"));
+  // (the table is read again: wait until it is the Stata file's, not the .sav's still shown)
+  await page.waitForFunction(() => document.querySelector('[data-testid="files-summary"]')?.textContent.startsWith("survey-ja.dta"), null, { timeout: 20000 });
   await page.check(tid("files-asfactor"));
   const rows = await page.$$eval(`${tid("files-data")} tbody tr`, (trs) => trs.slice(0, 4).map((tr) => [...tr.querySelectorAll("td")].map((td) => td.textContent).join("|")));
   check("files: Stata's labels and .a's label", rows[0]?.includes("男性") && rows[3]?.includes("回答拒否"), rows.join(" / "));

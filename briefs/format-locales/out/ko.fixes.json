@@ -103,5 +103,20 @@
   "before": "깔때기 그림 비대칭성에 대한 선형회귀 검정 (효율 점수)",
   "after": "깔때기 그림 비대칭성에 대한 선형회귀 검정 (효율적 스코어)",
   "why": "Gemini's second review (pasted by the user, 2026-12-09), checked before it was taken: as above"
+ },
+ "m:moreRows": {
+  "before": "… {n}개 행 더 (format(x, { full: true })로 표시)",
+  "after": "… {n}개 행 더",
+  "why": "1.40.1 (the user's decision of 2026-12-09): the hints for the programmer (format(x, { full: true }), the properties not shown, emmSummary) are English, outside format's text; only that rows were left out stays in the locale's words"
+ },
+ "m:notShown": {
+  "before": "표시되지 않음: {names} (format(x, { full: true })로 표시)",
+  "after": null,
+  "why": "1.40.1 (the user's decision of 2026-12-09): the hints for the programmer (format(x, { full: true }), the properties not shown, emmSummary) are English, outside format's text; only that rows were left out stays in the locale's words (removed from the dictionary)"
+ },
+ "m:emmSummaryNote": {
+  "before": "자유도, 신뢰구간 및 검정: format(emmSummary(x))",
+  "after": null,
+  "why": "1.40.1 (the user's decision of 2026-12-09): the hints for the programmer (format(x, { full: true }), the properties not shown, emmSummary) are English, outside format's text; only that rows were left out stays in the locale's words (removed from the dictionary)"
  }
 }

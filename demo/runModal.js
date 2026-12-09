@@ -6,6 +6,7 @@
 // and starts a fresh one. Without Worker support (or with ?worker=0) the code runs on the page itself.
 
 import { getLang, t } from "./i18n.js";
+import { LOCALES } from "./exampleEval.js";
 import { inputsView } from "./inputSummary.js";
 import { jsonTree, summaryView } from "./resultView.js";
 import { h, setChildren, uid } from "./util.js";
@@ -29,22 +30,66 @@ export function createRunModal(ctx) {
     const status = h("span", { class: "run-status", role: "status", "aria-live": "polite", "data-testid": "run-status" });
     const out = h("div", { class: "run-out", "data-testid": "run-out" });
     const closeBtn = h("button", { type: "button", class: "btn btn-small run-close", "data-testid": "run-close", i18nAttr: { "aria-label": "run.close" }, text: "×" });
+    const titleEl = h("h2", { id: titleId, class: "card-title", "data-testid": "run-title" });
+    const badgeHost = h("span", { class: "run-badge" });
+    // the panels of the top tabs: the code and its run, format's text of the results, the comparison with R (examples)
+    const usePanel = h(
+      "div",
+      { class: "modal-panel", "data-testid": "modal-panel-use" },
+      h("label", { for: codeId, class: "run-label", i18n: "run.code" }),
+      area,
+      h("p", { class: "hint", i18n: "run.hint" }),
+      h("div", { class: "run-actions" }, runBtn, stopBtn, status),
+      out,
+    );
+    const readPanel = h("div", { class: "modal-panel", "data-testid": "modal-panel-readable", hidden: true });
+    const cmpPanel = h("div", { class: "modal-panel", "data-testid": "modal-panel-compare", hidden: true });
+    const topTabs = h("div", { class: "modal-tabs", role: "tablist" });
+    const tabDefs = [
+      ["use", "modal.tab.use", usePanel],
+      ["readable", "run.tab.readable", readPanel],
+      ["compare", "modal.tab.compare", cmpPanel],
+    ];
+    const tabButtons = tabDefs.map(([id, key, panel], i) => {
+      const b = h("button", {
+        type: "button",
+        role: "tab",
+        class: "modal-tab",
+        "data-testid": `modal-tab-${id}`,
+        i18n: key,
+        on: {
+          click: () => selectTop(id, false),
+          keydown: (e) => {
+            const shown = tabDefs.filter((_, k) => !tabButtonsRef[k].hidden);
+            const at = shown.findIndex(([x]) => x === id);
+            const next = { ArrowRight: at + 1, ArrowLeft: at - 1 }[e.key];
+            if (next == null) return;
+            e.preventDefault();
+            selectTop(shown[(next + shown.length) % shown.length][0], true);
+          },
+        },
+      });
+      panel.setAttribute("role", "tabpanel");
+      void i;
+      return b;
+    });
+    const tabButtonsRef = tabButtons;
+    topTabs.append(...tabButtons);
     const dlg = h(
       "dialog",
       { class: "run-dialog", "aria-labelledby": titleId, "data-testid": "run-modal" },
       h(
         "div",
         { class: "run-box" },
-        h("header", { class: "run-head" }, h("h2", { id: titleId, class: "card-title", i18n: "run.title" }), closeBtn),
-        h("label", { for: codeId, class: "run-label", i18n: "run.code" }),
-        area,
-        h("p", { class: "hint", i18n: "run.hint" }),
-        h("div", { class: "run-actions" }, runBtn, stopBtn, status),
-        out,
+        h("header", { class: "run-head" }, h("div", { class: "run-head-title" }, titleEl, badgeHost), closeBtn),
+        topTabs,
+        usePanel,
+        readPanel,
+        cmpPanel,
       ),
     );
     document.body.append(dlg);
-    ui = { area, runBtn, stopBtn, status, out, closeBtn };
+    ui = { area, runBtn, stopBtn, status, out, closeBtn, titleEl, badgeHost, readPanel, cmpPanel, tabDefs, tabButtons };
     runBtn.addEventListener("click", run);
     stopBtn.addEventListener("click", stop);
     closeBtn.addEventListener("click", () => dlg.close());
@@ -60,6 +105,74 @@ export function createRunModal(ctx) {
       if (e.target === dlg) dlg.close();
     });
     return dlg;
+  }
+
+  /** Shows one of the top tabs (use, readable, compare) */
+  function selectTop(id, focus) {
+    ui.tabDefs.forEach(([x, , panel], k) => {
+      const on = x === id;
+      ui.tabButtons[k].setAttribute("aria-selected", String(on));
+      ui.tabButtons[k].tabIndex = on ? 0 : -1;
+      panel.hidden = !on;
+    });
+    if (focus) ui.tabButtons[ui.tabDefs.findIndex(([x]) => x === id)].focus();
+  }
+
+  // ---------- the readable text (format) of the last run ----------
+
+  let lastReadable = null;
+  let readLang = null;
+  /** The page's language when the language was chosen: the choice follows the page's when that changes */
+  let readLangPage = null;
+  let readAs = "text";
+
+  /** The Readable tab: format's text of each result of the last run, in the chosen language and form */
+  function renderReadable(running = false) {
+    const r = lastReadable;
+    if (!r?.entries?.length) {
+      setChildren(ui.readPanel, h("p", { class: "notice", "data-testid": "run-readable-none", i18n: running ? "run.running" : "run.readable.none" }));
+      return;
+    }
+    const langs = LOCALES.filter(([l]) => r.entries[0].out?.[`${l}|text`] !== undefined);
+    if (readLangPage !== getLang()) readLang = null;
+    if (!readLang || !langs.some(([l]) => l === readLang)) readLang = langs.some(([l]) => l === getLang()) ? getLang() : "en";
+    readLangPage = getLang();
+    const fn = langs.find(([l]) => l === readLang)?.[1];
+    const opts = [fn && `locale: ${fn}()`, readAs === "markdown" && `as: "markdown"`].filter(Boolean);
+    const langSelect = h(
+      "select",
+      { id: "run-read-lang", "data-testid": "run-read-lang", on: { change: (e) => ((readLang = e.target.value), renderReadable()) } },
+      langs.map(([l]) => h("option", { value: l, text: t(`run.lang.${l}`), selected: l === readLang })),
+    );
+    const seg = (value, key) =>
+      h("button", { type: "button", class: "btn btn-small", "aria-pressed": String(readAs === value), "data-testid": `run-read-${value}`, i18n: key, on: { click: () => ((readAs = value), renderReadable()) } });
+    setChildren(
+      ui.readPanel,
+      h(
+        "div",
+        { "data-testid": "run-readable" },
+        h(
+          "div",
+          { class: "run-read-controls" },
+          h("label", { for: "run-read-lang", class: "run-label", i18n: "run.readable.lang" }),
+          langSelect,
+          h("span", { class: "run-read-seg", role: "group" }, seg("text", "run.readable.text"), seg("markdown", "run.readable.markdown")),
+        ),
+        h("p", { class: "hint", i18n: "run.readable.note" }),
+        h("pre", { class: "run-console run-read-code", "data-testid": "run-read-code", text: `format(result${opts.length ? `, { ${opts.join(", ")} }` : ""});` }),
+        r.entries.map((e) =>
+          h(
+            "section",
+            { class: "run-readable-item", "data-testid": "run-readable-item" },
+            h("h4", { class: "run-readable-name mono", text: e.name ?? t("run.readable.last") }),
+            h("pre", { class: "run-console run-readable", tabindex: "0", text: e.out?.[`${readLang}|${readAs}`] ?? e.en }),
+            e.hints?.length ? h("p", { class: "run-hints mono", "data-testid": "run-hints", text: e.hints.join("\n") }) : null,
+            inputsView(e.inputs, "run-inputs"),
+          ),
+        ),
+        r.more > 0 ? h("p", { class: "hint", "data-testid": "run-readable-more", text: t("run.readable.more", r.more) }) : null,
+      ),
+    );
   }
 
   // ---------- the worker ----------
@@ -135,6 +248,8 @@ export function createRunModal(ctx) {
     setBusy(true);
     setChildren(ui.out);
     ui.status.textContent = t("run.running");
+    lastReadable = null;
+    renderReadable(true);
     current = { id, timers: [] };
     current.timers.push(setTimeout(() => current?.id === id && (ui.status.textContent = t("run.slow")), SLOW_MS));
     current.timers.push(
@@ -185,6 +300,8 @@ export function createRunModal(ctx) {
   // ---------- the result ----------
 
   function show(data) {
+    lastReadable = data.ok ? (data.readable ?? null) : null;
+    renderReadable();
     setChildren(ui.out);
     ui.status.textContent = data.ok ? t("run.done", Math.round(data.ms * 10) / 10) : t("run.failed");
     if (!data.ok) {
@@ -194,7 +311,6 @@ export function createRunModal(ctx) {
     }
     const views = [];
     if (data.ok) {
-      if (data.readable?.entries?.length) views.push(["readable", "run.tab.readable", () => readableView(data.readable)]);
       views.push(["summary", "run.tab.summary", () => summaryView(data.value)], ["json", "run.tab.json", () => jsonTree(data.value)]);
     }
     if (data.logs?.length) {
@@ -205,26 +321,6 @@ export function createRunModal(ctx) {
       ]);
     }
     if (views.length) ui.out.append(tabs(views));
-  }
-
-  /** The Readable tab: each result as format prints it, in the page's language, with the data given to its call */
-  function readableView(r) {
-    const ja = getLang() === "ja";
-    return h(
-      "div",
-      { "data-testid": "run-readable" },
-      h("p", { class: "hint", i18n: "run.readable.note" }),
-      r.entries.map((e) =>
-        h(
-          "section",
-          { class: "run-readable-item", "data-testid": "run-readable-item" },
-          h("h4", { class: "run-readable-name mono", text: e.name ?? t("run.readable.last") }),
-          h("pre", { class: "run-console run-readable", tabindex: "0", text: ja ? (e.ja ?? e.en) : e.en }),
-          inputsView(e.inputs, "run-inputs"),
-        ),
-      ),
-      r.more > 0 ? h("p", { class: "hint", "data-testid": "run-readable-more", text: t("run.readable.more", r.more) }) : null,
-    );
   }
 
   /** A tablist with the views built when first shown */
@@ -284,14 +380,28 @@ export function createRunModal(ctx) {
   }
 
   return {
-    /** Shows the modal with `code`, runs it, and returns focus to `from` when it closes */
-    open(code, from) {
+    /** Puts `to` in the code area in place of `from`, unless the code was edited meanwhile (a formatted version) */
+    replaceCode(from, to) {
+      if (ui && ui.area.value === from && from !== to) ui.area.value = to;
+    },
+    /**
+     * Shows the modal with `code`, runs it, and returns focus to `from` when it closes. An example card passes
+     * `example`: { title (string), badge (element), compare (element of its comparison with R) }; without it the
+     * modal is titled "Run the code" and has no comparison tab
+     */
+    open(code, from, example) {
       if (!dialog) dialog = build();
       opener = from ?? document.activeElement;
       ui.area.value = code;
       setChildren(ui.out);
       ui.status.textContent = "";
       setBusy(false);
+      ui.titleEl.textContent = example?.title ?? t("run.title");
+      setChildren(ui.badgeHost, example?.badge ?? null);
+      setChildren(ui.cmpPanel, example?.compare ?? null);
+      ui.tabButtons[ui.tabDefs.findIndex(([x]) => x === "compare")].hidden = !example;
+      lastReadable = null;
+      selectTop("use", false);
       if (typeof dialog.showModal === "function") {
         if (!dialog.open) dialog.showModal();
       } else dialog.setAttribute("open", "");

@@ -390,7 +390,6 @@ const messages: Record<string, string> = {
   formula: "式: {formula}",
   familyLink: "分布族: {family} (リンク関数: {link})",
   warnings: "警告:",
-  notShown: "表示していないもの: {names} (format(x, { full: true }) で表示)",
   values: "{n} 個の値",
   yes: "はい",
   no: "いいえ",
@@ -408,12 +407,11 @@ const messages: Record<string, string> = {
   heterogeneityTest: "異質性の検定: Q(自由度 {df}) = {value}、p = {p}",
   moderatorsTest: "調整変数の検定: QM(自由度 {df}) = {value}、p = {p}",
   modelResults: "モデルの結果:",
-  emmSummaryNote: "自由度・信頼区間・検定: format(emmSummary(x))",
   arimaFit: "sigma² = {sigma2}、対数尤度 = {loglik}、AIC = {aic}",
   standardDeviations: "標準偏差:",
   rotation: "回転:",
   noteLine: "注: {note}",
-  moreRows: "… ほか {n} 行 (format(x, { full: true }) で表示)",
+  moreRows: "… ほか {n} 行",
 };
 
 /** The common method names and names of estimates of the tests (the English strings the results carry) */
