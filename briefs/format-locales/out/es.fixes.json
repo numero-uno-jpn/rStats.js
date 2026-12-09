@@ -33,5 +33,35 @@
   "before": "hipótesis alternativa: el {name} verdadero es mayor que {value}",
   "after": "hipótesis alternativa: el valor verdadero de {name} es mayor que {value}",
   "why": "{name} is inserted with any gender (or Korean particle): phrased as 'the true value of {name}' so that the sentence agrees (review by Claude in the session)"
+ },
+ "m:fStatistic": {
+  "before": "estadístico F: {value} con {numdf} y {dendf} df, valor p: {p}",
+  "after": "estadístico F: {value} con {numdf} y {dendf} gl, valor p: {p}",
+  "why": "Gemini's review (pasted by the user, 2026-12-09), checked against the English and Japanese dictionaries: gl as in the labels"
+ },
+ "m:likelihoodRatio": {
+  "before": "Prueba de razón de verosimilitudes = {value} con {df} df, p = {p}",
+  "after": "Prueba de razón de verosimilitudes = {value} con {df} gl, p = {p}",
+  "why": "Gemini's review (pasted by the user, 2026-12-09), checked against the English and Japanese dictionaries: gl as in the labels"
+ },
+ "m:heterogeneityTest": {
+  "before": "Prueba de heterogeneidad: Q(df = {df}) = {value}, p = {p}",
+  "after": "Prueba de heterogeneidad: Q(gl = {df}) = {value}, p = {p}",
+  "why": "Gemini's review (pasted by the user, 2026-12-09), checked against the English and Japanese dictionaries: gl as in the labels"
+ },
+ "m:moderatorsTest": {
+  "before": "Prueba de moderadores: QM(df = {df}) = {value}, p = {p}",
+  "after": "Prueba de moderadores: QM(gl = {df}) = {value}, p = {p}",
+  "why": "Gemini's review (pasted by the user, 2026-12-09), checked against the English and Japanese dictionaries: gl as in the labels"
+ },
+ "m:waldTest": {
+  "before": "Prueba de Wald = {value} con {df} df, p = {p}",
+  "after": "Prueba de Wald = {value} con {df} gl, p = {p}",
+  "why": "Gemini's review (pasted by the user, 2026-12-09), checked against the English and Japanese dictionaries: gl as in the labels"
+ },
+ "m:scoreTest": {
+  "before": "Prueba de puntuación (log-rank) = {value} con {df} df, p = {p}",
+  "after": "Prueba de puntuación (log-rank) = {value} con {df} gl, p = {p}",
+  "why": "Gemini's review (pasted by the user, 2026-12-09), checked against the English and Japanese dictionaries: gl as in the labels"
  }
 }

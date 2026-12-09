@@ -43,6 +43,16 @@ subpath `/locales` so that `dist/format.js` does not grow.
      Mittelwertdifferenz" before).
    The result is `out/<lang>.final.json`.
 8. `gen.mjs <lang> <repo>`: `src/format/<lang>.ts` from `out/<lang>.final.json`.
+9. A review by Gemini (pasted by the user after the first push of 1.40.0's main, whose CI was cancelled), each point
+   checked against the English and Japanese dictionaries before it was taken (`out/<lang>.fixes.json`, "Gemini's
+   review"): Chinese `studlab` (the studies' labels, not their number), `control` (glm.control's settings, not a
+   control group), `hat` (杠杆值), the word order of the approximate correlation power calculation, `oneway.test`
+   without "ANOVA" (also Korean), `emmean` kept as a column name; German `hat` ("Hebelwert", it was "Hut") and the
+   confidence-limit labels with KI; French "log-vraisemblance" in the G-tests; Spanish "gl" in the messages and
+   Korean "자유도" in the Q tests; Korean "선형 예측자" for both linear-predictor labels; exact2x2's "Central" Fisher test
+   as the method's name (Japanese, Chinese, Korean; the Japanese dictionary too: "Fisher の正確検定 (central 法、mid-p
+   版)"). Not taken: `kurtosis` (its English label is "excess kurtosis", so the translations are right) and the
+   Portuguese "postos sinalizados" (jamovi's pt_BR and Brazilian textbooks use it).
 
 ## Checks
 

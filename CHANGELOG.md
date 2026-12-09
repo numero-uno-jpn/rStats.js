@@ -19,6 +19,8 @@ they are listed under **Breaking** for each release. From 1.0.0 the project foll
   a label in the results, sentences that agree whatever name is inserted); the steps and decisions are recorded in
   briefs/format-locales/. A separate subpath, so that `dist/format.js` does not grow (151 KB, 31 KB gzipped, for the
   six). The analysis guide's chapter 12 shows one.
+- The Japanese dictionary: exact2x2's "Central Fisher's Exact Test" is "Fisher の正確検定 (central 法、mid-p 版)" (it said
+  "中央の", a centre).
 
 ### Changed
 

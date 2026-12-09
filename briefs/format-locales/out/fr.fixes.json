@@ -28,5 +28,25 @@
   "before": "hypothèse alternative : le {name} vrai est supérieur à {value}",
   "after": "hypothèse alternative : la vraie valeur de {name} est supérieure à {value}",
   "why": "{name} is inserted with any gender (or Korean particle): phrased as 'the true value of {name}' so that the sentence agrees (review by Claude in the session)"
+ },
+ "t:Log likelihood ratio (G-test) goodness of fit test": {
+  "before": "test d'adéquation du rapport de vraisemblance (test G)",
+  "after": "test d'adéquation du rapport de log-vraisemblance (test G)",
+  "why": "Gemini's review (pasted by the user, 2026-12-09), checked against the English and Japanese dictionaries: the 'log' of the log likelihood ratio (ja 対数尤度比)"
+ },
+ "t:Log likelihood ratio (G-test) test of independence without correction": {
+  "before": "test d'indépendance du rapport de vraisemblance (test G) sans correction",
+  "after": "test d'indépendance du rapport de log-vraisemblance (test G) sans correction",
+  "why": "Gemini's review (pasted by the user, 2026-12-09), checked against the English and Japanese dictionaries: the 'log' of the log likelihood ratio (ja 対数尤度比)"
+ },
+ "t:Log likelihood ratio (G-test) test of independence with Williams' correction": {
+  "before": "test d'indépendance du rapport de vraisemblance (test G) avec correction de Williams",
+  "after": "test d'indépendance du rapport de log-vraisemblance (test G) avec correction de Williams",
+  "why": "Gemini's review (pasted by the user, 2026-12-09), checked against the English and Japanese dictionaries: the 'log' of the log likelihood ratio (ja 対数尤度比)"
+ },
+ "t:Log likelihood ratio (G-test) test of independence with Yates' correction": {
+  "before": "test d'indépendance du rapport de vraisemblance (test G) avec correction de Yates",
+  "after": "test d'indépendance du rapport de log-vraisemblance (test G) avec correction de Yates",
+  "why": "Gemini's review (pasted by the user, 2026-12-09), checked against the English and Japanese dictionaries: the 'log' of the log likelihood ratio (ja 対数尤度比)"
  }
 }

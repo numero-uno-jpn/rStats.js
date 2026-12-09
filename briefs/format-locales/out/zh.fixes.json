@@ -18,5 +18,45 @@
   "before": "n 起始值",
   "after": "起始人数",
   "why": "the same as 'n at start' (review by Claude in the session)"
+ },
+ "l:studies": {
+  "before": "研究数",
+  "after": "研究",
+  "why": "Gemini's review (pasted by the user, 2026-12-09), checked against the English and Japanese dictionaries: studlab is the studies' labels, not their number"
+ },
+ "l:control": {
+  "before": "对照",
+  "after": "控制",
+  "why": "Gemini's review (pasted by the user, 2026-12-09), checked against the English and Japanese dictionaries: glm.control's settings (ja 制御), not a control group"
+ },
+ "l:hat": {
+  "before": "帽值",
+  "after": "杠杆值",
+  "why": "Gemini's review (pasted by the user, 2026-12-09), checked against the English and Japanese dictionaries: hat values, the usual Chinese term (ja てこ比)"
+ },
+ "t:approximate correlation power calculation (arctangh transformation)": {
+  "before": "相关近似的功效计算 (反双曲正切变换)",
+  "after": "相关系数的近似功效计算 (反双曲正切变换)",
+  "why": "Gemini's review (pasted by the user, 2026-12-09), checked against the English and Japanese dictionaries: word order"
+ },
+ "t:One-way analysis of means": {
+  "before": "均值的单因素方差分析",
+  "after": "均值的单因素分析",
+  "why": "Gemini's review (pasted by the user, 2026-12-09), checked against the English and Japanese dictionaries: oneway.test is not an ANOVA table (ja 平均の一元配置分析)"
+ },
+ "t:One-way analysis of means (not assuming equal variances)": {
+  "before": "均值的单因素方差分析 (不假定方差相等)",
+  "after": "均值的单因素分析 (不假定方差相等)",
+  "why": "Gemini's review (pasted by the user, 2026-12-09), checked against the English and Japanese dictionaries: as above"
+ },
+ "t:Central Fisher's Exact Test (mid-p version)": {
+  "before": "中心 Fisher 精确检验 (mid-p 版本)",
+  "after": "Fisher 精确检验 (central 法, mid-p 版本)",
+  "why": "Gemini's review (pasted by the user, 2026-12-09), checked against the English and Japanese dictionaries: exact2x2's central method of the two-sided p-value, not a centre"
+ },
+ "l:emmean": {
+  "before": "估计边际均值",
+  "after": "emmean",
+  "why": "Gemini's review (pasted by the user, 2026-12-09), checked against the English and Japanese dictionaries: emmeans' column name, kept as in Japanese and the other languages"
  }
 }

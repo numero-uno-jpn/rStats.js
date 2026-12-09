@@ -38,5 +38,30 @@
   "before": "Alternativhypothese: wahres {name} ist größer als {value}",
   "after": "Alternativhypothese: der wahre Wert von {name} ist größer als {value}",
   "why": "{name} is inserted with any gender (or Korean particle): phrased as 'the true value of {name}' so that the sentence agrees (review by Claude in the session)"
+ },
+ "l:hat": {
+  "before": "Hut",
+  "after": "Hebelwert",
+  "why": "Gemini's review (pasted by the user, 2026-12-09), checked against the English and Japanese dictionaries: hat values (leverage), not a hat"
+ },
+ "l:lower CL": {
+  "before": "untere KG",
+  "after": "untere KI-Grenze",
+  "why": "Gemini's review (pasted by the user, 2026-12-09), checked against the English and Japanese dictionaries: KI as in the other confidence-limit labels"
+ },
+ "l:upper CL": {
+  "before": "obere KG",
+  "after": "obere KI-Grenze",
+  "why": "Gemini's review (pasted by the user, 2026-12-09), checked against the English and Japanese dictionaries: as above"
+ },
+ "l:CI lower": {
+  "before": "KI untere Grenze",
+  "after": "untere KI-Grenze",
+  "why": "Gemini's review (pasted by the user, 2026-12-09), checked against the English and Japanese dictionaries: the same wording as 'lower CL'"
+ },
+ "l:CI upper": {
+  "before": "KI obere Grenze",
+  "after": "obere KI-Grenze",
+  "why": "Gemini's review (pasted by the user, 2026-12-09), checked against the English and Japanese dictionaries: the same wording as 'upper CL'"
  }
 }
