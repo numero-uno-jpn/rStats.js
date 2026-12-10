@@ -29,6 +29,16 @@ against R and are not a priority.
 
 ## Status
 
+1.41.1: a survey of the functions that gave a NaN or a wrong number without an error near the ends of the range of
+doubles (two real errors fixed: `coxme`'s times, `tobit`'s Log(scale) z), the edges of `format`'s numbers, `localeEn` and
+`resolveText` for renderers of one's own, and the analysis guide's chapter 12 rewritten for readers who come from R.
+1.41.0: the state a fit keeps for the functions that take it is a field of the result (plain data), for ports to other
+languages. 1.40.2: edge checks (1.38.0's functions on every axis with R, the sizes at which R changes its method, the
+invariance under scaling and translation) and the errors they found. 1.40.1: the hints for the programmer out of
+`format`'s text. 1.40.0: `format`'s words in six more languages (`/locales`). 1.39.0: readable output of results
+(`/format`: `format`, `print` and `toBlocks`, in English, Japanese or a language of one's own). 1.38.1: the inventory of
+the code written before the clean room, and the demo's fallback to the previous release. 1.38.0: classification and
+clustering (`silhouette`, `ckmeans`, `classIntervals`, `naiveBayes`).
 1.37.1: `mean`, `variance`, `sd`, `cov` and `cor` 1.5 to 3.8 times faster on long vectors, with the same bits.
 1.37.0: reading Stata files (`readDta`, the formats 104 to 121 of Stata 4 to 19) from Stata's own documentation, with Stata's
 extended missing values and their labels, compared with haven on files that haven, foreign and the tests wrote and on
@@ -139,7 +149,7 @@ is left out (see Out of scope). Then (1.39.0) **readable output of results** in 
 `toBlocks` for any result, tests and fitted models laid out much as R prints them and everything else field by field,
 in English and Japanese (`localeJa`) or a locale of one's own. Done in 1.39.0. Then (1.40.0, the user, 2026-12-09) six more languages for it in `/locales`: Chinese
 (Simplified), Korean, Spanish, German, French and Portuguese (Brazil), machine-translated and checked against jamovi's
-translations. After them, the candidates of the plan of 2026-12-04:
+translations. Done in 1.40.0; then 1.40.1, 1.40.2, 1.41.0 and 1.41.1 (see Status). After them, the candidates of the plan of 2026-12-04:
 count regression (MASS's `glm.nb`, `negative.binomial`, lme4's `glmer.nb`), correlated errors and repeated measures
 (nlme's `gls` and `lme`), the bootstrap (boot's `boot` and `boot.ci`) and generalised additive models (mgcv's `gam`),
 their order among themselves not decided.
