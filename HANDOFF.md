@@ -2,6 +2,14 @@
 
 ## 極端な尺度で黙る 102 関数の調査と 2 件の修正 (2026-12-10、セッション 68): 次のセッションはここから
 
+**1.41.1 の公開の準備 (2026-12-10、ユーザーの指示「1.41.1 として公開の準備を」)**: 版 1.41.1 (package・lock・demo の VERSION、
+PREVIOUS は v1.41.0)、README (英日) の状態と CDN、api-reference・plotting (英日) の CDN、CHANGELOG の見出し 1.41.1 - 2026-12-10
+(「Changed results」に coxme・tobit)、大きさの表 (npm run build → size-tables)。ROADMAP の状態は 1.37.1 から更新していない
+(1.38.0〜1.41.0 と同じく触れていない)。検査: api-ja-extract (stale 0)・differences check (ok)・fuzz-coverage (未照合の関数 0)。
+Mac の全体: Node 24 は台帳 (comparisons.json) と選択肢の検査の生成物 (option-keys.mjs --write) が新しい localeEn・resolveText で
+落ちた → 直して通過。Node 22 はそれに加えて既知の precleanroomBits 4 件だけ。Linux (x86_64、Node 22・24) は関係する 10 ファイル。
+**push・タグ・npm はユーザーの了承の後** (main は作業ブランチのツリーを commit-tree、CI 緑 → タグ v1.41.1 → release.yml → npm の承認)。
+
 **状態**: 公開済みの最新は 1.41.0 のまま。作業ブランチ `dev/scale-silent` (main 441be26d から、**手元だけ・未 push**)。
 コミット 4ee20c7a (調査) の後に、2 件の修正・試験・文書を積んだ (このセッションの最後のコミット)。CHANGELOG は Unreleased。
 公開するかどうか、版 (1.41.1 の案) はユーザーが決める。公開の前に Linux の試験 (記憶 feedback-rstats-linux-before-release)。

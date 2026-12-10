@@ -7,7 +7,25 @@ While the version is 0.x, a minor release (0.y.0) may contain breaking changes;
 they are listed under **Breaking** for each release. From 1.0.0 the project follows
 [Semantic Versioning](https://semver.org/).
 
-## Unreleased
+## 1.41.1 - 2026-12-10
+
+The survey of the functions that gave a NaN or a wrong number without an error near the ends of the range of doubles
+(experiments/scalesilent-log.md: of 102, 50 only where a sum of squares leaves the range near 1e±300, 48 the audit's
+own false alarms or warned, 4 real), the edges of `format`'s numbers, two small fixes of the demo, the analysis guide's
+chapter 12 rewritten for readers from R, and `localeEn` and `resolveText` for renderers of one's own.
+
+### Changed results
+
+- `coxme` (and `coxmePredict`, `coxmeAnova`, emmeans on a coxme fit) merged times within rounding error of each other
+  into ties, as `coxph` and `survfit` do (survival's `timefix`). R's coxme does not: it compares times exactly, for
+  right-censored and for (start, stop] data. So times closer than about 1.5e-8 (most times of a
+  data set below about 1e-7) became ties and the fit changed without a warning, and close but distinct times (a start 4 ulp below another subject's
+  stop) gave other risk sets than R's. `coxme` now takes the times as given: R's null log-likelihoods, and the same
+  fit for times scaled by any power of 2. `coxph` and `survfit` keep the merge (R's do it too).
+- `tobit`'s summary: where the response is fitted divided by a power of 2 inside (its largest absolute value beyond
+  2^30, about 1.07e9, or below 2^-30), the row `Log(scale)` reported the z statistic and p value of the divided fit.
+  They are now its value over its standard error (the estimates, standard errors and the coefficients' rows were
+  right). R's survreg gives no summary there ("This model has zero rank").
 
 ### Added
 
@@ -18,16 +36,6 @@ they are listed under **Breaking** for each release. From 1.0.0 the project foll
 
 ### Fixed
 
-- `coxme` (and `coxmePredict`, `coxmeAnova`, emmeans on a coxme fit) merged times within rounding error of each other
-  into ties, as `coxph` and `survfit` do (survival's `timefix`). R's coxme does not: it compares times exactly, for
-  right-censored and for (start, stop] data. So times below about 1e-7 (all of them within 1.5e-8 of each other) became
-  ties and the fit changed without a warning, and close but distinct times (a start 4 ulp below another subject's
-  stop) gave other risk sets than R's. `coxme` now takes the times as given: R's null log-likelihoods, and the same
-  fit for times scaled by any power of 2. `coxph` and `survfit` keep the merge (R's do it too).
-- `tobit`'s summary: where the response is fitted divided by a power of 2 inside (its largest absolute value beyond
-  2^30, about 1.07e9, or below 2^-30), the row `Log(scale)` reported the z statistic and p value of the divided fit.
-  They are now its value over its standard error (the estimates, standard errors and the coefficients' rows were
-  right). R's survreg gives no summary there ("This model has zero rank").
 - `format` and `print`, the edges of the numbers shown:
   - a coefficient table with an aliased coefficient (`lm` with a column that is a multiple of another) showed only the
     estimates: the standard errors and tests of the other rows were left out. The aliased rows are now empty (NaN), as

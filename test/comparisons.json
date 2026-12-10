@@ -904,6 +904,8 @@
     "print": "Writes format's text to the console; checked with format in test/format.test.ts.",
     "toBlocks": "The language-neutral blocks behind format; checked in test/format.test.ts (the same blocks for every locale).",
     "localeJa": "The Japanese dictionaries of format; checked in test/format.test.ts.",
+    "localeEn": "The English dictionaries of format (its default), for renderers of one's own; checked in test/format.test.ts.",
+    "resolveText": "A text of toBlocks' blocks in a locale's words, as format writes it; checked in test/format.test.ts and the analysis guide's chapter 12 (test/guide12.test.ts).",
     "localeZh": "The Chinese (Simplified) dictionaries of format (/locales): keyed as the Japanese, checked in test/formatLocales.test.ts.",
     "localeKo": "The Korean dictionaries of format (/locales): keyed as the Japanese, checked in test/formatLocales.test.ts.",
     "localeEs": "The Spanish dictionaries of format (/locales): keyed as the Japanese, checked in test/formatLocales.test.ts.",
