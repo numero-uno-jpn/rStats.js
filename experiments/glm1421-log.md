@@ -137,3 +137,6 @@ plus each level alone, single and largeN: 219 cases.
 - The second full suite (Mac, Node 24) found two consequences: test/fuzz1351-tests-Bsvy.test.ts had a known for
   svyglm's maxit in (0, 1) ("an error in rStats.js; R runs one iteration"), which the maxit fix resolved: the known was
   removed (the cases now agree with R); and D1420 needed its review mark.
+- Linux x86_64 (scripts/linux-test.sh): Node 22 and 24 pass the 10 glm files, fuzz1351-regression-glmfam,
+  fuzz1351-tests-Bsvy, fuzzCoverage and differences (one Node 24 run was killed for memory, exit 137, while a Node 22
+  container ran beside it; run again alone, it passed).
