@@ -16,13 +16,14 @@
 // Reading the scale findings (experiments/scalesilent-log.md, 2026-12-10): near 2^±1000 any sum of squares leaves the
 // range, so most silent findings there are that alone. Rerun the cases of a finding with FUZZ_METAMORPHIC_LIMIT=500
 // (squares in the range) and 250 (fourth powers) and FUZZ_CASES_FILE (the cases only): what is still wrong at 250,
-// with base data inside 2^±250 (not the 1.35.1 axis near 1e±300), is worth a probe. Known false alarms, which the
-// audit does not handle: options or parts of an input in the units of the data that are not data keys here (std.dev,
-// cov, sigma2, xmin, init, newmods, equivalence bounds, Kalman's mod h, V, P and a, a spline object's coefficients,
-// yi and vi of rma.mv), vi in `data` scaled as s where it goes as s^2, lambda's Box-Cox (its -1/λ), a model function
-// at fixed parameters (nls's self-start values), absolute tolerances by design (numDeriv's steps, nlm's gradtol,
-// cobalt's sqrt(eps), alias's 1e-12, survival's timefix), and answers with a warning (warnings are dropped: a poisson
-// glm on counts times 2^-100 warns that it did not converge).
+// with base data inside 2^±250 (not the 1.35.1 axis near 1e±300), is worth a probe. The false alarms of that survey
+// are handled here (2026-12-10): options in the units of the data (std.dev, xmin, newmods and equivalence bounds
+// scaled or moved with it; sigma2 and cov scaled by its square: VARIANCE_OPTS), variances in the data (vi: scaled by
+// the square, not moved: VARIANCE_DATA), options whose units depend on the design (init, start, a Box-Cox lambda: the
+// case is not scaled: scaleSkip), functions absolute by design (numDeriv's steps, nlm's gradtol, cobalt's sqrt(eps),
+// alias's 1e-12, nls's self-start models at fixed parameters, objects given whole: LEFT_OUT with kind "scale"), and
+// answers with a warning (a finding whose scaled answer warned carries `warned`: a poisson glm on counts times 2^-100
+// warns that it did not converge; it is not silent). Survival's timefix is left: its times are not moved.
 import { appendFileSync } from "node:fs";
 import { setWarningHandler } from "../../src/index.js";
 
@@ -30,13 +31,27 @@ type Input = Record<string, unknown>;
 type Call = (input: Input, opts: Record<string, unknown>) => unknown;
 
 /** The keys of an input that hold data (their numbers are scaled or moved); other numbers are parameters */
-const DATA_KEYS = new Set(["x", "y", "z", "x1", "x2", "x3", "x4", "X", "Y", "raw", "values", "data", "newdata", "obs", "sample", "xy", "m", "mat", "matrix", "rows", "a", "at", "vec", "newx", "xout", "xnew", "knots", "points"]);
+const DATA_KEYS = new Set(["x", "y", "z", "x1", "x2", "x3", "x4", "X", "Y", "raw", "values", "data", "newdata", "obs", "sample", "xy", "m", "mat", "matrix", "rows", "a", "at", "vec", "newx", "xout", "xnew", "knots", "points", "fitted", "forecast", "test"]);
 /**
  * Functions left out, with the reason: their answers are not covariant by design (or by R's design, kept), so a rule
  * found at moderate sizes would be a coincidence. "translation" leaves out only the check under a common part.
  */
-const LEFT_OUT: Record<string, { kind?: "translation"; reason: string }> = {
+const LEFT_OUT: Record<string, { kind?: "translation" | "scale"; reason: string }> = {
   tabulate: { reason: "counts of whole values" },
+  // absolute by design, as R's (experiments/scalesilent-classes.txt, F)
+  hessian: { kind: "scale", reason: "a fixed function at a scaled point; numDeriv's steps absolute or relative" },
+  jacobian: { kind: "scale", reason: "numDeriv's eps 1e-10 absolute" },
+  nlm: { kind: "scale", reason: "gradtol, steptol, typsize and fscale absolute" },
+  alias: { kind: "scale", reason: "values below 1e-12 set to 0, as R's" },
+  "bal.tab": { kind: "scale", reason: "cobalt's absolute threshold sqrt(eps) on SDs" },
+  ...Object.fromEntries(["SSlogis", "SSasymp", "SSasympOff", "SSasympOrig", "SSgompertz", "SSweibull", "SSmicmen", "SSbiexp", "SSfpl", "SSfol"]
+    .map((fn) => [fn, { kind: "scale" as const, reason: "a self-start model at fixed parameters" }])),
+  // objects given whole, whose numbers the audit does not know to scale
+  backSpline: { kind: "scale", reason: "a spline object (knots scaled, values and derivatives not)" },
+  KalmanLike: { kind: "scale", reason: "the model's h, V, P and a" },
+  KalmanSmooth: { kind: "scale", reason: "the model's h, V, P and a" },
+  KalmanRun: { kind: "scale", reason: "the model's h, V, P and a" },
+  KalmanForecast: { kind: "scale", reason: "the model's h, V, P and a" },
   "classIntervals.bclust": { reason: "classInt's jitter rounds to decimal digits" },
   hist: { kind: "translation", reason: "R's pretty breaks take their unit from the size of the values" },
   pretty: { kind: "translation", reason: "R's pretty takes its unit from the size of the values" },
@@ -53,19 +68,42 @@ const LEFT_OUT: Record<string, { kind?: "translation"; reason: string }> = {
   johnson_neyman: { kind: "translation", reason: "an interaction of moved columns is aliased by lm's rank tolerance, as R's" },
 };
 /** Vectors not moved by the translation check: survival times (R's and rStats.js's timefix ties times within a relative
- * 1e-8, so moving them changes the ties, as in R) */
-const NOT_MOVED = /^(time|times|futime|time1|time2|start|stop|tstart|tstop|entry|exit)$/i;
+ * 1e-8, so moving them changes the ties, as in R) and variances (VARIANCE_DATA) */
+const NOT_MOVED = /^(time|times|futime|time1|time2|start|stop|tstart|tstop|entry|exit|vi|variances?)$/i;
 /** Columns of a data frame (or keys of an object of data) that are not data: groups, weights, counts, events, ids */
 const NOT_DATA = /^(dim|dims|dimnames|nr|nc|g|g\d|group|groups|grp|id|subject|subj|cluster|strata|stratum|block|blocks|w|wt|wts|weights?|priorWeights|count|counts|freq|n|size|sizes|event|events|status|d|delta|censor|cens|dead|trt|treat|treatment|tr|f|fac|factor|level|levels|batch|site|study|item|rater|time2|start|stop|codes|k|nrow|ncol|seed|rseed)$/i;
 const NUMBER = /^[-+]?(\d|\.\d|Inf$)/;
 /** Options (R's names) in the units of the data: locations move with it, widths are scaled with it */
-const LOCATION_OPTS = new Set(["breaks", "vec", "fixedBreaks", "range.x", "rangeX", "center", "centers", "mu", "from", "to", "at", "lower", "upper", "cut", "cutoff", "lim", "xlim", "ylim", "median", "location", "m0", "left", "right", "lsl", "usl", "target", "LSL", "USL", "spec.limits", "xcenter", "ycenter"]);
+const LOCATION_OPTS = new Set(["breaks", "vec", "fixedBreaks", "range.x", "rangeX", "center", "centers", "mu", "from", "to", "at", "lower", "upper", "cut", "cutoff", "lim", "xlim", "ylim", "median", "location", "m0", "left", "right", "lsl", "usl", "target", "LSL", "USL", "spec.limits", "xcenter", "ycenter", "xmin", "xmax", "newmods"]);
 // (not "h": it is a horizon, a count, in the forecasting functions)
-const WIDTH_OPTS = new Set(["bw", "width", "binwidth", "delta", "sd_m"]);
-/** The options with f applied to their numbers in the units of the data (widths only when scaling) */
+const WIDTH_OPTS = new Set(["bw", "width", "binwidth", "delta", "sd_m", "std.dev", "eqb", "low_eqbound", "high_eqbound"]);
+/** Options in the units of the data squared (a variance, a covariance matrix): scaled by the square, not moved */
+const VARIANCE_OPTS = new Set(["sigma2", "cov"]);
+/** Columns of the data that are variances (meta-analysis' vi): scaled by the square of the scale, not moved */
+const VARIANCE_DATA = /^(vi|variances?)$/i;
+/** The options with f applied to their numbers in the units of the data (widths and variances only when scaling) */
 function mapOpts(opts: Record<string, unknown>, f: (v: number) => number, scaling: boolean): Record<string, unknown> {
-  const map = (v: unknown): unknown => (Array.isArray(v) ? v.map(map) : isNumberToken(v) && Number.isFinite(toNumber(v)) ? toToken(f(toNumber(v)), v) : v);
-  return Object.fromEntries(Object.entries(opts).map(([k, v]) => [k, LOCATION_OPTS.has(k) || (scaling && WIDTH_OPTS.has(k)) ? map(v) : v]));
+  const mapWith = (g: (v: number) => number) => {
+    const map = (v: unknown): unknown => (Array.isArray(v) ? v.map(map)
+      : v !== null && typeof v === "object" ? Object.fromEntries(Object.entries(v as Record<string, unknown>).map(([k, t]) => [k, NOT_DATA.test(k) ? t : map(t)]))
+        : isNumberToken(v) && Number.isFinite(toNumber(v)) ? toToken(g(toNumber(v)), v) : v);
+    return map;
+  };
+  const map = mapWith(f), mapSquared = mapWith((v) => f(f(v)));
+  // equivalence bounds given as standardised differences (TOSTER's eqbound_type "SMD") do not scale
+  const smd = opts.eqbound_type === "SMD";
+  return Object.fromEntries(Object.entries(opts).map(([k, v]) => [k,
+    LOCATION_OPTS.has(k) || (scaling && WIDTH_OPTS.has(k) && !(smd && /eqb/.test(k))) ? map(v) : scaling && VARIANCE_OPTS.has(k) ? mapSquared(v) : v]));
+}
+/** Why a case is not scaled: an option whose units depend on the design (start values, a Box-Cox lambda), or undefined */
+function scaleSkip(input: Input, opts: Record<string, unknown>): string | undefined {
+  const given = (v: unknown): boolean => v !== undefined && v !== null && v !== "NULL" && !(Array.isArray(v) && v.length === 0);
+  for (const k of ["init", "start"]) if (given(opts[k])) return `${k} given`;
+  // Box-Cox (x^λ - 1)/λ is not scale covariant for λ ≠ 0; forecast.Arima's "seasonal" fit has λ 0.5
+  const lambda = opts.lambda ?? input.lambda;
+  if (given(lambda) && toNumber(lambda) !== 1 && toNumber(lambda) !== 0) return "a Box-Cox lambda";
+  if (input.fit === "seasonal") return "a fit with a Box-Cox lambda";
+  return undefined;
 }
 
 const isNumberToken = (v: unknown): boolean => typeof v === "number" || (typeof v === "string" && (NUMBER.test(v) || v === "NA" || v === "NaN"));
@@ -84,20 +122,22 @@ function numericVector(a: unknown[]): boolean {
 /** The input with f applied to every number of its data (recursively through arrays and data frames) */
 function mapData(input: Input, f: (v: number) => number): { input: Input; touched: number } {
   let touched = 0;
-  const walk = (v: unknown, data: boolean): unknown => {
+  // (a variance in the data, VARIANCE_DATA, goes as the square)
+  const walk = (v: unknown, data: boolean, squared = false): unknown => {
+    const g = squared ? (t: number) => f(f(t)) : f;
     if (Array.isArray(v)) {
       if (data && numericVector(v)) {
         touched++;
-        return v.map((t) => (Number.isFinite(toNumber(t)) ? toToken(f(toNumber(t)), t) : t));
+        return v.map((t) => (Number.isFinite(toNumber(t)) ? toToken(g(toNumber(t)), t) : t));
       }
-      return v.map((t) => walk(t, data));
+      return v.map((t) => walk(t, data, squared));
     }
     if (v !== null && typeof v === "object") {
-      return Object.fromEntries(Object.entries(v as Record<string, unknown>).map(([k, t]) => [k, walk(t, data && !NOT_DATA.test(k))]));
+      return Object.fromEntries(Object.entries(v as Record<string, unknown>).map(([k, t]) => [k, walk(t, data && !NOT_DATA.test(k), VARIANCE_DATA.test(k))]));
     }
     if (data && typeof v === "number" && Number.isFinite(v)) {
       touched++;
-      return f(v);
+      return g(v);
     }
     return v;
   };
@@ -147,10 +187,20 @@ function flatten(v: unknown, path = "", out: Map<string, number> = new Map()): M
   return out;
 }
 
-type Answer = { ok: true; values: Map<string, number> } | { ok: false; error: string };
+type Answer = { ok: true; values: Map<string, number>; warnings: string[] } | { ok: false; error: string };
+/** The warnings of the running call (the audit's handler collects them) */
+let collected: string[] = [];
+/** The messages of a result's own `warnings` field (strings, or objects with a message) */
+function ownWarnings(r: unknown): string[] {
+  const w = r !== null && typeof r === "object" ? (r as Record<string, unknown>).warnings ?? (r as Record<string, unknown>).warning : undefined;
+  const list = Array.isArray(w) ? w : typeof w === "string" ? [w] : [];
+  return list.map((t) => (typeof t === "string" ? t : String((t as { message?: unknown })?.message ?? JSON.stringify(t))));
+}
 function answer(call: Call, input: Input, opts: Record<string, unknown>): Answer {
+  collected = [];
   try {
-    return { ok: true, values: flatten(call(input, opts)) };
+    const r = call(input, opts);
+    return { ok: true, values: flatten(r), warnings: [...new Set([...collected, ...ownWarnings(r)])] };
   } catch (e) {
     return { ok: false, error: String((e as Error)?.message ?? e).slice(0, 200) };
   }
@@ -205,7 +255,7 @@ export interface MetamorphicOptions {
  */
 export function metamorphicAudit(experiment: string, cases: readonly { fn: string; input: Input; opts: Record<string, unknown>; axes?: string[] }[],
   callOf: (fn: string) => { call: Call; opts: (o: Record<string, unknown>) => Record<string, unknown> } | undefined, file: string, options: MetamorphicOptions): Record<string, number> {
-  setWarningHandler(() => undefined);
+  setWarningHandler((message) => { collected.push(message); });
   const byFn = new Map<string, number[]>();
   cases.forEach((c, i) => {
     if ((c.axes ?? []).includes("largeN")) return;
@@ -218,6 +268,7 @@ export function metamorphicAudit(experiment: string, cases: readonly { fn: strin
     const f = callOf(fn);
     if (f === undefined || (LEFT_OUT[fn] !== undefined && LEFT_OUT[fn]!.kind === undefined)) continue;
     const translate = LEFT_OUT[fn]?.kind !== "translation";
+    const scaled = LEFT_OUT[fn]?.kind !== "scale";
     const step = Math.max(1, all.length / options.perFunction);
     const picked = [...new Set(Array.from({ length: Math.min(all.length, options.perFunction) }, (_, j) => all[Math.floor(j * step)]!))];
     for (const i of picked) {
@@ -231,13 +282,22 @@ export function metamorphicAudit(experiment: string, cases: readonly { fn: strin
       const base = answer(f.call, c.input, opts);
       if (!base.ok) continue;
       // ---- scale
-      const at = (e: number): { a: Answer; touched: number } => {
-        const m = mapData(c.input, (v) => v * 2 ** e);
-        return { a: m.touched === 0 ? base : answer(f.call, m.input, optsAt((v) => v * 2 ** e, true)), touched: m.touched };
+      // lost: a number of the input left the range of doubles (or became subnormal) when scaled: a variance goes as the
+      // square of the scale, so 2^±600 can take it out where the data stay in; the input is then not the scaled one
+      const at = (e: number): { a: Answer; touched: number; lost: boolean } => {
+        let lost = false;
+        const g = (v: number): number => {
+          const r = v * 2 ** e;
+          if (!Number.isFinite(r) || (v !== 0 && Math.abs(r) < TINY)) lost = true;
+          return r;
+        };
+        const m = mapData(c.input, g);
+        const o = optsAt(g, true);
+        return { a: m.touched === 0 ? base : lost ? { ok: false, error: "lost" } : answer(f.call, m.input, o), touched: m.touched, lost };
       };
       // data given as (raw + shift) * scale (the edge experiments) do not scale with raw
       if ("shift" in c.input && "scale" in c.input && "raw" in c.input) continue;
-      if (kind !== "translation") {
+      if (kind !== "translation" && scaled && scaleSkip(c.input, c.opts) === undefined) {
       const s1 = at(5);
       if (s1.touched === 0) continue;
       const moderate = [s1, ...MODERATE.slice(1).map((e) => at(e))];
@@ -251,12 +311,17 @@ export function metamorphicAudit(experiment: string, cases: readonly { fn: strin
           // the data taken near the ends of the range of doubles (largest near 2^1000, smallest nonzero near 2^-1000),
           // not past them: data already near 1e300 are not scaled up again
           const { max, min } = dataRange(c.input);
+          // base data already beyond 2^±900 (the 1.35.1 axis near 1e±300): the base answer is the doubtful one, and those
+          // were compared with R in 1.35.1 (experiments/scalesilent-log.md 3)
+          const edge = max > 2 ** 900 || min < 2 ** -900;
           // FUZZ_METAMORPHIC_LIMIT (default 1000): the data's ends taken to 2^±limit; 500 keeps squares, 250 fourth
           // powers in the range, which tells a sum of squares leaving it from other causes (experiments/scalesilent-log.md)
           const limit = Number(process.env.FUZZ_METAMORPHIC_LIMIT ?? 1000);
           const up = Math.min(600, Math.floor(limit - Math.log2(max))), down = Math.max(-600, Math.ceil(-limit - Math.log2(min)));
-          for (const e of [up, down].filter((v) => Math.abs(v) >= 100)) {
-            const x = at(e).a;
+          for (const e of edge ? [] : [up, down].filter((v) => Math.abs(v) >= 100)) {
+            const sx = at(e);
+            if (sx.lost) continue;
+            const x = sx.a;
             if (!x.ok) { write({ fn, index: i, kind: "scale", e, error: x.error, rules: rules.size, opts: c.opts }); continue; }
             const bad: string[] = [];
             for (const [k, r] of rules) {
@@ -264,7 +329,9 @@ export function metamorphicAudit(experiment: string, cases: readonly { fn: strin
               const p = v === undefined ? "missing" : scaleProblem(r, base.values.get(k)!, e, v);
               if (p !== undefined) bad.push(`${k} (${r.kind === "power" ? `s^${r.p}` : `log ${r.q.toPrecision(4)}`}): base ${base.values.get(k)}, got ${v}, ${p}`);
             }
-            if (bad.length > 0) write({ fn, index: i, kind: "scale", e, bad: bad.slice(0, 6), nBad: bad.length, rules: rules.size, opts: c.opts });
+            // a warning the base answer did not give: the finding is not silent (experiments/scalesilent-log.md, Fw)
+            const warned = x.warnings.filter((w) => !(base as { warnings: string[] }).warnings.includes(w));
+            if (bad.length > 0) write({ fn, index: i, kind: "scale", e, bad: bad.slice(0, 6), nBad: bad.length, rules: rules.size, ...(warned.length > 0 ? { warned: warned.slice(0, 2) } : {}), opts: c.opts });
           }
         }
       }

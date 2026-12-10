@@ -147,3 +147,27 @@ R is silently wrong where rStats.js warns for the poisson fits (glm stops at -24
 - Tests: test/scalesilent.test.ts (coxme's times scaled by 2^±40 and 2^-24, R's null log-likelihoods of the four
   (start, stop] variants; tobit's Log(scale) z beyond 2^30 and the coefficients' rows). All three fail on the old
   code. The 19 test files that use coxme or tobit pass (333 tests).
+
+## 6. The audit taught its false alarms (session 69, 2026-12-10; the user's decision "2-3")
+
+test/helpers/metamorphic.ts now handles the false alarms of sections 1 to 4 (its head says how):
+- options in the units of the data: `std.dev`, `eqb`, `low_eqbound`, `high_eqbound` (not with eqbound_type "SMD") as
+  widths; `xmin`, `xmax`, `newmods` as locations; `sigma2` and `cov` (a matrix object too) scaled by the square of the
+  scale and not moved (VARIANCE_OPTS);
+- variances in the data (`vi`, `variance(s)`): scaled by the square, not moved (VARIANCE_DATA, NOT_MOVED);
+- input keys `fitted`, `forecast` and `test` are data (accuracy's y was scaled without its fitted values: a new false
+  alarm found while checking, accuracy's residual ACF1 "wrong" at 2^±250);
+- a case with `init` or `start`, or a Box-Cox lambda other than 0 and 1 (also forecast.Arima's "seasonal" fit), is not
+  scaled (scaleSkip); hessian, jacobian, nlm, alias, bal.tab, the self-start models, backSpline and the Kalman
+  functions are left out of the scale check (LEFT_OUT kind "scale");
+- a scale at which a number of the input leaves the range or becomes subnormal (a variance at 2^±1200) is skipped,
+  and cases whose base data are beyond 2^±900 (the 1.35.1 axis) are not scaled;
+- a finding whose scaled answer gave a warning the base did not carries `warned` (Fw is no longer silent).
+
+Checked by running the scale audit (FUZZ_METAMORPHIC_KIND=scale, N 30) before and after on the 22 experiments with an
+F or Fw function: every F function of scalesilent-classes.txt is gone (ewma, mqcc, spline's xmin, rlm's init,
+predict.Arima's sigma2, predict/confint.rma.mv, the lambda functions, the TOST bounds, the left-out ones); the Fw
+findings carry `warned`. With FUZZ_METAMORPHIC_LIMIT=250 what remains silent is joint_tests.new's one lm case (the
+confounded rows depend on the scale in R too, section 2). Silent findings left at the default limit are O (a sum of
+squares near 2^±1000: lm.influence, summary.rlm, tsdiag, CV, spline (now O, its xmin scaled), drop1 and add1's lm
+cases, ...), recorded as D1405.

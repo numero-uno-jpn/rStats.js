@@ -2,7 +2,7 @@
 
 このディレクトリのデータベースから `node scripts/differences.mjs render` で生成しています。直接は編集しません。仕組みは [README.ja.md](README.ja.md)、文書は [docs/ja/differences-from-r.md](../docs/ja/differences-from-r.md)、[一覧の画面](../docs/differences/index.html)。
 
-項目 1405 件 (箇条書き 963、表の行 442)、報告 69 件。
+項目 1405 件 (箇条書き 963、表の行 442)、報告 70 件。
 
 ## 分類ごと
 
@@ -329,6 +329,7 @@
 | R067 | TOSTER | boot_t_TOST: each resample's variance is taken about the null-shifted mean, not its own mean (p-values depend on the location) | 候補 |  |  | D1082 |
 | [R068](https://bugs.r-project.org/show_bug.cgi?id=19401) | R (stats) | kmeans(algorithm = "MacQueen") corrupts R's memory when squared distances overflow | 送付済み | 2026-12-06 |  | D1199 |
 | [R069](https://bugs.r-project.org/show_bug.cgi?id=19402) | R (splines) | splines: predict() of a periodicSpline with deriv = -1 crashes R | 送付済み | 2026-12-06 |  | D1224 |
+| R070 | e1071 | bclust() on data near 1e300 corrupts R's memory (a later gc() segfaults) | 文案あり |  |  | D1400 |
 
 ## R の誤りが疑われる・確かめられた項目
 
@@ -391,7 +392,7 @@
 | D1391 | 確定 | e1071 |  | 文字列の予測変数と laplace の naiveBayes (naiveBayes、1.38.0): e1071 1.7.17 は条件つき確率を (度数 + laplace) / (n + laplace × … |
 | D1392 | 確定 | classInt |  | 大きな共通部分のある値での classInt の jenks (classIntervals、1.38.0): 95.3674404〜95.3674444 のような値 (差は 1e-6 程度) では、classInt … |
 | D1393 | 確定 | classInt |  | データの外に区切りを返す classInt の fisher (classIntervals、1.38.0): 小さな値 (1e-5 程度、同順位・外れ値あり、largeN で 標本化) で、classInt … |
-| D1400 | 確定 | classInt, e1071 |  | 1e300 や 1e-300 付近での classInt の bclust (classIntervals、1.38.0): 1e300 付近では hclust が無限大の距離で 2 回止まり、 R … |
+| D1400 | 確定 | classInt, e1071 | R070 | 1e300 や 1e-300 付近での classInt の bclust (classIntervals、1.38.0): 1e300 付近では hclust が無限大の距離で 2 回止まり、 R … |
 | D1233 | 疑い |  |  | 観測が 1 つのときの相互相関 (ccf、acf; 1.35.1): rStats.js では NaN (0/0) です。R は相互の項を正規化せずに残します (ccf(3, 5, lag.max = 0) は … |
 | D1211 | 疑い | ca |  | nd が [0, 1) の ca と 1 次元の caCoord (ca、caCoord; 1.35.1): R の ca は 1 次元を保ち (その 1:nd は c(1, 0) または … |
 | D1190 | 疑い | qcc |  | 整数でない下限を持つ計数値管理図の OC 曲線 (ocCurves, 1.35.1): qcc の beta は、小数の限界での P(X ≤ UCL) − P(X ≤ LCL − 1) なので、floor(LCL) … |
@@ -506,6 +507,7 @@
 - R067 candidate: decide whether to send (TOSTER: boot_t_TOST: each resample's variance is taken about the null-shifted mean, not its own mean (p-values depend on the location))
 - R068 sent 2026-12-06: check for an answer (R (stats): kmeans(algorithm = "MacQueen") corrupts R's memory when squared distances overflow)
 - R069 sent 2026-12-06: check for an answer (R (splines): splines: predict() of a periodicSpline with deriv = -1 crashes R)
+- R070 draft: decide whether to send (e1071: bclust() on data near 1e300 corrupts R's memory (a later gc() segfaults))
 - D1121 r-bug (suspected) without a report: - **pbirthday with a non-integer number of classes and more people than classes*
 - D0078 r-bug (confirmed) without a report: | `wilcox.test(x, conf.int = TRUE)` (one sample or paired), exact with ties or z
 - D1025 r-bug (confirmed) without a report: | `rma(yi, vi, mods = x, intercept = FALSE)` | QE is not the sum of the model's 
@@ -531,7 +533,6 @@
 - D1390 r-bug (confirmed) without a report: - **Ckmeans.1d.dp on equal values with unequal weights** (`ckmeans`, 1.38.0): wh
 - D1391 r-bug (confirmed) without a report: - **naiveBayes with a character predictor and laplace** (`naiveBayes`, 1.38.0): 
 - D1393 r-bug (confirmed) without a report: - **classInt's fisher with breaks outside the data** (`classIntervals`, 1.38.0):
-- D1400 r-bug (confirmed) without a report: - **classInt's bclust near 1e300 and 1e-300** (`classIntervals`, 1.38.0): near 1
 - D1233 r-bug (suspected) without a report: - **The cross-correlation of one observation** (`ccf`, `acf`; 1.35.1): NaN (0/0)
 - D1211 r-bug (suspected) without a report: - **ca with nd in [0, 1) and caCoord of one dimension** (`ca`, `caCoord`; 1.35.1
 - D1190 r-bug (suspected) without a report: - **OC curves of attribute charts with a lower limit that is not an integer** (`

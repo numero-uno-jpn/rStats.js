@@ -2,7 +2,7 @@
 
 Generated from differences/reports.json by `node scripts/differences.mjs render`; do not edit. One page per report: the text to send, its grounds, the record of the submission and of the answers. The workflow: [../README.md](../README.md#the-workflow).
 
-## draft (40)
+## draft (41)
 
 a draft exists; not sent
 
@@ -48,6 +48,7 @@ a draft exists; not sent
 | [R063](R063.md) | PMCMRplus | dunnettTest, williamsTest (two groups) | e-mail: the maintainer of PMCMRplus (Thorsten Pohlert, address in DESCRIPTION) |  | D0990 |
 | [R064](R064.md) | meta | metacont(sm = "ROM"), metamean(sm = "MLN") with a mean of 0 | GitHub issues: https://github.com/guido-s/meta/issues |  | D0962 |
 | [R065](R065.md) | R (stats4) | profile(<mle>, which = "name") | R Bugzilla (https://bugs.r-project.org), product R, component Analyses |  | D0968 |
+| [R070](R070.md) | e1071 | bclust() with the default arguments on values whose squared distances overflow | e-mail: the maintainer of e1071 (David Meyer, address in DESCRIPTION) |  | D1400 |
 
 ## candidate (1)
 

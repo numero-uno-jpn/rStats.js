@@ -3594,5 +3594,59 @@
       "url": "https://bugs.r-project.org/show_bug.cgi?id=19402",
       "text": "differences/reports/sent/R069-2026-12-06.md"
     }
+  },
+  {
+    "id": "R070",
+    "title": "bclust() on data near 1e300 corrupts R's memory (a later gc() segfaults)",
+    "package": "e1071",
+    "component": "bclust() with the default arguments on values whose squared distances overflow",
+    "channel": "email",
+    "url": null,
+    "status": "draft",
+    "reporter": "user",
+    "dates": {
+      "found": "2026-12-09",
+      "drafted": "2026-12-10",
+      "sent": null,
+      "lastChecked": null,
+      "resolved": null
+    },
+    "drafts": [],
+    "reproductions": [],
+    "entries": [
+      "D1400"
+    ],
+    "summary": "bclust() on 111 values near 1e300 (squared distances overflow) stops in its hclust call with \"NA/NaN/Inf in foreign function call\", and R's heap is left damaged: the next gc() segfaults (x86_64 and aarch64, R 4.6.2, e1071 1.7-17). Reached through classInt's classIntervals(style = \"bclust\").",
+    "response": "",
+    "fixedIn": null,
+    "followUp": [],
+    "notes": "Found 2026-12-09 through classInt (1.38.0 edge check, experiments/clusteredge-log.md 2.3); narrowed 2026-12-10 (session 69, experiments/clusteredge-probe12 and -probe13): bclust() alone on the 37 values in three jittered copies times 1e300 (seed 2) damages the heap, hclust() alone on distances with Inf does not, the same values unscaled are clustered normally (20 seeds). The earlier note that bclust alone does not crash was for the 37 values unjittered. Two intermediate probes of session 69 used trace() and saveRDS/readRDS, which the clean-room check forbids; they were removed and are not evidence (their crash tracebacks showed internal call lines of e1071, not used). e1071 has no BugReports or URL: e-mail to the maintainer. Before sending: check with an outside reader (ChatGPT) whether it is known or fixed (memory feedback-r-report-chatgpt-precheck). Clean room: from outputs only.",
+    "bugReport": {
+      "versions": {
+        "e1071": "1.7-17"
+      },
+      "title": "bclust() on data near 1e300 corrupts R's memory (a later gc() segfaults)",
+      "to": "e-mail: the maintainer of e1071 (David Meyer, address in DESCRIPTION)",
+      "body": "bclust() with its default arguments on values near 1e300, whose squared distances overflow to Inf, stops in its hclust() call with \"NA/NaN/Inf in foreign function call (arg 10)\". The error itself is reasonable, but R's memory is left damaged: the next gc() segfaults (\"memory not mapped\") and R aborts. Without gc() the session goes on and crashes later at an unrelated place. The same values without the factor 1e300 are clustered normally (20 seeds tried). classInt's classIntervals(style = \"bclust\") reaches it on such data.",
+      "reproduction": {
+        "code": "library(e1071)\nraw <- c(-9.808, -2.698, 0.787, -0.816, -1.074, 2.075, -5.056, -1.038, 7.017, 3.406, 0.904, 1.195, 0.399, -0.735, -1.821, -0.506, -1.839, 1.513, -2.013, 1.205, 0.773, -2.233, 0.66, 3.709, 6.338, 6.316, -1.048, 2.181, 0.788, -0.899, 1.962, -0.614, -2.179, -28.521, 0.625, 0.523, -1.6)\nset.seed(2)\ny <- jitter(rep(raw, 3)) * 1e300\nr <- try(bclust(y, centers = 7, verbose = FALSE))\ncat(\"bclust returned\\n\")\ninvisible(gc())\ncat(\"gc returned\\n\")",
+        "observed": "> library(e1071)\n> raw <- c(-9.808, -2.698, 0.787, -0.816, -1.074, 2.075, -5.056, -1.038, 7.017, 3.406, 0.904, 1.195, 0.399, -0.735, -1.821, -0.506, -1.839, 1.513, -2.013, 1.205, 0.773, -2.233, 0.66, 3.709, 6.338, 6.316, -1.048, 2.181, 0.788, -0.899, 1.962, -0.614, -2.179, -28.521, 0.625, 0.523, -1.6)\n> set.seed(2)\n> y <- jitter(rep(raw, 3)) * 1e300\n> r <- try(bclust(y, centers = 7, verbose = FALSE))\nError in stats::hclust(d, method = hclust.method) : \n  NA/NaN/Inf in foreign function call (arg 10)\n> cat(\"bclust returned\\n\")\nbclust returned\n> invisible(gc())\n\n *** caught segfault ***\naddress 0x70000001e, cause 'memory not mapped'\n\nTraceback:\n 1: gc()\nAn irrecoverable exception occurred. R is aborting now ...",
+        "expected": "The error from bclust() (or a result), and gc() returning normally (the last line printing \"gc returned\").",
+        "script": "experiments/clusteredge-probe13.R",
+        "observedOn": "R version 4.6.2 (2026-10-29)"
+      },
+      "environment": [
+        "x86_64 and aarch64 Linux (Docker images, R 4.6.2, e1071 1.7-17)"
+      ],
+      "analysis": "From the outputs only. R's memory is already damaged when bclust() returns its error: gc() right after it aborts (the reproduction). hclust() alone on distances containing Inf gives the same error and leaves gc() working (methods average, complete, single and ward.D2), and the same values without the factor 1e300 are clustered normally (20 seeds), so the damage comes from bclust()'s own work on the overflowing values, not from hclust()'s error.",
+      "suggestion": "Check for non-finite values (or distances) before the compiled code, or compute on data divided by a power of 2 near their size; in any case without writing outside the allocated memory.",
+      "severity": "high",
+      "evidence": [
+        "experiments/clusteredge-probe13.R",
+        "experiments/clusteredge-probe13.txt",
+        "experiments/clusteredge-probe12.R",
+        "experiments/clusteredge-probe12.txt"
+      ]
+    }
   }
 ]

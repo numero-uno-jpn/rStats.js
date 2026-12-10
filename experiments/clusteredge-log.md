@@ -113,3 +113,21 @@ hclust), D1200 (kmeans' squares near 1e300), D1389 to D1393 (as in 1.38.0), and 
 ## 5. Speed
 
 With the fixes, all 843 cases take 5 s in rStats.js (the slowest 1 s: a classIntervals style on 10000 values).
+
+## 6. D1400 narrowed for the report (session 69, 2026-12-10)
+
+The user's decision: report D1400. Before drafting, where the damage comes from (classInt, e1071 or R's kmeans/hclust):
+- probe 12 (`clusteredge-probe12.R`): e1071's `bclust` alone, default arguments and 7 centres, on the 37 values of probe
+  2 in three jittered copies (111 values, the shape classIntervals passes on its retry) times 1e300: seed 1 gives
+  hclust's error, seed 2 aborts R. The same with the factor 1 (unscaled): 20 seeds, all normal. hclust alone on
+  distances with Inf (average, complete, single, ward.D2): the error, and gc() fine.
+- probe 13 (`clusteredge-probe13.R`): the reproduction of the report, seed 2 alone in a fresh R: bclust gives hclust's
+  error, the next gc() segfaults, on x86_64 and aarch64 (R 4.6.2, e1071 1.7-17). Probe 2's "bclust alone does not"
+  was for the 37 values unjittered.
+- The report is to e1071 (R070, e-mail to the maintainer: e1071 has no BugReports), not to classInt or R.
+- **A slip of the clean room**: two probes in between (numbered 10 and 11 at the time) used trace() on stats and e1071
+  functions (gc() on entry and exit of kmeans, hclust and dist; the arguments classIntervals passes to bclust) and
+  saveRDS/readRDS to replay the k-means calls, which experiments/*.R may not use (scripts/r-experiment-check.mjs). No
+  function body was printed, but R's crash tracebacks showed internal call lines of e1071. They were removed from the
+  repository and nothing of them is used as evidence; what they suggested (the k-means calls replayed alone do not
+  damage the heap) is not in the report.

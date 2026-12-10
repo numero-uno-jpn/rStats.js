@@ -1,6 +1,20 @@
 # 引継ぎ: rStats.js (外部レビュー対応 2026-10-30〜11-04、1.0.0 への準備 11-04〜)
 
-## 1.41.1 を公開した (2026-12-10、セッション 68): 次のセッションはここから
+## 次のセッション: 1.42.0 = glm.nb (ユーザーの決定 2026-12-10、セッション 69)
+
+- **範囲**: MASS の glm.nb だけ (lme4 の glmer.nb は入れない。要望が出たら別の版)。negative.binomial(theta) の family、
+  theta.ml・theta.md・theta.mm、glm.nb、summary・anova (theta つきの尤度比)・logLik・AIC・confint。既存の関数
+  (emmeans、drop1・step・stepAIC、影響の指標、sandwich・coeftest、car の Anova、format) への対応、R の fixture と照合の配列と
+  端のケース (0 の多いデータ、theta→∞、過小分散で theta.ml が止まらない場合)、Linux、手引き 13 章 (計数データ)、
+  日本語版 API、デモ、差異の DB。見積もり 2.5〜3 セッション。
+- 判断の理由: 過分散の計数データの定番。今は quasipoisson・sandwich で代わりになるが、尤度による比較・theta の推定・
+  予測分布はできない。ROADMAP の 4 候補 (glm.nb・nlme・boot・mgcv) で価値とコストの釣り合いが最も良い。
+- 始める前に: Issue・作業ブランチ、Choices をユーザーと確認 (いつもの手順)。R の probe は流す前に
+  `node scripts/r-experiment-check.mjs` を通す (セッション 69 で trace() を使い規則に反した)。
+- セッション 69 のその他: 監査に誤検出の型を教えた、D1405 (O の 50 関数は記録のまま)、D1400 の報告の下書き R070
+  (e1071 の bclust、送る前に ChatGPT で裏取り、送るのはユーザー)。
+
+## 1.41.1 を公開した (2026-12-10、セッション 68)
 
 **状態**: 公開済みの最新は **1.41.1** (main 5cf3d42c、タグ v1.41.1 (release.yml が 11701c70 に移した)、npm latest 1.41.1、
 stage id a901d776-7d7d-4bb4-b7c5-e1b17c840204、ユーザーが承認、公開後の確認済み)。作業ブランチ dev/scale-silent は
@@ -60,7 +74,7 @@ Mac の全体: Node 24 は台帳 (comparisons.json) と選択肢の検査の生�
    続けて (ユーザーの指摘): 数や配列だけを返す実行 (分布のカード、t 分布など) では「読みやすい表示」のタブ自体を出さない
    (中身が「表示できる結果がありません」の案内だった)。実行中も結果が出るまで隠す。デモの試験 1595/1595。
 1. このブランチの公開: **ユーザーの決定 (2026-12-10): 慌てて公開せず、他の細かな修正もこのブランチに載せてから 1.41.1 に。**
-3. 監査の誤検出の型を監査自身に教える (分散の単位 s^2、std.dev・cov などの選択肢、警告を残す)。
+3. (済、セッション 69) 監査の誤検出の型を監査自身に教えた (test/helpers/metamorphic.ts、記録は experiments/scalesilent-log.md 6 節)。
 4. (済) format の数値表示の端 C (ユーザーの指示「全部推奨どおり」): aliased な係数で係数表の列が消える、「p-value = < 0.0001」、
    不正な digits で空の出力、locale の文字列、信頼区間の両端が同じ表示、999999.7 の書き方の 6 件を src/format で直した
    (test/format.test.ts に 5 件、古いコードで全部落ちる。format を使う 22 ファイル 2082 件通過)。NaN・Inf・−0・5e-324・表の欠損は
@@ -70,7 +84,12 @@ Mac の全体: Node 24 は台帳 (comparisons.json) と選択肢の検査の生�
    描画の例、R の print との違いの表、よくある質問。英日、guide12 の試験に 2 つの出力。README (英日) と TSDoc からリンク。
    続けて (ユーザーの決定「公開して 1.41.1 に」): `localeEn()` と `resolveText(text, locale)` を /format に公開し、12 章の描画の例を
    resolveText で書き直した (対応表・日本語版 API の訳・README も)。
-6. セッション 66 の残りの 3〜4 (A の残り、Node 22 の precleanroomBits、D1400 の報告)。
+6. セッション 66 の残りの 3〜4。ユーザーの決定 (2026-12-10、セッション 69): A の残り (網羅の配列に 1e±150・多数の水準) は
+   効果が見込めずコストだけ高いのでやらない。Mac の Node 22 の precleanroomBits 4 件は害がないので放置 (CI は緑)。
+   D1400 は報告する: 下書き R070 (e1071 の bclust、作者へのメール、e1071 に BugReports なし)。原因は classInt でも R でもなく
+   e1071 の bclust (experiments/clusteredge-log.md 6 節、probe 12・13)。送る前に ChatGPT で既知・修正済みかを確かめる
+   (記憶 feedback-r-report-chatgpt-precheck)。途中の probe 2 本が trace()・readRDS を使いクリーンルームの検査に反したので
+   削除した (証拠に使っていない)。
 
 ## 1.41.0 を公開した (2026-12-10、セッション 67)
 

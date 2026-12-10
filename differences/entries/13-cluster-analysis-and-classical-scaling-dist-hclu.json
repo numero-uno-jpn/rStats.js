@@ -1153,8 +1153,8 @@
       },
       "version": "1.38.0",
       "text": {
-        "en": "- **classInt's bclust near 1e300 and 1e-300** (`classIntervals`, 1.38.0): near 1e300 its hclust stops twice on\n  infinite distances and R's memory is left corrupted: a later `gc()` aborts R (x86_64 R 4.6.2, classInt 0.4.11, e1071\n  1.7.17; e1071's `bclust` alone does not). Near 1e-300 the distances underflow and it fails (\"bclust failed after\n  jittering\"). rStats.js returns the breaks.",
-        "ja": "- **1e300 や 1e-300 付近での classInt の bclust** (`classIntervals`、1.38.0): 1e300 付近では hclust が無限大の距離で 2 回止まり、\n  R のメモリが壊れたまま残ります。後の `gc()` で R が abort します (x86_64 の R 4.6.2、classInt 0.4.11、e1071 1.7.17。e1071 の\n  `bclust` だけでは起きません)。1e-300 付近では距離が 0 になり、\"bclust failed after jittering\" で失敗します。rStats.js は区切りを\n  返します。"
+        "en": "- **classInt's bclust near 1e300 and 1e-300** (`classIntervals`, 1.38.0): near 1e300 its hclust stops twice on\n  infinite distances and R's memory is left corrupted: a later `gc()` aborts R (x86_64 R 4.6.2, classInt 0.4.11, e1071\n  1.7.17). e1071's `bclust` alone does the same on the jittered values classInt passes it (111 values; report R070). Near 1e-300 the distances underflow and it fails (\"bclust failed after\n  jittering\"). rStats.js returns the breaks.",
+        "ja": "- **1e300 や 1e-300 付近での classInt の bclust** (`classIntervals`、1.38.0): 1e300 付近では hclust が無限大の距離で 2 回止まり、\n  R のメモリが壊れたまま残ります。後の `gc()` で R が abort します (x86_64 の R 4.6.2、classInt 0.4.11、e1071 1.7.17。classInt が渡す jitter した\n  111 個の値では、e1071 の `bclust` 単独でも起きます。報告 R070)。1e-300 付近では距離が 0 になり、\"bclust failed after jittering\" で失敗します。rStats.js は区切りを\n  返します。"
       },
       "functions": [
         "classIntervals"
@@ -1172,10 +1172,13 @@
         "verdict": "confirmed",
         "basis": "R aborts: a gc() after the call segfaults (experiments/clusteredge-probe1.R, clusteredge-probe2.R)"
       },
-      "reports": [],
+      "reports": [
+        "R070"
+      ],
       "evidence": [
         "experiments/clusteredge-log.md",
-        "experiments/clusteredge-probe2.R"
+        "experiments/clusteredge-probe2.R",
+        "experiments/clusteredge-probe13.R"
       ],
       "followUp": [],
       "review": {

@@ -1,0 +1,61 @@
+=== scale 1e300
+seed 1
+  error: NA/NaN/Inf in foreign function call (arg 10)
+seed 2
+
+ *** caught segfault ***
+address 0x80000000f, cause 'memory not mapped'
+=== scale 1
+seed 1
+  returned
+seed 2
+  returned
+seed 3
+  returned
+seed 4
+  returned
+seed 5
+  returned
+seed 6
+  returned
+seed 7
+  returned
+seed 8
+  returned
+seed 9
+  returned
+seed 10
+  returned
+seed 11
+  returned
+seed 12
+  returned
+seed 13
+  returned
+seed 14
+  returned
+seed 15
+  returned
+seed 16
+  returned
+seed 17
+  returned
+seed 18
+  returned
+seed 19
+  returned
+seed 20
+  returned
+=== hclust step
+hclust average: finite distances FALSE
+  error: NA/NaN/Inf in foreign function call (arg 10)
+  gc ok
+hclust complete: finite distances FALSE
+  error: NA/NaN/Inf in foreign function call (arg 10)
+  gc ok
+hclust single: finite distances FALSE
+  error: NA/NaN/Inf in foreign function call (arg 10)
+  gc ok
+hclust ward.D2: finite distances FALSE
+  error: NA/NaN/Inf in foreign function call (arg 10)
+  gc ok
