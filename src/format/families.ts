@@ -5,6 +5,7 @@
 // code).
 import type { Block, Text } from "./ir.js";
 import { columnsBlock, matrixBlock, objectTable } from "./generic.js";
+import { formatNumber, P_FLOOR } from "./number.js";
 import { type Ctx, type Obj, columnTable, isMatrix, isNumArray, isObj, isPName, isStrArray, namedMatrix } from "./shape.js";
 import { rowsCovariance } from "../models/emmeans.js";
 
@@ -44,7 +45,8 @@ const htest: Family = {
     if (num0(x.statistic)) parts.push(`${(x.statisticName as string | undefined) ?? "statistic"} = ${num(x.statistic)}`);
     if (num0(x.parameter)) parts.push(`${(x.parameterName as string | undefined) ?? "parameter"} = ${num(x.parameter)}`);
     else if (isNumArray(x.parameter)) parts.push(`${(x.parameterName as string | undefined) ?? "parameter"} = ${Array.from(x.parameter, num).join(", ")}`);
-    parts.push({ join: [{ label: "pValue" }, " = ", pval(x.pValue as number)], sep: "" });
+    // below the floor the value is "< 0.0001": "p-value < 0.0001", not "p-value = < 0.0001" (as R's "p-value < 2.2e-16")
+    parts.push({ join: [{ label: "pValue" }, (x.pValue as number) < P_FLOOR ? " " : " = ", pval(x.pValue as number)], sep: "" });
     head.push(line({ join: parts, sep: ", " }));
     if (typeof x.alternative === "string") {
       const alt = x.alternative;
@@ -53,7 +55,11 @@ const htest: Family = {
     }
     if (isNumArray(x.confInt) && x.confInt.length === 2) {
       const level = num0(x.confLevel) ? num(100 * x.confLevel) : "95";
-      head.push({ type: "fields", title: msg("confInt", { level }), rows: [{ label: "", value: Array.from(x.confInt, num).join("  ") }] });
+      // two different limits that round to the same text (a tiny interval: "1  1") get digits until they differ
+      const [lo, hi] = Array.from(x.confInt);
+      let ends = [num(lo!), num(hi!)];
+      for (let d = ctx.o.digits + 1; ends[0] === ends[1] && lo !== hi && Number.isFinite(lo) && Number.isFinite(hi) && d <= 15; d++) ends = [formatNumber(lo!, d), formatNumber(hi!, d)];
+      head.push({ type: "fields", title: msg("confInt", { level }), rows: [{ label: "", value: ends.join("  ") }] });
     }
     const est = x.estimate;
     if (num0(est) || isNumArray(est)) {
@@ -94,7 +100,21 @@ const MODEL_FIELDS = new Set(["dfResidual", "sigma", "rSquared", "adjRSquared", 
 
 function coefficientTable(x: Obj, names: readonly string[], ctx: Ctx, title: Text = msg("coefficients")): Block | undefined {
   if (isObj(x.coefTable)) {
-    const ct = x.coefTable;
+    let ct = x.coefTable;
+    // aliased coefficients (NaN) have no row in the table (as R's coef(summary(fit))): their rows put back empty, as R
+    // prints them, so that the other rows keep their standard errors and tests (they were left out with the columns)
+    if (isNumArray(x.coefficients) && x.coefficients.length === names.length) {
+      const b = Array.from(x.coefficients);
+      const kept = b.flatMap((v, i) => (Number.isNaN(v) ? [] : [i]));
+      if (kept.length < names.length && Object.values(ct).some((v) => isNumArray(v) && v.length === kept.length)) {
+        ct = Object.fromEntries(Object.entries(ct).map(([k, v]) => {
+          if (!isNumArray(v) || v.length !== kept.length) return [k, v];
+          const full = new Array<number>(names.length).fill(NaN);
+          kept.forEach((i, j) => (full[i] = v[j]!));
+          return [k, full];
+        }));
+      }
+    }
     const cols = Object.keys(ct).filter((k) => isNumArray(ct[k]) && (ct[k] as ArrayLike<number>).length === names.length);
     if (cols.length > 0) return { ...columnsBlock(ct, cols, names.length, [...names], ctx), title };
   }

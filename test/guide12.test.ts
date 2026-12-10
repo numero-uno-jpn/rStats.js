@@ -1,10 +1,10 @@
 // The examples of the analysis guide's twelfth chapter (docs/guide/12-printing-results.md and its Japanese version):
-// every output shown is what format prints, and the two chapters show the same code. The data are R's sleep, women and
+// every output shown is what rStats.js gives (format, a fit's properties, the chapter's small HTML renderer), and the two chapters show the same code. The data are R's sleep, women and
 // PlantGrowth.
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { lm, tTest, TukeyHSD } from "../src/index.js";
-import { format, localeJa, toBlocks, type FormatLocale } from "../src/entries/format.js";
+import { format, localeJa, resolveText, toBlocks, type FormatLocale, type Text } from "../src/entries/format.js";
 import { localeDe } from "../src/entries/locales.js";
 
 const extra1 = [0.7, -1.6, -0.2, -1.2, -0.1, 3.4, 3.7, 0.8, 0.0, 2.0];
@@ -14,8 +14,22 @@ const weight = [4.17, 5.58, 5.18, 6.11, 4.5, 4.61, 5.17, 4.53, 5.33, 5.14, 4.81,
 const group = [...Array<string>(10).fill("ctrl"), ...Array<string>(10).fill("trt1"), ...Array<string>(10).fill("trt2")];
 
 const t = tTest(extra1, extra2);
+const fit = lm("weight ~ height", women);
+/** The chapter's small renderer to HTML (section 10), as written there */
+function html(): string {
+  const ja = localeJa();
+  const esc = (s: string): string => s.replace(/&/g, "&amp;").replace(/</g, "&lt;");
+  const word = (text: Text): string => esc(resolveText(text, ja));
+  const out = toBlocks(t).flatMap((b) =>
+    b.type === "title" ? [`<h3>${word(b.text)}</h3>`]
+    : b.type === "line" ? [`<p>${word(b.text)}</p>`]
+    : b.type === "fields" ? [`${b.title ? `<h4>${word(b.title)}</h4>` : ""}<dl>${b.rows.map((r) => `<dt>${word(r.label)}</dt><dd>${word(r.value)}</dd>`).join("")}</dl>`]
+    : []);
+  return out.join("\n");
+}
 const de: FormatLocale = { tag: "de", labels: { pValue: "p-Wert" }, messages: { estimates: "Schätzwerte:" }, terms: { "Welch Two Sample t-test": "Welch-t-Test" } };
 const outputs = [
+  JSON.stringify({ pValue: fit.coefTable.pValue, rSquared: fit.rSquared }),
   format(t),
   format(t, { locale: localeJa() }),
   format(t, { locale: localeDe() }),
@@ -24,6 +38,7 @@ const outputs = [
   format(t, { locale: localeJa(), as: "markdown" }),
   format(t, { locale: de }),
   JSON.stringify(toBlocks(t).slice(0, 2)),
+  html(),
   format(t, { locale: localeJa(), explain: true }),
 ];
 

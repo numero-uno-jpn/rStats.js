@@ -127,7 +127,7 @@ examples <- list(
        value = function() { suppressWarnings(RNGkind(sample.kind = "Rounding")); set.seed(1); s <- sample.int(10, 5); RNGkind(sample.kind = "default"); s }),
   list(id = "rng-streams", title = "Independent streams for parallel work (nextRNGStream, nextRNGSubStream)",
        value = function() { RNGkind("L'Ecuyer-CMRG"); set.seed(123); s <- parallel::nextRNGStream(.Random.seed); t <- parallel::nextRNGSubStream(s); assign(".Random.seed", t, envir = globalenv()); u <- runif(2); RNGkind("default"); c(s[-1], t[-1], u) }),
-  list(id = "format-print", title = "Readable output of a test: format and print (in Japanese with localeJa), toBlocks",
+  list(id = "format-print", title = "Readable output of a test: format and print (in Japanese with localeJa, English with localeEn), toBlocks and resolveText",
        value = function() { t <- t.test(c(5.1, 4.9, 6.2, 5.8, 6.0, 5.5, 5.3, 6.1), c(4.1, 4.5, 5.0, 4.8, 5.2, 4.4, 4.9, 5.6)); c(unname(t$statistic), t$p.value) }),
   list(id = "format-locales", title = "Readable output in six more languages (rStats.js/locales, 1.40.0): Chinese (Simplified), Korean, Spanish, German, French and Portuguese (Brazil)",
        value = function() { t <- t.test(c(5.1, 4.9, 6.2, 5.8, 6.0, 5.5, 5.3, 6.1), c(4.1, 4.5, 5.0, 4.8, 5.2, 4.4, 4.9, 5.6)); rep(unname(t$statistic), 6) }),

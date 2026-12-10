@@ -46,8 +46,10 @@ each function in detail: [the API reference](https://numero-uno-jpn.github.io/rS
 | R | rStats.js | Description |
 | --- | --- | --- |
 | (not in R) | `format` | A result as readable text: a test as R prints it, a fitted model with its coefficient table, any other object field by field. |
+| (not in R) | `localeEn` | The English words of `format` and `print`: for a renderer of one's own with `toBlocks` and `resolveText`, or as the start of a locale of one's own. |
 | (not in R) | `localeJa` | The Japanese words of `format` and `print`: pass `{ locale: localeJa() }`. |
 | (not in R) | `print` | Writes `format`'s text to the console, then the hints for the programmer in English, which are not part of the text. |
+| (not in R) | `resolveText` | A text of `toBlocks`' blocks in the words of a locale, as `format` writes it: a label, a term, a message with its parameters, a join or an explanation looked up in the locale, and a word the locale lacks taken from English. |
 | (not in R) | `toBlocks` | The language-neutral blocks of a result, for a renderer of your own. |
 
 ## Reading data files (`rStats.js/io`)

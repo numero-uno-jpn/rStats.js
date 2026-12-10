@@ -1,6 +1,61 @@
 # 引継ぎ: rStats.js (外部レビュー対応 2026-10-30〜11-04、1.0.0 への準備 11-04〜)
 
-## 1.41.0 を公開した (2026-12-10、セッション 67): 次のセッションはここから
+## 極端な尺度で黙る 102 関数の調査と 2 件の修正 (2026-12-10、セッション 68): 次のセッションはここから
+
+**1.41.1 の公開の準備 (2026-12-10、ユーザーの指示「1.41.1 として公開の準備を」)**: 版 1.41.1 (package・lock・demo の VERSION、
+PREVIOUS は v1.41.0)、README (英日) の状態と CDN、api-reference・plotting (英日) の CDN、CHANGELOG の見出し 1.41.1 - 2026-12-10
+(「Changed results」に coxme・tobit)、大きさの表 (npm run build → size-tables)。ROADMAP の状態は 1.37.1 から更新していない
+(1.38.0〜1.41.0 と同じく触れていない)。検査: api-ja-extract (stale 0)・differences check (ok)・fuzz-coverage (未照合の関数 0)。
+Mac の全体: Node 24 は台帳 (comparisons.json) と選択肢の検査の生成物 (option-keys.mjs --write) が新しい localeEn・resolveText で
+落ちた → 直して通過。Node 22 はそれに加えて既知の precleanroomBits 4 件だけ。Linux (x86_64、Node 22・24) は関係する 10 ファイル。
+**push・タグ・npm はユーザーの了承の後** (main は作業ブランチのツリーを commit-tree、CI 緑 → タグ v1.41.1 → release.yml → npm の承認)。
+
+**状態**: 公開済みの最新は 1.41.0 のまま。作業ブランチ `dev/scale-silent` (main 441be26d から、**手元だけ・未 push**)。
+コミット 4ee20c7a (調査) の後に、2 件の修正・試験・文書を積んだ (このセッションの最後のコミット)。CHANGELOG は Unreleased。
+公開するかどうか、版 (1.41.1 の案) はユーザーが決める。公開の前に Linux の試験 (記憶 feedback-rstats-linux-before-release)。
+
+**調査** (下のセッション 66 の「残っていること」の 1 番、記録 `experiments/scalesilent-log.md`)
+- `experiments/edgeall-scale-silent.txt` の 102 関数を、R なしの仕分け → 監査の幅を抑えた再実行 → probe → R で確かめる、の順で
+  すべて分類した (`experiments/scalesilent-classes.txt`、diff で漏れなしを確認): F 30 (監査の誤検出)・Fw 18 (警告つき。
+  ポアソンの非収束など)・O 50 (データが 1e±300 付近のときだけ 2 乗が溢れる)・W 4 (本物)。
+- 監査に `FUZZ_METAMORPHIC_LIMIT` を足した (test/helpers/metamorphic.ts。500・250 で流し直すと O と本物が分かれる。先頭の
+  コメントに読み方と既知の誤検出の型)。
+- R で確かめたこと (experiments/scalesilent-probe1〜5): R の coxme は時刻をまったくまとめない (4 ulp の差も別の時刻)、
+  coxph・survfit はまとめる (timefix)。R の glm (poisson) は y·2^-100 で −24.30 を `converged` と返す (rStats.js は警告)。
+  R の tobit は 2^±31 から要約を出さない。alias の 1e-12 の切り捨ては R も同じ。
+
+**直したもの** (ユーザーの指示「W の 2 件を推奨どおり直して」)
+1. coxme (と predict・anova・emmeans): 時刻を `mergeTiedTimes` でまとめるのをやめた (R の coxme と同じく完全一致)。時刻が
+   約 1e-7 未満だと警告なしに当てはめが変わっていた。src/models/coxme.ts、TSDoc と日本語版 API の訳も。
+2. summary.tobit: y の最大が 2^±30 の外のときの内部の尺度変換で、Log(scale) の行の z と p を計算し直す (src/models/tobit.ts の
+   unscale、survreg.ts と同じ形)。
+- 試験 `test/scalesilent.test.ts` (3 件、古いコードでは 3 件とも落ちる)。coxme・tobit を使う 19 ファイル 333 件は通過。
+  Mac の全体 (Node 24): 11984 通過・1 失敗 (基準 11981 + 3)。失敗は rExperimentCheck (probe4 の R が `unclass` を使った) で、
+  直して rExperimentCheck・differences・scalesilent の試験は通過。`tsc` 通る。Linux は未実施。
+- 文書: CHANGELOG (Unreleased)、差異 D1012 (glm の 2^-100) と D0764 (R の tobit の 2^±31) に 1 文ずつ、手引き 4 章 (英日) に
+  時刻の同点の扱いの段落、記憶 rstats-metamorphic-audit。
+
+**残っていること (候補)**
+0. (済) デモの [実行] のモーダル: 内容が縦に長いとき、右端のスクロールバーをつかむとモーダルが閉じた (ユーザーの報告)。
+   背景クリックの判定を mousedown の target ではなく dialog の矩形の外かどうかに (demo/runModal.js)。test/browser/demo.mjs の
+   testCodeBlocks に「スクロールバーの押下で閉じない・枠の外で閉じる」の確認。
+   続けて (ユーザーの指摘): 数や配列だけを返す実行 (分布のカード、t 分布など) では「読みやすい表示」のタブ自体を出さない
+   (中身が「表示できる結果がありません」の案内だった)。実行中も結果が出るまで隠す。デモの試験 1595/1595。
+1. このブランチの公開: **ユーザーの決定 (2026-12-10): 慌てて公開せず、他の細かな修正もこのブランチに載せてから 1.41.1 に。**
+2. O の 50 関数: 直すなら 2 の冪で割って戻すか、はっきりしたエラーに。今の方針 (実用で効くものだけ) なら記録のまま。
+3. 監査の誤検出の型を監査自身に教える (分散の単位 s^2、std.dev・cov などの選択肢、警告を残す)。
+4. (済) format の数値表示の端 C (ユーザーの指示「全部推奨どおり」): aliased な係数で係数表の列が消える、「p-value = < 0.0001」、
+   不正な digits で空の出力、locale の文字列、信頼区間の両端が同じ表示、999999.7 の書き方の 6 件を src/format で直した
+   (test/format.test.ts に 5 件、古いコードで全部落ちる。format を使う 22 ファイル 2082 件通過)。NaN・Inf・−0・5e-324・表の欠損は
+   問題なかった。
+5. (済) 手引き 12 章「結果の表示」を R から来た人向けに書き直した (ユーザーの指示): 先に読む囲み、format・print・toBlocks の
+   比較、R との対応表、R と全く同じにしなかった理由 (統一・多言語・クリーンルーム・手軽さ)、選択肢、toBlocks の型と HTML の
+   描画の例、R の print との違いの表、よくある質問。英日、guide12 の試験に 2 つの出力。README (英日) と TSDoc からリンク。
+   続けて (ユーザーの決定「公開して 1.41.1 に」): `localeEn()` と `resolveText(text, locale)` を /format に公開し、12 章の描画の例を
+   resolveText で書き直した (対応表・日本語版 API の訳・README も)。
+6. セッション 66 の残りの 3〜4 (A の残り、Node 22 の precleanroomBits、D1400 の報告)。
+
+## 1.41.0 を公開した (2026-12-10、セッション 67)
 
 **状態**: 公開済みの最新は **1.41.0** (main ab656ee0、タグ v1.41.0、npm latest 1.41.0、公開後の確認済み)。作業ブランチ
 `dev/fit-state` (手元、= `archive/fit-state-1.41` を push 済み)。Issue は立てていない。下のセッション 66 の「残っていること」は

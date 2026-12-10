@@ -2,6 +2,7 @@
 // Behaviour: oracle/tobit-betareg-loglin-behaviour.md (clean room: from AER's documentation and the output of R; no
 // source of R or of a package was read). Written for rStats.js.
 import { pchisq } from "../distributions/chisq.js";
+import { pnorm } from "../distributions/normal.js";
 import { parseFormula } from "./formula.js";
 import { design, type DesignContrast } from "./modelMatrix.js";
 import type { DataFrame } from "./modelFrame.js";
@@ -258,19 +259,24 @@ function solveSymmetric(V: number[][], b: number[]): number[] {
 }
 
 // The fit of y / s taken back to y: coefficients, scales and standard errors times s, log scale plus log s, the
-// log-likelihoods minus log s per exact observation (weighted), z and p unchanged.
+// log-likelihoods minus log s per exact observation (weighted). The coefficients' z and p are unchanged; Log(scale)'s
+// are not (its value gains log s, its standard error does not), so they are taken again from value / se (as
+// survreg's own scaling, survreg.ts). They were copied until the edge audit of 2026-12-10: a response beyond 2^30
+// reported Log(scale)'s z of the fit of y / s (experiments/scalesilent-log.md).
 function unscale(f: SurvregResult, s: number, lo: number[], hi: number[]): SurvregResult {
   const p = f.coefficients.length, ls = Math.log(s);
   let exact = 0;
   f.rows.forEach((r, i) => { if (lo[r] === hi[r]) exact += f.weights[i]!; });
   const isCoef = (j: number) => j < p;
   const value = f.value.map((v, j) => (isCoef(j) ? v * s : v + ls)), se = f.se.map((v, j) => (isCoef(j) ? v * s : v));
+  const z = f.z.map((v, j) => (isCoef(j) || Number.isNaN(v) ? v : value[j]! / se[j]!));
+  const pv = f.p.map((v, j) => (isCoef(j) || Number.isNaN(z[j]!) ? v : 2 * pnorm(-Math.abs(z[j]!))));
   const icoef = f.icoef.map((v, j) => (j === 0 ? v * s : v + ls));
   return {
     ...f, coefficients: f.coefficients.map((v) => v * s), scale: f.scale.map((v) => v * s),
     var: f.var.map((row, a) => row.map((v, b) => v * (isCoef(a) ? s : 1) * (isCoef(b) ? s : 1))),
     loglik: [f.loglik[0] - exact * ls, f.loglik[1] - exact * ls], icoef, value, se,
-    table: { value, se, z: f.z.slice(), p: f.p.slice() }, linearPredictors: f.linearPredictors.map((v) => v * s),
+    z, p: pv, table: { value, se, z: z.slice(), p: pv.slice() }, linearPredictors: f.linearPredictors.map((v) => v * s),
     score: f.score.map((v, j) => (isCoef(j) ? v / s : v)), y: f.y.map((v) => v * s),
     lower: f.lower.map((v) => v * s), upper: f.upper.map((v) => v * s),
   };

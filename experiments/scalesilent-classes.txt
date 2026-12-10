@@ -1,0 +1,107 @@
+# The 102 functions of experiments/edgeall-scale-silent.txt classified (session 68, 2026-12-10; experiments/scalesilent-log.md).
+# F: false alarm of the audit (an option or object part in the units of the data left unscaled, an absolute
+#    tolerance by design, R the same). Fw: not silent: a warning (non-convergence, separation) the audit drops.
+# O: only with the data's ends near 2^±1000 (fine at 2^±250): a sum of squares or a higher power leaves the range.
+# W: a real error of rStats.js.
+causal-fns bal.tab F cobalt's absolute SD threshold sqrt(eps) (balance.ts:223, as R)
+descriptive-qcc ewma F std.dev unscaled
+descriptive-qcc mqcc F cov unscaled
+emmeans-krprep vcovAdj O base data near 1e294 at the narrower limits
+emmeans-new summary.emmGrid Fw probit fit separated / poisson non-convergence, warned
+emmeans-new confint.emmGrid Fw poisson non-convergence, warned
+emmeans-new test.emmGrid Fw poisson non-convergence, warned
+emmeans-new emmeans.new Fw poisson non-convergence, warned
+emmeans-new emtrends.new Fw poisson non-convergence, warned
+emmeans-new ref_grid.new Fw poisson non-convergence, warned
+emmeans-new joint_tests.new Fw poisson non-convergence, warned; the lm case's (confounded) rows depend on scale in R too
+emmeans-new regrid.new O
+emmeans-new plot.emmGrid Fw poisson non-convergence, warned
+mixed-coxme coxme W (fixed) times below about 1e-7 merged as ties (mergeTiedTimes, absolute sqrt(eps)); R's coxme does not
+mixed-coxme predict.coxme W (fixed) as coxme
+mixed-coxme anova.coxme W (fixed) as coxme
+mixed-new confint.lmer O
+mixed-new simulate.lmer O
+mixed-post summary.glmerMod O
+mixed-post anova.glmerMod O
+mixed-post contest.lmerModLmerTest O
+multivariate-basic princomp O
+multivariate-basic predict.princomp O
+multivariate-basic summary.princomp O
+multivariate-basic cancor O
+multivariate-clusteredge naiveBayes O the answer itself overflows (s^1 of 1.9e300)
+multivariate-cmdscale cmdscale O
+multivariate-mds sammon O stress at rounding level
+multivariate-mds isoMDS O
+numerics-deriv hessian F a fixed function at a scaled point; steps absolute or relative by design
+numerics-deriv jacobian F eps 1e-10 absolute
+numerics-interp spline F xmin unscaled
+numerics-nlm nlm F gradtol, steptol, typsize, fscale absolute
+regression-aovtools alias F values below 1e-12 set to 0, as R's
+regression-aovtools se.contrast O
+regression-gee summary.geeglm Fw poisson non-convergence, warned
+regression-gee vcov.geeglm Fw poisson non-convergence, warned
+regression-gee predict.geeglm Fw poisson non-convergence, warned
+regression-glmnet cv.glmnet O
+regression-glmnet predict.glmnet O
+regression-glmnet glmnet O
+regression-nls SSlogis F the model at fixed parameters p with x scaled (a saturated value)
+regression-nls SSasymp F as SSlogis
+regression-nls SSasympOff F as SSlogis
+regression-nls SSasympOrig F as SSlogis
+regression-nls SSgompertz F as SSlogis
+regression-nls SSweibull F as SSlogis
+regression-ordinal scale_test O
+regression-ordinal confint.polr O
+regression-ordinal summary.polr O
+regression-ordinal vcov.polr O
+regression-robust rlm F init absolute
+regression-robust summary.rlm O
+regression-robust vcov.rlm O
+regression-tobit tobit O
+regression-tobit summary.tobit W (fixed) Log(scale)'s z and p not recomputed after the internal rescaling (largest |y| beyond 2^30)
+smoothing-models loess O
+smoothing-models predict.loess O
+smoothing-models anova.loess O
+smoothing-ppr ppr O
+smoothing-ppr predict.ppr O
+smoothing-splines interpSpline O
+smoothing-splines polySpline O the answer itself overflows (s^-3)
+smoothing-splines predict.spline O the answer itself overflows
+smoothing-splines backSpline F knots scaled, the values and derivatives not: an inconsistent spline
+tests-Banova Anova O
+tests-Bes eta_squared O
+tests-Bes omega_squared O
+tests-Bes epsilon_squared O
+tests-Binf lm.influence O
+tests-Binf influence.measures O
+tests-Binf glm.influence Fw poisson non-convergence, warned
+tests-Binf glm.dfbeta Fw poisson non-convergence, warned
+tests-Binf glm.dfbetas O
+tests-Binf glm.influence.measures Fw poisson non-convergence, warned
+tests-Bsel extractAIC O
+tests-Bsel drop1 Fw poisson non-convergence, warned
+tests-Bsel add1 Fw poisson non-convergence, warned
+tests-Bsel step Fw poisson non-convergence, warned
+tests-Bsel stepAIC O
+tests-Bsw coeftest Fw poisson non-convergence, warned
+tests-Btt t_TOST F equivalence bounds absolute
+tests-Cmvpost predict.rma.mv F vi scaled as s (not s^2), newmods unscaled
+tests-Cmvpost confint.rma.mv F as predict.rma.mv
+tests-metamv rma.mv O the slope itself overflows; its z Inf/Inf
+tests-toster wilcox_TOST F equivalence bounds absolute
+timeseries-arima arima O
+timeseries-arima predict.Arima F sigma2 given (absolute)
+timeseries-arima arima0 O
+timeseries-arima tsdiag O
+timeseries-decomp findfrequency O
+timeseries-expsmooth ets F lambda 0.5 (Box-Cox's -1/lambda not scale covariant)
+timeseries-fcarima auto.arima F lambda given
+timeseries-fcarima Arima F lambda "auto"
+timeseries-fcarima forecast.Arima F the "seasonal" fit has lambda 0.5
+timeseries-fcstl stlm F lambda 0.5
+timeseries-fcstl forecast.stlm O
+timeseries-fcutil BoxCox F lambda given
+timeseries-filter convolve O the answer itself overflows
+timeseries-kalman KalmanLike F mod's h, V, P, a unscaled
+timeseries-kalman KalmanRun F as KalmanLike (and O at +600)
+timeseries-kalman KalmanSmooth F as KalmanLike

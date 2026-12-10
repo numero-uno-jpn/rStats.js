@@ -402,8 +402,21 @@ async function testCodeBlocks(page, { libs = true } = {}) {
     const js = await page.inputValue(tid("run-code"));
     check("code libraries 404: JS shown as it is", !/\n {2}\S/.test(js), js.slice(0, 80));
   }
-  await page.keyboard.press("Escape");
-  await page.waitForFunction(() => !document.querySelector('[data-testid="run-modal"]').open);
+  // the long R code scrolls the dialog itself, so a press on its scrollbar has the dialog as its target, as a press on
+  // the backdrop (it closed the dialog): one inside the dialog's rectangle keeps it open, one outside closes it. The
+  // presses are dispatched on the dialog: headless Chromium on macOS draws overlay scrollbars, of no width to aim at
+  const press = (inside) => page.evaluate((inside) => {
+    const d = document.querySelector('[data-testid="run-modal"]');
+    const r = d.getBoundingClientRect();
+    const x = inside ? r.right - 3 : Math.max(1, r.left / 2), y = inside ? (r.top + r.bottom) / 2 : Math.max(1, r.top / 2);
+    d.dispatchEvent(new MouseEvent("mousedown", { bubbles: true, clientX: x, clientY: y }));
+    return { open: d.open, scrolls: d.scrollHeight > d.clientHeight };
+  }, inside);
+  const inside = await press(true);
+  check("run modal: long content scrolls the dialog itself", inside.scrolls);
+  check("run modal: a press on the dialog inside its box (its scrollbar) keeps it open", inside.open);
+  const outside = await press(false);
+  check("run modal: a press outside its box (the backdrop) closes it", !outside.open);
 }
 
 /** The [Run] button of the JavaScript code blocks: the modal, the result views, errors, Stop, Esc, focus */
@@ -476,7 +489,7 @@ async function testRunModal(page) {
 
   // numbers and matrices as tables, special values and typed arrays in the JSON tree
   await runCode("[[1, 2, 3], [4, 5, 6]];");
-  check("run: an array has no readable text (a notice instead)", (await page.$$(tid("run-readable-none"))).length === 1);
+  check("run: an array has no Readable tab (nothing to read)", await page.$eval(tid("modal-tab-readable"), (b) => b.hidden));
   check("run: a matrix as a table", (await page.$$(`${tid("run-summary")} table.matrix tbody tr`)).length === 2);
   await runCode("new Float64Array([1, NaN, Infinity, -0]);");
   const vec = await page.textContent(tid("run-summary"));
@@ -520,6 +533,14 @@ async function testRunModal(page) {
   await page.keyboard.press("Escape");
   await page.waitForFunction(() => !document.querySelector('[data-testid="run-modal"]').open);
   check("run: Esc closes and focus returns to the button", (await page.evaluate(() => document.activeElement?.dataset.testid)) === "dist-code-js-run");
+
+  // a distribution's card returns numbers only: no Readable tab (it opened on a notice that there was nothing to read)
+  await page.locator('[data-testid="panel-distributions"] [data-testid="example-card"][data-id="t-dist"] [data-testid="example-open"]').click();
+  await done();
+  check("run: a card that returns numbers only has no Readable tab", await page.$eval(tid("modal-tab-readable"), (b) => b.hidden));
+  check("run: ... and stays on Usage", (await page.getAttribute(tid("modal-tab-use"), "aria-selected")) === "true");
+  await page.keyboard.press("Escape");
+  await page.waitForFunction(() => !document.querySelector('[data-testid="run-modal"]').open);
 
   // an example card: its code runs too; 360 px; Japanese text
   await page.click(tid("tab-tests"));

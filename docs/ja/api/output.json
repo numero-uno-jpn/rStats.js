@@ -45,9 +45,9 @@
     "ja": "`\"text\"` (既定。コンソールや `<pre>` 向け) または `\"markdown\"`。"
   },
   "FormatOptions.digits#summary": {
-    "hash": "887201df1c27",
-    "en": "Significant digits of numbers. Default `4`.",
-    "ja": "数の有効桁数。既定は `4`。"
+    "hash": "fadfad5338ed",
+    "en": "Significant digits of numbers: a whole number from 1 to 22 (as R's print). Default `4`.",
+    "ja": "数の有効桁数。1 から 22 までの整数 (R の print と同じ)。既定は `4`。"
   },
   "FormatOptions.explain#summary": {
     "hash": "6945972f0b98",
@@ -75,9 +75,9 @@
     "ja": "⟦code1⟧"
   },
   "format#summary": {
-    "hash": "ff22a954a570",
-    "en": "A result as readable text: a test as R prints it, a fitted model with its coefficient table, any other object field\nby field.\nNot an R function. It gives what print gives in R, as easily, without the exact layout.",
-    "ja": "結果を読みやすい文字にします。検定は R の表示のように、当てはめたモデルは係数の表で、ほかのオブジェクトは項目ごとに出します。\nR の関数ではありません。R の print が出すものを、同じように手軽に出します (並べ方は R と同じではありません)。"
+    "hash": "d609b4392b43",
+    "en": "A result as readable text: a test as R prints it, a fitted model with its coefficient table, any other object field\nby field.\nNot an R function. It gives what print gives in R, as easily, without the exact layout.\nHow to use it and how its text differs from R's print: the analysis guide's chapter 12 (docs/guide/12-printing-results.md).",
+    "ja": "結果を読みやすい文字にします。検定は R の表示のように、当てはめたモデルは係数の表で、ほかのオブジェクトは項目ごとに出します。\nR の関数ではありません。R の print が出すものを、同じように手軽に出します (並べ方は R と同じではありません)。\n使い方と、表示の文字が R の print と違う点: 分析の手引きの 12 章 (docs/ja/guide/12-printing-results.md)。"
   },
   "localeDe#@example": {
     "hash": "f2167be5edf2",
@@ -88,6 +88,16 @@
     "hash": "f2c861b94ed6",
     "en": "The German words of {@link format} and {@link print}: pass `{ locale: localeDe() }`. Machine-translated and\nchecked against jamovi's translation; a word it lacks is taken from English.\nNot an R function.",
     "ja": "{@link format} と {@link print} のドイツ語の語です。`{ locale: localeDe() }` と渡します。機械翻訳し、jamovi の訳と照合しました。辞書にない語は英語になります。\nR の関数ではありません。"
+  },
+  "localeEn#@example": {
+    "hash": "f2167be5edf2",
+    "en": "⟦code1⟧",
+    "ja": "⟦code1⟧"
+  },
+  "localeEn#summary": {
+    "hash": "1b41980f7208",
+    "en": "The English words of {@link format} and {@link print} (their default): for a renderer of one's own with\n{@link toBlocks} and {@link resolveText}, or as the start of a locale of one's own.\nNot an R function.",
+    "ja": "{@link format} と {@link print} の英語の語です (既定)。{@link toBlocks} と {@link resolveText} で独自の描画を書くとき、または独自の言語の出発点に使います。\nR の関数ではありません。"
   },
   "localeEs#@example": {
     "hash": "f2167be5edf2",
@@ -150,13 +160,43 @@
     "ja": "{@link format} と {@link print} の中国語 (簡体字) の語です。`{ locale: localeZh() }` と渡します。機械翻訳し、jamovi の訳と照合しました。辞書にない語は英語になります。\nR の関数ではありません。"
   },
   "print#summary": {
-    "hash": "ba9275712ef4",
-    "en": "Writes {@link format}'s text to the console, then the hints for the programmer in English (the properties not\nshown and how to show them), which are not part of the text.\nNot an R function. It is the counterpart of print in R.",
-    "ja": "{@link format} の文字をコンソールに書き、その後に、プログラムを書く人への案内 (表示していない項目とその出し方) を英語で書きます。案内は文字には含まれません。\nR の関数ではありません。R の print にあたります。"
+    "hash": "2986739c0829",
+    "en": "Writes {@link format}'s text to the console, then the hints for the programmer in English (the properties not\nshown and how to show them), which are not part of the text.\nNot an R function. It is the counterpart of print in R.\nHow to use it and how its text differs from R's print: the analysis guide's chapter 12 (docs/guide/12-printing-results.md).",
+    "ja": "{@link format} の文字をコンソールに書き、その後に、プログラムを書く人への案内 (表示していない項目とその出し方) を英語で書きます。案内は文字には含まれません。\nR の関数ではありません。R の print にあたります。\n使い方と、表示の文字が R の print と違う点: 分析の手引きの 12 章 (docs/ja/guide/12-printing-results.md)。"
+  },
+  "resolveText#@example": {
+    "hash": "f2167be5edf2",
+    "en": "⟦code1⟧",
+    "ja": "⟦code1⟧"
+  },
+  "resolveText#@param locale": {
+    "hash": "7aa2a1ca1db5",
+    "en": "The words: `localeJa()`, a locale of `/locales` or one's own. Default English ({@link localeEn}).",
+    "ja": "言葉: `localeJa()`、`/locales` の言語、または独自のもの。既定は英語 ({@link localeEn})。"
+  },
+  "resolveText#@param text": {
+    "hash": "5e05410f6ba1",
+    "en": "A text of a block (a string, `{ label }`, `{ term }`, `{ msg, params }`, `{ join, sep }` or `{ explain, family }`).",
+    "ja": "ブロックの文字 (文字列、`{ label }`、`{ term }`、`{ msg, params }`、`{ join, sep }`、`{ explain, family }`)。"
+  },
+  "resolveText#@returns": {
+    "hash": "d62de9b70eef",
+    "en": "The text in words.",
+    "ja": "言葉にした文字。"
+  },
+  "resolveText#@throws": {
+    "hash": "16da7ef086e7",
+    "en": "TypeError if `locale` is not a locale object.",
+    "ja": "`locale` が locale のオブジェクトでなければ TypeError。"
+  },
+  "resolveText#summary": {
+    "hash": "d9f68b97324e",
+    "en": "A text of {@link toBlocks}' blocks in the words of a locale, as {@link format} writes it: a label, a term, a message\nwith its parameters, a join or an explanation looked up in the locale, and a word the locale lacks taken from English.\nNot an R function. With {@link toBlocks}, it is what a renderer of one's own (HTML, a spreadsheet) needs.",
+    "ja": "{@link toBlocks} のブロックの文字を、locale の言葉にして {@link format} と同じように書きます。ラベル・語・差し込みのある文・つなぎ・説明を locale で引き、locale にない語は英語から取ります。\nR の関数ではありません。{@link toBlocks} とあわせて、独自の描画 (HTML・表計算) に必要なものです。"
   },
   "toBlocks#summary": {
-    "hash": "b62429038a35",
-    "en": "The language-neutral blocks of a result (headings, lines, fields, tables), for a renderer of your own.\nNot an R function.",
-    "ja": "結果の、言語に依らないブロック (見出し・行・項目・表)。独自の描画に使います。\nR の関数ではありません。"
+    "hash": "72d241c0d86b",
+    "en": "The language-neutral blocks of a result (headings, lines, fields, tables), for a renderer of your own.\nNot an R function.\nHow to use it and how its text differs from R's print: the analysis guide's chapter 12 (docs/guide/12-printing-results.md).",
+    "ja": "結果の、言語に依らないブロック (見出し・行・項目・表)。独自の描画に使います。\nR の関数ではありません。\n使い方と、表示の文字が R の print と違う点: 分析の手引きの 12 章 (docs/ja/guide/12-printing-results.md)。"
   }
 }

@@ -7,6 +7,59 @@ While the version is 0.x, a minor release (0.y.0) may contain breaking changes;
 they are listed under **Breaking** for each release. From 1.0.0 the project follows
 [Semantic Versioning](https://semver.org/).
 
+## 1.41.1 - 2026-12-10
+
+The survey of the functions that gave a NaN or a wrong number without an error near the ends of the range of doubles
+(experiments/scalesilent-log.md: of 102, 50 only where a sum of squares leaves the range near 1e±300, 48 the audit's
+own false alarms or warned, 4 real), the edges of `format`'s numbers, two small fixes of the demo, the analysis guide's
+chapter 12 rewritten for readers from R, and `localeEn` and `resolveText` for renderers of one's own.
+
+### Changed results
+
+- `coxme` (and `coxmePredict`, `coxmeAnova`, emmeans on a coxme fit) merged times within rounding error of each other
+  into ties, as `coxph` and `survfit` do (survival's `timefix`). R's coxme does not: it compares times exactly, for
+  right-censored and for (start, stop] data. So times closer than about 1.5e-8 (most times of a
+  data set below about 1e-7) became ties and the fit changed without a warning, and close but distinct times (a start 4 ulp below another subject's
+  stop) gave other risk sets than R's. `coxme` now takes the times as given: R's null log-likelihoods, and the same
+  fit for times scaled by any power of 2. `coxph` and `survfit` keep the merge (R's do it too).
+- `tobit`'s summary: where the response is fitted divided by a power of 2 inside (its largest absolute value beyond
+  2^30, about 1.07e9, or below 2^-30), the row `Log(scale)` reported the z statistic and p value of the divided fit.
+  They are now its value over its standard error (the estimates, standard errors and the coefficients' rows were
+  right). R's survreg gives no summary there ("This model has zero rank").
+
+### Added
+
+- `localeEn` and `resolveText` (`/format`): the English words of `format` and `print` (their default), and a text of
+  `toBlocks`' blocks in the words of a locale, as `format` writes it (a word the locale lacks taken from English). A
+  renderer of one's own needed both, and neither was exported. The analysis guide's chapter 12 shows them in its small
+  HTML renderer.
+
+### Fixed
+
+- `format` and `print`, the edges of the numbers shown:
+  - a coefficient table with an aliased coefficient (`lm` with a column that is a multiple of another) showed only the
+    estimates: the standard errors and tests of the other rows were left out. The aliased rows are now empty (NaN), as
+    R prints them, and the other rows complete;
+  - a test's p-value below the floor read "p-value = < 0.0001"; it is now "p-value < 0.0001" (in every locale);
+  - `digits` other than a whole number from 1 to 22 (0, 101, `NaN`, 2.5) gave an empty text or odd rounding; it is now
+    a RangeError. A `locale` given as a string (`"ja"`) is a TypeError that says to pass `localeJa()`;
+  - the two limits of a confidence interval that round to the same text (`1  1` for a tiny interval) get digits until
+    they differ;
+  - a number rounded up to 1e6 (999999.7) is written `1e+06`, as the numbers from 1e6 are (not `1000000`).
+- The demo's [Run] dialog closed when its scrollbar was pressed (a long result scrolls the dialog itself, and the
+  press had the dialog as its target, as a press on the backdrop). It now closes only on a press outside its box.
+- The demo's [Run] dialog has its Readable tab only where a result can be read: a run that returns numbers or arrays
+  only (the distributions' cards) had the tab with a notice that there was nothing to show.
+
+### Documentation
+
+- The analysis guide's chapter 12, "Printing results" (English and Japanese), rewritten for readers who come from R:
+  what to read first (the text is not R's: 4 digits, "< 0.0001", no stars; `format` computes nothing), which of
+  `format`, `print` and `toBlocks` to use, R's calls side by side (`summary`, `capture.output`, `options(digits)`),
+  why the text is not exactly R's (one look for every result, several languages, the clean room), the options, the
+  blocks and texts of `toBlocks` with a small HTML renderer, a table of what differs from R's print, and questions.
+  The READMEs and the API reference of `format`, `print` and `toBlocks` link to it.
+
 ## 1.41.0 - 2026-12-10
 
 The state that a fit keeps for the functions that take it (the formula information for `predict` and `emmeans`, the

@@ -46,8 +46,10 @@ R の関数から、rStats.js でそれに当たる関数を引くための一�
 | R | rStats.js | 説明 |
 | --- | --- | --- |
 | (R にない) | `format` | 結果を読みやすい文字に (検定は R の表示のように、当てはめたモデルは係数の表、ほかは項目ごと) |
+| (R にない) | `localeEn` | format と print の英語の辞書 (既定)。toBlocks で独自の描画を書くとき、または独自の言語の出発点に |
 | (R にない) | `localeJa` | format と print の日本語の辞書 |
 | (R にない) | `print` | format の文字をコンソールに書く |
+| (R にない) | `resolveText` | toBlocks のブロックの文字を、locale の言葉にして format と同じように書く |
 | (R にない) | `toBlocks` | 結果の言語に依らない中間の形 (見出し・行・項目・表)。独自の描画に |
 
 ## データファイルの読み込み (`rStats.js/io`)

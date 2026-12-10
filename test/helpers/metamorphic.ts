@@ -12,6 +12,17 @@
 //   while a covariate's spread (about 10) stays above lm's rank tolerance (1e-7 of the column): at 2^40 lm, as R's,
 //   takes such a covariate for the intercept.
 // A finding is written as one JSON line to the file named by FUZZ_METAMORPHIC; nothing is asserted.
+//
+// Reading the scale findings (experiments/scalesilent-log.md, 2026-12-10): near 2^±1000 any sum of squares leaves the
+// range, so most silent findings there are that alone. Rerun the cases of a finding with FUZZ_METAMORPHIC_LIMIT=500
+// (squares in the range) and 250 (fourth powers) and FUZZ_CASES_FILE (the cases only): what is still wrong at 250,
+// with base data inside 2^±250 (not the 1.35.1 axis near 1e±300), is worth a probe. Known false alarms, which the
+// audit does not handle: options or parts of an input in the units of the data that are not data keys here (std.dev,
+// cov, sigma2, xmin, init, newmods, equivalence bounds, Kalman's mod h, V, P and a, a spline object's coefficients,
+// yi and vi of rma.mv), vi in `data` scaled as s where it goes as s^2, lambda's Box-Cox (its -1/λ), a model function
+// at fixed parameters (nls's self-start values), absolute tolerances by design (numDeriv's steps, nlm's gradtol,
+// cobalt's sqrt(eps), alias's 1e-12, survival's timefix), and answers with a warning (warnings are dropped: a poisson
+// glm on counts times 2^-100 warns that it did not converge).
 import { appendFileSync } from "node:fs";
 import { setWarningHandler } from "../../src/index.js";
 
@@ -240,7 +251,10 @@ export function metamorphicAudit(experiment: string, cases: readonly { fn: strin
           // the data taken near the ends of the range of doubles (largest near 2^1000, smallest nonzero near 2^-1000),
           // not past them: data already near 1e300 are not scaled up again
           const { max, min } = dataRange(c.input);
-          const up = Math.min(600, Math.floor(1000 - Math.log2(max))), down = Math.max(-600, Math.ceil(-1000 - Math.log2(min)));
+          // FUZZ_METAMORPHIC_LIMIT (default 1000): the data's ends taken to 2^±limit; 500 keeps squares, 250 fourth
+          // powers in the range, which tells a sum of squares leaving it from other causes (experiments/scalesilent-log.md)
+          const limit = Number(process.env.FUZZ_METAMORPHIC_LIMIT ?? 1000);
+          const up = Math.min(600, Math.floor(limit - Math.log2(max))), down = Math.max(-600, Math.ceil(-limit - Math.log2(min)));
           for (const e of [up, down].filter((v) => Math.abs(v) >= 100)) {
             const x = at(e).a;
             if (!x.ok) { write({ fn, index: i, kind: "scale", e, error: x.error, rules: rules.size, opts: c.opts }); continue; }

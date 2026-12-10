@@ -130,6 +130,12 @@ coxme maximises the integrated partial likelihood to the optimum (R's search sto
 default (its variance is then 1.3174); rStats.js does the same (`sparse: [50, 0.02]`), and `sparse: false`, as here,
 gives the exact Laplace approximation (R: `sparse = c(1000, .02)`). Random slopes are `(1 + x | g)`, nested groups `(1 | centre/trt)`.
 
+Times closer than about 1.5e−8, absolutely or relative to the times' mean size (`0.1 + 0.2` and `0.3`, but also
+1e−8 and 2e−8), are one time for `coxph` and `survfit`, which merge them as R's survival does (`timefix`), and two
+times for `coxme`, which compares times exactly as R's coxme does. Where such times are meant as ties, round them
+before the fit; where they are not (times in very small units), rescale them, or give `coxph` the option
+`control: { timefix: false }` (R's `coxph.control(timefix = FALSE)`).
+
 ## 5. A time-dependent covariate with tmerge
 
 Doses or lab values that change during follow-up are entered as (start, stop] intervals. `tmerge` builds them from a

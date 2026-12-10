@@ -14,7 +14,7 @@ R-compatible statistical functions for JavaScript and the browser, written in Ty
 - **Runs anywhere.** ESM only, no dependencies, no Node-specific APIs, tree-shakable
   (`pnorm` alone is 1.6 KB gzipped).
 
-Status: **1.41.0.** The goal is to cover the numerical core of R's
+Status: **1.41.1.** The goal is to cover the numerical core of R's
 `stats` package (distributions, descriptive statistics, hypothesis tests, linear models, special
 functions, numerical methods and the basics of linear algebra) with R-compatible results, and beyond it the analyses of medical and psychological research (regression models, survival, meta-analysis, multivariate analysis, time series, causal inference, plot data); see [ROADMAP.md](ROADMAP.md) for what has been done and what is left out. See [CHANGELOG.md](CHANGELOG.md).
 
@@ -246,7 +246,7 @@ Only in their own subpath (`@numero-uno-jpn/rstats/<area>`, `dist/<area>.js` on 
 | Mixed models (`/mixed`) | `lmer` (lme4: REML and ML, correlated and uncorrelated random effects, crossed and nested grouping factors; `fixef`, `vcov`, `VarCorr`, `ranef`, `logLik`, `AIC`, `BIC`, `REMLcrit`, `isSingular`), `lmerSummary`, `lmerContest` and `lmerAnova` (lmerTest: Satterthwaite's t- and F-tests, Type I/II/III ANOVA tables; likelihood-ratio comparison of fits), `glmer` (lme4: all glm families, Laplace approximation and adaptive Gauss-Hermite quadrature), `glmerSummary`, `glmerAnova`, `glmerPredict`, `lmerPredict`, `confintLmer`, `confintGlmer` (profile, Wald and parametric bootstrap), `simulateLmer` and `simulateGlmer` (with `newdata` and `newparams`), `bootMerLmer` and `bootMerGlmer` (lme4's `bootMer`); `clmm`, `clmmSummary`, `clmmVcov`, `clmmPredict`, `clmmAnova` (ordinal: cumulative link mixed models by the Laplace approximation or Gauss-Hermite quadrature, random slopes, crossed and nested terms); `coxme`, `coxmePredict`, `coxmeAnova` (coxme: Cox models with random intercepts and slopes, nested and crossed terms, the Laplace approximation of the integrated partial likelihood, R's sparse approximation) |
 | Estimated marginal means (`/emmeans`) | `emmeans`, `refGrid`, `contrast`, `pairs`, `emtrends`, `jointTests`, `regrid`, `emmSummary`, `emmConfint`, `emmTest` (emmeans: marginal means with weights, `at`, `by`, the contrast methods with tukey, scheffe, sidak, bonferroni, dunnettx, mvt and p.adjust's adjustments, the response scale of glm and transformed responses, joint tests with R's "(confounded)" rows, trends, multivariate responses of manova fits with `mult.levs`, bias-adjusted back-transformations, two-sided formulas such as `pairwise ~ A`, counterfactual (G-computation) grids) for lm, aov, glm, lmer (Kenward-Roger, Satterthwaite or asymptotic df: `kenwardRoger`) and glmer, and clm, clmm and polr (the modes latent, linear.predictor, cum.prob, exc.prob, prob, mean.class and scale), and coxph and coxme (the log hazard-ratio scale, hazard ratios), and metafor's fits with `emmprep` |
 | Data files (`/io`) | `readSas`, `readXpt`, `readSav`, `readPor`, `readDta`, `asFactor` (haven: SAS `.sas7bdat`, SAS transport `.xpt` V5 and V8, SPSS `.sav`, `.zsav` and `.por`, Stata `.dta` of Stata 4 to 19 (formats 104 to 121; 1.37.0), with variable and value labels, user-defined and Stata's extended missing values, and dates as R holds them) `readCsv`, `readCsv2`, `readDelim`, `readDelim2`, `readTable` (base R's read.csv family: CSV, TSV and other delimited text with type.convert) and `readXlsx`, `excelSheets` (readxl: Excel `.xlsx`, with readxl's guess of the column types, `range`, `skip`, `na` and its warnings); from the file's bytes, synchronously, in browsers and Node; Japanese text in UTF-8, Shift_JIS (CP932) or EUC-JP, found automatically when the file does not declare it (a few broken bytes do not spoil the rest); broken CSV read as far as it goes, with warnings naming the lines (`strict: true` for R's behaviour) |
-| Readable output (`/format`) | `format`, `print` (any result as text or Markdown, as easily as R's `print`: tests and fitted models in their own layout, everything else field by field), `toBlocks` (the language-neutral blocks for a renderer of your own); English and Japanese (`localeJa`), or a locale of your own |
+| Readable output (`/format`) | `format`, `print` (any result as text or Markdown, as easily as R's `print`: tests and fitted models in their own layout, everything else field by field), `toBlocks` (the language-neutral blocks for a renderer of your own, with `resolveText` for their words); English (`localeEn`, the default) and Japanese (`localeJa`), or a locale of your own; how they differ from R's print: [analysis guide 12](docs/guide/12-printing-results.md) |
 | More languages for `format` (`/locales`) | `localeZh`, `localeKo`, `localeEs`, `localeDe`, `localeFr`, `localePt`: the words of `format` and `print` in Chinese (Simplified), Korean, Spanish, German, French and Portuguese (Brazil) (1.40.0; machine-translated and checked against jamovi's translations) |
 | Multivariate analysis (`/multivariate`) | `mahalanobis`, `covWt` (`cov.wt`), `cov2cor`; `princomp` with `princompPredict` and `princompSummary`, `varimax` and `promax`; `manova`, `manovaSummary` (sequential MANOVA: Pillai, Wilks, Hotelling-Lawley and Roy); `lda`, `ldaPredict` (linear discriminant analysis); `cancor` (canonical correlation); `dist`, `asDist`, `hclust`, `cutree`, `kmeans` (cluster analysis); `silhouette` (cluster); `ckmeans` (Ckmeans.1d.dp: optimal one-dimensional k-means, 1.38.0); `classIntervals` (classInt: class intervals in all 14 styles, 1.38.0); `naiveBayes`, `naiveBayesPredict` (e1071: naive Bayes classifier, 1.38.0); `cmdscale` (classical multidimensional scaling); `ca`, `caSummary`, `caCoord` (correspondence analysis); `mjca` (multiple correspondence analysis); `sammon` and `isoMDS` (non-metric multidimensional scaling) |
 | Time series (`/timeseries`) | `acf`, `pacf`, `ccf`; `arima`, `predictArima`, `arima0`, `ar`, `specAr` (`spec.ar`), `holtWinters`, `stl`, `decompose`, `tsFilter` (`filter`), `diffinv`, `boxTest` (`Box.test`), `supsmu` (stats); `forecastArima` (`Arima`), `autoArima` (`auto.arima`), `ets`, `forecast`, `meanf`, `naive`, `snaive`, `rwf`, `ses`, `holt`, `hw`, `thetaf`, `croston`, `stlf`, `stlm`, `mstl`, `tslm`, `cvLm` (`CV`), `boxCox`, `boxCoxLambda`, `ndiffs`, `nsdiffs`, `ocsbTest`, `accuracy`, `dmTest`, `tsCV`, `naInterp`, `tsoutliers`, `tsclean`, `fourier`, `easter`, `bizdays` and the other helpers (forecast); `adfTest`, `kpssTest`, `ppTest`, `poTest`, `jarqueBeraTest`, `runsTest`, `terasvirtaTest`, `whiteTest` (tseries); `fft`, `mvfft`, `nextn`, `convolve`, `kernel`, `kernapply`, `dfKernel`, `bandwidthKernel`, `specTaper`, `specPgram`, `spectrum`, `cpgram`, `armaAcf`, `armaToMa`, `acf2Ar`, `arimaSim`, `makeArima`, `kalmanLike`, `kalmanRun`, `kalmanSmooth`, `kalmanForecast`, `structTS`, `tsSmooth`, `tsdiag` |
@@ -261,10 +261,10 @@ Only in their own subpath (`@numero-uno-jpn/rstats/<area>`, `dist/<area>.js` on 
 - [R functions in rStats.js](docs/r-functions.md): the rStats.js name of each R function (`t.test` → `tTest`).
 - [Guide for JavaScript developers](docs/guide-for-js-developers.md): R's way of writing an analysis (data frames,
   missing values, factors, formulas), with a worked example.
-- [Analysis guide](docs/guide/README.md): common analyses with R and rStats.js side by side, in 11 chapters (comparing
+- [Analysis guide](docs/guide/README.md): common analyses with R and rStats.js side by side, in 12 chapters (comparing
   groups, models and estimated marginal means, ordinal responses, survival, meta-analysis, post-hoc tests and
   agreement, influence and contingency tables, smoothing, optimisation, spectra and state-space models, splines and
-  ANOVA tables).
+  ANOVA tables, and printing results: [how `format` and `print` differ from R's print](docs/guide/12-printing-results.md)).
 - [Model formulas](docs/formulas.md): R's calls in a formula (`log()`, `poly()`, `ns()`, `Surv()`, ...) and safe
   prediction.
 - [Plotting the results](docs/plotting.md): the plot data of `/plot` with Observable Plot and Plotly.js.
@@ -328,7 +328,7 @@ removed. Approximate sizes after minification and gzip:
 | `glmer` (from `/mixed`) / with `glmerSummary`, `glmerAnova`, `glmerPredict` | 55.7 / 75.3 KB |
 | `polr` / `rlm` / `nls` (from `/regression`) | 57.0 / 22.7 / 8.4 KB |
 | `clm` (from `/regression`) / with all its methods; `clmm` with all its methods (from `/mixed`) | 29.7 / 66.8; 73.5 KB |
-| `coxme` with all its methods (from `/mixed`) | 57.9 KB |
+| `coxme` with all its methods (from `/mixed`) | 56.0 KB |
 | `rmaMh` and `rmaPeto` / `rmaMv` with its methods / `rmaGlmm` (from `/tests`) | 32.8 / 76.4 / 108.7 KB |
 | the Conover and Nemenyi tests / `varRoc`, `covRoc` and `powerRocTest` (from `/tests`) | 52.1 / 17.7 KB |
 | the influence diagnostics of lm and glm (from `/tests`) | 48.1 KB |
@@ -355,7 +355,7 @@ function of the main entry point, that is, all but those of `/mixed`, `/regressi
 
 ```html
 <script type="module">
-  import { pnorm } from "https://cdn.jsdelivr.net/npm/@numero-uno-jpn/rstats@1.41.0/dist/rstats.js";
+  import { pnorm } from "https://cdn.jsdelivr.net/npm/@numero-uno-jpn/rstats@1.41.1/dist/rstats.js";
   console.log(pnorm(1.96)); // ≈ 0.9750021049
 </script>
 ```

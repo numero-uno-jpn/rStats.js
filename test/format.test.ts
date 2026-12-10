@@ -5,7 +5,7 @@ import { anova, chisqTest, corTest, coxph, distSummary, fisherTest, glm, lm, met
 import { lmer } from "../src/entries/mixed.js";
 import { arima } from "../src/entries/timeseries.js";
 import { emmeans, emmSummary } from "../src/entries/emmeans.js";
-import { format, localeJa, print, toBlocks, type FormatLocale } from "../src/entries/format.js";
+import { format, localeEn, localeJa, print, resolveText, toBlocks, type FormatLocale } from "../src/entries/format.js";
 import { formatNumber } from "../src/format/number.js";
 import { displayWidth, resolve } from "../src/format/render.js";
 
@@ -171,3 +171,68 @@ describe("families", () => {
 });
 
 
+
+// The edges of the numbers shown (HANDOFF's C, 2026-12-10, session 68)
+describe("format: the edges of the numbers", () => {
+  it("keeps the other rows of a coefficient table with an aliased coefficient (its row empty)", () => {
+    const s = format(lm("y ~ x1 + x2", { y: [1, 3, 2, 5, 4, 7], x1: [1, 2, 3, 4, 5, 6], x2: [2, 4, 6, 8, 10, 12] }));
+    expect(s).toMatch(/estimate\s+standard error\s+t value\s+p-value/);
+    expect(s).toMatch(/x1\s+1\.029\s+0\.2624\s+3\.92\s+0\.01725/);
+    expect(s).toMatch(/x2\s+NaN\s+NaN\s+NaN\s+NaN/);
+  });
+  it("writes a p-value below the floor as \"p-value < 0.0001\", not \"= <\" (English and Japanese)", () => {
+    const t = chisqTest([[1000, 10], [10, 1000]]);
+    expect(format(t)).toContain("p-value < 0.0001");
+    expect(format(t, { locale: localeJa() })).toContain("p 値 < 0.0001");
+    expect(format(t)).not.toContain("= <");
+    expect(format(tTest([5.1, 4.9, 6.2, 5.8], [4.1, 4.5, 5.0, 4.8]))).toMatch(/p-value = 0\.0\d/);
+  });
+  it("stops on digits that are not a whole number from 1 to 22 (it gave an empty text) and on a locale that is a string", () => {
+    for (const digits of [0, -1, 2.5, 23, 101, NaN, Infinity]) {
+      expect(() => format({ a: Math.PI }, { digits }), String(digits)).toThrow(RangeError);
+      expect(() => toBlocks({ a: Math.PI }, { digits }), String(digits)).toThrow(RangeError);
+    }
+    expect(format({ a: Math.PI }, { digits: 22 })).toContain("3.141592653589793115998");
+    expect(() => format({ a: 1 }, { locale: "ja" as never })).toThrow(/locale object such as localeJa/);
+    expect(() => print({ a: 1 }, { locale: "ja" as never })).toThrow(TypeError);
+  });
+  it("shows the two limits of a tiny confidence interval apart", () => {
+    const s = format(tTest([1, 1.0000001, 1.0000002, 1.0000001], { mu: 0 }));
+    const limits = s.split("\n")[s.split("\n").findIndex((l) => l.includes("confidence interval")) + 1]!.trim().split(/\s+/);
+    expect(limits[0]).not.toBe(limits[1]);
+    expect(Number(limits[0])).toBeLessThan(Number(limits[1]));
+  });
+  it("writes a number rounded up to 1e6 as the numbers from 1e6 are", () => {
+    expect(formatNumber(999999.7)).toBe("1e+06");
+    expect(formatNumber(999999.4)).toBe("999999");
+    expect(formatNumber(-999999.7)).toBe("-1e+06");
+    expect(formatNumber(1000000.3)).toBe("1e+06");
+  });
+});
+
+// The English words and the resolution of the blocks' texts, for a renderer of one's own (1.41.1)
+describe("localeEn and resolveText", () => {
+  const t = tTest([5.1, 4.9, 6.2, 5.8], [4.1, 4.5, 5.0, 4.8]);
+  it("localeEn is format's default", () => {
+    expect(format(t, { locale: localeEn() })).toBe(format(t));
+    expect(localeEn().labels.pValue).toBe("p-value");
+  });
+  it("resolves every text of the blocks as format writes it, in English and Japanese", () => {
+    for (const locale of [undefined, localeJa()]) {
+      const lines = toBlocks(t).flatMap((b) => (b.type === "title" || b.type === "line" ? [resolveText(b.text, locale)] : []));
+      const text = format(t, locale === undefined ? {} : { locale });
+      for (const l of lines) expect(text).toContain(l);
+    }
+    expect(resolveText({ label: "pValue" }, localeJa())).toBe("p 値");
+    expect(resolveText({ term: "Welch Two Sample t-test" }, localeJa())).toBe("Welch の 2 標本 t 検定");
+    expect(resolveText({ msg: "confInt", params: { level: "95" } })).toBe("95 percent confidence interval:");
+    expect(resolveText({ join: ["a", { label: "pValue" }], sep: " / " })).toBe("a / p-value");
+    expect(resolveText({ explain: "pValue", family: "htest" }, localeJa())).toBe("検定の p 値です。");
+    expect(resolveText("as it is")).toBe("as it is");
+  });
+  it("takes a word the locale lacks from English, and stops on a locale that is not an object", () => {
+    const mine: FormatLocale = { tag: "x", labels: {}, messages: {}, terms: {} };
+    expect(resolveText({ label: "pValue" }, mine)).toBe("p-value");
+    expect(() => resolveText({ label: "pValue" }, "ja" as never)).toThrow(/locale object such as localeJa/);
+  });
+});
