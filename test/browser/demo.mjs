@@ -489,7 +489,7 @@ async function testRunModal(page) {
 
   // numbers and matrices as tables, special values and typed arrays in the JSON tree
   await runCode("[[1, 2, 3], [4, 5, 6]];");
-  check("run: an array has no readable text (a notice instead)", (await page.$$(tid("run-readable-none"))).length === 1);
+  check("run: an array has no Readable tab (nothing to read)", await page.$eval(tid("modal-tab-readable"), (b) => b.hidden));
   check("run: a matrix as a table", (await page.$$(`${tid("run-summary")} table.matrix tbody tr`)).length === 2);
   await runCode("new Float64Array([1, NaN, Infinity, -0]);");
   const vec = await page.textContent(tid("run-summary"));
@@ -533,6 +533,14 @@ async function testRunModal(page) {
   await page.keyboard.press("Escape");
   await page.waitForFunction(() => !document.querySelector('[data-testid="run-modal"]').open);
   check("run: Esc closes and focus returns to the button", (await page.evaluate(() => document.activeElement?.dataset.testid)) === "dist-code-js-run");
+
+  // a distribution's card returns numbers only: no Readable tab (it opened on a notice that there was nothing to read)
+  await page.locator('[data-testid="panel-distributions"] [data-testid="example-card"][data-id="t-dist"] [data-testid="example-open"]').click();
+  await done();
+  check("run: a card that returns numbers only has no Readable tab", await page.$eval(tid("modal-tab-readable"), (b) => b.hidden));
+  check("run: ... and stays on Usage", (await page.getAttribute(tid("modal-tab-use"), "aria-selected")) === "true");
+  await page.keyboard.press("Escape");
+  await page.waitForFunction(() => !document.querySelector('[data-testid="run-modal"]').open);
 
   // an example card: its code runs too; 360 px; Japanese text
   await page.click(tid("tab-tests"));

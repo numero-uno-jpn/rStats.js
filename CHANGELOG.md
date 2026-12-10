@@ -33,6 +33,8 @@ they are listed under **Breaking** for each release. From 1.0.0 the project foll
   - a number rounded up to 1e6 (999999.7) is written `1e+06`, as the numbers from 1e6 are (not `1000000`).
 - The demo's [Run] dialog closed when its scrollbar was pressed (a long result scrolls the dialog itself, and the
   press had the dialog as its target, as a press on the backdrop). It now closes only on a press outside its box.
+- The demo's [Run] dialog has its Readable tab only where a result can be read: a run that returns numbers or arrays
+  only (the distributions' cards) had the tab with a notice that there was nothing to show.
 
 ## 1.41.0 - 2026-12-10
 
