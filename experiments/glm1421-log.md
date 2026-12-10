@@ -125,3 +125,15 @@ plus each level alone, single and largeN: 219 cases.
   counted as family.link) and the values of the string form of the top-level `family` (the R option is mapped to
   family.family: the comparisons pass the family as { family }; negative.binomial needs theta, so the string form is
   not a call R and rStats.js share). These stay in todo.json.
+
+### The fixture and the tests (2026-12-11)
+
+- `FUZZ1351_ONLY='^fuzz1351-regression-' npm run oracle -- fuzz1351` (about 1 h 40 min): the 12 other experiments of
+  test/fixtures/fuzz1351/regression.json and regression-large.json.gz are identical case by case to the copies taken
+  before (mle too); glmfam added (218 + 1 largeN cases). `node scripts/fuzz-fixture-check.mjs`: glmfam "same"; the
+  DIFF lines are the known ones (regression-mle 3 and the other areas' of R's own reasons).
+- `node scripts/fuzz-coverage.mjs --write-todo` after the commit: glm's contrasts, levels, family, start, intercept and
+  family.link.power left todo.json; glm's uncovered pairs 2482 to 1255. test/fuzzCoverage.test.ts passes.
+- The second full suite (Mac, Node 24) found two consequences: test/fuzz1351-tests-Bsvy.test.ts had a known for
+  svyglm's maxit in (0, 1) ("an error in rStats.js; R runs one iteration"), which the maxit fix resolved: the known was
+  removed (the cases now agree with R); and D1420 needed its review mark.

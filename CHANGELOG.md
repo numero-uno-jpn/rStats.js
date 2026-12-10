@@ -20,8 +20,8 @@ under glm against R on covering arrays of glm's options.
 - `glm`: no halving in an iteration whose least-squares rank fell below the previous iteration's (a column aliased
   when the working weights of separated data underflow): the step goes to another parametrisation, as in R. On such
   data glm stopped, "converged", far short of R's fit (deviance 0.0056 where R's is 5.3e-10).
-- `glm`: a `maxit` between 0 and 1 runs one iteration, as R's `1:maxit`; it threw "maximum number of iterations must
-  be > 0".
+- `glm` (and `svyglm`, which fits with it): a `maxit` between 0 and 1 runs one iteration, as R's `1:maxit`; it threw
+  "maximum number of iterations must be > 0".
 
 ### Changed results
 
