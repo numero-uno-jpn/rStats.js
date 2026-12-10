@@ -2,8 +2,8 @@
 
 ## 1.42.0 = glm.nb: 網羅の配列まで済み (2026-12-10、セッション 73)
 
-**次のセッションは下の「次にやること」の 1 から。** 作業ブランチ `dev/glmnb-1.42` (HEAD 99ad9147、手元だけ・未 push)。
-セッション 72・73 の変更はコミットしていない (一覧はこの節の最後)。公開済みの最新は 1.41.1 のまま。記録: `experiments/glmnb142-log.md` の 6 節。
+**次のセッションは下の「次にやること (更新)」の 2 (公開の準備) から。** 作業ブランチ `dev/glmnb-1.42` (HEAD は HANDOFF の
+コミット、その前が 9ca1d444・fcc7d5dd。手元だけ・未 push)。セッション 72・73 の変更はコミット済み (最後の一覧は当時のもの)。公開済みの最新は 1.41.1 のまま。記録: `experiments/glmnb142-log.md` の 6 節。
 
 **ユーザーの決定 (2026-12-10、セッション 73)**: Choice 15 (power link を受ける) は推奨どおり。Choice 16 (theta.* に重みつきの
 fit を渡したとき) は推奨どおり「fit の prior weights を使う」(R は重み 1。仕様書の末尾)。
@@ -43,9 +43,9 @@ ROADMAP の候補)。glm の半減の早すぎる収束 (#545) は記録だけ (
 10. 記憶: 外部の読み手の記憶に「調査はクリーンルームの証拠」「R のバグが疑わしければ依頼文を用意してよい」。
 
 **次にやること (更新)**
-1. `node scripts/fuzz-coverage.mjs --write-todo` (コミットした後のきれいな作業ツリーで)、`test/fuzzCoverage.test.ts`、todo.json などを
-   コミット。
-2. 公開の準備: 版 1.42.0 (package.json、demo の VERSION・PREVIOUS、README の Status・CDN・大きさの表、CHANGELOG の日付)、
+1. (済、9ca1d444) fuzz-coverage の todo: regression は 91 関数すべて照合済み。`test/fuzzCoverage.test.ts` 11 件通過。コミットは
+   fcc7d5dd・9ca1d444 (手元だけ、未 push)。
+2. 公開の準備 (ユーザーの確認の後): 版 1.42.0 (package.json、demo の VERSION・PREVIOUS、README の Status・CDN・大きさの表、CHANGELOG の日付)、
    main に commit-tree、CI、タグ、npm の承認、公開後の確認、`archive/glmnb-1.42`、Issue #595 を閉じる。
 3. 残っている小さな点: format の family の行を R のように `Negative Binomial(theta)` と書くか (今は「negative.binomial (link: log)」と
    theta の行。推奨: 今のまま)。MASS への報告はユーザーが送る (送ったら report submit)。R075 は ChatGPT の裏取りの後。
