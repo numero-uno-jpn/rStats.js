@@ -134,6 +134,11 @@
     "en": "The coefficients of the autoregression, of length `order`.",
     "ja": "自己回帰の係数です。長さは `order` です。"
   },
+  "ArResult.arScale#summary": {
+    "hash": "56ebd5be4a6d",
+    "en": "The variance of the innovations of the standardised series and its scale c (a fit far from unit scale): `predictAr` uses it. R has no such element.",
+    "ja": "標準化した系列のイノベーションの分散とそのスケール c です (単位のスケールから遠い当てはめのとき)。`predictAr` が使います。R にはこの要素はありません。"
+  },
   "ArResult.method#summary": {
     "hash": "b32877a99123",
     "en": "The name of the fitting method.",
@@ -323,6 +328,11 @@
     "hash": "ad74bec39b0b",
     "en": "The fitted innovations (standardised one-step errors; NaN at missing values).",
     "ja": "当てはめたイノベーション (標準化された 1 期先誤差。欠測値の位置は NaN) です。"
+  },
+  "ArimaResult.scaledFit#summary": {
+    "hash": "c3431e7083f8",
+    "en": "The scaled fit of an arima fit far from unit scale (the fit of x / c, c a power of two): `predictArima` and `forecast` forecast from it. R has no such element.",
+    "ja": "単位のスケールから遠い arima の当てはめの、スケーリングした当てはめです (x / c の当てはめ。c は 2 のべき)。`predictArima` と `forecast` はこれから予測します。R にはこの要素はありません。"
   },
   "ArimaResult.sigma2#summary": {
     "hash": "6f8d77429ae6",
@@ -1018,6 +1028,11 @@
     "hash": "5338447a2d4c",
     "en": "The one-step errors (relative errors with multiplicative errors).",
     "ja": "1 ステップ先の誤差です (誤差が乗法的な場合は相対誤差)。"
+  },
+  "EtsResult.scaledFit#summary": {
+    "hash": "d1e0f7c46c04",
+    "en": "The fit of the standardised series (x - sh) / c: `forecastEts` forecasts from it. R has no such element.",
+    "ja": "標準化した系列 (x - sh) / c の当てはめです。`forecastEts` はこれから予測します。R にはこの要素はありません。"
   },
   "EtsResult.sigma2#summary": {
     "hash": "a03ea0c771da",

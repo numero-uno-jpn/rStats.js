@@ -134,10 +134,20 @@
     "en": "R's factors attribute of the terms (one array per variable, one code per term).",
     "ja": "項の R の factors 属性です: 変数ごとに 1 つの配列、項ごとに 1 つのコードです。"
   },
+  "GlmFormulaResult.fitOptions#summary": {
+    "hash": "8b14484dd359",
+    "en": "The options given to `glm` (a frozen shallow copy), for the refits of `step`, `drop1`, `add1` and `mediate`. R has no such element.",
+    "ja": "`glm` に与えたオプション (凍結した浅いコピー) です。`step`、`drop1`、`add1`、`mediate` の当てはめ直しに使います。R にはこの要素はありません。"
+  },
   "GlmFormulaResult.formula#summary": {
     "hash": "b0def051d655",
     "en": "The formula.",
     "ja": "式です。"
+  },
+  "GlmFormulaResult.formulaInfo#summary": {
+    "hash": "76163f342e32",
+    "en": "What the fit's design is rebuilt from on new data (the terms, factor levels, contrasts, the state of calls such as\n`poly()`, the data and the rows used): `predict`, `emmeans` and the analyses of variance use it. Plain data, so a\ncopy of the fit (a spread or JSON) works as the fit. R keeps the like in `terms`, `xlevels` and `contrasts`.",
+    "ja": "新しいデータでモデル行列を作り直すための情報です (項、因子の水準、対比、`poly()` などの呼び出しの状態、データと\n使った行)。`predict`、`emmeans`、分散分析が使います。平文のデータなので、当てはめのコピー (スプレッドや JSON) も\n当てはめと同じように使えます。R では `terms`、`xlevels`、`contrasts` が同様のものを持ちます。"
   },
   "GlmFormulaResult.order#summary": {
     "hash": "77afef1fc733",
@@ -374,6 +384,11 @@
     "en": "Fitted means, one per row (rows with a missing value dropped).",
     "ja": "平均の当てはめ値です。行ごとに 1 つで、欠測値を含む行は除かれています。"
   },
+  "GlmResult.inputRowCount#summary": {
+    "hash": "0115810e603a",
+    "en": "The number of input rows given, before the rows with a missing value were dropped (`vcovCL` uses it for a cluster\ngiven per input row). R has no such element.",
+    "ja": "与えられた入力の行数です (欠測値のある行を除く前)。`vcovCL` が、入力の行ごとに与えたクラスタに\n使います。R にはこの要素はありません。"
+  },
   "GlmResult.iter#summary": {
     "hash": "d35ada18fc0a",
     "en": "Number of iterations.",
@@ -418,6 +433,11 @@
     "hash": "56dc1f755418",
     "en": "Working residuals.",
     "ja": "作業残差です。"
+  },
+  "GlmResult.usedRows#summary": {
+    "hash": "29a7e17ea9d3",
+    "en": "The rows (of those given to the last weighted least squares step, in order) that step used: `glmHatvalues` and the\nsandwich variances use it, as the working weights cannot tell (they may underflow to 0 in a row used). R has no\nsuch element.",
+    "ja": "最後の重み付き最小二乗のステップに与えた行のうち、そのステップが使った行です (順に)。`glmHatvalues` と\nサンドイッチ分散が使います。作業重みからは分かりません (使った行でも 0 にアンダーフローすることがあるため)。R には\nこの要素はありません。"
   },
   "GlmResult.warnings#summary": {
     "hash": "19382659fccd",

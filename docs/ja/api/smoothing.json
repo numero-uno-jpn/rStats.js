@@ -234,6 +234,11 @@
     "en": "The fitted values.",
     "ja": "当てはめ値です。"
   },
+  "LoessResult.loessState#summary": {
+    "hash": "437e31257390",
+    "en": "What `predictLoess` computes from (the data, the settings, the robustness weights, the interpolation vertices). R has no such element.",
+    "ja": "`predictLoess` が計算に使うものです (データ、設定、頑健性の重み、補間の頂点)。R にはこの要素はありません。"
+  },
   "LoessResult.n#summary": {
     "hash": "e6f4fb96e4d0",
     "en": "The number of observations.",
