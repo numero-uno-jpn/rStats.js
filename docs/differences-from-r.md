@@ -22,7 +22,7 @@ values give R's value, the true value where it was computed, and rStats.js's.
 - [Where R is in error](#r-bug) (111)
 - [Where R fails and rStats.js returns a value](#r-fails) (377)
 - [Where R is inaccurate and rStats.js is closer to the truth](#r-inaccurate) (222)
-- [Deliberate differences](#design-choice) (595)
+- [Deliberate differences](#design-choice) (596)
 - [Behaviour matched to R](#matched) (48)
 - [Not supported](#unsupported) (34)
 - [Notes](#note) (32)
@@ -1504,6 +1504,7 @@ rStats.js deliberately differs: interface, defaults, stricter checks, convention
 | D1415 | 1.42.0 | Arguments of thetaMl, thetaMd and thetaMm | (`thetaMl`, `thetaMd`, `thetaMm`, `glmNb`, 1.42.0): a missing value, a negative weight, y and mu of different lengths and dfr <= 0 are errors (R: an error, a silent use, a value, and values of its Newton path: 0, 92.3, 1.4e114 at dfr 0); a fit with no residual degrees of freedom has no moment estimate. An estimate below 1e-300 is 0 with R's warning "estimate truncated at zero" (glmNb: an error), counts above 1e153 an error, and theta.ml's `limit` and `eps` are not options (the root is found to the last digits). | R: MASS |
 | D1416 | 1.42.0 | anova of negbin fits on different rows | (`glmNbAnova`, 1.42.0): R's anova of glm.nb fits of 40 and 39 rows returns a table with no warning; glmNbAnova stops with an error (the likelihood-ratio test needs the same data). One fit gives R's sequential table of glm with its warning "tests made without re-estimating 'theta'". | R: MASS, base R |
 | D1417 | 1.42.0 | The family at theta = Inf | (`negativeBinomial`, 1.42.0): R's `negative.binomial(Inf)` under glm has no valid first step ("no valid set of coefficients has been found"); rStats.js's family at theta = Infinity is the Poisson family (variance mu; the deviance and the working weights in the Poisson form, so that counts near 1e200 fit as with poisson). theta <= 0 is an error in both. | R: MASS |
+| D1420 | 1.42.1 | The two exits of glm's halving | (`glm`, 1.42.1; D0087's rule): where 25 halvings cannot bring a step's deviance below the previous iterate's ("inner loop 3; cannot correct step size": a fit at the noise floor of an ill-conditioned deviance), rStats.js returns the previous iterate, the best of its path (it returned the last halved coefficients, whose deviance was above both that iterate and R's fit: fuzz135-models #1291 quasi, #1619 quasibinomial); and it does not halve a step in an iteration whose least-squares rank fell below the previous one (working weights underflowing on separated data alias a column, the step moves to another parametrisation): there it accepts the step as R does (rStats.js stopped, "converged", at deviance 0.0056 where R's fit reaches 5.3e-10; #1693). R's glm.fit has neither rule (it accepts every step). experiments/glm1421-log.md; Choice 1 of oracle/glm1421-behaviour.md. | R: base R |
 
 <a id="design-choice-model-selection"></a>
 

@@ -23,7 +23,7 @@ R の誤りかどうかの判定・R やパッケージの作者への報告・�
 - [R の誤り](#r-bug) (111)
 - [R が失敗し、rStats.js は値を返す場合](#r-fails) (377)
 - [R が不正確で、rStats.js のほうが真値に近い場合](#r-inaccurate) (222)
-- [意図的な違い](#design-choice) (595)
+- [意図的な違い](#design-choice) (596)
 - [R に合わせた挙動](#matched) (48)
 - [対応していないもの](#unsupported) (34)
 - [補足](#note) (32)
@@ -1505,6 +1505,7 @@ rStats.js が意図して R と違う: 入出力、既定値、より厳しい�
 | D1415 | 1.42.0 | thetaMl・thetaMd・thetaMm の引数 | (`thetaMl`・`thetaMd`・`thetaMm`・`glmNb`、1.42.0): 欠損値、負の重み、長さの違う y と mu、dfr <= 0 はエラーです (R はそれぞれエラー、黙って使う、値を返す、Newton 法の道筋の値: dfr 0 で 0・92.3・1.4e114)。残差の自由度が0 の fit にはモーメント推定がありません。1e-300 未満の推定値は R の警告 "estimate truncated at zero" とともに 0 (glmNb はエラー)、1e153 を超える計数はエラーで、theta.ml の `limit` と `eps` は選択肢にありません (根を最後の桁まで求めます)。 | R: MASS |
 | D1416 | 1.42.0 | 行の違う negbin の anova | (`glmNbAnova`、1.42.0): R は 40 行と 39 行の glm.nb の fit の anova でも警告なしに表を返します。glmNbAnova はエラーで止まります (尤度比検定には同じデータが要ります)。fit が 1 つなら、R と同じく警告 "tests made without re-estimating 'theta'" つきの glm の逐次の表です。 | R: MASS, R 本体 |
 | D1417 | 1.42.0 | theta = Inf の family | (`negativeBinomial`、1.42.0): R の `negative.binomial(Inf)` は glm で有効な最初の一歩を持ちません("no valid set of coefficients has been found")。rStats.js の theta = Infinity の family は Poisson の family です (分散 mu。逸脱度と作業重みも Poisson の形なので、1e200 付近の計数も poisson と同じく当てはまります)。theta <= 0 はどちらもエラーです。 | R: MASS |
+| D1420 | 1.42.1 | glm の半減の二つの出口 | (`glm`、1.42.1。D0087 の規則): 25 回半分にしても一歩の逸脱度が前の反復の値を下回らないとき("inner loop 3; cannot correct step size"。悪条件の逸脱度の丸めの底にある当てはめ)、rStats.js は前の反復、つまり経路で最もよい点を返します (以前は最後に半分にした係数を返し、その逸脱度は前の反復より、また R の当てはめより高くなっていました。fuzz135-models の#1291 quasi、#1619 quasibinomial)。また、最小二乗の階数が前の反復より下がった反復では一歩を半分にしません (分離したデータで作業重みがアンダーフローして列が別名になり、一歩が別のパラメータ化へ移る)。そこでは R と同じく一歩を受け入れます (rStats.js は逸脱度 0.0056 で「収束」と止まり、R の当てはめは 5.3e-10 に届いていました。#1693)。R の glm.fit にはどちらの規則もありません (すべての一歩を受け入れる)。experiments/glm1421-log.md、oracle/glm1421-behaviour.md の Choice 1。 | R: R 本体 |
 
 <a id="design-choice-model-selection"></a>
 

@@ -2013,6 +2013,56 @@
           "topic:convergence"
         ]
       }
+    },
+    {
+      "id": "D1420",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Tobit, beta regression and log-linear models (1.17.0)",
+          "`loglin`, `loglm`, `loglmResiduals`, `loglmAnova`"
+        ],
+        "ja": [
+          "Tobit 回帰・ベータ回帰・対数線形モデル (1.17.0)",
+          "`loglin`・`loglm`・`loglmResiduals`・`loglmAnova`"
+        ]
+      },
+      "version": "1.42.1",
+      "text": {
+        "en": "- **The two exits of glm's halving** (`glm`, 1.42.1; D0087's rule): where 25 halvings cannot bring a step's deviance\n  below the previous iterate's (\"inner loop 3; cannot correct step size\": a fit at the noise floor of an\n  ill-conditioned deviance), rStats.js returns the previous iterate, the best of its path (it returned the last halved\n  coefficients, whose deviance was above both that iterate and R's fit: fuzz135-models #1291 quasi, #1619\n  quasibinomial); and it does not halve a step in an iteration whose least-squares rank fell below the previous one\n  (working weights underflowing on separated data alias a column, the step moves to another parametrisation): there it\n  accepts the step as R does (rStats.js stopped, \"converged\", at deviance 0.0056 where R's fit reaches 5.3e-10; #1693).\n  R's glm.fit has neither rule (it accepts every step). experiments/glm1421-log.md; Choice 1 of\n  oracle/glm1421-behaviour.md.",
+        "ja": "- **glm の半減の二つの出口** (`glm`、1.42.1。D0087 の規則): 25 回半分にしても一歩の逸脱度が前の反復の値を下回らないとき\n  (\"inner loop 3; cannot correct step size\"。悪条件の逸脱度の丸めの底にある当てはめ)、rStats.js は前の反復、つまり経路で最もよい点を\n  返します (以前は最後に半分にした係数を返し、その逸脱度は前の反復より、また R の当てはめより高くなっていました。fuzz135-models の\n  #1291 quasi、#1619 quasibinomial)。また、最小二乗の階数が前の反復より下がった反復では一歩を半分にしません (分離したデータで作業重みが\n  アンダーフローして列が別名になり、一歩が別のパラメータ化へ移る)。そこでは R と同じく一歩を受け入れます (rStats.js は逸脱度 0.0056 で\n  「収束」と止まり、R の当てはめは 5.3e-10 に届いていました。#1693)。R の glm.fit にはどちらの規則もありません (すべての一歩を受け入れる)。\n  experiments/glm1421-log.md、oracle/glm1421-behaviour.md の Choice 1。"
+      },
+      "functions": [
+        "glm"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/glm1421-log.md",
+        "experiments/glm1421-probe2.txt"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "unreviewed"
+      },
+      "notes": "",
+      "tags": [
+        "area:generalized-linear-models",
+        "pkg:base-r",
+        "topic:convergence",
+        "topic:overflow",
+        "topic:weights"
+      ]
     }
   ]
 }

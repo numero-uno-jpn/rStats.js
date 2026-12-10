@@ -71,3 +71,57 @@ fits unconverged.
 
 Decision (Choice 1 of oracle/glm1421-behaviour.md, for the user to confirm): A and B in src/models/glm.ts (irls).
 The 10 glm test files (123 tests, fuzz135-models with the tightened knowns included) pass with them.
+
+Afterwards (same day): the full suite on Mac Node 24 passed (1062 files). On Linux Node 22 the 10 glm files gave one
+failure: fuzz135-models' known "anova.glm2: D0104" (case 2101, separated data) no longer differs on Linux x86_64 (its
+drifting iterates now stop where R's do there, elsewhere on macOS arm64). Marked `optional` (a platform-dependent
+known), with a comment.
+
+## 3. The negative binomial family in glm's covering arrays: fuzz1351-regression-glmfam (2026-12-11)
+
+briefs/check-1.35.1/todo.json listed glm's options contrasts, levels, family, start, intercept, family.link.power (and
+link, link.power) and the values of glm's top-level `family` (the string form) as uncovered. New experiment
+experiments/fuzz1351-regression-glmfam.R (spec briefs/check-1.35.1/arrays/fuzz1351-regression-glmfam.json, made from
+the glm.nb spec of fuzz1351-regression-glmnb: the same data and axes): fn "glm", R's family recorded as
+family = list(family = "negative.binomial", theta, link) (theta 2, 0.5 or 1000; link a name or list(power)), crossed
+with weights, offset, contrasts, levels, start, epsilon (<1e-8, >=1e-8), maxit (<0, 0, (0,1) as error levels of one
+row each; >=1 = 2), intercept and the matrix form, and the input axes. 5 seeds, 35 or 36 rows each (1862 tuples),
+plus each level alone, single and largeN: 219 cases.
+
+- The factors file entry of glm (briefs/check-1.35.1/factors/tests.json) got the forbidden combinations of glmNb's
+  (single/smallN, the weight axes need weights, one scale, ...) and its maxit levels <0, 0, (0,1) marked error
+  (edited), as glmNb's.
+- scripts/fuzz-coverage.mjs read glm's R option `family` (mapped to the nested key family.family for the string form)
+  given as a list only as family.family with an object value (its elements not counted). Now a named list given for an
+  option that the map sends to one of its own nested keys counts as the option's own key with its elements as the
+  nested keys (family, family.family, family.theta, family.link, family.link.power). Only glm's `family` (and the
+  follow-up functions mapped to glm/family.family, all with string values) is mapped that way, so nothing else
+  changes.
+- First run: 82 of 219 R errors, 18 of them the experiment's: a start whose length counted the levels of g that the
+  few rows fitted do not have (glm's model frame drops them; fixed with droplevels in the count). Second run: 73 R
+  errors (x in extreme units: "NA/NaN/Inf in 'x'", "no valid set of coefficients", "cannot find valid starting
+  values"; maxit 0 and below; 2 "contrasts can be applied only to factors with 2 or more levels" on 3 to 5 rows; two
+  internal errors of R).
+- test/fuzz1351-regression-glmfam.test.ts (the form of the glmnb test): 74 differences in 31 kinds at first
+  (FUZZ_SUMMARY).
+  - **rStats.js wrong, fixed**: maxit in (0, 1) (6 cases): rStats.js floored it to 0 and threw "maximum number of
+    iterations must be > 0"; R's glm.control accepts it (> 0) and its loop 1:maxit runs one iteration (1:0.5 is 1).
+    glm now runs max(1, floor(maxit)) iterations for a positive maxit (src/models/glm.ts).
+  - D1412 (r-fails), x in units of 1e-300 or 1e300: R's standard error of x overflows (Inf; t 0, p 1) while the
+    coefficients agree; checked by zInvariant (the same fit with x rescaled by a power of 2) or, where the fit moves
+    with the units (epsilon 1e-4, maxit 2, unconverged), by the rest of the table agreeing with R's. Also R's internal
+    errors there ("object of type 'closure' is not subsettable" with a start on an aliased column, "attempt to set an
+    attribute on NULL").
+  - D0975 / D1419's kind: exact fits of a constant response (1 to 3 residual df): rStats.js's deviance 0 or below
+    1e-12; R's rounding residue (up to 9e-8, or negative: -1.1e-5 with a weight of 1e8, -2.2e-8).
+  - D0087's kind: R stops elsewhere (unconverged at maxit, "NaNs produced" on power links, steps accepted where the
+    deviance rises) or rStats.js halves; rStats.js's deviance is not above R's nor above the deviance at R's fitted
+    values (fitBetter, as D1419 showed R's deviance can be the inaccurate one).
+  No new kind of difference with R: the knowns cite D1412, D0975, D1419, D0087; D1420 records the halving's exits of
+  section 2.
+- Coverage with the experiment (fuzz-coverage --from-experiments): glm's keys contrasts 63, levels 60, family 219,
+  start 78, intercept 68, family.link.power 96; pairs uncovered 1255 of 3689 (were 2482 of 3960). Still uncovered:
+  glm's top-level `link` and `link.power` (rStats.js's own shortcut, R's glm has no link argument; R's family's link is
+  counted as family.link) and the values of the string form of the top-level `family` (the R option is mapped to
+  family.family: the comparisons pass the family as { family }; negative.binomial needs theta, so the string form is
+  not a call R and rStats.js share). These stay in todo.json.

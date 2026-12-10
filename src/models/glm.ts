@@ -775,8 +775,9 @@ function glmMatrix(x: MatrixInput | Sample, y: Sample | MatrixInput, options: Gl
     intercept,
     familySpec,
     epsilon: options.epsilon ?? 1e-8,
-    // R loops over 1:maxit, so a fractional maxit runs (and reports) its integer part
-    maxit: Math.floor(options.maxit ?? 25),
+    // R loops over 1:maxit, so a fractional maxit runs (and reports) its integer part, and one between 0 and 1 (which
+    // glm.control accepts, > 0) one iteration: 1:0.5 is 1 (1.42.1, fuzz1351-regression-glmfam; it threw before)
+    maxit: (options.maxit ?? 25) > 0 ? Math.max(1, Math.floor(options.maxit ?? 25)) : Math.floor(options.maxit ?? 25),
     start: options.start === undefined ? undefined : Array.from(options.start),
     rows: part?.rows ?? keep.flatMap((k, i) => (k ? [i] : [])),
   };

@@ -360,7 +360,9 @@ const KNOWN: KnownFuzz[] = [
   { fn: "anova.glm", when: glmIs((g) => !g.converged), reason: "D0513: glmAnova warns that a model has not converged" },
   { fn: "anova.glm", when: truncNotWorse, reason: STEP_REASON },
   { fn: "anova.glm2", when: glmIs((g) => !g.converged), reason: "D0513: glmAnova warns that a model has not converged" },
-  { fn: "anova.glm2", when: glmIs((g) => g.sep), reason: SEP_REASON },
+  // (optional: case 2101, separated data, stops where R does on Linux x86_64 since 1.42.1 and elsewhere on macOS arm64,
+  // the last bits of the drifting iterates)
+  { fn: "anova.glm2", when: glmIs((g) => g.sep), reason: SEP_REASON, optional: true },
   { fn: "confint.glm", when: glmIs((g) => g.sep), reason: SEP_REASON },
   { fn: "confint.glm", when: glmIs((g) => !g.converged), reason: "D0514: glmConfint iterates the fit to convergence before profiling; R profiles about its unconverged fit (or finds the better solution and stops)" },
   { fn: "confint.glm", when: rError(/missing value where TRUE\/FALSE needed|no valid set of coefficients/), reason: "D1006: R's confint for a glm fails (\"missing value where TRUE/FALSE needed\" with no or one residual degree of freedom of an estimated dispersion; \"no valid set of coefficients has been found\" from a refit of its profile with the Gamma or inverse.gaussian default link); rStats.js returns the limits (NaN where the profile is not defined)" },
