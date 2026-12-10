@@ -7,7 +7,7 @@ While the version is 0.x, a minor release (0.y.0) may contain breaking changes;
 they are listed under **Breaking** for each release. From 1.0.0 the project follows
 [Semantic Versioning](https://semver.org/).
 
-## 1.42.0 - 2026-12-10
+## 1.42.0 - 2026-12-11
 
 Negative binomial regression: MASS's `glm.nb`, its family and the estimators of theta (Issue #595; the user's decisions
 of 2026-12-10).
