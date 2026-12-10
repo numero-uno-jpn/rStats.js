@@ -42,6 +42,15 @@ ROADMAP の候補)。glm の半減の早すぎる収束 (#545) は記録だけ (
    docExamples 729 件通過)。thetaMl・thetaMd・thetaMm の TSDoc に「fit の prior weights を使う (R は重み 1)」。
 10. 記憶: 外部の読み手の記憶に「調査はクリーンルームの証拠」「R のバグが疑わしければ依頼文を用意してよい」。
 
+**1.42.1 の範囲 (ユーザーの決定 2026-12-11)**: glm の中心の点検。1.42.0 の公開の後に作業ブランチを切る。
+1. 既存の glm の網羅の試験 (`test/fuzz135-models.test.ts`・tests 分野の glm) の既知の違い D0087 (STEP_REASON「半減で道筋が違う」) に
+   「rStats.js の逸脱度が R 以下」の条件を足し、rStats.js が少し悪い所で止まる件 (D1419 型) が他の family に紛れていないか洗い出す。
+2. glm の半減の後の収束の判定 (D1419: 半減した一歩の後の小さな変化を収束と見る) を直すかを決めて、直すなら直す (glm の中心
+   なので全体の試験・Linux)。
+3. glm の網羅の配列 (tests 分野) に family = negative.binomial と、それとの epsilon・maxit (エラーの水準を含む) の組を足す
+   (todo の `["glm", "family", "negative.binomial"]` を埋める)。tests 分野の fixture の作り直しは数時間 (R 自身が決まらない DIFF
+   が混ざる: Csurv など)。1〜3 を 1 回の作り直しでまとめる。
+
 **次にやること (更新)**
 1. (済、9ca1d444) fuzz-coverage の todo: regression は 91 関数すべて照合済み。`test/fuzzCoverage.test.ts` 11 件通過。コミットは
    fcc7d5dd・9ca1d444 (手元だけ、未 push)。
