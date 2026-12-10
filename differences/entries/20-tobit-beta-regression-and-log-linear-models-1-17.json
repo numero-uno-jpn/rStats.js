@@ -170,8 +170,8 @@
       },
       "version": "1.17.0",
       "text": {
-        "en": "- A response far from 1 in size (beyond 2^±30) with a location-scale distribution is fitted divided by a power of 2 and scaled back exactly: for a response near 1e-150 R's fit is right and `survreg`'s iterations were not (R's own result there is 2e-7 from its scaled unscaled fit). Near 1e150 both fail. Since 1.34.1 `survreg` itself fits a gaussian, logistic, t or extreme-value response whose spread is beyond 2^±10 divided by a power of 2 (its iterations stopped by R's rule on the response's own log-likelihood): from about 2e4 its fit had failed, and R drops coefficients from 1e5 (D1015).",
-        "ja": "- 位置・尺度の分布で、応答の大きさが 1 から遠い (2^±30 を超える) ときは、2 の冪で割って当てはめ、厳密に戻します。応答が 1e-150 程度のとき R の当てはめは正しく、`survreg` の反復は正しくありませんでした (R 自身の結果も、尺度をそろえた当てはめと 2e-7 ずれます)。1e150 程度では両方とも失敗します。 1.34.1 からは `survreg` 自身も、gaussian・logistic・t・extreme の応答の広がりが 2^±10 を超えるときは 2 の冪で割って当てはめます (反復は応答自身の対数尤度に対する R の規則で止めます)。約 2e4 からそれまでの当てはめは失敗しており、R は 1e5 から係数を落とします (D1015)。"
+        "en": "- A response far from 1 in size (beyond 2^±30) with a location-scale distribution is fitted divided by a power of 2 and scaled back exactly: for a response near 1e-150 R's fit is right and `survreg`'s iterations were not (R's own result there is 2e-7 from its scaled unscaled fit). Near 1e150 both fail. Since 1.34.1 `survreg` itself fits a gaussian, logistic, t or extreme-value response whose spread is beyond 2^±10 divided by a power of 2 (its iterations stopped by R's rule on the response's own log-likelihood): from about 2e4 its fit had failed, and R drops coefficients from 1e5 (D1015). A gaussian `tobit` whose response is beyond 2^±31 (about 2e9, or below 5e-10) already gets no summary from R (\"This model has zero rank\"; experiments/scalesilent-probe2-tobit).",
+        "ja": "- 位置・尺度の分布で、応答の大きさが 1 から遠い (2^±30 を超える) ときは、2 の冪で割って当てはめ、厳密に戻します。応答が 1e-150 程度のとき R の当てはめは正しく、`survreg` の反復は正しくありませんでした (R 自身の結果も、尺度をそろえた当てはめと 2e-7 ずれます)。1e150 程度では両方とも失敗します。 1.34.1 からは `survreg` 自身も、gaussian・logistic・t・extreme の応答の広がりが 2^±10 を超えるときは 2 の冪で割って当てはめます (反復は応答自身の対数尤度に対する R の規則で止めます)。約 2e4 からそれまでの当てはめは失敗しており、R は 1e5 から係数を落とします (D1015)。 gaussian の `tobit` で応答が 2^±31 (約 2e9、または 5e-10 未満) を超えると、R はもう要約を出しません (\"This model has zero rank\"。experiments/scalesilent-probe2-tobit)。"
       },
       "functions": [
         "survreg"
@@ -188,12 +188,14 @@
         "basis": ""
       },
       "reports": [],
-      "evidence": [],
+      "evidence": [
+        "experiments/scalesilent-probe2-tobit.R"
+      ],
       "followUp": [],
       "review": {
         "status": "reviewed",
         "by": "claude",
-        "date": "2026-11-30",
+        "date": "2026-12-10",
         "file": "differences/review/2026-11-30-claude.txt"
       },
       "notes": " Updated on 2026-12-03 (1.34.1 fuzz and fixes; experiments/check135-fix-log.md).",

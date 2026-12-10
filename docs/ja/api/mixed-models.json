@@ -2585,9 +2585,9 @@
     "ja": "{@link CoxmeOptions} を参照してください。"
   },
   "coxme#summary": {
-    "hash": "a45fbd015add",
-    "en": "Fit a Cox model with Gaussian random effects. Equivalent to R's `coxme::coxme()`.\n\nWhere the partial likelihood is monotone in a fixed effect (a binary covariate whose subjects with 1 all fail\nfirst), the fit is returned with R's warning \"Loglik converged before variable j ; coefficient may be infinite.\":\nthat coefficient, its variance and what depends on it are where the iterations stopped, not estimates (R stops at\nother values).",
-    "ja": "ガウス分布の変量効果を持つ Cox モデルを当てはめます。R の `coxme::coxme()` と同等です。\n\n部分尤度が固定効果について単調な場合 (1 を持つ対象者が最初にすべて失敗する 2 値の共変量) は、R の警告 \"Loglik converged before variable j ; coefficient may be infinite.\" つきで当てはめが返されます。その係数、その分散、それに依存するものは、反復が止まったところの値であり、推定値ではありません (R は別の値で止まります)。"
+    "hash": "83797527de2e",
+    "en": "Fit a Cox model with Gaussian random effects. Equivalent to R's `coxme::coxme()`.\n\nWhere the partial likelihood is monotone in a fixed effect (a binary covariate whose subjects with 1 all fail\nfirst), the fit is returned with R's warning \"Loglik converged before variable j ; coefficient may be infinite.\":\nthat coefficient, its variance and what depends on it are where the iterations stopped, not estimates (R stops at\nother values).\n\nTimes are compared exactly, as R's coxme: unlike {@link coxph}, times within rounding error of each other are not\nmerged into ties.",
+    "ja": "ガウス分布の変量効果を持つ Cox モデルを当てはめます。R の `coxme::coxme()` と同等です。\n\n部分尤度が固定効果について単調な場合 (1 を持つ対象者が最初にすべて失敗する 2 値の共変量) は、R の警告 \"Loglik converged before variable j ; coefficient may be infinite.\" つきで当てはめが返されます。その係数、その分散、それに依存するものは、反復が止まったところの値であり、推定値ではありません (R は別の値で止まります)。\n\n時刻は R の coxme と同じく完全一致で比べます。{@link coxph} と違い、互いに丸め誤差の範囲で近い時刻を同点にまとめません。"
   },
   "coxmeAnova#@example": {
     "hash": "f2167be5edf2",

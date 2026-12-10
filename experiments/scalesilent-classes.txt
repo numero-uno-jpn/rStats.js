@@ -16,9 +16,9 @@ emmeans-new ref_grid.new Fw poisson non-convergence, warned
 emmeans-new joint_tests.new Fw poisson non-convergence, warned; the lm case's (confounded) rows depend on scale in R too
 emmeans-new regrid.new O
 emmeans-new plot.emmGrid Fw poisson non-convergence, warned
-mixed-coxme coxme W times below about 1e-7 merged as ties (mergeTiedTimes, absolute sqrt(eps)); R's coxme does not
-mixed-coxme predict.coxme W as coxme
-mixed-coxme anova.coxme W as coxme
+mixed-coxme coxme W (fixed) times below about 1e-7 merged as ties (mergeTiedTimes, absolute sqrt(eps)); R's coxme does not
+mixed-coxme predict.coxme W (fixed) as coxme
+mixed-coxme anova.coxme W (fixed) as coxme
 mixed-new confint.lmer O
 mixed-new simulate.lmer O
 mixed-post summary.glmerMod O
@@ -58,7 +58,7 @@ regression-robust rlm F init absolute
 regression-robust summary.rlm O
 regression-robust vcov.rlm O
 regression-tobit tobit O
-regression-tobit summary.tobit W Log(scale)'s z and p not recomputed after the internal rescaling (largest |y| beyond 2^30)
+regression-tobit summary.tobit W (fixed) Log(scale)'s z and p not recomputed after the internal rescaling (largest |y| beyond 2^30)
 smoothing-models loess O
 smoothing-models predict.loess O
 smoothing-models anova.loess O

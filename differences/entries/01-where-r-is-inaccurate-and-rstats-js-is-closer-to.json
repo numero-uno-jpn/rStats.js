@@ -7007,8 +7007,8 @@
       },
       "version": "1.34.1",
       "text": {
-        "en": "| `glm` whose deviance is in tiny units (a response near 1e-8 with gaussian, quasi or poisson, near 1e8 and beyond with inverse.gaussian; y about 5e-8 in `y ~ g` with the log link) | its rule \\|dev − dev_old\\| / (\\|dev\\| + 0.1) < epsilon holds after the first iteration, the deviance being about 1e-15: iter 1, `converged`, a slope of 0.435 where the maximum likelihood fit has 0.281 (R's own fit of the response times 2^27 finds it) | the maximum likelihood fit (1.34.1): the 0.1 of the rule is taken in the deviance's units (the response to the power 2 − p of the variance mu^p, times the prior weights) where these are below 2^-20, the same rule as for the response and weights divided by powers of 2; more iterations (with `maxit = 3` such a fit may end unconverged where R's stopped after one) |",
-        "ja": "| 逸脱度の単位が非常に小さい `glm` (gaussian・quasi・poisson で応答が 1e-8 付近、inverse.gaussian で 1e8 以上。log リンクの `y ~ g` で y が約 5e-8) | 規則 \\|dev − dev_old\\| / (\\|dev\\| + 0.1) < epsilon が、逸脱度が約 1e-15 のため 1 回目の反復の後で成り立つ。iter 1 で `converged`、傾き 0.435 (最尤は 0.281。応答を 2^27 倍した R 自身の当てはめがそれを与える) | 最尤の当てはめ (1.34.1)。規則の 0.1 を、逸脱度の単位 (分散 mu^p の応答の 2 − p 乗と事前の重み) が 2^-20 未満のときはその単位で取る (応答と重みを 2 のべきで割った当てはめと同じ規則)。反復は増える (`maxit = 3` では R が 1 回で止まる所で収束しないまま終わることがある) |"
+        "en": "| `glm` whose deviance is in tiny units (a response near 1e-8 with gaussian, quasi or poisson, near 1e8 and beyond with inverse.gaussian; y about 5e-8 in `y ~ g` with the log link) | its rule \\|dev − dev_old\\| / (\\|dev\\| + 0.1) < epsilon holds after the first iteration, the deviance being about 1e-15: iter 1, `converged`, a slope of 0.435 where the maximum likelihood fit has 0.281 (R's own fit of the response times 2^27 finds it) | the maximum likelihood fit (1.34.1): the 0.1 of the rule is taken in the deviance's units (the response to the power 2 − p of the variance mu^p, times the prior weights) where these are below 2^-20, the same rule as for the response and weights divided by powers of 2; more iterations (with `maxit = 3` such a fit may end unconverged where R's stopped after one); at 2^-100 (a poisson response near 1e-30) the iterations from the start y + 0.1 move the log link by about one per step, so `maxit` 25 ends them: rStats.js warns \"glm.fit: algorithm did not converge\" with the intercept at -27.30, where R reports `converged` at iteration 22 (-24.30; the maximum is about -68.8; experiments/scalesilent-probe4-alias-glm) |",
+        "ja": "| 逸脱度の単位が非常に小さい `glm` (gaussian・quasi・poisson で応答が 1e-8 付近、inverse.gaussian で 1e8 以上。log リンクの `y ~ g` で y が約 5e-8) | 規則 \\|dev − dev_old\\| / (\\|dev\\| + 0.1) < epsilon が、逸脱度が約 1e-15 のため 1 回目の反復の後で成り立つ。iter 1 で `converged`、傾き 0.435 (最尤は 0.281。応答を 2^27 倍した R 自身の当てはめがそれを与える) | 最尤の当てはめ (1.34.1)。規則の 0.1 を、逸脱度の単位 (分散 mu^p の応答の 2 − p 乗と事前の重み) が 2^-20 未満のときはその単位で取る (応答と重みを 2 のべきで割った当てはめと同じ規則)。反復は増える (`maxit = 3` では R が 1 回で止まる所で収束しないまま終わることがある)。2^-100 (poisson で応答が約 1e-30) では、初期値 y + 0.1 からの反復は log リンクを 1 歩に約 1 しか動かさないため `maxit` 25 で終わる。rStats.js は切片 -27.30 で \"glm.fit: algorithm did not converge\" と警告し、R は 22 回目で `converged` を返す (-24.30。最尤は約 -68.8。experiments/scalesilent-probe4-alias-glm) |"
       },
       "functions": [
         "glm"
@@ -7030,13 +7030,14 @@
       "evidence": [
         "experiments/check135-fix-log.md",
         "experiments/check135-models-probe2.R",
-        "test/fix135-models.test.ts"
+        "test/fix135-models.test.ts",
+        "experiments/scalesilent-probe4-alias-glm.R"
       ],
       "followUp": [],
       "review": {
         "status": "reviewed",
         "by": "claude",
-        "date": "2026-12-03",
+        "date": "2026-12-10",
         "file": "differences/review/2026-12-03-claude.txt"
       },
       "notes": "",

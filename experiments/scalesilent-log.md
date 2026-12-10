@@ -130,3 +130,20 @@ near the data's size and scale back exactly) or a clear error, as the 43 functio
 F and Fw (48): nothing to fix in rStats.js. The audit itself could learn: vi and other variances in `data` (s^2),
 std.dev, cov, sigma2, xmin, init, newmods, Kalman's mod, spline objects' coefficients, and dropping warned results.
 R is silently wrong where rStats.js warns for the poisson fits (glm stops at -24.30 with converged TRUE).
+
+## 5. The two W fixed (the user's decision, 2026-12-10)
+
+- coxme: before changing it, R's handling of close times (scalesilent-probe5-coxme-ties.R): right-censored, a time
+  4 ulp, 1e-9 or 1e-6 above a tied one is a distinct time in R's coxme (coxph merges all three), and the times times
+  1e-9 give the unscaled fit; (start, stop], a start 4 ulp or 1e-9 below another subject's stop is apart from it too,
+  and the times times 2^-40 give the same fit. A first try of the (start, stop] probe passed the data through
+  jsonlite with 15 digits, and R's null log-likelihood differed from rStats.js's by 0.06: the printed data were not
+  the same doubles (sums of tenths, 0.30000000000000004); with the data written once and read by both (part 2) they
+  agree. A copy of src/ without the merge gave R's null log-likelihoods in all four variants. Fixed: coxme takes the
+  times as given (src/models/coxme.ts, the merge and its import removed; the TSDoc says so). Its integrated
+  log-likelihoods are R's or higher (R's inner iterations stop earlier, as D1404).
+- tobit: `unscale` recomputes Log(scale)'s z (value / se) and p (2 pnorm(-|z|)), as survreg's own scaling already did
+  (survreg.ts). At y·2^31 z is 172.3 (25.2486 / 0.1465) for -7.446 before.
+- Tests: test/scalesilent.test.ts (coxme's times scaled by 2^±40 and 2^-24, R's null log-likelihoods of the four
+  (start, stop] variants; tobit's Log(scale) z beyond 2^30 and the coefficients' rows). All three fail on the old
+  code. The 19 test files that use coxme or tobit pass (333 tests).

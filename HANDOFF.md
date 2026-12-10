@@ -1,6 +1,43 @@
 # 引継ぎ: rStats.js (外部レビュー対応 2026-10-30〜11-04、1.0.0 への準備 11-04〜)
 
-## 1.41.0 を公開した (2026-12-10、セッション 67): 次のセッションはここから
+## 極端な尺度で黙る 102 関数の調査と 2 件の修正 (2026-12-10、セッション 68): 次のセッションはここから
+
+**状態**: 公開済みの最新は 1.41.0 のまま。作業ブランチ `dev/scale-silent` (main 441be26d から、**手元だけ・未 push**)。
+コミット 4ee20c7a (調査) の後に、2 件の修正・試験・文書を積んだ (このセッションの最後のコミット)。CHANGELOG は Unreleased。
+公開するかどうか、版 (1.41.1 の案) はユーザーが決める。公開の前に Linux の試験 (記憶 feedback-rstats-linux-before-release)。
+
+**調査** (下のセッション 66 の「残っていること」の 1 番、記録 `experiments/scalesilent-log.md`)
+- `experiments/edgeall-scale-silent.txt` の 102 関数を、R なしの仕分け → 監査の幅を抑えた再実行 → probe → R で確かめる、の順で
+  すべて分類した (`experiments/scalesilent-classes.txt`、diff で漏れなしを確認): F 30 (監査の誤検出)・Fw 18 (警告つき。
+  ポアソンの非収束など)・O 50 (データが 1e±300 付近のときだけ 2 乗が溢れる)・W 4 (本物)。
+- 監査に `FUZZ_METAMORPHIC_LIMIT` を足した (test/helpers/metamorphic.ts。500・250 で流し直すと O と本物が分かれる。先頭の
+  コメントに読み方と既知の誤検出の型)。
+- R で確かめたこと (experiments/scalesilent-probe1〜5): R の coxme は時刻をまったくまとめない (4 ulp の差も別の時刻)、
+  coxph・survfit はまとめる (timefix)。R の glm (poisson) は y·2^-100 で −24.30 を `converged` と返す (rStats.js は警告)。
+  R の tobit は 2^±31 から要約を出さない。alias の 1e-12 の切り捨ては R も同じ。
+
+**直したもの** (ユーザーの指示「W の 2 件を推奨どおり直して」)
+1. coxme (と predict・anova・emmeans): 時刻を `mergeTiedTimes` でまとめるのをやめた (R の coxme と同じく完全一致)。時刻が
+   約 1e-7 未満だと警告なしに当てはめが変わっていた。src/models/coxme.ts、TSDoc と日本語版 API の訳も。
+2. summary.tobit: y の最大が 2^±30 の外のときの内部の尺度変換で、Log(scale) の行の z と p を計算し直す (src/models/tobit.ts の
+   unscale、survreg.ts と同じ形)。
+- 試験 `test/scalesilent.test.ts` (3 件、古いコードでは 3 件とも落ちる)。coxme・tobit を使う 19 ファイル 333 件は通過。
+  Mac の全体 (Node 24): 11984 通過・1 失敗 (基準 11981 + 3)。失敗は rExperimentCheck (probe4 の R が `unclass` を使った) で、
+  直して rExperimentCheck・differences・scalesilent の試験は通過。`tsc` 通る。Linux は未実施。
+- 文書: CHANGELOG (Unreleased)、差異 D1012 (glm の 2^-100) と D0764 (R の tobit の 2^±31) に 1 文ずつ、手引き 4 章 (英日) に
+  時刻の同点の扱いの段落、記憶 rstats-metamorphic-audit。
+
+**残っていること (候補)**
+0. デモの [実行] のモーダル: 内容が縦に長いとき、右端のスクロールバーをつかむとモーダルが閉じる (ユーザーの報告)。原因は
+   demo/runModal.js:103-106 の背景クリックの判定 (`mousedown` の target が dialog 自身なら閉じる) で、スクロールしているのが
+   dialog 要素そのものなのでスクロールバーの押下も同じ target になる。推奨の直し方 (getBoundingClientRect の外側だけ閉じる) を
+   ユーザーに提案済み、返事待ち (直すか、どのブランチか)。
+1. このブランチの公開 (1.41.1 の案)。
+2. O の 50 関数: 直すなら 2 の冪で割って戻すか、はっきりしたエラーに。今の方針 (実用で効くものだけ) なら記録のまま。
+3. 監査の誤検出の型を監査自身に教える (分散の単位 s^2、std.dev・cov などの選択肢、警告を残す)。
+4. セッション 66 の残りの 2〜4 (format の数値表示の端 C、A の残り、Node 22 の precleanroomBits、D1400 の報告)。
+
+## 1.41.0 を公開した (2026-12-10、セッション 67)
 
 **状態**: 公開済みの最新は **1.41.0** (main ab656ee0、タグ v1.41.0、npm latest 1.41.0、公開後の確認済み)。作業ブランチ
 `dev/fit-state` (手元、= `archive/fit-state-1.41` を push 済み)。Issue は立てていない。下のセッション 66 の「残っていること」は
