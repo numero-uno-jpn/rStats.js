@@ -7,7 +7,7 @@ While the version is 0.x, a minor release (0.y.0) may contain breaking changes;
 they are listed under **Breaking** for each release. From 1.0.0 the project follows
 [Semantic Versioning](https://semver.org/).
 
-## Unreleased
+## 1.41.0 - 2026-12-10
 
 The state that a fit keeps for the functions that take it (the formula information for `predict` and `emmeans`, the
 inputs of `coxphResiduals`, covariances in scaled units, ...) was kept in module-level `WeakMap`s keyed by the result
