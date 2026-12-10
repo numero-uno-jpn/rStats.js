@@ -73,6 +73,8 @@ const labels: Record<string, string> = {
   dendf: "denominator df",
   deviance: "deviance",
   nullDeviance: "null deviance",
+  seTheta: "SE of theta",
+  twoLogLik: "2 x log-likelihood",
   aic: "AIC",
   AIC: "AIC",
   bic: "BIC",

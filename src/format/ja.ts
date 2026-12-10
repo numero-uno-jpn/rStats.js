@@ -330,6 +330,8 @@ const labels: Record<string, string> = {
   vcov: "共分散行列",
   vcovFrom: "共分散の出所",
   theta: "theta",
+  seTheta: "theta の標準誤差",
+  twoLogLik: "2 × 対数尤度",
   seRmean: "制限付き平均の標準誤差",
   rmean: "制限付き平均",
   medianRows: "層",
@@ -591,6 +593,7 @@ const terms: Record<string, string> = {
   "inverse.gaussian": "逆ガウス",
   "quasibinomial": "準二項",
   "quasipoisson": "準 Poisson",
+  "negative.binomial": "負の二項",
 };
 
 /** Japanese (import it and pass `{ locale: ja }` to format or print) */

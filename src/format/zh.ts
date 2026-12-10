@@ -373,6 +373,8 @@ const labels: Record<string, string> = {
   left: "左",
   right: "右",
   theta: "theta",
+  seTheta: "theta 的标准误",
+  twoLogLik: "2 × 对数似然",
   contrast: "对比",
   delta: "差值",
 };
@@ -593,6 +595,7 @@ const terms: Record<string, string> = {
   "inverse.gaussian": "逆高斯",
   quasibinomial: "拟二项",
   quasipoisson: "拟泊松",
+  "negative.binomial": "负二项",
 };
 
 /** The explanations of a test's properties (explain: true) */

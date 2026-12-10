@@ -37,8 +37,11 @@ Choices は実験の後にまとめて確認、日本語版 API の訳は私が�
   `generics.Anova2` などを残してある)。
 
 **残り (次のセッション、上から)**
-1. 全体の試験の結果を確かめる (セッション 70 の最後に Mac の Node 24 で流した。結果は下の「全体の試験」)。
-2. format: family の表示 (`Negative Binomial(theta)`)、seTheta・2 x log-lik. の行、8 言語の語 (src/format の各 locale)。
+1. (済) 全体の試験 (Mac、Node 24、format の変更の前のコミット 0 件の退行): 12040 通過・20 失敗。失敗は 7 ファイルとも新しい
+   関数の帳簿だけ (docExamples: TSDoc の例の値が「0.95...」の仮の書き方 6 件、categories、comparisons.json の台帳、
+   fuzzCoverage、demo の例、r-functions.md 英日、r-index)。既存の計算の試験で落ちたものはない。下の 4・5 で直す。
+2. (済) format: seTheta・2 x log-likelihood の行と 7 言語の語 (labels・terms の "negative.binomial")。format の試験 3 本は通過。
+   残り: family の行を R のように `Negative Binomial(theta)` と書くか (今は「negative.binomial (link: log)」と theta の行)。
 3. 端のケースの全軸の点検 (記憶 feedback-rstats-comprehensive-edge-checks): 共変量の尺度 1e±150・+1e8・+1e15、重みの尺度
    1e±200・0 の重み、offset の大きさ、完全な当てはめ、分離に近いデータ (mu → 0)、n が大きい (速さ: thetaMl は 1 回の評価が n)、
    水準の多い因子、theta が極端 (1e-8〜1e8) の glm、initTheta の端、link sqrt・identity で mu ≤ 0 に出る場合、整数でない y、

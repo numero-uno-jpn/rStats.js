@@ -373,6 +373,8 @@ const labels: Record<string, string> = {
   left: "왼쪽",
   right: "오른쪽",
   theta: "theta",
+  seTheta: "theta의 표준오차",
+  twoLogLik: "2 × 로그 가능도",
   contrast: "대비",
   delta: "델타",
 };
@@ -593,6 +595,7 @@ const terms: Record<string, string> = {
   "inverse.gaussian": "역가우스",
   quasibinomial: "준이항",
   quasipoisson: "준포아송",
+  "negative.binomial": "음이항",
 };
 
 /** The explanations of a test's properties (explain: true) */
