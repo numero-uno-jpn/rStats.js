@@ -178,6 +178,10 @@
    "cases": 770
   },
   {
+   "experiment": "fuzz1351-regression-glmnb",
+   "cases": 817
+  },
+  {
    "experiment": "fuzz1351-regression-glmnet",
    "cases": 754
   },
@@ -435,18 +439,18 @@
   }
  ],
  "totals": {
-  "functions": 823,
+  "functions": 829,
   "uncoveredFunctions": 0,
-  "keys": 3032,
+  "keys": 3047,
   "uncoveredKeys": 242,
-  "values": 1953,
-  "uncoveredValues": 261,
-  "pairs": 473381,
-  "uncoveredPairs": 95384,
-  "triples": 179755,
-  "uncoveredTriples": 65441,
-  "axisGaps": 3424,
-  "functionsWithAxisGaps": 583
+  "values": 1964,
+  "uncoveredValues": 262,
+  "pairs": 478744,
+  "uncoveredPairs": 97249,
+  "triples": 179915,
+  "uncoveredTriples": 65561,
+  "axisGaps": 3427,
+  "functionsWithAxisGaps": 586
  },
  "areas": {
   "causal": {
@@ -590,18 +594,18 @@
    "functionsWithAxisGaps": 2
   },
   "regression": {
-   "functions": 85,
+   "functions": 91,
    "uncoveredFunctions": 0,
-   "keys": 237,
+   "keys": 251,
    "uncoveredKeys": 0,
-   "values": 167,
+   "values": 176,
    "uncoveredValues": 0,
-   "pairs": 55041,
-   "uncoveredPairs": 5423,
-   "triples": 26526,
-   "uncoveredTriples": 1892,
-   "axisGaps": 54,
-   "functionsWithAxisGaps": 42
+   "pairs": 59089,
+   "uncoveredPairs": 6239,
+   "triples": 26686,
+   "uncoveredTriples": 2012,
+   "axisGaps": 57,
+   "functionsWithAxisGaps": 45
   },
   "smoothing": {
    "functions": 27,
@@ -634,12 +638,12 @@
   "tests": {
    "functions": 261,
    "uncoveredFunctions": 0,
-   "keys": 1124,
+   "keys": 1125,
    "uncoveredKeys": 144,
-   "values": 989,
-   "uncoveredValues": 102,
-   "pairs": 169689,
-   "uncoveredPairs": 49895,
+   "values": 991,
+   "uncoveredValues": 103,
+   "pairs": 171004,
+   "uncoveredPairs": 50944,
    "triples": 54730,
    "uncoveredTriples": 21599,
    "axisGaps": 1329,
@@ -2593,6 +2597,11 @@
    [
     "glm",
     "family",
+    "negative.binomial"
+   ],
+   [
+    "glm",
+    "family",
     "poisson"
    ],
    [
@@ -3466,8 +3475,8 @@
     "627e79e2a3f8"
    ],
    "geeglm": [
-    616,
-    "4a567c810034"
+    1152,
+    "8597c61511e1"
    ],
    "geePredict": [
     72,
@@ -3488,6 +3497,14 @@
    "getInitial": [
     33,
     "feeede180bb1"
+   ],
+   "glmNb": [
+    98,
+    "ad2acacfe33d"
+   ],
+   "glmNbAnova": [
+    15,
+    "470827bef651"
    ],
    "glmnet": [
     220,
@@ -3564,6 +3581,10 @@
    "multinomVcov": [
     43,
     "364e9725bfa6"
+   ],
+   "negativeBinomial": [
+    23,
+    "4b788fb82c0a"
    ],
    "nls": [
     172,
@@ -3708,6 +3729,18 @@
    "SSweibull": [
     15,
     "470827bef651"
+   ],
+   "thetaMd": [
+    48,
+    "9e5e1a8ea9e2"
+   ],
+   "thetaMl": [
+    48,
+    "9e5e1a8ea9e2"
+   ],
+   "thetaMm": [
+    48,
+    "9e5e1a8ea9e2"
    ],
    "tobit": [
     412,
@@ -3882,8 +3915,8 @@
     "d301bef58acd"
    ],
    "glm": [
-    1873,
-    "aa2fd71908ad"
+    2482,
+    "5a6b94a8cf37"
    ],
    "glmAnova": [
     345,
@@ -4165,6 +4198,10 @@
     299,
     "b4b93959322e"
    ],
+   "svyglm": [
+    440,
+    "e873f27a14a6"
+   ],
    "timeROC": [
     3,
     "f69687de6ec7"
@@ -4352,8 +4389,8 @@
     "8f3f8865b58d"
    ],
    "geeglm": [
-    174,
-    "2e6b2193f551"
+    294,
+    "d88d6f0890d6"
    ],
    "geePredict": [
     58,
@@ -21315,15 +21352,15 @@
     "optionsCombined": 510
    },
    "axisGaps": [],
-   "factors": 31,
+   "factors": 33,
    "groups": 2,
    "pairs": {
-    "total": 3434,
-    "uncovered": 616
+    "total": 4129,
+    "uncovered": 1152
    },
    "triples": {
-    "total": 1544,
-    "uncovered": 174
+    "total": 1704,
+    "uncovered": 294
    }
   },
   "geePredict": {
@@ -21510,6 +21547,100 @@
    "pairs": {
     "total": 213,
     "uncovered": 33
+   },
+   "triples": {
+    "total": 0,
+    "uncovered": 0
+   }
+  },
+  "glmNb": {
+   "area": "regression",
+   "r": [
+    "MASS::glm.nb"
+   ],
+   "direct": 241,
+   "via": 81,
+   "keys": {
+    "link": 172,
+    "start": 85,
+    "weights": 127,
+    "offset": 109,
+    "contrasts": 65,
+    "levels": 55,
+    "initTheta": 124,
+    "maxit": 101,
+    "intercept": 70,
+    "link.power": 94
+   },
+   "values": {
+    "link=1/mu^2": 1,
+    "link=cauchit": 1,
+    "link=cloglog": 1,
+    "link=identity": 24,
+    "link=inverse": 1,
+    "link=log": 24,
+    "link=logit": 1,
+    "link=probit": 1,
+    "link=sqrt": 24
+   },
+   "axes": {
+    "na": 74,
+    "ties": 80,
+    "constant": 56,
+    "single": 1,
+    "smallN": 84,
+    "largeN": 1,
+    "scaleHuge": 67,
+    "scaleTiny": 72,
+    "pow2": 83,
+    "offset": 87,
+    "outlier": 70,
+    "weights0": 44,
+    "weightsExtreme": 40,
+    "weightsFrac": 42,
+    "singular": 84,
+    "optionsCombined": 163
+   },
+   "axisGaps": [],
+   "factors": 25,
+   "groups": 0,
+   "pairs": {
+    "total": 1596,
+    "uncovered": 98
+   },
+   "triples": {
+    "total": 0,
+    "uncovered": 0
+   }
+  },
+  "glmNbAnova": {
+   "area": "regression",
+   "r": [
+    "MASS::anova.negbin"
+   ],
+   "direct": 81,
+   "via": 0,
+   "keys": {},
+   "values": {},
+   "axes": {
+    "na": 33,
+    "ties": 28,
+    "constant": 27,
+    "single": 1,
+    "smallN": 32,
+    "largeN": 1,
+    "scaleHuge": 28,
+    "scaleTiny": 29,
+    "pow2": 34,
+    "offset": 33,
+    "outlier": 26
+   },
+   "axisGaps": [],
+   "factors": 11,
+   "groups": 0,
+   "pairs": {
+    "total": 213,
+    "uncovered": 15
    },
    "triples": {
     "total": 0,
@@ -22308,6 +22439,42 @@
    "pairs": {
     "total": 217,
     "uncovered": 43
+   },
+   "triples": {
+    "total": 0,
+    "uncovered": 0
+   }
+  },
+  "negativeBinomial": {
+   "area": "regression",
+   "r": [
+    "MASS::negative.binomial"
+   ],
+   "direct": 228,
+   "via": 0,
+   "keys": {
+    "power": 110
+   },
+   "values": {},
+   "axes": {
+    "na": 99,
+    "ties": 77,
+    "constant": 78,
+    "single": 1,
+    "smallN": 100,
+    "largeN": 1,
+    "scaleHuge": 83,
+    "scaleTiny": 81,
+    "pow2": 99,
+    "offset": 109,
+    "outlier": 77
+   },
+   "axisGaps": [],
+   "factors": 12,
+   "groups": 0,
+   "pairs": {
+    "total": 323,
+    "uncovered": 23
    },
    "triples": {
     "total": 0,
@@ -23748,6 +23915,129 @@
    "pairs": {
     "total": 213,
     "uncovered": 15
+   },
+   "triples": {
+    "total": 0,
+    "uncovered": 0
+   }
+  },
+  "thetaMd": {
+   "area": "regression",
+   "r": [
+    "MASS::theta.md"
+   ],
+   "direct": 89,
+   "via": 0,
+   "keys": {
+    "weights": 54
+   },
+   "values": {},
+   "axes": {
+    "na": 36,
+    "ties": 0,
+    "constant": 33,
+    "single": 1,
+    "smallN": 37,
+    "largeN": 1,
+    "scaleHuge": 24,
+    "scaleTiny": 25,
+    "pow2": 30,
+    "offset": 31,
+    "outlier": 28,
+    "weights0": 19,
+    "weightsExtreme": 20,
+    "weightsFrac": 17
+   },
+   "axisGaps": [
+    "ties"
+   ],
+   "factors": 15,
+   "groups": 0,
+   "pairs": {
+    "total": 407,
+    "uncovered": 48
+   },
+   "triples": {
+    "total": 0,
+    "uncovered": 0
+   }
+  },
+  "thetaMl": {
+   "area": "regression",
+   "r": [
+    "MASS::theta.ml"
+   ],
+   "direct": 85,
+   "via": 0,
+   "keys": {
+    "weights": 52
+   },
+   "values": {},
+   "axes": {
+    "na": 31,
+    "ties": 0,
+    "constant": 37,
+    "single": 1,
+    "smallN": 31,
+    "largeN": 1,
+    "scaleHuge": 24,
+    "scaleTiny": 24,
+    "pow2": 31,
+    "offset": 32,
+    "outlier": 26,
+    "weights0": 18,
+    "weightsExtreme": 17,
+    "weightsFrac": 17
+   },
+   "axisGaps": [
+    "ties"
+   ],
+   "factors": 15,
+   "groups": 0,
+   "pairs": {
+    "total": 407,
+    "uncovered": 48
+   },
+   "triples": {
+    "total": 0,
+    "uncovered": 0
+   }
+  },
+  "thetaMm": {
+   "area": "regression",
+   "r": [
+    "MASS::theta.mm"
+   ],
+   "direct": 92,
+   "via": 0,
+   "keys": {
+    "weights": 59
+   },
+   "values": {},
+   "axes": {
+    "na": 39,
+    "ties": 0,
+    "constant": 33,
+    "single": 1,
+    "smallN": 38,
+    "largeN": 1,
+    "scaleHuge": 25,
+    "scaleTiny": 27,
+    "pow2": 31,
+    "offset": 34,
+    "outlier": 30,
+    "weights0": 20,
+    "weightsExtreme": 22,
+    "weightsFrac": 19
+   },
+   "axisGaps": [
+    "ties"
+   ],
+   "factors": 15,
+   "groups": 0,
+   "pairs": {
+    "total": 407,
+    "uncovered": 48
    },
    "triples": {
     "total": 0,
@@ -29469,22 +29759,23 @@
    "r": [
     "glm"
    ],
-   "direct": 525,
-   "via": 2012,
+   "direct": 526,
+   "via": 2240,
    "keys": {
-    "weights": 525,
-    "offset": 525,
+    "weights": 683,
+    "offset": 622,
     "contrasts": 0,
     "levels": 0,
     "family": 0,
     "link": 0,
     "start": 0,
-    "epsilon": 794,
-    "maxit": 767,
+    "epsilon": 1022,
+    "maxit": 995,
     "intercept": 0,
-    "family.family": 1385,
-    "family.link": 817,
+    "family.family": 1614,
+    "family.link": 905,
     "family.variance": 126,
+    "family.theta": 228,
     "family.link.power": 0,
     "link.power": 0
    },
@@ -29493,6 +29784,7 @@
     "family=binomial": 0,
     "family=gaussian": 0,
     "family=inverse.gaussian": 0,
+    "family=negative.binomial": 0,
     "family=poisson": 0,
     "family=quasi": 0,
     "family=quasibinomial": 0,
@@ -29510,19 +29802,20 @@
     "family.family=binomial": 360,
     "family.family=gaussian": 90,
     "family.family=inverse.gaussian": 121,
+    "family.family=negative.binomial": 229,
     "family.family=poisson": 250,
     "family.family=quasi": 126,
     "family.family=quasibinomial": 113,
     "family.family=quasipoisson": 108,
-    "family.link=1/mu^2": 17,
+    "family.link=1/mu^2": 18,
     "family.link=cauchit": 44,
     "family.link=cloglog": 61,
-    "family.link=identity": 155,
-    "family.link=inverse": 104,
-    "family.link=log": 226,
-    "family.link=logit": 70,
+    "family.link=identity": 185,
+    "family.link=inverse": 105,
+    "family.link=log": 253,
+    "family.link=logit": 71,
     "family.link=probit": 69,
-    "family.link=sqrt": 71,
+    "family.link=sqrt": 99,
     "family.variance=constant": 31,
     "family.variance=mu": 36,
     "family.variance=mu(1-mu)": 0,
@@ -29558,11 +29851,11 @@
     "separation",
     "singular"
    ],
-   "factors": 29,
+   "factors": 31,
    "groups": 0,
    "pairs": {
-    "total": 3208,
-    "uncovered": 1873
+    "total": 3960,
+    "uncovered": 2482
    },
    "triples": {
     "total": 0,
@@ -30196,7 +30489,7 @@
     "summary"
    ],
    "direct": 0,
-   "via": 645,
+   "via": 1115,
    "keys": {
     "dispersion": 77
    },
@@ -37846,11 +38139,11 @@
    "axisGaps": [
     "single"
    ],
-   "factors": 21,
+   "factors": 23,
    "groups": 0,
    "pairs": {
-    "total": 1679,
-    "uncovered": 0
+    "total": 2242,
+    "uncovered": 440
    },
    "triples": {
     "total": 0,
