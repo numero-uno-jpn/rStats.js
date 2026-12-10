@@ -103,6 +103,9 @@ export function svyglm(x: MatrixInput | Sample, y: Sample, options: SvyglmOption
   checkOptions(nestedOptions(options, "family.link"), SVYGLM_FAMILY_LINK_KEYS, "svyglm", "family.link"); // generated: option-keys.mjs
   checkOptions(nestedOptions(options, "link"), SVYGLM_FAMILY_LINK_KEYS, "svyglm", "link"); // generated: option-keys.mjs
   const { weights, family, link, epsilon, maxit } = options;
+  if (family === "negative.binomial" || (typeof family === "object" && family !== null && family.family === "negative.binomial")) {
+    throw new RangeError("the negative.binomial family is not available in svyglm");
+  }
   if (weights === undefined) throw new RangeError("'weights' must be given");
   const w = Array.from(weights);
   if (w.length !== y.length) throw new RangeError("'weights' must have the length of 'y'");

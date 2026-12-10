@@ -4,10 +4,10 @@
 import { describe, expect, it } from "vitest";
 import { readFileSync } from "node:fs";
 import {
-  coeftest, glmCooksDistance, glmCovratio, glmDfbeta, glmDfbetas, glmDffits, glmHatvalues, glmPredict, glmResiduals, glmRstandard, glmRstudent, vcovHC,
+  coeftest, glm, svyglm, glmCooksDistance, glmCovratio, glmDfbeta, glmDfbetas, glmDffits, glmHatvalues, glmPredict, glmResiduals, glmRstandard, glmRstudent, vcovHC,
 } from "../src/entries/tests.js";
 import { add1, drop1, extractAIC, step, stepAIC } from "../src/entries/tests.js";
-import { glmNb } from "../src/entries/regression.js";
+import { geeglm, glmNb, negativeBinomial } from "../src/entries/regression.js";
 import { emmeans, emmSummary, pairs } from "../src/entries/emmeans.js";
 
 const fx = JSON.parse(readFileSync(new URL("./fixtures/glmnb142.json", import.meta.url), "utf8")) as Record<string, any>;
@@ -117,5 +117,18 @@ describe("emmeans, sandwich and coeftest", () => {
     expect(c.statisticName).toBe("z value");
     const h = coeftest(m1, { vcov: vcovHC(m1, { type: "HC1" }) });
     close("coeftest HC1", [...h.stdError, ...h.statistic, ...h.pValue], nums([1, 2, 3].flatMap((j) => (G.coeftest_HC as number[][]).map((r) => r[j]))), 1e-6);
+  });
+});
+
+describe("the family with theta known, elsewhere", () => {
+  it("emmeans of a glm with negativeBinomial(2): the residual df, as R", () => {
+    const g = glm("Days ~ Sex + Age", d, { family: negativeBinomial(2), epsilon: 1e-14, maxit: 500 });
+    const s = emmSummary(emmeans(g, "~ Age"), { infer: [true, false] });
+    const e = G.emmeans_fixed;
+    for (const c of ["emmean", "SE", "df"]) close(c, s.data[c] as number[], (e[c] as unknown[]).map((v) => (v === null ? Infinity : Number(v))), 1e-6);
+  });
+  it("svyglm and geeglm do not take it", () => {
+    expect(() => svyglm([1, 2, 3, 4], [1, 0, 3, 2], { weights: [1, 1, 1, 1], family: negativeBinomial(2) })).toThrow(/not available in svyglm/);
+    expect(() => geeglm("Days ~ Sex", d, { id: d.z!, family: negativeBinomial(2) })).toThrow(/not available in geeglm/);
   });
 });

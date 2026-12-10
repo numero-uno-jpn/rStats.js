@@ -648,6 +648,9 @@ export function geeglm(formula: string, data: DataFrame, options: GeeOptions): G
   checkOptions(nestedOptions(options, "family.link"), GEEGLM_FAMILY_LINK_KEYS, "geeglm", "family.link"); // generated: option-keys.mjs
   checkOptions(nestedOptions(options, "link"), GEEGLM_FAMILY_LINK_KEYS, "geeglm", "link"); // generated: option-keys.mjs
   if (options.id === undefined) throw new TypeError("id is required");
+  if (options.family === "negative.binomial" || (typeof options.family === "object" && options.family !== null && options.family.family === "negative.binomial")) {
+    throw new RangeError("the negative.binomial family is not available in geeglm");
+  }
   const corstr = options.corstr ?? "independence";
   if (!["independence", "exchangeable", "ar1", "unstructured", "userdefined", "fixed"].includes(corstr)) throw new RangeError("unknown working correlation");
   const requestedStdErr = options["std.err"] as string | undefined;
