@@ -240,7 +240,10 @@ export function metamorphicAudit(experiment: string, cases: readonly { fn: strin
           // the data taken near the ends of the range of doubles (largest near 2^1000, smallest nonzero near 2^-1000),
           // not past them: data already near 1e300 are not scaled up again
           const { max, min } = dataRange(c.input);
-          const up = Math.min(600, Math.floor(1000 - Math.log2(max))), down = Math.max(-600, Math.ceil(-1000 - Math.log2(min)));
+          // FUZZ_METAMORPHIC_LIMIT (default 1000): the data's ends taken to 2^±limit; 500 keeps squares, 250 fourth
+          // powers in the range, which tells a sum of squares leaving it from other causes (experiments/scalesilent-log.md)
+          const limit = Number(process.env.FUZZ_METAMORPHIC_LIMIT ?? 1000);
+          const up = Math.min(600, Math.floor(limit - Math.log2(max))), down = Math.max(-600, Math.ceil(-limit - Math.log2(min)));
           for (const e of [up, down].filter((v) => Math.abs(v) >= 100)) {
             const x = at(e).a;
             if (!x.ok) { write({ fn, index: i, kind: "scale", e, error: x.error, rules: rules.size, opts: c.opts }); continue; }
