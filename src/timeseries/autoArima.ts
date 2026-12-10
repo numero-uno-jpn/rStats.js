@@ -3,7 +3,7 @@
 // and Khandakar (2008) with forecast's neighbour order, Arima's CSS-ML AICc as the criterion, and the rejection of
 // models with a root of modulus below 1.01. No R or package source was read.
 
-import { minRootModulus } from "./arima.js";
+import { arimaFields, minRootModulus } from "./arima.js";
 import { boxCoxLambda, forecastArima, forecastArimaFixed, ndiffs, type ForecastArimaResult } from "./forecastArima.js";
 import { nsdiffs } from "./stl.js";
 import { tsInput } from "./input.js";
@@ -144,7 +144,7 @@ export function autoArima(y: readonly number[], options: AutoArimaOptions = {}):
   if (obs.length < 2) throw new RangeError("Not enough data to proceed");
   if (obs.every((v) => v === obs[0])) {
     const fit = forecastArimaFixed(x, { frequency: m, includeConstant: true }, [obs[0]!]);
-    return reported("autoArima", { ...fit, trace: [{ order: [0, 0, 0], seasonal: [0, 0, 0], constant: true, ic: fit.aicc }] });
+    return reported("autoArima", { ...arimaFields(fit), trace: [{ order: [0, 0, 0], seasonal: [0, 0, 0], constant: true, ic: fit.aicc }] });
   }
   // R's errors for a negative d or one between 0 and 1 (no model found; "bad value for 'lag' or 'differences'"), and a
   // fraction above 1 truncated by R's differences (experiments/check1351-p2k-autoarima-probe1.txt); D the same where
@@ -214,7 +214,7 @@ export function autoArima(y: readonly number[], options: AutoArimaOptions = {}):
   let ddx = dx; for (let k = 0; k < d; k++) ddx = ddx.slice(1).map((v, i) => v - ddx[i]!);
   if (!options.xreg && lambda === null && ddx.length > 0 && ddx.every((v) => v === ddx[0])) {
     const fit = forecastArimaFixed(z0, { order: [0, d, 0], seasonal: [0, D, 0], frequency: m, includeConstant: constantAllowed }, constantAllowed ? [ddx[0]!] : []);
-    return reported("autoArima", { ...fit, warnings: [...warnings, ...fit.warnings], trace: [{ order: [0, d, 0], seasonal: [0, D, 0], constant: constantAllowed, ic: fit.aicc }] });
+    return reported("autoArima", { ...arimaFields(fit), warnings: [...warnings, ...fit.warnings], trace: [{ order: [0, d, 0], seasonal: [0, D, 0], constant: constantAllowed, ic: fit.aicc }] });
   }
 
   const fitted = new Map<string, { ic: number; fit?: ForecastArimaResult }>();
@@ -305,5 +305,6 @@ export function autoArima(y: readonly number[], options: AutoArimaOptions = {}):
     if (!chosen) throw new Error("auto.arima: no suitable ARIMA model found");
   } else chosen = fitted.get(key(best))!.fit!;
   // (the warnings of the chosen model's fit; R's auto.arima gave none on the series of experiments/check134-C-log.md, 3)
-  return reported("autoArima", { ...chosen, warnings: [...warnings, ...chosen.warnings], trace });
+  // (without the chosen fit's scaled fit: auto.arima's result forecasts from itself, as before the scaled fit was a field)
+  return reported("autoArima", { ...arimaFields(chosen), warnings: [...warnings, ...chosen.warnings], trace });
 }

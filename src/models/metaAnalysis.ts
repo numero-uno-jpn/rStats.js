@@ -13,7 +13,6 @@ import type { MatrixInput } from "../linalg/matrix.js";
 import { reported, unreported } from "../internal/warnings.js";
 import { parseFormula } from "./formula.js";
 import { design } from "./modelMatrix.js";
-import { sharedWeakMap } from "../internal/sharedWeakMap.js";
 import { attachFormulaInfo, formulaModelInfo, type FormulaModelInfo } from "./formulaPredict.js";
 import type { DataFrame } from "./modelFrame.js";
 import { ddDiv, ddMul, ddSub, twoProd, twoSum } from "../special/dd.js";
@@ -255,6 +254,14 @@ export interface RmaResult {
   tau2Null: number;
   /** The user-defined weights (`weights`), or null when the fit used the inverse-variance weights (1.35.0). */
   weights: number[] | null;
+  /**
+   * What the fit's design is rebuilt from on new data (the terms, factor levels, contrasts, the state of calls such as
+   * `poly()`, the data and the rows used): the predictions on new data and `emmeans` use it. Plain data, so a copy of
+   * the fit (a spread or JSON) works as the fit. R has no such element (R keeps the like in `terms` and `xlevels`).
+   */
+  formulaInfo?: FormulaModelInfo;
+  /** The measure of the escalc result given (for the back-transformation of `emmprep` and `emmeans`). R has no such element. */
+  escalcMeasure?: EscalcMeasure;
 }
 /** Options for {@link confintRma}.
  * @category Meta-analysis
@@ -1202,10 +1209,10 @@ function escalcCounts(measure: "IRR" | "IRD" | "PLO" | "PLN" | "PR" | "IRLN", op
   return { yi, vi, measure, warnings };
 }
 
-const RMA_MEASURE = sharedWeakMap<object, EscalcMeasure>("rmaMeasure");
-/** The measure of an rma fit of an escalc result (for emmprep's back-transformation). @internal */
+/** The measure of an rma fit of an escalc result (its field `escalcMeasure`: emmprep's back-transformation). @internal */
 export function rmaMeasureOf(fit: object): EscalcMeasure | undefined {
-  return RMA_MEASURE.get(fit);
+  const m = typeof fit === "object" && fit !== null ? (fit as { escalcMeasure?: unknown }).escalcMeasure : undefined;
+  return typeof m === "string" ? (m as EscalcMeasure) : undefined;
 }
 
 /** The fit with its moderators' formula information kept (emmprep), when the moderators were a formula. */
@@ -1447,7 +1454,7 @@ export function rma(
       weights: userWeights,
     }),
   );
-  if (isEscalc) RMA_MEASURE.set(out, (yi as EscalcResult).measure);
+  if (isEscalc) (out as RmaResult).escalcMeasure = (yi as EscalcResult).measure;
   return out;
 }
 

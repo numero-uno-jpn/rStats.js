@@ -367,14 +367,14 @@ export function survTableData(fit: SurvfitResult, options: SurvTableDataOptions 
 export function coxphForestData(fit: CoxphFormulaResult) {
   const fr = coxphFrameOf(fit);
   if (fr === undefined) throw new TypeError("coxphForestData needs a coxph fit from a formula");
-  const d = fr.frame.design;
+  const d = fr.frame;
   const rows: Record<string, number | string | boolean>[] = [];
   const nAll = fit.rows.length;
-  d.terms.termLabels.forEach((label, t) => {
+  d.termLabels.forEach((label, t) => {
     const cols = fit.assign.flatMap((a, j) => (a === t + 1 ? [j] : []));
     if (cols.length === 0) return;
-    const vars = d.terms.terms[t]!;
-    const fv = vars.length === 1 ? d.frame.variables[vars[0]!] : undefined;
+    const vars = d.terms[t]!;
+    const fv = vars.length === 1 ? d.variables[vars[0]!] : undefined;
     const row = (j: number, level: string, n: number) => ({
       term: label,
       level,

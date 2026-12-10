@@ -354,6 +354,11 @@
     "en": "Whether the decomposition was computed with `lapack: true` (R's `attr(, \"useLAPACK\")`).",
     "ja": "分解が `lapack: true` で計算されたかどうかです (R の `attr(, \"useLAPACK\")` です)。"
   },
+  "QR.weightExponent#summary": {
+    "hash": "611dfdd9c876",
+    "en": "Only in the `qr` of an {@link lm} fit with weights so large that the decomposition with them overflowed: the\ndecomposition is that of the model matrix with the weights divided by 2^weightExponent (`predict`, `vcovHC` and\n`emmeans` use it). R has no such element.",
+    "ja": "重みが大きすぎて、重みを付けた分解がオーバーフローした {@link lm} の当てはめの `qr` にだけあります。その\n分解は、重みを 2^weightExponent で割ったモデル行列の分解です (`predict`、`vcovHC`、\n`emmeans` が使います)。R にはこの要素はありません。"
+  },
   "QROptions#summary": {
     "hash": "e6ac167008c2",
     "en": "Options for {@link qr}.",

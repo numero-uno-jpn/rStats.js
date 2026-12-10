@@ -279,6 +279,11 @@
     "en": "Fitted means.",
     "ja": "当てはめた平均です。"
   },
+  "BetaregResult.formulaState#summary": {
+    "hash": "9e04d7a79e37",
+    "en": "The state of the formula's data-dependent calls (`poly()`, `scale()`, `ns()`, `bs()`, ...), with which the\npredictions on new data and `emmeans` rebuild the design (R's safe prediction). Absent without such calls. R has\nno such element.",
+    "ja": "式の中のデータに依存する呼び出し (`poly()`、`scale()`、`ns()`、`bs()`、...) の状態です。新しいデータでの\n予測と `emmeans` は、これでモデル行列を作り直します (R の safe prediction)。そのような呼び出しが無いときは\nありません。R にはこの要素はありません。"
+  },
   "BetaregResult.iterations#summary": {
     "hash": "5b987a5e2311",
     "en": "Fisher scoring iterations (rStats.js's, not R's BFGS and scoring counts).",
@@ -343,6 +348,11 @@
     "hash": "ed0d07c34541",
     "en": "Squared (weighted) correlation of the linear predictor and the link-transformed response.",
     "ja": "線形予測子とリンク変換した応答の (重み付き) 相関の 2 乗です。"
+  },
+  "BetaregResult.standardErrors#summary": {
+    "hash": "394cfebc2eaa",
+    "en": "The standard errors of the coefficients (mean, then precision), from the scaled covariance (exact where the\nvariances leave the doubles): `betaregSummary` and `betaregConfint` use them. R has no such element.",
+    "ja": "係数の標準誤差です (平均、次に精度の順)。スケーリングした共分散から求めます (分散が倍精度の範囲を\n外れても正確です)。`betaregSummary` と `betaregConfint` が使います。R にはこの要素はありません。"
   },
   "BetaregResult.type#summary": {
     "hash": "92e0b630a393",
@@ -984,6 +994,11 @@
     "en": "The Bayesian information criterion, -2 logLik + log(nobs) edf.",
     "ja": "ベイズ情報量規準です。-2 logLik + log(nobs) edf。"
   },
+  "ClmResult.clmState#summary": {
+    "hash": "56cefa3e7633",
+    "en": "The fit in its own coordinates (the problem, the estimates, the covariance, the scaling, the designs): the\nfunctions on the fit (`clmSummary`, `clmPredict`, `clmAnova`, `emmeans`, ...) use it. Plain data, so a copy of the\nfit (a spread or JSON) works as the fit. R has no such element.",
+    "ja": "当てはめ自身の座標での当てはめです (問題、推定値、共分散、スケーリング、モデル行列)。\n当てはめを受け取る関数 (`clmSummary`、`clmPredict`、`clmAnova`、`emmeans`、...) が使います。平文のデータなので、当てはめの\nコピー (スプレッドや JSON) も当てはめと同じように使えます。R にはこの要素はありません。"
+  },
   "ClmResult.coefNames#summary": {
     "hash": "7f801004dbf2",
     "en": "Their names (R's `names(coef(fit))`).",
@@ -1028,6 +1043,11 @@
     "hash": "b0def051d655",
     "en": "The formula.",
     "ja": "式です。"
+  },
+  "ClmResult.formulaInfo#summary": {
+    "hash": "51ea01ba0f23",
+    "en": "What the fit's design is rebuilt from on new data (the terms, factor levels, contrasts, the state of calls such as\n`poly()`, the data and the rows used): the predictions on new data and `emmeans` use it. Plain data, so a copy of\nthe fit (a spread or JSON) works as the fit. R has no such element (R keeps the like in `terms` and `xlevels`).",
+    "ja": "新しいデータでモデル行列を作り直すための情報です (項、因子の水準、対比、`poly()` などの呼び出しの状態、データと\n使った行)。新しいデータでの予測と `emmeans` が使います。平文のデータなので、当てはめのコピー (スプレッドや JSON) も\n当てはめと同じように使えます。R にはこの要素はありません (R では `terms` と `xlevels` が同様のものを持ちます)。"
   },
   "ClmResult.gradient#summary": {
     "hash": "1a1a3ee6b206",
@@ -1583,6 +1603,11 @@
     "hash": "5ea1b1d4f3b7",
     "en": "Fitted marginal means for the original input rows.",
     "ja": "元の入力行に対する当てはめた周辺平均です。"
+  },
+  "GeeResult.formulaState#summary": {
+    "hash": "9e04d7a79e37",
+    "en": "The state of the formula's data-dependent calls (`poly()`, `scale()`, `ns()`, `bs()`, ...), with which the\npredictions on new data and `emmeans` rebuild the design (R's safe prediction). Absent without such calls. R has\nno such element.",
+    "ja": "式の中のデータに依存する呼び出し (`poly()`、`scale()`、`ns()`、`bs()`、...) の状態です。新しいデータでの\n予測と `emmeans` は、これでモデル行列を作り直します (R の safe prediction)。そのような呼び出しが無いときは\nありません。R にはこの要素はありません。"
   },
   "GeeResult.independenceCovariance#summary": {
     "hash": "66fe5f3e5a69",
@@ -2834,6 +2859,11 @@
     "en": "Fitted probabilities, one row per observation used, one column per level.",
     "ja": "当てはめた確率です。使った観測ごとに 1 行、水準ごとに 1 列です。"
   },
+  "MultinomResult.formulaState#summary": {
+    "hash": "9e04d7a79e37",
+    "en": "The state of the formula's data-dependent calls (`poly()`, `scale()`, `ns()`, `bs()`, ...), with which the\npredictions on new data and `emmeans` rebuild the design (R's safe prediction). Absent without such calls. R has\nno such element.",
+    "ja": "式の中のデータに依存する呼び出し (`poly()`、`scale()`、`ns()`、`bs()`、...) の状態です。新しいデータでの\n予測と `emmeans` は、これでモデル行列を作り直します (R の safe prediction)。そのような呼び出しが無いときは\nありません。R にはこの要素はありません。"
+  },
   "MultinomResult.hessian#summary": {
     "hash": "2738d637257e",
     "en": "Hessian of −log L in the same order (R's `Hessian` with `Hess = TRUE`; without the decay term, as R).",
@@ -3689,6 +3719,16 @@
     "en": "Fitted category probabilities, one row per retained observation.",
     "ja": "当てはめたカテゴリ確率です。保持された観測値ごとに 1 行あります。"
   },
+  "PolrResult.formulaInfo#summary": {
+    "hash": "51ea01ba0f23",
+    "en": "What the fit's design is rebuilt from on new data (the terms, factor levels, contrasts, the state of calls such as\n`poly()`, the data and the rows used): the predictions on new data and `emmeans` use it. Plain data, so a copy of\nthe fit (a spread or JSON) works as the fit. R has no such element (R keeps the like in `terms` and `xlevels`).",
+    "ja": "新しいデータでモデル行列を作り直すための情報です (項、因子の水準、対比、`poly()` などの呼び出しの状態、データと\n使った行)。新しいデータでの予測と `emmeans` が使います。平文のデータなので、当てはめのコピー (スプレッドや JSON) も\n当てはめと同じように使えます。R にはこの要素はありません (R では `terms` と `xlevels` が同様のものを持ちます)。"
+  },
+  "PolrResult.formulaState#summary": {
+    "hash": "9e04d7a79e37",
+    "en": "The state of the formula's data-dependent calls (`poly()`, `scale()`, `ns()`, `bs()`, ...), with which the\npredictions on new data and `emmeans` rebuild the design (R's safe prediction). Absent without such calls. R has\nno such element.",
+    "ja": "式の中のデータに依存する呼び出し (`poly()`、`scale()`、`ns()`、`bs()`、...) の状態です。新しいデータでの\n予測と `emmeans` は、これでモデル行列を作り直します (R の safe prediction)。そのような呼び出しが無いときは\nありません。R にはこの要素はありません。"
+  },
   "PolrResult.linearPredictors#summary": {
     "hash": "372306edb2ac",
     "en": "Linear predictors, offset included.",
@@ -3708,6 +3748,11 @@
     "hash": "3b08e3dc9369",
     "en": "Sum of the positive case weights.",
     "ja": "正の観測値の重みの合計です。"
+  },
+  "PolrResult.polrCovariance#summary": {
+    "hash": "bfa012d3bbe0",
+    "en": "The covariance of the coefficients and the cut-points (in that order): `polrSummary`, `polrVcov` and `polrConfint` use it. R computes it from the Hessian in `vcov()`.",
+    "ja": "係数とカットポイントの共分散です (この順)。`polrSummary`、`polrVcov`、`polrConfint` が使います。R では `vcov()` でヘッセ行列から求めます。"
   },
   "PolrResult.warnings#summary": {
     "hash": "d71e04edc155",
@@ -4404,6 +4449,16 @@
     "en": "Fitted conditional quantiles for the rows of the model frame (the complete rows, those of weight 0 included).",
     "ja": "モデルフレームの行に対する、当てはめた条件付き分位点です (完全な行で、重み 0 のものも含む)。"
   },
+  "RqResult.formulaInfo#summary": {
+    "hash": "51ea01ba0f23",
+    "en": "What the fit's design is rebuilt from on new data (the terms, factor levels, contrasts, the state of calls such as\n`poly()`, the data and the rows used): the predictions on new data and `emmeans` use it. Plain data, so a copy of\nthe fit (a spread or JSON) works as the fit. R has no such element (R keeps the like in `terms` and `xlevels`).",
+    "ja": "新しいデータでモデル行列を作り直すための情報です (項、因子の水準、対比、`poly()` などの呼び出しの状態、データと\n使った行)。新しいデータでの予測と `emmeans` が使います。平文のデータなので、当てはめのコピー (スプレッドや JSON) も\n当てはめと同じように使えます。R にはこの要素はありません (R では `terms` と `xlevels` が同様のものを持ちます)。"
+  },
+  "RqResult.formulaState#summary": {
+    "hash": "9e04d7a79e37",
+    "en": "The state of the formula's data-dependent calls (`poly()`, `scale()`, `ns()`, `bs()`, ...), with which the\npredictions on new data and `emmeans` rebuild the design (R's safe prediction). Absent without such calls. R has\nno such element.",
+    "ja": "式の中のデータに依存する呼び出し (`poly()`、`scale()`、`ns()`、`bs()`、...) の状態です。新しいデータでの\n予測と `emmeans` は、これでモデル行列を作り直します (R の safe prediction)。そのような呼び出しが無いときは\nありません。R にはこの要素はありません。"
+  },
   "RqResult.iterations#summary": {
     "hash": "7cd8c62a9d13",
     "en": "Number of iterations used by the fitting procedure.",
@@ -4723,6 +4778,11 @@
     "hash": "1adbf73b7e1b",
     "en": "The right limit used.",
     "ja": "使った上限 (右の限界) です。"
+  },
+  "TobitResult.waldState#summary": {
+    "hash": "05cdd375c910",
+    "en": "The inner survreg fit's scaled covariance and coefficients (coefficient j times 2^exponent[j]): `tobitSummary`'s\nWald test uses it (a covariate near 1e±300 has a variance outside the doubles). R has no such element.",
+    "ja": "内側の survreg の当てはめの、スケーリングした共分散と係数です (係数 j に 2^exponent[j] を掛けたもの)。`tobitSummary` の\nWald 検定が使います (1e±300 付近の共変量では分散が倍精度の範囲を外れるため)。R にはこの要素はありません。"
   },
   "TobitSummaryResult#summary": {
     "hash": "1326ab267c53",

@@ -161,11 +161,12 @@ function survfitCoxphFit(fit: CoxphFormulaResult, options: SurvfitCoxphFitOption
   const kept = coxphFrameOf(fit);
   if (kept === undefined) throw new TypeError("survfitCoxph needs a fit from coxph with a formula (or the arrays)");
   const { frame, options: o } = kept;
+  const { time, status, x } = kept;
   if (o.strata !== undefined || o.start !== undefined || o.cluster !== undefined) {
     throw new RangeError("survfitCoxph: strata, clusters and counting-process data are not supported");
   }
   // the curves would need the offset in every risk score and a value of it for each profile (not implemented)
-  if (frame.design.offset !== undefined) throw new RangeError("survfitCoxph: a fit with an offset() term is not supported");
+  if (frame.hasOffset) throw new RangeError("survfitCoxph: a fit with an offset() term is not supported");
   const { start: _s, strata: _t, cluster: _c, id: _i, ...coxOptions } = o;
   const out: SurvfitCoxphOptions = { ...coxOptions };
   if (options.confType !== undefined) out.confType = options.confType;
@@ -178,7 +179,7 @@ function survfitCoxphFit(fit: CoxphFormulaResult, options: SurvfitCoxphFitOption
     out.newdata = pm.x.map((r) => (info.intercept ? r.slice(1) : r));
   }
   // the given fit's warnings were passed when it was fitted
-  return reported("survfitCoxph", unreported(() => survfitCoxphArrays(frame.time, frame.status, frame.x, out)), fit);
+  return reported("survfitCoxph", unreported(() => survfitCoxphArrays(time, status, x, out)), fit);
 }
 
 function survfitCoxphArrays(time: readonly number[], status: readonly number[], x: readonly (readonly number[])[],

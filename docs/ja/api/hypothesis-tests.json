@@ -2664,6 +2664,11 @@
     "en": "The control and the case level, as strings (`[\"0\", \"1\"]` for the `{ controls, cases }` form).",
     "ja": "対照と症例の水準を文字列で示します (`{ controls, cases }` の形式では `[\"0\", \"1\"]`)。"
   },
+  "RocResult.rocData#summary": {
+    "hash": "47a9e549b729",
+    "en": "The data the curve was built from (the response, the predictor, the observations used): `rocTest`, `rocCi` and the comparisons pair and resample them. R has no such element (pROC keeps the like in `original.response` and `original.predictor`).",
+    "ja": "曲線を作ったデータです (応答、予測変数、使った観測)。`rocTest`、`rocCi` と比較の関数が、これを組にしたりリサンプリングしたりします。R にはこの要素はありません (pROC では `original.response` と `original.predictor` が同様のものを持ちます)。"
+  },
   "RocResult.sensitivities#summary": {
     "hash": "055369a4b0aa",
     "en": "The sensitivity at each threshold (from 1 down to 0).",

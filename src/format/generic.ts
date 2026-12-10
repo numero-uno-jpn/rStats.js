@@ -7,6 +7,7 @@
 // - long vectors, big tables and deep objects are listed by name (shown with `full`).
 // Nothing here throws on an unexpected value: a property that cannot be shown is listed by name. Written for
 // rStats.js (no ported code).
+import { STATE_FIELDS } from "../internal/fitState.js";
 import type { Block, Text } from "./ir.js";
 import { type Ctx, type Obj, columnTable, isBoolArray, isMatrix, isNumArray, isObj, isPName, isScalar, isStrArray, namedMatrix, namesByLength, NAME_ARRAYS, sameArray, scalarText } from "./shape.js";
 
@@ -55,7 +56,8 @@ export function generic(x: Obj, used: ReadonlySet<string>, ctx: Ctx, g: GenericO
       if (items.length > 0) lists.push({ type: "list", title: { label: k }, items });
     } else if (typeof v === "string" && v !== "") lists.push({ type: "list", title: { label: k }, items: [v] });
   }
-  const skip = (k: string, v: unknown): boolean => done.has(k) || v === undefined || v === null || typeof v === "function" || LABEL_KEYS.has(k) && isStrArray(v);
+  // (the fields of state that later functions use, src/internal/fitState.ts, are not shown)
+  const skip = (k: string, v: unknown): boolean => done.has(k) || v === undefined || v === null || typeof v === "function" || LABEL_KEYS.has(k) && isStrArray(v) || STATE_FIELDS.has(k);
   const restricted = (k: string): boolean => g.only !== undefined && !showAll && !g.only.has(k);
 
   // Parallel columns: vectors of one length make one table (with the names of that length, or three or more vectors)

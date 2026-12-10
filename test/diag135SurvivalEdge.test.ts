@@ -102,7 +102,10 @@ describe("coxphResiduals: edge cases", () => {
   it("errors: type, weighted, a fit not from coxph, tt() and frailty fits", () => {
     expect(() => coxphResiduals(fit, { type: "martingale" } as never)).toThrow(RangeError);
     expect(() => coxphResiduals(fit, { type: "score", weighted: 1 } as never)).toThrow(TypeError);
-    expect(() => coxphResiduals({ ...fit }, { type: "score" })).toThrow(/returned by coxph/);
+    // (a copy of the fit has its residualInputs: before they were a field, a copy was refused)
+    expect(coxphResiduals({ ...fit }, { type: "score" })).toEqual(coxphResiduals(fit, { type: "score" }));
+    const { residualInputs: _r, ...bare } = fit;
+    expect(() => coxphResiduals(bare, { type: "score" })).toThrow(/returned by coxph/);
     const ft = coxph("Surv(time, status) ~ x + tt(z)", d, { tt: (x, t) => x.map((v, i) => v * Math.log(t[i]! + 2)) });
     expect(() => coxphResiduals(ft, { type: "score" })).toThrow(/tt\(\)/);
     const ff = coxph("Surv(time, status) ~ x + frailty(cl)", d);

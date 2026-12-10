@@ -55,7 +55,10 @@ describe("numeric labels with the same text are one level", () => {
     expect(survdiff(time, status, grp)).toEqual(survdiff(time, status, grpSame));
     expect(survfit(time, status, { group: grp })).toEqual(survfit(time, status, { group: grpSame }));
     const x = [[1.2], [0.3], [-0.5], [2], [0.7], [0.1], [1.1], [-0.2]];
-    expect(coxph(time, status, x, { strata: grp })).toEqual(coxph(time, status, x, { strata: grpSame }));
+    // (but for residualInputs, the arrays and options as given, which coxphResiduals refits from)
+    const { residualInputs: _a, ...fit } = coxph(time, status, x, { strata: grp });
+    const { residualInputs: _b, ...fitSame } = coxph(time, status, x, { strata: grpSame });
+    expect(fit).toEqual(fitSame);
   });
 
   it("in aovEz", () => {

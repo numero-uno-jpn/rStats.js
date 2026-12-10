@@ -132,6 +132,8 @@ export interface ArimaResult {
   includeMean: boolean;
   /** R's warnings, each once, in R's order (an empty array when there are none). */
   warnings: string[];
+  /** The scaled fit of an arima fit far from unit scale (the fit of x / c, c a power of two): `predictArima` and `forecast` forecast from it. R has no such element. */
+  scaledFit?: ArimaScaledFit;
 }
 
 // ---------------------------------------------------------------------------------------------------------------
@@ -549,7 +551,17 @@ export function arima(xIn: readonly number[], options: ArimaOptions = {}): Arima
   return reported("arima", unscaleArima(fs, c, x));
 }
 
-const ARIMA_SCALED = new WeakMap<object, { fit: ArimaResult; c: number }>();
+/**
+ * The scaled fit of an arima fit far from unit scale (its field `scaledFit`): the fit of x / c, c a power of two.
+ *
+ * @category Time series
+ */
+export interface ArimaScaledFit {
+  /** The fit of x / c. */
+  fit: ArimaResult;
+  /** The scale c. */
+  c: number;
+}
 
 /** The fit of x / c on the scale of x (the regression coefficients, the state, sigma2 and the likelihood). */
 export function unscaleArima(fs: ArimaResult, c: number, x: number[]): ArimaResult {
@@ -560,15 +572,24 @@ export function unscaleArima(fs: ArimaResult, c: number, x: number[]): ArimaResu
     varCoef: fs.varCoef.map((row, i) => row.map((v, j) => v * free[i]! * free[j]!)),
     loglik: fs.loglik - fs.nobs * logc, aic: fs.aic + 2 * fs.nobs * logc, residuals: fs.residuals.map((v) => v * c),
     model: { ...fs.model, a: fs.model.a.map((v) => v * c) }, x };
-  ARIMA_SCALED.set(r, { fit: fs, c });
+  r.scaledFit = { fit: fs, c };
   return r;
 }
 
 /** Records that `r` is the fit `fs` (of the series / c) mapped back: forecasts are then made from `fs`. */
-export function registerScaledArima(r: object, fs: ArimaResult, c: number): void { ARIMA_SCALED.set(r, { fit: fs, c }); }
+export function registerScaledArima(r: ArimaResult, fs: ArimaResult, c: number): void { r.scaledFit = { fit: fs, c }; }
 
 /** The standardised fit behind `r`, when there is one. */
-export function scaledArima(r: object): { fit: ArimaResult; c: number } | undefined { return ARIMA_SCALED.get(r); }
+export function scaledArima(r: ArimaResult): ArimaScaledFit | undefined {
+  const s = typeof r === "object" && r !== null ? r.scaledFit : undefined;
+  return typeof s === "object" && s !== null ? s : undefined;
+}
+
+/** The fields of an arima fit without its scaled fit (a new result made from a fit, which forecasts from itself) */
+export function arimaFields<T extends ArimaResult>(r: T): Omit<T, "scaledFit"> {
+  const { scaledFit: _s, ...fields } = r;
+  return fields;
+}
 
 function arimaFit(x: number[], options: ArimaOptions): ArimaResult {
   const n = x.length;
@@ -852,7 +873,7 @@ export interface PredictArimaResult {
 export function predictArima(fit: ArimaResult, nAhead = 1, options: { newxreg?: readonly (readonly number[])[]; sigma2?: number } = {}): PredictArimaResult {
   checkOptions(options, PREDICT_ARIMA_KEYS, "predictArima"); // generated: option-keys.mjs
   // a fit far from unit scale: from its standardised fit (sigma2 may be out of range as a square)
-  const sc = ARIMA_SCALED.get(fit);
+  const sc = scaledArima(fit);
   if (sc) {
     const r = predictArima(sc.fit, nAhead, { ...options, ...(options.sigma2 !== undefined ? { sigma2: options.sigma2 / sc.c / sc.c } : {}) });
     return { pred: r.pred.map((v) => v * sc.c), se: r.se.map((v) => v * sc.c), warnings: [...fit.warnings, ...r.warnings.filter((w) => w === "NaNs produced")] };

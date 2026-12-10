@@ -464,6 +464,11 @@
     "en": "The two-sided p-value of the random effect (normal, or t with Hartung-Knapp; NaN where the statistic is).",
     "ja": "変量効果の両側 p 値です (正規分布、または Hartung-Knapp では t 分布。統計量が NaN のときは NaN)。"
   },
+  "MetaResult.refitInputs#summary": {
+    "hash": "8e9f31010b3c",
+    "en": "What `metacum` and `metainf` refit the steps of a Mantel-Haenszel or Peto fit from (the function, the tables and\nthe options; absent for the fits pooled by the inverse variance). R has no such element.",
+    "ja": "`metacum` と `metainf` が Mantel-Haenszel 法や Peto 法の当てはめの各段階を当てはめ直すための入力です (関数、表、\nオプション。逆分散法で統合した当てはめにはありません)。R にはこの要素はありません。"
+  },
   "MetaResult.seTE#summary": {
     "hash": "cd6d88d3b4ec",
     "en": "The study standard errors, as given.",
@@ -1899,6 +1904,11 @@
     "en": "The effect-size measure.",
     "ja": "効果量の尺度です。"
   },
+  "RmaMhResult.mhTables#summary": {
+    "hash": "d1ea174c7e7d",
+    "en": "The 2 × 2 tables and options as given (for `labbePlotData` and `baujatPlotData`). R has no such element.",
+    "ja": "与えた 2 × 2 表とオプションです (`labbePlotData` と `baujatPlotData` 用)。R にはこの要素はありません。"
+  },
   "RmaMhResult.model#summary": {
     "hash": "43fc52590c0b",
     "en": "The method that produced the fit.",
@@ -2334,6 +2344,11 @@
     "en": "The method that produced the fit.",
     "ja": "当てはめを行った手法です。"
   },
+  "RmaMvResult.mvModel#summary": {
+    "hash": "1dd826aaaec0",
+    "en": "The data and the model of the fit as plain data (for `profile`, `confint`, `robust` and `predict`). R has no such element.",
+    "ja": "当てはめのデータとモデルを平文のデータにしたものです (`profile`、`confint`、`robust`、`predict` 用)。R にはこの要素はありません。"
+  },
   "RmaMvResult.names#summary": {
     "hash": "0476ae228ebb",
     "en": "The names of the coefficients.",
@@ -2533,6 +2548,16 @@
     "hash": "0de57fb637e8",
     "en": "The variance-covariance matrix of the coefficients (scaled for the Knapp-Hartung test).",
     "ja": "係数の分散共分散行列です (Knapp-Hartung 検定ではスケールを調整したもの)。"
+  },
+  "RmaResult.escalcMeasure#summary": {
+    "hash": "4b5508e0ada0",
+    "en": "The measure of the escalc result given (for the back-transformation of `emmprep` and `emmeans`). R has no such element.",
+    "ja": "与えた escalc の結果の効果量の種類です (`emmprep` と `emmeans` の逆変換用)。R にはこの要素はありません。"
+  },
+  "RmaResult.formulaInfo#summary": {
+    "hash": "51ea01ba0f23",
+    "en": "What the fit's design is rebuilt from on new data (the terms, factor levels, contrasts, the state of calls such as\n`poly()`, the data and the rows used): the predictions on new data and `emmeans` use it. Plain data, so a copy of\nthe fit (a spread or JSON) works as the fit. R has no such element (R keeps the like in `terms` and `xlevels`).",
+    "ja": "新しいデータでモデル行列を作り直すための情報です (項、因子の水準、対比、`poly()` などの呼び出しの状態、データと\n使った行)。新しいデータでの予測と `emmeans` が使います。平文のデータなので、当てはめのコピー (スプレッドや JSON) も\n当てはめと同じように使えます。R にはこの要素はありません (R では `terms` と `xlevels` が同様のものを持ちます)。"
   },
   "RmaResult.intercept#summary": {
     "hash": "175bfd0e95f8",

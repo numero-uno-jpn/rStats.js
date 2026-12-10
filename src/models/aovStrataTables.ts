@@ -19,7 +19,11 @@ import { dot } from "../internal/denseHelpers.js";
 import { qr, qrQty, qrQy } from "../linalg/qr.js";
 import type { Design } from "./modelMatrix.js";
 
-/** What a multistratum fit keeps for its helpers */
+/**
+ * What a multistratum fit keeps for its helpers (the field `strataState` of an {@link aov} fit with `Error()`).
+ *
+ * @category Linear models and ANOVA
+ */
 export interface StrataState {
   /** The response of the rows used. */
   y: number[];
@@ -28,14 +32,12 @@ export interface StrataState {
   assign: number[];
   termLabels: string[];
   colNames: string[];
-  /** The design of the treatment formula (its frame gives the factors). */
-  design: Design;
+  /** The design of the treatment formula (its frame gives the factors), without its function `rowsOf`. */
+  design: Omit<Design, "rowsOf">;
   /** The strata in order: the orthonormal basis vectors of each (null for "Within": the rest). */
   strata: { name: string; basis: number[][] | null; dim: number }[];
 }
 
-/** Fits with Error() strata and their state (set by aovStrataFit) */
-export const strataState = new WeakMap<object, StrataState>();
 
 /** The fit of one stratum: the projection of each term present, the residuals, and their degrees of freedom */
 export interface StratumProjection {

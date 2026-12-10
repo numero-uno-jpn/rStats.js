@@ -4,7 +4,7 @@
 // the same fits in units near 1 (powers of 2 are exact, so the values scale exactly), closed forms and exact rationals.
 import { describe, expect, it } from "vitest";
 import { coefci, coeftest, glm, lm, vcovCL, vcovHC, type RobustFit, type VcovResult } from "../src/index.js";
-import { scaledVcovs } from "../src/models/sandwich.js";
+import { scaledVcovOf } from "../src/models/sandwich.js";
 import { matrixError } from "./helpers/robust.js";
 import { expectScaleInvariant } from "./helpers/scaleInvariance.js";
 
@@ -319,7 +319,7 @@ describe("1 - h without cancellation (M2)", () => {
 describe("second audit", () => {
   /** The value of entry (a, b) of a recorded matrix times 2^-t, from its mantissa and exponents */
   const recorded = (V: number[][], a: number, b: number, t: number): number => {
-    const rec = scaledVcovs.get(V)!;
+    const rec = scaledVcovOf(V)!;
     return ldexp(rec.mant[a]![b]!, rec.exp[a]! + rec.exp[b]! - t);
   };
 

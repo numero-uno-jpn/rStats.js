@@ -9,8 +9,8 @@ import { pchisq } from "../distributions/chisq.js";
 import { reported, unreported } from "../internal/warnings.js";
 import type { DataFrame } from "./modelFrame.js";
 import type { ContrastName } from "./modelMatrix.js";
-import { formulaInfoOf, predictionMatrix } from "./formulaPredict.js";
-import { attachSurvInfo, strataNamesOf, survFrame, survInfoOf } from "./survivalFormula.js";
+import { formulaInfoOf, predictionMatrix, type FormulaModelInfo } from "./formulaPredict.js";
+import { attachSurvInfo, strataNamesOf, survFrame, survInfoOf, type SurvFormulaInfo } from "./survivalFormula.js";
 import { ldexpWide, scaleToUnit } from "../internal/summary.js";
 import { checkedDot } from "../linalg/dot.js";
 import { midpoint } from "../internal/extremes.js";
@@ -186,6 +186,30 @@ export interface SurvregResult {
   type: SurvregType;
   /** Warnings. */
   warnings: string[];
+  /**
+   * What the fit's design is rebuilt from on new data (the terms, factor levels, contrasts, the state of calls such as
+   * `poly()`, the data and the rows used): the predictions on new data and `emmeans` use it. Plain data, so a copy of
+   * the fit (a spread or JSON) works as the fit. R has no such element (R keeps the like in `terms` and `xlevels`).
+   */
+  formulaInfo?: FormulaModelInfo;
+  /** The formula's coefficient names, terms and strata, for the predictions on new data. R has no such element. */
+  survInfo?: SurvFormulaInfo;
+  /**
+   * The covariance in the fit's scaled coordinates (coefficient j times 2^xExponent[j]): `survregPredict`,
+   * `survregResiduals` and `tobitSummary` use it for covariates far from 1 in size. R has no such element.
+   */
+  numericState?: SurvregNumericState;
+}
+
+/**
+ * The covariance of a survreg fit in its scaled coordinates (coefficient j times 2^xExponent[j]; the result's field
+ * `numericState`).
+ *
+ * @category Survival analysis
+ */
+export interface SurvregNumericState {
+  V: number[][];
+  xExponent: number[];
 }
 /** Prediction options for {@link survregPredict}.
  * @category Survival analysis
@@ -231,10 +255,13 @@ export interface SurvregResidualsOptions {
   weighted?: boolean;
 }
 
-const survregNumericState = new WeakMap<SurvregResult, { V: number[][]; xExponent: number[] }>();
-/** The covariance in the fit's scaled coordinates (coefficient j times 2^xExponent[j]), for statistics of covariates far from 1 in size */
-export function survregScaledState(fit: SurvregResult): { V: number[][]; xExponent: number[] } | undefined {
-  return survregNumericState.get(fit);
+/**
+ * The covariance in the fit's scaled coordinates (coefficient j times 2^xExponent[j], the field `numericState`), for
+ * statistics of covariates far from 1 in size
+ */
+export function survregScaledState(fit: SurvregResult): SurvregNumericState | undefined {
+  const s = fit.numericState;
+  return typeof s === "object" && s !== null ? s : undefined;
 }
 
 type Deriv = { g: number; e: number; ee: number; t: number; tt: number; et: number };
@@ -1001,12 +1028,12 @@ function responseUnscaled(f: SurvregResult, e: number): SurvregResult {
     lower: f.lower.map(up),
     upper: f.upper.map(up),
   };
-  const state = survregNumericState.get(f);
+  const state = survregScaledState(f);
   if (state !== undefined) {
-    survregNumericState.set(out, {
+    out.numericState = {
       V: state.V.map((row, a) => row.map((v, b) => ldexpWide(v, (isCoef(a) ? e : 0) + (isCoef(b) ? e : 0)))),
       xExponent: state.xExponent.slice(),
-    });
+    };
   }
   return out;
 }
@@ -1444,7 +1471,7 @@ function survregArraysAsIs(
         : []),
     ],
   };
-  survregNumericState.set(result, { V: model.VScaled, xExponent: model.xExponent });
+  result.numericState = { V: model.VScaled, xExponent: model.xExponent };
   return reported("survreg", result);
 }
 
@@ -1531,7 +1558,7 @@ export function survregPredict(
           ? fit.linearPredictors[i]!
           : dot(r, fit.coefficients) + off[i]!,
       sig = fit.scale.length === 1 ? fit.scale[0]! : fit.scale[ss[i]!]!;
-    const numeric = survregNumericState.get(fit),
+    const numeric = survregScaledState(fit),
       covariance = numeric?.V ?? fit.var;
     const one = (z: number) => {
       const v = Array(covariance.length).fill(0);
@@ -1578,7 +1605,7 @@ export function survregResiduals(fit: SurvregResult, options: SurvregResidualsOp
     weighted = options.weighted ?? false;
   if (!["response", "deviance", "working", "dfbeta", "dfbetas", "ldcase", "ldresp", "ldshape", "matrix"].includes(type))
     throw new RangeError("invalid residual type");
-  const numeric = survregNumericState.get(fit),
+  const numeric = survregScaledState(fit),
     V = numeric?.V ?? fit.var;
   const rows = fit.x.map((x, i) => {
     const eta = fit.linearPredictors[i]!,

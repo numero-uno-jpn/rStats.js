@@ -112,10 +112,17 @@ export interface LoessResult {
   n: number;
   /** R's warnings. */
   warnings: string[];
+  /** What `predictLoess` computes from (the data, the settings, the robustness weights, the interpolation vertices). R has no such element. */
+  loessState?: LoessState;
 }
 
-interface LoessState { model: Model; y: number[]; robust: number[]; vertices?: { v: number[]; ops: LocalOps[] }; family: string; centre: number[] }
-const STATE = new WeakMap<LoessResult, LoessState>();
+/**
+ * What {@link predictLoess} computes from (the result's field `loessState`): the model (the set of `dropSquare` as an
+ * array), the response, the robustness weights, the interpolation vertices, the family and the centres.
+ *
+ * @category Smoothing
+ */
+export interface LoessState { model: Omit<Model, "dropSquare"> & { dropSquare: number[] }; y: number[]; robust: number[]; vertices?: { v: number[]; ops: LocalOps[] }; family: string; centre: number[] }
 
 /** The 10%-trimmed standard deviation: ceil(0.1 n) values removed at each end */
 function trimmedSd(v: readonly number[]): number {
@@ -471,7 +478,7 @@ export function loess(xIn: string | readonly number[] | readonly (readonly numbe
   const out: LoessResult = {
     fitted, residuals, enp: stats === "none" ? -n : oneDelta + 2 * traceHat - n, s, oneDelta, twoDelta, traceHat, span, degree, surface, n, warnings,
   };
-  STATE.set(out, { model, y: Y, robust, ...(cur.vertices === undefined ? {} : { vertices: cur.vertices }), family, centre });
+  out.loessState = { model: { ...model, dropSquare: [...model.dropSquare] }, y: Y, robust, ...(cur.vertices === undefined ? {} : { vertices: cur.vertices }), family, centre };
   return reported("loess", out);
 }
 
@@ -510,9 +517,10 @@ export function predictLoess(fit: LoessResult, newdata: readonly number[] | read
   df?: number;
 } {
   checkOptions(options, PREDICT_LOESS_KEYS, "predictLoess"); // generated: option-keys.mjs
-  const st = STATE.get(fit);
+  const st = typeof fit === "object" && fit !== null && typeof fit.loessState === "object" && fit.loessState !== null ? fit.loessState : undefined;
   if (st === undefined) throw new RangeError("predictLoess: not a loess fit");
-  const { model, y, robust, vertices, centre } = st;
+  const { y, robust, vertices, centre } = st;
+  const model: Model = { ...st.model, dropSquare: new Set(st.model.dropSquare) };
   const pts = (newdata as readonly unknown[]).map((r) => (typeof r === "number" ? [r] : Array.from(r as readonly number[])).map((v, j) => v - centre[j]!));
   const lo = Math.min(...model.x.map((r) => r[0]!)), hi = Math.max(...model.x.map((r) => r[0]!));
   const extra = model.w.map((v, i) => v * robust[i]!);

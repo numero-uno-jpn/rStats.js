@@ -9,7 +9,7 @@
 // by src/models/mixedDerivatives.ts; lmerTest differentiates numerically at lme4's approximate optimum, so its numbers
 // typically differ from these in the 4th to 8th significant digit.
 //
-// The Satterthwaite quantities of a fit are computed once and kept with the fit (a WeakMap keyed by the result), so
+// The Satterthwaite quantities of a fit are computed once and kept with the fit (attachState, not enumerable), so
 // that the summary, the contrasts and the ANOVA tables of the same fit share them (and the Hessian's warnings are the
 // same in every result).
 
@@ -20,6 +20,7 @@ import { eigen } from "../linalg/eigen.js";
 import { ginv } from "../linalg/kappa.js";
 import { rangeExponent } from "../linalg/matrix.js";
 import { reported, Warnings } from "../internal/warnings.js";
+import { attachState, stateOf } from "../internal/fitState.js";
 import { ldexp } from "../internal/summary.js";
 import { checkLmerOptions, extremeColumnExponents, lmerInternals, logicalOption, thetaColumnExponents, type LmerResult } from "./lmer.js";
 import { varparDerivatives } from "./mixedDerivatives.js";
@@ -71,7 +72,8 @@ function scaledContrast(s: LmerSatterthwaite, l: readonly number[]): readonly nu
   return s.xScale.every((e) => e === 0) ? l : l.map((v, k) => ldexp(v, -s.xScale[k]!));
 }
 
-const satterthwaiteByFit = new WeakMap<LmerResult, LmerSatterthwaite>();
+/** The cache of the Satterthwaite quantities, kept with the fit (attachState) */
+const SATTERTHWAITE = "lmerSatterthwaite";
 
 /** A number as C's printf("%1.1e") writes it: "-3.2e-04" */
 function formatE1(v: number): string {
@@ -101,11 +103,11 @@ export function hessianWarnings(values: readonly number[]): string[] {
  * Internal: the summary, the contrasts and the ANOVA tables use it.
  */
 export function lmerSatterthwaite(fit: LmerResult): LmerSatterthwaite {
-  const cached = satterthwaiteByFit.get(fit);
+  const cached = stateOf<LmerSatterthwaite>(fit, SATTERTHWAITE);
   if (cached !== undefined) return cached;
   const internals = lmerInternals(fit);
   const result = satterthwaiteAt(internals.structure, internals.theta, internals.reml, internals.beta0);
-  satterthwaiteByFit.set(fit, result);
+  attachState(fit, SATTERTHWAITE, result);
   return result;
 }
 

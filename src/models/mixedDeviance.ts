@@ -58,6 +58,7 @@
 // inverse along an element of θ (factoriseSystemTangent, selectedInverseTangent).
 
 import { potf2, potri } from "../linalg/chol.js";
+import { attachState, stateOf } from "../internal/fitState.js";
 import type { Mat } from "../linalg/matrix.js";
 import type { MixedModelStructure } from "./mixedStructure.js";
 
@@ -151,11 +152,12 @@ export interface SparseSystem {
 /** Steps of iterative refinement of the penalised least-squares solution */
 const REFINEMENT_STEPS = 1;
 
-const systemCache = new WeakMap<MixedModelStructure, SparseSystem>();
+/** The cache of the sparse system of a structure, kept with the structure object (attachState) */
+const SYSTEM_CACHE = "sparseSystem";
 
 /** The groups of columns, the cross-products and the pattern of the factor of a structure (cached) */
 export function sparseSystemOf(s: MixedModelStructure): SparseSystem {
-  const cached = systemCache.get(s);
+  const cached = stateOf<SparseSystem>(s, SYSTEM_CACHE);
   if (cached !== undefined) return cached;
   const n = s.y.length;
   const p = s.xColNames.length;
@@ -363,7 +365,7 @@ export function sparseSystemOf(s: MixedModelStructure): SparseSystem {
     blockPatternOffset,
     rowBlocks,
   };
-  systemCache.set(s, result);
+  attachState(s, SYSTEM_CACHE, result);
   return result;
 }
 

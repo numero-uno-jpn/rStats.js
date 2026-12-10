@@ -209,14 +209,16 @@ describe("coxZph", () => {
     });
   });
 
-  it("keeps the processed fit data non-enumerable", () => {
+  it("keeps the processed fit data as a field (a copy of the fit works)", () => {
     const fit = coxph(
       [1, 2, 3, 4, 5, 6, 7, 8],
       [1, 0, 1, 0, 1, 0, 1, 0],
       [[0], [1], [0], [1], [2], [1], [2], [0]],
     );
-    expect(Object.keys(fit)).not.toContain("coxZphData");
+    // (before it was the field coxZphData, it was not enumerable and a copy of the fit had none)
+    expect(Object.keys(fit)).toContain("coxZphData");
     expect(coxZph(fit).rowNames).toEqual(["x1", "GLOBAL"]);
+    expect(coxZph(JSON.parse(JSON.stringify(fit)))).toEqual(coxZph(fit));
   });
 
   it("calls a custom transform once with all used rows and rejects unsupported singledf", () => {

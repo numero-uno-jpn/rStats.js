@@ -294,10 +294,20 @@
     "en": "The coefficients' names, such as `\"age\"`, `\"factor(ph.ecog)1\"`, `\"poly(age, 2)1\"`.",
     "ja": "係数の名前です。例: `\"age\"`、`\"factor(ph.ecog)1\"`、`\"poly(age, 2)1\"`。"
   },
+  "CoxphFormulaResult.coxFrame#summary": {
+    "hash": "26eb9b3c90a9",
+    "en": "The model frame that `survfit` and `coxphForestData` use (absent with frailty or tt() terms). R has no such element.",
+    "ja": "`survfit` と `coxphForestData` が使うモデルフレームです (frailty や tt() の項があるときはありません)。R にはこの要素はありません。"
+  },
   "CoxphFormulaResult.formula#summary": {
     "hash": "b0def051d655",
     "en": "The formula.",
     "ja": "式です。"
+  },
+  "CoxphFormulaResult.formulaInfo#summary": {
+    "hash": "51ea01ba0f23",
+    "en": "What the fit's design is rebuilt from on new data (the terms, factor levels, contrasts, the state of calls such as\n`poly()`, the data and the rows used): the predictions on new data and `emmeans` use it. Plain data, so a copy of\nthe fit (a spread or JSON) works as the fit. R has no such element (R keeps the like in `terms` and `xlevels`).",
+    "ja": "新しいデータでモデル行列を作り直すための情報です (項、因子の水準、対比、`poly()` などの呼び出しの状態、データと\n使った行)。新しいデータでの予測と `emmeans` が使います。平文のデータなので、当てはめのコピー (スプレッドや JSON) も\n当てはめと同じように使えます。R にはこの要素はありません (R では `terms` と `xlevels` が同様のものを持ちます)。"
   },
   "CoxphFormulaResult.frailty#summary": {
     "hash": "36fd8df2df5a",
@@ -313,6 +323,11 @@
     "hash": "71b8cb9c8566",
     "en": "The names of the strata (`\"sex=1\"`, `\"sex=1, ph.ecog=0\"`), with strata() terms.",
     "ja": "層の名前です (`\"sex=1\"`、`\"sex=1, ph.ecog=0\"`)。strata() の項があるときだけあります。"
+  },
+  "CoxphFormulaResult.survInfo#summary": {
+    "hash": "81141b6d5497",
+    "en": "The formula's coefficient names, terms and strata, for the predictions on new data and `coxZph`. R has no such element.",
+    "ja": "式の係数名、項、層です。新しいデータでの予測と `coxZph` に使います。R にはこの要素はありません。"
   },
   "CoxphFormulaResult.termLabels#summary": {
     "hash": "4c63abf8a04b",
@@ -489,6 +504,11 @@
     "en": "Coefficients (NaN for R's NA: an aliased column or one whose information fell below the tolerance)",
     "ja": "係数 (R の NA に対応する NaN: 縮退した列、または情報量が許容誤差を下回った列)"
   },
+  "CoxphResult.coxZphData#summary": {
+    "hash": "3af32e5cd03c",
+    "en": "The processed data that {@link coxZph} uses (plain data: a copy of the fit works). R has no such element.",
+    "ja": "{@link coxZph} が使う、処理済みのデータです (平文のデータなので、当てはめのコピーでも使えます)。R にはこの要素はありません。"
+  },
   "CoxphResult.iter#summary": {
     "hash": "08f32faff030",
     "en": "Number of iterations (`iterMax + 1` for right-censored fits, `iterMax` for counting-process fits when they ran out).",
@@ -548,6 +568,11 @@
     "hash": "14b7d385c694",
     "en": "Alias of `p`: the same array.",
     "ja": "`p` の別名です。同じ配列です。"
+  },
+  "CoxphResult.residualInputs#summary": {
+    "hash": "a81047d45b3e",
+    "en": "What {@link coxphResiduals} refits from (plain data: a copy of the fit works). R has no such element.",
+    "ja": "{@link coxphResiduals} が当てはめ直すための入力です (平文のデータなので、当てはめのコピーでも使えます)。R にはこの要素はありません。"
   },
   "CoxphResult.robscore#summary": {
     "hash": "87564f2a0959",
@@ -613,6 +638,11 @@
     "hash": "816a6e9f8207",
     "en": "Variance matrix of the coefficients (array of rows): the robust variance when `usedRobust` (R's `var`), else the\nmodel-based one",
     "ja": "係数の分散行列です (行の配列)。`usedRobust` のときはロバスト分散です (R の `var`)。それ以外は、\nモデルに基づく分散です。"
+  },
+  "CoxphResult.varUnits#summary": {
+    "hash": "190e16021717",
+    "en": "The variance `var` in units of powers of 2, var_ab = unit_ab 2^(exp_a + exp_b) (representable where `var` is\nnot, covariates near 1e±300): `emmeans` uses it. R has no such element.",
+    "ja": "分散 `var` を 2 のべきを単位として表したものです (var_ab = unit_ab 2^(exp_a + exp_b)。`var` で表せないときにも\n表せます。共変量が 1e±300 付近のときなど)。`emmeans` が使います。R にはこの要素はありません。"
   },
   "CoxphResult.wald#summary": {
     "hash": "2e8f4e891b6c",
@@ -2179,6 +2209,11 @@
     "en": "Degrees of freedom of the t distribution.",
     "ja": "t 分布の自由度です。"
   },
+  "SurvregResult.formulaInfo#summary": {
+    "hash": "51ea01ba0f23",
+    "en": "What the fit's design is rebuilt from on new data (the terms, factor levels, contrasts, the state of calls such as\n`poly()`, the data and the rows used): the predictions on new data and `emmeans` use it. Plain data, so a copy of\nthe fit (a spread or JSON) works as the fit. R has no such element (R keeps the like in `terms` and `xlevels`).",
+    "ja": "新しいデータでモデル行列を作り直すための情報です (項、因子の水準、対比、`poly()` などの呼び出しの状態、データと\n使った行)。新しいデータでの予測と `emmeans` が使います。平文のデータなので、当てはめのコピー (スプレッドや JSON) も\n当てはめと同じように使えます。R にはこの要素はありません (R では `terms` と `xlevels` が同様のものを持ちます)。"
+  },
   "SurvregResult.hasOffset#summary": {
     "hash": "d9b78ad81401",
     "en": "Whether an offset was given.",
@@ -2229,6 +2264,11 @@
     "en": "Observations used.",
     "ja": "使われた観測数です。"
   },
+  "SurvregResult.numericState#summary": {
+    "hash": "7521e80afb38",
+    "en": "The covariance in the fit's scaled coordinates (coefficient j times 2^xExponent[j]): `survregPredict`,\n`survregResiduals` and `tobitSummary` use it for covariates far from 1 in size. R has no such element.",
+    "ja": "当てはめのスケーリングした座標での共分散です (係数 j に 2^xExponent[j] を掛けたもの)。`survregPredict`、\n`survregResiduals`、`tobitSummary` が、大きさが 1 から遠い共変量のときに使います。R にはこの要素はありません。"
+  },
   "SurvregResult.offset#summary": {
     "hash": "245a142d861d",
     "en": "Offsets of the observations used.",
@@ -2278,6 +2318,11 @@
     "hash": "a249be47f548",
     "en": "The levels of the strata.",
     "ja": "層の水準です。"
+  },
+  "SurvregResult.survInfo#summary": {
+    "hash": "e3a01d1e42d6",
+    "en": "The formula's coefficient names, terms and strata, for the predictions on new data. R has no such element.",
+    "ja": "式の係数名、項、層です。新しいデータでの予測に使います。R にはこの要素はありません。"
   },
   "SurvregResult.table#summary": {
     "hash": "0e0bb91a225f",
@@ -2579,6 +2624,11 @@
     "en": "Probability of no event of any kind at each time: the survivors' weighted mass (with the marginal weights exactly\nthe Kaplan-Meier, as R).",
     "ja": "各時点でどの種類の事象も起きていない確率です。生存者の重み付きの質量で、周辺の重みでは Kaplan-Meier に厳密に一致します (R と同じ)。"
   },
+  "TimeROCCompetingResult.timeRocData#summary": {
+    "hash": "eeb5f809762f",
+    "en": "The times and event indicators of the subjects: `timeROCCompare` checks that two fits come from the same subjects. R has no such element.",
+    "ja": "対象者の時間とイベントの指示変数です。`timeROCCompare` が、2 つの当てはめが同じ対象者からのものかを確かめます。R にはこの要素はありません。"
+  },
   "TimeROCCompetingResult.times#summary": {
     "hash": "7df557ce0f55",
     "en": "The evaluation times.",
@@ -2763,6 +2813,11 @@
     "hash": "41819458f891",
     "en": "Probability of no event of any kind at each time: the survivors' weighted mass (with the marginal weights exactly\nthe Kaplan-Meier, as R).",
     "ja": "各時点でどの種類の事象も起きていない確率です。生存者の重み付きの質量で、周辺の重みでは Kaplan-Meier に厳密に一致します (R と同じ)。"
+  },
+  "TimeROCSingleResult.timeRocData#summary": {
+    "hash": "eeb5f809762f",
+    "en": "The times and event indicators of the subjects: `timeROCCompare` checks that two fits come from the same subjects. R has no such element.",
+    "ja": "対象者の時間とイベントの指示変数です。`timeROCCompare` が、2 つの当てはめが同じ対象者からのものかを確かめます。R にはこの要素はありません。"
   },
   "TimeROCSingleResult.times#summary": {
     "hash": "7df557ce0f55",

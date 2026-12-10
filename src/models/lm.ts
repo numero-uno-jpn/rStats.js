@@ -12,7 +12,6 @@
 // residuals, effects Q'y and sums of squares in double-double on the columns kept (src/models/ddLeastSquares.ts), and
 // keeps what the analyses of variance need (the effects, the model matrix, the terms).
 
-import { sharedWeakMap } from "../internal/sharedWeakMap.js";
 import { pf1 } from "../distributions/f.js";
 import { pt1, qt1 } from "../distributions/t.js";
 import { chol2invColumns } from "../internal/scaledInverse.js";
@@ -26,7 +25,7 @@ import type { Sample } from "../htest/types.js";
 import { parseFormula } from "./formula.js";
 import type { DataFrame } from "./modelFrame.js";
 import { design, type Design, type ModelMatrixOptions } from "./modelMatrix.js";
-import { attachFormulaInfo, formulaInfoOf, formulaModelInfo, isDataFrame, predictionMatrix } from "./formulaPredict.js";
+import { attachFormulaInfo, formulaInfoOf, formulaModelInfo, isDataFrame, predictionMatrix, type FormulaModelInfo } from "./formulaPredict.js";
 import { NON_ESTIMABLE_WARNING, nonEstimableRows } from "./estimable.js";
 import { checkDot, checkedDot } from "../linalg/dot.js";
 import { reported } from "../internal/warnings.js";
@@ -112,6 +111,11 @@ export interface LmResult {
   weights?: number[];
   /** R's warnings, each once, in R's order (an empty array when there are none). */
   warnings: string[];
+  /**
+   * The number of input rows given, before the rows with a missing value were dropped (`vcovCL` uses it for a cluster
+   * given per input row). R has no such element.
+   */
+  inputRowCount?: number;
 }
 
 /**
@@ -164,6 +168,14 @@ export interface LmFormulaResult extends LmResult {
   aov: boolean;
   /** R's warnings (from the model matrix and from `summary()`). */
   warnings: string[];
+  /**
+   * What the fit's design is rebuilt from on new data (the terms, factor levels, contrasts, the state of calls such as
+   * `poly()`, the data and the rows used): `predict`, `emmeans` and the analyses of variance use it. Plain data, so a
+   * copy of the fit (a spread or JSON) works as the fit. R keeps the like in `terms`, `xlevels` and `contrasts`.
+   */
+  formulaInfo?: FormulaModelInfo;
+  /** The options given to `lm` (a frozen shallow copy), for the refits of `step`, `drop1`, `add1` and `mediate`. R has no such element. */
+  fitOptions?: Readonly<LmFormulaOptions>;
 }
 
 /** summary.lm's warning of a residual variance negligible against the fitted values */
@@ -418,14 +430,11 @@ function zeroWeightRows(core: LmCore, Xall: number[][], Yall: number[], Wall: nu
 }
 
 /**
- * The exponent qw of a QR decomposition of the model matrix of an lm fit with the weights divided by 2^qw (#199);
- * absent for the decomposition with the weights given
+ * The exponent qw of the weights of an lm fit's decomposition (#199): the field `weightExponent` of a decomposition of
+ * the model matrix with the weights divided by 2^qw, 0 for the decomposition with the weights given
  */
-const QR_WEIGHT_EXPONENT = sharedWeakMap<QR, number>("lmQrWeightExponent");
-
-/** The exponent qw of the weights of an lm fit's decomposition (0 for the decomposition with the weights given) */
 export function qrWeightExponent(q: QR): number {
-  return QR_WEIGHT_EXPONENT.get(q) ?? 0;
+  return typeof q.weightExponent === "number" ? q.weightExponent : 0;
 }
 
 /** Whether every entry of a decomposition is finite */
@@ -462,7 +471,7 @@ function fitLmUnit(Xall: number[][], Yall: number[], Wall: number[] | undefined,
   // largest weight then in [1/4, 1), so no entry of sqrt(w) x exceeds x): the coefficients and the residuals do not
   // depend on a common factor of the weights (#199: x near 0.9e308 with weights 2, the column norm 1.97e308
   // overflowed and the coefficients were -Inf and 1e-307, R NaN). `qr` of the result is then that decomposition,
-  // recorded in QR_WEIGHT_EXPONENT for predict
+  // with its field weightExponent = qw for predict
   let qw = 0;
   let sw = W?.map(Math.sqrt);
   let Xw = sw === undefined ? X : X.map((r, i) => r.map((v) => v * sw![i]!));
@@ -472,7 +481,7 @@ function fitLmUnit(Xall: number[][], Yall: number[], Wall: number[] | undefined,
     sw = W.map((v) => ldexp(Math.sqrt(v), -qw / 2));
     Xw = X.map((r, i) => r.map((v) => v * sw![i]!));
     q = qr(Xw);
-    QR_WEIGHT_EXPONENT.set(q, qw);
+    q.weightExponent = qw;
   }
   const Yw = sw === undefined ? Y : Y.map((v, i) => v * sw![i]!);
   const rank = q.rank;
@@ -719,7 +728,7 @@ export function predict(
   const piv = fit.qr.pivot.slice(0, rank);
   const Rr = fit.qr.qr.slice(0, rank).map((row) => row.slice(0, rank));
   // R from the weights divided by 2^qw (#199): z is 2^(qw/2) times that of the weights given
-  const qrHalf = -(QR_WEIGHT_EXPONENT.get(fit.qr) ?? 0) / 2;
+  const qrHalf = -qrWeightExponent(fit.qr) / 2;
   const used = fit.coefficients.flatMap((c, j) => (Number.isNaN(c) ? [] : [j]));
   const values = X.map((r, i) => {
     const s = r.reduce((s, v, j) => (Number.isNaN(fit.coefficients[j]!) ? s : s + v * fit.coefficients[j]!), 0);

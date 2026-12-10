@@ -59,6 +59,11 @@
     "en": "Row names (term labels and `\"Residuals\"`, or `\"1\"`, `\"2\"`, ... for a comparison).",
     "ja": "行名です (項のラベルと `\"Residuals\"`。比較の場合は `\"1\"`、`\"2\"`、...)。"
   },
+  "AnovaTable.scaledTable#summary": {
+    "hash": "1ed45df2a23a",
+    "en": "The table with its sums of squares in the units of the fit (not overflowing): the effect sizes use it. R has no such element.",
+    "ja": "平方和を当てはめの単位で持つ表です (オーバーフローしません)。効果量が使います。R にはこの要素はありません。"
+  },
   "AnovaTable.table#summary": {
     "hash": "ee4a67d06377",
     "en": "One array per row; NaN where R prints nothing or NA.",
@@ -134,6 +139,11 @@
     "en": "Greenhouse-Geisser and Huynh-Feldt corrections of the rows with more than one within-subject df.",
     "ja": "被験者内の自由度が 1 を超える行の、Greenhouse-Geisser と Huynh-Feldt の補正です。"
   },
+  "AovEzResult.scaledTable#summary": {
+    "hash": "1ed45df2a23a",
+    "en": "The table with its sums of squares in the units of the fit (not overflowing): the effect sizes use it. R has no such element.",
+    "ja": "平方和を当てはめの単位で持つ表です (オーバーフローしません)。効果量が使います。R にはこの要素はありません。"
+  },
   "AovEzResult.sphericity#summary": {
     "hash": "893bce37d679",
     "en": "Mauchly's tests of the same rows.",
@@ -194,10 +204,25 @@
     "en": "0-based indices of the rows of `data` used.",
     "ja": "`data` の行のうち使った行の、0 始まりの添字です。"
   },
+  "AovStrataFit.scaledTable#summary": {
+    "hash": "980940bd8f28",
+    "en": "The tables of the strata with their sums of squares in the units of the fit: the effect sizes use them. R has no such element.",
+    "ja": "各誤差層の、平方和を当てはめの単位で持つ表です。効果量が使います。R にはこの要素はありません。"
+  },
   "AovStrataFit.strata#summary": {
     "hash": "30eedabfacd4",
     "en": "The tables of the strata, in order (the intercept stratum included when the model has one).",
     "ja": "層の表を順に並べたものです (モデルに切片があるときは、切片の層も含みます)。"
+  },
+  "AovStrataFit.strataState#summary": {
+    "hash": "1444e7c12aa7",
+    "en": "The treatment design and the bases of the strata, from which `proj`, `modelTables` and `seContrast` compute. R has no such element.",
+    "ja": "処理の計画と各誤差層の基底です。`proj`、`modelTables`、`seContrast` はこれから計算します。R にはこの要素はありません。"
+  },
+  "AovStrataFit.summaryWarnings#summary": {
+    "hash": "50704c859779",
+    "en": "The warnings of `summary()` that `aovSummary` gives (on a stratum fitted essentially perfectly). R has no such element.",
+    "ja": "`aovSummary` が出す `summary()` の警告です (本質的に完全に当てはまった誤差層について)。R にはこの要素はありません。"
   },
   "AovStrataFit.warnings#summary": {
     "hash": "18b1da9ea716",
@@ -208,6 +233,11 @@
     "hash": "d8a069d1d068",
     "en": "Result of {@link aovSummary} for a fit with error strata.",
     "ja": "誤差層のある当てはめに対する {@link aovSummary} の結果です。"
+  },
+  "AovStrataSummary.scaledTable#summary": {
+    "hash": "980940bd8f28",
+    "en": "The tables of the strata with their sums of squares in the units of the fit: the effect sizes use them. R has no such element.",
+    "ja": "各誤差層の、平方和を当てはめの単位で持つ表です。効果量が使います。R にはこの要素はありません。"
   },
   "AovStrataSummary.strata#summary": {
     "hash": "f3e183b319d4",
@@ -524,10 +554,20 @@
     "en": "R's factors attribute of the terms (one array per variable, one code per term).",
     "ja": "R の factors 属性です: 変数ごとに 1 つの配列、項ごとに 1 つのコードです。"
   },
+  "LmFormulaResult.fitOptions#summary": {
+    "hash": "e51a7e0d3d42",
+    "en": "The options given to `lm` (a frozen shallow copy), for the refits of `step`, `drop1`, `add1` and `mediate`. R has no such element.",
+    "ja": "`lm` に与えたオプション (凍結した浅いコピー) です。`step`、`drop1`、`add1`、`mediate` の当てはめ直しに使います。R にはこの要素はありません。"
+  },
   "LmFormulaResult.formula#summary": {
     "hash": "b0def051d655",
     "en": "The formula.",
     "ja": "式です。"
+  },
+  "LmFormulaResult.formulaInfo#summary": {
+    "hash": "76163f342e32",
+    "en": "What the fit's design is rebuilt from on new data (the terms, factor levels, contrasts, the state of calls such as\n`poly()`, the data and the rows used): `predict`, `emmeans` and the analyses of variance use it. Plain data, so a\ncopy of the fit (a spread or JSON) works as the fit. R keeps the like in `terms`, `xlevels` and `contrasts`.",
+    "ja": "新しいデータでモデル行列を作り直すための情報です (項、因子の水準、対比、`poly()` などの呼び出しの状態、データと\n使った行)。`predict`、`emmeans`、分散分析が使います。平文のデータなので、当てはめのコピー (スプレッドや JSON) も\n当てはめと同じように使えます。R では `terms`、`xlevels`、`contrasts` が同様のものを持ちます。"
   },
   "LmFormulaResult.nObs#summary": {
     "hash": "e941c2031c1a",
@@ -703,6 +743,11 @@
     "hash": "b83925260809",
     "en": "Fitted values, one per residual (R's `fitted.values`).",
     "ja": "当てはめ値です。残差ごとに 1 つです (R の `fitted.values`)。"
+  },
+  "LmResult.inputRowCount#summary": {
+    "hash": "0115810e603a",
+    "en": "The number of input rows given, before the rows with a missing value were dropped (`vcovCL` uses it for a cluster\ngiven per input row). R has no such element.",
+    "ja": "与えられた入力の行数です (欠測値のある行を除く前)。`vcovCL` が、入力の行ごとに与えたクラスタに\n使います。R にはこの要素はありません。"
   },
   "LmResult.intercept#summary": {
     "hash": "175bfd0e95f8",
@@ -1143,6 +1188,11 @@
     "hash": "beda5254ee83",
     "en": "The names of its rows and columns: the coefficient names of a formula fit, else `\"(Intercept)\"`, `\"x1\"`, `\"x2\"`,\n... (aliased coefficients left out).",
     "ja": "行と列の名前です。式による当てはめでは係数名、それ以外の場合は `\"(Intercept)\"`、`\"x1\"`、`\"x2\"`、\n... です (縮退した係数は除きます)。"
+  },
+  "VcovResult.scaledVcov#summary": {
+    "hash": "894e7a9bac0a",
+    "en": "The covariance in units of powers of 2 (representable where `vcov` is not, responses near 1e±300): `coeftest` and\n`coefci` take the standard errors from it. Absent where the covariance was formed directly. R has no such element.",
+    "ja": "2 のべきを単位とする共分散です (`vcov` で表せないときにも表せます。応答が 1e±300 付近のときなど)。`coeftest` と\n`coefci` は標準誤差をこれから求めます。共分散を直接作ったときはありません。R にはこの要素はありません。"
   },
   "VcovResult.vcov#summary": {
     "hash": "9681388fa763",

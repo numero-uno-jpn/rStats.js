@@ -139,6 +139,11 @@
     "en": "The Bayesian information criterion, -2 logLik + log(nobs) edf.",
     "ja": "ベイズ情報量規準です。-2 logLik + log(nobs) edf。"
   },
+  "ClmmResult.clmmState#summary": {
+    "hash": "641c273de39d",
+    "en": "The fit in its own coordinates (the problem, the estimates, the covariance, the scaling, the random-effects\nstructure, the modes): the functions on the fit (`clmmSummary`, `clmmPredict`, `emmeans`, ...) use it. Plain data,\nso a copy of the fit (a spread or JSON) works as the fit. R has no such element.",
+    "ja": "当てはめ自身の座標での当てはめです (問題、推定値、共分散、スケーリング、変量効果の\n構造、モード)。当てはめを受け取る関数 (`clmmSummary`、`clmmPredict`、`emmeans`、...) が使います。平文のデータなので、\n当てはめのコピー (スプレッドや JSON) も当てはめと同じように使えます。R にはこの要素はありません。"
+  },
   "ClmmResult.coefNames#summary": {
     "hash": "e22015044b9e",
     "en": "The names of `coefficients`: the thresholds, then the location coefficients.",
@@ -183,6 +188,11 @@
     "hash": "b0def051d655",
     "en": "The formula.",
     "ja": "式です。"
+  },
+  "ClmmResult.formulaInfo#summary": {
+    "hash": "51ea01ba0f23",
+    "en": "What the fit's design is rebuilt from on new data (the terms, factor levels, contrasts, the state of calls such as\n`poly()`, the data and the rows used): the predictions on new data and `emmeans` use it. Plain data, so a copy of\nthe fit (a spread or JSON) works as the fit. R has no such element (R keeps the like in `terms` and `xlevels`).",
+    "ja": "新しいデータでモデル行列を作り直すための情報です (項、因子の水準、対比、`poly()` などの呼び出しの状態、データと\n使った行)。新しいデータでの予測と `emmeans` が使います。平文のデータなので、当てはめのコピー (スプレッドや JSON) も\n当てはめと同じように使えます。R にはこの要素はありません (R では `terms` と `xlevels` が同様のものを持ちます)。"
   },
   "ClmmResult.gradient#summary": {
     "hash": "fbc5568345dc",
@@ -499,6 +509,16 @@
     "en": "The formula.",
     "ja": "式です。"
   },
+  "CoxmeResult.formulaInfo#summary": {
+    "hash": "51ea01ba0f23",
+    "en": "What the fit's design is rebuilt from on new data (the terms, factor levels, contrasts, the state of calls such as\n`poly()`, the data and the rows used): the predictions on new data and `emmeans` use it. Plain data, so a copy of\nthe fit (a spread or JSON) works as the fit. R has no such element (R keeps the like in `terms` and `xlevels`).",
+    "ja": "新しいデータでモデル行列を作り直すための情報です (項、因子の水準、対比、`poly()` などの呼び出しの状態、データと\n使った行)。新しいデータでの予測と `emmeans` が使います。平文のデータなので、当てはめのコピー (スプレッドや JSON) も\n当てはめと同じように使えます。R にはこの要素はありません (R では `terms` と `xlevels` が同様のものを持ちます)。"
+  },
+  "CoxmeResult.formulaParts#summary": {
+    "hash": "57625d46757c",
+    "en": "The pieces of the formula and the data that `coxmeAnova` refits from. R has no such element.",
+    "ja": "`coxmeAnova` が当てはめ直すための、式の部品とデータです。R にはこの要素はありません。"
+  },
   "CoxmeResult.integrated#summary": {
     "hash": "bca4ea53983c",
     "en": "The tests of the printout: the integrated and the penalized likelihood ratio.",
@@ -559,10 +579,20 @@
     "en": "Standard errors of the fixed coefficients.",
     "ja": "固定係数の標準誤差です。"
   },
+  "CoxmeResult.survInfo#summary": {
+    "hash": "8b9fffcacb5d",
+    "en": "The formula's coefficient names, terms and strata. R has no such element.",
+    "ja": "式の係数名、項、層です。R にはこの要素はありません。"
+  },
   "CoxmeResult.varCorr#summary": {
     "hash": "1cba1cb6e013",
     "en": "The variances of the random effects, one entry per term (R's `VarCorr`).",
     "ja": "変量効果の分散です。項ごとに 1 つのエントリです (R の `VarCorr`)。"
+  },
+  "CoxmeResult.varUnits#summary": {
+    "hash": "1e1e522be66e",
+    "en": "The variance of the fixed coefficients in units of powers of 2, vcov_ab = unit_ab 2^(exp_a + exp_b): `emmeans`\nuses it. R has no such element.",
+    "ja": "固定効果の係数の分散を 2 のべきを単位として表したものです (vcov_ab = unit_ab 2^(exp_a + exp_b))。`emmeans` が\n使います。R にはこの要素はありません。"
   },
   "CoxmeResult.variance#summary": {
     "hash": "16b1725e3156",

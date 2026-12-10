@@ -23,9 +23,9 @@ import { termsOf, type FormulaNode, type ParsedFormula } from "./formula.js";
 import type { LmFormulaOptions } from "./lm.js";
 import type { DataFrame } from "./modelFrame.js";
 import { design } from "./modelMatrix.js";
-import { AOV_PERFECT_FIT, aovPerfectFit, rssWithinRounding, strataSummaryWarnings } from "./anovaSequential.js";
-import { scaledTables } from "./scaledTables.js";
-import { strataState } from "./aovStrataTables.js";
+import { AOV_PERFECT_FIT, aovPerfectFit, rssWithinRounding } from "./anovaSequential.js";
+import type { ScaledTable } from "./scaledTables.js";
+import type { StrataState } from "./aovStrataTables.js";
 
 /**
  * The table of one error stratum, as `summary(aov(...))` prints it.
@@ -59,6 +59,12 @@ export interface AovStrataFit {
   rows: number[];
   /** R's warnings, such as `Error() model is singular`. */
   warnings: string[];
+  /** The tables of the strata with their sums of squares in the units of the fit: the effect sizes use them. R has no such element. */
+  scaledTable?: ScaledTable[];
+  /** The treatment design and the bases of the strata, from which `proj`, `modelTables` and `seContrast` compute. R has no such element. */
+  strataState?: StrataState;
+  /** The warnings of `summary()` that `aovSummary` gives (on a stratum fitted essentially perfectly). R has no such element. */
+  summaryWarnings?: string[];
 }
 
 /** Squared length of a column's projection on a stratum, relative to its own, below which it is not in the stratum */
@@ -243,13 +249,15 @@ export function aovStrataFit(
     const norm = Math.sqrt(ss);
     basis.push(v.map((t) => t / norm));
   }
-  strataState.set(result, {
+  // (the design without its function rowsOf, which the helpers do not use: plain data)
+  const { rowsOf: _rowsOf, ...designData } = dt;
+  result.strataState = {
     y: Array.from(y), x: dt.x.map((r) => Array.from(r)), assign: Array.from(dt.assign), termLabels: dt.terms.termLabels.slice(),
-    colNames: dt.colNames.slice(), design: dt,
+    colNames: dt.colNames.slice(), design: designData,
     strata: groups.map((g) => ({ name: g.name, basis: g.name === "Within" ? null : g.idx.map((k) => basis[k]!), dim: g.idx.length })),
-  });
-  scaledTables.set(result, both.map((b) => b[1]));
+  };
+  result.scaledTable = both.map((b) => b[1]);
   // summary.aov's warning for the strata it summarises (not the intercept stratum), given by aovSummary
-  if (both.some((b, i) => b[2] && groups[i]!.name !== "(Intercept)")) strataSummaryWarnings.set(result, [AOV_PERFECT_FIT]);
+  if (both.some((b, i) => b[2] && groups[i]!.name !== "(Intercept)")) result.summaryWarnings = [AOV_PERFECT_FIT];
   return result;
 }

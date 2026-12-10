@@ -8,6 +8,7 @@ import { dbeta1, pbeta1, qbeta1 } from "../distributions/beta.js";
 import { digamma, trigamma, psigamma } from "../special/psigamma.js";
 import { parseFormula, type FormulaNode } from "./formula.js";
 import { predictionState, setFormulaState } from "./formulaPredict.js";
+import type { FormulaState } from "./formulaExpr.js";
 import { design, type DesignContrast } from "./modelMatrix.js";
 import type { DataFrame } from "./modelFrame.js";
 import { dataRowCount } from "./inputRows.js";
@@ -37,8 +38,6 @@ export type BetaregPhiLink = "identity" | "log" | "sqrt";
  */
 export type BetaregType = "ML" | "BC" | "BR";
 
-/** The standard errors of a fit, from the scaled covariance (exact where the variances leave the doubles) */
-const standardErrors = new WeakMap<object, number[]>();
 
 /**
  * Options for {@link betareg}.
@@ -193,6 +192,17 @@ export interface BetaregResult {
   model: BetaregModel;
   /** Warnings. */
   warnings: string[];
+  /**
+   * The state of the formula's data-dependent calls (`poly()`, `scale()`, `ns()`, `bs()`, ...), with which the
+   * predictions on new data and `emmeans` rebuild the design (R's safe prediction). Absent without such calls. R has
+   * no such element.
+   */
+  formulaState?: FormulaState;
+  /**
+   * The standard errors of the coefficients (mean, then precision), from the scaled covariance (exact where the
+   * variances leave the doubles): `betaregSummary` and `betaregConfint` use them. R has no such element.
+   */
+  standardErrors?: number[];
 }
 
 /**
@@ -538,7 +548,8 @@ export function betareg(formula: string, data: DataFrame, options: BetaregOption
     n: y.length, nobs, dfNull: nobs - 2, dfResidual: nobs - k, iterations, converged, model, warnings,
   };
   if (bias !== undefined) result.bias = bias;
-  standardErrors.set(result, ses);
+  // the standard errors from the scaled covariance (exact where the variances leave the doubles)
+  result.standardErrors = ses;
   return setFormulaState(reported("betareg", result), { ...d.formulaState, ...zState });
 }
 
@@ -583,7 +594,7 @@ export interface BetaregSummaryResult {
  */
 export function betaregSummary(fit: BetaregResult): BetaregSummaryResult {
   const all = [...fit.coefficients.mean, ...fit.coefficients.precision];
-  const se = standardErrors.get(fit) ?? fit.vcov.map((r, j) => Math.sqrt(r[j]!));
+  const se = (Array.isArray(fit.standardErrors) ? fit.standardErrors : undefined) ?? fit.vcov.map((r, j) => Math.sqrt(r[j]!));
   const table = (from: number, to: number, names: string[]) => {
     const estimate = all.slice(from, to), s = se.slice(from, to), z = estimate.map((v, j) => v / s[j]!);
     return { names: names.slice(), estimate, se: s, z, p: z.map((v) => 2 * pnorm(-Math.abs(v))) };
@@ -639,7 +650,7 @@ export function betaregConfint(fit: BetaregResult, options: BetaregConfintOption
   if (!(level > 0 && level < 1)) throw new RangeError("'level' must be between 0 and 1");
   const zq = qnorm((1 + level) / 2);
   const all = [...fit.coefficients.mean, ...fit.coefficients.precision];
-  const se = standardErrors.get(fit) ?? fit.vcov.map((r, j) => Math.sqrt(r[j]!));
+  const se = (Array.isArray(fit.standardErrors) ? fit.standardErrors : undefined) ?? fit.vcov.map((r, j) => Math.sqrt(r[j]!));
   return reported("betaregConfint", { names: fit.names.slice(), lower: all.map((v, j) => v - zq * se[j]!), upper: all.map((v, j) => v + zq * se[j]!), warnings: fit.warnings.slice() }, fit);
 }
 

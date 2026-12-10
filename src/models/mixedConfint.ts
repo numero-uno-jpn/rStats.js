@@ -1,6 +1,7 @@
 // Wald and likelihood-profile confidence intervals for mixed-model fits.
 import { qnorm } from "../distributions/normal.js";
 import { reportWarnings, unreported } from "../internal/warnings.js";
+import { attachState, stateOf } from "../internal/fitState.js";
 import { glmerInternals, type GlmerResult } from "./glmer.js";
 import { glmerAgqDeviance, glmerDeviance } from "./glmerDeviance.js";
 import { lmerInternals, lmerWithCriterion, logicalOption, type LmerResult } from "./lmer.js";
@@ -606,7 +607,8 @@ function bootIntervals(
   return { lower, upper };
 }
 
-const lmerCache = new WeakMap<LmerResult, Map<number, IntervalCache>>();
+/** The cache of the profile intervals by level, kept with the fit (attachState) */
+const LMER_CACHE = "lmerConfint";
 
 function confintLmerImpl(fit: LmerResult, options: MixedConfintOptions): MixedConfintResult {
   const internals = lmerInternals(fit);
@@ -671,8 +673,8 @@ function confintLmerImpl(fit: LmerResult, options: MixedConfintOptions): MixedCo
     const df = reml ? n - p : n;
     return r.logDetL + (reml ? r.logDetRX : 0) + r.prss / (sigma * sigma) + df * Math.log(2 * Math.PI * sigma * sigma);
   };
-  const byLevel = lmerCache.get(fit) ?? new Map<number, IntervalCache>();
-  lmerCache.set(fit, byLevel);
+  const byLevel = stateOf<Map<number, IntervalCache>>(fit, LMER_CACHE) ?? new Map<number, IntervalCache>();
+  attachState(fit, LMER_CACHE, byLevel);
   const cache = byLevel.get(level) ?? new Map<number, [number, number]>();
   byLevel.set(level, cache);
   const residualScale = profileSet.parameters.find((p) => p.kind === "sigma")?.value ?? 1;

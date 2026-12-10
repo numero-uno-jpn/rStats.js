@@ -160,9 +160,25 @@ export interface ClmResult {
   rows: number[];
   /** Warnings raised by the fit. */
   warnings: string[];
+  /**
+   * What the fit's design is rebuilt from on new data (the terms, factor levels, contrasts, the state of calls such as
+   * `poly()`, the data and the rows used): the predictions on new data and `emmeans` use it. Plain data, so a copy of
+   * the fit (a spread or JSON) works as the fit. R has no such element (R keeps the like in `terms` and `xlevels`).
+   */
+  formulaInfo?: FormulaModelInfo;
+  /**
+   * The fit in its own coordinates (the problem, the estimates, the covariance, the scaling, the designs): the
+   * functions on the fit (`clmSummary`, `clmPredict`, `clmAnova`, `emmeans`, ...) use it. Plain data, so a copy of the
+   * fit (a spread or JSON) works as the fit. R has no such element.
+   */
+  clmState?: ClmState;
 }
 
-/** The internal state of a fit (not enumerable) */
+/**
+ * The state of a {@link clm} fit that the functions on it use (the result's field `clmState`).
+ *
+ * @category Regression
+ */
 interface ClmState {
   problem: ClmProblem;
   /** The estimates in the fit's coordinates (the free parameters) */
@@ -205,11 +221,15 @@ interface ClmState {
   hasIntercept: boolean;
 }
 
-const STATE = new WeakMap<ClmResult, ClmState>();
+/** The state of a fit, if it has one (an object, the field `clmState`) */
+const stateField = (fit: unknown): ClmState | undefined => {
+  const s = typeof fit === "object" && fit !== null ? (fit as { clmState?: unknown }).clmState : undefined;
+  return typeof s === "object" && s !== null ? (s as ClmState) : undefined;
+};
 
 /** The internal state of a clm fit (for emmeans), or undefined */
 export function clmState(fit: object): ClmState | undefined {
-  return STATE.get(fit as ClmResult);
+  return stateField(fit);
 }
 export type { ClmState };
 
@@ -671,13 +691,13 @@ export function clm(formula: string, data: DataFrame, options: ClmOptions = {}):
     variables: d.terms.variables.map((name, v) => ({ name, v })).filter(({ v }) => v !== 0 && d.terms.terms.some((t) => t.includes(v))).map(({ name, v }) => ({ name, frame: d.frame.variables[v]! })),
     contrasts: Object.fromEntries(d.terms.variables.filter((_, v) => d.frame.variables[v]?.kind === "factor" && v !== 0).map((n) => [n, contrasts?.[n] ?? "contr.treatment"])),
   };
-  STATE.set(result, {
+  result.clmState = {
     problem, psi: fit.psi, free: [...alphaAliased.map((x) => !x), ...betaAliased.map((x) => !x), ...zetaAliased.map((x) => !x)],
     vInternal, exps, M, cov, xCentre, xExp, nExp, sExp, ...(shift === undefined ? {} : { shift }), wExp,
     location: locationInfo, ...(scaleInfo === undefined ? {} : { scaleInfo }), ...(nominalInfo === undefined ? {} : { nominalInfo }),
     xKeep, nKeep, sKeep, xNames: xNamesAll, nNames: nNamesAll, sNames: sNamesAll, thresholdNames: thrNames,
     data, options, response: parsed.response, responseLevels: lv, description, hasIntercept,
-  });
+  };
   attachFormulaInfo(result, locationInfo);
   return reported("clm", result);
 }
@@ -694,8 +714,8 @@ function thetaOfRow(p: ClmProblem, psi: readonly number[], i: number): number[] 
 }
 
 function stateOf(fit: ClmResult, fn: string): ClmState {
-  const s = STATE.get(fit);
-  if (s === undefined) throw new TypeError(`${fn}: the first argument must be a fit returned by clm (not a copy of one)`);
+  const s = stateField(fit);
+  if (s === undefined) throw new TypeError(`${fn}: the first argument must be a fit returned by clm`);
   return s;
 }
 
@@ -1152,7 +1172,7 @@ export function ordinalLrTable(fits: readonly OrdinalLikelihoodFit[], labels: re
   };
 }
 
-const isClmFit = (x: unknown): x is ClmResult => typeof x === "object" && x !== null && STATE.has(x as ClmResult);
+const isClmFit = (x: unknown): x is ClmResult => stateField(x) !== undefined;
 
 /**
  * Analysis of deviance for cumulative link models: with one fit, the Type I, II or III table of Wald χ² tests of the
