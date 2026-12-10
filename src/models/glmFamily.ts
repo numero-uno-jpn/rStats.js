@@ -9,7 +9,7 @@ import { pcauchy1, qcauchy1, dcauchy1 } from "../distributions/cauchy.js";
 import { dbinom1 } from "../distributions/binomial.js";
 import { dgamma1 } from "../distributions/gamma.js";
 import { dnorm, pnorm, qnorm } from "../distributions/normal.js";
-import { dnbinomMu1 } from "../distributions/negbinomial.js";
+import { dnbinomMu1, dnbinomMuLogContinuous } from "../distributions/negbinomial.js";
 import { dpois1, nonInteger } from "../distributions/poisson.js";
 import { lgamma } from "../special/gamma.js";
 import { roundHalfEven } from "../internal/integer.js";
@@ -483,6 +483,7 @@ function inverseGaussianDev(y: number, mu: number, w: number): number {
  * - theta >= mu/10: the difference of two Poisson deviances, 2 w (bd0(y, mu) - bd0(y + theta, mu + theta)); each is
  *   accurate for y near mu, the second is at most 10/11 of the first there and vanishes as theta grows (the Poisson
  *   limit, taken exactly at Infinity).
+ * - y within a tenth of mu: a series (see below).
  * - theta < mu/10: those two agree in their leading digits (their difference is of the order of theta, each of the
  *   order of y: counts of 1e13 with theta = 0.3 left 3 digits). With a = y/mu, s = theta/mu and f(x) = log(1 + x) - x
  *   the deviance is 2 w mu ((a + s) f(s) - a f(s/a) - s f(a - 1 + s)), whose terms are of the order of the result.
@@ -490,11 +491,39 @@ function inverseGaussianDev(y: number, mu: number, w: number): number {
 function negativeBinomialDev(theta: number): (y: number, mu: number, w: number) => number {
   if (theta === Infinity) return (y, mu, w) => (y > 0 ? poissonDev(y, mu, w) : 2 * w * mu);
   return (y, mu, w) => {
-    if (y === 0) return 2 * w * theta * Math.log1p(mu / theta);
+    if (y === 0) {
+      // (mu / theta overflows for a theta near 1e-300: the logarithms apart; and it underflows for a mean near 1e-300
+      // beside a large theta, where theta log(1 + mu / theta) is mu)
+      const r = mu / theta;
+      return 2 * w * (r === Infinity ? theta * (Math.log(mu) - Math.log(theta)) : r < 2 ** -60 ? mu : theta * Math.log1p(r));
+    }
     const s = theta / mu;
+    const e = (y - mu) / mu;
+    if (Math.abs(e) <= 0.1) {
+      // Near the mean both forms below lose digits (the last one s / e^2 of them; the difference of the Poisson
+      // deviances 1 / s, and the rounding of y + theta beside y - mu: 2e-12 at y = 6.9993, mu = 7, theta = 20.5; at
+      // y = mu the result was a rounding error of either sign). The deviance is 2 w (mu phi(e) - (mu + theta)
+      // phi(e / (1 + s))) with phi(e) = (1 + e) log(1 + e) - e = sum over k >= 2 of (-e)^k / (k (k - 1)), so term by
+      // term: mu (-e)^k / (k (k - 1)) (1 - (1 + s)^-(k - 1)), the last factor by expm1
+      const L = Math.log1p(s);
+      let sum = 0;
+      let p = -e;
+      for (let k = 2; k <= 60; k++) {
+        p *= -e;
+        const term = (p / (k * (k - 1))) * -Math.expm1(-(k - 1) * L);
+        sum += term;
+        if (Math.abs(term) <= 1e-17 * Math.abs(sum)) break;
+      }
+      return 2 * w * mu * sum;
+    }
     if (!(s < 0.1)) return w * (poissonDev(y, mu, 1) - poissonDev(y + theta, mu + theta, 1));
     const a = y / mu;
-    return 2 * w * mu * ((a + s) * log1pmx(s) - a * log1pmx(s / a) - s * log1pmx(a - 1 + s));
+    // f(a - 1 + s) = log(a + s) + 1 - (a + s): a response far below its mean leaves the digits of a + s out of a - 1 + s
+    // (y = 3 at mu = 1e12 lost 10 of them, and from mu = 1e17 the logarithm was of 0)
+    const q = (y + theta) / mu;
+    const fq = q < 0.5 ? Math.log(q) + 1 - q : log1pmx(a - 1 + s);
+    // (mu times the bracket of the formula above, multiplied through: theta / mu underflows for a theta near 1e-300)
+    return 2 * w * ((y + theta) * log1pmx(s) - y * log1pmx(theta / y) - theta * fq);
   };
 }
 
@@ -505,7 +534,9 @@ function negativeBinomialDev(theta: number): (y: number, mu: number, w: number) 
 export function negativeBinomialLogDensity(y: number, theta: number, mu: number): number {
   if (theta === Infinity) return nonInteger(y) ? y * Math.log(mu) - mu - lgamma(y + 1) : dpois1(y, mu, true);
   if (!nonInteger(y)) return dnbinomMu1(y, theta, mu, true);
-  return lgamma(y + theta) - lgamma(theta) - lgamma(y + 1) + theta * Math.log(theta / (theta + mu)) + y * Math.log(mu / (theta + mu));
+  // (lgamma(y + theta) - lgamma(theta) - lgamma(y + 1) + theta log(theta / (theta + mu)) + y log(mu / (theta + mu)) as
+  // written loses the digits of a large theta: 10 of them at theta = 1e10)
+  return mu > 0 && mu < Infinity ? dnbinomMuLogContinuous(y, theta, mu) : -Infinity;
 }
 
 /** Resolves a family name or specification (and a link given separately) to its functions */
@@ -580,6 +611,8 @@ export function makeFamily(family: GlmFamilyName | GlmFamilySpec, link?: GlmLink
         ...base,
         theta,
         fixedDispersion: spec.thetaEstimated === true,
+        // (the Poisson limit: its variance mu, with the forms of the working weights that do not overflow)
+        ...(theta === Infinity ? { varPower: 1 } : {}),
         // mu (1 + mu / theta): mu^2 overflows before the variance does
         variance: theta === Infinity ? (m) => m : (m) => m * (1 + m / theta),
         muOk: (m) => Number.isFinite(m) && m > 0,
@@ -667,6 +700,9 @@ export function prepareResponse(fam: Family, y: number[] | number[][], prior: nu
       return { y: yv, weights, mustart: yv.map((v) => v + 0.1), size: undefined };
     case "negative.binomial":
       if (yv.some((v) => v < 0)) throw new RangeError("negative values not allowed for the 'Negative Binomial' family");
+      // (the variance mu + mu^2 / theta and the squares of the iteration overflow from about 1e154: the error was
+      // "the matrix contains NaN or infinite values")
+      if (fam.theta !== Infinity && yv.some((v) => v > 1e153)) throw new RangeError("counts above 1e153 are beyond the 'Negative Binomial' family (its variance mu + mu^2 / theta overflows)");
       return { y: yv, weights, mustart: yv.map((v) => v + (v === 0 ? 1 / 6 : 0)), size: undefined };
     case "Gamma":
       if (yv.some((v) => v <= 0)) throw new RangeError("non-positive values not allowed for the 'Gamma' family");
@@ -724,11 +760,9 @@ export function familyAic(fam: Family, y: number[], mu: number[], w: number[], s
       }
       return -2 * s;
     case "negative.binomial":
-      for (let i = 0; i < n; i++) {
-        if (!(w[i]! > 0)) continue;
-        if (nonInteger(y[i]!)) warnings.add(`non-integer x = ${y[i]!.toFixed(6)}`);
-        s += w[i]! * negativeBinomialLogDensity(y[i]!, fam.theta!, mu[i]!);
-      }
+      // (no warning for a response that is not an integer: R's family computes this by gamma functions, not dnbinom;
+      // glm.nb's "non-integer x" warnings are those of its first, Poisson fit, and glmNb's likewise)
+      for (let i = 0; i < n; i++) if (w[i]! > 0) s += w[i]! * negativeBinomialLogDensity(y[i]!, fam.theta!, mu[i]!);
       return -2 * s;
     case "Gamma": {
       let sw = 0;

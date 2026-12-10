@@ -63,3 +63,22 @@ dispersion at 1 (z tests) in summary, predict, the influence measures, sandwich,
 10. **simulate / rnegbin**: not in this version.
 11. **Large counts** (y times 1e12, where R fails with NaN): fitted if the arithmetic allows, otherwise a clear error;
     non-integer y: R's warning and a fit; negative y: an error.
+
+## Choices added by the review of the edge cases (session 71; made while the owner was away, to confirm)
+
+12. **More than one local maximum of theta.** For given means the likelihood of theta can have an inner maximum
+    beside the Poisson limit (S <= 0), or two inner maxima (S > 0): `experiments/glmnb142-log.md`, section 4.2.
+    `thetaMl` finds every one (the score followed over a grid of log theta) and returns the one of the largest
+    likelihood; R returns the one its Newton iteration reaches from its start, or runs to its iteration limit.
+    `glmNb` follows the best inner maximum of the Poisson fit's means, searches again at the means it reaches, and
+    returns the Poisson fit instead when that has the higher likelihood. (y = 0, 0, 0, 1, 2, 1, 6, 4, 47, 128 on
+    x = -5..4: theta 6.254, as R; the code of session 70 returned the Poisson limit.)
+13. **A maximum the Poisson fit's means do not show.** Where the score of theta is positive everywhere at the Poisson
+    fit's means but the Pearson statistic exceeds the residual df, `glmNb` makes one more start at the moment
+    estimate of theta and returns that fit when its likelihood is above the Poisson fit's (section 4.3: 9 of 5832
+    random data, up to 4.8 higher in 2 log-likelihood). R's default start runs to the limit there ("iteration limit
+    reached", theta 104 to 15337, or an error); with `init.theta` at the maximum R agrees.
+14. **The ends of the doubles.** Counts above 1e153 under the family with a finite theta: a clear error (the variance
+    mu + mu^2/theta overflows; the Poisson limit, theta = Infinity, fits them as the Poisson family does). An estimate
+    of theta below 1e-300 (positive counts at means near 0; a `dfr` below what the statistic reaches): 0 with R's
+    warning "estimate truncated at zero" from `thetaMl`, `thetaMd` and `thetaMm`, an error from `glmNb`.

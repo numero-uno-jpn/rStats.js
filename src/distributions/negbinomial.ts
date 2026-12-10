@@ -359,6 +359,18 @@ export function dnbinomMu1(x: number, size: number, mu: number, log: boolean): n
   return dnbinomRaw(n, fromMuDensity(size, mu), log);
 }
 
+/**
+ * The log density of the negative binomial with mean mu at any x >= 0, an integer or not (0 < size < Inf, 0 < mu < Inf):
+ * the density's formula with gamma functions in place of the factorials, in the form that keeps its digits for a
+ * large size (the sum of lgamma terms loses them). For the likelihood of a response that is not an integer
+ * (src/models/glmFamily.ts); dnbinom itself is 0 there, as R's
+ *
+ * @internal
+ */
+export function dnbinomMuLogContinuous(x: number, size: number, mu: number): number {
+  return dnbinomRaw(x, fromMuDensity(size, mu), true);
+}
+
 export function pnbinomMu1(q: number, size: number, mu: number, lowerTail: boolean, logP: boolean): number {
   if (Number.isNaN(q) || Number.isNaN(size) || Number.isNaN(mu)) return NaN;
   if (size < 0 || mu < 0 || mu === Infinity) return NaN;

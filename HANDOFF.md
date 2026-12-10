@@ -1,5 +1,64 @@
 # 引継ぎ: rStats.js (外部レビュー対応 2026-10-30〜11-04、1.0.0 への準備 11-04〜)
 
+## 1.42.0 = glm.nb: 端のケースの点検まで済み (2026-12-10、セッション 71)
+
+**次のセッションは下の「残り」の 4 (網羅の配列) から。** その前に「ユーザーに確かめること (セッション 71)」を最初に見せる。
+
+**セッション 71 でやったこと (端のケースの全軸の点検、「残り」の 3)**: 記録は `experiments/glmnb142-log.md` の 4 節
+(4.1〜4.5)、探索のスクリプト `experiments/glmnb142-edge1〜8.ts` (esbuild で束ねて Node 24 で流す。先頭のコメントに流し方)、
+R の probe 4 (`experiments/glmnb142-probe4.R`・`.txt`)、参照値の oracle `oracle/glmnb142edge.R` →
+`test/fixtures/glmnb142edge.json` (Rmpfr 300〜2400 ビット。**arm64 で流す** = `npm run oracle -- glmnb142edge`、約 5 分。
+amd64 のエミュレーションでは 1 時間以上)、試験 `test/glmnb142edge.test.ts`。
+
+見つけて直したもの (どれも黙って誤った値)
+1. **theta の尤度は単峰ではない** (セッション 70 の未確認点 (b))。平均が大きくばらつくと、S ≤ 0 でも内側に極大がある
+   (乱数 30 万件中 1474 件、うち 1022 件は Poisson 極限より上)、S > 0 で内側の極大が 2 つ (124 件)。Poisson の当てはめの
+   平均でも起きる: y = 0,0,0,1,2,1,6,4,47,128 (x = −5..4) でこれまでは theta = Infinity、R は 6.254 (尤度も上)。
+   → `thetaMl` は log(theta) の格子 (1 桁に 5 点) でスコアを追い、極大をすべて見つけて尤度の最も高いものを返す。
+   `glmNb` は最良の内側の極大を追い、着いた平均でもう一度全体を探し、最後に Poisson の当てはめと尤度を比べる。
+   総当たりの探索と 149816 件すべて一致 (edge5)。
+2. **Poisson の当てはめの平均には見えない極大** (5832 件中 9 件、2 log-likelihood で最大 4.8 上)。R の既定の開始点も
+   極限へ逃げる (probe 4 の a〜h: "iteration limit reached"、theta 104〜15337、h はエラー)。→ Pearson 統計量が残差の
+   自由度を超えるときだけ、モーメント推定からもう 1 回始める (Choice 13)。直した後は 5832 件すべてで、initTheta を
+   0.01〜1000 に振った最良の当てはめと一致。交互の回数は 18〜65 回かかる (既定の maxit 100 に近い)。
+3. **平均よりずっと小さい応答でスコアの桁落ち** (log1pmx(u)、u ≈ −1)。計数 ×1e12 で theta が 7e-5 ずれ、×1e15 では
+   −Inf になって黙って theta = Infinity。逸脱度にも同じ型 (y = 3・mu = 1e12 で 1e-6、mu ≥ 1e17 で NaN)。
+4. `twoLogLik` を 2·rank − aic で作っていた (重み ×1e-100 で 0) → 密度から直接。
+5. (y − mu)²・w·mu² の溢れで黙って Infinity (応答 1e200、重み 1e300 の thetaMl・thetaMm・thetaMd)。
+6. 整数でない y の対数密度が大きな theta で桁を失う (lgamma の和) → 密度の式の連続な形 (`dnbinomMuLogContinuous`)。
+7. 逸脱度: y = mu で 0 にならず負にもなった (平均の近くは級数に)、y = 0 で mu/theta の溢れ・下溢れ。
+8. thetaMd・thetaMm: dfr が極端に小さいとき逆の端 (Infinity) を返した → 0 と R の "estimate truncated at zero"。
+   thetaMl も 1e-300 未満なら同じ (glmNb はエラー)。
+9. 速さ: n = 1e5 が 5.2 秒 → 2.0 秒、n = 1e6 が 45 秒 → 23 秒 (スコアの digamma の項を y の異なる値ごとにまとめた)。
+10. 1e153 を超える計数ははっきりしたエラー (これまで「the matrix contains NaN or infinite values」)。theta = Infinity の
+    family は Poisson と同じ作業重みの形に (1e200 でも当てはまる)。
+11. family を glm で使うときの「non-integer x」の警告をやめた (R の family は出さない。glm.nb の警告は最初の Poisson の
+    当てはめのもので、glmNb もそれを残す。initTheta を渡すと出ない = R と同じ)。
+
+**ユーザーに確かめること (セッション 71、離席中に推奨で決めた)**
+- Choices 12〜14 (`oracle/glmnb-behaviour.md` の末尾): 12 = 極大が複数なら尤度の最も高いもの、13 = モーメント推定からの
+  追加の開始、14 = 1e153 超はエラー・1e-300 未満の theta は 0 と警告。
+- 上の 11 (警告の出どころを R に合わせた)。
+- 整数でない y (0 < y < 1) の逸脱度は R と違うまま (R は log(max(1, y)/mu) で、逸脱度になっていない。y = 0.5 で 0.693)。
+  「R の誤りは模倣しない」に沿って正しい式のまま、差異の DB に入れる。MASS への報告の候補にするか。
+- 交互の当てはめが遅い場合 (上の 2 の例で 18〜65 回) を速くするか (今は maxit 100 のまま)。
+
+**差異の DB に入れるもの (セッション 71 の分、D1406〜 の候補)**: 複数の極大で R は開始点しだい / R の既定が極限へ逃げる
+(probe 4) / R の theta.ml は 0 の横の大きな平均で不正確・エラー、theta.md は 1e16 から誤り / 1 つだけ大きな計数で R は
+3.5e8 と NaN / 重み ×1e-100 で R は最初の反復で止まる / theta = 1e100 の family で R の aic は 2·rank / 計数 1e150 で R は
+逸脱度 0・1e200 でエラー / 小さな theta で R の逸脱度が 1e-4 ずれる / 0 < y < 1 の逸脱度 / 飽和モデル・定数の応答。
+
+**候補 (この版の外)**: (a) `glmConfint` は分散を固定する family (Poisson も) で重み ×1e-10・×1e100 から黙って NaN。
+(b) `dnbinom(1e100, size = 1e300, mu = 1e100, log = TRUE)` が −3.6e34 (正しくは −116.05)。(c) 水準 300 の因子 × 3000 行で
+3.9 秒 (glm の密な QR)。
+
+**試験の状態 (セッション 71 の終わり)**: Mac の Node 24 で glmNb に関係する 7 ファイル 260 件が通過
+(test/glmnb142edge・glmnb142・glmnb142generics・extremeAccuracy・review46・review55・format)。`tsc --noEmit` 通る。
+**未実施**: Node 22 (新しい試験と、最後に変えた逸脱度の式。その前の時点では glmnb142・generics の 50 件が Node 22 で通過)、
+全体の試験 (逸脱度・対数密度・glmNb を変えたので公開前に必要。どれもこの版で足したコードで、既存の関数は
+`src/distributions/negbinomial.ts` に内部の関数を 1 つ足しただけ)、Linux x86_64、`test/heavy.json` に新しい試験を入れるかの確認、
+`rExperimentCheck` (probe 4 は検査器を通してから流した)。セッション 70 の帳簿の 20 件 (下の「残り」の 1) もそのまま。
+
 ## 1.42.0 = glm.nb: 中心の実装と照合まで済み (2026-12-10、セッション 70)
 
 **状態**: 公開済みの最新は 1.41.1 のまま。作業ブランチ `dev/glmnb-1.42` (main 328a0e4b から、**手元だけ・未 push**)、Issue #595
@@ -42,7 +101,7 @@ Choices は実験の後にまとめて確認、日本語版 API の訳は私が�
    fuzzCoverage、demo の例、r-functions.md 英日、r-index)。既存の計算の試験で落ちたものはない。下の 4・5 で直す。
 2. (済) format: seTheta・2 x log-likelihood の行と 7 言語の語 (labels・terms の "negative.binomial")。format の試験 3 本は通過。
    残り: family の行を R のように `Negative Binomial(theta)` と書くか (今は「negative.binomial (link: log)」と theta の行)。
-3. 端のケースの全軸の点検 (記憶 feedback-rstats-comprehensive-edge-checks): 共変量の尺度 1e±150・+1e8・+1e15、重みの尺度
+3. **(済、セッション 71。上の節)** 端のケースの全軸の点検 (記憶 feedback-rstats-comprehensive-edge-checks): 共変量の尺度 1e±150・+1e8・+1e15、重みの尺度
    1e±200・0 の重み、offset の大きさ、完全な当てはめ、分離に近いデータ (mu → 0)、n が大きい (速さ: thetaMl は 1 回の評価が n)、
    水準の多い因子、theta が極端 (1e-8〜1e8) の glm、initTheta の端、link sqrt・identity で mu ≤ 0 に出る場合、整数でない y、
    欠損値、行列の入口。R が崩れる所は不変性で確かめる (test/helpers/metamorphic.ts の監査も glmNb に)。
@@ -56,7 +115,7 @@ Choices は実験の後にまとめて確認、日本語版 API の訳は私が�
    逃げる道筋も再現 (初期値 0.245 が根 0.108 の先 → 負に出て絶対値 → 発散)。MASS の既知の報告は見つからず (確信度低)。
    記録: experiments/glmnb142-chatgpt-request.md・-answer.md・probe3、ログ 3 節。(b) 過小分散の判定は
    尤度の山が 1 つという前提 (S ≤ 0 でも内側に極大がある場合は調べていない)。
-4. 網羅の配列 (fuzz1351 の形: oracle/_fuzz1351-regression-*.R と test/fuzz1351-regression-*.test.ts)、全 export の台帳
+4. **(次はここから)** 網羅の配列 (fuzz1351 の形。不変性の監査 (test/helpers/metamorphic.ts) を glmNb にかけるのもこの後: oracle/_fuzz1351-regression-*.R と test/fuzz1351-regression-*.test.ts)、全 export の台帳
    (comparisons.json)、fuzz-coverage (未照合 0)。
 5. 文書: TSDoc の見直し、日本語版 API の訳 (api-ja-extract → stale を私が訳す)、手引き 13 章 (計数データ: ポアソン →
    過分散の確認 → quasipoisson・負の二項 → theta・LR・emmeans)、README (英日)・llms.txt・対応表、CHANGELOG、差異の DB
