@@ -255,3 +255,21 @@ export {
 } from "../models/mle.js";
 export { line, type LineResult } from "../models/tukeyEda.js";
 export { proj, modelTables, seContrast, replications, alias, dummyCoef, type ProjOptions, type ProjResult, type ProjStrataResult, type FactorTable, type ModelTablesOptions, type ModelTablesResult, type SeContrastOptions, type ReplicationsResult, type NamedMatrix, type AliasResult, type DummyCoefOptions } from "../models/aovTables.js";
+export {
+  negativeBinomial,
+  thetaMl,
+  thetaMd,
+  thetaMm,
+  glmNb,
+  glmNbAnova,
+  type ThetaOptions,
+  type ThetaResult,
+  type ThetaMlResult,
+  type GlmNbFields,
+  type GlmNbResult,
+  type GlmNbFormulaResult,
+  type GlmNbOptions,
+  type GlmNbFormulaOptions,
+  type GlmNbAnovaRow,
+  type GlmNbAnovaResult,
+} from "../models/glmNb.js";

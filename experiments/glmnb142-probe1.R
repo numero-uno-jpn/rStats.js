@@ -1,0 +1,103 @@
+# 1.42.0 (glm.nb), probe 1: what MASS's negative binomial functions return, through public calls only.
+# Questions: (1) the family under glm and summary's dispersion, (2) the equations theta.ml/md/mm solve,
+# (3) glm.nb's stopping and its fields, (4) anova/logLik/AIC/confint, (5) what the existing generics do with a fit,
+# (6) edge cases (underdispersion, zeros, weights, offsets, links, scales).
+suppressMessages({ library(MASS); library(emmeans); library(car); library(sandwich); library(lmtest) })
+options(digits = 17, width = 200)
+p <- function(label, x) cat(label, ":", format(unname(x), digits = 17), "\n")
+tryw <- function(label, expr) {
+  ws <- character(0)
+  r <- withCallingHandlers(tryCatch(expr, error = function(e) { cat(label, "ERROR:", conditionMessage(e), "\n"); NULL }),
+    warning = function(w) { ws <<- c(ws, conditionMessage(w)); invokeRestart("muffleWarning") })
+  for (w in unique(ws)) cat(label, "WARNING:", w, "\n")
+  r
+}
+d <- quine
+cat("== 1. family under glm ==\n")
+g <- glm(Days ~ Sex + Age, family = negative.binomial(2), data = d)
+p("coef", coef(g)); p("deviance", deviance(g)); p("null", g$null.deviance); p("aic", g$aic)
+s <- summary(g); p("summary dispersion", s$dispersion); print(s$family$family); print(colnames(s$coefficients))
+p("pearson/df", sum(residuals(g, "pearson")^2) / g$df.residual)
+mu <- fitted(g); y <- d$Days; th <- 2
+p("dev formula", 2 * sum(ifelse(y > 0, y * log(y / mu), 0) - (y + th) * log((y + th) / (mu + th))))
+p("aic formula", -2 * sum(dnbinom(y, size = th, mu = mu, log = TRUE)) + 2 * length(coef(g)))
+p("logLik", logLik(g)); p("logLik df", attr(logLik(g), "df"))
+for (l in c("sqrt", "identity")) { gl <- tryw(l, glm(Days ~ Age, family = negative.binomial(2, link = l), data = d)); if (!is.null(gl)) p(paste("link", l), c(coef(gl), deviance(gl))) }
+gi <- tryw("inverse", glm(Days ~ Age, family = negative.binomial(2, link = "inverse"), data = d))
+cat("== 2. theta.ml / md / mm ==\n")
+gp <- glm(Days ~ Sex + Age, family = poisson, data = d); mu <- fitted(gp); n <- length(y); dfr <- gp$df.residual
+t1 <- tryw("ml", theta.ml(y, mu, n)); p("theta.ml", t1); p("SE", attr(t1, "SE")); print(names(attributes(t1)))
+sc <- function(t) sum(digamma(y + t) - digamma(t) + log(t) + 1 - log(t + mu) - (y + t) / (mu + t))
+inf <- function(t) sum(-trigamma(y + t) + trigamma(t) - 1 / t + 2 / (mu + t) - (y + t) / (mu + t)^2)
+p("score at theta.ml", sc(t1)); p("1/sqrt(info)", 1 / sqrt(inf(t1)))
+t1b <- tryw("ml eps", theta.ml(y, mu, n, eps = 1e-14, limit = 100)); p("theta.ml tight", t1b); p("score tight", sc(t1b))
+t2 <- tryw("md", theta.md(y, mu, dfr)); p("theta.md", t2); print(names(attributes(t2)))
+p("md eq", 2 * sum(ifelse(y > 0, y * log(y / mu), 0) - (y + t2) * log((y + t2) / (mu + t2))) - dfr)
+t3 <- tryw("mm", theta.mm(y, mu, dfr)); p("theta.mm", t3); print(names(attributes(t3)))
+p("mm eq", sum((y - mu)^2 / (mu + mu^2 / t3)) - dfr)
+w <- rep(c(1, 2, 0.5, 3), length.out = n)
+t4 <- tryw("ml w", theta.ml(y, mu, sum(w), weights = w)); p("theta.ml weights", t4); p("SE w", attr(t4, "SE"))
+p("theta.ml(glm fit)", tryw("ml fit", theta.ml(gp))); p("theta.md(glm fit)", tryw("md fit", theta.md(gp))); p("theta.mm(glm fit)", tryw("mm fit", theta.mm(gp)))
+cat("== 3. glm.nb ==\n")
+m <- glm.nb(Days ~ Sex + Age, data = d)
+print(names(m)); print(class(m))
+p("coef", coef(m)); p("theta", m$theta); p("SE.theta", m$SE.theta); p("twologlik", m$twologlik)
+p("deviance", deviance(m)); p("null", m$null.deviance); p("aic", m$aic); p("iter", m$iter); print(m$converged); print(m$th.warn); print(m$family$family)
+mt <- glm.nb(Days ~ Sex + Age, data = d, control = glm.control(epsilon = 1e-14, maxit = 200))
+p("tight coef", coef(mt)); p("tight theta", mt$theta); p("tight SE.theta", mt$SE.theta); p("tight 2ll", mt$twologlik); p("tight iter", mt$iter)
+p("score at theta", { mu <- fitted(m); sc(m$theta) }); p("score tight", { mu <- fitted(mt); sc(mt$theta) })
+mi <- glm.nb(Days ~ Sex + Age, data = d, init.theta = 5); p("init 5 theta", mi$theta); p("init 5 coef", coef(mi))
+s <- summary(m); p("summary dispersion", s$dispersion); print(s$coefficients); print(names(s))
+p("vcov diag", diag(vcov(m))); p("logLik", logLik(m)); p("logLik df", attr(logLik(m), "df")); p("AIC", AIC(m)); p("BIC", BIC(m)); p("extractAIC", extractAIC(m)); p("nobs", nobs(m))
+gf <- glm(Days ~ Sex + Age, family = negative.binomial(m$theta), data = d)
+p("fixed-theta glm coef diff", max(abs(coef(gf) - coef(m)))); p("fixed vcov(disp=1) diff", max(abs(summary(gf, dispersion = 1)$cov.scaled - vcov(m))))
+cat("== 4. anova, confint ==\n")
+m0 <- glm.nb(Days ~ Sex, data = d); m2 <- glm.nb(Days ~ Sex * Age, data = d)
+a <- tryw("anova3", anova(m0, m, m2)); print(as.data.frame(a)); print(names(a))
+p("2ll diffs", c(m$twologlik - m0$twologlik, m2$twologlik - m$twologlik))
+a1 <- tryw("anova1", anova(m)); print(as.data.frame(a1))
+a1f <- tryw("anova1F", anova(m, test = "F")); if (!is.null(a1f)) print(as.data.frame(a1f))
+p("anova(gf Chisq disp?)", as.data.frame(anova(gf, test = "Chisq"))[[5]])
+ci <- tryw("confint", confint(m)); print(ci)
+cif <- tryw("confint fixed", confint(gf)); print(cif)
+print(tryw("confint.default", confint.default(m)))
+cat("== 5. generics on the fit ==\n")
+d1 <- tryw("drop1", drop1(m, test = "Chisq")); print(as.data.frame(d1))
+mS <- glm.nb(Days ~ Age, data = d); p("refit LR Sex", mS$twologlik - m$twologlik)
+gS <- glm(Days ~ Age, family = negative.binomial(m$theta), data = d); p("fixed-theta dev diff Sex", deviance(gS) - deviance(m)); p("fixed-theta aic", gS$aic)
+ad <- tryw("add1", add1(m0, ~ Sex + Age + Eth, test = "Chisq")); print(as.data.frame(ad))
+st <- tryw("step", step(m2, trace = 0)); print(formula(st)); p("step theta", st$theta); print(as.data.frame(st$anova))
+p("stepAIC theta", tryw("stepAIC", stepAIC(m2, trace = 0))$theta)
+print(as.data.frame(tryw("Anova2", Anova(m2, type = 2)))); print(as.data.frame(tryw("Anova3", Anova(m2, type = 3)))); print(as.data.frame(tryw("Anova2W", Anova(m2, type = 2, test.statistic = "Wald"))))
+print(as.data.frame(tryw("emm", emmeans(m, ~ Age)))); print(as.data.frame(tryw("emm resp", emmeans(m, ~ Age, type = "response"))))
+pr <- predict(m, newdata = d[1:3, ], se.fit = TRUE); p("pred fit", pr$fit); p("pred se", pr$se.fit); p("pred scale", pr$residual.scale)
+p("pred resp se", predict(m, newdata = d[1:3, ], type = "response", se.fit = TRUE)$se.fit)
+for (ty in c("deviance", "pearson", "working", "response")) p(paste("resid", ty), residuals(m, ty)[1:3])
+p("rstandard", rstandard(m)[1:3]); p("rstudent", rstudent(m)[1:3]); p("cooks", cooks.distance(m)[1:3]); p("hat", hatvalues(m)[1:3])
+p("rstandard fixed d=1?", (residuals(gf, "deviance") / sqrt(1 - hatvalues(gf)))[1:3]); p("cooks fixed", cooks.distance(gf)[1:3]); p("gf dispersion", summary(gf)$dispersion)
+im <- tryw("infl", influence.measures(m)); p("infl row1", im$infmat[1, ]); print(colnames(im$infmat))
+p("vcovHC0", diag(vcovHC(m, type = "HC0"))); p("vcovHC3", diag(vcovHC(m, type = "HC3"))); p("sandwich", diag(sandwich(m)))
+print(tryw("coeftest", coeftest(m))[, ]); print(tryw("lrtest", as.data.frame(lrtest(m0, m))))
+set.seed(1); sm <- tryw("simulate", simulate(m, 2)); if (!is.null(sm)) print(head(sm, 3))
+cat("== 6. edge cases ==\n")
+yu <- c(2, 3, 2, 3, 2, 3, 2, 3, 2, 3, 3, 2); xu <- 1:12
+mu1 <- tryw("underdisp", glm.nb(yu ~ xu)); if (!is.null(mu1)) { p("under theta", mu1$theta); p("under SE", mu1$SE.theta); p("under coef", coef(mu1)); print(mu1$converged); print(mu1$th.warn); p("under iter", mu1$iter); p("under 2ll", mu1$twologlik); p("pois 2ll", 2 * as.numeric(logLik(glm(yu ~ xu, family = poisson)))) }
+yz <- c(0, 0, 0, 0, 0, 0, 0, 5, 0, 0, 12, 0, 0, 1, 0, 0, 30, 0, 0, 2); xz <- 1:20
+mz <- tryw("zeros", glm.nb(yz ~ xz)); if (!is.null(mz)) { p("zeros theta", mz$theta); p("zeros coef", coef(mz)); p("zeros SE", mz$SE.theta) }
+m00 <- tryw("all zero", glm.nb(rep(0, 10) ~ xu[1:10])); if (!is.null(m00)) { p("allzero theta", m00$theta); p("allzero coef", coef(m00)) }
+mn <- tryw("non-integer", glm.nb(c(1.5, 2, 7, 0, 3, 9, 1, 4) ~ c(1:8))); if (!is.null(mn)) p("nonint theta", mn$theta)
+mneg <- tryw("negative", glm.nb(c(-1, 2, 7, 0, 3, 9, 1, 4) ~ c(1:8)))
+wq <- rep(c(1, 2, 0.5, 3, 0), length.out = nrow(d))
+mw <- tryw("weights", glm.nb(Days ~ Sex + Age, data = d, weights = wq)); p("w theta", mw$theta); p("w SE", mw$SE.theta); p("w coef", coef(mw)); p("w 2ll", mw$twologlik); p("w df.res", mw$df.residual); p("w aic", mw$aic); p("w nobs", nobs(mw))
+d$lo <- log(rep(c(1, 2, 3, 4), length.out = nrow(d)))
+mo <- tryw("offset", glm.nb(Days ~ Sex + Age + offset(lo), data = d)); p("off theta", mo$theta); p("off coef", coef(mo)); p("off null", mo$null.deviance)
+for (l in c("sqrt", "identity")) { ml <- tryw(l, glm.nb(Days ~ Age, data = d, link = l)); if (!is.null(ml)) p(paste("nb link", l), c(coef(ml), ml$theta, ml$twologlik)) }
+d$xs <- as.numeric(d$Age) * 1e150; ms <- tryw("x 1e150", glm.nb(Days ~ xs, data = d)); if (!is.null(ms)) p("x1e150", c(coef(ms), ms$theta, ms$SE.theta))
+d$xs <- as.numeric(d$Age) * 1e-150; ms <- tryw("x 1e-150", glm.nb(Days ~ xs, data = d)); if (!is.null(ms)) p("x1e-150", c(coef(ms), ms$theta))
+d$xa <- as.numeric(d$Age) + 1e8; ms <- tryw("x+1e8", glm.nb(Days ~ xa, data = d)); if (!is.null(ms)) p("x+1e8", c(coef(ms), ms$theta))
+d$big <- d$Days * 1e6; mb <- tryw("y 1e6", glm.nb(big ~ Sex + Age, data = d)); if (!is.null(mb)) p("y1e6", c(coef(mb), mb$theta, mb$SE.theta, mb$twologlik))
+d$big <- d$Days * 1e12; mb <- tryw("y 1e12", glm.nb(big ~ Sex + Age, data = d)); if (!is.null(mb)) p("y1e12", c(coef(mb), mb$theta, mb$SE.theta, mb$twologlik))
+d$dup <- as.numeric(d$Age); mc <- tryw("aliased", glm.nb(Days ~ Age + dup, data = d)); if (!is.null(mc)) { p("alias coef", coef(mc)); p("alias theta", mc$theta) }
+mi1 <- tryw("intercept only", glm.nb(Days ~ 1, data = d)); p("int theta", mi1$theta); p("int null", c(mi1$null.deviance, deviance(mi1)))
+msm <- tryw("n=3", glm.nb(c(1, 5, 20) ~ c(1, 2, 3))); if (!is.null(msm)) p("n3", c(coef(msm), msm$theta))
+cat(R.version.string, "MASS", as.character(packageVersion("MASS")), "\n")

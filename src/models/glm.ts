@@ -43,7 +43,7 @@ import { optionsIn } from "../internal/optionalArgs.js";
 const GLM_KEYS = /* @__PURE__ */ new Set([
   "weights", "offset", "contrasts", "levels", "family", "link", "start", "epsilon", "maxit", "intercept",
 ]);
-const GLM_FAMILY_KEYS = ["family", "link", "variance"] as const;
+const GLM_FAMILY_KEYS = ["family", "link", "variance", "theta", "thetaEstimated"] as const;
 const GLM_FAMILY_LINK_KEYS = ["power"] as const;
 const GLM_SUMMARY_KEYS = ["dispersion"] as const;
 const GLM_RESIDUALS_KEYS = ["type"] as const;
@@ -69,8 +69,9 @@ export interface GlmOptions {
    */
   family?: GlmFamilyName | GlmFamilySpec;
   /**
-   * The link (overrides the family object's): a name such as `"logit"` or `{ power: lambda }` (quasi only). As in R,
-   * any named link may be used with any family except `quasi`, which takes only its own list.
+   * The link (overrides the family object's): a name such as `"logit"` or `{ power: lambda }` (the quasi and
+   * negative.binomial families only). As in R, any named link may be used with any family except `quasi`, which takes
+   * only its own list.
    */
   link?: GlmLink;
   /** Prior weights (non-negative). */
@@ -867,15 +868,15 @@ function glmFormula(formula: string, data: DataFrame, options: GlmFormulaOptions
   return attachFormulaInfo(reported("glm", setInputRowCount(out, nAll)), info);
 }
 
-/** The fit of a model (the part of glm after its checks) */
-function fitModel(model: GlmModel, earlier: readonly string[] = []): GlmResult {
+/** The fit of a model (the part of glm after its checks); `etastart`: starting linear predictors (glmNb's alternation) */
+export function fitModel(model: GlmModel, earlier: readonly string[] = [], etastart?: number[]): GlmResult {
   const { x: X, offset, intercept } = model;
   const n = X.length;
   const p = model.columnNames.length;
   const warnings = new Warnings();
   for (const m of earlier) warnings.add(m);
   const all = Array.from({ length: p }, (_, j) => j);
-  const { fit, fam, y: yy, w, size } = refit(model, all, warnings);
+  const { fit, fam, y: yy, w, size } = refit(model, all, warnings, etastart === undefined ? {} : { etastart });
 
   // null deviance: the constant weighted mean (with an intercept) or the inverse link of the offset
   let nullDeviance: number;

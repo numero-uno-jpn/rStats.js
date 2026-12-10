@@ -29,6 +29,10 @@ SciPy (`scipy.stats`、`scipy.special`、`scipy.linalg`) は移植元のコー�
 
 ## 現状
 
+1.42.0: 負の二項回帰 (MASS の `glm.nb`・`negative.binomial`・`theta.ml`・`theta.md`・`theta.mm`・`anova.negbin`)。theta を
+スコアの根まで求め、尤度の局所的な極大をすべて見つけ、データに過分散がないときは Poisson 極限。glm の当てはめを受ける関数が
+その当てはめをそのまま受けます。参照値と網羅の配列で R と照合し、MASS への報告の文案を作りました (R071〜R074)。
+
 1.41.1: double の範囲の端でエラーなしに NaN や誤った値を返す関数の調査 (本物の誤り 2 件を修正: `coxme` の時刻、`tobit` の
 Log(scale) の z)、`format` の数値表示の端、独自の描画のための `localeEn` と `resolveText`、R から来た人向けに書き直した分析の
 手引き 12 章。1.41.0: 当てはめを受け取る関数のための状態を、結果のフィールド (ただのデータ) に (ほかの言語への移植のため)。
@@ -67,7 +71,7 @@ rStats.js の名前の対応は [docs/ja/r-functions.md](docs/ja/r-functions.md)
 | 線形モデルと分散分析 | `lm`、`glm` (すべての族とリンク) と要約・残差・影響の指標・予測・プロファイルの `confint`・`anova`。`Error()` の層つきの `aov`、car の `Anova` (II 型と III 型)、afex の `aov_ez`、`mauchly.test`。sandwich の `vcovHC`・`vcovCL` と lmtest の `coeftest`。`step`、`stepAIC`、`drop1`、`add1` (1.15.0)。survey の `svyglm`。影響診断 (`influence.measures`・`dfbeta`・`dfbetas`・`dffits`・`covratio`・`lm.influence`。1.29.0)。`model.tables`・`se.contrast` (`Error()` の層にも)・`proj`・`replications`・`alias`・`dummy.coef` (1.33.0) |
 | 推定周辺平均 | emmeans の `emmeans`、`ref_grid`、`contrast` (12 の方法、交互作用の対比と単純効果)、`pairs`、`emtrends`、`joint_tests`、`regrid` と、すべての調整 (tukey・scheffe・sidak・bonferroni・dunnettx・mvt・p.adjust の方法) つきの要約。lm・aov・glm・manova・lmer・glmer に対応。応答の尺度 (確率・率・オッズ比)。pbkrtest の Kenward-Roger の df と調整した共分散 (`kenwardRoger`) (1.23.0、`/emmeans`)。同等性・非劣性・非優越性の検定 (`delta`)、入れ子の因子 (`nesting`)、`exclude`/`include` (1.24.0)。clm・clmm・polr の当てはめと順序のモードに対応 (1.25.0)。coxph・coxme の当てはめに対応 (1.26.0)。偏りを補正した逆変換、両辺の specs、`mult.levs`、反事実、joint tests の "(confounded)" の行、比較の矢印 (1.35.0) |
 | 混合モデル | lme4 の `lmer` と `glmer` (Laplace と適応的 Gauss-Hermite) と要約・予測・プロファイルと Wald の `confint`・`simulate` (1.35.0 から `nAGQ > 1` の当てはめのプロファイル、パラメトリック・ブートストラップ、`bootMer`、`simulate` の `newdata` と `newparams` も)。lmerTest の Satterthwaite の検定と I・II・III 型の `anova`。ordinal の `clmm` (1.25.0)。coxme の `coxme` (1.26.0) (`/mixed`) |
-| 回帰 | MASS の `polr`・`rlm`・`stepAIC`・`nls` と自己開始モデル、quantreg の `rq`、geepack の `geeglm`、glmnet、nnet の `multinom` (1.14.0)、AER の `tobit`、`betareg`、`loglin`・`loglm` (1.17.0)、BradleyTerry2 の `BTm` と qvcalc (1.18.0)、ordinal の `clm` (名義効果と尺度効果、`nominal_test`・`scale_test`) (1.25.0)。`stats4::mle` とそのプロファイルと区間、`nls` の自己開始モデルと `getInitial` (1.31.0)。Tukey の `line` (1.33.0) (`/regression`) |
+| 回帰 | MASS の `polr`・`rlm`・`stepAIC`・`nls` と自己開始モデル、quantreg の `rq`、geepack の `geeglm`、glmnet、nnet の `multinom` (1.14.0)、AER の `tobit`、`betareg`、`loglin`・`loglm` (1.17.0)、MASS の `glm.nb`・`negative.binomial`・`theta.ml`・`theta.md`・`theta.mm`・`anova.negbin` (1.42.0)、BradleyTerry2 の `BTm` と qvcalc (1.18.0)、ordinal の `clm` (名義効果と尺度効果、`nominal_test`・`scale_test`) (1.25.0)。`stats4::mle` とそのプロファイルと区間、`nls` の自己開始モデルと `getInitial` (1.31.0)。Tukey の `line` (1.33.0) (`/regression`) |
 | 生存時間解析 | `survdiff`、`survfit` (重みつき・ロバスト・計数過程のデータも)、`coxph` (strata、cluster、ロバスト分散。スコア残差と dfbeta 残差は 1.35.0)、`coxZph`、`survreg`、`clogit` (1.12.0)、cmprsk の `cuminc`・`crr` (1.35.0 から `cengroup` も)、survRM2 の `rmst2`。時間依存 ROC (timeROC、survivalROC。1.19.0。survivalROC の最近傍推定量は 1.35.0)。`survfit` の `scale` (1.35.0)。frailty 項 (gamma と gaussian)、`tt()` 項、層との交互作用、`survSplit`、`tmerge` (1.26.0) |
 | 診断の精度と一致 | pROC (`roc`、`auc`、`ci.auc`、`roc.test`、`coords`。部分 AUC の区間と検定、特異度・感度の検定、`var`、`cov`、`power.roc.test`、1.28.0。Venkatraman の検定、平滑化した曲線と多クラスの曲線、`ci.coords`、1.35.0)、epiR の `epi.tests` (Youden 指数と NND は 1.35.0)、Bland-Altman (回帰に基づく一致限界と反復測定の一致限界は 1.35.0)、mcr の測定法の比較の回帰 (1.35.0 からすべての方法)。irr の κ・ICC・Kendall の W (1.28.0)、psych の ICC (1.35.0 から欠測した評定も)・α・ω、`polychor`、`polyserial`、`factanal` |
 | メタ分析 | metafor の `escalc`、`rma` (14 の推定量。PMM・GENQ・GENQM と利用者の重みは 1.35.0。メタ回帰)、`confintRma`、`predictRma`、`regtest`。meta の `metagen` から `trimfill` まで。netmeta (1.20.0)。metafor の `rma.mh`、`rma.peto`、`rma.glmm`、`rma.mv` (profile・confint・predict・robust・vcalc とともに)、`ranktest`、`emmprep` (1.27.0)。rma.mv の既知の相関行列と CAR・空間・GEN の構造、robust の CR2、vcalc の `time2`・`rvars`、rma.glmm の RR・RD・PLN・PR (1.35.0) |
@@ -128,9 +132,11 @@ style をすべて (ユーザーの決定、2026-12-08: 案どおりの範囲)�
 同じくらい手軽に、ただし R の書式そのものは写さず、多言語で): どの結果にも使える `format`・`print`・`toBlocks`。検定と
 当てはめたモデルは R の表示に近い並べ方、ほかは項目ごと。英語と日本語 (`localeJa`)、または自分で作る言語。1.39.0 で済み。
 その後 (1.40.0、ユーザーの決定 2026-12-09) `/locales` でその言語を 6 つ追加: 中国語 (簡体字)・韓国語・スペイン語・ドイツ語・
-フランス語・ポルトガル語 (ブラジル)。機械翻訳し、jamovi の訳と照合。1.40.0 で完了。続いて 1.40.1・1.40.2・1.41.0・1.41.1 (現状を参照)。その後に 2026-12-04 の計画の候補: 計数データの回帰 (MASS の
-`glm.nb`・`negative.binomial`、lme4 の `glmer.nb`)、相関のある誤差と反復測定 (nlme の `gls`・`lme`)、ブートストラップ (boot の
-`boot`・`boot.ci`)、一般化加法モデル (mgcv の `gam`)。この 4 つの間の順番は未定。
+フランス語・ポルトガル語 (ブラジル)。機械翻訳し、jamovi の訳と照合。1.40.0 で完了。続いて 1.40.1・1.40.2・1.41.0・1.41.1 (現状を参照)。その後 (1.42.0、ユーザーの決定 2026-12-10) 計数データの
+回帰: MASS の `glm.nb` とその分布族 (lme4 の `glmer.nb` は含めない)。1.42.0 で完了。2026-12-04 の計画の残りの候補: 相関のある
+誤差と反復測定 (nlme の `gls`・`lme`)、ブートストラップ (boot の `boot`・`boot.ci`)、一般化加法モデル (mgcv の `gam`)。この 3 つの
+間の順番は未定。1.42.0 で見つかった小さな候補: glm の当てはめに対する car の `Anova` (rStats.js の `Anova` は lm だけ)、負の二項の
+分布族の survey の `svyglm` (D1418)、最小の手前で収束と報告しうる glm の半減 (D1419)。
 
 ## 決めて含めていないもの
 
@@ -139,6 +145,8 @@ style をすべて (ユーザーの決定、2026-12-08: 案どおりの範囲)�
 
 ここに挙げていたものの大部分は 1.35.0 で足しました (推定周辺平均は残りがありません)。残っているもの:
 
+- **負の二項** (1.42.0): MASS の `rnegbin` と当てはめの `simulate` (rStats.js の `rnbinom` は R の乱数列を引きます)、lme4 の
+  `glmer.nb`、glm.nb の control の `epsilon` (theta と係数は最大点まで進めます)。
 - **混合モデル**: 分散パラメータのプロファイル (Gamma・逆ガウス・gaussian の glmer の `.sigma` の行。lme4 のラプラスの基準は
   分散パラメータを 1 に固定しているので、プロファイルの基準を先に決める必要がある)。逆ガウス分布の乱数の R との照合 (lme4 が
   使う statmod が参照のイメージにない)。bootMer の semiparametric の型 (lme4 でも試験的)。

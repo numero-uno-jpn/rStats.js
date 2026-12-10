@@ -373,6 +373,8 @@ const labels: Record<string, string> = {
   left: "izquierda",
   right: "derecha",
   theta: "theta",
+  seTheta: "error estándar de theta",
+  twoLogLik: "2 × log-verosimilitud",
   contrast: "contraste",
   delta: "delta",
 };
@@ -593,6 +595,7 @@ const terms: Record<string, string> = {
   "inverse.gaussian": "gaussiana inversa",
   quasibinomial: "cuasibinomial",
   quasipoisson: "cuasi-Poisson",
+  "negative.binomial": "binomial negativa",
 };
 
 /** The explanations of a test's properties (explain: true) */

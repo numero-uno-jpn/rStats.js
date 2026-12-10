@@ -16,7 +16,7 @@ JavaScript とブラウザで使える、R と互換の統計関数のライブ�
 - **どこでも動きます。** ESM のみで、依存パッケージはなく、Node 専用の API も使っていません。
   tree-shaking が効きます (`pnorm` だけなら gzip で 1.6 KB)。
 
-状態: **1.41.1。** R の stats パッケージの数値計算の中心
+状態: **1.42.0。** R の stats パッケージの数値計算の中心
 (分布・記述統計・検定・線形モデル・特殊関数・数値計算・線形代数の基本) を、R と同じ結果でカバーすることを目指しています。その先の、医学・心理学の研究の分析 (回帰モデル・生存時間解析・
 メタ分析・多変量解析・時系列・因果推論・描画用のデータ) も扱います。済んだことと対象外のことは
 [ROADMAP.ja.md](ROADMAP.ja.md)、変更履歴は [CHANGELOG.md](CHANGELOG.md) (英語) にあります。
@@ -241,7 +241,7 @@ eigen([[2, 1], [1, 3]]).values;     // ≈ [3.618033989, 1.381966011]
 
 | 分野 | 関数 (R と名前が違うものは括弧内が R の名前) |
 |---|---|
-| 回帰 (`/regression`) | `tobit`・`tobitSummary` (AER: `survreg` の上の Tobit 回帰、下限・上限、survreg のどの分布でも)、`betareg`・`betaregSummary`・`betaregConfint`・`betaregPredict`・`betaregResiduals` (betareg: 精度が定数か回帰のベータ回帰、平均のリンク 6 つ、最尤・バイアス補正・バイアス減少)、`loglin`・`loglm`・`loglmResiduals`・`loglmAnova` (反復比例当てはめによる対数線形モデル)、`multinom`・`multinomSummary`・`multinomConfint`・`multinomPredict`・`multinomAnova`・`multinomVcov` (nnet: 重みと decay つきの多項ロジスティック回帰)、`polr`・`polrSummary`・`polrVcov`・`polrPredict`・`polrConfint`・`polrAnova` (MASS: logistic・probit・cloglog・loglog・cauchit のリンクによる順序ロジスティック回帰)、`rlm`・`rlmSummary`・`rlmVcov`・`psiHuber`・`psiHampel`・`psiBisquare` (MASS: M 推定と MM 推定によるロバスト回帰)、`nls`・`nlsSummary`・`nlsVcov`・`nlsPredict`・`nlsConfint`・`nlsAnova` (非線形最小二乗法: 既定・`plinear`・`port` のアルゴリズムと 10 個の自己開始モデル)、`rq`・`rqSummary`・`rqPredict`・`rqPredictInterval`・`rqAnova` (分位点回帰)、`geeglm`・`geeSummary`・`geeVcov`・`geePredict`・`geeAnova`・`geeQIC` (一般化推定方程式)、`glmnet`・`glmnetCoef`・`glmnetPredict`・`cvGlmnet` (Gaussian・binomial・Poisson・multinomial の正則化回帰)、`btm`・`btAbilities`・`countsToBinomial` (BradleyTerry2: 一対比較、対象の共変量と変量効果の PQL も)、`qvcalc`・`worstErrors` (準分散)、`clm`・`clmSummary`・`clmVcov`・`clmPredict`・`clmAnova`・`clmConfint`・`clmNominalTest`・`clmScaleTest` (ordinal: 5 つのリンク、構造のある閾値、名義効果と尺度効果の累積リンクモデル)。`mle` (stats4) と `mleSummary`・`mleProfile`・`mleConfint`、`getInitial` と自己開始モデル `SSlogis`・`SSfpl`・`SSmicmen`・`SSasymp`・`SSasympOff`・`SSasympOrig`・`SSbiexp`・`SSfol`・`SSgompertz`・`SSweibull`。分散分析の補助 `proj`・`modelTables` (`model.tables`)・`seContrast` (`se.contrast`)・`replications`・`alias`・`dummyCoef` (`dummy.coef`) (`Error()` の層にも)。`line` (Tukey の抵抗性のある直線) |
+| 回帰 (`/regression`) | `glmNb`・`glmNbAnova`・`negativeBinomial`・`thetaMl`・`thetaMd`・`thetaMm` (MASS: theta を最尤法で推定する負の二項回帰、`glm` で使うその分布族、theta の推定、1.42.0)、`tobit`・`tobitSummary` (AER: `survreg` の上の Tobit 回帰、下限・上限、survreg のどの分布でも)、`betareg`・`betaregSummary`・`betaregConfint`・`betaregPredict`・`betaregResiduals` (betareg: 精度が定数か回帰のベータ回帰、平均のリンク 6 つ、最尤・バイアス補正・バイアス減少)、`loglin`・`loglm`・`loglmResiduals`・`loglmAnova` (反復比例当てはめによる対数線形モデル)、`multinom`・`multinomSummary`・`multinomConfint`・`multinomPredict`・`multinomAnova`・`multinomVcov` (nnet: 重みと decay つきの多項ロジスティック回帰)、`polr`・`polrSummary`・`polrVcov`・`polrPredict`・`polrConfint`・`polrAnova` (MASS: logistic・probit・cloglog・loglog・cauchit のリンクによる順序ロジスティック回帰)、`rlm`・`rlmSummary`・`rlmVcov`・`psiHuber`・`psiHampel`・`psiBisquare` (MASS: M 推定と MM 推定によるロバスト回帰)、`nls`・`nlsSummary`・`nlsVcov`・`nlsPredict`・`nlsConfint`・`nlsAnova` (非線形最小二乗法: 既定・`plinear`・`port` のアルゴリズムと 10 個の自己開始モデル)、`rq`・`rqSummary`・`rqPredict`・`rqPredictInterval`・`rqAnova` (分位点回帰)、`geeglm`・`geeSummary`・`geeVcov`・`geePredict`・`geeAnova`・`geeQIC` (一般化推定方程式)、`glmnet`・`glmnetCoef`・`glmnetPredict`・`cvGlmnet` (Gaussian・binomial・Poisson・multinomial の正則化回帰)、`btm`・`btAbilities`・`countsToBinomial` (BradleyTerry2: 一対比較、対象の共変量と変量効果の PQL も)、`qvcalc`・`worstErrors` (準分散)、`clm`・`clmSummary`・`clmVcov`・`clmPredict`・`clmAnova`・`clmConfint`・`clmNominalTest`・`clmScaleTest` (ordinal: 5 つのリンク、構造のある閾値、名義効果と尺度効果の累積リンクモデル)。`mle` (stats4) と `mleSummary`・`mleProfile`・`mleConfint`、`getInitial` と自己開始モデル `SSlogis`・`SSfpl`・`SSmicmen`・`SSasymp`・`SSasympOff`・`SSasympOrig`・`SSbiexp`・`SSfol`・`SSgompertz`・`SSweibull`。分散分析の補助 `proj`・`modelTables` (`model.tables`)・`seContrast` (`se.contrast`)・`replications`・`alias`・`dummyCoef` (`dummy.coef`) (`Error()` の層にも)。`line` (Tukey の抵抗性のある直線) |
 | 混合モデル (`/mixed`) | `lmer` (lme4: REML と最尤法、相関のある変量効果と相関のない変量効果、交差と入れ子の群。`fixef`、`vcov`、`VarCorr`、`ranef`、`logLik`、`AIC`、`BIC`、`REMLcrit`、`isSingular`)、`lmerSummary`・`lmerContest`・`lmerAnova` (lmerTest: Satterthwaite の t 検定と F 検定、Type I/II/III の分散分析表。当てはめどうしの尤度比検定)、`glmer` (lme4: glm のすべての族、ラプラス近似と適応的 Gauss-Hermite 求積)、`glmerSummary`・`glmerAnova`・`glmerPredict`・`lmerPredict`・`confintLmer`・`confintGlmer` (プロファイル、Wald、パラメトリック・ブートストラップ)・`simulateLmer`・`simulateGlmer` (`newdata`・`newparams` も)・`bootMerLmer`・`bootMerGlmer` (lme4 の `bootMer`)、`clmm`・`clmmSummary`・`clmmVcov`・`clmmPredict`・`clmmAnova` (ordinal: ラプラス近似または Gauss-Hermite 求積による累積リンク混合モデル、変量傾き、交差と入れ子の項)、`coxme`・`coxmePredict`・`coxmeAnova` (coxme: 変量切片と変量傾き、入れ子と交差の項を持つ Cox モデル、積分部分尤度のラプラス近似、R の疎な近似) |
 | 推定周辺平均 (`/emmeans`) | `emmeans`、`refGrid`、`contrast`、`pairs`、`emtrends`、`jointTests`、`regrid`、`emmSummary`、`emmConfint`、`emmTest` (emmeans: 重み・`at`・`by` つきの周辺平均、tukey・scheffe・sidak・bonferroni・dunnettx・mvt と p.adjust の調整つきの対比、glm と変換した応答の応答の尺度、R の "(confounded)" の行つきの同時検定、傾き、`mult.levs` つきの manova の多変量応答、偏りを補正した逆変換、`pairwise ~ A` のような両辺の式、反事実 (G 計算) のグリッド)。lm・aov・glm・lmer (Kenward-Roger・Satterthwaite・漸近の df: `kenwardRoger`)・glmer と、clm・clmm・polr (latent・linear.predictor・cum.prob・exc.prob・prob・mean.class・scale のモード)、coxph・coxme (対数ハザード比の尺度、ハザード比)、`emmprep` を通した metafor の当てはめに対応 |
 | データファイル (`/io`) | `readSas`・`readXpt`・`readSav`・`readPor`・`readDta`・`asFactor` (haven: SAS の `.sas7bdat`、SAS transport の `.xpt` V5・V8、SPSS の `.sav`・`.zsav`・`.por`、Stata 4〜19 の `.dta` (形式 104〜121、1.37.0)。変数ラベル・値ラベル・利用者欠測と Stata の拡張欠測つき、日付は R と同じ数) 、`readCsv`・`readCsv2`・`readDelim`・`readDelim2`・`readTable` (base R の read.csv の仲間: CSV・TSV などの区切りのある文字、type.convert の型の変換)、`readXlsx`・`excelSheets` (readxl: Excel の `.xlsx`。readxl の列の型の推定・`range`・`skip`・`na` とその警告)。ファイルのバイト列から同期で読み、ブラウザでも Node でも動く。日本語は UTF-8・Shift_JIS (CP932)・EUC-JP に対応し、文字コードを宣言しないファイルは自動で判定 (少し壊れたバイトがあっても残りは読める)。壊れた CSV も読めるだけ読み、直した行を警告で示す (R と同じ動きは `strict: true`) |
@@ -260,9 +260,10 @@ eigen([[2, 1], [1, 3]]).values;     // ≈ [3.618033989, 1.381966011]
 - [rStats.js の R の関数](docs/ja/r-functions.md): R の関数に当たる rStats.js の名前 (`t.test` → `tTest`)。
 - [JavaScript の開発者のための手引き](docs/ja/guide-for-js-developers.md): R の分析の書き方 (データフレーム、欠測値、
   因子、formula) を例とともに説明します。
-- [分析の手引き](docs/ja/guide/README.md): よくある分析を R と rStats.js を並べて示す 12 の章 (群の比較、モデルと推定周辺
+- [分析の手引き](docs/ja/guide/README.md): よくある分析を R と rStats.js を並べて示す 13 の章 (群の比較、モデルと推定周辺
   平均、順序のある応答、生存時間解析、メタ分析、事後検定と一致度、影響の診断と分割表、平滑化、最適化、スペクトルと状態
-  空間モデル、スプラインと分散分析の表、結果の表示: [`format`・`print` が R の print と違う点](docs/ja/guide/12-printing-results.md))。
+  空間モデル、スプラインと分散分析の表、結果の表示: [`format`・`print` が R の print と違う点](docs/ja/guide/12-printing-results.md)、
+  計数データの過分散と負の二項回帰)。
 - [モデル式](docs/ja/formulas.md): formula の中の R の呼び出し (`log()`、`poly()`、`ns()`、`Surv()` など) と
   safe prediction。
 - [結果の描画](docs/ja/plotting.md): `/plot` の描画用のデータを Observable Plot と Plotly.js で描く方法。
@@ -320,21 +321,21 @@ double-double 演算で計算しているためです。詳しくは [docs/ja/ac
 | `solve` / `svd` / `eigen` | 2.4 / 2.4 / 5.1 KB |
 | `wilcoxTest` / `fisherTest` / `tTest` | 26.8 / 28.1 / 39.7 KB |
 | `qbeta` / `pt` と `qt` | 43.8 / 40.3 KB |
-| `glm` と `glmSummary` / `glm` とそのすべての関数 | 48.9 / 66.4 KB |
+| `glm` と `glmSummary` / `glm` とそのすべての関数 | 49.7 / 67.4 KB |
 | `lmer` (`/mixed` から) / `lmerSummary`・`lmerContest`・`lmerAnova` も | 27.8 / 78.3 KB |
-| `glmer` (`/mixed` から) / `glmerSummary`・`glmerAnova`・`glmerPredict` も | 55.7 / 75.3 KB |
-| `polr` / `rlm` / `nls` (`/regression` から) | 57.0 / 22.7 / 8.4 KB |
+| `glmer` (`/mixed` から) / `glmerSummary`・`glmerAnova`・`glmerPredict` も | 56.5 / 76.1 KB |
+| `polr` / `rlm` / `nls` (`/regression` から) | 57.8 / 22.7 / 8.4 KB |
 | `clm` (`/regression` から) / すべての関数つき、`clmm` とすべての関数 (`/mixed` から) | 29.7 / 66.8、73.5 KB |
 | `coxme` とすべての関数 (`/mixed` から) | 56.0 KB |
-| `rmaMh` と `rmaPeto` / `rmaMv` とその関数 / `rmaGlmm` (`/tests` から) | 32.8 / 76.4 / 108.7 KB |
+| `rmaMh` と `rmaPeto` / `rmaMv` とその関数 / `rmaGlmm` (`/tests` から) | 32.8 / 76.4 / 109.5 KB |
 | Conover と Nemenyi の検定 / `varRoc`・`covRoc`・`powerRocTest` (`/tests` から) | 52.1 / 17.7 KB |
-| lm と glm の影響診断 (`/tests` から) | 48.1 KB |
+| lm と glm の影響診断 (`/tests` から) | 48.5 KB |
 | `loess` とその関数 / `smoothSpline` とその予測 (`/smoothing` から) | 43.6 / 4.3 KB |
 | `nlm`・`nlminb`・`constrOptim` (`/numerics` から) / `mle` とその関数 (`/regression` から) | 17.2 / 25.8 KB |
 | `fft` と `specPgram` / `structTS` と `tsSmooth` (`/timeseries` から) | 4.3 / 15.3 KB |
 | `bs`・`ns`・`interpSpline` (`/smoothing` から) / `free1way` とその要約・区間・検出力 (`/tests` から) | 3.8 / 58.2 KB |
-| メインの入口のすべて (`dist/rstats.js`) | 505.4 KB |
-| `/emmeans` のすべて | 121.5 KB |
+| メインの入口のすべて (`dist/rstats.js`) | 508.8 KB |
+| `/emmeans` のすべて | 121.8 KB |
 
 (`npm run size` で測れます。)
 
@@ -352,7 +353,7 @@ double-double 演算で計算しているためです。詳しくは [docs/ja/ac
 
 ```html
 <script type="module">
-  import { pnorm } from "https://cdn.jsdelivr.net/npm/@numero-uno-jpn/rstats@1.41.1/dist/rstats.js";
+  import { pnorm } from "https://cdn.jsdelivr.net/npm/@numero-uno-jpn/rstats@1.42.0/dist/rstats.js";
   console.log(pnorm(1.96)); // ≈ 0.9750021049
 </script>
 ```

@@ -7,6 +7,47 @@ While the version is 0.x, a minor release (0.y.0) may contain breaking changes;
 they are listed under **Breaking** for each release. From 1.0.0 the project follows
 [Semantic Versioning](https://semver.org/).
 
+## 1.42.0 - 2026-12-11
+
+Negative binomial regression: MASS's `glm.nb`, its family and the estimators of theta (Issue #595; the user's decisions
+of 2026-12-10).
+
+### Added
+
+- `glmNb` (MASS's `glm.nb`): negative binomial regression with the shape theta estimated by maximum likelihood, from a
+  formula and a data frame or from a matrix; weights, offsets, contrasts, levels, `link` (log, sqrt, identity, any
+  named link, or a power link `{ power: lambda }`), `initTheta` and `maxit`. The result is the `glm` fit at the
+  estimated theta with `theta`, `seTheta` and `twoLogLik`, and the functions on a glm fit take it with the dispersion
+  held at 1, as R's summary of a `negbin` fit: `glmSummary`, `glmConfint`, `glmPredict`, `glmResiduals`, the influence
+  measures, `glmAnova` (theta held, with R's warning), `drop1`, `add1`, `step` and `stepAIC` (the chosen model refitted
+  with `glmNb`), `extractAIC` (theta not counted, as R), `emmeans`, `vcovHC` and `coeftest`.
+- `negativeBinomial(theta, link)` (MASS's `negative.binomial`): the family of a negative binomial `glm` with a known
+  theta, also as `family: { family: "negative.binomial", theta }`; `Infinity` is the Poisson family.
+- `thetaMl`, `thetaMd` and `thetaMm` (MASS's `theta.ml`, `theta.md` and `theta.mm`): the maximum likelihood, deviance
+  and moment estimates of theta for given means, or for a fitted `glm` (its prior weights used).
+- `glmNbAnova` (MASS's `anova.negbin`): likelihood ratio tests between nested negative binomial fits.
+- `format` and `print` of a negative binomial fit: theta, its standard error and 2 x log-likelihood, in the seven
+  languages.
+- Compared with R on 50 cases (oracle/glmnb142.R; with R's tight control to 2e-8, `seTheta` to 2e-5), on references in
+  300 to 2400 bits for the edges (oracle/glmnb142edge.R) and on covering arrays of the options and input axes (817
+  cases, experiments/fuzz1351-regression-glmnb.R). Differences D1406 to D1419; reports to MASS's maintainer drafted
+  (R071 to R074: theta.ml's Newton steps that leave the maximum, theta.* ignoring a fit's prior weights, theta.md's 0
+  where there is no root, `theta.ml(limit = 1)`'s error; R075 a candidate).
+
+### How it differs from R
+
+- theta is the root of the score to the last digits, and where the likelihood of theta has more than one maximum (or
+  one beside the Poisson limit) every one is found and the highest returned; R's Newton steps can leave the maximum
+  (D1406). Where the data show no overdispersion the fit is the Poisson limit, `theta = Infinity` with a warning, where
+  R stops with an error or at its iteration limit (D1410, D1411).
+- `thetaMl(fit)` and the others use the fit's prior weights (R: weights 1, D1407); the deviance of responses between 0
+  and 1 is y log(y/mu) (R: y log(max(1, y)/mu), D1409); counts above 1e153 are an error.
+
+### Changed
+
+- `glm`'s `link` option takes `{ power: lambda }` for the negative.binomial family as well as quasi.
+- `svyglm` and `geeglm` refuse the negative.binomial family (geepack does too; survey's svyglm takes it: D1418).
+
 ## 1.41.1 - 2026-12-10
 
 The survey of the functions that gave a NaN or a wrong number without an error near the ends of the range of doubles

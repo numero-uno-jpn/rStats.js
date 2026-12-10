@@ -158,6 +158,7 @@ each function in detail: [the API reference](https://numero-uno-jpn.github.io/rS
 | `ordinal::anova.clm()` | `clmAnova` | Analysis of deviance for cumulative link models: with one fit, the Type I, II or III table of Wald χ² tests of the location terms; with several fits, likelihood-ratio tests sorted by the number of parameters. |
 | `MASS::anova.loglm()` | `loglmAnova` | Likelihood-ratio tests between nested `loglm` fits and of the last against the saturated model. |
 | `nnet::anova.multinom()` | `multinomAnova` | Likelihood-ratio tests of nested multinomial logistic regressions. |
+| `MASS::anova.negbin()` | `glmNbAnova` | Likelihood ratio tests between nested negative binomial fits, each with its own estimate of theta. |
 | `anova.nls()` | `nlsAnova` | Analysis of variance for nested nonlinear least-squares fits. |
 | `anova.polr()` | `polrAnova` | Equivalent to R's `anova.polr()`. |
 | `anova.rq()` | `rqAnova` | Wald comparisons for nested models or slopes across multiple quantiles. |
@@ -178,6 +179,7 @@ each function in detail: [the API reference](https://numero-uno-jpn.github.io/rS
 | `dummy.coef()` | `dummyCoef` | The coefficients of a linear model expanded to all levels of each term: for a factor term the value of each cell, for a covariate its coefficient, for a term of several numeric columns all its coefficients. |
 | `geepack::geeglm()` | `geeglm` | Fit a marginal generalized estimating equation model. |
 | `getInitial()` | `getInitial` | The starting values of a self-starting nls model: the least-squares estimates of its parameters. |
+| `MASS::glm.nb()` | `glmNb` | Fit a negative binomial regression, the shape theta estimated by maximum likelihood, from a formula and a data frame. |
 | `glmnet::glmnet()` | `glmnet` | Fit a penalized generalized linear model path. |
 | `line()` | `line` | Tukey's resistant line through the medians of the outer thirds, refined iter times. |
 | `loglin()` | `loglin` | Fits a hierarchical log-linear model to a contingency table by iterative proportional fitting, given the margins to fit (the maximal terms, e.g. |
@@ -185,6 +187,7 @@ each function in detail: [the API reference](https://numero-uno-jpn.github.io/rS
 | `stats4::mle()` | `mle` | Maximum likelihood estimation by minimising a minus log-likelihood with optim. |
 | `model.tables()` | `modelTables` | Tables of effects or means of the factor terms of an aov fit. |
 | `nnet::multinom()` | `multinom` | Multinomial logistic regression: baseline-category logits for a response with two or more levels, the first level the reference. |
+| `MASS::negative.binomial()` | `negativeBinomial` | The family of a negative binomial `glm` with a known shape. |
 | `nls()` | `nls` | Nonlinear least-squares regression. |
 | `ordinal::nominal_test()` | `clmNominalTest` | Likelihood-ratio tests of the proportional odds assumption: each term of the location formula moved to the nominal part, one at a time. |
 | `MASS::polr()` | `polr` | Fit a cumulative-link ordinal regression. |
@@ -231,6 +234,9 @@ each function in detail: [the API reference](https://numero-uno-jpn.github.io/rS
 | `summary.rq()` | `rqSummary` | Coefficient summary with Hall–Sheather bandwidth and the nid sandwich covariance. |
 | `AER::summary.tobit()` | `tobitSummary` | Summary of a `tobit` fit: the Wald table with the scale and the Wald test of the regression. |
 | `stats4::summary()` | `mleSummary` | The coefficient table of an mle fit: estimates and standard errors of the free parameters, and -2 logLik. |
+| `MASS::theta.md()` | `thetaMd` | The estimate of theta that makes the deviance equal to the residual degrees of freedom. |
+| `MASS::theta.ml()` | `thetaMl` | The maximum likelihood estimate of the shape theta of a negative binomial for given means, with its standard error. |
+| `MASS::theta.mm()` | `thetaMm` | The moment estimate of theta: the value at which the Pearson statistic, the sum of w (y - mu)^2 / V with the variance V = mu + mu^2 / theta, equals the residual degrees of freedom. |
 | `AER::tobit()` | `tobit` | Tobit regression: a linear model for a response censored at a left and/or right limit, fitted by maximum likelihood with `survreg` on the response clipped to [left, right]. |
 | `ordinal::vcov.clm()` | `clmVcov` | Covariance of the estimated coefficients. |
 | `nnet::vcov.multinom()` | `multinomVcov` | Variance matrix of the coefficients of a multinomial logistic regression. |

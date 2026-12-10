@@ -96,7 +96,7 @@ const power: Family = {
 // Fitted linear and generalized linear models (and other fits with named coefficients)
 
 /** The scalars a fitted model shows without `full` (the rest is listed by name) */
-const MODEL_FIELDS = new Set(["dfResidual", "sigma", "rSquared", "adjRSquared", "deviance", "nullDeviance", "dfNull", "aic", "bic", "AIC", "BIC", "loglik", "logLik", "nObs", "nobs", "n", "converged", "iter", "rss", "theta", "scale", "dispersion", "nevent", "rsq", "logtest", "waldtest", "sctest", "sigma2"]);
+const MODEL_FIELDS = new Set(["dfResidual", "sigma", "rSquared", "adjRSquared", "deviance", "nullDeviance", "dfNull", "aic", "bic", "AIC", "BIC", "loglik", "logLik", "nObs", "nobs", "n", "converged", "iter", "rss", "theta", "seTheta", "twoLogLik", "scale", "dispersion", "nevent", "rsq", "logtest", "waldtest", "sctest", "sigma2"]);
 
 function coefficientTable(x: Obj, names: readonly string[], ctx: Ctx, title: Text = msg("coefficients")): Block | undefined {
   if (isObj(x.coefTable)) {

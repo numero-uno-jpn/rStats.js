@@ -10,7 +10,9 @@ import { pchisq } from "../distributions/chisq.js";
 import { pf } from "../distributions/f.js";
 import { unreported, Warnings, reported } from "../internal/warnings.js";
 import { fitLm, lm, type LmFormulaResult } from "./lm.js";
-import { glm, glmDispersion, refit, type GlmFormulaResult } from "./glm.js";
+import { familyOf, glm, glmDispersion, refit, type GlmFormulaOptions, type GlmFormulaResult } from "./glm.js";
+import { glmNb, isGlmNbFit, type GlmNbFormulaOptions } from "./glmNb.js";
+import type { GlmFamilySpec } from "./glmFamily.js";
 import { parseFormula, termsOf } from "./formula.js";
 import { modelFrame, type DataFrame } from "./modelFrame.js";
 import { fitOptions } from "./fitOptions.js";
@@ -206,6 +208,8 @@ export interface StepResult<F extends StepModel = StepModel> {
 interface Context {
   data: DataFrame;
   glm: boolean;
+  /** A fit of glmNb: the tables hold the current model's theta (glm with it), and the model chosen is refitted by glmNb (as R) */
+  nb: boolean;
   /** The text of the response (left-hand side of the formula) */
   lhs: string;
   intercept: boolean;
@@ -232,7 +236,7 @@ function contextOf(fit: StepModel, data: DataFrame, caller: string): Context {
   const lhs = fit.formula.slice(0, tilde).trim();
   const intercept = g ? fit.model.intercept : fit.coefNames[0] === "(Intercept)";
   const nAll = Object.values(data)[0]?.length ?? 0;
-  return { data, glm: g, lhs, intercept, options: options ?? {}, nAll };
+  return { data, glm: g, nb: g && isGlmNbFit(fit), lhs, intercept, options: options ?? {}, nAll };
 }
 
 /** The formula of a model with these terms */
@@ -254,11 +258,24 @@ function restrict(ctx: Context, rows: readonly number[]): { data: DataFrame; opt
   return { data, options };
 }
 
-/** A refit with these terms, on all rows or on some */
-function refitTerms(ctx: Context, labels: readonly string[], rows?: readonly number[]): StepModel {
+/** The options of glmNb from those kept on its fit (glm's, with the family of its theta) */
+function glmNbOptions(options: Record<string, unknown>): GlmNbFormulaOptions {
+  const { family, ...rest } = options;
+  const link = (family as GlmFamilySpec | undefined)?.link;
+  return { ...rest, ...(link === undefined ? {} : { link }) } as GlmNbFormulaOptions;
+}
+
+/**
+ * A refit with these terms, on all rows or on some. For glmNb's fits: by glmNb (theta estimated again), or with
+ * `held` by glm with the theta of that fit (the rows of the tables of add1)
+ */
+function refitTerms(ctx: Context, labels: readonly string[], rows?: readonly number[], held?: StepModel): StepModel {
   const { data, options } = rows === undefined ? { data: ctx.data, options: { ...ctx.options } } : restrict(ctx, rows);
   const formula = formulaOf(ctx, labels);
-  const fit = unreported(() => (ctx.glm ? glm(formula, data, options) : lm(formula, data, options)));
+  if (ctx.nb && held !== undefined) options.family = fitOptions(held)?.family ?? options.family;
+  const fit = unreported(() =>
+    ctx.nb && held === undefined ? glmNb(formula, data, glmNbOptions(options)) : ctx.glm ? glm(formula, data, options as GlmFormulaOptions) : lm(formula, data, options),
+  );
   if (rows !== undefined) {
     // the rows in the indices of the whole data
     const used = ctx.glm ? (fit as GlmFormulaResult).model.rows : (fit as LmFormulaResult).rows;
@@ -309,7 +326,7 @@ function criterionOf(fit: StepModel, k: number, scale: number): [number, number]
   // edf = n − df.residual: with weight-0 rows (counted in n but not in the residual df) it exceeds the rank by their
   // number, as R's extractAIC (the selection is unchanged: every model of a search carries the same excess)
   const edf = n - fit.dfResidual;
-  if (isGlmFit(fit)) return [edf, fit.aic + (k - 2) * edf];
+  if (isGlmFit(fit)) return [edf, selectionAic(fit) + (k - 2) * edf];
   if (scale > 0) return [edf, fit.rss / scale - n + k * edf];
   return [edf, n * (logRss(fit) - Math.log(n)) + k * edf];
 }
@@ -392,7 +409,9 @@ function addWarnings(warnings: Warnings, fit: StepModel): void {
 /** The rows of positive prior weight of a glm */
 const positiveRows = (fit: GlmFormulaResult): number => fit.priorWeights.filter((w) => w > 0).length;
 /** glm: the families whose dispersion is fixed at 1 */
-const fixedDispersion = (fit: GlmFormulaResult): boolean => fit.family === "binomial" || fit.family === "poisson";
+const fixedDispersion = (fit: GlmFormulaResult): boolean => familyOf(fit).fixedDispersion;
+/** glm's AIC for the criterion: R's extractAIC of a glm.nb fit does not count theta as a parameter (its AIC and logLik do) */
+const selectionAic = (fit: GlmFormulaResult): number => (isGlmNbFit(fit) ? fit.aic - 2 : fit.aic);
 
 /**
  * The change of −2 log-likelihood from the current model `none` to a model of deviance `dev`, as R's drop1 / add1 for
@@ -414,7 +433,7 @@ function noneRow(fit: StepModel, k: number, scale: number): Row {
   // the table's edf is the rank (R's drop1 / add1), not extractAIC's n − df.residual
   const edf = rankOf(fit);
   const logDev = isGlmFit(fit) ? NaN : logRss(fit);
-  const aic = isGlmFit(fit) ? fit.aic + (k - 2) * edf : scale > 0 ? fit.rss / scale - n + k * edf : n * (logDev - Math.log(n)) + k * edf;
+  const aic = isGlmFit(fit) ? selectionAic(fit) + (k - 2) * edf : scale > 0 ? fit.rss / scale - n + k * edf : n * (logDev - Math.log(n)) + k * edf;
   return { label: "<none>", df: NaN, sumOfSq: NaN, deviance: devianceOf(fit), aic, rank: edf, dfResidual: fit.dfResidual, logDev, fit };
 }
 
@@ -478,7 +497,7 @@ function addRows(ctx: Context, fit: StepModel, adds: readonly Term[], k: number,
     if (complete.length < rows.length) {
       warnings.add(`using the ${complete.length}/${rows.length} rows from a combined fit`);
       rows = complete;
-      base = refitTerms(ctx, fit.termLabels, rows);
+      base = refitTerms(ctx, fit.termLabels, rows, fit);
     }
   }
   perfectFitCheck(base, warnings);
@@ -489,7 +508,7 @@ function addRows(ctx: Context, fit: StepModel, adds: readonly Term[], k: number,
   if (isGlmFit(base) && base !== fit) none.aic = noneRow(fit, k, scale).aic;
   const out: Row[] = [none];
   for (const t of adds) {
-    const m = refitTerms(ctx, [...fit.termLabels, t.label], rows);
+    const m = refitTerms(ctx, [...fit.termLabels, t.label], rows, fit);
     addWarnings(warnings, m);
     out.push(candidateRow(none, t.label, devianceOf(m), rankOf(m), m.dfResidual, true, k, scale, isGlmFit(m) ? NaN : logRss(m), m));
   }
@@ -685,7 +704,9 @@ function search<F extends StepModel>(fit: F, data: DataFrame, options: StepOptio
     const dfChange = next.dfResidual - current.dfResidual;
     anova.step.push(label);
     anova.df.push(caller === "step" ? dfChange : Math.abs(dfChange));
-    anova.deviance.push(dropped ? devianceOf(next) - devianceOf(current) : devianceOf(current) - devianceOf(next));
+    // (glmNb: each model has its own theta, so a deviance can fall when a term is dropped; R's path shows the size of the change)
+    const change = dropped ? devianceOf(next) - devianceOf(current) : devianceOf(current) - devianceOf(next);
+    anova.deviance.push(ctx.nb ? Math.abs(change) : change);
     anova.residDf.push(nObs(next) - edf);
     anova.residDeviance.push(devianceOf(next));
     anova.aic.push(a);

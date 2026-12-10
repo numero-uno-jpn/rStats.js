@@ -21,7 +21,7 @@ const GEEGLM_KEYS = /* @__PURE__ */ new Set([
   "id", "waves", "family", "link", "corstr", "std.err", "zcor", "weights", "offset", "scale.fix", "scale.value",
   "epsilon", "maxit",
 ]);
-const GEEGLM_FAMILY_KEYS = ["family", "link", "variance"] as const;
+const GEEGLM_FAMILY_KEYS = ["family", "link", "variance", "theta", "thetaEstimated"] as const;
 const GEEGLM_FAMILY_LINK_KEYS = ["power"] as const;
 const GEE_SUMMARY_KEYS = [] as const;
 const GEE_VCOV_KEYS = ["type"] as const;
@@ -648,6 +648,9 @@ export function geeglm(formula: string, data: DataFrame, options: GeeOptions): G
   checkOptions(nestedOptions(options, "family.link"), GEEGLM_FAMILY_LINK_KEYS, "geeglm", "family.link"); // generated: option-keys.mjs
   checkOptions(nestedOptions(options, "link"), GEEGLM_FAMILY_LINK_KEYS, "geeglm", "link"); // generated: option-keys.mjs
   if (options.id === undefined) throw new TypeError("id is required");
+  if (options.family === "negative.binomial" || (typeof options.family === "object" && options.family !== null && options.family.family === "negative.binomial")) {
+    throw new RangeError("the negative.binomial family is not available in geeglm");
+  }
   const corstr = options.corstr ?? "independence";
   if (!["independence", "exchangeable", "ar1", "unstructured", "userdefined", "fixed"].includes(corstr)) throw new RangeError("unknown working correlation");
   const requestedStdErr = options["std.err"] as string | undefined;
