@@ -56,3 +56,20 @@ In order, with the misses.
 - **car's Anova** type II: likelihood ratios with **the full model's theta held** in every submodel (reproduced with
   glm and that theta to the last digits), dispersion 1; the F test divides by Pearson/df.
 - `anova(m2, m)` in the other order gives the same table; fits with different links are compared as well.
+
+## 3. Probe 3: the outside reader's account checked (2026-12-10)
+
+The user sent `glmnb142-chatgpt-request.md` to ChatGPT (it read MASS 7.3-66); the answer and its check are in
+`glmnb142-chatgpt-answer.md`, the run in `glmnb142-probe3.R` / `.txt`. The first two runs stopped (a step to a negative
+theta gave NaN in my Newton iteration; `etastart = fit$...` is evaluated in the data), the third ran.
+
+- theta.ml's iteration (start, Newton step, |step| <= eps = 1.22e-4, limit - 1 steps, SE before the last step, n in the
+  start only) reproduces R bit for bit; a negative theta is continued from its absolute value (found by the run).
+- The open point of session 70 is decided: at counts times 1e6 glm.nb's theta is theta.ml's default at its own means
+  exactly, 3.56e-8 (one Newton step) short of the root, which `theta.ml(eps = 1e-14)` and rStats.js agree on to 6e-11.
+  glm.nb's `control` does not tighten theta.ml's `eps`.
+- R's twologlik is the lgamma formula, exact to the last digit against R; for counts near 1e7 it is 1.6e-6 from the sum
+  of log dnbinom (rounding of lgamma of large arguments). rStats.js uses the density.
+- Many zeros: the start 0.245 lies beyond the root 0.108; the first step lands at -0.352, is taken as 0.352, and the
+  iteration then runs away (36.9, 59.5, ..., 776.2).
+- Miss: glm.nb's alternation written from the account did not match R's default result in the last digits; left.

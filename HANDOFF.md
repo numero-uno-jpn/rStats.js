@@ -50,8 +50,11 @@ Choices は実験の後にまとめて確認、日本語版 API の訳は私が�
    そのとき挙げた未点検: thetaMl の内部 (級数に切り替わる theta = 20 の両側、y > 1e150 での (y − mu)² の溢れ、根の探索の端
    1e±300、大きな theta でのスコアを参照値と比べる)、theta = Infinity の fit を下流に渡す (glmConfint・glmNbAnova・emmeans・
    step・format の seTheta = NaN)、glm に theta = Infinity を直接、Node 22、Linux。
-   確かめきれていない点: (a) 計数 ×1e6 で theta が R と相対 8e-8 ずれる (R の theta.ml の止め方と見ているが独立には未確認。
-   この大きさでは対数尤度に絶対 1e-6 ほどの雑音があり尤度では決着しない → スコアを高精度の参照値で)。(b) 過小分散の判定は
+   確かめきれていない点: (a) **解決 (同日、ユーザーが ChatGPT に聞き、probe 3 で R と照合)**: 計数 ×1e6 の theta の相対 8e-8 は
+   R の theta.ml の既定の eps (更新幅の絶対値 ≤ 1.22e-4、glm.nb の control は伝わらない) が原因。R 自身の `theta.ml(eps = 1e-14)` は
+   rStats.js と 6e-11 で一致。R の twologlik は lgamma の式の丸めで 1.6e-6 ずれる (rStats.js は密度から)。0 の多いデータで R が
+   逃げる道筋も再現 (初期値 0.245 が根 0.108 の先 → 負に出て絶対値 → 発散)。MASS の既知の報告は見つからず (確信度低)。
+   記録: experiments/glmnb142-chatgpt-request.md・-answer.md・probe3、ログ 3 節。(b) 過小分散の判定は
    尤度の山が 1 つという前提 (S ≤ 0 でも内側に極大がある場合は調べていない)。
 4. 網羅の配列 (fuzz1351 の形: oracle/_fuzz1351-regression-*.R と test/fuzz1351-regression-*.test.ts)、全 export の台帳
    (comparisons.json)、fuzz-coverage (未照合 0)。
