@@ -1,0 +1,21 @@
+851 dev=24.337755681029368 conv=TRUE iter=9 warn=
+900 dev=13.532926588779358 conv=TRUE iter=7 warn=
+959 dev=0.65259467943280114 conv=TRUE iter=18 warn=
+986 dev=33.88785055793948 conv=FALSE iter=25 warn=glm.fit: algorithm did not converge
+1040 dev=2.1213926559274556 conv=TRUE iter=20 warn=
+1050 dev=0.21682544336869813 conv=FALSE iter=25 warn=glm.fit: algorithm did not converge
+1082 dev=72.087306778237021 conv=TRUE iter=23 warn=glm.fit: fitted probabilities numerically 0 or 1 occurred
+1120 dev=1.1061980022503777 conv=FALSE iter=25 warn=glm.fit: algorithm did not converge
+1291 dev=0.51867677968656134 conv=FALSE iter=25 warn=glm.fit: algorithm did not converge
+1400 dev=1.4582809146031674e-08 conv=FALSE iter=25 warn=glm.fit: algorithm did not converge|glm.fit: fitted probabilities numerically 0 or 1 occurred
+1474 dev=4.4296645934798944 conv=FALSE iter=3 warn=glm.fit: algorithm did not converge|fitting to calculate the null deviance did not converge -- increase 'maxit'?
+1509 dev=1.2852526746983693e-07 conv=FALSE iter=25 warn=glm.fit: algorithm did not converge|glm.fit: fitted probabilities numerically 0 or 1 occurred|fitting to calculate the null deviance did not converge -- increase 'maxit'?
+1619 dev=46.719637082999348 conv=FALSE iter=25 warn=glm.fit: algorithm did not converge
+1657 dev=5.8508666983653962e+32 conv=TRUE iter=7 warn=step size truncated due to divergence|glm.fit: algorithm stopped at boundary value
+1687 dev=30.235454723385324 conv=TRUE iter=13 warn=
+1693 dev=5.2572590718309782e-10 conv=TRUE iter=24 warn=glm.fit: fitted probabilities numerically 0 or 1 occurred
+1717 dev=6.2340888001814038e-10 conv=FALSE iter=25 warn=glm.fit: algorithm did not converge|glm.fit: fitted probabilities numerically 0 or 1 occurred
+1951 dev=11.110832057273452 conv=FALSE iter=25 warn=glm.fit: algorithm did not converge
+1990 dev=1.5108578245795862e+17 conv=FALSE iter=25 warn=glm.fit: algorithm did not converge
+Warning message:
+In FUN(X[[i]], ...) : NAs introduced by coercion

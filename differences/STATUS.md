@@ -8,13 +8,13 @@ Generated from the database in this directory by `node scripts/differences.mjs r
 
 | Class | Entries | Meaning |
 |---|---|---|
-| `r-inaccurate` | 221 | R's value is numerically inaccurate; rStats.js is closer to the truth (checked against a high-precision reference) |
+| `r-inaccurate` | 222 | R's value is numerically inaccurate; rStats.js is closer to the truth (checked against a high-precision reference) |
 | `r-fails` | 377 | R stops, returns NA/NaN/Inf or hangs where a value exists; rStats.js returns it |
 | `r-bug` | 111 | R (or the package) gives a wrong result: a suspected or confirmed bug; rStats.js does not imitate it |
 | `design-choice` | 595 | rStats.js deliberately differs (interface, defaults, conventions, scope, an exact method instead of an approximation) |
 | `matched` | 48 | rStats.js deliberately matches R, including R's quirks |
 | `unsupported` | 34 | a feature of R that rStats.js does not offer |
-| `note` | 33 | background or context, not a difference by itself |
+| `note` | 32 | background or context, not a difference by itself |
 
 ## Bugs in R: the verdicts
 
@@ -53,7 +53,7 @@ Generated from the database in this directory by `node scripts/differences.mjs r
 | Multinomial logistic regression (1.14.0) | 7 |  |  |  | 7 |  |  |  |
 | Stepwise model selection (1.15.0) | 7 |  |  |  | 6 | 1 |  |  |
 | Mediation and moderation (1.16.0) | 11 |  | 2 |  | 9 |  |  |  |
-| Tobit, beta regression and log-linear models (1.17.0) | 36 | 2 | 9 | 4 | 16 | 3 | 1 | 1 |
+| Tobit, beta regression and log-linear models (1.17.0) | 36 | 3 | 9 | 4 | 16 | 3 | 1 |  |
 | Control charts and paired comparisons (1.18.0) | 31 | 1 | 9 | 1 | 18 |  |  | 2 |
 | Time-dependent ROC (1.19.0) | 14 |  | 3 |  | 9 | 1 |  | 1 |
 | Time series and meta-analysis (1.20.0) | 56 | 3 | 8 | 11 | 26 | 1 | 1 | 6 |
@@ -89,7 +89,7 @@ Every entry has one or more `area:` tags: the API category of the functions it n
 | Effect sizes, power and sample size (`effect-sizes-and-power`) | 42 | 8 | 17 | 5 | 12 |  |  |  |
 | Agreement, reliability and factor analysis (`agreement-reliability-and-factor-analysis`) | 30 | 7 | 6 | 3 | 11 |  | 1 | 2 |
 | Linear models and ANOVA (`linear-models-and-anova`) | 68 | 6 | 23 | 1 | 34 |  | 2 | 2 |
-| Generalized linear models (`generalized-linear-models`) | 84 | 10 | 28 | 8 | 28 | 4 | 2 | 4 |
+| Generalized linear models (`generalized-linear-models`) | 84 | 11 | 28 | 8 | 28 | 4 | 2 | 3 |
 | Model selection (`model-selection`) | 9 |  |  |  | 7 | 1 | 1 |  |
 | Regression (`regression`) | 124 | 14 | 25 | 4 | 71 | 3 | 1 | 6 |
 | Mixed models (`mixed-models`) | 76 | 6 | 18 | 5 | 43 |  | 3 | 1 |
@@ -112,7 +112,7 @@ The `pkg:` tags: the package whose behaviour is compared (`base-r` for R's base 
 
 | Package | Entries | `r-inaccurate` | `r-fails` | `r-bug` | `design-choice` | `matched` | `unsupported` | `note` |
 |---|---|---|---|---|---|---|---|---|
-| `base-r` | 423 | 55 | 106 | 30 | 206 | 11 | 6 | 9 |
+| `base-r` | 423 | 56 | 106 | 30 | 206 | 11 | 6 | 8 |
 | `lme4` | 53 | 7 | 10 | 3 | 31 |  | 2 |  |
 | `metafor` | 33 | 9 | 7 | 1 | 12 | 3 | 1 |  |
 | `emmeans` | 27 | 7 | 7 |  | 11 |  | 2 |  |
@@ -197,15 +197,15 @@ The `topic:` tags: properties across areas, from fixed patterns on the text and 
 | Topic | Entries | Meaning | `r-inaccurate` | `r-fails` | `r-bug` | `design-choice` | `matched` | `unsupported` | `note` |
 |---|---|---|---|---|---|---|---|---|---|
 | `tail` | 103 | extreme tails and tiny probabilities | 51 | 26 | 6 | 20 |  |  |  |
-| `cancellation` | 81 | digits lost by subtraction or near-equal values | 36 | 15 | 3 | 19 | 3 |  | 5 |
-| `overflow` | 309 | overflow and underflow beyond the double range | 46 | 190 | 5 | 62 | 1 |  | 5 |
+| `cancellation` | 82 | digits lost by subtraction or near-equal values | 37 | 15 | 3 | 19 | 3 |  | 5 |
+| `overflow` | 309 | overflow and underflow beyond the double range | 47 | 190 | 5 | 62 | 1 |  | 4 |
 | `scale` | 163 | invariance under the units: data scaled by powers of ten or two, a large common value | 19 | 95 | 2 | 45 |  |  | 2 |
 | `ties` | 64 | ties and tied ranks | 2 | 12 | 8 | 32 | 5 | 3 | 2 |
-| `degenerate` | 217 | degenerate input: zero variance, constant data, perfect fits, singular matrices, a single group or observation, empty input | 15 | 56 | 16 | 106 | 9 | 2 | 13 |
+| `degenerate` | 217 | degenerate input: zero variance, constant data, perfect fits, singular matrices, a single group or observation, empty input | 16 | 56 | 16 | 106 | 9 | 2 | 12 |
 | `missing` | 115 | missing values (NA, NaN in data) | 1 | 46 | 5 | 56 | 3 | 2 | 2 |
 | `infinite-input` | 17 | infinite values in the data |  | 2 |  | 14 | 1 |  |  |
 | `validation` | 195 | checking of the input: what is an error in one and accepted in the other | 5 | 25 | 12 | 142 | 9 | 1 | 1 |
-| `convergence` | 223 | iterations and optimisers: where they stop, maxima, starting values | 42 | 50 | 16 | 89 | 9 | 4 | 13 |
+| `convergence` | 222 | iterations and optimisers: where they stop, maxima, starting values | 42 | 50 | 16 | 89 | 9 | 4 | 12 |
 | `random` | 115 | random numbers: R's streams, randomised algorithms, simulations, bootstraps, permutations | 10 | 19 | 12 | 66 | 3 | 5 |  |
 | `exact` | 46 | exact computation where the other side approximates (exact distributions, rationals, double-double) | 20 | 8 | 3 | 12 | 3 |  |  |
 | `large` | 65 | large sizes: performance, memory, limits on sizes | 8 | 11 | 9 | 36 | 1 |  |  |
@@ -216,7 +216,7 @@ The `topic:` tags: properties across areas, from fixed patterns on the text and 
 | `r-version` | 63 | depends on the version of R or of the package | 24 | 11 | 12 | 11 | 4 |  | 1 |
 | `platform` | 9 | depends on the platform (FMA, libm, x86_64 against arm64, BLAS) |  |  | 1 | 6 | 1 |  | 1 |
 | `lookup-table` | 1 | tables of constants or critical values |  |  |  | 1 |  |  |  |
-| `weights` | 137 | weights (case, frequency, sampling) | 9 | 37 | 8 | 70 | 4 | 5 | 4 |
+| `weights` | 137 | weights (case, frequency, sampling) | 10 | 37 | 8 | 70 | 4 | 5 | 3 |
 | `dates-calendar` | 4 | dates and calendars |  | 1 | 1 | 2 |  |  |  |
 
 ## By version
@@ -255,7 +255,7 @@ The `topic:` tags: properties across areas, from fixed patterns on the text and 
 | 1.38.0 | 14 | 4 | 4 | 4 | 1 | 1 |  |  |
 | 1.38.1 | 1 | 1 |  |  |  |  |  |  |
 | 1.41.1 | 1 |  |  |  |  |  |  | 1 |
-| 1.42.0 | 14 | 1 | 3 | 4 | 4 |  | 1 | 1 |
+| 1.42.0 | 14 | 2 | 3 | 4 | 4 |  | 1 |  |
 
 ## Reports to R and package authors
 

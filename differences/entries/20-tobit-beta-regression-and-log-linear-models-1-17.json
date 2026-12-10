@@ -1966,8 +1966,8 @@
       },
       "version": "1.42.0",
       "text": {
-        "en": "- **glm's halving can report convergence short of the minimum** (`glm`, `negativeBinomial`, 1.42.0): on an\n  ill-conditioned fit (5 rows of a constant response, a weight of 1e8, x near 1e-300, an offset) a step that increases\n  the deviance is halved (glm2's rule, D0087), the change after it falls below glm's relative criterion, and rStats.js\n  reports convergence at a deviance 3e-4 (relative) above R's unconverged one (fuzz1351-regression-glmnb case 545; the\n  coefficients within 2e-4). A candidate for a later version.",
-        "ja": "- **収束の手前で収束と報告しうる glm の半減** (`glm`・`negativeBinomial`、1.42.0): 悪条件の当てはめ (定数の応答 5 行、重み 1e8、\n  1e-300 付近の x、offset) で、逸脱度を増やす一歩を半分にすると (glm2 の規則、D0087)、その後の変化が glm の相対の基準を下回り、\n  rStats.js は R の収束していない逸脱度より相対 3e-4 高い所で収束と報告します (fuzz1351-regression-glmnb の case 545。係数は 2e-4 以内)。\n  後の版の候補です。"
+        "en": "- **R's deviance of a row of weight 1e8 fitted to within 1e-8** (`glm`, `negativeBinomial`, 1.42.0, rewritten in\n  1.42.1): on an ill-conditioned fit (5 rows of a constant response, a weight of 1e8, x near 1e-300, an offset;\n  fuzz1351-regression-glmnb case 545) R reports a deviance of 8.4667e-5, 3e-4 (relative) below rStats.js's 8.46954e-5.\n  The difference is R's rounding, not a better fit: the row of weight 1e8 has a mean within 1e-8 of its response, and\n  the textbook formula 2 w (y log(y/mu) - (y + theta) log((y + theta)/(mu + theta))) in doubles gives it -2.8e-8 (below\n  0) and R's deviance to the last digit; at R's own fitted values rStats.js's contributions give 8.46955e-5, above\n  rStats.js's fit (experiments/glm1421-log.md). Found as \"glm's halving reports convergence short of the minimum\" in\n  1.42.0; the coefficients agree within 2e-4.",
+        "ja": "- **応答から 1e-8 以内に当てはまった重み 1e8 の行の R の逸脱度** (`glm`・`negativeBinomial`、1.42.0、1.42.1 で書き直し): 悪条件の当てはめ\n  (定数の応答 5 行、重み 1e8、1e-300 付近の x、offset。fuzz1351-regression-glmnb の case 545) で、R の逸脱度は 8.4667e-5 で、\n  rStats.js の 8.46954e-5 より相対 3e-4 低くなります。これは R の丸めで、よりよい当てはめではありません。重み 1e8 の行は平均が応答から\n  1e-8 以内にあり、教科書の式 2 w (y log(y/mu) - (y + theta) log((y + theta)/(mu + theta))) を倍精度で計算すると、その行は\n  -2.8e-8 (0 未満) になり、R の逸脱度が最後の桁まで再現されます。R 自身の当てはめ値で rStats.js の寄与を足すと 8.46955e-5 で、\n  rStats.js の当てはめより上です (experiments/glm1421-log.md)。1.42.0 では「glm の半減が最小の手前で収束と報告する」として\n  記録しました。係数は 2e-4 以内で一致します。"
       },
       "functions": [
         "glm",
@@ -1978,7 +1978,7 @@
         "paths": [],
         "urls": []
       },
-      "classification": "note",
+      "classification": "r-inaccurate",
       "classSource": "manual",
       "bug": {
         "verdict": "n/a",
@@ -1987,7 +1987,8 @@
       "reports": [],
       "evidence": [
         "experiments/glmnb142-log.md",
-        "experiments/fuzz1351-regression-glmnb.json"
+        "experiments/fuzz1351-regression-glmnb.json",
+        "experiments/glm1421-log.md"
       ],
       "followUp": [],
       "review": {
@@ -1999,11 +2000,19 @@
       "tags": [
         "area:generalized-linear-models",
         "pkg:base-r",
-        "topic:convergence",
+        "topic:cancellation",
         "topic:degenerate",
         "topic:overflow",
         "topic:weights"
-      ]
+      ],
+      "tagEdits": {
+        "add": [
+          "topic:cancellation"
+        ],
+        "remove": [
+          "topic:convergence"
+        ]
+      }
     }
   ]
 }

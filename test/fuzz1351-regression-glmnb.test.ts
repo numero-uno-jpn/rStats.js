@@ -234,6 +234,20 @@ function fitBetter(c: FuzzCase): boolean {
   return oursDev(c) <= rDev(c) + 1e-9 * Math.abs(rDev(c));
 }
 /**
+ * rStats.js's deviance (its family's contributions, accurate where a mean is near its response) at R's fitted values of
+ * a negative.binomial case; NaN where R's fitted values are not recorded
+ */
+function devAtRFitted(c: FuzzCase): number {
+  const y = nums((c.input.data as In).y);
+  const o = c.opts;
+  const given = o.weights === undefined ? y.map(() => 1) : typeof o.weights === "string" ? nums((c.input.data as In).w) : nums(o.weights);
+  const rows = y.flatMap((v, i) => (Number.isFinite(v) ? [i] : []));
+  const mu = nums(rv(c).fitted);
+  if (mu.length !== rows.length) return NaN;
+  const fam = makeFamily({ family: "negative.binomial", theta: nums(o.theta)[0]! });
+  return rows.reduce((s, i, k) => s + (given[i]! > 0 ? fam.devContribution(y[i]!, mu[k]!, given[i]!) : 0), 0);
+}
+/**
  * The rows R's glm.nb fitted (the response not missing), their responses and prior weights: twice the log-likelihood at
  * R's theta and fitted means computed with rStats.js's densities (accurate at a theta of 1e15, where R's lgamma
  * differences are not)
@@ -306,8 +320,8 @@ const KNOWN: KnownFuzz[] = [
   },
   {
     fn: "negative.binomial",
-    when: (c) => has(c, "weightsExtreme") && nums(rv(c).converged)[0] === 0 && oursWarns(c, /step size truncated due to increasing deviance/) && oursDev(c) <= rDev(c) * (1 + 1e-3),
-    reason: "D1419 (rStats.js stops short, D0087's halving): an ill-conditioned fit (5 rows of a constant response, a weight of 1e8, x near 1e-300, an offset): after a halved step the change of the deviance is below glm's relative criterion and rStats.js reports convergence at a deviance 3e-4 (relative) above R's unconverged one (8.4695e-5 against 8.4667e-5, the coefficients within 2e-4); a candidate for a later version",
+    when: (c) => has(c, "weightsExtreme") && oursDev(c) > rDev(c) && oursDev(c) <= devAtRFitted(c),
+    reason: "D1419 (r-inaccurate): R's deviance of a row of weight 1e8 whose mean is within 1e-8 of its response loses its digits (its contribution -2.8e-8, below 0; the textbook formula in doubles at R's fitted values gives R's deviance to the last digit, 8.4667e-5); at R's own fitted values the deviance is 8.46955e-5, above rStats.js's 8.46954e-5 (1.42.1, experiments/glm1421-log.md): rStats.js's fit is the better one, the coefficients within 2e-4",
   },
   {
     fn: "negative.binomial",
