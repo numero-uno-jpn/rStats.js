@@ -9,7 +9,9 @@ import { pcauchy1, qcauchy1, dcauchy1 } from "../distributions/cauchy.js";
 import { dbinom1 } from "../distributions/binomial.js";
 import { dgamma1 } from "../distributions/gamma.js";
 import { dnorm, pnorm, qnorm } from "../distributions/normal.js";
+import { dnbinomMu1 } from "../distributions/negbinomial.js";
 import { dpois1, nonInteger } from "../distributions/poisson.js";
+import { lgamma } from "../special/gamma.js";
 import { roundHalfEven } from "../internal/integer.js";
 import { ldexp } from "../internal/summary.js";
 import { warn, type Warnings } from "../internal/warnings.js";
@@ -29,7 +31,8 @@ export type GlmFamilyName =
   | "quasipoisson"
   | "Gamma"
   | "inverse.gaussian"
-  | "quasi";
+  | "quasi"
+  | "negative.binomial";
 
 /**
  * Names of the links of R's stats (`make.link`).
@@ -69,6 +72,16 @@ export interface GlmFamilySpec {
   link?: GlmLink;
   /** Variance function of `quasi`. Default `"constant"`. */
   variance?: QuasiVariance;
+  /**
+   * The shape of `"negative.binomial"` (MASS's `negative.binomial(theta)`): the variance is mu + mu^2 / theta.
+   * Positive; `Infinity` is the Poisson limit.
+   */
+  theta?: number;
+  /**
+   * Set on the fits of `glmNb`: theta was estimated by maximum likelihood, and the dispersion is 1 (R's class
+   * `negbin`). Without it the dispersion of a negative binomial `glm` is estimated, as R's `summary.glm` does.
+   */
+  thetaEstimated?: boolean;
 }
 
 /** A link resolved to its functions. */
@@ -107,6 +120,8 @@ export interface Family extends LinkFunctions {
   fixedDispersion: boolean;
   /** The variance function is mu^varPower (gaussian 0, poisson 1, Gamma 2, inverse.gaussian 3 and their quasi) */
   varPower?: number;
+  /** negative.binomial: its shape theta */
+  theta?: number;
 }
 
 const ALLOWED: Record<GlmFamilyName, readonly string[]> = {
@@ -118,6 +133,7 @@ const ALLOWED: Record<GlmFamilyName, readonly string[]> = {
   Gamma: ["inverse", "identity", "log"],
   "inverse.gaussian": ["1/mu^2", "inverse", "identity", "log"],
   quasi: ["identity", "logit", "probit", "cloglog", "inverse", "log", "1/mu^2", "sqrt"],
+  "negative.binomial": ["log", "sqrt", "identity"],
 };
 
 const positive = (eta: number) => Number.isFinite(eta) && eta > 0;
@@ -461,6 +477,37 @@ function inverseGaussianDev(y: number, mu: number, w: number): number {
   return ldexp(ldexp(w, -ew) * ((ft * ft) / (ldexp(y, -ey) * fm * fm)), ew + 2 * et - ey - 2 * em);
 }
 
+/**
+ * The negative binomial deviance 2 w (y log(y/mu) - (y + theta) log((y + theta)/(mu + theta))).
+ * - y = 0: 2 w theta log(1 + mu/theta).
+ * - theta >= mu/10: the difference of two Poisson deviances, 2 w (bd0(y, mu) - bd0(y + theta, mu + theta)); each is
+ *   accurate for y near mu, the second is at most 10/11 of the first there and vanishes as theta grows (the Poisson
+ *   limit, taken exactly at Infinity).
+ * - theta < mu/10: those two agree in their leading digits (their difference is of the order of theta, each of the
+ *   order of y: counts of 1e13 with theta = 0.3 left 3 digits). With a = y/mu, s = theta/mu and f(x) = log(1 + x) - x
+ *   the deviance is 2 w mu ((a + s) f(s) - a f(s/a) - s f(a - 1 + s)), whose terms are of the order of the result.
+ */
+function negativeBinomialDev(theta: number): (y: number, mu: number, w: number) => number {
+  if (theta === Infinity) return (y, mu, w) => (y > 0 ? poissonDev(y, mu, w) : 2 * w * mu);
+  return (y, mu, w) => {
+    if (y === 0) return 2 * w * theta * Math.log1p(mu / theta);
+    const s = theta / mu;
+    if (!(s < 0.1)) return w * (poissonDev(y, mu, 1) - poissonDev(y + theta, mu + theta, 1));
+    const a = y / mu;
+    return 2 * w * mu * ((a + s) * log1pmx(s) - a * log1pmx(s / a) - s * log1pmx(a - 1 + s));
+  };
+}
+
+/**
+ * The log density of the negative binomial with mean mu and shape theta at y; for a y that is not an integer (R's
+ * dnbinom gives 0 with a warning) the same formula with gamma functions, so that the likelihood stays finite
+ */
+export function negativeBinomialLogDensity(y: number, theta: number, mu: number): number {
+  if (theta === Infinity) return nonInteger(y) ? y * Math.log(mu) - mu - lgamma(y + 1) : dpois1(y, mu, true);
+  if (!nonInteger(y)) return dnbinomMu1(y, theta, mu, true);
+  return lgamma(y + theta) - lgamma(theta) - lgamma(y + 1) + theta * Math.log(theta / (theta + mu)) + y * Math.log(mu / (theta + mu));
+}
+
 /** Resolves a family name or specification (and a link given separately) to its functions */
 export function makeFamily(family: GlmFamilyName | GlmFamilySpec, link?: GlmLink): Family {
   const spec: GlmFamilySpec = typeof family === "string" ? { family } : family;
@@ -482,6 +529,7 @@ export function makeFamily(family: GlmFamilyName | GlmFamilySpec, link?: GlmLink
     lf = namedLink(lk as GlmLinkName);
   }
   if (spec.variance !== undefined && name !== "quasi") throw new TypeError("'variance' is only used by the quasi family");
+  if (spec.theta !== undefined && name !== "negative.binomial") throw new TypeError("'theta' is only used by the negative.binomial family");
   const base = { ...lf, family: name, varianceName: undefined as QuasiVariance | undefined, fixedDispersion: false };
   switch (name) {
     case "gaussian":
@@ -524,6 +572,20 @@ export function makeFamily(family: GlmFamilyName | GlmFamilySpec, link?: GlmLink
         muOk: (m) => Number.isFinite(m) && m > 0,
         devContribution: inverseGaussianDev,
       };
+    case "negative.binomial": {
+      const theta = spec.theta;
+      if (theta === undefined) throw new TypeError("the negative.binomial family needs 'theta' (or use glmNb to estimate it)");
+      if (!(theta > 0)) throw new RangeError("'theta' must be positive");
+      return {
+        ...base,
+        theta,
+        fixedDispersion: spec.thetaEstimated === true,
+        // mu (1 + mu / theta): mu^2 overflows before the variance does
+        variance: theta === Infinity ? (m) => m : (m) => m * (1 + m / theta),
+        muOk: (m) => Number.isFinite(m) && m > 0,
+        devContribution: negativeBinomialDev(theta),
+      };
+    }
     case "quasi": {
       const vname = spec.variance ?? "constant";
       const q = quasiVariance(vname);
@@ -603,6 +665,9 @@ export function prepareResponse(fam: Family, y: number[] | number[][], prior: nu
     case "quasipoisson":
       if (yv.some((v) => v < 0)) throw new RangeError(`negative values not allowed for the '${name === "poisson" ? "Poisson" : "quasiPoisson"}' family`);
       return { y: yv, weights, mustart: yv.map((v) => v + 0.1), size: undefined };
+    case "negative.binomial":
+      if (yv.some((v) => v < 0)) throw new RangeError("negative values not allowed for the 'Negative Binomial' family");
+      return { y: yv, weights, mustart: yv.map((v) => v + (v === 0 ? 1 / 6 : 0)), size: undefined };
     case "Gamma":
       if (yv.some((v) => v <= 0)) throw new RangeError("non-positive values not allowed for the 'Gamma' family");
       return { y: yv, weights, mustart: yv.slice(), size: undefined };
@@ -656,6 +721,13 @@ export function familyAic(fam: Family, y: number[], mu: number[], w: number[], s
         if (!(w[i]! > 0)) continue;
         if (nonInteger(y[i]!)) warnings.add(`non-integer x = ${y[i]!.toFixed(6)}`);
         s += w[i]! * dpois1(y[i]!, mu[i]!, true);
+      }
+      return -2 * s;
+    case "negative.binomial":
+      for (let i = 0; i < n; i++) {
+        if (!(w[i]! > 0)) continue;
+        if (nonInteger(y[i]!)) warnings.add(`non-integer x = ${y[i]!.toFixed(6)}`);
+        s += w[i]! * negativeBinomialLogDensity(y[i]!, fam.theta!, mu[i]!);
       }
       return -2 * s;
     case "Gamma": {

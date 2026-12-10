@@ -21,7 +21,7 @@ const GEEGLM_KEYS = /* @__PURE__ */ new Set([
   "id", "waves", "family", "link", "corstr", "std.err", "zcor", "weights", "offset", "scale.fix", "scale.value",
   "epsilon", "maxit",
 ]);
-const GEEGLM_FAMILY_KEYS = ["family", "link", "variance"] as const;
+const GEEGLM_FAMILY_KEYS = ["family", "link", "variance", "theta", "thetaEstimated"] as const;
 const GEEGLM_FAMILY_LINK_KEYS = ["power"] as const;
 const GEE_SUMMARY_KEYS = [] as const;
 const GEE_VCOV_KEYS = ["type"] as const;

@@ -172,6 +172,12 @@ function glmAnovaScaled(list: readonly GlmResult[], compare: boolean, options: G
     throw new RangeError("models were not all fitted with the same family and link");
   }
   const fixed = fam.fixedDispersion;
+  if (first.model.familySpec.thetaEstimated === true) {
+    // glmNb's fits: R's anova of one fit holds theta in the sequential fits and says so; several fits are compared by
+    // their own likelihoods (glmNbAnova)
+    if (list.length > 1) throw new TypeError("fits of glmNb are compared by glmNbAnova (likelihood ratios, each fit with its own theta)");
+    warnings.add("tests made without re-estimating 'theta'");
+  }
   const test = options.test === undefined ? (options.dispersion !== undefined || fixed ? "Chisq" : "F") : options.test;
   if (test !== false && !["Rao", "LRT", "Chisq", "F", "Cp"].includes(test)) throw new RangeError(`invalid 'test': ${String(test)}`);
 
