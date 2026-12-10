@@ -11,6 +11,8 @@ import { lmer, lmerSummary } from "../src/entries/mixed.js";
 import { arima, predictArima } from "../src/entries/timeseries.js";
 import { format } from "../src/entries/format.js";
 import { STATE_FIELDS, stateOf } from "../src/internal/fitState.js";
+// @ts-expect-error: a JavaScript module of the demo
+import { sanitize, STATE_FIELDS as DEMO_STATE_FIELDS } from "../demo/exampleEval.js";
 
 /** The fit, a spread copy and a JSON copy */
 const copies = <T extends object>(fit: T): [string, T][] => [
@@ -119,5 +121,15 @@ describe("hidden state: a copy of an lmer fit is refused", () => {
     expect(() => lmerSummary(fit)).not.toThrow();
     expect(() => lmerSummary({ ...fit })).toThrow(TypeError);
     expect(() => lmerSummary(JSON.parse(JSON.stringify(fit)))).toThrow(TypeError);
+  });
+});
+
+describe("the demo leaves the fields of state out", () => {
+  it("its list is the library's, and sanitize drops them", () => {
+    expect([...(DEMO_STATE_FIELDS as Set<string>)].sort()).toEqual([...STATE_FIELDS].sort());
+    const fit = lm("y ~ x", { y: [1, 3, 2, 5, 4], x: [1, 2, 3, 4, 5] });
+    const out = sanitize(fit) as Record<string, unknown>;
+    expect(Object.keys(out).filter((k) => STATE_FIELDS.has(k))).toEqual([]);
+    expect(Object.keys(fit).some((k) => STATE_FIELDS.has(k))).toBe(true);
   });
 });

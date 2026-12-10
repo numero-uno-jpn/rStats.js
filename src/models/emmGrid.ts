@@ -144,7 +144,7 @@ function buildModel(fn: string, fit: object): EmmModel {
     return coxModel(fn, fit as CoxFitLike, info, "varCorr" in f);
   }
   if (info === undefined || info.data === undefined || info.rows === undefined) {
-    throw new TypeError(`${fn}: the fit must be an lm, aov, glm, lmer or glmer fit from a formula (not a copy of one)`);
+    throw new TypeError(`${fn}: the fit must be an lm, aov, glm, lmer or glmer fit from a formula (a copy of an lmer or glmer fit is not one)`);
   }
   if ("linearPredictors" in f && "family" in f) return glmModel(fn, fit as GlmResult, info);
   if ("responseNames" in f && "residualSSP" in f) return manovaModel(fn, fit as ManovaFit, info);

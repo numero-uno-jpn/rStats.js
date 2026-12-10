@@ -54,7 +54,24 @@ export function makeRunner(lib) {
 const IMPORT_LINE = /^[ \t]*(?:const|let|var)\s*\{[^}]*\}\s*=\s*await\s+import\(\s*(["'`])[^"'`]*\1\s*\)\s*;?[ \t]*$/gm;
 const installed = new Set();
 
-/** A value that survives postMessage: functions, errors and cycles become { __rs } markers, the rest is copied */
+/**
+ * The fields of results that hold the state later functions need (formula information, residual inputs, ...): the
+ * library's STATE_FIELDS (src/internal/fitState.ts; test/fitState.test.ts checks that the two lists agree). They are
+ * for the functions, not the reader: the demo shows a result without them, as format() does, and does not post them.
+ */
+export const STATE_FIELDS = new Set([
+  "formulaInfo", "formulaState", "fitOptions", "inputRowCount", "usedRows", "weightExponent",
+  "survInfo", "residualInputs", "coxFrame", "varUnits", "coxZphData", "formulaParts", "numericState", "waldState",
+  "clmState", "clmmState", "polrCovariance", "standardErrors", "loessState",
+  "scaledTable", "strataState", "summaryWarnings", "scaledVcov",
+  "refitInputs", "mhTables", "mvModel", "escalcMeasure",
+  "rocData", "timeRocData", "scaledFit", "arScale",
+]);
+
+/**
+ * A value that survives postMessage: functions, errors and cycles become { __rs } markers, the fields of STATE_FIELDS
+ * are left out, the rest is copied
+ */
 export function sanitize(v, seen = new Set(), depth = 0) {
   if (typeof v === "function") return { __rs: "function", name: v.name || "" };
   if (v === null || typeof v !== "object") return v;
@@ -70,6 +87,7 @@ export function sanitize(v, seen = new Set(), depth = 0) {
   else {
     out = {};
     for (const k of Object.keys(v)) {
+      if (STATE_FIELDS.has(k)) continue;
       let x;
       try {
         x = v[k];

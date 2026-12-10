@@ -52,6 +52,11 @@ These fields are for the functions that take the result; R has no such elements.
 - `lmer` and `glmer` fits keep their internals (which hold functions) hidden with the object, as before: a copy of
   such a fit is still a TypeError. So do `mle` fits, `tmerge`'s data frames and glm's scaled fit (a copy of a
   gaussian glm computes on the fit itself).
+- The error of `emmeans` and the other functions of the reference grid for a fit without its formula information now
+  says that a copy of an lmer or glmer fit is not a fit (a copy of an lm, aov or glm fit now works).
+- A copy of a fit whose fields were changed (`{ ...fit, var: v }`) is computed from the fields of state it still
+  carries, not from the changed fields: change a fit by fitting again, not by editing a copy.
+- The demo leaves the fields of state out of the results it shows, as `format()` does.
 
 ## 1.40.2 - 2026-12-10
 
