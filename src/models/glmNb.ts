@@ -30,12 +30,13 @@ const GLM_NB_LINK_KEYS = ["power"] as const;
 const EPS = Number.EPSILON;
 
 /**
- * The family of a negative binomial `glm` with a known shape: MASS's `negative.binomial(theta, link)`. The variance is
- * mu + mu^2 / theta. With it `glm` estimates the dispersion in its summary, as R does; {@link glmNb} estimates theta and
- * holds the dispersion at 1.
+ * The family of a negative binomial `glm` with a known shape. Equivalent to R's `MASS::negative.binomial(theta, link)`.
+ * The variance is mu + mu^2 / theta. With it `glm` estimates the dispersion in its summary, as R does; {@link glmNb}
+ * estimates theta and holds the dispersion at 1.
  *
  * @param theta The shape (positive; `Infinity` is the Poisson limit).
- * @param link The link: `"log"` (default), `"sqrt"`, `"identity"` or another named link.
+ * @param link The link: `"log"` (default), `"sqrt"`, `"identity"`, another named link or a power link
+ *   `{ power: lambda }` (R's `power(lambda)`).
  * @returns The family, for the `family` option of `glm`.
  * @throws RangeError if `theta` is not positive.
  *
@@ -302,8 +303,25 @@ const GRID_STEP = 10 ** 0.2;
  * - above `hi` = 1000 max(y, mu, 1) it has the sign of -S (the terms after -S/(2 t^2) are smaller by max(y, mu)/t each);
  *   for S > 0 with the score still positive at `hi` the root is searched beyond.
  */
+/**
+ * The far end of the search: beyond `hi` = 1000 max(y, mu, 1) the score has the sign of -S (S over max(y, mu)^2:
+ * (y - mu)^2 overflows from 1e154). There the score, about -S/(2 theta^2), soon falls below the rounding of its terms,
+ * so its computed sign is not followed: S decides.
+ */
+function scoreTail(p: ThetaSums): { S: number; hi: number } {
+  let big = 0;
+  for (let i = 0; i < p.y.length; i++) big = Math.max(big, p.y[i]!, p.mu[i]!);
+  let S = 0;
+  for (let i = 0; i < p.y.length; i++) {
+    const [y, mu] = [p.y[i]!, p.mu[i]!];
+    const dv = (y - mu) / big;
+    S += p.w[i]! * (dv * dv - y / big / big);
+  }
+  return { S, hi: Math.min(1e300, 1e3 * Math.max(big, 1)) };
+}
+
 function thetaMaxima(p: ThetaSums): { maxima: number[]; limit: boolean; below: boolean } {
-  let [W, Wp, yMin, big, rMax] = [0, 0, Infinity, 0, 0];
+  let [W, Wp, yMin, rMax] = [0, 0, Infinity, 0];
   for (let i = 0; i < p.y.length; i++) {
     const [y, mu, w] = [p.y[i]!, p.mu[i]!, p.w[i]!];
     W += w;
@@ -311,18 +329,10 @@ function thetaMaxima(p: ThetaSums): { maxima: number[]; limit: boolean; below: b
       Wp += w;
       if (y < yMin) yMin = y;
     }
-    big = Math.max(big, y, mu);
     if (y > 0) rMax = Math.max(rMax, y / mu);
   }
-  // S over big^2: (y - mu)^2 overflows from 1e154
-  let S = 0;
-  for (let i = 0; i < p.y.length; i++) {
-    const [y, mu] = [p.y[i]!, p.mu[i]!];
-    const dv = (y - mu) / big;
-    S += p.w[i]! * (dv * dv - y / big / big);
-  }
+  const { S, hi } = scoreTail(p);
   const lo = Math.max(1e-300, Wp / (Wp * (1 / Math.min(1, yMin) + 1) + W * (1400 + rMax)));
-  const hi = Math.min(1e300, 1e3 * Math.max(big, 1));
   const maxima: number[] = [];
   let [a, fa] = [lo, thetaScore(p, lo)];
   // (positive counts at means near 1e-300: the score is already negative at the smallest theta of the search)
@@ -374,10 +384,13 @@ function mlLocal(p: ThetaSums, from: number): number {
   const f0 = thetaScore(p, from);
   if (f0 === 0) return from;
   const up = f0 > 0;
+  // (beyond hi with S <= 0 the likelihood rises to the limit: the computed score's sign there is rounding, and was
+  // followed to a false root near 1e162 in fuzz1351-regression-glmnb #66)
+  const tail = up ? scoreTail(p) : undefined;
   let [a, fa] = [from, f0];
   for (let factor = 1.1; ; factor = Math.min(factor * factor, 16)) {
     const b = up ? a * factor : a / factor;
-    if (!(b < 1e300)) return Infinity;
+    if (!(b < 1e300) || (tail !== undefined && b > tail.hi && !(tail.S > 0))) return Infinity;
     // (the score is positive near 0, so a root is found on the way down)
     if (!(b > 1e-300)) return a;
     const fb = thetaScore(p, b);
@@ -404,7 +417,7 @@ function mlCore(d: ThetaData, name: string): { theta: number; se: number } {
 
 /**
  * The maximum likelihood estimate of the shape theta of a negative binomial for given means, with its standard
- * error. Equivalent to MASS's `theta.ml(y, mu, weights = )`, or `theta.ml(fit)` for a fitted `glm`.
+ * error. Equivalent to R's `MASS::theta.ml(y, mu, weights = )`. A fitted `glm` in place of the data is `theta.ml(fit)`, with the fit's prior weights (R's takes the weights as 1 there).
  * The root of the score is found to the last digits (R's iteration stops within its `eps`, and its standard error is
  * one step behind). Where the data show no overdispersion the likelihood increases to the Poisson limit: the estimate
  * is `Infinity`, with a warning (R returns where its iteration limit stopped). With means that differ widely the
@@ -419,7 +432,7 @@ function mlCore(d: ThetaData, name: string): { theta: number; se: number } {
  * ```ts
  * const y = [0, 3, 1, 9, 4, 20, 2, 0];
  * const fit = glm([1, 2, 3, 4, 5, 6, 7, 8], y, { family: "poisson" });
- * thetaMl(fit); // { theta: 0.95..., se: 0.60..., warnings: [] }
+ * thetaMl(fit); // { theta: 0.6766, se: 0.4166, warnings: [] }
  * ```
  *
  * @category Generalized linear models
@@ -451,8 +464,8 @@ function dfrOf(d: { dfr?: number }, dfr: number | undefined, name: string): numb
 }
 
 /**
- * The estimate of theta that makes the deviance equal to the residual degrees of freedom. Equivalent to MASS's
- * `theta.md(y, mu, dfr, weights = )`, or `theta.md(fit)` for a fitted `glm`.
+ * The estimate of theta that makes the deviance equal to the residual degrees of freedom. Equivalent to R's
+ * `MASS::theta.md(y, mu, dfr, weights = )`. A fitted `glm` in place of the data is `theta.md(fit)`, with the fit's prior weights (R's takes the weights as 1 there).
  * The deviance increases with theta up to the Poisson deviance: when that does not exceed `dfr` there is no root, and
  * the estimate is `Infinity` with a warning (R returns 0 with "estimate truncated at zero").
  *
@@ -464,7 +477,7 @@ function dfrOf(d: { dfr?: number }, dfr: number | undefined, name: string): numb
  * @example
  * ```ts
  * const y = [0, 3, 1, 9, 4, 20, 2, 0];
- * thetaMd(glm([1, 2, 3, 4, 5, 6, 7, 8], y, { family: "poisson" })).theta; // 0.74...
+ * thetaMd(glm([1, 2, 3, 4, 5, 6, 7, 8], y, { family: "poisson" })).theta; // 0.3910
  * ```
  *
  * @category Generalized linear models
@@ -488,9 +501,9 @@ export function thetaMd(first: Sample | GlmResult, mu?: Sample, dfr?: number, op
 }
 
 /**
- * The moment estimate of theta: the value that makes the Pearson statistic sum w (y - mu)^2 / (mu + mu^2 / theta)
- * equal to the residual degrees of freedom. Equivalent to MASS's `theta.mm(y, mu, dfr, weights = )`, or
- * `theta.mm(fit)` for a fitted `glm`. `Infinity` when the Poisson statistic does not exceed `dfr`, as R.
+ * The moment estimate of theta: the value at which the Pearson statistic, the sum of w (y - mu)^2 / V with the
+ * variance V = mu + mu^2 / theta, equals the residual degrees of freedom. Equivalent to R's `MASS::theta.mm(y, mu, dfr, weights = )`. A fitted `glm`
+ * in place of the data is `theta.mm(fit)`, with the fit's prior weights (R's takes the weights as 1 there). `Infinity` when the Poisson statistic does not exceed `dfr`, as R.
  *
  * @param y The counts, or a fitted `glm`.
  * @param mu The means.
@@ -500,7 +513,7 @@ export function thetaMd(first: Sample | GlmResult, mu?: Sample, dfr?: number, op
  * @example
  * ```ts
  * const y = [0, 3, 1, 9, 4, 20, 2, 0];
- * thetaMm(glm([1, 2, 3, 4, 5, 6, 7, 8], y, { family: "poisson" })).theta; // 0.87...
+ * thetaMm(glm([1, 2, 3, 4, 5, 6, 7, 8], y, { family: "poisson" })).theta; // 0.6270
  * ```
  *
  * @category Generalized linear models
@@ -527,7 +540,11 @@ export function thetaMm(first: Sample | GlmResult, mu?: Sample, dfr?: number, op
 
 // ---- glm.nb ----
 
-/** What a negative binomial fit adds to a glm fit */
+/**
+ * What a negative binomial fit adds to a glm fit.
+ *
+ * @category Generalized linear models
+ */
 export interface GlmNbFields {
   /** The maximum likelihood estimate of theta; `Infinity` at the Poisson limit (no overdispersion). */
   theta: number;
@@ -585,7 +602,7 @@ export function isGlmNbFit(fit: GlmResult): fit is GlmNbResult {
 
 /**
  * Fit a negative binomial regression, the shape theta estimated by maximum likelihood, from a formula and a data
- * frame. Equivalent to MASS's `glm.nb(formula, data, weights, link = , init.theta = )`.
+ * frame. Equivalent to R's `MASS::glm.nb(formula, data, weights, link = , init.theta = )`.
  * The coefficients (a `glm` of the family `negative.binomial(theta)`) and theta (as {@link thetaMl}) are fitted in
  * turn until neither moves. The result is that `glm` fit with `theta`, `seTheta` and `twoLogLik`, and the functions on
  * a `glm` fit take it, the dispersion held at 1 as R's summary of a `negbin` fit does: `glmSummary` (z tests),
@@ -608,7 +625,7 @@ export function isGlmNbFit(fit: GlmResult): fit is GlmNbResult {
  * ```ts
  * const data = { y: [0, 3, 1, 9, 4, 20, 2, 0, 7, 31], x: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10] };
  * const fit = glmNb("y ~ x", data);
- * fit.theta; // 0.89...
+ * fit.theta; // 0.9217
  * glmSummary(fit).coefficients; // the z tests
  * ```
  *
@@ -625,7 +642,7 @@ export function glmNb(formula: string, data: DataFrame, options?: GlmNbFormulaOp
  * @example
  * ```ts
  * const fit = glmNb([1, 2, 3, 4, 5, 6, 7, 8, 9, 10], [0, 3, 1, 9, 4, 20, 2, 0, 7, 31]);
- * [fit.theta, fit.seTheta]; // [0.89..., 0.47...]
+ * [fit.theta, fit.seTheta]; // [0.9217, 0.5093]
  * ```
  */
 export function glmNb(x: MatrixInput | Sample, y: Sample, options?: GlmNbOptions): GlmNbResult;
@@ -637,8 +654,11 @@ export function glmNb(x: string | MatrixInput | Sample, y: DataFrame | Sample, o
   if (!(maxit > 0 && maxit < Infinity)) throw new RangeError("maximum number of iterations must be > 0");
   if (initTheta !== undefined && !(initTheta > 0 && initTheta < Infinity)) throw new RangeError("'initTheta' must be positive and finite");
   const spec = (theta: number): GlmFamilySpec => ({ family: "negative.binomial", theta, ...(link === undefined ? {} : { link }), thetaEstimated: true });
-  // the first fit: Poisson, or the negative binomial of the starting theta
-  const firstFamily: GlmFamilySpec = initTheta === undefined ? { family: "poisson", ...(link === undefined ? {} : { link }) } : spec(initTheta);
+  // the first fit: Poisson, or the negative binomial of the starting theta. With a power link, which the negative
+  // binomial family takes and the Poisson family does not, the family's Poisson limit (the same fit)
+  const firstFamily: GlmFamilySpec = initTheta !== undefined ? spec(initTheta)
+    : typeof link === "object" ? { family: "negative.binomial", theta: Infinity, link }
+    : { family: "poisson", ...(link === undefined ? {} : { link }) };
   const base = unreported(() => (glm as (a: unknown, b: unknown, c: unknown) => GlmResult)(x, y, { ...rest, family: firstFamily, maxit }));
   const d: ThetaData = { y: [], mu: [], w: [] };
   const rows = base.priorWeights.flatMap((w, i) => (w > 0 ? [i] : []));
@@ -696,7 +716,16 @@ export function glmNb(x: string | MatrixInput | Sample, y: DataFrame | Sample, o
       while (theta < Infinity && alternations < maxit) {
         alternations++;
         // (from the moment estimate the fit starts afresh: the Poisson fit's linear predictors can be far from it)
-        const fit = tight(theta, wide ? undefined : eta);
+        let fit;
+        try {
+          fit = tight(theta, wide ? undefined : eta);
+        } catch (e) {
+          // a refit from the previous linear predictors can have no valid first step where the family's own start
+          // has one (separated data, the predictor gone far out: fuzz1351-regression-glmnb #632, "inner loop 1");
+          // the extra start has its own fallback
+          if (wide) throw e;
+          fit = tight(theta);
+        }
         [eta, mu] = [fit.eta, fit.mu];
         let next = wide ? Infinity : mlLocal(means(mu), theta);
         if (next === Infinity && searches++ < 3) {
@@ -799,10 +828,10 @@ export interface GlmNbAnovaResult {
 
 /**
  * Likelihood ratio tests between nested negative binomial fits, each with its own estimate of theta. Equivalent to
- * MASS's `anova(fit1, fit2, ...)` for `glm.nb` fits. The fits are ordered by their residual degrees of freedom
- * (largest first), and each is tested against the one before. Two fits with the same residual degrees of freedom
- * give df 0 and the p value 0 for a positive statistic, as R. For the sequential table of one fit (theta held), use
- * `glmAnova`.
+ * R's `MASS::anova.negbin()`. That is `anova(fit1, fit2, ...)` of `glm.nb` fits. The fits are ordered by their
+ * residual degrees of freedom (largest first), and each is tested against the one before. Two fits with the same
+ * residual degrees of freedom give df 0 and the p value 0 for a positive statistic, as R. For the sequential table
+ * of one fit (theta held), use `glmAnova`.
  *
  * @param fits Two or more fits of {@link glmNb} to the same responses.
  * @throws TypeError if fewer than two fits are given or one is not a fit of `glmNb`.
@@ -811,7 +840,7 @@ export interface GlmNbAnovaResult {
  * @example
  * ```ts
  * const data = { y: [0, 3, 1, 9, 4, 20, 2, 0, 7, 31], x: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10] };
- * glmNbAnova(glmNb("y ~ 1", data), glmNb("y ~ x", data)).rows[1].pValue; // 0.01...
+ * glmNbAnova(glmNb("y ~ 1", data), glmNb("y ~ x", data)).rows[1].pValue; // 0.06076
  * ```
  *
  * @category Generalized linear models

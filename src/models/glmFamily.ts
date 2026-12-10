@@ -548,7 +548,8 @@ export function makeFamily(family: GlmFamilyName | GlmFamilySpec, link?: GlmLink
   const lk = link ?? spec.link ?? allowed[0]!;
   let lf: LinkFunctions;
   if (typeof lk === "object") {
-    if (name !== "quasi") throw new RangeError(`link "power" not available for ${name} family`);
+    // (R's negative.binomial takes any link object, power(lambda) among them, as quasi does)
+    if (name !== "quasi" && name !== "negative.binomial") throw new RangeError(`link "power" not available for ${name} family`);
     lf = powerLink(lk.power);
   } else {
     // As in R, a link given by name may be any link R knows, whatever the family; the family's list of usual links

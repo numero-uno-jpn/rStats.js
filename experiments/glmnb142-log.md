@@ -224,3 +224,159 @@ with weights failed inside my wrapper (`..3 used in an incorrect context`: the c
 - edge8: the lower end of the search (below it the score is positive) holds in 192823 random data over wide ranges.
 - Not done in this pass: the covering arrays (the next item) and with them the metamorphic audit on glmNb; Linux;
   Node 22 on the new test file.
+
+## 5. Probe 5 and the covering arrays (2026-12-10, session 72; not finished)
+
+### 5.1 Probe 5: what R accepts as options (`glmnb142-probe5.R`, `.txt`)
+
+Asked: which options and values R takes, to set the levels and the error levels of the covering arrays. The first
+version was refused by the checker (`link = logit` refers to a function without calling it; written `"logit"`).
+40 rows, y ~ NB(exp(1 + 0.5 x), 2), a factor g, weights 1 to 5.
+
+- **Links of glm.nb**: `log`, `sqrt`, the string `"sqrt"` and `power(0.5)` fit (power(0.5) gives the sqrt fit to the
+  last digit). `identity` on these data: "no valid set of coefficients has been found: please supply starting values".
+  `"logit"`: "Value 2.1 out of range (0, 1)". `inverse` as a name: "object 'inverse' not found".
+- **Offset**: `offset(lo)` in the formula fits; the argument `offset = lo` fails ("object 'lo' not found"). So in the
+  arrays R's offset is always in the formula.
+- **start**: of the right length, near or far (5, -3), the same fit; of length 1 an error ("length of 'start' should
+  equal 2 and correspond to initial coefs for c("(Intercept)", "x")").
+- **init.theta**: 0.5, 2 and 1e6 fit (theta 3.66949003447, ...357, ...514: the digits that depend on the start);
+  -1 "0s in V(mu)", 0 and Inf "no valid set of coefficients ...", NA "NAs in V(mu)".
+- **maxit** (glm.control): -1 and 0 "maximum number of iterations must be > 0"; 0.5 and 1 an error "object 'i' not
+  found"; 2 and 3 a fit stopped early (theta 1.958 and 2.604 against 3.669, "alternation limit reached"); 200 as the
+  default.
+- **An aliased column (x2 = 2 x) under epsilon**: found (NA) at 1e-8, 1e-10, 1e-11 and 1e-12; at 1e-13 not found, 182
+  alternations and theta 3.592 with "alternation limit reached"; at 1e-14 an error ("missing value where TRUE/FALSE
+  needed"). Without an aliased column 1e-11 and 1e-14 give the same fit. So the arrays use
+  `glm.control(epsilon = 1e-12, maxit = 500)` (the fixture glmnb142 uses 1e-14 and has no aliased column under it).
+- **Missing values and small data**: a row with NA in y, x or the weights is dropped (a weight of 0 gives the same
+  fit); a negative weight "negative weights not allowed"; a constant y, n = 1 and n = 2 "missing value where
+  TRUE/FALSE needed"; n = 3 and n = 5 theta 819460 and 83199 with "iteration limit reached".
+- **The family under glm**: `negative.binomial()` "'theta' must be specified"; theta -1 "0s in V(mu)", 0 and Inf "no
+  valid set of coefficients ...", NA "NAs in V(mu)". Links by name: log, sqrt, identity (on these data with "step
+  size truncated" and "did not converge") and inverse fit; logit "Value 2 out of range (0, 1)"; probit, cloglog and
+  cauchit "missing value where TRUE/FALSE needed"; 1/mu^2 "no valid set of coefficients ...". **`power(lambda)` is
+  taken**: -1 and 0 are the log link, 0.5 is "mu^0.5" (the sqrt fit), 1 the identity, 2 "no valid set ...".
+  `summary(fit, dispersion = 1)` gives the z table.
+- **theta.ml, theta.md, theta.mm**: `theta.ml(fit)` equals the data form; a weighted fit's weights are used. A
+  missing value in y, mu or the weights is an error for all three ("missing value where TRUE/FALSE needed"); a weight
+  of 0 is fine; **a negative weight is used without a word** (5.267 against 5.826). dfr: theta.md gives 1.4e114 at 0,
+  2.1e126 at -1, 7.5e89 at 0.5 and 0 with "estimate truncated at zero" at 1000; theta.mm gives 0 with that warning
+  at 0 and -1, 0.0164 at 0.5 and Inf at 1000. One observation: ml 180.6 with "iteration limit reached", md 0
+  (truncated), mm Inf. **y and mu of different lengths: a value (0.980), no error.** y + 0.5: 6.085 with "iteration
+  limit reached". A mean of 0: an error; a negative mean: 1.376 with SE NaN and "NaNs produced".
+- **anova of negbin fits**: two and three fits; given out of order they are sorted by residual df; the same fit twice
+  df 0, LR 0, p 1; one fit the sequential table with "tests made without re-estimating 'theta'"; with a glm "not all
+  objects are of class "negbin""; **fits of 40 and 39 rows: a table, no error and no warning** (rStats.js: an error);
+  fits of different links: a table.
+
+### 5.2 rStats.js on the same questions (a throwaway script, not kept)
+
+On 20 rows of its own (so not comparable with 5.1 in the numbers): logit "Value 1.1 out of range (0, 1)", probit,
+cloglog and cauchit "cannot find valid starting values: please specify some", inverse and 1/mu^2 fit; initTheta at or
+below 0, Infinity and NaN "'initTheta' must be positive and finite"; maxit -1, 0 and 0.5 "maximum number of iterations
+must be > 0" (maxit 1 to 3: "alternation limit reached", theta within 1e-2 to 3e-7 of the maximum - the stopped fits
+are not R's stopped fits); n = 1, n = 2 and a constant y the Poisson limit; glmNbAnova of the same fit twice df 0, p 1.
+**A power link was refused**: `glmNb(..., { link: { power: 0.5 } })` threw "link "power" not available for poisson
+family" (the first, Poisson fit) and `glm` with `negativeBinomial(2, { power: 0.5 })` "... for negative.binomial
+family", although the types take it and R takes it (5.1). Changed (Choice 15, to confirm): the negative.binomial family takes
+a power link as quasi does, and glmNb's first fit with a power link is the family's Poisson limit (theta = Infinity),
+the same fit as the Poisson family's. After the change power -1 and 0 give the log fit, as R.
+A miss: the script took the Poisson fit's means from a field that does not exist (`fitted`, the field is
+`fittedValues`), so every call of thetaMl, thetaMd and thetaMm on data failed with "mu is missing" - what rStats.js
+does with a missing value, a negative weight, different lengths and the ends of dfr is **not yet looked at**.
+
+### 5.3 The covering arrays (`briefs/check-1.35.1/arrays/fuzz1351-regression-glmnb.json`, `fuzz1351-regression-glmnb.R`)
+
+Written, checked by `scripts/r-experiment-check.mjs`, **not yet run in R**. The design is in the spec's comment.
+What was found on the way:
+- The doc comments named R's functions as "MASS's `glm.nb(...)`", which `test/helpers/docComments.ts` does not read as
+  a sentence naming R's counterpart, so `scripts/fuzz-coverage.mjs` did not list the six functions at all (regression:
+  85 functions before and after the ledger). Rewritten as "Equivalent to R's `MASS::glm.nb(...)`."; then 91, 6
+  uncovered.
+- `--write-factors` rewrites every area's file (the comments by hand lost, numbers reformatted, keys reordered): the
+  eight other files were restored, and for regression.json and tests.json only the new lines were moved into the
+  files as they were.
+- A key with nested keys is not a factor (`link` has `link.power`): the link names are a factor of the arrays' own
+  (`extra`), as glm's are.
+- The first arrays were made without the extra factors (they must be listed in `factors` too): glm.nb 26 to 31 rows
+  per seed. With them listed the generator stops: "no level of form avoids the forbidden combinations"
+  (scripts/fuzz-array.mjs, the greedy row has no way back): `intercept` true or false needs the matrix form and
+  `contrasts`, `levels`, a column name for the weights or the offset need the formula; when a row has one of each
+  before `form` gets its level, none is left. To do: forbid those pairs directly in the spec. The arrays in the R
+  file are still the first ones.
+
+## 6. The covering arrays run, the triage, two fixes and probe 6 (2026-12-10, session 73)
+
+### 6.1 The arrays and R
+
+- The spec's `forbidden` got `intercept` (true, false) with `contrasts` given, `levels` given, `weights` and `offset`
+  as column names (8 pairs): the arrays build (glm.nb 36 to 39 rows per seed, every tuple of every function covered).
+- Two mistakes of the experiment, found by R: `glm.control(maxit = 0)` was evaluated outside `run()` (R's error of the
+  error levels of maxit stopped the whole run: now made inside); `do.call(glm.nb, a)` with the value of `power(0)`:
+  glm.nb takes `substitute(link)`, and a link-glm object deparses to many lines ("the condition has length > 1", 57
+  cases): now the call `power(lambda)`. 817 cases, about 5 minutes (amd64 under emulation).
+
+### 6.2 The triage (test/fuzz1351-regression-glmnb.test.ts)
+
+398 differences at first, 0 unexplained at the end. Every known difference is checked on the criterion itself where
+one exists, not on R's word: theta.ml by the log-likelihood, theta.md by |deviance - dfr|, theta.mm by |Pearson - dfr|
+(on R's own problem: a fit's weights 1), glm.nb by 2 log-likelihood (at R's theta and fitted means, from accurate
+densities, where R's own twologlik has lost its digits), the family with theta known by the deviance, and the table of
+x in units of 1e+-300 by the same fit with x scaled to about 1 by a power of 2. The kinds (NEW-nb-1 to 12, to become
+D1406 and on):
+- no overdispersion: R's theta.ml steps to a negative or NaN theta ("missing value where TRUE/FALSE needed"), or
+  stops at 1e7 to 1e17 where R's deviance and twologlik lose their digits (2 log-likelihood -512, 0, 24, 3648);
+- 1e+-300: R's sums overflow or underflow in theta.*; R's summary loses the standard error of x (Inf or 0); R's first
+  step has non-finite coefficients and R stops with an internal error ("object of type 'closure' is not subsettable",
+  "NA/NaN/Inf in 'x'", "names() applied to a non-vector");
+- theta.* of a weighted fit: R uses weights 1 (Choice 16: rStats.js keeps the prior weights);
+- R's theta.* stopping elsewhere (iteration limit, the far end, theta.md's 0 at no root);
+- theta.md of a fit with dfr = 0: rStats.js's error, R a value of its path;
+- exact fits (a constant response; separation on 3 to 5 rows): rounding residue in both;
+- D0104 separation, D0087 (halving, R not settling in maxit 200), D1013 (R's refit has no valid first step);
+- responses between 0 and 1: R's deviance (NEW-nb-11, the owner's decision of session 72);
+- the rank tolerance (NEW-nb-12): R's QR tolerance follows epsilon (1e-15 at the experiment's 1e-12); rStats.js keeps
+  1e-11 and aliases x = 1e8 + x in units of 1e-300 under a weight of 1e8 (probe 6, D: R's default control fails on that
+  case with "missing value where TRUE/FALSE needed", epsilon 1e-10 keeps x);
+- the theta = Inf family (R: no valid first step; rStats.js: the Poisson family);
+- R not returning within 30 s.
+One case where rStats.js is worse and was not changed: negative.binomial #545 (5 rows of a constant response, a weight
+of 1e8, x near 1e-300, an offset): after a halved step glm reports convergence at a deviance 3e-4 (relative) above R's
+unconverged one. glm's halving, not glmNb's: a candidate outside this version (HANDOFF).
+
+### 6.3 Two bugs of glmNb, fixed
+
+1. **A false root near 1e162** (#66): with initTheta given, mlLocal climbed the score beyond 1000 max(y, mu), where its
+   value, about -S/(2 theta^2), is below the rounding of its terms, and took a sign change of the rounding for a root:
+   theta 3.74e162, "converged", no warning, where the likelihood rises to the Poisson limit (S <= 0). Now mlLocal
+   decides by S beyond that point (`scoreTail`, shared with thetaMaxima): theta = Infinity with the warning.
+2. **A refit that fails from the previous linear predictors** (#632, anova of y ~ x + g on separated data, x near
+   1e-298): "inner loop 1; cannot correct step size" thrown out of glmNb, where R returns theta 2.4947 ("alternation
+   limit reached"). Now that refit starts again from the family's start: theta 2.4947341686 (R 2.4947341611).
+Both in test/glmnb142edge.test.ts. The 7 files of glmNb's tests (260) pass after each.
+
+### 6.4 The outside reader's second answer and probe 6
+
+`glmnb142-chatgpt-request2.md`, `-answer2.md`, `glmnb142-probe6.R` / `.txt`. The reader's account (formulas in words)
+reproduces R's iterates to 1e-14: theta.* of a fit use weights 1 (glm.nb's own theta uses the prior weights, so
+theta.ml of a glm.nb fit differs from its theta); theta.md with no root goes up to 1e12 and then flips in its rounding
+to 0; theta.ml jumps past the inner maximum (a negative step truncated, then the basin of the Poisson limit, growing
+by 1.5 a step). New: `theta.ml(fit, limit = 1)` fails with "object 'i' not found". Candidates of reports to MASS (the
+user sends them, after the reader's check of duplicates): C, A, B, the limit = 1 error.
+
+### 6.5 The audit of invariance (test/helpers/metamorphic.ts)
+
+`FUZZ_FROM_EXPERIMENTS=1 FUZZ_METAMORPHIC=... vitest run test/fuzz1351-regression-glmnb.test.ts` (7 s): 22 findings, none
+silent. 21 at counts times 2^600: the error "counts above 1e153" (Choice 14); 1 at counts times 2^-600 (responses near
+1e-180, no longer counts) with "alternation limit reached" and the warning of separation. The audit scales the whole
+data (y, the weights and the offset with x), under which a count model has no rule: the covariances that matter (x
+scaled or moved) are the arrays' axes (scaleTiny, scaleHuge, pow2, 1e8 + x; the z statistics checked by rescaling x)
+and session 71's edge1.
+
+### 6.6 Probe 7: svyglm and geeglm with the family (`glmnb142-probe7.R`, `.txt`)
+
+R's svyglm takes `negative.binomial(2)` (the coefficients those of the weighted glm, its family "Negative
+Binomial(2)"); geepack's geeglm refuses it ("variance invalid.", also with the independence structure). rStats.js
+refuses both (`src/models/svyglm.ts`, `src/models/gee.ts`): geeglm as R, svyglm a difference (to the database; whether
+to support it is the owner's question).

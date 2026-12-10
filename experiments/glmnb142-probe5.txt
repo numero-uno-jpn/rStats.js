@@ -1,0 +1,211 @@
+---- links of glm.nb
+default : theta 3.66949003514 SE 2.05637856695 coef 0.557132804317 0.642091929815 2ll -142.617140055 iter 1 conv TRUE th.warn 
+log : theta 3.66949003514 SE 2.05637856695 coef 0.557132804317 0.642091929815 2ll -142.617140055 iter 1 conv TRUE th.warn 
+sqrt : theta 3.23683622087 SE 1.70298514499 coef 1.38821061194 0.350607116859 2ll -144.556358963 iter 1 conv TRUE th.warn 
+identity ERROR: no valid set of coefficients has been found: please supply starting values 
+identity WARNING: NaNs produced 
+logit ERROR: Value 2.1 out of range (0, 1) 
+inverse ERROR: object 'inverse' not found 
+power(0.5) : theta 3.23683622087 SE 1.70298514499 coef 1.38821061194 0.350607116859 2ll -144.556358963 iter 1 conv TRUE th.warn 
+string sqrt : theta 3.23683622087 SE 1.70298514499 coef 1.38821061194 0.350607116859 2ll -144.556358963 iter 1 conv TRUE th.warn 
+---- offset, weights, start, intercept, contrasts
+offset in formula : theta 3.92852509313 SE 2.36797191032 coef 0.0335947325511 0.60803923983 2ll -143.271168658 iter 1 conv TRUE th.warn 
+offset argument ERROR: object 'lo' not found 
+weights : theta 8.25140151569 SE 4.81485072408 coef 0.413194309503 0.482578041529 2ll -370.316184433 iter 1 conv TRUE th.warn 
+start : theta 3.66949003514 SE 2.05637856695 coef 0.557132804317 0.642091929815 2ll -142.617140055 iter 1 conv TRUE th.warn 
+start of length 1 ERROR: length of 'start' should equal 2 and correspond to initial coefs for c("(Intercept)", "x") 
+start far : theta 3.66949003514 SE 2.05637856695 coef 0.557132804317 0.642091929815 2ll -142.617140055 iter 1 conv TRUE th.warn 
+no intercept : theta 2.70540632568 SE 1.38349444888 coef 0.956572966495 2ll -153.452879117 iter 1 conv TRUE th.warn 
+0 + x + g : theta 4.77172675245 SE 3.11059675376 coef 0.64974939061 0.295183450531 0.425227065165 0.845664519054 2ll -139.379753633 iter 1 conv TRUE th.warn 
+contr.sum : theta 4.77172675245 SE 3.11059675376 coef 0.522025011584 0.64974939061 -0.226841561053 -0.0967979464181 2ll -139.379753633 iter 1 conv TRUE th.warn 
+---- init.theta
+init.theta -1 ERROR: 0s in V(mu) 
+init.theta 0 ERROR: no valid set of coefficients has been found: please supply starting values 
+init.theta 0.5 : theta 3.66949003447 SE 2.0563785663 coef 0.557132804304 0.642091929885 2ll -142.617140055 iter 1 conv TRUE th.warn 
+init.theta 2 : theta 3.66949003357 SE 2.05637856545 coef 0.557132804283 0.642091929991 2ll -142.617140055 iter 1 conv TRUE th.warn 
+init.theta 1e+06 : theta 3.66949003514 SE 2.05637856695 coef 0.557132804317 0.642091929815 2ll -142.617140055 iter 1 conv TRUE th.warn 
+init.theta Inf ERROR: no valid set of coefficients has been found: please supply starting values 
+init.theta NA ERROR: NAs in V(mu) 
+---- maxit (control)
+maxit -1 ERROR: maximum number of iterations must be > 0 
+maxit 0 ERROR: maximum number of iterations must be > 0 
+maxit 0.5 ERROR: object 'i' not found 
+maxit 0.5 WARNING: glm.fit: algorithm did not converge 
+maxit 1 ERROR: object 'i' not found 
+maxit 1 WARNING: glm.fit: algorithm did not converge 
+maxit 1 WARNING: iteration limit reached 
+maxit 2 WARNING: glm.fit: algorithm did not converge 
+maxit 2 WARNING: iteration limit reached 
+maxit 2 WARNING: alternation limit reached 
+maxit 2 : theta 1.95800503624 SE 0.41025394776 coef 0.563691266042 0.621770031726 2ll -144.150788581 iter 2 conv TRUE th.warn alternation limit reached 
+maxit 3 WARNING: glm.fit: algorithm did not converge 
+maxit 3 WARNING: iteration limit reached 
+maxit 3 WARNING: alternation limit reached 
+maxit 3 : theta 2.60355262922 SE 0.68694199379 coef 0.560833822633 0.630630095567 2ll -143.035656311 iter 2 conv TRUE th.warn alternation limit reached 
+maxit 200 : theta 3.66949003514 SE 2.05637856695 coef 0.557132804317 0.642091929815 2ll -142.617140055 iter 1 conv TRUE th.warn 
+---- an aliased column under epsilon
+alias, epsilon 1e-08 : theta 3.66949003514 SE 2.05637856695 coef 0.557132804317 0.642091929815 NA 2ll -142.617140055 iter 1 conv TRUE th.warn 
+alias, epsilon 1e-10 : theta 3.66949003417 SE 2.05637856602 coef 0.557132804296 0.642091929924 NA 2ll -142.617140055 iter 1 conv TRUE th.warn 
+alias, epsilon 1e-11 : theta 3.66949003417 SE 2.05637856602 coef 0.557132804296 0.642091929924 NA 2ll -142.617140055 iter 1 conv TRUE th.warn 
+alias, epsilon 1e-12 : theta 3.66949003417 SE 2.05637856602 coef 0.557132804296 0.642091929924 NA 2ll -142.617140055 iter 1 conv TRUE th.warn 
+alias, epsilon 1e-13 WARNING: glm.fit: algorithm did not converge 
+alias, epsilon 1e-13 WARNING: alternation limit reached 
+alias, epsilon 1e-13 : theta 3.59209049657 SE 1.99225145597 coef 0.557132802923 0.642091944311 NA 2ll -142.618598395 iter 182 conv TRUE th.warn alternation limit reached 
+alias, epsilon 1e-14 ERROR: missing value where TRUE/FALSE needed 
+alias, epsilon 1e-14 WARNING: glm.fit: algorithm did not converge 
+epsilon 1e-08 : theta 4.77172675245 SE 3.11059675376 coef 0.295183450531 0.64974939061 0.130043614635 0.550481068524 2ll -139.379753633 iter 1 conv TRUE th.warn 
+epsilon 1e-11 : theta 4.7717267517 SE 3.11059675286 coef 0.295183450505 0.649749390662 0.13004361463 0.55048106856 2ll -139.379753633 iter 1 conv TRUE th.warn 
+epsilon 1e-14 : theta 4.7717267517 SE 3.11059675286 coef 0.295183450505 0.649749390662 0.13004361463 0.55048106856 2ll -139.379753633 iter 1 conv TRUE th.warn 
+---- missing values, small and constant data
+NA in y : theta 3.53514573064 SE 1.9720536464 coef 0.558164558828 0.640167736267 2ll -140.361761331 iter 1 conv TRUE th.warn 
+NA in x : theta 3.53514573064 SE 1.9720536464 coef 0.558164558828 0.640167736267 2ll -140.361761331 iter 1 conv TRUE th.warn 
+NA in w : theta 7.49547415944 SE 4.20094008885 coef 0.413777952868 0.481403458058 2ll -359.705098713 iter 1 conv TRUE th.warn 
+0 in w : theta 7.49547415944 SE 4.20094008885 coef 0.413777952868 0.481403458058 2ll -359.705098713 iter 1 conv TRUE th.warn 
+negative w ERROR: negative weights not allowed 
+constant y ERROR: missing value where TRUE/FALSE needed 
+n = 1 ERROR: missing value where TRUE/FALSE needed 
+n = 2 ERROR: missing value where TRUE/FALSE needed 
+n = 3 WARNING: iteration limit reached 
+n = 3 : theta 819460.079623 SE 135672069.23 coef 1.51417055706 1.56261358764 2ll -8.36496147513 iter 1 conv TRUE th.warn iteration limit reached 
+n = 5 WARNING: iteration limit reached 
+n = 5 : theta 83199.495938 SE 4450730.76591 coef -0.19442855105 0.795767715415 1.38572632146 1.6264189141 2ll -15.4984876171 iter 1 conv TRUE th.warn iteration limit reached 
+---- the family under glm
+nb(2) : coef 0.563838737812 0.621305006783 dev 31.8372431229 aic 148.03978053 dispersion 0.766206395685 family Negative Binomial(2) link log 
+nb() ERROR: 'theta' must be specified 
+nb theta -1 ERROR: 0s in V(mu) 
+nb theta 0 ERROR: no valid set of coefficients has been found: please supply starting values 
+nb theta 0.5 : coef 0.578513102725 0.575412424775 dev 15.7046124515 aic 167.696344304 dispersion 0.300938139629 family Negative Binomial(0.5) link log 
+nb theta Inf ERROR: no valid set of coefficients has been found: please supply starting values 
+nb theta NA ERROR: NAs in V(mu) 
+nb link log : coef 0.563838737812 0.621305006783 dev 31.8372431229 aic 148.03978053 dispersion 0.766206395685 family Negative Binomial(2) link log 
+nb link sqrt : coef 1.38773111047 0.340337606331 dev 33.317821395 aic 149.520358802 dispersion 0.870952518429 family Negative Binomial(2) link sqrt 
+nb link identity WARNING: NaNs produced 
+nb link identity WARNING: step size truncated due to divergence 
+nb link identity WARNING: glm.fit: algorithm did not converge 
+nb link identity : coef 2.02983775408 0.708597593541 dev 34.8184442308 aic 151.020981638 dispersion 0.984124463069 family Negative Binomial(2) link identity 
+nb link inverse : coef 0.622017047297 -0.302637276359 dev 30.969688538 aic 147.172225946 dispersion 0.717207654918 family Negative Binomial(2) link inverse 
+nb link logit ERROR: Value 2 out of range (0, 1) 
+nb link probit ERROR: missing value where TRUE/FALSE needed 
+nb link probit WARNING: NaNs produced 
+nb link cloglog ERROR: missing value where TRUE/FALSE needed 
+nb link cloglog WARNING: NaNs produced 
+nb link cauchit ERROR: missing value where TRUE/FALSE needed 
+nb link cauchit WARNING: NaNs produced 
+nb link 1/mu^2 ERROR: no valid set of coefficients has been found: please supply starting values 
+nb link 1/mu^2 WARNING: NaNs produced 
+nb link power -1 : coef 0.563838737812 0.621305006783 dev 31.8372431229 aic 148.03978053 dispersion 0.766206395685 family Negative Binomial(2) link log 
+nb link power 0 : coef 0.563838737812 0.621305006783 dev 31.8372431229 aic 148.03978053 dispersion 0.766206395685 family Negative Binomial(2) link log 
+nb link power 0.5 : coef 1.38773111047 0.340337606331 dev 33.317821395 aic 149.520358802 dispersion 0.870952518429 family Negative Binomial(2) link mu^0.5 
+nb link power 1 WARNING: NaNs produced 
+nb link power 1 WARNING: step size truncated due to divergence 
+nb link power 1 WARNING: glm.fit: algorithm did not converge 
+nb link power 1 : coef 2.02983775408 0.708597593541 dev 34.8184442308 aic 151.020981638 dispersion 0.984124463069 family Negative Binomial(2) link identity 
+nb link power 2 ERROR: no valid set of coefficients has been found: please supply starting values 
+nb(2) weights offset : coef -0.217253855935 0.473142508916 0.0299461226866 0.363057881428 dev 79.4004661822 aic 396.993021341 dispersion 1.77407430602 family Negative Binomial(2) link log 
+nb(2) summary dispersion 1 : coef 0.563838737812 0.621305006783 dev 31.8372431229 aic 148.03978053 dispersion 0.766206395685 family Negative Binomial(2) link log 
+                  Estimate     Std. Error       z value         Pr(>|z|)
+(Intercept) 0.563838737812 0.173719984437 3.24567573292 0.00117172221134
+x           0.621305006783 0.207904544571 2.98841474612 0.00280428724119
+---- theta.ml, theta.md, theta.mm
+ml : 3.71207035646051 SE 2.09820766536 warn 
+ml weights : 5.82571556724124 SE 2.70682819853 warn 
+md : 3.18372494891322 SE NULL warn 
+md weights : 0.446025621580535 SE NULL warn 
+mm : 3.67115596357085 SE NULL warn 
+mm weights : 0.976015492650569 SE NULL warn 
+ml fit : 3.71207035646051 SE 2.09820766536 warn 
+md fit : 3.18372494891322 SE NULL warn 
+mm fit : 3.67115596357085 SE NULL warn 
+ml weighted fit : 2.97677477109481 SE 1.49049162394 warn 
+md weighted fit : 2.66715229452161 SE NULL warn 
+mm weighted fit : 1.51628274964985 SE NULL warn 
+ml NA in y ERROR: missing value where TRUE/FALSE needed 
+md NA in y ERROR: missing value where TRUE/FALSE needed 
+mm NA in y ERROR: missing value where TRUE/FALSE needed 
+ml NA in mu ERROR: missing value where TRUE/FALSE needed 
+ml 0 in weights : 5.3567530759469 SE 2.41982869264 warn 
+md 0 in weights : 0.446064243993721 SE NULL warn 
+mm 0 in weights : 0.97614191783293 SE NULL warn 
+ml negative weight : 5.26653660541617 SE 2.36614922476 warn 
+ml NA weight ERROR: missing value where TRUE/FALSE needed 
+md dfr 0 : 1.38719314673268e+114 SE NULL warn 
+mm dfr 0 WARNING: estimate truncated at zero 
+mm dfr 0 : 0 SE NULL warn estimate truncated at zero 
+md dfr -1 : 2.14319056585933e+126 SE NULL warn 
+mm dfr -1 WARNING: estimate truncated at zero 
+mm dfr -1 : 0 SE NULL warn estimate truncated at zero 
+md dfr 0.5 : 7.47780595926148e+89 SE NULL warn 
+mm dfr 0.5 : 0.0164076697035889 SE NULL warn 
+md dfr 38.5 : 3.31021285258364 SE NULL warn 
+mm dfr 38.5 : 3.79356925757338 SE NULL warn 
+md dfr 1000 WARNING: estimate truncated at zero 
+md dfr 1000 : 0 SE NULL warn estimate truncated at zero 
+mm dfr 1000 : Inf SE NULL warn 
+ml y of length 1 WARNING: iteration limit reached 
+ml y of length 1 : 180.632387700591 SE 940.863053184 warn iteration limit reached 
+md y of length 1 WARNING: estimate truncated at zero 
+md y of length 1 : 0 SE NULL warn estimate truncated at zero 
+mm y of length 1 : Inf SE NULL warn 
+ml lengths differ : 0.979667681166452 SE 0.311001382919 warn 
+ml y not integer WARNING: iteration limit reached 
+ml y not integer : 6.08544999749318 SE 3.82789952013 warn iteration limit reached 
+ml mu 0 ERROR: missing value where TRUE/FALSE needed 
+ml mu 0 WARNING: NaNs produced 
+ml mu negative WARNING: NaNs produced 
+ml mu negative : 1.37637446554904 SE NaN warn 
+---- anova of negbin fits
+Likelihood ratio tests of Negative Binomial Models
+
+Response: y
+  Model         theta Resid. df    2 x log-lik.   Test    df      LR stat.           Pr(Chi)
+1     1 1.87099794236        39  -154.840962726                                             
+2     x 3.66949003514        38  -142.617140055 1 vs 2     1 12.2238226709 0.000471831581788
+Likelihood ratio tests of Negative Binomial Models
+
+Response: y
+  Model         theta Resid. df    2 x log-lik.   Test    df       LR stat.           Pr(Chi)
+1     1 1.87099794236        39  -154.840962726                                              
+2     x 3.66949003514        38  -142.617140055 1 vs 2     1 12.22382267086 0.000471831581788
+3 x + g 4.77172675245        36  -139.379753633 2 vs 3     2  3.23738642231 0.198157479945558
+Likelihood ratio tests of Negative Binomial Models
+
+Response: y
+  Model         theta Resid. df    2 x log-lik.   Test    df       LR stat.           Pr(Chi)
+1     1 1.87099794236        39  -154.840962726                                              
+2     x 3.66949003514        38  -142.617140055 1 vs 2     1 12.22382267086 0.000471831581788
+3 x + g 4.77172675245        36  -139.379753633 2 vs 3     2  3.23738642231 0.198157479945558
+Likelihood ratio tests of Negative Binomial Models
+
+Response: y
+  Model         theta Resid. df    2 x log-lik.   Test    df LR stat. Pr(Chi)
+1     x 3.66949003514        38  -142.617140055                              
+2     x 3.66949003514        38  -142.617140055 1 vs 2     0        0       1
+anova 1 WARNING: tests made without re-estimating 'theta' 
+Analysis of Deviance Table
+
+Model: Negative Binomial(3.6695), link: log
+
+Response: y
+
+Terms added sequentially (first to last)
+
+
+     Df    Deviance Resid. Df  Resid. Dev   Pr(>Chi)    
+NULL                       39 54.13930260               
+x     1 14.39846108        38 39.74084153 0.00014792 ***
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+anova with a glm ERROR: not all objects are of class "negbin" 
+NULL
+Likelihood ratio tests of Negative Binomial Models
+
+Response: y
+  Model         theta Resid. df    2 x log-lik.   Test    df     LR stat.           Pr(Chi)
+1     1 1.87099794236        39  -154.840962726                                            
+2     x 3.53326785931        37  -139.173112713 1 vs 2     2 15.667850013 0.000396067856531
+Likelihood ratio tests of Negative Binomial Models
+
+Response: y
+  Model         theta Resid. df    2 x log-lik.   Test    df      LR stat.          Pr(Chi)
+1     1 1.87099794236        39  -154.840962726                                            
+2     x 3.23683622087        38  -144.556358963 1 vs 2     1 10.2846037629 0.00134144823727

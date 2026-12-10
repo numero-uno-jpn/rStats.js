@@ -2,33 +2,33 @@
 
 このディレクトリのデータベースから `node scripts/differences.mjs render` で生成しています。直接は編集しません。仕組みは [README.ja.md](README.ja.md)、文書は [docs/ja/differences-from-r.md](../docs/ja/differences-from-r.md)、[一覧の画面](../docs/differences/index.html)。
 
-項目 1405 件 (箇条書き 963、表の行 442)、報告 70 件。
+項目 1419 件 (箇条書き 977、表の行 442)、報告 75 件。
 
 ## 分類ごと
 
 | 分類 | 件数 | 意味 |
 |---|---|---|
-| `r-inaccurate` | 220 | R の数値が不正確 (rStats.js の方が真の値に近い) |
-| `r-fails` | 374 | R が止まる・NA などを返す (rStats.js は値を返す) |
-| `r-bug` | 107 | R の誤り (疑い・確定)。rStats.js は真似ない |
-| `design-choice` | 591 | rStats.js の設計上の選択 |
+| `r-inaccurate` | 221 | R の数値が不正確 (rStats.js の方が真の値に近い) |
+| `r-fails` | 377 | R が止まる・NA などを返す (rStats.js は値を返す) |
+| `r-bug` | 111 | R の誤り (疑い・確定)。rStats.js は真似ない |
+| `design-choice` | 595 | rStats.js の設計上の選択 |
 | `matched` | 48 | R に合わせたもの (R の癖も含む) |
-| `unsupported` | 33 | rStats.js にない R の機能 |
-| `note` | 32 | 背景の説明 |
+| `unsupported` | 34 | rStats.js にない R の機能 |
+| `note` | 33 | 背景の説明 |
 
 ## R の誤りの判定
 
 | 判定 | 件数 | 意味 |
 |---|---|---|
-| `n/a` | 1287 | 該当しない |
-| `suspected` | 60 | 疑い |
+| `n/a` | 1297 | 該当しない |
+| `suspected` | 64 | 疑い |
 | `confirmed` | 51 | 確定 |
 | `not-a-bug` | 6 | 誤りではない |
 | `undecided` | 1 | 調査中 |
 
 ## 確認
 
-確認済み 1405 件、未確認 0 件 (取り込み時の分類と判定は、確認するまでは節と語からの推定です)。
+確認済み 1419 件、未確認 0 件 (取り込み時の分類と判定は、確認するまでは節と語からの推定です)。
 
 ## 元の節ごと (表に組み直す前の文書の節)
 
@@ -53,7 +53,7 @@
 | 多項ロジスティック回帰 (1.14.0) | 7 |  |  |  | 7 |  |  |  |
 | 変数選択 (1.15.0) | 7 |  |  |  | 6 | 1 |  |  |
 | 媒介分析と調整分析 (1.16.0) | 11 |  | 2 |  | 9 |  |  |  |
-| Tobit 回帰・ベータ回帰・対数線形モデル (1.17.0) | 22 | 1 | 6 |  | 12 | 3 |  |  |
+| Tobit 回帰・ベータ回帰・対数線形モデル (1.17.0) | 36 | 2 | 9 | 4 | 16 | 3 | 1 | 1 |
 | 管理図と一対比較 (1.18.0) | 31 | 1 | 9 | 1 | 18 |  |  | 2 |
 | 時間依存 ROC (1.19.0) | 14 |  | 3 |  | 9 | 1 |  | 1 |
 | 時系列とメタ分析 (1.20.0) | 56 | 3 | 8 | 11 | 26 | 1 | 1 | 6 |
@@ -89,7 +89,7 @@
 | 効果量・検出力・標本サイズ (`effect-sizes-and-power`) | 42 | 8 | 17 | 5 | 12 |  |  |  |
 | 一致度・信頼性・因子分析 (`agreement-reliability-and-factor-analysis`) | 30 | 7 | 6 | 3 | 11 |  | 1 | 2 |
 | 線形モデルと分散分析 (`linear-models-and-anova`) | 68 | 6 | 23 | 1 | 34 |  | 2 | 2 |
-| 一般化線形モデル (`generalized-linear-models`) | 70 | 9 | 25 | 4 | 24 | 4 | 1 | 3 |
+| 一般化線形モデル (`generalized-linear-models`) | 84 | 10 | 28 | 8 | 28 | 4 | 2 | 4 |
 | モデル選択 (`model-selection`) | 9 |  |  |  | 7 | 1 | 1 |  |
 | 回帰 (`regression`) | 124 | 14 | 25 | 4 | 71 | 3 | 1 | 6 |
 | 混合モデル (`mixed-models`) | 76 | 6 | 18 | 5 | 43 |  | 3 | 1 |
@@ -112,10 +112,11 @@
 
 | パッケージ | 件数 | `r-inaccurate` | `r-fails` | `r-bug` | `design-choice` | `matched` | `unsupported` | `note` |
 |---|---|---|---|---|---|---|---|---|
-| `base-r` | 421 | 55 | 106 | 30 | 205 | 11 | 6 | 8 |
+| `base-r` | 423 | 55 | 106 | 30 | 206 | 11 | 6 | 9 |
 | `lme4` | 53 | 7 | 10 | 3 | 31 |  | 2 |  |
 | `metafor` | 33 | 9 | 7 | 1 | 12 | 3 | 1 |  |
 | `emmeans` | 27 | 7 | 7 |  | 11 |  | 2 |  |
+| `MASS` | 25 | 4 | 7 | 4 | 9 |  | 1 |  |
 | `survival` | 24 | 1 | 8 | 3 | 9 |  | 2 | 1 |
 | `DescTools` | 18 | 8 | 2 | 2 | 5 |  | 1 |  |
 | `qcc` | 18 |  | 6 | 1 | 10 |  |  | 1 |
@@ -124,18 +125,17 @@
 | `mvtnorm` | 15 | 5 | 5 |  | 5 |  |  |  |
 | `extraDistr` | 12 | 4 | 6 |  | 2 |  |  |  |
 | `haven` | 12 |  | 1 | 1 | 10 |  |  |  |
-| `MASS` | 12 | 3 | 4 |  | 5 |  |  |  |
 | `PMCMRplus` | 12 | 1 | 2 | 2 | 6 |  | 1 |  |
 | `pROC` | 12 | 2 | 1 | 4 | 4 |  | 1 |  |
 | `psych` | 12 | 3 | 1 | 2 | 5 |  |  | 1 |
 | `pwr` | 12 | 1 | 9 |  | 2 |  |  |  |
 | `sandwich` | 12 | 1 |  |  | 11 |  |  |  |
+| `geepack` | 11 | 1 | 2 | 1 | 6 |  | 1 |  |
 | `lmerTest` | 11 |  | 4 | 1 | 5 |  | 1 |  |
 | `stats4` | 11 | 2 | 5 |  | 4 |  |  |  |
 | `car` | 10 |  | 7 |  | 3 |  |  |  |
 | `coxme` | 10 | 1 | 2 | 1 | 5 |  |  | 1 |
 | `exact2x2` | 10 | 2 | 1 | 1 | 6 |  |  |  |
-| `geepack` | 10 | 1 | 2 | 1 | 6 |  |  |  |
 | `TOSTER` | 10 | 1 | 2 | 2 | 5 |  |  |  |
 | `afex` | 8 |  | 4 |  | 4 |  |  |  |
 | `e1071` | 8 | 2 | 2 | 2 | 2 |  |  |  |
@@ -175,6 +175,7 @@
 | `multcomp` | 2 | 1 |  |  | 1 |  |  |  |
 | `quantreg` | 2 |  |  |  |  |  |  | 2 |
 | `readxl` | 2 |  |  |  | 2 |  |  |  |
+| `survey` | 2 |  |  |  | 1 |  | 1 |  |
 | `survivalROC` | 2 |  | 1 |  | 1 |  |  |  |
 | `tidyr` | 2 |  |  |  | 2 |  |  |  |
 | `timeROC` | 2 |  |  |  | 2 |  |  |  |
@@ -186,7 +187,6 @@
 | `mediation` | 1 |  |  |  | 1 |  |  |  |
 | `nnet` | 1 |  |  |  | 1 |  |  |  |
 | `outliers` | 1 |  |  |  | 1 |  |  |  |
-| `survey` | 1 |  |  |  | 1 |  |  |  |
 | `tableone` | 1 |  |  |  | 1 |  |  |  |
 | `tseries` | 1 |  |  |  | 1 |  |  |  |
 
@@ -197,26 +197,26 @@
 | 性質 | 件数 | 意味 | `r-inaccurate` | `r-fails` | `r-bug` | `design-choice` | `matched` | `unsupported` | `note` |
 |---|---|---|---|---|---|---|---|---|---|
 | `tail` | 103 | 遠い裾と非常に小さい確率 | 51 | 26 | 6 | 20 |  |  |  |
-| `cancellation` | 79 | 引き算や近い値による桁落ち | 35 | 15 | 2 | 19 | 3 |  | 5 |
-| `overflow` | 305 | 倍精度の範囲を超える桁あふれ・アンダーフロー | 46 | 189 | 5 | 60 | 1 |  | 4 |
-| `scale` | 160 | 単位への不変性: 10 や 2 の冪倍したデータ、大きな共通の値 | 19 | 93 | 2 | 44 |  |  | 2 |
+| `cancellation` | 81 | 引き算や近い値による桁落ち | 36 | 15 | 3 | 19 | 3 |  | 5 |
+| `overflow` | 309 | 倍精度の範囲を超える桁あふれ・アンダーフロー | 46 | 190 | 5 | 62 | 1 |  | 5 |
+| `scale` | 163 | 単位への不変性: 10 や 2 の冪倍したデータ、大きな共通の値 | 19 | 95 | 2 | 45 |  |  | 2 |
 | `ties` | 64 | 同順位 | 2 | 12 | 8 | 32 | 5 | 3 | 2 |
-| `degenerate` | 212 | 退化した入力: 分散 0、定数、完全な当てはめ、特異行列、1 群・1 観測、空 | 15 | 55 | 15 | 104 | 9 | 2 | 12 |
-| `missing` | 112 | 欠測値 (データの NA・NaN) | 1 | 44 | 5 | 55 | 3 | 2 | 2 |
+| `degenerate` | 217 | 退化した入力: 分散 0、定数、完全な当てはめ、特異行列、1 群・1 観測、空 | 15 | 56 | 16 | 106 | 9 | 2 | 13 |
+| `missing` | 115 | 欠測値 (データの NA・NaN) | 1 | 46 | 5 | 56 | 3 | 2 | 2 |
 | `infinite-input` | 17 | データの無限大 |  | 2 |  | 14 | 1 |  |  |
-| `validation` | 192 | 入力の検査: 一方でエラー、他方で通るもの | 5 | 25 | 12 | 139 | 9 | 1 | 1 |
-| `convergence` | 214 | 反復と最適化: 止まる所、最大点、初期値 | 41 | 47 | 14 | 87 | 9 | 4 | 12 |
+| `validation` | 195 | 入力の検査: 一方でエラー、他方で通るもの | 5 | 25 | 12 | 142 | 9 | 1 | 1 |
+| `convergence` | 223 | 反復と最適化: 止まる所、最大点、初期値 | 42 | 50 | 16 | 89 | 9 | 4 | 13 |
 | `random` | 115 | 乱数: R の乱数列、乱数を使う算法、シミュレーション、ブートストラップ、並べ替え | 10 | 19 | 12 | 66 | 3 | 5 |  |
 | `exact` | 46 | 一方が近似する所での厳密な計算 (厳密な分布、有理数、double-double) | 20 | 8 | 3 | 12 | 3 |  |  |
-| `large` | 64 | 大きな規模: 速さ、メモリ、大きさの上限 | 8 | 11 | 8 | 36 | 1 |  |  |
-| `interface` | 85 | 入出力: 名前、引数、オプション、結果の形 | 1 | 15 | 4 | 59 | 4 | 2 |  |
-| `output` | 183 | メッセージ、警告、表示、ラベル | 6 | 33 | 12 | 114 | 8 | 2 | 8 |
+| `large` | 65 | 大きな規模: 速さ、メモリ、大きさの上限 | 8 | 11 | 9 | 36 | 1 |  |  |
+| `interface` | 87 | 入出力: 名前、引数、オプション、結果の形 | 1 | 15 | 5 | 60 | 4 | 2 |  |
+| `output` | 189 | メッセージ、警告、表示、ラベル | 6 | 35 | 14 | 116 | 8 | 2 | 8 |
 | `intervals` | 133 | 信頼区間と予測区間 | 15 | 33 | 17 | 54 | 7 | 5 | 2 |
 | `p-values` | 94 | p 値と検定統計量 | 18 | 14 | 11 | 45 | 6 |  |  |
-| `r-version` | 60 | R やパッケージの版による | 24 | 10 | 10 | 11 | 4 |  | 1 |
+| `r-version` | 63 | R やパッケージの版による | 24 | 11 | 12 | 11 | 4 |  | 1 |
 | `platform` | 9 | 環境による (FMA、libm、x86_64 と arm64、BLAS) |  |  | 1 | 6 | 1 |  | 1 |
 | `lookup-table` | 1 | 定数や臨界値の表 |  |  |  | 1 |  |  |  |
-| `weights` | 130 | 重み (ケース・度数・抽出) | 9 | 36 | 7 | 67 | 4 | 4 | 3 |
+| `weights` | 137 | 重み (ケース・度数・抽出) | 9 | 37 | 8 | 70 | 4 | 5 | 4 |
 | `dates-calendar` | 4 | 日付と暦 |  | 1 | 1 | 2 |  |  |  |
 
 ## 版ごと
@@ -255,6 +255,7 @@
 | 1.38.0 | 14 | 4 | 4 | 4 | 1 | 1 |  |  |
 | 1.38.1 | 1 | 1 |  |  |  |  |  |  |
 | 1.41.1 | 1 |  |  |  |  |  |  | 1 |
+| 1.42.0 | 14 | 1 | 3 | 4 | 4 |  | 1 | 1 |
 
 ## R やパッケージの作者への報告
 
@@ -330,6 +331,11 @@
 | [R068](https://bugs.r-project.org/show_bug.cgi?id=19401) | R (stats) | kmeans(algorithm = "MacQueen") corrupts R's memory when squared distances overflow | 送付済み | 2026-12-06 |  | D1199 |
 | [R069](https://bugs.r-project.org/show_bug.cgi?id=19402) | R (splines) | splines: predict() of a periodicSpline with deriv = -1 crashes R | 送付済み | 2026-12-06 |  | D1224 |
 | R070 | e1071 | bclust() on data near 1e300 corrupts R's memory (a later gc() segfaults) | 文案あり |  |  | D1400 |
+| R071 | MASS | theta.ml() keeps Newton steps that leave the maximum of the likelihood and returns far from it without a warning | 文案あり |  |  | D1406 |
+| R072 | MASS | theta.ml(), theta.md() and theta.mm() ignore the prior weights of a weighted glm fit | 文案あり |  |  | D1407 |
+| R073 | MASS | theta.md() returns 0 when the deviance stays below dfr (no root), the opposite end | 文案あり |  |  | D1408 |
+| R074 | MASS | theta.ml(limit = 1) fails with "object 'i' not found" | 文案あり |  |  | D1406 |
+| R075 | MASS | The negative binomial deviance takes y log(max(1, y)/mu): not a deviance for 0 < y < 1 | 候補 |  |  | D1409 |
 
 ## R の誤りが疑われる・確かめられた項目
 
@@ -395,6 +401,10 @@
 | D1400 | 確定 | classInt, e1071 | R070 | 1e300 や 1e-300 付近での classInt の bclust (classIntervals、1.38.0): 1e300 付近では hclust が無限大の距離で 2 回止まり、 R … |
 | D1233 | 疑い |  |  | 観測が 1 つのときの相互相関 (ccf、acf; 1.35.1): rStats.js では NaN (0/0) です。R は相互の項を正規化せずに残します (ccf(3, 5, lag.max = 0) は … |
 | D1211 | 疑い | ca |  | nd が [0, 1) の ca と 1 次元の caCoord (ca、caCoord; 1.35.1): R の ca は 1 次元を保ち (その 1:nd は c(1, 0) または … |
+| D1406 | 疑い | MASS | R071, R074 | 尤度の最大点から離れる theta.ml の Newton 法 (thetaMl・glmNb、1.42.0): MASS の theta.ml は n / Σ w (y/mu − 1)^2 から 始め、尤度を確かめずに … |
+| D1407 | 疑い | MASS | R072 | 重みつきの glm の fit を渡すと重み 1 で推定する theta.ml・theta.md・theta.mm (thetaMl・thetaMd・thetaMm、1.42.0): fit を渡すと、MASS … |
+| D1408 | 疑い | MASS | R073 | 逸脱度が dfr に届かないとき 0 を返す theta.md (thetaMd、1.42.0): 過分散がない (Poisson 極限での逸脱度が dfr より小さい) と 方程式「逸脱度 = … |
+| D1409 | 疑い | MASS | R075 | 0 と 1 の間の応答の負の二項の逸脱度 (negativeBinomial・glmNb、1.42.0): MASS の逸脱度は飽和モデルの項に y log(max(1, y)/mu) を使い、0 < y < 1 では … |
 | D1190 | 疑い | qcc |  | 整数でない下限を持つ計数値管理図の OC 曲線 (ocCurves, 1.35.1): qcc の beta は、小数の限界での P(X ≤ UCL) − P(X ≤ LCL − 1) なので、floor(LCL) … |
 | D0799 | 確定 |  | R001 | predictHoltWinters の乗法の区間: 季節の係数を巡回的にとります (R は固定の位置から読みます。R Bugzilla 19369)。 |
 | D0800 | 確定 |  | R002 | stl の頑健化の重み: \|R\| の正しい中央値の 6 倍 (R は偶数の長さの一部で違う順序統計量をとります。R Bugzilla 19370)。 |
@@ -508,6 +518,11 @@
 - R068 sent 2026-12-06: check for an answer (R (stats): kmeans(algorithm = "MacQueen") corrupts R's memory when squared distances overflow)
 - R069 sent 2026-12-06: check for an answer (R (splines): splines: predict() of a periodicSpline with deriv = -1 crashes R)
 - R070 draft: decide whether to send (e1071: bclust() on data near 1e300 corrupts R's memory (a later gc() segfaults))
+- R071 draft: decide whether to send (MASS: theta.ml() keeps Newton steps that leave the maximum of the likelihood and returns far from it without a warning)
+- R072 draft: decide whether to send (MASS: theta.ml(), theta.md() and theta.mm() ignore the prior weights of a weighted glm fit)
+- R073 draft: decide whether to send (MASS: theta.md() returns 0 when the deviance stays below dfr (no root), the opposite end)
+- R074 draft: decide whether to send (MASS: theta.ml(limit = 1) fails with "object 'i' not found")
+- R075 candidate: decide whether to send (MASS: The negative binomial deviance takes y log(max(1, y)/mu): not a deviance for 0 < y < 1)
 - D1121 r-bug (suspected) without a report: - **pbirthday with a non-integer number of classes and more people than classes*
 - D0078 r-bug (confirmed) without a report: | `wilcox.test(x, conf.int = TRUE)` (one sample or paired), exact with ties or z
 - D1025 r-bug (confirmed) without a report: | `rma(yi, vi, mods = x, intercept = FALSE)` | QE is not the sum of the model's 

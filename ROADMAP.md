@@ -29,6 +29,11 @@ against R and are not a priority.
 
 ## Status
 
+1.42.0: negative binomial regression (MASS's `glm.nb`, `negative.binomial`, `theta.ml`, `theta.md`,
+`theta.mm`, `anova.negbin`): theta to the root of its score, every local maximum of its likelihood found, the Poisson
+limit where the data show no overdispersion; the functions on a glm fit take the fits. Compared with R on references
+and covering arrays; reports to MASS drafted (R071 to R074).
+
 1.41.1: a survey of the functions that gave a NaN or a wrong number without an error near the ends of the range of
 doubles (two real errors fixed: `coxme`'s times, `tobit`'s Log(scale) z), the edges of `format`'s numbers, `localeEn` and
 `resolveText` for renderers of one's own, and the analysis guide's chapter 12 rewritten for readers who come from R.
@@ -75,7 +80,7 @@ list of functions is in the [README](README.md#what-is-included), the R function
 | Linear models and analysis of variance | `lm`, `glm` (every family and link) with their summaries, residuals, influence measures, predictions, profile `confint` and `anova`; `aov` with `Error()` strata, car's `Anova` (types II and III), afex's `aov_ez`, `mauchly.test`; sandwich's `vcovHC`, `vcovCL` and lmtest's `coeftest`; `step`, `stepAIC`, `drop1`, `add1` (1.15.0); survey's `svyglm`; the influence diagnostics (`influence.measures`, `dfbeta`, `dfbetas`, `dffits`, `covratio`, `lm.influence`; 1.29.0); `model.tables`, `se.contrast` (also with `Error()` strata), `proj`, `replications`, `alias`, `dummy.coef` (1.33.0) |
 | Estimated marginal means | emmeans' `emmeans`, `ref_grid`, `contrast` (twelve methods, interaction and simple contrasts), `pairs`, `emtrends`, `joint_tests`, `regrid` and the summaries with all the adjustments (tukey, scheffe, sidak, bonferroni, dunnettx, mvt, p.adjust's) for lm, aov, glm, manova, lmer and glmer; the response scale (probabilities, rates, odds ratios); pbkrtest's Kenward-Roger df and adjusted covariance (`kenwardRoger`) (1.23.0, `/emmeans`); equivalence, non-inferiority and non-superiority tests (`delta`), nested factors (`nesting`) and `exclude`/`include` (1.24.0); clm, clmm and polr fits with the ordinal modes (1.25.0); coxph and coxme fits (1.26.0); bias-adjusted back-transformations, two-sided specs, `mult.levs`, counterfactuals, the "(confounded)" rows of joint tests and the comparison arrows (1.35.0) |
 | Mixed models | lme4's `lmer` and `glmer` (Laplace and adaptive Gauss-Hermite) with their summaries, predictions, profile and Wald `confint` and `simulate` (from 1.35.0 also the profiles of `nAGQ > 1` fits, the parametric bootstrap, `bootMer`, and `newdata` and `newparams` in `simulate`); lmerTest's Satterthwaite tests and Type I/II/III `anova`; ordinal's `clmm` (1.25.0); coxme's `coxme` (1.26.0) (`/mixed`) |
-| Regression | MASS's `polr`, `rlm`, `stepAIC`, `nls` with self-starting models, quantreg's `rq`, geepack's `geeglm`, glmnet, nnet's `multinom` (1.14.0), AER's `tobit`, `betareg`, `loglin` and `loglm` (1.17.0), BradleyTerry2's `BTm` and qvcalc (1.18.0), ordinal's `clm` with nominal and scale effects, `nominal_test` and `scale_test` (1.25.0); `stats4::mle` with its profile and intervals, the self-starting models of `nls` with `getInitial` (1.31.0); Tukey's `line` (1.33.0) (`/regression`) |
+| Regression | MASS's `polr`, `rlm`, `stepAIC`, `nls` with self-starting models, quantreg's `rq`, geepack's `geeglm`, glmnet, nnet's `multinom` (1.14.0), AER's `tobit`, `betareg`, `loglin` and `loglm` (1.17.0), BradleyTerry2's `BTm` and qvcalc (1.18.0), MASS's `glm.nb`, `negative.binomial`, `theta.ml`, `theta.md`, `theta.mm` and `anova.negbin` (1.42.0), ordinal's `clm` with nominal and scale effects, `nominal_test` and `scale_test` (1.25.0); `stats4::mle` with its profile and intervals, the self-starting models of `nls` with `getInitial` (1.31.0); Tukey's `line` (1.33.0) (`/regression`) |
 | Survival analysis | `survdiff`, `survfit` (also weighted, robust and counting-process data), `coxph` (strata, cluster, robust variance; the score and dfbeta residuals in 1.35.0), `coxZph`, `survreg`, `clogit` (1.12.0), cmprsk's `cuminc` and `crr` (with `cengroup` from 1.35.0), survRM2's `rmst2`; time-dependent ROC (timeROC, survivalROC; 1.19.0; survivalROC's nearest-neighbour estimator in 1.35.0); `survfit`'s `scale` (1.35.0); frailty terms (gamma and gaussian), `tt()` terms, strata interactions, `survSplit`, `tmerge` (1.26.0) |
 | Diagnostic accuracy and agreement | pROC (`roc`, `auc`, `ci.auc`, `roc.test`, `coords`; partial-AUC intervals and tests, the specificity and sensitivity tests, `var`, `cov`, `power.roc.test`, 1.28.0; Venkatraman's tests, smoothed and multiclass curves and `ci.coords`, 1.35.0), epiR's `epi.tests` (Youden's index and the number needed to diagnose in 1.35.0), Bland-Altman (regression-based and repeated-measures limits in 1.35.0), mcr's method comparison regression (all its methods from 1.35.0); irr's kappas, ICC and Kendall's W (1.28.0), psych's ICC (with missing ratings from 1.35.0), alpha, omega, `polychor`, `polyserial`, `factanal` |
 | Meta-analysis | metafor's `escalc`, `rma` (fourteen estimators, with PMM, GENQ and GENQM and user weights from 1.35.0, meta-regression), `confintRma`, `predictRma`, `regtest`; meta's `metagen` to `trimfill`; netmeta (1.20.0); metafor's `rma.mh`, `rma.peto`, `rma.glmm`, `rma.mv` (with profile, confint, predict, robust, vcalc), `ranktest`, `emmprep` (1.27.0); rma.mv's known correlation matrices and its CAR, spatial and GEN structures, robust's CR2, vcalc's `time2` and `rvars`, rma.glmm's RR, RD, PLN and PR (1.35.0) |
@@ -149,10 +154,12 @@ is left out (see Out of scope). Then (1.39.0) **readable output of results** in 
 `toBlocks` for any result, tests and fitted models laid out much as R prints them and everything else field by field,
 in English and Japanese (`localeJa`) or a locale of one's own. Done in 1.39.0. Then (1.40.0, the user, 2026-12-09) six more languages for it in `/locales`: Chinese
 (Simplified), Korean, Spanish, German, French and Portuguese (Brazil), machine-translated and checked against jamovi's
-translations. Done in 1.40.0; then 1.40.1, 1.40.2, 1.41.0 and 1.41.1 (see Status). After them, the candidates of the plan of 2026-12-04:
-count regression (MASS's `glm.nb`, `negative.binomial`, lme4's `glmer.nb`), correlated errors and repeated measures
-(nlme's `gls` and `lme`), the bootstrap (boot's `boot` and `boot.ci`) and generalised additive models (mgcv's `gam`),
-their order among themselves not decided.
+translations. Done in 1.40.0; then 1.40.1, 1.40.2, 1.41.0 and 1.41.1 (see Status). Then (1.42.0, the user, 2026-12-10) count
+regression: MASS's `glm.nb` and its family, without lme4's `glmer.nb`. Done in 1.42.0. The candidates of the plan of
+2026-12-04 left: correlated errors and repeated measures (nlme's `gls` and `lme`), the bootstrap (boot's `boot` and
+`boot.ci`) and generalised additive models (mgcv's `gam`), their order among themselves not decided. Smaller
+candidates found in 1.42.0: car's `Anova` for glm fits (rStats.js's `Anova` takes lm fits only), survey's `svyglm`
+with the negative binomial family (D1418), glm's halving that can report convergence short of the minimum (D1419).
 
 ## Left out by decision
 
@@ -161,6 +168,8 @@ out and why. The main ones:
 
 1.35.0 added most of what the earlier versions left out here (the estimated marginal means are complete); what remains:
 
+- **Negative binomial** (1.42.0): MASS's `rnegbin` and the `simulate` of a fit (rStats.js's `rnbinom` draws R's
+  stream), lme4's `glmer.nb`; the `epsilon` of glm.nb's control (theta and the coefficients go to the maximum).
 - **Mixed models**: the profile of the dispersion (the `.sigma` row of Gamma, inverse Gaussian and gaussian glmer
   fits: lme4's Laplace criterion holds the dispersion at 1, so a criterion for its profile has to be decided first);
   the comparison of inverse Gaussian simulation with R (statmod, which lme4 uses, is not in the reference image);

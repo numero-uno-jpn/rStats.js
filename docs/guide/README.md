@@ -4,7 +4,7 @@ English | [日本語](../ja/guide/README.md)
 
 Common analyses written in R and in rStats.js side by side, on R's example data sets. Every number shown is R's
 (R 4.6.2 and the packages of the oracle image), and the tests check that rStats.js gives the same
-(`test/guide01.test.ts` to `test/guide11.test.ts`). Readers new to R's way of writing an analysis may start with the
+(`test/guide01.test.ts` to `test/guide13.test.ts`). Readers new to R's way of writing an analysis may start with the
 [guide for JavaScript developers](../guide-for-js-developers.md).
 
 1. [Comparing groups](01-comparing-groups.md): the t-test, the analysis of variance and the adjustment for a
@@ -36,6 +36,9 @@ Common analyses written in R and in rStats.js side by side, on R's example data 
     differ from R's print (read it first if you come from R): which function to use, R's calls side by side, why the
     text is not R's, the options, English, Japanese and other languages, Markdown, and the blocks for a renderer of
     one's own (its outputs are checked by `test/guide12.test.ts`).
+13. [Counts: overdispersion and negative binomial regression](13-counts-negative-binomial.md): the Poisson model's
+    overdispersion, quasi-Poisson, MASS's `glm.nb` with theta, rate ratios and their intervals, likelihood-ratio tests
+    of terms, rates by emmeans, the estimators of theta.
 
 **The scale of the data.** Keep the data in units whose values are not extreme. When values reach about 1e±300, a
 sum of squares or a higher power leaves the range of the doubles, and about 50 functions (`princomp`, `glmnet`,

@@ -1,0 +1,660 @@
+{
+  "$comment": "The covering arrays of experiments/fuzz1351-regression-glmnb.R (1.42.0: MASS's glm.nb, theta.ml, theta.md, theta.mm, negative.binomial under glm and anova of negbin fits). Data: counts y ~ NB(mu, theta) on 40 rows (smallN 3 to 5; largeN 5000), theta 2 (dispersion low 0.3, high 20), the mean on the row's link (log: exp(1 + 0.5 x + g), sqrt: (2 + 0.5 x + g)^2, identity: 6 + 1.5 x + 2 g, not below 0.5) with x normal and a group effect of g (a, b, c); the axes on y (na one missing; constant; outlier one count far out) and on x (ties x rounded to integers, scaleHuge, scaleTiny, pow2, offset x + 1e8); singular adds x2 = 2 x. glm.nb: the formula y ~ x + g (form matrix: the columns x and x3 with glmNb(x, y); intercept false is y ~ x + x3 - 1), R's control glm.control(epsilon = 1e-12, maxit = 500) (maxit given: that maxit) so that R is near the maximum rStats.js goes to and still finds an aliased column (experiments/glmnb142-probe5.txt: not at 1e-13); link names are R's link = \"sqrt\", link.power R's link = power(lambda); offset is offset(lo) in R's formula (glm.nb takes no offset argument: probe 5), 'string' the column lo and 'given' the vector in rStats.js; weights 'string' the column w, 'given' the vector; start the coefficients of the mean's model, then zeros; contrasts contr.sum for g; levels g's levels as c, a, b; response nonInteger adds 0.5 to some counts. maxit [1,10) (a fit stopped by the limit, which is not R's stopped fit), the links inverse and 1/mu^2, the links R refuses on counts (logit, probit, cloglog, cauchit) and Poisson data (dispersion none) are compared alone, outside the arrays. theta.ml, theta.md, theta.mm: y and the means mu = exp(1 + 0.5 x) (form fit: the Poisson glm of y ~ x, R's theta.ml(fit)), dfr n - 2, with R's limit = 100 and eps = 1e-12 (rStats.js has no such options: it goes to the root); the axes scale y and mu together (pow2 by 2^10, scaleHuge by 1e300, scaleTiny by 1e-300, offset + 1e8). negative.binomial: glm(y ~ x + g, family = negative.binomial(theta, link)) with theta 2 (small 0.5, large 1000, tiny 0.001), R's control glm.control(epsilon = 1e-12, maxit = 200) and the same in rStats.js; weights zero, extreme and frac are the weight axes. anova.negbin: anova of the glm.nb fits of y ~ x and y ~ x + g (three: y ~ 1 first; unordered: the largest model first; same: y ~ x and y ~ x3, equal residual df). R's value of each case is computed in a forked child not waited for beyond 30 s.",
+  "seeds": [
+    1351001,
+    1351002,
+    1351003,
+    1351004,
+    1351005
+  ],
+  "functions": {
+    "glm.nb": {
+      "export": "glmNb",
+      "factors": [
+        "link.power",
+        "start",
+        "weights",
+        "offset",
+        "contrasts",
+        "levels",
+        "initTheta",
+        "maxit",
+        "intercept",
+        "@na",
+        "@ties",
+        "@constant",
+        "@smallN",
+        "@scaleHuge",
+        "@scaleTiny",
+        "@pow2",
+        "@offset",
+        "@outlier",
+        "@weights0",
+        "@weightsExtreme",
+        "@weightsFrac",
+        "@singular",
+        "link",
+        "form",
+        "dispersion",
+        "response"
+      ],
+      "custom": [
+        "link.power",
+        "start",
+        "weights",
+        "offset",
+        "contrasts",
+        "levels",
+        "maxit",
+        "intercept"
+      ],
+      "r": {
+        "initTheta": "init.theta"
+      },
+      "levels": {
+        "maxit": [
+          "default",
+          ">=10",
+          "<0",
+          "0",
+          "(0,1)"
+        ]
+      },
+      "extra": {
+        "link": [
+          "default",
+          "log",
+          "sqrt",
+          "identity"
+        ],
+        "form": [
+          "default",
+          "matrix"
+        ],
+        "dispersion": [
+          "default",
+          "low",
+          "high"
+        ],
+        "response": [
+          "default",
+          "nonInteger"
+        ]
+      },
+      "forbidden": [
+        {
+          "levels": {
+            "link": "log",
+            "link.power": "<0"
+          },
+          "reason": "the link is a name or a power, not both"
+        },
+        {
+          "levels": {
+            "link": "log",
+            "link.power": "0"
+          },
+          "reason": "the link is a name or a power, not both"
+        },
+        {
+          "levels": {
+            "link": "log",
+            "link.power": "(0,1)"
+          },
+          "reason": "the link is a name or a power, not both"
+        },
+        {
+          "levels": {
+            "link": "log",
+            "link.power": ">=1"
+          },
+          "reason": "the link is a name or a power, not both"
+        },
+        {
+          "levels": {
+            "link": "sqrt",
+            "link.power": "<0"
+          },
+          "reason": "the link is a name or a power, not both"
+        },
+        {
+          "levels": {
+            "link": "sqrt",
+            "link.power": "0"
+          },
+          "reason": "the link is a name or a power, not both"
+        },
+        {
+          "levels": {
+            "link": "sqrt",
+            "link.power": "(0,1)"
+          },
+          "reason": "the link is a name or a power, not both"
+        },
+        {
+          "levels": {
+            "link": "sqrt",
+            "link.power": ">=1"
+          },
+          "reason": "the link is a name or a power, not both"
+        },
+        {
+          "levels": {
+            "link": "identity",
+            "link.power": "<0"
+          },
+          "reason": "the link is a name or a power, not both"
+        },
+        {
+          "levels": {
+            "link": "identity",
+            "link.power": "0"
+          },
+          "reason": "the link is a name or a power, not both"
+        },
+        {
+          "levels": {
+            "link": "identity",
+            "link.power": "(0,1)"
+          },
+          "reason": "the link is a name or a power, not both"
+        },
+        {
+          "levels": {
+            "link": "identity",
+            "link.power": ">=1"
+          },
+          "reason": "the link is a name or a power, not both"
+        },
+        {
+          "levels": {
+            "form": "matrix",
+            "contrasts": "given"
+          },
+          "reason": "the matrix form has no data frame: no factor and no column names"
+        },
+        {
+          "levels": {
+            "form": "matrix",
+            "levels": "given"
+          },
+          "reason": "the matrix form has no data frame: no factor and no column names"
+        },
+        {
+          "levels": {
+            "form": "matrix",
+            "weights": "string"
+          },
+          "reason": "the matrix form has no data frame: no factor and no column names"
+        },
+        {
+          "levels": {
+            "form": "matrix",
+            "offset": "string"
+          },
+          "reason": "the matrix form has no data frame: no factor and no column names"
+        },
+        {
+          "levels": {
+            "form": "default",
+            "intercept": "true"
+          },
+          "reason": "intercept is an option of the matrix form (a formula writes - 1)"
+        },
+        {
+          "levels": {
+            "form": "default",
+            "intercept": "false"
+          },
+          "reason": "intercept is an option of the matrix form (a formula writes - 1)"
+        },
+        {
+          "levels": {
+            "intercept": "false",
+            "link": "sqrt"
+          },
+          "reason": "a mean through the origin on these links is negative on half the rows: no valid fit"
+        },
+        {
+          "levels": {
+            "intercept": "false",
+            "link": "identity"
+          },
+          "reason": "a mean through the origin on these links is negative on half the rows: no valid fit"
+        },
+        {
+          "levels": {
+            "intercept": "false",
+            "link.power": "(0,1)"
+          },
+          "reason": "a mean through the origin on these links is negative on half the rows: no valid fit"
+        },
+        {
+          "levels": {
+            "intercept": "false",
+            "link.power": ">=1"
+          },
+          "reason": "a mean through the origin on these links is negative on half the rows: no valid fit"
+        },
+        {
+          "levels": {
+            "intercept": "true",
+            "contrasts": "given"
+          },
+          "reason": "intercept needs the matrix form, which has no data frame: no factor and no column names"
+        },
+        {
+          "levels": {
+            "intercept": "true",
+            "levels": "given"
+          },
+          "reason": "intercept needs the matrix form, which has no data frame: no factor and no column names"
+        },
+        {
+          "levels": {
+            "intercept": "true",
+            "weights": "string"
+          },
+          "reason": "intercept needs the matrix form, which has no data frame: no factor and no column names"
+        },
+        {
+          "levels": {
+            "intercept": "true",
+            "offset": "string"
+          },
+          "reason": "intercept needs the matrix form, which has no data frame: no factor and no column names"
+        },
+        {
+          "levels": {
+            "intercept": "false",
+            "contrasts": "given"
+          },
+          "reason": "intercept needs the matrix form, which has no data frame: no factor and no column names"
+        },
+        {
+          "levels": {
+            "intercept": "false",
+            "levels": "given"
+          },
+          "reason": "intercept needs the matrix form, which has no data frame: no factor and no column names"
+        },
+        {
+          "levels": {
+            "intercept": "false",
+            "weights": "string"
+          },
+          "reason": "intercept needs the matrix form, which has no data frame: no factor and no column names"
+        },
+        {
+          "levels": {
+            "intercept": "false",
+            "offset": "string"
+          },
+          "reason": "intercept needs the matrix form, which has no data frame: no factor and no column names"
+        }
+      ]
+    },
+    "theta.ml": {
+      "export": "thetaMl",
+      "factors": [
+        "weights",
+        "@na",
+        "@constant",
+        "@smallN",
+        "@scaleHuge",
+        "@scaleTiny",
+        "@pow2",
+        "@offset",
+        "@outlier",
+        "@weights0",
+        "@weightsExtreme",
+        "@weightsFrac",
+        "form",
+        "dispersion"
+      ],
+      "custom": [
+        "weights"
+      ],
+      "extra": {
+        "form": [
+          "default",
+          "fit"
+        ],
+        "dispersion": [
+          "default",
+          "low",
+          "high"
+        ]
+      },
+      "forbidden": [
+        {
+          "levels": {
+            "form": "fit",
+            "@scaleHuge": "yes"
+          },
+          "reason": "the axis is put on y and mu, which a fit computes itself"
+        },
+        {
+          "levels": {
+            "form": "fit",
+            "@scaleTiny": "yes"
+          },
+          "reason": "the axis is put on y and mu, which a fit computes itself"
+        },
+        {
+          "levels": {
+            "form": "fit",
+            "@pow2": "yes"
+          },
+          "reason": "the axis is put on y and mu, which a fit computes itself"
+        },
+        {
+          "levels": {
+            "form": "fit",
+            "@offset": "yes"
+          },
+          "reason": "the axis is put on y and mu, which a fit computes itself"
+        }
+      ]
+    },
+    "theta.md": {
+      "export": "thetaMd",
+      "factors": [
+        "weights",
+        "@na",
+        "@constant",
+        "@smallN",
+        "@scaleHuge",
+        "@scaleTiny",
+        "@pow2",
+        "@offset",
+        "@outlier",
+        "@weights0",
+        "@weightsExtreme",
+        "@weightsFrac",
+        "form",
+        "dispersion"
+      ],
+      "custom": [
+        "weights"
+      ],
+      "extra": {
+        "form": [
+          "default",
+          "fit"
+        ],
+        "dispersion": [
+          "default",
+          "low",
+          "high"
+        ]
+      },
+      "forbidden": [
+        {
+          "levels": {
+            "form": "fit",
+            "@scaleHuge": "yes"
+          },
+          "reason": "the axis is put on y and mu, which a fit computes itself"
+        },
+        {
+          "levels": {
+            "form": "fit",
+            "@scaleTiny": "yes"
+          },
+          "reason": "the axis is put on y and mu, which a fit computes itself"
+        },
+        {
+          "levels": {
+            "form": "fit",
+            "@pow2": "yes"
+          },
+          "reason": "the axis is put on y and mu, which a fit computes itself"
+        },
+        {
+          "levels": {
+            "form": "fit",
+            "@offset": "yes"
+          },
+          "reason": "the axis is put on y and mu, which a fit computes itself"
+        }
+      ]
+    },
+    "theta.mm": {
+      "export": "thetaMm",
+      "factors": [
+        "weights",
+        "@na",
+        "@constant",
+        "@smallN",
+        "@scaleHuge",
+        "@scaleTiny",
+        "@pow2",
+        "@offset",
+        "@outlier",
+        "@weights0",
+        "@weightsExtreme",
+        "@weightsFrac",
+        "form",
+        "dispersion"
+      ],
+      "custom": [
+        "weights"
+      ],
+      "extra": {
+        "form": [
+          "default",
+          "fit"
+        ],
+        "dispersion": [
+          "default",
+          "low",
+          "high"
+        ]
+      },
+      "forbidden": [
+        {
+          "levels": {
+            "form": "fit",
+            "@scaleHuge": "yes"
+          },
+          "reason": "the axis is put on y and mu, which a fit computes itself"
+        },
+        {
+          "levels": {
+            "form": "fit",
+            "@scaleTiny": "yes"
+          },
+          "reason": "the axis is put on y and mu, which a fit computes itself"
+        },
+        {
+          "levels": {
+            "form": "fit",
+            "@pow2": "yes"
+          },
+          "reason": "the axis is put on y and mu, which a fit computes itself"
+        },
+        {
+          "levels": {
+            "form": "fit",
+            "@offset": "yes"
+          },
+          "reason": "the axis is put on y and mu, which a fit computes itself"
+        }
+      ]
+    },
+    "negative.binomial": {
+      "export": "negativeBinomial",
+      "factors": [
+        "power",
+        "@na",
+        "@ties",
+        "@constant",
+        "@smallN",
+        "@scaleHuge",
+        "@scaleTiny",
+        "@pow2",
+        "@offset",
+        "@outlier",
+        "theta",
+        "link",
+        "weights",
+        "offset",
+        "dispersion"
+      ],
+      "custom": [
+        "power"
+      ],
+      "extra": {
+        "theta": [
+          "default",
+          "small",
+          "large",
+          "tiny"
+        ],
+        "link": [
+          "default",
+          "log",
+          "sqrt",
+          "identity"
+        ],
+        "weights": [
+          "default",
+          "given",
+          "zero",
+          "extreme",
+          "frac"
+        ],
+        "offset": [
+          "default",
+          "given"
+        ],
+        "dispersion": [
+          "default",
+          "low",
+          "high"
+        ]
+      },
+      "forbidden": [
+        {
+          "levels": {
+            "link": "log",
+            "power": "<0"
+          },
+          "reason": "the link is a name or a power, not both"
+        },
+        {
+          "levels": {
+            "link": "log",
+            "power": "0"
+          },
+          "reason": "the link is a name or a power, not both"
+        },
+        {
+          "levels": {
+            "link": "log",
+            "power": "(0,1)"
+          },
+          "reason": "the link is a name or a power, not both"
+        },
+        {
+          "levels": {
+            "link": "log",
+            "power": ">=1"
+          },
+          "reason": "the link is a name or a power, not both"
+        },
+        {
+          "levels": {
+            "link": "sqrt",
+            "power": "<0"
+          },
+          "reason": "the link is a name or a power, not both"
+        },
+        {
+          "levels": {
+            "link": "sqrt",
+            "power": "0"
+          },
+          "reason": "the link is a name or a power, not both"
+        },
+        {
+          "levels": {
+            "link": "sqrt",
+            "power": "(0,1)"
+          },
+          "reason": "the link is a name or a power, not both"
+        },
+        {
+          "levels": {
+            "link": "sqrt",
+            "power": ">=1"
+          },
+          "reason": "the link is a name or a power, not both"
+        },
+        {
+          "levels": {
+            "link": "identity",
+            "power": "<0"
+          },
+          "reason": "the link is a name or a power, not both"
+        },
+        {
+          "levels": {
+            "link": "identity",
+            "power": "0"
+          },
+          "reason": "the link is a name or a power, not both"
+        },
+        {
+          "levels": {
+            "link": "identity",
+            "power": "(0,1)"
+          },
+          "reason": "the link is a name or a power, not both"
+        },
+        {
+          "levels": {
+            "link": "identity",
+            "power": ">=1"
+          },
+          "reason": "the link is a name or a power, not both"
+        }
+      ]
+    },
+    "anova.negbin": {
+      "export": "glmNbAnova",
+      "factors": [
+        "@na",
+        "@ties",
+        "@constant",
+        "@smallN",
+        "@scaleHuge",
+        "@scaleTiny",
+        "@pow2",
+        "@offset",
+        "@outlier",
+        "models",
+        "weights",
+        "dispersion"
+      ],
+      "extra": {
+        "models": [
+          "default",
+          "three",
+          "unordered",
+          "same"
+        ],
+        "weights": [
+          "default",
+          "given"
+        ],
+        "dispersion": [
+          "default",
+          "low",
+          "high"
+        ]
+      }
+    }
+  }
+}

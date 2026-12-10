@@ -69,8 +69,9 @@ export interface GlmOptions {
    */
   family?: GlmFamilyName | GlmFamilySpec;
   /**
-   * The link (overrides the family object's): a name such as `"logit"` or `{ power: lambda }` (quasi only). As in R,
-   * any named link may be used with any family except `quasi`, which takes only its own list.
+   * The link (overrides the family object's): a name such as `"logit"` or `{ power: lambda }` (the quasi and
+   * negative.binomial families only). As in R, any named link may be used with any family except `quasi`, which takes
+   * only its own list.
    */
   link?: GlmLink;
   /** Prior weights (non-negative). */

@@ -2,8 +2,8 @@
 
 > R-compatible statistics for JavaScript and TypeScript: distributions, random numbers that match
 > R's `set.seed()`, descriptive statistics, hypothesis tests, `lm`, `glm`, lme4's `lmer` and `glmer`, estimated
-> marginal means (emmeans), regression models (ordinal, multinomial, robust, nonlinear, quantile, GEE, penalized,
-> tobit, beta), survival analysis, trial-design sample-size and power calculations, meta-analysis (metafor, meta,
+> marginal means (emmeans), regression models (negative binomial, ordinal, multinomial, robust, nonlinear, quantile,
+> GEE, penalized, tobit, beta), survival analysis, trial-design sample-size and power calculations, meta-analysis (metafor, meta,
 > netmeta), multivariate analysis, time series (stats, forecast, tseries; spectra and state-space models), smoothing
 > and splines, causal inference (matching, weighting, mediation), control charts, plot data, optimisation and
 > likelihood, special functions and linear algebra, with R's function names, defaults and numerical results.
@@ -16,7 +16,7 @@ Install with `npm install @numero-uno-jpn/rstats`. All functions are named expor
 `/linalg`, `/descriptive`, `/numerics` and `/special`, each also a subpath export. Eight areas are only subpath
 exports, not in the main entry point:
 - `/mixed`: `lmer`, `glmer`, `clmm`, `coxme` and their methods;
-- `/regression`: `polr`, `rlm`, `nls`, `rq`, `geeglm`, `glmnet`, `multinom`, `tobit`, `betareg`, `loglin`, `loglm`, `btm`,
+- `/regression`: `glmNb`, `glmNbAnova`, `negativeBinomial`, `thetaMl`, `thetaMd`, `thetaMm`, `polr`, `rlm`, `nls`, `rq`, `geeglm`, `glmnet`, `multinom`, `tobit`, `betareg`, `loglin`, `loglm`, `btm`,
   `qvcalc`, `clm`, `mle`, `getInitial` and the self-starting models (`SSlogis`, ...), the ANOVA helpers (`proj`,
   `modelTables`, `seContrast`, `replications`, `alias`, `dummyCoef`), `line` and their methods;
 - `/emmeans`: `emmeans`, `refGrid`, `contrast`, `pairs`, `emtrends`, `jointTests`, `regrid`, the summaries,
@@ -124,6 +124,11 @@ For use from a CDN without a bundler, see the README section "Using it in the br
   level, vcov })` (`parm` 0-based); a glm gets z tests, as lmtest. A modified Poisson regression is `glm(x, y, {
   family: "poisson" })` of a 0/1 outcome with `coefci(fit, { vcov: vcovHC(fit, { type: "HC0" }) })`, exponentiated.
 - Stepwise selection (`step`, MASS's `stepAIC`, `drop1`, `add1`, `extractAIC`) is in the main entry point.
+- Negative binomial regression is in `/regression`: MASS's `glm.nb(y ~ x + f, data, weights = w)` →
+  `glmNb("y ~ x + f", data, { weights: "w" })` (the fit is a glm fit with `theta`, `seTheta`, `twoLogLik`, so `glmSummary`,
+  `glmConfint`, `glmPredict`, `emmeans`, `step` take it); `anova(m1, m2)` of glm.nb fits → `glmNbAnova(m1, m2)`;
+  `glm(..., family = negative.binomial(2))` → `glm(..., { family: negativeBinomial(2) })`; `theta.ml(y, mu)` →
+  `thetaMl(y, mu)`. Where the data show no overdispersion `theta` is `Infinity` (the Poisson fit) with a warning.
 - Estimated marginal means are in `@numero-uno-jpn/rstats/emmeans`: `emmeans(fit, ~ A | B)` →
   `emmeans(fit, "~ A | B")`, `pairs(emm)` → `pairs(emm)`, `contrast(emm, "trt.vs.ctrl", ref = 2)` →
   `contrast(emm, "trt.vs.ctrl", { ref: 2 })`; `summary(x, adjust = "bonferroni", type = "response")` →

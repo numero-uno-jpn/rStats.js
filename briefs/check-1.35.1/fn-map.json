@@ -225,6 +225,12 @@
     "vcov.geeglm": { "export": "geeVcov", "also": ["geeglm"] },
     "anova.geeglm": { "export": "geeAnova", "also": ["geeglm"] },
     "confint.betareg": { "export": "betaregConfint", "also": ["betareg"] },
+    "glm.nb": { "export": "glmNb", "also": ["glmSummary"], "options": { "init.theta": "initTheta" } },
+    "negative.binomial": {
+      "export": "negativeBinomial", "also": ["glm", "glmSummary"],
+      "options": { "family": "glm/family.family", "theta": "glm/family.theta", "link": "glm/family.link", "weights": "glm/weights", "offset": "glm/offset", "epsilon": "glm/epsilon", "maxit": "glm/maxit" }
+    },
+    "anova.negbin": { "export": "glmNbAnova", "also": ["glmNb"] },
     "summary.mle": { "export": "mleSummary", "also": ["mle"] },
     "confint.mle": { "export": "mleConfint", "also": ["mle"] },
     "profile.mle": { "export": "mleProfile", "also": ["mle"] },

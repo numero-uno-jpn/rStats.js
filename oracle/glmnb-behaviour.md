@@ -12,7 +12,7 @@ influence measures, sandwich and coeftest, car's Anova, format). Not lme4's `glm
 ## The model
 
 y ~ NB(mu, theta), variance mu + mu^2/theta, log link by default (sqrt and identity as glm.nb documents; under `glm`
-any named link, as for the other families). For a known theta it is a glm:
+any named link, as for the other families, and a power link, Choice 15). For a known theta it is a glm:
 
 - unit deviance `2 w (y log(y/mu) - (y + theta) log((y + theta)/(mu + theta)))`, the first term 0 at y = 0;
 - aic `-2 sum w log dnbinom(y; size = theta, mu) + 2 rank`;
@@ -64,7 +64,7 @@ dispersion at 1 (z tests) in summary, predict, the influence measures, sandwich,
 11. **Large counts** (y times 1e12, where R fails with NaN): fitted if the arithmetic allows, otherwise a clear error;
     non-integer y: R's warning and a fit; negative y: an error.
 
-## Choices added by the review of the edge cases (session 71; made while the owner was away, to confirm)
+## Choices added by the review of the edge cases (session 71; confirmed by the owner on 2026-12-10, all as recommended)
 
 12. **More than one local maximum of theta.** For given means the likelihood of theta can have an inner maximum
     beside the Poisson limit (S <= 0), or two inner maxima (S > 0): `experiments/glmnb142-log.md`, section 4.2.
@@ -82,3 +82,31 @@ dispersion at 1 (z tests) in summary, predict, the influence measures, sandwich,
     mu + mu^2/theta overflows; the Poisson limit, theta = Infinity, fits them as the Poisson family does). An estimate
     of theta below 1e-300 (positive counts at means near 0; a `dfr` below what the statistic reaches): 0 with R's
     warning "estimate truncated at zero" from `thetaMl`, `thetaMd` and `thetaMm`, an error from `glmNb`.
+
+## Choices added while making the covering arrays (session 72, 15; session 73, 16; both confirmed by the owner on 2026-12-10 as recommended)
+
+15. **A power link.** R's `negative.binomial(theta, link = power(lambda))` and `glm.nb(link = power(lambda))` fit
+    (`experiments/glmnb142-probe5.txt`: lambda <= 0 is the log link, 0.5 the sqrt fit, 1 the identity). rStats.js's
+    types took `{ power: lambda }` for both, but the family refused it ("link "power" not available for
+    negative.binomial family") and glmNb failed in its first, Poisson fit ("... for poisson family"). Now the
+    negative.binomial family takes a power link as quasi does, and glmNb's first fit with a power link is the
+    family's Poisson limit (theta = Infinity; the same fit as the Poisson family's, which has no power link). The
+    other families refuse a power link as before. Compared with R on the covering arrays (factor `link.power`, session
+    73). The other way was to leave the code as it was and say in the documentation that the negative binomial takes
+    named links only.
+16. **theta.* of a weighted fit.** R's theta.ml, theta.md and theta.mm of a glm fit use the fit's responses and means
+    with every weight 1 (the covering arrays, 10 cases to 1e-14; `experiments/glmnb142-probe6.txt`, A; the outside
+    reader: the fit's prior weights are not taken, probably an oversight), while glm.nb's own theta uses the prior
+    weights, so that R's theta.ml of a glm.nb fit differs from its theta. rStats.js's thetaMl(fit), thetaMd(fit) and
+    thetaMm(fit) use the fit's prior weights: thetaMl(fit) of a glmNb fit is its theta, and the fit form equals the data
+    form with the weights. A difference in the database (design) and a report to MASS (the user sends it).
+
+## Facts of probe 5 that the functions rest on (session 72)
+
+- R's glm.nb takes an offset only in the formula (`offset = lo` fails, "object 'lo' not found"); glmNb takes the
+  `offset` option as well, as glm does.
+- R finds an aliased column under `glm.control(epsilon = )` down to 1e-12, not at 1e-13 or below: comparisons with
+  an aliased column use 1e-12.
+- R's theta.ml, theta.md and theta.mm fail on a missing value, use a negative weight silently and return a value for
+  y and mu of different lengths; R's anova of negbin fits of different numbers of rows returns a table. What rStats.js does
+  there (errors for the lengths and the rows) is to be compared in the covering arrays and entered as differences.

@@ -3648,5 +3648,263 @@
         "experiments/clusteredge-probe12.txt"
       ]
     }
+  },
+  {
+    "id": "R071",
+    "title": "theta.ml() keeps Newton steps that leave the maximum of the likelihood and returns far from it without a warning",
+    "package": "MASS",
+    "component": "theta.ml (and glm.nb through it)",
+    "channel": "email",
+    "url": null,
+    "status": "draft",
+    "reporter": "user",
+    "dates": {
+      "found": "2026-12-10",
+      "drafted": "2026-12-10",
+      "sent": null,
+      "lastChecked": null,
+      "resolved": null
+    },
+    "drafts": [],
+    "reproductions": [
+      "experiments/glmnb142-probe6.R"
+    ],
+    "entries": [
+      "D1406"
+    ],
+    "summary": "For a Poisson glm whose fitted means differ widely, the likelihood of theta can have an inner maximum and a second local maximum at the Poisson limit. `theta.ml()` takes Newton steps without checking the likelihood, so a step can jump past the inner maximum (here to a negative value, replaced by its",
+    "response": "the outside reading of the source (experiments/glmnb142-chatgpt-answer2.md, 2026-12-10, MASS 7.3-66): no earlier report found; not changed in 7.3-66's ChangeLog",
+    "fixedIn": null,
+    "followUp": [],
+    "notes": "",
+    "bugReport": {
+      "to": "e-mail: the maintainer of MASS (Brian Ripley, address in DESCRIPTION)",
+      "environment": [
+        "x86_64 Linux (Docker image rocker/r-ver:4.6.2)"
+      ],
+      "severity": "medium",
+      "title": "theta.ml() keeps Newton steps that leave the maximum of the likelihood and returns far from it without a warning",
+      "body": "For a Poisson glm whose fitted means differ widely, the likelihood of theta can have an inner maximum and a second local maximum at the Poisson limit. `theta.ml()` takes Newton steps without checking the likelihood, so a step can jump past the inner maximum (here to a negative value, replaced by its absolute value) and the iterations then climb towards the limit. In the example below it returns theta = 3.4e8 without a warning, while the log-likelihood at the inner maximum (theta = 0.904) is about 3.7 higher.",
+      "reproduction": {
+        "code": "library(MASS)\nd <- data.frame(y = c(1, NA, 0, 3, 14), x = c(1.519, -0.933, 0.44, 1.394, 0.27))\nfit <- glm(y ~ x, poisson, d, control = glm.control(epsilon = 1e-12, maxit = 500))\nt1 <- theta.ml(fit, limit = 100, eps = 1e-12)\nc(theta = as.numeric(t1), SE = attr(t1, \"SE\"))\nll <- function(th) sum(dnbinom(fit$y, size = th, mu = fitted(fit), log = TRUE))\nsapply(c(0.5, 0.9042, 2, 10, 1e3, 1e6, as.numeric(t1)), ll)\noptimize(ll, c(0.01, 100), maximum = TRUE)\nsapply(2:7, function(k) suppressWarnings(as.numeric(theta.ml(fit, limit = k, eps = 1e-12))))",
+        "expected": "theta near 0.904, the maximum of the likelihood (log-likelihood -9.647 there against -13.36 at the returned value), or at least a warning that the iterations did not reach a maximum.",
+        "script": "experiments/repro/R071.R",
+        "observed": "> library(MASS)\n> d <- data.frame(y = c(1, NA, 0, 3, 14), x = c(1.519, -0.933, 0.44, 1.394, 0.27))\n> fit <- glm(y ~ x, poisson, d, control = glm.control(epsilon = 1e-12, maxit = 500))\n> t1 <- theta.ml(fit, limit = 100, eps = 1e-12)\n> c(theta = as.numeric(t1), SE = attr(t1, \"SE\"))\n       theta           SE \n   335643075 491716548352 \n> ll <- function(th) sum(dnbinom(fit$y, size = th, mu = fitted(fit), log = TRUE))\n> sapply(c(0.5, 0.9042, 2, 10, 1e3, 1e6, as.numeric(t1)), ll)\n[1]  -9.828189  -9.646691  -9.945827 -11.612486 -13.329984 -13.358822 -13.358851\n> optimize(ll, c(0.01, 100), maximum = TRUE)\n$maximum\n[1] 0.9042198\n\n$objective\n[1] -9.646691\n\n> sapply(2:7, function(k) suppressWarnings(as.numeric(theta.ml(fit, limit = k, eps = 1e-12))))\n[1]  0.00000 11.23058 19.87930 32.96818 52.71314 82.41611",
+        "observedOn": "R version 4.6.2 (2026-10-29)"
+      },
+      "analysis": "The iteration is theta <- |theta| + S(theta)/I(theta) from the moment start n / sum((y/mu - 1)^2), with the score S and the observed information I, and stops when the step is below eps. Here the start is 1.80, the first step goes to -5.41 (past the maximum at 0.904), and from |-5.41| = 5.41 the next steps go up by a factor of about 1.5 each (11.23, 19.88, 32.97, ...): beyond the minimum of the likelihood between the inner maximum and the Poisson limit the score is positive. Near 3e8 the computed score is 0 in its rounding and the iteration stops with no warning. Nothing compares the likelihood before and after a step.",
+      "suggestion": "Check the likelihood after each step and halve a step that lowers it (or bracket the root of the score); warn when the result is not a maximum. A search of the maxima on a grid of log(theta) finds every local maximum.",
+      "evidence": [
+        "experiments/glmnb142-log.md",
+        "experiments/glmnb142-chatgpt-request2.md",
+        "experiments/glmnb142-chatgpt-answer2.md",
+        "experiments/glmnb142-probe6.R",
+        "experiments/glmnb142-probe6.txt"
+      ],
+      "versions": {
+        "MASS": "7.3.66"
+      }
+    }
+  },
+  {
+    "id": "R072",
+    "title": "theta.ml(), theta.md() and theta.mm() ignore the prior weights of a weighted glm fit",
+    "package": "MASS",
+    "component": "theta.ml, theta.md, theta.mm with a fitted model",
+    "channel": "email",
+    "url": null,
+    "status": "draft",
+    "reporter": "user",
+    "dates": {
+      "found": "2026-12-10",
+      "drafted": "2026-12-10",
+      "sent": null,
+      "lastChecked": null,
+      "resolved": null
+    },
+    "drafts": [],
+    "reproductions": [
+      "experiments/glmnb142-probe6.R"
+    ],
+    "entries": [
+      "D1407"
+    ],
+    "summary": "Given a fitted model, `theta.ml()`, `theta.md()` and `theta.mm()` take its responses and fitted means but not its prior weights, so for a weighted fit they estimate theta with every weight 1. `glm.nb()` itself passes the prior weights to `theta.ml()`, so `theta.ml()` of a weighted `glm.nb` fit does ",
+    "response": "the outside reading of the source (experiments/glmnb142-chatgpt-answer2.md, 2026-12-10, MASS 7.3-66): no earlier report found; not changed in 7.3-66's ChangeLog",
+    "fixedIn": null,
+    "followUp": [],
+    "notes": "",
+    "bugReport": {
+      "to": "e-mail: the maintainer of MASS (Brian Ripley, address in DESCRIPTION)",
+      "environment": [
+        "x86_64 Linux (Docker image rocker/r-ver:4.6.2)"
+      ],
+      "severity": "low",
+      "title": "theta.ml(), theta.md() and theta.mm() ignore the prior weights of a weighted glm fit",
+      "body": "Given a fitted model, `theta.ml()`, `theta.md()` and `theta.mm()` take its responses and fitted means but not its prior weights, so for a weighted fit they estimate theta with every weight 1. `glm.nb()` itself passes the prior weights to `theta.ml()`, so `theta.ml()` of a weighted `glm.nb` fit does not return the fit's own theta.",
+      "reproduction": {
+        "code": "library(MASS)\nset.seed(1)\nd <- data.frame(x = round(rnorm(40), 3), w = round(runif(40, 0.2, 3), 3))\nd$y <- rnbinom(40, size = 0.3, mu = exp(1 + 0.5 * d$x))\nnb <- glm.nb(y ~ x, d, weights = w)\nnb$theta\ntheta.ml(nb)\ntheta.ml(nb$y, fitted(nb), sum(d$w), d$w)\ntheta.ml(nb$y, fitted(nb))",
+        "expected": "theta.ml(nb) equal to nb$theta (and to theta.ml(y, mu, sum(w), w)), i.e. the fit's prior weights used; likewise for theta.md() and theta.mm() of a weighted fit.",
+        "script": "experiments/repro/R072.R",
+        "observed": "> library(MASS)\n> set.seed(1)\n> d <- data.frame(x = round(rnorm(40), 3), w = round(runif(40, 0.2, 3), 3))\n> d$y <- rnbinom(40, size = 0.3, mu = exp(1 + 0.5 * d$x))\n> nb <- glm.nb(y ~ x, d, weights = w)\n> nb$theta\n[1] 0.2436354\n> theta.ml(nb)\n[1] 0.2955018\nattr(,\"SE\")\n[1] 0.09482748\n> theta.ml(nb$y, fitted(nb), sum(d$w), d$w)\n[1] 0.2436354\nattr(,\"SE\")\n[1] 0.06232204\n> theta.ml(nb$y, fitted(nb))\n[1] 0.2955018\nattr(,\"SE\")\n[1] 0.09482748",
+        "observedOn": "R version 4.6.2 (2026-10-29)"
+      },
+      "analysis": "With a fitted model as the first argument the three functions use its fitted values and responses; the weights stay at their default (all 1) and n at its sum. The documentation describes weights as case weights and its weighted examples pass them explicitly, but a weighted fit carries them already, and glm.nb's own estimate uses them.",
+      "suggestion": "When the first argument is a fitted model and weights is missing, take the model's prior weights (and n as their sum).",
+      "evidence": [
+        "experiments/glmnb142-log.md",
+        "experiments/glmnb142-chatgpt-request2.md",
+        "experiments/glmnb142-chatgpt-answer2.md",
+        "experiments/glmnb142-probe6.R",
+        "experiments/glmnb142-probe6.txt",
+        "experiments/fuzz1351-regression-glmnb.json"
+      ],
+      "versions": {
+        "MASS": "7.3.66"
+      }
+    }
+  },
+  {
+    "id": "R073",
+    "title": "theta.md() returns 0 when the deviance stays below dfr (no root), the opposite end",
+    "package": "MASS",
+    "component": "theta.md",
+    "channel": "email",
+    "url": null,
+    "status": "draft",
+    "reporter": "user",
+    "dates": {
+      "found": "2026-12-10",
+      "drafted": "2026-12-10",
+      "sent": null,
+      "lastChecked": null,
+      "resolved": null
+    },
+    "drafts": [],
+    "reproductions": [
+      "experiments/glmnb142-probe6.R"
+    ],
+    "entries": [
+      "D1408"
+    ],
+    "summary": "When the deviance at the Poisson limit is below dfr (no overdispersion), the equation deviance(theta) = dfr has no root: the deviance increases with theta, from 0 near theta = 0 to the Poisson deviance. The Newton iterations of `theta.md()` correctly go up, but at theta of 1e10 to 1e16 the terms of ",
+    "response": "the outside reading of the source (experiments/glmnb142-chatgpt-answer2.md, 2026-12-10, MASS 7.3-66): no earlier report found; not changed in 7.3-66's ChangeLog",
+    "fixedIn": null,
+    "followUp": [],
+    "notes": "",
+    "bugReport": {
+      "to": "e-mail: the maintainer of MASS (Brian Ripley, address in DESCRIPTION)",
+      "environment": [
+        "x86_64 Linux (Docker image rocker/r-ver:4.6.2)"
+      ],
+      "severity": "low",
+      "title": "theta.md() returns 0 when the deviance stays below dfr (no root), the opposite end",
+      "body": "When the deviance at the Poisson limit is below dfr (no overdispersion), the equation deviance(theta) = dfr has no root: the deviance increases with theta, from 0 near theta = 0 to the Poisson deviance. The Newton iterations of `theta.md()` correctly go up, but at theta of 1e10 to 1e16 the terms of the deviance cancel, the sign of the step flips, and the function returns 0 with \"estimate truncated at zero\": the end opposite to the one the iterations were approaching (theta.mm() returns Inf on the same data).",
+      "reproduction": {
+        "code": "library(MASS)\nx <- seq(-1.5, 1.5, length.out = 40)\nmu <- 3 * exp(0.3 * x)\ny <- rep(3, 40)\n2 * sum(y * log(y / mu) - (y - mu))\ntheta.md(y, mu, dfr = 38)\nsapply(1:10, function(k) suppressWarnings(theta.md(y, mu, dfr = 38, limit = k)))\ntheta.mm(y, mu, dfr = 38)",
+        "expected": "Inf (the Poisson limit, as theta.mm() returns), or a large value with a warning that the deviance does not reach dfr; not 0, which would mean extreme overdispersion.",
+        "script": "experiments/repro/R073.R",
+        "observed": "> library(MASS)\n> x <- seq(-1.5, 1.5, length.out = 40)\n> mu <- 3 * exp(0.3 * x)\n> y <- rep(3, 40)\n> 2 * sum(y * log(y / mu) - (y - mu))\n[1] 8.606408\n> theta.md(y, mu, dfr = 38)\n[1] 0\nattr(,\"warn\")\n[1] \"estimate truncated at zero\"\nWarning message: estimate truncated at zero\n> sapply(1:10, function(k) suppressWarnings(theta.md(y, mu, dfr = 38, limit = k)))\n [1] 1.309513e+01 3.179647e+02 1.110484e+05 1.318617e+10 2.480560e+16\n [6] 0.000000e+00 0.000000e+00 0.000000e+00 0.000000e+00 0.000000e+00\n> theta.mm(y, mu, dfr = 38)\n[1] Inf",
+        "observedOn": "R version 4.6.2 (2026-10-29)"
+      },
+      "analysis": "theta.md() solves D(theta) = dfr with D = 2 sum w [y log(max(1, y)/mu) - (y + theta) log((y + theta)/(mu + theta))] by Newton steps, the absolute value taken at the start of each, a negative result truncated at 0. With D(theta) < dfr for every theta and D' > 0 every step is upward: in the example 13.1, 318, 1.1e5, 1.3e10, 2.5e16 (limit = 1 to 5). At such theta the difference (y + theta) log((y + theta)/(mu + theta)) - (y - mu) loses its digits, D - dfr and D' come out with the wrong signs, and the next iterate is negative and truncated (0 from limit = 6 on).",
+      "suggestion": "Check whether D at the Poisson limit (the Poisson deviance) reaches dfr; if not, return Inf (as theta.mm) or warn. The deviance's terms can be computed without cancellation as (y + theta) [log1p((y - mu)/(mu + theta)) - (y - mu)/(mu + theta)] + ...",
+      "evidence": [
+        "experiments/glmnb142-log.md",
+        "experiments/glmnb142-chatgpt-request2.md",
+        "experiments/glmnb142-chatgpt-answer2.md",
+        "experiments/glmnb142-probe6.R",
+        "experiments/glmnb142-probe6.txt"
+      ],
+      "versions": {
+        "MASS": "7.3.66"
+      }
+    }
+  },
+  {
+    "id": "R074",
+    "title": "theta.ml(limit = 1) fails with \"object 'i' not found\"",
+    "package": "MASS",
+    "component": "theta.ml",
+    "channel": "email",
+    "url": null,
+    "status": "draft",
+    "reporter": "user",
+    "dates": {
+      "found": "2026-12-10",
+      "drafted": "2026-12-10",
+      "sent": null,
+      "lastChecked": null,
+      "resolved": null
+    },
+    "drafts": [],
+    "reproductions": [
+      "experiments/glmnb142-probe6.R"
+    ],
+    "entries": [
+      "D1406"
+    ],
+    "summary": "`theta.ml()` with `limit = 1` stops with an error instead of returning the estimate after one step (or the start).",
+    "response": "the outside reading of the source (experiments/glmnb142-chatgpt-answer2.md, 2026-12-10, MASS 7.3-66): no earlier report found; not changed in 7.3-66's ChangeLog",
+    "fixedIn": null,
+    "followUp": [],
+    "notes": "Found by probe 6 (session 73) while checking the outside reader's account of theta.ml.",
+    "bugReport": {
+      "to": "e-mail: the maintainer of MASS (Brian Ripley, address in DESCRIPTION)",
+      "environment": [
+        "x86_64 Linux (Docker image rocker/r-ver:4.6.2)"
+      ],
+      "severity": "low",
+      "title": "theta.ml(limit = 1) fails with \"object 'i' not found\"",
+      "body": "`theta.ml()` with `limit = 1` stops with an error instead of returning the estimate after one step (or the start).",
+      "reproduction": {
+        "code": "library(MASS)\ntryCatch(theta.ml(quine$Days, rep(mean(quine$Days), nrow(quine)), limit = 1), error = function(e) conditionMessage(e))\ntheta.ml(quine$Days, rep(mean(quine$Days), nrow(quine)), limit = 2)",
+        "expected": "a value (the start, or the start after one step) with the warning \"iteration limit reached\", as for limit = 2.",
+        "script": "experiments/repro/R074.R",
+        "observed": "> library(MASS)\n> tryCatch(theta.ml(quine$Days, rep(mean(quine$Days), nrow(quine)), limit = 1), error = function(e) conditionMessage(e))\n[1] \"object 'i' not found\"\nWarning message: iteration limit reached\n> theta.ml(quine$Days, rep(mean(quine$Days), nrow(quine)), limit = 2)\n[1] 1.065383\nattr(,\"warn\")\n[1] \"iteration limit reached\"\nattr(,\"SE\")\n[1] 0.1239154\nWarning message: iteration limit reached",
+        "observedOn": "R version 4.6.2 (2026-10-29)"
+      },
+      "analysis": "Inferred from the message only (the source was not read): the object it names seems to be set inside the iteration, which does not run (or ends before setting it) when limit = 1, and is used after it.",
+      "suggestion": "Initialise the iteration counter before the loop.",
+      "evidence": [
+        "experiments/glmnb142-log.md",
+        "experiments/glmnb142-chatgpt-request2.md",
+        "experiments/glmnb142-chatgpt-answer2.md",
+        "experiments/glmnb142-probe6.R",
+        "experiments/glmnb142-probe6.txt"
+      ],
+      "versions": {
+        "MASS": "7.3.66"
+      }
+    }
+  },
+  {
+    "id": "R075",
+    "title": "The negative binomial deviance takes y log(max(1, y)/mu): not a deviance for 0 < y < 1",
+    "package": "MASS",
+    "component": "negative.binomial()$dev.resids, glm.nb",
+    "channel": "email",
+    "url": null,
+    "status": "candidate",
+    "reporter": "user",
+    "dates": {
+      "found": "2026-12-10",
+      "drafted": null,
+      "sent": null,
+      "lastChecked": null,
+      "resolved": null
+    },
+    "drafts": [
+      "experiments/glmnb142-chatgpt-request3.md"
+    ],
+    "reproductions": [],
+    "entries": [
+      "D1409"
+    ],
+    "summary": "MASS's negative binomial deviance takes y log(max(1, y)/mu) as the saturated term: for 0 < y < 1 it is not a deviance (0.693 at a perfect fit of y = 0.5; negative deviances).",
+    "response": "",
+    "fixedIn": null,
+    "followUp": [],
+    "notes": "Candidate (session 73): to check with the outside reader first (duplicates, intent for non-integer responses), as the reports' rule asks."
   }
 ]

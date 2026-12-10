@@ -352,3 +352,21 @@ describe("the ends of the doubles in thetaMl, thetaMd and thetaMm", () => {
     expect(() => thetaMl([1, 2], [1, 1], { weights: [0, 0] })).toThrow(/no observation of positive weight/);
   });
 });
+
+// found by the covering arrays (test/fuzz1351-regression-glmnb.test.ts): x in units of 1e-298 with a spread of 1e-8
+describe("glmNb on cases of the covering arrays", () => {
+  const x = [9.5367431640625005e-299, 9.5367431640625005e-299, 9.5367432594299324e-299, 9.5367432594299324e-299, 9.5367430686950686e-299];
+  it("no false root of the score near 1e162 where the likelihood rises to the Poisson limit (#66)", () => {
+    const d = { y: [0.5, 0, 13.5, 0.5, 27.5], x, x2: x.map((v) => 2 * v), g: ["a", "a", "b", "a", "b"], w: [2.435, 1.044, 2.345, 2.913, 1.811] };
+    const f = glmNb("y ~ x + g + x2", d, { weights: "w", contrasts: { g: "contr.sum" }, initTheta: 0.5, link: "sqrt" });
+    // (the score beyond 1000 max(y, mu) has the sign of -S, here positive: its computed sign there is rounding)
+    expect(f.theta).toBe(Infinity);
+    expect(f.warnings.some((w) => /^no overdispersion/.test(w))).toBe(true);
+  });
+  it("a refit that fails from the previous linear predictors starts again from the family's start (#632)", () => {
+    const x2 = [9.5367429733276367e-299, 9.5367429733276367e-299, 9.5367432594299324e-299, 9.5367430686950686e-299, 9.5367431640625005e-299];
+    const d = { y: [0, 2, NaN, 0, 3], x: x2, g: ["b", "a", "b", "a", "a"], w: [3, 3, 4, 4, 1] };
+    // R's glm.nb (control epsilon 1e-12): theta 2.4947341610704683, "alternation limit reached" (separated data)
+    expect(rel(glmNb("y ~ x + g", d, { weights: "w" }).theta, 2.4947341610704683)).toBeLessThan(1e-6);
+  });
+});
