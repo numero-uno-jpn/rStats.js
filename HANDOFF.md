@@ -46,6 +46,13 @@ Choices は実験の後にまとめて確認、日本語版 API の訳は私が�
    1e±200・0 の重み、offset の大きさ、完全な当てはめ、分離に近いデータ (mu → 0)、n が大きい (速さ: thetaMl は 1 回の評価が n)、
    水準の多い因子、theta が極端 (1e-8〜1e8) の glm、initTheta の端、link sqrt・identity で mu ≤ 0 に出る場合、整数でない y、
    欠損値、行列の入口。R が崩れる所は不変性で確かめる (test/helpers/metamorphic.ts の監査も glmNb に)。
+   **ユーザーの問い (セッション 70 の終わり)「包括的なデバッグはやったか」に「まだ」と答え、次のセッションの最初にやると決まった。**
+   そのとき挙げた未点検: thetaMl の内部 (級数に切り替わる theta = 20 の両側、y > 1e150 での (y − mu)² の溢れ、根の探索の端
+   1e±300、大きな theta でのスコアを参照値と比べる)、theta = Infinity の fit を下流に渡す (glmConfint・glmNbAnova・emmeans・
+   step・format の seTheta = NaN)、glm に theta = Infinity を直接、Node 22、Linux。
+   確かめきれていない点: (a) 計数 ×1e6 で theta が R と相対 8e-8 ずれる (R の theta.ml の止め方と見ているが独立には未確認。
+   この大きさでは対数尤度に絶対 1e-6 ほどの雑音があり尤度では決着しない → スコアを高精度の参照値で)。(b) 過小分散の判定は
+   尤度の山が 1 つという前提 (S ≤ 0 でも内側に極大がある場合は調べていない)。
 4. 網羅の配列 (fuzz1351 の形: oracle/_fuzz1351-regression-*.R と test/fuzz1351-regression-*.test.ts)、全 export の台帳
    (comparisons.json)、fuzz-coverage (未照合 0)。
 5. 文書: TSDoc の見直し、日本語版 API の訳 (api-ja-extract → stale を私が訳す)、手引き 13 章 (計数データ: ポアソン →
