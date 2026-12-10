@@ -5,7 +5,7 @@ import { anova, chisqTest, corTest, coxph, distSummary, fisherTest, glm, lm, met
 import { lmer } from "../src/entries/mixed.js";
 import { arima } from "../src/entries/timeseries.js";
 import { emmeans, emmSummary } from "../src/entries/emmeans.js";
-import { format, localeJa, print, toBlocks, type FormatLocale } from "../src/entries/format.js";
+import { format, localeEn, localeJa, print, resolveText, toBlocks, type FormatLocale } from "../src/entries/format.js";
 import { formatNumber } from "../src/format/number.js";
 import { displayWidth, resolve } from "../src/format/render.js";
 
@@ -207,5 +207,32 @@ describe("format: the edges of the numbers", () => {
     expect(formatNumber(999999.4)).toBe("999999");
     expect(formatNumber(-999999.7)).toBe("-1e+06");
     expect(formatNumber(1000000.3)).toBe("1e+06");
+  });
+});
+
+// The English words and the resolution of the blocks' texts, for a renderer of one's own (1.41.1)
+describe("localeEn and resolveText", () => {
+  const t = tTest([5.1, 4.9, 6.2, 5.8], [4.1, 4.5, 5.0, 4.8]);
+  it("localeEn is format's default", () => {
+    expect(format(t, { locale: localeEn() })).toBe(format(t));
+    expect(localeEn().labels.pValue).toBe("p-value");
+  });
+  it("resolves every text of the blocks as format writes it, in English and Japanese", () => {
+    for (const locale of [undefined, localeJa()]) {
+      const lines = toBlocks(t).flatMap((b) => (b.type === "title" || b.type === "line" ? [resolveText(b.text, locale)] : []));
+      const text = format(t, locale === undefined ? {} : { locale });
+      for (const l of lines) expect(text).toContain(l);
+    }
+    expect(resolveText({ label: "pValue" }, localeJa())).toBe("p 値");
+    expect(resolveText({ term: "Welch Two Sample t-test" }, localeJa())).toBe("Welch の 2 標本 t 検定");
+    expect(resolveText({ msg: "confInt", params: { level: "95" } })).toBe("95 percent confidence interval:");
+    expect(resolveText({ join: ["a", { label: "pValue" }], sep: " / " })).toBe("a / p-value");
+    expect(resolveText({ explain: "pValue", family: "htest" }, localeJa())).toBe("検定の p 値です。");
+    expect(resolveText("as it is")).toBe("as it is");
+  });
+  it("takes a word the locale lacks from English, and stops on a locale that is not an object", () => {
+    const mine: FormatLocale = { tag: "x", labels: {}, messages: {}, terms: {} };
+    expect(resolveText({ label: "pValue" }, mine)).toBe("p-value");
+    expect(() => resolveText({ label: "pValue" }, "ja" as never)).toThrow(/locale object such as localeJa/);
   });
 });

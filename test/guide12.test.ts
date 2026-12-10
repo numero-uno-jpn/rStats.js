@@ -4,7 +4,7 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { lm, tTest, TukeyHSD } from "../src/index.js";
-import { format, localeJa, toBlocks, type FormatLocale } from "../src/entries/format.js";
+import { format, localeJa, resolveText, toBlocks, type FormatLocale, type Text } from "../src/entries/format.js";
 import { localeDe } from "../src/entries/locales.js";
 
 const extra1 = [0.7, -1.6, -0.2, -1.2, -0.1, 3.4, 3.7, 0.8, 0.0, 2.0];
@@ -18,21 +18,12 @@ const fit = lm("weight ~ height", women);
 /** The chapter's small renderer to HTML (section 10), as written there */
 function html(): string {
   const ja = localeJa();
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  const word = (x: any): string =>
-    typeof x === "string" ? x
-    : "term" in x ? ja.terms[x.term] ?? x.term
-    : "label" in x ? ja.labels[x.label] ?? x.label
-    : "join" in x ? x.join.map(word).join(x.sep)
-    : "msg" in x ? (ja.messages[x.msg] ?? x.msg).replace(/\{(\w+)\}/g, (_: string, k: string) => word(x.params[k]))
-    : "";
   const esc = (s: string): string => s.replace(/&/g, "&amp;").replace(/</g, "&lt;");
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  const out = toBlocks(t).flatMap((b: any) =>
-    b.type === "title" ? [`<h3>${esc(word(b.text))}</h3>`]
-    : b.type === "line" ? [`<p>${esc(word(b.text))}</p>`]
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    : b.type === "fields" ? [`${b.title ? `<h4>${esc(word(b.title))}</h4>` : ""}<dl>${b.rows.map((r: any) => `<dt>${esc(word(r.label))}</dt><dd>${esc(word(r.value))}</dd>`).join("")}</dl>`]
+  const word = (text: Text): string => esc(resolveText(text, ja));
+  const out = toBlocks(t).flatMap((b) =>
+    b.type === "title" ? [`<h3>${word(b.text)}</h3>`]
+    : b.type === "line" ? [`<p>${word(b.text)}</p>`]
+    : b.type === "fields" ? [`${b.title ? `<h4>${word(b.title)}</h4>` : ""}<dl>${b.rows.map((r) => `<dt>${word(r.label)}</dt><dd>${word(r.value)}</dd>`).join("")}</dl>`]
     : []);
   return out.join("\n");
 }

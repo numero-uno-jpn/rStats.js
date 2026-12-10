@@ -347,3 +347,19 @@ const explain = {
 };
 
 export const en: FormatLocale = { tag: "en", labels, messages, terms: {}, explain };
+
+/**
+ * The English words of {@link format} and {@link print} (their default): for a renderer of one's own with
+ * {@link toBlocks} and {@link resolveText}, or as the start of a locale of one's own.
+ * Not an R function.
+ *
+ * @example
+ * ```ts
+ * localeEn().labels.pValue; // "p-value"
+ * ```
+ *
+ * @category Output
+ */
+export function localeEn(): FormatLocale {
+  return en;
+}

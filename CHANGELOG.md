@@ -9,6 +9,13 @@ they are listed under **Breaking** for each release. From 1.0.0 the project foll
 
 ## Unreleased
 
+### Added
+
+- `localeEn` and `resolveText` (`/format`): the English words of `format` and `print` (their default), and a text of
+  `toBlocks`' blocks in the words of a locale, as `format` writes it (a word the locale lacks taken from English). A
+  renderer of one's own needed both, and neither was exported. The analysis guide's chapter 12 shows them in its small
+  HTML renderer.
+
 ### Fixed
 
 - `coxme` (and `coxmePredict`, `coxmeAnova`, emmeans on a coxme fit) merged times within rounding error of each other

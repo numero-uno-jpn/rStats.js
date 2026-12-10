@@ -13,7 +13,7 @@ text is not R's, on purpose. The data are R's `sleep` (`extra1` and `extra2`, th
 
 ```js
 import { tTest, lm, TukeyHSD } from "@numero-uno-jpn/rstats";
-import { format, print, localeJa, toBlocks } from "@numero-uno-jpn/rstats/format";
+import { format, print, localeJa, toBlocks, resolveText } from "@numero-uno-jpn/rstats/format";
 ```
 
 > **Coming from R? Read this first.** rStats.js computes what R computes, but it does not print as R prints.
@@ -301,22 +301,18 @@ Each text (the type `Text`) is a string as it is (numbers, names from the result
 | `{ join, sep }` | the texts of `join`, with `sep` between them | the line of a test |
 | `{ explain, family }` | the locale's `explain[family][explain]` | with `{ explain: true }` |
 
-A small renderer to HTML with the Japanese words (titles, lines and fields; tables likewise):
+`resolveText(text, locale)` writes a text in the words of a locale, as `format` does (a word the locale lacks is
+taken from English), and `localeEn()` gives the English words themselves (`format`'s default). A small renderer to
+HTML with the Japanese words (titles, lines and fields; tables likewise):
 
 ```js
 const ja = localeJa();
-const word = (x) =>
-  typeof x === "string" ? x
-  : "term" in x ? ja.terms[x.term] ?? x.term
-  : "label" in x ? ja.labels[x.label] ?? x.label
-  : "join" in x ? x.join.map(word).join(x.sep)
-  : "msg" in x ? (ja.messages[x.msg] ?? x.msg).replace(/\{(\w+)\}/g, (_, k) => word(x.params[k]))
-  : "";
 const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;");
+const word = (text) => esc(resolveText(text, ja));
 const html = toBlocks(t).flatMap((b) =>
-  b.type === "title" ? [`<h3>${esc(word(b.text))}</h3>`]
-  : b.type === "line" ? [`<p>${esc(word(b.text))}</p>`]
-  : b.type === "fields" ? [`${b.title ? `<h4>${esc(word(b.title))}</h4>` : ""}<dl>${b.rows.map((r) => `<dt>${esc(word(r.label))}</dt><dd>${esc(word(r.value))}</dd>`).join("")}</dl>`]
+  b.type === "title" ? [`<h3>${word(b.text)}</h3>`]
+  : b.type === "line" ? [`<p>${word(b.text)}</p>`]
+  : b.type === "fields" ? [`${b.title ? `<h4>${word(b.title)}</h4>` : ""}<dl>${b.rows.map((r) => `<dt>${word(r.label)}</dt><dd>${word(r.value)}</dd>`).join("")}</dl>`]
   : []);
 html.join("\n");
 ```
@@ -329,9 +325,6 @@ html.join("\n");
 <h4>推定値:</h4><dl><dt>x の平均</dt><dd>0.75</dd><dt>y の平均</dt><dd>2.33</dd></dl>
 <dl><dt>標準誤差</dt><dd>0.8491</dd></dl>
 ```
-
-A word that a locale lacks is the key itself in this small renderer (`format` would take it from English: the English
-dictionaries are not exported, so a renderer of one's own needs a complete locale such as `localeJa()`).
 
 ## 11. Explanations
 
@@ -368,7 +361,7 @@ The same options for the three functions.
 
 | Option | Values | Default | What it does |
 |---|---|---|---|
-| `locale` | a locale object: `localeJa()`, one of `/locales`, or your own (section 9) | English | the words |
+| `locale` | a locale object: `localeJa()`, `localeEn()`, one of `/locales`, or your own (section 9) | English | the words |
 | `as` | `"text"` or `"markdown"` | `"text"` | text for a console or a `<pre>`, or Markdown |
 | `digits` | a whole number from 1 to 22 | `4` | significant digits of the numbers |
 | `full` | `true` or `false` | `false` | also the long vectors, the internal parts and all the rows of long tables |

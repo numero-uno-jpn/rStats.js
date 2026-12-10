@@ -14,7 +14,7 @@ R はどの結果も読みやすい形で表示します。`t.test(x, y)` と打
 
 ```js
 import { tTest, lm, TukeyHSD } from "@numero-uno-jpn/rstats";
-import { format, print, localeJa, toBlocks } from "@numero-uno-jpn/rstats/format";
+import { format, print, localeJa, toBlocks, resolveText } from "@numero-uno-jpn/rstats/format";
 ```
 
 > **R から来た方は、先にここを読んでください。** rStats.js は R と同じものを計算しますが、R と同じようには表示しません。
@@ -295,22 +295,18 @@ toBlocks(t).slice(0, 2);
 | `{ join, sep }` | `join` の文字を `sep` でつなぐ | 検定の行 |
 | `{ explain, family }` | locale の `explain[family][explain]` | `{ explain: true }` のとき |
 
-日本語の言葉で HTML にする小さな描画の例です (見出し・行・項目。表も同じようにできます)。
+`resolveText(text, locale)` は、文字を locale の言葉にして `format` と同じように書きます (locale にない語は英語から
+取ります)。`localeEn()` は英語の言葉そのもの (`format` の既定) を返します。日本語の言葉で HTML にする小さな描画の例です
+(見出し・行・項目。表も同じようにできます)。
 
 ```js
 const ja = localeJa();
-const word = (x) =>
-  typeof x === "string" ? x
-  : "term" in x ? ja.terms[x.term] ?? x.term
-  : "label" in x ? ja.labels[x.label] ?? x.label
-  : "join" in x ? x.join.map(word).join(x.sep)
-  : "msg" in x ? (ja.messages[x.msg] ?? x.msg).replace(/\{(\w+)\}/g, (_, k) => word(x.params[k]))
-  : "";
 const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;");
+const word = (text) => esc(resolveText(text, ja));
 const html = toBlocks(t).flatMap((b) =>
-  b.type === "title" ? [`<h3>${esc(word(b.text))}</h3>`]
-  : b.type === "line" ? [`<p>${esc(word(b.text))}</p>`]
-  : b.type === "fields" ? [`${b.title ? `<h4>${esc(word(b.title))}</h4>` : ""}<dl>${b.rows.map((r) => `<dt>${esc(word(r.label))}</dt><dd>${esc(word(r.value))}</dd>`).join("")}</dl>`]
+  b.type === "title" ? [`<h3>${word(b.text)}</h3>`]
+  : b.type === "line" ? [`<p>${word(b.text)}</p>`]
+  : b.type === "fields" ? [`${b.title ? `<h4>${word(b.title)}</h4>` : ""}<dl>${b.rows.map((r) => `<dt>${word(r.label)}</dt><dd>${word(r.value)}</dd>`).join("")}</dl>`]
   : []);
 html.join("\n");
 ```
@@ -323,9 +319,6 @@ html.join("\n");
 <h4>推定値:</h4><dl><dt>x の平均</dt><dd>0.75</dd><dt>y の平均</dt><dd>2.33</dd></dl>
 <dl><dt>標準誤差</dt><dd>0.8491</dd></dl>
 ```
-
-この小さな描画では、辞書にない語は鍵そのものになります (`format` は英語から取ります。英語の辞書は公開していないので、
-独自の描画には `localeJa()` のようにそろった辞書が要ります)。
 
 ## 11. 説明
 
@@ -362,7 +355,7 @@ p 値        検定の p 値です。
 
 | 選択肢 | 値 | 既定 | 働き |
 |---|---|---|---|
-| `locale` | locale のオブジェクト: `localeJa()`、`/locales` のどれか、または独自のもの (9 節) | 英語 | 言葉 |
+| `locale` | locale のオブジェクト: `localeJa()`、`localeEn()`、`/locales` のどれか、または独自のもの (9 節) | 英語 | 言葉 |
 | `as` | `"text"` または `"markdown"` | `"text"` | コンソールや `<pre>` 向けの文字か、Markdown か |
 | `digits` | 1 から 22 までの整数 | `4` | 数の有効桁数 |
 | `full` | `true` または `false` | `false` | 長いベクトル、内部の部分、長い表のすべての行も出す |
