@@ -1,5 +1,5 @@
 // The examples of the analysis guide's twelfth chapter (docs/guide/12-printing-results.md and its Japanese version):
-// every output shown is what format prints, and the two chapters show the same code. The data are R's sleep, women and
+// every output shown is what rStats.js gives (format, a fit's properties, the chapter's small HTML renderer), and the two chapters show the same code. The data are R's sleep, women and
 // PlantGrowth.
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
@@ -14,8 +14,31 @@ const weight = [4.17, 5.58, 5.18, 6.11, 4.5, 4.61, 5.17, 4.53, 5.33, 5.14, 4.81,
 const group = [...Array<string>(10).fill("ctrl"), ...Array<string>(10).fill("trt1"), ...Array<string>(10).fill("trt2")];
 
 const t = tTest(extra1, extra2);
+const fit = lm("weight ~ height", women);
+/** The chapter's small renderer to HTML (section 10), as written there */
+function html(): string {
+  const ja = localeJa();
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  const word = (x: any): string =>
+    typeof x === "string" ? x
+    : "term" in x ? ja.terms[x.term] ?? x.term
+    : "label" in x ? ja.labels[x.label] ?? x.label
+    : "join" in x ? x.join.map(word).join(x.sep)
+    : "msg" in x ? (ja.messages[x.msg] ?? x.msg).replace(/\{(\w+)\}/g, (_: string, k: string) => word(x.params[k]))
+    : "";
+  const esc = (s: string): string => s.replace(/&/g, "&amp;").replace(/</g, "&lt;");
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  const out = toBlocks(t).flatMap((b: any) =>
+    b.type === "title" ? [`<h3>${esc(word(b.text))}</h3>`]
+    : b.type === "line" ? [`<p>${esc(word(b.text))}</p>`]
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    : b.type === "fields" ? [`${b.title ? `<h4>${esc(word(b.title))}</h4>` : ""}<dl>${b.rows.map((r: any) => `<dt>${esc(word(r.label))}</dt><dd>${esc(word(r.value))}</dd>`).join("")}</dl>`]
+    : []);
+  return out.join("\n");
+}
 const de: FormatLocale = { tag: "de", labels: { pValue: "p-Wert" }, messages: { estimates: "Schätzwerte:" }, terms: { "Welch Two Sample t-test": "Welch-t-Test" } };
 const outputs = [
+  JSON.stringify({ pValue: fit.coefTable.pValue, rSquared: fit.rSquared }),
   format(t),
   format(t, { locale: localeJa() }),
   format(t, { locale: localeDe() }),
@@ -24,6 +47,7 @@ const outputs = [
   format(t, { locale: localeJa(), as: "markdown" }),
   format(t, { locale: de }),
   JSON.stringify(toBlocks(t).slice(0, 2)),
+  html(),
   format(t, { locale: localeJa(), explain: true }),
 ];
 

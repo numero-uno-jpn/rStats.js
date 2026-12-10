@@ -36,6 +36,15 @@ they are listed under **Breaking** for each release. From 1.0.0 the project foll
 - The demo's [Run] dialog has its Readable tab only where a result can be read: a run that returns numbers or arrays
   only (the distributions' cards) had the tab with a notice that there was nothing to show.
 
+### Documentation
+
+- The analysis guide's chapter 12, "Printing results" (English and Japanese), rewritten for readers who come from R:
+  what to read first (the text is not R's: 4 digits, "< 0.0001", no stars; `format` computes nothing), which of
+  `format`, `print` and `toBlocks` to use, R's calls side by side (`summary`, `capture.output`, `options(digits)`),
+  why the text is not exactly R's (one look for every result, several languages, the clean room), the options, the
+  blocks and texts of `toBlocks` with a small HTML renderer, a table of what differs from R's print, and questions.
+  The READMEs and the API reference of `format`, `print` and `toBlocks` link to it.
+
 ## 1.41.0 - 2026-12-10
 
 The state that a fit keeps for the functions that take it (the formula information for `predict` and `emmeans`, the

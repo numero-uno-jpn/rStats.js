@@ -51,6 +51,7 @@ function checkValues(options: FormatOptions, fn: string): void {
 /**
  * The language-neutral blocks of a result (headings, lines, fields, tables), for a renderer of your own.
  * Not an R function.
+ * How to use it and how its text differs from R's print: the analysis guide's chapter 12 (docs/guide/12-printing-results.md).
  *
  * @category Output
  */
@@ -65,6 +66,7 @@ export function toBlocks(x: unknown, options: FormatOptions = {}): Block[] {
  * A result as readable text: a test as R prints it, a fitted model with its coefficient table, any other object field
  * by field.
  * Not an R function. It gives what print gives in R, as easily, without the exact layout.
+ * How to use it and how its text differs from R's print: the analysis guide's chapter 12 (docs/guide/12-printing-results.md).
  *
  * @example
  * ```ts
@@ -87,6 +89,7 @@ export function format(x: unknown, options: FormatOptions = {}): string {
  * Writes {@link format}'s text to the console, then the hints for the programmer in English (the properties not
  * shown and how to show them), which are not part of the text.
  * Not an R function. It is the counterpart of print in R.
+ * How to use it and how its text differs from R's print: the analysis guide's chapter 12 (docs/guide/12-printing-results.md).
  *
  * @category Output
  */
