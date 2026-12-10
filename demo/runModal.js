@@ -100,9 +100,12 @@ export function createRunModal(ctx) {
       }
     });
     dlg.addEventListener("close", onClose);
-    // a click on the backdrop (the dialog element itself, outside its box) closes it
+    // a click on the backdrop closes it: outside the dialog's rectangle. The target alone does not tell: a long dialog
+    // scrolls itself, and a press on its scrollbar has the dialog as its target too (it closed the dialog)
     dlg.addEventListener("mousedown", (e) => {
-      if (e.target === dlg) dlg.close();
+      if (e.target !== dlg) return;
+      const r = dlg.getBoundingClientRect();
+      if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) dlg.close();
     });
     return dlg;
   }

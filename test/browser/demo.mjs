@@ -402,8 +402,21 @@ async function testCodeBlocks(page, { libs = true } = {}) {
     const js = await page.inputValue(tid("run-code"));
     check("code libraries 404: JS shown as it is", !/\n {2}\S/.test(js), js.slice(0, 80));
   }
-  await page.keyboard.press("Escape");
-  await page.waitForFunction(() => !document.querySelector('[data-testid="run-modal"]').open);
+  // the long R code scrolls the dialog itself, so a press on its scrollbar has the dialog as its target, as a press on
+  // the backdrop (it closed the dialog): one inside the dialog's rectangle keeps it open, one outside closes it. The
+  // presses are dispatched on the dialog: headless Chromium on macOS draws overlay scrollbars, of no width to aim at
+  const press = (inside) => page.evaluate((inside) => {
+    const d = document.querySelector('[data-testid="run-modal"]');
+    const r = d.getBoundingClientRect();
+    const x = inside ? r.right - 3 : Math.max(1, r.left / 2), y = inside ? (r.top + r.bottom) / 2 : Math.max(1, r.top / 2);
+    d.dispatchEvent(new MouseEvent("mousedown", { bubbles: true, clientX: x, clientY: y }));
+    return { open: d.open, scrolls: d.scrollHeight > d.clientHeight };
+  }, inside);
+  const inside = await press(true);
+  check("run modal: long content scrolls the dialog itself", inside.scrolls);
+  check("run modal: a press on the dialog inside its box (its scrollbar) keeps it open", inside.open);
+  const outside = await press(false);
+  check("run modal: a press outside its box (the backdrop) closes it", !outside.open);
 }
 
 /** The [Run] button of the JavaScript code blocks: the modal, the result views, errors, Stop, Esc, focus */

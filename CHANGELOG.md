@@ -21,6 +21,8 @@ they are listed under **Breaking** for each release. From 1.0.0 the project foll
   2^30, about 1.07e9, or below 2^-30), the row `Log(scale)` reported the z statistic and p value of the divided fit.
   They are now its value over its standard error (the estimates, standard errors and the coefficients' rows were
   right). R's survreg gives no summary there ("This model has zero rank").
+- The demo's [Run] dialog closed when its scrollbar was pressed (a long result scrolls the dialog itself, and the
+  press had the dialog as its target, as a press on the backdrop). It now closes only on a press outside its box.
 
 ## 1.41.0 - 2026-12-10
 
