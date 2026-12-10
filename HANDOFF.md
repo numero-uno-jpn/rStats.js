@@ -1,6 +1,33 @@
 # 引継ぎ: rStats.js (外部レビュー対応 2026-10-30〜11-04、1.0.0 への準備 11-04〜)
 
-## セッション 66 の終わり (2026-12-10): 次のセッションはここから
+## 1.41.0 を公開した (2026-12-10、セッション 67): 次のセッションはここから
+
+**状態**: 公開済みの最新は **1.41.0** (main ab656ee0、タグ v1.41.0、npm latest 1.41.0、公開後の確認済み)。作業ブランチ
+`dev/fit-state` (手元、= `archive/fit-state-1.41` を push 済み)。Issue は立てていない。下のセッション 66 の「残っていること」は
+そのまま残っている (ユーザーが「HANDOFF の作業の前に」と言ってこの版を先にした)。
+
+- **目的 (ユーザー)**: 他言語への移植 (rStats.cpp) を易しくする。指示書は `briefs/fit-state-fields.ja.md` (ブランチ
+  `briefs/fit-state-fields`、rStats.cpp 側のセッションが書いた)。ユーザーの方針: 移植の目的を損なわない範囲で js/ts 側の都合優先。
+- fit に付随する状態 (WeakMap 39 箇所と隠しプロパティ) を結果のフィールド (平文のデータ、A) に移した。関数や巨大な作業領域・
+  キャッシュは `src/internal/fitState.ts` の attachState/stateOf (Symbol.for の隠しプロパティ、B): lmer・glmer の内部状態、mle、
+  各キャッシュ、tmerge、glm の scaled、vcovHC の行列そのもの。`sharedWeakMap` は削除。`src/` の WeakMap は 0 件。
+  フィールドの名前の一覧は `STATE_FIELDS` (format とデモ (demo/exampleEval.js の写し、fitState.test で一致を確かめる) は表示しない)。
+- 実装は独立のエージェント 1 体 (worktree、10 コミット)、私が follow-up (デモ・CHANGELOG・emmGrid の文・訳 55 件・版)。
+- 試験: macOS 全体 11981 通過・0 失敗 (基準 11971、基準で通って今落ちるもの 0)、ブラウザのデモ 1587/1587。Linux の
+  エミュレーションは**ユーザーの指示で途中で止めた** (716/1056 ファイル、失敗は docExamples (既知) と時間の長い試験だけ、理由は
+  未確認) → CI (Node 22・24・browser) は一度で緑。
+- 公開: main に作業ブランチのツリー (commit-tree、親 cf98004e)、CI 緑、タグ v1.41.0、release.yml 成功、npm 承認済み (stage id
+  5238c131-8320-4c6e-84eb-2e2826c62ef8)。公開後の確認: jsDelivr 200 (rstats・tests・regression・mixed・emmeans・format)、
+  Pages の API (英日) 1.41.0 (日本語の新しいフィールドの訳も出ている)、公開中のデモが 1.41.0 を読み、コンソールのエラー 0 (playwright)。
+- **エージェントの報告で残した点** (CHANGELOG に書いた/書かない):
+  - JSON に通すと壊れるもの: data の NaN・Infinity (formulaInfo.data、fitOptions の weights、residualInputs、refitInputs.data、
+    rocData.predictor など)。Float64Array・Set は配列にして持つ (rmaMv の mvModel、loess)。
+  - コピーのフィールド (var など) を書き換えても状態のフィールドが優先される (CHANGELOG に注意書き)。
+  - tobit の内側の survreg の numericState、arima0・autoArima の scaledFit は数値を変えないため落とした (残すと極端な尺度で
+    精度が上がるかもしれない、未判断)。
+  - polr の中心化した x のキャッシュはやめた (毎回計算)。dist を使う試験が無いので別バンドル間の試験は省いた。
+
+## セッション 66 の終わり (2026-12-10): 1.41.0 の前の状態
 
 **状態**: 公開済みの最新は **1.40.2** (main e32ec3f3、タグ v1.40.2、npm latest 1.40.2、公開後の確認済み、Issue #594 閉)。
 main の先頭は ec3a788f (HANDOFF だけ)。作業ツリーはきれいで、作業ブランチはない (archive/edge-1.38・archive/edge-all に残っている)。
