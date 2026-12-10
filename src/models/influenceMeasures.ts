@@ -107,7 +107,9 @@ function glmBase(given: GlmResult): InfluenceBase {
   const names = fit.model.columnNames;
   return {
     h, r: zeroTiny(r, fit.rank), rs, qrRow, qr: fit.qr, rank: fit.rank, d: fit.dfResidual,
-    fixed: familyOf(fit).fixedDispersion === true, coefScale: 2 ** k, coefNames: piv.map((j) => names[j] ?? `x${j}`),
+    // (binomial and poisson only: on a fit of glmNb, whose summary holds the dispersion at 1, R's rstudent, dffits,
+    // covratio and dfbetas still divide by the leave-one-out sigma)
+    fixed: familyOf(fit).fixedDispersion === true && fit.family !== "negative.binomial", coefScale: 2 ** k, coefNames: piv.map((j) => names[j] ?? `x${j}`),
   };
 }
 
