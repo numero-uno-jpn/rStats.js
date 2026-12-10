@@ -30,12 +30,22 @@ export interface FormatOptions {
   locale?: FormatLocale;
   /** `"text"` (default, for a console or a `<pre>`) or `"markdown"`. */
   as?: "text" | "markdown";
-  /** Significant digits of numbers. Default `4`. */
+  /** Significant digits of numbers: a whole number from 1 to 22 (as R's print). Default `4`. */
   digits?: number;
   /** Show long vectors and nested objects too. Default `false` (they are listed by name). */
   full?: boolean;
   /** Add explanations of what is shown (where the locale has them). Default `false`. */
   explain?: boolean;
+}
+
+/** The values of the options that the option keys do not check: a whole number of digits from 1 to 22 (other values
+ * made every number fail, and format() then hid them all: an empty text), and a locale object (a string such as
+ * "ja" failed later with an obscure TypeError) */
+function checkValues(options: FormatOptions, fn: string): void {
+  const d = options.digits;
+  if (d !== undefined && !(Number.isInteger(d) && d >= 1 && d <= 22)) throw new RangeError(`${fn}: 'digits' must be a whole number from 1 to 22: ${String(d)}`);
+  const l: unknown = options.locale;
+  if (l !== undefined && (l === null || typeof l !== "object")) throw new TypeError(`${fn}: 'locale' must be a locale object such as localeJa(), not ${typeof l === "string" ? `"${l}"` : String(l)}`);
 }
 
 /**
@@ -47,6 +57,7 @@ export interface FormatOptions {
 export function toBlocks(x: unknown, options: FormatOptions = {}): Block[] {
   checkOptions(options, TO_BLOCKS_KEYS, "toBlocks"); // generated: option-keys.mjs
   checkOptions(nestedOptions(options, "locale"), TO_BLOCKS_LOCALE_KEYS, "toBlocks", "locale"); // generated: option-keys.mjs
+  checkValues(options, "toBlocks");
   return walk(x, { digits: options.digits ?? 4, full: options.full ?? false, explain: options.explain ?? false });
 }
 
@@ -66,6 +77,7 @@ export function toBlocks(x: unknown, options: FormatOptions = {}): Block[] {
 export function format(x: unknown, options: FormatOptions = {}): string {
   checkOptions(options, FORMAT_KEYS, "format"); // generated: option-keys.mjs
   checkOptions(nestedOptions(options, "locale"), FORMAT_LOCALE_KEYS, "format", "locale"); // generated: option-keys.mjs
+  checkValues(options, "format");
   const locale = options.locale ?? en;
   const blocks = toBlocks(x, options);
   return options.as === "markdown" ? renderMarkdown(blocks, locale) : renderText(blocks, locale);
@@ -81,6 +93,7 @@ export function format(x: unknown, options: FormatOptions = {}): string {
 export function print(x: unknown, options: FormatOptions = {}): void {
   checkOptions(options, PRINT_KEYS, "print"); // generated: option-keys.mjs
   checkOptions(nestedOptions(options, "locale"), PRINT_LOCALE_KEYS, "print", "locale"); // generated: option-keys.mjs
+  checkValues(options, "print");
   console.log(format(x, options));
   const hints = toBlocks(x, options).flatMap((b) => (b.type === "note" && b.developer === true && typeof b.text === "string" ? [b.text] : []));
   if (hints.length > 0) console.log(hints.join("\n"));

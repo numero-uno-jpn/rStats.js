@@ -21,6 +21,16 @@ they are listed under **Breaking** for each release. From 1.0.0 the project foll
   2^30, about 1.07e9, or below 2^-30), the row `Log(scale)` reported the z statistic and p value of the divided fit.
   They are now its value over its standard error (the estimates, standard errors and the coefficients' rows were
   right). R's survreg gives no summary there ("This model has zero rank").
+- `format` and `print`, the edges of the numbers shown:
+  - a coefficient table with an aliased coefficient (`lm` with a column that is a multiple of another) showed only the
+    estimates: the standard errors and tests of the other rows were left out. The aliased rows are now empty (NaN), as
+    R prints them, and the other rows complete;
+  - a test's p-value below the floor read "p-value = < 0.0001"; it is now "p-value < 0.0001" (in every locale);
+  - `digits` other than a whole number from 1 to 22 (0, 101, `NaN`, 2.5) gave an empty text or odd rounding; it is now
+    a RangeError. A `locale` given as a string (`"ja"`) is a TypeError that says to pass `localeJa()`;
+  - the two limits of a confidence interval that round to the same text (`1  1` for a tiny interval) get digits until
+    they differ;
+  - a number rounded up to 1e6 (999999.7) is written `1e+06`, as the numbers from 1e6 are (not `1000000`).
 - The demo's [Run] dialog closed when its scrollbar was pressed (a long result scrolls the dialog itself, and the
   press had the dialog as its target, as a press on the backdrop). It now closes only on a press outside its box.
 

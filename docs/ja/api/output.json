@@ -45,9 +45,9 @@
     "ja": "`\"text\"` (既定。コンソールや `<pre>` 向け) または `\"markdown\"`。"
   },
   "FormatOptions.digits#summary": {
-    "hash": "887201df1c27",
-    "en": "Significant digits of numbers. Default `4`.",
-    "ja": "数の有効桁数。既定は `4`。"
+    "hash": "fadfad5338ed",
+    "en": "Significant digits of numbers: a whole number from 1 to 22 (as R's print). Default `4`.",
+    "ja": "数の有効桁数。1 から 22 までの整数 (R の print と同じ)。既定は `4`。"
   },
   "FormatOptions.explain#summary": {
     "hash": "6945972f0b98",

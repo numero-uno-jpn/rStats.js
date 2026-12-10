@@ -171,3 +171,41 @@ describe("families", () => {
 });
 
 
+
+// The edges of the numbers shown (HANDOFF's C, 2026-12-10, session 68)
+describe("format: the edges of the numbers", () => {
+  it("keeps the other rows of a coefficient table with an aliased coefficient (its row empty)", () => {
+    const s = format(lm("y ~ x1 + x2", { y: [1, 3, 2, 5, 4, 7], x1: [1, 2, 3, 4, 5, 6], x2: [2, 4, 6, 8, 10, 12] }));
+    expect(s).toMatch(/estimate\s+standard error\s+t value\s+p-value/);
+    expect(s).toMatch(/x1\s+1\.029\s+0\.2624\s+3\.92\s+0\.01725/);
+    expect(s).toMatch(/x2\s+NaN\s+NaN\s+NaN\s+NaN/);
+  });
+  it("writes a p-value below the floor as \"p-value < 0.0001\", not \"= <\" (English and Japanese)", () => {
+    const t = chisqTest([[1000, 10], [10, 1000]]);
+    expect(format(t)).toContain("p-value < 0.0001");
+    expect(format(t, { locale: localeJa() })).toContain("p 値 < 0.0001");
+    expect(format(t)).not.toContain("= <");
+    expect(format(tTest([5.1, 4.9, 6.2, 5.8], [4.1, 4.5, 5.0, 4.8]))).toMatch(/p-value = 0\.0\d/);
+  });
+  it("stops on digits that are not a whole number from 1 to 22 (it gave an empty text) and on a locale that is a string", () => {
+    for (const digits of [0, -1, 2.5, 23, 101, NaN, Infinity]) {
+      expect(() => format({ a: Math.PI }, { digits }), String(digits)).toThrow(RangeError);
+      expect(() => toBlocks({ a: Math.PI }, { digits }), String(digits)).toThrow(RangeError);
+    }
+    expect(format({ a: Math.PI }, { digits: 22 })).toContain("3.141592653589793115998");
+    expect(() => format({ a: 1 }, { locale: "ja" as never })).toThrow(/locale object such as localeJa/);
+    expect(() => print({ a: 1 }, { locale: "ja" as never })).toThrow(TypeError);
+  });
+  it("shows the two limits of a tiny confidence interval apart", () => {
+    const s = format(tTest([1, 1.0000001, 1.0000002, 1.0000001], { mu: 0 }));
+    const limits = s.split("\n")[s.split("\n").findIndex((l) => l.includes("confidence interval")) + 1]!.trim().split(/\s+/);
+    expect(limits[0]).not.toBe(limits[1]);
+    expect(Number(limits[0])).toBeLessThan(Number(limits[1]));
+  });
+  it("writes a number rounded up to 1e6 as the numbers from 1e6 are", () => {
+    expect(formatNumber(999999.7)).toBe("1e+06");
+    expect(formatNumber(999999.4)).toBe("999999");
+    expect(formatNumber(-999999.7)).toBe("-1e+06");
+    expect(formatNumber(1000000.3)).toBe("1e+06");
+  });
+});
