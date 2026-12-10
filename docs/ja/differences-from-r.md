@@ -26,7 +26,7 @@ R の誤りかどうかの判定・R やパッケージの作者への報告・�
 - [意図的な違い](#design-choice) (591)
 - [R に合わせた挙動](#matched) (48)
 - [対応していないもの](#unsupported) (33)
-- [補足](#note) (31)
+- [補足](#note) (32)
 - [付録 A: 補足と参照](#appendix-a)
 - [付録 B: 例](#appendix-b)
 
@@ -2340,6 +2340,14 @@ rStats.js にない R の機能。
 |---|---|---|---|---|
 | D1331 | 1.35.1 | 正定値でない相関行列の omega | (`omega`, 1.35.1): 観測数が項目数より少ないとき、psych は行列を平滑化し、その minres の当てはめはそこで定まりません。R の値は rStats.js の値と 1e-5 から 1e-2 異なり、R 独自の注記と警告が出ます。 | R: psych |
 | D1364 | 1.35.1 | 誤差比が負の Deming 回帰 | (`mcreg`, 1.35.1): 比には意味がありません。mcr と rStats.js はどちらも Deming の当てはめを返しますが、それらは異なります (rStats.js はエラーにすることがあります。D0401 と同じ)。 | R: mcr |
+
+<a id="note-linear-models-and-anova"></a>
+
+### 線形モデルと分散分析
+
+| 番号 | 版 | 対象 | 違い | 関連 |
+|---|---|---|---|---|
+| D1405 | 1.41.1 | 値が約 1e±300 に達するデータ | (`princomp`、`cancor`、`cmdscale`、`glmnet`、`polr`、`rlm`、`loess`、`arima`、`lmInfluence` など、`experiments/scalesilent-classes.txt` の O の 50 関数, 1.41.1): データの 2 乗和や高次の冪が倍精度の範囲を出て、エラーなしに NaN、0 または Infinity を返すことがあります。同じデータを 2^±250 (約 1e±75) に尺度を変えれば正しい値になり、R もおおむね同じ挙動です (関数ごとには確かめていません)。`naiveBayes`、`polySpline`、`predict.spline`、`convolve`、`rma.mv` では、そこでは真の値そのものが範囲を出ます。これらは直していません (実用で効く修正だけをしています): そのようなデータは、分析の前に 1 に近い単位などへ尺度を変えてください。ほかの 43 関数は、そこではエラーで止まります。 | 多変量解析, 回帰, 平滑化, 時系列; R: glmnet |
 
 <a id="note-generalized-linear-models"></a>
 

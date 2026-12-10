@@ -2,7 +2,7 @@
 
 Generated from the database in this directory by `node scripts/differences.mjs render`; do not edit. How the database works: [README.md](README.md). The documents: [docs/differences-from-r.md](../docs/differences-from-r.md), [viewer](../docs/differences/index.html).
 
-1404 entries (962 list items, 442 table rows) and 69 reports.
+1405 entries (963 list items, 442 table rows) and 69 reports.
 
 ## By class
 
@@ -14,13 +14,13 @@ Generated from the database in this directory by `node scripts/differences.mjs r
 | `design-choice` | 591 | rStats.js deliberately differs (interface, defaults, conventions, scope, an exact method instead of an approximation) |
 | `matched` | 48 | rStats.js deliberately matches R, including R's quirks |
 | `unsupported` | 33 | a feature of R that rStats.js does not offer |
-| `note` | 31 | background or context, not a difference by itself |
+| `note` | 32 | background or context, not a difference by itself |
 
 ## Bugs in R: the verdicts
 
 | Verdict | Entries | Meaning |
 |---|---|---|
-| `n/a` | 1286 | not a question of a bug in R |
+| `n/a` | 1287 | not a question of a bug in R |
 | `suspected` | 60 | an error in R is suspected (from the output; not yet confirmed) |
 | `confirmed` | 51 | an error in R confirmed (by reading R's source outside the clean room, by the maintainer, or by a fix in R) |
 | `not-a-bug` | 6 | R's behaviour is intended or defensible |
@@ -28,7 +28,7 @@ Generated from the database in this directory by `node scripts/differences.mjs r
 
 ## Review
 
-1404 reviewed, 0 not yet (the classes and verdicts set at the import are guesses from the sections and keywords until reviewed).
+1405 reviewed, 0 not yet (the classes and verdicts set at the import are guesses from the sections and keywords until reviewed).
 
 ## By original section (of the documents before the tables)
 
@@ -36,7 +36,7 @@ Generated from the database in this directory by `node scripts/differences.mjs r
 |---|---|---|---|---|---|---|---|---|
 | Where R is inaccurate and rStats.js is closer to the truth | 201 | 160 | 24 | 14 | 2 |  |  | 1 |
 | Where R fails and rStats.js returns a value | 262 | 8 | 232 | 13 | 9 |  |  |  |
-| Deliberate differences | 268 | 9 | 22 | 10 | 219 |  |  | 8 |
+| Deliberate differences | 269 | 9 | 22 | 10 | 219 |  |  | 9 |
 | Behaviour matched to R | 38 |  |  |  |  | 38 |  |  |
 | Not supported | 28 |  |  | 1 | 15 |  | 12 |  |
 | Competing risks | 14 |  | 3 | 1 | 10 |  |  |  |
@@ -88,18 +88,18 @@ Every entry has one or more `area:` tags: the API category of the functions it n
 | Multiple comparisons (`multiple-comparisons`) | 25 | 4 | 5 | 1 | 13 | 1 | 1 |  |
 | Effect sizes, power and sample size (`effect-sizes-and-power`) | 42 | 8 | 17 | 5 | 12 |  |  |  |
 | Agreement, reliability and factor analysis (`agreement-reliability-and-factor-analysis`) | 30 | 7 | 6 | 3 | 11 |  | 1 | 2 |
-| Linear models and ANOVA (`linear-models-and-anova`) | 67 | 6 | 23 | 1 | 34 |  | 2 | 1 |
+| Linear models and ANOVA (`linear-models-and-anova`) | 68 | 6 | 23 | 1 | 34 |  | 2 | 2 |
 | Generalized linear models (`generalized-linear-models`) | 70 | 9 | 25 | 4 | 24 | 4 | 1 | 3 |
 | Model selection (`model-selection`) | 9 |  |  |  | 7 | 1 | 1 |  |
-| Regression (`regression`) | 123 | 14 | 25 | 4 | 71 | 3 | 1 | 5 |
+| Regression (`regression`) | 124 | 14 | 25 | 4 | 71 | 3 | 1 | 6 |
 | Mixed models (`mixed-models`) | 76 | 6 | 18 | 5 | 43 |  | 3 | 1 |
 | Survival analysis (`survival-analysis`) | 106 | 4 | 27 | 7 | 61 | 1 | 4 | 2 |
 | Meta-analysis (`meta-analysis`) | 64 | 12 | 11 | 3 | 30 | 3 | 3 | 2 |
 | Estimated marginal means (`estimated-marginal-means`) | 37 | 6 | 9 | 1 | 17 |  | 4 |  |
 | Causal inference (`causal-inference`) | 43 | 1 | 3 |  | 36 |  | 2 | 1 |
-| Multivariate analysis (`multivariate-analysis`) | 57 | 4 | 11 | 9 | 28 | 1 | 1 | 3 |
-| Time series (`time-series`) | 74 | 7 | 8 | 17 | 35 | 1 |  | 6 |
-| Smoothing (`smoothing`) | 32 |  | 3 | 8 | 19 |  | 1 | 1 |
+| Multivariate analysis (`multivariate-analysis`) | 58 | 4 | 11 | 9 | 28 | 1 | 1 | 4 |
+| Time series (`time-series`) | 75 | 7 | 8 | 17 | 35 | 1 |  | 7 |
+| Smoothing (`smoothing`) | 33 |  | 3 | 8 | 19 |  | 1 | 2 |
 | Plot data (`plot-data`) | 15 |  |  |  | 13 |  | 2 |  |
 | Linear algebra (`linear-algebra`) | 57 | 2 | 21 | 1 | 21 | 8 | 2 | 2 |
 | Numerical methods (`numerical-methods`) | 64 | 2 | 32 | 11 | 10 | 6 | 2 | 1 |
@@ -141,12 +141,12 @@ The `pkg:` tags: the package whose behaviour is compared (`base-r` for R's base 
 | `e1071` | 8 | 2 | 2 | 2 | 2 |  |  |  |
 | `effectsize` | 8 | 1 | 4 |  | 3 |  |  |  |
 | `forecast` | 8 |  |  | 1 | 5 |  |  | 2 |
+| `glmnet` | 8 | 2 |  | 1 | 4 |  |  | 1 |
 | `mcr` | 8 | 2 | 1 | 2 | 2 |  |  | 1 |
 | `splines` | 8 |  | 1 | 2 | 5 |  |  |  |
 | `ca` | 7 |  | 2 | 1 | 2 |  | 1 | 1 |
 | `classInt` | 7 | 2 | 2 | 2 |  | 1 |  |  |
 | `Exact` | 7 | 2 |  | 1 | 1 | 3 |  |  |
-| `glmnet` | 7 | 2 |  | 1 | 4 |  |  |  |
 | `netmeta` | 7 |  | 1 |  | 6 |  |  |  |
 | `ordinal` | 7 | 1 | 1 | 1 | 4 |  |  |  |
 | `pracma` | 7 | 2 | 5 |  |  |  |  |  |
@@ -198,8 +198,8 @@ The `topic:` tags: properties across areas, from fixed patterns on the text and 
 |---|---|---|---|---|---|---|---|---|---|
 | `tail` | 103 | extreme tails and tiny probabilities | 51 | 26 | 6 | 20 |  |  |  |
 | `cancellation` | 79 | digits lost by subtraction or near-equal values | 35 | 15 | 2 | 19 | 3 |  | 5 |
-| `overflow` | 304 | overflow and underflow beyond the double range | 46 | 189 | 5 | 60 | 1 |  | 3 |
-| `scale` | 159 | invariance under the units: data scaled by powers of ten or two, a large common value | 19 | 93 | 2 | 44 |  |  | 1 |
+| `overflow` | 305 | overflow and underflow beyond the double range | 46 | 189 | 5 | 60 | 1 |  | 4 |
+| `scale` | 160 | invariance under the units: data scaled by powers of ten or two, a large common value | 19 | 93 | 2 | 44 |  |  | 2 |
 | `ties` | 64 | ties and tied ranks | 2 | 12 | 8 | 32 | 5 | 3 | 2 |
 | `degenerate` | 212 | degenerate input: zero variance, constant data, perfect fits, singular matrices, a single group or observation, empty input | 15 | 55 | 15 | 104 | 9 | 2 | 12 |
 | `missing` | 112 | missing values (NA, NaN in data) | 1 | 44 | 5 | 55 | 3 | 2 | 2 |
@@ -254,6 +254,7 @@ The `topic:` tags: properties across areas, from fixed patterns on the text and 
 | 1.37.0 | 5 |  | 1 | 1 | 3 |  |  |  |
 | 1.38.0 | 14 | 4 | 4 | 4 | 1 | 1 |  |  |
 | 1.38.1 | 1 | 1 |  |  |  |  |  |  |
+| 1.41.1 | 1 |  |  |  |  |  |  | 1 |
 
 ## Reports to R and package authors
 

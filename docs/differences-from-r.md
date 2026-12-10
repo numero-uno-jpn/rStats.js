@@ -25,7 +25,7 @@ values give R's value, the true value where it was computed, and rStats.js's.
 - [Deliberate differences](#design-choice) (591)
 - [Behaviour matched to R](#matched) (48)
 - [Not supported](#unsupported) (33)
-- [Notes](#note) (31)
+- [Notes](#note) (32)
 - [Appendix A: notes and references](#appendix-a)
 - [Appendix B: examples](#appendix-b)
 
@@ -2339,6 +2339,14 @@ Background, not a difference by itself.
 |---|---|---|---|---|
 | D1331 | 1.35.1 | omega of a correlation matrix that is not positive definite | (`omega`, 1.35.1): with fewer observations than items psych smooths the matrix and its minres fit is ill-determined there; R's values differ from rStats.js's by 1e-5 to 1e-2, with R's notes and warnings of its own. | R: psych |
 | D1364 | 1.35.1 | Deming regression with a negative error ratio | (`mcreg`, 1.35.1): the ratio has no meaning; mcr and rStats.js both return Deming fits, which differ (rStats.js may make it an error, as D0401). | R: mcr |
+
+<a id="note-linear-models-and-anova"></a>
+
+### Linear models and ANOVA
+
+| Id | Version | Subject | Difference | Related |
+|---|---|---|---|---|
+| D1405 | 1.41.1 | Data whose values reach about 1e±300 | (`princomp`, `cancor`, `cmdscale`, `glmnet`, `polr`, `rlm`, `loess`, `arima`, `lmInfluence` and the others of class O in `experiments/scalesilent-classes.txt`, 50 functions; 1.41.1): a sum of squares or a higher power of the data leaves the range of the doubles, and the result can be NaN, 0 or Infinity without an error. The same data scaled to 2^±250 (about 1e±75) give the right answer, and R mostly behaves the same (not checked function by function). For `naiveBayes`, `polySpline`, `predict.spline`, `convolve` and `rma.mv` the true answer itself leaves the range there. These are not fixed (only fixes that matter in practice are made): rescale such data, for example to units near 1, before the analysis. 43 other functions stop with an error there instead. | Multivariate analysis, Regression, Smoothing, Time series; R: glmnet |
 
 <a id="note-generalized-linear-models"></a>
 

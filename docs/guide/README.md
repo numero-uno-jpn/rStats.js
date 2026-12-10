@@ -37,5 +37,11 @@ Common analyses written in R and in rStats.js side by side, on R's example data 
     text is not R's, the options, English, Japanese and other languages, Markdown, and the blocks for a renderer of
     one's own (its outputs are checked by `test/guide12.test.ts`).
 
+**The scale of the data.** Keep the data in units whose values are not extreme. When values reach about 1e±300, a
+sum of squares or a higher power leaves the range of the doubles, and about 50 functions (`princomp`, `glmnet`,
+`loess`, `arima`, `lmInfluence` and others) can return NaN, 0 or Infinity without an error, as R mostly does too;
+others stop with an error. Data up to about 1e±75 are safe. Rescale such data (to units near 1, for example) before
+the analysis ([D1405](../differences-from-r.md#note-linear-models-and-anova)).
+
 See also [model formulas](../formulas.md), [plotting the results](../plotting.md) and the
 [differences from R](../differences-from-r.md).

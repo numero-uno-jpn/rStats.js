@@ -743,6 +743,77 @@
       ]
     },
     {
+      "id": "D1405",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Deliberate differences",
+          "General"
+        ],
+        "ja": [
+          "意図的な違い",
+          "全般"
+        ]
+      },
+      "version": "1.41.1",
+      "text": {
+        "en": "- **Data whose values reach about 1e±300** (`princomp`, `cancor`, `cmdscale`, `glmnet`, `polr`, `rlm`, `loess`, `arima`, `lmInfluence` and the others of class O in `experiments/scalesilent-classes.txt`, 50 functions; 1.41.1): a sum of squares or a higher power of the data leaves the range of the doubles, and the result can be NaN, 0 or Infinity without an error. The same data scaled to 2^±250 (about 1e±75) give the right answer, and R mostly behaves the same (not checked function by function). For `naiveBayes`, `polySpline`, `predict.spline`, `convolve` and `rma.mv` the true answer itself leaves the range there. These are not fixed (only fixes that matter in practice are made): rescale such data, for example to units near 1, before the analysis. 43 other functions stop with an error there instead.",
+        "ja": "- **値が約 1e±300 に達するデータ** (`princomp`、`cancor`、`cmdscale`、`glmnet`、`polr`、`rlm`、`loess`、`arima`、`lmInfluence` など、`experiments/scalesilent-classes.txt` の O の 50 関数, 1.41.1): データの 2 乗和や高次の冪が倍精度の範囲を出て、エラーなしに NaN、0 または Infinity を返すことがあります。同じデータを 2^±250 (約 1e±75) に尺度を変えれば正しい値になり、R もおおむね同じ挙動です (関数ごとには確かめていません)。`naiveBayes`、`polySpline`、`predict.spline`、`convolve`、`rma.mv` では、そこでは真の値そのものが範囲を出ます。これらは直していません (実用で効く修正だけをしています): そのようなデータは、分析の前に 1 に近い単位などへ尺度を変えてください。ほかの 43 関数は、そこではエラーで止まります。"
+      },
+      "functions": [
+        "arima",
+        "cancor",
+        "cmdscale",
+        "convolve",
+        "glmnet",
+        "lmInfluence",
+        "loess",
+        "naiveBayes",
+        "polr",
+        "polySpline",
+        "princomp",
+        "rlm"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "note",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/scalesilent-classes.txt",
+        "experiments/scalesilent-log.md"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-10"
+      },
+      "notes": "",
+      "tags": [
+        "area:linear-models-and-anova",
+        "area:multivariate-analysis",
+        "area:regression",
+        "area:smoothing",
+        "area:time-series",
+        "pkg:glmnet",
+        "topic:overflow",
+        "topic:scale"
+      ],
+      "tagEdits": {
+        "remove": [
+          "topic:validation"
+        ]
+      }
+    },
+    {
       "id": "D1147",
       "kind": "item",
       "section": {
