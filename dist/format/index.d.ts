@@ -1,0 +1,75 @@
+import type { Block, Text } from "./ir.js";
+import { type FormatLocale } from "./locale.js";
+export type { Block, Text } from "./ir.js";
+export type { FormatLocale } from "./locale.js";
+export { localeJa } from "./ja.js";
+export { localeEn } from "./locale.js";
+/**
+ * Options of {@link format} and {@link print}.
+ *
+ * @category Output
+ */
+export interface FormatOptions {
+    /** The words to use: English by default, `localeJa()`, or a locale of your own. */
+    locale?: FormatLocale;
+    /** `"text"` (default, for a console or a `<pre>`) or `"markdown"`. */
+    as?: "text" | "markdown";
+    /** Significant digits of numbers: a whole number from 1 to 22 (as R's print). Default `4`. */
+    digits?: number;
+    /** Show long vectors and nested objects too. Default `false` (they are listed by name). */
+    full?: boolean;
+    /** Add explanations of what is shown (where the locale has them). Default `false`. */
+    explain?: boolean;
+}
+/**
+ * The language-neutral blocks of a result (headings, lines, fields, tables), for a renderer of your own.
+ * Not an R function.
+ * How to use it and how its text differs from R's print: the analysis guide's chapter 12 (docs/guide/12-printing-results.md).
+ *
+ * @category Output
+ */
+export declare function toBlocks(x: unknown, options?: FormatOptions): Block[];
+/**
+ * A result as readable text: a test as R prints it, a fitted model with its coefficient table, any other object field
+ * by field.
+ * Not an R function. It gives what print gives in R, as easily, without the exact layout.
+ * How to use it and how its text differs from R's print: the analysis guide's chapter 12 (docs/guide/12-printing-results.md).
+ *
+ * @example
+ * ```ts
+ * format(tTest([5.1, 4.9, 6.2, 5.8], [4.1, 4.5, 5.0, 4.8]));
+ * format(tTest([5.1, 4.9, 6.2, 5.8], [4.1, 4.5, 5.0, 4.8]), { locale: localeJa() });
+ * ```
+ *
+ * @category Output
+ */
+export declare function format(x: unknown, options?: FormatOptions): string;
+/**
+ * Writes {@link format}'s text to the console, then the hints for the programmer in English (the properties not
+ * shown and how to show them), which are not part of the text.
+ * Not an R function. It is the counterpart of print in R.
+ * How to use it and how its text differs from R's print: the analysis guide's chapter 12 (docs/guide/12-printing-results.md).
+ *
+ * @category Output
+ */
+export declare function print(x: unknown, options?: FormatOptions): void;
+/**
+ * A text of {@link toBlocks}' blocks in the words of a locale, as {@link format} writes it: a label, a term, a message
+ * with its parameters, a join or an explanation looked up in the locale, and a word the locale lacks taken from English.
+ * Not an R function. With {@link toBlocks}, it is what a renderer of one's own (HTML, a spreadsheet) needs.
+ *
+ * @param text A text of a block (a string, `{ label }`, `{ term }`, `{ msg, params }`, `{ join, sep }` or `{ explain, family }`).
+ * @param locale The words: `localeJa()`, a locale of `/locales` or one's own. Default English ({@link localeEn}).
+ * @returns The text in words.
+ * @throws TypeError if `locale` is not a locale object.
+ *
+ * @example
+ * ```ts
+ * const blocks = toBlocks(tTest([5.1, 4.9, 6.2, 5.8], [4.1, 4.5, 5.0, 4.8]));
+ * resolveText(blocks[0].type === "title" ? blocks[0].text : "", localeJa()); // "Welch の 2 標本 t 検定"
+ * resolveText({ label: "pValue" }); // "p-value"
+ * ```
+ *
+ * @category Output
+ */
+export declare function resolveText(text: Text, locale?: FormatLocale): string;
