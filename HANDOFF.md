@@ -1,18 +1,64 @@
 # 引継ぎ: rStats.js (外部レビュー対応 2026-10-30〜11-04、1.0.0 への準備 11-04〜)
 
-## 次のセッション: 1.42.0 = glm.nb (ユーザーの決定 2026-12-10、セッション 69)
+## 1.42.0 = glm.nb: 中心の実装と照合まで済み (2026-12-10、セッション 70)
 
-- **範囲**: MASS の glm.nb だけ (lme4 の glmer.nb は入れない。要望が出たら別の版)。negative.binomial(theta) の family、
-  theta.ml・theta.md・theta.mm、glm.nb、summary・anova (theta つきの尤度比)・logLik・AIC・confint。既存の関数
-  (emmeans、drop1・step・stepAIC、影響の指標、sandwich・coeftest、car の Anova、format) への対応、R の fixture と照合の配列と
-  端のケース (0 の多いデータ、theta→∞、過小分散で theta.ml が止まらない場合)、Linux、手引き 13 章 (計数データ)、
-  日本語版 API、デモ、差異の DB。見積もり 2.5〜3 セッション。
-- 判断の理由: 過分散の計数データの定番。今は quasipoisson・sandwich で代わりになるが、尤度による比較・theta の推定・
-  予測分布はできない。ROADMAP の 4 候補 (glm.nb・nlme・boot・mgcv) で価値とコストの釣り合いが最も良い。
-- 始める前に: Issue・作業ブランチ、Choices をユーザーと確認 (いつもの手順)。R の probe は流す前に
-  `node scripts/r-experiment-check.mjs` を通す (セッション 69 で trace() を使い規則に反した)。
-- セッション 69 のその他: 監査に誤検出の型を教えた、D1405 (O の 50 関数は記録のまま)、D1400 の報告の下書き R070
-  (e1071 の bclust、送る前に ChatGPT で裏取り、送るのはユーザー)。
+**状態**: 公開済みの最新は 1.41.1 のまま。作業ブランチ `dev/glmnb-1.42` (main 328a0e4b から、**手元だけ・未 push**)、Issue #595
+(実験 1・2 の記録をコメント済み)。版・CHANGELOG・文書はまだ触っていない。
+
+**ユーザーの決定 (2026-12-10)**: 範囲は下の「範囲」のまま。Choices 1〜11 (`oracle/glmnb-behaviour.md`) は**すべて推奨どおり**。
+Choices は実験の後にまとめて確認、日本語版 API の訳は私が訳す、token を抑えて効率よく進める。
+
+**済んだこと**
+- R の実験 2 本 (`experiments/glmnb142-probe1/2.R`・`.txt`、ログ `experiments/glmnb142-log.md`)、仕様書 `oracle/glmnb-behaviour.md`。
+- family `"negative.binomial"` (`theta`、glmNb の fit の印 `thetaEstimated`) を `src/models/glmFamily.ts` に。逸脱度は
+  theta < mu/10 で桁落ちしない形 (計数 1e13・theta 0.3 で 3 桁しか残らなかった)。`negativeBinomialLogDensity` (整数でない y も有限)。
+- `src/models/glmNb.ts`: `negativeBinomial`・`thetaMl`・`thetaMd`・`thetaMm`・`glmNb` (式と行列)・`glmNbAnova`。入口は `/regression`。
+  theta のスコアは g(x) = digamma − log と log1pmx の形で大きな theta でも桁が残る。過小分散 (S = Σw((y−mu)²−y) ≤ 0) は
+  theta = Infinity とポアソンの当てはめ。交互の当てはめは theta の相対変化 1e-13 まで (既定 maxit 100)。
+- 既存の関数: `glmAnova` (1 つの fit、R の警告。複数の glmNb の fit は glmNbAnova へ誘導するエラー)、`drop1`・`add1` (theta 固定)、
+  `step`・`stepAIC` (選んだモデルを glmNb で当てはめ直す、逸脱度の列は変化の大きさ)、`extractAIC` (theta を数えない = aic − 2)、
+  影響の指標 (R は negbin でも rstudent などを 1 つ抜きの sigma で割る)、emmeans・vcovHC・coeftest・glmPredict・glmResiduals は
+  変更なしで R と一致。svyglm・geeglm は negative.binomial を断る。
+- fixture `oracle/glmnb142.R` → `test/fixtures/glmnb142.json`、試験 `test/glmnb142.test.ts` (40 件)・`test/glmnb142generics.test.ts`
+  (10 件)。R とは厳しい control で 2e-8、seTheta は 2e-5 (R は Newton の 1 歩手前)、R の既定とは 1e-5。
+- `scripts/option-keys.mjs --write` 済み (glm・svyglm・geeglm の family のキーに theta・thetaEstimated)。
+
+**分かったこと (差異の DB に入れる)**
+- R の glm.nb は 0 の多いデータで既定の初期値が失敗 (theta 344446 = ポアソン、本当の最大は 0.113)。theta.ml も同じデータで
+  厳しい eps だとエラー。MASS への報告の候補 (ユーザーが送る、先に ChatGPT で裏取り)。
+- R は過小分散で反復の上限しだいの theta (1005・440692・2.3e8)、theta.md は 0。
+- R の glm.nb は control を厳しくすると (epsilon 1e-14) 別名の列を見つけられない (QR の tol が epsilon に連動)。
+- R は計数 ×1e12 で NaN。rStats.js は当てはめる (0 を含むと theta は計数とともに下がり続ける: 1.147 → 0.439 (×1e6) → 0.288 (×1e12))。
+- extractAIC は theta を数えず AIC・logLik は数える。car の Anova (II 型) は全体のモデルの theta を固定。
+
+**ユーザーに確かめること**
+- **car の `Anova` は rStats.js では lm だけ** (glm に未対応だった)。HANDOFF の範囲には「car の Anova への対応」とあったが、
+  glm 全体への Anova (II・III 型の LR・Wald・F) は別の機能。推奨: この版には入れず、ROADMAP の候補に (fixture には R の値
+  `generics.Anova2` などを残してある)。
+
+**残り (次のセッション、上から)**
+1. 全体の試験の結果を確かめる (セッション 70 の最後に Mac の Node 24 で流した。結果は下の「全体の試験」)。
+2. format: family の表示 (`Negative Binomial(theta)`)、seTheta・2 x log-lik. の行、8 言語の語 (src/format の各 locale)。
+3. 端のケースの全軸の点検 (記憶 feedback-rstats-comprehensive-edge-checks): 共変量の尺度 1e±150・+1e8・+1e15、重みの尺度
+   1e±200・0 の重み、offset の大きさ、完全な当てはめ、分離に近いデータ (mu → 0)、n が大きい (速さ: thetaMl は 1 回の評価が n)、
+   水準の多い因子、theta が極端 (1e-8〜1e8) の glm、initTheta の端、link sqrt・identity で mu ≤ 0 に出る場合、整数でない y、
+   欠損値、行列の入口。R が崩れる所は不変性で確かめる (test/helpers/metamorphic.ts の監査も glmNb に)。
+4. 網羅の配列 (fuzz1351 の形: oracle/_fuzz1351-regression-*.R と test/fuzz1351-regression-*.test.ts)、全 export の台帳
+   (comparisons.json)、fuzz-coverage (未照合 0)。
+5. 文書: TSDoc の見直し、日本語版 API の訳 (api-ja-extract → stale を私が訳す)、手引き 13 章 (計数データ: ポアソン →
+   過分散の確認 → quasipoisson・負の二項 → theta・LR・emmeans)、README (英日)・llms.txt・対応表、CHANGELOG、差異の DB
+   (D1406〜)、ROADMAP、デモの例 (R の結果も)、大きさの表。
+6. 公開の準備: 版 1.42.0 (demo の VERSION・PREVIOUS)、Mac 全体 (Node 22・24)、Linux x86_64 (Node 22・24) で関係する試験、
+   ユーザーの確認 (端のケースの包括的な点検の答え) → main に commit-tree、CI、タグ、npm の承認、公開後の確認、
+   `archive/glmnb-1.42`。
+
+**範囲** (2026-12-10 に決定): MASS の glm.nb だけ (lme4 の glmer.nb は入れない)。negative.binomial(theta) の family、
+theta.ml・theta.md・theta.mm、glm.nb、summary・anova・logLik・AIC・confint、既存の関数への対応、fixture と網羅の配列と
+端のケース、Linux、手引き 13 章、日本語版 API、デモ、差異の DB。simulate・rnegbin は入れない (Choice 10)。
+
+**作業の道具**: この Mac の非対話シェルの node は 18 なので `fnm exec --using=v24.19.0 -- npx vitest run <files>` /
+`npx tsc --noEmit`。R は `npm run oracle -- glmnb142` (amd64)、probe は `docker run ... rstats-oracle-amd64:4.6.2` に
+experiments を mount。検査器は `deparse` も断る (terms の term.labels で代えた)。
 
 ## 1.41.1 を公開した (2026-12-10、セッション 68)
 
