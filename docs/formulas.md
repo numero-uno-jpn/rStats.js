@@ -77,6 +77,9 @@ Where a transformation cannot be taken, as R: an infinite value (`log(0)`) in a 
 
 A data frame is an object of columns (`{ y: [...], x: [...] }`); `null` or `NaN` is a missing value. Strings and
 booleans are factors.
+A row with a missing value in a variable of the formula is left out of the fit (R's `na.omit`) and recorded in the
+fit's `naAction`; the option `naAction` (`"omit"`, `"exclude"`, `"fail"`, R's `na.action`) chooses, on the fitting
+functions and on the formula forms of the tests ([the analysis guide's chapter 14](guide/14-missing-values.md)).
 
 ## Safe prediction
 

@@ -179,7 +179,7 @@ R の関数から、rStats.js でそれに当たる関数を引くための一�
 | `dummy.coef()` | `dummyCoef` | すべての水準に展開した係数。 |
 | `geepack::geeglm()` | `geeglm` | 一般化推定方程式 (作業相関 independence・exchangeable・ar1・unstructured・userdefined・fixed、サンドイッチ分散) |
 | `getInitial()` | `getInitial` | 自己開始の nls モデルの初期値 (その母数の最小二乗推定値)。 |
-| `MASS::glm.nb()` | `glmNb` | 負の二項回帰の当てはめ (形の母数 theta を最尤法で推定。式とデータ、または行列) |
+| `MASS::glm.nb()` | `glmNb` | 負の二項回帰の当てはめ (形状パラメータ theta を最尤法で推定。式とデータ、または行列) |
 | `glmnet::glmnet()` | `glmnet` | 罰則つき一般化線形モデル (lasso・elastic net・ridge) の λ の経路 (gaussian・binomial・poisson・multinomial) |
 | `line()` | `line` | Tukey の抵抗性直線 (外側の 3 分の 1 のメディアンを通る直線)。 |
 | `loglin()` | `loglin` | 反復比例当てはめによる対数線形モデル (分割表の周辺を指定) |
@@ -187,7 +187,7 @@ R の関数から、rStats.js でそれに当たる関数を引くための一�
 | `stats4::mle()` | `mle` | 負の対数尤度を optim で最小にする最尤推定。 |
 | `model.tables()` | `modelTables` | aov の効果または平均の表。 |
 | `nnet::multinom()` | `multinom` | 多項ロジスティック回帰 (基準カテゴリに対するロジット) |
-| `MASS::negative.binomial()` | `negativeBinomial` | 形の母数を既知とした負の二項の glm の family |
+| `MASS::negative.binomial()` | `negativeBinomial` | 形状パラメータを既知とした負の二項の glm の family |
 | `nls()` | `nls` | 非線形最小二乗法による回帰 (Gauss-Newton・部分線形の plinear・上下限つきの port、自己開始モデル) |
 | `ordinal::nominal_test()` | `clmNominalTest` | 比例オッズの仮定の尤度比検定: 位置の式の各項を 1 つずつ名義の部分へ移す |
 | `MASS::polr()` | `polr` | 累積リンクの順序ロジスティック回帰 (と probit・cloglog・loglog・cauchit) の最尤推定 |
@@ -235,7 +235,7 @@ R の関数から、rStats.js でそれに当たる関数を引くための一�
 | `AER::summary.tobit()` | `tobitSummary` | Tobit 回帰の要約 (Wald の表・尺度・回帰の Wald 検定) |
 | `stats4::summary()` | `mleSummary` | mle の当てはめの係数表: 自由な母数の推定値と標準誤差、-2 logLik。 |
 | `MASS::theta.md()` | `thetaMd` | 逸脱度が残差の自由度に等しくなる theta の推定 |
-| `MASS::theta.ml()` | `thetaMl` | 与えた平均に対する負の二項の形の母数 theta の最尤推定 (標準誤差つき) |
+| `MASS::theta.ml()` | `thetaMl` | 与えた平均に対する負の二項の形状パラメータ theta の最尤推定 (標準誤差つき) |
 | `MASS::theta.mm()` | `thetaMm` | Pearson 統計量が残差の自由度に等しくなる theta のモーメント推定 |
 | `AER::tobit()` | `tobit` | Tobit 回帰 (下限・上限で打ち切られた応答の回帰、survreg の上に作る) |
 | `ordinal::vcov.clm()` | `clmVcov` | 累積リンクモデルの推定値の共分散 |

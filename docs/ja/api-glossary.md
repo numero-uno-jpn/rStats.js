@@ -1025,3 +1025,23 @@
 | naive Bayes classifier | 単純ベイズ分類器 | 1.38.0。`naiveBayes` |
 | Laplace smoothing | ラプラス平滑化 | 1.38.0。`laplace` |
 | optimal one-dimensional k-means | 1 次元の最適な k-means | 1.38.0。`ckmeans` |
+
+### 読みやすい出力・負の二項回帰・欠測値の扱い (1.39.0〜1.43.0)
+
+2026-12-11 に、日本語版 API と `docs/ja` で使っている訳語から書き足しました。
+
+| 英語 | 日本語 | 注記 |
+|---|---|---|
+| readable output (`format`, `print`) | 読みやすい出力 | 1.39.0。`README.ja.md` で使用 |
+| block (`toBlocks`) | ブロック | 1.39.0 |
+| locale (the words of `format`) | 言語、言語の辞書 | 1.39.0〜1.40.0。`localeJa` など。関数名は英字 |
+| dictionary key | 辞書の鍵 | 1.41.1。`resolveText` |
+| renderer of one's own | 独自の描画 | 1.41.1 |
+| negative binomial regression | 負の二項回帰 | 1.42.0。`glmNb` |
+| shape (theta of the negative binomial) | 形状パラメータ theta | 1.42.0。上の規則 10 に合わせた (2026-12-11、「形の母数」から統一) |
+| score (of theta) | スコア | 1.42.0。「スコアの根」 |
+| missing-value action (`na.action`) | 欠測値の扱い | 1.43.0。`naAction` |
+| pad (with missing values; `na.exclude`, `naResid`) | 詰める | 1.43.0。FFT の zero-padding は「ゼロ詰め」 |
+| per-row output | 行ごとの出力 | 1.43.0 |
+| extractor function | 取り出しの関数 | 1.43.0。残差・当てはめ値・影響の指標など |
+| incomplete row | 不完全な行 | 1.43.0 以前から |
