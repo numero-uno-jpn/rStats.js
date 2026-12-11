@@ -7,33 +7,30 @@ ROADMAP.md、作業の細かい記録は experiments/*-log.md。
 
 ## 今の状態 (2026-12-11、セッション 73 の終わり)
 
-- **公開済みの最新: 1.42.1** (main 4c0b0961、タグ v1.42.1)。archive/glmnb-1.42・archive/glm-1.42.1 に作業ブランチ。
-- **1.43.0 (欠損値の点検と修正 + `naAction`) は公開の準備まで済み**。作業ブランチ `dev/na-1.43` (worktree
-  `.claude/worktrees/agent-aaacebacd74322d35`、手元だけ・未 push)。報告書 `briefs/na-143.ja.md`、仕様 `oracle/naaction-behaviour.md`、
-  記録 `experiments/na1422-log.md` (段階 1〜3)。
-  - 段階 1 (予備調査と仕様) と段階 2 (実装) はエージェント A、段階 3 (網羅の配列 fuzz1351-na の 7 part、4664 件、D1421〜D1446) は
-    要点だけを渡した新しいエージェント B。私が点検 (全体の試験を自分でも流した) し、段階 3 の後の決定を直接実装した: ksmooth は
-    欠けた組を除く (D1429)、pairwiseWilcoxTest から継承で入っていた naAction を外した、corTest の naAction は test/naaction143 で
-    照合済みなので網羅の例外に。
-  - ユーザーの決定 (2026-12-11): 予備調査の Choice 1・2・3・5 は推奨、4 は na.exclude を入れる (1.43.0)。仕様の Choice 1〜6 は推奨。
-    段階 2 の 3 点 (naiveBayes の既定は今のまま = R の na.pass と同じ、5 つの検定の式の形に naAction、影響の指標は R の
-    lm.influence と同じ埋め方)。段階 3 の 6 点: D1444 na.interp は未解明として記録し ChatGPT に聞く、D1443 系列の端の NA は次の版の
-    候補、D1436 geeglm は今のまま、D1429 ksmooth は欠けた組を除く、R の誤りの疑い 5 件 (D1431・D1440・D1441・D1442・D1445) は
-    ChatGPT で裏取りしてから決める、corTest・pairwiseWilcoxTest は公開の前に照合。
-  - 取り込み済み: 私のブランチ dev/mass-reports (R075、MASS へのメールの下書き、この HANDOFF の整理) と dev/na-guide14 (手引き
-    14 章)。どちらも手元に残っている (消すかはユーザーに聞く)。
-  - 版 1.43.0 に上げた (package・lock・demo の VERSION と PREVIOUS = v1.42.1・README・api-reference・plotting・大きさの表・
-    CHANGELOG の日付・ROADMAP の現状)。検査 (訳・差異の DB・デモ・網羅) は通過。
+- **公開済みの最新: 1.43.0** (main b1eb7d19、タグ v1.43.0、npm 承認済み、2026-12-11)。欠損値の点検と修正 + `naAction`
+  ("omit"・"exclude"・"fail"、24 の当てはめと 13 の検定の式の形)・`naResid`、差異 D1421〜D1449、手引き 14 章。作業ブランチは
+  archive/na-1.43。Issue はなし。
+  - 公開後の確認済み: レジストリの latest、jsDelivr の 95 ファイル (入口 19・chunk 76) を手元の build とバイト単位で比較して同一、
+    Pages の API (英日) と手引き 14 章 (英日)、公開中のデモ (1.43.0 を読み込み、エラー 0、新しい例 lm-na-exclude が動く)。
+  - 公開の前の独立コードレビューを 2 回 (1 回目 7 件 → 修正のエージェント、2 回目 1 件 (nls の exclude と重み 0) → 私が修正)。
+    レビューで決まったこと (ユーザー、推奨どおり): 重み 0 と exclude の影響の指標は R のまま。nls・geeglm の重み 0 の行 (D1447・
+    D1448) は後の版の候補。MASS の lda の行列の形の na.omit のエラー (D1449、R の誤りの疑い) は ChatGPT で裏取りしてから。
+  - 手元に残っているもの (消すかはユーザーに聞く): dev/na-1.43 (worktree `.claude/worktrees/agent-aaacebacd74322d35`)、
+    dev/mass-reports (メインのチェックアウト)、dev/na-guide14 (worktree `.claude/worktrees/guide14`)。
+- **1.44.0 = サンプルサイズ・検出力の充実** (ユーザーの決定 2026-12-11)。報告書 `briefs/ssize-144.ja.md`、作業ブランチ
+  `dev/ssize-1.44` (worktree `.claude/worktrees/ssize144`、origin/main 4c0b0961 から、手元だけ)。照合のイメージは仮のタグ
+  `rstats-oracle-amd64:4.6.2-ssize` (TrialSize・WebPower を足した)。EZR の 12 項目の式は ChatGPT の答え 2
+  (`experiments/ssize144-ezr-chatgpt-answer2.md`) で揃い、本の数値例 7 件と R で一致。
 - **ChatGPT への依頼 (ユーザーが送る)**: `experiments/na143-chatgpt-request.md` (na.interp の手順と、R の誤りの疑い 5 件の裏取り)。
-  答えは `-answer.md` に保存し、R で確かめてから D1444 と報告の判断に使う。
+  送る前に D1449 (MASS の lda) を足す。答えは `-answer.md` に保存し、R で確かめてから D1444 と報告の判断に使う。
 
 ## 次にやること
 
-1. 全体の試験 (Node 24・22) と Linux の関係するファイル → **ユーザーの確認** (戻れない操作の前に止まる約束) → 公開の手順の 3 から
-   (main に commit-tree → CI → タグ v1.43.0 → npm の承認 → chunk まで含めた公開後の確認 → archive/na-1.43、worktree の片付けは
-   聞いてから)。
-2. ChatGPT の答えが来たら D1444 と 5 件の報告を判断。
-3. 次の版の範囲 (D1443 系列の端の NA、nlme・boot・mgcv など)。
+1. 1.44.0: dev/ssize-1.44 を新しい main (b1eb7d19) の上に載せ直し、イメージを本来のタグへ (既存の fixture が変わらないことを
+   確かめる)。段階 1 (仕様: TrialSize・WebPower のヘルプと R の出力、EZR の式、選択デザインの 0 奏効の同点、非劣性のマージンの
+   向き、Choices) から。
+2. ChatGPT の答えが来たら D1444 と報告の判断 (D1431・D1440・D1441・D1442・D1445・D1449)。
+3. その後の候補: D1443 系列の端の NA、D1447・D1448 (重み 0 の行)、nlme・boot・mgcv など。
 
 ## ユーザーがすること (待ち)
 
