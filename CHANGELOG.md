@@ -77,6 +77,9 @@ Missing values: R's `na.action` on the fitting functions, and missing group labe
 - `naAction: "fail"` of the tests' formula forms found the formula's columns by their names in its text: the columns
   of `.` were missed and a column named as a function (`log` in `log(y) ~ g`) was checked. It now takes the variables
   of the parsed formula (the response's, `Pair(a, b)`'s, the right-hand side's, `.`, the block of `y ~ g | b`).
+- `naAction: "fail"` of `coxph`, `survreg`, `tobit`, `glmer`, `clmm` and `coxme` was decided after the fit, so that
+  another error of the fit (for instance no rows left) could come first; a missing value in a variable of the
+  formula now throws before the fit, as R's.
 
 ### Changed results
 

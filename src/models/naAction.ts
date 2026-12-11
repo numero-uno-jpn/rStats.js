@@ -91,12 +91,33 @@ export function naActionOption(value: unknown, fn: string, withExclude = true): 
  */
 export function testNaFail(formula: string, data: object, value: unknown, fn: string): void {
   if (naActionOption(value, fn, false) !== "fail") return;
-  const named = formulaColumns(formula, Object.keys(data));
+  failOnColumns(formulaColumns(formula, Object.keys(data)), data);
+}
+
+/** R's error "missing values in object" when a named column of the data has a missing value (NaN, null, undefined) */
+function failOnColumns(named: readonly string[], data: object): void {
   const miss = (v: unknown): boolean => v === null || v === undefined || (typeof v === "number" && Number.isNaN(v));
   for (const k of named) {
     const col = (data as Record<string, ArrayLike<unknown>>)[k]!;
     for (let i = 0; i < col.length; i++) if (miss(col[i])) throw new RangeError("missing values in object");
   }
+}
+
+/**
+ * "fail" checked before a fit on the variables of its formula (a row with a missing value there is a row the fit
+ * leaves out), so that a fit that would leave out rows is not run (1.43.0 review); withNaAction checks the rows the fit
+ * used after it (weights, offsets and other variables given in the options). A formula the parser does not take is
+ * left to the fit.
+ */
+export function failBeforeFit(formula: string, data: object, options: { naAction?: unknown } | undefined, fn: string): void {
+  if (naActionOption(options?.naAction, fn) !== "fail") return;
+  let named: string[];
+  try {
+    named = formulaColumns(formula, Object.keys(data));
+  } catch {
+    return;
+  }
+  failOnColumns(named, data);
 }
 
 /**

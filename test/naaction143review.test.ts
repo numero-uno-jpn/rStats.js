@@ -9,6 +9,12 @@ import { lda } from "../src/multivariate/lda.js";
 import { friedmanTest, kruskalTest } from "../src/htest/rankTests.js";
 import { tTest } from "../src/htest/tTest.js";
 import { wilcoxTest } from "../src/htest/wilcoxTest.js";
+import { coxph } from "../src/models/coxph.js";
+import { survreg } from "../src/models/survreg.js";
+import { tobit } from "../src/models/tobit.js";
+import { glmer } from "../src/models/glmer.js";
+import { clmm } from "../src/models/clmm.js";
+import { coxme } from "../src/models/coxme.js";
 import { naResid } from "../src/models/naAction.js";
 import { lm } from "../src/models/lm.js";
 import { lmCooksDistance, lmHatvalues, lmRstandard, lmRstudent } from "../src/models/lmInfluence.js";
@@ -171,4 +177,23 @@ describe("the formula tests' fail: exactly the variables of the formula (parsed 
     expect(() => friedmanTest("y ~ g | b", d, { naAction: "fail" })).not.toThrow();
     expect(() => friedmanTest("y ~ g | b", { ...d, b: [1, 1, 1, 2, NaN, 2] }, { naAction: "fail" })).toThrow("missing values in object");
   });
+});
+
+describe("fail before the fit for coxph, survreg, tobit, glmer, clmm, coxme", () => {
+  // every value of x missing: without "fail" the fit has no rows (some other error); with it R's error comes first
+  const n = 12;
+  const d = {
+    t: Array.from({ length: n }, (_, i) => 1 + i), s: Array.from({ length: n }, (_, i) => (i % 3 === 0 ? 0 : 1)),
+    x: new Array<number>(n).fill(NaN), g: Array.from({ length: n }, (_, i) => String(i % 3)),
+    o: Array.from({ length: n }, (_, i) => String(1 + (i % 3))), k: Array.from({ length: n }, (_, i) => i % 2),
+  };
+  const fits: [string, () => unknown][] = [
+    ["coxph", () => coxph("Surv(t, s) ~ x", d, { naAction: "fail" })],
+    ["survreg", () => survreg("Surv(t, s) ~ x", d, { naAction: "fail" })],
+    ["tobit", () => tobit("t ~ x", d, { naAction: "fail" })],
+    ["glmer", () => glmer("k ~ x + (1 | g)", d, { family: "binomial", naAction: "fail" })],
+    ["clmm", () => clmm("o ~ x + (1 | g)", d, { naAction: "fail" })],
+    ["coxme", () => coxme("Surv(t, s) ~ x + (1 | g)", d, { naAction: "fail" })],
+  ];
+  for (const [name, fit] of fits) it(name, () => expect(fit).toThrow("missing values in object"));
 });

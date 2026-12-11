@@ -346,3 +346,7 @@ na.exclude; glm(y ~ X) with a matrix X and na.action). Tests: test/naaction143re
    parses the formula (bars allowed for y ~ g | b; Pair(a, b) read as cbind(a, b)) and takes the response's
    variables and the right-hand side's (a call's arguments, `.` as dotColumns). No R probe (na.fail acts on the model
    frame's variables, which are these).
+7. "fail" after the fit in coxph, survreg, tobit, glmer, clmm and coxme. Fixed: failBeforeFit (naAction.ts) checks
+   the formula's variables (formulaColumns of fix 6; a formula the parser does not take is left to the fit) before
+   the fit; withNaAction still checks the rows used after it (weights and other variables of the options). Test:
+   every x missing gives "missing values in object" (without the check, each fit's own error came first).
