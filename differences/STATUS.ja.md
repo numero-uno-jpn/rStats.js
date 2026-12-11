@@ -2,7 +2,7 @@
 
 このディレクトリのデータベースから `node scripts/differences.mjs render` で生成しています。直接は編集しません。仕組みは [README.ja.md](README.ja.md)、文書は [docs/ja/differences-from-r.md](../docs/ja/differences-from-r.md)、[一覧の画面](../docs/differences/index.html)。
 
-項目 1449 件 (箇条書き 1007、表の行 442)、報告 75 件。
+項目 1449 件 (箇条書き 1007、表の行 442)、報告 76 件。
 
 ## 分類ごと
 
@@ -21,8 +21,8 @@
 | 判定 | 件数 | 意味 |
 |---|---|---|
 | `n/a` | 1321 | 該当しない |
-| `suspected` | 70 | 疑い |
-| `confirmed` | 51 | 確定 |
+| `suspected` | 68 | 疑い |
+| `confirmed` | 53 | 確定 |
 | `not-a-bug` | 6 | 誤りではない |
 | `undecided` | 1 | 調査中 |
 
@@ -200,20 +200,20 @@
 | `cancellation` | 82 | 引き算や近い値による桁落ち | 37 | 15 | 3 | 19 | 3 |  | 5 |
 | `overflow` | 310 | 倍精度の範囲を超える桁あふれ・アンダーフロー | 47 | 190 | 5 | 63 | 1 |  | 4 |
 | `scale` | 163 | 単位への不変性: 10 や 2 の冪倍したデータ、大きな共通の値 | 19 | 95 | 2 | 45 |  |  | 2 |
-| `ties` | 64 | 同順位 | 2 | 12 | 8 | 32 | 5 | 3 | 2 |
+| `ties` | 65 | 同順位 | 2 | 12 | 9 | 32 | 5 | 3 | 2 |
 | `degenerate` | 219 | 退化した入力: 分散 0、定数、完全な当てはめ、特異行列、1 群・1 観測、空 | 16 | 56 | 17 | 107 | 9 | 2 | 12 |
 | `missing` | 140 | 欠測値 (データの NA・NaN) | 1 | 53 | 11 | 66 | 4 | 2 | 3 |
 | `infinite-input` | 17 | データの無限大 |  | 2 |  | 14 | 1 |  |  |
 | `validation` | 198 | 入力の検査: 一方でエラー、他方で通るもの | 5 | 25 | 12 | 145 | 9 | 1 | 1 |
 | `convergence` | 224 | 反復と最適化: 止まる所、最大点、初期値 | 42 | 50 | 16 | 91 | 9 | 4 | 12 |
-| `random` | 115 | 乱数: R の乱数列、乱数を使う算法、シミュレーション、ブートストラップ、並べ替え | 10 | 19 | 12 | 66 | 3 | 5 |  |
-| `exact` | 47 | 一方が近似する所での厳密な計算 (厳密な分布、有理数、double-double) | 20 | 8 | 4 | 12 | 3 |  |  |
+| `random` | 116 | 乱数: R の乱数列、乱数を使う算法、シミュレーション、ブートストラップ、並べ替え | 10 | 19 | 13 | 66 | 3 | 5 |  |
+| `exact` | 46 | 一方が近似する所での厳密な計算 (厳密な分布、有理数、double-double) | 20 | 8 | 3 | 12 | 3 |  |  |
 | `large` | 66 | 大きな規模: 速さ、メモリ、大きさの上限 | 8 | 11 | 9 | 37 | 1 |  |  |
 | `interface` | 89 | 入出力: 名前、引数、オプション、結果の形 | 1 | 15 | 5 | 62 | 4 | 2 |  |
 | `output` | 193 | メッセージ、警告、表示、ラベル | 6 | 37 | 15 | 117 | 8 | 2 | 8 |
 | `intervals` | 133 | 信頼区間と予測区間 | 15 | 33 | 17 | 54 | 7 | 5 | 2 |
 | `p-values` | 95 | p 値と検定統計量 | 18 | 14 | 12 | 45 | 6 |  |  |
-| `r-version` | 65 | R やパッケージの版による | 24 | 11 | 14 | 11 | 4 |  | 1 |
+| `r-version` | 66 | R やパッケージの版による | 24 | 11 | 15 | 11 | 4 |  | 1 |
 | `platform` | 9 | 環境による (FMA、libm、x86_64 と arm64、BLAS) |  |  | 1 | 6 | 1 |  | 1 |
 | `lookup-table` | 1 | 定数や臨界値の表 |  |  |  | 1 |  |  |  |
 | `weights` | 140 | 重み (ケース・度数・抽出) | 10 | 37 | 8 | 73 | 4 | 5 | 3 |
@@ -338,15 +338,16 @@
 | R073 | MASS | theta.md() returns 0 when the deviance stays below dfr (no root), the opposite end | 文案あり |  |  | D1408 |
 | R074 | MASS | theta.ml(limit = 1) fails with "object 'i' not found" | 文案あり |  |  | D1406 |
 | R075 | MASS | The negative binomial deviance takes y log(max(1, y)/mu): not a deviance for 0 < y < 1 | 文案あり |  |  | D1409 |
+| R076 | MASS | lda on a matrix with na.action = na.omit or na.exclude stops with non-conformable arrays | 文案あり |  |  | D1449 |
 
 ## R の誤りが疑われる・確かめられた項目
 
 | 番号 | 判定 | パッケージ | 報告 | 本文 |
 |---|---|---|---|---|
-| D1431 | 疑い | DescTools |  | 欠測のある DescTools の JonckheereTerpstraTest (jonckheereTest、1.43.0): x や群に NA があると p 値が負になります … |
+| D1431 | 確定 | DescTools |  | 欠測のある DescTools の JonckheereTerpstraTest (jonckheereTest、1.43.0): DescTools は x や群に NA のある観測を除きます (p … |
 | D1440 | 疑い | base-r |  | na.action "na.omit" の runmed (runmed、1.43.0): R の説明では欠測を除いて移動中央値を計算し NA を戻しますが、既定の endrule = "median" … |
 | D1441 | 疑い | base-r |  | 欠測のあるデータの fft (fft、1.43.0): R の fft は一部の周波数 (48 のうち 2 つ、-7.524) で有限の値を、他で NA を … |
-| D1442 | 疑い | forecast |  | 端の誤差が欠測の dm.test (dmTest、1.43.0): forecast の dm.test は欠測の差を自己共分散から除きますが、その和を割る数と 小標本の補正に欠測を含む長さ (n) … |
+| D1442 | 確定 | forecast |  | 端の誤差が欠測の dm.test (dmTest、1.43.0): forecast の dm.test は欠測の差を自己共分散から除きますが、その和を割る数と 小標本の補正に欠測を含む長さ (n) … |
 | D1445 | 疑い |  |  | use "everything" での欠測のある変数を含む行列の cor (cor、1.43.0): R は欠測のある列 (値がすべて欠測の列も。その列の 他の要素は NA、use = … |
 | D1121 | 疑い | base-r |  | クラス数が整数でなく、人数がクラス数より多いときの pbirthday (pbirthday, 1.35.1): R の積 1 − Π(1 − i/c) は負の因子を通って Inf になります … |
 | D0061 | 確定 | base-r | R043 | fisher.test (2 x 2) と mantelhaen.test(exact = TRUE) の条件付き最尤推定値と信頼限界 — psi の [0, 1] か 1/psi の [eps, 1] … |
@@ -376,7 +377,7 @@
 | D0374 | 確定 |  | R037 | integrate(f, 0, -Inf)、integrate(f, Inf, 1)、integrate(f, Inf, -Inf)、integrate(f, Inf, Inf) — (0, Inf)、(-Inf … |
 | D1010 | 疑い | survival |  | x2 が定数 (またはリスク集合の中で情報がない) の coxph(Surv(t, s) ~ x1 + x2) で、fit が反復切れになるとき (x1 が事象を順に並べる) — x2 の係数を 0 … |
 | D1014 | 疑い | survival |  | summary(coxph(Surv(t, s) ~ x1 + f + offset(x2), robust = TRUE)) の頑健なスコア検定 — 初期値でのスコア残差に offset を含めない (1.34.1 … |
-| D1449 | 疑い | MASS |  | 行列に na.omit・na.exclude を渡した MASS の lda (lda、1.43.0): x かグループに欠損があると、lda(x, grouping, na.action = na.omit) と … |
+| D1449 | 疑い | MASS | R076 | 行列に na.omit・na.exclude を渡した MASS の lda (lda、1.43.0): x かグループに欠損があると、lda(x, grouping, na.action = na.omit) と … |
 | D0989 | 確定 | base-r | R036 | qbeta(p, 0, 0, lower.tail = FALSE) (Beta(0, 0): 0 と 1 に 1/2 ずつ): R は下側の答えを返します (p = 0.25 で 0)。rStats.js … |
 | D1082 | 疑い | TOSTER | R067 | bootTTOST (TOSTER の boot_t_TOST、1.35.0) は、各再標本をそれ自身の標準誤差でスチューデント化します (Efron and Tibshirani 1993 のアルゴリズム … |
 | D1087 | 確定 | mcr |  | 傾きが数千の大きさの "TS" の mcreg: mcr の既定の準線形のアルゴリズム (methodlarge = TRUE) は、2 点間の傾きの中央値を外すことがあります。20 点で y を 1000 … |
@@ -531,17 +532,17 @@
 - R073 draft: decide whether to send (MASS: theta.md() returns 0 when the deviance stays below dfr (no root), the opposite end)
 - R074 draft: decide whether to send (MASS: theta.ml(limit = 1) fails with "object 'i' not found")
 - R075 draft: decide whether to send (MASS: The negative binomial deviance takes y log(max(1, y)/mu): not a deviance for 0 < y < 1)
-- D1431 r-bug (suspected) without a report: - **DescTools' JonckheereTerpstraTest with a missing value** (`jonckheereTest`, 
+- R076 draft: decide whether to send (MASS: lda on a matrix with na.action = na.omit or na.exclude stops with non-conformable arrays)
+- D1431 r-bug (confirmed) without a report: - **DescTools' JonckheereTerpstraTest with a missing value** (`jonckheereTest`, 
 - D1440 r-bug (suspected) without a report: - **runmed with na.action "na.omit"** (`runmed`, 1.43.0): R's documentation says
 - D1441 r-bug (suspected) without a report: - **fft of data with a missing value** (`fft`, 1.43.0): R's `fft` gives finite v
-- D1442 r-bug (suspected) without a report: - **dm.test with a missing error at an end** (`dmTest`, 1.43.0): forecast's `dm.
+- D1442 r-bug (confirmed) without a report: - **dm.test with a missing error at an end** (`dmTest`, 1.43.0): forecast's `dm.
 - D1445 r-bug (suspected) without a report: - **cor of a matrix with a variable that is missing, under use "everything"** (`
 - D1121 r-bug (suspected) without a report: - **pbirthday with a non-integer number of classes and more people than classes*
 - D0078 r-bug (confirmed) without a report: | `wilcox.test(x, conf.int = TRUE)` (one sample or paired), exact with ties or z
 - D1025 r-bug (confirmed) without a report: | `rma(yi, vi, mods = x, intercept = FALSE)` | QE is not the sum of the model's 
 - D1010 r-bug (suspected) without a report: | `coxph(Surv(t, s) ~ x1 + x2)` with x2 constant (or without information in the 
 - D1014 r-bug (suspected) without a report: | `summary(coxph(Surv(t, s) ~ x1 + f + offset(x2), robust = TRUE))`'s robust sco
-- D1449 r-bug (suspected) without a report: - **MASS's lda on a matrix with na.omit or na.exclude** (`lda`, 1.43.0): `lda(x,
 - D1087 r-bug (confirmed) without a report: - **mcreg with "TS" and slopes in the thousands:** mcr's default quasilinear alg
 - D1069 r-bug (suspected) without a report: - **mcreg with "PaBaLarge" and too few points** (1.35.0): where Passing-Bablok's
 - D1317 r-bug (suspected) without a report: - **Paired summary statistics with n1 ≠ n2** (the TOSTER-style tests, 1.35.1): T

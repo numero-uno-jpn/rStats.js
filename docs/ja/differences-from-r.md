@@ -101,7 +101,7 @@ R (またはパッケージ) の結果や式が誤っている。rStats.js は�
 | D1317 | 1.35.1 | n1 ≠ n2 の対応のある要約統計量 | (TOSTER 方式の検定, 1.35.1): TOSTER の t 検定は小さいほうの n を使います ("Unequal number of pairs; using smallest n") が、標準化された差は n1 を使います (t 検定の df 19 に対して df 39)。rStats.js は全体で小さいほうの n を使います。 | R: TOSTER; R の誤り: 疑い |
 | D1328 | 1.35.1 | 段階的減少の傾向検定での最初の用量の置換 p 値 | : PMCMRplus は対立仮説にかかわらず min(1, 2 P(Z ≥ z)) をとり、負の統計量ではすべて 1 になります。rStats.js は両側の正規 p 値 2Φ(−\|z\|) を返します (文書化済み)。 | R: PMCMRplus; R の誤り: 疑い |
 | D1353 | 1.35.1 | ブートストラップを使った 2 つの ROC 曲線の検出力 | (`powerRocTest`, 1.35.1): pROC はブートストラップを 1 回だけ引き (その次の一様乱数は最初の曲線の var の後のもの)、差の分散は負または外れています (検出力は "NaNs produced" とともに NaN)。rStats.js は var、var、cov をブートストラップします。 | R: pROC; R の誤り: 疑い |
-| D1431 | 1.35.1 | 欠測のある DescTools の JonckheereTerpstraTest | (`jonckheereTest`、1.43.0): x や群に NA があると p 値が負になります(-1.74、-0.17。正確な分布が欠測の観測も数える)。rStats.js は欠けた組を除き、p 値はそれらを除いたデータの p 値と同じです。experiments/fuzz1351-na-group.R (1.43.0)。 | R: DescTools; R の誤り: 疑い |
+| D1431 | 1.35.1 | 欠測のある DescTools の JonckheereTerpstraTest | (`jonckheereTest`、1.43.0): DescTools は x や群に NA のある観測を除きます(p 値はそれを除いたデータの p 値と同じ)。rStats.js も同じです。網羅の配列で見た負の p 値 (-1.74、-0.17) は D0263 (R 4.6 での正確な p 値、報告 R015) のもので、欠測がなくても起きます (同順位のない 3 個ずつの 3 群で -0.196。並べ替えの正確な p 値は 0.0036)。experiments/na143-chatgpt-check2.R、experiments/fuzz1351-na-group.R (1.43.0)。 | R: DescTools; R の誤り: 確定 |
 
 <a id="r-bug-multiple-comparisons"></a>
 
@@ -225,7 +225,7 @@ R (またはパッケージ) の結果や式が誤っている。rStats.js は�
 | D1391 | 1.38.0 | 文字列の予測変数と laplace の naiveBayes | (`naiveBayes`、1.38.0): e1071 1.7.17 は条件つき確率を (度数 + laplace) / (n + laplace × 水準の数) で平滑化しますが、文字列の列 (因子でない) では水準の数を 0 とするので、ある級での確率の和が 1 を超えます (1.5 の例も)。因子と論理値は説明どおりです。rStats.js は文字列の列を、その異なる値を水準とする因子と同じに平滑化します。 | R: e1071; R の誤り: 確定 |
 | D1393 | 1.38.0 | データの外に区切りを返す classInt の fisher | (`classIntervals`、1.38.0): 小さな値 (1e-5 程度、同順位・外れ値あり、largeN で標本化) で、classInt 0.4.11 の fisher は区切り 0, 5.0e30, -5.0e30, -5.7e-6, 3.8e-4 を返しました。順序が乱れ、データから遠く外れています。rStats.js は同じ標本の最適な区切りを返します。 | R: classInt; R の誤り: 確定 |
 | D1400 | 1.38.0 | 1e300 や 1e-300 付近での classInt の bclust | (`classIntervals`、1.38.0): 1e300 付近では hclust が無限大の距離で 2 回止まり、R のメモリが壊れたまま残ります。後の `gc()` で R が abort します (x86_64 の R 4.6.2、classInt 0.4.11、e1071 1.7.17。classInt が渡す jitter した111 個の値では、e1071 の `bclust` 単独でも起きます。報告 R070)。1e-300 付近では距離が 0 になり、"bclust failed after jittering" で失敗します。rStats.js は区切りを返します。 | R: classInt, e1071; R の誤り: 確定; 報告: R070 |
-| D1449 | 1.43.0 | 行列に na.omit・na.exclude を渡した MASS の lda | (`lda`、1.43.0): x かグループに欠損があると、`lda(x, grouping, na.action = na.omit)` と `na.exclude` は ("groups p q are empty" の警告の後に) "non-conformable arrays" で止まり、predict を通しても同じです。`na.fail` は "missing values in object"、既定は "infinite, NA or NaN values in 'x'" です。rStats.js の行列の形は "omit" と"exclude" で欠けた行を除き ("exclude" では埋め)、naAction なしと "fail" では R と同じエラーです。experiments/na143-review-probe2.R。 | R: MASS; R の誤り: 疑い |
+| D1449 | 1.43.0 | 行列に na.omit・na.exclude を渡した MASS の lda | (`lda`、1.43.0): x かグループに欠損があると、`lda(x, grouping, na.action = na.omit)` と `na.exclude` は ("groups p q are empty" の警告の後に) "non-conformable arrays" で止まり、predict を通しても同じです。`na.fail` は "missing values in object"、既定は "infinite, NA or NaN values in 'x'" です。rStats.js の行列の形は "omit" と"exclude" で欠けた行を除き ("exclude" では埋め)、naAction なしと "fail" では R と同じエラーです。experiments/na143-review-probe2.R。 | R: MASS; R の誤り: 疑い; 報告: R076 |
 
 <a id="r-bug-time-series"></a>
 
@@ -251,7 +251,7 @@ R (またはパッケージ) の結果や式が誤っている。rStats.js は�
 | D1251 | 1.35.1 | h が 1 未満の fourier | (`fourier`, 1.35.1): rStats.js ではエラーです。R の行 n + 1 から n + h は逆順に数えます (h = 0 では行 n + 1 と n、h = −1 では 3 行)。 | R: R 本体; R の誤り: 疑い |
 | D1252 | 1.35.1 | lambda·z + 1 < 0 での invBoxCox のバイアス調整 | (`invBoxCox`, 1.35.1): rStats.js の b (1 + fvar (1 − lambda) / (2 (lambda z + 1)²)) は、符号を保つ逆変換の Taylor 調整です。R は b^(2 lambda) で割りますが、その符号は 2 lambda が奇数のとき誤りで、小数のとき NaN です (lambda 1.5、z = −3: R は −2.3287、rStats.js は −2.2817、調整なしは −2.3052)。 | R の誤り: 疑い |
 | D1441 | 1.35.1 | 欠測のあるデータの fft | (`fft`、1.43.0): R の `fft` は一部の周波数 (48 のうち 2 つ、-7.524) で有限の値を、他で NA を返します。離散フーリエ変換のどの係数もすべての値によるので、rStats.js はすべて NaN を返します。experiments/fuzz1351-na-ts.R (1.43.0)。 | R: R 本体; R の誤り: 疑い |
-| D1442 | 1.35.1 | 端の誤差が欠測の dm.test | (`dmTest`、1.43.0): forecast の `dm.test` は欠測の差を自己共分散から除きますが、その和を割る数と小標本の補正に欠測を含む長さ (n) を使い、統計量は観測された k 個の差のものの sqrt(k / (k - 1)) 倍になります (k = 47 で 4.93 に対し4.98)。rStats.js は観測された差を使います (meanf の D0807 と同じ)。experiments/fuzz1351-na-ts.R (1.43.0)。 | R: forecast; R の誤り: 疑い |
+| D1442 | 1.35.1 | 端の誤差が欠測の dm.test | (`dmTest`、1.43.0): forecast の `dm.test` は欠測の差を自己共分散から除きますが、その和を割る数と小標本の補正に欠測を含む長さ (n) を使い、統計量は観測された k 個の差のものの sqrt(k / (k - 1)) 倍になります (k = 47 で 4.93 に対し4.98)。rStats.js は観測された差を使います (meanf の D0807 と同じ)。experiments/fuzz1351-na-ts.R (1.43.0)。 | R: forecast; R の誤り: 確定 |
 
 <a id="r-bug-smoothing"></a>
 

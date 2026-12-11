@@ -2,7 +2,7 @@
 
 Generated from the database in this directory by `node scripts/differences.mjs render`; do not edit. How the database works: [README.md](README.md). The documents: [docs/differences-from-r.md](../docs/differences-from-r.md), [viewer](../docs/differences/index.html).
 
-1449 entries (1007 list items, 442 table rows) and 75 reports.
+1449 entries (1007 list items, 442 table rows) and 76 reports.
 
 ## By class
 
@@ -21,8 +21,8 @@ Generated from the database in this directory by `node scripts/differences.mjs r
 | Verdict | Entries | Meaning |
 |---|---|---|
 | `n/a` | 1321 | not a question of a bug in R |
-| `suspected` | 70 | an error in R is suspected (from the output; not yet confirmed) |
-| `confirmed` | 51 | an error in R confirmed (by reading R's source outside the clean room, by the maintainer, or by a fix in R) |
+| `suspected` | 68 | an error in R is suspected (from the output; not yet confirmed) |
+| `confirmed` | 53 | an error in R confirmed (by reading R's source outside the clean room, by the maintainer, or by a fix in R) |
 | `not-a-bug` | 6 | R's behaviour is intended or defensible |
 | `undecided` | 1 | under investigation |
 
@@ -200,20 +200,20 @@ The `topic:` tags: properties across areas, from fixed patterns on the text and 
 | `cancellation` | 82 | digits lost by subtraction or near-equal values | 37 | 15 | 3 | 19 | 3 |  | 5 |
 | `overflow` | 310 | overflow and underflow beyond the double range | 47 | 190 | 5 | 63 | 1 |  | 4 |
 | `scale` | 163 | invariance under the units: data scaled by powers of ten or two, a large common value | 19 | 95 | 2 | 45 |  |  | 2 |
-| `ties` | 64 | ties and tied ranks | 2 | 12 | 8 | 32 | 5 | 3 | 2 |
+| `ties` | 65 | ties and tied ranks | 2 | 12 | 9 | 32 | 5 | 3 | 2 |
 | `degenerate` | 219 | degenerate input: zero variance, constant data, perfect fits, singular matrices, a single group or observation, empty input | 16 | 56 | 17 | 107 | 9 | 2 | 12 |
 | `missing` | 140 | missing values (NA, NaN in data) | 1 | 53 | 11 | 66 | 4 | 2 | 3 |
 | `infinite-input` | 17 | infinite values in the data |  | 2 |  | 14 | 1 |  |  |
 | `validation` | 198 | checking of the input: what is an error in one and accepted in the other | 5 | 25 | 12 | 145 | 9 | 1 | 1 |
 | `convergence` | 224 | iterations and optimisers: where they stop, maxima, starting values | 42 | 50 | 16 | 91 | 9 | 4 | 12 |
-| `random` | 115 | random numbers: R's streams, randomised algorithms, simulations, bootstraps, permutations | 10 | 19 | 12 | 66 | 3 | 5 |  |
-| `exact` | 47 | exact computation where the other side approximates (exact distributions, rationals, double-double) | 20 | 8 | 4 | 12 | 3 |  |  |
+| `random` | 116 | random numbers: R's streams, randomised algorithms, simulations, bootstraps, permutations | 10 | 19 | 13 | 66 | 3 | 5 |  |
+| `exact` | 46 | exact computation where the other side approximates (exact distributions, rationals, double-double) | 20 | 8 | 3 | 12 | 3 |  |  |
 | `large` | 66 | large sizes: performance, memory, limits on sizes | 8 | 11 | 9 | 37 | 1 |  |  |
 | `interface` | 89 | the interface: names, arguments, options, the shape of results | 1 | 15 | 5 | 62 | 4 | 2 |  |
 | `output` | 193 | messages, warnings, printing and labels | 6 | 37 | 15 | 117 | 8 | 2 | 8 |
 | `intervals` | 133 | confidence and prediction intervals | 15 | 33 | 17 | 54 | 7 | 5 | 2 |
 | `p-values` | 95 | p-values and test statistics | 18 | 14 | 12 | 45 | 6 |  |  |
-| `r-version` | 65 | depends on the version of R or of the package | 24 | 11 | 14 | 11 | 4 |  | 1 |
+| `r-version` | 66 | depends on the version of R or of the package | 24 | 11 | 15 | 11 | 4 |  | 1 |
 | `platform` | 9 | depends on the platform (FMA, libm, x86_64 against arm64, BLAS) |  |  | 1 | 6 | 1 |  | 1 |
 | `lookup-table` | 1 | tables of constants or critical values |  |  |  | 1 |  |  |  |
 | `weights` | 140 | weights (case, frequency, sampling) | 10 | 37 | 8 | 73 | 4 | 5 | 3 |
@@ -338,15 +338,16 @@ The `topic:` tags: properties across areas, from fixed patterns on the text and 
 | R073 | MASS | theta.md() returns 0 when the deviance stays below dfr (no root), the opposite end | draft |  |  | D1408 |
 | R074 | MASS | theta.ml(limit = 1) fails with "object 'i' not found" | draft |  |  | D1406 |
 | R075 | MASS | The negative binomial deviance takes y log(max(1, y)/mu): not a deviance for 0 < y < 1 | draft |  |  | D1409 |
+| R076 | MASS | lda on a matrix with na.action = na.omit or na.exclude stops with non-conformable arrays | draft |  |  | D1449 |
 
 ## Entries with a suspected or confirmed bug in R
 
 | Id | Verdict | Package | Reports | Text |
 |---|---|---|---|---|
-| D1431 | suspected | DescTools |  | DescTools' JonckheereTerpstraTest with a missing value (jonckheereTest, 1.43.0): with an NA in x or in the … |
+| D1431 | confirmed | DescTools |  | DescTools' JonckheereTerpstraTest with a missing value (jonckheereTest, 1.43.0): DescTools leaves out an … |
 | D1440 | suspected | base-r |  | runmed with na.action "na.omit" (runmed, 1.43.0): R's documentation says the missing values are omitted, the … |
 | D1441 | suspected | base-r |  | fft of data with a missing value (fft, 1.43.0): R's fft gives finite values at some frequencies (two of 48 … |
-| D1442 | suspected | forecast |  | dm.test with a missing error at an end (dmTest, 1.43.0): forecast's dm.test leaves the missing difference out … |
+| D1442 | confirmed | forecast |  | dm.test with a missing error at an end (dmTest, 1.43.0): forecast's dm.test leaves the missing difference out … |
 | D1445 | suspected |  |  | cor of a matrix with a variable that is missing, under use "everything" (cor, 1.43.0): R puts 1 on the … |
 | D1121 | suspected | base-r |  | pbirthday with a non-integer number of classes and more people than classes (pbirthday, 1.35.1): R's product … |
 | D0061 | confirmed | base-r | R043 | fisher.test (2 x 2) and mantelhaen.test(exact = TRUE): the conditional MLE and the confidence limits — … |
@@ -376,7 +377,7 @@ The `topic:` tags: properties across areas, from fixed patterns on the text and 
 | D0374 | confirmed |  | R037 | integrate(f, 0, -Inf), integrate(f, Inf, 1), integrate(f, Inf, -Inf), integrate(f, Inf, Inf) — the integral … |
 | D1010 | suspected | survival |  | coxph(Surv(t, s) ~ x1 + x2) with x2 constant (or without information in the risk sets) when the fit runs out … |
 | D1014 | suspected | survival |  | summary(coxph(Surv(t, s) ~ x1 + f + offset(x2), robust = TRUE))'s robust score test — without the offset in … |
-| D1449 | suspected | MASS |  | MASS's lda on a matrix with na.omit or na.exclude (lda, 1.43.0): lda(x, grouping, na.action = na.omit) and … |
+| D1449 | suspected | MASS | R076 | MASS's lda on a matrix with na.omit or na.exclude (lda, 1.43.0): lda(x, grouping, na.action = na.omit) and … |
 | D0989 | confirmed | base-r | R036 | qbeta(p, 0, 0, lower.tail = FALSE) (Beta(0, 0): mass 1/2 at 0 and at 1): R gives the lower-tail answer (0 for … |
 | D1082 | suspected | TOSTER | R067 | bootTTOST (TOSTER's boot_t_TOST, 1.35.0) studentizes each resample by its own standard error (Efron and … |
 | D1087 | confirmed | mcr |  | mcreg with "TS" and slopes in the thousands: mcr's default quasilinear algorithm (methodlarge = TRUE) can … |
@@ -531,17 +532,17 @@ The `topic:` tags: properties across areas, from fixed patterns on the text and 
 - R073 draft: decide whether to send (MASS: theta.md() returns 0 when the deviance stays below dfr (no root), the opposite end)
 - R074 draft: decide whether to send (MASS: theta.ml(limit = 1) fails with "object 'i' not found")
 - R075 draft: decide whether to send (MASS: The negative binomial deviance takes y log(max(1, y)/mu): not a deviance for 0 < y < 1)
-- D1431 r-bug (suspected) without a report: - **DescTools' JonckheereTerpstraTest with a missing value** (`jonckheereTest`, 
+- R076 draft: decide whether to send (MASS: lda on a matrix with na.action = na.omit or na.exclude stops with non-conformable arrays)
+- D1431 r-bug (confirmed) without a report: - **DescTools' JonckheereTerpstraTest with a missing value** (`jonckheereTest`, 
 - D1440 r-bug (suspected) without a report: - **runmed with na.action "na.omit"** (`runmed`, 1.43.0): R's documentation says
 - D1441 r-bug (suspected) without a report: - **fft of data with a missing value** (`fft`, 1.43.0): R's `fft` gives finite v
-- D1442 r-bug (suspected) without a report: - **dm.test with a missing error at an end** (`dmTest`, 1.43.0): forecast's `dm.
+- D1442 r-bug (confirmed) without a report: - **dm.test with a missing error at an end** (`dmTest`, 1.43.0): forecast's `dm.
 - D1445 r-bug (suspected) without a report: - **cor of a matrix with a variable that is missing, under use "everything"** (`
 - D1121 r-bug (suspected) without a report: - **pbirthday with a non-integer number of classes and more people than classes*
 - D0078 r-bug (confirmed) without a report: | `wilcox.test(x, conf.int = TRUE)` (one sample or paired), exact with ties or z
 - D1025 r-bug (confirmed) without a report: | `rma(yi, vi, mods = x, intercept = FALSE)` | QE is not the sum of the model's 
 - D1010 r-bug (suspected) without a report: | `coxph(Surv(t, s) ~ x1 + x2)` with x2 constant (or without information in the 
 - D1014 r-bug (suspected) without a report: | `summary(coxph(Surv(t, s) ~ x1 + f + offset(x2), robust = TRUE))`'s robust sco
-- D1449 r-bug (suspected) without a report: - **MASS's lda on a matrix with na.omit or na.exclude** (`lda`, 1.43.0): `lda(x,
 - D1087 r-bug (confirmed) without a report: - **mcreg with "TS" and slopes in the thousands:** mcr's default quasilinear alg
 - D1069 r-bug (suspected) without a report: - **mcreg with "PaBaLarge" and too few points** (1.35.0): where Passing-Bablok's
 - D1317 r-bug (suspected) without a report: - **Paired summary statistics with n1 ≠ n2** (the TOSTER-style tests, 1.35.1): T

@@ -1,4 +1,4 @@
-# Reproduction of the five points of the e-mail "MASS 7.3-66: theta.ml/theta.md/theta.mm and negative.binomial"
+# Reproduction of the six points of the e-mail "MASS 7.3-66: theta.ml/theta.md/theta.mm, negative.binomial and lda"
 # (R 4.6.2, MASS 7.3-66). Run top to bottom in a fresh R session.
 library(MASS)
 
@@ -37,3 +37,11 @@ c(deviance = deviance(sat4), max_abs_y_minus_fitted = max(abs(d4$y - fitted(sat4
 
 ## 5. theta.ml(limit = 1) (R074)
 tryCatch(theta.ml(quine$Days, rep(mean(quine$Days), nrow(quine)), limit = 1), error = function(e) conditionMessage(e))
+
+## 6. lda on a matrix with na.omit (R076)
+X6 <- cbind(a = c(1.2, 2.3, 3.1, 4.1, 5.0, 6.2, 7.1, 8.3, 9.0, 10.4), b = c(2.0, 1.9, 4.2, 3.1, 6.4, 5.3, 7.9, 6.4, 10.1, 8.8))
+grp6 <- factor(rep(c("p", "q"), 5))
+Xn6 <- replace(X6, 3, NA)
+coef(lda(X6[-3, ], grp6[-3]))
+coef(lda(grp ~ a + b, data = data.frame(Xn6, grp = grp6), na.action = na.omit))
+tryCatch(lda(Xn6, grp6, na.action = na.omit), error = function(e) conditionMessage(e))

@@ -1,5 +1,5 @@
-> # The reproduction of the combined e-mail to MASS's maintainer (experiments/mass-email-2026-12.txt): the reports R071
-> # to R075 of the differences database, one script run top to bottom. Public calls only.
+> # Reproduction of the six points of the e-mail "MASS 7.3-66: theta.ml/theta.md/theta.mm, negative.binomial and lda"
+> # (R 4.6.2, MASS 7.3-66). Run top to bottom in a fresh R session.
 > library(MASS)
 > 
 > ## 1. theta.ml() leaves the maximum of the likelihood (R071)
@@ -61,4 +61,21 @@ In theta.md(y3, mu3, dfr = 38) : estimate truncated at zero
 Warning message:
 In theta.ml(quine$Days, rep(mean(quine$Days), nrow(quine)), limit = 1) :
   iteration limit reached
+> 
+> ## 6. lda on a matrix with na.omit (R076)
+> X6 <- cbind(a = c(1.2, 2.3, 3.1, 4.1, 5.0, 6.2, 7.1, 8.3, 9.0, 10.4), b = c(2.0, 1.9, 4.2, 3.1, 6.4, 5.3, 7.9, 6.4, 10.1, 8.8))
+> grp6 <- factor(rep(c("p", "q"), 5))
+> Xn6 <- replace(X6, 3, NA)
+> coef(lda(X6[-3, ], grp6[-3]))
+        LD1
+a  2.253403
+b -2.436194
+> coef(lda(grp ~ a + b, data = data.frame(Xn6, grp = grp6), na.action = na.omit))
+        LD1
+a  2.253403
+b -2.436194
+> tryCatch(lda(Xn6, grp6, na.action = na.omit), error = function(e) conditionMessage(e))
+[1] "non-conformable arrays"
+Warning message:
+In lda.default(x, grouping, ...) : groups p q are empty
 > 

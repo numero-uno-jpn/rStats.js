@@ -396,8 +396,12 @@
         "basis": ""
       },
       "reports": [],
-      "evidence": [],
-      "followUp": [],
+      "evidence": [
+        "experiments/na143-chatgpt-answer.md"
+      ],
+      "followUp": [
+        "The procedure from the outside reader (experiments/na143-chatgpt-answer.md, item 1): a regression start (Fourier terms and a time polynomial), robust MSTL, linear interpolation of the seasonally adjusted series, a range check that falls back to linear interpolation. To implement and compare with R in a later version."
+      ],
       "review": {
         "status": "reviewed",
         "by": "claude",
@@ -593,9 +597,11 @@
       "classSource": "manual",
       "bug": {
         "verdict": "suspected",
-        "basis": "R's outputs: na.omit and na.exclude fail with \"non-conformable arrays\" on a matrix with a missing value, where they should drop the incomplete rows (experiments/na143-review-probe2.txt)"
+        "basis": "R's outputs (experiments/na143-review-probe2.txt); the documentation says na.omit drops the incomplete cases; the outside reader finds no earlier report, unchanged in MASS 7.3-66 (experiments/na143-chatgpt-answer.md)"
       },
-      "reports": [],
+      "reports": [
+        "R076"
+      ],
       "evidence": [
         "experiments/na143-review-probe2.R",
         "experiments/na143-review-probe2.txt"

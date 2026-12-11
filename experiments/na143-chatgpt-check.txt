@@ -1,0 +1,5 @@
+dm.test statistic -1.015297196585  parameter 1 2
+formula with n = 48: -1.015297196585
+formula with k = 47: -1.004438090825
+ratio dm.test / k-version 1.010811125005  sqrt(k/(k-1)) 1.010811125005  sqrt(n/k) 1.010582305280
+dm.test on the observed pairs -1.004438090825
