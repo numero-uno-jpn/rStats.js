@@ -61,17 +61,17 @@ function squaresOut(v: readonly number[]): boolean {
   return v.some((t) => !Number.isFinite((t - m) ** 2) || (t !== m && (t - m) ** 2 < 2 ** -1022));
 }
 const y = (c: FuzzCase): number[] => finite(c.input.data.y);
-/** An exact fit (rStats.js's residual sum of squares at rounding level, or y constant) */
-const exact = (c: FuzzCase): boolean => {
-  const v = y(c);
-  if (constant(v)) return true;
+/** rStats.js's residual sum of squares over the uncentred sum of squares of the response (NaN when lm fails) */
+const rssRatio = (c: FuzzCase): number => {
   try {
     const f = lm(c.input.formula.replace(/ \+ Error\(.*\)$/, ""), dataOf(c.input));
-    return f.rss <= 1e-24 * v.reduce((a, t) => a + t * t, 0);
+    return f.rss / y(c).reduce((a, t) => a + t * t, 0);
   } catch {
-    return false;
+    return NaN;
   }
 };
+/** An exact fit (rStats.js's residual sum of squares at rounding level, 1e-30 of the squares since 1.44.1, or y constant) */
+const exact = (c: FuzzCase): boolean => constant(y(c)) || rssRatio(c) <= 1e-30;
 const RSS0 = /residual sum of squares is 0 \(within rounding error\)/;
 const thrown = (c: FuzzCase): string => {
   try {
@@ -83,6 +83,9 @@ const thrown = (c: FuzzCase): string => {
 };
 const KNOWN: KnownFuzz[] = [
   { fn: "Anova", when: (c) => RSS0.test(c.r.error ?? "") !== RSS0.test(thrown(c)), reason: "D0458: car's \"residual sum of squares is 0 (within rounding error)\" compares the residual sum of squares with sqrt(eps) in the units of the data; rStats.js with 1e-24 times the sum of squares of the response (check: one of the two gives that error)" },
+  // (1.44.1, experiments/debug144-log.md F1: case 45, y = 1e8 + about 1e-5, F 0.5835334043953352 with y and with y - 1e8,
+  // bit for bit; R 0.583584342974735)
+  { fn: "Anova", when: (c) => !RSS0.test(c.r.error ?? "") && rssRatio(c) > 1e-30 && rssRatio(c) <= 1e-24, reason: "D0458 (1.44.1): residuals between 1e-15 and 1e-12 of the response's size are data, not rounding, for rStats.js since 1.44.1 (it took them for rounding before); R's QR loses the digits of such residuals of a response far from 0 (F off by 1e-4), rStats.js's values are those of the response moved to 0 (check: rss between 1e-30 and 1e-24 of the squares)" },
   ...["Anova", "summary.aov"].map((fn): KnownFuzz => ({ fn, when: (c) => squaresOut(y(c)), reason: "D0275: a response around 1e±150 and beyond: R's sums of squares overflow or underflow (Inf, 0, NaN F values); rStats.js scales (check: the squares of y's deviations leave the doubles)" })),
   { fn: "summary.aov", when: exact, reason: "D0975: an exact fit (a constant response, or a residual sum of squares at rounding level): rStats.js takes the residue as 0 (F Infinity or NaN), R's F comes from the residue, and whether summary.aov warns depends on it (check: rStats.js's rss at rounding level or y constant)" },
 ];

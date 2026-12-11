@@ -1,7 +1,7 @@
 // The bugs found in the debugging stage after 1.44.0 (experiments/debug144-log.md), each with the input that showed it.
 import { describe, expect, it } from "vitest";
 import { coxme } from "../src/entries/mixed.js";
-import { glm, glmPredict, lm, predict, regtest } from "../src/entries/tests.js";
+import { anova, glm, glmPredict, lm, predict, regtest } from "../src/entries/tests.js";
 
 describe("F3: coxme checks the lengths of the variables it uses (the contract audit)", () => {
   const time = [5, 8, 3, 9, 12, 4, 7, 10, 6, 11, 2, 13];
@@ -161,5 +161,23 @@ describe("M2 (offset column): glmPredict reads the fit's offset column from newd
     const fit = glm("y ~ x", d, { family: "poisson", offset: "o" });
     expect(glmPredict(fit, { newdata: { x: [1, 2, 3], o: [0.1, 0.2, 0.3] } }).fit).toHaveLength(3);
     expect(() => glmPredict(fit, { newdata: { x: [1, 2, 3], o: [0.1, 0.2] } })).toThrow(/found for '\(offset\)'/);
+  });
+});
+
+describe("F1: anova keeps residuals that are data, not rounding (NIST SmLs07)", () => {
+  it("sums of squares 1.68 and 1.80 for data near 1e12 that differ in the first decimal (they were 0 and F NaN)", () => {
+    const g: string[] = [];
+    const y: number[] = [];
+    const within = [0.4, 0.3, 0.5, 0.2, 0.6, 0.4, 0.3, 0.5, 0.2, 0.6, 0.4, 0.3, 0.5, 0.2, 0.6, 0.4, 0.3, 0.5, 0.2, 0.6, 0.4];
+    for (let k = 0; k < 9; k++) for (const w of within) {
+      g.push(String(k + 1));
+      y.push(1e12 + (k % 2 === 0 ? w : w + 0.1));
+    }
+    const t = anova(lm("y ~ g", { g, y })).table;
+    expect(t[0]![1]! > 0 && t[1]![1]! > 0).toBe(true);
+    expect(Number.isFinite(t[0]![3]!)).toBe(true);
+    // the same data moved to 0 (exact for these doubles' differences to 1e12 within 2^-13) give the same table to 3 digits
+    const t0 = anova(lm("y ~ g", { g, y: y.map((v) => v - 1e12) })).table;
+    expect(Math.abs(t[0]![3]! / t0[0]![3]! - 1)).toBeLessThan(1e-3);
   });
 });

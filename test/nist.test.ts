@@ -2,7 +2,7 @@
 // error (LRE, correct significant digits) of every certified value of the 58 datasets. Each dataset must reach its
 // floor (the LRE seen when the test was written, rounded down: a fall is a regression). NIST_LRE=<file> writes the
 // LREs as JSON for the page on reliability (scripts/reliability.mjs).
-import { writeFileSync } from "node:fs";
+import { readFileSync, writeFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { mean, sd } from "../src/entries/descriptive.js";
 import { nls, nlsSummary } from "../src/entries/regression.js";
@@ -49,6 +49,7 @@ function lres(d: NistDataset, est: Record<string, number>): Record<string, numbe
 }
 
 const rows: Row[] = [];
+const floors = (JSON.parse(readFileSync(new URL("./fixtures/nist/floors.json", import.meta.url), "utf8")) as { floors: Record<string, number> }).floors;
 for (const [group, { names }] of Object.entries(NIST) as Array<[NistGroup, { names: string[] }]>) {
   describe(`NIST StRD ${group}`, () => {
     for (const name of names) {
@@ -66,7 +67,7 @@ for (const [group, { names }] of Object.entries(NIST) as Array<[NistGroup, { nam
           }
           const min = Math.min(...Object.values(values));
           rows.push({ group, name: `${name}${tag ? ` ${tag}` : ""}`, values, min, ...(note ? { note } : {}) });
-          expect(min).toBeGreaterThanOrEqual(0);
+          expect(min, note ?? "").toBeGreaterThanOrEqual(floors[`${group}/${name}${tag ? ` ${tag}` : ""}`]!);
         });
       }
     }

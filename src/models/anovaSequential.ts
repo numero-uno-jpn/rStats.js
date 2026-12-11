@@ -79,8 +79,10 @@ export function evenWeightExponent(wy: readonly (readonly [number, number])[]): 
 
 /**
  * Whether a residual sum of squares rss (of the response scaled by 2^-k, wy from {@link weightedResponse}) is 0
- * within rounding error: below 1e-24 times the weighted, uncentred sum of squares of the response, residuals below
- * 1e-12 of the response's size (the level of aovEz's dataSS). The sum takes the weights divided by 2^kw first, and
+ * within rounding error: below 1e-30 times the weighted, uncentred sum of squares of the response, residuals below
+ * 1e-15 of the response's size, about 4.5 times the rounding of a double (an exact fit of lm leaves at most 0.4 of
+ * it). It was 1e-24 (residuals below 1e-12, 4500 roundings) before 1.44.1, which took the residuals of NIST's SmLs07-09
+ * (data near 1e12 that differ in the first decimal) for rounding: sums of squares 0 and F NaN (experiments/debug144-log.md F1). The sum takes the weights divided by 2^kw first, and
  * by the even power of 2 of {@link evenWeightExponent} where it overflows. Also true for a NaN rss. Anova (car)
  * throws on it, the sequential table of anova and aovSummary takes the sums of squares as 0
  */
@@ -92,7 +94,7 @@ export function rssWithinRounding(wy: readonly (readonly [number, number])[], rs
     kss = evenWeightExponent(wy);
     ss = weightedSs(kss);
   }
-  return !(ldexp(rss, -kss) >= 1e-24 * ss);
+  return !(ldexp(rss, -kss) >= 1e-30 * ss);
 }
 
 /**

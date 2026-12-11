@@ -4974,10 +4974,10 @@
           "仮説検定"
         ]
       },
-      "version": null,
+      "version": "1.44.1",
       "text": {
-        "en": "- **`Anova` (types II and III)** reports \"residual sum of squares is 0 (within rounding error)\" when the residual sum\n  of squares is below 1e-24 times the (weighted, uncentred) sum of squares of the response, residuals at the level of\n  rounding (below 1e-12 of the response's size); car compares it with sqrt(eps) itself, which depends on the units\n  (`y = 1000 x + e / 100` with residuals of 0.01 gives a table in both, the same data divided by 1e6 is an error in\n  car only).",
-        "ja": "- **`Anova` (型 II・III)** は、残差平方和が応答の平方和 (重み付き、中心化しない) の 1e-24 倍未満 (残差が応答の大きさの 1e-12\n  未満で、丸めの水準) のとき \"residual sum of squares is 0 (within rounding error)\" とします。car は sqrt(eps) そのものと比べる\n  ので、単位に依存します (残差 0.01 の `y = 1000 x + e / 100` はどちらも表を返し、同じデータを 1e6 で割ると car だけエラー)。"
+        "en": "- **`Anova` (types II and III)** reports \"residual sum of squares is 0 (within rounding error)\" when the residual sum\n  of squares is below 1e-30 times the (weighted, uncentred) sum of squares of the response, residuals at the level of\n  rounding (below 1e-15 of the response's size, about 4.5 roundings of a double); car compares it with sqrt(eps) itself,\n  which depends on the units (`y = 1000 x + e / 100` with residuals of 0.01 gives a table in both, the same data divided\n  by 1e6 is an error in car only). The sequential `anova` and `aovSummary` take such residuals as 0. Before 1.44.1 the\n  limit was 1e-24 (residuals below 1e-12 of the response), which took data for rounding: NIST's SmLs07-09 (values near\n  1e12 that differ in the first decimal) gave sums of squares 0 and F NaN. Between the two limits R's QR loses digits of\n  a response far from 0 (F off by 1e-4 for y = 1e8 + 1e-5 terms) and rStats.js gives the values of the response moved\n  to 0.",
+        "ja": "- **`Anova` (型 II・III)** は、残差平方和が応答の平方和 (重み付き、中心化しない) の 1e-30 倍未満 (残差が応答の大きさの 1e-15\n  未満で、倍精度の丸めの約 4.5 倍、丸めの水準) のとき \"residual sum of squares is 0 (within rounding error)\" とします。car は\n  sqrt(eps) そのものと比べるので、単位に依存します (残差 0.01 の `y = 1000 x + e / 100` はどちらも表を返し、同じデータを 1e6 で\n  割ると car だけエラー)。逐次の `anova` と `aovSummary` はそのような残差を 0 とします。1.44.1 より前の境は 1e-24 (残差が応答の\n  1e-12 未満) で、データを丸めとみなしていました: NIST の SmLs07〜09 (1e12 付近で小数第 1 位が違う値) で平方和が 0、F が NaN。\n  2 つの境の間では、0 から遠い応答で R の QR が桁を失い (y = 1e8 + 1e-5 程度の項で F が 1e-4 ずれる)、rStats.js は応答を 0 へ\n  移した場合の値を返します。"
       },
       "functions": [
         "Anova"
@@ -5006,6 +5006,7 @@
       "tags": [
         "area:linear-models-and-anova",
         "pkg:car",
+        "topic:cancellation",
         "topic:scale",
         "topic:validation",
         "topic:weights"

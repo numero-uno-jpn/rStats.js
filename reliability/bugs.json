@@ -4,7 +4,7 @@
   {
    "id": "F1",
    "since": null,
-   "fixed": null,
+   "fixed": "1.44.1",
    "severity": "high",
    "foundBy": "nist",
    "area": "regression",
