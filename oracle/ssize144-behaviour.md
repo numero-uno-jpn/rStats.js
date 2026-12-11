@@ -66,11 +66,18 @@ gives NaN with a warning from qf (df1 = 0). The help's description says "within-
 list and the outputs say type 0 = between: the outputs are followed.
 
 `wp.correlation(n = NULL, r = NULL, power = NULL, p = 0, rho0 = 0, alpha = 0.05, alternative = c("two.sided",
-"less", "greater"))`: result n, r, alpha, power, alternative, method ("Power for correlation"), url. **The method is
-not settled**: Fisher's z with normal quantiles misses by 1 to 10 %, with the r/(2(n − 1)) bias term by 0.03 to 1 %
-(fit1), the critical r from Fisher's z with the exact null t distribution misses too (fit2). Under r = rho0 = 0 the
-power is below alpha by O(1/n²) (0.0350 at n = 5, 0.049977 at n = 50); p only replaces n by n − p. Asked the outside
-reader (experiments/ssize144-webpower-chatgpt-request.md, to be sent by the owner).
+"less", "greater"))`: result n, r, alpha, power, alternative, method ("Power for correlation"), url. The method (the
+outside reader's answer, experiments/ssize144-webpower-chatgpt-answer.md; 18 cases within 3.6e-15 of WebPower's,
+ssize144-webpower-check.txt): with m = n − 1 − p and d = n − 3 − p,
+
+  μ = √d [atanh(r) + (r/(2m)) {1 + (5 + r²)/(4m) + (11 + 2r² + 3r⁴)/(8m²)} − atanh(ρ0) − ρ0/(2m)]
+  s = √((d/m) [1 + (4 − r²)/(2m) + (22 − 6r² − 3r⁴)/(6m²)])
+
+greater Φ((μ − z(1 − α))/s), less Φ((−μ − z(1 − α))/s), two.sided Φ((μ − z(1 − α/2))/s) + Φ((−μ − z(1 − α/2))/s).
+Under the null the power is not alpha (s ≠ 1); followed. One of n, r, power, alpha is solved for by a root search with
+R's default tolerance (≈ 1.22e-4): WebPower's solved n = 83.949316617505147 against the tight root 83.949316315923
+(3.6e-9), r = 0.38380743139539009 against 0.383815153767 (2.0e-5) (Choice 11). Ranges: n in (4 + p, 1e7); r in (0, 1)
+two-sided (the absolute value of a given r is used), (−1, 1) one-sided.
 
 ## 3. EZR 1.71 (answer 2; the book's 7 numbers reproduced)
 
@@ -89,7 +96,13 @@ reader (experiments/ssize144-webpower-chatgpt-request.md, to be sent by the owne
 | 11 two survival curves | exponential, uniform accrual a, total T, λ = −log S(t)/t; null and alternative variances; N1, N2 rounded separately | new |
 | 12 survival non-inferiority | lower limit as a survival rate, Δ = log(λ2/λ3); N1 = ⌈N Q1⌉, N2 = ⌈N Q2⌉ | new |
 
-EZR's power forms (if any, e.g. for item 11) are asked in the same request to the outside reader.
+EZR's power forms (the outside reader's answer, part 2): items 3, 4, 8, 10 and 11 have one (5, 9 and 12 do not). The
+two-group items take each group's size; the smaller is the base N and r the ratio of the larger to it. Normal
+approximations as the sample-size formulas solved for z_β, with α/k (k = 1 one-sided, 2 two-sided) and **without the
+other tail** in the two-sided case; item 3's correction N* = N − 2/|p1 − p0|, item 4's N* = r (N − (1 + r)/(rD)); item
+10 is power.t.test(type = "paired") (both tails; the published example 0.929 reproduced: 0.928610). At the unrounded
+sample size of items 3, 4, 8 and 11 the power comes back to 0.8 exactly (ssize144-webpower-check.txt). Open: which
+proportion goes with which group when group 1 is the larger (answer silent; to check on EZR's screen if needed).
 
 ## 4. Randomized phase II selection design (Simon, Wittes & Ellenberg 1985)
 
@@ -113,7 +126,7 @@ independent brute-force sum in base R (dbinom over every outcome for small n and
   each with an options object named after EZR's screen and a result with EZR's rounded sizes (n1, n2, total) and the
   unrounded value. TSDoc and the guide's chapter map each to EZR's menu item and ReactiveStat's ID.
 
-## 6. Choices (3, 4, 5 and 9 confirmed by the owner as recommended on 2026-12-11; 1, 2, 6, 7 and 8 to be confirmed)
+## 6. Choices (3, 4, 5 and 9 confirmed by the owner as recommended on 2026-12-11; 1, 2, 6, 7, 8, 10 and 11 to be confirmed)
 
 1. Names as in section 5 (camelCase of R's names; NIS → Nis as glm.nb → glmNb; McNemar.Test → mcnemarSampleSize;
    EZR's with the prefix `ezr`).
@@ -127,8 +140,11 @@ independent brute-force sum in base R (dbinom over every outcome for small n and
    silently.
 6. wpRmanova: degenerate inputs (ng = 1 with type 0 or 2, df ≤ 0) an error instead of NaN; scalars only (WebPower's
    vectors for power curves are a map in the docs).
-7. wpCorrelation: wait for the outside reader; implement after checking the answer in R.
+7. wpCorrelation: the outside reader's formula (checked in R, section 2).
 8. EZR's items: the new functions of section 5 for every item whose numbers no existing function gives (3, 4, 5, 8, 9,
    11, 12, 6); the others mapped in the docs.
 9. Selection design ties: **random tie-break including the all-zero tie** by default (Simon et al.), and an option
    `ties: "ezr"` that leaves out the all-zero tie to match EZR's screen.
+10. EZR's power forms: as EZR (two-sided without the other tail), stated in the TSDoc; the paired item is `powerTTest`.
+11. Solved values (wpCorrelation, wpRmanova): solved tightly (not R's 1.22e-4 tolerance); the tests compare R's solved
+    values with a tolerance of 1e-4 relative.

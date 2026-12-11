@@ -28,3 +28,8 @@
   timing fields of rmamv135 (E1.big300/big400.seconds) changed (the files restored). The image moved to its own tag:
   rstats-oracle-amd64:4.6.2 = the -ssize image (8e9dddf874d8); the old one kept as 4.6.2-pre144 (3e03878994c5).
   The arm64 image rstats-oracle:4.6.2 has no TrialSize/WebPower: oracle/ssize144.R will carry "# oracle-platform: amd64".
+- The outside reader's answer (experiments/ssize144-webpower-chatgpt-answer.md), checked in R
+  (ssize144-webpower-check.R → .txt): wp.correlation's formula (Fisher's z with the finite-sample terms of the mean and
+  the standard deviation) reproduces 18 cases within 3.6e-15; WebPower's solved n and r carry uniroot's tolerance
+  (3.6e-9 and 2.0e-5 relative). EZR's power forms for items 3, 4, 8, 11 give back 0.8 at the unrounded sample size
+  (both sidednesses); the paired example 0.929 is power.t.test's 0.928610. Choices 10 and 11 added to the specification.
