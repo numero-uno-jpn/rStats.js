@@ -1,0 +1,89 @@
+# デバッグの段階 (1.44.0 の後) の記録
+
+2026-12-12 のユーザーの決定: 機能の追加は 1.44.0 で終える。世に広める前にバグを探してつぶし、信頼性を客観的に示す。
+計画は 5 段階: 1 網羅率を全体の試験で測る、2 契約の試験 (R を使わない)、3 独立レビューを危ない分野から 1 体ずつ (2 分野続けて
+確認済みの誤りが 0 なら止める)、4 NIST StRD の LRE (R と並べる)、5 信頼性のページ (英日、数はスクリプトで生成、公開後の
+バグの履歴も載せる)。公開は段階ごとにまとめて 1.44.x。token を抑えるため、集計はスクリプトで行い、要約だけを読む。
+作業ブランチは dev/debug-1.44.x (手元だけ)。
+
+## セッション 75 (2026-12-12)
+
+### 段階 1: 網羅率の道具
+- scripts/fuzz-branches.mjs (1.35.1) は、ワーカーごとに src の変換後のソースを丸ごと書き出していた。全体の試験 (1065 ファイル)
+  では数 GB になるので、行の網羅への変換をワーカーの中で行う形に直した (scripts/coverage-lines.mjs: V8 の範囲は入れ子で、
+  ある位置の数は内側の範囲の数。元の行はインラインの source map が指す位置を持つとき「対応あり」、そのどれかが走ったとき
+  「網羅」)。書き出すのは行の番号と関数の呼ばれた / 呼ばれないだけ。
+- 計測の開始を beforeAll から setup ファイルの最上位に移した (試験ファイルが src を import する前から数えるため。以前は
+  モジュールの最上位のコードが「走らない」に数えられうる)。
+- 1.35.1 の合わせ方にあった弱点も直した: V8 は親と同じ数の入れ子の範囲を省くので、あるワーカーで走ったブロックが報告されず、
+  別のワーカーの 0 が残ることがありえた。行の単位で「どれかのワーカーで走った」の OR にしたので起きない。
+- `--all` で全体、`--out` で出力先 (既定 briefs/debug/coverage.json)。試しに test/nls.test.ts だけで流し、未網羅と出た行
+  (nls の self-start の既定値の分岐、記号微分の使われない関数) を目で見て妥当と確認した。
+
+### 段階 2: 契約の試験
+- test/helpers/contract.ts。FUZZ_CONTRACT=<file> で checkFuzz が R との照合の代わりに監査する (不変性の監査と同じ差し込み方)。
+  性質: 入力の配列の書き換え (fuzz.ts の nums が解読した配列を写しと比べる)、2 回の呼び出しの一致、NA の行 (数の列はすべて NA、
+  ほかの列は 1 行目の繰り返し、重みは 1)、重み 0 の行 (2 行目の写し)、data の列や weights などが 1 つ短い、全部空、内部の落ち方
+  (エンジンのエラー文)、遅さ。
+- 入力は fixture で数が文字列に符号化され、呼び出しのたびに解読されるので、「入力を書き換えない」は解読した配列の側で見る。
+  普通の配列と Float64Array の比較は、表の側の解読 (nums) を変えないとできず、表の誤りと区別しにくいので外した。
+- 自己試験 (わざと誤りを入れた関数 6 つと正しい関数 1 つ): 入力の書き換え・NA を 0 と数える・重みの無視・短い列を黙って使う・
+  空で内部の落ち方・乱数のすべてを検出し、正しい関数からは所見なし。
+- 偽の警報の型 (glm.nb の fuzz の表で試して分かった): 表が raw の選択肢を prepareR で受け取る (監査も呼ぶように直した)。
+  data の列 w が重みとは限らない (opts.weights が列の名前を指すか input.weighted のときだけ重みとみなす)。表が別の列 (i.w) から
+  重みを取る形 (form = "fit") では、選択肢の weights を短くしても呼び出しに届かない。所見は dist の直接の呼び出しで確かめてから
+  本物とする (glmNb・thetaMl・thetaMd・thetaMm は、短い重みで正しくエラー、重み 0 の行で結果が同じ)。
+- 実行役 scripts/contract-run.mjs (1 ファイルずつ・600 秒・プロセスの群ごと止める・status.tsv で続きから)、集計
+  scripts/contract-summary.mjs。出力は experiments/debug144-contract/。
+
+### 段階 4 (先に着手): NIST StRD
+- scripts/nist-fetch.mjs で 58 データを test/fixtures/nist/ に取得 (2.0 MB、米国政府の著作物)。置き場所は群で違う (univ/data、
+  anova 直下、lls・nls は data/LINKS/DATA)。間違った場所は NIST のトップへの転送で答えるので、転送はたどらない。
+- test/helpers/nist.ts: データ・認証値・桁数の読み取り、nls のモデルは NIST の Model の文を機械で式に (** → ^、[ ] → ( )、
+  arctan → atan、pi → 数値)、lls の 11 の式は手で。LRE は McCullough の定義、上限は NIST の桁数 (exact・自由度・0 は 15)。
+- test/nist.test.ts (86 件: nls は開始値 2 通り)。R 側は scripts/nist-r.mjs が同じモデルの R のスクリプト
+  (experiments/nist-r.R、データを埋め込み) を作り、R 4.6.2 のイメージで流す (experiments/nist-r.out →
+  test/fixtures/nist/r-estimates.json)。
+- 結果 (最小の LRE、rStats.js / R): 1 変量・lls・nls の大半で rStats.js が R 以上 (nls は R の既定の収束判定より深く収束
+  するので 8〜11 桁、R は 4〜7 桁)。開始値 1 で収束しない 6 件 (MGH17・MGH09・BoxBOD・MGH10・Eckerle4・Rat43) は R も同じく
+  失敗。Filip は両方 0 (10 次の多項式は lm の階数の判定で 1 列が落ちる: R と同じ)。
+- **見つけた誤り F1: SmLs07〜09 の anova の平方和が 0、F が NaN** (R は 1.8〜4 桁)。原因は rssWithinRounding
+  (src/models/anovaSequential.ts): 残差平方和が応答の 2 乗の和 (中心化なし) の 1e-24 倍未満なら丸めの残りとして 0 にする。
+  SmLs07 は y = 1e12 + 0.1 程度で、閾値 189 が本物の 1.8 を捨てる。1e10 の移動までは正しく 1e12 で突然 0 (警告なし)。
+  相対 1e-12 は eps の約 4500 倍で、D0458 の「丸めの水準」の説明と合わない。rStats.js の lm の完全な当てはめの丸めの残りを
+  測ると、群の平均 (n 6〜18000、移動 0〜1e15) で eps の 0.005 倍未満、連続の共変量・重みつき (n 5〜5000、尺度 1e-3〜1e6)
+  で最大 eps の 0.38 倍。案: 閾値を相対 1e-15 (rss < 1e-30 × 2 乗の和、eps の約 4.5 倍) に締める。使う所は
+  anovaSequential・aovStrata・carAnova の 3 か所。D0458 を変えるのでユーザーの判断を待つ。
+
+### 段階 2 の結果 (1 回目、189 ファイル、関数ごとに 10 ケース)
+- 1 回目は 39 ファイルが 2〜3 秒で落ちた: 摂動したケースから `r` (R の値) を落としていて、表の options 関数が c.r.value を
+  読んで落ちた。ケースのほかのフィールドを保つように直して、その 39 本を流し直し (2 回目)。
+- 所見 605 件 (crash 165・na-row 402・length-mismatch-silent 30・zero-weight 5・nondeterministic 3) を集計で仕分けた。
+  - **F2 (確認、中)**: `regtest(yi, vi, { model: "lm" })` は NA の研究を数えて dfs が 1 増え、zval が NaN (警告 "NaNs produced")。
+    metafor は除いて警告 ("1 study with NAs omitted from the test.")、rStats.js の rma の経路は D1335 どおりエラー。lm の経路だけ
+    D1335 と食い違う。直し方: lm の経路も D1335 と同じエラーにする。
+  - **F3 (確認、高)**: `coxme` は data の列の長さの違いを確かめない。time・status・群 (1 | g) のどれが 1 つ短くても黙って
+    当てはめる (n = 11 で係数を返す)。coxph・survreg・survfit・lmer は "variable lengths differ" で止まる。
+  - 偽の警報の型 (表の作り): 行列を平らにした入力 (CV の x、ncol つき) の要素に NA を足す。1 つの観測が K 個の値の結果
+    (multinom・polr の fitted、exclude の行の埋め) は長さが K 増える。表が weights を別の列から取る (glm.nb・theta の fit の形)。
+    data の文字の列は 1 行目の繰り返しなので、文字の列だけを使う関数 (chisq.test・mcnemar.test・pareto.chart) では本物の
+    観測が 1 つ増える。時系列 (NA を補間・内挿) と NA も数える関数 (table・rank・ppoints・sample) は変わるのが正しい。
+  - R と同じなので誤りではない: rma の QE・QM は重み 0 の研究でも変わる (metafor も逆分散の重みで計算: R で確認)。
+    theta.md の重み 0 の行は直接の呼び出しで不変 (R とも一致)。predict.multinom の非決定は R の max.col の同点の乱数を
+    真似た意図的なもの (src/models/multinom.ts の説明)。
+  - lm・glm・modelMatrix・svyglm は、使う列の長さの違いで正しくエラー (使わない列の長さの違いは通る: 許容)。
+  - 未解明 (低): anova.clmm の NA の行の所見。直接の呼び出しでは clmmAnova は大きさの違うモデルを正しく止める
+    ("models were not all fitted to the same dataset"、R も止める)。表の側の事情とみて深追いしない。
+  - 記録の不備: 監査の index は part で絞った後の位置 (fixture の番号と違う)。次に直す。
+- 内部の落ち方 (発生場所つきで 17 本を流し直し): test の表の解読で落ちたもの (fuzzRealdata.ts の行列の組み立て) を除くと、
+  src で落ちるのはほぼ「全部空」の入力で、エラーにはなるが文がエンジンのもの ("Cannot read properties of undefined")。
+  場所: rq.ts:738 (rq・predict・summary・anova)、betareg.ts:442、cov.ts:82 (cov・cor)、netmeta.ts:31・719 (netmeta の族)、
+  manova.ts:273、metaAnalysis.ts:766・838 (rma.mv の族・rma.glmm)、arima.ts:612、splines.ts:55・485。ほかに
+  terasvirta.test (tseries.ts:318) は系列がラグ以下の長さで落ちる (R もエラー)。**F4 (低)**: これらに意味のある
+  エラー文を出す。mqcc の所見は行列を平らにした入力に要素を足した偽の警報。
+- 2 回目の流し直しの新しい所見: holt の非決定は exponential = TRUE の予測区間のシミュレーション (乱数) によるもの。
+  clmm の NA の行で係数が大きく変わったのは、モデルが文字の列だけを使い、足した行が本物の観測 (1 行目の写し) になったため
+  (6 観測のデータに重複が 1 つ増えて分離)。どちらも誤りではない。
+- **直した**: F3 (coxme: 式が使う変数と weights の長さを確かめ、"variable lengths differ (found for '…')"。使わない列の
+  長さの違いは lm と同じく通す)、F2 (regtest: 推定値・分散の NA/NaN/Inf は rma と同じエラー)。退行の試験は
+  test/debug144.test.ts。関係する 20 ファイル (322 件) が通った。

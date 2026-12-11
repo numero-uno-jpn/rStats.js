@@ -1,0 +1,7 @@
+{"experiment":"fuzz1351-timeseries-fcutil","fn":"BoxCox.lambda","index":663,"property":"na-row","opts":{"lower":0.5,"frequency":1},"detail":["value: 1.9496380896518084 -> 1.9999415594629835"]}
+{"experiment":"fuzz1351-timeseries-fcutil","fn":"CV","index":1884,"property":"na-row","opts":[],"detail":["value[1]: 67916.05303622775 -> 66558.19487826944","value[2]: 67917.41667259138 -> 66559.59022710664","value[3]: 67925.61315125489 -> 66567.65397976","value[4]: -0.01910977524812374 -> -0.022704391914343036"]}
+{"experiment":"fuzz1351-timeseries-fcutil","fn":"CV","index":1899,"property":"na-row","opts":[],"detail":["value[1]: 10899.204666902882 -> 9474.360719369475","value[2]: 10912.538000236216 -> 9494.360719369475","value[3]: 10899.522433069602 -> 9474.144359965696","value[4]: 0.15454432483806246 -> -0.32755764244607155"]}
+{"experiment":"fuzz1351-timeseries-fcutil","fn":"CV","index":1902,"property":"na-row","opts":[],"detail":["value[1]: -5603.658120877411 -> -Infinity","value[2]: -5643.658120877411 -> -Infinity","value[3]: -5606.112943432932 -> -Infinity"]}
+{"experiment":"fuzz1351-timeseries-fcutil","fn":"tsCV","index":2019,"property":"na-row","opts":{"h":6},"detail":["value: length 48 -> 54","nrow: 8 -> 9"]}
+{"experiment":"fuzz1351-timeseries-fcutil","fn":"tsCV","index":2025,"property":"na-row","opts":{"h":6},"detail":["value: length 24 -> 30","nrow: 4 -> 5"]}
+{"experiment":"fuzz1351-timeseries-fcutil","fn":"tsCV","index":2035,"property":"na-row","opts":{"h":1},"detail":["nrow: 8 -> 9"]}

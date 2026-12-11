@@ -1,0 +1,13 @@
+{"experiment":"fuzz1351-linalg-fns","fn":"+","index":1727,"property":"na-row","opts":[],"detail":["m[2]: -3.3930000000000002 -> -0.44900000000000007","m[4]: 4.978999999999999 -> 3.4959999999999996","m[7]: -1.096 -> -1.4760000000000002","m[8]: -5.926 -> -7.789","m[10]: NaN -> -5.986000000000001"]}
+{"experiment":"fuzz1351-linalg-fns","fn":"outer","index":1934,"property":"na-row","opts":[],"detail":["m: length 12 -> 14","dim[0]: 6 -> 7"]}
+{"experiment":"fuzz1351-linalg-fns","fn":"outer","index":1943,"property":"na-row","opts":{"FUN":"^"},"detail":["m: length 8 -> 10","dim[1]: 4 -> 5"]}
+{"experiment":"fuzz1351-linalg-fns","fn":"outer","index":1948,"property":"na-row","opts":{"FUN":"*"},"detail":["dim[1]: 4 -> 5"]}
+{"experiment":"fuzz1351-linalg-fns","fn":"outer","index":1953,"property":"na-row","opts":{"FUN":"^"},"detail":["dim[1]: 4 -> 5"]}
+{"experiment":"fuzz1351-linalg-fns","fn":"outer","index":1962,"property":"na-row","opts":{"FUN":"given"},"detail":["m: length 16 -> 25","dim[0]: 4 -> 5","dim[1]: 4 -> 5"]}
+{"experiment":"fuzz1351-linalg-fns","fn":"outer","index":1971,"property":"na-row","opts":{"FUN":"/"},"detail":["m: length 6 -> 8","dim[1]: 3 -> 4"]}
+{"experiment":"fuzz1351-linalg-fns","fn":"t","index":1979,"property":"na-row","opts":[],"detail":["dim[1]: 7 -> 8"]}
+{"experiment":"fuzz1351-linalg-fns","fn":"matrix","index":2365,"property":"na-row","opts":{"ncol":1,"byrow":true},"detail":["dim[0]: 14 -> 15"]}
+{"experiment":"fuzz1351-linalg-fns","fn":"kronecker","index":2592,"property":"na-row","opts":[],"detail":["m: length 6 -> 8","dim[0]: 6 -> 8"]}
+{"experiment":"fuzz1351-linalg-fns","fn":"kronecker","index":2597,"property":"na-row","opts":[],"detail":["v: length 9 -> 16"]}
+{"experiment":"fuzz1351-linalg-fns","fn":"kronecker","index":2600,"property":"na-row","opts":[],"detail":["m: length 18 -> 24","dim[0]: 9 -> 12"]}
+{"experiment":"fuzz1351-linalg-fns","fn":"kronecker","index":2605,"property":"na-row","opts":[],"detail":["m: length 24 -> 28","dim[0]: 12 -> 14"]}

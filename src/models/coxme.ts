@@ -28,8 +28,8 @@ import { pchisq } from "../distributions/chisq.js";
 import type { CoxphFormulaResult, CoxphVarUnits } from "./coxph.js";
 import { formatR } from "../htest/core/simulate.js";
 import { Warnings, reported, unreported } from "../internal/warnings.js";
-import { deparseFormula, parseFormula, splitBarTerms, type FormulaNode } from "./formula.js";
-import { deparseExpr, evalExpr, type Expr } from "./formulaExpr.js";
+import { deparseFormula, formulaVariables, parseFormula, splitBarTerms, type FormulaNode } from "./formula.js";
+import { deparseExpr, evalExpr, exprVariables, type Expr } from "./formulaExpr.js";
 import type { FormulaModelInfo } from "./formulaPredict.js";
 import type { DataFrame } from "./modelFrame.js";
 import type { ContrastName } from "./modelMatrix.js";
@@ -414,7 +414,13 @@ export function fitCoxme(formula: string, data: DataFrame, options: CoxmeOptions
   if (lhs === undefined || lhs.t !== "call" || lhs.fn !== "Surv") throw new TypeError("the response must be Surv(time, status) (or Surv(start, stop, status))");
   const { fixed, bars } = splitBarTerms(parsed.rhs);
   if (bars.length === 0) throw new RangeError("No random effects terms found");
-  const nData = Object.values(data)[0]?.length ?? 0;
+  // R's model frame: every variable the formula uses has one value per row, as the weights ("variable lengths differ";
+  // the columns below are cut to the rows, which would hide a short or long column: 1.44.x, experiments/debug144-log.md F3)
+  const columns = data as Record<string, ArrayLike<unknown> | undefined>;
+  const used = [...exprVariables(lhs), ...formulaVariables(parsed.rhs, [])].filter((v) => columns[v] !== undefined && typeof columns[v] !== "string");
+  const nData = used.length > 0 ? columns[used[0]!]!.length : (Object.values(data)[0]?.length ?? 0);
+  for (const v of used) if (columns[v]!.length !== nData) throw new RangeError(`variable lengths differ (found for '${v}')`);
+  if (options.weights !== undefined && typeof options.weights !== "string" && options.weights.length !== nData) throw new RangeError("variable lengths differ (found for '(weights)')");
 
   // the rows with a missing value in a random term are dropped first (the fixed part drops its own)
   const barInfo = bars.map((bar) => {

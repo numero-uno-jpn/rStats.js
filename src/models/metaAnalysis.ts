@@ -1696,6 +1696,9 @@ export function regtest(
   const v = Array.from(isFit ? (x as RmaResult).vi : ((viOrOptions as readonly number[] | undefined) ?? []));
   if (y.length !== v.length || y.length < 2)
     throw new RangeError("yi and vi must have equal lengths and at least two studies");
+  // a missing estimate or variance is an error, as rma's (D1335; metafor leaves the study out): the "lm" model counted
+  // it and returned NaN before 1.44.x (experiments/debug144-log.md F2)
+  if (y.some((z) => !Number.isFinite(z)) || v.some((z) => !Number.isFinite(z))) throw new Error("NA/NaN/Inf in foreign function call (arg 1)");
   const sei = v.map((z) => Math.sqrt(z));
   // "ninv" is 1 / ni, as metafor, which has no sample sizes without ni (it took 1 / (i + 1) before 1.34.0)
   let z: number[];
