@@ -319,23 +319,23 @@ double-double 演算で計算しているためです。詳しくは [docs/ja/ac
 | `pnorm` | 1.6 KB |
 | `setSeed`, `rnorm` | 2.0 KB |
 | `solve` / `svd` / `eigen` | 2.4 / 2.4 / 5.1 KB |
-| `wilcoxTest` / `fisherTest` / `tTest` | 27.1 / 28.1 / 40.0 KB |
+| `wilcoxTest` / `fisherTest` / `tTest` | 27.2 / 28.1 / 40.1 KB |
 | `qbeta` / `pt` と `qt` | 43.8 / 40.3 KB |
-| `glm` と `glmSummary` / `glm` とそのすべての関数 | 50.1 / 68.0 KB |
+| `glm` と `glmSummary` / `glm` とそのすべての関数 | 50.1 / 68.1 KB |
 | `lmer` (`/mixed` から) / `lmerSummary`・`lmerContest`・`lmerAnova` も | 28.3 / 78.7 KB |
-| `glmer` (`/mixed` から) / `glmerSummary`・`glmerAnova`・`glmerPredict` も | 57.0 / 76.8 KB |
-| `polr` / `rlm` / `nls` (`/regression` から) | 58.3 / 23.1 / 8.8 KB |
-| `clm` (`/regression` から) / すべての関数つき、`clmm` とすべての関数 (`/mixed` から) | 30.2 / 67.4、74.2 KB |
-| `coxme` とすべての関数 (`/mixed` から) | 56.7 KB |
-| `rmaMh` と `rmaPeto` / `rmaMv` とその関数 / `rmaGlmm` (`/tests` から) | 32.8 / 76.5 / 110.0 KB |
+| `glmer` (`/mixed` から) / `glmerSummary`・`glmerAnova`・`glmerPredict` も | 57.3 / 77.2 KB |
+| `polr` / `rlm` / `nls` (`/regression` から) | 58.4 / 23.1 / 9.0 KB |
+| `clm` (`/regression` から) / すべての関数つき、`clmm` とすべての関数 (`/mixed` から) | 30.2 / 67.6、74.7 KB |
+| `coxme` とすべての関数 (`/mixed` から) | 57.2 KB |
+| `rmaMh` と `rmaPeto` / `rmaMv` とその関数 / `rmaGlmm` (`/tests` から) | 32.8 / 76.5 / 110.3 KB |
 | Conover と Nemenyi の検定 / `varRoc`・`covRoc`・`powerRocTest` (`/tests` から) | 52.1 / 17.7 KB |
-| lm と glm の影響診断 (`/tests` から) | 48.7 KB |
+| lm と glm の影響診断 (`/tests` から) | 48.9 KB |
 | `loess` とその関数 / `smoothSpline` とその予測 (`/smoothing` から) | 44.0 / 4.3 KB |
 | `nlm`・`nlminb`・`constrOptim` (`/numerics` から) / `mle` とその関数 (`/regression` から) | 17.2 / 25.8 KB |
 | `fft` と `specPgram` / `structTS` と `tsSmooth` (`/timeseries` から) | 4.3 / 15.3 KB |
 | `bs`・`ns`・`interpSpline` (`/smoothing` から) / `free1way` とその要約・区間・検出力 (`/tests` から) | 3.8 / 58.2 KB |
-| メインの入口のすべて (`dist/rstats.js`) | 510.3 KB |
-| `/emmeans` のすべて | 122.6 KB |
+| メインの入口のすべて (`dist/rstats.js`) | 510.9 KB |
+| `/emmeans` のすべて | 122.7 KB |
 
 (`npm run size` で測れます。)
 
