@@ -7,7 +7,7 @@ While the version is 0.x, a minor release (0.y.0) may contain breaking changes;
 they are listed under **Breaking** for each release. From 1.0.0 the project follows
 [Semantic Versioning](https://semver.org/).
 
-## 1.44.0 - (unreleased)
+## 1.44.0 - 2026-12-12
 
 Sample size and power: TrialSize's comparison trials and McNemar's test, WebPower's correlation and repeated-measures
 ANOVA, and the randomized phase II selection design, so that the sample-size menus of EZR and ReactiveStat are all
