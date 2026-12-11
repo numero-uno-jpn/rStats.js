@@ -380,6 +380,116 @@
    "area": "emmeans",
    "en": "`emtrends` with `regrid: \"response\"` ignored a transformed `var` such as `log(x)` (it gave dμ/dx)",
    "ja": "`regrid: \"response\"` の `emtrends` が `log(x)` のような変換した `var` を無視した (dμ/dx を返した)"
+  },
+  {
+   "id": "S1",
+   "since": null,
+   "fixed": "1.44.1",
+   "severity": "high",
+   "foundBy": "review",
+   "area": "survival",
+   "en": "`survdiff` counted a row with a null or undefined time as time 0",
+   "ja": "`survdiff` が時間 null・undefined の行を時間 0 として数えた"
+  },
+  {
+   "id": "S2",
+   "since": null,
+   "fixed": "1.44.1",
+   "severity": "high",
+   "foundBy": "review",
+   "area": "survival",
+   "en": "`coxph` and `survfitCoxph` (vector forms) read null or undefined times and covariates as 0",
+   "ja": "ベクトルの形の `coxph`・`survfitCoxph` が null・undefined の時間や共変量を 0 として読んだ"
+  },
+  {
+   "id": "S3",
+   "since": null,
+   "fixed": "1.44.1",
+   "severity": "high",
+   "foundBy": "review",
+   "area": "survival",
+   "en": "`survreg` (vector form) read a null status as censored and made a stratum \"null\"",
+   "ja": "ベクトルの形の `survreg` が null の状態を打ち切りとし、\"null\" という層を作った"
+  },
+  {
+   "id": "S4",
+   "since": null,
+   "fixed": "1.44.1",
+   "severity": "high",
+   "foundBy": "review",
+   "area": "survival",
+   "en": "`survreg` formed strata from rows it had dropped (a stratum without data got a scale)",
+   "ja": "`survreg` が除いた行も含めて層を作った (データのない層に尺度がついた)"
+  },
+  {
+   "id": "S5",
+   "since": null,
+   "fixed": "1.44.1",
+   "severity": "high",
+   "foundBy": "review",
+   "area": "survival",
+   "en": "`survregPredict` without `seFit` did not pad excluded rows with NaN",
+   "ja": "`seFit` なしの `survregPredict` が exclude の行を NaN で埋めなかった"
+  },
+  {
+   "id": "S6",
+   "since": null,
+   "fixed": "1.44.1",
+   "severity": "high",
+   "foundBy": "review",
+   "area": "survival",
+   "en": "`survfitCoxph` merged tied times over rows the fit had dropped",
+   "ja": "`survfitCoxph` が fit の除いた行も含めて同時刻をまとめた"
+  },
+  {
+   "id": "S7",
+   "since": null,
+   "fixed": "1.44.1",
+   "severity": "medium",
+   "foundBy": "review",
+   "area": "survival",
+   "en": "`survfit` with a formula did not record rows dropped for a missing weight or id",
+   "ja": "式の `survfit` が重みや id の欠損で除いた行を記録しなかった"
+  },
+  {
+   "id": "S8",
+   "since": null,
+   "fixed": "1.44.1",
+   "severity": "medium",
+   "foundBy": "review",
+   "area": "survival",
+   "en": "`survfit` with an observation censored at Infinity failed in the default restricted mean",
+   "ja": "Inf で打ち切られた観測があると `survfit` の既定の制限付き平均でエラーになった"
+  },
+  {
+   "id": "S9",
+   "since": null,
+   "fixed": "1.44.1",
+   "severity": "medium",
+   "foundBy": "review",
+   "area": "survival",
+   "en": "`survfit`'s restricted-mean variance, counting-process risk sets and robust variance took cubic or quadratic time",
+   "ja": "`survfit` の制限付き平均の分散・計数過程のリスク集合・頑健な分散が 3 乗・2 乗の時間だった"
+  },
+  {
+   "id": "S10",
+   "since": null,
+   "fixed": "1.44.1",
+   "severity": "low",
+   "foundBy": "review",
+   "area": "survival",
+   "en": "`survfitCoxph` `times` with NaN returned a row instead of an error",
+   "ja": "`survfitCoxph` の `times` の NaN がエラーでなく行を返した"
+  },
+  {
+   "id": "S11",
+   "since": null,
+   "fixed": "1.44.1",
+   "severity": "low",
+   "foundBy": "review",
+   "area": "survival",
+   "en": "`survreg` ordered numeric strata as text (1, 10, 11, 2)",
+   "ja": "`survreg` が数の層を文字の順 (1, 10, 11, 2) に並べた"
   }
  ]
 }

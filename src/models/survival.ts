@@ -215,7 +215,9 @@ function prepare(
   if (group !== undefined && group.length !== time.length) throw new RangeError("'group' must have the same length as 'time'");
   const keep: number[] = [];
   for (let i = 0; i < time.length; i++) {
-    if (Number.isNaN(time[i]!) || Number.isNaN(status[i]!) || (group !== undefined && isMissing(group[i]))) continue;
+    // null and undefined are missing as NaN is (experiments/debug144-log.md S1)
+    if (time[i] == null || status[i] == null || Number.isNaN(time[i]!) || Number.isNaN(status[i]!) ||
+        (group !== undefined && isMissing(group[i]))) continue;
     const s = status[i]!;
     if (s !== 0 && s !== 1) throw new RangeError("'status' must be 0 (censored) or 1 (event)");
     // a subject censored at Infinity is at risk throughout (R stops on any infinite time); an event cannot happen at an
@@ -472,7 +474,9 @@ function survfitFormulaFit(formula: string, data: DataFrame, options: SurvfitFor
   if (frame.start !== undefined) o.start = frame.start;
   if (groups !== undefined) o.group = groups.codes;
   const fit = unreported(() => survfitArrays(frame.time, frame.status, o));
-  finishNaAction(fit, naActionOption(naAction, "survfit"), frameRows(data), frame.rows);
+  // the rows survfitArrays leaves out for a missing weight or id are recorded too (experiments/debug144-log.md S7)
+  const rowsUsed = frame.rows.filter((_, k) => !(o.weights !== undefined && (o.weights[k] == null || Number.isNaN(o.weights[k]!))) && !(ids !== undefined && isMissing(ids[k])));
+  finishNaAction(fit, naActionOption(naAction, "survfit"), frameRows(data), rowsUsed);
   if (frame.warnings.length > 0) fit.warnings = [...frame.warnings, ...fit.warnings.filter((w) => !frame.warnings.includes(w))];
   if (groups === undefined) return reported("survfit", fit);
   // the groups were numbered in R's order: their names as R's
@@ -485,6 +489,14 @@ function survfitFormulaFit(formula: string, data: DataFrame, options: SurvfitFor
   fit.table.rowNames = fit.table.rowNames.map(rename);
   return reported("survfit", fit);
 }
+
+const INFINITE_RMEAN = "the restricted mean is NaN: the largest time is infinite (give a finite 'rmean')";
+
+/** Above this number of rows in a curve, survfit's counting-process risk set is kept up with any weights (S9) */
+const RISK_SCAN_ROWS = 2000;
+
+/** Above this number of subjects in a curve, survfit's robust variance is kept up per subject (S9) */
+const ROBUST_EXACT_SUBJECTS = 300;
 
 function survfitArrays(time: readonly number[], status: readonly number[], options: SurvfitOptions = {}): SurvfitResult {
   const { group, start: startTimes, id, weights, ctype = 1, stype = 1, rmean = "common",
@@ -619,6 +631,31 @@ function survfitArrays(time: readonly number[], status: readonly number[], optio
       list.push(row);
       subjectRows.set(row.id, list);
     }
+    // Counting process: the risk set kept up as rows enter (start < t) and leave (time < t), in double-double, instead
+    // of a scan of all rows at each time: with integer weights of total below 2^53 every partial sum is exact (the
+    // sums are those of the rows in order, to the bit); other weights do so beyond RISK_SCAN_ROWS rows, the same up to
+    // rounding (experiments/debug144-log.md S9)
+    const keptRisk = startTimes !== undefined && (rows.length > RISK_SCAN_ROWS ||
+      (rows.every(o=>Number.isInteger(o.weight)) && rows.reduce((a,o)=>a+o.weight,0) < 2**53));
+    const byStart = keptRisk ? rows.slice().sort((a,b)=>a.start-b.start) : [];
+    const riskSum=wideSum();
+    let entered=0, leftRisk=0, riskCount=0;
+    // The robust variance of a curve of many subjects kept up per subject as the event times are passed (O(n) per
+    // time, not O(n m)); a small curve keeps the loop below, whose numbers it reproduces bit for bit (S9)
+    const robustSubjects = !robust ? [] : subjectRows === undefined ? rows : Array.from(subjectRows.values(), groupRows => groupRows[0]!);
+    const fastRobust = robustSubjects.length > ROBUST_EXACT_SUBJECTS;
+    const accH = fastRobust ? new Float64Array(robustSubjects.length) : undefined;
+    const accS = fastRobust ? new Float64Array(robustSubjects.length) : undefined;
+    let passed = 0, firstOpen = 0, closedS = 0, closedH = 0;
+    const commonRisk = startTimes === undefined && subjectRows === undefined;
+    let closePtr = 0, commonH = 0, commonS = 0;
+    const closed = fastRobust && commonRisk ? new Uint8Array(rows.length) : undefined;
+    const openW2 = wideSum();
+    if (fastRobust && commonRisk) for (const o of rows) wideSumAdd(openW2, o.weight*o.weight, 2*rows.length);
+    const closeRow = (r:number, h:number, sS:number): void => {
+      const w = rows[r]!.weight;
+      closed![r] = 1; closedS += (w*sS)**2; closedH += (w*h)**2; wideSumAdd(openW2, -(w*w), 2*rows.length);
+    };
     for(let i=0;i<rows.length;){
       const t=rows[i]!.time;
       let j=i,d=0,e=0,c=0,uwRisk=nUnweighted;
@@ -627,9 +664,17 @@ function survfitArrays(time: readonly number[], status: readonly number[], optio
       if (startTimes !== undefined) {
         // Risk is counted by interval rows, not unique IDs. IDs only identify split-point censorings;
         // overlapping rows remain distinct risk contributions just as in the supplied counting-process data.
-        const active=rows.filter(o=>o.start<t&&o.time>=t);
-        nRisk=active.reduce((sum,o)=>sum+o.weight,0);
-        nUnweighted=active.length;
+        if (keptRisk) {
+          for(;entered<byStart.length&&byStart[entered]!.start<t;entered++){wideSumAdd(riskSum,byStart[entered]!.weight,2*rows.length);riskCount++;}
+          for(;leftRisk<rows.length&&rows[leftRisk]!.time<t;leftRisk++){wideSumAdd(riskSum,-rows[leftRisk]!.weight,2*rows.length);riskCount--;}
+          nRisk=wideSumValue(riskSum);
+          nUnweighted=riskCount;
+        } else {
+          // the rows before i end before t (rows are in time order)
+          const active=rows.slice(i).filter(o=>o.start<t);
+          nRisk=active.reduce((sum,o)=>sum+o.weight,0);
+          nUnweighted=active.length;
+        }
         uwRisk=nUnweighted;
       }
       const eventRowsAtTime=atTime.filter(o=>o.event);
@@ -656,7 +701,53 @@ function survfitArrays(time: readonly number[], status: readonly number[], optio
       }
       const sigma=stype===1?Math.sqrt(green):Math.sqrt(varH);
       let robustS=0, robustH=0;
-      if (robust) {
+      if (fastRobust && commonRisk) {
+        // Right-censored rows without id: every row still in the risk set has had the same terms (at risk, no event),
+        // so they share one pair of sums; a row leaves with that value (plus its own event's term) and its squares
+        // are added once. O(n + m) in all; the same as the loop below up to rounding (S9)
+        for(;passed<eventRows.length;passed++){
+          const ev=eventRows[passed]!, h=ev.d/ev.n;
+          let fd=0,fn=0;
+          if (ctype!==1) for(let k=0;k<ev.e;k++){const a=ev.d/ev.e,den=ev.n-k*a;fd+=(den+ k*a)/(ev.e*den*den);fn-=a/(den*den);}
+          for(;closePtr<rows.length&&rows[closePtr]!.time<ev.t;closePtr++) if(!closed![closePtr]) closeRow(closePtr,commonH,commonS);
+          const useS=stype===1&&h<1;
+          const term=(event:number)=>ctype===1?(event-1*h)/ev.n:fd*event+fn*1;
+          const termS=(event:number)=>(event-1*h)/((1-h)*ev.n);
+          for(let r=closePtr;r<rows.length&&rows[r]!.time===ev.t;r++){
+            if(rows[r]!.event) closeRow(r,commonH+term(1),useS?commonS-termS(1):commonS);
+          }
+          commonH+=term(0);
+          if(useS) commonS-=termS(0);
+        }
+        const w2=wideSumValue(openW2);
+        robustS=Math.sqrt((closedS+w2*commonS**2)*(S*S));robustH=Math.sqrt(closedH+w2*commonH**2);
+      } else if (fastRobust) {
+        // each subject's sums over the event times passed, the terms of the loop below; dS is S times the sum of its
+        // terms over S, and the variance S^2 times the sum of their squares (the same up to rounding)
+        for(;passed<eventRows.length;passed++){
+          const ev=eventRows[passed]!, h=ev.d/ev.n;
+          let fd=0,fn=0;
+          if (ctype!==1) for(let k=0;k<ev.e;k++){const a=ev.d/ev.e,den=ev.n-k*a;fd+=(den+ k*a)/(ev.e*den*den);fn-=a/(den*den);}
+          // without id the subjects are the rows, in time order: those ending before ev.t have no term (0) and are passed
+          // (their sums are final: their squares are added once)
+          for(;subjectRows===undefined&&firstOpen<robustSubjects.length&&robustSubjects[firstOpen]!.time<ev.t;firstOpen++){
+            const w=robustSubjects[firstOpen]!.weight;
+            closedS+=(w*accS![firstOpen]!)**2;closedH+=(w*accH![firstOpen]!)**2;
+          }
+          for(let s=firstOpen;s<robustSubjects.length;s++){
+            const subject=robustSubjects[s]!, ownRows = subjectRows?.get(subject.id);
+            const atRisk=ownRows===undefined?subject.start<ev.t&&subject.time>=ev.t:ownRows.some(row=>row.start<ev.t&&row.time>=ev.t);
+            const event=ownRows===undefined?subject.time===ev.t&&subject.event:ownRows.some(row=>row.time===ev.t&&row.event);
+            if (ctype===1) accH![s]!+=(Number(event)-Number(atRisk)*h)/ev.n;
+            else accH![s]!+=fd*Number(event)+fn*Number(atRisk);
+            if(stype===1 && h<1) accS![s]!-=(Number(event)-Number(atRisk)*h)/((1-h)*ev.n);
+          }
+        }
+        let vS=closedS,vH=closedH;
+        for(let s=firstOpen;s<robustSubjects.length;s++){const w=robustSubjects[s]!.weight;vS+=(w*accS![s]!)**2;vH+=(w*accH![s]!)**2;}
+        vS*=S*S;
+        robustS=Math.sqrt(vS);robustH=Math.sqrt(vH);
+      } else if (robust) {
         let vS=0,vH=0;
         const subjects = subjectRows === undefined ? rows : Array.from(subjectRows.values(), groupRows => groupRows[0]!);
         for (const subject of subjects) {
@@ -717,45 +808,60 @@ function survfitArrays(time: readonly number[], status: readonly number[], optio
     const risks=out.nRisk.slice(start);out.nMax.push(Math.max(...risks));out.nStart.push(risks[0]??0);
     out.events.push(rows.reduce((v,o)=>v+ (o.event?o.weight:0),0));
     const tau= rmean==="none"?NaN:rmean==="common"?Math.max(...allTimes):rmean==="individual"?maxTime:rmean;
-    if(rmean!=="none"&&!Number.isFinite(tau)) throw new RangeError("'rmean' must be finite");
+    // an observation censored at Infinity makes the limit of "common" or "individual", the largest time, infinite: no
+    // restricted mean (NaN, with a warning) rather than an error about an option not given (experiments/debug144-log.md S8)
+    const noMean=rmean!=="none"&&!Number.isFinite(tau);
+    if(noMean&&!out.warnings.includes(INFINITE_RMEAN)) out.warnings.push(INFINITE_RMEAN);
     const finiteTimes=rows.filter(o=>Number.isFinite(o.time)).map(o=>Math.abs(o.time));
     const largestTime=Number.isFinite(tau)?Math.max(Math.abs(tau),Math.abs(t0),...finiteTimes):Math.max(Math.abs(t0),...finiteTimes);
     const exponent=largestTime===0?0:Math.max(-1074,Math.min(1023,Math.floor(Math.log2(largestTime))));
     const timeScale=largestTime===0?1:2**exponent;
     const scaleEndpoints=Number.isFinite(tau)&&!Number.isFinite(tau-t0);
-    const survAt=(t:number)=>{let x=1;for(const ev of eventRows){if(ev.t<=t)x=ev.S;else break;}return x;};
-    const survAtScaled=(t:number)=>{let x=1;for(const ev of eventRows){if(ev.t/timeScale<=t)x=ev.S;else break;}return x;};
+    // The points of the curve's steps (t0, the event times inside (t0, tau), tau), each time divided by timeScale when
+    // the endpoints are scaled; eventRows is in time order, so they come sorted, and the curve at a point is read by a
+    // pointer that only moves forward: the same terms in the same order as a search of all the event times for each
+    // point, in O(m), not O(m^2) (experiments/debug144-log.md S9)
+    const key=(t:number)=>scaleEndpoints?t/timeScale:t;
+    const keys=eventRows.map(e=>key(e.t)), kTau=key(tau);
+    const stepPoints=(from:number,first:number):number[]=>{
+      const c=[from];
+      for(let r=first;r<keys.length;r++){const v=keys[r]!;if(v>from&&v<kTau&&v!==c[c.length-1]) c.push(v);}
+      if(kTau!==c[c.length-1]) c.push(kTau);
+      return c;
+    };
     const areaSum=wideSum();
-    if(scaleEndpoints){
-      const cuts=Array.from(new Set([t0/timeScale,...eventRows.map(e=>e.t/timeScale).filter(t=>t>t0/timeScale&&t<tau/timeScale),tau/timeScale])).sort((a,b)=>a-b);
-      for(let k=0;k<cuts.length-1;k++){const l=cuts[k]!,u=cuts[k+1]!;wideSumAdd(areaSum,survAtScaled(l)*(u-l),cuts.length+1);}
-    }else{
-      const cuts=Array.from(new Set([t0,...eventRows.map(e=>e.t).filter(t=>t>t0&&t<tau),tau])).sort((a,b)=>a-b);
-      for(let k=0;k<cuts.length-1;k++){const l=cuts[k]!,u=cuts[k+1]!;wideSumAdd(areaSum,survAt(l)*(u-l),cuts.length+1);}
+    const cuts=stepPoints(key(t0),0);
+    for(let k=0,at=-1;k<cuts.length-1;k++){
+      const l=cuts[k]!,u=cuts[k+1]!;
+      while(at+1<keys.length&&keys[at+1]!<=l) at++;
+      wideSumAdd(areaSum,(at<0?1:eventRows[at]!.S)*(u-l),cuts.length+1);
     }
     const area=wideSumValue(areaSum)*(scaleEndpoints?timeScale:1);
     const varianceSum=wideSum();
     if(Number.isFinite(tau)){
-      for(const ev of eventRows){if(ev.t>tau||ev.n<=ev.d)continue;
-        const aSum=wideSum();
-        if(scaleEndpoints){
-          const c2=Array.from(new Set([ev.t/timeScale,...eventRows.map(e=>e.t/timeScale).filter(t=>t>ev.t/timeScale&&t<tau/timeScale),tau/timeScale])).sort((a,b)=>a-b);
-          for(let k=0;k<c2.length-1;k++) wideSumAdd(aSum,survAtScaled(c2[k]!)*(c2[k+1]!-c2[k]!),c2.length+1);
-        }else{
-          const c2=Array.from(new Set([ev.t,...eventRows.map(e=>e.t).filter(t=>t>ev.t&&t<tau),tau])).sort((a,b)=>a-b);
-          for(let k=0;k<c2.length-1;k++) wideSumAdd(aSum,survAt(c2[k]!)*((c2[k+1]!-c2[k]!)/timeScale),c2.length+1);
-        }
-        const A=wideSumValue(aSum);
+      // the area from each event time to tau, as the double-double sums of the steps from the end: O(m), not O(m^3)
+      // (S9; the former sum from each event time onwards agreed to the bit on about 2700 random fits)
+      const pts=stepPoints(-Infinity,0).slice(1), sAt:number[]=[];
+      for(let k=0,at=-1;k<pts.length;k++){while(at+1<keys.length&&keys[at+1]!<=pts[k]!) at++;sAt.push(at<0?1:eventRows[at]!.S);}
+      const fromEnd=new Array<number>(pts.length).fill(0), suf=wideSum();
+      for(let k=pts.length-2;k>=0;k--){
+        wideSumAdd(suf,scaleEndpoints?sAt[k]!*(pts[k+1]!-pts[k]!):sAt[k]!*((pts[k+1]!-pts[k]!)/timeScale),pts.length+1);
+        fromEnd[k]=wideSumValue(suf);
+      }
+      for(let q=0,k=0;q<eventRows.length;q++){const ev=eventRows[q]!;if(ev.t>tau||ev.n<=ev.d)continue;
+        while(k+1<pts.length&&pts[k]!<keys[q]!) k++;
+        const A=fromEnd[k]!;
         wideSumAdd(varianceSum,A*A*ev.d/(ev.n*(ev.n-ev.d)),eventRows.length+1);
       }
     }
     const varianceScaled=wideSumValue(varianceSum);
-    out.rmean.push(rmean==="none"?NaN:area);out.seRmean.push(rmean==="none"?NaN:Math.sqrt(varianceScaled)*timeScale);
+    const meanValue=noMean?NaN:area, meanSe=noMean?NaN:Math.sqrt(varianceScaled)*timeScale;
+    out.rmean.push(rmean==="none"?NaN:meanValue);out.seRmean.push(rmean==="none"?NaN:meanSe);
     tableRows.push(rmean==="none"
       ? (confType==="none"?[records,out.nMax[g]!,out.nStart[g]!,out.events[g]!,out.median[g]![0]!]
         :[records,out.nMax[g]!,out.nStart[g]!,out.events[g]!,out.median[g]![0]!,out.median[g]![1]!,out.median[g]![2]!])
-      : (confType==="none"?[records,out.nMax[g]!,out.nStart[g]!,out.events[g]!,area,Math.sqrt(varianceScaled)*timeScale,out.median[g]![0]!]
-        :[records,out.nMax[g]!,out.nStart[g]!,out.events[g]!,area,Math.sqrt(varianceScaled)*timeScale,out.median[g]![0]!,out.median[g]![1]!,out.median[g]![2]!]));
+      : (confType==="none"?[records,out.nMax[g]!,out.nStart[g]!,out.events[g]!,meanValue,meanSe,out.median[g]![0]!]
+        :[records,out.nMax[g]!,out.nStart[g]!,out.events[g]!,meanValue,meanSe,out.median[g]![0]!,out.median[g]![1]!,out.median[g]![2]!]));
   }
   out.table={colNames:[...(rmean==="none"?["records","n.max","n.start","events","median"]:["records","n.max","n.start","events","rmean","se(rmean)","median"]),
     ...(confType==="none"?[]:[`${confInt}LCL`,`${confInt}UCL`])],rowNames:names,table:tableRows};

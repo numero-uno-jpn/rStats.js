@@ -249,6 +249,8 @@ export interface CoxphVarUnits {
 
 const isMissingLabel = (v: GroupLabel | null | undefined): boolean =>
   v === null || v === undefined || (typeof v === "number" && Number.isNaN(v));
+/** A number given as null or undefined is missing as NaN is (experiments/debug144-log.md S2) */
+const isNaValue = (v: number | null | undefined): boolean => v == null || Number.isNaN(v);
 
 const compareLabels = (a: GroupLabel, b: GroupLabel): number =>
   typeof a === "number" && typeof b === "number" ? a - b : String(a) < String(b) ? -1 : String(a) > String(b) ? 1 : 0;
@@ -1214,10 +1216,11 @@ export function fitCoxph(
   const warnings = new Warnings();
   const keep: number[] = [];
   for (let i = 0; i < nIn; i++) {
-    if (Number.isNaN(time[i]!) || Number.isNaN(status[i]!) || x[i]!.some((v) => Number.isNaN(v))) continue;
-    if (start !== undefined && Number.isNaN(start[i]!)) continue;
-    if (weights !== undefined && Number.isNaN(weights[i]!)) continue;
-    if (offset !== undefined && Number.isNaN(offset[i]!)) continue;
+    // null and undefined are missing as NaN is (experiments/debug144-log.md S2)
+    if (isNaValue(time[i]) || isNaValue(status[i]) || x[i]!.some(isNaValue)) continue;
+    if (start !== undefined && isNaValue(start[i])) continue;
+    if (weights !== undefined && isNaValue(weights[i])) continue;
+    if (offset !== undefined && isNaValue(offset[i])) continue;
     if (strata !== undefined && isMissingLabel(strata[i])) continue;
     if (cluster !== undefined && isMissingLabel(cluster[i])) continue;
     if (id !== undefined && isMissingLabel(id[i])) continue;

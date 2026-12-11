@@ -14,6 +14,8 @@
 // - crash: any of these calls fails with an engine error (reading a property of undefined, not a function, an invalid
 //   array length, the stack) instead of an error of the library's
 // - slow: a perturbed call takes more than 20 times the plain call and more than 3 s
+// - null-vs-nan: the NA row with null for its missing numbers (as JavaScript users write them) gives another answer
+//   than with NaN (1.44.x: survival's vector forms read null as 0, experiments/debug144-log.md S1-S3)
 // A finding is one JSON line in the file named by FUZZ_CONTRACT; the case being run is written to <file>.progress
 // before each call (a call that never returns leaves its case there). Nothing is asserted. Summaries:
 // node scripts/contract-summary.mjs <file>.
@@ -25,6 +27,9 @@ interface Case { fn: string; input: Input; opts: Record<string, unknown> }
 
 /** The arrays decoded by `nums` while a hook is set, with copies (test/helpers/fuzz.ts calls it) */
 let decoded: Array<[number[], number[]]> | undefined;
+/** While true, `nums` gives null for a missing value instead of NaN (the property null-vs-nan) */
+let missingAsNull = false;
+export const decodeMissingAsNull = (): boolean => missingAsNull;
 export function recordDecoded(a: number[]): void {
   decoded?.push([a, a.slice()]);
 }
@@ -207,6 +212,20 @@ export function contractAudit(
         else if (o.ok) {
           const d = differences(base.value, o.value, true);
           if (d.length) report("na-row", d);
+        }
+        // the same NA row with null for the missing numbers: JavaScript users write null, and Number(null) is 0
+        missingAsNull = true;
+        let n: Outcome;
+        try {
+          n = go(naCase, "na-row null");
+        } finally {
+          missingAsNull = false;
+        }
+        if (isEngine(n)) report("crash", { call: "na-row null", error: n.ok ? undefined : n.error });
+        else if (o.ok !== n.ok) report("null-vs-nan", { nan: o.ok ? "value" : o.error, null: n.ok ? "value" : n.error });
+        else if (o.ok && n.ok) {
+          const d = differences(o.value, n.value, false);
+          if (d.length) report("null-vs-nan", d);
         }
       }
       // a copy of the second row with weight 0

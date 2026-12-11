@@ -312,15 +312,17 @@ export function tmerge(data1: DataFrame, data2: DataFrame, options: TmergeOption
     if (new Set(id1.map(key)).size !== n1) throw new RangeError("the first call to tmerge needs one row per subject in data1");
     // a start without a stop: R's error (1.35.1 P3u, experiments/fuzz1351-tests-Csurv.json)
     if (options.tstart !== undefined && options.tstop === undefined) throw new RangeError("argument \"tstop\" is missing, with no default");
-    const starts = options.tstart === undefined ? new Array<number>(n1).fill(0) : colOf(data1, options.tstart).map(Number);
+    // a missing start or stop (null, undefined, NaN) is NaN, not 0 (experiments/debug144-log.md S2)
+    const asNumber = (v: Cell): number => (isMissing(v) ? NaN : Number(v));
+    const starts = options.tstart === undefined ? new Array<number>(n1).fill(0) : colOf(data1, options.tstart).map(asNumber);
     let stops: number[];
-    if (options.tstop !== undefined) stops = colOf(data1, options.tstop).map(Number);
+    if (options.tstop !== undefined) stops = colOf(data1, options.tstop).map(asNumber);
     else {
       const evOps = Object.values(ops).filter((o) => o.type === "event" || o.type === "cumevent");
       if (evOps.length === 0) throw new RangeError("the first call to tmerge needs 'tstop' or an event operation");
       const last = new Map<string, number>();
       for (const o of evOps) {
-        const t = colOf(data2, o.time).map(Number);
+        const t = colOf(data2, o.time).map(asNumber);
         t.forEach((v, k) => {
           const kk = key(id2[k]!);
           if (!Number.isNaN(v)) last.set(kk, Math.max(last.get(kk) ?? -Infinity, v));

@@ -21,7 +21,7 @@ import { expect } from "vitest";
 import { setWarningHandler } from "../../src/index.js";
 import { compareCall, rNumber, type CompareOptions, type Fields, type RCall } from "./degenerate.js";
 import { experimentR } from "./experimentFixture.js";
-import { contractAudit, recordDecoded } from "./contract.js";
+import { contractAudit, decodeMissingAsNull, recordDecoded } from "./contract.js";
 import { metamorphicAudit } from "./metamorphic.js";
 
 /** One recorded case. */
@@ -116,7 +116,9 @@ export interface KnownFuzz {
 
 /** Numbers of a recorded vector (R's NA and NaN as NaN). */
 export const nums = (v: unknown): number[] => {
-  const a = v === null || v === undefined ? [] : [v].flat(Infinity).map(rNumber);
+  const raw = v === null || v === undefined ? [] : [v].flat(Infinity);
+  // (the contract audit's property null-vs-nan passes a missing value as null: test/helpers/contract.ts)
+  const a = decodeMissingAsNull() ? raw.map((e) => (e === null || e === "NA" ? (null as unknown as number) : rNumber(e))) : raw.map(rNumber);
   // (the contract audit checks that the call does not change the arrays it was given: test/helpers/contract.ts)
   recordDecoded(a);
   return a;

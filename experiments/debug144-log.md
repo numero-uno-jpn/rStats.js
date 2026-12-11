@@ -171,3 +171,26 @@
 - エージェントが新しく見つけた **E14 (高)**: regrid "response" の emtrends が var "log(x)" の変換を無視して dμ/dx を返す。
   私が直した (応答の尺度の枝も g'(x) で割る)。emtrends に関係する 12 ファイル (302 件) が通った。
 - 残り (所見なし): emmSummary の大きな対比のグリッド (3200 行・p 324) で 30 秒。
+
+### 全体の試験 (bb9be736 の作業木、Node 24)
+- 1082 ファイル・12,444 件すべて通った (34 は thresholds.test.ts の既知の skip)。網羅率の計測中の 7 件の失敗は、計測中の
+  私の書き換えの影響だった。Node 22 と Linux は公開の前に。
+
+### 段階 3: 独立レビュー 4 体目 (生存時間解析)
+- 範囲: survivalFormula・coxph・coxphResiduals・survfitCoxph・survreg・survival (約 4300 行 + survival.ts)。報告は
+  experiments/debug144-review-survival.md (約 17 万 token)。確認済み 11 件 (黙って誤る数 6)・推定 1 件。
+- 高: S1〜S3 ベクトルの形の survdiff・coxph・survfitCoxph・survreg が null・undefined を欠損と見ず 0 (や "null" という層)
+  として数える (JavaScript の Number(null) は 0)。S4 survreg の層の水準を除いた行も含めて作る。S5 survregPredict が
+  seFit なしだと exclude の埋めをしない。S6 survfitCoxph が fit の除いた行も含めて同時刻をまとめる。中: S7 survfit の式の
+  形で重み・id の欠損の行を naAction に記録しない、S8 Inf の打ち切りで既定の rmean がエラー、S9 rmean の分散などが n の
+  3 乗・2 乗の時間 (n = 2000 で 3.4 秒)。低: S10・S11、S12 (推定) survSplit の 1/2 の符号化。
+- 修正は新しいエージェント 1 体に任せた。
+- **S1〜S3 の型 (null を 0 と数える) はライブラリ全体にありうる**: fuzz の表は fixture の NA を nums で NaN に解読するので、
+  R との照合も契約の試験も null を渡していなかった。契約の試験に性質 null-vs-nan を足した (FUZZ_CONTRACT の間、nums が
+  欠損を null で渡す切り替えを持ち、NA の行の結果を NaN の場合と比べる)。自己試験で null を 0 と数える関数を検出した。
+- 修正 (エージェント、約 26 万 token): S1〜S11。null の型は tmerge・survregPredict の newX・survfitCoxph の newdata でも直した。
+  S8 は R の定義 (最大の観測時間) に合わせ、Inf のときは NaN と警告。S9 は n = 8000 で約 25 ミリ秒 (以前は数分)、頑健な分散は
+  300 被験者までは旧来のループ (ビット同一)、超えると速い道 (旧と 2.7e-15 以内)。S12 は文書に根拠がなく見送り。関係する
+  136 ファイル (2872 件) と tsc が通った。乱数の 4800 呼び出しで前後を比べ、300 被験者超の頑健な分散 4 件 (2.7e-15) を除き
+  ビット同一。残り: survfit・survreg が n = 300000 で "Maximum call stack size exceeded" (Math.max(...配列) の展開の上限と
+  推定)。→ ライブラリ全体の型として次に扱う。
