@@ -76,7 +76,9 @@ const T = {
  */
 const pipes = (s) =>
   s
-    .replace(/`([^`]*\|[^`]*)`/g, (_, c) => `<code>${c.replace(/\\\|/g, "|").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/\|/g, "&#124;")}</code>`)
+    // (the code spans are taken in order from the left, so that a pipe between two spans, as in "`a` or |r| > 1 `b`",
+    // is not taken for the inside of one from the end of the first to the start of the second)
+    .replace(/`([^`]*)`/g, (span, c) => (c.includes("|") ? `<code>${c.replace(/\\\|/g, "|").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/\|/g, "&#124;")}</code>` : span))
     .replace(/(^|[^\\])\|/g, "$1\\|")
     .replace(/(^|[^\\])\|/g, "$1\\|");
 
