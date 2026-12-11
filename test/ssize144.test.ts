@@ -119,14 +119,6 @@ describe("TrialSize (oracle/ssize144.R)", () => {
   });
 });
 
-/**
- * wp.rmanova's powers further than 1e-12 from the accurate value: rStats.js's pbeta(x, a, b) is off by about 7e-11
- * relative for b = 1.4 (half of df1 = 2.8, the interaction with ng = nm = 3 and nscor = 0.7), and so are its central
- * qf and noncentral pf there (experiments/ssize144-stage2-pnf.R: R's qf and the Poisson mixture agree with mpmath at
- * 40 digits; b = 1.5 is accurate). A defect of pbeta that predates 1.44.0, left for its own fix.
- */
-const PBETA_B14 = new Set([4721, 4723]);
-
 describe("wp.rmanova (oracle/ssize144.R)", () => {
   const cases = casesOf((fn) => fn === "wp.rmanova");
 
@@ -160,8 +152,7 @@ describe("wp.rmanova (oracle/ssize144.R)", () => {
       for (const k of ["ng", "nm", "nscor", "alpha"] as const) if (res[k] !== num(str(e[k]))) failures.push(`#${i}: ${k}`);
       if (options.power === null) {
         // R's noncentral pf is accurate to about 1e-9; the reference is a Poisson mixture of central tails
-        const tol = PBETA_B14.has(i) ? 1e-9 : 1e-12;
-        if (!(relativeError(res.power, num(str(e.accurate))) <= tol)) failures.push(`#${i}: power ${res.power} vs accurate ${str(e.accurate)}`);
+        if (!(relativeError(res.power, num(str(e.accurate))) <= 1e-12)) failures.push(`#${i}: power ${res.power} vs accurate ${str(e.accurate)}`);
         if (!(Math.abs(res.power - num(str(e.power))) <= 2e-9)) failures.push(`#${i}: power ${res.power} vs R ${str(e.power)}`);
       } else {
         // WebPower's root carries uniroot's tolerance; ours is solved to the doubles: the power comes back

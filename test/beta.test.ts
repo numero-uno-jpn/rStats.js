@@ -123,6 +123,18 @@ fixtureSuite({
   tolerance: 1e-14,
   call: (a) => pf(num(a.q), num(a.df1), num(a.df2), tail(a)),
 });
+// The expansion for large a near the zeros of its coefficients p_n in b (oracle/pbetaPnZeros.R; every case has a
+// reference value): b = 1.4 and 1.8 were off by up to 3e-9 and 4e-14 before 1.44.0
+fixtureSuite({
+  name: "pbetaPnZeros",
+  tolerance: 1e-14,
+  call: (a) => pbeta(num(a.q), num(a.shape1), num(a.shape2), tail(a)),
+});
+fixtureSuite({
+  name: "pfPnZeros",
+  tolerance: 1e-14,
+  call: (a) => pf(num(a.q), num(a.df1), num(a.df2), tail(a)),
+});
 fixtureSuite({
   name: "pbinomLargeN",
   tolerance: 1e-14,
