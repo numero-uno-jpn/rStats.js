@@ -1236,7 +1236,7 @@ export function glmResiduals(fit: GlmResult, type?: GlmResidualType): number[];
 export function glmResiduals(fit: GlmResult, options: GlmResidualsOptions): number[];
 export function glmResiduals(fit: GlmResult, ...args: unknown[]): number[] {
   checkOptions(optionsIn(args), GLM_RESIDUALS_KEYS, "glmResiduals"); // generated: option-keys.mjs
-  return padOut(fit, glmResidualsRows(fit, ...args));
+  return padOut(fit, glmResidualsRows(fit, ...args), undefined, fit.priorWeights);
 }
 
 /** glmResiduals without the padding of naAction "exclude" (one value per row used), for the internal callers */
@@ -1281,7 +1281,7 @@ function residualsOf(fit: GlmResult, type: GlmResidualType): number[] {
  * @category Generalized linear models
  */
 export function glmHatvalues(fit: GlmResult): number[] {
-  return padOut(fit, glmHatvaluesRows(fit), 0);
+  return padOut(fit, glmHatvaluesRows(fit), 0, fit.priorWeights);
 }
 
 /** glmHatvalues without the padding of naAction "exclude" (one value per row used), for the internal callers */
@@ -1346,7 +1346,7 @@ export interface GlmRstandardOptions extends GlmSummaryOptions {
  */
 export function glmRstandard(given: GlmResult, options: GlmRstandardOptions = {}): number[] {
   checkOptions(options, GLM_RSTANDARD_KEYS, "glmRstandard"); // generated: option-keys.mjs
-  return padOut(given, glmRstandardRows(given, options));
+  return padOut(given, glmRstandardRows(given, options), undefined, given.priorWeights);
 }
 
 /** glmRstandard without the padding of naAction "exclude" (one value per row used), for the internal callers */
@@ -1382,7 +1382,7 @@ export function glmRstandardRows(given: GlmResult, options: GlmRstandardOptions 
  */
 export function glmCooksDistance(given: GlmResult, options: GlmSummaryOptions = {}): number[] {
   checkOptions(options, GLM_COOKS_DISTANCE_KEYS, "glmCooksDistance"); // generated: option-keys.mjs
-  return padOut(given, glmCooksDistanceRows(given, options));
+  return padOut(given, glmCooksDistanceRows(given, options), undefined, given.priorWeights);
 }
 
 /** glmCooksDistance without the padding of naAction "exclude" (one value per row used), for the internal callers */

@@ -317,3 +317,18 @@ na.exclude; glm(y ~ X) with a matrix X and na.action). Tests: test/naaction143re
 2. geePredict built the design of new data from the whole formula, so a missing response in new data dropped the
    row (NaN). Fixed: the design of the right-hand side only (as formulaPredict); {x: [1, 2], y: [NaN, 1]} now gives
    glm's values.
+3. padOut padded "every top-level array of the length of the rows used" of an object: the nested isInfluential was
+   not padded, `names` was when the rows used were as many as the coefficients, dfbetas and hat got NaN. Fixed: padOut
+   pads arrays only; an object's per-row fields are named (padFields, with a fill value of any kind): the influence
+   measures (padMeasures), clmPredict (16 fields), clmmPredict (values; rows set to the padded count), polrPredict
+   (rows and values; a padded row is labelled by its row number, as R's row names), lmerPredict/glmerPredict and
+   padPrediction (fit, seFit). R (probe): influence.measures(lm, na.exclude) at the row left out: dfb 0, dffit NA,
+   cov.r 1, cook.d NA, hat 0; is.inf FALSE, NA, FALSE, NA, FALSE. For glm: cov.r NA (flag NA). Chosen: R's logical
+   NA is `null`, as the rest of isInfluential already uses. R's influence.measures of the 3-row fit with 2 used rows
+   errs ("too few cases"); rStats.js's names stay the coefficients'.
+4. With a weight 0 and na.exclude, R's hatvalues, rstandard, rstudent, cooks.distance, dfbeta, dffits, covratio and
+   infmat of lm and glm have length n minus the rows of weight 0 (10 rows, 1 NA, 1 weight 0 -> 9; R names each value
+   by its row; residuals() keeps the row of weight 0, length 10). rStats.js returned the unpadded 8 values. Fixed to
+   R's: padWith takes the weights of the rows used and, when the output has one value per row of positive weight,
+   pads at the rows with a missing value only. Alternative left for the user: length n with the rows of weight 0
+   padded too (aligned to the input rows, unlike R; rStats.js has no names).

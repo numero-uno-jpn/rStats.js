@@ -56,7 +56,7 @@ function influenceRows(fit: LmResult): { h: number[]; r: number[]; e: number[] }
  * @category Linear models and ANOVA
  */
 export function lmHatvalues(fit: LmResult): number[] {
-  return padOut(fit, lmHatvaluesRows(fit), 0);
+  return padOut(fit, lmHatvaluesRows(fit), 0, fit.weights);
 }
 
 /** lmHatvalues without the padding of naAction "exclude" (one value per row used), for the internal callers */
@@ -91,7 +91,7 @@ export interface LmRstandardOptions {
  */
 export function lmRstandard(fit: LmResult, options: LmRstandardOptions = {}): number[] {
   checkOptions(options, LM_RSTANDARD_KEYS, "lmRstandard"); // generated: option-keys.mjs
-  return padOut(fit, lmRstandardRows(fit, options));
+  return padOut(fit, lmRstandardRows(fit, options), undefined, fit.weights);
 }
 
 /** lmRstandard without the padding of naAction "exclude" (one value per row used), for the internal callers */
@@ -116,7 +116,7 @@ export function lmRstandardRows(fit: LmResult, options: LmRstandardOptions = {})
  * @category Linear models and ANOVA
  */
 export function lmRstudent(fit: LmResult): number[] {
-  return padOut(fit, lmRstudentRows(fit));
+  return padOut(fit, lmRstudentRows(fit), undefined, fit.weights);
 }
 
 /** lmRstudent without the padding of naAction "exclude" (one value per row used), for the internal callers */
@@ -148,7 +148,7 @@ export function lmRstudentRows(fit: LmResult): number[] {
  * @category Linear models and ANOVA
  */
 export function lmCooksDistance(fit: LmResult): number[] {
-  return padOut(fit, lmCooksDistanceRows(fit));
+  return padOut(fit, lmCooksDistanceRows(fit), undefined, fit.weights);
 }
 
 /** lmCooksDistance without the padding of naAction "exclude" (one value per row used), for the internal callers */

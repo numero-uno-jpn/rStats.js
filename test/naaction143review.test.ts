@@ -6,6 +6,10 @@ import { nls } from "../src/models/nls.js";
 import { geeglm, geePredict } from "../src/models/gee.js";
 import { glm, glmPredict } from "../src/models/glm.js";
 import { naResid } from "../src/models/naAction.js";
+import { lm } from "../src/models/lm.js";
+import { lmCooksDistance, lmHatvalues, lmRstandard, lmRstudent } from "../src/models/lmInfluence.js";
+import { glmCooksDistance, glmHatvalues, glmRstandard } from "../src/models/glm.js";
+import { glmDfbeta, glmInfluenceMeasures, lmCovratio, lmDfbeta, lmDffits, lmInfluenceMeasures } from "../src/models/influenceMeasures.js";
 
 const x = [1.2, 2.3, 3.1, 4.1, 5.0, 6.2, 7.1, 8.3, 9.0, 10.4];
 const y = [2.0, 2.9, 4.2, 5.1, 6.4, 7.3, 7.9, 9.4, 10.1, 11.8];
@@ -52,5 +56,56 @@ describe("geePredict ignores the response column of new data (as glm's and lm's 
     const expected = glmPredict(f, { newdata: nd }).fit;
     close(geePredict(g, { newdata: nd }), expected, 1e-9);
     close(geePredict(g, { newdata: { x: [1, NaN] } }), [expected[0]!, NaN], 1e-9);
+  });
+});
+
+describe("influence measures under exclude: padded field by field as R's influence.measures()", () => {
+  it("lm: dfbetas and hat 0, dffit and cook.d NaN, cov.r 1; the flags padded (FALSE, NA as null)", () => {
+    const im = lmInfluenceMeasures(lm("y ~ x", { x: xn, y }, { naAction: "exclude" }));
+    expect(im.names).toEqual(["(Intercept)", "x"]);
+    expect(im.dfbetas[2]).toEqual([0, 0]);
+    expect([im.dffit[2], im.covRatio[2], im.cookD[2], im.hat[2]]).toEqual([NaN, 1, NaN, 0]);
+    close([...im.dfbetas[3]!, im.dffit[3]!, im.covRatio[3]!, im.cookD[3]!, im.hat[3]!], [0.111883657761, -0.070498495442, 0.131130066087, 1.564447509722, 0.009877647289, 0.156282798834]);
+    const f = im.isInfluential;
+    for (const v of [f.dfbetas, f.dffit, f.covRatio, f.cookD, f.hat]) expect(v.length).toBe(10);
+    expect([f.dfbetas[2], f.dffit[2], f.covRatio[2], f.cookD[2], f.hat[2]]).toEqual([[false, false], null, false, null, false]);
+  });
+  it("glm: cov.r NaN and its flag null at the row left out (R's NA)", () => {
+    const im = glmInfluenceMeasures(glm("y ~ x", { x: xn, y }, { family: "poisson", naAction: "exclude" }));
+    expect([...im.dfbetas[2]!, im.dffit[2], im.covRatio[2], im.cookD[2], im.hat[2]]).toEqual([0, 0, NaN, NaN, NaN, 0]);
+    const f = im.isInfluential;
+    expect([f.dfbetas[2], f.dffit[2], f.covRatio[2], f.cookD[2], f.hat[2]]).toEqual([[false, false], null, null, null, false]);
+  });
+  it("the names are not padded when the rows used are as many as the coefficients", () => {
+    const fit = lm("y ~ x", { x: [1, 2, NaN], y: [1, 3, 2] }, { naAction: "exclude" });
+    let names: string[] | undefined;
+    try { names = lmInfluenceMeasures(fit).names; } catch { names = undefined; }
+    if (names !== undefined) expect(names).toEqual(["(Intercept)", "x"]);
+  });
+});
+
+describe("weights of 0 with exclude: the rows of weight 0 stay out as R's (length n minus those rows)", () => {
+  const d = { x: xn, y };
+  const NA = NaN;
+  it("lm", () => {
+    const fit = lm("y ~ x", d, { weights: w, naAction: "exclude" });
+    close(lmHatvalues(fit), [0.4410532615, 0.3145155928, 0, 0.1768734623, 0.1252077931, 0.1389720061, 0.1908371567, 0.2387791741, 0.3737615533]);
+    close(lmRstandard(fit), [0.8878862148, -1.2003517468, NA, 0.9031672146, 0.6983109549, -1.6722188335, -0.150556156, -0.4564975448, 1.1914566288]);
+    close(lmCooksDistance(fit), [0.311032121374, 0.330545815038, NA, 0.087640007542, 0.034897488264, 0.225666077645, 0.002672969761, 0.03268381028, 0.423624802363]);
+    close(lmDfbeta(fit).map((r) => r[1]!), [-0.0123728092826, 0.0116962944554, 0, -0.0042016856827, 0.0001994472323, -0.0039475708975, -0.0007958517322, -0.0032706237368, 0.0139160533431], 1e-7);
+    close(lmRstudent(fit), [0.8696697381, -1.257046432, NA, 0.8869692533, 0.6650663884, -2.0890713098, -0.1376986873, -0.4241542216, 1.2448300471]);
+    close(lmDffits(fit), [0.77252877337, -0.85147837026, NA, 0.41115597146, 0.25161019094, -0.83928274095, -0.06687184459, -0.23755637313, 0.96169534116]);
+    close(lmCovratio(fit), [1.9437544198, 1.2129174833, NA, 1.3060860523, 1.3894103074, 0.4768064384, 1.7661961729, 1.7625763855, 1.340086939]);
+    const im = lmInfluenceMeasures(fit);
+    expect(im.hat.length).toBe(9);
+    close([...im.dfbetas[4]!, im.dffit[4]!, im.covRatio[4]!, im.cookD[4]!, im.hat[4]!], [0.10411609316, 0.01025009943, 0.25161019094, 1.38941030736, 0.03489748826, 0.12520779307]);
+    expect(im.isInfluential.hat.length).toBe(9);
+  });
+  it("glm", () => {
+    const fit = glm("y ~ x", d, { weights: w, family: "poisson", naAction: "exclude" });
+    close(glmHatvalues(fit), [0.3198301391, 0.2807084506, 0, 0.2074852187, 0.1390970038, 0.1339424413, 0.1756537772, 0.2393522474, 0.5039307219], 1e-7);
+    close(glmCooksDistance(fit), [0.0690987490079, 0.0130677436734, NA, 0.014738364927, 0.0128124882984, 0.0028779238742, 0.0015171959706, 0.0002476888526, 0.1010626542348], 1e-6);
+    close(glmRstandard(fit), [-0.54212456757, -0.25878555845, NA, 0.33554421425, 0.3982446597, 0.19291629909, 0.1193333734, -0.03967722287, -0.44606289206], 1e-6);
+    close(glmDfbeta(fit).map((r) => r[1]!), [0.017140422637, 0.007202155516, 0, -0.006760852391, -0.0034908130129, -0.0005461444574, 0.0008073803984, -0.0005514480539, -0.0166279845485], 1e-6);
   });
 });

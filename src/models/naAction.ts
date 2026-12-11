@@ -174,43 +174,58 @@ export function recordNaActionMask<T extends object>(fit: T, action: NaAction, u
  * @category Linear models and ANOVA
  */
 export function naResid<T>(fit: object, values: ArrayLike<T>): (T | number | null)[] {
-  return padWith(fit, values, undefined);
+  return padWith(fit, values, undefined) as (T | number | null)[];
 }
 
+/** The value of a row left out: given (R pads hat values and dfbeta with 0), or chosen by the type */
+type PadFill = number | boolean | null;
+
 /** naResid with the value of the rows left out given (R pads hat values and dfbeta with 0), or chosen by the type */
-function padWith<T>(fit: object, values: ArrayLike<T>, given: number | undefined): (T | number | null)[] {
+function padWith<T>(fit: object, values: ArrayLike<T>, given: PadFill | undefined, weights?: ArrayLike<number>): (T | PadFill)[] {
   const info = (fit as { naAction?: NaActionInfo }).naAction;
   const v = Array.from(values);
-  if (info?.type !== "exclude" || v.length !== info.nInput - info.omitted.length) return v;
+  if (info?.type !== "exclude") return v;
+  const k = info.nInput - info.omitted.length;
+  // an output that also leaves out the rows of weight 0 (R's hat values and the influence measures of lm and glm):
+  // padded at the rows left out for a missing value only, the rows of weight 0 staying out (R's length, n minus the
+  // rows of weight 0; R names the values by their rows, 1.43.0 review)
+  let skip: boolean[] | undefined;
+  if (v.length !== k) {
+    if (weights === undefined || weights.length !== k) return v;
+    skip = Array.from(weights, (w) => !(w > 0));
+    if (v.length !== skip.filter((s) => !s).length) return v;
+  }
   const first = v[0];
-  const base = given ?? NaN;
-  const fill: T | number | null = Array.isArray(first) ? (first.map(() => base) as T) : typeof first === "number" || first === undefined ? base : null;
-  const out: (T | number | null)[] = [];
+  const base = given === undefined ? NaN : given;
+  const fill: T | PadFill = Array.isArray(first) ? (first.map(() => base) as T) : given !== undefined ? given : typeof first === "number" || first === undefined ? NaN : null;
+  const out: (T | PadFill)[] = [];
   const omitted = new Set(info.omitted);
-  let k = 0;
-  for (let i = 0; i < info.nInput; i++) out.push(omitted.has(i) ? (Array.isArray(fill) ? ([...fill] as T) : fill) : v[k++]!);
+  let used = 0, next = 0;
+  for (let i = 0; i < info.nInput; i++) {
+    if (omitted.has(i)) out.push(Array.isArray(fill) ? ([...fill] as T) : fill);
+    else if (!(skip?.[used++] ?? false)) out.push(v[next++]!);
+  }
   return out;
 }
 
 /**
- * The output of a per-row extractor padded for a fit made with "exclude": an array of one value (or row) per row used,
- * or an object whose top-level arrays of that length are padded. Anything else is returned as it is. `fill` is the
- * value of the rows left out (default NaN; R's hat values and dfbeta(s) have 0).
+ * The output of a per-row extractor padded for a fit made with "exclude": an array of one value (or row) per row used.
+ * Anything else is returned as it is (an object's per-row fields are padded by padFields, named). `fill` is the value
+ * of the rows left out (default NaN; R's hat values and dfbeta(s) have 0). `weights` (one per row used) are given for
+ * an output that also leaves out the rows of weight 0.
  */
-export function padOut<T>(fit: object, value: T, fill?: number): T {
+export function padOut<T>(fit: object, value: T, fill?: PadFill, weights?: ArrayLike<number>): T {
   const info = (fit as { naAction?: NaActionInfo }).naAction;
   if (info?.type !== "exclude") return value;
-  const k = info.nInput - info.omitted.length;
-  if (Array.isArray(value) || ArrayBuffer.isView(value)) return ((value as ArrayLike<unknown>).length === k ? padWith(fit, value as ArrayLike<unknown>, fill) : value) as T;
-  if (value === null || typeof value !== "object") return value;
-  const out: Record<string, unknown> = { ...(value as Record<string, unknown>) };
-  for (const [key, v] of Object.entries(out)) if ((Array.isArray(v) || ArrayBuffer.isView(v)) && (v as ArrayLike<unknown>).length === k) out[key] = padWith(fit, v as ArrayLike<unknown>, fill);
-  return out as T;
+  if (Array.isArray(value) || ArrayBuffer.isView(value)) return padWith(fit, value as ArrayLike<unknown>, fill, weights) as T;
+  return value;
 }
 
-/** padOut for a prediction: padded only without new data (R's napredict) */
+/** padOut for a prediction: padded only without new data (R's napredict); an object's fields `fit` and `seFit` */
 export function padPrediction<T>(fit: object, newdata: unknown, value: T): T {
-  return newdata === undefined ? padOut(fit, value) : value;
+  if (newdata !== undefined || value === null || typeof value !== "object") return value;
+  if (Array.isArray(value) || ArrayBuffer.isView(value)) return padOut(fit, value);
+  return padFields(fit, value as T & object, ["fit", "seFit"] as (keyof (T & object))[]) as T;
 }
 
 /** naResid for a numeric vector, typed */
@@ -219,13 +234,17 @@ export const padRows = (fit: object, values: ArrayLike<number>): number[] => naR
 /** naResid for an array of rows, typed */
 export const padRowArrays = (fit: object, values: readonly (readonly number[])[]): number[][] => naResid(fit, values) as number[][];
 
-/** Pads the named per-row fields of an object (a copy; fields absent or of another length are left as they are) */
-export function padFields<T extends object>(fit: object, obj: T, fields: readonly (keyof T)[]): T {
+/**
+ * Pads the named per-row fields of an object (a copy; fields absent or of another length are left as they are), with
+ * padOut's `fill` and `weights`. The fields are named, never guessed by their length (a field of another kind, such as
+ * the names of the coefficients, can have the length of the rows, 1.43.0 review).
+ */
+export function padFields<T extends object>(fit: object, obj: T, fields: readonly (keyof T)[], fill?: PadFill, weights?: ArrayLike<number>): T {
   if ((fit as { naAction?: NaActionInfo }).naAction?.type !== "exclude") return obj;
   const out = { ...obj };
   for (const f of fields) {
     const v = out[f];
-    if (Array.isArray(v) || ArrayBuffer.isView(v)) out[f] = naResid(fit, v as ArrayLike<unknown>) as T[keyof T];
+    if (Array.isArray(v) || ArrayBuffer.isView(v)) out[f] = padWith(fit, v as ArrayLike<unknown>, fill, weights) as T[keyof T];
   }
   return out;
 }

@@ -58,6 +58,17 @@ Missing values: R's `na.action` on the fitting functions, and missing group labe
   now, as `lm` and `glm` (found by an independent review of 1.43.0).
 - `geePredict` with new data that have the response's column used that column: a missing response made the row's
   prediction NaN. The response of new data is ignored now, as in `glmPredict` and `predict`.
+- `lmInfluenceMeasures` and `glmInfluenceMeasures` of a fit with `naAction: "exclude"` left `isInfluential`
+  unpadded, padded `dfbetas` and `hat` with NaN, and padded `names` when the rows used were as many as the
+  coefficients (the padding took every field of the length of the rows). Each per-row field is now padded by name, as
+  R's `influence.measures()`: `dfbetas` and `hat` 0, `dffit` and `cookD` NaN, `covRatio` 1 for lm and NaN for glm,
+  the flags `false` (`null` where R has NA). The predictions of `clmPredict`, `clmmPredict` (whose `rows` now counts
+  the padded rows), `polrPredict` (the rows left out labelled by their row number), `lmerPredict` and `glmerPredict`
+  are padded by name too.
+- With weights of 0 and `naAction: "exclude"`, the outputs of lm and glm that leave out the rows of weight 0
+  (`lmHatvalues`, `lmRstandard`, `lmRstudent`, `lmCooksDistance`, `lmDfbeta(s)`, `lmDffits`, `lmCovratio`, the
+  influence measures and their glm counterparts) were not padded at all; they are padded at the rows with a missing
+  value, the rows of weight 0 staying out, as R's (length n minus the rows of weight 0).
 
 ### Changed results
 
