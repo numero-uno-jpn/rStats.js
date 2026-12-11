@@ -1193,7 +1193,7 @@
       "version": null,
       "text": {
         "en": "- **`rmst2` boundaries:** non-positive restriction times, negative follow-up times, and restriction times before the first observation are errors, rather than returning degenerate or inconsistent estimates. Missing time, status, or arm values are errors; rows with missing covariates are omitted from the adjusted analysis.",
-        "ja": "- **`rmst2` の境界:** 制限時刻が 0 以下、追跡時刻が負、または制限時刻が最初の観測より前の場合はエラーにします。退化した推定値や一貫しない推定値は返しません。時刻・status・arm の欠損値はエラーにし、調整解析では共変量に欠損がある行を除外します。"
+        "ja": "- **`rmst2` の境界:** 制限時刻が 0 以下、追跡時刻が負、または制限時刻が最初の観測より前の場合はエラーにします。退化した推定値や一貫しない推定値は返しません。時刻・status・arm の欠測値はエラーにし、調整解析では共変量に欠測がある行を除外します。"
       },
       "functions": [
         "rmst2"

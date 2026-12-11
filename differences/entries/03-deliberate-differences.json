@@ -82,7 +82,7 @@
       "version": null,
       "text": {
         "en": "- **`cor` of a matrix** has NaN on the diagonal where the correlation of a column with itself is undefined: a constant\n  column (0/0), or, with `use: \"everything\"`, a column with a missing value. R puts 1 on the whole diagonal whatever\n  the column holds (`cor(cbind(c(1, 1, 1), c(1, 2, 3)))` has 1 at [1, 1]). Elsewhere the diagonal is 1, as in R.",
-        "ja": "- **行列の `cor`** は、列の自分自身との相関が定義されない対角を NaN にします。定数の列 (0/0) と、`use: \"everything\"` で\n  欠損値を含む列です。R は列の中身によらず対角をすべて 1 にします (`cor(cbind(c(1, 1, 1), c(1, 2, 3)))` の [1, 1] が 1)。\n  それ以外の対角は R と同じく 1 です。"
+        "ja": "- **行列の `cor`** は、列の自分自身との相関が定義されない対角を NaN にします。定数の列 (0/0) と、`use: \"everything\"` で\n  欠測値を含む列です。R は列の中身によらず対角をすべて 1 にします (`cor(cbind(c(1, 1, 1), c(1, 2, 3)))` の [1, 1] が 1)。\n  それ以外の対角は R と同じく 1 です。"
       },
       "functions": [
         "cor"
@@ -478,7 +478,7 @@
       "version": "1.43.0",
       "text": {
         "en": "- **nls with weights of 0** (`nls`, 1.43.0): R's `residuals()` and `fitted()` of an nls fit include the rows of weight 0\n  (their fitted values at their x; with `na.exclude` NA only at the missing rows); rStats.js's `residuals` and `fitted`\n  leave the rows of weight 0 out (as before 1.43.0). Under `naAction: \"exclude\"`, `naResid` pads them with NaN at the\n  rows with a missing value and at the rows of weight 0 (one value per input row); `naAction.omitted` lists only the\n  rows with a missing value, as R's. experiments/na143-review-probe1.R. A candidate for a later version: include them\n  as R.",
-        "ja": "- **重み 0 の行のある nls** (`nls`、1.43.0): R の nls の当てはめの `residuals()` と `fitted()` は重み 0 の行を含みます (その x での\n  当てはめ値。`na.exclude` では NA は欠損の行だけ)。rStats.js の `residuals` と `fitted` は重み 0 の行を除きます (1.43.0 より前から)。\n  `naAction: \"exclude\"` では、`naResid` が欠損の行と重み 0 の行を NaN で埋めます (入力の行ごとに 1 つ)。`naAction.omitted` は R と\n  同じく欠損の行だけです。experiments/na143-review-probe1.R。後の版の候補: R と同じく含める。"
+        "ja": "- **重み 0 の行のある nls** (`nls`、1.43.0): R の nls の当てはめの `residuals()` と `fitted()` は重み 0 の行を含みます (その x での\n  当てはめ値。`na.exclude` では NA は欠測の行だけ)。rStats.js の `residuals` と `fitted` は重み 0 の行を除きます (1.43.0 より前から)。\n  `naAction: \"exclude\"` では、`naResid` が欠測の行と重み 0 の行を NaN で埋めます (入力の行ごとに 1 つ)。`naAction.omitted` は R と\n  同じく欠測の行だけです。experiments/na143-review-probe1.R。後の版の候補: R と同じく含める。"
       },
       "functions": [
         "nls"
@@ -583,7 +583,7 @@
       "version": "1.43.0",
       "text": {
         "en": "- **MASS's lda on a matrix with na.omit or na.exclude** (`lda`, 1.43.0): `lda(x, grouping, na.action = na.omit)` and\n  `na.exclude`, with a missing value in x or in the grouping, stop with \"non-conformable arrays\" (after the warning\n  \"groups p q are empty\"), also through predict; `na.fail` gives \"missing values in object\" and the default\n  \"infinite, NA or NaN values in 'x'\". rStats.js's matrix form drops the incomplete rows under \"omit\" and \"exclude\" (and\n  pads under \"exclude\"), and gives R's errors without naAction and under \"fail\". experiments/na143-review-probe2.R.",
-        "ja": "- **行列に na.omit・na.exclude を渡した MASS の lda** (`lda`、1.43.0): x かグループに欠損があると、`lda(x, grouping, na.action =\n  na.omit)` と `na.exclude` は (\"groups p q are empty\" の警告の後に) \"non-conformable arrays\" で止まり、predict を通しても同じです。\n  `na.fail` は \"missing values in object\"、既定は \"infinite, NA or NaN values in 'x'\" です。rStats.js の行列の形は \"omit\" と\n  \"exclude\" で欠けた行を除き (\"exclude\" では埋め)、naAction なしと \"fail\" では R と同じエラーです。experiments/na143-review-probe2.R。"
+        "ja": "- **行列に na.omit・na.exclude を渡した MASS の lda** (`lda`、1.43.0): x かグループに欠測があると、`lda(x, grouping, na.action =\n  na.omit)` と `na.exclude` は (\"groups p q are empty\" の警告の後に) \"non-conformable arrays\" で止まり、predict を通しても同じです。\n  `na.fail` は \"missing values in object\"、既定は \"infinite, NA or NaN values in 'x'\" です。rStats.js の行列の形は \"omit\" と\n  \"exclude\" で欠けた行を除き (\"exclude\" では埋め)、naAction なしと \"fail\" では R と同じエラーです。experiments/na143-review-probe2.R。"
       },
       "functions": [
         "lda"
@@ -3357,7 +3357,7 @@
       "version": "1.35.1",
       "text": {
         "en": "- **ksmooth with a missing value** (`ksmooth`, 1.43.0): R's `ksmooth` gives NA at the evaluation points from some\n  point on (it sorts x with the NA last) and values before it; rStats.js leaves out the pairs with a missing x or y\n  (the grid still spans every x that is not missing, as R's `range(x)`), so that its values are those of the complete\n  pairs. experiments/fuzz1351-na-vec.R (1.43.0).",
-        "ja": "- **欠損値のある ksmooth** (`ksmooth`、1.43.0): R の `ksmooth` は、ある評価点から先が NA になり (NA を最後に並べて x を\n  整列するため)、その手前は値を返します。rStats.js は x か y が欠けた組を除きます (評価点の範囲は R の `range(x)` と同じく、\n  欠けていないすべての x から取ります)。値は欠けていない組だけの値になります。experiments/fuzz1351-na-vec.R (1.43.0)。"
+        "ja": "- **欠測値のある ksmooth** (`ksmooth`、1.43.0): R の `ksmooth` は、ある評価点から先が NA になり (NA を最後に並べて x を\n  整列するため)、その手前は値を返します。rStats.js は x か y が欠けた組を除きます (評価点の範囲は R の `range(x)` と同じく、\n  欠けていないすべての x から取ります)。値は欠けていない組だけの値になります。experiments/fuzz1351-na-vec.R (1.43.0)。"
       },
       "functions": [
         "ksmooth",

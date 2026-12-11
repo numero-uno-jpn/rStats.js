@@ -436,7 +436,7 @@
       "version": "1.20.0",
       "text": {
         "en": "- `meanf` with a missing value: the interval uses the number of observed values (R uses the length).",
-        "ja": "- 欠損のある `meanf`: 区間に観測値の数を使います (R は長さを使います)。"
+        "ja": "- 欠測のある `meanf`: 区間に観測値の数を使います (R は長さを使います)。"
       },
       "functions": [
         "meanf"
@@ -1309,7 +1309,7 @@
       "version": "1.20.0",
       "text": {
         "en": "- Missing values are accepted as R accepts them: `arima` and its relatives, `ets` / `ses` / `holt` / `hw` (skipped by\n  the filter; R's log-likelihood with n the length), `boxTest` (the pairs both observed), `kpssTest`, `mstl` / `stlf`\n  (through `naInterp`), `naive` / `snaive` / `rwf` (the last observed value of the season), `boxCoxLambda`,\n  `ndiffs` / `nsdiffs`, `naInterp`, `tsclean`, `tslm`; elsewhere they are errors, as in R.",
-        "ja": "- 欠損値は R が受け付けるところで受け付けます: `arima` とその仲間、`ets`・`ses`・`holt`・`hw` (フィルタで飛ばします。\n  対数尤度の n は R と同じく長さ)、`boxTest` (両方観測された対)、`kpssTest`、`mstl`・`stlf` (`naInterp` を通して)、\n  `naive`・`snaive`・`rwf` (同じ季節で最後に観測された値)、`boxCoxLambda`、`ndiffs`・`nsdiffs`、`naInterp`、`tsclean`、\n  `tslm`。そのほかでは R と同じくエラーです。"
+        "ja": "- 欠測値は R が受け付けるところで受け付けます: `arima` とその仲間、`ets`・`ses`・`holt`・`hw` (フィルタで飛ばします。\n  対数尤度の n は R と同じく長さ)、`boxTest` (両方観測された対)、`kpssTest`、`mstl`・`stlf` (`naInterp` を通して)、\n  `naive`・`snaive`・`rwf` (同じ季節で最後に観測された値)、`boxCoxLambda`、`ndiffs`・`nsdiffs`、`naInterp`、`tsclean`、\n  `tslm`。そのほかでは R と同じくエラーです。"
       },
       "functions": [
         "arima",
@@ -1895,7 +1895,7 @@
       "version": "1.20.0",
       "text": {
         "en": "- `netmeta`: a network without heterogeneity degrees of freedom reports tau2 as NaN (R's NA). A comparison with a missing\n  TE or seTE or with a seTE of 0 is left out with netmeta's warning, as R (an error before 1.34.0); a negative seTE or an\n  infinite TE is an error here.",
-        "ja": "- `netmeta`: 異質性の自由度のない網では tau2 を NaN とします (R の NA)。TE・seTE の欠損した比較と seTE が 0 の比較は、R と\n  同じく netmeta の警告付きで除きます (1.34.0 より前はエラー)。負の seTE と無限大の TE はエラーです。"
+        "ja": "- `netmeta`: 異質性の自由度のない網では tau2 を NaN とします (R の NA)。TE・seTE の欠測した比較と seTE が 0 の比較は、R と\n  同じく netmeta の警告付きで除きます (1.34.0 より前はエラー)。負の seTE と無限大の TE はエラーです。"
       },
       "functions": [
         "netmeta"

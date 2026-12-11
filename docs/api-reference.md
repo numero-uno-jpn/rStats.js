@@ -6,8 +6,9 @@ rStats.js gives JavaScript the numerical core of R: probability distributions, r
 `set.seed()`, descriptive statistics, hypothesis tests, linear, generalized linear, ordinal, multinomial, robust and
 nonlinear regression with robust covariances, (generalized) linear mixed models, estimated marginal means, survival
 analysis, trial-design sample-size and power calculations, meta-analysis and meta-regression, diagnostic accuracy and
-method comparison, multivariate analysis, time series, smoothing and splines, causal inference, plot data,
-optimisation, linear algebra and numerical methods. Function names and results follow R, and the functions are tested
+method comparison, multivariate analysis with clustering and classification, time series, smoothing and splines,
+causal inference, plot data, optimisation, linear algebra and numerical methods; it reads data files (CSV, Excel,
+SPSS, SAS and Stata) and prints any result as readable text in eight languages. Function names and results follow R, and the functions are tested
 against R (to a relative 1e-14 for distributions and 1e-12 for tests and models; see
 [accuracy](https://numero-uno-jpn.github.io/rStats.js/docs/accuracy.html)) or against high-precision references
 (where R itself is inaccurate, or has no such function).
@@ -50,6 +51,12 @@ The functions are grouped by subject in the menu.
 - [Analysis guide 11: splines, ANOVA tables, free1way and resistant methods](https://numero-uno-jpn.github.io/rStats.js/docs/guide/11-splines-anova-free1way.html):
   natural splines in models and interpolating splines, model.tables and se.contrast with error strata, free1way with its
   data and power, medpolish and Tukey's line, projection pursuit regression.
+- [Analysis guide 12: printing results](https://numero-uno-jpn.github.io/rStats.js/docs/guide/12-printing-results.html):
+  `format` and `print` for readers who come from R, the languages of `/locales`, Markdown and a renderer of one's own.
+- [Analysis guide 13: counts, overdispersion and negative binomial regression](https://numero-uno-jpn.github.io/rStats.js/docs/guide/13-counts-negative-binomial.html):
+  Poisson and quasi-Poisson models, overdispersion, `glmNb` with its theta, likelihood ratio tests and rate ratios.
+- [Analysis guide 14: missing values and naAction](https://numero-uno-jpn.github.io/rStats.js/docs/guide/14-missing-values.html):
+  which rows a fit leaves out, `naAction` "omit", "exclude" and "fail", `naResid`, and the tests' formula forms.
 - [Plotting the results](https://numero-uno-jpn.github.io/rStats.js/docs/plotting.html): the plot data of `/plot`
   (survival curves, forest plots, Q-Q plots, model diagnostics, ...) with Observable Plot and Plotly.js.
 - [Demo](https://numero-uno-jpn.github.io/rStats.js/demo/): every function in the browser, compared with R.
@@ -154,7 +161,9 @@ rStats.js](https://numero-uno-jpn.github.io/rStats.js/docs/r-functions.html) lis
 - A sample is an array of numbers (or a `Float64Array`).
 - A matrix is an array of rows.
 - A data frame is an object of equal-length columns.
-- A missing value is `NaN` in a number array and `null` in a data frame column.
+- A missing value is `NaN` in a number array and `null` in a data frame column. Models and the formula forms of
+  tests leave out the rows with one and record them; the option `naAction` (`"omit"`, `"exclude"`, `"fail"`) chooses,
+  as R's `na.action`.
 - Formulas are strings: `lm("y ~ x + g", data)`, `tTest("score ~ arm", data)`.
 - Indices that functions return are 0-based.
 
@@ -542,6 +551,10 @@ cancor([[1, 2], [2, 1], [3, 4], [4, 3]], [[2, 1], [1, 3], [4, 2], [3, 5]]);
 
 `manova` fits sequential (Type I) terms. `lda` supports the moment method and leave-one-out cross-validation; `ldaPredict` uses the plug-in method. `cancor` returns the nonzero canonical pairs and the centers used. `ca` performs correspondence analysis; `caSummary` returns its eigenvalue and contribution tables, and `caCoord` constructs a map. `mjca` performs multiple correspondence analysis on categorical columns. `sammon` and `isoMDS` provide non-metric multidimensional scaling.
 
+Clustering and classification (1.38.0): `silhouette` (cluster's silhouette widths with their summary), `ckmeans`
+(optimal one-dimensional k-means, Ckmeans.1d.dp), `classIntervals` (classInt's class intervals in all 14 styles) and
+`naiveBayes` with `naiveBayesPredict` (e1071).
+
 ## Time series
 
 Autocorrelation functions are imported from the separate `/timeseries` entry point:
@@ -741,3 +754,54 @@ distribution in 3 or more (where LAPACK's eigenvector signs are not reproduced).
 From npm all the entry points share one random number generator. From the CDN, `dist/causal.js` shares the generator of
 the per-area bundles: seed it with `setSeed` from `dist/distributions.js` (`dist/rstats.js` has a generator of its
 own). Fits from `lm` and `glm` of any bundle are accepted.
+
+## Negative binomial regression
+
+Counts with more spread than the Poisson model allows, in the `/regression` entry point (MASS's `glm.nb`):
+
+```ts
+import { glmNb, glmNbAnova, thetaMl } from "@numero-uno-jpn/rstats/regression";
+
+const nb = glmNb("Days ~ Eth + Sex + Age + Lrn", quine); // the shape theta by maximum likelihood
+nb.theta;                                                // with nb.seTheta and nb.twoLogLik
+glmNbAnova(nb0, nb);                                     // likelihood ratio tests between nested fits
+thetaMl(y, mu);                                          // theta for given means (also thetaMd, thetaMm)
+```
+
+A fit is a `glm` of the family `negativeBinomial(theta)` at the estimated theta, so `drop1`, `emmeans` and `format`
+take it. See [analysis guide 13](https://numero-uno-jpn.github.io/rStats.js/docs/guide/13-counts-negative-binomial.html).
+
+## Data files
+
+Readers of data files, in the separate `/io` entry point. They take the file's bytes (or, for delimited text, a
+string), work synchronously in browsers and Node, and give a data frame:
+
+```ts
+import { readCsv, readXlsx, readSav, readDta, readSas, asFactor } from "@numero-uno-jpn/rstats/io";
+
+const bytes = new Uint8Array(await file.arrayBuffer()); // a File of <input type="file">, or fs.readFileSync(path)
+readSav(bytes).data;                                    // haven::read_sav, with variable and value labels
+readXlsx(bytes, { sheet: "Data" }).data;                // readxl::read_excel
+readCsv(text).data;                                     // read.csv
+```
+
+`readSas` and `readXpt` read SAS files, `readSav` and `readPor` SPSS files, `readDta` Stata files of Stata 4 to 19,
+`readXlsx` and `excelSheets` Excel workbooks, and `readTable`, `readCsv`, `readCsv2`, `readDelim`, `readDelim2`
+delimited text. Text that declares no encoding is read as UTF-8, Shift_JIS or EUC-JP, whichever fits.
+
+## Readable output
+
+`format` turns any result into readable text (or Markdown) and `print` writes it to the console, in the separate
+`/format` entry point; `/locales` has the words in seven more languages:
+
+```ts
+import { format, print, localeJa } from "@numero-uno-jpn/rstats/format";
+import { localeDe } from "@numero-uno-jpn/rstats/locales";
+
+print(tTest(x, y));                               // as R prints it
+format(lm("y ~ x", data), { locale: localeJa() }); // the coefficient table, in Japanese
+format(result, { as: "markdown", locale: localeDe() });
+```
+
+`toBlocks` gives the language-neutral blocks behind the text, for a renderer of one's own. See
+[analysis guide 12](https://numero-uno-jpn.github.io/rStats.js/docs/guide/12-printing-results.html).

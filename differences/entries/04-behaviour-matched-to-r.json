@@ -378,7 +378,7 @@
       "version": null,
       "text": {
         "en": "- **Missing values:** tests remove only NaN and keep Inf (`wilcoxTest`, `corTest`). Paired tests\n  remove pairs. `cor` with the default `use: \"everything\"` returns NaN when the data contain NaN,\n  as in R.",
-        "ja": "- **欠損値:** 検定が除くのは NaN だけで、Inf は残します (`wilcoxTest`、`corTest`)。対応のある検定では\n  ペアごと除きます。既定の `use: \"everything\"` の `cor` は、R と同じく、データに NaN があると NaN を\n  返します。"
+        "ja": "- **欠測値:** 検定が除くのは NaN だけで、Inf は残します (`wilcoxTest`、`corTest`)。対応のある検定では\n  ペアごと除きます。既定の `use: \"everything\"` の `cor` は、R と同じく、データに NaN があると NaN を\n  返します。"
       },
       "functions": [
         "cor",

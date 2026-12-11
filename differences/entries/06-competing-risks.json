@@ -510,7 +510,7 @@
       "version": null,
       "text": {
         "en": "- The public API does not include `subset` or `na.action = \"fail\"`. Filter observations before calling; missing rows are omitted and their count is reported in `warnings` as `<k> cases omitted due to missing values`, following the selected rStats.js API even though R prints this text to standard output.",
-        "ja": "- 公開 API は `subset` と `na.action = \"fail\"` を提供しない。呼び出し前に行を抽出すること。欠損行は除外し、その数を `<k> cases omitted due to missing values` という `warnings` で返す。R はこの文を標準出力に表示するが、rStats.js では選択された API に従って warnings に格納する。"
+        "ja": "- 公開 API は `subset` と `na.action = \"fail\"` を提供しない。呼び出し前に行を抽出すること。欠測行は除外し、その数を `<k> cases omitted due to missing values` という `warnings` で返す。R はこの文を標準出力に表示するが、rStats.js では選択された API に従って warnings に格納する。"
       },
       "functions": [
         "subset"

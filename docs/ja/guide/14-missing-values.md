@@ -1,14 +1,14 @@
-# 分析の手引き 14: 欠損値と naAction
+# 分析の手引き 14: 欠測値と naAction
 
 [English](../../guide/14-missing-values.md) | 日本語
 
 > この文書は [英語版](../../guide/14-missing-values.md) の訳です。内容が食い違うときは英語版が正です。
 
-JavaScript には `NA` がありません。rStats.js はどこでも `NaN` を欠損値として扱い (データフレームの列では `null` も)、R が `NA` を
-返す所では `NaN` を返します。それ以外は R に従います: ベクトルの統計量は、除くよう指示しない限り欠損値を伝え、検定は標本の
-欠損値を除き、モデルは欠損のある行を除きます。1.43.0 から、当てはめの関数は `naAction` (R の `na.action`) を受けます:
+JavaScript には `NA` がありません。rStats.js はどこでも `NaN` を欠測値として扱い (データフレームの列では `null` も)、R が `NA` を
+返す所では `NaN` を返します。それ以外は R に従います: ベクトルの統計量は、除くよう指示しない限り欠測値を伝え、検定は標本の
+欠測値を除き、モデルは欠測のある行を除きます。1.43.0 から、当てはめの関数は `naAction` (R の `na.action`) を受けます:
 `"omit"` (既定)、`"exclude"` (行ごとの出力を入力の行に戻して埋める)、`"fail"`。データは R の `airquality` です: 1973 年 5 月〜9 月
-のニューヨークの日ごとの大気の状態で 153 日、`Ozone` に 37、`Solar.R` に 7 の欠損値があります。
+のニューヨークの日ごとの大気の状態で 153 日、`Ozone` に 37、`Solar.R` に 7 の欠測値があります。
 
 (以下の数はすべて R 4.6.2 のもので、rStats.js が同じ値を返すことを `test/guide14.test.ts` が確かめます。データは
 `test/fixtures/guide14.json` にあります。)
@@ -18,8 +18,8 @@ import { mean, tTest, kruskalTest, lm, lmRstandard, naResid } from "@numero-uno-
 import { format } from "@numero-uno-jpn/rstats/format";
 ```
 
-欠損値は `NaN` (`Number.NaN`) で書きます。`/io` でファイルから読んだ列や JSON から読んだ列には `null` が入ることがあり、
-データフレームを受ける関数はそれも欠損値として扱います。
+欠測値は `NaN` (`Number.NaN`) で書きます。`/io` でファイルから読んだ列や JSON から読んだ列には `null` が入ることがあり、
+データフレームを受ける関数はそれも欠測値として扱います。
 
 ## 1. ベクトルの統計量
 
@@ -33,10 +33,10 @@ mean(aq.Ozone);                  // NaN (R は NA)
 mean(aq.Ozone, { naRm: true });  // 42.129 (観測のある 116 日)
 ```
 
-R と同じく、`naRm` (R の `na.rm`) で除かない限り欠損値は結果に伝わります。`sum`・`mean`・`variance` などの記述統計が
+R と同じく、`naRm` (R の `na.rm`) で除かない限り欠測値は結果に伝わります。`sum`・`mean`・`variance` などの記述統計が
 この選択肢を受けます。
 
-## 2. 検定は標本の欠損値を除く
+## 2. 検定は標本の欠測値を除く
 
 | R | rStats.js |
 | --- | --- |
@@ -46,9 +46,9 @@ R と同じく、`naRm` (R の `na.rm`) で除かない限り欠損値は結果�
 tTest(may, august);  // t = -4.0749、df = 39.279、p = 0.00021686 (どちらの月も観測のある日は 26 日)
 ```
 
-## 3. 群ラベルの欠損
+## 3. 群ラベルの欠測
 
-値とその群を渡す形では、群ラベルが欠損の観測を除きます (R が因子の `NA` を除くのと同じ)。ラベルは `NaN` で書きます。
+値とその群を渡す形では、群ラベルが欠測の観測を除きます (R が因子の `NA` を除くのと同じ)。ラベルは `NaN` で書きます。
 `null` (JSON から: `JSON.stringify` は `NaN` を `null` にします) は型の外ですが、実行時には同じに扱います。1.43.0 より前は、
 `null` のラベルが 1 つの群として数えられていました (自由度が 1 多くなる)。
 
@@ -60,7 +60,7 @@ tTest(may, august);  // t = -4.0749、df = 39.279、p = 0.00021686 (どちらの
 kruskalTest(aq.Temp, month);  // 統計量 71.747、自由度 4、p 9.7051e-15 (5 か月の 150 日)
 ```
 
-## 4. モデルは欠損のある行を除き、`"exclude"` は行ごとの出力を埋める
+## 4. モデルは欠測のある行を除き、`"exclude"` は行ごとの出力を埋める
 
 | R | rStats.js |
 | --- | --- |
@@ -93,7 +93,7 @@ R の `fit$residuals` と同じく使った行ごとに 1 つのままで、行�
 | --- | --- |
 | `lm(Ozone ~ Solar.R + Wind + Temp, airquality, na.action = na.fail)` | `lm(..., aq, { naAction: "fail" })` |
 
-モデルの変数に欠損値があると、どちらも "missing values in object" で止まります。データがそろっていることの確認に使えます。
+モデルの変数に欠測値があると、どちらも "missing values in object" で止まります。データがそろっていることの確認に使えます。
 
 ## 6. 式の形の検定
 
@@ -104,5 +104,5 @@ tTest("Ozone ~ Month", mayAndAugust);                       // t = -4.0749、df 
 tTest("Ozone ~ Month", mayAndAugust, { naAction: "fail" });  // エラー: "missing values in object"
 ```
 
-rStats.js と R で欠損値の扱いが違う所 (たとえば R が `NA` と表示する所が `NaN` になる) は、
+rStats.js と R で欠測値の扱いが違う所 (たとえば R が `NA` と表示する所が `NaN` になる) は、
 [R との違い](../differences-from-r.md) に一覧があります。

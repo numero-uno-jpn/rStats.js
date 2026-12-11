@@ -1717,7 +1717,7 @@
       "version": "1.42.0",
       "text": {
         "en": "- **Arguments of thetaMl, thetaMd and thetaMm** (`thetaMl`, `thetaMd`, `thetaMm`, `glmNb`, 1.42.0): a missing value,\n  a negative weight, y and mu of different lengths and dfr <= 0 are errors (R: an error, a silent use, a value, and\n  values of its Newton path: 0, 92.3, 1.4e114 at dfr 0); a fit with no residual degrees of freedom has no moment\n  estimate. An estimate below 1e-300 is 0 with R's warning \"estimate truncated at zero\" (glmNb: an error), counts above\n  1e153 an error, and theta.ml's `limit` and `eps` are not options (the root is found to the last digits).",
-        "ja": "- **thetaMl・thetaMd・thetaMm の引数** (`thetaMl`・`thetaMd`・`thetaMm`・`glmNb`、1.42.0): 欠損値、負の重み、長さの違う y と mu、\n  dfr <= 0 はエラーです (R はそれぞれエラー、黙って使う、値を返す、Newton 法の道筋の値: dfr 0 で 0・92.3・1.4e114)。残差の自由度が\n  0 の fit にはモーメント推定がありません。1e-300 未満の推定値は R の警告 \"estimate truncated at zero\" とともに 0 (glmNb はエラー)、\n  1e153 を超える計数はエラーで、theta.ml の `limit` と `eps` は選択肢にありません (根を最後の桁まで求めます)。"
+        "ja": "- **thetaMl・thetaMd・thetaMm の引数** (`thetaMl`・`thetaMd`・`thetaMm`・`glmNb`、1.42.0): 欠測値、負の重み、長さの違う y と mu、\n  dfr <= 0 はエラーです (R はそれぞれエラー、黙って使う、値を返す、Newton 法の道筋の値: dfr 0 で 0・92.3・1.4e114)。残差の自由度が\n  0 の fit にはモーメント推定がありません。1e-300 未満の推定値は R の警告 \"estimate truncated at zero\" とともに 0 (glmNb はエラー)、\n  1e153 を超える計数はエラーで、theta.ml の `limit` と `eps` は選択肢にありません (根を最後の桁まで求めます)。"
       },
       "functions": [
         "glmNb",

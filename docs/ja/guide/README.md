@@ -33,7 +33,7 @@ R の分析の書き方に慣れていない場合は、[JavaScript の開発者
     ほかの言語、Markdown、独自の描画のためのブロック (出力は `test/guide12.test.ts` が確かめています)。
 13. [計数データ: 過分散と負の二項回帰](13-counts-negative-binomial.md): Poisson モデルの過分散、準ポアソン、theta を推定する
     MASS の `glm.nb`、率比とその区間、項の尤度比検定、emmeans による率、theta の推定。
-14. [欠損値と naAction](14-missing-values.md): R の NA に当たる NaN、`naRm`、欠損値のある検定と群ラベル、`naAction` の
+14. [欠測値と naAction](14-missing-values.md): R の NA に当たる NaN、`naRm`、欠測値のある検定と群ラベル、`naAction` の
     "omit"・"exclude" (`naResid` で埋めた残差)・"fail" でのモデル。
 
 **データの尺度.** データは極端でない単位の値で扱ってください。値が約 1e±300 に達すると 2 乗和や高次の冪が倍精度の

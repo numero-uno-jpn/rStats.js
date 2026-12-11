@@ -263,7 +263,7 @@ eigen([[2, 1], [1, 3]]).values;     // ≈ [3.618033989, 1.381966011]
 - [分析の手引き](docs/ja/guide/README.md): よくある分析を R と rStats.js を並べて示す 14 の章 (群の比較、モデルと推定周辺
   平均、順序のある応答、生存時間解析、メタ分析、事後検定と一致度、影響の診断と分割表、平滑化、最適化、スペクトルと状態
   空間モデル、スプラインと分散分析の表、結果の表示: [`format`・`print` が R の print と違う点](docs/ja/guide/12-printing-results.md)、
-  計数データの過分散と負の二項回帰、欠損値と `naAction`)。
+  計数データの過分散と負の二項回帰、欠測値と `naAction`)。
 - [モデル式](docs/ja/formulas.md): formula の中の R の呼び出し (`log()`、`poly()`、`ns()`、`Surv()` など) と
   safe prediction。
 - [結果の描画](docs/ja/plotting.md): `/plot` の描画用のデータを Observable Plot と Plotly.js で描く方法。

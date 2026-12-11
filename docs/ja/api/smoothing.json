@@ -992,7 +992,7 @@
   "ksmooth#summary": {
     "hash": "38f7bffbc16f",
     "en": "Nadaraya-Watson kernel regression at a grid of points. Equivalent to R's `ksmooth()`. The box kernel weighs the\nobservations within 0.5 bandwidth equally; the normal kernel has standard deviation 0.3706506 bandwidth and is cut\noff at 4 standard deviations. NaN where no observation has weight. Pairs with a missing x or y are left out (R's\nvalues are NA from some evaluation point on when a value is missing: D1429).",
-    "ja": "格子点での Nadaraya-Watson のカーネル回帰です。R の `ksmooth()` と同等です。box の核は、0.5 バンド幅以内の観測値に等しい重みを与えます。normal の核の標準偏差は 0.3706506 バンド幅で、標準偏差の 4 倍で打ち切ります。重みを持つ観測値がない点では NaN です。x か y が欠けた組は除きます (R は値に欠損があると、ある評価点から先が NA になります: D1429)。"
+    "ja": "格子点での Nadaraya-Watson のカーネル回帰です。R の `ksmooth()` と同等です。box の核は、0.5 バンド幅以内の観測値に等しい重みを与えます。normal の核の標準偏差は 0.3706506 バンド幅で、標準偏差の 4 倍で打ち切ります。重みを持つ観測値がない点では NaN です。x か y が欠けた組は除きます (R は値に欠測があると、ある評価点から先が NA になります: D1429)。"
   },
   "ksmooth.x#summary": {
     "hash": "54f4b97e9992",
