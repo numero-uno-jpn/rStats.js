@@ -137,3 +137,17 @@ The user confirmed Choices 1 to 6 of oracle/naaction-behaviour.md as recommended
     The t.test formula with NA in a used row (inconclusive in stage 1): omit as R, fail with R's message.
 17. format: a line "(k observations deleted due to missingness)" from the field naAction in generic.ts, the
     message in the 8 locale files.
+18. Bookkeeping: option-keys --write, test/comparisons.json (naResid), docs/r-functions.md and the Japanese one
+    (docs/ja/r-functions.json), api-ja-extract with 19 entries translated (0 empty, 0 stale), CHANGELOG
+    "1.43.0 - unreleased". A demo example lm-na-exclude (DEMO_ONLY=lm-na-exclude npm run demo:r).
+    - Dead end: `fuzz-coverage.mjs --write-factors` reordered and rewrote 12 factor files (churn unrelated to this
+      change); reverted, and only naResid's entry was added to factors/tests.json by hand, then --write-todo (the
+      new option keys naAction wait in todo.json for stage 3).
+    - Dead end: the first api-ja-extract run wrote docs/ja/api/other.json (NaAction had no @category); category
+      added, the orphan file deleted.
+19. Whole suite on Node 24, first run: 16 failures in 6 files: the demo (naResid in no example), fuzzCoverage
+    (todo list), and the option checks of lmer, glmer, lmerPredict, glmerPredict: the wrapping had put the
+    generated key check before checkLmerOptions (R's unsupported arguments), and the tests expected naAction among
+    lmer's unsupported keys. Fixed (the check moved into the wrappers; lmerReport014's expectations updated).
+    Second run: 1065 files, 12189 tests passed (34 skipped). Linux x86_64 (scripts/linux-test.sh) Node 22 and 24:
+    naaction143, groupLabelsMissing, lmerReport014, mixedPredict pass (86 tests each).
