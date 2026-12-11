@@ -15,7 +15,7 @@ Every function takes all its arguments positionally, has no defaults, and return
 | function (arguments) | value |
 | --- | --- |
 | `TwoSampleProportion.Equality(alpha, beta, p1, p2, k)` | (za2 + zb)² (p1q1 + k p2q2) / (p1 − p2)² |
-| `TwoSampleProportion.Equivalence(alpha, beta, p1, p2, k, delta, margin)` | (za + zb2)² (p1q1 + k p2q2) / (delta − margin)² — **no absolute value of delta** (see Choice 3) |
+| `TwoSampleProportion.Equivalence(alpha, beta, p1, p2, k, delta, margin)` | (za + zb2)² (p1q1 + k p2q2) / (\|delta\| − margin)² (corrected in stage 2: R does take \|delta\|; see Choice 3) |
 | `TwoSampleProportion.NIS(alpha, beta, p1, p2, k, delta, margin)` | (za + zb)² (p1q1 + k p2q2) / (delta − margin)² |
 | `TwoSampleMean.Equality(alpha, beta, sigma, k, margin)` | (za2 + zb)² sigma² (1 + k) / margin² |
 | `TwoSampleMean.Equivalence(alpha, beta, sigma, k, delta, margin)` | (za + zb2)² sigma² (1 + k) / (delta − \|margin\|)² |
@@ -32,12 +32,15 @@ qi = 1 − pi. In the proportion functions **p1 − p2 is not used** by Equivale
 argument `delta` (the help's example passes p1 = 0.75, p2 = 0.8 with delta = 0.2). The survival variance (Chow, Shao
 & Wang 2003, sec. 7.2), T = ttotal, T0 = taccrual:
 
-  s²(λ) = λ² [1 + γ e^(−λT) (1 − e^((λ−γ)T0)) / ((1 − e^(−γT0)) (λ − γ) T0)]^(−1)
+  s²(λ) = λ² [1 + γ e^(−λT) (1 − e^((λ−γ)T0)) / ((1 − e^(−γT0)) (λ − γ))]^(−1)
+
+(corrected in stage 2: the first version had an extra T0 in the denominator, invisible at T0 = 1; R's values at
+T0 = 0.5, 2, 3, 4 agree with this form)
 
 R's survival functions print s1² and s2² (one `[1]` line each) before returning; gamma = 0 gives NaN although the
 help says "Assume Uniform patient entry if gamma = 0" (the help's examples pass 0.00001), and gamma = λ gives NaN
 (Choice 4). The limits: γ → 0 gives λ² / [1 − (e^(−λ(T−T0)) − e^(−λT)) / (λT0)]; γ → λ gives
-λ² / [1 − λ e^(−λT) / (1 − e^(−λT0))].
+λ² / [1 − λ T0 e^(−λT) / (1 − e^(−λT0))].
 
 Which group n is: the mean and proportion values carry (1 + k) and k p2q2, i.e. the size of group 1 when k = n1/n2
 (n1 = k n2); the survival values carry s1²/k + s2², the size of group 2. Not uniform in the package; reproduced
@@ -129,8 +132,8 @@ independent brute-force sum in base R (dbinom over every outcome for small n and
 
 1. Names as in section 5 (camelCase of R's names; NIS → Nis as glm.nb → glmNb; McNemar.Test → mcnemarSampleSize).
 2. TrialSize's form as R (positional, sample size only, unrounded).
-3. `TwoSampleProportion.Equivalence`: |delta| (Chow's formula); a difference record, a report to TrialSize's maintainer
-   as a candidate.
+3. `TwoSampleProportion.Equivalence`: |delta| (Chow's formula). Stage 2 found that R takes |delta| too (probe 2's
+   "neg margin" case had negated the margin, not delta): no departure, no difference record, no report.
 4. Survival gamma = 0 and gamma = λ: the limits (uniform entry, as the help says); a difference record.
 5. A true difference on the null side (NIS) or |true difference| ≥ margin (equivalence): R's value with a warning
    ("the true difference is on the null side: no sample size reaches the power").
