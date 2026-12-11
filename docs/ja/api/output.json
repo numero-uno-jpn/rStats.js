@@ -30,9 +30,9 @@
     "ja": "言語のタグ (BCP 47)。例: `\"en\"`・`\"ja\"`"
   },
   "FormatLocale.terms#summary": {
-    "hash": "949f2febf135",
-    "en": "Translations of English strings carried by results (methods, names of estimates and null values)",
-    "ja": "結果が持つ英語の文字列 (手法名、推定値と帰無仮説の値の名前) の訳"
+    "hash": "6af92e52b401",
+    "en": "Translations of English strings carried by results (methods, names of estimates and null values). A key may have\nplaceholders in braces for the parts R builds from the data (`\"mean in group {a}\": \"群 {a} の平均\"`): the text\nthey match is kept as it is.",
+    "ja": "結果が持つ英語の文字列 (手法名、推定値と帰無仮説の値の名前) の訳です。キーには、R がデータから作る部分の置き場所を波括弧で書けます (`\"mean in group {a}\": \"群 {a} の平均\"`)。それに当たった文字列はそのまま残します。"
   },
   "FormatOptions#summary": {
     "hash": "b8c8d93cb934",

@@ -593,6 +593,9 @@ R の関数から、rStats.js でそれに当たる関数を引くための一�
 | `pROC::cov()` | `covRoc` | 対になった 2 本の ROC 曲線の下の面積の共分散 |
 | `covratio()` | `glmCovratio` | 一般化線形モデルの COVRATIO。1 / ((1 - h) ((d - 1 + t^2) / d)^p)、t は重み付き作業残差を sigma(i) sqrt(1 - h) で割ったもの (二項とポアソンでは sigma(i) は 1)。 |
 | `covratio()` | `lmCovratio` | 各行を除いた場合と含めた場合の係数の共分散行列の行列式の比 (COVRATIO)。 |
+| `TrialSize::Cox.Equality()` | `coxEquality` | Cox 比例ハザードモデルの対数ハザード比の差の検定の標本サイズ (丸めない値) |
+| `TrialSize::Cox.Equivalence()` | `coxEquivalence` | Cox 比例ハザードモデルの対数ハザード比の同等性 (equivalence) の検定の標本サイズ |
+| `TrialSize::Cox.NIS()` | `coxNis` | Cox 比例ハザードモデルの対数ハザード比の非劣性または優越性の検定の標本サイズ |
 | `survival::cox.zph()` | `coxZph` | 比例ハザード性の検定 (Grambsch と Therneau (1994) のスコア検定) |
 | `survival::coxph()` | `coxph` | Cox 比例ハザード回帰 |
 | `cmprsk::crr()` | `crr` | Fine-Gray の部分分布ハザードの比例ハザード回帰 |
@@ -672,6 +675,7 @@ R の関数から、rStats.js でそれに当たる関数を引くための一�
 | `mantelhaen.test()` | `mantelhaenTest` | 層ごとに 1 つずつの分割表の組での条件付き独立性についての Cochran-Mantel-Haenszel のカイ二乗検定 |
 | `PMCMRplus::manyOneUTest()` | `manyOneUTest` | Steel の多対一順位検定の正規近似: 各群と対照群の Mann-Whitney 統計量を、対ごとに順位を付け、同順位を補正した分散で標準化したもの |
 | `mauchly.test()` | `mauchlyTest` | `M` が張り `X` に直交する対比上での、各被験者の測定値の球面性についての Mauchly 検定 |
+| `TrialSize::McNemar.Test()` | `mcnemarSampleSize` | McNemar 検定の標本サイズ (Connor 1987 の近似、丸めない値) |
 | `mcnemar.test()` | `mcnemarTest` | 正方の計数表の行と列の対称性についての McNemar のカイ二乗検定 |
 | `mcr::mcreg()` | `mcreg` | 測定法の比較の回帰 (最小二乗、Deming、重みつき Deming、Passing-Bablok とその変種、Theil-Sen) と、係数の信頼区間 |
 | `meta::metabias()` | `metabias` | ファンネルプロットの非対称性検定 |
@@ -804,6 +808,15 @@ R の関数から、rStats.js でそれに当たる関数を引くための一�
 | `TOSTER::tsum_TOST()` | `tsumTOST` | 要約統計量 (平均・標準偏差・標本の大きさ) からの `tTOST` |
 | `TukeyHSD()` | `TukeyHSD` | 一元配置分散分析の群平均の間の Tukey の HSD (honest significant differences) |
 | `PMCMRplus::tukeyTest()` | `tukeyTest` | 平均の Tukey の全対比較検定 |
+| `TrialSize::TwoSampleMean.Equality()` | `twoSampleMeanEquality` | 2 つの平均の差の検定の標本サイズ (正規近似、丸めない値、群 1 の人数) |
+| `TrialSize::TwoSampleMean.Equivalence()` | `twoSampleMeanEquivalence` | 2 つの平均の同等性 (equivalence) の検定の標本サイズ (正規近似、丸めない値) |
+| `TrialSize::TwoSampleMean.NIS()` | `twoSampleMeanNis` | 2 つの平均の非劣性または優越性の検定の標本サイズ (正規近似、丸めない値) |
+| `TrialSize::TwoSampleProportion.Equality()` | `twoSampleProportionEquality` | 2 つの比率の差の検定の標本サイズ (正規近似、丸めない値、群 1 の人数) |
+| `TrialSize::TwoSampleProportion.Equivalence()` | `twoSampleProportionEquivalence` | 2 つの比率の同等性 (equivalence) の検定の標本サイズ (正規近似、丸めない値) |
+| `TrialSize::TwoSampleProportion.NIS()` | `twoSampleProportionNis` | 2 つの比率の非劣性または優越性の検定の標本サイズ (正規近似、丸めない値) |
+| `TrialSize::TwoSampleSurvival.Equality()` | `twoSampleSurvivalEquality` | 登録期間のある指数分布の生存での、2 つのハザードの差の検定の標本サイズ (丸めない値、群 2 の人数) |
+| `TrialSize::TwoSampleSurvival.Equivalence()` | `twoSampleSurvivalEquivalence` | 登録期間のある指数分布の生存での、2 つのハザードの同等性 (equivalence) の検定の標本サイズ |
+| `TrialSize::TwoSampleSurvival.NIS()` | `twoSampleSurvivalNis` | 登録期間のある指数分布の生存での、2 つのハザードの非劣性または優越性の検定の標本サイズ |
 | `var.test()` | `varTest` | 2 つの正規標本の分散が与えた比であることの F 検定 |
 | `pROC::var()` | `varRoc` | ROC 曲線の下の面積の分散 |
 | `metafor::vcalc()` | `vcalc` | 従属する推定値の推定値の誤差の分散共分散行列: クラスタと部分群、観測と構成概念の種類の相関、時点の自己相関、共有する条件 |
@@ -812,6 +825,8 @@ R の関数から、rStats.js でそれに当たる関数を引くための一�
 | `TOSTER::wilcox_TOST()` | `wilcoxTOST` | Wilcoxon-Mann-Whitney 検定による同等性検定 (TOST) と最小効果検定、順位に基づく効果量つき |
 | `wilcox.test()` | `wilcoxTest` | Wilcoxon の符号付き順位検定と順位和検定 |
 | `PMCMRplus::williamsTest()` | `williamsTest` | 等分散の正規データで、用量の増加をゼロ用量の対照と比べる Williams の段階的な傾向検定 |
+| `WebPower::wp.correlation()` | `wpCorrelation` | 有限標本の補正をした Fisher の z による相関の検定の検出力、または与えた検出力に対する標本サイズ、相関、有意水準のいずれか |
+| `WebPower::wp.rmanova()` | `wpRmanova` | 反復測定分散分析の F 検定 (群間、被験者内、交互作用) の検出力、または与えた検出力に対する標本サイズか効果量 |
 | `BSDA::z.test()` | `zTest` | 標準偏差が既知の場合の、1 標本の平均または 2 標本の平均の差の z 検定 |
 | (R にない) | `binomDiffEquivalenceTest` | 独立な 2 つの比率 x1/n1 と x2/n2 の差が許容幅の内にあること (同等性) の検定 |
 | (R にない) | `blandAltmanRegression` | 回帰に基づく一致の限界 (偏りと標準偏差を測定の大きさの一次関数として) |
@@ -820,6 +835,7 @@ R の関数から、rStats.js でそれに当たる関数を引くための一�
 | (R にない) | `heterogeneityIntervals` | 異質性指標 H・I2 の区間 |
 | (R にない) | `metaSubgroup` | サブグループ解析 |
 | (R にない) | `pWeightedChisq` | 重み付きカイ二乗分布の累積確率 |
+| (R にない) | `selectionDesign` | ランダム化第 II 相の選択デザイン (Simon, Wittes and Ellenberg 1985): 最良の群を選ぶ確率と各群の人数 |
 | (R にない) | `setWarningHandler` | R の警告を受け取る関数の設定 (前の関数を返す) |
 | (R にない) | `ssizePaired2x2` | 正確な McNemar 検定で目標の検出力に届く最小の対の数 |
 | (R にない) | `timeROCAucDiff` | 2 つの時間依存 AUC の差と点ごとの信頼区間 (R の plotAUCcurveDiff の値) |

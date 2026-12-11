@@ -917,5 +917,21 @@
   "localeEs": "format と print のスペイン語の辞書 (rStats.js/locales)",
   "localeDe": "format と print のドイツ語の辞書 (rStats.js/locales)",
   "localeFr": "format と print のフランス語の辞書 (rStats.js/locales)",
-  "localePt": "format と print のポルトガル語 (ブラジル) の辞書 (rStats.js/locales)"
+  "localePt": "format と print のポルトガル語 (ブラジル) の辞書 (rStats.js/locales)",
+  "twoSampleProportionEquality": "2 つの比率の差の検定の標本サイズ (正規近似、丸めない値、群 1 の人数)",
+  "twoSampleProportionEquivalence": "2 つの比率の同等性 (equivalence) の検定の標本サイズ (正規近似、丸めない値)",
+  "twoSampleProportionNis": "2 つの比率の非劣性または優越性の検定の標本サイズ (正規近似、丸めない値)",
+  "twoSampleMeanEquality": "2 つの平均の差の検定の標本サイズ (正規近似、丸めない値、群 1 の人数)",
+  "twoSampleMeanEquivalence": "2 つの平均の同等性 (equivalence) の検定の標本サイズ (正規近似、丸めない値)",
+  "twoSampleMeanNis": "2 つの平均の非劣性または優越性の検定の標本サイズ (正規近似、丸めない値)",
+  "twoSampleSurvivalEquality": "登録期間のある指数分布の生存での、2 つのハザードの差の検定の標本サイズ (丸めない値、群 2 の人数)",
+  "twoSampleSurvivalEquivalence": "登録期間のある指数分布の生存での、2 つのハザードの同等性 (equivalence) の検定の標本サイズ",
+  "twoSampleSurvivalNis": "登録期間のある指数分布の生存での、2 つのハザードの非劣性または優越性の検定の標本サイズ",
+  "coxEquality": "Cox 比例ハザードモデルの対数ハザード比の差の検定の標本サイズ (丸めない値)",
+  "coxEquivalence": "Cox 比例ハザードモデルの対数ハザード比の同等性 (equivalence) の検定の標本サイズ",
+  "coxNis": "Cox 比例ハザードモデルの対数ハザード比の非劣性または優越性の検定の標本サイズ",
+  "mcnemarSampleSize": "McNemar 検定の標本サイズ (Connor 1987 の近似、丸めない値)",
+  "wpCorrelation": "有限標本の補正をした Fisher の z による相関の検定の検出力、または与えた検出力に対する標本サイズ、相関、有意水準のいずれか",
+  "wpRmanova": "反復測定分散分析の F 検定 (群間、被験者内、交互作用) の検出力、または与えた検出力に対する標本サイズか効果量",
+  "selectionDesign": "ランダム化第 II 相の選択デザイン (Simon, Wittes and Ellenberg 1985): 最良の群を選ぶ確率と各群の人数"
 }
