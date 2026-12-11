@@ -31,7 +31,7 @@
    NA)。`use = "pairwise.complete.obs"` では同じ所が NA になる。
 7. **MASS の `lda` の行列の形 (`lda(x, grouping, na.action = ...)`)**: x かグループに欠損があると、`na.action = na.omit` と
    `na.exclude` は ("groups p q are empty" の警告の後に) "non-conformable arrays" で止まる (predict を通しても同じ)。`na.fail` は
-   "missing values in object"、既定は "infinite, NA or NaN values in 'x'"。式の形 (`lda(g ~ ., data)`) の na.omit は動く。
+   "missing values in object"、既定は "infinite, NA or NaN values in 'x'"。
 
 ## 問い
 
