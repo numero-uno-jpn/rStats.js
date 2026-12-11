@@ -11,7 +11,8 @@ import type { Sample } from "./types.js";
 import { midpoint } from "../internal/extremes.js";
 
 /**
- * Group label: a number or a string.
+ * Group label: a number or a string. A missing label (NaN, or from JavaScript `null` or `undefined`) drops its
+ * observation, as R's `NA` in a factor.
  *
  * @category Hypothesis tests
  */
@@ -19,12 +20,19 @@ export type GroupLabel = number | string;
 
 /**
  * Labels as R's factor() takes them: numbers with the same 15-digit text as one (numberLevels), and all as text when
- * any label is a string (R coerces a mixed vector to character). NaN stays missing
+ * any label is a string (R coerces a mixed vector to character). NaN stays missing, and a null or undefined label
+ * (outside the type, but what a JavaScript caller has for a missing value, as in a data frame) becomes NaN: R's NA in
+ * a factor, whose observation is dropped (1.43.0; before, null was a group of its own)
  */
 export function factorLabels(g: readonly GroupLabel[]): GroupLabel[] {
-  const gs = numberLevels(g);
+  const gs = numberLevels(missingLabels(g));
   if (!gs.some((l) => typeof l === "string")) return gs;
   return gs.map((l) => (typeof l === "number" && !Number.isNaN(l) ? levelText(l) : l));
+}
+
+/** The labels with null and undefined (missing values given by a JavaScript caller) as NaN */
+export function missingLabels(g: readonly GroupLabel[]): GroupLabel[] {
+  return Array.from(g, (l) => (l === null || l === undefined ? NaN : l));
 }
 
 /** Order of levels (of one type after factorLabels): numbers numerically, strings by code point (C locale) */

@@ -169,7 +169,7 @@ function normalisePrior(prior: readonly number[] | undefined, counts: readonly n
 function matrixInput(x: VectorOrMatrix): number[][] { return fromMat(toMatOrColumn(x)); }
 function fitCore(x0: number[][], g0: readonly GroupLabel[], options: LdaOptions, xNames: string[], declaredLevels?: readonly GroupLabel[]): LdaFit {
   if (x0.length !== g0.length) throw new RangeError("x and grouping factor must have the same length");
-  const keep = x0.map((r, i) => ({ r, g: g0[i]! })).filter(({ r, g }) => !r.some(Number.isNaN) && !(typeof g === "number" && Number.isNaN(g)));
+  const keep = x0.map((r, i) => ({ r, g: g0[i]! })).filter(({ r, g }) => !r.some(Number.isNaN) && g !== null && g !== undefined && !(typeof g === "number" && Number.isNaN(g)));
   if (keep.some(({ r }) => r.some((v) => !Number.isFinite(v)))) throw new RangeError("x must contain finite values");
   const labels = factorLabels(keep.map((v) => v.g));
   const observed = new Set(labels.map(String));
