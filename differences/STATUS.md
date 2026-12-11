@@ -21,8 +21,8 @@ Generated from the database in this directory by `node scripts/differences.mjs r
 | Verdict | Entries | Meaning |
 |---|---|---|
 | `n/a` | 1321 | not a question of a bug in R |
-| `suspected` | 70 | an error in R is suspected (from the output; not yet confirmed) |
-| `confirmed` | 51 | an error in R confirmed (by reading R's source outside the clean room, by the maintainer, or by a fix in R) |
+| `suspected` | 69 | an error in R is suspected (from the output; not yet confirmed) |
+| `confirmed` | 52 | an error in R confirmed (by reading R's source outside the clean room, by the maintainer, or by a fix in R) |
 | `not-a-bug` | 6 | R's behaviour is intended or defensible |
 | `undecided` | 1 | under investigation |
 
@@ -346,7 +346,7 @@ The `topic:` tags: properties across areas, from fixed patterns on the text and 
 | D1431 | suspected | DescTools |  | DescTools' JonckheereTerpstraTest with a missing value (jonckheereTest, 1.43.0): with an NA in x or in the … |
 | D1440 | suspected | base-r |  | runmed with na.action "na.omit" (runmed, 1.43.0): R's documentation says the missing values are omitted, the … |
 | D1441 | suspected | base-r |  | fft of data with a missing value (fft, 1.43.0): R's fft gives finite values at some frequencies (two of 48 … |
-| D1442 | suspected | forecast |  | dm.test with a missing error at an end (dmTest, 1.43.0): forecast's dm.test leaves the missing difference out … |
+| D1442 | confirmed | forecast |  | dm.test with a missing error at an end (dmTest, 1.43.0): forecast's dm.test leaves the missing difference out … |
 | D1445 | suspected |  |  | cor of a matrix with a variable that is missing, under use "everything" (cor, 1.43.0): R puts 1 on the … |
 | D1121 | suspected | base-r |  | pbirthday with a non-integer number of classes and more people than classes (pbirthday, 1.35.1): R's product … |
 | D0061 | confirmed | base-r | R043 | fisher.test (2 x 2) and mantelhaen.test(exact = TRUE): the conditional MLE and the confidence limits — … |
@@ -534,7 +534,7 @@ The `topic:` tags: properties across areas, from fixed patterns on the text and 
 - D1431 r-bug (suspected) without a report: - **DescTools' JonckheereTerpstraTest with a missing value** (`jonckheereTest`, 
 - D1440 r-bug (suspected) without a report: - **runmed with na.action "na.omit"** (`runmed`, 1.43.0): R's documentation says
 - D1441 r-bug (suspected) without a report: - **fft of data with a missing value** (`fft`, 1.43.0): R's `fft` gives finite v
-- D1442 r-bug (suspected) without a report: - **dm.test with a missing error at an end** (`dmTest`, 1.43.0): forecast's `dm.
+- D1442 r-bug (confirmed) without a report: - **dm.test with a missing error at an end** (`dmTest`, 1.43.0): forecast's `dm.
 - D1445 r-bug (suspected) without a report: - **cor of a matrix with a variable that is missing, under use "everything"** (`
 - D1121 r-bug (suspected) without a report: - **pbirthday with a non-integer number of classes and more people than classes*
 - D0078 r-bug (confirmed) without a report: | `wilcox.test(x, conf.int = TRUE)` (one sample or paired), exact with ties or z

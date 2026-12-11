@@ -21,8 +21,8 @@
 | 判定 | 件数 | 意味 |
 |---|---|---|
 | `n/a` | 1321 | 該当しない |
-| `suspected` | 70 | 疑い |
-| `confirmed` | 51 | 確定 |
+| `suspected` | 69 | 疑い |
+| `confirmed` | 52 | 確定 |
 | `not-a-bug` | 6 | 誤りではない |
 | `undecided` | 1 | 調査中 |
 
@@ -346,7 +346,7 @@
 | D1431 | 疑い | DescTools |  | 欠測のある DescTools の JonckheereTerpstraTest (jonckheereTest、1.43.0): x や群に NA があると p 値が負になります … |
 | D1440 | 疑い | base-r |  | na.action "na.omit" の runmed (runmed、1.43.0): R の説明では欠測を除いて移動中央値を計算し NA を戻しますが、既定の endrule = "median" … |
 | D1441 | 疑い | base-r |  | 欠測のあるデータの fft (fft、1.43.0): R の fft は一部の周波数 (48 のうち 2 つ、-7.524) で有限の値を、他で NA を … |
-| D1442 | 疑い | forecast |  | 端の誤差が欠測の dm.test (dmTest、1.43.0): forecast の dm.test は欠測の差を自己共分散から除きますが、その和を割る数と 小標本の補正に欠測を含む長さ (n) … |
+| D1442 | 確定 | forecast |  | 端の誤差が欠測の dm.test (dmTest、1.43.0): forecast の dm.test は欠測の差を自己共分散から除きますが、その和を割る数と 小標本の補正に欠測を含む長さ (n) … |
 | D1445 | 疑い |  |  | use "everything" での欠測のある変数を含む行列の cor (cor、1.43.0): R は欠測のある列 (値がすべて欠測の列も。その列の 他の要素は NA、use = … |
 | D1121 | 疑い | base-r |  | クラス数が整数でなく、人数がクラス数より多いときの pbirthday (pbirthday, 1.35.1): R の積 1 − Π(1 − i/c) は負の因子を通って Inf になります … |
 | D0061 | 確定 | base-r | R043 | fisher.test (2 x 2) と mantelhaen.test(exact = TRUE) の条件付き最尤推定値と信頼限界 — psi の [0, 1] か 1/psi の [eps, 1] … |
@@ -534,7 +534,7 @@
 - D1431 r-bug (suspected) without a report: - **DescTools' JonckheereTerpstraTest with a missing value** (`jonckheereTest`, 
 - D1440 r-bug (suspected) without a report: - **runmed with na.action "na.omit"** (`runmed`, 1.43.0): R's documentation says
 - D1441 r-bug (suspected) without a report: - **fft of data with a missing value** (`fft`, 1.43.0): R's `fft` gives finite v
-- D1442 r-bug (suspected) without a report: - **dm.test with a missing error at an end** (`dmTest`, 1.43.0): forecast's `dm.
+- D1442 r-bug (confirmed) without a report: - **dm.test with a missing error at an end** (`dmTest`, 1.43.0): forecast's `dm.
 - D1445 r-bug (suspected) without a report: - **cor of a matrix with a variable that is missing, under use "everything"** (`
 - D1121 r-bug (suspected) without a report: - **pbirthday with a non-integer number of classes and more people than classes*
 - D0078 r-bug (confirmed) without a report: | `wilcox.test(x, conf.int = TRUE)` (one sample or paired), exact with ties or z

@@ -1628,10 +1628,12 @@
       "classSource": "manual",
       "bug": {
         "verdict": "suspected",
-        "basis": "a p-value below 0 in DescTools' own output (experiments/fuzz1351-na-group.json)"
+        "basis": "a negative p-value; the outside reading of DescTools 0.99.60 finds no removal of missing values before the statistic in the default method (experiments/na143-chatgpt-answer.md); no earlier report found"
       },
       "reports": [],
-      "evidence": [],
+      "evidence": [
+        "experiments/na143-chatgpt-answer.md"
+      ],
       "followUp": [],
       "review": {
         "status": "reviewed",
@@ -1677,10 +1679,12 @@
       "classSource": "manual",
       "bug": {
         "verdict": "suspected",
-        "basis": "R's own outputs: runmed(na.omit) differs from runmed of the values left with endrule median and agrees with endrule keep (experiments/na143-probe4.txt)"
+        "basis": "the documentation (runmed of the values left); the outside reader points to PR#19300, fixed in R 4.6.2 Patched (2026-11-15): NA not at the start under na.omit (experiments/na143-chatgpt-answer.md); whether it covers this case is to be checked on R-patched"
       },
       "reports": [],
-      "evidence": [],
+      "evidence": [
+        "experiments/na143-chatgpt-answer.md"
+      ],
       "followUp": [],
       "review": {
         "status": "reviewed",
@@ -1725,10 +1729,12 @@
       "classSource": "manual",
       "bug": {
         "verdict": "suspected",
-        "basis": "finite DFT coefficients of data with an NA in R's own output (experiments/fuzz1351-na-ts.json)"
+        "basis": "every DFT coefficient depends on every value (the documented definition), yet two of 48 are finite with one NA; the outside reader finds no rule for missing values in the documentation and no earlier report (experiments/na143-chatgpt-answer.md)"
       },
       "reports": [],
-      "evidence": [],
+      "evidence": [
+        "experiments/na143-chatgpt-answer.md"
+      ],
       "followUp": [],
       "review": {
         "status": "reviewed",
@@ -1771,11 +1777,15 @@
       "classification": "r-bug",
       "classSource": "manual",
       "bug": {
-        "verdict": "suspected",
-        "basis": "the ratio sqrt(n/(n-1)) of R's statistic to that of the observed differences (experiments/fuzz1351-na-ts.json)"
+        "verdict": "confirmed",
+        "basis": "the outside reading of forecast 8.24.0 (experiments/na143-chatgpt-answer.md) and R: the Diebold-Mariano statistic with the autocovariances of the k observed differences and the length n (with the missing one) in the variance and in the Harvey-Leybourne-Newbold correction equals dm.test to 12 digits (experiments/na143-chatgpt-check.R)"
       },
       "reports": [],
-      "evidence": [],
+      "evidence": [
+        "experiments/na143-chatgpt-answer.md",
+        "experiments/na143-chatgpt-check.R",
+        "experiments/na143-chatgpt-check.txt"
+      ],
       "followUp": [],
       "review": {
         "status": "reviewed",
@@ -1820,10 +1830,12 @@
       "classSource": "manual",
       "bug": {
         "verdict": "suspected",
-        "basis": "R's own outputs: a correlation of 1 for a column without values under use everything, NA under pairwise.complete.obs (experiments/fuzz1351-na-matrix.json)"
+        "basis": "the documentation says use \"everything\" propagates NA; a column all missing has no variance; the outside reader finds no earlier report and rates it low (experiments/na143-chatgpt-answer.md)"
       },
       "reports": [],
-      "evidence": [],
+      "evidence": [
+        "experiments/na143-chatgpt-answer.md"
+      ],
       "followUp": [],
       "review": {
         "status": "reviewed",
