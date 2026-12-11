@@ -547,6 +547,13 @@ const terms: Record<string, string> = {
   "Multiple regression power calculation": "Cálculo do poder da regressão múltipla",
   "Mean power calculation for normal distribution with known variance": "Cálculo do poder para a média de distribuição normal com variância conhecida",
   "Difference of proportion power calculation for binomial distribution (arcsine transformation)": "Cálculo do poder para diferença de proporções na distribuição binomial (transformação arcosseno)",
+  // WebPower and the selection design (1.44.0)
+  "Repeated-measures ANOVA analysis": "análise de poder da ANOVA de medidas repetidas",
+  "Power for correlation": "poder para correlação",
+  "Power analysis for between-effect test": "análise de poder do teste do efeito entre sujeitos",
+  "Power analysis for within-effect test": "análise de poder do teste do efeito intrassujeitos",
+  "Power analysis for interaction-effect test": "análise de poder do teste do efeito de interação",
+  "Randomized phase II selection design (Simon, Wittes and Ellenberg 1985)": "delineamento de seleção randomizado de fase II (Simon, Wittes and Ellenberg 1985)",
   "difference of proportion power calculation for binomial distribution (arcsine transformation)": "cálculo do poder para diferença de proporções na distribuição binomial (transformação arcosseno)",
   "proportion power calculation for binomial distribution (arcsine transformation)": "Cálculo do poder para proporção na distribuição binomial (transformação arcosseno)",
   "approximate correlation power calculation (arctangh transformation)": "Cálculo aproximado do poder para correlação (transformação arcotangente hiperbólica)",
@@ -562,6 +569,9 @@ const terms: Record<string, string> = {
   "mean difference": "diferença de médias",
   mean: "média",
   "mean of x": "média de x",
+  // t.test's formula form names its groups (patterns: the parts in braces are kept as they are)
+  "difference in means between group {a} and group {b}": "diferença de médias entre o grupo {a} e o grupo {b}",
+  "mean in group {a}": "média no grupo {a}",
   "mean of y": "média de y",
   "mean of the differences": "média das diferenças",
   "mean difference (x - y)": "diferença de médias (x - y)",

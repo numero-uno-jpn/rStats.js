@@ -40,3 +40,27 @@ describe.each(LOCALES)("locale %s", (tag, locale) => {
     expect(s).toMatchSnapshot();
   });
 });
+
+// 1.44.0: t.test's formula form names its groups in the null value's and the estimates' names ("difference in means
+// between group drug and group placebo", "mean in group drug"); the pattern terms translate them, the labels kept
+describe("names built from the data (pattern terms)", () => {
+  const d = { score: [7.1, 6.4, 8.2, 7.8, 6.9, 5.2, 6.0, 4.9, 5.6, 6.3], arm: ["drug", "drug", "drug", "drug", "drug", "placebo", "placebo", "placebo", "placebo", "placebo"] };
+  const t = tTest("score ~ arm", d);
+  it("Japanese", () => {
+    const s = format(t, { locale: ja });
+    expect(s).toContain("対立仮説: 真の群 drug と群 placebo の平均の差は 0 と等しくない");
+    expect(s).toContain("群 drug の平均");
+    expect(s).toContain("群 placebo の平均");
+  });
+  it.each([["ja", ja] as [string, FormatLocale], ...LOCALES])("%s leaves no English of the names", (_tag, locale) => {
+    const s = format(t, { locale });
+    expect(s).not.toMatch(/between group|mean in group|difference in means/);
+    expect(s).toContain("drug");
+    expect(s).toContain("placebo");
+  });
+  it("a key without its pattern stays English, and exact keys win", () => {
+    expect(format(t)).toContain("true difference in means between group drug and group placebo is not equal to 0");
+    const custom: FormatLocale = { ...ja, terms: { ...ja.terms, "mean in group drug": "薬の群の平均" } };
+    expect(format(t, { locale: custom })).toContain("薬の群の平均");
+  });
+});

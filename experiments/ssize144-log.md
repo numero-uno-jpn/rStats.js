@@ -78,3 +78,18 @@
 - Not done here (later stages): docs/ja/r-functions.json (test/rIndexDoc.test.ts's Japanese index fails until the 16
   descriptions are added), the factors and the coverage of the fuzz arrays (test/fuzzCoverage.test.ts:
   briefs/check-1.35.1/factors/tests.json, --write-factors), the demo examples (test/demo.test.ts).
+
+## 2026-12-11, session 74 (after stage 2): the owner's decisions on the agent's questions, and /format
+
+- wpCorrelation: |r| = 1 gives the limit of the power as R (1 on the side of r, 0 on the other; R checked:
+  n = 20, r = ±1, every alternative, and rho0 = 0.3). |r| > 1 stays an error.
+- TrialSize and mcnemarSampleSize: where z(1 − alpha') + z(1 − beta') is not positive (alpha and beta both near 1, the
+  power asked for not above the level), an error (R squares it and returns a number).
+- The fixture stays as it is (1.8 MB).
+- pbeta at b = 1.4: fixed now, by an agent in its own worktree (dev/pbeta-1.44).
+- /format (a defect since 1.39.0, found while updating the guide for JavaScript developers): t.test's formula form
+  names its groups ("difference in means between group drug and group placebo", "mean in group drug"), which no fixed
+  key of the dictionaries matched, so that the Japanese text read "真のdifference in means between group drug and group
+  placeboは 0 と等しくない". The terms now take keys with placeholders ("mean in group {a}"), the matched parts kept;
+  both names in the seven locales. The new functions' method and note strings added to the seven locales
+  (formatAll's check of every method string).

@@ -194,8 +194,9 @@ describe("wp.correlation (oracle/ssize144.R)", () => {
         alternative: str(a.alternative),
       };
       const e = c.expected;
-      // R's error (n < 4), and |r| = 1 (R's power 1) and n ≤ 3 + p (R's 0 or NaN): an error here (Choice 6)
-      if (e.error !== undefined || Math.abs(options.r ?? 0) >= 1 || (options.n !== null && options.n <= 3 + options.p)) {
+      // R's error (n < 4), and n ≤ 3 + p (R's 0 or NaN): an error here (Choice 6); |r| = 1 is compared with R's limit
+      // (the owner's decision of 2026-12-11)
+      if (e.error !== undefined || Math.abs(options.r ?? 0) > 1 || (options.n !== null && options.n <= 3 + options.p)) {
         errors++;
         if (!throws(() => wpCorrelation(options))) failures.push(`#${i}: no error for ${JSON.stringify(options)}`);
         continue;
@@ -306,7 +307,12 @@ describe("errors", () => {
   });
 
   it("wpCorrelation: |r| and |rho0| at 1, n at most 3 + p, the unknown", () => {
-    expect(() => wpCorrelation({ n: 50, r: 1 })).toThrow(/'r' must be strictly between -1 and 1/);
+    expect(() => wpCorrelation({ n: 50, r: 1.01 })).toThrow(/'r' must be between -1 and 1/);
+    // |r| = 1: the limit of the power, as R (experiments/ssize144-log.md: R's 1 on the side of r, 0 on the other)
+    const at = (r: number, alternative: "two.sided" | "greater" | "less") => wpCorrelation({ n: 20, r, alternative }).power;
+    expect([at(1, "two.sided"), at(1, "greater"), at(1, "less")]).toEqual([1, 1, 0]);
+    expect([at(-1, "two.sided"), at(-1, "greater"), at(-1, "less")]).toEqual([1, 0, 1]);
+    expect(wpCorrelation({ n: 20, r: 1, rho0: 0.3 }).power).toBe(1);
     expect(() => wpCorrelation({ n: 50, r: 0.3, rho0: -1 })).toThrow(/'rho0'/);
     expect(() => wpCorrelation({ n: 5, r: 0.3, p: 2 })).toThrow(/'n' must be at least 4 and exceed 3 \+ p/);
     expect(() => wpCorrelation({ n: 3.5, r: 0.3 })).toThrow(/'n' must be at least 4/);
@@ -378,8 +384,14 @@ describe("edge cases", () => {
     expect(Number.isFinite(twoSampleMeanEquality(1e-300, 1e-300, 1, 1, 0.5))).toBe(true);
     // continuity of the quantile at the switch (1e-8)
     expect(rel(twoSampleMeanEquality(1e-8 * (1 - 1e-12), 0.2, 1, 1, 0.5), twoSampleMeanEquality(1e-8, 0.2, 1, 1, 0.5))).toBeLessThan(1e-9);
-    // alpha and beta near 1: finite
-    expect(Number.isFinite(coxEquality(1 - 1e-16, 1 - 1e-16, 0.5, 0.5, 0.8))).toBe(true);
+    // alpha and beta near 1, where the power asked for does not exceed the level: an error (R squares a negative sum;
+    // the owner's decision of 2026-12-11)
+    const level = /the power \(1 - beta\) must exceed the significance level/;
+    expect(() => coxEquality(1 - 1e-16, 1 - 1e-16, 0.5, 0.5, 0.8)).toThrow(level);
+    expect(() => twoSampleMeanNis(0.9, 0.95, 1, 1, -0.5, 0)).toThrow(level);
+    expect(() => twoSampleProportionEquivalence(0.9, 0.95, 0.5, 0.5, 1, 0, 0.1)).toThrow(level);
+    expect(() => mcnemarSampleSize(0.95, 0.95, 2, 0.3)).toThrow(level);
+    expect(Number.isFinite(twoSampleMeanNis(0.5, 0.45, 1, 1, -0.5, 0))).toBe(true); // 1 - beta = 0.55 > alpha = 0.5
   });
 
   it("the survival variance near gamma = 0 and gamma = lambda (the limits; R NaN at both)", () => {

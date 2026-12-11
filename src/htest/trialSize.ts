@@ -44,6 +44,17 @@ function checkFinite(fn: string, name: string, v: number): void {
   need(isFiniteNum(v), fn, `'${name}' must be a finite number`);
 }
 
+/**
+ * z(1 - alpha') + z(1 - beta'), checked positive: where it is not (alpha and beta both near 1), the power asked for does
+ * not exceed the significance level and no sample size has a meaning. R squares it and returns a number (the owner's
+ * decision of 2026-12-11: an error)
+ */
+function zSum(fn: string, za: number, zb: number): number {
+  const z = za + zb;
+  need(z > 0, fn, "the power (1 - beta) must exceed the significance level: z(1 - alpha) + z(1 - beta) is not positive");
+  return z;
+}
+
 /** The value, passing the null-side warning to the handler when `nullSide` (Choice 5) */
 function withNullSide(fn: string, value: number, nullSide: boolean): number {
   if (nullSide) reportWarnings(fn, [NULL_SIDE]);
@@ -95,7 +106,7 @@ export function twoSampleProportionEquality(alpha: number, beta: number, p1: num
   checkProportionArgs(fn, alpha, beta, p1, p2, k);
   // (p1 = p2: no difference to detect, Infinity; R's 0/0 is NaN when both are 0 or both 1)
   if (p1 === p2) return Infinity;
-  return scaled(upperZ(alpha / 2) + upperZ(beta), p1 - p2, propVariance(p1, p2, k));
+  return scaled(zSum(fn, upperZ(alpha / 2), upperZ(beta)), p1 - p2, propVariance(p1, p2, k));
 }
 
 /**
@@ -140,7 +151,7 @@ export function twoSampleProportionEquivalence(
   // (|delta|, as R: a negative margin, not a negative delta, is what changes R's value (47.6 instead of 132.3 for
   // margin = −0.05), the true difference then being on the null side; experiments/ssize144-log.md, stage 2)
   const d = Math.abs(delta);
-  return withNullSide(fn, scaled(upperZ(alpha) + upperZ(beta / 2), d - margin, propVariance(p1, p2, k)), d >= margin);
+  return withNullSide(fn, scaled(zSum(fn, upperZ(alpha), upperZ(beta / 2)), d - margin, propVariance(p1, p2, k)), d >= margin);
 }
 
 /**
@@ -184,7 +195,7 @@ export function twoSampleProportionNis(
   checkFinite(fn, "delta", delta);
   checkFinite(fn, "margin", margin);
   // (R's value on the null side too, with a warning: Choice 5)
-  return withNullSide(fn, scaled(upperZ(alpha) + upperZ(beta), delta - margin, propVariance(p1, p2, k)), delta <= margin);
+  return withNullSide(fn, scaled(zSum(fn, upperZ(alpha), upperZ(beta)), delta - margin, propVariance(p1, p2, k)), delta <= margin);
 }
 
 // ---- two means ----
@@ -221,7 +232,7 @@ export function twoSampleMeanEquality(alpha: number, beta: number, sigma: number
   checkMeanArgs(fn, alpha, beta, sigma, k);
   checkFinite(fn, "margin", margin);
   // (σ/margin and 1 + k kept apart so that σ² / margin² neither overflows nor underflows for an extreme scale)
-  return scaled((upperZ(alpha / 2) + upperZ(beta)) * sigma, margin, 1 + k);
+  return scaled((zSum(fn, upperZ(alpha / 2), upperZ(beta))) * sigma, margin, 1 + k);
 }
 
 /**
@@ -256,7 +267,7 @@ export function twoSampleMeanEquivalence(alpha: number, beta: number, sigma: num
   checkFinite(fn, "margin", margin);
   const m = Math.abs(margin);
   // (R's value on the null side too, with a warning: Choice 5)
-  return withNullSide(fn, scaled((upperZ(alpha) + upperZ(beta / 2)) * sigma, delta - m, 1 + k), m >= delta);
+  return withNullSide(fn, scaled((zSum(fn, upperZ(alpha), upperZ(beta / 2))) * sigma, delta - m, 1 + k), m >= delta);
 }
 
 /**
@@ -291,7 +302,7 @@ export function twoSampleMeanNis(alpha: number, beta: number, sigma: number, k: 
   checkFinite(fn, "delta", delta);
   checkFinite(fn, "margin", margin);
   // (R's value on the null side too, with a warning: Choice 5)
-  return withNullSide(fn, scaled((upperZ(alpha) + upperZ(beta)) * sigma, margin - delta, 1 + k), margin <= delta);
+  return withNullSide(fn, scaled((zSum(fn, upperZ(alpha), upperZ(beta))) * sigma, margin - delta, 1 + k), margin <= delta);
 }
 
 // ---- two hazard rates (exponential survival, accrual period) ----
@@ -403,7 +414,7 @@ export function twoSampleSurvivalEquality(
 ): number {
   const fn = "twoSampleSurvivalEquality";
   checkSurvivalArgs(fn, alpha, beta, lam1, lam2, k, ttotal, taccrual, gamma);
-  const z = upperZ(alpha / 2) + upperZ(beta);
+  const z = zSum(fn, upperZ(alpha / 2), upperZ(beta));
   return z * z * survivalVariance(lam1, lam2, k, ttotal, taccrual, gamma, lam2 - lam1);
 }
 
@@ -451,7 +462,7 @@ export function twoSampleSurvivalEquivalence(
   checkSurvivalArgs(fn, alpha, beta, lam1, lam2, k, ttotal, taccrual, gamma);
   checkFinite(fn, "margin", margin);
   const diff = Math.abs(lam1 - lam2);
-  const z = upperZ(alpha) + upperZ(beta / 2);
+  const z = zSum(fn, upperZ(alpha), upperZ(beta / 2));
   // (R's value on the null side too, with a warning: Choice 5)
   return withNullSide(fn, z * z * survivalVariance(lam1, lam2, k, ttotal, taccrual, gamma, margin - diff), diff >= margin);
 }
@@ -502,7 +513,7 @@ export function twoSampleSurvivalNis(
   checkSurvivalArgs(fn, alpha, beta, lam1, lam2, k, ttotal, taccrual, gamma);
   checkFinite(fn, "margin", margin);
   const diff = lam2 - lam1;
-  const z = upperZ(alpha) + upperZ(beta);
+  const z = zSum(fn, upperZ(alpha), upperZ(beta));
   // (R's value on the null side too, with a warning: Choice 5)
   return withNullSide(fn, z * z * survivalVariance(lam1, lam2, k, ttotal, taccrual, gamma, diff - margin), diff <= margin);
 }
@@ -539,7 +550,7 @@ function checkCoxArgs(fn: string, alpha: number, beta: number, loghr: number, p1
 export function coxEquality(alpha: number, beta: number, loghr: number, p1: number, d: number): number {
   const fn = "coxEquality";
   checkCoxArgs(fn, alpha, beta, loghr, p1, d);
-  return scaled(upperZ(alpha / 2) + upperZ(beta), loghr, 1 / (p1 * (1 - p1) * d));
+  return scaled(zSum(fn, upperZ(alpha / 2), upperZ(beta)), loghr, 1 / (p1 * (1 - p1) * d));
 }
 
 /**
@@ -571,7 +582,7 @@ export function coxEquivalence(alpha: number, beta: number, loghr: number, p1: n
   checkFinite(fn, "delta", delta);
   const b = Math.abs(loghr);
   // (R's value on the null side too, with a warning: Choice 5)
-  return withNullSide(fn, scaled(upperZ(alpha) + upperZ(beta / 2), delta - b, 1 / (p1 * (1 - p1) * d)), b >= delta);
+  return withNullSide(fn, scaled(zSum(fn, upperZ(alpha), upperZ(beta / 2)), delta - b, 1 / (p1 * (1 - p1) * d)), b >= delta);
 }
 
 /**
@@ -603,7 +614,7 @@ export function coxNis(alpha: number, beta: number, loghr: number, p1: number, d
   checkCoxArgs(fn, alpha, beta, loghr, p1, d);
   checkFinite(fn, "delta", delta);
   // (R's value on the null side too, with a warning: Choice 5)
-  return withNullSide(fn, scaled(upperZ(alpha) + upperZ(beta), loghr - delta, 1 / (p1 * (1 - p1) * d)), loghr <= delta);
+  return withNullSide(fn, scaled(zSum(fn, upperZ(alpha), upperZ(beta)), loghr - delta, 1 / (p1 * (1 - p1) * d)), loghr <= delta);
 }
 
 // ---- McNemar ----
@@ -639,5 +650,7 @@ export function mcnemarSampleSize(alpha: number, beta: number, psai: number, pai
   // (divided through by (ψ − 1)²: c = (ψ + 1)/|ψ − 1|, so that (ψ + 1)² does not overflow for a huge ψ)
   const c = (psai + 1) / Math.abs(psai - 1);
   const s = upperZ(alpha / 2) * c + upperZ(beta) * Math.sqrt((c - Math.sqrt(paid)) * (c + Math.sqrt(paid)));
+  // (as zSum: where the sum is not positive the power asked for does not exceed the level; R squares it)
+  need(s > 0, fn, "the power (1 - beta) must exceed the significance level: the formula's numerator is not positive");
   return (s * s) / paid;
 }

@@ -288,8 +288,9 @@ function correlationPower(n: number, r: number, p: number, rho0: number, alpha: 
  *
  * Exactly one of `n`, `r`, `power` and `alpha` is left out and solved for, to the precision of the doubles, on
  * WebPower's ranges: n in (4 + p, 1e7), r in (0, 1) two-sided and (−1, 1) one-sided, alpha in (0, 1) (WebPower's
- * solved values carry uniroot's tolerance, about 1e-4). Scalars only. n below 4 is an error as in R; unlike R, |r| ≥ 1
- * (R's power 1 at r = 1), |rho0| ≥ 1 and n ≤ 3 + p are errors naming the cause too.
+ * solved values carry uniroot's tolerance, about 1e-4). Scalars only. n below 4 is an error as in R; |r| = 1 gives the
+ * limit of the power (1, or 0 on the other side), as R; unlike R, |r| > 1, |rho0| ≥ 1 and n ≤ 3 + p are errors naming
+ * the cause.
  *
  * @example
  * ```ts
@@ -313,7 +314,8 @@ export function wpCorrelation(options: WpCorrelationOptions = {}): WpCorrelation
   checkOpenProbability(fn, "power", power);
   // (R: "number of observations must be at least 4"; and n − 3 − p > 0 for the standard deviation of Fisher's z)
   if (!isUnknown(n)) need(isNum(n) && n >= 4 && n > 3 + p && n < Infinity, fn, "'n' must be at least 4 and exceed 3 + p (and be finite)");
-  if (!isUnknown(r)) need(isNum(r) && Math.abs(r) < 1, fn, "'r' must be strictly between -1 and 1");
+  // (|r| = 1: Fisher's z is infinite and the power its limit, 1 or 0, as R's; the owner's decision of 2026-12-11)
+  if (!isUnknown(r)) need(isNum(r) && Math.abs(r) <= 1, fn, "'r' must be between -1 and 1");
   // (two-sided: the absolute value of r, as WebPower)
   if (alt === "two.sided" && !isUnknown(r)) r = Math.abs(r);
   const powerOf = (n: number, r: number, alpha: number): number => correlationPower(n, r, p, rho0, alpha, alt);

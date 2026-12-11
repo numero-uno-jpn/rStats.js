@@ -15,10 +15,45 @@ function humanize(name: string): string {
     .trim();
 }
 
+/** The terms of a locale whose English key has placeholders ("mean in group {a}"), as regular expressions: R builds
+ * some names from the data (t.test's formula form names its groups), so that no fixed key can match them */
+const patternCache = new WeakMap<Readonly<Record<string, string>>, { re: RegExp; names: string[]; template: string }[]>();
+function termPatterns(terms: Readonly<Record<string, string>>): { re: RegExp; names: string[]; template: string }[] {
+  let list = patternCache.get(terms);
+  if (list === undefined) {
+    list = [];
+    for (const [key, template] of Object.entries(terms)) {
+      if (!/\{\w+\}/.test(key)) continue;
+      const names: string[] = [];
+      const source = key.split(/(\{\w+\})/).map((part) => {
+        const m = /^\{(\w+)\}$/.exec(part);
+        if (m) { names.push(m[1]!); return "(.+?)"; }
+        return part.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+      }).join("");
+      list.push({ re: new RegExp(`^${source}$`), names, template });
+    }
+    patternCache.set(terms, list);
+  }
+  return list;
+}
+
+/** A term: the locale's translation of the exact string, else of a pattern key that matches it (the parts in the
+ * placeholders, such as group labels, kept as they are), else the English string */
+function resolveTerm(term: string, locale: FormatLocale): string {
+  const exact = locale.terms[term] ?? locale.terms[term.trim()];
+  if (exact !== undefined) return exact;
+  const s = term.trim();
+  for (const { re, names, template } of termPatterns(locale.terms)) {
+    const m = re.exec(s);
+    if (m) return template.replace(/\{(\w+)\}/g, (all, k: string) => { const i = names.indexOf(k); return i < 0 ? all : m[i + 1]!; });
+  }
+  return s;
+}
+
 export function resolve(t: Text, locale: FormatLocale): string {
   if (typeof t === "string") return t;
   if ("label" in t) return locale.labels[t.label] ?? en.labels[t.label] ?? humanize(t.label);
-  if ("term" in t) return locale.terms[t.term] ?? locale.terms[t.term.trim()] ?? t.term.trim();
+  if ("term" in t) return resolveTerm(t.term, locale);
   if ("join" in t) return t.join.map((x) => resolve(x, locale)).join(t.sep);
   if ("explain" in t) return locale.explain?.[t.family]?.[t.explain] ?? en.explain?.[t.family]?.[t.explain] ?? "";
   const template = locale.messages[t.msg] ?? en.messages[t.msg] ?? t.msg;

@@ -14,7 +14,11 @@ export interface FormatLocale {
   labels: Readonly<Record<string, string>>;
   /** Messages with `{name}` placeholders */
   messages: Readonly<Record<string, string>>;
-  /** Translations of English strings carried by results (methods, names of estimates and null values) */
+  /**
+   * Translations of English strings carried by results (methods, names of estimates and null values). A key may have
+   * placeholders in braces for the parts R builds from the data (`"mean in group {a}": "群 {a} の平均"`): the text
+   * they match is kept as it is.
+   */
   terms: Readonly<Record<string, string>>;
   /** Explanations of the properties a family's layout shows (`{ htest: { pValue: "..." } }`), for `explain: true` */
   explain?: Readonly<Record<string, Readonly<Record<string, string>>>>;
