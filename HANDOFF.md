@@ -22,7 +22,7 @@ ROADMAP.md、作業の細かい記録は experiments/*-log.md。
   `rstats-oracle-amd64:4.6.2-ssize` (TrialSize・WebPower を足した)。EZR の 12 項目の式は ChatGPT の答え 2
   (`experiments/ssize144-ezr-chatgpt-answer2.md`) で揃い、本の数値例 7 件と R で一致。
 - **ChatGPT への依頼 (ユーザーが送る)**: `experiments/na143-chatgpt-request.md` (na.interp の手順と、R の誤りの疑い 5 件の裏取り)。
-  送る前に D1449 (MASS の lda) を足す。答えは `-answer.md` に保存し、R で確かめてから D1444 と報告の判断に使う。
+答えは `-answer.md` に保存し、R で確かめてから D1444 と報告の判断に使う。
 
 ## 次にやること
 
