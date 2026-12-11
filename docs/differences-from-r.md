@@ -19,10 +19,10 @@ within them the areas of rStats.js (an entry about several areas stands in its f
 "Related", with the R packages compared and, for the errors of R, the verdict and the reports). Rows that compare
 values give R's value, the true value where it was computed, and rStats.js's.
 
-- [Where R is in error](#r-bug) (116)
+- [Where R is in error](#r-bug) (117)
 - [Where R fails and rStats.js returns a value](#r-fails) (384)
 - [Where R is inaccurate and rStats.js is closer to the truth](#r-inaccurate) (222)
-- [Deliberate differences](#design-choice) (608)
+- [Deliberate differences](#design-choice) (610)
 - [Behaviour matched to R](#matched) (49)
 - [Not supported](#unsupported) (34)
 - [Notes](#note) (33)
@@ -224,6 +224,7 @@ R (or the package) computes a wrong result or uses a wrong formula; rStats.js co
 | D1391 | 1.38.0 | naiveBayes with a character predictor and laplace | (`naiveBayes`, 1.38.0): e1071 1.7.17 smooths a predictor's conditional probabilities as (count + laplace) / (n + laplace × the number of levels), but for a character column (not a factor) the number of levels is taken as 0, so its probabilities in a class add up to more than 1 (1.5 in one case); factors and logicals are smoothed as documented. rStats.js smooths a character column like a factor of its distinct values. | R: e1071; error of R: confirmed |
 | D1393 | 1.38.0 | classInt's fisher with breaks outside the data | (`classIntervals`, 1.38.0): on small values (near 1e-5, with ties, an outlier and largeN forcing the sample), classInt 0.4.11's fisher returned the breaks 0, 5.0e30, -5.0e30, -5.7e-6, 3.8e-4: out of order and far outside the data. rStats.js returns the optimal breaks of the same sample. | R: classInt; error of R: confirmed |
 | D1400 | 1.38.0 | classInt's bclust near 1e300 and 1e-300 | (`classIntervals`, 1.38.0): near 1e300 its hclust stops twice on infinite distances and R's memory is left corrupted: a later `gc()` aborts R (x86_64 R 4.6.2, classInt 0.4.11, e1071 1.7.17). e1071's `bclust` alone does the same on the jittered values classInt passes it (111 values; report R070). Near 1e-300 the distances underflow and it fails ("bclust failed after jittering"). rStats.js returns the breaks. | R: classInt, e1071; error of R: confirmed; reports: R070 |
+| D1449 | 1.43.0 | MASS's lda on a matrix with na.omit or na.exclude | (`lda`, 1.43.0): `lda(x, grouping, na.action = na.omit)` and `na.exclude`, with a missing value in x or in the grouping, stop with "non-conformable arrays" (after the warning "groups p q are empty"), also through predict; `na.fail` gives "missing values in object" and the default "infinite, NA or NaN values in 'x'". rStats.js's matrix form drops the incomplete rows under "omit" and "exclude" (and pads under "exclude"), and gives R's errors without naAction and under "fail". experiments/na143-review-probe2.R. | R: MASS; error of R: suspected |
 
 <a id="r-bug-time-series"></a>
 
@@ -1523,6 +1524,7 @@ rStats.js deliberately differs: interface, defaults, stricter checks, convention
 | D1416 | 1.42.0 | anova of negbin fits on different rows | (`glmNbAnova`, 1.42.0): R's anova of glm.nb fits of 40 and 39 rows returns a table with no warning; glmNbAnova stops with an error (the likelihood-ratio test needs the same data). One fit gives R's sequential table of glm with its warning "tests made without re-estimating 'theta'". | R: MASS, base R |
 | D1417 | 1.42.0 | The family at theta = Inf | (`negativeBinomial`, 1.42.0): R's `negative.binomial(Inf)` under glm has no valid first step ("no valid set of coefficients has been found"); rStats.js's family at theta = Infinity is the Poisson family (variance mu; the deviance and the working weights in the Poisson form, so that counts near 1e200 fit as with poisson). theta <= 0 is an error in both. | R: MASS |
 | D1420 | 1.42.1 | The two exits of glm's halving | (`glm`, 1.42.1; D0087's rule): where 25 halvings cannot bring a step's deviance below the previous iterate's ("inner loop 3; cannot correct step size": a fit at the noise floor of an ill-conditioned deviance), rStats.js returns the previous iterate, the best of its path (it returned the last halved coefficients, whose deviance was above both that iterate and R's fit: fuzz135-models #1291 quasi, #1619 quasibinomial); and it does not halve a step in an iteration whose least-squares rank fell below the previous one (working weights underflowing on separated data alias a column, the step moves to another parametrisation): there it accepts the step as R does (rStats.js stopped, "converged", at deviance 0.0056 where R's fit reaches 5.3e-10; #1693). R's glm.fit has neither rule (it accepts every step). experiments/glm1421-log.md; Choice 1 of oracle/glm1421-behaviour.md. | R: base R |
+| D1447 | 1.43.0 | nls with weights of 0 | (`nls`, 1.43.0): R's `residuals()` and `fitted()` of an nls fit include the rows of weight 0 (their fitted values at their x; with `na.exclude` NA only at the missing rows); rStats.js's `residuals` and `fitted` leave the rows of weight 0 out (as before 1.43.0), and naAction pads only the rows with a missing value. experiments/na143-review-probe1.R. A candidate for a later version: include them as R. | Regression; R: base R |
 
 <a id="design-choice-model-selection"></a>
 
@@ -1613,6 +1615,7 @@ rStats.js deliberately differs: interface, defaults, stricter checks, convention
 | D1434 | 1.35.1 | betareg padded under naAction "exclude" | (`betareg`, `betaregResiduals`, `betaregPredict`; 1.43.0): R's betareg ignores `na.exclude` (its fitted values, residuals and predictions have only the rows used); rStats.js pads them with NaN at the rows left out, as its other fits do (Choice 4 of oracle/naaction-behaviour.md). experiments/fuzz1351-na-model.R (1.43.0). | R: betareg |
 | D1436 | 1.35.1 | geeglm's per-row fields | (`geeglm`, `geePredict`; 1.43.0): `fittedValues`, `linearPredictors`, `residuals` and `pearsonResiduals` have one value per input row, NaN at the rows left out, whatever `naAction` (as R's na.exclude); geepack's fitted values under na.omit have the rows used only. (The fields were documented so before naAction.) experiments/fuzz1351-na-model.R (1.43.0). | R: geepack |
 | D1437 | 1.35.1 | multinom with two response levels left | (`multinom`, 1.43.0): where the rows left have only two of the response's levels, nnet's fitted values are one column (the second level's probability); rStats.js keeps a column per level. experiments/fuzz1351-na-model.R (1.43.0). | R: nnet |
+| D1448 | 1.43.0 | geeglm with weights of 0 | (`geeglm`, 1.43.0): geepack's fitted values of a geeglm fit include the rows of weight 0 (their fitted values, with residuals); rStats.js gives NaN there (as before 1.43.0). experiments/na143-review-probe1.R. A candidate for a later version: their fitted values as geepack. | R: geepack |
 
 <a id="design-choice-mixed-models"></a>
 

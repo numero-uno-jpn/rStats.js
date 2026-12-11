@@ -20,10 +20,10 @@ R の誤りかどうかの判定・R やパッケージの作者への報告・�
 ほかの分野は「関連」に、比べている R のパッケージ、R の誤りでは判定と報告とともに書きます)。値を比べる行には、R の値、
 計算した場合は真の値、rStats.js の値を書きます。
 
-- [R の誤り](#r-bug) (116)
+- [R の誤り](#r-bug) (117)
 - [R が失敗し、rStats.js は値を返す場合](#r-fails) (384)
 - [R が不正確で、rStats.js のほうが真値に近い場合](#r-inaccurate) (222)
-- [意図的な違い](#design-choice) (608)
+- [意図的な違い](#design-choice) (610)
 - [R に合わせた挙動](#matched) (49)
 - [対応していないもの](#unsupported) (34)
 - [補足](#note) (33)
@@ -225,6 +225,7 @@ R (またはパッケージ) の結果や式が誤っている。rStats.js は�
 | D1391 | 1.38.0 | 文字列の予測変数と laplace の naiveBayes | (`naiveBayes`、1.38.0): e1071 1.7.17 は条件つき確率を (度数 + laplace) / (n + laplace × 水準の数) で平滑化しますが、文字列の列 (因子でない) では水準の数を 0 とするので、ある級での確率の和が 1 を超えます (1.5 の例も)。因子と論理値は説明どおりです。rStats.js は文字列の列を、その異なる値を水準とする因子と同じに平滑化します。 | R: e1071; R の誤り: 確定 |
 | D1393 | 1.38.0 | データの外に区切りを返す classInt の fisher | (`classIntervals`、1.38.0): 小さな値 (1e-5 程度、同順位・外れ値あり、largeN で標本化) で、classInt 0.4.11 の fisher は区切り 0, 5.0e30, -5.0e30, -5.7e-6, 3.8e-4 を返しました。順序が乱れ、データから遠く外れています。rStats.js は同じ標本の最適な区切りを返します。 | R: classInt; R の誤り: 確定 |
 | D1400 | 1.38.0 | 1e300 や 1e-300 付近での classInt の bclust | (`classIntervals`、1.38.0): 1e300 付近では hclust が無限大の距離で 2 回止まり、R のメモリが壊れたまま残ります。後の `gc()` で R が abort します (x86_64 の R 4.6.2、classInt 0.4.11、e1071 1.7.17。classInt が渡す jitter した111 個の値では、e1071 の `bclust` 単独でも起きます。報告 R070)。1e-300 付近では距離が 0 になり、"bclust failed after jittering" で失敗します。rStats.js は区切りを返します。 | R: classInt, e1071; R の誤り: 確定; 報告: R070 |
+| D1449 | 1.43.0 | 行列に na.omit・na.exclude を渡した MASS の lda | (`lda`、1.43.0): x かグループに欠損があると、`lda(x, grouping, na.action = na.omit)` と `na.exclude` は ("groups p q are empty" の警告の後に) "non-conformable arrays" で止まり、predict を通しても同じです。`na.fail` は "missing values in object"、既定は "infinite, NA or NaN values in 'x'" です。rStats.js の行列の形は "omit" と"exclude" で欠けた行を除き ("exclude" では埋め)、naAction なしと "fail" では R と同じエラーです。experiments/na143-review-probe2.R。 | R: MASS; R の誤り: 疑い |
 
 <a id="r-bug-time-series"></a>
 
@@ -1524,6 +1525,7 @@ rStats.js が意図して R と違う: 入出力、既定値、より厳しい�
 | D1416 | 1.42.0 | 行の違う negbin の anova | (`glmNbAnova`、1.42.0): R は 40 行と 39 行の glm.nb の fit の anova でも警告なしに表を返します。glmNbAnova はエラーで止まります (尤度比検定には同じデータが要ります)。fit が 1 つなら、R と同じく警告 "tests made without re-estimating 'theta'" つきの glm の逐次の表です。 | R: MASS, R 本体 |
 | D1417 | 1.42.0 | theta = Inf の family | (`negativeBinomial`、1.42.0): R の `negative.binomial(Inf)` は glm で有効な最初の一歩を持ちません("no valid set of coefficients has been found")。rStats.js の theta = Infinity の family は Poisson の family です (分散 mu。逸脱度と作業重みも Poisson の形なので、1e200 付近の計数も poisson と同じく当てはまります)。theta <= 0 はどちらもエラーです。 | R: MASS |
 | D1420 | 1.42.1 | glm の半減の二つの出口 | (`glm`、1.42.1。D0087 の規則): 25 回半分にしても一歩の逸脱度が前の反復の値を下回らないとき("inner loop 3; cannot correct step size"。悪条件の逸脱度の丸めの底にある当てはめ)、rStats.js は前の反復、つまり経路で最もよい点を返します (以前は最後に半分にした係数を返し、その逸脱度は前の反復より、また R の当てはめより高くなっていました。fuzz135-models の#1291 quasi、#1619 quasibinomial)。また、最小二乗の階数が前の反復より下がった反復では一歩を半分にしません (分離したデータで作業重みがアンダーフローして列が別名になり、一歩が別のパラメータ化へ移る)。そこでは R と同じく一歩を受け入れます (rStats.js は逸脱度 0.0056 で「収束」と止まり、R の当てはめは 5.3e-10 に届いていました。#1693)。R の glm.fit にはどちらの規則もありません (すべての一歩を受け入れる)。experiments/glm1421-log.md、oracle/glm1421-behaviour.md の Choice 1。 | R: R 本体 |
+| D1447 | 1.43.0 | 重み 0 の行のある nls | (`nls`、1.43.0): R の nls の当てはめの `residuals()` と `fitted()` は重み 0 の行を含みます (その x での当てはめ値。`na.exclude` では NA は欠損の行だけ)。rStats.js の `residuals` と `fitted` は重み 0 の行を除きます (1.43.0 より前から)。naAction が埋めるのは欠損の行だけです。experiments/na143-review-probe1.R。後の版の候補: R と同じく含める。 | 回帰; R: R 本体 |
 
 <a id="design-choice-model-selection"></a>
 
@@ -1614,6 +1616,7 @@ rStats.js が意図して R と違う: 入出力、既定値、より厳しい�
 | D1434 | 1.35.1 | naAction "exclude" で埋める betareg | (`betareg`・`betaregResiduals`・`betaregPredict`、1.43.0): R の betareg は`na.exclude` を無視します (当てはめ値・残差・予測は使った行だけ)。rStats.js は他の当てはめと同じく、除いた行を NaN で埋めます (oracle/naaction-behaviour.md の Choice 4)。experiments/fuzz1351-na-model.R (1.43.0)。 | R: betareg |
 | D1436 | 1.35.1 | geeglm の行ごとのフィールド | (`geeglm`・`geePredict`、1.43.0): `fittedValues`・`linearPredictors`・`residuals`・`pearsonResiduals` は `naAction` によらず入力の行ごとに 1 つで、除いた行は NaN です (R の na.exclude と同じ)。geepack のna.omit での当てはめ値は使った行だけです (このフィールドは naAction より前からこう文書にしてある)。experiments/fuzz1351-na-model.R (1.43.0)。 | R: geepack |
 | D1437 | 1.35.1 | 応答の水準が 2 つだけ残る multinom | (`multinom`、1.43.0): 残った行に応答の水準が 2 つしかないと、nnet の当てはめ値は1 列 (2 番目の水準の確率) です。rStats.js は水準ごとに列を持ちます。experiments/fuzz1351-na-model.R (1.43.0)。 | R: nnet |
+| D1448 | 1.43.0 | 重み 0 の行のある geeglm | (`geeglm`、1.43.0): geepack の geeglm の当てはめ値は重み 0 の行を含みます (当てはめ値と残差)。rStats.js はそこを NaN にします (1.43.0 より前から)。experiments/na143-review-probe1.R。後の版の候補: geepack と同じく当てはめ値を返す。 | R: geepack |
 
 <a id="design-choice-mixed-models"></a>
 

@@ -2,7 +2,7 @@
 
 Generated from the database in this directory by `node scripts/differences.mjs render`; do not edit. How the database works: [README.md](README.md). The documents: [docs/differences-from-r.md](../docs/differences-from-r.md), [viewer](../docs/differences/index.html).
 
-1446 entries (1004 list items, 442 table rows) and 75 reports.
+1449 entries (1007 list items, 442 table rows) and 75 reports.
 
 ## By class
 
@@ -10,8 +10,8 @@ Generated from the database in this directory by `node scripts/differences.mjs r
 |---|---|---|
 | `r-inaccurate` | 222 | R's value is numerically inaccurate; rStats.js is closer to the truth (checked against a high-precision reference) |
 | `r-fails` | 384 | R stops, returns NA/NaN/Inf or hangs where a value exists; rStats.js returns it |
-| `r-bug` | 116 | R (or the package) gives a wrong result: a suspected or confirmed bug; rStats.js does not imitate it |
-| `design-choice` | 608 | rStats.js deliberately differs (interface, defaults, conventions, scope, an exact method instead of an approximation) |
+| `r-bug` | 117 | R (or the package) gives a wrong result: a suspected or confirmed bug; rStats.js does not imitate it |
+| `design-choice` | 610 | rStats.js deliberately differs (interface, defaults, conventions, scope, an exact method instead of an approximation) |
 | `matched` | 49 | rStats.js deliberately matches R, including R's quirks |
 | `unsupported` | 34 | a feature of R that rStats.js does not offer |
 | `note` | 33 | background or context, not a difference by itself |
@@ -20,15 +20,15 @@ Generated from the database in this directory by `node scripts/differences.mjs r
 
 | Verdict | Entries | Meaning |
 |---|---|---|
-| `n/a` | 1319 | not a question of a bug in R |
-| `suspected` | 69 | an error in R is suspected (from the output; not yet confirmed) |
+| `n/a` | 1321 | not a question of a bug in R |
+| `suspected` | 70 | an error in R is suspected (from the output; not yet confirmed) |
 | `confirmed` | 51 | an error in R confirmed (by reading R's source outside the clean room, by the maintainer, or by a fix in R) |
 | `not-a-bug` | 6 | R's behaviour is intended or defensible |
 | `undecided` | 1 | under investigation |
 
 ## Review
 
-1446 reviewed, 0 not yet (the classes and verdicts set at the import are guesses from the sections and keywords until reviewed).
+1449 reviewed, 0 not yet (the classes and verdicts set at the import are guesses from the sections and keywords until reviewed).
 
 ## By original section (of the documents before the tables)
 
@@ -36,7 +36,7 @@ Generated from the database in this directory by `node scripts/differences.mjs r
 |---|---|---|---|---|---|---|---|---|
 | Where R is inaccurate and rStats.js is closer to the truth | 213 | 160 | 31 | 19 | 2 |  |  | 1 |
 | Where R fails and rStats.js returns a value | 262 | 8 | 232 | 13 | 9 |  |  |  |
-| Deliberate differences | 282 | 9 | 22 | 10 | 230 | 1 |  | 10 |
+| Deliberate differences | 285 | 9 | 22 | 11 | 232 | 1 |  | 10 |
 | Behaviour matched to R | 38 |  |  |  |  | 38 |  |  |
 | Not supported | 28 |  |  | 1 | 15 |  | 12 |  |
 | Competing risks | 14 |  | 3 | 1 | 10 |  |  |  |
@@ -89,15 +89,15 @@ Every entry has one or more `area:` tags: the API category of the functions it n
 | Effect sizes, power and sample size (`effect-sizes-and-power`) | 43 | 8 | 17 | 5 | 13 |  |  |  |
 | Agreement, reliability and factor analysis (`agreement-reliability-and-factor-analysis`) | 32 | 7 | 6 | 3 | 13 |  | 1 | 2 |
 | Linear models and ANOVA (`linear-models-and-anova`) | 70 | 6 | 24 | 1 | 35 |  | 2 | 2 |
-| Generalized linear models (`generalized-linear-models`) | 85 | 11 | 28 | 8 | 29 | 4 | 2 | 3 |
+| Generalized linear models (`generalized-linear-models`) | 86 | 11 | 28 | 8 | 30 | 4 | 2 | 3 |
 | Model selection (`model-selection`) | 9 |  |  |  | 7 | 1 | 1 |  |
-| Regression (`regression`) | 129 | 14 | 27 | 4 | 74 | 3 | 1 | 6 |
+| Regression (`regression`) | 131 | 14 | 27 | 4 | 76 | 3 | 1 | 6 |
 | Mixed models (`mixed-models`) | 76 | 6 | 18 | 5 | 43 |  | 3 | 1 |
 | Survival analysis (`survival-analysis`) | 106 | 4 | 27 | 7 | 61 | 1 | 4 | 2 |
 | Meta-analysis (`meta-analysis`) | 65 | 12 | 11 | 3 | 31 | 3 | 3 | 2 |
 | Estimated marginal means (`estimated-marginal-means`) | 37 | 6 | 9 | 1 | 17 |  | 4 |  |
 | Causal inference (`causal-inference`) | 43 | 1 | 3 |  | 36 |  | 2 | 1 |
-| Multivariate analysis (`multivariate-analysis`) | 59 | 4 | 11 | 9 | 28 | 2 | 1 | 4 |
+| Multivariate analysis (`multivariate-analysis`) | 60 | 4 | 11 | 10 | 28 | 2 | 1 | 4 |
 | Time series (`time-series`) | 79 | 7 | 8 | 19 | 36 | 1 |  | 8 |
 | Smoothing (`smoothing`) | 38 |  | 5 | 9 | 21 |  | 1 | 2 |
 | Plot data (`plot-data`) | 15 |  |  |  | 13 |  | 2 |  |
@@ -112,18 +112,18 @@ The `pkg:` tags: the package whose behaviour is compared (`base-r` for R's base 
 
 | Package | Entries | `r-inaccurate` | `r-fails` | `r-bug` | `design-choice` | `matched` | `unsupported` | `note` |
 |---|---|---|---|---|---|---|---|---|
-| `base-r` | 431 | 56 | 108 | 32 | 210 | 11 | 6 | 8 |
+| `base-r` | 432 | 56 | 108 | 32 | 211 | 11 | 6 | 8 |
 | `lme4` | 53 | 7 | 10 | 3 | 31 |  | 2 |  |
 | `metafor` | 34 | 9 | 7 | 1 | 13 | 3 | 1 |  |
 | `emmeans` | 27 | 7 | 7 |  | 11 |  | 2 |  |
-| `MASS` | 25 | 4 | 7 | 4 | 9 |  | 1 |  |
+| `MASS` | 26 | 4 | 7 | 5 | 9 |  | 1 |  |
 | `survival` | 24 | 1 | 8 | 3 | 9 |  | 2 | 1 |
 | `DescTools` | 19 | 8 | 2 | 3 | 5 |  | 1 |  |
 | `qcc` | 19 |  | 7 | 1 | 10 |  |  | 1 |
 | `meta` | 18 | 1 | 4 | 1 | 12 |  |  |  |
 | `epiR` | 17 | 6 | 1 | 4 | 6 |  |  |  |
 | `mvtnorm` | 16 | 5 | 5 |  | 6 |  |  |  |
-| `geepack` | 13 | 1 | 3 | 1 | 7 |  | 1 |  |
+| `geepack` | 14 | 1 | 3 | 1 | 8 |  | 1 |  |
 | `PMCMRplus` | 13 | 1 | 3 | 2 | 6 |  | 1 |  |
 | `psych` | 13 | 3 | 1 | 2 | 6 |  |  | 1 |
 | `extraDistr` | 12 | 4 | 6 |  | 2 |  |  |  |
@@ -201,8 +201,8 @@ The `topic:` tags: properties across areas, from fixed patterns on the text and 
 | `overflow` | 310 | overflow and underflow beyond the double range | 47 | 190 | 5 | 63 | 1 |  | 4 |
 | `scale` | 163 | invariance under the units: data scaled by powers of ten or two, a large common value | 19 | 95 | 2 | 45 |  |  | 2 |
 | `ties` | 64 | ties and tied ranks | 2 | 12 | 8 | 32 | 5 | 3 | 2 |
-| `degenerate` | 218 | degenerate input: zero variance, constant data, perfect fits, singular matrices, a single group or observation, empty input | 16 | 56 | 16 | 107 | 9 | 2 | 12 |
-| `missing` | 138 | missing values (NA, NaN in data) | 1 | 53 | 10 | 65 | 4 | 2 | 3 |
+| `degenerate` | 219 | degenerate input: zero variance, constant data, perfect fits, singular matrices, a single group or observation, empty input | 16 | 56 | 17 | 107 | 9 | 2 | 12 |
+| `missing` | 140 | missing values (NA, NaN in data) | 1 | 53 | 11 | 66 | 4 | 2 | 3 |
 | `infinite-input` | 17 | infinite values in the data |  | 2 |  | 14 | 1 |  |  |
 | `validation` | 198 | checking of the input: what is an error in one and accepted in the other | 5 | 25 | 12 | 145 | 9 | 1 | 1 |
 | `convergence` | 224 | iterations and optimisers: where they stop, maxima, starting values | 42 | 50 | 16 | 91 | 9 | 4 | 12 |
@@ -210,13 +210,13 @@ The `topic:` tags: properties across areas, from fixed patterns on the text and 
 | `exact` | 47 | exact computation where the other side approximates (exact distributions, rationals, double-double) | 20 | 8 | 4 | 12 | 3 |  |  |
 | `large` | 66 | large sizes: performance, memory, limits on sizes | 8 | 11 | 9 | 37 | 1 |  |  |
 | `interface` | 89 | the interface: names, arguments, options, the shape of results | 1 | 15 | 5 | 62 | 4 | 2 |  |
-| `output` | 192 | messages, warnings, printing and labels | 6 | 37 | 14 | 117 | 8 | 2 | 8 |
+| `output` | 193 | messages, warnings, printing and labels | 6 | 37 | 15 | 117 | 8 | 2 | 8 |
 | `intervals` | 133 | confidence and prediction intervals | 15 | 33 | 17 | 54 | 7 | 5 | 2 |
 | `p-values` | 95 | p-values and test statistics | 18 | 14 | 12 | 45 | 6 |  |  |
 | `r-version` | 65 | depends on the version of R or of the package | 24 | 11 | 14 | 11 | 4 |  | 1 |
 | `platform` | 9 | depends on the platform (FMA, libm, x86_64 against arm64, BLAS) |  |  | 1 | 6 | 1 |  | 1 |
 | `lookup-table` | 1 | tables of constants or critical values |  |  |  | 1 |  |  |  |
-| `weights` | 138 | weights (case, frequency, sampling) | 10 | 37 | 8 | 71 | 4 | 5 | 3 |
+| `weights` | 140 | weights (case, frequency, sampling) | 10 | 37 | 8 | 73 | 4 | 5 | 3 |
 | `dates-calendar` | 4 | dates and calendars |  | 1 | 1 | 2 |  |  |  |
 
 ## By version
@@ -257,6 +257,7 @@ The `topic:` tags: properties across areas, from fixed patterns on the text and 
 | 1.41.1 | 1 |  |  |  |  |  |  | 1 |
 | 1.42.0 | 14 | 2 | 3 | 4 | 4 |  | 1 |  |
 | 1.42.1 | 1 |  |  |  | 1 |  |  |  |
+| 1.43.0 | 3 |  |  | 1 | 2 |  |  |  |
 
 ## Reports to R and package authors
 
@@ -375,6 +376,7 @@ The `topic:` tags: properties across areas, from fixed patterns on the text and 
 | D0374 | confirmed |  | R037 | integrate(f, 0, -Inf), integrate(f, Inf, 1), integrate(f, Inf, -Inf), integrate(f, Inf, Inf) — the integral … |
 | D1010 | suspected | survival |  | coxph(Surv(t, s) ~ x1 + x2) with x2 constant (or without information in the risk sets) when the fit runs out … |
 | D1014 | suspected | survival |  | summary(coxph(Surv(t, s) ~ x1 + f + offset(x2), robust = TRUE))'s robust score test — without the offset in … |
+| D1449 | suspected | MASS |  | MASS's lda on a matrix with na.omit or na.exclude (lda, 1.43.0): lda(x, grouping, na.action = na.omit) and … |
 | D0989 | confirmed | base-r | R036 | qbeta(p, 0, 0, lower.tail = FALSE) (Beta(0, 0): mass 1/2 at 0 and at 1): R gives the lower-tail answer (0 for … |
 | D1082 | suspected | TOSTER | R067 | bootTTOST (TOSTER's boot_t_TOST, 1.35.0) studentizes each resample by its own standard error (Efron and … |
 | D1087 | confirmed | mcr |  | mcreg with "TS" and slopes in the thousands: mcr's default quasilinear algorithm (methodlarge = TRUE) can … |
@@ -539,6 +541,7 @@ The `topic:` tags: properties across areas, from fixed patterns on the text and 
 - D1025 r-bug (confirmed) without a report: | `rma(yi, vi, mods = x, intercept = FALSE)` | QE is not the sum of the model's 
 - D1010 r-bug (suspected) without a report: | `coxph(Surv(t, s) ~ x1 + x2)` with x2 constant (or without information in the 
 - D1014 r-bug (suspected) without a report: | `summary(coxph(Surv(t, s) ~ x1 + f + offset(x2), robust = TRUE))`'s robust sco
+- D1449 r-bug (suspected) without a report: - **MASS's lda on a matrix with na.omit or na.exclude** (`lda`, 1.43.0): `lda(x,
 - D1087 r-bug (confirmed) without a report: - **mcreg with "TS" and slopes in the thousands:** mcr's default quasilinear alg
 - D1069 r-bug (suspected) without a report: - **mcreg with "PaBaLarge" and too few points** (1.35.0): where Passing-Bablok's
 - D1317 r-bug (suspected) without a report: - **Paired summary statistics with n1 ≠ n2** (the TOSTER-style tests, 1.35.1): T

@@ -459,6 +459,163 @@
       ]
     },
     {
+      "id": "D1447",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Deliberate differences",
+          "General"
+        ],
+        "ja": [
+          "意図的な違い",
+          "全般"
+        ]
+      },
+      "version": "1.43.0",
+      "text": {
+        "en": "- **nls with weights of 0** (`nls`, 1.43.0): R's `residuals()` and `fitted()` of an nls fit include the rows of weight 0\n  (their fitted values at their x; with `na.exclude` NA only at the missing rows); rStats.js's `residuals` and `fitted`\n  leave the rows of weight 0 out (as before 1.43.0), and naAction pads only the rows with a missing value.\n  experiments/na143-review-probe1.R. A candidate for a later version: include them as R.",
+        "ja": "- **重み 0 の行のある nls** (`nls`、1.43.0): R の nls の当てはめの `residuals()` と `fitted()` は重み 0 の行を含みます (その x での\n  当てはめ値。`na.exclude` では NA は欠損の行だけ)。rStats.js の `residuals` と `fitted` は重み 0 の行を除きます (1.43.0 より前から)。\n  naAction が埋めるのは欠損の行だけです。experiments/na143-review-probe1.R。後の版の候補: R と同じく含める。"
+      },
+      "functions": [
+        "nls"
+      ],
+      "rFunctions": [
+        "fitted",
+        "residuals"
+      ],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/na143-review-probe1.R",
+        "experiments/na143-review-probe1.txt"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-11"
+      },
+      "notes": "",
+      "tags": [
+        "area:generalized-linear-models",
+        "area:regression",
+        "pkg:base-r",
+        "topic:missing",
+        "topic:weights"
+      ]
+    },
+    {
+      "id": "D1448",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Deliberate differences",
+          "General"
+        ],
+        "ja": [
+          "意図的な違い",
+          "全般"
+        ]
+      },
+      "version": "1.43.0",
+      "text": {
+        "en": "- **geeglm with weights of 0** (`geeglm`, 1.43.0): geepack's fitted values of a geeglm fit include the rows of weight 0\n  (their fitted values, with residuals); rStats.js gives NaN there (as before 1.43.0). experiments/na143-review-probe1.R.\n  A candidate for a later version: their fitted values as geepack.",
+        "ja": "- **重み 0 の行のある geeglm** (`geeglm`、1.43.0): geepack の geeglm の当てはめ値は重み 0 の行を含みます (当てはめ値と残差)。\n  rStats.js はそこを NaN にします (1.43.0 より前から)。experiments/na143-review-probe1.R。後の版の候補: geepack と同じく当てはめ値を返す。"
+      },
+      "functions": [
+        "geeglm"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/na143-review-probe1.R",
+        "experiments/na143-review-probe1.txt"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-11"
+      },
+      "notes": "",
+      "tags": [
+        "area:regression",
+        "pkg:geepack",
+        "topic:weights"
+      ]
+    },
+    {
+      "id": "D1449",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Deliberate differences",
+          "General"
+        ],
+        "ja": [
+          "意図的な違い",
+          "全般"
+        ]
+      },
+      "version": "1.43.0",
+      "text": {
+        "en": "- **MASS's lda on a matrix with na.omit or na.exclude** (`lda`, 1.43.0): `lda(x, grouping, na.action = na.omit)` and\n  `na.exclude`, with a missing value in x or in the grouping, stop with \"non-conformable arrays\" (after the warning\n  \"groups p q are empty\"), also through predict; `na.fail` gives \"missing values in object\" and the default\n  \"infinite, NA or NaN values in 'x'\". rStats.js's matrix form drops the incomplete rows under \"omit\" and \"exclude\" (and\n  pads under \"exclude\"), and gives R's errors without naAction and under \"fail\". experiments/na143-review-probe2.R.",
+        "ja": "- **行列に na.omit・na.exclude を渡した MASS の lda** (`lda`、1.43.0): x かグループに欠損があると、`lda(x, grouping, na.action =\n  na.omit)` と `na.exclude` は (\"groups p q are empty\" の警告の後に) \"non-conformable arrays\" で止まり、predict を通しても同じです。\n  `na.fail` は \"missing values in object\"、既定は \"infinite, NA or NaN values in 'x'\" です。rStats.js の行列の形は \"omit\" と\n  \"exclude\" で欠けた行を除き (\"exclude\" では埋め)、naAction なしと \"fail\" では R と同じエラーです。experiments/na143-review-probe2.R。"
+      },
+      "functions": [
+        "lda"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-bug",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "suspected",
+        "basis": "R's outputs: na.omit and na.exclude fail with \"non-conformable arrays\" on a matrix with a missing value, where they should drop the incomplete rows (experiments/na143-review-probe2.txt)"
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/na143-review-probe2.R",
+        "experiments/na143-review-probe2.txt"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-11"
+      },
+      "notes": "",
+      "tags": [
+        "area:multivariate-analysis",
+        "pkg:MASS",
+        "topic:degenerate",
+        "topic:missing",
+        "topic:output"
+      ]
+    },
+    {
       "id": "D0400",
       "kind": "item",
       "section": {
