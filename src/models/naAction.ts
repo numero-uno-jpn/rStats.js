@@ -88,6 +88,13 @@ export function naFail(action: NaAction, kept: number, nInput: number | undefine
   if (action === "fail" && nInput !== undefined && kept < nInput) throw new RangeError("missing values in object");
 }
 
+/**
+ * The input rows (0-based) that a fit's per-row outputs leave out for a weight of 0 although no value is missing
+ * (nls). Kept under a symbol, out of the fit's fields: naResid pads them with NaN too, so that an output of "exclude"
+ * keeps one value per input row (1.43.0 review; R's nls keeps those rows in its residuals, D1447).
+ */
+export const ZERO_WEIGHT_ROWS: unique symbol = Symbol("rstats.zeroWeightRows");
+
 /** Records the rows dropped (those of `0..nInput-1` not in `rows`) in the field `naAction` of a fit and returns it */
 export function recordNaAction<T extends object>(fit: T, action: NaAction, rows: readonly number[], nInput: number | undefined): T {
   if (nInput === undefined || rows.length >= nInput) return fit;
@@ -174,7 +181,11 @@ function padWith<T>(fit: object, values: ArrayLike<T>, given: PadFill | undefine
   // padded at the rows left out for a missing value only, the rows of weight 0 staying out (R's length, n minus the
   // rows of weight 0; R names the values by their rows, 1.43.0 review)
   let skip: boolean[] | undefined;
-  if (v.length !== k) {
+  const zeroRows = (fit as { [ZERO_WEIGHT_ROWS]?: readonly number[] })[ZERO_WEIGHT_ROWS];
+  const left = new Set(info.omitted);
+  if (v.length !== k && weights === undefined && zeroRows !== undefined && v.length === k - zeroRows.length) {
+    for (const i of zeroRows) left.add(i);
+  } else if (v.length !== k) {
     if (weights === undefined || weights.length !== k) return v;
     skip = Array.from(weights, (w) => !(w > 0));
     if (v.length !== skip.filter((s) => !s).length) return v;
@@ -183,10 +194,9 @@ function padWith<T>(fit: object, values: ArrayLike<T>, given: PadFill | undefine
   const base = given === undefined ? NaN : given;
   const fill: T | PadFill = Array.isArray(first) ? (first.map(() => base) as T) : given !== undefined ? given : typeof first === "number" || first === undefined ? NaN : null;
   const out: (T | PadFill)[] = [];
-  const omitted = new Set(info.omitted);
   let used = 0, next = 0;
   for (let i = 0; i < info.nInput; i++) {
-    if (omitted.has(i)) out.push(Array.isArray(fill) ? ([...fill] as T) : fill);
+    if (left.has(i)) out.push(Array.isArray(fill) ? ([...fill] as T) : fill);
     else if (!(skip?.[used++] ?? false)) out.push(v[next++]!);
   }
   return out;

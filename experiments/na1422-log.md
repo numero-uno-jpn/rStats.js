@@ -355,3 +355,14 @@ na.exclude; glm(y ~ X) with a matrix X and na.action). Tests: test/naaction143re
    fuzzCoverage's pairs and triples (the whole suite failed test/fuzzCoverage and test/unknownOptions). Fixed by
    moving testNaFail, failBeforeFit and formulaColumns to src/models/naFail.ts (naAction.ts imports nothing again);
    the generated keys are as before.
+
+### Re-review of the fixes (2026-12-11)
+
+A second independent review of `git diff bc124678..e9c9bca1 -- src` (read-only agent, running code) found one
+regression: under nls's "exclude" with a weight 0, fix 1 made naAction.omitted the missing rows only, so nls's
+residuals and fitted (which leave out the rows of weight 0 as well) no longer had the length padWith expects, and
+naResid returned them unpadded (8 values for 10 input rows, no NaN). Fixed: nls keeps the rows of weight 0 that its
+outputs leave out under a symbol (ZERO_WEIGHT_ROWS, not a field), and padWith pads them with NaN too (as before the
+fix). D1447 records that R keeps those rows. Two lows left as they are: geeglm's NaN at the rows of weight 0 (D1448,
+older than 1.43.0), and failBeforeFit skipped for a formula the parser does not read (pspline(), ridge(); the check
+after the fit still applies).

@@ -48,6 +48,12 @@ describe("rows of weight 0 are not rows left out for a missing value (rq, nls, g
     const opts = { start: { a: 1, b: 1 }, weights: w };
     expect(nls("y ~ a + b * x", { x: xn, y }, { ...opts, naAction: "exclude" }).naAction).toEqual({ type: "exclude", omitted: [2], nInput: 10 });
     expect(nls("y ~ a + b * x", { x, y }, opts).naAction).toBeUndefined();
+    // the residuals leave out the row of weight 0 (R keeps it, D1447): naResid pads it with NaN too, one value per
+    // input row (the re-review of the 1.43.0 fixes); the other rows are R's
+    const ex = nls("y ~ a + b * x", { x: xn, y }, { ...opts, naAction: "exclude" });
+    close(naResid(ex, ex.residuals) as number[], [0.10667265106, -0.1597047677, NaN, 0.13167763796, NaN, 0.10495711123, -0.24935168593, -0.02176341549, -0.06400359107, 0.15151605778], 1e-6);
+    close(naResid(ex, ex.fitted) as number[], [1.893327349, 3.059704768, NaN, 4.968322362, NaN, 7.195042889, 8.149351686, 9.421763415, 10.164003591, 11.648483942], 1e-6);
+    expect(JSON.stringify(ex)).toBe(JSON.stringify({ ...ex }));
     close(Object.values(nls("y ~ a + b * x", { x, y }, { ...opts, naAction: "fail" }).coefficients), [0.7067686868, 1.05104607], 1e-6);
   });
   it("geeglm: only the row with a missing value is recorded; fail does not throw for a weight 0", () => {
