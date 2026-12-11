@@ -342,3 +342,7 @@ na.exclude; glm(y ~ X) with a matrix X and na.action). Tests: test/naaction143re
    na.fail errs "missing values in object", but na.omit and na.exclude err "non-conformable arrays" (with the
    warning "groups p q are empty"; a suspected bug of lda.matrix, not reported: for the user). rStats.js drops the
    rows (the values equal lda on the complete rows; R's complete-row coefficients up to the documented sign).
+6. testNaFail found the formula's columns by a regular expression on its text. Fixed: formulaColumns (naAction.ts)
+   parses the formula (bars allowed for y ~ g | b; Pair(a, b) read as cbind(a, b)) and takes the response's
+   variables and the right-hand side's (a call's arguments, `.` as dotColumns). No R probe (na.fail acts on the model
+   frame's variables, which are these).

@@ -74,6 +74,9 @@ Missing values: R's `na.action` on the fitting functions, and missing group labe
   `lda(x, grouping)` with `naAction` leaves out the rows with a missing value in `x` or in the grouping (`"fail"`
   throws); without it a missing value in `x` stays R's error. R's `lda(x, grouping, na.action = na.omit)` with a
   matrix errs ("non-conformable arrays").
+- `naAction: "fail"` of the tests' formula forms found the formula's columns by their names in its text: the columns
+  of `.` were missed and a column named as a function (`log` in `log(y) ~ g`) was checked. It now takes the variables
+  of the parsed formula (the response's, `Pair(a, b)`'s, the right-hand side's, `.`, the block of `y ~ g | b`).
 
 ### Changed results
 

@@ -6,6 +6,9 @@ import { nls } from "../src/models/nls.js";
 import { geeglm, geePredict } from "../src/models/gee.js";
 import { glm, glmPredict, glmResiduals } from "../src/models/glm.js";
 import { lda } from "../src/multivariate/lda.js";
+import { friedmanTest, kruskalTest } from "../src/htest/rankTests.js";
+import { tTest } from "../src/htest/tTest.js";
+import { wilcoxTest } from "../src/htest/wilcoxTest.js";
 import { naResid } from "../src/models/naAction.js";
 import { lm } from "../src/models/lm.js";
 import { lmCooksDistance, lmHatvalues, lmRstandard, lmRstudent } from "../src/models/lmInfluence.js";
@@ -138,7 +141,7 @@ describe("naAction on the matrix forms of lm, glm and lda (R's lm(y ~ X), glm(y 
     const Mn = M.map((r, i) => (i === 2 ? [NaN, r[1]!] : r));
     const g = x.map((_, i) => (i % 2 === 0 ? "p" : "q"));
     expect(() => lda(Mn, g, { naAction: "fail" })).toThrow("missing values in object");
-    expect(() => lda(M, g.map((v, i) => (i === 5 ? null : v)), { naAction: "fail" })).toThrow("missing values in object");
+    expect(() => lda(M, g.map((v, i) => (i === 5 ? null : v)) as unknown as string[], { naAction: "fail" })).toThrow("missing values in object");
     expect(() => lda(Mn, g)).toThrow("infinite, NA or NaN values in 'x'");
     const omit = lda(Mn, g, { naAction: "omit" });
     expect(omit.naAction).toEqual({ type: "omit", omitted: [2], nInput: 10 });
@@ -146,5 +149,26 @@ describe("naAction on the matrix forms of lm, glm and lda (R's lm(y ~ X), glm(y 
     expect(omit.scaling).toEqual(complete.scaling);
     close((omit.scaling.values.flat() as number[]).map((v) => -v), [2.253402561, -2.436194114], 1e-8); // the sign of a direction is a documented difference
     expect(lda(Mn, g, { naAction: "exclude" }).naAction?.type).toBe("exclude");
+  });
+});
+
+describe("the formula tests' fail: exactly the variables of the formula (parsed terms)", () => {
+  const yv = [3.1, 4.2, 5.9, 2.2, 6.1, 7.3, 4.4, 5.5];
+  const g = ["a", "b", "a", "b", "a", "b", "a", "b"];
+  it("`.` stands for the other columns: a missing value there fails", () => {
+    expect(() => wilcoxTest("y ~ .", { y: yv, g: g.map((v, i) => (i === 3 ? null : v)) }, { naAction: "fail" })).toThrow("missing values in object");
+    expect(() => wilcoxTest("y ~ .", { y: yv, g }, { naAction: "fail" })).not.toThrow();
+  });
+  it("a column named as a function, not used, does not fail; one of a call's arguments does", () => {
+    const log = yv.map((_, i) => (i === 0 ? NaN : 1));
+    expect(() => kruskalTest("log(y) ~ g", { y: yv, g, log }, { naAction: "fail" })).not.toThrow();
+    expect(() => kruskalTest("log(y) ~ g", { y: yv.map((v, i) => (i === 2 ? NaN : v)), g }, { naAction: "fail" })).toThrow("missing values in object");
+    expect(() => tTest("Pair(a, b) ~ 1", { a: yv, b: yv.map((v, i) => (i === 1 ? NaN : v + 1)) }, { naAction: "fail" })).toThrow("missing values in object");
+    expect(() => tTest("Pair(a, b) ~ 1", { a: yv, b: yv.map((v, i) => v + 1 + (i % 3) / 10), z: log }, { naAction: "fail" })).not.toThrow();
+  });
+  it("the group and the block of y ~ g | b", () => {
+    const d = { y: [1, 2, 3, 4, 5, 6.5], g: ["a", "b", "c", "a", "b", "c"], b: [1, 1, 1, 2, 2, 2], other: [NaN, 1, 1, 1, 1, 1] };
+    expect(() => friedmanTest("y ~ g | b", d, { naAction: "fail" })).not.toThrow();
+    expect(() => friedmanTest("y ~ g | b", { ...d, b: [1, 1, 1, 2, NaN, 2] }, { naAction: "fail" })).toThrow("missing values in object");
   });
 });
