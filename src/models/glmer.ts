@@ -416,13 +416,13 @@ function metricFactor(m: readonly (readonly number[])[], phi: number): Float64Ar
  * @category Mixed models
  */
 export function glmer(formula: string, data: DataFrame, options?: GlmerOptions): GlmerResult {
+  checkLmerOptions("glmer", options, GLMER_UNSUPPORTED);
   checkOptions(options, GLMER_KEYS, "glmer"); // generated: option-keys.mjs
   checkOptions(nestedOptions(options, "start"), GLMER_START_KEYS, "glmer", "start"); // generated: option-keys.mjs
   return withNaAction(glmerFit(formula, data, withoutNaAction(options)), options, data, "glmer");
 }
 
 function glmerFit(formula: string, data: DataFrame, options?: GlmerOptions): GlmerResult {
-  checkLmerOptions("glmer", options, GLMER_UNSUPPORTED);
   return reported("glmer", fitGlmer(formula, data, options ?? {}));
 }
 

@@ -600,6 +600,7 @@ function termsVariables(parsed: ParsedFormula, columns: readonly string[]): stri
  * @category Mixed models
  */
 export function lmerPredict(fit: LmerResult, options?: LmerPredictOptions): MixedPrediction {
+  checkLmerOptions("lmerPredict", options, PREDICT_UNSUPPORTED);
   checkOptions(options, LMER_PREDICT_KEYS, "lmerPredict"); // generated: option-keys.mjs
   const out = lmerPredictRows(fit, options);
   return (options as { newdata?: unknown } | undefined)?.newdata === undefined ? padOut(fit, out) : out;
@@ -607,7 +608,6 @@ export function lmerPredict(fit: LmerResult, options?: LmerPredictOptions): Mixe
 
 /** lmerPredict without the padding of naAction "exclude" (one value per row used), for the internal callers */
 export function lmerPredictRows(fit: LmerResult, options?: LmerPredictOptions): MixedPrediction {
-  checkLmerOptions("lmerPredict", options, PREDICT_UNSUPPORTED);
   const internals = lmerInternals(fit);
   const s = internals.structure;
   const structureOptions: PredictionModel["structureOptions"] = {};
@@ -664,6 +664,7 @@ export function lmerPredictRows(fit: LmerResult, options?: LmerPredictOptions): 
  * @category Mixed models
  */
 export function glmerPredict(fit: GlmerResult, options?: GlmerPredictOptions): MixedPrediction {
+  checkLmerOptions("glmerPredict", options, PREDICT_UNSUPPORTED);
   checkOptions(options, GLMER_PREDICT_KEYS, "glmerPredict"); // generated: option-keys.mjs
   const out = glmerPredictRows(fit, options);
   return (options as { newdata?: unknown } | undefined)?.newdata === undefined ? padOut(fit, out) : out;
@@ -671,7 +672,6 @@ export function glmerPredict(fit: GlmerResult, options?: GlmerPredictOptions): M
 
 /** glmerPredict without the padding of naAction "exclude" (one value per row used), for the internal callers */
 export function glmerPredictRows(fit: GlmerResult, options?: GlmerPredictOptions): MixedPrediction {
-  checkLmerOptions("glmerPredict", options, PREDICT_UNSUPPORTED);
   const internals = glmerInternals(fit);
   const s = internals.structure;
   const structureOptions: PredictionModel["structureOptions"] = {};

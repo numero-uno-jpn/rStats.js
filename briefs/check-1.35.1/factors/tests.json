@@ -508,6 +508,11 @@
       "groups": [],
       "factors": {}
     },
+    "naResid": {
+      "axes": ["na","ties","constant","single","smallN","largeN","scaleHuge","scaleTiny","pow2","offset","outlier"],
+      "groups": [],
+      "factors": {}
+    },
     "lmRstandard": {
       "axes": ["na","ties","constant","single","smallN","largeN","scaleHuge","scaleTiny","pow2","offset","outlier"],
       "groups": [],
