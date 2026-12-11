@@ -1966,8 +1966,8 @@
       },
       "version": "1.42.0",
       "text": {
-        "en": "- **glm's halving can report convergence short of the minimum** (`glm`, `negativeBinomial`, 1.42.0): on an\n  ill-conditioned fit (5 rows of a constant response, a weight of 1e8, x near 1e-300, an offset) a step that increases\n  the deviance is halved (glm2's rule, D0087), the change after it falls below glm's relative criterion, and rStats.js\n  reports convergence at a deviance 3e-4 (relative) above R's unconverged one (fuzz1351-regression-glmnb case 545; the\n  coefficients within 2e-4). A candidate for a later version.",
-        "ja": "- **収束の手前で収束と報告しうる glm の半減** (`glm`・`negativeBinomial`、1.42.0): 悪条件の当てはめ (定数の応答 5 行、重み 1e8、\n  1e-300 付近の x、offset) で、逸脱度を増やす一歩を半分にすると (glm2 の規則、D0087)、その後の変化が glm の相対の基準を下回り、\n  rStats.js は R の収束していない逸脱度より相対 3e-4 高い所で収束と報告します (fuzz1351-regression-glmnb の case 545。係数は 2e-4 以内)。\n  後の版の候補です。"
+        "en": "- **R's deviance of a row of weight 1e8 fitted to within 1e-8** (`glm`, `negativeBinomial`, 1.42.0, rewritten in\n  1.42.1): on an ill-conditioned fit (5 rows of a constant response, a weight of 1e8, x near 1e-300, an offset;\n  fuzz1351-regression-glmnb case 545) R reports a deviance of 8.4667e-5, 3e-4 (relative) below rStats.js's 8.46954e-5.\n  The difference is R's rounding, not a better fit: the row of weight 1e8 has a mean within 1e-8 of its response, and\n  the textbook formula 2 w (y log(y/mu) - (y + theta) log((y + theta)/(mu + theta))) in doubles gives it -2.8e-8 (below\n  0) and R's deviance to the last digit; at R's own fitted values rStats.js's contributions give 8.46955e-5, above\n  rStats.js's fit (experiments/glm1421-log.md). Found as \"glm's halving reports convergence short of the minimum\" in\n  1.42.0; the coefficients agree within 2e-4.",
+        "ja": "- **応答から 1e-8 以内に当てはまった重み 1e8 の行の R の逸脱度** (`glm`・`negativeBinomial`、1.42.0、1.42.1 で書き直し): 悪条件の当てはめ\n  (定数の応答 5 行、重み 1e8、1e-300 付近の x、offset。fuzz1351-regression-glmnb の case 545) で、R の逸脱度は 8.4667e-5 で、\n  rStats.js の 8.46954e-5 より相対 3e-4 低くなります。これは R の丸めで、よりよい当てはめではありません。重み 1e8 の行は平均が応答から\n  1e-8 以内にあり、教科書の式 2 w (y log(y/mu) - (y + theta) log((y + theta)/(mu + theta))) を倍精度で計算すると、その行は\n  -2.8e-8 (0 未満) になり、R の逸脱度が最後の桁まで再現されます。R 自身の当てはめ値で rStats.js の寄与を足すと 8.46955e-5 で、\n  rStats.js の当てはめより上です (experiments/glm1421-log.md)。1.42.0 では「glm の半減が最小の手前で収束と報告する」として\n  記録しました。係数は 2e-4 以内で一致します。"
       },
       "functions": [
         "glm",
@@ -1978,7 +1978,7 @@
         "paths": [],
         "urls": []
       },
-      "classification": "note",
+      "classification": "r-inaccurate",
       "classSource": "manual",
       "bug": {
         "verdict": "n/a",
@@ -1987,7 +1987,8 @@
       "reports": [],
       "evidence": [
         "experiments/glmnb142-log.md",
-        "experiments/fuzz1351-regression-glmnb.json"
+        "experiments/fuzz1351-regression-glmnb.json",
+        "experiments/glm1421-log.md"
       ],
       "followUp": [],
       "review": {
@@ -1999,8 +2000,68 @@
       "tags": [
         "area:generalized-linear-models",
         "pkg:base-r",
-        "topic:convergence",
+        "topic:cancellation",
         "topic:degenerate",
+        "topic:overflow",
+        "topic:weights"
+      ],
+      "tagEdits": {
+        "add": [
+          "topic:cancellation"
+        ],
+        "remove": [
+          "topic:convergence"
+        ]
+      }
+    },
+    {
+      "id": "D1420",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Tobit, beta regression and log-linear models (1.17.0)",
+          "`loglin`, `loglm`, `loglmResiduals`, `loglmAnova`"
+        ],
+        "ja": [
+          "Tobit 回帰・ベータ回帰・対数線形モデル (1.17.0)",
+          "`loglin`・`loglm`・`loglmResiduals`・`loglmAnova`"
+        ]
+      },
+      "version": "1.42.1",
+      "text": {
+        "en": "- **The two exits of glm's halving** (`glm`, 1.42.1; D0087's rule): where 25 halvings cannot bring a step's deviance\n  below the previous iterate's (\"inner loop 3; cannot correct step size\": a fit at the noise floor of an\n  ill-conditioned deviance), rStats.js returns the previous iterate, the best of its path (it returned the last halved\n  coefficients, whose deviance was above both that iterate and R's fit: fuzz135-models #1291 quasi, #1619\n  quasibinomial); and it does not halve a step in an iteration whose least-squares rank fell below the previous one\n  (working weights underflowing on separated data alias a column, the step moves to another parametrisation): there it\n  accepts the step as R does (rStats.js stopped, \"converged\", at deviance 0.0056 where R's fit reaches 5.3e-10; #1693).\n  R's glm.fit has neither rule (it accepts every step). experiments/glm1421-log.md; Choice 1 of\n  oracle/glm1421-behaviour.md.",
+        "ja": "- **glm の半減の二つの出口** (`glm`、1.42.1。D0087 の規則): 25 回半分にしても一歩の逸脱度が前の反復の値を下回らないとき\n  (\"inner loop 3; cannot correct step size\"。悪条件の逸脱度の丸めの底にある当てはめ)、rStats.js は前の反復、つまり経路で最もよい点を\n  返します (以前は最後に半分にした係数を返し、その逸脱度は前の反復より、また R の当てはめより高くなっていました。fuzz135-models の\n  #1291 quasi、#1619 quasibinomial)。また、最小二乗の階数が前の反復より下がった反復では一歩を半分にしません (分離したデータで作業重みが\n  アンダーフローして列が別名になり、一歩が別のパラメータ化へ移る)。そこでは R と同じく一歩を受け入れます (rStats.js は逸脱度 0.0056 で\n  「収束」と止まり、R の当てはめは 5.3e-10 に届いていました。#1693)。R の glm.fit にはどちらの規則もありません (すべての一歩を受け入れる)。\n  experiments/glm1421-log.md、oracle/glm1421-behaviour.md の Choice 1。"
+      },
+      "functions": [
+        "glm"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/glm1421-log.md",
+        "experiments/glm1421-probe2.txt"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-11"
+      },
+      "notes": "",
+      "tags": [
+        "area:generalized-linear-models",
+        "pkg:base-r",
+        "topic:convergence",
         "topic:overflow",
         "topic:weights"
       ]

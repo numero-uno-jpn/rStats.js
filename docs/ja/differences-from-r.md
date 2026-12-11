@@ -22,11 +22,11 @@ R の誤りかどうかの判定・R やパッケージの作者への報告・�
 
 - [R の誤り](#r-bug) (111)
 - [R が失敗し、rStats.js は値を返す場合](#r-fails) (377)
-- [R が不正確で、rStats.js のほうが真値に近い場合](#r-inaccurate) (221)
-- [意図的な違い](#design-choice) (595)
+- [R が不正確で、rStats.js のほうが真値に近い場合](#r-inaccurate) (222)
+- [意図的な違い](#design-choice) (596)
 - [R に合わせた挙動](#matched) (48)
 - [対応していないもの](#unsupported) (34)
-- [補足](#note) (33)
+- [補足](#note) (32)
 - [付録 A: 補足と参照](#appendix-a)
 - [付録 B: 例](#appendix-b)
 
@@ -1068,6 +1068,7 @@ R (またはパッケージ) の結果や式が誤っている。rStats.js は�
 | D0104 |  | 分離したデータの `glm` (x = 1..6 で y = 0, 0, 0, 1, 1, 1 の binomial、度数 0 を含む飽和 Poisson) | **R:** 収束と報告し、係数 (−165, 47) は反復が止まった位置にすぎない。警告はせいぜい "fitted probabilities numerically 0 or 1 occurred"<br>**rStats.js:** `converged` は同じ。警告 "the linear predictor was still changing at convergence: the data may be separated (no finite maximum likelihood estimates)" を付ける (最後のステップで eta が 0.1 より大きく動いた)。厳密な logit リンクでは係数はさらに先まで進む |  |
 | D1012 | 1.34.1 | 逸脱度の単位が非常に小さい `glm` (gaussian・quasi・poisson で応答が 1e-8 付近、inverse.gaussian で 1e8 以上。log リンクの `y ~ g` で y が約 5e-8) | **R:** 規則 \|dev − dev_old\| / (\|dev\| + 0.1) < epsilon が、逸脱度が約 1e-15 のため 1 回目の反復の後で成り立つ。iter 1 で `converged`、傾き 0.435 (最尤は 0.281。応答を 2^27 倍した R 自身の当てはめがそれを与える)<br>**rStats.js:** 最尤の当てはめ (1.34.1)。規則の 0.1 を、逸脱度の単位 (分散 mu^p の応答の 2 − p 乗と事前の重み) が 2^-20 未満のときはその単位で取る (応答と重みを 2 のべきで割った当てはめと同じ規則)。反復は増える (`maxit = 3` では R が 1 回で止まる所で収束しないまま終わることがある)。2^-100 (poisson で応答が約 1e-30) では、初期値 y + 0.1 からの反復は log リンクを 1 歩に約 1 しか動かさないため `maxit` 25 で終わる。rStats.js は切片 -27.30 で "glm.fit: algorithm did not converge" と警告し、R は 22 回目で `converged` を返す (-24.30。最尤は約 -68.8。experiments/scalesilent-probe4-alias-glm) | R: R 本体 |
 | D1411 | 1.42.0 | 遠くの theta と、大きな theta での R の桁 | (`glmNb`・`glmNbAnova`・`negativeBinomial`、1.42.0): 尤度が Poisson 極限へ増えるとき、R の glm.nb は theta 1e7〜1e17 で止まり ("NaNs produced")、そこでは逸脱度と twologlik が桁を失います (theta 1e12 でのlgamma(theta + y) − lgamma(theta) と log((y + theta)/(mu + theta)): 2 × 対数尤度で 0.3。1e15〜1e17 では −512・0・24・3648)。theta = 1e100 の family の aic は 2 × 階数 (対数尤度 0)、theta = 1e-12 では逸脱度が 1e-4 ずれ、計数 1e7 付近で twologlik が 1.6e-6ずれます。既定の eps (更新幅 1.2e-4 未満) では theta は根から約 1e-7 離れ、SE.theta は一歩前の値です (2e-5)。rStats.js は密度と逸脱度を桁を保つ形で計算し、theta を根まで求めます。 | R: MASS |
+| D1419 | 1.42.0 | 応答から 1e-8 以内に当てはまった重み 1e8 の行の R の逸脱度 | (`glm`・`negativeBinomial`、1.42.0、1.42.1 で書き直し): 悪条件の当てはめ(定数の応答 5 行、重み 1e8、1e-300 付近の x、offset。fuzz1351-regression-glmnb の case 545) で、R の逸脱度は 8.4667e-5 で、rStats.js の 8.46954e-5 より相対 3e-4 低くなります。これは R の丸めで、よりよい当てはめではありません。重み 1e8 の行は平均が応答から1e-8 以内にあり、教科書の式 2 w (y log(y/mu) - (y + theta) log((y + theta)/(mu + theta))) を倍精度で計算すると、その行は-2.8e-8 (0 未満) になり、R の逸脱度が最後の桁まで再現されます。R 自身の当てはめ値で rStats.js の寄与を足すと 8.46955e-5 で、rStats.js の当てはめより上です (experiments/glm1421-log.md)。1.42.0 では「glm の半減が最小の手前で収束と報告する」として記録しました。係数は 2e-4 以内で一致します。 | R: R 本体 |
 
 <a id="r-inaccurate-regression"></a>
 
@@ -1504,6 +1505,7 @@ rStats.js が意図して R と違う: 入出力、既定値、より厳しい�
 | D1415 | 1.42.0 | thetaMl・thetaMd・thetaMm の引数 | (`thetaMl`・`thetaMd`・`thetaMm`・`glmNb`、1.42.0): 欠損値、負の重み、長さの違う y と mu、dfr <= 0 はエラーです (R はそれぞれエラー、黙って使う、値を返す、Newton 法の道筋の値: dfr 0 で 0・92.3・1.4e114)。残差の自由度が0 の fit にはモーメント推定がありません。1e-300 未満の推定値は R の警告 "estimate truncated at zero" とともに 0 (glmNb はエラー)、1e153 を超える計数はエラーで、theta.ml の `limit` と `eps` は選択肢にありません (根を最後の桁まで求めます)。 | R: MASS |
 | D1416 | 1.42.0 | 行の違う negbin の anova | (`glmNbAnova`、1.42.0): R は 40 行と 39 行の glm.nb の fit の anova でも警告なしに表を返します。glmNbAnova はエラーで止まります (尤度比検定には同じデータが要ります)。fit が 1 つなら、R と同じく警告 "tests made without re-estimating 'theta'" つきの glm の逐次の表です。 | R: MASS, R 本体 |
 | D1417 | 1.42.0 | theta = Inf の family | (`negativeBinomial`、1.42.0): R の `negative.binomial(Inf)` は glm で有効な最初の一歩を持ちません("no valid set of coefficients has been found")。rStats.js の theta = Infinity の family は Poisson の family です (分散 mu。逸脱度と作業重みも Poisson の形なので、1e200 付近の計数も poisson と同じく当てはまります)。theta <= 0 はどちらもエラーです。 | R: MASS |
+| D1420 | 1.42.1 | glm の半減の二つの出口 | (`glm`、1.42.1。D0087 の規則): 25 回半分にしても一歩の逸脱度が前の反復の値を下回らないとき("inner loop 3; cannot correct step size"。悪条件の逸脱度の丸めの底にある当てはめ)、rStats.js は前の反復、つまり経路で最もよい点を返します (以前は最後に半分にした係数を返し、その逸脱度は前の反復より、また R の当てはめより高くなっていました。fuzz135-models の#1291 quasi、#1619 quasibinomial)。また、最小二乗の階数が前の反復より下がった反復では一歩を半分にしません (分離したデータで作業重みがアンダーフローして列が別名になり、一歩が別のパラメータ化へ移る)。そこでは R と同じく一歩を受け入れます (rStats.js は逸脱度 0.0056 で「収束」と止まり、R の当てはめは 5.3e-10 に届いていました。#1693)。R の glm.fit にはどちらの規則もありません (すべての一歩を受け入れる)。experiments/glm1421-log.md、oracle/glm1421-behaviour.md の Choice 1。 | R: R 本体 |
 
 <a id="design-choice-model-selection"></a>
 
@@ -2370,7 +2372,6 @@ rStats.js にない R の機能。
 |---|---|---|---|---|
 | D0517 |  | テストでの R との比較 | よく当てはまるモデルの残差は y − mu で桁落ちするので、max(\|y\|, \|mu\|) (残差の種類ごとに同じ倍率をかけたもの) に対する相対誤差で比べます。逸脱度残差と逸脱度は y/mu の対数の丸めに対して、0 に近い線形予測子は \|x_j b_j\| の和に対して比べます。これを超えて R と 1e-12 より大きく違うのは 3 種類です。完全分離と準完全分離では推定値が無限遠にあり、係数は反復が止まった位置の値です (4e-11 まで一致し、重み exp(−\|eta\|) とそれに依存する量、たとえば hat 値は 1.5e-9 まで)。境界で止まり、平均が値域の端から 1e-8 以内にある当てはめ (mu が 1 に近い log リンクの二項分布、mu が0 に近い identity リンクの Poisson) では、その平均は桁落ちの結果で、eps とその条件数の積までしか決まりません (3.9e-14 の平均に依存する標準誤差で最大 7.3e-4)。gaussian の完全な当てはめの AIC は、丸め誤差だけの逸脱度の n log です。 |  |
 | D0894 | 1.29.0 | glm の影響診断は R 4.6 の定義 | 作業残差と重み (`weighted.residuals`) による lm の式、rstudent はピアソン残差から、二項とポアソンでは dfbetas・dffits・rstudent で sigma(i) = 1、covratio の t は重み付き作業残差から。R の以前の版は Williams の尤度残差を使っていました。 |  |
-| D1419 | 1.42.0 | 収束の手前で収束と報告しうる glm の半減 | (`glm`・`negativeBinomial`、1.42.0): 悪条件の当てはめ (定数の応答 5 行、重み 1e8、1e-300 付近の x、offset) で、逸脱度を増やす一歩を半分にすると (glm2 の規則、D0087)、その後の変化が glm の相対の基準を下回り、rStats.js は R の収束していない逸脱度より相対 3e-4 高い所で収束と報告します (fuzz1351-regression-glmnb の case 545。係数は 2e-4 以内)。後の版の候補です。 | R: R 本体 |
 
 <a id="note-regression"></a>
 

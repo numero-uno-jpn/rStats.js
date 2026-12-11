@@ -164,10 +164,10 @@ M シリーズの Mac で 5〜10 群なら比較 1 つに約 1 秒、30 群 (自
 | `tTest` | 94.9 KB | 39.7 KB |
 | `qbeta` | 98.4 KB | 43.8 KB |
 | `pt`、`qt` | 89.6 KB | 40.3 KB |
-| `glm`、`glmSummary` / `glm` とすべてのメソッド | 126.6 / 167.5 KB | 49.7 / 67.4 KB |
-| メインの入口のすべて | 1373.1 KB | 508.8 KB |
+| `glm`、`glmSummary` / `glm` とすべてのメソッド | 126.8 / 167.7 KB | 49.8 / 67.4 KB |
+| メインの入口のすべて | 1373.2 KB | 508.9 KB |
 | `@numero-uno-jpn/rstats/distributions` (全体) | 261.1 KB | 103.0 KB |
-| `@numero-uno-jpn/rstats/tests` (全体) | 1150.3 KB | 430.8 KB |
+| `@numero-uno-jpn/rstats/tests` (全体) | 1150.4 KB | 430.8 KB |
 | `@numero-uno-jpn/rstats/linalg` (全体) | 69.8 KB | 25.3 KB |
 | `@numero-uno-jpn/rstats/descriptive` (全体) | 233.6 KB | 94.6 KB |
 | `@numero-uno-jpn/rstats/numerics` (全体) | 95.2 KB | 38.1 KB |
@@ -175,14 +175,14 @@ M シリーズの Mac で 5〜10 群なら比較 1 つに約 1 秒、30 群 (自
 | `@numero-uno-jpn/rstats/mixed`: `lmer` だけ / lmerTest の検定も | 74.0 / 188.6 KB | 27.8 / 78.3 KB |
 | `@numero-uno-jpn/rstats/mixed`: `glmer` だけ / `glmerSummary`・`glmerAnova`・`glmerPredict` も | 143.2 / 189.3 KB | 56.5 / 76.1 KB |
 | `@numero-uno-jpn/rstats/mixed` (全体) | 393.1 KB | 154.5 KB |
-| `@numero-uno-jpn/rstats/regression`: `polr` だけ / その関数をすべて | 145.9 / 185.1 KB | 57.8 / 75.0 KB |
+| `@numero-uno-jpn/rstats/regression`: `polr` だけ / その関数をすべて | 146.1 / 185.3 KB | 57.9 / 75.1 KB |
 | `@numero-uno-jpn/rstats/regression`: `rlm` だけ / その関数をすべて | 60.7 / 61.2 KB | 22.7 / 22.8 KB |
 | `@numero-uno-jpn/rstats/regression`: `nls` だけ / その関数をすべて | 22.8 / 108.8 KB | 8.4 / 46.1 KB |
-| `@numero-uno-jpn/rstats/regression` (全体) | 554.5 KB | 210.4 KB |
+| `@numero-uno-jpn/rstats/regression` (全体) | 554.7 KB | 210.5 KB |
 | `@numero-uno-jpn/rstats/multivariate` (全体) | 234.8 KB | 91.9 KB |
 | `@numero-uno-jpn/rstats/timeseries` (全体) | 375.4 KB | 150.6 KB |
 | `@numero-uno-jpn/rstats/smoothing` (全体) | 169.2 KB | 71.6 KB |
-| `@numero-uno-jpn/rstats/causal` (全体) | 249.6 KB | 99.9 KB |
+| `@numero-uno-jpn/rstats/causal` (全体) | 249.7 KB | 100.0 KB |
 | `@numero-uno-jpn/rstats/plot` (全体) | 450.3 KB | 174.8 KB |
 | `@numero-uno-jpn/rstats/emmeans` (全体) | 309.2 KB | 121.8 KB |
 | `@numero-uno-jpn/rstats/io` (全体) | 176.1 KB | 53.8 KB |

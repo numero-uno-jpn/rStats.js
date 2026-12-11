@@ -447,6 +447,7 @@ export function irls(inp: IrlsInput, warnings: Warnings): IrlsFit {
     const recent: number[][] = [];
     const tol = inp.qrTol ?? Math.min(1e-7, epsilon / 1000);
     const guard = deviationGuard(fam, y, w);
+    let rankPrevious: number | undefined;
 
     for (iter = 1; iter <= maxit; iter++) {
       const me = eta.map((e) => fam.muEta(e));
@@ -522,7 +523,13 @@ export function irls(inp: IrlsInput, warnings: Warnings): IrlsFit {
       // (an increase of 1e-10 at least: with a tiny epsilon, as the profiles of glmConfint iterate, rounding of the
       // deviance near the maximum is no increase to correct)
       const rise = Math.max(epsilon, 1e-10);
-      if (previous !== undefined && iter > 1 && (dev - devPrevious) / (guard + Math.abs(dev)) >= rise) {
+      // (not where the rank of the least-squares step fell below the previous iteration's: working weights underflowing on
+      // separated data alias a column, whose coefficient goes to 0, so the step moves to another parametrisation whose
+      // deviance may be higher at first and then falls; halved steps between the two parametrisations made no progress
+      // and stopped short of R's fit, "converged" at deviance 0.0056 where R's path goes on to 5e-10: 1.42.1,
+      // experiments/glm1421-log.md, fuzz135-models #1693)
+      const rankDrop = rankPrevious !== undefined && q.rank < rankPrevious;
+      if (previous !== undefined && iter > 1 && !rankDrop && (dev - devPrevious) / (guard + Math.abs(dev)) >= rise) {
         warnings.add("step size truncated due to increasing deviance");
         let halvings = 0;
         while ((dev - devPrevious) / (guard + Math.abs(dev)) >= rise && halvings < maxit) {
@@ -534,6 +541,13 @@ export function irls(inp: IrlsInput, warnings: Warnings): IrlsFit {
         }
         if ((dev - devPrevious) / (guard + Math.abs(dev)) >= rise) {
           warnings.add("inner loop 3; cannot correct step size");
+          // back to the previous iterate, the best one (the halved step's deviance is still above it: rounding of an
+          // ill-conditioned fit's deviance, 2e-6 relative, larger than the rise; 1.42.1, fuzz135-models #1291, #1619);
+          // the least-squares step of this iteration was taken at its weights
+          coef = previous.slice();
+          eta = linearPredictor(x, coef, offset);
+          mu = eta.map((e) => fam.linkinv(e));
+          dev = totalDeviance(fam, y, mu, w);
           converged = false;
           break;
         }
@@ -569,6 +583,7 @@ export function irls(inp: IrlsInput, warnings: Warnings): IrlsFit {
         break;
       }
       devPrevious = dev;
+      rankPrevious = q.rank;
       previous = coef.slice();
     }
     if (iter > maxit) iter = maxit;
@@ -760,8 +775,9 @@ function glmMatrix(x: MatrixInput | Sample, y: Sample | MatrixInput, options: Gl
     intercept,
     familySpec,
     epsilon: options.epsilon ?? 1e-8,
-    // R loops over 1:maxit, so a fractional maxit runs (and reports) its integer part
-    maxit: Math.floor(options.maxit ?? 25),
+    // R loops over 1:maxit, so a fractional maxit runs (and reports) its integer part, and one between 0 and 1 (which
+    // glm.control accepts, > 0) one iteration: 1:0.5 is 1 (1.42.1, fuzz1351-regression-glmfam; it threw before)
+    maxit: (options.maxit ?? 25) > 0 ? Math.max(1, Math.floor(options.maxit ?? 25)) : Math.floor(options.maxit ?? 25),
     start: options.start === undefined ? undefined : Array.from(options.start),
     rows: part?.rows ?? keep.flatMap((k, i) => (k ? [i] : [])),
   };

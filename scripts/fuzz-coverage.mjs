@@ -452,7 +452,12 @@ export function coverage(options = {}) {
         const spec = t.options[rKey];
         const p = place(rKey, spec);
         if (p === null) continue;
-        const [exp, key, valueMap] = p;
+        const [exp, mappedKey, valueMap] = p;
+        // a named list given for an option the map sends to one of its own nested keys (glm's family, a name mapped to
+        // family.family, given as list(family, theta, link) by fuzz1351-regression-glmfam, 1.42.1): the list of the
+        // option's own key, its elements that key's nested keys
+        const own = camel(rKey);
+        const key = isPlainObject(value) && mappedKey.startsWith(`${own}.`) && fns.get(exp)?.keys.some((k) => k.startsWith(`${own}.`)) ? own : mappedKey;
         if (key === "*") {
           // a named list whose elements are keys of the export
           if (isPlainObject(value)) for (const [k, v] of Object.entries(value)) hit(exp, camel(k), v);

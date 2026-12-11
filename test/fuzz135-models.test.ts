@@ -223,7 +223,7 @@ const rError = (re: RegExp) => (c: FuzzCase): boolean => re.test(c.r.error ?? ""
 const rWarns = (re: RegExp) => (c: FuzzCase): boolean => c.r.warnings.some((w) => re.test(w));
 const rValue = (c: FuzzCase): Record<string, unknown> => (c.r.value ?? {}) as Record<string, unknown>;
 const rNums = (c: FuzzCase, field: string): number[] => nums(rValue(c)[field]);
-interface GlmInfo { sep: boolean; trunc: boolean; converged: boolean; df: number; maxEta: number; hat1: boolean; zeroWeight: boolean; tinyUnits: boolean }
+interface GlmInfo { sep: boolean; trunc: boolean; converged: boolean; dev: number; df: number; maxEta: number; hat1: boolean; zeroWeight: boolean; tinyUnits: boolean }
 /** The power of the response in the units of a family's deviance (2 - the power of its variance; binomial 0) */
 const DEVIANCE_POWER: Record<string, number> = { gaussian: 2, poisson: 1, quasipoisson: 1, Gamma: 0, "inverse.gaussian": -1 };
 const QUASI_POWER: Record<string, number> = { constant: 2, mu: 1, "mu^2": 0, "mu^3": -1 };
@@ -247,6 +247,7 @@ function glmInfo(c: FuzzCase): GlmInfo | undefined {
         sep: f.warnings.includes(SEPARATION),
         trunc: f.warnings.some((w) => w.startsWith("step size truncated")),
         converged: f.converged,
+        dev: f.deviance,
         df: f.dfResidual,
         maxEta: Math.max(...f.linearPredictors.map(Math.abs)),
         hat1: glmHatvalues(f).some((h) => h > 1 - 1e-8),
@@ -261,6 +262,36 @@ function glmInfo(c: FuzzCase): GlmInfo | undefined {
   return glmInfos.get(c);
 }
 const glmIs = (p: (g: GlmInfo) => boolean) => (c: FuzzCase): boolean => { const g = glmInfo(c); return g !== undefined && p(g); };
+/**
+ * R's deviance of the follow-up functions' cases accepted under D0087, whose values do not record it: R's glm refitted
+ * as experiments/fuzz135-models.R fits it (experiments/glm1421-probe1.R and .txt), by the case's function, formula and
+ * options
+ */
+const R_DEVIANCE: Record<string, number> = {
+  'residuals.glm y ~ poly(x1, 2) + x2 {"family":"binomial","link":"cloglog","maxit":25,"type":"response"}': 1.4582809146031674e-8,
+  'residuals.glm y ~ x1 + x2 {"family":"binomial","link":"cauchit","epsilon":1e-8,"maxit":3,"type":"pearson"}': 4.4296645934798944,
+  'influence.glm y ~ x1 + x2 {"family":"binomial","link":"cauchit","maxit":25}': 1.2852526746983693e-7,
+  'influence.glm y ~ x1 + x3 {"family":"quasibinomial","link":"cloglog","epsilon":1e-10,"type":"deviance"}': 46.719637082999348,
+  'predict.glm y ~ x1 + x3 {"family":"inverse.gaussian","link":"log","epsilon":0.000001,"maxit":50,"type":"response"}': 5.8508666983653962e32,
+  'predict.glm y ~ x1 + offset(o) {"family":"Gamma","link":"log","epsilon":1e-8,"maxit":50,"type":"link"}': 30.235454723385324,
+  'predict.glm cbind(s, f) ~ x2 + g:x1 {"family":"binomial","type":"response"}': 5.2572590718309782e-10,
+  'predict.glm y ~ x1 {"family":"binomial","link":"cloglog","type":"link"}': 6.2340888001814038e-10,
+};
+/** R's deviance of a glm case: recorded by glm and anova.glm (the last residual deviance), else from R_DEVIANCE */
+function rDeviance(c: FuzzCase): number {
+  if (c.fn === "glm") return rNums(c, "deviance")[0] ?? NaN;
+  if (c.fn === "anova.glm") return rNums(c, "Resid. Dev").at(-1) ?? NaN;
+  return R_DEVIANCE[`${c.fn} ${c.input.formula} ${JSON.stringify(c.opts)}`] ?? NaN;
+}
+/**
+ * Whether rStats.js's fit is at least as good as R's: its deviance not above R's (relative 1e-9), so that a difference of
+ * the iterations (D0087's halving) is accepted only where rStats.js does not stop short of R (D1419)
+ */
+const fitNotWorse = (c: FuzzCase): boolean => {
+  const g = glmInfo(c), r = rDeviance(c);
+  return g !== undefined && g.dev <= r + 1e-9 * Math.abs(r);
+};
+const truncNotWorse = (c: FuzzCase): boolean => glmIs((g) => g.trunc)(c) && fitNotWorse(c);
 const lmDf = (c: FuzzCase): number => { try { return fitLm(c.input, c.opts).dfResidual; } catch { return NaN; } };
 
 /** x1 near 1e8 (1e8 + noise) */
@@ -293,7 +324,7 @@ const KNOWN: KnownFuzz[] = [
   // glm
   { fn: "glm", when: glmIs((g) => g.sep), reason: SEP_REASON },
   { fn: "glm", when: rError(/NA\/NaN\/Inf in 'x'/), reason: "D0471: the inverse Gaussian family with a step to a negative mean: halved in rStats.js, R goes on to NaN working weights and fails" },
-  { fn: "glm", when: glmIs((g) => g.trunc), reason: STEP_REASON },
+  { fn: "glm", when: truncNotWorse, reason: STEP_REASON },
   { fn: "glm", when: glmIs((g) => !g.converged && g.maxEta > 30), reason: CLAMP_REASON },
   { fn: "glm", when: glmIs((g) => g.tinyUnits), reason: TINY_UNITS },
   { fn: "residuals.glm", when: glmIs((g) => g.tinyUnits), reason: TINY_UNITS },
@@ -308,7 +339,7 @@ const KNOWN: KnownFuzz[] = [
   { fn: "glm", when: glmIs((g) => g.zeroWeight), reason: "D0090: a working weight below the range of the doubles is 0 in rStats.js (\"observations with zero weight not used for calculating dispersion\"); R clamps mu.eta at eps" },
   { fn: "residuals.glm", when: glmIs((g) => g.sep), reason: SEP_REASON },
   { fn: "residuals.glm", when: rError(/inner loop 1/), reason: "D0471: the inverse Gaussian family with a step to an invalid mean: halved in rStats.js; R cannot correct the step" },
-  { fn: "residuals.glm", when: glmIs((g) => g.trunc), reason: STEP_REASON },
+  { fn: "residuals.glm", when: truncNotWorse, reason: STEP_REASON },
   { fn: "residuals.glm", when: glmIs((g) => !g.converged && g.maxEta > 30), reason: CLAMP_REASON },
   { fn: "residuals.glm", when: (c) => c.opts.link === "cauchit" && glmIs((g) => g.maxEta < 30 && g.converged)(c), reason: "D0104, D0090: a cauchit fit of nearly separated data (probe 2, case 1458: the maximum likelihood fit has deviance 1e-7, R and rStats.js stop at 8.28 after 14 and 12 iterations; R clamps the cauchit mean at eps): both coefficients are where the iterations stopped" },
   { fn: "influence.glm", when: glmIs((g) => g.sep), reason: SEP_REASON },
@@ -316,20 +347,22 @@ const KNOWN: KnownFuzz[] = [
   { fn: "influence.glm", when: glmIs((g) => g.hat1), reason: "D0893: a row with leverage 1: rstudent NaN in rStats.js, R ±Inf from a residual of rounding residue" },
   { fn: "influence.glm", when: rWarns(/observations with zero weight/), reason: "D0515: the influence measures return no warnings (R's of the dispersion with rows of weight 0)" },
   { fn: "influence.glm", when: rError(/NA\/NaN\/Inf in 'x'/), reason: "D0471: the inverse Gaussian family with a step to a negative mean" },
-  { fn: "influence.glm", when: glmIs((g) => g.trunc), reason: STEP_REASON },
+  { fn: "influence.glm", when: truncNotWorse, reason: STEP_REASON },
   { fn: "influence.glm", when: glmIs((g) => !g.converged && g.maxEta > 30), reason: CLAMP_REASON },
   { fn: "influence.glm", when: (c) => bigX1(c) && c.input.formula.includes("x3"), reason: "D0121: x1 near 1e8 with the nearly collinear x3 (and an intercept): the unconverged Gamma iterates of R and rStats.js differ by 3e-8 relative (probe 2, case 1594: rStats.js's deviance is the smaller), Cook's distances by 2e-6" },
   { fn: "predict.glm", when: rError(/singular matrix 'a' in solve/), reason: "D1005: predict(glm, se.fit = TRUE) with a column near 1e8 (1e8 + noise) and an intercept: R fails (\"singular matrix 'a' in solve\"), also without newdata; without se.fit it predicts, and on the column shifted by -1e8 its standard errors agree with rStats.js's to about 1e-8 (probe 2)" },
-  { fn: "predict.glm", when: glmIs((g) => g.trunc), reason: STEP_REASON },
+  { fn: "predict.glm", when: truncNotWorse, reason: STEP_REASON },
   { fn: "predict.glm", when: rWarns(/observations with zero weight/), reason: "D0515: glmPredict returns no warnings (R's of the dispersion with rows of weight 0)" },
   { fn: "predict.glm", when: glmIs((g) => !g.converged && g.maxEta > 30), reason: CLAMP_REASON },
   { fn: "anova.glm", when: rError(/no valid set of coefficients/), reason: "D1013: R's anova.glm fails (\"no valid set of coefficients has been found\") when the refit of a smaller model has no valid first step from the family's start (poisson identity, inverse.gaussian; cases 2004, 2051); rStats.js starts that refit again from the intercept-only fit (since 1.35.0, BUG-models-7) and gives the table" },
   { fn: "anova.glm", when: (c) => rNums(c, "Resid. Df").at(-1) === 0 && rWarns(/NaNs produced/)(c), reason: "D0975: no residual degrees of freedom, an exact fit whose residual deviances are rounding residue (R -3.4e-17 and -2.6e-16, case 2064): R warns \"NaNs produced\" without a test column, rStats.js has no warning (the table agrees; the case was hidden by BUG-models-1 before 1.35.0)" },
   { fn: "anova.glm", when: (c) => c.opts.family === "Gamma" && c.input.formula === "y ~ x1 + x3" && c.input.weights === true, reason: "Allowed (case 2007, unresolved): F and its p-value 7e-6 relative from R's with the same deviances: the Pearson dispersion of a Gamma fit (x3 aliased, weights) stopped by the rule on the deviance's relative change (1e-8), which the Pearson statistic does not share" },
   { fn: "anova.glm", when: glmIs((g) => !g.converged), reason: "D0513: glmAnova warns that a model has not converged" },
-  { fn: "anova.glm", when: glmIs((g) => g.trunc), reason: STEP_REASON },
+  { fn: "anova.glm", when: truncNotWorse, reason: STEP_REASON },
   { fn: "anova.glm2", when: glmIs((g) => !g.converged), reason: "D0513: glmAnova warns that a model has not converged" },
-  { fn: "anova.glm2", when: glmIs((g) => g.sep), reason: SEP_REASON },
+  // (optional: case 2101, separated data, stops where R does on Linux x86_64 since 1.42.1 and elsewhere on macOS arm64,
+  // the last bits of the drifting iterates)
+  { fn: "anova.glm2", when: glmIs((g) => g.sep), reason: SEP_REASON, optional: true },
   { fn: "confint.glm", when: glmIs((g) => g.sep), reason: SEP_REASON },
   { fn: "confint.glm", when: glmIs((g) => !g.converged), reason: "D0514: glmConfint iterates the fit to convergence before profiling; R profiles about its unconverged fit (or finds the better solution and stops)" },
   { fn: "confint.glm", when: rError(/missing value where TRUE\/FALSE needed|no valid set of coefficients/), reason: "D1006: R's confint for a glm fails (\"missing value where TRUE/FALSE needed\" with no or one residual degree of freedom of an estimated dispersion; \"no valid set of coefficients has been found\" from a refit of its profile with the Gamma or inverse.gaussian default link); rStats.js returns the limits (NaN where the profile is not defined)" },

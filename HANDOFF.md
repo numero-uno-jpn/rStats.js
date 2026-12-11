@@ -1,5 +1,44 @@
 # 引継ぎ: rStats.js (外部レビュー対応 2026-10-30〜11-04、1.0.0 への準備 11-04〜)
 
+## 1.42.1 = glm の中心の点検: 公開の準備まで済み (2026-12-11、セッション 73)
+
+**状態**: 作業ブランチ `dev/glm-1.42.1` (87df143e から、worktree `.claude/worktrees/agent-acc80369ce704a1cc`、手元だけ・未 push)。
+独立エージェント 1 体が作業し (約 2 時間 16 分、37 万 token)、私が点検した。記録: `experiments/glm1421-log.md`、仕様と Choice は
+`oracle/glm1421-behaviour.md`。
+- **ユーザーの決定 (2026-12-11)**: Choice 1 は推奨どおり (A: 半減が失敗したら前の反復に戻す、B: 一歩の階数が下がった反復では
+  半減しない。C: 半減した一歩では収束を認めない、は退けた)。fuzz135-models の既知 #2101 (Linux の Node 22 でだけ R と一致) を
+  optional に。glm の family の文字列形の値 (`family: "negative.binomial"`) は todo に残す。
+- 中身: D0087 の既知の違いに「rStats.js の逸脱度が R 以下」の条件 → 新しく 3 件 (quasi #1291、quasibinomial #1619、binomial
+  #1693) を A・B で直した。D1419 (#545) は R の逸脱度の丸め (重み 1e8 の行の寄与 −2.8e-8) と分かり r-inaccurate に書き直し。
+  `maxit` が 0〜1 で例外 → R の `1:maxit` と同じく 1 回反復。新しい網羅の配列 `fuzz1351-regression-glmfam` (219 件、glm に
+  negative.binomial の family と glm の選択肢)、D1420。regression の fixture は作り直し済み (既存 12 実験は同じ)。glm の未照合の組
+  2482 → 1255 (scripts/fuzz-coverage.mjs を 1 か所直した)。
+- 公開の準備: 版 1.42.1 (package・lock・demo の VERSION・PREVIOUS = v1.42.0、README・api-reference・plotting の CDN、大きさの表、
+  CHANGELOG の日付 2026-12-11、ROADMAP の現状)。検査 (api-ja-extract stale 0・differences check ok・demo の --check・fuzz-coverage
+  未照合の関数 0) は通過。Mac の全体 (版を上げる前、Node 24) は 1063 ファイル・12128 件すべて通過。Linux の Node 22・24 で関係する
+  ファイルは通過 (エージェント)。
+- 次: 版を上げた後の全体の試験 (Node 24・22) → ユーザーの了承 → main に commit-tree → CI → タグ v1.42.1 → npm の承認 → 公開後の
+  確認 (**入口が参照する chunk をすべて `curl -m 15` で取る**) → archive/glm-1.42.1、worktree の片付け (ユーザーに聞く)。
+
+## 1.42.0 を公開した (2026-12-11、セッション 73)
+
+**状態**: 公開済みの最新は **1.42.0** (main 87df143e = 作業ブランチ 212615f2 のツリーを origin/main 328a0e4b の上に commit-tree、
+タグ v1.42.0 (release.yml がビルドのコミットへ移す)、npm latest 1.42.0、stage id bd31c965-7474-426d-974d-622332e605d6、
+ユーザーが承認)。CI 緑 (Node 22・24・browser、25 分)。公開後の確認: レジストリの latest 1.42.0、jsDelivr は承認の直後に 404
+(承認前のキャッシュ) → 数分で全部 200 (regression.js に glmNbAnova)、Pages の API (英日) に glmNb・thetaMl のページと日本語の訳、
+公開中のデモ (Chromium) は v1.42.0 を読みフォールバックなし・コンソールのエラー 0、配信の examples.json と r-results.json に
+新しい 3 例。作業ブランチは archive/glmnb-1.42 に push、Issue #595 を閉じた。手元の dev/glmnb-1.42 は残してある (消すかは
+ユーザーに聞く)。
+- 次: 1.42.1 = glm の中心の点検 (すぐ下の節の「1.42.1 の範囲」)。独立エージェント 1 体が worktree の作業ブランチ
+  dev/glm-1.42.1 (87df143e から、手元だけ) で作業中 (2026-12-11 に起動)。その報告を待って確認する。
+- MASS への報告 R071〜R074 はユーザーが後でまとめて送る (送ったら report submit)。R075 は ChatGPT の裏取りの後。
+- **公開後の事故 (2026-12-11)**: 公開中のデモが「rStats.js v1.42.0 を jsDelivr から読み込んでいます…」のまま止まった (ユーザーが
+  報告)。jsDelivr が 1.42.0 の chunk 73 個のうち 4 個 (chunk-2MB3UTK4・2MLFGETB・3ZV7H6X2・PCWAG4Q4) を応答なしで抱えていた
+  (npm の tarball にはあり、unpkg は 200)。応答がないので import がエラーにならず、デモの一つ前の版への切り替えも働かない。
+  `https://purge.jsdelivr.net/npm/@numero-uno-jpn/rstats@1.42.0/dist/chunks/<名前>.js` で消して直った (デモは v1.42.0 で起動、
+  新しい 3 例は pass)。**教訓**: 公開後の確認では入口だけでなく、入口が参照する chunk をすべて取る (応答なしは curl の -m で
+  見る)。デモの読み込みにタイムアウトを入れる改善は入れず、公開後の確認の手順 (chunk まで全部) だけで防ぐ (ユーザーの決定 2026-12-11)。
+
 ## 1.42.0 = glm.nb: 網羅の配列まで済み (2026-12-10、セッション 73)
 
 **次のセッションは下の「次にやること (更新)」の 2 (公開の準備) から。** 作業ブランチ `dev/glmnb-1.42` (HEAD は HANDOFF の
@@ -41,6 +80,15 @@ ROADMAP の候補)。glm の半減の早すぎる収束 (#545) は記録だけ (
    デモの例 3 つ (glmnb-fit・glmnb-anova・negbin-family-theta、R の結果つき、demo の試験 493 件通過)、TSDoc の例の値 (R でも確認、
    docExamples 729 件通過)。thetaMl・thetaMd・thetaMm の TSDoc に「fit の prior weights を使う (R は重み 1)」。
 10. 記憶: 外部の読み手の記憶に「調査はクリーンルームの証拠」「R のバグが疑わしければ依頼文を用意してよい」。
+
+**1.42.1 の範囲 (ユーザーの決定 2026-12-11)**: glm の中心の点検。1.42.0 の公開の後に作業ブランチを切る。
+1. 既存の glm の網羅の試験 (`test/fuzz135-models.test.ts`・tests 分野の glm) の既知の違い D0087 (STEP_REASON「半減で道筋が違う」) に
+   「rStats.js の逸脱度が R 以下」の条件を足し、rStats.js が少し悪い所で止まる件 (D1419 型) が他の family に紛れていないか洗い出す。
+2. glm の半減の後の収束の判定 (D1419: 半減した一歩の後の小さな変化を収束と見る) を直すかを決めて、直すなら直す (glm の中心
+   なので全体の試験・Linux)。
+3. glm の網羅の配列 (tests 分野) に family = negative.binomial と、それとの epsilon・maxit (エラーの水準を含む) の組を足す
+   (todo の `["glm", "family", "negative.binomial"]` を埋める)。tests 分野の fixture の作り直しは数時間 (R 自身が決まらない DIFF
+   が混ざる: Csurv など)。1〜3 を 1 回の作り直しでまとめる。
 
 **次にやること (更新)**
 1. (済、9ca1d444) fuzz-coverage の todo: regression は 91 関数すべて照合済み。`test/fuzzCoverage.test.ts` 11 件通過。コミットは

@@ -7,6 +7,29 @@ While the version is 0.x, a minor release (0.y.0) may contain breaking changes;
 they are listed under **Breaking** for each release. From 1.0.0 the project follows
 [Semantic Versioning](https://semver.org/).
 
+## 1.42.1 - 2026-12-11
+
+A review of glm's iterations (the halving of a step that increases the deviance) and of the negative binomial family
+under glm against R on covering arrays of glm's options.
+
+### Fixed
+
+- `glm`: where the halving of a step that increases the deviance fails ("inner loop 3; cannot correct step size"),
+  the fit is the previous iterate, the best of the path; it was the last halved step, whose deviance was above that
+  iterate's and above R's fit (fits at the rounding floor of an ill-conditioned deviance).
+- `glm`: no halving in an iteration whose least-squares rank fell below the previous iteration's (a column aliased
+  when the working weights of separated data underflow): the step goes to another parametrisation, as in R. On such
+  data glm stopped, "converged", far short of R's fit (deviance 0.0056 where R's is 5.3e-10).
+- `glm` (and `svyglm`, which fits with it): a `maxit` between 0 and 1 runs one iteration, as R's `1:maxit`; it threw
+  "maximum number of iterations must be > 0".
+
+### Changed results
+
+- `glm` fits that stopped through the halving's failure, and fits of separated data where the rank of the step fell,
+  now end at lower deviances (see Fixed); other fits are unchanged.
+- The difference D1419 (1.42.0) turned out to be R's rounding of a row of weight 1e8 fitted to within 1e-8 (R's
+  deviance contribution -2.8e-8): rStats.js's fit was the better one; the entry was rewritten (`r-inaccurate`).
+
 ## 1.42.0 - 2026-12-11
 
 Negative binomial regression: MASS's `glm.nb`, its family and the estimators of theta (Issue #595; the user's decisions
