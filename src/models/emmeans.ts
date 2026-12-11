@@ -194,6 +194,11 @@ export function emmeans(object: object, specs: string | readonly string[], optio
 function emmeansOf(fn: string, object: object, specs: string | readonly string[], options: EmmeansOptions): EmmGrid {
   // (the nesting of a grid is fixed when it is built from the fit: given with a grid it would be ignored, Choice 17)
   if (isEmmGrid(object) && options.nesting !== undefined) throw new RangeError(`${fn}: 'nesting' is given when the grid is built from the fit (refGrid or emmeans of the fit), not with a grid`);
+  // (the other options of the grid would be ignored too: experiments/debug144-log.md E7)
+  if (isEmmGrid(object)) {
+    const gridKeys = Object.keys(options).filter((k) => !["by", "weights", "adjust"].includes(k) && (options as Record<string, unknown>)[k] !== undefined);
+    if (gridKeys.length > 0) throw new RangeError(`${fn}: ${gridKeys.map((k) => `'${k}'`).join(", ")} ${gridKeys.length === 1 ? "is an option" : "are options"} of the grid: give ${gridKeys.length === 1 ? "it" : "them"} to refGrid (or to emmeans of the fit), not with a grid`);
+  }
   const g = isEmmGrid(object) ? object : buildGrid(fn, object, options);
   const parsed = parseSpecs(fn, specs);
   const byGiven = options.by === undefined ? [] : typeof options.by === "string" ? [options.by] : [...options.by];
@@ -469,8 +474,8 @@ export interface ContrastOptions {
 
 /** The number of estimable rows among some rows of a grid */
 function famOf(g: EmmGrid, rows: readonly number[]): number {
-  const { nonEst } = rowInference(g);
-  return rows.filter((r) => !nonEst[r]).length;
+  // (the group's rows only, not the inference of the whole grid per group: experiments/debug144-log.md E10)
+  return rows.filter((r) => !notEstimable(g.nullBasis, g.linfct[r]!)).length;
 }
 
 /**
@@ -511,7 +516,13 @@ function methodCoefficients(fn: string, method: ContrastMethod | Record<string, 
     return { K, names, adjust: "none", pairs: false, desc: "contrasts" };
   }
   const unit = (i: number): number[] => Array.from({ length: k }, (_, j) => (j === i ? 1 : 0));
-  const diff = (i: number, j: number): number[] => unit(i).map((v, t) => v - unit(j)[t]!);
+  // (built once per contrast, O(k): experiments/debug144-log.md E8)
+  const diff = (i: number, j: number): number[] => {
+    const v = new Array<number>(k).fill(0);
+    v[i] = 1;
+    v[j] = v[j]! - 1;
+    return v;
+  };
   switch (method) {
     case "pairwise":
     case "revpairwise": {
@@ -1171,6 +1182,8 @@ function summaryOf(fn: string, grid: EmmGrid, options: EmmSummaryOptions): EmmSu
             crit = equicorrelatedQuantile(m, d, alpha);
             break;
           default:
+            // (an unknown method, as for the tests: experiments/debug144-log.md E6)
+            if (a !== "none") throw new RangeError(`${fn}: unknown adjustment '${a}'`);
             crit = qt1(1 - alpha / (oneSided ? 1 : 2), d, true, false);
         }
         lower[r] = side === 1 || side === 0 ? est[r]! - crit * se[r]! : -Infinity;
@@ -1407,7 +1420,8 @@ export function emmTest(grid: EmmGrid, options: EmmTestOptions = {}): EmmSummary
 
 /** The joint Wald test of some rows of a grid */
 export function jointTestOf(g: EmmGrid, rowsGiven: readonly number[], nullValue?: number | readonly number[], dfFixed?: number, dropNonEst = false): { df1: number; df2: number; F: number; p: number; note: string; tested?: number[][] } {
-  const { nonEst } = rowInference(g, dfFixed);
+  // (only the estimability, not the inference of every row: experiments/debug144-log.md E9)
+  const nonEst = g.linfct.map((l) => notEstimable(g.nullBasis, l));
   // (joint_tests: only the estimable contrasts, noted "e", log 7.5; test(joint): NaN, noted "nonEst")
   const someNonEst = rowsGiven.some((r) => nonEst[r]);
   if (someNonEst && !dropNonEst) return { df1: NaN, df2: NaN, F: NaN, p: NaN, note: "nonEst" };
@@ -1621,12 +1635,35 @@ export function jointTests(fit: object, options: JointTestsOptions = {}): EmmSum
   // contrasts of the grid and F_terms that of the rows the terms tested together, the remaining r_all − r_terms > 0
   // df have F = (r_all F_all − r_terms F_terms) / (r_all − r_terms). R computes it from its rounded F values (3
   // decimals), rStats.js from the unrounded ones (Choice 8)
+  let confoundedSkipped = 0;
   if (options.showconf ?? true) {
     const others = g.variables.map((v) => v.name).filter((n) => !by.includes(n));
     if (others.length > 0) {
-      const conAll = contrast(emmeans(g, others, { by }), "consec", { by });
-      for (const grp of byGroups(conAll, by)) {
-        const all = jointTestOf(conAll, grp.rows, undefined, g.df, true);
+      // (the consecutive differences of the means built row by row, as contrast "consec" computes them, without its
+      // cells × cells coefficient matrix: experiments/debug144-log.md E9)
+      const emmAll = emmeans(g, others, { by });
+      const pAll = emmAll.linfct[0]?.length ?? 0;
+      for (const grp of byGroups(emmAll, by)) {
+        const rr = grp.rows;
+        const lin = rr.slice(1).map((r, i) => {
+          const a = emmAll.linfct[rr[i]!]!;
+          const b = emmAll.linfct[r]!;
+          const l = new Array<number>(pAll).fill(0);
+          for (let j = 0; j < pAll; j++) {
+            l[j]! += -1 * a[j]!;
+            l[j]! += 1 * b[j]!;
+          }
+          return l;
+        });
+        const off = rr.slice(1).map((r, i) => 0 + -1 * emmAll.offset[rr[i]!]! + 1 * emmAll.offset[r]!);
+        // (with non-estimable means, the estimable part of the span of n contrasts costs n² p: beyond CONFOUNDED_MAX
+        // means the row is left out with a note, experiments/debug144-log.md E9)
+        if (lin.length >= CONFOUNDED_MAX && lin.some((l) => notEstimable(emmAll.nullBasis, l))) {
+          confoundedSkipped = lin.length + 1;
+          continue;
+        }
+        const conAll = { ...emmAll, linfct: lin, offset: off, weights: lin.map(() => NaN) } as EmmGrid;
+        const all = jointTestOf(conAll, lin.map((_, i) => i), undefined, g.df, true);
         if (!(all.df1 > 0) || Number.isNaN(all.F)) continue;
         const rows = testedIn.get(keyOf(grp.key)) ?? [];
         let rTop = 0;
@@ -1662,8 +1699,13 @@ export function jointTests(fit: object, options: JointTestsOptions = {}): EmmSum
   data["p.value"] = res.map((r) => r.p);
   if (anyE) data.note = res.map((r) => (r.note.includes("e") ? "e" : ""));
   // (rows ordered by the terms, then the by groups, as R: log 6.2)
-  return { columns, data, messages: anyE ? ["e: df1 reduced due to non-estimability"] : [], warnings: g.warnings.slice() };
+  const jtMessages = anyE ? ["e: df1 reduced due to non-estimability"] : [];
+  if (confoundedSkipped > 0) jtMessages.push(`The "(confounded)" row is not computed: ${confoundedSkipped} means, some not estimable (at most ${CONFOUNDED_MAX}); use showconf: false`);
+  return { columns, data, messages: jtMessages, warnings: g.warnings.slice() };
 }
+
+/** The most means of a by group for the "(confounded)" row when some are not estimable (experiments/debug144-log.md E9) */
+const CONFOUNDED_MAX = 2000;
 
 /**
  * The joint test of a term with nested factors N (grouping factors G, other factors X): within each combination of
@@ -2109,6 +2151,12 @@ function emtrendsOf(fn: string, fit: object, specs: string | readonly string[], 
   const name = vars[0]!;
   const isPlain = varExpr.t === "name";
   const { regrid: rg, adjust: _adjust, ...rest } = options;
+  // (only the response scale's trends are computed; another scale was ignored: experiments/debug144-log.md E4)
+  if (rg !== undefined && rg !== "response") throw new RangeError(`${fn}: 'regrid' must be "response" (the trends of the response); other scales are not supported`);
+  // (their degree ≥ 2 on the response scale divided by a zero step: experiments/debug144-log.md E5)
+  if (rg === "response" && (options.maxDegree ?? 1) > 1) throw new RangeError(`${fn}: 'regrid' "response" is not supported with 'maxDegree' above 1`);
+  // (the counterfactual grid has no covariate values to shift: experiments/debug144-log.md E12)
+  if (options.counterfactuals !== undefined) throw new RangeError(`${fn}: 'counterfactuals' is not supported for trends`);
   // (a variable kept as a factor stays one: the trend at each of its values, averaged; log 7.12)
   const g0 = gridOf(fn, fit, rest);
   const v0 = g0.variables.find((v) => v.name === name);
@@ -2116,6 +2164,9 @@ function emtrendsOf(fn: string, fit: object, specs: string | readonly string[], 
   if (typeof v0.levels[0] !== "number") throw new RangeError(`${fn}: '${name}' must be numeric`);
   const col = Array.from(g0.model.data[name] as ArrayLike<number>).filter((x) => Number.isFinite(x));
   const range = Math.max(...col) - Math.min(...col);
+  // (a constant covariate: an error that says so, as R's; with a step given, NA where its slope is aliased:
+  // experiments/debug144-log.md E11)
+  if (options.deltaVar === undefined && range === 0) throw new RangeError(`${fn}: '${name}' is constant in the fit's data: give a non-zero 'deltaVar' (its trend is then NA where its coefficient is not estimable)`);
   const h = options.deltaVar ?? 0.001 * range;
   if (!(h !== 0 && Number.isFinite(h))) throw new RangeError(`${fn}: the step 'deltaVar' must be finite and non-zero`);
   const maxDegree = options.maxDegree ?? 1;
@@ -2178,10 +2229,11 @@ function emtrendsOf(fn: string, fit: object, specs: string | readonly string[], 
     const J = Array.from({ length: n }, (_, r) => {
       const a = tran!.muEta(r1.est[r]!);
       const b = tran!.muEta(r0.est[r]!);
-      const st = steps(r)[1]!;
+      // (divided by g'(x) for var = g(x), as the link-scale branch: dμ/dg, not dμ/dx; experiments/debug144-log.md E14)
+      const st = steps(r)[1]! * slopeOf(r);
       return grids[1]!.linfct[r]!.map((v, k) => (a * v - b * grids[0]!.linfct[r]![k]!) / st);
     });
-    const trend = mu1.map((m, r) => (m - mu0[r]!) / steps(r)[1]!);
+    const trend = mu1.map((m, r) => (m - mu0[r]!) / (steps(r)[1]! * slopeOf(r)));
     const { cov, covExp } = scaledCovariance(grids[0]!, J, J.map(() => 1));
     const df = grids[0]!.model.df(J, grids[0]!.lmerDf);
     out = {

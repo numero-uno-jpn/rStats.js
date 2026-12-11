@@ -250,6 +250,136 @@
    "area": "io",
    "en": "Compressed streams allocated their declared size before decoding (up to 512 MiB)",
    "ja": "圧縮の流れが、解く前に宣言の大きさ (最大 512 MiB) を確保した"
+  },
+  {
+   "id": "E1",
+   "since": null,
+   "fixed": "1.44.1",
+   "severity": "high",
+   "foundBy": "review",
+   "area": "emmeans",
+   "en": "The reference grid of `emmeans` ignored the fit's `levels` order (poly, consec, trt.vs.ctrl contrasts and row order wrong)",
+   "ja": "`emmeans` の参照グリッドが fit の `levels` の順を無視した (poly・consec・trt.vs.ctrl の対比と行の順が誤る)"
+  },
+  {
+   "id": "E2",
+   "since": null,
+   "fixed": "1.44.1",
+   "severity": "high",
+   "foundBy": "review",
+   "area": "emmeans",
+   "en": "A `glmer` offset given as an array was 0 in the grid (the mean offset is used for glm and for `offset()`)",
+   "ja": "配列で与えた `glmer` の offset がグリッドで 0 になった (glm と `offset()` では平均を使う)"
+  },
+  {
+   "id": "E3",
+   "since": null,
+   "fixed": "1.44.1",
+   "severity": "medium",
+   "foundBy": "review",
+   "area": "emmeans",
+   "en": "A `glmer` offset given as a column name made the grid fail",
+   "ja": "列名で与えた `glmer` の offset でグリッドがエラーになった"
+  },
+  {
+   "id": "E4",
+   "since": null,
+   "fixed": "1.44.1",
+   "severity": "high",
+   "foundBy": "review",
+   "area": "emmeans",
+   "en": "`emtrends` ignored `regrid` values other than \"response\" (the link-scale trend was returned)",
+   "ja": "`emtrends` が \"response\" 以外の `regrid` を無視した (リンクの尺度の傾きを返した)"
+  },
+  {
+   "id": "E5",
+   "since": null,
+   "fixed": "1.44.1",
+   "severity": "medium",
+   "foundBy": "review",
+   "area": "emmeans",
+   "en": "`emtrends` with `regrid: \"response\"` and `maxDegree` above 1 returned NaN without error",
+   "ja": "`emtrends` の `regrid: \"response\"` と `maxDegree` 2 以上でエラーなしに NaN を返した"
+  },
+  {
+   "id": "E6",
+   "since": null,
+   "fixed": "1.44.1",
+   "severity": "high",
+   "foundBy": "review",
+   "area": "emmeans",
+   "en": "`emmConfint` with an unknown `adjust` (such as \"Tukey\") gave unadjusted intervals labelled as adjusted",
+   "ja": "`emmConfint` が未知の `adjust` (\"Tukey\" など) で調整なしの区間に調整ありの注記をつけた"
+  },
+  {
+   "id": "E7",
+   "since": null,
+   "fixed": "1.44.1",
+   "severity": "medium",
+   "foundBy": "review",
+   "area": "emmeans",
+   "en": "`emmeans` on a grid ignored options that belong to `refGrid`",
+   "ja": "グリッドに対する `emmeans` が `refGrid` の選択肢を黙って無視した"
+  },
+  {
+   "id": "E8",
+   "since": null,
+   "fixed": "1.44.1",
+   "severity": "low",
+   "foundBy": "review",
+   "area": "emmeans",
+   "en": "Pairwise contrasts took cubic time in the number of levels (400 levels did not finish)",
+   "ja": "一対の対比が水準の数の 3 乗の時間だった (400 水準で終わらない)"
+  },
+  {
+   "id": "E9",
+   "since": null,
+   "fixed": "1.44.1",
+   "severity": "low",
+   "foundBy": "review",
+   "area": "emmeans",
+   "en": "`jointTests` took exponential time in the number of factors (6 factors over 4 minutes)",
+   "ja": "`jointTests` が因子の数の指数の時間だった (6 因子で 4 分超)"
+  },
+  {
+   "id": "E10",
+   "since": null,
+   "fixed": "1.44.1",
+   "severity": "low",
+   "foundBy": "review",
+   "area": "emmeans",
+   "en": "`pairs` with many `by` groups re-inferred the whole grid per group",
+   "ja": "`by` の群が多い `pairs` が群ごとにグリッド全体を推論し直した"
+  },
+  {
+   "id": "E11",
+   "since": null,
+   "fixed": "1.44.1",
+   "severity": "low",
+   "foundBy": "review",
+   "area": "emmeans",
+   "en": "`emtrends` on a constant covariate gave a misleading error about `deltaVar` (R also stops; the error now says why)",
+   "ja": "定数の共変量の `emtrends` が `deltaVar` についての誤解を招くエラーを出した (R も止まる。理由を述べるエラーに)"
+  },
+  {
+   "id": "E12",
+   "since": null,
+   "fixed": "1.44.1",
+   "severity": "low",
+   "foundBy": "review",
+   "area": "emmeans",
+   "en": "`emtrends` with `counterfactuals` gave a misleading error",
+   "ja": "`counterfactuals` つきの `emtrends` が誤解を招くエラーを出した"
+  },
+  {
+   "id": "E14",
+   "since": null,
+   "fixed": "1.44.1",
+   "severity": "high",
+   "foundBy": "review",
+   "area": "emmeans",
+   "en": "`emtrends` with `regrid: \"response\"` ignored a transformed `var` such as `log(x)` (it gave dμ/dx)",
+   "ja": "`regrid: \"response\"` の `emtrends` が `log(x)` のような変換した `var` を無視した (dμ/dx を返した)"
   }
  ]
 }

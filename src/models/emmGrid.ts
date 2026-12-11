@@ -14,6 +14,8 @@ import { exprVariables, type Expr } from "./formulaExpr.js";
 import { formulaInfoOf, predictionMatrix, type FormulaModelInfo } from "./formulaPredict.js";
 import { familyOf, glmSummary, scaledView, type GlmResult } from "./glm.js";
 import { glmerInternals, type GlmerResult } from "./glmer.js";
+import { rowValues } from "./glmerStructure.js";
+import { fixedPartDesign } from "./mixedStructure.js";
 import { kenwardRoger } from "./kenwardRoger.js";
 import { qrWeightExponent, type LmFormulaResult } from "./lm.js";
 import { lmerInternals, type LmerResult } from "./lmer.js";
@@ -106,6 +108,8 @@ export interface EmmModel {
   responses?: string[];
   /** An ordinal fit (clm, clmm, polr: 1.25.0) */
   ordinal?: OrdinalInfo;
+  /** The levels of the fit's factors in the fit's order (its `levels` option): the grid's (experiments/debug144-log.md E1) */
+  xlevels?: Record<string, readonly string[]>;
 }
 
 /**
@@ -196,7 +200,7 @@ function rmaModel(fn: string, o: EmmprepObject): EmmModel {
     rowsOf: (nd) => predictionMatrix(info, nd), staticOffset: 0,
     df: (rows) => rows.map(() => o.df), covFor: () => ({ cov, sd: 1, covExp }),
     ...(link === undefined ? {} : { link }),
-    invLabel: "response", terms: termsOf(info.rhs, termLabelsOf(info.rhs, data)), sigma: o.sigma,
+    invLabel: "response", terms: termsOf(info.rhs, termLabelsOf(info.rhs, data)), sigma: o.sigma, xlevels: info.xlevels,
   };
 }
 
@@ -253,19 +257,20 @@ function coxModel(fn: string, fit: CoxFitLike, info: FormulaModelInfo, centred: 
     invLabel: "response",
     terms: termsOf(info.rhs, termLabelsOf(info.rhs, data)).filter((t) => !/^strata\(/.test(t.label)),
     sigma: NaN,
+    xlevels: info.xlevels,
   };
 }
 
 /** The model of an ordinal fit (clm, clmm, polr): asymptotic (df Inf); the grid is made by the mode (buildGrid) */
 function ordinalModel(fn: string, op: NonNullable<ReturnType<typeof ordinalParts>>): EmmModel {
-  const { info, bhat, coefNames, cov, covExp, data, rhs, terms } = op;
+  const { info, bhat, coefNames, cov, covExp, data, rhs, terms, xlevels } = op;
   return {
     kind: "ordinal", bhat, coefNames, cov, covExp, sd: 1, nullBasis: NO_NULL, data, rhs,
     rowsOf: (nd) => { const r = info.rows(nd); return { x: r.x, offset: r.offset }; },
     staticOffset: 0,
     df: (rows) => rows.map(() => Infinity),
     covFor: () => ({ cov, sd: 1, covExp }),
-    invLabel: "cum.prob", terms, sigma: NaN, fn, ordinal: info,
+    invLabel: "cum.prob", terms, sigma: NaN, fn, ordinal: info, xlevels,
   };
 }
 
@@ -539,6 +544,7 @@ function manovaModel(fn: string, fit: ManovaFit, info: FormulaModelInfo): EmmMod
     terms: termsOf(info.rhs, fit.termNames),
     sigma: NaN,
     responses: [...fit.responseNames],
+    xlevels: info.xlevels,
   };
 }
 
@@ -570,6 +576,7 @@ function lmModel(fn: string, fit: LmFormulaResult, info: FormulaModelInfo): EmmM
     invLabel: "response",
     terms: termsOf(info.rhs, fit.termLabels),
     sigma: fit.sigma,
+    xlevels: info.xlevels,
   };
 }
 
@@ -626,6 +633,7 @@ function glmModel(fn: string, fit: GlmResult, info: FormulaModelInfo): EmmModel 
     terms: termsOf(info.rhs, termLabelsOf(info.rhs, data)),
     // (R's sigma(fit) for the gaussian family, the bias adjustment's default; NA for the others, as R: log135 1.6)
     sigma: fit.family === "gaussian" ? sd : NaN,
+    xlevels: info.xlevels,
   };
 }
 
@@ -684,10 +692,40 @@ function mixedModel(fn: string, fit: LmerResult | GlmerResult, generalised: bool
     invLabel = labelOfFamily(g.family);
   }
   const rt = responseTransformOf(responseExpr);
+  // the fit's factor levels, from its fixed part's design with its `levels` option, as its predictions (experiments/debug144-log.md E1)
+  const levelOpt = internals.options.levels;
+  const fd = fixedPartDesign(fit.formula, data, levelOpt === undefined ? {} : { levels: levelOpt }, generalised).fixedDesign;
+  const xlevels: Record<string, string[]> = {};
+  fd.terms.variables.forEach((v, i) => {
+    const fv = fd.frame.variables[i];
+    if (i !== fd.terms.response && fv?.kind === "factor") xlevels[v] = fv.levels;
+  });
+  // glmer's offset argument: an array enters the grid as its mean, as glm's; a column name is read from the grid's rows,
+  // filled with the column's mean when the grid does not have it (experiments/debug144-log.md E2, E3)
+  const givenOffset = generalised ? (internals.options as { offset?: Parameters<typeof rowValues>[0] }).offset : undefined;
+  let staticOffset = 0;
+  let offsetColumn: string | undefined;
+  let offsetMean = 0;
+  if (givenOffset !== undefined) {
+    const nAll = Object.values(internals.snapshot)[0]?.length ?? 0;
+    const all = rowValues(givenOffset, internals.snapshot, nAll, "offset");
+    let sum = 0;
+    for (const i of s.rows) sum += all[i]!;
+    const mean = s.rows.length > 0 ? sum / s.rows.length : 0;
+    if (typeof givenOffset === "string") {
+      offsetColumn = givenOffset;
+      offsetMean = mean;
+    } else staticOffset = mean;
+  }
+  const fixedRows = (nd: DataFrame): ReturnType<typeof mixedFixedRows> => {
+    if (offsetColumn === undefined || Object.hasOwn(nd, offsetColumn)) return mixedFixedRows(fit, generalised, nd);
+    const nRows = Object.values(nd)[0]?.length ?? 0;
+    return mixedFixedRows(fit, generalised, { ...nd, [offsetColumn]: new Array<number>(nRows).fill(offsetMean) });
+  };
   // A fit that dropped columns of X (rank deficiency): the model in all the columns, the dropped ones with coefficient
   // 0 and variance 0, and the null basis of X (the estimability of the grid's rows, as lm's: a cell of y ~ A * B + (1 |
   // S) without data is not estimable; 1.34.1, BUG-emmixed-13: it got the prediction of the kept columns)
-  const probe = s.messages.some((m) => m.includes("rank deficient")) ? mixedFixedRows(fit, generalised, data) : undefined;
+  const probe = s.messages.some((m) => m.includes("rank deficient")) ? fixedRows(data) : undefined;
   const pf = probe?.fullNames.length ?? p;
   if (probe !== undefined && pf > p) {
     const keptIdx = fit.fixefNames.map((nm) => probe.fullNames.indexOf(nm));
@@ -716,7 +754,7 @@ function mixedModel(fn: string, fit: LmerResult | GlmerResult, generalised: bool
       covExp: fullExp,
       nullBasis: nullBasisOf(probe.xFull, aliased),
       rowsOf: (nd) => {
-        const r = mixedFixedRows(fit, generalised, nd);
+        const r = fixedRows(nd);
         return { x: r.xFull, offset: r.offset };
       },
       df: (rows, method) => df(rows.map(narrow), method),
@@ -733,7 +771,7 @@ function mixedModel(fn: string, fit: LmerResult | GlmerResult, generalised: bool
     cov,
     covExp: zeroExp,
     nullBasis: NO_NULL,
-    rowsOf: (nd) => mixedFixedRows(fit, generalised, nd),
+    rowsOf: (nd) => fixedRows(nd),
     df,
     covFor,
   };
@@ -745,12 +783,13 @@ function mixedModel(fn: string, fit: LmerResult | GlmerResult, generalised: bool
       sd,
       data,
       rhs,
-      staticOffset: 0,
+      staticOffset,
       ...(link === undefined ? {} : { link }),
       ...(rt === undefined ? {} : { responseTransform: rt }),
       invLabel,
       terms: termsOf(rhs, s.xTermLabels),
       sigma: generalised ? NaN : fit.sigma,
+      xlevels,
     };
   }
 }
@@ -1003,9 +1042,11 @@ function reduce(name: string, values: number[], how: CovReduce): number[] {
 }
 
 /** The levels of a factor variable of the data (as the fit's model frame orders them) */
-function factorLevels(data: DataFrame, name: string): string[] {
+function factorLevels(data: DataFrame, name: string, fitLevels?: readonly string[]): string[] {
   const mf = modelFrame(data, [name], {});
   const v = mf.variables[0]!;
+  // (the levels present, in the fit's order, e.g. its `levels` option: experiments/debug144-log.md E1)
+  if (v.kind === "factor" && fitLevels !== undefined) return [...fitLevels.filter((l) => v.levels.includes(l)), ...v.levels.filter((l) => !fitLevels.includes(l))];
   if (v.kind === "factor") return v.levels;
   // a numeric variable kept as a factor (cov.keep, factor()): its distinct values, increasing
   return [...new Set(Array.from(data[name]!, (x) => x as number).filter((x) => x !== null && !Number.isNaN(x)))].sort((a, b) => a - b).map(String);
@@ -1103,7 +1144,7 @@ export function buildGrid(fn: string, fit: object, options: RefGridOptions, extr
     if (col === undefined) throw new RangeError(`${fn}: variable '${v.name}' not found in the fit's data`);
     const numeric = isNumericColumn(col) && !v.factorCall;
     if (!numeric) {
-      const levels = factorLevels(data, v.name);
+      const levels = factorLevels(data, v.name, model.xlevels?.[v.name]);
       const lv: GridValue[] = Object.hasOwn(at, v.name) ? at[v.name]!.map((x) => String(x)) : isNumericColumn(col) ? levels.map(Number) : levels;
       if (Object.hasOwn(at, v.name)) for (const l of lv) if (!levels.includes(String(l))) throw new RangeError(`${fn}: '${String(l)}' is not a level of '${v.name}'`);
       gvars.push({ name: v.name, levels: isNumericColumn(col) && Object.hasOwn(at, v.name) ? lv.map(Number) : lv, counted: true, numeric: isNumericColumn(col), factor: true });

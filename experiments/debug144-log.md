@@ -151,3 +151,23 @@
   R は 0.583584342974735 (相対 1e-4、R の桁落ち)。既知の違いに D0458 (1.44.1) として足した。
 - NIST: SmLs07〜09 の最小の LRE が 4.0・3.9・3.9 (R 3.6・3.5・1.8)。データ自身の 10 進の丸めで決まる限界の近く。
   test/fixtures/nist/floors.json に各データの下限 (今の LRE の切り捨て - 1) を置き、試験はそれを下回ると落ちる。
+
+### 段階 3: 独立レビュー 3 体目 (emmeans)
+- 範囲: emmeans・emmGrid・emmOrdinal・emmRma・kenwardRoger (約 4500 行)。報告は experiments/debug144-review-emmeans.md
+  (約 20.5 万 token)。確認済み 12 件・推定 1 件。
+- 私も再現: **E1 (高)** 参照グリッドが fit の `levels` の指定を無視し、水準を符号位置の順に並べ直す (fit は lo・mid・hi、
+  グリッドは hi・lo・mid)。poly・consec・trt.vs.ctrl・mean_chg と行の順が誤る。lm・lmer・clm で。
+- ほかの高: E2 glmer の配列の offset をグリッドで 0 に (式の offset() や glm は平均を使う)、E4 emtrends の regrid が
+  "response" 以外だと黙って無視 (logit の尺度の傾き)、E6 emmConfint の未知の adjust ("Tukey"・"tukye") で調整なしの区間に
+  「Tukey」の注記。中: E3 glmer の列名の offset でエラー、E5 emtrends の regrid "response" と maxDegree 2 以上で全部 NaN、
+  E7 グリッドに対する emmeans が refGrid の選択肢を黙って無視。低: E8・E9・E10 水準や因子が多いときの 2 乗・指数の時間
+  (pairs 400 水準が 3 分で終わらない、jointTests 6 因子で 4 分超)、E11・E12 誤解を招くエラー。
+- 修正は新しいエージェント 1 体に任せた (方針: 黙って誤る数は出さない。小さければ正しく実装、大きければはっきりしたエラー)。
+- 修正 (エージェント、約 22 万 token): E1〜E10・E12 は方針どおり。E1 は fit が記録する水準 (xlevels、clm の info、polr の
+  factorLevels、lmer・glmer は fixedPartDesign に fit の levels) を使う。E4・E5・E12 ははっきりしたエラー。E8〜E10 は線形の
+  時間 (400 水準 0.65 秒、6 因子 22 ミリ秒、出力は旧コードとハッシュで一致)。E11 は NA にすると R との照合 3 ケースが
+  落ち、R もエラー ("Provide a nonzero value of 'delta.var'") と分かったので、理由を述べるエラーにした (R と同じ挙動:
+  私が採用)。E13 (推定) は 2 行以上の変更になるので見送り。102 ファイル (3417 件) と tsc が通った。
+- エージェントが新しく見つけた **E14 (高)**: regrid "response" の emtrends が var "log(x)" の変換を無視して dμ/dx を返す。
+  私が直した (応答の尺度の枝も g'(x) で割る)。emtrends に関係する 12 ファイル (302 件) が通った。
+- 残り (所見なし): emmSummary の大きな対比のグリッド (3200 行・p 324) で 30 秒。
