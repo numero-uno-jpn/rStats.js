@@ -25,14 +25,14 @@ ROADMAP.md、作業の細かい記録は experiments/*-log.md。
   - 手元に残っているもの (消すかはユーザーに聞く): dev/ssize-1.44 (worktree `.claude/worktrees/ssize144`)、dev/na-1.43
     (worktree `.claude/worktrees/agent-aaacebacd74322d35`)、dev/mass-reports (メインのチェックアウト)、dev/na-guide14
     (worktree `.claude/worktrees/guide14`)。
-- **ChatGPT への依頼 (ユーザーが送る)**: `experiments/na143-chatgpt-request.md` (na.interp の手順と、R の誤りの疑い 5 件の裏取り)。
-答えは `-answer.md` に保存し、R で確かめてから D1444 と報告の判断に使う。
 
 ## 次にやること
 
 1. 次の版は未定 (新しいセッションで範囲を決める)。候補は ROADMAP の「次の予定」: nlme の `gls`・`lme`、boot、mgcv の `gam`
    (順番は未定)、G*Power の全範囲 (ReactiveStat の次の目標)、car の `Anova` の glm への対応、survey の `svyglm` の負の二項 (D1418)。
-2. ChatGPT の答えが来たら D1444 と報告の判断 (D1431・D1440・D1441・D1442・D1445・D1449)。
+2. 欠損値の 7 件の外部の読み手の答え (`experiments/na143-chatgpt-answer.md`、2026-12-11 に受け取り、R で確認済み) をもとに、
+   報告の判断 (D1431・D1440・D1441・D1442・D1445・D1449。答えの順位: dm.test → JT → lda → fft → runmed → cor) と
+   na.interp の実装・照合 (D1444)。
 3. その後の候補: D1443 系列の端の NA、D1447・D1448 (重み 0 の行)、nlme・boot・mgcv など。
 
 ## ユーザーがすること (待ち)
