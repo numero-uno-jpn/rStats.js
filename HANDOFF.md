@@ -7,32 +7,33 @@ ROADMAP.md、作業の細かい記録は experiments/*-log.md。
 
 ## 今の状態 (2026-12-11、セッション 73 の終わり)
 
-- **公開済みの最新: 1.42.1** (main 4c0b0961、タグ v1.42.1、npm latest、公開後の確認済み)。その前の 1.42.0 (glm.nb) は
-  87df143e。作業ブランチは archive/glmnb-1.42・archive/glm-1.42.1 に push 済み。
-- **進行中: 1.43.0 = 欠損値の点検と修正 + `naAction` (na.exclude) の追加** (ユーザーの決定 2026-12-11)。
-  - 独立エージェント 1 体が、作業ブランチ `dev/na-1.43` (4c0b0961 から、worktree `.claude/worktrees/agent-aaacebacd74322d35`、
-    手元だけ) で段階ごとに作業し、段階の終わりに報告する。報告書は `briefs/na-143.ja.md`、仕様は `oracle/naaction-behaviour.md`、
-    記録は `experiments/na1422-log.md`。
-  - 段階 1 (予備調査と na.action の仕様) は済み。ユーザーの決定: 予備調査の Choice 1・2・3・5 は推奨どおり (NA と NaN はどちらも
-    欠損で出力は NaN、群ラベルの null・undefined は欠損として除く、rma などの R の警告に対するエラーは設計のまま D1335、本番は
-    全 7 part)、4 は na.exclude を入れる (よって 1.43.0)。仕様の Choice 1〜6 も推奨どおり (値は "omit"・"exclude"・"fail"、NaN で
-    埋めるのは行ごとの出力と newdata なしの予測だけで `naResid` を公開、「k observations deleted」をすべての当てはめで、betareg も
-    埋める、naiveBayes の既定は omit、式の形の検定に omit と fail)。
-  - **段階 2 (実装: naAction と群ラベルの修正、R との照合の試験、帳簿、全体の試験) をエージェントが作業中**。その後: 段階 3
-    (網羅の配列 `fuzz1351-na-<part>` の 7 part、約 8800 件 + naAction の要因、R は 1 回で 1〜2 時間) → 段階 4 (差異の DB・訳・
-    手引き・CHANGELOG・公開)。
-  - 予備調査で見つかった誤り: 群ラベルを配列で渡す形 (`kruskalTest(x, g)` など、`src/htest/groups.ts` を通る 35 関数) で
-    `null`・`undefined` が 1 つの群になる (自由度が 1 多い)。段階 2 で直す。
-- **私 (メインのセッション) の作業ブランチ `dev/mass-reports`** (origin/main から、手元だけ): R075 の下書き (37cc228f)、1.42.1 の
-  公開の記録、この HANDOFF の整理。**1.43.0 の公開の前に `dev/na-1.43` へ cherry-pick する** (エージェントには HANDOFF と
-  differences/ を触らせていないので衝突しない見込み)。
+- **公開済みの最新: 1.42.1** (main 4c0b0961、タグ v1.42.1)。archive/glmnb-1.42・archive/glm-1.42.1 に作業ブランチ。
+- **1.43.0 (欠損値の点検と修正 + `naAction`) は公開の準備まで済み**。作業ブランチ `dev/na-1.43` (worktree
+  `.claude/worktrees/agent-aaacebacd74322d35`、手元だけ・未 push)。報告書 `briefs/na-143.ja.md`、仕様 `oracle/naaction-behaviour.md`、
+  記録 `experiments/na1422-log.md` (段階 1〜3)。
+  - 段階 1 (予備調査と仕様) と段階 2 (実装) はエージェント A、段階 3 (網羅の配列 fuzz1351-na の 7 part、4664 件、D1421〜D1446) は
+    要点だけを渡した新しいエージェント B。私が点検 (全体の試験を自分でも流した) し、段階 3 の後の決定を直接実装した: ksmooth は
+    欠けた組を除く (D1429)、pairwiseWilcoxTest から継承で入っていた naAction を外した、corTest の naAction は test/naaction143 で
+    照合済みなので網羅の例外に。
+  - ユーザーの決定 (2026-12-11): 予備調査の Choice 1・2・3・5 は推奨、4 は na.exclude を入れる (1.43.0)。仕様の Choice 1〜6 は推奨。
+    段階 2 の 3 点 (naiveBayes の既定は今のまま = R の na.pass と同じ、5 つの検定の式の形に naAction、影響の指標は R の
+    lm.influence と同じ埋め方)。段階 3 の 6 点: D1444 na.interp は未解明として記録し ChatGPT に聞く、D1443 系列の端の NA は次の版の
+    候補、D1436 geeglm は今のまま、D1429 ksmooth は欠けた組を除く、R の誤りの疑い 5 件 (D1431・D1440・D1441・D1442・D1445) は
+    ChatGPT で裏取りしてから決める、corTest・pairwiseWilcoxTest は公開の前に照合。
+  - 取り込み済み: 私のブランチ dev/mass-reports (R075、MASS へのメールの下書き、この HANDOFF の整理) と dev/na-guide14 (手引き
+    14 章)。どちらも手元に残っている (消すかはユーザーに聞く)。
+  - 版 1.43.0 に上げた (package・lock・demo の VERSION と PREVIOUS = v1.42.1・README・api-reference・plotting・大きさの表・
+    CHANGELOG の日付・ROADMAP の現状)。検査 (訳・差異の DB・デモ・網羅) は通過。
+- **ChatGPT への依頼 (ユーザーが送る)**: `experiments/na143-chatgpt-request.md` (na.interp の手順と、R の誤りの疑い 5 件の裏取り)。
+  答えは `-answer.md` に保存し、R で確かめてから D1444 と報告の判断に使う。
 
 ## 次にやること
 
-1. 段階 2 の報告を待ち、点検する (試験の結果、仕様との違い、決めてもらう点)。点検では主張を軽く確かめる (コミット、全体の
-   試験を自分でも流すなど)。
-2. 段階 3・4 をエージェントに続けて任せる (SendMessage で同じエージェントに。新しく起こすと文脈の作り直しで token がかかる)。
-3. 1.43.0 の公開 (下の「公開の手順」)。その前に `dev/mass-reports` を取り込む。
+1. 全体の試験 (Node 24・22) と Linux の関係するファイル → **ユーザーの確認** (戻れない操作の前に止まる約束) → 公開の手順の 3 から
+   (main に commit-tree → CI → タグ v1.43.0 → npm の承認 → chunk まで含めた公開後の確認 → archive/na-1.43、worktree の片付けは
+   聞いてから)。
+2. ChatGPT の答えが来たら D1444 と 5 件の報告を判断。
+3. 次の版の範囲 (D1443 系列の端の NA、nlme・boot・mgcv など)。
 
 ## ユーザーがすること (待ち)
 

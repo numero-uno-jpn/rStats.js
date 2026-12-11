@@ -7,7 +7,7 @@ While the version is 0.x, a minor release (0.y.0) may contain breaking changes;
 they are listed under **Breaking** for each release. From 1.0.0 the project follows
 [Semantic Versioning](https://semver.org/).
 
-## 1.43.0 - unreleased
+## 1.43.0 - 2026-12-11
 
 Missing values: R's `na.action` on the fitting functions, and missing group labels.
 
@@ -31,6 +31,8 @@ Missing values: R's `na.action` on the fitting functions, and missing group labe
 - The comparisons with R on missing values (briefs/na-143.ja.md): 7 experiments fuzz1351-na-* (elementwise functions,
   vectors, group labels, models with naAction, new data, time series, matrices; 4664 cases of 273 functions), in
   test/fixtures/fuzz1351/na.json; the differences found are in the database (D1421 to D1446).
+- The analysis guide's chapter 14, "Missing values and naAction" (English and Japanese; its numbers checked against R by
+  test/guide14.test.ts).
 
 ### Fixed
 
