@@ -2,15 +2,15 @@
 
 Generated from the database in this directory by `node scripts/differences.mjs render`; do not edit. How the database works: [README.md](README.md). The documents: [docs/differences-from-r.md](../docs/differences-from-r.md), [viewer](../docs/differences/index.html).
 
-1429 entries (987 list items, 442 table rows) and 75 reports.
+1431 entries (989 list items, 442 table rows) and 75 reports.
 
 ## By class
 
 | Class | Entries | Meaning |
 |---|---|---|
 | `r-inaccurate` | 222 | R's value is numerically inaccurate; rStats.js is closer to the truth (checked against a high-precision reference) |
-| `r-fails` | 381 | R stops, returns NA/NaN/Inf or hangs where a value exists; rStats.js returns it |
-| `r-bug` | 111 | R (or the package) gives a wrong result: a suspected or confirmed bug; rStats.js does not imitate it |
+| `r-fails` | 382 | R stops, returns NA/NaN/Inf or hangs where a value exists; rStats.js returns it |
+| `r-bug` | 112 | R (or the package) gives a wrong result: a suspected or confirmed bug; rStats.js does not imitate it |
 | `design-choice` | 601 | rStats.js deliberately differs (interface, defaults, conventions, scope, an exact method instead of an approximation) |
 | `matched` | 48 | rStats.js deliberately matches R, including R's quirks |
 | `unsupported` | 34 | a feature of R that rStats.js does not offer |
@@ -20,21 +20,21 @@ Generated from the database in this directory by `node scripts/differences.mjs r
 
 | Verdict | Entries | Meaning |
 |---|---|---|
-| `n/a` | 1307 | not a question of a bug in R |
-| `suspected` | 64 | an error in R is suspected (from the output; not yet confirmed) |
+| `n/a` | 1308 | not a question of a bug in R |
+| `suspected` | 65 | an error in R is suspected (from the output; not yet confirmed) |
 | `confirmed` | 51 | an error in R confirmed (by reading R's source outside the clean room, by the maintainer, or by a fix in R) |
 | `not-a-bug` | 6 | R's behaviour is intended or defensible |
 | `undecided` | 1 | under investigation |
 
 ## Review
 
-1420 reviewed, 9 not yet (the classes and verdicts set at the import are guesses from the sections and keywords until reviewed).
+1420 reviewed, 11 not yet (the classes and verdicts set at the import are guesses from the sections and keywords until reviewed).
 
 ## By original section (of the documents before the tables)
 
 | Section | Entries | `r-inaccurate` | `r-fails` | `r-bug` | `design-choice` | `matched` | `unsupported` | `note` |
 |---|---|---|---|---|---|---|---|---|
-| Where R is inaccurate and rStats.js is closer to the truth | 205 | 160 | 28 | 14 | 2 |  |  | 1 |
+| Where R is inaccurate and rStats.js is closer to the truth | 207 | 160 | 29 | 15 | 2 |  |  | 1 |
 | Where R fails and rStats.js returns a value | 262 | 8 | 232 | 13 | 9 |  |  |  |
 | Deliberate differences | 273 | 9 | 22 | 10 | 223 |  |  | 9 |
 | Behaviour matched to R | 38 |  |  |  |  | 38 |  |  |
@@ -84,8 +84,8 @@ Every entry has one or more `area:` tags: the API category of the functions it n
 | Descriptive statistics (`descriptive-statistics`) | 60 | 7 | 21 | 1 | 27 | 3 |  | 1 |
 | Data frames (`data-frames`) | 12 |  |  | 1 | 9 |  | 2 |  |
 | Data files (`data-files`) | 18 |  | 1 | 1 | 16 |  |  |  |
-| Hypothesis tests (`hypothesis-tests`) | 170 | 37 | 43 | 20 | 58 | 9 | 1 | 2 |
-| Multiple comparisons (`multiple-comparisons`) | 25 | 4 | 5 | 1 | 13 | 1 | 1 |  |
+| Hypothesis tests (`hypothesis-tests`) | 171 | 37 | 43 | 21 | 58 | 9 | 1 | 2 |
+| Multiple comparisons (`multiple-comparisons`) | 27 | 4 | 6 | 1 | 14 | 1 | 1 |  |
 | Effect sizes, power and sample size (`effect-sizes-and-power`) | 43 | 8 | 17 | 5 | 13 |  |  |  |
 | Agreement, reliability and factor analysis (`agreement-reliability-and-factor-analysis`) | 31 | 7 | 6 | 3 | 12 |  | 1 | 2 |
 | Linear models and ANOVA (`linear-models-and-anova`) | 68 | 6 | 23 | 1 | 34 |  | 2 | 2 |
@@ -118,14 +118,14 @@ The `pkg:` tags: the package whose behaviour is compared (`base-r` for R's base 
 | `emmeans` | 27 | 7 | 7 |  | 11 |  | 2 |  |
 | `MASS` | 25 | 4 | 7 | 4 | 9 |  | 1 |  |
 | `survival` | 24 | 1 | 8 | 3 | 9 |  | 2 | 1 |
+| `DescTools` | 19 | 8 | 2 | 3 | 5 |  | 1 |  |
 | `qcc` | 19 |  | 7 | 1 | 10 |  |  | 1 |
-| `DescTools` | 18 | 8 | 2 | 2 | 5 |  | 1 |  |
 | `meta` | 18 | 1 | 4 | 1 | 12 |  |  |  |
 | `epiR` | 17 | 6 | 1 | 4 | 6 |  |  |  |
 | `mvtnorm` | 16 | 5 | 5 |  | 6 |  |  |  |
+| `PMCMRplus` | 13 | 1 | 3 | 2 | 6 |  | 1 |  |
 | `extraDistr` | 12 | 4 | 6 |  | 2 |  |  |  |
 | `haven` | 12 |  | 1 | 1 | 10 |  |  |  |
-| `PMCMRplus` | 12 | 1 | 2 | 2 | 6 |  | 1 |  |
 | `pROC` | 12 | 2 | 1 | 4 | 4 |  | 1 |  |
 | `psych` | 12 | 3 | 1 | 2 | 5 |  |  | 1 |
 | `pwr` | 12 | 1 | 9 |  | 2 |  |  |  |
@@ -202,17 +202,17 @@ The `topic:` tags: properties across areas, from fixed patterns on the text and 
 | `scale` | 163 | invariance under the units: data scaled by powers of ten or two, a large common value | 19 | 95 | 2 | 45 |  |  | 2 |
 | `ties` | 64 | ties and tied ranks | 2 | 12 | 8 | 32 | 5 | 3 | 2 |
 | `degenerate` | 218 | degenerate input: zero variance, constant data, perfect fits, singular matrices, a single group or observation, empty input | 16 | 56 | 16 | 107 | 9 | 2 | 12 |
-| `missing` | 124 | missing values (NA, NaN in data) | 1 | 50 | 5 | 61 | 3 | 2 | 2 |
+| `missing` | 126 | missing values (NA, NaN in data) | 1 | 51 | 6 | 61 | 3 | 2 | 2 |
 | `infinite-input` | 17 | infinite values in the data |  | 2 |  | 14 | 1 |  |  |
 | `validation` | 198 | checking of the input: what is an error in one and accepted in the other | 5 | 25 | 12 | 145 | 9 | 1 | 1 |
 | `convergence` | 224 | iterations and optimisers: where they stop, maxima, starting values | 42 | 50 | 16 | 91 | 9 | 4 | 12 |
 | `random` | 115 | random numbers: R's streams, randomised algorithms, simulations, bootstraps, permutations | 10 | 19 | 12 | 66 | 3 | 5 |  |
-| `exact` | 46 | exact computation where the other side approximates (exact distributions, rationals, double-double) | 20 | 8 | 3 | 12 | 3 |  |  |
+| `exact` | 47 | exact computation where the other side approximates (exact distributions, rationals, double-double) | 20 | 8 | 4 | 12 | 3 |  |  |
 | `large` | 65 | large sizes: performance, memory, limits on sizes | 8 | 11 | 9 | 36 | 1 |  |  |
 | `interface` | 88 | the interface: names, arguments, options, the shape of results | 1 | 15 | 5 | 61 | 4 | 2 |  |
-| `output` | 191 | messages, warnings, printing and labels | 6 | 36 | 14 | 117 | 8 | 2 | 8 |
+| `output` | 192 | messages, warnings, printing and labels | 6 | 37 | 14 | 117 | 8 | 2 | 8 |
 | `intervals` | 133 | confidence and prediction intervals | 15 | 33 | 17 | 54 | 7 | 5 | 2 |
-| `p-values` | 94 | p-values and test statistics | 18 | 14 | 11 | 45 | 6 |  |  |
+| `p-values` | 95 | p-values and test statistics | 18 | 14 | 12 | 45 | 6 |  |  |
 | `r-version` | 63 | depends on the version of R or of the package | 24 | 11 | 12 | 11 | 4 |  | 1 |
 | `platform` | 9 | depends on the platform (FMA, libm, x86_64 against arm64, BLAS) |  |  | 1 | 6 | 1 |  | 1 |
 | `lookup-table` | 1 | tables of constants or critical values |  |  |  | 1 |  |  |  |
@@ -249,7 +249,7 @@ The `topic:` tags: properties across areas, from fixed patterns on the text and 
 | 1.34.0 | 52 | 5 | 9 | 3 | 26 | 1 | 2 | 6 |
 | 1.34.1 | 41 | 16 | 14 | 4 | 4 | 1 | 2 |  |
 | 1.35.0 | 47 | 14 | 8 | 10 | 15 |  |  |  |
-| 1.35.1 | 292 | 42 | 87 | 30 | 107 |  | 5 | 21 |
+| 1.35.1 | 294 | 42 | 88 | 31 | 107 |  | 5 | 21 |
 | 1.36.0 | 13 |  |  |  | 13 |  |  |  |
 | 1.37.0 | 5 |  | 1 | 1 | 3 |  |  |  |
 | 1.38.0 | 14 | 4 | 4 | 4 | 1 | 1 |  |  |
@@ -342,6 +342,7 @@ The `topic:` tags: properties across areas, from fixed patterns on the text and 
 
 | Id | Verdict | Package | Reports | Text |
 |---|---|---|---|---|
+| D1431 | suspected | DescTools |  | DescTools' JonckheereTerpstraTest with a missing value (jonckheereTest, 1.43.0): with an NA in x or in the … |
 | D1121 | suspected | base-r |  | pbirthday with a non-integer number of classes and more people than classes (pbirthday, 1.35.1): R's product … |
 | D0061 | confirmed | base-r | R043 | fisher.test (2 x 2) and mantelhaen.test(exact = TRUE): the conditional MLE and the confidence limits — … |
 | D0068 | confirmed | epiR | R016 | epiR's score interval of the odds ratio (OR.strata.score of epi.2by2) — steps of 0.1% from 1.1 times (or … |
@@ -524,6 +525,7 @@ The `topic:` tags: properties across areas, from fixed patterns on the text and 
 - R073 draft: decide whether to send (MASS: theta.md() returns 0 when the deviance stays below dfr (no root), the opposite end)
 - R074 draft: decide whether to send (MASS: theta.ml(limit = 1) fails with "object 'i' not found")
 - R075 candidate: decide whether to send (MASS: The negative binomial deviance takes y log(max(1, y)/mu): not a deviance for 0 < y < 1)
+- D1431 r-bug (suspected) without a report: - **DescTools' JonckheereTerpstraTest with a missing value** (`jonckheereTest`, 
 - D1121 r-bug (suspected) without a report: - **pbirthday with a non-integer number of classes and more people than classes*
 - D0078 r-bug (confirmed) without a report: | `wilcox.test(x, conf.int = TRUE)` (one sample or paired), exact with ties or z
 - D1025 r-bug (confirmed) without a report: | `rma(yi, vi, mods = x, intercept = FALSE)` | QE is not the sum of the model's 

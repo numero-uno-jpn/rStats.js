@@ -11,14 +11,14 @@ import type { CompareOptions, Fields } from "./helpers/degenerate.js";
 
 const EXP = "fuzz1351-na-vec";
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
-const A = R as unknown as Record<string, (...a: any[]) => any>;
+const A: any = R;
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 type Any = any;
 type In = Record<string, unknown>;
 const OPT: CompareOptions = { tol: 1e-6, warnings: false };
 const v = (x: number | readonly number[]): Fields => ({ v: typeof x === "number" ? [x] : [...x] });
 const H = (t: Any): Fields => ({ statistic: t.statistic, p: t.pValue });
-const c = (f: (i: Record<string, number[]>, o: Any, raw: In) => Fields, options: CompareOptions = OPT): FuzzCall => ({
+const c = (f: (i: Any, o: Any, raw: In) => Fields, options: CompareOptions = OPT): FuzzCall => ({
   call: (i, o) => f(Object.fromEntries(Object.entries(i).filter(([k]) => k !== "form").map(([k, x]) => [k, nums(x)])), o, i),
   options,
 });
@@ -196,7 +196,7 @@ const CALLS: Record<string, FuzzCall> = {
     return { p: [r.tTest.pValue, r.lower.pValue, r.upper.pValue] };
   }),
   log_TOST: c((i) => {
-    const r = A.logTOST(i.x.map((a) => Math.abs(a) + 1), i.y2.map((a) => Math.abs(a) + 1));
+    const r = A.logTOST(i.x.map((a: number) => Math.abs(a) + 1), i.y2.map((a: number) => Math.abs(a) + 1));
     return { p: [r.tTest.pValue, r.lower.pValue, r.upper.pValue] };
   }),
   wilcox_TOST: c((i) => {
@@ -244,7 +244,7 @@ const KNOWN: KnownFuzz[] = [
   { fn: "log_TOST", when: (c) => rErr(c, /missing value where/), reason: "D1426 (r-fails): TOSTER's log_TOST stops on any missing value; rStats.js leaves them out as tTOST" },
   { fn: "barylag", when: (c) => rErr(c, /missing value where/), reason: "D1426 (r-fails): pracma's barylag stops on a missing node; rStats.js returns NaN" },
   ...["nlminb", "hessian", "jacobian"].map((fn): KnownFuzz => ({ fn, when: weThrow(/missing value in 'start'|is NaN/), reason: "D1427: R returns NA (nlminb: objective Inf) at a missing starting point; rStats.js stops" })),
-  { fn: "qcc", when: (c) => nums(c.r.value?.center)[0] !== undefined && Number.isNaN(nums(c.r.value?.center)[0]), reason: "D1428 (r-fails): qcc's xbar.one chart is NA with one missing value; rStats.js leaves it out" },
+  { fn: "qcc", when: (c) => Number.isNaN(nums((c.r.value as Any)?.center)[0]), reason: "D1428 (r-fails): qcc's xbar.one chart is NA with one missing value; rStats.js leaves it out" },
   { fn: "ksmooth", when: () => true, reason: "D1429: R's ksmooth is NA from some evaluation point on (the NA sorted last); rStats.js's NaN propagates to every point" },
 ];
 

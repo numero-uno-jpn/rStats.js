@@ -98,7 +98,36 @@ function vecCatalog() {
   return rows.map(([fn, exp, levels, o = {}]) => [fn, exp, levels, o]);
 }
 
-const CATALOGS = { elem: elemCatalog, vec: vecCatalog };
+// k-sample (x, g), block designs and two label vectors; a missing label is null, NaN or undefined in rStats.js
+const XG = ["default", "label", "both", "group", "xthree", "onegroup"];
+const BLK = ["default", "label", "block", "blockall", "three"];
+const LABEL_KINDS = ["default", "NaN", "undefined"];
+function groupCatalog() {
+  const act = { naAction: ["omit", "fail"] };
+  // the formula form only takes naAction
+  const formAct = { ...act, extra: { form: ["default", "formula"] }, forbidden: ["omit", "fail"].map((a) => ({ levels: { form: "default", naAction: a }, reason: "naAction is an option of the formula form" })) };
+  const rows = [
+    ["kruskal.test", "kruskalTest", XG, formAct], ["fligner.test", "flignerTest", XG, formAct], ["oneway.test", "onewayTest", XG, formAct],
+    ["bartlett.test", "bartlettTest", XG, act], ["aov", "aov", XG], ["TukeyHSD", "TukeyHSD", XG], ["pairwise.t.test", "pairwiseTTest", XG],
+    ["pairwise.wilcox.test", "pairwiseWilcoxTest", XG], ["leveneTest", "leveneTest", XG], ["dunn.test", "dunnTest", XG],
+    ["kwAllPairsDunnTest", "kwAllPairsDunnTest", XG], ["kwManyOneDunnTest", "kwManyOneDunnTest", XG], ["dunnettTest", "dunnettTest", XG],
+    ["gamesHowellTest", "gamesHowellTest", XG], ["tukeyTest", "tukeyTest", XG], ["manyOneUTest", "manyOneUTest", XG],
+    ["kwAllPairsConoverTest", "kwAllPairsConoverTest", XG], ["kwManyOneConoverTest", "kwManyOneConoverTest", XG],
+    ["kwAllPairsNemenyiTest", "kwAllPairsNemenyiTest", XG], ["williamsTest", "williamsTest", XG],
+    ["shirleyWilliamsTest", "shirleyWilliamsTest", XG], ["scheffeTest", "scheffeTest", XG], ["ScheffeTest", "scheffePostHoc", XG],
+    ["dscfAllPairsTest", "dscfAllPairsTest", XG], ["tamhaneT2Test", "tamhaneT2Test", XG], ["JonckheereTerpstraTest", "jonckheereTest", XG],
+    ["tapply", "tapply", XG], ["survdiff", "survdiff", XG],
+    ["t.test", "tTest", XG, act], ["wilcox.test", "wilcoxTest", XG, act], ["var.test", "varTest", XG, act],
+    ["ansari.test", "ansariTest", XG, act], ["mood.test", "moodTest", XG, act], ["ks.test", "ksTest", XG, act],
+    ["friedman.test", "friedmanTest", BLK, act], ["quade.test", "quadeTest", BLK, act],
+    ["frdAllPairsConoverTest", "frdAllPairsConoverTest", BLK], ["frdAllPairsNemenyiTest", "frdAllPairsNemenyiTest", BLK],
+    ["frdManyOneNemenyiTest", "frdManyOneNemenyiTest", BLK], ["pageTest", "pageTest", BLK],
+    ["chisq.test", "chisqTest", PLACES.xy], ["mcnemar.test", "mcnemarTest", PLACES.xy],
+  ];
+  return rows.map(([fn, exp, levels, o = {}]) => [fn, exp, levels, { kinds: LABEL_KINDS, ...o }]);
+}
+
+const CATALOGS = { elem: elemCatalog, vec: vecCatalog, group: groupCatalog };
 
 function spec(part) {
   const functions = {};
@@ -110,8 +139,8 @@ function spec(part) {
     if (o.custom) f.custom = o.custom;
     if (o.naAction) {
       f.factors.push("naAction");
-      f.custom = ["naAction"];
-      f.r = { naAction: "na.action" };
+      f.custom = [...(f.custom ?? []), "naAction"];
+      f.r = { ...(f.r ?? {}), naAction: "na.action" };
       if (o.naAction !== true) f.levels = { naAction: o.naAction };
     }
     if (o.forbidden) f.forbidden = o.forbidden;

@@ -2829,8 +2829,8 @@
       },
       "version": "1.35.1",
       "text": {
-        "en": "- **Too little left after the missing values** (`qqline`, `grubbsTest`, `moodTest`, `brunnerMunzelTest`, `cohensD`,\n  `hedgesG`, `blandAltman`, `ns`; 1.43.0): where the missing values leave no value, one value or an empty sample, R\n  returns NA, NaN or a number without meaning (`qqline` of all-NA data, `grubbs.test` of one value, `mood.test` and\n  lawstat's `brunner.munzel.test` with an empty sample, effectsize's `cohens_d` and `hedges_g`, BlandAltmanLeh with\n  fewer than 2 pairs, `ns` of one value); rStats.js stops with an error, as for the same data without the missing\n  values (D0401). experiments/fuzz1351-na-vec.R (1.43.0).",
-        "ja": "- **欠測を除くと残りが足りない** (`qqline`・`grubbsTest`・`moodTest`・`brunnerMunzelTest`・`cohensD`・`hedgesG`・\n  `blandAltman`・`ns`、1.43.0): 欠測を除くと値が 0 個・1 個になる、または標本が空になるとき、R は NA・NaN や意味のない数を\n  返します (すべて NA のデータの `qqline`、1 値の `grubbs.test`、空の標本の `mood.test` と lawstat の `brunner.munzel.test`、\n  effectsize の `cohens_d` と `hedges_g`、組が 2 つ未満の BlandAltmanLeh、1 値の `ns`)。rStats.js は、欠測のない同じデータと\n  同じくエラーで止まります (D0401)。experiments/fuzz1351-na-vec.R (1.43.0)。"
+        "en": "- **Too little left after the missing values** (`qqline`, `grubbsTest`, `moodTest`, `brunnerMunzelTest`, `cohensD`,\n  `hedgesG`, `blandAltman`, `ns`, `pairwiseTTest`, `pairwiseWilcoxTest`; 1.43.0): where the missing values leave no value, one value or an empty sample, R\n  returns NA, NaN or a number without meaning (`qqline` of all-NA data, `grubbs.test` of one value, `mood.test` and\n  lawstat's `brunner.munzel.test` with an empty sample, effectsize's `cohens_d` and `hedges_g`, BlandAltmanLeh with\n  fewer than 2 pairs, `ns` of one value, an empty table from `pairwise.t.test` and `pairwise.wilcox.test` with one\n  group left); rStats.js stops with an error, as for the same data without the missing\n  values (D0401). experiments/fuzz1351-na-vec.R (1.43.0).",
+        "ja": "- **欠測を除くと残りが足りない** (`qqline`・`grubbsTest`・`moodTest`・`brunnerMunzelTest`・`cohensD`・`hedgesG`・\n  `blandAltman`・`ns`・`pairwiseTTest`・`pairwiseWilcoxTest`、1.43.0): 欠測を除くと値が 0 個・1 個になる、または標本が空になるとき、R は NA・NaN や意味のない数を\n  返します (すべて NA のデータの `qqline`、1 値の `grubbs.test`、空の標本の `mood.test` と lawstat の `brunner.munzel.test`、\n  effectsize の `cohens_d` と `hedges_g`、組が 2 つ未満の BlandAltmanLeh、1 値の `ns`、群が 1 つしか残らない `pairwise.t.test` と `pairwise.wilcox.test` の空の表)。rStats.js は、欠測のない同じデータと\n  同じくエラーで止まります (D0401)。experiments/fuzz1351-na-vec.R (1.43.0)。"
       },
       "functions": [
         "blandAltman",
@@ -2840,7 +2840,9 @@
         "hedgesG",
         "moodTest",
         "ns",
-        "qqline"
+        "qqline",
+        "pairwiseTTest",
+        "pairwiseWilcoxTest"
       ],
       "rFunctions": [],
       "links": {
@@ -2865,6 +2867,7 @@
         "area:descriptive-statistics",
         "area:effect-sizes-and-power",
         "area:hypothesis-tests",
+        "area:multiple-comparisons",
         "area:smoothing",
         "pkg:BlandAltmanLeh",
         "pkg:effectsize",

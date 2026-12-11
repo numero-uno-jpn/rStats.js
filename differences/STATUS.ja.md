@@ -2,15 +2,15 @@
 
 このディレクトリのデータベースから `node scripts/differences.mjs render` で生成しています。直接は編集しません。仕組みは [README.ja.md](README.ja.md)、文書は [docs/ja/differences-from-r.md](../docs/ja/differences-from-r.md)、[一覧の画面](../docs/differences/index.html)。
 
-項目 1429 件 (箇条書き 987、表の行 442)、報告 75 件。
+項目 1431 件 (箇条書き 989、表の行 442)、報告 75 件。
 
 ## 分類ごと
 
 | 分類 | 件数 | 意味 |
 |---|---|---|
 | `r-inaccurate` | 222 | R の数値が不正確 (rStats.js の方が真の値に近い) |
-| `r-fails` | 381 | R が止まる・NA などを返す (rStats.js は値を返す) |
-| `r-bug` | 111 | R の誤り (疑い・確定)。rStats.js は真似ない |
+| `r-fails` | 382 | R が止まる・NA などを返す (rStats.js は値を返す) |
+| `r-bug` | 112 | R の誤り (疑い・確定)。rStats.js は真似ない |
 | `design-choice` | 601 | rStats.js の設計上の選択 |
 | `matched` | 48 | R に合わせたもの (R の癖も含む) |
 | `unsupported` | 34 | rStats.js にない R の機能 |
@@ -20,21 +20,21 @@
 
 | 判定 | 件数 | 意味 |
 |---|---|---|
-| `n/a` | 1307 | 該当しない |
-| `suspected` | 64 | 疑い |
+| `n/a` | 1308 | 該当しない |
+| `suspected` | 65 | 疑い |
 | `confirmed` | 51 | 確定 |
 | `not-a-bug` | 6 | 誤りではない |
 | `undecided` | 1 | 調査中 |
 
 ## 確認
 
-確認済み 1420 件、未確認 9 件 (取り込み時の分類と判定は、確認するまでは節と語からの推定です)。
+確認済み 1420 件、未確認 11 件 (取り込み時の分類と判定は、確認するまでは節と語からの推定です)。
 
 ## 元の節ごと (表に組み直す前の文書の節)
 
 | 節 | 件数 | `r-inaccurate` | `r-fails` | `r-bug` | `design-choice` | `matched` | `unsupported` | `note` |
 |---|---|---|---|---|---|---|---|---|
-| R が不正確で、rStats.js のほうが真値に近い場合 | 205 | 160 | 28 | 14 | 2 |  |  | 1 |
+| R が不正確で、rStats.js のほうが真値に近い場合 | 207 | 160 | 29 | 15 | 2 |  |  | 1 |
 | R が失敗し、rStats.js が値を返す場合 | 262 | 8 | 232 | 13 | 9 |  |  |  |
 | 意図的な違い | 273 | 9 | 22 | 10 | 223 |  |  | 9 |
 | R に合わせた動作 | 38 |  |  |  |  | 38 |  |  |
@@ -84,8 +84,8 @@
 | 記述統計 (`descriptive-statistics`) | 60 | 7 | 21 | 1 | 27 | 3 |  | 1 |
 | データフレーム (`data-frames`) | 12 |  |  | 1 | 9 |  | 2 |  |
 | データファイル (`data-files`) | 18 |  | 1 | 1 | 16 |  |  |  |
-| 検定 (`hypothesis-tests`) | 170 | 37 | 43 | 20 | 58 | 9 | 1 | 2 |
-| 多重比較 (`multiple-comparisons`) | 25 | 4 | 5 | 1 | 13 | 1 | 1 |  |
+| 検定 (`hypothesis-tests`) | 171 | 37 | 43 | 21 | 58 | 9 | 1 | 2 |
+| 多重比較 (`multiple-comparisons`) | 27 | 4 | 6 | 1 | 14 | 1 | 1 |  |
 | 効果量・検出力・標本サイズ (`effect-sizes-and-power`) | 43 | 8 | 17 | 5 | 13 |  |  |  |
 | 一致度・信頼性・因子分析 (`agreement-reliability-and-factor-analysis`) | 31 | 7 | 6 | 3 | 12 |  | 1 | 2 |
 | 線形モデルと分散分析 (`linear-models-and-anova`) | 68 | 6 | 23 | 1 | 34 |  | 2 | 2 |
@@ -118,14 +118,14 @@
 | `emmeans` | 27 | 7 | 7 |  | 11 |  | 2 |  |
 | `MASS` | 25 | 4 | 7 | 4 | 9 |  | 1 |  |
 | `survival` | 24 | 1 | 8 | 3 | 9 |  | 2 | 1 |
+| `DescTools` | 19 | 8 | 2 | 3 | 5 |  | 1 |  |
 | `qcc` | 19 |  | 7 | 1 | 10 |  |  | 1 |
-| `DescTools` | 18 | 8 | 2 | 2 | 5 |  | 1 |  |
 | `meta` | 18 | 1 | 4 | 1 | 12 |  |  |  |
 | `epiR` | 17 | 6 | 1 | 4 | 6 |  |  |  |
 | `mvtnorm` | 16 | 5 | 5 |  | 6 |  |  |  |
+| `PMCMRplus` | 13 | 1 | 3 | 2 | 6 |  | 1 |  |
 | `extraDistr` | 12 | 4 | 6 |  | 2 |  |  |  |
 | `haven` | 12 |  | 1 | 1 | 10 |  |  |  |
-| `PMCMRplus` | 12 | 1 | 2 | 2 | 6 |  | 1 |  |
 | `pROC` | 12 | 2 | 1 | 4 | 4 |  | 1 |  |
 | `psych` | 12 | 3 | 1 | 2 | 5 |  |  | 1 |
 | `pwr` | 12 | 1 | 9 |  | 2 |  |  |  |
@@ -202,17 +202,17 @@
 | `scale` | 163 | 単位への不変性: 10 や 2 の冪倍したデータ、大きな共通の値 | 19 | 95 | 2 | 45 |  |  | 2 |
 | `ties` | 64 | 同順位 | 2 | 12 | 8 | 32 | 5 | 3 | 2 |
 | `degenerate` | 218 | 退化した入力: 分散 0、定数、完全な当てはめ、特異行列、1 群・1 観測、空 | 16 | 56 | 16 | 107 | 9 | 2 | 12 |
-| `missing` | 124 | 欠測値 (データの NA・NaN) | 1 | 50 | 5 | 61 | 3 | 2 | 2 |
+| `missing` | 126 | 欠測値 (データの NA・NaN) | 1 | 51 | 6 | 61 | 3 | 2 | 2 |
 | `infinite-input` | 17 | データの無限大 |  | 2 |  | 14 | 1 |  |  |
 | `validation` | 198 | 入力の検査: 一方でエラー、他方で通るもの | 5 | 25 | 12 | 145 | 9 | 1 | 1 |
 | `convergence` | 224 | 反復と最適化: 止まる所、最大点、初期値 | 42 | 50 | 16 | 91 | 9 | 4 | 12 |
 | `random` | 115 | 乱数: R の乱数列、乱数を使う算法、シミュレーション、ブートストラップ、並べ替え | 10 | 19 | 12 | 66 | 3 | 5 |  |
-| `exact` | 46 | 一方が近似する所での厳密な計算 (厳密な分布、有理数、double-double) | 20 | 8 | 3 | 12 | 3 |  |  |
+| `exact` | 47 | 一方が近似する所での厳密な計算 (厳密な分布、有理数、double-double) | 20 | 8 | 4 | 12 | 3 |  |  |
 | `large` | 65 | 大きな規模: 速さ、メモリ、大きさの上限 | 8 | 11 | 9 | 36 | 1 |  |  |
 | `interface` | 88 | 入出力: 名前、引数、オプション、結果の形 | 1 | 15 | 5 | 61 | 4 | 2 |  |
-| `output` | 191 | メッセージ、警告、表示、ラベル | 6 | 36 | 14 | 117 | 8 | 2 | 8 |
+| `output` | 192 | メッセージ、警告、表示、ラベル | 6 | 37 | 14 | 117 | 8 | 2 | 8 |
 | `intervals` | 133 | 信頼区間と予測区間 | 15 | 33 | 17 | 54 | 7 | 5 | 2 |
-| `p-values` | 94 | p 値と検定統計量 | 18 | 14 | 11 | 45 | 6 |  |  |
+| `p-values` | 95 | p 値と検定統計量 | 18 | 14 | 12 | 45 | 6 |  |  |
 | `r-version` | 63 | R やパッケージの版による | 24 | 11 | 12 | 11 | 4 |  | 1 |
 | `platform` | 9 | 環境による (FMA、libm、x86_64 と arm64、BLAS) |  |  | 1 | 6 | 1 |  | 1 |
 | `lookup-table` | 1 | 定数や臨界値の表 |  |  |  | 1 |  |  |  |
@@ -249,7 +249,7 @@
 | 1.34.0 | 52 | 5 | 9 | 3 | 26 | 1 | 2 | 6 |
 | 1.34.1 | 41 | 16 | 14 | 4 | 4 | 1 | 2 |  |
 | 1.35.0 | 47 | 14 | 8 | 10 | 15 |  |  |  |
-| 1.35.1 | 292 | 42 | 87 | 30 | 107 |  | 5 | 21 |
+| 1.35.1 | 294 | 42 | 88 | 31 | 107 |  | 5 | 21 |
 | 1.36.0 | 13 |  |  |  | 13 |  |  |  |
 | 1.37.0 | 5 |  | 1 | 1 | 3 |  |  |  |
 | 1.38.0 | 14 | 4 | 4 | 4 | 1 | 1 |  |  |
@@ -342,6 +342,7 @@
 
 | 番号 | 判定 | パッケージ | 報告 | 本文 |
 |---|---|---|---|---|
+| D1431 | 疑い | DescTools |  | 欠測のある DescTools の JonckheereTerpstraTest (jonckheereTest、1.43.0): x や群に NA があると p 値が負になります … |
 | D1121 | 疑い | base-r |  | クラス数が整数でなく、人数がクラス数より多いときの pbirthday (pbirthday, 1.35.1): R の積 1 − Π(1 − i/c) は負の因子を通って Inf になります … |
 | D0061 | 確定 | base-r | R043 | fisher.test (2 x 2) と mantelhaen.test(exact = TRUE) の条件付き最尤推定値と信頼限界 — psi の [0, 1] か 1/psi の [eps, 1] … |
 | D0068 | 確定 | epiR | R016 | epiR のオッズ比のスコア区間 (epi.2by2 の OR.strata.score) — 推定値の 1.1 倍 (または 1/1.1 倍) から 0.1% 刻みで進むので、大きな表では区間がちょうど … |
@@ -524,6 +525,7 @@
 - R073 draft: decide whether to send (MASS: theta.md() returns 0 when the deviance stays below dfr (no root), the opposite end)
 - R074 draft: decide whether to send (MASS: theta.ml(limit = 1) fails with "object 'i' not found")
 - R075 candidate: decide whether to send (MASS: The negative binomial deviance takes y log(max(1, y)/mu): not a deviance for 0 < y < 1)
+- D1431 r-bug (suspected) without a report: - **DescTools' JonckheereTerpstraTest with a missing value** (`jonckheereTest`, 
 - D1121 r-bug (suspected) without a report: - **pbirthday with a non-integer number of classes and more people than classes*
 - D0078 r-bug (confirmed) without a report: | `wilcox.test(x, conf.int = TRUE)` (one sample or paired), exact with ties or z
 - D1025 r-bug (confirmed) without a report: | `rma(yi, vi, mods = x, intercept = FALSE)` | QE is not the sum of the model's 

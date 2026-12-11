@@ -20,8 +20,8 @@ R の誤りかどうかの判定・R やパッケージの作者への報告・�
 ほかの分野は「関連」に、比べている R のパッケージ、R の誤りでは判定と報告とともに書きます)。値を比べる行には、R の値、
 計算した場合は真の値、rStats.js の値を書きます。
 
-- [R の誤り](#r-bug) (111)
-- [R が失敗し、rStats.js は値を返す場合](#r-fails) (381)
+- [R の誤り](#r-bug) (112)
+- [R が失敗し、rStats.js は値を返す場合](#r-fails) (382)
 - [R が不正確で、rStats.js のほうが真値に近い場合](#r-inaccurate) (222)
 - [意図的な違い](#design-choice) (601)
 - [R に合わせた挙動](#matched) (48)
@@ -100,6 +100,7 @@ R (またはパッケージ) の結果や式が誤っている。rStats.js は�
 | D1317 | 1.35.1 | n1 ≠ n2 の対応のある要約統計量 | (TOSTER 方式の検定, 1.35.1): TOSTER の t 検定は小さいほうの n を使います ("Unequal number of pairs; using smallest n") が、標準化された差は n1 を使います (t 検定の df 19 に対して df 39)。rStats.js は全体で小さいほうの n を使います。 | R: TOSTER; R の誤り: 疑い |
 | D1328 | 1.35.1 | 段階的減少の傾向検定での最初の用量の置換 p 値 | : PMCMRplus は対立仮説にかかわらず min(1, 2 P(Z ≥ z)) をとり、負の統計量ではすべて 1 になります。rStats.js は両側の正規 p 値 2Φ(−\|z\|) を返します (文書化済み)。 | R: PMCMRplus; R の誤り: 疑い |
 | D1353 | 1.35.1 | ブートストラップを使った 2 つの ROC 曲線の検出力 | (`powerRocTest`, 1.35.1): pROC はブートストラップを 1 回だけ引き (その次の一様乱数は最初の曲線の var の後のもの)、差の分散は負または外れています (検出力は "NaNs produced" とともに NaN)。rStats.js は var、var、cov をブートストラップします。 | R: pROC; R の誤り: 疑い |
+| D1431 | 1.35.1 | 欠測のある DescTools の JonckheereTerpstraTest | (`jonckheereTest`、1.43.0): x や群に NA があると p 値が負になります(-1.74、-0.17。正確な分布が欠測の観測も数える)。rStats.js は欠けた組を除き、p 値はそれらを除いたデータの p 値と同じです。experiments/fuzz1351-na-group.R (1.43.0)。 | R: DescTools; R の誤り: 疑い |
 
 <a id="r-bug-multiple-comparisons"></a>
 
@@ -500,6 +501,7 @@ R (またはパッケージ) の結果や式が誤っている。rStats.js は�
 | D0267 |  | 1e±150 程度のデータでの `t.test`、`gamesHowellTest`、`cohensD`、ICC の二元配置の限界の Welch 自由度 | **R:** NaN (標準誤差の 4 乗)<br>**rStats.js:** 尺度によらず同じ自由度 | 効果量・検出力・標本サイズ |
 | D0887 | 1.28.0 | R が止まるか NA を返す所 | 2 群では kwManyOneConoverTest・williamsTest・shirleyWilliamsTest ("subscript out of bounds")と frdManyOneNemenyiTest ("'sigma' not specified") の代わりに 1 つの比較を計算します。scheffeTest・williamsTest で 1 例だけの群は (R はすべて NA) 併合分散から外します。群のラベルは文字列でも受け付けます (R は "all group levels must be finite")。群の中が一定の場合、scheffeTest・scheffePostHoc・williamsTest はエラーです (tukeyTest と同じく「併合した群内分散が 0」。R は Inf)。ブロック計画の欠測は分かりやすいメッセージのエラーです (R は dimnames についてのエラー)。 | R: R 本体 |
 | D1326 | 1.35.1 | 退化した群での多重比較 | (`tukeyTest`、`dunnTest` とそのほかの PMCMRplus 方式の検定, 1.35.1): 統計量が NaN のとき、mvtnorm は停止します ("'upper' (or 'lower') not specified or contains NA")。PMCMRplus のスチューデント化された範囲の p 値は、Welch の自由度が 2 未満のとき NaN になります。その tukeyTest は、値が 1 つの群があるとすべてで NA を返します (rStats.js はほかの群の分散を併合します)。dunn.test はすべての値が等しいと停止します。rStats.js は統計量と p 値を返します (定義されないところでは NaN)。 | R: PMCMRplus, dunn.test, mvtnorm |
+| D1430 | 1.35.1 | 値がすべて欠測の群 | (`pairwiseTTest`・`pairwiseWilcoxTest`・`kwManyOneDunnTest`・`dunnettTest`・`kwManyOneConoverTest`・`williamsTest`・`shirleyWilliamsTest`、1.43.0): R は値のない群の水準を残します。`pairwise.t.test` はすべての比較を NA にし (併合した標準偏差が NA)、`pairwise.wilcox.test` と PMCMRplus の多対一の検定は止まります ("not enough 'y' observations"、"subscript out of bounds")。rStats.js はその群を、ラベルが欠測のときと同じく除き、残りを比べます。experiments/fuzz1351-na-group.R (1.43.0)。 | R: PMCMRplus |
 
 <a id="r-fails-effect-sizes-and-power"></a>
 
@@ -1311,7 +1313,7 @@ rStats.js が意図して R と違う: 入出力、既定値、より厳しい�
 | D1185 | 1.35.1 | 意味のない入力での管理図 | (`qcc`、`cusum`、`ewma`、`processCapability`; 1.35.1): 値のない R または xbar 管理図の群 (qcc の範囲は警告つきで −Inf、rStats.js は NaN、sigma を推定する場合はエラー)、0 未満の std.dev、または 0 以下の nsigmas (qcc の ewma は絶対値をとって限界を入れ替え、その能力指標は NaN または符号が誤り)、1 群の cusum (qcc は 1 つの統計量に 2 つの値、0 と NaN を返す)、群のサイズを超える中心の np 管理図 (そこでは qcc の確率限界、rStats.js は NaN): rStats.js ではエラーまたは NaN です (D0401 と同じ)。 | R: qcc |
 | D1186 | 1.35.1 | sizes を指定した、群ごとに 1 つの値の cusum と ewma | : rStats.js は sigma を個々の値の方法 (既定は MR、SD。標準誤差ではサイズを使う) から取ります。qcc は値を xbar 管理図の群平均として扱い、群の方法 (既定は UWAVE-R) を 1 つの値の群に適用します (sigma は 0)。 | R: qcc |
 | D1217 | 1.35.1 | 欠測値のある lowess | (`lowess`, 1.35.1): rStats.js ではエラーです。R は NA を平滑化せずに入力を返します。 | R: R 本体 |
-| D1423 | 1.35.1 | 欠測を除くと残りが足りない | (`qqline`・`grubbsTest`・`moodTest`・`brunnerMunzelTest`・`cohensD`・`hedgesG`・`blandAltman`・`ns`、1.43.0): 欠測を除くと値が 0 個・1 個になる、または標本が空になるとき、R は NA・NaN や意味のない数を返します (すべて NA のデータの `qqline`、1 値の `grubbs.test`、空の標本の `mood.test` と lawstat の `brunner.munzel.test`、effectsize の `cohens_d` と `hedges_g`、組が 2 つ未満の BlandAltmanLeh、1 値の `ns`)。rStats.js は、欠測のない同じデータと同じくエラーで止まります (D0401)。experiments/fuzz1351-na-vec.R (1.43.0)。 | 一致度・信頼性・因子分析, 効果量・検出力・標本サイズ, 検定, 平滑化; R: BlandAltmanLeh, effectsize, lawstat |
+| D1423 | 1.35.1 | 欠測を除くと残りが足りない | (`qqline`・`grubbsTest`・`moodTest`・`brunnerMunzelTest`・`cohensD`・`hedgesG`・`blandAltman`・`ns`・`pairwiseTTest`・`pairwiseWilcoxTest`、1.43.0): 欠測を除くと値が 0 個・1 個になる、または標本が空になるとき、R は NA・NaN や意味のない数を返します (すべて NA のデータの `qqline`、1 値の `grubbs.test`、空の標本の `mood.test` と lawstat の `brunner.munzel.test`、effectsize の `cohens_d` と `hedges_g`、組が 2 つ未満の BlandAltmanLeh、1 値の `ns`、群が 1 つしか残らない `pairwise.t.test` と `pairwise.wilcox.test` の空の表)。rStats.js は、欠測のない同じデータと同じくエラーで止まります (D0401)。experiments/fuzz1351-na-vec.R (1.43.0)。 | 一致度・信頼性・因子分析, 効果量・検出力・標本サイズ, 検定, 多重比較, 平滑化; R: BlandAltmanLeh, effectsize, lawstat |
 | D1429 | 1.35.1 | 欠測のある ksmooth | (`ksmooth`、1.43.0): R の `ksmooth` は評価点のうち、ある点から先を NA に、その前を値にします(x を並べるとき NA を最後に置く)。rStats.js はすべての点で NaN を返します (`mean` と同じく欠測が伝わる)。experiments/fuzz1351-na-vec.R (1.43.0)。 | 平滑化; R: R 本体 |
 
 <a id="design-choice-data-frames"></a>

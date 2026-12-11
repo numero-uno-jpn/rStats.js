@@ -1,0 +1,1145 @@
+{
+  "$comment": "The covering arrays of experiments/fuzz1351-na-group.R (1.43.0 stage 3, briefs/na-143.ja.md section 3), written by node experiments/na143-arrays.mjs: per function the place of the missing values (extra factor naPlace, or naArg: the argument that gets one), their kind (naKind: default R's NA, or NaN; group labels and data frame columns: null, NaN or undefined in rStats.js) and the option naAction where the function has one.",
+  "seeds": [
+    1431003
+  ],
+  "functions": {
+    "kruskal.test": {
+      "export": "kruskalTest",
+      "factors": [
+        "naPlace",
+        "naKind",
+        "form",
+        "naAction"
+      ],
+      "extra": {
+        "naPlace": [
+          "default",
+          "label",
+          "both",
+          "group",
+          "xthree",
+          "onegroup"
+        ],
+        "naKind": [
+          "default",
+          "NaN",
+          "undefined"
+        ],
+        "form": [
+          "default",
+          "formula"
+        ]
+      },
+      "custom": [
+        "naAction"
+      ],
+      "r": {
+        "naAction": "na.action"
+      },
+      "levels": {
+        "naAction": [
+          "omit",
+          "fail"
+        ]
+      },
+      "forbidden": [
+        {
+          "levels": {
+            "form": "default",
+            "naAction": "omit"
+          },
+          "reason": "naAction is an option of the formula form"
+        },
+        {
+          "levels": {
+            "form": "default",
+            "naAction": "fail"
+          },
+          "reason": "naAction is an option of the formula form"
+        }
+      ]
+    },
+    "fligner.test": {
+      "export": "flignerTest",
+      "factors": [
+        "naPlace",
+        "naKind",
+        "form",
+        "naAction"
+      ],
+      "extra": {
+        "naPlace": [
+          "default",
+          "label",
+          "both",
+          "group",
+          "xthree",
+          "onegroup"
+        ],
+        "naKind": [
+          "default",
+          "NaN",
+          "undefined"
+        ],
+        "form": [
+          "default",
+          "formula"
+        ]
+      },
+      "custom": [
+        "naAction"
+      ],
+      "r": {
+        "naAction": "na.action"
+      },
+      "levels": {
+        "naAction": [
+          "omit",
+          "fail"
+        ]
+      },
+      "forbidden": [
+        {
+          "levels": {
+            "form": "default",
+            "naAction": "omit"
+          },
+          "reason": "naAction is an option of the formula form"
+        },
+        {
+          "levels": {
+            "form": "default",
+            "naAction": "fail"
+          },
+          "reason": "naAction is an option of the formula form"
+        }
+      ]
+    },
+    "oneway.test": {
+      "export": "onewayTest",
+      "factors": [
+        "naPlace",
+        "naKind",
+        "form",
+        "naAction"
+      ],
+      "extra": {
+        "naPlace": [
+          "default",
+          "label",
+          "both",
+          "group",
+          "xthree",
+          "onegroup"
+        ],
+        "naKind": [
+          "default",
+          "NaN",
+          "undefined"
+        ],
+        "form": [
+          "default",
+          "formula"
+        ]
+      },
+      "custom": [
+        "naAction"
+      ],
+      "r": {
+        "naAction": "na.action"
+      },
+      "levels": {
+        "naAction": [
+          "omit",
+          "fail"
+        ]
+      },
+      "forbidden": [
+        {
+          "levels": {
+            "form": "default",
+            "naAction": "omit"
+          },
+          "reason": "naAction is an option of the formula form"
+        },
+        {
+          "levels": {
+            "form": "default",
+            "naAction": "fail"
+          },
+          "reason": "naAction is an option of the formula form"
+        }
+      ]
+    },
+    "bartlett.test": {
+      "export": "bartlettTest",
+      "factors": [
+        "naPlace",
+        "naKind",
+        "naAction"
+      ],
+      "extra": {
+        "naPlace": [
+          "default",
+          "label",
+          "both",
+          "group",
+          "xthree",
+          "onegroup"
+        ],
+        "naKind": [
+          "default",
+          "NaN",
+          "undefined"
+        ]
+      },
+      "custom": [
+        "naAction"
+      ],
+      "r": {
+        "naAction": "na.action"
+      },
+      "levels": {
+        "naAction": [
+          "omit",
+          "fail"
+        ]
+      }
+    },
+    "aov": {
+      "export": "aov",
+      "factors": [
+        "naPlace",
+        "naKind"
+      ],
+      "extra": {
+        "naPlace": [
+          "default",
+          "label",
+          "both",
+          "group",
+          "xthree",
+          "onegroup"
+        ],
+        "naKind": [
+          "default",
+          "NaN",
+          "undefined"
+        ]
+      }
+    },
+    "TukeyHSD": {
+      "export": "TukeyHSD",
+      "factors": [
+        "naPlace",
+        "naKind"
+      ],
+      "extra": {
+        "naPlace": [
+          "default",
+          "label",
+          "both",
+          "group",
+          "xthree",
+          "onegroup"
+        ],
+        "naKind": [
+          "default",
+          "NaN",
+          "undefined"
+        ]
+      }
+    },
+    "pairwise.t.test": {
+      "export": "pairwiseTTest",
+      "factors": [
+        "naPlace",
+        "naKind"
+      ],
+      "extra": {
+        "naPlace": [
+          "default",
+          "label",
+          "both",
+          "group",
+          "xthree",
+          "onegroup"
+        ],
+        "naKind": [
+          "default",
+          "NaN",
+          "undefined"
+        ]
+      }
+    },
+    "pairwise.wilcox.test": {
+      "export": "pairwiseWilcoxTest",
+      "factors": [
+        "naPlace",
+        "naKind"
+      ],
+      "extra": {
+        "naPlace": [
+          "default",
+          "label",
+          "both",
+          "group",
+          "xthree",
+          "onegroup"
+        ],
+        "naKind": [
+          "default",
+          "NaN",
+          "undefined"
+        ]
+      }
+    },
+    "leveneTest": {
+      "export": "leveneTest",
+      "factors": [
+        "naPlace",
+        "naKind"
+      ],
+      "extra": {
+        "naPlace": [
+          "default",
+          "label",
+          "both",
+          "group",
+          "xthree",
+          "onegroup"
+        ],
+        "naKind": [
+          "default",
+          "NaN",
+          "undefined"
+        ]
+      }
+    },
+    "dunn.test": {
+      "export": "dunnTest",
+      "factors": [
+        "naPlace",
+        "naKind"
+      ],
+      "extra": {
+        "naPlace": [
+          "default",
+          "label",
+          "both",
+          "group",
+          "xthree",
+          "onegroup"
+        ],
+        "naKind": [
+          "default",
+          "NaN",
+          "undefined"
+        ]
+      }
+    },
+    "kwAllPairsDunnTest": {
+      "export": "kwAllPairsDunnTest",
+      "factors": [
+        "naPlace",
+        "naKind"
+      ],
+      "extra": {
+        "naPlace": [
+          "default",
+          "label",
+          "both",
+          "group",
+          "xthree",
+          "onegroup"
+        ],
+        "naKind": [
+          "default",
+          "NaN",
+          "undefined"
+        ]
+      }
+    },
+    "kwManyOneDunnTest": {
+      "export": "kwManyOneDunnTest",
+      "factors": [
+        "naPlace",
+        "naKind"
+      ],
+      "extra": {
+        "naPlace": [
+          "default",
+          "label",
+          "both",
+          "group",
+          "xthree",
+          "onegroup"
+        ],
+        "naKind": [
+          "default",
+          "NaN",
+          "undefined"
+        ]
+      }
+    },
+    "dunnettTest": {
+      "export": "dunnettTest",
+      "factors": [
+        "naPlace",
+        "naKind"
+      ],
+      "extra": {
+        "naPlace": [
+          "default",
+          "label",
+          "both",
+          "group",
+          "xthree",
+          "onegroup"
+        ],
+        "naKind": [
+          "default",
+          "NaN",
+          "undefined"
+        ]
+      }
+    },
+    "gamesHowellTest": {
+      "export": "gamesHowellTest",
+      "factors": [
+        "naPlace",
+        "naKind"
+      ],
+      "extra": {
+        "naPlace": [
+          "default",
+          "label",
+          "both",
+          "group",
+          "xthree",
+          "onegroup"
+        ],
+        "naKind": [
+          "default",
+          "NaN",
+          "undefined"
+        ]
+      }
+    },
+    "tukeyTest": {
+      "export": "tukeyTest",
+      "factors": [
+        "naPlace",
+        "naKind"
+      ],
+      "extra": {
+        "naPlace": [
+          "default",
+          "label",
+          "both",
+          "group",
+          "xthree",
+          "onegroup"
+        ],
+        "naKind": [
+          "default",
+          "NaN",
+          "undefined"
+        ]
+      }
+    },
+    "manyOneUTest": {
+      "export": "manyOneUTest",
+      "factors": [
+        "naPlace",
+        "naKind"
+      ],
+      "extra": {
+        "naPlace": [
+          "default",
+          "label",
+          "both",
+          "group",
+          "xthree",
+          "onegroup"
+        ],
+        "naKind": [
+          "default",
+          "NaN",
+          "undefined"
+        ]
+      }
+    },
+    "kwAllPairsConoverTest": {
+      "export": "kwAllPairsConoverTest",
+      "factors": [
+        "naPlace",
+        "naKind"
+      ],
+      "extra": {
+        "naPlace": [
+          "default",
+          "label",
+          "both",
+          "group",
+          "xthree",
+          "onegroup"
+        ],
+        "naKind": [
+          "default",
+          "NaN",
+          "undefined"
+        ]
+      }
+    },
+    "kwManyOneConoverTest": {
+      "export": "kwManyOneConoverTest",
+      "factors": [
+        "naPlace",
+        "naKind"
+      ],
+      "extra": {
+        "naPlace": [
+          "default",
+          "label",
+          "both",
+          "group",
+          "xthree",
+          "onegroup"
+        ],
+        "naKind": [
+          "default",
+          "NaN",
+          "undefined"
+        ]
+      }
+    },
+    "kwAllPairsNemenyiTest": {
+      "export": "kwAllPairsNemenyiTest",
+      "factors": [
+        "naPlace",
+        "naKind"
+      ],
+      "extra": {
+        "naPlace": [
+          "default",
+          "label",
+          "both",
+          "group",
+          "xthree",
+          "onegroup"
+        ],
+        "naKind": [
+          "default",
+          "NaN",
+          "undefined"
+        ]
+      }
+    },
+    "williamsTest": {
+      "export": "williamsTest",
+      "factors": [
+        "naPlace",
+        "naKind"
+      ],
+      "extra": {
+        "naPlace": [
+          "default",
+          "label",
+          "both",
+          "group",
+          "xthree",
+          "onegroup"
+        ],
+        "naKind": [
+          "default",
+          "NaN",
+          "undefined"
+        ]
+      }
+    },
+    "shirleyWilliamsTest": {
+      "export": "shirleyWilliamsTest",
+      "factors": [
+        "naPlace",
+        "naKind"
+      ],
+      "extra": {
+        "naPlace": [
+          "default",
+          "label",
+          "both",
+          "group",
+          "xthree",
+          "onegroup"
+        ],
+        "naKind": [
+          "default",
+          "NaN",
+          "undefined"
+        ]
+      }
+    },
+    "scheffeTest": {
+      "export": "scheffeTest",
+      "factors": [
+        "naPlace",
+        "naKind"
+      ],
+      "extra": {
+        "naPlace": [
+          "default",
+          "label",
+          "both",
+          "group",
+          "xthree",
+          "onegroup"
+        ],
+        "naKind": [
+          "default",
+          "NaN",
+          "undefined"
+        ]
+      }
+    },
+    "ScheffeTest": {
+      "export": "scheffePostHoc",
+      "factors": [
+        "naPlace",
+        "naKind"
+      ],
+      "extra": {
+        "naPlace": [
+          "default",
+          "label",
+          "both",
+          "group",
+          "xthree",
+          "onegroup"
+        ],
+        "naKind": [
+          "default",
+          "NaN",
+          "undefined"
+        ]
+      }
+    },
+    "dscfAllPairsTest": {
+      "export": "dscfAllPairsTest",
+      "factors": [
+        "naPlace",
+        "naKind"
+      ],
+      "extra": {
+        "naPlace": [
+          "default",
+          "label",
+          "both",
+          "group",
+          "xthree",
+          "onegroup"
+        ],
+        "naKind": [
+          "default",
+          "NaN",
+          "undefined"
+        ]
+      }
+    },
+    "tamhaneT2Test": {
+      "export": "tamhaneT2Test",
+      "factors": [
+        "naPlace",
+        "naKind"
+      ],
+      "extra": {
+        "naPlace": [
+          "default",
+          "label",
+          "both",
+          "group",
+          "xthree",
+          "onegroup"
+        ],
+        "naKind": [
+          "default",
+          "NaN",
+          "undefined"
+        ]
+      }
+    },
+    "JonckheereTerpstraTest": {
+      "export": "jonckheereTest",
+      "factors": [
+        "naPlace",
+        "naKind"
+      ],
+      "extra": {
+        "naPlace": [
+          "default",
+          "label",
+          "both",
+          "group",
+          "xthree",
+          "onegroup"
+        ],
+        "naKind": [
+          "default",
+          "NaN",
+          "undefined"
+        ]
+      }
+    },
+    "tapply": {
+      "export": "tapply",
+      "factors": [
+        "naPlace",
+        "naKind"
+      ],
+      "extra": {
+        "naPlace": [
+          "default",
+          "label",
+          "both",
+          "group",
+          "xthree",
+          "onegroup"
+        ],
+        "naKind": [
+          "default",
+          "NaN",
+          "undefined"
+        ]
+      }
+    },
+    "survdiff": {
+      "export": "survdiff",
+      "factors": [
+        "naPlace",
+        "naKind"
+      ],
+      "extra": {
+        "naPlace": [
+          "default",
+          "label",
+          "both",
+          "group",
+          "xthree",
+          "onegroup"
+        ],
+        "naKind": [
+          "default",
+          "NaN",
+          "undefined"
+        ]
+      }
+    },
+    "t.test": {
+      "export": "tTest",
+      "factors": [
+        "naPlace",
+        "naKind",
+        "naAction"
+      ],
+      "extra": {
+        "naPlace": [
+          "default",
+          "label",
+          "both",
+          "group",
+          "xthree",
+          "onegroup"
+        ],
+        "naKind": [
+          "default",
+          "NaN",
+          "undefined"
+        ]
+      },
+      "custom": [
+        "naAction"
+      ],
+      "r": {
+        "naAction": "na.action"
+      },
+      "levels": {
+        "naAction": [
+          "omit",
+          "fail"
+        ]
+      }
+    },
+    "wilcox.test": {
+      "export": "wilcoxTest",
+      "factors": [
+        "naPlace",
+        "naKind",
+        "naAction"
+      ],
+      "extra": {
+        "naPlace": [
+          "default",
+          "label",
+          "both",
+          "group",
+          "xthree",
+          "onegroup"
+        ],
+        "naKind": [
+          "default",
+          "NaN",
+          "undefined"
+        ]
+      },
+      "custom": [
+        "naAction"
+      ],
+      "r": {
+        "naAction": "na.action"
+      },
+      "levels": {
+        "naAction": [
+          "omit",
+          "fail"
+        ]
+      }
+    },
+    "var.test": {
+      "export": "varTest",
+      "factors": [
+        "naPlace",
+        "naKind",
+        "naAction"
+      ],
+      "extra": {
+        "naPlace": [
+          "default",
+          "label",
+          "both",
+          "group",
+          "xthree",
+          "onegroup"
+        ],
+        "naKind": [
+          "default",
+          "NaN",
+          "undefined"
+        ]
+      },
+      "custom": [
+        "naAction"
+      ],
+      "r": {
+        "naAction": "na.action"
+      },
+      "levels": {
+        "naAction": [
+          "omit",
+          "fail"
+        ]
+      }
+    },
+    "ansari.test": {
+      "export": "ansariTest",
+      "factors": [
+        "naPlace",
+        "naKind",
+        "naAction"
+      ],
+      "extra": {
+        "naPlace": [
+          "default",
+          "label",
+          "both",
+          "group",
+          "xthree",
+          "onegroup"
+        ],
+        "naKind": [
+          "default",
+          "NaN",
+          "undefined"
+        ]
+      },
+      "custom": [
+        "naAction"
+      ],
+      "r": {
+        "naAction": "na.action"
+      },
+      "levels": {
+        "naAction": [
+          "omit",
+          "fail"
+        ]
+      }
+    },
+    "mood.test": {
+      "export": "moodTest",
+      "factors": [
+        "naPlace",
+        "naKind",
+        "naAction"
+      ],
+      "extra": {
+        "naPlace": [
+          "default",
+          "label",
+          "both",
+          "group",
+          "xthree",
+          "onegroup"
+        ],
+        "naKind": [
+          "default",
+          "NaN",
+          "undefined"
+        ]
+      },
+      "custom": [
+        "naAction"
+      ],
+      "r": {
+        "naAction": "na.action"
+      },
+      "levels": {
+        "naAction": [
+          "omit",
+          "fail"
+        ]
+      }
+    },
+    "ks.test": {
+      "export": "ksTest",
+      "factors": [
+        "naPlace",
+        "naKind",
+        "naAction"
+      ],
+      "extra": {
+        "naPlace": [
+          "default",
+          "label",
+          "both",
+          "group",
+          "xthree",
+          "onegroup"
+        ],
+        "naKind": [
+          "default",
+          "NaN",
+          "undefined"
+        ]
+      },
+      "custom": [
+        "naAction"
+      ],
+      "r": {
+        "naAction": "na.action"
+      },
+      "levels": {
+        "naAction": [
+          "omit",
+          "fail"
+        ]
+      }
+    },
+    "friedman.test": {
+      "export": "friedmanTest",
+      "factors": [
+        "naPlace",
+        "naKind",
+        "naAction"
+      ],
+      "extra": {
+        "naPlace": [
+          "default",
+          "label",
+          "block",
+          "blockall",
+          "three"
+        ],
+        "naKind": [
+          "default",
+          "NaN",
+          "undefined"
+        ]
+      },
+      "custom": [
+        "naAction"
+      ],
+      "r": {
+        "naAction": "na.action"
+      },
+      "levels": {
+        "naAction": [
+          "omit",
+          "fail"
+        ]
+      }
+    },
+    "quade.test": {
+      "export": "quadeTest",
+      "factors": [
+        "naPlace",
+        "naKind",
+        "naAction"
+      ],
+      "extra": {
+        "naPlace": [
+          "default",
+          "label",
+          "block",
+          "blockall",
+          "three"
+        ],
+        "naKind": [
+          "default",
+          "NaN",
+          "undefined"
+        ]
+      },
+      "custom": [
+        "naAction"
+      ],
+      "r": {
+        "naAction": "na.action"
+      },
+      "levels": {
+        "naAction": [
+          "omit",
+          "fail"
+        ]
+      }
+    },
+    "frdAllPairsConoverTest": {
+      "export": "frdAllPairsConoverTest",
+      "factors": [
+        "naPlace",
+        "naKind"
+      ],
+      "extra": {
+        "naPlace": [
+          "default",
+          "label",
+          "block",
+          "blockall",
+          "three"
+        ],
+        "naKind": [
+          "default",
+          "NaN",
+          "undefined"
+        ]
+      }
+    },
+    "frdAllPairsNemenyiTest": {
+      "export": "frdAllPairsNemenyiTest",
+      "factors": [
+        "naPlace",
+        "naKind"
+      ],
+      "extra": {
+        "naPlace": [
+          "default",
+          "label",
+          "block",
+          "blockall",
+          "three"
+        ],
+        "naKind": [
+          "default",
+          "NaN",
+          "undefined"
+        ]
+      }
+    },
+    "frdManyOneNemenyiTest": {
+      "export": "frdManyOneNemenyiTest",
+      "factors": [
+        "naPlace",
+        "naKind"
+      ],
+      "extra": {
+        "naPlace": [
+          "default",
+          "label",
+          "block",
+          "blockall",
+          "three"
+        ],
+        "naKind": [
+          "default",
+          "NaN",
+          "undefined"
+        ]
+      }
+    },
+    "pageTest": {
+      "export": "pageTest",
+      "factors": [
+        "naPlace",
+        "naKind"
+      ],
+      "extra": {
+        "naPlace": [
+          "default",
+          "label",
+          "block",
+          "blockall",
+          "three"
+        ],
+        "naKind": [
+          "default",
+          "NaN",
+          "undefined"
+        ]
+      }
+    },
+    "chisq.test": {
+      "export": "chisqTest",
+      "factors": [
+        "naPlace",
+        "naKind"
+      ],
+      "extra": {
+        "naPlace": [
+          "default",
+          "y",
+          "same",
+          "diff",
+          "xall",
+          "keep2"
+        ],
+        "naKind": [
+          "default",
+          "NaN",
+          "undefined"
+        ]
+      }
+    },
+    "mcnemar.test": {
+      "export": "mcnemarTest",
+      "factors": [
+        "naPlace",
+        "naKind"
+      ],
+      "extra": {
+        "naPlace": [
+          "default",
+          "y",
+          "same",
+          "diff",
+          "xall",
+          "keep2"
+        ],
+        "naKind": [
+          "default",
+          "NaN",
+          "undefined"
+        ]
+      }
+    }
+  }
+}

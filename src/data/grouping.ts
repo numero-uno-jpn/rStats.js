@@ -52,7 +52,8 @@ interface Grouping {
   cells: number[];
 }
 
-const isMissing = (v: Label): boolean => v === null || (typeof v === "number" && Number.isNaN(v));
+// (undefined too, as a missing group label of the tests: src/htest/groups.ts, 1.43.0)
+const isMissing = (v: Label): boolean => v === null || v === undefined || (typeof v === "number" && Number.isNaN(v));
 
 const levelOrder = (a: GroupingLevel, b: GroupingLevel): number =>
   typeof a === "number" ? a - (b as number) : typeof a === "string" ? compareCodePoints(a, b as string) : Number(a) - Number(b);

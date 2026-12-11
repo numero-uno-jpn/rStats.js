@@ -77,17 +77,20 @@ function convert(
     const values = Array.from(col);
     return { v: { kind: "numeric", values }, missing: values.map((x) => Number.isNaN(x)) };
   }
-  const vals = Array.from(col as ArrayLike<number | string | boolean | null>);
-  const kinds = new Set(vals.filter((x) => x !== null).map((x) => typeof x));
+  const vals = Array.from(col as ArrayLike<number | string | boolean | null | undefined>);
+  // a missing value is null, NaN or undefined in a column of any kind (as the formula's own columns,
+  // src/models/formulaExpr.ts; a NaN or undefined in a string column threw "mixes string and number values", 1.43.0)
+  const isMissing = (x: unknown): boolean => x === null || x === undefined || (typeof x === "number" && Number.isNaN(x));
+  const kinds = new Set(vals.filter((x) => !isMissing(x)).map((x) => typeof x));
   if (kinds.size > 1) throw new TypeError(`column '${name}' mixes ${[...kinds].join(" and ")} values`);
   const kind = [...kinds][0] ?? "number";
   if (kind !== "number" && kind !== "string" && kind !== "boolean") throw new TypeError(`column '${name}' has values of an unsupported type`);
   if (kind === "number" && levels === undefined) {
-    const values = vals.map((x) => (x === null ? NaN : (x as number)));
+    const values = vals.map((x) => (isMissing(x) ? NaN : (x as number)));
     return { v: { kind: "numeric", values }, missing: values.map((x) => Number.isNaN(x)) };
   }
-  const str = (x: number | string | boolean | null): string | null =>
-    x === null || (typeof x === "number" && Number.isNaN(x)) ? null : typeof x === "boolean" ? (x ? "TRUE" : "FALSE") : levelText(x);
+  const str = (x: number | string | boolean | null | undefined): string | null =>
+    isMissing(x) ? null : typeof x === "boolean" ? (x ? "TRUE" : "FALSE") : levelText(x as number | string);
   const labels = vals.map(str);
   let lev: string[];
   if (levels !== undefined) {

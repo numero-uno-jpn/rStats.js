@@ -1437,6 +1437,105 @@
       ]
     },
     {
+      "id": "D1430",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Where R is inaccurate and rStats.js is closer to the truth",
+          "Distributions"
+        ],
+        "ja": [
+          "R が不正確で、rStats.js のほうが真値に近い場合",
+          "分布"
+        ]
+      },
+      "version": "1.35.1",
+      "text": {
+        "en": "- **A group whose values are all missing** (`pairwiseTTest`, `pairwiseWilcoxTest`, `kwManyOneDunnTest`,\n  `dunnettTest`, `kwManyOneConoverTest`, `williamsTest`, `shirleyWilliamsTest`; 1.43.0): R keeps the group's level\n  with no values: `pairwise.t.test` gives NA for every comparison (its pooled standard deviation is NA), and\n  `pairwise.wilcox.test` and PMCMRplus's many-to-one tests stop (\"not enough 'y' observations\", \"subscript out of\n  bounds\"); rStats.js leaves the group out, as if its labels were missing, and compares the others.\n  experiments/fuzz1351-na-group.R (1.43.0).",
+        "ja": "- **値がすべて欠測の群** (`pairwiseTTest`・`pairwiseWilcoxTest`・`kwManyOneDunnTest`・`dunnettTest`・\n  `kwManyOneConoverTest`・`williamsTest`・`shirleyWilliamsTest`、1.43.0): R は値のない群の水準を残します。`pairwise.t.test` は\n  すべての比較を NA にし (併合した標準偏差が NA)、`pairwise.wilcox.test` と PMCMRplus の多対一の検定は止まります (\"not enough\n  'y' observations\"、\"subscript out of bounds\")。rStats.js はその群を、ラベルが欠測のときと同じく除き、残りを比べます。\n  experiments/fuzz1351-na-group.R (1.43.0)。"
+      },
+      "functions": [
+        "dunnettTest",
+        "kwManyOneConoverTest",
+        "kwManyOneDunnTest",
+        "pairwiseTTest",
+        "pairwiseWilcoxTest",
+        "shirleyWilliamsTest",
+        "williamsTest"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-fails",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "unreviewed"
+      },
+      "notes": "",
+      "tags": [
+        "area:multiple-comparisons",
+        "pkg:PMCMRplus",
+        "topic:missing",
+        "topic:output"
+      ]
+    },
+    {
+      "id": "D1431",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Where R is inaccurate and rStats.js is closer to the truth",
+          "Distributions"
+        ],
+        "ja": [
+          "R が不正確で、rStats.js のほうが真値に近い場合",
+          "分布"
+        ]
+      },
+      "version": "1.35.1",
+      "text": {
+        "en": "- **DescTools' JonckheereTerpstraTest with a missing value** (`jonckheereTest`, 1.43.0): with an NA in x or in the\n  groups its p-value is negative (-1.74, -0.17: the exact distribution counts the missing observations); rStats.js\n  leaves the incomplete pairs out and its p-value equals that of the data without them.\n  experiments/fuzz1351-na-group.R (1.43.0).",
+        "ja": "- **欠測のある DescTools の JonckheereTerpstraTest** (`jonckheereTest`、1.43.0): x や群に NA があると p 値が負になります\n  (-1.74、-0.17。正確な分布が欠測の観測も数える)。rStats.js は欠けた組を除き、p 値はそれらを除いたデータの p 値と同じです。\n  experiments/fuzz1351-na-group.R (1.43.0)。"
+      },
+      "functions": [
+        "jonckheereTest"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-bug",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "suspected",
+        "basis": "a p-value below 0 in DescTools' own output (experiments/fuzz1351-na-group.json)"
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "unreviewed"
+      },
+      "notes": "",
+      "tags": [
+        "area:hypothesis-tests",
+        "pkg:DescTools",
+        "topic:exact",
+        "topic:missing",
+        "topic:p-values"
+      ]
+    },
+    {
       "id": "D1116",
       "kind": "item",
       "section": {

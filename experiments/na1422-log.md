@@ -195,3 +195,23 @@ glmInfluence pad as R's influence() does.
     (log_TOST and barylag stop in R), D1427 (nlminb, hessian, jacobian at a missing point), D1428 (qcc's xbar.one is
     NA), D1429 (ksmooth's NA from some point on). metamean's tau2 (REML) 3e-6 apart: tolerance 1e-5 for tau2.
     No rStats.js error in this part.
+25. na-group (42 functions: the k-sample tests and their formula forms with naAction, the post hoc tests of
+    PMCMRplus, dunn.test, DescTools, car, TukeyHSD, pairwise tests, tapply, survdiff, the two-sample formula tests
+    with naAction, the block designs friedman, quade (naAction), frd*, pageTest, chisq.test and mcnemar.test of two
+    label vectors): 741 cases, R 29 s. The label's kind (null, NaN, undefined) is recorded in the input (naKind),
+    since R's label is always NA.
+    - First run: 83 differing cases. rStats.js errors found and fixed:
+      (a) a NaN or undefined in a string column of a data frame threw "column 'g' mixes string and number values"
+          (or "... undefined values") in every formula function that builds a model frame, although the data frame's
+          documentation names NaN as a missing value and the formula's own column reader (formulaExpr.ts) already
+          took both: src/models/modelFrame.ts convert() and src/descriptive/xtabs.ts factorOf() now treat null,
+          NaN and undefined as missing in a column of any kind;
+      (b) chisqTest(x, y) of two label vectors refused a NaN label ("factor values must be strings"): missing now;
+      (c) tapply's index refused undefined ("index mixes string and undefined labels"): src/data/grouping.ts treats
+          it as missing (as the tests' group labels, src/htest/groups.ts).
+    - Dead end: mcnemar.test was called with factor(h, c("u", "v")) in R (levels given), which gives a value with
+      one level left where rStats.js (no levels option) and R's plain call stop; the R call is now plain.
+    - Then 45 cases in 12 kinds, all known: D0678/D1325 (pageTest stops on a missing value), D1423 (one group left in
+      the pairwise tests; the entry extended), and new: D1430 (r-fails: a group whose values are all missing: R keeps
+      its level, NA p-values or an error), D1431 (r-bug, suspected: DescTools' JonckheereTerpstraTest gives a negative
+      p-value with any missing value; the known checks that rStats.js's result is that of the complete pairs).

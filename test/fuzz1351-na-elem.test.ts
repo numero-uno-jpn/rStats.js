@@ -10,7 +10,7 @@ import type { Fields } from "./helpers/degenerate.js";
 
 const EXP = "fuzz1351-na-elem";
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
-const A = R as unknown as Record<string, (...a: any[]) => any>;
+const A: any = R;
 type In = Record<string, unknown>;
 const n1 = (v: unknown): number => nums(v)[0]!;
 const OPT = { tol: 1e-10, warnings: false };

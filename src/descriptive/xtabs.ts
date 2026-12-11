@@ -111,10 +111,11 @@ type Raw = DataFrame[string];
 /** A column as level labels (null for a missing value) and its levels */
 function factorOf(name: string, col: Raw, given: readonly string[] | undefined): { labels: (string | null)[]; levels: string[] } {
   const vals = Array.from(col as ArrayLike<number | string | boolean | null>);
-  const kinds = new Set(vals.filter((x) => x !== null && !(typeof x === "number" && Number.isNaN(x))).map((x) => typeof x));
+  // (null, NaN or undefined is missing, as in the model frame: src/models/modelFrame.ts)
+  const missing = (x: unknown): boolean => x === null || x === undefined || (typeof x === "number" && Number.isNaN(x));
+  const kinds = new Set(vals.filter((x) => !missing(x)).map((x) => typeof x));
   if (kinds.size > 1) throw new TypeError(`column '${name}' mixes ${[...kinds].join(" and ")} values`);
   const kind = [...kinds][0] ?? "number";
-  const missing = (x: unknown): boolean => x === null || (typeof x === "number" && Number.isNaN(x));
   if (kind === "number") {
     const nums = numberLevels(vals.map((x) => (missing(x) ? NaN : (x as number))));
     const labels = nums.map((v) => (Number.isNaN(v) ? null : levelText(v)));
