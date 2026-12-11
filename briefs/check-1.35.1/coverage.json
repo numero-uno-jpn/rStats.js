@@ -473,12 +473,12 @@
  "totals": {
   "functions": 830,
   "uncoveredFunctions": 1,
-  "keys": 3085,
-  "uncoveredKeys": 238,
-  "values": 2064,
-  "uncoveredValues": 266,
-  "pairs": 485851,
-  "uncoveredPairs": 98933,
+  "keys": 3083,
+  "uncoveredKeys": 236,
+  "values": 2060,
+  "uncoveredValues": 262,
+  "pairs": 485656,
+  "uncoveredPairs": 98779,
   "triples": 181607,
   "uncoveredTriples": 66773,
   "axisGaps": 3317,
@@ -670,12 +670,12 @@
   "tests": {
    "functions": 262,
    "uncoveredFunctions": 1,
-   "keys": 1145,
-   "uncoveredKeys": 140,
-   "values": 1037,
-   "uncoveredValues": 107,
-   "pairs": 174155,
-   "uncoveredPairs": 51016,
+   "keys": 1143,
+   "uncoveredKeys": 138,
+   "values": 1033,
+   "uncoveredValues": 103,
+   "pairs": 173960,
+   "uncoveredPairs": 50862,
    "triples": 55334,
    "uncoveredTriples": 22034,
    "axisGaps": 1313,
@@ -1459,10 +1459,6 @@
     "nMinus1"
    ],
    [
-    "corTest",
-    "naAction"
-   ],
-   [
     "coxph",
     "tt"
    ],
@@ -1705,10 +1701,6 @@
    [
     "pairwiseTTest",
     "paired"
-   ],
-   [
-    "pairwiseWilcoxTest",
-    "naAction"
    ],
    [
     "pairwiseWilcoxTest",
@@ -2792,16 +2784,6 @@
     "response"
    ],
    [
-    "corTest",
-    "naAction",
-    "fail"
-   ],
-   [
-    "corTest",
-    "naAction",
-    "omit"
-   ],
-   [
     "factanal",
     "scores",
     "Bartlett"
@@ -3040,16 +3022,6 @@
     "metainf",
     "methodTauCi",
     "QP"
-   ],
-   [
-    "pairwiseWilcoxTest",
-    "naAction",
-    "fail"
-   ],
-   [
-    "pairwiseWilcoxTest",
-    "naAction",
-    "omit"
    ],
    [
     "pairwiseWilcoxTest",
@@ -4355,8 +4327,8 @@
     "5134da5a8c04"
    ],
    "pairwiseWilcoxTest": [
-    1417,
-    "0356ee4446f6"
+    1263,
+    "c7163c8a1c7c"
    ],
    "poissonTest": [
     481,
@@ -27958,15 +27930,12 @@
     "exact": 97,
     "confLevel": 94,
     "continuity": 93,
-    "naAction": 0,
     "method": 115
    },
    "values": {
     "alternative=greater": 35,
     "alternative=less": 33,
     "alternative=two.sided": 25,
-    "naAction=fail": 0,
-    "naAction=omit": 0,
     "method=kendall": 38,
     "method=pearson": 23,
     "method=spearman": 54
@@ -34528,7 +34497,6 @@
    "direct": 96,
    "via": 0,
    "keys": {
-    "naAction": 0,
     "mu": 0,
     "paired": 0,
     "exact": 49,
@@ -34539,8 +34507,6 @@
     "alternative": 38
    },
    "values": {
-    "naAction=fail": 0,
-    "naAction=omit": 0,
     "correct=0": 0,
     "correct=1": 0,
     "correct=2": 0,
@@ -34579,11 +34545,11 @@
     "scaleTiny",
     "pow2"
    ],
-   "factors": 21,
+   "factors": 20,
    "groups": 0,
    "pairs": {
-    "total": 2159,
-    "uncovered": 1417
+    "total": 1964,
+    "uncovered": 1263
    },
    "triples": {
     "total": 0,
