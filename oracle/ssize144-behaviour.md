@@ -126,7 +126,7 @@ independent brute-force sum in base R (dbinom over every outcome for small n and
   each with an options object named after EZR's screen and a result with EZR's rounded sizes (n1, n2, total) and the
   unrounded value. TSDoc and the guide's chapter map each to EZR's menu item and ReactiveStat's ID.
 
-## 6. Choices (3, 4, 5 and 9 confirmed by the owner as recommended on 2026-12-11; 1, 2, 6, 7, 8, 10 and 11 to be confirmed)
+## 6. Choices (1, 2, 3, 4, 5, 8, 9 and 11 confirmed by the owner as recommended on 2026-12-11; 7 settled by the check in R; 6 and 10 open)
 
 1. Names as in section 5 (camelCase of R's names; NIS → Nis as glm.nb → glmNb; McNemar.Test → mcnemarSampleSize;
    EZR's with the prefix `ezr`).
@@ -145,6 +145,9 @@ independent brute-force sum in base R (dbinom over every outcome for small n and
    11, 12, 6); the others mapped in the docs.
 9. Selection design ties: **random tie-break including the all-zero tie** by default (Simon et al.), and an option
    `ties: "ezr"` that leaves out the all-zero tie to match EZR's screen.
-10. EZR's power forms: as EZR (two-sided without the other tail), stated in the TSDoc; the paired item is `powerTTest`.
+10. EZR's power forms: two-sided without the other tail in EZR. The owner's remark (2026-12-11): EZR's author is a
+    physician, not a statistician, so EZR is not to be taken as the standard. Proposed (to be confirmed): both tails by
+    default, EZR's one tail through the same option as Choice 9 (`ezr: true` style), and every place where EZR departs
+    from the textbook method listed in the TSDoc; the paired item is `powerTTest`.
 11. Solved values (wpCorrelation, wpRmanova): solved tightly (not R's 1.22e-4 tolerance); the tests compare R's solved
     values with a tolerance of 1e-4 relative.
