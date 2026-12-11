@@ -34,3 +34,4 @@
   (3.6e-9 and 2.0e-5 relative). EZR's power forms for items 3, 4, 8, 11 give back 0.8 at the unrounded sample size
   (both sidednesses); the paired example 0.929 is power.t.test's 0.928610. Choices 10 and 11 added to the specification.
 - Choices 1, 2, 8, 11 confirmed as recommended. Choice 10: the owner noted that EZR's author is a physician, not a statistician (EZR is not the standard); proposed both tails by default with an EZR option, to be confirmed. Choice 6: the owner asked for details.
+- Choices 6, 8, 9, 10 settled (the owner, 2026-12-11): EZR only shows the range to cover, its numbers are not reproduced (no ezr* functions, no EZR options); degenerate WebPower inputs are errors, scalars only. Stage 1 done: oracle/ssize144-behaviour.md.

@@ -79,75 +79,66 @@ R's default tolerance (≈ 1.22e-4): WebPower's solved n = 83.949316617505147 ag
 (3.6e-9), r = 0.38380743139539009 against 0.383815153767 (2.0e-5) (Choice 11). Ranges: n in (4 + p, 1e7); r in (0, 1)
 two-sided (the absolute value of a given r is used), (−1, 1) one-sided.
 
-## 3. EZR 1.71 (answer 2; the book's 7 numbers reproduced)
+## 3. EZR 1.71 and ReactiveStat: the range to cover (not the numbers)
 
-| EZR item | formula (answer 2) | covered by |
-| --- | --- | --- |
-| 1 single-arm phase II | clinfun's ph2single / ph2simon | existing `ph2single`, `ph2simon` |
-| 2 CI width of a proportion | epi.sssimpleestb, epsilon = width/2 | existing `epiSssimpleestb` |
-| 3 one proportion | normal approx., + 2/\|p2 − p1\| with correction, ceiling twice | new |
-| 4 two proportions | pooled p̄ under H0, ratio r = N2/N1, + (1 + r)/(r d) with correction; N2 = r N1 not rounded again | new (r = 1 without correction = `powerPropTest`) |
-| 5 two proportions, non-inferiority | pooled p̄, denominator (p1 − p2 − δ)², equal groups | new (`epiSsninfb` is another formula) |
-| 6 selection design | see section 4 | new |
-| 7 CI width of a mean | epi.sssimpleestc | existing `epiSssimpleestc` |
-| 8 two means | normal approx. (1 + 1/r)(za + zb)²(σ/Δ)², N2 = r N1 | new (`powerTTest` uses the noncentral t) |
-| 9 two means, non-inferiority | 2[(za + zb)σ/(Δ + δ)]² | new (check `epiSsninfc` in stage 2) |
-| 10 paired means | power.t.test(type = "paired") | existing `powerTTest` |
-| 11 two survival curves | exponential, uniform accrual a, total T, λ = −log S(t)/t; null and alternative variances; N1, N2 rounded separately | new |
-| 12 survival non-inferiority | lower limit as a survival rate, Δ = log(λ2/λ3); N1 = ⌈N Q1⌉, N2 = ⌈N Q2⌉ | new |
+The owner's decision (2026-12-11): EZR only shows the range to cover; rStats.js does not reproduce EZR's numbers (its
+author is a physician, not a statistician). The formulas the outside reader gave (answer 2 and the answer on the power
+forms) are kept in experiments/ as the record; where EZR departs from the textbook (two-sided powers without the other
+tail; the all-zero tie of the selection design left out) rStats.js does not follow it. Each item is covered by:
 
-EZR's power forms (the outside reader's answer, part 2): items 3, 4, 8, 10 and 11 have one (5, 9 and 12 do not). The
-two-group items take each group's size; the smaller is the base N and r the ratio of the larger to it. Normal
-approximations as the sample-size formulas solved for z_β, with α/k (k = 1 one-sided, 2 two-sided) and **without the
-other tail** in the two-sided case; item 3's correction N* = N − 2/|p1 − p0|, item 4's N* = r (N − (1 + r)/(rD)); item
-10 is power.t.test(type = "paired") (both tails; the published example 0.929 reproduced: 0.928610). At the unrounded
-sample size of items 3, 4, 8 and 11 the power comes back to 0.8 exactly (ssize144-webpower-check.txt). Open: which
-proportion goes with which group when group 1 is the larger (answer silent; to check on EZR's screen if needed).
+| EZR item (ReactiveStat) | rStats.js |
+| --- | --- |
+| 1 single-arm phase II (A) | `ph2single`, `ph2simon` |
+| 2 CI width of a proportion (B) | `epiSssimpleestb` |
+| 3 one proportion, size and power (C, D) | `pwrPTest` |
+| 4 two proportions, ratio, size and power (E, F, P) | `pwr2p2nTest`, `powerPropTest`, new `twoSampleProportionEquality` |
+| 5 two proportions, non-inferiority (G, P) | new `twoSampleProportionNis` (and `epiSsninfb`) |
+| 6 selection design (X) | new `selectionDesign` |
+| 7 CI width of a mean (H) | `epiSssimpleestc` |
+| 8 two means, ratio, size and power (I, J, Q) | `pwrT2nTest`, `powerTTest`, new `twoSampleMeanEquality` |
+| 9 two means, non-inferiority (Q) | new `twoSampleMeanNis` |
+| 10 paired means (K, L) | `powerTTest` |
+| 11 two survival curves with accrual, size and power (M, N, R) | new `twoSampleSurvivalEquality` (size), `powerCT` (power, from the event probabilities) |
+| 12 survival non-inferiority (O, R, S) | new `twoSampleSurvivalNis`, `coxNis` |
+| − McNemar (U), correlation (V), repeated-measures ANOVA (T), Cox (S) | new `mcnemarSampleSize`, `wpCorrelation`, `wpRmanova`, `coxEquality` and the rest |
 
 ## 4. Randomized phase II selection design (Simon, Wittes & Ellenberg 1985)
 
 k arms of n patients; k − 1 arms respond with p, the best with p + D; responses binomial and independent. The
 probability of a correct selection: P(X* > max Xi) + Σ_{x=0}^{n} P(X* = x) Σ_{j=1}^{k−1} C(k−1, j) P(Xi = x)^j
 P(Xi < x)^(k−1−j) / (j + 1) (ties broken at random). n is the smallest n ≥ 1 reaching the target probability. EZR
-leaves out x = 0 (a tie where every arm has no response counts as a failure; Choice 9). No R function: the oracle is an
+leaves out x = 0 (a tie where every arm has no response counts as a failure); rStats.js does not (Choice 9). No R function: the oracle is an
 independent brute-force sum in base R (dbinom over every outcome for small n and k).
 
-## 5. Proposed rStats.js API (entry /tests, files src/htest/trialSize.ts, webPower.ts, ezrSampleSize.ts)
+## 5. rStats.js API (entry /tests, files src/htest/trialSize.ts, webPower.ts, selectionDesign.ts)
 
 - TrialSize: `twoSampleProportionEquality(alpha, beta, p1, p2, k)`, `twoSampleProportionEquivalence(…, delta, margin)`,
   `twoSampleProportionNis`, `twoSampleMeanEquality`, `twoSampleMeanEquivalence`, `twoSampleMeanNis`,
   `twoSampleSurvivalEquality`, `twoSampleSurvivalEquivalence`, `twoSampleSurvivalNis`, `coxEquality`, `coxEquivalence`,
   `coxNis`, `mcnemarSampleSize` (R's `McNemar.Test`; not `mcNemarTest`, which differs from `mcnemarTest` by case
   only). Positional arguments in R's order, one unrounded number returned, nothing printed.
-- WebPower: `wpRmanova(options)`, `wpCorrelation(options)` (options as R's arguments; one of n, f/r, power left out
-  and solved for); results with R's fields.
-- EZR (Not an R function): `ezrOneProportion`, `ezrTwoProportions`, `ezrTwoProportionsNoninferiority`,
-  `ezrTwoMeans`, `ezrTwoMeansNoninferiority`, `ezrTwoSurvivals`, `ezrTwoSurvivalsNoninferiority`, `selectionDesign`,
-  each with an options object named after EZR's screen and a result with EZR's rounded sizes (n1, n2, total) and the
-  unrounded value. TSDoc and the guide's chapter map each to EZR's menu item and ReactiveStat's ID.
+- WebPower: `wpRmanova(options)`, `wpCorrelation(options)` (options as R's arguments; one of n, f/r, power (and alpha
+  for wpCorrelation) left out and solved for, tightly); results with R's fields. Scalars only; a degenerate input
+  (no between or interaction test with one group, n ≤ ng, nm = 1, nscor outside [1/(nm − 1), 1], |r| ≥ 1, n ≤ 3 + p)
+  is an error naming the cause.
+- Not an R function: `selectionDesign(options)` (p, D, k, target probability 0.90; or n given → the probability), ties
+  broken at random including the all-zero tie.
+- The guide's chapter on sample sizes: the table of section 3 (EZR's and ReactiveStat's items → rStats.js).
 
-## 6. Choices (1, 2, 3, 4, 5, 8, 9 and 11 confirmed by the owner as recommended on 2026-12-11; 7 settled by the check in R; 6 and 10 open)
+## 6. Choices (all settled on 2026-12-11; the owner's decisions)
 
-1. Names as in section 5 (camelCase of R's names; NIS → Nis as glm.nb → glmNb; McNemar.Test → mcnemarSampleSize;
-   EZR's with the prefix `ezr`).
-2. TrialSize's form: as R (positional, sample size only, unrounded). Not a power form (R has none; a later version
-   can add it).
-3. `TwoSampleProportion.Equivalence` without |delta|: **use |delta|** (Chow's formula, as TrialSize's own mean,
-   survival and Cox equivalences do); a difference record, a report to TrialSize's maintainer as a candidate.
-4. Survival gamma = 0 and gamma = λ: **use the limits** (uniform entry, as the help says); a difference record.
-5. A true difference on the null side (NIS) or |true difference| ≥ margin (equivalence): **R's value with a warning**
-   ("the true difference is on the null side: no sample size reaches the power"). Alternatives: Infinity, or R's value
-   silently.
-6. wpRmanova: degenerate inputs (ng = 1 with type 0 or 2, df ≤ 0) an error instead of NaN; scalars only (WebPower's
-   vectors for power curves are a map in the docs).
+1. Names as in section 5 (camelCase of R's names; NIS → Nis as glm.nb → glmNb; McNemar.Test → mcnemarSampleSize).
+2. TrialSize's form as R (positional, sample size only, unrounded).
+3. `TwoSampleProportion.Equivalence`: |delta| (Chow's formula); a difference record, a report to TrialSize's maintainer
+   as a candidate.
+4. Survival gamma = 0 and gamma = λ: the limits (uniform entry, as the help says); a difference record.
+5. A true difference on the null side (NIS) or |true difference| ≥ margin (equivalence): R's value with a warning
+   ("the true difference is on the null side: no sample size reaches the power").
+6. wpRmanova and wpCorrelation: degenerate inputs an error; scalars only (power curves as a map in the docs).
 7. wpCorrelation: the outside reader's formula (checked in R, section 2).
-8. EZR's items: the new functions of section 5 for every item whose numbers no existing function gives (3, 4, 5, 8, 9,
-   11, 12, 6); the others mapped in the docs.
-9. Selection design ties: **random tie-break including the all-zero tie** by default (Simon et al.), and an option
-   `ties: "ezr"` that leaves out the all-zero tie to match EZR's screen.
-10. EZR's power forms: two-sided without the other tail in EZR. The owner's remark (2026-12-11): EZR's author is a
-    physician, not a statistician, so EZR is not to be taken as the standard. Proposed (to be confirmed): both tails by
-    default, EZR's one tail through the same option as Choice 9 (`ezr: true` style), and every place where EZR departs
-    from the textbook method listed in the TSDoc; the paired item is `powerTTest`.
-11. Solved values (wpCorrelation, wpRmanova): solved tightly (not R's 1.22e-4 tolerance); the tests compare R's solved
-    values with a tolerance of 1e-4 relative.
+8. EZR (revised after the owner's remark): no functions reproducing EZR; its items covered as in section 3; the only
+   new function without an R counterpart is `selectionDesign`.
+9. Selection design: ties at random including the all-zero tie; no EZR option.
+10. Two-sided powers: both tails (no EZR option).
+11. Solved values (wpCorrelation, wpRmanova): solved tightly; the tests compare R's solved values with a tolerance of
+    1e-4 relative.

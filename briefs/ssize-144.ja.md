@@ -9,9 +9,9 @@ EZR (RcmdrPlugin.EZR 1.71 の 12 項目) と ReactiveStat (サンプルサイズ
    と McNemar 検定の近似の式 (Connor 1987、TrialSize の `McNemar.Test`)。
 2. WebPower の `wp.rmanova` (反復測定分散分析、群内・群間の主効果) と `wp.correlation`。
 3. ランダム化第 II 相の選択デザイン (Simon, Wittes & Ellenberg 1985、二項分布で厳密に)。
-4. EZR の自前の式の 4 種: 2 群の割合の非劣性、2 群の生存曲線の比較 (サンプルサイズと検出力、指数分布を仮定し登録期間・
-   試験期間を考える) とその非劣性。方法は ChatGPT (外部の読み手) への依頼の答えで確定する
-   (`experiments/ssize144-ezr-chatgpt-request.md`、ユーザーが送る)。
+4. ~~EZR の自前の式の 4 種~~ → **取りやめ** (ユーザーの決定 2026-12-11、段階 1): EZR は覆う範囲の参考だけで、EZR と同じ数を
+   出す必要はない (作者は医師で統計学者ではない)。EZR の各項目は既存の関数と範囲 1・2・3 の関数で覆う (対応表は
+   `oracle/ssize144-behaviour.md` の 3 節)。外部の読み手の答えは記録として experiments/ に残す。
 5. 照合のイメージに TrialSize と WebPower を足す (`oracle/Dockerfile.r46` の最後の層。1.43.0 の公開までは別のタグ
    `rstats-oracle-amd64:4.6.2-ssize`、公開の後に本来のタグへ。既存の fixture が変わらないことを確かめる)。
 
