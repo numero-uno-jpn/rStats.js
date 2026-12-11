@@ -21,9 +21,9 @@ R の誤りかどうかの判定・R やパッケージの作者への報告・�
 計算した場合は真の値、rStats.js の値を書きます。
 
 - [R の誤り](#r-bug) (117)
-- [R が失敗し、rStats.js は値を返す場合](#r-fails) (384)
-- [R が不正確で、rStats.js のほうが真値に近い場合](#r-inaccurate) (222)
-- [意図的な違い](#design-choice) (610)
+- [R が失敗し、rStats.js は値を返す場合](#r-fails) (385)
+- [R が不正確で、rStats.js のほうが真値に近い場合](#r-inaccurate) (223)
+- [意図的な違い](#design-choice) (612)
 - [R に合わせた挙動](#matched) (49)
 - [対応していないもの](#unsupported) (34)
 - [補足](#note) (33)
@@ -528,6 +528,7 @@ R (またはパッケージ) の結果や式が誤っている。rStats.js は�
 | D0386 |  | `power.t.test(n = 10, delta = 1e308, sd = 1e308)` など、非心度は有限だが sqrt(n / ts) × delta が溢れる delta・sd | **R:** 検出力 1 (非心度が Inf)<br>**rStats.js:** 0.56198。delta = sd = 1 と同じ検出力 (積が溢れるときだけ比 delta / sd を先に作る) | R: R 本体 |
 | D1312 | 1.35.1 | 空の行または列を持つ行列の esW2 | (`esW2`, 1.35.1): rStats.js ではそれらのセル (p0 = p = 0) は何も加えません。R の和には 0/0 があり、NaN になります。 | R: R 本体 |
 | D1332 | 1.35.1 | 対照群に相異なる時刻が 1 つのパイロットの生命表 | : powerSurvEpi は停止します ("replacement has length zero"、"non-character argument")。survival の timefix がほぼ等しい時刻を併合する場合も同じです。rStats.js は 1 行の生命表を返します。 | R: powerSurvEpi, survival |
+| D1450 | 1.44.0 | gamma = 0 とハザードに等しい gamma での TrialSize の生存の標本サイズ | (`twoSampleSurvivalEquality`、`twoSampleSurvivalEquivalence`、`twoSampleSurvivalNis`、1.44.0): R の `TwoSampleSurvival.Equality`・`.Equivalence`・`.NIS` は、ヘルプが一様な登録と呼ぶ `gamma = 0` (ヘルプの例は 0.00001 を渡す) と、`gamma` が `lam1` か `lam2` に等しいとき (分散が 0/0) に NaN を返し、その近くで桁を失います (gamma = 1e-12 で相対 6e-7、gamma = λ(1 − 1e-12) で最大 2.4e-3)。rStats.js は分散の極限 (一様な登録。gamma = λ では λ² / [1 − λ T0 e^(−λT) / (1 − e^(−λT0))]) を計算し、その近くでも桁を保ちます。それ以外は R と同じ値です。R は 2 つの分散も表示しますが、rStats.js は表示しません。experiments/ssize144-probe1.R、ssize144-log.md (段階 2)。 | R: TrialSize |
 
 <a id="r-fails-agreement-reliability-and-factor-analysis"></a>
 
@@ -1038,6 +1039,7 @@ R (またはパッケージ) の結果や式が誤っている。rStats.js は�
 | D1075 | 1.35.0 | power.stratify | (`powerStratify`、1.35.0): powerSurvEpi は (ssize.stratify(power) − n)² を optim で最小化して検出力を求めますが、切り上げた標本サイズが n になる所で目的関数は平らです。そのため台地の 1 点を返し (n = 146 で式の 0.901213 に対して 0.900399)、台地が開始点から遠いと探索範囲の端 0.001 か 0.999 で止まります (fixture の n = 50 と 5000)。rStats.js の powerStratify は式を厳密に解きます。 | R: powerSurvEpi |
 | D1077 | 1.35.0 | `epiSssimpleestc` | (epiR の epi.sssimpleestc、1.35.0): N があるとき epiR は Levy と Lemeshow の z² N σ² / (z² σ² + (N − 1) ε²) を使い (ヘルプの n / (1 + n / N) ではない)、rStats.js も同じです。N がないとき epiR は同じ式に N = 10^7 を入れ (z² σ² / ε² = 34.5731294 に対して 34.5730133)、rStats.js は無限母集団の式を使います (相対 3e-6。fixture では丸めた値は同じ)。 | R: epiR |
 | D1306 | 1.35.1 | 共通のオフセットが大きいデータでの Cohen の d | (`cohensD` とそのほかの標準化された差, 1.35.1): 1e8 に 1e-5 の値を加えたデータでは、R の d は相対で最大 1.5e-5 ずれます。rStats.js のものは厳密な d です。 | R: R 本体 |
+| D1453 | 1.44.0 | WebPower の求めた値 | (`wpRmanova`、`wpCorrelation`、1.44.0): `wp.rmanova` と `wp.correlation` は、省いた n・効果・相関・水準を R の根の探索の既定の許容誤差 (絶対で約 1.22e-4) で求めるので、求めた相関 0.3838 は根から 2e-5、求めた水準 1e-4 は 20 % ずれます。rStats.js は最後の桁まで求めます (その根での検出力は目標と 1e-12 で等しい)。試験は WebPower の求めた値と、相対 1e-4 または絶対 1.3e-4 で比べます。experiments/ssize144-webpower-check.txt。 | R: WebPower |
 
 <a id="r-inaccurate-agreement-reliability-and-factor-analysis"></a>
 
@@ -1453,6 +1455,8 @@ rStats.js が意図して R と違う: 入出力、既定値、より厳しい�
 | D1307 | 1.35.1 | 端での効果量 | (`hedgesG`、`etaSquared` とそのほか, 1.35.1): 自由度 1 の Hedges の J は 0 なので、R の片側区間の開いた側は J 倍の無限大、すなわち NaN になりますが、rStats.js は ±Inf を保ちます。また層の残差平方和が 0 の項 (F が無限大) では、rStats.js の限界は F が大きくなるときの極限 (1) ですが、effectsize は NA を返します ("Some CIs could not be estimated due to non-finite F, df, or df_error values.")。 | R: effectsize |
 | D1311 | 1.35.1 | 検出力が極限でしか到達しない量の探索 | (`powerTTest`、pwr の関数; 1.35.1): delta (片側) について検出力 0、または sd について水準に等しい検出力は、delta → −∞ または sd → ∞ でしか到達せず、R と rStats.js は探索の別の端で停止します。n = 2 未満で検出力に到達する場合の n は異なります (1.00026 と 1.000007)。R は負の delta と片側対立仮説で負の sd (−1.4e-11) を返しますが、rStats.js は逆向きに探索し、その検出力を持つ sd を返します。求める検出力を持つ有限の効果量がないとき、pwr は区間の端 (1e-10、−5) を返しますが、rStats.js は根がないとします。 | R: pwr |
 | D1314 | 1.35.1 | epiR の標本サイズと検出力 | (`epiSsequb`、`epiSssupb`、`epiSsninfb` とそのほかの epiR の標本サイズ, 1.35.1): (0, 1) の外の検出力または alpha、0 以下の r、0 以下、または処理群が 1 以上になるには小さすぎる総 n はエラーですが、epiR は検出力 0 のサイズ、負のサイズ、または NaN を返します。nfractional なしで n を解くとき、rStats.js は各群を整数に切り上げますが、epiR のサイズは一貫しません (454.5 のような半端な値、または r の後に丸めた対照群)。 | R: epiR |
+| D1451 | 1.44.0 | 真の差が帰無仮説の側にあるとき | (`twoSampleProportionEquivalence`、`twoSampleProportionNis`、`twoSampleMeanEquivalence`、`twoSampleMeanNis`、`twoSampleSurvivalEquivalence`、`twoSampleSurvivalNis`、`coxEquivalence`、`coxNis`、1.44.0): TrialSize は真の差とマージンの距離を 2 乗するので、対立仮説が成り立ちえない所 (真の差が帰無仮説の側にある非劣性、真の差がマージンの内にない同等性。ヘルプの `Cox.Equivalence` の例の、0.5 に対する log 2 もそう) でも有限の標本サイズを返します。rStats.js は R の値を、警告 "the true difference is on the null side: no sample size reaches the power" とともに返します (ユーザーの決定、2026-12-11)。 | R: TrialSize |
+| D1452 | 1.44.0 | R が数か NaN を返す所でのエラー | (TrialSize の関数、`mcnemarSampleSize`、`wpRmanova`、`wpCorrelation`、1.44.0): 検出力が有意水準を超えない (alpha と beta がともに 1 に近く、z(1 − alpha) + z(1 − beta) が正でない。R は 2 乗する) とき。WebPower の退化したデザイン: 群間の効果や交互作用で群が 1 つの `wp.rmanova<code> (R は qf の警告つきの NaN)、n ≤ ng、nm &lt; 2、nscor が [1/(nm − 1), 1] の外。n ≤ 3 + p (R は 0 か NaN) や &#124;r&#124; &gt; 1 の </code>wp.correlation`。どのエラーも原因を示します。\|r\| = 1 では R と同じく検出力の極限を返します。ユーザーの決定 (2026-12-11、Choice 6)。 | R: TrialSize, WebPower |
 
 <a id="design-choice-agreement-reliability-and-factor-analysis"></a>
 

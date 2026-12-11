@@ -942,6 +942,236 @@
         "topic:cancellation",
         "topic:interface"
       ]
+    },
+    {
+      "id": "D1450",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Sample size and power for trial designs"
+        ],
+        "ja": [
+          "試験デザインの標本サイズと検出力"
+        ]
+      },
+      "version": "1.44.0",
+      "text": {
+        "en": "- **TrialSize's survival sample sizes at gamma = 0 and at gamma equal to a hazard** (`twoSampleSurvivalEquality`, `twoSampleSurvivalEquivalence`, `twoSampleSurvivalNis`, 1.44.0): R's `TwoSampleSurvival.Equality`, `.Equivalence` and `.NIS` return NaN at `gamma = 0`, which their help calls uniform entry (its examples pass 0.00001), and at `gamma` equal to `lam1` or `lam2` (0/0 in the variance), and lose digits near both (6e-7 relative at gamma = 1e-12, up to 2.4e-3 at gamma = λ(1 − 1e-12)). rStats.js computes the limits of the variance (uniform entry; λ² / [1 − λ T0 e^(−λT) / (1 − e^(−λT0))] at gamma = λ) and keeps the digits near them; elsewhere R's values. R also prints the two variances, which rStats.js does not. experiments/ssize144-probe1.R, ssize144-log.md (stage 2).",
+        "ja": "- **gamma = 0 とハザードに等しい gamma での TrialSize の生存の標本サイズ** (`twoSampleSurvivalEquality`、`twoSampleSurvivalEquivalence`、`twoSampleSurvivalNis`、1.44.0): R の `TwoSampleSurvival.Equality`・`.Equivalence`・`.NIS` は、ヘルプが一様な登録と呼ぶ `gamma = 0` (ヘルプの例は 0.00001 を渡す) と、`gamma` が `lam1` か `lam2` に等しいとき (分散が 0/0) に NaN を返し、その近くで桁を失います (gamma = 1e-12 で相対 6e-7、gamma = λ(1 − 1e-12) で最大 2.4e-3)。rStats.js は分散の極限 (一様な登録。gamma = λ では λ² / [1 − λ T0 e^(−λT) / (1 − e^(−λT0))]) を計算し、その近くでも桁を保ちます。それ以外は R と同じ値です。R は 2 つの分散も表示しますが、rStats.js は表示しません。experiments/ssize144-probe1.R、ssize144-log.md (段階 2)。"
+      },
+      "functions": [
+        "twoSampleSurvivalEquality",
+        "twoSampleSurvivalEquivalence",
+        "twoSampleSurvivalNis"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-fails",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/ssize144-probe1.R",
+        "experiments/ssize144-probe1.txt",
+        "experiments/ssize144-log.md"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-11"
+      },
+      "notes": "",
+      "tags": [
+        "area:effect-sizes-and-power",
+        "pkg:TrialSize",
+        "topic:cancellation"
+      ],
+      "tagEdits": {
+        "remove": [
+          "pkg:survival"
+        ]
+      }
+    },
+    {
+      "id": "D1451",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Sample size and power for trial designs"
+        ],
+        "ja": [
+          "試験デザインの標本サイズと検出力"
+        ]
+      },
+      "version": "1.44.0",
+      "text": {
+        "en": "- **A true difference on the null side** (`twoSampleProportionEquivalence`, `twoSampleProportionNis`, `twoSampleMeanEquivalence`, `twoSampleMeanNis`, `twoSampleSurvivalEquivalence`, `twoSampleSurvivalNis`, `coxEquivalence`, `coxNis`, 1.44.0): TrialSize squares the distance between the true difference and the margin, so it returns a finite sample size also where the alternative cannot hold (non-inferiority with the true difference on the null side, equivalence with the true difference not inside the margin; the help's own example of `Cox.Equivalence`, log 2 against 0.5, is one). rStats.js returns R's value with the warning \"the true difference is on the null side: no sample size reaches the power\" (the owner's decision of 2026-12-11).",
+        "ja": "- **真の差が帰無仮説の側にあるとき** (`twoSampleProportionEquivalence`、`twoSampleProportionNis`、`twoSampleMeanEquivalence`、`twoSampleMeanNis`、`twoSampleSurvivalEquivalence`、`twoSampleSurvivalNis`、`coxEquivalence`、`coxNis`、1.44.0): TrialSize は真の差とマージンの距離を 2 乗するので、対立仮説が成り立ちえない所 (真の差が帰無仮説の側にある非劣性、真の差がマージンの内にない同等性。ヘルプの `Cox.Equivalence` の例の、0.5 に対する log 2 もそう) でも有限の標本サイズを返します。rStats.js は R の値を、警告 \"the true difference is on the null side: no sample size reaches the power\" とともに返します (ユーザーの決定、2026-12-11)。"
+      },
+      "functions": [
+        "coxEquivalence",
+        "coxNis",
+        "twoSampleMeanEquivalence",
+        "twoSampleMeanNis",
+        "twoSampleProportionEquivalence",
+        "twoSampleProportionNis",
+        "twoSampleSurvivalEquivalence",
+        "twoSampleSurvivalNis"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/ssize144-probe2.R",
+        "experiments/ssize144-probe2.txt"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-11"
+      },
+      "notes": "",
+      "tags": [
+        "area:effect-sizes-and-power",
+        "pkg:TrialSize",
+        "topic:output"
+      ],
+      "tagEdits": {
+        "remove": [
+          "pkg:equivalence"
+        ]
+      }
+    },
+    {
+      "id": "D1452",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Sample size and power for trial designs"
+        ],
+        "ja": [
+          "試験デザインの標本サイズと検出力"
+        ]
+      },
+      "version": "1.44.0",
+      "text": {
+        "en": "- **Errors where R returns a number or NaN** (the TrialSize functions, `mcnemarSampleSize`, `wpRmanova`, `wpCorrelation`, 1.44.0): a power not above the significance level (alpha and beta both near 1, so that z(1 − alpha) + z(1 − beta) is not positive; R squares it); WebPower's degenerate designs: `wp.rmanova` with one group for the between effect or the interaction (R: NaN with qf's warning), n ≤ ng, nm < 2 or nscor outside [1/(nm − 1), 1]; `wp.correlation` with n ≤ 3 + p (R: 0 or NaN) or |r| > 1. Each error names its cause. At |r| = 1 rStats.js gives R's limit of the power. The owner's decisions of 2026-12-11 (Choice 6).",
+        "ja": "- **R が数か NaN を返す所でのエラー** (TrialSize の関数、`mcnemarSampleSize`、`wpRmanova`、`wpCorrelation`、1.44.0): 検出力が有意水準を超えない (alpha と beta がともに 1 に近く、z(1 − alpha) + z(1 − beta) が正でない。R は 2 乗する) とき。WebPower の退化したデザイン: 群間の効果や交互作用で群が 1 つの `wp.rmanova` (R は qf の警告つきの NaN)、n ≤ ng、nm < 2、nscor が [1/(nm − 1), 1] の外。n ≤ 3 + p (R は 0 か NaN) や |r| > 1 の `wp.correlation`。どのエラーも原因を示します。|r| = 1 では R と同じく検出力の極限を返します。ユーザーの決定 (2026-12-11、Choice 6)。"
+      },
+      "functions": [
+        "mcnemarSampleSize",
+        "wpCorrelation",
+        "wpRmanova"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/ssize144-log.md"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-11"
+      },
+      "notes": "",
+      "tags": [
+        "area:effect-sizes-and-power",
+        "pkg:TrialSize",
+        "pkg:WebPower",
+        "topic:degenerate",
+        "topic:validation"
+      ],
+      "tagEdits": {
+        "add": [
+          "topic:validation"
+        ],
+        "remove": [
+          "topic:cancellation",
+          "topic:output"
+        ]
+      }
+    },
+    {
+      "id": "D1453",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Sample size and power for trial designs"
+        ],
+        "ja": [
+          "試験デザインの標本サイズと検出力"
+        ]
+      },
+      "version": "1.44.0",
+      "text": {
+        "en": "- **WebPower's solved values** (`wpRmanova`, `wpCorrelation`, 1.44.0): `wp.rmanova` and `wp.correlation` solve for the n, effect, correlation or level left out with R's root finder at its default tolerance (about 1.22e-4 absolute), so that a solved correlation of 0.3838 is 2e-5 off the root and a solved level of 1e-4 20 % off; rStats.js solves to the last digits (the power at its root equals the target to 1e-12). The tests compare WebPower's solved values at 1e-4 relative or 1.3e-4 absolute. experiments/ssize144-webpower-check.txt.",
+        "ja": "- **WebPower の求めた値** (`wpRmanova`、`wpCorrelation`、1.44.0): `wp.rmanova` と `wp.correlation` は、省いた n・効果・相関・水準を R の根の探索の既定の許容誤差 (絶対で約 1.22e-4) で求めるので、求めた相関 0.3838 は根から 2e-5、求めた水準 1e-4 は 20 % ずれます。rStats.js は最後の桁まで求めます (その根での検出力は目標と 1e-12 で等しい)。試験は WebPower の求めた値と、相対 1e-4 または絶対 1.3e-4 で比べます。experiments/ssize144-webpower-check.txt。"
+      },
+      "functions": [
+        "wpCorrelation",
+        "wpRmanova"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-inaccurate",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/ssize144-webpower-check.R",
+        "experiments/ssize144-webpower-check.txt"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-11"
+      },
+      "notes": "",
+      "tags": [
+        "area:effect-sizes-and-power",
+        "pkg:WebPower",
+        "topic:convergence"
+      ],
+      "tagEdits": {
+        "remove": [
+          "topic:r-version"
+        ]
+      }
     }
   ]
 }
