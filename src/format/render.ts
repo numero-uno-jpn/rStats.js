@@ -27,7 +27,7 @@ function termPatterns(terms: Readonly<Record<string, string>>): { re: RegExp; na
       const names: string[] = [];
       const source = key.split(/(\{\w+\})/).map((part) => {
         const m = /^\{(\w+)\}$/.exec(part);
-        if (m) { names.push(m[1]!); return "(.+?)"; }
+        if (m) { names.push(m[1]!); return "([\\s\\S]+?)"; }
         return part.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
       }).join("");
       list.push({ re: new RegExp(`^${source}$`), names, template });
@@ -40,7 +40,9 @@ function termPatterns(terms: Readonly<Record<string, string>>): { re: RegExp; na
 /** A term: the locale's translation of the exact string, else of a pattern key that matches it (the parts in the
  * placeholders, such as group labels, kept as they are), else the English string */
 function resolveTerm(term: string, locale: FormatLocale): string {
-  const exact = locale.terms[term] ?? locale.terms[term.trim()];
+  // (own keys only: a term such as "constructor" must not find the prototype's function)
+  const own = (k: string): string | undefined => (Object.hasOwn(locale.terms, k) ? locale.terms[k] : undefined);
+  const exact = own(term) ?? own(term.trim());
   if (exact !== undefined) return exact;
   const s = term.trim();
   for (const { re, names, template } of termPatterns(locale.terms)) {

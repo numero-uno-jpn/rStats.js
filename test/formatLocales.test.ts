@@ -64,3 +64,11 @@ describe("names built from the data (pattern terms)", () => {
     expect(format(t, { locale: custom })).toContain("薬の群の平均");
   });
 });
+
+describe("pattern terms: the review's findings (1.44.0)", () => {
+  it("a group name with a line break is matched too, and a term never finds the prototype", async () => {
+    const { resolve } = await import("../src/format/render.js");
+    expect(resolve({ term: "mean in group drug\nA" }, ja)).toBe("群 drug\nA の平均");
+    expect(resolve({ term: "constructor" }, ja)).toBe("constructor");
+  });
+});

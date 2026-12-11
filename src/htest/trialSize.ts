@@ -51,7 +51,7 @@ function checkFinite(fn: string, name: string, v: number): void {
  */
 function zSum(fn: string, za: number, zb: number): number {
   const z = za + zb;
-  need(z > 0, fn, "the power (1 - beta) must exceed the significance level: z(1 - alpha) + z(1 - beta) is not positive");
+  need(z > 0, fn, "the power (1 - beta) must exceed the level (alpha, or alpha/2 for a two-sided test): z(1 - alpha) + z(1 - beta) is not positive");
   return z;
 }
 
@@ -339,6 +339,8 @@ export function twoSampleMeanNis(alpha: number, beta: number, sigma: number, k: 
 function eventProbability(lambda: number, T: number, T0: number, gamma: number): number {
   const E = Math.exp(-lambda * (T - T0));
   const oneMinusE = -Math.expm1(-lambda * (T - T0));
+  // (γT0 beyond the doubles: every entry at the start of the accrual in the limit, followed for the whole trial)
+  if (gamma * T0 === Infinity) return -Math.expm1(-lambda * T);
   if (gamma * T0 <= -1) {
     const g = -gamma;
     const s = g + lambda;
@@ -448,7 +450,7 @@ function survivalVariance(lam1: number, lam2: number, k: number, T: number, T0: 
  *
  * @example
  * ```ts
- * twoSampleSurvivalEquality(0.05, 0.2, 1, 2, 1, 3, 1, 0.00001); // 40.22925895388494
+ * twoSampleSurvivalEquality(0.05, 0.2, 1, 2, 1, 3, 1, 0.00001); // 40.229258953885555
  * twoSampleSurvivalEquality(0.05, 0.2, 1, 2, 1, 3, 1, 0); // 40.229260007474906 (uniform entry; R NaN)
  * ```
  *
@@ -493,7 +495,7 @@ export function twoSampleSurvivalEquality(
  *
  * @example
  * ```ts
- * twoSampleSurvivalEquivalence(0.05, 0.2, 1, 1, 1, 3, 1, 0.00001, 0.5); // 74.92005009470651
+ * twoSampleSurvivalEquivalence(0.05, 0.2, 1, 1, 1, 3, 1, 0.00001, 0.5); // 74.92005009471055
  * ```
  *
  * @param alpha the significance level
@@ -544,7 +546,7 @@ export function twoSampleSurvivalEquivalence(
  *
  * @example
  * ```ts
- * twoSampleSurvivalNis(0.05, 0.2, 1, 2, 1, 3, 1, 0.00001, 0.2); // 49.5133748983597
+ * twoSampleSurvivalNis(0.05, 0.2, 1, 2, 1, 3, 1, 0.00001, 0.2); // 49.51337489836048
  * ```
  *
  * @param alpha the significance level
@@ -709,11 +711,10 @@ export function mcnemarSampleSize(alpha: number, beta: number, psai: number, pai
   need(isNum(paid) && paid > 0 && paid <= 1, fn, "'paid' must be a probability in (0, 1]");
   const za = upperZ(alpha / 2);
   const zb = upperZ(beta);
-  // (ψ = 1: the numerator's sign is that of za + zb, the value Infinity; the level checked first, as elsewhere)
-  if (psai === 1) {
-    zSum(fn, za, zb);
-    return Infinity;
-  }
+  // (the level checked first, on z(1 − α/2) + z(1 − β) as in the other functions: the numerator below can stay
+  // positive with a negative sum when ψ is far from 1, which hid the decision's error; ψ = 1 then gives Infinity)
+  zSum(fn, za, zb);
+  if (psai === 1) return Infinity;
   // (divided through by (ψ − 1)²: c = (ψ + 1)/|ψ − 1|, so that (ψ + 1)² does not overflow for a huge ψ; and
   // c² − π = (c − 1)(c + 1) + (1 − π) with c − 1 = 2/(ψ − 1) for ψ > 1, 2ψ/(1 − ψ) for ψ < 1, a sum of non-negative
   // terms: (c − √π)(c + √π) lost the digits of c − 1 for ψ far from 1 and π near 1, 2e-12 relative at ψ = 1e10, π = 1)
@@ -721,7 +722,5 @@ export function mcnemarSampleSize(alpha: number, beta: number, psai: number, pai
   const c = (psai + 1) / d;
   const cMinus1 = (psai > 1 ? 2 : 2 * psai) / d;
   const s = za * c + zb * Math.sqrt(cMinus1 * (c + 1) + (1 - paid));
-  // (as zSum: where the sum is not positive the power asked for does not exceed the level; R squares it)
-  need(s > 0, fn, "the power (1 - beta) must exceed the significance level: the formula's numerator is not positive");
   return (s * s) / paid;
 }

@@ -93,10 +93,23 @@ function correctSelection(n: number, p: number, D: number, k: number): number {
     if (w > 1e-20) {
       // Σ_j C(m, j) a^j b^(m−j) / (j + 1), all terms positive
       let s = 0;
-      let c = 1;
-      for (let j = 0; j <= m; j++) {
-        s += (c * a ** j * below ** (m - j)) / (j + 1);
-        c = (c * (m - j)) / (j + 1);
+      if (m <= 1000) {
+        let c = 1;
+        for (let j = 0; j <= m; j++) {
+          s += (c * a ** j * below ** (m - j)) / (j + 1);
+          c = (c * (m - j)) / (j + 1);
+        }
+      } else if (a === 0) s = below ** m;
+      else if (below === 0) s = a ** m / (m + 1);
+      else {
+        // (more than 1001 arms: C(m, j) overflows near m = 1030 while a^j underflows, Infinity × 0; the terms in logs)
+        const la = Math.log(a);
+        const lb = Math.log(below);
+        let lc = 0;
+        for (let j = 0; j <= m; j++) {
+          s += Math.exp(lc + j * la + (m - j) * lb) / (j + 1);
+          lc += Math.log((m - j) / (j + 1));
+        }
       }
       total += w * s;
     }
@@ -142,12 +155,13 @@ export function selectionDesign(options: SelectionDesignOptions): SelectionDesig
   const method = "Randomized phase II selection design (Simon, Wittes and Ellenberg 1985)";
   if (n !== undefined) {
     need(options.probability === undefined, "give either 'n' or the target 'probability', not both");
-    need(isNum(n) && Number.isInteger(n) && n >= 1 && n < Infinity, "'n' must be a positive integer");
+    // (n + 1 values in each of two arrays: the library's limit of 2^24 values in one array)
+    need(isNum(n) && Number.isInteger(n) && n >= 1 && n < 2 ** 24, "'n' must be a positive integer below 2^24");
     return { n, probability: correctSelection(n, p, D, k), target: null, p, D, k, method };
   }
   const target = options.probability ?? 0.9;
   need(isNum(target) && target > 0 && target <= 1, "'probability' must be in (0, 1]");
-  need(isNum(nMax) && Number.isInteger(nMax) && nMax >= 1, "'nMax' must be a positive integer");
+  need(isNum(nMax) && Number.isInteger(nMax) && nMax >= 1 && nMax < 2 ** 24, "'nMax' must be a positive integer below 2^24");
   for (let m = 1; m <= nMax; m++) {
     const probability = correctSelection(m, p, D, k);
     if (probability >= target) return { n: m, probability, target, p, D, k, method };

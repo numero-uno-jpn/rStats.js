@@ -102,13 +102,8 @@ const zJ = (p: number): number => (p < 1e-8 ? (qnorm(p, { lowerTail: false }) as
 /** z(1 − alpha') + z(1 − beta') not positive: the power asked for does not exceed the level (rStats.js's error) */
 const powerNotAboveLevel = (c: FuzzCase): boolean => {
   const [a, b] = levels(c);
-  if (c.fn === "McNemar.Test" && num1(c.input.psai) !== 1) {
-    // McNemar's numerator za (ψ + 1) + zb √((ψ + 1)² − (ψ − 1)² π), divided by |ψ − 1|
-    const [psai, paid] = [num1(c.input.psai), num1(c.input.paid)];
-    const d = Math.abs(psai - 1);
-    const cc = (psai + 1) / d;
-    return !(zJ(a) * cc + zJ(b) * Math.sqrt(((psai > 1 ? 2 : 2 * psai) / d) * (cc + 1) + (1 - paid)) > 0);
-  }
+  // (McNemar too on the sum z(1 − α/2) + z(1 − β), whatever ψ: the independent review of 2026-12-12 found that its
+  // numerator alone let a negative sum through for ψ far from 1)
   return !(zJ(a) + zJ(b) > 0);
 };
 /** A level below 1e-8: R's qnorm(1 − p) loses the digits of p (Inf below 1.1e-16); rStats.js takes the upper tail */
@@ -185,7 +180,7 @@ function explained(c: FuzzCase): boolean {
   try {
     js = CALLS[c.fn]!.call(c.input, {});
   } catch (e) {
-    return /must exceed the significance level/.test(String(e)) && powerNotAboveLevel(c);
+    return /must exceed the level/.test(String(e)) && powerNotAboveLevel(c);
   }
   if (powerNotAboveLevel(c)) return false;
   const r = num1((c.r.value as Any)?.value);

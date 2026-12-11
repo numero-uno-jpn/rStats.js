@@ -176,3 +176,20 @@ In order (one agent, worktree .claude/worktrees/ssize144, from d5a6b54d):
   P, classified under D1450 with a sentence to add. The reasons now name the entries the coordinator added (D1454,
   D1455, D0163, D1450, D1452, D1453).
 - The full suite (Node 24) passed: 1078 files, 12305 tests.
+
+## 2026-12-12: the independent code review before the release, and its fixes
+
+A reviewer without the context read `git diff ef7bec5b..HEAD -- src/` (read only). Five findings, all fixed:
+1. mcnemarSampleSize checked the level on its numerator instead of z(1 − α/2) + z(1 − β): with ψ far from 1 a
+   negative sum passed (`mcnemarSampleSize(0.95, 0.6, 100, 1)` returned 0.00016). Now zSum first, as the others.
+2. selectionDesign with more than about 1030 arms: C(k − 1, j) overflowed while a^j underflowed (NaN; solving for n ran
+   to nMax and gave a wrong reason). Above 1001 arms the terms are summed in logs; n and nMax below 2^24 (the library's
+   limit of one array).
+3. The survival functions with γT0 beyond the doubles (1e308 × 10): NaN; now the limit 1 − e^(−λT) (every entry at the
+   start of the accrual, followed for the whole trial).
+4. format's pattern terms did not match a group name with a line break ((.+?) → ([\s\S]+?)); and a term looked up the
+   prototype ("constructor" found a function): own keys only.
+5. The TSDoc examples of the survival functions carried the values before the rewrite of the event probability (last
+   digits); the error of the level now says "alpha, or alpha/2 for a two-sided test".
+Node 22 (full, before the fixes): only test/precleanroomBits' 4 known failures. Linux x86_64 (11 files): all pass but
+formatAll's doc examples, whose esbuild service stops under the emulation (known; left to the Mac and the CI).

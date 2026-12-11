@@ -377,7 +377,7 @@ describe("edge cases", () => {
     expect(rel(twoSampleMeanEquality(1e-8 * (1 - 1e-12), 0.2, 1, 1, 0.5), twoSampleMeanEquality(1e-8, 0.2, 1, 1, 0.5))).toBeLessThan(1e-9);
     // alpha and beta near 1, where the power asked for does not exceed the level: an error (R squares a negative sum;
     // the owner's decision of 2026-12-11)
-    const level = /the power \(1 - beta\) must exceed the significance level/;
+    const level = /the power \(1 - beta\) must exceed the level/;
     expect(() => coxEquality(1 - 1e-16, 1 - 1e-16, 0.5, 0.5, 0.8)).toThrow(level);
     expect(() => twoSampleMeanNis(0.9, 0.95, 1, 1, -0.5, 0)).toThrow(level);
     expect(() => twoSampleProportionEquivalence(0.9, 0.95, 0.5, 0.5, 1, 0, 0.1)).toThrow(level);
@@ -444,7 +444,7 @@ describe("edge cases", () => {
   });
 
   it("a power not above the level is an error also where the size is Infinity (p1 = p2, psai = 1)", () => {
-    const level = /the power \(1 - beta\) must exceed the significance level/;
+    const level = /the power \(1 - beta\) must exceed the level/;
     expect(() => twoSampleProportionEquality(0.9, 0.95, 0.3, 0.3, 1)).toThrow(level);
     expect(() => twoSampleProportionEquality(0.9, 0.95, 0, 0, 1)).toThrow(level);
     expect(() => mcnemarSampleSize(0.95, 0.95, 1, 0.3)).toThrow(level);
@@ -488,5 +488,33 @@ describe("edge cases", () => {
     // a best rate of 1 given as a sum that rounds just above 1
     expect(selectionDesign({ p: 0.2, D: 0.8 + Number.EPSILON, k: 3, n: 5 }).probability).toBeGreaterThan(0.99);
     expect(performance.now() - t).toBeLessThan(2000);
+  });
+});
+
+// The independent review before 1.44.0's release (2026-12-12)
+describe("the review's findings", () => {
+  it("mcnemarSampleSize checks the level on z(1 − α/2) + z(1 − β) whatever psai", () => {
+    expect(() => mcnemarSampleSize(0.95, 0.6, 100, 1)).toThrow(/must exceed the level/);
+    expect(() => mcnemarSampleSize(0.95, 0.6, 1.0001, 1)).toThrow(/must exceed the level/);
+  });
+  it("selectionDesign: more than 1001 arms (the binomial coefficients in logs), and n below 2^24", () => {
+    const at = (k: number) => selectionDesign({ p: 0.2, D: 0.15, k, n: 20 }).probability;
+    const p1000 = at(1000);
+    const p1001 = at(1001);
+    const p1100 = at(1100);
+    expect(p1000).toBeGreaterThan(0.05);
+    expect(Number.isFinite(p1100)).toBe(true);
+    // the two forms meet at the switch: 1001 arms (logs) just below 1000 arms (the plain sum)
+    expect(p1001).toBeLessThan(p1000);
+    expect(p1001 / p1000).toBeGreaterThan(0.99);
+    expect(p1100).toBeLessThan(p1001);
+    expect(() => selectionDesign({ p: 0.2, D: 0.15, k: 3, n: 2 ** 24 })).toThrow(/below 2\^24/);
+    expect(() => selectionDesign({ p: 0.2, D: 0.15, k: 3, nMax: 2 ** 24 })).toThrow(/below 2\^24/);
+  });
+  it("survival: gamma × taccrual beyond the doubles gives the limit 1 − e^(−λT) of every entry at the start", () => {
+    const huge = twoSampleSurvivalEquality(0.05, 0.2, 1, 2, 1, 20, 10, 1e308);
+    const large = twoSampleSurvivalEquality(0.05, 0.2, 1, 2, 1, 20, 10, 1e306);
+    expect(Number.isFinite(huge)).toBe(true);
+    expect(Math.abs(huge - large) / large).toBeLessThan(1e-14);
   });
 });
