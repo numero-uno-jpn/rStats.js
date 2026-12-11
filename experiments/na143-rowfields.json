@@ -1,0 +1,305 @@
+{
+ "fitters": {
+  "lmer": {
+   "rowFields": [
+    "fitted",
+    "residuals",
+    "rows"
+   ],
+   "naKeys": []
+  },
+  "glmer": {
+   "rowFields": [
+    "fitted",
+    "linearPredictor",
+    "pearsonResiduals",
+    "residuals",
+    "responseResiduals",
+    "rows",
+    "workingResiduals"
+   ],
+   "naKeys": []
+  },
+  "clmm": {
+   "rowFields": [
+    "fittedValues",
+    "rows"
+   ],
+   "naKeys": []
+  },
+  "coxme": {
+   "rowFields": [
+    "linearPredictors",
+    "rows"
+   ],
+   "naKeys": []
+  },
+  "manova": {
+   "rowFields": [],
+   "naKeys": []
+  },
+  "lda": {
+   "rowFields": [
+    "posterior"
+   ],
+   "naKeys": []
+  },
+  "naiveBayes": {
+   "rowFields": [],
+   "naKeys": []
+  },
+  "rlm": {
+   "rowFields": [
+    "fittedValues",
+    "model",
+    "residuals"
+   ],
+   "naKeys": []
+  },
+  "multinom": {
+   "rowFields": [
+    "fittedValues",
+    "model"
+   ],
+   "naKeys": []
+  },
+  "polr": {
+   "rowFields": [
+    "fittedValues",
+    "linearPredictors",
+    "model"
+   ],
+   "naKeys": []
+  },
+  "clm": {
+   "rowFields": [
+    "fittedValues",
+    "rows"
+   ],
+   "naKeys": []
+  },
+  "nls": {
+   "rowFields": [
+    "fitted",
+    "residuals",
+    "response",
+    "rows",
+    "weights",
+    "y"
+   ],
+   "naKeys": []
+  },
+  "rq": {
+   "rowFields": [
+    "fittedValues",
+    "model",
+    "residuals"
+   ],
+   "naKeys": []
+  },
+  "geeglm": {
+   "rowFields": [
+    "fittedValues",
+    "linearPredictors",
+    "model",
+    "pearsonResiduals",
+    "residuals",
+    "rows"
+   ],
+   "naKeys": []
+  },
+  "glmnet": {
+   "rowFields": [
+    "model"
+   ],
+   "naKeys": []
+  },
+  "tobit": {
+   "rowFields": [
+    "linearPredictors",
+    "offset",
+    "rows",
+    "status",
+    "strata",
+    "weights",
+    "y"
+   ],
+   "naKeys": []
+  },
+  "betareg": {
+   "rowFields": [
+    "fitted",
+    "linearPredictor",
+    "model"
+   ],
+   "naKeys": []
+  },
+  "loglm": {
+   "rowFields": [],
+   "naKeys": []
+  },
+  "btm": {
+   "rowFields": [
+    "fittedValues",
+    "linearPredictors"
+   ],
+   "naKeys": []
+  },
+  "glmNb": {
+   "rowFields": [
+    "fittedValues",
+    "inputRowCount",
+    "linearPredictors",
+    "model",
+    "priorWeights",
+    "residuals",
+    "response",
+    "usedRows",
+    "weights",
+    "y"
+   ],
+   "naKeys": []
+  },
+  "loess": {
+   "rowFields": [
+    "fitted",
+    "residuals"
+   ],
+   "naKeys": []
+  },
+  "ppr": {
+   "rowFields": [
+    "fitted",
+    "mu",
+    "residuals"
+   ],
+   "naKeys": []
+  },
+  "aov": {
+   "rowFields": [
+    "fittedValues",
+    "inputRowCount",
+    "residuals",
+    "response",
+    "rows",
+    "strata",
+    "weights",
+    "y"
+   ],
+   "naKeys": []
+  },
+  "lm": {
+   "rowFields": [
+    "fittedValues",
+    "inputRowCount",
+    "residuals",
+    "response",
+    "rows",
+    "weights",
+    "y"
+   ],
+   "naKeys": []
+  },
+  "glm": {
+   "rowFields": [
+    "fittedValues",
+    "inputRowCount",
+    "linearPredictors",
+    "model",
+    "priorWeights",
+    "residuals",
+    "response",
+    "usedRows",
+    "weights",
+    "y"
+   ],
+   "naKeys": []
+  },
+  "svyglm": {
+   "rowFields": [
+    "fittedValues",
+    "linearPredictors"
+   ],
+   "naKeys": []
+  },
+  "survfit": {
+   "rowFields": [
+    "strata",
+    "time"
+   ],
+   "naKeys": []
+  },
+  "coxph": {
+   "rowFields": [
+    "linearPredictors",
+    "rows"
+   ],
+   "naKeys": []
+  },
+  "survreg": {
+   "rowFields": [
+    "linearPredictors",
+    "offset",
+    "rows",
+    "status",
+    "strata",
+    "weights",
+    "y"
+   ],
+   "naKeys": []
+  }
+ },
+ "extractors": [
+  "betaregPredict",
+  "betaregResiduals",
+  "checkresiduals",
+  "clmPredict",
+  "clmmPredict",
+  "coxmePredict",
+  "coxphResiduals",
+  "geePredict",
+  "glmCooksDistance",
+  "glmCovratio",
+  "glmDfbeta",
+  "glmDfbetas",
+  "glmDffits",
+  "glmHatvalues",
+  "glmInfluence",
+  "glmInfluenceMeasures",
+  "glmPredict",
+  "glmResiduals",
+  "glmRstandard",
+  "glmRstudent",
+  "glmerPredict",
+  "glmnetPredict",
+  "ldaPredict",
+  "lmCooksDistance",
+  "lmCovratio",
+  "lmDfbeta",
+  "lmDfbetas",
+  "lmDffits",
+  "lmHatvalues",
+  "lmInfluence",
+  "lmInfluenceMeasures",
+  "lmRstandard",
+  "lmRstudent",
+  "lmerPredict",
+  "loglmResiduals",
+  "multinomPredict",
+  "naiveBayesPredict",
+  "nlsPredict",
+  "polrPredict",
+  "pprPredict",
+  "predict",
+  "princompPredict",
+  "qrFitted",
+  "qrResid",
+  "rqPredict",
+  "survregPredict",
+  "survregResiduals"
+ ],
+ "missing": [
+  "lmrob",
+  "gls"
+ ]
+}

@@ -64,3 +64,39 @@ Branch dev/na-1.42.2 from 4c0b0961 (1.42.1). Survey only: no change in src/. Bri
 8. Probe 4 (na1422-probe4.R / .ts; 12 calls): entirely or nearly entirely missing inputs. All agree (median,
    cor with one pair, wilcox/kruskal/shapiro errors with R's wording, table, acf pass, var of two values, cumsum,
    predict with a missing factor level in newdata), with NaN in place of NA.
+
+## 1.43.0 stage 1 (2026-12-11): na.action
+
+The user's decisions: Choices 1, 2, 3, 5 as recommended (A); Choice 4 changed to adding na.exclude, so the version is
+1.43.0. Branch renamed dev/na-1.43, brief renamed briefs/na-143.ja.md (decisions at its top).
+
+9. Which R counterparts take `na.action`. First attempt: read the help pages' usage with `tools::Rd_db` from an R
+   script (experiments/na143-naaction-list.mjs generated it). Dead end: scripts/r-experiment-check.mjs refuses the
+   package `tools`, so the script was not run (deleted). Instead the fitters were found from the formula-taking
+   exports of the inventory (63) and R's behaviour was probed by public calls (an accepted `na.action = na.fail`
+   gives "missing values in object").
+10. experiments/na143-rowfields.mjs (TS 7 API; `getReturnTypeOfSignature`, not `sig.getReturnType`, in this API):
+    the per-row fields of 29 fitters' results and 47 extractor exports (.json). Existing row bookkeeping: lm/aov
+    `rows` and `inputRowCount`, glm/glmNb `usedRows` (boolean) and `inputRowCount`, lmer/glmer/clm/clmm/nls/
+    geeglm/coxph/coxme/tobit/survreg `rows`; ModelFrame.rows (0-based kept rows). lmer, glmer and lmerPredict
+    reject `naAction` today (LMER_UNSUPPORTED, PREDICT_UNSUPPORTED).
+11. Probe na143-probe1.R (24 fitters x default/omit/exclude/fail/pass, 12 rows, NA in the response row 3 and in x
+    row 6). It hung in coxme with na.pass after about 8 minutes (emulated amd64) and was stopped; the 123 lines
+    before are kept in na143-probe1.txt. Findings:
+    - na.fail: every fitter errs "missing values in object". na.pass: every fitter errs except naiveBayes (whose
+      default is na.pass: it ignores NA).
+    - na.exclude pads to n = 12 with NA: residuals (all types), fitted, predict() without newdata, rstandard,
+      rstudent, hatvalues, cooks.distance, dfbeta(s), dffits, covratio, influence.measures, weights (where
+      defined), naresid; for lm, glm, aov, glm.nb, rlm, nls (res/fit/pred), loess, rq, tobit, survreg, multinom,
+      lmer, glmer, clm and clmm (fitted), coxph (residuals and predict; its fitted stays 10), coxme (predict).
+    - Not padded: betareg (all 10 with na.exclude), nobs and model.frame (10 always).
+    - predict with newdata: 3 rows under every na.action (an NA row gives NA): no effect, as expected.
+    - Summaries print "(2 observations deleted due to missingness)" for lm, glm, aov, glm.nb, rlm, nls, tobit,
+      survreg, coxph, clm, clmm, coxme; not for loess, rq, betareg, multinom, lda, lmer, glmer.
+    - polr: failed to start on these data (not the NA); geeglm errs with NA in the default na.omit
+      ("nrow(zsca) and length(y) not match", geepack's limitation, as probe 2 of 1.42.2).
+12. Probe na143-probe2.R (polr on other data, survfit, manova, formula tests, lm predict with newdata):
+    polr pads fitted/predict (15); survfit and the formula tests have no per-row output (na.exclude = na.omit);
+    manova pads residuals and fitted but its summary says nothing; kruskal.test formula with na.fail errs. The
+    t.test formula lines are inconclusive (the subset had no NA).
+13. Specification: oracle/naaction-behaviour.md.
