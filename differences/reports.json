@@ -3936,5 +3936,68 @@
         "MASS": "7.3.66"
       }
     }
+  },
+  {
+    "id": "R076",
+    "title": "lda on a matrix with na.action = na.omit or na.exclude stops with non-conformable arrays",
+    "package": "MASS",
+    "component": "lda (matrix method), predict.lda",
+    "channel": "email",
+    "url": null,
+    "status": "draft",
+    "reporter": "user",
+    "dates": {
+      "found": "2026-12-11",
+      "drafted": "2026-12-11",
+      "sent": null,
+      "lastChecked": null,
+      "resolved": null
+    },
+    "drafts": [
+      "experiments/na143-chatgpt-request.md"
+    ],
+    "reproductions": [
+      "experiments/na143-chatgpt-check2.R"
+    ],
+    "entries": [
+      "D1449"
+    ],
+    "summary": "`lda(x, grouping, na.action = na.omit)` (and `na.exclude`) on a matrix with a missing value in x or in the grouping warns \"groups p q are empty\" and stops with \"non-conformable arrays\", also through predict; the formula method with na.omit fits the complete rows.",
+    "response": "the outside reading of the source (experiments/na143-chatgpt-answer.md, 2026-12-11, MASS 7.3-66): no earlier report found; unchanged in 7.3-66; the cause not identified (a guess: the dimensions of the group levels and the group means after the rows are dropped)",
+    "fixedIn": null,
+    "followUp": [],
+    "notes": "Drafted on 2026-12-11 after the outside reader's check (found by the second independent review of 1.43.0). To be added to the e-mail to MASS's maintainer with R071-R075.",
+    "severity": "low",
+    "versions": {
+      "MASS": "7.3.66"
+    },
+    "evidence": [
+      "experiments/na143-review-probe2.R",
+      "experiments/na143-review-probe2.txt",
+      "experiments/na143-chatgpt-answer.md",
+      "experiments/na143-chatgpt-check2.R",
+      "experiments/na143-chatgpt-check2.txt"
+    ],
+    "environment": [
+      "x86_64 Linux (Docker image rocker/r-ver:4.6.2)"
+    ],
+    "bugReport": {
+      "title": "lda() on a matrix with na.action = na.omit or na.exclude stops with \"non-conformable arrays\"",
+      "to": "e-mail: the maintainer of MASS (Brian Ripley, address in DESCRIPTION)",
+      "body": "`?lda` documents `na.action` for the matrix method, and says that `na.omit` leads to rejection of cases with missing values. With a missing value in `x` (or in `grouping`), `lda(x, grouping, na.action = na.omit)` warns \"groups p q are empty\" (although both groups have cases left) and stops with \"non-conformable arrays\"; `na.exclude` and `predict()` do the same. The formula method with `na.omit` on the same data fits the complete rows, as expected.",
+      "reproduction": {
+        "code": "library(MASS)\nX <- cbind(a = c(1.2, 2.3, 3.1, 4.1, 5.0, 6.2, 7.1, 8.3, 9.0, 10.4), b = c(2.0, 1.9, 4.2, 3.1, 6.4, 5.3, 7.9, 6.4, 10.1, 8.8))\ngrp <- factor(rep(c(\"p\", \"q\"), 5))\nXn <- replace(X, 3, NA)\ncoef(lda(X[-3, ], grp[-3]))\ncoef(lda(grp ~ a + b, data = data.frame(Xn, grp = grp), na.action = na.omit))\ntryCatch(lda(Xn, grp, na.action = na.omit), error = conditionMessage)",
+        "expected": "the matrix method with na.omit gives the fit of the complete rows (the coefficients of the first two calls), as the formula method does.",
+        "script": "experiments/repro/R076.R",
+        "observed": "> library(MASS)\n> X <- cbind(a = c(1.2, 2.3, 3.1, 4.1, 5.0, 6.2, 7.1, 8.3, 9.0, 10.4), b = c(2.0, 1.9, 4.2, 3.1, 6.4, 5.3, 7.9, 6.4, 10.1, 8.8))\n> grp <- factor(rep(c(\"p\", \"q\"), 5))\n> Xn <- replace(X, 3, NA)\n> coef(lda(X[-3, ], grp[-3]))\n        LD1\na  2.253403\nb -2.436194\n> coef(lda(grp ~ a + b, data = data.frame(Xn, grp = grp), na.action = na.omit))\n        LD1\na  2.253403\nb -2.436194\n> tryCatch(lda(Xn, grp, na.action = na.omit), error = conditionMessage)\n[1] \"non-conformable arrays\"\nWarning message: groups p q are empty",
+        "observedOn": "R version 4.6.2 (2026-10-29)"
+      },
+      "analysis": "Only the matrix method is affected. The error comes after the rows are dropped, with a warning that every group is empty although each keeps four or five cases, which suggests that the grouping seen after the missing-value step is not aligned with the rows kept (a guess; the source was not read).",
+      "suggestion": "Apply na.action to x and grouping together and pass the kept rows of both on, as the formula method does; or, if na.action is not meant for the matrix method, say so in the documentation.",
+      "versions": {
+        "MASS": "7.3.66"
+      },
+      "evidence": []
+    }
   }
 ]

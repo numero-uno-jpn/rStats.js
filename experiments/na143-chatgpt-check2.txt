@@ -1,0 +1,8 @@
+JT no NA        p: -0.1964286  exact by enumeration: 26 0.003571429 
+JT NA in g      p: -0.3464286 
+JT row removed  p: -0.3464286  exact by enumeration: 20 0.01071429 
+JT NA in x      p: -0.3464286 
+lda complete rows :  2.2534026 -2.4361941 
+warning: groups p q are empty 
+lda na.omit : ERROR: non-conformable arrays 
+lda formula na.omit :  2.2534026 -2.4361941 

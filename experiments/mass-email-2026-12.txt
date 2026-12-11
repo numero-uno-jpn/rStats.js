@@ -1,12 +1,13 @@
 To: the maintainer of MASS (packageDescription("MASS")$Maintainer)
-Subject: MASS 7.3-66: theta.ml/theta.md/theta.mm and negative.binomial - five small issues
+Subject: MASS 7.3-66: theta.ml/theta.md/theta.mm, negative.binomial and lda - six small issues
 
 Dear Professor Ripley,
 
 While checking an independent implementation of glm.nb and its helpers against MASS (R 4.6.2, MASS 7.3-66, x86_64
-Linux), I came across the five points below. They all concern the negative binomial code, so I have put them in one
-message, the most important first. Some of them may well be intended; a short reply saying so would be fine. The
-attached script (mass-reproduction.R) reproduces all five from a fresh R session; the key numbers are quoted below.
+Linux), I came across the six points below. The first five concern the negative binomial code and the last one
+lda(), so I have put them in one message, the most important first. Some of them may well be intended; a short reply
+saying so would be fine. The attached script (mass-reproduction.R) reproduces all six from a fresh R session; the key
+numbers are quoted below.
 
 1. theta.ml() can leave the maximum of the likelihood and stop far from it without a warning.
 
@@ -48,6 +49,13 @@ attached script (mass-reproduction.R) reproduces all five from a fresh R session
 
    theta.ml(quine$Days, rep(mean(quine$Days), nrow(quine)), limit = 1) stops with that error (and the warning
    "iteration limit reached"); limit = 2 returns a value. Presumably the counter is only set inside the loop.
+
+6. lda() on a matrix with na.action = na.omit or na.exclude stops with "non-conformable arrays".
+
+   With one NA in x (10 rows, two groups p and q), lda(x, grouping, na.action = na.omit) warns "groups p q are
+   empty" although both groups keep cases, and stops with "non-conformable arrays"; na.exclude and predict() do the
+   same. The formula method with na.omit on the same data fits the 9 complete rows (coefficients 2.2534, -2.4362,
+   equal to lda(x[-3, ], grouping[-3])). ?lda documents na.action for the matrix method.
 
 Thank you for MASS and for considering these.
 

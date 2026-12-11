@@ -599,7 +599,9 @@
         "verdict": "suspected",
         "basis": "R's outputs (experiments/na143-review-probe2.txt); the documentation says na.omit drops the incomplete cases; the outside reader finds no earlier report, unchanged in MASS 7.3-66 (experiments/na143-chatgpt-answer.md)"
       },
-      "reports": [],
+      "reports": [
+        "R076"
+      ],
       "evidence": [
         "experiments/na143-review-probe2.R",
         "experiments/na143-review-probe2.txt"

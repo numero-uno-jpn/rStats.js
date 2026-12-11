@@ -2,7 +2,7 @@
 
 Generated from differences/reports.json by `node scripts/differences.mjs render`; do not edit. One page per report: the text to send, its grounds, the record of the submission and of the answers. The workflow: [../README.md](../README.md#the-workflow).
 
-## draft (46)
+## draft (47)
 
 a draft exists; not sent
 
@@ -54,6 +54,7 @@ a draft exists; not sent
 | [R073](R073.md) | MASS | theta.md | e-mail: the maintainer of MASS (Brian Ripley, address in DESCRIPTION) |  | D1408 |
 | [R074](R074.md) | MASS | theta.ml | e-mail: the maintainer of MASS (Brian Ripley, address in DESCRIPTION) |  | D1406 |
 | [R075](R075.md) | MASS | negative.binomial()$dev.resids, glm.nb | e-mail: the maintainer of MASS (Brian Ripley, address in DESCRIPTION) |  | D1409 |
+| [R076](R076.md) | MASS | lda (matrix method), predict.lda | e-mail: the maintainer of MASS (Brian Ripley, address in DESCRIPTION) |  | D1449 |
 
 ## candidate (1)
 

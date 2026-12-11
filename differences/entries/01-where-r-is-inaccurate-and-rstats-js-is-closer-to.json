@@ -1613,8 +1613,8 @@
       },
       "version": "1.35.1",
       "text": {
-        "en": "- **DescTools' JonckheereTerpstraTest with a missing value** (`jonckheereTest`, 1.43.0): with an NA in x or in the\n  groups its p-value is negative (-1.74, -0.17: the exact distribution counts the missing observations); rStats.js\n  leaves the incomplete pairs out and its p-value equals that of the data without them.\n  experiments/fuzz1351-na-group.R (1.43.0).",
-        "ja": "- **欠測のある DescTools の JonckheereTerpstraTest** (`jonckheereTest`、1.43.0): x や群に NA があると p 値が負になります\n  (-1.74、-0.17。正確な分布が欠測の観測も数える)。rStats.js は欠けた組を除き、p 値はそれらを除いたデータの p 値と同じです。\n  experiments/fuzz1351-na-group.R (1.43.0)。"
+        "en": "- **DescTools' JonckheereTerpstraTest with a missing value** (`jonckheereTest`, 1.43.0): DescTools leaves out an\n  observation with an NA in x or in the groups (its p-value equals that of the data without it), as rStats.js does. The\n  negative p-values seen in the covering arrays (-1.74, -0.17) are those of D0263 (the exact p-value on R 4.6, report\n  R015): they occur without any missing value too (-0.196 for three groups of three with no ties, where the exact\n  permutation p-value is 0.0036). experiments/na143-chatgpt-check2.R; experiments/fuzz1351-na-group.R (1.43.0).",
+        "ja": "- **欠測のある DescTools の JonckheereTerpstraTest** (`jonckheereTest`、1.43.0): DescTools は x や群に NA のある観測を除きます\n  (p 値はそれを除いたデータの p 値と同じ)。rStats.js も同じです。網羅の配列で見た負の p 値 (-1.74、-0.17) は D0263 (R 4.6 での\n  正確な p 値、報告 R015) のもので、欠測がなくても起きます (同順位のない 3 個ずつの 3 群で -0.196。並べ替えの正確な p 値は 0.0036)。\n  experiments/na143-chatgpt-check2.R、experiments/fuzz1351-na-group.R (1.43.0)。"
       },
       "functions": [
         "jonckheereTest"
@@ -1627,12 +1627,14 @@
       "classification": "r-bug",
       "classSource": "manual",
       "bug": {
-        "verdict": "suspected",
-        "basis": "a negative p-value; the outside reading of DescTools 0.99.60 finds no removal of missing values before the statistic in the default method (experiments/na143-chatgpt-answer.md); no earlier report found"
+        "verdict": "confirmed",
+        "basis": "R: the negative p-value occurs without missing values (experiments/na143-chatgpt-check2.R), so it is D0263 (report R015); the missing values themselves are handled as rStats.js does"
       },
       "reports": [],
       "evidence": [
-        "experiments/na143-chatgpt-answer.md"
+        "experiments/na143-chatgpt-answer.md",
+        "experiments/na143-chatgpt-check2.R",
+        "experiments/na143-chatgpt-check2.txt"
       ],
       "followUp": [],
       "review": {
@@ -1644,9 +1646,11 @@
       "tags": [
         "area:hypothesis-tests",
         "pkg:DescTools",
-        "topic:exact",
         "topic:missing",
-        "topic:p-values"
+        "topic:p-values",
+        "topic:r-version",
+        "topic:random",
+        "topic:ties"
       ]
     },
     {
@@ -1786,7 +1790,9 @@
         "experiments/na143-chatgpt-check.R",
         "experiments/na143-chatgpt-check.txt"
       ],
-      "followUp": [],
+      "followUp": [
+        "Fixed in forecast 9.1.0 (NEWS: dm.test() now excludes missing forecast errors from the sample size, #1342); the oracle image has 9.0.2. Compare again when the snapshot has 9.1.0: no report (the outside reader read 8.24.0)."
+      ],
       "review": {
         "status": "reviewed",
         "by": "claude",
