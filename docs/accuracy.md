@@ -293,7 +293,10 @@ the LAPACK reference implementation (modified BSD), LINPACK and EISPACK (public 
   the same double-double deviance as Loader's binomial density, u is formed in double-double, and
   the leading incomplete gamma function comes from a continued fraction evaluated backwards, finished
   in double-double (the forward evaluation in `igam.ts` stops too early for small u), so the cases
-  that take it are within 1.2e-15 (see [performance.md](performance.md)).
+  that take it are within 1.2e-15 (see [performance.md](performance.md)). The coefficients of the
+  expansion are polynomials in b with real zeros (b = 7/5, 9/5, ...); from 1.44.0 the series stops only
+  after two terms below its tolerance, so that a coefficient that vanishes does not end it early (before,
+  b near 1.4 was off by up to 3e-9 and b near 1.8 by 4e-14; `oracle/pbetaPnZeros.R`, with Rmpfr references).
 - **Both tails computed directly**, never as 1 − (other tail). The complement of the series,
   1 − I_x(a, b), uses a subtraction-free formula.
 - **lgamma(b + a) − lgamma(b) without subtraction** (`src/special/lgammaDiff.ts`) for a ≪ b, used

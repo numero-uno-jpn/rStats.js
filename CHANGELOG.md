@@ -48,6 +48,11 @@ covered (the analysis guide's chapter 15 maps them).
 
 ### Fixed
 
+- `pbeta` with a large a (15 or more) and b near 1.4 or 1.8, x in the bulk (the expansion for one large and one small
+  parameter): up to 3.0e-9 relative off near b = 1.4 (and 4e-14 near 1.8), and through it `pf`, `qf` and the
+  noncentral `pf` with the numerator df near 2.8 or 3.6 (`qf(0.05, 2.8, 51.8, upper)` was 2e-11 off). A coefficient of
+  the expansion vanishes there and the series stopped one term early; now within 1.4e-15 (oracle/pbetaPnZeros.R,
+  1568 cases with Rmpfr references; experiments/pbeta144-log.md). Found while comparing WebPower's wp.rmanova.
 - `format` with `localeJa()` and the other locales left t.test's formula-form names in English, run into the
   sentence ("真のdifference in means between group drug and group placeboは 0 と等しくない"; since 1.39.0).
 
