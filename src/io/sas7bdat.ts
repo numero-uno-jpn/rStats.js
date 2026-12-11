@@ -110,9 +110,11 @@ function decoderFor(code: number, override?: string): { decoder: TextDecoder; na
     245:"x-mac-croatian",246:"x-mac-cyrillic",247:"x-mac-romanian",248:"shift_jis"
   };
   const name=override ?? map[code] ?? (code===0 ? "windows-1252" : "");
-  if(!name) throw new TypeError(`SAS7BDAT: unsupported SAS character-set code ${code}; provide options.encoding.`);
+  // a code of the file that cannot be decoded is the library's error, not a TypeError (experiments/debug144-log.md I11)
+  const unsupported=(what:string)=>new BinaryFormatSyntaxError(`SAS7BDAT: unsupported SAS character-set ${what}; provide options.encoding.`, { format: "SAS7BDAT", code: "UNSUPPORTED_CHARACTER_SET", offset: 70, section: "header" });
+  if(!name) throw unsupported(`code ${code}`);
   try { return {decoder:new TextDecoder(name),name}; }
-  catch { throw new TypeError(`SAS7BDAT: unsupported encoding ${name}.`); }
+  catch { if(override===undefined) throw unsupported(`code ${code} (${name})`); throw new TypeError(`SAS7BDAT: unsupported encoding ${name}.`); }
 }
 function textRef(b: Bytes, o: number, le: boolean): TextRef {
   return {index:u16(b,o,le),offset:u16(b,o+2,le),length:u16(b,o+4,le)};

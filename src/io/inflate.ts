@@ -263,8 +263,22 @@ function checkSize(ctx: InflateContext, got: number, expected: number | undefine
   }
 }
 
+/**
+ * Deflate expands at most 1032 times (258 bytes from a length and a distance code of 2 bits): a declared size beyond
+ * that (and a small constant for the headers) is refused before anything is allocated (experiments/debug144-log.md I13).
+ */
+export function checkDeclaredSize(ctx: InflateContext, compressed: number, expected: number | undefined): void {
+  if (expected !== undefined && expected > 1032 * compressed + 1024) {
+    throw new BinaryFormatRangeError(`${ctx.format}: ${expected} bytes were declared, more than ${compressed} compressed bytes can hold.`, {
+      format: ctx.format, code: "DEFLATE_DECLARED_SIZE_IMPOSSIBLE", section: ctx.section,
+      ...(ctx.offset === undefined ? {} : { offset: ctx.offset }),
+    });
+  }
+}
+
 /** Raw DEFLATE data (RFC 1951), as in a ZIP entry of method 8 */
 export function inflateRaw(input: Uint8Array, options: InflateOptions, ctx: InflateContext): Uint8Array {
+  checkDeclaredSize(ctx, input.length, options.expectedSize);
   const z = new Inflater(input, 0, options.maxSize, options.expectedSize ?? input.length * 4, ctx);
   z.run();
   checkSize(ctx, z.outLen, options.expectedSize);
@@ -279,6 +293,7 @@ export function inflateZlib(input: Uint8Array, options: InflateOptions, ctx: Inf
   if ((cmf & 15) !== 8 || cmf >> 4 > 7) throw syntax(ctx, "zlib data are not deflate-compressed.", "ZLIB_BAD_HEADER");
   if (((cmf << 8) | flg) % 31 !== 0) throw syntax(ctx, "zlib header check failed.", "ZLIB_BAD_HEADER");
   if (flg & 0x20) throw syntax(ctx, "zlib data with a preset dictionary are not supported.", "ZLIB_DICTIONARY");
+  checkDeclaredSize(ctx, input.length, options.expectedSize);
   const z = new Inflater(input, 2, options.maxSize, options.expectedSize ?? input.length * 4, ctx);
   z.run();
   const end = z.consumed;

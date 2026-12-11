@@ -1,0 +1,131 @@
+// Writes the numbers of the page on reliability (docs/reliability.md and docs/ja/reliability.md) into its marked
+// blocks, `<!-- reliability:<name> -->` ... `<!-- /reliability:<name> -->`, from the files that hold them, so that the
+// page is brought up to date at each release (1.44.x, the debugging stage: experiments/debug144-log.md):
+//
+//   summary      the R version of the comparisons, the functions compared with R and the cases of the covering
+//                arrays (briefs/check-1.35.1/coverage.json), the tests and the line coverage (briefs/debug/coverage.json)
+//   coverage     the line coverage of src/ per area (briefs/debug/coverage.json; scripts/fuzz-branches.mjs --all)
+//   nist         NIST's Statistical Reference Datasets: the smallest log relative error of each dataset, rStats.js's
+//                (test/nist.test.ts, run here) and R's (test/fixtures/nist/r-estimates.json; scripts/nist-r.mjs)
+//   differences  the entries of the differences database per classification (differences/entries/)
+//   bugs         the bugs found after a release (reliability/bugs.json), newest first
+//
+//   node scripts/reliability.mjs [--check]     (--check: exit 1 when a page would change)
+//
+// Needs Node 22.18 or later (loads a .ts helper).
+import { spawnSync } from "node:child_process";
+import { mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { fileURLToPath } from "node:url";
+import { lre, NIST, readNist } from "../test/helpers/nist.ts";
+
+const root = fileURLToPath(new URL("..", import.meta.url));
+const json = (p) => JSON.parse(readFileSync(`${root}${p}`, "utf8"));
+const ja = (lang) => lang === "ja";
+
+// ---- the sources ----
+const fuzz = json("briefs/check-1.35.1/coverage.json");
+const cov = json("briefs/debug/coverage.json");
+const rMeta = json("test/fixtures/fuzz135.json");
+const bugs = json("reliability/bugs.json");
+const diffs = readdirSync(`${root}differences/entries`).flatMap((f) => {
+  const d = json(`differences/entries/${f}`);
+  return Array.isArray(d) ? d : (d.entries ?? []);
+});
+
+function nistRows() {
+  const dir = mkdtempSync(join(tmpdir(), "reliability-"));
+  try {
+    const out = join(dir, "lre.json");
+    const run = spawnSync(process.execPath, [`${root}node_modules/vitest/vitest.mjs`, "run", "test/nist.test.ts"], { cwd: root, encoding: "utf8", env: { ...process.env, NIST_LRE: out } });
+    if (run.status !== 0) throw new Error(`test/nist.test.ts failed:\n${(run.stdout ?? "").slice(-2000)}`);
+    const ours = JSON.parse(readFileSync(out, "utf8"));
+    const r = json("test/fixtures/nist/r-estimates.json");
+    return ours.map((row) => {
+      const [name] = row.name.split(" ");
+      const d = readNist(row.group, name);
+      const est = r[row.group]?.[row.name] ?? {};
+      const rl = Object.keys(d.certified).map((k) => lre(est[k] ?? undefined, d.certified[k], d.digits[k]));
+      return { ...row, rMin: Math.round(10 * Math.min(...rl)) / 10 };
+    });
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+}
+
+// ---- the blocks ----
+const fmt = (n) => n.toLocaleString("en-US");
+const pct = (n) => `${n.toFixed(1)} %`;
+const testsLine = /Tests\s+(?:(\d+) failed \| )?(\d+) passed/.exec(cov.run ?? "");
+const testsPassed = testsLine ? Number(testsLine[2]) : NaN;
+
+const blocks = {
+  summary: (lang) => {
+    const rows = ja(lang)
+      ? [
+          ["照合の相手", `R ${rMeta.r_version.replace(/^R version /, "").split(" (")[0]} (x86_64)、CRAN のパッケージは日付を決めたスナップショットから (oracle/Dockerfile*)`],
+          ["R と照合した関数", `${fmt(fuzz.totals.functions)} (網羅の配列で照合していないもの ${fuzz.totals.uncoveredFunctions})`],
+          ["網羅の配列のケース (R と照合)", `${fmt(fuzz.sources.reduce((s, x) => s + x.cases, 0))} (${fuzz.sources.length} の実験)`],
+          ["試験", `${fmt(testsPassed)} 件`],
+          ["src の行の網羅率", `${pct(cov.total.lineCoverage)} (${fmt(cov.total.linesMapped)} 行)`],
+        ]
+      : [
+          ["Compared with", `R ${rMeta.r_version.replace(/^R version /, "").split(" (")[0]} (x86_64), CRAN packages from a dated snapshot (oracle/Dockerfile*)`],
+          ["Functions compared with R", `${fmt(fuzz.totals.functions)} (${fuzz.totals.uncoveredFunctions} not on the covering arrays)`],
+          ["Cases of the covering arrays (compared with R)", `${fmt(fuzz.sources.reduce((s, x) => s + x.cases, 0))} (${fuzz.sources.length} experiments)`],
+          ["Tests", fmt(testsPassed)],
+          ["Line coverage of src/", `${pct(cov.total.lineCoverage)} (${fmt(cov.total.linesMapped)} lines)`],
+        ];
+    return [ja(lang) ? "| 項目 | 値 |" : "| | |", "|---|---|", ...rows.map(([a, b]) => `| ${a} | ${b} |`)].join("\n");
+  },
+  coverage: (lang) => {
+    const head = ja(lang) ? "| 分野 | 行 | 網羅率 | 呼ばれない関数 |" : "| Area | Lines | Covered | Functions never called |";
+    const rows = Object.entries(cov.areas).sort().map(([a, v]) => `| ${a} | ${fmt(v.linesMapped)} | ${pct(v.lineCoverage)} | ${v.functionsNeverCalled} / ${v.functions} |`);
+    const t = cov.total;
+    rows.push(`| **${ja(lang) ? "全体" : "total"}** | ${fmt(t.linesMapped)} | ${pct(t.lineCoverage)} | ${t.functionsNeverCalled} / ${t.functions} |`);
+    return [head, "|---|---:|---:|---:|", ...rows].join("\n");
+  },
+  nist: (lang, rows) => {
+    const head = ja(lang) ? "| 群 | データ | rStats.js | R |" : "| Group | Dataset | rStats.js | R |";
+    const name = { univ: ja(lang) ? "1 変量" : "univariate", anova: ja(lang) ? "分散分析" : "ANOVA", lls: ja(lang) ? "線形回帰" : "linear regression", nls: ja(lang) ? "非線形回帰" : "nonlinear regression" };
+    return [head, "|---|---|---:|---:|", ...rows.map((r) => `| ${name[r.group]} | ${r.name} | ${r.min.toFixed(1)} | ${r.rMin.toFixed(1)} |`)].join("\n");
+  },
+  differences: (lang) => {
+    const label = ja(lang)
+      ? { "design-choice": "設計上の選択", "r-fails": "R が失敗する入力", "r-inaccurate": "R が不正確", "r-bug": "R の誤り", matched: "R に合わせた", unsupported: "未対応", note: "注記" }
+      : { "design-choice": "design choice", "r-fails": "R fails", "r-inaccurate": "R inaccurate", "r-bug": "R bug", matched: "matched to R", unsupported: "unsupported", note: "note" };
+    const c = new Map();
+    for (const e of diffs) c.set(e.classification ?? "note", (c.get(e.classification ?? "note") ?? 0) + 1);
+    const rows = [...c].sort((a, b) => b[1] - a[1]).map(([k, n]) => `| ${label[k] ?? k} | ${n} |`);
+    return [ja(lang) ? "| 分類 | 件数 |" : "| Classification | Entries |", "|---|---:|", ...rows, `| **${ja(lang) ? "全体" : "total"}** | ${diffs.length} |`].join("\n");
+  },
+  bugs: (lang) => {
+    const head = ja(lang) ? "| 番号 | 内容 | 重さ | 入った版 | 直した版 | 見つけ方 |" : "| Id | What | Severity | Since | Fixed in | Found by |";
+    const found = ja(lang)
+      ? { review: "独立レビュー", contract: "契約の試験", nist: "NIST StRD", fuzz: "R との照合", user: "利用者", test: "試験" }
+      : { review: "independent review", contract: "contract audit", nist: "NIST StRD", fuzz: "comparison with R", user: "user", test: "tests" };
+    const sev = ja(lang) ? { high: "高", medium: "中", low: "低" } : { high: "high", medium: "medium", low: "low" };
+    const rows = [...bugs.bugs].reverse().map((b) => `| ${b.id} | ${b[lang]} | ${sev[b.severity]} | ${b.since ?? "?"} | ${b.fixed ?? (ja(lang) ? "未" : "open")} | ${found[b.foundBy] ?? b.foundBy} |`);
+    return [head, "|---|---|---|---|---|---|", ...rows].join("\n");
+  },
+};
+
+const check = process.argv.includes("--check");
+const nist = nistRows();
+let changed = false;
+for (const [lang, file] of [["en", "docs/reliability.md"], ["ja", "docs/ja/reliability.md"]]) {
+  const before = readFileSync(`${root}${file}`, "utf8");
+  let text = before;
+  for (const [name, make] of Object.entries(blocks)) {
+    const re = new RegExp(`(<!-- reliability:${name} -->\\n)[\\s\\S]*?(\\n<!-- /reliability:${name} -->)`);
+    if (!re.test(text)) throw new Error(`${file}: no block ${name}`);
+    text = text.replace(re, (_, a, b) => `${a}${make(lang, nist)}${b}`);
+  }
+  if (text !== before) {
+    changed = true;
+    if (!check) writeFileSync(`${root}${file}`, text);
+    console.log(`${check ? "would change" : "written"}: ${file}`);
+  }
+}
+if (check && changed) process.exitCode = 1;

@@ -1,0 +1,255 @@
+{
+ "about": "Bugs found in released versions, from the debugging stage after 1.44.0 on (experiments/debug144-log.md). Read by scripts/reliability.mjs for docs/reliability.md. since: the first version with the bug when known; fixed: the version with the fix (null while open); foundBy: review, contract, nist, fuzz, user, test.",
+ "bugs": [
+  {
+   "id": "F1",
+   "since": null,
+   "fixed": null,
+   "severity": "high",
+   "foundBy": "nist",
+   "area": "regression",
+   "en": "`anova` of an `lm` fit and `aovSummary`: sums of squares 0 and F NaN for data near 1e12 with small differences (NIST SmLs07-09): a residual sum of squares below 1e-24 of the uncentred sum of squares was taken as rounding",
+   "ja": "`lm` の `anova` と `aovSummary`: 1e12 付近で差の小さいデータ (NIST の SmLs07〜09) で平方和が 0、F が NaN。中心化しない 2 乗の和の 1e-24 倍未満の残差平方和を丸めとみなしていた"
+  },
+  {
+   "id": "F2",
+   "since": null,
+   "fixed": "1.44.1",
+   "severity": "medium",
+   "foundBy": "contract",
+   "area": "tests",
+   "en": "`regtest` with `model: \"lm\"` counted a study with a missing estimate or variance (dfs one more, NaN statistic) instead of the error of `rma`",
+   "ja": "`regtest` の `model: \"lm\"` が、推定値か分散が欠損の研究を数えた (自由度が 1 多く統計量が NaN)。`rma` と同じエラーにした"
+  },
+  {
+   "id": "F3",
+   "since": "1.26.0",
+   "fixed": "1.44.1",
+   "severity": "high",
+   "foundBy": "contract",
+   "area": "mixed",
+   "en": "`coxme` fitted silently when a time, status, covariate or grouping column was shorter than the others (the other models give \"variable lengths differ\")",
+   "ja": "`coxme` が、時間・状態・共変量・群の列のどれかが短くても黙って当てはめた (ほかのモデルは \"variable lengths differ\")"
+  },
+  {
+   "id": "M1",
+   "since": null,
+   "fixed": "1.44.1",
+   "severity": "high",
+   "foundBy": "review",
+   "area": "regression",
+   "en": "`glm` with a formula dropped the rows with a missing weight or offset before evaluating `scale()`, `poly()`, `ns()` or `bs()`, which then learned from fewer rows than in `lm`",
+   "ja": "式の `glm` が、重みか offset が欠損の行を `scale()`・`poly()`・`ns()`・`bs()` の評価の前に除き、`lm` より少ない行から学んでいた"
+  },
+  {
+   "id": "M2",
+   "since": null,
+   "fixed": "1.44.1",
+   "severity": "high",
+   "foundBy": "review",
+   "area": "regression",
+   "en": "`predict` and `glmPredict` took the number of rows of `newdata` from its first column even when the model does not use it (valid predictions became NaN); the fit's offset column was not checked for length",
+   "ja": "`predict`・`glmPredict` が `newdata` の行数を、モデルが使わない最初の列から取った (正しい予測が NaN に)。fit の offset の列の長さも確かめていなかった"
+  },
+  {
+   "id": "M3",
+   "since": null,
+   "fixed": "1.44.1",
+   "severity": "medium",
+   "foundBy": "review",
+   "area": "regression",
+   "en": "`predict` with a matrix `newdata` for a formula fit with `offset()` terms dropped the offset silently",
+   "ja": "`offset()` の項を持つ式の fit に行列の `newdata` を渡すと、`predict` が offset を黙って落とした"
+  },
+  {
+   "id": "M4",
+   "since": null,
+   "fixed": "1.44.1",
+   "severity": "medium",
+   "foundBy": "review",
+   "area": "regression",
+   "en": "The check for new factor levels in `newdata` labelled numbers differently from the model frame (Inf rejected; 1 against the level \"1.0\" passed and predicted NaN)",
+   "ja": "`newdata` の新しい水準の判定が数を model frame と違う文字にした (Inf を拒否、水準 \"1.0\" に対する 1 は通って予測が NaN)"
+  },
+  {
+   "id": "M5",
+   "since": null,
+   "fixed": "1.44.1",
+   "severity": "medium",
+   "foundBy": "review",
+   "area": "regression",
+   "en": "`glm` with a formula ignored `intercept: false` (as `lm` applies it)",
+   "ja": "式の `glm` が `intercept: false` を無視した (`lm` は効かせる)"
+  },
+  {
+   "id": "M6",
+   "since": null,
+   "fixed": "1.44.1",
+   "severity": "low",
+   "foundBy": "review",
+   "area": "regression",
+   "en": "`factor(g)` in a formula ordered string levels by UTF-16 code unit, a plain string column by code point (different baselines for characters beyond the BMP)",
+   "ja": "式の中の `factor(g)` が文字の水準を UTF-16 の単位で、文字の列は符号位置で並べた (BMP の外の文字で基準の水準が違う)"
+  },
+  {
+   "id": "M7",
+   "since": null,
+   "fixed": "1.44.1",
+   "severity": "low",
+   "foundBy": "review",
+   "area": "regression",
+   "en": "An unrelated column of another length gave a \"variable lengths differ\" error that named the wrong variable",
+   "ja": "関係のない列の長さが違うと、\"variable lengths differ\" のエラーが違う変数を名指した"
+  },
+  {
+   "id": "M8",
+   "since": null,
+   "fixed": "1.44.1",
+   "severity": "low",
+   "foundBy": "review",
+   "area": "regression",
+   "en": "`undefined` in the weights was an error while `undefined` in a data column counts as missing",
+   "ja": "重みの `undefined` がエラーで、データの列の `undefined` は欠損の扱いだった"
+  },
+  {
+   "id": "M9",
+   "since": null,
+   "fixed": "1.44.1",
+   "severity": "low",
+   "foundBy": "review",
+   "area": "regression",
+   "en": "`glm` with a missing weight or offset failed with a TypeError when the data had a key whose value is `undefined`",
+   "ja": "値が `undefined` のキーを data が持つと、重みか offset が欠損の `glm` が TypeError で落ちた"
+  },
+  {
+   "id": "I1",
+   "since": "1.36.0",
+   "fixed": "1.44.1",
+   "severity": "medium",
+   "foundBy": "review",
+   "area": "io",
+   "en": "A truncated .sav ended in a TypeError instead of the reader's error",
+   "ja": "切れた .sav が読み込み器のエラーでなく TypeError で終わった"
+  },
+  {
+   "id": "I2",
+   "since": "1.36.0",
+   "fixed": "1.44.1",
+   "severity": "high",
+   "foundBy": "review",
+   "area": "io",
+   "en": "XPORT V8 files cut at a record boundary were read with fewer rows and no error (the declared row count was not used)",
+   "ja": "レコードの境目で切れた XPORT V8 が、エラーなしで少ない行で読まれた (宣言の行数を使っていなかった)"
+  },
+  {
+   "id": "I3",
+   "since": "1.37.0",
+   "fixed": "1.44.1",
+   "severity": "high",
+   "foundBy": "review",
+   "area": "io",
+   "en": "A .dta whose rows take 0 bytes looped over the declared row count (2^53 - 1 never returned)",
+   "ja": "1 行 0 バイトの .dta が宣言の行数だけ回った (2^53 - 1 で終わらない)"
+  },
+  {
+   "id": "I4",
+   "since": "1.36.0",
+   "fixed": "1.44.1",
+   "severity": "high",
+   "foundBy": "review",
+   "area": "io",
+   "en": "Phonetic readings (`<rPh>`) of Japanese text in .xlsx were joined to the strings (山田 read as 山田ヤマダ)",
+   "ja": "日本語の .xlsx のふりがな (`<rPh>`) が文字列に混ざった (山田 が 山田ヤマダ に)"
+  },
+  {
+   "id": "I5",
+   "since": "1.36.0",
+   "fixed": "1.44.1",
+   "severity": "high",
+   "foundBy": "review",
+   "area": "io",
+   "en": "An empty `<t/>` in .xlsx strings gave raw XML as the value",
+   "ja": "`.xlsx` の空の `<t/>` で生の XML が値になった"
+  },
+  {
+   "id": "I6",
+   "since": "1.36.0",
+   "fixed": "1.44.1",
+   "severity": "high",
+   "foundBy": "review",
+   "area": "io",
+   "en": "Rows and cells of .xlsx without closing tags took quadratic time and were dropped silently",
+   "ja": "閉じタグのない `.xlsx` の行・セルで 2 乗の時間がかかり、黙って落とされた"
+  },
+  {
+   "id": "I7",
+   "since": "1.36.0",
+   "fixed": "1.44.1",
+   "severity": "high",
+   "foundBy": "review",
+   "area": "io",
+   "en": "A tiny .xlsx with a huge used range exhausted memory",
+   "ja": "使用範囲の大きな小さい `.xlsx` でメモリを使い切った"
+  },
+  {
+   "id": "I8",
+   "since": "1.36.0",
+   "fixed": "1.44.1",
+   "severity": "medium",
+   "foundBy": "review",
+   "area": "io",
+   "en": "Value labels of .sav and .por were merged in quadratic time",
+   "ja": "`.sav`・`.por` の値ラベルの併合が 2 乗の時間だった"
+  },
+  {
+   "id": "I9",
+   "since": "1.36.0",
+   "fixed": "1.44.1",
+   "severity": "high",
+   "foundBy": "review",
+   "area": "io",
+   "en": "Dates outside the range of JavaScript's Date became \"0NaN-NaN-NaN\" with `dates: \"iso\"`",
+   "ja": "`dates: \"iso\"` で JavaScript の Date の範囲外の日付が \"0NaN-NaN-NaN\" になった"
+  },
+  {
+   "id": "I10",
+   "since": "1.36.0",
+   "fixed": "1.44.1",
+   "severity": "medium",
+   "foundBy": "review",
+   "area": "io",
+   "en": "The East Asian built-in date formats of Excel (27-36, 50-58) were read as numbers",
+   "ja": "Excel の東アジアの組み込みの日付の書式 (27〜36・50〜58) が数として読まれた"
+  },
+  {
+   "id": "I11",
+   "since": "1.36.0",
+   "fixed": "1.44.1",
+   "severity": "low",
+   "foundBy": "review",
+   "area": "io",
+   "en": "An unknown character set in a .sas7bdat gave a TypeError",
+   "ja": "`.sas7bdat` の未知の文字集合で TypeError になった"
+  },
+  {
+   "id": "I12",
+   "since": "1.37.0",
+   "fixed": "1.44.1",
+   "severity": "low",
+   "foundBy": "review",
+   "area": "io",
+   "en": "A .dta (format 117 or later) cut in its closing tag was read without error",
+   "ja": "閉じタグで切れた `.dta` (形式 117 以降) がエラーなしで読まれた"
+  },
+  {
+   "id": "I13",
+   "since": "1.36.0",
+   "fixed": "1.44.1",
+   "severity": "low",
+   "foundBy": "review",
+   "area": "io",
+   "en": "Compressed streams allocated their declared size before decoding (up to 512 MiB)",
+   "ja": "圧縮の流れが、解く前に宣言の大きさ (最大 512 MiB) を確保した"
+  }
+ ]
+}

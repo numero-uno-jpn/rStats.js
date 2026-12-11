@@ -301,6 +301,7 @@ export function readSpssPor(inputValue: BinaryBufferInput, options: ReadSpssPorO
 
   let varCount = 0, varOffset = -1, base30Precision = 20, caseWeight = "";
   let labelsOffset = 0;
+  const labelPositions = new Map<PorVariable, Map<number | string, number>>(); // experiments/debug144-log.md I8
   const variables: PorVariable[] = [];
   const notes: string[] = [];
   const columns: Record<string,DataValue[]> = {};
@@ -375,10 +376,20 @@ export function readSpssPor(inputValue: BinaryBufferInput, options: ReadSpssPorO
           const label=cursor.readConvertedString();
           pairs.push([key,label]);
         }
-        for(const v of associated) for(const [key,label] of pairs) {
-          v.valueLabels[String(key)]=label;
-          const at=v.valueLabelList.findIndex(old=>old.value===key);
-          if(at>=0) v.valueLabelList[at]={value:key,label}; else v.valueLabelList.push({value:key,label});
+        // a linear merge, same result as findIndex with === (NaN never found) (experiments/debug144-log.md I8)
+        for(const v of associated) {
+          let where=labelPositions.get(v);
+          if(!where) {
+            where=new Map();
+            for(let i=0;i<v.valueLabelList.length;i++) { const old=v.valueLabelList[i]!.value; if(!where.has(old) && !Number.isNaN(old)) where.set(old,i); }
+            labelPositions.set(v,where);
+          }
+          for(const [key,label] of pairs) {
+            v.valueLabels[String(key)]=label;
+            const at=where.get(key);
+            if(at!==undefined) v.valueLabelList[at]={value:key,label};
+            else { if(!Number.isNaN(key)) where.set(key,v.valueLabelList.length); v.valueLabelList.push({value:key,label}); }
+          }
         }
         break;
       }

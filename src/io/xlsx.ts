@@ -435,15 +435,56 @@ function attributes(text: string): Record<string, string> {
 }
 
 function tagContent(xml: string, tag: string): string | null {
-  const pattern = new RegExp(`<(?:[\\w.-]+:)?${tag}\\b[^>]*>([\\s\\S]*?)<\\/(?:[\\w.-]+:)?${tag}\\s*>`);
-  return pattern.exec(xml)?.[1] ?? null;
+  // An empty element <tag/> is the empty string, not the start of a tag (experiments/debug144-log.md I5).
+  const pattern = new RegExp(`<(?:[\\w.-]+:)?${tag}\\b[^>]*?(?:\\/>|>([\\s\\S]*?)<\\/(?:[\\w.-]+:)?${tag}\\s*>)`);
+  const match = pattern.exec(xml);
+  return match ? match[1] ?? "" : null;
+}
+
+function malformedXml(tag: string, section: string): BinaryFormatSyntaxError {
+  return new BinaryFormatSyntaxError(`XLSX: a <${tag}> element has no closing tag.`, { format: "XLSX", code: "MALFORMED_XML", section });
+}
+
+/**
+ * The elements `tag` (not nested in one another) of `xml` in order, in one linear pass: their attributes and their
+ * content (undefined for <tag/>). A missing closing tag is an error (experiments/debug144-log.md I6).
+ */
+function* elements(xml: string, tag: string, section: string): Generator<{ attrs: string; content: string | undefined }> {
+  const open = new RegExp(`<(?:[\\w.-]+:)?${tag}\\b([^>]*?)(\\/?)>`, "g");
+  const close = new RegExp(`<\\/(?:[\\w.-]+:)?${tag}\\s*>`, "g");
+  const nested = new RegExp(`<(?:[\\w.-]+:)?${tag}\\b`);
+  for (let match = open.exec(xml); match !== null; match = open.exec(xml)) {
+    if (match[2] === "/") {
+      yield { attrs: match[1]!, content: undefined };
+      continue;
+    }
+    close.lastIndex = open.lastIndex;
+    const end = close.exec(xml);
+    if (end === null) throw malformedXml(tag, section);
+    const content = xml.slice(open.lastIndex, end.index);
+    if (nested.test(content)) throw malformedXml(tag, section);
+    open.lastIndex = close.lastIndex;
+    yield { attrs: match[1]!, content };
+  }
 }
 
 function textRuns(xml: string, decoder: TextDecoder): string {
+  // Only the <t> of the string and of its <r> runs: the phonetic runs <rPh> (and <phoneticPr/>) are left out
+  // (experiments/debug144-log.md I4); <t/> is an empty run (I5).
   const parts: string[] = [];
-  const pattern = /<(?:[\w.-]+:)?t\b[^>]*>([\s\S]*?)<\/(?:[\w.-]+:)?t\s*>/g;
-  for (const match of xml.matchAll(pattern)) parts.push(decodeXml(match[1]!));
-  if (parts.length > 0) return parts.join("");
+  let runs = false;
+  const open = /<(?:[\w.-]+:)?(t|rPh)\b[^>]*?(\/?)>/g;
+  for (let match = open.exec(xml); match !== null; match = open.exec(xml)) {
+    runs = true;
+    if (match[2] === "/") continue;
+    const close = new RegExp(`<\\/(?:[\\w.-]+:)?${match[1]}\\s*>`, "g");
+    close.lastIndex = open.lastIndex;
+    const end = close.exec(xml);
+    if (end === null) throw malformedXml(match[1]!, "shared-strings");
+    if (match[1] === "t") parts.push(decodeXml(xml.slice(open.lastIndex, end.index)));
+    open.lastIndex = close.lastIndex;
+  }
+  if (runs) return parts.join("");
   return decodeXml(xml.replace(/<[^>]*>/g, ""));
 }
 
@@ -566,8 +607,7 @@ function parseCellReference(reference: string): { column: number; row: number } 
 
 function parseSharedStrings(xml: string, decoder: TextDecoder): string[] {
   const values: string[] = [];
-  const pattern = /<(?:[\w.-]+:)?si\b[^>]*>([\s\S]*?)<\/(?:[\w.-]+:)?si\s*>/g;
-  for (const match of xml.matchAll(pattern)) values.push(textRuns(match[1]!, decoder));
+  for (const si of elements(xml, "si", "shared-strings")) values.push(textRuns(si.content ?? "", decoder)); // experiments/debug144-log.md I6
   return values;
 }
 
@@ -587,16 +627,25 @@ function parseDateFormats(stylesXml: string): Map<number, DateFormat> {
   for (const match of xfs.matchAll(xfPattern)) {
     const attrs = attributes(match[1]!);
     const id = Number(attrs.numFmtId ?? "0");
-    styles.push(dateFormatFor(id, custom.get(id) ?? ""));
+    styles.push(dateFormatFor(id, custom.get(id)));
   }
   return new Map(styles.map((value, index) => [index, value]));
 }
 
-function dateFormatFor(id: number, code: string): DateFormat {
+function dateFormatFor(id: number, definedCode: string | undefined): DateFormat {
   if (id >= 14 && id <= 17) return { date: true, time: false };
   if (id >= 18 && id <= 21) return { date: false, time: true };
   if (id === 22) return { date: true, time: true };
   if (id >= 45 && id <= 47) return { date: false, time: true };
+  // The East Asian built-in date formats 27-36 and 50-58, unless a <numFmt> defines the id (experiments/debug144-log.md
+  // I10): 32 and 33 are times of day in every East Asian locale; 34, 35, 52, 53, 55 and 56 are dates in Japanese but
+  // times in Chinese (read as a date-time, which keeps both); the others are dates.
+  if (definedCode === undefined && ((id >= 27 && id <= 36) || (id >= 50 && id <= 58))) {
+    if (id === 32 || id === 33) return { date: false, time: true };
+    if ([34, 35, 52, 53, 55, 56].includes(id)) return { date: true, time: true };
+    return { date: true, time: false };
+  }
+  const code = definedCode ?? "";
   const cleaned = code.toLowerCase()
     .replace(/"[^"]*"/g, "")
     .replace(/\\./g, "")
@@ -849,9 +898,9 @@ export function readXlsx(
   let firstRow = Number.POSITIVE_INFINITY;
   const maxRows = Math.min(requestedMaxRows, 1_048_576);
   const maxColumns = Math.min(requestedMaxColumns, 16_384);
-  const rowPattern = /<(?:[\w.-]+:)?row\b([^>]*?)(?:\/>|>([\s\S]*?)<\/(?:[\w.-]+:)?row\s*>)/g;
-  for (const rowMatch of sheetXml.matchAll(rowPattern)) {
-    const rowAttrs = attributes(rowMatch[1]!);
+  // rows and cells in one linear pass; a missing closing tag is an error (experiments/debug144-log.md I6)
+  for (const rowElement of elements(sheetXml, "row", "worksheet-row")) {
+    const rowAttrs = attributes(rowElement.attrs);
     const rowNumber = rowAttrs.r ? Number(rowAttrs.r) : maxRow + 2;
     if (!Number.isSafeInteger(rowNumber) || rowNumber < 1) throw new BinaryFormatSyntaxError("XLSX: invalid worksheet row number.", { format: "XLSX", code: "INVALID_WORKSHEET_ROW_NUMBER", section: "worksheet-row" });
     if (rowNumber > maxRows) throw new BinaryFormatRangeError(`XLSX: worksheet row exceeds limit ${maxRows}.`, { format: "XLSX", code: "WORKSHEET_ROW_LIMIT", section: "worksheet-row", record: rowNumber });
@@ -860,9 +909,8 @@ export function readXlsx(
     let cells = rowMap.get(rowNumber);
     if (!cells) { cells = new Map(); rowMap.set(rowNumber, cells); }
     let nextColumn = 0;
-    const cellPattern = /<(?:[\w.-]+:)?c\b([^>]*?)(?:\/>|>([\s\S]*?)<\/(?:[\w.-]+:)?c\s*>)/g;
-    for (const cellMatch of (rowMatch[2] ?? "").matchAll(cellPattern)) {
-      const cellAttrs = attributes(cellMatch[1]!);
+    for (const cellElement of elements(rowElement.content ?? "", "c", "worksheet-cell")) {
+      const cellAttrs = attributes(cellElement.attrs);
       const reference = cellAttrs.r;
       const parsedReference = reference ? parseCellReference(reference) : undefined;
       if (parsedReference && parsedReference.row !== rowNumber) {
@@ -874,7 +922,7 @@ export function readXlsx(
       if (index < 0 || index >= maxColumns) throw new BinaryFormatRangeError(`XLSX: column index exceeds limit ${maxColumns}.`, { format: "XLSX", code: "WORKSHEET_COLUMN_LIMIT", section: "worksheet-cell", record: rowNumber });
       nextColumn = index + 1;
       maxColumn = Math.max(maxColumn, index);
-      const inner = cellMatch[2] ?? "";
+      const inner = cellElement.content ?? "";
       const type = cellAttrs.t ?? "n";
       const style = Number(cellAttrs.s ?? "0");
       if (!Number.isSafeInteger(style) || style < 0) throw new BinaryFormatSyntaxError("XLSX: invalid cell style index.", { format: "XLSX", code: "INVALID_CELL_STYLE_INDEX", section: "worksheet-cell" });
