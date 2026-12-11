@@ -350,3 +350,8 @@ na.exclude; glm(y ~ X) with a matrix X and na.action). Tests: test/naaction143re
    the formula's variables (formulaColumns of fix 6; a formula the parser does not take is left to the fit) before
    the fit; withNaAction still checks the rows used after it (weights and other variables of the options). Test:
    every x missing gives "missing values in object" (without the check, each fit's own error came first).
+   The import of the formula parser into naAction.ts (fixes 6, 7) changed the order in which scripts/option-keys.mjs
+   reads the option types (KS_TEST_KEYS, T_TEST_KEYS, MULTINOM_KEYS, RQ_KEYS reordered), which changed the ids of
+   fuzzCoverage's pairs and triples (the whole suite failed test/fuzzCoverage and test/unknownOptions). Fixed by
+   moving testNaFail, failBeforeFit and formulaColumns to src/models/naFail.ts (naAction.ts imports nothing again);
+   the generated keys are as before.

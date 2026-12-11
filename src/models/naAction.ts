@@ -8,8 +8,6 @@
 // Provenance: written for rStats.js (1.43.0), from R's outputs (experiments/na143-probe1.R, na143-probe2.R) and the
 // help pages' text; no R source read.
 
-import { dotColumns, parseFormula, type FormulaNode } from "./formula.js";
-import { exprVariables, type Expr } from "./formulaExpr.js";
 
 /**
  * A missing-value action: R's `na.omit` (the default), `na.exclude` or `na.fail`.
@@ -83,69 +81,6 @@ export function naActionOption(value: unknown, fn: string, withExclude = true): 
     throw new RangeError(`${fn}: 'naAction' must be ${allowed.map((v) => `"${v}"`).join(", ").replace(/, ([^,]*)$/, " or $1")}`);
   }
   return value as NaAction;
-}
-
-/**
- * The option naAction of a test's formula form: checked, and with "fail" an error when a column of the data named in
- * the formula has a missing value (NaN, null or undefined) in a row
- */
-export function testNaFail(formula: string, data: object, value: unknown, fn: string): void {
-  if (naActionOption(value, fn, false) !== "fail") return;
-  failOnColumns(formulaColumns(formula, Object.keys(data)), data);
-}
-
-/** R's error "missing values in object" when a named column of the data has a missing value (NaN, null, undefined) */
-function failOnColumns(named: readonly string[], data: object): void {
-  const miss = (v: unknown): boolean => v === null || v === undefined || (typeof v === "number" && Number.isNaN(v));
-  for (const k of named) {
-    const col = (data as Record<string, ArrayLike<unknown>>)[k]!;
-    for (let i = 0; i < col.length; i++) if (miss(col[i])) throw new RangeError("missing values in object");
-  }
-}
-
-/**
- * "fail" checked before a fit on the variables of its formula (a row with a missing value there is a row the fit
- * leaves out), so that a fit that would leave out rows is not run (1.43.0 review); withNaAction checks the rows the fit
- * used after it (weights, offsets and other variables given in the options). A formula the parser does not take is
- * left to the fit.
- */
-export function failBeforeFit(formula: string, data: object, options: { naAction?: unknown } | undefined, fn: string): void {
-  if (naActionOption(options?.naAction, fn) !== "fail") return;
-  let named: string[];
-  try {
-    named = formulaColumns(formula, Object.keys(data));
-  } catch {
-    return;
-  }
-  failOnColumns(named, data);
-}
-
-/**
- * The columns of the data that a test's formula uses, from its parsed terms (1.43.0 review: a regular expression
- * missed the columns of `.` and took a column named as a function, `log` in `log(y) ~ g`): the response's variables
- * (those of a call such as `Pair(a, b)` or `log(y)`), the right-hand side's (`.` the columns not in the response;
- * `y ~ g | b` the group and the block).
- */
-function formulaColumns(formula: string, columns: readonly string[]): string[] {
-  // Pair(a, b) of the paired tests is read as cbind(a, b) (the two columns of the response)
-  const parsed = parseFormula(formula.replace(/^\s*Pair\s*\(/, "cbind("), false, true, true);
-  const out = new Set<string>();
-  const add = (name: string, expr?: Expr): void => { for (const v of expr === undefined ? [name] : exprVariables(expr)) out.add(v); };
-  if (parsed.responseExpr !== undefined) add("", parsed.responseExpr);
-  else for (const r of parsed.responseColumns ?? (parsed.response === undefined ? [] : [parsed.response])) add(r);
-  const dot = dotColumns(parsed, columns);
-  const walk = (n: FormulaNode): void => {
-    switch (n.type) {
-      case "var": add(n.name, n.expr); return;
-      case "dot": for (const c of dot) out.add(c); return;
-      case "num": return;
-      case "binary": walk(n.left); if (n.op !== "^") walk(n.right); return;
-      case "unary": case "paren": case "Error": walk(n.arg); return;
-      case "bar": walk(n.lhs); walk(n.group);
-    }
-  };
-  walk(parsed.rhs);
-  return columns.filter((c) => out.has(c));
 }
 
 /** R's na.fail: an error when rows were dropped for a missing value (`kept` rows of `nInput`) */
