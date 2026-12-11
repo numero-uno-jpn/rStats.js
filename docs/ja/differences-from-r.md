@@ -1320,7 +1320,7 @@ rStats.js が意図して R と違う: 入出力、既定値、より厳しい�
 | D1186 | 1.35.1 | sizes を指定した、群ごとに 1 つの値の cusum と ewma | : rStats.js は sigma を個々の値の方法 (既定は MR、SD。標準誤差ではサイズを使う) から取ります。qcc は値を xbar 管理図の群平均として扱い、群の方法 (既定は UWAVE-R) を 1 つの値の群に適用します (sigma は 0)。 | R: qcc |
 | D1217 | 1.35.1 | 欠測値のある lowess | (`lowess`, 1.35.1): rStats.js ではエラーです。R は NA を平滑化せずに入力を返します。 | R: R 本体 |
 | D1423 | 1.35.1 | 欠測を除くと残りが足りない | (`qqline`・`grubbsTest`・`moodTest`・`brunnerMunzelTest`・`cohensD`・`hedgesG`・`blandAltman`・`ns`・`pairwiseTTest`・`pairwiseWilcoxTest`、1.43.0): 欠測を除くと値が 0 個・1 個になる、または標本が空になるとき、R は NA・NaN や意味のない数を返します (すべて NA のデータの `qqline`、1 値の `grubbs.test`、空の標本の `mood.test` と lawstat の `brunner.munzel.test`、effectsize の `cohens_d` と `hedges_g`、組が 2 つ未満の BlandAltmanLeh、1 値の `ns`、群が 1 つしか残らない `pairwise.t.test` と `pairwise.wilcox.test` の空の表)。rStats.js は、欠測のない同じデータと同じくエラーで止まります (D0401)。experiments/fuzz1351-na-vec.R (1.43.0)。 | 一致度・信頼性・因子分析, 効果量・検出力・標本サイズ, 検定, 多重比較, 平滑化; R: BlandAltmanLeh, effectsize, lawstat |
-| D1429 | 1.35.1 | 欠測のある ksmooth | (`ksmooth`、1.43.0): R の `ksmooth` は評価点のうち、ある点から先を NA に、その前を値にします(x を並べるとき NA を最後に置く)。rStats.js はすべての点で NaN を返します (`mean` と同じく欠測が伝わる)。experiments/fuzz1351-na-vec.R (1.43.0)。 | 平滑化; R: R 本体 |
+| D1429 | 1.35.1 | 欠損値のある ksmooth | (`ksmooth`、1.43.0): R の `ksmooth` は、ある評価点から先が NA になり (NA を最後に並べて x を整列するため)、その手前は値を返します。rStats.js は x か y が欠けた組を除きます (評価点の範囲は R の `range(x)` と同じく、欠けていないすべての x から取ります)。値は欠けていない組だけの値になります。experiments/fuzz1351-na-vec.R (1.43.0)。 | 平滑化; R: R 本体 |
 
 <a id="design-choice-data-frames"></a>
 

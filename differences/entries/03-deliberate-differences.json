@@ -3193,8 +3193,8 @@
       },
       "version": "1.35.1",
       "text": {
-        "en": "- **ksmooth with a missing value** (`ksmooth`, 1.43.0): R's `ksmooth` gives NA at the evaluation points from some\n  point on (it sorts x with the NA last) and values before it; rStats.js returns NaN at every point (the missing value\n  propagates, as in `mean`). experiments/fuzz1351-na-vec.R (1.43.0).",
-        "ja": "- **欠測のある ksmooth** (`ksmooth`、1.43.0): R の `ksmooth` は評価点のうち、ある点から先を NA に、その前を値にします\n  (x を並べるとき NA を最後に置く)。rStats.js はすべての点で NaN を返します (`mean` と同じく欠測が伝わる)。\n  experiments/fuzz1351-na-vec.R (1.43.0)。"
+        "en": "- **ksmooth with a missing value** (`ksmooth`, 1.43.0): R's `ksmooth` gives NA at the evaluation points from some\n  point on (it sorts x with the NA last) and values before it; rStats.js leaves out the pairs with a missing x or y\n  (the grid still spans every x that is not missing, as R's `range(x)`), so that its values are those of the complete\n  pairs. experiments/fuzz1351-na-vec.R (1.43.0).",
+        "ja": "- **欠損値のある ksmooth** (`ksmooth`、1.43.0): R の `ksmooth` は、ある評価点から先が NA になり (NA を最後に並べて x を\n  整列するため)、その手前は値を返します。rStats.js は x か y が欠けた組を除きます (評価点の範囲は R の `range(x)` と同じく、\n  欠けていないすべての x から取ります)。値は欠けていない組だけの値になります。experiments/fuzz1351-na-vec.R (1.43.0)。"
       },
       "functions": [
         "ksmooth",

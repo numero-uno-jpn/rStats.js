@@ -245,7 +245,17 @@ const KNOWN: KnownFuzz[] = [
   { fn: "barylag", when: (c) => rErr(c, /missing value where/), reason: "D1426 (r-fails): pracma's barylag stops on a missing node; rStats.js returns NaN" },
   ...["nlminb", "hessian", "jacobian"].map((fn): KnownFuzz => ({ fn, when: weThrow(/missing value in 'start'|is NaN/), reason: "D1427: R returns NA (nlminb: objective Inf) at a missing starting point; rStats.js stops" })),
   { fn: "qcc", when: (c) => Number.isNaN(nums((c.r.value as Any)?.center)[0]), reason: "D1428 (r-fails): qcc's xbar.one chart is NA with one missing value; rStats.js leaves it out" },
-  { fn: "ksmooth", when: () => true, reason: "D1429: R's ksmooth is NA from some evaluation point on (the NA sorted last); rStats.js's NaN propagates to every point" },
+  {
+    fn: "ksmooth",
+    when: (c) => {
+      // checked: rStats.js's values are those of the complete pairs
+      const x = nums(c.input.x), y = nums(c.input.y), o = { kernel: "normal" as const, bandwidth: 3, xPoints: [7, 10, 13] };
+      const keep = x.map((v, i) => !Number.isNaN(v) && !Number.isNaN(y[i]!));
+      const a = A.ksmooth(x, y, o).y, b = A.ksmooth(x.filter((_, i) => keep[i]), y.filter((_, i) => keep[i]), o).y;
+      return keep.includes(false) && a.every((v, i) => Object.is(v, b[i]));
+    },
+    reason: "D1429: R's ksmooth is NA from some evaluation point on (the NA sorted last); rStats.js leaves out the pairs with a missing x or y (1.43.0)",
+  },
 ];
 
 describe("missing values in the data vectors against R (fuzz1351-na-vec)", () => {

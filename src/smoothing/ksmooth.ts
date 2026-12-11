@@ -34,7 +34,8 @@ export interface KsmoothOptions {
 /**
  * Nadaraya-Watson kernel regression at a grid of points. Equivalent to R's `ksmooth()`. The box kernel weighs the
  * observations within 0.5 bandwidth equally; the normal kernel has standard deviation 0.3706506 bandwidth and is cut
- * off at 4 standard deviations. NaN where no observation has weight, and everywhere when an x is missing (as R).
+ * off at 4 standard deviations. NaN where no observation has weight. Pairs with a missing x or y are left out (R's
+ * values are NA from some evaluation point on when a value is missing: D1429).
  *
  * @example
  * ```ts
@@ -56,14 +57,15 @@ export function ksmooth(x: readonly number[], y: readonly number[], options: Ksm
   const kernel = options.kernel ?? "box";
   if (kernel !== "box" && kernel !== "normal") throw new RangeError("'kernel' must be \"box\" or \"normal\"");
   const bw = options.bandwidth ?? 0.5;
-  // the observations in increasing x; a missing x makes every value missing, as R
-  const anyNaX = x.some((v) => Number.isNaN(v));
-  const pairs = x.map((v, i) => [v, y[i]!] as const).filter(([v]) => !Number.isNaN(v)).sort((a, b) => a[0] - b[0]);
+  // the complete pairs in increasing x (1.43.0: a pair with a missing x or y is left out; it made every value missing,
+  // or the y propagated NaN to the points near it)
+  const pairs = x.map((v, i) => [v, y[i]!] as const).filter(([v, w]) => !Number.isNaN(v) && !Number.isNaN(w)).sort((a, b) => a[0] - b[0]);
   let pts: number[];
   if (options.xPoints !== undefined) {
     pts = Array.from(options.xPoints).filter((v) => !Number.isNaN(v)).sort((a, b) => a - b);
   } else {
-    const xs = pairs.map((p) => p[0]);
+    // (the grid spans every x that is not missing, also one whose y is, as R's range(x))
+    const xs = x.filter((v) => !Number.isNaN(v));
     if (xs.length === 0 && options.rangeX === undefined) throw new RangeError("ksmooth: no data: give 'rangeX' or 'xPoints'");
     const [lo, hi] = options.rangeX ?? [Math.min(...xs), Math.max(...xs)];
     // R returns NA everywhere for a decreasing range (its algorithm assumes increasing points): an error here
@@ -71,11 +73,12 @@ export function ksmooth(x: readonly number[], y: readonly number[], options: Ksm
     // R's seq(length.out = n.points): a fraction rounded up, a negative count an error (1.35.1,
     // experiments/check1351-p2c-smooth-probe1.R)
     if (options.nPoints !== undefined && !(options.nPoints >= 0)) throw new RangeError("'length.out' must be a non-negative number");
-    const m = Math.ceil(options.nPoints ?? Math.max(100, pairs.length));
+    // (R's default max(100, length(x)) counts every input value)
+    const m = Math.ceil(options.nPoints ?? Math.max(100, x.length));
     pts = m <= 0 ? [] : m === 1 ? [lo] : Array.from({ length: m }, (_, i) => lo + ((hi - lo) * i) / (m - 1));
   }
   const fits = pts.map((x0) => {
-    if (!(bw >= 0) || anyNaX || !Number.isFinite(x0)) return NaN;
+    if (!(bw >= 0) || !Number.isFinite(x0)) return NaN;
     let num = 0, den = 0;
     if (kernel === "box") {
       const h = 0.5 * bw;

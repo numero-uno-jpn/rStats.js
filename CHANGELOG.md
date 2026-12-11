@@ -56,6 +56,8 @@ Missing values: R's `na.action` on the fitting functions, and missing group labe
 
 - Results of the x, g forms with a `null` or `undefined` label (see Fixed).
 - `betareg` with `naAction: "exclude"` pads its residuals and predictions; R's betareg ignores `na.exclude`.
+- `ksmooth` with a missing x or y leaves out that pair (it returned NaN at every point for a missing x, and a
+  missing y made the points near it NaN); R's values are NA from some evaluation point on (D1429).
 - The fixes above change the results of those inputs (they threw or returned other values before).
 - `naiveBayes` without `naAction` keeps its behaviour (each variable's missing values skipped on their own, R's
   default `na.pass`); with `"omit"` or `"exclude"` the incomplete rows are left out.
