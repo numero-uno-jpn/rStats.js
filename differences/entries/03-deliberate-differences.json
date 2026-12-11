@@ -473,8 +473,8 @@
       },
       "version": "1.43.0",
       "text": {
-        "en": "- **nls with weights of 0** (`nls`, 1.43.0): R's `residuals()` and `fitted()` of an nls fit include the rows of weight 0\n  (their fitted values at their x; with `na.exclude` NA only at the missing rows); rStats.js's `residuals` and `fitted`\n  leave the rows of weight 0 out (as before 1.43.0), and naAction pads only the rows with a missing value.\n  experiments/na143-review-probe1.R. A candidate for a later version: include them as R.",
-        "ja": "- **重み 0 の行のある nls** (`nls`、1.43.0): R の nls の当てはめの `residuals()` と `fitted()` は重み 0 の行を含みます (その x での\n  当てはめ値。`na.exclude` では NA は欠損の行だけ)。rStats.js の `residuals` と `fitted` は重み 0 の行を除きます (1.43.0 より前から)。\n  naAction が埋めるのは欠損の行だけです。experiments/na143-review-probe1.R。後の版の候補: R と同じく含める。"
+        "en": "- **nls with weights of 0** (`nls`, 1.43.0): R's `residuals()` and `fitted()` of an nls fit include the rows of weight 0\n  (their fitted values at their x; with `na.exclude` NA only at the missing rows); rStats.js's `residuals` and `fitted`\n  leave the rows of weight 0 out (as before 1.43.0). Under `naAction: \"exclude\"`, `naResid` pads them with NaN at the\n  rows with a missing value and at the rows of weight 0 (one value per input row); `naAction.omitted` lists only the\n  rows with a missing value, as R's. experiments/na143-review-probe1.R. A candidate for a later version: include them\n  as R.",
+        "ja": "- **重み 0 の行のある nls** (`nls`、1.43.0): R の nls の当てはめの `residuals()` と `fitted()` は重み 0 の行を含みます (その x での\n  当てはめ値。`na.exclude` では NA は欠損の行だけ)。rStats.js の `residuals` と `fitted` は重み 0 の行を除きます (1.43.0 より前から)。\n  `naAction: \"exclude\"` では、`naResid` が欠損の行と重み 0 の行を NaN で埋めます (入力の行ごとに 1 つ)。`naAction.omitted` は R と\n  同じく欠損の行だけです。experiments/na143-review-probe1.R。後の版の候補: R と同じく含める。"
       },
       "functions": [
         "nls"
