@@ -93,3 +93,62 @@
   placeboは 0 と等しくない". The terms now take keys with placeholders ("mean in group {a}"), the matched parts kept;
   both names in the seven locales. The new functions' method and note strings added to the seven locales
   (formatAll's check of every method string).
+
+## 2026-12-11, session 74 (agent): stage 3, the comparisons with R on covering arrays
+
+In order (one agent, worktree .claude/worktrees/ssize144, from d5a6b54d):
+
+1. `node scripts/fuzz-coverage.mjs --write-factors --no-write` gave the machine's factors of the 15 functions, but it
+   also rewrote ten other areas' files (the comments of their `$comment` lost, entries reordered) and reordered
+   tests.json: all reverted, and the 15 entries appended to briefs/check-1.35.1/factors/tests.json by hand (a one-off
+   script). TrialSize's functions take positional arguments only: no option keys, axes [] (axesEdited; the machine's
+   sample axes do not apply). wpRmanova and wpCorrelation: the levels edited (error levels where rStats.js or R
+   refuses; ng and nm without a default; nm = 1 and nscor > 1 alone; type as the numbers 0, 1, 2 rather than the
+   strings; wpCorrelation's alpha with a level "null", the solved alpha; r = ±1 as levels of their own) and the
+   forbidden combinations of "exactly one unknown" (two unknowns, and every unknown given).
+2. A new area `ssize` (experiments fuzz1351-ssize-trial and fuzz1351-ssize-wp; test/fixtures/fuzz1351/ssize.json), as
+   1.43.0's `na`: oracle/fuzz1351.R writes an area's file whole, so the tests area (hours of emulated R) was not run.
+3. The arrays (3 seeds each): TrialSize's on extra factors of the arguments (alpha and beta: tiny below 1e-8, small,
+   large, near 1; k: 0.25 to 10 and 1e±8; the scale: 1e±100 and 1e±160; p at 0, 1 and within 1e-6; the side of the
+   true difference: feasible, the null side, exactly at the margin, a gap of 1e-9; gamma: 0, ±1e-12/T0, at a hazard,
+   within 1e-10 of it, negative, large; the accrual equal to the trial or 1e-6 of it; λT from 1e-4 to 60; psai at 1,
+   1 ± 1e-6, up to 1e±300), with fz_alone rows: 1606 cases. WebPower's on their options with values drawn per level
+   (n from ng + 1 to 1e7; nscor at 1/(nm − 1) and 1; r and rho0 within 1e-12 of ±1; alpha down to 1e-300): 356 cases.
+   Every case records `ref`, the specification's formula in base R (TrialSize: expm1, the limits, the upper-tail
+   quantile, quotients before squares; WebPower: the Poisson mixture of central beta tails, the correlation formula).
+4. First run of the test: 972 of 1606 TrialSize cases differed (most from the tiny and near-1 levels in every array).
+   Sorted by cause; the known differences check that rStats.js's value is the reference's and, for the tiny levels
+   alone, that R's value is that of R's quantiles.
+5. Found and fixed in src/htest/trialSize.ts (full suite run):
+   - The survival event probability for gamma T0 ≤ −1: the form 1 + a b takes e^(±γT0) of large arguments and lost
+     about |γT0| ε / P (and, beyond γT0 = −700, the logarithms' sum): 2.9e-7 relative at γT0 = −1000 with λT = 1e-4
+     (Python's decimal with 120 digits as the truth). Now P = (1 − E) + E λ/s − E (g/s) e^(−gT0) (1 − e^(−λT0)) /
+     (1 − e^(−gT0)), g = −γ, s = g + λ, E = e^(−λ(T − T0)): within 3.4e-16 on a grid of γT0 from −1e5 to −1, λT from
+     1e-6 to 10, T0/T 1, 0.5, 1e-6.
+   - McNemar's c² − π as (c − √π)(c + √π) lost the digits of c − 1 for psai far from 1 and paid near 1 (2e-12 at
+     psai = 1e10, paid = 1); now (c − 1)(c + 1) + (1 − π) with c − 1 = 2/(ψ − 1) or 2ψ/(1 − ψ).
+   - p1 = p2 (proportion equality) and psai = 1 (McNemar) returned Infinity before the level was checked: a power not
+     above the level is now an error there too (the owner's decision applied everywhere).
+   Regression cases in test/ssize144.test.ts.
+6. Failed attempts on the way: the first reference returned NaN for |γT0| > 700 (no check there); then the limit
+   1 − E |γ|/(|γ| + λ) for γT0 < −700, which loses the digits of a small P itself (4.5e-10 against the truth), so it
+   is now written as the sum (1 − E) + E λ/(λ + |γ|). The tolerance 2e-16 / P for the shared cancellation of 1 + a b
+   at small λT was too tight for R (4.1e-12 at P = 1e-4): 1e-15 / P. R's error near gamma's limits is about
+   1e-16 / (x P) (x = the smallest of |γT0|, |(λ − γ)T0|), not 1e-16 / x: one case at x = 1e-8, P = 1e-4 was 2e-5 off.
+   McNemar's reference first squared (psai + 1) as R does and was itself 2.5e-12 off at psai = 1e10: rewritten as
+   4ψ/(ψ − 1)² + (1 − π). The "negative" gamma level first had no γT0 below −700, so that cause was never met: −1000/T0
+   added.
+7. Known, by entry (each check named in the test): D1452 (a power not above the level; WebPower's degenerate designs),
+   D1451 (the null-side warning), D1450 (gamma at or near 0 and λ), D1453 (WebPower's solved values), D0003 (R's
+   noncentral F tail), and to add or extend: the scale beyond the squares' range (NEW-ssize-1), gamma T0 below −700
+   (NEW-ssize-2), p1 = p2 at 0 or 1 (NEW-ssize-3), D0163 (levels below 1e-8: TrialSize, McNemar, WebPower), D1452
+   (alpha of 0 or 1; |rho0| = 1), D1453 (the range searched: R stops where the root is below its interval or its power
+   is NA at the end). No UNRESOLVED.
+8. Not fixed (a question for the owner): the survival event probability 1 + a b for γT0 > −1 keeps the cancellation it
+   shares with R and the formula: about ε / P relative (4.5e-10 at λT = 1e-6, 1e-12 at λT = 1e-4). A form without it
+   exists (P = (1 − E) + E P0, P0 = λ (h(λT0) − h(γT0)) / ((γ − λ) h(γT0)) with h(y) = (1 − e^(−y))/y and the
+   divided difference of h computed without cancellation).
+9. Results: fuzz1351-ssize-trial 1606 cases, 981 differ from R, all known; fuzz1351-ssize-wp 356 cases, 121 differ, all
+   known. Every pair of levels of wpRmanova (222) and wpCorrelation (298) reached; `node scripts/fuzz-coverage.mjs
+   --no-write --from-experiments` leaves none of the 15 functions, keys, values or pairs uncovered (todo.json
+   unchanged). The full suite passed after the fixes (1078 files, 12304 tests, Node 24).
