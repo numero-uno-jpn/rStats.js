@@ -243,6 +243,18 @@ function influenceOf(b: InfluenceBase): LmInfluence {
 }
 
 /**
+ * The influence quantities padded for a fit made with naAction "exclude" as R's lm.influence() and influence() pad them
+ * (1.43.0, experiments/na143-probe3.txt): the hat values and the coefficient changes with 0, sigma with the residual
+ * standard error of the whole fit (the square root of the weighted residuals' sum of squares over the residual degrees
+ * of freedom, also for glm) and the weighted residuals with NaN (R's NA)
+ */
+function padInfluence(fit: object, b: InfluenceBase): LmInfluence {
+  const inf = influenceOf(b);
+  const zero = padOut(fit, { hat: inf.hat, coefficients: inf.coefficients }, 0);
+  return { ...inf, ...zero, sigma: padOut(fit, inf.sigma, sigmaRatios(b).s * b.coefScale), wtRes: padOut(fit, inf.wtRes) };
+}
+
+/**
  * The basic quantities of the influence diagnostics of a linear model: the leverages, the change of the coefficients
  * when each row is left out, the residual standard error without each row and the weighted residuals, one entry per
  * row of non-zero weight. Equivalent to R's `lm.influence()` and `influence()`. For an `lm` fit; with one residual
@@ -257,7 +269,7 @@ function influenceOf(b: InfluenceBase): LmInfluence {
  * @category Linear models and ANOVA
  */
 export function lmInfluence(fit: LmResult): LmInfluence {
-  return padOut(fit, lmInfluenceRows(fit));
+  return padInfluence(fit, lmBase(fit));
 }
 
 /** lmInfluence without the padding of naAction "exclude" (one value per row used), for the internal callers */
@@ -440,7 +452,7 @@ export function lmInfluenceMeasuresRows(fit: LmResult): InfluenceMeasures {
  * @category Generalized linear models
  */
 export function glmInfluence(fit: GlmResult): LmInfluence {
-  return padOut(fit, glmInfluenceRows(fit));
+  return padInfluence(fit, glmBase(fit));
 }
 
 /** glmInfluence without the padding of naAction "exclude" (one value per row used), for the internal callers */

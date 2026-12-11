@@ -75,8 +75,19 @@ Decided by the user on 2026-12-11: Choices 1 to 6 as recommended (A). Implemente
 (experiments/na1422-log.md, "1.43.0 stage 2"): R pads hat values and dfbeta(s) with 0, not NA, under `na.exclude`,
 and rStats.js does the same; naiveBayes already behaved as R's default `na.pass` (each variable's missing values
 skipped on their own), so without `naAction` it keeps that and `"omit"`/`"exclude"` drop the incomplete rows
-(Choice 5 assumed an "omit" default; to confirm); the formula tests without an options argument (kruskalTest,
-friedmanTest, quadeTest, flignerTest, bartlettTest) and pageTest did not get the option (to confirm).
+(Choice 5 assumed an "omit" default); the formula tests without an options argument (kruskalTest,
+friedmanTest, quadeTest, flignerTest, bartlettTest) and pageTest did not get the option.
+
+Decided by the user on 2026-12-11 (stage 2's open points, as recommended), done in stage 3:
+- naiveBayes keeps its default (R's `na.pass`: each variable's missing values skipped on their own); `"omit"` and
+  `"exclude"` drop the incomplete rows only when given (Choice 5 thus follows R, B, for the default).
+- kruskalTest, friedmanTest, quadeTest, flignerTest and bartlettTest take `naAction: "omit" | "fail"` in their
+  formula form (a third argument): R's formula methods take `na.action` (experiments/na143-probe3.txt: na.fail errs
+  "missing values in object"). pageTest does not: R's `pageTest(y ~ g | b, data)` dispatches to the default method
+  (no formula method takes `na.action`).
+- lmInfluence and glmInfluence under `"exclude"` pad as R's `lm.influence()` and `influence()`: `hat` and the rows of
+  `coefficients` with 0, `sigma` with the residual standard error of the whole fit (for glm the square root of the
+  weighted residuals' sum of squares over the residual degrees of freedom), `wtRes` with NaN (probe 3).
 
 1. Values of the option: **A (recommended) `"omit" | "exclude" | "fail"`**; B also `"pass"`. R's `na.pass` errs in
    every fitter probed but naiveBayes, so "pass" would only reproduce errors.

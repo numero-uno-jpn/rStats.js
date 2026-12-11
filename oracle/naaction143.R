@@ -37,11 +37,15 @@ o <- lm(y ~ x + g, na)
 out$lm <- list(coef = v(coef(f)), res = v(residuals(f)), fit = v(fitted(f)), rstandard = v(rstandard(f)),
   rstudent = v(rstudent(f)), hat = v(hatvalues(f)), cooks = v(cooks.distance(f)), dffits = v(dffits(f)),
   covratio = v(covratio(f)), dfbetas = m(dfbetas(f)), nOmit = length(residuals(o)), fail = err(lm(y ~ x + g, na, na.action = na.fail)))
+# lm.influence() under na.exclude (1.43.0 stage 3): hat and coefficients 0, sigma the fit's, wt.res NA at the rows left out
+inf <- function(i) list(hat = v(i$hat), coef = m(i$coefficients), sigma = v(i$sigma), wtres = v(i$wt.res))
+out$lm$influence <- inf(lm.influence(f))
 f <- glm(k ~ x, poisson, na, na.action = na.exclude, control = tight)
 out$glm <- list(coef = v(coef(f)), deviance = v(residuals(f, "deviance")), pearson = v(residuals(f, "pearson")),
   working = v(residuals(f, "working")), response = v(residuals(f, "response")), fit = v(fitted(f)), link = v(predict(f)),
   rstandard = v(rstandard(f)), hat = v(hatvalues(f)), cooks = v(cooks.distance(f)),
   fail = err(glm(k ~ x, poisson, na, na.action = na.fail)))
+out$glm$influence <- inf(influence(f))
 f <- aov(y ~ g + x, na, na.action = na.exclude)
 out$aov <- list(res = v(residuals(f)), fit = v(fitted(f)), fail = err(aov(y ~ g + x, na, na.action = na.fail)))
 f <- glm.nb(k2 ~ x, na, na.action = na.exclude, control = tight)
@@ -95,7 +99,15 @@ out$tests <- list(
   ansariTest = list(stat = v(suppressWarnings(ansari.test(y ~ g, two, exact = FALSE))$statistic), fail = err(ansari.test(y ~ g, two, na.action = na.fail))),
   moodTest = list(stat = v(mood.test(y ~ g, two)$statistic), fail = err(mood.test(y ~ g, two, na.action = na.fail))),
   onewayTest = list(stat = v(oneway.test(y ~ g, two)$statistic), fail = err(oneway.test(y ~ g, two, na.action = na.fail))),
-  corTest = list(stat = v(cor.test(~ x + y, na)$statistic), fail = err(cor.test(~ x + y, na, na.action = na.fail))))
+  corTest = list(stat = v(cor.test(~ x + y, na)$statistic), fail = err(cor.test(~ x + y, na, na.action = na.fail))),
+  kruskalTest = list(stat = v(kruskal.test(y ~ g, two)$statistic), fail = err(kruskal.test(y ~ g, two, na.action = na.fail))),
+  flignerTest = list(stat = v(fligner.test(y ~ g, two)$statistic), fail = err(fligner.test(y ~ g, two, na.action = na.fail))),
+  bartlettTest = list(stat = v(bartlett.test(y ~ g, two)$statistic), fail = err(bartlett.test(y ~ g, two, na.action = na.fail))))
+# the block designs (1.43.0 stage 3): an NA in a used row leaves a block incomplete under na.omit; na.fail errs first
+bd <- data.frame(y = c(3.1, 4.2, 5.9, 2.2, NA, 7.3, 4.4, 5.5, 8.0, 3.3, 6.6, 7.7), w = rep(c("a", "b", "c"), 4), b = rep(1:4, each = 3))
+out$blockTests <- list(data = bd,
+  friedmanTest = list(omit = err(friedman.test(y ~ w | b, bd)), fail = err(friedman.test(y ~ w | b, bd, na.action = na.fail))),
+  quadeTest = list(omit = err(quade.test(y ~ w | b, bd)), fail = err(quade.test(y ~ w | b, bd, na.action = na.fail))))
 # NA in a group label (x, g forms): R's values
 xg <- c(3.1, 4.7, 2.2, 5.9, 4.1, 6.3, 7.5, 5.8, 6.9, 8.2, 9.1, 7.7, 10.4, 8.8, 9.6, 4.4, 6.1, 8.5)
 gg <- rep(c("a", "b", "c"), each = 6); gg[c(3, 10)] <- NA

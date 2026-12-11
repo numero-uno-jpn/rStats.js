@@ -53,6 +53,12 @@ describe("naAction on the fitting functions (R's na.exclude and na.fail)", () =>
     close(A.lmDffits!(f), r.dffits, 1e-9, "dffits");
     close(A.lmCovratio!(f), r.covratio, 1e-9, "covratio");
     close(A.lmDfbetas!(f), r.dfbetas, 1e-9, "dfbetas");
+    // R's lm.influence(): hat and coefficients 0, sigma the fit's, wt.res NA at the rows left out (stage 3)
+    const inf = A.lmInfluence!(f);
+    close(inf.hat, r.influence.hat, 1e-9, "influence hat");
+    close(inf.coefficients, r.influence.coef, 1e-9, "influence coefficients");
+    close(inf.sigma, r.influence.sigma, 1e-9, "influence sigma");
+    close(inf.wtRes, r.influence.wtres, 1e-9, "influence wt.res");
     const o = A.lm!("y ~ x + g", data);
     expect(o.naAction).toEqual({ type: "omit", omitted: [2, 5], nInput: 14 });
     expect(A.lmHatvalues!(o)).toHaveLength(r.nOmit);
@@ -73,6 +79,11 @@ describe("naAction on the fitting functions (R's na.exclude and na.fail)", () =>
     close(pad(f, f.fittedValues), r.fit, 1e-7, "fitted");
     close(A.glmPredict!(f).fit, r.link, 1e-7, "predict");
     close(A.glmPredict!(f, { newdata: { x: [1, NaN] } }).fit.map(Number.isNaN), [false, true], 0, "newdata not padded");
+    const inf = A.glmInfluence!(f);
+    close(inf.hat, r.influence.hat, 1e-7, "influence hat");
+    close(inf.coefficients, r.influence.coef, 1e-7, "influence coefficients");
+    close(inf.sigma, r.influence.sigma, 1e-7, "influence sigma");
+    close(inf.wtRes, r.influence.wtres, 1e-7, "influence wt.res");
     close(A.glmRstandard!(f), r.rstandard, 1e-7, "rstandard");
     close(A.glmHatvalues!(f), r.hat, 1e-7, "hat");
     close(A.glmCooksDistance!(f), r.cooks, 1e-7, "cooks");
@@ -165,6 +176,9 @@ describe("naAction on the formula forms of the tests", () => {
     ["moodTest", (o) => A.moodTest!("y ~ g", two, o)],
     ["onewayTest", (o) => A.onewayTest!("y ~ g", two, o)],
     ["corTest", (o) => A.corTest!("~ x + y", two, o)],
+    ["kruskalTest", (o) => A.kruskalTest!("y ~ g", two, o)],
+    ["flignerTest", (o) => A.flignerTest!("y ~ g", two, o)],
+    ["bartlettTest", (o) => A.bartlettTest!("y ~ g", two, o)],
   ];
   for (const [name, call] of T) {
     it(name, () => {
@@ -174,6 +188,19 @@ describe("naAction on the formula forms of the tests", () => {
       expect(call({}).statistic).toBeCloseTo(num(r.stat), 9);
       expect(() => call({ naAction: "fail" })).toThrow(r.fail);
       expect(() => call({ naAction: "exclude" })).toThrow(/naAction/);
+    });
+  }
+});
+
+describe("naAction on the block designs (friedmanTest, quadeTest)", () => {
+  const b = fx.blockTests;
+  const bd = { y: nums(b.data.map((r: Record<string, unknown>) => r.y ?? "NA")), w: b.data.map((r: Record<string, unknown>) => r.w), b: b.data.map((r: Record<string, unknown>) => r.b) };
+  for (const name of ["friedmanTest", "quadeTest"]) {
+    it(`${name}: omit leaves a block incomplete (R's error), fail throws first`, () => {
+      expect(() => A[name]!("y ~ w | b", bd)).toThrow(b[name].omit);
+      expect(() => A[name]!("y ~ w | b", bd, { naAction: "omit" })).toThrow(b[name].omit);
+      expect(() => A[name]!("y ~ w | b", bd, { naAction: "fail" })).toThrow(b[name].fail);
+      expect(() => A[name]!("y ~ w | b", bd, { naAction: "exclude" })).toThrow(/naAction/);
     });
   }
 });
