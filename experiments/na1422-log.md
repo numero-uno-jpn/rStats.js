@@ -291,3 +291,10 @@ glmInfluence pad as R's influence() does.
 31. Bookkeeping: CHANGELOG (1.43.0: the formula tests' naAction, the fixes, the experiments), the Japanese API
     entries (8: the five tests' options, multinomPredict, LdaPrediction.class, GeeResult.model.factorLevels),
     differences render and check (1446 entries).
+32. The whole suite on Node 24 (macOS): 1072 files, 12203 tests passed (34 skipped). Linux x86_64
+    (scripts/linux-test.sh) Node 22 and 24: the seven fuzz1351-na tests and naaction143 pass (45 tests each).
+    An earlier whole-suite run (item 28) had found regression117Edge (betaregPredict and a new level), fixed.
+    Left for the user: D1444 (na.interp, unresolved; an outside reader), D1443 (accept an NA at a series' end as R?),
+    D1436 (geeglm's fields per input row under "omit"), D1429 (ksmooth: NaN everywhere or drop the pair), the R
+    reports of the suspected bugs D1431, D1440, D1441, D1442, D1445; corTest's and pairwiseWilcoxTest's naAction stay
+    in todo.json.
