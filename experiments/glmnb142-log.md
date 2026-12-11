@@ -380,3 +380,11 @@ R's svyglm takes `negative.binomial(2)` (the coefficients those of the weighted 
 Binomial(2)"); geepack's geeglm refuses it ("variance invalid.", also with the independence structure). rStats.js
 refuses both (`src/models/svyglm.ts`, `src/models/gee.ts`): geeglm as R, svyglm a difference (to the database; whether
 to support it is the owner's question).
+
+### 6.7 The outside reader's third answer and probe 8 (2026-12-11)
+
+`glmnb142-chatgpt-request3.md`, `-answer3.md`, `glmnb142-probe8.R` / `.txt`: MASS's negative binomial deviance takes
+y log(max(1, y)/mu); at mu = y the unit deviance is 0.693 for y = 0.5, 0.644 for 0.2, 0.190 for 0.9 and 0 from y = 1;
+a saturated glm of six non-integer responses has deviance 2.030 (its fitted values equal y to 1.8e-15); the family does
+not warn on non-integers (glm.nb's "non-integer x" comes from its Poisson start), `dnbinom(0.5)` warns and gives 0. No
+earlier report found. R075 drafted with R's transcript (experiments/repro/R075.R); D1409's verdict basis updated.
