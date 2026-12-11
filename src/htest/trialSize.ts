@@ -104,9 +104,11 @@ function checkProportionArgs(fn: string, alpha: number, beta: number, p1: number
 export function twoSampleProportionEquality(alpha: number, beta: number, p1: number, p2: number, k: number): number {
   const fn = "twoSampleProportionEquality";
   checkProportionArgs(fn, alpha, beta, p1, p2, k);
+  // (the level first: a power not above it is an error at p1 = p2 too, as in the other functions)
+  const z = zSum(fn, upperZ(alpha / 2), upperZ(beta));
   // (p1 = p2: no difference to detect, Infinity; R's 0/0 is NaN when both are 0 or both 1)
   if (p1 === p2) return Infinity;
-  return scaled(zSum(fn, upperZ(alpha / 2), upperZ(beta)), p1 - p2, propVariance(p1, p2, k));
+  return scaled(z, p1 - p2, propVariance(p1, p2, k));
 }
 
 /**
@@ -322,6 +324,17 @@ export function twoSampleMeanNis(alpha: number, beta: number, sigma: number, k: 
  * taccrual ≠ 1, follow the form here: experiments/ssize144-log.md, stage 2.)
  */
 function eventProbability(lambda: number, T: number, T0: number, gamma: number): number {
+  if (gamma * T0 <= -1) {
+    // (entries growing towards the end of the accrual, γ T0 ≤ −1: with g = −γ, s = g + λ and E = e^(−λ(T − T0)),
+    //   P = (1 − E) + E λ/s − E (g/s) e^(−g T0) (1 − e^(−λ T0)) / (1 − e^(−g T0)),
+    // the last term at most 0.58 of the second. The form 1 + a b below takes e^(±γT0) of large arguments, whose
+    // rounding (about |γ T0| ε) it divides by P: 3e-7 relative at γ T0 = −1000 with λT = 1e-4 (stage 3 of 1.44.0,
+    // experiments/ssize144-log.md); here P is a sum of terms of a moderate size)
+    const g = -gamma;
+    const s = g + lambda;
+    const E = Math.exp(-lambda * (T - T0));
+    return -Math.expm1(-lambda * (T - T0)) + (E * lambda) / s - E * (g / s) * Math.exp(-g * T0) * (Math.expm1(-lambda * T0) / Math.expm1(-g * T0));
+  }
   const u = lambda - gamma;
   if (Math.abs(gamma * T0) > 700 || Math.abs(u * T0) > 700) {
     // (|γ| T0 or |λ − γ| T0 beyond the exponentials' range, where e^(−γT0) or e^((λ−γ)T0) overflows: the product
@@ -646,10 +659,20 @@ export function mcnemarSampleSize(alpha: number, beta: number, psai: number, pai
   checkLevels(fn, alpha, beta);
   checkPositive(fn, "psai", psai);
   need(isNum(paid) && paid > 0 && paid <= 1, fn, "'paid' must be a probability in (0, 1]");
-  if (psai === 1) return Infinity;
-  // (divided through by (ψ − 1)²: c = (ψ + 1)/|ψ − 1|, so that (ψ + 1)² does not overflow for a huge ψ)
-  const c = (psai + 1) / Math.abs(psai - 1);
-  const s = upperZ(alpha / 2) * c + upperZ(beta) * Math.sqrt((c - Math.sqrt(paid)) * (c + Math.sqrt(paid)));
+  const za = upperZ(alpha / 2);
+  const zb = upperZ(beta);
+  // (ψ = 1: the numerator's sign is that of za + zb, the value Infinity; the level checked first, as elsewhere)
+  if (psai === 1) {
+    zSum(fn, za, zb);
+    return Infinity;
+  }
+  // (divided through by (ψ − 1)²: c = (ψ + 1)/|ψ − 1|, so that (ψ + 1)² does not overflow for a huge ψ; and
+  // c² − π = (c − 1)(c + 1) + (1 − π) with c − 1 = 2/(ψ − 1) for ψ > 1, 2ψ/(1 − ψ) for ψ < 1, a sum of non-negative
+  // terms: (c − √π)(c + √π) lost the digits of c − 1 for ψ far from 1 and π near 1, 2e-12 relative at ψ = 1e10, π = 1)
+  const d = Math.abs(psai - 1);
+  const c = (psai + 1) / d;
+  const cMinus1 = (psai > 1 ? 2 : 2 * psai) / d;
+  const s = za * c + zb * Math.sqrt(cMinus1 * (c + 1) + (1 - paid));
   // (as zSum: where the sum is not positive the power asked for does not exceed the level; R squares it)
   need(s > 0, fn, "the power (1 - beta) must exceed the significance level: the formula's numerator is not positive");
   return (s * s) / paid;

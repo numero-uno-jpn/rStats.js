@@ -397,6 +397,35 @@ describe("edge cases", () => {
     expect(rel(f(800), twoSampleSurvivalEquality(0.05, 0.2, 1, 2, 1, 3, 1e-9, 0.5))).toBeLessThan(1e-3);
   });
 
+  // Found by the covering arrays (stage 3, experiments/fuzz1351-ssize-trial.R; experiments/ssize144-log.md): the exact
+  // values below from the formula evaluated with 120 decimal digits (Python's decimal) at the same quantiles
+  it("the survival variance with entries growing to the end of the accrual (gamma T0 <= -1): to the last digits", () => {
+    // (the form 1 + a b lost about |γ T0| ε / P: 2.9e-7 relative at γ T0 = −1000 with λT = 1e-4)
+    const f = (l1: number, l2: number, T: number, T0: number, g: number): number => twoSampleSurvivalEquality(0.05, 0.2, l1, l2, 1, T, T0, g);
+    expect(rel(f(1e-4 / 3, 1.7e-4 / 3, 3, 3, -1000 / 3), 432489353.79503572)).toBeLessThan(1e-15);
+    expect(rel(f(1e-4 / 3, 1.7e-4 / 3, 3, 1.5, -500 / 1.5), 863283.23457812867)).toBeLessThan(1e-15);
+    expect(rel(f(0.5, 0.8, 3, 1, -50), 103.94946760434684)).toBeLessThan(1e-15);
+    expect(rel(f(0.5, 0.8, 3, 1, -1), 96.727593936138518)).toBeLessThan(1e-15);
+    // continuous across the switch at γ T0 = −1
+    expect(rel(f(0.5, 0.8, 3, 1, -1 + 1e-12), f(0.5, 0.8, 3, 1, -1))).toBeLessThan(1e-11);
+  });
+
+  it("McNemar with psai far from 1 and paid near 1: to the last digits", () => {
+    // ((c − √π)(c + √π) lost the digits of c − 1: 2e-12 relative at psai = 1e10, paid = 1)
+    expect(rel(mcnemarSampleSize(0.05, 0.2, 1e10, 1), 3.841524804406316)).toBeLessThan(1e-15);
+    expect(rel(mcnemarSampleSize(5e-9, 1e-12, 1e10, 1), 34.19106740141599)).toBeLessThan(1e-14);
+    expect(rel(mcnemarSampleSize(0.05, 0.2, 1e-10, 1), mcnemarSampleSize(0.05, 0.2, 1e10, 1))).toBeLessThan(1e-9);
+  });
+
+  it("a power not above the level is an error also where the size is Infinity (p1 = p2, psai = 1)", () => {
+    const level = /the power \(1 - beta\) must exceed the significance level/;
+    expect(() => twoSampleProportionEquality(0.9, 0.95, 0.3, 0.3, 1)).toThrow(level);
+    expect(() => twoSampleProportionEquality(0.9, 0.95, 0, 0, 1)).toThrow(level);
+    expect(() => mcnemarSampleSize(0.95, 0.95, 1, 0.3)).toThrow(level);
+    expect(twoSampleProportionEquality(0.05, 0.2, 0.3, 0.3, 1)).toBe(Infinity);
+    expect(mcnemarSampleSize(0.05, 0.2, 1, 0.3)).toBe(Infinity);
+  });
+
   it("wpCorrelation: r and rho0 near ±1, huge n", () => {
     expect(wpCorrelation({ n: 30, r: 1 - 1e-12 }).power).toBeCloseTo(1, 12);
     expect(wpCorrelation({ n: 30, r: -(1 - 1e-12), alternative: "less" }).power).toBeCloseTo(1, 12);
