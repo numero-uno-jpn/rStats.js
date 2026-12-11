@@ -252,7 +252,7 @@ const KNOWN: KnownFuzz[] = [
       const x = nums(c.input.x), y = nums(c.input.y), o = { kernel: "normal" as const, bandwidth: 3, xPoints: [7, 10, 13] };
       const keep = x.map((v, i) => !Number.isNaN(v) && !Number.isNaN(y[i]!));
       const a = A.ksmooth(x, y, o).y, b = A.ksmooth(x.filter((_, i) => keep[i]), y.filter((_, i) => keep[i]), o).y;
-      return keep.includes(false) && a.every((v, i) => Object.is(v, b[i]));
+      return keep.includes(false) && (a as number[]).every((v: number, i: number) => Object.is(v, (b as number[])[i]));
     },
     reason: "D1429: R's ksmooth is NA from some evaluation point on (the NA sorted last); rStats.js leaves out the pairs with a missing x or y (1.43.0)",
   },

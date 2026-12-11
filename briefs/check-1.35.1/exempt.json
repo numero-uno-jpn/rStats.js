@@ -11,7 +11,11 @@
   ],
   "functions": [],
   "options": [
-    { "fn": "naiveBayes", "key": "names", "reason": "rStats.js's own option (the names of a matrix's columns, which R takes from the matrix itself): the x, y form is compared with a data frame (1.38.0, experiments/fuzz1351-multivariate-cluster.R)" },
+    {
+      "fn": "naiveBayes",
+      "key": "names",
+      "reason": "rStats.js's own option (the names of a matrix's columns, which R takes from the matrix itself): the x, y form is compared with a data frame (1.38.0, experiments/fuzz1351-multivariate-cluster.R)"
+    },
     {
       "fn": "glmerPredict",
       "key": "newoffset",
@@ -196,6 +200,11 @@
       "fn": "geeglm",
       "key": "family.theta",
       "reason": "rStats.js's geeglm refuses the negative.binomial family (\"the negative.binomial family is not available in geeglm\"): 1.42.0 added the family for glm and glmNb only; the family under glm is compared (experiments/fuzz1351-regression-glmnb.R)"
+    },
+    {
+      "fn": "corTest",
+      "key": "naAction",
+      "reason": "compared with R outside the covering arrays: test/naaction143.test.ts (oracle/naaction143.R) checks the formula form's statistic under \"omit\" and R's error under \"fail\" (1.43.0, the user's decision to compare it before the release)"
     }
   ],
   "values": [
