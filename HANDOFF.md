@@ -5,33 +5,33 @@
 grep で節を探し、全体を読まない)。版の中身は CHANGELOG.md、R との違いは differences/ (docs/differences-from-r.md)、計画は
 ROADMAP.md、作業の細かい記録は experiments/*-log.md。
 
-## 今の状態 (2026-12-11、セッション 73 の終わり)
+## 今の状態 (2026-12-12、セッション 74 の終わり)
 
-- **公開済みの最新: 1.43.0** (main b1eb7d19、タグ v1.43.0、npm 承認済み、2026-12-11)。欠損値の点検と修正 + `naAction`
-  ("omit"・"exclude"・"fail"、24 の当てはめと 13 の検定の式の形)・`naResid`、差異 D1421〜D1449、手引き 14 章。作業ブランチは
-  archive/na-1.43。Issue はなし。
-  - 公開後の確認済み: レジストリの latest、jsDelivr の 95 ファイル (入口 19・chunk 76) を手元の build とバイト単位で比較して同一、
-    Pages の API (英日) と手引き 14 章 (英日)、公開中のデモ (1.43.0 を読み込み、エラー 0、新しい例 lm-na-exclude が動く)。
-  - 公開の前の独立コードレビューを 2 回 (1 回目 7 件 → 修正のエージェント、2 回目 1 件 (nls の exclude と重み 0) → 私が修正)。
-    レビューで決まったこと (ユーザー、推奨どおり): 重み 0 と exclude の影響の指標は R のまま。nls・geeglm の重み 0 の行 (D1447・
-    D1448) は後の版の候補。MASS の lda の行列の形の na.omit のエラー (D1449、R の誤りの疑い) は ChatGPT で裏取りしてから。
-  - 手元に残っているもの (消すかはユーザーに聞く): dev/na-1.43 (worktree `.claude/worktrees/agent-aaacebacd74322d35`)、
-    dev/mass-reports (メインのチェックアウト)、dev/na-guide14 (worktree `.claude/worktrees/guide14`)。
-- **1.44.0 = サンプルサイズ・検出力の充実** (ユーザーの決定 2026-12-11)。報告書 `briefs/ssize-144.ja.md`、作業ブランチ
-  `dev/ssize-1.44` (worktree `.claude/worktrees/ssize144`、origin/main 4c0b0961 から、手元だけ)。照合のイメージは仮のタグ
-  `rstats-oracle-amd64:4.6.2-ssize` (TrialSize・WebPower を足した)。EZR の 12 項目の式は ChatGPT の答え 2
-  (`experiments/ssize144-ezr-chatgpt-answer2.md`) で揃い、本の数値例 7 件と R で一致。
+- **公開済みの最新: 1.44.0** (main 88045d55、タグ v1.44.0、npm 承認済み、2026-12-12)。標本サイズと検出力: TrialSize の
+  比較試験 13 関数と McNemar、WebPower の `wpRmanova`・`wpCorrelation`、`selectionDesign`。R と 5370 件 (oracle/ssize144.R)
+  と網羅の配列 (新しい分野 ssize、1962 件) で照合。差異 D1450〜D1455 と D0163 の拡張。手引き 15 章 (EZR・ReactiveStat の
+  メニューとの対応表)。同じ版で: pbeta の a が大きく b が 1.4・1.8 の近く (最大 3e-9) の修正、/format の型の辞書 (t 検定の
+  式の形の名前が 7 言語で訳されなかった、1.39.0 から)、文書の整備 (JS 開発者向けの手引き・API の表紙・accuracy・formulas・
+  README、日本語の用語の統一: 欠測値・形状パラメータ・事前の重み・作業用の重み・一致の限界・尺度化された残差)、差異の表の
+  生成の修正 (縦棒の隣のコード)。作業ブランチは archive/ssize-1.44。Issue はなし。記録は experiments/ssize144-log.md、
+  仕様は oracle/ssize144-behaviour.md (Choices 1〜11、EZR は覆う範囲の参考で同じ数は出さない: ユーザーの決定)。
+  - 公開後の確認済み: レジストリの latest、jsDelivr の 95 ファイル (入口 19・chunk 76) が手元の build とバイト単位で同一、
+    Pages の API (英日、新しい関数のページと訳) と手引き 15 章 (英日)、公開中のデモ (1.44.0 を読み込み、エラー 0、R との比較
+    492 例すべて合格、新しい 3 例も)。
+  - 公開の前の独立コードレビュー 1 回 (5 件、すべて私が修正: mcnemarSampleSize の水準の判定、selectionDesign の 1001 群超と
+    n の上限 2^24、生存の γT0 の溢れ、/format の改行と prototype、TSDoc の値とエラー文)。試験は Node 24 全体・Node 22 全体
+    (既知の precleanroomBits 4 件のみ)・Linux x86_64 (formatAll の doc の例は esbuild がエミュレーションで止まる既知の事情)。
+  - 照合のイメージ `rstats-oracle-amd64:4.6.2` は TrialSize・WebPower 入りに更新済み (旧は `4.6.2-pre144`、値は不変を確認)。
+  - 手元に残っているもの (消すかはユーザーに聞く): dev/ssize-1.44 (worktree `.claude/worktrees/ssize144`)、dev/na-1.43
+    (worktree `.claude/worktrees/agent-aaacebacd74322d35`)、dev/mass-reports (メインのチェックアウト)、dev/na-guide14
+    (worktree `.claude/worktrees/guide14`)。
 - **ChatGPT への依頼 (ユーザーが送る)**: `experiments/na143-chatgpt-request.md` (na.interp の手順と、R の誤りの疑い 5 件の裏取り)。
 答えは `-answer.md` に保存し、R で確かめてから D1444 と報告の判断に使う。
 
 ## 次にやること
 
-1. 1.44.0: **段階 1〜4 の作業はほぼ済み** (セッション 74、2026-12-11〜12、dev/ssize-1.44、手元だけ、HEAD 6ef555fc)。
-   新しい 16 関数 (TrialSize の 13・`wpRmanova`・`wpCorrelation`・`selectionDesign`)、R との照合 (oracle/ssize144.R 5370 件、
-   網羅の配列の新しい分野 ssize 1962 件、未解明 0)、手引き 15 章、差異 D1450〜D1455 と D0163 の拡張、日本語版 API、デモ、
-   CHANGELOG。同じブランチに: pbeta の b = 1.4・1.8 の修正、/format の型の辞書 (t 検定の式の形の名前)、文書の整備
-   (JS 開発者向けの手引き・API の表紙・accuracy・formulas・用語の統一)、差異の表の生成の修正。
-   **残り**: 公開の前の独立コードレビュー、Node 22 の全体と Linux の試験、ROADMAP、公開の手順 (push 以降はユーザーの了承)。
+1. 次の版は未定 (新しいセッションで範囲を決める)。候補は ROADMAP の「次の予定」: nlme の `gls`・`lme`、boot、mgcv の `gam`
+   (順番は未定)、G*Power の全範囲 (ReactiveStat の次の目標)、car の `Anova` の glm への対応、survey の `svyglm` の負の二項 (D1418)。
 2. ChatGPT の答えが来たら D1444 と報告の判断 (D1431・D1440・D1441・D1442・D1445・D1449)。
 3. その後の候補: D1443 系列の端の NA、D1447・D1448 (重み 0 の行)、nlme・boot・mgcv など。
 
