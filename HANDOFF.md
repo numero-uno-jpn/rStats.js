@@ -26,9 +26,11 @@ ROADMAP.md、作業の細かい記録は experiments/*-log.md。
 
 ## 次にやること
 
-1. 1.44.0: dev/ssize-1.44 を新しい main (b1eb7d19) の上に載せ直し、イメージを本来のタグへ (既存の fixture が変わらないことを
-   確かめる)。段階 1 (仕様: TrialSize・WebPower のヘルプと R の出力、EZR の式、選択デザインの 0 奏効の同点、非劣性のマージンの
-   向き、Choices) から。
+1. 1.44.0: **段階 1 (仕様) は済み** (セッション 74、2026-12-11、dev/ssize-1.44 は main ef7bec5b の上、手元だけ)。仕様
+   `oracle/ssize144-behaviour.md` (Choices 1〜11 すべて決定)、記録 `experiments/ssize144-log.md`。照合のイメージは本来のタグ
+   `rstats-oracle-amd64:4.6.2` に移した (値は不変を確認、古いものは `4.6.2-pre144`)。EZR は覆う範囲の参考だけ (EZR と同じ数は
+   出さない、ユーザーの決定)。新しい関数は TrialSize の 13・`wpRmanova`・`wpCorrelation`・`selectionDesign`。**次は段階 2
+   (実装と `oracle/ssize144.R` (amd64) との照合)** を独立エージェント 1 体に。
 2. ChatGPT の答えが来たら D1444 と報告の判断 (D1431・D1440・D1441・D1442・D1445・D1449)。
 3. その後の候補: D1443 系列の端の NA、D1447・D1448 (重み 0 の行)、nlme・boot・mgcv など。
 
