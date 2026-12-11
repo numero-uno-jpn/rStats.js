@@ -255,7 +255,9 @@
       "evidence": [],
       "followUp": [],
       "review": {
-        "status": "unreviewed"
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-11"
       },
       "notes": "",
       "tags": [
@@ -299,7 +301,9 @@
       "evidence": [],
       "followUp": [],
       "review": {
-        "status": "unreviewed"
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-11"
       },
       "notes": "",
       "tags": [
@@ -346,7 +350,9 @@
       "evidence": [],
       "followUp": [],
       "review": {
-        "status": "unreviewed"
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-11"
       },
       "notes": "",
       "tags": [
@@ -393,7 +399,9 @@
       "evidence": [],
       "followUp": [],
       "review": {
-        "status": "unreviewed"
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-11"
       },
       "notes": "",
       "tags": [
@@ -439,7 +447,9 @@
       "evidence": [],
       "followUp": [],
       "review": {
-        "status": "unreviewed"
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-11"
       },
       "notes": "",
       "tags": [
@@ -3028,10 +3038,14 @@
         "basis": ""
       },
       "reports": [],
-      "evidence": [],
+      "evidence": [
+        "experiments/fuzz1351-na-elem.R"
+      ],
       "followUp": [],
       "review": {
-        "status": "unreviewed"
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-11"
       },
       "notes": "",
       "tags": [
@@ -3089,7 +3103,9 @@
       "evidence": [],
       "followUp": [],
       "review": {
-        "status": "unreviewed"
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-11"
       },
       "notes": "",
       "tags": [
@@ -3149,7 +3165,9 @@
       "evidence": [],
       "followUp": [],
       "review": {
-        "status": "unreviewed"
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-11"
       },
       "notes": "",
       "tags": [
@@ -3197,7 +3215,9 @@
       "evidence": [],
       "followUp": [],
       "review": {
-        "status": "unreviewed"
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-11"
       },
       "notes": "",
       "tags": [
@@ -3243,7 +3263,9 @@
       "evidence": [],
       "followUp": [],
       "review": {
-        "status": "unreviewed"
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-11"
       },
       "notes": "",
       "tags": [
@@ -3291,7 +3313,9 @@
       "evidence": [],
       "followUp": [],
       "review": {
-        "status": "unreviewed"
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-11"
       },
       "notes": "",
       "tags": [
@@ -3336,7 +3360,9 @@
       "evidence": [],
       "followUp": [],
       "review": {
-        "status": "unreviewed"
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-11"
       },
       "notes": "",
       "tags": [
@@ -3381,7 +3407,9 @@
       "evidence": [],
       "followUp": [],
       "review": {
-        "status": "unreviewed"
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-11"
       },
       "notes": "",
       "tags": [
