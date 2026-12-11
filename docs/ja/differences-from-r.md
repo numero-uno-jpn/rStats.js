@@ -20,10 +20,10 @@ R の誤りかどうかの判定・R やパッケージの作者への報告・�
 ほかの分野は「関連」に、比べている R のパッケージ、R の誤りでは判定と報告とともに書きます)。値を比べる行には、R の値、
 計算した場合は真の値、rStats.js の値を書きます。
 
-- [R の誤り](#r-bug) (115)
+- [R の誤り](#r-bug) (116)
 - [R が失敗し、rStats.js は値を返す場合](#r-fails) (384)
 - [R が不正確で、rStats.js のほうが真値に近い場合](#r-inaccurate) (222)
-- [意図的な違い](#design-choice) (607)
+- [意図的な違い](#design-choice) (608)
 - [R に合わせた挙動](#matched) (49)
 - [対応していないもの](#unsupported) (34)
 - [補足](#note) (33)
@@ -57,6 +57,7 @@ R (またはパッケージ) の結果や式が誤っている。rStats.js は�
 | 番号 | 版 | 対象 | 違い | 関連 |
 |---|---|---|---|---|
 | D1190 | 1.35.1 | 整数でない下限を持つ計数値管理図の OC 曲線 | (`ocCurves`, 1.35.1): qcc の beta は、小数の限界での P(X ≤ UCL) − P(X ≤ LCL − 1) なので、floor(LCL) を管理状態として数えます。管理図が信号を出す度数 (LCL 4.33 に対して 4) が検出されないと数えられます (p = 0.05、n = 20 で 0.00257 に対して beta 0.0159)。rStats.js の管理状態の度数は ceiling(LCL) から floor(UCL) です。 | R: qcc; R の誤り: 疑い |
+| D1445 | 1.35.1 | use "everything" での欠測のある変数を含む行列の cor | (`cor`、1.43.0): R は欠測のある列 (値がすべて欠測の列も。その列の他の要素は NA、`use = "pairwise.complete.obs"` ではそこが NA) でも対角に 1 を置きます。rStats.js は列の組に欠測があれば、対角も含めて NaN にします。experiments/fuzz1351-na-matrix.R (1.43.0)。 | R の誤り: 疑い |
 
 <a id="r-bug-data-frames"></a>
 
@@ -1463,6 +1464,7 @@ rStats.js が意図して R と違う: 入出力、既定値、より厳しい�
 | D0486 |  | `omega` | は 1 因子のとき、Schmid-Leiman 行列の群因子の列と群ごとの ω を厳密に 0 と返します。R は丸めの残差の平方根 (1e-8 ほど) を返します。群因子が 4 つ以上だと、データの最終ビットを変えるだけで R 自身の結果が最大 4e-11動くので、その程度で一致します (3 つまでは 1e-12)。 | R: R 本体 |
 | D0497 |  | `ICC` | (psych の `ICC`) は REML の経路で欠測した評価を受け付けます (1.35.0 から。交差したモデルの小さな REML で: D1071)。`lmer: false` では欠測のないデータが必要です (psych の ANOVA の経路は失敗するか意味のない表を返す)。すべての評価が等しいデータ、どの被験者の評価も同じデータはエラーです (psych では ICC -8e-16 のような丸め誤差)。被験者か評価者が 2 未満のときもエラーです。残差の平均平方がちょうど 0 のとき (評価者間の差が定数の評価) は F がInfinity、p が 0 で、ICC3、ICC3k とその区間は 1 です。そのとき ANOVA の経路では `aov` の警告 `essentially perfect fit for ‘1’: summary may be unreliable` を残します。lme4 の `boundary (singular) fit` のメッセージは警告にしません。ICC2k の区間は psych のもの (ICC2 の区間を Spearman-Brown で変換) で、`icc` の `unit: "average"` のもの (irr の、McGraw と Wong の式) ではありません: Shrout と Fleiss の 6 × 4 のデータで [0.0711, 0.9272] と [0.0394, 0.9286]。返すのは 6 行と平均平方、(1.35.0 から) 分散成分 (`variances`、psych の `lme`) だけで (`stats` の表、`summary` はない)、`check.keys` はありません。 | 線形モデルと分散分析; R: irr, lme4, psych |
 | D0524 |  | 1 から遠いデータ | double のサンドイッチが途中で溢れる・アンダーフローする場合 (重みが 2^±510 程度を超える、gaussian の glm の応答が 2^±256 を超える、x と y が同じ 1e±160 程度の単位、作業重みが正規化数の範囲より小さい)は、2 の冪を単位にして計算し、同じデータを 1 に近い単位で与えたときの値を返します。sandwich はそこでInfinity、0、NaN、または「てこ比が 1」というエラーを返します。共分散そのものが表せない場合 (応答が 1e±300 程度)は、その要素は当然 Infinity か 0 ですが、`coeftest` と `coefci` は 2 の冪の単位の形から標準誤差を求めるので、R が Infinity・0・NaN を返すところでも標準誤差・統計量・p 値・区間が正しく出ます。この 2 の冪の単位の形は返した行列のオブジェクトに付いているので、行列をコピーするとコピーが持つ値になります (0 なら se 0、z はInfinity、p は 0)。meat (`sandwich: false`) も同様に、値が double の範囲を超える要素は ±Infinity か 0で、同じ 2 の冪の単位の形を持ちます (double で作ると Infinity − Infinity で NaN でした)。応答が 1 から遠い gaussian の glm に`omega` の関数を与えると、残差の因子を 2 の冪の単位で作り、当てはめの単位で受け取ります (double の W z / phi_sは、2^±512 程度を超えると phi_s が溢れる・アンダーフローするので 0 か Infinity)。`fix` は負の固有値を対角を 1 にそろえた行列で探すので、正定値の共分散は列の単位によらずそのままです。負の固有値は R と同じく最大の分散の単位で 0 にするので、尺度が最大のものより 2^537 程度以上小さい係数の分散は 0 になります (R では 2^26程度離れると正しい桁が残りません)。 | 線形モデルと分散分析; R: sandwich |
+| D1446 |  | 欠測のある評定の cronbachAlpha | (`cronbachAlpha`、1.43.0): psych の `alpha` は組ごとに完全な共分散を使い、alpha を返します。rStats.js は止まります ("'x' contains missing values")。icc と同じです (D1323)。experiments/fuzz1351-na-matrix.R (1.43.0)。 | R: psych |
 | D1070 | 1.35.0 | `blandAltmanRegression`、`blandAltmanRepeated` | : 参照の R パッケージに実装がありません (SimplyAgree・MethComp・blandr は使いません)。Bland と Altman (1999、2007) に従い、R の lm と aov で同じ式を計算した値と照合しています。反復測定の分散は論文の一元配置分散分析 (REML ではない) で、負の被験者間分散は警告とともに 0 にし。限界の区間は Zou (2013) の MOVER の区間で (`"constant"` と、Zou の推定 `method: "zou"` の `"varying"`)、R の qchisq で論文の式を計算した値と照合し、論文の例を小数 2 桁で再現します (論文についての外部の読み手の説明、experiments/papers135-chatgpt-answer.md)。 | R: R 本体 |
 
 <a id="design-choice-linear-models-and-anova"></a>

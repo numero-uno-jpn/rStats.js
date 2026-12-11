@@ -1769,6 +1769,50 @@
       ]
     },
     {
+      "id": "D1445",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Where R is inaccurate and rStats.js is closer to the truth",
+          "Distributions"
+        ],
+        "ja": [
+          "R が不正確で、rStats.js のほうが真値に近い場合",
+          "分布"
+        ]
+      },
+      "version": "1.35.1",
+      "text": {
+        "en": "- **cor of a matrix with a variable that is missing, under use \"everything\"** (`cor`, 1.43.0): R puts 1 on the\n  diagonal even for a column with missing values (also for one whose values are all missing, while its other entries\n  are NA, and while `use = \"pairwise.complete.obs\"` gives NA there); rStats.js gives NaN wherever the pair of columns\n  has a missing value, the diagonal included. experiments/fuzz1351-na-matrix.R (1.43.0).",
+        "ja": "- **use \"everything\" での欠測のある変数を含む行列の cor** (`cor`、1.43.0): R は欠測のある列 (値がすべて欠測の列も。その列の\n  他の要素は NA、`use = \"pairwise.complete.obs\"` ではそこが NA) でも対角に 1 を置きます。rStats.js は列の組に欠測があれば、対角も\n  含めて NaN にします。experiments/fuzz1351-na-matrix.R (1.43.0)。"
+      },
+      "functions": [
+        "cor"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-bug",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "suspected",
+        "basis": "R's own outputs: a correlation of 1 for a column without values under use everything, NA under pairwise.complete.obs (experiments/fuzz1351-na-matrix.json)"
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "unreviewed"
+      },
+      "notes": "",
+      "tags": [
+        "area:descriptive-statistics",
+        "topic:missing"
+      ]
+    },
+    {
       "id": "D1116",
       "kind": "item",
       "section": {

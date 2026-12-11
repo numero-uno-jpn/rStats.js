@@ -177,7 +177,22 @@ function tsCatalog() {
   return rows.map(([fn, exp, o = {}]) => [fn, exp, TSPLACE, o]);
 }
 
-const CATALOGS = { elem: elemCatalog, vec: vecCatalog, group: groupCatalog, model: modelCatalog, newdata: newdataCatalog, ts: tsCatalog };
+// a matrix: one cell, a row, a column, every cell
+const MATRIX = ["default", "row", "col", "all"];
+function matrixCatalog() {
+  const rows = [
+    ["scale", "scale"], ["crossprod", "crossprod"], ["tcrossprod", "tcrossprod"], ["norm", "norm"], ["det", "det"], ["chol", "chol"],
+    ["solve", "solve"], ["qr", "qr"], ["svd", "svd"], ["eigen", "eigen"], ["rcond", "rcond"], ["ginv", "ginv"], ["t", "t"],
+    ["kronecker", "kronecker"], ["cov2cor", "cov2cor"], ["cor", "cor", { opts: ["use"] }], ["cov", "cov", { opts: ["use"] }],
+    ["mahalanobis", "mahalanobis"], ["prcomp", "prcomp"], ["princomp", "princomp"], ["cancor", "cancor"], ["kmeans", "kmeans"],
+    ["dist", "dist"], ["hclust", "hclust"], ["cmdscale", "cmdscale"], ["medpolish", "medpolish", { opts: ["naRm"], r: { naRm: "na.rm" } }],
+    ["addmargins", "addmargins"], ["kappa2", "kappa2"], ["icc", "icc"], ["kendall", "kendallW"], ["alpha", "cronbachAlpha"],
+    ["CochranQTest", "cochranQTest"], ["mantelhaen.test", "mantelhaenTest"], ["chisq.test", "chisqTest"],
+  ];
+  return rows.map(([fn, exp, o = {}]) => [fn, exp, MATRIX, o]);
+}
+
+const CATALOGS = { elem: elemCatalog, vec: vecCatalog, group: groupCatalog, model: modelCatalog, newdata: newdataCatalog, ts: tsCatalog, matrix: matrixCatalog };
 
 function spec(part) {
   const functions = {};

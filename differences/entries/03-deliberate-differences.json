@@ -404,6 +404,51 @@
       ]
     },
     {
+      "id": "D1446",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Deliberate differences",
+          "General"
+        ],
+        "ja": [
+          "意図的な違い",
+          "全般"
+        ]
+      },
+      "version": null,
+      "text": {
+        "en": "- **cronbachAlpha with missing ratings** (`cronbachAlpha`, 1.43.0): psych's `alpha` uses the pairwise complete\n  covariances and returns an alpha; rStats.js stops (\"'x' contains missing values\"), as for icc (D1323).\n  experiments/fuzz1351-na-matrix.R (1.43.0).",
+        "ja": "- **欠測のある評定の cronbachAlpha** (`cronbachAlpha`、1.43.0): psych の `alpha` は組ごとに完全な共分散を使い、alpha を返し\n  ます。rStats.js は止まります (\"'x' contains missing values\")。icc と同じです (D1323)。experiments/fuzz1351-na-matrix.R (1.43.0)。"
+      },
+      "functions": [
+        "cronbachAlpha"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "unreviewed"
+      },
+      "notes": "",
+      "tags": [
+        "area:agreement-reliability-and-factor-analysis",
+        "pkg:psych",
+        "topic:missing"
+      ]
+    },
+    {
       "id": "D0400",
       "kind": "item",
       "section": {

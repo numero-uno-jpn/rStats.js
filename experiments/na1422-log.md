@@ -272,3 +272,12 @@ glmInfluence pad as R's influence() does.
       rStats.js's, checked case by case), D1443 (decompose, thetaf, pp.test accept an NA at an end in R; rStats.js
       refuses), D1444 (note, unresolved: na.interp with several missing values or one at an end up to 1e-3 from
       forecast's; tsclean and nsdiffs follow; to be asked of an outside reader).
+29. na-matrix (34 functions: linear algebra, cor and cov with use, mahalanobis, prcomp, princomp, cancor, kmeans,
+    dist, hclust, cmdscale, medpolish with na.rm, addmargins, irr's kappa2, icc and kendall, psych's alpha,
+    CochranQTest, mantelhaen.test, chisq.test; one cell, a row, a column, every cell): 308 cases, R 14 s.
+    - Dead end: the data element named m was refused by r-experiment-check ("nls's m elements are functions"):
+      renamed mm.
+    - 26 differing cases, all known: D1323 (icc), D1423 (CochranQTest with a column missing), and new D1445
+      (r-bug, suspected: under use "everything" R's cor has 1 on the diagonal of a column with missing values, NA
+      under pairwise; checked entry by entry) and D1446 (psych's alpha uses pairwise covariances; rStats.js stops).
+    No rStats.js error in this part.

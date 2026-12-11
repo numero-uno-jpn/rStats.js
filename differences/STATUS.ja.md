@@ -2,7 +2,7 @@
 
 このディレクトリのデータベースから `node scripts/differences.mjs render` で生成しています。直接は編集しません。仕組みは [README.ja.md](README.ja.md)、文書は [docs/ja/differences-from-r.md](../docs/ja/differences-from-r.md)、[一覧の画面](../docs/differences/index.html)。
 
-項目 1444 件 (箇条書き 1002、表の行 442)、報告 75 件。
+項目 1446 件 (箇条書き 1004、表の行 442)、報告 75 件。
 
 ## 分類ごと
 
@@ -10,8 +10,8 @@
 |---|---|---|
 | `r-inaccurate` | 222 | R の数値が不正確 (rStats.js の方が真の値に近い) |
 | `r-fails` | 384 | R が止まる・NA などを返す (rStats.js は値を返す) |
-| `r-bug` | 115 | R の誤り (疑い・確定)。rStats.js は真似ない |
-| `design-choice` | 607 | rStats.js の設計上の選択 |
+| `r-bug` | 116 | R の誤り (疑い・確定)。rStats.js は真似ない |
+| `design-choice` | 608 | rStats.js の設計上の選択 |
 | `matched` | 49 | R に合わせたもの (R の癖も含む) |
 | `unsupported` | 34 | rStats.js にない R の機能 |
 | `note` | 33 | 背景の説明 |
@@ -20,23 +20,23 @@
 
 | 判定 | 件数 | 意味 |
 |---|---|---|
-| `n/a` | 1318 | 該当しない |
-| `suspected` | 68 | 疑い |
+| `n/a` | 1319 | 該当しない |
+| `suspected` | 69 | 疑い |
 | `confirmed` | 51 | 確定 |
 | `not-a-bug` | 6 | 誤りではない |
 | `undecided` | 1 | 調査中 |
 
 ## 確認
 
-確認済み 1420 件、未確認 24 件 (取り込み時の分類と判定は、確認するまでは節と語からの推定です)。
+確認済み 1420 件、未確認 26 件 (取り込み時の分類と判定は、確認するまでは節と語からの推定です)。
 
 ## 元の節ごと (表に組み直す前の文書の節)
 
 | 節 | 件数 | `r-inaccurate` | `r-fails` | `r-bug` | `design-choice` | `matched` | `unsupported` | `note` |
 |---|---|---|---|---|---|---|---|---|
-| R が不正確で、rStats.js のほうが真値に近い場合 | 212 | 160 | 31 | 18 | 2 |  |  | 1 |
+| R が不正確で、rStats.js のほうが真値に近い場合 | 213 | 160 | 31 | 19 | 2 |  |  | 1 |
 | R が失敗し、rStats.js が値を返す場合 | 262 | 8 | 232 | 13 | 9 |  |  |  |
-| 意図的な違い | 281 | 9 | 22 | 10 | 229 | 1 |  | 10 |
+| 意図的な違い | 282 | 9 | 22 | 10 | 230 | 1 |  | 10 |
 | R に合わせた動作 | 38 |  |  |  |  | 38 |  |  |
 | 未対応 | 28 |  |  | 1 | 15 |  | 12 |  |
 | 競合リスク | 14 |  | 3 | 1 | 10 |  |  |  |
@@ -81,13 +81,13 @@
 | 確率分布 (`distributions`) | 204 | 83 | 63 | 7 | 42 | 7 | 1 | 1 |
 | 乱数 (`random-numbers`) | 43 |  | 14 |  | 26 |  | 2 | 1 |
 | 特殊関数 (`special-functions`) | 32 | 10 | 16 |  | 2 | 4 |  |  |
-| 記述統計 (`descriptive-statistics`) | 60 | 7 | 21 | 1 | 27 | 3 |  | 1 |
+| 記述統計 (`descriptive-statistics`) | 61 | 7 | 21 | 2 | 27 | 3 |  | 1 |
 | データフレーム (`data-frames`) | 13 |  |  | 1 | 10 |  | 2 |  |
 | データファイル (`data-files`) | 18 |  | 1 | 1 | 16 |  |  |  |
 | 検定 (`hypothesis-tests`) | 171 | 37 | 43 | 21 | 58 | 9 | 1 | 2 |
 | 多重比較 (`multiple-comparisons`) | 27 | 4 | 6 | 1 | 14 | 1 | 1 |  |
 | 効果量・検出力・標本サイズ (`effect-sizes-and-power`) | 43 | 8 | 17 | 5 | 13 |  |  |  |
-| 一致度・信頼性・因子分析 (`agreement-reliability-and-factor-analysis`) | 31 | 7 | 6 | 3 | 12 |  | 1 | 2 |
+| 一致度・信頼性・因子分析 (`agreement-reliability-and-factor-analysis`) | 32 | 7 | 6 | 3 | 13 |  | 1 | 2 |
 | 線形モデルと分散分析 (`linear-models-and-anova`) | 70 | 6 | 24 | 1 | 35 |  | 2 | 2 |
 | 一般化線形モデル (`generalized-linear-models`) | 85 | 11 | 28 | 8 | 29 | 4 | 2 | 3 |
 | モデル選択 (`model-selection`) | 9 |  |  |  | 7 | 1 | 1 |  |
@@ -125,10 +125,10 @@
 | `mvtnorm` | 16 | 5 | 5 |  | 6 |  |  |  |
 | `geepack` | 13 | 1 | 3 | 1 | 7 |  | 1 |  |
 | `PMCMRplus` | 13 | 1 | 3 | 2 | 6 |  | 1 |  |
+| `psych` | 13 | 3 | 1 | 2 | 6 |  |  | 1 |
 | `extraDistr` | 12 | 4 | 6 |  | 2 |  |  |  |
 | `haven` | 12 |  | 1 | 1 | 10 |  |  |  |
 | `pROC` | 12 | 2 | 1 | 4 | 4 |  | 1 |  |
-| `psych` | 12 | 3 | 1 | 2 | 5 |  |  | 1 |
 | `pwr` | 12 | 1 | 9 |  | 2 |  |  |  |
 | `sandwich` | 12 | 1 |  |  | 11 |  |  |  |
 | `lmerTest` | 11 |  | 4 | 1 | 5 |  | 1 |  |
@@ -202,7 +202,7 @@
 | `scale` | 163 | 単位への不変性: 10 や 2 の冪倍したデータ、大きな共通の値 | 19 | 95 | 2 | 45 |  |  | 2 |
 | `ties` | 64 | 同順位 | 2 | 12 | 8 | 32 | 5 | 3 | 2 |
 | `degenerate` | 218 | 退化した入力: 分散 0、定数、完全な当てはめ、特異行列、1 群・1 観測、空 | 16 | 56 | 16 | 107 | 9 | 2 | 12 |
-| `missing` | 136 | 欠測値 (データの NA・NaN) | 1 | 53 | 9 | 64 | 4 | 2 | 3 |
+| `missing` | 138 | 欠測値 (データの NA・NaN) | 1 | 53 | 10 | 65 | 4 | 2 | 3 |
 | `infinite-input` | 17 | データの無限大 |  | 2 |  | 14 | 1 |  |  |
 | `validation` | 198 | 入力の検査: 一方でエラー、他方で通るもの | 5 | 25 | 12 | 145 | 9 | 1 | 1 |
 | `convergence` | 224 | 反復と最適化: 止まる所、最大点、初期値 | 42 | 50 | 16 | 91 | 9 | 4 | 12 |
@@ -249,7 +249,7 @@
 | 1.34.0 | 52 | 5 | 9 | 3 | 26 | 1 | 2 | 6 |
 | 1.34.1 | 41 | 16 | 14 | 4 | 4 | 1 | 2 |  |
 | 1.35.0 | 47 | 14 | 8 | 10 | 15 |  |  |  |
-| 1.35.1 | 303 | 42 | 90 | 34 | 111 |  | 5 | 21 |
+| 1.35.1 | 304 | 42 | 90 | 35 | 111 |  | 5 | 21 |
 | 1.36.0 | 13 |  |  |  | 13 |  |  |  |
 | 1.37.0 | 5 |  | 1 | 1 | 3 |  |  |  |
 | 1.38.0 | 14 | 4 | 4 | 4 | 1 | 1 |  |  |
@@ -346,6 +346,7 @@
 | D1440 | 疑い | base-r |  | na.action "na.omit" の runmed (runmed、1.43.0): R の説明では欠測を除いて移動中央値を計算し NA を戻しますが、既定の endrule = "median" … |
 | D1441 | 疑い | base-r |  | 欠測のあるデータの fft (fft、1.43.0): R の fft は一部の周波数 (48 のうち 2 つ、-7.524) で有限の値を、他で NA を … |
 | D1442 | 疑い | forecast |  | 端の誤差が欠測の dm.test (dmTest、1.43.0): forecast の dm.test は欠測の差を自己共分散から除きますが、その和を割る数と 小標本の補正に欠測を含む長さ (n) … |
+| D1445 | 疑い |  |  | use "everything" での欠測のある変数を含む行列の cor (cor、1.43.0): R は欠測のある列 (値がすべて欠測の列も。その列の 他の要素は NA、use = … |
 | D1121 | 疑い | base-r |  | クラス数が整数でなく、人数がクラス数より多いときの pbirthday (pbirthday, 1.35.1): R の積 1 − Π(1 − i/c) は負の因子を通って Inf になります … |
 | D0061 | 確定 | base-r | R043 | fisher.test (2 x 2) と mantelhaen.test(exact = TRUE) の条件付き最尤推定値と信頼限界 — psi の [0, 1] か 1/psi の [eps, 1] … |
 | D0068 | 確定 | epiR | R016 | epiR のオッズ比のスコア区間 (epi.2by2 の OR.strata.score) — 推定値の 1.1 倍 (または 1/1.1 倍) から 0.1% 刻みで進むので、大きな表では区間がちょうど … |
@@ -532,6 +533,7 @@
 - D1440 r-bug (suspected) without a report: - **runmed with na.action "na.omit"** (`runmed`, 1.43.0): R's documentation says
 - D1441 r-bug (suspected) without a report: - **fft of data with a missing value** (`fft`, 1.43.0): R's `fft` gives finite v
 - D1442 r-bug (suspected) without a report: - **dm.test with a missing error at an end** (`dmTest`, 1.43.0): forecast's `dm.
+- D1445 r-bug (suspected) without a report: - **cor of a matrix with a variable that is missing, under use "everything"** (`
 - D1121 r-bug (suspected) without a report: - **pbirthday with a non-integer number of classes and more people than classes*
 - D0078 r-bug (confirmed) without a report: | `wilcox.test(x, conf.int = TRUE)` (one sample or paired), exact with ties or z
 - D1025 r-bug (confirmed) without a report: | `rma(yi, vi, mods = x, intercept = FALSE)` | QE is not the sum of the model's 
