@@ -127,7 +127,25 @@ function groupCatalog() {
   return rows.map(([fn, exp, levels, o = {}]) => [fn, exp, levels, { kinds: LABEL_KINDS, ...o }]);
 }
 
-const CATALOGS = { elem: elemCatalog, vec: vecCatalog, group: groupCatalog };
+// the models of a formula: the response, x, the factor f, three rows, all but 6 rows, every row; weights, offset, id
+const MODEL = ["default", "x", "f", "three", "keep", "none"];
+function modelCatalog() {
+  const act = { naAction: true };
+  const rows = [
+    ["lm", "lm", [...MODEL, "w"], act], ["glm", "glm", [...MODEL, "off"], act], ["aov", "aov", MODEL, act],
+    ["glm.nb", "glmNb", [...MODEL, "off"], act], ["rlm", "rlm", MODEL, act], ["nls", "nls", MODEL, act], ["loess", "loess", MODEL, act],
+    ["rq", "rq", [...MODEL, "w"], act], ["betareg", "betareg", MODEL, act], ["tobit", "tobit", MODEL, act],
+    ["survreg", "survreg", [...MODEL, "w"], act], ["coxph", "coxph", [...MODEL, "w"], act], ["polr", "polr", MODEL, act],
+    ["clm", "clm", MODEL, act], ["multinom", "multinom", MODEL, act], ["lda", "lda", MODEL, act], ["naiveBayes", "naiveBayes", MODEL, act],
+    ["lmer", "lmer", [...MODEL, "id"], act], ["glmer", "glmer", [...MODEL, "id"], act], ["clmm", "clmm", [...MODEL, "id"], act],
+    ["geeglm", "geeglm", [...MODEL, "id"], act], ["coxme", "coxme", [...MODEL, "id"], act], ["survfit", "survfit", MODEL, act],
+    ["manova", "manova", MODEL, act], ["xtabs", "xtabs", MODEL], ["aggregate", "aggregate", MODEL],
+    ["complete.cases", "completeCases", MODEL], ["model.matrix", "modelMatrix", MODEL],
+  ];
+  return rows.map(([fn, exp, levels, o = {}]) => [fn, exp, levels, { kinds: LABEL_KINDS, ...o }]);
+}
+
+const CATALOGS = { elem: elemCatalog, vec: vecCatalog, group: groupCatalog, model: modelCatalog };
 
 function spec(part) {
   const functions = {};

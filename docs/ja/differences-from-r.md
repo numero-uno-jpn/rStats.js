@@ -21,10 +21,10 @@ R の誤りかどうかの判定・R やパッケージの作者への報告・�
 計算した場合は真の値、rStats.js の値を書きます。
 
 - [R の誤り](#r-bug) (112)
-- [R が失敗し、rStats.js は値を返す場合](#r-fails) (382)
+- [R が失敗し、rStats.js は値を返す場合](#r-fails) (383)
 - [R が不正確で、rStats.js のほうが真値に近い場合](#r-inaccurate) (222)
-- [意図的な違い](#design-choice) (601)
-- [R に合わせた挙動](#matched) (48)
+- [意図的な違い](#design-choice) (606)
+- [R に合わせた挙動](#matched) (49)
 - [対応していないもの](#unsupported) (34)
 - [補足](#note) (32)
 - [付録 A: 補足と参照](#appendix-a)
@@ -623,6 +623,7 @@ R (またはパッケージ) の結果や式が誤っている。rStats.js は�
 | D1297 | 1.35.1 | R が停止またはクラッシュする場合の rq | (`rq`、`rqSummary`、`rqPredict`; 1.35.1): 重みが他の 1e8 倍のとき、R の単体法は フルランクの計画を特異と判定します ("Singular design matrix")。nid または direct の区間は、行が少ない定数または同順位の応答で "singular matrix in 'backsolve'" で停止します。厳密に当てはまる定数の応答の順位区間は停止します ("NA/NaN/Inf in foreign function call (arg 23)")。type が "percentile" で区間なしの predict.rq は R をクラッシュさせます。rStats.js は当てはめ、区間 (順位統計量が臨界値に届かないところでは無限)、予測を返します。 | R: R 本体 |
 | D1301 | 1.35.1 | 別名の係数または残差の自由度がない tobit の当てはめの summary | (`tobitSummary`, 1.35.1): AER の summary.tobit は Wald 検定で失敗します ("there are aliased coefficients in the model"、"residual df = 0")。rStats.js は推定可能な係数の表と Wald 検定を返します。 | R: AER |
 | D1302 | 1.35.1 | 極端な単位の x または 1e8 + x での betareg | (`betareg`, 1.35.1): R の開始値の optim は失敗する ("non-finite value supplied by optim"、"missing value where TRUE/FALSE needed") か、その共分散が正定値になりません ("the leading minor of order 2 is not positive")。rStats.js は x の単位にもシフトにも依存しません。 | R: betareg |
+| D1435 | 1.35.1 | 欠測の共変量で止まる geepack | (`geeglm`、1.43.0): 共変量・因子・クラスタの変数に NA があると、geeglm は既定のna.omit でも止まります ("nrow(zsca) and length(y) not match"。応答の NA は除く)。rStats.js は欠けた行を除きます。experiments/fuzz1351-na-model.R (1.43.0)。 | R: geepack |
 
 <a id="r-fails-mixed-models"></a>
 
@@ -1329,6 +1330,7 @@ rStats.js が意図して R と違う: 入出力、既定値、より厳しい�
 | D0509 |  | `merge` と `cbind` | は列の名前が重なるとエラーにします。R は許しますが、列のオブジェクトでは同じ名前の列を2 つ持てないためです。 | 線形代数 |
 | D0649 |  | `subset` | 公開 API は `subset` と `na.action = "fail"` を提供しない。呼び出し前に行を抽出すること。欠損行は除外し、その数を `<k> cases omitted due to missing values` という `warnings` で返す。R はこの文を標準出力に表示するが、rStats.js では選択された API に従って warnings に格納する。 |  |
 | D1149 | 1.35.1 | 度数の列での pivotWider の values_fill | (長さの `pivotWider` と valuesFn, 1.35.1): values_fill が整数の列に変換できないとき、tidyr は停止します ("Can't convert from `fill` <double> to <integer> due to loss of precision")。rStats.js の列は数値なので、−1.5 の穴埋めが入ります。 | R: tidyr |
+| D1432 | 1.35.1 | 完全な行がない aggregate | (`aggregate`、1.43.0): 式の変数のどの行にも欠測があると、R は止まります ("no rows to aggregate")。rStats.js は行のないデータフレームを返します。experiments/fuzz1351-na-model.R (1.43.0)。 | R: R 本体 |
 
 <a id="design-choice-data-files"></a>
 
@@ -1484,6 +1486,7 @@ rStats.js が意図して R と違う: 入出力、既定値、より厳しい�
 | D0522 |  | 観測数と係数の数が等しいときの HC1 | 係数 n / (n − k) (`vcovHC`)、(n − 1) / (n − k) (`vcovCL`) が無限大になり、sandwich は NaN の行列を返します。rStats.js は RangeError を投げます。 | R: sandwich |
 | D0527 |  | `vcovCL` の既定の type は、lm では HC1、glm では HC0 です | sandwich と同じです (sandwich の判定では glm はlm ではありません)。 | R: sandwich |
 | D0528 |  | `coeftest` と `coefci` | 対角が負、NaN、無限大の共分散は RangeError です (R は `NaNs produced` で NaN の標準誤差を返すか、NaN や Infinity をそのまま統計量と p 値に持ち込みます)。[0, 1] の外の `level` も RangeError です(R は NaN の区間を返します)。使うのは対角だけで、R と同じく対称性は確かめません。`vcov` オプションには、行列(位置で対応させます。p × p か、縮退していない係数についての k × k でなければなりません。R はリサイクルします)、`vcovHC` か `vcovCL` の結果 (名前で対応させます)、当てはめの関数のどれかを渡せます。共分散の関数のオプションは、R の `...` の代わりにクロージャーに閉じ込めて渡します。`parm` は 0 始まりの添字を受け付けます。lmtest と同じく、glm では既定で、どの族でも z 検定と正規分布の分位点を使います。 | R: lmtest |
+| D1433 |  | naAction "exclude" は NaN で埋める | (`naAction` のある当てはめ関数、`naResid`、1.43.0): R の `na.exclude` は除いた行の残差・当てはめ値・予測・影響の指標を NA にします。rStats.js は NaN にします (NA がないため、D0399)。R が 0 を置く所 (てこ比、dfbeta、`lmInfluence` の係数の変化) は 0、R が当てはめの残差標準誤差を置く所 (`lmInfluence` の sigma) はその値です。oracle/naaction-behaviour.md、test/naaction143.test.ts、experiments/fuzz1351-na-model.R (1.43.0)。 | R: R 本体 |
 | D0892 | 1.29.0 | 残差の自由度が 1 | n = p + 1 では 1 行を除いた当てはめはすべて完全に当てはまり、sigma(i) は 0 / 0 です。rStats.js はsigma(i) とそれを使う測度 (dfbetas・dffits・covratio・rstudent、`lmRstudent` も) をすべての行で NaN にします。R は丸めの具合で、行によって NaN、Inf、0 が混ざります。 | R: R 本体 |
 | D0939 | 1.33.0 | proj・modelTables・seContrast・alias・dummyCoef | は当てはめの `data` を引数にとります (rStats.js の当てはめはモデルフレームを持たない。proj・modelTables・seContrast は R の aovlist の方法と同じく Error() 層のある当てはめも扱う)。重みつきの当てはめの modelTables は誤りです (R はヘルプと違う表を返す)。数値の列が複数ある項 (poly) の dummyCoef はすべての係数を返します (R の表は欠ける)。重み 0 の観測の proj は 0 の行です (R は失敗)。 | R: R 本体 |
 | D0975 | 1.34.0 | 完全に当てはまる fit の統計量は丸めの残りです | 誤差のない fit の残差は R の QR で約 1e-16 (または厳密に 0)、rStats.js の double-double の最小二乗で約 1e-32 なので、t 統計量・R²・F・rstandard・Cook の距離 (emmeans の t と F 比、simSlopes の t も) は残りどうしの比になり、R の値と違います (3 点の y = x で R は NaN、rStats.js は 3.16)。どちらも要約で "essentially perfect fit" と警告します。 当てはめ全体は厳密でなくても、1 行を除くと残りが厳密に当てはまる場合も同じです (lm の影響の尺度: rStats.js では sigma(i) が厳密に 0 なので rstudent・dffits・dfbetas が ±Inf、covratio が 0。R は丸めの残りから NaN や -9.5e7 などになります)。 | 因果推論, 推定周辺平均; R: R 本体, emmeans |
@@ -1602,6 +1605,9 @@ rStats.js が意図して R と違う: 入出力、既定値、より厳しい�
 | D1298 | 1.35.1 | 単体法での rq の eps | (`rq`, 1.35.1): どちらの方法でも受け取ります ("br" は使いません)。R の rq.fit.br はこれを拒否します ("unused argument (eps = ...)")。 | R: R 本体 |
 | D1299 | 1.35.1 | betareg と tobit での対比と存在しない水準 | (`betareg`、`tobit`; 1.35.1): R の betareg と tobit には contrasts 引数がありません (渡されても無視されます)が、rStats.js はそれを適用します。また rStats.js の因子の水準は使った行のものですが、R は宣言された水準を保ちます (基準が存在しないと、R のほかの水準は切片と別名になります)。同じ当てはめを別のパラメータ化にしたものです (対数尤度と尺度は一致します)。 | R: betareg |
 | D1303 | 1.35.1 | survreg の toler.chol と、対数尺度で 1e8 付近の応答 | (`survreg`、`tobit`; 1.35.1; D0987 と同じ): toler.chol はどちらでも別名の列を決めますが、尺度が異なります (rStats.js: 情報行列の最大の対角成分の toler.chol 倍を下回る Cholesky のピボット。R: 前の列に対する列の平方残差が、その平方和に対して、重みの和で割った toler.chol の約 1.2 倍を下回ること)。1e8 付近の応答の対数尺度の分布は尺度が 1e-8 付近で約 1e-7 の条件になり、応答に同順位があると尺度が下がるにつれて尤度が際限なく上がるので、両者は別の点で止まります。 | 生存時間解析 |
+| D1434 | 1.35.1 | naAction "exclude" で埋める betareg | (`betareg`・`betaregResiduals`・`betaregPredict`、1.43.0): R の betareg は`na.exclude` を無視します (当てはめ値・残差・予測は使った行だけ)。rStats.js は他の当てはめと同じく、除いた行を NaN で埋めます (oracle/naaction-behaviour.md の Choice 4)。experiments/fuzz1351-na-model.R (1.43.0)。 | R: betareg |
+| D1436 | 1.35.1 | geeglm の行ごとのフィールド | (`geeglm`・`geePredict`、1.43.0): `fittedValues`・`linearPredictors`・`residuals`・`pearsonResiduals` は `naAction` によらず入力の行ごとに 1 つで、除いた行は NaN です (R の na.exclude と同じ)。geepack のna.omit での当てはめ値は使った行だけです (このフィールドは naAction より前からこう文書にしてある)。experiments/fuzz1351-na-model.R (1.43.0)。 | R: geepack |
+| D1437 | 1.35.1 | 応答の水準が 2 つだけ残る multinom | (`multinom`、1.43.0): 残った行に応答の水準が 2 つしかないと、nnet の当てはめ値は1 列 (2 番目の水準の確率) です。rStats.js は水準ごとに列を持ちます。experiments/fuzz1351-na-model.R (1.43.0)。 | R: nnet |
 
 <a id="design-choice-mixed-models"></a>
 
@@ -2102,6 +2108,7 @@ rStats.js が意図して R と違う: 入出力、既定値、より厳しい�
 
 | 番号 | 版 | 対象 | 違い | 関連 |
 |---|---|---|---|---|
+| D1438 |  | naiveBayes の欠測の既定 | (`naiveBayes`、1.43.0): `naAction` を指定しないと、e1071 の既定 `na.pass` と同じく、変数ごとの表はその変数にある値で作ります (x が欠測の行もクラスの事前確率と他の変数には数える)。`naAction: "omit"` や `"exclude"` は先に欠けた行を除き、`"fail"` は止まります。ユーザーの決定 (2026-12-11、oracle/naaction-behaviour.md の Choice 5)。experiments/fuzz1351-na-model.R (1.43.0)。 | R: e1071 |
 | D1401 | 1.38.0 | quick-transfer の段が落ち着かない k-means | (`kmeans`、`classIntervals`、1.38.0): 点が非常に近い (大きさの 1e-14 しか離れていない)と、丸めで点が行ったり来たりします。R はその段の 50 n 歩で全体を打ち切り、ifault 4 と警告 "Quick-TRANSfer stage steps exceeded maximum (= 50 n)" を返します。rStats.js も同じです。ただ、どこで止まるかは最後のビットで決まるので、クラスター (classInt のbclust では後の乱数の状態も) が違うことがあります。 | R: classInt |
 
 <a id="matched-time-series"></a>

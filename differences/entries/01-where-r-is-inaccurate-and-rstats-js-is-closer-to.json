@@ -1489,6 +1489,51 @@
       ]
     },
     {
+      "id": "D1435",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Where R is inaccurate and rStats.js is closer to the truth",
+          "Distributions"
+        ],
+        "ja": [
+          "R が不正確で、rStats.js のほうが真値に近い場合",
+          "分布"
+        ]
+      },
+      "version": "1.35.1",
+      "text": {
+        "en": "- **geepack stops on a missing covariate** (`geeglm`, 1.43.0): with an NA in a covariate, a factor or the cluster\n  variable geeglm stops (\"nrow(zsca) and length(y) not match\") under its default na.omit (an NA in the response is\n  left out); rStats.js leaves the incomplete rows out. experiments/fuzz1351-na-model.R (1.43.0).",
+        "ja": "- **欠測の共変量で止まる geepack** (`geeglm`、1.43.0): 共変量・因子・クラスタの変数に NA があると、geeglm は既定の\n  na.omit でも止まります (\"nrow(zsca) and length(y) not match\"。応答の NA は除く)。rStats.js は欠けた行を除きます。\n  experiments/fuzz1351-na-model.R (1.43.0)。"
+      },
+      "functions": [
+        "geeglm"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-fails",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "unreviewed"
+      },
+      "notes": "",
+      "tags": [
+        "area:regression",
+        "pkg:geepack",
+        "topic:missing"
+      ]
+    },
+    {
       "id": "D1431",
       "kind": "item",
       "section": {

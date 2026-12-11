@@ -13,7 +13,8 @@ import { addColumn } from "./dataFrames.js";
  */
 export type MissingVector = readonly (number | string | boolean | null)[] | Float64Array;
 
-const isMissing = (v: number | string | boolean | null): boolean => v === null || (typeof v === "number" && Number.isNaN(v));
+// (undefined too, as in the model frame and the group labels: 1.43.0)
+const isMissing = (v: number | string | boolean | null | undefined): boolean => v === null || v === undefined || (typeof v === "number" && Number.isNaN(v));
 
 const isVector = (x: MissingVector | DataFrame): x is MissingVector => Array.isArray(x) || ArrayBuffer.isView(x);
 

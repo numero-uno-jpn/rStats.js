@@ -20,10 +20,10 @@ within them the areas of rStats.js (an entry about several areas stands in its f
 values give R's value, the true value where it was computed, and rStats.js's.
 
 - [Where R is in error](#r-bug) (112)
-- [Where R fails and rStats.js returns a value](#r-fails) (382)
+- [Where R fails and rStats.js returns a value](#r-fails) (383)
 - [Where R is inaccurate and rStats.js is closer to the truth](#r-inaccurate) (222)
-- [Deliberate differences](#design-choice) (601)
-- [Behaviour matched to R](#matched) (48)
+- [Deliberate differences](#design-choice) (606)
+- [Behaviour matched to R](#matched) (49)
 - [Not supported](#unsupported) (34)
 - [Notes](#note) (32)
 - [Appendix A: notes and references](#appendix-a)
@@ -622,6 +622,7 @@ R stops, returns NA, NaN or Inf, or does not finish where a value exists.
 | D1297 | 1.35.1 | rq where R stops or crashes | (`rq`, `rqSummary`, `rqPredict`; 1.35.1): with a weight 1e8 times the others R's simplex judges the full-rank design singular ("Singular design matrix"); its nid or direct interval stops on "singular matrix in 'backsolve'" for a constant or tied response with few rows; its rank intervals of an exactly fitted constant response stop ("NA/NaN/Inf in foreign function call (arg 23)"); and predict.rq with type "percentile" and no interval crashes R. rStats.js returns the fit, the intervals (unbounded where the rank statistic cannot reach the critical value) and the predictions. | R: base R |
 | D1301 | 1.35.1 | The summary of a tobit fit with an aliased coefficient or no residual df | (`tobitSummary`, 1.35.1): AER's summary.tobit fails in its Wald test ("there are aliased coefficients in the model", "residual df = 0"); rStats.js gives the table and the Wald test of the estimable coefficients. | R: AER |
 | D1302 | 1.35.1 | betareg on x of extreme units or of 1e8 + x | (`betareg`, 1.35.1): R's optim of the starting values fails ("non-finite value supplied by optim", "missing value where TRUE/FALSE needed") or its covariance is not positive definite ("the leading minor of order 2 is not positive"); rStats.js does not depend on x's units nor shift. | R: betareg |
+| D1435 | 1.35.1 | geepack stops on a missing covariate | (`geeglm`, 1.43.0): with an NA in a covariate, a factor or the cluster variable geeglm stops ("nrow(zsca) and length(y) not match") under its default na.omit (an NA in the response is left out); rStats.js leaves the incomplete rows out. experiments/fuzz1351-na-model.R (1.43.0). | R: geepack |
 
 <a id="r-fails-mixed-models"></a>
 
@@ -1328,6 +1329,7 @@ rStats.js deliberately differs: interface, defaults, stricter checks, convention
 | D0509 |  | `merge` and `cbind` | throw on a duplicated column name, which R allows but an object of columns cannot hold. | Linear algebra |
 | D0649 |  | `subset` | The public API does not include `subset` or `na.action = "fail"`. Filter observations before calling; missing rows are omitted and their count is reported in `warnings` as `<k> cases omitted due to missing values`, following the selected rStats.js API even though R prints this text to standard output. |  |
 | D1149 | 1.35.1 | pivotWider's values_fill in a counted column | (`pivotWider` with valuesFn length, 1.35.1): tidyr stops where values_fill cannot be cast to the integer column ("Can't convert from `fill` <double> to <integer> due to loss of precision"); rStats.js's columns are numbers, so a fill of −1.5 goes in. | R: tidyr |
+| D1432 | 1.35.1 | aggregate with no complete row | (`aggregate`, 1.43.0): where every row of the formula's variables has a missing value, R stops ("no rows to aggregate"); rStats.js returns a data frame without rows. experiments/fuzz1351-na-model.R (1.43.0). | R: base R |
 
 <a id="design-choice-data-files"></a>
 
@@ -1483,6 +1485,7 @@ rStats.js deliberately differs: interface, defaults, stricter checks, convention
 | D0522 |  | HC1 with as many observations as coefficients | its factor n / (n − k) (`vcovHC`) or (n − 1) / (n − k) (`vcovCL`) is infinite and sandwich returns a matrix of NaN; rStats.js throws a RangeError. | R: sandwich |
 | D0527 |  | `vcovCL`'s default type is HC1 for an lm and HC0 for a glm | as sandwich's (a glm is not an lm for its test). | R: sandwich |
 | D0528 |  | `coeftest` and `coefci` | a covariance with a negative, NaN or infinite variance is a RangeError (R gives NaN standard errors with `NaNs produced`, or carries NaN and Infinity through to the statistics and p-values), and so is a `level` outside [0, 1] (R gives NaN limits). Only the diagonal is used, as R's: the matrix is not checked for symmetry. The `vcov` option takes a matrix (matched by position; it must be p × p, or k × k for the coefficients that are not aliased, where R recycles), the result of `vcovHC` or `vcovCL` (matched by name) or a function of the fit; options of the covariance function are passed by closing over them instead of R's `...`. `parm` takes 0-based indices. As lmtest, a glm gets z tests and normal quantiles by default for every family. | R: lmtest |
+| D1433 |  | naAction "exclude" pads with NaN | (the fitting functions with `naAction`, `naResid`; 1.43.0): R's `na.exclude` puts NA at the rows left out of residuals, fitted values, predictions and the influence measures; rStats.js puts NaN there (it has no NA, D0399), and 0 where R puts 0 (hat values, dfbeta, the coefficient changes of `lmInfluence`), the fit's residual standard error where R does (`lmInfluence`'s sigma). oracle/naaction-behaviour.md, test/naaction143.test.ts, experiments/fuzz1351-na-model.R (1.43.0). | R: base R |
 | D0892 | 1.29.0 | One residual degree of freedom | with n = p + 1 every fit without a row is exact, so sigma(i) is 0 / 0; rStats.js gives NaN for sigma(i) and every measure that needs it (dfbetas, dffits, covratio, rstudent, also `lmRstudent`) in every row. R gives NaN for some rows and Inf or 0 for others, as rounding falls. | R: base R |
 | D0939 | 1.33.0 | proj, modelTables, seContrast, alias, dummyCoef | take the fit's `data` as an argument (rStats.js fits do not keep their model frame; proj, modelTables and seContrast also cover fits with Error() strata, as R's aovlist methods). modelTables of a weighted fit is an error (R returns tables unlike the help page's); dummyCoef of a term of several numeric columns (poly) gives all its coefficients (R's table is incomplete); proj gives zero rows for observations of weight 0 (R fails). | R: base R |
 | D0975 | 1.34.0 | An exact fit's statistics are rounding residue | the residuals of a fit without error are about 1e-16 (or exactly 0) in R's QR and about 1e-32 in rStats.js's double-double least squares, so the t statistics, R², F, rstandard and Cook's distances (also emmeans' t and F ratios and simSlopes' t) are ratios of residue and differ from R's (y = x on three points: R NaN, rStats.js 3.16); both warn "essentially perfect fit" in the summary. The same when the fit is not exact but leaving one row out makes it so (lm influence measures: sigma(i) exactly 0 in rStats.js, so rstudent, dffits and dfbetas ±Inf and covratio 0; R's rounding residue gives NaN or values like -9.5e7). | Causal inference, Estimated marginal means; R: base R, emmeans |
@@ -1601,6 +1604,9 @@ rStats.js deliberately differs: interface, defaults, stricter checks, convention
 | D1298 | 1.35.1 | rq's eps with the simplex method | (`rq`, 1.35.1): taken by both methods ("br" does not use it); R's rq.fit.br refuses it ("unused argument (eps = ...)"). | R: base R |
 | D1299 | 1.35.1 | Contrasts and absent levels in betareg and tobit | (`betareg`, `tobit`; 1.35.1): R's betareg and tobit have no contrasts argument (passed on and ignored), where rStats.js applies them, and rStats.js's factor levels are those of the rows used, where R keeps the declared levels (with the baseline absent, R's other levels are aliased with the intercept): the same fit in another parameterization (the log-likelihoods and scales agree). | R: betareg |
 | D1303 | 1.35.1 | survreg's toler.chol and responses near 1e8 on a log scale | (`survreg`, `tobit`; 1.35.1; as D0987): toler.chol decides which columns are aliased in both, on different scales (rStats.js: Cholesky pivots below toler.chol times the largest diagonal entry of the information; R: a column's squared residual on the earlier columns relative to its sum of squares, below about 1.2 toler.chol divided by the sum of the weights); a log-scale distribution of a response near 1e8 is conditioned to about 1e-7 with a scale near 1e-8, and with tied responses the likelihood rises without bound as the scale falls, so the two stop at different points. | Survival analysis |
+| D1434 | 1.35.1 | betareg padded under naAction "exclude" | (`betareg`, `betaregResiduals`, `betaregPredict`; 1.43.0): R's betareg ignores `na.exclude` (its fitted values, residuals and predictions have only the rows used); rStats.js pads them with NaN at the rows left out, as its other fits do (Choice 4 of oracle/naaction-behaviour.md). experiments/fuzz1351-na-model.R (1.43.0). | R: betareg |
+| D1436 | 1.35.1 | geeglm's per-row fields | (`geeglm`, `geePredict`; 1.43.0): `fittedValues`, `linearPredictors`, `residuals` and `pearsonResiduals` have one value per input row, NaN at the rows left out, whatever `naAction` (as R's na.exclude); geepack's fitted values under na.omit have the rows used only. (The fields were documented so before naAction.) experiments/fuzz1351-na-model.R (1.43.0). | R: geepack |
+| D1437 | 1.35.1 | multinom with two response levels left | (`multinom`, 1.43.0): where the rows left have only two of the response's levels, nnet's fitted values are one column (the second level's probability); rStats.js keeps a column per level. experiments/fuzz1351-na-model.R (1.43.0). | R: nnet |
 
 <a id="design-choice-mixed-models"></a>
 
@@ -2101,6 +2107,7 @@ rStats.js deliberately does what R does, also where that may surprise.
 
 | Id | Version | Subject | Difference | Related |
 |---|---|---|---|---|
+| D1438 |  | naiveBayes's default for missing values | (`naiveBayes`, 1.43.0): without `naAction`, as e1071's default `na.pass`, each variable's table uses the values present in it (a row with a missing x still counts in the class prior and in the other variables); `naAction: "omit"` or `"exclude"` leaves out the incomplete rows first, `"fail"` stops. The user's decision of 2026-12-11 (Choice 5 of oracle/naaction-behaviour.md). experiments/fuzz1351-na-model.R (1.43.0). | R: e1071 |
 | D1401 | 1.38.0 | k-means whose quick-transfer stage does not settle | (`kmeans`, `classIntervals`, 1.38.0): where points are extremely close (1e-14 of their size apart), rounding moves a point back and forth. R stops the whole fit after 50 n steps of the stage with ifault 4 and the warning "Quick-TRANSfer stage steps exceeded maximum (= 50 n)", and so does rStats.js; where in the cycle it stops depends on the last bits, so the clusters (and in classInt's bclust the random state after) can differ. | R: classInt |
 
 <a id="matched-time-series"></a>

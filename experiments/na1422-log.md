@@ -215,3 +215,20 @@ glmInfluence pad as R's influence() does.
       the pairwise tests; the entry extended), and new: D1430 (r-fails: a group whose values are all missing: R keeps
       its level, NA p-values or an error), D1431 (r-bug, suspected: DescTools' JonckheereTerpstraTest gives a negative
       p-value with any missing value; the known checks that rStats.js's result is that of the complete pairs).
+26. na-model (28 functions: the 24 fitters with naAction and xtabs, aggregate, complete.cases, model.matrix; 30 rows
+    in 10 subjects; the response, x, the factor, three rows, all but 6 rows, all rows, and weights, offset or the
+    subject where the function takes them): 692 cases, R 69 s.
+    - Dead end: fitted(do.call(...)) hid the fit's own errors behind "error in evaluating the argument 'object' in
+      selecting a method for function 'fitted'" (an S4 generic of a loaded package): the fit is made first. A Python
+      rewrite of those lines left "mNone"; fixed.
+    - rStats.js error found and fixed: completeCases took undefined in a label column as present
+      (src/descriptive/missing.ts: undefined is missing, as in the model frame).
+    - 49 differing cases first; the test's criterion for the fits' known differences (sameAsComplete): rStats.js's
+      fit with the missing values is its fit of the complete rows (the rows R's na.omit keeps). All known: D1295 (rq,
+      "Solution may be nonunique"), D0987 (survreg on 6 rows, R out of iterations), D1410 (glm.nb on 6 rows),
+      D0865 (coxme: R's variance 0.01 stops short; rStats.js's integrated log-likelihood higher, R's recorded and not
+      compared), D1293 (rlm's stopping rule: tolerance 1e-4, and the 6-row fits), and new: D1432 (aggregate with no
+      complete row), D1434 (betareg padded under exclude), D1435 (r-fails: geepack stops on a missing covariate),
+      D1436 (geeglm's per-row fields are per input row under every naAction: documented before 1.43.0, kept),
+      D1437 (multinom with two levels left: one column in nnet). Also D1433 (exclude pads with NaN, D0399) and D1438
+      (naiveBayes's default as R's na.pass, the user's decision) for the stage's design.
