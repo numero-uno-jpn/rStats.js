@@ -706,10 +706,13 @@ function dualAtBound(x: readonly number[][], y: readonly number[], beta: readonl
  */
 export function rq(formula: string, data: DataFrame, options: RqOptions = {}): RqResult {
   checkOptions(options, RQ_KEYS, "rq"); // generated: option-keys.mjs
-  return withNaAction(rqFit(formula, data, withoutNaAction(options)), options, data, "rq");
+  // the rows left out for a missing value are those not in the model frame (the rows of weight 0 are in it, but not in
+  // the fit's rows, 1.43.0 review)
+  const frame: { rows?: readonly number[] } = {};
+  return withNaAction(rqFit(formula, data, withoutNaAction(options), frame), options, data, "rq", frame.rows);
 }
 
-function rqFit(formula: string, data: DataFrame, options: RqOptions = {}): RqResult {
+function rqFit(formula: string, data: DataFrame, options: RqOptions = {}, frame: { rows?: readonly number[] } = {}): RqResult {
   const tauValues = typeof options.tau === "number" ? [options.tau] : options.tau === undefined ? [0.5] : Array.from(options.tau);
   if (tauValues.length === 0 || tauValues.some((v) => !(v > 0 && v < 1) || !Number.isFinite(v))) {
     throw new RangeError("tau must contain values strictly between 0 and 1");
@@ -728,6 +731,7 @@ function rqFit(formula: string, data: DataFrame, options: RqOptions = {}): RqRes
   });
   if (d.offset !== undefined) throw new RangeError("offset() terms are not supported by rq");
   if (d.y === undefined) throw new TypeError("the formula must have a numeric response");
+  frame.rows = d.frame.rows;
   const weights = d.frame.weights ?? new Array<number>(d.y.length).fill(1);
   if (weights.some((v) => !Number.isFinite(v) || v < 0)) throw new RangeError("weights must be non-negative and finite");
   const kept = d.y.map((_, i) => i).filter((i) => weights[i]! > 0);

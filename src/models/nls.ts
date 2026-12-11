@@ -712,10 +712,13 @@ function corrFromCovariance(cov: number[][]): number[][] {
 export function nls(formula: string, data: DataFrame, options: NlsOptions = {}): NlsResult {
   checkOptions(options, NLS_KEYS, "nls"); // generated: option-keys.mjs
   checkOptions(nestedOptions(options, "control"), NLS_CONTROL_KEYS, "nls", "control"); // generated: option-keys.mjs
-  return withNaAction(nlsFit(formula, data, withoutNaAction(options)), options, data, "nls");
+  // the rows left out for a missing value only (the rows of weight 0 are left out of the fit but not for a missing
+  // value, 1.43.0 review)
+  const frame: { rows?: readonly number[] } = {};
+  return withNaAction(nlsFit(formula, data, withoutNaAction(options), frame), options, data, "nls", frame.rows);
 }
 
-function nlsFit(formula: string, data: DataFrame, options: NlsOptions = {}): NlsResult {
+function nlsFit(formula: string, data: DataFrame, options: NlsOptions = {}, frame: { rows?: readonly number[] } = {}): NlsResult {
   const parsed = parseNlsFormula(formula);
   const dataNames = new Set(Object.keys(data));
   const inputColumns = Object.fromEntries([...dataNames].map(name => [name, column(data, name)]));
@@ -804,7 +807,8 @@ function nlsFit(formula: string, data: DataFrame, options: NlsOptions = {}): Nls
   const predictorNames = variables.filter(name => dataNames.has(name));
   const dataColumns: Record<string, number[]> = {};
   for (const name of predictorNames) dataColumns[name] = column(data, name);
-  const rows: number[] = [];
+  const rows: number[] = [], frameRowsNa: number[] = [];
+  frame.rows = frameRowsNa;
   // Missing values (NaN) drop the row; an infinite value is an error, as in R (found 2026-11-20: rows with
   // Infinity were dropped silently).
   const infinite = (value: number): boolean => value === Infinity || value === -Infinity;
@@ -812,8 +816,9 @@ function nlsFit(formula: string, data: DataFrame, options: NlsOptions = {}): Nls
     if (infinite(rawY[i]!) || predictorNames.some(name => infinite(dataColumns[name]![i]!))) {
       throw new RangeError("NA/NaN/Inf in the response or the predictors: row " + (i + 1) + " has an infinite value");
     }
-    if (Number.isNaN(rawY[i]!) || weightRaw[i] === 0) continue;
-    if (predictorNames.some(name => Number.isNaN(dataColumns[name]![i]!))) continue;
+    if (Number.isNaN(rawY[i]!) || predictorNames.some(name => Number.isNaN(dataColumns[name]![i]!))) continue;
+    frameRowsNa.push(i);
+    if (weightRaw[i] === 0) continue;
     rows.push(i);
   }
   const p = parameterNames.length + (options.algorithm === "plinear" ? 1 : 0);

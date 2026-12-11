@@ -298,3 +298,19 @@ glmInfluence pad as R's influence() does.
     D1436 (geeglm's fields per input row under "omit"), D1429 (ksmooth: NaN everywhere or drop the pair), the R
     reports of the suspected bugs D1431, D1440, D1441, D1442, D1445; corTest's and pairwiseWilcoxTest's naAction stay
     in todo.json.
+
+## 1.43.0 review fixes (2026-12-11)
+
+An independent code review of the branch found 7 points (all confirmed by running code). One R probe for the points
+that needed R's behaviour: experiments/na143-review-probe1.R -> experiments/na143-review-probe1.txt (nls, rq and
+geeglm with a weight 0; influence.measures of lm and glm under na.exclude; lm and glm with a weight 0 under
+na.exclude; glm(y ~ X) with a matrix X and na.action). Tests: test/naaction143review.test.ts.
+
+1. Rows of weight 0 recorded as rows left out for a missing value in rq, nls and geeglm (`withNaAction` took
+   `fit.rows`, which also lacks the rows of weight 0; "fail" threw with no missing value). Fixed: the fitting
+   function hands the rows of the model frame (complete rows, the rows of weight 0 included) to `withNaAction`. R
+   (probe): nls and rq with na.exclude record only the NA row (na.action = 3); na.fail with a weight 0 fits.
+   R's nls keeps the rows of weight 0 in residuals() and fitted() (length 10 under na.exclude, 9 under na.omit);
+   rStats.js's nls leaves them out of its fields (an older difference, not from 1.43.0; naResid does not pad nls's
+   residuals then): left for the user. geepack's geeglm gives the fitted value at a row of weight 0 (residual 0),
+   rStats.js's fittedValues NaN there (also older): left for the user.

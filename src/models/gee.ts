@@ -651,10 +651,13 @@ export function geeglm(formula: string, data: DataFrame, options: GeeOptions): G
   checkOptions(nestedOptions(options, "family"), GEEGLM_FAMILY_KEYS, "geeglm", "family"); // generated: option-keys.mjs
   checkOptions(nestedOptions(options, "family.link"), GEEGLM_FAMILY_LINK_KEYS, "geeglm", "family.link"); // generated: option-keys.mjs
   checkOptions(nestedOptions(options, "link"), GEEGLM_FAMILY_LINK_KEYS, "geeglm", "link"); // generated: option-keys.mjs
-  return withNaAction(geeglmFit(formula, data, withoutNaAction(options)), options, data, "geeglm");
+  // the rows left out for a missing value are those not in the model frame (the rows of weight 0 are in it, but not in
+  // the fit's rows, 1.43.0 review)
+  const frame: { rows?: readonly number[] } = {};
+  return withNaAction(geeglmFit(formula, data, withoutNaAction(options), frame), options, data, "geeglm", frame.rows);
 }
 
-function geeglmFit(formula: string, data: DataFrame, options: GeeOptions): GeeResult {
+function geeglmFit(formula: string, data: DataFrame, options: GeeOptions, frame: { rows?: readonly number[] } = {}): GeeResult {
   if (options.id === undefined) throw new TypeError("id is required");
   if (options.family === "negative.binomial" || (typeof options.family === "object" && options.family !== null && options.family.family === "negative.binomial")) {
     throw new RangeError("the negative.binomial family is not available in geeglm");
@@ -689,6 +692,7 @@ function geeglmFit(formula: string, data: DataFrame, options: GeeOptions): GeeRe
   });
   if (d.y === undefined) throw new TypeError("formula must have a response");
   const frameRows = d.frame.rows, frameN = frameRows.length, p = d.colNames.length;
+  frame.rows = frameRows;
   if (frameN === 0 || p === 0) throw new RangeError("no observations or no model columns");
   // the factors' levels, so that a prediction codes new data as the fit (a subset of the levels in new data was coded
   // on its own levels, a wrong model matrix, before 1.43.0)
