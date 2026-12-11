@@ -1,0 +1,70 @@
+PropEq ex :  num 69.7
+69.658807642348165 
+PropEq k2 :  num 94.7
+94.677111795585887 
+PropEqv ex :  num 132
+132.26386463809422 
+PropEqv delta changed :  num 1190
+1190.3747817428482 
+PropEqv p changed :  num 187
+186.50156452565804 
+PropEqv margin changed :  num 298
+297.59369543571205 
+PropNIS ex :  num 97.5
+97.547014105200674 
+PropNIS delta changed :  num 35.1
+35.116925077872253 
+PropNIS p changed :  num 135
+134.64235749731927 
+PropNIS k2 :  num 133
+132.58150508664599 
+MeanEq ex :  num 62.8
+62.791037874792686 
+MeanEq k2 :  num 94.2
+94.186556812189025 
+MeanEqv ex :  num 107
+107.0480918833497 
+MeanEqv neg margin :  num 107
+107.0480918833497 
+MeanNIS ex :  num 49.5
+49.460457856158108 
+MeanNIS k2 :  num 74.2
+74.190686784237172 
+SurvEq ex : [1] 1.093551
+[1] 4.031927
+ num 40.2
+40.229258953884937 
+SurvEq gamma0 : [1] NaN
+[1] NaN
+ num NaN
+NaN 
+SurvEq gamma1 : [1] NaN
+[1] 4.027135
+ num NaN
+NaN 
+SurvEq k2 : [1] 1.093551
+[1] 4.031927
+ num 35.9
+35.937682700201378 
+SurvEqv ex : [1] 1.093551
+[1] 1.093551
+ num 74.9
+74.920050094706511 
+SurvNIS ex : [1] 1.093551
+[1] 4.031927
+ num 49.5
+49.5133748983597 
+CoxEq ex :  num 81.7
+81.682074073588609 
+CoxEqv ex :  num 1148
+1147.7893106457998 
+CoxEqv b small :  num 268
+267.6202297083741 
+CoxNIS ex :  num 829
+828.63143313906278 
+CoxEq p1 0.3 :  num 97.2
+97.240564373319799 
+McN ex :  num 58.6
+58.632237910611785 
+McN psi 2 :  num 233
+233.09453820467388 
