@@ -777,7 +777,7 @@
   "GlmerOptions.weights#summary": {
     "hash": "67f27ef197f3",
     "en": "Prior weights (non-negative): one per row of `data` (`null` or NaN is missing and drops the row), or the name of\na numeric column. For the binomial family with proportions as the response, the numbers of trials.",
-    "ja": "事前重み (非負) です: `data` の行ごとに 1 つ (`null` または NaN は欠測で、その行は除かれます)、\nまたは数値列の名前です。応答変数として比率を与える二項分布族の場合は、試行数です。"
+    "ja": "事前の重み (非負) です: `data` の行ごとに 1 つ (`null` または NaN は欠測で、その行は除かれます)、\nまたは数値列の名前です。応答変数として比率を与える二項分布族の場合は、試行数です。"
   },
   "GlmerPredictOptions#summary": {
     "hash": "88bcd094b1f3",
@@ -887,7 +887,7 @@
   "GlmerResult.nObs#summary": {
     "hash": "5cb07a4b8abc",
     "en": "Number of rows used (rows with prior weight 0 included; R's `nobs()`).",
-    "ja": "使った行の数です (事前重みが 0 の行も含みます。R の `nobs()`)。"
+    "ja": "使った行の数です (事前の重みが 0 の行も含みます。R の `nobs()`)。"
   },
   "GlmerResult.pearsonResiduals#summary": {
     "hash": "4f59af137203",

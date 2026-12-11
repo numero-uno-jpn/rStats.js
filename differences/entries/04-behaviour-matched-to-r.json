@@ -985,7 +985,7 @@
       "version": null,
       "text": {
         "en": "- **Iterations:** step halving after a non-finite deviance and after an invalid mean or linear\n  predictor sets the boundary flag, which reports the last iteration; \"no observations informative at\n  iteration k\" is a warning that ends the iterations without convergence. The working weights reported\n  (and used by the dispersion, the influence measures and the standard errors) are those of the last\n  least squares step, computed from the means before the last update; the QR tolerance is\n  min(1e-7, epsilon/1000), so with `epsilon: 1e-14` an exactly collinear column is no longer aliased.",
-        "ja": "- **反復:** 逸脱度が有限でないときと、平均や線形予測子が範囲外のときのステップの半減は、どちらも\n  boundary を設定し、boundary は最後の反復のものを表します。\"no observations informative at\n  iteration k\" は警告で、収束しないまま反復を終えます。返す作業重み (分散パラメータ、影響の尺度、\n  標準誤差に使うもの) は最後の最小二乗のステップのもので、最後の更新の前の平均から計算します。QR の\n  許容誤差は min(1e-7, epsilon/1000) なので、`epsilon: 1e-14` では完全に共線な列も aliased になりません。"
+        "ja": "- **反復:** 逸脱度が有限でないときと、平均や線形予測子が範囲外のときのステップの半減は、どちらも\n  boundary を設定し、boundary は最後の反復のものを表します。\"no observations informative at\n  iteration k\" は警告で、収束しないまま反復を終えます。返す作業用の重み (分散パラメータ、影響の尺度、\n  標準誤差に使うもの) は最後の最小二乗のステップのもので、最後の更新の前の平均から計算します。QR の\n  許容誤差は min(1e-7, epsilon/1000) なので、`epsilon: 1e-14` では完全に共線な列も aliased になりません。"
       },
       "functions": [],
       "rFunctions": [],
@@ -1033,7 +1033,7 @@
       "version": null,
       "text": {
         "en": "- **AIC:** the binomial AIC rounds m y half to even, as R's `round`. Rows of prior weight 0 are left out of the\n  likelihood in every family, where R's gaussian AIC is infinite (see D0101).",
-        "ja": "- **AIC:** 二項分布の AIC は R の `round` と同じく m y を偶数への丸めで整数にします。事前重み 0 の行は、すべての\n  family で尤度に入れません (R の gaussian の AIC は無限大になる。D0101)。"
+        "ja": "- **AIC:** 二項分布の AIC は R の `round` と同じく m y を偶数への丸めで整数にします。事前の重み 0 の行は、すべての\n  family で尤度に入れません (R の gaussian の AIC は無限大になる。D0101)。"
       },
       "functions": [
         "glm"

@@ -17,7 +17,7 @@
   "BlandAltmanCiMethod#summary": {
     "hash": "571a34b1c2df",
     "en": "Interval of the limits of agreement in {@link blandAltman}.",
-    "ja": "{@link blandAltman} における一致限界の区間です。"
+    "ja": "{@link blandAltman} における一致の限界の区間です。"
   },
   "BlandAltmanOptions#summary": {
     "hash": "fbeafbef2d4e",
@@ -27,7 +27,7 @@
   "BlandAltmanOptions.ciMethod#summary": {
     "hash": "8609f6b153b9",
     "en": "Interval of the two limits of agreement: `\"package\"` (the default), BlandAltmanLeh's `limit ± t sqrt(3 s²/n)` with\nt quantiles on n - 1 degrees of freedom (Bland and Altman 1986's approximation), or `\"exact\"`, the exact interval\nfrom the noncentral t distribution (Carkeet 2015), wider for small n. Unambiguous abbreviations are accepted.",
-    "ja": "2 つの一致限界の区間です。`\"package\"` (既定) では BlandAltmanLeh の `limit ± t sqrt(3 s²/n)` を用い、\nt 分位点は自由度 n - 1 です (Bland と Altman (1986) の近似)。`\"exact\"` では、非心 t 分布による厳密な区間 (Carkeet (2015)) を用い、\n小さな n では幅が広くなります。曖昧でない省略形は受け付けられます。"
+    "ja": "2 つの一致の限界の区間です。`\"package\"` (既定) では BlandAltmanLeh の `limit ± t sqrt(3 s²/n)` を用い、\nt 分位点は自由度 n - 1 です (Bland と Altman (1986) の近似)。`\"exact\"` では、非心 t 分布による厳密な区間 (Carkeet (2015)) を用い、\n小さな n では幅が広くなります。曖昧でない省略形は受け付けられます。"
   },
   "BlandAltmanOptions.confLevel#summary": {
     "hash": "fd9148bdc2a1",
@@ -42,7 +42,7 @@
   "BlandAltmanOptions.two#summary": {
     "hash": "4c7b5a54ed72",
     "en": "The multiple of the standard deviation of the differences in the limits of agreement, positive. Default `1.96`.",
-    "ja": "一致限界に用いる差の標準偏差の倍数で、正の値です。既定は `1.96` です。"
+    "ja": "一致の限界に用いる差の標準偏差の倍数で、正の値です。既定は `1.96` です。"
   },
   "BlandAltmanRegressionOptions#summary": {
     "hash": "36645133bc1d",
@@ -57,7 +57,7 @@
   "BlandAltmanRegressionOptions.two#summary": {
     "hash": "8424b5a3f8b1",
     "en": "The multiple of the standard deviation in the limits, positive. Default `1.96`.",
-    "ja": "一致限界での標準偏差の倍数で、正の数です。既定は `1.96`。"
+    "ja": "一致の限界での標準偏差の倍数で、正の数です。既定は `1.96`。"
   },
   "BlandAltmanRegressionResult#summary": {
     "hash": "6cba242424ed",
@@ -157,7 +157,7 @@
   "BlandAltmanRepeatedOptions.two#summary": {
     "hash": "8424b5a3f8b1",
     "en": "The multiple of the standard deviation in the limits, positive. Default `1.96`.",
-    "ja": "一致限界での標準偏差の倍数で、正の数です。既定は `1.96`。"
+    "ja": "一致の限界での標準偏差の倍数で、正の数です。既定は `1.96`。"
   },
   "BlandAltmanRepeatedOptions.ySubject#summary": {
     "hash": "e2f5d47fa755",
@@ -207,7 +207,7 @@
   "BlandAltmanRepeatedResult.lowerLimit#summary": {
     "hash": "4b1f8d915dff",
     "en": "Lower limit of agreement `meanDiff - two sd`.",
-    "ja": "下側の一致限界 `meanDiff - two sd` です。"
+    "ja": "下側の一致の限界 `meanDiff - two sd` です。"
   },
   "BlandAltmanRepeatedResult.lowerLimitConfInt#summary": {
     "hash": "466f1f6f2238",
@@ -252,7 +252,7 @@
   "BlandAltmanRepeatedResult.upperLimit#summary": {
     "hash": "857cf7e9752c",
     "en": "Upper limit of agreement `meanDiff + two sd`.",
-    "ja": "上側の一致限界 `meanDiff + two sd` です。"
+    "ja": "上側の一致の限界 `meanDiff + two sd` です。"
   },
   "BlandAltmanRepeatedResult.upperLimitConfInt#summary": {
     "hash": "a57c874260bf",
@@ -292,12 +292,12 @@
   "BlandAltmanResult.lowerLimit#summary": {
     "hash": "4176faa29f36",
     "en": "Lower limit of agreement `d̄ - two s` (R's `lower.limit`).",
-    "ja": "一致限界の下限 `d̄ - two s` です (R の `lower.limit`)。"
+    "ja": "一致の限界の下限 `d̄ - two s` です (R の `lower.limit`)。"
   },
   "BlandAltmanResult.lowerLimitConfInt#summary": {
     "hash": "ff97ad6d3845",
     "en": "Interval of the lower limit of agreement (R's `lower.limit.ci.lower`, `.upper` for `ciMethod: \"package\"`).",
-    "ja": "一致限界の下限の区間です (R の `lower.limit.ci.lower`、`ciMethod: \"package\"` のときは `.upper`)。"
+    "ja": "一致の限界の下限の区間です (R の `lower.limit.ci.lower`、`ciMethod: \"package\"` のときは `.upper`)。"
   },
   "BlandAltmanResult.meanDiff#summary": {
     "hash": "de75baaa7687",
@@ -332,12 +332,12 @@
   "BlandAltmanResult.upperLimit#summary": {
     "hash": "7ffd8e6af86c",
     "en": "Upper limit of agreement `d̄ + two s` (R's `upper.limit`).",
-    "ja": "一致限界の上限 `d̄ + two s` です (R の `upper.limit`)。"
+    "ja": "一致の限界の上限 `d̄ + two s` です (R の `upper.limit`)。"
   },
   "BlandAltmanResult.upperLimitConfInt#summary": {
     "hash": "ef6a59d931e0",
     "en": "Interval of the upper limit of agreement (R's `upper.limit.ci.lower`, `.upper` for `ciMethod: \"package\"`).",
-    "ja": "一致限界の上限の区間です (R の `upper.limit.ci.lower`、`ciMethod: \"package\"` のときは `.upper`)。"
+    "ja": "一致の限界の上限の区間です (R の `upper.limit.ci.lower`、`ciMethod: \"package\"` のときは `.upper`)。"
   },
   "BlandAltmanResult.warnings#summary": {
     "hash": "8ef3f0a7d534",
@@ -1327,7 +1327,7 @@
   "blandAltman#summary": {
     "hash": "ee00bd96c402",
     "en": "Bland-Altman analysis of two methods of measurement: the mean difference, the limits of agreement and their\nconfidence intervals. Equivalent to `BlandAltmanLeh::bland.altman.stats()` in R.\n\nWith d the differences of the complete pairs (pairs with `NaN` in either sample are dropped), d̄ their mean and s\ntheir standard deviation, the limits of agreement are `d̄ ± two s`. The mean difference has the t interval `d̄ ± t\ns/sqrt(n)` with t quantiles on n - 1 degrees of freedom. The interval of each limit is, by default, BlandAltmanLeh's\n`limit ± t sqrt(3 s²/n)` (Bland and Altman 1986); `ciMethod: \"exact\"` gives the exact interval (Carkeet 2015):\n`d̄ + s q/sqrt(n)` for the upper limit with q the quantiles (1 ∓ confLevel)/2 of the noncentral t distribution with\nn - 1 degrees of freedom and noncentrality `two sqrt(n)`, and its mirror image for the lower limit.\n\nUnlike R, fewer than 2 complete pairs, infinite values and a level outside [0, 1] are errors (R gives NA or NaN\nlimits); `confLevel` 0 gives intervals of width 0 and 1 infinite ones, as R. Identical methods (s = 0) give every\nlimit and interval equal to d̄.",
-    "ja": "2 つの測定法の Bland-Altman 分析です: 差の平均、一致限界、およびそれらの\n信頼区間。R の `BlandAltmanLeh::bland.altman.stats()` と同等です。\n\nd を完全な対 (どちらかの標本が `NaN` の対は除かれます) の差、d̄ をその平均、s をその標準偏差とすると、\n一致限界は `d̄ ± two s` です。差の平均は、`d̄ ± t\ns/sqrt(n)` の t 区間を持ち、t 分位点は自由度 n - 1 です。各限界の区間は、既定では BlandAltmanLeh の\n`limit ± t sqrt(3 s²/n)` (Bland と Altman (1986)) です。`ciMethod: \"exact\"` では厳密な区間 (Carkeet (2015)) になります:\n上限は `d̄ + s q/sqrt(n)` で、q は自由度 n - 1、非心度 `two sqrt(n)` の非心 t 分布の (1 ∓ confLevel)/2 分位点です。\n下限はその鏡像です。\n\nR と異なり、完全な対が 2 未満、無限大の値、[0, 1] の範囲外の水準はエラーです\n(R では NA または NaN の限界になります)。`confLevel` が 0 のときは幅 0 の区間、1 のときは無限大の区間になります (R と同じ)。\n同一の方法 (s = 0) では、すべての限界と区間が d̄ に等しくなります。"
+    "ja": "2 つの測定法の Bland-Altman 分析です: 差の平均、一致の限界、およびそれらの\n信頼区間。R の `BlandAltmanLeh::bland.altman.stats()` と同等です。\n\nd を完全な対 (どちらかの標本が `NaN` の対は除かれます) の差、d̄ をその平均、s をその標準偏差とすると、\n一致の限界は `d̄ ± two s` です。差の平均は、`d̄ ± t\ns/sqrt(n)` の t 区間を持ち、t 分位点は自由度 n - 1 です。各限界の区間は、既定では BlandAltmanLeh の\n`limit ± t sqrt(3 s²/n)` (Bland と Altman (1986)) です。`ciMethod: \"exact\"` では厳密な区間 (Carkeet (2015)) になります:\n上限は `d̄ + s q/sqrt(n)` で、q は自由度 n - 1、非心度 `two sqrt(n)` の非心 t 分布の (1 ∓ confLevel)/2 分位点です。\n下限はその鏡像です。\n\nR と異なり、完全な対が 2 未満、無限大の値、[0, 1] の範囲外の水準はエラーです\n(R では NA または NaN の限界になります)。`confLevel` が 0 のときは幅 0 の区間、1 のときは無限大の区間になります (R と同じ)。\n同一の方法 (s = 0) では、すべての限界と区間が d̄ に等しくなります。"
   },
   "blandAltmanRegression#@example": {
     "hash": "f2167be5edf2",
@@ -1362,7 +1362,7 @@
   "blandAltmanRegression#summary": {
     "hash": "148db6a0f7a7",
     "en": "Regression-based limits of agreement (Bland and Altman 1999, section 3.2): the bias and the standard deviation of\nthe differences as linear functions of the magnitude (the mean of the pair). Not an R function. The packages\nrStats.js follows have none; the values are those of R's lm used as the paper describes.\n\nThe differences D are regressed on the means A by least squares, D = b0 + b1 A (the bias), and the absolute\nresiduals of that fit on A, |R| = c0 + c1 A. Since the mean absolute deviation of a normal variable is σ sqrt(2/π),\nthe standard deviation of the differences at A is sqrt(π/2)(c0 + c1 A), and the limits of agreement are b0 + b1 A ±\n`two` sqrt(π/2)(c0 + c1 A). Pairs with a missing value are dropped. The paper gives no confidence interval of these\nlimits. Where the standard deviation line is not positive at some of the observed means (the limits cross there),\na warning is given.",
-    "ja": "回帰に基づく一致限界です (Bland と Altman 1999、3.2 節): 偏りと差の標準偏差を、\n大きさ (対の平均) の一次関数とします。R の関数ではありません。rStats.js が対応する\nパッケージにはありません。値は、論文のとおりに使った R の lm のものです。\n\n差 D を平均 A に最小二乗で回帰し、D = b0 + b1 A (偏り) とします。そのあてはめの残差の絶対値を A に回帰し、\n|R| = c0 + c1 A とします。正規変数の平均絶対偏差は σ sqrt(2/π) なので、\nA での差の標準偏差は sqrt(π/2)(c0 + c1 A) で、一致限界は b0 + b1 A ±\n`two` sqrt(π/2)(c0 + c1 A) です。欠測値のある対は除きます。論文はこれらの\n限界の信頼区間を与えていません。観測された平均のどこかで標準偏差の直線が正でない場合 (そこで限界が交差します)、\n警告を出します。"
+    "ja": "回帰に基づく一致の限界です (Bland と Altman 1999、3.2 節): 偏りと差の標準偏差を、\n大きさ (対の平均) の一次関数とします。R の関数ではありません。rStats.js が対応する\nパッケージにはありません。値は、論文のとおりに使った R の lm のものです。\n\n差 D を平均 A に最小二乗で回帰し、D = b0 + b1 A (偏り) とします。そのあてはめの残差の絶対値を A に回帰し、\n|R| = c0 + c1 A とします。正規変数の平均絶対偏差は σ sqrt(2/π) なので、\nA での差の標準偏差は sqrt(π/2)(c0 + c1 A) で、一致の限界は b0 + b1 A ±\n`two` sqrt(π/2)(c0 + c1 A) です。欠測値のある対は除きます。論文はこれらの\n限界の信頼区間を与えていません。観測された平均のどこかで標準偏差の直線が正でない場合 (そこで限界が交差します)、\n警告を出します。"
   },
   "blandAltmanRepeated#@example": {
     "hash": "f2167be5edf2",
@@ -1402,7 +1402,7 @@
   "blandAltmanRepeated#summary": {
     "hash": "8d4120cbc62f",
     "en": "Limits of agreement from repeated measurements per subject (Bland and Altman 1999, section 5, and 2007). Not an R\nfunction. The packages rStats.js follows have none; the values are those of R's aov used as the papers describe.\n\n- **`\"varying\"`** (the default): each subject is measured on several occasions, on each by both methods, and the\n  true value may change between occasions. The differences of the pairs are analysed by a one-way analysis of\n  variance by subject: the within-subject variance σ²_w = MSW, the between-subject variance σ²_b = (MSB − MSW)/m0\n  with m0 = (N² − Σ m_i²)/((n − 1)N) (m_i pairs of subject i, N in all, n subjects), set to 0 with a warning where it\n  is negative; the standard deviation of a difference is sqrt(σ²_b + σ²_w) and the mean difference that of all\n  the pairs.\n- **`\"constant\"`**: the true value of a subject does not change, and the replicates of the two methods are not\n  paired (their numbers may differ). The mean difference is the mean of the subjects' differences of means d̄_i;\n  the variance of a difference of single measurements is var(d̄_i) + (1 − mean(1/m_xi)) s²_xw + (1 − mean(1/m_yi))\n  s²_yw, with s²_xw, s²_yw the within-subject mean squares of x and y and m_xi, m_yi their numbers of replicates\n  (a method without replicates contributes 0; without any, these are the ordinary limits of the subjects).\n\nThe limits are the mean difference ± `two` times the standard deviation. Values with a missing measurement are\ndropped (`\"varying\"`: the pair). With `method` `\"zou\"` (`\"varying\"`) the estimates are Zou's (2013): the mean of the\nsubjects' mean differences d̄_i and the variance var(d̄_i) + (1 − mean(1/m_i)) s²_w (s²_w the within-subject mean\nsquare of the differences), equal to the above when every subject has the same number of pairs.\n\nIntervals of the limits (`\"constant\"`, and `\"varying\"` with `\"zou\"`) are Zou's (2013) MOVER: the variance components\nget the chi-squared intervals of their degrees of freedom (n − 1 for var(d̄_i), N − n for a within-subject mean\nsquare of N values), combined into an interval [L, U] of their sum T; with z the normal quantile of `confLevel`,\nthe lower limit's interval is [lower − E₁, lower + E₂] and the upper's [upper − E₂, upper + E₁], E₁ =\nsqrt(z² var(d̄_i)/n + two² (√U − √T)²), E₂ = sqrt(z² var(d̄_i)/n + two² (√T − √L)²). They reproduce the paper's\nexamples (Tables 1 and 2) to its two decimals.",
-    "ja": "被験者ごとの反復測定からの一致限界です (Bland と Altman 1999、5 節、および 2007)。R の\n関数ではありません。rStats.js が対応するパッケージにはありません。値は、論文のとおりに使った R の aov の\nものです。\n\n- **`\"varying\"`** (既定): 各被験者をいくつかの機会に、各機会に両方の方法で測り、\n  真の値は機会の間で変わってよいものとします。対の差を被験者による一元配置の分散\n  分析で分析します: 被験者内分散 σ²_w = MSW、被験者間分散 σ²_b = (MSB − MSW)/m0\n  で、m0 = (N² − Σ m_i²)/((n − 1)N) です (m_i は被験者 i の対の数、N は全体、n は被験者の数)。負の場合は警告とともに 0 にします。\n  差の標準偏差は sqrt(σ²_b + σ²_w) で、平均の差はすべての\n  対の平均です。\n- **`\"constant\"`**: 被験者の真の値は変わらず、2 つの方法の反復は\n  対になっていません (数が異なってもかまいません)。平均の差は被験者の平均の差 d̄_i の平均です。\n  1 回ずつの測定の差の分散は var(d̄_i) + (1 − mean(1/m_xi)) s²_xw + (1 − mean(1/m_yi))\n  s²_yw で、s²_xw、s²_yw は x と y の被験者内平均平方、m_xi、m_yi はその反復の数です\n  (反復のない方法は 0 を加えます。どちらにも反復がなければ、被験者の通常の限界です)。\n\n限界は、平均の差 ± `two` 倍の標準偏差です。欠測した測定値は\n除きます (`\"varying\"`: その対)。`method` が `\"zou\"` のとき (`\"varying\"`) の推定は Zou (2013) のもので、被験者の平均の差 d̄_i の平均と分散 var(d̄_i) + (1 − mean(1/m_i)) s²_w (s²_w は差の被験者内平均平方) です。すべての被験者の対の数が同じなら上と一致します。\n\n限界の区間 (`\"constant\"` と、`\"zou\"` の `\"varying\"`) は Zou (2013) の MOVER です: 分散成分ごとに自由度 (var(d̄_i) は n − 1、N 個の値の被験者内平均平方は N − n) のカイ二乗の区間を作り、それらの和 T の区間 [L, U] にまとめます。z を `confLevel` の正規分位点として、下の限界の区間は [lower − E₁, lower + E₂]、上の限界の区間は [upper − E₂, upper + E₁] で、E₁ = sqrt(z² var(d̄_i)/n + two² (√U − √T)²)、E₂ = sqrt(z² var(d̄_i)/n + two² (√T − √L)²) です。論文の例 (表 1・2) を小数 2 桁で再現します。"
+    "ja": "被験者ごとの反復測定からの一致の限界です (Bland と Altman 1999、5 節、および 2007)。R の\n関数ではありません。rStats.js が対応するパッケージにはありません。値は、論文のとおりに使った R の aov の\nものです。\n\n- **`\"varying\"`** (既定): 各被験者をいくつかの機会に、各機会に両方の方法で測り、\n  真の値は機会の間で変わってよいものとします。対の差を被験者による一元配置の分散\n  分析で分析します: 被験者内分散 σ²_w = MSW、被験者間分散 σ²_b = (MSB − MSW)/m0\n  で、m0 = (N² − Σ m_i²)/((n − 1)N) です (m_i は被験者 i の対の数、N は全体、n は被験者の数)。負の場合は警告とともに 0 にします。\n  差の標準偏差は sqrt(σ²_b + σ²_w) で、平均の差はすべての\n  対の平均です。\n- **`\"constant\"`**: 被験者の真の値は変わらず、2 つの方法の反復は\n  対になっていません (数が異なってもかまいません)。平均の差は被験者の平均の差 d̄_i の平均です。\n  1 回ずつの測定の差の分散は var(d̄_i) + (1 − mean(1/m_xi)) s²_xw + (1 − mean(1/m_yi))\n  s²_yw で、s²_xw、s²_yw は x と y の被験者内平均平方、m_xi、m_yi はその反復の数です\n  (反復のない方法は 0 を加えます。どちらにも反復がなければ、被験者の通常の限界です)。\n\n限界は、平均の差 ± `two` 倍の標準偏差です。欠測した測定値は\n除きます (`\"varying\"`: その対)。`method` が `\"zou\"` のとき (`\"varying\"`) の推定は Zou (2013) のもので、被験者の平均の差 d̄_i の平均と分散 var(d̄_i) + (1 − mean(1/m_i)) s²_w (s²_w は差の被験者内平均平方) です。すべての被験者の対の数が同じなら上と一致します。\n\n限界の区間 (`\"constant\"` と、`\"zou\"` の `\"varying\"`) は Zou (2013) の MOVER です: 分散成分ごとに自由度 (var(d̄_i) は n − 1、N 個の値の被験者内平均平方は N − n) のカイ二乗の区間を作り、それらの和 T の区間 [L, U] にまとめます。z を `confLevel` の正規分位点として、下の限界の区間は [lower − E₁, lower + E₂]、上の限界の区間は [upper − E₂, upper + E₁] で、E₁ = sqrt(z² var(d̄_i)/n + two² (√U − √T)²)、E₂ = sqrt(z² var(d̄_i)/n + two² (√T − √L)²) です。論文の例 (表 1・2) を小数 2 桁で再現します。"
   },
   "cronbachAlpha#@example": {
     "hash": "f2167be5edf2",

@@ -1182,7 +1182,7 @@
       "version": "1.42.0",
       "text": {
         "en": "- **theta.ml, theta.md and theta.mm of a weighted glm fit use weights 1** (`thetaMl`, `thetaMd`, `thetaMm`, 1.42.0):\n  given a fit, MASS takes its responses and fitted means but not its prior weights (the argument `weights` defaults to\n  1), while glm.nb's own estimate uses the prior weights; so `theta.ml(fit)` of a weighted glm.nb fit is not its theta\n  (0.294826 for 0.264773). rStats.js's thetaMl(fit), thetaMd(fit) and thetaMm(fit) use the fit's prior weights: the\n  same as the data form with the weights, and thetaMl of a glmNb fit is its theta (Choice 16).",
-        "ja": "- **重みつきの glm の fit を渡すと重み 1 で推定する theta.ml・theta.md・theta.mm** (`thetaMl`・`thetaMd`・`thetaMm`、1.42.0):\n  fit を渡すと、MASS はその応答と当てはめた平均を使い、prior weights は使いません (引数 `weights` の既定は 1)。一方 glm.nb 自身の\n  推定は prior weights を使うので、重みつきの glm.nb の fit に `theta.ml(fit)` をかけても、その theta になりません (0.264773 に対して\n  0.294826)。rStats.js の thetaMl(fit)・thetaMd(fit)・thetaMm(fit) は fit の prior weights を使います。重みを渡したデータの形と同じで、\n  glmNb の fit の thetaMl はその theta です (Choice 16)。"
+        "ja": "- **重みつきの glm の fit を渡すと重み 1 で推定する theta.ml・theta.md・theta.mm** (`thetaMl`・`thetaMd`・`thetaMm`、1.42.0):\n  fit を渡すと、MASS はその応答と当てはめた平均を使い、prior weights は使いません (引数 `weights` の既定は 1)。一方 glm.nb 自身の\n  推定は prior weights を使うので、重みつきの glm.nb の fit に `theta.ml(fit)` をかけても、その theta になりません (0.264773 に対して\n  0.294826)。rStats.js の thetaMl(fit)・thetaMd(fit)・thetaMm(fit) は fit の事前の重みを使います。重みを渡したデータの形と同じで、\n  glmNb の fit の thetaMl はその theta です (Choice 16)。"
       },
       "functions": [
         "thetaMd",
@@ -1850,7 +1850,7 @@
       "version": "1.42.0",
       "text": {
         "en": "- **The family at theta = Inf** (`negativeBinomial`, 1.42.0): R's `negative.binomial(Inf)` under glm has no valid first\n  step (\"no valid set of coefficients has been found\"); rStats.js's family at theta = Infinity is the Poisson family\n  (variance mu; the deviance and the working weights in the Poisson form, so that counts near 1e200 fit as with\n  poisson). theta <= 0 is an error in both.",
-        "ja": "- **theta = Inf の family** (`negativeBinomial`、1.42.0): R の `negative.binomial(Inf)` は glm で有効な最初の一歩を持ちません\n  (\"no valid set of coefficients has been found\")。rStats.js の theta = Infinity の family は Poisson の family です (分散 mu。逸脱度と\n  作業重みも Poisson の形なので、1e200 付近の計数も poisson と同じく当てはまります)。theta <= 0 はどちらもエラーです。"
+        "ja": "- **theta = Inf の family** (`negativeBinomial`、1.42.0): R の `negative.binomial(Inf)` は glm で有効な最初の一歩を持ちません\n  (\"no valid set of coefficients has been found\")。rStats.js の theta = Infinity の family は Poisson の family です (分散 mu。逸脱度と\n  作業用の重みも Poisson の形なので、1e200 付近の計数も poisson と同じく当てはまります)。theta <= 0 はどちらもエラーです。"
       },
       "functions": [
         "negativeBinomial"
@@ -2032,7 +2032,7 @@
       "version": "1.42.1",
       "text": {
         "en": "- **The two exits of glm's halving** (`glm`, 1.42.1; D0087's rule): where 25 halvings cannot bring a step's deviance\n  below the previous iterate's (\"inner loop 3; cannot correct step size\": a fit at the noise floor of an\n  ill-conditioned deviance), rStats.js returns the previous iterate, the best of its path (it returned the last halved\n  coefficients, whose deviance was above both that iterate and R's fit: fuzz135-models #1291 quasi, #1619\n  quasibinomial); and it does not halve a step in an iteration whose least-squares rank fell below the previous one\n  (working weights underflowing on separated data alias a column, the step moves to another parametrisation): there it\n  accepts the step as R does (rStats.js stopped, \"converged\", at deviance 0.0056 where R's fit reaches 5.3e-10; #1693).\n  R's glm.fit has neither rule (it accepts every step). experiments/glm1421-log.md; Choice 1 of\n  oracle/glm1421-behaviour.md.",
-        "ja": "- **glm の半減の二つの出口** (`glm`、1.42.1。D0087 の規則): 25 回半分にしても一歩の逸脱度が前の反復の値を下回らないとき\n  (\"inner loop 3; cannot correct step size\"。悪条件の逸脱度の丸めの底にある当てはめ)、rStats.js は前の反復、つまり経路で最もよい点を\n  返します (以前は最後に半分にした係数を返し、その逸脱度は前の反復より、また R の当てはめより高くなっていました。fuzz135-models の\n  #1291 quasi、#1619 quasibinomial)。また、最小二乗の階数が前の反復より下がった反復では一歩を半分にしません (分離したデータで作業重みが\n  アンダーフローして列が別名になり、一歩が別のパラメータ化へ移る)。そこでは R と同じく一歩を受け入れます (rStats.js は逸脱度 0.0056 で\n  「収束」と止まり、R の当てはめは 5.3e-10 に届いていました。#1693)。R の glm.fit にはどちらの規則もありません (すべての一歩を受け入れる)。\n  experiments/glm1421-log.md、oracle/glm1421-behaviour.md の Choice 1。"
+        "ja": "- **glm の半減の二つの出口** (`glm`、1.42.1。D0087 の規則): 25 回半分にしても一歩の逸脱度が前の反復の値を下回らないとき\n  (\"inner loop 3; cannot correct step size\"。悪条件の逸脱度の丸めの底にある当てはめ)、rStats.js は前の反復、つまり経路で最もよい点を\n  返します (以前は最後に半分にした係数を返し、その逸脱度は前の反復より、また R の当てはめより高くなっていました。fuzz135-models の\n  #1291 quasi、#1619 quasibinomial)。また、最小二乗の階数が前の反復より下がった反復では一歩を半分にしません (分離したデータで作業用の重みが\n  アンダーフローして列が別名になり、一歩が別のパラメータ化へ移る)。そこでは R と同じく一歩を受け入れます (rStats.js は逸脱度 0.0056 で\n  「収束」と止まり、R の当てはめは 5.3e-10 に届いていました。#1693)。R の glm.fit にはどちらの規則もありません (すべての一歩を受け入れる)。\n  experiments/glm1421-log.md、oracle/glm1421-behaviour.md の Choice 1。"
       },
       "functions": [
         "glm"

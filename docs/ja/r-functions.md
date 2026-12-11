@@ -567,7 +567,7 @@ R の関数から、rStats.js でそれに当たる関数を引くための一�
 | `DescTools::BinomCI()` | `binomCI` | 二項比率 x/n の信頼区間 |
 | `DescTools::BinomDiffCI()` | `binomDiffCI` | 独立な 2 つの比率 x1/n1 と x2/n2 の差 p1 - p2 の信頼区間 |
 | `DescTools::BinomRatioCI()` | `binomRatioCI` | 独立な 2 つの比率 x1/n1 と x2/n2 の比 p1/p2 の信頼区間 |
-| `BlandAltmanLeh::bland.altman.stats()` | `blandAltman` | 2 つの測定法の Bland-Altman 分析: 差の平均、一致限界とそれらの信頼区間 |
+| `BlandAltmanLeh::bland.altman.stats()` | `blandAltman` | 2 つの測定法の Bland-Altman 分析: 差の平均、一致の限界とそれらの信頼区間 |
 | `TOSTER::boot_t_TOST()` | `bootTTOST` | t 統計量のブートストラップによる同等性検定 (TOST) と最小効果検定 (1 標本、2 標本、対応のある標本) |
 | `lawstat::brunner.munzel.test()` | `brunnerMunzelTest` | 2 標本の相対効果 P(X < Y) + P(X = Y)/2 が 1/2 であることについての Brunner-Munzel 検定 (等分散も分布の形が同じことも仮定しない) |
 | `chisq.test()` | `chisqTest` | Pearson のカイ二乗検定 |
@@ -586,7 +586,7 @@ R の関数から、rStats.js でそれに当たる関数を引くための一�
 | `confint()` | `confint` | `lm` で当てはめた線形モデルの係数の信頼区間 |
 | `confint()` | `free1wayConfint` | free1way の係数の信頼区間 (検定の反転、PI・OVL)。 |
 | `confint()` | `glmConfint` | `glm` で当てはめた一般化線形モデルの係数のプロファイル尤度信頼区間 |
-| `cooks.distance()` | `glmCooksDistance` | `glm` の当てはめの Cook の距離 (事前重みが 0 でない行について) |
+| `cooks.distance()` | `glmCooksDistance` | `glm` の当てはめの Cook の距離 (事前の重みが 0 でない行について) |
 | `cooks.distance()` | `lmCooksDistance` | 線形モデルの Cook の距離 |
 | `pROC::coords()` | `coords` | ROC 曲線の座標: すべての点、最良の閾値、または与えた閾値での感度、特異度、計数、予測値、尤度比と最良の閾値の基準 |
 | `cor.test()` | `corTest` | 対応のある標本間の相関の検定 |
@@ -644,7 +644,7 @@ R の関数から、rStats.js でそれに当たる関数を引くための一�
 | `clinfun::gsdesign.normal()` | `gsdesignNormal` | 2 つの平均を比べる群逐次デザイン (有効性と無益性の境界、標本サイズ) |
 | `clinfun::gsdesign.survival()` | `gsdesignSurvival` | 2 つの生存曲線を比べる群逐次デザイン (有効性と無益性の境界、イベント数) |
 | `DescTools::GTest()` | `gTest` | 分割表の独立性、または計数の与えた確率への適合度についての対数尤度比 (G) 検定 |
-| `hatvalues()` | `glmHatvalues` | `glm` の当てはめの、最後の重み付き最小二乗ステップのハット行列の対角成分 (事前重みが 0 でない行について) |
+| `hatvalues()` | `glmHatvalues` | `glm` の当てはめの、最後の重み付き最小二乗ステップのハット行列の対角成分 (事前の重みが 0 でない行について) |
 | `hatvalues()` | `lmHatvalues` | 線形モデルのてこ比 |
 | `effectsize::hedges_g()` | `hedgesG` | Hedges の g |
 | `irr::icc()` | `icc` | 級内相関係数と、その F 検定および信頼区間 |
@@ -765,7 +765,7 @@ R の関数から、rStats.js でそれに当たる関数を引くための一�
 | `metafor::robust()` | `robustRma` | メタ分析の係数のクラスタロバストな検定と信頼区間 (サンドイッチ推定量、CR1・CR0) |
 | `pROC::roc.test()` | `rocTest` | 2 つの ROC 曲線の下の面積の差の検定 (DeLong の方法またはブートストラップ) |
 | `pROC::roc()` | `roc` | 2 値の応答に対する数値の予測変数の ROC 曲線 |
-| `rstandard()` | `glmRstandard` | `glm` の当てはめの標準化 Pearson 残差 (既定) または標準化逸脱度残差 (事前重みが 0 でない行について) |
+| `rstandard()` | `glmRstandard` | `glm` の当てはめの標準化 Pearson 残差 (既定) または標準化逸脱度残差 (事前の重みが 0 でない行について) |
 | `rstandard()` | `lmRstandard` | 線形モデルの標準化残差 |
 | `rstudent()` | `glmRstudent` | 一般化線形モデルのスチューデント化残差: ピアソン残差を sigma(i) sqrt(1 - h) で割ったもの。 |
 | `rstudent()` | `lmRstudent` | 線形モデルのスチューデント化残差 |
@@ -814,8 +814,8 @@ R の関数から、rStats.js でそれに当たる関数を引くための一�
 | `PMCMRplus::williamsTest()` | `williamsTest` | 等分散の正規データで、用量の増加をゼロ用量の対照と比べる Williams の段階的な傾向検定 |
 | `BSDA::z.test()` | `zTest` | 標準偏差が既知の場合の、1 標本の平均または 2 標本の平均の差の z 検定 |
 | (R にない) | `binomDiffEquivalenceTest` | 独立な 2 つの比率 x1/n1 と x2/n2 の差が許容幅の内にあること (同等性) の検定 |
-| (R にない) | `blandAltmanRegression` | 回帰に基づく一致限界 (偏りと標準偏差を測定の大きさの一次関数として) |
-| (R にない) | `blandAltmanRepeated` | 被験者ごとの反復測定からの一致限界 |
+| (R にない) | `blandAltmanRegression` | 回帰に基づく一致の限界 (偏りと標準偏差を測定の大きさの一次関数として) |
+| (R にない) | `blandAltmanRepeated` | 被験者ごとの反復測定からの一致の限界 |
 | (R にない) | `genqInterval` | tau2 の一般化 Q 区間 |
 | (R にない) | `heterogeneityIntervals` | 異質性指標 H・I2 の区間 |
 | (R にない) | `metaSubgroup` | サブグループ解析 |
@@ -996,7 +996,7 @@ R の関数から、rStats.js でそれに当たる関数を引くための一�
 | `lme4::simulate.merMod()` | `simulateGlmer` | glmer の当てはめからの応答のシミュレーション (R と同じ乱数の流れ) |
 | `lme4::simulate.merMod()` | `simulateLmer` | lmer の当てはめからの応答のシミュレーション (R と同じ乱数の流れ) |
 | `ordinal::summary.clmm()` | `clmmSummary` | 累積リンク混合モデルの要約: 閾値と位置の係数の標準誤差・Wald の z・p 値と、分散成分 |
-| `lme4::summary()` | `glmerSummary` | glmer の当てはめの要約 (p 値つきの係数表、固定効果の相関、尺度化残差の分位点、情報量規準、分散成分、群の数) |
+| `lme4::summary()` | `glmerSummary` | glmer の当てはめの要約 (p 値つきの係数表、固定効果の相関、尺度化された残差の分位点、情報量規準、分散成分、群の数) |
 | `lmerTest::summary()` | `lmerSummary` | lmer の当てはめの係数表 (Satterthwaite の自由度と t 検定の p 値つき) |
 | `ordinal::vcov.clmm()` | `clmmVcov` | 累積リンク混合モデルの推定値の共分散 |
 | (R にない) | `clmmPredict` | 累積リンク混合モデルによる予測: 変量効果を 0 (母集団) またはその条件付き最頻値としたときの確率 |

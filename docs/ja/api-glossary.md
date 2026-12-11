@@ -493,8 +493,8 @@
 | score statistic | スコア統計量 | 新規。`"Rao"` の検定の統計量 |
 | power link | べき乗リンク | 新規。`mu^power` のリンク |
 | variance function | 分散関数 | 新規。`quasi` の分散関数 |
-| prior weights | 事前重み | `docs/ja` で使用 |
-| working weights | 作業重み | `docs/ja` で使用 |
+| prior weights | 事前の重み | `docs/ja` で使用。「事前重み」から統一 (2026-12-11、ユーザーの決定) |
+| working weights | 作業用の重み | `docs/ja` で使用。「作業重み」から統一 (2026-12-11、ユーザーの決定) |
 | working residuals | 作業残差 | `docs/ja` で使用 |
 | iteratively reweighted least squares | 反復重み付き最小二乗法 | `docs/ja` で使用 |
 | link (of a GLM) | リンク | `docs/ja` で使用 |
@@ -534,7 +534,7 @@
 | deviance residuals | 逸脱度残差 | `docs/ja` で使用 |
 | Pearson residuals | Pearson 残差 | 人名は英字。`docs/ja` で使用 |
 | response residuals | 応答残差 | 新規 |
-| scaled residuals | 尺度化残差 | `docs/ja/r-functions.md` で使用 |
+| scaled residuals | 尺度化された残差 | `docs/ja/r-functions.md` で使用。「尺度化残差」から統一 (2026-12-11、ユーザーの決定) |
 | singular fit | 特異な当てはめ | 新規。`singular (matrix)` の「特異」と同じ語 |
 | REML criterion | REML 基準 | 新規 |
 | ML | ML | 英字のまま。最尤法 |
@@ -568,12 +568,9 @@
 | nested (factor levels, `a/b`) | 入れ子 | 新規。`a/b` の意味 |
 | contrast | 対比 | 新規。`L β = rhs` の `L` |
 | refit | 当てはめ直し | 新規 |
-| scaled residuals | 尺度化された残差 | 新規 |
 | random-effects term | 変量効果の項 | 新規。`random effect` の訳 (変量効果) を項に付けた形 |
 | boundary (of θ) | 境界 | 新規。「境界上」 |
 | Fisher weights | Fisher 重み | 新規。Fisher は人名英字 |
-| working weights | 作業用の重み | 新規 |
-| prior weights | 事前の重み | 新規 |
 | offset | オフセット | 新規 |
 | link (function) | リンク | 新規 (`glm` の `link`) |
 | inverse link | 逆リンク | 新規 |
@@ -881,7 +878,7 @@
 | leave-one-out | 1 つ抜き | 新規。ジャックナイフ |
 | pseudo-values | 擬似値 | 新規 |
 | degenerate (resamples) | 退化した | 新規 |
-| limits of agreement | 一致限界 | `blandAltman` |
+| limits of agreement | 一致の限界 | `blandAltman`。「一致限界」から統一 (2026-12-11、ユーザーの決定) |
 | complete pairs | 完全な対 | 新規。欠測のない組 |
 | intraclass correlation forms | 一元配置、二元配置、変量評定者、固定評定者、一貫性、絶対一致 | 新規。`ICC` の 6 つの形 |
 | equivalence bounds | 同等性の限界 | 新規。「同等性マージン」と区別。`tTOST` |
@@ -946,7 +943,6 @@
 | isotonic means | 単調回帰の平均 | 1.28.0。Williams の検定 |
 | pool adjacent violators algorithm (PAVA) | プール隣接違反者法 | 1.28.0 |
 | critical value | 臨界値 | 1.28.0 |
-| limits of agreement | 一致の限界 | 1.28.0。Bland-Altman |
 | binormal | 二正規 | 1.28.0。ROC の二正規モデル |
 | partial AUC | 部分 AUC | 1.28.0 |
 | influence diagnostics / influence measures | 影響診断 | 1.29.0。lm と glm |
