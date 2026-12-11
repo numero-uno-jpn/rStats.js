@@ -1,5 +1,17 @@
 # 引継ぎ: rStats.js (外部レビュー対応 2026-10-30〜11-04、1.0.0 への準備 11-04〜)
 
+## 1.42.1 を公開した (2026-12-11、セッション 73)
+
+**状態**: 公開済みの最新は **1.42.1** (main 4c0b0961 = 作業ブランチ 8539a490 のツリーを 87df143e の上に commit-tree、タグ v1.42.1、
+npm latest 1.42.1、stage id 09bc14fe-3320-4048-bcdb-b91a1e70d1f9、ユーザーが承認)。CI 緑 (Node 22・24・browser)。公開後の確認:
+レジストリ 1.42.1、jsDelivr は入口 19 ファイルと chunk 75 個すべて 200 (今回は止まったものなし)、デモは v1.42.1 で起動・エラー 0・
+glmNb の例 pass、API v1.42.1。作業ブランチは archive/glm-1.42.1 に push。
+- 次: **1.43.0 = 欠損値の点検と修正 + naAction (na.exclude) の追加** (ユーザーの決定 2026-12-11: 予備調査の Choice 1・2・3・5 は推奨
+  どおり、4 は na.exclude を入れる)。予備調査のエージェント (作業ブランチ dev/na-1.43、worktree
+  `.claude/worktrees/agent-aaacebacd74322d35`、報告書 briefs/na-143.ja.md) に段階 1 (na.action の仕様、src は変えない) を任せた。
+  段階: 1 仕様 → ユーザーの Choice の確認 → 2 実装 (naAction と群ラベルの null の修正: kruskalTest などで null・undefined が 1 つの
+  群になる誤り、src/htest/groups.ts、35 関数) → 3 網羅 (fuzz1351-na の 7 part、約 8800 件 + naAction の要因、R は 1 回) → 4 文書と公開。
+
 ## 1.42.1 = glm の中心の点検: 公開の準備まで済み (2026-12-11、セッション 73)
 
 **状態**: 作業ブランチ `dev/glm-1.42.1` (87df143e から、worktree `.claude/worktrees/agent-acc80369ce704a1cc`、手元だけ・未 push)。
