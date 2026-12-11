@@ -26,11 +26,12 @@ ROADMAP.md、作業の細かい記録は experiments/*-log.md。
 
 ## 次にやること
 
-1. 1.44.0: **段階 1 (仕様) は済み** (セッション 74、2026-12-11、dev/ssize-1.44 は main ef7bec5b の上、手元だけ)。仕様
-   `oracle/ssize144-behaviour.md` (Choices 1〜11 すべて決定)、記録 `experiments/ssize144-log.md`。照合のイメージは本来のタグ
-   `rstats-oracle-amd64:4.6.2` に移した (値は不変を確認、古いものは `4.6.2-pre144`)。EZR は覆う範囲の参考だけ (EZR と同じ数は
-   出さない、ユーザーの決定)。新しい関数は TrialSize の 13・`wpRmanova`・`wpCorrelation`・`selectionDesign`。**次は段階 2
-   (実装と `oracle/ssize144.R` (amd64) との照合)** を独立エージェント 1 体に。
+1. 1.44.0: **段階 1〜4 の作業はほぼ済み** (セッション 74、2026-12-11〜12、dev/ssize-1.44、手元だけ、HEAD 6ef555fc)。
+   新しい 16 関数 (TrialSize の 13・`wpRmanova`・`wpCorrelation`・`selectionDesign`)、R との照合 (oracle/ssize144.R 5370 件、
+   網羅の配列の新しい分野 ssize 1962 件、未解明 0)、手引き 15 章、差異 D1450〜D1455 と D0163 の拡張、日本語版 API、デモ、
+   CHANGELOG。同じブランチに: pbeta の b = 1.4・1.8 の修正、/format の型の辞書 (t 検定の式の形の名前)、文書の整備
+   (JS 開発者向けの手引き・API の表紙・accuracy・formulas・用語の統一)、差異の表の生成の修正。
+   **残り**: 公開の前の独立コードレビュー、Node 22 の全体と Linux の試験、ROADMAP、公開の手順 (push 以降はユーザーの了承)。
 2. ChatGPT の答えが来たら D1444 と報告の判断 (D1431・D1440・D1441・D1442・D1445・D1449)。
 3. その後の候補: D1443 系列の端の NA、D1447・D1448 (重み 0 の行)、nlme・boot・mgcv など。
 
