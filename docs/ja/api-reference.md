@@ -25,6 +25,7 @@ rStats.js は、R の数値計算の中心を JavaScript に提供します。�
 - [分析の手引き 12: 結果の表示](https://numero-uno-jpn.github.io/rStats.js/docs/ja/guide/12-printing-results.html): R から来た読者のための `format` と `print`、`/locales` の言語、Markdown、独自の描画を示します。
 - [分析の手引き 13: 計数データ、過分散と負の二項回帰](https://numero-uno-jpn.github.io/rStats.js/docs/ja/guide/13-counts-negative-binomial.html): Poisson と準 Poisson のモデル、過分散、theta を推定する `glmNb`、尤度比検定と率比を示します。
 - [分析の手引き 14: 欠測値と naAction](https://numero-uno-jpn.github.io/rStats.js/docs/ja/guide/14-missing-values.html): 当てはめが除く行、`naAction` の "omit"・"exclude"・"fail"、`naResid`、検定の式の形を示します。
+- [分析の手引き 15: 標本サイズと検出力](https://numero-uno-jpn.github.io/rStats.js/docs/ja/guide/15-sample-size.html): power.t.test・pwr・TrialSize の比較、非劣性と同等性、生存時間、相関、反復測定、第 II 相のデザイン、EZR と ReactiveStat のメニューに対応する関数を示します。
 - [結果の描画](https://numero-uno-jpn.github.io/rStats.js/docs/ja/plotting.html): `/plot` の描画用データ (生存曲線、forest plot、Q-Q プロット、モデル診断など) と Observable Plot・Plotly.js での描画方法を説明します。
 - [ブラウザで試す](https://numero-uno-jpn.github.io/rStats.js/demo/): ブラウザで、すべての関数を R の値と並べて試せます。
 - [R との違い](https://numero-uno-jpn.github.io/rStats.js/docs/ja/differences-from-r.html) と [精度](https://numero-uno-jpn.github.io/rStats.js/docs/ja/accuracy.html)。

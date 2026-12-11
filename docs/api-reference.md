@@ -57,6 +57,9 @@ The functions are grouped by subject in the menu.
   Poisson and quasi-Poisson models, overdispersion, `glmNb` with its theta, likelihood ratio tests and rate ratios.
 - [Analysis guide 14: missing values and naAction](https://numero-uno-jpn.github.io/rStats.js/docs/guide/14-missing-values.html):
   which rows a fit leaves out, `naAction` "omit", "exclude" and "fail", `naResid`, and the tests' formula forms.
+- [Analysis guide 15: sample size and power](https://numero-uno-jpn.github.io/rStats.js/docs/guide/15-sample-size.html):
+  power.t.test, pwr and TrialSize side by side, non-inferiority and equivalence, survival, correlation, repeated
+  measures, phase II designs, and the functions for EZR's and ReactiveStat's menus.
 - [Plotting the results](https://numero-uno-jpn.github.io/rStats.js/docs/plotting.html): the plot data of `/plot`
   (survival curves, forest plots, Q-Q plots, model diagnostics, ...) with Observable Plot and Plotly.js.
 - [Demo](https://numero-uno-jpn.github.io/rStats.js/demo/): every function in the browser, compared with R.
