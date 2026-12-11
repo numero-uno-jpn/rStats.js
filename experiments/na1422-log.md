@@ -1,0 +1,66 @@
+# 1.42.2 preliminary survey: missing values (log)
+
+Branch dev/na-1.42.2 from 4c0b0961 (1.42.1). Survey only: no change in src/. Brief: briefs/na-1422.ja.md.
+
+## 2026-12-11
+
+1. Start: HEAD 4c0b0961 confirmed, branch created, node_modules linked.
+2. Inventory. The factor specs have no input types, so the parameters come from the TypeScript 7 compiler API
+   (`typescript/unstable/sync`, as scripts/option-keys.mjs; the old `typescript` JS API is not in node_modules).
+   R's outcomes on the 1.35.1 `na` cases come from the fixtures (fn mapped by fn-map.json and docs/r-functions.md),
+   the known differences on NA from the KNOWN entries of test/fuzz1351-*.ts.
+   - Dead end: the first run read the files from a lower-cased path (the API returns paths in lower case on APFS);
+     fixed by comparing the root case-insensitively.
+   - First classification put 163 functions under "no data input": types `MatrixInput`, `Operand`, `TableInput`,
+     `(number | null)[]`, data inside options objects (`escalc`'s ai) and fits passed as `m`/`curve` were not seen.
+     After widening the patterns: 57 left (power and sample-size functions, optimisers taking a function, seq...).
+   - The kind is a rule on roles first (area, naAction, naRm, formula/data frame, fit), then, for vector and matrix
+     functions, R's majority outcome on the `na` cases. The R outcome counts mix the effect of the NA with that of the
+     options (an error level of an option also errs), so "R errors" is a rough label; the kinds are for planning,
+     not a verdict per function.
+   - The classic htest functions (t.test, wilcox.test, ...) have no `na` case in fuzz1351 (they were compared in
+     fuzz135-htest, before the axes); their kind comes from the formula overload.
+3. Differences database: `differences.mjs list --text` with a missing-value pattern gives 96 lines, about 30 really
+   on missing values (the rest are R's "missing value where TRUE/FALSE needed" errors on extreme data).
+4. Inventory result (experiments/na1422-inventory.txt, .json): 829 functions in 17 kinds. A later tweak split the
+   tests with both a vector and a formula form (17) from the models on a data frame (45). The KNOWN count (167
+   functions) is a lower bound: KNOWN entries without `fn` (e.g. the meta test's `when: hasNaN`, D1335 for rma) are
+   not attributed to a function.
+5. Probe 1 (experiments/na1422-probe1.R / .txt, rStats.js side na1422-probe1.ts / -js.txt; 59 calls in R, 46 in JS).
+   - The first R run stopped at n15 (`levels()` gives strings; the helper rounded with signif): helper fixed to
+     round only numbers, run again.
+   - Agree: tTest (one NA, paired, Welch, all NA, one value), wilcoxTest, corTest, shapiroTest, kruskalTest with
+     NA in x, mean/quantile/median/sd/weightedMean with and without naRm, cumsum, cor (default and complete.obs),
+     table, rank, fivenum, scale, smoothSpline (error), approx, prcomp (error, other wording), acf (fail and pass),
+     kmeans (error), lm (NA in y, weights, factor column, all NA, one row, two rows), predict with NA in newdata,
+     residual length, glm offset NA, aov factor NA, lmer group NA.
+   - m10 (glm with NA in x) differed at first: not the NA but the rounding of y (R's round(12.5) = 12, JS's
+     Math.round = 13). Redone in probe 2 (w3) with integer counts: agrees.
+   - t9: kruskalTest(x, g) with `null` in g gives 3 df (the null is a fourth group); R drops the pair (2 df).
+   - R side NA vs NaN: mean(NaN) is NaN, mean(c(1, NA, NaN)) and mean(c(1, NaN, NA)) are both NA on this build;
+     unique/table/factor tell NA from NaN (3 values, counts 1 2 1, levels "1" "NaN"); match(NaN, NA) is NA;
+     cumsum keeps the first kind; rank(na.last = "keep") gives NA for both; t.test, lm and quantile treat NaN as NA.
+6. Probe 2 (na1422-probe2.R / .txt / .ts / -js.txt; 33 calls): groups, weights, offsets, newdata, survival,
+   clusters, meta-analysis, time series.
+   - Agree: kruskalTest formula with a missing group, tTest formula, chisqTest with missing factor values, xtabs
+     (with and without addNA), lm with a factor left with one level, an empty-string level, glm with NA weight,
+     offset or x, all weights NA, glmPredict and lmerPredict with NA in newdata (NA in the grouping column: the same
+     error as lme4), coxph with NA in time, status or strata, survfit, geeglm with NA in y, arima with one NA,
+     Box.test, diff, cor with pairwise.complete.obs.
+   - geeglm with NA in id: geepack errs ("nrow(zsca) and length(y) not match"), rStats.js drops the row (fine).
+   - aov(x, g) and pairwiseTTest(x, g) with `null` in g: the null is a group (4 coefficients; a 3 x 3 table).
+   - rma with NaN in yi or vi: rStats.js errs ("NA/NaN/Inf in foreign function call"), metafor omits the study with
+     a warning. Already a documented design difference (D1335; KNOWN in test/fuzz1351-tests-meta.test.ts).
+   - arima with 4 NA in 16 values: both fits sit at phi near 1 (0.9999999 R, 0.9999973 JS) and the intercepts
+     differ (-1.65 R, 2.81 JS; JS warns of a convergence problem). Not identifiable; no finding.
+   - ar with NA: both err (different wording).
+7. Probe 3 (na1422-probe3.ts, rStats.js only): rma errs with a NaN for every method (REML, FE, DL, with mods), as
+   D1335 says. Group labels in the vector form: `null` and `undefined` are a group in kruskalTest, aov,
+   pairwiseTTest, pairwiseWilcoxTest and flignerTest; a NaN number is dropped. The cause is visible in
+   src/htest/groups.ts (a label is missing only when it is a number NaN). 35 exported functions take
+   `GroupLabel[]` (type number | string, so null is outside the type, but data frames treat null as missing).
+   - Dead end: bartlettTest and leveneTest have no (x, g) form (bartlettTest takes a list of samples); their errors in
+     probes 3 and 4 are the wrong call, not missing values.
+8. Probe 4 (na1422-probe4.R / .ts; 12 calls): entirely or nearly entirely missing inputs. All agree (median,
+   cor with one pair, wilcox/kruskal/shapiro errors with R's wording, table, acf pass, var of two values, cumsum,
+   predict with a missing factor level in newdata), with NaN in place of NA.
