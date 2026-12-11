@@ -1,5 +1,25 @@
 # 引継ぎ: rStats.js (外部レビュー対応 2026-10-30〜11-04、1.0.0 への準備 11-04〜)
 
+## 1.42.1 = glm の中心の点検: 公開の準備まで済み (2026-12-11、セッション 73)
+
+**状態**: 作業ブランチ `dev/glm-1.42.1` (87df143e から、worktree `.claude/worktrees/agent-acc80369ce704a1cc`、手元だけ・未 push)。
+独立エージェント 1 体が作業し (約 2 時間 16 分、37 万 token)、私が点検した。記録: `experiments/glm1421-log.md`、仕様と Choice は
+`oracle/glm1421-behaviour.md`。
+- **ユーザーの決定 (2026-12-11)**: Choice 1 は推奨どおり (A: 半減が失敗したら前の反復に戻す、B: 一歩の階数が下がった反復では
+  半減しない。C: 半減した一歩では収束を認めない、は退けた)。fuzz135-models の既知 #2101 (Linux の Node 22 でだけ R と一致) を
+  optional に。glm の family の文字列形の値 (`family: "negative.binomial"`) は todo に残す。
+- 中身: D0087 の既知の違いに「rStats.js の逸脱度が R 以下」の条件 → 新しく 3 件 (quasi #1291、quasibinomial #1619、binomial
+  #1693) を A・B で直した。D1419 (#545) は R の逸脱度の丸め (重み 1e8 の行の寄与 −2.8e-8) と分かり r-inaccurate に書き直し。
+  `maxit` が 0〜1 で例外 → R の `1:maxit` と同じく 1 回反復。新しい網羅の配列 `fuzz1351-regression-glmfam` (219 件、glm に
+  negative.binomial の family と glm の選択肢)、D1420。regression の fixture は作り直し済み (既存 12 実験は同じ)。glm の未照合の組
+  2482 → 1255 (scripts/fuzz-coverage.mjs を 1 か所直した)。
+- 公開の準備: 版 1.42.1 (package・lock・demo の VERSION・PREVIOUS = v1.42.0、README・api-reference・plotting の CDN、大きさの表、
+  CHANGELOG の日付 2026-12-11、ROADMAP の現状)。検査 (api-ja-extract stale 0・differences check ok・demo の --check・fuzz-coverage
+  未照合の関数 0) は通過。Mac の全体 (版を上げる前、Node 24) は 1063 ファイル・12128 件すべて通過。Linux の Node 22・24 で関係する
+  ファイルは通過 (エージェント)。
+- 次: 版を上げた後の全体の試験 (Node 24・22) → ユーザーの了承 → main に commit-tree → CI → タグ v1.42.1 → npm の承認 → 公開後の
+  確認 (**入口が参照する chunk をすべて `curl -m 15` で取る**) → archive/glm-1.42.1、worktree の片付け (ユーザーに聞く)。
+
 ## 1.42.0 を公開した (2026-12-11、セッション 73)
 
 **状態**: 公開済みの最新は **1.42.0** (main 87df143e = 作業ブランチ 212615f2 のツリーを origin/main 328a0e4b の上に commit-tree、
