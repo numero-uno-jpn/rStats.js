@@ -1649,6 +1649,11 @@
     "en": "Convergence tolerance for coefficient updates.",
     "ja": "係数更新の収束許容誤差です。"
   },
+  "GeeResult.model.factorLevels#summary": {
+    "hash": "c8372bbd6965",
+    "en": "The levels of the factors of the fit, by variable, for the predictions on new data (1.43.0).",
+    "ja": "当てはめの因子の水準 (変数ごと)。新しいデータでの予測に使います (1.43.0)。"
+  },
   "GeeResult.model.family#summary": {
     "hash": "ae9889eec53a",
     "en": "Response distribution used by the estimating equations.",
@@ -5400,9 +5405,9 @@
     "ja": "多項ロジスティック回帰の係数の Wald 信頼区間です。R の `nnet::confint.multinom()` と同等です。信頼限界は 係数 ± qnorm((1 + level) / 2) se です。"
   },
   "multinomPredict#summary": {
-    "hash": "8a4592377228",
-    "en": "Predictions of a multinomial logistic regression: probabilities of the levels, or the most probable level. Equivalent\nto `nnet::predict.multinom()` in R.\n\nTies are broken as R's `max.col`: probabilities within 1e-5 (relative) of the row's largest are tied, and the k-th\ntied level replaces the choice when k u < 1, u a uniform of {@link runif} (one per tie after the first), so the\nclasses are R's after the same `setSeed`.",
-    "ja": "多項ロジスティック回帰の予測です: 水準の確率、または最も確率の高い水準です。R の `nnet::predict.multinom()` と同等です。\n\n同点は R の `max.col` と同じく決めます: 行の最大値から相対 1e-5 以内の確率を同点とし、k 番目の同点の水準は k u < 1 のとき選び直します (u は {@link runif} の一様乱数で、最初の後の同点ごとに 1 つ)。そのため同じ `setSeed` の後では R と同じクラスになります。"
+    "hash": "617916db9b47",
+    "en": "Predictions of a multinomial logistic regression: probabilities of the levels, or the most probable level. Equivalent\nto `nnet::predict.multinom()` in R.\n\nTies are broken as R's `max.col`: probabilities within 1e-5 (relative) of the row's largest are tied, and the k-th\ntied level replaces the choice when k u < 1, u a uniform of {@link runif} (one per tie after the first), so the\nclasses are R's after the same `setSeed`. A row of `newdata` with a missing value gives NaN probabilities and the\nclass `null` (R's NA).",
+    "ja": "多項ロジスティック回帰の予測です: 水準の確率、または最も確率の高い水準です。R の `nnet::predict.multinom()` と同等です。\n\n同点は R の `max.col` と同じく決めます: 行の最大値から相対 1e-5 以内の確率を同点とし、k 番目の同点の水準は k u < 1 のとき選び直します (u は {@link runif} の一様乱数で、最初の後の同点ごとに 1 つ)。そのため同じ `setSeed` の後では R と同じクラスになります。`newdata` の欠測のある行は、確率が NaN、クラスが `null` (R の NA) です。"
   },
   "multinomSummary#summary": {
     "hash": "37926639bc88",

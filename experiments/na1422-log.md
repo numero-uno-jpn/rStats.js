@@ -281,3 +281,13 @@ glmInfluence pad as R's influence() does.
       (r-bug, suspected: under use "everything" R's cor has 1 on the diagonal of a column with missing values, NA
       under pairwise; checked entry by entry) and D1446 (psych's alpha uses pairwise covariances; rStats.js stops).
     No rStats.js error in this part.
+30. The fixture: the seven experiments copied to oracle/_fuzz1351-na-*.R (identical), `FUZZ1351_ONLY='^fuzz1351-na-'
+    npm run oracle -- fuzz1351` (about 4 minutes) -> test/fixtures/fuzz1351/na.json (6.9 MB, no largeN cases);
+    fuzz-fixture-check: the seven "same" (the other areas' DIFF lines are the earlier ones, unchanged). The seven tests,
+    naaction143 and regression117Edge pass from the fixture. Total: 4660 cases of 273 functions (elem 702, vec 1523,
+    group 741, model 692, newdata 204, ts 490, matrix 308); R's run time about 4.5 minutes in all (the brief's
+    8800 cases were an estimate of a larger catalogue; the catalogue here leaves out the functions without a data
+    input and the post-fit functions, which the fits reach indirectly).
+31. Bookkeeping: CHANGELOG (1.43.0: the formula tests' naAction, the fixes, the experiments), the Japanese API
+    entries (8: the five tests' options, multinomPredict, LdaPrediction.class, GeeResult.model.factorLevels),
+    differences render and check (1446 entries).

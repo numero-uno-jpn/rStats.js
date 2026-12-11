@@ -3764,6 +3764,11 @@
     "en": "`\"y ~ g\"` (one variable on each side).",
     "ja": "`\"y ~ g\"` (左辺と右辺にそれぞれ 1 つの変数)。"
   },
+  "bartlettTest(1)#@param options": {
+    "hash": "b5d0c5694f53",
+    "en": "`naAction`: `\"omit\"` (default) or `\"fail\"` (R's `na.action`).",
+    "ja": "`naAction`: `\"omit\"` (既定) または `\"fail\"` (R の `na.action`)。"
+  },
   "bartlettTest(1)#summary": {
     "hash": "d9f4ece934e6",
     "en": "Bartlett's test from a formula and a data frame. As R's `bartlett.test(formula, data)`: `\"y ~ g\"`, one\ngroup per level of `g`, in the order of the levels. Only the variables of the formula count: the rows where one of\nthem is missing are dropped.",
@@ -4334,6 +4339,11 @@
     "en": "`\"y ~ g\"` (one variable on each side).",
     "ja": "`\"y ~ g\"` (左辺と右辺にそれぞれ 1 つの変数)。"
   },
+  "flignerTest(1)#@param options": {
+    "hash": "b5d0c5694f53",
+    "en": "`naAction`: `\"omit\"` (default) or `\"fail\"` (R's `na.action`).",
+    "ja": "`naAction`: `\"omit\"` (既定) または `\"fail\"` (R の `na.action`)。"
+  },
   "flignerTest(1)#summary": {
     "hash": "5450f86c67d5",
     "en": "Fligner-Killeen test from a formula and a data frame. As R's `fligner.test(formula, data)`: `\"y ~ g\"`,\none group per level of `g`. Only the variables of the formula count: the rows where one of them is missing are\ndropped.",
@@ -4408,6 +4418,11 @@
     "hash": "c78a4fd011bd",
     "en": "`\"y ~ w | b\"` (one variable on each side of `|`).",
     "ja": "`\"y ~ w | b\"` (`|` の両側にそれぞれ 1 つの変数)。"
+  },
+  "friedmanTest(1)#@param options": {
+    "hash": "b5d0c5694f53",
+    "en": "`naAction`: `\"omit\"` (default) or `\"fail\"` (R's `na.action`).",
+    "ja": "`naAction`: `\"omit\"` (既定) または `\"fail\"` (R の `na.action`)。"
   },
   "friedmanTest(1)#summary": {
     "hash": "3c85c5d0f542",
@@ -4538,6 +4553,11 @@
     "hash": "2987624ca2aa",
     "en": "`\"y ~ g\"` (one variable on each side).",
     "ja": "`\"y ~ g\"` (両辺にそれぞれ 1 つの変数)。"
+  },
+  "kruskalTest(1)#@param options": {
+    "hash": "b5d0c5694f53",
+    "en": "`naAction`: `\"omit\"` (default) or `\"fail\"` (R's `na.action`).",
+    "ja": "`naAction`: `\"omit\"` (既定) または `\"fail\"` (R の `na.action`)。"
   },
   "kruskalTest(1)#summary": {
     "hash": "1727473160ff",
@@ -5108,6 +5128,11 @@
     "hash": "c78a4fd011bd",
     "en": "`\"y ~ w | b\"` (one variable on each side of `|`).",
     "ja": "`\"y ~ w | b\"` (`|` の両側にそれぞれ 1 つの変数)。"
+  },
+  "quadeTest(1)#@param options": {
+    "hash": "b5d0c5694f53",
+    "en": "`naAction`: `\"omit\"` (default) or `\"fail\"` (R's `na.action`).",
+    "ja": "`naAction`: `\"omit\"` (既定) または `\"fail\"` (R の `na.action`)。"
   },
   "quadeTest(1)#summary": {
     "hash": "8f3c2b48b491",

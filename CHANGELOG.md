@@ -26,10 +26,27 @@ Missing values: R's `na.action` on the fitting functions, and missing group labe
   `na.action`); `format` and `print` show "(k observations deleted due to missingness)" (in the 8 languages).
 - `naResid(fit, values)`: pads any per-row vector of a fit made with `naAction: "exclude"` (R's `naresid()`).
 - Option `naAction: "omit" | "fail"` on the formula forms of `tTest`, `wilcoxTest`, `varTest`, `ksTest`,
-  `ansariTest`, `moodTest`, `onewayTest` and `corTest`.
+  `ansariTest`, `moodTest`, `onewayTest`, `corTest`, and (a third argument) `kruskalTest`, `friedmanTest`,
+  `quadeTest`, `flignerTest` and `bartlettTest`, whose formula methods in R take `na.action` (`pageTest`'s has none).
+- The comparisons with R on missing values (briefs/na-143.ja.md): 7 experiments fuzz1351-na-* (elementwise functions,
+  vectors, group labels, models with naAction, new data, time series, matrices; 4664 cases of 273 functions), in
+  test/fixtures/fuzz1351/na.json; the differences found are in the database (D1421 to D1446).
 
 ### Fixed
 
+- `lmInfluence` and `glmInfluence` of a fit with `naAction: "exclude"` pad as R's `lm.influence()`: `hat` and
+  `coefficients` with 0, `sigma` with the fit's residual standard error, `wtRes` with NaN (they padded all with NaN).
+- A NaN or `undefined` in a string column of a data frame threw "column 'g' mixes string and number values" in the
+  functions that build a model frame (the formula tests and fits); it is a missing value, as documented (and as
+  `null`). `chisqTest(x, y)` takes a NaN label as missing, `tapply` and `completeCases` an `undefined` one.
+- Predictions on new data with a missing value: `betaregPredict` threw, `multinomPredict` and `geePredict` dropped
+  the row, `ldaPredict` threw; each now returns NaN for that row (the class `null`), as R's NA and as the other
+  predictions. `predict`, `glmPredict`, `rqPredict` and `survregPredict` took an `undefined` label in new data for a
+  new level.
+- `geePredict` coded the factors of new data on the new data's own levels, so that new data with only some of the
+  levels got wrong predictions; it now uses the fit's levels (a level the fit did not see is an error).
+- `findfrequency` of a series with missing values renumbered the times of the values left; it now regresses on the
+  observed times and takes the longest stretch without a missing value, as forecast's.
 - A `null` or `undefined` group label in the x, g forms (`kruskalTest`, `aov`, `pairwiseTTest`,
   `pairwiseWilcoxTest`, `flignerTest`, `onewayTest`, `TukeyHSD`, the PMCMRplus-style tests, `jonckheereTest`,
   `lda`, ...) was a group of its own; it is now a missing value that drops its observation, as NaN already did and
@@ -39,6 +56,7 @@ Missing values: R's `na.action` on the fitting functions, and missing group labe
 
 - Results of the x, g forms with a `null` or `undefined` label (see Fixed).
 - `betareg` with `naAction: "exclude"` pads its residuals and predictions; R's betareg ignores `na.exclude`.
+- The fixes above change the results of those inputs (they threw or returned other values before).
 - `naiveBayes` without `naAction` keeps its behaviour (each variable's missing values skipped on their own, R's
   default `na.pass`); with `"omit"` or `"exclude"` the incomplete rows are left out.
 
