@@ -8,7 +8,11 @@
 // Provenance: written for rStats.js (1.43.0), from R's outputs (experiments/na143-probe1.R, na143-probe2.R) and the
 // help pages' text; no R source read.
 
-/** A missing-value action: R's `na.omit` (the default), `na.exclude` or `na.fail` */
+/**
+ * A missing-value action: R's `na.omit` (the default), `na.exclude` or `na.fail`.
+ *
+ * @category Linear models and ANOVA
+ */
 export type NaAction = "omit" | "exclude" | "fail";
 
 /**

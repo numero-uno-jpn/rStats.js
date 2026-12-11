@@ -1620,9 +1620,9 @@
     "ja": "警告 (なし。DescTools も警告を出しません)。"
   },
   "GroupLabel#summary": {
-    "hash": "c08ecffce933",
-    "en": "Group label: a number or a string.",
-    "ja": "群のラベル: 数値または文字列です。"
+    "hash": "ffedddd794e5",
+    "en": "Group label: a number or a string. A missing label (NaN, or from JavaScript `null` or `undefined`) drops its\nobservation, as R's `NA` in a factor.",
+    "ja": "群のラベル: 数値または文字列です。欠測のラベル (NaN、または JavaScript の `null` や `undefined`) は、R の因子の `NA` と同じく、その観測を除きます。"
   },
   "GrubbsTestOptions#summary": {
     "hash": "c0e1eac8b729",
@@ -3178,6 +3178,16 @@
     "hash": "280735c25b2c",
     "en": "Alias of `stdErr`: the same value.",
     "ja": "`stdErr` の別名です。同じ値です。"
+  },
+  "TestNaActionOptions#summary": {
+    "hash": "5078deaf23ec",
+    "en": "The option of the formula forms of the tests for the rows with a missing value (a test has no per-row output, so\nthere is no `\"exclude\"`).",
+    "ja": "検定の式の形で、欠測値のある行の扱いを決めるオプションです (検定には行ごとの出力がないため `\"exclude\"` はありません)。"
+  },
+  "TestNaActionOptions.naAction#summary": {
+    "hash": "3e06b0a6bd76",
+    "en": "With a formula: the rows with a missing value in a variable of the formula are left out (`\"omit\"`, default) or\nmake the test throw \"missing values in object\" (`\"fail\"`). R's `na.action = na.omit` and `na.fail`. Not used\nwith vectors.",
+    "ja": "式を使うとき: 式の変数に欠測値のある行を除く (`\"omit\"`、既定) か、検定を \"missing values in object\" のエラーにする (`\"fail\"`) かを決めます。R の `na.action = na.omit` と `na.fail` です。ベクトルでは使いません。"
   },
   "TostOptions#summary": {
     "hash": "041fa9c2e144",

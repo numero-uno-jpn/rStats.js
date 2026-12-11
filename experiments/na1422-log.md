@@ -100,3 +100,40 @@ The user's decisions: Choices 1, 2, 3, 5 as recommended (A); Choice 4 changed to
     manova pads residuals and fitted but its summary says nothing; kruskal.test formula with na.fail errs. The
     t.test formula lines are inconclusive (the subset had no NA).
 13. Specification: oracle/naaction-behaviour.md.
+
+## 1.43.0 stage 2 (2026-12-11): implementation
+
+The user confirmed Choices 1 to 6 of oracle/naaction-behaviour.md as recommended (A).
+
+14. Group labels: test/groupLabelsMissing.test.ts (metamorphic: a null, undefined or NaN label at rows 3 and 10 =
+    those rows left out) failed on all 29 functions first. Fix in src/htest/groups.ts (factorLabels maps null and
+    undefined to NaN: 26 pass); jonckheereTest (trendtests.ts' own filter) and lda (its own filter) fixed apart.
+    shirleyWilliamsTest's default two-sided alternative uses the bootstrap (random): the test uses "greater".
+    Not covered: pageTest, the frd* tests, cuminc, crr (blocks or status labels; not x, g forms). Commit bc02c52f.
+15. naAction: src/models/naAction.ts (option check, naFail, recordNaAction/finishNaAction/withNaAction, padOut,
+    padPrediction, naResid, testNaFail). The fitters were wrapped mechanically (a wrapper `NAME` calling `NAMEFit`
+    then withNaAction, which reads the rows used from the result's `rows` or `model.rows`): rlm, nls, rq, betareg,
+    tobit, polr, clm, multinom, lmer, glmer, clmm, geeglm, coxme, manova, and the formula helpers of coxph, survreg
+    and survfit; lm, aov, glm by hand (design's rows), loess, lda, naiveBayes, survfit, manova with their own rows.
+    "fail" is checked after the fit from the rows used (except lm, aov, glm, lda: before).
+    The per-row extractors became wrappers over `NAMERows` (padOut; internal callers switched to the Rows
+    versions so that nothing internal sees padded values); glmPredict and survregPredict by hand.
+    - Dead end: `option-keys.mjs --write` removed the naAction imports that the scripts had put after the last
+      import, inside its generated block; they were put back before the block (from tsc's errors).
+    - Dead end: the inner calls of coxph and coxme check their keys ("unknown option 'naAction'"): the wrappers
+      pass the options without naAction (withoutNaAction), except manova and survfit (which use it inside).
+    - tobit's `rows` were those of its inner survreg fit (0..n-k-1), not input rows: tobit now reports
+      `rows: d.frame.rows`.
+    - R pads hatvalues and dfbeta(s) with 0, not NA (oracle): rStats.js does the same for those extractors.
+    - R's predict() of survreg and tobit is on the response scale by default: the oracle asks for type = "lp".
+    - naiveBayes already skipped each variable's missing values on their own (R's default na.pass, which the
+      1.35.1 fuzz cases matched), so its default stays; naAction "omit"/"exclude" drop the incomplete rows.
+    - The five formula tests without an options argument (kruskalTest, friedmanTest, quadeTest, flignerTest,
+      bartlettTest) and pageTest have no naAction yet (an API decision: a third argument).
+16. oracle/naaction143.R (first run: `v()` on a list failed; glm.nb on near-Poisson counts did not converge, so a
+    count column k2 with overdispersion was added) -> test/fixtures/naaction143.json; test/naaction143.test.ts:
+    31 tests pass. Tolerances: 1e-9 to 1e-6 for most; polr, clm 1e-3; clmm and coxme 1e-2 (their fits differ from
+    R's by up to 0.7% on these 14 x 3 rows with a near-singular random effect, the NA positions agree).
+    The t.test formula with NA in a used row (inconclusive in stage 1): omit as R, fail with R's message.
+17. format: a line "(k observations deleted due to missingness)" from the field naAction in generic.ts, the
+    message in the 8 locale files.

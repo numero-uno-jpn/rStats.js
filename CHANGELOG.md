@@ -7,6 +7,41 @@ While the version is 0.x, a minor release (0.y.0) may contain breaking changes;
 they are listed under **Breaking** for each release. From 1.0.0 the project follows
 [Semantic Versioning](https://semver.org/).
 
+## 1.43.0 - unreleased
+
+Missing values: R's `na.action` on the fitting functions, and missing group labels.
+
+### Added
+
+- Option `naAction: "omit" | "exclude" | "fail"` (R's `na.omit`, the default, `na.exclude` and `na.fail`) on the
+  formula forms of 24 fitting functions: `lm`, `glm`, `aov`, `glmNb`, `rlm`, `nls`, `loess`, `rq`, `betareg`,
+  `tobit`, `survreg`, `coxph`, `polr`, `clm`, `multinom`, `lda`, `naiveBayes`, `lmer`, `glmer`, `clmm`, `geeglm`,
+  `coxme`, `survfit`, `manova`. With `"exclude"` the per-row extractors pad their output with NaN at the rows left
+  out (as R's `naresid`/`napredict`; hat values and dfbeta(s) with 0, as R): the residuals, influence and
+  hat-value functions of lm and glm, `glmResiduals`, `coxphResiduals`, `survregResiduals`, `betaregResiduals`, and
+  the predictions without new data (`glmPredict`, `lmerPredict`, `glmerPredict`, `clmPredict`, `clmmPredict`,
+  `polrPredict`, `multinomPredict`, `survregPredict`, `geePredict`, `betaregPredict`, `coxmePredict`). `"fail"`
+  throws R's "missing values in object". `lmer` and `glmer` accepted no `naAction` before.
+- A fit that left rows out records them in a field `naAction` (`{ type, omitted, nInput }`, R's attribute
+  `na.action`); `format` and `print` show "(k observations deleted due to missingness)" (in the 8 languages).
+- `naResid(fit, values)`: pads any per-row vector of a fit made with `naAction: "exclude"` (R's `naresid()`).
+- Option `naAction: "omit" | "fail"` on the formula forms of `tTest`, `wilcoxTest`, `varTest`, `ksTest`,
+  `ansariTest`, `moodTest`, `onewayTest` and `corTest`.
+
+### Fixed
+
+- A `null` or `undefined` group label in the x, g forms (`kruskalTest`, `aov`, `pairwiseTTest`,
+  `pairwiseWilcoxTest`, `flignerTest`, `onewayTest`, `TukeyHSD`, the PMCMRplus-style tests, `jonckheereTest`,
+  `lda`, ...) was a group of its own; it is now a missing value that drops its observation, as NaN already did and
+  as R's `NA` (found by the 1.42.2 survey, briefs/na-143.ja.md).
+
+### Changed results
+
+- Results of the x, g forms with a `null` or `undefined` label (see Fixed).
+- `betareg` with `naAction: "exclude"` pads its residuals and predictions; R's betareg ignores `na.exclude`.
+- `naiveBayes` without `naAction` keeps its behaviour (each variable's missing values skipped on their own, R's
+  default `na.pass`); with `"omit"` or `"exclude"` the incomplete rows are left out.
+
 ## 1.42.1 - 2026-12-11
 
 A review of glm's iterations (the halving of a step that increases the deviance) and of the negative binomial family

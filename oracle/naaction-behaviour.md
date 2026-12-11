@@ -69,7 +69,14 @@ line) of about 150 lines; about 24 fitters x 10 lines and 35 extractors x 5 line
 about 12 summaries; TSDoc for each; option-keys tables regenerated; tests (R fixtures from one small R script per
 family plus a metamorphic test: exclude = omit padded). About 1,500 lines with the tests; 1.5 to 2 sessions.
 
-## 4. Choices [to confirm]
+## 4. Choices (confirmed)
+
+Decided by the user on 2026-12-11: Choices 1 to 6 as recommended (A). Implemented in stage 2 with these differences
+(experiments/na1422-log.md, "1.43.0 stage 2"): R pads hat values and dfbeta(s) with 0, not NA, under `na.exclude`,
+and rStats.js does the same; naiveBayes already behaved as R's default `na.pass` (each variable's missing values
+skipped on their own), so without `naAction` it keeps that and `"omit"`/`"exclude"` drop the incomplete rows
+(Choice 5 assumed an "omit" default; to confirm); the formula tests without an options argument (kruskalTest,
+friedmanTest, quadeTest, flignerTest, bartlettTest) and pageTest did not get the option (to confirm).
 
 1. Values of the option: **A (recommended) `"omit" | "exclude" | "fail"`**; B also `"pass"`. R's `na.pass` errs in
    every fitter probed but naiveBayes, so "pass" would only reproduce errors.

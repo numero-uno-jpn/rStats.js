@@ -447,6 +447,7 @@
   "merge": "キー列による 2 つのデータフレームの結合",
   "modes": "最も頻度の高い値とその度数",
   "naOmit": "欠測でない値",
+  "naResid": "当てはめが除いた入力の行に欠測値を詰めた行ごとの出力 (naAction が \"exclude\" の当てはめ)",
   "pivotLonger": "データフレームの wide から long への変形: 選んだ列が行になる",
   "pivotWider": "データフレームの long から wide への変形: `namesFrom` の値が列になり、`valuesFrom` の値で埋まる",
   "pretty": "`x` の範囲を覆う、約 n + 1 個の等間隔の「きりのよい」値",

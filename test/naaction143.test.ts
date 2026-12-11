@@ -58,6 +58,9 @@ describe("naAction on the fitting functions (R's na.exclude and na.fail)", () =>
     expect(A.lmHatvalues!(o)).toHaveLength(r.nOmit);
     expect(pad(o, o.residuals)).toHaveLength(r.nOmit);
     expect(A.lm!("y ~ x", { x: [1, 2, 3], y: [2, 3, 5] }).naAction).toBeUndefined();
+    expect(A.format!(f)).toContain("(2 observations deleted due to missingness)");
+    expect(A.format!(A.lm!("y ~ x", data))).toContain("(2 observations deleted due to missingness)");
+    expect(A.format!(A.lm!("y ~ x + g", { ...data, x: data.x!.map((v, i) => (i === 5 ? 1 : v)) }))).toContain("(1 observation deleted due to missingness)");
     fails(() => A.lm!("y ~ x + g", data, { naAction: "fail" }));
     expect(() => A.lm!("y ~ x", data, { naAction: "pass" })).toThrow(/naAction/);
   });
