@@ -213,7 +213,7 @@ const TIES = "Sample data with ties \n p-value based on normal approximation. Sp
 function orderedGroups(x: Sample, g: readonly GroupLabel[], levels: readonly GroupLabel[] | undefined, finiteOnly = false): number[][] {
   const xs = Array.from(x);
   if (xs.length !== g.length) throw new RangeError("'x' and 'g' must have the same length");
-  const bad = (v: unknown): boolean => typeof v === "number" && (finiteOnly ? !Number.isFinite(v) : Number.isNaN(v));
+  const bad = (v: unknown): boolean => v === null || v === undefined || (typeof v === "number" && (finiteOnly ? !Number.isFinite(v) : Number.isNaN(v)));
   const keep = xs.flatMap((v, i) => (bad(v) || bad(g[i]) ? [] : [i]));
   // numeric labels with the same 15-digit text are one level, as in R's factor() (only without given levels, which
   // are matched by their text)

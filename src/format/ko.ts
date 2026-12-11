@@ -392,6 +392,8 @@ const messages: Record<string, string> = {
   coefficients: "계수:",
   fStatistic: "F 통계량: {value}, 자유도 {numdf}, {dendf}, p 값: {p}",
   formula: "식: {formula}",
+  naDeleted: "(결측값으로 인해 관측치 {n}개 제외)",
+  naDeleted1: "(결측값으로 인해 관측치 {n}개 제외)",
   familyLink: "분포족: {family} (연결함수: {link})",
   warnings: "경고:",
   values: "{n}개 값",

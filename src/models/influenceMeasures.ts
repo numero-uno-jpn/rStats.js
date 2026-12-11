@@ -22,16 +22,17 @@ import { ldexp } from "../internal/summary.js";
 import { qrQy, type QR } from "../linalg/qr.js";
 import { pf } from "../distributions/f.js";
 import type { LmResult } from "./lm.js";
-import { lmCooksDistance } from "./lmInfluence.js";
+import { lmCooksDistanceRows } from "./lmInfluence.js";
 import {
   familyOf,
-  glmCooksDistance,
-  glmHatvalues,
+  glmCooksDistanceRows,
+  glmHatvaluesRows,
   glmQrRows,
-  glmResiduals,
+  glmResidualsRows,
   scaledView,
   type GlmResult,
 } from "./glm.js";
+import { padOut } from "./naAction.js";
 
 const EPS = 2 ** -52;
 
@@ -94,9 +95,9 @@ function zeroTiny(r: number[], rank: number): number[] {
 function glmBase(given: GlmResult): InfluenceBase {
   // on the scaled fit (scaledView): every measure but dfbeta has no units; dfbeta is scaled back by 2^k
   const { fit, k } = scaledView(given);
-  const h = glmHatvalues(fit);
+  const h = glmHatvaluesRows(fit);
   const qrRow = glmQrRows(fit);
-  const pearson = glmResiduals(fit, { type: "pearson" });
+  const pearson = glmResidualsRows(fit, { type: "pearson" });
   const r: number[] = [], rs: number[] = [];
   fit.priorWeights.forEach((pw, i) => {
     if (!(pw > 0)) return;
@@ -256,6 +257,11 @@ function influenceOf(b: InfluenceBase): LmInfluence {
  * @category Linear models and ANOVA
  */
 export function lmInfluence(fit: LmResult): LmInfluence {
+  return padOut(fit, lmInfluenceRows(fit));
+}
+
+/** lmInfluence without the padding of naAction "exclude" (one value per row used), for the internal callers */
+export function lmInfluenceRows(fit: LmResult): LmInfluence {
   return influenceOf(lmBase(fit));
 }
 
@@ -271,6 +277,11 @@ export function lmInfluence(fit: LmResult): LmInfluence {
  * @category Linear models and ANOVA
  */
 export function lmDfbeta(fit: LmResult): number[][] {
+  return padOut(fit, lmDfbetaRows(fit), 0);
+}
+
+/** lmDfbeta without the padding of naAction "exclude" (one value per row used), for the internal callers */
+export function lmDfbetaRows(fit: LmResult): number[][] {
   return dfbetaOf(lmBase(fit));
 }
 
@@ -287,6 +298,11 @@ export function lmDfbeta(fit: LmResult): number[][] {
  * @category Linear models and ANOVA
  */
 export function lmDfbetas(fit: LmResult): number[][] {
+  return padOut(fit, lmDfbetasRows(fit), 0);
+}
+
+/** lmDfbetas without the padding of naAction "exclude" (one value per row used), for the internal callers */
+export function lmDfbetasRows(fit: LmResult): number[][] {
   return dfbetasOf(lmBase(fit));
 }
 
@@ -303,6 +319,11 @@ export function lmDfbetas(fit: LmResult): number[][] {
  * @category Linear models and ANOVA
  */
 export function lmDffits(fit: LmResult): number[] {
+  return padOut(fit, lmDffitsRows(fit));
+}
+
+/** lmDffits without the padding of naAction "exclude" (one value per row used), for the internal callers */
+export function lmDffitsRows(fit: LmResult): number[] {
   return dffitsOf(lmBase(fit));
 }
 
@@ -319,6 +340,11 @@ export function lmDffits(fit: LmResult): number[] {
  * @category Linear models and ANOVA
  */
 export function lmCovratio(fit: LmResult): number[] {
+  return padOut(fit, lmCovratioRows(fit));
+}
+
+/** lmCovratio without the padding of naAction "exclude" (one value per row used), for the internal callers */
+export function lmCovratioRows(fit: LmResult): number[] {
   return covratioOf(lmBase(fit));
 }
 
@@ -391,7 +417,12 @@ function measuresOf(b: InfluenceBase, cook: number[]): InfluenceMeasures {
  * @category Linear models and ANOVA
  */
 export function lmInfluenceMeasures(fit: LmResult): InfluenceMeasures {
-  return measuresOf(lmBase(fit), lmCooksDistance(fit));
+  return padOut(fit, lmInfluenceMeasuresRows(fit));
+}
+
+/** lmInfluenceMeasures without the padding of naAction "exclude" (one value per row used), for the internal callers */
+export function lmInfluenceMeasuresRows(fit: LmResult): InfluenceMeasures {
+  return measuresOf(lmBase(fit), lmCooksDistanceRows(fit));
 }
 
 /**
@@ -409,6 +440,11 @@ export function lmInfluenceMeasures(fit: LmResult): InfluenceMeasures {
  * @category Generalized linear models
  */
 export function glmInfluence(fit: GlmResult): LmInfluence {
+  return padOut(fit, glmInfluenceRows(fit));
+}
+
+/** glmInfluence without the padding of naAction "exclude" (one value per row used), for the internal callers */
+export function glmInfluenceRows(fit: GlmResult): LmInfluence {
   return influenceOf(glmBase(fit));
 }
 
@@ -424,6 +460,11 @@ export function glmInfluence(fit: GlmResult): LmInfluence {
  * @category Generalized linear models
  */
 export function glmDfbeta(fit: GlmResult): number[][] {
+  return padOut(fit, glmDfbetaRows(fit), 0);
+}
+
+/** glmDfbeta without the padding of naAction "exclude" (one value per row used), for the internal callers */
+export function glmDfbetaRows(fit: GlmResult): number[][] {
   return dfbetaOf(glmBase(fit));
 }
 
@@ -439,6 +480,11 @@ export function glmDfbeta(fit: GlmResult): number[][] {
  * @category Generalized linear models
  */
 export function glmDfbetas(fit: GlmResult): number[][] {
+  return padOut(fit, glmDfbetasRows(fit), 0);
+}
+
+/** glmDfbetas without the padding of naAction "exclude" (one value per row used), for the internal callers */
+export function glmDfbetasRows(fit: GlmResult): number[][] {
   return dfbetasOf(glmBase(fit));
 }
 
@@ -454,6 +500,11 @@ export function glmDfbetas(fit: GlmResult): number[][] {
  * @category Generalized linear models
  */
 export function glmDffits(fit: GlmResult): number[] {
+  return padOut(fit, glmDffitsRows(fit));
+}
+
+/** glmDffits without the padding of naAction "exclude" (one value per row used), for the internal callers */
+export function glmDffitsRows(fit: GlmResult): number[] {
   return dffitsOf(glmBase(fit));
 }
 
@@ -470,6 +521,11 @@ export function glmDffits(fit: GlmResult): number[] {
  * @category Generalized linear models
  */
 export function glmCovratio(fit: GlmResult): number[] {
+  return padOut(fit, glmCovratioRows(fit));
+}
+
+/** glmCovratio without the padding of naAction "exclude" (one value per row used), for the internal callers */
+export function glmCovratioRows(fit: GlmResult): number[] {
   return covratioOf(glmBase(fit));
 }
 
@@ -486,6 +542,11 @@ export function glmCovratio(fit: GlmResult): number[] {
  * @category Generalized linear models
  */
 export function glmRstudent(fit: GlmResult): number[] {
+  return padOut(fit, glmRstudentRows(fit));
+}
+
+/** glmRstudent without the padding of naAction "exclude" (one value per row used), for the internal callers */
+export function glmRstudentRows(fit: GlmResult): number[] {
   return rstudentOf(glmBase(fit));
 }
 
@@ -502,5 +563,10 @@ export function glmRstudent(fit: GlmResult): number[] {
  * @category Generalized linear models
  */
 export function glmInfluenceMeasures(fit: GlmResult): InfluenceMeasures {
-  return measuresOf(glmBase(fit), glmCooksDistance(fit));
+  return padOut(fit, glmInfluenceMeasuresRows(fit));
+}
+
+/** glmInfluenceMeasures without the padding of naAction "exclude" (one value per row used), for the internal callers */
+export function glmInfluenceMeasuresRows(fit: GlmResult): InfluenceMeasures {
+  return measuresOf(glmBase(fit), glmCooksDistanceRows(fit));
 }

@@ -56,6 +56,14 @@ export function generic(x: Obj, used: ReadonlySet<string>, ctx: Ctx, g: GenericO
       if (items.length > 0) lists.push({ type: "list", title: { label: k }, items });
     } else if (typeof v === "string" && v !== "") lists.push({ type: "list", title: { label: k }, items: [v] });
   }
+  // The rows a fit left out for a missing value (its field naAction, 1.43.0): one line, as R's naprint in summaries
+  let naLine: Block | undefined;
+  if (!done.has("naAction")) {
+    done.add("naAction");
+    const na = x.naAction as { omitted?: unknown } | undefined;
+    const k = Array.isArray(na?.omitted) ? na.omitted.length : 0;
+    if (k > 0) naLine = { type: "line", text: { msg: k === 1 ? "naDeleted1" : "naDeleted", params: { n: String(k) } } };
+  }
   // (the fields of state that later functions use, src/internal/fitState.ts, are not shown)
   const skip = (k: string, v: unknown): boolean => done.has(k) || v === undefined || v === null || typeof v === "function" || LABEL_KEYS.has(k) && isStrArray(v) || STATE_FIELDS.has(k);
   const restricted = (k: string): boolean => g.only !== undefined && !showAll && !g.only.has(k);
@@ -179,6 +187,7 @@ export function generic(x: Obj, used: ReadonlySet<string>, ctx: Ctx, g: GenericO
   const blocks: Block[] = [];
   const rest = suffixTables(fields, x, ctx, blocks);
   if (rest.length > 0) blocks.unshift({ type: "fields", rows: rest });
+  if (naLine !== undefined) blocks.push(naLine);
   blocks.push(...tables, ...lists);
   // (a hint for the programmer, in English: not translated, left out of format's text; print writes it after)
   if (hidden.length > 0 && g.depth === 0) blocks.push({ type: "note", developer: true, text: `Not shown: ${hidden.join(", ")} (format(x, { full: true }) shows them)` });

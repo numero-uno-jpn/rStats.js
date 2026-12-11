@@ -1,0 +1,233 @@
+// The missing-value action of the fitting functions (1.43.0; oracle/naaction-behaviour.md): R's na.omit, na.exclude
+// and na.fail. The fit is the same under "omit" and "exclude" (the rows with a missing value in a variable of the model
+// are dropped); "exclude" pads the per-row outputs of the extractors (residuals, fitted values, influence measures,
+// predict without new data) with NaN at the dropped rows, so that they line up with the input rows (R's naresid and
+// napredict); "fail" stops with R's message when a row has a missing value. The result records the dropped rows in
+// its field `naAction` (R's attribute na.action).
+//
+// Provenance: written for rStats.js (1.43.0), from R's outputs (experiments/na143-probe1.R, na143-probe2.R) and the
+// help pages' text; no R source read.
+
+/** A missing-value action: R's `na.omit` (the default), `na.exclude` or `na.fail` */
+export type NaAction = "omit" | "exclude" | "fail";
+
+/**
+ * The rows of the input left out of a fit for a missing value (R's attribute `na.action`), absent from a result when
+ * no row was left out.
+ *
+ * @category Linear models and ANOVA
+ */
+export interface NaActionInfo {
+  /** `"omit"` (the per-row outputs have one value per row used) or `"exclude"` (padded with NaN to the input rows) */
+  type: "omit" | "exclude";
+  /** The 0-based indices of the input rows left out */
+  omitted: number[];
+  /** The number of input rows */
+  nInput: number;
+}
+
+/**
+ * The option of the fitting functions for the rows with a missing value.
+ *
+ * @category Linear models and ANOVA
+ */
+export interface NaActionOptions {
+  /**
+   * The rows with a missing value (NaN, or null in a data frame) in a variable of the model: `"omit"` (default)
+   * leaves them out, `"exclude"` leaves them out and pads the per-row outputs of the extractors (residuals, fitted
+   * values, influence measures, predictions without new data) with NaN at those rows, `"fail"` throws "missing
+   * values in object". R's `na.action = na.omit`, `na.exclude`, `na.fail`.
+   */
+  naAction?: NaAction;
+}
+
+/**
+ * The option of the formula forms of the tests for the rows with a missing value (a test has no per-row output, so
+ * there is no `"exclude"`).
+ *
+ * @category Hypothesis tests
+ */
+export interface TestNaActionOptions {
+  /**
+   * With a formula: the rows with a missing value in a variable of the formula are left out (`"omit"`, default) or
+   * make the test throw "missing values in object" (`"fail"`). R's `na.action = na.omit` and `na.fail`. Not used
+   * with vectors.
+   */
+  naAction?: "omit" | "fail";
+}
+
+/**
+ * The field of a fit that records the rows left out for a missing value.
+ *
+ * @category Linear models and ANOVA
+ */
+export interface NaActionResult {
+  /** The input rows left out for a missing value and the action (absent when none was left out). R's `na.action`. */
+  naAction?: NaActionInfo;
+}
+
+const ACTIONS = ["omit", "exclude", "fail"] as const;
+
+/** The option `naAction` checked (default "omit"); the tests take only "omit" and "fail" (no per-row output) */
+export function naActionOption(value: unknown, fn: string, withExclude = true): NaAction {
+  if (value === undefined) return "omit";
+  const allowed: readonly string[] = withExclude ? ACTIONS : ["omit", "fail"];
+  if (typeof value !== "string" || !allowed.includes(value)) {
+    throw new RangeError(`${fn}: 'naAction' must be ${allowed.map((v) => `"${v}"`).join(", ").replace(/, ([^,]*)$/, " or $1")}`);
+  }
+  return value as NaAction;
+}
+
+/**
+ * The option naAction of a test's formula form: checked, and with "fail" an error when a column of the data named in
+ * the formula has a missing value (NaN, null or undefined) in a row
+ */
+export function testNaFail(formula: string, data: object, value: unknown, fn: string): void {
+  if (naActionOption(value, fn, false) !== "fail") return;
+  const named = Object.keys(data).filter((k) => {
+    const esc = k.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    return new RegExp(`(^|[^\\w.])${esc}($|[^\\w.])`).test(formula);
+  });
+  const miss = (v: unknown): boolean => v === null || v === undefined || (typeof v === "number" && Number.isNaN(v));
+  for (const k of named) {
+    const col = (data as Record<string, ArrayLike<unknown>>)[k]!;
+    for (let i = 0; i < col.length; i++) if (miss(col[i])) throw new RangeError("missing values in object");
+  }
+}
+
+/** R's na.fail: an error when rows were dropped for a missing value (`kept` rows of `nInput`) */
+export function naFail(action: NaAction, kept: number, nInput: number | undefined): void {
+  if (action === "fail" && nInput !== undefined && kept < nInput) throw new RangeError("missing values in object");
+}
+
+/** Records the rows dropped (those of `0..nInput-1` not in `rows`) in the field `naAction` of a fit and returns it */
+export function recordNaAction<T extends object>(fit: T, action: NaAction, rows: readonly number[], nInput: number | undefined): T {
+  if (nInput === undefined || rows.length >= nInput) return fit;
+  const used = new Set(rows);
+  const omitted: number[] = [];
+  for (let i = 0; i < nInput; i++) if (!used.has(i)) omitted.push(i);
+  (fit as { naAction?: NaActionInfo }).naAction = { type: action === "exclude" ? "exclude" : "omit", omitted, nInput };
+  return fit;
+}
+
+/** The 0-based input rows a fit used, from its field `rows` or `model.rows` (undefined when it has neither) */
+export function rowsUsed(fit: object): readonly number[] | undefined {
+  const isRows = (v: unknown): v is number[] => Array.isArray(v) && (v.length === 0 || typeof v[0] === "number");
+  const f = fit as { rows?: unknown; model?: { rows?: unknown } };
+  if (isRows(f.rows)) return f.rows;
+  if (typeof f.model === "object" && f.model !== null && isRows(f.model.rows)) return f.model.rows;
+  return undefined;
+}
+
+/** The number of rows of a data frame (its first column), or undefined */
+export function frameRows(data: object): number | undefined {
+  for (const col of Object.values(data)) if (col !== null && typeof col === "object" && "length" in col) return (col as ArrayLike<unknown>).length;
+  return undefined;
+}
+
+/**
+ * The action applied after a fit whose rows used are known (`rows`, or found by rowsUsed): "fail" throws when a row
+ * was left out, otherwise the rows left out are recorded. The fit is returned.
+ */
+export function finishNaAction<T extends object>(fit: T, action: NaAction, nInput: number | undefined, rows: readonly number[] | undefined = rowsUsed(fit)): T {
+  if (rows === undefined) return fit;
+  naFail(action, rows.length, nInput);
+  return recordNaAction(fit, action, rows, nInput);
+}
+
+/** finishNaAction with the option read from the options and the number of input rows from the data frame */
+export function withNaAction<T extends object>(fit: T, options: { naAction?: unknown } | undefined, data: object, fn: string, rows?: readonly number[]): T {
+  return finishNaAction(fit, naActionOption(options?.naAction, fn), frameRows(data), rows ?? rowsUsed(fit));
+}
+
+/** The options without naAction, for a fitting function's inner calls (which check their keys) */
+export function withoutNaAction<T extends object | undefined>(options: T): T {
+  if (options === undefined || !Object.hasOwn(options, "naAction")) return options;
+  const { naAction: _, ...rest } = options as { naAction?: unknown };
+  return rest as T;
+}
+
+/** The same for a fit that records the rows used as booleans per input row (glm's usedRows) */
+export function recordNaActionMask<T extends object>(fit: T, action: NaAction, used: readonly boolean[] | undefined): T {
+  if (used === undefined) return fit;
+  return recordNaAction(fit, action, used.flatMap((u, i) => (u ? [i] : [])), used.length);
+}
+
+/**
+ * Pads a per-row output of a fit with missing values at the input rows that the fit left out, when the fit was made
+ * with `naAction: "exclude"`; otherwise returns the values as they are (a copy). A vector gets NaN, an array of rows
+ * a row of NaN (of the width of the first row), an array of strings or labels `null`. Values whose length is not the
+ * number of rows used are returned unchanged. Equivalent to R's `naresid()`.
+ *
+ * @param fit A fitted model (its field `naAction`).
+ * @param values One value (or one row) per row used in the fit.
+ * @returns One value per input row.
+ *
+ * @example
+ * const fit = lm("y ~ x", { x: [1, 2, 3, 4], y: [2, NaN, 5, 8] }, { naAction: "exclude" });
+ * naResid(fit, [0.1, -0.2, 0.1]); // [0.1, NaN, -0.2, 0.1]
+ *
+ * @category Linear models and ANOVA
+ */
+export function naResid<T>(fit: object, values: ArrayLike<T>): (T | number | null)[] {
+  return padWith(fit, values, undefined);
+}
+
+/** naResid with the value of the rows left out given (R pads hat values and dfbeta with 0), or chosen by the type */
+function padWith<T>(fit: object, values: ArrayLike<T>, given: number | undefined): (T | number | null)[] {
+  const info = (fit as { naAction?: NaActionInfo }).naAction;
+  const v = Array.from(values);
+  if (info?.type !== "exclude" || v.length !== info.nInput - info.omitted.length) return v;
+  const first = v[0];
+  const base = given ?? NaN;
+  const fill: T | number | null = Array.isArray(first) ? (first.map(() => base) as T) : typeof first === "number" || first === undefined ? base : null;
+  const out: (T | number | null)[] = [];
+  const omitted = new Set(info.omitted);
+  let k = 0;
+  for (let i = 0; i < info.nInput; i++) out.push(omitted.has(i) ? (Array.isArray(fill) ? ([...fill] as T) : fill) : v[k++]!);
+  return out;
+}
+
+/**
+ * The output of a per-row extractor padded for a fit made with "exclude": an array of one value (or row) per row used,
+ * or an object whose top-level arrays of that length are padded. Anything else is returned as it is. `fill` is the
+ * value of the rows left out (default NaN; R's hat values and dfbeta(s) have 0).
+ */
+export function padOut<T>(fit: object, value: T, fill?: number): T {
+  const info = (fit as { naAction?: NaActionInfo }).naAction;
+  if (info?.type !== "exclude") return value;
+  const k = info.nInput - info.omitted.length;
+  if (Array.isArray(value) || ArrayBuffer.isView(value)) return ((value as ArrayLike<unknown>).length === k ? padWith(fit, value as ArrayLike<unknown>, fill) : value) as T;
+  if (value === null || typeof value !== "object") return value;
+  const out: Record<string, unknown> = { ...(value as Record<string, unknown>) };
+  for (const [key, v] of Object.entries(out)) if ((Array.isArray(v) || ArrayBuffer.isView(v)) && (v as ArrayLike<unknown>).length === k) out[key] = padWith(fit, v as ArrayLike<unknown>, fill);
+  return out as T;
+}
+
+/** padOut for a prediction: padded only without new data (R's napredict) */
+export function padPrediction<T>(fit: object, newdata: unknown, value: T): T {
+  return newdata === undefined ? padOut(fit, value) : value;
+}
+
+/** naResid for a numeric vector, typed */
+export const padRows = (fit: object, values: ArrayLike<number>): number[] => naResid(fit, values) as number[];
+
+/** naResid for an array of rows, typed */
+export const padRowArrays = (fit: object, values: readonly (readonly number[])[]): number[][] => naResid(fit, values) as number[][];
+
+/** Pads the named per-row fields of an object (a copy; fields absent or of another length are left as they are) */
+export function padFields<T extends object>(fit: object, obj: T, fields: readonly (keyof T)[]): T {
+  if ((fit as { naAction?: NaActionInfo }).naAction?.type !== "exclude") return obj;
+  const out = { ...obj };
+  for (const f of fields) {
+    const v = out[f];
+    if (Array.isArray(v) || ArrayBuffer.isView(v)) out[f] = naResid(fit, v as ArrayLike<unknown>) as T[keyof T];
+  }
+  return out;
+}
+
+/** The line of a summary about the rows left out (R's naprint), or undefined when none were */
+export function naPrintCount(fit: object): number | undefined {
+  const info = (fit as { naAction?: NaActionInfo }).naAction;
+  return info === undefined || info.omitted.length === 0 ? undefined : info.omitted.length;
+}
