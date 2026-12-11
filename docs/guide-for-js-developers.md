@@ -47,6 +47,19 @@ toRows(d)[0];     // { id: 1, arm: "drug", sex: "F", age: 34, score: 7.1, improv
 A key missing from a row becomes `null`. A CSV parser that returns row objects gives you `rows`; make sure that
 numbers arrive as numbers (not strings) and empty cells as `null` or as a missing key.
 
+Data files give a data frame directly. The readers are in the subpath `/io`, take the file's text or its bytes
+(a `Uint8Array`, from `fs.readFileSync` or a file input in the browser) and work synchronously:
+
+```js
+import { readCsv } from "@numero-uno-jpn/rstats/io";
+
+const { data } = readCsv("id,arm,score\n1,drug,7.1\n2,placebo,NA\n3,placebo,5.2\n");
+data;   // { id: [1, 2, 3], arm: ["drug", "placebo", "placebo"], score: [7.1, null, 5.2] }
+```
+
+The same subpath reads Excel (`readXlsx`), SPSS (`readSav`, `readPor`), SAS (`readSas`, `readXpt`) and Stata
+(`readDta`) files, with Japanese text in UTF-8, Shift_JIS or EUC-JP found automatically.
+
 ## 2. Missing values: `null` (or `NaN`)
 
 R marks a missing value with `NA`. Here a missing value is `null`, or `NaN` in a numeric column. Functions treat it
@@ -58,6 +71,21 @@ import { completeCases, naOmit } from "@numero-uno-jpn/rstats";
 completeCases(d);   // [true, true, true, false, true, ...]: row 4 has no score
 naOmit(d);          // the data frame without row 4
 ```
+
+Models and the formula forms of tests leave out the incomplete rows themselves (R's `na.omit`) and record which:
+the option `naAction` chooses, as R's `na.action`. `"exclude"` keeps the per-row outputs in line with the input
+(`naResid` pads them with `NaN` where a row was left out), `"fail"` throws:
+
+```js
+import { lm, naResid } from "@numero-uno-jpn/rstats";
+
+lm("score ~ arm", d).naAction;          // { type: "omit", omitted: [3], nInput: 12 }   (0-based: row 4)
+const fit = lm("score ~ arm", d, { naAction: "exclude" });
+naResid(fit, fit.residuals);            // 12 values, NaN at index 3: one per row of d
+lm("score ~ arm", d, { naAction: "fail" });   // Error: missing values in object
+```
+
+More in the analysis guide's [chapter 14](guide/14-missing-values.md).
 
 ## 3. Groups: string columns are factors
 
@@ -159,6 +187,36 @@ Every test returns a plain object with R's fields in camelCase:
 Options are one object with R's argument names in camelCase: `t.test(..., var.equal = TRUE, conf.level = 0.99)`
 is `tTest(..., { varEqual: true, confLevel: 0.99 })`.
 
+To see a result as R prints it, `format` gives the text and `print` writes it to the console (subpath `/format`;
+`/locales` has the words in seven more languages, among them `localeJa()`):
+
+```js
+import { print } from "@numero-uno-jpn/rstats/format";
+
+print(t);
+//         Welch Two Sample t-test
+//
+// t = 4.182, df = 6.305, p-value = 0.005202
+// alternative hypothesis: true difference in means between group drug and group placebo is not equal to 0
+// 95 percent confidence interval:
+//  0.6465  2.42
+// ...
+```
+
+R's warnings are not printed but returned with the result, in `warnings` (`[]` when there are none):
+
+```js
+chisqTest(all.arm, all.improved).warnings;   // ["Chi-squared approximation may be incorrect"]
+```
+
+`setWarningHandler((message, source) => console.warn(source + ": " + message))` prints them as they occur, as R does.
+More on printing in the analysis guide's [chapter 12](guide/12-printing-results.md).
+
+A fitted model is plain data as well: the fields that `predict` and the other functions need are ordinary
+properties, so a copy (`structuredClone(fit)`, or `JSON.parse(JSON.stringify(fit))` after storing it) works as the
+original. The exceptions are the fits of `lmer`, `glmer` and `mle`, whose internals hold functions: use the
+original object.
+
 ## 8. Which function for which question
 
 | I want to ... | Function |
@@ -173,7 +231,16 @@ is `tTest(..., { varEqual: true, confLevel: 0.99 })`.
 | fit a regression | `lm("y ~ x + g", d)`, `glm(x, y, { family: "binomial" })` |
 | analyse survival times | `survfit`, `survdiff` (log-rank), `coxph` |
 | measure agreement or reliability | `kappa2`, `kappamFleiss`, `icc`, `cronbachAlpha`, `omega` |
+| model counts | `glm(..., { family: "poisson" })`, `glmNb` (`/regression`, negative binomial) |
+| model repeated or clustered data | `lmer`, `glmer` (`/mixed`), `geeglm` (`/regression`) |
+| compare adjusted means | `emmeans`, `pairs`, `contrast` (`/emmeans`) |
+| combine studies (meta-analysis) | `escalc`, `rma`, `metagen`, `metabin` |
 | plan a sample size | `powerTTest({ delta: 0.5, power: 0.8 })`, `pwrTTest`, ... |
+| find clusters or classify | `kmeans`, `hclust`, `silhouette`, `naiveBayes` (`/multivariate`) |
+| model a time series | `arima`, `ets`, `forecastArima` (`/timeseries`) |
+| read a data file | `readCsv`, `readXlsx`, `readSav`, `readDta`, `readSas` (`/io`) |
+| show a result as text | `format`, `print` (`/format`) |
+| draw a plot | the data of a plot to draw with any library (`/plot`; see [plotting](plotting.md)) |
 | summarise by group | `aggregate`, `tapply`, `split` |
 | combine tables | `merge(a, b, { by: "id" })`, `rbind`, `cbind` |
 | change between wide and long | `pivotLonger`, `pivotWider` |
@@ -193,6 +260,10 @@ corTest("~ age + score", all, { method: "spearman" }).estimate;      // -0.3636 
 
 - **Indices are 0-based** where a function returns positions (as everywhere in JavaScript); R's are 1-based.
 - **Random numbers** follow R's: after `setSeed(42)`, `rnorm(5)` gives what R gives after `set.seed(42)`.
+- **Subpaths:** the main entry point (`@numero-uno-jpn/rstats`) has distributions, tests, linear algebra,
+  descriptive statistics, numerical methods and special functions; the other areas are imported from their own
+  subpath (`@numero-uno-jpn/rstats/regression`, `/mixed`, `/emmeans`, `/io`, `/format`, ...), listed in the
+  [README](../README.md#what-is-included).
 - **Groups as a `Map`:** `split(d.score, d.arm)` returns a `Map` (`groups.get("drug")`), in R's order of the
   levels.
 - The [README](../README.md#what-is-included) lists every function, and [differences-from-r.md](differences-from-r.md)
