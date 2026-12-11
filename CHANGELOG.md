@@ -56,6 +56,8 @@ Missing values: R's `na.action` on the fitting functions, and missing group labe
 - `rq`, `nls` and `geeglm` recorded the rows of weight 0 as rows left out for a missing value (in `naAction`, with
   no missing value at all), and `naAction: "fail"` threw for them; only the rows with a missing value are recorded
   now, as `lm` and `glm` (found by an independent review of 1.43.0).
+- `geePredict` with new data that have the response's column used that column: a missing response made the row's
+  prediction NaN. The response of new data is ignored now, as in `glmPredict` and `predict`.
 
 ### Changed results
 

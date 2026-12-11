@@ -3,7 +3,8 @@
 import { describe, expect, it } from "vitest";
 import { rq } from "../src/models/rq.js";
 import { nls } from "../src/models/nls.js";
-import { geeglm } from "../src/models/gee.js";
+import { geeglm, geePredict } from "../src/models/gee.js";
+import { glm, glmPredict } from "../src/models/glm.js";
 import { naResid } from "../src/models/naAction.js";
 
 const x = [1.2, 2.3, 3.1, 4.1, 5.0, 6.2, 7.1, 8.3, 9.0, 10.4];
@@ -39,5 +40,17 @@ describe("rows of weight 0 are not rows left out for a missing value (rq, nls, g
     expect(geeglm("y ~ x", { x: xn, y, id }, { id: "id", weights: w, naAction: "exclude" }).naAction).toEqual({ type: "exclude", omitted: [2], nInput: 10 });
     expect(geeglm("y ~ x", { x, y, id }, { id: "id", weights: w }).naAction).toBeUndefined();
     expect(() => geeglm("y ~ x", { x, y, id }, { id: "id", weights: w, naAction: "fail" })).not.toThrow();
+  });
+});
+
+describe("geePredict ignores the response column of new data (as glm's and lm's predictions)", () => {
+  it("a missing response in new data does not make the prediction NaN", () => {
+    const yc = [2, 3, 4, 5, 6, 7, 8, 9, 10, 12];
+    const g = geeglm("y ~ x", { x, y: yc, id }, { id: "id", family: "poisson" });
+    const f = glm("y ~ x", { x, y: yc }, { family: "poisson" });
+    const nd = { x: [1, 2], y: [NaN, 1] };
+    const expected = glmPredict(f, { newdata: nd }).fit;
+    close(geePredict(g, { newdata: nd }), expected, 1e-9);
+    close(geePredict(g, { newdata: { x: [1, NaN] } }), [expected[0]!, NaN], 1e-9);
   });
 });

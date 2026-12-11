@@ -924,7 +924,6 @@ export function geePredictRows(fit: GeeResult, options: GeePredictOptions = {}):
   const newdata = options.newdata ?? fit.model.data;
   const predictionData = { ...newdata } as unknown as Record<string, unknown>;
   const predictionLength = Object.values(newdata)[0]?.length ?? 0;
-  if (!(fit.model.responseVariable in predictionData)) predictionData[fit.model.responseVariable] = new Array<number>(predictionLength).fill(0);
   const levels = fit.model.factorLevels ?? {};
   for (const [name, lv] of Object.entries(levels)) {
     for (const v of Array.from((predictionData[name] ?? []) as ArrayLike<unknown>)) {
@@ -933,7 +932,10 @@ export function geePredictRows(fit: GeeResult, options: GeePredictOptions = {}):
       if (!lv.includes(label)) throw new RangeError(`factor ${name} has new level ${label}`);
     }
   }
-  const d = design(parseFormula(fit.model.meanFormula), predictionData as DataFrame, {
+  // the right-hand side only: the response of new data is not used (a missing value there gave NaN, 1.43.0 review),
+  // as glm's and lm's predictions
+  const { response: _r, responseColumns: _rc, responseExpr: _re, ...rhsOnly } = parseFormula(fit.model.meanFormula);
+  const d = design({ ...rhsOnly, response: undefined }, predictionData as DataFrame, {
     levels: levels as Record<string, string[]>,
     ...predictionState(fit),
     extraVariables: [...fit.model.offsetTerms.map((t) => t.variable), ...(fit.model.offsetOptionColumn === undefined ? [] : [fit.model.offsetOptionColumn])],

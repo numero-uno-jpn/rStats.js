@@ -314,3 +314,6 @@ na.exclude; glm(y ~ X) with a matrix X and na.action). Tests: test/naaction143re
    rStats.js's nls leaves them out of its fields (an older difference, not from 1.43.0; naResid does not pad nls's
    residuals then): left for the user. geepack's geeglm gives the fitted value at a row of weight 0 (residual 0),
    rStats.js's fittedValues NaN there (also older): left for the user.
+2. geePredict built the design of new data from the whole formula, so a missing response in new data dropped the
+   row (NaN). Fixed: the design of the right-hand side only (as formulaPredict); {x: [1, 2], y: [NaN, 1]} now gives
+   glm's values.
