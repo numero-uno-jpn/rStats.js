@@ -919,7 +919,7 @@ const LARGE_A: Entry[] = [
     ],
   },
   {
-    where: "special/incbetLargeA.ts:226",
+    where: "special/incbetLargeA.ts:242",
     anchors: ["small >= 1e-290"],
     fns: "pbeta",
     skip:
@@ -3987,7 +3987,7 @@ const EXTREME: Entry[] = [
       pPairs("pnbinom(1e16, 5, prob)", (p, t) => pnbinom(1e16, 5, { prob: p, ...t }), flipPoint((p) => p < 1e-15, 5e-16, 2e-15)),
   },
   {
-    where: "special/incbet.ts:961, special/incbetLargeA.ts:130, :226",
+    where: "special/incbet.ts:961, special/incbetLargeA.ts:130, :242",
     anchors: ["Math.min(a, b) < 1e-8 * Math.max(a, b)", "u0 > U_MAX", "small >= 1e-290"],
     fns: "pbeta, pf, pnbinom",
     condition: "x rounds to 1 in the frame of the large parameter (b up to 1e4, b < 1e-8 a): the expansion also for b > 40, u > 500, and on the log scale below 1e-290",
