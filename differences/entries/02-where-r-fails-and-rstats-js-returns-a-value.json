@@ -588,15 +588,30 @@
       },
       "version": null,
       "text": {
-        "en": "| The same for the intervals of `var.test`, `prop.test`, `mantelhaen.test`, `t.test`, the ICC, `cor.test`, the one-way contrasts, `confint` and `predict` of lm, glm's profile intervals, `coxph`, `survfit` and equivalence's `tost` (alpha below 1e-8) | 1 - alpha or (1 + level) / 2 rounds to 1: limits 0, NaN or Inf | the upper probability alpha passed to the quantile function |",
-        "ja": "| `var.test`、`prop.test`、`mantelhaen.test`、`t.test`、ICC、`cor.test`、一元配置の対比、lm の `confint`・`predict`、glm のプロファイル区間、`coxph`、`survfit`、equivalence の `tost` の区間も同じ (alpha が 1e-8 未満) | 1 - alpha や (1 + level) / 2 が 1 に丸まり、限界が 0・NaN・Inf | 上側確率 alpha を分位点関数に渡す |"
+        "en": "| The same for the intervals of `var.test`, `prop.test`, `mantelhaen.test`, `t.test`, the ICC, `cor.test`, the one-way contrasts, `confint` and `predict` of lm, glm's profile intervals, `coxph`, `survfit`, equivalence's `tost`, TrialSize's sample sizes and WebPower's powers (1.44.0; WebPower's root search stops there) (alpha, or beta for the sample sizes, below 1e-8) | 1 - alpha or (1 + level) / 2 rounds to 1: limits 0, NaN or Inf | the upper probability alpha passed to the quantile function |",
+        "ja": "| `var.test`、`prop.test`、`mantelhaen.test`、`t.test`、ICC、`cor.test`、一元配置の対比、lm の `confint`・`predict`、glm のプロファイル区間、`coxph`、`survfit`、equivalence の `tost` の区間、TrialSize の標本サイズと WebPower の検出力 (1.44.0。WebPower の根の探索はそこで止まる) も同じ (alpha、標本サイズでは beta も、が 1e-8 未満) | 1 - alpha や (1 + level) / 2 が 1 に丸まり、限界が 0・NaN・Inf | 上側確率 alpha を分位点関数に渡す |"
       },
       "functions": [
         "confint",
+        "coxEquality",
+        "coxEquivalence",
+        "coxNis",
         "coxph",
+        "mcnemarSampleSize",
         "predict",
         "survfit",
-        "tost"
+        "tost",
+        "twoSampleMeanEquality",
+        "twoSampleMeanEquivalence",
+        "twoSampleMeanNis",
+        "twoSampleProportionEquality",
+        "twoSampleProportionEquivalence",
+        "twoSampleProportionNis",
+        "twoSampleSurvivalEquality",
+        "twoSampleSurvivalEquivalence",
+        "twoSampleSurvivalNis",
+        "wpCorrelation",
+        "wpRmanova"
       ],
       "rFunctions": [],
       "links": {
@@ -620,9 +635,12 @@
       },
       "notes": "",
       "tags": [
+        "area:effect-sizes-and-power",
         "area:hypothesis-tests",
         "area:linear-models-and-anova",
         "area:survival-analysis",
+        "pkg:TrialSize",
+        "pkg:WebPower",
         "pkg:equivalence",
         "topic:intervals"
       ]

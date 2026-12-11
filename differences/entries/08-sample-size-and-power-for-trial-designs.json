@@ -956,8 +956,8 @@
       },
       "version": "1.44.0",
       "text": {
-        "en": "- **TrialSize's survival sample sizes at gamma = 0 and at gamma equal to a hazard** (`twoSampleSurvivalEquality`, `twoSampleSurvivalEquivalence`, `twoSampleSurvivalNis`, 1.44.0): R's `TwoSampleSurvival.Equality`, `.Equivalence` and `.NIS` return NaN at `gamma = 0`, which their help calls uniform entry (its examples pass 0.00001), and at `gamma` equal to `lam1` or `lam2` (0/0 in the variance), and lose digits near both (6e-7 relative at gamma = 1e-12, up to 2.4e-3 at gamma = λ(1 − 1e-12)). rStats.js computes the limits of the variance (uniform entry; λ² / [1 − λ T0 e^(−λT) / (1 − e^(−λT0))] at gamma = λ) and keeps the digits near them; elsewhere R's values. R also prints the two variances, which rStats.js does not. experiments/ssize144-probe1.R, ssize144-log.md (stage 2).",
-        "ja": "- **gamma = 0 とハザードに等しい gamma での TrialSize の生存の標本サイズ** (`twoSampleSurvivalEquality`、`twoSampleSurvivalEquivalence`、`twoSampleSurvivalNis`、1.44.0): R の `TwoSampleSurvival.Equality`・`.Equivalence`・`.NIS` は、ヘルプが一様な登録と呼ぶ `gamma = 0` (ヘルプの例は 0.00001 を渡す) と、`gamma` が `lam1` か `lam2` に等しいとき (分散が 0/0) に NaN を返し、その近くで桁を失います (gamma = 1e-12 で相対 6e-7、gamma = λ(1 − 1e-12) で最大 2.4e-3)。rStats.js は分散の極限 (一様な登録。gamma = λ では λ² / [1 − λ T0 e^(−λT) / (1 − e^(−λT0))]) を計算し、その近くでも桁を保ちます。それ以外は R と同じ値です。R は 2 つの分散も表示しますが、rStats.js は表示しません。experiments/ssize144-probe1.R、ssize144-log.md (段階 2)。"
+        "en": "- **TrialSize's survival sample sizes at gamma = 0 and at gamma equal to a hazard** (`twoSampleSurvivalEquality`, `twoSampleSurvivalEquivalence`, `twoSampleSurvivalNis`, 1.44.0): R's `TwoSampleSurvival.Equality`, `.Equivalence` and `.NIS` return NaN at `gamma = 0`, which their help calls uniform entry (its examples pass 0.00001), and at `gamma` equal to `lam1` or `lam2` (0/0 in the variance), and lose digits near both (6e-7 relative at gamma = 1e-12, up to 2.4e-3 at gamma = λ(1 − 1e-12)). rStats.js computes the limits of the variance (uniform entry; λ² / [1 − λ T0 e^(−λT) / (1 − e^(−λT0))] at gamma = λ) and keeps the digits near them; elsewhere R's values. R also prints the two variances, which rStats.js does not. experiments/ssize144-probe1.R, ssize144-log.md (stage 2). Also gamma × taccrual below −700 (entries crowded at the end of the accrual): R's e^(−γT0) overflows and the value is NaN; rStats.js gives the value (stage 3 of 1.44.0, experiments/fuzz1351-ssize-trial.R).",
+        "ja": "- **gamma = 0 とハザードに等しい gamma での TrialSize の生存の標本サイズ** (`twoSampleSurvivalEquality`、`twoSampleSurvivalEquivalence`、`twoSampleSurvivalNis`、1.44.0): R の `TwoSampleSurvival.Equality`・`.Equivalence`・`.NIS` は、ヘルプが一様な登録と呼ぶ `gamma = 0` (ヘルプの例は 0.00001 を渡す) と、`gamma` が `lam1` か `lam2` に等しいとき (分散が 0/0) に NaN を返し、その近くで桁を失います (gamma = 1e-12 で相対 6e-7、gamma = λ(1 − 1e-12) で最大 2.4e-3)。rStats.js は分散の極限 (一様な登録。gamma = λ では λ² / [1 − λ T0 e^(−λT) / (1 − e^(−λT0))]) を計算し、その近くでも桁を保ちます。それ以外は R と同じ値です。R は 2 つの分散も表示しますが、rStats.js は表示しません。experiments/ssize144-probe1.R、ssize144-log.md (段階 2)。 gamma × taccrual が −700 未満 (登録期間の終わりに登録が集中) でも、R は e^(−γT0) が溢れて NaN を返し、rStats.js は値を返します (1.44.0 の段階 3、experiments/fuzz1351-ssize-trial.R)。"
       },
       "functions": [
         "twoSampleSurvivalEquality",
@@ -991,7 +991,8 @@
       "tags": [
         "area:effect-sizes-and-power",
         "pkg:TrialSize",
-        "topic:cancellation"
+        "topic:cancellation",
+        "topic:overflow"
       ],
       "tagEdits": {
         "remove": [
@@ -1072,8 +1073,8 @@
       },
       "version": "1.44.0",
       "text": {
-        "en": "- **Errors where R returns a number or NaN** (the TrialSize functions, `mcnemarSampleSize`, `wpRmanova`, `wpCorrelation`, 1.44.0): a power not above the significance level (alpha and beta both near 1, so that z(1 − alpha) + z(1 − beta) is not positive; R squares it); WebPower's degenerate designs: `wp.rmanova` with one group for the between effect or the interaction (R: NaN with qf's warning), n ≤ ng, nm < 2 or nscor outside [1/(nm − 1), 1]; `wp.correlation` with n ≤ 3 + p (R: 0 or NaN) or |r| > 1. Each error names its cause. At |r| = 1 rStats.js gives R's limit of the power. The owner's decisions of 2026-12-11 (Choice 6).",
-        "ja": "- **R が数か NaN を返す所でのエラー** (TrialSize の関数、`mcnemarSampleSize`、`wpRmanova`、`wpCorrelation`、1.44.0): 検出力が有意水準を超えない (alpha と beta がともに 1 に近く、z(1 − alpha) + z(1 − beta) が正でない。R は 2 乗する) とき。WebPower の退化したデザイン: 群間の効果や交互作用で群が 1 つの `wp.rmanova` (R は qf の警告つきの NaN)、n ≤ ng、nm < 2、nscor が [1/(nm − 1), 1] の外。n ≤ 3 + p (R は 0 か NaN) や |r| > 1 の `wp.correlation`。どのエラーも原因を示します。|r| = 1 では R と同じく検出力の極限を返します。ユーザーの決定 (2026-12-11、Choice 6)。"
+        "en": "- **Errors where R returns a number or NaN** (the TrialSize functions, `mcnemarSampleSize`, `wpRmanova`, `wpCorrelation`, 1.44.0): a power not above the significance level (alpha and beta both near 1, so that z(1 − alpha) + z(1 − beta) is not positive; R squares it); WebPower's degenerate designs: `wp.rmanova` with one group for the between effect or the interaction (R: NaN with qf's warning), n ≤ ng, nm < 2 or nscor outside [1/(nm − 1), 1]; `wp.correlation` with n ≤ 3 + p (R: 0 or NaN) or |r| > 1. Each error names its cause. At |r| = 1 rStats.js gives R's limit of the power. The owner's decisions of 2026-12-11 (Choice 6). Also alpha 0 or 1 (`wpRmanova`, `wpCorrelation`) and |rho0| = 1 (`wpCorrelation`), where R computes a power (stage 3).",
+        "ja": "- **R が数か NaN を返す所でのエラー** (TrialSize の関数、`mcnemarSampleSize`、`wpRmanova`、`wpCorrelation`、1.44.0): 検出力が有意水準を超えない (alpha と beta がともに 1 に近く、z(1 − alpha) + z(1 − beta) が正でない。R は 2 乗する) とき。WebPower の退化したデザイン: 群間の効果や交互作用で群が 1 つの `wp.rmanova` (R は qf の警告つきの NaN)、n ≤ ng、nm < 2、nscor が [1/(nm − 1), 1] の外。n ≤ 3 + p (R は 0 か NaN) や |r| > 1 の `wp.correlation`。どのエラーも原因を示します。|r| = 1 では R と同じく検出力の極限を返します。ユーザーの決定 (2026-12-11、Choice 6)。 alpha が 0 か 1 (`wpRmanova`、`wpCorrelation`) と |rho0| = 1 (`wpCorrelation`) もエラーです。R はそこでも検出力を計算します (段階 3)。"
       },
       "functions": [
         "mcnemarSampleSize",
@@ -1132,8 +1133,8 @@
       },
       "version": "1.44.0",
       "text": {
-        "en": "- **WebPower's solved values** (`wpRmanova`, `wpCorrelation`, 1.44.0): `wp.rmanova` and `wp.correlation` solve for the n, effect, correlation or level left out with R's root finder at its default tolerance (about 1.22e-4 absolute), so that a solved correlation of 0.3838 is 2e-5 off the root and a solved level of 1e-4 20 % off; rStats.js solves to the last digits (the power at its root equals the target to 1e-12). The tests compare WebPower's solved values at 1e-4 relative or 1.3e-4 absolute. experiments/ssize144-webpower-check.txt.",
-        "ja": "- **WebPower の求めた値** (`wpRmanova`、`wpCorrelation`、1.44.0): `wp.rmanova` と `wp.correlation` は、省いた n・効果・相関・水準を R の根の探索の既定の許容誤差 (絶対で約 1.22e-4) で求めるので、求めた相関 0.3838 は根から 2e-5、求めた水準 1e-4 は 20 % ずれます。rStats.js は最後の桁まで求めます (その根での検出力は目標と 1e-12 で等しい)。試験は WebPower の求めた値と、相対 1e-4 または絶対 1.3e-4 で比べます。experiments/ssize144-webpower-check.txt。"
+        "en": "- **WebPower's solved values** (`wpRmanova`, `wpCorrelation`, 1.44.0): `wp.rmanova` and `wp.correlation` solve for the n, effect, correlation or level left out with R's root finder at its default tolerance (about 1.22e-4 absolute), so that a solved correlation of 0.3838 is 2e-5 off the root and a solved level of 1e-4 20 % off; rStats.js solves to the last digits (the power at its root equals the target to 1e-12). The tests compare WebPower's solved values at 1e-4 relative or 1.3e-4 absolute. experiments/ssize144-webpower-check.txt. R's search range: `wp.rmanova` stops where the solved n lies below its interval (ng = 1: n = 1.25; ng = 3: 3.56 and 6.38) and, solving f at n = 1e7, where the power at the interval's end is NA; rStats.js searches n > ng and f > 0, widening the interval (stage 3, experiments/fuzz1351-ssize-wp.R).",
+        "ja": "- **WebPower の求めた値** (`wpRmanova`、`wpCorrelation`、1.44.0): `wp.rmanova` と `wp.correlation` は、省いた n・効果・相関・水準を R の根の探索の既定の許容誤差 (絶対で約 1.22e-4) で求めるので、求めた相関 0.3838 は根から 2e-5、求めた水準 1e-4 は 20 % ずれます。rStats.js は最後の桁まで求めます (その根での検出力は目標と 1e-12 で等しい)。試験は WebPower の求めた値と、相対 1e-4 または絶対 1.3e-4 で比べます。experiments/ssize144-webpower-check.txt。 R の探索の範囲: `wp.rmanova` は、解いた n が探索区間より下にある所 (ng = 1 で n = 1.25、ng = 3 で 3.56 と 6.38) と、n = 1e7 で f を解くとき区間の端の検出力が NA になる所で止まります。rStats.js は区間を広げながら n > ng と f > 0 の範囲を探します (段階 3、experiments/fuzz1351-ssize-wp.R)。"
       },
       "functions": [
         "wpCorrelation",
@@ -1165,11 +1166,129 @@
       "tags": [
         "area:effect-sizes-and-power",
         "pkg:WebPower",
-        "topic:convergence"
+        "topic:convergence",
+        "topic:intervals"
       ],
       "tagEdits": {
         "remove": [
           "topic:r-version"
+        ]
+      }
+    },
+    {
+      "id": "D1454",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Sample size and power for trial designs"
+        ],
+        "ja": [
+          "試験デザインの標本サイズと検出力"
+        ]
+      },
+      "version": "1.44.0",
+      "text": {
+        "en": "- **TrialSize's sample sizes where the scale leaves the range of the squares** (`twoSampleMeanEquality`, `twoSampleMeanEquivalence`, `twoSampleMeanNis`, `twoSampleSurvivalEquality`, `twoSampleSurvivalEquivalence`, `twoSampleSurvivalNis`, `coxEquality`, `coxEquivalence`, `coxNis`, `mcnemarSampleSize`, 1.44.0): with sigma, the margins, the hazards, the trial's lengths, gamma, the log hazard ratio or psai beyond 1e150 or below 1e-150 in absolute value, R squares them and returns Inf, 0, NaN or a value that has lost the digits of subnormal numbers (`TwoSampleMean.Equality` with sigma 2.85e-160: 47.99259 for 47.99165; `McNemar.Test` with psai = 1e300: NaN); rStats.js forms the quotients first and gives the same size at every scale. Stage 3 of 1.44.0, experiments/fuzz1351-ssize-trial.R.",
+        "ja": "- **尺度が 2 乗の範囲を超えるときの TrialSize の標本サイズ** (`twoSampleMeanEquality`、`twoSampleMeanEquivalence`、`twoSampleMeanNis`、`twoSampleSurvivalEquality`、`twoSampleSurvivalEquivalence`、`twoSampleSurvivalNis`、`coxEquality`、`coxEquivalence`、`coxNis`、`mcnemarSampleSize`、1.44.0): sigma・マージン・ハザード・試験の長さ・gamma・対数ハザード比・psai の絶対値が 1e150 を超えるか 1e-150 未満だと、R はそれらを 2 乗して Inf・0・NaN、または非正規化数で桁を失った値を返します (sigma 2.85e-160 の `TwoSampleMean.Equality` は 47.99165 に対して 47.99259。psai = 1e300 の `McNemar.Test` は NaN)。rStats.js は先に商を作るので、どの尺度でも同じ大きさを返します。1.44.0 の段階 3、experiments/fuzz1351-ssize-trial.R。"
+      },
+      "functions": [
+        "coxEquality",
+        "coxEquivalence",
+        "coxNis",
+        "mcnemarSampleSize",
+        "twoSampleMeanEquality",
+        "twoSampleMeanEquivalence",
+        "twoSampleMeanNis",
+        "twoSampleSurvivalEquality",
+        "twoSampleSurvivalEquivalence",
+        "twoSampleSurvivalNis"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-fails",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/fuzz1351-ssize-trial.R",
+        "experiments/fuzz1351-ssize-trial.json"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-12"
+      },
+      "notes": "",
+      "tags": [
+        "area:effect-sizes-and-power",
+        "pkg:TrialSize",
+        "topic:overflow",
+        "topic:scale"
+      ],
+      "tagEdits": {
+        "add": [
+          "topic:scale"
+        ]
+      }
+    },
+    {
+      "id": "D1455",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Sample size and power for trial designs"
+        ],
+        "ja": [
+          "試験デザインの標本サイズと検出力"
+        ]
+      },
+      "version": "1.44.0",
+      "text": {
+        "en": "- **Two equal proportions of 0 or 1** (`twoSampleProportionEquality`, 1.44.0): with p1 = p2 both 0 or both 1, R's 0/0 gives NaN; rStats.js returns Infinity as for any p1 = p2 (no sample size detects a difference of 0). Stage 3 of 1.44.0, experiments/fuzz1351-ssize-trial.R.",
+        "ja": "- **ともに 0 かともに 1 の等しい 2 つの比率** (`twoSampleProportionEquality`、1.44.0): p1 = p2 がともに 0 かともに 1 のとき、R は 0/0 で NaN を返します。rStats.js は、ほかの p1 = p2 と同じく Infinity を返します (差 0 を検出できる標本サイズはない)。1.44.0 の段階 3、experiments/fuzz1351-ssize-trial.R。"
+      },
+      "functions": [
+        "twoSampleProportionEquality"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-fails",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/fuzz1351-ssize-trial.R",
+        "experiments/fuzz1351-ssize-trial.json"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-12"
+      },
+      "notes": "",
+      "tags": [
+        "area:effect-sizes-and-power",
+        "pkg:TrialSize",
+        "topic:degenerate"
+      ],
+      "tagEdits": {
+        "add": [
+          "pkg:TrialSize",
+          "topic:degenerate"
         ]
       }
     }

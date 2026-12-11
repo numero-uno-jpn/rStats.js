@@ -44,7 +44,7 @@ covered (the analysis guide's chapter 15 maps them).
   degenerate designs (one group for a between or interaction effect, n ≤ ng, nm < 2, nscor outside [1/(nm − 1), 1],
   n ≤ 3 + p).
 - WebPower's solved values carry R's root-finding tolerance (about 1e-4); rStats.js solves to the last digits.
-- The differences from R D1450 to D1453 (docs/differences-from-r.md).
+- The differences from R D1450 to D1455, and D0163 extended (docs/differences-from-r.md).
 
 ### Fixed
 
