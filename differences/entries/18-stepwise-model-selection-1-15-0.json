@@ -208,7 +208,7 @@
       "version": "1.15.0",
       "text": {
         "en": "- As in R (kept on purpose): the moves are decided on the tables of `drop1` and `add1`; for Gamma and inverse.gaussian glms their AIC is an approximation (the current AIC plus the change of deviance over the current dispersion), not the refitted model's AIC; a move that changes the rows used stops with \"number of rows in use has changed: remove missing values?\"; `add1` with missing values in a candidate computes its table on the rows complete in all candidates (warning \"using the m/n rows from a combined fit\"); with weight-0 rows the path's criterion counts them in edf; lm warns \"attempting model selection on an essentially perfect fit is nonsense\" when RSS < 1e-10 Σ w y².",
-        "ja": "- R と同じにしている点: 動くかどうかは `drop1` と `add1` の表で決めます。Gamma と inverse.gaussian の glm では、表の AIC は作り直したモデルの AIC ではなく近似 (今の AIC + 逸脱度の差 ÷ 今の分散) です。使う行が変わる動きは \"number of rows in use has changed: remove missing values?\" で止まります。候補に欠損値があると `add1` は全候補のそろった行で表を計算します (警告 \"using the m/n rows from a combined fit\")。重み 0 の行があると経路の規準は edf にその行を数えます。lm は RSS < 1e-10 Σ w y² のとき \"attempting model selection on an essentially perfect fit is nonsense\" と警告します。"
+        "ja": "- R と同じにしている点: 動くかどうかは `drop1` と `add1` の表で決めます。Gamma と inverse.gaussian の glm では、表の AIC は作り直したモデルの AIC ではなく近似 (今の AIC + 逸脱度の差 ÷ 今の分散) です。使う行が変わる動きは \"number of rows in use has changed: remove missing values?\" で止まります。候補に欠測値があると `add1` は全候補のそろった行で表を計算します (警告 \"using the m/n rows from a combined fit\")。重み 0 の行があると経路の規準は edf にその行を数えます。lm は RSS < 1e-10 Σ w y² のとき \"attempting model selection on an essentially perfect fit is nonsense\" と警告します。"
       },
       "functions": [
         "add1",

@@ -4,7 +4,7 @@ English | [日本語](../ja/guide/README.md)
 
 Common analyses written in R and in rStats.js side by side, on R's example data sets. Every number shown is R's
 (R 4.6.2 and the packages of the oracle image), and the tests check that rStats.js gives the same
-(`test/guide01.test.ts` to `test/guide14.test.ts`). Readers new to R's way of writing an analysis may start with the
+(`test/guide01.test.ts` to `test/guide15.test.ts`). Readers new to R's way of writing an analysis may start with the
 [guide for JavaScript developers](../guide-for-js-developers.md).
 
 1. [Comparing groups](01-comparing-groups.md): the t-test, the analysis of variance and the adjustment for a
@@ -41,6 +41,10 @@ Common analyses written in R and in rStats.js side by side, on R's example data 
     of terms, rates by emmeans, the estimators of theta.
 14. [Missing values and naAction](14-missing-values.md): NaN as R's NA, `naRm`, tests and group labels with missing
     values, models under `naAction` "omit", "exclude" (padded residuals with `naResid`) and "fail".
+15. [Sample size and power](15-sample-size.md): two means and two proportions by power.t.test, pwr and TrialSize,
+    non-inferiority and equivalence, McNemar, survival with an accrual period and Cox models, correlation and
+    repeated measures (WebPower), Simon's two-stage and the selection design, and a map from EZR's and ReactiveStat's
+    menus.
 
 **The scale of the data.** Keep the data in units whose values are not extreme. When values reach about 1e±300, a
 sum of squares or a higher power leaves the range of the doubles, and about 50 functions (`princomp`, `glmnet`,

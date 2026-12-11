@@ -266,6 +266,14 @@
    "cases": 3690
   },
   {
+   "experiment": "fuzz1351-ssize-trial",
+   "cases": 1606
+  },
+  {
+   "experiment": "fuzz1351-ssize-wp",
+   "cases": 356
+  },
+  {
    "experiment": "fuzz1351-tests-agree",
    "cases": 844
   },
@@ -471,18 +479,18 @@
   }
  ],
  "totals": {
-  "functions": 830,
+  "functions": 845,
   "uncoveredFunctions": 1,
-  "keys": 3083,
+  "keys": 3098,
   "uncoveredKeys": 236,
-  "values": 2060,
+  "values": 2066,
   "uncoveredValues": 262,
-  "pairs": 485656,
+  "pairs": 486176,
   "uncoveredPairs": 98779,
   "triples": 181607,
   "uncoveredTriples": 66773,
-  "axisGaps": 3317,
-  "functionsWithAxisGaps": 588
+  "axisGaps": 3482,
+  "functionsWithAxisGaps": 603
  },
  "areas": {
   "causal": {
@@ -668,18 +676,18 @@
    "functionsWithAxisGaps": 18
   },
   "tests": {
-   "functions": 262,
+   "functions": 277,
    "uncoveredFunctions": 1,
-   "keys": 1143,
+   "keys": 1158,
    "uncoveredKeys": 138,
-   "values": 1033,
+   "values": 1039,
    "uncoveredValues": 103,
-   "pairs": 173960,
+   "pairs": 174480,
    "uncoveredPairs": 50862,
    "triples": 55334,
    "uncoveredTriples": 22034,
-   "axisGaps": 1313,
-   "functionsWithAxisGaps": 209
+   "axisGaps": 1478,
+   "functionsWithAxisGaps": 224
   },
   "timeseries": {
    "functions": 94,
@@ -735,6 +743,7 @@
   "read.delim2: readDelim2/colClasses=NA": 9,
   "outer: outer/fun=given": 7,
   "emmip: emmipData/covReduce=q25": 51,
+  "wp.correlation: wpCorrelation/alternative=both": 4,
   "mcreg: mcreg/methodReg=OLS": 3,
   "mcreg: mcreg/methodCi=exact": 3,
   "mcreg: mcreg/methodBootstrapCi=normal": 3,
@@ -28022,6 +28031,144 @@
     "uncovered": 6
    }
   },
+  "coxEquality": {
+   "area": "tests",
+   "r": [
+    "TrialSize::Cox.Equality"
+   ],
+   "direct": 108,
+   "via": 0,
+   "keys": {},
+   "values": {},
+   "axes": {
+    "na": 0,
+    "ties": 0,
+    "constant": 0,
+    "single": 0,
+    "smallN": 0,
+    "largeN": 0,
+    "scaleHuge": 0,
+    "scaleTiny": 0,
+    "pow2": 0,
+    "offset": 0,
+    "outlier": 0
+   },
+   "axisGaps": [
+    "na",
+    "ties",
+    "constant",
+    "single",
+    "smallN",
+    "largeN",
+    "scaleHuge",
+    "scaleTiny",
+    "pow2",
+    "offset",
+    "outlier"
+   ],
+   "factors": 0,
+   "groups": 0,
+   "pairs": {
+    "total": 0,
+    "uncovered": 0
+   },
+   "triples": {
+    "total": 0,
+    "uncovered": 0
+   }
+  },
+  "coxEquivalence": {
+   "area": "tests",
+   "r": [
+    "TrialSize::Cox.Equivalence"
+   ],
+   "direct": 123,
+   "via": 0,
+   "keys": {},
+   "values": {},
+   "axes": {
+    "na": 0,
+    "ties": 0,
+    "constant": 0,
+    "single": 0,
+    "smallN": 0,
+    "largeN": 0,
+    "scaleHuge": 0,
+    "scaleTiny": 0,
+    "pow2": 0,
+    "offset": 0,
+    "outlier": 0
+   },
+   "axisGaps": [
+    "na",
+    "ties",
+    "constant",
+    "single",
+    "smallN",
+    "largeN",
+    "scaleHuge",
+    "scaleTiny",
+    "pow2",
+    "offset",
+    "outlier"
+   ],
+   "factors": 0,
+   "groups": 0,
+   "pairs": {
+    "total": 0,
+    "uncovered": 0
+   },
+   "triples": {
+    "total": 0,
+    "uncovered": 0
+   }
+  },
+  "coxNis": {
+   "area": "tests",
+   "r": [
+    "TrialSize::Cox.NIS"
+   ],
+   "direct": 109,
+   "via": 0,
+   "keys": {},
+   "values": {},
+   "axes": {
+    "na": 0,
+    "ties": 0,
+    "constant": 0,
+    "single": 0,
+    "smallN": 0,
+    "largeN": 0,
+    "scaleHuge": 0,
+    "scaleTiny": 0,
+    "pow2": 0,
+    "offset": 0,
+    "outlier": 0
+   },
+   "axisGaps": [
+    "na",
+    "ties",
+    "constant",
+    "single",
+    "smallN",
+    "largeN",
+    "scaleHuge",
+    "scaleTiny",
+    "pow2",
+    "offset",
+    "outlier"
+   ],
+   "factors": 0,
+   "groups": 0,
+   "pairs": {
+    "total": 0,
+    "uncovered": 0
+   },
+   "triples": {
+    "total": 0,
+    "uncovered": 0
+   }
+  },
   "coxph": {
    "area": "tests",
    "r": [
@@ -32514,6 +32661,52 @@
    "groups": 0,
    "pairs": {
     "total": 413,
+    "uncovered": 0
+   },
+   "triples": {
+    "total": 0,
+    "uncovered": 0
+   }
+  },
+  "mcnemarSampleSize": {
+   "area": "tests",
+   "r": [
+    "TrialSize::McNemar.Test"
+   ],
+   "direct": 111,
+   "via": 0,
+   "keys": {},
+   "values": {},
+   "axes": {
+    "na": 0,
+    "ties": 0,
+    "constant": 0,
+    "single": 0,
+    "smallN": 0,
+    "largeN": 0,
+    "scaleHuge": 0,
+    "scaleTiny": 0,
+    "pow2": 0,
+    "offset": 0,
+    "outlier": 0
+   },
+   "axisGaps": [
+    "na",
+    "ties",
+    "constant",
+    "single",
+    "smallN",
+    "largeN",
+    "scaleHuge",
+    "scaleTiny",
+    "pow2",
+    "offset",
+    "outlier"
+   ],
+   "factors": 0,
+   "groups": 0,
+   "pairs": {
+    "total": 0,
     "uncovered": 0
    },
    "triples": {
@@ -39133,6 +39326,420 @@
     "uncovered": 0
    }
   },
+  "twoSampleMeanEquality": {
+   "area": "tests",
+   "r": [
+    "TrialSize::TwoSampleMean.Equality"
+   ],
+   "direct": 105,
+   "via": 0,
+   "keys": {},
+   "values": {},
+   "axes": {
+    "na": 0,
+    "ties": 0,
+    "constant": 0,
+    "single": 0,
+    "smallN": 0,
+    "largeN": 0,
+    "scaleHuge": 0,
+    "scaleTiny": 0,
+    "pow2": 0,
+    "offset": 0,
+    "outlier": 0
+   },
+   "axisGaps": [
+    "na",
+    "ties",
+    "constant",
+    "single",
+    "smallN",
+    "largeN",
+    "scaleHuge",
+    "scaleTiny",
+    "pow2",
+    "offset",
+    "outlier"
+   ],
+   "factors": 0,
+   "groups": 0,
+   "pairs": {
+    "total": 0,
+    "uncovered": 0
+   },
+   "triples": {
+    "total": 0,
+    "uncovered": 0
+   }
+  },
+  "twoSampleMeanEquivalence": {
+   "area": "tests",
+   "r": [
+    "TrialSize::TwoSampleMean.Equivalence"
+   ],
+   "direct": 118,
+   "via": 0,
+   "keys": {},
+   "values": {},
+   "axes": {
+    "na": 0,
+    "ties": 0,
+    "constant": 0,
+    "single": 0,
+    "smallN": 0,
+    "largeN": 0,
+    "scaleHuge": 0,
+    "scaleTiny": 0,
+    "pow2": 0,
+    "offset": 0,
+    "outlier": 0
+   },
+   "axisGaps": [
+    "na",
+    "ties",
+    "constant",
+    "single",
+    "smallN",
+    "largeN",
+    "scaleHuge",
+    "scaleTiny",
+    "pow2",
+    "offset",
+    "outlier"
+   ],
+   "factors": 0,
+   "groups": 0,
+   "pairs": {
+    "total": 0,
+    "uncovered": 0
+   },
+   "triples": {
+    "total": 0,
+    "uncovered": 0
+   }
+  },
+  "twoSampleMeanNis": {
+   "area": "tests",
+   "r": [
+    "TrialSize::TwoSampleMean.NIS"
+   ],
+   "direct": 107,
+   "via": 0,
+   "keys": {},
+   "values": {},
+   "axes": {
+    "na": 0,
+    "ties": 0,
+    "constant": 0,
+    "single": 0,
+    "smallN": 0,
+    "largeN": 0,
+    "scaleHuge": 0,
+    "scaleTiny": 0,
+    "pow2": 0,
+    "offset": 0,
+    "outlier": 0
+   },
+   "axisGaps": [
+    "na",
+    "ties",
+    "constant",
+    "single",
+    "smallN",
+    "largeN",
+    "scaleHuge",
+    "scaleTiny",
+    "pow2",
+    "offset",
+    "outlier"
+   ],
+   "factors": 0,
+   "groups": 0,
+   "pairs": {
+    "total": 0,
+    "uncovered": 0
+   },
+   "triples": {
+    "total": 0,
+    "uncovered": 0
+   }
+  },
+  "twoSampleProportionEquality": {
+   "area": "tests",
+   "r": [
+    "TrialSize::TwoSampleProportion.Equality"
+   ],
+   "direct": 134,
+   "via": 0,
+   "keys": {},
+   "values": {},
+   "axes": {
+    "na": 0,
+    "ties": 0,
+    "constant": 0,
+    "single": 0,
+    "smallN": 0,
+    "largeN": 0,
+    "scaleHuge": 0,
+    "scaleTiny": 0,
+    "pow2": 0,
+    "offset": 0,
+    "outlier": 0
+   },
+   "axisGaps": [
+    "na",
+    "ties",
+    "constant",
+    "single",
+    "smallN",
+    "largeN",
+    "scaleHuge",
+    "scaleTiny",
+    "pow2",
+    "offset",
+    "outlier"
+   ],
+   "factors": 0,
+   "groups": 0,
+   "pairs": {
+    "total": 0,
+    "uncovered": 0
+   },
+   "triples": {
+    "total": 0,
+    "uncovered": 0
+   }
+  },
+  "twoSampleProportionEquivalence": {
+   "area": "tests",
+   "r": [
+    "TrialSize::TwoSampleProportion.Equivalence"
+   ],
+   "direct": 126,
+   "via": 0,
+   "keys": {},
+   "values": {},
+   "axes": {
+    "na": 0,
+    "ties": 0,
+    "constant": 0,
+    "single": 0,
+    "smallN": 0,
+    "largeN": 0,
+    "scaleHuge": 0,
+    "scaleTiny": 0,
+    "pow2": 0,
+    "offset": 0,
+    "outlier": 0
+   },
+   "axisGaps": [
+    "na",
+    "ties",
+    "constant",
+    "single",
+    "smallN",
+    "largeN",
+    "scaleHuge",
+    "scaleTiny",
+    "pow2",
+    "offset",
+    "outlier"
+   ],
+   "factors": 0,
+   "groups": 0,
+   "pairs": {
+    "total": 0,
+    "uncovered": 0
+   },
+   "triples": {
+    "total": 0,
+    "uncovered": 0
+   }
+  },
+  "twoSampleProportionNis": {
+   "area": "tests",
+   "r": [
+    "TrialSize::TwoSampleProportion.NIS"
+   ],
+   "direct": 124,
+   "via": 0,
+   "keys": {},
+   "values": {},
+   "axes": {
+    "na": 0,
+    "ties": 0,
+    "constant": 0,
+    "single": 0,
+    "smallN": 0,
+    "largeN": 0,
+    "scaleHuge": 0,
+    "scaleTiny": 0,
+    "pow2": 0,
+    "offset": 0,
+    "outlier": 0
+   },
+   "axisGaps": [
+    "na",
+    "ties",
+    "constant",
+    "single",
+    "smallN",
+    "largeN",
+    "scaleHuge",
+    "scaleTiny",
+    "pow2",
+    "offset",
+    "outlier"
+   ],
+   "factors": 0,
+   "groups": 0,
+   "pairs": {
+    "total": 0,
+    "uncovered": 0
+   },
+   "triples": {
+    "total": 0,
+    "uncovered": 0
+   }
+  },
+  "twoSampleSurvivalEquality": {
+   "area": "tests",
+   "r": [
+    "TrialSize::TwoSampleSurvival.Equality"
+   ],
+   "direct": 141,
+   "via": 0,
+   "keys": {},
+   "values": {},
+   "axes": {
+    "na": 0,
+    "ties": 0,
+    "constant": 0,
+    "single": 0,
+    "smallN": 0,
+    "largeN": 0,
+    "scaleHuge": 0,
+    "scaleTiny": 0,
+    "pow2": 0,
+    "offset": 0,
+    "outlier": 0
+   },
+   "axisGaps": [
+    "na",
+    "ties",
+    "constant",
+    "single",
+    "smallN",
+    "largeN",
+    "scaleHuge",
+    "scaleTiny",
+    "pow2",
+    "offset",
+    "outlier"
+   ],
+   "factors": 0,
+   "groups": 0,
+   "pairs": {
+    "total": 0,
+    "uncovered": 0
+   },
+   "triples": {
+    "total": 0,
+    "uncovered": 0
+   }
+  },
+  "twoSampleSurvivalEquivalence": {
+   "area": "tests",
+   "r": [
+    "TrialSize::TwoSampleSurvival.Equivalence"
+   ],
+   "direct": 150,
+   "via": 0,
+   "keys": {},
+   "values": {},
+   "axes": {
+    "na": 0,
+    "ties": 0,
+    "constant": 0,
+    "single": 0,
+    "smallN": 0,
+    "largeN": 0,
+    "scaleHuge": 0,
+    "scaleTiny": 0,
+    "pow2": 0,
+    "offset": 0,
+    "outlier": 0
+   },
+   "axisGaps": [
+    "na",
+    "ties",
+    "constant",
+    "single",
+    "smallN",
+    "largeN",
+    "scaleHuge",
+    "scaleTiny",
+    "pow2",
+    "offset",
+    "outlier"
+   ],
+   "factors": 0,
+   "groups": 0,
+   "pairs": {
+    "total": 0,
+    "uncovered": 0
+   },
+   "triples": {
+    "total": 0,
+    "uncovered": 0
+   }
+  },
+  "twoSampleSurvivalNis": {
+   "area": "tests",
+   "r": [
+    "TrialSize::TwoSampleSurvival.NIS"
+   ],
+   "direct": 150,
+   "via": 0,
+   "keys": {},
+   "values": {},
+   "axes": {
+    "na": 0,
+    "ties": 0,
+    "constant": 0,
+    "single": 0,
+    "smallN": 0,
+    "largeN": 0,
+    "scaleHuge": 0,
+    "scaleTiny": 0,
+    "pow2": 0,
+    "offset": 0,
+    "outlier": 0
+   },
+   "axisGaps": [
+    "na",
+    "ties",
+    "constant",
+    "single",
+    "smallN",
+    "largeN",
+    "scaleHuge",
+    "scaleTiny",
+    "pow2",
+    "offset",
+    "outlier"
+   ],
+   "factors": 0,
+   "groups": 0,
+   "pairs": {
+    "total": 0,
+    "uncovered": 0
+   },
+   "triples": {
+    "total": 0,
+    "uncovered": 0
+   }
+  },
   "varRoc": {
    "area": "tests",
    "r": [
@@ -39538,6 +40145,125 @@
    "groups": 0,
    "pairs": {
     "total": 233,
+    "uncovered": 0
+   },
+   "triples": {
+    "total": 0,
+    "uncovered": 0
+   }
+  },
+  "wpCorrelation": {
+   "area": "tests",
+   "r": [
+    "WebPower::wp.correlation"
+   ],
+   "direct": 189,
+   "via": 0,
+   "keys": {
+    "n": 149,
+    "r": 174,
+    "power": 75,
+    "p": 75,
+    "rho0": 96,
+    "alpha": 110,
+    "alternative": 88
+   },
+   "values": {
+    "alternative=greater": 29,
+    "alternative=less": 26,
+    "alternative=two.sided": 29
+   },
+   "axes": {
+    "na": 0,
+    "ties": 0,
+    "constant": 0,
+    "single": 0,
+    "smallN": 0,
+    "largeN": 0,
+    "scaleHuge": 0,
+    "scaleTiny": 0,
+    "pow2": 0,
+    "offset": 0,
+    "outlier": 0,
+    "optionsCombined": 189
+   },
+   "axisGaps": [
+    "na",
+    "ties",
+    "constant",
+    "single",
+    "smallN",
+    "largeN",
+    "scaleHuge",
+    "scaleTiny",
+    "pow2",
+    "offset",
+    "outlier"
+   ],
+   "factors": 7,
+   "groups": 0,
+   "pairs": {
+    "total": 298,
+    "uncovered": 0
+   },
+   "triples": {
+    "total": 0,
+    "uncovered": 0
+   }
+  },
+  "wpRmanova": {
+   "area": "tests",
+   "r": [
+    "WebPower::wp.rmanova"
+   ],
+   "direct": 167,
+   "via": 0,
+   "keys": {
+    "n": 139,
+    "ng": 161,
+    "nm": 161,
+    "f": 150,
+    "nscor": 56,
+    "alpha": 71,
+    "power": 49,
+    "type": 54
+   },
+   "values": {
+    "type=0": 18,
+    "type=1": 18,
+    "type=2": 18
+   },
+   "axes": {
+    "na": 0,
+    "ties": 0,
+    "constant": 0,
+    "single": 0,
+    "smallN": 0,
+    "largeN": 0,
+    "scaleHuge": 0,
+    "scaleTiny": 0,
+    "pow2": 0,
+    "offset": 0,
+    "outlier": 0,
+    "optionsCombined": 167
+   },
+   "axisGaps": [
+    "na",
+    "ties",
+    "constant",
+    "single",
+    "smallN",
+    "largeN",
+    "scaleHuge",
+    "scaleTiny",
+    "pow2",
+    "offset",
+    "outlier"
+   ],
+   "factors": 8,
+   "groups": 0,
+   "pairs": {
+    "total": 222,
     "uncovered": 0
    },
    "triples": {

@@ -183,25 +183,41 @@ export function betaIncLargeA(
     sum = j;
     let lp = 1;
     let s = b;
+    // Neither stopping test may rest on a single term: p_n, as a polynomial in b, has real zeros (p_2 at b = 7/5,
+    // p_4 at 9/5, p_6 at 1.98899, p_7 at 2.53111, ...), and near one the term p_n J_n is far below its neighbours.
+    // Taken as the size of the rest it stopped the sum there, without p_(n+1) J_(n+1) and the terms after it:
+    // pbeta(x, 25.9, 1.4) (the central F with df1 = 2.8) was off by 7e-11, and by up to 3e-9 at a = 15, y = 0.25;
+    // by up to 4e-14 at b = 1.8 (in b within up to 3e-4 of 7/5 and 6e-4 of 9/5, the wider the larger l = -log x;
+    // the zeros from p_6 on cost less than an ulp)
+    // - the small term: a term below EPS ends the sum only when the next one is below EPS too. The next one is not
+    //   added then, so where the terms simply decrease the sum is the same as with the single test
+    // - the growing term: against the larger of the last two terms (a term past a zero of p_n is larger than that
+    //   one; where the series really diverges both are smaller. In the region of the expansion this test is not
+    //   reached by a decreasing series: T >= 14.5 makes (b + 2n)/(2 pi T) below 0.7 for n <= NMAX)
     let prev = Infinity;
+    let prev2 = Infinity;
+    let small = false;
     for (let n = 1; n <= NMAX; n++) {
       j = (s * (s + 1) * j + lp * (u + s + 1)) / t4;
       lp *= l2;
       s += 2;
       const term = nextP(b, n) * j;
       const at = Math.abs(term);
+      if (small && at <= EPS * sum) break;
       // (an asymptotic series: stop before the terms grow)
-      if (at > prev) break;
+      if (at > Math.max(prev, prev2)) break;
       sum += term;
-      if (at <= EPS * sum) break;
+      small = at <= EPS * sum;
+      prev2 = prev;
       prev = at;
     }
   } else {
-    // Number of terms: H_n / H_0 <= (l/2)^(2n), so stop where |p_n| (l/2)^(2n) is negligible (lp = (l/2)^(2N))
+    // Number of terms: H_n / H_0 <= (l/2)^(2n), so stop where |p_n| (l/2)^(2n) is negligible (lp = (l/2)^(2N)),
+    // and |p_(n+1)| (l/2)^(2n+2) too: |p_n| alone is not the size of the rest near a zero of p_n (see the J side)
     let N = 0;
     let lp = 1;
     for (let n = 1; n <= NMAX; n++) {
-      if (Math.abs(nextP(b, n)) * lp * l2 <= EPS) break;
+      if (Math.abs(nextP(b, n)) * lp * l2 <= EPS && (n === NMAX || Math.abs(nextP(b, n + 1)) * lp * l2 * l2 <= EPS)) break;
       lp *= l2;
       N = n;
     }

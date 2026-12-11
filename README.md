@@ -14,7 +14,7 @@ R-compatible statistical functions for JavaScript and the browser, written in Ty
 - **Runs anywhere.** ESM only, no dependencies, no Node-specific APIs, tree-shakable
   (`pnorm` alone is 1.6 KB gzipped).
 
-Status: **1.43.0.** The goal is to cover the numerical core of R's
+Status: **1.44.0.** The goal is to cover the numerical core of R's
 `stats` package (distributions, descriptive statistics, hypothesis tests, linear models, special
 functions, numerical methods and the basics of linear algebra) with R-compatible results, and beyond it the analyses of medical and psychological research (regression models, survival, meta-analysis, multivariate analysis, time series, causal inference, plot data); see [ROADMAP.md](ROADMAP.md) for what has been done and what is left out. See [CHANGELOG.md](CHANGELOG.md).
 
@@ -221,14 +221,14 @@ In the main entry point, `@numero-uno-jpn/rstats` (`dist/rstats.js` on a CDN):
 | Distributions (d/p/q) | normal, t, chi-squared, F, beta, gamma, binomial, Poisson, uniform, exponential, log-normal, logistic, Cauchy, Weibull, geometric, negative binomial, hypergeometric, Wilcoxon signed rank and rank sum, studentized range (`ptukey`, `qtukey`), the two-sample Smirnov statistic (`psmirnov`, `qsmirnov`, exact with ties), coincidences (`pbirthday`, `qbirthday`), non-central chi-squared, t, F and beta (`ncp`); the multinomial probability (`dmultinom`); the multivariate normal and t (`pmvnorm`, `pmvt`, `qmvnorm`, `qmvt`, mvtnorm); inverse gamma, Kumaraswamy, Pareto, triangular, Laplace (extraDistr) and arcsine; `distSummary` (mean, variance, sd, median, mode, skewness, kurtosis) |
 | Random numbers | `setSeed` (`set.seed`), `RNGkind` (Mersenne-Twister and L'Ecuyer-CMRG, `sample.kind` Rejection and Rounding), `getRandomSeed`/`setRandomSeed` (`.Random.seed`), `nextRNGStream`/`nextRNGSubStream` (`parallel`), 26 `r*` functions, `sample`, `sampleInt` (`sample.int`), `r2dtable`, `mvrnorm` (`MASS::mvrnorm`), `rWishart`, `rsmirnov` |
 | Descriptive statistics | `sum`, `prod`, `mean`, `weightedMean` (`weighted.mean`), `variance` (`var`), `sd`, `median`, `range`, `cumsum`, `cumprod`, `cummax`, `cummin`, `diff`, `quantile`, `IQR`, `fivenum`, `mad`, `rank`, `cov`, `cor`, `tabulate`, `table`, `unique`, `cut`, `findInterval`, contingency tables (`xtabs`, `ftable`, `addmargins`, `propTable` (`prop.table`), `marginTable` (`margin.table`)), `pretty`, `hist`, `ecdf`, `density`, `bwNrd0`, `bwNrd`, `qqnorm`, `qqline`, `ppoints`, `boxplotStats` (`boxplot.stats`), `lowess`, `scale`, `skewness`, `kurtosis`, `geometricMean`, `modes`, `meanAD`, `cv`; control charts (qcc): `qcc` (xbar, R, S, individual values, p, np, c, u, g), `shewhartRules`, `cusum`, `ewma`, `ewmaSmooth`, `ocCurves`, `processCapability`, `mqcc` (Hotelling's T2), `qccOverdispersionTest`, `paretoChart`, `qccGroups`, and the median chart `medianChart`; `medpolish` (Tukey's median polish) |
-| Data handling | `completeCases` (`complete.cases`), `naOmit` (`na.omit`), `subset`, `merge`, `rbind` and `cbind` of data frames, `tapply`, `split`, `aggregate`, `pivotLonger` and `pivotWider` (tidyr), `fromRows` and `toRows` (a data frame from an array of row objects and back); formula forms of the tests (`tTest("y ~ g", data)`, `kruskalTest`, `friedmanTest("y ~ w \| b", data)`, `corTest("~ x + y", data)`, ...) |
+| Data handling | `completeCases` (`complete.cases`), `naOmit` (`na.omit`), `naResid` (`naresid`; with the option `naAction` of the models and of the tests' formula forms, R's `na.action`: `"omit"`, `"exclude"`, `"fail"`), `subset`, `merge`, `rbind` and `cbind` of data frames, `tapply`, `split`, `aggregate`, `pivotLonger` and `pivotWider` (tidyr), `fromRows` and `toRows` (a data frame from an array of row objects and back); formula forms of the tests (`tTest("y ~ g", data)`, `kruskalTest`, `friedmanTest("y ~ w \| b", data)`, `corTest("~ x + y", data)`, ...) |
 | Hypothesis tests | `tTest`, `chisqTest`, `fisherTest`, `wilcoxTest`, `corTest`, `binomTest`, `poissonTest`, `propTest`, `mcnemarTest`, `varTest`, `bartlettTest`, `kruskalTest`, `friedmanTest`, `quadeTest`, `flignerTest`, `moodTest`, `onewayTest`, `shapiroTest`, `mantelhaenTest`, `ansariTest`, `ksTest`, `pairwiseTTest`, `pairwiseWilcoxTest`, `pairwisePropTest`, `aov` (one way, a fit whose table is `aovSummary`), `TukeyHSD`, `zTest`, `brunnerMunzelTest`, `tamhaneT2Test` (Tamhane's T2/T2'), `pageTest`, `grubbsTest`, `pgrubbs`, `qgrubbs`, `pAdjust` (`p.adjust`); R 4.6's `free1way` (`free1way.test`) with `free1waySummary`, `free1wayConfint`, `rfree1way` and `powerFree1wayTest` (`power.free1way.test`) |
 | More tests | `leveneTest`, `propTrendTest` (`prop.trend.test`), `jonckheereTest`, `cochranQTest`, `adTest`, `lillieTest`, `cvmTest`, `sfTest`, `pearsonTest` (car, DescTools, clinfun, nortest); `tTOST`, `tsumTOST`, `logTOST`, `wilcoxTOST`, `bootTTOST` (TOSTER: equivalence and minimal-effect tests, t, log, Wilcoxon and the bootstrap t) |
 | Contingency tables and proportions | `binomCI`, `binomDiffCI`, `binomRatioCI` (DescTools' `BinomCI`, `BinomDiffCI`, `BinomRatioCI`), `oddsRatio` (epitools, and epiR's score interval), `fisherTest(x, { midp: true })` (exact2x2), `boschlooTest` (Exact), `gTest`, `stuartMaxwellTest`, `goodmanKruskalGamma` (DescTools), `lblTest` (coin), `chisqTest(x, { nMinus1: true })` (Campbell's 'N − 1' test) and Freeman-Tukey residuals, `tost` (equivalence), `binomDiffEquivalenceTest` (score TOST of two proportions) |
 | Multiple comparisons | `dscfAllPairsTest` (Steel-Dwass), `kwAllPairsDunnTest`, `kwManyOneDunnTest`, `manyOneUTest` (Steel's many-one rank test), `dunnettTest`, `gamesHowellTest`, `tukeyTest`, `kwAllPairsConoverTest`, `kwManyOneConoverTest`, `kwAllPairsNemenyiTest`, `frdAllPairsConoverTest`, `frdAllPairsNemenyiTest`, `frdManyOneNemenyiTest`, `scheffeTest`, `williamsTest`, `shirleyWilliamsTest` (PMCMRplus), `scheffePostHoc` (DescTools's `ScheffeTest`), `dunnTest` (dunn.test), `glhtDunnett` (multcomp) |
 | Analysis of variance | `aov` and `aovSummary` with a formula (several factors, interactions, covariates, `Error()` strata), `anova` (`anova.lm`, sequential and model comparison), `Anova` (car: types II and III), `aovEz` (afex: repeated-measures and mixed designs, Greenhouse-Geisser and Huynh-Feldt corrections, generalized and partial eta squared), `mauchlyTest` (`mauchly.test`) |
 | Effect sizes and power | `cohensD`, `hedgesG` (effectsize, with exact confidence limits), `etaSquared`, `omegaSquared`, `epsilonSquared` (partial, generalized, from `anova` and `Anova` tables); `powerTTest`, `powerPropTest`, `powerAnovaTest` (`power.*.test`); `pwrTTest`, `pwrT2nTest`, `pwr2pTest`, `pwr2p2nTest`, `pwrPTest`, `pwrNormTest`, `pwrRTest`, `pwrChisqTest`, `pwrAnovaTest`, `pwrF2Test`, `esH`, `esW1`, `esW2`, `cohenES` (pwr) |
-| Sample size and power for trial designs | `epiSsequb`, `epiSsequc`, `epiSsninfb`, `epiSsninfc`, `epiSssupb`, `epiSssupc` (epiR: equivalence, non-inferiority and superiority for proportions and means), `epiSssimpleestb`, `epiSssimpleestc` (epiR: estimating a proportion or a mean), `powerPaired2x2` (exact paired McNemar power), `ssizePaired2x2` (its sample size), `ssizeCT`, `powerCT`, `ssizeEpi`, `powerEpi`, `numDEpi` (survival sample size and power, also from pilot data), `powerEpiInt`, `ssizeEpiInt` (an interaction in a Cox model), `powerStratify`, `ssizeStratify` (the stratified log-rank test) (powerSurvEpi), `ph2simon`, `ph2single` (Simon two-stage and single-stage designs), `gsdesignNormal`, `gsdesignBinomial`, `gsdesignSurvival` (group sequential designs) (clinfun) |
+| Sample size and power for trial designs | `epiSsequb`, `epiSsequc`, `epiSsninfb`, `epiSsninfc`, `epiSssupb`, `epiSssupc` (epiR: equivalence, non-inferiority and superiority for proportions and means), `epiSssimpleestb`, `epiSssimpleestc` (epiR: estimating a proportion or a mean), `powerPaired2x2` (exact paired McNemar power), `ssizePaired2x2` (its sample size), `ssizeCT`, `powerCT`, `ssizeEpi`, `powerEpi`, `numDEpi` (survival sample size and power, also from pilot data), `powerEpiInt`, `ssizeEpiInt` (an interaction in a Cox model), `powerStratify`, `ssizeStratify` (the stratified log-rank test) (powerSurvEpi), `ph2simon`, `ph2single` (Simon two-stage and single-stage designs), `gsdesignNormal`, `gsdesignBinomial`, `gsdesignSurvival` (group sequential designs) (clinfun), `twoSampleProportionEquality`, `twoSampleProportionEquivalence`, `twoSampleProportionNis`, `twoSampleMeanEquality`, `twoSampleMeanEquivalence`, `twoSampleMeanNis`, `twoSampleSurvivalEquality`, `twoSampleSurvivalEquivalence`, `twoSampleSurvivalNis`, `coxEquality`, `coxEquivalence`, `coxNis`, `mcnemarSampleSize` (`McNemar.Test`) (TrialSize: equality, equivalence, non-inferiority and superiority of proportions, means, exponential hazards with an accrual period and Cox models, and McNemar's test; 1.44.0), `wpRmanova` (`wp.rmanova`), `wpCorrelation` (`wp.correlation`) (WebPower: repeated-measures ANOVA and correlation), `selectionDesign` (the randomized phase II selection design, Simon, Wittes and Ellenberg 1985) |
 | Linear models | `lm` (a formula and a data frame, or a matrix, with the `summary` quantities), `modelMatrix` (`model.matrix`), `confint`, `predict`, `lmHatvalues`, `lmRstandard`, `lmRstudent`, `lmCooksDistance`, influence diagnostics (`lmInfluence` (`lm.influence`), `lmDfbeta`, `lmDfbetas`, `lmDffits`, `lmCovratio`, `lmInfluenceMeasures` (`influence.measures`)); `glm` (a formula and a data frame, or a matrix; every family and link of R's `stats`) with `glmSummary` (`summary.glm`), `svyglm` (`survey::svyglm` for inverse probability weights: design-based standard errors), `glmResiduals` (the four kinds), `glmHatvalues`, `glmRstandard`, `glmCooksDistance`, the influence diagnostics of R 4.6 (`glmInfluence`, `glmDfbeta`, `glmDfbetas`, `glmDffits`, `glmCovratio`, `glmRstudent`, `glmInfluenceMeasures`), `glmPredict` (with standard errors), `glmConfint` (profile likelihood, exact limits), `glmAnova` (`anova.glm`); `vcovHC`, `vcovCL` (sandwich: HC0 to HC5, one-way and multi-way clustered), `coeftest`, `coefci` (lmtest); `step`, `stepAIC` (stepwise selection by AIC or BIC for lm and glm), `drop1`, `add1`, `extractAIC` |
 | Model formulas | in every function that takes a formula: R's calls `log()`, `sqrt()`, `exp()`, `I()`, `poly()`, `ns()`, `bs()`, `scale()`, `factor()`, `offset()`, transformed responses and `.`, with predictions on new data that reuse the fitted bases (safe prediction); `Surv(time, status) ~ x + strata(g) + cluster(id)` for `coxph`, `survfit` and `survreg` ([model formulas](docs/formulas.md)) |
 | Survival analysis | `survdiff` (log-rank and the G-rho family), `survfit` (Kaplan-Meier and Nelson-Aalen/Fleming-Harrington cumulative hazards, weights (also inverse probability weights), robust standard errors, confidence intervals, medians, restricted means and counting-process data), `rmst2` (unadjusted and covariate-adjusted restricted mean survival time and time lost), `coxph` (Cox regression: Efron and Breslow ties, case weights, strata, Wald, likelihood-ratio and score tests, counting-process data, robust variance and `cluster`), `coxphResiduals` (score, dfbeta and dfbetas residuals), `survfitCoxph` (adjusted survival curves of a Cox fit for covariate profiles: `survfit(coxph, newdata)`), `clogit` (conditional logistic regression for matched sets: exact and approximate likelihoods), `coxZph` (proportional-hazards tests), `cuminc` and `timepoints` (cumulative incidence and Gray's tests), `crr` and `predictCrr` (Fine-Gray regression, also with censoring groups, and predictions), `survreg`, `survregPredict` and `survregResiduals` (parametric accelerated-failure-time regression); frailty terms in `coxph` (gamma and gaussian, the methods em, reml, aic, df and fixed), `tt()` terms (time-transformed covariates) and `strata()` interactions; `survSplit`, `tmerge`, `tmergeCounts` (counting-process data) |
@@ -261,11 +261,12 @@ Only in their own subpath (`@numero-uno-jpn/rstats/<area>`, `dist/<area>.js` on 
 - [R functions in rStats.js](docs/r-functions.md): the rStats.js name of each R function (`t.test` → `tTest`).
 - [Guide for JavaScript developers](docs/guide-for-js-developers.md): R's way of writing an analysis (data frames,
   missing values, factors, formulas), with a worked example.
-- [Analysis guide](docs/guide/README.md): common analyses with R and rStats.js side by side, in 14 chapters (comparing
+- [Analysis guide](docs/guide/README.md): common analyses with R and rStats.js side by side, in 15 chapters (comparing
   groups, models and estimated marginal means, ordinal responses, survival, meta-analysis, post-hoc tests and
   agreement, influence and contingency tables, smoothing, optimisation, spectra and state-space models, splines and
   ANOVA tables, and printing results: [how `format` and `print` differ from R's print](docs/guide/12-printing-results.md),
-  counts with overdispersion and negative binomial regression, and missing values with `naAction`).
+  counts with overdispersion and negative binomial regression, missing values with `naAction`, and sample size and
+  power with a map from the menus of EZR and ReactiveStat).
 - [Model formulas](docs/formulas.md): R's calls in a formula (`log()`, `poly()`, `ns()`, `Surv()`, ...) and safe
   prediction.
 - [Plotting the results](docs/plotting.md): the plot data of `/plot` with Observable Plot and Plotly.js.
@@ -322,22 +323,22 @@ removed. Approximate sizes after minification and gzip:
 | `pnorm` | 1.6 KB |
 | `setSeed`, `rnorm` | 2.0 KB |
 | `solve` / `svd` / `eigen` | 2.4 / 2.4 / 5.1 KB |
-| `wilcoxTest` / `fisherTest` / `tTest` | 27.2 / 28.1 / 40.1 KB |
-| `qbeta` / `pt` and `qt` | 43.8 / 40.3 KB |
-| `glm` and `glmSummary` / `glm` with all its methods | 50.1 / 68.1 KB |
-| `lmer` (from `/mixed`) / with `lmerSummary`, `lmerContest`, `lmerAnova` | 28.3 / 78.7 KB |
+| `wilcoxTest` / `fisherTest` / `tTest` | 27.2 / 28.1 / 40.2 KB |
+| `qbeta` / `pt` and `qt` | 43.9 / 40.4 KB |
+| `glm` and `glmSummary` / `glm` with all its methods | 50.2 / 68.2 KB |
+| `lmer` (from `/mixed`) / with `lmerSummary`, `lmerContest`, `lmerAnova` | 28.3 / 78.8 KB |
 | `glmer` (from `/mixed`) / with `glmerSummary`, `glmerAnova`, `glmerPredict` | 57.3 / 77.2 KB |
 | `polr` / `rlm` / `nls` (from `/regression`) | 58.4 / 23.1 / 9.0 KB |
 | `clm` (from `/regression`) / with all its methods; `clmm` with all its methods (from `/mixed`) | 30.2 / 67.6; 74.7 KB |
 | `coxme` with all its methods (from `/mixed`) | 57.2 KB |
 | `rmaMh` and `rmaPeto` / `rmaMv` with its methods / `rmaGlmm` (from `/tests`) | 32.8 / 76.5 / 110.3 KB |
-| the Conover and Nemenyi tests / `varRoc`, `covRoc` and `powerRocTest` (from `/tests`) | 52.1 / 17.7 KB |
+| the Conover and Nemenyi tests / `varRoc`, `covRoc` and `powerRocTest` (from `/tests`) | 52.2 / 17.7 KB |
 | the influence diagnostics of lm and glm (from `/tests`) | 48.9 KB |
 | `loess` with its methods / `smoothSpline` with its predictions (from `/smoothing`) | 44.0 / 4.3 KB |
 | `nlm`, `nlminb` and `constrOptim` (from `/numerics`) / `mle` with its methods (from `/regression`) | 17.2 / 25.8 KB |
 | `fft` and `specPgram` / `structTS` with `tsSmooth` (from `/timeseries`) | 4.3 / 15.3 KB |
 | `bs`, `ns` and `interpSpline` (from `/smoothing`) / `free1way` with its summary, intervals and power (from `/tests`) | 3.8 / 58.2 KB |
-| everything in the main entry point (`dist/rstats.js`) | 510.9 KB |
+| everything in the main entry point (`dist/rstats.js`) | 514.6 KB |
 | everything in `/emmeans` | 122.7 KB |
 
 (`npm run size` measures these.)
@@ -347,7 +348,7 @@ Each area is also a subpath export, for importing one area without the rest:
 `predict`, and `glm` with its methods), `/linalg`, `/descriptive`, `/numerics` and `/special` (these six make up
 the main entry point), and `/mixed` (`lmer`, `glmer` and their methods), `/regression` (`polr`, `rlm`, `nls`, `rq`,
 `geeglm`, `glmnet`, `multinom`, `tobit`, `betareg`, ... and their methods), `/multivariate`, `/timeseries`,
-`/smoothing`, `/causal`, `/plot`, `/emmeans`, `/io` (reading SAS, SPSS and Excel files), `/format` (readable output) and `/locales` (more languages for it); these last eleven areas are only available
+`/smoothing`, `/causal`, `/plot`, `/emmeans`, `/io` (reading CSV and other delimited text, Excel, SPSS, SAS and Stata files), `/format` (readable output) and `/locales` (more languages for it); these last eleven areas are only available
 this way, not from the main entry point.
 
 Without a bundler, load the single-file build `dist/rstats.js` (one minified ES module with every
@@ -356,7 +357,7 @@ function of the main entry point, that is, all but those of `/mixed`, `/regressi
 
 ```html
 <script type="module">
-  import { pnorm } from "https://cdn.jsdelivr.net/npm/@numero-uno-jpn/rstats@1.43.0/dist/rstats.js";
+  import { pnorm } from "https://cdn.jsdelivr.net/npm/@numero-uno-jpn/rstats@1.44.0/dist/rstats.js";
   console.log(pnorm(1.96)); // ≈ 0.9750021049
 </script>
 ```

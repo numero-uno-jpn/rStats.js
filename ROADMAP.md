@@ -29,6 +29,15 @@ against R and are not a priority.
 
 ## Status
 
+1.44.0: sample size and power, so that the sample-size menus of EZR and ReactiveStat are covered (EZR as a list of
+what to cover, not of numbers to reproduce: the user, 2026-12-11): TrialSize's comparison trials (proportions, means,
+exponential hazards with an accrual period, Cox models; equality, equivalence, non-inferiority and superiority) and
+McNemar's test, WebPower's repeated-measures ANOVA and correlation, and the randomized phase II selection design;
+compared with R on 5370 cases and on covering arrays (1962 cases, the area ssize); the analysis guide's chapter 15 with
+a map from EZR's and ReactiveStat's menus. Also fixed: `pbeta` near b = 1.4 and 1.8 with a large a (up to 3e-9),
+`format`'s translation of t.test's formula-form names (since 1.39.0), and the documents brought up to date (the guide
+for JavaScript developers, the API reference's front page, accuracy, one term each in Japanese).
+
 1.43.0: missing values: R's `na.action` ("omit", "exclude", "fail") on 24 fitting functions and the formula
 forms of 13 tests, `naResid`, missing group labels dropped as R drops an NA of a factor, missing values in data frames,
 new data and time series; comparisons with R on covering arrays of the placement of missing values (4664 cases);
@@ -85,7 +94,7 @@ list of functions is in the [README](README.md#what-is-included), the R function
 | Descriptive statistics and data | R's summaries (`quantile` with nine types, `rank`, `cov`/`cor`, `table`, `cut`, `hist`, `ecdf`, `scale`, `density`, `lowess`, ...), e1071's and DescTools' (`skewness`, `kurtosis`, `geometricMean`, ...); data frames (`completeCases`, `subset`, `merge`, `aggregate`, `pivotLonger`, `pivotWider`, `fromRows`, ...); control charts (qcc: Shewhart charts, cusum, ewma, OC curves, process capability, T2; 1.18.0); contingency tables (`xtabs`, `ftable`, `addmargins`, `prop.table`, `margin.table`; 1.29.0); `medpolish` (1.33.0) |
 | Hypothesis tests | R's `htest` functions (t, chi-squared, Fisher, Wilcoxon, correlation, binomial, Poisson, proportions, McNemar, variance, Bartlett, Kruskal-Wallis, Friedman, Quade, Fligner, Mood, Welch's ANOVA, Shapiro-Wilk, Mantel-Haenszel, Ansari, Kolmogorov-Smirnov, the `pairwise*` tests, `p.adjust`) with formula interfaces; Brunner-Munzel, Levene, Jonckheere, Cochran's Q, nortest, TOSTER's equivalence tests (t, and log, Wilcoxon and the bootstrap t from 1.35.0), Tamhane's T2, Page, Grubbs; contingency tables and proportions (DescTools' and exact2x2's intervals and tests, Boschloo, G-test, Stuart-Maxwell, ...); R 4.6's `free1way.test` with `rfree1way` and `power.free1way.test` (1.33.0) |
 | Multiple comparisons | PMCMRplus (Steel-Dwass, Dunn, Steel, Dunnett, Games-Howell, Tukey; Conover's and Nemenyi's tests after Kruskal-Wallis and Friedman, Williams's and Shirley-Williams's trend tests, Scheffé, 1.28.0), DescTools's ScheffeTest (1.28.0), `dunnTest`, multcomp's Dunnett (exact), `TukeyHSD` |
-| Effect sizes, power and sample size | effectsize (Cohen's d, Hedges' g, eta, omega and epsilon squared with exact limits), `power.*.test`, pwr; epiR's trial designs and simple estimation (1.35.0), exact2x2's `powerPaired2x2` with a sample-size search (1.35.0), powerSurvEpi (the pilot-data, interaction and stratified forms in 1.35.0), clinfun's `ph2simon`, `ph2single` and group sequential designs (1.35.0) |
+| Effect sizes, power and sample size | effectsize (Cohen's d, Hedges' g, eta, omega and epsilon squared with exact limits), `power.*.test`, pwr; epiR's trial designs and simple estimation (1.35.0), exact2x2's `powerPaired2x2` with a sample-size search (1.35.0), powerSurvEpi (the pilot-data, interaction and stratified forms in 1.35.0), clinfun's `ph2simon`, `ph2single` and group sequential designs (1.35.0); TrialSize's comparison trials and McNemar's test, WebPower's `wp.rmanova` and `wp.correlation`, the randomized phase II selection design (1.44.0) |
 | Model formulas | R's calls in every formula entry point (`log()`, `poly()`, `ns()`, `bs()`, `scale()`, `factor()`, `offset()`, transformed responses, `.`) with safe prediction on new data; `Surv()`, `strata()` and `cluster()` in coxph, survfit, survreg and coxZph (1.22.0; [docs/formulas.md](docs/formulas.md)) |
 | Linear models and analysis of variance | `lm`, `glm` (every family and link) with their summaries, residuals, influence measures, predictions, profile `confint` and `anova`; `aov` with `Error()` strata, car's `Anova` (types II and III), afex's `aov_ez`, `mauchly.test`; sandwich's `vcovHC`, `vcovCL` and lmtest's `coeftest`; `step`, `stepAIC`, `drop1`, `add1` (1.15.0); survey's `svyglm`; the influence diagnostics (`influence.measures`, `dfbeta`, `dfbetas`, `dffits`, `covratio`, `lm.influence`; 1.29.0); `model.tables`, `se.contrast` (also with `Error()` strata), `proj`, `replications`, `alias`, `dummy.coef` (1.33.0) |
 | Estimated marginal means | emmeans' `emmeans`, `ref_grid`, `contrast` (twelve methods, interaction and simple contrasts), `pairs`, `emtrends`, `joint_tests`, `regrid` and the summaries with all the adjustments (tukey, scheffe, sidak, bonferroni, dunnettx, mvt, p.adjust's) for lm, aov, glm, manova, lmer and glmer; the response scale (probabilities, rates, odds ratios); pbkrtest's Kenward-Roger df and adjusted covariance (`kenwardRoger`) (1.23.0, `/emmeans`); equivalence, non-inferiority and non-superiority tests (`delta`), nested factors (`nesting`) and `exclude`/`include` (1.24.0); clm, clmm and polr fits with the ordinal modes (1.25.0); coxph and coxme fits (1.26.0); bias-adjusted back-transformations, two-sided specs, `mult.levs`, counterfactuals, the "(confounded)" rows of joint tests and the comparison arrows (1.35.0) |
@@ -170,6 +179,9 @@ regression: MASS's `glm.nb` and its family, without lme4's `glmer.nb`. Done in 1
 `boot.ci`) and generalised additive models (mgcv's `gam`), their order among themselves not decided. Smaller
 candidates found in 1.42.0: car's `Anova` for glm fits (rStats.js's `Anova` takes lm fits only), survey's `svyglm`
 with the negative binomial family (D1418), glm's halving that can report convergence short of the minimum (D1419).
+Then (1.44.0, the user, 2026-12-11) **sample size and power** to cover EZR's and ReactiveStat's menus: TrialSize,
+WebPower and the selection design. Done in 1.44.0. G*Power's whole range, ReactiveStat's next aim, is a candidate for a
+later version.
 
 ## Left out by decision
 

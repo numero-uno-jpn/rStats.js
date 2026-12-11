@@ -547,6 +547,13 @@ const terms: Record<string, string> = {
   "Multiple regression power calculation": "Power-Berechnung für die multiple Regression",
   "Mean power calculation for normal distribution with known variance": "Power-Berechnung für den Mittelwert einer Normalverteilung mit bekannter Varianz",
   "Difference of proportion power calculation for binomial distribution (arcsine transformation)": "Power-Berechnung für die Differenz zweier Anteile bei Binomialverteilung (Arcsin-Transformation)",
+  // WebPower and the selection design (1.44.0)
+  "Repeated-measures ANOVA analysis": "Poweranalyse der Varianzanalyse mit Messwiederholung",
+  "Power for correlation": "Power für Korrelation",
+  "Power analysis for between-effect test": "Poweranalyse für den Test des Zwischensubjekteffekts",
+  "Power analysis for within-effect test": "Poweranalyse für den Test des Innersubjekteffekts",
+  "Power analysis for interaction-effect test": "Poweranalyse für den Test des Interaktionseffekts",
+  "Randomized phase II selection design (Simon, Wittes and Ellenberg 1985)": "Randomisiertes Phase-II-Selektionsdesign (Simon, Wittes and Ellenberg 1985)",
   "difference of proportion power calculation for binomial distribution (arcsine transformation)": "Power-Berechnung für die Differenz zweier Anteile bei Binomialverteilung (Arcsin-Transformation)",
   "proportion power calculation for binomial distribution (arcsine transformation)": "Power-Berechnung für Anteile bei Binomialverteilung (Arcsin-Transformation)",
   "approximate correlation power calculation (arctangh transformation)": "Näherungsweise Power-Berechnung für Korrelationen (Arctanh-Transformation)",
@@ -562,6 +569,9 @@ const terms: Record<string, string> = {
   "mean difference": "Mittelwertdifferenz",
   mean: "Mittelwert",
   "mean of x": "Mittelwert von x",
+  // t.test's formula form names its groups (patterns: the parts in braces are kept as they are)
+  "difference in means between group {a} and group {b}": "Mittelwertdifferenz zwischen Gruppe {a} und Gruppe {b}",
+  "mean in group {a}": "Mittelwert in Gruppe {a}",
   "mean of y": "Mittelwert von y",
   "mean of the differences": "Mittelwert der Differenzen",
   "mean difference (x - y)": "Mittelwertdifferenz (x - y)",

@@ -74,6 +74,10 @@ const ALLOWED_PACKAGES = new Set([
   // survRM2 (the reference of the tests area's rmst2; in the oracle image): 1.35.1 P3v, added while the owner was away,
   // as recommended (the integrator's decision of 2026-12-05). Its public functions are only called
   "survRM2",
+  // TrialSize and WebPower (the references of 1.44.0's sample sizes and powers: the comparison trials, McNemar's test,
+  // repeated-measures ANOVA and correlation; in the oracle image): the owner's decision of 2026-12-11. GPL: their public
+  // functions are only called and their help pages read as text, their source is not read
+  "TrialSize", "WebPower",
 ]);
 
 /**

@@ -31,6 +31,28 @@ rStats.js が意図して R と異なるケースは、テストファイルで�
 - **混合モデル (`lmer`):** lme4 の推定値は最適化が止まった点で、θ では最適点から相対でおおむね 1e-9〜1e-5 離れています。そのため fixture には、厳密な最適点での参照値を持たせています。oracle (`oracle/lmer.R`、`lmermore.R`、`lmerboundary.R`) は lme4 の θ から出発し、基準の勾配が 0 になる点を 128 ビットの演算 (Rmpfr。基準は論文の式を密行列で、勾配は中心差分で) のニュートン法で求めます。最適点が境界上にある要素は、そこでの片側の微分が正であることを確かめてから 0 に固定します。そのうえで、その θ ですべての結果の項目を計算します。与えた θ での逸脱度 (`lmerDeviance`) には 200 ビットの参照値があります。構造 (`lmerTerms`: 計画行列、Z、共分散の因子の配置) は lme4 と完全に一致させます。
 - **線形代数:** `solve` と行列式には、gmp の有理数で計算した厳密な参照値があります (どの double も有理数で正確に表せます)。分解はそうではなく、後退誤差と直交性で確かめます (下記参照)。
 
+## 照合する入力
+
+上の fixture は、各関数を書くときに用意したケースです。手で書いていない入力は、さらに 4 つの層で確かめています。
+
+- **オプションと入力の軸の網羅の配列** (1.35.1 から)。R に対応のある公開の関数はすべて、オプションの水準と入力の種類
+  (小さい n と大きい n、同順位、重み、欠測値、極端な尺度など) のすべての対と、関係するオプションの組の中のすべての
+  3 つ組を含む配列で R と照合します (`experiments/fuzz1351-<area>-<group>.R` を x86_64 の R で実行。試験は
+  `test/fuzz1351-*.test.ts`)。`node scripts/fuzz-coverage.mjs` が配列の届く範囲を数え、関数・オプション・オプションの値の
+  どれかが未照合のあいだ `test/fuzzCoverage.test.ts` は落ちます。新しい関数は、その版を公開する前にこの方法で照合します
+  ([CONTRIBUTING](../../CONTRIBUTING.md))。
+- **欠測値** (1.43.0): 同じ配列で、関数がデータを受けるそれぞれの場所に `NaN` と `null` を入れ、`naAction` の
+  `"omit"`・`"exclude"`・`"fail"` で照合 (`experiments/fuzz1351-na-*`)。
+- **端** (1.40.2): R が方法を切り替える大きさ (その両側)、1e±300 近くのデータ、大きな共通部分 (1e15 に小さな散らばり)、
+  退化した入力を、すべての分野で (`test/edgeall.test.ts` と `experiments/edgeall-log.md`)。
+- **R を使わない不変性の監査** (1.40.2): 配列のケースのデータを 2 のべきで拡大・縮小し、定数でずらし (どちらも誤差なし)、
+  答えの各数が、中くらいの大きさで従う規則どおりかを確かめます (`test/helpers/metamorphic.ts`、
+  `test/helpers/scaleInvariance.ts`)。R が参照値を出せない所で、黙って桁を失う・溢れる結果を見つけます。
+
+試験は macOS (arm64) と、CI の Linux (x86_64) の Node 22・24 で流します。結果の最後のビットが両者で違うことがある
+ので、照合はそれを許し、公開の前に `scripts/linux-test.sh` で
+Linux x86_64 の Docker でも試験を流します。
+
 ## 許容誤差
 
 | 分野 | 相対許容誤差 |
@@ -98,7 +120,7 @@ R の `qnbinom` は 13 個の入力で終了しません (例: `qnbinom(-1, 0.5,
 - **Temme の展開をその領域全体で double-double の逸脱度から** (`src/special/igam.ts`)。xsf の領域 (20 < a < 200 で |x − a| / a < 0.3、それより大きい a で 4.5 標準偏差以内) では、丸めた η から erfc と e^(−a η²/2) を作っていたため最大約 35 eps ずれていました (`pgamma(256.71, 199, lower.tail = FALSE)` が 22 eps、R は 0.2 eps)。小さいほうの裾を、その外側と同じく double-double の逸脱度から作るようにし、約 4 eps 以内になりました (1.2.0)。
 - **小さな件数のポアソン因子** (`src/special/loader.ts`)。a < 0.01 では x^a e^−x / Γ(a + 1) を e^−x e^(a log x − lgamma1p(a)) で計算します。Loader の形では stirlerr(a) と log(2πa) が打ち消し合い、最大約 50 eps ずれていました (`pgamma(100, 1e-100, lower.tail = FALSE)` が 51 eps、R は 52 eps) (1.2.0)。
 - **大きなパラメータでは一様漸近展開** (`src/special/incbetTemme.ts`)。ab/(a + b) >= 25 で、x が展開の収束する範囲にあるとき、不完全ベータ関数は Temme の展開を使います。指数は Loader の二項密度と同じ double-double の逸脱度です。裾では、erfc の項と補正項の桁落ちを避けるために式を組み替えた形を使います ([performance.md](performance.md) を参照)。
-- **一方のパラメータが大きく他方が小さいときの漸近展開** (`src/special/incbetLargeA.ts`)。a >= 15、b <= 40 で x が中央部にあるとき、u = −(a + (b − 1)/2) log x の不完全ガンマ関数による DiDonato と Morris の展開が連分数に代わります。前因子は Loader の二項密度と同じ double-double の逸脱度から作り、u は double-double で作り、先頭の不完全ガンマ関数は後ろから評価して double-double で仕上げる連分数で求めます (`igam.ts` の前向きの評価は小さな u では早く止まりすぎます)。そのため、これを通るケースは 1.2e-15 以内です ([performance.md](performance.md) を参照)。
+- **一方のパラメータが大きく他方が小さいときの漸近展開** (`src/special/incbetLargeA.ts`)。a >= 15、b <= 40 で x が中央部にあるとき、u = −(a + (b − 1)/2) log x の不完全ガンマ関数による DiDonato と Morris の展開が連分数に代わります。前因子は Loader の二項密度と同じ double-double の逸脱度から作り、u は double-double で作り、先頭の不完全ガンマ関数は後ろから評価して double-double で仕上げる連分数で求めます (`igam.ts` の前向きの評価は小さな u では早く止まりすぎます)。そのため、これを通るケースは 1.2e-15 以内です ([performance.md](performance.md) を参照)。展開の係数は実数の零点 (b = 7/5、9/5 など) を持つ b の多項式です。1.44.0 から、級数は許容誤差を下回る項が 2 つ続いたときだけ止まり、係数が 0 になっても早く止まりません (それまでは b が 1.4 の近くで最大 3e-9、1.8 の近くで 4e-14 ずれていました。`oracle/pbetaPnZeros.R`、Rmpfr の参照値つき)。
 - **両側の裾をそれぞれ直接計算し**、決して 1 − (反対側の裾) としては求めません。級数の補数 1 − I_x(a, b) には引き算を含まない式を使います。
 - **lgamma(b + a) − lgamma(b) を引き算なしで** (`src/special/lgammaDiff.ts`)。a ≪ b のときに使い、`lbeta`、前置因子、級数の補数で利用します。lgamma の零点 (1 と 2) の近くでは lgamma1p を使います (xsf の式は x = 1 + 1e-10 で相対誤差 6e-7 になります)。
 - **分位点のソルバー** (`src/internal/invert.ts`)。u = log x で Newton/Halley 反復を行い、|log x| が大きいときは x そのもので仕上げます (そのときは u での刻みが x の精度を制限するため)。丸めのために動かない刻みは収束とみなします。`qlnorm` は、z の丸めが sdlog |z| 倍に拡大されるため、正規分布の分位点に double-double の Newton 補正を 1 回かけます。`qgeom` は閉じた式を使います。離散分布の二分探索は、答えが 2^53 を超えたら止めます。

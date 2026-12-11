@@ -547,6 +547,13 @@ const terms: Record<string, string> = {
   "Multiple regression power calculation": "calcul de la puissance de la régression multiple",
   "Mean power calculation for normal distribution with known variance": "calcul de la puissance pour la moyenne d'une loi normale à variance connue",
   "Difference of proportion power calculation for binomial distribution (arcsine transformation)": "calcul de la puissance pour la différence de proportions d'une loi binomiale (transformation arcsinus)",
+  // WebPower and the selection design (1.44.0)
+  "Repeated-measures ANOVA analysis": "analyse de puissance de l'ANOVA à mesures répétées",
+  "Power for correlation": "puissance pour une corrélation",
+  "Power analysis for between-effect test": "analyse de puissance du test de l'effet inter-sujets",
+  "Power analysis for within-effect test": "analyse de puissance du test de l'effet intra-sujets",
+  "Power analysis for interaction-effect test": "analyse de puissance du test de l'effet d'interaction",
+  "Randomized phase II selection design (Simon, Wittes and Ellenberg 1985)": "plan de sélection randomisé de phase II (Simon, Wittes and Ellenberg 1985)",
   "difference of proportion power calculation for binomial distribution (arcsine transformation)": "calcul de la puissance pour la différence de proportions d'une loi binomiale (transformation arcsinus)",
   "proportion power calculation for binomial distribution (arcsine transformation)": "calcul de la puissance pour une proportion d'une loi binomiale (transformation arcsinus)",
   "approximate correlation power calculation (arctangh transformation)": "calcul approché de la puissance pour la corrélation (transformation arctanh)",
@@ -562,6 +569,9 @@ const terms: Record<string, string> = {
   "mean difference": "différence de moyennes",
   mean: "moyenne",
   "mean of x": "moyenne de x",
+  // t.test's formula form names its groups (patterns: the parts in braces are kept as they are)
+  "difference in means between group {a} and group {b}": "différence de moyennes entre le groupe {a} et le groupe {b}",
+  "mean in group {a}": "moyenne dans le groupe {a}",
   "mean of y": "moyenne de y",
   "mean of the differences": "moyenne des différences",
   "mean difference (x - y)": "différence de moyennes (x - y)",

@@ -547,6 +547,13 @@ const terms: Record<string, string> = {
   "Multiple regression power calculation": "多元回归的功效计算",
   "Mean power calculation for normal distribution with known variance": "已知方差的正态分布均值的功效计算",
   "Difference of proportion power calculation for binomial distribution (arcsine transformation)": "二项分布比例差的功效计算 (反正弦变换)",
+  // WebPower and the selection design (1.44.0)
+  "Repeated-measures ANOVA analysis": "重复测量方差分析的功效分析",
+  "Power for correlation": "相关系数的功效",
+  "Power analysis for between-effect test": "组间效应检验的功效分析",
+  "Power analysis for within-effect test": "组内效应检验的功效分析",
+  "Power analysis for interaction-effect test": "交互效应检验的功效分析",
+  "Randomized phase II selection design (Simon, Wittes and Ellenberg 1985)": "随机化 II 期选择设计 (Simon, Wittes and Ellenberg 1985)",
   "difference of proportion power calculation for binomial distribution (arcsine transformation)": "二项分布比例差的功效计算 (反正弦变换)",
   "proportion power calculation for binomial distribution (arcsine transformation)": "二项分布比例的功效计算 (反正弦变换)",
   "approximate correlation power calculation (arctangh transformation)": "相关系数的近似功效计算 (反双曲正切变换)",
@@ -562,6 +569,9 @@ const terms: Record<string, string> = {
   "mean difference": "均值差",
   mean: "均值",
   "mean of x": "x 的均值",
+  // t.test's formula form names its groups (patterns: the parts in braces are kept as they are)
+  "difference in means between group {a} and group {b}": "{a} 组与 {b} 组的均值之差",
+  "mean in group {a}": "{a} 组的均值",
   "mean of y": "y 的均值",
   "mean of the differences": "差值的均值",
   "mean difference (x - y)": "均值差 (x - y)",

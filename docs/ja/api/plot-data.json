@@ -547,7 +547,7 @@
   "blandAltmanPlotData.meta.two#summary": {
     "hash": "de9a6e1f3fc6",
     "en": "The multiple of the standard deviation in the limits of agreement.",
-    "ja": "一致限界で使う標準偏差の倍数です。"
+    "ja": "一致の限界で使う標準偏差の倍数です。"
   },
   "blandAltmanPlotData.meta.xLabel#summary": {
     "hash": "9ec3ebaf3c97",

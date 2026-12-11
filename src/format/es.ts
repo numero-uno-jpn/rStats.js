@@ -547,6 +547,13 @@ const terms: Record<string, string> = {
   "Multiple regression power calculation": "Cálculo de potencia de la regresión múltiple",
   "Mean power calculation for normal distribution with known variance": "Cálculo de potencia para la media de una distribución normal con varianza conocida",
   "Difference of proportion power calculation for binomial distribution (arcsine transformation)": "Cálculo de potencia para la diferencia de proporciones de una distribución binomial (transformación arcoseno)",
+  // WebPower and the selection design (1.44.0)
+  "Repeated-measures ANOVA analysis": "análisis de potencia del ANOVA de medidas repetidas",
+  "Power for correlation": "potencia para una correlación",
+  "Power analysis for between-effect test": "análisis de potencia de la prueba del efecto entre sujetos",
+  "Power analysis for within-effect test": "análisis de potencia de la prueba del efecto intrasujetos",
+  "Power analysis for interaction-effect test": "análisis de potencia de la prueba del efecto de interacción",
+  "Randomized phase II selection design (Simon, Wittes and Ellenberg 1985)": "diseño de selección aleatorizado de fase II (Simon, Wittes and Ellenberg 1985)",
   "difference of proportion power calculation for binomial distribution (arcsine transformation)": "cálculo de potencia para la diferencia de proporciones de una distribución binomial (transformación arcoseno)",
   "proportion power calculation for binomial distribution (arcsine transformation)": "Cálculo de potencia para la proporción de una distribución binomial (transformación arcoseno)",
   "approximate correlation power calculation (arctangh transformation)": "Cálculo de potencia aproximado para la correlación (transformación arcotangente hiperbólica)",
@@ -562,6 +569,9 @@ const terms: Record<string, string> = {
   "mean difference": "diferencia de medias",
   mean: "media",
   "mean of x": "media de x",
+  // t.test's formula form names its groups (patterns: the parts in braces are kept as they are)
+  "difference in means between group {a} and group {b}": "diferencia de medias entre el grupo {a} y el grupo {b}",
+  "mean in group {a}": "media en el grupo {a}",
   "mean of y": "media de y",
   "mean of the differences": "media de las diferencias",
   "mean difference (x - y)": "diferencia de medias (x - y)",

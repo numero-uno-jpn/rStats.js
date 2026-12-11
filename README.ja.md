@@ -16,7 +16,7 @@ JavaScript とブラウザで使える、R と互換の統計関数のライブ�
 - **どこでも動きます。** ESM のみで、依存パッケージはなく、Node 専用の API も使っていません。
   tree-shaking が効きます (`pnorm` だけなら gzip で 1.6 KB)。
 
-状態: **1.43.0。** R の stats パッケージの数値計算の中心
+状態: **1.44.0。** R の stats パッケージの数値計算の中心
 (分布・記述統計・検定・線形モデル・特殊関数・数値計算・線形代数の基本) を、R と同じ結果でカバーすることを目指しています。その先の、医学・心理学の研究の分析 (回帰モデル・生存時間解析・
 メタ分析・多変量解析・時系列・因果推論・描画用のデータ) も扱います。済んだことと対象外のことは
 [ROADMAP.ja.md](ROADMAP.ja.md)、変更履歴は [CHANGELOG.md](CHANGELOG.md) (英語) にあります。
@@ -220,18 +220,18 @@ eigen([[2, 1], [1, 3]]).values;     // ≈ [3.618033989, 1.381966011]
 | 分布 (d/p/q) | 正規、t、カイ二乗、F、ベータ、ガンマ、二項、ポアソン、一様、指数、対数正規、ロジスティック、コーシー、ワイブル、幾何、負の二項、超幾何、Wilcoxon の符号付き順位と順位和、スチューデント化された範囲 (`ptukey`, `qtukey`)、2 標本 Smirnov 統計量 (`psmirnov`, `qsmirnov`、同順位つきも厳密)、一致の確率 (`pbirthday`, `qbirthday`)、非心カイ二乗・t・F・ベータ (`ncp`)。多項分布の確率 (`dmultinom`)。多変量正規分布と多変量 t 分布 (`pmvnorm`・`pmvt`・`qmvnorm`・`qmvt`、mvtnorm)。逆ガンマ、Kumaraswamy、Pareto、三角、Laplace (extraDistr) と逆正弦。`distSummary` (平均・分散・標準偏差・中央値・最頻値・歪度・尖度) |
 | 乱数 | `setSeed` (`set.seed`), `RNGkind` (Mersenne-Twister と L'Ecuyer-CMRG、`sample.kind` の Rejection と Rounding), `getRandomSeed`/`setRandomSeed` (`.Random.seed`), `nextRNGStream`/`nextRNGSubStream` (`parallel`), 26 個の `r*` 関数, `sample`, `sampleInt` (`sample.int`), `r2dtable`, `mvrnorm` (`MASS::mvrnorm`), `rWishart`, `rsmirnov` |
 | 記述統計 | `sum`, `prod`, `mean`, `weightedMean` (`weighted.mean`), `variance` (`var`), `sd`, `median`, `range`, `cumsum`, `cumprod`, `cummax`, `cummin`, `diff`, `quantile`, `IQR`, `fivenum`, `mad`, `rank`, `cov`, `cor`, `tabulate`, `table`, `unique`, `cut`, `findInterval`, 分割表 (`xtabs`, `ftable`, `addmargins`, `propTable` (`prop.table`), `marginTable` (`margin.table`)), `pretty`, `hist`, `ecdf`, `density`, `bwNrd0`, `bwNrd`, `qqnorm`, `qqline`, `ppoints`, `boxplotStats` (`boxplot.stats`), `lowess`, `scale`, `skewness`, `kurtosis`, `geometricMean`, `modes`, `meanAD`, `cv`。管理図 (qcc): `qcc` (xbar・R・S・個別値・p・np・c・u・g)、`shewhartRules`、`cusum`、`ewma`、`ewmaSmooth`、`ocCurves`、`processCapability`、`mqcc` (Hotelling の T2)、`qccOverdispersionTest`、`paretoChart`、`qccGroups`、メディアン管理図 `medianChart`。`medpolish` (Tukey の median polish) |
-| データの扱い | `completeCases` (`complete.cases`)、`naOmit` (`na.omit`)、`subset`、`merge`、データフレームの `rbind`・`cbind`、`tapply`、`split`、`aggregate`、`pivotLonger` と `pivotWider` (tidyr)、`fromRows` と `toRows` (行のオブジェクトの配列とデータフレームの相互の変換)。検定の formula 版 (`tTest("y ~ g", data)`、`kruskalTest`、`friedmanTest("y ~ w \| b", data)`、`corTest("~ x + y", data)` など) |
+| データの扱い | `completeCases` (`complete.cases`)、`naOmit` (`na.omit`)、`naResid` (`naresid`。モデルと検定の formula の形のオプション `naAction` (R の `na.action`: `"omit"`・`"exclude"`・`"fail"`) とともに)、`subset`、`merge`、データフレームの `rbind`・`cbind`、`tapply`、`split`、`aggregate`、`pivotLonger` と `pivotWider` (tidyr)、`fromRows` と `toRows` (行のオブジェクトの配列とデータフレームの相互の変換)。検定の formula 版 (`tTest("y ~ g", data)`、`kruskalTest`、`friedmanTest("y ~ w \| b", data)`、`corTest("~ x + y", data)` など) |
 | 検定 | `tTest`, `chisqTest`, `fisherTest`, `wilcoxTest`, `corTest`, `binomTest`, `poissonTest`, `propTest`, `mcnemarTest`, `varTest`, `bartlettTest`, `kruskalTest`, `friedmanTest`, `quadeTest`, `flignerTest`, `moodTest`, `onewayTest`, `shapiroTest`, `mantelhaenTest`, `ansariTest`, `ksTest`, `pairwiseTTest`, `pairwiseWilcoxTest`, `pairwisePropTest`, `aov` (一元配置。表は当てはめの `aovSummary`), `TukeyHSD`, `zTest`, `brunnerMunzelTest`, `tamhaneT2Test` (Tamhane の T2 と T2')、`pageTest`、`grubbsTest`・`pgrubbs`・`qgrubbs`、`pAdjust` (`p.adjust`)。R 4.6 の `free1way` (`free1way.test`) と `free1waySummary`・`free1wayConfint`・`rfree1way`・`powerFree1wayTest` (`power.free1way.test`) |
 | ほかの検定 | `leveneTest`、`propTrendTest` (`prop.trend.test`)、`jonckheereTest`、`cochranQTest`、`adTest`、`lillieTest`、`cvmTest`、`sfTest`、`pearsonTest` (car、DescTools、clinfun、nortest)。`tTOST`、`tsumTOST`、`logTOST`、`wilcoxTOST`、`bootTTOST` (TOSTER: t・対数・Wilcoxon・ブートストラップの t の同等性検定と最小効果検定) |
 | 分割表と比率 | `binomCI`、`binomDiffCI`、`binomRatioCI` (DescTools の `BinomCI`、`BinomDiffCI`、`BinomRatioCI`)、`oddsRatio` (epitools と epiR のスコア区間)、`fisherTest(x, { midp: true })` (exact2x2)、`boschlooTest` (Exact)、`gTest`、`stuartMaxwellTest`、`goodmanKruskalGamma` (DescTools)、`lblTest` (coin)、`chisqTest(x, { nMinus1: true })` (Campbell の N − 1 検定) と Freeman-Tukey 残差、`tost` (equivalence)、`binomDiffEquivalenceTest` (2 つの比率のスコア法の TOST) |
 | 多重比較 | `dscfAllPairsTest` (Steel-Dwass)、`kwAllPairsDunnTest`、`kwManyOneDunnTest`、`manyOneUTest` (Steel の多対一の順位検定)、`dunnettTest`、`gamesHowellTest`、`tukeyTest`、`kwAllPairsConoverTest`、`kwManyOneConoverTest`、`kwAllPairsNemenyiTest`、`frdAllPairsConoverTest`、`frdAllPairsNemenyiTest`、`frdManyOneNemenyiTest`、`scheffeTest`、`williamsTest`、`shirleyWilliamsTest` (PMCMRplus)、`scheffePostHoc` (DescTools の `ScheffeTest`)、`dunnTest` (dunn.test)、`glhtDunnett` (multcomp) |
 | 分散分析 | formula で呼ぶ `aov` と `aovSummary` (多元、交互作用、共変量、`Error()` の層), `anova` (`anova.lm`。逐次の表とモデルの比較), `Anova` (car の Type II と III), `aovEz` (afex。反復測定と混合計画、Greenhouse-Geisser と Huynh-Feldt の補正、一般化 η² と偏 η²), `mauchlyTest` (`mauchly.test`) |
 | 効果量と検出力 | `cohensD`, `hedgesG` (effectsize。信頼区間は厳密な限界), `etaSquared`, `omegaSquared`, `epsilonSquared` (偏・一般化。`anova` と `Anova` の表から), `powerTTest`, `powerPropTest`, `powerAnovaTest` (`power.*.test`), `pwrTTest`, `pwrT2nTest`, `pwr2pTest`, `pwr2p2nTest`, `pwrPTest`, `pwrNormTest`, `pwrRTest`, `pwrChisqTest`, `pwrAnovaTest`, `pwrF2Test`, `esH`, `esW1`, `esW2`, `cohenES` (pwr) |
-| 試験デザインの標本サイズと検出力 | `epiSsequb`・`epiSsequc`・`epiSsninfb`・`epiSsninfc`・`epiSssupb`・`epiSssupc` (epiR: 比率と平均の同等性・非劣性・優越性)、`epiSssimpleestb`・`epiSssimpleestc` (epiR: 割合や平均を推定するための標本サイズ)、`powerPaired2x2` (対応のある 2 × 2 表の正確な McNemar 検定の検出力)、`ssizePaired2x2` (その標本サイズ)、`ssizeCT`・`powerCT`・`ssizeEpi`・`powerEpi`・`numDEpi` (生存時間の標本サイズと検出力。パイロットデータからも)、`powerEpiInt`・`ssizeEpiInt` (Cox モデルの交互作用)、`powerStratify`・`ssizeStratify` (層別 log-rank 検定) (powerSurvEpi)、`ph2simon`・`ph2single` (Simon の 2 段階デザインと 1 段階デザイン)、`gsdesignNormal`・`gsdesignBinomial`・`gsdesignSurvival` (群逐次デザイン) (clinfun) |
+| 試験デザインの標本サイズと検出力 | `epiSsequb`・`epiSsequc`・`epiSsninfb`・`epiSsninfc`・`epiSssupb`・`epiSssupc` (epiR: 比率と平均の同等性・非劣性・優越性)、`epiSssimpleestb`・`epiSssimpleestc` (epiR: 割合や平均を推定するための標本サイズ)、`powerPaired2x2` (対応のある 2 × 2 表の正確な McNemar 検定の検出力)、`ssizePaired2x2` (その標本サイズ)、`ssizeCT`・`powerCT`・`ssizeEpi`・`powerEpi`・`numDEpi` (生存時間の標本サイズと検出力。パイロットデータからも)、`powerEpiInt`・`ssizeEpiInt` (Cox モデルの交互作用)、`powerStratify`・`ssizeStratify` (層別 log-rank 検定) (powerSurvEpi)、`ph2simon`・`ph2single` (Simon の 2 段階デザインと 1 段階デザイン)、`gsdesignNormal`・`gsdesignBinomial`・`gsdesignSurvival` (群逐次デザイン) (clinfun)、`twoSampleProportionEquality`・`twoSampleProportionEquivalence`・`twoSampleProportionNis`・`twoSampleMeanEquality`・`twoSampleMeanEquivalence`・`twoSampleMeanNis`・`twoSampleSurvivalEquality`・`twoSampleSurvivalEquivalence`・`twoSampleSurvivalNis`・`coxEquality`・`coxEquivalence`・`coxNis`・`mcnemarSampleSize` (`McNemar.Test`) (TrialSize: 比率・平均・登録期間のある指数分布のハザード・Cox モデルの差・同等性・非劣性・優越性の検定と McNemar 検定。1.44.0)、`wpRmanova` (`wp.rmanova`)・`wpCorrelation` (`wp.correlation`) (WebPower: 反復測定分散分析と相関)、`selectionDesign` (ランダム化第 II 相の選択デザイン、Simon, Wittes and Ellenberg 1985) |
 | 線形モデル | `lm` (formula とデータフレーム、または行列で渡す。`summary` の値も返す), `modelMatrix` (`model.matrix`), `confint`, `predict`, `lmHatvalues`, `lmRstandard`, `lmRstudent`, `lmCooksDistance`, 影響診断 (`lmInfluence` (`lm.influence`), `lmDfbeta`, `lmDfbetas`, `lmDffits`, `lmCovratio`, `lmInfluenceMeasures` (`influence.measures`))。`glm` (formula とデータフレーム、または行列で渡す。R の `stats` のすべての族とリンク) と `glmSummary` (`summary.glm`)、`svyglm` (逆確率重みに対する `survey::svyglm`: デザインに基づく標準誤差)、`glmResiduals` (4 種類)、`glmHatvalues`、`glmRstandard`、`glmCooksDistance`、R 4.6 の影響診断 (`glmInfluence`・`glmDfbeta`・`glmDfbetas`・`glmDffits`・`glmCovratio`・`glmRstudent`・`glmInfluenceMeasures`)、`glmPredict` (標準誤差つき)、`glmConfint` (プロファイル尤度、厳密な限界)、`glmAnova` (`anova.glm`)。`vcovHC`、`vcovCL` (sandwich: HC0〜HC5、一元と多元のクラスター)、`coeftest`、`coefci` (lmtest)。`step`、`stepAIC` (lm と glm の AIC・BIC による段階的な変数選択)、`drop1`、`add1`、`extractAIC` |
 | モデル式 | formula を取るすべての関数で、R の呼び出し `log()`、`sqrt()`、`exp()`、`I()`、`poly()`、`ns()`、`bs()`、`scale()`、`factor()`、`offset()`、変換した応答、`.` を使える。新しいデータでの予測は当てはめた基底を使い回す (safe prediction)。`coxph`・`survfit`・`survreg` は `Surv(time, status) ~ x + strata(g) + cluster(id)` ([モデル式](docs/ja/formulas.md)) |
 | 生存時間解析 | `survdiff` (log-rank と G-rho 族)、`survfit` (Kaplan-Meier と Nelson-Aalen・Fleming-Harrington の累積ハザード、重み (逆確率重みも)、ロバスト標準誤差、信頼区間、中央値、制限平均、計数過程データ)、`rmst2` (非調整・共変量調整の制限平均生存時間と制限平均損失時間)、`coxph` (Cox 回帰。Efron と Breslow のタイ、ケース重み、層、Wald・尤度比・スコア検定、計数過程データ、ロバスト分散と `cluster`)、`coxphResiduals` (スコア・dfbeta・dfbetas の残差)、`survfitCoxph` (Cox の当てはめの共変量の値ごとの調整生存曲線: `survfit(coxph, newdata)`)、`clogit` (マッチした組の条件付きロジスティック回帰: 正確な尤度と近似の尤度)、`coxZph` (比例ハザード性の検定)、`cuminc`・`timepoints` (累積発生率と Gray の検定)、`crr`・`predictCrr` (Fine-Gray 回帰 (打ち切りの群つきも) と予測)、`survreg`・`survregPredict`・`survregResiduals` (パラメトリックな加速故障時間回帰)。`coxph` の frailty 項 (gamma と gaussian、em・reml・aic・df・fixed の方法)、`tt()` 項 (時間で変換した共変量)、`strata()` との交互作用。`survSplit`・`tmerge`・`tmergeCounts` (計数過程のデータ) |
-| 診断の精度と測定法の比較 | `roc`、`auc`、`ciAuc` (`ci.auc`)、`rocTest` (`roc.test`)、`coords`、`varRoc` (`var`)、`covRoc` (`cov`)、`powerRocTest` (`power.roc.test`)、`multiclassRoc` (`multiclass.roc`)、`smoothRoc` (`smooth`)、`ciCoords` (`ci.coords`) (pROC: DeLong の区間と検定、ブートストラップ、Venkatraman の検定、部分 AUC とその区間、特異度・感度の検定、Obuchowski の分散)、`diagnosticTests` (epiR の `epi.tests`。Youden 指数と NND も)、`blandAltman` (BlandAltmanLeh の `bland.altman.stats`)、`blandAltmanRegression`・`blandAltmanRepeated` (回帰に基づく一致限界と反復測定の一致限界。Bland and Altman 1999、2007)、`mcreg` (mcr: Deming 回帰、重み付き Deming 回帰、Passing-Bablok 回帰 (階級版と等変版も)、Theil-Sen 回帰、最小二乗回帰。重み付き Deming 以外は mcr の解析的な区間も)。時間依存 ROC: `timeROC` (timeROC: 累積/動的の AUC、打ち切りの重みは Kaplan-Meier・Cox・Aalen、競合リスク、iid 表現による標準誤差)、`timeROCConfint`、`timeROCCompare`、`timeROCAucCurve`、`timeROCAucDiff`、`seSpPPVNPV`、`survivalROC` (survivalROC の Kaplan-Meier 推定量と最近傍推定量) |
+| 診断の精度と測定法の比較 | `roc`、`auc`、`ciAuc` (`ci.auc`)、`rocTest` (`roc.test`)、`coords`、`varRoc` (`var`)、`covRoc` (`cov`)、`powerRocTest` (`power.roc.test`)、`multiclassRoc` (`multiclass.roc`)、`smoothRoc` (`smooth`)、`ciCoords` (`ci.coords`) (pROC: DeLong の区間と検定、ブートストラップ、Venkatraman の検定、部分 AUC とその区間、特異度・感度の検定、Obuchowski の分散)、`diagnosticTests` (epiR の `epi.tests`。Youden 指数と NND も)、`blandAltman` (BlandAltmanLeh の `bland.altman.stats`)、`blandAltmanRegression`・`blandAltmanRepeated` (回帰に基づく一致の限界と反復測定の一致の限界。Bland and Altman 1999、2007)、`mcreg` (mcr: Deming 回帰、重み付き Deming 回帰、Passing-Bablok 回帰 (階級版と等変版も)、Theil-Sen 回帰、最小二乗回帰。重み付き Deming 以外は mcr の解析的な区間も)。時間依存 ROC: `timeROC` (timeROC: 累積/動的の AUC、打ち切りの重みは Kaplan-Meier・Cox・Aalen、競合リスク、iid 表現による標準誤差)、`timeROCConfint`、`timeROCCompare`、`timeROCAucCurve`、`timeROCAucDiff`、`seSpPPVNPV`、`survivalROC` (survivalROC の Kaplan-Meier 推定量と最近傍推定量) |
 | 一致度と信頼性 | `kappa2`、`kappamFleiss`、`icc`、`kendallW` (`kendall`) (irr)、`ICC` (psych: Shrout と Fleiss の 6 つの形式。欠測した評定も)、`cronbachAlpha`、`partialR` (psych)、`polychor`、`polyserial` (polycor)、`pbvnorm`、`factanal`、`omega` (McDonald の ω。psych) |
 | メタ分析 | `escalc` (効果量と推定値の分散 (sampling variance))、`rma` (等効果・ランダム効果のメタ分析とメタ回帰。tau2 の 12 の推定量と利用者の重み)、`confintRma`・`predictRma`・`regtest`・`rmaMh`・`rmaPeto`・`rmaGlmm`・`rmaMv` (多層・多変量のモデル。既知の相関行列、空間・CAR・GEN の構造も)・`profileRmaMv`・`confintRmaMv`・`predictRmaMv`・`robustRma` (clubSandwich の CR2 も)・`vcalc`・`ranktest` (metafor)。`metagen`・`metabin`・`metacont`・`metainc`・`metacor`・`metamean`・`metarate`・`metaprop`・`metapropGlmm`・`metaSubgroup`・`metabias`・`metareg`・`metainf`・`metacum`・`baujat`・`trimfill`・`heterogeneityIntervals`・`genqInterval`・`pWeightedChisq` (meta)。ネットワークメタ分析: `netmeta`・`netrank`・`netsplit`・`netleague`・`decompDesign`・`netmeasures`・`netconnection`・`pairwise`・`netcomb`・`discomb`・`netposet` (netmeta) |
 | 線形代数 | `matMul` (`%*%`), `add`, `subtract`, `multiply`, `divide`, `outer`, `t`, `diag`, `cbind`, `rbind`, `matrix`, `kronecker`, `seq`, `crossprod`, `tcrossprod`, `norm`, `backsolve`, `forwardsolve`, `chol`, `chol2inv`, `qr` と `qrQ`, `qrR`, `qrX`, `qrCoef`, `qrQy`, `qrQty`, `qrResid`, `qrFitted`, `qrSolve` (`qr.Q` …), `solve`, `det`, `determinant`, `rcond`, `kappa`, `svd`, `eigen`, `lu`, `prcomp`, `ginv` (MASS)、`schur`、`expm` |
@@ -260,10 +260,11 @@ eigen([[2, 1], [1, 3]]).values;     // ≈ [3.618033989, 1.381966011]
 - [rStats.js の R の関数](docs/ja/r-functions.md): R の関数に当たる rStats.js の名前 (`t.test` → `tTest`)。
 - [JavaScript の開発者のための手引き](docs/ja/guide-for-js-developers.md): R の分析の書き方 (データフレーム、欠測値、
   因子、formula) を例とともに説明します。
-- [分析の手引き](docs/ja/guide/README.md): よくある分析を R と rStats.js を並べて示す 14 の章 (群の比較、モデルと推定周辺
+- [分析の手引き](docs/ja/guide/README.md): よくある分析を R と rStats.js を並べて示す 15 の章 (群の比較、モデルと推定周辺
   平均、順序のある応答、生存時間解析、メタ分析、事後検定と一致度、影響の診断と分割表、平滑化、最適化、スペクトルと状態
   空間モデル、スプラインと分散分析の表、結果の表示: [`format`・`print` が R の print と違う点](docs/ja/guide/12-printing-results.md)、
-  計数データの過分散と負の二項回帰、欠損値と `naAction`)。
+  計数データの過分散と負の二項回帰、欠測値と `naAction`、標本サイズと検出力 (EZR と ReactiveStat のメニュー
+  との対応つき))。
 - [モデル式](docs/ja/formulas.md): formula の中の R の呼び出し (`log()`、`poly()`、`ns()`、`Surv()` など) と
   safe prediction。
 - [結果の描画](docs/ja/plotting.md): `/plot` の描画用のデータを Observable Plot と Plotly.js で描く方法。
@@ -319,22 +320,22 @@ double-double 演算で計算しているためです。詳しくは [docs/ja/ac
 | `pnorm` | 1.6 KB |
 | `setSeed`, `rnorm` | 2.0 KB |
 | `solve` / `svd` / `eigen` | 2.4 / 2.4 / 5.1 KB |
-| `wilcoxTest` / `fisherTest` / `tTest` | 27.2 / 28.1 / 40.1 KB |
-| `qbeta` / `pt` と `qt` | 43.8 / 40.3 KB |
-| `glm` と `glmSummary` / `glm` とそのすべての関数 | 50.1 / 68.1 KB |
-| `lmer` (`/mixed` から) / `lmerSummary`・`lmerContest`・`lmerAnova` も | 28.3 / 78.7 KB |
+| `wilcoxTest` / `fisherTest` / `tTest` | 27.2 / 28.1 / 40.2 KB |
+| `qbeta` / `pt` と `qt` | 43.9 / 40.4 KB |
+| `glm` と `glmSummary` / `glm` とそのすべての関数 | 50.2 / 68.2 KB |
+| `lmer` (`/mixed` から) / `lmerSummary`・`lmerContest`・`lmerAnova` も | 28.3 / 78.8 KB |
 | `glmer` (`/mixed` から) / `glmerSummary`・`glmerAnova`・`glmerPredict` も | 57.3 / 77.2 KB |
 | `polr` / `rlm` / `nls` (`/regression` から) | 58.4 / 23.1 / 9.0 KB |
 | `clm` (`/regression` から) / すべての関数つき、`clmm` とすべての関数 (`/mixed` から) | 30.2 / 67.6、74.7 KB |
 | `coxme` とすべての関数 (`/mixed` から) | 57.2 KB |
 | `rmaMh` と `rmaPeto` / `rmaMv` とその関数 / `rmaGlmm` (`/tests` から) | 32.8 / 76.5 / 110.3 KB |
-| Conover と Nemenyi の検定 / `varRoc`・`covRoc`・`powerRocTest` (`/tests` から) | 52.1 / 17.7 KB |
+| Conover と Nemenyi の検定 / `varRoc`・`covRoc`・`powerRocTest` (`/tests` から) | 52.2 / 17.7 KB |
 | lm と glm の影響診断 (`/tests` から) | 48.9 KB |
 | `loess` とその関数 / `smoothSpline` とその予測 (`/smoothing` から) | 44.0 / 4.3 KB |
 | `nlm`・`nlminb`・`constrOptim` (`/numerics` から) / `mle` とその関数 (`/regression` から) | 17.2 / 25.8 KB |
 | `fft` と `specPgram` / `structTS` と `tsSmooth` (`/timeseries` から) | 4.3 / 15.3 KB |
 | `bs`・`ns`・`interpSpline` (`/smoothing` から) / `free1way` とその要約・区間・検出力 (`/tests` から) | 3.8 / 58.2 KB |
-| メインの入口のすべて (`dist/rstats.js`) | 510.9 KB |
+| メインの入口のすべて (`dist/rstats.js`) | 514.6 KB |
 | `/emmeans` のすべて | 122.7 KB |
 
 (`npm run size` で測れます。)
@@ -343,7 +344,7 @@ double-double 演算で計算しているためです。詳しくは [docs/ja/ac
 `@numero-uno-jpn/rstats/distributions`、`/tests` (検定、`lm`・`confint`・`predict`、`glm` とその関数)、`/linalg`、
 `/descriptive`、`/numerics`、`/special` (この 6 つでメインの入口を作ります)、`/mixed` (`lmer`・`glmer` とその関数)、
 `/regression` (`polr`・`rlm`・`nls`・`rq`・`geeglm`・`glmnet`・`multinom`・`tobit`・`betareg` などとその関数)、
-`/multivariate`、`/timeseries`、`/smoothing`、`/causal`、`/plot`、`/emmeans`、`/io` (SAS・SPSS・Excel のファイルの読み込み)、`/format` (読みやすい出力)、`/locales` (その言語の追加) です。後の 11 の
+`/multivariate`、`/timeseries`、`/smoothing`、`/causal`、`/plot`、`/emmeans`、`/io` (CSV などの区切りのある文字列、Excel・SPSS・SAS・Stata のファイルの読み込み)、`/format` (読みやすい出力)、`/locales` (その言語の追加) です。後の 11 の
 分野は、この方法でしか import できません
 (メインの入口には含めていません)。
 
@@ -353,7 +354,7 @@ double-double 演算で計算しているためです。詳しくは [docs/ja/ac
 
 ```html
 <script type="module">
-  import { pnorm } from "https://cdn.jsdelivr.net/npm/@numero-uno-jpn/rstats@1.43.0/dist/rstats.js";
+  import { pnorm } from "https://cdn.jsdelivr.net/npm/@numero-uno-jpn/rstats@1.44.0/dist/rstats.js";
   console.log(pnorm(1.96)); // ≈ 0.9750021049
 </script>
 ```

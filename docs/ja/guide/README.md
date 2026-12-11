@@ -5,7 +5,7 @@
 > この文書は [英語版](../../guide/README.md) の訳です。内容が食い違うときは英語版が正です。
 
 よくある分析を、R の例のデータで、R と rStats.js を並べて示します。示す数はすべて R (R 4.6.2 と oracle のイメージの
-パッケージ) の値で、rStats.js が同じ値を返すことをテスト (`test/guide01.test.ts`〜`test/guide14.test.ts`) が確かめています。
+パッケージ) の値で、rStats.js が同じ値を返すことをテスト (`test/guide01.test.ts`〜`test/guide15.test.ts`) が確かめています。
 R の分析の書き方に慣れていない場合は、[JavaScript の開発者のための手引き](../guide-for-js-developers.md) から読んでください。
 
 1. [群の比較](01-comparing-groups.md): t 検定、分散分析、共変量による調整。
@@ -33,8 +33,11 @@ R の分析の書き方に慣れていない場合は、[JavaScript の開発者
     ほかの言語、Markdown、独自の描画のためのブロック (出力は `test/guide12.test.ts` が確かめています)。
 13. [計数データ: 過分散と負の二項回帰](13-counts-negative-binomial.md): Poisson モデルの過分散、準ポアソン、theta を推定する
     MASS の `glm.nb`、率比とその区間、項の尤度比検定、emmeans による率、theta の推定。
-14. [欠損値と naAction](14-missing-values.md): R の NA に当たる NaN、`naRm`、欠損値のある検定と群ラベル、`naAction` の
+14. [欠測値と naAction](14-missing-values.md): R の NA に当たる NaN、`naRm`、欠測値のある検定と群ラベル、`naAction` の
     "omit"・"exclude" (`naResid` で埋めた残差)・"fail" でのモデル。
+15. [標本サイズと検出力](15-sample-size.md): power.t.test・pwr・TrialSize による 2 群の平均と割合、非劣性と同等性、McNemar、
+    登録期間のある生存時間と Cox モデル、相関と反復測定 (WebPower)、Simon の 2 段階と選択デザイン、EZR と ReactiveStat の
+    メニューとの対応。
 
 **データの尺度.** データは極端でない単位の値で扱ってください。値が約 1e±300 に達すると 2 乗和や高次の冪が倍精度の
 範囲を出て、約 50 の関数 (`princomp`、`glmnet`、`loess`、`arima`、`lmInfluence` など) がエラーなしに NaN、0 または

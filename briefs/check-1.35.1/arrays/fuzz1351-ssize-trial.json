@@ -1,0 +1,705 @@
+{
+  "$comment": "The covering arrays of experiments/fuzz1351-ssize-trial.R (1.44.0 stage 3): TrialSize's 13 sample sizes (positional arguments, no options) on extra factors of their input: the levels alpha and beta (tiny below 1e-8, small, large, near 1), the allocation ratio k, the scale of the means, hazards and log hazard ratios, the probabilities near and at 0 and 1, the effect, the side of the true difference against the margin (feasible, the null side, exactly at the margin, a tiny gap), the survival entry parameter gamma (0, tiny, at a hazard, near it, negative, large), the accrual period and the size of the hazards over the trial. Every level is described where the experiment makes it.",
+  "seeds": [
+    1441301,
+    1441302,
+    1441303
+  ],
+  "functions": {
+    "TwoSampleProportion.Equality": {
+      "export": "twoSampleProportionEquality",
+      "factors": [
+        "alpha",
+        "beta",
+        "k",
+        "p1",
+        "p2"
+      ],
+      "r": {},
+      "extra": {
+        "alpha": [
+          "default",
+          "tiny",
+          "small",
+          "large",
+          "near1"
+        ],
+        "beta": [
+          "default",
+          "tiny",
+          "small",
+          "large",
+          "near1"
+        ],
+        "k": [
+          "default",
+          "small",
+          "large",
+          "extreme"
+        ],
+        "p1": [
+          "default",
+          "low",
+          "high",
+          "zero",
+          "one"
+        ],
+        "p2": [
+          "default",
+          "low",
+          "high",
+          "zero",
+          "one",
+          "equal",
+          "near"
+        ]
+      }
+    },
+    "TwoSampleProportion.Equivalence": {
+      "export": "twoSampleProportionEquivalence",
+      "factors": [
+        "alpha",
+        "beta",
+        "k",
+        "p1",
+        "p2",
+        "side"
+      ],
+      "r": {},
+      "extra": {
+        "alpha": [
+          "default",
+          "tiny",
+          "small",
+          "large",
+          "near1"
+        ],
+        "beta": [
+          "default",
+          "tiny",
+          "small",
+          "large",
+          "near1"
+        ],
+        "k": [
+          "default",
+          "small",
+          "large",
+          "extreme"
+        ],
+        "p1": [
+          "default",
+          "low",
+          "high",
+          "zero",
+          "one"
+        ],
+        "p2": [
+          "default",
+          "low",
+          "high",
+          "zero",
+          "one"
+        ],
+        "side": [
+          "default",
+          "null",
+          "boundary",
+          "negDelta",
+          "tinyGap"
+        ]
+      }
+    },
+    "TwoSampleProportion.NIS": {
+      "export": "twoSampleProportionNis",
+      "factors": [
+        "alpha",
+        "beta",
+        "k",
+        "p1",
+        "p2",
+        "side"
+      ],
+      "r": {},
+      "extra": {
+        "alpha": [
+          "default",
+          "tiny",
+          "small",
+          "large",
+          "near1"
+        ],
+        "beta": [
+          "default",
+          "tiny",
+          "small",
+          "large",
+          "near1"
+        ],
+        "k": [
+          "default",
+          "small",
+          "large",
+          "extreme"
+        ],
+        "p1": [
+          "default",
+          "low",
+          "high",
+          "zero",
+          "one"
+        ],
+        "p2": [
+          "default",
+          "low",
+          "high",
+          "zero",
+          "one"
+        ],
+        "side": [
+          "default",
+          "null",
+          "boundary",
+          "superiority",
+          "tinyGap"
+        ]
+      }
+    },
+    "TwoSampleMean.Equality": {
+      "export": "twoSampleMeanEquality",
+      "factors": [
+        "alpha",
+        "beta",
+        "k",
+        "scale",
+        "effect"
+      ],
+      "r": {},
+      "extra": {
+        "alpha": [
+          "default",
+          "tiny",
+          "small",
+          "large",
+          "near1"
+        ],
+        "beta": [
+          "default",
+          "tiny",
+          "small",
+          "large",
+          "near1"
+        ],
+        "k": [
+          "default",
+          "small",
+          "large",
+          "extreme"
+        ],
+        "scale": [
+          "default",
+          "tiny",
+          "huge",
+          "extreme"
+        ],
+        "effect": [
+          "default",
+          "small",
+          "large",
+          "negative",
+          "zero"
+        ]
+      }
+    },
+    "TwoSampleMean.Equivalence": {
+      "export": "twoSampleMeanEquivalence",
+      "factors": [
+        "alpha",
+        "beta",
+        "k",
+        "scale",
+        "side"
+      ],
+      "r": {},
+      "extra": {
+        "alpha": [
+          "default",
+          "tiny",
+          "small",
+          "large",
+          "near1"
+        ],
+        "beta": [
+          "default",
+          "tiny",
+          "small",
+          "large",
+          "near1"
+        ],
+        "k": [
+          "default",
+          "small",
+          "large",
+          "extreme"
+        ],
+        "scale": [
+          "default",
+          "tiny",
+          "huge",
+          "extreme"
+        ],
+        "side": [
+          "default",
+          "null",
+          "boundary",
+          "negMargin",
+          "tinyGap",
+          "zeroDiff"
+        ]
+      }
+    },
+    "TwoSampleMean.NIS": {
+      "export": "twoSampleMeanNis",
+      "factors": [
+        "alpha",
+        "beta",
+        "k",
+        "scale",
+        "side"
+      ],
+      "r": {},
+      "extra": {
+        "alpha": [
+          "default",
+          "tiny",
+          "small",
+          "large",
+          "near1"
+        ],
+        "beta": [
+          "default",
+          "tiny",
+          "small",
+          "large",
+          "near1"
+        ],
+        "k": [
+          "default",
+          "small",
+          "large",
+          "extreme"
+        ],
+        "scale": [
+          "default",
+          "tiny",
+          "huge",
+          "extreme"
+        ],
+        "side": [
+          "default",
+          "null",
+          "boundary",
+          "superiority",
+          "tinyGap"
+        ]
+      }
+    },
+    "Cox.Equality": {
+      "export": "coxEquality",
+      "factors": [
+        "alpha",
+        "beta",
+        "scale",
+        "effect",
+        "p1",
+        "d"
+      ],
+      "r": {},
+      "extra": {
+        "alpha": [
+          "default",
+          "tiny",
+          "small",
+          "large",
+          "near1"
+        ],
+        "beta": [
+          "default",
+          "tiny",
+          "small",
+          "large",
+          "near1"
+        ],
+        "scale": [
+          "default",
+          "tiny",
+          "huge",
+          "extreme"
+        ],
+        "effect": [
+          "default",
+          "small",
+          "large",
+          "negative",
+          "zero"
+        ],
+        "p1": [
+          "default",
+          "low",
+          "high"
+        ],
+        "d": [
+          "default",
+          "small",
+          "one"
+        ]
+      }
+    },
+    "Cox.Equivalence": {
+      "export": "coxEquivalence",
+      "factors": [
+        "alpha",
+        "beta",
+        "scale",
+        "side",
+        "p1",
+        "d"
+      ],
+      "r": {},
+      "extra": {
+        "alpha": [
+          "default",
+          "tiny",
+          "small",
+          "large",
+          "near1"
+        ],
+        "beta": [
+          "default",
+          "tiny",
+          "small",
+          "large",
+          "near1"
+        ],
+        "scale": [
+          "default",
+          "tiny",
+          "huge",
+          "extreme"
+        ],
+        "side": [
+          "default",
+          "null",
+          "boundary",
+          "negLoghr",
+          "tinyGap",
+          "zeroLoghr"
+        ],
+        "p1": [
+          "default",
+          "low",
+          "high"
+        ],
+        "d": [
+          "default",
+          "small",
+          "one"
+        ]
+      }
+    },
+    "Cox.NIS": {
+      "export": "coxNis",
+      "factors": [
+        "alpha",
+        "beta",
+        "scale",
+        "side",
+        "p1",
+        "d"
+      ],
+      "r": {},
+      "extra": {
+        "alpha": [
+          "default",
+          "tiny",
+          "small",
+          "large",
+          "near1"
+        ],
+        "beta": [
+          "default",
+          "tiny",
+          "small",
+          "large",
+          "near1"
+        ],
+        "scale": [
+          "default",
+          "tiny",
+          "huge",
+          "extreme"
+        ],
+        "side": [
+          "default",
+          "null",
+          "boundary",
+          "superiority",
+          "tinyGap"
+        ],
+        "p1": [
+          "default",
+          "low",
+          "high"
+        ],
+        "d": [
+          "default",
+          "small",
+          "one"
+        ]
+      }
+    },
+    "McNemar.Test": {
+      "export": "mcnemarSampleSize",
+      "factors": [
+        "alpha",
+        "beta",
+        "psai",
+        "paid"
+      ],
+      "r": {},
+      "extra": {
+        "alpha": [
+          "default",
+          "tiny",
+          "small",
+          "large",
+          "near1"
+        ],
+        "beta": [
+          "default",
+          "tiny",
+          "small",
+          "large",
+          "near1"
+        ],
+        "psai": [
+          "default",
+          "below1",
+          "near1",
+          "one",
+          "large",
+          "extreme"
+        ],
+        "paid": [
+          "default",
+          "small",
+          "one",
+          "large"
+        ]
+      }
+    },
+    "TwoSampleSurvival.Equality": {
+      "export": "twoSampleSurvivalEquality",
+      "factors": [
+        "alpha",
+        "beta",
+        "k",
+        "scale",
+        "gamma",
+        "accrual",
+        "hazard",
+        "ratio"
+      ],
+      "r": {},
+      "extra": {
+        "alpha": [
+          "default",
+          "tiny",
+          "small",
+          "large",
+          "near1"
+        ],
+        "beta": [
+          "default",
+          "tiny",
+          "small",
+          "large",
+          "near1"
+        ],
+        "k": [
+          "default",
+          "small",
+          "large",
+          "extreme"
+        ],
+        "scale": [
+          "default",
+          "tiny",
+          "huge",
+          "extreme"
+        ],
+        "gamma": [
+          "default",
+          "zero",
+          "tiny",
+          "atLam",
+          "nearLam",
+          "negative",
+          "large"
+        ],
+        "accrual": [
+          "default",
+          "equal",
+          "short"
+        ],
+        "hazard": [
+          "default",
+          "small",
+          "large"
+        ],
+        "ratio": [
+          "default",
+          "close",
+          "equal",
+          "below"
+        ]
+      }
+    },
+    "TwoSampleSurvival.Equivalence": {
+      "export": "twoSampleSurvivalEquivalence",
+      "factors": [
+        "alpha",
+        "beta",
+        "k",
+        "scale",
+        "gamma",
+        "accrual",
+        "hazard",
+        "side"
+      ],
+      "r": {},
+      "extra": {
+        "alpha": [
+          "default",
+          "tiny",
+          "small",
+          "large",
+          "near1"
+        ],
+        "beta": [
+          "default",
+          "tiny",
+          "small",
+          "large",
+          "near1"
+        ],
+        "k": [
+          "default",
+          "small",
+          "large",
+          "extreme"
+        ],
+        "scale": [
+          "default",
+          "tiny",
+          "huge",
+          "extreme"
+        ],
+        "gamma": [
+          "default",
+          "zero",
+          "tiny",
+          "atLam",
+          "nearLam",
+          "negative",
+          "large"
+        ],
+        "accrual": [
+          "default",
+          "equal",
+          "short"
+        ],
+        "hazard": [
+          "default",
+          "small",
+          "large"
+        ],
+        "side": [
+          "default",
+          "null",
+          "boundary",
+          "equalLam",
+          "tinyGap"
+        ]
+      }
+    },
+    "TwoSampleSurvival.NIS": {
+      "export": "twoSampleSurvivalNis",
+      "factors": [
+        "alpha",
+        "beta",
+        "k",
+        "scale",
+        "gamma",
+        "accrual",
+        "hazard",
+        "side"
+      ],
+      "r": {},
+      "extra": {
+        "alpha": [
+          "default",
+          "tiny",
+          "small",
+          "large",
+          "near1"
+        ],
+        "beta": [
+          "default",
+          "tiny",
+          "small",
+          "large",
+          "near1"
+        ],
+        "k": [
+          "default",
+          "small",
+          "large",
+          "extreme"
+        ],
+        "scale": [
+          "default",
+          "tiny",
+          "huge",
+          "extreme"
+        ],
+        "gamma": [
+          "default",
+          "zero",
+          "tiny",
+          "atLam",
+          "nearLam",
+          "negative",
+          "large"
+        ],
+        "accrual": [
+          "default",
+          "equal",
+          "short"
+        ],
+        "hazard": [
+          "default",
+          "small",
+          "large"
+        ],
+        "side": [
+          "default",
+          "null",
+          "boundary",
+          "superiority",
+          "tinyGap"
+        ]
+      }
+    }
+  }
+}

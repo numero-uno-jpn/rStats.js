@@ -3,8 +3,10 @@
 import { describe, expect, it } from "vitest";
 import {
   aggregate, aovEz, chisqTest, completeCases, corTest, friedmanTest, fromRows, kruskalTest, mean, naOmit, pivotLonger,
-  pivotWider, sd, split, subset, tapply, toRows, tTest, wilcoxTest,
+  pivotWider, sd, split, subset, tapply, toRows, tTest, wilcoxTest, lm, naResid, predict,
 } from "../src/index.js";
+import { format } from "../src/entries/format.js";
+import { readCsv } from "../src/entries/io.js";
 
 const rows = [
   { id: 1, arm: "drug", sex: "F", age: 34, score: 7.1, improved: "yes" },
@@ -91,5 +93,30 @@ describe("guide for JavaScript developers", () => {
     const f = friedmanTest("score ~ week | subject", long);
     expect([f.statistic, round(f.pValue)]).toEqual([12, 0.0025]);
     expect(pivotWider(long, { namesFrom: "week", valuesFrom: "score" })).toEqual(wide);
+  });
+
+  it("data files, naAction, printing, warnings and copies (1.44.0)", () => {
+    const { data } = readCsv("id,arm,score\n1,drug,7.1\n2,placebo,NA\n3,placebo,5.2\n");
+    expect(data).toEqual({ id: [1, 2, 3], arm: ["drug", "placebo", "placebo"], score: [7.1, null, 5.2] });
+    const d = fromRows(rows);
+    expect(lm("score ~ arm", d).naAction).toEqual({ type: "omit", omitted: [3], nInput: 12 });
+    const fit = lm("score ~ arm", d, { naAction: "exclude" });
+    const padded = naResid(fit, fit.residuals);
+    expect(padded.length).toBe(12);
+    expect(padded.findIndex((v) => Number.isNaN(v))).toBe(3);
+    expect(() => lm("score ~ arm", d, { naAction: "fail" })).toThrow("missing values in object");
+    const adults = naOmit(subset(d, (r) => (r.age as number) >= 18));
+    const lines = format(tTest("score ~ arm", adults)).split("\n");
+    expect(lines.slice(0, 7)).toEqual([
+      "\tWelch Two Sample t-test", "", "t = 4.182, df = 6.305, p-value = 0.005202",
+      "alternative hypothesis: true difference in means between group drug and group placebo is not equal to 0",
+      "95 percent confidence interval:", " 0.6465  2.42", "sample estimates:",
+    ]);
+    const all = naOmit(d);
+    expect(chisqTest(all.arm as string[], all.improved as string[]).warnings).toEqual(["Chi-squared approximation may be incorrect"]);
+    const m = lm("score ~ age + arm", adults);
+    const nd = { age: [30, 50], arm: ["drug", "placebo"] };
+    expect(predict(structuredClone(m), nd)).toEqual(predict(m, nd));
+    expect(predict(JSON.parse(JSON.stringify(m)), nd)).toEqual(predict(m, nd));
   });
 });

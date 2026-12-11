@@ -1924,6 +1924,81 @@
     "en": "R's warnings: always an empty array.",
     "ja": "R の警告です。常に空の配列です。"
   },
+  "SelectionDesignOptions#summary": {
+    "hash": "ab0e32b57f77",
+    "en": "Options for {@link selectionDesign}.",
+    "ja": "{@link selectionDesign} のオプションです。"
+  },
+  "SelectionDesignOptions.D#summary": {
+    "hash": "919d529ad4d9",
+    "en": "The difference D of the best arm's response rate, p + D.",
+    "ja": "最良の群の奏効率 p + D の差 D です。"
+  },
+  "SelectionDesignOptions.k#summary": {
+    "hash": "1c3533c186de",
+    "en": "The number of arms (at least 2).",
+    "ja": "群の数です (2 以上)。"
+  },
+  "SelectionDesignOptions.n#summary": {
+    "hash": "0b9e7c8c0f0f",
+    "en": "The number of patients per arm: given, the probability of a correct selection is computed.",
+    "ja": "各群の患者の数です。与えると、正しく選ぶ確率を計算します。"
+  },
+  "SelectionDesignOptions.nMax#summary": {
+    "hash": "7620796cce70",
+    "en": "The largest n tried when solving for n. Default 10000.",
+    "ja": "n を求めるときに試す最大の n です。既定は 10000。"
+  },
+  "SelectionDesignOptions.p#summary": {
+    "hash": "0d63a36ecaed",
+    "en": "The response rate of the k − 1 inferior arms.",
+    "ja": "劣る k − 1 群の奏効率です。"
+  },
+  "SelectionDesignOptions.probability#summary": {
+    "hash": "1e7589506978",
+    "en": "The target probability of a correct selection when `n` is left out: the smallest n reaching it is found. Default\n0.90.",
+    "ja": "`n` を省いたときの、正しく選ぶ確率の目標です。それに届く最小の n を求めます。既定は 0.90。"
+  },
+  "SelectionDesignResult#summary": {
+    "hash": "f693af504de7",
+    "en": "Result of {@link selectionDesign}.",
+    "ja": "{@link selectionDesign} の結果です。"
+  },
+  "SelectionDesignResult.D#summary": {
+    "hash": "8efe57f2e5c7",
+    "en": "The difference of the best arm's response rate.",
+    "ja": "最良の群の奏効率の差です。"
+  },
+  "SelectionDesignResult.k#summary": {
+    "hash": "a4b8b6d8ac56",
+    "en": "The number of arms.",
+    "ja": "群の数です。"
+  },
+  "SelectionDesignResult.method#summary": {
+    "hash": "61c3d9943edf",
+    "en": "Description of the calculation.",
+    "ja": "計算の説明です。"
+  },
+  "SelectionDesignResult.n#summary": {
+    "hash": "a06793bef46d",
+    "en": "The number of patients per arm.",
+    "ja": "各群の患者の数です。"
+  },
+  "SelectionDesignResult.p#summary": {
+    "hash": "4389339a13ab",
+    "en": "The response rate of the inferior arms.",
+    "ja": "劣る群の奏効率です。"
+  },
+  "SelectionDesignResult.probability#summary": {
+    "hash": "a9bf2d66f16e",
+    "en": "The probability of selecting the best arm with n patients per arm.",
+    "ja": "各群 n 人のときに最良の群を選ぶ確率です。"
+  },
+  "SelectionDesignResult.target#summary": {
+    "hash": "752c7e41ddbb",
+    "en": "The target probability when n was solved for, else `null`.",
+    "ja": "n を求めたときの目標の確率です。それ以外は `null`。"
+  },
   "SimonDesign#summary": {
     "hash": "80f3c30bc481",
     "en": "A selected Simon design and its interval of q values.",
@@ -2099,6 +2174,186 @@
     "en": "The significance level (two-sided). Default `0.05`.",
     "ja": "有意水準です (両側)。既定は `0.05` です。"
   },
+  "WpCorrelationOptions#summary": {
+    "hash": "1898fb518680",
+    "en": "Options for {@link wpCorrelation}. Exactly one of `n`, `r`, `power` and `alpha` is left out (`alpha` only as\n`null`, having a default) and is solved for.",
+    "ja": "{@link wpCorrelation} のオプションです。`n`、`r`、`power`、`alpha` のちょうど 1 つを省き (`alpha` は既定があるので `null` で)、それを求めます。"
+  },
+  "WpCorrelationOptions.alpha#summary": {
+    "hash": "cac047956879",
+    "en": "The significance level. Default 0.05; `null` to solve for it.",
+    "ja": "有意水準です。既定は 0.05。求めるときは `null`。"
+  },
+  "WpCorrelationOptions.alternative#summary": {
+    "hash": "7da2d5b6b659",
+    "en": "`\"two.sided\"` (default), `\"less\"` or `\"greater\"`.",
+    "ja": "`\"two.sided\"` (既定)、`\"less\"` または `\"greater\"`。"
+  },
+  "WpCorrelationOptions.n#summary": {
+    "hash": "9d965a5a37fb",
+    "en": "The sample size.",
+    "ja": "標本サイズです。"
+  },
+  "WpCorrelationOptions.p#summary": {
+    "hash": "669eb2f0f911",
+    "en": "The number of variables partialled out. Default 0.",
+    "ja": "取り除く (偏相関の) 変数の数です。既定は 0。"
+  },
+  "WpCorrelationOptions.power#summary": {
+    "hash": "e224f1ff2270",
+    "en": "The power.",
+    "ja": "検出力です。"
+  },
+  "WpCorrelationOptions.r#summary": {
+    "hash": "3d0acb360f8d",
+    "en": "The correlation under the alternative.",
+    "ja": "対立仮説の下での相関です。"
+  },
+  "WpCorrelationOptions.rho0#summary": {
+    "hash": "14bc3f60a765",
+    "en": "The correlation under the null hypothesis. Default 0.",
+    "ja": "帰無仮説の下での相関です。既定は 0。"
+  },
+  "WpCorrelationResult#summary": {
+    "hash": "7d875f49daf9",
+    "en": "Result of {@link wpCorrelation}: R's fields.",
+    "ja": "{@link wpCorrelation} の結果です。R と同じ項目です。"
+  },
+  "WpCorrelationResult.alpha#summary": {
+    "hash": "98c5a4421521",
+    "en": "The significance level.",
+    "ja": "有意水準です。"
+  },
+  "WpCorrelationResult.alternative#summary": {
+    "hash": "1169559c5650",
+    "en": "The alternative hypothesis.",
+    "ja": "対立仮説です。"
+  },
+  "WpCorrelationResult.method#summary": {
+    "hash": "6cfcb1efb10a",
+    "en": "\"Power for correlation\".",
+    "ja": "\"Power for correlation\"。"
+  },
+  "WpCorrelationResult.n#summary": {
+    "hash": "9d965a5a37fb",
+    "en": "The sample size.",
+    "ja": "標本サイズです。"
+  },
+  "WpCorrelationResult.power#summary": {
+    "hash": "e224f1ff2270",
+    "en": "The power.",
+    "ja": "検出力です。"
+  },
+  "WpCorrelationResult.r#summary": {
+    "hash": "1d9ef656ee49",
+    "en": "The correlation.",
+    "ja": "相関です。"
+  },
+  "WpCorrelationResult.url#summary": {
+    "hash": "4cf3a768bc2c",
+    "en": "WebPower's page on the method.",
+    "ja": "方法についての WebPower のページです。"
+  },
+  "WpRmanovaOptions#summary": {
+    "hash": "8b69d0ade58a",
+    "en": "Options for {@link wpRmanova}. Exactly one of `n`, `f` and `power` is left out (or `null`) and is solved for.",
+    "ja": "{@link wpRmanova} のオプションです。`n`、`f`、`power` のちょうど 1 つを省き (または `null`)、それを求めます。"
+  },
+  "WpRmanovaOptions.alpha#summary": {
+    "hash": "c2fa0ef95a14",
+    "en": "The significance level. Default 0.05.",
+    "ja": "有意水準です。既定は 0.05。"
+  },
+  "WpRmanovaOptions.f#summary": {
+    "hash": "b8aca07d5f69",
+    "en": "Cohen's effect size f.",
+    "ja": "Cohen の効果量 f です。"
+  },
+  "WpRmanovaOptions.n#summary": {
+    "hash": "59b18840d083",
+    "en": "The sample size (the total over the groups).",
+    "ja": "標本サイズです (群の合計)。"
+  },
+  "WpRmanovaOptions.ng#summary": {
+    "hash": "3edc2c97ea2b",
+    "en": "The number of groups.",
+    "ja": "群の数です。"
+  },
+  "WpRmanovaOptions.nm#summary": {
+    "hash": "c9f410e7b9f8",
+    "en": "The number of measurements.",
+    "ja": "測定の回数です。"
+  },
+  "WpRmanovaOptions.nscor#summary": {
+    "hash": "bc96c2af3470",
+    "en": "The nonsphericity correction coefficient, in [1/(nm − 1), 1]. Default 1 (sphericity).",
+    "ja": "非球面性の補正係数で、[1/(nm − 1), 1] の範囲です。既定は 1 (球面性)。"
+  },
+  "WpRmanovaOptions.power#summary": {
+    "hash": "e224f1ff2270",
+    "en": "The power.",
+    "ja": "検出力です。"
+  },
+  "WpRmanovaOptions.type#summary": {
+    "hash": "d618492ab8db",
+    "en": "The effect tested: 0 (default) the between effect, 1 the within effect, 2 the interaction.",
+    "ja": "検定する効果です: 0 (既定) は群間の効果、1 は被験者内の効果、2 は交互作用。"
+  },
+  "WpRmanovaResult#summary": {
+    "hash": "e9f68e10c07c",
+    "en": "Result of {@link wpRmanova}: R's fields.",
+    "ja": "{@link wpRmanova} の結果です。R と同じ項目です。"
+  },
+  "WpRmanovaResult.alpha#summary": {
+    "hash": "98c5a4421521",
+    "en": "The significance level.",
+    "ja": "有意水準です。"
+  },
+  "WpRmanovaResult.f#summary": {
+    "hash": "cf542e7cb8e3",
+    "en": "The effect size f.",
+    "ja": "効果量 f です。"
+  },
+  "WpRmanovaResult.method#summary": {
+    "hash": "a134f03e64ee",
+    "en": "\"Repeated-measures ANOVA analysis\".",
+    "ja": "\"Repeated-measures ANOVA analysis\"。"
+  },
+  "WpRmanovaResult.n#summary": {
+    "hash": "9d965a5a37fb",
+    "en": "The sample size.",
+    "ja": "標本サイズです。"
+  },
+  "WpRmanovaResult.ng#summary": {
+    "hash": "3edc2c97ea2b",
+    "en": "The number of groups.",
+    "ja": "群の数です。"
+  },
+  "WpRmanovaResult.nm#summary": {
+    "hash": "c9f410e7b9f8",
+    "en": "The number of measurements.",
+    "ja": "測定の回数です。"
+  },
+  "WpRmanovaResult.note#summary": {
+    "hash": "c88bc467fbf8",
+    "en": "The effect tested: \"Power analysis for between-effect test\", \"... within-effect test\" or \"... interaction-effect test\".",
+    "ja": "検定した効果です: \"Power analysis for between-effect test\"、\"... within-effect test\" または \"... interaction-effect test\"。"
+  },
+  "WpRmanovaResult.nscor#summary": {
+    "hash": "e1ec3727c4a9",
+    "en": "The nonsphericity correction coefficient.",
+    "ja": "非球面性の補正係数です。"
+  },
+  "WpRmanovaResult.power#summary": {
+    "hash": "e224f1ff2270",
+    "en": "The power.",
+    "ja": "検出力です。"
+  },
+  "WpRmanovaResult.url#summary": {
+    "hash": "4cf3a768bc2c",
+    "en": "WebPower's page on the method.",
+    "ja": "方法についての WebPower のページです。"
+  },
   "cohenES(0)#@example": {
     "hash": "f2167be5edf2",
     "en": "⟦code1⟧",
@@ -2128,6 +2383,136 @@
     "hash": "db855b410b00",
     "en": "Cohen's d: the standardized difference of means of two samples (pooled or averaged standard deviation), of paired\nsamples, or of one sample against `mu`, with a confidence interval from the noncentral t distribution.\nEquivalent to `effectsize::cohens_d()` in R.\n\nAs effectsize, `warnings` has \"'y' is numeric but has only 2 unique values. ...\" where `y` has exactly 2 distinct\nvalues (a grouping variable is given as two samples here) and \"Missing values detected. NAs dropped.\" for `NaN`.",
     "ja": "Cohen の d: 2 つの標本の平均の差を標準化したもの (併合標準偏差、または平均した標準偏差を用いる)、\n対応のある標本の差を標準化したもの、または 1 つの標本の平均と `mu` との差を標準化したものです。非心 t 分布による信頼区間を付けます。\nR の `effectsize::cohens_d()` と同等です。\n\neffectsize と同じく、`warnings` には、`y` の相異なる値がちょうど 2 つのとき (ここでは群変数を 2 標本として与えます) \"'y' is numeric but has only 2 unique values. ...\" が入ります。\n`NaN` を含むとき \"Missing values detected. NAs dropped.\" が入ります。"
+  },
+  "coxEquality#@example": {
+    "hash": "f2167be5edf2",
+    "en": "⟦code1⟧",
+    "ja": "⟦code1⟧"
+  },
+  "coxEquality#@param alpha": {
+    "hash": "f7fa13c8bf24",
+    "en": "the significance level",
+    "ja": "有意水準"
+  },
+  "coxEquality#@param beta": {
+    "hash": "e7008005119c",
+    "en": "one minus the power",
+    "ja": "1 − 検出力"
+  },
+  "coxEquality#@param d": {
+    "hash": "02b2876aedc3",
+    "en": "the probability of observing an event",
+    "ja": "イベントが観察される確率"
+  },
+  "coxEquality#@param loghr": {
+    "hash": "3184d6abaf37",
+    "en": "the log hazard ratio b = log(λ2/λ1)",
+    "ja": "対数ハザード比 b = log(λ2/λ1)"
+  },
+  "coxEquality#@param p1": {
+    "hash": "d13a8cdbb60a",
+    "en": "the proportion of patients in group 1",
+    "ja": "群 1 の患者の割合"
+  },
+  "coxEquality#@returns": {
+    "hash": "2397ef73ee5b",
+    "en": "the sample size (unrounded); Infinity when loghr = 0",
+    "ja": "標本サイズ (丸めない値)。loghr = 0 のときは Infinity"
+  },
+  "coxEquality#summary": {
+    "hash": "79c1c577a238",
+    "en": "Sample size of the test of equality in a Cox proportional-hazards model (Chow, Shao and Wang 2003, sec. 7.3),\nH0: b = 0: n = (z_{1−α/2} + z_{1−β})² / (b² p1 (1 − p1) d), unrounded (the total over both groups), b the log hazard\nratio, p1 the proportion of patients in group 1, d the probability of observing an event.\n\nEquivalent to `TrialSize::Cox.Equality()` in R.",
+    "ja": "Cox 比例ハザードモデルの差の検定 (帰無仮説 b = 0) の標本サイズです (Chow, Shao and Wang 2003、7.3 節): n = (z_{1−α/2} + z_{1−β})² / (b² p1 (1 − p1) d)。丸めない値 (両群の合計) で、b は対数ハザード比、p1 は群 1 の患者の割合、d はイベントが観察される確率です。\n\nR の `TrialSize::Cox.Equality()` と同等です。"
+  },
+  "coxEquivalence#@example": {
+    "hash": "f2167be5edf2",
+    "en": "⟦code1⟧",
+    "ja": "⟦code1⟧"
+  },
+  "coxEquivalence#@param alpha": {
+    "hash": "f7fa13c8bf24",
+    "en": "the significance level",
+    "ja": "有意水準"
+  },
+  "coxEquivalence#@param beta": {
+    "hash": "e7008005119c",
+    "en": "one minus the power",
+    "ja": "1 − 検出力"
+  },
+  "coxEquivalence#@param d": {
+    "hash": "02b2876aedc3",
+    "en": "the probability of observing an event",
+    "ja": "イベントが観察される確率"
+  },
+  "coxEquivalence#@param delta": {
+    "hash": "7a0470b89dbd",
+    "en": "the equivalence limit of the log hazard ratio",
+    "ja": "対数ハザード比の同等性の限界"
+  },
+  "coxEquivalence#@param loghr": {
+    "hash": "3184d6abaf37",
+    "en": "the log hazard ratio b = log(λ2/λ1)",
+    "ja": "対数ハザード比 b = log(λ2/λ1)"
+  },
+  "coxEquivalence#@param p1": {
+    "hash": "d13a8cdbb60a",
+    "en": "the proportion of patients in group 1",
+    "ja": "群 1 の患者の割合"
+  },
+  "coxEquivalence#@returns": {
+    "hash": "cb2113fdd50b",
+    "en": "the sample size (unrounded)",
+    "ja": "標本サイズ (丸めない値)"
+  },
+  "coxEquivalence#summary": {
+    "hash": "df5142bfae38",
+    "en": "Sample size of the test of equivalence in a Cox proportional-hazards model (Chow, Shao and Wang 2003, sec. 7.3),\nH0: |b| ≥ delta: n = (z_{1−α} + z_{1−β/2})² / ((δ − |b|)² p1 (1 − p1) d), unrounded (the total over both groups), δ = `delta`.\n\nEquivalent to `TrialSize::Cox.Equivalence()` in R.\n\nWhen |loghr| ≥ delta no sample size reaches the power (as in R's help example, log 2 against 0.5): R's value is\nreturned with the warning \"the true difference is on the null side: no sample size reaches the power\".",
+    "ja": "Cox 比例ハザードモデルの同等性の検定 (帰無仮説 |b| ≥ delta) の標本サイズです (Chow, Shao and Wang 2003、7.3 節): n = (z_{1−α} + z_{1−β/2})² / ((δ − |b|)² p1 (1 − p1) d)。丸めない値 (両群の合計) で、δ = `delta` です。\n\nR の `TrialSize::Cox.Equivalence()` と同等です。\n\n|loghr| ≥ delta のときは、どの標本サイズでも検出力に届きません (R のヘルプの例の、0.5 に対する log 2 がそうです)。R の値を、警告 \"the true difference is on the null side: no sample size reaches the power\" とともに返します。"
+  },
+  "coxNis#@example": {
+    "hash": "f2167be5edf2",
+    "en": "⟦code1⟧",
+    "ja": "⟦code1⟧"
+  },
+  "coxNis#@param alpha": {
+    "hash": "f7fa13c8bf24",
+    "en": "the significance level",
+    "ja": "有意水準"
+  },
+  "coxNis#@param beta": {
+    "hash": "e7008005119c",
+    "en": "one minus the power",
+    "ja": "1 − 検出力"
+  },
+  "coxNis#@param d": {
+    "hash": "02b2876aedc3",
+    "en": "the probability of observing an event",
+    "ja": "イベントが観察される確率"
+  },
+  "coxNis#@param delta": {
+    "hash": "3ae60664bfd6",
+    "en": "the non-inferiority or superiority margin of the log hazard ratio",
+    "ja": "対数ハザード比の非劣性または優越性のマージン"
+  },
+  "coxNis#@param loghr": {
+    "hash": "3184d6abaf37",
+    "en": "the log hazard ratio b = log(λ2/λ1)",
+    "ja": "対数ハザード比 b = log(λ2/λ1)"
+  },
+  "coxNis#@param p1": {
+    "hash": "d13a8cdbb60a",
+    "en": "the proportion of patients in group 1",
+    "ja": "群 1 の患者の割合"
+  },
+  "coxNis#@returns": {
+    "hash": "cb2113fdd50b",
+    "en": "the sample size (unrounded)",
+    "ja": "標本サイズ (丸めない値)"
+  },
+  "coxNis#summary": {
+    "hash": "34fee72b3217",
+    "en": "Sample size of the test of non-inferiority or superiority in a Cox proportional-hazards model (Chow, Shao and Wang\n2003, sec. 7.3), H0: b ≤ delta: n = (z_{1−α} + z_{1−β})² / ((b − δ)² p1 (1 − p1) d), δ = `delta`, unrounded (the total over\nboth groups).\n\nEquivalent to `TrialSize::Cox.NIS()` in R.\n\nWhen loghr ≤ delta (the true log hazard ratio on the null side) no sample size reaches the power: R's value is\nreturned with the warning \"the true difference is on the null side: no sample size reaches the power\".",
+    "ja": "Cox 比例ハザードモデルの非劣性または優越性の検定 (帰無仮説 b ≤ delta) の標本サイズです (Chow, Shao and Wang 2003、7.3 節): n = (z_{1−α} + z_{1−β})² / ((b − δ)² p1 (1 − p1) d)、δ = `delta`。丸めない値 (両群の合計) です。\n\nR の `TrialSize::Cox.NIS()` と同等です。\n\nloghr ≤ delta (真の対数ハザード比が帰無仮説の側) のときは、どの標本サイズでも検出力に届きません。R の値を、警告 \"the true difference is on the null side: no sample size reaches the power\" とともに返します。"
   },
   "epiSsequb#@example": {
     "hash": "f2167be5edf2",
@@ -2578,6 +2963,41 @@
     "hash": "2e24022ea1c1",
     "en": "Hedges' g: Cohen's d and its interval multiplied by the small-sample correction J(df). Equivalent to\n`effectsize::hedges_g()` in R.",
     "ja": "Hedges の g: Cohen の d とその信頼区間に小標本補正 J(df) を掛けたものです。\nR の `effectsize::hedges_g()` と同等です。"
+  },
+  "mcnemarSampleSize#@example": {
+    "hash": "f2167be5edf2",
+    "en": "⟦code1⟧",
+    "ja": "⟦code1⟧"
+  },
+  "mcnemarSampleSize#@param alpha": {
+    "hash": "f7fa13c8bf24",
+    "en": "the significance level",
+    "ja": "有意水準"
+  },
+  "mcnemarSampleSize#@param beta": {
+    "hash": "e7008005119c",
+    "en": "one minus the power",
+    "ja": "1 − 検出力"
+  },
+  "mcnemarSampleSize#@param paid": {
+    "hash": "2d3fa3d1a390",
+    "en": "the sum of the discordant proportions p01 + p10",
+    "ja": "不一致の割合の和 p01 + p10"
+  },
+  "mcnemarSampleSize#@param psai": {
+    "hash": "8633fc4b074d",
+    "en": "the ratio of the discordant proportions p01/p10",
+    "ja": "不一致の割合の比 p01/p10"
+  },
+  "mcnemarSampleSize#@returns": {
+    "hash": "168d63474ac2",
+    "en": "the number of pairs (unrounded); Infinity when psai = 1",
+    "ja": "組の数 (丸めない値)。psai = 1 のときは Infinity"
+  },
+  "mcnemarSampleSize#summary": {
+    "hash": "1ced295845db",
+    "en": "Sample size (number of pairs) of McNemar's test by Connor's (1987) approximation (Chow, Shao and Wang 2003, sec.\n6.4): n = [z_{1−α/2} (ψ + 1) + z_{1−β} √((ψ + 1)² − (ψ − 1)² π)]² / ((ψ − 1)² π), unrounded, with ψ = p01/p10 (`psai`)\nand π = p01 + p10 (`paid`) the discordant proportions.\n\nEquivalent to `TrialSize::McNemar.Test()` in R.\n\nThe name says what it computes: `mcnemarTest` is the test itself (R's `mcnemar.test`), and `mcNemarTest` would\ndiffer from it by case only.",
+    "ja": "Connor (1987) の近似による McNemar 検定の標本サイズ (組の数) です (Chow, Shao and Wang 2003、6.4 節): n = [z_{1−α/2} (ψ + 1) + z_{1−β} √((ψ + 1)² − (ψ − 1)² π)]² / ((ψ − 1)² π)。丸めない値で、ψ = p01/p10 (`psai`) と π = p01 + p10 (`paid`) は不一致の割合です。\n\nR の `TrialSize::McNemar.Test()` と同等です。\n\n名前は何を計算するかを表します: `mcnemarTest` は検定そのもの (R の `mcnemar.test`) で、`mcNemarTest` ではそれと大文字小文字しか違わないためです。"
   },
   "numDEpi(0)#@example": {
     "hash": "f2167be5edf2",
@@ -3154,6 +3574,16 @@
     "en": "Power of a t test of means, or the sample size, effect size or significance level for a given power.\nEquivalent to `pwr::pwr.t.test()` in R.",
     "ja": "平均に関する t 検定の検出力、または与えた検出力に対する標本サイズ、効果量、有意水準を求めます。\nR の `pwr::pwr.t.test()` と同等です。"
   },
+  "selectionDesign#@example": {
+    "hash": "f2167be5edf2",
+    "en": "⟦code1⟧",
+    "ja": "⟦code1⟧"
+  },
+  "selectionDesign#summary": {
+    "hash": "f37a49f55787",
+    "en": "The randomized phase II selection design (Simon, Wittes and Ellenberg 1985): k arms of n patients each, k − 1 with\nresponse rate p and the best with p + D; the arm with the most responses is selected, ties broken at random. Gives\nthe probability of selecting the best arm for a given n, or the smallest n ≥ 1 whose probability reaches the target\n(default 0.90).\n\nNot an R function. EZR's selection design counts the tie in which no arm has a response as a failure; here it is\nbroken at random like every other tie, as in the paper.\n\nThe probability is Σ_x P(X* = x) Σ_j C(k−1, j) P(X = x)^j P(X < x)^(k−1−j) / (j + 1), a sum over the best arm's\nnumber of responses (exact, not by simulation). It need not increase with n at every step, so n is the first\nthat reaches the target, found by trying n = 1, 2, ... up to `nMax`.",
+    "ja": "ランダム化第 II 相の選択デザインです (Simon, Wittes and Ellenberg 1985): 各 n 人の k 群のうち、k − 1 群の奏効率が p、最良の群が p + D で、奏効の最も多い群を選び、同点は無作為に選びます。与えた n で最良の群を選ぶ確率か、確率が目標 (既定 0.90) に届く最小の n ≥ 1 を求めます。\n\nR の関数ではありません。EZR の選択デザインは、どの群も奏効のない同点を失敗として数えます。ここでは論文のとおり、ほかの同点と同じく無作為に選びます。\n\n確率は Σ_x P(X* = x) Σ_j C(k−1, j) P(X = x)^j P(X < x)^(k−1−j) / (j + 1) で、最良の群の奏効の数についての和です (シミュレーションではなく正確な値)。n について常に増えるとは限らないので、n は n = 1, 2, ... と `nMax` まで試して最初に目標に届くものです。"
+  },
   "ssizeCT(0)#@example": {
     "hash": "f2167be5edf2",
     "en": "⟦code1⟧",
@@ -3428,5 +3858,470 @@
     "hash": "815126b4b6c4",
     "en": "Sample size of the stratified log-rank test with a binary predictor and exponential survival: ⌈(z_{1−α} + z_{power})²\n/ μ²⌉ (Palta and Amini 1985; see {@link powerStratify}).\n\nEquivalent to `powerSurvEpi::ssize.stratify()` in R.",
     "ja": "二値の予測変数と指数生存での層別ログランク検定の標本サイズです。⌈(z_{1−α} + z_{power})²\n/ μ²⌉ です (Palta と Amini 1985。{@link powerStratify} を参照)。\n\nR の `powerSurvEpi::ssize.stratify()` と同等です。"
+  },
+  "twoSampleMeanEquality#@example": {
+    "hash": "f2167be5edf2",
+    "en": "⟦code1⟧",
+    "ja": "⟦code1⟧"
+  },
+  "twoSampleMeanEquality#@param alpha": {
+    "hash": "f7fa13c8bf24",
+    "en": "the significance level",
+    "ja": "有意水準"
+  },
+  "twoSampleMeanEquality#@param beta": {
+    "hash": "e7008005119c",
+    "en": "one minus the power",
+    "ja": "1 − 検出力"
+  },
+  "twoSampleMeanEquality#@param k": {
+    "hash": "08e403880846",
+    "en": "the allocation ratio n1/n2",
+    "ja": "割付比 n1/n2"
+  },
+  "twoSampleMeanEquality#@param margin": {
+    "hash": "e4184f114271",
+    "en": "the true difference of the means μ2 − μ1",
+    "ja": "平均の真の差 μ2 − μ1"
+  },
+  "twoSampleMeanEquality#@param sigma": {
+    "hash": "5258d906b6c1",
+    "en": "the pooled standard deviation",
+    "ja": "併合した標準偏差"
+  },
+  "twoSampleMeanEquality#@returns": {
+    "hash": "a5dc3d55ce06",
+    "en": "the sample size (unrounded); Infinity when margin = 0",
+    "ja": "標本サイズ (丸めない値)。margin = 0 のときは Infinity"
+  },
+  "twoSampleMeanEquality#summary": {
+    "hash": "c61a176fd41a",
+    "en": "Sample size of the test of equality of two means (Chow, Shao and Wang 2003, sec. 3.2):\nn = (z_{1−α/2} + z_{1−β})² σ² (1 + k) / margin², unrounded, with `margin` the true difference μ2 − μ1.\n\nEquivalent to `TrialSize::TwoSampleMean.Equality()` in R.\n\nThe value is the size of group 1 with k = n1/n2 (the factor 1 + k), as in TrialSize; group 2 has n / k.",
+    "ja": "2 つの平均の差の検定の標本サイズです (Chow, Shao and Wang 2003、3.2 節): n = (z_{1−α/2} + z_{1−β})² σ² (1 + k) / margin²。丸めない値で、`margin` は真の差 μ2 − μ1 です。\n\nR の `TrialSize::TwoSampleMean.Equality()` と同等です。\n\n値は、TrialSize と同じく k = n1/n2 での群 1 の人数です (因子 1 + k)。群 2 は n / k です。"
+  },
+  "twoSampleMeanEquivalence#@example": {
+    "hash": "f2167be5edf2",
+    "en": "⟦code1⟧",
+    "ja": "⟦code1⟧"
+  },
+  "twoSampleMeanEquivalence#@param alpha": {
+    "hash": "f7fa13c8bf24",
+    "en": "the significance level",
+    "ja": "有意水準"
+  },
+  "twoSampleMeanEquivalence#@param beta": {
+    "hash": "e7008005119c",
+    "en": "one minus the power",
+    "ja": "1 − 検出力"
+  },
+  "twoSampleMeanEquivalence#@param delta": {
+    "hash": "eb31fd5fe3aa",
+    "en": "the equivalence limit",
+    "ja": "同等性の限界"
+  },
+  "twoSampleMeanEquivalence#@param k": {
+    "hash": "08e403880846",
+    "en": "the allocation ratio n1/n2",
+    "ja": "割付比 n1/n2"
+  },
+  "twoSampleMeanEquivalence#@param margin": {
+    "hash": "e4184f114271",
+    "en": "the true difference of the means μ2 − μ1",
+    "ja": "平均の真の差 μ2 − μ1"
+  },
+  "twoSampleMeanEquivalence#@param sigma": {
+    "hash": "5258d906b6c1",
+    "en": "the pooled standard deviation",
+    "ja": "併合した標準偏差"
+  },
+  "twoSampleMeanEquivalence#@returns": {
+    "hash": "cb2113fdd50b",
+    "en": "the sample size (unrounded)",
+    "ja": "標本サイズ (丸めない値)"
+  },
+  "twoSampleMeanEquivalence#summary": {
+    "hash": "7fa12a60e0a2",
+    "en": "Sample size of the test of equivalence of two means (Chow, Shao and Wang 2003, sec. 3.2), H0: |margin| ≥ delta:\nn = (z_{1−α} + z_{1−β/2})² σ² (1 + k) / (δ − |ε|)², unrounded, with ε = `margin` the true difference μ2 − μ1 and\nδ = `delta` the equivalence limit (TrialSize's names).\n\nEquivalent to `TrialSize::TwoSampleMean.Equivalence()` in R.\n\nWhen |margin| ≥ delta no sample size reaches the power: R's value is returned with the warning \"the true difference\nis on the null side: no sample size reaches the power\". The value is the size of group 1 with k = n1/n2, as in\nTrialSize.",
+    "ja": "2 つの平均の同等性の検定 (帰無仮説 |margin| ≥ delta) の標本サイズです (Chow, Shao and Wang 2003、3.2 節): n = (z_{1−α} + z_{1−β/2})² σ² (1 + k) / (δ − |ε|)²。丸めない値で、ε = `margin` は真の差 μ2 − μ1、δ = `delta` は同等性の限界です (TrialSize の名前)。\n\nR の `TrialSize::TwoSampleMean.Equivalence()` と同等です。\n\n|margin| ≥ delta のときは、どの標本サイズでも検出力に届きません。R の値を、警告 \"the true difference is on the null side: no sample size reaches the power\" とともに返します。値は、TrialSize と同じく k = n1/n2 での群 1 の人数です。"
+  },
+  "twoSampleMeanNis#@example": {
+    "hash": "f2167be5edf2",
+    "en": "⟦code1⟧",
+    "ja": "⟦code1⟧"
+  },
+  "twoSampleMeanNis#@param alpha": {
+    "hash": "f7fa13c8bf24",
+    "en": "the significance level",
+    "ja": "有意水準"
+  },
+  "twoSampleMeanNis#@param beta": {
+    "hash": "e7008005119c",
+    "en": "one minus the power",
+    "ja": "1 − 検出力"
+  },
+  "twoSampleMeanNis#@param delta": {
+    "hash": "692eb0b5330d",
+    "en": "the non-inferiority (negative) or superiority (positive) margin",
+    "ja": "非劣性 (負) または優越性 (正) のマージン"
+  },
+  "twoSampleMeanNis#@param k": {
+    "hash": "08e403880846",
+    "en": "the allocation ratio n1/n2",
+    "ja": "割付比 n1/n2"
+  },
+  "twoSampleMeanNis#@param margin": {
+    "hash": "e4184f114271",
+    "en": "the true difference of the means μ2 − μ1",
+    "ja": "平均の真の差 μ2 − μ1"
+  },
+  "twoSampleMeanNis#@param sigma": {
+    "hash": "5258d906b6c1",
+    "en": "the pooled standard deviation",
+    "ja": "併合した標準偏差"
+  },
+  "twoSampleMeanNis#@returns": {
+    "hash": "cb2113fdd50b",
+    "en": "the sample size (unrounded)",
+    "ja": "標本サイズ (丸めない値)"
+  },
+  "twoSampleMeanNis#summary": {
+    "hash": "8a70b2f64186",
+    "en": "Sample size of the test of non-inferiority or superiority of two means (Chow, Shao and Wang 2003, sec. 3.2),\nH0: margin ≤ delta (delta < 0: non-inferiority, delta > 0: superiority):\nn = (z_{1−α} + z_{1−β})² σ² (1 + k) / (ε − δ)², unrounded, with ε = `margin` the true difference μ2 − μ1 and\nδ = `delta` the non-inferiority or superiority margin (TrialSize's names).\n\nEquivalent to `TrialSize::TwoSampleMean.NIS()` in R.\n\nWhen margin ≤ delta (the true difference on the null side) no sample size reaches the power: R's value (the same as\nfor the mirrored difference) is returned with the warning \"the true difference is on the null side: no sample size\nreaches the power\". The value is the size of group 1 with k = n1/n2, as in TrialSize.",
+    "ja": "2 つの平均の非劣性または優越性の検定 (帰無仮説 margin ≤ delta。delta < 0 は非劣性、delta > 0 は優越性) の標本サイズです (Chow, Shao and Wang 2003、3.2 節): n = (z_{1−α} + z_{1−β})² σ² (1 + k) / (ε − δ)²。丸めない値で、ε = `margin` は真の差 μ2 − μ1、δ = `delta` は非劣性または優越性のマージンです (TrialSize の名前)。\n\nR の `TrialSize::TwoSampleMean.NIS()` と同等です。\n\nmargin ≤ delta (真の差が帰無仮説の側) のときは、どの標本サイズでも検出力に届きません。R の値 (差を反対にしたときと同じ値) を、警告 \"the true difference is on the null side: no sample size reaches the power\" とともに返します。値は、TrialSize と同じく k = n1/n2 での群 1 の人数です。"
+  },
+  "twoSampleProportionEquality#@example": {
+    "hash": "f2167be5edf2",
+    "en": "⟦code1⟧",
+    "ja": "⟦code1⟧"
+  },
+  "twoSampleProportionEquality#@param alpha": {
+    "hash": "f7fa13c8bf24",
+    "en": "the significance level",
+    "ja": "有意水準"
+  },
+  "twoSampleProportionEquality#@param beta": {
+    "hash": "e7008005119c",
+    "en": "one minus the power",
+    "ja": "1 − 検出力"
+  },
+  "twoSampleProportionEquality#@param k": {
+    "hash": "08e403880846",
+    "en": "the allocation ratio n1/n2",
+    "ja": "割付比 n1/n2"
+  },
+  "twoSampleProportionEquality#@param p1": {
+    "hash": "b8f90b535d79",
+    "en": "the response rate of the test drug",
+    "ja": "試験薬の奏効率"
+  },
+  "twoSampleProportionEquality#@param p2": {
+    "hash": "aa23cbf8e865",
+    "en": "the response rate of the reference drug",
+    "ja": "対照薬の奏効率"
+  },
+  "twoSampleProportionEquality#@returns": {
+    "hash": "c93480049a86",
+    "en": "the sample size (unrounded); Infinity when p1 = p2",
+    "ja": "標本サイズ (丸めない値)。p1 = p2 のときは Infinity"
+  },
+  "twoSampleProportionEquality#summary": {
+    "hash": "9f634ec7e227",
+    "en": "Sample size of the test of equality of two proportions (Chow, Shao and Wang 2003, sec. 4.2):\nn = (z_{1−α/2} + z_{1−β})² (p1 (1 − p1) + k p2 (1 − p2)) / (p1 − p2)², unrounded.\n\nEquivalent to `TrialSize::TwoSampleProportion.Equality()` in R.\n\nThe value is the size of group 1 with k = n1/n2 (the factor k p2 q2), as in TrialSize; group 2 has n / k.",
+    "ja": "2 つの比率の差の検定の標本サイズです (Chow, Shao and Wang 2003、4.2 節): n = (z_{1−α/2} + z_{1−β})² (p1 (1 − p1) + k p2 (1 − p2)) / (p1 − p2)²。丸めない値です。\n\nR の `TrialSize::TwoSampleProportion.Equality()` と同等です。\n\n値は、TrialSize と同じく k = n1/n2 での群 1 の人数です (因子 k p2 q2)。群 2 は n / k です。"
+  },
+  "twoSampleProportionEquivalence#@example": {
+    "hash": "f2167be5edf2",
+    "en": "⟦code1⟧",
+    "ja": "⟦code1⟧"
+  },
+  "twoSampleProportionEquivalence#@param alpha": {
+    "hash": "f7fa13c8bf24",
+    "en": "the significance level",
+    "ja": "有意水準"
+  },
+  "twoSampleProportionEquivalence#@param beta": {
+    "hash": "e7008005119c",
+    "en": "one minus the power",
+    "ja": "1 − 検出力"
+  },
+  "twoSampleProportionEquivalence#@param delta": {
+    "hash": "f0dcd811b8b0",
+    "en": "the true difference p1 − p2",
+    "ja": "真の差 p1 − p2"
+  },
+  "twoSampleProportionEquivalence#@param k": {
+    "hash": "08e403880846",
+    "en": "the allocation ratio n1/n2",
+    "ja": "割付比 n1/n2"
+  },
+  "twoSampleProportionEquivalence#@param margin": {
+    "hash": "9b8097c92269",
+    "en": "the equivalence margin",
+    "ja": "同等性のマージン"
+  },
+  "twoSampleProportionEquivalence#@param p1": {
+    "hash": "b8f90b535d79",
+    "en": "the response rate of the test drug",
+    "ja": "試験薬の奏効率"
+  },
+  "twoSampleProportionEquivalence#@param p2": {
+    "hash": "aa23cbf8e865",
+    "en": "the response rate of the reference drug",
+    "ja": "対照薬の奏効率"
+  },
+  "twoSampleProportionEquivalence#@returns": {
+    "hash": "cb2113fdd50b",
+    "en": "the sample size (unrounded)",
+    "ja": "標本サイズ (丸めない値)"
+  },
+  "twoSampleProportionEquivalence#summary": {
+    "hash": "4727dc44a3d8",
+    "en": "Sample size of the test of equivalence of two proportions (Chow, Shao and Wang 2003, sec. 4.2), H0: |p1 − p2| ≥\nmargin: n = (z_{1−α} + z_{1−β/2})² (p1 (1 − p1) + k p2 (1 − p2)) / (|δ| − m)², unrounded, with the true difference\nδ = `delta` (not p1 − p2: the rates only enter the variance, as in TrialSize) and the margin m = `margin`.\n\nEquivalent to `TrialSize::TwoSampleProportion.Equivalence()` in R.\n\nWhen |delta| ≥ margin (a negative margin included) no sample size reaches the power: R's value is returned with the\nwarning \"the true difference is on the null side: no sample size reaches the power\". The value is the size of\ngroup 1 with k = n1/n2, as in TrialSize.",
+    "ja": "2 つの比率の同等性の検定 (帰無仮説 |p1 − p2| ≥ margin) の標本サイズです (Chow, Shao and Wang 2003、4.2 節): n = (z_{1−α} + z_{1−β/2})² (p1 (1 − p1) + k p2 (1 − p2)) / (|δ| − m)²。丸めない値で、真の差は δ = `delta` (p1 − p2 ではありません。TrialSize と同じく、率は分散にだけ入ります)、マージンは m = `margin` です。\n\nR の `TrialSize::TwoSampleProportion.Equivalence()` と同等です。\n\n|delta| ≥ margin (負のマージンを含む) のときは、どの標本サイズでも検出力に届きません。R の値を、警告 \"the true difference is on the null side: no sample size reaches the power\" とともに返します。値は、TrialSize と同じく k = n1/n2 での群 1 の人数です。"
+  },
+  "twoSampleProportionNis#@example": {
+    "hash": "f2167be5edf2",
+    "en": "⟦code1⟧",
+    "ja": "⟦code1⟧"
+  },
+  "twoSampleProportionNis#@param alpha": {
+    "hash": "f7fa13c8bf24",
+    "en": "the significance level",
+    "ja": "有意水準"
+  },
+  "twoSampleProportionNis#@param beta": {
+    "hash": "e7008005119c",
+    "en": "one minus the power",
+    "ja": "1 − 検出力"
+  },
+  "twoSampleProportionNis#@param delta": {
+    "hash": "f0dcd811b8b0",
+    "en": "the true difference p1 − p2",
+    "ja": "真の差 p1 − p2"
+  },
+  "twoSampleProportionNis#@param k": {
+    "hash": "08e403880846",
+    "en": "the allocation ratio n1/n2",
+    "ja": "割付比 n1/n2"
+  },
+  "twoSampleProportionNis#@param margin": {
+    "hash": "692eb0b5330d",
+    "en": "the non-inferiority (negative) or superiority (positive) margin",
+    "ja": "非劣性 (負) または優越性 (正) のマージン"
+  },
+  "twoSampleProportionNis#@param p1": {
+    "hash": "b8f90b535d79",
+    "en": "the response rate of the test drug",
+    "ja": "試験薬の奏効率"
+  },
+  "twoSampleProportionNis#@param p2": {
+    "hash": "aa23cbf8e865",
+    "en": "the response rate of the reference drug",
+    "ja": "対照薬の奏効率"
+  },
+  "twoSampleProportionNis#@returns": {
+    "hash": "cb2113fdd50b",
+    "en": "the sample size (unrounded)",
+    "ja": "標本サイズ (丸めない値)"
+  },
+  "twoSampleProportionNis#summary": {
+    "hash": "9523e43ad2c5",
+    "en": "Sample size of the test of non-inferiority or superiority of two proportions (Chow, Shao and Wang 2003, sec. 4.2),\nH0: p1 − p2 ≤ margin (margin < 0: non-inferiority, margin > 0: superiority):\nn = (z_{1−α} + z_{1−β})² (p1 (1 − p1) + k p2 (1 − p2)) / (δ − m)², unrounded, with the true difference δ = `delta`\n(not p1 − p2: the rates only enter the variance, as in TrialSize) and the margin m = `margin`.\n\nEquivalent to `TrialSize::TwoSampleProportion.NIS()` in R.\n\nWhen delta ≤ margin (the true difference on the null side) no sample size reaches the power: R's value (the same as\nfor the mirrored difference, the denominator being squared) is returned with the warning \"the true difference is on\nthe null side: no sample size reaches the power\". The value is the size of group 1 with k = n1/n2, as in TrialSize.",
+    "ja": "2 つの比率の非劣性または優越性の検定 (帰無仮説 p1 − p2 ≤ margin。margin < 0 は非劣性、margin > 0 は優越性) の標本サイズです (Chow, Shao and Wang 2003、4.2 節): n = (z_{1−α} + z_{1−β})² (p1 (1 − p1) + k p2 (1 − p2)) / (δ − m)²。丸めない値で、真の差は δ = `delta` (p1 − p2 ではありません。TrialSize と同じく、率は分散にだけ入ります)、マージンは m = `margin` です。\n\nR の `TrialSize::TwoSampleProportion.NIS()` と同等です。\n\ndelta ≤ margin (真の差が帰無仮説の側) のときは、どの標本サイズでも検出力に届きません。R の値 (分母を 2 乗するので、差を反対にしたときと同じ値) を、警告 \"the true difference is on the null side: no sample size reaches the power\" とともに返します。値は、TrialSize と同じく k = n1/n2 での群 1 の人数です。"
+  },
+  "twoSampleSurvivalEquality#@example": {
+    "hash": "f2167be5edf2",
+    "en": "⟦code1⟧",
+    "ja": "⟦code1⟧"
+  },
+  "twoSampleSurvivalEquality#@param alpha": {
+    "hash": "f7fa13c8bf24",
+    "en": "the significance level",
+    "ja": "有意水準"
+  },
+  "twoSampleSurvivalEquality#@param beta": {
+    "hash": "e7008005119c",
+    "en": "one minus the power",
+    "ja": "1 − 検出力"
+  },
+  "twoSampleSurvivalEquality#@param gamma": {
+    "hash": "62f7bc98a24c",
+    "en": "the parameter of the exponential entry distribution (0: uniform entry)",
+    "ja": "登録の指数分布のパラメータ (0: 一様な登録)"
+  },
+  "twoSampleSurvivalEquality#@param k": {
+    "hash": "08e403880846",
+    "en": "the allocation ratio n1/n2",
+    "ja": "割付比 n1/n2"
+  },
+  "twoSampleSurvivalEquality#@param lam1": {
+    "hash": "732e7b10b32f",
+    "en": "the hazard rate of the control group",
+    "ja": "対照群のハザード率"
+  },
+  "twoSampleSurvivalEquality#@param lam2": {
+    "hash": "304e0b21cd81",
+    "en": "the hazard rate of the test group",
+    "ja": "試験群のハザード率"
+  },
+  "twoSampleSurvivalEquality#@param taccrual": {
+    "hash": "8aec7282243f",
+    "en": "the length of the accrual period",
+    "ja": "登録期間の長さ"
+  },
+  "twoSampleSurvivalEquality#@param ttotal": {
+    "hash": "13e47ccfb003",
+    "en": "the total length of the trial",
+    "ja": "試験全体の長さ"
+  },
+  "twoSampleSurvivalEquality#@returns": {
+    "hash": "b9ce9f16b2a2",
+    "en": "the sample size (unrounded); Infinity when lam1 = lam2",
+    "ja": "標本サイズ (丸めない値)。lam1 = lam2 のときは Infinity"
+  },
+  "twoSampleSurvivalEquality#summary": {
+    "hash": "aeea3aff50c5",
+    "en": "Sample size of the test of equality of two hazard rates under exponential survival with an accrual period (Chow,\nShao and Wang 2003, sec. 7.2): n = (z_{1−α/2} + z_{1−β})² (σ²(λ1)/k + σ²(λ2)) / (λ2 − λ1)², unrounded, with\nσ²(λ) = λ² [1 + γ e^(−λT) (1 − e^((λ−γ)T0)) / ((1 − e^(−γT0)) (λ − γ))]^(−1), T = ttotal, T0 = taccrual.\n\nEquivalent to `TrialSize::TwoSampleSurvival.Equality()` in R.\n\nThe value is the size of group 2 with k = n1/n2 (the factor σ²(λ1)/k), as in TrialSize: unlike the functions for\nmeans and proportions, which give group 1. Unlike R, gamma = 0 (uniform entry, as R's help says) and gamma = lam1\nor lam2 take the limits of σ² (R gives NaN); R also prints the two variances, which are not printed here.",
+    "ja": "登録期間のある指数分布の生存での、2 つのハザード率の差の検定の標本サイズです (Chow, Shao and Wang 2003、7.2 節): n = (z_{1−α/2} + z_{1−β})² (σ²(λ1)/k + σ²(λ2)) / (λ2 − λ1)²。丸めない値で、σ²(λ) = λ² [1 + γ e^(−λT) (1 − e^((λ−γ)T0)) / ((1 − e^(−γT0)) (λ − γ))]^(−1)、T = ttotal、T0 = taccrual です。\n\nR の `TrialSize::TwoSampleSurvival.Equality()` と同等です。\n\n値は、TrialSize と同じく k = n1/n2 での群 2 の人数です (因子 σ²(λ1)/k)。平均と比率の関数が群 1 を返すのとは違います。R と違い、gamma = 0 (R のヘルプのとおり一様な登録) と gamma = lam1 または lam2 では σ² の極限を使います (R は NaN)。R は 2 つの分散も表示しますが、ここでは表示しません。"
+  },
+  "twoSampleSurvivalEquivalence#@example": {
+    "hash": "f2167be5edf2",
+    "en": "⟦code1⟧",
+    "ja": "⟦code1⟧"
+  },
+  "twoSampleSurvivalEquivalence#@param alpha": {
+    "hash": "f7fa13c8bf24",
+    "en": "the significance level",
+    "ja": "有意水準"
+  },
+  "twoSampleSurvivalEquivalence#@param beta": {
+    "hash": "e7008005119c",
+    "en": "one minus the power",
+    "ja": "1 − 検出力"
+  },
+  "twoSampleSurvivalEquivalence#@param gamma": {
+    "hash": "62f7bc98a24c",
+    "en": "the parameter of the exponential entry distribution (0: uniform entry)",
+    "ja": "登録の指数分布のパラメータ (0: 一様な登録)"
+  },
+  "twoSampleSurvivalEquivalence#@param k": {
+    "hash": "08e403880846",
+    "en": "the allocation ratio n1/n2",
+    "ja": "割付比 n1/n2"
+  },
+  "twoSampleSurvivalEquivalence#@param lam1": {
+    "hash": "732e7b10b32f",
+    "en": "the hazard rate of the control group",
+    "ja": "対照群のハザード率"
+  },
+  "twoSampleSurvivalEquivalence#@param lam2": {
+    "hash": "304e0b21cd81",
+    "en": "the hazard rate of the test group",
+    "ja": "試験群のハザード率"
+  },
+  "twoSampleSurvivalEquivalence#@param margin": {
+    "hash": "c9faa09f2ebb",
+    "en": "the equivalence limit of the difference of the hazard rates",
+    "ja": "ハザード率の差の同等性の限界"
+  },
+  "twoSampleSurvivalEquivalence#@param taccrual": {
+    "hash": "8aec7282243f",
+    "en": "the length of the accrual period",
+    "ja": "登録期間の長さ"
+  },
+  "twoSampleSurvivalEquivalence#@param ttotal": {
+    "hash": "13e47ccfb003",
+    "en": "the total length of the trial",
+    "ja": "試験全体の長さ"
+  },
+  "twoSampleSurvivalEquivalence#@returns": {
+    "hash": "cb2113fdd50b",
+    "en": "the sample size (unrounded)",
+    "ja": "標本サイズ (丸めない値)"
+  },
+  "twoSampleSurvivalEquivalence#summary": {
+    "hash": "f973fc71a022",
+    "en": "Sample size of the test of equivalence of two hazard rates under exponential survival with an accrual period\n(Chow, Shao and Wang 2003, sec. 7.2), H0: |λ1 − λ2| ≥ margin:\nn = (z_{1−α} + z_{1−β/2})² (σ²(λ1)/k + σ²(λ2)) / (m − |λ1 − λ2|)², unrounded, m = `margin`, σ² as in\n{@link twoSampleSurvivalEquality}.\n\nEquivalent to `TrialSize::TwoSampleSurvival.Equivalence()` in R.\n\nWhen |lam1 − lam2| ≥ margin no sample size reaches the power: R's value is returned with the warning \"the true\ndifference is on the null side: no sample size reaches the power\". The value is the size of group 2 with\nk = n1/n2, as in TrialSize. gamma = 0 and gamma = lam1 or lam2 take the limits of σ² (R gives NaN).",
+    "ja": "登録期間のある指数分布の生存での、2 つのハザード率の同等性の検定 (帰無仮説 |λ1 − λ2| ≥ margin) の標本サイズです (Chow, Shao and Wang 2003、7.2 節): n = (z_{1−α} + z_{1−β/2})² (σ²(λ1)/k + σ²(λ2)) / (m − |λ1 − λ2|)²。丸めない値で、m = `margin`、σ² は {@link twoSampleSurvivalEquality} と同じです。\n\nR の `TrialSize::TwoSampleSurvival.Equivalence()` と同等です。\n\n|lam1 − lam2| ≥ margin のときは、どの標本サイズでも検出力に届きません。R の値を、警告 \"the true difference is on the null side: no sample size reaches the power\" とともに返します。値は、TrialSize と同じく k = n1/n2 での群 2 の人数です。gamma = 0 と gamma = lam1 または lam2 では σ² の極限を使います (R は NaN)。"
+  },
+  "twoSampleSurvivalNis#@example": {
+    "hash": "f2167be5edf2",
+    "en": "⟦code1⟧",
+    "ja": "⟦code1⟧"
+  },
+  "twoSampleSurvivalNis#@param alpha": {
+    "hash": "f7fa13c8bf24",
+    "en": "the significance level",
+    "ja": "有意水準"
+  },
+  "twoSampleSurvivalNis#@param beta": {
+    "hash": "e7008005119c",
+    "en": "one minus the power",
+    "ja": "1 − 検出力"
+  },
+  "twoSampleSurvivalNis#@param gamma": {
+    "hash": "62f7bc98a24c",
+    "en": "the parameter of the exponential entry distribution (0: uniform entry)",
+    "ja": "登録の指数分布のパラメータ (0: 一様な登録)"
+  },
+  "twoSampleSurvivalNis#@param k": {
+    "hash": "08e403880846",
+    "en": "the allocation ratio n1/n2",
+    "ja": "割付比 n1/n2"
+  },
+  "twoSampleSurvivalNis#@param lam1": {
+    "hash": "732e7b10b32f",
+    "en": "the hazard rate of the control group",
+    "ja": "対照群のハザード率"
+  },
+  "twoSampleSurvivalNis#@param lam2": {
+    "hash": "304e0b21cd81",
+    "en": "the hazard rate of the test group",
+    "ja": "試験群のハザード率"
+  },
+  "twoSampleSurvivalNis#@param margin": {
+    "hash": "bcf629e77e30",
+    "en": "the non-inferiority or superiority margin of λ2 − λ1",
+    "ja": "λ2 − λ1 の非劣性または優越性のマージン"
+  },
+  "twoSampleSurvivalNis#@param taccrual": {
+    "hash": "8aec7282243f",
+    "en": "the length of the accrual period",
+    "ja": "登録期間の長さ"
+  },
+  "twoSampleSurvivalNis#@param ttotal": {
+    "hash": "13e47ccfb003",
+    "en": "the total length of the trial",
+    "ja": "試験全体の長さ"
+  },
+  "twoSampleSurvivalNis#@returns": {
+    "hash": "cb2113fdd50b",
+    "en": "the sample size (unrounded)",
+    "ja": "標本サイズ (丸めない値)"
+  },
+  "twoSampleSurvivalNis#summary": {
+    "hash": "1026a82f4d4c",
+    "en": "Sample size of the test of non-inferiority or superiority of two hazard rates under exponential survival with an\naccrual period (Chow, Shao and Wang 2003, sec. 7.2), H0: λ2 − λ1 ≤ margin:\nn = (z_{1−α} + z_{1−β})² (σ²(λ1)/k + σ²(λ2)) / (λ2 − λ1 − m)², unrounded, m = `margin`, σ² as in\n{@link twoSampleSurvivalEquality}.\n\nEquivalent to `TrialSize::TwoSampleSurvival.NIS()` in R.\n\nThe difference is λ2 − λ1 as in R's value (the help's text names it λ1 − λ2; the value is the same for either sign\nof the difference, the denominator being squared). When lam2 − lam1 ≤ margin no sample size reaches the power: R's\nvalue is returned with the warning \"the true difference is on the null side: no sample size reaches the power\".\nThe value is the size of group 2 with k = n1/n2, as in TrialSize. gamma = 0 and gamma = lam1 or lam2 take the limits\nof σ² (R gives NaN).",
+    "ja": "登録期間のある指数分布の生存での、2 つのハザード率の非劣性または優越性の検定 (帰無仮説 λ2 − λ1 ≤ margin) の標本サイズです (Chow, Shao and Wang 2003、7.2 節): n = (z_{1−α} + z_{1−β})² (σ²(λ1)/k + σ²(λ2)) / (λ2 − λ1 − m)²。丸めない値で、m = `margin`、σ² は {@link twoSampleSurvivalEquality} と同じです。\n\nR の `TrialSize::TwoSampleSurvival.NIS()` と同等です。\n\n差は R の値と同じく λ2 − λ1 です (ヘルプの文は λ1 − λ2 と書いていますが、分母を 2 乗するので値は差の符号によりません)。lam2 − lam1 ≤ margin のときは、どの標本サイズでも検出力に届きません。R の値を、警告 \"the true difference is on the null side: no sample size reaches the power\" とともに返します。値は、TrialSize と同じく k = n1/n2 での群 2 の人数です。gamma = 0 と gamma = lam1 または lam2 では σ² の極限を使います (R は NaN)。"
+  },
+  "wpCorrelation#@example": {
+    "hash": "f2167be5edf2",
+    "en": "⟦code1⟧",
+    "ja": "⟦code1⟧"
+  },
+  "wpCorrelation#summary": {
+    "hash": "29961c4f5abb",
+    "en": "Power of the test of a (partial) correlation by Fisher's z transformation with finite-sample terms, or the sample\nsize, correlation or significance level for a given power. Equivalent to `WebPower::wp.correlation()` in R.\n\nWith m = n − 1 − p and d = n − 3 − p (p variables partialled out), the statistic is normal with mean\nμ = √d [atanh(r) + (r/(2m)) {1 + (5 + r²)/(4m) + (11 + 2r² + 3r⁴)/(8m²)} − atanh(ρ0) − ρ0/(2m)] and standard\ndeviation s = √((d/m) [1 + (4 − r²)/(2m) + (22 − 6r² − 3r⁴)/(6m²)]); the power is Φ((μ − z_{1−α})/s) for\n`\"greater\"`, Φ((−μ − z_{1−α})/s) for `\"less\"`, and the sum of both with z_{1−α/2} for `\"two.sided\"`, where the\nabsolute value of r is used. As in WebPower, the power under the null (r = ρ0) is not exactly alpha.\n\nExactly one of `n`, `r`, `power` and `alpha` is left out and solved for, to the precision of the doubles, on\nWebPower's ranges: n in (4 + p, 1e7), r in (0, 1) two-sided and (−1, 1) one-sided, alpha in (0, 1) (WebPower's\nsolved values carry uniroot's tolerance, about 1e-4). Scalars only. n below 4 is an error as in R; |r| = 1 gives the\nlimit of the power (1, or 0 on the other side), as R; unlike R, |r| > 1, |rho0| ≥ 1 and n ≤ 3 + p are errors naming\nthe cause.",
+    "ja": "有限標本の補正の項を加えた Fisher の z 変換による、(偏) 相関の検定の検出力、または与えた検出力に対する標本サイズ、相関、有意水準のいずれかです。R の `WebPower::wp.correlation()` と同等です。\n\nm = n − 1 − p、d = n − 3 − p (p は取り除く変数の数) として、統計量は平均 μ = √d [atanh(r) + (r/(2m)) {1 + (5 + r²)/(4m) + (11 + 2r² + 3r⁴)/(8m²)} − atanh(ρ0) − ρ0/(2m)]、標準偏差 s = √((d/m) [1 + (4 − r²)/(2m) + (22 − 6r² − 3r⁴)/(6m²)]) の正規分布です。検出力は `\"greater\"` で Φ((μ − z_{1−α})/s)、`\"less\"` で Φ((−μ − z_{1−α})/s)、`\"two.sided\"` では z_{1−α/2} での両者の和で、r の絶対値を使います。WebPower と同じく、帰無仮説の下 (r = ρ0) の検出力はちょうど alpha にはなりません。\n\n`n`、`r`、`power`、`alpha` のちょうど 1 つを省き、それを倍精度の限りの精度で、WebPower の範囲で求めます: n は (4 + p, 1e7)、r は両側で (0, 1)、片側で (−1, 1)、alpha は (0, 1) (WebPower の求めた値は uniroot の許容誤差、約 1e-4 を含みます)。スカラーだけを受けます。n が 4 未満は R と同じくエラーです。|r| = 1 では R と同じく検出力の極限 (1、反対側では 0) を返します。R と違い、|r| > 1、|rho0| ≥ 1、n ≤ 3 + p は原因を示すエラーです。"
+  },
+  "wpRmanova#@example": {
+    "hash": "f2167be5edf2",
+    "en": "⟦code1⟧",
+    "ja": "⟦code1⟧"
+  },
+  "wpRmanova#summary": {
+    "hash": "dff28733734f",
+    "en": "Power of the F tests of a repeated-measures analysis of variance (the between effect, the within effect, or their\ninteraction), or the sample size or effect size for a given power. Equivalent to `WebPower::wp.rmanova()` in R.\n\nThe power is that of a noncentral F with noncentrality f² n nscor and the degrees of freedom of the effect:\nng − 1 and n − ng (between, type 0, the default), (nm − 1) nscor and (n − ng)(nm − 1) nscor (within, type 1),\n(ng − 1)(nm − 1) nscor and (n − ng)(nm − 1) nscor (interaction, type 2). As in WebPower, the nonsphericity\ncorrection nscor scales the noncentrality of the between effect too. The help's description calls the within effect\nthe default; its argument list and its outputs make it the between effect, which is followed here.\n\nExactly one of `n`, `f` and `power` is left out and solved for, to the precision of the doubles (WebPower's solved\nvalues carry uniroot's tolerance, about 1e-4). Scalars only (a power curve is a map over the values). Unlike R, a\ndegenerate design is an error naming the cause: one group for the between effect or the interaction (R's NaN with\na warning from qf), n ≤ ng, nm < 2, or nscor outside [1/(nm − 1), 1].",
+    "ja": "反復測定分散分析の F 検定 (群間の効果、被験者内の効果、その交互作用) の検出力、または与えた検出力に対する標本サイズか効果量です。R の `WebPower::wp.rmanova()` と同等です。\n\n検出力は、非心度 f² n nscor と効果の自由度の非心 F 分布のものです: ng − 1 と n − ng (群間、type 0、既定)、(nm − 1) nscor と (n − ng)(nm − 1) nscor (被験者内、type 1)、(ng − 1)(nm − 1) nscor と (n − ng)(nm − 1) nscor (交互作用、type 2)。WebPower と同じく、非球面性の補正 nscor は群間の効果の非心度にも掛かります。ヘルプの説明は被験者内の効果を既定と書いていますが、引数の一覧と出力では群間の効果が既定で、ここではそれに従います。\n\n`n`、`f`、`power` のちょうど 1 つを省き、それを倍精度の限りの精度で求めます (WebPower の求めた値は uniroot の許容誤差、約 1e-4 を含みます)。スカラーだけを受けます (検出力の曲線は値の map で)。R と違い、退化したデザインは原因を示すエラーです: 群間の効果や交互作用で群が 1 つ (R は qf の警告つきの NaN)、n ≤ ng、nm < 2、nscor が [1/(nm − 1), 1] の外。"
   }
 }

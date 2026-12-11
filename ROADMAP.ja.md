@@ -29,10 +29,17 @@ SciPy (`scipy.stats`、`scipy.special`、`scipy.linalg`) は移植元のコー�
 
 ## 現状
 
-1.43.0: 欠損値。R の `na.action` ("omit"・"exclude"・"fail") を 24 の当てはめの関数と 13 の検定の式の形に、`naResid`、
-群ラベルの欠損を R が因子の NA を除くのと同じく除く、データフレーム・新しいデータ・時系列の欠損値。欠損値の置き場所の網羅の
+1.44.0: 標本サイズと検出力。EZR と ReactiveStat の標本サイズのメニューを覆う (EZR は覆う範囲の参考で、同じ数を出す対象では
+ない: ユーザー、2026-12-11)。TrialSize の比較試験 (比率・平均・登録期間のある指数分布のハザード・Cox モデル。差・同等性・
+非劣性・優越性) と McNemar 検定、WebPower の反復測定分散分析と相関、ランダム化第 II 相の選択デザイン。R と 5370 件、網羅の
+配列 (1962 件、分野 ssize) で照合。分析の手引き 15 章 (EZR と ReactiveStat のメニューとの対応表つき)。あわせて、a が大きく
+b が 1.4・1.8 の近くの `pbeta` (最大 3e-9)、t 検定の式の形の名前の `format` の訳 (1.39.0 から) を直し、文書を整備
+(JavaScript の開発者のための手引き、API リファレンスの表紙、精度、日本語の用語の統一)。
+
+1.43.0: 欠測値。R の `na.action` ("omit"・"exclude"・"fail") を 24 の当てはめの関数と 13 の検定の式の形に、`naResid`、
+群ラベルの欠測を R が因子の NA を除くのと同じく除く、データフレーム・新しいデータ・時系列の欠測値。欠測値の置き場所の網羅の
 配列で R と照合 (4664 件)。分析の手引き 14 章。候補として残したもの: `decompose`・`thetaf`・`pp.test` で系列の端の NA を R の
-ように受け付けること (D1443)、欠損値が複数のときの `na.interp` の補間 (D1444、未解明)。
+ように受け付けること (D1443)、欠測値が複数のときの `na.interp` の補間 (D1444、未解明)。
 
 1.42.1: glm の反復の点検。一歩の半減が失敗したときは前の反復を返し、一歩の階数が下がったとき (分離したデータ) は半減しない。
 0 と 1 の間の `maxit` は 1 回反復。glm の選択肢の網羅の配列で負の二項の分布族を照合。D1419 は R の丸めだと分かった。
@@ -74,14 +81,14 @@ rStats.js の名前の対応は [docs/ja/r-functions.md](docs/ja/r-functions.md)
 | 記述統計とデータ | R の要約 (9 種類の `quantile`、`rank`、`cov`/`cor`、`table`、`cut`、`hist`、`ecdf`、`scale`、`density`、`lowess` など)、e1071 と DescTools の関数 (`skewness`、`kurtosis`、`geometricMean` など)。データフレーム (`completeCases`、`subset`、`merge`、`aggregate`、`pivotLonger`、`pivotWider`、`fromRows` など)。管理図 (qcc: Shewhart 管理図、cusum、ewma、OC 曲線、工程能力、T2。1.18.0)。分割表 (`xtabs`・`ftable`・`addmargins`・`prop.table`・`margin.table`。1.29.0)。`medpolish` (1.33.0) |
 | 仮説検定 | R の `htest` の関数 (t・χ²・Fisher・Wilcoxon・相関・二項・Poisson・比率・McNemar・分散・Bartlett・Kruskal-Wallis・Friedman・Quade・Fligner・Mood・Welch の分散分析・Shapiro-Wilk・Mantel-Haenszel・Ansari・Kolmogorov-Smirnov・`pairwise*`・`p.adjust`) と式の入口。Brunner-Munzel、Levene、Jonckheere、Cochran の Q、nortest、TOSTER の同等性の検定 (t、1.35.0 から対数・Wilcoxon・ブートストラップの t も)、Tamhane の T2、Page、Grubbs。分割表と比率 (DescTools と exact2x2 の区間と検定、Boschloo、G 検定、Stuart-Maxwell など)。R 4.6 の `free1way.test` と `rfree1way`・`power.free1way.test` (1.33.0) |
 | 多重比較 | PMCMRplus (Steel-Dwass、Dunn、Steel、Dunnett、Games-Howell、Tukey。Kruskal-Wallis と Friedman の後の Conover と Nemenyi の検定、Williams と Shirley-Williams の傾向検定、Scheffé、1.28.0)、DescTools の ScheffeTest (1.28.0)、`dunnTest`、multcomp の Dunnett (厳密)、`TukeyHSD` |
-| 効果量・検出力・サンプルサイズ | effectsize (Cohen の d、Hedges の g、η²・ω²・ε² と厳密な限界)、`power.*.test`、pwr。epiR の試験デザインと単純な推定 (1.35.0)、exact2x2 の `powerPaired2x2` と標本サイズの探索 (1.35.0)、powerSurvEpi (パイロットデータ・交互作用・層別の形は 1.35.0)、clinfun の `ph2simon`・`ph2single`・群逐次デザイン (1.35.0) |
+| 効果量・検出力・サンプルサイズ | effectsize (Cohen の d、Hedges の g、η²・ω²・ε² と厳密な限界)、`power.*.test`、pwr。epiR の試験デザインと単純な推定 (1.35.0)、exact2x2 の `powerPaired2x2` と標本サイズの探索 (1.35.0)、powerSurvEpi (パイロットデータ・交互作用・層別の形は 1.35.0)、clinfun の `ph2simon`・`ph2single`・群逐次デザイン (1.35.0)、TrialSize の比較試験と McNemar 検定、WebPower の `wp.rmanova`・`wp.correlation`、ランダム化第 II 相の選択デザイン (1.44.0) |
 | モデル式 | すべての式の入口で R の呼び出し (`log()`、`poly()`、`ns()`、`bs()`、`scale()`、`factor()`、`offset()`、変換した応答、`.`) と新しいデータでの safe prediction。coxph・survfit・survreg・coxZph の `Surv()`・`strata()`・`cluster()` (1.22.0。[docs/ja/formulas.md](docs/ja/formulas.md)) |
 | 線形モデルと分散分析 | `lm`、`glm` (すべての族とリンク) と要約・残差・影響の指標・予測・プロファイルの `confint`・`anova`。`Error()` の層つきの `aov`、car の `Anova` (II 型と III 型)、afex の `aov_ez`、`mauchly.test`。sandwich の `vcovHC`・`vcovCL` と lmtest の `coeftest`。`step`、`stepAIC`、`drop1`、`add1` (1.15.0)。survey の `svyglm`。影響診断 (`influence.measures`・`dfbeta`・`dfbetas`・`dffits`・`covratio`・`lm.influence`。1.29.0)。`model.tables`・`se.contrast` (`Error()` の層にも)・`proj`・`replications`・`alias`・`dummy.coef` (1.33.0) |
 | 推定周辺平均 | emmeans の `emmeans`、`ref_grid`、`contrast` (12 の方法、交互作用の対比と単純効果)、`pairs`、`emtrends`、`joint_tests`、`regrid` と、すべての調整 (tukey・scheffe・sidak・bonferroni・dunnettx・mvt・p.adjust の方法) つきの要約。lm・aov・glm・manova・lmer・glmer に対応。応答の尺度 (確率・率・オッズ比)。pbkrtest の Kenward-Roger の df と調整した共分散 (`kenwardRoger`) (1.23.0、`/emmeans`)。同等性・非劣性・非優越性の検定 (`delta`)、入れ子の因子 (`nesting`)、`exclude`/`include` (1.24.0)。clm・clmm・polr の当てはめと順序のモードに対応 (1.25.0)。coxph・coxme の当てはめに対応 (1.26.0)。偏りを補正した逆変換、両辺の specs、`mult.levs`、反事実、joint tests の "(confounded)" の行、比較の矢印 (1.35.0) |
 | 混合モデル | lme4 の `lmer` と `glmer` (Laplace と適応的 Gauss-Hermite) と要約・予測・プロファイルと Wald の `confint`・`simulate` (1.35.0 から `nAGQ > 1` の当てはめのプロファイル、パラメトリック・ブートストラップ、`bootMer`、`simulate` の `newdata` と `newparams` も)。lmerTest の Satterthwaite の検定と I・II・III 型の `anova`。ordinal の `clmm` (1.25.0)。coxme の `coxme` (1.26.0) (`/mixed`) |
 | 回帰 | MASS の `polr`・`rlm`・`stepAIC`・`nls` と自己開始モデル、quantreg の `rq`、geepack の `geeglm`、glmnet、nnet の `multinom` (1.14.0)、AER の `tobit`、`betareg`、`loglin`・`loglm` (1.17.0)、MASS の `glm.nb`・`negative.binomial`・`theta.ml`・`theta.md`・`theta.mm`・`anova.negbin` (1.42.0)、BradleyTerry2 の `BTm` と qvcalc (1.18.0)、ordinal の `clm` (名義効果と尺度効果、`nominal_test`・`scale_test`) (1.25.0)。`stats4::mle` とそのプロファイルと区間、`nls` の自己開始モデルと `getInitial` (1.31.0)。Tukey の `line` (1.33.0) (`/regression`) |
 | 生存時間解析 | `survdiff`、`survfit` (重みつき・ロバスト・計数過程のデータも)、`coxph` (strata、cluster、ロバスト分散。スコア残差と dfbeta 残差は 1.35.0)、`coxZph`、`survreg`、`clogit` (1.12.0)、cmprsk の `cuminc`・`crr` (1.35.0 から `cengroup` も)、survRM2 の `rmst2`。時間依存 ROC (timeROC、survivalROC。1.19.0。survivalROC の最近傍推定量は 1.35.0)。`survfit` の `scale` (1.35.0)。frailty 項 (gamma と gaussian)、`tt()` 項、層との交互作用、`survSplit`、`tmerge` (1.26.0) |
-| 診断の精度と一致 | pROC (`roc`、`auc`、`ci.auc`、`roc.test`、`coords`。部分 AUC の区間と検定、特異度・感度の検定、`var`、`cov`、`power.roc.test`、1.28.0。Venkatraman の検定、平滑化した曲線と多クラスの曲線、`ci.coords`、1.35.0)、epiR の `epi.tests` (Youden 指数と NND は 1.35.0)、Bland-Altman (回帰に基づく一致限界と反復測定の一致限界は 1.35.0)、mcr の測定法の比較の回帰 (1.35.0 からすべての方法)。irr の κ・ICC・Kendall の W (1.28.0)、psych の ICC (1.35.0 から欠測した評定も)・α・ω、`polychor`、`polyserial`、`factanal` |
+| 診断の精度と一致 | pROC (`roc`、`auc`、`ci.auc`、`roc.test`、`coords`。部分 AUC の区間と検定、特異度・感度の検定、`var`、`cov`、`power.roc.test`、1.28.0。Venkatraman の検定、平滑化した曲線と多クラスの曲線、`ci.coords`、1.35.0)、epiR の `epi.tests` (Youden 指数と NND は 1.35.0)、Bland-Altman (回帰に基づく一致の限界と反復測定の一致の限界は 1.35.0)、mcr の測定法の比較の回帰 (1.35.0 からすべての方法)。irr の κ・ICC・Kendall の W (1.28.0)、psych の ICC (1.35.0 から欠測した評定も)・α・ω、`polychor`、`polyserial`、`factanal` |
 | メタ分析 | metafor の `escalc`、`rma` (14 の推定量。PMM・GENQ・GENQM と利用者の重みは 1.35.0。メタ回帰)、`confintRma`、`predictRma`、`regtest`。meta の `metagen` から `trimfill` まで。netmeta (1.20.0)。metafor の `rma.mh`、`rma.peto`、`rma.glmm`、`rma.mv` (profile・confint・predict・robust・vcalc とともに)、`ranktest`、`emmprep` (1.27.0)。rma.mv の既知の相関行列と CAR・空間・GEN の構造、robust の CR2、vcalc の `time2`・`rvars`、rma.glmm の RR・RD・PLN・PR (1.35.0) |
 | 媒介と調整 | mediation の `mediate`、interactions の単純傾斜と Johnson-Neyman、Sobel、モンテカルロ、調整媒介 (1.16.0) |
 | 因果推論 | Matching の `Match`、cobalt のバランス表、tableone の SMD (1.12.0)。WeightIt の `weightit` と切り詰め・要約 (1.13.0) (`/causal`) |
@@ -144,7 +151,9 @@ style をすべて (ユーザーの決定、2026-12-08: 案どおりの範囲)�
 回帰: MASS の `glm.nb` とその分布族 (lme4 の `glmer.nb` は含めない)。1.42.0 で完了。2026-12-04 の計画の残りの候補: 相関のある
 誤差と反復測定 (nlme の `gls`・`lme`)、ブートストラップ (boot の `boot`・`boot.ci`)、一般化加法モデル (mgcv の `gam`)。この 3 つの
 間の順番は未定。1.42.0 で見つかった小さな候補: glm の当てはめに対する car の `Anova` (rStats.js の `Anova` は lm だけ)、負の二項の
-分布族の survey の `svyglm` (D1418)、最小の手前で収束と報告しうる glm の半減 (D1419)。
+分布族の survey の `svyglm` (D1418)、最小の手前で収束と報告しうる glm の半減 (D1419)。その後 (1.44.0、ユーザーの決定
+2026-12-11) EZR と ReactiveStat のメニューを覆う **標本サイズと検出力**: TrialSize、WebPower、選択デザイン。1.44.0 で完了。
+ReactiveStat が次に目指す G*Power の全範囲は、後の版の候補。
 
 ## 決めて含めていないもの
 

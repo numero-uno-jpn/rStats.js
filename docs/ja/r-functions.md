@@ -179,7 +179,7 @@ R の関数から、rStats.js でそれに当たる関数を引くための一�
 | `dummy.coef()` | `dummyCoef` | すべての水準に展開した係数。 |
 | `geepack::geeglm()` | `geeglm` | 一般化推定方程式 (作業相関 independence・exchangeable・ar1・unstructured・userdefined・fixed、サンドイッチ分散) |
 | `getInitial()` | `getInitial` | 自己開始の nls モデルの初期値 (その母数の最小二乗推定値)。 |
-| `MASS::glm.nb()` | `glmNb` | 負の二項回帰の当てはめ (形の母数 theta を最尤法で推定。式とデータ、または行列) |
+| `MASS::glm.nb()` | `glmNb` | 負の二項回帰の当てはめ (形状パラメータ theta を最尤法で推定。式とデータ、または行列) |
 | `glmnet::glmnet()` | `glmnet` | 罰則つき一般化線形モデル (lasso・elastic net・ridge) の λ の経路 (gaussian・binomial・poisson・multinomial) |
 | `line()` | `line` | Tukey の抵抗性直線 (外側の 3 分の 1 のメディアンを通る直線)。 |
 | `loglin()` | `loglin` | 反復比例当てはめによる対数線形モデル (分割表の周辺を指定) |
@@ -187,7 +187,7 @@ R の関数から、rStats.js でそれに当たる関数を引くための一�
 | `stats4::mle()` | `mle` | 負の対数尤度を optim で最小にする最尤推定。 |
 | `model.tables()` | `modelTables` | aov の効果または平均の表。 |
 | `nnet::multinom()` | `multinom` | 多項ロジスティック回帰 (基準カテゴリに対するロジット) |
-| `MASS::negative.binomial()` | `negativeBinomial` | 形の母数を既知とした負の二項の glm の family |
+| `MASS::negative.binomial()` | `negativeBinomial` | 形状パラメータを既知とした負の二項の glm の family |
 | `nls()` | `nls` | 非線形最小二乗法による回帰 (Gauss-Newton・部分線形の plinear・上下限つきの port、自己開始モデル) |
 | `ordinal::nominal_test()` | `clmNominalTest` | 比例オッズの仮定の尤度比検定: 位置の式の各項を 1 つずつ名義の部分へ移す |
 | `MASS::polr()` | `polr` | 累積リンクの順序ロジスティック回帰 (と probit・cloglog・loglog・cauchit) の最尤推定 |
@@ -235,7 +235,7 @@ R の関数から、rStats.js でそれに当たる関数を引くための一�
 | `AER::summary.tobit()` | `tobitSummary` | Tobit 回帰の要約 (Wald の表・尺度・回帰の Wald 検定) |
 | `stats4::summary()` | `mleSummary` | mle の当てはめの係数表: 自由な母数の推定値と標準誤差、-2 logLik。 |
 | `MASS::theta.md()` | `thetaMd` | 逸脱度が残差の自由度に等しくなる theta の推定 |
-| `MASS::theta.ml()` | `thetaMl` | 与えた平均に対する負の二項の形の母数 theta の最尤推定 (標準誤差つき) |
+| `MASS::theta.ml()` | `thetaMl` | 与えた平均に対する負の二項の形状パラメータ theta の最尤推定 (標準誤差つき) |
 | `MASS::theta.mm()` | `thetaMm` | Pearson 統計量が残差の自由度に等しくなる theta のモーメント推定 |
 | `AER::tobit()` | `tobit` | Tobit 回帰 (下限・上限で打ち切られた応答の回帰、survreg の上に作る) |
 | `ordinal::vcov.clm()` | `clmVcov` | 累積リンクモデルの推定値の共分散 |
@@ -567,7 +567,7 @@ R の関数から、rStats.js でそれに当たる関数を引くための一�
 | `DescTools::BinomCI()` | `binomCI` | 二項比率 x/n の信頼区間 |
 | `DescTools::BinomDiffCI()` | `binomDiffCI` | 独立な 2 つの比率 x1/n1 と x2/n2 の差 p1 - p2 の信頼区間 |
 | `DescTools::BinomRatioCI()` | `binomRatioCI` | 独立な 2 つの比率 x1/n1 と x2/n2 の比 p1/p2 の信頼区間 |
-| `BlandAltmanLeh::bland.altman.stats()` | `blandAltman` | 2 つの測定法の Bland-Altman 分析: 差の平均、一致限界とそれらの信頼区間 |
+| `BlandAltmanLeh::bland.altman.stats()` | `blandAltman` | 2 つの測定法の Bland-Altman 分析: 差の平均、一致の限界とそれらの信頼区間 |
 | `TOSTER::boot_t_TOST()` | `bootTTOST` | t 統計量のブートストラップによる同等性検定 (TOST) と最小効果検定 (1 標本、2 標本、対応のある標本) |
 | `lawstat::brunner.munzel.test()` | `brunnerMunzelTest` | 2 標本の相対効果 P(X < Y) + P(X = Y)/2 が 1/2 であることについての Brunner-Munzel 検定 (等分散も分布の形が同じことも仮定しない) |
 | `chisq.test()` | `chisqTest` | Pearson のカイ二乗検定 |
@@ -586,13 +586,16 @@ R の関数から、rStats.js でそれに当たる関数を引くための一�
 | `confint()` | `confint` | `lm` で当てはめた線形モデルの係数の信頼区間 |
 | `confint()` | `free1wayConfint` | free1way の係数の信頼区間 (検定の反転、PI・OVL)。 |
 | `confint()` | `glmConfint` | `glm` で当てはめた一般化線形モデルの係数のプロファイル尤度信頼区間 |
-| `cooks.distance()` | `glmCooksDistance` | `glm` の当てはめの Cook の距離 (事前重みが 0 でない行について) |
+| `cooks.distance()` | `glmCooksDistance` | `glm` の当てはめの Cook の距離 (事前の重みが 0 でない行について) |
 | `cooks.distance()` | `lmCooksDistance` | 線形モデルの Cook の距離 |
 | `pROC::coords()` | `coords` | ROC 曲線の座標: すべての点、最良の閾値、または与えた閾値での感度、特異度、計数、予測値、尤度比と最良の閾値の基準 |
 | `cor.test()` | `corTest` | 対応のある標本間の相関の検定 |
 | `pROC::cov()` | `covRoc` | 対になった 2 本の ROC 曲線の下の面積の共分散 |
 | `covratio()` | `glmCovratio` | 一般化線形モデルの COVRATIO。1 / ((1 - h) ((d - 1 + t^2) / d)^p)、t は重み付き作業残差を sigma(i) sqrt(1 - h) で割ったもの (二項とポアソンでは sigma(i) は 1)。 |
 | `covratio()` | `lmCovratio` | 各行を除いた場合と含めた場合の係数の共分散行列の行列式の比 (COVRATIO)。 |
+| `TrialSize::Cox.Equality()` | `coxEquality` | Cox 比例ハザードモデルの対数ハザード比の差の検定の標本サイズ (丸めない値) |
+| `TrialSize::Cox.Equivalence()` | `coxEquivalence` | Cox 比例ハザードモデルの対数ハザード比の同等性 (equivalence) の検定の標本サイズ |
+| `TrialSize::Cox.NIS()` | `coxNis` | Cox 比例ハザードモデルの対数ハザード比の非劣性または優越性の検定の標本サイズ |
 | `survival::cox.zph()` | `coxZph` | 比例ハザード性の検定 (Grambsch と Therneau (1994) のスコア検定) |
 | `survival::coxph()` | `coxph` | Cox 比例ハザード回帰 |
 | `cmprsk::crr()` | `crr` | Fine-Gray の部分分布ハザードの比例ハザード回帰 |
@@ -644,7 +647,7 @@ R の関数から、rStats.js でそれに当たる関数を引くための一�
 | `clinfun::gsdesign.normal()` | `gsdesignNormal` | 2 つの平均を比べる群逐次デザイン (有効性と無益性の境界、標本サイズ) |
 | `clinfun::gsdesign.survival()` | `gsdesignSurvival` | 2 つの生存曲線を比べる群逐次デザイン (有効性と無益性の境界、イベント数) |
 | `DescTools::GTest()` | `gTest` | 分割表の独立性、または計数の与えた確率への適合度についての対数尤度比 (G) 検定 |
-| `hatvalues()` | `glmHatvalues` | `glm` の当てはめの、最後の重み付き最小二乗ステップのハット行列の対角成分 (事前重みが 0 でない行について) |
+| `hatvalues()` | `glmHatvalues` | `glm` の当てはめの、最後の重み付き最小二乗ステップのハット行列の対角成分 (事前の重みが 0 でない行について) |
 | `hatvalues()` | `lmHatvalues` | 線形モデルのてこ比 |
 | `effectsize::hedges_g()` | `hedgesG` | Hedges の g |
 | `irr::icc()` | `icc` | 級内相関係数と、その F 検定および信頼区間 |
@@ -672,6 +675,7 @@ R の関数から、rStats.js でそれに当たる関数を引くための一�
 | `mantelhaen.test()` | `mantelhaenTest` | 層ごとに 1 つずつの分割表の組での条件付き独立性についての Cochran-Mantel-Haenszel のカイ二乗検定 |
 | `PMCMRplus::manyOneUTest()` | `manyOneUTest` | Steel の多対一順位検定の正規近似: 各群と対照群の Mann-Whitney 統計量を、対ごとに順位を付け、同順位を補正した分散で標準化したもの |
 | `mauchly.test()` | `mauchlyTest` | `M` が張り `X` に直交する対比上での、各被験者の測定値の球面性についての Mauchly 検定 |
+| `TrialSize::McNemar.Test()` | `mcnemarSampleSize` | McNemar 検定の標本サイズ (Connor 1987 の近似、丸めない値) |
 | `mcnemar.test()` | `mcnemarTest` | 正方の計数表の行と列の対称性についての McNemar のカイ二乗検定 |
 | `mcr::mcreg()` | `mcreg` | 測定法の比較の回帰 (最小二乗、Deming、重みつき Deming、Passing-Bablok とその変種、Theil-Sen) と、係数の信頼区間 |
 | `meta::metabias()` | `metabias` | ファンネルプロットの非対称性検定 |
@@ -765,7 +769,7 @@ R の関数から、rStats.js でそれに当たる関数を引くための一�
 | `metafor::robust()` | `robustRma` | メタ分析の係数のクラスタロバストな検定と信頼区間 (サンドイッチ推定量、CR1・CR0) |
 | `pROC::roc.test()` | `rocTest` | 2 つの ROC 曲線の下の面積の差の検定 (DeLong の方法またはブートストラップ) |
 | `pROC::roc()` | `roc` | 2 値の応答に対する数値の予測変数の ROC 曲線 |
-| `rstandard()` | `glmRstandard` | `glm` の当てはめの標準化 Pearson 残差 (既定) または標準化逸脱度残差 (事前重みが 0 でない行について) |
+| `rstandard()` | `glmRstandard` | `glm` の当てはめの標準化 Pearson 残差 (既定) または標準化逸脱度残差 (事前の重みが 0 でない行について) |
 | `rstandard()` | `lmRstandard` | 線形モデルの標準化残差 |
 | `rstudent()` | `glmRstudent` | 一般化線形モデルのスチューデント化残差: ピアソン残差を sigma(i) sqrt(1 - h) で割ったもの。 |
 | `rstudent()` | `lmRstudent` | 線形モデルのスチューデント化残差 |
@@ -804,6 +808,15 @@ R の関数から、rStats.js でそれに当たる関数を引くための一�
 | `TOSTER::tsum_TOST()` | `tsumTOST` | 要約統計量 (平均・標準偏差・標本の大きさ) からの `tTOST` |
 | `TukeyHSD()` | `TukeyHSD` | 一元配置分散分析の群平均の間の Tukey の HSD (honest significant differences) |
 | `PMCMRplus::tukeyTest()` | `tukeyTest` | 平均の Tukey の全対比較検定 |
+| `TrialSize::TwoSampleMean.Equality()` | `twoSampleMeanEquality` | 2 つの平均の差の検定の標本サイズ (正規近似、丸めない値、群 1 の人数) |
+| `TrialSize::TwoSampleMean.Equivalence()` | `twoSampleMeanEquivalence` | 2 つの平均の同等性 (equivalence) の検定の標本サイズ (正規近似、丸めない値) |
+| `TrialSize::TwoSampleMean.NIS()` | `twoSampleMeanNis` | 2 つの平均の非劣性または優越性の検定の標本サイズ (正規近似、丸めない値) |
+| `TrialSize::TwoSampleProportion.Equality()` | `twoSampleProportionEquality` | 2 つの比率の差の検定の標本サイズ (正規近似、丸めない値、群 1 の人数) |
+| `TrialSize::TwoSampleProportion.Equivalence()` | `twoSampleProportionEquivalence` | 2 つの比率の同等性 (equivalence) の検定の標本サイズ (正規近似、丸めない値) |
+| `TrialSize::TwoSampleProportion.NIS()` | `twoSampleProportionNis` | 2 つの比率の非劣性または優越性の検定の標本サイズ (正規近似、丸めない値) |
+| `TrialSize::TwoSampleSurvival.Equality()` | `twoSampleSurvivalEquality` | 登録期間のある指数分布の生存での、2 つのハザードの差の検定の標本サイズ (丸めない値、群 2 の人数) |
+| `TrialSize::TwoSampleSurvival.Equivalence()` | `twoSampleSurvivalEquivalence` | 登録期間のある指数分布の生存での、2 つのハザードの同等性 (equivalence) の検定の標本サイズ |
+| `TrialSize::TwoSampleSurvival.NIS()` | `twoSampleSurvivalNis` | 登録期間のある指数分布の生存での、2 つのハザードの非劣性または優越性の検定の標本サイズ |
 | `var.test()` | `varTest` | 2 つの正規標本の分散が与えた比であることの F 検定 |
 | `pROC::var()` | `varRoc` | ROC 曲線の下の面積の分散 |
 | `metafor::vcalc()` | `vcalc` | 従属する推定値の推定値の誤差の分散共分散行列: クラスタと部分群、観測と構成概念の種類の相関、時点の自己相関、共有する条件 |
@@ -812,14 +825,17 @@ R の関数から、rStats.js でそれに当たる関数を引くための一�
 | `TOSTER::wilcox_TOST()` | `wilcoxTOST` | Wilcoxon-Mann-Whitney 検定による同等性検定 (TOST) と最小効果検定、順位に基づく効果量つき |
 | `wilcox.test()` | `wilcoxTest` | Wilcoxon の符号付き順位検定と順位和検定 |
 | `PMCMRplus::williamsTest()` | `williamsTest` | 等分散の正規データで、用量の増加をゼロ用量の対照と比べる Williams の段階的な傾向検定 |
+| `WebPower::wp.correlation()` | `wpCorrelation` | 有限標本の補正をした Fisher の z による相関の検定の検出力、または与えた検出力に対する標本サイズ、相関、有意水準のいずれか |
+| `WebPower::wp.rmanova()` | `wpRmanova` | 反復測定分散分析の F 検定 (群間、被験者内、交互作用) の検出力、または与えた検出力に対する標本サイズか効果量 |
 | `BSDA::z.test()` | `zTest` | 標準偏差が既知の場合の、1 標本の平均または 2 標本の平均の差の z 検定 |
 | (R にない) | `binomDiffEquivalenceTest` | 独立な 2 つの比率 x1/n1 と x2/n2 の差が許容幅の内にあること (同等性) の検定 |
-| (R にない) | `blandAltmanRegression` | 回帰に基づく一致限界 (偏りと標準偏差を測定の大きさの一次関数として) |
-| (R にない) | `blandAltmanRepeated` | 被験者ごとの反復測定からの一致限界 |
+| (R にない) | `blandAltmanRegression` | 回帰に基づく一致の限界 (偏りと標準偏差を測定の大きさの一次関数として) |
+| (R にない) | `blandAltmanRepeated` | 被験者ごとの反復測定からの一致の限界 |
 | (R にない) | `genqInterval` | tau2 の一般化 Q 区間 |
 | (R にない) | `heterogeneityIntervals` | 異質性指標 H・I2 の区間 |
 | (R にない) | `metaSubgroup` | サブグループ解析 |
 | (R にない) | `pWeightedChisq` | 重み付きカイ二乗分布の累積確率 |
+| (R にない) | `selectionDesign` | ランダム化第 II 相の選択デザイン (Simon, Wittes and Ellenberg 1985): 最良の群を選ぶ確率と各群の人数 |
 | (R にない) | `setWarningHandler` | R の警告を受け取る関数の設定 (前の関数を返す) |
 | (R にない) | `ssizePaired2x2` | 正確な McNemar 検定で目標の検出力に届く最小の対の数 |
 | (R にない) | `timeROCAucDiff` | 2 つの時間依存 AUC の差と点ごとの信頼区間 (R の plotAUCcurveDiff の値) |
@@ -996,7 +1012,7 @@ R の関数から、rStats.js でそれに当たる関数を引くための一�
 | `lme4::simulate.merMod()` | `simulateGlmer` | glmer の当てはめからの応答のシミュレーション (R と同じ乱数の流れ) |
 | `lme4::simulate.merMod()` | `simulateLmer` | lmer の当てはめからの応答のシミュレーション (R と同じ乱数の流れ) |
 | `ordinal::summary.clmm()` | `clmmSummary` | 累積リンク混合モデルの要約: 閾値と位置の係数の標準誤差・Wald の z・p 値と、分散成分 |
-| `lme4::summary()` | `glmerSummary` | glmer の当てはめの要約 (p 値つきの係数表、固定効果の相関、尺度化残差の分位点、情報量規準、分散成分、群の数) |
+| `lme4::summary()` | `glmerSummary` | glmer の当てはめの要約 (p 値つきの係数表、固定効果の相関、尺度化された残差の分位点、情報量規準、分散成分、群の数) |
 | `lmerTest::summary()` | `lmerSummary` | lmer の当てはめの係数表 (Satterthwaite の自由度と t 検定の p 値つき) |
 | `ordinal::vcov.clmm()` | `clmmVcov` | 累積リンク混合モデルの推定値の共分散 |
 | (R にない) | `clmmPredict` | 累積リンク混合モデルによる予測: 変量効果を 0 (母集団) またはその条件付き最頻値としたときの確率 |

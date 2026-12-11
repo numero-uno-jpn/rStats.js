@@ -118,6 +118,32 @@ Details of the comparison:
   (every double is exactly representable as a rational). Decompositions are instead checked by
   backward error and orthogonality (see below).
 
+## Which inputs are compared
+
+The fixtures above hold the cases each function was written against. Four further layers check the inputs that
+were not written by hand:
+
+- **Covering arrays of the options and input axes** (from 1.35.1). Every exported function that has a counterpart in
+  R is compared with R on arrays that contain every pair of option levels and kinds of input (small and large n, ties,
+  weights, missing values, extreme scales, ...), and every triple within a group of related options
+  (`experiments/fuzz1351-<area>-<group>.R`, run on x86_64 R; their tests `test/fuzz1351-*.test.ts`).
+  `node scripts/fuzz-coverage.mjs` counts what the arrays reach, and `test/fuzzCoverage.test.ts` fails while any
+  function, option or option value is left unverified. A new function is compared this way before its version is
+  published (see [CONTRIBUTING](../CONTRIBUTING.md)).
+- **Missing values** (1.43.0): the same arrays with `NaN` and `null` in each place a function takes data, with
+  `naAction` `"omit"`, `"exclude"` and `"fail"` (`experiments/fuzz1351-na-*`).
+- **Edges** (1.40.2): the sizes at which R changes its method (on both sides), data near 1e±300, a large common part
+  (1e15 plus a small spread), and degenerate input, for every area (`test/edgeall.test.ts` and
+  `experiments/edgeall-log.md`).
+- **Invariance without R** (1.40.2): the data of the arrays' cases are scaled by powers of 2 and moved by constants,
+  both exact, and each number of the answer is checked against the rule it follows at moderate sizes
+  (`test/helpers/metamorphic.ts`, `test/helpers/scaleInvariance.ts`). This finds results that lose their digits or
+  overflow silently where R has no reference to give.
+
+The test suite runs on macOS (arm64) and, in the CI, on Linux (x86_64) with Node 22 and 24. The last bits of some
+results differ between the two, so comparisons allow for it, and
+`scripts/linux-test.sh` runs a test file on Linux x86_64 in Docker before a release.
+
 ## Tolerances
 
 | Area | Relative tolerance |
@@ -267,7 +293,10 @@ the LAPACK reference implementation (modified BSD), LINPACK and EISPACK (public 
   the same double-double deviance as Loader's binomial density, u is formed in double-double, and
   the leading incomplete gamma function comes from a continued fraction evaluated backwards, finished
   in double-double (the forward evaluation in `igam.ts` stops too early for small u), so the cases
-  that take it are within 1.2e-15 (see [performance.md](performance.md)).
+  that take it are within 1.2e-15 (see [performance.md](performance.md)). The coefficients of the
+  expansion are polynomials in b with real zeros (b = 7/5, 9/5, ...); from 1.44.0 the series stops only
+  after two terms below its tolerance, so that a coefficient that vanishes does not end it early (before,
+  b near 1.4 was off by up to 3e-9 and b near 1.8 by 4e-14; `oracle/pbetaPnZeros.R`, with Rmpfr references).
 - **Both tails computed directly**, never as 1 − (other tail). The complement of the series,
   1 − I_x(a, b), uses a subtraction-free formula.
 - **lgamma(b + a) − lgamma(b) without subtraction** (`src/special/lgammaDiff.ts`) for a ≪ b, used

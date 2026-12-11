@@ -87,7 +87,7 @@
   "GlmFamilySpec.theta#summary": {
     "hash": "4b9ba7a5ec9c",
     "en": "The shape of `\"negative.binomial\"` (MASS's `negative.binomial(theta)`): the variance is mu + mu^2 / theta.\nPositive; `Infinity` is the Poisson limit.",
-    "ja": "`\"negative.binomial\"` の形の母数です (MASS の `negative.binomial(theta)`)。分散は mu + mu^2 / theta です。\n正の値で、`Infinity` は Poisson 極限です。"
+    "ja": "`\"negative.binomial\"` の形状パラメータです (MASS の `negative.binomial(theta)`)。分散は mu + mu^2 / theta です。\n正の値で、`Infinity` は Poisson 極限です。"
   },
   "GlmFamilySpec.thetaEstimated#summary": {
     "hash": "21e0e886ca54",
@@ -122,7 +122,7 @@
   "GlmFormulaOptions.weights#summary": {
     "hash": "d2dab9fe7dcc",
     "en": "Prior weights: an array parallel to the rows of `data` (null for missing), or the name of a numeric column.",
-    "ja": "事前重みです: `data` の行に対応する配列 (欠測は null)、または数値の列の名前です。"
+    "ja": "事前の重みです: `data` の行に対応する配列 (欠測は null)、または数値の列の名前です。"
   },
   "GlmFormulaResult#summary": {
     "hash": "6720802b29f6",
@@ -232,7 +232,7 @@
   "GlmModel.priorGiven#summary": {
     "hash": "4202ab9c4d4b",
     "en": "Prior weights as given (1 when not given).",
-    "ja": "与えられたとおりの事前重みです (指定がないときは 1)。"
+    "ja": "与えられたとおりの事前の重みです (指定がないときは 1)。"
   },
   "GlmModel.rows#summary": {
     "hash": "c287515cf204",
@@ -437,7 +437,7 @@
   "GlmOptions.weights#summary": {
     "hash": "6f15ab4d432a",
     "en": "Prior weights (non-negative).",
-    "ja": "事前重みです (0 以上)。"
+    "ja": "事前の重みです (0 以上)。"
   },
   "GlmPredictOptions#summary": {
     "hash": "0f2d573ed11a",
@@ -562,7 +562,7 @@
   "GlmResult.priorWeights#summary": {
     "hash": "02efd8dbb2ec",
     "en": "Prior weights after the response was read (multiplied by the sizes for a two-column binomial response).",
-    "ja": "応答変数を読み取った後の事前重みです (2 列の二項分布の応答の場合は、各行のサイズを掛けたもの)。"
+    "ja": "応答変数を読み取った後の事前の重みです (2 列の二項分布の応答の場合は、各行のサイズを掛けたもの)。"
   },
   "GlmResult.qr#summary": {
     "hash": "10c0c18d7286",
@@ -582,7 +582,7 @@
   "GlmResult.usedRows#summary": {
     "hash": "29a7e17ea9d3",
     "en": "The rows (of those given to the last weighted least squares step, in order) that step used: `glmHatvalues` and the\nsandwich variances use it, as the working weights cannot tell (they may underflow to 0 in a row used). R has no\nsuch element.",
-    "ja": "最後の重み付き最小二乗のステップに与えた行のうち、そのステップが使った行です (順に)。`glmHatvalues` と\nサンドイッチ分散が使います。作業重みからは分かりません (使った行でも 0 にアンダーフローすることがあるため)。R には\nこの要素はありません。"
+    "ja": "最後の重み付き最小二乗のステップに与えた行のうち、そのステップが使った行です (順に)。`glmHatvalues` と\nサンドイッチ分散が使います。作業用の重みからは分かりません (使った行でも 0 にアンダーフローすることがあるため)。R には\nこの要素はありません。"
   },
   "GlmResult.warnings#summary": {
     "hash": "19382659fccd",
@@ -592,7 +592,7 @@
   "GlmResult.weights#summary": {
     "hash": "bc9cbbe27086",
     "en": "Working weights of the last least squares step (0 for rows not used).",
-    "ja": "最後の最小二乗ステップの作業重みです (使われなかった行は 0)。"
+    "ja": "最後の最小二乗ステップの作業用の重みです (使われなかった行は 0)。"
   },
   "GlmResult.y#summary": {
     "hash": "955f454e7895",
@@ -912,7 +912,7 @@
   "glmCooksDistance#summary": {
     "hash": "ec6110b668d2",
     "en": "Cook's distances, for the rows of non-zero prior weight, for a `glm` fit. Equivalent to R's `cooks.distance()`.",
-    "ja": "`glm` の当てはめについて、事前重みが 0 でない行の Cook の距離です。R の `cooks.distance()` と同等です。"
+    "ja": "`glm` の当てはめについて、事前の重みが 0 でない行の Cook の距離です。R の `cooks.distance()` と同等です。"
   },
   "glmCovratio#@example": {
     "hash": "f2167be5edf2",
@@ -962,7 +962,7 @@
   "glmHatvalues#summary": {
     "hash": "bc0d681dcfa7",
     "en": "Diagonal of the hat matrix of the last weighted least squares step, for the rows of non-zero prior weight, for a\n`glm` fit. Equivalent to R's `hatvalues()`.",
-    "ja": "`glm` の当てはめについて、事前重みが 0 でない行の、最後の重み付き最小二乗ステップのハット行列の対角成分です。\nR の `hatvalues()` と同等です。"
+    "ja": "`glm` の当てはめについて、事前の重みが 0 でない行の、最後の重み付き最小二乗ステップのハット行列の対角成分です。\nR の `hatvalues()` と同等です。"
   },
   "glmInfluence#@example": {
     "hash": "f2167be5edf2",
@@ -972,7 +972,7 @@
   "glmInfluence#summary": {
     "hash": "215fdf55bf8e",
     "en": "The basic quantities of the influence diagnostics of a generalized linear model (from its last weighted least\nsquares step): the leverages, the change of the coefficients when each row is left out, the residual standard error\nwithout each row (from the weighted working residuals) and the weighted working residuals, one entry per row of\nnon-zero prior weight. Equivalent to R's `lm.influence()` and `influence()`. For a `glm` fit, with R 4.6's definitions.",
-    "ja": "一般化線形モデルの影響診断の基本量です (最後の重み付き最小二乗法のステップから求めます)。てこ比、各行を除いたときの係数の変化、各行を除いた残差標準誤差 (重み付き作業残差から求めます)、重み付き作業残差を、事前重みが 0 でない行ごとに 1 つ返します。R の `lm.influence()` および `influence()` と同等です。`glm` の当てはめ結果を対象とし、定義は R 4.6 に従います。"
+    "ja": "一般化線形モデルの影響診断の基本量です (最後の重み付き最小二乗法のステップから求めます)。てこ比、各行を除いたときの係数の変化、各行を除いた残差標準誤差 (重み付き作業残差から求めます)、重み付き作業残差を、事前の重みが 0 でない行ごとに 1 つ返します。R の `lm.influence()` および `influence()` と同等です。`glm` の当てはめ結果を対象とし、定義は R 4.6 に従います。"
   },
   "glmInfluenceMeasures#@example": {
     "hash": "f2167be5edf2",
@@ -1007,7 +1007,7 @@
   "glmNb(0)#summary": {
     "hash": "ec9b4d37cb2a",
     "en": "Fit a negative binomial regression, the shape theta estimated by maximum likelihood, from a formula and a data\nframe. Equivalent to R's `MASS::glm.nb(formula, data, weights, link = , init.theta = )`.\nThe coefficients (a `glm` of the family `negative.binomial(theta)`) and theta (as {@link thetaMl}) are fitted in\nturn until neither moves. The result is that `glm` fit with `theta`, `seTheta` and `twoLogLik`, and the functions on\na `glm` fit take it, the dispersion held at 1 as R's summary of a `negbin` fit does: `glmSummary` (z tests),\n`glmConfint` (profile likelihood, theta held), `glmPredict`, `glmResiduals`, `glmAnova` (sequential, theta held; with\nR's warning), `emmeans`, `drop1`, `add1`, `step`. Compare fits with {@link glmNbAnova}.\n\nDifferences from R: the iterations go to the maximum of the likelihood (R's default stops about 1e-7 short, and\ndepends on `init.theta` in those digits); where the data show no overdispersion the likelihood increases to the\nPoisson limit, and the result is the Poisson fit with `theta = Infinity`, `seTheta = NaN` and a warning (R returns\nwherever its iteration limit stopped, such as 440692, with \"iteration limit reached\"); a response of zeros only is\nan error. The likelihood can have a maximum at a finite theta beside the Poisson limit (counts far above small\nmeans next to large counts that follow their means closely): the fit of the higher likelihood is returned, also\nwhere R's default start runs to the limit (a start at the moment estimate of theta is tried as well).",
-    "ja": "式とデータフレームから、形の母数 theta を最尤法で推定する負の二項回帰を当てはめます。R の `MASS::glm.nb(formula, data, weights, link = , init.theta = )` と同等です。係数 (分布族 `negative.binomial(theta)` の `glm`) と theta ({@link thetaMl} と同じ) を、どちらも動かなくなるまで交互に当てはめます。結果はその `glm` の当てはめに `theta`、`seTheta`、`twoLogLik` を加えたもので、`glm` の当てはめを受ける関数がそのまま使えます。分散パラメータは R の `negbin` の当てはめの要約と同じく 1 に固定します: `glmSummary` (z 検定)、`glmConfint` (プロファイル尤度、theta は固定)、`glmPredict`、`glmResiduals`、`glmAnova` (逐次、theta は固定。R の警告つき)、`emmeans`、`drop1`、`add1`、`step`。当てはめどうしの比較には {@link glmNbAnova} を使います。\n\nR との違い: 反復は尤度の最大点まで進みます (R の既定は約 1e-7 手前で止まり、その桁は `init.theta` しだいです)。データに過分散がないときは尤度が Poisson 極限へ増え続けるので、結果は `theta = Infinity`、`seTheta = NaN` と警告つきの Poisson の当てはめです (R は反復の上限で止まった所、たとえば 440692 を \"iteration limit reached\" とともに返します)。応答がすべて 0 のときはエラーです。尤度は Poisson 極限のほかに有限の theta で極大を持つことがあります (小さな平均を大きく超える計数と、平均によく沿う大きな計数が並ぶとき)。尤度の高いほうの当てはめを返し、R の既定の初期値が極限へ進んでしまう場合もそうします (theta のモーメント推定値からの初期値も試します)。"
+    "ja": "式とデータフレームから、形状パラメータ theta を最尤法で推定する負の二項回帰を当てはめます。R の `MASS::glm.nb(formula, data, weights, link = , init.theta = )` と同等です。係数 (分布族 `negative.binomial(theta)` の `glm`) と theta ({@link thetaMl} と同じ) を、どちらも動かなくなるまで交互に当てはめます。結果はその `glm` の当てはめに `theta`、`seTheta`、`twoLogLik` を加えたもので、`glm` の当てはめを受ける関数がそのまま使えます。分散パラメータは R の `negbin` の当てはめの要約と同じく 1 に固定します: `glmSummary` (z 検定)、`glmConfint` (プロファイル尤度、theta は固定)、`glmPredict`、`glmResiduals`、`glmAnova` (逐次、theta は固定。R の警告つき)、`emmeans`、`drop1`、`add1`、`step`。当てはめどうしの比較には {@link glmNbAnova} を使います。\n\nR との違い: 反復は尤度の最大点まで進みます (R の既定は約 1e-7 手前で止まり、その桁は `init.theta` しだいです)。データに過分散がないときは尤度が Poisson 極限へ増え続けるので、結果は `theta = Infinity`、`seTheta = NaN` と警告つきの Poisson の当てはめです (R は反復の上限で止まった所、たとえば 440692 を \"iteration limit reached\" とともに返します)。応答がすべて 0 のときはエラーです。尤度は Poisson 極限のほかに有限の theta で極大を持つことがあります (小さな平均を大きく超える計数と、平均によく沿う大きな計数が並ぶとき)。尤度の高いほうの当てはめを返し、R の既定の初期値が極限へ進んでしまう場合もそうします (theta のモーメント推定値からの初期値も試します)。"
   },
   "glmNb(1)#@example": {
     "hash": "f2167be5edf2",
@@ -1112,7 +1112,7 @@
   "glmRstandard#summary": {
     "hash": "2e663834b3aa",
     "en": "Standardized Pearson (default) or deviance residuals, for the rows of non-zero prior weight, for a `glm` fit.\nEquivalent to R's `rstandard()`. The residuals are divided by sigma sqrt(1 - h), sigma the square root of the\ndispersion, as R 4.6, whose default type is `\"pearson\"` (R before 4.6: `\"deviance\"`).",
-    "ja": "`glm` の当てはめについて、事前重みが 0 でない行の標準化 Pearson 残差 (既定) または標準化逸脱度残差です。\nR の `rstandard()` と同等です。残差は sigma sqrt(1 - h) で割ります (sigma は分散パラメータの平方根。R 4.6 と同じ)。R 4.6 の既定の type は `\"pearson\"` で、R 4.6 より前は `\"deviance\"` です。"
+    "ja": "`glm` の当てはめについて、事前の重みが 0 でない行の標準化 Pearson 残差 (既定) または標準化逸脱度残差です。\nR の `rstandard()` と同等です。残差は sigma sqrt(1 - h) で割ります (sigma は分散パラメータの平方根。R 4.6 と同じ)。R 4.6 の既定の type は `\"pearson\"` で、R 4.6 より前は `\"deviance\"` です。"
   },
   "glmRstudent#@example": {
     "hash": "f2167be5edf2",
@@ -1122,7 +1122,7 @@
   "glmRstudent#summary": {
     "hash": "39b966e15c03",
     "en": "The studentized residuals of a generalized linear model: the Pearson residuals over sigma(i) sqrt(1 - h) (sigma(i)\nfrom the fit's weighted working residuals without the row; 1 for binomial and poisson), one per row of non-zero\nprior weight. Equivalent to R's `rstudent()`. As R 4.6, for a `glm` fit; NaN for a row of leverage 1.",
-    "ja": "一般化線形モデルのスチューデント化残差です。Pearson 残差を sigma(i) sqrt(1 - h) で割ったもので、sigma(i) はその行を除いた重み付き作業残差から求めます (二項分布とポアソン分布では 1)。事前重みが 0 でない行ごとに 1 つ返します。R の `rstudent()` と同等です。R 4.6 と同じく、`glm` の当てはめ結果を対象とし、てこ比が 1 の行では NaN です。"
+    "ja": "一般化線形モデルのスチューデント化残差です。Pearson 残差を sigma(i) sqrt(1 - h) で割ったもので、sigma(i) はその行を除いた重み付き作業残差から求めます (二項分布とポアソン分布では 1)。事前の重みが 0 でない行ごとに 1 つ返します。R の `rstudent()` と同等です。R 4.6 と同じく、`glm` の当てはめ結果を対象とし、てこ比が 1 の行では NaN です。"
   },
   "glmSummary#@example": {
     "hash": "f2167be5edf2",
@@ -1147,7 +1147,7 @@
   "negativeBinomial#@param theta": {
     "hash": "9352905b0f54",
     "en": "The shape (positive; `Infinity` is the Poisson limit).",
-    "ja": "形の母数です (正の値。`Infinity` は Poisson 極限)。"
+    "ja": "形状パラメータです (正の値。`Infinity` は Poisson 極限)。"
   },
   "negativeBinomial#@returns": {
     "hash": "16e0950fe51f",
@@ -1162,7 +1162,7 @@
   "negativeBinomial#summary": {
     "hash": "6eeaf9e19068",
     "en": "The family of a negative binomial `glm` with a known shape. Equivalent to R's `MASS::negative.binomial(theta, link)`.\nThe variance is mu + mu^2 / theta. With it `glm` estimates the dispersion in its summary, as R does; {@link glmNb}\nestimates theta and holds the dispersion at 1.",
-    "ja": "形の母数を既知とした負の二項の `glm` の分布族です。R の `MASS::negative.binomial(theta, link)` と同等です。分散は mu + mu^2 / theta です。これを使うと `glm` は R と同じく要約で分散パラメータを推定します。{@link glmNb} は theta を推定し、分散パラメータを 1 に固定します。"
+    "ja": "形状パラメータを既知とした負の二項の `glm` の分布族です。R の `MASS::negative.binomial(theta, link)` と同等です。分散は mu + mu^2 / theta です。これを使うと `glm` は R と同じく要約で分散パラメータを推定します。{@link glmNb} は theta を推定し、分散パラメータを 1 に固定します。"
   },
   "svyglm#@example": {
     "hash": "f2167be5edf2",
@@ -1187,7 +1187,7 @@
   "thetaMd(0)#summary": {
     "hash": "fee7edb5d1a7",
     "en": "The estimate of theta that makes the deviance equal to the residual degrees of freedom. Equivalent to R's\n`MASS::theta.md(y, mu, dfr, weights = )`. A fitted `glm` in place of the data is `theta.md(fit)`, with the fit's prior weights (R's takes the weights as 1 there).\nThe deviance increases with theta up to the Poisson deviance: when that does not exceed `dfr` there is no root, and\nthe estimate is `Infinity` with a warning (R returns 0 with \"estimate truncated at zero\").",
-    "ja": "逸脱度を残差の自由度に等しくする theta の推定値です。R の `MASS::theta.md(y, mu, dfr, weights = )` と同等です。データの代わりに当てはめた `glm` を渡すと `theta.md(fit)` で、fit の prior weights を使います (R はそこで重みを 1 とします)。逸脱度は theta とともに Poisson の逸脱度まで増えるので、それが `dfr` を超えないときは根がなく、推定値は警告つきの `Infinity` です (R は \"estimate truncated at zero\" とともに 0 を返します)。"
+    "ja": "逸脱度を残差の自由度に等しくする theta の推定値です。R の `MASS::theta.md(y, mu, dfr, weights = )` と同等です。データの代わりに当てはめた `glm` を渡すと `theta.md(fit)` で、fit の事前の重みを使います (R はそこで重みを 1 とします)。逸脱度は theta とともに Poisson の逸脱度まで増えるので、それが `dfr` を超えないときは根がなく、推定値は警告つきの `Infinity` です (R は \"estimate truncated at zero\" とともに 0 を返します)。"
   },
   "thetaMd(1)#@example": {
     "hash": "f2167be5edf2",
@@ -1217,7 +1217,7 @@
   "thetaMd(1)#summary": {
     "hash": "fee7edb5d1a7",
     "en": "The estimate of theta that makes the deviance equal to the residual degrees of freedom. Equivalent to R's\n`MASS::theta.md(y, mu, dfr, weights = )`. A fitted `glm` in place of the data is `theta.md(fit)`, with the fit's prior weights (R's takes the weights as 1 there).\nThe deviance increases with theta up to the Poisson deviance: when that does not exceed `dfr` there is no root, and\nthe estimate is `Infinity` with a warning (R returns 0 with \"estimate truncated at zero\").",
-    "ja": "逸脱度を残差の自由度に等しくする theta の推定値です。R の `MASS::theta.md(y, mu, dfr, weights = )` と同等です。データの代わりに当てはめた `glm` を渡すと `theta.md(fit)` で、fit の prior weights を使います (R はそこで重みを 1 とします)。逸脱度は theta とともに Poisson の逸脱度まで増えるので、それが `dfr` を超えないときは根がなく、推定値は警告つきの `Infinity` です (R は \"estimate truncated at zero\" とともに 0 を返します)。"
+    "ja": "逸脱度を残差の自由度に等しくする theta の推定値です。R の `MASS::theta.md(y, mu, dfr, weights = )` と同等です。データの代わりに当てはめた `glm` を渡すと `theta.md(fit)` で、fit の事前の重みを使います (R はそこで重みを 1 とします)。逸脱度は theta とともに Poisson の逸脱度まで増えるので、それが `dfr` を超えないときは根がなく、推定値は警告つきの `Infinity` です (R は \"estimate truncated at zero\" とともに 0 を返します)。"
   },
   "thetaMl(0)#@example": {
     "hash": "f2167be5edf2",
@@ -1232,7 +1232,7 @@
   "thetaMl(0)#summary": {
     "hash": "2df923d0056c",
     "en": "The maximum likelihood estimate of the shape theta of a negative binomial for given means, with its standard\nerror. Equivalent to R's `MASS::theta.ml(y, mu, weights = )`. A fitted `glm` in place of the data is `theta.ml(fit)`, with the fit's prior weights (R's takes the weights as 1 there).\nThe root of the score is found to the last digits (R's iteration stops within its `eps`, and its standard error is\none step behind). Where the data show no overdispersion the likelihood increases to the Poisson limit: the estimate\nis `Infinity`, with a warning (R returns where its iteration limit stopped). With means that differ widely the\nlikelihood can have more than one local maximum, or one beside the Poisson limit: every one is found, and the one\nof the largest likelihood is returned (R returns the one its iteration reaches from its start).",
-    "ja": "与えた平均に対する負の二項分布の形の母数 theta の最尤推定値を、標準誤差とともに求めます。R の `MASS::theta.ml(y, mu, weights = )` と同等です。データの代わりに当てはめた `glm` を渡すと `theta.ml(fit)` で、fit の prior weights を使います (R はそこで重みを 1 とします)。スコアの根を最後の桁まで求めます (R の反復は `eps` の範囲で止まり、標準誤差は一歩前のものです)。データに過分散がないときは尤度が Poisson 極限へ増え続けるので、推定値は警告つきの `Infinity` です (R は反復の上限で止まった所を返します)。平均が大きく散らばると、尤度が複数の局所的な極大を持つことや、Poisson 極限のそばに極大を持つことがあります。そのすべてを求め、尤度の最も大きいものを返します (R は初期値から反復が行き着いたものを返します)。"
+    "ja": "与えた平均に対する負の二項分布の形状パラメータ theta の最尤推定値を、標準誤差とともに求めます。R の `MASS::theta.ml(y, mu, weights = )` と同等です。データの代わりに当てはめた `glm` を渡すと `theta.ml(fit)` で、fit の事前の重みを使います (R はそこで重みを 1 とします)。スコアの根を最後の桁まで求めます (R の反復は `eps` の範囲で止まり、標準誤差は一歩前のものです)。データに過分散がないときは尤度が Poisson 極限へ増え続けるので、推定値は警告つきの `Infinity` です (R は反復の上限で止まった所を返します)。平均が大きく散らばると、尤度が複数の局所的な極大を持つことや、Poisson 極限のそばに極大を持つことがあります。そのすべてを求め、尤度の最も大きいものを返します (R は初期値から反復が行き着いたものを返します)。"
   },
   "thetaMl(1)#@example": {
     "hash": "f2167be5edf2",
@@ -1257,7 +1257,7 @@
   "thetaMl(1)#summary": {
     "hash": "2df923d0056c",
     "en": "The maximum likelihood estimate of the shape theta of a negative binomial for given means, with its standard\nerror. Equivalent to R's `MASS::theta.ml(y, mu, weights = )`. A fitted `glm` in place of the data is `theta.ml(fit)`, with the fit's prior weights (R's takes the weights as 1 there).\nThe root of the score is found to the last digits (R's iteration stops within its `eps`, and its standard error is\none step behind). Where the data show no overdispersion the likelihood increases to the Poisson limit: the estimate\nis `Infinity`, with a warning (R returns where its iteration limit stopped). With means that differ widely the\nlikelihood can have more than one local maximum, or one beside the Poisson limit: every one is found, and the one\nof the largest likelihood is returned (R returns the one its iteration reaches from its start).",
-    "ja": "与えた平均に対する負の二項分布の形の母数 theta の最尤推定値を、標準誤差とともに求めます。R の `MASS::theta.ml(y, mu, weights = )` と同等です。データの代わりに当てはめた `glm` を渡すと `theta.ml(fit)` で、fit の prior weights を使います (R はそこで重みを 1 とします)。スコアの根を最後の桁まで求めます (R の反復は `eps` の範囲で止まり、標準誤差は一歩前のものです)。データに過分散がないときは尤度が Poisson 極限へ増え続けるので、推定値は警告つきの `Infinity` です (R は反復の上限で止まった所を返します)。平均が大きく散らばると、尤度が複数の局所的な極大を持つことや、Poisson 極限のそばに極大を持つことがあります。そのすべてを求め、尤度の最も大きいものを返します (R は初期値から反復が行き着いたものを返します)。"
+    "ja": "与えた平均に対する負の二項分布の形状パラメータ theta の最尤推定値を、標準誤差とともに求めます。R の `MASS::theta.ml(y, mu, weights = )` と同等です。データの代わりに当てはめた `glm` を渡すと `theta.ml(fit)` で、fit の事前の重みを使います (R はそこで重みを 1 とします)。スコアの根を最後の桁まで求めます (R の反復は `eps` の範囲で止まり、標準誤差は一歩前のものです)。データに過分散がないときは尤度が Poisson 極限へ増え続けるので、推定値は警告つきの `Infinity` です (R は反復の上限で止まった所を返します)。平均が大きく散らばると、尤度が複数の局所的な極大を持つことや、Poisson 極限のそばに極大を持つことがあります。そのすべてを求め、尤度の最も大きいものを返します (R は初期値から反復が行き着いたものを返します)。"
   },
   "thetaMm(0)#@example": {
     "hash": "f2167be5edf2",
@@ -1272,7 +1272,7 @@
   "thetaMm(0)#summary": {
     "hash": "907ba32a5b2e",
     "en": "The moment estimate of theta: the value at which the Pearson statistic, the sum of w (y - mu)^2 / V with the\nvariance V = mu + mu^2 / theta, equals the residual degrees of freedom. Equivalent to R's `MASS::theta.mm(y, mu, dfr, weights = )`. A fitted `glm`\nin place of the data is `theta.mm(fit)`, with the fit's prior weights (R's takes the weights as 1 there). `Infinity` when the Poisson statistic does not exceed `dfr`, as R.",
-    "ja": "theta のモーメント推定値です。Pearson 統計量 (分散を V = mu + mu^2 / theta とした w (y - mu)^2 / V の和) が残差の自由度に等しくなる値です。R の `MASS::theta.mm(y, mu, dfr, weights = )` と同等です。データの代わりに当てはめた `glm` を渡すと `theta.mm(fit)` で、fit の prior weights を使います (R はそこで重みを 1 とします)。Poisson 統計量が `dfr` を超えないときは、R と同じく `Infinity` です。"
+    "ja": "theta のモーメント推定値です。Pearson 統計量 (分散を V = mu + mu^2 / theta とした w (y - mu)^2 / V の和) が残差の自由度に等しくなる値です。R の `MASS::theta.mm(y, mu, dfr, weights = )` と同等です。データの代わりに当てはめた `glm` を渡すと `theta.mm(fit)` で、fit の事前の重みを使います (R はそこで重みを 1 とします)。Poisson 統計量が `dfr` を超えないときは、R と同じく `Infinity` です。"
   },
   "thetaMm(1)#@example": {
     "hash": "f2167be5edf2",
@@ -1302,6 +1302,6 @@
   "thetaMm(1)#summary": {
     "hash": "907ba32a5b2e",
     "en": "The moment estimate of theta: the value at which the Pearson statistic, the sum of w (y - mu)^2 / V with the\nvariance V = mu + mu^2 / theta, equals the residual degrees of freedom. Equivalent to R's `MASS::theta.mm(y, mu, dfr, weights = )`. A fitted `glm`\nin place of the data is `theta.mm(fit)`, with the fit's prior weights (R's takes the weights as 1 there). `Infinity` when the Poisson statistic does not exceed `dfr`, as R.",
-    "ja": "theta のモーメント推定値です。Pearson 統計量 (分散を V = mu + mu^2 / theta とした w (y - mu)^2 / V の和) が残差の自由度に等しくなる値です。R の `MASS::theta.mm(y, mu, dfr, weights = )` と同等です。データの代わりに当てはめた `glm` を渡すと `theta.mm(fit)` で、fit の prior weights を使います (R はそこで重みを 1 とします)。Poisson 統計量が `dfr` を超えないときは、R と同じく `Infinity` です。"
+    "ja": "theta のモーメント推定値です。Pearson 統計量 (分散を V = mu + mu^2 / theta とした w (y - mu)^2 / V の和) が残差の自由度に等しくなる値です。R の `MASS::theta.mm(y, mu, dfr, weights = )` と同等です。データの代わりに当てはめた `glm` を渡すと `theta.mm(fit)` で、fit の事前の重みを使います (R はそこで重みを 1 とします)。Poisson 統計量が `dfr` を超えないときは、R と同じく `Infinity` です。"
   }
 }

@@ -7,6 +7,67 @@ While the version is 0.x, a minor release (0.y.0) may contain breaking changes;
 they are listed under **Breaking** for each release. From 1.0.0 the project follows
 [Semantic Versioning](https://semver.org/).
 
+## 1.44.0 - 2026-12-12
+
+Sample size and power: TrialSize's comparison trials and McNemar's test, WebPower's correlation and repeated-measures
+ANOVA, and the randomized phase II selection design, so that the sample-size menus of EZR and ReactiveStat are all
+covered (the analysis guide's chapter 15 maps them).
+
+### Added
+
+- TrialSize (Chow, Shao and Wang 2003; the normal approximation, the sample size unrounded, R's arguments in R's order):
+  `twoSampleProportionEquality`, `twoSampleProportionEquivalence`, `twoSampleProportionNis`, `twoSampleMeanEquality`,
+  `twoSampleMeanEquivalence`, `twoSampleMeanNis`, `twoSampleSurvivalEquality`, `twoSampleSurvivalEquivalence`,
+  `twoSampleSurvivalNis` (exponential hazards with uniform or exponential entry), `coxEquality`, `coxEquivalence`,
+  `coxNis`, and `mcnemarSampleSize` (R's `McNemar.Test`, Connor 1987).
+- WebPower: `wpRmanova` (repeated-measures ANOVA: the between-group, within-subject and interaction effects with the
+  nonsphericity correction) and `wpCorrelation` (Fisher's z with WebPower's finite-sample terms, a partial correlation,
+  a null correlation other than 0), each solving for the one of n, the effect, the power (and the level) left out.
+- `selectionDesign`: the randomized phase II selection design of Simon, Wittes and Ellenberg (1985), the sample size per
+  arm for a probability of choosing the best arm, or that probability for a given size; exact binomial sums, ties
+  broken at random. Not an R function.
+- Compared with R on 5370 cases (oracle/ssize144.R; the selection design against a sum over every outcome), and demo
+  examples of the new functions.
+- `format` and `print` translate t.test's formula form ("mean in group drug", "difference in means between group drug
+  and group placebo") in the eight languages: a locale's `terms` may have keys with placeholders
+  (`"mean in group {a}"`), the matched parts kept.
+- The analysis guide's chapter 15, "Sample size and power" (English and Japanese; its numbers checked against R by
+  test/guide15.test.ts), with a table from the menus of EZR and ReactiveStat to the functions.
+
+### How it differs from R
+
+- TrialSize's survival functions return NaN at `gamma = 0` (uniform entry, as their help says) and at `gamma` equal to
+  a hazard; rStats.js computes the limits.
+- A true difference on the null side (non-inferiority) or not inside the margin (equivalence): R's number, which no
+  sample size reaches, with a warning.
+- Errors where R returns a number or NaN: a power not above the level (alpha and beta both near 1); WebPower's
+  degenerate designs (one group for a between or interaction effect, n ≤ ng, nm < 2, nscor outside [1/(nm − 1), 1],
+  n ≤ 3 + p).
+- WebPower's solved values carry R's root-finding tolerance (about 1e-4); rStats.js solves to the last digits.
+- The differences from R D1450 to D1455, and D0163 extended (docs/differences-from-r.md).
+
+### Fixed
+
+- `pbeta` with a large a (15 or more) and b near 1.4 or 1.8, x in the bulk (the expansion for one large and one small
+  parameter): up to 3.0e-9 relative off near b = 1.4 (and 4e-14 near 1.8), and through it `pf`, `qf` and the
+  noncentral `pf` with the numerator df near 2.8 or 3.6 (`qf(0.05, 2.8, 51.8, upper)` was 2e-11 off). A coefficient of
+  the expansion vanishes there and the series stopped one term early; now within 1.4e-15 (oracle/pbetaPnZeros.R,
+  1568 cases with Rmpfr references; experiments/pbeta144-log.md). Found while comparing WebPower's wp.rmanova.
+- `format` with `localeJa()` and the other locales left t.test's formula-form names in English, run into the
+  sentence ("真のdifference in means between group drug and group placeboは 0 と等しくない"; since 1.39.0).
+
+### Documentation
+
+- The guide for JavaScript developers (English and Japanese) brought up to 1.43.0: reading data files, `naAction` and
+  `naResid`, `format`, `print` and warnings, copies of fits, subpaths, more questions in the table of functions.
+- The API reference's front page: the guide's chapters 12 to 15, sections on negative binomial regression, data files
+  and readable output, the clustering and classification of 1.38.0, `naAction`.
+- Accuracy: which inputs are compared (covering arrays from 1.35.1, missing values, edges, the invariance audit,
+  Linux x86_64).
+- Model formulas: rows with missing values and `naAction`. README: `naResid`, and the files `/io` reads.
+- Japanese: one term each, as the glossary says or the owner chose: 欠測値 (not 欠損値), 形状パラメータ for theta,
+  事前の重み, 作業用の重み, 一致の限界, 尺度化された残差; the glossary gains the terms of 1.39.0 to 1.43.0.
+
 ## 1.43.0 - 2026-12-11
 
 Missing values: R's `na.action` on the fitting functions, and missing group labels.

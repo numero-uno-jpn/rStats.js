@@ -547,6 +547,13 @@ const terms: Record<string, string> = {
   "Multiple regression power calculation": "다중회귀의 검정력 계산",
   "Mean power calculation for normal distribution with known variance": "분산이 알려진 정규분포의 평균에 대한 검정력 계산",
   "Difference of proportion power calculation for binomial distribution (arcsine transformation)": "이항분포의 비율 차이에 대한 검정력 계산 (역사인 변환)",
+  // WebPower and the selection design (1.44.0)
+  "Repeated-measures ANOVA analysis": "반복측정 분산분석의 검정력 분석",
+  "Power for correlation": "상관계수의 검정력",
+  "Power analysis for between-effect test": "집단 간 효과 검정의 검정력 분석",
+  "Power analysis for within-effect test": "집단 내 효과 검정의 검정력 분석",
+  "Power analysis for interaction-effect test": "상호작용 효과 검정의 검정력 분석",
+  "Randomized phase II selection design (Simon, Wittes and Ellenberg 1985)": "무작위 제2상 선택 설계 (Simon, Wittes and Ellenberg 1985)",
   "difference of proportion power calculation for binomial distribution (arcsine transformation)": "이항분포의 비율 차이에 대한 검정력 계산 (역사인 변환)",
   "proportion power calculation for binomial distribution (arcsine transformation)": "이항분포의 비율에 대한 검정력 계산 (역사인 변환)",
   "approximate correlation power calculation (arctangh transformation)": "상관계수의 근사 검정력 계산 (역하이퍼볼릭탄젠트 변환)",
@@ -562,6 +569,9 @@ const terms: Record<string, string> = {
   "mean difference": "평균 차이",
   mean: "평균",
   "mean of x": "x의 평균",
+  // t.test's formula form names its groups (patterns: the parts in braces are kept as they are)
+  "difference in means between group {a} and group {b}": "{a} 집단과 {b} 집단의 평균의 차이",
+  "mean in group {a}": "{a} 집단의 평균",
   "mean of y": "y의 평균",
   "mean of the differences": "차이의 평균",
   "mean difference (x - y)": "평균 차이 (x - y)",

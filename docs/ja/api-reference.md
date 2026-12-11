@@ -2,7 +2,7 @@
 
 [English](https://numero-uno-jpn.github.io/rStats.js/api/) | 日本語
 
-rStats.js は、R の数値計算の中心を JavaScript に提供します。確率分布、R の `set.seed()` と一致する乱数、記述統計、仮説検定、線形モデル、一般化線形モデル、順序・多項・ロバスト・非線形回帰と頑健な共分散、(一般化) 線形混合モデル、推定周辺平均、生存時間解析、試験デザインの標本サイズと検出力、メタ分析とメタ回帰、診断の精度と測定法の比較、多変量解析、時系列、平滑化とスプライン、因果推論、描画用のデータ、最適化、線形代数、数値計算です。関数の名前と結果は R に従い、関数は R と比べてテストしています (相対誤差で、分布は 1e-14、検定とモデルは 1e-12 まで。[精度](https://numero-uno-jpn.github.io/rStats.js/docs/ja/accuracy.html) を参照)。R と比べる代わりに、R 自身が不正確な場合や R にその関数がない場合は、高精度の参照値と比べています。
+rStats.js は、R の数値計算の中心を JavaScript に提供します。確率分布、R の `set.seed()` と一致する乱数、記述統計、仮説検定、線形モデル、一般化線形モデル、順序・多項・ロバスト・非線形回帰と頑健な共分散、(一般化) 線形混合モデル、推定周辺平均、生存時間解析、試験デザインの標本サイズと検出力、メタ分析とメタ回帰、診断の精度と測定法の比較、クラスタリングと判別を含む多変量解析、時系列、平滑化とスプライン、因果推論、描画用のデータ、最適化、線形代数、数値計算です。データファイル (CSV・Excel・SPSS・SAS・Stata) を読み、どの結果も 8 つの言語の読みやすい文字で表示できます。関数の名前と結果は R に従い、関数は R と比べてテストしています (相対誤差で、分布は 1e-14、検定とモデルは 1e-12 まで。[精度](https://numero-uno-jpn.github.io/rStats.js/docs/ja/accuracy.html) を参照)。R と比べる代わりに、R 自身が不正確な場合や R にその関数がない場合は、高精度の参照値と比べています。
 
 このリファレンスでは、すべての関数について、そのオプション、結果、使用例を載せています (使用例はテストで実行しています)。関数は、メニューで分野ごとにまとめてあります。
 
@@ -22,6 +22,10 @@ rStats.js は、R の数値計算の中心を JavaScript に提供します。�
 - [分析の手引き 9: 最適化と尤度](https://numero-uno-jpn.github.io/rStats.js/docs/ja/guide/09-optimisation.html): nlm・nlminb・constrOptim、プロファイルによる区間つきの mle、自己開始の非線形モデル、polyroot を示します。
 - [分析の手引き 10: スペクトルと状態空間モデル](https://numero-uno-jpn.github.io/rStats.js/docs/ja/guide/10-spectra-state-space.html): ピリオドグラムと AR のスペクトル、累積ピリオドグラム、ARMA の道具、構造時系列モデルと Kalman フィルタを示します。
 - [分析の手引き 11: スプライン、分散分析の表、free1way、抵抗性のある方法](https://numero-uno-jpn.github.io/rStats.js/docs/ja/guide/11-splines-anova-free1way.html): モデルの中の自然スプラインと補間スプライン、誤差層もある model.tables と se.contrast、データと検出力もある free1way、medpolish と Tukey の直線、射影追跡回帰を示します。
+- [分析の手引き 12: 結果の表示](https://numero-uno-jpn.github.io/rStats.js/docs/ja/guide/12-printing-results.html): R から来た読者のための `format` と `print`、`/locales` の言語、Markdown、独自の描画を示します。
+- [分析の手引き 13: 計数データ、過分散と負の二項回帰](https://numero-uno-jpn.github.io/rStats.js/docs/ja/guide/13-counts-negative-binomial.html): Poisson と準 Poisson のモデル、過分散、theta を推定する `glmNb`、尤度比検定と率比を示します。
+- [分析の手引き 14: 欠測値と naAction](https://numero-uno-jpn.github.io/rStats.js/docs/ja/guide/14-missing-values.html): 当てはめが除く行、`naAction` の "omit"・"exclude"・"fail"、`naResid`、検定の式の形を示します。
+- [分析の手引き 15: 標本サイズと検出力](https://numero-uno-jpn.github.io/rStats.js/docs/ja/guide/15-sample-size.html): power.t.test・pwr・TrialSize の比較、非劣性と同等性、生存時間、相関、反復測定、第 II 相のデザイン、EZR と ReactiveStat のメニューに対応する関数を示します。
 - [結果の描画](https://numero-uno-jpn.github.io/rStats.js/docs/ja/plotting.html): `/plot` の描画用データ (生存曲線、forest plot、Q-Q プロット、モデル診断など) と Observable Plot・Plotly.js での描画方法を説明します。
 - [ブラウザで試す](https://numero-uno-jpn.github.io/rStats.js/demo/): ブラウザで、すべての関数を R の値と並べて試せます。
 - [R との違い](https://numero-uno-jpn.github.io/rStats.js/docs/ja/differences-from-r.html) と [精度](https://numero-uno-jpn.github.io/rStats.js/docs/ja/accuracy.html)。
@@ -56,7 +60,7 @@ import { glmnet, glmnetCoef, glmnetPredict, cvGlmnet } from "@numero-uno-jpn/rst
 メソッドはそれぞれ `rqSummary` / `rqPredictInterval`、`geeSummary` / `geeVcov` / `geeQIC`、
 `glmnetCoef` / `glmnetPredict` / `cvGlmnet` です。
 
-バンドラーを使わないときは、`https://cdn.jsdelivr.net/npm/@numero-uno-jpn/rstats@1.43.0/dist/rstats.js` が、混合モデル・回帰・推定周辺平均・多変量解析・時系列・平滑化・因果推論・描画用のデータ・データファイル・読みやすい出力とその言語以外のすべての関数を含む 1 つの ES モジュールです。混合モデルは `dist/mixed.js`、回帰は `dist/regression.js`、推定周辺平均は `dist/emmeans.js`、多変量解析は `dist/multivariate.js`、時系列は `dist/timeseries.js`、平滑化は `dist/smoothing.js`、因果推論は `dist/causal.js`、描画用のデータは `dist/plot.js`、データファイルは `dist/io.js`、読みやすい出力は `dist/format.js`、その言語は `dist/locales.js` にあります。URL にはバージョンを含めてください (正確なバージョン、または 1.0.0 以降の `@1` のようなメジャーバージョン)。バージョンのない URL は、破壊的変更を含むすべての新しいリリースに追従してしまいます。1 つのページでは、`dist/rstats.js` か分野ごとのバンドル (`dist/tests.js`、`dist/mixed.js`、`dist/regression.js`、`dist/multivariate.js` など) のどちらか一方だけを使ってください。両方を混ぜると、共通のコードが 2 度読み込まれ、乱数の状態も 2 つになります。
+バンドラーを使わないときは、`https://cdn.jsdelivr.net/npm/@numero-uno-jpn/rstats@1.44.0/dist/rstats.js` が、混合モデル・回帰・推定周辺平均・多変量解析・時系列・平滑化・因果推論・描画用のデータ・データファイル・読みやすい出力とその言語以外のすべての関数を含む 1 つの ES モジュールです。混合モデルは `dist/mixed.js`、回帰は `dist/regression.js`、推定周辺平均は `dist/emmeans.js`、多変量解析は `dist/multivariate.js`、時系列は `dist/timeseries.js`、平滑化は `dist/smoothing.js`、因果推論は `dist/causal.js`、描画用のデータは `dist/plot.js`、データファイルは `dist/io.js`、読みやすい出力は `dist/format.js`、その言語は `dist/locales.js` にあります。URL にはバージョンを含めてください (正確なバージョン、または 1.0.0 以降の `@1` のようなメジャーバージョン)。バージョンのない URL は、破壊的変更を含むすべての新しいリリースに追従してしまいます。1 つのページでは、`dist/rstats.js` か分野ごとのバンドル (`dist/tests.js`、`dist/mixed.js`、`dist/regression.js`、`dist/multivariate.js` など) のどちらか一方だけを使ってください。両方を混ぜると、共通のコードが 2 度読み込まれ、乱数の状態も 2 つになります。
 
 ## 規約
 
@@ -99,7 +103,7 @@ R の名前が JavaScript の予約語である場合や、一般的すぎてそ
 - 標本は、数値の配列 (または `Float64Array`) です。
 - 行列は、行の配列です。
 - データフレームは、同じ長さの列からなるオブジェクトです。
-- 欠測値は、数値の配列では `NaN`、データフレームの列では `null` です。
+- 欠測値は、数値の配列では `NaN`、データフレームの列では `null` です。モデルと検定の式の形は、欠測値のある行を除いて記録します。扱いはオプション `naAction` (`"omit"`・`"exclude"`・`"fail"`、R の `na.action`) で選べます。
 - 式は文字列です: `lm("y ~ x + g", data)`、`tTest("score ~ arm", data)`。
 - 関数が返す添字は 0 始まりです。
 
@@ -157,7 +161,7 @@ extractAIC(full); // [edf, AIC]
 ```
 
 探索は R と同じです。項は周辺性を保って丸ごと出し入れし、規準が厳密に小さくなるときだけ動き、別名の項は最初に外します。
-R と同じく、使う行が変わる動き (欠損値) はエラーで止まります。`stepAIC` は同じ探索で、経路の `df` だけが違います (正の値)。
+R と同じく、使う行が変わる動き (欠測値) はエラーで止まります。`stepAIC` は同じ探索で、経路の `df` だけが違います (正の値)。
 glm の表の AIC は R の値です (Gamma と inverse.gaussian では分散を通した近似で、探索もそれに従います)。
 
 ## 推定周辺平均
@@ -470,6 +474,8 @@ cancor([[1, 2], [2, 1], [3, 4], [4, 3]], [[2, 1], [1, 3], [4, 2], [3, 5]]);
 
 `manova` は逐次 (Type I) の項を当てはめます。`lda` は moment 法と leave-one-out 交差検証に対応し、`ldaPredict` は plug-in 法で予測します。`cancor` は非ゼロの正準相関と使用した中心を返します。`ca` は対応分析、`caSummary` は固有値と寄与の表、`caCoord` は布置図の座標を返します。`mjca` はカテゴリ列の多重対応分析を行います。`sammon` と `isoMDS` は非計量多次元尺度法です。
 
+クラスタリングと判別 (1.38.0): `silhouette` (cluster のシルエット幅と要約)、`ckmeans` (1 次元の最適な k-means、Ckmeans.1d.dp)、`classIntervals` (classInt の 14 の style すべての階級区分)、`naiveBayes` と `naiveBayesPredict` (e1071) があります。
+
 ## 時系列
 
 自己相関の関数は、独立した `/timeseries` から import します。
@@ -505,7 +511,7 @@ ndiffs(y); nsdiffs(y, { frequency: 12 }); boxTest(fit.residuals, { lag: 24, type
 adfTest(y); kpssTest(y);                                 // tseries の単位根検定と定常性検定
 ```
 
-当てはめは系列を 1e-300 倍から 2^1000 倍しても正確です (予測は同変、統計量は不変)。欠損値 (NaN) は R が受け付ける
+当てはめは系列を 1e-300 倍から 2^1000 倍しても正確です (予測は同変、統計量は不変)。欠測値 (NaN) は R が受け付ける
 ところで受け付け (`arima`、`ets`、`naive`、`mstl`、`kpssTest` など)、無限大の値はエラーです。短い系列は R の規則に
 従います (`ets` は系列が 1 周期以下なら季節を落とし、値が少ないときは小さな模型を尤度を使わずに当てはめます。
 `autoArima` は次数を制限します)。R が最適化を早く止めるところでは rStats.js はさらに最適化するので、`ets` と `hw` は
@@ -656,3 +662,48 @@ treat, mediator, treat.value, control.value, covariates, sims, boot, boot.ci.typ
 npm から使うときは、すべての入口が 1 つの乱数生成器を共有します。CDN から使うときは、`dist/causal.js` は分野ごとの
 バンドルと同じ生成器を使うので、`dist/distributions.js` の `setSeed` で種を設定してください (`dist/rstats.js` は別の
 生成器を持ちます)。`lm` と `glm` の当てはめは、どのバンドルのものでも受け付けます。
+
+## 負の二項回帰
+
+Poisson モデルより散らばりの大きい計数のモデルで、`/regression` の入口にあります (MASS の `glm.nb`)。
+
+```ts
+import { glmNb, glmNbAnova, thetaMl } from "@numero-uno-jpn/rstats/regression";
+
+const nb = glmNb("Days ~ Eth + Sex + Age + Lrn", quine); // 形状パラメータ theta を最尤法で推定
+nb.theta;                                                // nb.seTheta、nb.twoLogLik も
+glmNbAnova(nb0, nb);                                     // 入れ子の当てはめの間の尤度比検定
+thetaMl(y, mu);                                          // 与えた平均に対する theta (thetaMd、thetaMm も)
+```
+
+当てはめは、推定した theta での分布族 `negativeBinomial(theta)` の `glm` なので、`drop1`・`emmeans`・`format` に渡せます。[分析の手引き 13](https://numero-uno-jpn.github.io/rStats.js/docs/ja/guide/13-counts-negative-binomial.html) を参照してください。
+
+## データファイル
+
+データファイルを読む関数は、別の入口 `/io` にあります。ファイルのバイト列 (区切りのある文字列なら文字列も) を受け、ブラウザでも Node でも同期で動き、データフレームを返します。
+
+```ts
+import { readCsv, readXlsx, readSav, readDta, readSas, asFactor } from "@numero-uno-jpn/rstats/io";
+
+const bytes = new Uint8Array(await file.arrayBuffer()); // <input type="file"> の File、または fs.readFileSync(path)
+readSav(bytes).data;                                    // haven::read_sav。変数ラベルと値ラベルつき
+readXlsx(bytes, { sheet: "Data" }).data;                // readxl::read_excel
+readCsv(text).data;                                     // read.csv
+```
+
+`readSas`・`readXpt` は SAS、`readSav`・`readPor` は SPSS、`readDta` は Stata 4〜19、`readXlsx`・`excelSheets` は Excel のブック、`readTable`・`readCsv`・`readCsv2`・`readDelim`・`readDelim2` は区切りのある文字列を読みます。文字コードを宣言していない文字列は、UTF-8・Shift_JIS・EUC-JP のうち合うもので読みます。
+
+## 読みやすい出力
+
+`format` はどの結果も読みやすい文字 (または Markdown) にし、`print` はそれをコンソールに書きます。別の入口 `/format` にあり、`/locales` にはさらに 7 つの言語の言葉があります。
+
+```ts
+import { format, print, localeJa } from "@numero-uno-jpn/rstats/format";
+import { localeDe } from "@numero-uno-jpn/rstats/locales";
+
+print(tTest(x, y));                               // R の表示のように
+format(lm("y ~ x", data), { locale: localeJa() }); // 係数の表を日本語で
+format(result, { as: "markdown", locale: localeDe() });
+```
+
+`toBlocks` は、文字の元になる言語によらないブロックを返します (独自の描画のため)。[分析の手引き 12](https://numero-uno-jpn.github.io/rStats.js/docs/ja/guide/12-printing-results.html) を参照してください。

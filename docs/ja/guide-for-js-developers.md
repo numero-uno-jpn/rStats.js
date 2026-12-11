@@ -48,6 +48,19 @@ toRows(d)[0];     // { id: 1, arm: "drug", sex: "F", age: 34, score: 7.1, improv
 行にないキーは `null` になります。行のオブジェクトを返す CSV のパーサーを使えば `rows` が得られます。数は文字列で
 なく数として、空のセルは `null` (またはキーなし) として届くようにしてください。
 
+データファイルからは、データフレームを直接得られます。読み込む関数はサブパス `/io` にあり、ファイルの文字列か
+バイト列 (`fs.readFileSync` やブラウザのファイル入力から得た `Uint8Array`) を受け、同期で動きます。
+
+```js
+import { readCsv } from "@numero-uno-jpn/rstats/io";
+
+const { data } = readCsv("id,arm,score\n1,drug,7.1\n2,placebo,NA\n3,placebo,5.2\n");
+data;   // { id: [1, 2, 3], arm: ["drug", "placebo", "placebo"], score: [7.1, null, 5.2] }
+```
+
+同じサブパスで Excel (`readXlsx`)、SPSS (`readSav`、`readPor`)、SAS (`readSas`、`readXpt`)、Stata (`readDta`) の
+ファイルも読めます。日本語の文字列は UTF-8・Shift_JIS・EUC-JP のどれかを自動で見分けます。
+
 ## 2. 欠測値: `null` (または `NaN`)
 
 R は欠測値を `NA` で表します。ここでは `null`、数値の列では `NaN` も欠測値です。関数は R と同じに扱います。
@@ -59,6 +72,21 @@ import { completeCases, naOmit } from "@numero-uno-jpn/rstats";
 completeCases(d);   // [true, true, true, false, true, ...]: 4 行目は score がない
 naOmit(d);          // 4 行目を除いたデータフレーム
 ```
+
+モデルと検定の formula の形は、欠測値のある行を自分で除き (R の `na.omit`)、除いた行を記録します。扱いはオプション
+`naAction` で選びます (R の `na.action`)。`"exclude"` は行ごとの出力を入力の行にそろえ (`naResid` が除いた行に `NaN`
+を埋めます)、`"fail"` はエラーにします。
+
+```js
+import { lm, naResid } from "@numero-uno-jpn/rstats";
+
+lm("score ~ arm", d).naAction;          // { type: "omit", omitted: [3], nInput: 12 }   (0 始まり: 4 行目)
+const fit = lm("score ~ arm", d, { naAction: "exclude" });
+naResid(fit, fit.residuals);            // 12 個の値、添字 3 が NaN: d の行に 1 つずつ
+lm("score ~ arm", d, { naAction: "fail" });   // Error: missing values in object
+```
+
+詳しくは分析の手引きの [14 章](guide/14-missing-values.md) にあります。
 
 ## 3. 群: 文字列の列は因子
 
@@ -160,6 +188,35 @@ pivotWider(long, { namesFrom: "week", valuesFrom: "score" });   // wide の表�
 オプションは、R の引数名を camelCase にした 1 つのオブジェクトで渡します。`t.test(..., var.equal = TRUE,
 conf.level = 0.99)` は `tTest(..., { varEqual: true, confLevel: 0.99 })` です。
 
+結果を R の表示のように見るには、`format` で文字列を得るか、`print` でコンソールに書きます (サブパス `/format`。
+`/locales` には `localeJa()` を含む 7 つの言語の言葉があります)。
+
+```js
+import { print } from "@numero-uno-jpn/rstats/format";
+
+print(t);
+//         Welch Two Sample t-test
+//
+// t = 4.182, df = 6.305, p-value = 0.005202
+// alternative hypothesis: true difference in means between group drug and group placebo is not equal to 0
+// 95 percent confidence interval:
+//  0.6465  2.42
+// ...
+```
+
+R の警告は表示されず、結果の `warnings` に入って返ります (警告がなければ `[]`)。
+
+```js
+chisqTest(all.arm, all.improved).warnings;   // ["Chi-squared approximation may be incorrect"]
+```
+
+`setWarningHandler((message, source) => console.warn(source + ": " + message))` とすると、R のように起きたときに
+表示します。表示について詳しくは分析の手引きの [12 章](guide/12-printing-results.md) にあります。
+
+当てはめたモデルも普通のデータです。`predict` などの関数が使う欄はすべて普通のプロパティなので、コピー
+(`structuredClone(fit)`、または保存した後の `JSON.parse(JSON.stringify(fit))`) も元と同じに使えます。例外は
+`lmer`・`glmer`・`mle` の当てはめで、内部に関数を持つので元のオブジェクトを使ってください。
+
 ## 8. やりたいことと関数
 
 | やりたいこと | 関数 |
@@ -174,7 +231,16 @@ conf.level = 0.99)` は `tTest(..., { varEqual: true, confLevel: 0.99 })` です
 | 回帰 | `lm("y ~ x + g", d)`、`glm(x, y, { family: "binomial" })` |
 | 生存時間 | `survfit`、`survdiff` (log-rank)、`coxph` |
 | 一致度や信頼性 | `kappa2`、`kappamFleiss`、`icc`、`cronbachAlpha`、`omega` |
+| 計数のモデル | `glm(..., { family: "poisson" })`、`glmNb` (`/regression`、負の二項) |
+| 反復・クラスターのあるデータのモデル | `lmer`、`glmer` (`/mixed`)、`geeglm` (`/regression`) |
+| 調整した平均を比べる | `emmeans`、`pairs`、`contrast` (`/emmeans`) |
+| 研究を統合する (メタ解析) | `escalc`、`rma`、`metagen`、`metabin` |
 | 標本サイズの設計 | `powerTTest({ delta: 0.5, power: 0.8 })`、`pwrTTest` など |
+| クラスタリング・判別 | `kmeans`、`hclust`、`silhouette`、`naiveBayes` (`/multivariate`) |
+| 時系列のモデル | `arima`、`ets`、`forecastArima` (`/timeseries`) |
+| データファイルを読む | `readCsv`、`readXlsx`、`readSav`、`readDta`、`readSas` (`/io`) |
+| 結果を文字列で見る | `format`、`print` (`/format`) |
+| 図を描く | 図のデータを作り、好きなライブラリで描く (`/plot`。[図の描き方](plotting.md)) |
 | 群ごとの要約 | `aggregate`、`tapply`、`split` |
 | 表の結合 | `merge(a, b, { by: "id" })`、`rbind`、`cbind` |
 | wide と long の変換 | `pivotLonger`、`pivotWider` |
@@ -194,6 +260,9 @@ corTest("~ age + score", all, { method: "spearman" }).estimate;      // -0.3636 
 
 - **位置を返す関数の添字は 0 始まり**です (JavaScript のふつう)。R は 1 始まりです。
 - **乱数**は R と同じです。`setSeed(42)` の後の `rnorm(5)` は、R の `set.seed(42)` の後と同じ値になります。
+- **サブパス**: メインの入口 (`@numero-uno-jpn/rstats`) には分布・検定・線形代数・記述統計・数値計算・特殊関数が
+  あります。ほかの分野はそれぞれのサブパス (`@numero-uno-jpn/rstats/regression`、`/mixed`、`/emmeans`、`/io`、
+  `/format` など) から読み込みます。一覧は [README](../../README.ja.md#含まれるもの) にあります。
 - **群は `Map`**: `split(d.score, d.arm)` は `Map` を返します (`groups.get("drug")`)。並びは R の水準の順です。
 - すべての関数の一覧は [README](../../README.ja.md#含まれるもの) に、rStats.js が R と意図的に違うところは
   [differences-from-r.md](differences-from-r.md) にあります。

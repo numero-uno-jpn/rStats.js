@@ -923,6 +923,18 @@
   "code": "const s = ssizeCT(0.8, 1, 0.3707, 0.489, 0.7);\nconst c = powerCT(s.nE, s.nC, 0.3707, 0.489, 0.7);\nconst n = ssizeEpi(0.8, 2, 0.39, 0.505, 0.132 ** 2);\nconst p = powerEpi(139, 2, 0.39, 0.505, 0.132 ** 2);\nconst d = numDEpi(0.8, 2, 0.39, 0.132 ** 2);\nd;",
   "values": "[s.nE, s.nC, c, n, p, d]"
  },
+ "trialsize-comparison-trials": {
+  "code": "[twoSampleProportionEquality(0.05, 0.2, 0.65, 0.85, 1), twoSampleProportionEquivalence(0.05, 0.2, 0.75, 0.8, 1, 0.05, 0.2), twoSampleProportionNis(0.05, 0.2, 0.85, 0.85, 1, 0, -0.1), twoSampleMeanEquality(0.05, 0.2, 1, 2, 0.5), twoSampleMeanEquivalence(0.05, 0.2, 1, 1, 0.3, 0), twoSampleMeanNis(0.05, 0.2, 1, 1, -0.3, 0), twoSampleSurvivalEquality(0.05, 0.2, 1, 2, 1, 3, 1, 0.5), twoSampleSurvivalEquivalence(0.05, 0.2, 1, 1.2, 1, 3, 1, 0.5, 0.5), twoSampleSurvivalNis(0.05, 0.2, 1, 2, 1, 3, 1, 0.5, 0.2), coxEquality(0.05, 0.2, Math.log(2), 0.5, 0.8), coxEquivalence(0.05, 0.2, 0.1, 0.5, 0.8, 0.5), coxNis(0.05, 0.2, 0, 0.5, 0.8, -0.2), mcnemarSampleSize(0.05, 0.2, 0.2 / 0.5, 0.7)];",
+  "values": null
+ },
+ "webpower-rmanova-correlation": {
+  "code": "[wpRmanova({ n: 30, ng: 3, nm: 4, f: 0.36, nscor: 0.7 }).power, wpRmanova({ n: 30, ng: 3, nm: 4, f: 0.36, nscor: 0.7, type: 1 }).power, wpRmanova({ n: 30, ng: 3, nm: 4, f: 0.36, nscor: 0.7, type: 2 }).power, wpCorrelation({ n: 50, r: 0.3 }).power, wpCorrelation({ n: 50, r: 0.3, rho0: 0.1, alternative: \"greater\" }).power];",
+  "values": null
+ },
+ "selection-design": {
+  "code": "const a = selectionDesign({ p: 0.2, D: 0.15, k: 3 });\nconst b = selectionDesign({ p: 0.2, D: 0.15, k: 3, n: 43 });\nconst c = selectionDesign({ p: 0.3, D: 0.15, k: 2 });\nc;",
+  "values": "[a.n, a.probability, b.probability, c.n, c.probability]"
+ },
  "coxph-formula-strata": {
   "code": "const f = coxph(\"Surv(time, status) ~ I(age / 10) + strata(sex)\", { time: [5, 3, 8, 1, 9, 4, 7, 2, 6, 11, 10, 12], status: [2, 2, 1, 2, 1, 2, 2, 2, 1, 2, 1, 2], age: [61, 70, 55, 74, 58, 66, 60, 72, 59, 52, 64, 50], sex: [1, 1, 1, 2, 2, 2, 1, 2, 1, 2, 1, 2] });\nf;",
   "values": "[...f.coefficients, f.var[0][0], ...f.loglik]"

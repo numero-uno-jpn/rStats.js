@@ -545,6 +545,13 @@ const terms: Record<string, string> = {
   "Multiple regression power calculation": "重回帰の検出力の計算",
   "Mean power calculation for normal distribution with known variance": "分散既知の正規分布の平均の検出力の計算",
   "Difference of proportion power calculation for binomial distribution (arcsine transformation)": "二項分布の比率の差の検出力の計算 (逆正弦変換)",
+  // WebPower and the selection design (1.44.0)
+  "Repeated-measures ANOVA analysis": "反復測定分散分析の検出力の分析",
+  "Power for correlation": "相関係数の検出力",
+  "Power analysis for between-effect test": "群間の効果の検定の検出力の分析",
+  "Power analysis for within-effect test": "群内の効果の検定の検出力の分析",
+  "Power analysis for interaction-effect test": "交互作用の効果の検定の検出力の分析",
+  "Randomized phase II selection design (Simon, Wittes and Ellenberg 1985)": "ランダム化第 II 相の選択デザイン (Simon, Wittes and Ellenberg 1985)",
   "difference of proportion power calculation for binomial distribution (arcsine transformation)": "二項分布の比率の差の検出力の計算 (逆正弦変換)",
   "proportion power calculation for binomial distribution (arcsine transformation)": "二項分布の比率の検出力の計算 (逆正弦変換)",
   "approximate correlation power calculation (arctangh transformation)": "相関係数の近似検出力の計算 (逆双曲線正接変換)",
@@ -560,6 +567,9 @@ const terms: Record<string, string> = {
   "mean difference": "平均の差",
   "mean": "平均",
   "mean of x": "x の平均",
+  // t.test's formula form names its groups (patterns: the parts in braces are kept as they are)
+  "difference in means between group {a} and group {b}": "群 {a} と群 {b} の平均の差",
+  "mean in group {a}": "群 {a} の平均",
   "mean of y": "y の平均",
   "mean of the differences": "差の平均",
   "mean difference (x - y)": "平均の差 (x - y)",

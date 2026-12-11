@@ -1,0 +1,870 @@
+TwoSampleProportion.Equality     package:TrialSize     R Documentation
+
+Two sample proportion test for equality
+
+Description:
+
+     H0: p1=p2
+
+     Ha: not equal
+
+     The test is finding whether there is a difference between the mean
+     response rates of the test drug and reference drug
+
+Usage:
+
+     TwoSampleProportion.Equality(alpha, beta, p1, p2, k)
+     
+Arguments:
+
+   alpha: significance level
+
+    beta: power = 1-beta
+
+      p1: the mean response rate for test drug
+
+      p2: the rate for reference drug
+
+       k: k=n1/n2
+
+References:
+
+     Chow SC, Shao J, Wang H. Sample Size Calculation in Clinical
+     Research. New York: Marcel Dekker, 2003
+
+Examples:
+
+     Example.4.2.4<-TwoSampleProportion.Equality(0.05,0.2,0.65,0.85,1)
+     Example.4.2.4
+     
+
+TwoSampleProportion.Equivalence   package:TrialSize    R Documentation
+
+Two sample proportion test for equivalence
+
+Description:
+
+     Ho: |p1-p2| >= margin
+
+     Ha: |p1-p2| < margin
+
+     The proportion of response p1 is equivalent to the reference drug
+     p2 is the null hypothesis is rejected
+
+Usage:
+
+     TwoSampleProportion.Equivalence(alpha, beta, p1, p2, k, delta, margin)
+     
+Arguments:
+
+   alpha: significance level
+
+    beta: power = 1-beta
+
+      p1: the mean response rate for test drug
+
+      p2: the rate for reference drug
+
+       k: k=n1/n2
+
+   delta: delta=p1-p2
+
+  margin: the superiority or non-inferiority margin
+
+References:
+
+     Chow SC, Shao J, Wang H. Sample Size Calculation in Clinical
+     Research. New York: Marcel Dekker, 2003
+
+Examples:
+
+     Example.4.2.4<-TwoSampleProportion.Equivalence(0.05,0.2,0.75,0.8,1,0.2,0.05)
+     Example.4.2.4
+     
+
+TwoSampleProportion.NIS       package:TrialSize        R Documentation
+
+Two sample proportion test for Non-Inferiority/Superiority
+
+Description:
+
+     Ho: p1-p2 <= margin Ha: p1-p2 > margin
+
+     if margin >0, the rejection of Null Hypothesis indicates the true
+     rate p1 is superior over the reference value p2;
+
+     if margin <0, the rejection of the null hypothesis implies the
+     true rate p1 is non-inferior against the reference value p2.
+
+Usage:
+
+     TwoSampleProportion.NIS(alpha, beta, p1, p2, k, delta, margin)
+     
+Arguments:
+
+   alpha: significance level
+
+    beta: power = 1-beta
+
+      p1: the mean response rate for test drug
+
+      p2: the rate for reference drug
+
+       k: k=n1/n2
+
+   delta: delta=p1-p2
+
+  margin: the superiority or non-inferiority margin
+
+References:
+
+     Chow SC, Shao J, Wang H. Sample Size Calculation in Clinical
+     Research. New York: Marcel Dekker, 2003
+
+Examples:
+
+     Example.4.2.4<-TwoSampleProportion.NIS(0.05,0.2,0.65,0.85,1,0.2,0.05)
+     Example.4.2.4
+     
+
+TwoSampleMean.Equality        package:TrialSize        R Documentation
+
+Two Sample Mean Test for Equality
+
+Description:
+
+     H0: margin is equal to 0 Ha: margin is unequal to 0
+
+     The test is finding whether there is a difference between the mean
+     responses of the test group and control group.
+
+Usage:
+
+     TwoSampleMean.Equality(alpha, beta, sigma, k, margin)
+     
+Arguments:
+
+   alpha: significance level
+
+    beta: power = 1-beta
+
+   sigma: pooled standard deviation of two groups
+
+       k: k=n1/n2
+
+          Example: k=2 indicates a 1 to 2 test-control allocation.
+
+  margin: margin=mu_2-mu_1
+
+          the true mean difference between a test mu2 and a control mu1
+
+References:
+
+     Chow SC, Shao J, Wang H. Sample Size Calculation in Clinical
+     Research. New York: Marcel Dekker, 2003
+
+Examples:
+
+     Example.3.2.4<-TwoSampleMean.Equality(0.05,0.2,0.1,1,0.05)
+     Example.3.2.4 # 63
+     
+
+TwoSampleMean.Equivalence      package:TrialSize       R Documentation
+
+Two Sample Mean Test for Equivalence
+
+Description:
+
+     Ho: |margin| >= delta Ha: |margin| < delta
+
+     This test is whether the test drug is equivalent to the control in
+     average if the null hypothesis is rejected at significant level
+     alpha
+
+Usage:
+
+     TwoSampleMean.Equivalence(alpha, beta, sigma, k, delta, margin)
+     
+Arguments:
+
+   alpha: significance level
+
+    beta: power = 1-beta
+
+   sigma: pooled standard deviation of two groups
+
+       k: k=n1/n2
+
+          Example: k=2 indicates a 1 to 2 test-control allocation.
+
+   delta: the superiority or non-inferiority margin
+
+  margin: margin=mu_2-mu_1
+
+          the true mean difference between a test mu2 and a control mu1
+
+References:
+
+     Chow SC, Shao J, Wang H. Sample Size Calculation in Clinical
+     Research. New York: Marcel Dekker, 2003
+
+Examples:
+
+     Example.3.2.4<-TwoSampleMean.Equivalence(0.1,0.1,0.1,1,0.05,0.01)
+     Example.3.2.4 #107
+     
+
+TwoSampleMean.NIS          package:TrialSize           R Documentation
+
+Two Sample Mean Test for Non-Inferiority/Superiority
+
+Description:
+
+     Ho: margin <= delta Ha: margin > delta
+
+     if delta >0, the rejection of Null Hypothesis indicates the
+     superiority of the test over the control;
+
+     if delta <0, the rejection of the null hypothesis implies the
+     non-inferiority of the test against the control.
+
+Usage:
+
+     TwoSampleMean.NIS(alpha, beta, sigma, k, delta, margin)
+     
+Arguments:
+
+   alpha: significance level
+
+    beta: power = 1-beta
+
+   sigma: pooled standard deviation of two groups
+
+       k: k=n1/n2
+
+          Example: k=2 indicates a 1 to 2 test-control allocation.
+
+   delta: the superiority or non-inferiority margin
+
+  margin: margin=mu_2-mu_1
+
+          the true mean difference between a test mu2 and a control mu1
+
+References:
+
+     Chow SC, Shao J, Wang H. Sample Size Calculation in Clinical
+     Research. New York: Marcel Dekker, 2003
+
+Examples:
+
+     Example.3.2.4<-TwoSampleMean.NIS(0.05,0.2,0.1,1,-0.05,0)
+     Example.3.2.4 # 50
+     
+
+TwoSampleSurvival.Equality      package:TrialSize      R Documentation
+
+Test for two sample equality in exponential model for survival data
+
+Description:
+
+     H0: the difference between the hazard rates of two samples is
+     equal to
+
+     Ha: not equal to 0
+
+     The test is finding whether there is a difference between the
+     hazard rates of the test drug and the reference drug.
+
+Usage:
+
+     TwoSampleSurvival.Equality(alpha, beta, lam1, lam2, k, ttotal, taccrual, gamma)
+     
+Arguments:
+
+   alpha: significance level
+
+    beta: power = 1-beta
+
+    lam1: the hazard rates of control group
+
+    lam2: the hazard rates of a test drug
+
+       k: k=n1/n2 sample size ratio
+
+  ttotal: Total trial time
+
+taccrual: accrual time period
+
+   gamma: parameter for exponential distribution. Assume Uniform
+          patient entry if gamma =0
+
+References:
+
+     Chow SC, Shao J, Wang H. Sample Size Calculation in Clinical
+     Research. New York: Marcel Dekker, 2003
+
+Examples:
+
+     Example.7.2.4<-TwoSampleSurvival.Equality(0.05,0.2,1,2,1,3,1,0.00001)
+     Example.7.2.4
+     
+
+TwoSampleSurvival.Equivalence    package:TrialSize     R Documentation
+
+Test for two sample equivalence in exponential model for survival data
+
+Description:
+
+     margin=lamda1-lamda2, the true difference of hazard rates between
+     control group lamda1 and a test drug group lamda2
+
+     H0: |margin| >= delta
+
+     Ha: |margin| < delta
+
+     This test is whether the test drug is equivalent to the control in
+     average if the null hypothesis is rejected at significant level
+     alpha
+
+Usage:
+
+     TwoSampleSurvival.Equivalence(alpha, beta, lam1, lam2, k, ttotal, taccrual, gamma, margin)
+     
+Arguments:
+
+   alpha: significance level
+
+    beta: power = 1-beta
+
+    lam1: the hazard rates of control group
+
+    lam2: the hazard rates of a test drug
+
+       k: k=n1/n2 sample size ratio
+
+  ttotal: Total trial time
+
+taccrual: accrual time period
+
+   gamma: parameter for exponential distribution. Assume Uniform
+          patient entry if gamma =0
+
+  margin: margin=lamda1-lamda2, the true difference of hazard rates
+          between control group lamda1 and a test drug group lamda2
+
+References:
+
+     Chow SC, Shao J, Wang H. Sample Size Calculation in Clinical
+     Research. New York: Marcel Dekker, 2003
+
+Examples:
+
+     Example.7.2.4<-TwoSampleSurvival.Equivalence(0.05,0.2,1,1,1,3,1,0.00001,0.5)
+     Example.7.2.4
+     
+
+TwoSampleSurvival.NIS        package:TrialSize         R Documentation
+
+Test for two sample Non-Inferiority/Superiority in exponential model
+for survival data
+
+Description:
+
+     margin=lamda1-lamda2, the true difference of hazard rates between
+     control group lamda1 and a test drug group lamda2
+
+     H0: margin <= delta
+
+     Ha: margin > delta
+
+     if delta >0, the rejection of Null Hypothesis indicates the
+     superiority of the test drug over the control;
+
+     if delta <0, the rejection of the null hypothesis implies the
+     non-inferiority of the test test drug against the control.
+
+Usage:
+
+     TwoSampleSurvival.NIS(alpha, beta, lam1, lam2, k, ttotal, taccrual, gamma,margin)
+     
+Arguments:
+
+   alpha: significance level
+
+    beta: power = 1-beta
+
+    lam1: the hazard rates of control group
+
+    lam2: the hazard rates of a test drug
+
+       k: k=n1/n2 sample size ratio
+
+  ttotal: Total trial time
+
+taccrual: accrual time period
+
+   gamma: parameter for exponential distribution. Assume Uniform
+          patient entry if gamma =0
+
+  margin: margin=lamda1-lamda2, the true difference of hazard rates
+          between control group lamda1 and a test drug group lamda2
+
+References:
+
+     Chow SC, Shao J, Wang H. Sample Size Calculation in Clinical
+     Research. New York: Marcel Dekker, 2003
+
+Examples:
+
+     Example.7.2.4<-TwoSampleSurvival.NIS(0.05,0.2,1,2,1,3,1,0.00001,0.2)
+     Example.7.2.4
+     
+
+Cox.Equality             package:TrialSize             R Documentation
+
+Test for equality in Cox PH model.
+
+Description:
+
+     b is the log hazard ratio for treatment, b0 is the log hazard
+     ratio for the controls
+
+     H0: b=b0
+
+     Ha: not equal to b0
+
+     The test is finding whether there is a difference between the
+     hazard rates of the treatment and control.
+
+Usage:
+
+     Cox.Equality(alpha, beta, loghr, p1,d)
+     
+Arguments:
+
+   alpha: significance level
+
+    beta: power = 1-beta
+
+   loghr: log hazard ratio=log(lamda2/lamda1)=b
+
+      p1: the proportion of patients in treatment 1 group
+
+       d: the probability of observing an event
+
+References:
+
+     Chow SC, Shao J, Wang H. Sample Size Calculation in Clinical
+     Research. New York: Marcel Dekker, 2003
+
+Examples:
+
+     Example.7.3.4<-Cox.Equality(0.05,0.2,log(2),0.5,0.8)
+     Example.7.3.4
+     
+
+Cox.Equivalence           package:TrialSize            R Documentation
+
+Test for Equivalence in Cox PH model.
+
+Description:
+
+     b is the log hazard ratio for treatment, delta is the margin
+
+     Ho: |b| >= delta
+
+     Ha: |b| < delta
+
+Usage:
+
+     Cox.Equivalence(alpha, beta, loghr, p1, d, delta)
+     
+Arguments:
+
+   alpha: significance level
+
+    beta: power = 1-beta
+
+   loghr: log hazard ratio=log(lamda2/lamda1)=b
+
+      p1: the proportion of patients in treatment 1 group
+
+       d: the probability of observing an event
+
+   delta: delta is the true difference of log hazard rates between
+          control group lamda1 and a test drug group lamda2
+
+References:
+
+     Chow SC, Shao J, Wang H. Sample Size Calculation in Clinical
+     Research. New York: Marcel Dekker, 2003
+
+Examples:
+
+     Example.7.3.4<-Cox.Equivalence(0.05,0.2,log(2),0.5,0.8,0.5)
+     Example.7.3.4
+     
+
+Cox.NIS               package:TrialSize                R Documentation
+
+Test for non-inferiority/superiority in Cox PH model.
+
+Description:
+
+     b is the log hazard ratio for treatment, delta is the margin
+
+     H0: b <= delta
+
+     Ha: b > delta
+
+Usage:
+
+     Cox.NIS(alpha, beta, loghr, p1, d, delta)
+     
+Arguments:
+
+   alpha: significance level
+
+    beta: power = 1-beta
+
+   loghr: log hazard ratio=log(lamda2/lamda1)=b
+
+      p1: the proportion of patients in treatment 1 group
+
+       d: the probability of observing an event
+
+   delta: margin is the true difference of log hazard rates between
+          control group lamda1 and a test drug group lamda2
+
+References:
+
+     Chow SC, Shao J, Wang H. Sample Size Calculation in Clinical
+     Research. New York: Marcel Dekker, 2003
+
+Examples:
+
+     Example.7.3.4<-Cox.NIS(0.05,0.2,log(2),0.5,0.8,0.5)
+     Example.7.3.4
+     
+
+McNemar.Test             package:TrialSize             R Documentation
+
+McNemar Test in 2 by 2 table
+
+Description:
+
+     2 by 2 table. Test either a shift from 0 to 1 or a shift from 1 to
+     0 before treatment and after treatment.
+
+     p_{1+}=P_{10}+P_{11}, p_{+1}=P_{01}+P_{11}
+
+     Ho: p_{1+} = p_{+1}
+
+     Ha: not equal
+
+     The test is finding whether there is a categorical shift after
+     treatment.
+
+Usage:
+
+     McNemar.Test(alpha, beta, psai, paid)
+     
+Arguments:
+
+   alpha: significance level
+
+    beta: power = 1-beta
+
+    psai: the ratio of p01/p10
+
+    paid: the sum p10+p01
+
+References:
+
+     Chow SC, Shao J, Wang H. Sample Size Calculation in Clinical
+     Research. New York: Marcel Dekker, 2003
+
+Examples:
+
+     Example.6.4.3<-McNemar.Test(0.05,0.2,0.2/0.5,.7)
+     Example.6.4.3
+     # 59
+     
+
+wp.rmanova              package:WebPower               R Documentation
+
+Statistical Power Analysis for Repeated Measures ANOVA
+
+Description:
+
+     Repeated-measures ANOVA can be used to compare the means of a
+     sequence of measurements (e.g., ‘O'brien & Kaiser, 1985’). In a
+     repeated-measures design, evey subject is exposed to all different
+     treatments, or more commonly measured across different time
+     points. Power analysis for (1) the within-effect test about the
+     mean difference among measurements by default. If the subjects are
+     from more than one group,the power analysis is also available for
+     (2) the between-effect test about mean difference among groups and
+     (3) the interaction effect test of the measurements and groups.
+
+Usage:
+
+     wp.rmanova(n = NULL, ng = NULL, nm = NULL, f = NULL, nscor = 1,
+       alpha = 0.05, power = NULL, type = 0)
+     
+Arguments:
+
+       n: Sample size.
+
+      ng: Number of groups.
+
+      nm: Number of measurements.
+
+       f: Effect size. We use the statistic f as the measure of effect
+          size for repeated-measures ANOVA as in ‘Cohen(1988, p.275)’.
+
+   nscor: Nonsphericity correction coefficient. The nonsphericity
+          correction coefficient is a measure of the degree of
+          sphericity in the population. A coefficient of 1 means
+          sphericity is met, while a coefficient less than 1 means not
+          met. The samller value of the coefficient means the further
+          departure from sphericity. The lowest value of the
+          coefficient is 1/(nm-1) where nm is the total number of
+          measurements. Two viable approaches for computing the
+          empirical nonsphericity correction coefficient are sggested.
+          One is by ‘Greenhouse and Geisser (1959)’, the other is by
+          ‘Huynh and Feldt (1976)’.
+
+   alpha: significance level chosed for the test. It equals 0.05 by
+          default.
+
+   power: Statistical power.
+
+    type: Type of analysis (‘0’ or ‘1’ or ‘2’). The value "0" is for
+          between-effect; "1" is for within-effect; and "2" is for
+          interaction effect.
+
+Value:
+
+     An object of the power analysis
+
+References:
+
+     Cohen, J. (1988). Statistical power analysis for the behavioral
+     sciences (2nd Ed). Hillsdale, NJ: Lawrence Erlbaum Associates.
+
+     Greenhouse, S. W., & Geisser, S. (1959). On methods in the
+     analysis of profile data. Psychometrika, 24(2), 95-112.
+
+     Huynh, H., & Feldt, L. S. (1976). Estimation of the Box correction
+     for degrees of freedom from sample data in randomized block and
+     split-plot designs. Journal of educational statistics, 1(1),
+     69-82.
+
+     O'brien, R. G., & Kaiser, M. K. (1985). MANOVA method for
+     analyzing repeated measures designs: an extensive primer.
+     Psychological bulletin, 97(2), 316.
+
+     Zhang, Z., & Yuan, K.-H. (2018). Practical Statistical Power
+     Analysis Using Webpower and R (Eds). Granger, IN: ISDSA Press.
+
+Examples:
+
+     #To calculate the statistical power for repeated-measures ANOVA:
+     wp.rmanova(n=30, ng=3, nm=4, f=0.36, nscor=0.7)
+     #  Repeated-measures ANOVA analysis
+     #
+     #    n    f ng nm nscor alpha     power
+     #    30 0.36  3  4   0.7  0.05 0.2674167
+     #
+     #  NOTE: Power analysis for between-effect test
+     #  URL: http://psychstat.org/rmanova
+     
+     #To generate a power curve given a sequence of sample sizes:
+     res <- wp.rmanova(n=seq(30,150,20), ng=3, nm=4, f=0.36, nscor=0.7)
+     #  Repeated-measures ANOVA analysis
+     #
+     #      n    f ng nm nscor alpha     power
+     #     30 0.36  3  4   0.7  0.05 0.2674167
+     #     50 0.36  3  4   0.7  0.05 0.4386000
+     #     70 0.36  3  4   0.7  0.05 0.5894599
+     #     90 0.36  3  4   0.7  0.05 0.7110142
+     #    110 0.36  3  4   0.7  0.05 0.8029337
+     #    130 0.36  3  4   0.7  0.05 0.8691834
+     #    150 0.36  3  4   0.7  0.05 0.9151497
+     #
+     #  NOTE: Power analysis for between-effect test
+     #  URL: http://psychstat.org/rmanova
+     
+     #To plot the power curve:
+     plot(res)
+     
+     #To calculate the required sample size given power and effect size:
+     wp.rmanova(n=NULL, ng=3, nm=4, f=0.36, power=0.8, nscor=0.7)
+     #  Repeated-measures ANOVA analysis
+     #
+     #           n    f ng nm nscor alpha power
+     #    109.2546 0.36  3  4   0.7  0.05   0.8
+     #
+     #  NOTE: Power analysis for between-effect test
+     #  URL: http://psychstat.org/rmanova
+     
+     #To calculate the minimum detectable effect size given power and sample size:
+     wp.rmanova(n=30, ng=3, nm=4, f=NULL, power=0.8, nscor=0.7)
+     #  Repeated-measures ANOVA analysis
+     #
+     #     n        f ng nm nscor alpha power
+     #    30 0.716768  3  4   0.7  0.05   0.8
+     #
+     #  NOTE: Power analysis for between-effect test
+     #  URL: http://psychstat.org/rmanova
+     
+     # To generate a power curve given a sequence of effec sizes:
+     wp.rmanova(n=30, ng=3, nm=4, f=seq(0.1,0.5,0.05), nscor=0.7)
+     #  Repeated-measures ANOVA analysis
+     #
+     #     n    f ng nm nscor alpha      power
+     #    30 0.10  3  4   0.7  0.05 0.06442235
+     #    30 0.15  3  4   0.7  0.05 0.08327886
+     #    30 0.20  3  4   0.7  0.05 0.11101678
+     #    30 0.25  3  4   0.7  0.05 0.14853115
+     #    30 0.30  3  4   0.7  0.05 0.19640404
+     #    30 0.35  3  4   0.7  0.05 0.25460008
+     #    30 0.40  3  4   0.7  0.05 0.32223192
+     #    30 0.45  3  4   0.7  0.05 0.39746082
+     #    30 0.50  3  4   0.7  0.05 0.47757523
+     #
+     #  NOTE: Power analysis for between-effect test
+     #  URL: http://psychstat.org/rmanova
+     
+
+wp.correlation            package:WebPower             R Documentation
+
+Statistical Power Analysis for Correlation
+
+Description:
+
+     This function is for power analysis for correlation. Correlation
+     measures whether and how a pair of variables are related. The
+     Pearson Product Moment correlation coefficient (r) is adopted
+     here. The power calculation for correlation is conducted based on
+     Fisher's z transformation of Pearson correlation coefficent
+     ‘(Fisher, 1915, 1921)’.
+
+Usage:
+
+     wp.correlation(n = NULL, r = NULL, power = NULL, p = 0, rho0 = 0,
+       alpha = 0.05, alternative = c("two.sided", "less", "greater"))
+     
+Arguments:
+
+       n: Sample size.
+
+       r: Effect size or correlation. According to ‘Cohen (1988)’, a
+          correlation coefficient of 0.10, 0.30, and 0.50 are
+          considered as an effect size of "small", "medium", and
+          "large", respectively.
+
+   power: Statistical power.
+
+       p: Number of variables to partial out.
+
+    rho0: Null correlation coefficient.
+
+   alpha: Significance level chosed for the test. It equals 0.05 by
+          default.
+
+alternative: Direction of the alternative hypothesis (‘"two.sided"’ or
+          ‘"less"’ or ‘"greater"’). The default is "two.sided".
+
+Value:
+
+     An object of the power analysis.
+
+References:
+
+     Cohen, J. (1988). Statistical power analysis for the behavioral
+     sciences (2nd Ed). Hillsdale, NJ: Lawrence Erlbaum Associates.
+
+     Fisher, R. A. (1915). Frequency distribution of the values of the
+     correlation coefficient in samples from an indefinitely large
+     population. Biometrika, 10(4), 507-521.
+
+     Fisher, R. A. (1921). On the probable error of a coefficient of
+     correlation deduced from a small sample. Metron, 1, 3-32.
+
+     Zhang, Z., & Yuan, K.-H. (2018). Practical Statistical Power
+     Analysis Using Webpower and R (Eds). Granger, IN: ISDSA Press.
+
+Examples:
+
+     wp.correlation(n=50,r=0.3, alternative="two.sided")
+     #  Power for correlation
+     #
+     #     n   r alpha     power
+     #    50 0.3  0.05 0.5728731
+     #        
+     #  URL: http://psychstat.org/correlation
+     
+     #To calculate the power curve with a sequence of sample sizes:
+     res <- wp.correlation(n=seq(50,100,10),r=0.3, alternative="two.sided")
+     res
+     #  Power for correlation
+     #
+     #      n   r alpha     power
+     #     50 0.3  0.05 0.5728731
+     #     60 0.3  0.05 0.6541956
+     #     70 0.3  0.05 0.7230482
+     #     80 0.3  0.05 0.7803111
+     #     90 0.3  0.05 0.8272250
+     #    100 0.3  0.05 0.8651692
+     #
+     #  URL: http://psychstat.org/correlation
+     
+     #To plot the power curve:
+     plot(res, type='b')
+     
+     #To estimate the sample size with a given power:
+     wp.correlation(n=NULL, r=0.3, power=0.8, alternative="two.sided")
+     #  Power for correlation
+     #
+     #           n   r alpha power
+     #    83.94932 0.3  0.05   0.8
+     #
+     #  URL: http://psychstat.org/correlation
+     
+     #To estimate the minimum detectable effect size with a given power:
+     wp.correlation(n=NULL,r=0.3, power=0.8, alternative="two.sided")
+     #  Power for correlation
+     #
+     #           n   r alpha power
+     #    83.94932 0.3  0.05   0.8
+     #
+     #  URL: http://psychstat.org/correlation
+     #
+     #To calculate the power curve with a sequence of effect sizes:
+     res <- wp.correlation(n=100,r=seq(0.05,0.8,0.05), alternative="two.sided")
+     res
+     #        Power for correlation
+     #
+     #      n    r alpha      power
+     #    100 0.05  0.05 0.07854715
+     #    100 0.10  0.05 0.16839833
+     #    100 0.15  0.05 0.32163978
+     #    100 0.20  0.05 0.51870091
+     #    100 0.25  0.05 0.71507374
+     #    100 0.30  0.05 0.86516918
+     #    100 0.35  0.05 0.95128316
+     #    100 0.40  0.05 0.98724538
+     #    100 0.45  0.05 0.99772995
+     #    100 0.50  0.05 0.99974699
+     #    100 0.55  0.05 0.99998418
+     #    100 0.60  0.05 0.99999952
+     #    100 0.65  0.05 0.99999999
+     #    100 0.70  0.05 1.00000000
+     #    100 0.75  0.05 1.00000000
+     #    100 0.80  0.05 1.00000000
+     #
+     #        URL: http://psychstat.org/correlation
+     
+

@@ -47,7 +47,7 @@
   "AcfNaAction#summary": {
     "hash": "d16b6c246da1",
     "en": "Policy for missing observations in a time series.",
-    "ja": "時系列の欠損観測値に対する処理方針です。"
+    "ja": "時系列の欠測観測値に対する処理方針です。"
   },
   "AcfOptions#summary": {
     "hash": "cdde8613137d",

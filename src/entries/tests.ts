@@ -532,6 +532,30 @@ export {
   type EpiSssimpleestcOptions,
 } from "../htest/sampleSizeExtra.js";
 export {
+  twoSampleProportionEquality,
+  twoSampleProportionEquivalence,
+  twoSampleProportionNis,
+  twoSampleMeanEquality,
+  twoSampleMeanEquivalence,
+  twoSampleMeanNis,
+  twoSampleSurvivalEquality,
+  twoSampleSurvivalEquivalence,
+  twoSampleSurvivalNis,
+  coxEquality,
+  coxEquivalence,
+  coxNis,
+  mcnemarSampleSize,
+} from "../htest/trialSize.js";
+export {
+  wpRmanova,
+  wpCorrelation,
+  type WpRmanovaOptions,
+  type WpRmanovaResult,
+  type WpCorrelationOptions,
+  type WpCorrelationResult,
+} from "../htest/webPower.js";
+export { selectionDesign, type SelectionDesignOptions, type SelectionDesignResult } from "../htest/selectionDesign.js";
+export {
   gsdesignBinomial,
   gsdesignNormal,
   gsdesignSurvival,

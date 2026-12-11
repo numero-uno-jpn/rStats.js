@@ -593,6 +593,9 @@ each function in detail: [the API reference](https://numero-uno-jpn.github.io/rS
 | `pROC::cov()` | `covRoc` | The covariance of the areas under two paired ROC curves. |
 | `covratio()` | `glmCovratio` | COVRATIO of a generalized linear model, 1 / ((1 - h) ((d - 1 + t^2) / d)^p) with t the weighted working residual over sigma(i) sqrt(1 - h) (sigma(i) 1 for binomial and poisson). |
 | `covratio()` | `lmCovratio` | The ratio of the determinants of the coefficients' covariance matrices without and with each row, one per row of non-zero weight. |
+| `TrialSize::Cox.Equality()` | `coxEquality` | Sample size of the test of equality in a Cox proportional-hazards model, H0: b = 0: n = (z_{1−α/2} + z_{1−β})² / (b² p1 (1 − p1) d), unrounded, b the log hazard ratio, p1 the proportion of patients in group 1, d the probability of observing an event. |
+| `TrialSize::Cox.Equivalence()` | `coxEquivalence` | Sample size of the test of equivalence in a Cox proportional-hazards model, H0: \|b\| ≥ delta: n = (z_{1−α} + z_{1−β/2})² / ((δ − \|b\|)² p1 (1 − p1) d), unrounded, δ = `delta`. |
+| `TrialSize::Cox.NIS()` | `coxNis` | Sample size of the test of non-inferiority or superiority in a Cox proportional-hazards model, H0: b ≤ delta: n = (z_{1−α} + z_{1−β})² / ((b − δ)² p1 (1 − p1) d), δ = `delta`, unrounded. |
 | `survival::cox.zph()` | `coxZph` | Tests the proportional-hazards assumption using the score test of Grambsch and Therneau (1994). |
 | `survival::coxph()` | `coxph` | Cox proportional hazards regression. |
 | `cmprsk::crr()` | `crr` | Fine-Gray proportional subdistribution hazards regression. |
@@ -672,6 +675,7 @@ each function in detail: [the API reference](https://numero-uno-jpn.github.io/rS
 | `mantelhaen.test()` | `mantelhaenTest` | Cochran-Mantel-Haenszel chi-squared test of conditional independence in a set of contingency tables, one per stratum. |
 | `PMCMRplus::manyOneUTest()` | `manyOneUTest` | Steel's many-to-one rank test in its normal approximation: the Mann-Whitney statistic of each group against the control, each pair ranked on its own, standardised with the tie-corrected variance. |
 | `mauchly.test()` | `mauchlyTest` | Mauchly's test of sphericity of the measurements of each subject, on the contrasts spanned by `M` and orthogonal to `X`. |
+| `TrialSize::McNemar.Test()` | `mcnemarSampleSize` | Sample size of McNemar's test by Connor's (1987) approximation: n = [z_{1−α/2} (ψ + 1) + z_{1−β} √((ψ + 1)² − (ψ − 1)² π)]² / ((ψ − 1)² π), unrounded, with ψ = p01/p10 and π = p01 + p10 the discordant proportions. |
 | `mcnemar.test()` | `mcnemarTest` | McNemar's chi-squared test for symmetry of rows and columns in a square table of counts. |
 | `mcr::mcreg()` | `mcreg` | Method comparison regression of y on x: least squares, Deming, weighted Deming, Passing-Bablok, equivariant Passing-Bablok or Theil-Sen regression with analytical, jackknife or bootstrap intervals. |
 | `meta::metabias()` | `metabias` | Tests for funnel plot asymmetry (meta's `metabias()`): "Egger", "Begg", "Thompson" (Thompson-Sharp: the REML meta-regression on seTE, its z with t(k - 2) p), "Harbord" (binary: lm(Z/sqrt(V) ~ sqrt(V)) with Z = O - E and V the hypergeometric variance; for a metabin fit with sm "RR" the score of the log risk ratio, Z = (a n2 - c n1) / F and V = N E / (4 F), as meta) and "Peters" (binary: lm(TE ~ 1/N) with weights 1/(1/(a + c) + 1/(b + d))). |
@@ -804,6 +808,15 @@ each function in detail: [the API reference](https://numero-uno-jpn.github.io/rS
 | `TOSTER::tsum_TOST()` | `tsumTOST` | `tTOST` from summary statistics: means, standard deviations, sample sizes and, for paired samples, the correlation of the pairs. |
 | `TukeyHSD()` | `TukeyHSD` | Tukey's honest significant differences between the group means of a one-way ANOVA. |
 | `PMCMRplus::tukeyTest()` | `tukeyTest` | Tukey's all-pairs test of means. |
+| `TrialSize::TwoSampleMean.Equality()` | `twoSampleMeanEquality` | Sample size of the test of equality of two means: n = (z_{1−α/2} + z_{1−β})² σ² (1 + k) / margin², unrounded, with `margin` the true difference μ2 − μ1. |
+| `TrialSize::TwoSampleMean.Equivalence()` | `twoSampleMeanEquivalence` | Sample size of the test of equivalence of two means, H0: \|margin\| ≥ delta: n = (z_{1−α} + z_{1−β/2})² σ² (1 + k) / (δ − \|ε\|)², unrounded, with ε = `margin` the true difference μ2 − μ1 and δ = `delta` the equivalence limit. |
+| `TrialSize::TwoSampleMean.NIS()` | `twoSampleMeanNis` | Sample size of the test of non-inferiority or superiority of two means, H0: margin ≤ delta: n = (z_{1−α} + z_{1−β})² σ² (1 + k) / (ε − δ)², unrounded, with ε = `margin` the true difference μ2 − μ1 and δ = `delta` the non-inferiority or superiority margin. |
+| `TrialSize::TwoSampleProportion.Equality()` | `twoSampleProportionEquality` | Sample size of the test of equality of two proportions: n = (z_{1−α/2} + z_{1−β})² (p1 (1 − p1) + k p2 (1 − p2)) / (p1 − p2)², unrounded. |
+| `TrialSize::TwoSampleProportion.Equivalence()` | `twoSampleProportionEquivalence` | Sample size of the test of equivalence of two proportions, H0: \|p1 − p2\| ≥ margin: n = (z_{1−α} + z_{1−β/2})² (p1 (1 − p1) + k p2 (1 − p2)) / (\|δ\| − m)², unrounded, with the true difference δ = `delta` and the margin m = `margin`. |
+| `TrialSize::TwoSampleProportion.NIS()` | `twoSampleProportionNis` | Sample size of the test of non-inferiority or superiority of two proportions, H0: p1 − p2 ≤ margin: n = (z_{1−α} + z_{1−β})² (p1 (1 − p1) + k p2 (1 − p2)) / (δ − m)², unrounded, with the true difference δ = `delta` and the margin m = `margin`. |
+| `TrialSize::TwoSampleSurvival.Equality()` | `twoSampleSurvivalEquality` | Sample size of the test of equality of two hazard rates under exponential survival with an accrual period: n = (z_{1−α/2} + z_{1−β})² (σ²(λ1)/k + σ²(λ2)) / (λ2 − λ1)², unrounded, with σ²(λ) = λ² [1 + γ e^(−λT) (1 − e^((λ−γ)T0)) / ((1 − e^(−γT0)) (λ − γ))]^(−1), T = ttotal, T0 = taccrual. |
+| `TrialSize::TwoSampleSurvival.Equivalence()` | `twoSampleSurvivalEquivalence` | Sample size of the test of equivalence of two hazard rates under exponential survival with an accrual period, H0: \|λ1 − λ2\| ≥ margin: n = (z_{1−α} + z_{1−β/2})² (σ²(λ1)/k + σ²(λ2)) / (m − \|λ1 − λ2\|)², unrounded, m = `margin`, σ² as in `twoSampleSurvivalEquality`. |
+| `TrialSize::TwoSampleSurvival.NIS()` | `twoSampleSurvivalNis` | Sample size of the test of non-inferiority or superiority of two hazard rates under exponential survival with an accrual period, H0: λ2 − λ1 ≤ margin: n = (z_{1−α} + z_{1−β})² (σ²(λ1)/k + σ²(λ2)) / (λ2 − λ1 − m)², unrounded, m = `margin`, σ² as in `twoSampleSurvivalEquality`. |
 | `var.test()` | `varTest` | F test that the variances of two normal samples have a given ratio. |
 | `pROC::var()` | `varRoc` | The variance of the area under a ROC curve. |
 | `metafor::vcalc()` | `vcalc` | The variance-covariance matrix of the sampling errors of dependent estimates from their variances and the structure of the dependence: clusters and subgroups, observations and types of constructs, time points, and contrasts sharing a condition, or from the clusters' correlation matrices. |
@@ -812,6 +825,8 @@ each function in detail: [the API reference](https://numero-uno-jpn.github.io/rS
 | `TOSTER::wilcox_TOST()` | `wilcoxTOST` | Two one-sided Wilcoxon-Mann-Whitney tests of equivalence, or minimal-effect tests, of a location shift or a centre of symmetry, with the Hodges-Lehmann estimate and a rank-based standardised effect size. |
 | `wilcox.test()` | `wilcoxTest` | Wilcoxon signed rank and rank sum tests. |
 | `PMCMRplus::williamsTest()` | `williamsTest` | Williams's step-down trend test of increasing dose levels against a zero-dose control, for normal data with a common variance. |
+| `WebPower::wp.correlation()` | `wpCorrelation` | Power of the test of a correlation by Fisher's z transformation with finite-sample terms, or the sample size, correlation or significance level for a given power. |
+| `WebPower::wp.rmanova()` | `wpRmanova` | Power of the F tests of a repeated-measures analysis of variance, or the sample size or effect size for a given power. |
 | `BSDA::z.test()` | `zTest` | z test for the mean of one sample, or the difference of the means of two, with known standard deviations. |
 | (not in R) | `binomDiffEquivalenceTest` | Test of equivalence of two independent proportions x1/n1 and x2/n2 within a margin. |
 | (not in R) | `blandAltmanRegression` | Regression-based limits of agreement: the bias and the standard deviation of the differences as linear functions of the magnitude. |
@@ -820,6 +835,7 @@ each function in detail: [the API reference](https://numero-uno-jpn.github.io/rS
 | (not in R) | `heterogeneityIntervals` | H and I2 with Higgins and Thompson's (2002) intervals. |
 | (not in R) | `metaSubgroup` | Subgroup analysis. |
 | (not in R) | `pWeightedChisq` | P(sum_j lambda_j chi2_1 <= q) for lambda_j >= 0. |
+| (not in R) | `selectionDesign` | The randomized phase II selection design: k arms of n patients each, k − 1 with response rate p and the best with p + D; the arm with the most responses is selected, ties broken at random. |
 | (not in R) | `setWarningHandler` | Sets the function that receives R's warnings, and returns the one it replaces. |
 | (not in R) | `ssizePaired2x2` | The smallest number of pairs for which the exact McNemar test reaches a given power. |
 | (not in R) | `timeROCAucDiff` | The values behind R's `plotAUCcurveDiff`: the difference of two time-dependent AUCs over the times with the pointwise confidence interval from the difference of the iid representations. |
