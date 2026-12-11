@@ -20,9 +20,9 @@ within them the areas of rStats.js (an entry about several areas stands in its f
 values give R's value, the true value where it was computed, and rStats.js's.
 
 - [Where R is in error](#r-bug) (111)
-- [Where R fails and rStats.js returns a value](#r-fails) (377)
+- [Where R fails and rStats.js returns a value](#r-fails) (381)
 - [Where R is inaccurate and rStats.js is closer to the truth](#r-inaccurate) (222)
-- [Deliberate differences](#design-choice) (596)
+- [Deliberate differences](#design-choice) (601)
 - [Behaviour matched to R](#matched) (48)
 - [Not supported](#unsupported) (34)
 - [Notes](#note) (32)
@@ -360,6 +360,7 @@ R stops, returns NA, NaN or Inf, or does not finish where a value exists.
 | D1123 | 1.35.1 | The noncentral beta density with huge shapes or noncentrality | (`dbeta`, 1.35.1): R is NaN at x = 0 or 1 with a shape of 1e10 or more, where the density is 0 (`dbeta(1, 21.2, 1.2e69, ncp = 52531)`), and at every x with an ncp above 1e100, where the log density is about −ncp (1 − x) / 2 (rStats.js −1.4694e176 at x = 0.75, ncp = 1.18e177); as D0363 and D0036. |  |
 | D1138 | 1.35.1 | extraDistr's Kumaraswamy density where a · b overflows | (`dkumar`, 1.35.1): NaN (`dkumar(c(0, 0.5, 1), 2.59e290, 1.28e131)`), also at 0 where the density is 0 for a > 1; rStats.js gives the values. | R: extraDistr |
 | D1140 | 1.35.1 | extraDistr's triangular distribution function at x = a = c | (`ptriang`, 1.35.1): NaN (0/0, `ptriang(0, 0, 1, 0)`) where the probability is 0; rStats.js 0 (−Inf on the log scale). | R: extraDistr |
+| D1422 | 1.35.1 | psmirnov with a missing quantile | (`psmirnov`, 1.43.0): R's `psmirnov` stops ("missing value where TRUE/FALSE needed") when `q` has an NA or NaN; rStats.js returns NaN at that element and the probabilities of the others, as R's `pnorm` and the other distribution functions do. experiments/fuzz1351-na-elem.R (1.43.0). | R: base R |
 
 <a id="r-fails-random-numbers"></a>
 
@@ -429,6 +430,8 @@ R stops, returns NA, NaN or Inf, or does not finish where a value exists.
 | D1188 | 1.35.1 | processCapability of a chart with a missing value and a target | (`processCapability`, 1.35.1): qcc stops ("missing value where TRUE/FALSE needed"), also with LSL = USL = the target and a standard deviation of 0; rStats.js leaves the missing values out. | R: qcc |
 | D1191 | 1.35.1 | OC curves of a p chart with a count above its size | (`ocCurves`, 1.35.1): qcc stops in its plot ("'x' and 'y' lengths differ", with NaN from the binomial); rStats.js gives the curves of the valid counts. | R: qcc |
 | D1192 | 1.35.1 | mqcc of type T2 with a center, a covariance or newdata given | (`mqcc`, 1.35.1): qcc stops ("'names' attribute must be the same length as the vector"), and the covariance of data near 1e-300 is "exactly singular" in R's solve; rStats.js gives the chart. | R: qcc |
+| D1424 | 1.35.1 | lowess and loess.smooth on data with missing values | (`lowess`, `loessSmooth`; 1.43.0): R's `lowess` does not handle an NA in y (it returns the sorted y with the NA in place, not smoothed); `loess.smooth` with two values left returns zeros with warnings ("span too small"). rStats.js's `lowess` stops ("'y' contains missing values") and `loessSmooth` fits the values left. experiments/fuzz1351-na-vec.R (1.43.0). | Smoothing; R: base R |
+| D1428 | 1.35.1 | qcc's individuals chart with a missing value | (`qcc`, 1.43.0): qcc's `type = "xbar.one"` gives NA for the center, the standard deviation and the limits when one value is missing; rStats.js leaves the missing values out of the center and of the moving ranges. experiments/fuzz1351-na-vec.R (1.43.0). | R: qcc |
 
 <a id="r-fails-data-files"></a>
 
@@ -485,6 +488,7 @@ R stops, returns NA, NaN or Inf, or does not finish where a value exists.
 | D1321 | 1.35.1 | free1way where R's code stops | (`free1way`, 1.35.1): R's Newton iterations fail ("step size ... has reduced below minstepsize") and stop below the maximum, at the start with a weight of 1e8; exact = TRUE with censored responses stops ("invalid 'times' argument"), where rStats.js warns "cannot compute exact permutation distribution in free1way" (as R for three groups) and uses the asymptotic distribution; and a block with no steps stops R ("argument must be coercible to non-negative integer"), where rStats.js leaves it out (it carries no information on the shifts). | R: base R |
 | D1352 | 1.35.1 | The covariance of two ROC curves of one response with a missing predictor value | (`covRoc`, 1.35.1): rStats.js pairs the curves on the complete observations (as rocTest and pROC's roc.test); pROC's cov stops ("incompatible dimensions", "subscript out of bounds") or takes the curves as they are (1.6835e-4, where its value on the complete cases is rStats.js's 1.1185e-4). | R: pROC |
 | D1366 | 1.35.1 | TOSTER's bootstrap and Wilcoxon tests where R stops or does not converge | (`bootTTOST`, `wilcoxTOST`; 1.35.1): TOSTER stops ("'mu' must be a single number" with eqbound_type SMD, "'partial' index 0 outside bounds" in its quantiles, "missing values and NaN's not allowed", "missing value where TRUE/FALSE needed"), and on data of about 1e300 with zeros and ties the root search of R's normal-approximation interval (absolute tolerance 1e-4) does not converge in 1000 iterations and stops anywhere near the jump at 0 (a limit −2.46e58 where at scale 1 it is 8.8e-5); rStats.js gives the results. | R: TOSTER |
+| D1426 | 1.35.1 | TOSTER's log_TOST and pracma's barylag stop on a missing value | (`logTOST`, `barylag`; 1.43.0): `log_TOST` stops ("missing value where TRUE/FALSE needed") for any NA in x or y, where TOSTER's `t_TOST` and `wilcox_TOST` leave it out; `barylag` stops for a missing node. rStats.js's `logTOST` leaves the missing values out as its `tTOST` does, and `barylag` returns NaN. experiments/fuzz1351-na-vec.R (1.43.0). | Numerical methods; R: TOSTER, pracma |
 
 <a id="r-fails-multiple-comparisons"></a>
 
@@ -1240,6 +1244,7 @@ rStats.js deliberately differs: interface, defaults, stricter checks, convention
 | D0952 | 1.34.0 | `maxpts` of `pmvnorm`, `pmvt`, `qmvnorm` and `qmvt` | is the largest number of points per random shift (12 shifts; the default about 83,000, 1e6 in all); mvtnorm's `maxpts` is the largest number of function values in all (default 25,000). The same number gives rStats.js 12 times the budget. | R: mvtnorm |
 | D1120 | 1.35.1 | pmvt in two dimensions far in the upper tail with maxpts below 1000 | (`pmvt`, 1.35.1; a limitation): for probabilities of 1e-11 to 1e-8 rStats.js's quasi-Monte Carlo with 64 to 100 points a shift misses the small values of the chi factor that carry the tail, and its value and error estimate are too small (3.2e-13 with 7.7e-13 for R's 3.94e-11; with maxpts 1e6 3.52e-11); mvtnorm computes the two-dimensional t exactly. | R: mvtnorm |
 | D1136 | 1.35.1 | extraDistr's quantile functions just outside [0, 1] | (`qkumar`, `qlaplace` and the others, 1.35.1): extraDistr takes −1e-300 (or a log p of 1e-300) as an end of the support (`qkumar(-1e-300, 260.5, 0.0022, lower.tail = FALSE)` 1, `qlaplace(1e-300, -19.4, log.p = TRUE)` Inf), with a warning for some; rStats.js gives NaN, as R's own quantile functions. | R: extraDistr |
+| D1421 | 1.35.1 | A missing argument of pbvnorm, gammainc, pbirthday and qbirthday | (`pbvnorm`, `gammainc`, `pbirthday`, `qbirthday`, 1.43.0): rStats.js returns NaN, as R's d, p and q functions do for a missing argument. mvtnorm's `pmvnorm` stops ("'lower' not specified or contains NA"; "missing value where TRUE/FALSE needed" for a correlation NA), pracma's `gammainc` stops ("All arguments must be real numbers."), and R's `pbirthday` and `qbirthday` stop for a missing number of people or probability ("NA/NaN argument", "missing value where TRUE/FALSE needed"). experiments/fuzz1351-na-elem.R (1.43.0). | Special functions; R: mvtnorm, pracma |
 
 <a id="design-choice-random-numbers"></a>
 
@@ -1305,6 +1310,8 @@ rStats.js deliberately differs: interface, defaults, stricter checks, convention
 | D1185 | 1.35.1 | Control charts on input without a meaning | (`qcc`, `cusum`, `ewma`, `processCapability`; 1.35.1): a group of an R or xbar chart without values (qcc's range −Inf with warnings; rStats.js NaN, or an error where sigma is estimated), a std.dev below 0 or nsigmas of 0 or below (qcc's ewma takes the absolute value and swaps its limits; its capability indices are NaN or of the wrong sign), cusum of one group (qcc gives two values, 0 and NaN, for the one statistic) and an np chart with a center above a group's size (qcc's probability limits there; rStats.js's NaN): errors or NaN in rStats.js, as D0401. | R: qcc |
 | D1186 | 1.35.1 | cusum and ewma of one value per group with sizes | : rStats.js takes sigma from the methods of individual values (MR by default, SD; the sizes in the standard errors); qcc takes the values as group means of an xbar chart and applies the methods of groups (UWAVE-R by default) to groups of one value (sigma 0). | R: qcc |
 | D1217 | 1.35.1 | lowess with a missing value | (`lowess`, 1.35.1): an error in rStats.js; R returns the input with its NA unsmoothed. | R: base R |
+| D1423 | 1.35.1 | Too little left after the missing values | (`qqline`, `grubbsTest`, `moodTest`, `brunnerMunzelTest`, `cohensD`, `hedgesG`, `blandAltman`, `ns`; 1.43.0): where the missing values leave no value, one value or an empty sample, R returns NA, NaN or a number without meaning (`qqline` of all-NA data, `grubbs.test` of one value, `mood.test` and lawstat's `brunner.munzel.test` with an empty sample, effectsize's `cohens_d` and `hedges_g`, BlandAltmanLeh with fewer than 2 pairs, `ns` of one value); rStats.js stops with an error, as for the same data without the missing values (D0401). experiments/fuzz1351-na-vec.R (1.43.0). | Agreement, reliability and factor analysis, Effect sizes, power and sample size, Hypothesis tests, Smoothing; R: BlandAltmanLeh, effectsize, lawstat |
+| D1429 | 1.35.1 | ksmooth with a missing value | (`ksmooth`, 1.43.0): R's `ksmooth` gives NA at the evaluation points from some point on (it sorts x with the NA last) and values before it; rStats.js returns NaN at every point (the missing value propagates, as in `mean`). experiments/fuzz1351-na-vec.R (1.43.0). | Smoothing; R: base R |
 
 <a id="design-choice-data-frames"></a>
 
@@ -1740,6 +1747,7 @@ rStats.js deliberately differs: interface, defaults, stricter checks, convention
 | D1344 | 1.35.1 | A CS correlation below −1/(J − 1) | (`rmaMv`, `confintRmaMv`; 1.35.1): rStats.js keeps it at or above −1/(J − 1) (G positive semi-definite); metafor takes any rho in [−1, 1] while the marginal covariance stays positive definite, so its lower bound can be −1, and near the boundary its search stops elsewhere (−0.288 where the profile at −0.3 is still above the cut). | R: metafor |
 | D1347 | 1.35.1 | netmeta's preset tau2 negative or NaN | (`netmeta`, 1.35.1): an error in rStats.js ("Argument 'tau2' must be larger equal 0."); R's tau.preset is tau, so the square root of a negative tau2 is NaN, which R takes as tau 0 (the random effects those of the common ones). | R: netmeta |
 | D1348 | 1.35.1 | netconnection's order of the treatments | (`netconnection`, 1.35.1): rStats.js lists the treatments sorted; netmeta orders those of a disconnected network by subnetwork. | R: netmeta |
+| D1425 | 1.35.1 | meta's functions and escalc with a missing study value | (`metagen`, `metabin`, `metacont`, `metaprop`, `metamean`, `metarate`, `metacor`, `metainc`, `escalc`; 1.43.0): meta leaves out the studies with a missing estimate, standard error, count, mean or time (k counts the rest), and metafor's `escalc` gives NA for such a study; rStats.js stops ("TE must be finite ...", "invalid means, standard deviations, or sample sizes"), as `rma` does (D1335). experiments/fuzz1351-na-vec.R (1.43.0). | R: meta, metafor |
 
 <a id="design-choice-estimated-marginal-means"></a>
 
@@ -1962,6 +1970,7 @@ rStats.js deliberately differs: interface, defaults, stricter checks, convention
 | D0998 | 1.34.0 | `ties: "ordered"` in `approx`, `spline` and `splinefun` | `approx` takes R's values at and around tied x; x out of order is an error (R assumes the order and returns what its search finds); in `spline` and `splinefun` tied x are an error (R gives NaN or Inf everywhere). R's list form `ties = list("ordered", f)` is not provided (`ties` is a string or a function). | R: base R |
 | D1161 | 1.35.1 | nlm with typsize or fscale 0 or below | (`nlm`, 1.35.1): R uses them (its gradient test passes at the start, code 1 after 0 iterations, or its steps follow the negative sizes); rStats.js takes typsize 1 and its default fscale there, as for no value. | R: base R |
 | D1162 | 1.35.1 | nlm's check of an analytic gradient | (`nlm`, 1.35.1): rStats.js does not compare a given gradient with finite differences; R's check.analyticals stops with "probable coding error in analytic gradient" where they disagree (at 1e8, say). | R: base R |
+| D1427 | 1.35.1 | nlminb, hessian and jacobian at a missing point | (`nlminb`, `hessian`, `jacobian`; 1.43.0): with an NA or NaN in the starting values R's `nlminb` returns them with the objective Inf (warning "NA/NaN function evaluation"), and numDeriv's `hessian` and `jacobian` return NA matrices; rStats.js stops ("missing value in 'start'", "the step for x[0] is NaN"), as `optim`, `nlm`, `optimHess` and `grad` do in both. experiments/fuzz1351-na-vec.R (1.43.0). | R: numDeriv |
 
 <a id="design-choice-formulas"></a>
 

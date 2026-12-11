@@ -151,3 +151,47 @@ The user confirmed Choices 1 to 6 of oracle/naaction-behaviour.md as recommended
     lmer's unsupported keys. Fixed (the check moved into the wrappers; lmerReport014's expectations updated).
     Second run: 1065 files, 12189 tests passed (34 skipped). Linux x86_64 (scripts/linux-test.sh) Node 22 and 24:
     naaction143, groupLabelsMissing, lmerReport014, mixedPredict pass (86 tests each).
+
+## 1.43.0 stage 3 (2026-12-11): the user's decisions on stage 2's open points, the main experiments
+
+The user decided stage 2's open points as recommended (2026-12-11): naiveBayes keeps its default (R's na.pass), the
+formula tests get naAction only where R's formula method takes na.action (a probe first), lmInfluence and
+glmInfluence pad as R's influence() does.
+
+20. Probe experiments/na143-probe3.R (.txt): kruskal.test, fligner.test, bartlett.test, friedman.test and quade.test
+    formula methods take na.action (na.fail: "missing values in object"; na.omit = na.exclude = the complete rows;
+    friedman and quade then find the block incomplete, "not an unreplicated complete block design"); PMCMRplus's
+    pageTest(y ~ g | b, data) goes to its default method ("argument "groups" is missing"): no formula method, no
+    naAction for pageTest. lm.influence() and influence() under na.exclude: hat 0, coefficients 0, sigma the fit's
+    residual standard error (lm: summary's sigma; glm: sqrt(sum(wt.res^2) / df), 0.78348 where sqrt(Pearson / df) is
+    0.78347), wt.res (and glm's pear.res, dev.res) NA.
+    - Dead end: the labels "pageTest" and "page" in show() were refused by r-experiment-check (a string naming a
+      function); "Page test".
+21. naAction "omit" | "fail" on the formula forms of kruskalTest, friedmanTest, quadeTest, flignerTest, bartlettTest
+    (a third argument, testNaFail as the other tests; option-keys --write); lmInfluence and glmInfluence padded by
+    padInfluence (hat and coefficients 0, sigma s * coefScale, wtRes NaN). oracle/naaction143.R extended (influence of
+    lm and glm, the three k-sample tests, friedman and quade on a block design with an NA): 36 tests pass. Commit
+    61447916. The spec's section 4 records the decisions.
+22. The arrays: experiments/na143-arrays.mjs writes the specs briefs/check-1.35.1/arrays/fuzz1351-na-<part>.json
+    (extra factors naPlace or naArg and naKind, the option naAction where the function has it, one seed per part).
+    The factors files had no naAction (stage 2 only added naResid): `fuzz-coverage.mjs --write-factors` was run and
+    reverted, and only its 38 naAction factors were put into the old files (tests 20, regression 10, mixed 4,
+    multivariate 3, smoothing 1), so that nothing else churns; `--no-write` reports no problem.
+23. na-elem (133 functions: d, p, q, r of 24 families, ptukey, qtukey, the multinomial, sample, r2dtable, mvrnorm,
+    rWishart, Smirnov, birthday, mvtnorm, the special functions): 706 cases, R 23 s. 20 cases differ, 7 kinds:
+    rWishart n or df missing (D1143), pbvnorm, gammainc, pbirthday and qbirthday stop in R where rStats.js returns NaN
+    (D1421, new), psmirnov stops on a missing q (D1422, new, r-fails), qtukey's other elements 4e-7 apart (R's 4
+    digits, D0005: the tolerance 1e-4).
+    - Dead end: rStats.js's pmvnorm and qmvnorm take no mean: the argument was dropped from both sides.
+24. na-vec (106 functions: descriptive with naRm, use, naLast, useNA; tests of one, two paired and two independent
+    samples; smoothers and interpolation; effect sizes and TOST; optimizers' starting points; spline bases; meta's
+    study vectors and escalc): 1523 cases, R 83 s. First run: 336 differing cases, most of them the test's own
+    mistakes (smoothEnds, ckmeans, ns, ksmooth, classIntervals, bs, supsmu, line, loessSmooth are not in
+    src/index.ts: the tests import src/api-reference.ts; splinefun's function takes an array; qcc's limits are
+    { lcl, ucl }). Then 240 cases in 40 kinds, all known: D1147 (Skew, Kurt, MeanAD, Mode drop NA), D0399 (table's NA
+    and NaN with useNA), D1389 (Ckmeans.1d.dp), D0966 (pearson.test without df), and new: D1423 (too little left:
+    rStats.js stops where R gives NA or a number without meaning), D1424 (lowess with an NA in y, loess.smooth on two
+    values), D1425 (meta's functions and escalc leave out or NA a study; rStats.js stops, as rma D1335), D1426
+    (log_TOST and barylag stop in R), D1427 (nlminb, hessian, jacobian at a missing point), D1428 (qcc's xbar.one is
+    NA), D1429 (ksmooth's NA from some point on). metamean's tau2 (REML) 3e-6 apart: tolerance 1e-5 for tau2.
+    No rStats.js error in this part.

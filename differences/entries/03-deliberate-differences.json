@@ -2762,6 +2762,219 @@
       ]
     },
     {
+      "id": "D1421",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Deliberate differences",
+          "Random numbers"
+        ],
+        "ja": [
+          "意図的な違い",
+          "乱数"
+        ]
+      },
+      "version": "1.35.1",
+      "text": {
+        "en": "- **A missing argument of pbvnorm, gammainc, pbirthday and qbirthday** (`pbvnorm`, `gammainc`, `pbirthday`,\n  `qbirthday`, 1.43.0): rStats.js returns NaN, as R's d, p and q functions do for a missing argument. mvtnorm's\n  `pmvnorm` stops (\"'lower' not specified or contains NA\"; \"missing value where TRUE/FALSE needed\" for a correlation\n  NA), pracma's `gammainc` stops (\"All arguments must be real numbers.\"), and R's `pbirthday` and `qbirthday` stop for\n  a missing number of people or probability (\"NA/NaN argument\", \"missing value where TRUE/FALSE needed\").\n  experiments/fuzz1351-na-elem.R (1.43.0).",
+        "ja": "- **pbvnorm・gammainc・pbirthday・qbirthday の欠測の引数** (`pbvnorm`・`gammainc`・`pbirthday`・`qbirthday`、1.43.0):\n  rStats.js は NaN を返します。R の d・p・q 関数が欠測の引数に返すのと同じです。mvtnorm の `pmvnorm` は止まり\n  (\"'lower' not specified or contains NA\"、相関が NA なら \"missing value where TRUE/FALSE needed\")、pracma の `gammainc` も止まり\n  (\"All arguments must be real numbers.\")、R の `pbirthday` と `qbirthday` は人数や確率が欠測なら止まります (\"NA/NaN argument\"、\n  \"missing value where TRUE/FALSE needed\")。experiments/fuzz1351-na-elem.R (1.43.0)。"
+      },
+      "functions": [
+        "gammainc",
+        "pbirthday",
+        "pbvnorm",
+        "pmvnorm",
+        "qbirthday"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "unreviewed"
+      },
+      "notes": "",
+      "tags": [
+        "area:distributions",
+        "area:special-functions",
+        "pkg:mvtnorm",
+        "pkg:pracma",
+        "topic:interface",
+        "topic:missing",
+        "topic:validation"
+      ]
+    },
+    {
+      "id": "D1423",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Deliberate differences",
+          "Random numbers"
+        ],
+        "ja": [
+          "意図的な違い",
+          "乱数"
+        ]
+      },
+      "version": "1.35.1",
+      "text": {
+        "en": "- **Too little left after the missing values** (`qqline`, `grubbsTest`, `moodTest`, `brunnerMunzelTest`, `cohensD`,\n  `hedgesG`, `blandAltman`, `ns`; 1.43.0): where the missing values leave no value, one value or an empty sample, R\n  returns NA, NaN or a number without meaning (`qqline` of all-NA data, `grubbs.test` of one value, `mood.test` and\n  lawstat's `brunner.munzel.test` with an empty sample, effectsize's `cohens_d` and `hedges_g`, BlandAltmanLeh with\n  fewer than 2 pairs, `ns` of one value); rStats.js stops with an error, as for the same data without the missing\n  values (D0401). experiments/fuzz1351-na-vec.R (1.43.0).",
+        "ja": "- **欠測を除くと残りが足りない** (`qqline`・`grubbsTest`・`moodTest`・`brunnerMunzelTest`・`cohensD`・`hedgesG`・\n  `blandAltman`・`ns`、1.43.0): 欠測を除くと値が 0 個・1 個になる、または標本が空になるとき、R は NA・NaN や意味のない数を\n  返します (すべて NA のデータの `qqline`、1 値の `grubbs.test`、空の標本の `mood.test` と lawstat の `brunner.munzel.test`、\n  effectsize の `cohens_d` と `hedges_g`、組が 2 つ未満の BlandAltmanLeh、1 値の `ns`)。rStats.js は、欠測のない同じデータと\n  同じくエラーで止まります (D0401)。experiments/fuzz1351-na-vec.R (1.43.0)。"
+      },
+      "functions": [
+        "blandAltman",
+        "brunnerMunzelTest",
+        "cohensD",
+        "grubbsTest",
+        "hedgesG",
+        "moodTest",
+        "ns",
+        "qqline"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "unreviewed"
+      },
+      "notes": "",
+      "tags": [
+        "area:agreement-reliability-and-factor-analysis",
+        "area:descriptive-statistics",
+        "area:effect-sizes-and-power",
+        "area:hypothesis-tests",
+        "area:smoothing",
+        "pkg:BlandAltmanLeh",
+        "pkg:effectsize",
+        "pkg:lawstat",
+        "topic:degenerate",
+        "topic:missing",
+        "topic:validation"
+      ]
+    },
+    {
+      "id": "D1427",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Deliberate differences",
+          "Random numbers"
+        ],
+        "ja": [
+          "意図的な違い",
+          "乱数"
+        ]
+      },
+      "version": "1.35.1",
+      "text": {
+        "en": "- **nlminb, hessian and jacobian at a missing point** (`nlminb`, `hessian`, `jacobian`; 1.43.0): with an NA or NaN in\n  the starting values R's `nlminb` returns them with the objective Inf (warning \"NA/NaN function evaluation\"), and\n  numDeriv's `hessian` and `jacobian` return NA matrices; rStats.js stops (\"missing value in 'start'\", \"the step for\n  x[0] is NaN\"), as `optim`, `nlm`, `optimHess` and `grad` do in both. experiments/fuzz1351-na-vec.R (1.43.0).",
+        "ja": "- **欠測の点での nlminb・hessian・jacobian** (`nlminb`・`hessian`・`jacobian`、1.43.0): 初期値に NA や NaN があると、R の\n  `nlminb` はそれを目的関数 Inf とともに返し (警告 \"NA/NaN function evaluation\")、numDeriv の `hessian` と `jacobian` は\n  NA の行列を返します。rStats.js は止まります (\"missing value in 'start'\"、\"the step for x[0] is NaN\")。`optim`・`nlm`・\n  `optimHess`・`grad` は R も rStats.js も止まります。experiments/fuzz1351-na-vec.R (1.43.0)。"
+      },
+      "functions": [
+        "grad",
+        "hessian",
+        "jacobian",
+        "nlm",
+        "nlminb",
+        "optim",
+        "optimHess"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "unreviewed"
+      },
+      "notes": "",
+      "tags": [
+        "area:numerical-methods",
+        "pkg:numDeriv",
+        "topic:convergence",
+        "topic:missing",
+        "topic:output"
+      ]
+    },
+    {
+      "id": "D1429",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Deliberate differences",
+          "Random numbers"
+        ],
+        "ja": [
+          "意図的な違い",
+          "乱数"
+        ]
+      },
+      "version": "1.35.1",
+      "text": {
+        "en": "- **ksmooth with a missing value** (`ksmooth`, 1.43.0): R's `ksmooth` gives NA at the evaluation points from some\n  point on (it sorts x with the NA last) and values before it; rStats.js returns NaN at every point (the missing value\n  propagates, as in `mean`). experiments/fuzz1351-na-vec.R (1.43.0).",
+        "ja": "- **欠測のある ksmooth** (`ksmooth`、1.43.0): R の `ksmooth` は評価点のうち、ある点から先を NA に、その前を値にします\n  (x を並べるとき NA を最後に置く)。rStats.js はすべての点で NaN を返します (`mean` と同じく欠測が伝わる)。\n  experiments/fuzz1351-na-vec.R (1.43.0)。"
+      },
+      "functions": [
+        "ksmooth",
+        "mean"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "unreviewed"
+      },
+      "notes": "",
+      "tags": [
+        "area:descriptive-statistics",
+        "area:smoothing",
+        "pkg:base-r",
+        "topic:missing"
+      ]
+    },
+    {
       "id": "D1144",
       "kind": "item",
       "section": {

@@ -7,6 +7,7 @@
       "groups": [],
       "forbidden": [{"levels":{"@constant":"yes","@ties":"yes"},"reason":"constant columns are all ties"},{"levels":{"@constant":"yes","@outlier":"yes"},"reason":"constant columns have no outlier"}],
       "factors": {
+        "naAction": {"levels":[{"level":"default","absent":true},{"level":"exclude","eq":["exclude"]},{"level":"fail","eq":["fail"]},{"level":"omit","eq":["omit"]}]},
         "tol": {"levels":[{"level":"default","absent":true},{"level":"<1e-8","range":[0,1e-8],"rep":1e-10},{"level":">=1e-8","range":[1e-8,null],"rep":0.0001}],"edited":true}
       }
     },
@@ -39,6 +40,7 @@
       "groups": [],
       "forbidden": [{"levels":{"@constant":"yes","@ties":"yes"},"reason":"constant columns are all ties"},{"levels":{"@constant":"yes","@outlier":"yes"},"reason":"constant columns have no outlier"},{"levels":{"@scaleHuge":"yes","@scaleTiny":"yes"},"reason":"one scale at a time"},{"levels":{"@constant":"yes","@smallN":"yes"},"reason":"R: a variable constant within groups"},{"levels":{"@constant":"yes","@scaleHuge":"yes"},"reason":"R: rank 0 or constant within groups"},{"levels":{"@constant":"yes","@scaleTiny":"yes"},"reason":"R: rank 0 or constant within groups"},{"levels":{"@smallN":"yes","@scaleHuge":"yes"},"reason":"R: variables constant within groups"},{"levels":{"@smallN":"yes","@scaleTiny":"yes"},"reason":"R: variables constant within groups"},{"levels":{"@scaleHuge":"yes","@offset":"yes"},"reason":"values of 1e308 overflow (R: rank 0)"}],
       "factors": {
+        "naAction": {"levels":[{"level":"default","absent":true},{"level":"exclude","eq":["exclude"]},{"level":"fail","eq":["fail"]},{"level":"omit","eq":["omit"]}]},
         "method": {"levels":[{"level":"default","absent":true},{"level":"moment","eq":["moment"]}],"edited":true},
         "prior": {"levels":[{"level":"default","absent":true},{"level":"given","type":"any"}],"edited":true},
         "tol": {"levels":[{"level":"default","absent":true},{"level":"<1e-8","range":[0,1e-8],"rep":1e-10},{"level":">=1e-8","range":[1e-8,null],"rep":0.0001},{"level":"<0","range":[null,0],"rep":-1,"error":true}],"edited":true},
@@ -324,6 +326,7 @@
       "groups": [],
       "forbidden": [{"levels":{"@constant":"yes","@ties":"yes"},"reason":"constant data are all ties"},{"levels":{"@constant":"yes","@outlier":"yes"},"reason":"constant data have no outlier"},{"levels":{"@scaleHuge":"yes","@scaleTiny":"yes"},"reason":"one scale at a time"}],
       "factors": {
+        "naAction": {"levels":[{"level":"default","absent":true},{"level":"exclude","eq":["exclude"]},{"level":"fail","eq":["fail"]},{"level":"omit","eq":["omit"]}]},
         "laplace": {"levels":[{"level":"default","absent":true},{"level":"<0","range":[null,0],"rep":-1},{"level":"0","eq":[0],"rep":0},{"level":"(0,1)","range":[0,1],"rep":0.5},{"level":">=1","range":[1,null],"rep":2}]},
         "levels": {"levels":[{"level":"default","absent":true},{"level":"given","type":"any"}]},
         "names": {"levels":[{"level":"default","absent":true},{"level":"given","type":"any"}]}
