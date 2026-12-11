@@ -175,9 +175,9 @@ export function pairwiseTTest(x: Sample, g: readonly GroupLabel[], options: Pair
  *
  * @category Multiple comparisons
  */
+export interface PairwiseWilcoxTestOptions extends PairwiseOptions, Omit<WilcoxTestOptions, "alternative" | "confInt" | "naAction"> {}
 // (not naAction: R's pairwise.wilcox.test takes the values and their groups, and wilcoxTest's naAction is of its formula
 // form; 1.43.0 had it here by inheritance, where it did nothing)
-export interface PairwiseWilcoxTestOptions extends PairwiseOptions, Omit<WilcoxTestOptions, "alternative" | "confInt" | "naAction"> {}
 
 /**
  * Pairwise Wilcoxon rank sum (or signed rank, with `paired`) tests between groups, with adjusted p-values. Equivalent
