@@ -315,43 +315,91 @@ export function twoSampleMeanNis(alpha: number, beta: number, sigma: number, k: 
  *
  *   P = 1 + γ e^(−λT) (1 − e^((λ−γ)T0)) / ((1 − e^(−γT0)) (λ − γ)),
  *
- * so that σ²(λ) = λ² / P (Chow, Shao and Wang 2003, sec. 7.2). The two removable singularities are taken by their
- * limits: γ/(1 − e^(−γT0)) → 1/T0 as γ → 0 (uniform entry, P = 1 − (e^(−λ(T−T0)) − e^(−λT))/(λT0)), and
+ * so that σ²(λ) = λ² / P (Chow, Shao and Wang 2003, sec. 7.2). The two removable singularities have their limits:
+ * γ/(1 − e^(−γT0)) → 1/T0 as γ → 0 (uniform entry, P = 1 − (e^(−λ(T−T0)) − e^(−λT))/(λT0)), and
  * (1 − e^((λ−γ)T0))/(λ − γ) → −T0 as γ → λ (P = 1 − λ T0 e^(−λT)/(1 − e^(−λT0))). R's formula gives NaN at both
- * (0/0), although the help says "Assume Uniform patient entry if gamma = 0" (a difference from R, Choice 4). Near
- * them, expm1 keeps the quotients accurate (R's 1 − exp(−γT0) loses the digits of a small γT0). (The specification's
- * section 1 printed the denominator with an extra factor T0 and the second limit without it; R's values, with
- * taccrual ≠ 1, follow the form here: experiments/ssize144-log.md, stage 2.)
+ * (0/0), although the help says "Assume Uniform patient entry if gamma = 0" (a difference from R, Choice 4). (The
+ * specification's section 1 printed the denominator with an extra factor T0 and the second limit without it; R's
+ * values, with taccrual ≠ 1, follow the form here: experiments/ssize144-log.md, stage 2.)
+ *
+ * The form above is 1 plus a product near −1 when P is small (a short trial against the hazard), and loses about
+ * ε / P relative (4.5e-10 at λT = 1e-6), in R too; with e^(±γT0) of large arguments about |γT0| ε / P (2.9e-7 at
+ * γT0 = −1000). It is computed here without that cancellation (stage 3 of 1.44.0, the owner's decision of 2026-12-12;
+ * experiments/ssize144-log.md), as a sum of non-negative terms: with E = e^(−λ(T − T0)) (no exit before T − T0 after
+ * the last entry),
+ *
+ *   P = (1 − E) + E P0,   P0 = λ T0 · e[0, γT0, λT0] / h(γT0),
+ *
+ * where P0 is the probability for a trial that ends at T0, h(y) = (1 − e^(−y))/y = −e[0, y] and e[0, a, b] is the
+ * second divided difference of e^(−x) at 0, a, b (positive), computed without cancellation by {@link expDivDiff2}.
+ * For γT0 ≤ −1 (entries growing towards the end of the accrual) the sum (1 − E) + E λ/s − E (g/s) e^(−g T0)
+ * (1 − e^(−λ T0)) / (1 − e^(−g T0)), g = −γ, s = g + λ, whose last term is at most 0.58 of the second, keeps e^(−gT0)
+ * of a large gT0 out of reach of an overflow.
  */
 function eventProbability(lambda: number, T: number, T0: number, gamma: number): number {
+  const E = Math.exp(-lambda * (T - T0));
+  const oneMinusE = -Math.expm1(-lambda * (T - T0));
   if (gamma * T0 <= -1) {
-    // (entries growing towards the end of the accrual, γ T0 ≤ −1: with g = −γ, s = g + λ and E = e^(−λ(T − T0)),
-    //   P = (1 − E) + E λ/s − E (g/s) e^(−g T0) (1 − e^(−λ T0)) / (1 − e^(−g T0)),
-    // the last term at most 0.58 of the second. The form 1 + a b below takes e^(±γT0) of large arguments, whose
-    // rounding (about |γ T0| ε) it divides by P: 3e-7 relative at γ T0 = −1000 with λT = 1e-4 (stage 3 of 1.44.0,
-    // experiments/ssize144-log.md); here P is a sum of terms of a moderate size)
     const g = -gamma;
     const s = g + lambda;
-    const E = Math.exp(-lambda * (T - T0));
-    return -Math.expm1(-lambda * (T - T0)) + (E * lambda) / s - E * (g / s) * Math.exp(-g * T0) * (Math.expm1(-lambda * T0) / Math.expm1(-g * T0));
+    return oneMinusE + (E * lambda) / s - E * (g / s) * Math.exp(-g * T0) * (Math.expm1(-lambda * T0) / Math.expm1(-g * T0));
   }
-  const u = lambda - gamma;
-  if (Math.abs(gamma * T0) > 700 || Math.abs(u * T0) > 700) {
-    // (|γ| T0 or |λ − γ| T0 beyond the exponentials' range, where e^(−γT0) or e^((λ−γ)T0) overflows: the product
-    // γ e^(−λT) (1 − e^(uT0)) / ((1 − e^(−γT0)) u), always negative, from the logarithms of its factors)
-    const logAbsExpm1 = (x: number): number => (x > 0 ? x + Math.log1p(-Math.exp(-x)) : Math.log(-Math.expm1(x)));
-    return 1 - Math.exp(Math.log(Math.abs(gamma / u)) - lambda * T + logAbsExpm1(u * T0) - logAbsExpm1(-gamma * T0));
+  const a = gamma * T0;
+  const b = lambda * T0;
+  // (λ − γ) T0 formed from λ − γ, not as b − a: the two products' roundings would not cancel)
+  const p0 = (b * expDivDiff2(a, b, (lambda - gamma) * T0)) / h1(a);
+  return oneMinusE + E * p0;
+}
+
+/** h(y) = (1 − e^(−y))/y, 1 at 0: positive and decreasing */
+const h1 = (y: number): number => (y === 0 ? 1 : -Math.expm1(-y) / y);
+
+/**
+ * The second divided difference e[0, a, b] of e^(−x) at 0, a and b (b > 0, a > −1; d = b − a given apart), positive,
+ * to a few ulp: the points shifted to start at their smallest x0 (a factor e^(−x0)), so that with 0 ≤ p ≤ q (and
+ * δ = q − p) G(p, q) = e[0, p, q] = (h(p) − h(q))/δ is taken as
+ *   - the series Σ (−1)^n H_n(p, q) / (n + 2)! (H_n the sum of p^i q^(n−i)) for q ≤ 1, its first term 1/2 dominant;
+ *   - [(1 − e^(−p)) − p e^(−p) h(δ)] / (p q) for p ≥ 1/2, the second term at most 0.8 of the first (also for p and q
+ *     close, where the difference of the h would cancel);
+ *   - (h(p) − h(q))/δ otherwise (p < 1/2 and q > 1, h(q) at most 0.8 of h(p)).
+ */
+function expDivDiff2(a: number, b: number, d: number): number {
+  let x0: number;
+  let p: number;
+  let q: number;
+  let delta: number;
+  if (a < 0) {
+    // (points a < 0 < b)
+    [x0, p, q, delta] = [a, -a, d, b];
+  } else if (a <= b) {
+    [x0, p, q, delta] = [0, a, b, d];
+  } else {
+    [x0, p, q, delta] = [0, b, a, -d];
   }
-  // γ / (1 − e^(−γT0)), positive for either sign of γ; 1/T0 at γ = 0
-  const a = gamma === 0 ? 1 / T0 : gamma / -Math.expm1(-gamma * T0);
-  // e^(−λT) (1 − e^(uT0)) / u with u = λ − γ; −T0 e^(−λT) at u = 0. For |u T0| ≥ 1 the two exponentials are taken
-  // apart (e^(uT0 − λT) without forming e^(uT0), which may overflow while e^(−λT) underflows)
-  const x = u * T0;
-  let b: number;
-  if (u === 0) b = -T0 * Math.exp(-lambda * T);
-  else if (Math.abs(x) < 1) b = (Math.exp(-lambda * T) * -Math.expm1(x)) / u;
-  else b = (Math.exp(-lambda * T) - Math.exp(x - lambda * T)) / u;
-  return 1 + a * b;
+  let G: number;
+  if (q <= 1) {
+    let term = 0.5;
+    let sum = term;
+    let H = 1;
+    let pn = 1;
+    let fact = 2;
+    for (let n = 1; n < 60; n++) {
+      pn *= p;
+      H = q * H + pn;
+      fact *= n + 2;
+      term = ((n % 2 === 0 ? 1 : -1) * H) / fact;
+      sum += term;
+      if (Math.abs(term) <= 1e-18 * sum) break;
+    }
+    G = sum;
+  } else if (p >= 0.5) {
+    // (1 − e^(−p) − p e^(−p) h(δ)) / (p q): from h(p) − h(q) = [δ (1 − e^(−p)) − p e^(−p) (1 − e^(−δ))] / (p q);
+    // each factor divided separately, so that p q does not overflow for huge points)
+    G = ((-Math.expm1(-p) - p * Math.exp(-p) * h1(delta)) / p) / q;
+  } else {
+    G = (h1(p) - h1(q)) / delta;
+  }
+  return Math.exp(-x0) * G;
 }
 
 function checkSurvivalArgs(

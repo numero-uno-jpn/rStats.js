@@ -117,7 +117,7 @@ const KNOWN: KnownFuzz[] = [
   ...["wp.rmanova", "wp.correlation"].map((fn): KnownFuzz => ({
     fn,
     when: (c) => c.r.error === undefined && /'alpha' must be strictly between 0 and 1|'rho0' must be strictly between -1 and 1/.test(jsOf(c).error ?? ""),
-    reason: "D1452 (to extend: alpha of 0 or 1, and |rho0| = 1 in wpCorrelation): an error naming the cause; R computes a power with them (check: rStats.js's error message)",
+    reason: "D1452 (alpha of 0 or 1, and |rho0| = 1 in wpCorrelation): an error naming the cause; R computes a power with them (check: rStats.js's error message)",
   })),
   ...["wp.rmanova", "wp.correlation"].map((fn): KnownFuzz => ({
     fn,
@@ -126,7 +126,7 @@ const KNOWN: KnownFuzz[] = [
       if (js === undefined || !tinyAlpha(c)) return false;
       return solvedOf(c) === null ? powerIsRef(c, js) : backSubstitutes(c, js);
     },
-    reason: "D0163 (to extend to wpRmanova and wpCorrelation): alpha (alpha/2 two-sided) below 1e-8: R's quantile of 1 − alpha loses the digits of alpha (Inf below 1.1e-16, where WebPower's root search then stops), its power is off or underflows with a warning; rStats.js takes the upper-tail quantile (check: the power equals the reference, or the power at the solved value is the one asked for)",
+    reason: "D0163 (WebPower's powers): alpha (alpha/2 two-sided) below 1e-8: R's quantile of 1 − alpha loses the digits of alpha (Inf below 1.1e-16, where WebPower's root search then stops), its power is off or underflows with a warning; rStats.js takes the upper-tail quantile (check: the power equals the reference, or the power at the solved value is the one asked for)",
   })),
   {
     fn: "wp.rmanova",
@@ -156,7 +156,7 @@ const KNOWN: KnownFuzz[] = [
       const js = jsOf(c).value;
       return js !== undefined && c.r.error !== undefined && /end points not of opposite sign|f\.(upper|lower) = f\((upper|lower)\) is NA/.test(c.r.error) && solvedOf(c) !== null && backSubstitutes(c, js);
     },
-    reason: "D1453 (to extend: the range searched): WebPower stops (\"f() values at end points not of opposite sign\", or its power NA at an end) where the solved n lies below its search interval (n = 1.25, 3.56 and 6.38 found here with ng = 1, 3, 3) or the power at the end of its interval for f is not a number (n = 1e7); rStats.js searches n above ng and f above 0, widening the interval (check: the power at rStats.js's value is the one asked for)",
+    reason: "D1453 (the range searched): WebPower stops (\"f() values at end points not of opposite sign\", or its power NA at an end) where the solved n lies below its search interval (n = 1.25, 3.56 and 6.38 found here with ng = 1, 3, 3) or the power at the end of its interval for f is not a number (n = 1e7); rStats.js searches n above ng and f above 0, widening the interval (check: the power at rStats.js's value is the one asked for)",
   },
 ];
 

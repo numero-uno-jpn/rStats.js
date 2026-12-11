@@ -64,16 +64,16 @@ const isSurvival = (fn: string): boolean => fn.startsWith("TwoSampleSurvival");
 const rel = (a: number, b: number): number => (a === b ? 0 : Math.abs(a - b) / Math.abs(b));
 
 /**
- * The smaller probability of an event of a survival case, about λ (T − T0/2) when small (1 otherwise): the event
- * probability is 1 + a b with a b near −1 there, which loses about 1e-16 / P relative in R, in rStats.js and in the
- * reference alike (experiments/ssize144-log.md, stage 3)
+ * The smaller probability of an event of a survival case, about λ (T − T0/2) when small (1 otherwise): R's event
+ * probability 1 + a b, with a b near −1 there, loses about 1e-16 / P relative, and so does the reference written in
+ * that form (rStats.js's is a sum of non-negative terms since 2026-12-12: experiments/ssize144-log.md)
  */
 function eventP(c: FuzzCase): number {
   if (!isSurvival(c.fn)) return 1;
   const [l1, l2, T, T0] = ["lam1", "lam2", "ttotal", "taccrual"].map((k) => num1(c.input[k])) as [number, number, number, number];
   return Math.min(...[l1, l2].map((l) => -Math.expm1(-l * (T - T0 / 2))));
 }
-/** The tolerance of a case (against R and against the reference): 1e-12, or 1e-15 / P for the survival functions */
+/** The tolerance against the reference (and R's error from the small P): 1e-12, or 1e-15 / P for the survival functions */
 const tolOf = (c: FuzzCase): number => Math.max(1e-12, 1e-15 / eventP(c));
 
 const CALLS: Record<string, FuzzCall> = Object.fromEntries(
@@ -82,7 +82,6 @@ const CALLS: Record<string, FuzzCall> = Object.fromEntries(
     {
       call: (i: Any) => withWarnings(() => f(...names.map((k) => num1(i[k])))),
       relTol: 1e-12,
-      options: (c: FuzzCase) => ({ fieldTol: { value: tolOf(c) } }),
     } as FuzzCall,
   ]),
 );
@@ -193,7 +192,7 @@ function explained(c: FuzzCase): boolean {
   const v = js.value as number;
   const tol = tolOf(c);
   const same = (a: number, b: number, t: number): boolean => (Number.isNaN(b) ? Number.isNaN(a) : rel(a, b) <= t);
-  if (!same(v, r, tol)) {
+  if (!same(v, r, 1e-12)) {
     const ref = num1(c.input.ref);
     const near = gammaNearLimit(c);
     let right: boolean;
@@ -206,15 +205,20 @@ function explained(c: FuzzCase): boolean {
     if (!right) return false;
     // a cause of R's value: the level's quantile (R's value then that of R's quantiles, unless another cause applies
     // too), the scale, gamma at or near its limits, gamma T0 below −700, p1 = p2 at a bound
-    const other = extremeScale(c) || near !== null || gammaHuge(c) || equalAtBound(c);
+    const other = extremeScale(c) || near !== null || gammaHuge(c) || equalAtBound(c) || smallP(c);
     const tinyExplains = tinyLevel(c) && (other || same(r, withRQuantiles(c, v), 1e-9));
     // (R's 1 − exp(−γT0) or λ − γ off by about 1e-16 / x relative, and the event probability 1 + a b by that over P)
     const nearExplains = near !== null && (near === 0 ? Number.isNaN(r) : rel(r, v) <= 1e-14 / (near * eventP(c)));
-    if (!(tinyExplains || nearExplains || extremeScale(c) || gammaHuge(c) || equalAtBound(c))) return false;
+    // (R's 1 + a b off by about 1e-16 / P)
+    const smallPExplains = smallP(c) && rel(r, v) <= tol;
+    if (!(tinyExplains || nearExplains || smallPExplains || extremeScale(c) || gammaHuge(c) || equalAtBound(c))) return false;
   }
   const want = nullSide(c) ? [NULL_SIDE] : [];
   return JSON.stringify(js.warnings) === JSON.stringify(want) && c.r.warnings.length === 0;
 }
+
+/** A survival case whose event probability is below 1e-3: R's 1 + a b loses its digits beyond 1e-12 there */
+const smallP = (c: FuzzCase): boolean => isSurvival(c.fn) && eventP(c) < 1e-3;
 
 const FN_NAMES = Object.keys(FNS);
 const SURVIVAL = FN_NAMES.filter(isSurvival);
@@ -224,10 +228,11 @@ const known = (fns: readonly string[], cause: (c: FuzzCase) => boolean, reason: 
 const KNOWN: KnownFuzz[] = [
   ...known(FN_NAMES, powerNotAboveLevel, "D1452: the power asked for does not exceed the level (z(1 − alpha') + z(1 − beta') not positive): an error; R squares the sum and returns a number (check: the sum, rStats.js's error)"),
   ...known(SURVIVAL, (c) => gammaNearLimit(c) !== null, "D1450: gamma at 0 or at a hazard (R NaN), or within 1e-3 of either relative to the accrual (R loses the digits, by about 1e-16 / |x|): rStats.js takes the limits and keeps the digits (check: equals the reference, R's error within 1e-14 / |x| or R NaN at the limit)"),
-  ...known(FN_NAMES.filter((fn) => !fn.startsWith("TwoSampleProportion")), extremeScale, "NEW-ssize-1 (to add): the scale beyond the squares' range (sigma, margins, hazards, the trial's lengths, gamma, the log hazard ratio or psai below 1e-150 or above 1e150): R squares them and returns Inf, 0, NaN or a value off by the digits of subnormal numbers; rStats.js forms the quotients first (check: equals the reference, or McNemar's limit for psai beyond 1e150)"),
-  ...known(SURVIVAL, gammaHuge, "NEW-ssize-2 (to add): gamma T0 below −700 (entries crowded at the end of the accrual): R's e^(−γT0) overflows; rStats.js takes the logarithms (check: equals the limit 1 − e^(−λ(T − T0)) |γ| / (|γ| + λ) in the reference)"),
-  ...known(FN_NAMES, tinyLevel, "D0163 (to extend to the TrialSize functions and mcnemarSampleSize): alpha' or beta' below 1e-8 (alpha/2 for equality, beta/2 for equivalence): R's qnorm(1 − p) loses the digits of p (Inf below 1.1e-16); rStats.js takes the upper-tail quantile (check: equals the reference, and R's value is that with qnorm(1 − p))"),
-  ...known(["TwoSampleProportion.Equality"], equalAtBound, "NEW-ssize-3 (to add): p1 = p2 both 0 or both 1: R's 0/0 is NaN; rStats.js returns Infinity as for any p1 = p2 (no difference to detect) (check: p1 = p2 at a bound, Infinity)"),
+  ...known(SURVIVAL, smallP, "D1450 (a sentence to add: R's form 1 + a b for a small event probability P): R's event probability loses about 1e-16 / P relative where P is small (a trial short against the hazard); rStats.js's is a sum of non-negative terms (check: P below 1e-3, R within 1e-15 / P of rStats.js, which equals the reference)"),
+  ...known(FN_NAMES.filter((fn) => !fn.startsWith("TwoSampleProportion")), extremeScale, "D1454: the scale beyond the squares' range (sigma, margins, hazards, the trial's lengths, gamma, the log hazard ratio or psai below 1e-150 or above 1e150): R squares them and returns Inf, 0, NaN or a value off by the digits of subnormal numbers; rStats.js forms the quotients first (check: equals the reference, or McNemar's limit for psai beyond 1e150)"),
+  ...known(SURVIVAL, gammaHuge, "D1450 (gamma T0 below −700): gamma T0 below −700 (entries crowded at the end of the accrual): R's e^(−γT0) overflows; rStats.js takes the logarithms (check: equals the limit 1 − e^(−λ(T − T0)) |γ| / (|γ| + λ) in the reference)"),
+  ...known(FN_NAMES, tinyLevel, "D0163 (TrialSize's sample sizes): alpha' or beta' below 1e-8 (alpha/2 for equality, beta/2 for equivalence): R's qnorm(1 − p) loses the digits of p (Inf below 1.1e-16); rStats.js takes the upper-tail quantile (check: equals the reference, and R's value is that with qnorm(1 − p))"),
+  ...known(["TwoSampleProportion.Equality"], equalAtBound, "D1455: p1 = p2 both 0 or both 1: R's 0/0 is NaN; rStats.js returns Infinity as for any p1 = p2 (no difference to detect) (check: p1 = p2 at a bound, Infinity)"),
   ...known(FN_NAMES.filter((fn) => /Equivalence|NIS/.test(fn)), nullSide, "D1451: the true difference on the null side: rStats.js returns R's value with the warning \"the true difference is on the null side: no sample size reaches the power\" (check: the null-side condition, only the warning differs)"),
 ];
 

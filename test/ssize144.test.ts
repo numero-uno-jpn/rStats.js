@@ -410,6 +410,32 @@ describe("edge cases", () => {
     expect(rel(f(0.5, 0.8, 3, 1, -1 + 1e-12), f(0.5, 0.8, 3, 1, -1))).toBeLessThan(1e-11);
   });
 
+  it("the survival variance for a small event probability and every gamma above −1/T0: to a few ulp", () => {
+    // (the form 1 + a b lost about ε / P: 3.8e-8 relative at λT = 1e-8, 4.5e-10 at 1e-6, 5e-12 at 1e-4; now the sum
+    // (1 − E) + E P0 with a second divided difference of e^(−x): within 2.2 ulp on a grid of 900 points of λT from 1e-8
+    // to 60, γT0 from −1 to 1e5 and near λT0, T0/T from 1e-6 to 1 (experiments/ssize144-log.md, 2026-12-12). The exact
+    // values from the closed form with 150 decimal digits at the same quantiles; l2 = 1.7 l1 so that l2 − l1 is exact)
+    const T = 3;
+    const f = (lT: number, frac: number, g: (l1: number, l2: number, T0: number) => number): number => {
+      const [l1, T0] = [lT / T, T * frac];
+      return twoSampleSurvivalEquality(0.05, 0.2, l1, 1.7 * l1, 1, T, T0, g(l1, 1.7 * l1, T0));
+    };
+    const cases: [number, number, number][] = [
+      [f(1e-8, 1, (_a, _b, T0) => -0.5 / T0), 9432578228.5454521, 1e-15],
+      [f(1e-6, 0.5, (_a, _b, T0) => 1e-6 / T0), 57665267.970132321, 1e-15],
+      [f(1e-4, 1, (_a, _b, T0) => 30 / T0), 447433.90838449117, 1e-15],
+      [f(0.01, 1e-3, (l1) => l1), 4358.2905786603696, 1e-15],
+      [f(1, 1e-6, (_a, _b, T0) => 1e5 / T0), 81.979766100606327, 1e-15],
+      [f(60, 0.5, () => 0), 62.31049421758771, 1e-15],
+      [f(1e-6, 1, (_l1, l2) => l2), 86497875.329517618, 1e-15],
+    ];
+    for (const [got, want, tol] of cases) expect(rel(got, want)).toBeLessThan(tol);
+    // the same sizes at any scale of the hazards (the lengths divided by it)
+    for (const c of [1e-150, 1e150]) {
+      expect(rel(twoSampleSurvivalEquality(0.05, 0.2, (1e-8 / T) * c, (1.7e-8 / T) * c, 1, T / c, T / c, (-0.5 / T) * c), 9432578228.5454521)).toBeLessThan(1e-14);
+    }
+  });
+
   it("McNemar with psai far from 1 and paid near 1: to the last digits", () => {
     // ((c − √π)(c + √π) lost the digits of c − 1: 2e-12 relative at psai = 1e10, paid = 1)
     expect(rel(mcnemarSampleSize(0.05, 0.2, 1e10, 1), 3.841524804406316)).toBeLessThan(1e-15);

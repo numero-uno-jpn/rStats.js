@@ -152,3 +152,27 @@ In order (one agent, worktree .claude/worktrees/ssize144, from d5a6b54d):
    known. Every pair of levels of wpRmanova (222) and wpCorrelation (298) reached; `node scripts/fuzz-coverage.mjs
    --no-write --from-experiments` leaves none of the 15 functions, keys, values or pairs uncovered (todo.json
    unchanged). The full suite passed after the fixes (1078 files, 12304 tests, Node 24).
+
+## 2026-12-12 (agent): the survival event probability without cancellation (the owner's decision on question 1)
+
+- src/htest/trialSize.ts: for γT0 > −1 the event probability is now P = (1 − E) + E P0 with E = e^(−λ(T − T0)) and
+  P0 = λT0 · e[0, γT0, λT0] / h(γT0), h(y) = (1 − e^(−y))/y, e[0, a, b] the second divided difference of e^(−x)
+  (positive). P0 = λ (h(λT0) − h(γT0)) / ((γ − λ) h(γT0)) was checked against the closed form first (λ = 0.5, γ = 1,
+  T0 = 2: 0.46211715726000974 against 0.4621171572600098). The divided difference (expDivDiff2): the points shifted to
+  start at the smallest (a factor e^(−x0)), then with 0 ≤ p ≤ q and δ = q − p: the series Σ (−1)^n H_n / (n + 2)! for
+  q ≤ 1; [(1 − e^(−p)) − p e^(−p) h(δ)] / (p q) for p ≥ 1/2 (its second term at most 0.77 of the first; it also takes
+  p and q close, γ near λ); (h(p) − h(q))/δ otherwise (p < 1/2, q > 1, h(q) at most 0.8 of h(p)). Each regime loses at
+  most a factor of about 5. The limits γ = 0 and γ = λ need no case of their own; γT0 beyond 700 and λT0 beyond 700
+  need no logarithms (h is 1/y there, e^(−p) underflows to 0). γT0 ≤ −1 keeps the sum of 2026-12-11.
+- The grid (Python's decimal, 150 digits, the closed form with the inputs' exact doubles; the error of the sample size
+  of twoSampleSurvivalEquality with l2 = 1.7 l1 so that l2 − l1 is exact): λT in {1e-8, 1e-6, 1e-4, 1e-2, 0.5, 1, 5,
+  20, 60}, T0/T in {1, 0.5, 1e-3, 1e-6}, γT0 in {−1, −0.999, −0.5, ±1e-6, ±1e-12, 0, 0.3, 1, 3, 30, 700, 1000, 1e5}
+  and γ = λ1, λ2, λ(1 ± 1e-10), λ(1 + 1e-6), λ(1 − 1e-3): 900 points.
+  Before (HEAD 21f6e772): up to 1.7e8 ulp (3.8e-8 relative) at λT = 1e-8; by λT the worst 1.7e8, 2.0e6, 2.2e4, 127,
+  2.3, 1.6, 1.0, 1.1, 1.2 ulp. After: at most 2.2 ulp everywhere (1.1, 1.3, 1.4, 1.9, 1.5, 1.8, 2.2, 1.2, 1.3).
+- test/ssize144.test.ts: seven exact values (150 digits) at 1e-15 and the scale 1e±150 at 1e-14.
+- test/fuzz1351-ssize-trial.test.ts: R is now compared at 1e-12 throughout (the tolerance 1e-15 / P had covered a
+  cancellation shared with rStats.js, which is gone); one more case differs (982 of 1606), R's own 1 + a b at a small
+  P, classified under D1450 with a sentence to add. The reasons now name the entries the coordinator added (D1454,
+  D1455, D0163, D1450, D1452, D1453).
+- The full suite (Node 24) passed: 1078 files, 12305 tests.
