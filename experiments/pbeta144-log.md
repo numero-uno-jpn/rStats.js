@@ -79,3 +79,16 @@ for every case from ref_betainc at 256 bits and more, test/beta.test.ts at 1e-14
 pbeta cases beyond 1e-14, among them the controls b = 1.5 and 1.75: R's own accuracy, not this defect), so those
 cases pass by the references. The exception for wp.rmanova's cases 4721 and 4723 (1e-9) in test/ssize144.test.ts is
 removed; they pass at 1e-12.
+
+Tests:
+
+- Node 24, the full suite: 9 failures, all outside this change and already failing on dev/ssize-1.44 (1.44.0's stage 4
+  is not done: demo, formatAll, fuzzCoverage x5, rIndexDoc for the new functions), after test/thresholds.test.ts's
+  line anchor in incbetLargeA.ts moved from :226 to :242 (the first run failed there).
+- Node 22, the full suite: the same 8 plus the 4 known of test/precleanroomBits.test.ts.
+- Which existing results changed: the full suite again with a temporary copy of the module that also replays the old
+  stopping rules and logs every input where the sum (J side) or N (H side) differs (reverted afterwards): 553 calls,
+  all on the J side, all at b = 1.4 and 1.8 or the offsets of the new fixtures (the new fixtures and wp.rmanova's
+  df1 = 2.8 cases of test/ssize144.test.ts); no H side change and no other b anywhere in the suite.
+- Linux x86_64 (Docker, Node 22.23.5, scripts/linux-test.sh): test/beta, nbeta, nbinom, audit, audit_q,
+  distributionProperties, fuzz1351-distributions-dpq, thresholds and ssize144: 9 files passed (407 tests, 34 skipped).
