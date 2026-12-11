@@ -20,7 +20,7 @@ within them the areas of rStats.js (an entry about several areas stands in its f
 values give R's value, the true value where it was computed, and rStats.js's.
 
 - [Where R is in error](#r-bug) (112)
-- [Where R fails and rStats.js returns a value](#r-fails) (383)
+- [Where R fails and rStats.js returns a value](#r-fails) (384)
 - [Where R is inaccurate and rStats.js is closer to the truth](#r-inaccurate) (222)
 - [Deliberate differences](#design-choice) (606)
 - [Behaviour matched to R](#matched) (49)
@@ -562,6 +562,7 @@ R stops, returns NA, NaN or Inf, or does not finish where a value exists.
 | D0384 |  | lmerTest's `anova(fit, type = 1)` (and type 2) with a predictor in small units, e.g. <code>lmer(y ~ x1 + I(x2 * 1e-6) + (1 &#124; g))</code> | **R:** the type I F of x1 becomes its type II F (14.45 instead of 13.96): the Doolittle factorisation compares pivots and entries with 1e-6 in the units of the data; a bug in lmerTest (R 4.5.2, checked by running it)<br>**rStats.js:** the same tests at any units (the factorisation on the cross-product matrix scaled to unit diagonal) | Mixed models; R: lmerTest |
 | D1260 | 1.35.1 | seContrast of a fit with a missing response | (`seContrast`, 1.35.1): R's groups over the rows of the data do not match the fit's rows ("'qr' and 'y' must have the same number of rows"); rStats.js takes the groups on the fit's rows (its value is that of the data without the row). | R: base R |
 | D1304 | 1.35.1 | aovEz on a response far from 1 | (`aovEz`, 1.35.1; as D0733): car and afex fail ("infinite or missing values in 'x'" near 1e300, "residual sum of squares is 0") or judge with absolute tolerances (an exact scaling by 2^-20 gives R's uncorrected df 2 for rStats.js's GG-corrected 1.53; near 1e-300 R's F is NaN); rStats.js's results are those of the response rescaled, and its check of a zero residual is relative. | R: afex, car |
+| D1439 | 1.35.1 | Predictions where R stops on a missing new value | (`predictSmoothSpline`, `predictBasis`, `multinomPredict`; 1.43.0): R's `predict.smooth.spline` stops on any NA in x ("missing value where TRUE/FALSE needed", "vector size cannot be NA"), `predict` of a `bs` basis stops where every new x is NA, and nnet's `predict.multinom` where every new row has a missing value ("subscript out of bounds"); rStats.js returns NaN for those rows, as R's other predictions give NA. experiments/fuzz1351-na-newdata.R (1.43.0). | Regression, Smoothing; R: nnet |
 
 <a id="r-fails-generalized-linear-models"></a>
 

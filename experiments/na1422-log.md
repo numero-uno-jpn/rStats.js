@@ -232,3 +232,24 @@ glmInfluence pad as R's influence() does.
       D1436 (geeglm's per-row fields are per input row under every naAction: documented before 1.43.0, kept),
       D1437 (multinom with two levels left: one column in nnet). Also D1433 (exclude pads with NaN, D0399) and D1438
       (naiveBayes's default as R's na.pass, the user's decision) for the stage's design.
+27. na-newdata (17 predictions on 6 new rows of models fitted to 30 complete rows: one x, one label (f and s), both,
+    every x): 204 cases, R 30 s.
+    - Dead end: as.matrix() of R's prediction (an S4 generic with Matrix loaded) hid the prediction's own errors;
+      the value is forced first.
+    - rStats.js errors found and fixed:
+      (a) predict, glmPredict, rqPredict, survregPredict threw "factor f has new level undefined" for an undefined
+          label in new data (src/models/formulaPredict.ts: undefined is missing, as null and NaN);
+      (b) betaregPredict threw "newdata has missing values", multinomPredict and geePredict dropped the rows with a
+          missing value (5 or 4 predictions for 6 rows), ldaPredict threw "newdata must be a finite matrix": each
+          now returns one value (row) per new row, NaN where a value is missing (multinomPredict's and ldaPredict's
+          class null), as R's NA and as the other predictions; the types of the classes widened to
+          (string | null)[];
+      (c) geePredict coded the factors of new data on the new data's own levels: with a subset of the levels the
+          model matrix was wrong (predictions of the levels b and c computed with a's and b's columns; found where
+          every x was missing and the design had no level left: "contrasts can be applied only to factors with 2 or
+          more levels"). The fit now keeps its factor levels (model.factorLevels), and a level the fit did not see is
+          an error, as the other predictions. Unit tests in test/naaction143.test.ts (geePredict against glmPredict of
+          the same independence fit; the NaN rows).
+    - Then 22 cases in 7 kinds, all known: D1295 (rq's non-unique fit) and new D1439 (r-fails: R's
+      predict.smooth.spline stops on any NA in x, predict of a bs basis and predict.multinom where every row has
+      one). glmer's predictions 1e-4 apart (tolerance 1e-3, its fit).

@@ -227,3 +227,31 @@ describe("missing group labels (x, g forms) as R's NA", () => {
 function byColumn(m: readonly (readonly number[])[]): number[] {
   return m[0]!.flatMap((_, j) => m.map((row) => row[j]!));
 }
+
+describe("predictions on new data with a missing value or a subset of the levels (1.43.0 stage 3)", () => {
+  const d = {
+    k: [2, 3, 1, 4, 6, 2, 5, 7, 3, 8, 4, 6],
+    x: [1, 2, 1.5, 3, 4, 2.5, 3.5, 5, 2, 6, 3, 4.5],
+    f: ["a", "b", "c", "a", "b", "c", "a", "b", "c", "a", "b", "c"],
+    s: ["p", "p", "p", "q", "q", "q", "r", "r", "r", "u", "u", "u"],
+  };
+  it("geePredict codes new data on the fit's levels (an independence fit predicts as glm)", () => {
+    const g = A.geeglm!("k ~ x + f", d, { family: "poisson", id: "s" });
+    const m = A.glm!("k ~ x + f", d, { family: "poisson" });
+    for (const nd of [{ x: [3, 5, 7], f: ["a", "c", "c"] }, { x: [3, 5, 7], f: ["b", "c", "c"] }, { x: [3, NaN, 7], f: ["b", null, "c"] }]) {
+      close(A.geePredict!(g, { newdata: nd, type: "response" }), A.glmPredict!(m, { newdata: nd, type: "response" }).fit, 1e-8, "geePredict");
+    }
+    expect(() => A.geePredict!(g, { newdata: { x: [1], f: ["z"] } })).toThrow("factor f has new level z");
+  });
+  it("multinomPredict, ldaPredict and betaregPredict give NaN rows (class null) for a row with a missing value", () => {
+    const m = A.multinomPredict!(A.multinom!("f ~ x", d), { newdata: { x: [2, NaN, 4] }, type: "probs" });
+    expect(m.map((r: number[]) => r.every(Number.isNaN))).toEqual([false, true, false]);
+    expect(A.multinomPredict!(A.multinom!("f ~ x", d), { newdata: { x: [2, NaN] } })[1]).toBeNull();
+    const l = A.ldaPredict!(A.lda!("f ~ x + k", d), { newdata: [[2, 3], [NaN, 4]] });
+    expect(l.class[1]).toBeNull();
+    expect(l.posterior.values[1].every(Number.isNaN)).toBe(true);
+    const p = { ...d, p: d.x.map((v) => v / 7) };
+    const b = A.betaregPredict!(A.betareg!("p ~ x", p), { newdata: { x: [2, NaN] } });
+    expect(Number.isNaN(b[1])).toBe(true);
+  });
+});

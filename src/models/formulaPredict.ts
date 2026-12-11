@@ -78,7 +78,8 @@ export function predictionMatrix(info: FormulaModelInfo, newdata: DataFrame): { 
     if (!Object.hasOwn(newdata, name)) continue;
     const col = Array.from(newdata[name] as ArrayLike<unknown>);
     for (const v of col) {
-      if (v === null || (typeof v === "number" && Number.isNaN(v))) continue;
+      // (a missing value is null, undefined or NaN, as in the model frame: 1.43.0)
+      if (v === null || v === undefined || (typeof v === "number" && Number.isNaN(v))) continue;
       const label = typeof v === "boolean" ? (v ? "TRUE" : "FALSE") : String(v);
       if (typeof v === "number" ? !levels.includes(label) && !levels.some((l) => Number(l) === v) : !levels.includes(label)) {
         throw new RangeError(`factor ${name} has new level ${label}`);

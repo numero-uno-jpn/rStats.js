@@ -110,8 +110,8 @@ export interface LdaFit extends NaActionResult {
  * @category Multivariate analysis
  */
 export interface LdaPrediction {
-  /** Predicted class label for each observation. */
-  class: string[];
+  /** Predicted class label for each observation (`null` for a row of `newdata` with a missing value, R's NA). */
+  class: (string | null)[];
   /** Posterior class probabilities, with classes in columns. */
   posterior: LdaTable;
   /** Discriminant scores for each observation. */
@@ -385,7 +385,8 @@ export function ldaPredict(fit: LdaFit, options: LdaPredictionOptions = {}): Lda
   const x = raw === undefined ? fit._x : raw.map((r) =>
     r.map((v, j) => (v / fit._scale[j]! - fit._origin[j]!) / fit._spread[j]!));
   const p = fit._xNames.length;
-  if (x.some((r) => r.length !== p || r.some((v) => !Number.isFinite(v)))) throw new RangeError("newdata must be a finite matrix with the fitted number of columns");
+  // a NaN is a missing value: its row predicts NaN and the class null (R's NA; it threw before 1.43.0)
+  if (x.some((r) => r.length !== p || r.some((v) => !Number.isFinite(v) && !Number.isNaN(v)))) throw new RangeError("newdata must be a finite matrix with the fitted number of columns");
   const prior = normalisePrior(options.prior ?? fit.prior, fit.counts);
   const center = Array.from({ length: p }, (_, j) => prior.reduce((s, w, i) => s + w * fit._means[i]![j]!, 0));
   const maxDim = fit._scaling[0]?.length ?? 0;
@@ -406,6 +407,7 @@ export function ldaPredict(fit: LdaFit, options: LdaPredictionOptions = {}): Lda
     };
   };
   const posteriorRows = fullScores.map((row, i) => {
+    if (x[i]!.some(Number.isNaN)) return { posterior: fit._activeLev.map(() => NaN), score: row.map(() => NaN) };
     const distances = fit._activeLev.map((_, g) => {
       let distance = 0;
       for (let k = 0; k < dimen; k++) {
@@ -444,7 +446,7 @@ export function ldaPredict(fit: LdaFit, options: LdaPredictionOptions = {}): Lda
   const posterior = posteriorRows.map((r) => r.posterior);
   const scores = posteriorRows.map((r) => r.score);
   return {
-    class: posterior.map((r) => fit._activeLev[r.indexOf(Math.max(...r))]!),
+    class: posterior.map((r) => (r.some(Number.isNaN) ? null : fit._activeLev[r.indexOf(Math.max(...r))]!)),
     posterior: { rows: null, cols: fit._activeLev, values: posterior },
     x: { rows: null, cols: Array.from({ length: dimen }, (_, i) => `LD${i + 1}`), values: scores },
   };

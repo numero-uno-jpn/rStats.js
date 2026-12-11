@@ -145,7 +145,21 @@ function modelCatalog() {
   return rows.map(([fn, exp, levels, o = {}]) => [fn, exp, levels, { kinds: LABEL_KINDS, ...o }]);
 }
 
-const CATALOGS = { elem: elemCatalog, vec: vecCatalog, group: groupCatalog, model: modelCatalog };
+// new data of the predictions: one x, one label (f and s), both in different rows, every x
+const NEWDATA = ["default", "label", "both", "all"];
+function newdataCatalog() {
+  const rows = [
+    ["predict.lm", "predict"], ["predict.glm", "glmPredict"], ["predict.nls", "nlsPredict"], ["predict.loess", "predictLoess"],
+    ["predict.rq", "rqPredict"], ["predict.betareg", "betaregPredict"], ["predict.survreg", "survregPredict"],
+    ["predict.polr", "polrPredict"], ["predict.clm", "clmPredict"], ["predict.multinom", "multinomPredict"],
+    ["predict.lda", "ldaPredict"], ["predict.naiveBayes", "naiveBayesPredict"], ["predict.merMod", "lmerPredict"],
+    ["predict.glmerMod", "glmerPredict"], ["predict.geeglm", "geePredict"], ["predict.smooth.spline", "predictSmoothSpline"],
+    ["predict.basis", "predictBasis"],
+  ];
+  return rows.map(([fn, exp]) => [fn, exp, NEWDATA, { kinds: LABEL_KINDS }]);
+}
+
+const CATALOGS = { elem: elemCatalog, vec: vecCatalog, group: groupCatalog, model: modelCatalog, newdata: newdataCatalog };
 
 function spec(part) {
   const functions = {};

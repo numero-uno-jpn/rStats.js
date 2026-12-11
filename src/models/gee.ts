@@ -198,6 +198,8 @@ export interface GeeResult extends NaActionResult {
     zcor: number[][] | undefined;
     /** Data frame retained for prediction and model comparisons. */
     data: DataFrame;
+    /** The levels of the factors of the fit, by variable, for the predictions on new data (1.43.0). */
+    factorLevels?: Record<string, readonly string[]>;
   };
   /**
    * The state of the formula's data-dependent calls (`poly()`, `scale()`, `ns()`, `bs()`, ...), with which the
@@ -688,6 +690,10 @@ function geeglmFit(formula: string, data: DataFrame, options: GeeOptions): GeeRe
   if (d.y === undefined) throw new TypeError("formula must have a response");
   const frameRows = d.frame.rows, frameN = frameRows.length, p = d.colNames.length;
   if (frameN === 0 || p === 0) throw new RangeError("no observations or no model columns");
+  // the factors' levels, so that a prediction codes new data as the fit (a subset of the levels in new data was coded
+  // on its own levels, a wrong model matrix, before 1.43.0)
+  const factorLevels: Record<string, readonly string[]> = {};
+  d.terms.variables.forEach((v, i) => { const fv = d.frame.variables[i]; if (i !== d.terms.response && fv?.kind === "factor") factorLevels[v] = fv.levels; });
   const frameIds = clusterVector(options.id, data, frameRows, inputN);
   const frameWaves = options.waves === undefined ? frameRows.map((_, i) => i) : vector(options.waves, data, frameRows, inputN, 0, "waves");
   const frameWeights = d.frame.weights ?? new Array<number>(frameN).fill(1);
@@ -861,7 +867,7 @@ function geeglmFit(formula: string, data: DataFrame, options: GeeOptions): GeeRe
         termLabels: d.terms.termLabels.slice(), responseVariable: d.terms.variables[d.terms.response]!,
         intercept: d.terms.intercept, x: xRows, y, ids, waves, weights, offset, family: options.family ?? "gaussian",
         link: options.link, corstr, scaleFix: options["scale.fix"] ?? false, scaleValue: options["scale.value"] ?? 1, epsilon, maxit,
-        zcor, data },
+        zcor, data, factorLevels },
     };
     return setFormulaState(reported("geeglm", result), d.formulaState);
   });
@@ -915,7 +921,16 @@ export function geePredictRows(fit: GeeResult, options: GeePredictOptions = {}):
   const predictionData = { ...newdata } as unknown as Record<string, unknown>;
   const predictionLength = Object.values(newdata)[0]?.length ?? 0;
   if (!(fit.model.responseVariable in predictionData)) predictionData[fit.model.responseVariable] = new Array<number>(predictionLength).fill(0);
+  const levels = fit.model.factorLevels ?? {};
+  for (const [name, lv] of Object.entries(levels)) {
+    for (const v of Array.from((predictionData[name] ?? []) as ArrayLike<unknown>)) {
+      if (v === null || v === undefined || (typeof v === "number" && Number.isNaN(v))) continue;
+      const label = typeof v === "boolean" ? (v ? "TRUE" : "FALSE") : String(v);
+      if (!lv.includes(label)) throw new RangeError(`factor ${name} has new level ${label}`);
+    }
+  }
   const d = design(parseFormula(fit.model.meanFormula), predictionData as DataFrame, {
+    levels: levels as Record<string, string[]>,
     ...predictionState(fit),
     extraVariables: [...fit.model.offsetTerms.map((t) => t.variable), ...(fit.model.offsetOptionColumn === undefined ? [] : [fit.model.offsetOptionColumn])],
   });
@@ -942,7 +957,12 @@ export function geePredictRows(fit: GeeResult, options: GeePredictOptions = {}):
     throw new RangeError("newoffset is required when the fit used a vector offset");
   }
   const eta = d.x.map((r, i) => dot(r, fit.coefficients) + offset[i]!);
-  return options.type === "response" ? eta.map((v) => family.linkinv(v)) : eta;
+  const kept = options.type === "response" ? eta.map((v) => family.linkinv(v)) : eta;
+  // one value per row of the new data, NaN where a value is missing (R's NA; the design leaves those rows out, 1.43.0)
+  if (options.newdata === undefined) return kept;
+  const out = new Array<number>(predictionLength).fill(NaN);
+  d.frame.rows.forEach((r, k) => { out[r] = kept[k]!; });
+  return out;
 }
 
 function isGeeResult(value: unknown): value is GeeResult {

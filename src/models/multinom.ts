@@ -561,17 +561,18 @@ export interface MultinomPredictOptions {
  *
  * Ties are broken as R's `max.col`: probabilities within 1e-5 (relative) of the row's largest are tied, and the k-th
  * tied level replaces the choice when k u < 1, u a uniform of {@link runif} (one per tie after the first), so the
- * classes are R's after the same `setSeed`.
+ * classes are R's after the same `setSeed`. A row of `newdata` with a missing value gives NaN probabilities and the
+ * class `null` (R's NA).
  * @category Regression
  */
-export function multinomPredict(fit: MultinomResult, options: MultinomPredictOptions = {}): string[] | number[][] {
+export function multinomPredict(fit: MultinomResult, options: MultinomPredictOptions = {}): (string | null)[] | number[][] {
   checkOptions(options, MULTINOM_PREDICT_KEYS, "multinomPredict"); // generated: option-keys.mjs
   const out = multinomPredictRows(fit, options);
   return (options as { newdata?: unknown } | undefined)?.newdata === undefined ? padOut(fit, out) : out;
 }
 
 /** multinomPredict without the padding of naAction "exclude" (one value per row used), for the internal callers */
-export function multinomPredictRows(fit: MultinomResult, options: MultinomPredictOptions = {}): string[] | number[][] {
+export function multinomPredictRows(fit: MultinomResult, options: MultinomPredictOptions = {}): (string | null)[] | number[][] {
   const type = options.type ?? "class";
   if (type !== "class" && type !== "probs") throw new RangeError(`unknown prediction type '${String(type)}'`);
   let probs: number[][];
@@ -592,13 +593,18 @@ export function multinomPredictRows(fit: MultinomResult, options: MultinomPredic
     const columns = fit.columnNames.map((name) => d.colNames.indexOf(name));
     if (columns.some((j) => j < 0)) throw new RangeError("newdata does not produce the fitted model matrix columns");
     const { centre, exps, kept, intercept, scaledCoef } = model.internal;
-    probs = probabilities(d.x.map((row) => kept.map((j) => {
+    const keptProbs = probabilities(d.x.map((row) => kept.map((j) => {
       const v = row[columns[j]!]!;
       return j === intercept ? v : ldexp(v - centre[j]!, -exps[j]!);
     })), scaledCoef);
+    // one row per row of newdata, NaN where a value is missing (R's NA; the design leaves those rows out, 1.43.0)
+    const nRows = dataRowCount(data, model.predictorVariables)!;
+    probs = Array.from({ length: nRows }, () => fit.levels.map(() => NaN));
+    d.frame.rows.forEach((r, k) => { probs[r] = keptProbs[k]!; });
   }
   if (type === "probs") return probs;
   return probs.map((r) => {
+    if (r.some(Number.isNaN)) return null;
     const top = Math.max(...r.map(Math.abs));
     const tol = 1e-5 * top;
     let best = 0, ties = 1;

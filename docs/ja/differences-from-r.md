@@ -21,7 +21,7 @@ R の誤りかどうかの判定・R やパッケージの作者への報告・�
 計算した場合は真の値、rStats.js の値を書きます。
 
 - [R の誤り](#r-bug) (112)
-- [R が失敗し、rStats.js は値を返す場合](#r-fails) (383)
+- [R が失敗し、rStats.js は値を返す場合](#r-fails) (384)
 - [R が不正確で、rStats.js のほうが真値に近い場合](#r-inaccurate) (222)
 - [意図的な違い](#design-choice) (606)
 - [R に合わせた挙動](#matched) (49)
@@ -563,6 +563,7 @@ R (またはパッケージ) の結果や式が誤っている。rStats.js は�
 | D0384 |  | 小さな単位の説明変数を含む lmerTest の `anova(fit, type = 1)` (type 2 も)。例: <code>lmer(y ~ x1 + I(x2 * 1e-6) + (1 &#124; g))</code> | **R:** x1 の type I の F が type II の F になる (13.96 が 14.45)。Doolittle 分解のピボットと要素を、データの単位のまま 1e-6 と比べるため。lmerTest のバグ (R 4.5.2 で実行して確認)<br>**rStats.js:** 単位によらず同じ検定 (分解を、対角を 1 に正規化した交差積行列で行う) | 混合モデル; R: lmerTest |
 | D1260 | 1.35.1 | 応答が欠測の当てはめの seContrast | (`seContrast`, 1.35.1): R のデータの行にわたる群は、当てはめの行と一致しません ("'qr' and 'y' must have the same number of rows")。rStats.js は当てはめの行で群をとります (その値はその行を除いたデータのものです)。 | R: R 本体 |
 | D1304 | 1.35.1 | 1 から遠い応答での aovEz | (`aovEz`, 1.35.1; D0733 と同じ): car と afex は失敗する ("infinite or missing values in 'x'" (1e300 付近)、"residual sum of squares is 0") か、絶対許容誤差で判定します (2^-20 による厳密なスケーリングで、rStats.js の GG 補正済みの 1.53 に対して R の未補正の df は 2。1e-300 付近では R の F は NaN)。rStats.js の結果は応答を再スケーリングしたものの結果であり、残差 0 の検査は相対です。 | R: afex, car |
+| D1439 | 1.35.1 | 新しい値の欠測で R が止まる予測 | (`predictSmoothSpline`・`predictBasis`・`multinomPredict`、1.43.0): R の`predict.smooth.spline` は x に NA が 1 つでもあると止まり ("missing value where TRUE/FALSE needed"、"vector size cannot be NA")、`bs` の基底の `predict` は新しい x がすべて NA だと、nnet の `predict.multinom` は新しい行がすべて欠測を含むと止まります("subscript out of bounds")。rStats.js はその行に NaN を返します。R の他の予測が NA を返すのと同じです。experiments/fuzz1351-na-newdata.R (1.43.0)。 | 回帰, 平滑化; R: nnet |
 
 <a id="r-fails-generalized-linear-models"></a>
 
