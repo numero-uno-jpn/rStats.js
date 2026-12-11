@@ -1125,9 +1125,9 @@
     "ja": "LDA の当てはめ結果に基づくプラグイン予測。"
   },
   "LdaPrediction.class#summary": {
-    "hash": "6254ce411a3d",
-    "en": "Predicted class label for each observation.",
-    "ja": "各観測値について予測されたクラスラベル。"
+    "hash": "41c784552c49",
+    "en": "Predicted class label for each observation (`null` for a row of `newdata` with a missing value, R's NA).",
+    "ja": "各観測値について予測されたクラスラベル (`newdata` の欠測のある行は `null`。R の NA)。"
   },
   "LdaPrediction.posterior#summary": {
     "hash": "6328e9c0b3df",

@@ -690,6 +690,7 @@ R の関数から、rStats.js でそれに当たる関数を引くための一�
 | `model.matrix()` | `modelMatrix` | データフレームに対する式のモデル行列 (R の `terms()` の属性つき) |
 | `mood.test()` | `moodTest` | 尺度についての Mood の 2 標本検定 |
 | `pROC::multiclass.roc()` | `multiclassRoc` | Hand and Till の多クラスの AUC (1 つの説明変数、またはクラスごとのスコア) |
+| `naresid()` | `naResid` | 当てはめが除いた入力の行に欠測値を詰めた行ごとの出力 (naAction が "exclude" の当てはめ) |
 | `netmeta::netcomb()` | `netcomb` | ネットワークの成分メタ分析 |
 | `netmeta::netconnection()` | `netconnection` | ネットワークの連結成分 |
 | `netmeta::netleague()` | `netleague` | ネットワークのリーグテーブル |

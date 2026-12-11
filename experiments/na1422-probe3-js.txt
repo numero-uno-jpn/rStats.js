@@ -1,0 +1,27 @@
+a1 rma no NA : [{"dim":[1,1],"rowNames":"intrcpt","colNames":null,"rows":[[0.2960324]]},0.004070443,5]
+a2 rma yi NaN REML : ERROR: NA/NaN/Inf in foreign function call (arg 1)
+a3 rma yi NaN FE : ERROR: NA/NaN/Inf in foreign function call (arg 1)
+a4 rma yi NaN DL : ERROR: NA/NaN/Inf in foreign function call (arg 1)
+a5 rma vi NaN FE : ERROR: NA/NaN/Inf in foreign function call (arg 1)
+a6 rma yi NaN with mods : ERROR: NA/NaN/Inf in foreign function call (arg 1)
+b kruskalTest g null : 3
+b kruskalTest g NaN : 2
+b kruskalTest g undefined : 3
+b aov g null : 4
+b aov g NaN : 3
+b aov g undefined : 4
+b pairwiseTTest g null : [[1,null,null],[1,1,null],[1,1,1]]
+b pairwiseTTest g NaN : [[1,null],[1,1]]
+b pairwiseTTest g undefined : [[1,null,null],[1,1,null],[1,1,1]]
+b pairwiseWilcoxTest g null : [[1,null,null],[1,1,null],[1,1,1]]
+b pairwiseWilcoxTest g NaN : [[1,null],[1,1]]
+b pairwiseWilcoxTest g undefined : [[1,null,null],[1,1,null],[1,1,1]]
+b flignerTest g null : 3
+b flignerTest g NaN : 2
+b flignerTest g undefined : 3
+b bartlettTest g null : ERROR: there must be at least 2 observations in each group
+b bartlettTest g NaN : ERROR: there must be at least 2 observations in each group
+b bartlettTest g undefined : ERROR: there must be at least 2 observations in each group
+b leveneTest g null : ERROR: Cannot read properties of undefined (reading 'slice')
+b leveneTest g NaN : ERROR: Cannot read properties of undefined (reading 'slice')
+b leveneTest g undefined : ERROR: Cannot read properties of undefined (reading 'slice')

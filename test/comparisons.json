@@ -484,6 +484,7 @@
     "naiveBayes": [{ "test": "test/cluster138.test.ts", "fixture": "test/fixtures/cluster138.json" }],
     "naiveBayesPredict": [{ "test": "test/cluster138.test.ts", "fixture": "test/fixtures/cluster138.json" }],
     "naOmit": [{ "test": "test/formulaTests.test.ts", "fixture": "test/fixtures/formulaTests.json" }],
+    "naResid": [{ "test": "test/naaction143.test.ts", "fixture": "test/fixtures/naaction143.json" }],
     "ndiffs": [{ "test": "test/forecastArima.test.ts", "fixture": "test/fixtures/forecastArima.json" }],
     "negativeBinomial": [{ "test": "test/glmnb142.test.ts", "fixture": "test/fixtures/glmnb142.json" }],
     "netcomb": [{ "test": "test/netmeta.test.ts", "fixture": "test/fixtures/netmeta.json" }],

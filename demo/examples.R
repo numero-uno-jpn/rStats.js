@@ -721,6 +721,8 @@ examples <- list(
        value = function() local({ x <- c(1, 2, 3, 4, 10, 6, 7); y <- c(1.1, 1.9, 3.2, 3.9, 7, 5.5, 6.1); c(lowess(x, y)$y, lowess(x, y, f = 0.5, iter = 0)$y) })),
   list(id = "lm-influence", title = "Influence measures of a linear model: leverages, standardized and studentized residuals, Cook's distances",
        value = function() local({ f <- lm(y ~ x, data = data.frame(x = c(1, 2, 3, 4, 10, 6, 7), y = c(1.1, 1.9, 3.2, 3.9, 7, 5.5, 6.1))); unname(c(hatvalues(f), rstandard(f), rstandard(f, type = "predictive"), rstudent(f), cooks.distance(f))) })),
+  list(id = "lm-na-exclude", title = "Rows with a missing value under naAction \"exclude\": residuals and leverages padded to the input rows (naResid; -1 marks the missing values here)",
+       value = function() local({ f <- lm(y ~ x, data = data.frame(x = 1:6, y = c(1.2, NA, 3.1, 3.9, 5.2, 6.1)), na.action = na.exclude); r <- residuals(f); unname(c(length(r), ifelse(is.na(r), -1, r), hatvalues(f))) })),
   list(id = "plot-survival", title = "Plot data of Kaplan-Meier curves (survPlotData): the steps from (0, 1) and the risk table",
        value = function() local({ fit <- survival::survfit(survival::Surv(c(5, 8, 12, 12, 20, 3, 9, 9, 15, 22, 30, 4), c(1, 0, 1, 1, 0, 1, 1, 0, 1, 0, 1, 1)) ~ g, data = data.frame(g = c(rep("a", 5), rep("b", 7)))); s <- summary(fit, times = pretty(c(0, 30)), extend = TRUE); k <- fit$strata; c(1, fit$surv[1:k[1]], 1, fit$surv[(k[1] + 1):(k[1] + k[2])], s$n.risk) })),
   list(id = "plot-cuminc", title = "Plot data of cumulative incidence curves of two competing events (cumincPlotData, cmprsk's cuminc)",

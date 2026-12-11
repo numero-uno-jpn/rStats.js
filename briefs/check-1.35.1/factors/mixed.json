@@ -5,6 +5,7 @@
       "axes": ["na","ties","constant","single","smallN","largeN","scaleHuge","scaleTiny","pow2","offset","outlier","singular","optionsCombined"],
       "groups": [],
       "factors": {
+        "naAction": {"levels":[{"level":"default","absent":true},{"level":"exclude","eq":["exclude"]},{"level":"fail","eq":["fail"]},{"level":"omit","eq":["omit"]}]},
         "REML": {"levels":[{"level":"default","absent":true},{"level":"true","eq":[true]},{"level":"false","eq":[false]}]},
         "contrasts": {"levels":[{"level":"default","absent":true},{"level":"given","type":"any"}]},
         "levels": {"levels":[{"level":"default","absent":true},{"level":"given","type":"any"}]}
@@ -40,6 +41,7 @@
       "axes": ["na","ties","constant","single","smallN","largeN","scaleHuge","scaleTiny","pow2","offset","outlier","weights0","weightsExtreme","weightsFrac","separation","singular","optionsCombined"],
       "groups": [["family","nAGQ"],["family","link"]],
       "factors": {
+        "naAction": {"levels":[{"level":"default","absent":true},{"level":"exclude","eq":["exclude"]},{"level":"fail","eq":["fail"]},{"level":"omit","eq":["omit"]}]},
         "family": {"levels":[{"level":"default","absent":true},{"level":"Gamma","eq":["Gamma"]},{"level":"binomial","eq":["binomial"]},{"level":"gaussian","eq":["gaussian"]},{"level":"inverse.gaussian","eq":["inverse.gaussian"]},{"level":"poisson","eq":["poisson"]}]},
         "link": {"levels":[{"level":"default","absent":true},{"level":"1/mu^2","eq":["1/mu^2"]},{"level":"cauchit","eq":["cauchit"]},{"level":"cloglog","eq":["cloglog"]},{"level":"identity","eq":["identity"]},{"level":"inverse","eq":["inverse"]},{"level":"log","eq":["log"]},{"level":"logit","eq":["logit"]},{"level":"probit","eq":["probit"]},{"level":"sqrt","eq":["sqrt"]}]},
         "weights": {"levels":[{"level":"default","absent":true},{"level":"string","type":"string"},{"level":"given","type":"any"}]},
@@ -171,6 +173,7 @@
       "axes": ["na","ties","constant","single","smallN","largeN","scaleHuge","scaleTiny","pow2","offset","outlier","weights0","weightsExtreme","weightsFrac","singular","optionsCombined"],
       "groups": [],
       "factors": {
+        "naAction": {"levels":[{"level":"default","absent":true},{"level":"exclude","eq":["exclude"]},{"level":"fail","eq":["fail"]},{"level":"omit","eq":["omit"]}]},
         "link": {"levels":[{"level":"default","absent":true},{"level":"cauchit","eq":["cauchit"]},{"level":"cloglog","eq":["cloglog"]},{"level":"logit","eq":["logit"]},{"level":"loglog","eq":["loglog"]},{"level":"probit","eq":["probit"]}]},
         "threshold": {"levels":[{"level":"default","absent":true},{"level":"equidistant","eq":["equidistant"]},{"level":"flexible","eq":["flexible"]},{"level":"symmetric","eq":["symmetric"]},{"level":"symmetric2","eq":["symmetric2"]}]},
         "weights": {"levels":[{"level":"default","absent":true},{"level":"string","type":"string"},{"level":"given","type":"any"}]},
@@ -199,6 +202,7 @@
       "axes": ["na","ties","constant","single","smallN","largeN","scaleHuge","scaleTiny","pow2","offset","outlier","weights0","weightsExtreme","weightsFrac","singular","optionsCombined"],
       "groups": [],
       "factors": {
+        "naAction": {"levels":[{"level":"default","absent":true},{"level":"exclude","eq":["exclude"]},{"level":"fail","eq":["fail"]},{"level":"omit","eq":["omit"]}]},
         "ties": {"levels":[{"level":"default","absent":true},{"level":"breslow","eq":["breslow"]},{"level":"efron","eq":["efron"]}]},
         "weights": {"levels":[{"level":"default","absent":true},{"level":"string","type":"string"},{"level":"given","type":"any"}]},
         "contrasts": {"levels":[{"level":"default","absent":true},{"level":"given","type":"any"}]},

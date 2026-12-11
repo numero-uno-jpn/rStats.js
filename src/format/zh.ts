@@ -392,6 +392,8 @@ const messages: Record<string, string> = {
   coefficients: "系数:",
   fStatistic: "F 统计量: {value}，自由度为 {numdf} 和 {dendf}，p 值: {p}",
   formula: "公式: {formula}",
+  naDeleted: "(因缺失值删除了 {n} 个观测)",
+  naDeleted1: "(因缺失值删除了 {n} 个观测)",
   familyLink: "分布族: {family}(连接函数: {link})",
   warnings: "警告:",
   values: "{n} 个值",

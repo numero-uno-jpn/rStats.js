@@ -392,6 +392,8 @@ const messages: Record<string, string> = {
   coefficients: "Coeficientes:",
   fStatistic: "estadístico F: {value} con {numdf} y {dendf} gl, valor p: {p}",
   formula: "Fórmula: {formula}",
+  naDeleted: "({n} observaciones eliminadas por valores faltantes)",
+  naDeleted1: "({n} observación eliminada por valores faltantes)",
   familyLink: "Familia: {family} (enlace: {link})",
   warnings: "Advertencias:",
   values: "{n} valores",

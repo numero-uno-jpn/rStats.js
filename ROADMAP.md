@@ -29,6 +29,12 @@ against R and are not a priority.
 
 ## Status
 
+1.43.0: missing values: R's `na.action` ("omit", "exclude", "fail") on 24 fitting functions and the formula
+forms of 13 tests, `naResid`, missing group labels dropped as R drops an NA of a factor, missing values in data frames,
+new data and time series; comparisons with R on covering arrays of the placement of missing values (4664 cases);
+the analysis guide's chapter 14. Left as candidates: R's acceptance of NAs at the ends of a series in `decompose`,
+`thetaf` and `pp.test` (D1443), and `na.interp`'s interpolation with several missing values (D1444, unresolved).
+
 1.42.1: a review of glm's iterations: where the halving of a step fails the fit is the previous iterate, no
 halving after the rank of the step falls (separated data), a `maxit` between 0 and 1 runs one iteration; the negative
 binomial family on covering arrays of glm's options; D1419 turned out to be R's rounding.

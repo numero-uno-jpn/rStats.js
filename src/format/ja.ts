@@ -390,6 +390,8 @@ const messages: Record<string, string> = {
   coefficients: "係数:",
   fStatistic: "F 統計量: {value} (自由度 {numdf} と {dendf})、p 値: {p}",
   formula: "式: {formula}",
+  naDeleted: "(欠測値のため {n} 個の観測を除外)",
+  naDeleted1: "(欠測値のため {n} 個の観測を除外)",
   familyLink: "分布族: {family} (リンク関数: {link})",
   warnings: "警告:",
   values: "{n} 個の値",

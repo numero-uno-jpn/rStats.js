@@ -1336,7 +1336,7 @@
       "classSource": "manual",
       "bug": {
         "verdict": "suspected",
-        "basis": "the outside reader's formula of the deviance (experiments/glmnb142-chatgpt-answer2.md, 2) and R's outputs: deviance 0.693 at a perfect fit of 0.5, negative deviances"
+        "basis": "the outside reader (experiments/glmnb142-chatgpt-answer3.md: the deviance takes y log(max(1, y)/mu), no earlier report, unchanged in 7.3-66) and probe 8: the unit deviance at mu = y is 0.693 at y = 0.5, a saturated fit has deviance 2.03"
       },
       "reports": [
         "R075"
@@ -1344,7 +1344,9 @@
       "evidence": [
         "experiments/glmnb142-log.md",
         "experiments/fuzz1351-regression-glmnb.json",
-        "experiments/glmnb142-chatgpt-answer2.md"
+        "experiments/glmnb142-chatgpt-answer2.md",
+        "experiments/glmnb142-chatgpt-answer3.md",
+        "experiments/glmnb142-probe8.txt"
       ],
       "followUp": [],
       "review": {

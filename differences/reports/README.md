@@ -2,7 +2,7 @@
 
 Generated from differences/reports.json by `node scripts/differences.mjs render`; do not edit. One page per report: the text to send, its grounds, the record of the submission and of the answers. The workflow: [../README.md](../README.md#the-workflow).
 
-## draft (45)
+## draft (46)
 
 a draft exists; not sent
 
@@ -53,15 +53,15 @@ a draft exists; not sent
 | [R072](R072.md) | MASS | theta.ml, theta.md, theta.mm with a fitted model | e-mail: the maintainer of MASS (Brian Ripley, address in DESCRIPTION) |  | D1407 |
 | [R073](R073.md) | MASS | theta.md | e-mail: the maintainer of MASS (Brian Ripley, address in DESCRIPTION) |  | D1408 |
 | [R074](R074.md) | MASS | theta.ml | e-mail: the maintainer of MASS (Brian Ripley, address in DESCRIPTION) |  | D1406 |
+| [R075](R075.md) | MASS | negative.binomial()$dev.resids, glm.nb | e-mail: the maintainer of MASS (Brian Ripley, address in DESCRIPTION) |  | D1409 |
 
-## candidate (2)
+## candidate (1)
 
 worth reporting; nothing drafted or decided yet
 
 | Report | Package | Component | Send to | Submitted | Entries |
 |---|---|---|---|---|---|
 | [R067](R067.md) | TOSTER | boot_t_TOST (the studentized resampled statistic) |  |  | D1082 |
-| [R075](R075.md) | MASS | negative.binomial()$dev.resids, glm.nb |  |  | D1409 |
 
 ## sent (11)
 

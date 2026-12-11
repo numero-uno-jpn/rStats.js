@@ -1,0 +1,31 @@
+# 1.43.0 review fixes, probe 2: lda with a matrix x and a missing value, under each na.action (the matrix form's
+# behaviour), and glm/lm with a matrix predictor and weights (the record of the rows left out).
+suppressPackageStartupMessages(library(MASS))
+show <- function(label, expr) cat(label, ":", tryCatch(paste(format(expr, digits = 10), collapse = " "), error = function(e) paste("ERROR:", substr(conditionMessage(e), 1, 100))), "\n")
+X <- cbind(a = c(1.2, 2.3, 3.1, 4.1, 5.0, 6.2, 7.1, 8.3, 9.0, 10.4), b = c(2.0, 1.9, 4.2, 3.1, 6.4, 5.3, 7.9, 6.4, 10.1, 8.8))
+g <- factor(rep(c("p", "q"), 5))
+Xn <- X; Xn[3, 1] <- NA
+gn <- g; gn[6] <- NA
+show("lda complete", coef(lda(X[-3, ], g[-3])))
+show("lda NA default", coef(lda(Xn, g)))
+show("lda NA omit", coef(lda(Xn, g, na.action = na.omit)))
+show("lda NA exclude", coef(lda(Xn, g, na.action = na.exclude)))
+show("lda NA fail", coef(lda(Xn, g, na.action = na.fail)))
+show("lda gNA default", coef(lda(X, gn)))
+show("lda gNA omit", coef(lda(X, gn, na.action = na.omit)))
+show("lda gNA fail", coef(lda(X, gn, na.action = na.fail)))
+show("lda complete -6", coef(lda(X[-6, ], g[-6])))
+show("lda omit na.action attr", as.vector(attr(lda(Xn, g, na.action = na.omit), "na.action")))
+show("lda omit names", names(lda(Xn, g, na.action = na.omit)))
+show("lda omit predict nrow", nrow(predict(lda(Xn, g, na.action = na.omit))$posterior))
+show("lda exclude predict nrow", nrow(predict(lda(Xn, g, na.action = na.exclude))$posterior))
+show("lda omit CV class", as.character(lda(Xn, g, na.action = na.omit, CV = TRUE)$class))
+show("lda exclude CV class", as.character(lda(Xn, g, na.action = na.exclude, CV = TRUE)$class))
+y <- c(2.0, 2.9, 4.2, 5.1, 6.4, 7.3, 7.9, 9.4, 10.1, 11.8)
+w <- c(1, 1, 1, 1, 0, 1, 1, 1, 1, 1)
+Xa <- Xn[, 1, drop = FALSE]
+f <- glm(y ~ Xa, weights = w, family = poisson, na.action = na.exclude)
+show("glm matrix weights exclude na.action", as.vector(na.action(f)))
+show("glm matrix weights exclude resid", residuals(f))
+show("glm matrix weights exclude hat", hatvalues(f))
+show("glm matrix weights fail complete", coef(glm(y ~ X[, 1], weights = w, family = poisson, na.action = na.fail)))

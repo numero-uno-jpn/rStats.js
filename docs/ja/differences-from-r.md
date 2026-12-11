@@ -20,13 +20,13 @@ R の誤りかどうかの判定・R やパッケージの作者への報告・�
 ほかの分野は「関連」に、比べている R のパッケージ、R の誤りでは判定と報告とともに書きます)。値を比べる行には、R の値、
 計算した場合は真の値、rStats.js の値を書きます。
 
-- [R の誤り](#r-bug) (111)
-- [R が失敗し、rStats.js は値を返す場合](#r-fails) (377)
+- [R の誤り](#r-bug) (117)
+- [R が失敗し、rStats.js は値を返す場合](#r-fails) (384)
 - [R が不正確で、rStats.js のほうが真値に近い場合](#r-inaccurate) (222)
-- [意図的な違い](#design-choice) (596)
-- [R に合わせた挙動](#matched) (48)
+- [意図的な違い](#design-choice) (610)
+- [R に合わせた挙動](#matched) (49)
 - [対応していないもの](#unsupported) (34)
-- [補足](#note) (32)
+- [補足](#note) (33)
 - [付録 A: 補足と参照](#appendix-a)
 - [付録 B: 例](#appendix-b)
 
@@ -57,6 +57,7 @@ R (またはパッケージ) の結果や式が誤っている。rStats.js は�
 | 番号 | 版 | 対象 | 違い | 関連 |
 |---|---|---|---|---|
 | D1190 | 1.35.1 | 整数でない下限を持つ計数値管理図の OC 曲線 | (`ocCurves`, 1.35.1): qcc の beta は、小数の限界での P(X ≤ UCL) − P(X ≤ LCL − 1) なので、floor(LCL) を管理状態として数えます。管理図が信号を出す度数 (LCL 4.33 に対して 4) が検出されないと数えられます (p = 0.05、n = 20 で 0.00257 に対して beta 0.0159)。rStats.js の管理状態の度数は ceiling(LCL) から floor(UCL) です。 | R: qcc; R の誤り: 疑い |
+| D1445 | 1.35.1 | use "everything" での欠測のある変数を含む行列の cor | (`cor`、1.43.0): R は欠測のある列 (値がすべて欠測の列も。その列の他の要素は NA、`use = "pairwise.complete.obs"` ではそこが NA) でも対角に 1 を置きます。rStats.js は列の組に欠測があれば、対角も含めて NaN にします。experiments/fuzz1351-na-matrix.R (1.43.0)。 | R の誤り: 疑い |
 
 <a id="r-bug-data-frames"></a>
 
@@ -100,6 +101,7 @@ R (またはパッケージ) の結果や式が誤っている。rStats.js は�
 | D1317 | 1.35.1 | n1 ≠ n2 の対応のある要約統計量 | (TOSTER 方式の検定, 1.35.1): TOSTER の t 検定は小さいほうの n を使います ("Unequal number of pairs; using smallest n") が、標準化された差は n1 を使います (t 検定の df 19 に対して df 39)。rStats.js は全体で小さいほうの n を使います。 | R: TOSTER; R の誤り: 疑い |
 | D1328 | 1.35.1 | 段階的減少の傾向検定での最初の用量の置換 p 値 | : PMCMRplus は対立仮説にかかわらず min(1, 2 P(Z ≥ z)) をとり、負の統計量ではすべて 1 になります。rStats.js は両側の正規 p 値 2Φ(−\|z\|) を返します (文書化済み)。 | R: PMCMRplus; R の誤り: 疑い |
 | D1353 | 1.35.1 | ブートストラップを使った 2 つの ROC 曲線の検出力 | (`powerRocTest`, 1.35.1): pROC はブートストラップを 1 回だけ引き (その次の一様乱数は最初の曲線の var の後のもの)、差の分散は負または外れています (検出力は "NaNs produced" とともに NaN)。rStats.js は var、var、cov をブートストラップします。 | R: pROC; R の誤り: 疑い |
+| D1431 | 1.35.1 | 欠測のある DescTools の JonckheereTerpstraTest | (`jonckheereTest`、1.43.0): x や群に NA があると p 値が負になります(-1.74、-0.17。正確な分布が欠測の観測も数える)。rStats.js は欠けた組を除き、p 値はそれらを除いたデータの p 値と同じです。experiments/fuzz1351-na-group.R (1.43.0)。 | R: DescTools; R の誤り: 疑い |
 
 <a id="r-bug-multiple-comparisons"></a>
 
@@ -223,6 +225,7 @@ R (またはパッケージ) の結果や式が誤っている。rStats.js は�
 | D1391 | 1.38.0 | 文字列の予測変数と laplace の naiveBayes | (`naiveBayes`、1.38.0): e1071 1.7.17 は条件つき確率を (度数 + laplace) / (n + laplace × 水準の数) で平滑化しますが、文字列の列 (因子でない) では水準の数を 0 とするので、ある級での確率の和が 1 を超えます (1.5 の例も)。因子と論理値は説明どおりです。rStats.js は文字列の列を、その異なる値を水準とする因子と同じに平滑化します。 | R: e1071; R の誤り: 確定 |
 | D1393 | 1.38.0 | データの外に区切りを返す classInt の fisher | (`classIntervals`、1.38.0): 小さな値 (1e-5 程度、同順位・外れ値あり、largeN で標本化) で、classInt 0.4.11 の fisher は区切り 0, 5.0e30, -5.0e30, -5.7e-6, 3.8e-4 を返しました。順序が乱れ、データから遠く外れています。rStats.js は同じ標本の最適な区切りを返します。 | R: classInt; R の誤り: 確定 |
 | D1400 | 1.38.0 | 1e300 や 1e-300 付近での classInt の bclust | (`classIntervals`、1.38.0): 1e300 付近では hclust が無限大の距離で 2 回止まり、R のメモリが壊れたまま残ります。後の `gc()` で R が abort します (x86_64 の R 4.6.2、classInt 0.4.11、e1071 1.7.17。classInt が渡す jitter した111 個の値では、e1071 の `bclust` 単独でも起きます。報告 R070)。1e-300 付近では距離が 0 になり、"bclust failed after jittering" で失敗します。rStats.js は区切りを返します。 | R: classInt, e1071; R の誤り: 確定; 報告: R070 |
+| D1449 | 1.43.0 | 行列に na.omit・na.exclude を渡した MASS の lda | (`lda`、1.43.0): x かグループに欠損があると、`lda(x, grouping, na.action = na.omit)` と `na.exclude` は ("groups p q are empty" の警告の後に) "non-conformable arrays" で止まり、predict を通しても同じです。`na.fail` は "missing values in object"、既定は "infinite, NA or NaN values in 'x'" です。rStats.js の行列の形は "omit" と"exclude" で欠けた行を除き ("exclude" では埋め)、naAction なしと "fail" では R と同じエラーです。experiments/na143-review-probe2.R。 | R: MASS; R の誤り: 疑い |
 
 <a id="r-bug-time-series"></a>
 
@@ -247,6 +250,8 @@ R (またはパッケージ) の結果や式が誤っている。rStats.js は�
 | D1249 | 1.35.1 | 観測が 1 つ、または定数の応答での cvLm | (`cvLm`, 1.35.1): 観測が 1 つのとき、自由度調整済み R² は rStats.js では NaN (残差の自由度がない)、R では 0 です。R の QR が厳密に当てはめない定数の応答 (1e8 に定数を加えたもの、2^-k の倍数、1e-300 付近の値) では、rStats.js の残差は 0 (CV 0、基準 −Inf、自由度調整済み R² は NaN で summary.lm の警告つき。厳密な定数での R と同じ) ですが、R の残差は丸めの雑音 (有限の基準) か、1e300 付近ではオーバーフローします。 | R: R 本体; R の誤り: 疑い |
 | D1251 | 1.35.1 | h が 1 未満の fourier | (`fourier`, 1.35.1): rStats.js ではエラーです。R の行 n + 1 から n + h は逆順に数えます (h = 0 では行 n + 1 と n、h = −1 では 3 行)。 | R: R 本体; R の誤り: 疑い |
 | D1252 | 1.35.1 | lambda·z + 1 < 0 での invBoxCox のバイアス調整 | (`invBoxCox`, 1.35.1): rStats.js の b (1 + fvar (1 − lambda) / (2 (lambda z + 1)²)) は、符号を保つ逆変換の Taylor 調整です。R は b^(2 lambda) で割りますが、その符号は 2 lambda が奇数のとき誤りで、小数のとき NaN です (lambda 1.5、z = −3: R は −2.3287、rStats.js は −2.2817、調整なしは −2.3052)。 | R の誤り: 疑い |
+| D1441 | 1.35.1 | 欠測のあるデータの fft | (`fft`、1.43.0): R の `fft` は一部の周波数 (48 のうち 2 つ、-7.524) で有限の値を、他で NA を返します。離散フーリエ変換のどの係数もすべての値によるので、rStats.js はすべて NaN を返します。experiments/fuzz1351-na-ts.R (1.43.0)。 | R: R 本体; R の誤り: 疑い |
+| D1442 | 1.35.1 | 端の誤差が欠測の dm.test | (`dmTest`、1.43.0): forecast の `dm.test` は欠測の差を自己共分散から除きますが、その和を割る数と小標本の補正に欠測を含む長さ (n) を使い、統計量は観測された k 個の差のものの sqrt(k / (k - 1)) 倍になります (k = 47 で 4.93 に対し4.98)。rStats.js は観測された差を使います (meanf の D0807 と同じ)。experiments/fuzz1351-na-ts.R (1.43.0)。 | R: forecast; R の誤り: 疑い |
 
 <a id="r-bug-smoothing"></a>
 
@@ -262,6 +267,7 @@ R (またはパッケージ) の結果や式が誤っている。rStats.js は�
 | D1219 | 1.35.1 | 3 つの値での smooth の種類 "3" | (`tukeySmooth`, 1.35.1): R の Tukey の端の規則はベクトルの外を読みます (`smooth(c(559.78, 18, 12), "3")` は最初の端で 54 = 3 × 18 − 2 × 0 を返し、ほかの実行では端を残す)。rStats.js は 3 つの値の端を残します。 | R: R 本体; R の誤り: 疑い |
 | D1220 | 1.35.1 | 評価が (0, 1) の loess.smooth | (`loessSmooth`, 1.35.1): R は x を 1 つ返し y は返しません。rStats.js はその x での当てはめを返します (seq の切り上げ)。 | R: R 本体; R の誤り: 疑い |
 | D1224 | 1.35.1 | deriv = −1 での周期スプラインの predict | : R は "segfault from C stack overflow" で終わります (R069 として報告)。rStats.js の `predictSpline` は、0 から 3 の外の deriv を、R がほかの種類で行うのと同じく拒否します ("'deriv' must be between 0 and 3")。 | R の誤り: 確定; 報告: R069 |
+| D1440 | 1.35.1 | na.action "na.omit" の runmed | (`runmed`、1.43.0): R の説明では欠測を除いて移動中央値を計算し NA を戻しますが、既定の`endrule = "median"` では端の近くの値が、残った値の `runmed` と違います (9.386 と 9.386 に対し 9.545 と 9.6245。端の規則が NAのある系列を見ているようです。`endrule = "keep"` では一致、experiments/na143-probe4.R)。rStats.js は残った値の `runmed` に NaNを戻したものを返します。experiments/fuzz1351-na-ts.R (1.43.0)。 | R: R 本体; R の誤り: 疑い |
 
 <a id="r-bug-linear-algebra"></a>
 
@@ -361,6 +367,7 @@ R (またはパッケージ) の結果や式が誤っている。rStats.js は�
 | D1123 | 1.35.1 | 形状または非心度が非常に大きいときの非心ベータ分布の密度 | (`dbeta`, 1.35.1): 形状が 1e10 以上のとき、R は x = 0 または 1 で NaN になりますが、密度は 0 です (`dbeta(1, 21.2, 1.2e69, ncp = 52531)`)。また ncp が 1e100 を超えると、R はすべての x で NaN になりますが、対数密度は約 −ncp (1 − x) / 2 です (rStats.js は x = 0.75、ncp = 1.18e177 で −1.4694e176)。D0363 および D0036 と同じです。 |  |
 | D1138 | 1.35.1 | a · b がオーバーフローするときの extraDistr のクマラスワミ分布の密度 | (`dkumar`, 1.35.1): NaN を返し (`dkumar(c(0, 0.5, 1), 2.59e290, 1.28e131)`)、a > 1 で密度が 0 になる 0 でも NaN です。rStats.js は値を返します。 | R: extraDistr |
 | D1140 | 1.35.1 | x = a = c での extraDistr の三角分布の分布関数 | (`ptriang`, 1.35.1): 確率が 0 なのに NaN (0/0、`ptriang(0, 0, 1, 0)`) を返します。rStats.js は 0 (対数尺度では −Inf) を返します。 | R: extraDistr |
+| D1422 | 1.35.1 | 欠測の分位点の psmirnov | (`psmirnov`、1.43.0): R の `psmirnov` は `q` に NA や NaN があると止まります ("missing value where TRUE/FALSE needed")。rStats.js はその要素に NaN を、ほかの要素に確率を返します。R の `pnorm` などの分布関数と同じ扱いです。experiments/fuzz1351-na-elem.R (1.43.0)。 | R: R 本体 |
 
 <a id="r-fails-random-numbers"></a>
 
@@ -430,6 +437,8 @@ R (またはパッケージ) の結果や式が誤っている。rStats.js は�
 | D1188 | 1.35.1 | 欠測値と目標値がある管理図の processCapability | (`processCapability`, 1.35.1): qcc は停止します ("missing value where TRUE/FALSE needed")。LSL = USL = 目標値で標準偏差が 0 のときも同じです。rStats.js は欠測値を除外します。 | R: qcc |
 | D1191 | 1.35.1 | サイズを超える度数がある p 管理図の OC 曲線 | (`ocCurves`, 1.35.1): qcc はプロットで停止します ("'x' and 'y' lengths differ"、二項分布からの NaN を伴う)。rStats.js は有効な度数の曲線を返します。 | R: qcc |
 | D1192 | 1.35.1 | 中心、共分散、または newdata を与えた type が T2 の mqcc | (`mqcc`, 1.35.1): qcc は停止し ("'names' attribute must be the same length as the vector")、1e-300 付近のデータの共分散は R の solve で "exactly singular" になります。rStats.js は管理図を返します。 | R: qcc |
+| D1424 | 1.35.1 | 欠測のあるデータの lowess と loess.smooth | (`lowess`・`loessSmooth`、1.43.0): R の `lowess` は y の NA を扱いません(並べた y を NA のまま、平滑化せずに返す)。`loess.smooth` は 2 値しか残らないと警告 ("span too small") とともに 0 を返します。rStats.js の `lowess` は止まり ("'y' contains missing values")、`loessSmooth` は残った値に当てはめます。experiments/fuzz1351-na-vec.R (1.43.0)。 | 平滑化; R: R 本体 |
+| D1428 | 1.35.1 | 欠測のある qcc の個々の値の管理図 | (`qcc`、1.43.0): qcc の `type = "xbar.one"` は値が 1 つ欠測すると中心・標準偏差・管理限界を NA にします。rStats.js は欠測を中心と移動範囲から除きます。experiments/fuzz1351-na-vec.R (1.43.0)。 | R: qcc |
 
 <a id="r-fails-data-files"></a>
 
@@ -486,6 +495,7 @@ R (またはパッケージ) の結果や式が誤っている。rStats.js は�
 | D1321 | 1.35.1 | R のコードが停止する free1way | (`free1way`, 1.35.1): R の Newton 反復は失敗し ("step size ... has reduced below minstepsize")、最大値の手前で停止し、1e8 の重みでは開始点で止まります。打ち切りのある応答で exact = TRUE は停止します ("invalid 'times' argument")が、rStats.js は "cannot compute exact permutation distribution in free1way" と警告して (3 群での R と同じ)、漸近分布を使います。また歩みのないブロックでは R は停止しますが ("argument must be coercible to non-negative integer")、rStats.js はそれを除外します (シフトについての情報を持たないため)。 | R: R 本体 |
 | D1352 | 1.35.1 | 予測変数に欠測値がある 1 つの応答の 2 つの ROC 曲線の共分散 | (`covRoc`, 1.35.1): rStats.js は (rocTest や pROC の roc.test と同じく) 完全な観測で曲線を対にします。pROC の cov は停止する ("incompatible dimensions"、"subscript out of bounds") か、曲線をそのまま取ります (完全な症例での値が rStats.js の 1.1185e-4 のところ、1.6835e-4)。 | R: pROC |
 | D1366 | 1.35.1 | R が停止または収束しない場合の TOSTER のブートストラップ検定と Wilcoxon 検定 | (`bootTTOST`, `wilcoxTOST`; 1.35.1): TOSTER は停止します (eqbound_type が SMD のとき "'mu' must be a single number"、その分位点で "'partial' index 0 outside bounds"、"missing values and NaN's not allowed"、"missing value where TRUE/FALSE needed")。また 0 と同順位を含む 1e300 程度のデータでは、R の正規近似の区間の根探索 (絶対許容誤差 1e-4) が 1000 回の反復で収束せず、0 での跳びの付近のどこかで停止します (限界が −2.46e58 になります。尺度 1 では 8.8e-5 です)。rStats.js は結果を返します。 | R: TOSTER |
+| D1426 | 1.35.1 | TOSTER の log_TOST と pracma の barylag は欠測で止まる | (`logTOST`・`barylag`、1.43.0): `log_TOST` は x や y に NA が1 つでもあると止まります ("missing value where TRUE/FALSE needed")。TOSTER の `t_TOST` と `wilcox_TOST` は除きます。`barylag` は節点が欠測だと止まります。rStats.js の `logTOST` は `tTOST` と同じく欠測を除き、`barylag` は NaN を返します。experiments/fuzz1351-na-vec.R (1.43.0)。 | 数値計算; R: TOSTER, pracma |
 
 <a id="r-fails-multiple-comparisons"></a>
 
@@ -496,6 +506,7 @@ R (またはパッケージ) の結果や式が誤っている。rStats.js は�
 | D0267 |  | 1e±150 程度のデータでの `t.test`、`gamesHowellTest`、`cohensD`、ICC の二元配置の限界の Welch 自由度 | **R:** NaN (標準誤差の 4 乗)<br>**rStats.js:** 尺度によらず同じ自由度 | 効果量・検出力・標本サイズ |
 | D0887 | 1.28.0 | R が止まるか NA を返す所 | 2 群では kwManyOneConoverTest・williamsTest・shirleyWilliamsTest ("subscript out of bounds")と frdManyOneNemenyiTest ("'sigma' not specified") の代わりに 1 つの比較を計算します。scheffeTest・williamsTest で 1 例だけの群は (R はすべて NA) 併合分散から外します。群のラベルは文字列でも受け付けます (R は "all group levels must be finite")。群の中が一定の場合、scheffeTest・scheffePostHoc・williamsTest はエラーです (tukeyTest と同じく「併合した群内分散が 0」。R は Inf)。ブロック計画の欠測は分かりやすいメッセージのエラーです (R は dimnames についてのエラー)。 | R: R 本体 |
 | D1326 | 1.35.1 | 退化した群での多重比較 | (`tukeyTest`、`dunnTest` とそのほかの PMCMRplus 方式の検定, 1.35.1): 統計量が NaN のとき、mvtnorm は停止します ("'upper' (or 'lower') not specified or contains NA")。PMCMRplus のスチューデント化された範囲の p 値は、Welch の自由度が 2 未満のとき NaN になります。その tukeyTest は、値が 1 つの群があるとすべてで NA を返します (rStats.js はほかの群の分散を併合します)。dunn.test はすべての値が等しいと停止します。rStats.js は統計量と p 値を返します (定義されないところでは NaN)。 | R: PMCMRplus, dunn.test, mvtnorm |
+| D1430 | 1.35.1 | 値がすべて欠測の群 | (`pairwiseTTest`・`pairwiseWilcoxTest`・`kwManyOneDunnTest`・`dunnettTest`・`kwManyOneConoverTest`・`williamsTest`・`shirleyWilliamsTest`、1.43.0): R は値のない群の水準を残します。`pairwise.t.test` はすべての比較を NA にし (併合した標準偏差が NA)、`pairwise.wilcox.test` と PMCMRplus の多対一の検定は止まります ("not enough 'y' observations"、"subscript out of bounds")。rStats.js はその群を、ラベルが欠測のときと同じく除き、残りを比べます。experiments/fuzz1351-na-group.R (1.43.0)。 | R: PMCMRplus |
 
 <a id="r-fails-effect-sizes-and-power"></a>
 
@@ -557,6 +568,7 @@ R (またはパッケージ) の結果や式が誤っている。rStats.js は�
 | D0384 |  | 小さな単位の説明変数を含む lmerTest の `anova(fit, type = 1)` (type 2 も)。例: <code>lmer(y ~ x1 + I(x2 * 1e-6) + (1 &#124; g))</code> | **R:** x1 の type I の F が type II の F になる (13.96 が 14.45)。Doolittle 分解のピボットと要素を、データの単位のまま 1e-6 と比べるため。lmerTest のバグ (R 4.5.2 で実行して確認)<br>**rStats.js:** 単位によらず同じ検定 (分解を、対角を 1 に正規化した交差積行列で行う) | 混合モデル; R: lmerTest |
 | D1260 | 1.35.1 | 応答が欠測の当てはめの seContrast | (`seContrast`, 1.35.1): R のデータの行にわたる群は、当てはめの行と一致しません ("'qr' and 'y' must have the same number of rows")。rStats.js は当てはめの行で群をとります (その値はその行を除いたデータのものです)。 | R: R 本体 |
 | D1304 | 1.35.1 | 1 から遠い応答での aovEz | (`aovEz`, 1.35.1; D0733 と同じ): car と afex は失敗する ("infinite or missing values in 'x'" (1e300 付近)、"residual sum of squares is 0") か、絶対許容誤差で判定します (2^-20 による厳密なスケーリングで、rStats.js の GG 補正済みの 1.53 に対して R の未補正の df は 2。1e-300 付近では R の F は NaN)。rStats.js の結果は応答を再スケーリングしたものの結果であり、残差 0 の検査は相対です。 | R: afex, car |
+| D1439 | 1.35.1 | 新しい値の欠測で R が止まる予測 | (`predictSmoothSpline`・`predictBasis`・`multinomPredict`、1.43.0): R の`predict.smooth.spline` は x に NA が 1 つでもあると止まり ("missing value where TRUE/FALSE needed"、"vector size cannot be NA")、`bs` の基底の `predict` は新しい x がすべて NA だと、nnet の `predict.multinom` は新しい行がすべて欠測を含むと止まります("subscript out of bounds")。rStats.js はその行に NaN を返します。R の他の予測が NA を返すのと同じです。experiments/fuzz1351-na-newdata.R (1.43.0)。 | 回帰, 平滑化; R: nnet |
 
 <a id="r-fails-generalized-linear-models"></a>
 
@@ -617,6 +629,7 @@ R (またはパッケージ) の結果や式が誤っている。rStats.js は�
 | D1297 | 1.35.1 | R が停止またはクラッシュする場合の rq | (`rq`、`rqSummary`、`rqPredict`; 1.35.1): 重みが他の 1e8 倍のとき、R の単体法は フルランクの計画を特異と判定します ("Singular design matrix")。nid または direct の区間は、行が少ない定数または同順位の応答で "singular matrix in 'backsolve'" で停止します。厳密に当てはまる定数の応答の順位区間は停止します ("NA/NaN/Inf in foreign function call (arg 23)")。type が "percentile" で区間なしの predict.rq は R をクラッシュさせます。rStats.js は当てはめ、区間 (順位統計量が臨界値に届かないところでは無限)、予測を返します。 | R: R 本体 |
 | D1301 | 1.35.1 | 別名の係数または残差の自由度がない tobit の当てはめの summary | (`tobitSummary`, 1.35.1): AER の summary.tobit は Wald 検定で失敗します ("there are aliased coefficients in the model"、"residual df = 0")。rStats.js は推定可能な係数の表と Wald 検定を返します。 | R: AER |
 | D1302 | 1.35.1 | 極端な単位の x または 1e8 + x での betareg | (`betareg`, 1.35.1): R の開始値の optim は失敗する ("non-finite value supplied by optim"、"missing value where TRUE/FALSE needed") か、その共分散が正定値になりません ("the leading minor of order 2 is not positive")。rStats.js は x の単位にもシフトにも依存しません。 | R: betareg |
+| D1435 | 1.35.1 | 欠測の共変量で止まる geepack | (`geeglm`、1.43.0): 共変量・因子・クラスタの変数に NA があると、geeglm は既定のna.omit でも止まります ("nrow(zsca) and length(y) not match"。応答の NA は除く)。rStats.js は欠けた行を除きます。experiments/fuzz1351-na-model.R (1.43.0)。 | R: geepack |
 
 <a id="r-fails-mixed-models"></a>
 
@@ -1241,6 +1254,7 @@ rStats.js が意図して R と違う: 入出力、既定値、より厳しい�
 | D0952 | 1.34.0 | `pmvnorm`・`pmvt`・`qmvnorm`・`qmvt` の `maxpts` | はランダムシフト 1 つあたりの最大点数です (12 シフト。既定は約 83,000 で総数 1e6)。mvtnorm の `maxpts` は関数値の総数の上限です (既定 25,000)。同じ数なら rStats.js の予算は 12 倍です。 | R: mvtnorm |
 | D1120 | 1.35.1 | maxpts が 1000 未満のときの、上側の裾の奥での 2 次元の pmvt | (`pmvt`, 1.35.1; 制限事項): 確率が 1e-11 から 1e-8 のとき、rStats.js の準モンテカルロは 64 から 100 点のシフトで、裾を担うカイ因子の小さな値を取りこぼし、値も誤差推定も小さすぎます (R の 3.94e-11 に対して 3.2e-13 で、誤差推定は 7.7e-13。maxpts が 1e6 では 3.52e-11)。mvtnorm は 2 次元の t 分布を厳密に計算します。 | R: mvtnorm |
 | D1136 | 1.35.1 | extraDistr の分位点関数で [0, 1] のすぐ外の値のとき | (`qkumar`、`qlaplace` などすべて, 1.35.1): extraDistr は −1e-300 (または 1e-300 の log p) を台の端として扱い (`qkumar(-1e-300, 260.5, 0.0022, lower.tail = FALSE)` は 1、`qlaplace(1e-300, -19.4, log.p = TRUE)` は Inf)、一部では警告も出ます。rStats.js は R 自身の分位点関数と同じく NaN を返します。 | R: extraDistr |
+| D1421 | 1.35.1 | pbvnorm・gammainc・pbirthday・qbirthday の欠測の引数 | (`pbvnorm`・`gammainc`・`pbirthday`・`qbirthday`、1.43.0): rStats.js は NaN を返します。R の d・p・q 関数が欠測の引数に返すのと同じです。mvtnorm の `pmvnorm` は止まり("'lower' not specified or contains NA"、相関が NA なら "missing value where TRUE/FALSE needed")、pracma の `gammainc` も止まり("All arguments must be real numbers.")、R の `pbirthday` と `qbirthday` は人数や確率が欠測なら止まります ("NA/NaN argument"、"missing value where TRUE/FALSE needed")。experiments/fuzz1351-na-elem.R (1.43.0)。 | 特殊関数; R: mvtnorm, pracma |
 
 <a id="design-choice-random-numbers"></a>
 
@@ -1306,6 +1320,8 @@ rStats.js が意図して R と違う: 入出力、既定値、より厳しい�
 | D1185 | 1.35.1 | 意味のない入力での管理図 | (`qcc`、`cusum`、`ewma`、`processCapability`; 1.35.1): 値のない R または xbar 管理図の群 (qcc の範囲は警告つきで −Inf、rStats.js は NaN、sigma を推定する場合はエラー)、0 未満の std.dev、または 0 以下の nsigmas (qcc の ewma は絶対値をとって限界を入れ替え、その能力指標は NaN または符号が誤り)、1 群の cusum (qcc は 1 つの統計量に 2 つの値、0 と NaN を返す)、群のサイズを超える中心の np 管理図 (そこでは qcc の確率限界、rStats.js は NaN): rStats.js ではエラーまたは NaN です (D0401 と同じ)。 | R: qcc |
 | D1186 | 1.35.1 | sizes を指定した、群ごとに 1 つの値の cusum と ewma | : rStats.js は sigma を個々の値の方法 (既定は MR、SD。標準誤差ではサイズを使う) から取ります。qcc は値を xbar 管理図の群平均として扱い、群の方法 (既定は UWAVE-R) を 1 つの値の群に適用します (sigma は 0)。 | R: qcc |
 | D1217 | 1.35.1 | 欠測値のある lowess | (`lowess`, 1.35.1): rStats.js ではエラーです。R は NA を平滑化せずに入力を返します。 | R: R 本体 |
+| D1423 | 1.35.1 | 欠測を除くと残りが足りない | (`qqline`・`grubbsTest`・`moodTest`・`brunnerMunzelTest`・`cohensD`・`hedgesG`・`blandAltman`・`ns`・`pairwiseTTest`・`pairwiseWilcoxTest`、1.43.0): 欠測を除くと値が 0 個・1 個になる、または標本が空になるとき、R は NA・NaN や意味のない数を返します (すべて NA のデータの `qqline`、1 値の `grubbs.test`、空の標本の `mood.test` と lawstat の `brunner.munzel.test`、effectsize の `cohens_d` と `hedges_g`、組が 2 つ未満の BlandAltmanLeh、1 値の `ns`、群が 1 つしか残らない `pairwise.t.test` と `pairwise.wilcox.test` の空の表)。rStats.js は、欠測のない同じデータと同じくエラーで止まります (D0401)。experiments/fuzz1351-na-vec.R (1.43.0)。 | 一致度・信頼性・因子分析, 効果量・検出力・標本サイズ, 検定, 多重比較, 平滑化; R: BlandAltmanLeh, effectsize, lawstat |
+| D1429 | 1.35.1 | 欠損値のある ksmooth | (`ksmooth`、1.43.0): R の `ksmooth` は、ある評価点から先が NA になり (NA を最後に並べて x を整列するため)、その手前は値を返します。rStats.js は x か y が欠けた組を除きます (評価点の範囲は R の `range(x)` と同じく、欠けていないすべての x から取ります)。値は欠けていない組だけの値になります。experiments/fuzz1351-na-vec.R (1.43.0)。 | 平滑化; R: R 本体 |
 
 <a id="design-choice-data-frames"></a>
 
@@ -1320,6 +1336,7 @@ rStats.js が意図して R と違う: 入出力、既定値、より厳しい�
 | D0509 |  | `merge` と `cbind` | は列の名前が重なるとエラーにします。R は許しますが、列のオブジェクトでは同じ名前の列を2 つ持てないためです。 | 線形代数 |
 | D0649 |  | `subset` | 公開 API は `subset` と `na.action = "fail"` を提供しない。呼び出し前に行を抽出すること。欠損行は除外し、その数を `<k> cases omitted due to missing values` という `warnings` で返す。R はこの文を標準出力に表示するが、rStats.js では選択された API に従って warnings に格納する。 |  |
 | D1149 | 1.35.1 | 度数の列での pivotWider の values_fill | (長さの `pivotWider` と valuesFn, 1.35.1): values_fill が整数の列に変換できないとき、tidyr は停止します ("Can't convert from `fill` <double> to <integer> due to loss of precision")。rStats.js の列は数値なので、−1.5 の穴埋めが入ります。 | R: tidyr |
+| D1432 | 1.35.1 | 完全な行がない aggregate | (`aggregate`、1.43.0): 式の変数のどの行にも欠測があると、R は止まります ("no rows to aggregate")。rStats.js は行のないデータフレームを返します。experiments/fuzz1351-na-model.R (1.43.0)。 | R: R 本体 |
 
 <a id="design-choice-data-files"></a>
 
@@ -1448,6 +1465,7 @@ rStats.js が意図して R と違う: 入出力、既定値、より厳しい�
 | D0486 |  | `omega` | は 1 因子のとき、Schmid-Leiman 行列の群因子の列と群ごとの ω を厳密に 0 と返します。R は丸めの残差の平方根 (1e-8 ほど) を返します。群因子が 4 つ以上だと、データの最終ビットを変えるだけで R 自身の結果が最大 4e-11動くので、その程度で一致します (3 つまでは 1e-12)。 | R: R 本体 |
 | D0497 |  | `ICC` | (psych の `ICC`) は REML の経路で欠測した評価を受け付けます (1.35.0 から。交差したモデルの小さな REML で: D1071)。`lmer: false` では欠測のないデータが必要です (psych の ANOVA の経路は失敗するか意味のない表を返す)。すべての評価が等しいデータ、どの被験者の評価も同じデータはエラーです (psych では ICC -8e-16 のような丸め誤差)。被験者か評価者が 2 未満のときもエラーです。残差の平均平方がちょうど 0 のとき (評価者間の差が定数の評価) は F がInfinity、p が 0 で、ICC3、ICC3k とその区間は 1 です。そのとき ANOVA の経路では `aov` の警告 `essentially perfect fit for ‘1’: summary may be unreliable` を残します。lme4 の `boundary (singular) fit` のメッセージは警告にしません。ICC2k の区間は psych のもの (ICC2 の区間を Spearman-Brown で変換) で、`icc` の `unit: "average"` のもの (irr の、McGraw と Wong の式) ではありません: Shrout と Fleiss の 6 × 4 のデータで [0.0711, 0.9272] と [0.0394, 0.9286]。返すのは 6 行と平均平方、(1.35.0 から) 分散成分 (`variances`、psych の `lme`) だけで (`stats` の表、`summary` はない)、`check.keys` はありません。 | 線形モデルと分散分析; R: irr, lme4, psych |
 | D0524 |  | 1 から遠いデータ | double のサンドイッチが途中で溢れる・アンダーフローする場合 (重みが 2^±510 程度を超える、gaussian の glm の応答が 2^±256 を超える、x と y が同じ 1e±160 程度の単位、作業重みが正規化数の範囲より小さい)は、2 の冪を単位にして計算し、同じデータを 1 に近い単位で与えたときの値を返します。sandwich はそこでInfinity、0、NaN、または「てこ比が 1」というエラーを返します。共分散そのものが表せない場合 (応答が 1e±300 程度)は、その要素は当然 Infinity か 0 ですが、`coeftest` と `coefci` は 2 の冪の単位の形から標準誤差を求めるので、R が Infinity・0・NaN を返すところでも標準誤差・統計量・p 値・区間が正しく出ます。この 2 の冪の単位の形は返した行列のオブジェクトに付いているので、行列をコピーするとコピーが持つ値になります (0 なら se 0、z はInfinity、p は 0)。meat (`sandwich: false`) も同様に、値が double の範囲を超える要素は ±Infinity か 0で、同じ 2 の冪の単位の形を持ちます (double で作ると Infinity − Infinity で NaN でした)。応答が 1 から遠い gaussian の glm に`omega` の関数を与えると、残差の因子を 2 の冪の単位で作り、当てはめの単位で受け取ります (double の W z / phi_sは、2^±512 程度を超えると phi_s が溢れる・アンダーフローするので 0 か Infinity)。`fix` は負の固有値を対角を 1 にそろえた行列で探すので、正定値の共分散は列の単位によらずそのままです。負の固有値は R と同じく最大の分散の単位で 0 にするので、尺度が最大のものより 2^537 程度以上小さい係数の分散は 0 になります (R では 2^26程度離れると正しい桁が残りません)。 | 線形モデルと分散分析; R: sandwich |
+| D1446 |  | 欠測のある評定の cronbachAlpha | (`cronbachAlpha`、1.43.0): psych の `alpha` は組ごとに完全な共分散を使い、alpha を返します。rStats.js は止まります ("'x' contains missing values")。icc と同じです (D1323)。experiments/fuzz1351-na-matrix.R (1.43.0)。 | R: psych |
 | D1070 | 1.35.0 | `blandAltmanRegression`、`blandAltmanRepeated` | : 参照の R パッケージに実装がありません (SimplyAgree・MethComp・blandr は使いません)。Bland と Altman (1999、2007) に従い、R の lm と aov で同じ式を計算した値と照合しています。反復測定の分散は論文の一元配置分散分析 (REML ではない) で、負の被験者間分散は警告とともに 0 にし。限界の区間は Zou (2013) の MOVER の区間で (`"constant"` と、Zou の推定 `method: "zou"` の `"varying"`)、R の qchisq で論文の式を計算した値と照合し、論文の例を小数 2 桁で再現します (論文についての外部の読み手の説明、experiments/papers135-chatgpt-answer.md)。 | R: R 本体 |
 
 <a id="design-choice-linear-models-and-anova"></a>
@@ -1475,6 +1493,7 @@ rStats.js が意図して R と違う: 入出力、既定値、より厳しい�
 | D0522 |  | 観測数と係数の数が等しいときの HC1 | 係数 n / (n − k) (`vcovHC`)、(n − 1) / (n − k) (`vcovCL`) が無限大になり、sandwich は NaN の行列を返します。rStats.js は RangeError を投げます。 | R: sandwich |
 | D0527 |  | `vcovCL` の既定の type は、lm では HC1、glm では HC0 です | sandwich と同じです (sandwich の判定では glm はlm ではありません)。 | R: sandwich |
 | D0528 |  | `coeftest` と `coefci` | 対角が負、NaN、無限大の共分散は RangeError です (R は `NaNs produced` で NaN の標準誤差を返すか、NaN や Infinity をそのまま統計量と p 値に持ち込みます)。[0, 1] の外の `level` も RangeError です(R は NaN の区間を返します)。使うのは対角だけで、R と同じく対称性は確かめません。`vcov` オプションには、行列(位置で対応させます。p × p か、縮退していない係数についての k × k でなければなりません。R はリサイクルします)、`vcovHC` か `vcovCL` の結果 (名前で対応させます)、当てはめの関数のどれかを渡せます。共分散の関数のオプションは、R の `...` の代わりにクロージャーに閉じ込めて渡します。`parm` は 0 始まりの添字を受け付けます。lmtest と同じく、glm では既定で、どの族でも z 検定と正規分布の分位点を使います。 | R: lmtest |
+| D1433 |  | naAction "exclude" は NaN で埋める | (`naAction` のある当てはめ関数、`naResid`、1.43.0): R の `na.exclude` は除いた行の残差・当てはめ値・予測・影響の指標を NA にします。rStats.js は NaN にします (NA がないため、D0399)。R が 0 を置く所 (てこ比、dfbeta、`lmInfluence` の係数の変化) は 0、R が当てはめの残差標準誤差を置く所 (`lmInfluence` の sigma) はその値です。oracle/naaction-behaviour.md、test/naaction143.test.ts、experiments/fuzz1351-na-model.R (1.43.0)。 | R: R 本体 |
 | D0892 | 1.29.0 | 残差の自由度が 1 | n = p + 1 では 1 行を除いた当てはめはすべて完全に当てはまり、sigma(i) は 0 / 0 です。rStats.js はsigma(i) とそれを使う測度 (dfbetas・dffits・covratio・rstudent、`lmRstudent` も) をすべての行で NaN にします。R は丸めの具合で、行によって NaN、Inf、0 が混ざります。 | R: R 本体 |
 | D0939 | 1.33.0 | proj・modelTables・seContrast・alias・dummyCoef | は当てはめの `data` を引数にとります (rStats.js の当てはめはモデルフレームを持たない。proj・modelTables・seContrast は R の aovlist の方法と同じく Error() 層のある当てはめも扱う)。重みつきの当てはめの modelTables は誤りです (R はヘルプと違う表を返す)。数値の列が複数ある項 (poly) の dummyCoef はすべての係数を返します (R の表は欠ける)。重み 0 の観測の proj は 0 の行です (R は失敗)。 | R: R 本体 |
 | D0975 | 1.34.0 | 完全に当てはまる fit の統計量は丸めの残りです | 誤差のない fit の残差は R の QR で約 1e-16 (または厳密に 0)、rStats.js の double-double の最小二乗で約 1e-32 なので、t 統計量・R²・F・rstandard・Cook の距離 (emmeans の t と F 比、simSlopes の t も) は残りどうしの比になり、R の値と違います (3 点の y = x で R は NaN、rStats.js は 3.16)。どちらも要約で "essentially perfect fit" と警告します。 当てはめ全体は厳密でなくても、1 行を除くと残りが厳密に当てはまる場合も同じです (lm の影響の尺度: rStats.js では sigma(i) が厳密に 0 なので rstudent・dffits・dfbetas が ±Inf、covratio が 0。R は丸めの残りから NaN や -9.5e7 などになります)。 | 因果推論, 推定周辺平均; R: R 本体, emmeans |
@@ -1506,6 +1525,7 @@ rStats.js が意図して R と違う: 入出力、既定値、より厳しい�
 | D1416 | 1.42.0 | 行の違う negbin の anova | (`glmNbAnova`、1.42.0): R は 40 行と 39 行の glm.nb の fit の anova でも警告なしに表を返します。glmNbAnova はエラーで止まります (尤度比検定には同じデータが要ります)。fit が 1 つなら、R と同じく警告 "tests made without re-estimating 'theta'" つきの glm の逐次の表です。 | R: MASS, R 本体 |
 | D1417 | 1.42.0 | theta = Inf の family | (`negativeBinomial`、1.42.0): R の `negative.binomial(Inf)` は glm で有効な最初の一歩を持ちません("no valid set of coefficients has been found")。rStats.js の theta = Infinity の family は Poisson の family です (分散 mu。逸脱度と作業重みも Poisson の形なので、1e200 付近の計数も poisson と同じく当てはまります)。theta <= 0 はどちらもエラーです。 | R: MASS |
 | D1420 | 1.42.1 | glm の半減の二つの出口 | (`glm`、1.42.1。D0087 の規則): 25 回半分にしても一歩の逸脱度が前の反復の値を下回らないとき("inner loop 3; cannot correct step size"。悪条件の逸脱度の丸めの底にある当てはめ)、rStats.js は前の反復、つまり経路で最もよい点を返します (以前は最後に半分にした係数を返し、その逸脱度は前の反復より、また R の当てはめより高くなっていました。fuzz135-models の#1291 quasi、#1619 quasibinomial)。また、最小二乗の階数が前の反復より下がった反復では一歩を半分にしません (分離したデータで作業重みがアンダーフローして列が別名になり、一歩が別のパラメータ化へ移る)。そこでは R と同じく一歩を受け入れます (rStats.js は逸脱度 0.0056 で「収束」と止まり、R の当てはめは 5.3e-10 に届いていました。#1693)。R の glm.fit にはどちらの規則もありません (すべての一歩を受け入れる)。experiments/glm1421-log.md、oracle/glm1421-behaviour.md の Choice 1。 | R: R 本体 |
+| D1447 | 1.43.0 | 重み 0 の行のある nls | (`nls`、1.43.0): R の nls の当てはめの `residuals()` と `fitted()` は重み 0 の行を含みます (その x での当てはめ値。`na.exclude` では NA は欠損の行だけ)。rStats.js の `residuals` と `fitted` は重み 0 の行を除きます (1.43.0 より前から)。`naAction: "exclude"` では、`naResid` が欠損の行と重み 0 の行を NaN で埋めます (入力の行ごとに 1 つ)。`naAction.omitted` は R と同じく欠損の行だけです。experiments/na143-review-probe1.R。後の版の候補: R と同じく含める。 | 回帰; R: R 本体 |
 
 <a id="design-choice-model-selection"></a>
 
@@ -1593,6 +1613,10 @@ rStats.js が意図して R と違う: 入出力、既定値、より厳しい�
 | D1298 | 1.35.1 | 単体法での rq の eps | (`rq`, 1.35.1): どちらの方法でも受け取ります ("br" は使いません)。R の rq.fit.br はこれを拒否します ("unused argument (eps = ...)")。 | R: R 本体 |
 | D1299 | 1.35.1 | betareg と tobit での対比と存在しない水準 | (`betareg`、`tobit`; 1.35.1): R の betareg と tobit には contrasts 引数がありません (渡されても無視されます)が、rStats.js はそれを適用します。また rStats.js の因子の水準は使った行のものですが、R は宣言された水準を保ちます (基準が存在しないと、R のほかの水準は切片と別名になります)。同じ当てはめを別のパラメータ化にしたものです (対数尤度と尺度は一致します)。 | R: betareg |
 | D1303 | 1.35.1 | survreg の toler.chol と、対数尺度で 1e8 付近の応答 | (`survreg`、`tobit`; 1.35.1; D0987 と同じ): toler.chol はどちらでも別名の列を決めますが、尺度が異なります (rStats.js: 情報行列の最大の対角成分の toler.chol 倍を下回る Cholesky のピボット。R: 前の列に対する列の平方残差が、その平方和に対して、重みの和で割った toler.chol の約 1.2 倍を下回ること)。1e8 付近の応答の対数尺度の分布は尺度が 1e-8 付近で約 1e-7 の条件になり、応答に同順位があると尺度が下がるにつれて尤度が際限なく上がるので、両者は別の点で止まります。 | 生存時間解析 |
+| D1434 | 1.35.1 | naAction "exclude" で埋める betareg | (`betareg`・`betaregResiduals`・`betaregPredict`、1.43.0): R の betareg は`na.exclude` を無視します (当てはめ値・残差・予測は使った行だけ)。rStats.js は他の当てはめと同じく、除いた行を NaN で埋めます (oracle/naaction-behaviour.md の Choice 4)。experiments/fuzz1351-na-model.R (1.43.0)。 | R: betareg |
+| D1436 | 1.35.1 | geeglm の行ごとのフィールド | (`geeglm`・`geePredict`、1.43.0): `fittedValues`・`linearPredictors`・`residuals`・`pearsonResiduals` は `naAction` によらず入力の行ごとに 1 つで、除いた行は NaN です (R の na.exclude と同じ)。geepack のna.omit での当てはめ値は使った行だけです (このフィールドは naAction より前からこう文書にしてある)。experiments/fuzz1351-na-model.R (1.43.0)。 | R: geepack |
+| D1437 | 1.35.1 | 応答の水準が 2 つだけ残る multinom | (`multinom`、1.43.0): 残った行に応答の水準が 2 つしかないと、nnet の当てはめ値は1 列 (2 番目の水準の確率) です。rStats.js は水準ごとに列を持ちます。experiments/fuzz1351-na-model.R (1.43.0)。 | R: nnet |
+| D1448 | 1.43.0 | 重み 0 の行のある geeglm | (`geeglm`、1.43.0): geepack の geeglm の当てはめ値は重み 0 の行を含みます (当てはめ値と残差)。rStats.js はそこを NaN にします (1.43.0 より前から)。experiments/na143-review-probe1.R。後の版の候補: geepack と同じく当てはめ値を返す。 | R: geepack |
 
 <a id="design-choice-mixed-models"></a>
 
@@ -1741,6 +1765,7 @@ rStats.js が意図して R と違う: 入出力、既定値、より厳しい�
 | D1344 | 1.35.1 | −1/(J − 1) 未満の CS 相関 | (`rmaMv`、`confintRmaMv`; 1.35.1): rStats.js は −1/(J − 1) 以上に保ちます (G は半正定値)。metafor は周辺共分散が正定値のままである限り [−1, 1] の任意の rho を受け付けるので、その下限は −1 になりえ、境界付近では探索が別の場所で止まります (−0.3 でのプロファイルがまだ切断より上にあるところで −0.288)。 | R: metafor |
 | D1347 | 1.35.1 | netmeta のあらかじめ決めた tau2 が負または NaN | (`netmeta`, 1.35.1): rStats.js ではエラーです ("Argument 'tau2' must be larger equal 0.")。R の tau.preset は tau なので、負の tau2 の平方根は NaN で、R はこれを tau 0 として扱います (変量効果は共通効果と同じになります)。 | R: netmeta |
 | D1348 | 1.35.1 | netconnection の処置の順序 | (`netconnection`, 1.35.1): rStats.js は処置を整列して並べます。netmeta は連結していないネットワークの処置をサブネットワークごとに並べます。 | R: netmeta |
+| D1425 | 1.35.1 | 研究の値が欠測の meta の関数と escalc | (`metagen`・`metabin`・`metacont`・`metaprop`・`metamean`・`metarate`・`metacor`・`metainc`・`escalc`、1.43.0): meta は推定値・標準誤差・度数・平均・時間が欠測の研究を除き (k は残りを数える)、metafor の `escalc` はその研究を NA にします。rStats.js は止まります ("TE must be finite ..."、"invalid means, standard deviations, or sample sizes")。`rma` と同じです (D1335)。experiments/fuzz1351-na-vec.R (1.43.0)。 | R: meta, metafor |
 
 <a id="design-choice-estimated-marginal-means"></a>
 
@@ -1847,6 +1872,7 @@ rStats.js が意図して R と違う: 入出力、既定値、より厳しい�
 
 | 番号 | 版 | 対象 | 違い | 関連 |
 |---|---|---|---|---|
+| D1443 |  | decompose・thetaf・pp.test の系列の端の欠測 | (`decompose`・`thetaf`・`ppTest`、1.43.0): R はそこでは先頭や末尾の NA を受け付けます (decompose は内部の NA だけを拒み、thetaf と tseries の pp.test は最後の NA なら計算し他では止まる)。rStats.js はこれらの関数で欠測を拒みます (D0812)。experiments/fuzz1351-na-ts.R (1.43.0)。 | R: tseries |
 | D0694 | 1.11.0 |  | ラグは整数の観測単位です。R の `ts` クラス、暦時間のラグ単位、`frequency` メタデータは表現しません。 |  |
 | D0695 | 1.11.0 | `ccf` | `ccf` は同じ長さの数値配列を受け取り、長さの異なる `ts` の期間を自動整列しません。 |  |
 | D0696 | 1.11.0 |  | `naAction` は `"fail"` とペア単位の `"pass"` のみです。R の欠測値処理の全選択肢は公開していません。 | R: R 本体 |
@@ -1963,6 +1989,7 @@ rStats.js が意図して R と違う: 入出力、既定値、より厳しい�
 | D0998 | 1.34.0 | `approx`・`spline`・`splinefun` の `ties: "ordered"` | `approx` は同順位の x とその前後で R と同じ値を返します。x が並んでいなければエラーです (R は並んでいるとみなし、探索で行き当たった値を返します)。`spline` と `splinefun` では同順位の x はエラーです (R はすべての点で NaN か Inf)。R のリストの形 `ties = list("ordered", f)` は提供しません (`ties` は文字列か関数)。 | R: R 本体 |
 | D1161 | 1.35.1 | typsize または fscale が 0 以下の nlm | (`nlm`, 1.35.1): R はそれらを使います (勾配の検査が開始時に通り、反復 0 回でコード 1 になる、または歩みが負のサイズに従う)。rStats.js は値がない場合と同じく、typsize を 1、fscale を既定とします。 | R: R 本体 |
 | D1162 | 1.35.1 | nlm の解析的勾配の検査 | (`nlm`, 1.35.1): rStats.js は与えられた勾配を有限差分と比べません。R の check.analyticals は、両者が食い違う (たとえば 1e8 で) と "probable coding error in analytic gradient" で停止します。 | R: R 本体 |
+| D1427 | 1.35.1 | 欠測の点での nlminb・hessian・jacobian | (`nlminb`・`hessian`・`jacobian`、1.43.0): 初期値に NA や NaN があると、R の`nlminb` はそれを目的関数 Inf とともに返し (警告 "NA/NaN function evaluation")、numDeriv の `hessian` と `jacobian` はNA の行列を返します。rStats.js は止まります ("missing value in 'start'"、"the step for x[0] is NaN")。`optim`・`nlm`・`optimHess`・`grad` は R も rStats.js も止まります。experiments/fuzz1351-na-vec.R (1.43.0)。 | R: numDeriv |
 
 <a id="design-choice-formulas"></a>
 
@@ -2091,6 +2118,7 @@ rStats.js が意図して R と違う: 入出力、既定値、より厳しい�
 
 | 番号 | 版 | 対象 | 違い | 関連 |
 |---|---|---|---|---|
+| D1438 |  | naiveBayes の欠測の既定 | (`naiveBayes`、1.43.0): `naAction` を指定しないと、e1071 の既定 `na.pass` と同じく、変数ごとの表はその変数にある値で作ります (x が欠測の行もクラスの事前確率と他の変数には数える)。`naAction: "omit"` や `"exclude"` は先に欠けた行を除き、`"fail"` は止まります。ユーザーの決定 (2026-12-11、oracle/naaction-behaviour.md の Choice 5)。experiments/fuzz1351-na-model.R (1.43.0)。 | R: e1071 |
 | D1401 | 1.38.0 | quick-transfer の段が落ち着かない k-means | (`kmeans`、`classIntervals`、1.38.0): 点が非常に近い (大きさの 1e-14 しか離れていない)と、丸めで点が行ったり来たりします。R はその段の 50 n 歩で全体を打ち切り、ifault 4 と警告 "Quick-TRANSfer stage steps exceeded maximum (= 50 n)" を返します。rStats.js も同じです。ただ、どこで止まるかは最後のビットで決まるので、クラスター (classInt のbclust では後の乱数の状態も) が違うことがあります。 | R: classInt |
 
 <a id="matched-time-series"></a>
@@ -2434,6 +2462,7 @@ rStats.js にない R の機能。
 
 | 番号 | 版 | 対象 | 違い | 関連 |
 |---|---|---|---|---|
+| D1444 |  | 欠測が複数、または端にある na.interp | (`naInterp`・`tsclean`・`nsdiffs`、1.43.0、未解明): 系列の内部に欠測が 1 つならrStats.js の補間は forecast と一致しますが、3 つ連続・3 つ離れて・端に 1 つでは相対 1e-3 まで違い、補間した系列で外れ値を探す`tsclean` と、そこから季節性の強さを求める `nsdiffs` は判断が分かれることがあります (値を置き換えるかどうか、季節差分 0 か 1 か)。R の出力からは説明できていません。experiments/fuzz1351-na-ts.R (1.43.0)。 | R: forecast, outliers |
 | D0972 | 1.34.0 | 季節系列での `tsoutliers` と `tsclean` | forecast と同じく、ロバストな MSTL の季節性の強さ 1 − Var(残差) / Var(データ − 傾向) が 0.6 以上のときだけ季節調整し、未満のときは系列をそのまま平滑化します (1.34.1 から。それまで rStats.js は常に季節調整し、R が正しく外れ値としない点まで外れ値としていました: USAccDeaths の 10・40・41 月を変えた系列では強さが 0.41〜0.50)。まだ分からないこと: 10 月と 40 月を外れ値としたときの置換値が R と相対 7e-8 と 8.3e-6 違います (10・40・41 月なら 1e-12 で一致)。同じ系列に欠測を入れた `tsclean` (`replaceMissing: false`) は R と相対 3.3e-3 違います。 | R: forecast |
 | D0995 | 1.34.0 | 定数の系列の `boxCoxLambda` (`method: "loglik"`) | 残差平方和は丸めの残りなので、格子上の最大は偶然です (R は −0.6、rStats.js は −0.8)。 | R: forecast |
 | D1202 | 1.35.1 | sammon または isoMDS の完全な当てはめ | : R のストレスはその丸めです (rStats.js が 0 のところで 1e-14)。配置は 1e-6 まで一致します。 | R: R 本体 |

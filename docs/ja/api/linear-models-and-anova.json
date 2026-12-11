@@ -989,6 +989,51 @@
     "en": "R's warnings and messages.",
     "ja": "R の警告とメッセージです。"
   },
+  "NaAction#summary": {
+    "hash": "6a4d89cc83aa",
+    "en": "A missing-value action: R's `na.omit` (the default), `na.exclude` or `na.fail`.",
+    "ja": "欠測値の扱い: R の `na.omit` (既定)、`na.exclude`、`na.fail` です。"
+  },
+  "NaActionInfo#summary": {
+    "hash": "ace8e12e02df",
+    "en": "The rows of the input left out of a fit for a missing value (R's attribute `na.action`), absent from a result when\nno row was left out.",
+    "ja": "当てはめが欠測値のために除いた入力の行です (R の属性 `na.action`)。除いた行がないときは結果にありません。"
+  },
+  "NaActionInfo.nInput#summary": {
+    "hash": "2b942c5a716f",
+    "en": "The number of input rows",
+    "ja": "入力の行数"
+  },
+  "NaActionInfo.omitted#summary": {
+    "hash": "d6d89b6ff4eb",
+    "en": "The 0-based indices of the input rows left out",
+    "ja": "除いた入力の行の 0 始まりの番号"
+  },
+  "NaActionInfo.type#summary": {
+    "hash": "eab0e72ee4c3",
+    "en": "`\"omit\"` (the per-row outputs have one value per row used) or `\"exclude\"` (padded with NaN to the input rows)",
+    "ja": "`\"omit\"` (行ごとの出力は使った行ごとに 1 つ) または `\"exclude\"` (入力の行に合わせて NaN を詰めます)"
+  },
+  "NaActionOptions#summary": {
+    "hash": "7fd745348829",
+    "en": "The option of the fitting functions for the rows with a missing value.",
+    "ja": "当てはめの関数で、欠測値のある行の扱いを決めるオプションです。"
+  },
+  "NaActionOptions.naAction#summary": {
+    "hash": "a70546f09d0f",
+    "en": "The rows with a missing value (NaN, or null in a data frame) in a variable of the model: `\"omit\"` (default)\nleaves them out, `\"exclude\"` leaves them out and pads the per-row outputs of the extractors (residuals, fitted\nvalues, influence measures, predictions without new data) with NaN at those rows, `\"fail\"` throws \"missing\nvalues in object\". R's `na.action = na.omit`, `na.exclude`, `na.fail`.",
+    "ja": "モデルの変数に欠測値 (NaN、データフレームでは null) のある行の扱いです。`\"omit\"` (既定) はその行を除きます。`\"exclude\"` はその行を除いたうえで、取り出しの関数の行ごとの出力 (残差、当てはめ値、影響の指標、新しいデータなしの予測) のその行に NaN を詰めます。`\"fail\"` は \"missing values in object\" のエラーにします。R の `na.action = na.omit`、`na.exclude`、`na.fail` です。"
+  },
+  "NaActionResult#summary": {
+    "hash": "baab833c68ac",
+    "en": "The field of a fit that records the rows left out for a missing value.",
+    "ja": "当てはめが欠測値のために除いた行を記録するフィールドです。"
+  },
+  "NaActionResult.naAction#summary": {
+    "hash": "127f1c23d706",
+    "en": "The input rows left out for a missing value and the action (absent when none was left out). R's `na.action`.",
+    "ja": "欠測値のために除いた入力の行と扱いです (除いた行がないときはありません)。R の `na.action` です。"
+  },
   "NamedMatrix#summary": {
     "hash": "8f36175fcc25",
     "en": "A matrix with row and column names.",
@@ -1588,6 +1633,31 @@
     "hash": "7ddf19a3d70f",
     "en": "Tables of effects or means of the factor terms of an aov fit. Equivalent to R's `model.tables()`. `data` is the data\nof the fit. Unbalanced designs get no standard errors (R's message \"Design is unbalanced - use se.contrast() for\nse's\"); covariates are ignored with R's warning. For a fit with Error() strata each term's effects come from the\nstratum where it lives, with that stratum's standard errors (a term in two strata: R's error \"design is unbalanced so\ncannot proceed\"; means get no standard errors, with R's warning).",
     "ja": "aov の当てはめについて、因子の項の効果または平均の表です。R の `model.tables()` と同等です。`data` は当てはめに使ったデータです。釣り合い型でない計画では標準誤差を返しません (R のメッセージ \"Design is unbalanced - use se.contrast() for se's\")。共変量は R の警告を出して無視します。Error() の層のある当てはめでは、各項の効果はその項がある層から求め、標準誤差もその層のものです (2 つの層にまたがる項は R のエラー \"design is unbalanced so cannot proceed\"。平均には標準誤差を付けず、R の警告を出します)。"
+  },
+  "naResid#@example": {
+    "hash": "f2167be5edf2",
+    "en": "⟦code1⟧",
+    "ja": "⟦code1⟧"
+  },
+  "naResid#@param fit": {
+    "hash": "8aa022d309f0",
+    "en": "A fitted model (its field `naAction`).",
+    "ja": "当てはめたモデル (そのフィールド `naAction`)。"
+  },
+  "naResid#@param values": {
+    "hash": "7ae7c434135b",
+    "en": "One value (or one row) per row used in the fit.",
+    "ja": "当てはめで使った行ごとに 1 つの値 (または行)。"
+  },
+  "naResid#@returns": {
+    "hash": "f0d69a3dabbd",
+    "en": "One value per input row.",
+    "ja": "入力の行ごとに 1 つの値。"
+  },
+  "naResid#summary": {
+    "hash": "37aa6b4cccc2",
+    "en": "Pads a per-row output of a fit with missing values at the input rows that the fit left out, when the fit was made\nwith `naAction: \"exclude\"`; otherwise returns the values as they are (a copy). A vector gets NaN, an array of rows\na row of NaN (of the width of the first row), an array of strings or labels `null`. Values whose length is not the\nnumber of rows used are returned unchanged. Equivalent to R's `naresid()`.",
+    "ja": "当てはめを `naAction: \"exclude\"` で作ったとき、行ごとの出力の、当てはめが除いた入力の行に欠測値を詰めます。それ以外のときは値をそのまま (写しで) 返します。ベクトルには NaN、行の配列には NaN の行 (幅は最初の行と同じ)、文字列やラベルの配列には `null` を詰めます。長さが使った行の数でない値は変えずに返します。R の `naresid()` に相当します。"
   },
   "predict#@example": {
     "hash": "f2167be5edf2",

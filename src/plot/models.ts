@@ -7,7 +7,7 @@
 import { lowess } from "../descriptive/lowess.js";
 import { qqnorm } from "../descriptive/qq.js";
 import { confint, predict, type LmResult } from "../models/lm.js";
-import { lmCooksDistance, lmHatvalues, lmRstandard } from "../models/lmInfluence.js";
+import { lmCooksDistanceRows, lmHatvaluesRows, lmRstandardRows } from "../models/lmInfluence.js";
 import type { AcfResult } from "../timeseries/acf.js";
 import type { ForecastResult } from "../timeseries/forecastArima.js";
 import type { MatrixInput } from "../linalg/matrix.js";
@@ -87,9 +87,9 @@ export function lmDiagnosticsData(
   const index = used.map((i) => rowsAll[i] ?? i);
   const fitted = used.map((i) => fit.fittedValues[i]!);
   const res = used.map((i) => Math.sqrt(fit.weights?.[i] ?? 1) * fit.residuals[i]!);
-  const h = lmHatvalues(fit);
-  const rs = lmRstandard(fit);
-  const cooks = lmCooksDistance(fit);
+  const h = lmHatvaluesRows(fit);
+  const rs = lmRstandardRows(fit);
+  const cooks = lmCooksDistanceRows(fit);
   const ext1 = topN(res.map(Math.abs), idN);
   const extR = topN(rs.map(Math.abs), idN);
   const extC = topN(cooks, idN);

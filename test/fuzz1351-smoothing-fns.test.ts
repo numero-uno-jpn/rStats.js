@@ -7,7 +7,7 @@ import {
   isoreg, ksmooth, loessSmooth, lowess, nknotsSmspl, runmed, smoothEnds, supsmu, tukeySmooth,
 } from "../src/entries/smoothing.js";
 import { setWarningHandler } from "../src/index.js";
-import { checkFuzz, nums, type FuzzCall, type FuzzCase, type KnownFuzz } from "./helpers/fuzz.js";
+import { camelOptions, checkFuzz, nums, type FuzzCall, type FuzzCase, type KnownFuzz } from "./helpers/fuzz.js";
 import type { Fields } from "./helpers/degenerate.js";
 
 const EXP = "fuzz1351-smoothing-fns";
@@ -67,6 +67,22 @@ const has = (c: FuzzCase, axis: string): boolean => c.factors?.[`@${axis}`] === 
 const anyNaN = (v: unknown): boolean => nums(v).some((x) => Number.isNaN(x));
 const rWarns = (c: FuzzCase, re: RegExp): boolean => c.r.warnings.some((w) => re.test(w));
 const KNOWN: KnownFuzz[] = [
+  {
+    fn: "ksmooth",
+    when: (c) => {
+      // checked: rStats.js's values are those of the pairs without a missing x or y
+      const x = nums(c.input.x), y = nums(c.input.y), o = optsOf(camelOptions(c.opts));
+      const keep = x.map((v, i) => !Number.isNaN(v) && !Number.isNaN(y[i]!));
+      if (!keep.includes(false)) return false;
+      try {
+        const a = ksmooth(x, y, o), b = ksmooth(x.filter((_, i) => keep[i]), y.filter((_, i) => keep[i]), { rangeX: [Math.min(...x.filter((v) => !Number.isNaN(v))), Math.max(...x.filter((v) => !Number.isNaN(v)))], ...o });
+        return a.y.every((v, i) => Object.is(v, b.y[i]));
+      } catch {
+        return false;
+      }
+    },
+    reason: "D1429 (design, 1.43.0): R's ksmooth is NA from some evaluation point on when a value is missing (the NA sorted last); rStats.js leaves out the pairs with a missing x or y",
+  },
   {
     fn: "lowess", when: (c) => anyNaN(c.input.x) || anyNaN(c.input.y),
     reason: "D1217 (NEW-smooth-1, design): lowess stops on a missing value; R returns the input with its NA unsmoothed (experiments/check1351-p2c-smooth-probe1.R)",

@@ -219,6 +219,403 @@
       ]
     },
     {
+      "id": "D1433",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Deliberate differences",
+          "General"
+        ],
+        "ja": [
+          "意図的な違い",
+          "全般"
+        ]
+      },
+      "version": null,
+      "text": {
+        "en": "- **naAction \"exclude\" pads with NaN** (the fitting functions with `naAction`, `naResid`; 1.43.0): R's `na.exclude`\n  puts NA at the rows left out of residuals, fitted values, predictions and the influence measures; rStats.js puts NaN\n  there (it has no NA, D0399), and 0 where R puts 0 (hat values, dfbeta, the coefficient changes of `lmInfluence`),\n  the fit's residual standard error where R does (`lmInfluence`'s sigma). oracle/naaction-behaviour.md,\n  test/naaction143.test.ts, experiments/fuzz1351-na-model.R (1.43.0).",
+        "ja": "- **naAction \"exclude\" は NaN で埋める** (`naAction` のある当てはめ関数、`naResid`、1.43.0): R の `na.exclude` は除いた行の\n  残差・当てはめ値・予測・影響の指標を NA にします。rStats.js は NaN にします (NA がないため、D0399)。R が 0 を置く所 (てこ比、\n  dfbeta、`lmInfluence` の係数の変化) は 0、R が当てはめの残差標準誤差を置く所 (`lmInfluence` の sigma) はその値です。\n  oracle/naaction-behaviour.md、test/naaction143.test.ts、experiments/fuzz1351-na-model.R (1.43.0)。"
+      },
+      "functions": [
+        "lmInfluence",
+        "naResid"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-11"
+      },
+      "notes": "",
+      "tags": [
+        "area:linear-models-and-anova",
+        "pkg:base-r"
+      ]
+    },
+    {
+      "id": "D1438",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Deliberate differences",
+          "General"
+        ],
+        "ja": [
+          "意図的な違い",
+          "全般"
+        ]
+      },
+      "version": null,
+      "text": {
+        "en": "- **naiveBayes's default for missing values** (`naiveBayes`, 1.43.0): without `naAction`, as e1071's default\n  `na.pass`, each variable's table uses the values present in it (a row with a missing x still counts in the class\n  prior and in the other variables); `naAction: \"omit\"` or `\"exclude\"` leaves out the incomplete rows first, `\"fail\"`\n  stops. The user's decision of 2026-12-11 (Choice 5 of oracle/naaction-behaviour.md). experiments/fuzz1351-na-model.R\n  (1.43.0).",
+        "ja": "- **naiveBayes の欠測の既定** (`naiveBayes`、1.43.0): `naAction` を指定しないと、e1071 の既定 `na.pass` と同じく、変数ごとの\n  表はその変数にある値で作ります (x が欠測の行もクラスの事前確率と他の変数には数える)。`naAction: \"omit\"` や `\"exclude\"` は\n  先に欠けた行を除き、`\"fail\"` は止まります。ユーザーの決定 (2026-12-11、oracle/naaction-behaviour.md の Choice 5)。\n  experiments/fuzz1351-na-model.R (1.43.0)。"
+      },
+      "functions": [
+        "naiveBayes"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "matched",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-11"
+      },
+      "notes": "",
+      "tags": [
+        "area:multivariate-analysis",
+        "pkg:e1071",
+        "topic:missing"
+      ]
+    },
+    {
+      "id": "D1443",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Deliberate differences",
+          "General"
+        ],
+        "ja": [
+          "意図的な違い",
+          "全般"
+        ]
+      },
+      "version": null,
+      "text": {
+        "en": "- **A missing value at an end of the series in decompose, thetaf and pp.test** (`decompose`, `thetaf`, `ppTest`;\n  1.43.0): R accepts an NA at the start or the end there (decompose refuses only internal NAs; thetaf and tseries's\n  pp.test compute with a last NA and stop otherwise); rStats.js refuses missing values in these functions (D0812).\n  experiments/fuzz1351-na-ts.R (1.43.0).",
+        "ja": "- **decompose・thetaf・pp.test の系列の端の欠測** (`decompose`・`thetaf`・`ppTest`、1.43.0): R はそこでは先頭や末尾の NA を\n  受け付けます (decompose は内部の NA だけを拒み、thetaf と tseries の pp.test は最後の NA なら計算し他では止まる)。rStats.js は\n  これらの関数で欠測を拒みます (D0812)。experiments/fuzz1351-na-ts.R (1.43.0)。"
+      },
+      "functions": [
+        "decompose",
+        "ppTest",
+        "thetaf"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-11"
+      },
+      "notes": "",
+      "tags": [
+        "area:time-series",
+        "pkg:tseries",
+        "topic:missing"
+      ]
+    },
+    {
+      "id": "D1444",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Deliberate differences",
+          "General"
+        ],
+        "ja": [
+          "意図的な違い",
+          "全般"
+        ]
+      },
+      "version": null,
+      "text": {
+        "en": "- **na.interp with several missing values, or one at an end** (`naInterp`, `tsclean`, `nsdiffs`; 1.43.0, unresolved):\n  with one missing value inside the series rStats.js's interpolation agrees with forecast's, but with three in a row,\n  three apart or one at an end it is up to 1e-3 relative from it, and `tsclean` (which replaces outliers found on the\n  interpolated series) and `nsdiffs` (whose seasonal strength comes from it) can then decide otherwise (a value\n  replaced or not; 0 or 1 seasonal difference). Not explained from R's outputs. experiments/fuzz1351-na-ts.R (1.43.0).",
+        "ja": "- **欠測が複数、または端にある na.interp** (`naInterp`・`tsclean`・`nsdiffs`、1.43.0、未解明): 系列の内部に欠測が 1 つなら\n  rStats.js の補間は forecast と一致しますが、3 つ連続・3 つ離れて・端に 1 つでは相対 1e-3 まで違い、補間した系列で外れ値を探す\n  `tsclean` と、そこから季節性の強さを求める `nsdiffs` は判断が分かれることがあります (値を置き換えるかどうか、季節差分 0 か 1 か)。\n  R の出力からは説明できていません。experiments/fuzz1351-na-ts.R (1.43.0)。"
+      },
+      "functions": [
+        "naInterp",
+        "nsdiffs",
+        "tsclean"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "note",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-11"
+      },
+      "notes": "",
+      "tags": [
+        "area:time-series",
+        "pkg:forecast",
+        "pkg:outliers",
+        "topic:missing"
+      ]
+    },
+    {
+      "id": "D1446",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Deliberate differences",
+          "General"
+        ],
+        "ja": [
+          "意図的な違い",
+          "全般"
+        ]
+      },
+      "version": null,
+      "text": {
+        "en": "- **cronbachAlpha with missing ratings** (`cronbachAlpha`, 1.43.0): psych's `alpha` uses the pairwise complete\n  covariances and returns an alpha; rStats.js stops (\"'x' contains missing values\"), as for icc (D1323).\n  experiments/fuzz1351-na-matrix.R (1.43.0).",
+        "ja": "- **欠測のある評定の cronbachAlpha** (`cronbachAlpha`、1.43.0): psych の `alpha` は組ごとに完全な共分散を使い、alpha を返し\n  ます。rStats.js は止まります (\"'x' contains missing values\")。icc と同じです (D1323)。experiments/fuzz1351-na-matrix.R (1.43.0)。"
+      },
+      "functions": [
+        "cronbachAlpha"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-11"
+      },
+      "notes": "",
+      "tags": [
+        "area:agreement-reliability-and-factor-analysis",
+        "pkg:psych",
+        "topic:missing"
+      ]
+    },
+    {
+      "id": "D1447",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Deliberate differences",
+          "General"
+        ],
+        "ja": [
+          "意図的な違い",
+          "全般"
+        ]
+      },
+      "version": "1.43.0",
+      "text": {
+        "en": "- **nls with weights of 0** (`nls`, 1.43.0): R's `residuals()` and `fitted()` of an nls fit include the rows of weight 0\n  (their fitted values at their x; with `na.exclude` NA only at the missing rows); rStats.js's `residuals` and `fitted`\n  leave the rows of weight 0 out (as before 1.43.0). Under `naAction: \"exclude\"`, `naResid` pads them with NaN at the\n  rows with a missing value and at the rows of weight 0 (one value per input row); `naAction.omitted` lists only the\n  rows with a missing value, as R's. experiments/na143-review-probe1.R. A candidate for a later version: include them\n  as R.",
+        "ja": "- **重み 0 の行のある nls** (`nls`、1.43.0): R の nls の当てはめの `residuals()` と `fitted()` は重み 0 の行を含みます (その x での\n  当てはめ値。`na.exclude` では NA は欠損の行だけ)。rStats.js の `residuals` と `fitted` は重み 0 の行を除きます (1.43.0 より前から)。\n  `naAction: \"exclude\"` では、`naResid` が欠損の行と重み 0 の行を NaN で埋めます (入力の行ごとに 1 つ)。`naAction.omitted` は R と\n  同じく欠損の行だけです。experiments/na143-review-probe1.R。後の版の候補: R と同じく含める。"
+      },
+      "functions": [
+        "nls"
+      ],
+      "rFunctions": [
+        "fitted",
+        "residuals"
+      ],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/na143-review-probe1.R",
+        "experiments/na143-review-probe1.txt"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-11"
+      },
+      "notes": "",
+      "tags": [
+        "area:generalized-linear-models",
+        "area:regression",
+        "pkg:base-r",
+        "topic:missing",
+        "topic:weights"
+      ]
+    },
+    {
+      "id": "D1448",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Deliberate differences",
+          "General"
+        ],
+        "ja": [
+          "意図的な違い",
+          "全般"
+        ]
+      },
+      "version": "1.43.0",
+      "text": {
+        "en": "- **geeglm with weights of 0** (`geeglm`, 1.43.0): geepack's fitted values of a geeglm fit include the rows of weight 0\n  (their fitted values, with residuals); rStats.js gives NaN there (as before 1.43.0). experiments/na143-review-probe1.R.\n  A candidate for a later version: their fitted values as geepack.",
+        "ja": "- **重み 0 の行のある geeglm** (`geeglm`、1.43.0): geepack の geeglm の当てはめ値は重み 0 の行を含みます (当てはめ値と残差)。\n  rStats.js はそこを NaN にします (1.43.0 より前から)。experiments/na143-review-probe1.R。後の版の候補: geepack と同じく当てはめ値を返す。"
+      },
+      "functions": [
+        "geeglm"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/na143-review-probe1.R",
+        "experiments/na143-review-probe1.txt"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-11"
+      },
+      "notes": "",
+      "tags": [
+        "area:regression",
+        "pkg:geepack",
+        "topic:weights"
+      ]
+    },
+    {
+      "id": "D1449",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Deliberate differences",
+          "General"
+        ],
+        "ja": [
+          "意図的な違い",
+          "全般"
+        ]
+      },
+      "version": "1.43.0",
+      "text": {
+        "en": "- **MASS's lda on a matrix with na.omit or na.exclude** (`lda`, 1.43.0): `lda(x, grouping, na.action = na.omit)` and\n  `na.exclude`, with a missing value in x or in the grouping, stop with \"non-conformable arrays\" (after the warning\n  \"groups p q are empty\"), also through predict; `na.fail` gives \"missing values in object\" and the default\n  \"infinite, NA or NaN values in 'x'\". rStats.js's matrix form drops the incomplete rows under \"omit\" and \"exclude\" (and\n  pads under \"exclude\"), and gives R's errors without naAction and under \"fail\". experiments/na143-review-probe2.R.",
+        "ja": "- **行列に na.omit・na.exclude を渡した MASS の lda** (`lda`、1.43.0): x かグループに欠損があると、`lda(x, grouping, na.action =\n  na.omit)` と `na.exclude` は (\"groups p q are empty\" の警告の後に) \"non-conformable arrays\" で止まり、predict を通しても同じです。\n  `na.fail` は \"missing values in object\"、既定は \"infinite, NA or NaN values in 'x'\" です。rStats.js の行列の形は \"omit\" と\n  \"exclude\" で欠けた行を除き (\"exclude\" では埋め)、naAction なしと \"fail\" では R と同じエラーです。experiments/na143-review-probe2.R。"
+      },
+      "functions": [
+        "lda"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-bug",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "suspected",
+        "basis": "R's outputs: na.omit and na.exclude fail with \"non-conformable arrays\" on a matrix with a missing value, where they should drop the incomplete rows (experiments/na143-review-probe2.txt)"
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/na143-review-probe2.R",
+        "experiments/na143-review-probe2.txt"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-11"
+      },
+      "notes": "",
+      "tags": [
+        "area:multivariate-analysis",
+        "pkg:MASS",
+        "topic:degenerate",
+        "topic:missing",
+        "topic:output"
+      ]
+    },
+    {
       "id": "D0400",
       "kind": "item",
       "section": {
@@ -2759,6 +3156,423 @@
       "tags": [
         "area:random-numbers",
         "pkg:base-r"
+      ]
+    },
+    {
+      "id": "D1421",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Deliberate differences",
+          "Random numbers"
+        ],
+        "ja": [
+          "意図的な違い",
+          "乱数"
+        ]
+      },
+      "version": "1.35.1",
+      "text": {
+        "en": "- **A missing argument of pbvnorm, gammainc, pbirthday and qbirthday** (`pbvnorm`, `gammainc`, `pbirthday`,\n  `qbirthday`, 1.43.0): rStats.js returns NaN, as R's d, p and q functions do for a missing argument. mvtnorm's\n  `pmvnorm` stops (\"'lower' not specified or contains NA\"; \"missing value where TRUE/FALSE needed\" for a correlation\n  NA), pracma's `gammainc` stops (\"All arguments must be real numbers.\"), and R's `pbirthday` and `qbirthday` stop for\n  a missing number of people or probability (\"NA/NaN argument\", \"missing value where TRUE/FALSE needed\").\n  experiments/fuzz1351-na-elem.R (1.43.0).",
+        "ja": "- **pbvnorm・gammainc・pbirthday・qbirthday の欠測の引数** (`pbvnorm`・`gammainc`・`pbirthday`・`qbirthday`、1.43.0):\n  rStats.js は NaN を返します。R の d・p・q 関数が欠測の引数に返すのと同じです。mvtnorm の `pmvnorm` は止まり\n  (\"'lower' not specified or contains NA\"、相関が NA なら \"missing value where TRUE/FALSE needed\")、pracma の `gammainc` も止まり\n  (\"All arguments must be real numbers.\")、R の `pbirthday` と `qbirthday` は人数や確率が欠測なら止まります (\"NA/NaN argument\"、\n  \"missing value where TRUE/FALSE needed\")。experiments/fuzz1351-na-elem.R (1.43.0)。"
+      },
+      "functions": [
+        "gammainc",
+        "pbirthday",
+        "pbvnorm",
+        "pmvnorm",
+        "qbirthday"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/fuzz1351-na-elem.R"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-11"
+      },
+      "notes": "",
+      "tags": [
+        "area:distributions",
+        "area:special-functions",
+        "pkg:mvtnorm",
+        "pkg:pracma",
+        "topic:interface",
+        "topic:missing",
+        "topic:validation"
+      ]
+    },
+    {
+      "id": "D1423",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Deliberate differences",
+          "Random numbers"
+        ],
+        "ja": [
+          "意図的な違い",
+          "乱数"
+        ]
+      },
+      "version": "1.35.1",
+      "text": {
+        "en": "- **Too little left after the missing values** (`qqline`, `grubbsTest`, `moodTest`, `brunnerMunzelTest`, `cohensD`,\n  `hedgesG`, `blandAltman`, `ns`, `pairwiseTTest`, `pairwiseWilcoxTest`; 1.43.0): where the missing values leave no value, one value or an empty sample, R\n  returns NA, NaN or a number without meaning (`qqline` of all-NA data, `grubbs.test` of one value, `mood.test` and\n  lawstat's `brunner.munzel.test` with an empty sample, effectsize's `cohens_d` and `hedges_g`, BlandAltmanLeh with\n  fewer than 2 pairs, `ns` of one value, an empty table from `pairwise.t.test` and `pairwise.wilcox.test` with one\n  group left); rStats.js stops with an error, as for the same data without the missing\n  values (D0401). experiments/fuzz1351-na-vec.R (1.43.0).",
+        "ja": "- **欠測を除くと残りが足りない** (`qqline`・`grubbsTest`・`moodTest`・`brunnerMunzelTest`・`cohensD`・`hedgesG`・\n  `blandAltman`・`ns`・`pairwiseTTest`・`pairwiseWilcoxTest`、1.43.0): 欠測を除くと値が 0 個・1 個になる、または標本が空になるとき、R は NA・NaN や意味のない数を\n  返します (すべて NA のデータの `qqline`、1 値の `grubbs.test`、空の標本の `mood.test` と lawstat の `brunner.munzel.test`、\n  effectsize の `cohens_d` と `hedges_g`、組が 2 つ未満の BlandAltmanLeh、1 値の `ns`、群が 1 つしか残らない `pairwise.t.test` と `pairwise.wilcox.test` の空の表)。rStats.js は、欠測のない同じデータと\n  同じくエラーで止まります (D0401)。experiments/fuzz1351-na-vec.R (1.43.0)。"
+      },
+      "functions": [
+        "blandAltman",
+        "brunnerMunzelTest",
+        "cohensD",
+        "grubbsTest",
+        "hedgesG",
+        "moodTest",
+        "ns",
+        "qqline",
+        "pairwiseTTest",
+        "pairwiseWilcoxTest"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-11"
+      },
+      "notes": "",
+      "tags": [
+        "area:agreement-reliability-and-factor-analysis",
+        "area:descriptive-statistics",
+        "area:effect-sizes-and-power",
+        "area:hypothesis-tests",
+        "area:multiple-comparisons",
+        "area:smoothing",
+        "pkg:BlandAltmanLeh",
+        "pkg:effectsize",
+        "pkg:lawstat",
+        "topic:degenerate",
+        "topic:missing",
+        "topic:validation"
+      ]
+    },
+    {
+      "id": "D1427",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Deliberate differences",
+          "Random numbers"
+        ],
+        "ja": [
+          "意図的な違い",
+          "乱数"
+        ]
+      },
+      "version": "1.35.1",
+      "text": {
+        "en": "- **nlminb, hessian and jacobian at a missing point** (`nlminb`, `hessian`, `jacobian`; 1.43.0): with an NA or NaN in\n  the starting values R's `nlminb` returns them with the objective Inf (warning \"NA/NaN function evaluation\"), and\n  numDeriv's `hessian` and `jacobian` return NA matrices; rStats.js stops (\"missing value in 'start'\", \"the step for\n  x[0] is NaN\"), as `optim`, `nlm`, `optimHess` and `grad` do in both. experiments/fuzz1351-na-vec.R (1.43.0).",
+        "ja": "- **欠測の点での nlminb・hessian・jacobian** (`nlminb`・`hessian`・`jacobian`、1.43.0): 初期値に NA や NaN があると、R の\n  `nlminb` はそれを目的関数 Inf とともに返し (警告 \"NA/NaN function evaluation\")、numDeriv の `hessian` と `jacobian` は\n  NA の行列を返します。rStats.js は止まります (\"missing value in 'start'\"、\"the step for x[0] is NaN\")。`optim`・`nlm`・\n  `optimHess`・`grad` は R も rStats.js も止まります。experiments/fuzz1351-na-vec.R (1.43.0)。"
+      },
+      "functions": [
+        "grad",
+        "hessian",
+        "jacobian",
+        "nlm",
+        "nlminb",
+        "optim",
+        "optimHess"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-11"
+      },
+      "notes": "",
+      "tags": [
+        "area:numerical-methods",
+        "pkg:numDeriv",
+        "topic:convergence",
+        "topic:missing",
+        "topic:output"
+      ]
+    },
+    {
+      "id": "D1429",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Deliberate differences",
+          "Random numbers"
+        ],
+        "ja": [
+          "意図的な違い",
+          "乱数"
+        ]
+      },
+      "version": "1.35.1",
+      "text": {
+        "en": "- **ksmooth with a missing value** (`ksmooth`, 1.43.0): R's `ksmooth` gives NA at the evaluation points from some\n  point on (it sorts x with the NA last) and values before it; rStats.js leaves out the pairs with a missing x or y\n  (the grid still spans every x that is not missing, as R's `range(x)`), so that its values are those of the complete\n  pairs. experiments/fuzz1351-na-vec.R (1.43.0).",
+        "ja": "- **欠損値のある ksmooth** (`ksmooth`、1.43.0): R の `ksmooth` は、ある評価点から先が NA になり (NA を最後に並べて x を\n  整列するため)、その手前は値を返します。rStats.js は x か y が欠けた組を除きます (評価点の範囲は R の `range(x)` と同じく、\n  欠けていないすべての x から取ります)。値は欠けていない組だけの値になります。experiments/fuzz1351-na-vec.R (1.43.0)。"
+      },
+      "functions": [
+        "ksmooth",
+        "mean"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-11"
+      },
+      "notes": "",
+      "tags": [
+        "area:descriptive-statistics",
+        "area:smoothing",
+        "pkg:base-r",
+        "topic:missing"
+      ]
+    },
+    {
+      "id": "D1432",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Deliberate differences",
+          "Random numbers"
+        ],
+        "ja": [
+          "意図的な違い",
+          "乱数"
+        ]
+      },
+      "version": "1.35.1",
+      "text": {
+        "en": "- **aggregate with no complete row** (`aggregate`, 1.43.0): where every row of the formula's variables has a missing\n  value, R stops (\"no rows to aggregate\"); rStats.js returns a data frame without rows. experiments/fuzz1351-na-model.R\n  (1.43.0).",
+        "ja": "- **完全な行がない aggregate** (`aggregate`、1.43.0): 式の変数のどの行にも欠測があると、R は止まります (\"no rows to\n  aggregate\")。rStats.js は行のないデータフレームを返します。experiments/fuzz1351-na-model.R (1.43.0)。"
+      },
+      "functions": [
+        "aggregate"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-11"
+      },
+      "notes": "",
+      "tags": [
+        "area:data-frames",
+        "pkg:base-r",
+        "topic:interface",
+        "topic:missing"
+      ]
+    },
+    {
+      "id": "D1434",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Deliberate differences",
+          "Random numbers"
+        ],
+        "ja": [
+          "意図的な違い",
+          "乱数"
+        ]
+      },
+      "version": "1.35.1",
+      "text": {
+        "en": "- **betareg padded under naAction \"exclude\"** (`betareg`, `betaregResiduals`, `betaregPredict`; 1.43.0): R's betareg\n  ignores `na.exclude` (its fitted values, residuals and predictions have only the rows used); rStats.js pads them with\n  NaN at the rows left out, as its other fits do (Choice 4 of oracle/naaction-behaviour.md).\n  experiments/fuzz1351-na-model.R (1.43.0).",
+        "ja": "- **naAction \"exclude\" で埋める betareg** (`betareg`・`betaregResiduals`・`betaregPredict`、1.43.0): R の betareg は\n  `na.exclude` を無視します (当てはめ値・残差・予測は使った行だけ)。rStats.js は他の当てはめと同じく、除いた行を NaN で\n  埋めます (oracle/naaction-behaviour.md の Choice 4)。experiments/fuzz1351-na-model.R (1.43.0)。"
+      },
+      "functions": [
+        "betareg",
+        "betaregPredict",
+        "betaregResiduals"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-11"
+      },
+      "notes": "",
+      "tags": [
+        "area:regression",
+        "pkg:betareg"
+      ]
+    },
+    {
+      "id": "D1436",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Deliberate differences",
+          "Random numbers"
+        ],
+        "ja": [
+          "意図的な違い",
+          "乱数"
+        ]
+      },
+      "version": "1.35.1",
+      "text": {
+        "en": "- **geeglm's per-row fields** (`geeglm`, `geePredict`; 1.43.0): `fittedValues`, `linearPredictors`, `residuals` and\n  `pearsonResiduals` have one value per input row, NaN at the rows left out, whatever `naAction` (as R's na.exclude);\n  geepack's fitted values under na.omit have the rows used only. (The fields were documented so before naAction.)\n  experiments/fuzz1351-na-model.R (1.43.0).",
+        "ja": "- **geeglm の行ごとのフィールド** (`geeglm`・`geePredict`、1.43.0): `fittedValues`・`linearPredictors`・`residuals`・\n  `pearsonResiduals` は `naAction` によらず入力の行ごとに 1 つで、除いた行は NaN です (R の na.exclude と同じ)。geepack の\n  na.omit での当てはめ値は使った行だけです (このフィールドは naAction より前からこう文書にしてある)。\n  experiments/fuzz1351-na-model.R (1.43.0)。"
+      },
+      "functions": [
+        "geePredict",
+        "geeglm"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-11"
+      },
+      "notes": "",
+      "tags": [
+        "area:regression",
+        "pkg:geepack",
+        "topic:missing"
+      ]
+    },
+    {
+      "id": "D1437",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Deliberate differences",
+          "Random numbers"
+        ],
+        "ja": [
+          "意図的な違い",
+          "乱数"
+        ]
+      },
+      "version": "1.35.1",
+      "text": {
+        "en": "- **multinom with two response levels left** (`multinom`, 1.43.0): where the rows left have only two of the\n  response's levels, nnet's fitted values are one column (the second level's probability); rStats.js keeps a column\n  per level. experiments/fuzz1351-na-model.R (1.43.0).",
+        "ja": "- **応答の水準が 2 つだけ残る multinom** (`multinom`、1.43.0): 残った行に応答の水準が 2 つしかないと、nnet の当てはめ値は\n  1 列 (2 番目の水準の確率) です。rStats.js は水準ごとに列を持ちます。experiments/fuzz1351-na-model.R (1.43.0)。"
+      },
+      "functions": [
+        "multinom"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-11"
+      },
+      "notes": "",
+      "tags": [
+        "area:regression",
+        "pkg:nnet",
+        "topic:large"
       ]
     },
     {

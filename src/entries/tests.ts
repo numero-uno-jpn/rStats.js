@@ -109,6 +109,9 @@ export {
   lmHatvalues, lmRstandard, lmRstudent, lmCooksDistance, type LmRstandardOptions,
 } from "../models/lmInfluence.js";
 export {
+  naResid, type NaAction, type NaActionInfo, type NaActionOptions, type NaActionResult, type TestNaActionOptions,
+} from "../models/naAction.js";
+export {
   lmInfluence, lmDfbeta, lmDfbetas, lmDffits, lmCovratio, lmInfluenceMeasures,
   glmInfluence, glmDfbeta, glmDfbetas, glmDffits, glmCovratio, glmRstudent, glmInfluenceMeasures,
   type LmInfluence, type InfluenceMeasures,

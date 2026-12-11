@@ -136,7 +136,7 @@ describe("lmer and lmerTest's functions: option checks (section 3)", () => {
   });
 
   it("keys of R that are not supported: an Error naming the first", () => {
-    for (const key of ["weights", "offset", "subset", "naAction", "na.action", "control", "start", "verbose", "devFunOnly"]) {
+    for (const key of ["weights", "offset", "subset", "na.action", "control", "start", "verbose", "devFunOnly"]) {
       expect(() => lmer("y ~ x + (1 | g)", data, any({ [key]: 1 }))).toThrow(new Error(`lmer: argument '${key}' is not supported`));
     }
     for (const key of ["collect", "checkEstimability", "check_estimability", "ddf"]) {
@@ -154,13 +154,13 @@ describe("lmer and lmerTest's functions: option checks (section 3)", () => {
 
   it("unknown keys: a RangeError naming the first in key order, as in every function", () => {
     expect(() => lmer("y ~ x + (1 | g)", data, any({ reml: false }))).toThrow(
-      new RangeError("unknown option 'reml' for lmer (known: REML, contrasts, levels)"),
+      new RangeError("unknown option 'reml' for lmer (known: REML, contrasts, levels, naAction)"),
     );
     expect(() => lmer("y ~ x + (1 | g)", data, any({ REML: true, reml: false, foo: undefined }))).toThrow(
-      new RangeError("unknown option 'reml' for lmer (known: REML, contrasts, levels)"),
+      new RangeError("unknown option 'reml' for lmer (known: REML, contrasts, levels, naAction)"),
     );
     // a value of undefined counts as given
-    expect(() => lmer("y ~ x + (1 | g)", data, any({ foo: undefined }))).toThrow(new RangeError("unknown option 'foo' for lmer (known: REML, contrasts, levels)"));
+    expect(() => lmer("y ~ x + (1 | g)", data, any({ foo: undefined }))).toThrow(new RangeError("unknown option 'foo' for lmer (known: REML, contrasts, levels, naAction)"));
     expect(() => lmerSummary(fit, any({ ddf: "lme4", type: "III" }))).toThrow(new RangeError("unknown option 'type' for lmerSummary (known: ddf)"));
     expect(() => lmerSummary(fit, any({ x: 1, y: 2 }))).toThrow(new RangeError("unknown option 'x' for lmerSummary (known: ddf)"));
     expect(() => lmerContest(fit, [0, 1], any({ type: "III" }))).toThrow(

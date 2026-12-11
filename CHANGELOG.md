@@ -7,6 +7,92 @@ While the version is 0.x, a minor release (0.y.0) may contain breaking changes;
 they are listed under **Breaking** for each release. From 1.0.0 the project follows
 [Semantic Versioning](https://semver.org/).
 
+## 1.43.0 - 2026-12-11
+
+Missing values: R's `na.action` on the fitting functions, and missing group labels.
+
+### Added
+
+- Option `naAction: "omit" | "exclude" | "fail"` (R's `na.omit`, the default, `na.exclude` and `na.fail`) on the
+  formula forms of 24 fitting functions: `lm`, `glm`, `aov`, `glmNb`, `rlm`, `nls`, `loess`, `rq`, `betareg`,
+  `tobit`, `survreg`, `coxph`, `polr`, `clm`, `multinom`, `lda`, `naiveBayes`, `lmer`, `glmer`, `clmm`, `geeglm`,
+  `coxme`, `survfit`, `manova`. With `"exclude"` the per-row extractors pad their output with NaN at the rows left
+  out (as R's `naresid`/`napredict`; hat values and dfbeta(s) with 0, as R): the residuals, influence and
+  hat-value functions of lm and glm, `glmResiduals`, `coxphResiduals`, `survregResiduals`, `betaregResiduals`, and
+  the predictions without new data (`glmPredict`, `lmerPredict`, `glmerPredict`, `clmPredict`, `clmmPredict`,
+  `polrPredict`, `multinomPredict`, `survregPredict`, `geePredict`, `betaregPredict`, `coxmePredict`). `"fail"`
+  throws R's "missing values in object". `lmer` and `glmer` accepted no `naAction` before.
+- A fit that left rows out records them in a field `naAction` (`{ type, omitted, nInput }`, R's attribute
+  `na.action`); `format` and `print` show "(k observations deleted due to missingness)" (in the 8 languages).
+- `naResid(fit, values)`: pads any per-row vector of a fit made with `naAction: "exclude"` (R's `naresid()`).
+- Option `naAction: "omit" | "fail"` on the formula forms of `tTest`, `wilcoxTest`, `varTest`, `ksTest`,
+  `ansariTest`, `moodTest`, `onewayTest`, `corTest`, and (a third argument) `kruskalTest`, `friedmanTest`,
+  `quadeTest`, `flignerTest` and `bartlettTest`, whose formula methods in R take `na.action` (`pageTest`'s has none).
+- The comparisons with R on missing values (briefs/na-143.ja.md): 7 experiments fuzz1351-na-* (elementwise functions,
+  vectors, group labels, models with naAction, new data, time series, matrices; 4664 cases of 273 functions), in
+  test/fixtures/fuzz1351/na.json; the differences found are in the database (D1421 to D1446).
+- The analysis guide's chapter 14, "Missing values and naAction" (English and Japanese; its numbers checked against R by
+  test/guide14.test.ts).
+
+### Fixed
+
+- `lmInfluence` and `glmInfluence` of a fit with `naAction: "exclude"` pad as R's `lm.influence()`: `hat` and
+  `coefficients` with 0, `sigma` with the fit's residual standard error, `wtRes` with NaN (they padded all with NaN).
+- A NaN or `undefined` in a string column of a data frame threw "column 'g' mixes string and number values" in the
+  functions that build a model frame (the formula tests and fits); it is a missing value, as documented (and as
+  `null`). `chisqTest(x, y)` takes a NaN label as missing, `tapply` and `completeCases` an `undefined` one.
+- Predictions on new data with a missing value: `betaregPredict` threw, `multinomPredict` and `geePredict` dropped
+  the row, `ldaPredict` threw; each now returns NaN for that row (the class `null`), as R's NA and as the other
+  predictions. `predict`, `glmPredict`, `rqPredict` and `survregPredict` took an `undefined` label in new data for a
+  new level.
+- `geePredict` coded the factors of new data on the new data's own levels, so that new data with only some of the
+  levels got wrong predictions; it now uses the fit's levels (a level the fit did not see is an error).
+- `findfrequency` of a series with missing values renumbered the times of the values left; it now regresses on the
+  observed times and takes the longest stretch without a missing value, as forecast's.
+- A `null` or `undefined` group label in the x, g forms (`kruskalTest`, `aov`, `pairwiseTTest`,
+  `pairwiseWilcoxTest`, `flignerTest`, `onewayTest`, `TukeyHSD`, the PMCMRplus-style tests, `jonckheereTest`,
+  `lda`, ...) was a group of its own; it is now a missing value that drops its observation, as NaN already did and
+  as R's `NA` (found by the 1.42.2 survey, briefs/na-143.ja.md).
+- `rq`, `nls` and `geeglm` recorded the rows of weight 0 as rows left out for a missing value (in `naAction`, with
+  no missing value at all), and `naAction: "fail"` threw for them; only the rows with a missing value are recorded
+  now, as `lm` and `glm` (found by an independent review of 1.43.0). Under `naAction: "exclude"`, `naResid` pads
+  `nls`'s residuals and fitted values with NaN at both the rows with a missing value and the rows of weight 0 (which
+  `nls` leaves out of them; R keeps them, D1447), one value per input row.
+- `geePredict` with new data that have the response's column used that column: a missing response made the row's
+  prediction NaN. The response of new data is ignored now, as in `glmPredict` and `predict`.
+- `lmInfluenceMeasures` and `glmInfluenceMeasures` of a fit with `naAction: "exclude"` left `isInfluential`
+  unpadded, padded `dfbetas` and `hat` with NaN, and padded `names` when the rows used were as many as the
+  coefficients (the padding took every field of the length of the rows). Each per-row field is now padded by name, as
+  R's `influence.measures()`: `dfbetas` and `hat` 0, `dffit` and `cookD` NaN, `covRatio` 1 for lm and NaN for glm,
+  the flags `false` (`null` where R has NA). The predictions of `clmPredict`, `clmmPredict` (whose `rows` now counts
+  the padded rows), `polrPredict` (the rows left out labelled by their row number), `lmerPredict` and `glmerPredict`
+  are padded by name too.
+- With weights of 0 and `naAction: "exclude"`, the outputs of lm and glm that leave out the rows of weight 0
+  (`lmHatvalues`, `lmRstandard`, `lmRstudent`, `lmCooksDistance`, `lmDfbeta(s)`, `lmDffits`, `lmCovratio`, the
+  influence measures and their glm counterparts) were not padded at all; they are padded at the rows with a missing
+  value, the rows of weight 0 staying out, as R's (length n minus the rows of weight 0).
+- The matrix forms of `lm`, `glm` and `lda` accepted `naAction` but ignored it. `lm(x, y)` and `glm(x, y)` now take
+  it as their formula forms (R's `lm(y ~ X)` and `glm(y ~ X)` with a matrix `X`): `"fail"` throws, `"exclude"` pads.
+  `lda(x, grouping)` with `naAction` leaves out the rows with a missing value in `x` or in the grouping (`"fail"`
+  throws); without it a missing value in `x` stays R's error. R's `lda(x, grouping, na.action = na.omit)` with a
+  matrix errs ("non-conformable arrays").
+- `naAction: "fail"` of the tests' formula forms found the formula's columns by their names in its text: the columns
+  of `.` were missed and a column named as a function (`log` in `log(y) ~ g`) was checked. It now takes the variables
+  of the parsed formula (the response's, `Pair(a, b)`'s, the right-hand side's, `.`, the block of `y ~ g | b`).
+- `naAction: "fail"` of `coxph`, `survreg`, `tobit`, `glmer`, `clmm` and `coxme` was decided after the fit, so that
+  another error of the fit (for instance no rows left) could come first; a missing value in a variable of the
+  formula now throws before the fit, as R's.
+
+### Changed results
+
+- Results of the x, g forms with a `null` or `undefined` label (see Fixed).
+- `betareg` with `naAction: "exclude"` pads its residuals and predictions; R's betareg ignores `na.exclude`.
+- `ksmooth` with a missing x or y leaves out that pair (it returned NaN at every point for a missing x, and a
+  missing y made the points near it NaN); R's values are NA from some evaluation point on (D1429).
+- The fixes above change the results of those inputs (they threw or returned other values before).
+- `naiveBayes` without `naAction` keeps its behaviour (each variable's missing values skipped on their own, R's
+  default `na.pass`); with `"omit"` or `"exclude"` the incomplete rows are left out.
+
 ## 1.42.1 - 2026-12-11
 
 A review of glm's iterations (the halving of a step that increases the deviance) and of the negative binomial family

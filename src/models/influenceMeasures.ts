@@ -22,16 +22,17 @@ import { ldexp } from "../internal/summary.js";
 import { qrQy, type QR } from "../linalg/qr.js";
 import { pf } from "../distributions/f.js";
 import type { LmResult } from "./lm.js";
-import { lmCooksDistance } from "./lmInfluence.js";
+import { lmCooksDistanceRows } from "./lmInfluence.js";
 import {
   familyOf,
-  glmCooksDistance,
-  glmHatvalues,
+  glmCooksDistanceRows,
+  glmHatvaluesRows,
   glmQrRows,
-  glmResiduals,
+  glmResidualsRows,
   scaledView,
   type GlmResult,
 } from "./glm.js";
+import { padOut } from "./naAction.js";
 
 const EPS = 2 ** -52;
 
@@ -94,9 +95,9 @@ function zeroTiny(r: number[], rank: number): number[] {
 function glmBase(given: GlmResult): InfluenceBase {
   // on the scaled fit (scaledView): every measure but dfbeta has no units; dfbeta is scaled back by 2^k
   const { fit, k } = scaledView(given);
-  const h = glmHatvalues(fit);
+  const h = glmHatvaluesRows(fit);
   const qrRow = glmQrRows(fit);
-  const pearson = glmResiduals(fit, { type: "pearson" });
+  const pearson = glmResidualsRows(fit, { type: "pearson" });
   const r: number[] = [], rs: number[] = [];
   fit.priorWeights.forEach((pw, i) => {
     if (!(pw > 0)) return;
@@ -242,6 +243,21 @@ function influenceOf(b: InfluenceBase): LmInfluence {
 }
 
 /**
+ * The influence quantities padded for a fit made with naAction "exclude" as R's lm.influence() and influence() pad them
+ * (1.43.0, experiments/na143-probe3.txt): the hat values and the coefficient changes with 0, sigma with the residual
+ * standard error of the whole fit (the square root of the weighted residuals' sum of squares over the residual degrees
+ * of freedom, also for glm) and the weighted residuals with NaN (R's NA)
+ */
+function padInfluence(fit: object, b: InfluenceBase): LmInfluence {
+  const inf = influenceOf(b);
+  const w = rowWeights(fit);
+  return {
+    ...inf, hat: padOut(fit, inf.hat, 0, w), coefficients: padOut(fit, inf.coefficients, 0, w),
+    sigma: padOut(fit, inf.sigma, sigmaRatios(b).s * b.coefScale, w), wtRes: padOut(fit, inf.wtRes, undefined, w),
+  };
+}
+
+/**
  * The basic quantities of the influence diagnostics of a linear model: the leverages, the change of the coefficients
  * when each row is left out, the residual standard error without each row and the weighted residuals, one entry per
  * row of non-zero weight. Equivalent to R's `lm.influence()` and `influence()`. For an `lm` fit; with one residual
@@ -256,6 +272,11 @@ function influenceOf(b: InfluenceBase): LmInfluence {
  * @category Linear models and ANOVA
  */
 export function lmInfluence(fit: LmResult): LmInfluence {
+  return padInfluence(fit, lmBase(fit));
+}
+
+/** lmInfluence without the padding of naAction "exclude" (one value per row used), for the internal callers */
+export function lmInfluenceRows(fit: LmResult): LmInfluence {
   return influenceOf(lmBase(fit));
 }
 
@@ -271,6 +292,11 @@ export function lmInfluence(fit: LmResult): LmInfluence {
  * @category Linear models and ANOVA
  */
 export function lmDfbeta(fit: LmResult): number[][] {
+  return padOut(fit, lmDfbetaRows(fit), 0, fit.weights);
+}
+
+/** lmDfbeta without the padding of naAction "exclude" (one value per row used), for the internal callers */
+export function lmDfbetaRows(fit: LmResult): number[][] {
   return dfbetaOf(lmBase(fit));
 }
 
@@ -287,6 +313,11 @@ export function lmDfbeta(fit: LmResult): number[][] {
  * @category Linear models and ANOVA
  */
 export function lmDfbetas(fit: LmResult): number[][] {
+  return padOut(fit, lmDfbetasRows(fit), 0, fit.weights);
+}
+
+/** lmDfbetas without the padding of naAction "exclude" (one value per row used), for the internal callers */
+export function lmDfbetasRows(fit: LmResult): number[][] {
   return dfbetasOf(lmBase(fit));
 }
 
@@ -303,6 +334,11 @@ export function lmDfbetas(fit: LmResult): number[][] {
  * @category Linear models and ANOVA
  */
 export function lmDffits(fit: LmResult): number[] {
+  return padOut(fit, lmDffitsRows(fit), undefined, fit.weights);
+}
+
+/** lmDffits without the padding of naAction "exclude" (one value per row used), for the internal callers */
+export function lmDffitsRows(fit: LmResult): number[] {
   return dffitsOf(lmBase(fit));
 }
 
@@ -319,6 +355,11 @@ export function lmDffits(fit: LmResult): number[] {
  * @category Linear models and ANOVA
  */
 export function lmCovratio(fit: LmResult): number[] {
+  return padOut(fit, lmCovratioRows(fit), undefined, fit.weights);
+}
+
+/** lmCovratio without the padding of naAction "exclude" (one value per row used), for the internal callers */
+export function lmCovratioRows(fit: LmResult): number[] {
   return covratioOf(lmBase(fit));
 }
 
@@ -378,6 +419,32 @@ function measuresOf(b: InfluenceBase, cook: number[]): InfluenceMeasures {
   };
 }
 
+/** The prior weights of the rows used (glm's priorWeights, lm's weights), for the outputs without the rows of weight 0 */
+function rowWeights(fit: object): number[] | undefined {
+  const f = fit as { priorWeights?: number[]; weights?: number[] };
+  return f.priorWeights ?? f.weights;
+}
+
+/**
+ * The influence measures padded for a fit made with naAction "exclude", field by field (never by the length of a
+ * field: the names of the coefficients can have the number of rows, 1.43.0 review), as R's influence.measures() at
+ * the rows left out (experiments/na143-review-probe1.txt): dfbetas and hat 0, dffit and cook.d NA, cov.r 1 for lm and
+ * NA for glm; the flags FALSE where the value is a number and NA (here `null`) where it is NA. The rows of weight 0
+ * stay out, as R's.
+ */
+function padMeasures(fit: object, m: InfluenceMeasures, weights: number[] | undefined, covRatioFill: number): InfluenceMeasures {
+  const pad = <T>(v: T, fill: number | boolean | null): T => padOut(fit, v, fill, weights);
+  const covFlag = Number.isNaN(covRatioFill) ? null : false;
+  return {
+    ...m,
+    dfbetas: pad(m.dfbetas, 0), dffit: pad(m.dffit, NaN), covRatio: pad(m.covRatio, covRatioFill), cookD: pad(m.cookD, NaN), hat: pad(m.hat, 0),
+    isInfluential: {
+      dfbetas: pad(m.isInfluential.dfbetas, false), dffit: pad(m.isInfluential.dffit, null),
+      covRatio: pad(m.isInfluential.covRatio, covFlag), cookD: pad(m.isInfluential.cookD, null), hat: pad(m.isInfluential.hat, false),
+    },
+  };
+}
+
 /**
  * The influence diagnostics of a linear model in one table: dfbetas, DFFITS, COVRATIO, Cook's distances and the
  * leverages, with R's flags of the influential values. Equivalent to R's `influence.measures()`. For an `lm` fit.
@@ -391,7 +458,12 @@ function measuresOf(b: InfluenceBase, cook: number[]): InfluenceMeasures {
  * @category Linear models and ANOVA
  */
 export function lmInfluenceMeasures(fit: LmResult): InfluenceMeasures {
-  return measuresOf(lmBase(fit), lmCooksDistance(fit));
+  return padMeasures(fit, lmInfluenceMeasuresRows(fit), fit.weights, 1);
+}
+
+/** lmInfluenceMeasures without the padding of naAction "exclude" (one value per row used), for the internal callers */
+export function lmInfluenceMeasuresRows(fit: LmResult): InfluenceMeasures {
+  return measuresOf(lmBase(fit), lmCooksDistanceRows(fit));
 }
 
 /**
@@ -409,6 +481,11 @@ export function lmInfluenceMeasures(fit: LmResult): InfluenceMeasures {
  * @category Generalized linear models
  */
 export function glmInfluence(fit: GlmResult): LmInfluence {
+  return padInfluence(fit, glmBase(fit));
+}
+
+/** glmInfluence without the padding of naAction "exclude" (one value per row used), for the internal callers */
+export function glmInfluenceRows(fit: GlmResult): LmInfluence {
   return influenceOf(glmBase(fit));
 }
 
@@ -424,6 +501,11 @@ export function glmInfluence(fit: GlmResult): LmInfluence {
  * @category Generalized linear models
  */
 export function glmDfbeta(fit: GlmResult): number[][] {
+  return padOut(fit, glmDfbetaRows(fit), 0, fit.priorWeights);
+}
+
+/** glmDfbeta without the padding of naAction "exclude" (one value per row used), for the internal callers */
+export function glmDfbetaRows(fit: GlmResult): number[][] {
   return dfbetaOf(glmBase(fit));
 }
 
@@ -439,6 +521,11 @@ export function glmDfbeta(fit: GlmResult): number[][] {
  * @category Generalized linear models
  */
 export function glmDfbetas(fit: GlmResult): number[][] {
+  return padOut(fit, glmDfbetasRows(fit), 0, fit.priorWeights);
+}
+
+/** glmDfbetas without the padding of naAction "exclude" (one value per row used), for the internal callers */
+export function glmDfbetasRows(fit: GlmResult): number[][] {
   return dfbetasOf(glmBase(fit));
 }
 
@@ -454,6 +541,11 @@ export function glmDfbetas(fit: GlmResult): number[][] {
  * @category Generalized linear models
  */
 export function glmDffits(fit: GlmResult): number[] {
+  return padOut(fit, glmDffitsRows(fit), undefined, fit.priorWeights);
+}
+
+/** glmDffits without the padding of naAction "exclude" (one value per row used), for the internal callers */
+export function glmDffitsRows(fit: GlmResult): number[] {
   return dffitsOf(glmBase(fit));
 }
 
@@ -470,6 +562,11 @@ export function glmDffits(fit: GlmResult): number[] {
  * @category Generalized linear models
  */
 export function glmCovratio(fit: GlmResult): number[] {
+  return padOut(fit, glmCovratioRows(fit), undefined, fit.priorWeights);
+}
+
+/** glmCovratio without the padding of naAction "exclude" (one value per row used), for the internal callers */
+export function glmCovratioRows(fit: GlmResult): number[] {
   return covratioOf(glmBase(fit));
 }
 
@@ -486,6 +583,11 @@ export function glmCovratio(fit: GlmResult): number[] {
  * @category Generalized linear models
  */
 export function glmRstudent(fit: GlmResult): number[] {
+  return padOut(fit, glmRstudentRows(fit), undefined, fit.priorWeights);
+}
+
+/** glmRstudent without the padding of naAction "exclude" (one value per row used), for the internal callers */
+export function glmRstudentRows(fit: GlmResult): number[] {
   return rstudentOf(glmBase(fit));
 }
 
@@ -502,5 +604,10 @@ export function glmRstudent(fit: GlmResult): number[] {
  * @category Generalized linear models
  */
 export function glmInfluenceMeasures(fit: GlmResult): InfluenceMeasures {
-  return measuresOf(glmBase(fit), glmCooksDistance(fit));
+  return padMeasures(fit, glmInfluenceMeasuresRows(fit), fit.priorWeights, NaN);
+}
+
+/** glmInfluenceMeasures without the padding of naAction "exclude" (one value per row used), for the internal callers */
+export function glmInfluenceMeasuresRows(fit: GlmResult): InfluenceMeasures {
+  return measuresOf(glmBase(fit), glmCooksDistanceRows(fit));
 }

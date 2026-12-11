@@ -1,0 +1,55 @@
+To: the maintainer of MASS (packageDescription("MASS")$Maintainer)
+Subject: MASS 7.3-66: theta.ml/theta.md/theta.mm and negative.binomial - five small issues
+
+Dear Professor Ripley,
+
+While checking an independent implementation of glm.nb and its helpers against MASS (R 4.6.2, MASS 7.3-66, x86_64
+Linux), I came across the five points below. They all concern the negative binomial code, so I have put them in one
+message, the most important first. Some of them may well be intended; a short reply saying so would be fine. The
+attached script (mass-reproduction.R) reproduces all five from a fresh R session; the key numbers are quoted below.
+
+1. theta.ml() can leave the maximum of the likelihood and stop far from it without a warning.
+
+   For the Poisson fit glm(y ~ x, poisson) with y = 1, NA, 0, 3, 14 and x = 1.519, -0.933, 0.44, 1.394, 0.27,
+   theta.ml(fit, limit = 100, eps = 1e-12) returns theta = 3.36e8 (SE 4.9e11) with no warning. The log-likelihood
+   there is -13.359; its maximum is at theta = 0.904 (-9.647; optimize() finds 0.90422). The iterates are 1.80
+   (start), -5.41 (truncated to 0 at limit = 2), then 11.2, 19.9, 33.0, 52.7, 82.4, ...: the first Newton step
+   jumps past the maximum, and from there the steps climb towards the Poisson limit, where the likelihood has a
+   second local maximum. Nothing compares the likelihood before and after a step. A step-halving check on the
+   log-likelihood (or bracketing the root of the score), or at least a warning when the result is not a maximum,
+   would avoid this. glm.nb() is affected through theta.ml().
+
+2. theta.ml(), theta.md() and theta.mm() ignore the prior weights of a weighted fitted model.
+
+   Given a fit, they take its responses and fitted values but leave weights at 1, while glm.nb() itself passes the
+   prior weights to theta.ml(). So for nb <- glm.nb(y ~ x, d, weights = w) (example in the script), nb$theta is
+   0.24364 but theta.ml(nb) is 0.29550; theta.ml(nb$y, fitted(nb), sum(w), w) gives 0.24364 again. Taking the
+   model's prior weights (and n as their sum) when weights is missing would make them agree.
+
+3. theta.md() returns 0 when the deviance stays below dfr, the end opposite to the limit.
+
+   With y all 3 and mu = 3 exp(0.3 x) for 40 values of x in [-1.5, 1.5], the Poisson deviance is 8.61 < dfr = 38, so
+   deviance(theta) = dfr has no root (the deviance increases with theta towards the Poisson deviance). theta.md()
+   returns 0 with "estimate truncated at zero". Its iterates go up correctly (13.1, 318, 1.1e5, 1.3e10, 2.5e16 for
+   limit = 1 to 5), but at such theta the terms of the deviance cancel, the step changes sign and the next iterate
+   is negative. theta.mm() returns Inf on the same data. Returning Inf (or warning) when the Poisson deviance does
+   not reach dfr would be consistent with theta.mm().
+
+4. The negative binomial deviance is not 0 at a saturated fit for responses between 0 and 1.
+
+   negative.binomial(theta)$dev.resids uses y log(max(1, y)/mu) for the saturated term. For 0 < y < 1 this adds
+   2 y log(1/y) at mu = y: the unit deviances at mu = y are 0.693, 0.644, 0.190 for y = 0.5, 0.2, 0.9 (0 for y >= 1),
+   and a saturated glm of y = 0.5, 1.5, 0.2, 2.5, 4.5, 0.5 has deviance 2.03 although its fitted values equal y.
+   Fits of other models can then have negative deviances. The family does not warn about non-integer responses
+   (dnbinom does). y log(y/mu) with the term 0 at y = 0, as in the Poisson family, would give 0 at mu = y; the
+   coefficients are not affected, only the deviance and what is computed from it.
+
+5. theta.ml(limit = 1) fails with "object 'i' not found".
+
+   theta.ml(quine$Days, rep(mean(quine$Days), nrow(quine)), limit = 1) stops with that error (and the warning
+   "iteration limit reached"); limit = 2 returns a value. Presumably the counter is only set inside the loop.
+
+Thank you for MASS and for considering these.
+
+Best regards,
+[your name]

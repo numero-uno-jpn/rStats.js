@@ -725,9 +725,9 @@
     "ja": "{@link glmer} が当てはめる分布族です (glm の分布族から quasi 系を除いたもの)。"
   },
   "GlmerOptions#summary": {
-    "hash": "3475891bb69e",
-    "en": "Options of {@link glmer}. Only the keys below are accepted: R's `subset`, `naAction`, `na.action`, `control`,\n`verbose`, `devFunOnly`, `mustart` and `etastart` give the Error `glmer: argument '<key>' is not supported`, any\nother key a RangeError (a key whose value is `undefined` included).",
-    "ja": "{@link glmer} のオプションです。以下のキーだけを受け付けます。R の `subset`、`naAction`、`na.action`、`control`、\n`verbose`、`devFunOnly`、`mustart`、`etastart` は、エラー `glmer: argument '<key>' is not supported` になります。\nそれ以外のキー (値が `undefined` のものを含みます) は RangeError になります。"
+    "hash": "6cea3e23ed88",
+    "en": "Options of {@link glmer}. Only the keys below are accepted: R's `subset`, `na.action`, `control`,\n`verbose`, `devFunOnly`, `mustart` and `etastart` give the Error `glmer: argument '<key>' is not supported`, any\nother key a RangeError (a key whose value is `undefined` included).",
+    "ja": "{@link glmer} のオプションです。以下のキーだけを受け付けます。R の `subset`、`na.action`、`control`、\n`verbose`、`devFunOnly`、`mustart`、`etastart` は、エラー `glmer: argument '<key>' is not supported` になります。\nそれ以外のキー (値が `undefined` のものを含みます) は RangeError になります。"
   },
   "GlmerOptions.contrasts#summary": {
     "hash": "a729b039aa75",
@@ -1360,9 +1360,9 @@
     "ja": "lmer の固定効果の因子の対比です: R の `contr.treatment`、`contr.sum`、`contr.helmert`、または `contr.poly` です\n(水準の得点 1、2、... に対する直交多項式で、列は `.L`、`.Q`、`.C`、`^4`、... です)。"
   },
   "LmerOptions#summary": {
-    "hash": "cb481806af11",
-    "en": "Options of {@link lmer}. Only the keys below are accepted: R's `weights`, `offset`, `subset`, `naAction`,\n`na.action`, `control`, `start`, `verbose` and `devFunOnly` give the Error `lmer: argument '<key>' is not\nsupported`, any other key a RangeError (a key whose value is `undefined` included).",
-    "ja": "{@link lmer} のオプションです。以下のキーだけを受け付けます。R の `weights`、`offset`、`subset`、`naAction`、\n`na.action`、`control`、`start`、`verbose`、`devFunOnly` は、エラー `lmer: argument '<key>' is not\nsupported` になります。それ以外のキー (値が `undefined` のものを含みます) は RangeError になります。"
+    "hash": "ab07e551ab75",
+    "en": "Options of {@link lmer}. Only the keys below are accepted: R's `weights`, `offset`, `subset`,\n`na.action`, `control`, `start`, `verbose` and `devFunOnly` give the Error `lmer: argument '<key>' is not\nsupported`, any other key a RangeError (a key whose value is `undefined` included).",
+    "ja": "{@link lmer} のオプションです。以下のキーだけを受け付けます。R の `weights`、`offset`、`subset`、\n`na.action`、`control`、`start`、`verbose`、`devFunOnly` は、エラー `lmer: argument '<key>' is not\nsupported` になります。それ以外のキー (値が `undefined` のものを含みます) は RangeError になります。"
   },
   "LmerOptions.REML#summary": {
     "hash": "de481ef271e6",

@@ -1,0 +1,803 @@
+{
+  "$comment": "The covering arrays of experiments/fuzz1351-na-model.R (1.43.0 stage 3, briefs/na-143.ja.md section 3), written by node experiments/na143-arrays.mjs: per function the place of the missing values (extra factor naPlace, or naArg: the argument that gets one), their kind (naKind: default R's NA, or NaN; group labels and data frame columns: null, NaN or undefined in rStats.js) and the option naAction where the function has one.",
+  "seeds": [
+    1431004
+  ],
+  "functions": {
+    "lm": {
+      "export": "lm",
+      "factors": [
+        "naPlace",
+        "naKind",
+        "naAction"
+      ],
+      "extra": {
+        "naPlace": [
+          "default",
+          "x",
+          "f",
+          "three",
+          "keep",
+          "none",
+          "w"
+        ],
+        "naKind": [
+          "default",
+          "NaN",
+          "undefined"
+        ]
+      },
+      "custom": [
+        "naAction"
+      ],
+      "r": {
+        "naAction": "na.action"
+      }
+    },
+    "glm": {
+      "export": "glm",
+      "factors": [
+        "naPlace",
+        "naKind",
+        "naAction"
+      ],
+      "extra": {
+        "naPlace": [
+          "default",
+          "x",
+          "f",
+          "three",
+          "keep",
+          "none",
+          "off"
+        ],
+        "naKind": [
+          "default",
+          "NaN",
+          "undefined"
+        ]
+      },
+      "custom": [
+        "naAction"
+      ],
+      "r": {
+        "naAction": "na.action"
+      }
+    },
+    "aov": {
+      "export": "aov",
+      "factors": [
+        "naPlace",
+        "naKind",
+        "naAction"
+      ],
+      "extra": {
+        "naPlace": [
+          "default",
+          "x",
+          "f",
+          "three",
+          "keep",
+          "none"
+        ],
+        "naKind": [
+          "default",
+          "NaN",
+          "undefined"
+        ]
+      },
+      "custom": [
+        "naAction"
+      ],
+      "r": {
+        "naAction": "na.action"
+      }
+    },
+    "glm.nb": {
+      "export": "glmNb",
+      "factors": [
+        "naPlace",
+        "naKind",
+        "naAction"
+      ],
+      "extra": {
+        "naPlace": [
+          "default",
+          "x",
+          "f",
+          "three",
+          "keep",
+          "none",
+          "off"
+        ],
+        "naKind": [
+          "default",
+          "NaN",
+          "undefined"
+        ]
+      },
+      "custom": [
+        "naAction"
+      ],
+      "r": {
+        "naAction": "na.action"
+      }
+    },
+    "rlm": {
+      "export": "rlm",
+      "factors": [
+        "naPlace",
+        "naKind",
+        "naAction"
+      ],
+      "extra": {
+        "naPlace": [
+          "default",
+          "x",
+          "f",
+          "three",
+          "keep",
+          "none"
+        ],
+        "naKind": [
+          "default",
+          "NaN",
+          "undefined"
+        ]
+      },
+      "custom": [
+        "naAction"
+      ],
+      "r": {
+        "naAction": "na.action"
+      }
+    },
+    "nls": {
+      "export": "nls",
+      "factors": [
+        "naPlace",
+        "naKind",
+        "naAction"
+      ],
+      "extra": {
+        "naPlace": [
+          "default",
+          "x",
+          "f",
+          "three",
+          "keep",
+          "none"
+        ],
+        "naKind": [
+          "default",
+          "NaN",
+          "undefined"
+        ]
+      },
+      "custom": [
+        "naAction"
+      ],
+      "r": {
+        "naAction": "na.action"
+      }
+    },
+    "loess": {
+      "export": "loess",
+      "factors": [
+        "naPlace",
+        "naKind",
+        "naAction"
+      ],
+      "extra": {
+        "naPlace": [
+          "default",
+          "x",
+          "f",
+          "three",
+          "keep",
+          "none"
+        ],
+        "naKind": [
+          "default",
+          "NaN",
+          "undefined"
+        ]
+      },
+      "custom": [
+        "naAction"
+      ],
+      "r": {
+        "naAction": "na.action"
+      }
+    },
+    "rq": {
+      "export": "rq",
+      "factors": [
+        "naPlace",
+        "naKind",
+        "naAction"
+      ],
+      "extra": {
+        "naPlace": [
+          "default",
+          "x",
+          "f",
+          "three",
+          "keep",
+          "none",
+          "w"
+        ],
+        "naKind": [
+          "default",
+          "NaN",
+          "undefined"
+        ]
+      },
+      "custom": [
+        "naAction"
+      ],
+      "r": {
+        "naAction": "na.action"
+      }
+    },
+    "betareg": {
+      "export": "betareg",
+      "factors": [
+        "naPlace",
+        "naKind",
+        "naAction"
+      ],
+      "extra": {
+        "naPlace": [
+          "default",
+          "x",
+          "f",
+          "three",
+          "keep",
+          "none"
+        ],
+        "naKind": [
+          "default",
+          "NaN",
+          "undefined"
+        ]
+      },
+      "custom": [
+        "naAction"
+      ],
+      "r": {
+        "naAction": "na.action"
+      }
+    },
+    "tobit": {
+      "export": "tobit",
+      "factors": [
+        "naPlace",
+        "naKind",
+        "naAction"
+      ],
+      "extra": {
+        "naPlace": [
+          "default",
+          "x",
+          "f",
+          "three",
+          "keep",
+          "none"
+        ],
+        "naKind": [
+          "default",
+          "NaN",
+          "undefined"
+        ]
+      },
+      "custom": [
+        "naAction"
+      ],
+      "r": {
+        "naAction": "na.action"
+      }
+    },
+    "survreg": {
+      "export": "survreg",
+      "factors": [
+        "naPlace",
+        "naKind",
+        "naAction"
+      ],
+      "extra": {
+        "naPlace": [
+          "default",
+          "x",
+          "f",
+          "three",
+          "keep",
+          "none",
+          "w"
+        ],
+        "naKind": [
+          "default",
+          "NaN",
+          "undefined"
+        ]
+      },
+      "custom": [
+        "naAction"
+      ],
+      "r": {
+        "naAction": "na.action"
+      }
+    },
+    "coxph": {
+      "export": "coxph",
+      "factors": [
+        "naPlace",
+        "naKind",
+        "naAction"
+      ],
+      "extra": {
+        "naPlace": [
+          "default",
+          "x",
+          "f",
+          "three",
+          "keep",
+          "none",
+          "w"
+        ],
+        "naKind": [
+          "default",
+          "NaN",
+          "undefined"
+        ]
+      },
+      "custom": [
+        "naAction"
+      ],
+      "r": {
+        "naAction": "na.action"
+      }
+    },
+    "polr": {
+      "export": "polr",
+      "factors": [
+        "naPlace",
+        "naKind",
+        "naAction"
+      ],
+      "extra": {
+        "naPlace": [
+          "default",
+          "x",
+          "f",
+          "three",
+          "keep",
+          "none"
+        ],
+        "naKind": [
+          "default",
+          "NaN",
+          "undefined"
+        ]
+      },
+      "custom": [
+        "naAction"
+      ],
+      "r": {
+        "naAction": "na.action"
+      }
+    },
+    "clm": {
+      "export": "clm",
+      "factors": [
+        "naPlace",
+        "naKind",
+        "naAction"
+      ],
+      "extra": {
+        "naPlace": [
+          "default",
+          "x",
+          "f",
+          "three",
+          "keep",
+          "none"
+        ],
+        "naKind": [
+          "default",
+          "NaN",
+          "undefined"
+        ]
+      },
+      "custom": [
+        "naAction"
+      ],
+      "r": {
+        "naAction": "na.action"
+      }
+    },
+    "multinom": {
+      "export": "multinom",
+      "factors": [
+        "naPlace",
+        "naKind",
+        "naAction"
+      ],
+      "extra": {
+        "naPlace": [
+          "default",
+          "x",
+          "f",
+          "three",
+          "keep",
+          "none"
+        ],
+        "naKind": [
+          "default",
+          "NaN",
+          "undefined"
+        ]
+      },
+      "custom": [
+        "naAction"
+      ],
+      "r": {
+        "naAction": "na.action"
+      }
+    },
+    "lda": {
+      "export": "lda",
+      "factors": [
+        "naPlace",
+        "naKind",
+        "naAction"
+      ],
+      "extra": {
+        "naPlace": [
+          "default",
+          "x",
+          "f",
+          "three",
+          "keep",
+          "none"
+        ],
+        "naKind": [
+          "default",
+          "NaN",
+          "undefined"
+        ]
+      },
+      "custom": [
+        "naAction"
+      ],
+      "r": {
+        "naAction": "na.action"
+      }
+    },
+    "naiveBayes": {
+      "export": "naiveBayes",
+      "factors": [
+        "naPlace",
+        "naKind",
+        "naAction"
+      ],
+      "extra": {
+        "naPlace": [
+          "default",
+          "x",
+          "f",
+          "three",
+          "keep",
+          "none"
+        ],
+        "naKind": [
+          "default",
+          "NaN",
+          "undefined"
+        ]
+      },
+      "custom": [
+        "naAction"
+      ],
+      "r": {
+        "naAction": "na.action"
+      }
+    },
+    "lmer": {
+      "export": "lmer",
+      "factors": [
+        "naPlace",
+        "naKind",
+        "naAction"
+      ],
+      "extra": {
+        "naPlace": [
+          "default",
+          "x",
+          "f",
+          "three",
+          "keep",
+          "none",
+          "id"
+        ],
+        "naKind": [
+          "default",
+          "NaN",
+          "undefined"
+        ]
+      },
+      "custom": [
+        "naAction"
+      ],
+      "r": {
+        "naAction": "na.action"
+      }
+    },
+    "glmer": {
+      "export": "glmer",
+      "factors": [
+        "naPlace",
+        "naKind",
+        "naAction"
+      ],
+      "extra": {
+        "naPlace": [
+          "default",
+          "x",
+          "f",
+          "three",
+          "keep",
+          "none",
+          "id"
+        ],
+        "naKind": [
+          "default",
+          "NaN",
+          "undefined"
+        ]
+      },
+      "custom": [
+        "naAction"
+      ],
+      "r": {
+        "naAction": "na.action"
+      }
+    },
+    "clmm": {
+      "export": "clmm",
+      "factors": [
+        "naPlace",
+        "naKind",
+        "naAction"
+      ],
+      "extra": {
+        "naPlace": [
+          "default",
+          "x",
+          "f",
+          "three",
+          "keep",
+          "none",
+          "id"
+        ],
+        "naKind": [
+          "default",
+          "NaN",
+          "undefined"
+        ]
+      },
+      "custom": [
+        "naAction"
+      ],
+      "r": {
+        "naAction": "na.action"
+      }
+    },
+    "geeglm": {
+      "export": "geeglm",
+      "factors": [
+        "naPlace",
+        "naKind",
+        "naAction"
+      ],
+      "extra": {
+        "naPlace": [
+          "default",
+          "x",
+          "f",
+          "three",
+          "keep",
+          "none",
+          "id"
+        ],
+        "naKind": [
+          "default",
+          "NaN",
+          "undefined"
+        ]
+      },
+      "custom": [
+        "naAction"
+      ],
+      "r": {
+        "naAction": "na.action"
+      }
+    },
+    "coxme": {
+      "export": "coxme",
+      "factors": [
+        "naPlace",
+        "naKind",
+        "naAction"
+      ],
+      "extra": {
+        "naPlace": [
+          "default",
+          "x",
+          "f",
+          "three",
+          "keep",
+          "none",
+          "id"
+        ],
+        "naKind": [
+          "default",
+          "NaN",
+          "undefined"
+        ]
+      },
+      "custom": [
+        "naAction"
+      ],
+      "r": {
+        "naAction": "na.action"
+      }
+    },
+    "survfit": {
+      "export": "survfit",
+      "factors": [
+        "naPlace",
+        "naKind",
+        "naAction"
+      ],
+      "extra": {
+        "naPlace": [
+          "default",
+          "x",
+          "f",
+          "three",
+          "keep",
+          "none"
+        ],
+        "naKind": [
+          "default",
+          "NaN",
+          "undefined"
+        ]
+      },
+      "custom": [
+        "naAction"
+      ],
+      "r": {
+        "naAction": "na.action"
+      }
+    },
+    "manova": {
+      "export": "manova",
+      "factors": [
+        "naPlace",
+        "naKind",
+        "naAction"
+      ],
+      "extra": {
+        "naPlace": [
+          "default",
+          "x",
+          "f",
+          "three",
+          "keep",
+          "none"
+        ],
+        "naKind": [
+          "default",
+          "NaN",
+          "undefined"
+        ]
+      },
+      "custom": [
+        "naAction"
+      ],
+      "r": {
+        "naAction": "na.action"
+      }
+    },
+    "xtabs": {
+      "export": "xtabs",
+      "factors": [
+        "naPlace",
+        "naKind"
+      ],
+      "extra": {
+        "naPlace": [
+          "default",
+          "x",
+          "f",
+          "three",
+          "keep",
+          "none"
+        ],
+        "naKind": [
+          "default",
+          "NaN",
+          "undefined"
+        ]
+      }
+    },
+    "aggregate": {
+      "export": "aggregate",
+      "factors": [
+        "naPlace",
+        "naKind"
+      ],
+      "extra": {
+        "naPlace": [
+          "default",
+          "x",
+          "f",
+          "three",
+          "keep",
+          "none"
+        ],
+        "naKind": [
+          "default",
+          "NaN",
+          "undefined"
+        ]
+      }
+    },
+    "complete.cases": {
+      "export": "completeCases",
+      "factors": [
+        "naPlace",
+        "naKind"
+      ],
+      "extra": {
+        "naPlace": [
+          "default",
+          "x",
+          "f",
+          "three",
+          "keep",
+          "none"
+        ],
+        "naKind": [
+          "default",
+          "NaN",
+          "undefined"
+        ]
+      }
+    },
+    "model.matrix": {
+      "export": "modelMatrix",
+      "factors": [
+        "naPlace",
+        "naKind"
+      ],
+      "extra": {
+        "naPlace": [
+          "default",
+          "x",
+          "f",
+          "three",
+          "keep",
+          "none"
+        ],
+        "naKind": [
+          "default",
+          "NaN",
+          "undefined"
+        ]
+      }
+    }
+  }
+}

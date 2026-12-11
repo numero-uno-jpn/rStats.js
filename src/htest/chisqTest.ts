@@ -198,7 +198,8 @@ const APPROXIMATION = "Chi-squared approximation may be incorrect";
 
 function chisqFactors(x: Factor, y: Factor, options: ChisqTestOptions): ChisqTestFactorsResult {
   if (x.length !== y.length) throw new RangeError("'x' and 'y' must have the same length");
-  const missing = (v: unknown): boolean => v === null || v === undefined;
+  // (a missing value is null, undefined or NaN, as a missing group label: src/htest/groups.ts, 1.43.0)
+  const missing = (v: unknown): boolean => v === null || v === undefined || (typeof v === "number" && Number.isNaN(v));
   for (const v of [...x, ...y]) {
     if (!missing(v) && typeof v !== "string") throw new TypeError("factor values must be strings (or null for missing values)");
   }

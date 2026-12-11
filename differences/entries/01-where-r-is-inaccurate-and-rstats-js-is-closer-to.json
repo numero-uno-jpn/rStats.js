@@ -1249,6 +1249,594 @@
       ]
     },
     {
+      "id": "D1422",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Where R is inaccurate and rStats.js is closer to the truth",
+          "Distributions"
+        ],
+        "ja": [
+          "R が不正確で、rStats.js のほうが真値に近い場合",
+          "分布"
+        ]
+      },
+      "version": "1.35.1",
+      "text": {
+        "en": "- **psmirnov with a missing quantile** (`psmirnov`, 1.43.0): R's `psmirnov` stops (\"missing value where TRUE/FALSE\n  needed\") when `q` has an NA or NaN; rStats.js returns NaN at that element and the probabilities of the others, as\n  R's `pnorm` and the other distribution functions do. experiments/fuzz1351-na-elem.R (1.43.0).",
+        "ja": "- **欠測の分位点の psmirnov** (`psmirnov`、1.43.0): R の `psmirnov` は `q` に NA や NaN があると止まります (\"missing value\n  where TRUE/FALSE needed\")。rStats.js はその要素に NaN を、ほかの要素に確率を返します。R の `pnorm` などの分布関数と同じ\n  扱いです。experiments/fuzz1351-na-elem.R (1.43.0)。"
+      },
+      "functions": [
+        "pnorm",
+        "psmirnov"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-fails",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-11"
+      },
+      "notes": "",
+      "tags": [
+        "area:distributions",
+        "pkg:base-r",
+        "topic:missing"
+      ]
+    },
+    {
+      "id": "D1424",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Where R is inaccurate and rStats.js is closer to the truth",
+          "Distributions"
+        ],
+        "ja": [
+          "R が不正確で、rStats.js のほうが真値に近い場合",
+          "分布"
+        ]
+      },
+      "version": "1.35.1",
+      "text": {
+        "en": "- **lowess and loess.smooth on data with missing values** (`lowess`, `loessSmooth`; 1.43.0): R's `lowess` does not\n  handle an NA in y (it returns the sorted y with the NA in place, not smoothed); `loess.smooth` with two values\n  left returns zeros with warnings (\"span too small\"). rStats.js's `lowess` stops (\"'y' contains missing values\") and\n  `loessSmooth` fits the values left. experiments/fuzz1351-na-vec.R (1.43.0).",
+        "ja": "- **欠測のあるデータの lowess と loess.smooth** (`lowess`・`loessSmooth`、1.43.0): R の `lowess` は y の NA を扱いません\n  (並べた y を NA のまま、平滑化せずに返す)。`loess.smooth` は 2 値しか残らないと警告 (\"span too small\") とともに 0 を返します。\n  rStats.js の `lowess` は止まり (\"'y' contains missing values\")、`loessSmooth` は残った値に当てはめます。\n  experiments/fuzz1351-na-vec.R (1.43.0)。"
+      },
+      "functions": [
+        "loessSmooth",
+        "lowess"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-fails",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-11"
+      },
+      "notes": "",
+      "tags": [
+        "area:descriptive-statistics",
+        "area:smoothing",
+        "pkg:base-r",
+        "topic:missing",
+        "topic:output"
+      ]
+    },
+    {
+      "id": "D1426",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Where R is inaccurate and rStats.js is closer to the truth",
+          "Distributions"
+        ],
+        "ja": [
+          "R が不正確で、rStats.js のほうが真値に近い場合",
+          "分布"
+        ]
+      },
+      "version": "1.35.1",
+      "text": {
+        "en": "- **TOSTER's log_TOST and pracma's barylag stop on a missing value** (`logTOST`, `barylag`; 1.43.0): `log_TOST` stops\n  (\"missing value where TRUE/FALSE needed\") for any NA in x or y, where TOSTER's `t_TOST` and `wilcox_TOST` leave it\n  out; `barylag` stops for a missing node. rStats.js's `logTOST` leaves the missing values out as its `tTOST` does, and\n  `barylag` returns NaN. experiments/fuzz1351-na-vec.R (1.43.0).",
+        "ja": "- **TOSTER の log_TOST と pracma の barylag は欠測で止まる** (`logTOST`・`barylag`、1.43.0): `log_TOST` は x や y に NA が\n  1 つでもあると止まります (\"missing value where TRUE/FALSE needed\")。TOSTER の `t_TOST` と `wilcox_TOST` は除きます。\n  `barylag` は節点が欠測だと止まります。rStats.js の `logTOST` は `tTOST` と同じく欠測を除き、`barylag` は NaN を返します。\n  experiments/fuzz1351-na-vec.R (1.43.0)。"
+      },
+      "functions": [
+        "barylag",
+        "logTOST",
+        "tTOST"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-fails",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-11"
+      },
+      "notes": "",
+      "tags": [
+        "area:hypothesis-tests",
+        "area:numerical-methods",
+        "pkg:TOSTER",
+        "pkg:pracma",
+        "topic:missing"
+      ]
+    },
+    {
+      "id": "D1428",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Where R is inaccurate and rStats.js is closer to the truth",
+          "Distributions"
+        ],
+        "ja": [
+          "R が不正確で、rStats.js のほうが真値に近い場合",
+          "分布"
+        ]
+      },
+      "version": "1.35.1",
+      "text": {
+        "en": "- **qcc's individuals chart with a missing value** (`qcc`, 1.43.0): qcc's `type = \"xbar.one\"` gives NA for the center,\n  the standard deviation and the limits when one value is missing; rStats.js leaves the missing values out of the\n  center and of the moving ranges. experiments/fuzz1351-na-vec.R (1.43.0).",
+        "ja": "- **欠測のある qcc の個々の値の管理図** (`qcc`、1.43.0): qcc の `type = \"xbar.one\"` は値が 1 つ欠測すると中心・標準偏差・\n  管理限界を NA にします。rStats.js は欠測を中心と移動範囲から除きます。experiments/fuzz1351-na-vec.R (1.43.0)。"
+      },
+      "functions": [
+        "qcc"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-fails",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-11"
+      },
+      "notes": "",
+      "tags": [
+        "area:descriptive-statistics",
+        "pkg:qcc",
+        "topic:missing"
+      ]
+    },
+    {
+      "id": "D1430",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Where R is inaccurate and rStats.js is closer to the truth",
+          "Distributions"
+        ],
+        "ja": [
+          "R が不正確で、rStats.js のほうが真値に近い場合",
+          "分布"
+        ]
+      },
+      "version": "1.35.1",
+      "text": {
+        "en": "- **A group whose values are all missing** (`pairwiseTTest`, `pairwiseWilcoxTest`, `kwManyOneDunnTest`,\n  `dunnettTest`, `kwManyOneConoverTest`, `williamsTest`, `shirleyWilliamsTest`; 1.43.0): R keeps the group's level\n  with no values: `pairwise.t.test` gives NA for every comparison (its pooled standard deviation is NA), and\n  `pairwise.wilcox.test` and PMCMRplus's many-to-one tests stop (\"not enough 'y' observations\", \"subscript out of\n  bounds\"); rStats.js leaves the group out, as if its labels were missing, and compares the others.\n  experiments/fuzz1351-na-group.R (1.43.0).",
+        "ja": "- **値がすべて欠測の群** (`pairwiseTTest`・`pairwiseWilcoxTest`・`kwManyOneDunnTest`・`dunnettTest`・\n  `kwManyOneConoverTest`・`williamsTest`・`shirleyWilliamsTest`、1.43.0): R は値のない群の水準を残します。`pairwise.t.test` は\n  すべての比較を NA にし (併合した標準偏差が NA)、`pairwise.wilcox.test` と PMCMRplus の多対一の検定は止まります (\"not enough\n  'y' observations\"、\"subscript out of bounds\")。rStats.js はその群を、ラベルが欠測のときと同じく除き、残りを比べます。\n  experiments/fuzz1351-na-group.R (1.43.0)。"
+      },
+      "functions": [
+        "dunnettTest",
+        "kwManyOneConoverTest",
+        "kwManyOneDunnTest",
+        "pairwiseTTest",
+        "pairwiseWilcoxTest",
+        "shirleyWilliamsTest",
+        "williamsTest"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-fails",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-11"
+      },
+      "notes": "",
+      "tags": [
+        "area:multiple-comparisons",
+        "pkg:PMCMRplus",
+        "topic:missing",
+        "topic:output"
+      ]
+    },
+    {
+      "id": "D1435",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Where R is inaccurate and rStats.js is closer to the truth",
+          "Distributions"
+        ],
+        "ja": [
+          "R が不正確で、rStats.js のほうが真値に近い場合",
+          "分布"
+        ]
+      },
+      "version": "1.35.1",
+      "text": {
+        "en": "- **geepack stops on a missing covariate** (`geeglm`, 1.43.0): with an NA in a covariate, a factor or the cluster\n  variable geeglm stops (\"nrow(zsca) and length(y) not match\") under its default na.omit (an NA in the response is\n  left out); rStats.js leaves the incomplete rows out. experiments/fuzz1351-na-model.R (1.43.0).",
+        "ja": "- **欠測の共変量で止まる geepack** (`geeglm`、1.43.0): 共変量・因子・クラスタの変数に NA があると、geeglm は既定の\n  na.omit でも止まります (\"nrow(zsca) and length(y) not match\"。応答の NA は除く)。rStats.js は欠けた行を除きます。\n  experiments/fuzz1351-na-model.R (1.43.0)。"
+      },
+      "functions": [
+        "geeglm"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-fails",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-11"
+      },
+      "notes": "",
+      "tags": [
+        "area:regression",
+        "pkg:geepack",
+        "topic:missing"
+      ]
+    },
+    {
+      "id": "D1439",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Where R is inaccurate and rStats.js is closer to the truth",
+          "Distributions"
+        ],
+        "ja": [
+          "R が不正確で、rStats.js のほうが真値に近い場合",
+          "分布"
+        ]
+      },
+      "version": "1.35.1",
+      "text": {
+        "en": "- **Predictions where R stops on a missing new value** (`predictSmoothSpline`, `predictBasis`, `multinomPredict`;\n  1.43.0): R's `predict.smooth.spline` stops on any NA in x (\"missing value where TRUE/FALSE needed\", \"vector size\n  cannot be NA\"), `predict` of a `bs` basis stops where every new x is NA, and nnet's `predict.multinom` where every\n  new row has a missing value (\"subscript out of bounds\"); rStats.js returns NaN for those rows, as R's other\n  predictions give NA. experiments/fuzz1351-na-newdata.R (1.43.0).",
+        "ja": "- **新しい値の欠測で R が止まる予測** (`predictSmoothSpline`・`predictBasis`・`multinomPredict`、1.43.0): R の\n  `predict.smooth.spline` は x に NA が 1 つでもあると止まり (\"missing value where TRUE/FALSE needed\"、\"vector size cannot be\n  NA\")、`bs` の基底の `predict` は新しい x がすべて NA だと、nnet の `predict.multinom` は新しい行がすべて欠測を含むと止まります\n  (\"subscript out of bounds\")。rStats.js はその行に NaN を返します。R の他の予測が NA を返すのと同じです。\n  experiments/fuzz1351-na-newdata.R (1.43.0)。"
+      },
+      "functions": [
+        "bs",
+        "multinomPredict",
+        "predict",
+        "predictBasis",
+        "predictSmoothSpline"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-fails",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-11"
+      },
+      "notes": "",
+      "tags": [
+        "area:linear-models-and-anova",
+        "area:regression",
+        "area:smoothing",
+        "pkg:nnet",
+        "topic:missing"
+      ]
+    },
+    {
+      "id": "D1431",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Where R is inaccurate and rStats.js is closer to the truth",
+          "Distributions"
+        ],
+        "ja": [
+          "R が不正確で、rStats.js のほうが真値に近い場合",
+          "分布"
+        ]
+      },
+      "version": "1.35.1",
+      "text": {
+        "en": "- **DescTools' JonckheereTerpstraTest with a missing value** (`jonckheereTest`, 1.43.0): with an NA in x or in the\n  groups its p-value is negative (-1.74, -0.17: the exact distribution counts the missing observations); rStats.js\n  leaves the incomplete pairs out and its p-value equals that of the data without them.\n  experiments/fuzz1351-na-group.R (1.43.0).",
+        "ja": "- **欠測のある DescTools の JonckheereTerpstraTest** (`jonckheereTest`、1.43.0): x や群に NA があると p 値が負になります\n  (-1.74、-0.17。正確な分布が欠測の観測も数える)。rStats.js は欠けた組を除き、p 値はそれらを除いたデータの p 値と同じです。\n  experiments/fuzz1351-na-group.R (1.43.0)。"
+      },
+      "functions": [
+        "jonckheereTest"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-bug",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "suspected",
+        "basis": "a p-value below 0 in DescTools' own output (experiments/fuzz1351-na-group.json)"
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-11"
+      },
+      "notes": "",
+      "tags": [
+        "area:hypothesis-tests",
+        "pkg:DescTools",
+        "topic:exact",
+        "topic:missing",
+        "topic:p-values"
+      ]
+    },
+    {
+      "id": "D1440",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Where R is inaccurate and rStats.js is closer to the truth",
+          "Distributions"
+        ],
+        "ja": [
+          "R が不正確で、rStats.js のほうが真値に近い場合",
+          "分布"
+        ]
+      },
+      "version": "1.35.1",
+      "text": {
+        "en": "- **runmed with na.action \"na.omit\"** (`runmed`, 1.43.0): R's documentation says the missing values are omitted, the\n  running median computed and the NAs put back, but with the default `endrule = \"median\"` its values next to an end\n  differ from `runmed` of the values left (9.545 and 9.6245 for 9.386 and 9.386: the end rule seems to see the series\n  with the NA; with `endrule = \"keep\"` the two agree, experiments/na143-probe4.R); rStats.js returns `runmed` of the\n  values left with the NaN put back. experiments/fuzz1351-na-ts.R (1.43.0).",
+        "ja": "- **na.action \"na.omit\" の runmed** (`runmed`、1.43.0): R の説明では欠測を除いて移動中央値を計算し NA を戻しますが、既定の\n  `endrule = \"median\"` では端の近くの値が、残った値の `runmed` と違います (9.386 と 9.386 に対し 9.545 と 9.6245。端の規則が NA\n  のある系列を見ているようです。`endrule = \"keep\"` では一致、experiments/na143-probe4.R)。rStats.js は残った値の `runmed` に NaN\n  を戻したものを返します。experiments/fuzz1351-na-ts.R (1.43.0)。"
+      },
+      "functions": [
+        "runmed"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-bug",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "suspected",
+        "basis": "R's own outputs: runmed(na.omit) differs from runmed of the values left with endrule median and agrees with endrule keep (experiments/na143-probe4.txt)"
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-11"
+      },
+      "notes": "",
+      "tags": [
+        "area:smoothing",
+        "pkg:base-r",
+        "topic:missing",
+        "topic:r-version"
+      ]
+    },
+    {
+      "id": "D1441",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Where R is inaccurate and rStats.js is closer to the truth",
+          "Distributions"
+        ],
+        "ja": [
+          "R が不正確で、rStats.js のほうが真値に近い場合",
+          "分布"
+        ]
+      },
+      "version": "1.35.1",
+      "text": {
+        "en": "- **fft of data with a missing value** (`fft`, 1.43.0): R's `fft` gives finite values at some frequencies (two of\n  48, -7.524) and NA at the others, although every coefficient of the discrete Fourier transform depends on every\n  value; rStats.js returns NaN for all. experiments/fuzz1351-na-ts.R (1.43.0).",
+        "ja": "- **欠測のあるデータの fft** (`fft`、1.43.0): R の `fft` は一部の周波数 (48 のうち 2 つ、-7.524) で有限の値を、他で NA を\n  返します。離散フーリエ変換のどの係数もすべての値によるので、rStats.js はすべて NaN を返します。\n  experiments/fuzz1351-na-ts.R (1.43.0)。"
+      },
+      "functions": [
+        "fft"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-bug",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "suspected",
+        "basis": "finite DFT coefficients of data with an NA in R's own output (experiments/fuzz1351-na-ts.json)"
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-11"
+      },
+      "notes": "",
+      "tags": [
+        "area:time-series",
+        "pkg:base-r",
+        "topic:missing"
+      ]
+    },
+    {
+      "id": "D1442",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Where R is inaccurate and rStats.js is closer to the truth",
+          "Distributions"
+        ],
+        "ja": [
+          "R が不正確で、rStats.js のほうが真値に近い場合",
+          "分布"
+        ]
+      },
+      "version": "1.35.1",
+      "text": {
+        "en": "- **dm.test with a missing error at an end** (`dmTest`, 1.43.0): forecast's `dm.test` leaves the missing difference\n  out of the autocovariances but uses the length that includes it (n) to divide their sum and in the small-sample\n  correction, so that its statistic is sqrt(k / (k - 1)) times that of the k observed differences (4.98 for 4.93 with\n  k = 47); rStats.js uses the observed ones, as D0807 for meanf. experiments/fuzz1351-na-ts.R (1.43.0).",
+        "ja": "- **端の誤差が欠測の dm.test** (`dmTest`、1.43.0): forecast の `dm.test` は欠測の差を自己共分散から除きますが、その和を割る数と\n  小標本の補正に欠測を含む長さ (n) を使い、統計量は観測された k 個の差のものの sqrt(k / (k - 1)) 倍になります (k = 47 で 4.93 に対し\n  4.98)。rStats.js は観測された差を使います (meanf の D0807 と同じ)。experiments/fuzz1351-na-ts.R (1.43.0)。"
+      },
+      "functions": [
+        "dmTest"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-bug",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "suspected",
+        "basis": "the ratio sqrt(n/(n-1)) of R's statistic to that of the observed differences (experiments/fuzz1351-na-ts.json)"
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-11"
+      },
+      "notes": "",
+      "tags": [
+        "area:time-series",
+        "pkg:forecast",
+        "topic:missing",
+        "topic:r-version"
+      ]
+    },
+    {
+      "id": "D1445",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Where R is inaccurate and rStats.js is closer to the truth",
+          "Distributions"
+        ],
+        "ja": [
+          "R が不正確で、rStats.js のほうが真値に近い場合",
+          "分布"
+        ]
+      },
+      "version": "1.35.1",
+      "text": {
+        "en": "- **cor of a matrix with a variable that is missing, under use \"everything\"** (`cor`, 1.43.0): R puts 1 on the\n  diagonal even for a column with missing values (also for one whose values are all missing, while its other entries\n  are NA, and while `use = \"pairwise.complete.obs\"` gives NA there); rStats.js gives NaN wherever the pair of columns\n  has a missing value, the diagonal included. experiments/fuzz1351-na-matrix.R (1.43.0).",
+        "ja": "- **use \"everything\" での欠測のある変数を含む行列の cor** (`cor`、1.43.0): R は欠測のある列 (値がすべて欠測の列も。その列の\n  他の要素は NA、`use = \"pairwise.complete.obs\"` ではそこが NA) でも対角に 1 を置きます。rStats.js は列の組に欠測があれば、対角も\n  含めて NaN にします。experiments/fuzz1351-na-matrix.R (1.43.0)。"
+      },
+      "functions": [
+        "cor"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-bug",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "suspected",
+        "basis": "R's own outputs: a correlation of 1 for a column without values under use everything, NA under pairwise.complete.obs (experiments/fuzz1351-na-matrix.json)"
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-11"
+      },
+      "notes": "",
+      "tags": [
+        "area:descriptive-statistics",
+        "topic:missing"
+      ]
+    },
+    {
       "id": "D1116",
       "kind": "item",
       "section": {

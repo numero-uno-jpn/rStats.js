@@ -1,0 +1,907 @@
+{
+  "$comment": "The covering arrays of experiments/fuzz1351-na-ts.R (1.43.0 stage 3, briefs/na-143.ja.md section 3), written by node experiments/na143-arrays.mjs: per function the place of the missing values (extra factor naPlace, or naArg: the argument that gets one), their kind (naKind: default R's NA, or NaN; group labels and data frame columns: null, NaN or undefined in rStats.js) and the option naAction where the function has one.",
+  "seeds": [
+    1431006
+  ],
+  "functions": {
+    "runmed": {
+      "export": "runmed",
+      "factors": [
+        "naPlace",
+        "naKind",
+        "naAction"
+      ],
+      "extra": {
+        "naPlace": [
+          "default",
+          "first",
+          "last",
+          "run3",
+          "scattered"
+        ],
+        "naKind": [
+          "default",
+          "NaN"
+        ]
+      },
+      "r": {
+        "naAction": "na.action"
+      }
+    },
+    "acf": {
+      "export": "acf",
+      "factors": [
+        "naPlace",
+        "naKind",
+        "naAction"
+      ],
+      "extra": {
+        "naPlace": [
+          "default",
+          "first",
+          "last",
+          "run3",
+          "scattered"
+        ],
+        "naKind": [
+          "default",
+          "NaN"
+        ]
+      },
+      "custom": [
+        "naAction"
+      ],
+      "r": {
+        "naAction": "na.action"
+      }
+    },
+    "pacf": {
+      "export": "pacf",
+      "factors": [
+        "naPlace",
+        "naKind",
+        "naAction"
+      ],
+      "extra": {
+        "naPlace": [
+          "default",
+          "first",
+          "last",
+          "run3",
+          "scattered"
+        ],
+        "naKind": [
+          "default",
+          "NaN"
+        ]
+      },
+      "custom": [
+        "naAction"
+      ],
+      "r": {
+        "naAction": "na.action"
+      }
+    },
+    "ccf": {
+      "export": "ccf",
+      "factors": [
+        "naPlace",
+        "naKind",
+        "naAction"
+      ],
+      "extra": {
+        "naPlace": [
+          "default",
+          "first",
+          "last",
+          "run3",
+          "scattered"
+        ],
+        "naKind": [
+          "default",
+          "NaN"
+        ]
+      },
+      "custom": [
+        "naAction"
+      ],
+      "r": {
+        "naAction": "na.action"
+      }
+    },
+    "spec.pgram": {
+      "export": "specPgram",
+      "factors": [
+        "naPlace",
+        "naKind",
+        "naAction"
+      ],
+      "extra": {
+        "naPlace": [
+          "default",
+          "first",
+          "last",
+          "run3",
+          "scattered"
+        ],
+        "naKind": [
+          "default",
+          "NaN"
+        ]
+      },
+      "custom": [
+        "naAction"
+      ],
+      "r": {
+        "naAction": "na.action"
+      }
+    },
+    "spectrum": {
+      "export": "spectrum",
+      "factors": [
+        "naPlace",
+        "naKind",
+        "naAction"
+      ],
+      "extra": {
+        "naPlace": [
+          "default",
+          "first",
+          "last",
+          "run3",
+          "scattered"
+        ],
+        "naKind": [
+          "default",
+          "NaN"
+        ]
+      },
+      "custom": [
+        "naAction"
+      ],
+      "r": {
+        "naAction": "na.action"
+      }
+    },
+    "arima": {
+      "export": "arima",
+      "factors": [
+        "naPlace",
+        "naKind"
+      ],
+      "extra": {
+        "naPlace": [
+          "default",
+          "first",
+          "last",
+          "run3",
+          "scattered"
+        ],
+        "naKind": [
+          "default",
+          "NaN"
+        ]
+      }
+    },
+    "arima0": {
+      "export": "arima0",
+      "factors": [
+        "naPlace",
+        "naKind"
+      ],
+      "extra": {
+        "naPlace": [
+          "default",
+          "first",
+          "last",
+          "run3",
+          "scattered"
+        ],
+        "naKind": [
+          "default",
+          "NaN"
+        ]
+      }
+    },
+    "ar": {
+      "export": "ar",
+      "factors": [
+        "naPlace",
+        "naKind"
+      ],
+      "extra": {
+        "naPlace": [
+          "default",
+          "first",
+          "last",
+          "run3",
+          "scattered"
+        ],
+        "naKind": [
+          "default",
+          "NaN"
+        ]
+      }
+    },
+    "HoltWinters": {
+      "export": "holtWinters",
+      "factors": [
+        "naPlace",
+        "naKind"
+      ],
+      "extra": {
+        "naPlace": [
+          "default",
+          "first",
+          "last",
+          "run3",
+          "scattered"
+        ],
+        "naKind": [
+          "default",
+          "NaN"
+        ]
+      }
+    },
+    "decompose": {
+      "export": "decompose",
+      "factors": [
+        "naPlace",
+        "naKind"
+      ],
+      "extra": {
+        "naPlace": [
+          "default",
+          "first",
+          "last",
+          "run3",
+          "scattered"
+        ],
+        "naKind": [
+          "default",
+          "NaN"
+        ]
+      }
+    },
+    "stl": {
+      "export": "stl",
+      "factors": [
+        "naPlace",
+        "naKind"
+      ],
+      "extra": {
+        "naPlace": [
+          "default",
+          "first",
+          "last",
+          "run3",
+          "scattered"
+        ],
+        "naKind": [
+          "default",
+          "NaN"
+        ]
+      }
+    },
+    "filter": {
+      "export": "tsFilter",
+      "factors": [
+        "naPlace",
+        "naKind"
+      ],
+      "extra": {
+        "naPlace": [
+          "default",
+          "first",
+          "last",
+          "run3",
+          "scattered"
+        ],
+        "naKind": [
+          "default",
+          "NaN"
+        ]
+      }
+    },
+    "diffinv": {
+      "export": "diffinv",
+      "factors": [
+        "naPlace",
+        "naKind"
+      ],
+      "extra": {
+        "naPlace": [
+          "default",
+          "first",
+          "last",
+          "run3",
+          "scattered"
+        ],
+        "naKind": [
+          "default",
+          "NaN"
+        ]
+      }
+    },
+    "Box.test": {
+      "export": "boxTest",
+      "factors": [
+        "naPlace",
+        "naKind"
+      ],
+      "extra": {
+        "naPlace": [
+          "default",
+          "first",
+          "last",
+          "run3",
+          "scattered"
+        ],
+        "naKind": [
+          "default",
+          "NaN"
+        ]
+      }
+    },
+    "jarque.bera.test": {
+      "export": "jarqueBeraTest",
+      "factors": [
+        "naPlace",
+        "naKind"
+      ],
+      "extra": {
+        "naPlace": [
+          "default",
+          "first",
+          "last",
+          "run3",
+          "scattered"
+        ],
+        "naKind": [
+          "default",
+          "NaN"
+        ]
+      }
+    },
+    "adf.test": {
+      "export": "adfTest",
+      "factors": [
+        "naPlace",
+        "naKind"
+      ],
+      "extra": {
+        "naPlace": [
+          "default",
+          "first",
+          "last",
+          "run3",
+          "scattered"
+        ],
+        "naKind": [
+          "default",
+          "NaN"
+        ]
+      }
+    },
+    "kpss.test": {
+      "export": "kpssTest",
+      "factors": [
+        "naPlace",
+        "naKind"
+      ],
+      "extra": {
+        "naPlace": [
+          "default",
+          "first",
+          "last",
+          "run3",
+          "scattered"
+        ],
+        "naKind": [
+          "default",
+          "NaN"
+        ]
+      }
+    },
+    "pp.test": {
+      "export": "ppTest",
+      "factors": [
+        "naPlace",
+        "naKind"
+      ],
+      "extra": {
+        "naPlace": [
+          "default",
+          "first",
+          "last",
+          "run3",
+          "scattered"
+        ],
+        "naKind": [
+          "default",
+          "NaN"
+        ]
+      }
+    },
+    "ndiffs": {
+      "export": "ndiffs",
+      "factors": [
+        "naPlace",
+        "naKind"
+      ],
+      "extra": {
+        "naPlace": [
+          "default",
+          "first",
+          "last",
+          "run3",
+          "scattered"
+        ],
+        "naKind": [
+          "default",
+          "NaN"
+        ]
+      }
+    },
+    "nsdiffs": {
+      "export": "nsdiffs",
+      "factors": [
+        "naPlace",
+        "naKind"
+      ],
+      "extra": {
+        "naPlace": [
+          "default",
+          "first",
+          "last",
+          "run3",
+          "scattered"
+        ],
+        "naKind": [
+          "default",
+          "NaN"
+        ]
+      }
+    },
+    "na.interp": {
+      "export": "naInterp",
+      "factors": [
+        "naPlace",
+        "naKind"
+      ],
+      "extra": {
+        "naPlace": [
+          "default",
+          "first",
+          "last",
+          "run3",
+          "scattered"
+        ],
+        "naKind": [
+          "default",
+          "NaN"
+        ]
+      }
+    },
+    "tsclean": {
+      "export": "tsclean",
+      "factors": [
+        "naPlace",
+        "naKind"
+      ],
+      "extra": {
+        "naPlace": [
+          "default",
+          "first",
+          "last",
+          "run3",
+          "scattered"
+        ],
+        "naKind": [
+          "default",
+          "NaN"
+        ]
+      }
+    },
+    "meanf": {
+      "export": "meanf",
+      "factors": [
+        "naPlace",
+        "naKind"
+      ],
+      "extra": {
+        "naPlace": [
+          "default",
+          "first",
+          "last",
+          "run3",
+          "scattered"
+        ],
+        "naKind": [
+          "default",
+          "NaN"
+        ]
+      }
+    },
+    "naive": {
+      "export": "naive",
+      "factors": [
+        "naPlace",
+        "naKind"
+      ],
+      "extra": {
+        "naPlace": [
+          "default",
+          "first",
+          "last",
+          "run3",
+          "scattered"
+        ],
+        "naKind": [
+          "default",
+          "NaN"
+        ]
+      }
+    },
+    "snaive": {
+      "export": "snaive",
+      "factors": [
+        "naPlace",
+        "naKind"
+      ],
+      "extra": {
+        "naPlace": [
+          "default",
+          "first",
+          "last",
+          "run3",
+          "scattered"
+        ],
+        "naKind": [
+          "default",
+          "NaN"
+        ]
+      }
+    },
+    "rwf": {
+      "export": "rwf",
+      "factors": [
+        "naPlace",
+        "naKind"
+      ],
+      "extra": {
+        "naPlace": [
+          "default",
+          "first",
+          "last",
+          "run3",
+          "scattered"
+        ],
+        "naKind": [
+          "default",
+          "NaN"
+        ]
+      }
+    },
+    "ses": {
+      "export": "ses",
+      "factors": [
+        "naPlace",
+        "naKind"
+      ],
+      "extra": {
+        "naPlace": [
+          "default",
+          "first",
+          "last",
+          "run3",
+          "scattered"
+        ],
+        "naKind": [
+          "default",
+          "NaN"
+        ]
+      }
+    },
+    "holt": {
+      "export": "holt",
+      "factors": [
+        "naPlace",
+        "naKind"
+      ],
+      "extra": {
+        "naPlace": [
+          "default",
+          "first",
+          "last",
+          "run3",
+          "scattered"
+        ],
+        "naKind": [
+          "default",
+          "NaN"
+        ]
+      }
+    },
+    "thetaf": {
+      "export": "thetaf",
+      "factors": [
+        "naPlace",
+        "naKind"
+      ],
+      "extra": {
+        "naPlace": [
+          "default",
+          "first",
+          "last",
+          "run3",
+          "scattered"
+        ],
+        "naKind": [
+          "default",
+          "NaN"
+        ]
+      }
+    },
+    "croston": {
+      "export": "croston",
+      "factors": [
+        "naPlace",
+        "naKind"
+      ],
+      "extra": {
+        "naPlace": [
+          "default",
+          "first",
+          "last",
+          "run3",
+          "scattered"
+        ],
+        "naKind": [
+          "default",
+          "NaN"
+        ]
+      }
+    },
+    "Arima": {
+      "export": "forecastArima",
+      "factors": [
+        "naPlace",
+        "naKind"
+      ],
+      "extra": {
+        "naPlace": [
+          "default",
+          "first",
+          "last",
+          "run3",
+          "scattered"
+        ],
+        "naKind": [
+          "default",
+          "NaN"
+        ]
+      }
+    },
+    "BoxCox": {
+      "export": "boxCox",
+      "factors": [
+        "naPlace",
+        "naKind"
+      ],
+      "extra": {
+        "naPlace": [
+          "default",
+          "first",
+          "last",
+          "run3",
+          "scattered"
+        ],
+        "naKind": [
+          "default",
+          "NaN"
+        ]
+      }
+    },
+    "InvBoxCox": {
+      "export": "invBoxCox",
+      "factors": [
+        "naPlace",
+        "naKind"
+      ],
+      "extra": {
+        "naPlace": [
+          "default",
+          "first",
+          "last",
+          "run3",
+          "scattered"
+        ],
+        "naKind": [
+          "default",
+          "NaN"
+        ]
+      }
+    },
+    "BoxCox.lambda": {
+      "export": "boxCoxLambda",
+      "factors": [
+        "naPlace",
+        "naKind"
+      ],
+      "extra": {
+        "naPlace": [
+          "default",
+          "first",
+          "last",
+          "run3",
+          "scattered"
+        ],
+        "naKind": [
+          "default",
+          "NaN"
+        ]
+      }
+    },
+    "findfrequency": {
+      "export": "findfrequency",
+      "factors": [
+        "naPlace",
+        "naKind"
+      ],
+      "extra": {
+        "naPlace": [
+          "default",
+          "first",
+          "last",
+          "run3",
+          "scattered"
+        ],
+        "naKind": [
+          "default",
+          "NaN"
+        ]
+      }
+    },
+    "ma": {
+      "export": "ma",
+      "factors": [
+        "naPlace",
+        "naKind"
+      ],
+      "extra": {
+        "naPlace": [
+          "default",
+          "first",
+          "last",
+          "run3",
+          "scattered"
+        ],
+        "naKind": [
+          "default",
+          "NaN"
+        ]
+      }
+    },
+    "tslm": {
+      "export": "tslm",
+      "factors": [
+        "naPlace",
+        "naKind"
+      ],
+      "extra": {
+        "naPlace": [
+          "default",
+          "first",
+          "last",
+          "run3",
+          "scattered"
+        ],
+        "naKind": [
+          "default",
+          "NaN"
+        ]
+      }
+    },
+    "dm.test": {
+      "export": "dmTest",
+      "factors": [
+        "naPlace",
+        "naKind"
+      ],
+      "extra": {
+        "naPlace": [
+          "default",
+          "first",
+          "last",
+          "run3",
+          "scattered"
+        ],
+        "naKind": [
+          "default",
+          "NaN"
+        ]
+      }
+    },
+    "terasvirta.test": {
+      "export": "terasvirtaTest",
+      "factors": [
+        "naPlace",
+        "naKind"
+      ],
+      "extra": {
+        "naPlace": [
+          "default",
+          "first",
+          "last",
+          "run3",
+          "scattered"
+        ],
+        "naKind": [
+          "default",
+          "NaN"
+        ]
+      }
+    },
+    "fft": {
+      "export": "fft",
+      "factors": [
+        "naPlace",
+        "naKind"
+      ],
+      "extra": {
+        "naPlace": [
+          "default",
+          "first",
+          "last",
+          "run3",
+          "scattered"
+        ],
+        "naKind": [
+          "default",
+          "NaN"
+        ]
+      }
+    },
+    "convolve": {
+      "export": "convolve",
+      "factors": [
+        "naPlace",
+        "naKind"
+      ],
+      "extra": {
+        "naPlace": [
+          "default",
+          "first",
+          "last",
+          "run3",
+          "scattered"
+        ],
+        "naKind": [
+          "default",
+          "NaN"
+        ]
+      }
+    },
+    "spec.taper": {
+      "export": "specTaper",
+      "factors": [
+        "naPlace",
+        "naKind"
+      ],
+      "extra": {
+        "naPlace": [
+          "default",
+          "first",
+          "last",
+          "run3",
+          "scattered"
+        ],
+        "naKind": [
+          "default",
+          "NaN"
+        ]
+      }
+    }
+  }
+}
