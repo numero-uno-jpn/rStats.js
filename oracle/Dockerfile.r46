@@ -224,3 +224,10 @@ RUN install2.r --error --skipinstalled BiasedUrn \
 RUN install2.r --error --skipinstalled Ckmeans.1d.dp \
     && Rscript -e 'for (p in c("Ckmeans.1d.dp", "cluster", "classInt", "e1071", "KernSmooth")) \
                      cat(p, as.character(packageVersion(p)), "\n")'
+
+# 1.44.0 (sample size and power, the range of EZR and ReactiveStat): TrialSize (the comparison trials of two
+# proportions, means, hazard rates and Cox models, McNemar's test) and WebPower (repeated-measures ANOVA, correlation),
+# the references of the new functions; their functions are only called, their source is not read. Added in a layer of
+# its own at the end, so that the layers above stay the cached ones (the owner's decision of 2026-12-11).
+RUN install2.r --error --skipinstalled TrialSize WebPower \
+    && Rscript -e 'for (p in c("TrialSize", "WebPower", "pwr", "clinfun")) cat(p, as.character(packageVersion(p)), "\n")'
