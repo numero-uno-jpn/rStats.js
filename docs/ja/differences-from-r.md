@@ -20,13 +20,13 @@ R の誤りかどうかの判定・R やパッケージの作者への報告・�
 ほかの分野は「関連」に、比べている R のパッケージ、R の誤りでは判定と報告とともに書きます)。値を比べる行には、R の値、
 計算した場合は真の値、rStats.js の値を書きます。
 
-- [R の誤り](#r-bug) (112)
+- [R の誤り](#r-bug) (115)
 - [R が失敗し、rStats.js は値を返す場合](#r-fails) (384)
 - [R が不正確で、rStats.js のほうが真値に近い場合](#r-inaccurate) (222)
-- [意図的な違い](#design-choice) (606)
+- [意図的な違い](#design-choice) (607)
 - [R に合わせた挙動](#matched) (49)
 - [対応していないもの](#unsupported) (34)
-- [補足](#note) (32)
+- [補足](#note) (33)
 - [付録 A: 補足と参照](#appendix-a)
 - [付録 B: 例](#appendix-b)
 
@@ -248,6 +248,8 @@ R (またはパッケージ) の結果や式が誤っている。rStats.js は�
 | D1249 | 1.35.1 | 観測が 1 つ、または定数の応答での cvLm | (`cvLm`, 1.35.1): 観測が 1 つのとき、自由度調整済み R² は rStats.js では NaN (残差の自由度がない)、R では 0 です。R の QR が厳密に当てはめない定数の応答 (1e8 に定数を加えたもの、2^-k の倍数、1e-300 付近の値) では、rStats.js の残差は 0 (CV 0、基準 −Inf、自由度調整済み R² は NaN で summary.lm の警告つき。厳密な定数での R と同じ) ですが、R の残差は丸めの雑音 (有限の基準) か、1e300 付近ではオーバーフローします。 | R: R 本体; R の誤り: 疑い |
 | D1251 | 1.35.1 | h が 1 未満の fourier | (`fourier`, 1.35.1): rStats.js ではエラーです。R の行 n + 1 から n + h は逆順に数えます (h = 0 では行 n + 1 と n、h = −1 では 3 行)。 | R: R 本体; R の誤り: 疑い |
 | D1252 | 1.35.1 | lambda·z + 1 < 0 での invBoxCox のバイアス調整 | (`invBoxCox`, 1.35.1): rStats.js の b (1 + fvar (1 − lambda) / (2 (lambda z + 1)²)) は、符号を保つ逆変換の Taylor 調整です。R は b^(2 lambda) で割りますが、その符号は 2 lambda が奇数のとき誤りで、小数のとき NaN です (lambda 1.5、z = −3: R は −2.3287、rStats.js は −2.2817、調整なしは −2.3052)。 | R の誤り: 疑い |
+| D1441 | 1.35.1 | 欠測のあるデータの fft | (`fft`、1.43.0): R の `fft` は一部の周波数 (48 のうち 2 つ、-7.524) で有限の値を、他で NA を返します。離散フーリエ変換のどの係数もすべての値によるので、rStats.js はすべて NaN を返します。experiments/fuzz1351-na-ts.R (1.43.0)。 | R: R 本体; R の誤り: 疑い |
+| D1442 | 1.35.1 | 端の誤差が欠測の dm.test | (`dmTest`、1.43.0): forecast の `dm.test` は欠測の差を自己共分散から除きますが、その和を割る数と小標本の補正に欠測を含む長さ (n) を使い、統計量は観測された k 個の差のものの sqrt(k / (k - 1)) 倍になります (k = 47 で 4.93 に対し4.98)。rStats.js は観測された差を使います (meanf の D0807 と同じ)。experiments/fuzz1351-na-ts.R (1.43.0)。 | R: forecast; R の誤り: 疑い |
 
 <a id="r-bug-smoothing"></a>
 
@@ -263,6 +265,7 @@ R (またはパッケージ) の結果や式が誤っている。rStats.js は�
 | D1219 | 1.35.1 | 3 つの値での smooth の種類 "3" | (`tukeySmooth`, 1.35.1): R の Tukey の端の規則はベクトルの外を読みます (`smooth(c(559.78, 18, 12), "3")` は最初の端で 54 = 3 × 18 − 2 × 0 を返し、ほかの実行では端を残す)。rStats.js は 3 つの値の端を残します。 | R: R 本体; R の誤り: 疑い |
 | D1220 | 1.35.1 | 評価が (0, 1) の loess.smooth | (`loessSmooth`, 1.35.1): R は x を 1 つ返し y は返しません。rStats.js はその x での当てはめを返します (seq の切り上げ)。 | R: R 本体; R の誤り: 疑い |
 | D1224 | 1.35.1 | deriv = −1 での周期スプラインの predict | : R は "segfault from C stack overflow" で終わります (R069 として報告)。rStats.js の `predictSpline` は、0 から 3 の外の deriv を、R がほかの種類で行うのと同じく拒否します ("'deriv' must be between 0 and 3")。 | R の誤り: 確定; 報告: R069 |
+| D1440 | 1.35.1 | na.action "na.omit" の runmed | (`runmed`、1.43.0): R の説明では欠測を除いて移動中央値を計算し NA を戻しますが、既定の`endrule = "median"` では端の近くの値が、残った値の `runmed` と違います (9.386 と 9.386 に対し 9.545 と 9.6245。端の規則が NAのある系列を見ているようです。`endrule = "keep"` では一致、experiments/na143-probe4.R)。rStats.js は残った値の `runmed` に NaNを戻したものを返します。experiments/fuzz1351-na-ts.R (1.43.0)。 | R: R 本体; R の誤り: 疑い |
 
 <a id="r-bug-linear-algebra"></a>
 
@@ -1864,6 +1867,7 @@ rStats.js が意図して R と違う: 入出力、既定値、より厳しい�
 
 | 番号 | 版 | 対象 | 違い | 関連 |
 |---|---|---|---|---|
+| D1443 |  | decompose・thetaf・pp.test の系列の端の欠測 | (`decompose`・`thetaf`・`ppTest`、1.43.0): R はそこでは先頭や末尾の NA を受け付けます (decompose は内部の NA だけを拒み、thetaf と tseries の pp.test は最後の NA なら計算し他では止まる)。rStats.js はこれらの関数で欠測を拒みます (D0812)。experiments/fuzz1351-na-ts.R (1.43.0)。 | R: tseries |
 | D0694 | 1.11.0 |  | ラグは整数の観測単位です。R の `ts` クラス、暦時間のラグ単位、`frequency` メタデータは表現しません。 |  |
 | D0695 | 1.11.0 | `ccf` | `ccf` は同じ長さの数値配列を受け取り、長さの異なる `ts` の期間を自動整列しません。 |  |
 | D0696 | 1.11.0 |  | `naAction` は `"fail"` とペア単位の `"pass"` のみです。R の欠測値処理の全選択肢は公開していません。 | R: R 本体 |
@@ -2453,6 +2457,7 @@ rStats.js にない R の機能。
 
 | 番号 | 版 | 対象 | 違い | 関連 |
 |---|---|---|---|---|
+| D1444 |  | 欠測が複数、または端にある na.interp | (`naInterp`・`tsclean`・`nsdiffs`、1.43.0、未解明): 系列の内部に欠測が 1 つならrStats.js の補間は forecast と一致しますが、3 つ連続・3 つ離れて・端に 1 つでは相対 1e-3 まで違い、補間した系列で外れ値を探す`tsclean` と、そこから季節性の強さを求める `nsdiffs` は判断が分かれることがあります (値を置き換えるかどうか、季節差分 0 か 1 か)。R の出力からは説明できていません。experiments/fuzz1351-na-ts.R (1.43.0)。 | R: forecast, outliers |
 | D0972 | 1.34.0 | 季節系列での `tsoutliers` と `tsclean` | forecast と同じく、ロバストな MSTL の季節性の強さ 1 − Var(残差) / Var(データ − 傾向) が 0.6 以上のときだけ季節調整し、未満のときは系列をそのまま平滑化します (1.34.1 から。それまで rStats.js は常に季節調整し、R が正しく外れ値としない点まで外れ値としていました: USAccDeaths の 10・40・41 月を変えた系列では強さが 0.41〜0.50)。まだ分からないこと: 10 月と 40 月を外れ値としたときの置換値が R と相対 7e-8 と 8.3e-6 違います (10・40・41 月なら 1e-12 で一致)。同じ系列に欠測を入れた `tsclean` (`replaceMissing: false`) は R と相対 3.3e-3 違います。 | R: forecast |
 | D0995 | 1.34.0 | 定数の系列の `boxCoxLambda` (`method: "loglik"`) | 残差平方和は丸めの残りなので、格子上の最大は偶然です (R は −0.6、rStats.js は −0.8)。 | R: forecast |
 | D1202 | 1.35.1 | sammon または isoMDS の完全な当てはめ | : R のストレスはその丸めです (rStats.js が 0 のところで 1e-14)。配置は 1e-6 まで一致します。 | R: R 本体 |

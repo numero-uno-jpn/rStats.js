@@ -309,6 +309,101 @@
       ]
     },
     {
+      "id": "D1443",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Deliberate differences",
+          "General"
+        ],
+        "ja": [
+          "意図的な違い",
+          "全般"
+        ]
+      },
+      "version": null,
+      "text": {
+        "en": "- **A missing value at an end of the series in decompose, thetaf and pp.test** (`decompose`, `thetaf`, `ppTest`;\n  1.43.0): R accepts an NA at the start or the end there (decompose refuses only internal NAs; thetaf and tseries's\n  pp.test compute with a last NA and stop otherwise); rStats.js refuses missing values in these functions (D0812).\n  experiments/fuzz1351-na-ts.R (1.43.0).",
+        "ja": "- **decompose・thetaf・pp.test の系列の端の欠測** (`decompose`・`thetaf`・`ppTest`、1.43.0): R はそこでは先頭や末尾の NA を\n  受け付けます (decompose は内部の NA だけを拒み、thetaf と tseries の pp.test は最後の NA なら計算し他では止まる)。rStats.js は\n  これらの関数で欠測を拒みます (D0812)。experiments/fuzz1351-na-ts.R (1.43.0)。"
+      },
+      "functions": [
+        "decompose",
+        "ppTest",
+        "thetaf"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "unreviewed"
+      },
+      "notes": "",
+      "tags": [
+        "area:time-series",
+        "pkg:tseries",
+        "topic:missing"
+      ]
+    },
+    {
+      "id": "D1444",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Deliberate differences",
+          "General"
+        ],
+        "ja": [
+          "意図的な違い",
+          "全般"
+        ]
+      },
+      "version": null,
+      "text": {
+        "en": "- **na.interp with several missing values, or one at an end** (`naInterp`, `tsclean`, `nsdiffs`; 1.43.0, unresolved):\n  with one missing value inside the series rStats.js's interpolation agrees with forecast's, but with three in a row,\n  three apart or one at an end it is up to 1e-3 relative from it, and `tsclean` (which replaces outliers found on the\n  interpolated series) and `nsdiffs` (whose seasonal strength comes from it) can then decide otherwise (a value\n  replaced or not; 0 or 1 seasonal difference). Not explained from R's outputs. experiments/fuzz1351-na-ts.R (1.43.0).",
+        "ja": "- **欠測が複数、または端にある na.interp** (`naInterp`・`tsclean`・`nsdiffs`、1.43.0、未解明): 系列の内部に欠測が 1 つなら\n  rStats.js の補間は forecast と一致しますが、3 つ連続・3 つ離れて・端に 1 つでは相対 1e-3 まで違い、補間した系列で外れ値を探す\n  `tsclean` と、そこから季節性の強さを求める `nsdiffs` は判断が分かれることがあります (値を置き換えるかどうか、季節差分 0 か 1 か)。\n  R の出力からは説明できていません。experiments/fuzz1351-na-ts.R (1.43.0)。"
+      },
+      "functions": [
+        "naInterp",
+        "nsdiffs",
+        "tsclean"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "note",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "unreviewed"
+      },
+      "notes": "",
+      "tags": [
+        "area:time-series",
+        "pkg:forecast",
+        "pkg:outliers",
+        "topic:missing"
+      ]
+    },
+    {
       "id": "D0400",
       "kind": "item",
       "section": {

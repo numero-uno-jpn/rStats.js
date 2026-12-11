@@ -19,13 +19,13 @@ within them the areas of rStats.js (an entry about several areas stands in its f
 "Related", with the R packages compared and, for the errors of R, the verdict and the reports). Rows that compare
 values give R's value, the true value where it was computed, and rStats.js's.
 
-- [Where R is in error](#r-bug) (112)
+- [Where R is in error](#r-bug) (115)
 - [Where R fails and rStats.js returns a value](#r-fails) (384)
 - [Where R is inaccurate and rStats.js is closer to the truth](#r-inaccurate) (222)
-- [Deliberate differences](#design-choice) (606)
+- [Deliberate differences](#design-choice) (607)
 - [Behaviour matched to R](#matched) (49)
 - [Not supported](#unsupported) (34)
-- [Notes](#note) (32)
+- [Notes](#note) (33)
 - [Appendix A: notes and references](#appendix-a)
 - [Appendix B: examples](#appendix-b)
 
@@ -247,6 +247,8 @@ R (or the package) computes a wrong result or uses a wrong formula; rStats.js co
 | D1249 | 1.35.1 | cvLm on one observation or on a constant response | (`cvLm`, 1.35.1): of one observation the adjusted R² is NaN in rStats.js (no residual degrees of freedom), 0 in R; of a constant response that R's QR does not fit exactly (1e8 plus a constant, multiples of 2^-k, values near 1e-300) rStats.js's residuals are 0 (CV 0, criteria −Inf, adjusted R² NaN and summary.lm's warning, as R for an exact constant), where R's are rounding noise (finite criteria) or overflow near 1e300. | R: base R; error of R: suspected |
 | D1251 | 1.35.1 | fourier with h below 1 | (`fourier`, 1.35.1): an error in rStats.js; R's rows n + 1 to n + h count down (h = 0 gives the rows n + 1 and n, h = −1 three rows). | R: base R; error of R: suspected |
 | D1252 | 1.35.1 | invBoxCox's bias adjustment where lambda·z + 1 < 0 | (`invBoxCox`, 1.35.1): rStats.js's b (1 + fvar (1 − lambda) / (2 (lambda z + 1)²)) is the Taylor adjustment of the sign-preserving inverse; R divides by b^(2 lambda), whose sign is wrong for an odd 2 lambda and NaN for a fractional one (lambda 1.5, z = −3: R −2.3287, rStats.js −2.2817, unadjusted −2.3052). | error of R: suspected |
+| D1441 | 1.35.1 | fft of data with a missing value | (`fft`, 1.43.0): R's `fft` gives finite values at some frequencies (two of 48, -7.524) and NA at the others, although every coefficient of the discrete Fourier transform depends on every value; rStats.js returns NaN for all. experiments/fuzz1351-na-ts.R (1.43.0). | R: base R; error of R: suspected |
+| D1442 | 1.35.1 | dm.test with a missing error at an end | (`dmTest`, 1.43.0): forecast's `dm.test` leaves the missing difference out of the autocovariances but uses the length that includes it (n) to divide their sum and in the small-sample correction, so that its statistic is sqrt(k / (k - 1)) times that of the k observed differences (4.98 for 4.93 with k = 47); rStats.js uses the observed ones, as D0807 for meanf. experiments/fuzz1351-na-ts.R (1.43.0). | R: forecast; error of R: suspected |
 
 <a id="r-bug-smoothing"></a>
 
@@ -262,6 +264,7 @@ R (or the package) computes a wrong result or uses a wrong formula; rStats.js co
 | D1219 | 1.35.1 | smooth's kind "3" on three values | (`tukeySmooth`, 1.35.1): R's Tukey end rule reads beyond the vector (`smooth(c(559.78, 18, 12), "3")` gives 54 = 3 × 18 − 2 × 0 at the first end; other runs leave the ends); rStats.js leaves the ends of three values. | R: base R; error of R: suspected |
 | D1220 | 1.35.1 | loess.smooth with evaluation in (0, 1) | (`loessSmooth`, 1.35.1): R returns one x and no y; rStats.js the fit at that x (seq's rounding up). | R: base R; error of R: suspected |
 | D1224 | 1.35.1 | predict of a periodic spline with deriv = −1 | : R ends with "segfault from C stack overflow" (reported as R069); rStats.js's `predictSpline` refuses a deriv outside 0 to 3, as R does for the other kinds ("'deriv' must be between 0 and 3"). | error of R: confirmed; reports: R069 |
+| D1440 | 1.35.1 | runmed with na.action "na.omit" | (`runmed`, 1.43.0): R's documentation says the missing values are omitted, the running median computed and the NAs put back, but with the default `endrule = "median"` its values next to an end differ from `runmed` of the values left (9.545 and 9.6245 for 9.386 and 9.386: the end rule seems to see the series with the NA; with `endrule = "keep"` the two agree, experiments/na143-probe4.R); rStats.js returns `runmed` of the values left with the NaN put back. experiments/fuzz1351-na-ts.R (1.43.0). | R: base R; error of R: suspected |
 
 <a id="r-bug-linear-algebra"></a>
 
@@ -1863,6 +1866,7 @@ rStats.js deliberately differs: interface, defaults, stricter checks, convention
 
 | Id | Version | Subject | Difference | Related |
 |---|---|---|---|---|
+| D1443 |  | A missing value at an end of the series in decompose, thetaf and pp.test | (`decompose`, `thetaf`, `ppTest`; 1.43.0): R accepts an NA at the start or the end there (decompose refuses only internal NAs; thetaf and tseries's pp.test compute with a last NA and stop otherwise); rStats.js refuses missing values in these functions (D0812). experiments/fuzz1351-na-ts.R (1.43.0). | R: tseries |
 | D0694 | 1.11.0 |  | Lags are integer observation offsets. R time-series classes, calendar-time lag units and `frequency` metadata are not represented. |  |
 | D0695 | 1.11.0 | `ccf` | `ccf` accepts two equal-length numeric arrays; it does not align unequal `ts` ranges. |  |
 | D0696 | 1.11.0 |  | `naAction` supports only `"fail"` and pairwise `"pass"`; R's full set of missing-value policies is not exposed. | R: base R |
@@ -2452,6 +2456,7 @@ Background, not a difference by itself.
 
 | Id | Version | Subject | Difference | Related |
 |---|---|---|---|---|
+| D1444 |  | na.interp with several missing values, or one at an end | (`naInterp`, `tsclean`, `nsdiffs`; 1.43.0, unresolved): with one missing value inside the series rStats.js's interpolation agrees with forecast's, but with three in a row, three apart or one at an end it is up to 1e-3 relative from it, and `tsclean` (which replaces outliers found on the interpolated series) and `nsdiffs` (whose seasonal strength comes from it) can then decide otherwise (a value replaced or not; 0 or 1 seasonal difference). Not explained from R's outputs. experiments/fuzz1351-na-ts.R (1.43.0). | R: forecast, outliers |
 | D0972 | 1.34.0 | `tsoutliers` and `tsclean` in seasonal series | the series is seasonally adjusted only when the strength of seasonality of its robust MSTL, 1 − Var(remainder) / Var(data − trend), is at least 0.6, and smoothed as it is otherwise, as forecast does (from 1.34.1; before, rStats.js always adjusted and flagged points that R, rightly, does not: USAccDeaths with months 10, 40 and 41 scaled, where the strength is 0.41 to 0.50). Still unresolved: with months 10 and 40 flagged the replacements are 7e-8 and 8.3e-6 relative from R's (to 1e-12 with 10, 40 and 41), and `tsclean` of that series with missing values (`replaceMissing: false`) is 3.3e-3 relative from R's. | R: forecast |
 | D0995 | 1.34.0 | `boxCoxLambda` of a constant series with `method: "loglik"` | the residual sums of squares are rounding residue, so the maximum on the grid is an accident (R −0.6, rStats.js −0.8). | R: forecast |
 | D1202 | 1.35.1 | A perfect fit of sammon or isoMDS | : R's stress is its rounding (1e-14 where rStats.js has 0); the configurations agree to 1e-6. | R: base R |

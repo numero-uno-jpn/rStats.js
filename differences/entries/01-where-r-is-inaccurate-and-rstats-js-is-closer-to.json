@@ -1632,6 +1632,143 @@
       ]
     },
     {
+      "id": "D1440",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Where R is inaccurate and rStats.js is closer to the truth",
+          "Distributions"
+        ],
+        "ja": [
+          "R が不正確で、rStats.js のほうが真値に近い場合",
+          "分布"
+        ]
+      },
+      "version": "1.35.1",
+      "text": {
+        "en": "- **runmed with na.action \"na.omit\"** (`runmed`, 1.43.0): R's documentation says the missing values are omitted, the\n  running median computed and the NAs put back, but with the default `endrule = \"median\"` its values next to an end\n  differ from `runmed` of the values left (9.545 and 9.6245 for 9.386 and 9.386: the end rule seems to see the series\n  with the NA; with `endrule = \"keep\"` the two agree, experiments/na143-probe4.R); rStats.js returns `runmed` of the\n  values left with the NaN put back. experiments/fuzz1351-na-ts.R (1.43.0).",
+        "ja": "- **na.action \"na.omit\" の runmed** (`runmed`、1.43.0): R の説明では欠測を除いて移動中央値を計算し NA を戻しますが、既定の\n  `endrule = \"median\"` では端の近くの値が、残った値の `runmed` と違います (9.386 と 9.386 に対し 9.545 と 9.6245。端の規則が NA\n  のある系列を見ているようです。`endrule = \"keep\"` では一致、experiments/na143-probe4.R)。rStats.js は残った値の `runmed` に NaN\n  を戻したものを返します。experiments/fuzz1351-na-ts.R (1.43.0)。"
+      },
+      "functions": [
+        "runmed"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-bug",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "suspected",
+        "basis": "R's own outputs: runmed(na.omit) differs from runmed of the values left with endrule median and agrees with endrule keep (experiments/na143-probe4.txt)"
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "unreviewed"
+      },
+      "notes": "",
+      "tags": [
+        "area:smoothing",
+        "pkg:base-r",
+        "topic:missing",
+        "topic:r-version"
+      ]
+    },
+    {
+      "id": "D1441",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Where R is inaccurate and rStats.js is closer to the truth",
+          "Distributions"
+        ],
+        "ja": [
+          "R が不正確で、rStats.js のほうが真値に近い場合",
+          "分布"
+        ]
+      },
+      "version": "1.35.1",
+      "text": {
+        "en": "- **fft of data with a missing value** (`fft`, 1.43.0): R's `fft` gives finite values at some frequencies (two of\n  48, -7.524) and NA at the others, although every coefficient of the discrete Fourier transform depends on every\n  value; rStats.js returns NaN for all. experiments/fuzz1351-na-ts.R (1.43.0).",
+        "ja": "- **欠測のあるデータの fft** (`fft`、1.43.0): R の `fft` は一部の周波数 (48 のうち 2 つ、-7.524) で有限の値を、他で NA を\n  返します。離散フーリエ変換のどの係数もすべての値によるので、rStats.js はすべて NaN を返します。\n  experiments/fuzz1351-na-ts.R (1.43.0)。"
+      },
+      "functions": [
+        "fft"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-bug",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "suspected",
+        "basis": "finite DFT coefficients of data with an NA in R's own output (experiments/fuzz1351-na-ts.json)"
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "unreviewed"
+      },
+      "notes": "",
+      "tags": [
+        "area:time-series",
+        "pkg:base-r",
+        "topic:missing"
+      ]
+    },
+    {
+      "id": "D1442",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Where R is inaccurate and rStats.js is closer to the truth",
+          "Distributions"
+        ],
+        "ja": [
+          "R が不正確で、rStats.js のほうが真値に近い場合",
+          "分布"
+        ]
+      },
+      "version": "1.35.1",
+      "text": {
+        "en": "- **dm.test with a missing error at an end** (`dmTest`, 1.43.0): forecast's `dm.test` leaves the missing difference\n  out of the autocovariances but uses the length that includes it (n) to divide their sum and in the small-sample\n  correction, so that its statistic is sqrt(k / (k - 1)) times that of the k observed differences (4.98 for 4.93 with\n  k = 47); rStats.js uses the observed ones, as D0807 for meanf. experiments/fuzz1351-na-ts.R (1.43.0).",
+        "ja": "- **端の誤差が欠測の dm.test** (`dmTest`、1.43.0): forecast の `dm.test` は欠測の差を自己共分散から除きますが、その和を割る数と\n  小標本の補正に欠測を含む長さ (n) を使い、統計量は観測された k 個の差のものの sqrt(k / (k - 1)) 倍になります (k = 47 で 4.93 に対し\n  4.98)。rStats.js は観測された差を使います (meanf の D0807 と同じ)。experiments/fuzz1351-na-ts.R (1.43.0)。"
+      },
+      "functions": [
+        "dmTest"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-bug",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "suspected",
+        "basis": "the ratio sqrt(n/(n-1)) of R's statistic to that of the observed differences (experiments/fuzz1351-na-ts.json)"
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "unreviewed"
+      },
+      "notes": "",
+      "tags": [
+        "area:time-series",
+        "pkg:forecast",
+        "topic:missing",
+        "topic:r-version"
+      ]
+    },
+    {
       "id": "D1116",
       "kind": "item",
       "section": {

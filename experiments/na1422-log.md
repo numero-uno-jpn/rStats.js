@@ -253,3 +253,22 @@ glmInfluence pad as R's influence() does.
     - Then 22 cases in 7 kinds, all known: D1295 (rq's non-unique fit) and new D1439 (r-fails: R's
       predict.smooth.spline stops on any NA in x, predict of a bs basis and predict.multinom where every row has
       one). glmer's predictions 1e-4 apart (tolerance 1e-3, its fit).
+28. na-ts (43 functions on 48 monthly values: runmed's na.action strings, acf, pacf, ccf, spec.pgram and spectrum
+    with naAction, ARIMA, ar, Holt-Winters, decompositions, filters, tseries's tests, Box.test, forecast's
+    functions; one value in the middle, the first, the last, three in a row, three scattered): 490 cases, R 34-39 s.
+    - Dead end: spec.pgram's and spectrum's naAction also has "omit" and "contiguous" (the factors file); the R
+      experiment mapped only fail and pass (na.action = NULL, R's error "'data' must be of a vector type").
+    - rStats.js error found and fixed: findfrequency dropped the missing values and renumbered the times before the
+      regression on time; forecast takes the residuals at the observed times and then the longest stretch without a
+      missing value (na.contiguous). Now as R in all 10 cases (also R's 1 for a NaN series where it was 12).
+    - betaregPredict's NaN rows (item 27) let a new factor level through (the design takes it as missing):
+      test/regression117Edge failed in the first whole-suite run; betaregPredict now refuses a new level first.
+    - holt: R's log-likelihood recorded (not compared): rStats.js's is higher in every differing case (D0802).
+    - Probe experiments/na143-probe4.R: R's runmed(na.action = "na.omit") with endrule "median" differs next to an
+      end from runmed of the values left (agrees with endrule "keep").
+    - Then all known: D1242 (ets in R finds no model), D0802 (holt), and new: D1440 (r-bug, suspected: runmed's
+      na.omit), D1441 (r-bug, suspected: fft of data with an NA finite at some frequencies), D1442 (r-bug, suspected:
+      dm.test with a missing end value: n in the divisor and the correction, R's statistic sqrt(k / (k - 1)) times
+      rStats.js's, checked case by case), D1443 (decompose, thetaf, pp.test accept an NA at an end in R; rStats.js
+      refuses), D1444 (note, unresolved: na.interp with several missing values or one at an end up to 1e-3 from
+      forecast's; tsclean and nsdiffs follow; to be asked of an outside reader).

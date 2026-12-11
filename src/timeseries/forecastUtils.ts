@@ -592,7 +592,21 @@ export function specAr(x: readonly number[] | ArResult, options: SpecArOptions =
  * @category Time series
  */
 export function findfrequency(x: readonly number[]): number {
-  const xs = tsInput(x, "findfrequency", { missing: "allow", minLength: 2 }).filter(Number.isFinite); const res = unreported(() => lm(xs.map((_, t) => [t + 1]), xs, {})).residuals;
+  const x0 = tsInput(x, "findfrequency", { missing: "allow", minLength: 2 });
+  // forecast's findfrequency: the residuals of the regression on the time (the times of the observed values, NA at the
+  // missing ones), then the longest stretch without a missing value (na.contiguous; the first of equal ones). Before
+  // 1.43.0 the missing values were dropped first and the times renumbered (experiments/fuzz1351-na-ts.json)
+  const obs = x0.flatMap((v, t) => (Number.isFinite(v) ? [t] : []));
+  const fitted = unreported(() => lm(obs.map((t) => [t + 1]), obs.map((t) => x0[t]!), {})).residuals;
+  const full = x0.map(() => NaN);
+  obs.forEach((t, k) => { full[t] = fitted[k]!; });
+  let best = [0, 0], start = -1;
+  for (let t = 0; t <= full.length; t++) {
+    const ok = t < full.length && !Number.isNaN(full[t]!);
+    if (ok && start < 0) start = t;
+    if (!ok && start >= 0) { if (t - start > best[1]! - best[0]!) best = [start, t]; start = -1; }
+  }
+  const res = full.slice(best[0], best[1]);
   const { freq, spec } = specAr(res);
   if (Math.max(...spec) <= 10) return 1;
   let jm = 0; for (let j = 1; j < spec.length; j++) if (spec[j]! > spec[jm]!) jm = j;

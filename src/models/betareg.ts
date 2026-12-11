@@ -711,6 +711,14 @@ export function betaregPredictRows(fit: BetaregResult, options: BetaregPredictOp
     const data = options.newdata, m = fit.model;
     const nRows = dataRowCount(data, m.variables);
     if (nRows === undefined) throw new TypeError("cannot determine the number of rows in newdata");
+    // a level the fit did not see is an error (the design would take it as missing)
+    for (const [name, lv] of Object.entries(m.factorLevels)) {
+      for (const v of Array.from(((data as Record<string, unknown>)[name] ?? []) as ArrayLike<unknown>)) {
+        if (v === null || v === undefined || (typeof v === "number" && Number.isNaN(v))) continue;
+        const label = typeof v === "boolean" ? (v ? "TRUE" : "FALSE") : String(v);
+        if (!lv.includes(label)) throw new RangeError(`factor ${name} has new level ${label}`);
+      }
+    }
     const build = (rhs: FormulaNode | undefined, names: string[], constant: boolean): number[][] => {
       if (constant || rhs === undefined) return Array.from({ length: nRows }, () => [1]);
       const dd = design({ response: undefined, rhs }, data, { levels: m.factorLevels as Record<string, string[]>, contrasts: m.contrasts, ...predictionState(fit) });

@@ -159,7 +159,25 @@ function newdataCatalog() {
   return rows.map(([fn, exp]) => [fn, exp, NEWDATA, { kinds: LABEL_KINDS }]);
 }
 
-const CATALOGS = { elem: elemCatalog, vec: vecCatalog, group: groupCatalog, model: modelCatalog, newdata: newdataCatalog };
+// a time series: one value in the middle, the first, the last, three in a row, three scattered
+const TSPLACE = ["default", "first", "last", "run3", "scattered"];
+function tsCatalog() {
+  const act = { naAction: true };
+  const rows = [
+    ["runmed", "runmed", { opts: ["naAction"], r: { naAction: "na.action" } }], ["acf", "acf", act], ["pacf", "pacf", act], ["ccf", "ccf", act],
+    ["spec.pgram", "specPgram", act], ["spectrum", "spectrum", act], ["arima", "arima"], ["arima0", "arima0"], ["ar", "ar"],
+    ["HoltWinters", "holtWinters"], ["decompose", "decompose"], ["stl", "stl"], ["filter", "tsFilter"], ["diffinv", "diffinv"],
+    ["Box.test", "boxTest"], ["jarque.bera.test", "jarqueBeraTest"], ["adf.test", "adfTest"], ["kpss.test", "kpssTest"],
+    ["pp.test", "ppTest"], ["ndiffs", "ndiffs"], ["nsdiffs", "nsdiffs"], ["na.interp", "naInterp"], ["tsclean", "tsclean"],
+    ["meanf", "meanf"], ["naive", "naive"], ["snaive", "snaive"], ["rwf", "rwf"], ["ses", "ses"], ["holt", "holt"],
+    ["thetaf", "thetaf"], ["croston", "croston"], ["Arima", "forecastArima"], ["BoxCox", "boxCox"], ["InvBoxCox", "invBoxCox"],
+    ["BoxCox.lambda", "boxCoxLambda"], ["findfrequency", "findfrequency"], ["ma", "ma"], ["tslm", "tslm"], ["dm.test", "dmTest"],
+    ["terasvirta.test", "terasvirtaTest"], ["fft", "fft"], ["convolve", "convolve"], ["spec.taper", "specTaper"],
+  ];
+  return rows.map(([fn, exp, o = {}]) => [fn, exp, TSPLACE, o]);
+}
+
+const CATALOGS = { elem: elemCatalog, vec: vecCatalog, group: groupCatalog, model: modelCatalog, newdata: newdataCatalog, ts: tsCatalog };
 
 function spec(part) {
   const functions = {};
