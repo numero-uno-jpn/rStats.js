@@ -13,7 +13,7 @@ rStats.js's `glm` halves an IRLS step that increases the deviance (glm2's rule; 
 The case that started the review (D1419, fuzz1351-regression-glmnb #545) turned out to be R's rounding of a row of
 weight 1e8 fitted to within 1e-8 (its deviance contribution -2.8e-8 in R): rStats.js's fit is the better one there.
 
-## Choices [to confirm]
+## Choices (confirmed by the owner on 2026-12-11: Choice 1 as recommended, A and B; the known #2101 of fuzz135-models made optional; the string form of glm's family left in the coverage's todo)
 
 1. **The halving's two exits** (src/models/glm.ts, irls).
    - **Recommended**: (A) where 25 halvings cannot bring the deviance below the previous iterate's, return the previous

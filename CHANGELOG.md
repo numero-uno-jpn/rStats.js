@@ -7,7 +7,7 @@ While the version is 0.x, a minor release (0.y.0) may contain breaking changes;
 they are listed under **Breaking** for each release. From 1.0.0 the project follows
 [Semantic Versioning](https://semver.org/).
 
-## 1.42.1 - unreleased
+## 1.42.1 - 2026-12-11
 
 A review of glm's iterations (the halving of a step that increases the deviance) and of the negative binomial family
 under glm against R on covering arrays of glm's options.

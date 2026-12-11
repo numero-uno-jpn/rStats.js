@@ -29,6 +29,10 @@ against R and are not a priority.
 
 ## Status
 
+1.42.1: a review of glm's iterations: where the halving of a step fails the fit is the previous iterate, no
+halving after the rank of the step falls (separated data), a `maxit` between 0 and 1 runs one iteration; the negative
+binomial family on covering arrays of glm's options; D1419 turned out to be R's rounding.
+
 1.42.0: negative binomial regression (MASS's `glm.nb`, `negative.binomial`, `theta.ml`, `theta.md`,
 `theta.mm`, `anova.negbin`): theta to the root of its score, every local maximum of its likelihood found, the Poisson
 limit where the data show no overdispersion; the functions on a glm fit take the fits. Compared with R on references
