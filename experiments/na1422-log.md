@@ -332,3 +332,13 @@ na.exclude; glm(y ~ X) with a matrix X and na.action). Tests: test/naaction143re
    R's: padWith takes the weights of the rows used and, when the output has one value per row of positive weight,
    pads at the rows with a missing value only. Alternative left for the user: length n with the rows of weight 0
    padded too (aligned to the input rows, unlike R; rStats.js has no names).
+5. The matrix forms of lm, glm and lda accepted naAction (shared key tables) and ignored it. Fixed: lmMatrix and
+   glmMatrix check "fail" before the fit and record the rows left out (LmOptions and GlmOptions now extend
+   NaActionOptions; option-keys --write changed nothing, the keys were there). lda's matrix form: with naAction given,
+   the rows with a missing value in x or in the grouping are dropped and recorded ("fail" throws); without it, as
+   before (R's error for a missing x). R (probe 1 and probe 2, experiments/na143-review-probe2.R -> .txt):
+   glm(y ~ X, na.action = na.fail) errs "missing values in object", na.exclude pads (values in the test), lm the same;
+   with a weight 0 glm(y ~ X)'s hatvalues have 9 values as the formula form's. MASS's lda(X, g) with a matrix:
+   na.fail errs "missing values in object", but na.omit and na.exclude err "non-conformable arrays" (with the
+   warning "groups p q are empty"; a suspected bug of lda.matrix, not reported: for the user). rStats.js drops the
+   rows (the values equal lda on the complete rows; R's complete-row coefficients up to the documented sign).

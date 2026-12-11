@@ -4,7 +4,8 @@ import { describe, expect, it } from "vitest";
 import { rq } from "../src/models/rq.js";
 import { nls } from "../src/models/nls.js";
 import { geeglm, geePredict } from "../src/models/gee.js";
-import { glm, glmPredict } from "../src/models/glm.js";
+import { glm, glmPredict, glmResiduals } from "../src/models/glm.js";
+import { lda } from "../src/multivariate/lda.js";
 import { naResid } from "../src/models/naAction.js";
 import { lm } from "../src/models/lm.js";
 import { lmCooksDistance, lmHatvalues, lmRstandard, lmRstudent } from "../src/models/lmInfluence.js";
@@ -107,5 +108,43 @@ describe("weights of 0 with exclude: the rows of weight 0 stay out as R's (lengt
     close(glmCooksDistance(fit), [0.0690987490079, 0.0130677436734, NA, 0.014738364927, 0.0128124882984, 0.0028779238742, 0.0015171959706, 0.0002476888526, 0.1010626542348], 1e-6);
     close(glmRstandard(fit), [-0.54212456757, -0.25878555845, NA, 0.33554421425, 0.3982446597, 0.19291629909, 0.1193333734, -0.03967722287, -0.44606289206], 1e-6);
     close(glmDfbeta(fit).map((r) => r[1]!), [0.017140422637, 0.007202155516, 0, -0.006760852391, -0.0034908130129, -0.0005461444574, 0.0008073803984, -0.0005514480539, -0.0166279845485], 1e-6);
+  });
+});
+
+describe("naAction on the matrix forms of lm, glm and lda (R's lm(y ~ X), glm(y ~ X) with a matrix X)", () => {
+  const X = xn.map((v) => [v]);
+  const rExclude = [0.02517201166, -0.23462244898, NaN, 0.06753206997, 0.41860932945, 0.05337900875, -0.29554373178, -0.06077405248, -0.09882507289, 0.1250728863];
+  it("glm: fail throws, exclude records and pads, omit unpadded", () => {
+    expect(() => glm(X, y, { naAction: "fail" })).toThrow("missing values in object");
+    const g = glm(X, y, { naAction: "exclude" });
+    expect(g.naAction).toEqual({ type: "exclude", omitted: [2], nInput: 10 });
+    close(glmResiduals(g, { type: "response" }), rExclude);
+    expect(glmResiduals(glm(X, y), { type: "response" }).length).toBe(9);
+    expect(glm(X, y).naAction).toEqual({ type: "omit", omitted: [2], nInput: 10 });
+    const gw = glm(X, y, { naAction: "exclude", weights: w, family: "poisson", intercept: false });
+    close(glmPredict(gw, { type: "response" }).fit, [1.36999063, 1.828277274, NaN, 2.931692772, 3.712416157, 5.085975351, 6.440394179, 8.823279682, 10.601857861, 15.306850499], 1e-7);
+    const gh = glm(X, y, { naAction: "exclude", weights: w, family: "poisson" });
+    close(glmHatvalues(gh), [0.3198301391, 0.2807084506, 0, 0.2074852187, 0.1390970038, 0.1339424413, 0.1756537772, 0.2393522474, 0.5039307219], 1e-7);
+  });
+  it("lm: fail throws, exclude records and pads", () => {
+    expect(() => lm(X, y, { naAction: "fail" })).toThrow("missing values in object");
+    const f = lm(X, y, { naAction: "exclude" });
+    expect(f.naAction).toEqual({ type: "exclude", omitted: [2], nInput: 10 });
+    close(naResid(f, f.residuals) as number[], rExclude);
+    expect(() => lm(x.map((v) => [v]), y, { naAction: "fail" })).not.toThrow();
+  });
+  it("lda: fail throws; omit and exclude drop the incomplete rows (R's lda.matrix errs there); none: R's error", () => {
+    const M = x.map((v, i) => [v, [2.0, 1.9, 4.2, 3.1, 6.4, 5.3, 7.9, 6.4, 10.1, 8.8][i]!]);
+    const Mn = M.map((r, i) => (i === 2 ? [NaN, r[1]!] : r));
+    const g = x.map((_, i) => (i % 2 === 0 ? "p" : "q"));
+    expect(() => lda(Mn, g, { naAction: "fail" })).toThrow("missing values in object");
+    expect(() => lda(M, g.map((v, i) => (i === 5 ? null : v)), { naAction: "fail" })).toThrow("missing values in object");
+    expect(() => lda(Mn, g)).toThrow("infinite, NA or NaN values in 'x'");
+    const omit = lda(Mn, g, { naAction: "omit" });
+    expect(omit.naAction).toEqual({ type: "omit", omitted: [2], nInput: 10 });
+    const complete = lda(M.filter((_, i) => i !== 2), g.filter((_, i) => i !== 2));
+    expect(omit.scaling).toEqual(complete.scaling);
+    close((omit.scaling.values.flat() as number[]).map((v) => -v), [2.253402561, -2.436194114], 1e-8); // the sign of a direction is a documented difference
+    expect(lda(Mn, g, { naAction: "exclude" }).naAction?.type).toBe("exclude");
   });
 });

@@ -63,7 +63,7 @@ const EPS = 2 ** -52;
  *
  * @category Generalized linear models
  */
-export interface GlmOptions {
+export interface GlmOptions extends NaActionOptions {
   /**
    * The family: a name (`"gaussian"`, the default, `"binomial"`, `"quasibinomial"`, `"poisson"`, `"quasipoisson"`,
    * `"Gamma"`, `"inverse.gaussian"`, `"quasi"`) or an object with the link and, for `quasi`, the variance function,
@@ -96,7 +96,7 @@ export interface GlmOptions {
  *
  * @category Generalized linear models
  */
-export interface GlmFormulaOptions extends Omit<GlmOptions, "weights" | "offset" | "intercept">, NaActionOptions {
+export interface GlmFormulaOptions extends Omit<GlmOptions, "weights" | "offset" | "intercept"> {
   /** Prior weights: an array parallel to the rows of `data` (null for missing), or the name of a numeric column. */
   weights?: readonly (number | null)[] | Float64Array | string;
   /** Offset added to the linear predictor: an array parallel to the rows of `data`, or the name of a numeric column. */
@@ -722,8 +722,12 @@ export function glm(x: string | MatrixInput | Sample, y: DataFrame | Sample | Ma
   checkOptions(nestedOptions(options, "family.link"), GLM_FAMILY_LINK_KEYS, "glm", "family.link"); // generated: option-keys.mjs
   checkOptions(nestedOptions(options, "link"), GLM_FAMILY_LINK_KEYS, "glm", "link"); // generated: option-keys.mjs
   if (typeof x === "string") return glmFormula(x, y as DataFrame, options as GlmFormulaOptions);
+  // naAction as the formula form (R's glm(y ~ X) with a matrix X takes na.action; 1.43.0 review: it was ignored):
+  // "fail" is checked in glmMatrix before the fit
+  const na = naActionOption((options as GlmOptions).naAction, "glm");
   const r = glmMatrix(x, y as Sample | MatrixInput, options as GlmOptions);
-  return reported("glm", setInputRowCount(r, (y as ArrayLike<unknown>).length));
+  const nInput = (y as ArrayLike<unknown>).length;
+  return recordNaAction(reported("glm", setInputRowCount(r, nInput)), na, r.model.rows, nInput);
 }
 
 /** What the formula form passes to the matrix form */
@@ -751,6 +755,7 @@ function glmMatrix(x: MatrixInput | Sample, y: Sample | MatrixInput, options: Gl
     const yNa = Array.isArray(yi) ? yi.some((v) => Number.isNaN(v)) : Number.isNaN(yi);
     return !yNa && r.every((v) => !Number.isNaN(v)) && !(wGiven !== undefined && Number.isNaN(wGiven[i]!)) && !(oGiven !== undefined && Number.isNaN(oGiven[i]!));
   });
+  if (part === undefined) naFail(naActionOption(options.naAction, "glm"), keep.filter(Boolean).length, nAll);
   const X = xr.filter((_, i) => keep[i]).map((r) => (intercept ? [1, ...r] : r));
   const yGiven = (yr as unknown[]).filter((_, i) => keep[i]) as number[] | number[][];
   const n = yGiven.length;

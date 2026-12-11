@@ -46,7 +46,7 @@ const MIN_NORMAL = 2 ** -1022;
  *
  * @category Linear models and ANOVA
  */
-export interface LmOptions {
+export interface LmOptions extends NaActionOptions {
   /** Include an intercept (a column of ones before the columns of `x`). Default `true`. */
   intercept?: boolean;
   /** Weights for weighted least squares (non-negative; rows of weight 0 are left out of the fit). */
@@ -295,6 +295,9 @@ function lmMatrix(x: MatrixInput | Sample, y: Sample, options: LmOptions): LmRes
   const wsAll = options.weights === undefined ? undefined : Array.from(options.weights);
   if (wsAll !== undefined && wsAll.length !== ys.length) throw new RangeError("variable lengths differ (found for '(weights)')");
   const keep = ys.map((v, i) => !Number.isNaN(v) && xr[i]!.every((t) => !Number.isNaN(t)) && (wsAll === undefined || !Number.isNaN(wsAll[i]!)));
+  // naAction as the formula form (R's lm(y ~ X) with a matrix X takes na.action; 1.43.0 review: it was ignored)
+  const na = naActionOption(options.naAction, "lm");
+  naFail(na, keep.filter(Boolean).length, ys.length);
   const Wall = wsAll?.filter((_, i) => keep[i]);
   // negative weights among the rows kept only, as the formula interface and R (#455)
   if (Wall?.some((w) => w < 0)) throw new RangeError("missing or negative weights not allowed");
@@ -304,7 +307,7 @@ function lmMatrix(x: MatrixInput | Sample, y: Sample, options: LmOptions): LmRes
   const result = core.result;
   result.rows = keep.flatMap((k, i) => (k ? [i] : []));
   if (isPerfectFit(core)) result.warnings = [PERFECT_FIT];
-  return reported("lm", setInputRowCount(result, ys.length));
+  return recordNaAction(reported("lm", setInputRowCount(result, ys.length)), na, result.rows, ys.length);
 }
 
 /** The quantities of a fit that the formula interface and the analyses of variance need besides the result */

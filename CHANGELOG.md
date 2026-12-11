@@ -69,6 +69,11 @@ Missing values: R's `na.action` on the fitting functions, and missing group labe
   (`lmHatvalues`, `lmRstandard`, `lmRstudent`, `lmCooksDistance`, `lmDfbeta(s)`, `lmDffits`, `lmCovratio`, the
   influence measures and their glm counterparts) were not padded at all; they are padded at the rows with a missing
   value, the rows of weight 0 staying out, as R's (length n minus the rows of weight 0).
+- The matrix forms of `lm`, `glm` and `lda` accepted `naAction` but ignored it. `lm(x, y)` and `glm(x, y)` now take
+  it as their formula forms (R's `lm(y ~ X)` and `glm(y ~ X)` with a matrix `X`): `"fail"` throws, `"exclude"` pads.
+  `lda(x, grouping)` with `naAction` leaves out the rows with a missing value in `x` or in the grouping (`"fail"`
+  throws); without it a missing value in `x` stays R's error. R's `lda(x, grouping, na.action = na.omit)` with a
+  matrix errs ("non-conformable arrays").
 
 ### Changed results
 

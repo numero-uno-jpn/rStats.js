@@ -1,0 +1,56 @@
+lda complete :  2.253402561 -2.436194114 
+lda NA default : ERROR: infinite, NA or NaN values in 'x' 
+lda NA omit : ERROR: non-conformable arrays 
+Warning message:
+In lda.default(x, grouping, ...) : groups p q are empty
+lda NA exclude : ERROR: non-conformable arrays 
+Warning message:
+In lda.default(x, grouping, ...) : groups p q are empty
+lda NA fail : ERROR: missing values in object 
+lda gNA default : ERROR: missing value where TRUE/FALSE needed 
+lda gNA omit : ERROR: non-conformable arrays 
+Warning message:
+In lda.default(x, grouping, ...) : groups p q are empty
+lda gNA fail : ERROR: missing values in object 
+lda complete -6 :  2.335380483 -2.508948081 
+lda omit na.action attr : ERROR: non-conformable arrays 
+Warning message:
+In lda.default(x, grouping, ...) : groups p q are empty
+Warning message:
+In lda.default(x, grouping, ...) : groups p q are empty
+lda omit names : ERROR: non-conformable arrays 
+Warning message:
+In lda.default(x, grouping, ...) : groups p q are empty
+lda omit predict nrow : ERROR: non-conformable arrays 
+lda exclude predict nrow : ERROR: non-conformable arrays 
+Warning message:
+In lda.default(x, grouping, ...) : groups p q are empty
+Warning message:
+In lda.default(x, grouping, ...) : groups p q are empty
+lda omit CV class : ERROR: non-conformable arrays 
+Warning message:
+lda exclude CV class : ERROR: non-conformable arrays 
+In lda.default(x, grouping, ...) : groups p q are empty
+Warning messages:
+1: In dpois(y, mu, log = TRUE) : non-integer x = 2.900000
+2: In dpois(y, mu, log = TRUE) : non-integer x = 5.100000
+3: In dpois(y, mu, log = TRUE) : non-integer x = 6.400000
+4: In dpois(y, mu, log = TRUE) : non-integer x = 7.300000
+5: In dpois(y, mu, log = TRUE) : non-integer x = 7.900000
+6: In dpois(y, mu, log = TRUE) : non-integer x = 9.400000
+7: In dpois(y, mu, log = TRUE) : non-integer x = 10.100000
+8: In dpois(y, mu, log = TRUE) : non-integer x = 11.800000
+glm matrix weights exclude na.action : 3 
+glm matrix weights exclude resid : -0.46990603129 -0.22413794611             NA  0.29206189103  0.00000000000  0.36100205648  0.17761122569  0.10770698962 -0.03466728015 -0.31892190624 
+glm matrix weights exclude hat : 0.3198301391 0.2807084506 0.0000000000 0.2074852187 0.1390970038 0.1339424413 0.1756537772 0.2393522474 0.5039307219 
+glm matrix weights fail complete : 0.8392798451 0.1649441554 
+Warning messages:
+1: In dpois(y, mu, log = TRUE) : non-integer x = 2.900000
+2: In dpois(y, mu, log = TRUE) : non-integer x = 4.200000
+3: In dpois(y, mu, log = TRUE) : non-integer x = 5.100000
+4: In dpois(y, mu, log = TRUE) : non-integer x = 6.400000
+5: In dpois(y, mu, log = TRUE) : non-integer x = 7.300000
+6: In dpois(y, mu, log = TRUE) : non-integer x = 7.900000
+7: In dpois(y, mu, log = TRUE) : non-integer x = 9.400000
+8: In dpois(y, mu, log = TRUE) : non-integer x = 10.100000
+9: In dpois(y, mu, log = TRUE) : non-integer x = 11.800000
