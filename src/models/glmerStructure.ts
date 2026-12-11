@@ -57,7 +57,8 @@ export function rowValues(given: Column | string, data: DataFrame, nAll: number,
   } else col = given;
   if (!Array.isArray(col) && !(col instanceof Float64Array)) throw new TypeError(`${what} must be an array of numbers or the name of a column`);
   const values = Array.from(col as ArrayLike<unknown>, (x) => {
-    if (x === null) return NaN;
+    // undefined is missing, as in a column of the data (experiments/debug144-log.md M8)
+    if (x === null || x === undefined) return NaN;
     if (typeof x !== "number") throw new TypeError(`the ${what} must be numeric`);
     return x;
   });

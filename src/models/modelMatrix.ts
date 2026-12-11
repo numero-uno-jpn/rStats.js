@@ -7,7 +7,7 @@
 // indicators.
 
 import { formulaCalls, parseFormula, termsOf, type FormulaNode, type ParsedFormula, type Terms } from "./formula.js";
-import { evalExpr, valueLength, type Expr, type FormulaState } from "./formulaExpr.js";
+import { evalExpr, exprVariables, valueLength, type Expr, type FormulaState } from "./formulaExpr.js";
 import { modelFrame, type DataFrame, type FrameVariable, type ModelFrame } from "./modelFrame.js";
 import type { Sample } from "../htest/types.js";
 import { reported } from "../internal/warnings.js";
@@ -173,6 +173,8 @@ export interface Design {
   formulaState: FormulaState;
   /** The sum of the `offset()` variables (rows kept), if the formula has any */
   offset?: number[];
+  /** The number of rows of the data the frame was formed from (that of the variables used: {@link usedRowCount}) */
+  rowCount: number;
 }
 
 /** Options of {@link design} */
@@ -218,17 +220,34 @@ export interface EvaluatedCalls {
 }
 
 /**
+ * The number of rows of the variables `names` of a model frame (a call, by its label in `calls`, by the columns it
+ * reads): the length of the first that is a column of the data; undefined when none is
+ */
+export function usedRowCount(names: readonly string[], calls: ReadonlyMap<string, Expr>, data: DataFrame): number | undefined {
+  for (const name of names) {
+    const call = calls.get(name);
+    for (const v of call === undefined ? [name] : exprVariables(call)) {
+      const col: unknown = Object.hasOwn(data, v) ? data[v] : undefined;
+      if (Array.isArray(col) || col instanceof Float64Array) return col.length;
+    }
+  }
+  return undefined;
+}
+
+/**
  * Evaluates the calls (by label) on the data: each becomes a column (numbers, logicals, strings, or a factor with
  * its levels) or a matrix (poly, ns, bs), over all the rows of the data (R evaluates them before dropping the rows
  * with missing values). With `state`, the calls reuse it (prediction); otherwise they record what they learn.
  */
-export function evaluateCalls(calls: ReadonlyMap<string, Expr>, data: DataFrame, state?: FormulaState): EvaluatedCalls {
+export function evaluateCalls(calls: ReadonlyMap<string, Expr>, data: DataFrame, state?: FormulaState, names?: readonly string[]): EvaluatedCalls {
   const out: DataFrame = { ...data };
   const matrices: Record<string, { cols: number[][]; names: string[] }> = {};
   const levels: Record<string, string[]> = {};
   const warnings: string[] = [];
   const learned: FormulaState = state === undefined ? {} : { ...state };
-  const n = Object.values(data)[0]?.length ?? 0;
+  // the rows of the variables of the frame (`names`), not of an unrelated first column, as R's model.frame
+  // (experiments/debug144-log.md M7)
+  const n = (names === undefined ? undefined : usedRowCount(names, calls, data)) ?? Object.values(data)[0]?.length ?? 0;
   const ctx = { data: data as Record<string, ArrayLike<unknown>>, n, state: learned, predicting: state !== undefined, warnings };
   for (const [label, expr] of calls) {
     const v = evalExpr(expr, ctx);
@@ -278,7 +297,7 @@ export function design(parsed: ParsedFormula, data: DataFrame, options: DesignOp
     for (const [name, call] of formulaCalls({ ...parsed, rhs: options.extraCallsRhs }, options.extraCallsRhs)) if (!calls.has(name)) calls.set(name, call);
   }
   for (const name of [...calls.keys()]) if (!frameNames.includes(name)) calls.delete(name);
-  const evaluated = calls.size === 0 ? undefined : evaluateCalls(calls, data, options.formulaState);
+  const evaluated = calls.size === 0 ? undefined : evaluateCalls(calls, data, options.formulaState, frameNames);
   const frameData = evaluated?.data ?? data;
   const frameOptions: Parameters<typeof modelFrame>[2] = {};
   const levelsGiven = evaluated === undefined || Object.keys(evaluated.levels).length === 0 ? options.levels : { ...evaluated.levels, ...options.levels };
@@ -383,7 +402,8 @@ export function design(parsed: ParsedFormula, data: DataFrame, options: DesignOp
   const fromTerms = terms.warnings.filter((w) => !w.startsWith("problem with term"));
   const warnings = [...fromTerms, ...contrastWarnings, ...terms.warnings.filter((w) => !fromTerms.includes(w))];
   if (evaluated !== undefined) for (const w of evaluated.warnings) if (!warnings.includes(w)) warnings.push(w);
-  const out: Design = { terms, frame, x, colNames, assign, warnings, rowsOf, formulaState: evaluated?.state ?? options.formulaState ?? {} };
+  const rowCount = usedRowCount(frameNames, calls, data) ?? Object.values(data)[0]?.length ?? 0;
+  const out: Design = { terms, frame, x, colNames, assign, warnings, rowsOf, formulaState: evaluated?.state ?? options.formulaState ?? {}, rowCount };
   if (terms.offsets.length > 0) {
     const off = new Array<number>(nr).fill(0);
     for (const v of terms.offsets) {

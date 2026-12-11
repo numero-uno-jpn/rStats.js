@@ -10,6 +10,7 @@ import { dotColumns, expandDot, type FormulaNode, type ParsedFormula } from "./f
 import type { FormulaState } from "./formulaExpr.js";
 import type { DataFrame } from "./modelFrame.js";
 import { design, type Design, type DesignContrast } from "./modelMatrix.js";
+import { levelText } from "../internal/levels.js";
 
 /** What a formula fit keeps to build its model matrix on new data. */
 export interface FormulaModelInfo {
@@ -72,7 +73,6 @@ export const isDataFrame = (v: unknown): v is DataFrame => typeof v === "object"
  * offset of each row (0 without offset() terms, NaN where missing).
  */
 export function predictionMatrix(info: FormulaModelInfo, newdata: DataFrame): { x: number[][]; offset: number[]; n: number; warnings: string[] } {
-  const n = Object.values(newdata)[0]?.length ?? 0;
   // a level not seen in the fit, in a plain column (calls check theirs)
   for (const [name, levels] of Object.entries(info.xlevels)) {
     if (!Object.hasOwn(newdata, name)) continue;
@@ -80,8 +80,10 @@ export function predictionMatrix(info: FormulaModelInfo, newdata: DataFrame): { 
     for (const v of col) {
       // (a missing value is null, undefined or NaN, as in the model frame: 1.43.0)
       if (v === null || v === undefined || (typeof v === "number" && Number.isNaN(v))) continue;
-      const label = typeof v === "boolean" ? (v ? "TRUE" : "FALSE") : String(v);
-      if (typeof v === "number" ? !levels.includes(label) && !levels.some((l) => Number(l) === v) : !levels.includes(label)) {
+      // labelled as the model frame labels them (levelText), so that a value is checked against the level it is matched
+      // to there: Inf and 0.1 + 0.2 are found, and 1 is new against "1.0" (experiments/debug144-log.md M4)
+      const label = typeof v === "boolean" ? (v ? "TRUE" : "FALSE") : levelText(v);
+      if (!levels.includes(label)) {
         throw new RangeError(`factor ${name} has new level ${label}`);
       }
     }
@@ -96,6 +98,8 @@ export function predictionMatrix(info: FormulaModelInfo, newdata: DataFrame): { 
     anyResponse: true,
     ...(info.contrasts === undefined ? {} : { contrasts: info.contrasts }),
   });
+  // the rows of the variables the model uses, not of the first column (experiments/debug144-log.md M2)
+  const n = d.rowCount;
   const pos = d.colNames.map((c) => info.colNames.indexOf(c));
   if (d.colNames.length !== info.colNames.length || pos.some((p, j) => p !== j)) {
     throw new RangeError(`the model matrix of newdata has the columns ${d.colNames.join(", ")}, not those of the fit (${info.colNames.join(", ")})`);

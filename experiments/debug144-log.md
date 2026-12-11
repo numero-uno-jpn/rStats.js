@@ -87,3 +87,33 @@
 - **直した**: F3 (coxme: 式が使う変数と weights の長さを確かめ、"variable lengths differ (found for '…')"。使わない列の
   長さの違いは lm と同じく通す)、F2 (regtest: 推定値・分散の NA/NaN/Inf は rma と同じエラー)。退行の試験は
   test/debug144.test.ts。関係する 20 ファイル (322 件) が通った。
+
+### 段階 3: 独立レビュー 1 体目 (モデルの当てはめの共通部)
+- 範囲: modelFrame・naAction・modelMatrix・formula・formulaExpr と、lm・glm の naAction・weights・subset・offset・newdata の
+  扱い。依頼文は briefs/debug/review-prompt.md の形。報告は experiments/debug144-review-modelframe.md (約 13.6 万 token)。
+- 確認済み 9 件 (M1〜M9)。高 2 件は私も再現した:
+  - **M1 (高)**: glm の式の形は、weights・offset の引数の NaN の行を、式の中の呼び出し (scale・poly・ns・bs) の評価の前に
+    除く。lm と R の model.frame は全部の行で評価してから除く。`y ~ scale(x)` で lm 9.0575・4.8856、glm 9.2000・5.2590。
+  - **M2 (高)**: predict の newdata (データフレーム) の行数を最初の列から取る。モデルが使わない列 id が 1 行だけだと、
+    正しい予測 [2.03, 4.03, 6.03] が [2.03, null, null] になる。
+  - M3 (中) 行列の newdata で offset() の項を黙って落とす。M4 (中) 新しい水準の判定と model frame の水準の文字が違う
+    (Infinity・0.1+0.2 を誤って新しい水準に、1 と "1.0" は判定を通って予測が NaN)。M5 (中) glm の式の形で
+    intercept: false を黙って無視。M6 (低) factor(g) と文字の列で水準の並びが違う (UTF-16 と符号位置)。M7 (低)
+    evaluateCalls のエラー文が違う変数を名指す。M8 (低) weights の undefined だけ欠損扱いでない。M9 (低) data に
+    値が undefined のキーがあると glm が TypeError。
+- 修正は報告を要点として渡した新しいエージェント 1 体に任せた (コミットはしない、試験は関係するファイル全部と tsc)。
+
+### 段階 1 の結果: 全体の試験の網羅率 (briefs/debug/coverage.json)
+- 1078 ファイル・12343 件 (計測中に私が fuzz.ts などを書き換えていたため 6 ファイル 7 件が落ちた。どれかは記録に残らない
+  作りなので、網羅率なしの全体の試験で改めて確かめる)。
+- 行の網羅率 98.1% (105,579 行)。関数 6,475 のうち一度も呼ばれないもの 81。分野別に低いのは io 94.6% (125 か所)、
+  mixed 95.9%、distributions 96.6%、special 97.0%。未網羅のまとまりの数は regression 127・io 125・tests 123。
+  どの試験も読み込まない src のファイルは 5 (distributions 2・format 1・io 1・special 1)。
+- レビューの順番をこれで調整: 共通部 (済み) → io (網羅率が最も低く、利用者のファイルという信頼できない入力を読む) →
+  emmeans → regression の選択肢の多い関数 → mixed → format → survival → meta。
+- 修正 (エージェント、約 13.9 万 token): M1〜M9 すべて。M1 は weights・offset の引数を model frame の変数 "(weights)"・
+  "(offset)" にして lm と同じ流れに (M9 もこれで消えた)。M2・M7 は使う変数の行数 (modelMatrix.ts の usedRowCount、
+  Design.rowCount)。M3 はエラー、M4 は levelText、M5 は intercept を design に渡す、M6 は compareCodePoints、M8 は
+  undefined を欠損に。関係する 322 ファイル (5015 件) と tsc が通った。src の差分 (約 80 行) は私が読んで妥当と判断。
+- 私の追加: glmPredict と混合モデルの予測で、fit の offset の列を newdata から読むとき長さを確かめる (短いと足りない分が
+  0 になっていた)。関係する 60 ファイル (471 件) が通った。

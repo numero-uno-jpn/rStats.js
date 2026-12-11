@@ -168,7 +168,8 @@ export function modelFrame(data: DataFrame, names: readonly string[], options: M
   let weights: number[] | undefined;
   if (w !== undefined) {
     weights = Array.from(w as ArrayLike<unknown>, (x) => {
-      if (x === null) return NaN;
+      // undefined is missing, as in a column of the data (experiments/debug144-log.md M8)
+      if (x === null || x === undefined) return NaN;
       if (typeof x !== "number") throw new TypeError("the weights must be numeric");
       return x;
     });

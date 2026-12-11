@@ -22,7 +22,7 @@ import { maxOf } from "../internal/extremes.js";
 import { ddAdd, ddDiv, ddMul, ddMulNum, ddSub, type DD } from "../special/dd.js";
 import { ddLeastSquares, ddSqrt, ddSqrtWeights, ddSumSquares } from "./ddLeastSquares.js";
 import type { Sample } from "../htest/types.js";
-import { parseFormula } from "./formula.js";
+import { offsetVariables, parseFormula } from "./formula.js";
 import type { DataFrame } from "./modelFrame.js";
 import { design, type Design, type ModelMatrixOptions } from "./modelMatrix.js";
 import { attachFormulaInfo, formulaInfoOf, formulaModelInfo, isDataFrame, predictionMatrix, type FormulaModelInfo } from "./formulaPredict.js";
@@ -724,6 +724,10 @@ export function predict(
     if (info === undefined) throw new TypeError("newdata as a data frame needs a fit from a formula");
     ({ x: X, offset, warnings: frameWarnings } = predictionMatrix(info, newdata));
   } else {
+    // a matrix has no values for the offset() terms, which R would evaluate on newdata: an error rather than dropping
+    // them (experiments/debug144-log.md M3)
+    const info = formulaInfoOf(fit);
+    if (info !== undefined && offsetVariables(info.rhs).length > 0) throw new TypeError("newdata must be a data frame for a fit with an offset term");
     const rows: number[][] =
       newdata.length > 0 && typeof newdata[0] !== "number"
         ? (newdata as MatrixInput).map((r) => Array.from(r))

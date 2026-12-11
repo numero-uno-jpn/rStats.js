@@ -346,6 +346,8 @@ function predictModel(m: PredictionModel, options: GlmerPredictOptions): MixedPr
       if (typeof v !== "number") throw new TypeError(`the offset column '${name}' must be numeric`);
       return v;
     });
+    // one value per row of newdata, as R's model frame (experiments/debug144-log.md M2)
+    if (offset.length !== nRows) throw new RangeError("variable lengths differ (found for '(offset)')");
   } else if (newoffset !== undefined) offset = newoffset;
   // offset() terms of the formula, evaluated on newdata (the fit's offset above already has them)
   if (newdata !== undefined) {
