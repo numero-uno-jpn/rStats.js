@@ -79,7 +79,8 @@ function binomialPmf(n: number, prob: number): Float64Array {
  * O(k n) at most: one sum over the best arm's count, not over every outcome.
  */
 function correctSelection(n: number, p: number, D: number, k: number): number {
-  const best = binomialPmf(n, p + D);
+  // (p + D may round to just above 1 for rates that add up to 1, such as 0.35 + 0.65)
+  const best = binomialPmf(n, Math.min(1, p + D));
   const other = binomialPmf(n, p);
   const m = k - 1;
   let below = 0; // P(X < x)
@@ -136,7 +137,7 @@ export function selectionDesign(options: SelectionDesignOptions): SelectionDesig
   const { p, D, k, n, nMax = 10000 } = options;
   need(isNum(p) && p >= 0 && p < 1, "'p' must be a probability in [0, 1)");
   need(isNum(D) && D > 0, "'D' must be positive (the best arm's rate is p + D)");
-  need(p + D <= 1, "'p + D' must not exceed 1");
+  need(p + D <= 1 + 4 * Number.EPSILON, "'p + D' must not exceed 1");
   need(isNum(k) && Number.isInteger(k) && k >= 2, "'k' (the number of arms) must be an integer of at least 2");
   const method = "Randomized phase II selection design (Simon, Wittes and Ellenberg 1985)";
   if (n !== undefined) {

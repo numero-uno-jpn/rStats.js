@@ -427,6 +427,8 @@ describe("edge cases", () => {
     expect(selectionDesign({ p: 0, D: 1e-9, k: 4, n: 1 }).probability).toBeCloseTo(0.25, 8);
     // the best arm responds always and the others never: selected surely
     expect(selectionDesign({ p: 0, D: 1, k: 6, n: 1 }).probability).toBe(1);
+    // a best rate of 1 given as a sum that rounds just above 1
+    expect(selectionDesign({ p: 0.2, D: 0.8 + Number.EPSILON, k: 3, n: 5 }).probability).toBeGreaterThan(0.99);
     expect(performance.now() - t).toBeLessThan(2000);
   });
 });
