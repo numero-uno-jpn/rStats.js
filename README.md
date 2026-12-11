@@ -261,11 +261,11 @@ Only in their own subpath (`@numero-uno-jpn/rstats/<area>`, `dist/<area>.js` on 
 - [R functions in rStats.js](docs/r-functions.md): the rStats.js name of each R function (`t.test` → `tTest`).
 - [Guide for JavaScript developers](docs/guide-for-js-developers.md): R's way of writing an analysis (data frames,
   missing values, factors, formulas), with a worked example.
-- [Analysis guide](docs/guide/README.md): common analyses with R and rStats.js side by side, in 13 chapters (comparing
+- [Analysis guide](docs/guide/README.md): common analyses with R and rStats.js side by side, in 14 chapters (comparing
   groups, models and estimated marginal means, ordinal responses, survival, meta-analysis, post-hoc tests and
   agreement, influence and contingency tables, smoothing, optimisation, spectra and state-space models, splines and
   ANOVA tables, and printing results: [how `format` and `print` differ from R's print](docs/guide/12-printing-results.md),
-  and counts with overdispersion and negative binomial regression).
+  counts with overdispersion and negative binomial regression, and missing values with `naAction`).
 - [Model formulas](docs/formulas.md): R's calls in a formula (`log()`, `poly()`, `ns()`, `Surv()`, ...) and safe
   prediction.
 - [Plotting the results](docs/plotting.md): the plot data of `/plot` with Observable Plot and Plotly.js.
