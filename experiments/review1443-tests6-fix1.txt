@@ -1,0 +1,64 @@
+Y1 x3 WARN Item =  had no variance and was deleted but still is counted in the score 
+Y1 x3 total : 0.9189189 0.9423821 0.8910421 0.8910421 
+Y1 x3 drop : 1.2142857 0.6538462 
+Y1 x4 WARN Item =  had no variance and was deleted but still is counted in the score 
+Y1 x4 total : 0.9155844 0.9179601 0.9809145 0.7885715 
+Y1 x4 drop : 0.7407407 0.9302326 0.9189189 
+Y1 one left WARN Item =  had no variance and was deleted but still is counted in the score 
+Y1 one left WARN Item =  had no variance and was deleted but still is counted in the score 
+Y1 one left ERR dim(X) must have a positive length 
+Y1 none left WARN Item =  had no variance and was deleted but still is counted in the score 
+Y1 none left WARN Item =  had no variance and was deleted but still is counted in the score 
+Y1 none left WARN no non-missing arguments to min; returning Inf 
+Number of categories should be increased  in order to count frequencies. 
+Y1 none left ERR 'x' is empty 
+Y7 x2 total : 0.9433962 0.9446710 0.8951436 0.8951436 
+Y7 x2 drop : 0.8333333 0.9615385 
+Y7 cov/var : 0.8333333 0.9615385 
+Y2 const WARN the standard deviation is zero 
+Y2 const ERR missing value where TRUE/FALSE needed 
+Y2 Inf ERR missing value where TRUE/FALSE needed 
+Y2 -Inf ERR missing value where TRUE/FALSE needed 
+Y2 const ML WARN the standard deviation is zero 
+Y2 const ML ERR missing value where TRUE/FALSE needed 
+Y2 const se WARN the standard deviation is zero 
+Y2 const se ERR missing value where TRUE/FALSE needed 
+Y3 nct WARN the standard deviation is zero 
+Y3 nct WARN no non-missing arguments to min; returning Inf 
+Y3 nct WARN no non-missing arguments to min; returning Inf 
+Y3 nct ERR object 'Best.Low' not found 
+Y3 rm WARN the standard deviation is zero 
+Y3 rm WARN no non-missing arguments to min; returning Inf 
+Y3 rm WARN no non-missing arguments to min; returning Inf 
+Y3 rm ERR object 'Best.Low' not found 
+Warning: setting bound type to SMD produces biased results!
+Y3 rm SMD WARN the standard deviation is zero 
+Y3 rm SMD WARN no non-missing arguments to min; returning Inf 
+Y3 rm SMD WARN no non-missing arguments to min; returning Inf 
+Y3 rm SMD ERR object 'Best.Low' not found 
+Warning: setting bound type to SMD produces biased results!
+Y3 SMD WARN the standard deviation is zero 
+Y3 SMD WARN no non-missing arguments to min; returning Inf 
+Y3 SMD WARN no non-missing arguments to min; returning Inf 
+Y3 SMD ERR object 'Best.Low' not found 
+Y3 goulet WARN the standard deviation is zero 
+Y3 goulet TOST p : 4.982526e-02 6.916143e-05 5.200860e-03 
+Y3 goulet effsize : NA NA NA NA 
+Y3 goulet smd label Hedges's g(z) 
+Y3 t WARN the standard deviation is zero 
+Y3 t TOST p : 4.982526e-02 6.916143e-05 5.200860e-03 
+Y3 t effsize : NA NA NA NA 
+Y3 t smd label Hedges's g(z) 
+Y3 x const WARN the standard deviation is zero 
+Y3 x const WARN no non-missing arguments to min; returning Inf 
+Y3 x const WARN no non-missing arguments to min; returning Inf 
+Y3 x const ERR object 'Best.Low' not found 
+Y3 diff const ERR data are essentially constant 
+Y3 log WARN the standard deviation is zero 
+Y3 log TOST p : 0.0516551442 0.0006657652 0.2287921004 
+Y3 log effsize : 1.183033       NA 1.033842 1.353754 
+Y3 log smd label Means Ratio 
+MET test may have higher error rates than a nil two-tailed test. Consider wider equivalence bounds.
+Y5 ME TOST p : 0.8496774 0.7735914 0.6482532 
+Y6 ML : 0.8565562 
+Y6 two-step : 0.8587613 

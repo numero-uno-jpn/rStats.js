@@ -172,14 +172,14 @@ R の列は R 4.6.2 の **既定の設定** (`nls` の相対の収束判定 1e-5
 <!-- reliability:differences -->
 | 分類 | 件数 |
 |---|---:|
-| 設計上の選択 | 625 |
-| R が失敗する入力 | 387 |
+| 設計上の選択 | 626 |
+| R が失敗する入力 | 388 |
 | R が不正確 | 223 |
 | R の誤り | 117 |
 | R に合わせた | 49 |
 | 未対応 | 34 |
 | 注記 | 33 |
-| **全体** | 1468 |
+| **全体** | 1470 |
 <!-- /reliability:differences -->
 
 ## 公開した版で見つかった誤り
@@ -191,6 +191,10 @@ R の列は R 4.6.2 の **既定の設定** (`nls` の相対の収束判定 1e-5
 <!-- reliability:bugs -->
 | 番号 | 内容 | 重さ | 入った版 | 直した版 | 見つけ方 |
 |---|---|---|---|---|---|
+| TS24 | 一致・ICC・Bland-Altman・方法比較・同等性・ポリコリックの関数で null を渡した選択肢 (`exact`・`r0`・`confLevel`・`errorRatio`・`nsamples`・`alpha`・`mu`・`ML`・`stdErr` など) が既定値になった。今は R の NA と同じくエラー | 中 | 0.10.0 | 1.44.3 | 独立レビュー |
+| TS23 | 差が定数の `tTOST` (対応のある・1 標本): rmCorrection で根の探索の素のエラー、SMD の SE と区間が警告なしで NaN。今は TOSTER の "the standard deviation is zero" と理由を言うエラー (D1470)。省略した hypothesis ("ME") の `logTOST` が MET の注記を落とした | 中 | 1.3.0 | 1.44.3 | 独立レビュー |
+| TS22 | x が定数・無限の `polyserial` が黙って rho NaN を返した (stdErr では関係のないエラー)。今は polycor と同じくエラー (D1318 を更新)。`polychor(table, undefined, options)` が選択肢を無視した | 中 | 0.10.0 | 1.44.3 | 独立レビュー |
+| TS21 | `cronbachAlpha` が定数の項目を「削除した」と警告しながら残していた: psych の 0.919 のところ raw alpha 0.689、stdAlpha・G6・averageR は NaN。今は定数の項目を先に除いてから全ての量を計算する (2 項目の alphaDrop で残る 1 項目の alpha は NaN のまま、D1469) | 高 | 0.10.0 | 1.44.3 | 独立レビュー |
 | TS20 | 解く量にならないサンプルサイズ・検出力の選択肢 (`strict`・`tol`・`alpha`・`r`・`sidedTest`・`nfractional`・powerPaired2x2 の `sigLevel`・gsdesign の `r`・`sd`・`probability` など) の null が既定値になり、`wpRmanova` の alpha の null は power NaN を返した。今はエラー。`sidedTest` の 1・2 以外はエラーにし、`nfractional` の TSDoc が挙動と逆だったのを直した | 中 | 0.10.0 | 1.44.3 | 独立レビュー |
 | TS19 | sigLevel を解く `powerTTest` が 1 を超える値を警告なしで返した。今は power.prop.test の警告 (D1467)。片側の水準以下の power の `gsdesign` が極端に小さいサンプルサイズを返した。今はエラー (D1468) | 中 | 0.10.0 | 1.44.3 | 独立レビュー |
 | TS18 | `n` を与えて power を求める `epiSsninfb`・`epiSsninfc` が、真の差が帰無の側にあるとき "Target power is not reachable" で止まった。epiR は power を返す | 中 | 1.5.0 | 1.44.3 | 独立レビュー |

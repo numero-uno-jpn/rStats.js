@@ -21,9 +21,9 @@ R の誤りかどうかの判定・R やパッケージの作者への報告・�
 計算した場合は真の値、rStats.js の値を書きます。
 
 - [R の誤り](#r-bug) (117)
-- [R が失敗し、rStats.js は値を返す場合](#r-fails) (387)
+- [R が失敗し、rStats.js は値を返す場合](#r-fails) (388)
 - [R が不正確で、rStats.js のほうが真値に近い場合](#r-inaccurate) (223)
-- [意図的な違い](#design-choice) (625)
+- [意図的な違い](#design-choice) (626)
 - [R に合わせた挙動](#matched) (49)
 - [対応していないもの](#unsupported) (34)
 - [補足](#note) (33)
@@ -496,6 +496,7 @@ R (またはパッケージ) の結果や式が誤っている。rStats.js は�
 | D1352 | 1.35.1 | 予測変数に欠測値がある 1 つの応答の 2 つの ROC 曲線の共分散 | (`covRoc`, 1.35.1): rStats.js は (rocTest や pROC の roc.test と同じく) 完全な観測で曲線を対にします。pROC の cov は停止する ("incompatible dimensions"、"subscript out of bounds") か、曲線をそのまま取ります (完全な症例での値が rStats.js の 1.1185e-4 のところ、1.6835e-4)。 | R: pROC |
 | D1366 | 1.35.1 | R が停止または収束しない場合の TOSTER のブートストラップ検定と Wilcoxon 検定 | (`bootTTOST`, `wilcoxTOST`; 1.35.1): TOSTER は停止します (eqbound_type が SMD のとき "'mu' must be a single number"、その分位点で "'partial' index 0 outside bounds"、"missing values and NaN's not allowed"、"missing value where TRUE/FALSE needed")。また 0 と同順位を含む 1e300 程度のデータでは、R の正規近似の区間の根探索 (絶対許容誤差 1e-4) が 1000 回の反復で収束せず、0 での跳びの付近のどこかで停止します (限界が −2.46e58 になります。尺度 1 では 8.8e-5 です)。rStats.js は結果を返します。 | R: TOSTER |
 | D1426 | 1.35.1 | TOSTER の log_TOST と pracma の barylag は欠測で止まる | (`logTOST`・`barylag`、1.43.0): `log_TOST` は x や y に NA が1 つでもあると止まります ("missing value where TRUE/FALSE needed")。TOSTER の `t_TOST` と `wilcox_TOST` は除きます。`barylag` は節点が欠測だと止まります。rStats.js の `logTOST` は `tTOST` と同じく欠測を除き、`barylag` は NaN を返します。experiments/fuzz1351-na-vec.R (1.43.0)。 | 数値計算; R: TOSTER, pracma |
+| D1470 | 1.44.3 | x か y が定数の対応のある `tTOST` | (`tTOST`、`logTOST`、1.44.3): 対の相関は定義されません。TOSTER は (cor からの)警告 "the standard deviation is zero" を出したうえで、既定の区間、SMD の境界、反復測定の補正のいずれでも停止し("object 'Best.Low' not found")、goulet と t の区間では標準化差の行全体が NA です。rStats.js は同じ警告を出し、検定と、相関を要しない標準化差 (Hedges's g(z) と nct の区間) を返します。goulet・t・z の区間では推定値はそのままで、標準誤差と区間は NaN になり、理由を述べる警告を付けます。反復測定の補正 (`rmCorrection`) は原因を述べるエラーです (1.44.3 より前は根の探索の "lower < upper is not fulfilled")。experiments/review1443-tests6-fix1.R (1.44.3)。 | R: TOSTER |
 
 <a id="r-fails-multiple-comparisons"></a>
 
@@ -541,7 +542,7 @@ R (またはパッケージ) の結果や式が誤っている。rStats.js は�
 | D0187 |  | 負荷量がすべて 0 の行 (ほかと無相関の変数) がある `varimax` と `factanal` (varimax・promax) | **R:** "infinite or missing values in 'x'"。Kaiser の正規化でその行を 0 で割る<br>**rStats.js:** ほかの行の回転 (R でそれらの行だけを varimax したものと同じ)。0 の行は 0 のまま | R: R 本体 |
 | D0296 |  | polycor の `polyserial(x * 1e200, y, std.err = TRUE)` (平方和が溢れる) | **R:** rho 0、chisq NaN<br>**rStats.js:** x のときと同じ値 (たとえば rho 0.589) | R: polycor |
 | D0394 |  | polycor の `polychor(matrix(8e307, 2, 2))` と `polychor(matrix(4e307, 2, 2))` (表の合計や対数尤度が溢れる場合) | **R:** 0.999859 ("Inf replaced by maximum positive value" の警告つき)<br>**rStats.js:** -1.67e-16 (すべて 1 の表と同じ値)。合計が 2^1000 以上のときだけ度数を 2 の冪で割る (rho と閾値は度数の単位によらない)。分散・カイ二乗・n は掛け戻す | R: polycor |
-| D1318 | 1.35.1 | 退化した表での polychor | (`polychor`, 1.35.1): x が定数のとき、polycor は停止します ("missing value where TRUE/FALSE needed") が、rStats.js は rho が NaN を返します。ML と std.err で相関が polycor の境界 0.9999 で止まるとき、その有限差分のヘッセ行列は特異で、polycor は停止します ("Lapack routine dgesv: system is exactly singular") が、rStats.js は警告つきで 0.9999 を返し、var は NaN です。また ±1 付近では 2 段階の尤度がある区間で 1e-13 まで平坦なので、両者はその区間の別の点で止まります (polycor は最大値より 3.6e-6 下で止まったことがあります)。 | R: polycor |
+| D1318 | 1.35.1 | 退化した表での polychor | (`polychor`, 1.35.1): ML と std.err で相関が polycor の境界 0.9999 で止まるとき、その有限差分のヘッセ行列は特異で、polycor は停止します ("Lapack routine dgesv: system is exactly singular") が、rStats.js は警告つきで 0.9999 を返し、var は NaN です。また ±1 付近では 2 段階の尤度がある区間で 1e-13 まで平坦なので、両者はその区間の別の点で止まります (polycor は最大値より 3.6e-6 下で止まったことがあります)。 (x が定数の polyserial は、polycor が "missing value where TRUE/FALSE needed" で停止するところ、1.44.3 より前は rho NaN を返していました。それ以降は polycor と同じくエラーです。) | R: polycor |
 | D1365 | 1.35.1 | Student 区間を使う同変な Passing-Bablok の入れ子のブートストラップ | (`mcreg`, 1.35.1): mcr は停止します ("missing value where TRUE/FALSE needed")。rStats.js は区間を返します。 | R: mcr |
 
 <a id="r-fails-linear-models-and-anova"></a>
@@ -1482,6 +1483,7 @@ rStats.js が意図して R と違う: 入出力、既定値、より厳しい�
 | D0524 |  | 1 から遠いデータ | double のサンドイッチが途中で溢れる・アンダーフローする場合 (重みが 2^±510 程度を超える、gaussian の glm の応答が 2^±256 を超える、x と y が同じ 1e±160 程度の単位、作業用の重みが正規化数の範囲より小さい)は、2 の冪を単位にして計算し、同じデータを 1 に近い単位で与えたときの値を返します。sandwich はそこでInfinity、0、NaN、または「てこ比が 1」というエラーを返します。共分散そのものが表せない場合 (応答が 1e±300 程度)は、その要素は当然 Infinity か 0 ですが、`coeftest` と `coefci` は 2 の冪の単位の形から標準誤差を求めるので、R が Infinity・0・NaN を返すところでも標準誤差・統計量・p 値・区間が正しく出ます。この 2 の冪の単位の形は返した行列のオブジェクトに付いているので、行列をコピーするとコピーが持つ値になります (0 なら se 0、z はInfinity、p は 0)。meat (`sandwich: false`) も同様に、値が double の範囲を超える要素は ±Infinity か 0で、同じ 2 の冪の単位の形を持ちます (double で作ると Infinity − Infinity で NaN でした)。応答が 1 から遠い gaussian の glm に`omega` の関数を与えると、残差の因子を 2 の冪の単位で作り、当てはめの単位で受け取ります (double の W z / phi_sは、2^±512 程度を超えると phi_s が溢れる・アンダーフローするので 0 か Infinity)。`fix` は負の固有値を対角を 1 にそろえた行列で探すので、正定値の共分散は列の単位によらずそのままです。負の固有値は R と同じく最大の分散の単位で 0 にするので、尺度が最大のものより 2^537 程度以上小さい係数の分散は 0 になります (R では 2^26程度離れると正しい桁が残りません)。 | 線形モデルと分散分析; R: sandwich |
 | D1446 |  | 欠測のある評定の cronbachAlpha | (`cronbachAlpha`、1.43.0): psych の `alpha` は組ごとに完全な共分散を使い、alpha を返します。rStats.js は止まります ("'x' contains missing values")。icc と同じです (D1323)。experiments/fuzz1351-na-matrix.R (1.43.0)。 | R: psych |
 | D1070 | 1.35.0 | `blandAltmanRegression`、`blandAltmanRepeated` | : 参照の R パッケージに実装がありません (SimplyAgree・MethComp・blandr は使いません)。Bland と Altman (1999、2007) に従い、R の lm と aov で同じ式を計算した値と照合しています。反復測定の分散は論文の一元配置分散分析 (REML ではない) で、負の被験者間分散は警告とともに 0 にし。限界の区間は Zou (2013) の MOVER の区間で (`"constant"` と、Zou の推定 `method: "zou"` の `"varying"`)、R の qchisq で論文の式を計算した値と照合し、論文の例を小数 2 桁で再現します (論文についての外部の読み手の説明、experiments/papers135-chatgpt-answer.md)。 | R: R 本体 |
+| D1469 | 1.44.3 | 2 項目から 1 項目を除いたときの alpha | (`cronbachAlpha`、1.44.3): 項目が 2 つのとき (定数の項目を除いて 2 つ残るときも)、`alphaDrop` は `[NaN, NaN]` です。残る 1 項目の alpha は 0/0 (k = 1 で k/(k − 1)) です。psych の `alpha.drop$raw_alpha` はここで数を返しますが、それは alpha ではなく、確かめた例では 2 項目の共分散を残った項目の分散で割った値でした(`cbind(c(1, 2, 3, 4, 2), c(2, 3, 3, 5, 2))` で 0.8333 と 0.9615)。psych の文書にも説明はありません。experiments/review1443-tests6-fix1.R (1.44.3)。 | R: psych |
 
 <a id="design-choice-linear-models-and-anova"></a>
 

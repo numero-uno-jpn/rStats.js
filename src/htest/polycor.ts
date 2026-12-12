@@ -16,6 +16,7 @@
 
 // generated: na-normalize.mjs (import)
 import { naNumbers } from "../internal/missing.js";
+import { rejectNullOptions } from "../internal/missing.js";
 import { pbvnorm } from "../distributions/bvnorm.js";
 import { dnorm, pnorm, qnorm } from "../distributions/normal.js";
 import { pearsonDD } from "./cor.js";
@@ -466,7 +467,10 @@ export function polychor(
     if (t.some((r) => r.length !== k)) throw new TypeError("the table must have rows of equal length");
     tab = t.map((r) => Array.from(r));
     if (tab.some((r) => r.some((v) => !(v >= 0 && v < Infinity)))) throw new RangeError("the counts of the table must be nonnegative and finite");
-    options = yOrOptions ?? {};
+    // 1.44.3 (Y6): from JavaScript, the options of a table may also come third (after an undefined y), as for the
+    // vectors; before they were ignored. Given twice, an error
+    if (yOrOptions !== undefined && maybeOptions !== undefined) throw new TypeError("give the options of a table once, as the second argument");
+    options = yOrOptions ?? maybeOptions ?? {};
   } else {
     const xs = x as readonly number[];
     const y = yOrOptions;
@@ -481,6 +485,8 @@ export function polychor(
     xv.forEach((v, i) => tab[rows.get(v)!]![cols.get(yv[i]!)!]!++);
     options = maybeOptions ?? {};
   }
+  // 1.44.3 (Y4): a null ML or stdErr is an error (R's NA), not false
+  rejectNullOptions(options, ["ML", "stdErr"]);
   const { ML = false, stdErr = false } = options;
   const warnings: string[] = [];
   // Where the total is 2^1000 or more (the log-likelihood, up to the total times 745, could overflow, and the total
@@ -598,7 +604,8 @@ function polyserialChisq(codes: readonly number[], z: readonly number[], cuts: r
  * Equivalent to `polycor::polyserial(x, y)` in R.
  *
  * Pairs with a missing value are dropped. The categories of `y` are its sorted distinct values, coded 1, 2, ...;
- * with fewer than two, `rho` is `NaN` (and the result has no other fields). A two-step estimate beyond ±0.9999 is set
+ * with fewer than two, `rho` is `NaN` (and the result has no other fields). An infinite or constant `x` is an error
+ * (the correlation is undefined; polycor stops too). A two-step estimate beyond ±0.9999 is set
  * to ±0.9999 with a warning.
  *
  * With `ML`, the correlation and the thresholds are estimated together by maximum likelihood; with `stdErr`, the
@@ -624,6 +631,8 @@ export function polyserial(x: readonly number[], y: readonly number[], options: 
   x = naNumbers(x); // generated: na-normalize.mjs
   y = naNumbers(y); // generated: na-normalize.mjs
   if (x.length !== y.length) throw new RangeError("'x' and 'y' must have the same length");
+  // 1.44.3 (Y4): a null ML or stdErr is an error (R's NA), not false
+  rejectNullOptions(options, ["ML", "stdErr"]);
   const { ML = false, stdErr = false } = options;
   const keep = x.map((v, i) => !Number.isNaN(v) && !Number.isNaN(y[i]!));
   const xv = x.filter((_, i) => keep[i]);
@@ -631,6 +640,11 @@ export function polyserial(x: readonly number[], y: readonly number[], options: 
   const n = xv.length;
   const levels = sortedDistinct(yv);
   if (levels.length < 2) return reported("polyserial", { rho: NaN, warnings: ["y has fewer than 2 levels"] });
+  // 1.44.3 (Y2): the correlation with an infinite or constant x is undefined; polycor stops ("missing value where
+  // TRUE/FALSE needed", after cor's "the standard deviation is zero" for a constant x); before, rho NaN without a
+  // word (and with stdErr the unrelated "'rho' must be in [-1, 1]")
+  if (xv.some((v) => v === Infinity || v === -Infinity)) throw new RangeError("'x' must not contain infinite values: the polyserial correlation is undefined");
+  if (xv.every((v) => v === xv[0])) throw new RangeError("the standard deviation of 'x' is zero (a constant x): the polyserial correlation is undefined");
   const code = new Map(levels.map((v, i) => [v, i + 1]));
   const yc = yv.map((v) => code.get(v)!);
   const counts = levels.map(() => 0);

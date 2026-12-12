@@ -8294,8 +8294,8 @@
       },
       "version": "1.35.1",
       "text": {
-        "en": "- **polychor on degenerate tables** (`polychor`, 1.35.1): with constant x polycor stops (\"missing value where TRUE/FALSE needed\") where rStats.js returns rho NaN; with ML and std.err where the correlation stops at polycor's bound 0.9999 its finite-difference Hessian is singular and it stops (\"Lapack routine dgesv: system is exactly singular\") where rStats.js returns 0.9999 with its warnings and var NaN; and near ±1 the two-step likelihood is flat to 1e-13 over an interval, so the two stop at different points of it (polycor's once 3.6e-6 below the maximum).",
-        "ja": "- **退化した表での polychor** (`polychor`, 1.35.1): x が定数のとき、polycor は停止します (\"missing value where TRUE/FALSE needed\") が、rStats.js は rho が NaN を返します。ML と std.err で相関が polycor の境界 0.9999 で止まるとき、その有限差分のヘッセ行列は特異で、polycor は停止します (\"Lapack routine dgesv: system is exactly singular\") が、rStats.js は警告つきで 0.9999 を返し、var は NaN です。また ±1 付近では 2 段階の尤度がある区間で 1e-13 まで平坦なので、両者はその区間の別の点で止まります (polycor は最大値より 3.6e-6 下で止まったことがあります)。"
+        "en": "- **polychor on degenerate tables** (`polychor`, 1.35.1): with ML and std.err where the correlation stops at polycor's bound 0.9999 its finite-difference Hessian is singular and it stops (\"Lapack routine dgesv: system is exactly singular\") where rStats.js returns 0.9999 with its warnings and var NaN; and near ±1 the two-step likelihood is flat to 1e-13 over an interval, so the two stop at different points of it (polycor's once 3.6e-6 below the maximum). (polyserial with a constant x, where polycor stops with \"missing value where TRUE/FALSE needed\", returned rho NaN until 1.44.3; since then it is an error, as in polycor.)",
+        "ja": "- **退化した表での polychor** (`polychor`, 1.35.1): ML と std.err で相関が polycor の境界 0.9999 で止まるとき、その有限差分のヘッセ行列は特異で、polycor は停止します (\"Lapack routine dgesv: system is exactly singular\") が、rStats.js は警告つきで 0.9999 を返し、var は NaN です。また ±1 付近では 2 段階の尤度がある区間で 1e-13 まで平坦なので、両者はその区間の別の点で止まります (polycor は最大値より 3.6e-6 下で止まったことがあります)。 (x が定数の polyserial は、polycor が \"missing value where TRUE/FALSE needed\" で停止するところ、1.44.3 より前は rho NaN を返していました。それ以降は polycor と同じくエラーです。)"
       },
       "functions": [
         "polychor"
@@ -8313,7 +8313,8 @@
       },
       "reports": [],
       "evidence": [
-        "experiments/check1351-p3s-polychor2s1.txt"
+        "experiments/check1351-p3s-polychor2s1.txt",
+        "experiments/review1443-tests6-fix1.R"
       ],
       "followUp": [],
       "review": {
@@ -8329,7 +8330,120 @@
         "topic:degenerate",
         "topic:intervals",
         "topic:missing",
-        "topic:output"
+        "topic:output",
+        "topic:validation"
+      ]
+    },
+    {
+      "id": "D1469",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Deliberate differences",
+          "Hypothesis tests"
+        ],
+        "ja": [
+          "意図的な違い",
+          "仮説検定"
+        ]
+      },
+      "version": "1.44.3",
+      "text": {
+        "en": "- **Alpha with one of two items dropped** (`cronbachAlpha`, 1.44.3): with two items (also where two are left after the\n  constant items are deleted), `alphaDrop` is `[NaN, NaN]`: alpha of the one item left is 0/0 (k/(k − 1) with k = 1).\n  psych's `alpha.drop$raw_alpha` gives numbers there that are not alpha: in the cases checked, the covariance of the two\n  items over the variance of the item left (0.8333 and 0.9615 for `cbind(c(1, 2, 3, 4, 2), c(2, 3, 3, 5, 2))`); its\n  documentation does not describe them. experiments/review1443-tests6-fix1.R (1.44.3).",
+        "ja": "- **2 項目から 1 項目を除いたときの alpha** (`cronbachAlpha`、1.44.3): 項目が 2 つのとき (定数の項目を除いて 2 つ残るときも)、\n  `alphaDrop` は `[NaN, NaN]` です。残る 1 項目の alpha は 0/0 (k = 1 で k/(k − 1)) です。psych の `alpha.drop$raw_alpha` は\n  ここで数を返しますが、それは alpha ではなく、確かめた例では 2 項目の共分散を残った項目の分散で割った値でした\n  (`cbind(c(1, 2, 3, 4, 2), c(2, 3, 3, 5, 2))` で 0.8333 と 0.9615)。psych の文書にも説明はありません。\n  experiments/review1443-tests6-fix1.R (1.44.3)。"
+      },
+      "functions": [
+        "cronbachAlpha"
+      ],
+      "rFunctions": [
+        "psych::alpha"
+      ],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/review1443-tests6-fix1.R"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-13"
+      },
+      "notes": "",
+      "tags": [
+        "area:agreement-reliability-and-factor-analysis",
+        "pkg:psych",
+        "topic:degenerate"
+      ],
+      "tagEdits": {
+        "remove": [
+          "topic:validation"
+        ]
+      }
+    },
+    {
+      "id": "D1470",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Deliberate differences",
+          "Hypothesis tests"
+        ],
+        "ja": [
+          "意図的な違い",
+          "仮説検定"
+        ]
+      },
+      "version": "1.44.3",
+      "text": {
+        "en": "- **Paired `tTOST` where x or y is constant** (`tTOST`, `logTOST`, 1.44.3): the correlation of the pairs is undefined.\n  TOSTER warns \"the standard deviation is zero\" (from cor) and then stops (\"object 'Best.Low' not found\") for the default\n  interval, with SMD bounds and with the repeated-measures correction, and gives NA for the whole row of the\n  standardised difference with the goulet and t intervals. rStats.js gives the same warning with the tests and the\n  standardised difference that does not need the correlation (Hedges's g(z) with its nct interval); with the goulet, t\n  and z intervals the estimate is kept and its standard error and interval are NaN, with a warning that says why; the\n  repeated-measures correction (`rmCorrection`) is an error that names the cause (before 1.44.3, the root finder's\n  \"lower < upper is not fulfilled\"). experiments/review1443-tests6-fix1.R (1.44.3).",
+        "ja": "- **x か y が定数の対応のある `tTOST`** (`tTOST`、`logTOST`、1.44.3): 対の相関は定義されません。TOSTER は (cor からの)\n  警告 \"the standard deviation is zero\" を出したうえで、既定の区間、SMD の境界、反復測定の補正のいずれでも停止し\n  (\"object 'Best.Low' not found\")、goulet と t の区間では標準化差の行全体が NA です。rStats.js は同じ警告を出し、検定と、\n  相関を要しない標準化差 (Hedges's g(z) と nct の区間) を返します。goulet・t・z の区間では推定値はそのままで、標準誤差と\n  区間は NaN になり、理由を述べる警告を付けます。反復測定の補正 (`rmCorrection`) は原因を述べるエラーです (1.44.3 より前は\n  根の探索の \"lower < upper is not fulfilled\")。experiments/review1443-tests6-fix1.R (1.44.3)。"
+      },
+      "functions": [
+        "logTOST",
+        "tTOST"
+      ],
+      "rFunctions": [
+        "TOSTER::t_TOST",
+        "TOSTER::log_TOST"
+      ],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-fails",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/review1443-tests6-fix1.R"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-13"
+      },
+      "notes": "",
+      "tags": [
+        "area:hypothesis-tests",
+        "pkg:TOSTER",
+        "topic:degenerate",
+        "topic:intervals",
+        "topic:output",
+        "topic:validation"
       ]
     },
     {

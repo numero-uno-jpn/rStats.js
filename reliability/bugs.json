@@ -1290,6 +1290,46 @@
    "area": "tests",
    "en": "Options of the sample size and power functions that are never solved for (`strict`, `tol`, `alpha`, `r`, `sidedTest`, `nfractional`, `sigLevel` of powerPaired2x2, gsdesign's `r` and `sd`, `probability` and others) became their defaults when given as null, and `wpRmanova`'s null alpha gave a power of NaN; now errors. `sidedTest` other than 1 or 2 is an error, and the TSDoc of `nfractional` said the opposite of what it does",
    "ja": "解く量にならないサンプルサイズ・検出力の選択肢 (`strict`・`tol`・`alpha`・`r`・`sidedTest`・`nfractional`・powerPaired2x2 の `sigLevel`・gsdesign の `r`・`sd`・`probability` など) の null が既定値になり、`wpRmanova` の alpha の null は power NaN を返した。今はエラー。`sidedTest` の 1・2 以外はエラーにし、`nfractional` の TSDoc が挙動と逆だったのを直した"
+  },
+  {
+   "id": "TS21",
+   "since": "0.10.0",
+   "fixed": "1.44.3",
+   "severity": "high",
+   "foundBy": "review",
+   "area": "tests",
+   "en": "`cronbachAlpha` warned that a constant item \"was deleted\" but kept it: raw alpha 0.689 where psych gives 0.919, and stdAlpha, G6 and averageR were NaN; now the constant items are deleted before every quantity (alpha of the one item left by alphaDrop with two items stays NaN, D1469)",
+   "ja": "`cronbachAlpha` が定数の項目を「削除した」と警告しながら残していた: psych の 0.919 のところ raw alpha 0.689、stdAlpha・G6・averageR は NaN。今は定数の項目を先に除いてから全ての量を計算する (2 項目の alphaDrop で残る 1 項目の alpha は NaN のまま、D1469)"
+  },
+  {
+   "id": "TS22",
+   "since": "0.10.0",
+   "fixed": "1.44.3",
+   "severity": "medium",
+   "foundBy": "review",
+   "area": "tests",
+   "en": "`polyserial` with a constant or infinite x returned rho NaN without a word (with stdErr, an unrelated error); now an error, as polycor (D1318 updated). `polychor(table, undefined, options)` ignored its options",
+   "ja": "x が定数・無限の `polyserial` が黙って rho NaN を返した (stdErr では関係のないエラー)。今は polycor と同じくエラー (D1318 を更新)。`polychor(table, undefined, options)` が選択肢を無視した"
+  },
+  {
+   "id": "TS23",
+   "since": "1.3.0",
+   "fixed": "1.44.3",
+   "severity": "medium",
+   "foundBy": "review",
+   "area": "tests",
+   "en": "`tTOST` (paired or one sample) with constant differences: the root finder's raw error with rmCorrection, and NaN standard errors and intervals of the SMD without a warning; now TOSTER's \"the standard deviation is zero\" and errors that say why (D1470). `logTOST` with an abbreviated hypothesis (\"ME\") left out the MET note",
+   "ja": "差が定数の `tTOST` (対応のある・1 標本): rmCorrection で根の探索の素のエラー、SMD の SE と区間が警告なしで NaN。今は TOSTER の \"the standard deviation is zero\" と理由を言うエラー (D1470)。省略した hypothesis (\"ME\") の `logTOST` が MET の注記を落とした"
+  },
+  {
+   "id": "TS24",
+   "since": "0.10.0",
+   "fixed": "1.44.3",
+   "severity": "medium",
+   "foundBy": "review",
+   "area": "tests",
+   "en": "Options given as null in the agreement, ICC, Bland-Altman, method comparison, equivalence and polychoric functions (`exact`, `r0`, `confLevel`, `errorRatio`, `nsamples`, `alpha`, `mu`, `ML`, `stdErr` and others) became their defaults; now errors as R's NA",
+   "ja": "一致・ICC・Bland-Altman・方法比較・同等性・ポリコリックの関数で null を渡した選択肢 (`exact`・`r0`・`confLevel`・`errorRatio`・`nsamples`・`alpha`・`mu`・`ML`・`stdErr` など) が既定値になった。今は R の NA と同じくエラー"
   }
  ]
 }

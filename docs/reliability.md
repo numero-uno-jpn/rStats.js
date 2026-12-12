@@ -177,14 +177,14 @@ where R is at fault, the report sent to R's maintainers.
 <!-- reliability:differences -->
 | Classification | Entries |
 |---|---:|
-| design choice | 625 |
-| R fails | 387 |
+| design choice | 626 |
+| R fails | 388 |
 | R inaccurate | 223 |
 | R bug | 117 |
 | matched to R | 49 |
 | unsupported | 34 |
 | note | 33 |
-| **total** | 1468 |
+| **total** | 1470 |
 <!-- /reliability:differences -->
 
 ## Bugs found in released versions
@@ -197,6 +197,10 @@ when known.
 <!-- reliability:bugs -->
 | Id | What | Severity | Since | Fixed in | Found by |
 |---|---|---|---|---|---|
+| TS24 | Options given as null in the agreement, ICC, Bland-Altman, method comparison, equivalence and polychoric functions (`exact`, `r0`, `confLevel`, `errorRatio`, `nsamples`, `alpha`, `mu`, `ML`, `stdErr` and others) became their defaults; now errors as R's NA | medium | 0.10.0 | 1.44.3 | independent review |
+| TS23 | `tTOST` (paired or one sample) with constant differences: the root finder's raw error with rmCorrection, and NaN standard errors and intervals of the SMD without a warning; now TOSTER's "the standard deviation is zero" and errors that say why (D1470). `logTOST` with an abbreviated hypothesis ("ME") left out the MET note | medium | 1.3.0 | 1.44.3 | independent review |
+| TS22 | `polyserial` with a constant or infinite x returned rho NaN without a word (with stdErr, an unrelated error); now an error, as polycor (D1318 updated). `polychor(table, undefined, options)` ignored its options | medium | 0.10.0 | 1.44.3 | independent review |
+| TS21 | `cronbachAlpha` warned that a constant item "was deleted" but kept it: raw alpha 0.689 where psych gives 0.919, and stdAlpha, G6 and averageR were NaN; now the constant items are deleted before every quantity (alpha of the one item left by alphaDrop with two items stays NaN, D1469) | high | 0.10.0 | 1.44.3 | independent review |
 | TS20 | Options of the sample size and power functions that are never solved for (`strict`, `tol`, `alpha`, `r`, `sidedTest`, `nfractional`, `sigLevel` of powerPaired2x2, gsdesign's `r` and `sd`, `probability` and others) became their defaults when given as null, and `wpRmanova`'s null alpha gave a power of NaN; now errors. `sidedTest` other than 1 or 2 is an error, and the TSDoc of `nfractional` said the opposite of what it does | medium | 0.10.0 | 1.44.3 | independent review |
 | TS19 | `powerTTest` solving sigLevel returned a value above 1 with no warning; now power.prop.test's warning (D1467). `gsdesign` with a power at or below the one-sided level returned a tiny sample size; now an error (D1468) | medium | 0.10.0 | 1.44.3 | independent review |
 | TS18 | `epiSsninfb` and `epiSsninfc` with `n` given (the power computed) threw "Target power is not reachable" when the true difference was on the null side; epiR returns the power | medium | 1.5.0 | 1.44.3 | independent review |

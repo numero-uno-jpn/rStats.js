@@ -17,7 +17,7 @@
 //   replicates.
 
 // generated: na-normalize.mjs (import)
-import { naNumbers } from "../internal/missing.js";
+import { naNumber, naNumbers } from "../internal/missing.js";
 import { ddAdd, ddDivNum, ddMul, ddSub, type DD } from "../special/dd.js";
 import { reported } from "../internal/warnings.js";
 import { ldexp, ldexpWide, scaleToUnit } from "../internal/summary.js";
@@ -102,9 +102,10 @@ function sampleOf(v: unknown, name: string): number[] {
 
 /** two and mode as blandAltman's */
 function twoMode(options: { two?: number; mode?: 1 | 2 }): { two: number; mode: 1 | 2 } {
-  const two = options.two ?? 1.96;
+  // 1.44.3 (Y4): null numbers are missing values (the errors of NaN below), not the defaults
+  const two = naNumber(options.two) ?? 1.96;
   if (!(typeof two === "number" && two > 0 && two < Infinity)) throw new RangeError("'two' must be a positive number");
-  const mode = options.mode ?? 1;
+  const mode = naNumber(options.mode) ?? 1;
   if (mode !== 1 && mode !== 2) throw new RangeError("'mode' must be 1 or 2");
   return { two, mode };
 }
@@ -430,7 +431,8 @@ export function blandAltmanRepeated(
   const { two, mode } = twoMode(options);
   const trueValue = matchChoice(options.trueValue, ["varying", "constant"] as const);
   const method = matchChoice(options.method, ["anova", "zou"] as const);
-  const confLevel = options.confLevel ?? 0.95;
+  // 1.44.3 (Y4): a null confLevel is a missing value (the error of NaN), not the default
+  const confLevel = naNumber(options.confLevel) ?? 0.95;
   if (!(typeof confLevel === "number" && confLevel > 0 && confLevel < 1)) throw new RangeError("'confLevel' must be a number between 0 and 1");
   const xs = sampleOf(x, "x");
   const ys = sampleOf(y, "y");

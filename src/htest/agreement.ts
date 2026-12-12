@@ -9,6 +9,7 @@
 
 // generated: na-normalize.mjs (import)
 import { naNumber, naNumbers } from "../internal/missing.js";
+import { rejectNullOptions } from "../internal/missing.js";
 import { cor, cov } from "../descriptive/cov.js";
 import { pf1, qf1 } from "../distributions/f.js";
 import { pnorm } from "../distributions/normal.js";
@@ -169,6 +170,8 @@ export interface KappamFleissOptions {
 export function kappamFleiss(ratings: readonly (readonly number[])[], options: KappamFleissOptions = {}): KappaResult {
   checkOptions(options, KAPPAM_FLEISS_KEYS, "kappamFleiss"); // generated: option-keys.mjs
   ratings = naNumbers(ratings); // generated: na-normalize.mjs
+  // 1.44.3 (Y4): a null exact is an error (R's NA), not the default
+  rejectNullOptions(options, ["exact"]);
   const exact = options.exact ?? false;
   const cols = columnsOf(ratings, "ratings");
   requireComplete(ratings, "ratings");
@@ -274,8 +277,9 @@ export function icc(ratings: readonly (readonly number[])[], options: IccOptions
   const model = matchChoice(options.model, ["oneway", "twoway"] as const);
   const type = matchChoice(options.type, ["consistency", "agreement"] as const);
   const unit = matchChoice(options.unit, ["single", "average"] as const);
-  const r0 = options.r0 ?? 0;
-  const confLevel = options.confLevel ?? 0.95;
+  // 1.44.3 (Y4): null numbers are missing values (the errors of NaN below), not the defaults
+  const r0 = naNumber(options.r0) ?? 0;
+  const confLevel = naNumber(options.confLevel) ?? 0.95;
   checkConfLevelOpen(confLevel);
   columnsOf(ratings, "ratings");
   requireComplete(ratings, "ratings");
@@ -353,7 +357,10 @@ export interface CronbachAlphaResult {
   G6: number;
   /** Mean correlation between the items. */
   averageR: number;
-  /** Raw alpha of the items without each item in turn. */
+  /**
+   * Raw alpha of the items without each item in turn (of the items that are not constant). With two items it is
+   * `[NaN, NaN]`: alpha of one item is not defined.
+   */
   alphaDrop: number[];
   /** R's warnings, each once, in R's order (an empty array when there are none). */
   warnings: string[];
@@ -372,10 +379,11 @@ function rawAlphaOf(C: readonly (readonly number[])[], keep: readonly number[]):
  * and alpha with each item dropped. Equivalent to `psych::alpha()` in R. It gives the `total` row and
  * `alpha.drop$raw_alpha` of `alpha(x)` with its defaults (no missing values, no reversed items).
  *
- * As psych, `warnings` has "Item =  had no variance and was deleted but still is counted in the score" for a constant
- * item (an unnamed matrix's column has no name) and "Some items were negatively correlated with the first principal
- * component and probably should be reversed. ..." (with psych's line breaks) where a loading of the first principal
- * component of the correlations is negative. The warnings of the functions psych calls are not included.
+ * As psych, a constant item is deleted before all the quantities are computed, and `warnings` has "Item =  had no
+ * variance and was deleted but still is counted in the score" (an unnamed matrix's column has no name); fewer than two
+ * items that are not constant are an error. `warnings` also has "Some items were negatively correlated with the first
+ * principal component and probably should be reversed. ..." (with psych's line breaks) where a loading of the first
+ * principal component of the correlations is negative. The warnings of the functions psych calls are not included.
  *
  * @param x - An n × k matrix (array of rows): k ≥ 2 items observed on n ≥ 2 subjects.
  *
@@ -388,11 +396,18 @@ function rawAlphaOf(C: readonly (readonly number[])[], keep: readonly number[]):
  */
 export function cronbachAlpha(x: readonly (readonly number[])[]): CronbachAlphaResult {
   x = naNumbers(x); // generated: na-normalize.mjs
-  const k = columnsOf(x, "x").length;
+  const k0 = columnsOf(x, "x").length;
   requireComplete(x, "x");
-  if (k < 2) throw new RangeError("'x' needs at least two items");
+  if (k0 < 2) throw new RangeError("'x' needs at least two items");
   // the sample covariances divide by n - 1
   if (x.length < 2) throw new RangeError("'x' needs at least two subjects");
+  // 1.44.3 (Y1): the constant items are deleted before every quantity, as psych does and as its warning says (before,
+  // raw alpha and alphaDrop kept them, and stdAlpha, G6 and averageR were NaN from their correlations)
+  const kept = Array.from({ length: k0 }, (_, j) => j).filter((j) => x.some((r) => r[j] !== x[0]![j]));
+  if (kept.length < 2) throw new RangeError("'x' needs at least two items that are not constant");
+  const dropped = k0 - kept.length;
+  if (dropped > 0) x = x.map((r) => kept.map((j) => r[j]!));
+  const k = kept.length;
   // the covariances of the data scaled by one power of 2 (exact): raw alpha is a ratio of them
   const C = cov(scaleToUnit(x).groups) as number[][];
   const R = cor(x) as number[][];
@@ -421,8 +436,9 @@ export function cronbachAlpha(x: readonly (readonly number[])[]): CronbachAlphaR
     stdAlpha: ((1 - k / sumR) * k) / (k - 1),
     G6: 1 - (k - sum(smc)) / sumR,
     averageR: (sumR - k) / (k * (k - 1)),
+    // (with two items, alpha of the one left is 0/0 (k/(k - 1) with k = 1): NaN; psych's numbers there are not alpha, D1469)
     alphaDrop: items.map((i) => rawAlphaOf(C, items.filter((j) => j !== i))),
-    warnings: alphaWarnings(x, R),
+    warnings: alphaWarnings(dropped, R),
   });
 }
 
@@ -433,23 +449,17 @@ export function cronbachAlpha(x: readonly (readonly number[])[]): CronbachAlphaR
  * principal component of the correlations of the other items (psych::principal: the eigenvector of the largest
  * eigenvalue, signed so that its sum is not negative) are not all >= 0
  */
-function alphaWarnings(x: readonly (readonly number[])[], R: readonly (readonly number[])[]): string[] {
+function alphaWarnings(dropped: number, R: readonly (readonly number[])[]): string[] {
   const warnings: string[] = [];
-  const keep = R.map((_, j) => j).filter((j) => x.some((r) => r[j] !== x[0]![j]));
-  if (keep.length < R.length) warnings.push("Item =  had no variance and was deleted but still is counted in the score");
-  // one item left has the loading 1 (psych stops after it)
-  if (keep.length >= 2) {
-    const { vectors } = eigen(
-      keep.map((i) => keep.map((j) => R[i]![j]!)),
-      { symmetric: true },
+  // (the correlations R are those of the items with variance: the constant ones are deleted first, 1.44.3 Y1)
+  if (dropped > 0) warnings.push("Item =  had no variance and was deleted but still is counted in the score");
+  const { vectors } = eigen(R.map((r) => [...r]), { symmetric: true });
+  const first = vectors!.map((r) => r[0]!);
+  const sign = sum(first) < 0 ? -1 : 1;
+  if (first.some((v) => sign * v < 0)) {
+    warnings.push(
+      "Some items were negatively correlated with the first principal component and probably \nshould be reversed.  \nTo do this, run the function again with the 'check.keys=TRUE' option",
     );
-    const first = vectors!.map((r) => r[0]!);
-    const sign = sum(first) < 0 ? -1 : 1;
-    if (first.some((v) => sign * v < 0)) {
-      warnings.push(
-        "Some items were negatively correlated with the first principal component and probably \nshould be reversed.  \nTo do this, run the function again with the 'check.keys=TRUE' option",
-      );
-    }
   }
   return warnings;
 }

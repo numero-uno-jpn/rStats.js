@@ -231,3 +231,20 @@
   - option-keys.mjs --write で SSIZE_PAIRED2X2_KEYS の並びだけ変わった (中身は同じ)。
   - 残り: wpRmanova の power 0.0501 は WebPower がエラー、rStats.js は本当の根 2.0226 (前からの違い)。
   - 台帳 TS16〜TS20。全体の試験 Node 24 通過 (12866 件)、Node 22 は既知の 4 件だけ。
+
+## 14. 検定 (同等性・一致・mcreg ほか、検定の最後) (2026-12-13、セッション 79)
+- 範囲: tostExtra・tTOST・equivalence・mcreg・polycor・iccPsych・blandAltman・blandAltmanMore・agreement (約 5900 行)。
+  報告 experiments/review1443-tests6.md、土台 4ee896fa。
+- 報告 (エージェント約 24 万 token): 確認済み 7 件 (高 1・中 3・低 3)。私も Y1・Y7 を再現。
+- 修正 (別のエージェント約 22 万 token、test/tests1443f.test.ts 11 件、修正前で 10 件落ちる):
+  - Y1: cronbachAlpha は定数の項目を先に除く (psych と同じ値)。Y7: 2 項目の alphaDrop は NaN のまま、D1469 (psych の値は
+    「2 項目の共分散 ÷ 残った項目の分散」と一致するが alpha ではなく、文書にも説明がない)。
+  - Y2: polyserial の定数・無限の x はエラー (D1318 を更新)。Y3: tTOST の定数の差に TOSTER の警告と理由のあるエラー、D1470。
+  - Y4: null の選択肢 (mcreg の naRm も)。Y5: logTOST の MET の注記は照合後の値で。Y6: polychor の 3 番目の引数。
+  - 網羅の試験の KNOWN から 2 件外した (fuzz1351-tests-htestA2 の NEW-htestA2-3、htestAagree の alpha)。
+  - 私の後始末: fuzzCoverage の tTOST・tsumTOST の群が変わった → factors/tests.json に groupsEdited: true (F4 と同じ)。
+    na-normalize --check が前のコミットの 4 ファイル (power・webPower・selectionDesign・smoothRoc) で「変わる」と言っていた
+    (手書きの import の naNumber と生成の import が重なる) → 生成の行に naNumber、手書きの行は rejectNullOptions だけにして 0 件。
+  - 残り: bootTTOST の対応のある定数の標本 (区間 NaN で警告なし、rmCorrection では推定値も NaN)、D1469 を報告にするかは未定。
+  - レビューのエージェントが repo の直下に使い捨ての p7.mjs・p14.mjs を残した (未追跡。消すかはユーザーに聞く)。
+  - 台帳 TS21〜TS24。全体の試験 Node 24 通過 (12877 件)、Node 22 は既知の 4 件だけ。

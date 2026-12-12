@@ -24,7 +24,8 @@
 //   The writer of this code read no R or package code.
 
 // generated: na-normalize.mjs (import)
-import { naNumbers, naOptions } from "../internal/missing.js";
+import { naNumber, naNumbers, naOptions } from "../internal/missing.js";
+import { rejectNullOptions } from "../internal/missing.js";
 import { pt1 } from "../distributions/t.js";
 import { qnorm } from "../distributions/normal.js";
 import { quantile } from "../descriptive/quantile.js";
@@ -165,8 +166,11 @@ export function logTOST(x: Sample, y: Sample, options: LogTOSTOptions = {}): Log
   x = naNumbers(x); // generated: na-normalize.mjs
   y = naNumbers(y); // generated: na-normalize.mjs
   options = naOptions(options, ["eqb"]); // generated: na-normalize.mjs
+  // 1.44.3 (Y4): null numbers are missing values (the errors of NaN), null logicals errors, not the defaults (a null
+  // alpha goes to tTOST, where it is NaN)
+  rejectNullOptions(options, ["paired"]);
   const { eqb = 1.25, alpha = 0.05 } = options;
-  const nullRatio = options.null ?? 1;
+  const nullRatio = naNumber(options.null) ?? 1;
   if (!(typeof nullRatio === "number" && nullRatio > 0 && nullRatio < Infinity)) throw new RangeError("'null' must be a positive finite number");
   const ev = typeof eqb === "number" ? [eqb] : Array.isArray(eqb) || ArrayBuffer.isView(eqb) ? Array.from(eqb) : [];
   if (!(ev.length === 1 || ev.length === 2) || !ev.every((v) => typeof v === "number")) {
@@ -200,10 +204,12 @@ export function logTOST(x: Sample, y: Sample, options: LogTOSTOptions = {}): Log
   const warnings = r.warnings
     .map((w) => (w === "Equivalence interval does not include zero." ? "Equivalence interval does not include 1." : w))
     .filter((w) => w !== metNote);
-  if (options.hypothesis === "MET" && lb[0] <= 0 && lb[1] >= 0 && r.pValue <= tTest.pValue) warnings.push(metNote);
+  // 1.44.3 (Y5): the hypothesis as matched ("ME" is MET), not as given
+  if (r.hypothesis === "MET" && lb[0] <= 0 && lb[1] >= 0 && r.pValue <= tTest.pValue) warnings.push(metNote);
   // TOSTER's paired log_TOST warns as R's cor() where x or y is constant (experiments/check1351-toster-sd1.R)
   const constant = (v: readonly number[]): boolean => v.length > 0 && v.every((u) => u === v[0]);
-  if (paired && (constant(xs) || constant(ys))) warnings.push("the standard deviation is zero");
+  // (1.44.3 Y3: tTOST gives it too now; once)
+  if (paired && (constant(xs) || constant(ys)) && !warnings.includes("the standard deviation is zero")) warnings.push("the standard deviation is zero");
   return reported("logTOST", {
     tTest,
     lower: r.lower,
@@ -424,9 +430,11 @@ export function wilcoxTOST(x: Sample, y?: Sample, options: WilcoxTOSTOptions = {
   options = naOptions(options, ["eqb"]); // generated: na-normalize.mjs
   const hypothesis = matchChoice(options.hypothesis, ["EQU", "MET"] as const);
   const sesType = matchChoice(options.ses, ["rb", "odds", "logodds", "cstat"] as const);
-  const alpha = options.alpha ?? 0.05;
+  // 1.44.3 (Y4): null numbers are missing values (the errors of NaN below) and a null paired an error, not the defaults
+  rejectNullOptions(options, ["paired"]);
+  const alpha = naNumber(options.alpha) ?? 0.05;
   if (!(typeof alpha === "number" && alpha > 0 && alpha < 0.5)) throw new RangeError("'alpha' must be a single number in (0, 0.5)");
-  const mu = options.mu ?? 0;
+  const mu = naNumber(options.mu) ?? 0;
   if (!(typeof mu === "number" && Number.isFinite(mu))) throw new RangeError("'mu' must be a finite number");
   const paired = options.paired ?? false;
   if (typeof paired !== "boolean") throw new TypeError("'paired' must be true or false");
