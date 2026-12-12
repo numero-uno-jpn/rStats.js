@@ -124,3 +124,6 @@
     エラー (R 4.6.2 の polr も両方で止まる)。一度「足す」に変えかけて戻した。
   - 試験 test/regression1443b.test.ts 14 件 (修正前で 14 件とも落ちる)、関係する 45 ファイル、tsc、差異の検査。
   - 台帳 RG6〜RG12。
+
+## 7. メタ分析 (2026-12-12、セッション 78)
+- 範囲: src/models/metaAnalysis.ts と src/meta/*.ts (約 7700 行)。報告 experiments/review1443-meta.md。土台 f9a1ea77。

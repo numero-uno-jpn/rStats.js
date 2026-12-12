@@ -49,9 +49,12 @@ experiments/review1443-log.md (まずここを読む)。済んだもの (すべ�
 
 - 回帰の前半 (rq・nls・rlm・glmNb・betareg・tobit・multinom): 7 件を修正 (bd8936f6、test/regression1443.test.ts)。台帳 RG1〜RG5、D1458。
 
-**ユーザーの決定 (2026-12-12): 公開せずにレビューを続ける**。回帰の後半 (clm・polr・gee・glmnet・aovTables・loglin・
-bradleyterry・mle) をエージェントがレビュー中 (報告 experiments/review1443-regression2.md)。その後メタ分析。2 分野続けて
-確認済みの誤りが 0 なら止める。Node 22 の全体の試験は bd8936f6 で未実施。
+- 回帰の後半 (clm・polr・gee・glmnet・aovTables・loglin・bradleyterry・mle): 12 件 + 推定 2 件を修正 (f9a1ea77、
+  test/regression1443b.test.ts)。台帳 RG6〜RG12、D1459。全体の試験 Node 24 通過・Node 22 は既知の 4 件だけ。
+
+**ユーザーの決定 (2026-12-12): 公開せずにレビューを続ける**。メタ分析 (src/models/metaAnalysis.ts と src/meta/) を
+エージェントがレビュー中 (報告 experiments/review1443-meta.md)。2 分野続けて確認済みの誤りが 0 なら止める (まだどの分野も
+0 ではない)。終わったら、1.44.3 として公開するかをユーザーと決める。
 
 **1.44.2 を 2026-12-12 に公開** (読みやすい出力のデバッグの版、記録は experiments/format1442-log.md)。main 63c2fee4、タグ
 v1.44.2、npm 承認済み (staged a06dc655)。CI は Node 22 の「pairs by 320 groups」が 61.6 秒で時間切れ (前回 37 秒、同じ実行の
