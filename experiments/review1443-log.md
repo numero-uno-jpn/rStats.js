@@ -127,3 +127,9 @@
 
 ## 7. メタ分析 (2026-12-12、セッション 78)
 - 範囲: src/models/metaAnalysis.ts と src/meta/*.ts (約 7700 行)。報告 experiments/review1443-meta.md。土台 f9a1ea77。
+- 報告 (エージェント): 確認済み 13 件 (高 7・中 6 のうち K7〜K11 が中・低 2)・推定 1 件 (K14)。**未修正** (セッション 78 の
+  終わり。ユーザーがセッションを更新するため)。要点: K1 predictRma の数値ベクトルの newmods (2 つ以上の調整変数)、K2 調整変数の
+  欠損で列ごと落ちる (rma・rmaMv・rmaGlmm・metareg)、K3 trimfill が HK と levelMa を引き継がない、K4 metainf・metacum が
+  levelMa を無視、K5 metaSubgroup の tauCommon が methodTau を無視、K6 regtest が調整変数を落とす、K7 regtest の未知の
+  predictor、K8 netmeta の referenceGroup、K9・K10 長さの検査、K11 式の mods の欠損で誤ったエラー、K12 slab の長さ、K13 btt
+  の範囲、K14 baujat の対応 (推定)。
