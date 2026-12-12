@@ -81,8 +81,9 @@ function compute(x: Input, y: Input | undefined, options: CovOptions, correlatio
   if (y === undefined && !isMatrix(x)) throw new TypeError("supply both 'x' and 'y' or a matrix-like 'x'");
   const xc = columns(x);
   const yc = y === undefined ? xc : columns(y);
-  const n = xc[0]!.length;
-  if (yc[0]!.length !== n) throw new RangeError("incompatible dimensions");
+  // (a matrix of no columns, rows of length 0: R gives a 0 x 0 matrix, or p x 0; F4, experiments/debug144-f4-probe.txt)
+  const n = xc.length > 0 ? xc[0]!.length : x.length;
+  if ((yc.length > 0 ? yc[0]!.length : (y ?? x).length) !== n) throw new RangeError("incompatible dimensions");
   const all = [...xc, ...(y === undefined ? [] : yc)];
   const anyMissing = all.some((c) => c.some((v) => Number.isNaN(v)));
   if (use === "all.obs" && anyMissing) throw new RangeError("missing observations in cov/cor");

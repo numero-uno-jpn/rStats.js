@@ -1,7 +1,12 @@
 // The bugs found in the debugging stage after 1.44.0 (experiments/debug144-log.md), each with the input that showed it.
 import { describe, expect, it } from "vitest";
 import { coxme } from "../src/entries/mixed.js";
-import { anova, glm, glmPredict, lm, predict, regtest } from "../src/entries/tests.js";
+import { anova, discomb, glm, glmPredict, lm, netmeta, predict, regtest, rmaGlmm, rmaMv } from "../src/entries/tests.js";
+import { cor, cov } from "../src/entries/descriptive.js";
+import { manova } from "../src/entries/multivariate.js";
+import { betareg, rq } from "../src/entries/regression.js";
+import { interpSpline, periodicSpline, polySpline, predictSpline } from "../src/entries/smoothing.js";
+import { arima, terasvirtaTest } from "../src/entries/timeseries.js";
 
 describe("F3: coxme checks the lengths of the variables it uses (the contract audit)", () => {
   const time = [5, 8, 3, 9, 12, 4, 7, 10, 6, 11, 2, 13];
@@ -179,5 +184,63 @@ describe("F1: anova keeps residuals that are data, not rounding (NIST SmLs07)", 
     // the same data moved to 0 (exact for these doubles' differences to 1e12 within 2^-13) give the same table to 3 digits
     const t0 = anova(lm("y ~ g", { g, y: y.map((v) => v - 1e12) })).table;
     expect(Math.abs(t[0]![3]! / t0[0]![3]! - 1)).toBeLessThan(1e-3);
+  });
+});
+
+describe("F4: empty input gives a meaningful error, not the engine's (R's message where R has one, experiments/debug144-f4-probe.txt)", () => {
+  const ENGINE = /Cannot read propert|is not a function|is not iterable|Invalid array length|of undefined/;
+  it("cov and cor of a matrix with no columns: an empty matrix, as R's 0 x 0", () => {
+    expect(cov([[]])).toEqual([]);
+    expect(cor([[], []])).toEqual([]);
+    expect(cov([[1], [2], [4]], [[], [], []])).toEqual([[]]);
+  });
+  it("netmeta and discomb: netmeta's message", () => {
+    expect(() => netmeta([], [], [], [], [])).toThrow(/Missing data for estimates .* No network meta-analysis possible/s);
+    expect(() => discomb([], [], [], [], [])).toThrow(/Missing data for estimates/);
+    // all comparisons missing: the same
+    expect(() => netmeta([NaN], [0.2], ["A"], ["B"], ["s1"])).toThrow(/Missing data for estimates/);
+  });
+  it("betareg, rq and manova", () => {
+    expect(() => betareg("y ~ x", { y: [], x: [] })).toThrow(/^empty model$/);
+    expect(() => rq("y ~ x", { y: [], x: [] })).toThrow(/singular design matrix/);
+    expect(() => manova("cbind(y1, y2) ~ x", { y1: [], y2: [], x: [] })).toThrow(/0 \(non-NA\) cases/);
+  });
+  it("rma.mv and rma.glmm with no studies", () => {
+    expect(() => rmaMv([], [])).toThrow(/Processing terminated since k <= 1/);
+    expect(() => rmaGlmm({ measure: "OR", ai: [], bi: [], ci: [], di: [] } as never)).toThrow(/Processing terminated since k = 0/);
+  });
+  it("terasvirtaTest: a series without a lagged row is too short, as a little longer one", () => {
+    expect(() => terasvirtaTest([], { lag: 2 })).toThrow(/too short \(0 values for lag 2\)/);
+    expect(() => terasvirtaTest([1, 2], { lag: 2 })).toThrow(/too short \(2 values for lag 2\)/);
+  });
+  it("arima's orders: R's checks, and an order of 1.5 is 1 as R", () => {
+    const lh = [2.4, 2.4, 2.4, 2.2, 2.1, 1.5, 2.3, 2.3, 2.5, 2.0, 1.9, 1.7, 2.2, 1.8, 3.2, 3.2, 2.7, 2.2, 2.2, 1.9, 1.9, 1.8, 2.7, 3.0];
+    for (const order of [[], [1, 0], [-1, 0, 0], [NaN, 0, 0]]) {
+      expect(() => arima(lh, { order: order as never })).toThrow(/^'order' must be a non-negative numeric vector of length 3$/);
+    }
+    expect(() => arima(lh, { order: [1, 0, 0], seasonal: { order: [] as never, period: 4 } })).toThrow(/'seasonal\$order' must be/);
+    expect(() => arima(lh, { order: [1, 0, 0], seasonal: [1] as never })).toThrow(/'seasonal' must be/);
+    expect(arima(lh, { order: [1.5, 0, 0] }).coef).toEqual(arima(lh, { order: [1, 0, 0] }).coef);
+  });
+  it("predictSpline and polySpline: a spline object whose parts do not fit together", () => {
+    const x = [1, 2, 3, 4, 5, 6, 7], y = [1, 3, 2, 5, 4, 6, 5];
+    const ok = [interpSpline(x, y), interpSpline(x, y, { bSpline: true }), periodicSpline(x, [1, 3, 2, 5, 4, 6, 1], { period: 7 })];
+    for (const s of ok) {
+      expect(() => predictSpline(s, [1.5, 2.5])).not.toThrow();
+      expect(() => polySpline(s)).not.toThrow();
+    }
+    const broken = [
+      { kind: "polySpline", knots: [], coefficients: [] },
+      { kind: "npolySpline", knots: [1, 2], coefficients: [[1, 0, 0, 0]] },
+      { kind: "ppolySpline", knots: [1, 2], coefficients: [[1, 0, 0, 0], [2, 0, 0, 0]] },
+      { kind: "nbSpline", knots: [], coefficients: [], order: 4 },
+      { kind: "pbSpline", knots: [0, 1, 2, 3, 4, 5, 6, 7], coefficients: [1, 2], order: 4, period: 5 },
+    ];
+    for (const s of broken) {
+      for (const f of [() => predictSpline(s as never, [1]), () => polySpline(s as never)]) {
+        expect(f).toThrow(/not a valid spline object/);
+        try { f(); } catch (e) { expect((e as Error).message).not.toMatch(ENGINE); }
+      }
+    }
   });
 });

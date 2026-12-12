@@ -509,6 +509,28 @@ function cssResiduals(x: readonly number[], phi: readonly number[], theta: reado
 // ---------------------------------------------------------------------------------------------------------------
 // the fit
 
+/**
+ * R's checks of the orders: three non-negative numbers each, truncated to integers as R does (an order of 1.5 is 1);
+ * the options with the orders so (F4, experiments/debug144-f4-probe.txt: an empty order failed with the engine's
+ * "Invalid array length" and a negative one was fitted)
+ */
+function checkedOrders(opt: ArimaOptions): ArimaOptions {
+  const check = (o: readonly number[], name: string): number[] => {
+    if (!Array.isArray(o) || o.length !== 3 || !o.every((v) => typeof v === "number" && Number.isFinite(v) && v >= 0)) {
+      throw new RangeError(`'${name}' must be a non-negative numeric vector of length 3`);
+    }
+    return o.map(Math.trunc);
+  };
+  const seas = opt.seasonal;
+  return {
+    ...opt,
+    ...(opt.order !== undefined ? { order: check(opt.order, "order") as [number, number, number] } : {}),
+    ...(Array.isArray(seas) ? { seasonal: check(seas as readonly number[], "seasonal") as [number, number, number] }
+      : seas !== undefined && (seas as ArimaSeasonal).order !== undefined
+        ? { seasonal: { ...(seas as ArimaSeasonal), order: check((seas as ArimaSeasonal).order!, "seasonal$order") as [number, number, number] } } : {}),
+  };
+}
+
 function normalizeSeasonal(opt: ArimaOptions): { P: number; D: number; Q: number; s: number } {
   const seas = opt.seasonal;
   // R: "'seasonal' must be a list with component 'order'" (experiments/check1351-p2j-arima-probe1.txt, case F)
@@ -541,6 +563,7 @@ export function arima(xIn: readonly number[], options: ArimaOptions = {}): Arima
   checkOptions(nestedOptions(options, "seasonal"), ARIMA_SEASONAL_KEYS, "arima", "seasonal"); // generated: option-keys.mjs
   xIn = naNumbers(xIn); // generated: na-normalize.mjs
   options = naOptions(options, ["order", "seasonal", "xreg", "fixed", "init"]); // generated: na-normalize.mjs
+  options = checkedOrders(options);
   // missing values allowed (the Kalman filter skips them); an infinite value an error (log 107)
   const x = tsInput(xIn.map((v) => (v === null || v === undefined ? NaN : Number(v))), "arima", { missing: "allow" });
   // R's ts() refuses a frequency of 0 or below (experiments/fuzz1351-timeseries-arima.json)

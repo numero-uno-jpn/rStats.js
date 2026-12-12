@@ -225,6 +225,8 @@ function prepare(o: RmaGlmmOptions): Prepared & { warnings: string[]; info: Retu
   }
   const k = a.length;
   if ([b, ...(c.length ? [c, d] : [])].some((z) => z.length !== k)) throw new RangeError("variable lengths differ");
+  // (no studies: an error before the design is built, as rma.mh's; F4)
+  if (k === 0) throw new RangeError("Processing terminated since k = 0.");
   for (let i = 0; i < k; i++) for (const v of [a[i]!, b[i]!, ...(c.length ? [c[i]!, d[i]!] : [])]) if (!(v >= 0) || !Number.isFinite(v)) throw new RangeError("One or more counts or times are negative or missing.");
   const esc = tables ? unreported(() => escalc(o.measure as "OR" | "RR" | "RD", { ai: a, bi: b, ci: c, di: d, add: o.add ?? 0.5, to: o.to ?? "only0", drop00: o.drop00 ?? true }))
     : o.measure === "IRR" ? unreported(() => escalc("IRR", { x1i: a, t1i: b, x2i: c, t2i: d, add: o.add ?? 0.5, to: o.to ?? "only0", drop00: o.drop00 ?? true }))

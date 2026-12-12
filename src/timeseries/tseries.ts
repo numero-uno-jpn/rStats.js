@@ -323,6 +323,8 @@ export function terasvirtaTest(x: readonly number[], options: { lag?: number; ty
     for (let i = 0; i < lag; i++) for (let j = i; j < lag; j++) for (let k = j; k < lag; k++) out.push(r[i]! * r[j]! * r[k]!);
     return out;
   });
+  // (no lagged row: the same error as for a series a little longer; F4)
+  if (m === 0) throw new RangeError(`Teraesvirta Neural Network Test: the series is too short (${y.length} values for lag ${lag})`);
   const df = prods[0]!.length;
   const result = nonlinearityResult(y.length, m, df, ssr(lags, resp), ssr(lags.map((r, t) => [...r, ...prods[t]!]), resp), options.type ?? "Chisq", "Teraesvirta Neural Network Test", lag);
   return reported("terasvirtaTest", constant ? { ...result, statistic: NaN, pValue: NaN } : result);

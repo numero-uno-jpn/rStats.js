@@ -1018,6 +1018,8 @@ export function rmaMv(yi: readonly number[], V: readonly number[] | readonly (re
   }
   const slabAll = options.slab !== undefined ? Array.from(options.slab, String) : Array.from({ length: kAll }, (_, i) => String(i + 1));
   const structs = options.struct === undefined ? ["CS", "CS"] as RmaMvStruct[] : typeof options.struct === "string" ? [options.struct, options.struct] : Array.from(options.struct);
+  // (no studies or one: metafor's message, before the design is built; F4, experiments/debug144-f4-probe.txt)
+  if (kAll <= 1) throw new RangeError("Processing terminated since k <= 1.");
   // the design (all rows), then the rows with missing values dropped
   const built = buildDesign(kAll, options.mods, options.intercept ?? true, options.data);
   for (const w of built.warnings) warnings.push(w);

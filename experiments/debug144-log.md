@@ -289,3 +289,23 @@
   NaN で落ちた: 打ち切りだけで id なしの速い道は w^2 の和と共通の和の 2 乗を別々に持つので桁あふれ・桁落ちする
   (**旧来から 300 被験者超で同じ誤り**)。開いた行の w^2 を 2 の冪で、共通の和をその逆数で揃えて直した (正確)。
   survfit を使う 34 ファイル (503 件) が通った。400 被験者・尺度 1e±200 の退行の試験を足し、旧コードで NaN になるのを確認。
+
+### F4: 空の入力でエンジンのエラー (次にやること 2)
+- 監査 4 回目の crash の所見を発生場所でまとめ (12 か所、mqcc と fuzzRealdata.ts は既知の偽の警報・試験の側)、R 4.6.2 の
+  空の入力での挙動を probe した (experiments/debug144-f4-probe.R・.txt)。R の文がある所は R の文にした。
+- cov・cor: 列のない行列 ([[]]) は R と同じく空の行列 (R は 0 x 0、p x 0)。netmeta・discomb: netmeta の文 "Missing data for
+  estimates ... No network meta-analysis possible." (全部の比較が欠損のときも同じ)。betareg: "empty model"。rq: 既存の
+  "singular design matrix" (R も同じ文)。rma.mv: 計画行列を作る前に "Processing terminated since k <= 1."。rma.glmm:
+  rma.mh と同じ "Processing terminated since k = 0." (R は escalc の文)。manova: lm の "0 (non-NA) cases"。
+  terasvirtaTest: ラグの行がないときも少し長い系列と同じ "too short"。
+- arima: 空の order は R の "'order' must be a non-negative numeric vector of length 3" (seasonal も "'seasonal$order'")。
+  **ついでに見つけた誤り**: 負の order (-1, 0, 0) を黙って当てはめていた → 同じエラー。1.5 はエンジンのエラーだった →
+  R と同じく切り捨て (1)。
+- predictSpline・polySpline: 手で作ったスプラインの節点・係数の数が合わない (空を含む) と "not a valid spline object (...)"。
+  本物のスプラインの数の関係 (B 形式は係数 = 節点 - 次数、多項式形式は節点ごとに 4 つ) を確かめてから書いた。
+- 退行の試験は test/debug144.test.ts の F4 (25 件が通った)。
+- 全体の試験 (Node 24、1084 ファイル・12,609 件): fuzzCoverage.test.ts だけ落ちた。網羅の組み合わせの「群」は src の条件式から
+  機械で作るので、checkSplineObject の条件 (kind と period、coefficients と knots) がスプラインの 5 関数に新しい群を作った。
+  オブジェクトの欄の整合の検査 (エラーだけ) で選択肢の組み合わせではないので、群は前のまま groupsEdited の印をつけ、理由を
+  factors/smoothing.json の $comment に書いた。注意: `fuzz-coverage.mjs --write-factors` は人の書いた $comment を消し、
+  ほかの 9 ファイルも書き換えるので、使ったら git で戻した。fuzzCoverage.test.ts は通った。

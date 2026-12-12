@@ -421,6 +421,8 @@ function betaregFit(formula: string, data: DataFrame, options: BetaregOptions = 
   if (d.offset !== undefined) throw new RangeError("offset() terms are not supported by betareg");
   const y = d.y;
   if (y === undefined) throw new TypeError("the response must be numeric");
+  // (no observations: R's message; F4, experiments/debug144-f4-probe.txt)
+  if (y.length === 0) throw new RangeError("empty model");
   if (y.some((v) => !(v >= 0 && v <= 1))) throw new RangeError("invalid dependent variable, all observations must be in [0, 1]");
   if (y.some((v) => v === 0 || v === 1)) {
     throw new RangeError("the responses must lie strictly between 0 and 1: rStats.js fits the beta distribution only (R's betareg switches to the extended-support beta distribution \"xbetax\" for 0 and 1)");

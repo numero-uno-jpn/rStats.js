@@ -495,6 +495,28 @@ export function periodicSpline(x: readonly number[], y: readonly number[], optio
 
 const isBSpline = (s: SplineObject): s is BSpline => s.kind === "nbSpline" || s.kind === "pbSpline";
 
+/**
+ * A spline object given by hand (not from interpSpline, periodicSpline, polySpline or backSpline) whose parts do not
+ * fit together: an error that says so (F4: an empty one failed with the engine's "Invalid array length")
+ */
+function checkSplineObject(s: SplineObject, fn: string): void {
+  const bad = (why: string): never => {
+    throw new RangeError(`${fn}: not a valid spline object (${why})`);
+  };
+  if (typeof s !== "object" || s === null || !Array.isArray(s.knots) || !Array.isArray(s.coefficients)) bad("knots and coefficients must be arrays");
+  if ((s.kind === "pbSpline" || s.kind === "ppolySpline") && !(Number.isFinite(s.period) && s.period! > 0)) bad("the period must be positive and finite");
+  if (isBSpline(s)) {
+    const ord = s.order;
+    if (!Number.isInteger(ord) || ord < 1) bad("the order must be a positive integer");
+    const n = s.kind === "nbSpline" ? s.knots.length - 6 : s.knots.length - 2 * ord + 1;
+    if (n < 1) bad(`${s.knots.length} knots for order ${ord}`);
+    if (s.coefficients.length !== s.knots.length - ord) bad(`${s.coefficients.length} coefficients for ${s.knots.length} knots of order ${ord}`);
+  } else {
+    if (s.knots.length === 0) bad("no knots");
+    if (s.coefficients.length !== s.knots.length || s.coefficients.some((r) => !Array.isArray(r) || r.length !== 4)) bad("one row of 4 coefficients per knot");
+  }
+}
+
 /** Value and derivatives 0..3 of a polynomial-form piece at offset h */
 function taylor(c: readonly number[], h: number, deriv: number): number {
   const [c0, c1, c2, c3] = c as [number, number, number, number];
@@ -517,6 +539,7 @@ function taylor(c: readonly number[], h: number, deriv: number): number {
  */
 export function polySpline(s: SplineObject): PolySpline {
   checkOptions(s, POLY_SPLINE_KEYS, "polySpline"); // generated: option-keys.mjs
+  checkSplineObject(s, "polySpline");
   if (!isBSpline(s)) return { ...s, knots: [...s.knots], coefficients: s.coefficients.map((r) => [...r]) };
   const ord = s.order;
   const t = s.knots;
@@ -559,6 +582,7 @@ export function predictSpline(s: SplineObject, x: readonly number[], options: { 
   checkOptions(options, PREDICT_SPLINE_KEYS_2, "predictSpline"); // generated: option-keys.mjs
   x = naNumbers(x); // generated: na-normalize.mjs
   const deriv = options.deriv ?? 0;
+  checkSplineObject(s, "predictSpline");
   if (!Number.isInteger(deriv) || deriv < 0 || deriv > 3) throw new RangeError("'deriv' must be between 0 and 3");
   if (x.some((v) => Number.isNaN(v))) throw new RangeError("missing values in 'x'");
   const y = x.map((u) => {

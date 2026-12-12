@@ -738,7 +738,8 @@ function rqFit(formula: string, data: DataFrame, options: RqOptions = {}, frame:
   const weights = d.frame.weights ?? new Array<number>(d.y.length).fill(1);
   if (weights.some((v) => !Number.isFinite(v) || v < 0)) throw new RangeError("weights must be non-negative and finite");
   const kept = d.y.map((_, i) => i).filter((i) => weights[i]! > 0);
-  if (kept.length < d.x[0]!.length) throw new RangeError("singular design matrix");
+  // (no observations: also R's message; F4, experiments/debug144-f4-probe.txt)
+  if (d.x.length === 0 || kept.length < d.x[0]!.length) throw new RangeError("singular design matrix");
   const x = kept.map((i) => d.x[i]!);
   const y = kept.map((i) => d.y![i]!);
   const w = kept.map((i) => weights[i]!);
