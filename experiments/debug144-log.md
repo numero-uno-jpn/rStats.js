@@ -309,3 +309,19 @@
   オブジェクトの欄の整合の検査 (エラーだけ) で選択肢の組み合わせではないので、群は前のまま groupsEdited の印をつけ、理由を
   factors/smoothing.json の $comment に書いた。注意: `fuzz-coverage.mjs --write-factors` は人の書いた $comment を消し、
   ほかの 9 ファイルも書き換えるので、使ったら git で戻した。fuzzCoverage.test.ts は通った。
+
+### 1.44.0 からの src の差分の独立レビュー (公開の前、エージェント約 28 万 token)
+- 範囲: `git diff 88045d55 HEAD -- src` の機械的でない 73 ファイル (約 1060 行)、生成行と maxOf の置き換えは約 45 か所を
+  抜き取り (問題なし)。1.44.0 を別の場所で作り、乱数の入力で新旧を比べて、意図した変更のほかの違いがないことも確かめた。
+  報告は experiments/debug144-review-diff144.md。確認済み 4 件:
+  - **D1 (高、まれな入力)**: readxl の層 (decodeRawCell) で空の `<v/>` が "" になり、共有文字列のセルで Number("") = 0 から
+    最初の文字列を返した (I5 の修正の副作用)。decodeCell と同じく空の値は null に。
+  - **D2 (中)**: qccGroups に手で書いた naNumbers(sample) が null のラベルを NaN にし、NaN は === で一致しないので空の
+    "NaN" の群ができて値が消えた。R は NA のラベルの行を落とし、NaN のラベルは最後の "NaN" の群 (experiments/
+    debug144-d2-probe.R・.txt)。その通りに。
+  - **D3 (低)**: `dates: "iso"` で通し番号が約 1.1e304 以上 (秒が Infinity) のとき BigInt のエンジンのエラー。欠測と警告に。
+  - **D4 (中)**: M2 の修正 (newdata の行数を使う変数から) が lmerPredict・glmerPredict に及んでいなかった (1.44.0 より前
+    から)。usedRowCount で直した。
+- 退行の試験は test/debug144.test.ts と test/io/debug144-io.test.ts (旧コードで D2・D4 が落ちるのを確認)。io・qcc・
+  混合モデルの予測の 35 ファイル (2076 件)、fuzzCoverage・unknownOptions、tsc が通った。
+- 全体の試験 Node 22 (7be3c884 の後): 落ちたのは既知の precleanroomBits.test.ts の 4 件だけ。

@@ -1,8 +1,8 @@
 // The bugs found in the debugging stage after 1.44.0 (experiments/debug144-log.md), each with the input that showed it.
 import { describe, expect, it } from "vitest";
-import { coxme } from "../src/entries/mixed.js";
+import { coxme, glmer, glmerPredict, lmer, lmerPredict } from "../src/entries/mixed.js";
 import { anova, discomb, glm, glmPredict, lm, netmeta, predict, regtest, rmaGlmm, rmaMv } from "../src/entries/tests.js";
-import { cor, cov } from "../src/entries/descriptive.js";
+import { cor, cov, qccGroups } from "../src/entries/descriptive.js";
 import { manova } from "../src/entries/multivariate.js";
 import { betareg, rq } from "../src/entries/regression.js";
 import { interpSpline, periodicSpline, polySpline, predictSpline } from "../src/entries/smoothing.js";
@@ -242,5 +242,27 @@ describe("F4: empty input gives a meaningful error, not the engine's (R's messag
         try { f(); } catch (e) { expect((e as Error).message).not.toMatch(ENGINE); }
       }
     }
+  });
+});
+
+describe("the review of the changes of 1.44.1 (experiments/debug144-review-diff144.md)", () => {
+  it("D2: qccGroups leaves out a row with a null label, as R's NA; a NaN label is a group of its own, last, as R", () => {
+    // R 4.6.2 (experiments/debug144-d2-probe.txt)
+    expect(qccGroups([10, 20, 30, 40, 50], [1, null, 2, 2, 1] as never)).toEqual({ names: ["1", "2"], groups: [[10, 50], [30, 40]] });
+    expect(qccGroups([10, 20, 30, 40, 50], ["a", null, "b", "b", "a"] as never)).toEqual({ names: ["a", "b"], groups: [[10, 50], [30, 40]] });
+    expect(qccGroups([10, 20, 30, 40, 50], [1, NaN, 2, 2, 1])).toEqual({ names: ["1", "2", "NaN"], groups: [[10, 50], [30, 40], [20, NaN]] });
+  });
+  it("D4: lmerPredict and glmerPredict take newdata's rows from the variables the model uses, as lm", () => {
+    const subj = ["a", "a", "b", "b", "c", "c", "d", "d"];
+    const x = [1, 2, 3, 4, 5, 6, 7, 8];
+    const y = [2.1, 4.3, 5.8, 8.4, 9.7, 12.2, 14.1, 15.8];
+    const f = lmer("y ~ x + (1|subj)", { y, x, subj });
+    const want = lmerPredict(f, { newdata: { x: [1, 2, 3] }, reForm: false });
+    expect(lmerPredict(f, { newdata: { note: ["a"], x: [1, 2, 3] }, reForm: false })).toEqual(want);
+    const g = glmer("k ~ x + (1|subj)", { k: [0, 1, 0, 1, 1, 0, 1, 1], x, subj }, { family: "binomial" });
+    const gw = glmerPredict(g, { newdata: { x: [1, 2, 3] }, reForm: false });
+    expect(glmerPredict(g, { newdata: { note: ["a"], x: [1, 2, 3] }, reForm: false })).toEqual(gw);
+    // a used column of another length is still the error
+    expect(() => lmerPredict(f, { newdata: { x: [1, 2, 3], subj: ["a"] } })).toThrow(/variable lengths differ/);
   });
 });

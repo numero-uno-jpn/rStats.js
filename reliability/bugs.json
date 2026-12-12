@@ -570,6 +570,26 @@
    "area": "distributions",
    "en": "A distribution parameter given as `null` in the options was the default (`dnorm(1, { mean: null })` used mean 0); R's `NA` gives NA",
    "ja": "選択肢で `null` を与えた分布の母数が既定値になった (`dnorm(1, { mean: null })` が平均 0)。R の `NA` は NA を返す"
+  },
+  {
+   "id": "M10",
+   "since": null,
+   "fixed": "1.44.1",
+   "severity": "medium",
+   "foundBy": "review",
+   "area": "mixed",
+   "en": "`lmerPredict` and `glmerPredict` took the number of rows of `newdata` from its first column even when the model does not use it (\"variable lengths differ\" where `lm` predicts)",
+   "ja": "`lmerPredict` と `glmerPredict` が、モデルの使わない列でも `newdata` の最初の列から行数を取った (`lm` は予測できるのに「variable lengths differ」)"
+  },
+  {
+   "id": "Q1",
+   "since": null,
+   "fixed": "1.44.1",
+   "severity": "medium",
+   "foundBy": "review",
+   "area": "descriptive",
+   "en": "`qccGroups` put the value of a row with a missing label into a group \"null\"; R leaves the row out (and a NaN label is a group of its own)",
+   "ja": "`qccGroups` が欠測のラベルの行の値を「null」という群に入れた。R はその行を落とす (NaN のラベルは 1 つの群)"
   }
  ]
 }

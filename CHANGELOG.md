@@ -39,7 +39,8 @@ every public function (inputs changed in place, determinism, missing rows, zero 
   newdata dropped an `offset()` term silently; new factor levels were matched on other text than the fit's (`Infinity`,
   `0.1 + 0.2`, `1` against `"1.0"`); `glm`'s formula form ignored `intercept: false`; `factor(g)` and a text column
   ordered their levels differently; an undefined weight was not missing; an undefined column made glm throw; an offset
-  column of newdata shorter than the rows was filled with 0 (`glmPredict` and the mixed models' predictions).
+  column of newdata shorter than the rows was filled with 0 (`glmPredict` and the mixed models' predictions);
+  `lmerPredict` and `glmerPredict` took the rows of newdata from its first column too.
 - Data files: xlsx put the furigana (`<rPh>`) into the shared strings ("山田" read as "山田ヤマダ"), read `<t/>` as raw
   XML, took quadratic time on rows without closing tags and dropped them, could use up the memory on a sheet range such
   as A1:XFD20000, and did not take the East Asian built-in date formats 27 to 36 and 50 to 58 as dates; `dates: "iso"`
@@ -61,6 +62,7 @@ every public function (inputs changed in place, determinism, missing rows, zero 
   made the default `rmean` an error (now NaN with a warning, R's definition otherwise); the variance of `rmean` took
   cubic time (n = 2000: 3.4 s, now milliseconds); the robust variance of more than 300 subjects overflowed for weights
   near 1e200 or 1e-200 (NaN); `survfitCoxph` with a missing value in `times` (now an error).
+- `qccGroups` leaves out a row with a missing label, as R (it made a group "null"); a NaN label is a group of its own.
 - `coxme` checks the lengths of the variables the formula uses and of `weights` ("variable lengths differ"); `regtest`
   refuses missing or infinite estimates and variances, as `rma`.
 - Calls on data of more than about 100,000 values that spread an array into arguments (`Math.max(...x)`) failed with

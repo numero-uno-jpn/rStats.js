@@ -565,12 +565,19 @@ export interface QccGroupsResult {
  */
 export function qccGroups(data: readonly number[], sample: readonly (number | string)[]): QccGroupsResult {
   data = naNumbers(data); // generated: na-normalize.mjs
-  // a null group label is a missing value, as NaN (experiments/debug144-log.md null)
-  sample = naNumbers(sample);
   if (data.length !== sample.length) throw new RangeError("data and sample must have the same length");
-  const keys = [...new Set(sample)];
-  keys.sort((a, b) => (typeof a === "number" && typeof b === "number" ? a - b : String(a) < String(b) ? -1 : String(a) > String(b) ? 1 : 0));
-  const rows = keys.map((k) => data.filter((_, i) => sample[i] === k));
+  // a null or undefined label is a missing value: its row is left out, as R's NA label; a NaN label is a group of its
+  // own, last, as R's "NaN" (experiments/debug144-d2-probe.txt; review of 1.44.1, D2: the labels were made NaN, and a
+  // NaN label never matched its group)
+  const kept = sample.map((_, i) => i).filter((i) => sample[i] !== null && sample[i] !== undefined);
+  const keys = [...new Set(kept.map((i) => sample[i]!))];
+  const isNaNLabel = (v: number | string): boolean => typeof v === "number" && Number.isNaN(v);
+  keys.sort((a, b) => {
+    if (isNaNLabel(a) || isNaNLabel(b)) return Number(isNaNLabel(a)) - Number(isNaNLabel(b));
+    return typeof a === "number" && typeof b === "number" ? a - b : String(a) < String(b) ? -1 : String(a) > String(b) ? 1 : 0;
+  });
+  const same = (a: number | string, b: number | string): boolean => a === b || (isNaNLabel(a) && isNaNLabel(b));
+  const rows = keys.map((k) => kept.filter((i) => same(sample[i]!, k)).map((i) => data[i]!));
   const width = maxOf(rows.map((r) => r.length));
   return { names: keys.map(String), groups: rows.map((r) => [...r, ...new Array<number>(width - r.length).fill(NaN)]) };
 }

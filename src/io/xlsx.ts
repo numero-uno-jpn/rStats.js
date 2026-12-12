@@ -734,6 +734,9 @@ function decodeRawCell(type: string, style: number, inner: string, sharedStrings
   const valueText = tagContent(inner, "v");
   if (valueText === null) return null;
   const value = decodeXml(valueText);
+  // (an empty <v/> is no value, as in decodeCell and as 1.44.0 read it: in a shared-string cell Number("") would be 0,
+  // the first string; review of 1.44.1, D1)
+  if (value.length === 0) return null;
   if (type === "s") {
     const index = Number(value);
     if (!Number.isInteger(index) || index < 0 || index >= sharedStrings.length) {
@@ -747,7 +750,6 @@ function decodeRawCell(type: string, style: number, inner: string, sharedStrings
   }
   if (type === "e") return { kind: "error", value, raw: value };
   if (type === "str" || type === "d") return { kind: "text", value, raw: value };
-  if (value.length === 0) return null;
   const numeric = Number(value);
   if (!Number.isFinite(numeric)) return { kind: "text", value, raw: value };
   const format = styles.get(style);

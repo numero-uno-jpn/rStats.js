@@ -414,3 +414,25 @@ describe("debug 1.44.x: the data-file readers (experiments/debug144-log.md I1-I1
     expect((z as BinaryFormatRangeError).code).toBe("ZSAV_BLOCK_SIZE_IMPOSSIBLE");
   });
 });
+
+describe("the review of the changes of 1.44.1 (experiments/debug144-review-diff144.md)", () => {
+  it("D1: an empty <v/> is no value in every cell type (a shared-string cell read the first string)", () => {
+    const sst = "<si><t>name</t></si><si><t>apple</t></si><si><t>pear</t></si>";
+    const s = '<row r="1"><c r="A1" t="s"><v>0</v></c></row><row r="2"><c r="A2" t="s"><v>1</v></c></row>' +
+      '<row r="3"><c r="A3" t="s"><v/></c></row><row r="4"><c r="A4" t="s"><v>2</v></c></row>';
+    expect(readXlsx(workbook(s, sst)).data).toEqual({ name: ["apple", null, "pear"] });
+    for (const t of ["b", "str", "e"]) {
+      // (a row after it: trailing empty rows are left out, as readxl)
+      const c = `<row r="1"><c r="A1" t="s"><v>0</v></c></row><row r="2"><c r="A2" t="${t}"><v/></c></row>` +
+        '<row r="3"><c r="A3" t="s"><v>1</v></c></row>';
+      expect(readXlsx(workbook(c, sst)).data.name).toEqual([null, "apple"]);
+    }
+  });
+  it("D3: a date serial whose seconds overflow is missing, with a warning, under dates \"iso\"", () => {
+    const s = '<row r="1"><c r="A1" t="inlineStr"><is><t>d</t></is></c></row><row r="2"><c r="A2" s="2"><v>1e305</v></c></row>' +
+      '<row r="3"><c r="A3" s="2"><v>1</v></c></row>';
+    const r = readXlsx(workbook(s, null), { dates: "iso" });
+    expect(r.data.d).toEqual([null, "1900-01-01T00:00:00Z"]);
+    expect(r.warnings.join(" ")).toMatch(/beyond the range of date-times/);
+  });
+});

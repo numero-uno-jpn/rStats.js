@@ -344,6 +344,11 @@ export function readXlsx(bytes: FileBytes, options: ReadXlsxOptions = {}): ReadX
       warnings.push("NA inserted for impossible 1900-02-29 datetime");
       return null;
     }
+    // (a serial so large that its seconds overflow: no date-time to write; review of 1.44.1, D3: the engine's BigInt error)
+    if (dates === "iso" && !Number.isFinite(s)) {
+      warnings.push("NA inserted for a date beyond the range of date-times");
+      return null;
+    }
     return dates === "iso" ? isoSeconds(s) : s;
   };
   const where = (row: number, col: number) => `${colLetters(col)}${row} / R${row}C${col + 1}`;
