@@ -285,7 +285,7 @@ export function localMinimum(problem: MinimiserProblem, start: readonly number[]
   const fixed = new Set<number>();
   /** Diagonal elements released from 0 (not set to 0 again: their minimiser is near 0 but not at it) */
   const released = new Set<number>();
-  const scaleOf = (): number => Math.max(1, ...theta.map(Math.abs));
+  const scaleOf = (): number => Math.max(1, maxOf(theta.map(Math.abs)));
   const gradientTolerance = (): number => settings.gradientTolerance * Math.max(1, Math.abs(f));
   let radius = INITIAL_RADIUS * scaleOf();
   let previousNewton = Infinity;

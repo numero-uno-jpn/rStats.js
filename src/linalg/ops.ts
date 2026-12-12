@@ -404,8 +404,9 @@ function bindParts(all: readonly Operand[], byColumn: boolean): Matrix
   all.forEach((a, k) => {
     if (isMatrix(a)) {
       checkRows(a);
-      if (byColumn) parts.push(...t(a));
-      else parts.push(...a.map((r) => Array.from(r)));
+      // (a loop, not push(...rows): a call takes at most about 1e5 arguments; experiments/debug144-log.md)
+      if (byColumn) for (const r of t(a)) parts.push(r);
+      else for (const r of a) parts.push(Array.from(r));
       return;
     }
     const v = asVector(a);

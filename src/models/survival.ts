@@ -13,7 +13,7 @@ import type { GroupLabel } from "../htest/groups.js";
 import { levelText, numberLevels } from "../internal/levels.js";
 import { eigen } from "../linalg/eigen.js";
 import { solve } from "../linalg/solve.js";
-import { midpoint } from "../internal/extremes.js";
+import { maxOf, midpoint, minOf } from "../internal/extremes.js";
 import { mergeTiedTimes } from "./tiedTimes.js";
 import { reported, unreported } from "../internal/warnings.js";
 import { wideSum, wideSumAdd, wideSumValue } from "../internal/summary.js";
@@ -600,7 +600,7 @@ function survfitArrays(time: readonly number[], status: readonly number[], optio
   }
   const names = labels;
   const allTimes = obs.map(o=>o.time);
-  const globalMin = Math.min(...allTimes), t0 = Math.min(0,globalMin);
+  const globalMin = minOf(allTimes), t0 = Math.min(0,globalMin);
   if (typeof rmean === "number" && rmean <= t0) throw new RangeError("'rmean' must be greater than the integration origin");
   const a2=(1-confInt)/2, z=a2<1e-8?qnorm(a2,{lowerTail:false}):qnorm(1-a2);
   const stdErr:number[]=[];
@@ -612,7 +612,7 @@ function survfitArrays(time: readonly number[], status: readonly number[], optio
   for(let g=0;g<names.length;g++){
     const rows=obs.filter(o=>o.group===g);
     if(!rows.some(o=>o.weight>0)) throw new Error("a group has no positive weight");
-    const start=out.time.length, records=rows.length, maxTime=Math.max(...rows.map(o=>o.time));
+    const start=out.time.length, records=rows.length, maxTime=maxOf(rows.map(o=>o.time));
     let nRisk=0, nUnweighted=0, S=1,H=0,green=0,varH=0;
     // Preserve the original right-censored path's up-front weight validation and decrementing risk set.
     // Counting-process risk sets are recomputed from start < t <= stop below.
@@ -805,15 +805,15 @@ function survfitArrays(time: readonly number[], status: readonly number[], optio
     const tt=out.time.slice(start), ss=out.surv.slice(start), ll=out.lower.slice(start), uu=out.upper.slice(start);
     out.median.push([curveMedian(tt,ss),confType==="none"?NaN:curveMedian(tt,ll),confType==="none"?NaN:curveMedian(tt,uu)]);
     out.n.push(records);out.records.push(records);
-    const risks=out.nRisk.slice(start);out.nMax.push(Math.max(...risks));out.nStart.push(risks[0]??0);
+    const risks=out.nRisk.slice(start);out.nMax.push(maxOf(risks));out.nStart.push(risks[0]??0);
     out.events.push(rows.reduce((v,o)=>v+ (o.event?o.weight:0),0));
-    const tau= rmean==="none"?NaN:rmean==="common"?Math.max(...allTimes):rmean==="individual"?maxTime:rmean;
+    const tau= rmean==="none"?NaN:rmean==="common"?maxOf(allTimes):rmean==="individual"?maxTime:rmean;
     // an observation censored at Infinity makes the limit of "common" or "individual", the largest time, infinite: no
     // restricted mean (NaN, with a warning) rather than an error about an option not given (experiments/debug144-log.md S8)
     const noMean=rmean!=="none"&&!Number.isFinite(tau);
     if(noMean&&!out.warnings.includes(INFINITE_RMEAN)) out.warnings.push(INFINITE_RMEAN);
     const finiteTimes=rows.filter(o=>Number.isFinite(o.time)).map(o=>Math.abs(o.time));
-    const largestTime=Number.isFinite(tau)?Math.max(Math.abs(tau),Math.abs(t0),...finiteTimes):Math.max(Math.abs(t0),...finiteTimes);
+    const largestTime=Number.isFinite(tau)?Math.max(Math.abs(tau),Math.abs(t0),maxOf(finiteTimes)):Math.max(Math.abs(t0),maxOf(finiteTimes));
     const exponent=largestTime===0?0:Math.max(-1074,Math.min(1023,Math.floor(Math.log2(largestTime))));
     const timeScale=largestTime===0?1:2**exponent;
     const scaleEndpoints=Number.isFinite(tau)&&!Number.isFinite(tau-t0);

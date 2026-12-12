@@ -313,7 +313,7 @@ function averageStage(fn: string, g: EmmGrid, keep: readonly string[], w: EmmWei
   const rowOf = Array.from({ length: nT }, () => new Array<number>(nO).fill(-1));
   // (the frequencies divided by the power of two of the largest: sums and products of weights of 1e±300 stay in range;
   // exact, so the weights' ratios are unchanged)
-  const wTop = Math.max(0, ...g.weights.filter(Number.isFinite));
+  const wTop = Math.max(0, maxOf(g.weights.filter(Number.isFinite)));
   const wShift = wTop > 0 ? -Math.floor(Math.log2(wTop)) : 0;
   g.linfct.forEach((_, r) => {
     const t = indexIn(g, tvars, r);
@@ -355,7 +355,7 @@ function averageStage(fn: string, g: EmmGrid, keep: readonly string[], w: EmmWei
             m[v.levels.indexOf(g.grid[v.name]![r]!)]! += ldexp(g.weights[r]!, wShift);
           });
           // (each margin by the power of two of its largest: the product of several margins stays in range)
-          const top = Math.max(...m);
+          const top = maxOf(m);
           return top > 0 ? m.map((x) => ldexp(x, -Math.floor(Math.log2(top)))) : m;
         });
         return Array.from({ length: nO }, (_, o) => {
@@ -616,7 +616,7 @@ export function polyCoefficients(k: number): { K: number[][]; names: string[] } 
     basis.push(u);
     // the integer version: divide by the smallest non-zero magnitude, then the smallest multiplier giving integers
     const nz = u.map(Math.abs).filter((t) => t > 1e-9);
-    const m = Math.min(...nz);
+    const m = minOf(nz);
     const r = u.map((t) => (Math.abs(t) > 1e-9 ? t / m : 0));
     let best = r;
     for (let f = 1; f <= 1000; f++) {
@@ -783,7 +783,7 @@ export function contrast(grid: EmmGrid, method: ContrastMethod | Record<string, 
       pairsKind = m.pairs;
       desc = m.desc;
     }
-    if (K.some((row) => Math.abs(row.reduce((a, b) => a + b, 0)) > 1e-8 * Math.max(...row.map(Math.abs), 1))) sumsZero = false;
+    if (K.some((row) => Math.abs(row.reduce((a, b) => a + b, 0)) > 1e-8 * Math.max(maxOf(row.map(Math.abs)), 1))) sumsZero = false;
     // (tukey's family: the estimable means of the group, log 7.5; of the included levels, log124 3.2)
     const fam = famOf(grid, famRows ?? rows);
     K.forEach((row, c) => {
@@ -1013,7 +1013,7 @@ function notEstimable(nullBasis: EmmGrid["nullBasis"], l: readonly number[]): bo
   if (basis.length === 0) return false;
   // (in the scaled columns: l / scale)
   const ls = l.map((v, j) => v / scales[j]!);
-  const size = Math.max(...ls.map(Math.abs));
+  const size = maxOf(ls.map(Math.abs));
   if (!(size > 0)) return false;
   return basis.some((nb) => Math.abs(dot(ls, nb)) > 1e-8 * size);
 }
@@ -1151,7 +1151,7 @@ function summaryOf(fn: string, grid: EmmGrid, options: EmmSummaryOptions): EmmSu
       let mvtCrit: number | undefined;
       if (a === "mvt") {
         const corr = familyCorrelation(grid, rows);
-        const d = Math.min(...rows.map((r) => df[r]!));
+        const d = minOf(rows.map((r) => df[r]!));
         // (between the unadjusted and the Bonferroni critical values)
         const two = side === 0 ? 2 : 1;
         const bracket: [number, number] = [qt1(1 - alpha / two, d, true, false), qt1(1 - alpha / (two * m), d, true, false) * 1.0001];
@@ -1217,7 +1217,7 @@ function summaryOf(fn: string, grid: EmmGrid, options: EmmSummaryOptions): EmmSu
             const sg = rows.map((r) => (est[r]! - nulls[r]! < 0 ? -1 : 1));
             corr = corr.map((row, i) => row.map((v, j) => sg[i]! * sg[j]! * v));
           }
-          const d = Math.min(...rows.map((r) => df[r]!));
+          const d = minOf(rows.map((r) => df[r]!));
           adj = rows.map((r, i) => {
             const t = tRatio[r]!;
             if (Number.isNaN(t)) return NaN;
@@ -1458,11 +1458,11 @@ export function jointTestOf(g: EmmGrid, rowsGiven: readonly number[], nullValue?
   let df2: number;
   if (dfFixed !== undefined) df2 = dfFixed;
   else if (g.df !== undefined) df2 = g.df;
-  else if (g.rowDf !== undefined) df2 = Math.min(...Q.map((q) => Math.min(...q.map((v, j) => (Math.abs(v) > 1e-12 ? g.rowDf![j]! : Infinity)))));
+  else if (g.rowDf !== undefined) df2 = minOf(Q.map((q) => minOf(q.map((v, j) => (Math.abs(v) > 1e-12 ? g.rowDf![j]! : Infinity)))));
   else {
     // (log 5.5: the smallest df of the orthonormal basis of the rows, in their order)
     const ortho = rowBasis(L).basis;
-    df2 = Math.min(...g.model.df(ortho, g.lmerDf));
+    df2 = minOf(g.model.df(ortho, g.lmerDf));
   }
   const p = df2 === Infinity ? pgamma1((r * F) / 2, r / 2, 1, false, false) : pf1(F, r, df2, false, false);
   return { df1: r, df2, F, p, note: `${reduced ? "d" : ""}${someNonEst ? "e" : ""}`, tested: Q };
@@ -1479,7 +1479,7 @@ function estimablePart(g: EmmGrid, rowsGiven: readonly number[]): { L: number[][
   // M (rows × null vectors): the non-estimable components of each row; the c's are orthogonal to M's columns
   const M = rows.map((r) => {
     const ls = g.linfct[r]!.map((v, j) => v / scales[j]!);
-    const size = Math.max(...ls.map(Math.abs));
+    const size = maxOf(ls.map(Math.abs));
     return nb.map((n) => {
       const v = dot(ls, n);
       return Math.abs(v) > 1e-8 * size ? v : 0;
@@ -2048,6 +2048,7 @@ import { buildGrid as gridOf } from "./emmGrid.js";
 import { evalExpr, parseExpr, exprVariables, type Expr } from "./formulaExpr.js";
 // Generated by `node scripts/option-keys.mjs --write` from the option types; do not edit (begin)
 import { checkOptions } from "../internal/checkOptions.js";
+import { maxOf, minOf } from "../internal/extremes.js";
 const EMMEANS_KEYS = /* @__PURE__ */ new Set([
   "by", "weights", "adjust", "at", "covReduce", "covKeep", "nuisance", "wtNuis", "offset", "lmerDf", "df", "type",
   "regrid", "multName", "mode", "rescale", "nesting", "sigma", "biasAdjust", "multLevs", "counterfactuals",
@@ -2163,7 +2164,7 @@ function emtrendsOf(fn: string, fit: object, specs: string | readonly string[], 
   if (v0 === undefined) throw new RangeError(`${fn}: '${name}' is not a variable of the model`);
   if (typeof v0.levels[0] !== "number") throw new RangeError(`${fn}: '${name}' must be numeric`);
   const col = Array.from(g0.model.data[name] as ArrayLike<number>).filter((x) => Number.isFinite(x));
-  const range = Math.max(...col) - Math.min(...col);
+  const range = maxOf(col) - minOf(col);
   // (a constant covariate: an error that says so, as R's; with a step given, NA where its slope is aliased:
   // experiments/debug144-log.md E11)
   if (options.deltaVar === undefined && range === 0) throw new RangeError(`${fn}: '${name}' is constant in the fit's data: give a non-zero 'deltaVar' (its trend is then NA where its coefficient is not estimable)`);
@@ -2175,7 +2176,7 @@ function emtrendsOf(fn: string, fit: object, specs: string | readonly string[], 
   // the step: h, raised to twice the spacing of floating-point numbers at the largest |x0| where it is below it (x of
   // 1e15 + a few units: x0 + h rounds to x0 and R's quotient is 0, log 7.8); the quotients divide by the steps actually
   // taken, (x0 + t h) − x0 (exact), so that a rounded x0 + t h does not bias them
-  const top = Math.max(...levels0.map(Math.abs));
+  const top = maxOf(levels0.map(Math.abs));
   const spacing = top > 0 && Number.isFinite(top) ? 2 ** (Math.floor(Math.log2(top)) - 52) : 0;
   const hUse = Math.abs(h) < 2 * spacing ? Math.sign(h) * 2 * spacing : h;
   // the points x0 + t h: t = 0, 1 for the linear trend; with maxDegree D > 1, t = j − ⌊D/2⌋ (j = 0, …, D), and the

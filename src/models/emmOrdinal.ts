@@ -16,6 +16,7 @@ import { linkCdf, linkLogCdf, linkLogDensity, type ClmLink } from "./clmCore.js"
 import { nullBasisOf } from "./emmGrid.js";
 import { dot } from "./emmLinalg.js";
 import { unreported } from "../internal/warnings.js";
+import { maxOf } from "../internal/extremes.js";
 
 /**
  * The non-estimability test of new rows of a full location design (intercept included) whose columns `aliased` were
@@ -28,7 +29,7 @@ function nonEstimableBy(train: readonly (readonly number[])[], aliased: readonly
   return (nd) => rowsOf(nd).map((l) => {
     if (l.some((v) => Number.isNaN(v))) return true;
     const ls = l.map((v, j) => v / scales[j]!);
-    const size = Math.max(...ls.map(Math.abs));
+    const size = maxOf(ls.map(Math.abs));
     return size > 0 && basis.some((nb) => Math.abs(dot(ls, nb)) > 1e-8 * size);
   });
 }

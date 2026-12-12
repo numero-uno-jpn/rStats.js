@@ -15,7 +15,7 @@ import type { Value } from "./formulaExpr.js";
 import { numberLevels } from "../internal/levels.js";
 import { ldexpWide, scaleToUnit } from "../internal/summary.js";
 import { checkedDot } from "../linalg/dot.js";
-import { midpoint } from "../internal/extremes.js";
+import { maxOf, midpoint, minOf } from "../internal/extremes.js";
 import { type NaActionOptions, type NaActionResult, padOut, padPrediction, withNaAction } from "./naAction.js";
 import { failBeforeFit } from "./naFail.js";
 import { withoutNaAction } from "./naAction.js";
@@ -443,7 +443,7 @@ function inv(a: number[][]): number[][] {
     for (let i = k + 1; i < n; i++) if (Math.abs(aug[i]![k]!) > Math.abs(aug[p]![k]!)) p = i;
     if (
       !Number.isFinite(aug[p]![k]!) ||
-      Math.abs(aug[p]![k]!) <= 1e-13 * Math.max(Number.MIN_VALUE, ...a.map((r, i) => Math.abs(r[i] ?? 0)))
+      Math.abs(aug[p]![k]!) <= 1e-13 * Math.max(Number.MIN_VALUE, maxOf(a.map((r, i) => Math.abs(r[i] ?? 0))))
     )
       throw new Error("singular information matrix");
     [aug[k], aug[p]] = [aug[p]!, aug[k]!];
@@ -613,7 +613,7 @@ function fitCore(
     for (let i = 0; i < y.length; i++) {
       const { g, si, wi } = rowsOf[i]!;
       const lw = log2Of(wi),
-        xMax = Math.max(0, ...design[i]!.map((x) => log2Of(x)));
+        xMax = Math.max(0, maxOf(design[i]!.map((x) => log2Of(x))));
       for (const x of si) {
         topU = Math.max(topU, lw + log2Of(x));
         topB = Math.max(topB, lw + 2 * log2Of(x));
@@ -1288,7 +1288,7 @@ function survregArraysAsIs(
   const sw = ww.reduce((a, b) => a + b, 0),
     mean = centers.reduce((a, b, i) => a + b * ww[i]!, 0) / sw;
   const variance = centers.reduce((a, b, i) => a + ww[i]! * (b - mean) ** 2, 0) / sw;
-  const centerRange = Math.max(...centers) - Math.min(...centers);
+  const centerRange = maxOf(centers) - minOf(centers);
   const vd =
     d === "extreme" || d === "weibull" || d === "exponential" || d === "rayleigh"
       ? variance / 1.64

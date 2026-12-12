@@ -194,3 +194,32 @@
   136 ファイル (2872 件) と tsc が通った。乱数の 4800 呼び出しで前後を比べ、300 被験者超の頑健な分散 4 件 (2.7e-15) を除き
   ビット同一。残り: survfit・survreg が n = 300000 で "Maximum call stack size exceeded" (Math.max(...配列) の展開の上限と
   推定)。→ ライブラリ全体の型として次に扱う。
+
+### 配列の展開の上限 (ライブラリ全体の型、生存時間解析の修正のエージェントが見つけた)
+- survfit・survreg が n = 300000 で "Maximum call stack size exceeded"。原因は `Math.max(...配列)` の展開 (引数は約 1e5 個が
+  上限)。src に `Math.max(...)`・`Math.min(...)` が 70 ファイルにあり、既存の src/internal/extremes.ts の maxOf・minOf
+  (展開しない、同じ結果) を使っていない所が多い。機械の変換 (括弧・文字列・コメントを見る、入れ子は変わらなくなるまで、
+  既存の import に名前を足す) で 208 か所を maxOf・minOf に置き換える。`push(...)` の展開 19 か所のうちデータの行数に
+  なりうるのは linalg/ops.ts:407-408 (rbind・cbind) と multivariate/lda.ts:216 で、これはループに直す。
+- 適用は null-vs-nan の契約の監査 (experiments/debug144-contract2/) の後 (src の書き換えで監査が乱れないように)。
+
+### ユーザーの決定 (2026-12-12、6 件、すべて推奨どおり)
+1. 1.44.1 は今の修正で出す (null の監査と展開の修正を終えたら公開の手順へ)。残りの分野は 1.44.2 以降。
+2. F4 (空の入力でエンジンのエラー、約 12 か所) は 1.44.1 に入れる。
+3. S12 (survSplit の 1/2 の符号) は R で確かめて R に合わせる。
+4. E13 (nuisance と交互作用の注記) は R で確かめて R に合わせる (注記の重複も整える)。
+5. I9 の範囲外の年は toISOString の規則のまま。
+6. S9 の頑健な分散は速い計算に 1 本化 (小さなデータの最後の桁が変わりうる。全体の試験と R との照合で確かめる)。
+- 適用: 77 ファイル 208 か所を maxOf・minOf に (nls は同じ意味の局所の maxOf があったので import を外した)。rbind・cbind・
+  lda の push(...) をループに。tsc が通り、survfit の 30 万件 (419 ミリ秒) と rbind の 20 万行が通った。全体の試験は
+  null の修正の後でまとめて。
+
+### null と NaN の契約の監査 (experiments/debug144-contract2/、189 ファイル)
+- 所見 3,682 件のうち null-vs-nan が 2,792 件・**328 関数** (分野: 分布・記述・時系列・検定・回帰・平滑化・数値・線形代数・
+  メタ)。mean・sum・median・quantile・t.test・cor.test・dnorm などが数の配列の null を 0 と数える。dbeta は null の引数で
+  止まらない (2 ファイルが 600 秒で時間切れ)。null による内部の落ち方も増えた (crash 362)。
+- 文書 (docs/guide-for-js-developers.md 2 節) は「欠損値は null、数の列では NaN でもよい」と約束し、/io の読み込みも欠損を
+  null で返すので、「SPSS を読んで mean に渡すと欠損が 0 として平均に入る」。
+- **ユーザーの決定 (2026-12-12): 全関数で null = 欠損に (推奨)**。型 (Sample・number[]・行列・number) から機械で、公開関数の
+  先頭に null・undefined を NaN にする 1 行を生成する (checkOptions と同じ作り、null が無ければ写さない)。1.44.1 に入れ、
+  監査を流し直して 0 件を確かめる。

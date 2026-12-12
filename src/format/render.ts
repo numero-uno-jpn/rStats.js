@@ -3,6 +3,7 @@
 // is the property's name split into words. Written for rStats.js (no ported code).
 import type { Block, Text } from "./ir.js";
 import { en, type FormatLocale } from "./locale.js";
+import { maxOf } from "../internal/extremes.js";
 
 /** A label from a property's name: camelCase and dots split into words ("residDf" -> "resid df"); names with spaces
  * or other punctuation (R's column names such as "F value") as they are */
@@ -102,7 +103,7 @@ export function renderText(blocks: readonly Block[], locale: FormatLocale): stri
       case "fields": {
         if (b.title !== undefined) out.push(r(b.title));
         const labels = b.rows.map((x) => r(x.label));
-        const w = Math.max(0, ...labels.map(displayWidth));
+        const w = Math.max(0, maxOf(labels.map(displayWidth)));
         b.rows.forEach((x, i) => out.push(labels[i] === "" ? ` ${r(x.value)}` : `${padEnd(labels[i]!, w)}  ${r(x.value)}`));
         break;
       }
@@ -111,8 +112,8 @@ export function renderText(blocks: readonly Block[], locale: FormatLocale): stri
         const head = b.columns.map(r);
         const cells = b.cells.map((row) => row.map(r));
         const names = (b.rowNames ?? []).map(r);
-        const nw = Math.max(0, ...names.map(displayWidth));
-        const widths = head.map((h, j) => Math.max(displayWidth(h), ...cells.map((row) => displayWidth(row[j] ?? ""))));
+        const nw = Math.max(0, maxOf(names.map(displayWidth)));
+        const widths = head.map((h, j) => Math.max(displayWidth(h), maxOf(cells.map((row) => displayWidth(row[j] ?? "")))));
         const line = (first: string, cols: string[]): string =>
           [names.length > 0 ? padEnd(first, nw) : undefined, ...cols.map((c, j) => padStart(c, widths[j]!))].filter((x) => x !== undefined).join("  ");
         out.push(line("", head));

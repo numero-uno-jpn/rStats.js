@@ -15,6 +15,7 @@
 import { formatR } from "../htest/core/simulate.js";
 import { numberLevels } from "../internal/levels.js";
 import { compareCodePoints } from "./modelFrame.js";
+import { maxOf, minOf } from "../internal/extremes.js";
 
 /** A syntactic name (as src/models/formula.ts) */
 export const NAME = /^(?:[\p{L}\p{Nl}.]|(?![0-9])\p{Nd})[\p{L}\p{Nl}\p{Nd}\p{M}._]*/u;
@@ -889,7 +890,7 @@ function evalSpline(e: Extract<Expr, { t: "call" }>, label: string, ctx: EvalCon
     const ok = x.filter((t) => !Number.isNaN(t)).sort((a, b) => a - b);
     if (ok.length === 0) throw new RangeError(`${kind}(): no non-missing values of x`);
     const bk = numberArg(named["Boundary.knots"], ctx, "Boundary.knots");
-    const boundary: [number, number] = bk === undefined ? [ok[0]!, ok[ok.length - 1]!] : [Math.min(...bk), Math.max(...bk)];
+    const boundary: [number, number] = bk === undefined ? [ok[0]!, ok[ok.length - 1]!] : [minOf(bk), maxOf(bk)];
     // the knots as differences from the smallest x (exact for 1e15 + x: the quantiles are not rounded to the spacing
     // of 1e15; log 6)
     const origin = ok[0]!;

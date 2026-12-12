@@ -1,0 +1,6 @@
+{"experiment":"fuzz1351-regression-aovtools","fn":"line","index":94,"property":"null-vs-nan","opts":[],"detail":["fitted: length 15 -> 16","residuals: length 15 -> 16"]}
+{"experiment":"fuzz1351-regression-aovtools","fn":"line","index":107,"property":"null-vs-nan","opts":[],"detail":["coefficients[0]: 95.3674329996109 -> 70.0975113633763","coefficients[1]: 0 -> -54.40241471740496","fitted: length 5 -> 6","residuals: length 5 -> 6"]}
+{"experiment":"fuzz1351-regression-aovtools","fn":"line","index":112,"property":"null-vs-nan","opts":[],"detail":["coefficients[0]: 0.000003814697265625 -> 0.0000019073486328125","fitted: length 2 -> 4","residuals: length 2 -> 4"]}
+{"experiment":"fuzz1351-regression-aovtools","fn":"line","index":117,"property":"null-vs-nan","opts":{"iter":2},"detail":["coefficients[0]: 1.9298531810766724e+300 -> 9.734567901234568e+299","coefficients[1]: 1.631321370309951e+300 -> 1.2345679012345682e+300","fitted: length 2 -> 4","residuals: length 2 -> 4"]}
+{"experiment":"fuzz1351-regression-aovtools","fn":"line","index":121,"property":"null-vs-nan","opts":{"iter":2},"detail":["fitted: length 2 -> 4","residuals: length 2 -> 4"]}
+{"experiment":"fuzz1351-regression-aovtools","fn":"line","index":130,"property":"null-vs-nan","opts":[],"detail":["fitted: length 14 -> 16","residuals: length 14 -> 16"]}

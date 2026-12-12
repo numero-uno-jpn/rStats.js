@@ -532,7 +532,7 @@ function fitLmUnit(Xall: number[][], Yall: number[], Wall: number[] | undefined,
       return r === 0 ? [] : [{ w: W[k]!, r, a: Math.floor(Math.log2(Math.abs(r))) }];
     });
     if (terms.length > 0 && terms.every((t) => Number.isFinite(t.r))) {
-      const top = Math.max(...terms.map((t) => Math.log2(t.w) + 2 * t.a));
+      const top = maxOf(terms.map((t) => Math.log2(t.w) + 2 * t.a));
       const ks = 2 * Math.floor(Math.floor(top) / 2);
       let sum = 0;
       for (const t of terms) sum += ldexp(t.w, 2 * t.a - ks) * ldexp(t.r, -t.a) ** 2;

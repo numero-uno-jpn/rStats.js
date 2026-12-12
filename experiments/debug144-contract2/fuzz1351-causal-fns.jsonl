@@ -1,0 +1,2 @@
+{"experiment":"fuzz1351-causal-fns","fn":"trim","index":1183,"property":"null-vs-nan","opts":{"at":0.8},"detail":{"nan":{"name":"RangeError","message":"missing values and NaN's not allowed if 'na.rm' is FALSE","at":"src/descriptive/quantile.ts:122"},"null":"value"}}
+{"experiment":"fuzz1351-causal-fns","fn":"trim","index":1208,"property":"null-vs-nan","opts":{"lower":false,"at":0.99},"detail":{"nan":{"name":"RangeError","message":"missing values and NaN's not allowed if 'na.rm' is FALSE","at":"src/descriptive/quantile.ts:122"},"null":"value"}}
