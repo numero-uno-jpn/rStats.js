@@ -1,0 +1,127 @@
+two1 two.sided 0.8  R=[-3,-1] 0.800000  js=[-3,-1] {"two.shift":0.8,"two.orig":0.8,"two.shift0":0.8}  two.shift,two.orig,two.shift0,js
+two1 two.sided 0.9  R=[-4,0] 1.000000  js=[-4,0] {"two.shift":0.9,"two.orig":1,"two.shift0":1}  two.orig,two.shift0
+two1 two.sided 0.95  R=[-Infinity,Infinity] 1.000000  js=[-Infinity,Infinity] {"two.shift":1,"two.orig":1,"two.shift0":1}  two.shift,two.orig,two.shift0,js
+two1 less 0.8  R=[-Infinity,-1] 0.900000  js=[-Infinity,-1] {"two.shift":0.9,"two.orig":0.9,"two.shift0":0.9}  two.shift,two.orig,two.shift0,js
+two1 less 0.9  R=[-Infinity,-1] 0.900000  js=[-Infinity,-1] {"two.shift":0.9,"two.orig":0.9,"two.shift0":0.9}  two.shift,two.orig,two.shift0,js
+two1 less 0.95  R=[-Infinity,0] 1.000000  js=[-Infinity,0] {"two.shift":0.95,"two.orig":1,"two.shift0":1}  two.orig,two.shift0
+two1 greater 0.8  R=[-3,Infinity] 0.900000  js=[-3,Infinity] {"two.shift":0.9,"two.orig":0.9,"two.shift0":0.9}  two.shift,two.orig,two.shift0,js
+two1 greater 0.9  R=[-3,Infinity] 0.900000  js=[-3,Infinity] {"two.shift":0.9,"two.orig":0.9,"two.shift0":0.9}  two.shift,two.orig,two.shift0,js
+two1 greater 0.95  R=[-4,Infinity] 1.000000  js=[-4,Infinity] {"two.shift":0.95,"two.orig":1,"two.shift0":1}  two.orig,two.shift0
+two2 two.sided 0.8  R=[-3,0] 0.857143  js=[-3,0] {"two.shift":0.857143,"two.orig":0.842857,"two.shift0":0.857143}  two.shift,two.shift0,js
+two2 two.sided 0.9  R=[-3,0] 0.914286  js=[-3,0] {"two.shift":0.914286,"two.orig":0.885714,"two.shift0":0.914286}  two.shift,two.shift0,js
+two2 two.sided 0.95  R=[-4,2] 1.000000  js=[-4,2] {"two.shift":0.971429,"two.orig":0.971429,"two.shift0":1}  two.shift0
+two2 less 0.8  R=[-Infinity,-1] 0.814286  js=[-Infinity,-1] {"two.shift":0.814286,"two.orig":0.885714,"two.shift0":0.814286}  two.shift,two.shift0,js
+two2 less 0.9  R=[-Infinity,0] 0.900000  js=[-Infinity,0] {"two.shift":0.9,"two.orig":0.9,"two.shift0":0.9}  two.shift,two.orig,two.shift0,js
+two2 less 0.95  R=[-Infinity,0] 0.957143  js=[-Infinity,0] {"two.shift":0.957143,"two.orig":0.942857,"two.shift0":0.957143}  two.shift,two.shift0,js
+two2 greater 0.8  R=[-3,Infinity] 0.842857  js=[-3,Infinity] {"two.shift":0.842857,"two.orig":0.885714,"two.shift0":0.842857}  two.shift,two.shift0,js
+two2 greater 0.9  R=[-3,Infinity] 0.957143  js=[-3,Infinity] {"two.shift":0.957143,"two.orig":0.942857,"two.shift0":0.957143}  two.shift,two.shift0,js
+two2 greater 0.95  R=[-3,Infinity] 0.957143  js=[-3,Infinity] {"two.shift":0.957143,"two.orig":0.942857,"two.shift0":0.957143}  two.shift,two.shift0,js
+two3 two.sided 0.8  R=[-4,-1] 0.861111  js=[-4,-1] {"two.shift":0.861111,"two.orig":0.857143,"two.shift0":0.861111}  two.shift,two.shift0,js
+two3 two.sided 0.9  R=[-5,0] 0.912698  js=[-5,0] {"two.shift":0.912698,"two.orig":0.93254,"two.shift0":0.912698}  two.shift,two.shift0,js
+two3 two.sided 0.95  R=[-5,1] 0.976190  js=[-5,1] {"two.shift":0.97619,"two.orig":0.984127,"two.shift0":0.97619}  two.shift,two.shift0,js
+two3 less 0.8  R=[-Infinity,-1] 0.809524  js=[-Infinity,-1] {"two.shift":0.809524,"two.orig":0.845238,"two.shift0":0.809524}  two.shift,two.shift0,js
+two3 less 0.9  R=[-Infinity,-1] 0.924603  js=[-Infinity,-1] {"two.shift":0.924603,"two.orig":0.928571,"two.shift0":0.924603}  two.shift,two.shift0,js
+two3 less 0.95  R=[-Infinity,0] 0.956349  js=[-Infinity,0] {"two.shift":0.956349,"two.orig":0.964286,"two.shift0":0.956349}  two.shift,two.shift0,js
+two3 greater 0.8  R=[-3,Infinity] 0.857143  js=[-3,Infinity] {"two.shift":0.857143,"two.orig":0.861111,"two.shift0":0.857143}  two.shift,two.shift0,js
+two3 greater 0.9  R=[-4,Infinity] 0.936508  js=[-4,Infinity] {"two.shift":0.936508,"two.orig":0.928571,"two.shift0":0.936508}  two.shift,two.shift0,js
+two3 greater 0.95  R=[-5,Infinity] 0.956349  js=[-5,Infinity] {"two.shift":0.956349,"two.orig":0.968254,"two.shift0":0.956349}  two.shift,two.shift0,js
+two4 two.sided 0.8  R=[1,5] 0.885281  js=[1,5] {"two.shift":0.885281,"two.orig":0.88961,"two.shift0":0.885281}  two.shift,two.shift0,js
+two4 two.sided 0.9  R=[1,5] 0.915584  js=[1,5] {"two.shift":0.915584,"two.orig":0.917749,"two.shift0":0.915584}  two.shift,two.shift0,js
+two4 two.sided 0.95  R=[0,6] 0.967532  js=[0,6] {"two.shift":0.967532,"two.orig":0.971861,"two.shift0":0.967532}  two.shift,two.shift0,js
+two4 less 0.8  R=[-Infinity,4] 0.814935  js=[-Infinity,4] {"two.shift":0.814935,"two.orig":0.818182,"two.shift0":0.814935}  two.shift,two.shift0,js
+two4 less 0.9  R=[-Infinity,5] 0.927489  js=[-Infinity,5] {"two.shift":0.927489,"two.orig":0.930736,"two.shift0":0.927489}  two.shift,two.shift0,js
+two4 less 0.95  R=[-Infinity,5] 0.957792  js=[-Infinity,5] {"two.shift":0.957792,"two.orig":0.958874,"two.shift0":0.957792}  two.shift,two.shift0,js
+two4 greater 0.8  R=[2,Infinity] 0.817100  js=[2,Infinity] {"two.shift":0.8171,"two.orig":0.818182,"two.shift0":0.8171}  two.shift,two.shift0,js
+two4 greater 0.9  R=[1,Infinity] 0.957792  js=[1,Infinity] {"two.shift":0.957792,"two.orig":0.958874,"two.shift0":0.957792}  two.shift,two.shift0,js
+two4 greater 0.95  R=[1,Infinity] 0.957792  js=[1,Infinity] {"two.shift":0.957792,"two.orig":0.958874,"two.shift0":0.957792}  two.shift,two.shift0,js
+two5 two.sided 0.8  R=[-4,-2] 0.800000  js=[-4,-2] {"two.shift":0.8,"two.orig":0.828571,"two.shift0":0.8}  two.shift,two.shift0,js
+two5 two.sided 0.9  R=[-5,-1] 0.942857  js=[-5,-1] {"two.shift":0.942857,"two.orig":0.942857,"two.shift0":0.942857}  two.shift,two.orig,two.shift0,js
+two5 two.sided 0.95  R=[-6,0] 1.000000  js=[-6,0] {"two.shift":0.971429,"two.orig":1,"two.shift0":1}  two.orig,two.shift0
+two5 less 0.8  R=[-Infinity,-2] 0.900000  js=[-Infinity,-2] {"two.shift":0.9,"two.orig":0.914286,"two.shift0":0.9}  two.shift,two.shift0,js
+two5 less 0.9  R=[-Infinity,-2] 0.900000  js=[-Infinity,-2] {"two.shift":0.9,"two.orig":0.914286,"two.shift0":0.9}  two.shift,two.shift0,js
+two5 less 0.95  R=[-Infinity,-1] 0.971429  js=[-Infinity,-1] {"two.shift":0.971429,"two.orig":0.971429,"two.shift0":0.971429}  two.shift,two.orig,two.shift0,js
+two5 greater 0.8  R=[-4,Infinity] 0.900000  js=[-4,Infinity] {"two.shift":0.9,"two.orig":0.914286,"two.shift0":0.9}  two.shift,two.shift0,js
+two5 greater 0.9  R=[-4,Infinity] 0.900000  js=[-4,Infinity] {"two.shift":0.9,"two.orig":0.914286,"two.shift0":0.9}  two.shift,two.shift0,js
+two5 greater 0.95  R=[-5,Infinity] 0.971429  js=[-5,Infinity] {"two.shift":0.971429,"two.orig":0.971429,"two.shift0":0.971429}  two.shift,two.orig,two.shift0,js
+two6 two.sided 0.8  R=[-1,1] 0.971429  js=[-1,1] {"two.shift":0.957143,"two.orig":1,"two.shift0":0.971429}  two.shift0
+two6 two.sided 0.9  R=[-1,1] 0.971429  js=[-1,1] {"two.shift":0.957143,"two.orig":1,"two.shift0":0.971429}  two.shift0
+two6 two.sided 0.95  R=[-1,2] 1.000000  js=[-1,2] {"two.shift":0.971429,"two.orig":1,"two.shift0":1}  two.orig,two.shift0
+two6 less 0.8  R=[-Infinity,1] 0.871429  js=[-Infinity,1] {"two.shift":0.871429,"two.orig":0.942857,"two.shift0":0.871429}  two.shift,two.shift0,js
+two6 less 0.9  R=[-Infinity,1] 0.971429  js=[-Infinity,1] {"two.shift":0.971429,"two.orig":1,"two.shift0":0.971429}  two.shift,two.shift0,js
+two6 less 0.95  R=[-Infinity,1] 0.971429  js=[-Infinity,1] {"two.shift":0.971429,"two.orig":1,"two.shift0":0.971429}  two.shift,two.shift0,js
+two6 greater 0.8  R=[-1,Infinity] 0.857143  js=[-1,Infinity] {"two.shift":0.857143,"two.orig":0.942857,"two.shift0":0.857143}  two.shift,two.shift0,js
+two6 greater 0.9  R=[-1,Infinity] 1.000000  js=[-1,Infinity] {"two.shift":0.985714,"two.orig":1,"two.shift0":1}  two.orig,two.shift0
+two6 greater 0.95  R=[-1,Infinity] 1.000000  js=[-1,Infinity] {"two.shift":0.985714,"two.orig":1,"two.shift0":1}  two.orig,two.shift0
+two7 two.sided 0.8  R=[0,6] 0.828671  js=[0,6] {"two.shift":0.828671,"two.orig":0.81789,"two.shift0":0.828671}  two.shift,two.shift0,js
+two7 two.sided 0.9  R=[-1,6] 0.909674  js=[-1,6] {"two.shift":0.909674,"two.orig":0.906177,"two.shift0":0.909674}  two.shift,two.shift0,js
+two7 two.sided 0.95  R=[-3,7] 0.961538  js=[-3,7] {"two.shift":0.961538,"two.orig":0.964744,"two.shift0":0.961538}  two.shift,two.shift0,js
+two7 less 0.8  R=[-Infinity,5] 0.817016  js=[-Infinity,5] {"two.shift":0.817016,"two.orig":0.808858,"two.shift0":0.817016}  two.shift,two.shift0,js
+two7 less 0.9  R=[-Infinity,6] 0.926573  js=[-Infinity,6] {"two.shift":0.926573,"two.orig":0.919289,"two.shift0":0.926573}  two.shift,two.shift0,js
+two7 less 0.95  R=[-Infinity,6] 0.955711  js=[-Infinity,6] {"two.shift":0.955711,"two.orig":0.953089,"two.shift0":0.955711}  two.shift,two.shift0,js
+two7 greater 0.8  R=[0,Infinity] 0.844697  js=[0,Infinity] {"two.shift":0.844697,"two.orig":0.844697,"two.shift0":0.844697}  two.shift,two.orig,two.shift0,js
+two7 greater 0.9  R=[0,Infinity] 0.902098  js=[0,Infinity] {"two.shift":0.902098,"two.orig":0.898601,"two.shift0":0.902098}  two.shift,two.shift0,js
+two7 greater 0.95  R=[-1,Infinity] 0.953963  js=[-1,Infinity] {"two.shift":0.953963,"two.orig":0.953089,"two.shift0":0.953963}  two.shift,two.shift0,js
+two8 two.sided 0.8  R=[-6,0] 0.865079  js=[-6,0] {"two.shift":0.865079,"two.orig":0.857143,"two.shift0":0.865079}  two.shift,two.shift0,js
+two8 two.sided 0.9  R=[-6,1] 0.928571  js=[-6,1] {"two.shift":0.928571,"two.orig":0.920635,"two.shift0":0.928571}  two.shift,two.shift0,js
+two8 two.sided 0.95  R=[-7,1] 0.952381  js=[-7,1] {"two.shift":0.952381,"two.orig":0.944444,"two.shift0":0.952381}  two.shift,two.shift0,js
+two8 less 0.8  R=[-Infinity,-1] 0.801587  js=[-Infinity,-1] {"two.shift":0.801587,"two.orig":0.785714,"two.shift0":0.801587}  two.shift,two.shift0,js
+two8 less 0.9  R=[-Infinity,0] 0.912698  js=[-Infinity,0] {"two.shift":0.912698,"two.orig":0.912698,"two.shift0":0.912698}  two.shift,two.orig,two.shift0,js
+two8 less 0.95  R=[-Infinity,1] 0.976190  js=[-Infinity,1] {"two.shift":0.97619,"two.orig":0.97619,"two.shift0":0.97619}  two.shift,two.orig,two.shift0,js
+two8 greater 0.8  R=[-6,Infinity] 0.865079  js=[-6,Infinity] {"two.shift":0.865079,"two.orig":0.849206,"two.shift0":0.865079}  two.shift,two.shift0,js
+two8 greater 0.9  R=[-6,Infinity] 0.952381  js=[-6,Infinity] {"two.shift":0.952381,"two.orig":0.944444,"two.shift0":0.952381}  two.shift,two.shift0,js
+two8 greater 0.95  R=[-6,Infinity] 0.952381  js=[-6,Infinity] {"two.shift":0.952381,"two.orig":0.944444,"two.shift0":0.952381}  two.shift,two.shift0,js
+one1 two.sided 0.8  R=[0.5,2.5] 0.875000  js=[0.5,2.5] {"one0.shift":0.84375,"one0.orig":0.875,"one0.shift0":0.84375,"oneDrop.shift":0.84375,"oneDrop.orig":0.875,"oneDrop.shift0":0.84375}  one0.orig,oneDrop.orig
+one1 two.sided 0.9  R=[0,3] 0.968750  js=[-1,3] {"one0.shift":0.9375,"one0.orig":0.9375,"one0.shift0":1,"oneDrop.shift":0.9375,"oneDrop.orig":0.9375,"oneDrop.shift0":1}  CI≠js
+one1 two.sided 0.95  R=[-1,Infinity] 1.000000  js=[-Infinity,Infinity] {"one0.shift":1,"one0.orig":1,"one0.shift0":1,"oneDrop.shift":1,"oneDrop.orig":1,"oneDrop.shift0":1}  CI≠js,one0.shift,one0.orig,one0.shift0,oneDrop.shift,oneDrop.orig,oneDrop.shift0,js
+one1 less 0.8  R=[-Infinity,2] 0.812500  js=[-Infinity,2] {"one0.shift":0.8125,"one0.orig":0.8125,"one0.shift0":0.8125,"oneDrop.shift":0.8125,"oneDrop.orig":0.8125,"oneDrop.shift0":0.8125}  one0.shift,one0.orig,one0.shift0,oneDrop.shift,oneDrop.orig,oneDrop.shift0,js
+one1 less 0.9  R=[-Infinity,2.5] 0.937500  js=[-Infinity,2.5] {"one0.shift":0.9375,"one0.orig":0.96875,"one0.shift0":0.9375,"oneDrop.shift":0.9375,"oneDrop.orig":0.96875,"oneDrop.shift0":0.9375}  one0.shift,one0.shift0,oneDrop.shift,oneDrop.shift0,js
+one1 less 0.95  R=[-Infinity,3] 1.000000  js=[-Infinity,3] {"one0.shift":0.96875,"one0.orig":0.96875,"one0.shift0":1,"oneDrop.shift":0.96875,"oneDrop.orig":0.96875,"oneDrop.shift0":1}  one0.shift0,oneDrop.shift0
+one1 greater 0.8  R=[1,Infinity] 0.812500  js=[0.5,Infinity] {"one0.shift":0.84375,"one0.orig":0.875,"one0.shift0":0.84375,"oneDrop.shift":0.84375,"oneDrop.orig":0.875,"oneDrop.shift0":0.84375}  CI≠js
+one1 greater 0.9  R=[0.5,Infinity] 0.937500  js=[0.5,Infinity] {"one0.shift":0.90625,"one0.orig":0.90625,"one0.shift0":0.90625,"oneDrop.shift":0.90625,"oneDrop.orig":0.90625,"oneDrop.shift0":0.90625}  
+one1 greater 0.95  R=[0,Infinity] 0.968750  js=[-1,Infinity] {"one0.shift":0.96875,"one0.orig":0.96875,"one0.shift0":1,"oneDrop.shift":0.96875,"oneDrop.orig":0.96875,"oneDrop.shift0":1}  CI≠js,one0.shift,one0.orig,oneDrop.shift,oneDrop.orig,js
+one2 two.sided 0.8  R=[1,3] 0.843750  js=[1,3] {"one0.shift":0.875,"one0.orig":0.890625,"one0.shift0":0.875,"oneDrop.shift":0.875,"oneDrop.orig":0.875,"oneDrop.shift0":0.875}  
+one2 two.sided 0.9  R=[1,3] 0.921875  js=[1,3] {"one0.shift":0.90625,"one0.orig":0.90625,"one0.shift0":0.90625,"oneDrop.shift":0.90625,"oneDrop.orig":0.9375,"oneDrop.shift0":0.90625}  
+one2 two.sided 0.95  R=[0.5,4] 0.984375  js=[0,4] {"one0.shift":0.96875,"one0.orig":0.96875,"one0.shift0":1,"oneDrop.shift":0.96875,"oneDrop.orig":0.96875,"oneDrop.shift0":1}  CI≠js
+one2 less 0.8  R=[-Infinity,2.5] 0.843750  js=[-Infinity,2.5] {"one0.shift":0.84375,"one0.orig":0.859375,"one0.shift0":0.84375,"oneDrop.shift":0.84375,"oneDrop.orig":0.6875,"oneDrop.shift0":0.84375}  one0.shift,one0.shift0,oneDrop.shift,oneDrop.shift0,js
+one2 less 0.9  R=[-Infinity,3] 0.921875  js=[-Infinity,3] {"one0.shift":0.921875,"one0.orig":0.9375,"one0.shift0":0.921875,"oneDrop.shift":0.921875,"oneDrop.orig":0.875,"oneDrop.shift0":0.921875}  one0.shift,one0.shift0,oneDrop.shift,oneDrop.shift0,js
+one2 less 0.95  R=[-Infinity,3] 0.953125  js=[-Infinity,3] {"one0.shift":0.953125,"one0.orig":0.953125,"one0.shift0":0.953125,"oneDrop.shift":0.953125,"oneDrop.orig":0.9375,"oneDrop.shift0":0.953125}  one0.shift,one0.orig,one0.shift0,oneDrop.shift,oneDrop.shift0,js
+one2 greater 0.8  R=[1.5,Infinity] 0.828125  js=[1.5,Infinity] {"one0.shift":0.84375,"one0.orig":0.859375,"one0.shift0":0.84375,"oneDrop.shift":0.84375,"oneDrop.orig":1,"oneDrop.shift0":0.84375}  
+one2 greater 0.9  R=[1,Infinity] 0.921875  js=[1,Infinity] {"one0.shift":0.953125,"one0.orig":0.953125,"one0.shift0":0.953125,"oneDrop.shift":0.953125,"oneDrop.orig":1,"oneDrop.shift0":0.953125}  
+one2 greater 0.95  R=[1,Infinity] 0.968750  js=[1,Infinity] {"one0.shift":0.953125,"one0.orig":0.953125,"one0.shift0":0.953125,"oneDrop.shift":0.953125,"oneDrop.orig":1,"oneDrop.shift0":0.953125}  
+one3 two.sided 0.8  R=[1,4] 0.882813  js=[1,4] {"one0.shift":0.84375,"one0.orig":0.859375,"one0.shift0":0.84375,"oneDrop.shift":0.84375,"oneDrop.orig":0.859375,"oneDrop.shift0":0.84375}  
+one3 two.sided 0.9  R=[1,4.5] 0.921875  js=[0.5,4.5] {"one0.shift":0.929688,"one0.orig":0.921875,"one0.shift0":0.929688,"oneDrop.shift":0.929688,"oneDrop.orig":0.921875,"oneDrop.shift0":0.929688}  CI≠js,one0.orig,oneDrop.orig
+one3 two.sided 0.95  R=[0.5,5] 0.953125  js=[-0.5,5] {"one0.shift":0.960938,"one0.orig":0.96875,"one0.shift0":0.960938,"oneDrop.shift":0.960938,"oneDrop.orig":0.96875,"oneDrop.shift0":0.960938}  CI≠js
+one3 less 0.8  R=[-Infinity,3.5] 0.812500  js=[-Infinity,3.5] {"one0.shift":0.8125,"one0.orig":0.828125,"one0.shift0":0.8125,"oneDrop.shift":0.8125,"oneDrop.orig":0.828125,"oneDrop.shift0":0.8125}  one0.shift,one0.shift0,oneDrop.shift,oneDrop.shift0,js
+one3 less 0.9  R=[-Infinity,4] 0.929688  js=[-Infinity,4] {"one0.shift":0.929688,"one0.orig":0.929688,"one0.shift0":0.929688,"oneDrop.shift":0.929688,"oneDrop.orig":0.929688,"oneDrop.shift0":0.929688}  one0.shift,one0.orig,one0.shift0,oneDrop.shift,oneDrop.orig,oneDrop.shift0,js
+one3 less 0.95  R=[-Infinity,4.5] 0.968750  js=[-Infinity,4.5] {"one0.shift":0.96875,"one0.orig":0.960938,"one0.shift0":0.96875,"oneDrop.shift":0.96875,"oneDrop.orig":0.960938,"oneDrop.shift0":0.96875}  one0.shift,one0.shift0,oneDrop.shift,oneDrop.shift0,js
+one3 greater 0.8  R=[1.5,Infinity] 0.843750  js=[1.5,Infinity] {"one0.shift":0.835938,"one0.orig":0.828125,"one0.shift0":0.835938,"oneDrop.shift":0.835938,"oneDrop.orig":0.828125,"oneDrop.shift0":0.835938}  
+one3 greater 0.9  R=[1,Infinity] 0.953125  js=[1,Infinity] {"one0.shift":0.914063,"one0.orig":0.929688,"one0.shift0":0.914063,"oneDrop.shift":0.914063,"oneDrop.orig":0.929688,"oneDrop.shift0":0.914063}  
+one3 greater 0.95  R=[1,Infinity] 0.953125  js=[0.5,Infinity] {"one0.shift":0.960938,"one0.orig":0.960938,"one0.shift0":0.960938,"oneDrop.shift":0.960938,"oneDrop.orig":0.960938,"oneDrop.shift0":0.960938}  CI≠js
+one4 two.sided 0.8  R=[1.5,3] 0.875000  js=[1,3] {"one0.shift":0.875,"one0.orig":0.875,"one0.shift0":0.9375,"oneDrop.shift":0.875,"oneDrop.orig":0.875,"oneDrop.shift0":0.9375}  CI≠js,one0.shift,one0.orig,oneDrop.shift,oneDrop.orig,js
+one4 two.sided 0.9  R=[1,Infinity] 1.000000  js=[-Infinity,Infinity] {"one0.shift":1,"one0.orig":1,"one0.shift0":1,"oneDrop.shift":1,"oneDrop.orig":1,"oneDrop.shift0":1}  CI≠js,one0.shift,one0.orig,one0.shift0,oneDrop.shift,oneDrop.orig,oneDrop.shift0,js
+one4 two.sided 0.95  R=[1,Infinity] 1.000000  js=[-Infinity,Infinity] {"one0.shift":1,"one0.orig":1,"one0.shift0":1,"oneDrop.shift":1,"oneDrop.orig":1,"oneDrop.shift0":1}  CI≠js,one0.shift,one0.orig,one0.shift0,oneDrop.shift,oneDrop.orig,oneDrop.shift0,js
+one4 less 0.8  R=[-Infinity,3] 0.937500  js=[-Infinity,3] {"one0.shift":0.9375,"one0.orig":0.9375,"one0.shift0":0.9375,"oneDrop.shift":0.9375,"oneDrop.orig":0.9375,"oneDrop.shift0":0.9375}  one0.shift,one0.orig,one0.shift0,oneDrop.shift,oneDrop.orig,oneDrop.shift0,js
+one4 less 0.9  R=[-Infinity,3] 0.937500  js=[-Infinity,3] {"one0.shift":0.9375,"one0.orig":0.9375,"one0.shift0":0.9375,"oneDrop.shift":0.9375,"oneDrop.orig":0.9375,"oneDrop.shift0":0.9375}  one0.shift,one0.orig,one0.shift0,oneDrop.shift,oneDrop.orig,oneDrop.shift0,js
+one4 less 0.95  R=[-Infinity,Infinity] 1.000000  js=[-Infinity,Infinity] {"one0.shift":1,"one0.orig":1,"one0.shift0":1,"oneDrop.shift":1,"oneDrop.orig":1,"oneDrop.shift0":1}  one0.shift,one0.orig,one0.shift0,oneDrop.shift,oneDrop.orig,oneDrop.shift0,js
+one4 greater 0.8  R=[2,Infinity] 0.875000  js=[2,Infinity] {"one0.shift":0.8125,"one0.orig":0.8125,"one0.shift0":0.8125,"oneDrop.shift":0.8125,"oneDrop.orig":0.8125,"oneDrop.shift0":0.8125}  
+one4 greater 0.9  R=[1.5,Infinity] 0.937500  js=[1,Infinity] {"one0.shift":0.9375,"one0.orig":0.9375,"one0.shift0":1,"oneDrop.shift":0.9375,"oneDrop.orig":0.9375,"oneDrop.shift0":1}  CI≠js,one0.shift,one0.orig,oneDrop.shift,oneDrop.orig,js
+one4 greater 0.95  R=[1,Infinity] 1.000000  js=[-Infinity,Infinity] {"one0.shift":1,"one0.orig":1,"one0.shift0":1,"oneDrop.shift":1,"oneDrop.orig":1,"oneDrop.shift0":1}  CI≠js,one0.shift,one0.orig,one0.shift0,oneDrop.shift,oneDrop.orig,oneDrop.shift0,js
+one5 two.sided 0.8  R=[1.5,3.5] 0.875000  js=[0.5,3.5] {"one0.shift":0.859375,"one0.orig":0.890625,"one0.shift0":0.859375,"oneDrop.shift":0.859375,"oneDrop.orig":0.890625,"oneDrop.shift0":0.859375}  CI≠js
+one5 two.sided 0.9  R=[0.5,4] 0.937500  js=[0.5,4] {"one0.shift":0.921875,"one0.orig":0.9375,"one0.shift0":0.921875,"oneDrop.shift":0.921875,"oneDrop.orig":0.9375,"oneDrop.shift0":0.921875}  one0.orig,oneDrop.orig
+one5 two.sided 0.95  R=[0.5,5] 0.984375  js=[-1,5] {"one0.shift":0.96875,"one0.orig":0.96875,"one0.shift0":1,"oneDrop.shift":0.96875,"oneDrop.orig":0.96875,"oneDrop.shift0":1}  CI≠js
+one5 less 0.8  R=[-Infinity,3.5] 0.843750  js=[-Infinity,3.5] {"one0.shift":0.84375,"one0.orig":0.875,"one0.shift0":0.84375,"oneDrop.shift":0.84375,"oneDrop.orig":0.875,"oneDrop.shift0":0.84375}  one0.shift,one0.shift0,oneDrop.shift,oneDrop.shift0,js
+one5 less 0.9  R=[-Infinity,3.5] 0.937500  js=[-Infinity,3.5] {"one0.shift":0.9375,"one0.orig":0.921875,"one0.shift0":0.9375,"oneDrop.shift":0.9375,"oneDrop.orig":0.921875,"oneDrop.shift0":0.9375}  one0.shift,one0.shift0,oneDrop.shift,oneDrop.shift0,js
+one5 less 0.95  R=[-Infinity,4] 0.953125  js=[-Infinity,4] {"one0.shift":0.953125,"one0.orig":0.96875,"one0.shift0":0.953125,"oneDrop.shift":0.953125,"oneDrop.orig":0.96875,"oneDrop.shift0":0.953125}  one0.shift,one0.shift0,oneDrop.shift,oneDrop.shift0,js
+one5 greater 0.8  R=[2,Infinity] 0.875000  js=[2,Infinity] {"one0.shift":0.859375,"one0.orig":0.859375,"one0.shift0":0.859375,"oneDrop.shift":0.859375,"oneDrop.orig":0.859375,"oneDrop.shift0":0.859375}  
+one5 greater 0.9  R=[1.5,Infinity] 0.937500  js=[0.5,Infinity] {"one0.shift":0.921875,"one0.orig":0.96875,"one0.shift0":0.921875,"oneDrop.shift":0.921875,"oneDrop.orig":0.96875,"oneDrop.shift0":0.921875}  CI≠js
+one5 greater 0.95  R=[0.5,Infinity] 0.984375  js=[0.5,Infinity] {"one0.shift":0.96875,"one0.orig":0.96875,"one0.shift0":0.96875,"oneDrop.shift":0.96875,"oneDrop.orig":0.96875,"oneDrop.shift0":0.96875}  
+one6 two.sided 0.8  R=[0.5,2.5] 0.855469  js=[0.5,2.5] {"one0.shift":0.859375,"one0.orig":0.859375,"one0.shift0":0.859375,"oneDrop.shift":0.859375,"oneDrop.orig":0.765625,"oneDrop.shift0":0.859375}  
+one6 two.sided 0.9  R=[0,3] 0.933594  js=[0,3] {"one0.shift":0.957031,"one0.orig":0.960938,"one0.shift0":0.957031,"oneDrop.shift":0.957031,"oneDrop.orig":0.921875,"oneDrop.shift0":0.957031}  
+one6 two.sided 0.95  R=[0,3] 0.964844  js=[0,3] {"one0.shift":0.957031,"one0.orig":0.960938,"one0.shift0":0.957031,"oneDrop.shift":0.957031,"oneDrop.orig":0.921875,"oneDrop.shift0":0.957031}  
+one6 less 0.8  R=[-Infinity,2] 0.847656  js=[-Infinity,2] {"one0.shift":0.847656,"one0.orig":0.839844,"one0.shift0":0.847656,"oneDrop.shift":0.847656,"oneDrop.orig":0.5625,"oneDrop.shift0":0.847656}  one0.shift,one0.shift0,oneDrop.shift,oneDrop.shift0,js
+one6 less 0.9  R=[-Infinity,2.5] 0.929688  js=[-Infinity,2.5] {"one0.shift":0.929688,"one0.orig":0.929688,"one0.shift0":0.929688,"oneDrop.shift":0.929688,"oneDrop.orig":0.765625,"oneDrop.shift0":0.929688}  one0.shift,one0.orig,one0.shift0,oneDrop.shift,oneDrop.shift0,js
+one6 less 0.95  R=[-Infinity,3] 0.976563  js=[-Infinity,3] {"one0.shift":0.976563,"one0.orig":0.976563,"one0.shift0":0.976563,"oneDrop.shift":0.976563,"oneDrop.orig":0.921875,"oneDrop.shift0":0.976563}  one0.shift,one0.orig,one0.shift0,oneDrop.shift,oneDrop.shift0,js
+one6 greater 0.8  R=[1,Infinity] 0.875000  js=[1,Infinity] {"one0.shift":0.847656,"one0.orig":0.839844,"one0.shift0":0.847656,"oneDrop.shift":0.847656,"oneDrop.orig":1,"oneDrop.shift0":0.847656}  
+one6 greater 0.9  R=[0.5,Infinity] 0.925781  js=[0.5,Infinity] {"one0.shift":0.929688,"one0.orig":0.929688,"one0.shift0":0.929688,"oneDrop.shift":0.929688,"oneDrop.orig":1,"oneDrop.shift0":0.929688}  
+one6 greater 0.95  R=[0,Infinity] 0.957031  js=[0,Infinity] {"one0.shift":0.980469,"one0.orig":0.984375,"one0.shift0":0.980469,"oneDrop.shift":0.980469,"oneDrop.orig":1,"oneDrop.shift0":0.980469}  
+tally of 126: {"two.shift":62,"two.orig":20,"two.shift0":72,"js":86,"one0.orig":18,"oneDrop.orig":15,"one0.shift":24,"one0.shift0":22,"oneDrop.shift":24,"oneDrop.shift0":22}
