@@ -995,7 +995,7 @@
       "found": "2026-11-30",
       "drafted": "2026-12-01",
       "sent": "2026-12-06",
-      "lastChecked": "2026-11-30",
+      "lastChecked": "2026-12-11",
       "resolved": null
     },
     "drafts": [],
@@ -1042,7 +1042,15 @@
       "ref": "PR#19404",
       "url": "https://bugs.r-project.org/show_bug.cgi?id=19404",
       "text": "differences/reports/sent/R018-2026-12-06.md"
-    }
+    },
+    "correspondence": [
+      {
+        "on": "2026-12-11",
+        "from": "maintainer",
+        "summary": "Torsten Hothorn: conf.level is the achieved level, measured under the null distribution given by the pattern of ties of the original data; for c(1, 2, 3) vs c(3, 4, 5) the tail beyond -4 is 0 there, so 1 is right. Checked in 1.44.2 (experiments/r018-144): true for that example, but x = c(1, 2, 2, 4), y = c(2, 3, 5, 5) at 0.95 gives level 1 where that distribution has 2/70 beyond the ends; a reply with this case is drafted (experiments/r018-144/reply-draft.md), to be checked by the outside reader and sent by the user.",
+        "url": "https://bugs.r-project.org/show_bug.cgi?id=19404"
+      }
+    ]
   },
   {
     "id": "R019",

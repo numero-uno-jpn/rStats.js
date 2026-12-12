@@ -571,9 +571,10 @@ function ranksAndKey(v: readonly number[]): { ranks: number[]; key: string } {
  * midpoint has upperP > a' + 10 eps (-Inf where already A_1 - 1 has), with the tail of the last rejected point; the
  * upper end likewise from the top with lowerP. The distribution is rebuilt for each multiset of scores (cached).
  *
- * An end at A_1 (A_K) is reported with the tail rejected there, at A_1 - 1 (A_K + 1). R 4.6.2 reports 0, which overstates
- * the level (wilcox.test(c(1, 2, 3), c(3, 4, 5), conf.int = TRUE, alternative = "greater", conf.level = 0.92) gives
- * level 1 where 0.95 is achieved; docs/differences-from-r.md)
+ * An end at A_1 (A_K) is reported with the tail rejected there, at A_1 - 1 (A_K + 1), as the ends inside. R 4.6.2 takes
+ * 0 there. Its maintainer measures the level under the null distribution of the original data's ties (PR#19404), which
+ * gives 0 for c(1, 2, 3) vs c(3, 4, 5) but 1/70 on each side for x = c(1, 2, 2, 4), y = c(2, 3, 5, 5), where R still
+ * reports 1 at conf.level 0.95; here 0.9714 (experiments/r018-144, docs/differences-from-r.md)
  */
 function conditionalCI(
   A: readonly number[],

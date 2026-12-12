@@ -6181,8 +6181,8 @@
       },
       "version": null,
       "text": {
-        "en": "| `wilcox.test(x, y, conf.int = TRUE)`, exact with ties (the conditional interval of R 4.6) | an end at the first or last difference is reported with tail 0, which overstates the level: `wilcox.test(c(1, 2, 3), c(3, 4, 5), conf.int = TRUE, alternative = \"greater\", conf.level = 0.92)` gives [-4, Inf] at level 1 | the same ends, with the tail rejected beyond them (P(W >= 9) = 1/20 below -4): level 0.95 (the test compares both rules with exact counts) |",
-        "ja": "| `wilcox.test(x, y, conf.int = TRUE)` の正確法で、同順位がある場合 (R 4.6 の条件付き区間) | 最初や最後の差にある端の裾を 0 と報告し、水準を過大にする: `wilcox.test(c(1, 2, 3), c(3, 4, 5), conf.int = TRUE, alternative = \"greater\", conf.level = 0.92)` は水準 1 の [-4, Inf] | 端は同じで、その外で棄却した確率を裾とする (-4 より下では P(W >= 9) = 1/20): 水準 0.95 (テストで両方の規則を正確な数え上げと比べる) |"
+        "en": "| `wilcox.test(x, y, conf.int = TRUE)`, exact with ties (the conditional interval of R 4.6) | an end at the first or last difference is reported with tail 0, also where the null distribution of the original data's ties gives the tail beyond it a positive probability: `x = c(1, 2, 2, 4)`, `y = c(2, 3, 5, 5)` at 0.95 gives [-4, 2] at level 1, where W = 16 and W = 0 each have probability 1/70 under the original scores (1, 3, 3, 3, 5, 6, 7.5, 7.5). Where the original distribution cannot reach the statistic beyond the end (`c(1, 2, 3)` vs `c(3, 4, 5)`, the first report), 1 is the maintainer's reading (PR#19404) | the same ends, with the tails rejected beyond them, as R takes them for ends inside: 0.9714 for the example, 0.95 for `c(1, 2, 3)` vs `c(3, 4, 5)` at 0.92 (the test compares the rules with exact counts; experiments/r018-144: 72 designed cases in which R's level is always this rule with 0 at the outer ends) |",
+        "ja": "| `wilcox.test(x, y, conf.int = TRUE)` の正確法で、同順位がある場合 (R 4.6 の条件付き区間) | 最初や最後の差にある端の裾を 0 と報告する。元のデータの同順位の形の帰無分布でもその外の裾に正の確率がある場合も同じ: `x = c(1, 2, 2, 4)`、`y = c(2, 3, 5, 5)` の 0.95 は水準 1 の [-4, 2]。元の得点 (1, 3, 3, 3, 5, 6, 7.5, 7.5) では W = 16 と W = 0 の確率がそれぞれ 1/70。元の分布が端の外の統計量に届かない場合 (最初の報告の `c(1, 2, 3)` と `c(3, 4, 5)`) は、1 が保守者の読み (PR#19404) | 端は同じで、その外で棄却した裾を、R が内側の端で使うのと同じ形で: この例は 0.9714、`c(1, 2, 3)` と `c(3, 4, 5)` の 0.92 は 0.95 (テストで規則を正確な数え上げと比べる。experiments/r018-144: 設計した 72 件で R の水準は常に、この規則の外側の端を 0 にしたもの) |"
       },
       "functions": [],
       "rFunctions": [
@@ -6196,13 +6196,15 @@
       "classSource": "manual",
       "bug": {
         "verdict": "confirmed",
-        "basis": "an outside reading of the source (issue #579, round 2, 2026-11-30: R 4.6.2 Patched and R-devel r91005, the current CRAN versions): a bug (see the comment for R018)"
+        "basis": "an outside reading of the source (issue #579, round 2, 2026-11-30: R 4.6.2 Patched and R-devel r91005, the current CRAN versions): a bug (see the comment for R018); 2026-12-12 (1.44.2): the maintainer's answer (the level is measured under the original data's null distribution) explains the first example but not x = c(1, 2, 2, 4), y = c(2, 3, 5, 5), where that distribution gives 2/70 beyond the ends and R reports 1 (experiments/r018-144)"
       },
       "reports": [
         "R018"
       ],
       "evidence": [
-        "experiments/issue579-log.md"
+        "experiments/issue579-log.md",
+        "experiments/r018-144/compare-out.txt",
+        "experiments/r018-144/reply-check.txt"
       ],
       "followUp": [],
       "review": {
