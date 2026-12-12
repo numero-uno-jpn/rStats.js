@@ -360,9 +360,9 @@
     "ja": "総標本サイズです。標本サイズを求める場合は null または省略します。"
   },
   "EpiOptions.nfractional#summary": {
-    "hash": "e4315dfef87f",
-    "en": "Round each group size up separately. Default false.",
-    "ja": "各群の標本サイズを個別に切り上げます。既定値は false です。"
+    "hash": "1632c358481b",
+    "en": "`true`: the group sizes as computed, not rounded (fractional). Default `false`: whole group sizes, each rounded\nup (with `n` given, the control group's size rounded up and the rest of `n` the treatment group's).",
+    "ja": "`true`: 各群の標本サイズを計算したまま、丸めずに (端数のまま) 返します。既定値 `false`: 各群の標本サイズを整数に\n切り上げます (`n` を与えたときは、対照群の大きさを切り上げ、`n` の残りを処置群の大きさにします)。"
   },
   "EpiOptions.power#summary": {
     "hash": "2f82ba5528b6",
@@ -375,9 +375,9 @@
     "ja": "処置群/対照群の割付比です。既定値は 1 です。"
   },
   "EpiOptions.sidedTest#summary": {
-    "hash": "eb2c3c4e6b29",
-    "en": "Number of tails for superiority: 1 or 2. Default 1.",
-    "ja": "優越性検定の片側・両側の別です。1 または 2 を指定します。既定値は 1 です。"
+    "hash": "ef624a715236",
+    "en": "Number of tails of the superiority test: 1 or 2. Default 1. The equivalence and non-inferiority functions do not\nuse it (epiR's have no such argument), but it must still be 1 or 2.",
+    "ja": "優越性検定の片側・両側の別です。1 または 2 を指定します。既定値は 1 です。同等性と非劣性の関数はこれを使いません\n(epiR のそれらの関数にはこの引数がありません) が、1 か 2 でなければなりません。"
   },
   "EpiOptions.type#summary": {
     "hash": "825bd397b3a7",
@@ -590,9 +590,9 @@
     "ja": "無益性の境界の指数です (Pocock の 0 から O'Brien-Fleming の 0.5)。省略すると無益性の境界はありません。"
   },
   "GsdesignOptions.power#summary": {
-    "hash": "105b2e24d21b",
-    "en": "The power, in (0, 1). Default `0.8`.",
-    "ja": "検出力で、(0, 1) の値です。既定は `0.8`。"
+    "hash": "ce53eaeff75d",
+    "en": "The power, in (0, 1) and above the one-sided level of the test (`sigLevel / 2` two-sided, `sigLevel` one-sided),\nthe power with no effect. Default `0.8`.",
+    "ja": "検出力で、(0, 1) の値かつ検定の片側の水準 (両側なら `sigLevel / 2`、片側なら `sigLevel`) より大きい値です。片側の水準は\n効果がないときの検出力です。既定は `0.8`。"
   },
   "GsdesignOptions.r#summary": {
     "hash": "3cbbd5a9e8f6",

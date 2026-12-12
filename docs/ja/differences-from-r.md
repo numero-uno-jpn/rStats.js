@@ -23,7 +23,7 @@ R の誤りかどうかの判定・R やパッケージの作者への報告・�
 - [R の誤り](#r-bug) (117)
 - [R が失敗し、rStats.js は値を返す場合](#r-fails) (387)
 - [R が不正確で、rStats.js のほうが真値に近い場合](#r-inaccurate) (223)
-- [意図的な違い](#design-choice) (622)
+- [意図的な違い](#design-choice) (625)
 - [R に合わせた挙動](#matched) (49)
 - [対応していないもの](#unsupported) (34)
 - [補足](#note) (33)
@@ -1465,6 +1465,9 @@ rStats.js が意図して R と違う: 入出力、既定値、より厳しい�
 | D1314 | 1.35.1 | epiR の標本サイズと検出力 | (`epiSsequb`、`epiSssupb`、`epiSsninfb` とそのほかの epiR の標本サイズ, 1.35.1): (0, 1) の外の検出力または alpha、0 以下の r、0 以下、または処理群が 1 以上になるには小さすぎる総 n はエラーですが、epiR は検出力 0 のサイズ、負のサイズ、または NaN を返します。nfractional なしで n を解くとき、rStats.js は各群を整数に切り上げますが、epiR のサイズは一貫しません (454.5 のような半端な値、または r の後に丸めた対照群)。 | R: epiR |
 | D1451 | 1.44.0 | 真の差が帰無仮説の側にあるとき | (`twoSampleProportionEquivalence`、`twoSampleProportionNis`、`twoSampleMeanEquivalence`、`twoSampleMeanNis`、`twoSampleSurvivalEquivalence`、`twoSampleSurvivalNis`、`coxEquivalence`、`coxNis`、1.44.0): TrialSize は真の差とマージンの距離を 2 乗するので、対立仮説が成り立ちえない所 (真の差が帰無仮説の側にある非劣性、真の差がマージンの内にない同等性。ヘルプの `Cox.Equivalence` の例の、0.5 に対する log 2 もそう) でも有限の標本サイズを返します。rStats.js は R の値を、警告 "the true difference is on the null side: no sample size reaches the power" とともに返します (ユーザーの決定、2026-12-11)。 | R: TrialSize |
 | D1452 | 1.44.0 | R が数か NaN を返す所でのエラー | (TrialSize の関数、`mcnemarSampleSize`、`wpRmanova`、`wpCorrelation`、1.44.0): 検出力が有意水準を超えない (alpha と beta がともに 1 に近く、z(1 − alpha) + z(1 − beta) が正でない。R は 2 乗する) とき。WebPower の退化したデザイン: 群間の効果や交互作用で群が 1 つの `wp.rmanova` (R は qf の警告つきの NaN)、n ≤ ng、nm < 2、nscor が [1/(nm − 1), 1] の外。n ≤ 3 + p (R は 0 か NaN) や r の絶対値が 1 を超える `wp.correlation`。どのエラーも原因を示します。r = ±1 では R と同じく検出力の極限を返します。ユーザーの決定 (2026-12-11、Choice 6)。 alpha が 0 か 1 (`wpRmanova`、`wpCorrelation`) と rho0 = ±1 (`wpCorrelation`) もエラーです。R はそこでも検出力を計算します (段階 3)。 | R: TrialSize, WebPower |
+| D1466 | 1.44.3 | 効果がないとき (`f2 = 0`、`f = 0`) に `pwrF2Test` の u か v、`pwrAnovaTest` の k か n を求める場合 | (`pwrF2Test`、`pwrAnovaTest`、1.44.3): 検出力はどの u・v・k・n でも水準に等しいので、rStats.js はほかの pwr の関数と同じく、その量は決まらないとエラーにします (それより前は、検出力が水準に等しいとき探索区間の端を返していました: n 1e9、k 93.43、u と v は1)。pwr は "f() values at end points not of opposite sign" で止まりますが、u だけは検出力の丸めで決まる点で探索が止まります(`pwr.f2.test(v = 50, f2 = 0, power = 0.05)` は u 1.438、v = 20 なら 34.79)。experiments/review1443-tests5-fix1.R (1.44.3)。 | R: pwr |
+| D1467 | 1.44.3 | 根が [0, 1] の外にあるときの `powerTTest` の `sigLevel` の探索 | (`powerTTest`、1.44.3): 値は R と同じ (区間の外へ広げた探索。n 20、delta 1、power 0.99999 で 1.7409678) で、R の power.prop.test がこの場合に出す警告 (`powerPropTest` も同じ) "No significance level [0, 1] can be found to achieve the desired power" を返します。R の power.t.test の警告は、探索の試しの点での分布関数からの "NaNs produced" だけです。それより前は警告なしでした。experiments/review1443-tests5-fix1.R (1.44.3)。 | R: R 本体 |
+| D1468 | 1.44.3 | 検出力が片側の水準以下のときの `gsdesignNormal`・`gsdesignBinomial`・`gsdesignSurvival` | (両側なら `sigLevel / 2`、片側なら `sigLevel`。1.44.3): 効果がないときの検出力がその水準なので、それ以下の検出力にはドリフトが 0 以下、つまり述べた向きの効果がないことが要ります。rStats.js は "'power' must exceed the one-sided significance level" で止まります。それより前は負のドリフトと非常に小さな大きさを返していました (`ifrac` [0.5, 1]、delta 1、検出力 0.01 で 0.548)。clinfun は一貫せず、検出力 0.01 (0.5479446) と片側の 0.02 (0.6944560) では値を返し、0.025 では止まります ("'upper' not specified or contains NA")。experiments/review1443-tests5-fix1.R (1.44.3)。 | R: clinfun |
 
 <a id="design-choice-agreement-reliability-and-factor-analysis"></a>
 

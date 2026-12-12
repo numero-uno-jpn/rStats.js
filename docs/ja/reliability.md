@@ -172,14 +172,14 @@ R の列は R 4.6.2 の **既定の設定** (`nls` の相対の収束判定 1e-5
 <!-- reliability:differences -->
 | 分類 | 件数 |
 |---|---:|
-| 設計上の選択 | 622 |
+| 設計上の選択 | 625 |
 | R が失敗する入力 | 387 |
 | R が不正確 | 223 |
 | R の誤り | 117 |
 | R に合わせた | 49 |
 | 未対応 | 34 |
 | 注記 | 33 |
-| **全体** | 1465 |
+| **全体** | 1468 |
 <!-- /reliability:differences -->
 
 ## 公開した版で見つかった誤り
@@ -191,6 +191,11 @@ R の列は R 4.6.2 の **既定の設定** (`nls` の相対の収束判定 1e-5
 <!-- reliability:bugs -->
 | 番号 | 内容 | 重さ | 入った版 | 直した版 | 見つけ方 |
 |---|---|---|---|---|---|
+| TS20 | 解く量にならないサンプルサイズ・検出力の選択肢 (`strict`・`tol`・`alpha`・`r`・`sidedTest`・`nfractional`・powerPaired2x2 の `sigLevel`・gsdesign の `r`・`sd`・`probability` など) の null が既定値になり、`wpRmanova` の alpha の null は power NaN を返した。今はエラー。`sidedTest` の 1・2 以外はエラーにし、`nfractional` の TSDoc が挙動と逆だったのを直した | 中 | 0.10.0 | 1.44.3 | 独立レビュー |
+| TS19 | sigLevel を解く `powerTTest` が 1 を超える値を警告なしで返した。今は power.prop.test の警告 (D1467)。片側の水準以下の power の `gsdesign` が極端に小さいサンプルサイズを返した。今はエラー (D1468) | 中 | 0.10.0 | 1.44.3 | 独立レビュー |
+| TS18 | `n` を与えて power を求める `epiSsninfb`・`epiSsninfc` が、真の差が帰無の側にあるとき "Target power is not reachable" で止まった。epiR は power を返す | 中 | 1.5.0 | 1.44.3 | 独立レビュー |
+| TS17 | power が alpha 以下のとき、`wpRmanova` が n を解いて n = 2.008 を返した (その n での検出力は 0.05。ng の直上で検出力が 0 に跳ぶ所を根と取った)。今は WebPower と同じくエラー | 高 | 1.44.0 | 1.44.3 | 独立レビュー |
+| TS16 | 効果 0 で power が水準に等しいとき、`pwrAnovaTest` (n・k を解く) と `pwrF2Test` (u・v を解く) が探索区間の端 (n = 1e9、k = 93.4、u = v = 1) を返した。今は他の pwr の関数と同じくエラー (D1466) | 高 | 0.10.0 | 1.44.3 | 独立レビュー |
 | TS15 | ROC の関数で null を渡した選択肢 (`correct`・`confLevel`・`bootN`・`bootStratified`・`bestWeights`・`smoothRoc` の `n`・timeROC の `iid`・`cause`・`level` など) が黙って既定値になり、文字列の選択肢 (`method`・`alternative`・`focus`) の null は共通の補助関数で素の TypeError になった。今はどれも選択肢の名前を言うエラー | 中 | 1.19.0 | 1.44.3 | 独立レビュー |
 | TS14 | `timeROCCompare`・`timeROCAucDiff` が、マーカーの欠損で落とした行の時刻と状態が同じなら 2 つの当てはめを同じ対象と見なし、違う対象の iid の項を引き算した。今は残した行が違えばエラー (D1465) | 高 | 1.19.0 | 1.44.3 | 独立レビュー |
 | TS13 | クラスごとのスコアの列を渡した `multiclassRoc` で、null のスコアが 0 になり、どれか 1 列に欠損のある行を全部の対から落とした (pROC はその列を使う曲線からだけ落とす) | 高 | 1.35.0 | 1.44.3 | 独立レビュー |

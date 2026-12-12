@@ -216,3 +216,18 @@
   - W5・W6: 数は naNumber、論理値・文字列は rejectNullOptions、matchChoice・matchAlternative は null で選択肢の名前を言う
     RangeError (undefined の既定値と既存の文は変えない。ROC 以外の約 80 か所は名前を渡していないので 'arg')。
   - 台帳 TS12〜TS15。全体の試験 Node 24 通過 (12851 件)、Node 22 は既知の 4 件だけ。
+
+## 13. 検定 (サンプルサイズと検出力) (2026-12-13、セッション 79)
+- 範囲: sampleSize・pwr・trialSize・sampleSizeExtra・power・gsdesign・webPower・selectionDesign (約 5100 行)。
+  報告 experiments/review1443-tests5.md、土台 8aafaf92 (依頼文の土台を私が書き間違え、送り直した)。null が「解く量」の
+  所は所見にしないと依頼に書いた。
+- 報告 (エージェント約 21 万 token): 確認済み 8 件 (高 2・中 4・低 2)。私も X1・X2・X4 を再現。
+- 修正 (別のエージェント約 19 万 token、test/tests1443e.test.ts 15 件、修正前で 14 件落ちる):
+  - X1: pwrAnovaTest の k・n、pwrF2Test の u・v を solveSize に (効果 0 はエラー)、D1466 (pwr の u の 1.438)。
+  - X2: wpRmanova の n は target > alpha と |g(root)| ≤ 1e-8 を要求。X3: 非劣性の到達の確かめは n を解くときだけ。
+  - X4: powerTTest の sigLevel が [0, 1] の外で power.prop.test の警告、D1467 (fuzz1351-tests-Bpower の KNOWN に 1 件)。
+  - X5・X6: 解かない選択肢の null はエラー (報告にない gsdesignBinomial の pooledVariance・epiSssimpleestb/c も)。
+  - X7: gsdesign の power ≤ 片側の水準はエラー、D1468。X8: nfractional の TSDoc、sidedTest の検査。
+  - option-keys.mjs --write で SSIZE_PAIRED2X2_KEYS の並びだけ変わった (中身は同じ)。
+  - 残り: wpRmanova の power 0.0501 は WebPower がエラー、rStats.js は本当の根 2.0226 (前からの違い)。
+  - 台帳 TS16〜TS20。全体の試験 Node 24 通過 (12866 件)、Node 22 は既知の 4 件だけ。

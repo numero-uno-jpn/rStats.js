@@ -19,6 +19,7 @@
 
 // generated: na-normalize.mjs (import)
 import { naNumber, naNumbers } from "../internal/missing.js";
+import { rejectNullOptions } from "../internal/missing.js";
 import { pnorm1, qnorm } from "../distributions/normal.js";
 import { reported } from "../internal/warnings.js";
 import { unirootCore } from "../numerics/integrate.js";
@@ -43,7 +44,10 @@ export interface GsdesignOptions {
   r?: number;
   /** The significance level (type I error), in (0, 1). Default `0.05`. */
   sigLevel?: number;
-  /** The power, in (0, 1). Default `0.8`. */
+  /**
+   * The power, in (0, 1) and above the one-sided level of the test (`sigLevel / 2` two-sided, `sigLevel` one-sided),
+   * the power with no effect. Default `0.8`.
+   */
   power?: number;
   /** The exponent of the efficacy boundary C t^(-deltaEb): `0` Pocock, `0.5` O'Brien-Fleming (the default). */
   deltaEb?: number;
@@ -238,10 +242,12 @@ function design(
     throw new RangeError(`${name}: 'ifrac' must increase in (0, 1]`);
   }
   if (t[t.length - 1] !== 1) throw new RangeError(`${name}: the last information fraction must be 1`);
-  const r = options.r ?? 1;
-  const sigLevel = options.sigLevel ?? 0.05;
-  const power = options.power ?? 0.8;
-  const deltaEb = options.deltaEb ?? 0.5;
+  // 1.44.3 (X5): a null r, sigLevel, power or deltaEb is a missing value (an error in the checks), not the default
+  // (clinfun cannot solve for any of them)
+  const r = naNumber(options.r) ?? 1;
+  const sigLevel = naNumber(options.sigLevel) ?? 0.05;
+  const power = naNumber(options.power) ?? 0.8;
+  const deltaEb = naNumber(options.deltaEb) ?? 0.5;
   const deltaFb = options.deltaFb;
   const alternative = matchChoice(options.alternative, ["two.sided", "one.sided"] as const);
   if (!(typeof r === "number" && r > 0 && r < Infinity)) throw new RangeError(`${name}: 'r' must be a positive number`);
@@ -252,6 +258,13 @@ function design(
     throw new RangeError(`${name}: 'deltaFb' must be a finite number`);
   }
   const twoSided = alternative === "two.sided";
+  // 1.44.3 (X7): the power at a drift of 0 is the one-sided level; a power at or below it needs a drift <= 0, no effect
+  // in the stated direction (before: a negative drift and a tiny size, 0.548 for power 0.01; clinfun returns that value
+  // at 0.01 and stops at 0.025, "'upper' not specified or contains NA": D1468)
+  const oneSidedLevel = twoSided ? sigLevel / 2 : sigLevel;
+  if (!(power > oneSidedLevel)) {
+    throw new RangeError(`${name}: 'power' must exceed the one-sided significance level ${oneSidedLevel}: no positive drift gives it`);
+  }
   const K = t.length;
   const shape = t.map((v) => v ** -deltaEb);
   // the type I error of the boundary C shape: one-sided P_0(cross above); two-sided twice that (symmetric), the
@@ -346,7 +359,8 @@ export function gsdesignNormal(ifrac: readonly number[], delta: number, options:
   checkOptions(options, GSDESIGN_NORMAL_KEYS, "gsdesignNormal"); // generated: option-keys.mjs
   ifrac = naNumbers(ifrac); // generated: na-normalize.mjs
   delta = naNumber(delta); // generated: na-normalize.mjs
-  const sd = options.sd ?? 1;
+  // 1.44.3 (X5): a null sd is a missing value (an error), not the default
+  const sd = naNumber(options.sd) ?? 1;
   if (!(typeof delta === "number" && Number.isFinite(delta) && delta !== 0)) throw new RangeError("gsdesignNormal: 'delta' must be a finite number other than 0");
   if (!(typeof sd === "number" && sd > 0 && sd < Infinity)) throw new RangeError("gsdesignNormal: 'sd' must be positive");
   const d = design("gsdesignNormal", ifrac, options);
@@ -390,6 +404,8 @@ export function gsdesignBinomial(ifrac: readonly number[], pC: number, pE: numbe
   prob(pC, "pC");
   prob(pE, "pE");
   if (pC === pE) throw new RangeError("gsdesignBinomial: 'pC' and 'pE' must differ");
+  // 1.44.3 (X5): a null CPS or pooledVariance is an error (R's NA), not the default
+  rejectNullOptions(options, ["CPS", "pooledVariance"]);
   const d = design("gsdesignBinomial", ifrac, options);
   const { r, drift } = d;
   const diff = Math.abs(pE - pC);

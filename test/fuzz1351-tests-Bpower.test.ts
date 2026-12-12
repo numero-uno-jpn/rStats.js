@@ -45,7 +45,14 @@ const agreesButPrecision = (c: FuzzCase): boolean =>
 const num1 = (v: unknown): number => nums(v)[0]!;
 const rValue = (c: FuzzCase, k: string): number => num1((c.r.value as Record<string, unknown> | undefined)?.[k]);
 
+const NO_SIG = "No significance level [0, 1] can be found to achieve the desired power";
+/** R's sig.level outside [0, 1] (with "NaNs produced"), where rStats.js warns as power.prop.test; the values agree */
+const sigOutsideWarned = (c: FuzzCase): boolean =>
+  c.r.error === undefined && c.opts["sig.level"] === null && !(rValue(c, "sig.level") >= 0 && rValue(c, "sig.level") <= 1) &&
+  compareCall({ ...c.r, warnings: [...c.r.warnings.filter((w) => !PRECISION.test(w)), NO_SIG] }, () => CALLS[c.fn]!.call(c.input, c.opts)).length === 0;
+
 const KNOWN: KnownFuzz[] = [
+  { fn: "power.t.test", when: sigOutsideWarned, reason: "D1467 (1.44.3 X4): a sig.level solved for outside [0, 1] warns \"No significance level [0, 1] can be found to achieve the desired power\" (power.prop.test's warning) where R warns only \"NaNs produced\"; the values agree (check: the case agrees with that warning in place of R's)" },
   { fn: "power.t.test", when: agreesButPrecision, reason: "D0435: R's distribution functions' warnings of their own precision (\"full precision may not have been achieved in 'pnt{final}'\") are not returned, nor \"NaNs produced\" of R's search for sig.level at trial points outside (0, 1); the values agree (check: the case agrees without them)" },
   { fn: "power.t.test", when: (c) => "sd" in c.opts && c.opts.sd !== null && num1(c.opts.sd) <= 0 && c.r.error === undefined, reason: "D0403 (to extend): sd <= 0 in powerTTest is an error (R: a power)" },
   // quantities that have no meaning: errors (R: a value or NaN)

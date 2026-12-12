@@ -1240,6 +1240,56 @@
    "area": "tests",
    "en": "Options given as null in the ROC functions (`correct`, `confLevel`, `bootN`, `bootStratified`, `bestWeights`, `n` of `smoothRoc`, `iid`, `cause`, `level` of timeROC and others) became their defaults silently; a null choice (`method`, `alternative`, `focus`) failed with a raw TypeError in the shared helpers; now each is an error naming the option",
    "ja": "ROC の関数で null を渡した選択肢 (`correct`・`confLevel`・`bootN`・`bootStratified`・`bestWeights`・`smoothRoc` の `n`・timeROC の `iid`・`cause`・`level` など) が黙って既定値になり、文字列の選択肢 (`method`・`alternative`・`focus`) の null は共通の補助関数で素の TypeError になった。今はどれも選択肢の名前を言うエラー"
+  },
+  {
+   "id": "TS16",
+   "since": "0.10.0",
+   "fixed": "1.44.3",
+   "severity": "high",
+   "foundBy": "review",
+   "area": "tests",
+   "en": "`pwrAnovaTest` (solving n or k) and `pwrF2Test` (solving u or v) with an effect of 0 and the power equal to the level returned an end of the search interval (n = 1e9, k = 93.4, u = v = 1); now an error, as the other pwr functions (D1466)",
+   "ja": "効果 0 で power が水準に等しいとき、`pwrAnovaTest` (n・k を解く) と `pwrF2Test` (u・v を解く) が探索区間の端 (n = 1e9、k = 93.4、u = v = 1) を返した。今は他の pwr の関数と同じくエラー (D1466)"
+  },
+  {
+   "id": "TS17",
+   "since": "1.44.0",
+   "fixed": "1.44.3",
+   "severity": "high",
+   "foundBy": "review",
+   "area": "tests",
+   "en": "`wpRmanova` solving n for a power at or below alpha returned n = 2.008, where the power is 0.05 (the jump of the power to 0 just above ng was taken for a root); now an error, as WebPower",
+   "ja": "power が alpha 以下のとき、`wpRmanova` が n を解いて n = 2.008 を返した (その n での検出力は 0.05。ng の直上で検出力が 0 に跳ぶ所を根と取った)。今は WebPower と同じくエラー"
+  },
+  {
+   "id": "TS18",
+   "since": "1.5.0",
+   "fixed": "1.44.3",
+   "severity": "medium",
+   "foundBy": "review",
+   "area": "tests",
+   "en": "`epiSsninfb` and `epiSsninfc` with `n` given (the power computed) threw \"Target power is not reachable\" when the true difference was on the null side; epiR returns the power",
+   "ja": "`n` を与えて power を求める `epiSsninfb`・`epiSsninfc` が、真の差が帰無の側にあるとき \"Target power is not reachable\" で止まった。epiR は power を返す"
+  },
+  {
+   "id": "TS19",
+   "since": "0.10.0",
+   "fixed": "1.44.3",
+   "severity": "medium",
+   "foundBy": "review",
+   "area": "tests",
+   "en": "`powerTTest` solving sigLevel returned a value above 1 with no warning; now power.prop.test's warning (D1467). `gsdesign` with a power at or below the one-sided level returned a tiny sample size; now an error (D1468)",
+   "ja": "sigLevel を解く `powerTTest` が 1 を超える値を警告なしで返した。今は power.prop.test の警告 (D1467)。片側の水準以下の power の `gsdesign` が極端に小さいサンプルサイズを返した。今はエラー (D1468)"
+  },
+  {
+   "id": "TS20",
+   "since": "0.10.0",
+   "fixed": "1.44.3",
+   "severity": "medium",
+   "foundBy": "review",
+   "area": "tests",
+   "en": "Options of the sample size and power functions that are never solved for (`strict`, `tol`, `alpha`, `r`, `sidedTest`, `nfractional`, `sigLevel` of powerPaired2x2, gsdesign's `r` and `sd`, `probability` and others) became their defaults when given as null, and `wpRmanova`'s null alpha gave a power of NaN; now errors. `sidedTest` other than 1 or 2 is an error, and the TSDoc of `nfractional` said the opposite of what it does",
+   "ja": "解く量にならないサンプルサイズ・検出力の選択肢 (`strict`・`tol`・`alpha`・`r`・`sidedTest`・`nfractional`・powerPaired2x2 の `sigLevel`・gsdesign の `r`・`sd`・`probability` など) の null が既定値になり、`wpRmanova` の alpha の null は power NaN を返した。今はエラー。`sidedTest` の 1・2 以外はエラーにし、`nfractional` の TSDoc が挙動と逆だったのを直した"
   }
  ]
 }

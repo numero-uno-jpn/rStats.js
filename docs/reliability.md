@@ -177,14 +177,14 @@ where R is at fault, the report sent to R's maintainers.
 <!-- reliability:differences -->
 | Classification | Entries |
 |---|---:|
-| design choice | 622 |
+| design choice | 625 |
 | R fails | 387 |
 | R inaccurate | 223 |
 | R bug | 117 |
 | matched to R | 49 |
 | unsupported | 34 |
 | note | 33 |
-| **total** | 1465 |
+| **total** | 1468 |
 <!-- /reliability:differences -->
 
 ## Bugs found in released versions
@@ -197,6 +197,11 @@ when known.
 <!-- reliability:bugs -->
 | Id | What | Severity | Since | Fixed in | Found by |
 |---|---|---|---|---|---|
+| TS20 | Options of the sample size and power functions that are never solved for (`strict`, `tol`, `alpha`, `r`, `sidedTest`, `nfractional`, `sigLevel` of powerPaired2x2, gsdesign's `r` and `sd`, `probability` and others) became their defaults when given as null, and `wpRmanova`'s null alpha gave a power of NaN; now errors. `sidedTest` other than 1 or 2 is an error, and the TSDoc of `nfractional` said the opposite of what it does | medium | 0.10.0 | 1.44.3 | independent review |
+| TS19 | `powerTTest` solving sigLevel returned a value above 1 with no warning; now power.prop.test's warning (D1467). `gsdesign` with a power at or below the one-sided level returned a tiny sample size; now an error (D1468) | medium | 0.10.0 | 1.44.3 | independent review |
+| TS18 | `epiSsninfb` and `epiSsninfc` with `n` given (the power computed) threw "Target power is not reachable" when the true difference was on the null side; epiR returns the power | medium | 1.5.0 | 1.44.3 | independent review |
+| TS17 | `wpRmanova` solving n for a power at or below alpha returned n = 2.008, where the power is 0.05 (the jump of the power to 0 just above ng was taken for a root); now an error, as WebPower | high | 1.44.0 | 1.44.3 | independent review |
+| TS16 | `pwrAnovaTest` (solving n or k) and `pwrF2Test` (solving u or v) with an effect of 0 and the power equal to the level returned an end of the search interval (n = 1e9, k = 93.4, u = v = 1); now an error, as the other pwr functions (D1466) | high | 0.10.0 | 1.44.3 | independent review |
 | TS15 | Options given as null in the ROC functions (`correct`, `confLevel`, `bootN`, `bootStratified`, `bestWeights`, `n` of `smoothRoc`, `iid`, `cause`, `level` of timeROC and others) became their defaults silently; a null choice (`method`, `alternative`, `focus`) failed with a raw TypeError in the shared helpers; now each is an error naming the option | medium | 1.19.0 | 1.44.3 | independent review |
 | TS14 | `timeROCCompare` and `timeROCAucDiff` took two fits as of the same subjects when the rows they dropped for a missing marker had the same time and status, and subtracted the iid terms of different subjects; now different kept rows are an error (D1465) | high | 1.19.0 | 1.44.3 | independent review |
 | TS13 | `multiclassRoc` with a score column per class: a null score became 0, and a row with a missing score in any column was dropped from every pair (pROC drops it only from the curves of that column) | high | 1.35.0 | 1.44.3 | independent review |

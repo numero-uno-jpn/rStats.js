@@ -3,6 +3,7 @@
 
 // generated: na-normalize.mjs (import)
 import { naNumber } from "../internal/missing.js";
+import { rejectNullOptions } from "../internal/missing.js";
 import { pnorm, qnorm } from "../distributions/normal.js";
 import { pbinom1 } from "../distributions/binomial.js";
 import { reported } from "../internal/warnings.js";
@@ -60,11 +61,17 @@ export interface EpiOptions {
   r?: number;
   /** Equivalence or equality. Default "equivalence". */
   type?: "equivalence" | "equality" | (string & {});
-  /** Round each group size up separately. Default false. */
+  /**
+   * `true`: the group sizes as computed, not rounded (fractional). Default `false`: whole group sizes, each rounded
+   * up (with `n` given, the control group's size rounded up and the rest of `n` the treatment group's).
+   */
   nfractional?: boolean;
   /** Significance level. Default 0.05. */
   alpha?: number;
-  /** Number of tails for superiority: 1 or 2. Default 1. */
+  /**
+   * Number of tails of the superiority test: 1 or 2. Default 1. The equivalence and non-inferiority functions do not
+   * use it (epiR's have no such argument), but it must still be 1 or 2.
+   */
   sidedTest?: 1 | 2;
 }
 /** Sample-size and power result for an epiR parallel-trial design.
@@ -107,11 +114,14 @@ function epi(
 ): EpiResult {
   
   const { n, power } = options;
-  const r = options.r ?? 1;
-  const alpha = options.alpha ?? DEFAULT_ALPHA;
+  // 1.44.3 (X5): a null r, alpha or sidedTest is a missing value (an error in the checks), a null nfractional an error,
+  // not the default
+  rejectNullOptions(options, ["nfractional"]);
+  const r = naNumber(options.r) ?? 1;
+  const alpha = naNumber(options.alpha) ?? DEFAULT_ALPHA;
   const nfractional = options.nfractional ?? false;
   const type = kind === "equivalence" ? matchChoice(options.type, ["equivalence", "equality"] as const) : "equivalence";
-  const sides = options.sidedTest ?? 1;
+  const sides = naNumber(options.sidedTest) ?? 1;
   if (kind === "equivalence" && type !== "equivalence" && type !== "equality") {
     throw new RangeError("'type' should be one of “equivalence”, “equality”");
   }
@@ -126,7 +136,9 @@ function epi(
   checkNumber(r, "r", positive, "'r' must be positive and finite");
   checkAlpha(alpha);
   if (kind !== "equivalence" || type !== "equality") checkNumber(delta!, "delta", (v) => finite(v) && v >= 0, "'delta' must be nonnegative and finite");
-  if (kind === "superiority" && sides !== 1 && sides !== 2) throw new RangeError("'sidedTest' must be 1 or 2");
+  // 1.44.3 (X8): checked for every design, though only superiority uses it (epiR's other functions have no sided.test:
+  // "unused argument"); 7 was taken silently
+  if (sides !== 1 && sides !== 2) throw new RangeError("'sidedTest' must be 1 or 2");
   if (typeof nfractional !== "boolean") throw new TypeError("'nfractional' must be logical");
   checkExactlyOne([n, power], "exactly one of 'n' and 'power' must be NULL");
   if (!isUnknown(power)) {
@@ -139,7 +151,9 @@ function epi(
   const equality = kind === "equivalence" && type === "equality";
   const margin = equality ? undefined : delta;
   const E = kind === "noninferiority" ? D + margin! : kind === "superiority" ? D - margin! : equality ? D : margin! - Math.abs(D);
-  if (kind === "noninferiority" && E <= 0) throw new RangeError("Target power is not reachable under the specified hypotheses");
+  // 1.44.3 (X3): only for the sample size; with n given the power is computed (epiR: 0.000906 for ninfb(0.3, 0.5, 0.1,
+  // n = 200))
+  if (kind === "noninferiority" && E <= 0 && isUnknown(n)) throw new RangeError("Target power is not reachable under the specified hypotheses");
   // Pass the upper-tail probability directly. Forming 1 - tail loses relative precision
   // when alpha is much smaller than machine epsilon near 1.
   const critical = kind === "superiority" ? qnorm(alpha / sides, { lowerTail: false }) as number :
@@ -405,11 +419,14 @@ export function powerPaired2x2(pb: number, pc: number, npairs: number, options: 
   pb = naNumber(pb); // generated: na-normalize.mjs
   pc = naNumber(pc); // generated: na-normalize.mjs
   npairs = naNumber(npairs); // generated: na-normalize.mjs
-  const sigLevel = options.sigLevel ?? DEFAULT_ALPHA;
+  // 1.44.3 (X5): a null sigLevel, nullOddsRatio or errbound is a missing value (an error in the checks), a null strict
+  // an error, not the default
+  rejectNullOptions(options, ["strict"]);
+  const sigLevel = naNumber(options.sigLevel) ?? DEFAULT_ALPHA;
   const alternative = matchChoice(options.alternative, ["two.sided", "one.sided"] as const);
   const strict = options.strict ?? false;
-  const nullOddsRatio = options.nullOddsRatio ?? 1;
-  const errbound = options.errbound ?? 1e-6;
+  const nullOddsRatio = naNumber(options.nullOddsRatio) ?? 1;
+  const errbound = naNumber(options.errbound) ?? 1e-6;
   const tsmethod = matchChoice(options.tsmethod, ["central", "minlike", "blaker"] as const);
   checkNumber(pb, "pb", prob, "'pb' must be in [0, 1]");
   checkNumber(pc, "pc", prob, "'pc' must be in [0, 1]");
@@ -690,7 +707,8 @@ export function powerCT(a: number | CTPilot, b: number, c: number, d: number, e?
     return { power, ...est, warnings: [] };
   }
   const nE = a, nC = b, pE = c, pC = d, RR = e as number, options = f ?? {};
-  const alpha = options.alpha ?? DEFAULT_ALPHA; checkAlpha(alpha);
+  // 1.44.3 (X5): a null alpha is a missing value (an error), not the default
+  const alpha = naNumber(options.alpha) ?? DEFAULT_ALPHA; checkAlpha(alpha);
   for (const [v, name] of [[nE,"nE"],[nC,"nC"]] as const) checkNumber(v,name,positive,`'${name}' must be positive and finite`);
   for (const [v, name] of [[pE,"pE"],[pC,"pC"]] as const) checkNumber(v,name,prob,`'${name}' must be in [0, 1]`);
   checkNumber(RR,"RR",positive,"'RR' must be positive and finite");
@@ -746,7 +764,8 @@ export function ssizeCT(a: number | CTPilot, b: number, c: number, d: number, e?
     return { nE, nC, ...est, warnings: [] };
   }
   const power = a, k = b, pE = c, pC = d, RR = e as number, options = f ?? {};
-  const alpha = options.alpha ?? DEFAULT_ALPHA; checkAlpha(alpha);
+  // 1.44.3 (X5): a null alpha is a missing value (an error), not the default
+  const alpha = naNumber(options.alpha) ?? DEFAULT_ALPHA; checkAlpha(alpha);
   checkNumber(power,"power",(v)=>prob(v)&&v>0&&v<1,"'power' must be strictly between 0 and 1");
   checkNumber(k,"k",positive,"'k' must be positive and finite");
   checkNumber(pE,"pE",prob,"'pE' must be in [0, 1]"); checkNumber(pC,"pC",prob,"'pC' must be in [0, 1]");
@@ -900,7 +919,8 @@ export function powerEpi(a: number | EpiPilot, b: number, c: number, d?: number 
     return { power: powerEpi(b, c, est.p, est.psi, est.rho2, options), ...est, warnings: [] };
   }
   const n = a, theta = b, p = c, psi = d as number, rho2 = e as number, options = f ?? {};
-  const alpha=options.alpha??DEFAULT_ALPHA; checkAlpha(alpha);
+  // 1.44.3 (X5): a null alpha is a missing value (an error), not the default
+  const alpha = naNumber(options.alpha) ?? DEFAULT_ALPHA; checkAlpha(alpha);
   checkNumber(n,"n",positive,"'n' must be positive and finite"); checkNumber(theta,"theta",positive,"'theta' must be positive and finite");
   checkNumber(p,"p",prob,"'p' must be in [0, 1]"); checkNumber(psi,"psi",prob,"'psi' must be in [0, 1]");
   checkNumber(rho2,"rho2",prob,"'rho2' must be in [0, 1]");
@@ -950,7 +970,8 @@ export function ssizeEpi(a: number | EpiPilot, b: number, c: number, d?: number 
     return { n: ssizeEpi(b, c, est.p, est.psi, est.rho2, options), ...est, warnings: [] };
   }
   const power = a, theta = b, p = c, psi = d as number, rho2 = e as number, options = f ?? {};
-  const alpha=options.alpha??DEFAULT_ALPHA; checkAlpha(alpha);
+  // 1.44.3 (X5): a null alpha is a missing value (an error), not the default
+  const alpha = naNumber(options.alpha) ?? DEFAULT_ALPHA; checkAlpha(alpha);
   checkNumber(power,"power",prob,"'power' must be in [0, 1]");
   checkNumber(theta,"theta",positive,"'theta' must be positive and finite");
   checkNumber(p,"p",prob,"'p' must be in [0, 1]"); checkNumber(psi,"psi",prob,"'psi' must be in [0, 1]");
@@ -999,7 +1020,8 @@ export function numDEpi(a: number | EpiPilot, b: number, c: number, d?: number |
     return { D: numDEpi(b, c, p, rho2, options), p, rho2, warnings: [] };
   }
   const power = a, theta = b, p = c, rho2 = d as number, options = e ?? {};
-  const alpha=options.alpha??DEFAULT_ALPHA; checkAlpha(alpha);
+  // 1.44.3 (X5): a null alpha is a missing value (an error), not the default
+  const alpha = naNumber(options.alpha) ?? DEFAULT_ALPHA; checkAlpha(alpha);
   checkNumber(power,"power",(v)=>prob(v)&&v>0&&v<1,"'power' must be strictly between 0 and 1");
   checkNumber(theta,"theta",positive,"'theta' must be positive and finite");
   checkNumber(p,"p",prob,"'p' must be in [0, 1]"); checkNumber(rho2,"rho2",prob,"'rho2' must be in [0, 1]");
@@ -1107,7 +1129,8 @@ export function ph2simon(pu:number,pa:number,ep1:number,ep2:number,options: {nma
   pa = naNumber(pa); // generated: na-normalize.mjs
   ep1 = naNumber(ep1); // generated: na-normalize.mjs
   ep2 = naNumber(ep2); // generated: na-normalize.mjs
-  const nmax=options.nmax??100;
+  // 1.44.3 (X5): a null nmax is a missing value (an error), not the default
+  const nmax=naNumber(options.nmax)??100;
   for(const [v,name] of [[pu,"pu"],[pa,"pa"],[ep1,"ep1"],[ep2,"ep2"]] as const) checkNumber(v,name,prob,`'${name}' must be in [0, 1]`);
   checkNumber(nmax,"nmax",(v)=>Number.isInteger(v)&&v>=1&&v<=1000,"nmax cannot exceed 1000");
   const masses0=Array.from({length:nmax+1},(_,size)=>binomialMasses(size,pu));
@@ -1246,8 +1269,9 @@ export function ph2single(pu: number, pa: number, ep1: number, ep2: number, opti
   pa = naNumber(pa); // generated: na-normalize.mjs
   ep1 = naNumber(ep1); // generated: na-normalize.mjs
   ep2 = naNumber(ep2); // generated: na-normalize.mjs
-  const nsoln = options.nsoln ?? 5;
-  const nmax = options.nmax ?? 5000;
+  // 1.44.3 (X5): a null nsoln or nmax is a missing value (an error), not the default
+  const nsoln = naNumber(options.nsoln) ?? 5;
+  const nmax = naNumber(options.nmax) ?? 5000;
   for (const [v, name] of [[pu, "pu"], [pa, "pa"]] as const) checkNumber(v, name, prob, `'${name}' must be in [0, 1]`);
   for (const [v, name] of [[ep1, "ep1"], [ep2, "ep2"]] as const) checkNumber(v, name, (x) => x > 0 && x < 1, `'${name}' must be in (0, 1)`);
   if (!(pu < pa)) throw new RangeError("'pu' must be below 'pa' (no design exists otherwise)");
