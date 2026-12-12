@@ -3,6 +3,12 @@
 import { describe, expect, it } from "vitest";
 import { confintLmer, glmer, glmerPredict, lmer, lmerPredict, simulateLmer } from "../src/entries/mixed.js";
 import { kenwardRoger } from "../src/entries/emmeans.js";
+import { lmerAnova } from "../src/entries/mixed.js";
+import { clm, clmAnova } from "../src/entries/regression.js";
+import fixtureJson from "./fixtures/m1443-containment.json";
+
+type ContainmentCase = { formula: string; model: "lmer" | "clm"; II: Record<string, number>; III: Record<string, number> };
+const fixture = fixtureJson as unknown as { sets: { source: string; data: Record<string, (string | number)[]>; cases: ContainmentCase[] }[] };
 
 const nine = { y: [9.8, 10.4, 10.1, 12.3, 12.9, 12.0, 8.1, 7.6, 8.4], x: [1, 2, 3, 1, 2, 3, 1, 2, 3], g: ["a", "a", "a", "b", "b", "b", "c", "c", "c"] };
 const close = (a: readonly number[], b: readonly number[], tol: number) => a.forEach((v, i) => expect(v).toBeCloseTo(b[i]!, tol));
@@ -77,4 +83,32 @@ describe("mixed models, the inference side: the review of 1.44.3 (experiments/re
     kr.vcovAdj[1]![1] = 1e9;
     expect(kenwardRoger(fit).vcovAdj[1]![1]).toBe(before);
   });
+});
+
+// M1: lmerTest's containment in Types II and III counts only the variables coded by contrasts (R's code 1), so `x` is
+// not contained in `f:x` without `f`, and `h:x:f` (all code 2) is contained in `h`. R's values: 52 designed formulas
+// of lmerTest and 6 of ordinal's clm (experiments/m1443-containment-probe*.R, test/fixtures/m1443-containment.json).
+describe("mixed models: lmerTest's containment (1.44.3 M1)", () => {
+  const levels = { f: ["lo", "mid", "hi"], h: ["a", "b"], k: ["p", "q"], o: ["A", "B", "C", "D"] };
+  for (const set of fixture.sets) {
+    for (const c of set.cases) {
+      it(`${c.model} ${c.formula} (${set.source.replace("experiments/", "")})`, () => {
+        for (const type of ["II", "III"] as const) {
+          let terms: string[], stat: number[];
+          if (c.model === "clm") {
+            const r = clmAnova(clm(c.formula, set.data, { levels }), { type });
+            terms = r.rows;
+            stat = r.values.map((v) => v[1]!);
+          } else {
+            const a = lmerAnova(lmer(`${c.formula} + (1 | g)`, set.data, { levels }), { type });
+            terms = a.terms;
+            stat = a.F;
+          }
+          const expected = c[type];
+          expect(terms.filter((t) => t in expected)).toEqual(Object.keys(expected));
+          for (const [term, value] of Object.entries(expected)) expect(stat[terms.indexOf(term)]! / value - 1, `${type} ${term}`).toBeCloseTo(0, 5);
+        }
+      });
+    }
+  }
 });

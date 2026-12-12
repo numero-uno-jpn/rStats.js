@@ -697,7 +697,7 @@ function clmFit(formula: string, data: DataFrame, options: ClmOptions = {}): Clm
     colNames: ["(Intercept)", ...xKeep.map((j) => xNamesAll[j]!)],
     assign: [0, ...xKeep.map((j) => d.assign[xCols[j]!]!)],
     intercept: true,
-    terms: d.terms.terms.map((t, k) => ({ label: d.terms.termLabels[k]!, variables: t.map((v) => d.terms.variables[v]!) })),
+    terms: d.terms.terms.map((t, k) => ({ label: d.terms.termLabels[k]!, variables: t.map((v) => d.terms.variables[v]!), codes: t.map((v) => d.terms.factors[v]![k]!) })),
     variables: d.terms.variables.map((name, v) => ({ name, v })).filter(({ v }) => v !== 0 && d.terms.terms.some((t) => t.includes(v))).map(({ name, v }) => ({ name, frame: d.frame.variables[v]! })),
     contrasts: Object.fromEntries(d.terms.variables.filter((_, v) => d.frame.variables[v]?.kind === "factor" && v !== 0).map((n) => [n, contrasts?.[n] ?? "contr.treatment"])),
   };

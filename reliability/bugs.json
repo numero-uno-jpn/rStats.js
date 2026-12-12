@@ -870,6 +870,16 @@
    "area": "mixed",
    "en": "`kenwardRoger(fit).ddf(L)` with an L of the wrong width returned NaN (pbkrtest: an error); the result was the cached object itself, so that changing it changed later calls and emmeans",
    "ja": "`kenwardRoger(fit).ddf(L)` が幅の違う L に NaN を返した (pbkrtest はエラー)。結果がキャッシュそのもので、変更が以後の呼び出しと emmeans に及んだ"
+  },
+  {
+   "id": "MX7",
+   "since": "0.14.0",
+   "fixed": "1.44.3",
+   "severity": "high",
+   "foundBy": "review",
+   "area": "mixed",
+   "en": "`lmerAnova` and `clmAnova` (Types II and III) used another rule than lmerTest for which terms contain a term, so a model whose larger term held a variable without its own margin (`y ~ x + f:x`, `y ~ h + h:f`, `y ~ h + h:x:f`) silently got other F or Chisq values; lmerTest counts only the variables coded by contrasts",
+   "ja": "`lmerAnova` と `clmAnova` (Type II・III) の「ある項を含む項」の規則が lmerTest と違い、大きい項が周辺の項のない変数を含むモデル (`y ~ x + f:x`、`y ~ h + h:f`、`y ~ h + h:x:f`) で黙って別の F・Chisq を返した。lmerTest は対比で符号化された変数だけを数える"
   }
  ]
 }

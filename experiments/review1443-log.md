@@ -66,3 +66,21 @@
   - M5: confint の parm は与えた順 (並べ替えていた)。M6: kenwardRoger はキャッシュの複製を返す。
   - M2 (parm の範囲外の番号を黙って飛ばす) は取り下げ: エラーにすると、R が glmer の profile などで範囲外を飛ばして値を
     返す照合 (fuzz1351-mixed-new の glmer) と合わなくなった。R の扱いが一様でないので、今の「飛ばす」のまま。
+
+## 4. M1: lmerTest の「含まれる」の規則 (2026-12-12、セッション 78)
+- 設計した入力 (experiments/m1443-containment-probe.R、22 式): 各式の `attr(terms(), "factors")`、lmerTest の Type II・III の
+  F、公開の関数 `show_tests()` の仮説行列 (公開の出力。ソースは読んでいない)。同じデータで旧規則は 26 行が違った。
+- 所見は 2 種類: (A) `x + f:x`・`h + h:f`・`h*x + h:x:f` の x のように、大きい項の中で符号 2 の変数 (その変数を除いた項が
+  式にない) があると、R は「含まれる」としない。(B) `h + h:x:f` の `h:x:f` のように数値の変数が符号 2 の項では、Type II の
+  Doolittle の並びで因子だけの項 h (f) が後ろに来る (`h + x:z + h:x:z` の x:z では x:z と無関係な h まで)。
+- Type II の行列から、R の行を再現する項の並びを総当たりで探し (後ろに来る項 = 含む項)、規則を順に試した:
+  e1 (A の変数が B で符号 1) は Type III が 1 行違う、e3 (B の符号 ≤ A の符号) は Type III がすべて一致し Type II の (B) が残る、
+  **e5 (各項の符号 1 の変数だけで旧規則を当てはめる) は 22 式の Type II・III がすべて一致**。
+- 取っておいた検証 (experiments/m1443-containment-probe2.R、30 式: 3 つ目の因子 k、切片なし、poly の行列の変数、ordinal の
+  clm 6 式): e5 は 178 行すべて一致、旧規則は 43 行が違った。clm (clmAnova) も同じ lmerHypotheses を使うので同時に直った。
+- 修正: FixedEffectsTerm に codes (R の符号) を足し (lmer と clm の両方の説明)、containingTerms を e5 に。仕様
+  oracle/lmertest-behaviour.md の 2 節 "Containment" を書き直し。試験は test/mixed1443.test.ts の末尾 (fixture
+  test/fixtures/m1443-containment.json、生成 experiments/m1443-containment-fixture.mjs。52 式 + clm 6 式、修正前で落ちる)。
+  台帳 MX7 (0.14.0 から、高)。
+- e5 は統計の原理から来る規則ではなく、lmerTest の出力が示す規則 (仕様にそう書いた)。lmerTest の目的 (同じ表を出す) に
+  合わせて真似る。外部の読み手は使っていない (出力だけで規則が決まった)。

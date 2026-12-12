@@ -123,8 +123,17 @@ squares.)
 
 ### Type II
 
-"Containment": term A is contained in term B when every variable of A is a variable of B, B has at least one
-variable more, and A and B have the same numeric (non-factor) variables. For each term, the terms containing it.
+"Containment": only the variables of a term coded by contrasts count, those with code 1 in the term's column of R's
+`factors` attribute (code 2: the term without that variable is not a term of the formula, so the variable is
+coded by indicators of all its levels; a numeric variable gets the same codes). Term A is contained in term B when
+every such variable of A is such a variable of B, B has at least one more, and those of A and of B have the same
+numeric (non-factor) variables. For each term, the terms containing it, in the order of the terms. Examples:
+in `y ~ f:x + x`, x has code 2 in `f:x`, so `x` is contained in nothing; in `y ~ h + h:x:f`, every variable of
+`h:x:f` has code 2, so `h:x:f` is contained in `h`; in `y ~ h + x:z + h:x:z`, `x:z` is contained in `h` and in
+`h:x:z`. This is the rule lmerTest's output shows, not a principled one: it was found from 22 designed formulas
+and checked on 30 others, including ordinal's clm (1.44.3, experiments/m1443-containment-probe.R and -probe2.R;
+until 1.44.2 the rule here compared all the variables, which gave other Type II and III rows when a larger term
+held a variable with code 2).
 
 - A term contained in no other term gets the marginal hypothesis: the rows of the p x p identity for its columns.
 - Any other term T: reorder the columns of X so that first come all columns that belong neither to T nor to the
