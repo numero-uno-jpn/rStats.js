@@ -277,7 +277,7 @@ toBlocks(t).slice(0, 2);
 ```
 
 ```text
-[{"type":"title","text":{"term":"Welch Two Sample t-test"}},{"type":"line","text":{"join":["t = -1.861","df = 17.78",{"join":[{"label":"pValue"}," = ","0.07939"],"sep":""}],"sep":", "}}]
+[{"type":"title","text":{"term":"Welch Two Sample t-test"}},{"type":"line","text":{"join":[{"join":[{"term":"t"}," = -1.861"],"sep":""},{"join":[{"term":"df"}," = 17.78"],"sep":""},{"join":[{"label":"pValue"}," = ","0.07939"],"sep":""}],"sep":", "}}]
 ```
 
 The blocks (the type `Block`):
