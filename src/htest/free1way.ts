@@ -17,6 +17,7 @@
 // of Decisions 23 did not).
 // generated: na-normalize.mjs (import)
 import { naNumber, naNumbers, naOptions } from "../internal/missing.js";
+import { rejectNullOptions } from "../internal/missing.js";
 import { pnorm, qnorm, dnorm } from "../distributions/normal.js";
 import { pchisq, qchisq } from "../distributions/chisq.js";
 import { uniroot } from "../internal/uniroot.js";
@@ -92,7 +93,7 @@ export interface Free1wayOptions {
   exact?: boolean;
   /**
    * Coarsen a numeric response into nbins + 1 classes of about equal size before the fit (as R's): the breaks are the
-   * response's quantiles (R's default type 7, of every response that is not missing, also those of weight 0) at the
+   * response's quantiles (R's default type 7, of every row without a missing value, also those of weight 0) at the
    * probabilities k / (nbins + 1), repeated values once, the classes closed on the right; empty classes drop out (a large nbins keeps every distinct value). As R's, 0 (the default)
    * coarsens nothing, a fraction counts as the next integer (1.5 as 2), and a response with `event` is not coarsened.
    */
@@ -592,18 +593,27 @@ export function free1way(yIn: readonly number[], groups: readonly (string | numb
   let y: readonly number[] = yIn;
   const n = y.length;
   if (groups.length !== n) throw new RangeError("'y' and 'groups' must have the same length");
+  // 1.44.3 (V6): a null link is R's NA, an error (before: the default)
+  rejectNullOptions(options, [], ["link"]);
   const link = options.link ?? "logit";
   const L = LINKS[link];
   if (L === undefined) throw new RangeError(`'link' should be one of "logit", "probit", "cloglog", "loglog"`);
   const w0 = options.weights ?? new Array<number>(n).fill(1);
   if (w0.length !== n) throw new RangeError("'weights' must have one value per observation");
-  if (w0.some((v) => !(v >= 0))) throw new RangeError("weights must be non-negative");
+  // 1.44.3 (V4): a missing weight (NaN, null) drops its row below, as R's; a negative one is still an error
+  if (w0.some((v) => v < 0)) throw new RangeError("weights must be non-negative");
   const blk = options.blocks ?? new Array<string>(n).fill("1");
   if (blk.length !== n) throw new RangeError("'blocks' must have one value per observation");
   const ev = options.event;
   if (ev !== undefined && ev.length !== n) throw new RangeError("'event' must have one value per observation");
-  // rows with a missing value are dropped
-  const keep = y.map((v, i) => !Number.isNaN(v) && groups[i] !== null && groups[i] !== undefined && w0[i]! > 0);
+  // 1.44.3 (V1-V5): a row with a missing value in any of the parallel arrays (y, groups, blocks, event, weights; null,
+  // undefined or NaN) is dropped, as R's na.omit, here once: the classes of nbins and the fit use the same rows (before,
+  // a NaN group or a missing block was a level of its own, a missing event was a censoring, a missing weight an error,
+  // and nbins took the quantiles of rows dropped afterwards)
+  const isNA = (v: unknown): boolean => v === null || v === undefined || (typeof v === "number" && Number.isNaN(v));
+  const complete = y.map((v, i) => !Number.isNaN(v) && !isNA(groups[i]) && !isNA(blk[i]) && (ev === undefined || !isNA(ev[i])) && !Number.isNaN(w0[i]!));
+  // (weight 0 rows are complete but leave the fit)
+  const keep = complete.map((c, i) => c && w0[i]! > 0);
   if (y.some((v, i) => keep[i] && !Number.isFinite(v))) throw new RangeError("infinite values in the response");
   const idx = y.map((_, i) => i).filter((i) => keep[i]);
   if (options.nbins !== undefined && !(options.nbins >= 0 && Number.isFinite(options.nbins))) throw new RangeError("'nbins' must be a non-negative number");
@@ -615,7 +625,8 @@ export function free1way(yIn: readonly number[], groups: readonly (string | numb
     // its tables: experiments/rest133-free1way-nbins*.R); y is replaced by its class (only the order matters). The
     // quantiles are those of every response that is not missing, also of weight 0, unweighted (R's: "nb0w" of
     // experiments/check1351-p3t-fixes1.txt and two cases of experiments/fuzz1351-tests-htestA2fw.json, 1.35.1 P3t)
-    const sorted = y.filter((v) => !Number.isNaN(v)).sort((a, b) => a - b);
+    // 1.44.3 (V5): of the complete rows only (R removes the rows with a missing group, block or weight first)
+    const sorted = y.filter((_, i) => complete[i]).sort((a, b) => a - b);
     const m = sorted.length;
     const q7 = (p: number): number => { const h = (m - 1) * p, lo = Math.floor(h); return lo + 1 < m ? sorted[lo]! + (h - lo) * (sorted[lo + 1]! - sorted[lo]!) : sorted[lo]!; };
     const breaks = [...new Set(Array.from({ length: nb }, (_, k) => q7((k + 1) / (nb + 1))))].sort((a, b) => a - b);
@@ -632,10 +643,14 @@ export function free1way(yIn: readonly number[], groups: readonly (string | numb
   const allVals = [...new Set(idx.map((i) => y[i]!))].sort((a, b) => a - b);
   const vals = cens ? evVals : allVals;
   if (vals.length < (cens ? 1 : 2)) throw new RangeError("at least two response categories required");
-  const muArr = typeof options.mu === "number" ? [options.mu] : Array.from(options.mu ?? [0]);
+  // 1.44.3 (V6): null is R's NA (NaN, rejected below), not the default; undefined is the default
+  const muIn = naNumber(options.mu);
+  const muArr = typeof muIn === "number" ? [muIn] : Array.from(muIn ?? [0]);
   const warnings: string[] = [];
   if (muArr.length !== 1 && muArr.length !== K - 1) warnings.push("incompatible length of argument 'mu' in free1way");
   const mu = Array.from({ length: K - 1 }, (_, i) => (muArr.length === K - 1 ? muArr[i]! : muArr[0]!));
+  // (a NaN mu gave NaN coefficients without a word; R stops: "NA/NaN gradient evaluation")
+  if (mu.some((v) => Number.isNaN(v))) throw new RangeError("'mu' must not be missing (NA/NaN gradient evaluation)");
   // tables per block
   const binOf = (v: number, isEvent: boolean): number => {
     if (isEvent || !cens) return vals.indexOf(v);
@@ -686,7 +701,10 @@ export function free1way(yIn: readonly number[], groups: readonly (string | numb
   const null0 = fitNull(mu);
   const mle = newton(blocks, K, L, { delta: [...mu], thetas: null0.thetas.map((t) => [...t]), ll: null0.ll }, new Array<boolean>(K - 1).fill(false));
   // a negative B is an error, as R's ("invalid argument 'n'": experiments/fuzz1351-tests-htestA2fw.json, B = -1)
-  if (options.B !== undefined && !(options.B >= 0)) throw new RangeError("'B' must be a non-negative number of permutations");
+  // 1.44.3 (V6): a null B is R's NA (NaN, an error here), not the default 0; null exact or MPL_Jeffreys are errors, as R's
+  const B = naNumber(options.B);
+  if (B !== undefined && !(B >= 0)) throw new RangeError("'B' must be a non-negative number of permutations");
+  rejectNullOptions(options, ["exact", "MPL_Jeffreys"]);
   const cpen = options.MPL_Jeffreys === true ? 1 : typeof options.MPL_Jeffreys === "number" ? options.MPL_Jeffreys : 0;
   if (!(cpen >= 0 && Number.isFinite(cpen))) throw new RangeError("'MPL_Jeffreys' must be true, false or a non-negative number");
   // with Jeffreys's prior: the penalised estimate; its logLik includes the penalty (as R's)
@@ -790,7 +808,7 @@ export function free1way(yIn: readonly number[], groups: readonly (string | numb
       else result.perm.pValueExact = exactTwoSample(perm0.resid, obs.map((o) => o.k), obs.map((o) => o.w), perm0.centred[0]!).p;
     }
   }
-  if ((options.B ?? 0) > 0) result.perm.pValueMC = monteCarlo(perm0.resid, obs.map((o) => o.k), obs.map((o) => o.b), K, options.B!, perm0.centred, perm0.covariance);
+  if ((B ?? 0) > 0) result.perm.pValueMC = monteCarlo(perm0.resid, obs.map((o) => o.k), obs.map((o) => o.b), K, B!, perm0.centred, perm0.covariance);
   return reported("free1way", result);
 }
 

@@ -197,6 +197,8 @@ when known.
 <!-- reliability:bugs -->
 | Id | What | Severity | Since | Fixed in | Found by |
 |---|---|---|---|---|---|
+| TS11 | Options given as null in the post hoc tests, `pAdjust`, `free1way`, `grubbsTest` and the effect sizes (`n`, `mu`, `B`, `nperm`, `type`, logical options such as `poolSd` and `paired`, `pAdjustMethod`) became their defaults silently; null is now an error as R's NA | medium | 0.5.0 | 1.44.3 | independent review |
+| TS10 | `free1way` did not drop the rows with a missing value consistently: a NaN group label or a missing block became a level of its own, a missing `event` was taken as a censoring, a missing weight was an error, and `nbins` took its quantiles also from rows dropped afterwards; now such rows are dropped once, before the classes, as R does | high | 1.33.0 | 1.44.3 | independent review |
 | TS9 | `fisherTest` with a vector (not a table) failed with "all entries of the table are zero"; now R's "if 'x' is not a matrix, 'y' must be given" | low | 0.5.0 | 1.44.3 | independent review |
 | TS8 | `jonckheereTest` with a repeated entry in `levels` reordered the groups silently (JT 4 for 12); now R's "factor level [k] is duplicated" | medium | 0.10.0 | 1.44.3 | independent review |
 | TS7 | A number option given as null (`p` and `confLevel` of `binomTest`, `r` and `T` of `poissonTest`, `or` of `fisherTest`, `confLevel` of the proportion, table and interval functions) became its default silently; null is now an error as NaN (D1463) | medium | 0.5.0 | 1.44.3 | independent review |

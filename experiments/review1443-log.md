@@ -187,3 +187,18 @@
     D1462 を直し、n=144 が値 1 を返す試験を足し、tests1443b を test/heavy.json に (U1 の試験が 20 秒前後)。
   - 全体の試験 (上限 5e7 の版): Node 24 通過 (12831 件)、Node 22 は既知の 4 件だけ。上限を 2e8 にした後は fisherTest と
     heavy.json に関係する 17 ファイル (266 件)・tsc・差異の検査・api-ja stale 0。台帳 TS5〜TS9。
+
+## 11. 検定 (多重比較・pAdjust・free1way・grubbs・効果量) (2026-12-13、セッション 79)
+- 範囲: multipleComparisons・conoverNemenyi・williams・pairwise・scheffe・pAdjust・dunnett・free1way・grubbs・effectSize
+  (約 4500 行)。報告 experiments/review1443-tests3.md、土台 a592a61a。
+- 報告 (エージェント約 18 万 token): 確認済み 6 件 (高 4・中 2)。5 件は free1way の欠損。私も V1・V3・V6 を再現。
+  dunnettTest は k = 50 で 41 秒だが R も 159 秒 (所見でない)。
+- 修正 (別のエージェント約 15 万 token、test/tests1443c.test.ts 9 件、修正前で 8 件落ちる):
+  - V1〜V5: free1way の欠損の判定を `complete` の 1 か所に (y・群・ブロック・event・重みの null・undefined・NaN)、nbins の
+    分位点も同じ行で。R と例を足して照合 (fix1)。私の確かめ: 重みの null・NaN は行を落とした結果と一致。
+  - V6: 数の選択肢は naNumber、論理値・文字列の選択肢の null は新しい `rejectNullOptions` (src/internal/missing.ts) で R の
+    文のエラー。free1way の mu・cohensD の mu に NaN の検査を足した (NaN を黙って返していた)。
+  - 残り (直していない): free1waySummary・free1wayConfint・powerFree1wayTest の選択肢の null (power では null に別の意味)、
+    etaSquared などの論理値、matchChoice を通る alternative の null は "Cannot read properties of null" の TypeError、
+    free1way の `@throws` の "missing values in the response" は古い (欠損の応答は落ちる)。
+  - 台帳 TS10・TS11。全体の試験 Node 24 通過 (12841 件、上限 2e8 の fisherTest を含む)、Node 22 は既知の 4 件だけ。

@@ -191,6 +191,8 @@ R の列は R 4.6.2 の **既定の設定** (`nls` の相対の収束判定 1e-5
 <!-- reliability:bugs -->
 | 番号 | 内容 | 重さ | 入った版 | 直した版 | 見つけ方 |
 |---|---|---|---|---|---|
+| TS11 | 事後検定・`pAdjust`・`free1way`・`grubbsTest`・効果量で null を渡した選択肢 (`n`・`mu`・`B`・`nperm`・`type`、`poolSd`・`paired` などの論理値、`pAdjustMethod`) が黙って既定値になった。今は R の NA と同じくエラー | 中 | 0.5.0 | 1.44.3 | 独立レビュー |
+| TS10 | `free1way` が欠損のある行を一貫して落とさなかった: NaN の群のラベルや欠損のブロックが独自の水準になり、欠損の `event` は打ち切りとして扱われ、欠損の重みはエラーになり、`nbins` は後で落とす行も含めて分位点を求めた。今はそのような行を区切りの前に一度で落とす (R と同じ) | 高 | 1.33.0 | 1.44.3 | 独立レビュー |
 | TS9 | `fisherTest` にベクトル (表でない) を渡すと "all entries of the table are zero" になった。今は R と同じ "if 'x' is not a matrix, 'y' must be given" | 低 | 0.5.0 | 1.44.3 | 独立レビュー |
 | TS8 | `levels` に重複のある `jonckheereTest` が群の順を黙って並べ替えた (JT 12 のところ 4)。今は R と同じ "factor level [k] is duplicated" | 中 | 0.10.0 | 1.44.3 | 独立レビュー |
 | TS7 | 数の選択肢に null (`binomTest` の `p`・`confLevel`、`poissonTest` の `r`・`T`、`fisherTest` の `or`、割合・表・区間の関数の `confLevel`) を渡すと黙って既定値になった。今は NaN と同じくエラー (D1463) | 中 | 0.5.0 | 1.44.3 | 独立レビュー |

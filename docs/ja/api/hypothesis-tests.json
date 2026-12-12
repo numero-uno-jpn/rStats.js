@@ -1370,9 +1370,9 @@
     "ja": "帰無仮説のもとでのずれです (最初の群の後の群ごとに 1 つ。繰り返し使います)。既定は `0` です。"
   },
   "Free1wayOptions.nbins#summary": {
-    "hash": "766bc81b56a6",
-    "en": "Coarsen a numeric response into nbins + 1 classes of about equal size before the fit (as R's): the breaks are the\nresponse's quantiles (R's default type 7, of every response that is not missing, also those of weight 0) at the\nprobabilities k / (nbins + 1), repeated values once, the classes closed on the right; empty classes drop out (a large nbins keeps every distinct value). As R's, 0 (the default)\ncoarsens nothing, a fraction counts as the next integer (1.5 as 2), and a response with `event` is not coarsened.",
-    "ja": "当てはめの前に、数値の応答をほぼ同じ大きさの nbins + 1 個の区間にまとめます (R と同じ)。区切りは確率 k / (nbins + 1) での応答の分位点 (R の既定の型 7。欠測でないすべての応答、重みが 0 のものも含む) で、同じ値は 1 つにし、区間は右端を含みます。空の区間は除きます (nbins が大きいと異なる値がすべて残ります)。R と同じく、0 (既定) は何もまとめず、小数は次の整数として数え (1.5 は 2)、`event` のある応答はまとめません。"
+    "hash": "1833cd17d19f",
+    "en": "Coarsen a numeric response into nbins + 1 classes of about equal size before the fit (as R's): the breaks are the\nresponse's quantiles (R's default type 7, of every row without a missing value, also those of weight 0) at the\nprobabilities k / (nbins + 1), repeated values once, the classes closed on the right; empty classes drop out (a large nbins keeps every distinct value). As R's, 0 (the default)\ncoarsens nothing, a fraction counts as the next integer (1.5 as 2), and a response with `event` is not coarsened.",
+    "ja": "当てはめの前に、数値の応答をほぼ同じ大きさの nbins + 1 個の区間にまとめます (R と同じ)。区切りは確率 k / (nbins + 1) での応答の分位点 (R の既定の型 7。欠測値のないすべての行、重みが 0 のものも含む) で、同じ値は 1 つにし、区間は右端を含みます。空の区間は除きます (nbins が大きいと異なる値がすべて残ります)。R と同じく、0 (既定) は何もまとめず、小数は次の整数として数え (1.5 は 2)、`event` のある応答はまとめません。"
   },
   "Free1wayOptions.weights#summary": {
     "hash": "fec90003f099",

@@ -12,6 +12,7 @@
 
 // generated: na-normalize.mjs (import)
 import { naNumbers, naOptions } from "../internal/missing.js";
+import { rejectNullOptions } from "../internal/missing.js";
 import { pchisq } from "../distributions/chisq.js";
 import { pf, qf } from "../distributions/f.js";
 import { ldexp, rank, tieCounts } from "../internal/summary.js";
@@ -228,6 +229,8 @@ export interface KendallWResult {
 export function kendallW(ratings: readonly (readonly number[])[], options: KendallWOptions = {}): KendallWResult {
   checkOptions(options, KENDALL_W_KEYS, "kendallW"); // generated: option-keys.mjs
   ratings = naNumbers(ratings); // generated: na-normalize.mjs
+  // 1.44.3 (V6): a null correct is R's NA, an error (before: the default)
+  rejectNullOptions(options, ["correct"]);
   const correct = options.correct ?? false;
   const m = ratings[0]?.length ?? 0;
   if (ratings.length === 0 || m === 0) throw new RangeError("'ratings' must have at least one subject and one rater");

@@ -18,6 +18,7 @@
 
 // generated: na-normalize.mjs (import)
 import { naNumbers } from "../internal/missing.js";
+import { rejectNullOptions } from "../internal/missing.js";
 import { pchisq } from "../distributions/chisq.js";
 import { pt } from "../distributions/t.js";
 import { ptukey } from "../distributions/tukey.js";
@@ -93,6 +94,8 @@ const oneSidedT = (t: number, df: number, alternative: Alternative): number =>
   alternative === "two.sided" ? twoSidedT(t, df) : pt(alternative === "greater" ? t : -t, df, { lowerTail: false });
 
 function adjustMethod(options: ConoverTestOptions): string {
+  // 1.44.3 (V6): a null pAdjustMethod is R's NA, an error (before: the default)
+  rejectNullOptions(options, [], ["pAdjustMethod"]);
   const m = options.pAdjustMethod ?? "single-step";
   if (m !== "single-step") pAdjust([0.5], m); // the method's name is checked there
   return m;

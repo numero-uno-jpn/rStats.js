@@ -4,6 +4,7 @@
 
 // generated: na-normalize.mjs (import)
 import { naNumber, naNumbers } from "../internal/missing.js";
+import { rejectNullOptions } from "../internal/missing.js";
 import { groupMoments, standardize } from "../internal/summary.js";
 import { vectorize, type Vectorizable, type VectorResult } from "../internal/vectorize.js";
 import { betaIncDD } from "../special/incbet.js";
@@ -156,7 +157,9 @@ export function qgrubbs<T extends Vectorizable>(p: T, n: number, type: number = 
 export function grubbsTest(x: Sample, options: GrubbsTestOptions = {}): GrubbsTestResult {
   checkOptions(options, GRUBBS_TEST_KEYS, "grubbsTest"); // generated: option-keys.mjs
   x = naNumbers(x); // generated: na-normalize.mjs
-  const type = options.type ?? 10;
+  // 1.44.3 (V6): a null type, opposite or twoSided is R's NA, an error (before: the default); undefined is the default
+  const type = naNumber(options.type) ?? 10;
+  rejectNullOptions(options, ["opposite", "twoSided"]);
   if (type !== 10) throw new RangeError(`Grubbs type ${type} is not supported (type 10 only)`);
   const values = Array.from(x).filter((v) => !Number.isNaN(v));
   if (values.some((v) => !Number.isFinite(v))) throw new RangeError("x must contain finite values");

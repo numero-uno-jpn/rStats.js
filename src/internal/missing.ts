@@ -56,3 +56,15 @@ export function naOptions<T>(options: T, keys: readonly string[], numberKeys: re
   for (const k of numberKeys) if (o[k] === null) (out ??= { ...o })[k] = NaN;
   return (out ?? options) as T;
 }
+
+/**
+ * Throws for a logical (`logical`) or string (`choice`) option given as null: R's NA there is an error ("missing value
+ * where TRUE/FALSE needed", match.arg's "'arg' must be NULL or a character vector"), not the default; undefined still
+ * means the default (1.44.3 V6: the post hoc tests took null as the default)
+ */
+export function rejectNullOptions(options: unknown, logical: readonly string[], choice: readonly string[] = []): void {
+  if (typeof options !== "object" || options === null) return;
+  const o = options as Record<string, unknown>;
+  for (const k of logical) if (o[k] === null) throw new RangeError(`missing value where TRUE/FALSE needed: '${k}' is null`);
+  for (const k of choice) if (o[k] === null) throw new RangeError(`'arg' must be NULL or a character vector: '${k}' is null`);
+}

@@ -8,6 +8,7 @@
 
 // generated: na-normalize.mjs (import)
 import { naNumbers } from "../internal/missing.js";
+import { rejectNullOptions } from "../internal/missing.js";
 import { pt1 } from "../distributions/t.js";
 import { levelText } from "../internal/levels.js";
 import { groupMoments } from "../internal/summary.js";
@@ -139,6 +140,8 @@ export interface PairwiseTTestOptions extends PairwiseOptions {
 export function pairwiseTTest(x: Sample, g: readonly GroupLabel[], options: PairwiseTTestOptions = {}): PairwiseResult {
   checkOptions(options, PAIRWISE_TTEST_KEYS, "pairwiseTTest"); // generated: option-keys.mjs
   x = naNumbers(x); // generated: na-normalize.mjs
+  // 1.44.3 (V6): a null paired, poolSd or pAdjustMethod is R's NA, an error (before: the default)
+  rejectNullOptions(options, ["paired", "poolSd"], ["pAdjustMethod"]);
   const paired = options.paired ?? false;
   const poolSd = options.poolSd ?? !paired;
   if (paired && poolSd) throw new RangeError("pooling of SD is incompatible with paired tests");
@@ -202,6 +205,8 @@ export function pairwiseWilcoxTest(
 ): PairwiseResult {
   checkOptions(options, PAIRWISE_WILCOX_TEST_KEYS, "pairwiseWilcoxTest"); // generated: option-keys.mjs
   x = naNumbers(x); // generated: na-normalize.mjs
+  // 1.44.3 (V6): a null paired or pAdjustMethod is R's NA, an error (before: the default)
+  rejectNullOptions(options, ["paired"], ["pAdjustMethod"]);
   const { pAdjustMethod, alternative, ...rest } = options;
   const adjust = pAdjustMethod ?? "holm";
   const { levels, groups } = byLevel(x, g, !(rest.paired ?? false));
@@ -268,6 +273,8 @@ export function pairwisePropTest(
   });
   const k = xs.length;
   if (k < 2) throw new RangeError("too few groups");
+  // 1.44.3 (V6): a null correct or pAdjustMethod is R's NA, an error (before: the default)
+  rejectNullOptions(options, ["correct"], ["pAdjustMethod"]);
   const adjust = options.pAdjustMethod ?? "holm";
   const correct = options.correct ?? true;
   // the comparisons' warnings ("Chi-squared approximation may be incorrect"), each once (R repeats them for each)
