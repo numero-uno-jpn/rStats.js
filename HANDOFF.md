@@ -34,6 +34,13 @@ ROADMAP.md、作業の細かい記録は experiments/*-log.md。
 
 ## 次にやること
 
+**1.44.2 の計画はユーザーの承認済み (2026-12-12、セッション 76 の終わり): ~/.claude/plans/bright-waddling-pony.md**。範囲は
+A (/format の点検: 機械で辞書の欠けを数える → コーパスに端のケース約 100 値 → Jev の全件判定 → 確率の低い順に読んで直す)・
+B (R018: wilcox.test の conf.level を R の規則に)・C (/format の独立レビュー、A の後) をすべて 1.44.2 に (ユーザーの決定)。
+日本語以外の 6 言語は明らかな誤り (訳し漏れ・取り違え・意味の誤り) だけ直し、自然さや語の選び方で迷うものは一覧にして外部の
+確認に回す (ユーザーの決定)。作業ブランチ dev/format-1.44.2 (main から)、記録 experiments/format1442-log.md。
+以下の 1〜3 はその中身の詳細。
+
 1. **/format の点検を Jev で (1.44.2、ユーザーの提案 2026-12-12: /format にバグが残っていそう)**。試走は済み
    (experiments/jev-format144/README.md): 数の誤り・取り違えは「英語版と同じ内容」の問いで AUC 1.00、訳し漏れは拾えない
    (スクリプトで)。試走で見つかった本物: coeftest の rank が日本語で「順位」(正しくは「階数」)、balTab の treated・Contin.・
