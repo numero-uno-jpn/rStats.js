@@ -126,8 +126,8 @@ const blocks = {
   bugs: (lang) => {
     const head = ja(lang) ? "| 番号 | 内容 | 重さ | 入った版 | 直した版 | 見つけ方 |" : "| Id | What | Severity | Since | Fixed in | Found by |";
     const found = ja(lang)
-      ? { review: "独立レビュー", contract: "契約の試験", nist: "NIST StRD", fuzz: "R との照合", user: "利用者", test: "試験" }
-      : { review: "independent review", contract: "contract audit", nist: "NIST StRD", fuzz: "comparison with R", user: "user", test: "tests" };
+      ? { review: "独立レビュー", contract: "契約の試験", nist: "NIST StRD", fuzz: "R との照合", user: "利用者", test: "試験", audit: "機械の点検", jev: "Jev (判定 AI)" }
+      : { review: "independent review", contract: "contract audit", nist: "NIST StRD", fuzz: "comparison with R", user: "user", test: "tests", audit: "machine check", jev: "Jev (judging model)" };
     const sev = ja(lang) ? { high: "高", medium: "中", low: "低" } : { high: "high", medium: "medium", low: "low" };
     const rows = [...bugs.bugs].reverse().map((b) => `| ${b.id} | ${b[lang]} | ${sev[b.severity]} | ${b.since ?? "?"} | ${b.fixed ?? (ja(lang) ? "未" : "open")} | ${found[b.foundBy] ?? b.foundBy} |`);
     return [head, "|---|---|---|---|---|---|", ...rows].join("\n");
