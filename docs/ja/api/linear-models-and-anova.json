@@ -425,9 +425,9 @@
     "ja": "{@link dummyCoef} のオプションです。"
   },
   "DummyCoefOptions.contrasts#summary": {
-    "hash": "ed17b232a8ac",
-    "en": "The contrasts the fit used (as for {@link lm}).",
-    "ja": "当てはめで使った対比です ({@link lm} と同じ)。"
+    "hash": "2ae88dbe8112",
+    "en": "The contrasts the fit used (as for {@link lm}). Default: those the fit records.",
+    "ja": "当てはめで使った対比です ({@link lm} と同じ)。既定値: 当てはめが記録している対比です。"
   },
   "DummyCoefOptions.useNa#summary": {
     "hash": "2d8c7fe757bc",

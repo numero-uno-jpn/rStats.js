@@ -23,7 +23,7 @@ R の誤りかどうかの判定・R やパッケージの作者への報告・�
 - [R の誤り](#r-bug) (117)
 - [R が失敗し、rStats.js は値を返す場合](#r-fails) (387)
 - [R が不正確で、rStats.js のほうが真値に近い場合](#r-inaccurate) (223)
-- [意図的な違い](#design-choice) (615)
+- [意図的な違い](#design-choice) (616)
 - [R に合わせた挙動](#matched) (49)
 - [対応していないもの](#unsupported) (34)
 - [補足](#note) (33)
@@ -1626,6 +1626,7 @@ rStats.js が意図して R と違う: 入出力、既定値、より厳しい�
 | D1436 | 1.35.1 | geeglm の行ごとのフィールド | (`geeglm`・`geePredict`、1.43.0): `fittedValues`・`linearPredictors`・`residuals`・`pearsonResiduals` は `naAction` によらず入力の行ごとに 1 つで、除いた行は NaN です (R の na.exclude と同じ)。geepack のna.omit での当てはめ値は使った行だけです (このフィールドは naAction より前からこう文書にしてある)。experiments/fuzz1351-na-model.R (1.43.0)。 | R: geepack |
 | D1437 | 1.35.1 | 応答の水準が 2 つだけ残る multinom | (`multinom`、1.43.0): 残った行に応答の水準が 2 つしかないと、nnet の当てはめ値は1 列 (2 番目の水準の確率) です。rStats.js は水準ごとに列を持ちます。experiments/fuzz1351-na-model.R (1.43.0)。 | R: nnet |
 | D1448 | 1.43.0 | 重み 0 の行のある geeglm | (`geeglm`、1.43.0): geepack の geeglm の当てはめ値は重み 0 の行を含みます (当てはめ値と残差)。rStats.js はそこを NaN にします (1.43.0 より前から)。experiments/na143-review-probe1.R。後の版の候補: geepack と同じく当てはめ値を返す。 | R: geepack |
+| D1459 | 1.44.3 | `loglm` | データフレームを渡した `loglm` は、負の度数を `loglin` と同じエラー "the counts must be non-negative numbers" で拒みます(1.44.3)。R の `loglm` はそのまま当てはめます (3 × 2 × 2 の表に度数 -3 があると LR 20.038、自由度 7)。R の `loglin` は負の度数を拒みます。 | R: R 本体 |
 
 <a id="design-choice-mixed-models"></a>
 

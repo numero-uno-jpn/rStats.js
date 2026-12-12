@@ -617,7 +617,7 @@ export function alias(fit: LmFormulaResult, options: { /** Whether to compute `c
 export interface DummyCoefOptions {
   /** Aliased coefficients as NaN instead of 0. Default `false`. */
   useNa?: boolean;
-  /** The contrasts the fit used (as for {@link lm}). */
+  /** The contrasts the fit used (as for {@link lm}). Default: those the fit records. */
   contrasts?: Record<string, ContrastName>;
 }
 
@@ -642,7 +642,9 @@ export function dummyCoef(fit: LmFormulaResult, data: DataFrame, options: DummyC
   values: number[];
 }> {
   checkOptions(options, DUMMY_COEF_KEYS, "dummyCoef"); // generated: option-keys.mjs
-  const fr = frameOf(fit, data, options.contrasts);
+  // the contrasts the fit records when none are given (1.44.3: the default contrasts were used, and with contr.sum
+  // the values were silently wrong; R's dummy.coef uses the fit's)
+  const fr = frameOf(fit, data, options.contrasts ?? (fit.fitOptions?.contrasts as Record<string, ContrastName> | undefined));
   const coef = fit.coefficients.map((v) => (Number.isNaN(v) && options.useNa !== true ? 0 : v));
   const out: Record<string, { names: string[]; values: number[] }> = {};
   if (fit.intercept) out["(Intercept)"] = { names: ["(Intercept)"], values: [coef[0]!] };

@@ -2045,9 +2045,9 @@
     "ja": "ペナルティを課さない切片を含めるかどうかです。"
   },
   "GlmnetOptions.lambda#summary": {
-    "hash": "9baf9bef6e44",
-    "en": "Decreasing penalty values defining the fitted regularization path.",
-    "ja": "当てはめた正則化パスを定義する、降順のペナルティ値です。"
+    "hash": "658d65179c70",
+    "en": "Penalty values defining the fitted regularization path (fitted in decreasing order, as R sorts them).",
+    "ja": "当てはめる正則化パスを定義するペナルティ値です (R が並べ替えるのと同じく、降順に当てはめます)。"
   },
   "GlmnetOptions.lambdaMinRatio#summary": {
     "hash": "914fc0d2db06",
@@ -2075,9 +2075,9 @@
     "ja": "線形予測子への既知の寄与です。"
   },
   "GlmnetOptions.penaltyFactor#summary": {
-    "hash": "48e92104435e",
-    "en": "Nonnegative coefficient-specific penalty multipliers.",
-    "ja": "係数ごとの 0 以上のペナルティ乗数です。"
+    "hash": "89431b6a75f1",
+    "en": "Nonnegative coefficient-specific penalty multipliers (`Infinity` excludes the variable: its coefficient is 0, as R).",
+    "ja": "係数ごとの 0 以上のペナルティ乗数です (`Infinity` はその変数を除きます: 係数は 0 で、R と同じです)。"
   },
   "GlmnetOptions.pmax#summary": {
     "hash": "9e54e1deef6c",
@@ -5270,9 +5270,9 @@
     "ja": "⟦code1⟧"
   },
   "loglm#summary": {
-    "hash": "82d5b70f8c94",
-    "en": "Log-linear model given by a formula: a front end to {@link loglin}. The right-hand side gives the margins (its\nmaximal terms; `a:b`, `a*b` and `a/b` are the same margin). `data` is a table with named dimensions (numbers in\nthe formula stand for dimensions), or a data frame with the frequencies on the left of the formula, where cells\nabsent from the data are structural zeros and each takes one degree of freedom off (rows with a missing frequency or\nfactor are left out). With a table, each zero of `start` is a structural zero and takes one degree of freedom off\ntoo. Equivalent to R's\n`MASS::loglm()`.",
-    "ja": "式で与える対数線形モデルです: {@link loglin} のフロントエンドです。右辺が周辺 (その極大の項) を与えます (`a:b`、`a*b`、`a/b` は同じ周辺です)。`data` は次元に名前のある表 (式の数値は次元を表します)、または式の左辺に度数を持つデータフレームで、後者ではデータにないセルは構造的ゼロとなり、それぞれ自由度を 1 減らします (度数または因子が欠測の行は除かれます)。表では、`start` の 0 はそれぞれ構造的ゼロで、やはり自由度を 1 減らします。R の `MASS::loglm()` と同等です。"
+    "hash": "6b0e4914927e",
+    "en": "Log-linear model given by a formula: a front end to {@link loglin}. The right-hand side gives the margins (its\nmaximal terms; `a:b`, `a*b` and `a/b` are the same margin). `data` is a table with named dimensions (numbers in\nthe formula stand for dimensions), or a data frame with the frequencies on the left of the formula, where cells\nabsent from the data are structural zeros and each takes one degree of freedom off (rows with a missing frequency or\nfactor are left out; a negative frequency is an error, as in {@link loglin}). With a table, each zero of `start` is\na structural zero and takes one degree of freedom off too. Equivalent to R's `MASS::loglm()`.",
+    "ja": "式で与える対数線形モデルです: {@link loglin} のフロントエンドです。右辺が周辺 (その極大の項) を与えます (`a:b`、`a*b`、`a/b` は同じ周辺です)。`data` は次元に名前のある表 (式の数値は次元を表します)、または式の左辺に度数を持つデータフレームで、後者ではデータにないセルは構造的ゼロとなり、それぞれ自由度を 1 減らします (度数または因子が欠測の行は除かれます。負の度数は {@link loglin} と同じくエラーです)。表では、`start` の 0 はそれぞれ構造的ゼロで、やはり自由度を 1 減らします。R の `MASS::loglm()` と同等です。"
   },
   "loglmAnova#@example": {
     "hash": "f2167be5edf2",

@@ -977,9 +977,11 @@ const expit = (x: number): number => (x >= 0 ? 1 / (1 + Math.exp(-x)) : Math.exp
 export function clmPredict(fit: ClmResult, options: ClmPredictOptions = {}): ClmPredictResult {
   checkOptions(options, CLM_PREDICT_KEYS, "clmPredict"); // generated: option-keys.mjs
   const out = clmPredictRows(fit, options);
-  // the per-row fields named (never guessed by their length, 1.43.0 review)
+  // the per-row fields named (never guessed by their length, 1.43.0 review); without newdata the values are those of
+  // the rows of positive weight, padded at the rows left out for a missing value, the rows of weight 0 staying out (as
+  // lm's hat values; 1.44.3: with a row of weight 0 they were not padded at all)
   return (options as { newdata?: unknown } | undefined)?.newdata === undefined
-    ? padFields(fit, out, ["fit", "seFit", "lwr", "upr", "cprob1", "cprob2", "seCprob1", "seCprob2", "eta1", "eta2", "seEta1", "seEta2", "lwr1", "lwr2", "upr1", "upr2"])
+    ? padFields(fit, out, ["fit", "seFit", "lwr", "upr", "cprob1", "cprob2", "seCprob1", "seCprob2", "eta1", "eta2", "seEta1", "seEta2", "lwr1", "lwr2", "upr1", "upr2"], undefined, stateOf(fit, "clmPredict").problem.weights)
     : out;
 }
 

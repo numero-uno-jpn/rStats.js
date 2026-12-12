@@ -22,7 +22,7 @@ values give R's value, the true value where it was computed, and rStats.js's.
 - [Where R is in error](#r-bug) (117)
 - [Where R fails and rStats.js returns a value](#r-fails) (387)
 - [Where R is inaccurate and rStats.js is closer to the truth](#r-inaccurate) (223)
-- [Deliberate differences](#design-choice) (615)
+- [Deliberate differences](#design-choice) (616)
 - [Behaviour matched to R](#matched) (49)
 - [Not supported](#unsupported) (34)
 - [Notes](#note) (33)
@@ -1625,6 +1625,7 @@ rStats.js deliberately differs: interface, defaults, stricter checks, convention
 | D1436 | 1.35.1 | geeglm's per-row fields | (`geeglm`, `geePredict`; 1.43.0): `fittedValues`, `linearPredictors`, `residuals` and `pearsonResiduals` have one value per input row, NaN at the rows left out, whatever `naAction` (as R's na.exclude); geepack's fitted values under na.omit have the rows used only. (The fields were documented so before naAction.) experiments/fuzz1351-na-model.R (1.43.0). | R: geepack |
 | D1437 | 1.35.1 | multinom with two response levels left | (`multinom`, 1.43.0): where the rows left have only two of the response's levels, nnet's fitted values are one column (the second level's probability); rStats.js keeps a column per level. experiments/fuzz1351-na-model.R (1.43.0). | R: nnet |
 | D1448 | 1.43.0 | geeglm with weights of 0 | (`geeglm`, 1.43.0): geepack's fitted values of a geeglm fit include the rows of weight 0 (their fitted values, with residuals); rStats.js gives NaN there (as before 1.43.0). experiments/na143-review-probe1.R. A candidate for a later version: their fitted values as geepack. | R: geepack |
+| D1459 | 1.44.3 | `loglm` | `loglm` with a data frame refuses a negative frequency, with `loglin`'s error "the counts must be non-negative numbers" (1.44.3). R's `loglm` fits it (with the frequency -3 in a 3 × 2 × 2 table, LR 20.038 on 7 df), where R's `loglin` refuses a negative count. | R: base R |
 
 <a id="design-choice-mixed-models"></a>
 

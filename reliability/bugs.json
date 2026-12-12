@@ -930,6 +930,76 @@
    "area": "regression",
    "en": "`nlsPredict` with newdata without a variable of the model returned NaN for every row instead of an error",
    "ja": "`nlsPredict` がモデルの変数のない newdata にエラーでなくすべて NaN を返した"
+  },
+  {
+   "id": "RG6",
+   "since": "1.7.0",
+   "fixed": "1.44.3",
+   "severity": "high",
+   "foundBy": "review",
+   "area": "regression",
+   "en": "`polr`: a missing value in the formula's `offset()` column was read as 0 and its row kept (R drops it); an `offset` option longer than the data was cut short without an error",
+   "ja": "`polr`: 式の `offset()` の列の欠損を 0 と読み、その行を残した (R は落とす)。データより長い `offset` の選択肢を黙って切り詰めた"
+  },
+  {
+   "id": "RG7",
+   "since": "1.8.0",
+   "fixed": "1.44.3",
+   "severity": "high",
+   "foundBy": "review",
+   "area": "regression",
+   "en": "`glmnet` and `cvGlmnet`: a missing lower or upper limit made every coefficient 0, a missing label in a string or multinomial y became a class of its own, a missing fold id made every cvm NaN (R stops in each case); a multinomial offset of zeros of the wrong length was accepted; an Infinity penalty factor and a lambda that is not decreasing were errors where R excludes the variable or sorts the lambdas",
+   "ja": "`glmnet` と `cvGlmnet`: 欠損の下限・上限で係数がすべて 0、文字列や多項の y の欠損のラベルが独自のクラス、欠損の fold の番号で cvm がすべて NaN になった (R はどれも止まる)。長さの違う 0 だけの多項の offset を受け付けた。Infinity の罰の係数と減少しない lambda をエラーにしていた (R は変数を除く・並べ替える)"
+  },
+  {
+   "id": "RG8",
+   "since": "1.17.0",
+   "fixed": "1.44.3",
+   "severity": "high",
+   "foundBy": "review",
+   "area": "regression",
+   "en": "`loglm` on a data frame: NaN or undefined in a factor became a level whose empty cells counted as structural zeros (df 6 where R's is 7); a negative frequency was accepted (now an error, as `loglin`; D1459)",
+   "ja": "データフレームの `loglm`: 因子の NaN・undefined が水準になり、その空のセルを構造的 0 に数えた (R の df 7 に対して 6)。負の度数を受け付けた (今は `loglin` と同じエラー、D1459)"
+  },
+  {
+   "id": "RG9",
+   "since": "1.33.0",
+   "fixed": "1.44.3",
+   "severity": "high",
+   "foundBy": "review",
+   "area": "regression",
+   "en": "`dummyCoef` ignored the contrasts the fit records unless they were passed again: with `contr.sum` its values were wrong",
+   "ja": "`dummyCoef` が当てはめの記録した対比を、もう一度渡さない限り無視した。`contr.sum` で値が誤っていた"
+  },
+  {
+   "id": "RG10",
+   "since": "1.25.0",
+   "fixed": "1.44.3",
+   "severity": "medium",
+   "foundBy": "review",
+   "area": "regression",
+   "en": "`clmPredict` without newdata, with `naAction: \"exclude\"` and a row of weight 0, returned values without the padding at the missing rows, later rows shifted",
+   "ja": "newdata なし・`naAction: \"exclude\"`・重み 0 の行のある `clmPredict` が、欠損の行を埋めずに返し、後の行がずれた"
+  },
+  {
+   "id": "RG11",
+   "since": "1.18.0",
+   "fixed": "1.44.3",
+   "severity": "medium",
+   "foundBy": "review",
+   "area": "regression",
+   "en": "`btm`: a missing player became a player \"null\" with an ability of its own; R drops the contest",
+   "ja": "`btm`: 欠損の選手が \"null\" という選手になり、独自の能力を持った。R はその対戦を落とす"
+  },
+  {
+   "id": "RG12",
+   "since": "1.7.0",
+   "fixed": "1.44.3",
+   "severity": "low",
+   "foundBy": "review",
+   "area": "regression",
+   "en": "`polrAnova`: runs of spaces stayed in the model labels (a pattern matched a backslash instead of white space)",
+   "ja": "`polrAnova`: モデルのラベルに連続した空白が残った (パターンが空白でなく逆スラッシュに当たっていた)"
   }
  ]
 }

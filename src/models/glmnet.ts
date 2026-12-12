@@ -46,7 +46,7 @@ export interface GlmnetOptions {
   typeMultinomial?: GlmnetMultiType;
   /** Elastic-net mixing parameter between ridge and lasso penalties. */
   alpha?: number;
-  /** Decreasing penalty values defining the fitted regularization path. */
+  /** Penalty values defining the fitted regularization path (fitted in decreasing order, as R sorts them). */
   lambda?: readonly number[];
   /** Requested number of penalty values in the automatic path. */
   nlambda?: number;
@@ -63,7 +63,7 @@ export interface GlmnetOptions {
   weights?: readonly number[];
   /** Known contribution to the linear predictor. */
   offset?: readonly number[];
-  /** Nonnegative coefficient-specific penalty multipliers. */
+  /** Nonnegative coefficient-specific penalty multipliers (`Infinity` excludes the variable: its coefficient is 0, as R). */
   penaltyFactor?: readonly number[];
   /** Lower bounds imposed on coefficient values (each at most 0: R's error "Lower limits should be non-positive"). */
   lowerLimits?: number | readonly number[];
@@ -331,8 +331,16 @@ function rootMeanSquare(values: readonly number[], centre: number, weights: read
   for (let i = 0; i < values.length; i++) total += weights[i]! * ((values[i]! - centre) / largest) ** 2;
   return largest * Math.sqrt(total / divisor);
 }
+/** The errors for missing values where R's glmnet stops ("missing value where TRUE/FALSE needed"; 1.44.3) */
+const MISSING_LIMIT = "missing value in lowerLimits or upperLimits";
+const MISSING_Y = "missing value in y";
+const MISSING_FOLD = "missing value in foldid";
+/** Whether labels hold a missing value (null, undefined or NaN) */
+const hasMissingLabel = (y: readonly unknown[]): boolean => y.some(v => v === null || v === undefined || Number.isNaN(v));
 function normalizeVector(value: number | readonly number[] | undefined, n: number, fallback: number): number[] {
   if (value === undefined) return new Array<number>(n).fill(fallback);
+  // (a single null is a missing value, as NaN, for the checks of the callers; 1.44.3: it failed on null.length)
+  if (value === null) return new Array<number>(n).fill(NaN);
   if (typeof value === "number") return new Array<number>(n).fill(value);
   if (value.length !== n) throw new RangeError("vector length must match the number of predictors");
   return Array.from(value);
@@ -575,13 +583,19 @@ function glmnetScalar(x: readonly (readonly number[])[], y: readonly number[], o
   if (weights.length !== n || weights.some(v => !(v >= 0) || !Number.isFinite(v)) || sum(weights) <= 0) throw new RangeError("invalid weights");
   if (offset.length !== n || offset.some(v => !Number.isFinite(v))) throw new RangeError("invalid offset");
   const wsum = sum(weights), w = weights.map(v => v * n / wsum);
-  const penalty = normalizeVector(options.penaltyFactor, p, 1);
+  // A penalty factor of Infinity excludes the column, as R's glmnet (its documentation): the coefficient 0, as a
+  // constant column below, and the factor counted as 1 where the factors are scaled to sum to the number of columns
+  // (R 4.6.2's lambdas: with the factors 2, Inf, 1, 0.5 they are 0.9643 = (3 / 3.5) / (4 / 4.5) times those of the
+  // fit without the column, with the same coefficients; 3, Inf, Inf, 1 gives 0.75). 1.44.3: it was an error
+  // (experiments/review1443-regression2.md H13)
+  const factors = normalizeVector(options.penaltyFactor, p, 1), excluded = factors.map(v => v === Infinity);
+  const penalty = factors.map(v => v === Infinity ? 1 : v);
   if (penalty.some(v => !(v >= 0) || !Number.isFinite(v)) || sum(penalty) <= 0) throw new RangeError("invalid penalty.factor");
   const pfColumns = penalty.map(v => v * p / sum(penalty));
   const xMean = Array.from({ length: p }, (_, j) => intercept ? mean(x.map(r => r[j]!), w) : 0);
   // A constant column (of weighted variance 0) is left out of the fit with the coefficient 0, as R's glmnet; when every
   // column is constant, R's error (1.34.0, experiments/check134-X3b-log.md)
-  const constant = Array.from({ length: p }, (_, j) => x.every(r => r[j] === x[0]![j]));
+  const constant = Array.from({ length: p }, (_, j) => excluded[j]! || x.every(r => r[j] === x[0]![j]));
   const xScale = Array.from({ length: p }, (_, j) => {
     // (the standard deviation about the weighted mean also without an intercept, where x is not centered: R's scale,
     // experiments/check1351-p3p-glmnetnoint1.txt; the root mean square about 0 gave coefficients 0.06 to 0.14 from R's.
@@ -606,6 +620,8 @@ function glmnetScalar(x: readonly (readonly number[])[], y: readonly number[], o
   const lower = normalizeVector(options.lowerLimits, p, -Infinity);
   const upper = normalizeVector(options.upperLimits, p, Infinity);
   for (let j = 0; j < p; j++) {
+    // (a missing limit is an error, as R's; 1.44.3: NaN passed the comparisons below and every coefficient was 0)
+    if (Number.isNaN(lower[j]) || Number.isNaN(upper[j])) throw new RangeError(MISSING_LIMIT);
     // (R's messages: experiments/check1351-p3p-glmnetprobe5.txt (1); an upper limit below 0 was taken. 1.35.1 P3, p3p)
     if (lower[j]! > 0) throw new RangeError("Lower limits should be non-positive");
     if (upper[j]! < 0) throw new RangeError("Upper limits should be non-negative");
@@ -637,7 +653,8 @@ function glmnetScalar(x: readonly (readonly number[])[], y: readonly number[], o
   if (!Number.isInteger(nlambda) || nlambda < 1) throw new RangeError("nlambda must be a positive integer");
   const minRatio = options.lambdaMinRatio ?? (n > p ? 1e-4 : 1e-2);
   if (!(minRatio > 0 && minRatio <= 1)) throw new RangeError("lambdaMinRatio must be in (0, 1]");
-  const lambdas = options.lambda ? Array.from(options.lambda) :
+  // (the lambdas given are fitted in decreasing order, as R's glmnet sorts them; 1.44.3: an error unless decreasing)
+  const lambdas = options.lambda ? Array.from(options.lambda).sort((a, b) => b - a) :
     Array.from({ length: nlambda }, (_, i) => lambdaMax * Math.exp(Math.log(minRatio) * i / Math.max(1, nlambda - 1)));
   if (lambdas.length === 0 || lambdas.some((v, i) => !(v > 0) || (i > 0 && v > lambdas[i - 1]!))) throw new RangeError("lambda must be a decreasing positive sequence");
   const dfmax = options.dfmax ?? p + 1, pmax = options.pmax ?? p;
@@ -983,17 +1000,22 @@ function glmnetMultinomial(
   if (classes.some((_, k) => y.filter(v => v === k).length <= 1)) throw new Error(ONE_IN_CLASS);
   const kCount = classes.length, alpha = options.alpha ?? 1, grouped = multiType === "grouped";
   if (!(alpha >= 0 && alpha <= 1)) throw new RangeError("alpha must be in [0, 1]");
+  // (an offset of the wrong length is an error whatever its values, as glmnetScalar's; 1.44.3: zeros of any length
+  // passed)
+  if (options.offset !== undefined && options.offset.length !== n) throw new RangeError("invalid offset");
   if (options.offset?.some(v => v !== 0)) throw new RangeError("multinomial offsets must be class-specific and are not supported");
   const intercept = options.intercept ?? true;
   const weights = options.weights ? Array.from(options.weights) : new Array<number>(n).fill(1);
   if (weights.length !== n || weights.some(v => !(v >= 0) || !Number.isFinite(v)) || sum(weights) <= 0) throw new RangeError("invalid weights");
   const w = weights.map(v => v * n / sum(weights));
-  const penaltyRaw = normalizeVector(options.penaltyFactor, p, 1);
+  // (Infinity excludes the column, as in glmnetScalar; 1.44.3)
+  const factors = normalizeVector(options.penaltyFactor, p, 1), excluded = factors.map(v => v === Infinity);
+  const penaltyRaw = factors.map(v => v === Infinity ? 1 : v);
   if (penaltyRaw.some(v => !(v >= 0) || !Number.isFinite(v)) || sum(penaltyRaw) <= 0) throw new RangeError("invalid penalty.factor");
   const penaltyGiven = penaltyRaw.map(v => v * p / sum(penaltyRaw));
   const xMean = Array.from({ length: p }, (_, j) => intercept ? mean(x.map(row => row[j]!), w) : 0);
-  // a constant column has the coefficient 0, as in glmnetScalar
-  const constant = Array.from({ length: p }, (_, j) => x.every(r => r[j] === x[0]![j]));
+  // a constant column (or an excluded one) has the coefficient 0, as in glmnetScalar
+  const constant = Array.from({ length: p }, (_, j) => excluded[j]! || x.every(r => r[j] === x[0]![j]));
   // the standardization's scale: about the weighted mean also without an intercept, as glmnetScalar
   const xScale = Array.from({ length: p }, (_, j) => {
     const scale = rootMeanSquare(x.map(r => r[j]!), intercept ? xMean[j]! : mean(x.map(r => r[j]!), w), w, n);
@@ -1042,11 +1064,12 @@ function glmnetMultinomial(
   }
   const nlambda = options.nlambda ?? 100, minRatio = options.lambdaMinRatio ?? (n > p ? 1e-4 : 1e-2);
   if (!Number.isInteger(nlambda) || nlambda < 1 || !(minRatio > 0 && minRatio <= 1)) throw new RangeError("invalid lambda path controls");
-  const lambdas = options.lambda ? Array.from(options.lambda) :
+  const lambdas = options.lambda ? Array.from(options.lambda).sort((a, b) => b - a) : // (sorted as glmnetScalar's; 1.44.3)
     Array.from({ length: nlambda }, (_, i) => lambdaMax * Math.exp(Math.log(minRatio) * i / Math.max(1, nlambda - 1)));
   if (!lambdas.length || lambdas.some((v, i) => !(v > 0) || (i > 0 && v > lambdas[i - 1]!))) throw new RangeError("lambda must be a decreasing positive sequence");
   const lower = normalizeVector(options.lowerLimits, p, -Infinity), upper = normalizeVector(options.upperLimits, p, Infinity);
   for (let j = 0; j < p; j++) {
+    if (Number.isNaN(lower[j]) || Number.isNaN(upper[j])) throw new RangeError(MISSING_LIMIT); // (1.44.3, as glmnetScalar)
     if (lower[j]! > 0) throw new RangeError("Lower limits should be non-positive");
     if (upper[j]! < 0) throw new RangeError("Upper limits should be non-negative");
     lower[j] = lower[j]! * fitScale[j]!; upper[j] = upper[j]! * fitScale[j]!;
@@ -1116,6 +1139,8 @@ export function glmnet(x: readonly (readonly number[])[], y: readonly (number | 
   x = naNumbers(x); // generated: na-normalize.mjs
   options = naOptions(options, ["lambda", "weights", "offset", "penaltyFactor", "lowerLimits", "upperLimits"]); // generated: na-normalize.mjs
   const family = options.family ?? "gaussian";
+  // (a missing label is an error, as R's; 1.44.3: String() made null, undefined and NaN a class of their own)
+  if ((family === "multinomial" || y.some(v => typeof v !== "number")) && hasMissingLabel(y)) throw new RangeError(MISSING_Y);
   if (family === "multinomial") return reported("glmnet", glmnetMultinomial(x, y.map(String), options));
   if (y.some(v => typeof v !== "number")) {
     if (family !== "binomial") throw new TypeError("non-numeric y is supported only for binomial or multinomial families");
@@ -1265,6 +1290,7 @@ function cvGlmnetMultinomial(
 ): CvGlmnetResult {
   if (!options.foldid || options.foldid.length !== y.length) throw new RangeError("foldid is required and must match y");
   const foldid = Array.from(options.foldid), folds = Array.from(new Set(foldid)).sort((a, b) => a - b);
+  if (foldid.some(Number.isNaN)) throw new RangeError(MISSING_FOLD); // (1.44.3, as cvGlmnet)
   if (folds.length < 3) throw new RangeError("at least three folds are required");
   const fit = glmnetMultinomial(x, y, options), classes = fit.model.classes;
   // the warnings of the fit, of the folds' fits, then of the cross-validation (R's order)
@@ -1381,6 +1407,8 @@ export function cvGlmnet(
   checkOptions(options, CV_GLMNET_KEYS, "cvGlmnet"); // generated: option-keys.mjs
   x = naNumbers(x); // generated: na-normalize.mjs
   options = naOptions(options, ["foldid", "lambda", "weights", "offset", "penaltyFactor", "lowerLimits", "upperLimits"]); // generated: na-normalize.mjs
+  // (a missing label is an error, as glmnet's; 1.44.3)
+  if ((options.family === "multinomial" || y.some(v => typeof v !== "number")) && hasMissingLabel(y)) throw new RangeError(MISSING_Y);
   if (options.family === "multinomial") return reported("cvGlmnet", cvGlmnetMultinomial(x, y.map(String), options));
   if (y.some(v => typeof v !== "number")) {
     if (options.family !== "binomial") throw new TypeError("non-numeric y is supported only for binomial or multinomial families");
@@ -1391,6 +1419,8 @@ export function cvGlmnet(
   const numericY = y as readonly number[];
   if (!options.foldid || options.foldid.length !== numericY.length) throw new RangeError("foldid is required and must match y");
   const foldid = Array.from(options.foldid), folds = Array.from(new Set(foldid)).sort((a,b)=>a-b);
+  // (a missing fold is an error, as R's; 1.44.3: NaN was a fold of no test rows, every cvm NaN)
+  if (foldid.some(Number.isNaN)) throw new RangeError(MISSING_FOLD);
   if (folds.length < 3) throw new RangeError("at least three folds are required");
   const fit = glmnetScalar(x, numericY, options);
   // the warnings of the fit, of the folds' fits, then of the cross-validation (R's order)

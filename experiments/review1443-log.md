@@ -111,3 +111,16 @@
 ## 6. 回帰 (後半) (2026-12-12、セッション 78)
 - 範囲: clm・polr・gee・glmnet・aovTables・loglin・bradleyterry・mle (約 7700 行)。報告 experiments/review1443-regression2.md。
   土台 bd8936f6。
+- 報告 (エージェント約 20 万 token): 確認済み 12 件 (高 6・中 2・低 4)・推定 2 件 (H13・H14)。
+- 修正は別の独立エージェント 1 体 (約 20 万 token、指示は 12 件 + H13・H14 を R で確かめて R が当てはめるなら合わせる。
+  H12 は推奨どおりエラーに (R の loglm は受け付ける、D1459))。私が src の差分 (83 行) を読んで妥当と判断。
+  - H1・H10: polr の式の offset() の列を frame の変数に、offset の選択肢を "(offset)" に (欠損の行を落とす、長さの違いは
+    "variable lengths differ")。H2・H3・H4: glmnet・cvGlmnet の欠損の限度・ラベル・fold はエラー。H5: loglm の因子の
+    NaN・undefined は欠損。H6: dummyCoef は当てはめの対比。H7: clmPredict の埋め方に重み。H8: btm は欠損の選手の対戦を
+    落とす。H9: 正規表現。H11: 多項の offset の長さ。H12: 負の度数はエラー。
+  - H13・H14 は R が当てはめた (Inf の penalty.factor はその変数を除き、尺度の合計では 1 と数える。lambda は並べ替える) ので
+    R に合わせた。残る端: penaltyFactor = (0, Inf, 0, 0) は R が当てはめ、rStats.js は lambdaMax 0 でエラー (追わない)。
+  - 私の確かめ: polr で式と選択肢の両方の offset は、修正前から "specify the offset in the formula or options, not both" の
+    エラー (R 4.6.2 の polr も両方で止まる)。一度「足す」に変えかけて戻した。
+  - 試験 test/regression1443b.test.ts 14 件 (修正前で 14 件とも落ちる)、関係する 45 ファイル、tsc、差異の検査。
+  - 台帳 RG6〜RG12。

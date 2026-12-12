@@ -322,9 +322,8 @@ export interface LoglmFrequencies {
  * maximal terms; `a:b`, `a*b` and `a/b` are the same margin). `data` is a table with named dimensions (numbers in
  * the formula stand for dimensions), or a data frame with the frequencies on the left of the formula, where cells
  * absent from the data are structural zeros and each takes one degree of freedom off (rows with a missing frequency or
- * factor are left out). With a table, each zero of `start` is a structural zero and takes one degree of freedom off
- * too. Equivalent to R's
- * `MASS::loglm()`.
+ * factor are left out; a negative frequency is an error, as in {@link loglin}). With a table, each zero of `start` is
+ * a structural zero and takes one degree of freedom off too. Equivalent to R's `MASS::loglm()`.
  * @example
  * ```ts
  * const t = { counts: [10, 20, 30, 40, 12, 18, 25, 35], dim: [2, 2, 2], names: ["A", "B", "C"] };
@@ -359,19 +358,24 @@ export function loglm(formula: string, data: ArrayTable | NestedTable | DataFram
     const freq = df[parsed.response];
     if (freq === undefined) throw new RangeError(`object '${parsed.response}' not found`);
     const n = freq.length;
+    // (missing: null, undefined and NaN, for the levels too; 1.44.3: NaN and undefined were levels "NaN" and
+    // "undefined", their rows counted or their empty cells taken as structural zeros, df 6 where R's is 7)
+    const missing = (x: unknown): boolean => x === null || x === undefined || (typeof x === "number" && Number.isNaN(x));
     const levels = vars.map((v) => {
       const col = df[v];
       if (col === undefined) throw new RangeError(`object '${v}' not found`);
       const given = options.levels?.[v];
-      return given !== undefined ? Array.from(given) : [...new Set(Array.from(col).filter((x) => x !== null).map((x) => String(x)))].sort();
+      return given !== undefined ? Array.from(given) : [...new Set(Array.from(col).filter((x) => !missing(x)).map((x) => String(x)))].sort();
     });
     const dim = levels.map((l) => l.length), size = dim.reduce((a, b) => a * b, 1);
     const counts = new Array<number>(size).fill(0), present = new Array<boolean>(size).fill(false);
     // a row with a missing frequency or factor is left out (R's model frame), its cell then absent unless another row
     // gives it (1.35.1 P4, BUG-reg-3: the missing frequency made every count NaN)
-    const missing = (x: unknown): boolean => x === null || (typeof x === "number" && Number.isNaN(x));
     for (let i = 0; i < n; i++) {
       if (missing(freq[i]) || vars.some((v) => missing(df[v]![i]))) continue;
+      // a negative frequency is an error, as loglin's (R's loglm fits it; the user's decision of 2026-12-12, 1.44.3,
+      // D1459)
+      if (Number(freq[i]) < 0) throw new RangeError("the counts must be non-negative numbers");
       let o = 0, s = 1;
       vars.forEach((v, j) => { const lv = levels[j]!.indexOf(String(df[v]![i])); if (lv < 0) throw new RangeError(`level of ${v} not in 'levels'`); o += lv * s; s *= dim[j]!; });
       counts[o]! += Number(freq[i]); present[o] = true;
