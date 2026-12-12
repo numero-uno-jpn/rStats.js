@@ -47,3 +47,22 @@
     dropMask (NaN の行を落とす印) を足し、計算の後にモデルフレームで落とす (R と同じ順。応答の欠けた行と同じ結果)。
     R の値 (fixef 1.321039183・2.470821052、予測) と一致を確認。
   - M4: newoffset の長さは、使う行の数 (モデルの変数から数えたもの) と比べる。M6: newdata の undefined は欠測。
+
+## 3. 混合モデル (推測の側) (2026-12-12)
+- lmerAnova・lmerTest・lmerHypotheses・kenwardRoger・mixedConfint・mixedBoot・glmerAnova・glmerSummary (約 3200 行)。報告
+  experiments/review1443-mixed2.md (エージェント約 20 万 token): 確認済み 6 件 (高 1・中 3・低 2)、R (lme4・lmerTest・pbkrtest)
+  と比較。単一モデルの Type I〜III の大半・複数モデルの比較・Kenward-Roger・profile と Wald・bootstrap は R と一致。
+- **M1 (高、未修正・次のセッション)**: lmerHypotheses.ts の containingTerms (Type II・III が使う「ある項が別の項に含まれる」の
+  規則) が lmerTest と違い、大きい項がそれ自身の主効果のない因子を含むとき Type II・III の行を黙って誤る。例:
+  `y ~ f:x + x + (1|g)` の x の行が F 53.10 (II)・53.34 (III)、lmerTest は 21.99 (x の係数の t²)。`y ~ h + f:h` の h、
+  `y ~ h + x + h:x:f` の x も。最上位の項の Type II も合わない (`h:x:f` 1.462 対 1.711、フルランクの `y ~ h + z + h:x:f` でも
+  9.443 対 9.777)。レビューの推した規則 (A が B に含まれるのは、A の各変数について B からその変数を除いたものも模型の項で
+  あるとき) は出力からの推測で、最上位の項の Type II までは説明しない。仕様 oracle/lmertest-behaviour.md の 2 節
+  "Containment" から直す必要がある。**次のセッションでは、設計した入力で R の規則を切り分けてから (必要なら外部の読み手)、
+  仕様と実装を直す。**
+- 修正 (test/mixed1443.test.ts の後半。修正前のコードで落ちるのを確認):
+  - M3: confint の level が数でなければエラー (Wald は NaN、profile は NaN、boot は 0.9 として黙って読んでいた)。
+  - M4: kenwardRoger の ddf(L) は L の幅を確かめる (pbkrtest と同じ "non-conformable arguments")。
+  - M5: confint の parm は与えた順 (並べ替えていた)。M6: kenwardRoger はキャッシュの複製を返す。
+  - M2 (parm の範囲外の番号を黙って飛ばす) は取り下げ: エラーにすると、R が glmer の profile などで範囲外を飛ばして値を
+    返す照合 (fuzz1351-mixed-new の glmer) と合わなくなった。R の扱いが一様でないので、今の「飛ばす」のまま。

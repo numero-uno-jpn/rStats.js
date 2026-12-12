@@ -1,7 +1,8 @@
 // The independent review of the mixed models' data path (1.44.3, experiments/review1443-mixed.md): each failed before.
 // The values marked "R" are lme4's on R 4.6.2 (the review's probes).
 import { describe, expect, it } from "vitest";
-import { glmer, glmerPredict, lmer, lmerPredict, simulateLmer } from "../src/entries/mixed.js";
+import { confintLmer, glmer, glmerPredict, lmer, lmerPredict, simulateLmer } from "../src/entries/mixed.js";
+import { kenwardRoger } from "../src/entries/emmeans.js";
 
 const nine = { y: [9.8, 10.4, 10.1, 12.3, 12.9, 12.0, 8.1, 7.6, 8.4], x: [1, 2, 3, 1, 2, 3, 1, 2, 3], g: ["a", "a", "a", "b", "b", "b", "c", "c", "c"] };
 const close = (a: readonly number[], b: readonly number[], tol: number) => a.forEach((v, i) => expect(v).toBeCloseTo(b[i]!, tol));
@@ -55,5 +56,25 @@ describe("mixed models: the review of 1.44.3", () => {
     expect(lmerPredict(fit, { newdata: { x: [1, undefined as unknown as number], g: ["a", "b"] } }).fit[1]).toBeNaN();
     const withNull = lmerPredict(fit, { newdata: { x: [1, 2], g: ["a", null] }, allowNewLevels: true }).fit;
     expect(lmerPredict(fit, { newdata: { x: [1, 2], g: ["a", undefined as unknown as string] }, allowNewLevels: true }).fit).toEqual(withNull);
+  });
+});
+
+describe("mixed models, the inference side: the review of 1.44.3 (experiments/review1443-mixed2.md)", () => {
+  const d = { y: nine.y.concat([9.1, 12.5, 7.9]), x: nine.x.concat([2, 2, 2]), g: nine.g.concat(["a", "b", "c"]) };
+  it("M5: confint's rows in the order given (an index out of range is skipped, M2 kept: R is not uniform there)", () => {
+    const fit = lmer("y ~ x + (1 | g)", d);
+    expect(confintLmer(fit, { method: "Wald", parm: [4, 1] }).names).toEqual(["x", ".sig01"]);
+  });
+  it("M3: a level that is not a number is an error", () => {
+    const fit = lmer("y ~ x + (1 | g)", d);
+    expect(() => confintLmer(fit, { method: "Wald", level: "0.9" as unknown as number })).toThrow("'level' must be a number");
+  });
+  it("M4, M6: kenwardRoger's ddf checks L's width; the result is a copy", () => {
+    const fit = lmer("y ~ x + (1 | g)", d);
+    const kr = kenwardRoger(fit);
+    expect(() => kr.ddf([[1, 0, 0]])).toThrow("non-conformable arguments");
+    const before = kr.vcovAdj[1]![1];
+    kr.vcovAdj[1]![1] = 1e9;
+    expect(kenwardRoger(fit).vcovAdj[1]![1]).toBe(before);
   });
 });

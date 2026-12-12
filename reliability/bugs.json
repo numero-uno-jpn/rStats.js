@@ -850,6 +850,26 @@
    "area": "mixed",
    "en": "glmerPredict checked `newoffset`'s length against newdata's first column (a column the model does not use); `undefined` in newdata was not missing",
    "ja": "glmerPredict が `newoffset` の長さを newdata の最初の列 (モデルの使わない列でも) と比べた。newdata の `undefined` を欠測として扱わなかった"
+  },
+  {
+   "id": "MX5",
+   "since": "1.10.0",
+   "fixed": "1.44.3",
+   "severity": "medium",
+   "foundBy": "review",
+   "area": "mixed",
+   "en": "`confintLmer` and `confintGlmer` read a `level` that is not a number (\"0.9\") silently: NaN for Wald and profile, 0.9 for the bootstrap; the rows of a `parm` given out of order came back sorted",
+   "ja": "`confintLmer`・`confintGlmer` が数でない `level` (\"0.9\") を黙って読んだ (Wald と profile は NaN、bootstrap は 0.9)。順不同の `parm` の行を並べ替えて返した"
+  },
+  {
+   "id": "MX6",
+   "since": "1.23.0",
+   "fixed": "1.44.3",
+   "severity": "medium",
+   "foundBy": "review",
+   "area": "mixed",
+   "en": "`kenwardRoger(fit).ddf(L)` with an L of the wrong width returned NaN (pbkrtest: an error); the result was the cached object itself, so that changing it changed later calls and emmeans",
+   "ja": "`kenwardRoger(fit).ddf(L)` が幅の違う L に NaN を返した (pbkrtest はエラー)。結果がキャッシュそのもので、変更が以後の呼び出しと emmeans に及んだ"
   }
  ]
 }

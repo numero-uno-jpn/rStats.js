@@ -86,7 +86,7 @@ const CACHE = "kenwardRoger";
  */
 export function kenwardRoger(fit: LmerResult): KenwardRoger {
   const cached = stateOf<KenwardRoger>(fit, CACHE);
-  if (cached !== undefined) return cached;
+  if (cached !== undefined) return copyOf(cached);
   const internals = lmerInternals(fit);
   let reml = fit;
   if (!internals.reml) reml = unreported(() => lmer(fit.formula, internals.snapshot, { ...internals.options, REML: true }));
@@ -95,7 +95,13 @@ export function kenwardRoger(fit: LmerResult): KenwardRoger {
   kr.warnings = [...new Set([...fit.warnings, ...(reml === fit ? [] : reml.warnings)])];
   reported("kenwardRoger", kr, fit);
   attachState(fit, CACHE, kr);
-  return kr;
+  return copyOf(kr);
+}
+
+/** A copy of the cached quantities (its matrices too): a caller that changes them does not change what later calls
+ * and emmeans see for the fit (1.44.3) */
+function copyOf(k: KenwardRoger): KenwardRoger {
+  return { ...k, vcovAdj: k.vcovAdj.map((r) => [...r]), vcov: k.vcov.map((r) => [...r]), W: k.W.map((r) => [...r]), warnings: [...k.warnings] };
 }
 
 /**
@@ -236,6 +242,8 @@ export function kenwardRogerAt(
   const Wreal = W.map((row, i) => row.map((v, j) => v * params[i]!.toReal * params[j]!.toReal));
 
   const ddf = (L0: readonly (readonly number[])[]): number => {
+    // (a row of L as wide as the fixed effects, as pbkrtest's error: it gave NaN; 1.44.3)
+    if (L0.some((row) => row.length !== sx.length)) throw new RangeError("non-conformable arguments");
     const L = L0.map((row) => row.map((v, j) => v / sx[j]!));
     const phi = phiDf;
     const ell = L.length;
