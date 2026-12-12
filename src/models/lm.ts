@@ -12,6 +12,8 @@
 // residuals, effects Q'y and sums of squares in double-double on the columns kept (src/models/ddLeastSquares.ts), and
 // keeps what the analyses of variance need (the effects, the model matrix, the terms).
 
+// generated: na-normalize.mjs (import)
+import { naNumbers, naOptions } from "../internal/missing.js";
 import { pf1 } from "../distributions/f.js";
 import { pt1, qt1 } from "../distributions/t.js";
 import { chol2invColumns } from "../internal/scaledInverse.js";
@@ -271,6 +273,9 @@ export function lm(formula: string, data: DataFrame, options?: LmFormulaOptions)
 export function lm(x: MatrixInput | Sample, y: Sample, options?: LmOptions): LmResult;
 export function lm(x: string | MatrixInput | Sample, y: DataFrame | Sample, options: LmOptions | LmFormulaOptions = {}): LmResult | LmFormulaResult {
   checkOptions(options, LM_KEYS, "lm"); // generated: option-keys.mjs
+  x = naNumbers(x); // generated: na-normalize.mjs
+  y = naNumbers(y); // generated: na-normalize.mjs
+  options = naOptions(options, ["weights"]); // generated: na-normalize.mjs
   if (typeof x === "string") {
     const parsed = parseFormula(x);
     const na = naActionOption((options as LmFormulaOptions).naAction, "lm");
@@ -716,6 +721,7 @@ export function predict(
   warnings?: string[];
 } {
   checkOptions(options, PREDICT_KEYS, "predict"); // generated: option-keys.mjs
+  newdata = naNumbers(newdata); // generated: na-normalize.mjs
   let X: number[][];
   let offset: number[] | undefined;
   let frameWarnings: string[] = [];

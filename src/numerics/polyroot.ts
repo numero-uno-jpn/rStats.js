@@ -12,6 +12,8 @@
 // eight-fold root (experiments/check134-X2-log.md). Roots that are not close to others keep the eigenvalue and Newton
 // path (and their bits).
 // The choice of the companion matrix over Jenkins-Traub: oracle/optim131-behaviour.md, Decisions 9.
+// generated: na-normalize.mjs (import)
+import { naNumbers } from "../internal/missing.js";
 import { eigen } from "../linalg/eigen.js";
 
 /**
@@ -36,6 +38,7 @@ export function polyroot(z: readonly number[]): {
   /** The imaginary parts of the roots. */
   im: number[];
 } {
+  z = naNumbers(z); // generated: na-normalize.mjs
   if (z.some((v) => !Number.isFinite(v))) throw new RangeError("invalid polynomial coefficient");
   let a = Array.from(z);
   while (a.length > 0 && a[a.length - 1] === 0) a.pop();

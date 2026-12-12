@@ -2,6 +2,8 @@
 // Independently derived from Bates & Watts (1988), Bates & Chambers (1992),
 // Golub & Pereyra (1973), and oracle/nls-behaviour.md. No R or PORT source was used.
 
+// generated: na-normalize.mjs (import)
+import { naNumber, naNumbers, naOptions } from "../internal/missing.js";
 import { pt1, qt1 } from "../distributions/t.js";
 import { pf1, qf1 } from "../distributions/f.js";
 import { reported } from "../internal/warnings.js";
@@ -214,7 +216,8 @@ export interface NlsAnovaResult {
 function column(data: DataFrame, name: string): number[] {
   const value = data[name];
   if (value === undefined) throw new Error("data column '" + name + "' was not found");
-  const out = Array.from(value as ArrayLike<number>, Number);
+  // null is a missing value, as NaN (experiments/debug144-log.md null)
+  const out = Array.from(naNumbers(value) as ArrayLike<number>, Number);
   if (!out.every(x => typeof x === "number")) throw new TypeError("column '" + name + "' must be numeric");
   return out;
 }
@@ -712,6 +715,7 @@ function corrFromCovariance(cov: number[][]): number[][] {
 export function nls(formula: string, data: DataFrame, options: NlsOptions = {}): NlsResult {
   checkOptions(options, NLS_KEYS, "nls"); // generated: option-keys.mjs
   checkOptions(nestedOptions(options, "control"), NLS_CONTROL_KEYS, "nls", "control"); // generated: option-keys.mjs
+  options = naOptions(options, ["weights", "lower", "upper"]); // generated: na-normalize.mjs
   // the rows left out for a missing value only (the rows of weight 0 are left out of the fit but not for a missing
   // value, 1.43.0 review)
   const frame: { rows?: readonly number[]; used?: readonly number[] } = {};
@@ -960,7 +964,8 @@ export function nlsPredict(fit: NlsResult, options: NlsPredictOptions): number[]
   const out: number[] = [];
   for (let i = 0; i < n; i++) {
     const row: Record<string, number> = {};
-    for (const [name, col] of Object.entries(data)) row[name] = Number(col[i]);
+    // null is a missing value, as NaN (experiments/debug144-log.md null)
+    for (const [name, col] of Object.entries(data)) row[name] = Number(naNumber(col[i]));
     try {
       const value = evaluateNlsExpression(fit.expression, row, fit.coefficients);
       out.push(fit.algorithm === "plinear" ? fit.coefficients[".lin"]! * value : value);

@@ -1,0 +1,14 @@
+{"experiment":"fuzz1351-na-group","fn":"tapply","index":471,"property":"null-vs-nan","opts":[],"detail":["v[0]: NaN -> 0"]}
+{"experiment":"fuzz1351-na-group","fn":"tapply","index":472,"property":"null-vs-nan","opts":[],"detail":["v[0]: NaN -> 25.149","v[2]: NaN -> 40.832"]}
+{"experiment":"fuzz1351-na-group","fn":"tapply","index":476,"property":"null-vs-nan","opts":[],"detail":["v[0]: NaN -> 22.506999999999998"]}
+{"experiment":"fuzz1351-na-group","fn":"tapply","index":480,"property":"null-vs-nan","opts":[],"detail":["v[0]: NaN -> 19.521","v[1]: NaN -> 32.634"]}
+{"experiment":"fuzz1351-na-group","fn":"tapply","index":481,"property":"null-vs-nan","opts":[],"detail":["v[0]: NaN -> 21.878"]}
+{"experiment":"fuzz1351-na-group","fn":"tapply","index":483,"property":"null-vs-nan","opts":[],"detail":["v[0]: NaN -> 23.692999999999998"]}
+{"experiment":"fuzz1351-na-group","fn":"tapply","index":485,"property":"null-vs-nan","opts":[],"detail":["v[0]: NaN -> 24.967000000000002","v[1]: NaN -> 31.926000000000002"]}
+{"experiment":"fuzz1351-na-group","fn":"tapply","index":487,"property":"null-vs-nan","opts":[],"detail":["v[0]: NaN -> 30.125999999999998"]}
+{"experiment":"fuzz1351-na-group","fn":"chisq.test","index":706,"property":"na-row","opts":[],"detail":["statistic: 0.43026859504132225 -> 0.7305194805194805","p: 0.5118571821852947 -> 0.39271485645527027"]}
+{"experiment":"fuzz1351-na-group","fn":"chisq.test","index":710,"property":"na-row","opts":[],"detail":["statistic: 0.06640624999999997 -> 0.00281249999999998","p: 0.7966429986462676 -> 0.957705607658964"]}
+{"experiment":"fuzz1351-na-group","fn":"chisq.test","index":712,"property":"na-row","opts":[],"detail":["statistic: 1.4222222222222223 -> 1.6952942890442888","p: 0.23303798227390543 -> 0.19290453311173605"]}
+{"experiment":"fuzz1351-na-group","fn":"chisq.test","index":721,"property":"na-row","opts":[],"detail":["statistic: 0.3824999999999997 -> 0.5950413223140494","p: 0.536268306257384 -> 0.4404762652810603"]}
+{"experiment":"fuzz1351-na-group","fn":"mcnemar.test","index":728,"property":"na-row","opts":[],"detail":["statistic: 0.9 -> 1.4545454545454546","p: 0.3427817111479114 -> 0.22779999398822898"]}
+{"experiment":"fuzz1351-na-group","fn":"mcnemar.test","index":737,"property":"na-row","opts":[],"detail":["statistic: 0 -> 0.1","p: 1 -> 0.7518296340458492"]}

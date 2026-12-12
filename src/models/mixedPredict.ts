@@ -14,6 +14,8 @@
 // mode, 1 for lmer), computed from the sparse factor L of Λ'Z'WZΛ + I, C_X = L⁻¹Λ'Z'WX and R_X:
 // v'Cv = σ² (‖c‖² + ‖R_X⁻ᵀ(x − C_X'c)‖²) with c = L⁻¹Λ'z.
 
+// generated: na-normalize.mjs (import)
+import { naOptions } from "../internal/missing.js";
 import { potf2 } from "../linalg/chol.js";
 import { checkDot, checkedDot } from "../linalg/dot.js";
 import { levelText } from "../internal/levels.js";
@@ -668,6 +670,7 @@ export function lmerPredictRows(fit: LmerResult, options?: LmerPredictOptions): 
 export function glmerPredict(fit: GlmerResult, options?: GlmerPredictOptions): MixedPrediction {
   checkLmerOptions("glmerPredict", options, PREDICT_UNSUPPORTED);
   checkOptions(options, GLMER_PREDICT_KEYS, "glmerPredict"); // generated: option-keys.mjs
+  options = naOptions(options, ["newoffset"]); // generated: na-normalize.mjs
   const out = glmerPredictRows(fit, options);
   return (options as { newdata?: unknown } | undefined)?.newdata === undefined ? padFields(fit, out, ["fit", "seFit"]) : out;
 }

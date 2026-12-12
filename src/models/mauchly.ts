@@ -7,6 +7,8 @@
 // (Householder QR in double-double); the residual cross-products, U and its determinant are computed in double-double
 // (src/models/ddMatrix.ts).
 
+// generated: na-normalize.mjs (import)
+import { naNumbers } from "../internal/missing.js";
 import { pgamma1 } from "../distributions/gamma.js";
 import { levelText } from "../internal/levels.js";
 import { scaleToUnit } from "../internal/summary.js";
@@ -129,6 +131,7 @@ export function contrastCrossprod(S: DDMatrix, mcols: number[][], xcols: number[
  */
 export function mauchlyTest(y: MatrixInput, options: MauchlyTestOptions = {}): MauchlyTestResult {
   checkOptions(options, MAUCHLY_TEST_KEYS, "mauchlyTest"); // generated: option-keys.mjs
+  y = naNumbers(y); // generated: na-normalize.mjs
   const all = y.map((r) => Array.from(r));
   const k = all[0]?.length ?? 0;
   if (k === 0 || all.some((r) => r.length !== k)) throw new TypeError("y must be a matrix with at least one column");

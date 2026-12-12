@@ -17,6 +17,8 @@
 // standard deviation neither over- nor underflow; results with units are scaled back at the end (exact), so in the
 // ordinary range they are those of the unscaled formulas.
 
+// generated: na-normalize.mjs (import)
+import { naNumbers } from "../internal/missing.js";
 import { qnt1 } from "../distributions/nt.js";
 import { qt1 } from "../distributions/t.js";
 import { ldexp, mean, scaleToUnit, standardDeviation } from "../internal/summary.js";
@@ -136,6 +138,8 @@ const times = (t: number, s: number): number => (s === 0 ? 0 : t * s);
  */
 export function blandAltman(x: Sample, y: Sample, options: BlandAltmanOptions = {}): BlandAltmanResult {
   checkOptions(options, BLAND_ALTMAN_KEYS, "blandAltman"); // generated: option-keys.mjs
+  x = naNumbers(x); // generated: na-normalize.mjs
+  y = naNumbers(y); // generated: na-normalize.mjs
   if (x.length !== y.length) throw new TypeError("'x' and 'y' must have the same length");
   const two = options.two ?? 1.96;
   if (!(typeof two === "number" && two > 0 && two < Infinity)) throw new RangeError("'two' must be a positive number");

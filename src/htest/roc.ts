@@ -14,6 +14,8 @@
 //   se + r sp (Youden, Cancer 3, 1950; Perkins and Schisterman, Am J Epidemiol 163, 2006; the weights r =
 //   (1 - prevalence)/(cost prevalence) as Zweig and Campbell, Clin Chem 39, 1993).
 
+// generated: na-normalize.mjs (import)
+import { naNumbers, naOptions } from "../internal/missing.js";
 import { parseFormula, termsOf } from "../models/formula.js";
 import { modelFrame, type DataFrame } from "../models/modelFrame.js";
 import { midpoint } from "../internal/extremes.js";
@@ -428,6 +430,7 @@ export function roc(
   if (isOptionsObject(x)) checkOptions(x, ROC_KEYS_0, "roc"); // generated: option-keys.mjs
   if (typeof x !== "string" && isOptionsObject(y)) checkOptions(y, ROC_KEYS_1, "roc"); // generated: option-keys.mjs
   checkOptions(options, ROC_KEYS_1, "roc"); // generated: option-keys.mjs
+  y = naNumbers(y); // generated: na-normalize.mjs
   if (typeof x === "string") {
     const d = formulaData(x, y as DataFrame);
     return reported("roc", rocFromResponse(d.response, d.predictor, options));
@@ -438,8 +441,9 @@ export function roc(
     const s = x as RocSamples;
     if (s.controls === undefined || s.cases === undefined) throw new TypeError("'controls' and 'cases' must both be given");
     const direction = checkDirection(opts.direction);
-    const controls0 = Array.from(s.controls);
-    const cases0 = Array.from(s.cases);
+    // null is a missing value, as NaN (experiments/debug144-log.md null)
+    const controls0 = Array.from(naNumbers(s.controls));
+    const cases0 = Array.from(naNumbers(s.cases));
     if ([...controls0, ...cases0].some((v) => typeof v !== "number")) throw new TypeError("Predictor must be numeric.");
     if (opts.naRm === false && [...controls0, ...cases0].some(Number.isNaN)) {
       throw new RangeError("missing values in the controls or the cases with naRm false");
@@ -659,6 +663,7 @@ function mcClishFromIntegers(X: readonly bigint[], Y: readonly bigint[], bdx: bi
  */
 export function auc(curve: RocResult, options: AucOptions = {}): AucResult {
   checkOptions(options, AUC_KEYS, "auc"); // generated: option-keys.mjs
+  options = naOptions(options, ["partialAuc"]); // generated: na-normalize.mjs
   const focus = matchChoice(options.focus, ["specificity", "sensitivity"] as const);
   const correct = options.correct ?? false;
   if (options.partialAuc === undefined) {
@@ -871,6 +876,8 @@ function countsAt(curve: RocResult, thresholds: readonly number[]): { tp: number
  */
 export function coords(curve: RocResult, x: "all" | "best" | (string & {}) | number | readonly number[] = "all", options: CoordsOptions = {}): CoordsResult {
   checkOptions(options, COORDS_KEYS, "coords"); // generated: option-keys.mjs
+  x = naNumbers(x); // generated: na-normalize.mjs
+  options = naOptions(options, ["bestWeights"]); // generated: na-normalize.mjs
   const bestMethod = matchChoice(options.bestMethod, ["youden", "closest.topleft", "topleft"] as const);
   const weights = options.bestWeights ?? [1, 0.5];
   if (!Array.isArray(weights) || weights.length !== 2 || weights.some((v) => typeof v !== "number")) {

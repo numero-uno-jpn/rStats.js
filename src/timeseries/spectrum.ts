@@ -10,6 +10,8 @@
 // bandwidthKernel frequency / N; coherency |I_ij|^2 / (I_ii I_jj) and phase Arg I_ij. Unlike R, each series is scaled by
 // a power of two first (R overflows to Inf from about 1e160), a series of one value is a clear error, and the NA policy
 // is an option.
+// generated: na-normalize.mjs (import)
+import { naNumber, naNumbers, naOptions } from "../internal/missing.js";
 import { fft, nextn } from "./fft.js";
 import { bandwidthKernel, dfKernel, kernapply, kernel, type Kernel } from "./kernel.js";
 import { specAr, type SpecArResult } from "./forecastUtils.js";
@@ -41,6 +43,8 @@ const CPGRAM_KEYS = ["taper", "frequency"] as const;
  * @category Time series
  */
 export function specTaper(x: readonly number[], p = 0.1): number[] {
+  x = naNumbers(x); // generated: na-normalize.mjs
+  p = naNumber(p); // generated: na-normalize.mjs
   if (!(p >= 0 && p <= 0.5)) throw new RangeError("'p' must be between 0 and 0.5");
   const n = x.length;
   const m = Math.floor(n * p);
@@ -171,6 +175,8 @@ function naRows(cols: readonly (readonly number[])[], action: SpecNaAction): [nu
 export function specPgram(x: readonly number[] | readonly (readonly number[])[], options: SpecPgramOptions = {}): SpecResult {
   checkOptions(options, SPEC_PGRAM_KEYS, "specPgram"); // generated: option-keys.mjs
   checkOptions(nestedOptions(options, "kernel"), SPEC_PGRAM_KERNEL_KEYS, "specPgram", "kernel"); // generated: option-keys.mjs
+  x = naNumbers(x); // generated: na-normalize.mjs
+  options = naOptions(options, ["spans"]); // generated: na-normalize.mjs
   let cols = (x.length > 0 && Array.isArray(x[0]) ? (x as readonly (readonly number[])[]) : [x as readonly number[]]).map((c) => Array.from(c));
   if (cols.some((c) => c.length !== cols[0]!.length)) throw new RangeError("the series must have the same length");
   if (cols[0]!.length === 0) throw new RangeError("'ts' object must have one or more observations");
@@ -294,6 +300,8 @@ export interface SpectrumOptions extends SpecPgramOptions {
 export function spectrum(x: readonly number[] | readonly (readonly number[])[], options: SpectrumOptions = {}): SpecResult | SpecArResult {
   checkOptions(options, SPECTRUM_KEYS, "spectrum"); // generated: option-keys.mjs
   checkOptions(nestedOptions(options, "kernel"), SPECTRUM_KERNEL_KEYS, "spectrum", "kernel"); // generated: option-keys.mjs
+  x = naNumbers(x); // generated: na-normalize.mjs
+  options = naOptions(options, ["spans"]); // generated: na-normalize.mjs
   const { method = "pgram", nFreq, order, arMethod, ...rest } = options;
   if (method === "ar") {
     if (x.length > 0 && Array.isArray(x[0])) throw new RangeError("'spec.ar' is not implemented for several series");
@@ -351,6 +359,7 @@ export interface CpgramResult {
  */
 export function cpgram(x: readonly number[], options: CpgramOptions = {}): CpgramResult {
   checkOptions(options, CPGRAM_KEYS, "cpgram"); // generated: option-keys.mjs
+  x = naNumbers(x); // generated: na-normalize.mjs
   const taper = options.taper ?? 0.1, frequency = options.frequency ?? 1;
   // (R's ts() refuses a frequency of 0 or below)
   if (!(frequency > 0)) throw new RangeError("'frequency' must be positive");

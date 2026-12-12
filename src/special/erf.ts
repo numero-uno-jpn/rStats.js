@@ -7,6 +7,8 @@
 // approximations directly. This gives the tail value before multiplying by exp(-x^2), usable for computations
 // that take the log (logP in pnorm) or that recompute exp(-x^2) accurately.
 
+// generated: na-normalize.mjs (import)
+import { naNumber } from "../internal/missing.js";
 import { p1evl, polevl } from "./polevl.js";
 import { twoProd } from "./dd.js";
 
@@ -58,6 +60,7 @@ const INV_SQRT_PI = 0.5641895835477562869;
  * @category Special functions
  */
 export function erf(x: number): number {
+  x = naNumber(x); // generated: na-normalize.mjs
   if (Number.isNaN(x)) return NaN;
   if (x < 0) return -erf(-x);
   if (x > 1) return 1 - erfc(x);
@@ -84,6 +87,7 @@ export function erf(x: number): number {
  * @category Special functions
  */
 export function erfc(a: number): number {
+  a = naNumber(a); // generated: na-normalize.mjs
   if (Number.isNaN(a)) return NaN;
   const x = Math.abs(a);
   if (x < 1) return 1 - erf(a);

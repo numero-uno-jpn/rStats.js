@@ -12,6 +12,8 @@
 //   (no balancing, a different QR iteration)
 // - NaN or Inf is an error, as in eigen
 
+// generated: na-normalize.mjs (import)
+import { naNumbers } from "../internal/missing.js";
 import { orthes, hqr2 } from "./eigen.js";
 import { decompositionExponent, fromMat, newMat, requireSquare, toMat, type MatrixInput } from "./matrix.js";
 import { ldexp } from "../internal/summary.js";
@@ -52,6 +54,7 @@ export interface SchurResult {
  * @category Linear algebra
  */
 export function schur(x: MatrixInput): SchurResult {
+  x = naNumbers(x); // generated: na-normalize.mjs
   const A = toMat(x);
   requireSquare(A);
   const n = A.nrow;

@@ -22,17 +22,19 @@ ROADMAP.md、作業の細かい記録は experiments/*-log.md。
   dev/ssize-1.44 (worktree `.claude/worktrees/ssize144`)、dev/na-1.43 (worktree `.claude/worktrees/agent-aaacebacd74322d35`)、
   dev/mass-reports、dev/na-guide14 (worktree `.claude/worktrees/guide14`)。
 - Node 24 の全体の試験は bb9be736 の時点で 1082 ファイル・12,444 件すべて通過 (その後の修正の後は未実施)。
-- **進行中 (セッション 75 の終わり)**: 全公開関数で null を欠損 (NaN と同じ) に扱う修正。null と NaN の契約の監査で 328 関数が
-  数の配列の null を 0 と数えると分かった (文書は「欠損は null」と約束、/io も null を返す)。型から機械で公開関数の先頭に
-  null → NaN の 1 行を生成する方針 (helper src/internal/missing.ts、生成 scripts/na-normalize.mjs)。エージェントの結果: 未記入。
+- null = 欠損 (文書の約束どおり、数の配列の null・undefined を NaN と同じに): 公開関数の先頭に生成した行 (src/internal/missing.ts、
+  scripts/na-normalize.mjs、660 関数)。契約の監査で 328 関数 → 38 関数 (うち 13 は試験の側)。全体の試験は通過
+  (unknownOptions の落ちは私の import の位置の誤りで、直した)。詳しくは記録の「null = 欠損の修正」。
 
 ## 次にやること
 
-1. null の修正の結果を確かめてコミット (監査 experiments/debug144-contract3 で null-vs-nan が残っていないか)。
+1. 選択肢の数の null を NaN に (ユーザーの決定 2026-12-12): 残る 25 の分布の関数 (dnorm(1, { mean: null }) が既定値になる、R は
+   NA)。scripts/na-normalize.mjs の naOptions を数のスカラーの選択肢にも広げ、undefined は既定値のまま。契約の監査
+   (`node scripts/contract-run.mjs experiments/debug144-contract4`、約 1 時間) で null-vs-nan が試験の側の 13 関数だけになるのを確かめる。
 2. ユーザーの決定済みの小さな修正を入れる (experiments/debug144-log.md「ユーザーの決定」): F4 (空の入力でエンジンのエラーになる
    約 12 か所に意味のあるエラー、場所は記録の「内部の落ち方」)、S12 (survSplit は R と同じく 1/2 の状態を 0/1 に直して書く)、
    E13 (nuisance の因子が交互作用に関わるとき R と同じ注記)、S9 (survfit の頑健な分散を速い計算に 1 本化)。
-3. 1.44.1 の公開の準備: 全体の試験 (Node 24・22)、Linux、1.44.0 からの src の全差分の独立レビュー、CHANGELOG ("Changed results"
+3. 1.44.1 の公開の準備: api-ja-extract で古くなった訳 (tTOST の @throws など) を訳し直す、全体の試験 (Node 24・22)、Linux、1.44.0 からの src の全差分の独立レビュー、CHANGELOG ("Changed results"
    節に挙動の変わる点: null = 欠損、新しいエラー)、信頼性のページ docs/reliability.md と docs/ja/reliability.md (本文を書き
    scripts/reliability.mjs で数を入れる。NIST の表は R と並べ、R は既定の設定であることを注記)、版を上げる。push・タグ・npm は
    ユーザーの了承の後 (下の「公開の手順」)。

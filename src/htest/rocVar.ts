@@ -19,6 +19,8 @@
 // - Obuchowski, Lieber and Wians (Clinical Chemistry 50, 2004), formulas 2 and 3: the power of the test of one AUC
 //   against 0.5 with V(theta) = 0.0099 e^(-A^2/2) ((5 A^2 + 8) + (A^2 + 8) / kappa), A = 1.414 qnorm(theta).
 
+// generated: na-normalize.mjs (import)
+import { naOptions } from "../internal/missing.js";
 import { pnorm, qnorm } from "../distributions/normal.js";
 import { variance } from "../internal/summary.js";
 import { uniroot } from "../internal/uniroot.js";
@@ -215,6 +217,7 @@ const fgOf = (p: { A: number; B: number }, spec: AucSpec | null): { f: number; g
  */
 export function varRoc(curve: RocResult, options: VarRocOptions = {}): VarRocResult {
   checkOptions(options, VAR_ROC_KEYS, "varRoc"); // generated: option-keys.mjs
+  options = naOptions(options, ["partialAuc"]); // generated: na-normalize.mjs
   const spec = aucSpecOf(options);
   const method = methodOf(options, spec);
   const w = new Warnings();
@@ -257,6 +260,7 @@ export function varRoc(curve: RocResult, options: VarRocOptions = {}): VarRocRes
  */
 export function covRoc(roc1: RocResult, roc2: RocResult, options: VarRocOptions = {}): VarRocResult {
   checkOptions(options, COV_ROC_KEYS, "covRoc"); // generated: option-keys.mjs
+  options = naOptions(options, ["partialAuc"]); // generated: na-normalize.mjs
   if (!isCurve(roc1) || !isCurve(roc2)) throw new TypeError("roc1 and roc2 must be curves from roc()");
   const spec = aucSpecOf(options);
   const method = methodOf(options, spec);
@@ -515,6 +519,7 @@ export function powerRocTest(
   b?: RocResult | PowerRocTestOptions,
   c?: PowerRocTestOptions,
 ): PowerRocTestResult {
+  c = naOptions(c, ["partialAuc"]); // generated: na-normalize.mjs
   const w = new Warnings();
   // (its own check of the options: their position depends on the form; scripts/option-keys.mjs's OWN_CHECK)
   const opts = isCurve(a) && isCurve(b) ? c : isCurve(a) || (typeof a === "object" && a !== null && "A1" in a) ? b : a;

@@ -2,6 +2,8 @@
 // weights rescaled to mean 1, the sandwich variance HC0 times n / (n - 1), and t tests on n - p degrees of freedom. The
 // behaviour is in oracle/weightit-behaviour.md, from survey's documentation and published output; Lumley (2010),
 // "Complex Surveys: A Guide to Analysis Using R", chapter 5. Written for rStats.js (no ported code).
+// generated: na-normalize.mjs (import)
+import { naNumbers, naOptions } from "../internal/missing.js";
 import { glm, type GlmOptions, type GlmResult } from "./glm.js";
 import { vcovHC } from "./sandwich.js";
 import { pt } from "../distributions/t.js";
@@ -102,6 +104,9 @@ export function svyglm(x: MatrixInput | Sample, y: Sample, options: SvyglmOption
   checkOptions(nestedOptions(options, "family"), SVYGLM_FAMILY_KEYS, "svyglm", "family"); // generated: option-keys.mjs
   checkOptions(nestedOptions(options, "family.link"), SVYGLM_FAMILY_LINK_KEYS, "svyglm", "family.link"); // generated: option-keys.mjs
   checkOptions(nestedOptions(options, "link"), SVYGLM_FAMILY_LINK_KEYS, "svyglm", "link"); // generated: option-keys.mjs
+  x = naNumbers(x); // generated: na-normalize.mjs
+  y = naNumbers(y); // generated: na-normalize.mjs
+  options = naOptions(options, ["weights"]); // generated: na-normalize.mjs
   const { weights, family, link, epsilon, maxit } = options;
   if (family === "negative.binomial" || (typeof family === "object" && family !== null && family.family === "negative.binomial")) {
     throw new RangeError("the negative.binomial family is not available in svyglm");

@@ -13,6 +13,8 @@
 // that the summary, the contrasts and the ANOVA tables of the same fit share them (and the Hessian's warnings are the
 // same in every result).
 
+// generated: na-normalize.mjs (import)
+import { naNumbers, naOptions } from "../internal/missing.js";
 import { dot } from "../internal/denseHelpers.js";
 import { pf1 } from "../distributions/f.js";
 import { pt1, qt1 } from "../distributions/t.js";
@@ -530,6 +532,8 @@ export function lmerContest(fit: LmerResult, L: readonly number[] | readonly (re
 export function lmerContest(fit: LmerResult, L: readonly number[] | readonly (readonly number[])[], options?: LmerContestOptions): LmerContestF | LmerContestT {
   checkLmerOptions("lmerContest", options, CONTEST_UNSUPPORTED);
   checkOptions(options, LMER_CONTEST_KEYS, "lmerContest"); // generated: option-keys.mjs
+  L = naNumbers(L); // generated: na-normalize.mjs
+  options = naOptions(options, ["rhs"]); // generated: na-normalize.mjs
   options ??= {};
   const joint = logicalOption(options.joint, true);
   const confint = logicalOption(options.confint, true);

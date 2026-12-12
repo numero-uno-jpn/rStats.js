@@ -7,6 +7,8 @@
 // effectsize, which finds the noncentrality parameters with an optimiser (about 1e-9 accurate), the limits here are
 // the exact roots (Brent's method run to the resolution of doubles).
 
+// generated: na-normalize.mjs (import)
+import { naNumbers } from "../internal/missing.js";
 import { pf, qf } from "../distributions/f.js";
 import { pt } from "../distributions/t.js";
 import { completePairs, dropNaN, groupMoments, ldexp, mean, pairedDifferences, satterthwaiteDfSe, scaleToUnit, variance } from "../internal/summary.js";
@@ -190,6 +192,8 @@ function standardizedDifference(x: Sample, y: Sample | undefined, options: Cohen
  */
 export function cohensD(x: Sample, y?: Sample, options: CohensDOptions = {}): CohensDResult {
   checkOptions(options, COHENS_D_KEYS, "cohensD"); // generated: option-keys.mjs
+  x = naNumbers(x); // generated: na-normalize.mjs
+  y = naNumbers(y); // generated: na-normalize.mjs
   return reported("cohensD", standardizedDifference(x, y, options, options.adjust ?? false));
 }
 
@@ -206,6 +210,8 @@ export function cohensD(x: Sample, y?: Sample, options: CohensDOptions = {}): Co
  */
 export function hedgesG(x: Sample, y?: Sample, options: Omit<CohensDOptions, "adjust"> = {}): CohensDResult {
   checkOptions(options, HEDGES_G_KEYS, "hedgesG"); // generated: option-keys.mjs
+  x = naNumbers(x); // generated: na-normalize.mjs
+  y = naNumbers(y); // generated: na-normalize.mjs
   return reported("hedgesG", standardizedDifference(x, y, options, true));
 }
 

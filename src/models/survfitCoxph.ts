@@ -3,6 +3,8 @@
 // Kalbfleisch & Prentice (2002), "The Statistical Analysis of Failure Time Data", section 4.3, and Therneau & Grambsch
 // (2000), "Modeling Survival Data", section 10.2, for the baseline hazard (Breslow, and the Efron form for tied events)
 // and the variance of the predicted cumulative hazard (Tsiatis 1981). Written for rStats.js (no ported code).
+// generated: na-normalize.mjs (import)
+import { naNumbers, naOptions } from "../internal/missing.js";
 import { coxph, coxphFrameOf, type CoxphFormulaResult, type CoxphOptions, type CoxphResult } from "./coxph.js";
 import type { DataFrame } from "./modelFrame.js";
 import { formulaInfoOf, predictionMatrix } from "./formulaPredict.js";
@@ -136,6 +138,11 @@ export function survfitCoxph(time: readonly number[] | CoxphFormulaResult, statu
     if (typeof time === "object" && !Array.isArray(time) && isOptionsObject(status)) checkOptions(status, SURVFIT_COXPH_KEYS_1, "survfitCoxph"); // generated: option-keys.mjs
     checkOptions(options, SURVFIT_COXPH_KEYS_3, "survfitCoxph"); // generated: option-keys.mjs
     checkOptions(nestedOptions(options, "control"), SURVFIT_COXPH_CONTROL_KEYS, "survfitCoxph", "control"); // generated: option-keys.mjs
+    time = naNumbers(time); // generated: na-normalize.mjs
+    status = naOptions(status, ["times"]); // generated: na-normalize.mjs
+    status = naNumbers(status); // generated: na-normalize.mjs
+    x = naNumbers(x); // generated: na-normalize.mjs
+    options = naOptions(options, ["newdata", "times", "weights", "init", "nocenter"]); // generated: na-normalize.mjs
   if (!Array.isArray(time)) return survfitCoxphFit(time as CoxphFormulaResult, (status ?? {}) as SurvfitCoxphFitOptions);
   return survfitCoxphArrays(time as readonly number[], status as readonly number[], x!, options);
 }

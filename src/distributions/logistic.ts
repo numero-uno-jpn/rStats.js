@@ -10,6 +10,8 @@
 // 2026-10-24 to 11-09 are fixes from the external reviews and issues (docs/review-logs) and API documentation,
 // made from R's output and the reports, not from R's source.
 
+// generated: na-normalize.mjs (import)
+import { naNumber, naNumbers } from "../internal/missing.js";
 import { vectorize, type Vectorizable, type VectorResult } from "../internal/vectorize.js";
 import { quantileBoundaries, type DensityOptions, type TailOptions } from "../internal/dpq.js";
 import { expNeg, expNegOver, locationScale, log1mExp, standardizeDD } from "../internal/ddexp.js";
@@ -100,6 +102,7 @@ export function qlogis1(p: number, location: number, scale: number, lowerTail: b
  */
 export function dlogis<T extends Vectorizable>(x: T, options: LocationScaleParams & DensityOptions = {}): VectorResult<T> {
   checkOptions(options, DLOGIS_KEYS, "dlogis"); // generated: option-keys.mjs
+  x = naNumbers(naNumber(x)); // generated: na-normalize.mjs
   const { location = 0, scale = 1, log = false } = options;
   return vectorize(x, (v) => dlogis1(v, location, scale, log));
 }
@@ -121,6 +124,7 @@ export function dlogis<T extends Vectorizable>(x: T, options: LocationScaleParam
  */
 export function plogis<T extends Vectorizable>(q: T, options: LocationScaleParams & TailOptions = {}): VectorResult<T> {
   checkOptions(options, PLOGIS_KEYS, "plogis"); // generated: option-keys.mjs
+  q = naNumbers(naNumber(q)); // generated: na-normalize.mjs
   const { location = 0, scale = 1, lowerTail = true, logP = false } = options;
   return vectorize(q, (v) => plogis1(v, location, scale, lowerTail, logP));
 }
@@ -142,6 +146,7 @@ export function plogis<T extends Vectorizable>(q: T, options: LocationScaleParam
  */
 export function qlogis<T extends Vectorizable>(p: T, options: LocationScaleParams & TailOptions = {}): VectorResult<T> {
   checkOptions(options, QLOGIS_KEYS, "qlogis"); // generated: option-keys.mjs
+  p = naNumbers(naNumber(p)); // generated: na-normalize.mjs
   const { location = 0, scale = 1, lowerTail = true, logP = false } = options;
   return vectorize(p, (v) => qlogis1(v, location, scale, lowerTail, logP));
 }

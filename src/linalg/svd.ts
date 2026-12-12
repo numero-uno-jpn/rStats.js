@@ -10,6 +10,8 @@
 // - Singular values in decreasing order. NaN or Inf is an error
 // - Singular vectors beyond min(rows, cols) (the remaining columns of U or V) are a basis of the orthogonal complement and do not match R
 
+// generated: na-normalize.mjs (import)
+import { naNumbers } from "../internal/missing.js";
 import { decompositionExponent, fromMat, newMat, toMat, transpose, type Mat, type MatrixInput } from "./matrix.js";
 import { larfg, larfLeft } from "./qr.js";
 import { ldexp } from "../internal/summary.js";
@@ -66,6 +68,7 @@ export interface SvdResult {
  */
 export function svd(x: MatrixInput, options: SvdOptions = {}): SvdResult {
   checkOptions(options, SVD_KEYS, "svd"); // generated: option-keys.mjs
+  x = naNumbers(x); // generated: na-normalize.mjs
   const { s, ...r } = svdScaled(x, options);
   return { ...r, d: r.d.map((v) => ldexp(v, s)) };
 }

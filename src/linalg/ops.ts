@@ -8,6 +8,8 @@
 // The function bodies were rewritten in the clean-room rewrite of 2026-12 (experiments/precleanroom-log.md)
 // from R's help, the published definitions, the tests and the outputs of the earlier code, without its bodies.
 
+// generated: na-normalize.mjs (import)
+import { naNumber, naNumbers } from "../internal/missing.js";
 import type { Sample } from "../htest/types.js";
 import { cbindFrames, rbindFrames } from "../descriptive/dataFrames.js";
 import type { DataFrame } from "../models/modelFrame.js";
@@ -65,6 +67,8 @@ function checkRows(x: readonly (readonly number[])[]): number
  */
 export function matMul(x: Operand, y: Operand): number[][]
  {
+   x = naNumbers(naNumber(x)); // generated: na-normalize.mjs
+   y = naNumbers(naNumber(y)); // generated: na-normalize.mjs
   // the operands as matrices: a vector is a row or a column, whichever makes the product defined
   let a: number[][];
   let b: number[][];
@@ -183,6 +187,8 @@ function elementwise(x: Operand, y: Operand, f: (a: number, b: number) => number
  */
 export function add(x: Operand, y: Operand): number[] | number[][]
  {
+   x = naNumbers(naNumber(x)); // generated: na-normalize.mjs
+   y = naNumbers(naNumber(y)); // generated: na-normalize.mjs
   return elementwise(x, y, (a, b) => a + b, "add");
 }
 
@@ -200,6 +206,8 @@ export function add(x: Operand, y: Operand): number[] | number[][]
  */
 export function subtract(x: Operand, y: Operand): number[] | number[][]
  {
+   x = naNumbers(naNumber(x)); // generated: na-normalize.mjs
+   y = naNumbers(naNumber(y)); // generated: na-normalize.mjs
   return elementwise(x, y, (a, b) => a - b, "subtract");
 }
 
@@ -217,6 +225,8 @@ export function subtract(x: Operand, y: Operand): number[] | number[][]
  */
 export function multiply(x: Operand, y: Operand): number[] | number[][]
  {
+   x = naNumbers(naNumber(x)); // generated: na-normalize.mjs
+   y = naNumbers(naNumber(y)); // generated: na-normalize.mjs
   return elementwise(x, y, (a, b) => a * b, "multiply");
 }
 
@@ -234,6 +244,8 @@ export function multiply(x: Operand, y: Operand): number[] | number[][]
  */
 export function divide(x: Operand, y: Operand): number[] | number[][]
  {
+   x = naNumbers(naNumber(x)); // generated: na-normalize.mjs
+   y = naNumbers(naNumber(y)); // generated: na-normalize.mjs
   return elementwise(x, y, (a, b) => a / b, "divide");
 }
 
@@ -290,6 +302,8 @@ export function outer(x: Sample, y: Sample, options: OuterOptions): number[][];
 export function outer(x: Sample, y: Sample, ...args: unknown[]): number[][]
  {
    checkOptions(optionsIn(args), OUTER_KEYS, "outer"); // generated: option-keys.mjs
+   x = naNumbers(x); // generated: na-normalize.mjs
+   y = naNumbers(y); // generated: na-normalize.mjs
   const { fun = "*" } = optionalArgs<OuterOptions>(["fun"], args);
   const f = typeof fun === "function" ? fun : OUTER_OPS[fun];
   if (f === undefined) throw new RangeError(`invalid fun "${String(fun)}"`);
@@ -311,6 +325,7 @@ export function outer(x: Sample, y: Sample, ...args: unknown[]): number[][]
  */
 export function t(x: Operand): number[][]
  {
+   x = naNumbers(naNumber(x)); // generated: na-normalize.mjs
   if (!isMatrix(x)) return [asVector(x)];
   const p = checkRows(x);
   return Array.from({ length: p }, (_, j) => x.map((r) => r[j]!));
@@ -348,6 +363,7 @@ export interface DiagOptions {
 export function diag(x: Operand, options: DiagOptions = {}): number[] | number[][]
  {
    checkOptions(options, DIAG_KEYS, "diag"); // generated: option-keys.mjs
+   x = naNumbers(naNumber(x)); // generated: na-normalize.mjs
   if (isMatrix(x)) {
     if (options.nrow !== undefined || options.ncol !== undefined) {
       throw new RangeError("'nrow' or 'ncol' cannot be specified when 'x' is a matrix");
@@ -547,6 +563,7 @@ function dimArg(d: number | undefined, name: string): number | undefined {
 export function matrix(data: number | Sample, options: MatrixOptions = {}): number[][]
  {
    checkOptions(options, MATRIX_KEYS, "matrix"); // generated: option-keys.mjs
+   data = naNumbers(naNumber(data)); // generated: na-normalize.mjs
   const v = typeof data === "number" ? [data] : Array.from(data);
   const len = v.length;
   let nrow = dimArg(options.nrow, "nrow");
@@ -581,6 +598,8 @@ export function matrix(data: number | Sample, options: MatrixOptions = {}): numb
  */
 export function kronecker(x: Operand, y: Operand): number[] | number[][]
  {
+   x = naNumbers(naNumber(x)); // generated: na-normalize.mjs
+   y = naNumbers(naNumber(y)); // generated: na-normalize.mjs
   if (!isMatrix(x) && !isMatrix(y)) {
     const u = asVector(x);
     const v = asVector(y);

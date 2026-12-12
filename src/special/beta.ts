@@ -2,6 +2,8 @@
 // Cephes Math Library Release 2.8, Copyright 1984, 1995, 2000 by Stephen L. Moshier.
 // xsf Copyright (c) 2024, SciPy. BSD-3-Clause. See THIRD_PARTY_NOTICES.md.
 
+// generated: na-normalize.mjs (import)
+import { naNumber } from "../internal/missing.js";
 import { MAXGAM } from "./constants.js";
 import { gamma, lgamma, lgammaSign } from "./gamma.js";
 import { lgammaDiff, lgammaDiffDD } from "./lgammaDiff.js";
@@ -36,6 +38,8 @@ function lbetaAsymp(a: number, b: number): { value: number; sign: number } {
  * @category Special functions
  */
 export function beta(a: number, b: number): number {
+  a = naNumber(a); // generated: na-normalize.mjs
+  b = naNumber(b); // generated: na-normalize.mjs
   if (Number.isNaN(a) || Number.isNaN(b)) return NaN;
   // As R: NaN for a negative argument (-0 counts as 0)
   if (a < 0 || b < 0) return NaN;
@@ -102,6 +106,8 @@ export function beta(a: number, b: number): number {
  * @category Special functions
  */
 export function lbeta(a: number, b: number): number {
+  a = naNumber(a); // generated: na-normalize.mjs
+  b = naNumber(b); // generated: na-normalize.mjs
   if (Number.isNaN(a) || Number.isNaN(b)) return NaN;
   // As R: NaN for a negative argument (-0 counts as 0)
   if (a < 0 || b < 0) return NaN;

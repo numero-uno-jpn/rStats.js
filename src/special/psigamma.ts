@@ -14,6 +14,8 @@
 // is used, where d^n/dx^n cot(pi x) = pi^n P_n(cot(pi x)), P_0(t) = t, P_(k+1)(t) = -(1 + t^2) P_k'(t)
 // (P_n has terms of one parity only, all of the same sign, so it is evaluated without cancellation).
 
+// generated: na-normalize.mjs (import)
+import { naNumber } from "../internal/missing.js";
 import { roundHalfEven } from "../internal/integer.js";
 import { EULER, MACHEP } from "./constants.js";
 import { polevl } from "./polevl.js";
@@ -272,6 +274,7 @@ function polygamma(n: number, x: number, rCompatible: boolean): number {
  * @category Special functions
  */
 export function digamma(x: number): number {
+  x = naNumber(x); // generated: na-normalize.mjs
   if (Math.abs(x - NEGROOT) < 0.3) return digammaNearNegroot(x);
   return psi(x);
 }
@@ -294,6 +297,7 @@ export function digamma(x: number): number {
  */
 export function trigamma(x: number, options?: RCompatibleOptions): number {
   checkOptions(options, TRIGAMMA_KEYS, "trigamma"); // generated: option-keys.mjs
+  x = naNumber(x); // generated: na-normalize.mjs
   return polygamma(1, x, options?.rCompatible ?? true);
 }
 
@@ -320,6 +324,8 @@ export function trigamma(x: number, options?: RCompatibleOptions): number {
  */
 export function psigamma(x: number, deriv = 0, options?: RCompatibleOptions): number {
   checkOptions(options, PSIGAMMA_KEYS, "psigamma"); // generated: option-keys.mjs
+  x = naNumber(x); // generated: na-normalize.mjs
+  deriv = naNumber(deriv); // generated: na-normalize.mjs
   const n = roundHalfEven(deriv);
   if (Number.isNaN(n) || n < 0 || n > 100) return NaN;
   if (n === 0) return digamma(x);

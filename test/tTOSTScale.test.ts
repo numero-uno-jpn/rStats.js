@@ -80,7 +80,12 @@ describe("tTOST and tsumTOST: scaling", () => {
   it("tTOST checks its samples (null and strings were used as numbers, Infinity failed inside uniroot)", () => {
     const x = [5.1, 4.9, 5.6, 5.8, 6.0, 5.4, 5.2, 6.1];
     const y = [5.3, 5.0, 5.5, 5.7, 5.9, 5.2, 4.8, 5.6];
-    const bad: unknown[] = [null, "1", undefined, true];
+    // null and undefined are missing values, as NaN (experiments/debug144-log.md null)
+    for (const v of [null, undefined]) {
+      expect(tTOST([...x, v] as number[], y, { eqb: 0.5 })).toEqual(tTOST([...x, NaN], y, { eqb: 0.5 }));
+      expect(tTOST(x, [...y, v] as number[], { eqb: 0.5, paired: false })).toEqual(tTOST(x, [...y, NaN], { eqb: 0.5, paired: false }));
+    }
+    const bad: unknown[] = ["1", true];
     for (const v of bad) {
       expect(() => tTOST([...x, v] as number[], y, { eqb: 0.5 })).toThrow(TypeError);
       expect(() => tTOST(x, [...y, v] as number[], { eqb: 0.5 })).toThrow(TypeError);

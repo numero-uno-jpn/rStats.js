@@ -11,6 +11,8 @@
 // 2026-10-24 to 11-09 are fixes from the external reviews and issues (docs/review-logs) and API documentation,
 // made from R's output and the reports, not from R's source.
 
+// generated: na-normalize.mjs (import)
+import { naNumber, naNumbers } from "../internal/missing.js";
 import { vectorize, type Vectorizable, type VectorResult } from "../internal/vectorize.js";
 import { d0, dt0, dt1, quantileBoundaries, type DensityOptions, type TailOptions } from "../internal/dpq.js";
 import { discreteQuantile } from "../internal/discrete.js";
@@ -273,6 +275,8 @@ export function qsignrank1(p: number, n: number, lowerTail: boolean, logP: boole
  */
 export function dsignrank<T extends Vectorizable>(x: T, n: number, options: DensityOptions = {}): VectorResult<T> {
   checkOptions(options, DSIGNRANK_KEYS, "dsignrank"); // generated: option-keys.mjs
+  x = naNumbers(naNumber(x)); // generated: na-normalize.mjs
+  n = naNumber(n); // generated: na-normalize.mjs
   const log = options.log ?? false;
   return vectorize(x, (v) => dsignrank1(v, n, log));
 }
@@ -297,6 +301,8 @@ export function dsignrank<T extends Vectorizable>(x: T, n: number, options: Dens
  */
 export function psignrank<T extends Vectorizable>(q: T, n: number, options: TailOptions = {}): VectorResult<T> {
   checkOptions(options, PSIGNRANK_KEYS, "psignrank"); // generated: option-keys.mjs
+  q = naNumbers(naNumber(q)); // generated: na-normalize.mjs
+  n = naNumber(n); // generated: na-normalize.mjs
   const { lowerTail = true, logP = false } = options;
   return vectorize(q, (v) => psignrank1(v, n, lowerTail, logP));
 }
@@ -321,6 +327,8 @@ export function psignrank<T extends Vectorizable>(q: T, n: number, options: Tail
  */
 export function qsignrank<T extends Vectorizable>(p: T, n: number, options: TailOptions = {}): VectorResult<T> {
   checkOptions(options, QSIGNRANK_KEYS, "qsignrank"); // generated: option-keys.mjs
+  p = naNumbers(naNumber(p)); // generated: na-normalize.mjs
+  n = naNumber(n); // generated: na-normalize.mjs
   const { lowerTail = true, logP = false } = options;
   return vectorize(p, (v) => qsignrank1(v, n, lowerTail, logP));
 }

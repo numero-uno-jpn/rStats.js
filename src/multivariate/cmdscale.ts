@@ -1,4 +1,6 @@
 // Classical multidimensional scaling (Torgerson-Gower) with the Cailliez additive constant.
+// generated: na-normalize.mjs (import)
+import { naNumbers } from "../internal/missing.js";
 import { symmetricLeading } from "../linalg/symmetricLeading.js";
 import { eigen } from "../linalg/eigen.js";
 import type { DistResult } from "./dist.js";
@@ -157,6 +159,7 @@ export function cmdscale(
   options: CmdscaleOptions = {},
 ): CmdscaleResult {
   checkOptions(options, CMDSCALE_KEYS, "cmdscale"); // generated: option-keys.mjs
+  input = naNumbers(input); // generated: na-normalize.mjs
   const parsed = readDistances(input);
   const n = parsed.matrix.length;
   if (n < 2) throw new RangeError("'k' must be in {1, 2, ..  n - 1}");

@@ -19,6 +19,8 @@
 // - A matrix that is not square takes the QR route whatever the method and triangular (from R's output)
 // ginv is the Moore-Penrose generalised inverse via the SVD; singular values at most largest singular value × tol are treated as 0.
 
+// generated: na-normalize.mjs (import)
+import { naNumbers } from "../internal/missing.js";
 import { fromMat, newMat, rangeExponent, toMat, transpose, type Mat, type MatrixInput } from "./matrix.js";
 import { norm, type NormType } from "./norm.js";
 import { qr, qrR } from "./qr.js";
@@ -84,6 +86,7 @@ export interface KappaOptions {
  */
 export function kappa(z: MatrixInput, options: KappaOptions = {}): number {
   checkOptions(options, KAPPA_KEYS, "kappa"); // generated: option-keys.mjs
+  z = naNumbers(z); // generated: na-normalize.mjs
   // scale-free: a finite matrix outside [2^-256, 2^256] is divided by a power of 2 first, as in rcond (the condition
   // number does not change; for entries near 1e308 the norms overflowed: Infinity from the triangular estimate and the
   // exact 1- and inf-norms, NaN through the QR). Matrices in range are used as given, and so is one whose smallest
@@ -267,6 +270,7 @@ function asum(z: Float64Array): number {
  */
 export function ginv(x: MatrixInput, options: { tol?: number } = {}): number[][] {
   checkOptions(options, GINV_KEYS, "ginv"); // generated: option-keys.mjs
+  x = naNumbers(x); // generated: na-normalize.mjs
   const tol = options.tol ?? Math.sqrt(Number.EPSILON);
   const a = toMat(x);
   // in the units of the scaled singular values d (x 2^-s), the result scaled by 2^-s at the end: singular values that

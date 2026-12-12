@@ -10,6 +10,8 @@
 // 2026-10-24 to 11-09 are fixes from the external reviews and issues (docs/review-logs) and API documentation,
 // made from R's output and the reports, not from R's source.
 
+// generated: na-normalize.mjs (import)
+import { naNumber, naNumbers } from "../internal/missing.js";
 import { vectorize, type Vectorizable, type VectorResult } from "../internal/vectorize.js";
 import { d0, dt0, type DensityOptions, type TailOptions } from "../internal/dpq.js";
 import { ddExp, expNeg, mulDD } from "../internal/ddexp.js";
@@ -203,6 +205,7 @@ export function qlnorm1(p: number, meanlog: number, sdlog: number, lowerTail: bo
  */
 export function dlnorm<T extends Vectorizable>(x: T, options: LognormalParams & DensityOptions = {}): VectorResult<T> {
   checkOptions(options, DLNORM_KEYS, "dlnorm"); // generated: option-keys.mjs
+  x = naNumbers(naNumber(x)); // generated: na-normalize.mjs
   const { meanlog = 0, sdlog = 1, log = false } = options;
   return vectorize(x, (v) => dlnorm1(v, meanlog, sdlog, log));
 }
@@ -224,6 +227,7 @@ export function dlnorm<T extends Vectorizable>(x: T, options: LognormalParams & 
  */
 export function plnorm<T extends Vectorizable>(q: T, options: LognormalParams & TailOptions = {}): VectorResult<T> {
   checkOptions(options, PLNORM_KEYS, "plnorm"); // generated: option-keys.mjs
+  q = naNumbers(naNumber(q)); // generated: na-normalize.mjs
   const { meanlog = 0, sdlog = 1, lowerTail = true, logP = false } = options;
   return vectorize(q, (v) => plnorm1(v, meanlog, sdlog, lowerTail, logP));
 }
@@ -245,6 +249,7 @@ export function plnorm<T extends Vectorizable>(q: T, options: LognormalParams & 
  */
 export function qlnorm<T extends Vectorizable>(p: T, options: LognormalParams & TailOptions = {}): VectorResult<T> {
   checkOptions(options, QLNORM_KEYS, "qlnorm"); // generated: option-keys.mjs
+  p = naNumbers(naNumber(p)); // generated: na-normalize.mjs
   const { meanlog = 0, sdlog = 1, lowerTail = true, logP = false } = options;
   return vectorize(p, (v) => qlnorm1(v, meanlog, sdlog, lowerTail, logP));
 }

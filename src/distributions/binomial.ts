@@ -4,6 +4,8 @@
 //   P[X <= x] = 1 - I_p(x + 1, n - x)   (regularized incomplete beta function)
 // Quantiles use an integer search from a Cornish-Fisher starting value.
 
+// generated: na-normalize.mjs (import)
+import { naNumber, naNumbers } from "../internal/missing.js";
 import { vectorize, type Vectorizable, type VectorResult } from "../internal/vectorize.js";
 import { d0, dt0, dt1, quantileBoundaries, type DensityOptions, type TailOptions } from "../internal/dpq.js";
 import { discreteQuantile } from "../internal/discrete.js";
@@ -130,6 +132,9 @@ export function dbinom<T extends Vectorizable>(
   options: DensityOptions = {},
 ): VectorResult<T> {
   checkOptions(options, DBINOM_KEYS, "dbinom"); // generated: option-keys.mjs
+  x = naNumbers(naNumber(x)); // generated: na-normalize.mjs
+  size = naNumber(size); // generated: na-normalize.mjs
+  prob = naNumber(prob); // generated: na-normalize.mjs
   const log = options.log ?? false;
   return vectorize(x, (v) => dbinom1(v, size, prob, log));
 }
@@ -158,6 +163,9 @@ export function pbinom<T extends Vectorizable>(
   options: TailOptions = {},
 ): VectorResult<T> {
   checkOptions(options, PBINOM_KEYS, "pbinom"); // generated: option-keys.mjs
+  q = naNumbers(naNumber(q)); // generated: na-normalize.mjs
+  size = naNumber(size); // generated: na-normalize.mjs
+  prob = naNumber(prob); // generated: na-normalize.mjs
   const { lowerTail = true, logP = false } = options;
   return vectorize(q, (v) => pbinom1(v, size, prob, lowerTail, logP));
 }
@@ -186,6 +194,9 @@ export function qbinom<T extends Vectorizable>(
   options: TailOptions = {},
 ): VectorResult<T> {
   checkOptions(options, QBINOM_KEYS, "qbinom"); // generated: option-keys.mjs
+  p = naNumbers(naNumber(p)); // generated: na-normalize.mjs
+  size = naNumber(size); // generated: na-normalize.mjs
+  prob = naNumber(prob); // generated: na-normalize.mjs
   const { lowerTail = true, logP = false } = options;
   return vectorize(p, (v) => qbinom1(v, size, prob, lowerTail, logP));
 }

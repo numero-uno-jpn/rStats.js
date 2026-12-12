@@ -5,6 +5,8 @@
 // with its Barzilai-Borwein step and non-monotone line search, and the general factor comes from a one-factor
 // minres analysis of the factor correlations.
 
+// generated: na-normalize.mjs (import)
+import { naOptions } from "../internal/missing.js";
 import { checkCovmat } from "../internal/covmat.js";
 import { eigen } from "../linalg/eigen.js";
 import { solve } from "../linalg/solve.js";
@@ -319,6 +321,7 @@ function oblimin(A: Matrix): { loadings: Matrix; phi: Matrix; converged: boolean
  */
 export function omega(x: readonly (readonly number[])[] | null, options: OmegaOptions = {}): OmegaResult {
   checkOptions(options, OMEGA_KEYS, "omega"); // generated: option-keys.mjs
+  options = naOptions(options, ["covmat"]); // generated: na-normalize.mjs
   const q = options.nfactors ?? 3;
   if (!Number.isInteger(q) || q < 1) throw new RangeError("'nfactors' must be a positive integer");
   let R: Matrix;

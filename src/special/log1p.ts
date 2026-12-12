@@ -4,6 +4,8 @@
 // src/internal/ddexp.ts); this file adds the special values and domains. log1pexp follows the switching points of
 // Maechler (2012), "Accurately computing log(1 - exp(-|a|))", the Rmpfr package vignette.
 
+// generated: na-normalize.mjs (import)
+import { naNumber } from "../internal/missing.js";
 import { log1mExp } from "../internal/ddexp.js";
 import { lgamma1p as lgamma1pKernel } from "./gamma.js";
 import { log1pmx as log1pmxKernel } from "./log1pmx.js";
@@ -23,6 +25,7 @@ import { log1pmx as log1pmxKernel } from "./log1pmx.js";
  * @category Special functions
  */
 export function log1pmx(x: number): number {
+  x = naNumber(x); // generated: na-normalize.mjs
   if (Number.isNaN(x) || x < -1) return NaN;
   if (x === -1 || x === Infinity) return -Infinity;
   return log1pmxKernel(x);
@@ -44,6 +47,7 @@ export function log1pmx(x: number): number {
  * @category Special functions
  */
 export function lgamma1p(x: number): number {
+  x = naNumber(x); // generated: na-normalize.mjs
   if (Number.isNaN(x) || x === -Infinity) return NaN;
   if (x === Infinity) return Infinity;
   if (x <= -1 && x === Math.floor(x)) return Infinity;
@@ -65,6 +69,7 @@ export function lgamma1p(x: number): number {
  * @category Special functions
  */
 export function log1mexp(x: number): number {
+  x = naNumber(x); // generated: na-normalize.mjs
   if (Number.isNaN(x) || x < 0) return NaN;
   if (x === 0) return -Infinity;
   if (x === Infinity) return 0;
@@ -87,6 +92,7 @@ export function log1mexp(x: number): number {
  * @category Special functions
  */
 export function log1pexp(x: number): number {
+  x = naNumber(x); // generated: na-normalize.mjs
   if (Number.isNaN(x)) return NaN;
   if (x <= -37) return Math.exp(x); // log1p(e) = e to double precision
   if (x <= 18) return Math.log1p(Math.exp(x));

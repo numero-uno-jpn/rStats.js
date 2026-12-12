@@ -18,6 +18,8 @@
 // Limits are clipped to [0, 1]. Counts must be integers with 0 <= x <= n, n > 0; the level must lie in (0, 1) and,
 // one-sided, give a two-sided level 1 - 2(1 - confLevel) >= 0.
 
+// generated: na-normalize.mjs (import)
+import { naNumber } from "../internal/missing.js";
 import { dbinom1, pbinom1 } from "../distributions/binomial.js";
 import { qbeta1 } from "../distributions/beta.js";
 import { qchisq } from "../distributions/chisq.js";
@@ -252,6 +254,8 @@ function midpLimit(x: number, n: number, alpha: number, upper: boolean): number 
  */
 export function binomCI(x: number, n: number, options: BinomCIOptions = {}): BinomCIResult {
   checkOptions(options, BINOM_CI_KEYS, "binomCI"); // generated: option-keys.mjs
+  x = naNumber(x); // generated: na-normalize.mjs
+  n = naNumber(n); // generated: na-normalize.mjs
   const method = matchChoice(options.method, BINOM_CI_METHODS);
   const lv = intervalLevel(options.confLevel, options.sides);
   const [xs, ns] = checkTrials(x, n, "x", "n");

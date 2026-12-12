@@ -3,6 +3,8 @@
 // Snyder (2008, Forecasting with Exponential Smoothing): the recursions of table 2.3, the likelihood of section 5.2,
 // the admissible region of chapter 10 and the forecast variances of chapter 6. No R or package source was read.
 
+// generated: na-normalize.mjs (import)
+import { naNumbers, naOptions } from "../internal/missing.js";
 import { optim } from "../optim/optim.js";
 import { reported, unreported } from "../internal/warnings.js";
 import { qnorm } from "../distributions/normal.js";
@@ -578,6 +580,7 @@ function unscaleFit(fs: EtsResult, c: number, lambda: number | null, biasadj: bo
  */
 export function ets(y: readonly number[], options: EtsOptions = {}): EtsResult {
   checkOptions(options, ETS_KEYS, "ets"); // generated: option-keys.mjs
+  y = naNumbers(y); // generated: na-normalize.mjs
   // missing values: skipped by the filter (the states move on without a correction), as R's (log 108)
   const m0 = options.frequency ?? 1; const x = tsInput(y, "ets", { missing: "allow", minLength: 1 });
   const lambda = options.lambda ?? null; const z = lambda === null ? x.slice() : boxCox(x, lambda);
@@ -774,6 +777,7 @@ export interface EtsForecast {
  */
 export function forecastEts(fit: EtsResult, options: { h?: number; level?: readonly number[]; npaths?: number; seed?: number; biasadj?: boolean } = {}): EtsForecast {
   checkOptions(options, FORECAST_ETS_KEYS, "forecastEts"); // generated: option-keys.mjs
+  options = naOptions(options, ["level"]); // generated: na-normalize.mjs
   // from the standardised fit when there is one (ets' fits), then back to the scale of the fit
   const sc = typeof fit.scaledFit === "object" && fit.scaledFit !== null ? fit.scaledFit : undefined; const c = sc?.c ?? 1;
   let { mean, lower, upper, level, variance } = forecastEtsScaled(sc?.fit ?? fit, options);

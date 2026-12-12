@@ -26,6 +26,8 @@
 //   (only for alternative = "less" is reachability judged with the α/2 quantile; R's behaviour kept as is).
 //   The two-sample interval is clamped at the ends and the confidence level is kept
 
+// generated: na-normalize.mjs (import)
+import { naNumbers } from "../internal/missing.js";
 import { psignrank1, qsignrank1 } from "../distributions/signrank.js";
 import { pwilcox1, qwilcox1 } from "../distributions/wilcox.js";
 import { dnorm, pnorm, qnorm } from "../distributions/normal.js";
@@ -169,6 +171,8 @@ export function wilcoxTest(
 ): WilcoxTestResult {
   if (typeof x !== "string" && isOptionsObject(y)) checkOptions(y, WILCOX_TEST_KEYS, "wilcoxTest"); // generated: option-keys.mjs
   checkOptions(options, WILCOX_TEST_KEYS, "wilcoxTest"); // generated: option-keys.mjs
+  x = naNumbers(x); // generated: na-normalize.mjs
+  y = naNumbers(y); // generated: na-normalize.mjs
   if (typeof x === "string") {
     if (options.paired !== undefined) throw new Error("cannot use 'paired' in formula method");
     testNaFail(x, y as DataFrame, options.naAction, "wilcoxTest");

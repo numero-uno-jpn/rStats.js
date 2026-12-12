@@ -7,6 +7,8 @@
 // read). The p-values of the kappas are computed as 2 Φ(−|z|), which keeps small ones that irr's 2 (1 − Φ(|z|))
 // loses to cancellation.
 
+// generated: na-normalize.mjs (import)
+import { naNumber, naNumbers } from "../internal/missing.js";
 import { cor, cov } from "../descriptive/cov.js";
 import { pf1, qf1 } from "../distributions/f.js";
 import { pnorm } from "../distributions/normal.js";
@@ -102,6 +104,7 @@ export interface KappaResult {
  */
 export function kappa2(ratings: readonly (readonly number[])[], options: Kappa2Options = {}): Required<KappaResult> {
   checkOptions(options, KAPPA2_KEYS, "kappa2"); // generated: option-keys.mjs
+  ratings = naNumbers(ratings); // generated: na-normalize.mjs
   const weight = matchChoice(options.weight, ["unweighted", "equal", "squared"] as const);
   if (ratings.some((r) => r.length !== 2)) throw new TypeError("'ratings' must be a matrix with two columns");
   const rows = ratings.filter((r) => !r.some(Number.isNaN));
@@ -165,6 +168,7 @@ export interface KappamFleissOptions {
  */
 export function kappamFleiss(ratings: readonly (readonly number[])[], options: KappamFleissOptions = {}): KappaResult {
   checkOptions(options, KAPPAM_FLEISS_KEYS, "kappamFleiss"); // generated: option-keys.mjs
+  ratings = naNumbers(ratings); // generated: na-normalize.mjs
   const exact = options.exact ?? false;
   const cols = columnsOf(ratings, "ratings");
   requireComplete(ratings, "ratings");
@@ -266,6 +270,7 @@ export interface IccResult {
  */
 export function icc(ratings: readonly (readonly number[])[], options: IccOptions = {}): IccResult {
   checkOptions(options, ICC_KEYS, "icc"); // generated: option-keys.mjs
+  ratings = naNumbers(ratings); // generated: na-normalize.mjs
   const model = matchChoice(options.model, ["oneway", "twoway"] as const);
   const type = matchChoice(options.type, ["consistency", "agreement"] as const);
   const unit = matchChoice(options.unit, ["single", "average"] as const);
@@ -382,6 +387,7 @@ function rawAlphaOf(C: readonly (readonly number[])[], keep: readonly number[]):
  * @category Agreement, reliability and factor analysis
  */
 export function cronbachAlpha(x: readonly (readonly number[])[]): CronbachAlphaResult {
+  x = naNumbers(x); // generated: na-normalize.mjs
   const k = columnsOf(x, "x").length;
   requireComplete(x, "x");
   if (k < 2) throw new RangeError("'x' needs at least two items");
@@ -464,6 +470,9 @@ function alphaWarnings(x: readonly (readonly number[])[], R: readonly (readonly 
  * @category Agreement, reliability and factor analysis
  */
 export function partialR(x: readonly (readonly number[])[], i: number, j: number): number {
+  x = naNumbers(x); // generated: na-normalize.mjs
+  i = naNumber(i); // generated: na-normalize.mjs
+  j = naNumber(j); // generated: na-normalize.mjs
   const p = columnsOf(x, "x").length;
   requireComplete(x, "x");
   for (const c of [i, j]) {

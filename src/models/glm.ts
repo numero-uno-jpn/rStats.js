@@ -7,6 +7,8 @@
 // the QR decomposition of src/linalg/qr.ts with R's limited pivoting and the tolerance min(1e-7, epsilon / 1000), so
 // that aliased columns are found as R finds them; their coefficients are NaN (R's NA).
 
+// generated: na-normalize.mjs (import)
+import { naNumbers, naOptions } from "../internal/missing.js";
 import { median } from "../internal/denseHelpers.js";
 import { attachState, stateOf } from "../internal/fitState.js";
 import { pt1 } from "../distributions/t.js";
@@ -721,6 +723,9 @@ export function glm(x: string | MatrixInput | Sample, y: DataFrame | Sample | Ma
   checkOptions(nestedOptions(options, "family"), GLM_FAMILY_KEYS, "glm", "family"); // generated: option-keys.mjs
   checkOptions(nestedOptions(options, "family.link"), GLM_FAMILY_LINK_KEYS, "glm", "family.link"); // generated: option-keys.mjs
   checkOptions(nestedOptions(options, "link"), GLM_FAMILY_LINK_KEYS, "glm", "link"); // generated: option-keys.mjs
+  x = naNumbers(x); // generated: na-normalize.mjs
+  y = naNumbers(y); // generated: na-normalize.mjs
+  options = naOptions(options, ["start", "weights", "offset"]); // generated: na-normalize.mjs
   if (typeof x === "string") return glmFormula(x, y as DataFrame, options as GlmFormulaOptions);
   // naAction as the formula form (R's glm(y ~ X) with a matrix X takes na.action; 1.43.0 review: it was ignored):
   // "fail" is checked in glmMatrix before the fit
@@ -1465,6 +1470,7 @@ export function glmPredict(
   warnings?: string[];
 } {
   checkOptions(options, GLM_PREDICT_KEYS, "glmPredict"); // generated: option-keys.mjs
+  options = naOptions(options, ["newdata", "newoffset"]); // generated: na-normalize.mjs
   // on the scaled fit (scaledView), with the new offset and the dispersion scaled alike; predictions and standard
   // errors scaled back (the families that are scaled use the identity link)
   const { fit, k } = scaledView(given);

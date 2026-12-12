@@ -28,6 +28,8 @@
 // R's cor is off by about 1e-10 for data with a large mean (1e8 + small spread), and does not give 1 even for perfect correlation (1 - 2 ulp).
 // Hence R's t statistic and p-value deviate strongly when r is near ±1 (judged against the oracle reference values)
 
+// generated: na-normalize.mjs (import)
+import { naNumbers } from "../internal/missing.js";
 import { pt1 } from "../distributions/t.js";
 import { pnorm, qnorm } from "../distributions/normal.js";
 import { ddAdd, ddDiv, ddMul, ddSub, twoProd, twoSum, type DD } from "../special/dd.js";
@@ -383,6 +385,8 @@ export function corTest(x: Sample, y: Sample, options?: CorTestOptions): CorTest
 export function corTest(formula: string, data: DataFrame, options?: CorTestOptions): CorTestResult;
 export function corTest(x: Sample | string, y: Sample | DataFrame, options: CorTestOptions = {}): CorTestResult {
   checkOptions(options, COR_TEST_KEYS, "corTest"); // generated: option-keys.mjs
+  x = naNumbers(x); // generated: na-normalize.mjs
+  y = naNumbers(y); // generated: na-normalize.mjs
   if (typeof x === "string") {
     testNaFail(x, y as DataFrame, options.naAction, "corTest");
     const d = correlationData(x, y as DataFrame);

@@ -7,6 +7,8 @@
 // comparison (counted one by one). The confidence interval is Clopper and Pearson's (Biometrika 26, 1934), from beta
 // quantiles.
 
+// generated: na-normalize.mjs (import)
+import { naNumber, naNumbers } from "../internal/missing.js";
 import { dbinom1, pbinom1 } from "../distributions/binomial.js";
 import { qbeta1 } from "../distributions/beta.js";
 import { firstTrue, lastTrue } from "../internal/discrete.js";
@@ -111,6 +113,7 @@ export function binomTest(
 ): BinomTestResult {
   checkOptions(n, BINOM_TEST_KEYS, "binomTest"); // generated: option-keys.mjs
   checkOptions(options, BINOM_TEST_KEYS, "binomTest"); // generated: option-keys.mjs
+  x = naNumbers(naNumber(x)); // generated: na-normalize.mjs
   let xs: number;
   let ns: number;
   if (typeof x !== "number") {

@@ -1,5 +1,7 @@
 // Canonical correlation from the cross-product matrices and their symmetric whitening decompositions.
 
+// generated: na-normalize.mjs (import)
+import { naNumbers, naOptions } from "../internal/missing.js";
 import { reported } from "../internal/warnings.js";
 import { svd } from "../linalg/svd.js";
 import { qr, qrQ, qrR } from "../linalg/qr.js";
@@ -98,6 +100,9 @@ function namesOrDefault(names: readonly string[] | undefined, p: number, prefix:
  */
 export function cancor(x: VectorOrMatrix, y: VectorOrMatrix, options: CancorOptions = {}): CancorResult {
   checkOptions(options, CANCOR_KEYS, "cancor"); // generated: option-keys.mjs
+  x = naNumbers(x); // generated: na-normalize.mjs
+  y = naNumbers(y); // generated: na-normalize.mjs
+  options = naOptions(options, ["xcenter", "ycenter"]); // generated: na-normalize.mjs
   const xm = fromMat(toMatOrColumn(x)), ym = fromMat(toMatOrColumn(y));
   if (xm.length !== ym.length) throw new RangeError("x and y must have the same number of rows");
   if (xm.length < 2 || xm[0]!.length === 0 || ym[0]!.length === 0) throw new RangeError("at least two rows and one column are required");

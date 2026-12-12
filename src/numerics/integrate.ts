@@ -9,6 +9,8 @@
 // documented and observed behaviour: the interval can be extended outwards (extendInt), non-finite values of f are replaced by the
 // largest finite numbers, and the result reports the iterations and Brent's estimate of the precision.
 
+// generated: na-normalize.mjs (import)
+import { naNumber } from "../internal/missing.js";
 import { dqagie, dqagse, type QuadResult } from "../integrate/quadpack.js";
 import { localMin } from "../optim/localmin.js";
 import { reported, reportWarnings } from "../internal/warnings.js";
@@ -78,6 +80,8 @@ const TOL = Number.EPSILON ** 0.25;
  */
 export function integrate(f: (x: number) => number, lower: number, upper: number, options: IntegrateOptions = {}): IntegrateResult {
   checkOptions(options, INTEGRATE_KEYS, "integrate"); // generated: option-keys.mjs
+  lower = naNumber(lower); // generated: na-normalize.mjs
+  upper = naNumber(upper); // generated: na-normalize.mjs
   const subdivisions = options.subdivisions ?? 100;
   const limit = Math.trunc(subdivisions);
   const relTol = options.relTol ?? TOL;
@@ -165,6 +169,8 @@ export function optimize(
   objective: number;
 } {
   checkOptions(options, OPTIMIZE_KEYS, "optimize"); // generated: option-keys.mjs
+  lower = naNumber(lower); // generated: na-normalize.mjs
+  upper = naNumber(upper); // generated: na-normalize.mjs
   const { optimum, objective, warnings } = optimizeWarned(f, lower, upper, options);
   reportWarnings("optimize", warnings);
   return { optimum, objective };
@@ -277,6 +283,8 @@ function extendIntArg(e: unknown): "no" | "yes" | "downX" | "upX" {
  */
 export function uniroot(f: (x: number) => number, lower: number, upper: number, options: UnirootOptions = {}): UnirootResult {
   checkOptions(options, UNIROOT_KEYS, "uniroot"); // generated: option-keys.mjs
+  lower = naNumber(lower); // generated: na-normalize.mjs
+  upper = naNumber(upper); // generated: na-normalize.mjs
   // R's "invalid 'tol' value" for tol <= 0 (tol = 0 was accepted, Brent's method then ran to maxiter or the doubles)
   const tol = options.tol ?? TOL;
   if (!(tol > 0 && tol < Infinity)) throw new RangeError("'tol' must be a positive finite number");

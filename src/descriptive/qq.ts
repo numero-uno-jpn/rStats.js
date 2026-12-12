@@ -4,6 +4,8 @@
 // Written for rStats.js to reproduce R's documented behaviour and output (experiments/plot121-log.md, experiments 1
 // and 2): ppoints(n, a) = (i - a) / (n + 1 - 2a), a = 3/8 for n <= 10 else 1/2; qqnorm puts qnorm(ppoints(n)) at the
 // ranks of the values (ties in order of appearance); qqline passes through the quartiles.
+// generated: na-normalize.mjs (import)
+import { naNumber, naNumbers, naOptions } from "../internal/missing.js";
 import { qnorm } from "../distributions/normal.js";
 import { quantile } from "./quantile.js";
 import type { Sample } from "../htest/types.js";
@@ -37,6 +39,7 @@ export interface PpointsOptions {
  */
 export function ppoints(n: number | Sample, options: PpointsOptions = {}): number[] {
   checkOptions(options, PPOINTS_KEYS, "ppoints"); // generated: option-keys.mjs
+  n = naNumbers(naNumber(n)); // generated: na-normalize.mjs
   const count = typeof n === "number" ? n : n.length;
   if (!Number.isFinite(count) || count < 0) throw new RangeError("'n' must be a non-negative number");
   const a = options.a ?? (count <= 10 ? 3 / 8 : 1 / 2);
@@ -72,6 +75,7 @@ export interface QqnormResult {
  * @category Descriptive statistics
  */
 export function qqnorm(y: Sample): QqnormResult {
+  y = naNumbers(y); // generated: na-normalize.mjs
   const v = Array.from(y);
   const idx = v.flatMap((t, i) => (Number.isNaN(t) ? [] : [i]));
   if (idx.length === 0) throw new RangeError("y is empty or has only NAs");
@@ -121,6 +125,8 @@ export function qqline(y: Sample, options: QqlineOptions = {}): {
   slope: number;
 } {
   checkOptions(options, QQLINE_KEYS, "qqline"); // generated: option-keys.mjs
+  y = naNumbers(y); // generated: na-normalize.mjs
+  options = naOptions(options, ["probs"]); // generated: na-normalize.mjs
   const v = Array.from(y).filter((t) => !Number.isNaN(t));
   if (v.length === 0) throw new RangeError("y is empty or has only NAs");
   const probs = options.probs ?? [0.25, 0.75];

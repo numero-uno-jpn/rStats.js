@@ -4,6 +4,8 @@
 // and 8.5.2 and Phillips and Ouliaris' (1990) Tables Ia and Ib, as published (log 18, 94). No R or package source was
 // read.
 
+// generated: na-normalize.mjs (import)
+import { naNumbers } from "../internal/missing.js";
 import { pchisq } from "../distributions/chisq.js";
 import { pf } from "../distributions/f.js";
 import { pnorm } from "../distributions/normal.js";
@@ -100,6 +102,7 @@ const finite = (x: readonly number[], what: string): number[] => {
  */
 export function adfTest(x: readonly number[], options: { alternative?: "stationary" | "explosive"; k?: number } = {}): TseriesTest {
   checkOptions(options, ADF_TEST_KEYS, "adfTest"); // generated: option-keys.mjs
+  x = naNumbers(x); // generated: na-normalize.mjs
   const y = standardise(centred(finite(x, "adfTest"))); const k = options.k ?? Math.trunc((y.length - 1) ** (1 / 3));
   if (!(Number.isInteger(k) && k >= 0)) throw new RangeError("adfTest: k must be a non-negative integer");
   const d = y.slice(1).map((v, i) => v - y[i]!); const n = d.length;
@@ -138,6 +141,7 @@ function kpssMissing(y: readonly number[], type: "level" | "trend", lag: number)
  */
 export function kpssTest(x: readonly number[], options: { null?: "Level" | "Trend"; lshort?: boolean } = {}): TseriesTest {
   checkOptions(options, KPSS_TEST_KEYS, "kpssTest"); // generated: option-keys.mjs
+  x = naNumbers(x); // generated: na-normalize.mjs
   const y = standardise(centred(tsInput(x, "kpssTest", { missing: "allow", minLength: 2 }))); const n = y.length; const type = options.null === "Trend" ? "trend" : "level";
   const l = Math.trunc((options.lshort ?? true ? 4 : 12) * (n / 100) ** 0.25);
   // a constant series has no variance about its level (0 / 0): NaN, as R where the residuals are exactly 0 (the rounding
@@ -166,6 +170,7 @@ export function kpssTest(x: readonly number[], options: { null?: "Level" | "Tren
  */
 export function ppTest(x: readonly number[], options: { alternative?: "stationary" | "explosive"; type?: "Z(alpha)" | "Z(t_alpha)"; lshort?: boolean } = {}): TseriesTest {
   checkOptions(options, PP_TEST_KEYS, "ppTest"); // generated: option-keys.mjs
+  x = naNumbers(x); // generated: na-normalize.mjs
   const y = standardise(centred(finite(x, "ppTest"))); const n = y.length; const nn = n - 1;
   const l = Math.trunc((options.lshort ?? true ? 4 : 12) * (n / 100) ** 0.25);
   const rows: number[][] = [], resp: number[] = [];
@@ -205,6 +210,7 @@ const PO_TABLE: Record<"demean" | "plain", number[][]> = {
  */
 export function poTest(x: readonly (readonly number[])[], options: { demean?: boolean; lshort?: boolean } = {}): TseriesTest {
   checkOptions(options, PO_TEST_KEYS, "poTest"); // generated: option-keys.mjs
+  x = naNumbers(x); // generated: na-normalize.mjs
   const X1 = x.map((r) => finite(r, "poTest")); const n = X1.length; const k = X1[0]?.length ?? 0;
   if (k < 2 || k > 6) throw new RangeError("poTest: x must have 2 to 6 columns");
   // with demean, each column less a large common value (log 110; the statistic does not depend on it)
@@ -238,6 +244,7 @@ export function poTest(x: readonly (readonly number[])[], options: { demean?: bo
  * @category Time series
  */
 export function jarqueBeraTest(x: readonly number[]): TseriesTest {
+  x = naNumbers(x); // generated: na-normalize.mjs
   const y = standardise(centred(finite(x, "jarqueBeraTest"))); const n = y.length; const m = y.reduce((a, b) => a + b, 0) / n;
   const c = y.map((v) => v - m); const m2 = c.reduce((a, v) => a + v * v, 0) / n;
   const S = c.reduce((a, v) => a + v ** 3, 0) / n / m2 ** 1.5; const K = c.reduce((a, v) => a + v ** 4, 0) / n / m2 ** 2;
@@ -301,6 +308,7 @@ function nonlinearityResult(n: number, m: number, df: number, ssr0: number, ssr1
  */
 export function terasvirtaTest(x: readonly number[], options: { lag?: number; type?: "Chisq" | "F"; scale?: boolean } = {}): TseriesTest {
   checkOptions(options, TERASVIRTA_TEST_KEYS, "terasvirtaTest"); // generated: option-keys.mjs
+  x = naNumbers(x); // generated: na-normalize.mjs
   let y = finite(x, "terasvirtaTest"); const lag = options.lag ?? 1;
   // (tseries' check; experiments/fuzz1351-timeseries-urtest.json)
   if (!(lag >= 1)) throw new RangeError("minimum lag is 1");
@@ -331,6 +339,7 @@ export function terasvirtaTest(x: readonly number[], options: { lag?: number; ty
  */
 export function whiteTest(x: readonly number[], options: { lag?: number; qstar?: number; q?: number; range?: number; type?: "Chisq" | "F"; scale?: boolean; seed?: number } = {}): TseriesTest {
   checkOptions(options, WHITE_TEST_KEYS, "whiteTest"); // generated: option-keys.mjs
+  x = naNumbers(x); // generated: na-normalize.mjs
   let y = finite(x, "whiteTest"); if (options.scale ?? true) y = standardise(centred(y)); const lag = options.lag ?? 1; const q = options.q ?? 10; const qstar = options.qstar ?? 2; const range = options.range ?? 4;
   if (options.scale ?? true) y = scaleSeries(y);
   const { resp, lags } = embedLags(y, lag); const m = resp.length;

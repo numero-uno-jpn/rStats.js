@@ -7,6 +7,8 @@
 // Harrington and Fleming (1982), "A class of rank test procedures for censored survival data", Biometrika 69, 553-566,
 // for the weights S(t-)^rho; Brookmeyer and Crowley (1982) for the confidence limits of the median.
 
+// generated: na-normalize.mjs (import)
+import { naNumbers, naOptions } from "../internal/missing.js";
 import { pchisq } from "../distributions/chisq.js";
 import { qnorm } from "../distributions/normal.js";
 import type { GroupLabel } from "../htest/groups.js";
@@ -275,6 +277,8 @@ export function survdiff(
   options: SurvdiffOptions = {},
 ): SurvdiffResult {
   checkOptions(options, SURVDIFF_KEYS, "survdiff"); // generated: option-keys.mjs
+  time = naNumbers(time); // generated: na-normalize.mjs
+  status = naNumbers(status); // generated: na-normalize.mjs
   const { rho = 0 } = options;
   if (!Number.isFinite(rho)) throw new RangeError("'rho' must be a finite number");
   const { obs, labels } = prepare(time, status, group);
@@ -432,6 +436,9 @@ export function survfit(fit: CoxphFormulaResult, options?: SurvfitCoxphFitOption
 export function survfit(time: readonly number[] | string | CoxphFormulaResult, status?: readonly number[] | DataFrame | SurvfitCoxphFitOptions, options: SurvfitOptions | SurvfitFormulaOptions = {}): SurvfitResult | SurvfitCoxphResult {
   if (typeof time === "object" && !Array.isArray(time) && isOptionsObject(status)) checkOptions(status, SURVFIT_KEYS_1, "survfit"); // generated: option-keys.mjs
   checkOptions(options, SURVFIT_KEYS_2, "survfit"); // generated: option-keys.mjs
+  time = naNumbers(time); // generated: na-normalize.mjs
+  status = naNumbers(status); // generated: na-normalize.mjs
+  options = naOptions(options, ["start", "weights"]); // generated: na-normalize.mjs
   if (typeof time === "object" && !Array.isArray(time)) {
     return reported("survfit", unreported(() => survfitCoxph(time as CoxphFormulaResult, (status ?? {}) as SurvfitCoxphFitOptions)), time);
   }

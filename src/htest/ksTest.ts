@@ -9,6 +9,8 @@
 // R's warnings: "ties should not be present for the one-sample Kolmogorov-Smirnov test" for one sample with ties, and
 // "p-value will be approximate in the presence of ties" for two samples with ties and the asymptotic p-value.
 
+// generated: na-normalize.mjs (import)
+import { naNumbers } from "../internal/missing.js";
 import {
   checkKolmogorovExactSize,
   pkolmogorovExact,
@@ -107,6 +109,8 @@ export function ksTest(
   options: KsTestOptions = {},
 ): KsTestResult {
   checkOptions(options, KS_TEST_KEYS, "ksTest"); // generated: option-keys.mjs
+  x = naNumbers(x); // generated: na-normalize.mjs
+  y = naNumbers(y); // generated: na-normalize.mjs
   if (typeof x === "string") {
     testNaFail(x, y as DataFrame, options.naAction, "ksTest");
     const d = twoGroupData(x, y as DataFrame);

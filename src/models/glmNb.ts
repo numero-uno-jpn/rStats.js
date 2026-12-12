@@ -5,6 +5,8 @@
 // source was not read. Where R stops short of the maximum of the likelihood, or at whatever its iteration limit left,
 // rStats.js goes to the maximum (the choices of oracle/glmnb-behaviour.md).
 
+// generated: na-normalize.mjs (import)
+import { naNumber, naNumbers, naOptions } from "../internal/missing.js";
 import { unirootCore } from "../numerics/integrate.js";
 import { reported, unreported, Warnings } from "../internal/warnings.js";
 import { log1pmx } from "../special/log1p.js";
@@ -50,6 +52,7 @@ const EPS = Number.EPSILON;
  */
 export function negativeBinomial(theta: number, link?: GlmLink): GlmFamilySpec {
   checkOptions(link, NEGATIVE_BINOMIAL_KEYS, "negativeBinomial"); // generated: option-keys.mjs
+  theta = naNumber(theta); // generated: na-normalize.mjs
   if (!(theta > 0)) throw new RangeError("'theta' must be positive");
   return link === undefined ? { family: "negative.binomial", theta } : { family: "negative.binomial", theta, link };
 }
@@ -441,6 +444,9 @@ export function thetaMl(fit: GlmResult): ThetaMlResult;
 export function thetaMl(y: Sample, mu: Sample, options?: ThetaOptions): ThetaMlResult;
 export function thetaMl(first: Sample | GlmResult, mu?: Sample, options?: ThetaOptions): ThetaMlResult {
   checkOptions(options, THETA_ML_KEYS, "thetaMl"); // generated: option-keys.mjs
+  first = naNumbers(first); // generated: na-normalize.mjs
+  mu = naNumbers(mu); // generated: na-normalize.mjs
+  options = naOptions(options, ["weights"]); // generated: na-normalize.mjs
   const d = thetaArgs(first, mu, options, "thetaMl");
   const r = mlCore(d, "thetaMl");
   return reported("thetaMl", { theta: r.theta, se: r.se, warnings: r.theta === Infinity ? [NO_OVERDISPERSION] : r.theta === 0 ? [TRUNCATED_AT_ZERO] : [] });
@@ -486,6 +492,10 @@ export function thetaMd(fit: GlmResult): ThetaResult;
 export function thetaMd(y: Sample, mu: Sample, dfr: number, options?: ThetaOptions): ThetaResult;
 export function thetaMd(first: Sample | GlmResult, mu?: Sample, dfr?: number, options?: ThetaOptions): ThetaResult {
   checkOptions(options, THETA_MD_KEYS, "thetaMd"); // generated: option-keys.mjs
+  first = naNumbers(first); // generated: na-normalize.mjs
+  mu = naNumbers(mu); // generated: na-normalize.mjs
+  dfr = naNumber(dfr); // generated: na-normalize.mjs
+  options = naOptions(options, ["weights"]); // generated: na-normalize.mjs
   const d = thetaArgs(first, mu, options, "thetaMd");
   // (the weights and dfr over the largest weight: the sum overflows for weights near 1e300)
   const { w, wMax } = thetaSums(d);
@@ -522,6 +532,10 @@ export function thetaMm(fit: GlmResult): ThetaResult;
 export function thetaMm(y: Sample, mu: Sample, dfr: number, options?: ThetaOptions): ThetaResult;
 export function thetaMm(first: Sample | GlmResult, mu?: Sample, dfr?: number, options?: ThetaOptions): ThetaResult {
   checkOptions(options, THETA_MM_KEYS, "thetaMm"); // generated: option-keys.mjs
+  first = naNumbers(first); // generated: na-normalize.mjs
+  mu = naNumbers(mu); // generated: na-normalize.mjs
+  dfr = naNumber(dfr); // generated: na-normalize.mjs
+  options = naOptions(options, ["weights"]); // generated: na-normalize.mjs
   const d = thetaArgs(first, mu, options, "thetaMm");
   const { w, wMax } = thetaSums(d);
   const df = dfrOf(d, dfr, "thetaMm") / wMax;
@@ -649,6 +663,9 @@ export function glmNb(x: MatrixInput | Sample, y: Sample, options?: GlmNbOptions
 export function glmNb(x: string | MatrixInput | Sample, y: DataFrame | Sample, options: GlmNbOptions | GlmNbFormulaOptions = {}): GlmNbResult | GlmNbFormulaResult {
   checkOptions(options, GLM_NB_KEYS, "glmNb"); // generated: option-keys.mjs
   checkOptions(nestedOptions(options, "link"), GLM_NB_LINK_KEYS, "glmNb", "link"); // generated: option-keys.mjs
+  x = naNumbers(x); // generated: na-normalize.mjs
+  y = naNumbers(y); // generated: na-normalize.mjs
+  options = naOptions(options, ["start", "weights", "offset"]); // generated: na-normalize.mjs
   const { initTheta, maxit: maxitGiven, link, ...rest } = options;
   const maxit = Math.floor(maxitGiven ?? 100);
   if (!(maxit > 0 && maxit < Infinity)) throw new RangeError("maximum number of iterations must be > 0");

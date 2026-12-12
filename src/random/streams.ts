@@ -6,6 +6,8 @@
 // and substreams" (Operations Research 50(6)); test/random-kinds.test.ts recomputes them from the recurrences of
 // L'Ecuyer (1999). The layout of the state (R's .Random.seed) follows test/fixtures/rngStreams.json.
 
+// generated: na-normalize.mjs (import)
+import { naNumbers } from "../internal/missing.js";
 import { M1, M2, checkState } from "./lecuyer.js";
 
 // Row by row; A1 acts on the first component (mod M1), A2 on the second (mod M2)
@@ -67,6 +69,7 @@ function jump(state: ArrayLike<number>, a1: number[], a2: number[]): Int32Array 
  * @category Random numbers
  */
 export function nextRNGStream(state: ArrayLike<number>): Int32Array {
+  state = naNumbers(state); // generated: na-normalize.mjs
   return jump(state, A1P127, A2P127);
 }
 
@@ -90,5 +93,6 @@ export function nextRNGStream(state: ArrayLike<number>): Int32Array {
  * @category Random numbers
  */
 export function nextRNGSubStream(state: ArrayLike<number>): Int32Array {
+  state = naNumbers(state); // generated: na-normalize.mjs
   return jump(state, A1P76, A2P76);
 }

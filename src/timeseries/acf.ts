@@ -1,4 +1,6 @@
 // Univariate autocorrelation, partial autocorrelation and cross-correlation.
+// generated: na-normalize.mjs (import)
+import { naNumbers } from "../internal/missing.js";
 import { qnorm } from "../distributions/normal.js";
 import { centred } from "./scale.js";
 import { reported, unreported } from "../internal/warnings.js";
@@ -313,6 +315,7 @@ function build(x: number[], y: number[], options: { type: "correlation" | "covar
  */
 export function acf(input: readonly number[] | readonly (readonly number[])[], options: AcfOptions = {}): AcfResult {
   checkOptions(options, ACF_KEYS, "acf"); // generated: option-keys.mjs
+  input = naNumbers(input); // generated: na-normalize.mjs
   // demeaned, the series less a large common value (exact; log 110: y + 1e15 lost digits in the mean)
   const x = (options.demean ?? true) ? centred(series(input)) : series(input);
   const type = options.type ?? "correlation";
@@ -327,6 +330,7 @@ export function acf(input: readonly number[] | readonly (readonly number[])[], o
  */
 export function pacf(input: readonly number[] | readonly (readonly number[])[], options: PacfOptions = {}): AcfResult {
   checkOptions(options, PACF_KEYS, "pacf"); // generated: option-keys.mjs
+  input = naNumbers(input); // generated: na-normalize.mjs
   return reported("pacf", unreported(() => acf(input, { ...options, type: "partial" })));
 }
 
@@ -337,6 +341,8 @@ export function pacf(input: readonly number[] | readonly (readonly number[])[], 
  */
 export function ccf(xInput: readonly number[] | readonly (readonly number[])[], yInput: readonly number[] | readonly (readonly number[])[], options: CcfOptions = {}): AcfResult {
   checkOptions(options, CCF_KEYS, "ccf"); // generated: option-keys.mjs
+  xInput = naNumbers(xInput); // generated: na-normalize.mjs
+  yInput = naNumbers(yInput); // generated: na-normalize.mjs
   const dm = options.demean ?? true;
   const x = dm ? centred(series(xInput)) : series(xInput), y = dm ? centred(series(yInput)) : series(yInput);
   const type = options.type ?? "correlation";

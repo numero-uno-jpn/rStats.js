@@ -10,6 +10,8 @@
 //   groups; the normal approximation uses mean sum n_i m_i / 2 and variance sum n_i m_i (n_i + m_i + 1) / 12 (m_i the
 //   number of observations after group i; no tie correction).
 
+// generated: na-normalize.mjs (import)
+import { naNumbers } from "../internal/missing.js";
 import { pgamma1 } from "../distributions/gamma.js";
 import { pnorm } from "../distributions/normal.js";
 import { dwilcox1 } from "../distributions/wilcox.js";
@@ -78,6 +80,8 @@ export function propTrendTest(x: Sample, n: Sample, score?: Sample): PropTrendTe
 export function propTrendTest(x: Sample, n: Sample, options: PropTrendTestOptions): PropTrendTestResult;
 export function propTrendTest(x: Sample, n: Sample, ...args: unknown[]): PropTrendTestResult {
   checkOptions(optionsIn(args), PROP_TREND_TEST_KEYS, "propTrendTest"); // generated: option-keys.mjs
+  x = naNumbers(x); // generated: na-normalize.mjs
+  n = naNumbers(n); // generated: na-normalize.mjs
   const { score } = optionalArgs<PropTrendTestOptions>(["score"], args);
   const xs = Array.from(x);
   const ns = Array.from(n);
@@ -273,6 +277,7 @@ function tiedVariance(groupSizes: readonly number[], all: readonly number[]): nu
  */
 export function jonckheereTest(x: Sample, g: readonly GroupLabel[], options: JonckheereTestOptions = {}): JonckheereTestResult {
   checkOptions(options, JONCKHEERE_TEST_KEYS, "jonckheereTest"); // generated: option-keys.mjs
+  x = naNumbers(x); // generated: na-normalize.mjs
   const alternative = matchChoice(options.alternative, ["two.sided", "increasing", "decreasing"] as const);
   const variant = options.variant ?? "DescTools";
   if (variant !== "DescTools" && variant !== "clinfun") throw new RangeError(`invalid variant "${String(variant)}"`);

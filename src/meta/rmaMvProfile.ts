@@ -3,6 +3,8 @@
 // components. Written for rStats.js (no ported code) from the help pages and experiments/meta127-log.md (experiment 3).
 // No R or package source was read.
 
+// generated: na-normalize.mjs (import)
+import { naOptions } from "../internal/missing.js";
 import { qchisq } from "../distributions/chisq.js";
 import { uniroot } from "../internal/uniroot.js";
 import { rmaMv, rmaMvBounds, rmaMvModel, type RmaMvOptions, type RmaMvResult } from "./rmaMv.js";
@@ -120,6 +122,7 @@ export interface ProfileRmaMvResult {
  */
 export function profileRmaMv(fit: RmaMvResult, options: ProfileRmaMvOptions): ProfileRmaMvResult {
   checkOptions(options, PROFILE_RMA_MV_KEYS, "profileRmaMv"); // generated: option-keys.mjs
+  options = naOptions(options, ["xlim", "steps"]); // generated: na-normalize.mjs
   const [group, index] = pick(fit, options);
   const est = fit[group][index];
   if (est === undefined) throw new RangeError(`The model has no ${group} component number ${index + 1}.`);

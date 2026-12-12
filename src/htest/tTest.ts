@@ -12,6 +12,8 @@
 // 2026-10-24 to 11-09 are fixes from the external reviews and issues (docs/review-logs) and API documentation,
 // made from R's output and the reports, not from R's source.
 
+// generated: na-normalize.mjs (import)
+import { naNumbers } from "../internal/missing.js";
 import { pt1, qt1 } from "../distributions/t.js";
 import { completePairs, dropNaN, ldexp, mean, pairedDifferences, satterthwaiteDfSe, scaleToUnit, variance } from "../internal/summary.js";
 import type { DataFrame } from "../models/modelFrame.js";
@@ -119,6 +121,8 @@ export function tTest(formula: string, data: DataFrame, options?: TTestOptions):
 export function tTest(x: Sample | string, y?: Sample | TTestOptions | DataFrame, options: TTestOptions = {}): TTestResult {
   if (typeof x !== "string" && isOptionsObject(y)) checkOptions(y, T_TEST_KEYS, "tTest"); // generated: option-keys.mjs
   checkOptions(options, T_TEST_KEYS, "tTest"); // generated: option-keys.mjs
+  x = naNumbers(x); // generated: na-normalize.mjs
+  y = naNumbers(y); // generated: na-normalize.mjs
   if (typeof x === "string") return tTestFormula(x, y as DataFrame, options);
   // Also accept the form tTest(x, { mu: 1 })
   let ys: Sample | undefined;

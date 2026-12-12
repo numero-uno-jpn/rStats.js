@@ -14,6 +14,8 @@
 //   with the hypergeometric covariance V = (t^2 (t - 1))^-1 (t diag(r) - r r') (x) (t diag(c) - c c') per stratum
 //   (Landis, Heyman and Koch, Int. Stat. Review 46, 1978); chi-squared with (I - 1)(J - 1) degrees of freedom.
 
+// generated: na-normalize.mjs (import)
+import { naNumbers } from "../internal/missing.js";
 import { pgamma1 } from "../distributions/gamma.js";
 import { pnorm, qnorm } from "../distributions/normal.js";
 import { solve } from "../linalg/solve.js";
@@ -79,6 +81,7 @@ export function mantelhaenTest(
   options: MantelhaenTestOptions = {},
 ): MantelhaenTestResult {
   checkOptions(options, MANTELHAEN_TEST_KEYS, "mantelhaenTest"); // generated: option-keys.mjs
+  strata = naNumbers(strata); // generated: na-normalize.mjs
   const K = strata.length;
   if (K < 1) throw new RangeError("'x' must have at least one stratum");
   const I = strata[0]!.length;

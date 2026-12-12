@@ -223,3 +223,37 @@
 - **ユーザーの決定 (2026-12-12): 全関数で null = 欠損に (推奨)**。型 (Sample・number[]・行列・number) から機械で、公開関数の
   先頭に null・undefined を NaN にする 1 行を生成する (checkOptions と同じ作り、null が無ければ写さない)。1.44.1 に入れ、
   監査を流し直して 0 件を確かめる。
+
+### S12・E13 を R 4.6.2 で確認 (ユーザーの決定 3・4)
+- S12: R の survSplit(Surv(time, status) ~ ., cut = c(4, 7)) は 1/2 の状態を 0/1 に直して書く (イベント 2 → 最後の行 1、
+  打ち切り 1 → 0、分けた行は 0)。0/1 のデータでも同じ出力。rStats.js はこれに合わせる。
+- E13: R の ref_grid(f, nuisance = "B") (f = lm(y ~ A * B)) の emmeans(r, "A") は、普通の平均と同じ注記
+  "NOTE: Results may be misleading due to involvement in interactions" を出す (平均の行は "Results are averaged over the
+  levels of: 0 nuisance factors, B" という R の表示)。rStats.js は同じ注記を出す (重複しないように)。
+- どちらも null の正規化 (エージェント) の後に入れる。
+
+### ユーザーの決定 (2026-12-12、続き 4 件、すべて推奨どおり)
+- 版は 1.44.1 (挙動が変わる点は CHANGELOG の "Changed results" 節にまとめる)。
+- 信頼性のページの NIST の表は rStats.js と R を並べ、R は既定の設定 (nls の収束判定 1e-5) であること、厳しくすれば桁が
+  上がることを注記する。
+- 公開後のバグの台帳は今回から。過去分は「CHANGELOG の Fixed 節を参照」とし、件数だけスクリプトで数える。
+- 1.44.1 の後のレビューの順: CSV の読み込み → 混合モデル → 回帰の各関数 → メタ分析 → /format。
+
+### null = 欠損の修正 (エージェント、約 25 万 token、83 分)
+- src/internal/missing.ts (naNumbers・naNumber・naOptions、null が無ければ同じオブジェクトを返す) と scripts/na-normalize.mjs
+  (option-keys.mjs と同じ作り、`--check`・`--list`・`--verbose`、自分の行を消してから書く、option-keys と順不同で安定)。
+  923 の公開関数のうち 660 に 1218 行 (naNumber 408、naNumbers(naNumber()) 120、naNumbers 505、naOptions 185)。
+  設計からの拡張 2 点: 数の配列と配列でないもの (式・選択肢・データフレーム) の和の型には naNumbers だけ、選択肢の型の
+  数の配列のキー (weights・start・escalc の ai など) には naOptions。手で 15 か所 (ecdf・splinefun の返す関数、qcc の族、
+  chisqTest の度数、roc、nls・getInitial・nlsPredict の列、fft、asTable、netmeta の pairwise)。
+- 全体の試験 (1083 ファイル) は unknownOptions.test.ts だけ落ちた → **原因は私の展開の一括修正 (f8cbbbd1)**: maxOf の import を
+  option-keys の生成の区画 (begin〜end) の中に入れていた (option-keys を流すと消える)。67 ファイルで区画の前へ移した。
+  option-keys --dry-run は変更 0、na-normalize --check も安定、tsc と unknownOptions が通る。教訓: 生成器の区画を持つファイルに
+  機械で挿入するときは区画を避ける。
+- 試験の変更 2 つ: tTOSTScale (null が TypeError → NaN と同じ結果。tTOST の @throws の文を直したので /ja/api の訳の
+  やり直しが要る)、thresholds.test.ts (挿入した行で動いた where の行番号 10 個)。
+- 監査 (experiments/debug144-contract3): null-vs-nan 2,792 件・328 関数 → 72 件・38 関数、null の行での落ち方 93 件・22 関数
+  → 14 件・2 関数 (どちらも NaN でも同じ)、時間切れ 2 → 0。残る 38 関数のうち 13 は試験の側の事情 (表が呼ぶ前に入力を
+  計算する、mle の自前の関数、非公開の bootTTOSTCore、tapply の利用者の関数、手で作ったスプラインの係数)。
+- 本物の残り 25 関数 (分布の関数): 選択肢の数が null (dnorm(1, { mean: null })) だと ?? で既定値になる。R は NA。
+  **ユーザーの決定 (2026-12-12): null は NaN** (undefined は既定値のまま)。naOptions を数の選択肢 (スカラー) に広げる。次のセッションで。

@@ -7,6 +7,8 @@
 // (piecewise exponentials of A and W, Dallal and Wilkinson's formula for D, a normal approximation of log(1 - W) for
 // the Shapiro-Francia W), and the chi-square test on classes of equal probability.
 
+// generated: na-normalize.mjs (import)
+import { naNumbers } from "../internal/missing.js";
 import { pgamma1 } from "../distributions/gamma.js";
 import { pnorm, qnorm } from "../distributions/normal.js";
 import { covariance, dropNaN, scaleToUnit, standardize, variance } from "../internal/summary.js";
@@ -67,6 +69,7 @@ function standardized(xs: readonly number[]): number[] {
  * @category Hypothesis tests
  */
 export function adTest(x: Sample): NormalityTestResult {
+  x = naNumbers(x); // generated: na-normalize.mjs
   const xs = sorted(x);
   const n = xs.length;
   if (n < 8) throw new RangeError("sample size must be greater than 7");
@@ -99,6 +102,7 @@ export function adTest(x: Sample): NormalityTestResult {
  * @category Hypothesis tests
  */
 export function cvmTest(x: Sample): CvmTestResult {
+  x = naNumbers(x); // generated: na-normalize.mjs
   const xs = sorted(x);
   const n = xs.length;
   if (n < 8) throw new RangeError("sample size must be greater than 7");
@@ -134,6 +138,7 @@ export function cvmTest(x: Sample): CvmTestResult {
  * @category Hypothesis tests
  */
 export function lillieTest(x: Sample): NormalityTestResult {
+  x = naNumbers(x); // generated: na-normalize.mjs
   const xs = sorted(x);
   const n = xs.length;
   if (n < 5) throw new RangeError("sample size must be greater than 4");
@@ -174,6 +179,7 @@ export function lillieTest(x: Sample): NormalityTestResult {
  * @category Hypothesis tests
  */
 export function sfTest(x: Sample): NormalityTestResult {
+  x = naNumbers(x); // generated: na-normalize.mjs
   const xs = sorted(x);
   const n = xs.length;
   if (n < 5 || n > 5000) throw new RangeError("sample size must be between 5 and 5000");
@@ -219,6 +225,7 @@ export interface PearsonTestOptions {
  */
 export function pearsonTest(x: Sample, options: PearsonTestOptions = {}): NormalityTestResult {
   checkOptions(options, PEARSON_TEST_KEYS, "pearsonTest"); // generated: option-keys.mjs
+  x = naNumbers(x); // generated: na-normalize.mjs
   const xs = sorted(x);
   const n = xs.length;
   const k = options.nClasses ?? Math.ceil(2 * n ** (2 / 5));

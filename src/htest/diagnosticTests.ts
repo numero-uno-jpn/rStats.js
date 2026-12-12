@@ -13,6 +13,8 @@
 //   p) + (1 - se) p), from the counts (1 - sp = b/M0 and 1 - se = c/M1 without cancellation).
 // Zero cells give what the formulas give (Inf, 0 and NaN limits), as epiR; no correction is added.
 
+// generated: na-normalize.mjs (import)
+import { naNumbers } from "../internal/missing.js";
 import { qnorm } from "../distributions/normal.js";
 import { reported, unreported } from "../internal/warnings.js";
 import { binomCI } from "./binomCI.js";
@@ -130,6 +132,7 @@ export interface DiagnosticTestsResult {
  */
 export function diagnosticTests(table: readonly (readonly number[])[], options: DiagnosticTestsOptions = {}): DiagnosticTestsResult {
   checkOptions(options, DIAGNOSTIC_TESTS_KEYS, "diagnosticTests"); // generated: option-keys.mjs
+  table = naNumbers(table); // generated: na-normalize.mjs
   const method = matchChoice(options.method, ["exact", "wilson", "jeffreys"] as const);
   const confLevel = options.confLevel ?? 0.95;
   checkConfLevelOpen(confLevel);

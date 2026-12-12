@@ -17,6 +17,8 @@
 // chapters 4 (score residuals, Efron's weighting of tied deaths) and 7 (dfbeta residuals, clustering, the robust score
 // test).
 
+// generated: na-normalize.mjs (import)
+import { naNumbers, naOptions } from "../internal/missing.js";
 import { cholSolveLdl as cholSolve } from "../internal/denseHelpers.js";
 
 export { cholSolve };
@@ -835,6 +837,11 @@ export function coxph(
   if (isOptionsObject(x)) checkOptions(nestedOptions(x, "control"), COXPH_CONTROL_KEYS, "coxph", "control"); // generated: option-keys.mjs
   checkOptions(options, COXPH_KEYS_3, "coxph"); // generated: option-keys.mjs
   checkOptions(nestedOptions(options, "control"), COXPH_CONTROL_KEYS, "coxph", "control"); // generated: option-keys.mjs
+  time = naNumbers(time); // generated: na-normalize.mjs
+  status = naNumbers(status); // generated: na-normalize.mjs
+  x = naOptions(x, ["init"]); // generated: na-normalize.mjs
+  x = naNumbers(x); // generated: na-normalize.mjs
+  options = naOptions(options, ["start", "weights", "init", "nocenter"]); // generated: na-normalize.mjs
   if (typeof time === "string") return coxphFormula(time, status as DataFrame, (x ?? {}) as CoxphFormulaOptions);
   const fit = fitCoxph(time, status as readonly number[], x as readonly (readonly number[])[], options).result;
   fit.residualInputs = {

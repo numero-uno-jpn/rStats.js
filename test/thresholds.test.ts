@@ -974,7 +974,7 @@ const BETA_FN: Entry[] = [
     cases: () => [pair("lbeta(a, 5)", (a) => lbeta(a, 5), down(2 ** 52)), pair("beta(a, 5)", (a) => beta(a, 5), down(2 ** 52))],
   },
   {
-    where: "special/beta.ts:61, :122",
+    where: "special/beta.ts:65, :128",
     anchors: ["a > ASYMP_FACTOR", "a > ASYMP_FACTOR"],
     fns: "beta, lbeta",
     skip: "unreachable: reached only for max(a, b) <= 15, but needs a > 1e6 (lbetaAsymp); likewise MAXGAM (171) at :65, :119",
@@ -3298,7 +3298,7 @@ const T_ENDS: Entry[] = [
     ],
   },
   {
-    where: "distributions/t.ts:143, :165, :245",
+    where: "distributions/t.ts:145, :167, :247",
     anchors: ["t === Infinity", "t === Infinity", "Number.isFinite(x0)"],
     fns: "qt",
     skip: "the limit at t = Infinity for steps of the solver, and the normal point as the start where the Cornish-Fisher terms overflow: the same quantile",
@@ -4006,7 +4006,7 @@ const EXTREME: Entry[] = [
     cases: () => dPairs("dbeta(x, 2, 3)", (x, log) => dbeta(x, 2, 3, { log }), flipPoint((x) => 5 * x < DBL_MIN, 4e-309, 5e-309)),
   },
   {
-    where: "distributions/beta.ts:235",
+    where: "distributions/beta.ts:237",
     anchors: ["b > 1e10 && b > 1e10 * a"],
     fns: "qbeta",
     condition: "b > 1e10 && b > 1e10 a (left half)",
@@ -4015,7 +4015,7 @@ const EXTREME: Entry[] = [
     skip: "a starting value: the search ends at the same quantile",
   },
   {
-    where: "distributions/negbinomial.ts:223, :265, :266",
+    where: "distributions/negbinomial.ts:225, :267, :268",
     anchors: ["y0 === Infinity", "QUARTER_MIN_SIZE", "QUARTER_DEEP_LOG"],
     fns: "qnbinom",
     condition:
@@ -4066,7 +4066,7 @@ const EXTREME: Entry[] = [
     cases: () => pPairs("ptukey(1, 5, df)", (df, t) => ptukey(1, 5, df, t), flipPoint((df) => 16 < 1e-17 * df, 1e18, 1e19)),
   },
   {
-    where: "distributions/tukey.ts:520",
+    where: "distributions/tukey.ts:522",
     anchors: ["EPS * Math.abs(M) > 1"],
     fns: "ptukey, qtukey",
     condition: "ε |M| > 1 (log outer integral)",
@@ -4077,7 +4077,7 @@ const EXTREME: Entry[] = [
       "q above about 1e8",
   },
   {
-    where: "distributions/tukey.ts:166, :174, :951; internal/discrete.ts:70, :97; internal/invert.ts:150",
+    where: "distributions/tukey.ts:168, :176, :953; internal/discrete.ts:70, :97; internal/invert.ts:150",
     anchors: ["p.error <= noise", "count >= MAX_PIECES", "i < 200", "Number.EPSILON", "good === Infinity", "Math.abs(r) > 1e-9"],
     fns: "ptukey, qtukey, qpois, qbinom, qnbinom, every continuous quantile",
     condition:
@@ -4240,7 +4240,7 @@ const SUBNORMAL: Entry[] = [
     },
   },
   {
-    where: "distributions/t.ts:228",
+    where: "distributions/t.ts:230",
     anchors: ["lx0 > 709.79"],
     fns: "qt",
     condition: "log t0 > 709.79, or > 709.77 with the tail at the largest double above the target",
@@ -4328,7 +4328,7 @@ const SUBNORMAL: Entry[] = [
     cases: () => [pair("dlnorm(x)", (x) => dlnorm(x), around(flipPoint((x) => Math.exp(-(Math.log(x) ** 2) / 2) >= DBL_MIN, 4e-17, 6e-17)[0]))],
   },
   {
-    where: "distributions/lognormal.ts:144",
+    where: "distributions/lognormal.ts:146",
     anchors: ["eh === 0"],
     fns: "dlnorm",
     condition: "exp(-z^2/2) underflows to 0",
@@ -4384,7 +4384,7 @@ const SUBNORMAL: Entry[] = [
     },
   },
   {
-    where: "distributions/weibull.ts:57",
+    where: "distributions/weibull.ts:59",
     anchors: ["s < 1e300 && Number.isFinite(p)"],
     fns: "dweibull, pweibull",
     condition: "shape < 1e300 and the product finite",
@@ -4395,7 +4395,7 @@ const SUBNORMAL: Entry[] = [
       "or beyond 1e284, and t is 1, 0 or Infinity on both sides",
   },
   {
-    where: "distributions/weibull.ts:104",
+    where: "distributions/weibull.ts:106",
     anchors: ["e[0] < -2500"],
     fns: "dweibull",
     condition: "E < -2500",

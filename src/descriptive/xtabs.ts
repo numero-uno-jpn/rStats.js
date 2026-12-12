@@ -6,6 +6,8 @@
 // (src/models/loglin.ts). The levels of a string column are its distinct values sorted by code point (R sorts in the
 // locale; Choice 3 of oracle/core129-behaviour.md), of a number column its distinct numbers in increasing order (as
 // R's factor of a number), of a boolean column FALSE and TRUE, or the levels given.
+// generated: na-normalize.mjs (import)
+import { naNumbers, naOptions } from "../internal/missing.js";
 import { levelText, numberLevels } from "../internal/levels.js";
 import { compareCodePoints, type DataFrame } from "../models/modelFrame.js";
 import type { Sample } from "../htest/types.js";
@@ -64,7 +66,8 @@ function asTable(t: TableInput, fn: string): ContingencyTable {
     if (l !== undefined && l.length !== d) throw new RangeError(`${fn}: dimension ${j + 1} has ${d} levels but ${l.length} names`);
     return l === undefined ? Array.from({ length: d }, (_, i) => String(i + 1)) : Array.from(l);
   });
-  return { counts: Array.from(t.counts), dim, names, levels };
+  // null among the counts is a missing value, as NaN (experiments/debug144-log.md null)
+  return { counts: Array.from(naNumbers(t.counts)), dim, names, levels };
 }
 
 function strides(dim: readonly number[]): number[] {
@@ -158,6 +161,7 @@ function parseXtabsFormula(formula: string): { lhs: string | undefined; rhs: str
  */
 export function xtabs(formula: string, data: DataFrame, options: XtabsOptions = {}): ContingencyTable {
   checkOptions(options, XTABS_KEYS, "xtabs"); // generated: option-keys.mjs
+  options = naOptions(options, ["weights"]); // generated: na-normalize.mjs
   const { lhs, rhs } = parseXtabsFormula(formula);
   const col = (name: string): Raw => {
     const c = data[name];

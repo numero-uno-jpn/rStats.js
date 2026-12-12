@@ -5,6 +5,8 @@
 // metagen.ts before 1.35.0 (moved here so that rma can use them without importing the meta functions). Written for
 // rStats.js from the papers; no R or package source was read.
 
+// generated: na-normalize.mjs (import)
+import { naNumber, naNumbers } from "../internal/missing.js";
 import { powerOfTwoScale, shiftReference } from "../timeseries/scale.js";
 import { pchisq } from "../distributions/chisq.js";
 import { integrate } from "../numerics/integrate.js";
@@ -24,6 +26,8 @@ const sum = (v: readonly number[]): number => v.reduce((a, b) => a + b, 0);
  * @category Meta-analysis
  */
 export function pWeightedChisq(q0: number, lambda0: readonly number[]): number {
+  q0 = naNumber(q0); // generated: na-normalize.mjs
+  lambda0 = naNumbers(lambda0); // generated: na-normalize.mjs
   // lambda and q divided by one power of two (exact; the probability does not depend on it), so that lmin lmax and the
   // integrand stay in range for weights near 1e+-300 (log 110)
   const c = powerOfTwoScale(lambda0); const lambda = lambda0.map((l) => l / c); const q = q0 / c;
@@ -98,6 +102,10 @@ function cdfRoot(cdf: (t2: number) => number, c0: number, target: number, start:
  * @category Meta-analysis
  */
 export function genqInterval(y: readonly number[], v: readonly number[], a: readonly number[], level: number): [number, number] {
+  y = naNumbers(y); // generated: na-normalize.mjs
+  v = naNumbers(v); // generated: na-normalize.mjs
+  a = naNumbers(a); // generated: na-normalize.mjs
+  level = naNumber(level); // generated: na-normalize.mjs
   const k = y.length; const sa = sum(a); const mu = sum(a.map((w, i) => w * y[i]!)) / sa;
   const qObs = sum(a.map((w, i) => w * (y[i]! - mu) ** 2));
   const cdf = (t2: number): number => {

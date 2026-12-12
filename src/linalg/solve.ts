@@ -16,6 +16,8 @@
 // 2026-10-24 to 11-09 are fixes from the external reviews and issues (docs/review-logs) and API documentation,
 // made from R's output and the reports, not from R's source.
 
+// generated: na-normalize.mjs (import)
+import { naNumbers } from "../internal/missing.js";
 import { decompositionExponent, fromMat, isMatrixInput, newMat, requireSquare, toMat, toMatOrColumn, transpose, type Mat, type MatrixInput, type VectorOrMatrix } from "./matrix.js";
 import { ldexp } from "../internal/summary.js";
 import { infNorm, oneNorm } from "./norm.js";
@@ -361,6 +363,8 @@ export function solve(a: MatrixInput, b: MatrixInput, options?: SolveOptions): n
 export function solve(a: MatrixInput, b?: VectorOrMatrix, options?: SolveOptions): number[] | number[][];
 export function solve(a: MatrixInput, b?: VectorOrMatrix, options: SolveOptions = {}): number[] | number[][] {
   checkOptions(options, SOLVE_KEYS, "solve"); // generated: option-keys.mjs
+  a = naNumbers(a); // generated: na-normalize.mjs
+  b = naNumbers(b); // generated: na-normalize.mjs
   const A = toMat(a);
   requireSquare(A);
   const n = A.nrow;
@@ -470,6 +474,7 @@ export interface Determinant {
  */
 export function determinant(x: MatrixInput, options: { logarithm?: boolean } = {}): Determinant {
   checkOptions(options, DETERMINANT_KEYS, "determinant"); // generated: option-keys.mjs
+  x = naNumbers(x); // generated: na-normalize.mjs
   const logarithm = options.logarithm ?? true;
   const A = toMat(x);
   requireSquare(A);
@@ -519,6 +524,7 @@ export function determinant(x: MatrixInput, options: { logarithm?: boolean } = {
  * @category Linear algebra
  */
 export function det(x: MatrixInput): number {
+  x = naNumbers(x); // generated: na-normalize.mjs
   const { modulus, sign } = determinant(x);
   return sign * Math.exp(modulus);
 }
@@ -560,6 +566,7 @@ export interface RcondOptions {
  */
 export function rcond(x: MatrixInput, options: RcondOptions = {}): number {
   checkOptions(options, RCOND_KEYS, "rcond"); // generated: option-keys.mjs
+  x = naNumbers(x); // generated: na-normalize.mjs
   const norm = options.norm ?? "O";
   if (!["O", "1", "I"].includes(norm)) throw new RangeError(`norm must be "O", "I" or "1" (got "${norm}")`);
   const one = norm !== "I";

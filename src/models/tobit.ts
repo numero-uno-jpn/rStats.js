@@ -1,6 +1,8 @@
 // Tobit regression: AER's tobit, a formula entry point to survreg with the response censored at fixed limits.
 // Behaviour: oracle/tobit-betareg-loglin-behaviour.md (clean room: from AER's documentation and the output of R; no
 // source of R or of a package was read). Written for rStats.js.
+// generated: na-normalize.mjs (import)
+import { naOptions } from "../internal/missing.js";
 import { pchisq } from "../distributions/chisq.js";
 import { pnorm } from "../distributions/normal.js";
 import { parseFormula } from "./formula.js";
@@ -113,6 +115,7 @@ export interface TobitCounts {
 export function tobit(formula: string, data: DataFrame, options: TobitOptions = {}): TobitResult {
   checkOptions(options, TOBIT_KEYS, "tobit"); // generated: option-keys.mjs
   checkOptions(nestedOptions(options, "control"), TOBIT_CONTROL_KEYS, "tobit", "control"); // generated: option-keys.mjs
+  options = naOptions(options, ["weights"]); // generated: na-normalize.mjs
   failBeforeFit(formula, data, options, "tobit");
   return withNaAction(tobitFit(formula, data, withoutNaAction(options)), options, data, "tobit");
 }

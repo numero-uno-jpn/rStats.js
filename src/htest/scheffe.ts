@@ -10,6 +10,8 @@
 //   subjects ranked by m raters, S the sum of squared deviations of the subjects' rank sums; with ties within raters
 //   W_t = 12 S / (m^2 (n^3 - n) - m sum T_j), T_j = sum (t^3 - t) of rater j; chi-squared m (n - 1) W on n - 1 df.
 
+// generated: na-normalize.mjs (import)
+import { naNumbers, naOptions } from "../internal/missing.js";
 import { pchisq } from "../distributions/chisq.js";
 import { pf, qf } from "../distributions/f.js";
 import { ldexp, rank, tieCounts } from "../internal/summary.js";
@@ -42,6 +44,7 @@ const KENDALL_W_KEYS = ["correct"] as const;
  * @category Multiple comparisons
  */
 export function scheffeTest(x: Sample, g: readonly GroupLabel[]): PMCMRResult {
+  x = naNumbers(x); // generated: na-normalize.mjs
   if (Array.from(x).some((v) => v === Infinity || v === -Infinity)) throw new RangeError("infinite values are not allowed");
   const d = layout(x, g);
   const { m, s2, df } = pooled(d);
@@ -111,6 +114,8 @@ export interface ScheffePostHocResult {
  */
 export function scheffePostHoc(x: Sample, g: readonly GroupLabel[], options: ScheffePostHocOptions = {}): ScheffePostHocResult {
   checkOptions(options, SCHEFFE_POST_HOC_KEYS, "scheffePostHoc"); // generated: option-keys.mjs
+  x = naNumbers(x); // generated: na-normalize.mjs
+  options = naOptions(options, ["contrasts"]); // generated: na-normalize.mjs
   const confLevel = options.confLevel === undefined ? 0.95 : options.confLevel;
   if (confLevel !== null) {
     checkConfLevel(confLevel);
@@ -222,6 +227,7 @@ export interface KendallWResult {
  */
 export function kendallW(ratings: readonly (readonly number[])[], options: KendallWOptions = {}): KendallWResult {
   checkOptions(options, KENDALL_W_KEYS, "kendallW"); // generated: option-keys.mjs
+  ratings = naNumbers(ratings); // generated: na-normalize.mjs
   const correct = options.correct ?? false;
   const m = ratings[0]?.length ?? 0;
   if (ratings.length === 0 || m === 0) throw new RangeError("'ratings' must have at least one subject and one rater");

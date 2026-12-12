@@ -2,6 +2,8 @@
 // and the primal-dual interior-point method of Portnoy and Koenker (1997).
 // This implementation is independently derived from those published equations and public numerical output.
 
+// generated: na-normalize.mjs (import)
+import { naOptions } from "../internal/missing.js";
 import { dot } from "../internal/denseHelpers.js";
 import { reported, reportWarnings } from "../internal/warnings.js";
 import { qr, qrCoef } from "../linalg/qr.js";
@@ -706,6 +708,7 @@ function dualAtBound(x: readonly number[][], y: readonly number[], beta: readonl
  */
 export function rq(formula: string, data: DataFrame, options: RqOptions = {}): RqResult {
   checkOptions(options, RQ_KEYS, "rq"); // generated: option-keys.mjs
+  options = naOptions(options, ["tau", "weights"]); // generated: na-normalize.mjs
   // the rows left out for a missing value are those not in the model frame (the rows of weight 0 are in it, but not in
   // the fit's rows, 1.43.0 review)
   const frame: { rows?: readonly number[] } = {};

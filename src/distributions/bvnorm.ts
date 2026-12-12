@@ -10,6 +10,8 @@
 // reflecting (X, Y) → (−X, −Y) when that puts the rectangle in the upper tail (smaller orthants, less cancellation);
 // it is clipped at 0.
 
+// generated: na-normalize.mjs (import)
+import { naNumber, naNumbers } from "../internal/missing.js";
 import { pnorm } from "./normal.js";
 
 /** Nodes in (0, 1) and weights of the n-point Gauss-Legendre rule on [−1, 1] (the symmetric half), by Newton's method */
@@ -119,6 +121,9 @@ function orthant(h: number, k: number, r: number): number {
  * @category Distributions
  */
 export function pbvnorm(lower: readonly [number, number] | readonly number[], upper: readonly [number, number] | readonly number[], rho: number): number {
+  lower = naNumbers(lower); // generated: na-normalize.mjs
+  upper = naNumbers(upper); // generated: na-normalize.mjs
+  rho = naNumber(rho); // generated: na-normalize.mjs
   if (lower.length !== 2 || upper.length !== 2) throw new TypeError("'lower' and 'upper' must have length 2");
   if (!(rho >= -1 && rho <= 1)) throw new RangeError("'rho' must be in [-1, 1]");
   let [a1, a2] = lower as [number, number];

@@ -11,6 +11,8 @@
 // The function bodies were rewritten in the clean-room rewrite of 2026-12 (experiments/precleanroom-log.md, G3)
 // from R's help, the published definitions, the tests and the outputs of the earlier code, without its bodies.
 
+// generated: na-normalize.mjs (import)
+import { naNumbers } from "../internal/missing.js";
 import {
   ldexp,
   scaleToUnit,
@@ -77,6 +79,7 @@ export function values(x: Sample, naRm: boolean | undefined): number[] | undefin
 export function sum(x: Sample, options: NaRmOptions = {}): number
  {
    checkOptions(options, SUM_KEYS, "sum"); // generated: option-keys.mjs
+   x = naNumbers(x); // generated: na-normalize.mjs
   const v = values(x, options.naRm);
   return v === undefined ? NaN : sumOf(v);
 }
@@ -94,6 +97,7 @@ export function sum(x: Sample, options: NaRmOptions = {}): number
 export function prod(x: Sample, options: NaRmOptions = {}): number
  {
    checkOptions(options, PROD_KEYS, "prod"); // generated: option-keys.mjs
+   x = naNumbers(x); // generated: na-normalize.mjs
   const v = values(x, options.naRm);
   if (v === undefined) return NaN;
   // zeros and infinities apart (0 times Infinity is NaN), the sign apart, the finite non-zero factors in a wide product
@@ -179,6 +183,7 @@ export interface MeanOptions extends NaRmOptions {
 export function mean(x: Sample, options: MeanOptions = {}): number
  {
    checkOptions(options, MEAN_KEYS, "mean"); // generated: option-keys.mjs
+   x = naNumbers(x); // generated: na-normalize.mjs
   const trim = options.trim ?? 0;
   // an empty vector (after naRm) gives NaN before trim is looked at; a missing value after it
   let left = x.length;
@@ -212,6 +217,8 @@ export function mean(x: Sample, options: MeanOptions = {}): number
 export function weightedMean(x: Sample, w: Sample, options: NaRmOptions = {}): number
  {
    checkOptions(options, WEIGHTED_MEAN_KEYS, "weightedMean"); // generated: option-keys.mjs
+   x = naNumbers(x); // generated: na-normalize.mjs
+   w = naNumbers(w); // generated: na-normalize.mjs
   const n = x.length;
   if (w.length !== n) throw new RangeError("'x' and 'w' must have the same length");
   const xs: number[] = [];
@@ -290,6 +297,7 @@ function exactWeightedMean(xs: readonly number[], ws: readonly number[]): number
 export function variance(x: Sample, options: NaRmOptions = {}): number
  {
    checkOptions(options, VARIANCE_KEYS, "variance"); // generated: option-keys.mjs
+   x = naNumbers(x); // generated: na-normalize.mjs
   const v = values(x, options.naRm);
   return v === undefined ? NaN : varianceOf(v);
 }
@@ -307,6 +315,7 @@ export function variance(x: Sample, options: NaRmOptions = {}): number
 export function sd(x: Sample, options: NaRmOptions = {}): number
  {
    checkOptions(options, SD_KEYS, "sd"); // generated: option-keys.mjs
+   x = naNumbers(x); // generated: na-normalize.mjs
   const v = values(x, options.naRm);
   return v === undefined ? NaN : standardDeviation(v);
 }
@@ -325,6 +334,7 @@ export function sd(x: Sample, options: NaRmOptions = {}): number
 export function median(x: Sample, options: NaRmOptions = {}): number
  {
    checkOptions(options, MEDIAN_KEYS, "median"); // generated: option-keys.mjs
+   x = naNumbers(x); // generated: na-normalize.mjs
   const v = values(x, options.naRm);
   if (v === undefined || v.length === 0) return NaN;
   const s = v.slice().sort((a, b) => a - b);
@@ -349,6 +359,7 @@ export function median(x: Sample, options: NaRmOptions = {}): number
 export function range(x: Sample, options: NaRmOptions = {}): [number, number]
  {
    checkOptions(options, RANGE_KEYS, "range"); // generated: option-keys.mjs
+   x = naNumbers(x); // generated: na-normalize.mjs
   const v = values(x, options.naRm);
   if (v === undefined) return [NaN, NaN];
   let lo = Infinity;
@@ -373,6 +384,7 @@ export function range(x: Sample, options: NaRmOptions = {}): [number, number]
  */
 export function cumsum(x: Sample): number[]
  {
+   x = naNumbers(x); // generated: na-normalize.mjs
   const n = x.length;
   const out = new Array<number>(n);
   const acc = wideSum();
@@ -404,6 +416,7 @@ export function cumsum(x: Sample): number[]
  */
 export function cumprod(x: Sample): number[]
  {
+   x = naNumbers(x); // generated: na-normalize.mjs
   const n = x.length;
   const out = new Array<number>(n);
   let negative = false;
@@ -469,6 +482,7 @@ function cumExtreme(x: Sample, better: (a: number, b: number) => boolean): numbe
  */
 export function cummax(x: Sample): number[]
  {
+   x = naNumbers(x); // generated: na-normalize.mjs
   return cumExtreme(x, (a, b) => a > b);
 }
 
@@ -484,6 +498,7 @@ export function cummax(x: Sample): number[]
  */
 export function cummin(x: Sample): number[]
  {
+   x = naNumbers(x); // generated: na-normalize.mjs
   return cumExtreme(x, (a, b) => a < b);
 }
 
@@ -514,6 +529,7 @@ export interface DiffOptions {
 export function diff(x: Sample, options: DiffOptions = {}): number[]
  {
    checkOptions(options, DIFF_KEYS, "diff"); // generated: option-keys.mjs
+   x = naNumbers(x); // generated: na-normalize.mjs
   const lag = options.lag ?? 1;
   const differences = options.differences ?? 1;
   if (!Number.isInteger(lag) || !Number.isInteger(differences) || lag < 1 || differences < 1) {

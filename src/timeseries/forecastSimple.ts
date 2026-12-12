@@ -2,6 +2,8 @@
 // for rStats.js from the behaviour specification oracle/tsmeta-behaviour.md ("Simple methods and small functions") with
 // the details found in experiments/tsmeta120-log.md (items 28-35, 47, 51). No R or package source was read.
 
+// generated: na-normalize.mjs (import)
+import { naNumbers, naOptions } from "../internal/missing.js";
 import { qnorm } from "../distributions/normal.js";
 import { qt } from "../distributions/t.js";
 import { lm } from "../models/lm.js";
@@ -74,6 +76,8 @@ const horizonOf = (h: number, what: string): number => {
  */
 export function meanf(y: readonly number[], options: { h?: number; level?: readonly number[] } = {}): SimpleForecast {
   checkOptions(options, MEANF_KEYS, "meanf"); // generated: option-keys.mjs
+  y = naNumbers(y); // generated: na-normalize.mjs
+  options = naOptions(options, ["level"]); // generated: na-normalize.mjs
   const h = horizonOf(options.h ?? 10, "meanf"); const level = [...(options.level ?? [80, 95])]; const x = tsInput(y, "meanf", { missing: "allow", minLength: 0 }).filter(Number.isFinite); const n = x.length;
   // a series without an observed value: NaN forecasts, as R's (experiments/fuzz1351-timeseries-fcutil.json)
   if (y.length === 0) throw new RangeError("meanf: the series is empty");
@@ -95,6 +99,8 @@ export function meanf(y: readonly number[], options: { h?: number; level?: reado
  */
 export function rwf(y: readonly number[], options: { h?: number; drift?: boolean; level?: readonly number[]; lag?: number } = {}): SimpleForecast {
   checkOptions(options, RWF_KEYS, "rwf"); // generated: option-keys.mjs
+  y = naNumbers(y); // generated: na-normalize.mjs
+  options = naOptions(options, ["level"]); // generated: na-normalize.mjs
   const h = horizonOf(options.h ?? 10, "rwf"); const level = [...(options.level ?? [80, 95])]; const drift = options.drift ?? false; const lag = options.lag ?? 1;
   // a lag below 1 is an error, as R's (it stops; the search for the previous value of the season did not end)
   if (!(lag >= 1)) throw new RangeError("'lag' must be at least 1");
@@ -137,6 +143,8 @@ export function rwf(y: readonly number[], options: { h?: number; drift?: boolean
  */
 export function naive(y: readonly number[], options: { h?: number; level?: readonly number[] } = {}): SimpleForecast {
   checkOptions(options, NAIVE_KEYS, "naive"); // generated: option-keys.mjs
+  y = naNumbers(y); // generated: na-normalize.mjs
+  options = naOptions(options, ["level"]); // generated: na-normalize.mjs
   return reported("naive", { ...unreported(() => rwf(y, options)), method: "Naive method" });
 }
 
@@ -149,6 +157,8 @@ export function naive(y: readonly number[], options: { h?: number; level?: reado
  */
 export function snaive(y: readonly number[], options: { frequency: number; h?: number; level?: readonly number[] }): SimpleForecast {
   checkOptions(options, SNAIVE_KEYS, "snaive"); // generated: option-keys.mjs
+  y = naNumbers(y); // generated: na-normalize.mjs
+  options = naOptions(options, ["level"]); // generated: na-normalize.mjs
   // (a missing frequency gave no forecasts: h = 2 x undefined)
   if (options.frequency === undefined) throw new RangeError("snaive: 'frequency' is required");
   return reported("snaive", unreported(() => rwf(y, { h: options.h ?? 2 * options.frequency, lag: options.frequency, ...(options.level ? { level: options.level } : {}) })));
@@ -174,6 +184,8 @@ function fromEts(fit: EtsResult, h: number, level: number[], method: string, sim
  */
 export function ses(y: readonly number[], options: { h?: number; level?: readonly number[]; initial?: "optimal" | "simple"; alpha?: number } = {}): SimpleForecast {
   checkOptions(options, SES_KEYS, "ses"); // generated: option-keys.mjs
+  y = naNumbers(y); // generated: na-normalize.mjs
+  options = naOptions(options, ["level"]); // generated: na-normalize.mjs
   const h = horizonOf(options.h ?? 10, "forecast"); const level = [...(options.level ?? [80, 95])];
   const fixed = options.alpha !== undefined ? { alpha: options.alpha } : {};
   const fit = options.initial === "simple"
@@ -191,6 +203,8 @@ export function ses(y: readonly number[], options: { h?: number; level?: readonl
  */
 export function holt(y: readonly number[], options: { h?: number; level?: readonly number[]; damped?: boolean; exponential?: boolean; initial?: "optimal" | "simple" } = {}): SimpleForecast {
   checkOptions(options, HOLT_KEYS, "holt"); // generated: option-keys.mjs
+  y = naNumbers(y); // generated: na-normalize.mjs
+  options = naOptions(options, ["level"]); // generated: na-normalize.mjs
   const h = horizonOf(options.h ?? 10, "forecast"); const level = [...(options.level ?? [80, 95])];
   const damped = options.damped ?? false; const expo = options.exponential ?? false;
   // (R's check and warning: experiments/fuzz1351-timeseries-expsmooth.json)
@@ -214,6 +228,8 @@ export function holt(y: readonly number[], options: { h?: number; level?: readon
  */
 export function hw(y: readonly number[], options: { frequency: number; h?: number; level?: readonly number[]; seasonal?: "additive" | "multiplicative"; damped?: boolean; initial?: "optimal" | "simple" }): SimpleForecast {
   checkOptions(options, HW_KEYS, "hw"); // generated: option-keys.mjs
+  y = naNumbers(y); // generated: na-normalize.mjs
+  options = naOptions(options, ["level"]); // generated: na-normalize.mjs
   const m = options.frequency; const h = horizonOf(options.h ?? 2 * m, "forecast"); const level = [...(options.level ?? [80, 95])];
   const mult = options.seasonal === "multiplicative"; const damped = options.damped ?? false;
   // R's minimum (log 109: "I need at least m + 3 observations to estimate seasonality", 15 for m = 12, 7 for m = 4)
@@ -250,6 +266,8 @@ function acfValues(x0: readonly number[], maxLag: number): number[] {
  */
 export function thetaf(y: readonly number[], options: { frequency?: number; h?: number; level?: readonly number[] } = {}): SimpleForecast {
   checkOptions(options, THETAF_KEYS, "thetaf"); // generated: option-keys.mjs
+  y = naNumbers(y); // generated: na-normalize.mjs
+  options = naOptions(options, ["level"]); // generated: na-normalize.mjs
   const m = options.frequency ?? 1; const h = horizonOf(options.h ?? (m > 1 ? 2 * m : 10), "thetaf"); const level = [...(options.level ?? [80, 95])];
   // missing values: an error, as R's (log 107); a frequency of 0 or below and a single value are R's errors (ts(),
   // lm of one case: experiments/fuzz1351-timeseries-expsmooth.json)
@@ -298,6 +316,7 @@ export function croston(y: readonly number[], options: { h?: number; alpha?: num
   warnings: string[];
 } {
   checkOptions(options, CROSTON_KEYS, "croston"); // generated: option-keys.mjs
+  y = naNumbers(y); // generated: na-normalize.mjs
   const h = horizonOf(options.h ?? 10, "croston"); const alpha = options.alpha ?? 0.1; const type = options.type ?? "croston";
   // (R's check)
   if (!(alpha >= 0 && alpha <= 1)) throw new RangeError("alpha must be between 0 and 1");
@@ -330,6 +349,8 @@ export function croston(y: readonly number[], options: { h?: number; alpha?: num
  */
 export function stlf(y: readonly number[], options: { frequency: number; h?: number; level?: readonly number[] }): SimpleForecast {
   checkOptions(options, STLF_KEYS, "stlf"); // generated: option-keys.mjs
+  y = naNumbers(y); // generated: na-normalize.mjs
+  options = naOptions(options, ["level"]); // generated: na-normalize.mjs
   const m = options.frequency;
   // forecast's errors (experiments/fuzz1351-timeseries-fcstl.json): a series that is not seasonal, or of two periods or less
   if (!(m > 1)) throw new RangeError("y is not a seasonal ts object");
@@ -390,6 +411,7 @@ export interface TslmResult {
  */
 export function tslm(y: readonly number[], options: { frequency?: number; trend?: boolean; season?: boolean } = {}): TslmResult {
   checkOptions(options, TSLM_KEYS, "tslm"); // generated: option-keys.mjs
+  y = naNumbers(y); // generated: na-normalize.mjs
   const m = options.frequency ?? 1;
   // R's ts() refuses a frequency of 0 or below (experiments/fuzz1351-timeseries-fcstl.json)
   if (!(m > 0)) throw new RangeError("'frequency' must be positive");

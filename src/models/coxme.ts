@@ -24,6 +24,8 @@
 // the IPL, the variance and so the estimates are those of the approximation, as R's. `sparse: false` gives the exact
 // Laplace approximation.
 
+// generated: na-normalize.mjs (import)
+import { naOptions } from "../internal/missing.js";
 import { pchisq } from "../distributions/chisq.js";
 import type { CoxphFormulaResult, CoxphVarUnits } from "./coxph.js";
 import { formatR } from "../htest/core/simulate.js";
@@ -386,6 +388,7 @@ interface InnerFit {
 export function coxme(formula: string, data: DataFrame, options: CoxmeOptions = {}): CoxmeResult {
   checkOptions(options, COXME_KEYS, "coxme"); // generated: option-keys.mjs
   checkOptions(nestedOptions(options, "control"), COXME_CONTROL_KEYS, "coxme", "control"); // generated: option-keys.mjs
+  options = naOptions(options, ["sparse"]); // generated: na-normalize.mjs
   failBeforeFit(formula, data, options, "coxme");
   return withNaAction(coxmeFit(formula, data, withoutNaAction(options)), options, data, "coxme");
 }

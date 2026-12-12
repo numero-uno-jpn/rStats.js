@@ -3,6 +3,8 @@
 // Cephes Math Library Release 2.8, Copyright 1984, 1995, 2000 by Stephen L. Moshier.
 // xsf Copyright (c) 2024, SciPy. BSD-3-Clause. See THIRD_PARTY_NOTICES.md.
 
+// generated: na-normalize.mjs (import)
+import { naNumber } from "../internal/missing.js";
 import { EULER, LOGPI, LS2PI, MACHEP, MAXGAM } from "./constants.js";
 import { p1evl, polevl } from "./polevl.js";
 import { ddAdd, ddLog, ddMulNum } from "./dd.js";
@@ -60,6 +62,7 @@ function stirf(x: number): number {
  * @category Special functions
  */
 export function gamma(x: number): number {
+  x = naNumber(x); // generated: na-normalize.mjs
   if (!Number.isFinite(x)) return x > 0 ? x : NaN;
   if (x === 0) return NaN; // NaN at 0, as in R (xsf gives ±Inf)
   const q = Math.abs(x);
@@ -204,6 +207,7 @@ export function lgammaSign(x: number): { value: number; sign: number } {
  * @category Special functions
  */
 export function lgamma(x: number): number {
+  x = naNumber(x); // generated: na-normalize.mjs
   if (Math.abs(x - 1) <= 0.2) return lgamma1p(x - 1);
   if (Math.abs(x - 2) <= 0.2) return lgamma1p(x - 2) + Math.log1p(x - 2);
   return lgammaSign(x).value;

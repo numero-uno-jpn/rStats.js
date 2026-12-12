@@ -7,6 +7,8 @@
 // arguments by position, in R's order, and returns the unrounded sample size, as TrialSize does (R's survival functions
 // also print the two variances; nothing is printed here).
 
+// generated: na-normalize.mjs (import)
+import { naNumber } from "../internal/missing.js";
 import { qnorm1 } from "../distributions/normal.js";
 import { reportWarnings } from "../internal/warnings.js";
 
@@ -102,6 +104,11 @@ function checkProportionArgs(fn: string, alpha: number, beta: number, p1: number
  * @category Effect sizes and power
  */
 export function twoSampleProportionEquality(alpha: number, beta: number, p1: number, p2: number, k: number): number {
+  alpha = naNumber(alpha); // generated: na-normalize.mjs
+  beta = naNumber(beta); // generated: na-normalize.mjs
+  p1 = naNumber(p1); // generated: na-normalize.mjs
+  p2 = naNumber(p2); // generated: na-normalize.mjs
+  k = naNumber(k); // generated: na-normalize.mjs
   const fn = "twoSampleProportionEquality";
   checkProportionArgs(fn, alpha, beta, p1, p2, k);
   // (the level first: a power not above it is an error at p1 = p2 too, as in the other functions)
@@ -146,6 +153,13 @@ export function twoSampleProportionEquivalence(
   delta: number,
   margin: number,
 ): number {
+  alpha = naNumber(alpha); // generated: na-normalize.mjs
+  beta = naNumber(beta); // generated: na-normalize.mjs
+  p1 = naNumber(p1); // generated: na-normalize.mjs
+  p2 = naNumber(p2); // generated: na-normalize.mjs
+  k = naNumber(k); // generated: na-normalize.mjs
+  delta = naNumber(delta); // generated: na-normalize.mjs
+  margin = naNumber(margin); // generated: na-normalize.mjs
   const fn = "twoSampleProportionEquivalence";
   checkProportionArgs(fn, alpha, beta, p1, p2, k);
   checkFinite(fn, "delta", delta);
@@ -192,6 +206,13 @@ export function twoSampleProportionNis(
   delta: number,
   margin: number,
 ): number {
+  alpha = naNumber(alpha); // generated: na-normalize.mjs
+  beta = naNumber(beta); // generated: na-normalize.mjs
+  p1 = naNumber(p1); // generated: na-normalize.mjs
+  p2 = naNumber(p2); // generated: na-normalize.mjs
+  k = naNumber(k); // generated: na-normalize.mjs
+  delta = naNumber(delta); // generated: na-normalize.mjs
+  margin = naNumber(margin); // generated: na-normalize.mjs
   const fn = "twoSampleProportionNis";
   checkProportionArgs(fn, alpha, beta, p1, p2, k);
   checkFinite(fn, "delta", delta);
@@ -230,6 +251,11 @@ function checkMeanArgs(fn: string, alpha: number, beta: number, sigma: number, k
  * @category Effect sizes and power
  */
 export function twoSampleMeanEquality(alpha: number, beta: number, sigma: number, k: number, margin: number): number {
+  alpha = naNumber(alpha); // generated: na-normalize.mjs
+  beta = naNumber(beta); // generated: na-normalize.mjs
+  sigma = naNumber(sigma); // generated: na-normalize.mjs
+  k = naNumber(k); // generated: na-normalize.mjs
+  margin = naNumber(margin); // generated: na-normalize.mjs
   const fn = "twoSampleMeanEquality";
   checkMeanArgs(fn, alpha, beta, sigma, k);
   checkFinite(fn, "margin", margin);
@@ -263,6 +289,12 @@ export function twoSampleMeanEquality(alpha: number, beta: number, sigma: number
  * @category Effect sizes and power
  */
 export function twoSampleMeanEquivalence(alpha: number, beta: number, sigma: number, k: number, delta: number, margin: number): number {
+  alpha = naNumber(alpha); // generated: na-normalize.mjs
+  beta = naNumber(beta); // generated: na-normalize.mjs
+  sigma = naNumber(sigma); // generated: na-normalize.mjs
+  k = naNumber(k); // generated: na-normalize.mjs
+  delta = naNumber(delta); // generated: na-normalize.mjs
+  margin = naNumber(margin); // generated: na-normalize.mjs
   const fn = "twoSampleMeanEquivalence";
   checkMeanArgs(fn, alpha, beta, sigma, k);
   checkFinite(fn, "delta", delta);
@@ -299,6 +331,12 @@ export function twoSampleMeanEquivalence(alpha: number, beta: number, sigma: num
  * @category Effect sizes and power
  */
 export function twoSampleMeanNis(alpha: number, beta: number, sigma: number, k: number, delta: number, margin: number): number {
+  alpha = naNumber(alpha); // generated: na-normalize.mjs
+  beta = naNumber(beta); // generated: na-normalize.mjs
+  sigma = naNumber(sigma); // generated: na-normalize.mjs
+  k = naNumber(k); // generated: na-normalize.mjs
+  delta = naNumber(delta); // generated: na-normalize.mjs
+  margin = naNumber(margin); // generated: na-normalize.mjs
   const fn = "twoSampleMeanNis";
   checkMeanArgs(fn, alpha, beta, sigma, k);
   checkFinite(fn, "delta", delta);
@@ -475,6 +513,14 @@ export function twoSampleSurvivalEquality(
   taccrual: number,
   gamma: number,
 ): number {
+  alpha = naNumber(alpha); // generated: na-normalize.mjs
+  beta = naNumber(beta); // generated: na-normalize.mjs
+  lam1 = naNumber(lam1); // generated: na-normalize.mjs
+  lam2 = naNumber(lam2); // generated: na-normalize.mjs
+  k = naNumber(k); // generated: na-normalize.mjs
+  ttotal = naNumber(ttotal); // generated: na-normalize.mjs
+  taccrual = naNumber(taccrual); // generated: na-normalize.mjs
+  gamma = naNumber(gamma); // generated: na-normalize.mjs
   const fn = "twoSampleSurvivalEquality";
   checkSurvivalArgs(fn, alpha, beta, lam1, lam2, k, ttotal, taccrual, gamma);
   const z = zSum(fn, upperZ(alpha / 2), upperZ(beta));
@@ -521,6 +567,15 @@ export function twoSampleSurvivalEquivalence(
   gamma: number,
   margin: number,
 ): number {
+  alpha = naNumber(alpha); // generated: na-normalize.mjs
+  beta = naNumber(beta); // generated: na-normalize.mjs
+  lam1 = naNumber(lam1); // generated: na-normalize.mjs
+  lam2 = naNumber(lam2); // generated: na-normalize.mjs
+  k = naNumber(k); // generated: na-normalize.mjs
+  ttotal = naNumber(ttotal); // generated: na-normalize.mjs
+  taccrual = naNumber(taccrual); // generated: na-normalize.mjs
+  gamma = naNumber(gamma); // generated: na-normalize.mjs
+  margin = naNumber(margin); // generated: na-normalize.mjs
   const fn = "twoSampleSurvivalEquivalence";
   checkSurvivalArgs(fn, alpha, beta, lam1, lam2, k, ttotal, taccrual, gamma);
   checkFinite(fn, "margin", margin);
@@ -572,6 +627,15 @@ export function twoSampleSurvivalNis(
   gamma: number,
   margin: number,
 ): number {
+  alpha = naNumber(alpha); // generated: na-normalize.mjs
+  beta = naNumber(beta); // generated: na-normalize.mjs
+  lam1 = naNumber(lam1); // generated: na-normalize.mjs
+  lam2 = naNumber(lam2); // generated: na-normalize.mjs
+  k = naNumber(k); // generated: na-normalize.mjs
+  ttotal = naNumber(ttotal); // generated: na-normalize.mjs
+  taccrual = naNumber(taccrual); // generated: na-normalize.mjs
+  gamma = naNumber(gamma); // generated: na-normalize.mjs
+  margin = naNumber(margin); // generated: na-normalize.mjs
   const fn = "twoSampleSurvivalNis";
   checkSurvivalArgs(fn, alpha, beta, lam1, lam2, k, ttotal, taccrual, gamma);
   checkFinite(fn, "margin", margin);
@@ -611,6 +675,11 @@ function checkCoxArgs(fn: string, alpha: number, beta: number, loghr: number, p1
  * @category Effect sizes and power
  */
 export function coxEquality(alpha: number, beta: number, loghr: number, p1: number, d: number): number {
+  alpha = naNumber(alpha); // generated: na-normalize.mjs
+  beta = naNumber(beta); // generated: na-normalize.mjs
+  loghr = naNumber(loghr); // generated: na-normalize.mjs
+  p1 = naNumber(p1); // generated: na-normalize.mjs
+  d = naNumber(d); // generated: na-normalize.mjs
   const fn = "coxEquality";
   checkCoxArgs(fn, alpha, beta, loghr, p1, d);
   return scaled(zSum(fn, upperZ(alpha / 2), upperZ(beta)), loghr, 1 / (p1 * (1 - p1) * d));
@@ -640,6 +709,12 @@ export function coxEquality(alpha: number, beta: number, loghr: number, p1: numb
  * @category Effect sizes and power
  */
 export function coxEquivalence(alpha: number, beta: number, loghr: number, p1: number, d: number, delta: number): number {
+  alpha = naNumber(alpha); // generated: na-normalize.mjs
+  beta = naNumber(beta); // generated: na-normalize.mjs
+  loghr = naNumber(loghr); // generated: na-normalize.mjs
+  p1 = naNumber(p1); // generated: na-normalize.mjs
+  d = naNumber(d); // generated: na-normalize.mjs
+  delta = naNumber(delta); // generated: na-normalize.mjs
   const fn = "coxEquivalence";
   checkCoxArgs(fn, alpha, beta, loghr, p1, d);
   checkFinite(fn, "delta", delta);
@@ -673,6 +748,12 @@ export function coxEquivalence(alpha: number, beta: number, loghr: number, p1: n
  * @category Effect sizes and power
  */
 export function coxNis(alpha: number, beta: number, loghr: number, p1: number, d: number, delta: number): number {
+  alpha = naNumber(alpha); // generated: na-normalize.mjs
+  beta = naNumber(beta); // generated: na-normalize.mjs
+  loghr = naNumber(loghr); // generated: na-normalize.mjs
+  p1 = naNumber(p1); // generated: na-normalize.mjs
+  d = naNumber(d); // generated: na-normalize.mjs
+  delta = naNumber(delta); // generated: na-normalize.mjs
   const fn = "coxNis";
   checkCoxArgs(fn, alpha, beta, loghr, p1, d);
   checkFinite(fn, "delta", delta);
@@ -705,6 +786,10 @@ export function coxNis(alpha: number, beta: number, loghr: number, p1: number, d
  * @category Effect sizes and power
  */
 export function mcnemarSampleSize(alpha: number, beta: number, psai: number, paid: number): number {
+  alpha = naNumber(alpha); // generated: na-normalize.mjs
+  beta = naNumber(beta); // generated: na-normalize.mjs
+  psai = naNumber(psai); // generated: na-normalize.mjs
+  paid = naNumber(paid); // generated: na-normalize.mjs
   const fn = "mcnemarSampleSize";
   checkLevels(fn, alpha, beta);
   checkPositive(fn, "psai", psai);

@@ -14,6 +14,8 @@
 // R's documented and observed behaviour.
 // Each spline piece is y + b h + c h^2 + d h^3 with h the distance from its left knot.
 
+// generated: na-normalize.mjs (import)
+import { naNumbers, naOptions } from "../internal/missing.js";
 import { ldexp, ldexpWide, mean } from "../internal/summary.js";
 import type { Sample } from "../htest/types.js";
 import { seqLength } from "../internal/seq.js";
@@ -260,6 +262,9 @@ export function approx(
   y: number[];
 } {
   checkOptions(options, APPROX_KEYS, "approx"); // generated: option-keys.mjs
+  x = naNumbers(x); // generated: na-normalize.mjs
+  y = naNumbers(y); // generated: na-normalize.mjs
+  options = naOptions(options, ["xout", "rule"]); // generated: na-normalize.mjs
   const { n = 50, f = 0, rule = 1, ties = "mean" } = options;
   const method = approxMethod(options.method);
   const [ruleLeft, ruleRight] = approxRule(rule);
@@ -639,6 +644,9 @@ export function spline(
   y: number[];
 } {
   checkOptions(options, SPLINE_KEYS, "spline"); // generated: option-keys.mjs
+  x = naNumbers(x); // generated: na-normalize.mjs
+  y = naNumbers(y); // generated: na-normalize.mjs
+  options = naOptions(options, ["xout"]); // generated: na-normalize.mjs
   const { method = "fmm", ties = "mean" } = options;
   const warned = interpWarnings("spline", x, y, options.ties, method);
   let sp = cubicSpline(x, y, method, ties);
@@ -718,9 +726,12 @@ export interface SplineFunction {
  */
 export function splinefun(x: Sample, y: Sample, options: SplinefunOptions = {}): SplineFunction {
   checkOptions(options, SPLINEFUN_KEYS, "splinefun"); // generated: option-keys.mjs
+  x = naNumbers(x); // generated: na-normalize.mjs
+  y = naNumbers(y); // generated: na-normalize.mjs
   const f = splinefunOrder(x, y, options);
   reportWarnings("splinefun", interpWarnings("splinefun", x, y, options.ties, options.method));
-  return (xq: Sample, ...args: unknown[]) => f(xq, optionalArgs<SplineFunctionOptions>(["deriv"], args, "the function from splinefun").deriv ?? 0);
+  // null in the points is a missing value, as NaN (experiments/debug144-log.md null)
+  return (xq: Sample, ...args: unknown[]) => f(naNumbers(xq), optionalArgs<SplineFunctionOptions>(["deriv"], args, "the function from splinefun").deriv ?? 0);
 }
 
 /** splinefun as a function of x and the order of derivative */
@@ -897,6 +908,9 @@ function evalHermite(
  * @category Numerical methods
  */
 export function splinefunH(x: Sample, y: Sample, m: Sample): SplineFunction {
+  x = naNumbers(x); // generated: na-normalize.mjs
+  y = naNumbers(y); // generated: na-normalize.mjs
+  m = naNumbers(m); // generated: na-normalize.mjs
   const n = x.length;
   if (y.length !== n || m.length !== n) throw new RangeError("'x', 'y' and 'm' must have the same length");
   const order = Array.from({ length: n }, (_, i) => i).sort((a, b) => x[a]! - x[b]!);
@@ -908,7 +922,8 @@ export function splinefunH(x: Sample, y: Sample, m: Sample): SplineFunction {
   // knots whose range overflows: x / 2^k (see knotScale), the slopes as given
   const k = knotScale(X);
   const Xs = k === 0 ? X : X.map((v) => ldexp(v, -k));
-  return (xq: Sample, ...args: unknown[]) => evalHermite(Xs, Y, M, k, 0, xq, optionalArgs<SplineFunctionOptions>(["deriv"], args, "the function from splinefunH").deriv ?? 0);
+  // null in the points is a missing value, as NaN (experiments/debug144-log.md null)
+  return (xq: Sample, ...args: unknown[]) => evalHermite(Xs, Y, M, k, 0, naNumbers(xq), optionalArgs<SplineFunctionOptions>(["deriv"], args, "the function from splinefunH").deriv ?? 0);
 }
 
 /**
@@ -923,6 +938,9 @@ export function splinefunH(x: Sample, y: Sample, m: Sample): SplineFunction {
  * @category Numerical methods
  */
 export function barylag(xi: Sample, yi: Sample, x: Sample): number[] {
+  xi = naNumbers(xi); // generated: na-normalize.mjs
+  yi = naNumbers(yi); // generated: na-normalize.mjs
+  x = naNumbers(x); // generated: na-normalize.mjs
   const X = Array.from(xi);
   const Y = Array.from(yi);
   const n = X.length;
@@ -1067,6 +1085,10 @@ export function barylag(xi: Sample, yi: Sample, x: Sample): number[] {
  * @category Numerical methods
  */
 export function hermiteInterp(xi: Sample, yi: Sample, di: Sample, x: Sample): number[] {
+  xi = naNumbers(xi); // generated: na-normalize.mjs
+  yi = naNumbers(yi); // generated: na-normalize.mjs
+  di = naNumbers(di); // generated: na-normalize.mjs
+  x = naNumbers(x); // generated: na-normalize.mjs
   const X = Array.from(xi);
   const Y = Array.from(yi);
   const D = Array.from(di);

@@ -12,6 +12,8 @@
 // whose remaining total ie is 0 (all later rows and columns empty) is 0 without a draw. This consumes uniforms as R's
 // r2dtable does (checked against R's output).
 
+// generated: na-normalize.mjs (import)
+import { naNumber, naNumbers } from "../internal/missing.js";
 import { unifRand } from "./rng.js";
 
 /**
@@ -141,6 +143,9 @@ function margins(v: readonly number[], name: string): number[] {
  * @category Random numbers
  */
 export function r2dtable(n: number, r: readonly number[], c: readonly number[]): number[][][] {
+  n = naNumber(n); // generated: na-normalize.mjs
+  r = naNumbers(r); // generated: na-normalize.mjs
+  c = naNumbers(c); // generated: na-normalize.mjs
   // as R's as.integer(n): infinite values and values beyond the integer range are NA there, an error (an infinite n
   // ran the loop below forever); the truncation comes first, so -0.5 is 0 and 2147483647.5 is 2147483647 (#93)
   if (!(Number.isFinite(n) && n > -1 && n < 2 ** 31)) throw new RangeError("invalid argument 'n'");

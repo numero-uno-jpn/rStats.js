@@ -11,6 +11,8 @@
 // Gaussian log-likelihood -0.5 (sum log F + sum v^2 / F) - 0.5 N log(2 pi) over the N observed values also with missing
 // values (R multiplies the first part by n / N, Decisions 11); lengths of `init` and `fixed` and their values are
 // checked; a constant series is a clear error.
+// generated: na-normalize.mjs (import)
+import { naNumbers, naOptions } from "../internal/missing.js";
 import { optim, type OptimControl } from "../optim/optim.js";
 import { reported, unreported } from "../internal/warnings.js";
 import { kalmanRun, kalmanSmooth, type StateSpaceModel } from "./kalman.js";
@@ -144,6 +146,8 @@ function pieces(y: readonly number[], mod: StateSpaceModel): [number, number, nu
 export function structTS(x: readonly number[], options: StructTSOptions = {}): StructTSResult {
   checkOptions(options, STRUCT_TS_KEYS, "structTS"); // generated: option-keys.mjs
   checkOptions(nestedOptions(options, "optimControl"), STRUCT_TS_OPTIM_CONTROL_KEYS, "structTS", "optimControl"); // generated: option-keys.mjs
+  x = naNumbers(x); // generated: na-normalize.mjs
+  options = naOptions(options, ["init", "fixed"]); // generated: na-normalize.mjs
   const y = Array.from(x);
   const n = y.length;
   const f = options.frequency ?? 1;

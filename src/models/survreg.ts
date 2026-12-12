@@ -1,6 +1,8 @@
 // Parametric accelerated-failure-time regression (survival::survreg behaviour).
 // Written for rStats.js (no ported code), from oracle/survreg-behaviour.md and
 // Kalbfleisch & Prentice (2002), chapters 2-3; Escobar & Meeker (1992).
+// generated: na-normalize.mjs (import)
+import { naNumbers, naOptions } from "../internal/missing.js";
 import { cholSolveLdl as cholSolve } from "../internal/denseHelpers.js";
 import { pnorm, qnorm } from "../distributions/normal.js";
 import { dt, pt, qt } from "../distributions/t.js";
@@ -887,6 +889,10 @@ export function survreg(
   if (isOptionsObject(x)) checkOptions(nestedOptions(x, "control"), SURVREG_CONTROL_KEYS, "survreg", "control"); // generated: option-keys.mjs
   checkOptions(options, SURVREG_KEYS_3, "survreg"); // generated: option-keys.mjs
   checkOptions(nestedOptions(options, "control"), SURVREG_CONTROL_KEYS, "survreg", "control"); // generated: option-keys.mjs
+  time = naNumbers(time); // generated: na-normalize.mjs
+  x = naOptions(x, ["init"]); // generated: na-normalize.mjs
+  x = naNumbers(x); // generated: na-normalize.mjs
+  options = naOptions(options, ["time2", "weights", "offset", "init"]); // generated: na-normalize.mjs
   if (typeof time === "string")
     return survregFormula(time, event as DataFrame, (Array.isArray(x) ? {} : x) as SurvregFormulaOptions);
   return survregArrays(
@@ -1532,6 +1538,7 @@ export function survregPredict(
   options: SurvregPredictOptions = {},
 ): number[] | number[][] | SurvregPredictionResult {
   checkOptions(options, SURVREG_PREDICT_KEYS, "survregPredict"); // generated: option-keys.mjs
+  options = naOptions(options, ["p", "newX", "newOffset"]); // generated: na-normalize.mjs
   if (options.newdata !== undefined) {
     // a fit from a formula: the model matrix and the strata of the new data (its calls reuse the fit's state)
     const { newdata, ...rest } = options;

@@ -17,6 +17,8 @@
 // values and of the negative values. The candidate sets, evaluation points, search range, tolerance and the cases
 // returned as NaN (R's NA) follow R's documented and observed behaviour.
 
+// generated: na-normalize.mjs (import)
+import { naNumbers } from "../internal/missing.js";
 import { pnorm, qnorm } from "../distributions/normal.js";
 import { ldexp, rank } from "../internal/summary.js";
 import { uniroot } from "../internal/uniroot.js";
@@ -88,6 +90,8 @@ export function ansariTest(x: Sample, y: Sample, options?: AnsariTestOptions): H
 export function ansariTest(formula: string, data: DataFrame, options?: AnsariTestOptions): HTest;
 export function ansariTest(x: Sample | string, y: Sample | DataFrame, options: AnsariTestOptions = {}): HTest {
   checkOptions(options, ANSARI_TEST_KEYS, "ansariTest"); // generated: option-keys.mjs
+  x = naNumbers(x); // generated: na-normalize.mjs
+  y = naNumbers(y); // generated: na-normalize.mjs
   if (typeof x === "string") {
     testNaFail(x, y as DataFrame, options.naAction, "ansariTest");
     const d = twoGroupData(x, y as DataFrame);

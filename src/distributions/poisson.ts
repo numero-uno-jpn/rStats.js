@@ -3,6 +3,8 @@
 // Probabilities use Loader's (2000) dpoisRaw; the distribution function is P[X <= x] = Q(x + 1, lambda)
 // (regularized upper incomplete gamma function); quantiles use an integer search from a Cornish-Fisher starting value.
 
+// generated: na-normalize.mjs (import)
+import { naNumber, naNumbers } from "../internal/missing.js";
 import { vectorize, type Vectorizable, type VectorResult } from "../internal/vectorize.js";
 import { d0, dt0, dt1, quantileBoundaries, type DensityOptions, type TailOptions } from "../internal/dpq.js";
 import { discreteQuantile } from "../internal/discrete.js";
@@ -98,6 +100,8 @@ export function qpois1(p: number, lambda: number, lowerTail: boolean, logP: bool
  */
 export function dpois<T extends Vectorizable>(x: T, lambda: number, options: DensityOptions = {}): VectorResult<T> {
   checkOptions(options, DPOIS_KEYS, "dpois"); // generated: option-keys.mjs
+  x = naNumbers(naNumber(x)); // generated: na-normalize.mjs
+  lambda = naNumber(lambda); // generated: na-normalize.mjs
   const log = options.log ?? false;
   return vectorize(x, (v) => dpois1(v, lambda, log));
 }
@@ -120,6 +124,8 @@ export function dpois<T extends Vectorizable>(x: T, lambda: number, options: Den
  */
 export function ppois<T extends Vectorizable>(q: T, lambda: number, options: TailOptions = {}): VectorResult<T> {
   checkOptions(options, PPOIS_KEYS, "ppois"); // generated: option-keys.mjs
+  q = naNumbers(naNumber(q)); // generated: na-normalize.mjs
+  lambda = naNumber(lambda); // generated: na-normalize.mjs
   const { lowerTail = true, logP = false } = options;
   return vectorize(q, (v) => ppois1(v, lambda, lowerTail, logP));
 }
@@ -142,6 +148,8 @@ export function ppois<T extends Vectorizable>(q: T, lambda: number, options: Tai
  */
 export function qpois<T extends Vectorizable>(p: T, lambda: number, options: TailOptions = {}): VectorResult<T> {
   checkOptions(options, QPOIS_KEYS, "qpois"); // generated: option-keys.mjs
+  p = naNumbers(naNumber(p)); // generated: na-normalize.mjs
+  lambda = naNumber(lambda); // generated: na-normalize.mjs
   const { lowerTail = true, logP = false } = options;
   return vectorize(p, (v) => qpois1(v, lambda, lowerTail, logP));
 }

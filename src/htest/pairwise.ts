@@ -6,6 +6,8 @@
 // the standard deviation pooled over all groups, s^2 = sum (n_i - 1) s_i^2 / sum (n_i - 1), with its degrees of
 // freedom; the other comparisons are the two-sample tests themselves.
 
+// generated: na-normalize.mjs (import)
+import { naNumbers } from "../internal/missing.js";
 import { pt1 } from "../distributions/t.js";
 import { levelText } from "../internal/levels.js";
 import { groupMoments } from "../internal/summary.js";
@@ -136,6 +138,7 @@ export interface PairwiseTTestOptions extends PairwiseOptions {
  */
 export function pairwiseTTest(x: Sample, g: readonly GroupLabel[], options: PairwiseTTestOptions = {}): PairwiseResult {
   checkOptions(options, PAIRWISE_TTEST_KEYS, "pairwiseTTest"); // generated: option-keys.mjs
+  x = naNumbers(x); // generated: na-normalize.mjs
   const paired = options.paired ?? false;
   const poolSd = options.poolSd ?? !paired;
   if (paired && poolSd) throw new RangeError("pooling of SD is incompatible with paired tests");
@@ -198,6 +201,7 @@ export function pairwiseWilcoxTest(
   options: PairwiseWilcoxTestOptions = {},
 ): PairwiseResult {
   checkOptions(options, PAIRWISE_WILCOX_TEST_KEYS, "pairwiseWilcoxTest"); // generated: option-keys.mjs
+  x = naNumbers(x); // generated: na-normalize.mjs
   const { pAdjustMethod, alternative, ...rest } = options;
   const adjust = pAdjustMethod ?? "holm";
   const { levels, groups } = byLevel(x, g, !(rest.paired ?? false));
@@ -251,6 +255,8 @@ export function pairwisePropTest(
   options: PairwisePropTestOptions = {},
 ): PairwiseResult {
   checkOptions(options, PAIRWISE_PROP_TEST_KEYS, "pairwisePropTest"); // generated: option-keys.mjs
+  x = naNumbers(x); // generated: na-normalize.mjs
+  n = naNumbers(n); // generated: na-normalize.mjs
   if (x.length !== n.length) throw new RangeError("'x' and 'n' must have the same length");
   // as in R, groups with a missing count are dropped and the rest numbered 1, 2, ... in their order
   const xs: number[] = [];

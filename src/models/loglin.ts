@@ -1,6 +1,8 @@
 // Log-linear models: stats' loglin (iterative proportional fitting) and MASS's loglm (its formula front end) with
 // anova and residuals. Behaviour: oracle/tobit-betareg-loglin-behaviour.md (clean room: from the documentation and
 // the output of R; no source of R or of a package was read). Written for rStats.js.
+// generated: na-normalize.mjs (import)
+import { naOptions } from "../internal/missing.js";
 import { pchisq } from "../distributions/chisq.js";
 import { parseFormula, termsOf } from "./formula.js";
 import type { DataFrame } from "./modelFrame.js";
@@ -256,6 +258,7 @@ function fitLoglin(t: Table, margins: number[][], start: number[], eps: number, 
  */
 export function loglin(table: ArrayTable | NestedTable, margin: readonly (readonly (string | number)[] | string | number)[], options: LoglinOptions = {}): LoglinResult {
   checkOptions(options, LOGLIN_KEYS, "loglin"); // generated: option-keys.mjs
+  options = naOptions(options, ["start"]); // generated: na-normalize.mjs
   const t = toTable(table);
   // a missing count (NaN) gives NaN statistics and fit, as R's NA (1.35.1: it was an error, where loglm gave NaN;
   // experiments/check1351-p3b-loglinnaprobe1.txt); a negative count is an error, as R's
@@ -331,6 +334,7 @@ export interface LoglmFrequencies {
  */
 export function loglm(formula: string, data: ArrayTable | NestedTable | DataFrame, options: LoglmOptions = {}): LoglmResult {
   checkOptions(options, LOGLM_KEYS, "loglm"); // generated: option-keys.mjs
+  options = naOptions(options, ["start"]); // generated: na-normalize.mjs
   const isTable = Array.isArray(data) || (typeof (data as ArrayTable).dim === "object" && Array.isArray((data as ArrayTable).counts));
   // numbers in the formula stand for dimensions: they become names .v1, .v2, ...
   // (not the power of ^2)

@@ -3,6 +3,8 @@
 // and Khandakar (2008) with forecast's neighbour order, Arima's CSS-ML AICc as the criterion, and the rejection of
 // models with a root of modulus below 1.01. No R or package source was read.
 
+// generated: na-normalize.mjs (import)
+import { naNumbers, naOptions } from "../internal/missing.js";
 import { arimaFields, minRootModulus } from "./arima.js";
 import { boxCoxLambda, forecastArima, forecastArimaFixed, ndiffs, type ForecastArimaResult } from "./forecastArima.js";
 import { nsdiffs } from "./stl.js";
@@ -135,6 +137,8 @@ interface Spec { p: number; d: number; q: number; P: number; D: number; Q: numbe
  */
 export function autoArima(y: readonly number[], options: AutoArimaOptions = {}): AutoArimaResult {
   checkOptions(options, AUTO_ARIMA_KEYS, "autoArima"); // generated: option-keys.mjs
+  y = naNumbers(y); // generated: na-normalize.mjs
+  options = naOptions(options, ["xreg"]); // generated: na-normalize.mjs
   const m = options.frequency ?? 1; const seasonalOn = (options.seasonal ?? true) && m > 1;
   const x = tsInput(y, "autoArima", { missing: "allow" }); const n = x.filter(Number.isFinite).length;
   // a constant series: forecast's ARIMA(0,0,0) with the constant as its mean (sigma2 0, the log-likelihood Inf), before

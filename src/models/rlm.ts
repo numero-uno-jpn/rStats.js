@@ -2,6 +2,8 @@
 // Derived independently from Huber (1981), Hampel et al. (1986), and the selected
 // equations in oracle/rlm-behaviour.md; no MASS or R implementation was used.
 
+// generated: na-normalize.mjs (import)
+import { naNumber, naNumbers, naOptions } from "../internal/missing.js";
 import { median } from "../internal/denseHelpers.js";
 import { chol, chol2inv } from "../linalg/chol.js";
 import { pnorm } from "../distributions/normal.js";
@@ -102,6 +104,7 @@ export type PsiResult = PsiOutput | PsiOutput[];
 */
 export function psiHuber(u: PsiInput, options: RlmPsiHuberOptions = {}): PsiResult {
   checkOptions(options, PSI_HUBER_KEYS, "psiHuber"); // generated: option-keys.mjs
+  u = naNumbers(naNumber(u)); // generated: na-normalize.mjs
  const k = options.k ?? 1.345;
  if (!(k > 0) || !Number.isFinite(k)) throw new RangeError("k must be positive and finite");
  // a missing residual (NaN) gives NaN, as R's NA, for the weight and the derivative alike
@@ -126,6 +129,7 @@ export function psiHuber(u: PsiInput, options: RlmPsiHuberOptions = {}): PsiResu
 */
 export function psiHampel(u: PsiInput, options: RlmPsiHampelOptions = {}): number | number[] {
   checkOptions(options, PSI_HAMPEL_KEYS, "psiHampel"); // generated: option-keys.mjs
+  u = naNumbers(naNumber(u)); // generated: na-normalize.mjs
  const a = options.a ?? 2, b = options.b ?? 4, c = options.c ?? 8;
  if (!(a > 0 && a < b && b < c) || ![a, b, c].every(Number.isFinite)) {
    throw new RangeError("psiHampel requires 0 < a < b < c");
@@ -163,6 +167,7 @@ export function psiHampel(u: PsiInput, options: RlmPsiHampelOptions = {}): numbe
 */
 export function psiBisquare(u: PsiInput, options: RlmPsiBisquareOptions = {}): number | number[] {
   checkOptions(options, PSI_BISQUARE_KEYS, "psiBisquare"); // generated: option-keys.mjs
+  u = naNumbers(naNumber(u)); // generated: na-normalize.mjs
  const c = options.c ?? 4.685;
  if (!(c > 0) || !Number.isFinite(c)) throw new RangeError("c must be positive and finite");
  const one = (v: number): number => {
@@ -753,6 +758,7 @@ function sStart(
 */
 export function rlm(formula: string, data: DataFrame, options: RlmOptions = {}): RlmResult {
   checkOptions(options, RLM_KEYS, "rlm"); // generated: option-keys.mjs
+  options = naOptions(options, ["init", "weights"]); // generated: na-normalize.mjs
   return withNaAction(rlmFit(formula, data, withoutNaAction(options)), options, data, "rlm");
 }
 

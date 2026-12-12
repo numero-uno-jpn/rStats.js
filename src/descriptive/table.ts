@@ -7,6 +7,8 @@
 // The function bodies were rewritten in the clean-room rewrite of 2026-12 (experiments/precleanroom-log.md, G3)
 // from R's help, the published definitions, the tests and the outputs of the earlier code, without its bodies.
 
+// generated: na-normalize.mjs (import)
+import { naNumber, naNumbers } from "../internal/missing.js";
 import { numberLevels } from "../internal/levels.js";
 import { seqLength } from "../internal/seq.js";
 import type { Sample } from "../htest/types.js";
@@ -58,6 +60,7 @@ export function tabulate(bin: Sample, options: TabulateOptions): number[];
 export function tabulate(bin: Sample, ...args: unknown[]): number[]
  {
    checkOptions(optionsIn(args), TABULATE_KEYS, "tabulate"); // generated: option-keys.mjs
+   bin = naNumbers(bin); // generated: na-normalize.mjs
   const { nbins: given } = optionalArgs<TabulateOptions>(["nbins"], args);
   // R's integers: truncated towards 0; NaN, infinite values and values beyond the integer range are missing
   const bins = Array.from(bin, (v) => (Number.isFinite(v) && Math.abs(Math.trunc(v)) < 2 ** 31 ? Math.trunc(v) : NaN));
@@ -109,6 +112,7 @@ export function table(
   counts: number[];
 } {
   checkOptions(options, TABLE_KEYS, "table"); // generated: option-keys.mjs
+  x = naNumbers(x); // generated: na-normalize.mjs
   const useNA = options.useNA ?? "no";
   if (useNA !== "no" && useNA !== "ifany" && useNA !== "always") throw new RangeError("'arg' should be one of “no”, “ifany”, “always”");
   const levels = numberLevels(Array.from(x));
@@ -139,6 +143,7 @@ export function table(
  */
 export function unique(x: Sample): number[]
  {
+   x = naNumbers(x); // generated: na-normalize.mjs
   const seen = new Set<number>();
   const out: number[] = [];
   for (let i = 0; i < x.length; i++) {
@@ -181,6 +186,8 @@ export interface CutOptions {
 export function cut(x: Sample, breaks: number | readonly number[], options: CutOptions = {}): number[]
  {
    checkOptions(options, CUT_KEYS, "cut"); // generated: option-keys.mjs
+   x = naNumbers(x); // generated: na-normalize.mjs
+   breaks = naNumbers(naNumber(breaks)); // generated: na-normalize.mjs
   const right = options.right ?? true;
   const includeLowest = options.includeLowest ?? false;
   const xs = Array.from(x);
@@ -272,6 +279,8 @@ export interface FindIntervalOptions {
 export function findInterval(x: Sample, vec: readonly number[], options: FindIntervalOptions = {}): number[]
  {
    checkOptions(options, FIND_INTERVAL_KEYS, "findInterval"); // generated: option-keys.mjs
+   x = naNumbers(x); // generated: na-normalize.mjs
+   vec = naNumbers(vec); // generated: na-normalize.mjs
   const n = vec.length;
   for (let i = 0; i < n; i++) {
     if (Number.isNaN(vec[i]!) || (i > 0 && vec[i]! < vec[i - 1]!)) {

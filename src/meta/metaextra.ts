@@ -3,6 +3,8 @@
 // trim-and-fill, regression, influence") with the details found in experiments/tsmeta120-log.md (items 68-70, 100).
 // No R or package source was read.
 
+// generated: na-normalize.mjs (import)
+import { naNumbers } from "../internal/missing.js";
 import { pchisq } from "../distributions/chisq.js";
 import { pnorm } from "../distributions/normal.js";
 import { pt1 } from "../distributions/t.js";
@@ -262,6 +264,7 @@ function metabiasTest(m: MetaResult, options: Parameters<typeof metabias>[1] & o
  * @category Meta-analysis
  */
 export function metareg(m: MetaResult, mods: readonly (readonly number[])[]): RmaResult {
+  mods = naNumbers(mods); // generated: na-normalize.mjs
   const idx = finiteIdx(m);
   // TE and seTE divided by a power of two beyond 2^+-200 before squaring, the fit mapped back (log 110)
   const te = idx.map((i) => m.TE[i]!), se = idx.map((i) => m.seTE[i]!); const c = extremeEffectScale(te, se);
