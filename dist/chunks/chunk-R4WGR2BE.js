@@ -1,0 +1,2 @@
+/*! rStats.js 1.44.2 | MIT License | includes code ported from SciPy, Boost.Math, statsmodels, LAPACK and others: see THIRD_PARTY_NOTICES.md at https://github.com/numero-uno-jpn/rStats.js */
+var t=Symbol.for("rstats.js:data");function r(e){return typeof e=="object"&&e!==null&&Object.isExtensible(e)&&!Object.hasOwn(e,t)&&Object.defineProperty(e,t,{value:!0,enumerable:!1}),e}function a(e){return typeof e=="object"&&e!==null&&e[t]===!0}export{r as a,a as b};
