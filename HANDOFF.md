@@ -30,9 +30,12 @@ ROADMAP.md、作業の細かい記録は experiments/*-log.md。
 ## 次にやること
 
 1. 1.44.1 の公開の後: HANDOFF に公開の記録、`archive/debug-1.44.1` に push、手元の作業ブランチを消すかはユーザーに聞く。
-2. 1.44.2 以降: 独立レビューを CSV の読み込み → 混合モデル → 回帰の各関数 → メタ分析 → /format の順に (2 分野続けて確認済みの
+2. R018 (PR#19404) の返事への対応 (ユーザーの決定 2026-12-12、1.44.2): wilcox.test の同順位のある正確な区間の conf.level は
+   元のデータの帰無分布で測る (Hothorn の返事、R が正しい)。probe で R の規則を確かめ → wilcoxTest.ts の conditionalCI を
+   合わせる → D0079 を r-bug から外し、R018 に返事を記録して withdrawn に。詳細は experiments/debug144-log.md の末尾。
+3. 1.44.2 以降: 独立レビューを CSV の読み込み → 混合モデル → 回帰の各関数 → メタ分析 → /format の順に (2 分野続けて確認済みの
    誤りが 0 なら止める)。1 分野あたりレビューと修正で約 40 万 token。依頼文は briefs/debug/review-prompt.md。
-3. 記録だけの候補: 0/1/2 の状態を R の Surv は 1/2 とみて 0 を NA にし警告、rStats.js は survSplit も Surv の読み方も直さない
+4. 記録だけの候補: 0/1/2 の状態を R の Surv は 1/2 とみて 0 を NA にし警告、rStats.js は survSplit も Surv の読み方も直さない
    (Surv 全体で見る)。契約の監査の残り (na-row・length-mismatch-silent・zero-weight の所見の仕分けは未了、
    experiments/debug144-contract4)。
 
