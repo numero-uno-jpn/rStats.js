@@ -25,7 +25,7 @@ ROADMAP.md、作業の細かい記録は experiments/*-log.md。
   briefs/debug/review-prompt.md、公開後のバグの台帳 reliability/bugs.json と信頼性のページの数の生成 scripts/reliability.mjs。
 - 手元に残っているもの (消すかはユーザーに聞く):
   dev/ssize-1.44 (worktree `.claude/worktrees/ssize144`)、dev/na-1.43 (worktree `.claude/worktrees/agent-aaacebacd74322d35`)、
-  dev/mass-reports、dev/na-guide14 (worktree `.claude/worktrees/guide14`)、dev/debug-1.44.x (1.44.1 の作業ブランチ)。
+  dev/mass-reports、dev/na-guide14 (worktree `.claude/worktrees/guide14`)。1.44.1 の作業ブランチは archive/debug-1.44.1 に push し、手元の dev/debug-1.44.x は消した (ユーザーの了承 2026-12-12)。
 - 試験 (1.44.1 の公開前): Node 24・Node 22 の全体の試験は通過 (Node 22 は既知の precleanroomBits の 4 件だけ)。Linux x86_64 は
   今回の退行の試験・生存時間・arima の 8 ファイル。
 - 注意: `node scripts/fuzz-coverage.mjs --write-factors` は人の書いた $comment を消し、関係のないファイルも書き換える (使ったら
@@ -46,8 +46,7 @@ ROADMAP.md、作業の細かい記録は experiments/*-log.md。
    合わせる → D0079 を r-bug から外し、R018 に返事を記録して withdrawn に。詳細は experiments/debug144-log.md の末尾。
 3. 1.44.2 以降: 独立レビューを /format (Jev の後) → CSV の読み込み → 混合モデル → 回帰の各関数 → メタ分析の順に (2 分野続けて確認済みの
    誤りが 0 なら止める)。1 分野あたりレビューと修正で約 40 万 token。依頼文は briefs/debug/review-prompt.md。
-4. 手元の作業ブランチ dev/debug-1.44.x の扱いはユーザーに聞く (archive/debug-1.44.1 に push してから消すか)。
-5. 記録だけの候補: デモの試験の R のコードの幅は今後も環境で揺れうる (上限 100 にした)。0/1/2 の状態を R の Surv は 1/2 とみて 0 を NA にし警告、rStats.js は survSplit も Surv の読み方も直さない
+4. 記録だけの候補: デモの試験の R のコードの幅は今後も環境で揺れうる (上限 100 にした)。0/1/2 の状態を R の Surv は 1/2 とみて 0 を NA にし警告、rStats.js は survSplit も Surv の読み方も直さない
    (Surv 全体で見る)。契約の監査の残り (na-row・length-mismatch-silent・zero-weight の所見の仕分けは未了、
    experiments/debug144-contract4)。
 
