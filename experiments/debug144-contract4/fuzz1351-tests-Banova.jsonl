@@ -1,0 +1,11 @@
+{"experiment":"fuzz1351-tests-Banova","fn":"model.matrix","index":131,"property":"length-mismatch-silent","opts":{"contrasts.arg":{"A":"contr.sum"},"levels":{"A":["c","b","a"]}},"detail":{"short":"data.y"}}
+{"experiment":"fuzz1351-tests-Banova","fn":"model.matrix","index":136,"property":"length-mismatch-silent","opts":{"contrasts.arg":{"A":"contr.sum"},"levels":{"A":["c","b","a"]}},"detail":{"short":"data.y"}}
+{"experiment":"fuzz1351-tests-Banova","fn":"model.matrix","index":141,"property":"length-mismatch-silent","opts":[],"detail":{"short":"data.y"}}
+{"experiment":"fuzz1351-tests-Banova","fn":"model.matrix","index":147,"property":"length-mismatch-silent","opts":[],"detail":{"short":"data.y"}}
+{"experiment":"fuzz1351-tests-Banova","fn":"model.matrix","index":152,"property":"length-mismatch-silent","opts":{"levels":{"A":["c","b","a"]}},"detail":{"short":"data.y"}}
+{"experiment":"fuzz1351-tests-Banova","fn":"model.matrix","index":158,"property":"length-mismatch-silent","opts":{"contrasts.arg":{"A":"contr.sum"}},"detail":{"short":"data.y"}}
+{"experiment":"fuzz1351-tests-Banova","fn":"model.matrix","index":163,"property":"null-vs-nan","opts":{"contrasts.arg":{"A":"contr.sum"},"levels":{"A":["c","b","a"]}},"detail":["x: length 406 -> 413","rows: length 58 -> 59"]}
+{"experiment":"fuzz1351-tests-Banova","fn":"model.matrix","index":163,"property":"length-mismatch-silent","opts":{"contrasts.arg":{"A":"contr.sum"},"levels":{"A":["c","b","a"]}},"detail":{"short":"data.y"}}
+{"experiment":"fuzz1351-tests-Banova","fn":"model.matrix","index":168,"property":"length-mismatch-silent","opts":{"contrasts.arg":{"A":"contr.sum"}},"detail":{"short":"data.y"}}
+{"experiment":"fuzz1351-tests-Banova","fn":"model.matrix","index":174,"property":"length-mismatch-silent","opts":[],"detail":{"short":"data.y"}}
+{"experiment":"fuzz1351-tests-Banova","fn":"model.matrix","index":179,"property":"length-mismatch-silent","opts":[],"detail":{"short":"data.y"}}

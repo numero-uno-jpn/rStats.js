@@ -1,0 +1,2 @@
+{"experiment":"fuzz1351-regression-glmfam","fn":"glm","index":21,"property":"length-mismatch-silent","opts":{"family":{"family":"negative.binomial","theta":0.5,"link":"sqrt"},"epsilon":0.0001,"start":["2","0.5","0","0"],"maxit":2},"detail":{"short":"data.y"}}
+{"experiment":"fuzz1351-regression-glmfam","fn":"glm","index":153,"property":"length-mismatch-silent","opts":{"family":{"family":"negative.binomial","theta":2,"link":"sqrt"},"epsilon":0.0001,"intercept":true},"detail":{"short":"data.y"}}

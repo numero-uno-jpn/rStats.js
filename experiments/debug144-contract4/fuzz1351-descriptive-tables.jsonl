@@ -1,0 +1,4 @@
+{"experiment":"fuzz1351-descriptive-tables","fn":"xtabs","index":174,"property":"na-row","opts":{"drop.unused.levels":false,"levels":{"g":["u","v","w","z"]}},"detail":["counts[0]: 15 -> 16"]}
+{"experiment":"fuzz1351-descriptive-tables","fn":"xtabs","index":183,"property":"na-row","opts":{"addNA":false,"drop.unused.levels":false},"detail":["counts[1]: 10 -> 11"]}
+{"experiment":"fuzz1351-descriptive-tables","fn":"xtabs","index":192,"property":"na-row","opts":{"drop.unused.levels":true,"weights":["2.0000000000000001e-300","1.0000000000000001e-292","2.0000000000000001e-300"],"levels":{"g":["u","v","w","z"]}},"detail":["counts[1]: 4e-300 -> 1"]}
+{"experiment":"fuzz1351-descriptive-tables","fn":"xtabs","index":210,"property":"na-row","opts":{"addNA":false,"weights":["2","2","5","3","4","3","2","100000000","1"]},"detail":["counts[1]: 100000013 -> 100000014"]}
