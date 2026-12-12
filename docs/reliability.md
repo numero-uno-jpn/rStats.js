@@ -197,6 +197,8 @@ when known.
 <!-- reliability:bugs -->
 | Id | What | Severity | Since | Fixed in | Found by |
 |---|---|---|---|---|---|
+| Q1 | `qccGroups` put the value of a row with a missing label into a group "null"; R leaves the row out (and a NaN label is a group of its own) | medium | ? | 1.44.1 | independent review |
+| M10 | `lmerPredict` and `glmerPredict` took the number of rows of `newdata` from its first column even when the model does not use it ("variable lengths differ" where `lm` predicts) | medium | ? | 1.44.1 | independent review |
 | F8 | A distribution parameter given as `null` in the options was the default (`dnorm(1, { mean: null })` used mean 0); R's `NA` gives NA | medium | ? | 1.44.1 | contract audit |
 | F7 | A missing value given as `null` in numeric input was counted as 0 by about 330 functions (`mean([1, null, 3])` was 4/3), though the documentation and the data-file readers give missing values as `null` | high | ? | 1.44.1 | contract audit |
 | F6 | Calls that spread a data-length array into arguments (`Math.max(...x)`) failed with "Maximum call stack size exceeded" beyond about 100,000 values (`survfit` and `survreg` of 300,000 rows, `rbind`, `cbind`, `lda`) | medium | ? | 1.44.1 | independent review |
