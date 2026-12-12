@@ -810,6 +810,46 @@
    "area": "io",
    "en": "trimming a long run of blanks took time growing with its square (80 000 blanks: 10 s)",
    "ja": "長い空白の並びを削る時間が長さの 2 乗で増えた (80,000 個で 10 秒)"
+  },
+  {
+   "id": "MX1",
+   "since": "1.6.0",
+   "fixed": "1.44.3",
+   "severity": "high",
+   "foundBy": "review",
+   "area": "mixed",
+   "en": "`simulate` with `useU: true` or `reForm: null` and `newparams` without `theta` added the random effects twice (centred on Xβ̂ + 2Zb̂ instead of the fitted values)",
+   "ja": "`simulate` に `useU: true` か `reForm: null` と theta なしの `newparams` を渡すと、変量効果を 2 回足した (当てはめ値ではなく Xβ̂ + 2Zb̂ が中心)"
+  },
+  {
+   "id": "MX2",
+   "since": "1.6.0",
+   "fixed": "1.44.3",
+   "severity": "high",
+   "foundBy": "review",
+   "area": "mixed",
+   "en": "`simulate`'s `reForm` matched a column by a part of its name (`(0 + x2 | g)` took `x` too) and refused `\"~ 0\"` with a space and a factor's columns",
+   "ja": "`simulate` の `reForm` が列名の一部で列を選んだ (`(0 + x2 | g)` が `x` も選ぶ)。空白のある `\"~ 0\"` と因子の列を拒んだ"
+  },
+  {
+   "id": "MX3",
+   "since": "1.0.0",
+   "fixed": "1.44.3",
+   "severity": "high",
+   "foundBy": "review",
+   "area": "mixed",
+   "en": "glmer dropped the rows with a missing weight or offset before evaluating the formula's calls (`scale(x)`, `poly`, `ns`), so that they were formed on fewer rows than R's (other estimates), and glmerPredict's predictions disagreed with the fit",
+   "ja": "glmer が重み・offset の欠けた行を、式の関数 (`scale(x)`・`poly`・`ns`) の計算の前に落とした。R より少ない行で計算され (推定値が違う)、glmerPredict の予測も当てはめと合わなかった"
+  },
+  {
+   "id": "MX4",
+   "since": "1.0.0",
+   "fixed": "1.44.3",
+   "severity": "medium",
+   "foundBy": "review",
+   "area": "mixed",
+   "en": "glmerPredict checked `newoffset`'s length against newdata's first column (a column the model does not use); `undefined` in newdata was not missing",
+   "ja": "glmerPredict が `newoffset` の長さを newdata の最初の列 (モデルの使わない列でも) と比べた。newdata の `undefined` を欠測として扱わなかった"
   }
  ]
 }

@@ -33,3 +33,17 @@
     ときだけ数に (警告)、NFC/NFD は元の名前と文字列の値で調べて警告 (make.names の後では結合文字が "." になり見つからない)。
 - 差異の DB: D1456 (日本語の数)、D1457 (Unicode の形と文字コード)。readTable の TSDoc と日本語版 API の訳。台帳 CS1〜CS7。
 - /io の試験 22 ファイル 1347 件と新しい 13 件が通った。
+
+## 2. 混合モデル (データの経路) (2026-12-12)
+- 混合モデルは約 1 万行あるので 2 つに分けた。まずデータの経路: lmer.ts・glmer.ts・mixedStructure.ts・glmerStructure.ts・
+  glmerFamily.ts・mixedPredict.ts・mixedSimulate.ts (約 3800 行)。報告 experiments/review1443-mixed.md (エージェント約 16 万
+  token): 確認済み 6 件 (高 3・中 2・低 1)。M1・M2・M3 と M5 の一部は R (lme4) の公開の出力と比較。
+- 修正 (test/mixed1443.test.ts、修正前のコードで 6 件とも落ち、修正後に通るのを確認):
+  - M1 (高): simulate で useU・reForm null に theta なしの newparams を渡すと Zb̂ を 2 回足した → 固定部分に η̂ をそのまま使うのは、
+    下の近道 (newparams なし) と同じ条件のときだけ (lmer・glmer)。
+  - M2 (高)・M5: simulate の reForm を正規表現で読み、列名の部分一致で選んでいた ((0 + x2 | g) が x も選ぶ。"~ 0" や因子の列は
+    拒んだ) → predict の式の読み方 (selectTerms) を reFormColumns として公開し、simulate も使う。
+  - M3 (高): glmer は重み・offset の欠けた行を、式の関数 (scale・poly・ns) の計算の前に落としていた → mixedStructure に
+    dropMask (NaN の行を落とす印) を足し、計算の後にモデルフレームで落とす (R と同じ順。応答の欠けた行と同じ結果)。
+    R の値 (fixef 1.321039183・2.470821052、予測) と一致を確認。
+  - M4: newoffset の長さは、使う行の数 (モデルの変数から数えたもの) と比べる。M6: newdata の undefined は欠測。
