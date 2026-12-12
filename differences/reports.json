@@ -1055,6 +1055,12 @@
         "from": "user",
         "summary": "The user's comment on the bug (02:22 UTC): thanked the maintainer; the explanation (the achieved level under the fixed conditional null distribution of the original data; shifting mu changes the ties and the null distribution) accepted. Sent before the 1.44.2 probe found the counterexample x = c(1, 2, 2, 4), y = c(2, 3, 5, 5); the follow-up is drafted in experiments/r018-144/reply-draft.md.",
         "url": "https://bugs.r-project.org/show_bug.cgi?id=19404"
+      },
+      {
+        "on": "2026-12-12",
+        "from": "user",
+        "summary": "The user's follow-up comment on the bug: the counterexample x = c(1, 2, 2, 4), y = c(2, 3, 5, 5) (level 1 reported where the original data's null distribution gives 1/70 beyond each end, 0.9714). Checked by an outside reader (ChatGPT, words only: experiments/r018-144/chatgpt-answer.md): the tail beyond an end at the first or last difference is evaluated but not carried into the achieved level; no duplicate found. Waiting for the maintainer's answer.",
+        "url": "https://bugs.r-project.org/show_bug.cgi?id=19404"
       }
     ]
   },

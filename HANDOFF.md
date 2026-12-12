@@ -42,8 +42,9 @@ Node 24 は 36 秒: 機械の揺れ) → 落ちたジョブだけやり直して
 - 中身: 利用者のデータの列名をそのまま (src/internal/dataMark.ts の印)、辞書の欠け 約 470 を 8 言語に (常設の試験
   test/formatDictionaries.test.ts、許す一覧 test/fixtures/format-untranslated.json)、Jev (a) 3535 件・(b) 505 件、
   /format の独立レビュー 18 件と差分のレビュー 8 件をすべて修正 (test/format1442.test.ts)、台帳 FM1〜FM15。
-- R018 は据え置き (ユーザーの決定)。反例 x = (1, 2, 2, 4)、y = (2, 3, 5, 5) を D0079 に。続きのコメントの文案は
-  experiments/r018-144/reply-draft.md (送る前に ChatGPT で裏取り: chatgpt-request.md。送るのはユーザー)。
+- R018 は据え置き (ユーザーの決定)。反例 x = (1, 2, 2, 4)、y = (2, 3, 5, 5) を D0079 に。**ユーザーが PR#19404 に続きの
+  コメントを送付済み (2026-12-12)、保守者の返事待ち**。ChatGPT の裏取り (experiments/r018-144/chatgpt-answer.md) も
+  同じ結論 (端が最初・最後の差の外の裾が達成水準に入らない)。返事が来たら `differences.mjs report reply R018` で記録。
 - 迷う訳の一覧 (外部の確認): experiments/format1442-translations-to-check.md。
 
 次 (1.44.3 以降): 独立レビューを CSV の読み込み → 混合モデル → 回帰の各関数 → メタ分析の順に (2 分野続けて確認済みの
