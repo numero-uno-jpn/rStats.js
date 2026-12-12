@@ -5,7 +5,7 @@
 grep で節を探し、全体を読まない)。版の中身は CHANGELOG.md、R との違いは differences/ (docs/differences-from-r.md)、計画は
 ROADMAP.md、作業の細かい記録は experiments/*-log.md。
 
-## 今の状態 (2026-12-12、セッション 77: デバッグの段階、1.44.2 公開済み)
+## 今の状態 (2026-12-12、セッション 77 の終わり: デバッグの段階、1.44.2 公開済み、1.44.3 は作業中)
 
 - **機能追加の段階は 1.44.0 で終了** (ユーザーの決定 2026-12-12)。今は「バグを探してつぶし、信頼性を客観的に示す」段階。
   計画は ~/.claude/plans/fancy-fluttering-nova.md、記録はすべて **experiments/debug144-log.md** (決定・所見・修正の経緯を時系列で。
@@ -33,6 +33,20 @@ ROADMAP.md、作業の細かい記録は experiments/*-log.md。
   groupsEdited で据え置く。F4 のスプラインの例)。
 
 ## 次にやること
+
+**1.44.3 (独立レビューの続き) は作業ブランチ dev/review-1.44.3 (手元だけ、HEAD 49ab5430) で作業中**。記録は
+experiments/review1443-log.md (まずここを読む)。済んだもの (すべてコミット済み・試験つき):
+- CSV の読み込み: 確認済み 13 件を修正 (test/io/review1443.test.ts)。ユーザーの決定: 全角空白は削る (文書に)、全角の数字・符号は
+  列のすべてが数になるとき数に (警告)、NFC/NFD は別のまま警告。D1456・D1457、台帳 CS1〜CS7。
+- 混合モデルのデータの経路: 6 件を修正 (test/mixed1443.test.ts)。台帳 MX1〜MX4。
+- 混合モデルの推測の側: 5 件を修正 (M2 は R が一様でないので取り下げ)。台帳 MX5・MX6。
+- 全体の試験: CSV と混合 (データの経路) の後の HEAD 0b70ee11 で通過 (推測の側の修正の後は関係する 39 ファイルだけ)。
+
+**次のセッションの最初: 推測の側の M1 (高、未修正)**: lmerHypotheses.ts の containingTerms (Type II・III の「ある項が別の項に
+含まれる」) が lmerTest と違い、`y ~ f:x + x + (1|g)` の x の行などを黙って誤る (詳細と R の値は review1443-log.md の 3 節と
+experiments/review1443-mixed2.md)。設計した入力で R の規則を切り分け (必要なら ChatGPT を外部の読み手に)、仕様
+oracle/lmertest-behaviour.md の 2 節 "Containment" と実装を直す。その後: 全体の試験 (Node 24・22)、残りの分野 (回帰の各関数 →
+メタ分析。2 分野続けて確認済みの誤りが 0 なら止める) か、1.44.3 として公開するかをユーザーと決める。
 
 **1.44.2 を 2026-12-12 に公開** (読みやすい出力のデバッグの版、記録は experiments/format1442-log.md)。main 63c2fee4、タグ
 v1.44.2、npm 承認済み (staged a06dc655)。CI は Node 22 の「pairs by 320 groups」が 61.6 秒で時間切れ (前回 37 秒、同じ実行の
