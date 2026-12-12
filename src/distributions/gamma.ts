@@ -15,7 +15,7 @@
 // made from R's output and the reports, not from R's source.
 
 // generated: na-normalize.mjs (import)
-import { naNumber, naNumbers } from "../internal/missing.js";
+import { naNumber, naNumbers, naOptions } from "../internal/missing.js";
 import { vectorize, type Vectorizable, type VectorResult } from "../internal/vectorize.js";
 import { d0, dt0, dt1, quantileBoundaries, smallerTail, type DensityOptions, type TailOptions } from "../internal/dpq.js";
 import { invertContinuous } from "../internal/invert.js";
@@ -313,6 +313,7 @@ export function dgamma<T extends Vectorizable>(
   checkOptions(options, DGAMMA_KEYS, "dgamma"); // generated: option-keys.mjs
   x = naNumbers(naNumber(x)); // generated: na-normalize.mjs
   shape = naNumber(shape); // generated: na-normalize.mjs
+  options = naOptions(options, [], ["rate", "scale"]); // generated: na-normalize.mjs
   const scale = gammaScale(options);
   const log = options.log ?? false;
   return vectorize(x, (v) => dgamma1(v, shape, scale, log));
@@ -345,6 +346,7 @@ export function pgamma<T extends Vectorizable>(
   checkOptions(options, PGAMMA_KEYS, "pgamma"); // generated: option-keys.mjs
   q = naNumbers(naNumber(q)); // generated: na-normalize.mjs
   shape = naNumber(shape); // generated: na-normalize.mjs
+  options = naOptions(options, [], ["rate", "scale"]); // generated: na-normalize.mjs
   const scale = gammaScale(options);
   const { lowerTail = true, logP = false } = options;
   return vectorize(q, (v) => pgamma1(v, shape, scale, lowerTail, logP));
@@ -376,6 +378,7 @@ export function qgamma<T extends Vectorizable>(
   checkOptions(options, QGAMMA_KEYS, "qgamma"); // generated: option-keys.mjs
   p = naNumbers(naNumber(p)); // generated: na-normalize.mjs
   shape = naNumber(shape); // generated: na-normalize.mjs
+  options = naOptions(options, [], ["rate", "scale"]); // generated: na-normalize.mjs
   const scale = gammaScale(options);
   const { lowerTail = true, logP = false } = options;
   return vectorize(p, (v) => qgamma1(v, shape, scale, lowerTail, logP));

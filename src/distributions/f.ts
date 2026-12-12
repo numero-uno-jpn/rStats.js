@@ -12,7 +12,7 @@
 // made from R's output and the reports, not from R's source.
 
 // generated: na-normalize.mjs (import)
-import { naNumber, naNumbers } from "../internal/missing.js";
+import { naNumber, naNumbers, naOptions } from "../internal/missing.js";
 import { vectorize, type Vectorizable, type VectorResult } from "../internal/vectorize.js";
 import { d0, dt0, dt1, quantileBoundaries, smallerTail, type DensityOptions, type TailOptions } from "../internal/dpq.js";
 import { invertContinuous } from "../internal/invert.js";
@@ -313,6 +313,7 @@ export function df<T extends Vectorizable>(
   x = naNumbers(naNumber(x)); // generated: na-normalize.mjs
   df1 = naNumber(df1); // generated: na-normalize.mjs
   df2 = naNumber(df2); // generated: na-normalize.mjs
+  options = naOptions(options, [], ["ncp"]); // generated: na-normalize.mjs
   const { log = false, ncp } = options;
   if (ncp !== undefined) return vectorize(x, (v) => dnf1(v, df1, df2, ncp, log));
   return vectorize(x, (v) => dfDensity1(v, df1, df2, log));
@@ -346,6 +347,7 @@ export function pf<T extends Vectorizable>(
   q = naNumbers(naNumber(q)); // generated: na-normalize.mjs
   df1 = naNumber(df1); // generated: na-normalize.mjs
   df2 = naNumber(df2); // generated: na-normalize.mjs
+  options = naOptions(options, [], ["ncp"]); // generated: na-normalize.mjs
   const { lowerTail = true, logP = false, ncp } = options;
   if (ncp !== undefined) return vectorize(q, (v) => pnf1(v, df1, df2, ncp, lowerTail, logP));
   return vectorize(q, (v) => pf1(v, df1, df2, lowerTail, logP));
@@ -380,6 +382,7 @@ export function qf<T extends Vectorizable>(
   p = naNumbers(naNumber(p)); // generated: na-normalize.mjs
   df1 = naNumber(df1); // generated: na-normalize.mjs
   df2 = naNumber(df2); // generated: na-normalize.mjs
+  options = naOptions(options, [], ["ncp"]); // generated: na-normalize.mjs
   const { lowerTail = true, logP = false, ncp } = options;
   if (ncp !== undefined) return vectorize(p, (v) => qnf1(v, df1, df2, ncp, lowerTail, logP));
   return vectorize(p, (v) => qf1(v, df1, df2, lowerTail, logP));

@@ -11,6 +11,7 @@
 //   mu = naNumber(mu); // generated: na-normalize.mjs             (a number)
 //   x = naNumbers(naNumber(x)); // generated: na-normalize.mjs    (a number or an array: the vectorised arguments)
 //   options = naOptions(options, ["weights", "start"]); // generated: na-normalize.mjs  (numeric arrays in options)
+//   options = naOptions(options, [], ["mean", "sd"]); // generated: na-normalize.mjs    (numbers in options)
 //
 // with the helpers of src/internal/missing.ts, and their import (a marked comment line and the import line under it,
 // before the first import of the file or the generated block of option-keys.mjs). A parameter gets a line when every
@@ -24,8 +25,11 @@
 // only of typed arrays (they cannot hold null), destructured and rest parameters (listed). A number whose body reads
 // null itself (x ?? default, x === null: null as "not given") gets no naNumber (listed; an array there still gets
 // naNumbers, which keeps a null array as it is). An options object (a member of the type named ...Options, or any
-// object at a parameter named options) gets naOptions with its keys whose types would get naNumbers as parameters; not
-// where the position can also be a data frame (an index signature) or a result of the library. The marked lines of an
+// object at a parameter named options) gets naOptions with its keys whose types would get naNumbers as parameters, and
+// in the d/p/q/r functions of src/distributions and src/random its keys whose types hold numbers and nothing else of
+// another kind, the parameters of the distribution (null there is NaN, as R's NA: dnorm(1, { mean: null }) is NaN, not
+// the default; undefined stays the default; not the settings of the computation, NOT_PARAMETERS, nor sample's size).
+// The number options of the other functions are left as they are (the user's decision 2026-12-12); not where the position can also be a data frame (an index signature) or a result of the library. The marked lines of an
 // earlier run are taken out first, so a new run gives the same text; --check writes nothing and exits with 1 when a file would change. --list prints each line's
 // function, --verbose every skipped parameter.
 
@@ -59,6 +63,12 @@ const relPath = (p) => {
   return path.toLowerCase().startsWith(root.toLowerCase()) ? path.slice(root.length) : path;
 };
 const typeText = (t) => checker.typeToString(t);
+
+// Where a number option given as null becomes NaN: the parameters of the distributions (the user's decision
+// 2026-12-12, experiments/debug144-log.md); the settings of the computation and the size of a sample stay as they are
+const PARAMETER_FILES = /^src\/(distributions|random)\//;
+const NOT_PARAMETERS = new Set(["abseps", "releps", "maxpts", "tol"]);
+const NOT_DISTRIBUTIONS = new Set(["sample", "sampleInt"]);
 
 /**
  * What a type holds: { number, arrays, typed, other } (flags for the members that are numbers, arrays of numbers and
@@ -124,9 +134,11 @@ function numericKind(t, top, depth = 0) {
  * The keys of an options object whose values are numeric arrays (weights, the columns of escalc): those of the
  * members of the type named ...Options (or of any object member at a parameter named options), each with a type that
  * would get naNumbers as a parameter. None where the position can also be a data frame or another object with keys of
- * its own (an index signature) or a result of the library (a fit given back), whose keys are not options.
+ * its own (an index signature) or a result of the library (a fit given back), whose keys are not options. With
+ * `parameters` (a distribution function) also `numbers`: the keys whose types hold numbers and nothing of another kind,
+ * the settings of the computation (NOT_PARAMETERS) left out.
  */
-function optionKeys(t, paramName) {
+function optionKeys(t, paramName, parameters) {
   const parts = (t.isUnionType() ? t.getTypes() : [t]).filter((m) => !(m.flags & (TypeFlags.Undefined | TypeFlags.Null | TypeFlags.Void)));
   const objects = [];
   for (const m of parts) {
@@ -134,21 +146,24 @@ function optionKeys(t, paramName) {
     if (m.isIntersectionType() && m.getTypes().some((x) => x.flags & TypeFlags.Primitive)) continue;
     if (checker.isArrayType(m) || checker.isTupleType(m) || checker.isArrayLikeType(m)) continue;
     if (checker.getSignaturesOfType(m, SignatureKind.Call).length > 0) continue;
-    if (checker.getIndexInfosOfType(m).length > 0) return [];
+    if (checker.getIndexInfosOfType(m).length > 0) return { keys: [], numbers: [] };
     const name = m.getAliasSymbol()?.name ?? m.getSymbol()?.name;
-    if (name && /(Result|Fit|Summary|Table|Grid)$|^QR$/.test(name)) return [];
+    if (name && /(Result|Fit|Summary|Table|Grid)$|^QR$/.test(name)) return { keys: [], numbers: [] };
     if ((name && /Options$/.test(name)) || paramName === "options") objects.push(m);
   }
   const keys = [];
+  const numbers = [];
   for (const o of objects) {
     for (const prop of checker.getPropertiesOfType(o)) {
-      if (prop.name.startsWith("__") || keys.includes(prop.name)) continue;
+      if (prop.name.startsWith("__")) continue;
       const pt = checker.getTypeOfSymbol(prop);
       const kind = pt ? numericKind(pt, true) : { skip: "no type" };
-      if (!kind.skip && kind.arrays) keys.push(prop.name);
+      if (kind.skip) continue;
+      if (kind.arrays && !keys.includes(prop.name)) keys.push(prop.name);
+      if (parameters && kind.number && !kind.other && !NOT_PARAMETERS.has(prop.name) && !numbers.includes(prop.name)) numbers.push(prop.name);
     }
   }
-  return keys;
+  return { keys, numbers };
 }
 
 /** The declaration with a body: an exported function, or a const set to a function expression or arrow with a block */
@@ -206,10 +221,12 @@ for (const entryFile of readdirSync(`${root}src/entries`).filter((f) => f.endsWi
         return;
       }
       if (name === "this") return;
-      const keys = sym ? optionKeys(checker.getTypeOfSymbol(sym), name) : [];
-      if (keys.length) {
-        optionParams.push(`${exp.name}.${name} (${keys.join(", ")})`);
-        lines.push(`${name} = naOptions(${name}, [${keys.map((k) => JSON.stringify(k)).join(", ")}]);`);
+      const parameters = PARAMETER_FILES.test(relPath(path)) && !NOT_DISTRIBUTIONS.has(exp.name);
+      const { keys, numbers } = sym ? optionKeys(checker.getTypeOfSymbol(sym), name, parameters) : { keys: [], numbers: [] };
+      if (keys.length || numbers.length) {
+        const q = (ks) => `[${ks.map((k) => JSON.stringify(k)).join(", ")}]`;
+        optionParams.push(`${exp.name}.${name} (${[...keys, ...numbers.map((k) => `${k}:number`)].join(", ")})`);
+        lines.push(`${name} = naOptions(${name}, ${q(keys)}${numbers.length ? `, ${q(numbers)}` : ""});`);
       }
       const reason = kind.skip ?? (kind.other && !kind.arrays ? kind.other : undefined);
       if (reason) {
@@ -351,7 +368,7 @@ const report = [
 ];
 if (noBody.length) report.push(`no body (${noBody.length}): ${noBody.join(", ")}`);
 if (restParams.length) report.push(`numeric rest parameters, not touched (${restParams.length}): ${restParams.join(", ")}`);
-if (optionParams.length) report.push(`options objects with numeric arrays, naOptions (${optionParams.length})${verbose ? `: ${optionParams.join("; ")}` : ""}`);
+if (optionParams.length) report.push(`options objects with numeric arrays or numbers, naOptions (${optionParams.length})${verbose ? `: ${optionParams.join("; ")}` : ""}`);
 if (mixedParams.length) report.push(`numeric arrays in a union with other kinds, naNumbers only (${mixedParams.length})${verbose ? `: ${mixedParams.join(", ")}` : ""}`);
 if (readsNullParams.length) report.push(`numbers the body reads as null itself (?? or == null), no naNumber (${readsNullParams.length}): ${readsNullParams.join(", ")}`);
 if (destructured.length) report.push(`destructured numeric parameters, not touched: ${destructured.join(", ")}`);

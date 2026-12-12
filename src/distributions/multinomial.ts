@@ -8,7 +8,7 @@
 // Summing lgamma terms instead loses digits to cancellation for large counts.
 
 // generated: na-normalize.mjs (import)
-import { naNumbers } from "../internal/missing.js";
+import { naNumbers, naOptions } from "../internal/missing.js";
 import { lchoose } from "../special/choose.js";
 import { dbinomRawDD } from "../special/loader.js";
 import { ddAdd, ddDiv, type DD } from "../special/dd.js";
@@ -52,6 +52,7 @@ export function dmultinom(x: readonly number[], prob: readonly number[], options
   checkOptions(options, DMULTINOM_KEYS, "dmultinom"); // generated: option-keys.mjs
   x = naNumbers(x); // generated: na-normalize.mjs
   prob = naNumbers(prob); // generated: na-normalize.mjs
+  options = naOptions(options, [], ["size"]); // generated: na-normalize.mjs
   const log = options.log ?? false;
   const K = prob.length;
   if (x.length !== K) throw new RangeError("x and prob must have the same length");

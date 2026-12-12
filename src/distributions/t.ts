@@ -9,7 +9,7 @@
 // scale in |t| (the tail is a power |t|^-n, so it converges in a few steps).
 
 // generated: na-normalize.mjs (import)
-import { naNumber, naNumbers } from "../internal/missing.js";
+import { naNumber, naNumbers, naOptions } from "../internal/missing.js";
 import { vectorize, type Vectorizable, type VectorResult } from "../internal/vectorize.js";
 import { d0, dt0, dt1, quantileBoundaries, smallerTail, type DensityOptions, type TailOptions } from "../internal/dpq.js";
 import { invertContinuous } from "../internal/invert.js";
@@ -293,6 +293,7 @@ export function dt<T extends Vectorizable>(
   checkOptions(options, DT_KEYS, "dt"); // generated: option-keys.mjs
   x = naNumbers(naNumber(x)); // generated: na-normalize.mjs
   df = naNumber(df); // generated: na-normalize.mjs
+  options = naOptions(options, [], ["ncp"]); // generated: na-normalize.mjs
   const { log = false, ncp } = options;
   if (ncp !== undefined && ncp !== 0) return vectorize(x, (v) => dnt1(v, df, ncp, log));
   return vectorize(x, (v) => dtDensity1(v, df, log));
@@ -324,6 +325,7 @@ export function pt<T extends Vectorizable>(
   checkOptions(options, PT_KEYS, "pt"); // generated: option-keys.mjs
   q = naNumbers(naNumber(q)); // generated: na-normalize.mjs
   df = naNumber(df); // generated: na-normalize.mjs
+  options = naOptions(options, [], ["ncp"]); // generated: na-normalize.mjs
   const { lowerTail = true, logP = false, ncp } = options;
   if (ncp !== undefined && ncp !== 0) return vectorize(q, (v) => pnt1(v, df, ncp, lowerTail, logP));
   return vectorize(q, (v) => pt1(v, df, lowerTail, logP));
@@ -355,6 +357,7 @@ export function qt<T extends Vectorizable>(
   checkOptions(options, QT_KEYS, "qt"); // generated: option-keys.mjs
   p = naNumbers(naNumber(p)); // generated: na-normalize.mjs
   df = naNumber(df); // generated: na-normalize.mjs
+  options = naOptions(options, [], ["ncp"]); // generated: na-normalize.mjs
   const { lowerTail = true, logP = false, ncp } = options;
   if (ncp !== undefined && ncp !== 0) return vectorize(p, (v) => qnt1(v, df, ncp, lowerTail, logP));
   return vectorize(p, (v) => qt1(v, df, lowerTail, logP));

@@ -257,3 +257,18 @@
   計算する、mle の自前の関数、非公開の bootTTOSTCore、tapply の利用者の関数、手で作ったスプラインの係数)。
 - 本物の残り 25 関数 (分布の関数): 選択肢の数が null (dnorm(1, { mean: null })) だと ?? で既定値になる。R は NA。
   **ユーザーの決定 (2026-12-12): null は NaN** (undefined は既定値のまま)。naOptions を数の選択肢 (スカラー) に広げる。次のセッションで。
+
+## セッション 76 (2026-12-12)
+
+### 選択肢の数の null (次にやること 1)
+- 生成器を全関数の数の選択肢に広げると 463 関数 (level・confLevel・tol・maxit・skip・nrows など) に及ぶと分かった。監査が
+  null を入れて確かめたのは分布の母数だけで、maxit などが NaN だと止まらないループの恐れもある。**ユーザーの決定
+  (2026-12-12): 分布の母数だけ** (src/distributions と src/random の d/p/q/r。計算の設定 abseps・maxpts・tol と sample の
+  size は除く)。ほかの関数の数の選択肢の null は今のまま既定値。
+- naOptions(options, keys, numberKeys) の第 3 引数 (null を NaN に、undefined は既定値のまま)。na-normalize.mjs は
+  分布の関数にだけ numberKeys を書く: 77 関数・77 行 (既存の 1218 行は不変、--check で安定、option-keys --dry-run は変更 0)。
+- 退行の試験 test/debug144-na-options.test.ts (77 関数の各母数で null と NaN が同じ結果、既定値とは違う、選択肢の
+  オブジェクトを書き換えない; 129 件)。分布・乱数・debug144 の 53 ファイル (316 件) と tsc が通った。
+- 監査 4 回目 (experiments/debug144-contract4、189 ファイル、約 25 分): null-vs-nan は 38 → 13 関数 (消えたのはちょうど
+  分布の 25 関数、残りは記録どおり試験の側の 13)。ほかの性質は 3 回目と同じ (na-row +1・nondeterministic -1 は holt の
+  予測区間の乱数)。

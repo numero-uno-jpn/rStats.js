@@ -40,10 +40,12 @@ export function naNumber<T>(x: T): T {
 }
 
 /**
- * `options` itself when it is not a plain object or none of `keys` holds an array with null or undefined in it; else a
- * shallow copy with those arrays through naNumbers (the numeric arrays of an options object: weights, start values).
+ * `options` itself when it is not a plain object or none of `keys` holds an array with null or undefined in it and none
+ * of `numberKeys` holds null; else a shallow copy with those arrays through naNumbers (the numeric arrays of an options
+ * object: weights, start values) and those nulls as NaN (a number option given as null is a missing value, as R's NA,
+ * not the default: dnorm(1, { mean: null }) is NaN; undefined still means the default).
  */
-export function naOptions<T>(options: T, keys: readonly string[]): T {
+export function naOptions<T>(options: T, keys: readonly string[], numberKeys: readonly string[] = []): T {
   if (typeof options !== "object" || options === null || Array.isArray(options) || ArrayBuffer.isView(options)) return options;
   const o = options as Record<string, unknown>;
   let out: Record<string, unknown> | undefined;
@@ -51,5 +53,6 @@ export function naOptions<T>(options: T, keys: readonly string[]): T {
     const v = o[k];
     if (Array.isArray(v) && hasMissing(v)) (out ??= { ...o })[k] = replaceMissing(v);
   }
+  for (const k of numberKeys) if (o[k] === null) (out ??= { ...o })[k] = NaN;
   return (out ?? options) as T;
 }

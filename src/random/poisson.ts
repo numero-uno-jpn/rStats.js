@@ -6,7 +6,7 @@
 // with the constants from the paper. The order in which uniforms are consumed and the parameter handling follow observed R output.
 
 // generated: na-normalize.mjs (import)
-import { naNumber } from "../internal/missing.js";
+import { naNumber, naOptions } from "../internal/missing.js";
 import { expRand, normRand, unifRand } from "./rng.js";
 import { generate } from "./common.js";
 import { rgamma1 } from "./gamma.js";
@@ -237,6 +237,7 @@ export function rnbinom(n: number, size: number, options: { prob?: number; mu?: 
   checkOptions(options, RNBINOM_KEYS, "rnbinom"); // generated: option-keys.mjs
   n = naNumber(n); // generated: na-normalize.mjs
   size = naNumber(size); // generated: na-normalize.mjs
+  options = naOptions(options, [], ["prob", "mu"]); // generated: na-normalize.mjs
   const { prob, mu } = options;
   if ((prob === undefined) === (mu === undefined)) throw new TypeError("specify exactly one of prob and mu");
   const sz = Number.isFinite(size) ? size : Number.MAX_VALUE / 2;
