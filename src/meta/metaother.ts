@@ -363,7 +363,7 @@ export function metapropGlmm(event: readonly number[], n: readonly number[], opt
     tau2, "lower.tau2": NaN, "upper.tau2": NaN, tau: Math.sqrt(tau2), "lower.tau": NaN, "upper.tau": NaN,
     H: het.H, "lower.H": het.lH, "upper.H": het.uH, I2: het.I2, "lower.I2": het.lI2, "upper.I2": het.uI2,
     "w.common": new Array<number>(k).fill(NaN), "w.random": new Array<number>(k).fill(NaN),
-    methodTau: "ML", methodRandomCi: options.methodRandomCi ?? "classic", methodTauCi: "QP", warnings: [],
+    methodTau: "ML", methodRandomCi: options.methodRandomCi ?? "classic", methodTauCi: "QP", levelMa: level, warnings: [],
   });
 }
 

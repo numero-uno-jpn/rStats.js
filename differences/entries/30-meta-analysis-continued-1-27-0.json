@@ -1464,6 +1464,57 @@
       ]
     },
     {
+      "id": "D1460",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Meta-analysis, continued (1.27.0)"
+        ],
+        "ja": [
+          "メタ分析の続き (1.27.0)"
+        ]
+      },
+      "version": "1.44.3",
+      "text": {
+        "en": "- **A missing or infinite moderator** (`rma`, `rmaGlmm`, 1.44.3; given as values or through the `data` of a formula):\n  an error (\"infinite or missing values in 'x'\", \"NA/NaN/Inf in 'x'\"), as a missing estimate, variance or count\n  (D1335). metafor's `rma` and `rma.glmm` leave the study out with \"1 study with NAs omitted from model fitting.\" and\n  stop for an infinite moderator, as rStats.js does. `rmaMv` and `metareg` leave the study out, as metafor's `rma.mv`\n  and meta's `metareg` (an infinite moderator stops them, as in R). Before 1.44.3 the moderator's whole column was\n  dropped as redundant and every study kept. experiments/review1443-meta-fix1.R (1.44.3).",
+        "ja": "- **欠測または無限大のモデレーター** (`rma`・`rmaGlmm`、1.44.3。値で渡しても式の `data` で渡しても同じ): 欠測の推定値・\n  分散・度数と同じくエラーです (\"infinite or missing values in 'x'\"、\"NA/NaN/Inf in 'x'\"、D1335)。metafor の `rma` と\n  `rma.glmm` はその研究を除き \"1 study with NAs omitted from model fitting.\" を出します。無限大のモデレーターでは止まり、\n  rStats.js と同じです。`rmaMv` と `metareg` は metafor の `rma.mv`、meta の `metareg` と同じくその研究を除きます (無限大\n  のモデレーターでは R と同じく止まります)。1.44.3 より前は、そのモデレーターの列全体が冗長として落とされ、すべての研究が\n  残っていました。experiments/review1443-meta-fix1.R (1.44.3)。"
+      },
+      "functions": [
+        "metareg",
+        "rma",
+        "rmaGlmm",
+        "rmaMv"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/review1443-meta-fix1.R"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-12"
+      },
+      "notes": "",
+      "tags": [
+        "area:meta-analysis",
+        "pkg:meta",
+        "pkg:metafor",
+        "topic:missing"
+      ]
+    },
+    {
       "id": "D1336",
       "kind": "item",
       "section": {

@@ -283,7 +283,10 @@ export interface ConfintRmaOptions {
  * @category Meta-analysis
  */
 export interface PredictRmaOptions {
-  /** The moderator values to predict at (one row per prediction, without the intercept column). */
+  /**
+   * The moderator values to predict at (one row per prediction, without the intercept column). A vector is one value
+   * per prediction for a model with one moderator, and one row for a model with two or more (as metafor).
+   */
   newmods?: MatrixInput | readonly number[];
   /** The prediction interval: "default" or "riley" (a t critical value on k - p - 1 degrees of freedom). */
   predtype?: "default" | "riley";
@@ -296,9 +299,12 @@ export interface PredictRmaOptions {
 export interface RegtestOptions {
   /** The regression model: "rma" (default, a meta-regression) or "lm" (a weighted linear regression). */
   model?: "rma" | "lm";
-  /** The predictor: the standard error "sei" (default), the variance "vi" or "ninv" (the inverse of `ni`). */
-  predictor?: "sei" | "vi" | "ninv";
-  /** The sample sizes of the studies, for the predictor "ninv" (as metafor's `ni`). */
+  /**
+   * The predictor: the standard error "sei" (default), the variance "vi", or from the sample sizes `ni`: "ni", "ninv"
+   * (1 / ni), "sqrtni" (the square root of ni) or "sqrtninv" (1 / sqrt(ni)).
+   */
+  predictor?: "sei" | "vi" | "ni" | "ninv" | "sqrtni" | "sqrtninv";
+  /** The sample sizes of the studies, for the predictors "ni", "ninv", "sqrtni" and "sqrtninv" (as metafor's `ni`). */
   ni?: readonly number[];
   /** Return the fitted meta-regression (model "rma") in the result's `fit`. */
   retFit?: boolean;
@@ -716,8 +722,12 @@ function tauEstimate(
   }
   return tau2;
 }
-function independentColumnIndices(rows: number[][]): number[] {
-  if (rows.length === 0 || rows[0]!.length === 0) return [];
+function independentColumnIndices(allRows: number[][]): number[] {
+  // 1.44.3 (K2): on the rows without a missing or infinite value only; a NaN or Inf made its whole column look
+  // redundant, which dropped the moderator instead of the study (the callers deal with such rows)
+  if (allRows.length === 0 || allRows[0]!.length === 0) return [];
+  const rows = allRows.filter((r) => r.every(Number.isFinite));
+  if (rows.length === 0) return allRows[0]!.map((_, j) => j);
   const keep: number[] = [],
     basis: number[][] = [];
   // each column less a large common value when there is an intercept column, and divided by its largest |value|, so
@@ -763,9 +773,16 @@ export function buildDesign(
     const f = mods.includes("~") ? mods : `~ ${mods}`;
     const parsed = parseFormula(f);
     const d = design(parsed, data); // the formula decides the intercept (metafor ignores `intercept` then; 1.27.0: before, an intercept was added to "~ x - 1")
-    rows = d.x;
     names = d.colNames.map((n) => (n === "(Intercept)" ? "intrcpt" : n));
-    if (d.frame.rows.length !== k) throw new RangeError("variable lengths differ between yi and mods");
+    // 1.44.3 (K11): the rows the frame dropped for a missing value come back as rows of NaN, so that each caller applies
+    // its own policy (rma: an error, D1335; rmaMv: the row omitted, as metafor's "1 row with NAs omitted"); before,
+    // the shorter frame gave the wrong error "variable lengths differ"
+    if (d.rowCount !== k) throw new RangeError("variable lengths differ between yi and mods");
+    const width = d.colNames.length;
+    rows = Array.from({ length: k }, () => new Array<number>(width).fill(NaN));
+    d.frame.rows.forEach((i, j) => {
+      rows[i] = d.x[j]!;
+    });
     if (!dropFirst && rows[0]!.length > k)
       throw new Error("Number of parameters to be estimated is larger than the number of observations.");
     const keep = independentColumnIndices(rows);
@@ -1302,6 +1319,9 @@ export function rma(
     intercept = opts.intercept ?? true;
   const built = buildDesign(y.length, opts.mods, intercept, opts.data, true),
     X = built.x;
+  // 1.44.3 (K2, K11): a missing or infinite moderator is an error, as a missing estimate or variance (D1335; metafor
+  // leaves the study out for NA and stops with this message for Inf); it dropped the whole column before
+  if (X.some((r) => !r.every(Number.isFinite))) throw new Error("infinite or missing values in 'x'");
   const p = X[0]!.length,
     k = y.length,
     df = k - p,
@@ -1643,7 +1663,10 @@ export function predictRma(
     rows = moderators === 0 ? [object.intercept ? [1] : []] : object.mods.map((r) => r.slice());
   } else {
     const n = options.newmods;
-    if (n.length > 0 && typeof n[0] === "number")
+    // 1.44.3 (K1): a vector is one value per prediction for a model of one moderator, and one row (the values of the
+    // moderators) for two or more, as metafor; each element became a row [1, z] before, wrong for two or more moderators
+    if (n.length > 0 && typeof n[0] === "number" && p - (object.intercept ? 1 : 0) > 1) rows = [Array.from(n as readonly number[])];
+    else if (n.length > 0 && typeof n[0] === "number")
       rows = Array.from(n as readonly number[], (z) => (object.intercept ? [1, z] : [z]));
     else rows = Array.from(n as MatrixInput, (r) => Array.from(r));
     if (rows.some((r) => r.length === p - (object.intercept ? 1 : 0)))
@@ -1686,11 +1709,14 @@ export function regtest(
   pval: number;
   /** The degrees of freedom of the test (NaN for model "rma" with the z test). */
   dfs: number;
-  /** The estimated effect at predictor value 0. */
+  /**
+   * The estimated effect at predictor value 0 (the limit estimate). NaN (R's NULL) for the predictors "ni" and "sqrtni"
+   * and for a fit with moderators.
+   */
   est: number;
-  /** The lower bound of the confidence interval of est. */
+  /** The lower bound of the confidence interval of est (NaN where est is). */
   "ci.lb": number;
-  /** The upper bound of the confidence interval of est. */
+  /** The upper bound of the confidence interval of est (NaN where est is). */
   "ci.ub": number;
   /** The warnings of the call. */
   warnings: string[];
@@ -1715,24 +1741,38 @@ export function regtest(
   // a missing estimate or variance is an error, as rma's (D1335; metafor leaves the study out): the "lm" model counted
   // it and returned NaN before 1.44.x (experiments/debug144-log.md F2)
   if (y.some((z) => !Number.isFinite(z)) || v.some((z) => !Number.isFinite(z))) throw new Error("NA/NaN/Inf in foreign function call (arg 1)");
+  // 1.44.3 (K7): the predictor checked (any other value was taken as "vi"), with metafor's message
+  const predictors = ["sei", "vi", "ni", "ninv", "sqrtni", "sqrtninv"];
+  if (!predictors.includes(predictor)) throw new RangeError(`'arg' should be one of ${predictors.map((s) => `"${s}"`).join(", ")}`);
   const sei = v.map((z) => Math.sqrt(z));
-  // "ninv" is 1 / ni, as metafor, which has no sample sizes without ni (it took 1 / (i + 1) before 1.34.0)
+  // "ninv" is 1 / ni, as metafor, which has no sample sizes without ni (it took 1 / (i + 1) before 1.34.0);
+  // 1.44.3 (K7): also "ni", "sqrtni" and "sqrtninv", as metafor (experiments/review1443-meta-fix1.R)
   let z: number[];
-  if (predictor === "ninv") {
+  if (predictor === "sei" || predictor === "vi") z = predictor === "sei" ? sei : v;
+  else {
     if (options.ni === undefined) throw new RangeError("No sample size information available to use this predictor.");
     if (options.ni.length !== y.length) throw new RangeError("ni must have one value per study");
-    z = options.ni.map((n) => 1 / n);
-  } else z = predictor === "sei" ? sei : v;
+    const ni = Array.from(options.ni);
+    z = predictor === "ni" ? ni : predictor === "ninv" ? ni.map((n) => 1 / n) : predictor === "sqrtni" ? ni.map(Math.sqrt) : ni.map((n) => 1 / Math.sqrt(n));
+  }
   // the meta-regression of a fit uses the fit's estimator and test, as metafor (it was always REML with "z" before
   // 1.34.0); vectors are fitted by REML with the z test, metafor's defaults
   const method = isFit ? (x as RmaResult).method : "REML", test = isFit ? (x as RmaResult).test : "z";
+  // 1.44.3 (K6): the moderators of a fit stay in the model, the predictor added after them (as metafor; they were
+  // left out). The rows of the fit's model matrix, without the intercept column when it has one
+  const fitIntercept = isFit ? (x as RmaResult).intercept : true;
+  const fitMods = isFit ? (x as RmaResult).mods.map((r) => (fitIntercept ? r.slice(1) : r.slice())) : y.map(() => [] as number[]);
+  const hasMods = fitMods[0]!.length > 0 || !fitIntercept;
+  // no limit estimate where a predictor of 0 is no study of infinite precision ("ni", "sqrtni") or with moderators
+  // (R's NULL)
+  const noLimit = hasMods || predictor === "ni" || predictor === "sqrtni";
   let est: number, se: number, stat: number, df: number, pv: number;
   let fitted: RmaResult | undefined;
   if (model === "lm") {
     // the weighted regression of yi on the predictor (weights 1 / vi) as an ordinary one of yi / sei on predictor / sei
     // and 1 / sei: the test is on the first column, the limit estimate the second (for "sei" the first column is 1;
-    // before 1.34.0 it was 1 for every predictor, which is right for "sei" only)
-    const xx = z.map((a, i) => [a / sei[i]!, 1 / sei[i]!]),
+    // before 1.34.0 it was 1 for every predictor, which is right for "sei" only); a fit's moderators follow (K6)
+    const xx = z.map((a, i) => [a / sei[i]!, ...(fitIntercept ? [1 / sei[i]!] : []), ...fitMods[i]!.map((b) => b / sei[i]!)]),
       yy = y.map((a, i) => a / sei[i]!);
     const fit = linearRegression(xx, yy);
     est = fit.beta[1]!;
@@ -1740,24 +1780,28 @@ export function regtest(
       seLimit = Math.sqrt(fit.cov[1]![1]! * fit.sigma2);
     stat = fit.beta[0]! / seTest;
     se = seLimit;
-    df = y.length - 2;
+    df = y.length - xx[0]!.length;
     pv = 2 * pt(-Math.abs(stat), df);
   } else {
     // a fit with user weights: the refit with them (metafor, experiments/feat135-metafor-est3.R; 1.35.0)
     const weights = isFit ? ((x as RmaResult).weights ?? undefined) : undefined;
-    fitted = unreported(() => rma(y, v, { method, mods: z, intercept: true, test, ...(weights ? { weights } : {}) }));
+    const mods = fitMods.map((r, i) => [...r, z[i]!]);
+    fitted = unreported(() => rma(y, v, { method, mods, intercept: fitIntercept, test, ...(weights ? { weights } : {}) }));
     est = fitted.beta.rows[0]![0]!;
     se = Array.isArray(fitted.se) ? fitted.se[0]! : fitted.se;
-    const moderatorZ = Array.isArray(fitted.zval) ? fitted.zval[1]! : NaN;
-    const moderatorP = Array.isArray(fitted.pval) ? fitted.pval[1]! : NaN;
+    // the predictor's coefficient: the last one
+    const last = fitted.beta.rows.length - 1;
+    const moderatorZ = Array.isArray(fitted.zval) ? fitted.zval[last]! : NaN;
+    const moderatorP = Array.isArray(fitted.pval) ? fitted.pval[last]! : NaN;
     stat = moderatorZ;
-    df = test === "z" ? NaN : y.length - 2;
+    df = test === "z" ? NaN : y.length - fitted.beta.rows.length;
     pv = moderatorP;
   }
+  if (noLimit) est = se = NaN;
   const crit = Number.isNaN(df) ? qnorm(1 - (1 - level / 100) / 2) : qt(1 - (1 - level / 100) / 2, df);
   // (the warnings of the meta-regression regtest fits, as R's, then its own)
   const warnings: string[] = fitted === undefined ? [] : fitted.warnings.slice();
-  if (model === "lm" && (!Number.isFinite(stat) || !Number.isFinite(pv) || !Number.isFinite(se)))
+  if (model === "lm" && (!Number.isFinite(stat) || !Number.isFinite(pv) || (!noLimit && !Number.isFinite(se))))
     warnings.push("NaNs produced");
   const out = {
     model,
@@ -1776,18 +1820,20 @@ function linearRegression(X0: number[][], y: number[]) {
   // the columns divided by powers of two near their scales first (exact), the coefficients and (X'X)^-1 mapped back
   // (1.34.1, BUG-meta-13: with the predictor "vi" at variances near 1e-9 the columns vi / sei and 1 / sei differ by
   // 1e9 in scale and X'X was singular to the solver)
-  const sc = [0, 1].map((j) => powerOfTwoScale(X0.map((r) => r[j]!)) || 1);
+  // (1.44.3, K6: p columns, the fit's moderators after the two; the same operations for two)
+  const q = X0[0]!.length;
+  const sc = X0[0]!.map((_, j) => powerOfTwoScale(X0.map((r) => r[j]!)) || 1);
   const X = X0.map((r) => r.map((z, j) => z / sc[j]!));
-  const xtx = Array.from({ length: 2 }, (_, a) =>
-    Array.from({ length: 2 }, (_, b) => X.reduce((s, r) => s + r[a]! * r[b]!, 0)),
+  const xtx = Array.from({ length: q }, (_, a) =>
+    Array.from({ length: q }, (_, b) => X.reduce((s, r) => s + r[a]! * r[b]!, 0)),
   );
-  const invS = solve(xtx, identity(2)),
+  const invS = solve(xtx, identity(q)),
     betaS = matVec(
       invS,
-      Array.from({ length: 2 }, (_, a) => X.reduce((s, r, i) => s + r[a]! * y[i]!, 0)),
+      Array.from({ length: q }, (_, a) => X.reduce((s, r, i) => s + r[a]! * y[i]!, 0)),
     );
   const res = y.map((v, i) => v - dot(X[i]!, betaS)),
-    sigma2 = y.length > 2 ? res.reduce((s, z) => s + z * z, 0) / (y.length - 2) : NaN;
+    sigma2 = y.length > q ? res.reduce((s, z) => s + z * z, 0) / (y.length - q) : NaN;
   const beta = betaS.map((b, j) => b / sc[j]!);
   const inv = invS.map((r, a) => r.map((z, b) => z / sc[a]! / sc[b]!));
   return { beta, cov: inv, sigma2 };

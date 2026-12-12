@@ -133,3 +133,25 @@
   levelMa を無視、K5 metaSubgroup の tauCommon が methodTau を無視、K6 regtest が調整変数を落とす、K7 regtest の未知の
   predictor、K8 netmeta の referenceGroup、K9・K10 長さの検査、K11 式の mods の欠損で誤ったエラー、K12 slab の長さ、K13 btt
   の範囲、K14 baujat の対応 (推定)。
+
+## 8. メタ分析の修正 (2026-12-12、セッション 79)
+- 修正は独立エージェント 1 体 (約 22 万 token、土台 72852731)。依頼は回帰の後半と同じ形 (最小の修正・1.44.3 のコメント・
+  1 件ずつの試験・修正前で落ちる・R と違えるなら差異の DB・訳・コミットしない・クリーンルーム)。
+- 中身: K1 predictRma の数値ベクトルは調整変数 2 つ以上で 1 行に。K2 冗長な列の判定を有限の行だけで (NaN・Inf の列が
+  落ちなくなった)。rma・rmaGlmm はエラー (D1335 の方針、D1460 で R との違いを記録)、rmaMv は行を除く (Inf は R と同じく
+  止める)、metareg は研究を除き注記に数える。K3・K4 MetaResult に levelMa を足し、trimfill・metainf・metacum が使う
+  (trimfill は HK も)。format に「統合区間の水準」の 1 行が増えた (8 言語、スナップショット 1 件)。K5 tauCommon は
+  overall の methodTau。K6 regtest は fit の調整変数を残す (予測変数は最後の列、lm の linearRegression を p 列に)。
+  K7 "ni"・"sqrtni"・"sqrtninv" を足し (4 種 × rma/lm が R と一致)、それ以外はエラー。K8 referenceGroup を netmeta の
+  規則 (完全一致 → 大文字小文字を無視 → 一意な先頭、probe fix2) で照合、無ければ netmeta の文でエラー。K9・K10・K12
+  長さの検査。K11 式の frame が落とした行は NaN の行で戻し呼び出し側の方針に。K13 btt の範囲外は metafor の文。K14 baujat に
+  studlab (R は seTE 0 で止まるので R では決まらない)。
+- 残った端 (追わない): intercept なし・調整変数 2 つの rma で R の REML の tau2 0.0070・QE 5.956、rStats.js は 0・4.415
+  (rStats.js の QE は手計算と一致、既存の QE の差異と同じ種類と思われる。probe fix3)。
+- 私の確かめ: src の差分 (メタ 7 ファイル + format の辞書 8 ファイル) を読んで妥当と判断。試験 test/meta1443.test.ts 30 件
+  (修正前で 27 件落ちる、3 件は正しかった所を守る)、関係する 50 ファイル、tsc、api-ja-extract stale 0、差異の検査。
+  台帳 MT1〜MT9 (K を 9 項目にまとめた)、docs/reliability.md (英日) を生成し直した。
+- 全体の試験 (修正後の作業ツリー): Node 24 は fuzzCoverage の 4 件だけ落ちた (K7 で足した predictor の 3 値が網羅の
+  factors になかった)、Node 22 はそれと既知の precleanroomBits の 4 件。factors/tests.json の regtest の predictor の
+  1 行だけ機械の生成に合わせ (--write-factors は他のファイルも書き換えるので使わず手で)、`--write-todo` で 3 値を todo に
+  (照合は test/meta1443.test.ts の R の値 (probe fix1) で済み、網羅の配列には入れていない)。fuzzCoverage は通過。

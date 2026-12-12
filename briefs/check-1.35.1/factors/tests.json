@@ -2364,7 +2364,7 @@
       "groups": [],
       "factors": {
         "model": {"levels":[{"level":"default","absent":true},{"level":"lm","eq":["lm"]},{"level":"rma","eq":["rma"]}]},
-        "predictor": {"levels":[{"level":"default","absent":true},{"level":"ninv","eq":["ninv"]},{"level":"sei","eq":["sei"]},{"level":"vi","eq":["vi"]}]},
+        "predictor": {"levels":[{"level":"default","absent":true},{"level":"ni","eq":["ni"]},{"level":"ninv","eq":["ninv"]},{"level":"sei","eq":["sei"]},{"level":"sqrtni","eq":["sqrtni"]},{"level":"sqrtninv","eq":["sqrtninv"]},{"level":"vi","eq":["vi"]}]},
         "ni": {"levels":[{"level":"default","absent":true},{"level":"given","type":"any"}]},
         "retFit": {"levels":[{"level":"default","absent":true},{"level":"true","eq":[true]},{"level":"false","eq":[false]}]},
         "level": {"levels":[{"level":"default","absent":true},{"level":"<0.9","range":[0,0.9],"rep":0.5},{"level":"0.9..0.98","range":[0.9,0.98],"rep":0.9},{"level":">=0.98","range":[0.98,1.0000001],"rep":0.99},{"level":"percent","range":[1.0000001,100.0000001],"rep":95}]}

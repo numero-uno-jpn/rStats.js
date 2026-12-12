@@ -177,14 +177,14 @@ where R is at fault, the report sent to R's maintainers.
 <!-- reliability:differences -->
 | Classification | Entries |
 |---|---:|
-| design choice | 614 |
+| design choice | 617 |
 | R fails | 387 |
 | R inaccurate | 223 |
 | R bug | 117 |
 | matched to R | 49 |
 | unsupported | 34 |
 | note | 33 |
-| **total** | 1457 |
+| **total** | 1460 |
 <!-- /reliability:differences -->
 
 ## Bugs found in released versions
@@ -197,6 +197,34 @@ when known.
 <!-- reliability:bugs -->
 | Id | What | Severity | Since | Fixed in | Found by |
 |---|---|---|---|---|---|
+| MT9 | `baujat` returned x and y only for the studies with weight, without saying which; after a study without weight they no longer lined up with the studies by position (now `studlab` too) | low | 1.20.0 | 1.44.3 | independent review |
+| MT8 | `rmaMv` and `rmaGlmm`: a `btt` out of range gave a raw TypeError instead of metafor's message | low | 1.27.0 | 1.44.3 | independent review |
+| MT7 | Lengths not checked: `metabias`' `counts` (Harbord, Peters; short ones tested fewer studies, long ones were cut), `metareg`'s rows of `mods` (extra rows ignored, too few a TypeError) and `rmaMv`'s `slab` (null labels) | medium | 1.20.0 | 1.44.3 | independent review |
+| MT6 | `netmeta` stored an unknown `referenceGroup`, and `netsplit` then changed its comparison labels silently; now it is matched to a treatment as netmeta does (exactly, ignoring case, a unique start) or an error | medium | 1.20.0 | 1.44.3 | independent review |
+| MT5 | `regtest` on an `rma` fit with moderators left the moderators out of the test, and an unknown `predictor` (e.g. metafor's "ni") was taken as "vi" silently; now the moderators stay and "ni", "sqrtni" and "sqrtninv" are supported, others are an error | high | 1.5.0 | 1.44.3 | independent review |
+| MT4 | `metaSubgroup(..., {tauCommon: true})` estimated the common tau² by REML whatever estimator the overall fit used, which changed the subgroup random effects and Q.b | high | 1.20.0 | 1.44.3 | independent review |
+| MT3 | `trimfill`, `metainf` and `metacum` ignored the fit's `levelMa` (95 % intervals), and `trimfill` also its Hartung-Knapp interval; meta uses both | high | 1.20.0 | 1.44.3 | independent review |
+| MT2 | A missing or infinite moderator (NaN, null, ±Inf, also through a formula's data) dropped the whole moderator as "redundant" and kept every study in `rma`, `rmaMv`, `rmaGlmm` and `metareg` (a formula gave the wrong error "variable lengths differ"); now `rmaMv` and `metareg` leave the study out as R, `rma` and `rmaGlmm` stop (D1335, D1460) | high | 1.5.0 | 1.44.3 | independent review |
+| MT1 | `predictRma` with a numeric vector `newmods` for a model of two or more moderators took each element as a prediction with the intercept added twice: wrong predictions, one per element; metafor takes the vector as one row | high | 1.5.0 | 1.44.3 | independent review |
+| RG12 | `polrAnova`: runs of spaces stayed in the model labels (a pattern matched a backslash instead of white space) | low | 1.7.0 | 1.44.3 | independent review |
+| RG11 | `btm`: a missing player became a player "null" with an ability of its own; R drops the contest | medium | 1.18.0 | 1.44.3 | independent review |
+| RG10 | `clmPredict` without newdata, with `naAction: "exclude"` and a row of weight 0, returned values without the padding at the missing rows, later rows shifted | medium | 1.25.0 | 1.44.3 | independent review |
+| RG9 | `dummyCoef` ignored the contrasts the fit records unless they were passed again: with `contr.sum` its values were wrong | high | 1.33.0 | 1.44.3 | independent review |
+| RG8 | `loglm` on a data frame: NaN or undefined in a factor became a level whose empty cells counted as structural zeros (df 6 where R's is 7); a negative frequency was accepted (now an error, as `loglin`; D1459) | high | 1.17.0 | 1.44.3 | independent review |
+| RG7 | `glmnet` and `cvGlmnet`: a missing lower or upper limit made every coefficient 0, a missing label in a string or multinomial y became a class of its own, a missing fold id made every cvm NaN (R stops in each case); a multinomial offset of zeros of the wrong length was accepted; an Infinity penalty factor and a lambda that is not decreasing were errors where R excludes the variable or sorts the lambdas | high | 1.8.0 | 1.44.3 | independent review |
+| RG6 | `polr`: a missing value in the formula's `offset()` column was read as 0 and its row kept (R drops it); an `offset` option longer than the data was cut short without an error | high | 1.7.0 | 1.44.3 | independent review |
+| RG5 | `nlsPredict` with newdata without a variable of the model returned NaN for every row instead of an error | low | 1.7.0 | 1.44.3 | independent review |
+| RG4 | `multinom`: a response level whose rows all have weight 0 gave unbounded coefficients without a warning (nnet too); `multinomSummary`'s pseudo R² counted the rows of weight 0 in n | low | 1.14.0 | 1.44.3 | independent review |
+| RG3 | `multinomPredict` with newdata after a factor made in the formula (`y ~ factor(g)`) failed with "object 'factor(g)' not found" | medium | 1.14.0 | 1.44.3 | independent review |
+| RG2 | `nls`: a missing (NaN, null) weight was an error; R drops the row as a missing value | medium | ? | 1.44.3 | independent review |
+| RG1 | `nls` with a self-starting model looked its starting values up by the parameters' names, not their position in the call (`SSlogis(x, a, m, s)` at another scale, `SSmicmen(conc, K, Vm)`, `SSasymp(t, a, b, c)`), and SSfol took Dose as its time with a fixed start for lCl: the fit failed where R fits | medium | 1.31.0 | 1.44.3 | independent review |
+| MX7 | `lmerAnova` and `clmAnova` (Types II and III) used another rule than lmerTest for which terms contain a term, so a model whose larger term held a variable without its own margin (`y ~ x + f:x`, `y ~ h + h:f`, `y ~ h + h:x:f`) silently got other F or Chisq values; lmerTest counts only the variables coded by contrasts | high | 0.14.0 | 1.44.3 | independent review |
+| MX6 | `kenwardRoger(fit).ddf(L)` with an L of the wrong width returned NaN (pbkrtest: an error); the result was the cached object itself, so that changing it changed later calls and emmeans | medium | 1.23.0 | 1.44.3 | independent review |
+| MX5 | `confintLmer` and `confintGlmer` read a `level` that is not a number ("0.9") silently: NaN for Wald and profile, 0.9 for the bootstrap; the rows of a `parm` given out of order came back sorted | medium | 1.10.0 | 1.44.3 | independent review |
+| MX4 | glmerPredict checked `newoffset`'s length against newdata's first column (a column the model does not use); `undefined` in newdata was not missing | medium | 1.0.0 | 1.44.3 | independent review |
+| MX3 | glmer dropped the rows with a missing weight or offset before evaluating the formula's calls (`scale(x)`, `poly`, `ns`), so that they were formed on fewer rows than R's (other estimates), and glmerPredict's predictions disagreed with the fit | high | 1.0.0 | 1.44.3 | independent review |
+| MX2 | `simulate`'s `reForm` matched a column by a part of its name (`(0 + x2 | g)` took `x` too) and refused `"~ 0"` with a space and a factor's columns | high | 1.6.0 | 1.44.3 | independent review |
+| MX1 | `simulate` with `useU: true` or `reForm: null` and `newparams` without `theta` added the random effects twice (centred on Xβ̂ + 2Zb̂ instead of the fitted values) | high | 1.6.0 | 1.44.3 | independent review |
 | CS7 | trimming a long run of blanks took time growing with its square (80 000 blanks: 10 s) | low | 1.36.0 | 1.44.3 | independent review |
 | CS6 | the warning of a text read as EUC-JP said "neither valid UTF-8 nor valid Shift_JIS" also for bytes valid in Shift_JIS; the strict error counted the header and blank lines (line 3 where R says line 2); a short UTF-8 file with one broken byte was read whole as windows-1252 | medium | 1.36.0 | 1.44.3 | independent review |
 | CS5 | `encoding: "UTF-16"` always read little-endian (a big-endian file was garbage without a warning); UTF-16 with a byte-order mark (Excel's Unicode text) was read as windows-1252 without `encoding`; ISO-2022-JP was read as UTF-8 with its escape sequences | high | 1.36.0 | 1.44.3 | independent review |

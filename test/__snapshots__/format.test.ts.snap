@@ -166,6 +166,7 @@ p-value of Q              0.09263
 tau² estimator            REML
 CI of the random effects  classic
 CI of tau²                QP
+level of the pooled CIs   0.95
 
                 estimate       SE    lower   upper  statistic    p-value  df
 common effect     0.1898  0.05432  0.08329  0.2962      3.493  0.0004773    
@@ -194,6 +195,7 @@ Q の p 値           0.09263
 tau² の推定法       REML
 変量効果の信頼区間  classic
 tau² の信頼区間     QP
+統合区間の水準      0.95
 
           推定値  標準誤差     下限    上限  統計量       p 値  自由度
 共通効果  0.1898   0.05432  0.08329  0.2962   3.493  0.0004773        

@@ -1000,6 +1000,96 @@
    "area": "regression",
    "en": "`polrAnova`: runs of spaces stayed in the model labels (a pattern matched a backslash instead of white space)",
    "ja": "`polrAnova`: モデルのラベルに連続した空白が残った (パターンが空白でなく逆スラッシュに当たっていた)"
+  },
+  {
+   "id": "MT1",
+   "since": "1.5.0",
+   "fixed": "1.44.3",
+   "severity": "high",
+   "foundBy": "review",
+   "area": "meta",
+   "en": "`predictRma` with a numeric vector `newmods` for a model of two or more moderators took each element as a prediction with the intercept added twice: wrong predictions, one per element; metafor takes the vector as one row",
+   "ja": "調整変数が 2 つ以上のモデルで数値ベクトルの `newmods` を渡すと、`predictRma` が要素ごとに切片を二重に足して予測し、誤った予測を要素の数だけ返した。metafor はベクトルを 1 行として扱う"
+  },
+  {
+   "id": "MT2",
+   "since": "1.5.0",
+   "fixed": "1.44.3",
+   "severity": "high",
+   "foundBy": "review",
+   "area": "meta",
+   "en": "A missing or infinite moderator (NaN, null, ±Inf, also through a formula's data) dropped the whole moderator as \"redundant\" and kept every study in `rma`, `rmaMv`, `rmaGlmm` and `metareg` (a formula gave the wrong error \"variable lengths differ\"); now `rmaMv` and `metareg` leave the study out as R, `rma` and `rmaGlmm` stop (D1335, D1460)",
+   "ja": "欠損・無限の調整変数 (NaN・null・±Inf、式の data 経由も) で、`rma`・`rmaMv`・`rmaGlmm`・`metareg` がその調整変数を「冗長」として列ごと落とし、研究はすべて残した (式では「variable lengths differ」という誤ったエラー)。今は `rmaMv`・`metareg` は R と同じくその研究を除き、`rma`・`rmaGlmm` はエラー (D1335・D1460)"
+  },
+  {
+   "id": "MT3",
+   "since": "1.20.0",
+   "fixed": "1.44.3",
+   "severity": "high",
+   "foundBy": "review",
+   "area": "meta",
+   "en": "`trimfill`, `metainf` and `metacum` ignored the fit's `levelMa` (95 % intervals), and `trimfill` also its Hartung-Knapp interval; meta uses both",
+   "ja": "`trimfill`・`metainf`・`metacum` が当てはめの `levelMa` を無視して 95 % の区間を出し、`trimfill` は Hartung-Knapp の区間も引き継がなかった。meta は両方を使う"
+  },
+  {
+   "id": "MT4",
+   "since": "1.20.0",
+   "fixed": "1.44.3",
+   "severity": "high",
+   "foundBy": "review",
+   "area": "meta",
+   "en": "`metaSubgroup(..., {tauCommon: true})` estimated the common tau² by REML whatever estimator the overall fit used, which changed the subgroup random effects and Q.b",
+   "ja": "`metaSubgroup(..., {tauCommon: true})` が全体の当てはめの推定法によらず REML で共通の tau² を推定し、部分群の変量効果と Q.b が誤った"
+  },
+  {
+   "id": "MT5",
+   "since": "1.5.0",
+   "fixed": "1.44.3",
+   "severity": "high",
+   "foundBy": "review",
+   "area": "meta",
+   "en": "`regtest` on an `rma` fit with moderators left the moderators out of the test, and an unknown `predictor` (e.g. metafor's \"ni\") was taken as \"vi\" silently; now the moderators stay and \"ni\", \"sqrtni\" and \"sqrtninv\" are supported, others are an error",
+   "ja": "調整変数のある `rma` の当てはめに対する `regtest` が調整変数を落として検定し、未知の `predictor` (metafor の \"ni\" など) を黙って \"vi\" として扱った。今は調整変数を残し、\"ni\"・\"sqrtni\"・\"sqrtninv\" に対応、それ以外はエラー"
+  },
+  {
+   "id": "MT6",
+   "since": "1.20.0",
+   "fixed": "1.44.3",
+   "severity": "medium",
+   "foundBy": "review",
+   "area": "meta",
+   "en": "`netmeta` stored an unknown `referenceGroup`, and `netsplit` then changed its comparison labels silently; now it is matched to a treatment as netmeta does (exactly, ignoring case, a unique start) or an error",
+   "ja": "`netmeta` が未知の `referenceGroup` をそのまま保存し、`netsplit` の比較のラベルが黙って変わった。今は netmeta と同じ規則で処置に照合し (完全一致・大文字小文字を無視・一意な先頭)、無ければエラー"
+  },
+  {
+   "id": "MT7",
+   "since": "1.20.0",
+   "fixed": "1.44.3",
+   "severity": "medium",
+   "foundBy": "review",
+   "area": "meta",
+   "en": "Lengths not checked: `metabias`' `counts` (Harbord, Peters; short ones tested fewer studies, long ones were cut), `metareg`'s rows of `mods` (extra rows ignored, too few a TypeError) and `rmaMv`'s `slab` (null labels)",
+   "ja": "長さを確かめていなかった: `metabias` の `counts` (Harbord・Peters、短いと少ない研究で検定し、長いと切り捨て)、`metareg` の `mods` の行数 (余りは無視、足りないと TypeError)、`rmaMv` の `slab` (null のラベル)"
+  },
+  {
+   "id": "MT8",
+   "since": "1.27.0",
+   "fixed": "1.44.3",
+   "severity": "low",
+   "foundBy": "review",
+   "area": "meta",
+   "en": "`rmaMv` and `rmaGlmm`: a `btt` out of range gave a raw TypeError instead of metafor's message",
+   "ja": "`rmaMv`・`rmaGlmm`: 範囲外の `btt` で metafor の文でなく素の TypeError になった"
+  },
+  {
+   "id": "MT9",
+   "since": "1.20.0",
+   "fixed": "1.44.3",
+   "severity": "low",
+   "foundBy": "review",
+   "area": "meta",
+   "en": "`baujat` returned x and y only for the studies with weight, without saying which; after a study without weight they no longer lined up with the studies by position (now `studlab` too)",
+   "ja": "`baujat` が重みのある研究だけの x と y を、どの研究かを示さずに返し、重みのない研究の後では位置で研究と対応しなくなった (今は `studlab` も返す)"
   }
  ]
 }
