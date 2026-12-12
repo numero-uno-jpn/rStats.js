@@ -751,7 +751,9 @@
       ],
       "followUp": [],
       "review": {
-        "status": "unreviewed"
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-12"
       },
       "notes": "",
       "tags": [
@@ -807,7 +809,9 @@
       ],
       "followUp": [],
       "review": {
-        "status": "unreviewed"
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-12"
       },
       "notes": "",
       "tags": [

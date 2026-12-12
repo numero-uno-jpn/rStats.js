@@ -1,5 +1,5 @@
 {
-  "$comment": "The factors of the combinatorial coverage of the area mixed (written by node scripts/fuzz-coverage.mjs --write-factors; scripts/fuzz-factors.mjs has the rules). A person may correct a factor's levels (mark it \"edited\": true), the axes (\"axesEdited\": true) or the groups (\"groupsEdited\": true); those are kept.",
+  "$comment": "The factors of the combinatorial coverage of the area mixed (written by node scripts/fuzz-coverage.mjs --write-factors; scripts/fuzz-factors.mjs has the rules). A person may correct a factor's levels (mark it \"edited\": true), the axes (\"axesEdited\": true) or the groups (\"groupsEdited\": true); those are kept. 1.44.3 M4: the groups of glmerPredict are kept as before (groupsEdited): newoffset's length is now checked against the rows used (after newdata's rows are counted), a check of a length, not options acting together.",
   "functions": {
     "lmer": {
       "axes": ["na","ties","constant","single","smallN","largeN","scaleHuge","scaleTiny","pow2","offset","outlier","singular","optionsCombined"],
@@ -69,6 +69,7 @@
     "glmerPredict": {
       "axes": ["na","ties","constant","single","smallN","largeN","scaleHuge","scaleTiny","pow2","offset","outlier","optionsCombined"],
       "groups": [["newdata","newoffset"]],
+      "groupsEdited": true,
       "factors": {
         "newoffset": {"levels":[{"level":"default","absent":true},{"level":"given","type":"any"}]},
         "newdata": {"levels":[{"level":"default","absent":true},{"level":"given","type":"any"}]},
