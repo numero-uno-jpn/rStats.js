@@ -1,4 +1,6 @@
 // Non-metric multidimensional scaling using Kruskal Stress-1 and R's fixed pair order.
+// generated: na-normalize.mjs (import)
+import { naNumbers, naOptions } from "../internal/missing.js";
 import { reported, unreported } from "../internal/warnings.js";
 import { cmdscale } from "./cmdscale.js";
 import type { DistResult } from "./dist.js";
@@ -224,6 +226,8 @@ export function isoMDS(
   options: IsoMDSOptions = {},
 ): IsoMDSResult {
   checkOptions(options, ISO_MDS_KEYS, "isoMDS"); // generated: option-keys.mjs
+  input = naNumbers(input); // generated: na-normalize.mjs
+  options = naOptions(options, ["y"]); // generated: na-normalize.mjs
   const parsed = readD(input);
   const n = parsed.d.length;
   const k = options.k ?? 2;

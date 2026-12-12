@@ -11,6 +11,7 @@ import { qlogis } from "../distributions/logistic.js";
 import { qcauchy } from "../distributions/cauchy.js";
 import { chol, chol2inv } from "../linalg/chol.js";
 import { eigen } from "../linalg/eigen.js";
+import { maxOf, minOf } from "../internal/extremes.js";
 
 /**
  * The link of a cumulative link model: the inverse of the cumulative distribution of the latent variable (logistic,
@@ -374,7 +375,7 @@ export function eigenRange(H: readonly (readonly number[])[]): { min: number; ma
   if (H.length === 0) return { min: NaN, max: NaN };
   if (H.some((row) => row.some((v) => !Number.isFinite(v)))) return { min: NaN, max: NaN };
   const values = eigen(H as number[][], { symmetric: true, onlyValues: true }).values;
-  return { min: Math.min(...values), max: Math.max(...values) };
+  return { min: minOf(values), max: maxOf(values) };
 }
 
 export interface NewtonResult {

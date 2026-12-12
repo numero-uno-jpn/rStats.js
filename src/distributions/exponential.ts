@@ -9,6 +9,8 @@
 // 2026-10-24 to 11-09 are fixes from the external reviews and issues (docs/review-logs) and API documentation,
 // made from R's output and the reports, not from R's source.
 
+// generated: na-normalize.mjs (import)
+import { naNumber, naNumbers, naOptions } from "../internal/missing.js";
 import { vectorize, type Vectorizable, type VectorResult } from "../internal/vectorize.js";
 import { d0, dt0, dt1, quantileBoundaries, type DensityOptions, type TailOptions } from "../internal/dpq.js";
 import { ddExp, expNeg, expNegOver, log1mExp, logOneMinusExpNeg, mulDD } from "../internal/ddexp.js";
@@ -104,6 +106,8 @@ export function qexp1(p: number, rate: number, lowerTail: boolean, logP: boolean
  */
 export function dexp<T extends Vectorizable>(x: T, options: ExponentialParams & DensityOptions = {}): VectorResult<T> {
   checkOptions(options, DEXP_KEYS, "dexp"); // generated: option-keys.mjs
+  x = naNumbers(naNumber(x)); // generated: na-normalize.mjs
+  options = naOptions(options, [], ["rate"]); // generated: na-normalize.mjs
   const { rate = 1, log = false } = options;
   return vectorize(x, (v) => dexp1(v, rate, log));
 }
@@ -125,6 +129,8 @@ export function dexp<T extends Vectorizable>(x: T, options: ExponentialParams & 
  */
 export function pexp<T extends Vectorizable>(q: T, options: ExponentialParams & TailOptions = {}): VectorResult<T> {
   checkOptions(options, PEXP_KEYS, "pexp"); // generated: option-keys.mjs
+  q = naNumbers(naNumber(q)); // generated: na-normalize.mjs
+  options = naOptions(options, [], ["rate"]); // generated: na-normalize.mjs
   const { rate = 1, lowerTail = true, logP = false } = options;
   return vectorize(q, (v) => pexp1(v, rate, lowerTail, logP));
 }
@@ -146,6 +152,8 @@ export function pexp<T extends Vectorizable>(q: T, options: ExponentialParams & 
  */
 export function qexp<T extends Vectorizable>(p: T, options: ExponentialParams & TailOptions = {}): VectorResult<T> {
   checkOptions(options, QEXP_KEYS, "qexp"); // generated: option-keys.mjs
+  p = naNumbers(naNumber(p)); // generated: na-normalize.mjs
+  options = naOptions(options, [], ["rate"]); // generated: na-normalize.mjs
   const { rate = 1, lowerTail = true, logP = false } = options;
   return vectorize(p, (v) => qexp1(v, rate, lowerTail, logP));
 }

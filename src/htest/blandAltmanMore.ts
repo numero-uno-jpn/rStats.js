@@ -16,6 +16,8 @@
 //   residual mean square of its one-way analysis of variance) times (1 - mean(1/m_i)), m_i its numbers of
 //   replicates.
 
+// generated: na-normalize.mjs (import)
+import { naNumbers } from "../internal/missing.js";
 import { ddAdd, ddDivNum, ddMul, ddSub, type DD } from "../special/dd.js";
 import { reported } from "../internal/warnings.js";
 import { ldexp, ldexpWide, scaleToUnit } from "../internal/summary.js";
@@ -161,6 +163,8 @@ function line(a: readonly number[], v: readonly number[]): AgreementLine {
  */
 export function blandAltmanRegression(x: Sample, y: Sample, options: BlandAltmanRegressionOptions = {}): BlandAltmanRegressionResult {
   checkOptions(options, BLAND_ALTMAN_REGRESSION_KEYS, "blandAltmanRegression"); // generated: option-keys.mjs
+  x = naNumbers(x); // generated: na-normalize.mjs
+  y = naNumbers(y); // generated: na-normalize.mjs
   const { two, mode } = twoMode(options);
   const xs = sampleOf(x, "x");
   const ys = sampleOf(y, "y");
@@ -421,6 +425,8 @@ export function blandAltmanRepeated(
   options: BlandAltmanRepeatedOptions = {},
 ): BlandAltmanRepeatedResult {
   checkOptions(options, BLAND_ALTMAN_REPEATED_KEYS, "blandAltmanRepeated"); // generated: option-keys.mjs
+  x = naNumbers(x); // generated: na-normalize.mjs
+  y = naNumbers(y); // generated: na-normalize.mjs
   const { two, mode } = twoMode(options);
   const trueValue = matchChoice(options.trueValue, ["varying", "constant"] as const);
   const method = matchChoice(options.method, ["anova", "zou"] as const);

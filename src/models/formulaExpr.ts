@@ -14,6 +14,8 @@
 
 import { formatR } from "../htest/core/simulate.js";
 import { numberLevels } from "../internal/levels.js";
+import { compareCodePoints } from "./modelFrame.js";
+import { maxOf, minOf } from "../internal/extremes.js";
 
 /** A syntactic name (as src/models/formula.ts) */
 export const NAME = /^(?:[\p{L}\p{Nl}.]|(?![0-9])\p{Nd})[\p{L}\p{Nl}\p{Nd}\p{M}._]*/u;
@@ -528,7 +530,8 @@ function evalCall(e: Extract<Expr, { t: "call" }>, ctx: EvalContext): Value {
 function levelLabels(v: Value): { labels: (string | null)[]; sorted: string[] } {
   if (v.k === "fac") return { labels: v.codes.map((c) => (c < 0 ? null : v.levels[c]!)), sorted: v.levels.slice() };
   if (v.k === "str") {
-    const sorted = [...new Set(v.v.filter((s): s is string => s !== null))].sort((a, b) => (a < b ? -1 : a > b ? 1 : 0));
+    // by code point, as a plain string column (modelFrame.ts) and R in the C locale (experiments/debug144-log.md M6)
+    const sorted = [...new Set(v.v.filter((s): s is string => s !== null))].sort(compareCodePoints);
     return { labels: v.v, sorted };
   }
   if (v.k === "lgl") {
@@ -887,7 +890,7 @@ function evalSpline(e: Extract<Expr, { t: "call" }>, label: string, ctx: EvalCon
     const ok = x.filter((t) => !Number.isNaN(t)).sort((a, b) => a - b);
     if (ok.length === 0) throw new RangeError(`${kind}(): no non-missing values of x`);
     const bk = numberArg(named["Boundary.knots"], ctx, "Boundary.knots");
-    const boundary: [number, number] = bk === undefined ? [ok[0]!, ok[ok.length - 1]!] : [Math.min(...bk), Math.max(...bk)];
+    const boundary: [number, number] = bk === undefined ? [ok[0]!, ok[ok.length - 1]!] : [minOf(bk), maxOf(bk)];
     // the knots as differences from the smallest x (exact for 1e15 + x: the quantiles are not rounded to the spacing
     // of 1e15; log 6)
     const origin = ok[0]!;

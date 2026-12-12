@@ -252,6 +252,8 @@ export function decompressSpssZsavData(
       throw new BinaryFormatRangeError("ZSAV compressed block offsets overlap or extend into the trailer.", { format: "SPSS SAV", code: "INVALID_ZSAV_COMPRESSED_RANGE", offset: trailerOffset + offset + 8, section: "zsav-block-entry", record: i + 1 });
     }
     if (uncompressedSize > 0 && compressedSize === 0) throw new BinaryFormatSyntaxError("ZSAV nonempty block has no compressed payload.", { format: "SPSS SAV", code: "MISSING_ZSAV_COMPRESSED_PAYLOAD", offset: trailerOffset + offset + 20, section: "zsav-block-entry", record: i + 1 });
+    // a declared size that the compressed bytes cannot produce: refused before the output is allocated (experiments/debug144-log.md I13)
+    if (uncompressedSize > 1032 * compressedSize + 1024) throw new BinaryFormatRangeError("ZSAV block declares more bytes than its compressed payload can hold.", { format: "SPSS SAV", code: "ZSAV_BLOCK_SIZE_IMPOSSIBLE", offset: trailerOffset + offset + 16, section: "zsav-block-entry", record: i + 1 });
     expectedUncompressedOffset += uncompressedSize;
     totalUncompressed += uncompressedSize;
     if (!Number.isSafeInteger(totalUncompressed) || totalUncompressed > maxTotal) {

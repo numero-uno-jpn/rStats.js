@@ -1,0 +1,271 @@
+// The contract audit without R (1.44.x, the debugging stage: experiments/debug144-log.md). For a sample of the cases of
+// a fuzz experiment, through the same calls as the comparison with R, it checks properties that hold for every
+// function whatever R says, aimed at the bugs the comparison with R does not see (1.43.0's independent review found
+// five after every test passed: rows dropped as missing with a weight of 0, the response column of newdata, the
+// correspondence of rows, an option ignored on one form of the input):
+// - mutates-input: the call changes a numeric array it was given (the arrays decoded by `nums` during the call are
+//   compared with copies taken when they were made)
+// - nondeterministic: the same call twice gives different answers (the calls of random functions set their seed)
+// - na-row: a row appended to the data with every numeric column NA (other columns repeat the first row) changes a
+//   finite number of the answer to another finite number (dropping the row, propagating NaN, an error with a message
+//   or a longer per-row array whose extra element is the new row are all fine)
+// - zero-weight: a copy of the second row appended with weight 0 changes the answer (beyond longer per-row arrays)
+// - length-mismatch-silent: a data frame column, or weights / subset / offset, one element short, and no error
+// - crash: any of these calls fails with an engine error (reading a property of undefined, not a function, an invalid
+//   array length, the stack) instead of an error of the library's
+// - slow: a perturbed call takes more than 20 times the plain call and more than 3 s
+// - null-vs-nan: the NA row with null for its missing numbers (as JavaScript users write them) gives another answer
+//   than with NaN (1.44.x: survival's vector forms read null as 0, experiments/debug144-log.md S1-S3)
+// A finding is one JSON line in the file named by FUZZ_CONTRACT; the case being run is written to <file>.progress
+// before each call (a call that never returns leaves its case there). Nothing is asserted. Summaries:
+// node scripts/contract-summary.mjs <file>.
+import { appendFileSync, writeFileSync } from "node:fs";
+
+type Input = Record<string, unknown>;
+type Call = (input: Input, opts: Record<string, unknown>) => unknown;
+interface Case { fn: string; input: Input; opts: Record<string, unknown> }
+
+/** The arrays decoded by `nums` while a hook is set, with copies (test/helpers/fuzz.ts calls it) */
+let decoded: Array<[number[], number[]]> | undefined;
+/** While true, `nums` gives null for a missing value instead of NaN (the property null-vs-nan) */
+let missingAsNull = false;
+export const decodeMissingAsNull = (): boolean => missingAsNull;
+export function recordDecoded(a: number[]): void {
+  decoded?.push([a, a.slice()]);
+}
+
+const ENGINE = /Cannot read propert|Cannot set propert|is not a function|is not iterable|Invalid array length|Maximum call stack|Cannot convert undefined|Cannot convert null|of undefined|of null|Reduce of empty array|is not a constructor/;
+const SKIP_FIELDS = /^(warnings|call|naAction|na\.action|messages?)$/i;
+
+type Outcome = { ok: true; value: unknown; ms: number } | { ok: false; error: { name: string; message: string; at: string }; ms: number };
+
+function run(call: Call, input: Input, opts: Record<string, unknown>): Outcome {
+  const t = performance.now();
+  try {
+    const value = call(input, opts);
+    return { ok: true, value, ms: performance.now() - t };
+  } catch (e) {
+    const err = e as Error;
+    // where it was thrown: the first frame in src/ or test/ (a crash in a table's decoding is not the library's)
+    const frame = String(err?.stack ?? "").split("\n").map((l) => l.match(/\/((?:src|test)\/[^:)]+:\d+)/)?.[1]).find((f) => f !== undefined);
+    return { ok: false, error: { name: err?.name ?? "?", message: String(err?.message ?? e).slice(0, 200), at: frame ?? "?" }, ms: performance.now() - t };
+  }
+}
+
+const isEngine = (o: Outcome): boolean => !o.ok && (ENGINE.test(o.error.message) || o.error.name === "ReferenceError");
+
+/**
+ * Differences of `other` from `base`: "diff" (a finite number changed, a string or a length), "nan" (a finite number
+ * became NaN). With `extra`, an array one longer than base's is compared on base's length.
+ */
+function differences(base: unknown, other: unknown, extra: boolean, path = "", out: string[] = [], nan: { n: number } = { n: 0 }): string[] {
+  if (out.length >= 5) return out;
+  if (typeof base === "number" && typeof other === "number") {
+    if (Object.is(base, other) || (Number.isNaN(base) && Number.isNaN(other))) return out;
+    if (Number.isNaN(other) || other === null) {
+      nan.n++;
+      return out;
+    }
+    if (Number.isFinite(base) && Number.isFinite(other) && Math.abs(base - other) <= 1e-9 * Math.max(1, Math.abs(base), Math.abs(other))) return out;
+    out.push(`${path}: ${base} -> ${other}`);
+    return out;
+  }
+  if ((typeof base === "number" && Number.isNaN(base) && other === null) || (base === null && typeof other === "number" && Number.isNaN(other))) return out;
+  if (typeof base === "number" && Number.isFinite(base) && other === null) {
+    nan.n++;
+    return out;
+  }
+  const arr = (v: unknown): unknown[] | undefined => (Array.isArray(v) ? v : ArrayBuffer.isView(v) && !(v instanceof DataView) ? Array.from(v as Float64Array) : undefined);
+  const a = arr(base);
+  const b = arr(other);
+  if (a && b) {
+    if (a.length !== b.length && !(extra && b.length === a.length + 1)) {
+      out.push(`${path}: length ${a.length} -> ${b.length}`);
+      return out;
+    }
+    for (let i = 0; i < a.length && out.length < 5; i++) differences(a[i], b[i], extra, `${path}[${i}]`, out, nan);
+    return out;
+  }
+  if (base && other && typeof base === "object" && typeof other === "object") {
+    const keys = new Set([...Object.keys(base), ...Object.keys(other)]);
+    for (const k of keys) {
+      if (SKIP_FIELDS.test(k)) continue;
+      differences((base as Input)[k], (other as Input)[k], extra, path ? `${path}.${k}` : k, out, nan);
+    }
+    return out;
+  }
+  if (base !== other && !(base === undefined && other === undefined)) {
+    if (typeof base === "function" && typeof other === "function") return out;
+    out.push(`${path}: ${JSON.stringify(base)?.slice(0, 40)} -> ${JSON.stringify(other)?.slice(0, 40)}`);
+  }
+  return out;
+}
+
+/** Whether an encoded value is a number (the fixtures write numbers as strings: "1.5", "NA", "Inf") */
+const numeric = (v: unknown): boolean => typeof v === "number" || (typeof v === "string" && v !== "" && (/^(NA|NaN|-?Inf)$/.test(v) || Number.isFinite(Number(v))));
+const isColumn = (v: unknown): v is unknown[] => Array.isArray(v) && v.every((e) => e === null || typeof e === "string" || typeof e === "number" || typeof e === "boolean");
+const ROW_OPTS = /^(weights|w|subset|offset|cluster|id|strata|group|block)$/i;
+const WEIGHT_KEYS = /^(weights|w|wt|wts)$/i;
+
+/** The row-parallel arrays of a case: [holder, key, where] with their common length n (the most common length >= 3) */
+function rowArrays(c: Case): { n: number; slots: Array<{ holder: Record<string, unknown>; key: string; where: "input" | "data" | "opts" }> } | undefined {
+  const cands: Array<{ holder: Record<string, unknown>; key: string; where: "input" | "data" | "opts" }> = [];
+  for (const [k, v] of Object.entries(c.input)) if (isColumn(v)) cands.push({ holder: c.input, key: k, where: "input" });
+  const data = c.input.data;
+  if (data && typeof data === "object" && !Array.isArray(data)) for (const [k, v] of Object.entries(data as Input)) if (isColumn(v)) cands.push({ holder: data as Input, key: k, where: "data" });
+  for (const [k, v] of Object.entries(c.opts)) if (ROW_OPTS.test(k) && isColumn(v)) cands.push({ holder: c.opts, key: k, where: "opts" });
+  const count = new Map<number, number>();
+  for (const s of cands) {
+    const len = (s.holder[s.key] as unknown[]).length;
+    if (len >= 3) count.set(len, (count.get(len) ?? 0) + (s.where === "data" ? 10 : 1));
+  }
+  const n = [...count].sort((a, b) => b[1] - a[1] || b[0] - a[0])[0]?.[0];
+  if (n === undefined) return undefined;
+  return { n, slots: cands.filter((s) => (s.holder[s.key] as unknown[]).length === n) };
+}
+
+/** A deep copy of a case with `edit` applied to each row-parallel array (located again in the copy) */
+function perturb(c: Case, edit: (arr: unknown[], slot: { key: string; where: string }) => unknown[] | undefined): Case | undefined {
+  // (the other fields of the case, such as R's value that some tables' option functions read, are kept as they are)
+  const copy: Case = { ...c, input: structuredClone(c.input), opts: structuredClone(c.opts) };
+  const rows = rowArrays(copy);
+  if (rows === undefined) return undefined;
+  let changed = false;
+  for (const s of rows.slots) {
+    const next = edit(s.holder[s.key] as unknown[], s);
+    if (next !== undefined) {
+      s.holder[s.key] = next;
+      changed = true;
+    }
+  }
+  return changed ? copy : undefined;
+}
+
+export interface ContractOptions { perFunction: number }
+
+/**
+ * Runs the contract audit on the cases of an experiment (those `select` accepts; a sample of `perFunction` per function,
+ * evenly spread) and appends the findings to `out`. Returns the number of cases audited per function.
+ */
+export function contractAudit(
+  experiment: string,
+  cases: Case[],
+  callOf: (fn: string) => { call: Call; opts: (o: Record<string, unknown>) => Record<string, unknown>; before?: (c: Case) => void } | undefined,
+  out: string,
+  options: ContractOptions,
+  select?: (c: Case) => boolean,
+): Record<string, number> {
+  // (the cases of a part are audited; their indices stay those of the experiment, as in the comparison with R)
+  const byFn = new Map<string, Case[]>();
+  for (const c of cases) if (select === undefined || select(c)) byFn.set(c.fn, [...(byFn.get(c.fn) ?? []), c]);
+  const audited: Record<string, number> = {};
+  for (const [fn, all] of byFn) {
+    const f = callOf(fn);
+    if (f === undefined) continue;
+    const step = Math.max(1, all.length / options.perFunction);
+    const picked = [...new Set(Array.from({ length: Math.min(all.length, options.perFunction) }, (_, j) => all[Math.floor(j * step)]!))];
+    for (const c of picked) {
+      const index = cases.indexOf(c);
+      const where = `${experiment} ${fn}#${index}`;
+      const report = (property: string, detail: unknown): void => {
+        appendFileSync(out, `${JSON.stringify({ experiment, fn, index, property, opts: c.opts, detail })}\n`);
+      };
+      const go = (k: Case, tag: string): Outcome => {
+        writeFileSync(`${out}.progress`, `${where} ${tag}\n`);
+        f.before?.(k);
+        return run(f.call, k.input, f.opts(k.opts));
+      };
+      // the plain call, with the arrays it decoded
+      decoded = [];
+      const base = go(c, "base");
+      const seen = decoded;
+      decoded = undefined;
+      for (const [a, copy] of seen) {
+        const d = differences(copy, a, false);
+        if (d.length) {
+          report("mutates-input", d.slice(0, 3));
+          break;
+        }
+      }
+      if (isEngine(base)) report("crash", { call: "base", error: base.ok ? undefined : base.error });
+      const again = go(c, "again");
+      if (base.ok !== again.ok) report("nondeterministic", { first: base.ok ? "value" : base.error, second: again.ok ? "value" : again.error });
+      else if (base.ok && again.ok) {
+        const d = differences(base.value, again.value, false);
+        if (d.length) report("nondeterministic", d);
+      }
+      audited[fn] = (audited[fn] ?? 0) + 1;
+      if (!base.ok) continue;
+      const slow = (o: Outcome, tag: string): void => {
+        if (o.ms > 3000 && o.ms > 20 * base.ms) report("slow", { call: tag, ms: Math.round(o.ms), baseMs: Math.round(base.ms) });
+      };
+      // an NA row: every numeric column NA, the others repeat the first row, weights 1
+      const naCase = perturb(c, (arr, s) => {
+        if (s.where === "opts" && WEIGHT_KEYS.test(s.key)) return [...arr, typeof arr[0] === "number" ? 1 : "1"];
+        if (s.where === "opts") return [...arr, arr[0]];
+        return [...arr, arr.every((v) => v === null || numeric(v)) ? null : arr[0]];
+      });
+      if (naCase) {
+        const o = go(naCase, "na-row");
+        slow(o, "na-row");
+        if (isEngine(o)) report("crash", { call: "na-row", error: o.ok ? undefined : o.error });
+        else if (o.ok) {
+          const d = differences(base.value, o.value, true);
+          if (d.length) report("na-row", d);
+        }
+        // the same NA row with null for the missing numbers: JavaScript users write null, and Number(null) is 0
+        missingAsNull = true;
+        let n: Outcome;
+        try {
+          n = go(naCase, "na-row null");
+        } finally {
+          missingAsNull = false;
+        }
+        if (isEngine(n)) report("crash", { call: "na-row null", error: n.ok ? undefined : n.error });
+        else if (o.ok !== n.ok) report("null-vs-nan", { nan: o.ok ? "value" : o.error, null: n.ok ? "value" : n.error });
+        else if (o.ok && n.ok) {
+          const d = differences(o.value, n.value, false);
+          if (d.length) report("null-vs-nan", d);
+        }
+      }
+      // a copy of the second row with weight 0
+      const rows = rowArrays(c);
+      // weights: an array option, or the data column an option names (opts.weights = "w"; input.weighted with a column w)
+      const named = typeof c.opts.weights === "string" ? c.opts.weights : c.input.weighted === true || c.input.weighted === "TRUE" ? "w" : undefined;
+      const isWeight = (s: { key: string; where: string }): boolean => (s.where === "opts" && WEIGHT_KEYS.test(s.key)) || (s.where === "data" && s.key === named);
+      const hasWeights = rows?.slots.some(isWeight);
+      if (rows && hasWeights) {
+        const wCase = perturb(c, (arr, s) => [...arr, isWeight(s) ? (typeof arr[0] === "number" ? 0 : "0") : arr[1]]);
+        if (wCase) {
+          const o = go(wCase, "zero-weight");
+          slow(o, "zero-weight");
+          if (isEngine(o)) report("crash", { call: "zero-weight", error: o.ok ? undefined : o.error });
+          else if (o.ok) {
+            const d = differences(base.value, o.value, true);
+            if (d.length) report("zero-weight", d);
+          }
+        }
+      }
+      // a data frame column, or weights / subset / offset, one short
+      if (rows) {
+        for (const target of rows.slots.filter((s) => s.where === "data" || s.where === "opts").slice(0, 1)) {
+          const mCase = perturb(c, (arr, s) => (s.key === target.key && s.where === target.where ? arr.slice(0, -1) : undefined));
+          if (mCase) {
+            const o = go(mCase, `short ${target.where}.${target.key}`);
+            slow(o, "short");
+            if (isEngine(o)) report("crash", { call: `short ${target.where}.${target.key}`, error: o.ok ? undefined : o.error });
+            else if (o.ok) report("length-mismatch-silent", { short: `${target.where}.${target.key}` });
+          }
+        }
+        // every row-parallel array empty
+        const eCase = perturb(c, () => []);
+        if (eCase) {
+          const o = go(eCase, "empty");
+          slow(o, "empty");
+          if (isEngine(o)) report("crash", { call: "empty", error: o.ok ? undefined : o.error });
+        }
+      }
+    }
+  }
+  return audited;
+}

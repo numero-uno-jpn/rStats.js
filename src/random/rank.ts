@@ -7,6 +7,8 @@
 // 2026-10-24 to 11-09 are fixes from the external reviews and issues (docs/review-logs) and API documentation,
 // made from R's output and the reports, not from R's source.
 
+// generated: na-normalize.mjs (import)
+import { naNumber } from "../internal/missing.js";
 import { unifIndex, unifRand } from "./rng.js";
 import { generate } from "./common.js";
 import { roundHalfEven } from "../internal/integer.js";
@@ -28,6 +30,8 @@ import { roundHalfEven } from "../internal/integer.js";
  * @category Random numbers
  */
 export function rsignrank(nn: number, n: number): number[] {
+  nn = naNumber(nn); // generated: na-normalize.mjs
+  n = naNumber(n); // generated: na-normalize.mjs
   return generate(nn, () => {
     // an infinite n would never end the loop below (R's (int) cast of it is undefined)
     if (!Number.isFinite(n)) return NaN;
@@ -87,6 +91,9 @@ function sparseRankSum(k: number, n: number): number {
  * @category Random numbers
  */
 export function rwilcox(nn: number, m: number, n: number): number[] {
+  nn = naNumber(nn); // generated: na-normalize.mjs
+  m = naNumber(m); // generated: na-normalize.mjs
+  n = naNumber(n); // generated: na-normalize.mjs
   return generate(nn, () => {
     if (Number.isNaN(m) || Number.isNaN(n)) return NaN;
     // as R's R_forceint (nearbyint): halves go to the even integer

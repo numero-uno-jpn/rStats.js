@@ -14,6 +14,8 @@
 // their relative accuracy: with ε = N P / n − 1 per cell, Σ n log(n / (N P)) = Σ n (ε − log(1 + ε)) + N Σ P over the
 // empty cells, since the probabilities add up to 1.
 
+// generated: na-normalize.mjs (import)
+import { naNumbers } from "../internal/missing.js";
 import { pbvnorm } from "../distributions/bvnorm.js";
 import { dnorm, pnorm, qnorm } from "../distributions/normal.js";
 import { pearsonDD } from "./cor.js";
@@ -453,6 +455,8 @@ export function polychor(
 ): PolycorResult | PolychorStdErrResult {
   if (isOptionsObject(yOrOptions)) checkOptions(yOrOptions, POLYCHOR_KEYS, "polychor"); // generated: option-keys.mjs
   checkOptions(maybeOptions, POLYCHOR_KEYS, "polychor"); // generated: option-keys.mjs
+  x = naNumbers(x); // generated: na-normalize.mjs
+  yOrOptions = naNumbers(yOrOptions); // generated: na-normalize.mjs
   let tab: number[][];
   let options: PolycorOptions;
   if (!isVector(yOrOptions)) {
@@ -617,6 +621,8 @@ export function polyserial(x: readonly number[], y: readonly number[], options: 
 export function polyserial(x: readonly number[], y: readonly number[], options?: PolycorOptions): PolycorResult;
 export function polyserial(x: readonly number[], y: readonly number[], options: PolycorOptions = {}): PolycorResult | PolyserialStdErrResult {
   checkOptions(options, POLYSERIAL_KEYS, "polyserial"); // generated: option-keys.mjs
+  x = naNumbers(x); // generated: na-normalize.mjs
+  y = naNumbers(y); // generated: na-normalize.mjs
   if (x.length !== y.length) throw new RangeError("'x' and 'y' must have the same length");
   const { ML = false, stdErr = false } = options;
   const keep = x.map((v, i) => !Number.isNaN(v) && !Number.isNaN(y[i]!));

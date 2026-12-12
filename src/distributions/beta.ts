@@ -5,6 +5,8 @@
 // (src/internal/invert.ts). Upper-tail quantiles are computed as x = 1 - (lower quantile of Beta(b, a)) to avoid
 // cancellation near 1. Passing ncp gives the noncentral beta (src/distributions/nbeta.ts).
 
+// generated: na-normalize.mjs (import)
+import { naNumber, naNumbers, naOptions } from "../internal/missing.js";
 import { vectorize, type Vectorizable, type VectorResult } from "../internal/vectorize.js";
 import { d0, dt0, dt1, quantileBoundaries, smallerTail, type DensityOptions, type TailOptions } from "../internal/dpq.js";
 import { invertContinuous } from "../internal/invert.js";
@@ -316,6 +318,10 @@ export function dbeta<T extends Vectorizable>(
   options: DensityOptions & NoncentralOption = {},
 ): VectorResult<T> {
   checkOptions(options, DBETA_KEYS, "dbeta"); // generated: option-keys.mjs
+  x = naNumbers(naNumber(x)); // generated: na-normalize.mjs
+  shape1 = naNumber(shape1); // generated: na-normalize.mjs
+  shape2 = naNumber(shape2); // generated: na-normalize.mjs
+  options = naOptions(options, [], ["ncp"]); // generated: na-normalize.mjs
   const { log = false, ncp } = options;
   if (ncp !== undefined) return vectorize(x, (v) => dnbeta1(v, shape1, shape2, ncp, log));
   return vectorize(x, (v) => dbeta1(v, shape1, shape2, log));
@@ -346,6 +352,10 @@ export function pbeta<T extends Vectorizable>(
   options: TailOptions & NoncentralOption = {},
 ): VectorResult<T> {
   checkOptions(options, PBETA_KEYS, "pbeta"); // generated: option-keys.mjs
+  q = naNumbers(naNumber(q)); // generated: na-normalize.mjs
+  shape1 = naNumber(shape1); // generated: na-normalize.mjs
+  shape2 = naNumber(shape2); // generated: na-normalize.mjs
+  options = naOptions(options, [], ["ncp"]); // generated: na-normalize.mjs
   const { lowerTail = true, logP = false, ncp } = options;
   if (ncp !== undefined) return vectorize(q, (v) => pnbeta1(v, shape1, shape2, ncp, lowerTail, logP));
   return vectorize(q, (v) => pbeta1(v, shape1, shape2, lowerTail, logP));
@@ -377,6 +387,10 @@ export function qbeta<T extends Vectorizable>(
   options: TailOptions & NoncentralOption = {},
 ): VectorResult<T> {
   checkOptions(options, QBETA_KEYS, "qbeta"); // generated: option-keys.mjs
+  p = naNumbers(naNumber(p)); // generated: na-normalize.mjs
+  shape1 = naNumber(shape1); // generated: na-normalize.mjs
+  shape2 = naNumber(shape2); // generated: na-normalize.mjs
+  options = naOptions(options, [], ["ncp"]); // generated: na-normalize.mjs
   const { lowerTail = true, logP = false, ncp } = options;
   if (ncp !== undefined) return vectorize(p, (v) => qnbeta1(v, shape1, shape2, ncp, lowerTail, logP));
   return vectorize(p, (v) => qbeta1(v, shape1, shape2, lowerTail, logP));

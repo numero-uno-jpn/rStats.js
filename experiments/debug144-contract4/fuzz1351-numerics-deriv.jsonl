@@ -1,0 +1,2 @@
+{"experiment":"fuzz1351-numerics-deriv","fn":"jacobian","index":278,"property":"na-row","opts":{"method":"simple","d":2,"zero.tol":2,"r":2.5},"detail":["value: length 12 -> 20","nrow: 4 -> 5"]}
+{"experiment":"fuzz1351-numerics-deriv","fn":"jacobian","index":312,"property":"na-row","opts":{"method":"simple","d":0,"zero.tol":-1,"r":10},"detail":["value: length 9 -> 16","nrow: 3 -> 4"]}

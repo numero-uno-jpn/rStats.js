@@ -16,6 +16,7 @@ import { linkCdf, linkLogCdf, linkLogDensity, type ClmLink } from "./clmCore.js"
 import { nullBasisOf } from "./emmGrid.js";
 import { dot } from "./emmLinalg.js";
 import { unreported } from "../internal/warnings.js";
+import { maxOf } from "../internal/extremes.js";
 
 /**
  * The non-estimability test of new rows of a full location design (intercept included) whose columns `aliased` were
@@ -28,7 +29,7 @@ function nonEstimableBy(train: readonly (readonly number[])[], aliased: readonly
   return (nd) => rowsOf(nd).map((l) => {
     if (l.some((v) => Number.isNaN(v))) return true;
     const ls = l.map((v, j) => v / scales[j]!);
-    const size = Math.max(...ls.map(Math.abs));
+    const size = maxOf(ls.map(Math.abs));
     return size > 0 && basis.some((nb) => Math.abs(dot(ls, nb)) > 1e-8 * size);
   });
 }
@@ -84,6 +85,8 @@ export const ordinalLinkName = (l: ClmLink): string => LINK_NAMES[l];
 export function ordinalParts(fit: object): {
   info: OrdinalInfo; bhat: number[]; coefNames: string[]; cov: number[][]; covExp: number[]; data: DataFrame; rows: number[];
   rhs: FormulaNode; terms: { label: string; variables: string[] }[];
+  /** The fit's factor levels in its order (experiments/debug144-log.md E1) */
+  xlevels: Record<string, readonly string[]>;
 } | undefined {
   const cs = clmState(fit);
   if (cs !== undefined) {
@@ -137,6 +140,7 @@ export function ordinalParts(fit: object): {
       info, bhat: f.coefficients.filter((_, i) => cs.free[i]), coefNames: f.coefNames.filter((_, i) => cs.free[i]),
       cov: cs.cov, covExp: cs.exps.slice(), data, rows: f.rows, rhs,
       terms: cs.description.terms,
+      xlevels: { ...cs.nominalInfo?.xlevels, ...cs.scaleInfo?.xlevels, ...cs.location.xlevels },
     };
   }
   const ms = clmmState(fit);
@@ -164,7 +168,7 @@ export function ordinalParts(fit: object): {
       info, bhat: f.coefficients.slice(), coefNames: f.coefNames.slice(),
       cov: ms.cov.slice(0, k).map((r) => r.slice(0, k)), covExp: ms.exps.slice(0, k),
       data: atRows(dataOfLocation(ms.location), f.rows), rows: f.rows, rhs: fixedRhs(ms.location.rhs),
-      terms: termList(ms.location.rhs),
+      terms: termList(ms.location.rhs), xlevels: ms.location.xlevels,
     };
   }
   const p = fit as Partial<PolrResult>;
@@ -199,7 +203,7 @@ export function ordinalParts(fit: object): {
     const data = atRows(polrData(pf), m.rows);
     return {
       info, bhat: [...Object.values(pf.coefficients), ...Object.values(pf.zeta)], coefNames: v.rows.slice(), cov: v.values, covExp: v.rows.map(() => 0),
-      data, rows: m.rows, rhs: m.rhs, terms: termList(m.rhs),
+      data, rows: m.rows, rhs: m.rhs, terms: termList(m.rhs), xlevels: m.factorLevels,
     };
   }
   return undefined;

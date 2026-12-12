@@ -5,6 +5,8 @@
 // These are the algorithms cited in R's ?rbinom, with the constants from the paper. The order in which uniforms
 // are consumed and the parameter handling follow observed R output.
 
+// generated: na-normalize.mjs (import)
+import { naNumber, naNumbers } from "../internal/missing.js";
 import { unifRand } from "./rng.js";
 import { generate, powInt } from "./common.js";
 import { qbinom } from "../distributions/binomial.js";
@@ -183,6 +185,9 @@ export function rbinom1(nin: number, pp: number): number {
  * @category Random numbers
  */
 export function rbinom(n: number, size: number, prob: number): number[] {
+  n = naNumber(n); // generated: na-normalize.mjs
+  size = naNumber(size); // generated: na-normalize.mjs
+  prob = naNumber(prob); // generated: na-normalize.mjs
   return generate(n, () => rbinom1(size, prob));
 }
 
@@ -208,6 +213,9 @@ export function rbinom(n: number, size: number, prob: number): number[] {
  * @category Random numbers
  */
 export function rmultinom(n: number, size: number, prob: readonly number[]): number[][] {
+  n = naNumber(n); // generated: na-normalize.mjs
+  size = naNumber(size); // generated: na-normalize.mjs
+  prob = naNumbers(prob); // generated: na-normalize.mjs
   // as R, whose size is an integer: up to 2^31 - 1, truncated first (a size in (-1, 0) is 0; #412)
   if (!Number.isFinite(size) || size <= -1 || size >= 2147483648) {
     throw new RangeError("size must be non-negative, truncated to an integer up to 2147483647");

@@ -3,6 +3,8 @@
 // with the details found in experiments/tsmeta120-log.md (item 93) and forecast's help pages. No R or package source
 // was read.
 
+// generated: na-normalize.mjs (import)
+import { naNumbers, naOptions } from "../internal/missing.js";
 import { qnorm } from "../distributions/normal.js";
 import type { ArimaResult } from "./arima.js";
 import { autoArima } from "./autoArima.js";
@@ -88,6 +90,7 @@ export interface ForecastOutput {
  */
 export function stlm(y: readonly number[], options: { frequency: number; method?: "ets" | "arima"; etsModel?: string; sWindow?: number | "periodic"; robust?: boolean; lambda?: number; biasadj?: boolean }): StlmResult {
   checkOptions(options, STLM_KEYS, "stlm"); // generated: option-keys.mjs
+  y = naNumbers(y); // generated: na-normalize.mjs
   const m = options.frequency; const lambda = options.lambda ?? null; const biasadj = options.biasadj ?? false;
   // forecast's errors (experiments/fuzz1351-timeseries-fcstl.json): a series that is not seasonal, or of two periods or less
   if (!(m > 1)) throw new RangeError("y is not a seasonal ts object");
@@ -123,6 +126,7 @@ export function stlm(y: readonly number[], options: { frequency: number; method?
  */
 export function forecastStlm(fit: StlmResult, options: { h?: number; level?: readonly number[] } = {}): ForecastOutput {
   checkOptions(options, FORECAST_STLM_KEYS, "forecastStlm"); // generated: option-keys.mjs
+  options = naOptions(options, ["level"]); // generated: na-normalize.mjs
   const m = fit.frequency; const h = options.h ?? 2 * m; const level = [...(options.level ?? [80, 95])];
   const fc = "spec" in fit.model ? forecastEts(fit.model, { h, level }) : forecastFromArima(fit.model, { h, level });
   const seas = fit.stl.seasonal ?? new Array<number>(fit.adjusted.length).fill(0);
@@ -161,6 +165,8 @@ export function forecast(
   options: { h?: number; level?: readonly number[]; frequency?: number } = {},
 ): ForecastOutput {
   checkOptions(options, FORECAST_KEYS, "forecast"); // generated: option-keys.mjs
+  object = naNumbers(object); // generated: na-normalize.mjs
+  options = naOptions(options, ["level"]); // generated: na-normalize.mjs
   const level = [...(options.level ?? [80, 95])];
   const hFor = (m: number): number => options.h ?? (m > 1 ? 2 * m : 10);
   if (Array.isArray(object)) {

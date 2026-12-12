@@ -9,6 +9,8 @@
 // The function bodies were rewritten in the clean-room rewrite of 2026-12 (experiments/precleanroom-log.md)
 // from R's help, the published definitions, the tests and the outputs of the earlier code, without its bodies.
 
+// generated: na-normalize.mjs (import)
+import { naNumbers, naOptions } from "../internal/missing.js";
 import { scale as scaleColumns } from "../descriptive/moments.js";
 import { svdScaled } from "./svd.js";
 import type { MatrixInput } from "./matrix.js";
@@ -54,6 +56,7 @@ export interface LuResult {
  */
 export function lu(x: MatrixInput): LuResult
  {
+   x = naNumbers(x); // generated: na-normalize.mjs
   const m = x.length;
   const n = m === 0 ? 0 : x[0]!.length;
   for (const r of x) if (r.length !== n) throw new TypeError("all rows of the matrix must have the same length");
@@ -152,6 +155,8 @@ export interface PrcompResult {
 export function prcomp(x: MatrixInput, options: PrcompOptions = {}): PrcompResult
  {
    checkOptions(options, PRCOMP_KEYS, "prcomp"); // generated: option-keys.mjs
+   x = naNumbers(x); // generated: na-normalize.mjs
+   options = naOptions(options, ["center", "scale"]); // generated: na-normalize.mjs
   const n = x.length;
   const p = n === 0 ? 0 : x[0]!.length;
   if (options.rank !== undefined) {

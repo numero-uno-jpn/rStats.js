@@ -14,6 +14,8 @@
 //   (Wald). The statistics and the restricted MLE are those of src/htest/core/twoProportions.ts; the dual 1 - 2 alpha
 //   interval is binomDiffCI's with the same method.
 
+// generated: na-normalize.mjs (import)
+import { naNumber, naNumbers } from "../internal/missing.js";
 import { pnorm } from "../distributions/normal.js";
 import { pt1, qt1 } from "../distributions/t.js";
 import { reported, unreported } from "../internal/warnings.js";
@@ -119,6 +121,8 @@ export interface TostResult {
  */
 export function tost(x: Sample, y: Sample, options: TostOptions = {}): TostResult {
   checkOptions(options, TOST_KEYS, "tost"); // generated: option-keys.mjs
+  x = naNumbers(x); // generated: na-normalize.mjs
+  y = naNumbers(y); // generated: na-normalize.mjs
   const epsilon = options.epsilon ?? 1;
   if (!(typeof epsilon === "number" && epsilon > 0 && epsilon < Infinity)) throw new RangeError("'epsilon' must be a positive number");
   let confLevel: number;
@@ -269,6 +273,10 @@ export function binomDiffEquivalenceTest(
   options: BinomDiffEquivalenceTestOptions = {},
 ): BinomDiffEquivalenceTestResult {
   checkOptions(options, BINOM_DIFF_EQUIVALENCE_TEST_KEYS, "binomDiffEquivalenceTest"); // generated: option-keys.mjs
+  x1 = naNumber(x1); // generated: na-normalize.mjs
+  n1 = naNumber(n1); // generated: na-normalize.mjs
+  x2 = naNumber(x2); // generated: na-normalize.mjs
+  n2 = naNumber(n2); // generated: na-normalize.mjs
   const method = matchChoice(options.method, EQUIVALENCE_METHODS);
   const margin = options.margin;
   if (margin === undefined) throw new TypeError("'margin' is required");

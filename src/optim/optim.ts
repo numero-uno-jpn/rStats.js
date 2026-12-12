@@ -5,6 +5,8 @@
 // theorems for a class of simulated annealing algorithms on R^d", J. Appl. Probab. 29 (1992) 885-895) with R's random
 // numbers; Brent is optimize(). Written for rStats.js from the specification (no R code was read or used).
 
+// generated: na-normalize.mjs (import)
+import { naNumbers, naOptions } from "../internal/missing.js";
 import { optimizeWarned } from "../numerics/integrate.js";
 import { ldexp, ldexpWide } from "../internal/summary.js";
 import { normRand, unifRand } from "../random/rng.js";
@@ -605,6 +607,7 @@ function annealing(s: Scaled, start: readonly number[], maxit: number, perTemper
  */
 export function optimHess(par: readonly number[], fn: (par: number[]) => number, gr?: (par: number[]) => number[], control: OptimControl = {}): number[][] {
   checkOptions(control, OPTIM_HESS_KEYS, "optimHess", "control"); // generated: option-keys.mjs
+  par = naNumbers(par); // generated: na-normalize.mjs
   const n = par.length;
   const s = new Scaled(fn, gr, recycle(control.parscale, n, 1), control.fnscale ?? 1, recycle(control.ndeps, n, 1e-3));
   return hessianOf(s, par);
@@ -682,6 +685,8 @@ const METHODS: readonly OptimMethod[] = ["Nelder-Mead", "BFGS", "CG", "L-BFGS-B"
 export function optim(par: readonly number[], fn: (par: number[]) => number, options: OptimOptions = {}): OptimResult {
   checkOptions(options, OPTIM_KEYS, "optim"); // generated: option-keys.mjs
   checkOptions(nestedOptions(options, "control"), OPTIM_CONTROL_KEYS, "optim", "control"); // generated: option-keys.mjs
+  par = naNumbers(par); // generated: na-normalize.mjs
+  options = naOptions(options, ["lower", "upper"]); // generated: na-normalize.mjs
   const n = par.length;
   let method: OptimMethod = options.method ?? "Nelder-Mead";
   if (!METHODS.includes(method)) throw new RangeError(`unknown method '${String(method)}'`);

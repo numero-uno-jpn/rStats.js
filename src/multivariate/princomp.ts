@@ -5,6 +5,8 @@
 // (experiments/core129-log.md, section 3). princomp uses the covariance with divisor n (the maximum-likelihood
 // estimate), as its help page says; the eigenvectors' signs are not defined, and rStats.js orients each column so
 // that its largest absolute element is positive (Choice 4 of oracle/core129-behaviour.md; R's signs come from LAPACK).
+// generated: na-normalize.mjs (import)
+import { naNumbers, naOptions } from "../internal/missing.js";
 import { reported, reportWarnings } from "../internal/warnings.js";
 import { eigen } from "../linalg/eigen.js";
 import type { MatrixInput } from "../linalg/matrix.js";
@@ -52,6 +54,9 @@ export interface MahalanobisOptions {
  */
 export function mahalanobis(x: MatrixInput | Sample, center: Sample | false, cov: MatrixInput, options: MahalanobisOptions = {}): number[] {
   checkOptions(options, MAHALANOBIS_KEYS, "mahalanobis"); // generated: option-keys.mjs
+  x = naNumbers(x); // generated: na-normalize.mjs
+  center = naNumbers(center); // generated: na-normalize.mjs
+  cov = naNumbers(cov); // generated: na-normalize.mjs
   const rows = rowsOf(x, "mahalanobis");
   const p = rows[0]?.length ?? 0;
   const c = center === false ? new Array<number>(p).fill(0) : Array.from(center);
@@ -117,6 +122,8 @@ export interface CovWtResult {
  */
 export function covWt(x: MatrixInput, options: CovWtOptions = {}): CovWtResult {
   checkOptions(options, COV_WT_KEYS, "covWt"); // generated: option-keys.mjs
+  x = naNumbers(x); // generated: na-normalize.mjs
+  options = naOptions(options, ["wt", "center"]); // generated: na-normalize.mjs
   const rows = rowsOf(x, "covWt");
   // as R (1.35.1 fuzz1351-multivariate-basic: R stops on NA and on infinite values)
   if (rows.some((r) => r.some((v) => !Number.isFinite(v)))) throw new RangeError("'x' must contain finite values only");
@@ -170,6 +177,7 @@ export function covWt(x: MatrixInput, options: CovWtOptions = {}): CovWtResult {
  * @category Multivariate analysis
  */
 export function cov2cor(V: MatrixInput): number[][] {
+  V = naNumbers(V); // generated: na-normalize.mjs
   const p = V.length;
   if (V.some((r) => r.length !== p)) throw new RangeError("'V' is not a square numeric matrix");
   const s = V.map((r, i) => 1 / Math.sqrt(r[i]!));
@@ -241,6 +249,7 @@ function orient(vectors: number[][]): number[][] {
  */
 export function princomp(x: MatrixInput | null, options: PrincompOptions = {}): PrincompResult {
   checkOptions(options, PRINCOMP_KEYS, "princomp"); // generated: option-keys.mjs
+  options = naOptions(options, ["covmat"]); // generated: na-normalize.mjs
   let cv: number[][];
   let center: number[], nObs: number;
   const rows = x === null ? undefined : rowsOf(x, "princomp");
@@ -304,6 +313,7 @@ function princompScores(fit: PrincompResult, rows: number[][]): number[][] {
  * @category Multivariate analysis
  */
 export function princompPredict(fit: PrincompResult, newdata: MatrixInput | Sample): number[][] {
+  newdata = naNumbers(newdata); // generated: na-normalize.mjs
   if (fit.center.some(Number.isNaN)) throw new RangeError("princompPredict: the fit has no centre (it was made from 'covmat')");
   return princompScores(fit, rowsOf(newdata, "princompPredict"));
 }
@@ -371,6 +381,7 @@ export function varimax(x: MatrixInput, options: VarimaxOptions = {}): {
   rotmat: number[][];
 } {
   checkOptions(options, VARIMAX_KEYS, "varimax"); // generated: option-keys.mjs
+  x = naNumbers(x); // generated: na-normalize.mjs
   const L = x.map((r) => Array.from(r));
   const k = L[0]?.length ?? 0;
   if (k < 2) return { loadings: L, rotmat: k === 1 ? [[1]] : [] };
@@ -432,6 +443,7 @@ export function promax(x: MatrixInput, options: PromaxOptions = {}): {
   rotmat: number[][];
 } {
   checkOptions(options, PROMAX_KEYS, "promax"); // generated: option-keys.mjs
+  x = naNumbers(x); // generated: na-normalize.mjs
   const L = x.map((r) => Array.from(r));
   const k = L[0]?.length ?? 0;
   if (k < 2) return { loadings: L, rotmat: k === 1 ? [[1]] : [] };

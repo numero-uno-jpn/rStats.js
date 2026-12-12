@@ -20,7 +20,7 @@ import { attachFormulaInfo, formulaModelInfo } from "./formulaPredict.js";
 type Call = Extract<Expr, { t: "call" }>;
 
 /** The value labels of a value, and its rows' level indices (−1 missing), levels sorted as R's factor() */
-function levelsOf(v: Value): { levels: string[]; codes: number[] } {
+export function levelsOf(v: Value): { levels: string[]; codes: number[] } {
   switch (v.k) {
     case "fac":
       return { levels: v.levels, codes: v.codes };

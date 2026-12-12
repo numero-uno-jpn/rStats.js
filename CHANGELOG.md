@@ -7,6 +7,81 @@ While the version is 0.x, a minor release (0.y.0) may contain breaking changes;
 they are listed under **Breaking** for each release. From 1.0.0 the project follows
 [Semantic Versioning](https://semver.org/).
 
+## 1.44.1 - 2026-12-12
+
+A debugging release: no new functions. Bugs that the comparisons with R did not catch, found by independent reviews
+of the model-fitting core, the readers of binary data files, emmeans and survival analysis, by a contract audit of
+every public function (inputs changed in place, determinism, missing rows, zero weights, short and empty inputs,
+`null` against `NaN`, the engine's own errors, slow calls) and by the NIST StRD datasets
+(experiments/debug144-log.md).
+
+### Changed results
+
+- A missing value given as `null` (and `undefined` in an array) is a missing value in every public function's numeric
+  input, as the documentation says and as the data-file readers return it: it was counted as 0 by about 330 functions
+  (`mean([1, null, 3])` was 4/3; `mean`, `quantile`, `t.test`, `cor.test`, `dnorm` and others).
+- A distribution parameter given as `null` in the options is `NaN`, as R's `NA` (`dnorm(1, { mean: null })` was the
+  default `mean: 0`); `undefined` still means the default. The other number options are unchanged.
+- `anova`, `aovSummary` and car's `Anova`: a residual sum of squares is taken as rounding only below 1e-30 of the
+  squared response (it was 1e-24): the NIST data SmLs07 to SmLs09 (y near 1e12) gave sums of squares 0 and F NaN.
+- `survSplit` writes the event as Surv reads the status, as R: a 1/2 coding as 0/1, TRUE/FALSE as the numbers 1/0;
+  a row with only its status missing is split (NaN on its last piece).
+- `survfit`'s robust variance is one computation for every size (the last digits of small curves may change, within
+  about 3e-15).
+- `arima` truncates a fractional order as R (an order of 1.5 is 1); errors where it fitted or failed (below).
+- New errors where a wrong value or the engine's error came before (see Fixed).
+
+### Fixed
+
+- Model fitting: `glm`'s formula form evaluated the calls in the formula (`scale(x)`, `poly`, `ns`, `bs`) after
+  dropping the rows with a missing weight or offset, unlike `lm` and R (other estimates); `predict` took the number of
+  new rows from the first column of newdata, also a column the model does not use (predictions became null); a matrix
+  newdata dropped an `offset()` term silently; new factor levels were matched on other text than the fit's (`Infinity`,
+  `0.1 + 0.2`, `1` against `"1.0"`); `glm`'s formula form ignored `intercept: false`; `factor(g)` and a text column
+  ordered their levels differently; an undefined weight was not missing; an undefined column made glm throw; an offset
+  column of newdata shorter than the rows was filled with 0 (`glmPredict` and the mixed models' predictions);
+  `lmerPredict` and `glmerPredict` took the rows of newdata from its first column too.
+- Data files: xlsx put the furigana (`<rPh>`) into the shared strings ("山田" read as "山田ヤマダ"), read `<t/>` as raw
+  XML, took quadratic time on rows without closing tags and dropped them, could use up the memory on a sheet range such
+  as A1:XFD20000, and did not take the East Asian built-in date formats 27 to 36 and 50 to 58 as dates; `dates: "iso"`
+  wrote "0NaN-NaN-NaN" for dates outside JavaScript's Date (now toISOString's rule: "+012345", "-000001"); SAS XPT V8
+  returned fewer rows silently from a file cut at a record boundary; a Stata file of 0-byte rows looped `nobs` times;
+  merging value labels was quadratic; a declared size beyond what deflate can expand to is an error before allocating;
+  engine errors on some damaged files.
+- emmeans: the grid's factor levels follow the fit's levels and order (`levels`, clm, polr, lmer, glmer); glmer's
+  vector offset was 0 on the grid and a named offset column an error; `emtrends` with `regrid` other than "response",
+  or with "response" and `maxDegree` 2 or more, ignored it or gave NaN (now an error), and with "response" ignored the
+  transformation of `var` such as "log(x)"; `emmConfint` with an unknown `adjust` gave unadjusted intervals labelled
+  Tukey; `emmeans` of a grid ignored the grid's options (now an error); quadratic or exponential time in `pairs` of many
+  levels and in `jointTests` of many factors; the note "Results may be misleading due to involvement in interactions"
+  also for nuisance factors and factors averaged by an earlier emmeans, and once.
+- Survival analysis: the vector forms of `survdiff`, `coxph`, `survfitCoxph`, `survreg` and `tmerge` counted a `null`
+  time, status, covariate or stratum as 0 or as a stratum "null"; `survreg` made its strata from rows it had dropped;
+  `survreg` ordered numeric strata as text (1, 10, 11, 2); `survregPredict` without `seFit` did not pad excluded rows; `survfitCoxph` grouped tied times with the fit's dropped
+  rows; `survfit`'s formula form did not record the rows dropped for a missing weight or id; an infinite censoring time
+  made the default `rmean` an error (now NaN with a warning, R's definition otherwise); the variance of `rmean` took
+  cubic time (n = 2000: 3.4 s, now milliseconds); the robust variance of more than 300 subjects overflowed for weights
+  near 1e200 or 1e-200 (NaN); `survfitCoxph` with a missing value in `times` (now an error).
+- `qccGroups` leaves out a row with a missing label, as R (it made a group "null"); a NaN label is a group of its own.
+- `coxme` checks the lengths of the variables the formula uses and of `weights` ("variable lengths differ"); `regtest`
+  refuses missing or infinite estimates and variances, as `rma`.
+- Calls on data of more than about 100,000 values that spread an array into arguments (`Math.max(...x)`) failed with
+  "Maximum call stack size exceeded" (`survfit` and `survreg` of 300,000 rows, `rbind` and `cbind` of 200,000 rows,
+  `lda`).
+- `arima` fitted a negative order such as (-1, 0, 0) and failed with the engine's error on an empty or fractional order;
+  now R's error "'order' must be a non-negative numeric vector of length 3" (and "'seasonal$order'").
+- Empty input gave the engine's error ("Cannot read properties of undefined"); now a meaningful one, R's where R has
+  one: `cov` and `cor` of a matrix without columns (an empty matrix, as R), `netmeta` and `discomb`, `betareg`, `rq`,
+  `rma.mv`, `rma.glmm`, `manova`, `terasvirtaTest`, and `predictSpline` and `polySpline` with a spline object whose
+  knots and coefficients do not fit together.
+
+### How it differs from R
+
+- The interaction note of `emmeans` also with `by` when a nuisance factor interacts with the means' variables; R leaves
+  it out there although the factor is averaged over all the same.
+- D0458 rewritten (1.44.1): between the two rounding thresholds R's QR loses digits (car's type II `Anova` with y near
+  1e8 differs from R by 1e-4 relative; rStats.js gives the same F for y and y - 1e8).
+
 ## 1.44.0 - 2026-12-12
 
 Sample size and power: TrialSize's comparison trials and McNemar's test, WebPower's correlation and repeated-measures

@@ -10,6 +10,8 @@
 // log B is taken from lbetaDD (double-double), since its value can be in the hundreds and exp would turn the
 // rounding of a double log into a relative error of 1e-13.
 
+// generated: na-normalize.mjs (import)
+import { naNumber } from "../internal/missing.js";
 import { nonInt, roundHalfEven } from "../internal/integer.js";
 import { ldexp } from "../internal/summary.js";
 import { lbeta, lbetaDD } from "./beta.js";
@@ -124,6 +126,8 @@ function logChooseLarge(n: number, k: number): { log: DD; sign: number } | undef
  */
 export function choose(n: number, k: number, options?: RCompatibleOptions): number {
   checkOptions(options, CHOOSE_KEYS, "choose"); // generated: option-keys.mjs
+  n = naNumber(n); // generated: na-normalize.mjs
+  k = naNumber(k); // generated: na-normalize.mjs
   if (Number.isNaN(n) || Number.isNaN(k)) return NaN;
   const rc = options?.rCompatible ?? true;
   k = roundHalfEven(k);
@@ -177,6 +181,8 @@ export function choose(n: number, k: number, options?: RCompatibleOptions): numb
  */
 export function lchoose(n: number, k: number, options?: RCompatibleOptions): number {
   checkOptions(options, LCHOOSE_KEYS, "lchoose"); // generated: option-keys.mjs
+  n = naNumber(n); // generated: na-normalize.mjs
+  k = naNumber(k); // generated: na-normalize.mjs
   if (Number.isNaN(n) || Number.isNaN(k)) return NaN;
   const rc = options?.rCompatible ?? true;
   k = roundHalfEven(k);
@@ -224,6 +230,7 @@ export function lchoose(n: number, k: number, options?: RCompatibleOptions): num
  * @category Special functions
  */
 export function factorial(x: number): number {
+  x = naNumber(x); // generated: na-normalize.mjs
   return gamma(x + 1);
 }
 
@@ -242,6 +249,7 @@ export function factorial(x: number): number {
  * @category Special functions
  */
 export function lfactorial(x: number): number {
+  x = naNumber(x); // generated: na-normalize.mjs
   if (Math.abs(x) <= 0.2) return lgamma1p(x);
   return lgamma(x + 1);
 }

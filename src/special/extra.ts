@@ -14,6 +14,8 @@
 //   double-double: for n - k >= 15 from Stirling's formula through Loader's stirlerr and bd0 (src/special/loader.ts),
 //   which does not cancel as lgamma(n + 1) - lgamma(n - k + 1) does, and for n - k + 1 <= 0 by the reflection formula.
 
+// generated: na-normalize.mjs (import)
+import { naNumber } from "../internal/missing.js";
 import { qnorm } from "../distributions/normal.js";
 import { ddAdd, ddLog, ddMul, ddMulNum, ddSub, twoSum, type DD } from "./dd.js";
 import { erf } from "./erf.js";
@@ -53,6 +55,8 @@ export interface GammaincResult {
  * @category Special functions
  */
 export function gammainc(x: number, a: number): GammaincResult {
+  x = naNumber(x); // generated: na-normalize.mjs
+  a = naNumber(a); // generated: na-normalize.mjs
   if (Number.isNaN(x) || Number.isNaN(a) || x < 0 || !(a > 0)) return { lower: NaN, upper: NaN, logLower: NaN, logUpper: NaN };
   // a = Infinity: the limits as a grows. The lower function tends to 0 for x <= 1 (it is below x^a / a) and to Infinity
   // for x > 1, the upper one to Infinity (0 at x = Infinity). 1.35.0 gave a lower 0 for every x (1.35.1 P2,
@@ -121,6 +125,7 @@ function smallTail(x: number, a: number, lower: boolean): [number, number] {
  * @category Special functions
  */
 export function erfcinv(z: number): number {
+  z = naNumber(z); // generated: na-normalize.mjs
   if (Number.isNaN(z) || z < 0 || z > 2) return NaN;
   // Below 2^-1021, z / 2 is not exact (Number.MIN_VALUE / 2 is 0): the log probability instead
   if (z < 2 ** -1021) return -qnorm(Math.log(z) - Math.LN2, { logP: true }) * Math.SQRT1_2;
@@ -140,6 +145,7 @@ export function erfcinv(z: number): number {
  * @category Special functions
  */
 export function erfinv(y: number): number {
+  y = naNumber(y); // generated: na-normalize.mjs
   if (Number.isNaN(y) || y < -1 || y > 1) return NaN;
   const s = y < 0 ? -1 : 1;
   const a = Math.abs(y);
@@ -167,6 +173,8 @@ export function erfinv(y: number): number {
  * @category Special functions
  */
 export function perm(n: number, k: number): number {
+  n = naNumber(n); // generated: na-normalize.mjs
+  k = naNumber(k); // generated: na-normalize.mjs
   if (Number.isNaN(n) || Number.isNaN(k) || n < 0 || k < 0) return NaN;
   const intK = k === Math.floor(k);
   if (n === Math.floor(n) && intK && k > n) return 0;

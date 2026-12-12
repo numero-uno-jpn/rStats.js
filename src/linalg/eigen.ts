@@ -23,6 +23,8 @@
 // 2026-10-24 to 11-09 are fixes from the external reviews and issues (docs/review-logs) and API documentation,
 // made from R's output and the reports, not from R's source.
 
+// generated: na-normalize.mjs (import)
+import { naNumbers } from "../internal/missing.js";
 import { ldexp } from "../internal/summary.js";
 import { gebak, gebal } from "./balance.js";
 import { decompositionExponent, fromMat, newMat, requireSquare, toMat, type Mat, type MatrixInput } from "./matrix.js";
@@ -92,6 +94,7 @@ export interface EigenResult {
  */
 export function eigen(x: MatrixInput, options: EigenOptions = {}): EigenResult {
   checkOptions(options, EIGEN_KEYS, "eigen"); // generated: option-keys.mjs
+  x = naNumbers(x); // generated: na-normalize.mjs
   const a = toMat(x);
   requireSquare(a);
   if (a.nrow === 0) throw new RangeError("the matrix has zero dimension");

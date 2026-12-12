@@ -9,6 +9,8 @@
 // The function bodies were rewritten in the clean-room rewrite of 2026-12 (experiments/precleanroom-log.md, G3)
 // from R's help, the published definitions, the tests and the outputs of the earlier code, without its bodies.
 
+// generated: na-normalize.mjs (import)
+import { naNumbers, naOptions } from "../internal/missing.js";
 import { values, type NaRmOptions } from "./basic.js";
 import { ldexp, meanDD, mean as meanOf, scaleToUnit, standardDeviation } from "../internal/summary.js";
 import { median } from "./basic.js";
@@ -93,6 +95,7 @@ function checkType(type: number): void
 export function skewness(x: Sample, options: MomentOptions = {}): number
  {
    checkOptions(options, SKEWNESS_KEYS, "skewness"); // generated: option-keys.mjs
+   x = naNumbers(x); // generated: na-normalize.mjs
   const type = options.type ?? 3;
   const v = values(x, true)!;
   const n = v.length;
@@ -124,6 +127,7 @@ export function skewness(x: Sample, options: MomentOptions = {}): number
 export function kurtosis(x: Sample, options: MomentOptions = {}): number
  {
    checkOptions(options, KURTOSIS_KEYS, "kurtosis"); // generated: option-keys.mjs
+   x = naNumbers(x); // generated: na-normalize.mjs
   const type = options.type ?? 3;
   const v = values(x, true)!;
   const n = v.length;
@@ -157,6 +161,7 @@ export function kurtosis(x: Sample, options: MomentOptions = {}): number
 export function geometricMean(x: Sample, options: NaRmOptions = {}): number
  {
    checkOptions(options, GEOMETRIC_MEAN_KEYS, "geometricMean"); // generated: option-keys.mjs
+   x = naNumbers(x); // generated: na-normalize.mjs
   const v = values(x, options.naRm);
   if (v === undefined || v.length === 0) return NaN;
   let zero = false;
@@ -191,6 +196,7 @@ export function modes(x: Sample):
   /** How often each of them occurs (NaN when every value occurs once). */
   frequency: number;
 } {
+  x = naNumbers(x); // generated: na-normalize.mjs
   const counts = new Map<number, number>();
   for (let i = 0; i < x.length; i++) {
     const v = x[i]!;
@@ -229,6 +235,7 @@ export interface MeanADOptions {
 export function meanAD(x: Sample, options: MeanADOptions = {}): number
  {
    checkOptions(options, MEAN_AD_KEYS, "meanAD"); // generated: option-keys.mjs
+   x = naNumbers(x); // generated: na-normalize.mjs
   const v = values(x, true)!;
   const center = options.center ?? "mean";
   const c = center === "mean" ? meanOf(v) : center === "median" ? median(v) : center;
@@ -261,6 +268,7 @@ export interface CvOptions extends NaRmOptions {
 export function cv(x: Sample, options: CvOptions = {}): number
  {
    checkOptions(options, CV_KEYS, "cv"); // generated: option-keys.mjs
+   x = naNumbers(x); // generated: na-normalize.mjs
   const v = values(x, options.naRm);
   if (v === undefined) return NaN;
   const n = v.length;
@@ -325,6 +333,8 @@ export function scale(
   scale?: number[];
 } {
   checkOptions(options, SCALE_KEYS, "scale"); // generated: option-keys.mjs
+  x = naNumbers(x); // generated: na-normalize.mjs
+  options = naOptions(options, ["center", "scale"]); // generated: na-normalize.mjs
   const rows: number[][] =
     x.length > 0 && typeof x[0] !== "number" ? (x as readonly (readonly number[])[]).map((r) => Array.from(r)) : Array.from(x as Sample, (v) => [v]);
   const p = rows.length === 0 ? 0 : rows[0]!.length;

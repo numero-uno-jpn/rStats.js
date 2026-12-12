@@ -17,6 +17,8 @@
 //   p-values by permutation (each replicate one permutation of all the data with R's sample(), every dose's statistic
 //   from it, p = mean(|t*| >= |t|); the first dose's p-value is the two-sided normal one), as PMCMRplus.
 
+// generated: na-normalize.mjs (import)
+import { naNumbers } from "../internal/missing.js";
 import { qnorm, pnorm } from "../distributions/normal.js";
 import { qt } from "../distributions/t.js";
 import { rank, tieCounts } from "../internal/summary.js";
@@ -223,6 +225,7 @@ const ratioWarning = (r: number, i: number): string =>
  */
 export function williamsTest(x: Sample, g: readonly GroupLabel[], options: WilliamsTestOptions = {}): WilliamsTestResult {
   checkOptions(options, WILLIAMS_TEST_KEYS, "williamsTest"); // generated: option-keys.mjs
+  x = naNumbers(x); // generated: na-normalize.mjs
   const alternative = matchChoice(options.alternative, ["greater", "less"] as const);
   if (Array.from(x).some((v) => v === Infinity || v === -Infinity)) throw new RangeError("infinite values are not allowed");
   const d = layout(x, g);
@@ -314,6 +317,7 @@ function shirleyStatistics(all: readonly number[], n: readonly number[], m: numb
  */
 export function shirleyWilliamsTest(x: Sample, g: readonly GroupLabel[], options: ShirleyWilliamsTestOptions = {}): WilliamsTestResult {
   checkOptions(options, SHIRLEY_WILLIAMS_TEST_KEYS, "shirleyWilliamsTest"); // generated: option-keys.mjs
+  x = naNumbers(x); // generated: na-normalize.mjs
   let alternative = matchAlternative(options.alternative);
   let method = matchChoice(options.method, ["look-up", "boot"] as const);
   const nperm = options.nperm ?? 10000;

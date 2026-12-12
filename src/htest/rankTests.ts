@@ -17,6 +17,8 @@
 //   Technometrics 9, 1967); the sum over the first sample is standardised with the exact mean and variance of a linear
 //   rank statistic, E = m mean(a), V = m n / (N (N - 1)) sum (a_i - mean(a))^2, and compared with the normal.
 
+// generated: na-normalize.mjs (import)
+import { naNumbers } from "../internal/missing.js";
 import { pf1 } from "../distributions/f.js";
 import { pgamma1 } from "../distributions/gamma.js";
 import { pnorm, qnorm } from "../distributions/normal.js";
@@ -98,6 +100,7 @@ export function kruskalTest(x: Sample | readonly Sample[], g?: readonly GroupLab
 export function kruskalTest(formula: string, data: DataFrame, options?: TestNaActionOptions): ChisqStatTestResult;
 export function kruskalTest(x: Sample | readonly Sample[] | string, g?: readonly GroupLabel[] | DataFrame, options: TestNaActionOptions = {}): ChisqStatTestResult {
   checkOptions(options, KRUSKAL_TEST_KEYS, "kruskalTest"); // generated: option-keys.mjs
+  x = naNumbers(x); // generated: na-normalize.mjs
   if (typeof x === "string") {
     testNaFail(x, g as DataFrame, options.naAction, "kruskalTest");
     const d = kSampleData(x, g as DataFrame);
@@ -152,6 +155,7 @@ export function friedmanTest(y: readonly (readonly number[])[]): ChisqStatTestRe
 export function friedmanTest(formula: string, data: DataFrame, options?: TestNaActionOptions): ChisqStatTestResult;
 export function friedmanTest(y: readonly (readonly number[])[] | string, data?: DataFrame, options: TestNaActionOptions = {}): ChisqStatTestResult {
   checkOptions(options, FRIEDMAN_TEST_KEYS, "friedmanTest"); // generated: option-keys.mjs
+  y = naNumbers(y); // generated: na-normalize.mjs
   if (typeof y === "string") {
     testNaFail(y, data!, options.naAction, "friedmanTest");
     return friedmanTest(blockData(y, data!));
@@ -219,6 +223,7 @@ export function pageTest(
   if (typeof y !== "string" && isOptionsObject(groupsOrOptions)) checkOptions(groupsOrOptions, PAGE_TEST_KEYS, "pageTest"); // generated: option-keys.mjs
   if (isOptionsObject(blocks)) checkOptions(blocks, PAGE_TEST_KEYS, "pageTest"); // generated: option-keys.mjs
   checkOptions(maybeOptions, PAGE_TEST_KEYS, "pageTest"); // generated: option-keys.mjs
+  y = naNumbers(y); // generated: na-normalize.mjs
   let matrix: number[][];
   let options: PageTestOptions;
   if (typeof y === "string") {
@@ -309,6 +314,7 @@ export function pageTest(
  * @category Hypothesis tests
  */
 export function cochranQTest(y: readonly (readonly number[])[]): ChisqStatTestResult {
+  y = naNumbers(y); // generated: na-normalize.mjs
   if (y.some((r) => r.some((v) => !Number.isNaN(v) && v !== 0 && v !== 1))) throw new RangeError("the responses must be 0 or 1 (or NaN)");
   return { ...friedmanTest(y), method: "Cochran's Q test", statisticName: "Q" };
 }
@@ -355,6 +361,7 @@ export function quadeTest(y: readonly (readonly number[])[]): QuadeTestResult;
 export function quadeTest(formula: string, data: DataFrame, options?: TestNaActionOptions): QuadeTestResult;
 export function quadeTest(y: readonly (readonly number[])[] | string, data?: DataFrame, options: TestNaActionOptions = {}): QuadeTestResult {
   checkOptions(options, QUADE_TEST_KEYS, "quadeTest"); // generated: option-keys.mjs
+  y = naNumbers(y); // generated: na-normalize.mjs
   if (typeof y === "string") {
     testNaFail(y, data!, options.naAction, "quadeTest");
     return quadeTest(blockData(y, data!));
@@ -445,6 +452,7 @@ export function flignerTest(x: Sample | readonly Sample[], g?: readonly GroupLab
 export function flignerTest(formula: string, data: DataFrame, options?: TestNaActionOptions): ChisqStatTestResult;
 export function flignerTest(x: Sample | readonly Sample[] | string, g?: readonly GroupLabel[] | DataFrame, options: TestNaActionOptions = {}): ChisqStatTestResult {
   checkOptions(options, FLIGNER_TEST_KEYS, "flignerTest"); // generated: option-keys.mjs
+  x = naNumbers(x); // generated: na-normalize.mjs
   if (typeof x === "string") {
     testNaFail(x, g as DataFrame, options.naAction, "flignerTest");
     const d = kSampleData(x, g as DataFrame);
@@ -523,6 +531,8 @@ export function moodTest(x: Sample, y: Sample, options?: MoodTestOptions): HTest
 export function moodTest(formula: string, data: DataFrame, options?: MoodTestOptions): HTest;
 export function moodTest(x: Sample | string, y: Sample | DataFrame, options: MoodTestOptions = {}): HTest {
   checkOptions(options, MOOD_TEST_KEYS, "moodTest"); // generated: option-keys.mjs
+  x = naNumbers(x); // generated: na-normalize.mjs
+  y = naNumbers(y); // generated: na-normalize.mjs
   if (typeof x === "string") {
     testNaFail(x, y as DataFrame, options.naAction, "moodTest");
     const d = twoGroupData(x, y as DataFrame);

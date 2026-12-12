@@ -715,7 +715,8 @@ function parseRawDictionary(input: Uint8Array, littleEndian: boolean, maxColumns
     }
   }
 
-  if (!terminated) throw savSyntax("SPSS SAV: dictionary termination record 999 was not found.", "MISSING_DICTIONARY_TERMINATOR", offset, "dictionary", dictionaryRecord);
+  // A file with no dictionary record at all has record 0, which is not a valid record number (experiments/debug144-log.md I1).
+  if (!terminated) throw savSyntax("SPSS SAV: dictionary termination record 999 was not found.", "MISSING_DICTIONARY_TERMINATOR", offset, "dictionary", dictionaryRecord > 0 ? dictionaryRecord : undefined);
   return { variables, valueLabelSets, info, dataStart: offset };
 }
 
@@ -931,6 +932,17 @@ function applyValueLabels(
   highestBits: bigint,
   floatingRep: number
 ): void {
+  // where each value is in a variable's valueLabelList: a linear merge, same result as findIndex (experiments/debug144-log.md I8)
+  const positions = new Map<ParsedVariable, Map<number | string, number>>();
+  const positionsOf = (variable: ParsedVariable): Map<number | string, number> => {
+    let at = positions.get(variable);
+    if (!at) {
+      at = new Map();
+      variable.valueLabelList.forEach((old, i) => { if (!at!.has(old.value) && !Number.isNaN(old.value)) at!.set(old.value, i); });
+      positions.set(variable, at);
+    }
+    return at;
+  };
   for (const set of sets) {
     const byDictionaryIndex = new Map(variables.map((variable) => [variable.dictionaryIndex, variable]));
     const associated = set.variableIndices.map((index) => {
@@ -965,10 +977,15 @@ function applyValueLabels(
     }
     for (const variable of associated) {
       Object.assign(variable.valueLabels, labels);
+      const where = positionsOf(variable);
       for (const item of list) {
-        const at = variable.valueLabelList.findIndex((old) => old.value === item.value);
-        if (at >= 0) variable.valueLabelList[at] = item;
-        else variable.valueLabelList.push(item);
+        const at = where.get(item.value);
+        if (at !== undefined) variable.valueLabelList[at] = item;
+        else {
+          // (NaN is never found, as with findIndex and ===)
+          if (!Number.isNaN(item.value)) where.set(item.value, variable.valueLabelList.length);
+          variable.valueLabelList.push(item);
+        }
       }
     }
   }

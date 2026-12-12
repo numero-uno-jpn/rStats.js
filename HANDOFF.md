@@ -5,35 +5,36 @@
 grep で節を探し、全体を読まない)。版の中身は CHANGELOG.md、R との違いは differences/ (docs/differences-from-r.md)、計画は
 ROADMAP.md、作業の細かい記録は experiments/*-log.md。
 
-## 今の状態 (2026-12-12、セッション 74 の終わり)
+## 今の状態 (2026-12-12、セッション 76: デバッグの段階、1.44.1 を公開中)
 
-- **公開済みの最新: 1.44.0** (main 88045d55、タグ v1.44.0、npm 承認済み、2026-12-12)。標本サイズと検出力: TrialSize の
-  比較試験 13 関数と McNemar、WebPower の `wpRmanova`・`wpCorrelation`、`selectionDesign`。R と 5370 件 (oracle/ssize144.R)
-  と網羅の配列 (新しい分野 ssize、1962 件) で照合。差異 D1450〜D1455 と D0163 の拡張。手引き 15 章 (EZR・ReactiveStat の
-  メニューとの対応表)。同じ版で: pbeta の a が大きく b が 1.4・1.8 の近く (最大 3e-9) の修正、/format の型の辞書 (t 検定の
-  式の形の名前が 7 言語で訳されなかった、1.39.0 から)、文書の整備 (JS 開発者向けの手引き・API の表紙・accuracy・formulas・
-  README、日本語の用語の統一: 欠測値・形状パラメータ・事前の重み・作業用の重み・一致の限界・尺度化された残差)、差異の表の
-  生成の修正 (縦棒の隣のコード)。作業ブランチは archive/ssize-1.44。Issue はなし。記録は experiments/ssize144-log.md、
-  仕様は oracle/ssize144-behaviour.md (Choices 1〜11、EZR は覆う範囲の参考で同じ数は出さない: ユーザーの決定)。
-  - 公開後の確認済み: レジストリの latest、jsDelivr の 95 ファイル (入口 19・chunk 76) が手元の build とバイト単位で同一、
-    Pages の API (英日、新しい関数のページと訳) と手引き 15 章 (英日)、公開中のデモ (1.44.0 を読み込み、エラー 0、R との比較
-    492 例すべて合格、新しい 3 例も)。
-  - 公開の前の独立コードレビュー 1 回 (5 件、すべて私が修正: mcnemarSampleSize の水準の判定、selectionDesign の 1001 群超と
-    n の上限 2^24、生存の γT0 の溢れ、/format の改行と prototype、TSDoc の値とエラー文)。試験は Node 24 全体・Node 22 全体
-    (既知の precleanroomBits 4 件のみ)・Linux x86_64 (formatAll の doc の例は esbuild がエミュレーションで止まる既知の事情)。
-  - 照合のイメージ `rstats-oracle-amd64:4.6.2` は TrialSize・WebPower 入りに更新済み (旧は `4.6.2-pre144`、値は不変を確認)。
-  - 手元に残っているもの (消すかはユーザーに聞く): dev/ssize-1.44 (worktree `.claude/worktrees/ssize144`)、dev/na-1.43
-    (worktree `.claude/worktrees/agent-aaacebacd74322d35`)、dev/mass-reports (メインのチェックアウト)、dev/na-guide14
-    (worktree `.claude/worktrees/guide14`)。
+- **機能追加の段階は 1.44.0 で終了** (ユーザーの決定 2026-12-12)。今は「バグを探してつぶし、信頼性を客観的に示す」段階。
+  計画は ~/.claude/plans/fancy-fluttering-nova.md、記録はすべて **experiments/debug144-log.md** (決定・所見・修正の経緯を時系列で。
+  まずここの末尾を読む)。
+- **1.44.1** (デバッグの最初の版、新しい関数なし): 独立レビュー 4 分野 (M・I・E・S) と公開前の差分のレビュー (D1〜D4)、契約の監査
+  (null = 欠損、分布の母数の null、空の入力の F4)、NIST (F1) の修正。CHANGELOG の 1.44.1、信頼性のページ docs/reliability.md
+  (英日、数は `node scripts/reliability.mjs`)、公開後の誤りの台帳 reliability/bugs.json (59 件)。公開の記録は公開の後にここへ書く。
+- 道具 (すべてコミット済み): 全体の試験の行の網羅率 `node scripts/fuzz-branches.mjs --all` (briefs/debug/coverage.json、98.1%)、
+  R を使わない契約の試験 `node scripts/contract-run.mjs <dir>` と `scripts/contract-summary.mjs` (test/helpers/contract.ts:
+  入力の書き換え・決定性・NA の行・重み 0・短い列・空・null と NaN・エンジンのエラー・遅さ)、NIST StRD 58 データの照合
+  (test/nist.test.ts、下限 test/fixtures/nist/floors.json、R 側 scripts/nist-r.mjs)、独立レビューの依頼文の雛形
+  briefs/debug/review-prompt.md、公開後のバグの台帳 reliability/bugs.json と信頼性のページの数の生成 scripts/reliability.mjs。
+- 手元に残っているもの (消すかはユーザーに聞く):
+  dev/ssize-1.44 (worktree `.claude/worktrees/ssize144`)、dev/na-1.43 (worktree `.claude/worktrees/agent-aaacebacd74322d35`)、
+  dev/mass-reports、dev/na-guide14 (worktree `.claude/worktrees/guide14`)、dev/debug-1.44.x (1.44.1 の作業ブランチ)。
+- 試験 (1.44.1 の公開前): Node 24・Node 22 の全体の試験は通過 (Node 22 は既知の precleanroomBits の 4 件だけ)。Linux x86_64 は
+  今回の退行の試験・生存時間・arima の 8 ファイル。
+- 注意: `node scripts/fuzz-coverage.mjs --write-factors` は人の書いた $comment を消し、関係のないファイルも書き換える (使ったら
+  git で戻す)。src の条件式を足すと網羅の「群」が変わり fuzzCoverage.test.ts が落ちることがある (factors/<分野>.json の
+  groupsEdited で据え置く。F4 のスプラインの例)。
 
 ## 次にやること
 
-1. 次の版は未定 (新しいセッションで範囲を決める)。候補は ROADMAP の「次の予定」: nlme の `gls`・`lme`、boot、mgcv の `gam`
-   (順番は未定)、G*Power の全範囲 (ReactiveStat の次の目標)、car の `Anova` の glm への対応、survey の `svyglm` の負の二項 (D1418)。
-2. 欠損値の 7 件の外部の読み手の答え (`experiments/na143-chatgpt-answer.md`、2026-12-11 に受け取り、R で確認済み) をもとに、
-   報告の判断 (D1431・D1440・D1441・D1442・D1445・D1449。答えの順位: dm.test → JT → lda → fft → runmed → cor) と
-   na.interp の実装・照合 (D1444)。
-3. その後の候補: D1443 系列の端の NA、D1447・D1448 (重み 0 の行)、nlme・boot・mgcv など。
+1. 1.44.1 の公開の後: HANDOFF に公開の記録、`archive/debug-1.44.1` に push、手元の作業ブランチを消すかはユーザーに聞く。
+2. 1.44.2 以降: 独立レビューを CSV の読み込み → 混合モデル → 回帰の各関数 → メタ分析 → /format の順に (2 分野続けて確認済みの
+   誤りが 0 なら止める)。1 分野あたりレビューと修正で約 40 万 token。依頼文は briefs/debug/review-prompt.md。
+3. 記録だけの候補: 0/1/2 の状態を R の Surv は 1/2 とみて 0 を NA にし警告、rStats.js は survSplit も Surv の読み方も直さない
+   (Surv 全体で見る)。契約の監査の残り (na-row・length-mismatch-silent・zero-weight の所見の仕分けは未了、
+   experiments/debug144-contract4)。
 
 ## ユーザーがすること (待ち)
 
@@ -42,10 +43,10 @@ ROADMAP.md、作業の細かい記録は experiments/*-log.md。
   R072 theta.* が fit の prior weights を使わない、R073 theta.md が根のないとき 0、R074 `theta.ml(limit = 1)` のエラー、
   R075 0 < y < 1 の逸脱度。送ったら `node scripts/differences.mjs report submit R071 --on YYYY-MM-DD --channel email` (R071〜R076 の各件)。
 
-## 残っている候補 (ROADMAP にも)
+## 残っている候補 (機能追加は 1.44.0 で終了: 記録のみ)
 
-- nlme の `gls`・`lme`、boot、mgcv の `gam` (2026-12-04 の計画の残り、順番は未定)。car の `Anova` の glm への対応。survey の
-  `svyglm` の負の二項 (D1418)。format の family の行を R のように `Negative Binomial(theta)` と書くか (推奨: 今のまま)。
+- nlme の `gls`・`lme`、boot、mgcv の `gam`、G*Power の全範囲、car の `Anova` の glm への対応、survey の `svyglm` の負の二項
+  (D1418)。実際の利用先 (ReactiveStat、rStats.cpp) が必要としたときだけ足す (2026-12-12 の相談)。
 
 ## 作業の手順と道具
 

@@ -5,6 +5,8 @@
 // cluster. The width rules of cluster's silhouette where the definition leaves them open (0 when a = b = 0, NA for one
 // cluster or as many clusters as observations, the summary's order of the clusters) come from experiments
 // (experiments/cluster138-log.md). Written for rStats.js (no ported code).
+// generated: na-normalize.mjs (import)
+import { naNumbers } from "../internal/missing.js";
 import type { DistResult } from "./dist.js";
 import { mean as meanOf } from "../internal/summary.js";
 import { quantile } from "../descriptive/quantile.js";
@@ -55,6 +57,7 @@ export interface SilhouetteResult {
  * ```
  */
 export function silhouette(clusters: readonly number[], d: DistResult): SilhouetteResult | null {
+  clusters = naNumbers(clusters); // generated: na-normalize.mjs
   if (!Array.isArray(clusters) && !ArrayBuffer.isView(clusters)) throw new TypeError("clusters must be an array of integer codes");
   const n = clusters.length;
   if (d === null || typeof d !== "object" || !Array.isArray(d.values) || typeof d.size !== "number") {

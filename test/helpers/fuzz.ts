@@ -21,6 +21,7 @@ import { expect } from "vitest";
 import { setWarningHandler } from "../../src/index.js";
 import { compareCall, rNumber, type CompareOptions, type Fields, type RCall } from "./degenerate.js";
 import { experimentR } from "./experimentFixture.js";
+import { contractAudit, decodeMissingAsNull, recordDecoded } from "./contract.js";
 import { metamorphicAudit } from "./metamorphic.js";
 
 /** One recorded case. */
@@ -114,7 +115,14 @@ export interface KnownFuzz {
 }
 
 /** Numbers of a recorded vector (R's NA and NaN as NaN). */
-export const nums = (v: unknown): number[] => (v === null || v === undefined ? [] : [v].flat(Infinity).map(rNumber));
+export const nums = (v: unknown): number[] => {
+  const raw = v === null || v === undefined ? [] : [v].flat(Infinity);
+  // (the contract audit's property null-vs-nan passes a missing value as null: test/helpers/contract.ts)
+  const a = decodeMissingAsNull() ? raw.map((e) => (e === null || e === "NA" ? (null as unknown as number) : rNumber(e))) : raw.map(rNumber);
+  // (the contract audit checks that the call does not change the arrays it was given: test/helpers/contract.ts)
+  recordDecoded(a);
+  return a;
+};
 
 /** A matrix recorded by rows with its number of rows. */
 export function rows(v: unknown, nrow: number): number[][] {
@@ -390,6 +398,26 @@ export function checkFuzz(experiment: string, calls: Record<string, FuzzCall>, k
     }
   }
   setWarningHandler(() => undefined);
+  // FUZZ_CONTRACT=<file>: the contract audit without R instead of the comparison (test/helpers/contract.ts)
+  if (process.env.FUZZ_CONTRACT) {
+    const all = fuzzCases(experiment);
+    const audited = contractAudit(experiment, all, (fn) => {
+      const f = calls[fn];
+      return f === undefined ? undefined : {
+        call: f.call,
+        opts: (o) => camelOptions(o, f.keepStrings),
+        // (some tables keep the raw options of the case in their `options` or `prepareR` function, called as checkFuzz does)
+        before: (c) => {
+          if (typeof f.options === "function") f.options(c as FuzzCase);
+          f.prepareR?.(c as FuzzCase);
+        },
+      };
+    }, process.env.FUZZ_CONTRACT, { perFunction: Number(process.env.FUZZ_CONTRACT_N ?? 10) }, part?.select as ((c: unknown) => boolean) | undefined);
+    // (every function counted, so that the tests' checks that each was reached still hold)
+    for (const c of all) if (part === undefined || part.select(c)) audited[c.fn] ??= 1;
+    setWarningHandler(null);
+    return audited;
+  }
   // FUZZ_METAMORPHIC=<file>: the audit of invariance without R instead of the comparison (test/helpers/metamorphic.ts)
   if (process.env.FUZZ_METAMORPHIC) {
     const cases = fuzzCases(experiment).filter((c) => part === undefined || part.select(c));

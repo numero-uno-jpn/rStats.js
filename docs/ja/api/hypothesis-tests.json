@@ -5400,9 +5400,9 @@
     "ja": "{@link TTOSTResult} を参照してください。"
   },
   "tTOST#@throws": {
-    "hash": "073bc4c73e15",
-    "en": "TypeError without bounds, for options of the wrong type, or for samples that are not arrays of numbers\n  (`null` or strings in them); RangeError for infinite values, alpha outside (0, 0.5), bounds that are not finite or\n  in the wrong order, an unknown choice, or fewer than 2 observations in a sample; Error where the t test has too\n  few observations or the data are essentially constant.",
-    "ja": "限界がない場合、オプションの型が誤っている場合、または数値の配列でない標本 (`null` や文字列を含むもの) の場合は TypeError。\n  無限大の値、alpha が (0, 0.5) の外、有限でない限界や順序が逆の限界、未知の選択肢、\n  標本の観測値が 2 つ未満の場合は RangeError。\n  t 検定の観測値が少なすぎる場合、またはデータがほぼ定数の場合は Error。"
+    "hash": "38bba2baa445",
+    "en": "TypeError without bounds, for options of the wrong type, or for samples that are not arrays of numbers\n  (strings or booleans in them; `null` and `undefined` are missing values, as NaN); RangeError for infinite values, alpha outside (0, 0.5), bounds that are not finite or\n  in the wrong order, an unknown choice, or fewer than 2 observations in a sample; Error where the t test has too\n  few observations or the data are essentially constant.",
+    "ja": "限界がない場合、オプションの型が誤っている場合、または数値の配列でない標本の場合は TypeError\n  (文字列や真偽値を含むもの。`null` と `undefined` は NaN と同じく欠測値です)。無限大の値、alpha が (0, 0.5) の外、有限でない限界や\n  順序が逆の限界、未知の選択肢、標本の観測値が 2 つ未満の場合は RangeError。t 検定の観測値が少なすぎる場合、\n  またはデータがほぼ定数の場合は Error。"
   },
   "tTOST#summary": {
     "hash": "427305fd7bdc",

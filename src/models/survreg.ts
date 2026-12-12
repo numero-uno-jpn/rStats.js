@@ -1,6 +1,8 @@
 // Parametric accelerated-failure-time regression (survival::survreg behaviour).
 // Written for rStats.js (no ported code), from oracle/survreg-behaviour.md and
 // Kalbfleisch & Prentice (2002), chapters 2-3; Escobar & Meeker (1992).
+// generated: na-normalize.mjs (import)
+import { naNumbers, naOptions } from "../internal/missing.js";
 import { cholSolveLdl as cholSolve } from "../internal/denseHelpers.js";
 import { pnorm, qnorm } from "../distributions/normal.js";
 import { dt, pt, qt } from "../distributions/t.js";
@@ -10,10 +12,12 @@ import { reported, unreported } from "../internal/warnings.js";
 import type { DataFrame } from "./modelFrame.js";
 import type { ContrastName } from "./modelMatrix.js";
 import { formulaInfoOf, predictionMatrix, type FormulaModelInfo } from "./formulaPredict.js";
-import { attachSurvInfo, strataNamesOf, survFrame, survInfoOf, type SurvFormulaInfo } from "./survivalFormula.js";
+import { attachSurvInfo, levelsOf, strataNamesOf, survFrame, survInfoOf, type SurvFormulaInfo } from "./survivalFormula.js";
+import type { Value } from "./formulaExpr.js";
+import { numberLevels } from "../internal/levels.js";
 import { ldexpWide, scaleToUnit } from "../internal/summary.js";
 import { checkedDot } from "../linalg/dot.js";
-import { midpoint } from "../internal/extremes.js";
+import { maxOf, midpoint, minOf } from "../internal/extremes.js";
 import { type NaActionOptions, type NaActionResult, padOut, padPrediction, withNaAction } from "./naAction.js";
 import { failBeforeFit } from "./naFail.js";
 import { withoutNaAction } from "./naAction.js";
@@ -441,7 +445,7 @@ function inv(a: number[][]): number[][] {
     for (let i = k + 1; i < n; i++) if (Math.abs(aug[i]![k]!) > Math.abs(aug[p]![k]!)) p = i;
     if (
       !Number.isFinite(aug[p]![k]!) ||
-      Math.abs(aug[p]![k]!) <= 1e-13 * Math.max(Number.MIN_VALUE, ...a.map((r, i) => Math.abs(r[i] ?? 0)))
+      Math.abs(aug[p]![k]!) <= 1e-13 * Math.max(Number.MIN_VALUE, maxOf(a.map((r, i) => Math.abs(r[i] ?? 0))))
     )
       throw new Error("singular information matrix");
     [aug[k], aug[p]] = [aug[p]!, aug[k]!];
@@ -611,7 +615,7 @@ function fitCore(
     for (let i = 0; i < y.length; i++) {
       const { g, si, wi } = rowsOf[i]!;
       const lw = log2Of(wi),
-        xMax = Math.max(0, ...design[i]!.map((x) => log2Of(x)));
+        xMax = Math.max(0, maxOf(design[i]!.map((x) => log2Of(x))));
       for (const x of si) {
         topU = Math.max(topU, lw + log2Of(x));
         topB = Math.max(topB, lw + 2 * log2Of(x));
@@ -885,6 +889,10 @@ export function survreg(
   if (isOptionsObject(x)) checkOptions(nestedOptions(x, "control"), SURVREG_CONTROL_KEYS, "survreg", "control"); // generated: option-keys.mjs
   checkOptions(options, SURVREG_KEYS_3, "survreg"); // generated: option-keys.mjs
   checkOptions(nestedOptions(options, "control"), SURVREG_CONTROL_KEYS, "survreg", "control"); // generated: option-keys.mjs
+  time = naNumbers(time); // generated: na-normalize.mjs
+  x = naOptions(x, ["init"]); // generated: na-normalize.mjs
+  x = naNumbers(x); // generated: na-normalize.mjs
+  options = naOptions(options, ["time2", "weights", "offset", "init"]); // generated: na-normalize.mjs
   if (typeof time === "string")
     return survregFormula(time, event as DataFrame, (Array.isArray(x) ? {} : x) as SurvregFormulaOptions);
   return survregArrays(
@@ -986,6 +994,13 @@ function survregArrays(
   x: readonly (readonly number[])[] = [],
   options: SurvregOptions = {},
 ): SurvregResult {
+  // null and undefined are missing as NaN is (experiments/debug144-log.md S3)
+  const na = <T,>(v: T): T | number => (v == null ? NaN : v);
+  time = Array.from(time, na) as number[];
+  if (event !== undefined) event = Array.from(event, na);
+  x = x.map((r) => Array.from(r, na) as number[]);
+  options = { ...options };
+  for (const k of ["time2", "weights", "offset"] as const) if (options[k] !== undefined) options[k] = Array.from(options[k], na) as number[];
   const e = responseExponent(time, options);
   if (e === 0) return survregArraysAsIs(time, event, x, options);
   const down = (v: number): number => ldexpWide(v, -e);
@@ -1044,6 +1059,30 @@ function responseUnscaled(f: SurvregResult, e: number): SurvregResult {
     };
   }
   return out;
+}
+
+/** A stratum label given as null, undefined or NaN is missing (experiments/debug144-log.md S3) */
+const isMissingStratum = (v: unknown): boolean => v == null || (typeof v === "number" && Number.isNaN(v));
+
+/**
+ * The strata of the rows kept: their levels (one value each) in the order the formula form gives a factor's levels
+ * (levelsOf: numbers by value, logicals FALSE then TRUE, other labels as text), and each row's level index
+ * (experiments/debug144-log.md S4, S11)
+ */
+function strataOfRows(values: readonly (string | number | boolean)[]): { levels: (string | number | boolean)[]; codes: number[] } {
+  const value: Value = values.every((v) => typeof v === "number")
+    ? { k: "num", v: values as number[] }
+    : values.every((v) => typeof v === "boolean")
+      ? { k: "lgl", v: values as boolean[] }
+      : { k: "str", v: values.map(String) };
+  const { levels, codes } = levelsOf(value);
+  // each level's value: that of its first row (for numbers, the level's value: numbers of the same 15-digit text are one)
+  const shown = value.k === "num" ? numberLevels(values as number[]) : values;
+  const out = new Array<string | number | boolean>(levels.length);
+  codes.forEach((c, i) => {
+    if (out[c] === undefined) out[c] = shown[i]!;
+  });
+  return { levels: out, codes };
 }
 
 function survregArraysAsIs(
@@ -1119,10 +1158,6 @@ function survregArraysAsIs(
   const addWarning = (s: string) => {
     if (!dataWarnings.includes(s)) dataWarnings.push(s);
   };
-  const lev = [...new Set(strataIn.map(String))].sort(),
-    sidAll = strataIn.map((v) => lev.indexOf(String(v))),
-    sid: number[] = [];
-  if (fixed !== undefined && lev.length > 1) throw new Error("The scale argument is not valid with multiple strata");
   for (let i = 0; i < n0; i++) {
     const xi = x.length === 0 ? [] : Array.from(x[i]!);
     const missingTime =
@@ -1138,7 +1173,7 @@ function survregArraysAsIs(
       (type !== "interval2" && Number.isNaN(events[i]!)) ||
       Number.isNaN(weights[i]!) ||
       Number.isNaN(offset[i]!) ||
-      Number.isNaN(strataIn[i] as number) ||
+      isMissingStratum(strataIn[i]) ||
       xi.some(Number.isNaN)
     )
       continue;
@@ -1241,8 +1276,11 @@ function survregArraysAsIs(
     ww.push(weights[i]!);
     oo.push(offset[i]!);
     xx.push(xi);
-    sid.push(sidAll[i]!);
   }
+  // the strata of the rows kept (experiments/debug144-log.md S4), ordered as the formula form orders a factor (S11)
+  const { levels: strataValues, codes: sid } = strataOfRows(rows.map((i) => strataIn[i]!));
+  const lev = strataValues.map(String);
+  if (fixed !== undefined && lev.length > 1) throw new Error("The scale argument is not valid with multiple strata");
   if (rows.length === 0) throw new Error("initial iteration failed (use starting estimates?)");
   if (!st.some((s) => s === 1 || s === 3)) throw new Error("initial iteration failed (use starting estimates?)");
   if (yy.some((v) => !Number.isFinite(v))) throw new Error("initial iteration failed (use starting estimates?)");
@@ -1256,7 +1294,7 @@ function survregArraysAsIs(
   const sw = ww.reduce((a, b) => a + b, 0),
     mean = centers.reduce((a, b, i) => a + b * ww[i]!, 0) / sw;
   const variance = centers.reduce((a, b, i) => a + ww[i]! * (b - mean) ** 2, 0) / sw;
-  const centerRange = Math.max(...centers) - Math.min(...centers);
+  const centerRange = maxOf(centers) - minOf(centers);
   const vd =
     d === "extreme" || d === "weibull" || d === "exponential" || d === "rayleigh"
       ? variance / 1.64
@@ -1436,7 +1474,7 @@ function survregArraysAsIs(
     coefNames: tableNames.slice(0, p),
     scale: scales,
     table: { value: values, se: seAll, z: zAll, p: pAll },
-    strataLevels: lev.map((s) => strataIn.find((v) => String(v) === s)!),
+    strataLevels: strataValues,
     hasOffset: options.offset !== undefined,
     icoef: fixed === undefined || rows.length === 1 ? nullFit.b.slice() : [nullFit.b[0]!, Math.log(fixed)],
     var: varmat,
@@ -1500,6 +1538,7 @@ export function survregPredict(
   options: SurvregPredictOptions = {},
 ): number[] | number[][] | SurvregPredictionResult {
   checkOptions(options, SURVREG_PREDICT_KEYS, "survregPredict"); // generated: option-keys.mjs
+  options = naOptions(options, ["p", "newX", "newOffset"]); // generated: na-normalize.mjs
   if (options.newdata !== undefined) {
     // a fit from a formula: the model matrix and the strata of the new data (its calls reuse the fit's state)
     const { newdata, ...rest } = options;
@@ -1518,9 +1557,10 @@ export function survregPredict(
     return survregPredict(fit, o);
   }
   const type = options.type ?? "lp",
-    X = options.newX === undefined ? fit.x : options.newX.map((r) => (fit.intercept ? [1, ...r] : Array.from(r))),
+    // a null or undefined value of newX or newOffset is missing, as NaN (experiments/debug144-log.md S3)
+    X = options.newX === undefined ? fit.x : options.newX.map((r) => (fit.intercept ? [1, ...r] : Array.from(r)).map((v) => v ?? NaN)),
     off = fit.hasOffset
-      ? (options.newOffset ?? (options.newX === undefined ? fit.offset : Array(X.length).fill(0)))
+      ? (options.newOffset?.map((v) => v ?? NaN) ?? (options.newX === undefined ? fit.offset : Array(X.length).fill(0)))
       : Array(X.length).fill(0);
   if (off.length !== X.length) throw new RangeError("variable lengths differ (found for 'newOffset')");
   const lev = fit.strataLevels.map(String),
@@ -1558,7 +1598,8 @@ export function survregPredict(
         ? pred.map((v) => (v as number[])[0]!)
         : (pred as number[][])
       : (pred as number[]);
-  if (!options.seFit) return fitValue;
+  // padded with or without seFit (experiments/debug144-log.md S5)
+  if (!options.seFit) return padPrediction(fit, options.newX, fitValue);
   const se = X.map((r, i) => {
     if (r.some(Number.isNaN)) return type === "quantile" || type === "uquantile" ? ps.map(() => NaN) : NaN;
     const eta =

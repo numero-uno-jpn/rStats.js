@@ -102,7 +102,24 @@ function parseAsciiInteger(bytes: Uint8Array, start: number, length: number, nam
   return value;
 }
 
-function inferRowCount(data: Uint8Array, rowLength: number, fewest: boolean): { rows: number; ambiguous: boolean } {
+/** Whether `rows` rows of `rowLength` bytes fill `data` up to less than one record of blank padding. */
+function fitsRows(data: Uint8Array, rowLength: number, rows: number): boolean {
+  const used = rows * rowLength;
+  const padding = data.length - used;
+  if (padding < 0 || padding >= RECORD_SIZE) return false;
+  for (let i = used; i < data.length; i++) if (data[i] !== 0x20) return false;
+  return true;
+}
+
+function inferRowCount(data: Uint8Array, rowLength: number, fewest: boolean, declared: number | undefined): { rows: number; ambiguous: boolean } {
+  // The count declared in the OBSV8 header: fewer complete rows is a cut file; it also settles an ambiguous end that
+  // would be an error ("fewest" keeps haven's reading, D1374) (experiments/debug144-log.md I2).
+  if (declared !== undefined) {
+    if (declared * rowLength > data.length) {
+      throw new BinaryFormatRangeError(`SAS XPORT V8: the header declares ${declared} observations but the data holds fewer.`, { format: "SAS XPORT V8", code: "TRUNCATED_OBSERVATION_DATA", section: "observation-data" });
+    }
+    if (!fewest && fitsRows(data, rowLength, declared)) return { rows: declared, ambiguous: false };
+  }
   const candidates: number[] = [];
   const max = Math.floor(data.length / rowLength);
   const min = Math.max(0, Math.ceil((data.length - (RECORD_SIZE - 1)) / rowLength));
@@ -273,12 +290,15 @@ export function readXptV8(
     }
   }
 
-  assertRecord(input, nextRecord, OBSERVATION_HEADER);
+  const observationHeader = assertRecord(input, nextRecord, OBSERVATION_HEADER);
+  // Bytes 48-62 of the OBSV8 header hold the observation count; blank or non-numeric means none (experiments/debug144-log.md I2).
+  const declaredText = ascii(observationHeader.subarray(48, 63)).trim();
+  const declaredRows = /^\d+$/.test(declaredText) && Number.isSafeInteger(Number(declaredText)) ? Number(declaredText) : undefined;
   const dataStart = (nextRecord + 1) * RECORD_SIZE;
   const data = input.subarray(dataStart);
   if (data.length % RECORD_SIZE !== 0) throw new BinaryFormatRangeError("SAS XPORT V8: data section is not record-aligned.", { format: "SAS XPORT V8", code: "UNALIGNED_OBSERVATION_DATA", offset: dataStart + data.length - (data.length % RECORD_SIZE), section: "observation-data" });
 
-  const inferred = options.rowCount === undefined ? inferRowCount(data, rowLength, options.ambiguousRows === "fewest") : null;
+  const inferred = options.rowCount === undefined ? inferRowCount(data, rowLength, options.ambiguousRows === "fewest", declaredRows) : null;
   const rowCount = inferred ? inferred.rows : options.rowCount!;
   if (!Number.isSafeInteger(rowCount) || rowCount < 0) throw new TypeError("rowCount must be a nonnegative safe integer.");
   if (rowCount > maxRows) throw new BinaryFormatRangeError(`SAS XPORT V8: row count exceeds limit ${maxRows}.`, { format: "SAS XPORT V8", code: "ROW_LIMIT", section: "observation-data" });

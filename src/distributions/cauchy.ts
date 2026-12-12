@@ -10,6 +10,8 @@
 // 2026-10-24 to 11-09 are fixes from the external reviews and issues (docs/review-logs) and API documentation,
 // made from R's output and the reports, not from R's source.
 
+// generated: na-normalize.mjs (import)
+import { naNumber, naNumbers, naOptions } from "../internal/missing.js";
 import { vectorize, type Vectorizable, type VectorResult } from "../internal/vectorize.js";
 import { type DensityOptions, type TailOptions } from "../internal/dpq.js";
 import type { LocationScaleParams } from "./logistic.js";
@@ -198,6 +200,8 @@ export function qcauchy1(p: number, location: number, scale: number, lowerTail: 
  */
 export function dcauchy<T extends Vectorizable>(x: T, options: LocationScaleParams & DensityOptions = {}): VectorResult<T> {
   checkOptions(options, DCAUCHY_KEYS, "dcauchy"); // generated: option-keys.mjs
+  x = naNumbers(naNumber(x)); // generated: na-normalize.mjs
+  options = naOptions(options, [], ["location", "scale"]); // generated: na-normalize.mjs
   const { location = 0, scale = 1, log = false } = options;
   return vectorize(x, (v) => dcauchy1(v, location, scale, log));
 }
@@ -219,6 +223,8 @@ export function dcauchy<T extends Vectorizable>(x: T, options: LocationScalePara
  */
 export function pcauchy<T extends Vectorizable>(q: T, options: LocationScaleParams & TailOptions = {}): VectorResult<T> {
   checkOptions(options, PCAUCHY_KEYS, "pcauchy"); // generated: option-keys.mjs
+  q = naNumbers(naNumber(q)); // generated: na-normalize.mjs
+  options = naOptions(options, [], ["location", "scale"]); // generated: na-normalize.mjs
   const { location = 0, scale = 1, lowerTail = true, logP = false } = options;
   return vectorize(q, (v) => pcauchy1(v, location, scale, lowerTail, logP));
 }
@@ -240,6 +246,8 @@ export function pcauchy<T extends Vectorizable>(q: T, options: LocationScalePara
  */
 export function qcauchy<T extends Vectorizable>(p: T, options: LocationScaleParams & TailOptions = {}): VectorResult<T> {
   checkOptions(options, QCAUCHY_KEYS, "qcauchy"); // generated: option-keys.mjs
+  p = naNumbers(naNumber(p)); // generated: na-normalize.mjs
+  options = naOptions(options, [], ["location", "scale"]); // generated: na-normalize.mjs
   const { location = 0, scale = 1, lowerTail = true, logP = false } = options;
   return vectorize(p, (v) => qcauchy1(v, location, scale, lowerTail, logP));
 }

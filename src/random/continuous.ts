@@ -8,6 +8,8 @@
 // 2026-10-24 to 11-09 are fixes from the external reviews and issues (docs/review-logs) and API documentation,
 // made from R's output and the reports, not from R's source.
 
+// generated: na-normalize.mjs (import)
+import { naNumber, naOptions } from "../internal/missing.js";
 import { expRand, normRand, unifRand } from "./rng.js";
 import { generate } from "./common.js";
 import { ddExp } from "../internal/ddexp.js";
@@ -42,6 +44,8 @@ const RWEIBULL_KEYS = ["scale"] as const;
  */
 export function runif(n: number, options: { min?: number; max?: number } = {}): number[] {
   checkOptions(options, RUNIF_KEYS, "runif"); // generated: option-keys.mjs
+  n = naNumber(n); // generated: na-normalize.mjs
+  options = naOptions(options, [], ["min", "max"]); // generated: na-normalize.mjs
   const { min = 0, max = 1 } = options;
   return generate(n, () => {
     if (!Number.isFinite(min) || !Number.isFinite(max) || max < min) return NaN;
@@ -83,6 +87,8 @@ export function rnorm1(mean: number, sd: number): number {
  */
 export function rnorm(n: number, options: { mean?: number; sd?: number } = {}): number[] {
   checkOptions(options, RNORM_KEYS, "rnorm"); // generated: option-keys.mjs
+  n = naNumber(n); // generated: na-normalize.mjs
+  options = naOptions(options, [], ["mean", "sd"]); // generated: na-normalize.mjs
   const { mean = 0, sd = 1 } = options;
   return generate(n, () => rnorm1(mean, sd));
 }
@@ -104,6 +110,8 @@ export function rnorm(n: number, options: { mean?: number; sd?: number } = {}): 
  */
 export function rexp(n: number, options: { rate?: number } = {}): number[] {
   checkOptions(options, REXP_KEYS, "rexp"); // generated: option-keys.mjs
+  n = naNumber(n); // generated: na-normalize.mjs
+  options = naOptions(options, [], ["rate"]); // generated: na-normalize.mjs
   const rate = options.rate ?? 1;
   const scale = 1 / rate;
   return generate(n, () => {
@@ -133,6 +141,8 @@ export function rexp(n: number, options: { rate?: number } = {}): number[] {
  */
 export function rlnorm(n: number, options: { meanlog?: number; sdlog?: number } = {}): number[] {
   checkOptions(options, RLNORM_KEYS, "rlnorm"); // generated: option-keys.mjs
+  n = naNumber(n); // generated: na-normalize.mjs
+  options = naOptions(options, [], ["meanlog", "sdlog"]); // generated: na-normalize.mjs
   const { meanlog = 0, sdlog = 1 } = options;
   return generate(n, () => {
     if (Number.isNaN(meanlog) || !Number.isFinite(sdlog) || sdlog < 0) return NaN;
@@ -158,6 +168,8 @@ export function rlnorm(n: number, options: { meanlog?: number; sdlog?: number } 
  */
 export function rlogis(n: number, options: { location?: number; scale?: number } = {}): number[] {
   checkOptions(options, RLOGIS_KEYS, "rlogis"); // generated: option-keys.mjs
+  n = naNumber(n); // generated: na-normalize.mjs
+  options = naOptions(options, [], ["location", "scale"]); // generated: na-normalize.mjs
   const { location = 0, scale = 1 } = options;
   return generate(n, () => {
     if (Number.isNaN(location) || !Number.isFinite(scale)) return NaN;
@@ -191,6 +203,8 @@ export function rlogis(n: number, options: { location?: number; scale?: number }
  */
 export function rcauchy(n: number, options: { location?: number; scale?: number } = {}): number[] {
   checkOptions(options, RCAUCHY_KEYS, "rcauchy"); // generated: option-keys.mjs
+  n = naNumber(n); // generated: na-normalize.mjs
+  options = naOptions(options, [], ["location", "scale"]); // generated: na-normalize.mjs
   const { location = 0, scale = 1 } = options;
   return generate(n, () => {
     if (Number.isNaN(location) || !Number.isFinite(scale) || scale < 0) return NaN;
@@ -217,6 +231,9 @@ export function rcauchy(n: number, options: { location?: number; scale?: number 
  */
 export function rweibull(n: number, shape: number, options: { scale?: number } = {}): number[] {
   checkOptions(options, RWEIBULL_KEYS, "rweibull"); // generated: option-keys.mjs
+  n = naNumber(n); // generated: na-normalize.mjs
+  shape = naNumber(shape); // generated: na-normalize.mjs
+  options = naOptions(options, [], ["scale"]); // generated: na-normalize.mjs
   const { scale = 1 } = options;
   return generate(n, () => {
     // an invalid shape (or a negative scale) is NaN also with scale = 0 (R returns 0 there; no variate is drawn either

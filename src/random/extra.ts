@@ -8,6 +8,8 @@
 // uniforms (rounded once); rlaplace draws an exponential and then a uniform for the sign. Invalid parameters give NaN without
 // drawing. rarcsine (not in extraDistr) inverts the distribution function at the uniform.
 
+// generated: na-normalize.mjs (import)
+import { naNumber, naOptions } from "../internal/missing.js";
 import { qarcsine1 } from "../distributions/arcsine.js";
 import { qkumar1 } from "../distributions/kumaraswamy.js";
 import { qpareto1 } from "../distributions/pareto.js";
@@ -42,6 +44,9 @@ const RARCSINE_KEYS = ["a", "b"] as const;
  */
 export function rinvgamma(n: number, alpha: number, options: { beta?: number } = {}): number[] {
   checkOptions(options, RINVGAMMA_KEYS, "rinvgamma"); // generated: option-keys.mjs
+  n = naNumber(n); // generated: na-normalize.mjs
+  alpha = naNumber(alpha); // generated: na-normalize.mjs
+  options = naOptions(options, [], ["beta"]); // generated: na-normalize.mjs
   const { beta = 1 } = options;
   return generate(n, () => {
     if (Number.isNaN(alpha) || Number.isNaN(beta) || !(alpha > 0) || !(beta > 0)) return NaN;
@@ -63,6 +68,9 @@ export function rinvgamma(n: number, alpha: number, options: { beta?: number } =
  * @category Random numbers
  */
 export function rkumar(n: number, a: number, b: number): number[] {
+  n = naNumber(n); // generated: na-normalize.mjs
+  a = naNumber(a); // generated: na-normalize.mjs
+  b = naNumber(b); // generated: na-normalize.mjs
   return generate(n, () => {
     if (Number.isNaN(a) || Number.isNaN(b) || !(a > 0) || !(b > 0)) return NaN;
     return qkumar1(unifRand(), a, b, false, false);
@@ -82,6 +90,8 @@ export function rkumar(n: number, a: number, b: number): number[] {
  */
 export function rpareto(n: number, options: { a?: number; b?: number } = {}): number[] {
   checkOptions(options, RPARETO_KEYS, "rpareto"); // generated: option-keys.mjs
+  n = naNumber(n); // generated: na-normalize.mjs
+  options = naOptions(options, [], ["a", "b"]); // generated: na-normalize.mjs
   const { a = 1, b = 1 } = options;
   return generate(n, () => {
     if (Number.isNaN(a) || Number.isNaN(b) || !(a > 0) || !(b > 0)) return NaN;
@@ -103,6 +113,8 @@ export function rpareto(n: number, options: { a?: number; b?: number } = {}): nu
  */
 export function rtriang(n: number, options: { a?: number; b?: number; c?: number } = {}): number[] {
   checkOptions(options, RTRIANG_KEYS, "rtriang"); // generated: option-keys.mjs
+  n = naNumber(n); // generated: na-normalize.mjs
+  options = naOptions(options, [], ["a", "b", "c"]); // generated: na-normalize.mjs
   const { a = -1, b = 1 } = options;
   const c = options.c ?? midpoint(a, b);
   return generate(n, () => {
@@ -129,6 +141,8 @@ export function rtriang(n: number, options: { a?: number; b?: number; c?: number
  */
 export function rlaplace(n: number, options: { mu?: number; sigma?: number } = {}): number[] {
   checkOptions(options, RLAPLACE_KEYS, "rlaplace"); // generated: option-keys.mjs
+  n = naNumber(n); // generated: na-normalize.mjs
+  options = naOptions(options, [], ["mu", "sigma"]); // generated: na-normalize.mjs
   const { mu = 0, sigma = 1 } = options;
   return generate(n, () => {
     if (Number.isNaN(mu) || Number.isNaN(sigma) || !(sigma > 0)) return NaN;
@@ -154,6 +168,8 @@ export function rlaplace(n: number, options: { mu?: number; sigma?: number } = {
  */
 export function rarcsine(n: number, options: { a?: number; b?: number } = {}): number[] {
   checkOptions(options, RARCSINE_KEYS, "rarcsine"); // generated: option-keys.mjs
+  n = naNumber(n); // generated: na-normalize.mjs
+  options = naOptions(options, [], ["a", "b"]); // generated: na-normalize.mjs
   const { a = 0, b = 1 } = options;
   return generate(n, () => {
     if (!(Number.isFinite(a) && Number.isFinite(b) && a < b)) return NaN;

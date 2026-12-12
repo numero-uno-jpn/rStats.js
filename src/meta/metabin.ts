@@ -2,6 +2,8 @@
 // rStats.js from the behaviour specification oracle/tsmeta-behaviour.md ("metabin") with the details found in
 // experiments/tsmeta120-log.md (items 64-65, 97). No R or package source was read.
 
+// generated: na-normalize.mjs (import)
+import { naNumbers } from "../internal/missing.js";
 import { pchisq } from "../distributions/chisq.js";
 import { pnorm, qnorm } from "../distributions/normal.js";
 import { metaCore, type MetaCommonOptions, type MetaResult } from "./metagen.js";
@@ -52,6 +54,10 @@ const sum = (v: readonly number[]): number => v.reduce((a, b) => a + b, 0);
  */
 export function metabin(e1: readonly number[], n1: readonly number[], e2: readonly number[], n2: readonly number[], options: MetabinOptions = {}): MetaResult {
   checkOptions(options, METABIN_KEYS, "metabin"); // generated: option-keys.mjs
+  e1 = naNumbers(e1); // generated: na-normalize.mjs
+  n1 = naNumbers(n1); // generated: na-normalize.mjs
+  e2 = naNumbers(e2); // generated: na-normalize.mjs
+  n2 = naNumbers(n2); // generated: na-normalize.mjs
   const K = e1.length;
   if (![n1, e2, n2].every((v) => v.length === K)) throw new RangeError("metabin: e1, n1, e2 and n2 must have the same length");
   for (let i = 0; i < K; i++) if (!(e1[i]! >= 0 && e1[i]! <= n1[i]! && e2[i]! >= 0 && e2[i]! <= n2[i]! && n1[i]! > 0 && n2[i]! > 0)) throw new RangeError("metabin: events must lie in 0..n and n > 0");

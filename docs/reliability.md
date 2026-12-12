@@ -1,0 +1,264 @@
+# Reliability
+
+English | [日本語](ja/reliability.md)
+
+How far the results of rStats.js can be trusted, in numbers. The numbers between the marked comments are written by
+`node scripts/reliability.mjs` from the files that hold them, at each release; the text around them is not.
+How a single comparison with R passes is in [accuracy](accuracy.md); where rStats.js and R differ on purpose, and why,
+is in [differences from R](differences-from-r.md).
+
+## In short
+
+<!-- reliability:summary -->
+| | |
+|---|---|
+| Compared with | R 4.6.2 (x86_64), CRAN packages from a dated snapshot (oracle/Dockerfile*) |
+| Functions compared with R | 845 (1 not on the covering arrays) |
+| Cases of the covering arrays (compared with R) | 146,092 (119 experiments) |
+| Tests | 12,302 |
+| Line coverage of src/ | 98.1 % (105,579 lines) |
+<!-- /reliability:summary -->
+
+The tests and the line coverage are those of the last run of the whole suite with coverage (the number of tests grows
+between runs).
+
+## How the results are checked
+
+- **Against R.** Every exported function is compared with R on the inputs of its tests, and from 1.35.1 also on
+  covering arrays: every pair of options with every pair of their values, and the triples of options that the source
+  reads together, on random and real data, with missing values, ties, extreme scales and the other edges
+  (`briefs/check-1.35.1/`). Where R itself is wrong, the reference is a high-precision computation (Rmpfr, gmp) and the
+  difference is recorded.
+- **Without R.** An invariance audit (shifting, scaling and reordering the data must change the results as the
+  mathematics says) and a contract audit of every public function: inputs are not changed in place, the same call gives
+  the same result, a missing row, a zero weight, a short or empty input and `null` against `NaN` behave as documented,
+  errors are the library's and not the JavaScript engine's, and no call runs away.
+- **Independent reviews.** From 1.44.1, reviewers without the history of the code read one area at a time (the
+  model-fitting core, the readers of data files, emmeans, survival analysis, and the changes of each release) and must
+  show every finding with a script that calls the library.
+- **On two platforms.** The tests run on macOS (arm64) and Linux (x86_64), where the last digits of the math library
+  differ.
+
+## Line coverage of the tests, by area
+
+<!-- reliability:coverage -->
+| Area | Lines | Covered | Functions never called |
+|---|---:|---:|---:|
+| causal | 1,148 | 98.7 % | 2 / 84 |
+| descriptive | 3,202 | 99.4 % | 2 / 231 |
+| distributions | 11,741 | 96.6 % | 16 / 954 |
+| emmeans | 2,775 | 98.3 % | 19 / 240 |
+| format | 1,849 | 98.9 % | 0 / 86 |
+| internal | 1,530 | 98.5 % | 0 / 97 |
+| io | 5,842 | 94.6 % | 7 / 340 |
+| linalg | 3,493 | 98.3 % | 2 / 193 |
+| locales | 3,684 | 100.0 % | 0 / 6 |
+| mixed | 4,414 | 95.9 % | 7 / 265 |
+| multivariate | 3,646 | 97.8 % | 0 / 161 |
+| numerics | 3,470 | 99.2 % | 0 / 169 |
+| plot | 1,526 | 99.0 % | 1 / 69 |
+| regression | 16,265 | 97.9 % | 10 / 1034 |
+| smoothing | 1,890 | 99.9 % | 0 / 108 |
+| special | 4,905 | 97.0 % | 5 / 225 |
+| tests | 30,126 | 99.1 % | 9 / 1871 |
+| timeseries | 4,073 | 99.5 % | 1 / 342 |
+| **total** | 105,579 | 98.1 % | 81 / 6475 |
+<!-- /reliability:coverage -->
+
+## NIST Statistical Reference Datasets
+
+The [StRD](https://www.itl.nist.gov/div898/strd/) are datasets with certified results to 15 digits, made to test
+statistical software. The table gives the smallest log relative error (LRE: about the number of correct digits, at most
+the digits NIST certifies) over each dataset's certified values: means, standard deviations and lag-1
+autocorrelations (univariate), sums of squares, mean squares, F and R² (ANOVA), coefficients and their standard errors
+(linear and nonlinear regression). The nonlinear problems are run from NIST's first and second starting values. "0"
+means no correct digit: for a nonlinear problem, the fit did not converge from that start; for Filip, the polynomial
+of degree 10 loses a column to the rank check of the least-squares fit, in rStats.js as in R.
+
+R's column is R 4.6.2 **with its default settings** (`nls`'s relative-offset tolerance 1e-5), the way most users run
+it; R gets more digits on the nonlinear problems with a tighter tolerance. rStats.js iterates its fits to the
+optimum, so it is not limited by such a tolerance.
+
+<!-- reliability:nist -->
+| Group | Dataset | rStats.js | R |
+|---|---|---:|---:|
+| univariate | PiDigits | 14.8 | 13.0 |
+| univariate | Lottery | 14.9 | 15.0 |
+| univariate | Lew | 14.8 | 15.0 |
+| univariate | Mavro | 13.1 | 13.1 |
+| univariate | Michelso | 13.4 | 13.4 |
+| univariate | NumAcc1 | 15.0 | 15.0 |
+| univariate | NumAcc2 | 15.0 | 14.4 |
+| univariate | NumAcc3 | 9.5 | 9.5 |
+| univariate | NumAcc4 | 8.3 | 8.3 |
+| ANOVA | SiRstv | 13.1 | 12.7 |
+| ANOVA | SmLs01 | 15.0 | 15.0 |
+| ANOVA | SmLs02 | 15.0 | 14.8 |
+| ANOVA | SmLs03 | 15.0 | 13.4 |
+| ANOVA | AtmWtAg | 10.2 | 9.6 |
+| ANOVA | SmLs04 | 10.1 | 9.6 |
+| ANOVA | SmLs05 | 9.9 | 9.6 |
+| ANOVA | SmLs06 | 9.9 | 9.6 |
+| ANOVA | SmLs07 | 4.0 | 3.6 |
+| ANOVA | SmLs08 | 3.9 | 3.5 |
+| ANOVA | SmLs09 | 3.9 | 1.8 |
+| linear regression | Norris | 13.9 | 12.6 |
+| linear regression | Pontius | 13.5 | 11.9 |
+| linear regression | NoInt1 | 14.7 | 14.4 |
+| linear regression | NoInt2 | 14.9 | 15.0 |
+| linear regression | Filip | 0.0 | 0.0 |
+| linear regression | Longley | 14.5 | 12.8 |
+| linear regression | Wampler1 | 15.0 | 9.1 |
+| linear regression | Wampler2 | 13.2 | 12.9 |
+| linear regression | Wampler3 | 13.5 | 9.5 |
+| linear regression | Wampler4 | 13.5 | 7.9 |
+| linear regression | Wampler5 | 13.5 | 5.9 |
+| nonlinear regression | Misra1a start1 | 10.5 | 6.7 |
+| nonlinear regression | Misra1a start2 | 10.5 | 7.4 |
+| nonlinear regression | Chwirut2 start1 | 8.9 | 4.9 |
+| nonlinear regression | Chwirut2 start2 | 8.6 | 5.9 |
+| nonlinear regression | Chwirut1 start1 | 8.6 | 5.9 |
+| nonlinear regression | Chwirut1 start2 | 10.0 | 5.9 |
+| nonlinear regression | Lanczos3 start1 | 8.6 | 5.1 |
+| nonlinear regression | Lanczos3 start2 | 8.7 | 0.0 |
+| nonlinear regression | Gauss1 start1 | 10.6 | 6.8 |
+| nonlinear regression | Gauss1 start2 | 10.6 | 6.6 |
+| nonlinear regression | Gauss2 start1 | 9.9 | 6.2 |
+| nonlinear regression | Gauss2 start2 | 9.9 | 6.3 |
+| nonlinear regression | DanWood start1 | 11.0 | 7.4 |
+| nonlinear regression | DanWood start2 | 10.7 | 6.6 |
+| nonlinear regression | Misra1b start1 | 9.9 | 6.2 |
+| nonlinear regression | Misra1b start2 | 9.0 | 6.2 |
+| nonlinear regression | Kirby2 start1 | 10.1 | 6.3 |
+| nonlinear regression | Kirby2 start2 | 9.0 | 5.8 |
+| nonlinear regression | Hahn1 start1 | 10.2 | 6.1 |
+| nonlinear regression | Hahn1 start2 | 9.8 | 5.2 |
+| nonlinear regression | Nelson start1 | 8.8 | 0.0 |
+| nonlinear regression | Nelson start2 | 8.9 | 5.3 |
+| nonlinear regression | MGH17 start1 | 0.0 | 0.0 |
+| nonlinear regression | MGH17 start2 | 9.9 | 5.2 |
+| nonlinear regression | Lanczos1 start1 | 2.9 | 0.0 |
+| nonlinear regression | Lanczos1 start2 | 2.8 | 0.0 |
+| nonlinear regression | Lanczos2 start1 | 9.0 | 0.0 |
+| nonlinear regression | Lanczos2 start2 | 8.5 | 0.0 |
+| nonlinear regression | Gauss3 start1 | 10.3 | 5.9 |
+| nonlinear regression | Gauss3 start2 | 10.5 | 5.9 |
+| nonlinear regression | Misra1c start1 | 10.5 | 6.7 |
+| nonlinear regression | Misra1c start2 | 10.6 | 6.7 |
+| nonlinear regression | Misra1d start1 | 10.8 | 6.6 |
+| nonlinear regression | Misra1d start2 | 10.9 | 7.6 |
+| nonlinear regression | Roszman1 start1 | 10.2 | 5.5 |
+| nonlinear regression | Roszman1 start2 | 8.7 | 5.4 |
+| nonlinear regression | ENSO start1 | 8.7 | 4.1 |
+| nonlinear regression | ENSO start2 | 8.6 | 4.0 |
+| nonlinear regression | MGH09 start1 | 0.0 | 0.0 |
+| nonlinear regression | MGH09 start2 | 8.7 | 4.9 |
+| nonlinear regression | Thurber start1 | 8.4 | 4.8 |
+| nonlinear regression | Thurber start2 | 8.3 | 4.9 |
+| nonlinear regression | BoxBOD start1 | 0.0 | 0.0 |
+| nonlinear regression | BoxBOD start2 | 9.1 | 5.7 |
+| nonlinear regression | Rat42 start1 | 9.2 | 0.0 |
+| nonlinear regression | Rat42 start2 | 9.2 | 6.8 |
+| nonlinear regression | MGH10 start1 | 0.0 | 0.0 |
+| nonlinear regression | MGH10 start2 | 8.6 | 5.5 |
+| nonlinear regression | Eckerle4 start1 | 0.0 | 0.0 |
+| nonlinear regression | Eckerle4 start2 | 10.4 | 7.0 |
+| nonlinear regression | Rat43 start1 | 0.0 | 0.0 |
+| nonlinear regression | Rat43 start2 | 9.0 | 5.7 |
+| nonlinear regression | Bennett5 start1 | 6.8 | 4.3 |
+| nonlinear regression | Bennett5 start2 | 6.4 | 5.1 |
+<!-- /reliability:nist -->
+
+## Differences from R
+
+Every known difference from R is an entry of the [differences database](differences-from-r.md), with the reason and,
+where R is at fault, the report sent to R's maintainers.
+
+<!-- reliability:differences -->
+| Classification | Entries |
+|---|---:|
+| design choice | 612 |
+| R fails | 387 |
+| R inaccurate | 223 |
+| R bug | 117 |
+| matched to R | 49 |
+| unsupported | 34 |
+| note | 33 |
+| **total** | 1455 |
+<!-- /reliability:differences -->
+
+## Bugs found in released versions
+
+From 1.44.1 on, every bug found in a released version is listed here, also the ones found by the project itself:
+what was wrong, how serious it was (high: a wrong number returned without warning; medium: a wrong error or a missing
+warning; low: the rest), the version that fixed it and how it was found. "Since" is the first version with the bug
+when known.
+
+<!-- reliability:bugs -->
+| Id | What | Severity | Since | Fixed in | Found by |
+|---|---|---|---|---|---|
+| Q1 | `qccGroups` put the value of a row with a missing label into a group "null"; R leaves the row out (and a NaN label is a group of its own) | medium | ? | 1.44.1 | independent review |
+| M10 | `lmerPredict` and `glmerPredict` took the number of rows of `newdata` from its first column even when the model does not use it ("variable lengths differ" where `lm` predicts) | medium | ? | 1.44.1 | independent review |
+| F8 | A distribution parameter given as `null` in the options was the default (`dnorm(1, { mean: null })` used mean 0); R's `NA` gives NA | medium | ? | 1.44.1 | contract audit |
+| F7 | A missing value given as `null` in numeric input was counted as 0 by about 330 functions (`mean([1, null, 3])` was 4/3), though the documentation and the data-file readers give missing values as `null` | high | ? | 1.44.1 | contract audit |
+| F6 | Calls that spread a data-length array into arguments (`Math.max(...x)`) failed with "Maximum call stack size exceeded" beyond about 100,000 values (`survfit` and `survreg` of 300,000 rows, `rbind`, `cbind`, `lda`) | medium | ? | 1.44.1 | independent review |
+| F5 | `arima` fitted a negative order such as (-1, 0, 0) without error, and failed with the engine's error on an empty, short or fractional order (R: an error, and 1.5 is 1) | high | ? | 1.44.1 | contract audit |
+| F4 | Empty input failed with the engine's error ("Cannot read properties of undefined") in `cov`/`cor` of a matrix without columns, `netmeta`, `discomb`, `betareg`, `rq`, `rma.mv`, `rma.glmm`, `manova`, `terasvirtaTest`, and in `predictSpline` and `polySpline` with a malformed spline object | low | ? | 1.44.1 | contract audit |
+| S13 | `survfit`'s robust variance of more than 300 subjects (right-censored, no id) was NaN for weights near 1e200 or 1e-200 | high | ? | 1.44.1 | tests |
+| S12 | `survSplit` wrote a 1/2 status as it was on the last piece and 0 on the others (mixing 0/1/2), TRUE/FALSE as booleans, and did not split a row with only its status missing; R writes the status as Surv reads it | low | ? | 1.44.1 | independent review |
+| E13 | The note "Results may be misleading due to involvement in interactions" was missing for a `nuisance` factor (or a factor averaged by an earlier `emmeans`) that interacts with the means' variables | low | ? | 1.44.1 | independent review |
+| S11 | `survreg` ordered numeric strata as text (1, 10, 11, 2) | low | ? | 1.44.1 | independent review |
+| S10 | `survfitCoxph` `times` with NaN returned a row instead of an error | low | ? | 1.44.1 | independent review |
+| S9 | `survfit`'s restricted-mean variance, counting-process risk sets and robust variance took cubic or quadratic time | medium | ? | 1.44.1 | independent review |
+| S8 | `survfit` with an observation censored at Infinity failed in the default restricted mean | medium | ? | 1.44.1 | independent review |
+| S7 | `survfit` with a formula did not record rows dropped for a missing weight or id | medium | ? | 1.44.1 | independent review |
+| S6 | `survfitCoxph` merged tied times over rows the fit had dropped | high | ? | 1.44.1 | independent review |
+| S5 | `survregPredict` without `seFit` did not pad excluded rows with NaN | high | ? | 1.44.1 | independent review |
+| S4 | `survreg` formed strata from rows it had dropped (a stratum without data got a scale) | high | ? | 1.44.1 | independent review |
+| S3 | `survreg` (vector form) read a null status as censored and made a stratum "null" | high | ? | 1.44.1 | independent review |
+| S2 | `coxph` and `survfitCoxph` (vector forms) read null or undefined times and covariates as 0 | high | ? | 1.44.1 | independent review |
+| S1 | `survdiff` counted a row with a null or undefined time as time 0 | high | ? | 1.44.1 | independent review |
+| E14 | `emtrends` with `regrid: "response"` ignored a transformed `var` such as `log(x)` (it gave dμ/dx) | high | ? | 1.44.1 | independent review |
+| E12 | `emtrends` with `counterfactuals` gave a misleading error | low | ? | 1.44.1 | independent review |
+| E11 | `emtrends` on a constant covariate gave a misleading error about `deltaVar` (R also stops; the error now says why) | low | ? | 1.44.1 | independent review |
+| E10 | `pairs` with many `by` groups re-inferred the whole grid per group | low | ? | 1.44.1 | independent review |
+| E9 | `jointTests` took exponential time in the number of factors (6 factors over 4 minutes) | low | ? | 1.44.1 | independent review |
+| E8 | Pairwise contrasts took cubic time in the number of levels (400 levels did not finish) | low | ? | 1.44.1 | independent review |
+| E7 | `emmeans` on a grid ignored options that belong to `refGrid` | medium | ? | 1.44.1 | independent review |
+| E6 | `emmConfint` with an unknown `adjust` (such as "Tukey") gave unadjusted intervals labelled as adjusted | high | ? | 1.44.1 | independent review |
+| E5 | `emtrends` with `regrid: "response"` and `maxDegree` above 1 returned NaN without error | medium | ? | 1.44.1 | independent review |
+| E4 | `emtrends` ignored `regrid` values other than "response" (the link-scale trend was returned) | high | ? | 1.44.1 | independent review |
+| E3 | A `glmer` offset given as a column name made the grid fail | medium | ? | 1.44.1 | independent review |
+| E2 | A `glmer` offset given as an array was 0 in the grid (the mean offset is used for glm and for `offset()`) | high | ? | 1.44.1 | independent review |
+| E1 | The reference grid of `emmeans` ignored the fit's `levels` order (poly, consec, trt.vs.ctrl contrasts and row order wrong) | high | ? | 1.44.1 | independent review |
+| I13 | Compressed streams allocated their declared size before decoding (up to 512 MiB) | low | 1.36.0 | 1.44.1 | independent review |
+| I12 | A .dta (format 117 or later) cut in its closing tag was read without error | low | 1.37.0 | 1.44.1 | independent review |
+| I11 | An unknown character set in a .sas7bdat gave a TypeError | low | 1.36.0 | 1.44.1 | independent review |
+| I10 | The East Asian built-in date formats of Excel (27-36, 50-58) were read as numbers | medium | 1.36.0 | 1.44.1 | independent review |
+| I9 | Dates outside the range of JavaScript's Date became "0NaN-NaN-NaN" with `dates: "iso"` | high | 1.36.0 | 1.44.1 | independent review |
+| I8 | Value labels of .sav and .por were merged in quadratic time | medium | 1.36.0 | 1.44.1 | independent review |
+| I7 | A tiny .xlsx with a huge used range exhausted memory | high | 1.36.0 | 1.44.1 | independent review |
+| I6 | Rows and cells of .xlsx without closing tags took quadratic time and were dropped silently | high | 1.36.0 | 1.44.1 | independent review |
+| I5 | An empty `<t/>` in .xlsx strings gave raw XML as the value | high | 1.36.0 | 1.44.1 | independent review |
+| I4 | Phonetic readings (`<rPh>`) of Japanese text in .xlsx were joined to the strings (山田 read as 山田ヤマダ) | high | 1.36.0 | 1.44.1 | independent review |
+| I3 | A .dta whose rows take 0 bytes looped over the declared row count (2^53 - 1 never returned) | high | 1.37.0 | 1.44.1 | independent review |
+| I2 | XPORT V8 files cut at a record boundary were read with fewer rows and no error (the declared row count was not used) | high | 1.36.0 | 1.44.1 | independent review |
+| I1 | A truncated .sav ended in a TypeError instead of the reader's error | medium | 1.36.0 | 1.44.1 | independent review |
+| M9 | `glm` with a missing weight or offset failed with a TypeError when the data had a key whose value is `undefined` | low | ? | 1.44.1 | independent review |
+| M8 | `undefined` in the weights was an error while `undefined` in a data column counts as missing | low | ? | 1.44.1 | independent review |
+| M7 | An unrelated column of another length gave a "variable lengths differ" error that named the wrong variable | low | ? | 1.44.1 | independent review |
+| M6 | `factor(g)` in a formula ordered string levels by UTF-16 code unit, a plain string column by code point (different baselines for characters beyond the BMP) | low | ? | 1.44.1 | independent review |
+| M5 | `glm` with a formula ignored `intercept: false` (as `lm` applies it) | medium | ? | 1.44.1 | independent review |
+| M4 | The check for new factor levels in `newdata` labelled numbers differently from the model frame (Inf rejected; 1 against the level "1.0" passed and predicted NaN) | medium | ? | 1.44.1 | independent review |
+| M3 | `predict` with a matrix `newdata` for a formula fit with `offset()` terms dropped the offset silently | medium | ? | 1.44.1 | independent review |
+| M2 | `predict` and `glmPredict` took the number of rows of `newdata` from its first column even when the model does not use it (valid predictions became NaN); the fit's offset column was not checked for length | high | ? | 1.44.1 | independent review |
+| M1 | `glm` with a formula dropped the rows with a missing weight or offset before evaluating `scale()`, `poly()`, `ns()` or `bs()`, which then learned from fewer rows than in `lm` | high | ? | 1.44.1 | independent review |
+| F3 | `coxme` fitted silently when a time, status, covariate or grouping column was shorter than the others (the other models give "variable lengths differ") | high | 1.26.0 | 1.44.1 | contract audit |
+| F2 | `regtest` with `model: "lm"` counted a study with a missing estimate or variance (dfs one more, NaN statistic) instead of the error of `rma` | medium | ? | 1.44.1 | contract audit |
+| F1 | `anova` of an `lm` fit and `aovSummary`: sums of squares 0 and F NaN for data near 1e12 with small differences (NIST SmLs07-09): a residual sum of squares below 1e-24 of the uncentred sum of squares was taken as rounding | high | ? | 1.44.1 | NIST StRD |
+<!-- /reliability:bugs -->
+
+Earlier releases list their fixes in [CHANGELOG.md](../CHANGELOG.md).
+<!-- reliability:earlier -->
+Up to 1.44.0, the "Fixed" sections of CHANGELOG.md list 202 items in 33 of 70 releases (an item may hold several fixes).
+<!-- /reliability:earlier -->

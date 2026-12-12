@@ -3,6 +3,8 @@
 // Kalbfleisch & Prentice (2002), "The Statistical Analysis of Failure Time Data", section 4.3, and Therneau & Grambsch
 // (2000), "Modeling Survival Data", section 10.2, for the baseline hazard (Breslow, and the Efron form for tied events)
 // and the variance of the predicted cumulative hazard (Tsiatis 1981). Written for rStats.js (no ported code).
+// generated: na-normalize.mjs (import)
+import { naNumbers, naOptions } from "../internal/missing.js";
 import { coxph, coxphFrameOf, type CoxphFormulaResult, type CoxphOptions, type CoxphResult } from "./coxph.js";
 import type { DataFrame } from "./modelFrame.js";
 import { formulaInfoOf, predictionMatrix } from "./formulaPredict.js";
@@ -136,6 +138,11 @@ export function survfitCoxph(time: readonly number[] | CoxphFormulaResult, statu
     if (typeof time === "object" && !Array.isArray(time) && isOptionsObject(status)) checkOptions(status, SURVFIT_COXPH_KEYS_1, "survfitCoxph"); // generated: option-keys.mjs
     checkOptions(options, SURVFIT_COXPH_KEYS_3, "survfitCoxph"); // generated: option-keys.mjs
     checkOptions(nestedOptions(options, "control"), SURVFIT_COXPH_CONTROL_KEYS, "survfitCoxph", "control"); // generated: option-keys.mjs
+    time = naNumbers(time); // generated: na-normalize.mjs
+    status = naOptions(status, ["times"]); // generated: na-normalize.mjs
+    status = naNumbers(status); // generated: na-normalize.mjs
+    x = naNumbers(x); // generated: na-normalize.mjs
+    options = naOptions(options, ["newdata", "times", "weights", "init", "nocenter"]); // generated: na-normalize.mjs
   if (!Array.isArray(time)) return survfitCoxphFit(time as CoxphFormulaResult, (status ?? {}) as SurvfitCoxphFitOptions);
   return survfitCoxphArrays(time as readonly number[], status as readonly number[], x!, options);
 }
@@ -187,27 +194,39 @@ function survfitCoxphArrays(time: readonly number[], status: readonly number[], 
   const { newdata, confType = "log", confInt = 0.95, times, ...coxOptions } = options;
   if (!["log", "log-log", "plain", "none"].includes(confType)) throw new RangeError(`invalid 'confType': ${String(confType)}`);
   if (!(confInt > 0 && confInt < 1)) throw new RangeError("'confInt' must be between 0 and 1");
+  // as R's summary.survfit (experiments/debug144-log.md S10)
+  if (times !== undefined && Array.from(times).some((t) => t == null || Number.isNaN(t))) {
+    throw new RangeError("missing values are not allowed in times");
+  }
   const fit = unreported(() => coxph(time, status, x, coxOptions));
   const { ties = "efron", weights } = coxOptions;
+  // the rows the fit used (no missing value), in time order
+  const rows: number[] = [];
+  // null and undefined are missing as NaN is, as in coxph (experiments/debug144-log.md S2)
+  const isNa = (v: number | null | undefined): boolean => v == null || Number.isNaN(v);
+  for (let i = 0; i < time.length; i++) {
+    if (isNa(time[i]) || isNa(status[i]) || x[i]!.some(isNa)) continue;
+    if (weights !== undefined && isNa(weights[i])) continue;
+    rows.push(i);
+  }
   // the curves from a fit on the columns rescaled exactly (a power of 2, less a first value), the same model: the
   // variance of a coefficient of a column near 1e300 (about 1e-600) would underflow, and a column 1e15 + small
   // differences lose its digits in the centring; newdata is mapped the same way
-  const maps = (x[0] ?? []).map((_, j) => columnMap(x.map((r) => r[j]!)));
-  const scaledX = x.map((r) => r.map((v, j) => maps[j]!(v)));
+  // (the maps from the rows the fit uses: experiments/debug144-log.md S6)
+  const maps = (x[0] ?? []).map((_, j) => columnMap(rows.map((i) => x[i]![j]!)));
+  const scaledX = x.map((r) => r.map((v, j) => maps[j]!(v ?? NaN)));
   const work = unreported(() => coxph(time, status, scaledX, coxOptions));
   const p = work.coefficients.length;
   const beta = work.coefficients.map((b) => (Number.isFinite(b) ? b : 0));
   // the variance of the fit as R keeps it in `var`: the robust one when the fit uses it
   const V = work.var.map((r) => r.map((v) => (Number.isFinite(v) ? v : 0)));
-  // the rows the fit used (no missing value), in time order
-  const rows: number[] = [];
-  for (let i = 0; i < time.length; i++) {
-    if (Number.isNaN(time[i]!) || Number.isNaN(status[i]!) || x[i]!.some((v) => Number.isNaN(v))) continue;
-    if (weights !== undefined && Number.isNaN(weights[i]!)) continue;
-    rows.push(i);
+  // times within the tolerance of coxph's timefix (R's aeqSurv) are one time, as in the fit; merged over the rows the
+  // fit used only (experiments/debug144-log.md S6)
+  const merged = time.slice();
+  if (coxOptions.control?.timefix !== false) {
+    const m = mergeTiedTimes(rows.map((i) => time[i]!));
+    rows.forEach((i, k) => (merged[i] = m[k]!));
   }
-  // times within the tolerance of coxph's timefix (R's aeqSurv) are one time, as in the fit
-  const merged = coxOptions.control?.timefix === false ? time.slice() : mergeTiedTimes(time);
   rows.sort((a, b) => merged[a]! - merged[b]!);
   const w = (i: number): number => (weights === undefined ? 1 : weights[i]!);
   const centred = (v: readonly number[]): number[] => v.map((e, j) => e - work.means[j]!);
@@ -252,7 +271,8 @@ function survfitCoxphArrays(time: readonly number[], status: readonly number[], 
   }
   if (newdata?.some((z) => z.length !== p)) throw new RangeError("each row of 'newdata' must have one value per column of 'x'");
   // the default profile is the means of the fit as R keeps them (0 for the columns coxph does not centre)
-  const profiles = (newdata ?? [fit.means]).map((z) => z.map((v, j) => maps[j]!(v)));
+  // (a null or undefined value of newdata is missing, as NaN: experiments/debug144-log.md S2)
+  const profiles = (newdata ?? [fit.means]).map((z) => z.map((v, j) => maps[j]!(v ?? NaN)));
   const zq = confInt < 1 - 1e-8 ? qnorm(1 - (1 - confInt) / 2) : qnorm((1 - confInt) / 2, { lowerTail: false });
   const surv: number[][] = [], stdErr: number[][] = [], lower: number[][] = [], upper: number[][] = [], cumhaz: number[][] = [];
   for (const z of profiles) {

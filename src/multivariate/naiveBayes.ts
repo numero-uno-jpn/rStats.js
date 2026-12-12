@@ -5,6 +5,8 @@
 // probabilities at most `eps` (and standard deviations at most `eps`) are replaced by `threshold`; a missing value, or
 // a level unseen in training, leaves its predictor out. These rules come from experiments (experiments/cluster138-log.md,
 // probe 4) and the package's documentation. Written for rStats.js (no ported code).
+// generated: na-normalize.mjs (import)
+import { naNumbers } from "../internal/missing.js";
 import type { DataFrame } from "../models/modelFrame.js";
 import { dnorm } from "../distributions/normal.js";
 import { mean as meanOf, standardDeviation } from "../internal/summary.js";
@@ -122,6 +124,7 @@ export function naiveBayes(formula: string, data: DataFrame, options?: NaiveBaye
 export function naiveBayes(x: DataFrame | readonly (readonly number[])[], y: readonly Cell[], options?: NaiveBayesOptions & { names?: readonly string[] }): NaiveBayesFit;
 export function naiveBayes(a: string | DataFrame | readonly (readonly number[])[], b: DataFrame | readonly Cell[], options: NaiveBayesOptions & { names?: readonly string[] } = {}): NaiveBayesFit {
   checkOptions(options, NAIVE_BAYES_KEYS, "naiveBayes"); // generated: option-keys.mjs
+  a = naNumbers(a); // generated: na-normalize.mjs
   const { names, ...rest } = options;
   let cols: Record<string, ArrayLike<Cell>>;
   let yCol: ArrayLike<Cell>;
@@ -231,6 +234,7 @@ export function naiveBayesPredict(fit: NaiveBayesFit, newdata: DataFrame | reado
 export function naiveBayesPredict(fit: NaiveBayesFit, newdata: DataFrame | readonly (readonly number[])[], options?: NaiveBayesPredictOptions): (string | null)[];
 export function naiveBayesPredict(fit: NaiveBayesFit, newdata: DataFrame | readonly (readonly number[])[], options: NaiveBayesPredictOptions = {}): (string | null)[] | number[][] {
   checkOptions(options, NAIVE_BAYES_PREDICT_KEYS, "naiveBayesPredict"); // generated: option-keys.mjs
+  newdata = naNumbers(newdata); // generated: na-normalize.mjs
   const type = options.type ?? "class";
   if (type !== "class" && type !== "raw") throw new RangeError('type must be "class" or "raw"');
   const threshold = options.threshold ?? 0.001;

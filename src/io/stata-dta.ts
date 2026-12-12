@@ -483,7 +483,11 @@ export function readStataDta(input: BinaryBufferInput, options: DtaReadOptions =
   // ---- data ----
   c.pos = dataStart;
   c.need(rowBytes * nobs, "data");
-  const columns: (number | string | null)[][] = kinds.map(() => new Array(nobs));
+  // A row of 0 bytes (no variables, or only aliases): the columns are made without a loop over nobs rows (experiments/debug144-log.md I3).
+  if (rowBytes === 0 && kinds.length > 0 && nobs > 0x7fffffff) {
+    throw new BinaryFormatRangeError(`Stata .dta: too many rows (${nobs}) for the columns of alias variables`, { format: FORMAT, code: "ROW_LIMIT", section: "data" });
+  }
+  const columns: (number | string | null)[][] = kinds.map(() => rowBytes === 0 ? new Array(nobs).fill(null) : new Array(nobs));
   const tags: ((string | null)[] | null)[] = kinds.map(() => null);
   const view = c.view;
   const maxByte = l.tagged ? 100 : 126;
@@ -492,7 +496,8 @@ export function readStataDta(input: BinaryBufferInput, options: DtaReadOptions =
   // (v,o) of a strL: 3 + 5 bytes in 119 and 121 by Stata's documentation; haven 2.5.5 writes them as 2 + 6 bytes, as in
   // 118 (experiments/dta137-log.md): a file whose first reference is found only that way is read that way, with a warning
   let [vLen, oLen] = [l.strlV, l.strlO];
-  if (l.strlV === 3 && gso.size > 0) {
+  // (not for a row of 0 bytes, whose loop would not advance: experiments/debug144-log.md I3)
+  if (l.strlV === 3 && gso.size > 0 && rowBytes > 0) {
     const first = kinds.findIndex((k) => k.storage === "strL");
     const offsetOf = kinds.slice(0, first).reduce((s, k) => s + (k.storage === "alias" ? aliasBytes : k.bytes), 0);
     const at = (vl: number, ol: number) => {
@@ -519,7 +524,7 @@ export function readStataDta(input: BinaryBufferInput, options: DtaReadOptions =
     }
     a[i] = t;
   };
-  for (let i = 0; i < nobs; i++) {
+  for (let i = 0, rows = rowBytes === 0 ? 0 : nobs; i < rows; i++) {
     let p = c.pos + i * rowBytes;
     for (let j = 0; j < kinds.length; j++) {
       const k = kinds[j]!;
@@ -642,6 +647,8 @@ export function readStataDta(input: BinaryBufferInput, options: DtaReadOptions =
       c.tag("</lbl>", "value labels");
     }
     c.tag("</value_labels>", "value labels");
+    // The file must end with </stata_dta>: a cut closing tag is a truncated file (experiments/debug144-log.md I12).
+    section(12, "</stata_dta>", "end of the file");
   } else if (release < 108) {
     // 104 and 105: n (2 bytes), the name, 1 byte, then n 2-byte values and n labels of 8 bytes; to the end of the file
     while (c.pos < bytes.length) {

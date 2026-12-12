@@ -1,0 +1,595 @@
+{
+ "about": "Bugs found in released versions, from the debugging stage after 1.44.0 on (experiments/debug144-log.md). Read by scripts/reliability.mjs for docs/reliability.md. since: the first version with the bug when known; fixed: the version with the fix (null while open); foundBy: review, contract, nist, fuzz, user, test.",
+ "bugs": [
+  {
+   "id": "F1",
+   "since": null,
+   "fixed": "1.44.1",
+   "severity": "high",
+   "foundBy": "nist",
+   "area": "regression",
+   "en": "`anova` of an `lm` fit and `aovSummary`: sums of squares 0 and F NaN for data near 1e12 with small differences (NIST SmLs07-09): a residual sum of squares below 1e-24 of the uncentred sum of squares was taken as rounding",
+   "ja": "`lm` の `anova` と `aovSummary`: 1e12 付近で差の小さいデータ (NIST の SmLs07〜09) で平方和が 0、F が NaN。中心化しない 2 乗の和の 1e-24 倍未満の残差平方和を丸めとみなしていた"
+  },
+  {
+   "id": "F2",
+   "since": null,
+   "fixed": "1.44.1",
+   "severity": "medium",
+   "foundBy": "contract",
+   "area": "tests",
+   "en": "`regtest` with `model: \"lm\"` counted a study with a missing estimate or variance (dfs one more, NaN statistic) instead of the error of `rma`",
+   "ja": "`regtest` の `model: \"lm\"` が、推定値か分散が欠損の研究を数えた (自由度が 1 多く統計量が NaN)。`rma` と同じエラーにした"
+  },
+  {
+   "id": "F3",
+   "since": "1.26.0",
+   "fixed": "1.44.1",
+   "severity": "high",
+   "foundBy": "contract",
+   "area": "mixed",
+   "en": "`coxme` fitted silently when a time, status, covariate or grouping column was shorter than the others (the other models give \"variable lengths differ\")",
+   "ja": "`coxme` が、時間・状態・共変量・群の列のどれかが短くても黙って当てはめた (ほかのモデルは \"variable lengths differ\")"
+  },
+  {
+   "id": "M1",
+   "since": null,
+   "fixed": "1.44.1",
+   "severity": "high",
+   "foundBy": "review",
+   "area": "regression",
+   "en": "`glm` with a formula dropped the rows with a missing weight or offset before evaluating `scale()`, `poly()`, `ns()` or `bs()`, which then learned from fewer rows than in `lm`",
+   "ja": "式の `glm` が、重みか offset が欠損の行を `scale()`・`poly()`・`ns()`・`bs()` の評価の前に除き、`lm` より少ない行から学んでいた"
+  },
+  {
+   "id": "M2",
+   "since": null,
+   "fixed": "1.44.1",
+   "severity": "high",
+   "foundBy": "review",
+   "area": "regression",
+   "en": "`predict` and `glmPredict` took the number of rows of `newdata` from its first column even when the model does not use it (valid predictions became NaN); the fit's offset column was not checked for length",
+   "ja": "`predict`・`glmPredict` が `newdata` の行数を、モデルが使わない最初の列から取った (正しい予測が NaN に)。fit の offset の列の長さも確かめていなかった"
+  },
+  {
+   "id": "M3",
+   "since": null,
+   "fixed": "1.44.1",
+   "severity": "medium",
+   "foundBy": "review",
+   "area": "regression",
+   "en": "`predict` with a matrix `newdata` for a formula fit with `offset()` terms dropped the offset silently",
+   "ja": "`offset()` の項を持つ式の fit に行列の `newdata` を渡すと、`predict` が offset を黙って落とした"
+  },
+  {
+   "id": "M4",
+   "since": null,
+   "fixed": "1.44.1",
+   "severity": "medium",
+   "foundBy": "review",
+   "area": "regression",
+   "en": "The check for new factor levels in `newdata` labelled numbers differently from the model frame (Inf rejected; 1 against the level \"1.0\" passed and predicted NaN)",
+   "ja": "`newdata` の新しい水準の判定が数を model frame と違う文字にした (Inf を拒否、水準 \"1.0\" に対する 1 は通って予測が NaN)"
+  },
+  {
+   "id": "M5",
+   "since": null,
+   "fixed": "1.44.1",
+   "severity": "medium",
+   "foundBy": "review",
+   "area": "regression",
+   "en": "`glm` with a formula ignored `intercept: false` (as `lm` applies it)",
+   "ja": "式の `glm` が `intercept: false` を無視した (`lm` は効かせる)"
+  },
+  {
+   "id": "M6",
+   "since": null,
+   "fixed": "1.44.1",
+   "severity": "low",
+   "foundBy": "review",
+   "area": "regression",
+   "en": "`factor(g)` in a formula ordered string levels by UTF-16 code unit, a plain string column by code point (different baselines for characters beyond the BMP)",
+   "ja": "式の中の `factor(g)` が文字の水準を UTF-16 の単位で、文字の列は符号位置で並べた (BMP の外の文字で基準の水準が違う)"
+  },
+  {
+   "id": "M7",
+   "since": null,
+   "fixed": "1.44.1",
+   "severity": "low",
+   "foundBy": "review",
+   "area": "regression",
+   "en": "An unrelated column of another length gave a \"variable lengths differ\" error that named the wrong variable",
+   "ja": "関係のない列の長さが違うと、\"variable lengths differ\" のエラーが違う変数を名指した"
+  },
+  {
+   "id": "M8",
+   "since": null,
+   "fixed": "1.44.1",
+   "severity": "low",
+   "foundBy": "review",
+   "area": "regression",
+   "en": "`undefined` in the weights was an error while `undefined` in a data column counts as missing",
+   "ja": "重みの `undefined` がエラーで、データの列の `undefined` は欠損の扱いだった"
+  },
+  {
+   "id": "M9",
+   "since": null,
+   "fixed": "1.44.1",
+   "severity": "low",
+   "foundBy": "review",
+   "area": "regression",
+   "en": "`glm` with a missing weight or offset failed with a TypeError when the data had a key whose value is `undefined`",
+   "ja": "値が `undefined` のキーを data が持つと、重みか offset が欠損の `glm` が TypeError で落ちた"
+  },
+  {
+   "id": "I1",
+   "since": "1.36.0",
+   "fixed": "1.44.1",
+   "severity": "medium",
+   "foundBy": "review",
+   "area": "io",
+   "en": "A truncated .sav ended in a TypeError instead of the reader's error",
+   "ja": "切れた .sav が読み込み器のエラーでなく TypeError で終わった"
+  },
+  {
+   "id": "I2",
+   "since": "1.36.0",
+   "fixed": "1.44.1",
+   "severity": "high",
+   "foundBy": "review",
+   "area": "io",
+   "en": "XPORT V8 files cut at a record boundary were read with fewer rows and no error (the declared row count was not used)",
+   "ja": "レコードの境目で切れた XPORT V8 が、エラーなしで少ない行で読まれた (宣言の行数を使っていなかった)"
+  },
+  {
+   "id": "I3",
+   "since": "1.37.0",
+   "fixed": "1.44.1",
+   "severity": "high",
+   "foundBy": "review",
+   "area": "io",
+   "en": "A .dta whose rows take 0 bytes looped over the declared row count (2^53 - 1 never returned)",
+   "ja": "1 行 0 バイトの .dta が宣言の行数だけ回った (2^53 - 1 で終わらない)"
+  },
+  {
+   "id": "I4",
+   "since": "1.36.0",
+   "fixed": "1.44.1",
+   "severity": "high",
+   "foundBy": "review",
+   "area": "io",
+   "en": "Phonetic readings (`<rPh>`) of Japanese text in .xlsx were joined to the strings (山田 read as 山田ヤマダ)",
+   "ja": "日本語の .xlsx のふりがな (`<rPh>`) が文字列に混ざった (山田 が 山田ヤマダ に)"
+  },
+  {
+   "id": "I5",
+   "since": "1.36.0",
+   "fixed": "1.44.1",
+   "severity": "high",
+   "foundBy": "review",
+   "area": "io",
+   "en": "An empty `<t/>` in .xlsx strings gave raw XML as the value",
+   "ja": "`.xlsx` の空の `<t/>` で生の XML が値になった"
+  },
+  {
+   "id": "I6",
+   "since": "1.36.0",
+   "fixed": "1.44.1",
+   "severity": "high",
+   "foundBy": "review",
+   "area": "io",
+   "en": "Rows and cells of .xlsx without closing tags took quadratic time and were dropped silently",
+   "ja": "閉じタグのない `.xlsx` の行・セルで 2 乗の時間がかかり、黙って落とされた"
+  },
+  {
+   "id": "I7",
+   "since": "1.36.0",
+   "fixed": "1.44.1",
+   "severity": "high",
+   "foundBy": "review",
+   "area": "io",
+   "en": "A tiny .xlsx with a huge used range exhausted memory",
+   "ja": "使用範囲の大きな小さい `.xlsx` でメモリを使い切った"
+  },
+  {
+   "id": "I8",
+   "since": "1.36.0",
+   "fixed": "1.44.1",
+   "severity": "medium",
+   "foundBy": "review",
+   "area": "io",
+   "en": "Value labels of .sav and .por were merged in quadratic time",
+   "ja": "`.sav`・`.por` の値ラベルの併合が 2 乗の時間だった"
+  },
+  {
+   "id": "I9",
+   "since": "1.36.0",
+   "fixed": "1.44.1",
+   "severity": "high",
+   "foundBy": "review",
+   "area": "io",
+   "en": "Dates outside the range of JavaScript's Date became \"0NaN-NaN-NaN\" with `dates: \"iso\"`",
+   "ja": "`dates: \"iso\"` で JavaScript の Date の範囲外の日付が \"0NaN-NaN-NaN\" になった"
+  },
+  {
+   "id": "I10",
+   "since": "1.36.0",
+   "fixed": "1.44.1",
+   "severity": "medium",
+   "foundBy": "review",
+   "area": "io",
+   "en": "The East Asian built-in date formats of Excel (27-36, 50-58) were read as numbers",
+   "ja": "Excel の東アジアの組み込みの日付の書式 (27〜36・50〜58) が数として読まれた"
+  },
+  {
+   "id": "I11",
+   "since": "1.36.0",
+   "fixed": "1.44.1",
+   "severity": "low",
+   "foundBy": "review",
+   "area": "io",
+   "en": "An unknown character set in a .sas7bdat gave a TypeError",
+   "ja": "`.sas7bdat` の未知の文字集合で TypeError になった"
+  },
+  {
+   "id": "I12",
+   "since": "1.37.0",
+   "fixed": "1.44.1",
+   "severity": "low",
+   "foundBy": "review",
+   "area": "io",
+   "en": "A .dta (format 117 or later) cut in its closing tag was read without error",
+   "ja": "閉じタグで切れた `.dta` (形式 117 以降) がエラーなしで読まれた"
+  },
+  {
+   "id": "I13",
+   "since": "1.36.0",
+   "fixed": "1.44.1",
+   "severity": "low",
+   "foundBy": "review",
+   "area": "io",
+   "en": "Compressed streams allocated their declared size before decoding (up to 512 MiB)",
+   "ja": "圧縮の流れが、解く前に宣言の大きさ (最大 512 MiB) を確保した"
+  },
+  {
+   "id": "E1",
+   "since": null,
+   "fixed": "1.44.1",
+   "severity": "high",
+   "foundBy": "review",
+   "area": "emmeans",
+   "en": "The reference grid of `emmeans` ignored the fit's `levels` order (poly, consec, trt.vs.ctrl contrasts and row order wrong)",
+   "ja": "`emmeans` の参照グリッドが fit の `levels` の順を無視した (poly・consec・trt.vs.ctrl の対比と行の順が誤る)"
+  },
+  {
+   "id": "E2",
+   "since": null,
+   "fixed": "1.44.1",
+   "severity": "high",
+   "foundBy": "review",
+   "area": "emmeans",
+   "en": "A `glmer` offset given as an array was 0 in the grid (the mean offset is used for glm and for `offset()`)",
+   "ja": "配列で与えた `glmer` の offset がグリッドで 0 になった (glm と `offset()` では平均を使う)"
+  },
+  {
+   "id": "E3",
+   "since": null,
+   "fixed": "1.44.1",
+   "severity": "medium",
+   "foundBy": "review",
+   "area": "emmeans",
+   "en": "A `glmer` offset given as a column name made the grid fail",
+   "ja": "列名で与えた `glmer` の offset でグリッドがエラーになった"
+  },
+  {
+   "id": "E4",
+   "since": null,
+   "fixed": "1.44.1",
+   "severity": "high",
+   "foundBy": "review",
+   "area": "emmeans",
+   "en": "`emtrends` ignored `regrid` values other than \"response\" (the link-scale trend was returned)",
+   "ja": "`emtrends` が \"response\" 以外の `regrid` を無視した (リンクの尺度の傾きを返した)"
+  },
+  {
+   "id": "E5",
+   "since": null,
+   "fixed": "1.44.1",
+   "severity": "medium",
+   "foundBy": "review",
+   "area": "emmeans",
+   "en": "`emtrends` with `regrid: \"response\"` and `maxDegree` above 1 returned NaN without error",
+   "ja": "`emtrends` の `regrid: \"response\"` と `maxDegree` 2 以上でエラーなしに NaN を返した"
+  },
+  {
+   "id": "E6",
+   "since": null,
+   "fixed": "1.44.1",
+   "severity": "high",
+   "foundBy": "review",
+   "area": "emmeans",
+   "en": "`emmConfint` with an unknown `adjust` (such as \"Tukey\") gave unadjusted intervals labelled as adjusted",
+   "ja": "`emmConfint` が未知の `adjust` (\"Tukey\" など) で調整なしの区間に調整ありの注記をつけた"
+  },
+  {
+   "id": "E7",
+   "since": null,
+   "fixed": "1.44.1",
+   "severity": "medium",
+   "foundBy": "review",
+   "area": "emmeans",
+   "en": "`emmeans` on a grid ignored options that belong to `refGrid`",
+   "ja": "グリッドに対する `emmeans` が `refGrid` の選択肢を黙って無視した"
+  },
+  {
+   "id": "E8",
+   "since": null,
+   "fixed": "1.44.1",
+   "severity": "low",
+   "foundBy": "review",
+   "area": "emmeans",
+   "en": "Pairwise contrasts took cubic time in the number of levels (400 levels did not finish)",
+   "ja": "一対の対比が水準の数の 3 乗の時間だった (400 水準で終わらない)"
+  },
+  {
+   "id": "E9",
+   "since": null,
+   "fixed": "1.44.1",
+   "severity": "low",
+   "foundBy": "review",
+   "area": "emmeans",
+   "en": "`jointTests` took exponential time in the number of factors (6 factors over 4 minutes)",
+   "ja": "`jointTests` が因子の数の指数の時間だった (6 因子で 4 分超)"
+  },
+  {
+   "id": "E10",
+   "since": null,
+   "fixed": "1.44.1",
+   "severity": "low",
+   "foundBy": "review",
+   "area": "emmeans",
+   "en": "`pairs` with many `by` groups re-inferred the whole grid per group",
+   "ja": "`by` の群が多い `pairs` が群ごとにグリッド全体を推論し直した"
+  },
+  {
+   "id": "E11",
+   "since": null,
+   "fixed": "1.44.1",
+   "severity": "low",
+   "foundBy": "review",
+   "area": "emmeans",
+   "en": "`emtrends` on a constant covariate gave a misleading error about `deltaVar` (R also stops; the error now says why)",
+   "ja": "定数の共変量の `emtrends` が `deltaVar` についての誤解を招くエラーを出した (R も止まる。理由を述べるエラーに)"
+  },
+  {
+   "id": "E12",
+   "since": null,
+   "fixed": "1.44.1",
+   "severity": "low",
+   "foundBy": "review",
+   "area": "emmeans",
+   "en": "`emtrends` with `counterfactuals` gave a misleading error",
+   "ja": "`counterfactuals` つきの `emtrends` が誤解を招くエラーを出した"
+  },
+  {
+   "id": "E14",
+   "since": null,
+   "fixed": "1.44.1",
+   "severity": "high",
+   "foundBy": "review",
+   "area": "emmeans",
+   "en": "`emtrends` with `regrid: \"response\"` ignored a transformed `var` such as `log(x)` (it gave dμ/dx)",
+   "ja": "`regrid: \"response\"` の `emtrends` が `log(x)` のような変換した `var` を無視した (dμ/dx を返した)"
+  },
+  {
+   "id": "S1",
+   "since": null,
+   "fixed": "1.44.1",
+   "severity": "high",
+   "foundBy": "review",
+   "area": "survival",
+   "en": "`survdiff` counted a row with a null or undefined time as time 0",
+   "ja": "`survdiff` が時間 null・undefined の行を時間 0 として数えた"
+  },
+  {
+   "id": "S2",
+   "since": null,
+   "fixed": "1.44.1",
+   "severity": "high",
+   "foundBy": "review",
+   "area": "survival",
+   "en": "`coxph` and `survfitCoxph` (vector forms) read null or undefined times and covariates as 0",
+   "ja": "ベクトルの形の `coxph`・`survfitCoxph` が null・undefined の時間や共変量を 0 として読んだ"
+  },
+  {
+   "id": "S3",
+   "since": null,
+   "fixed": "1.44.1",
+   "severity": "high",
+   "foundBy": "review",
+   "area": "survival",
+   "en": "`survreg` (vector form) read a null status as censored and made a stratum \"null\"",
+   "ja": "ベクトルの形の `survreg` が null の状態を打ち切りとし、\"null\" という層を作った"
+  },
+  {
+   "id": "S4",
+   "since": null,
+   "fixed": "1.44.1",
+   "severity": "high",
+   "foundBy": "review",
+   "area": "survival",
+   "en": "`survreg` formed strata from rows it had dropped (a stratum without data got a scale)",
+   "ja": "`survreg` が除いた行も含めて層を作った (データのない層に尺度がついた)"
+  },
+  {
+   "id": "S5",
+   "since": null,
+   "fixed": "1.44.1",
+   "severity": "high",
+   "foundBy": "review",
+   "area": "survival",
+   "en": "`survregPredict` without `seFit` did not pad excluded rows with NaN",
+   "ja": "`seFit` なしの `survregPredict` が exclude の行を NaN で埋めなかった"
+  },
+  {
+   "id": "S6",
+   "since": null,
+   "fixed": "1.44.1",
+   "severity": "high",
+   "foundBy": "review",
+   "area": "survival",
+   "en": "`survfitCoxph` merged tied times over rows the fit had dropped",
+   "ja": "`survfitCoxph` が fit の除いた行も含めて同時刻をまとめた"
+  },
+  {
+   "id": "S7",
+   "since": null,
+   "fixed": "1.44.1",
+   "severity": "medium",
+   "foundBy": "review",
+   "area": "survival",
+   "en": "`survfit` with a formula did not record rows dropped for a missing weight or id",
+   "ja": "式の `survfit` が重みや id の欠損で除いた行を記録しなかった"
+  },
+  {
+   "id": "S8",
+   "since": null,
+   "fixed": "1.44.1",
+   "severity": "medium",
+   "foundBy": "review",
+   "area": "survival",
+   "en": "`survfit` with an observation censored at Infinity failed in the default restricted mean",
+   "ja": "Inf で打ち切られた観測があると `survfit` の既定の制限付き平均でエラーになった"
+  },
+  {
+   "id": "S9",
+   "since": null,
+   "fixed": "1.44.1",
+   "severity": "medium",
+   "foundBy": "review",
+   "area": "survival",
+   "en": "`survfit`'s restricted-mean variance, counting-process risk sets and robust variance took cubic or quadratic time",
+   "ja": "`survfit` の制限付き平均の分散・計数過程のリスク集合・頑健な分散が 3 乗・2 乗の時間だった"
+  },
+  {
+   "id": "S10",
+   "since": null,
+   "fixed": "1.44.1",
+   "severity": "low",
+   "foundBy": "review",
+   "area": "survival",
+   "en": "`survfitCoxph` `times` with NaN returned a row instead of an error",
+   "ja": "`survfitCoxph` の `times` の NaN がエラーでなく行を返した"
+  },
+  {
+   "id": "S11",
+   "since": null,
+   "fixed": "1.44.1",
+   "severity": "low",
+   "foundBy": "review",
+   "area": "survival",
+   "en": "`survreg` ordered numeric strata as text (1, 10, 11, 2)",
+   "ja": "`survreg` が数の層を文字の順 (1, 10, 11, 2) に並べた"
+  },
+  {
+   "id": "E13",
+   "since": null,
+   "fixed": "1.44.1",
+   "severity": "low",
+   "foundBy": "review",
+   "area": "emmeans",
+   "en": "The note \"Results may be misleading due to involvement in interactions\" was missing for a `nuisance` factor (or a factor averaged by an earlier `emmeans`) that interacts with the means' variables",
+   "ja": "交互作用に関わる `nuisance` の因子 (や前の `emmeans` で平均した因子) について、注記「Results may be misleading due to involvement in interactions」が出なかった"
+  },
+  {
+   "id": "S12",
+   "since": null,
+   "fixed": "1.44.1",
+   "severity": "low",
+   "foundBy": "review",
+   "area": "survival",
+   "en": "`survSplit` wrote a 1/2 status as it was on the last piece and 0 on the others (mixing 0/1/2), TRUE/FALSE as booleans, and did not split a row with only its status missing; R writes the status as Surv reads it",
+   "ja": "`survSplit` が 1/2 の状態を最後の断片にそのまま、ほかの断片に 0 と書き (0/1/2 が混ざる)、TRUE/FALSE を真偽値のまま書き、状態だけ欠測の行を分けなかった。R は Surv の読み方で書く"
+  },
+  {
+   "id": "S13",
+   "since": null,
+   "fixed": "1.44.1",
+   "severity": "high",
+   "foundBy": "test",
+   "area": "survival",
+   "en": "`survfit`'s robust variance of more than 300 subjects (right-censored, no id) was NaN for weights near 1e200 or 1e-200",
+   "ja": "`survfit` の頑健な分散が、300 被験者を超える (右打ち切り、id なし) と重みが 1e200 や 1e-200 付近で NaN だった"
+  },
+  {
+   "id": "F4",
+   "since": null,
+   "fixed": "1.44.1",
+   "severity": "low",
+   "foundBy": "contract",
+   "area": "tests",
+   "en": "Empty input failed with the engine's error (\"Cannot read properties of undefined\") in `cov`/`cor` of a matrix without columns, `netmeta`, `discomb`, `betareg`, `rq`, `rma.mv`, `rma.glmm`, `manova`, `terasvirtaTest`, and in `predictSpline` and `polySpline` with a malformed spline object",
+   "ja": "空の入力でエンジンのエラー (「Cannot read properties of undefined」) になった: 列のない行列の `cov`・`cor`、`netmeta`、`discomb`、`betareg`、`rq`、`rma.mv`、`rma.glmm`、`manova`、`terasvirtaTest`、形の合わないスプラインの `predictSpline`・`polySpline`"
+  },
+  {
+   "id": "F5",
+   "since": null,
+   "fixed": "1.44.1",
+   "severity": "high",
+   "foundBy": "contract",
+   "area": "timeseries",
+   "en": "`arima` fitted a negative order such as (-1, 0, 0) without error, and failed with the engine's error on an empty, short or fractional order (R: an error, and 1.5 is 1)",
+   "ja": "`arima` が負の order (-1, 0, 0 など) をエラーなしで当てはめ、空・短い・小数の order でエンジンのエラーになった (R はエラー、1.5 は 1)"
+  },
+  {
+   "id": "F6",
+   "since": null,
+   "fixed": "1.44.1",
+   "severity": "medium",
+   "foundBy": "review",
+   "area": "tests",
+   "en": "Calls that spread a data-length array into arguments (`Math.max(...x)`) failed with \"Maximum call stack size exceeded\" beyond about 100,000 values (`survfit` and `survreg` of 300,000 rows, `rbind`, `cbind`, `lda`)",
+   "ja": "データの長さの配列を引数に展開する呼び出し (`Math.max(...x)`) が約 10 万を超えると「Maximum call stack size exceeded」になった (30 万行の `survfit`・`survreg`、`rbind`・`cbind`・`lda`)"
+  },
+  {
+   "id": "F7",
+   "since": null,
+   "fixed": "1.44.1",
+   "severity": "high",
+   "foundBy": "contract",
+   "area": "tests",
+   "en": "A missing value given as `null` in numeric input was counted as 0 by about 330 functions (`mean([1, null, 3])` was 4/3), though the documentation and the data-file readers give missing values as `null`",
+   "ja": "数の入力の `null` の欠測値を約 330 の関数が 0 と数えた (`mean([1, null, 3])` が 4/3)。文書とデータファイルの読み込みは欠測値を `null` で返す"
+  },
+  {
+   "id": "F8",
+   "since": null,
+   "fixed": "1.44.1",
+   "severity": "medium",
+   "foundBy": "contract",
+   "area": "distributions",
+   "en": "A distribution parameter given as `null` in the options was the default (`dnorm(1, { mean: null })` used mean 0); R's `NA` gives NA",
+   "ja": "選択肢で `null` を与えた分布の母数が既定値になった (`dnorm(1, { mean: null })` が平均 0)。R の `NA` は NA を返す"
+  },
+  {
+   "id": "M10",
+   "since": null,
+   "fixed": "1.44.1",
+   "severity": "medium",
+   "foundBy": "review",
+   "area": "mixed",
+   "en": "`lmerPredict` and `glmerPredict` took the number of rows of `newdata` from its first column even when the model does not use it (\"variable lengths differ\" where `lm` predicts)",
+   "ja": "`lmerPredict` と `glmerPredict` が、モデルの使わない列でも `newdata` の最初の列から行数を取った (`lm` は予測できるのに「variable lengths differ」)"
+  },
+  {
+   "id": "Q1",
+   "since": null,
+   "fixed": "1.44.1",
+   "severity": "medium",
+   "foundBy": "review",
+   "area": "descriptive",
+   "en": "`qccGroups` put the value of a row with a missing label into a group \"null\"; R leaves the row out (and a NaN label is a group of its own)",
+   "ja": "`qccGroups` が欠測のラベルの行の値を「null」という群に入れた。R はその行を落とす (NaN のラベルは 1 つの群)"
+  }
+ ]
+}

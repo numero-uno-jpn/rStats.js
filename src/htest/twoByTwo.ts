@@ -20,6 +20,8 @@
 //   N/(N - 1), as epiR). The p-values are epitools': the doubled one-sided mid-p, Fisher's two-sided p and Pearson's
 //   chi-squared without continuity correction.
 
+// generated: na-normalize.mjs (import)
+import { naNumber, naNumbers } from "../internal/missing.js";
 import { dhyper1, phyper1 } from "../distributions/hypergeometric.js";
 import { pgamma1 } from "../distributions/gamma.js";
 import { logScaleRoot } from "../internal/uniroot.js";
@@ -140,6 +142,10 @@ export function binomDiffLimits(a1: number, m1: number, a2: number, m2: number, 
  */
 export function binomDiffCI(x1: number, n1: number, x2: number, n2: number, options: BinomDiffCIOptions = {}): BinomDiffCIResult {
   checkOptions(options, BINOM_DIFF_CI_KEYS, "binomDiffCI"); // generated: option-keys.mjs
+  x1 = naNumber(x1); // generated: na-normalize.mjs
+  n1 = naNumber(n1); // generated: na-normalize.mjs
+  x2 = naNumber(x2); // generated: na-normalize.mjs
+  n2 = naNumber(n2); // generated: na-normalize.mjs
   const method = matchChoice(options.method, DIFF_METHODS);
   const lv = intervalLevel(options.confLevel, options.sides);
   const [a1, m1] = checkTrials(x1, n1, "x1", "n1");
@@ -227,6 +233,10 @@ function katzInterval(x1: number, n1: number, x2: number, n2: number, z: number)
  */
 export function binomRatioCI(x1: number, n1: number, x2: number, n2: number, options: BinomRatioCIOptions = {}): BinomRatioCIResult {
   checkOptions(options, BINOM_RATIO_CI_KEYS, "binomRatioCI"); // generated: option-keys.mjs
+  x1 = naNumber(x1); // generated: na-normalize.mjs
+  n1 = naNumber(n1); // generated: na-normalize.mjs
+  x2 = naNumber(x2); // generated: na-normalize.mjs
+  n2 = naNumber(n2); // generated: na-normalize.mjs
   const method = matchChoice(options.method, RATIO_METHODS);
   const lv = intervalLevel(options.confLevel, options.sides);
   const [a1, m1] = checkTrials(x1, n1, "x1", "n1");
@@ -374,6 +384,7 @@ function sumRange(v: Float64Array, from: number, to: number): number {
  */
 export function oddsRatio(table: readonly Counts[], options: OddsRatioOptions = {}): OddsRatioResult {
   checkOptions(options, ODDS_RATIO_KEYS, "oddsRatio"); // generated: option-keys.mjs
+  table = naNumbers(table); // generated: na-normalize.mjs
   const method = matchChoice(options.method, OR_METHODS);
   if (table.length !== 2 || table.some((r) => r.length !== 2)) throw new TypeError("'table' must be a 2 x 2 table");
   const confLevel = options.confLevel ?? 0.95;

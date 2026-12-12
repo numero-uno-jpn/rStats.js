@@ -2,6 +2,8 @@
 // Independently derived from Bates & Watts (1988), Bates & Chambers (1992),
 // Golub & Pereyra (1973), and oracle/nls-behaviour.md. No R or PORT source was used.
 
+// generated: na-normalize.mjs (import)
+import { naNumber, naNumbers, naOptions } from "../internal/missing.js";
 import { pt1, qt1 } from "../distributions/t.js";
 import { pf1, qf1 } from "../distributions/f.js";
 import { reported } from "../internal/warnings.js";
@@ -214,7 +216,8 @@ export interface NlsAnovaResult {
 function column(data: DataFrame, name: string): number[] {
   const value = data[name];
   if (value === undefined) throw new Error("data column '" + name + "' was not found");
-  const out = Array.from(value as ArrayLike<number>, Number);
+  // null is a missing value, as NaN (experiments/debug144-log.md null)
+  const out = Array.from(naNumbers(value) as ArrayLike<number>, Number);
   if (!out.every(x => typeof x === "number")) throw new TypeError("column '" + name + "' must be numeric");
   return out;
 }
@@ -367,7 +370,7 @@ function solve(A0: number[][], b0: number[]): number[] {
   for (let k = 0; k < n; k++) {
     let pivot = k;
     for (let i = k + 1; i < n; i++) if (Math.abs(A[i]![k]!) > Math.abs(A[pivot]![k]!)) pivot = i;
-    const scale = Math.max(...A.map(row => Math.max(...row.map(Math.abs))), 1);
+    const scale = Math.max(maxOf(A.map(row => maxOf(row.map(Math.abs)))), 1);
     if (!(Math.abs(A[pivot]![k]!) > Number.EPSILON * scale * n * 32)) throw new Error("singular gradient matrix; parameters are not locally identifiable");
     [A[k], A[pivot]] = [A[pivot]!, A[k]!];
     [b[k], b[pivot]] = [b[pivot]!, b[k]!];
@@ -587,10 +590,10 @@ function fitCore(
     // scaleOffset does not apply to "port" (R's help of nls; 1.35.1 P3b, experiments/check1351-p3b-nlshelp1.txt: with
     // it the gradient test of "port" stopped short of the solution on data of small units)
     const offset = algorithm === "port" ? 0 : control.scaleOffset;
-    const scaledGradientNorm = Math.max(0, ...rhs.map((value, i) =>
+    const scaledGradientNorm = Math.max(0, maxOf(rhs.map((value, i) =>
       projectedDelta[i] === 0 ? 0 : Math.abs(value) / (Math.sqrt(Math.max(matrix[i]![i]!, Number.MIN_VALUE))
-        * (Math.sqrt(current.objective) + offset + Number.EPSILON))));
-    const stepNorm = Math.max(0, ...projectedDelta.map((v, i) => Math.abs(v) / (1 + Math.abs(values[i]!))));
+        * (Math.sqrt(current.objective) + offset + Number.EPSILON)))));
+    const stepNorm = Math.max(0, maxOf(projectedDelta.map((v, i) => Math.abs(v) / (1 + Math.abs(values[i]!)))));
     const fullCandidate = values.map((v, i) => Math.min(upper[i]!, Math.max(lower[i]!, v + projectedDelta[i]!)));
     const fullStepIsRounded = fullCandidate.every((candidate, i) =>
       Math.abs(candidate - values[i]!) <= 4 * Number.EPSILON
@@ -712,6 +715,7 @@ function corrFromCovariance(cov: number[][]): number[][] {
 export function nls(formula: string, data: DataFrame, options: NlsOptions = {}): NlsResult {
   checkOptions(options, NLS_KEYS, "nls"); // generated: option-keys.mjs
   checkOptions(nestedOptions(options, "control"), NLS_CONTROL_KEYS, "nls", "control"); // generated: option-keys.mjs
+  options = naOptions(options, ["weights", "lower", "upper"]); // generated: na-normalize.mjs
   // the rows left out for a missing value only (the rows of weight 0 are left out of the fit but not for a missing
   // value, 1.43.0 review)
   const frame: { rows?: readonly number[]; used?: readonly number[] } = {};
@@ -960,7 +964,8 @@ export function nlsPredict(fit: NlsResult, options: NlsPredictOptions): number[]
   const out: number[] = [];
   for (let i = 0; i < n; i++) {
     const row: Record<string, number> = {};
-    for (const [name, col] of Object.entries(data)) row[name] = Number(col[i]);
+    // null is a missing value, as NaN (experiments/debug144-log.md null)
+    for (const [name, col] of Object.entries(data)) row[name] = Number(naNumber(col[i]));
     try {
       const value = evaluateNlsExpression(fit.expression, row, fit.coefficients);
       out.push(fit.algorithm === "plinear" ? fit.coefficients[".lin"]! * value : value);
@@ -1004,8 +1009,8 @@ function profilePoint(fit: NlsResult, fixedIndex: number, fixedValue: number, in
     const scales = matrix.map((row, i) => Math.sqrt(Math.max(row[i]!, Number.MIN_VALUE)));
     const scaled = matrix.map((row, i) => row.map((value, j) => value / (scales[i]! * scales[j]!)));
     const scaledRhs = rhs.map((value, i) => value / scales[i]!);
-    const gradientNorm = Math.max(0, ...rhs.map((value, i) =>
-      Math.abs(value) / Math.sqrt(Math.max(matrix[i]![i]!, Number.MIN_VALUE))));
+    const gradientNorm = Math.max(0, maxOf(rhs.map((value, i) =>
+      Math.abs(value) / Math.sqrt(Math.max(matrix[i]![i]!, Number.MIN_VALUE)))));
     if (gradientNorm <= 1e-11 * (Math.sqrt(current.objective) + 1)) break;
     let accepted = false;
     for (const damping of [0, 1e-12, 1e-10, 1e-8, 1e-6, 1e-4, 1e-2]) {
@@ -1014,7 +1019,7 @@ function profilePoint(fit: NlsResult, fixedIndex: number, fixedValue: number, in
         const system = scaled.map((row, i) => row.map((value, j) => value + (i === j ? damping : 0)));
         delta = solve(system, scaledRhs).map((value, i) => value / scales[i]!);
       } catch { continue; }
-      const stepNorm = Math.max(0, ...delta.map((value, i) => Math.abs(value) / (1 + Math.abs(nuisance[i]!))));
+      const stepNorm = Math.max(0, maxOf(delta.map((value, i) => Math.abs(value) / (1 + Math.abs(nuisance[i]!)))));
       if (stepNorm <= 1e-12) continue;
       let alpha = 1;
       while (alpha >= 1 / 4096) {

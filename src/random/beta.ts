@@ -5,6 +5,8 @@
 // These are the algorithms cited in R's ?rbeta, with the constants from the paper. The order in which uniforms
 // are consumed and the parameter handling follow observed R output.
 
+// generated: na-normalize.mjs (import)
+import { naNumber, naOptions } from "../internal/missing.js";
 import { unifRand } from "./rng.js";
 import { generate } from "./common.js";
 import { rchisq, rgamma1 } from "./gamma.js";
@@ -144,6 +146,10 @@ function halfNoncentralChisq(shape: number, ncp: number): number {
  */
 export function rbeta(n: number, shape1: number, shape2: number, options: { ncp?: number } = {}): number[] {
   checkOptions(options, RBETA_KEYS, "rbeta"); // generated: option-keys.mjs
+  n = naNumber(n); // generated: na-normalize.mjs
+  shape1 = naNumber(shape1); // generated: na-normalize.mjs
+  shape2 = naNumber(shape2); // generated: na-normalize.mjs
+  options = naOptions(options, [], ["ncp"]); // generated: na-normalize.mjs
   const { ncp } = options;
   if (ncp === undefined) return generate(n, () => rbeta1(shape1, shape2));
   // Noncentral beta: as in R, generate n draws X ~ noncentral χ²(2 shape1, ncp), then n draws Y ~ χ²(2 shape2), and return X / (X + Y)

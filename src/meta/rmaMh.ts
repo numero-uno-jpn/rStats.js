@@ -4,6 +4,8 @@
 // 1989; Tarone 1985; Yusuf et al. 1985; Rothman, Greenland and Lash 2008) and the behaviour found in
 // experiments/meta127-log.md (experiment 1 onwards). No R or package source was read.
 
+// generated: na-normalize.mjs (import)
+import { naOptions } from "../internal/missing.js";
 import { pchisq } from "../distributions/chisq.js";
 import { pnorm, qnorm } from "../distributions/normal.js";
 import { escalc, metaforLevel, type EscalcMeasure } from "../models/metaAnalysis.js";
@@ -336,6 +338,7 @@ function finish(fit: Omit<RmaMhResult, "zval" | "pval" | "ci.lb" | "ci.ub" | "QE
  */
 export function rmaMh(options: RmaMhOptions): RmaMhResult {
   checkOptions(options, RMA_MH_KEYS, "rmaMh"); // generated: option-keys.mjs
+  options = naOptions(options, ["x1i", "t1i", "x2i", "t2i", "ai", "bi", "ci", "di", "n1i", "n2i", "add"]); // generated: na-normalize.mjs
   const measure = options.measure ?? "OR";
   if (!["OR", "RR", "RD", "IRR", "IRD"].includes(measure)) throw new RangeError("Mantel-Haenszel method can only be used with measures OR, RR, RD, IRR, and IRD.");
   const p = prepare(measure, options);
@@ -445,6 +448,7 @@ export function rmaMh(options: RmaMhOptions): RmaMhResult {
  */
 export function rmaPeto(options: RmaPetoOptions): RmaMhResult {
   checkOptions(options, RMA_PETO_KEYS, "rmaPeto"); // generated: option-keys.mjs
+  options = naOptions(options, ["ai", "bi", "ci", "di", "n1i", "n2i", "add"]); // generated: na-normalize.mjs
   const p = prepare("PETO", options);
   const { A, B, C, D } = p;
   const k = A.length;

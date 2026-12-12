@@ -2,6 +2,8 @@
 // oracle/tsmeta-behaviour.md with the details found in experiments/tsmeta120-log.md (items 12-13, 16). No R or package
 // source was read.
 
+// generated: na-normalize.mjs (import)
+import { naNumbers, naOptions } from "../internal/missing.js";
 import { optim } from "../optim/optim.js";
 import { reported, unreported } from "../internal/warnings.js";
 import { optimize } from "../numerics/integrate.js";
@@ -85,6 +87,8 @@ export interface HoltWintersResult {
  */
 export function holtWinters(x: readonly number[], options: HoltWintersOptions = {}): HoltWintersResult {
   checkOptions(options, HOLT_WINTERS_KEYS, "holtWinters"); // generated: option-keys.mjs
+  x = naNumbers(x); // generated: na-normalize.mjs
+  options = naOptions(options, ["sStart"]); // generated: na-normalize.mjs
   // far from unit scale (the squares near the ends of the range), the fit of the series divided by a power of two c
   // (exact), mapped back (1.20.0, log 104); at ordinary scales the series itself, as R
   const xs = tsInput(x, "holtWinters");

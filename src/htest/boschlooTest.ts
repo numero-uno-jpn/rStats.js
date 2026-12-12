@@ -27,6 +27,8 @@
 //   dbinom at the mode and the ratios of neighbours from there (with p/(1 - p) in double-double), as far as they do not
 //   underflow.
 
+// generated: na-normalize.mjs (import)
+import { naNumbers } from "../internal/missing.js";
 import { dbinom1 } from "../distributions/binomial.js";
 import { phyper1 } from "../distributions/hypergeometric.js";
 import { reported, unreported } from "../internal/warnings.js";
@@ -129,6 +131,7 @@ const MAX_WORK = 3.4e8;
  */
 export function boschlooTest(table: readonly Counts[], options: BoschlooTestOptions = {}): BoschlooTestResult {
   checkOptions(options, BOSCHLOO_TEST_KEYS, "boschlooTest"); // generated: option-keys.mjs
+  table = naNumbers(table); // generated: na-normalize.mjs
   if (table.length !== 2 || table.some((r) => r.length !== 2)) throw new TypeError("'table' must be a 2 x 2 table");
   const alternative = matchAlternative(options.alternative);
   const tsmethod = matchChoice(options.tsmethod, TS_METHODS);

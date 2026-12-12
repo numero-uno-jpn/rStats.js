@@ -1,4 +1,6 @@
 // Sammon's nonlinear mapping with the simultaneous diagonal-Newton update.
+// generated: na-normalize.mjs (import)
+import { naNumbers, naOptions } from "../internal/missing.js";
 import { reported, unreported } from "../internal/warnings.js";
 import { cmdscale } from "./cmdscale.js";
 import type { DistResult } from "./dist.js";
@@ -216,6 +218,8 @@ export function sammon(
   options: SammonOptions = {},
 ): SammonResult {
   checkOptions(options, SAMMON_KEYS, "sammon"); // generated: option-keys.mjs
+  input = naNumbers(input); // generated: na-normalize.mjs
+  options = naOptions(options, ["y"]); // generated: na-normalize.mjs
   const parsed = parseD(input),
     n = parsed.values.length;
   const k = options.k ?? 2,

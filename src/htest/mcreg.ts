@@ -40,6 +40,8 @@
 // tie rule of Passing-Bablok can neither overflow nor underflow; the slope has no units, the intercept and its
 // interval are scaled back at the end (exact).
 
+// generated: na-normalize.mjs (import)
+import { naNumbers } from "../internal/missing.js";
 import { pnorm, qnorm } from "../distributions/normal.js";
 import { qt1 } from "../distributions/t.js";
 import { quantile } from "../descriptive/quantile.js";
@@ -1035,6 +1037,8 @@ const sdNaRm = (v: readonly number[]): number => standardDeviation(v.filter((u) 
  */
 export function mcreg(x: Sample, y: Sample, options: McregOptions = {}): McregResult {
   checkOptions(options, MCREG_KEYS, "mcreg"); // generated: option-keys.mjs
+  x = naNumbers(x); // generated: na-normalize.mjs
+  y = naNumbers(y); // generated: na-normalize.mjs
   const methodReg = matchChoice(options.methodReg, METHODS);
   // weighted Deming has no analytical interval and defaults to the jackknife
   const methodCi = matchChoice(options.methodCi ?? (methodReg === "WDeming" ? "jackknife" : "analytical"), CI_METHODS);

@@ -1,3 +1,5 @@
+// generated: na-normalize.mjs (import)
+import { naOptions } from "../internal/missing.js";
 import { pchisq } from "../distributions/chisq.js";
 import { levelText } from "../internal/levels.js";
 import { ldexp, ldexpWide } from "../internal/summary.js";
@@ -172,6 +174,7 @@ function transformTimes(
  */
 export function coxZph(fit: CoxphResult, options: CoxZphOptions = {}): CoxZphResult {
   checkOptions(options, COX_ZPH_KEYS, "coxZph"); // generated: option-keys.mjs
+  options = naOptions(options, ["terms"]); // generated: na-normalize.mjs
   checkOptions(options, COX_ZPH_KEYS, "coxZph");
   const transform = options.transform ?? "km";
   const global = options.global ?? true;

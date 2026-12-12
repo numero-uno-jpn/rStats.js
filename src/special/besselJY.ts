@@ -10,6 +10,8 @@
 // - Negative orders follow R's documentation (A&S 9.1.2):
 //     J_-v = cos(pi v) J_v - sin(pi v) Y_v,   Y_-v = sin(pi v) J_v + cos(pi v) Y_v.
 
+// generated: na-normalize.mjs (import)
+import { naNumber } from "../internal/missing.js";
 import { gamma, lgamma, lgamma1p, lgammaSign, sinpi } from "./gamma.js";
 import { certainRange, LARGE_ORDER, logHalf, logISeriesBounds, powHalf, seriesTimesPrefix } from "./besselSeries.js";
 import { ddDiv, ddMul, ddSub, twoSum, type DD } from "./dd.js";
@@ -555,6 +557,8 @@ function besselJYPos(v: number, x: number, needY: boolean, name: string, nu: num
  * @category Special functions
  */
 export function besselJ(x: number, nu: number): number {
+  x = naNumber(x); // generated: na-normalize.mjs
+  nu = naNumber(nu); // generated: na-normalize.mjs
   if (Number.isNaN(x) || Number.isNaN(nu) || x < 0 || !Number.isFinite(nu)) return NaN;
   const v = Math.abs(nu);
   const reflect = nu < 0 && nu !== Math.floor(nu);
@@ -595,6 +599,8 @@ export function besselJ(x: number, nu: number): number {
  * @category Special functions
  */
 export function besselY(x: number, nu: number): number {
+  x = naNumber(x); // generated: na-normalize.mjs
+  nu = naNumber(nu); // generated: na-normalize.mjs
   if (Number.isNaN(x) || Number.isNaN(nu) || x < 0 || !Number.isFinite(nu)) return NaN;
   const v = Math.abs(nu);
   const reflect = nu < 0;

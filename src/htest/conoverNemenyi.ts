@@ -16,6 +16,8 @@
 //   (one-way, dist "Chisquare") the square divided by Sachs's tie factor on k - 1 df; many-to-one with the
 //   equicorrelated normal (exact here by src/htest/dunnett.ts; R integrates it at random, abseps 1e-3).
 
+// generated: na-normalize.mjs (import)
+import { naNumbers } from "../internal/missing.js";
 import { pchisq } from "../distributions/chisq.js";
 import { pt } from "../distributions/t.js";
 import { ptukey } from "../distributions/tukey.js";
@@ -137,6 +139,7 @@ function oneWayRanks(d: Layout): { R: number[]; ssWithin: number; ties: boolean;
  */
 export function kwAllPairsConoverTest(x: Sample, g: readonly GroupLabel[], options: ConoverTestOptions = {}): PMCMRResult {
   checkOptions(options, KW_ALL_PAIRS_CONOVER_TEST_KEYS, "kwAllPairsConoverTest"); // generated: option-keys.mjs
+  x = naNumbers(x); // generated: na-normalize.mjs
   const adjust = adjustMethod(options);
   const d = layout(x, g);
   const { R, ssWithin, ties } = oneWayRanks(d);
@@ -174,6 +177,7 @@ export function kwAllPairsConoverTest(x: Sample, g: readonly GroupLabel[], optio
  */
 export function kwManyOneConoverTest(x: Sample, g: readonly GroupLabel[], options: KwManyOneConoverTestOptions = {}): PMCMRResult {
   checkOptions(options, KW_MANY_ONE_CONOVER_TEST_KEYS, "kwManyOneConoverTest"); // generated: option-keys.mjs
+  x = naNumbers(x); // generated: na-normalize.mjs
   const alternative = matchAlternative(options.alternative);
   const adjust = adjustMethod(options);
   const d = layout(x, g);
@@ -224,6 +228,7 @@ function manyOneUpper(v: number, lambda: readonly number[], df: number, alternat
  */
 export function kwAllPairsNemenyiTest(x: Sample, g: readonly GroupLabel[], options: KwAllPairsNemenyiTestOptions = {}): PMCMRResult {
   checkOptions(options, KW_ALL_PAIRS_NEMENYI_TEST_KEYS, "kwAllPairsNemenyiTest"); // generated: option-keys.mjs
+  x = naNumbers(x); // generated: na-normalize.mjs
   const dist = matchChoice(options.dist, ["Tukey", "Chisquare"] as const);
   const d = layout(x, g);
   const { R, ties, tieSum } = oneWayRanks(d);
@@ -345,6 +350,7 @@ export function frdAllPairsConoverTest(
 ): PMCMRResult {
   if (isOptionsObject(a)) checkOptions(a, FRD_ALL_PAIRS_CONOVER_TEST_KEYS, "frdAllPairsConoverTest"); // generated: option-keys.mjs
   checkOptions(c, FRD_ALL_PAIRS_CONOVER_TEST_KEYS, "frdAllPairsConoverTest"); // generated: option-keys.mjs
+  y = naNumbers(y); // generated: na-normalize.mjs
   const long = Array.isArray(a);
   const options = (long ? c : a) ?? {};
   const adjust = adjustMethod(options as ConoverTestOptions);
@@ -392,6 +398,7 @@ export function frdAllPairsNemenyiTest(y: readonly (readonly number[])[]): PMCMR
  */
 export function frdAllPairsNemenyiTest(y: Sample, groups: readonly GroupLabel[], blocks: readonly GroupLabel[]): PMCMRResult;
 export function frdAllPairsNemenyiTest(y: readonly (readonly number[])[] | Sample, groups?: readonly GroupLabel[], blocks?: readonly GroupLabel[]): PMCMRResult {
+  y = naNumbers(y); // generated: na-normalize.mjs
   const B = blocksOf(y, groups, blocks);
   const nb = B.y.length;
   const k = B.labels.length;
@@ -434,6 +441,7 @@ export function frdManyOneNemenyiTest(
 ): PMCMRResult {
   if (isOptionsObject(a)) checkOptions(a, FRD_MANY_ONE_NEMENYI_TEST_KEYS, "frdManyOneNemenyiTest"); // generated: option-keys.mjs
   checkOptions(c, FRD_MANY_ONE_NEMENYI_TEST_KEYS, "frdManyOneNemenyiTest"); // generated: option-keys.mjs
+  y = naNumbers(y); // generated: na-normalize.mjs
   const long = Array.isArray(a);
   const options = ((long ? c : a) ?? {}) as FrdManyOneNemenyiTestOptions;
   const alternative = matchAlternative(options.alternative);

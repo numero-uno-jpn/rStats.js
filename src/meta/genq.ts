@@ -5,6 +5,8 @@
 // metagen.ts before 1.35.0 (moved here so that rma can use them without importing the meta functions). Written for
 // rStats.js from the papers; no R or package source was read.
 
+// generated: na-normalize.mjs (import)
+import { naNumber, naNumbers } from "../internal/missing.js";
 import { powerOfTwoScale, shiftReference } from "../timeseries/scale.js";
 import { pchisq } from "../distributions/chisq.js";
 import { integrate } from "../numerics/integrate.js";
@@ -12,6 +14,7 @@ import { symmetricEigen } from "../random/mvrnorm.js";
 import { lgamma } from "../special/gamma.js";
 import { solve } from "../linalg/solve.js";
 import { eigen } from "../linalg/eigen.js";
+import { maxOf, minOf } from "../internal/extremes.js";
 
 const sum = (v: readonly number[]): number => v.reduce((a, b) => a + b, 0);
 
@@ -23,13 +26,15 @@ const sum = (v: readonly number[]): number => v.reduce((a, b) => a + b, 0);
  * @category Meta-analysis
  */
 export function pWeightedChisq(q0: number, lambda0: readonly number[]): number {
+  q0 = naNumber(q0); // generated: na-normalize.mjs
+  lambda0 = naNumbers(lambda0); // generated: na-normalize.mjs
   // lambda and q divided by one power of two (exact; the probability does not depend on it), so that lmin lmax and the
   // integrand stay in range for weights near 1e+-300 (log 110)
   const c = powerOfTwoScale(lambda0); const lambda = lambda0.map((l) => l / c); const q = q0 / c;
-  const mx = Math.max(0, ...lambda); const lam = lambda.filter((l) => l > 1e-14 * mx);
+  const mx = Math.max(0, maxOf(lambda)); const lam = lambda.filter((l) => l > 1e-14 * mx);
   if (lam.length === 0) return q >= 0 ? 1 : 0;
   if (q <= 0) return 0;
-  const r = lam.length; const lmin = Math.min(...lam), lmax = Math.max(...lam);
+  const r = lam.length; const lmin = minOf(lam), lmax = maxOf(lam);
   const beta = (2 * lmin * lmax) / (lmin + lmax); const rho = (lmax - lmin) / (lmax + lmin);
   const K = rho < 1e-12 ? 1 : Math.ceil(Math.log(1e-17) / Math.log(rho)) + 10;
   if (K <= 2000) {
@@ -97,6 +102,10 @@ function cdfRoot(cdf: (t2: number) => number, c0: number, target: number, start:
  * @category Meta-analysis
  */
 export function genqInterval(y: readonly number[], v: readonly number[], a: readonly number[], level: number): [number, number] {
+  y = naNumbers(y); // generated: na-normalize.mjs
+  v = naNumbers(v); // generated: na-normalize.mjs
+  a = naNumbers(a); // generated: na-normalize.mjs
+  level = naNumber(level); // generated: na-normalize.mjs
   const k = y.length; const sa = sum(a); const mu = sum(a.map((w, i) => w * y[i]!)) / sa;
   const qObs = sum(a.map((w, i) => w * (y[i]! - mu) ** 2));
   const cdf = (t2: number): number => {
@@ -110,7 +119,7 @@ export function genqInterval(y: readonly number[], v: readonly number[], a: read
   };
   const alpha = 1 - level;
   const c0 = cdf(0);
-  return [cdfRoot(cdf, c0, 1 - alpha / 2, Math.max(...v)), cdfRoot(cdf, c0, alpha / 2, Math.max(...v))];
+  return [cdfRoot(cdf, c0, 1 - alpha / 2, maxOf(v)), cdfRoot(cdf, c0, alpha / 2, maxOf(v))];
 }
 
 /**
@@ -122,7 +131,7 @@ export function genqInterval(y: readonly number[], v: readonly number[], a: read
  */
 export function genqParts(y: readonly number[], X: readonly (readonly number[])[], a0: readonly number[]): { q: number; P: number[][]; rank: number } {
   const k = y.length, p = X[0]!.length;
-  const amax = Math.max(...a0);
+  const amax = maxOf(a0);
   const a = a0.map((w) => w / amax);
   const hasOne = X[0]!.some((_, j) => X.every((r) => r[j] === 1));
   const Xs = X.map((r) => r.slice());
@@ -175,7 +184,7 @@ export function genqRoots(y: readonly number[], v: readonly number[], X: readonl
   if (rank <= 0) return targets.map(() => 0);
   const cdf = (t2: number): number => genqCdf(P, v, rank, q, t2);
   const c0 = cdf(0);
-  return targets.map((t) => cdfRoot(cdf, c0, t, Math.max(...v)));
+  return targets.map((t) => cdfRoot(cdf, c0, t, maxOf(v)));
 }
 
 /**

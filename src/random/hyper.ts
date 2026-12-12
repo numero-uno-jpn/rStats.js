@@ -5,6 +5,8 @@
 // H2PE (rejection over three regions). These are the algorithms cited in R's ?rhyper, with the constants from the paper.
 // The order in which uniforms are consumed and the parameter handling follow observed R output.
 
+// generated: na-normalize.mjs (import)
+import { naNumber } from "../internal/missing.js";
 import { unifRand } from "./rng.js";
 import { generate } from "./common.js";
 import { roundHalfEven } from "../internal/integer.js";
@@ -235,5 +237,9 @@ function accept(ix: number, v: number): boolean {
  * @category Random numbers
  */
 export function rhyper(nn: number, m: number, n: number, k: number): number[] {
+  nn = naNumber(nn); // generated: na-normalize.mjs
+  m = naNumber(m); // generated: na-normalize.mjs
+  n = naNumber(n); // generated: na-normalize.mjs
+  k = naNumber(k); // generated: na-normalize.mjs
   return generate(nn, () => rhyper1(m, n, k));
 }

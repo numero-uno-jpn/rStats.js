@@ -18,6 +18,8 @@
 //   plain loops in index order
 // - A 1 x 1 matrix gives exp of its entry, a 0 x 0 matrix gives a 0 x 0 matrix
 
+// generated: na-normalize.mjs (import)
+import { naNumbers } from "../internal/missing.js";
 import { fromMat, newMat, requireSquare, toMat, type Mat, type MatrixInput } from "./matrix.js";
 import { infNorm, oneNorm } from "./norm.js";
 import { ldexp } from "../internal/summary.js";
@@ -81,6 +83,7 @@ export interface ExpmOptions {
  */
 export function expm(x: MatrixInput, options: ExpmOptions = {}): number[][] {
   checkOptions(options, EXPM_KEYS, "expm"); // generated: option-keys.mjs
+  x = naNumbers(x); // generated: na-normalize.mjs
   const method = options.method ?? "Higham08.b";
   if (!METHODS.includes(method)) throw new RangeError(`unknown method: ${String(method)}`);
   const order = options.order ?? 8;

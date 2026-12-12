@@ -5,6 +5,8 @@
 // column (j = 1..p), first sqrt(rchisq(df - j + 1)) on the diagonal of an upper-triangular U, then rnorm draws for
 // the rows above it in order; W = (U R)'(U R) with R the upper Cholesky factor of Sigma. So R's draws after the same
 // seed are reproduced.
+// generated: na-normalize.mjs (import)
+import { naNumber, naNumbers } from "../internal/missing.js";
 import { chol } from "../linalg/chol.js";
 import type { MatrixInput } from "../linalg/matrix.js";
 import { rchisq1 } from "./gamma.js";
@@ -25,6 +27,9 @@ import { rnorm1 } from "./continuous.js";
  * @category Random numbers
  */
 export function rWishart(n: number, df: number, sigma: MatrixInput): number[][][] {
+  n = naNumber(n); // generated: na-normalize.mjs
+  df = naNumber(df); // generated: na-normalize.mjs
+  sigma = naNumbers(sigma); // generated: na-normalize.mjs
   const p = sigma.length;
   if (p === 0 || sigma.some((r) => r.length !== p)) throw new RangeError("'scal' must be a square, real matrix");
   const count = Math.trunc(n);

@@ -256,6 +256,9 @@ function manovaFit(formula: string, data: DataFrame, options: ManovaOptions = {}
   const y = d.frame.rows.map((row) => raw.map((col) => col[row]!));
   if (y.some((r) => r.some((v) => !Number.isFinite(v)))) throw new RangeError("NA/NaN/Inf in foreign function call (arg 1)");
   const p = names.length, n = y.length;
+  // (no observations: lm's message, as R's manova fits by lm; with a factor R first fails on its contrasts; F4,
+  // experiments/debug144-f4-probe.txt)
+  if (n === 0) throw new RangeError("0 (non-NA) cases");
   if (p < 2) throw new RangeError("need multiple responses");
   const scales = names.map((_, j) => { let m = 0; for (const row of y) m = Math.max(m, Math.abs(row[j]!)); return m === 0 ? 1 : m; });
   const inverseScales = scales.map((s) => 1 / s);

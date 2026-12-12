@@ -11,6 +11,8 @@
 // 2026-10-24 to 11-09 are fixes from the external reviews and issues (docs/review-logs) and API documentation,
 // made from R's output and the reports, not from R's source.
 
+// generated: na-normalize.mjs (import)
+import { naNumber, naNumbers, naOptions } from "../internal/missing.js";
 import { vectorize, type Vectorizable, type VectorResult } from "../internal/vectorize.js";
 import { d0, dt0, dt1, quantileBoundaries, smallerTail, type DensityOptions, type TailOptions } from "../internal/dpq.js";
 import { invertContinuous } from "../internal/invert.js";
@@ -308,6 +310,10 @@ export function df<T extends Vectorizable>(
   options: DensityOptions & NoncentralOption = {},
 ): VectorResult<T> {
   checkOptions(options, DF_KEYS, "df"); // generated: option-keys.mjs
+  x = naNumbers(naNumber(x)); // generated: na-normalize.mjs
+  df1 = naNumber(df1); // generated: na-normalize.mjs
+  df2 = naNumber(df2); // generated: na-normalize.mjs
+  options = naOptions(options, [], ["ncp"]); // generated: na-normalize.mjs
   const { log = false, ncp } = options;
   if (ncp !== undefined) return vectorize(x, (v) => dnf1(v, df1, df2, ncp, log));
   return vectorize(x, (v) => dfDensity1(v, df1, df2, log));
@@ -338,6 +344,10 @@ export function pf<T extends Vectorizable>(
   options: TailOptions & NoncentralOption = {},
 ): VectorResult<T> {
   checkOptions(options, PF_KEYS, "pf"); // generated: option-keys.mjs
+  q = naNumbers(naNumber(q)); // generated: na-normalize.mjs
+  df1 = naNumber(df1); // generated: na-normalize.mjs
+  df2 = naNumber(df2); // generated: na-normalize.mjs
+  options = naOptions(options, [], ["ncp"]); // generated: na-normalize.mjs
   const { lowerTail = true, logP = false, ncp } = options;
   if (ncp !== undefined) return vectorize(q, (v) => pnf1(v, df1, df2, ncp, lowerTail, logP));
   return vectorize(q, (v) => pf1(v, df1, df2, lowerTail, logP));
@@ -369,6 +379,10 @@ export function qf<T extends Vectorizable>(
   options: TailOptions & NoncentralOption = {},
 ): VectorResult<T> {
   checkOptions(options, QF_KEYS, "qf"); // generated: option-keys.mjs
+  p = naNumbers(naNumber(p)); // generated: na-normalize.mjs
+  df1 = naNumber(df1); // generated: na-normalize.mjs
+  df2 = naNumber(df2); // generated: na-normalize.mjs
+  options = naOptions(options, [], ["ncp"]); // generated: na-normalize.mjs
   const { lowerTail = true, logP = false, ncp } = options;
   if (ncp !== undefined) return vectorize(p, (v) => qnf1(v, df1, df2, ncp, lowerTail, logP));
   return vectorize(p, (v) => qf1(v, df1, df2, lowerTail, logP));

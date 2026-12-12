@@ -6,6 +6,8 @@
 // given as null is solved for with uniroot (src/numerics/integrate.ts) on pwr's intervals with uniroot's default
 // tolerance and no extension of the interval, so that the tolerance-limited root is pwr's.
 
+// generated: na-normalize.mjs (import)
+import { naNumber, naNumbers } from "../internal/missing.js";
 import { pchisq, qchisq } from "../distributions/chisq.js";
 import { pf, qf } from "../distributions/f.js";
 import { pnorm, qnorm } from "../distributions/normal.js";
@@ -119,6 +121,8 @@ export function cohenES(test: CohenTest | (string & {}) = "p", ...args: unknown[
  * @category Effect sizes and power
  */
 export function esH(p1: number, p2: number): number {
+  p1 = naNumber(p1); // generated: na-normalize.mjs
+  p2 = naNumber(p2); // generated: na-normalize.mjs
   // (a probability outside [0, 1] gave NaN through asin)
   if (!isProbability(p1) || !isProbability(p2)) throw new RangeError("p1 and p2 must be probabilities in [0, 1]");
   return 2 * Math.asin(Math.sqrt(p1)) - 2 * Math.asin(Math.sqrt(p2));
@@ -135,6 +139,8 @@ export function esH(p1: number, p2: number): number {
  * @category Effect sizes and power
  */
 export function esW1(p0: readonly number[], p1: readonly number[]): number {
+  p0 = naNumbers(p0); // generated: na-normalize.mjs
+  p1 = naNumbers(p1); // generated: na-normalize.mjs
   if (p0.length !== p1.length) throw new RangeError("'P0' and 'P1' must have the same length");
   if (![...p0, ...p1].every(isProbability)) throw new RangeError("'P0' and 'P1' must be probabilities in [0, 1]");
   let s = 0;
@@ -156,6 +162,7 @@ export function esW1(p0: readonly number[], p1: readonly number[]): number {
  * @category Effect sizes and power
  */
 export function esW2(p: readonly (readonly number[])[]): number {
+  p = naNumbers(p); // generated: na-normalize.mjs
   // (an empty matrix gave 0, a ragged one NaN)
   if (p.length === 0 || p[0]!.length === 0 || p.some((r) => r.length !== p[0]!.length)) {
     throw new RangeError("'P' must be a non-empty matrix (rows of the same length)");

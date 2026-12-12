@@ -11,6 +11,8 @@
 // The function bodies were rewritten in the clean-room rewrite of 2026-12 (experiments/precleanroom-log.md, G3)
 // from R's help, the published definitions, the tests and the outputs of the earlier code, without its bodies.
 
+// generated: na-normalize.mjs (import)
+import { naNumber, naNumbers, naOptions } from "../internal/missing.js";
 import { median, range, sd } from "./basic.js";
 import { IQR, quantile } from "./quantile.js";
 import { seqLength } from "../internal/seq.js";
@@ -64,6 +66,7 @@ export interface PrettyOptions {
 export function pretty(x: Sample, options: PrettyOptions = {}): number[]
  {
    checkOptions(options, PRETTY_KEYS, "pretty"); // generated: option-keys.mjs
+   x = naNumbers(x); // generated: na-normalize.mjs
   const n0 = options.n ?? 5;
   const finite = Array.from(x).filter((v) => Number.isFinite(v));
   if (finite.length === 0) return [];
@@ -268,6 +271,8 @@ function fuzz(br: readonly number[], lo: number, hi: number): number {
 export function hist(x: Sample, options: HistOptions = {}): HistResult
  {
    checkOptions(options, HIST_KEYS, "hist"); // generated: option-keys.mjs
+   x = naNumbers(x); // generated: na-normalize.mjs
+   options = naOptions(options, ["breaks"]); // generated: na-normalize.mjs
   const right = options.right ?? true;
   const includeLowest = options.includeLowest ?? true;
   const xs = Array.from(x).filter((v) => Number.isFinite(v));
@@ -371,12 +376,15 @@ function cellOf(v: number, f: readonly number[], right: boolean, includeLowest: 
  */
 export function ecdf(x: Sample): (q: number) => number
  {
+   x = naNumbers(x); // generated: na-normalize.mjs
   const s = Array.from(x)
     .filter((v) => !Number.isNaN(v))
     .sort((a, b) => a - b);
   const n = s.length;
   if (n === 0) throw new RangeError("'x' must have 1 or more non-missing values");
   return (q: number): number => {
+    // null is a missing value, as NaN (experiments/debug144-log.md null)
+    q = naNumber(q);
     if (Number.isNaN(q)) return NaN;
     // the number of values at or below q
     let a = 0;

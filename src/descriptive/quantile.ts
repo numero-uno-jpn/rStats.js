@@ -10,6 +10,8 @@
 // The function bodies were rewritten in the clean-room rewrite of 2026-12 (experiments/precleanroom-log.md, G3)
 // from R's help, the published definitions, the tests and the outputs of the earlier code, without its bodies.
 
+// generated: na-normalize.mjs (import)
+import { naNumber, naNumbers } from "../internal/missing.js";
 import { median, values, type NaRmOptions } from "./basic.js";
 import type { Sample } from "../htest/types.js";
 import { midpoint } from "../internal/extremes.js";
@@ -116,6 +118,8 @@ export function quantile(
   options: QuantileOptions = {},
 ): number | number[] {
   checkOptions(options, QUANTILE_KEYS, "quantile"); // generated: option-keys.mjs
+  x = naNumbers(x); // generated: na-normalize.mjs
+  probs = naNumbers(naNumber(probs)); // generated: na-normalize.mjs
   const type = options.type ?? 7;
   if (!Number.isInteger(type) || type < 1 || type > 9) throw new RangeError("'type' must be an integer in 1..9");
   const v = values(x, options.naRm);
@@ -146,6 +150,7 @@ export function quantile(
 export function IQR(x: Sample, options: QuantileOptions = {}): number
  {
    checkOptions(options, IQR_KEYS, "IQR"); // generated: option-keys.mjs
+   x = naNumbers(x); // generated: na-normalize.mjs
   const q = quantile(x, [0.25, 0.75], options);
   return q[1]! - q[0]!;
 }
@@ -163,6 +168,7 @@ export function IQR(x: Sample, options: QuantileOptions = {}): number
  */
 export function fivenum(x: Sample): [number, number, number, number, number]
  {
+   x = naNumbers(x); // generated: na-normalize.mjs
   const s = Array.from(x)
     .filter((v) => !Number.isNaN(v))
     .sort((a, b) => a - b);
@@ -209,6 +215,7 @@ export interface MadOptions extends NaRmOptions {
 export function mad(x: Sample, options: MadOptions = {}): number
  {
    checkOptions(options, MAD_KEYS, "mad"); // generated: option-keys.mjs
+   x = naNumbers(x); // generated: na-normalize.mjs
   const naRm = options.naRm ?? false;
   const constant = options.constant ?? 1.4826;
   const low = options.low ?? false;

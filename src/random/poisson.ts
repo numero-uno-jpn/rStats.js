@@ -5,6 +5,8 @@
 // for mu >= 10, normal approximation with rejection (Case A). These are the algorithms cited in R's ?rpois,
 // with the constants from the paper. The order in which uniforms are consumed and the parameter handling follow observed R output.
 
+// generated: na-normalize.mjs (import)
+import { naNumber, naOptions } from "../internal/missing.js";
 import { expRand, normRand, unifRand } from "./rng.js";
 import { generate } from "./common.js";
 import { rgamma1 } from "./gamma.js";
@@ -164,6 +166,8 @@ export function rpois1(mu: number): number {
  * @category Random numbers
  */
 export function rpois(n: number, lambda: number): number[] {
+  n = naNumber(n); // generated: na-normalize.mjs
+  lambda = naNumber(lambda); // generated: na-normalize.mjs
   return generate(n, () => rpois1(lambda));
 }
 
@@ -184,6 +188,8 @@ export function rpois(n: number, lambda: number): number[] {
  * @category Random numbers
  */
 export function rgeom(n: number, prob: number): number[] {
+  n = naNumber(n); // generated: na-normalize.mjs
+  prob = naNumber(prob); // generated: na-normalize.mjs
   return generate(n, () => {
     if (!Number.isFinite(prob) || prob <= 0 || prob > 1) return NaN;
     // for prob below about 5.6e-309, (1 - prob) / prob overflows while E (1 - prob) / prob is finite unless E is large
@@ -229,6 +235,9 @@ function poissonOfGamma(sz: number, num: number, den: number): number {
  */
 export function rnbinom(n: number, size: number, options: { prob?: number; mu?: number }): number[] {
   checkOptions(options, RNBINOM_KEYS, "rnbinom"); // generated: option-keys.mjs
+  n = naNumber(n); // generated: na-normalize.mjs
+  size = naNumber(size); // generated: na-normalize.mjs
+  options = naOptions(options, [], ["prob", "mu"]); // generated: na-normalize.mjs
   const { prob, mu } = options;
   if ((prob === undefined) === (mu === undefined)) throw new TypeError("specify exactly one of prob and mu");
   const sz = Number.isFinite(size) ? size : Number.MAX_VALUE / 2;

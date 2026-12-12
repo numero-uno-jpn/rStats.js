@@ -16,6 +16,8 @@
 // - spar is found by Brent's minimiser of the criterion (GCV, CV, or 3 + (df - target)^2) on [low, high] with
 //   tol1 = eps |x| + tol / 3; R returns the best spar and its criterion but the fit, lambda, df, leverages and the other
 //   criteria of the *last* point evaluated (reproduced, Choice 3).
+// generated: na-normalize.mjs (import)
+import { naNumber, naNumbers, naOptions } from "../internal/missing.js";
 import { cholSolve } from "../internal/denseHelpers.js";
 import { bsplineValues } from "../models/formulaExpr.js";
 import { localMin } from "../optim/localmin.js";
@@ -46,6 +48,7 @@ const KAPPA = 0.333;
  * @category Smoothing
  */
 export function nknotsSmspl(n: number): number {
+  n = naNumber(n); // generated: na-normalize.mjs
   if (n < 50) return Math.trunc(n);
   const a1 = Math.log2(50), a2 = Math.log2(100), a3 = Math.log2(140), a4 = Math.log2(200);
   // (2^log2(50) is just below 50: 49 knots at n = 50, as R)
@@ -193,6 +196,9 @@ function cholesky(A: number[][]): number[][] | null {
 export function smoothSpline(x: readonly number[], y: readonly number[], options: SmoothSplineOptions = {}): SmoothSplineResult {
   checkOptions(options, SMOOTH_SPLINE_KEYS, "smoothSpline"); // generated: option-keys.mjs
   checkOptions(nestedOptions(options, "controlSpar"), SMOOTH_SPLINE_CONTROL_SPAR_KEYS, "smoothSpline", "controlSpar"); // generated: option-keys.mjs
+  x = naNumbers(x); // generated: na-normalize.mjs
+  y = naNumbers(y); // generated: na-normalize.mjs
+  options = naOptions(options, ["w"]); // generated: na-normalize.mjs
   const n0 = x.length;
   // R's checks of the control values come first (1.35.1, experiments/fuzz1351-smoothing-models.R: maxit <= 0 is
   // "invalid 'control.spar'" whatever else is wrong; df.offset < 0 and penalty <= 0 are errors)
@@ -391,6 +397,7 @@ export interface PredictSmoothSplineOptions {
  */
 export function predictSmoothSpline(fit: SmoothSplineResult, x: readonly number[], options: PredictSmoothSplineOptions = {}): number[] {
   checkOptions(options, PREDICT_SMOOTH_SPLINE_KEYS, "predictSmoothSpline"); // generated: option-keys.mjs
+  x = naNumbers(x); // generated: na-normalize.mjs
   const deriv = options.deriv ?? 0;
   if (!(deriv >= 0) || !Number.isInteger(deriv)) throw new RangeError("'deriv' must be a non-negative integer");
   const { knot, coef, min, range } = fit.fit;

@@ -8,6 +8,8 @@
 // they are in range, and the exponential of its log otherwise. An infinite a is the limit (the distribution
 // concentrates at 1); an infinite b gives NaN.
 
+// generated: na-normalize.mjs (import)
+import { naNumber, naNumbers } from "../internal/missing.js";
 import { vectorize, type Vectorizable, type VectorResult } from "../internal/vectorize.js";
 import { d0, dt0, dt1, quantileBoundaries, type DensityOptions, type TailOptions } from "../internal/dpq.js";
 import { ddAdd, ddDivNum, ddLog, ddMul, ddMulNum, ddNeg, ddSub, type DD } from "../special/dd.js";
@@ -133,6 +135,9 @@ export function qkumar1(p: number, a: number, b: number, lowerTail: boolean, log
  */
 export function dkumar<T extends Vectorizable>(x: T, a: number, b: number, options: DensityOptions = {}): VectorResult<T> {
   checkOptions(options, DKUMAR_KEYS, "dkumar"); // generated: option-keys.mjs
+  x = naNumbers(naNumber(x)); // generated: na-normalize.mjs
+  a = naNumber(a); // generated: na-normalize.mjs
+  b = naNumber(b); // generated: na-normalize.mjs
   const { log = false } = options;
   return vectorize(x, (v) => dkumar1(v, a, b, log));
 }
@@ -150,6 +155,9 @@ export function dkumar<T extends Vectorizable>(x: T, a: number, b: number, optio
  */
 export function pkumar<T extends Vectorizable>(q: T, a: number, b: number, options: TailOptions = {}): VectorResult<T> {
   checkOptions(options, PKUMAR_KEYS, "pkumar"); // generated: option-keys.mjs
+  q = naNumbers(naNumber(q)); // generated: na-normalize.mjs
+  a = naNumber(a); // generated: na-normalize.mjs
+  b = naNumber(b); // generated: na-normalize.mjs
   const { lowerTail = true, logP = false } = options;
   return vectorize(q, (v) => pkumar1(v, a, b, lowerTail, logP));
 }
@@ -167,6 +175,9 @@ export function pkumar<T extends Vectorizable>(q: T, a: number, b: number, optio
  */
 export function qkumar<T extends Vectorizable>(p: T, a: number, b: number, options: TailOptions = {}): VectorResult<T> {
   checkOptions(options, QKUMAR_KEYS, "qkumar"); // generated: option-keys.mjs
+  p = naNumbers(naNumber(p)); // generated: na-normalize.mjs
+  a = naNumber(a); // generated: na-normalize.mjs
+  b = naNumber(b); // generated: na-normalize.mjs
   const { lowerTail = true, logP = false } = options;
   return vectorize(p, (v) => qkumar1(v, a, b, lowerTail, logP));
 }

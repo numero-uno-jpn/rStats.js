@@ -1,6 +1,8 @@
 // Nearest-neighbour matching on a scalar score without replacement, after the Matching package's Match(Tr, X,
 // estimand, M, caliper, ties = FALSE, replace = FALSE): the behaviour and the choices are in oracle/match-behaviour.md.
 // Written for rStats.js from the package's documentation and its published output (no ported code).
+// generated: na-normalize.mjs (import)
+import { naNumbers } from "../internal/missing.js";
 import { unifRand } from "../random/rng.js";
 import { ldexp } from "../internal/summary.js";
 import { rescaled } from "./scale.js";
@@ -107,6 +109,7 @@ export interface MatchResult {
  */
 export function match(tr: readonly (number | boolean)[], x: readonly number[], options: MatchOptions = {}): MatchResult {
   checkOptions(options, MATCH_KEYS, "match"); // generated: option-keys.mjs
+  x = naNumbers(x); // generated: na-normalize.mjs
   const { estimand = "ATT", M: requestedM = 1, caliper } = options;
   const n = tr.length;
   if (x.length !== n) throw new RangeError("length(Tr) != nrow(X)");

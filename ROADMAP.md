@@ -29,6 +29,13 @@ against R and are not a priority.
 
 ## Status
 
+1.44.1: a debugging release, the first of the debugging stage that follows 1.44.0 (no new functions: the user,
+2026-12-12): bugs that the comparisons with R did not catch, found by independent reviews (the model-fitting core, the
+readers of data files, emmeans, survival analysis, the changes of the release), a contract audit of every public
+function and NIST's reference datasets. A missing value given as `null` is a missing value in every function's numeric
+input (about 330 functions counted it as 0). A new page, docs/reliability.md, gives the checks in numbers and lists
+every bug found in a released version.
+
 1.44.0: sample size and power, so that the sample-size menus of EZR and ReactiveStat are covered (EZR as a list of
 what to cover, not of numbers to reproduce: the user, 2026-12-11): TrialSize's comparison trials (proportions, means,
 exponential hazards with an accrual period, Cox models; equality, equivalence, non-inferiority and superiority) and

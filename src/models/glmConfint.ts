@@ -11,6 +11,8 @@
 // rounding, at most 100 iterations): the deviance is stationary at the estimate, so R's rule on its relative change
 // stops while the coefficients, the dispersion and the score statistic can still move by about sqrt(epsilon).
 
+// generated: na-normalize.mjs (import)
+import { naOptions } from "../internal/missing.js";
 import { qnorm } from "../distributions/normal.js";
 import { ldexp } from "../internal/summary.js";
 import { uniroot } from "../internal/uniroot.js";
@@ -148,6 +150,7 @@ export function glmConfint(
   upper: number[];
 } {
   checkOptions(options, GLM_CONFINT_KEYS, "glmConfint"); // generated: option-keys.mjs
+  options = naOptions(options, ["parm"]); // generated: na-normalize.mjs
   // on the scaled fit (scaledView); the limits scaled back
   const { fit, k } = scaledView(given);
   const level = options.level ?? 0.95;

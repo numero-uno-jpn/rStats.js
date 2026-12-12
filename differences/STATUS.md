@@ -199,7 +199,7 @@ The `topic:` tags: properties across areas, from fixed patterns on the text and 
 | Topic | Entries | Meaning | `r-inaccurate` | `r-fails` | `r-bug` | `design-choice` | `matched` | `unsupported` | `note` |
 |---|---|---|---|---|---|---|---|---|---|
 | `tail` | 103 | extreme tails and tiny probabilities | 51 | 26 | 6 | 20 |  |  |  |
-| `cancellation` | 83 | digits lost by subtraction or near-equal values | 37 | 16 | 3 | 19 | 3 |  | 5 |
+| `cancellation` | 84 | digits lost by subtraction or near-equal values | 37 | 16 | 3 | 20 | 3 |  | 5 |
 | `overflow` | 312 | overflow and underflow beyond the double range | 47 | 192 | 5 | 63 | 1 |  | 4 |
 | `scale` | 164 | invariance under the units: data scaled by powers of ten or two, a large common value | 19 | 96 | 2 | 45 |  |  | 2 |
 | `ties` | 65 | ties and tied ranks | 2 | 12 | 9 | 32 | 5 | 3 | 2 |
@@ -261,6 +261,7 @@ The `topic:` tags: properties across areas, from fixed patterns on the text and 
 | 1.42.1 | 1 |  |  |  | 1 |  |  |  |
 | 1.43.0 | 3 |  |  | 1 | 2 |  |  |  |
 | 1.44.0 | 6 | 1 | 3 |  | 2 |  |  |  |
+| 1.44.1 | 1 |  |  |  | 1 |  |  |  |
 
 ## Reports to R and package authors
 

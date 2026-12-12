@@ -8,6 +8,8 @@
 // digits, and the quantile from the end on its side (b - w sin^2(pi (1 - p) / 2) above 1/2). u, v and w are scaled
 // double-double numbers (no overflow of b - a = 2e308 or of a product on the way).
 
+// generated: na-normalize.mjs (import)
+import { naNumber, naNumbers, naOptions } from "../internal/missing.js";
 import { vectorize, type Vectorizable, type VectorResult } from "../internal/vectorize.js";
 import { d0, dt0, dt1, quantileBoundaries, type DensityOptions, type TailOptions } from "../internal/dpq.js";
 import { ddAdd, ddLog, ddMulNum, ddNeg, ddSub, type DD } from "../special/dd.js";
@@ -139,6 +141,8 @@ export function qarcsine1(p: number, a: number, b: number, lowerTail: boolean, l
  */
 export function darcsine<T extends Vectorizable>(x: T, options: ArcsineParams & DensityOptions = {}): VectorResult<T> {
   checkOptions(options, DARCSINE_KEYS, "darcsine"); // generated: option-keys.mjs
+  x = naNumbers(naNumber(x)); // generated: na-normalize.mjs
+  options = naOptions(options, [], ["a", "b"]); // generated: na-normalize.mjs
   const { a = 0, b = 1, log = false } = options;
   return vectorize(x, (v) => darcsine1(v, a, b, log));
 }
@@ -157,6 +161,8 @@ export function darcsine<T extends Vectorizable>(x: T, options: ArcsineParams & 
  */
 export function parcsine<T extends Vectorizable>(q: T, options: ArcsineParams & TailOptions = {}): VectorResult<T> {
   checkOptions(options, PARCSINE_KEYS, "parcsine"); // generated: option-keys.mjs
+  q = naNumbers(naNumber(q)); // generated: na-normalize.mjs
+  options = naOptions(options, [], ["a", "b"]); // generated: na-normalize.mjs
   const { a = 0, b = 1, lowerTail = true, logP = false } = options;
   return vectorize(q, (v) => parcsine1(v, a, b, lowerTail, logP));
 }
@@ -175,6 +181,8 @@ export function parcsine<T extends Vectorizable>(q: T, options: ArcsineParams & 
  */
 export function qarcsine<T extends Vectorizable>(p: T, options: ArcsineParams & TailOptions = {}): VectorResult<T> {
   checkOptions(options, QARCSINE_KEYS, "qarcsine"); // generated: option-keys.mjs
+  p = naNumbers(naNumber(p)); // generated: na-normalize.mjs
+  options = naOptions(options, [], ["a", "b"]); // generated: na-normalize.mjs
   const { a = 0, b = 1, lowerTail = true, logP = false } = options;
   return vectorize(p, (v) => qarcsine1(v, a, b, lowerTail, logP));
 }

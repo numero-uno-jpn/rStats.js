@@ -10,6 +10,8 @@
 //   the end. The forward recurrence for K keeps a separate binary exponent, so neither overflows on the way.
 // - Negative orders follow R's documentation: I_-v = I_v + (2/pi) sin(pi v) K_v (A&S 9.6.2) and K_-v = K_v.
 
+// generated: na-normalize.mjs (import)
+import { naNumber } from "../internal/missing.js";
 import { lgamma1p, sinpi } from "./gamma.js";
 import {
   certainRange,
@@ -424,6 +426,8 @@ export interface BesselOptions {
  */
 export function besselI(x: number, nu: number, options: BesselOptions = {}): number {
   checkOptions(options, BESSEL_I_KEYS, "besselI"); // generated: option-keys.mjs
+  x = naNumber(x); // generated: na-normalize.mjs
+  nu = naNumber(nu); // generated: na-normalize.mjs
   const scaled = options.exponScaled ?? false;
   if (Number.isNaN(x) || Number.isNaN(nu) || x < 0 || !Number.isFinite(nu)) return NaN;
   const v = Math.abs(nu);
@@ -481,6 +485,8 @@ export function besselI(x: number, nu: number, options: BesselOptions = {}): num
  */
 export function besselK(x: number, nu: number, options: BesselOptions = {}): number {
   checkOptions(options, BESSEL_K_KEYS, "besselK"); // generated: option-keys.mjs
+  x = naNumber(x); // generated: na-normalize.mjs
+  nu = naNumber(nu); // generated: na-normalize.mjs
   const scaled = options.exponScaled ?? false;
   if (Number.isNaN(x) || Number.isNaN(nu) || x < 0 || !Number.isFinite(nu)) return NaN;
   const v = Math.abs(nu);

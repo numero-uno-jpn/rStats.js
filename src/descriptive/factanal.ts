@@ -3,6 +3,8 @@
 // likelihood criterion by L-BFGS-B (this library's optim), the loadings come from the eigendecomposition of the
 // scaled correlation matrix, and the rotations are Kaiser's varimax (normalised) and Hendrickson and White's promax.
 
+// generated: na-normalize.mjs (import)
+import { naNumber, naOptions } from "../internal/missing.js";
 import { checkCovmat } from "../internal/covmat.js";
 import { pchisq } from "../distributions/chisq.js";
 import { eigen } from "../linalg/eigen.js";
@@ -215,6 +217,8 @@ export function promaxRotation(L: readonly (readonly number[])[], m = 4): { load
 export function factanal(x: readonly (readonly number[])[] | null, factors: number, options: FactanalOptions = {}): FactanalResult {
   checkOptions(options, FACTANAL_KEYS, "factanal"); // generated: option-keys.mjs
   checkOptions(nestedOptions(options, "control"), FACTANAL_CONTROL_KEYS, "factanal", "control"); // generated: option-keys.mjs
+  factors = naNumber(factors); // generated: na-normalize.mjs
+  options = naOptions(options, ["covmat"]); // generated: na-normalize.mjs
   const scores = options.scores ?? "none";
   if (scores !== "none" && scores !== "regression" && scores !== "Bartlett") {
     throw new RangeError("'arg' should be one of “none”, “regression”, “Bartlett”");

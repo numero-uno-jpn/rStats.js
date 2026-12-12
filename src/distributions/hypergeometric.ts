@@ -6,6 +6,8 @@
 // The distribution function sums the tail far from the mean directly as p(x) × Σ (products of ratios of adjacent
 // probabilities) (products and sums in double-double). Quantiles use an integer search on the distribution function.
 
+// generated: na-normalize.mjs (import)
+import { naNumber, naNumbers } from "../internal/missing.js";
 import { vectorize, type Vectorizable, type VectorResult } from "../internal/vectorize.js";
 import { d0, dt0, dt1, quantileBoundaries, type DensityOptions, type TailOptions } from "../internal/dpq.js";
 import { discreteQuantile } from "../internal/discrete.js";
@@ -321,6 +323,10 @@ export function dhyper<T extends Vectorizable>(
   options: DensityOptions = {},
 ): VectorResult<T> {
   checkOptions(options, DHYPER_KEYS, "dhyper"); // generated: option-keys.mjs
+  x = naNumbers(naNumber(x)); // generated: na-normalize.mjs
+  m = naNumber(m); // generated: na-normalize.mjs
+  n = naNumber(n); // generated: na-normalize.mjs
+  k = naNumber(k); // generated: na-normalize.mjs
   const log = options.log ?? false;
   return vectorize(x, (v) => dhyper1(v, m, n, k, log));
 }
@@ -351,6 +357,10 @@ export function phyper<T extends Vectorizable>(
   options: TailOptions = {},
 ): VectorResult<T> {
   checkOptions(options, PHYPER_KEYS, "phyper"); // generated: option-keys.mjs
+  q = naNumbers(naNumber(q)); // generated: na-normalize.mjs
+  m = naNumber(m); // generated: na-normalize.mjs
+  n = naNumber(n); // generated: na-normalize.mjs
+  k = naNumber(k); // generated: na-normalize.mjs
   const { lowerTail = true, logP = false } = options;
   return vectorize(q, (v) => phyper1(v, m, n, k, lowerTail, logP));
 }
@@ -381,6 +391,10 @@ export function qhyper<T extends Vectorizable>(
   options: TailOptions = {},
 ): VectorResult<T> {
   checkOptions(options, QHYPER_KEYS, "qhyper"); // generated: option-keys.mjs
+  p = naNumbers(naNumber(p)); // generated: na-normalize.mjs
+  m = naNumber(m); // generated: na-normalize.mjs
+  n = naNumber(n); // generated: na-normalize.mjs
+  k = naNumber(k); // generated: na-normalize.mjs
   const { lowerTail = true, logP = false } = options;
   return vectorize(p, (v) => qhyper1(v, m, n, k, lowerTail, logP));
 }

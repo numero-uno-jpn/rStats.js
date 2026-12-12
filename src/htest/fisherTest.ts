@@ -40,6 +40,8 @@
 // tested exactly.
 // R's hybrid is not implemented.
 
+// generated: na-normalize.mjs (import)
+import { naNumbers } from "../internal/missing.js";
 import { dhyper1, phyper1 } from "../distributions/hypergeometric.js";
 import { roundHalfEven } from "../internal/integer.js";
 import { logFactorialTable, MAX_TABLE_TOTAL, rcont2 } from "../random/r2dtable.js";
@@ -139,6 +141,7 @@ export interface FisherTestResult extends Omit<HTest, "statistic" | "statisticNa
  */
 export function fisherTest(x: readonly Counts[], options: FisherTestOptions = {}): FisherTestResult {
   checkOptions(options, FISHER_TEST_KEYS, "fisherTest"); // generated: option-keys.mjs
+  x = naNumbers(x); // generated: na-normalize.mjs
   const nr = x.length;
   const nc = nr === 0 ? 0 : x[0]!.length;
   if (x.some((r) => r.length !== nc)) throw new TypeError("all rows of the matrix must have the same length");

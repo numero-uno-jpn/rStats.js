@@ -3,6 +3,8 @@
 // functions", "ndiffs, nsdiffs, ocsb.test") with the details found in experiments/tsmeta120-log.md (items 5, 29-30,
 // 39-41). No R or package source was read.
 
+// generated: na-normalize.mjs (import)
+import { naNumber, naNumbers, naOptions } from "../internal/missing.js";
 import { arima, predictArima, registerScaledArima, scaledArima, unscaleArima, type ArimaResult } from "./arima.js";
 import { centred, powerOfTwoScale, standardise } from "./scale.js";
 import { tsInput } from "./input.js";
@@ -32,6 +34,8 @@ const NDIFFS_KEYS = ["alpha", "test", "type", "maxD"] as const;
  * @category Time series
  */
 export function boxCox(x: readonly number[], lambda: number): number[] {
+  x = naNumbers(x); // generated: na-normalize.mjs
+  lambda = naNumber(lambda); // generated: na-normalize.mjs
   return x.map((v) => (lambda === 0 ? Math.log(v) : (Math.sign(v) * Math.abs(v) ** lambda - 1) / lambda));
 }
 
@@ -47,6 +51,9 @@ export function boxCox(x: readonly number[], lambda: number): number[] {
  */
 export function invBoxCox(z: readonly number[], lambda: number, options: { biasadj?: boolean; fvar?: number | readonly number[] } = {}): number[] {
   checkOptions(options, INV_BOX_COX_KEYS, "invBoxCox"); // generated: option-keys.mjs
+  z = naNumbers(z); // generated: na-normalize.mjs
+  lambda = naNumber(lambda); // generated: na-normalize.mjs
+  options = naOptions(options, ["fvar"]); // generated: na-normalize.mjs
   // (R's error; rStats.js left the values unadjusted)
   if (options.biasadj && options.fvar === undefined) throw new RangeError("fvar must be provided when biasadj=TRUE");
   const base = z.map((v) => {
@@ -75,6 +82,7 @@ export function invBoxCox(z: readonly number[], lambda: number, options: { biasa
  */
 export function boxCoxLambda(x: readonly number[], options: { method?: "guerrero" | "loglik"; lower?: number; upper?: number; frequency?: number } = {}): number {
   checkOptions(options, BOX_COX_LAMBDA_KEYS, "boxCoxLambda"); // generated: option-keys.mjs
+  x = naNumbers(x); // generated: na-normalize.mjs
   const lower = options.lower ?? -1, upper = options.upper ?? 2; const m = options.frequency ?? 1;
   // (R's ts() stops)
   if (!(m > 0)) throw new RangeError("boxCoxLambda: 'frequency' must be positive");
@@ -204,6 +212,8 @@ export interface ForecastArimaResult extends ArimaResult {
  */
 export function forecastArima(y: readonly number[], options: ForecastArimaOptions = {}): ForecastArimaResult {
   checkOptions(options, FORECAST_ARIMA_KEYS, "forecastArima"); // generated: option-keys.mjs
+  y = naNumbers(y); // generated: na-normalize.mjs
+  options = naOptions(options, ["order", "seasonal", "xreg"]); // generated: na-normalize.mjs
   // (the warnings of stats' arima behind it: experiments/check134-C-log.md, 4)
   return reported("forecastArima", forecastArimaCore(y, options));
 }
@@ -290,6 +300,7 @@ export interface ForecastResult {
  */
 export function forecastFromArima(fit: ForecastArimaResult, options: { h?: number; level?: readonly number[]; xreg?: readonly (readonly number[])[]; biasadj?: boolean } = {}): ForecastResult {
   checkOptions(options, FORECAST_FROM_ARIMA_KEYS, "forecastFromArima"); // generated: option-keys.mjs
+  options = naOptions(options, ["level", "xreg"]); // generated: na-normalize.mjs
   // a horizon below 1 is an error (R: "non-conformable arguments" for 0 and 0.5, experiments/fuzz1351-timeseries-fcarima.json), a fraction truncated
   const h0 = options.h ?? (fit.arma[4] > 1 ? 2 * fit.arma[4] : 10);
   if (!(h0 >= 1)) throw new RangeError("forecastFromArima: 'h' must be at least 1");
@@ -337,6 +348,8 @@ const KPSS_P = [0.1, 0.05, 0.025, 0.01];
  * @category Time series
  */
 export function kpssStatistic(x: readonly number[], type: "level" | "trend", lag: number): number {
+  x = naNumbers(x); // generated: na-normalize.mjs
+  lag = naNumber(lag); // generated: na-normalize.mjs
   const n = x.length; let e: number[];
   if (type === "level") { const m = x.reduce((a, b) => a + b, 0) / n; e = x.map((v) => v - m); }
   else e = unreported(() => lm(x.map((_, i) => [i + 1]), x as number[], {})).residuals;
@@ -352,6 +365,7 @@ export function kpssStatistic(x: readonly number[], type: "level" | "trend", lag
  * @category Time series
  */
 export function kpssPValue(stat: number, type: "level" | "trend"): number {
+  stat = naNumber(stat); // generated: na-normalize.mjs
   const T = KPSS_TABLE[type];
   // a statistic that is NaN (a series fitted exactly) has no p-value, as R's approx (it fell through to 0.01; 1.34.0,
   // experiments/check134-X3-log.md)
@@ -432,6 +446,7 @@ export function ppStatisticConst(y: readonly number[], type: "level" | "trend"):
  */
 export function ndiffs(x: readonly number[], options: { alpha?: number; test?: "kpss" | "adf" | "pp"; type?: "level" | "trend"; maxD?: number } = {}): number {
   checkOptions(options, NDIFFS_KEYS, "ndiffs"); // generated: option-keys.mjs
+  x = naNumbers(x); // generated: na-normalize.mjs
   let alpha = options.alpha ?? 0.05; const test = options.test ?? "kpss"; const type = options.type ?? "level"; const maxD = options.maxD ?? 2;
   // forecast's limits of alpha (the tables' range), with its warnings (experiments/fuzz1351-timeseries-urtest.json)
   if (alpha < 0.01) { reportWarnings("ndiffs", ["Specified alpha value is less than the minimum, setting alpha=0.01"]); alpha = 0.01; }

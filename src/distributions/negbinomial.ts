@@ -13,6 +13,8 @@
 // 2026-10-24 to 11-09 are fixes from the external reviews and issues (docs/review-logs) and API documentation,
 // made from R's output and the reports, not from R's source.
 
+// generated: na-normalize.mjs (import)
+import { naNumber, naNumbers, naOptions } from "../internal/missing.js";
 import { logAddExp, logSubExp } from "../internal/ddexp.js";
 import { vectorize, type Vectorizable, type VectorResult } from "../internal/vectorize.js";
 import { d0, dt0, dt1, quantileBoundaries, type DensityOptions, type TailOptions } from "../internal/dpq.js";
@@ -429,6 +431,9 @@ export function dnbinom<T extends Vectorizable>(
   options: NegBinomialParams & DensityOptions,
 ): VectorResult<T> {
   checkOptions(options, DNBINOM_KEYS, "dnbinom"); // generated: option-keys.mjs
+  x = naNumbers(naNumber(x)); // generated: na-normalize.mjs
+  size = naNumber(size); // generated: na-normalize.mjs
+  options = naOptions(options, [], ["prob", "mu"]); // generated: na-normalize.mjs
   const log = options.log ?? false;
   const w = which(options);
   return w.kind === "prob"
@@ -462,6 +467,9 @@ export function pnbinom<T extends Vectorizable>(
   options: NegBinomialParams & TailOptions,
 ): VectorResult<T> {
   checkOptions(options, PNBINOM_KEYS, "pnbinom"); // generated: option-keys.mjs
+  q = naNumbers(naNumber(q)); // generated: na-normalize.mjs
+  size = naNumber(size); // generated: na-normalize.mjs
+  options = naOptions(options, [], ["prob", "mu"]); // generated: na-normalize.mjs
   const { lowerTail = true, logP = false } = options;
   const w = which(options);
   return w.kind === "prob"
@@ -495,6 +503,9 @@ export function qnbinom<T extends Vectorizable>(
   options: NegBinomialParams & TailOptions,
 ): VectorResult<T> {
   checkOptions(options, QNBINOM_KEYS, "qnbinom"); // generated: option-keys.mjs
+  p = naNumbers(naNumber(p)); // generated: na-normalize.mjs
+  size = naNumber(size); // generated: na-normalize.mjs
+  options = naOptions(options, [], ["prob", "mu"]); // generated: na-normalize.mjs
   const { lowerTail = true, logP = false } = options;
   const w = which(options);
   return w.kind === "prob"

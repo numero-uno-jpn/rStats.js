@@ -13,6 +13,8 @@
 //   with R's sample() (src/random), stratified by class or not, the AUC of each resample, and the type-7 quantiles
 //   (ciAuc) or the standard deviation of the differences (rocTest).
 
+// generated: na-normalize.mjs (import)
+import { naNumbers, naOptions } from "../internal/missing.js";
 import { quantile } from "../descriptive/quantile.js";
 import { pnorm, qnorm } from "../distributions/normal.js";
 import { pt1 } from "../distributions/t.js";
@@ -238,6 +240,7 @@ export interface CiAucResult {
  */
 export function ciAuc(curve: RocResult, options: CiAucOptions = {}): CiAucResult {
   checkOptions(options, CI_AUC_KEYS, "ciAuc"); // generated: option-keys.mjs
+  options = naOptions(options, ["partialAuc"]); // generated: na-normalize.mjs
   const confLevel = options.confLevel ?? 0.95;
   checkConfLevel(confLevel);
   const spec = aucSpecOf(options);
@@ -447,6 +450,9 @@ export function rocTest(
 ): RocTestResult {
   if (isOptionsObject(c)) checkOptions(c, ROC_TEST_KEYS, "rocTest"); // generated: option-keys.mjs
   checkOptions(d, ROC_TEST_KEYS, "rocTest"); // generated: option-keys.mjs
+  b = naNumbers(b); // generated: na-normalize.mjs
+  c = naNumbers(c); // generated: na-normalize.mjs
+  d = naOptions(d, ["partialAuc"]); // generated: na-normalize.mjs
   let options: RocTestOptions;
   const w = new Warnings();
   let r1: RocResult;

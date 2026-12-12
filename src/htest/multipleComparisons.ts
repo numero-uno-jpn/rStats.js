@@ -15,6 +15,8 @@
 // - Games and Howell (1976): Welch's standard error and degrees of freedom per pair, studentized range.
 // - Tukey (1953), Tukey-Kramer: the pooled standard error, studentized range on N - k degrees of freedom.
 
+// generated: na-normalize.mjs (import)
+import { naNumbers } from "../internal/missing.js";
 import { pnorm } from "../distributions/normal.js";
 import { ptukey } from "../distributions/tukey.js";
 import { pt } from "../distributions/t.js";
@@ -228,6 +230,7 @@ export function checkPooledVariance(df: number, ssWithin: number): void {
  */
 export function kwAllPairsDunnTest(x: Sample, g: readonly GroupLabel[], options: KwAllPairsDunnTestOptions = {}): PMCMRResult {
   checkOptions(options, KW_ALL_PAIRS_DUNN_TEST_KEYS, "kwAllPairsDunnTest"); // generated: option-keys.mjs
+  x = naNumbers(x); // generated: na-normalize.mjs
   const adjust = options.pAdjustMethod ?? "holm";
   const d = layout(x, g);
   const { R, C } = meanRanks(d);
@@ -253,6 +256,7 @@ export function kwAllPairsDunnTest(x: Sample, g: readonly GroupLabel[], options:
  */
 export function kwManyOneDunnTest(x: Sample, g: readonly GroupLabel[], options: KwManyOneDunnTestOptions = {}): PMCMRResult {
   checkOptions(options, KW_MANY_ONE_DUNN_TEST_KEYS, "kwManyOneDunnTest"); // generated: option-keys.mjs
+  x = naNumbers(x); // generated: na-normalize.mjs
   const alternative = matchAlternative(options.alternative);
   const adjust = options.pAdjustMethod ?? "single-step";
   const d = layout(x, g);
@@ -300,6 +304,7 @@ function manyOneNormalP(z: readonly number[], lambda: readonly number[], alterna
  */
 export function dunnettTest(x: Sample, g: readonly GroupLabel[], options: ManyOneTestOptions = {}): PMCMRResult {
   checkOptions(options, DUNNETT_TEST_KEYS, "dunnettTest"); // generated: option-keys.mjs
+  x = naNumbers(x); // generated: na-normalize.mjs
   const alternative = matchAlternative(options.alternative);
   const d = layout(x, g);
   const { m, s2, df } = pooled(d);
@@ -336,6 +341,7 @@ export function dunnettTest(x: Sample, g: readonly GroupLabel[], options: ManyOn
  */
 export function manyOneUTest(x: Sample, g: readonly GroupLabel[], options: ManyOneUTestOptions = {}): PMCMRResult {
   checkOptions(options, MANY_ONE_UTEST_KEYS, "manyOneUTest"); // generated: option-keys.mjs
+  x = naNumbers(x); // generated: na-normalize.mjs
   const alternative = matchAlternative(options.alternative);
   const adjust = options.pAdjustMethod ?? "single-step";
   const d = layout(x, g);
@@ -380,6 +386,7 @@ export function manyOneUTest(x: Sample, g: readonly GroupLabel[], options: ManyO
  * @category Multiple comparisons
  */
 export function dscfAllPairsTest(x: Sample, g: readonly GroupLabel[]): PMCMRResult {
+  x = naNumbers(x); // generated: na-normalize.mjs
   const d = layout(x, g);
   const stat = lowerTable(d.k, (i, j) => {
     const ni = d.n[i]!;
@@ -427,6 +434,7 @@ export function tamhaneT2Test(
   options: TamhaneT2Options = {},
 ): PMCMRResult {
   checkOptions(options, TAMHANE_T2_TEST_KEYS, "tamhaneT2Test"); // generated: option-keys.mjs
+  x = naNumbers(x); // generated: na-normalize.mjs
   const d: Layout = (() => {
     if (g !== undefined) return layout(x as Sample, g);
     const grouped = labelledGroups(x);
@@ -480,6 +488,7 @@ export function tamhaneT2Test(
  * @category Multiple comparisons
  */
 export function gamesHowellTest(x: Sample, g: readonly GroupLabel[]): PMCMRResult {
+  x = naNumbers(x); // generated: na-normalize.mjs
   const d = layout(x, g);
   // moments of the data scaled by a power of 2 (exact), so that the variances stay in range; q and df have no units
   const gm = groupMoments(d.groups);
@@ -506,6 +515,7 @@ export function gamesHowellTest(x: Sample, g: readonly GroupLabel[]): PMCMRResul
  * @category Multiple comparisons
  */
 export function tukeyTest(x: Sample, g: readonly GroupLabel[]): PMCMRResult {
+  x = naNumbers(x); // generated: na-normalize.mjs
   const d = layout(x, g);
   const { m, s2, df } = pooled(d);
   // ptukey is defined from 2 df: with 1 the p-values were NaN (as TukeyHSD, #315)
@@ -579,6 +589,7 @@ export interface DunnTestResult {
  */
 export function dunnTest(x: Sample, g: readonly GroupLabel[], options: DunnTestOptions = {}): DunnTestResult {
   checkOptions(options, DUNN_TEST_KEYS, "dunnTest"); // generated: option-keys.mjs
+  x = naNumbers(x); // generated: na-normalize.mjs
   const method = options.method ?? "none";
   const altp = options.altp ?? false;
   const d = layout(x, g);
@@ -703,6 +714,7 @@ export interface GlhtDunnettResult {
  */
 export function glhtDunnett(x: Sample, g: readonly GroupLabel[], options: GlhtDunnettOptions = {}): GlhtDunnettResult {
   checkOptions(options, GLHT_DUNNETT_KEYS, "glhtDunnett"); // generated: option-keys.mjs
+  x = naNumbers(x); // generated: na-normalize.mjs
   const alternative = matchAlternative(options.alternative);
   const d = layout(x, g);
   const { m, s2, df, k } = pooled(d);

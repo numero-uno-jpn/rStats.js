@@ -11,6 +11,8 @@
 // samples, normal quantiles for the interval around the estimate); its input checks (at least 3 observations,
 // confLevel allowed in the closed [0, 1]) follow BSDA's documented/observed behaviour, with messages of our own.
 
+// generated: na-normalize.mjs (import)
+import { naNumbers, naOptions } from "../internal/missing.js";
 import { pf1 } from "../distributions/f.js";
 import { pnorm, qnorm } from "../distributions/normal.js";
 import { ptukey, qtukey } from "../distributions/tukey.js";
@@ -78,6 +80,8 @@ export function aov(
   options: LmFormulaOptions = {},
 ): LmFormulaResult | AovStrataFit {
   checkOptions(options, AOV_KEYS, "aov"); // generated: option-keys.mjs
+  x = naNumbers(x); // generated: na-normalize.mjs
+  options = naOptions(options, ["weights"]); // generated: na-normalize.mjs
   if (typeof x === "string") return reported("aov", aovFormula(x, g as DataFrame, options));
   return reported("aov", aovGroups(x, g as readonly GroupLabel[] | undefined));
 }
@@ -203,6 +207,7 @@ export function TukeyHSD(
 ): TukeyHSDResult {
   if (isOptionsObject(g)) checkOptions(g, TUKEY_HSD_KEYS, "TukeyHSD"); // generated: option-keys.mjs
   checkOptions(options, TUKEY_HSD_KEYS, "TukeyHSD"); // generated: option-keys.mjs
+  x = naNumbers(x); // generated: na-normalize.mjs
   let labels: readonly GroupLabel[] | undefined;
   if (g !== undefined && !Array.isArray(g)) options = g as TukeyHSDOptions;
   else labels = g as readonly GroupLabel[] | undefined;
@@ -276,6 +281,8 @@ export interface ZTestOptions {
 export function zTest(x: Sample, y?: Sample | ZTestOptions, options: ZTestOptions = {}): HTest {
   if (isOptionsObject(y)) checkOptions(y, Z_TEST_KEYS, "zTest"); // generated: option-keys.mjs
   checkOptions(options, Z_TEST_KEYS, "zTest"); // generated: option-keys.mjs
+  x = naNumbers(x); // generated: na-normalize.mjs
+  y = naNumbers(y); // generated: na-normalize.mjs
   let ys: Sample | undefined;
   if (y !== undefined && !ArrayBuffer.isView(y) && !Array.isArray(y)) options = y as ZTestOptions;
   else ys = y as Sample | undefined;

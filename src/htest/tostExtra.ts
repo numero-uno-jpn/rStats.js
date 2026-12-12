@@ -23,6 +23,8 @@
 //   (experiments/feat135-boottost-chatgpt-answer.md), checked against R's output (experiments/feat135-boottost-log.md).
 //   The writer of this code read no R or package code.
 
+// generated: na-normalize.mjs (import)
+import { naNumbers, naOptions } from "../internal/missing.js";
 import { pt1 } from "../distributions/t.js";
 import { qnorm } from "../distributions/normal.js";
 import { quantile } from "../descriptive/quantile.js";
@@ -160,6 +162,9 @@ function positiveSample(v: unknown, name: string): number[] {
  */
 export function logTOST(x: Sample, y: Sample, options: LogTOSTOptions = {}): LogTOSTResult {
   checkOptions(options, LOG_TOST_KEYS, "logTOST"); // generated: option-keys.mjs
+  x = naNumbers(x); // generated: na-normalize.mjs
+  y = naNumbers(y); // generated: na-normalize.mjs
+  options = naOptions(options, ["eqb"]); // generated: na-normalize.mjs
   const { eqb = 1.25, alpha = 0.05 } = options;
   const nullRatio = options.null ?? 1;
   if (!(typeof nullRatio === "number" && nullRatio > 0 && nullRatio < Infinity)) throw new RangeError("'null' must be a positive finite number");
@@ -414,6 +419,9 @@ function rankBiserial(d: readonly number[], y?: readonly number[]): { rb: number
  */
 export function wilcoxTOST(x: Sample, y?: Sample, options: WilcoxTOSTOptions = {}): WilcoxTOSTResult {
   checkOptions(options, WILCOX_TOST_KEYS, "wilcoxTOST"); // generated: option-keys.mjs
+  x = naNumbers(x); // generated: na-normalize.mjs
+  y = naNumbers(y); // generated: na-normalize.mjs
+  options = naOptions(options, ["eqb"]); // generated: na-normalize.mjs
   const hypothesis = matchChoice(options.hypothesis, ["EQU", "MET"] as const);
   const sesType = matchChoice(options.ses, ["rb", "odds", "logodds", "cstat"] as const);
   const alpha = options.alpha ?? 0.05;
@@ -688,6 +696,9 @@ export type BootStatistic = "studentized" | "toster";
  */
 export function bootTTOST(x: Sample, y?: Sample, options: BootTTOSTOptions = {}): BootTTOSTResult {
   checkOptions(options, BOOT_TTOST_KEYS, "bootTTOST"); // generated: option-keys.mjs
+  x = naNumbers(x); // generated: na-normalize.mjs
+  y = naNumbers(y); // generated: na-normalize.mjs
+  options = naOptions(options, ["eqb"]); // generated: na-normalize.mjs
   return reported("bootTTOST", bootTTOSTCore(x, y, options, "studentized"));
 }
 

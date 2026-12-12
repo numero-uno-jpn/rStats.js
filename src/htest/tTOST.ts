@@ -12,6 +12,8 @@
 // - Goulet-Pelletier JC, Cousineau D (2018) Quant Methods Psychol 14:242-265: the "goulet" interval (quantiles of the
 //   noncentral t at the observed noncentrality) and its standard error.
 
+// generated: na-normalize.mjs (import)
+import { naNumbers, naOptions } from "../internal/missing.js";
 import { qnorm } from "../distributions/normal.js";
 import { pt, pt1, qt, qt1 } from "../distributions/t.js";
 import { completePairs, dropNaN, ldexp, ldexpWide, mean, scaleToUnit, variance } from "../internal/summary.js";
@@ -507,7 +509,7 @@ function tostCore(
  * @param options See {@link TTOSTOptions}; the bounds are required.
  * @returns See {@link TTOSTResult}.
  * @throws TypeError without bounds, for options of the wrong type, or for samples that are not arrays of numbers
- *   (`null` or strings in them); RangeError for infinite values, alpha outside (0, 0.5), bounds that are not finite or
+ *   (strings or booleans in them; `null` and `undefined` are missing values, as NaN); RangeError for infinite values, alpha outside (0, 0.5), bounds that are not finite or
  *   in the wrong order, an unknown choice, or fewer than 2 observations in a sample; Error where the t test has too
  *   few observations or the data are essentially constant.
  *
@@ -523,9 +525,13 @@ function tostCore(
  */
 export function tTOST(x: Sample, y?: Sample, options: TTOSTOptions = {}): TTOSTResult {
   checkOptions(options, T_TOST_KEYS, "tTOST"); // generated: option-keys.mjs
+  x = naNumbers(x); // generated: na-normalize.mjs
+  y = naNumbers(y); // generated: na-normalize.mjs
+  options = naOptions(options, ["eqb"]); // generated: na-normalize.mjs
   const s = settingsOf(options);
   const given = boundsOf(options);
   const { paired, varEqual, mu } = s;
+  // y is reassigned by the generated line above, so TypeScript does not narrow it through oneSample (y! below)
   const oneSample = y === undefined;
   if (paired && oneSample) throw new TypeError("'y' is required when paired is true");
   checkSample(x, "x");
@@ -548,7 +554,7 @@ export function tTOST(x: Sample, y?: Sample, options: TTOSTOptions = {}): TTOSTR
     se = Math.sqrt(vv / v.length);
     m = { design: "one", n: v.length, delta: effect, s: Math.sqrt(vv) };
   } else if (paired) {
-    const [a0, b0] = completePairs(Array.from(x), Array.from(y));
+    const [a0, b0] = completePairs(Array.from(x), Array.from(y!));
     const sc = scaleToUnit([a0, b0]);
     k = sc.k;
     const [a, b] = sc.groups as [number[], number[]];
@@ -564,7 +570,7 @@ export function tTOST(x: Sample, y?: Sample, options: TTOSTOptions = {}): TTOSTR
     se = Math.sqrt(vd / d.length);
     m = { design: "paired", n: d.length, delta: mean(a) - mean(b) - ldexp(mu, -k), s1, s2, sdif, oneMinusR };
   } else {
-    const sc = scaleToUnit([dropNaN(Array.from(x)), dropNaN(Array.from(y))]);
+    const sc = scaleToUnit([dropNaN(Array.from(x)), dropNaN(Array.from(y!))]);
     k = sc.k;
     const [a, b] = sc.groups as [number[], number[]];
     if (a.length < 2 || b.length < 2) throw new RangeError("not enough observations: at least 2 are needed in each sample");
@@ -606,6 +612,7 @@ export function tTOST(x: Sample, y?: Sample, options: TTOSTOptions = {}): TTOSTR
 export function tsumTOST(stats: TsumTOSTStatistics, options: TTOSTOptions = {}): TTOSTResult {
   checkOptions(stats, TSUM_TOST_KEYS_0, "tsumTOST"); // generated: option-keys.mjs
   checkOptions(options, TSUM_TOST_KEYS_1, "tsumTOST"); // generated: option-keys.mjs
+  options = naOptions(options, ["eqb"]); // generated: na-normalize.mjs
   const s = settingsOf(options);
   const given = boundsOf(options);
   const { m1, sd1, n1, m2, sd2, n2, r12 } = stats;

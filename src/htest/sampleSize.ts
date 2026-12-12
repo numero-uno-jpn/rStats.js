@@ -1,6 +1,8 @@
 // Sample-size and power calculations: epiR parallel designs, exact McNemar power, Freedman/Schoenfeld and Simon designs.
 // Written for rStats.js from the published formulae and public package documentation (no R or GPL package source ported).
 
+// generated: na-normalize.mjs (import)
+import { naNumber } from "../internal/missing.js";
 import { pnorm, qnorm } from "../distributions/normal.js";
 import { pbinom1 } from "../distributions/binomial.js";
 import { reported } from "../internal/warnings.js";
@@ -224,6 +226,8 @@ function epi(
  */
 export function epiSsequb(treat: number, control: number, delta: number | null, options: EpiOptions = {}): EpiResult {
   checkOptions(options, EPI_SSEQUB_KEYS, "epiSsequb"); // generated: option-keys.mjs
+  treat = naNumber(treat); // generated: na-normalize.mjs
+  control = naNumber(control); // generated: na-normalize.mjs
   return reported("epiSsequb", epi("equivalence", "binary", treat, control, undefined, delta ?? undefined, options));
 }
 /** Equivalence/equality sample size or power for two means. Equivalent to `epiR::epi.ssequc()` in R.
@@ -241,6 +245,9 @@ export function epiSsequb(treat: number, control: number, delta: number | null, 
  */
 export function epiSsequc(treat: number, control: number, sigma: number, delta: number | null, options: EpiOptions = {}): EpiResult {
   checkOptions(options, EPI_SSEQUC_KEYS, "epiSsequc"); // generated: option-keys.mjs
+  treat = naNumber(treat); // generated: na-normalize.mjs
+  control = naNumber(control); // generated: na-normalize.mjs
+  sigma = naNumber(sigma); // generated: na-normalize.mjs
   const out = epi("equivalence", "continuous", treat, control, sigma, delta ?? undefined, options);
   return reported("epiSsequc", out);
 }
@@ -258,6 +265,9 @@ export function epiSsequc(treat: number, control: number, sigma: number, delta: 
  */
 export function epiSsninfb(treat: number, control: number, delta: number, options: EpiOptions = {}): EpiResult {
   checkOptions(options, EPI_SSNINFB_KEYS, "epiSsninfb"); // generated: option-keys.mjs
+  treat = naNumber(treat); // generated: na-normalize.mjs
+  control = naNumber(control); // generated: na-normalize.mjs
+  delta = naNumber(delta); // generated: na-normalize.mjs
   return reported("epiSsninfb", epi("noninferiority", "binary", treat, control, undefined, delta, options));
 }
 /** Non-inferiority sample size or power for two means. Equivalent to `epiR::epi.ssninfc()` in R.
@@ -275,6 +285,10 @@ export function epiSsninfb(treat: number, control: number, delta: number, option
  */
 export function epiSsninfc(treat: number, control: number, sigma: number, delta: number, options: EpiOptions = {}): EpiResult {
   checkOptions(options, EPI_SSNINFC_KEYS, "epiSsninfc"); // generated: option-keys.mjs
+  treat = naNumber(treat); // generated: na-normalize.mjs
+  control = naNumber(control); // generated: na-normalize.mjs
+  sigma = naNumber(sigma); // generated: na-normalize.mjs
+  delta = naNumber(delta); // generated: na-normalize.mjs
   return reported("epiSsninfc", epi("noninferiority", "continuous", treat, control, sigma, delta, options));
 }
 /** Superiority sample size or power for two proportions. Equivalent to `epiR::epi.sssupb()` in R.
@@ -291,6 +305,9 @@ export function epiSsninfc(treat: number, control: number, sigma: number, delta:
  */
 export function epiSssupb(treat: number, control: number, delta: number, options: EpiOptions = {}): EpiResult {
   checkOptions(options, EPI_SSSUPB_KEYS, "epiSssupb"); // generated: option-keys.mjs
+  treat = naNumber(treat); // generated: na-normalize.mjs
+  control = naNumber(control); // generated: na-normalize.mjs
+  delta = naNumber(delta); // generated: na-normalize.mjs
   return reported("epiSssupb", epi("superiority", "binary", treat, control, undefined, delta, options));
 }
 /** Superiority sample size or power for two means. Equivalent to `epiR::epi.sssupc()` in R.
@@ -308,6 +325,10 @@ export function epiSssupb(treat: number, control: number, delta: number, options
  */
 export function epiSssupc(treat: number, control: number, sigma: number, delta: number, options: EpiOptions = {}): EpiResult {
   checkOptions(options, EPI_SSSUPC_KEYS, "epiSssupc"); // generated: option-keys.mjs
+  treat = naNumber(treat); // generated: na-normalize.mjs
+  control = naNumber(control); // generated: na-normalize.mjs
+  sigma = naNumber(sigma); // generated: na-normalize.mjs
+  delta = naNumber(delta); // generated: na-normalize.mjs
   return reported("epiSssupc", epi("superiority", "continuous", treat, control, sigma, delta, options));
 }
 
@@ -381,6 +402,9 @@ function binomialMasses(n: number, p: number): number[] {
  */
 export function powerPaired2x2(pb: number, pc: number, npairs: number, options: PowerPaired2x2Options = {}): PowerPaired2x2Result {
   checkOptions(options, POWER_PAIRED2X2_KEYS, "powerPaired2x2"); // generated: option-keys.mjs
+  pb = naNumber(pb); // generated: na-normalize.mjs
+  pc = naNumber(pc); // generated: na-normalize.mjs
+  npairs = naNumber(npairs); // generated: na-normalize.mjs
   const sigLevel = options.sigLevel ?? DEFAULT_ALPHA;
   const alternative = matchChoice(options.alternative, ["two.sided", "one.sided"] as const);
   const strict = options.strict ?? false;
@@ -655,6 +679,9 @@ export function powerCT(a: number | CTPilot, b: number, c: number, d: number, e?
   checkOptions(a, POWER_CT_KEYS_0, "powerCT"); // generated: option-keys.mjs
   checkOptions(e, POWER_CT_KEYS_4, "powerCT"); // generated: option-keys.mjs
   checkOptions(f, POWER_CT_KEYS_4, "powerCT"); // generated: option-keys.mjs
+  b = naNumber(b); // generated: na-normalize.mjs
+  c = naNumber(c); // generated: na-normalize.mjs
+  d = naNumber(d); // generated: na-normalize.mjs
   if (typeof a === "object" && a !== null) {
     const options = (e ?? {}) as SurvivalOptions;
     checkNumber(d, "RR", positive, "'RR' must be positive and finite");
@@ -708,6 +735,9 @@ export function ssizeCT(a: number | CTPilot, b: number, c: number, d: number, e?
   checkOptions(a, SSIZE_CT_KEYS_0, "ssizeCT"); // generated: option-keys.mjs
   checkOptions(e, SSIZE_CT_KEYS_4, "ssizeCT"); // generated: option-keys.mjs
   checkOptions(f, SSIZE_CT_KEYS_4, "ssizeCT"); // generated: option-keys.mjs
+  b = naNumber(b); // generated: na-normalize.mjs
+  c = naNumber(c); // generated: na-normalize.mjs
+  d = naNumber(d); // generated: na-normalize.mjs
   if (typeof a === "object" && a !== null) {
     const options = (e ?? {}) as SurvivalOptions;
     checkNumber(d, "RR", positive, "'RR' must be positive and finite");
@@ -861,6 +891,9 @@ export function powerEpi(a: number | EpiPilot, b: number, c: number, d?: number 
   checkOptions(a, POWER_EPI_KEYS_0, "powerEpi"); // generated: option-keys.mjs
   checkOptions(d, POWER_EPI_KEYS_3, "powerEpi"); // generated: option-keys.mjs
   checkOptions(f, POWER_EPI_KEYS_3, "powerEpi"); // generated: option-keys.mjs
+  b = naNumber(b); // generated: na-normalize.mjs
+  c = naNumber(c); // generated: na-normalize.mjs
+  e = naNumber(e); // generated: na-normalize.mjs
   if (typeof a === "object" && a !== null) {
     const options = (d ?? {}) as SurvivalOptions;
     const est = epiPilot(a, "powerEpi", true);
@@ -908,6 +941,9 @@ export function ssizeEpi(a: number | EpiPilot, b: number, c: number, d?: number 
   checkOptions(a, SSIZE_EPI_KEYS_0, "ssizeEpi"); // generated: option-keys.mjs
   checkOptions(d, SSIZE_EPI_KEYS_3, "ssizeEpi"); // generated: option-keys.mjs
   checkOptions(f, SSIZE_EPI_KEYS_3, "ssizeEpi"); // generated: option-keys.mjs
+  b = naNumber(b); // generated: na-normalize.mjs
+  c = naNumber(c); // generated: na-normalize.mjs
+  e = naNumber(e); // generated: na-normalize.mjs
   if (typeof a === "object" && a !== null) {
     const options = (d ?? {}) as SurvivalOptions;
     const est = epiPilot(a, "ssizeEpi", true);
@@ -955,6 +991,8 @@ export function numDEpi(a: number | EpiPilot, b: number, c: number, d?: number |
   checkOptions(a, NUM_DEPI_KEYS_0, "numDEpi"); // generated: option-keys.mjs
   checkOptions(d, NUM_DEPI_KEYS_3, "numDEpi"); // generated: option-keys.mjs
   checkOptions(e, NUM_DEPI_KEYS_3, "numDEpi"); // generated: option-keys.mjs
+  b = naNumber(b); // generated: na-normalize.mjs
+  c = naNumber(c); // generated: na-normalize.mjs
   if (typeof a === "object" && a !== null) {
     const options = (d ?? {}) as SurvivalOptions;
     const { p, rho2 } = epiPilot(a, "numDEpi", false);
@@ -1065,6 +1103,10 @@ function designProb(r1:number,r:number,p0Stage1:readonly number[],p1Stage1:reado
  */
 export function ph2simon(pu:number,pa:number,ep1:number,ep2:number,options: {nmax?:number} = {}):SimonDesignResult {
   checkOptions(options, PH2SIMON_KEYS, "ph2simon"); // generated: option-keys.mjs
+  pu = naNumber(pu); // generated: na-normalize.mjs
+  pa = naNumber(pa); // generated: na-normalize.mjs
+  ep1 = naNumber(ep1); // generated: na-normalize.mjs
+  ep2 = naNumber(ep2); // generated: na-normalize.mjs
   const nmax=options.nmax??100;
   for(const [v,name] of [[pu,"pu"],[pa,"pa"],[ep1,"ep1"],[ep2,"ep2"]] as const) checkNumber(v,name,prob,`'${name}' must be in [0, 1]`);
   checkNumber(nmax,"nmax",(v)=>Number.isInteger(v)&&v>=1&&v<=1000,"nmax cannot exceed 1000");
@@ -1200,6 +1242,10 @@ export interface Ph2singleResult {
  */
 export function ph2single(pu: number, pa: number, ep1: number, ep2: number, options: Ph2singleOptions = {}): Ph2singleResult {
   checkOptions(options, PH2SINGLE_KEYS, "ph2single"); // generated: option-keys.mjs
+  pu = naNumber(pu); // generated: na-normalize.mjs
+  pa = naNumber(pa); // generated: na-normalize.mjs
+  ep1 = naNumber(ep1); // generated: na-normalize.mjs
+  ep2 = naNumber(ep2); // generated: na-normalize.mjs
   const nsoln = options.nsoln ?? 5;
   const nmax = options.nmax ?? 5000;
   for (const [v, name] of [[pu, "pu"], [pa, "pa"]] as const) checkNumber(v, name, prob, `'${name}' must be in [0, 1]`);

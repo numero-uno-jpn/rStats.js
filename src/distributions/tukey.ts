@@ -20,6 +20,8 @@
 //   keeps the integrand on the log scale
 // Quantiles solve for the log probability of the smaller tail in log q with Brent's method.
 
+// generated: na-normalize.mjs (import)
+import { naNumber, naNumbers, naOptions } from "../internal/missing.js";
 import { vectorize, type Vectorizable, type VectorResult } from "../internal/vectorize.js";
 import { dt0, dt1, quantileBoundaries, smallerTail, type TailOptions } from "../internal/dpq.js";
 import { stirlerr } from "../special/loader.js";
@@ -1055,6 +1057,10 @@ export function ptukey<T extends Vectorizable>(
   options: TukeyOptions = {},
 ): VectorResult<T> {
   checkOptions(options, PTUKEY_KEYS, "ptukey"); // generated: option-keys.mjs
+  q = naNumbers(naNumber(q)); // generated: na-normalize.mjs
+  nmeans = naNumber(nmeans); // generated: na-normalize.mjs
+  df = naNumber(df); // generated: na-normalize.mjs
+  options = naOptions(options, [], ["nranges"]); // generated: na-normalize.mjs
   const { nranges = 1, lowerTail = true, logP = false } = options;
   return vectorize(q, (v) => ptukey1(v, nmeans, df, nranges, lowerTail, logP));
 }
@@ -1085,6 +1091,10 @@ export function qtukey<T extends Vectorizable>(
   options: TukeyOptions = {},
 ): VectorResult<T> {
   checkOptions(options, QTUKEY_KEYS, "qtukey"); // generated: option-keys.mjs
+  p = naNumbers(naNumber(p)); // generated: na-normalize.mjs
+  nmeans = naNumber(nmeans); // generated: na-normalize.mjs
+  df = naNumber(df); // generated: na-normalize.mjs
+  options = naOptions(options, [], ["nranges"]); // generated: na-normalize.mjs
   const { nranges = 1, lowerTail = true, logP = false } = options;
   return vectorize(p, (v) => qtukey1(v, nmeans, df, nranges, lowerTail, logP));
 }

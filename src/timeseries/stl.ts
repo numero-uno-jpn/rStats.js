@@ -3,6 +3,8 @@
 // (stl: items 19-27, from Cleveland, Cleveland, McRae and Terpenning 1990; supsmu: items 48-49, from Friedman 1984;
 // mstl, nsdiffs, ocsb: items 39-42, 47). No R or package source was read.
 
+// generated: na-normalize.mjs (import)
+import { naNumber, naNumbers, naOptions } from "../internal/missing.js";
 import { median } from "../internal/denseHelpers.js";
 import { lm, type LmResult } from "../models/lm.js";
 import { reported, reportWarnings, unreported } from "../internal/warnings.js";
@@ -158,6 +160,7 @@ export interface StlResult {
  */
 export function stl(x: readonly number[], options: StlOptions): StlResult {
   checkOptions(options, STL_KEYS, "stl"); // generated: option-keys.mjs
+  x = naNumbers(x); // generated: na-normalize.mjs
   const y = tsInput(x, "stl"); const n = y.length; const np = options.frequency;
   if (!(np >= 2) || n <= 2 * np) throw new RangeError("stl: series is not periodic or has less than two periods");
   if (options.sWindow === undefined) throw new RangeError("argument \"s.window\" is missing, with no default");
@@ -330,6 +333,9 @@ export function supsmu(x: readonly number[], y: readonly number[], options: Sups
   y: number[];
 } {
   checkOptions(options, SUPSMU_KEYS, "supsmu"); // generated: option-keys.mjs
+  x = naNumbers(x); // generated: na-normalize.mjs
+  y = naNumbers(y); // generated: na-normalize.mjs
+  options = naOptions(options, ["wt"]); // generated: na-normalize.mjs
   const span0 = options.span ?? "cv";
   if (span0 !== "cv" && !(typeof span0 === "number" && span0 >= 0 && span0 <= 1)) throw new RangeError("'span' must be between 0 and 1.");
   if (options.wt !== undefined && options.wt.length !== x.length) throw new RangeError("number of weights must match number of observations.");
@@ -450,6 +456,7 @@ export interface MstlResult {
  */
 export function mstl(x: readonly number[], options: { frequency?: number; sWindow?: number | "periodic"; robust?: boolean } = {}): MstlResult {
   checkOptions(options, MSTL_KEYS, "mstl"); // generated: option-keys.mjs
+  x = naNumbers(x); // generated: na-normalize.mjs
   // forecast's errors (experiments/check1351-p2f-decomp-probe1.txt): a frequency of 0 or below (R's ts()), fewer than
   // two observed values with missing ones (na.interp), a seasonal series of at most two periods (stl: n = 8 at m = 4)
   const m = options.frequency ?? 1; const data = tsInput(x, "mstl", { missing: "allow" });
@@ -516,6 +523,7 @@ function nearlyConstant(x: readonly number[]): boolean {
  */
 export function nsdiffs(x: readonly number[], options: { frequency: number; test?: "seas" | "ocsb"; maxD?: number }): number {
   checkOptions(options, NSDIFFS_KEYS, "nsdiffs"); // generated: option-keys.mjs
+  x = naNumbers(x); // generated: na-normalize.mjs
   const m = options.frequency; const maxD = options.maxD ?? 1; const test = options.test ?? "seas";
   // the tests do not depend on the scale: the series divided by a power of two (exact), so that 1e+-300 works
   const input = tsInput(x, "nsdiffs", { missing: "allow" });
@@ -563,6 +571,7 @@ const OCSB_LIMIT = -1.652202;
  * @category Time series
  */
 export function ocsbCritical(m: number): number {
+  m = naNumber(m); // generated: na-normalize.mjs
   const mm = roundHalfEven(m);
   const i = OCSB_M.indexOf(mm);
   if (i >= 0) return OCSB_CRITICAL[i]!;
@@ -625,6 +634,7 @@ export function ocsbTest(
   warnings: string[];
 } {
   checkOptions(options, OCSB_TEST_KEYS, "ocsbTest"); // generated: option-keys.mjs
+  x = naNumbers(x); // generated: na-normalize.mjs
   // missing values: an error, as R's (log 107)
   const m = options.frequency; const y = tsInput(x, "ocsbTest"); const maxlag = options.maxlag ?? 0; const method = options.lagMethod ?? "fixed";
   // (forecast's check of the ts' frequency; experiments/fuzz1351-timeseries-urtest.json)

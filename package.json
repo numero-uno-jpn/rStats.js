@@ -1,6 +1,6 @@
 {
   "name": "@numero-uno-jpn/rstats",
-  "version": "1.44.0",
+  "version": "1.44.1",
   "description": "R-compatible statistics for JavaScript and the browser: distributions, random numbers that match set.seed(), hypothesis tests, linear and mixed models, estimated marginal means, regression, survival, meta-analysis, multivariate analysis, time series, smoothing and splines, causal inference and plot data, tested against R.",
   "keywords": [
     "statistics",

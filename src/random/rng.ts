@@ -5,6 +5,8 @@
 // "L'Ecuyer-CMRG" and the sample kind to "Rounding" (R before 3.6.0).
 // The procedures were verified against R's ?RNG and ?Random documentation and observed output.
 
+// generated: na-normalize.mjs (import)
+import { naNumber, naNumbers } from "../internal/missing.js";
 import { MersenneTwister } from "./mt.js";
 import { Mrg32k3a, checkState } from "./lecuyer.js";
 import { ppnd16 } from "./as241.js";
@@ -108,6 +110,7 @@ function ensureSeeded(): void {
  * @category Random numbers
  */
 export function setSeed(seed: number): void {
+  seed = naNumber(seed); // generated: na-normalize.mjs
   if (!Number.isFinite(seed)) throw new RangeError("seed must be a finite number");
   const s = Math.trunc(seed);
   if (Math.abs(s) > 2147483647) throw new RangeError("seed must be a 32-bit integer");
@@ -235,6 +238,7 @@ export function getRandomSeed(): Int32Array {
  * @category Random numbers
  */
 export function setRandomSeed(state: ArrayLike<number>): void {
+  state = naNumbers(state); // generated: na-normalize.mjs
   const code = state[0]!;
   const uniform = code % 100;
   if (!Number.isInteger(code) || code < 0 || code > 10407 || (uniform !== 3 && uniform !== 7) || Math.floor(code / 100) % 100 !== 4) {

@@ -1,0 +1,194 @@
+{"experiment":"fuzz1351-na-elem","fn":"dnorm","index":0,"property":"null-vs-nan","opts":[],"detail":["v[0]: NaN -> 0","v[1]: NaN -> 0","v[2]: NaN -> 0","v[3]: NaN -> 0"]}
+{"experiment":"fuzz1351-na-elem","fn":"dnorm","index":2,"property":"null-vs-nan","opts":[],"detail":["v[1]: NaN -> 0.26069512931697064","v[3]: NaN -> 0.26069512931697064"]}
+{"experiment":"fuzz1351-na-elem","fn":"dnorm","index":3,"property":"null-vs-nan","opts":[],"detail":["v[3]: NaN -> 0.26069512931697064"]}
+{"experiment":"fuzz1351-na-elem","fn":"dnorm","index":4,"property":"null-vs-nan","opts":[],"detail":["v[0]: NaN -> 0.2129653370149015","v[1]: NaN -> 0.2515888184619955","v[2]: NaN -> 0.10934004978399578"]}
+{"experiment":"fuzz1351-na-elem","fn":"pnorm","index":6,"property":"null-vs-nan","opts":[],"detail":["v[0]: NaN -> 0","v[1]: NaN -> 1","v[2]: NaN -> 1","v[3]: NaN -> 0"]}
+{"experiment":"fuzz1351-na-elem","fn":"pnorm","index":7,"property":"null-vs-nan","opts":[],"detail":["v[0]: NaN -> 0.2524925375469229","v[1]: NaN -> 0.6305586598182363","v[2]: NaN -> 0.9087887802741321"]}
+{"experiment":"fuzz1351-na-elem","fn":"pnorm","index":9,"property":"null-vs-nan","opts":[],"detail":["v[3]: NaN -> 0.42074029056089696"]}
+{"experiment":"fuzz1351-na-elem","fn":"pnorm","index":10,"property":"null-vs-nan","opts":[],"detail":["v[1]: NaN -> 0.42074029056089696","v[3]: NaN -> 0.42074029056089696"]}
+{"experiment":"fuzz1351-na-elem","fn":"qnorm","index":12,"property":"null-vs-nan","opts":[],"detail":["v[0]: NaN -> 0.3","v[1]: NaN -> 0.3","v[2]: NaN -> 0.3"]}
+{"experiment":"fuzz1351-na-elem","fn":"qnorm","index":15,"property":"null-vs-nan","opts":[],"detail":["v[0]: NaN -> -1.9223273483169006","v[1]: NaN -> 0","v[2]: NaN -> 1.2624318503593714"]}
+{"experiment":"fuzz1351-na-elem","fn":"dlnorm","index":24,"property":"null-vs-nan","opts":[],"detail":["v[0]: NaN -> 0","v[1]: NaN -> 0","v[2]: NaN -> 0","v[3]: NaN -> 0"]}
+{"experiment":"fuzz1351-na-elem","fn":"dlnorm","index":25,"property":"null-vs-nan","opts":[],"detail":["v[3]: NaN -> 0"]}
+{"experiment":"fuzz1351-na-elem","fn":"dlnorm","index":28,"property":"null-vs-nan","opts":[],"detail":["v[1]: NaN -> 0","v[3]: NaN -> 0"]}
+{"experiment":"fuzz1351-na-elem","fn":"dlnorm","index":29,"property":"null-vs-nan","opts":[],"detail":["v[0]: NaN -> 0","v[1]: NaN -> 0","v[2]: NaN -> 0","v[3]: NaN -> 0"]}
+{"experiment":"fuzz1351-na-elem","fn":"plnorm","index":30,"property":"null-vs-nan","opts":[],"detail":["v[0]: NaN -> 0.19312610938196512","v[1]: NaN -> 0.5","v[2]: NaN -> 0.9151650665128951","v[3]: NaN -> 0"]}
+{"experiment":"fuzz1351-na-elem","fn":"plnorm","index":31,"property":"null-vs-nan","opts":[],"detail":["v[3]: NaN -> 0"]}
+{"experiment":"fuzz1351-na-elem","fn":"plnorm","index":32,"property":"null-vs-nan","opts":[],"detail":["v[0]: NaN -> 0","v[1]: NaN -> 0","v[2]: NaN -> 1","v[3]: NaN -> 0"]}
+{"experiment":"fuzz1351-na-elem","fn":"plnorm","index":35,"property":"null-vs-nan","opts":[],"detail":["v[1]: NaN -> 0","v[3]: NaN -> 0"]}
+{"experiment":"fuzz1351-na-elem","fn":"qlnorm","index":36,"property":"crash","opts":[],"detail":{"call":"na-row null","error":{"name":"TypeError","message":"Cannot read properties of null (reading 'map')","at":"src/internal/vectorize.ts:29"}}}
+{"experiment":"fuzz1351-na-elem","fn":"qlnorm","index":37,"property":"crash","opts":[],"detail":{"call":"na-row null","error":{"name":"TypeError","message":"Cannot read properties of null (reading 'map')","at":"src/internal/vectorize.ts:29"}}}
+{"experiment":"fuzz1351-na-elem","fn":"qlnorm","index":38,"property":"crash","opts":[],"detail":{"call":"na-row null","error":{"name":"TypeError","message":"Cannot read properties of null (reading 'map')","at":"src/internal/vectorize.ts:29"}}}
+{"experiment":"fuzz1351-na-elem","fn":"qlnorm","index":40,"property":"crash","opts":[],"detail":{"call":"na-row null","error":{"name":"TypeError","message":"Cannot read properties of null (reading 'map')","at":"src/internal/vectorize.ts:29"}}}
+{"experiment":"fuzz1351-na-elem","fn":"dunif","index":48,"property":"null-vs-nan","opts":[],"detail":["v[0]: NaN -> 0.4","v[1]: NaN -> 0.4","v[2]: NaN -> 0","v[3]: NaN -> 0.4"]}
+{"experiment":"fuzz1351-na-elem","fn":"dunif","index":51,"property":"null-vs-nan","opts":[],"detail":["v[3]: NaN -> 0"]}
+{"experiment":"fuzz1351-na-elem","fn":"dunif","index":53,"property":"null-vs-nan","opts":[],"detail":["v[1]: NaN -> 0","v[3]: NaN -> 0"]}
+{"experiment":"fuzz1351-na-elem","fn":"punif","index":54,"property":"null-vs-nan","opts":[],"detail":["v[1]: NaN -> 0","v[3]: NaN -> 0"]}
+{"experiment":"fuzz1351-na-elem","fn":"punif","index":57,"property":"null-vs-nan","opts":[],"detail":["v[3]: NaN -> 0"]}
+{"experiment":"fuzz1351-na-elem","fn":"qunif","index":60,"property":"null-vs-nan","opts":[],"detail":["v[3]: NaN -> 0.2"]}
+{"experiment":"fuzz1351-na-elem","fn":"qunif","index":64,"property":"null-vs-nan","opts":[],"detail":["v[1]: NaN -> 0.2","v[3]: NaN -> 0.2"]}
+{"experiment":"fuzz1351-na-elem","fn":"dexp","index":73,"property":"null-vs-nan","opts":[],"detail":["v[0]: NaN -> 0","v[1]: NaN -> 0","v[2]: NaN -> 0","v[3]: NaN -> 0"]}
+{"experiment":"fuzz1351-na-elem","fn":"dexp","index":74,"property":"null-vs-nan","opts":[],"detail":["v[1]: NaN -> 1.3","v[3]: NaN -> 1.3"]}
+{"experiment":"fuzz1351-na-elem","fn":"dexp","index":75,"property":"null-vs-nan","opts":[],"detail":["v[3]: NaN -> 1.3"]}
+{"experiment":"fuzz1351-na-elem","fn":"pexp","index":77,"property":"null-vs-nan","opts":[],"detail":["v[0]: NaN -> 0","v[1]: NaN -> 0","v[2]: NaN -> 0","v[3]: NaN -> 0"]}
+{"experiment":"fuzz1351-na-elem","fn":"pexp","index":78,"property":"null-vs-nan","opts":[],"detail":["v[3]: NaN -> 0"]}
+{"experiment":"fuzz1351-na-elem","fn":"pexp","index":79,"property":"null-vs-nan","opts":[],"detail":["v[1]: NaN -> 0","v[3]: NaN -> 0"]}
+{"experiment":"fuzz1351-na-elem","fn":"qexp","index":80,"property":"null-vs-nan","opts":[],"detail":["v[0]: NaN -> Infinity","v[1]: NaN -> Infinity","v[2]: NaN -> Infinity"]}
+{"experiment":"fuzz1351-na-elem","fn":"qexp","index":81,"property":"null-vs-nan","opts":[],"detail":["v[1]: NaN -> 0","v[3]: NaN -> 0"]}
+{"experiment":"fuzz1351-na-elem","fn":"qexp","index":83,"property":"null-vs-nan","opts":[],"detail":["v[3]: NaN -> 0"]}
+{"experiment":"fuzz1351-na-elem","fn":"dlogis","index":88,"property":"null-vs-nan","opts":[],"detail":["v[0]: NaN -> 0.1494382599341524","v[1]: NaN -> 0.16212144066984718","v[2]: NaN -> 0.11006067310193578","v[3]: NaN -> 0.16666666666666666"]}
+{"experiment":"fuzz1351-na-elem","fn":"dlogis","index":92,"property":"null-vs-nan","opts":[],"detail":["v[3]: NaN -> 0.1650110484745733"]}
+{"experiment":"fuzz1351-na-elem","fn":"dlogis","index":93,"property":"null-vs-nan","opts":[],"detail":["v[1]: NaN -> 0.1650110484745733","v[3]: NaN -> 0.1650110484745733"]}
+{"experiment":"fuzz1351-na-elem","fn":"plogis","index":94,"property":"null-vs-nan","opts":[],"detail":["v[3]: NaN -> 0.4501660026875221"]}
+{"experiment":"fuzz1351-na-elem","fn":"plogis","index":98,"property":"null-vs-nan","opts":[],"detail":["v[1]: NaN -> 0.4501660026875221","v[3]: NaN -> 0.4501660026875221"]}
+{"experiment":"fuzz1351-na-elem","fn":"plogis","index":99,"property":"null-vs-nan","opts":[],"detail":["v[0]: NaN -> 0.33924363123418283","v[1]: NaN -> 0.5825702064623147","v[2]: NaN -> 0.791391472673955","v[3]: NaN -> 0.5"]}
+{"experiment":"fuzz1351-na-elem","fn":"qlogis","index":100,"property":"null-vs-nan","opts":[],"detail":["v[0]: NaN -> -3.2958368660043287","v[1]: NaN -> 0","v[2]: NaN -> 2.0794415416798366","v[3]: NaN -> -Infinity"]}
+{"experiment":"fuzz1351-na-elem","fn":"qlogis","index":101,"property":"null-vs-nan","opts":[],"detail":["v[3]: NaN -> -Infinity"]}
+{"experiment":"fuzz1351-na-elem","fn":"qlogis","index":103,"property":"null-vs-nan","opts":[],"detail":["v[1]: NaN -> -Infinity","v[3]: NaN -> -Infinity"]}
+{"experiment":"fuzz1351-na-elem","fn":"qlogis","index":105,"property":"null-vs-nan","opts":[],"detail":["v[0]: NaN -> 0.3","v[1]: NaN -> 0.3","v[2]: NaN -> 0.3"]}
+{"experiment":"fuzz1351-na-elem","fn":"dcauchy","index":113,"property":"null-vs-nan","opts":[],"detail":["v[1]: NaN -> 0.20404479883576326","v[3]: NaN -> 0.20404479883576326"]}
+{"experiment":"fuzz1351-na-elem","fn":"dcauchy","index":114,"property":"null-vs-nan","opts":[],"detail":["v[0]: NaN -> 0.14691225516174955","v[1]: NaN -> 0.1909859317102744","v[2]: NaN -> 0.07639437268410976","v[3]: NaN -> 0.2122065907891938"]}
+{"experiment":"fuzz1351-na-elem","fn":"dcauchy","index":115,"property":"null-vs-nan","opts":[],"detail":["v[3]: NaN -> 0.20404479883576326"]}
+{"experiment":"fuzz1351-na-elem","fn":"pcauchy","index":118,"property":"null-vs-nan","opts":[],"detail":["v[0]: NaN -> 0.3128329581890012","v[1]: NaN -> 0.6024163823495667","v[2]: NaN -> 0.7951672353008665","v[3]: NaN -> 0.5"]}
+{"experiment":"fuzz1351-na-elem","fn":"pcauchy","index":119,"property":"null-vs-nan","opts":[],"detail":["v[1]: NaN -> 0.4371670418109988","v[3]: NaN -> 0.4371670418109988"]}
+{"experiment":"fuzz1351-na-elem","fn":"pcauchy","index":123,"property":"null-vs-nan","opts":[],"detail":["v[3]: NaN -> 0.4371670418109988"]}
+{"experiment":"fuzz1351-na-elem","fn":"qcauchy","index":126,"property":"null-vs-nan","opts":[],"detail":["v[0]: NaN -> -4.616525305762881","v[1]: NaN -> 0","v[2]: NaN -> 2.064572880706761","v[3]: NaN -> -Infinity"]}
+{"experiment":"fuzz1351-na-elem","fn":"qcauchy","index":127,"property":"null-vs-nan","opts":[],"detail":["v[1]: NaN -> -Infinity","v[3]: NaN -> -Infinity"]}
+{"experiment":"fuzz1351-na-elem","fn":"qcauchy","index":129,"property":"null-vs-nan","opts":[],"detail":["v[3]: NaN -> -Infinity"]}
+{"experiment":"fuzz1351-na-elem","fn":"dweibull","index":136,"property":"null-vs-nan","opts":[],"detail":["v[1]: NaN -> 0","v[3]: NaN -> 0"]}
+{"experiment":"fuzz1351-na-elem","fn":"dweibull","index":138,"property":"null-vs-nan","opts":[],"detail":["v[3]: NaN -> 0"]}
+{"experiment":"fuzz1351-na-elem","fn":"pweibull","index":142,"property":"null-vs-nan","opts":[],"detail":["v[1]: NaN -> 0","v[3]: NaN -> 0"]}
+{"experiment":"fuzz1351-na-elem","fn":"pweibull","index":146,"property":"null-vs-nan","opts":[],"detail":["v[3]: NaN -> 0"]}
+{"experiment":"fuzz1351-na-elem","fn":"qweibull","index":149,"property":"null-vs-nan","opts":[],"detail":["v[1]: NaN -> 0","v[3]: NaN -> 0"]}
+{"experiment":"fuzz1351-na-elem","fn":"qweibull","index":151,"property":"null-vs-nan","opts":[],"detail":["v[3]: NaN -> 0"]}
+{"experiment":"fuzz1351-na-elem","fn":"dgamma","index":160,"property":"null-vs-nan","opts":[],"detail":["v[1]: NaN -> 0","v[3]: NaN -> 0"]}
+{"experiment":"fuzz1351-na-elem","fn":"dgamma","index":161,"property":"null-vs-nan","opts":[],"detail":["v[3]: NaN -> 0"]}
+{"experiment":"fuzz1351-na-elem","fn":"dgamma","index":163,"property":"null-vs-nan","opts":[],"detail":["v[0]: NaN -> 0","v[1]: NaN -> 0","v[2]: NaN -> 0","v[3]: NaN -> 0"]}
+{"experiment":"fuzz1351-na-elem","fn":"dgamma","index":164,"property":"null-vs-nan","opts":[],"detail":["v[0]: NaN -> 0","v[1]: NaN -> 0","v[2]: NaN -> 0"]}
+{"experiment":"fuzz1351-na-elem","fn":"pgamma","index":166,"property":"null-vs-nan","opts":[],"detail":["v[1]: NaN -> 0","v[3]: NaN -> 0"]}
+{"experiment":"fuzz1351-na-elem","fn":"pgamma","index":169,"property":"null-vs-nan","opts":[],"detail":["v[0]: NaN -> 1","v[1]: NaN -> 1","v[2]: NaN -> 1","v[3]: NaN -> 0"]}
+{"experiment":"fuzz1351-na-elem","fn":"pgamma","index":170,"property":"null-vs-nan","opts":[],"detail":["v[0]: NaN -> 0","v[1]: NaN -> 0","v[2]: NaN -> 0","v[3]: NaN -> 0"]}
+{"experiment":"fuzz1351-na-elem","fn":"pgamma","index":171,"property":"null-vs-nan","opts":[],"detail":["v[3]: NaN -> 0"]}
+{"experiment":"fuzz1351-na-elem","fn":"qgamma","index":173,"property":"null-vs-nan","opts":[],"detail":["v[1]: NaN -> 0","v[3]: NaN -> 0"]}
+{"experiment":"fuzz1351-na-elem","fn":"qgamma","index":175,"property":"null-vs-nan","opts":[],"detail":["v[0]: NaN -> 0","v[1]: NaN -> 0","v[2]: NaN -> 0","v[3]: NaN -> 0"]}
+{"experiment":"fuzz1351-na-elem","fn":"qgamma","index":176,"property":"null-vs-nan","opts":[],"detail":["v[0]: NaN -> Infinity","v[1]: NaN -> Infinity","v[2]: NaN -> Infinity","v[3]: NaN -> Infinity"]}
+{"experiment":"fuzz1351-na-elem","fn":"qgamma","index":177,"property":"null-vs-nan","opts":[],"detail":["v[3]: NaN -> 0"]}
+{"experiment":"fuzz1351-na-elem","fn":"dchisq","index":184,"property":"null-vs-nan","opts":[],"detail":["v[3]: NaN -> 0"]}
+{"experiment":"fuzz1351-na-elem","fn":"dchisq","index":185,"property":"null-vs-nan","opts":[],"detail":["v[0]: NaN -> 0","v[1]: NaN -> 0","v[2]: NaN -> 0","v[3]: NaN -> 0"]}
+{"experiment":"fuzz1351-na-elem","fn":"dchisq","index":186,"property":"null-vs-nan","opts":[],"detail":["v[1]: NaN -> 0","v[3]: NaN -> 0"]}
+{"experiment":"fuzz1351-na-elem","fn":"pchisq","index":188,"property":"null-vs-nan","opts":[],"detail":["v[3]: NaN -> 0"]}
+{"experiment":"fuzz1351-na-elem","fn":"pchisq","index":189,"property":"null-vs-nan","opts":[],"detail":["v[1]: NaN -> 0","v[3]: NaN -> 0"]}
+{"experiment":"fuzz1351-na-elem","fn":"pchisq","index":190,"property":"null-vs-nan","opts":[],"detail":["v[0]: NaN -> 1","v[1]: NaN -> 1","v[2]: NaN -> 1","v[3]: NaN -> 0"]}
+{"experiment":"fuzz1351-na-elem","fn":"qchisq","index":193,"property":"null-vs-nan","opts":[],"detail":["v[1]: NaN -> 0","v[3]: NaN -> 0"]}
+{"experiment":"fuzz1351-na-elem","fn":"qchisq","index":194,"property":"null-vs-nan","opts":[],"detail":["v[0]: NaN -> 0","v[1]: NaN -> 0","v[2]: NaN -> 0","v[3]: NaN -> 0"]}
+{"experiment":"fuzz1351-na-elem","fn":"qchisq","index":195,"property":"null-vs-nan","opts":[],"detail":["v[3]: NaN -> 0"]}
+{"experiment":"fuzz1351-na-elem","fn":"dt","index":200,"property":"null-vs-nan","opts":[],"detail":["v[3]: NaN -> 0"]}
+{"experiment":"fuzz1351-na-elem","fn":"dt","index":201,"property":"null-vs-nan","opts":[],"detail":["v[1]: NaN -> 0","v[3]: NaN -> 0"]}
+{"experiment":"fuzz1351-na-elem","fn":"pt","index":204,"property":"null-vs-nan","opts":[],"detail":["v[3]: NaN -> 1"]}
+{"experiment":"fuzz1351-na-elem","fn":"pt","index":206,"property":"null-vs-nan","opts":[],"detail":["v[1]: NaN -> 1","v[3]: NaN -> 1"]}
+{"experiment":"fuzz1351-na-elem","fn":"qt","index":209,"property":"null-vs-nan","opts":[],"detail":["v[1]: NaN -> -Infinity","v[3]: NaN -> -Infinity"]}
+{"experiment":"fuzz1351-na-elem","fn":"qt","index":210,"property":"null-vs-nan","opts":[],"detail":["v[3]: NaN -> -Infinity"]}
+{"experiment":"fuzz1351-na-elem","fn":"df","index":217,"property":"null-vs-nan","opts":[],"detail":["v[1]: NaN -> 0","v[3]: NaN -> 0"]}
+{"experiment":"fuzz1351-na-elem","fn":"df","index":218,"property":"null-vs-nan","opts":[],"detail":["v[3]: NaN -> 0"]}
+{"experiment":"fuzz1351-na-elem","fn":"pf","index":222,"property":"null-vs-nan","opts":[],"detail":["v[1]: NaN -> 0","v[3]: NaN -> 0"]}
+{"experiment":"fuzz1351-na-elem","fn":"pf","index":227,"property":"null-vs-nan","opts":[],"detail":["v[3]: NaN -> 0"]}
+{"experiment":"fuzz1351-na-elem","fn":"qf","index":228,"property":"null-vs-nan","opts":[],"detail":["v[3]: NaN -> 0"]}
+{"experiment":"fuzz1351-na-elem","fn":"qf","index":233,"property":"null-vs-nan","opts":[],"detail":["v[1]: NaN -> 0","v[3]: NaN -> 0"]}
+{"experiment":"fuzz1351-na-elem","fn":"dbeta","index":240,"property":"null-vs-nan","opts":[],"detail":["v[0]: NaN -> 0","v[1]: NaN -> 0","v[2]: NaN -> 0","v[3]: NaN -> 0"]}
+{"experiment":"fuzz1351-na-elem","fn":"dbeta","index":241,"property":"null-vs-nan","opts":[],"detail":["v[3]: NaN -> 0"]}
+{"experiment":"fuzz1351-na-elem","fn":"dbeta","index":243,"property":"null-vs-nan","opts":[],"detail":["v[1]: NaN -> 0","v[3]: NaN -> 0"]}
+{"experiment":"fuzz1351-na-elem","fn":"dbeta","index":245,"property":"null-vs-nan","opts":[],"detail":["v[0]: NaN -> 0","v[1]: NaN -> 0","v[2]: NaN -> 0","v[3]: NaN -> 0"]}
+{"experiment":"fuzz1351-na-elem","fn":"pbeta","index":247,"property":"null-vs-nan","opts":[],"detail":["v[0]: NaN -> 1","v[1]: NaN -> 1","v[2]: NaN -> 1","v[3]: NaN -> 1"]}
+{"experiment":"fuzz1351-na-elem","fn":"pbeta","index":248,"property":"null-vs-nan","opts":[],"detail":["v[1]: NaN -> 0","v[3]: NaN -> 0"]}
+{"experiment":"fuzz1351-na-elem","fn":"pbeta","index":250,"property":"null-vs-nan","opts":[],"detail":["v[3]: NaN -> 0"]}
+{"experiment":"fuzz1351-na-elem","fn":"pbeta","index":251,"property":"null-vs-nan","opts":[],"detail":["v[0]: NaN -> 0","v[1]: NaN -> 0","v[2]: NaN -> 0","v[3]: NaN -> 0"]}
+{"experiment":"fuzz1351-na-elem","fn":"qbeta","index":252,"property":"null-vs-nan","opts":[],"detail":["v[0]: NaN -> 1","v[1]: NaN -> 1","v[2]: NaN -> 1","v[3]: NaN -> 1"]}
+{"experiment":"fuzz1351-na-elem","fn":"qbeta","index":253,"property":"null-vs-nan","opts":[],"detail":["v[3]: NaN -> 0"]}
+{"experiment":"fuzz1351-na-elem","fn":"qbeta","index":254,"property":"null-vs-nan","opts":[],"detail":["v[1]: NaN -> 0","v[3]: NaN -> 0"]}
+{"experiment":"fuzz1351-na-elem","fn":"qbeta","index":255,"property":"null-vs-nan","opts":[],"detail":["v[0]: NaN -> 0","v[1]: NaN -> 0","v[2]: NaN -> 0","v[3]: NaN -> 0"]}
+{"experiment":"fuzz1351-na-elem","fn":"dbinom","index":265,"property":"null-vs-nan","opts":[],"detail":["v[3]: NaN -> 0"]}
+{"experiment":"fuzz1351-na-elem","fn":"dbinom","index":267,"property":"null-vs-nan","opts":[],"detail":["v[0]: NaN -> 0","v[1]: NaN -> 0","v[2]: NaN -> 0","v[3]: NaN -> 0"]}
+{"experiment":"fuzz1351-na-elem","fn":"dbinom","index":268,"property":"null-vs-nan","opts":[],"detail":["v[1]: NaN -> 0","v[3]: NaN -> 0"]}
+{"experiment":"fuzz1351-na-elem","fn":"pbinom","index":270,"property":"null-vs-nan","opts":[],"detail":["v[0]: NaN -> 1","v[1]: NaN -> 1","v[2]: NaN -> 1","v[3]: NaN -> 1"]}
+{"experiment":"fuzz1351-na-elem","fn":"pbinom","index":271,"property":"null-vs-nan","opts":[],"detail":["v[1]: NaN -> 0.016796159999999994","v[3]: NaN -> 0.016796159999999994"]}
+{"experiment":"fuzz1351-na-elem","fn":"pbinom","index":275,"property":"null-vs-nan","opts":[],"detail":["v[3]: NaN -> 0.016796159999999994"]}
+{"experiment":"fuzz1351-na-elem","fn":"qbinom","index":278,"property":"crash","opts":[],"detail":{"call":"na-row null","error":{"name":"TypeError","message":"Cannot read properties of null (reading 'map')","at":"src/internal/vectorize.ts:29"}}}
+{"experiment":"fuzz1351-na-elem","fn":"qbinom","index":281,"property":"crash","opts":[],"detail":{"call":"na-row null","error":{"name":"TypeError","message":"Cannot read properties of null (reading 'map')","at":"src/internal/vectorize.ts:29"}}}
+{"experiment":"fuzz1351-na-elem","fn":"dpois","index":288,"property":"null-vs-nan","opts":[],"detail":["v[3]: NaN -> 0"]}
+{"experiment":"fuzz1351-na-elem","fn":"dpois","index":290,"property":"null-vs-nan","opts":[],"detail":["v[0]: NaN -> 0","v[1]: NaN -> 0","v[2]: NaN -> 0","v[3]: NaN -> 0"]}
+{"experiment":"fuzz1351-na-elem","fn":"dpois","index":291,"property":"null-vs-nan","opts":[],"detail":["v[1]: NaN -> 0","v[3]: NaN -> 0"]}
+{"experiment":"fuzz1351-na-elem","fn":"ppois","index":292,"property":"null-vs-nan","opts":[],"detail":["v[3]: NaN -> 1"]}
+{"experiment":"fuzz1351-na-elem","fn":"ppois","index":294,"property":"null-vs-nan","opts":[],"detail":["v[0]: NaN -> 1","v[1]: NaN -> 1","v[2]: NaN -> 1","v[3]: NaN -> 1"]}
+{"experiment":"fuzz1351-na-elem","fn":"ppois","index":295,"property":"null-vs-nan","opts":[],"detail":["v[1]: NaN -> 1","v[3]: NaN -> 1"]}
+{"experiment":"fuzz1351-na-elem","fn":"qpois","index":298,"property":"crash","opts":[],"detail":{"call":"na-row null","error":{"name":"TypeError","message":"Cannot read properties of null (reading 'map')","at":"src/internal/vectorize.ts:29"}}}
+{"experiment":"fuzz1351-na-elem","fn":"qpois","index":299,"property":"crash","opts":[],"detail":{"call":"na-row null","error":{"name":"TypeError","message":"Cannot read properties of null (reading 'map')","at":"src/internal/vectorize.ts:29"}}}
+{"experiment":"fuzz1351-na-elem","fn":"dgeom","index":304,"property":"null-vs-nan","opts":[],"detail":["v[3]: NaN -> 0"]}
+{"experiment":"fuzz1351-na-elem","fn":"dgeom","index":306,"property":"null-vs-nan","opts":[],"detail":["v[1]: NaN -> 0","v[3]: NaN -> 0"]}
+{"experiment":"fuzz1351-na-elem","fn":"pgeom","index":308,"property":"null-vs-nan","opts":[],"detail":["v[3]: NaN -> 1"]}
+{"experiment":"fuzz1351-na-elem","fn":"pgeom","index":309,"property":"null-vs-nan","opts":[],"detail":["v[1]: NaN -> 1","v[3]: NaN -> 1"]}
+{"experiment":"fuzz1351-na-elem","fn":"qgeom","index":312,"property":"null-vs-nan","opts":[],"detail":["v[1]: NaN -> 0","v[3]: NaN -> 0"]}
+{"experiment":"fuzz1351-na-elem","fn":"qgeom","index":313,"property":"null-vs-nan","opts":[],"detail":["v[3]: NaN -> 0"]}
+{"experiment":"fuzz1351-na-elem","fn":"dnbinom","index":320,"property":"null-vs-nan","opts":[],"detail":["v[0]: NaN -> 0","v[1]: NaN -> 0","v[2]: NaN -> 0","v[3]: NaN -> 0"]}
+{"experiment":"fuzz1351-na-elem","fn":"dnbinom","index":322,"property":"null-vs-nan","opts":[],"detail":["v[1]: NaN -> 0","v[3]: NaN -> 0"]}
+{"experiment":"fuzz1351-na-elem","fn":"dnbinom","index":324,"property":"null-vs-nan","opts":[],"detail":["v[3]: NaN -> 0"]}
+{"experiment":"fuzz1351-na-elem","fn":"pnbinom","index":328,"property":"null-vs-nan","opts":[],"detail":["v[1]: NaN -> 1","v[3]: NaN -> 1"]}
+{"experiment":"fuzz1351-na-elem","fn":"pnbinom","index":329,"property":"null-vs-nan","opts":[],"detail":["v[3]: NaN -> 1"]}
+{"experiment":"fuzz1351-na-elem","fn":"pnbinom","index":330,"property":"null-vs-nan","opts":[],"detail":["v[0]: NaN -> 1","v[1]: NaN -> 1","v[2]: NaN -> 1","v[3]: NaN -> 1"]}
+{"experiment":"fuzz1351-na-elem","fn":"qnbinom","index":332,"property":"crash","opts":[],"detail":{"call":"na-row null","error":{"name":"TypeError","message":"Cannot read properties of null (reading 'map')","at":"src/internal/vectorize.ts:29"}}}
+{"experiment":"fuzz1351-na-elem","fn":"qnbinom","index":335,"property":"crash","opts":[],"detail":{"call":"na-row null","error":{"name":"TypeError","message":"Cannot read properties of null (reading 'map')","at":"src/internal/vectorize.ts:29"}}}
+{"experiment":"fuzz1351-na-elem","fn":"qnbinom","index":336,"property":"null-vs-nan","opts":[],"detail":["v[0]: NaN -> Infinity","v[1]: NaN -> Infinity","v[2]: NaN -> Infinity","v[3]: NaN -> 0"]}
+{"experiment":"fuzz1351-na-elem","fn":"qnbinom","index":337,"property":"crash","opts":[],"detail":{"call":"na-row null","error":{"name":"TypeError","message":"Cannot read properties of null (reading 'map')","at":"src/internal/vectorize.ts:29"}}}
+{"experiment":"fuzz1351-na-elem","fn":"qhyper","index":364,"property":"crash","opts":[],"detail":{"call":"na-row null","error":{"name":"TypeError","message":"Cannot read properties of null (reading 'map')","at":"src/internal/vectorize.ts:29"}}}
+{"experiment":"fuzz1351-na-elem","fn":"qhyper","index":367,"property":"crash","opts":[],"detail":{"call":"na-row null","error":{"name":"TypeError","message":"Cannot read properties of null (reading 'map')","at":"src/internal/vectorize.ts:29"}}}
+{"experiment":"fuzz1351-na-elem","fn":"dsignrank","index":376,"property":"null-vs-nan","opts":[],"detail":["v[1]: NaN -> 0.015625","v[3]: NaN -> 0.015625"]}
+{"experiment":"fuzz1351-na-elem","fn":"dsignrank","index":379,"property":"null-vs-nan","opts":[],"detail":["v[3]: NaN -> 0.015625"]}
+{"experiment":"fuzz1351-na-elem","fn":"qsignrank","index":385,"property":"crash","opts":[],"detail":{"call":"na-row null","error":{"name":"TypeError","message":"Cannot read properties of null (reading 'map')","at":"src/internal/vectorize.ts:29"}}}
+{"experiment":"fuzz1351-na-elem","fn":"qsignrank","index":387,"property":"crash","opts":[],"detail":{"call":"na-row null","error":{"name":"TypeError","message":"Cannot read properties of null (reading 'map')","at":"src/internal/vectorize.ts:29"}}}
+{"experiment":"fuzz1351-na-elem","fn":"dwilcox","index":393,"property":"null-vs-nan","opts":[],"detail":["v[3]: NaN -> 0.007936507936507936"]}
+{"experiment":"fuzz1351-na-elem","fn":"dwilcox","index":397,"property":"null-vs-nan","opts":[],"detail":["v[1]: NaN -> 0.007936507936507936","v[3]: NaN -> 0.007936507936507936"]}
+{"experiment":"fuzz1351-na-elem","fn":"qwilcox","index":404,"property":"crash","opts":[],"detail":{"call":"na-row null","error":{"name":"TypeError","message":"Cannot read properties of null (reading 'map')","at":"src/internal/vectorize.ts:29"}}}
+{"experiment":"fuzz1351-na-elem","fn":"qwilcox","index":406,"property":"crash","opts":[],"detail":{"call":"na-row null","error":{"name":"TypeError","message":"Cannot read properties of null (reading 'map')","at":"src/internal/vectorize.ts:29"}}}
+{"experiment":"fuzz1351-na-elem","fn":"ptukey","index":418,"property":"null-vs-nan","opts":[],"detail":["v[1]: NaN -> 0","v[3]: NaN -> 0"]}
+{"experiment":"fuzz1351-na-elem","fn":"ptukey","index":421,"property":"null-vs-nan","opts":[],"detail":["v[3]: NaN -> 0"]}
+{"experiment":"fuzz1351-na-elem","fn":"qtukey","index":423,"property":"null-vs-nan","opts":[],"detail":["v[3]: NaN -> 2.714512254107878"]}
+{"experiment":"fuzz1351-na-elem","fn":"qtukey","index":427,"property":"null-vs-nan","opts":[],"detail":["v[1]: NaN -> 2.714512254107878","v[3]: NaN -> 2.714512254107878"]}
+{"experiment":"fuzz1351-na-elem","fn":"dinvgamma","index":429,"property":"null-vs-nan","opts":[],"detail":["v[1]: NaN -> 0","v[3]: NaN -> 0"]}
+{"experiment":"fuzz1351-na-elem","fn":"dinvgamma","index":431,"property":"null-vs-nan","opts":[],"detail":["v[3]: NaN -> 0"]}
+{"experiment":"fuzz1351-na-elem","fn":"pinvgamma","index":437,"property":"null-vs-nan","opts":[],"detail":["v[3]: NaN -> 0"]}
+{"experiment":"fuzz1351-na-elem","fn":"pinvgamma","index":438,"property":"null-vs-nan","opts":[],"detail":["v[1]: NaN -> 0","v[3]: NaN -> 0"]}
+{"experiment":"fuzz1351-na-elem","fn":"qinvgamma","index":440,"property":"null-vs-nan","opts":[],"detail":["v[1]: NaN -> 1.3","v[3]: NaN -> 1.3"]}
+{"experiment":"fuzz1351-na-elem","fn":"qinvgamma","index":444,"property":"null-vs-nan","opts":[],"detail":["v[3]: NaN -> 1.3"]}
+{"experiment":"fuzz1351-na-elem","fn":"pkumar","index":460,"property":"null-vs-nan","opts":[],"detail":["v[3]: NaN -> 0"]}
+{"experiment":"fuzz1351-na-elem","fn":"pkumar","index":463,"property":"null-vs-nan","opts":[],"detail":["v[1]: NaN -> 0","v[3]: NaN -> 0"]}
+{"experiment":"fuzz1351-na-elem","fn":"qkumar","index":467,"property":"null-vs-nan","opts":[],"detail":["v[1]: NaN -> 0","v[3]: NaN -> 0"]}
+{"experiment":"fuzz1351-na-elem","fn":"qkumar","index":469,"property":"null-vs-nan","opts":[],"detail":["v[3]: NaN -> 0"]}
+{"experiment":"fuzz1351-na-elem","fn":"dpareto","index":477,"property":"null-vs-nan","opts":[],"detail":["v[3]: NaN -> 0"]}
+{"experiment":"fuzz1351-na-elem","fn":"dpareto","index":478,"property":"null-vs-nan","opts":[],"detail":["v[1]: NaN -> 0","v[3]: NaN -> 0"]}
+{"experiment":"fuzz1351-na-elem","fn":"ppareto","index":483,"property":"null-vs-nan","opts":[],"detail":["v[3]: NaN -> 0"]}
+{"experiment":"fuzz1351-na-elem","fn":"ppareto","index":484,"property":"null-vs-nan","opts":[],"detail":["v[1]: NaN -> 0","v[3]: NaN -> 0"]}
+{"experiment":"fuzz1351-na-elem","fn":"qpareto","index":488,"property":"null-vs-nan","opts":[],"detail":["v[3]: NaN -> 1.2"]}
+{"experiment":"fuzz1351-na-elem","fn":"qpareto","index":493,"property":"null-vs-nan","opts":[],"detail":["v[1]: NaN -> 1.2","v[3]: NaN -> 1.2"]}
+{"experiment":"fuzz1351-na-elem","fn":"dtriang","index":502,"property":"null-vs-nan","opts":[],"detail":["v[1]: NaN -> 0.5128205128205128","v[3]: NaN -> 0.5128205128205128"]}
+{"experiment":"fuzz1351-na-elem","fn":"dtriang","index":504,"property":"null-vs-nan","opts":[],"detail":["v[0]: NaN -> 0.2222222222222222","v[1]: NaN -> 0.6666666666666666","v[2]: NaN -> 0.2222222222222222","v[3]: NaN -> 0.4444444444444444"]}
+{"experiment":"fuzz1351-na-elem","fn":"dtriang","index":506,"property":"null-vs-nan","opts":[],"detail":["v[3]: NaN -> 0.5128205128205128"]}
+{"experiment":"fuzz1351-na-elem","fn":"ptriang","index":510,"property":"null-vs-nan","opts":[],"detail":["v[3]: NaN -> 0.2564102564102564"]}
+{"experiment":"fuzz1351-na-elem","fn":"ptriang","index":512,"property":"null-vs-nan","opts":[],"detail":["v[0]: NaN -> 0.05555555555555555","v[1]: NaN -> 0.5","v[2]: NaN -> 0.9444444444444444","v[3]: NaN -> 0.2222222222222222"]}
+{"experiment":"fuzz1351-na-elem","fn":"ptriang","index":513,"property":"null-vs-nan","opts":[],"detail":["v[1]: NaN -> 0.2564102564102564","v[3]: NaN -> 0.2564102564102564"]}
+{"experiment":"fuzz1351-na-elem","fn":"qtriang","index":516,"property":"null-vs-nan","opts":[],"detail":["v[0]: NaN -> -0.3291796067500631","v[1]: NaN -> 0.5","v[2]: NaN -> 1.0513167019494862","v[3]: NaN -> -1"]}
+{"experiment":"fuzz1351-na-elem","fn":"qtriang","index":519,"property":"null-vs-nan","opts":[],"detail":["v[3]: NaN -> -1"]}
+{"experiment":"fuzz1351-na-elem","fn":"qtriang","index":523,"property":"null-vs-nan","opts":[],"detail":["v[1]: NaN -> -1","v[3]: NaN -> -1"]}
+{"experiment":"fuzz1351-na-elem","fn":"dlaplace","index":533,"property":"null-vs-nan","opts":[],"detail":["v[3]: NaN -> 0"]}
+{"experiment":"fuzz1351-na-elem","fn":"dlaplace","index":536,"property":"null-vs-nan","opts":[],"detail":["v[0]: NaN -> 0","v[1]: NaN -> 0","v[2]: NaN -> 0"]}
+{"experiment":"fuzz1351-na-elem","fn":"dlaplace","index":537,"property":"null-vs-nan","opts":[],"detail":["v[1]: NaN -> 0","v[3]: NaN -> 0"]}
+{"experiment":"fuzz1351-na-elem","fn":"plaplace","index":540,"property":"crash","opts":[],"detail":{"call":"na-row null","error":{"name":"TypeError","message":"Cannot read properties of null (reading 'h')","at":"src/internal/scaled.ts:95"}}}
+{"experiment":"fuzz1351-na-elem","fn":"plaplace","index":541,"property":"crash","opts":[],"detail":{"call":"na-row null","error":{"name":"TypeError","message":"Cannot read properties of null (reading 'h')","at":"src/internal/scaled.ts:95"}}}
+{"experiment":"fuzz1351-na-elem","fn":"plaplace","index":543,"property":"null-vs-nan","opts":[],"detail":["v[0]: NaN -> 0","v[1]: NaN -> 1","v[2]: NaN -> 1"]}
+{"experiment":"fuzz1351-na-elem","fn":"qlaplace","index":544,"property":"null-vs-nan","opts":[],"detail":["v[3]: NaN -> -Infinity"]}
+{"experiment":"fuzz1351-na-elem","fn":"qlaplace","index":547,"property":"null-vs-nan","opts":[],"detail":["v[1]: NaN -> -Infinity","v[3]: NaN -> -Infinity"]}
+{"experiment":"fuzz1351-na-elem","fn":"sample","index":568,"property":"na-row","opts":[],"detail":["v[2]: 4.5 -> 3.5"]}
+{"experiment":"fuzz1351-na-elem","fn":"mvrnorm","index":585,"property":"null-vs-nan","opts":[],"detail":["v[2]: NaN -> -0.44359406637045773","v[3]: NaN -> -0.6157883695024332"]}
+{"experiment":"fuzz1351-na-elem","fn":"rWishart","index":588,"property":"null-vs-nan","opts":[],"detail":["v[1]: NaN -> -2.629216930705265","v[2]: NaN -> -2.629216930705265","v[3]: NaN -> 5.608007975287876"]}
+{"experiment":"fuzz1351-na-elem","fn":"psmirnov","index":594,"property":"null-vs-nan","opts":[],"detail":["v[1]: NaN -> 0","v[3]: NaN -> 0"]}
+{"experiment":"fuzz1351-na-elem","fn":"psmirnov","index":595,"property":"null-vs-nan","opts":[],"detail":["v[3]: NaN -> 0"]}
+{"experiment":"fuzz1351-na-elem","fn":"qsmirnov","index":596,"property":"null-vs-nan","opts":[],"detail":["v[3]: NaN -> 0"]}
+{"experiment":"fuzz1351-na-elem","fn":"qsmirnov","index":599,"property":"null-vs-nan","opts":[],"detail":["v[1]: NaN -> 0","v[3]: NaN -> 0"]}

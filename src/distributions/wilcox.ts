@@ -26,6 +26,8 @@
 // lower side onto the upper one (the passes are symmetric) breaks the cancellation and loses accuracy (3.5e-8 at the
 // center for m = n = 400); a method stable for large samples near the center remains to be found.
 
+// generated: na-normalize.mjs (import)
+import { naNumber, naNumbers } from "../internal/missing.js";
 import { vectorize, type Vectorizable, type VectorResult } from "../internal/vectorize.js";
 import { d0, dt0, dt1, quantileBoundaries, type DensityOptions, type TailOptions } from "../internal/dpq.js";
 import { discreteQuantile } from "../internal/discrete.js";
@@ -388,6 +390,9 @@ export function qwilcox1(p: number, m: number, n: number, lowerTail: boolean, lo
  */
 export function dwilcox<T extends Vectorizable>(x: T, m: number, n: number, options: DensityOptions = {}): VectorResult<T> {
   checkOptions(options, DWILCOX_KEYS, "dwilcox"); // generated: option-keys.mjs
+  x = naNumbers(naNumber(x)); // generated: na-normalize.mjs
+  m = naNumber(m); // generated: na-normalize.mjs
+  n = naNumber(n); // generated: na-normalize.mjs
   const log = options.log ?? false;
   return vectorize(x, (v) => dwilcox1(v, m, n, log));
 }
@@ -417,6 +422,9 @@ export function dwilcox<T extends Vectorizable>(x: T, m: number, n: number, opti
  */
 export function pwilcox<T extends Vectorizable>(q: T, m: number, n: number, options: TailOptions = {}): VectorResult<T> {
   checkOptions(options, PWILCOX_KEYS, "pwilcox"); // generated: option-keys.mjs
+  q = naNumbers(naNumber(q)); // generated: na-normalize.mjs
+  m = naNumber(m); // generated: na-normalize.mjs
+  n = naNumber(n); // generated: na-normalize.mjs
   const { lowerTail = true, logP = false } = options;
   return vectorize(q, (v) => pwilcox1(v, m, n, lowerTail, logP));
 }
@@ -446,6 +454,9 @@ export function pwilcox<T extends Vectorizable>(q: T, m: number, n: number, opti
  */
 export function qwilcox<T extends Vectorizable>(p: T, m: number, n: number, options: TailOptions = {}): VectorResult<T> {
   checkOptions(options, QWILCOX_KEYS, "qwilcox"); // generated: option-keys.mjs
+  p = naNumbers(naNumber(p)); // generated: na-normalize.mjs
+  m = naNumber(m); // generated: na-normalize.mjs
+  n = naNumber(n); // generated: na-normalize.mjs
   const { lowerTail = true, logP = false } = options;
   return vectorize(p, (v) => qwilcox1(v, m, n, lowerTail, logP));
 }

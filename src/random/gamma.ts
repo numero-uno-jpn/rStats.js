@@ -6,6 +6,8 @@
 // (Computing 12). These are the algorithms cited in R's ?rgamma, with the constants from the paper.
 // The order in which uniforms are consumed and the parameter handling follow observed R output.
 
+// generated: na-normalize.mjs (import)
+import { naNumber, naOptions } from "../internal/missing.js";
 import { expRand, normRand, unifRand } from "./rng.js";
 import { gammaScale } from "../distributions/gamma.js";
 import { generate } from "./common.js";
@@ -151,6 +153,9 @@ export function rgamma1(a: number, scale: number): number {
  */
 export function rgamma(n: number, shape: number, options: { rate?: number; scale?: number } = {}): number[] {
   checkOptions(options, RGAMMA_KEYS, "rgamma"); // generated: option-keys.mjs
+  n = naNumber(n); // generated: na-normalize.mjs
+  shape = naNumber(shape); // generated: na-normalize.mjs
+  options = naOptions(options, [], ["rate", "scale"]); // generated: na-normalize.mjs
   const scale = gammaScale(options);
   return generate(n, () => rgamma1(shape, scale));
 }
@@ -192,6 +197,9 @@ export function rnchisq1(df: number, ncp: number): number {
  */
 export function rchisq(n: number, df: number, options: { ncp?: number } = {}): number[] {
   checkOptions(options, RCHISQ_KEYS, "rchisq"); // generated: option-keys.mjs
+  n = naNumber(n); // generated: na-normalize.mjs
+  df = naNumber(df); // generated: na-normalize.mjs
+  options = naOptions(options, [], ["ncp"]); // generated: na-normalize.mjs
   const { ncp } = options;
   if (ncp === undefined) return generate(n, () => rchisq1(df));
   return generate(n, () => rnchisq1(df, ncp));
@@ -215,6 +223,9 @@ export function rchisq(n: number, df: number, options: { ncp?: number } = {}): n
  */
 export function rt(n: number, df: number, options: { ncp?: number } = {}): number[] {
   checkOptions(options, RT_KEYS, "rt"); // generated: option-keys.mjs
+  n = naNumber(n); // generated: na-normalize.mjs
+  df = naNumber(df); // generated: na-normalize.mjs
+  options = naOptions(options, [], ["ncp"]); // generated: na-normalize.mjs
   const { ncp } = options;
   if (ncp === undefined) {
     return generate(n, () => {
@@ -253,6 +264,10 @@ export function rt(n: number, df: number, options: { ncp?: number } = {}): numbe
  */
 export function rf(n: number, df1: number, df2: number, options: { ncp?: number } = {}): number[] {
   checkOptions(options, RF_KEYS, "rf"); // generated: option-keys.mjs
+  n = naNumber(n); // generated: na-normalize.mjs
+  df1 = naNumber(df1); // generated: na-normalize.mjs
+  df2 = naNumber(df2); // generated: na-normalize.mjs
+  options = naOptions(options, [], ["ncp"]); // generated: na-normalize.mjs
   const { ncp } = options;
   if (ncp === undefined) {
     return generate(n, () => {

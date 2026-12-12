@@ -7,6 +7,8 @@
 // 2026-10-24 to 11-09 are fixes from the external reviews and issues (docs/review-logs) and API documentation,
 // made from R's output and the reports, not from R's source.
 
+// generated: na-normalize.mjs (import)
+import { naNumber, naNumbers, naOptions } from "../internal/missing.js";
 import { vectorize, type Vectorizable, type VectorResult } from "../internal/vectorize.js";
 import type { DensityOptions, TailOptions } from "../internal/dpq.js";
 import { dgamma1, pgamma1, qgamma1 } from "./gamma.js";
@@ -43,6 +45,9 @@ export function dchisq<T extends Vectorizable>(
   options: DensityOptions & NoncentralOption = {},
 ): VectorResult<T> {
   checkOptions(options, DCHISQ_KEYS, "dchisq"); // generated: option-keys.mjs
+  x = naNumbers(naNumber(x)); // generated: na-normalize.mjs
+  df = naNumber(df); // generated: na-normalize.mjs
+  options = naOptions(options, [], ["ncp"]); // generated: na-normalize.mjs
   const { log = false, ncp } = options;
   if (ncp !== undefined) return vectorize(x, (v) => dnchisq1(v, df, ncp, log));
   // (df < 0 is invalid: df / 2 of -5e-324 rounded to -0, the point mass at 0, as in R; issue #26)
@@ -74,6 +79,9 @@ export function pchisq<T extends Vectorizable>(
   options: TailOptions & NoncentralOption = {},
 ): VectorResult<T> {
   checkOptions(options, PCHISQ_KEYS, "pchisq"); // generated: option-keys.mjs
+  q = naNumbers(naNumber(q)); // generated: na-normalize.mjs
+  df = naNumber(df); // generated: na-normalize.mjs
+  options = naOptions(options, [], ["ncp"]); // generated: na-normalize.mjs
   const { lowerTail = true, logP = false, ncp } = options;
   if (ncp !== undefined) return vectorize(q, (v) => pnchisq1(v, df, ncp, lowerTail, logP));
   const half = df < 0 ? NaN : df / 2;
@@ -104,6 +112,9 @@ export function qchisq<T extends Vectorizable>(
   options: TailOptions & NoncentralOption = {},
 ): VectorResult<T> {
   checkOptions(options, QCHISQ_KEYS, "qchisq"); // generated: option-keys.mjs
+  p = naNumbers(naNumber(p)); // generated: na-normalize.mjs
+  df = naNumber(df); // generated: na-normalize.mjs
+  options = naOptions(options, [], ["ncp"]); // generated: na-normalize.mjs
   const { lowerTail = true, logP = false, ncp } = options;
   if (ncp !== undefined) return vectorize(p, (v) => qnchisq1(v, df, ncp, lowerTail, logP));
   const half = df < 0 ? NaN : df / 2;

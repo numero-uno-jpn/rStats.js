@@ -7,6 +7,8 @@
 // the QR decomposition of src/linalg/qr.ts with R's limited pivoting and the tolerance min(1e-7, epsilon / 1000), so
 // that aliased columns are found as R finds them; their coefficients are NaN (R's NA).
 
+// generated: na-normalize.mjs (import)
+import { naNumbers, naOptions } from "../internal/missing.js";
 import { median } from "../internal/denseHelpers.js";
 import { attachState, stateOf } from "../internal/fitState.js";
 import { pt1 } from "../distributions/t.js";
@@ -721,6 +723,9 @@ export function glm(x: string | MatrixInput | Sample, y: DataFrame | Sample | Ma
   checkOptions(nestedOptions(options, "family"), GLM_FAMILY_KEYS, "glm", "family"); // generated: option-keys.mjs
   checkOptions(nestedOptions(options, "family.link"), GLM_FAMILY_LINK_KEYS, "glm", "family.link"); // generated: option-keys.mjs
   checkOptions(nestedOptions(options, "link"), GLM_FAMILY_LINK_KEYS, "glm", "link"); // generated: option-keys.mjs
+  x = naNumbers(x); // generated: na-normalize.mjs
+  y = naNumbers(y); // generated: na-normalize.mjs
+  options = naOptions(options, ["start", "weights", "offset"]); // generated: na-normalize.mjs
   if (typeof x === "string") return glmFormula(x, y as DataFrame, options as GlmFormulaOptions);
   // naAction as the formula form (R's glm(y ~ X) with a matrix X takes na.action; 1.43.0 review: it was ignored):
   // "fail" is checked in glmMatrix before the fit
@@ -814,30 +819,25 @@ function glmFormula(formula: string, data: DataFrame, options: GlmFormulaOptions
   const parsed = parseFormula(formula, false, false, true);
   if (parsed.response === undefined) throw new TypeError("the formula has no response");
   const nAll = dataRowCount(data, [parsed.response]) ?? 0;
-  // the rows with a missing weight or offset are dropped with the others: the data restricted to the other rows first
-  // (the same model frame, as the levels of factors are formed from the rows kept)
   const weightsAll = options.weights === undefined ? undefined : rowValues(options.weights as Column | string, data, nAll, "weights");
   const offsetAll = options.offset === undefined ? undefined : rowValues(options.offset as Column | string, data, nAll, "offset");
-  let kept: number[] | undefined;
-  let frameData = data;
-  if (weightsAll !== undefined || offsetAll !== undefined) {
-    const rows: number[] = [];
-    for (let i = 0; i < nAll; i++) if (!Number.isNaN(weightsAll?.[i] ?? 0) && !Number.isNaN(offsetAll?.[i] ?? 0)) rows.push(i);
-    if (rows.length < nAll) {
-      kept = rows;
-      frameData = Object.fromEntries(
-        Object.entries(data).map(([key, col]) => [key, col.length === nAll ? (col instanceof Float64Array ? Float64Array.from(rows, (i) => col[i]!) : rows.map((i) => col[i]!)) : col]),
-      ) as DataFrame;
-    }
-  }
+  // the weights and offset arguments are variables of the model frame (R's "(weights)" and "(offset)"): the calls are
+  // evaluated on all rows, then the rows with a missing value are dropped, as lm (experiments/debug144-log.md M1)
+  const extra: Record<string, { cols: number[][]; names: string[] }> = {};
+  if (weightsAll !== undefined) extra["(weights)"] = { cols: [weightsAll], names: [""] };
+  if (offsetAll !== undefined) extra["(offset)"] = { cols: [offsetAll], names: [""] };
   const { contrasts, levels } = options;
-  const d = design(parsed, frameData, {
+  // `intercept` applied as lm's formula form does (experiments/debug144-log.md M5)
+  const interceptGiven = (options as { intercept?: boolean }).intercept;
+  const d = design(parsed, data, {
     ...(contrasts === undefined ? {} : { contrasts }),
     ...(levels === undefined ? {} : { levels }),
+    ...(Object.keys(extra).length === 0 ? {} : { matrices: extra, extraVariables: Object.keys(extra) }),
+    ...(interceptGiven === undefined ? {} : { intercept: interceptGiven }),
     dropUnusedLevels: true,
     anyResponse: true,
   });
-  const rows = kept === undefined ? d.frame.rows : d.frame.rows.map((i) => kept[i]!);
+  const rows = d.frame.rows;
   const na = naActionOption(options.naAction, "glm");
   naFail(na, rows.length, nAll);
   const familyName = typeof options.family === "object" ? options.family.family : (options.family ?? "gaussian");
@@ -849,7 +849,7 @@ function glmFormula(formula: string, data: DataFrame, options: GlmFormulaOptions
     if (v.kind === "matrix") throw new TypeError("a variable of several columns (poly(), ns(), bs()) cannot be used here");
     // a logical column (levels FALSE and TRUE) is 0/1; a factor (strings) is 0 for its first level, 1 for the others,
     // for the binomial families only (as R's binomial()$initialize)
-    if (isLogicalColumn(frameData, name) && levels?.[name] === undefined) return v.codes.map((c) => (v.levels[c] === "TRUE" ? 1 : 0));
+    if (isLogicalColumn(data, name) && levels?.[name] === undefined) return v.codes.map((c) => (v.levels[c] === "TRUE" ? 1 : 0));
     if (binomial && parsed.responseColumns === undefined) return v.codes.map((c) => (c === 0 ? 0 : 1));
     throw new TypeError(binomial ? "response must be numeric or factor" : "response must be numeric");
   };
@@ -888,7 +888,7 @@ function glmFormula(formula: string, data: DataFrame, options: GlmFormulaOptions
   const scaled = stateOf<GlmResult>(fit, "glmScaled");
   if (scaled !== undefined) attachState(out, "glmScaled", scaled);
   withUsedRows(fit.usedRows, out);
-  const info = formulaModelInfo(parsed, d, frameData, contrasts);
+  const info = formulaModelInfo(parsed, d, data, contrasts);
   if (typeof options.offset === "string") info.offsetColumn = options.offset;
   return attachFormulaInfo(recordNaAction(reported("glm", setInputRowCount(out, nAll)), na, rows, nAll), info);
 }
@@ -1470,6 +1470,7 @@ export function glmPredict(
   warnings?: string[];
 } {
   checkOptions(options, GLM_PREDICT_KEYS, "glmPredict"); // generated: option-keys.mjs
+  options = naOptions(options, ["newdata", "newoffset"]); // generated: na-normalize.mjs
   // on the scaled fit (scaledView), with the new offset and the dispersion scaled alike; predictions and standard
   // errors scaled back (the families that are scaled use the identity link)
   const { fit, k } = scaledView(given);
@@ -1496,6 +1497,8 @@ export function glmPredict(
       const c = options.newdata[info.offsetColumn];
       if (c === undefined) throw new RangeError(`object '${info.offsetColumn}' not found`);
       col = Array.from(c as ArrayLike<number | null>, (v) => (v === null ? NaN : Number(v)));
+      // one value per row of newdata, as R's model frame (a short column gave offsets of 0: experiments/debug144-log.md M2)
+      if (col.length !== pm.n) throw new RangeError("variable lengths differ (found for '(offset)')");
     }
     const off = pm.offset.map((o, i) => ldexp(o + (col?.[i] ?? 0) + (extra?.[i] ?? 0), -k));
     eta = X.map((r, i) => {

@@ -12,6 +12,8 @@
 // residuals, effects Q'y and sums of squares in double-double on the columns kept (src/models/ddLeastSquares.ts), and
 // keeps what the analyses of variance need (the effects, the model matrix, the terms).
 
+// generated: na-normalize.mjs (import)
+import { naNumbers, naOptions } from "../internal/missing.js";
 import { pf1 } from "../distributions/f.js";
 import { pt1, qt1 } from "../distributions/t.js";
 import { chol2invColumns } from "../internal/scaledInverse.js";
@@ -22,7 +24,7 @@ import { maxOf } from "../internal/extremes.js";
 import { ddAdd, ddDiv, ddMul, ddMulNum, ddSub, type DD } from "../special/dd.js";
 import { ddLeastSquares, ddSqrt, ddSqrtWeights, ddSumSquares } from "./ddLeastSquares.js";
 import type { Sample } from "../htest/types.js";
-import { parseFormula } from "./formula.js";
+import { offsetVariables, parseFormula } from "./formula.js";
 import type { DataFrame } from "./modelFrame.js";
 import { design, type Design, type ModelMatrixOptions } from "./modelMatrix.js";
 import { attachFormulaInfo, formulaInfoOf, formulaModelInfo, isDataFrame, predictionMatrix, type FormulaModelInfo } from "./formulaPredict.js";
@@ -271,6 +273,9 @@ export function lm(formula: string, data: DataFrame, options?: LmFormulaOptions)
 export function lm(x: MatrixInput | Sample, y: Sample, options?: LmOptions): LmResult;
 export function lm(x: string | MatrixInput | Sample, y: DataFrame | Sample, options: LmOptions | LmFormulaOptions = {}): LmResult | LmFormulaResult {
   checkOptions(options, LM_KEYS, "lm"); // generated: option-keys.mjs
+  x = naNumbers(x); // generated: na-normalize.mjs
+  y = naNumbers(y); // generated: na-normalize.mjs
+  options = naOptions(options, ["weights"]); // generated: na-normalize.mjs
   if (typeof x === "string") {
     const parsed = parseFormula(x);
     const na = naActionOption((options as LmFormulaOptions).naAction, "lm");
@@ -532,7 +537,7 @@ function fitLmUnit(Xall: number[][], Yall: number[], Wall: number[] | undefined,
       return r === 0 ? [] : [{ w: W[k]!, r, a: Math.floor(Math.log2(Math.abs(r))) }];
     });
     if (terms.length > 0 && terms.every((t) => Number.isFinite(t.r))) {
-      const top = Math.max(...terms.map((t) => Math.log2(t.w) + 2 * t.a));
+      const top = maxOf(terms.map((t) => Math.log2(t.w) + 2 * t.a));
       const ks = 2 * Math.floor(Math.floor(top) / 2);
       let sum = 0;
       for (const t of terms) sum += ldexp(t.w, 2 * t.a - ks) * ldexp(t.r, -t.a) ** 2;
@@ -716,6 +721,7 @@ export function predict(
   warnings?: string[];
 } {
   checkOptions(options, PREDICT_KEYS, "predict"); // generated: option-keys.mjs
+  newdata = naNumbers(newdata); // generated: na-normalize.mjs
   let X: number[][];
   let offset: number[] | undefined;
   let frameWarnings: string[] = [];
@@ -724,6 +730,10 @@ export function predict(
     if (info === undefined) throw new TypeError("newdata as a data frame needs a fit from a formula");
     ({ x: X, offset, warnings: frameWarnings } = predictionMatrix(info, newdata));
   } else {
+    // a matrix has no values for the offset() terms, which R would evaluate on newdata: an error rather than dropping
+    // them (experiments/debug144-log.md M3)
+    const info = formulaInfoOf(fit);
+    if (info !== undefined && offsetVariables(info.rhs).length > 0) throw new TypeError("newdata must be a data frame for a fit with an offset term");
     const rows: number[][] =
       newdata.length > 0 && typeof newdata[0] !== "number"
         ? (newdata as MatrixInput).map((r) => Array.from(r))
