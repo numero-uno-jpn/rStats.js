@@ -7,6 +7,57 @@ While the version is 0.x, a minor release (0.y.0) may contain breaking changes;
 they are listed under **Breaking** for each release. From 1.0.0 the project follows
 [Semantic Versioning](https://semver.org/).
 
+## 1.44.2 - unreleased
+
+A debugging release of the readable output (`format`, `print`, `toBlocks`, the locales of `/locales`): no new
+functions. `format` is not compared with R string by string, so these faults had escaped the comparisons; they were
+found by a machine check of the dictionaries, by Jev (a judging model) over every value of the doc examples and about
+85 edge cases in the 8 languages, and by an independent review (experiments/format1442-log.md).
+
+### Changed results
+
+- The column names of the user's data are shown as they are: the results of `readCsv` and the other readers of `/io`,
+  `fromRows`, `toRows`, `merge`, `subset`, `rbind`/`cbind` of data frames, `pivotLonger`, `pivotWider`, `aggregate`,
+  `split`, `survSplit` and `tmerge` carry a mark (non-enumerable, invisible to `toEqual`, JSON and `Object.keys`), and
+  their columns are neither translated (a column `df` was 自由度 in Japanese, `p` a p-value) nor split into words
+  (`Sepal.Length` was "sepal length"), nor taken as row names (`names`, `levels`). `split`'s groups likewise.
+- A name in no dictionary is shown as it is (it was split into words, "residDf" → "resid df"); every property that the
+  doc examples show has a label in the 8 languages (about 470 were English in every language: glmAnova's Deviance and
+  Resid. Df, silhouette's sil width and neighbor, mediate's ACME, balTab's treated, ...). R's names of statistics and
+  symbols (t, df, X-squared, P, STATISTIC, PVAL, dof) stay as they are; worded names are translated (number of successes,
+  num df).
+- A test with two parameters names them one by one, as R: `num df = 4, denom df = 4` (it was `num df,denom df = 4, 4`).
+- Aliased coefficients show NA, as R (NaN).
+- `emmSummary` with a model variable named as one of its columns (`df`, `SE`, `p.value`, ...) is an error: the variable
+  was overwritten by the column.
+- `rma` with a moderator given as a vector names its coefficient "mods", as metafor (it was "").
+- `localeEn()`, `localeJa()` and the locales of `/locales` return copies: editing one no longer changes the library's
+  words. A locale of one's own may leave out `labels`, `messages` or `terms`.
+
+### Fixed
+
+- `emmeans(fit, "pairwise ~ g")` (the means and the contrasts) was formatted as an empty string; each part is now shown
+  under its name.
+- Contingency tables (`xtabs`, `propTable`, `addmargins`, `marginTable`) and `tapply`'s arrays were shown without their
+  level names, and without their values past four (`addmargins` showed no count at all); they are tables as in R.
+- Matrices given as `{ rows, columns, values }` (`rlmSummary`, `rlmVcov`, the `confint` of polr and nls) were shown
+  numbered [1,], [,1] without their names; a result shown as a table alone lost its warnings.
+- A matrix named `P` that is not p-values (kalmanLike's covariance) was labelled "p-value" and could be printed as
+  "< 0.0001": p-values are formatted so only when every value is in [0, 1].
+- medpolish's row effects, column effects and trace were joined in one table when they had one length.
+- An alternative other than two.sided, less and greater (jonckheereTest's increasing) printed a dictionary key.
+- 9999.7 was printed as `1.000e+4`; CJK extension characters, emoji and combining marks misaligned tables; a line break
+  in a cell broke the table (now `\n` in text, `<br>` in Markdown); `prop 3` and the word `parameter` were English;
+  a one-column data frame named `warnings` was shown twice; `resolveText({ msg: "toString" })` threw.
+- Label collisions after the new dictionary entries were checked: `margin` (a test's margin), `within` and `between`
+  (subjects), `fn` (kept as coords' abbreviation).
+
+### Not changed
+
+- `wilcox.test`'s exact conditional interval with ties keeps its achieved level (R018, PR#19404): the maintainer's
+  answer explains the reported example, but in x = (1, 2, 2, 4), y = (2, 3, 5, 5) R still reports 1 where the original
+  data's null distribution gives 2/70 beyond the ends (docs/differences-from-r.md, experiments/r018-144).
+
 ## 1.44.1 - 2026-12-12
 
 A debugging release: no new functions. Bugs that the comparisons with R did not catch, found by independent reviews

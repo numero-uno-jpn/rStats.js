@@ -178,11 +178,11 @@ describe("families", () => {
 
 // The edges of the numbers shown (HANDOFF's C, 2026-12-10, session 68)
 describe("format: the edges of the numbers", () => {
-  it("keeps the other rows of a coefficient table with an aliased coefficient (its row empty)", () => {
+  it("keeps the other rows of a coefficient table with an aliased coefficient (its row NA, as R; NaN before 1.44.2)", () => {
     const s = format(lm("y ~ x1 + x2", { y: [1, 3, 2, 5, 4, 7], x1: [1, 2, 3, 4, 5, 6], x2: [2, 4, 6, 8, 10, 12] }));
     expect(s).toMatch(/estimate\s+standard error\s+t value\s+p-value/);
     expect(s).toMatch(/x1\s+1\.029\s+0\.2624\s+3\.92\s+0\.01725/);
-    expect(s).toMatch(/x2\s+NaN\s+NaN\s+NaN\s+NaN/);
+    expect(s).toMatch(/x2\s+NA\s+NA\s+NA\s+NA$/m);
   });
   it("writes a p-value below the floor as \"p-value < 0.0001\", not \"= <\" (English and Japanese)", () => {
     const t = chisqTest([[1000, 10], [10, 1000]]);

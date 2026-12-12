@@ -56,8 +56,10 @@ export function resolve(t: Text, locale: FormatLocale): string {
   if ("label" in t) return label(t.label, locale);
   if ("term" in t) return resolveTerm(t.term, locale);
   if ("join" in t) return t.join.map((x) => resolve(x, locale)).join(t.sep);
-  if ("explain" in t) return locale.explain?.[t.family]?.[t.explain] ?? en.explain?.[t.family]?.[t.explain] ?? "";
-  const template = locale.messages[t.msg] ?? en.messages[t.msg] ?? t.msg;
+  // (own keys only, as for labels and terms: { msg: "toString" } found the prototype's function; 1.44.2)
+  const own = <T>(d: Readonly<Record<string, T>> | undefined, k: string): T | undefined => (d !== undefined && Object.hasOwn(d, k) ? d[k] : undefined);
+  if ("explain" in t) return own(own(locale.explain, t.family), t.explain) ?? own(own(en.explain, t.family), t.explain) ?? "";
+  const template = own(locale.messages, t.msg) ?? own(en.messages, t.msg) ?? t.msg;
   return template.replace(/\{(\w+)\}/g, (m, k: string) => (t.params?.[k] !== undefined ? resolve(t.params[k]!, locale) : m));
 }
 
@@ -66,7 +68,11 @@ export function displayWidth(s: string): number {
   let w = 0;
   for (const ch of s) {
     const c = ch.codePointAt(0)!;
+    // (combining marks, zero-width characters and variation selectors take no column; 1.44.2)
+    if ((c >= 0x0300 && c <= 0x036f) || (c >= 0x200b && c <= 0x200f) || (c >= 0xfe00 && c <= 0xfe0f) || (c >= 0x1ab0 && c <= 0x1aff) || (c >= 0x20d0 && c <= 0x20ff)) continue;
     const wide =
+      (c >= 0x1f300 && c <= 0x1f64f) || (c >= 0x1f680 && c <= 0x1f6ff) || (c >= 0x1f900 && c <= 0x1faff) ||
+      (c >= 0x20000 && c <= 0x3fffd) ||
       (c >= 0x1100 && c <= 0x115f) ||
       (c >= 0x2e80 && c <= 0xa4cf) ||
       (c >= 0xac00 && c <= 0xd7a3) ||
@@ -107,9 +113,11 @@ export function renderText(blocks: readonly Block[], locale: FormatLocale): stri
       }
       case "table": {
         if (b.title !== undefined) out.push(r(b.title));
-        const head = b.columns.map(r);
-        const cells = b.cells.map((row) => row.map(r));
-        const names = (b.rowNames ?? []).map(r);
+        // (a line break in a cell or a name, from the data, is written "\\n": the table keeps one line per row; 1.44.2)
+        const one = (t: Text): string => r(t).replace(/\r\n|\r|\n/g, "\\n");
+        const head = b.columns.map(one);
+        const cells = b.cells.map((row) => row.map(one));
+        const names = (b.rowNames ?? []).map(one);
         const nw = Math.max(0, maxOf(names.map(displayWidth)));
         const widths = head.map((h, j) => Math.max(displayWidth(h), maxOf(cells.map((row) => displayWidth(row[j] ?? "")))));
         const line = (first: string, cols: string[]): string =>
@@ -131,7 +139,8 @@ export function renderText(blocks: readonly Block[], locale: FormatLocale): stri
 
 export function renderMarkdown(blocks: readonly Block[], locale: FormatLocale): string {
   const r = (t: Text): string => resolve(t, locale);
-  const cell = (s: string): string => s.replace(/\|/g, "\\|");
+  // (a line break would end the table's row: <br>, as Markdown tables write it; 1.44.2)
+  const cell = (s: string): string => s.replace(/\|/g, "\\|").replace(/\r\n|\r|\n/g, "<br>");
   const out: string[] = [];
   for (const b of blocks.filter((x) => !(x.type === "note" && x.developer === true))) {
     switch (b.type) {

@@ -3,6 +3,7 @@
 // results: any value can be formatted, and a layout that fails on an unexpected value falls back to the generic walk.
 // Written for rStats.js (no ported code).
 import { withoutStateFields } from "../internal/fitState.js";
+import { isMarkedData, markData } from "../internal/dataMark.js";
 import type { Block } from "./ir.js";
 import { FAMILIES, htestExplanations } from "./families.js";
 import { generic, LIST_KEYS, matrixBlock, objectTable, rowsBlock } from "./generic.js";
@@ -15,7 +16,8 @@ const TOP_ROWS = 50;
 
 export function walk(x0: unknown, o: WalkOptions): Block[] {
   const ctx = makeCtx(o);
-  const x = x0 instanceof Map ? Object.fromEntries(x0) : x0 instanceof Set ? Array.from(x0) : x0;
+  // (a Map's keys are data, as split()'s groups: shown as they are)
+  const x = x0 instanceof Map ? markData(Object.fromEntries(x0)) : x0 instanceof Set ? Array.from(x0) : x0;
   if (isMatrix(x)) return [matrixBlock(x, undefined, undefined, ctx)];
   if (isNumArray(x)) return [{ type: "line", text: Array.from(x, ctx.num).join("  ") }];
   if (Array.isArray(x)) {
@@ -26,8 +28,11 @@ export function walk(x0: unknown, o: WalkOptions): Block[] {
   ctx.seen.add(x);
   // the layouts and tables see the result without its fields of state (src/internal/fitState.ts), as before they were
   // fields
-  return walkObject(withoutStateFields(x), o, ctx);
+  return walkObject(stateless(x), o, ctx);
 }
+
+/** The result without its fields of state; the user's data as it is (a column may have a state field's name) */
+const stateless = (x: Obj): Obj => (isMarkedData(x) ? x : withoutStateFields(x));
 
 function walkObject(x: Obj, o: WalkOptions, ctx: Ctx): Block[] {
   // a table on its own (a data frame, an analysis-of-variance table, a named matrix)
@@ -38,7 +43,7 @@ function walkObject(x: Obj, o: WalkOptions, ctx: Ctx): Block[] {
     for (const k of LIST_KEYS) {
       const v = x[k];
       const items = Array.isArray(v) ? v.filter((w): w is string => typeof w === "string" && w !== "") : typeof v === "string" && v !== "" ? [v] : [];
-      if (items.length > 0 && !isTableColumn(x, k)) lists.push({ type: "list", title: { label: k }, items });
+      if (items.length > 0 && !inTable(t, k)) lists.push({ type: "list", title: { label: k }, items });
     }
     return [...limitRows(t, o.full), ...lists];
   }
@@ -66,7 +71,7 @@ function walkObject(x: Obj, o: WalkOptions, ctx: Ctx): Block[] {
     return parts.flatMap((k): Block[] => {
       const v = x[k] as Obj;
       ctx.seen.add(v);
-      return [{ type: "fields", title: { label: k }, rows: [] }, ...walkObject(withoutStateFields(v), o, ctx)];
+      return [{ type: "fields", title: isMarkedData(x) ? k : { label: k }, rows: [] }, ...walkObject(stateless(v), o, ctx)];
     });
   }
   return generic(x, new Set(), ctx, { brief: false, depth: 0 });
@@ -75,7 +80,7 @@ function walkObject(x: Obj, o: WalkOptions, ctx: Ctx): Block[] {
 /** Whether v is a result that a layout of its own shows (a family's, or a table's) */
 function isResult(v: unknown, ctx: Ctx): boolean {
   if (!isObj(v) || ctx.seen.has(v)) return false;
-  const y = withoutStateFields(v);
+  const y = stateless(v);
   if (objectTable(y, ctx) !== undefined) return true;
   return FAMILIES.some((f) => {
     try {
@@ -104,9 +109,7 @@ function moveNoteLast(blocks: Block[]): Block[] {
   return [...blocks.filter((b) => !notes.includes(b)), ...notes];
 }
 
-/** Whether property k of x is one of the columns of a table given by columns (a column named "warnings" is data) */
-function isTableColumn(x: Obj, k: string): boolean {
-  const v = x[k];
-  if (!Array.isArray(v)) return false;
-  return Object.entries(x).some(([j, w]) => j !== k && (Array.isArray(w) || ArrayBuffer.isView(w)) && (w as ArrayLike<unknown>).length === v.length);
+/** Whether the table shows property k as a column (a column "warnings" of the data is the data's) */
+function inTable(t: Extract<Block, { type: "table" }>, k: string): boolean {
+  return t.columns.some((c) => c === k || (typeof c === "object" && "label" in c && c.label === k));
 }

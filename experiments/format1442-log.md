@@ -99,3 +99,27 @@
   3 次元以上は 1 セル 1 行)。他の低いもの (乱数の種の整数、Map、空のデータ) は要約の側の偽の警報。
 - 道具: make_trial_b.py・run_b.py・values.jsonl・trial-b*.jsonl・full-b*.jsonl。
 - Jev の費用の合計: (a) 376 万 + (b) 試走 17 万 + 全件 45 万 = 約 438 万入力トークン (計画の見積もり約 400 万)。
+
+## C. /format の独立レビュー (2026-12-12、エージェント約 17 万 token)
+- 報告 experiments/format1442-review.md: 確認済み 18 件 (高 4・中 5・低 9)。入力の書き換え・循環・遅さ・辞書の鍵の欠けは問題なし。
+- 直したもの (すべて試験は test/format1442.test.ts、旧コードで落ち新コードで通るのを確認):
+  - F01・F02: 印のあるデータでは NAME_ARRAYS (names・levels など) の列を行名にしない、状態の欄を除く処理をしない (除くと印も消えていた)。
+  - F03: Map (split の群) は印のあるデータとして、鍵を名前のまま (generic の入れ子のオブジェクトの見出しも)。
+  - F04: emmSummary で格子の変数が要約の列 (emmean・SE・df・lower.CL・p.value など) と同じ名前ならエラー (黙って上書き
+    していた。名前を変えると plot/emmeans.ts の読み手が壊れるので、名前は変えない)。
+  - F05: 分割表 { counts, dim, names, levels } を rArray に (2 次元は「g \ status」の見出しで R と同じ並び)。
+  - F06: two.sided・less・greater 以外の対立仮説は新しい文 alternative.other.plain (8 言語) と term (increasing・
+    decreasing を 7 言語に)。
+  - F07: 自作の locale の欠けた部分は空に (completeLocale)。F08: localeEn() などは複製を返す (copyLocale)。F16: 文と説明も
+    自分のキーだけを引く。
+  - F09: medpolish に専用の表示 (並列の列の規則で行の効果・列の効果・反復の履歴が 1 つの表になっていた)。
+  - F10: toPrecision の繰り上がりの指数表記 (9999.7 → 1.000e+4) を普通の数に。F11: 表示幅に拡張漢字・絵文字 (2)・結合文字
+    (0)。F12: 表のセルの改行は文字の表で「\n」、Markdown で <br>。
+  - F13・F14: term "prop {n}" と "parameter" を 7 言語に。F15: 表に列として出た warnings などを一覧に重ねて出さない。
+  - F17: 一次従属の係数の行は NA (R と同じ。NaN だった)。test/format.test.ts の期待も NA に。
+  - F18: rma の調整変数をベクトルで渡したときの名前は "mods" (metafor の公開の出力で確かめた:
+    experiments/format1442-f18-probe.R・.txt。行列の名前のない列は今のまま)。
+- 台帳に FM8〜FM15。
+- 手引き 12 章の toBlocks の例 (英日) を新しい形に (統計量と母数の名前が term)。
+- 注意: zsh では `$files` が 1 語のまま渡る。ファイルの一覧は xargs で渡す (E1 の後の「データ操作と /io の試験」は
+  実はファイル指定が効かず全体が流れていた。結果は全体の試験として有効)。

@@ -10,7 +10,7 @@
 import { STATE_FIELDS } from "../internal/fitState.js";
 import type { Block, Text } from "./ir.js";
 import { type Ctx, type Obj, columnTable, isBoolArray, isMatrix, isNumArray, isObj, isPName, isScalar, isStrArray, namedMatrix, namesByLength, NAME_ARRAYS, sameArray, scalarText } from "./shape.js";
-import { isMarkedData } from "../internal/dataMark.js";
+import { isMarkedData, markData } from "../internal/dataMark.js";
 
 type TableBlock = Extract<Block, { type: "table" }>;
 
@@ -43,7 +43,12 @@ export function generic(x: Obj, used: ReadonlySet<string>, ctx: Ctx, g: GenericO
   const shownScalars = new Map<string, unknown>();
   const shownArrays: ArrayLike<number>[] = [];
   const done = new Set<string>(used);
-  const names = namesByLength(x);
+  // (the keys of the user's data, and of a Map such as split()'s groups, are its names: shown as they are, and no
+  // column of it names the others; 1.44.2)
+  const dataNames = isMarkedData(x);
+  const names = dataNames ? new Map<number, { key: string; names: string[] }>() : namesByLength(x);
+  const name = (k: string): Text => (dataNames ? k : { label: k });
+  const titled = <T extends Block>(b: T): T => (dataNames && "title" in b ? { ...b, title: (b as { title?: Text }).title === undefined ? undefined : name((b as { title: { label?: string } }).title.label ?? "") } : b);
   const showAll = o.full;
   const room = (n: number): boolean => showAll || n <= MAX_ROWS;
 
@@ -112,13 +117,13 @@ export function generic(x: Obj, used: ReadonlySet<string>, ctx: Ctx, g: GenericO
       continue;
     }
     try {
-      const v = v0 instanceof Map ? Object.fromEntries(v0) : v0 instanceof Set ? Array.from(v0) : v0;
+      const v = v0 instanceof Map ? markData(Object.fromEntries(v0)) : v0 instanceof Set ? Array.from(v0) : v0;
       // scalars
       if (isScalar(v) || typeof v === "bigint") {
         const alias = ALIASES[k];
         if (alias !== undefined && shownScalars.has(alias) && shownScalars.get(alias) === v) continue;
         if (g.brief && g.depth === 0 && typeof v === "string" && v.length > 80) continue;
-        fields.push({ label: { label: k }, value: typeof v === "string" ? { term: v } : scalarText(v, ctx) });
+        fields.push({ label: name(k), value: typeof v === "string" ? { term: v } : scalarText(v, ctx) });
         shownScalars.set(k, v);
         continue;
       }
@@ -130,7 +135,7 @@ export function generic(x: Obj, used: ReadonlySet<string>, ctx: Ctx, g: GenericO
         if ((room(r) && c <= 12 && !g.brief) || showAll) {
           const rn = explicitNames(x, "rowNames", r) ?? names.get(r)?.names;
           const cn = explicitNames(x, "colNames", c) ?? (r === c ? rn : undefined) ?? names.get(c)?.names;
-          tables.push(matrixBlock(v, rn, cn, ctx, k));
+          tables.push(titled(matrixBlock(v, rn, cn, ctx, k)));
         } else hidden.push(k);
         continue;
       }
@@ -138,27 +143,28 @@ export function generic(x: Obj, used: ReadonlySet<string>, ctx: Ctx, g: GenericO
       if (isNumArray(v)) {
         if (shownArrays.some((a) => sameArray(a, v))) continue;
         shownArrays.push(v);
-        if ((v.length <= SHORT && !(g.brief && v.length > 4)) || showAll) fields.push({ label: { label: k }, value: Array.from(v, ctx.num).join(", ") });
+        if ((v.length <= SHORT && !(g.brief && v.length > 4)) || showAll) fields.push({ label: name(k), value: Array.from(v, ctx.num).join(", ") });
         else hidden.push(k);
         continue;
       }
       if (Array.isArray(v) && v.every((y) => y === null || isScalar(y))) {
-        if (v.length <= SHORT || showAll) fields.push({ label: { label: k }, value: { join: v.map((y) => scalarText(y, ctx)), sep: ", " } });
+        if (v.length <= SHORT || showAll) fields.push({ label: name(k), value: { join: v.map((y) => scalarText(y, ctx)), sep: ", " } });
         else hidden.push(k);
         continue;
       }
       // arrays of row objects
       if (Array.isArray(v) && v.every(isObj)) {
-        if (room(v.length) && (!g.brief || v.length <= 6 || showAll) && (g.depth === 0 || showAll)) tables.push(rowsBlock(v as Obj[], ctx, k));
+        if (room(v.length) && (!g.brief || v.length <= 6 || showAll) && (g.depth === 0 || showAll)) tables.push(titled(rowsBlock(v as Obj[], ctx, k)));
         else hidden.push(k);
         continue;
       }
       if (isObj(v)) {
         if (ctx.seen.has(v)) {
-          fields.push({ label: { label: k }, value: "<circular>" });
+          fields.push({ label: name(k), value: "<circular>" });
           continue;
         }
-        const t = objectTable(v, ctx, k);
+        const t0 = objectTable(v, ctx, k);
+        const t = t0 === undefined ? undefined : titled(t0);
         if (t !== undefined) {
           if ((room(t.cells.length) && (!g.brief || t.cells.length <= 8) && (g.depth === 0 || showAll)) || showAll) tables.push(t);
           else hidden.push(k);
@@ -172,8 +178,8 @@ export function generic(x: Obj, used: ReadonlySet<string>, ctx: Ctx, g: GenericO
           ctx.seen.delete(v);
           if (sub.length > 0) {
             const first = sub[0]!;
-            if (first.type === "fields" && first.title === undefined) tables.push({ ...first, title: { label: k } }, ...sub.slice(1));
-            else tables.push({ type: "fields", title: { label: k }, rows: [] }, ...sub);
+            if (first.type === "fields" && first.title === undefined) tables.push({ ...first, title: name(k) }, ...sub.slice(1));
+            else tables.push({ type: "fields", title: name(k), rows: [] }, ...sub);
           }
         } else hidden.push(k);
         continue;
@@ -262,7 +268,8 @@ export function objectTable(v: Obj, ctx: Ctx, title?: string): TableBlock | unde
   if (m !== undefined) return { ...matrixBlock(m.rows, m.rowNames, m.colNames, ctx), ...(t !== undefined && { title: t }) };
   const cols = columnTable(v);
   if (cols !== undefined && cols.keys.some((k) => isNumArray(v[k]) || isStrArray(v[k]))) {
-    const names = namesByLength(v).get(cols.n);
+    // (in the user's data a column "names" or "levels" is a column, not the row names; 1.44.2)
+    const names = isMarkedData(v) ? undefined : namesByLength(v).get(cols.n);
     const keys = names !== undefined ? cols.keys.filter((k) => k !== names.key) : cols.keys;
     if (keys.length === 0) return undefined;
     return columnsBlock(v, keys, cols.n, names?.names, ctx, t);

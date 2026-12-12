@@ -9,7 +9,9 @@ export function formatNumber(x: number, digits = 4): string {
   if (Number.isInteger(x) && Math.abs(x) < 1e15) return String(x);
   const a = Math.abs(x);
   if (a >= 1e-4 && a < 1e6) {
-    const s = a >= 10 ** digits ? String(Math.round(x)) : trimZeros(x.toPrecision(digits));
+    // (toPrecision writes a value that rounds up to 10^digits in exponent form, 9999.7 -> "1.000e+4": as a plain number)
+    const p = x.toPrecision(digits);
+    const s = a >= 10 ** digits ? String(Math.round(x)) : p.includes("e") ? String(Number(p)) : trimZeros(p);
     // rounded up to 1e6 (999999.7): written as the numbers from 1e6 are ("1e+06", not "1000000")
     if (Math.abs(Number(s)) < 1e6) return s;
   }

@@ -1282,6 +1282,11 @@ function summaryOf(fn: string, grid: EmmGrid, options: EmmSummaryOptions): EmmSu
     data[v.name] = col;
   }
   const estCol = back ? grid.invLabel : grid.estName;
+  // (a variable with the name of one of the summary's columns would be overwritten by it in `data`, and the readers of
+  // the summary would take one for the other: an error, 1.44.2. R's data frame keeps both columns under one name)
+  const own = [estCol, "SE", "df", "lower.CL", "upper.CL", "asymp.LCL", "asymp.UCL", "null", "t.ratio", "z.ratio", "p.value"];
+  const clash = grid.variables.map((v) => v.name).find((name) => own.includes(name));
+  if (clash !== undefined) throw new RangeError(`emmSummary: the variable '${clash}' has the name of a column of the summary; rename it in the data`);
   const backEst = (x: number, i: number): number => (!back ? x : bias === undefined ? tran!.linkinv(x) : bias.value(x, i));
   data[estCol] = est.map(backEst);
   data.SE = se.map((s, i) => (!back ? s : s * Math.abs(bias === undefined ? tran!.muEta(est[i]!) : bias.slope(est[i]!, i))));

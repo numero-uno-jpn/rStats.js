@@ -757,6 +757,8 @@ const messages: Record<string, string> = {
   rotation: "Rotation:",
   noteLine: "NOTE: {note}",
   moreRows: "… {n} more rows",
+  // (1.44.2: an alternative other than two.sided, less and greater: the term as it is)
+  "alternative.other.plain": "alternative hypothesis: {alt}",
 };
 
 /** English: the default locale, and the fallback of the others */
@@ -787,5 +789,24 @@ export const en: FormatLocale = { tag: "en", labels, messages, terms: {}, explai
  * @category Output
  */
 export function localeEn(): FormatLocale {
-  return en;
+  return copyLocale(en);
+}
+
+/** A fresh copy of a dictionary and of its parts: a locale of one's own may start from one and change it without
+ * changing the library's words (before 1.44.2 localeEn() and the others returned the library's own objects) */
+export function copyLocale(l: FormatLocale): FormatLocale {
+  return {
+    ...l,
+    labels: { ...l.labels },
+    messages: { ...l.messages },
+    terms: { ...l.terms },
+    ...(l.explain !== undefined && { explain: Object.fromEntries(Object.entries(l.explain).map(([k, v]) => [k, { ...v }])) }),
+  };
+}
+
+/** A locale with its missing parts empty: a locale of one's own may give only some of labels, messages and terms */
+export function completeLocale(l: FormatLocale): FormatLocale {
+  const p = l as Partial<FormatLocale>;
+  if (p.labels !== undefined && p.messages !== undefined && p.terms !== undefined) return l;
+  return { ...l, labels: p.labels ?? {}, messages: p.messages ?? {}, terms: p.terms ?? {} };
 }

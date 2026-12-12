@@ -1,6 +1,7 @@
 // Japanese words for format() and print(), with the terms of docs/ja/api-glossary.md (personal names in Latin letters,
 // "p 値" with a space). Written for rStats.js (no ported code).
 import type { FormatLocale } from "./locale.js";
+import { copyLocale } from "./locale.js";
 
 const labels: Record<string, string> = {
   pValue: "p 値",
@@ -751,6 +752,8 @@ const messages: Record<string, string> = {
   rotation: "回転:",
   noteLine: "注: {note}",
   moreRows: "… ほか {n} 行",
+  // (1.44.2: an alternative other than two.sided, less and greater: the term as it is)
+  "alternative.other.plain": "対立仮説: {alt}",
 };
 
 /** The common method names and names of estimates of the tests (the English strings the results carry) */
@@ -976,6 +979,10 @@ const terms: Record<string, string> = {
   "denom df": "分母の自由度",
   "time base": "時間の基準",
   statistic: "統計量",
+  increasing: "増加",
+  decreasing: "減少",
+  "prop {n}": "比率 {n}",
+  parameter: "パラメータ",
 };
 
 /** Japanese (import it and pass `{ locale: ja }` to format or print) */
@@ -1005,5 +1012,5 @@ const ja: FormatLocale = { tag: "ja", labels, messages, terms, explain };
  * @category Output
  */
 export function localeJa(): FormatLocale {
-  return ja;
+  return copyLocale(ja);
 }
