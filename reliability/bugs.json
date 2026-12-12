@@ -880,6 +880,56 @@
    "area": "mixed",
    "en": "`lmerAnova` and `clmAnova` (Types II and III) used another rule than lmerTest for which terms contain a term, so a model whose larger term held a variable without its own margin (`y ~ x + f:x`, `y ~ h + h:f`, `y ~ h + h:x:f`) silently got other F or Chisq values; lmerTest counts only the variables coded by contrasts",
    "ja": "`lmerAnova` と `clmAnova` (Type II・III) の「ある項を含む項」の規則が lmerTest と違い、大きい項が周辺の項のない変数を含むモデル (`y ~ x + f:x`、`y ~ h + h:f`、`y ~ h + h:x:f`) で黙って別の F・Chisq を返した。lmerTest は対比で符号化された変数だけを数える"
+  },
+  {
+   "id": "RG1",
+   "since": "1.31.0",
+   "fixed": "1.44.3",
+   "severity": "medium",
+   "foundBy": "review",
+   "area": "regression",
+   "en": "`nls` with a self-starting model looked its starting values up by the parameters' names, not their position in the call (`SSlogis(x, a, m, s)` at another scale, `SSmicmen(conc, K, Vm)`, `SSasymp(t, a, b, c)`), and SSfol took Dose as its time with a fixed start for lCl: the fit failed where R fits",
+   "ja": "`nls` の自己開始モデルが開始値をパラメータの位置ではなく名前で引いた (尺度の違う `SSlogis(x, a, m, s)`、`SSmicmen(conc, K, Vm)`、`SSasymp(t, a, b, c)`)。SSfol は Dose を時間とし、lCl の開始値が固定だった。R が当てはめる所で失敗した"
+  },
+  {
+   "id": "RG2",
+   "since": null,
+   "fixed": "1.44.3",
+   "severity": "medium",
+   "foundBy": "review",
+   "area": "regression",
+   "en": "`nls`: a missing (NaN, null) weight was an error; R drops the row as a missing value",
+   "ja": "`nls`: 欠損 (NaN・null) の重みがエラーだった。R は欠損値としてその行を落とす"
+  },
+  {
+   "id": "RG3",
+   "since": "1.14.0",
+   "fixed": "1.44.3",
+   "severity": "medium",
+   "foundBy": "review",
+   "area": "regression",
+   "en": "`multinomPredict` with newdata after a factor made in the formula (`y ~ factor(g)`) failed with \"object 'factor(g)' not found\"",
+   "ja": "`multinomPredict` が式の中で作った因子 (`y ~ factor(g)`) の後の newdata で \"object 'factor(g)' not found\" で失敗した"
+  },
+  {
+   "id": "RG4",
+   "since": "1.14.0",
+   "fixed": "1.44.3",
+   "severity": "low",
+   "foundBy": "review",
+   "area": "regression",
+   "en": "`multinom`: a response level whose rows all have weight 0 gave unbounded coefficients without a warning (nnet too); `multinomSummary`'s pseudo R² counted the rows of weight 0 in n",
+   "ja": "`multinom`: すべての行の重みが 0 の応答の水準で、係数が発散しても警告がなかった (nnet も同じ)。`multinomSummary` の擬似 R² の n が重み 0 の行を数えた"
+  },
+  {
+   "id": "RG5",
+   "since": "1.7.0",
+   "fixed": "1.44.3",
+   "severity": "low",
+   "foundBy": "review",
+   "area": "regression",
+   "en": "`nlsPredict` with newdata without a variable of the model returned NaN for every row instead of an error",
+   "ja": "`nlsPredict` がモデルの変数のない newdata にエラーでなくすべて NaN を返した"
   }
  ]
 }

@@ -23,7 +23,7 @@ R の誤りかどうかの判定・R やパッケージの作者への報告・�
 - [R の誤り](#r-bug) (117)
 - [R が失敗し、rStats.js は値を返す場合](#r-fails) (387)
 - [R が不正確で、rStats.js のほうが真値に近い場合](#r-inaccurate) (223)
-- [意図的な違い](#design-choice) (614)
+- [意図的な違い](#design-choice) (615)
 - [R に合わせた挙動](#matched) (49)
 - [対応していないもの](#unsupported) (34)
 - [補足](#note) (33)
@@ -1574,6 +1574,7 @@ rStats.js が意図して R と違う: 入出力、既定値、より厳しい�
 | D0743 | 1.14.0 |  | 分離したデータ (最大値が存在しない) では、R は最適化が止まったところで止まります。rStats.js は `converged: false` と警告 `fitted probabilities numerically 0 or 1 occurred: ...` を返します。係数は異なります。 | R: R 本体 |
 | D0744 | 1.14.0 | `multinomSummary` | `multinomSummary` には ReactiveStat が計算するものを加えています: Wald の p 値 2(1 − Φ(\|z\|))、オッズ比、擬似 R²。擬似 R² の null モデルは、モデルが使った行での切片だけの当てはめで、n はその行数です (ReactiveStat は応答のあるすべての行に当てはめ、`nrow(data)` で割るので、説明変数に欠測値があると異なります)。 |  |
 | D0745 | 1.14.0 | `setSeed` | `multinomPredict(type: "class")` は R と同じく同点を決めます (`max.col`: 相対 1e-5 以内、最初の後の同点ごとに一様乱数 1 つ)。そのため同じ `setSeed` の後では R と同じクラスになります。 | 乱数; R: R 本体 |
+| D1458 | 1.14.0 | `multinom` | `multinom` は、応答のある水準のすべての行の重みが 0 のとき "group ‘d’ has only rows of weight 0: its coefficients are not identified" と警告します。nnet はその水準を黙って残し、その水準の係数は確率 0 へ向かう方向のどこかで止まります (1.44.3、experiments/review1443-regression1.md の G5)。 | R: nnet |
 | D0761 | 1.17.0 | `df` | 式とデータフレームを受け取ります (`tobit(formula, data, { left, right, dist, df, weights })`)。t 分布の自由度は R と同じ `parms` か `df` で受けます (どちらか一方。`survreg` も同じです。R では `df =` はエラーになります)。結果は `survreg` のものに、式の係数名と打ち切りの件数を加えたものです。 |  |
 | D0764 | 1.17.0 | `survreg` | 位置・尺度の分布で、応答の大きさが 1 から遠い (2^±30 を超える) ときは、2 の冪で割って当てはめ、厳密に戻します。応答が 1e-150 程度のとき R の当てはめは正しく、`survreg` の反復は正しくありませんでした (R 自身の結果も、尺度をそろえた当てはめと 2e-7 ずれます)。1e150 程度では両方とも失敗します。 1.34.1 からは `survreg` 自身も、gaussian・logistic・t・extreme の応答の広がりが 2^±10 を超えるときは 2 の冪で割って当てはめます (反復は応答自身の対数尤度に対する R の規則で止めます)。約 2e4 からそれまでの当てはめは失敗しており、R は 1e5 から係数を落とします (D1015)。 gaussian の `tobit` で応答が 2^±31 (約 2e9、または 5e-10 未満) を超えると、R はもう要約を出しません ("This model has zero rank"。experiments/scalesilent-probe2-tobit)。 | R: R 本体 |
 | D0765 | 1.17.0 |  | 尤度は Fisher scoring で収束するまで最大化します。R の BFGS と scoring はその手前 (最大点から相対で 1e-7 程度) で止まるので、推定値とそれから求める値は R と 1e-6 程度で一致します。反復回数は rStats.js のものです。 | R: R 本体 |

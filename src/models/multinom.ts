@@ -300,6 +300,11 @@ function multinomFit(formula: string, data: DataFrame, options: MultinomOptions 
   const y = codes.map((c) => remap[c]!);
   const K = levels.length;
   if (K < 2) throw new RangeError("need two or more classes to fit a multinom model");
+  // a level whose rows all have weight 0 is kept (as nnet), but its coefficients have no maximum: the fit stops
+  // anywhere along a direction towards probability 0 (1.44.3: no warning; nnet gives none either)
+  for (let k = 0; k < K; k++) {
+    if (!y.some((c, i) => c === k && weights[i]! > 0)) warnings.push(`group ‘${levels[k]}’ has only rows of weight 0: its coefficients are not identified`);
+  }
   const x = d.x;
   if (x.some((row) => row.some((v) => !Number.isFinite(v)))) throw new RangeError("NA/NaN/Inf in the model matrix");
   const p = x[0]?.length ?? 0;
@@ -454,14 +459,15 @@ export interface MultinomSummaryResult {
  * Summary of a multinomial logistic regression: Wald tests of the coefficients, odds ratios and pseudo R². Equivalent
  * to `nnet::summary.multinom()` in R. The call followed is `summary(fit, Wald.ratios = TRUE)`, with the p-values, odds
  * ratios and pseudo R² as ReactiveStat computes them (the null model `multinom(y ~ 1)` on the same rows, n the number
- * of rows).
+ * of rows of positive weight).
  * @category Regression
  */
 export function multinomSummary(fit: MultinomResult): MultinomSummaryResult {
   const { coefficients, se } = fit;
   const zValue = coefficients.map((row, k) => row.map((c, j) => c / se[k]![j]!));
   const nullFit = unreported(() => multinomNull(fit));
-  const n = fit.n, ll = fit.logLik, l0 = nullFit;
+  // n: the rows the model uses, those of positive weight (1.44.3: the rows of weight 0 were counted, D0744)
+  const n = fit.model.weights.filter((w) => w > 0).length, ll = fit.logLik, l0 = nullFit;
   // -expm1: 1 - exp(x) loses every digit when x is tiny (weights near 1e-200 give a log-likelihood near 1e-198)
   const coxSnell = -Math.expm1((2 / n) * (l0 - ll));
   return reported("multinomSummary", {
@@ -586,6 +592,9 @@ export function multinomPredictRows(fit: MultinomResult, options: MultinomPredic
     if (dataRowCount(data, model.predictorVariables) === undefined) throw new TypeError("cannot determine the number of rows in newdata");
     for (const [name, levels] of Object.entries(model.factorLevels)) {
       const column = data[name];
+      // a factor made in the formula (`factor(g)`) is not a column of newdata: the design evaluates it (1.44.3: an
+      // error, "object 'factor(g)' not found")
+      if (column === undefined && !/^[A-Za-z.][A-Za-z0-9._]*$/.test(name)) continue;
       if (column === undefined) throw new RangeError(`object '${name}' not found`);
       for (const raw of column) {
         if (raw === null || (typeof raw === "number" && Number.isNaN(raw))) continue;

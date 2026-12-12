@@ -84,3 +84,26 @@
   台帳 MX7 (0.14.0 から、高)。
 - e5 は統計の原理から来る規則ではなく、lmerTest の出力が示す規則 (仕様にそう書いた)。lmerTest の目的 (同じ表を出す) に
   合わせて真似る。外部の読み手は使っていない (出力だけで規則が決まった)。
+
+## 5. 回帰 (前半) (2026-12-12、セッション 78)
+- ユーザーの決定 (2026-12-12): 1.44.3 は公開せずに、独立レビューを回帰 → メタ分析まで続ける。
+- 回帰は約 1.5 万行あるので 2 つに分けた。前半: rq・nls・selfStart・rlm・glmNb・betareg・tobit・multinom (約 6700 行)。
+  後半の予定: clm・polr・gee・glmnet・aovTables・loglin・bradleyterry・mle。lm・glm は 1.44.1 の共通部のレビューと
+  1.42.1 の点検で済み。依頼文は briefs/debug/review-prompt.md の形 (R の公開の出力との比較を許す)、報告は
+  experiments/review1443-regression1.md。
+- 報告 (エージェント約 17 万 token): 確認済み 7 件・推定 1 件 (黙って誤る数は 0)。G1〜G4・G7 は R 4.6.2 と比較。私も全件を再現。
+- 修正 (test/regression1443.test.ts、修正前のコードで 7 件とも落ちる):
+  - G1: 自己開始の開始値を、パラメータの名前でなく SS の呼び出しの中の位置で (nls.ts の selfStartCall: 位置ごとの R の
+    文書の名前に対応づける)。`SSlogis(x, a, m, s)` (×1000)・`SSmicmen(conc, V, Km)`・`SSmicmen(conc, K, Vm)`・
+    `SSasymp(t, a, b, c)`・`SSfpl(x, lo, hi, m, s)` が R と一致。
+  - G2: x は SS の入力の列 (SSfol は 2 つ目の時間)。SSfol の lCl の開始値は lKe・lKa の開始値の下での最小二乗の尺度
+    (Dose と応答の単位に従う)。Dose 0.402・402、時間 ×60 が R と一致。
+  - G3: nls の欠損の重み (NaN・null) はその行を欠損として落とす (R の na.omit)。負・無限はエラーのまま。
+  - G4: multinomPredict の newdata で、式の中の因子 (`factor(g)`) は列の有無を確かめず design に評価させる (新しい水準・
+    欠けた列はこれまでどおりエラー)。
+  - G5: すべての行の重みが 0 の応答の水準に警告 (nnet は無言、D1458 design-choice)。
+  - G6: nlsPredict でモデルの変数が newdata にないときエラー (すべて NaN だった)。
+  - G8 (推定とされたもの): multinomSummary の擬似 R² の n を重みが正の行の数に (D0744 の「モデルが使った行」どおり)。
+  - G7 (port 以外の lower/upper はエラー、R は警告して無視) は D0401 で記録済みの設計なので直さない (一度直して戻した)。
+- TSDoc 2 か所と日本語版の訳、台帳 RG1〜RG5。M1 の試験の JSON の import に `with { type: "json" }` を足した (tsc の誤り、
+  vitest は通っていた)。

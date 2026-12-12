@@ -22,7 +22,7 @@ values give R's value, the true value where it was computed, and rStats.js's.
 - [Where R is in error](#r-bug) (117)
 - [Where R fails and rStats.js returns a value](#r-fails) (387)
 - [Where R is inaccurate and rStats.js is closer to the truth](#r-inaccurate) (223)
-- [Deliberate differences](#design-choice) (614)
+- [Deliberate differences](#design-choice) (615)
 - [Behaviour matched to R](#matched) (49)
 - [Not supported](#unsupported) (34)
 - [Notes](#note) (33)
@@ -1573,6 +1573,7 @@ rStats.js deliberately differs: interface, defaults, stricter checks, convention
 | D0743 | 1.14.0 |  | Separated data (the maximum does not exist): R stops where its optimiser stops; rStats.js reports `converged: false` with the warning `fitted probabilities numerically 0 or 1 occurred: ...`; the coefficients differ. | R: base R |
 | D0744 | 1.14.0 | `multinomSummary` | `multinomSummary` adds what ReactiveStat computes: the Wald p-values 2(1 − Φ(\|z\|)), the odds ratios and the pseudo R². The null model of the pseudo R² is the intercept-only fit on the rows the model uses, and n is their number (ReactiveStat fits it to every row with a response and divides by `nrow(data)`, which differs when a predictor has missing values). |  |
 | D0745 | 1.14.0 | `setSeed` | `multinomPredict(type: "class")` breaks ties as R (`max.col`: within 1e-5 relative, one uniform per tie after the first), so the classes are R's after the same `setSeed`. | Random numbers; R: base R |
+| D1458 | 1.14.0 | `multinom` | `multinom` warns "group ‘d’ has only rows of weight 0: its coefficients are not identified" when every row of a response level has weight 0. nnet keeps the level silently, and its coefficients for that level stop anywhere along a direction towards probability 0 (1.44.3; experiments/review1443-regression1.md, G5). | R: nnet |
 | D0761 | 1.17.0 | `df` | It takes a formula and a data frame (`tobit(formula, data, { left, right, dist, df, weights })`); the t distribution's degrees of freedom are `parms`, as R, or `df` (one of the two; so also in `survreg`; `df =` is an error in R). The result is `survreg`'s with the formula's coefficient names and the censoring counts. |  |
 | D0764 | 1.17.0 | `survreg` | A response far from 1 in size (beyond 2^±30) with a location-scale distribution is fitted divided by a power of 2 and scaled back exactly: for a response near 1e-150 R's fit is right and `survreg`'s iterations were not (R's own result there is 2e-7 from its scaled unscaled fit). Near 1e150 both fail. Since 1.34.1 `survreg` itself fits a gaussian, logistic, t or extreme-value response whose spread is beyond 2^±10 divided by a power of 2 (its iterations stopped by R's rule on the response's own log-likelihood): from about 2e4 its fit had failed, and R drops coefficients from 1e5 (D1015). A gaussian `tobit` whose response is beyond 2^±31 (about 2e9, or below 5e-10) already gets no summary from R ("This model has zero rank"; experiments/scalesilent-probe2-tobit). | R: base R |
 | D0765 | 1.17.0 |  | The likelihood is maximised by Fisher scoring to convergence; R's BFGS and scoring stop earlier, up to about 1e-7 relative from the maximum, so estimates and what is built on them agree with R's to about 1e-6. The iteration counts are rStats.js's. | R: base R |

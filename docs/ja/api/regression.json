@@ -3290,9 +3290,9 @@
     "ja": "境界付きアルゴリズムで使うパラメータの上限です。"
   },
   "NlsOptions.weights#summary": {
-    "hash": "aa7ec49f6268",
-    "en": "Non-negative observation weights, or the name of a data column.",
-    "ja": "0 以上の観測値の重み、またはデータ列の名前です。"
+    "hash": "29d5988e2e2d",
+    "en": "Non-negative observation weights, or the name of a data column. A missing weight (NaN, null) drops its row.",
+    "ja": "0 以上の観測値の重み、またはデータ列の名前です。欠損の重み (NaN、null) はその行を落とします。"
   },
   "NlsPredictOptions#summary": {
     "hash": "cb5b1547e06e",
@@ -5410,9 +5410,9 @@
     "ja": "多項ロジスティック回帰の予測です: 水準の確率、または最も確率の高い水準です。R の `nnet::predict.multinom()` と同等です。\n\n同点は R の `max.col` と同じく決めます: 行の最大値から相対 1e-5 以内の確率を同点とし、k 番目の同点の水準は k u < 1 のとき選び直します (u は {@link runif} の一様乱数で、最初の後の同点ごとに 1 つ)。そのため同じ `setSeed` の後では R と同じクラスになります。`newdata` の欠測のある行は、確率が NaN、クラスが `null` (R の NA) です。"
   },
   "multinomSummary#summary": {
-    "hash": "37926639bc88",
-    "en": "Summary of a multinomial logistic regression: Wald tests of the coefficients, odds ratios and pseudo R². Equivalent\nto `nnet::summary.multinom()` in R. The call followed is `summary(fit, Wald.ratios = TRUE)`, with the p-values, odds\nratios and pseudo R² as ReactiveStat computes them (the null model `multinom(y ~ 1)` on the same rows, n the number\nof rows).",
-    "ja": "多項ロジスティック回帰の要約です: 係数の Wald 検定、オッズ比、擬似 R² です。R の `nnet::summary.multinom()` と同等です。`summary(fit, Wald.ratios = TRUE)` の呼び方に従い、p 値・オッズ比・擬似 R² は ReactiveStat の計算と同じです (null モデル `multinom(y ~ 1)` は同じ行で当てはめ、n はその行数です)。"
+    "hash": "97cc09c5eb08",
+    "en": "Summary of a multinomial logistic regression: Wald tests of the coefficients, odds ratios and pseudo R². Equivalent\nto `nnet::summary.multinom()` in R. The call followed is `summary(fit, Wald.ratios = TRUE)`, with the p-values, odds\nratios and pseudo R² as ReactiveStat computes them (the null model `multinom(y ~ 1)` on the same rows, n the number\nof rows of positive weight).",
+    "ja": "多項ロジスティック回帰の要約です: 係数の Wald 検定、オッズ比、擬似 R² です。R の `nnet::summary.multinom()` と同等です。`summary(fit, Wald.ratios = TRUE)` の呼び方に従い、p 値・オッズ比・擬似 R² は ReactiveStat の計算と同じです (null モデル `multinom(y ~ 1)` は同じ行で当てはめ、n は重みが正の行の数です)。"
   },
   "multinomVcov#summary": {
     "hash": "70e2fc356daa",

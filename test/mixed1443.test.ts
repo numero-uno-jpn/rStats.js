@@ -5,7 +5,7 @@ import { confintLmer, glmer, glmerPredict, lmer, lmerPredict, simulateLmer } fro
 import { kenwardRoger } from "../src/entries/emmeans.js";
 import { lmerAnova } from "../src/entries/mixed.js";
 import { clm, clmAnova } from "../src/entries/regression.js";
-import fixtureJson from "./fixtures/m1443-containment.json";
+import fixtureJson from "./fixtures/m1443-containment.json" with { type: "json" };
 
 type ContainmentCase = { formula: string; model: "lmer" | "clm"; II: Record<string, number>; III: Record<string, number> };
 const fixture = fixtureJson as unknown as { sets: { source: string; data: Record<string, (string | number)[]>; cases: ContainmentCase[] }[] };
