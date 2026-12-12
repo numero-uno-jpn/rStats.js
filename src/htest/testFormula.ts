@@ -58,7 +58,35 @@ function splitTilde(formula: string): { lhs: string; rhs: string } | undefined {
   return at < 0 ? undefined : { lhs: formula.slice(0, at).trim(), rhs: formula.slice(at + 1) };
 }
 
-const PAIR = /^Pair\s*\(\s*([A-Za-z.][A-Za-z0-9._]*)\s*,\s*([A-Za-z.][A-Za-z0-9._]*)\s*\)$/;
+const NAME = /^[A-Za-z.][A-Za-z0-9._]*$/;
+
+/**
+ * The two arguments of `Pair(a, b)` on the left of a formula (names or expressions, split at the comma outside
+ * parentheses), or null when the left side is not a call of Pair(). 1.44.3 (T5): expressions such as
+ * `Pair(log(a), b)` as R takes them; the pattern took names only
+ */
+function pairArguments(lhs: string): [string, string] | null {
+  const open = /^Pair\s*\(/.exec(lhs);
+  if (open === null || !lhs.endsWith(")")) return null;
+  const inner = lhs.slice(open[0].length, -1);
+  let depth = 0;
+  let comma = -1;
+  for (let i = 0; i < inner.length; i++) {
+    const c = inner[i];
+    if (c === "(" || c === "[") depth++;
+    else if (c === ")" || c === "]") {
+      // the ) of Pair( closed before the end: not one call of Pair()
+      if (--depth < 0) return null;
+    } else if (c === "," && depth === 0) {
+      if (comma >= 0) return null;
+      comma = i;
+    }
+  }
+  if (depth !== 0 || comma < 0) return null;
+  const a = inner.slice(0, comma).trim();
+  const b = inner.slice(comma + 1).trim();
+  return a === "" || b === "" ? null : [a, b];
+}
 
 /** The data of a two-sample test's formula: one sample (`y ~ 1`), a pair (`Pair(a, b) ~ 1`) or two groups (`y ~ g`) */
 export type TwoSampleData =
@@ -78,12 +106,19 @@ const interceptOnly = (terms: Terms, rhsVariables: readonly string[]): boolean =
  */
 export function twoSampleData(formula: string, data: DataFrame, oneSample: boolean): TwoSampleData {
   const sides = splitTilde(formula);
-  const pair = sides === undefined ? null : PAIR.exec(sides.lhs);
+  const pair = sides === undefined ? null : pairArguments(sides.lhs);
   if (pair !== null) {
     const { terms, rhsVariables } = plainTerms(`~${sides!.rhs}`, data);
     if (!oneSample || !interceptOnly(terms, rhsVariables)) throw new TypeError(MISSING_OR_INCORRECT);
-    const frame = modelFrame(data, [pair[1]!, pair[2]!]);
-    return { kind: "paired", x: numericValues(frame.variables[0]!, pair[1]!), y: numericValues(frame.variables[1]!, pair[2]!) };
+    // 1.44.3 (T5): an expression is evaluated on the data as a variable of the formula, inside I() so that its
+    // operators are arithmetic (Pair(a - 1, b)); a name is the column itself, as before
+    const [a, b] = pair.map((e) => (NAME.test(e) ? e : `I(${e})`)) as [string, string];
+    const { data: fd, frame: fo } = plainTerms(`~ ${a} + ${b}`, data);
+    const label = (e: string): string => termsOf(parseFormula(`~ ${e}`), Object.keys(data)).variables[0]!;
+    const [la, lb] = [label(a), label(b)];
+    const frame = modelFrame(fd, la === lb ? [la] : [la, lb], fo);
+    const vb = frame.variables[la === lb ? 0 : 1]!;
+    return { kind: "paired", x: numericValues(frame.variables[0]!, pair[0]), y: numericValues(vb, pair[1]) };
   }
   const { terms, rhsVariables, data: fd, frame: fo } = plainTerms(formula, data);
   if (terms.response < 0) throw new TypeError(MISSING_OR_INCORRECT);
@@ -164,13 +199,19 @@ export function blockData(formula: string, data: DataFrame): number[][] {
   const one = (text: string): string => {
     const { terms, rhsVariables } = plainTerms(text, data);
     if (rhsVariables.length !== 1 || terms.terms.length !== 1) throw new TypeError(INCORRECT_BLOCKS);
+    // 1.44.3 (T3): the group and the block are names, as R requires (y ~ factor(w) | b is R's error; it failed here
+    // only as a column not found, and the calls of the whole formula are evaluated now)
+    if (!NAME.test(rhsVariables[0]!)) throw new TypeError(INCORRECT_BLOCKS);
     return rhsVariables[0]!;
   };
   const { terms } = plainTerms(`${sides.lhs} ~ 1`, data);
   const response = terms.variables[0]!;
   const groupName = one(`~${parts![0]!}`);
   const blockName = one(`~${parts![1]!}`);
-  const frame = modelFrame(data, [response, groupName, blockName], { dropUnusedLevels: true });
+  // 1.44.3 (T3): the calls of the whole formula (log(y) ~ w | b) evaluated on the data, as in the other formula forms;
+  // the frame was taken from the raw data, which has no column log(y)
+  const { data: fd, frame: fo } = plainTerms(`${sides.lhs} ~ (${parts![0]!}) + (${parts![1]!})`, data);
+  const frame = modelFrame(fd, [response, groupName, blockName], { ...fo, dropUnusedLevels: true });
   const values = numericValues(frame.variables[0]!, response);
   const group = groupFactor(frame.variables[1]!);
   const block = groupFactor(frame.variables[2]!);

@@ -13,7 +13,7 @@
 // made from R's output and the reports, not from R's source.
 
 // generated: na-normalize.mjs (import)
-import { naNumbers } from "../internal/missing.js";
+import { naNumber, naNumbers } from "../internal/missing.js";
 import { pt1, qt1 } from "../distributions/t.js";
 import { completePairs, dropNaN, ldexp, mean, pairedDifferences, satterthwaiteDfSe, scaleToUnit, variance } from "../internal/summary.js";
 import type { DataFrame } from "../models/modelFrame.js";
@@ -129,10 +129,11 @@ export function tTest(x: Sample | string, y?: Sample | TTestOptions | DataFrame,
   if (y !== undefined && !ArrayBuffer.isView(y) && !Array.isArray(y)) options = y as TTestOptions;
   else ys = y as Sample | undefined;
   const alternative = matchAlternative(options.alternative);
-  const mu = options.mu ?? 0;
+  // 1.44.3 (T4): null is R's NA (NaN, rejected below), not the default; undefined is the default
+  const mu = naNumber(options.mu) ?? 0;
   const paired = options.paired ?? false;
   const varEqual = options.varEqual ?? false;
-  const confLevel = options.confLevel ?? 0.95;
+  const confLevel = naNumber(options.confLevel) ?? 0.95;
   if (Number.isNaN(mu)) throw new RangeError("mu must be a number");
   checkConfLevel(confLevel);
   if (paired && ys === undefined) throw new TypeError("y is required when paired is true");

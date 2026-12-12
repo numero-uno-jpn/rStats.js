@@ -172,14 +172,14 @@ R の列は R 4.6.2 の **既定の設定** (`nls` の相対の収束判定 1e-5
 <!-- reliability:differences -->
 | 分類 | 件数 |
 |---|---:|
-| 設計上の選択 | 617 |
+| 設計上の選択 | 618 |
 | R が失敗する入力 | 387 |
 | R が不正確 | 223 |
 | R の誤り | 117 |
 | R に合わせた | 49 |
 | 未対応 | 34 |
 | 注記 | 33 |
-| **全体** | 1460 |
+| **全体** | 1461 |
 <!-- /reliability:differences -->
 
 ## 公開した版で見つかった誤り
@@ -191,6 +191,10 @@ R の列は R 4.6.2 の **既定の設定** (`nls` の相対の収束判定 1e-5
 <!-- reliability:bugs -->
 | 番号 | 内容 | 重さ | 入った版 | 直した版 | 見つけ方 |
 |---|---|---|---|---|---|
+| TS4 | 数の選択肢に null (t・Wilcoxon・F・z・相関・Ansari・Brunner-Munzel の検定と `TukeyHSD` の `mu`・`ratio`・`confLevel`・`tolRoot`) を渡すと黙って既定値になった。null は欠損 (R の NA) なので、今は NaN と同じくエラー | 中 | 0.5.0 | 1.44.3 | 独立レビュー |
+| TS3 | `friedmanTest`・`quadeTest`・`pageTest` が変換した応答 (`"log(y) ~ w | b"`) で "object 'log(y)' not found" で止まった。`tTest`・`wilcoxTest` が `Pair()` の中の式を受けなかった | 中 | 0.11.0 | 1.44.3 | 独立レビュー |
+| TS2 | `Error()` の項のある `aov` が `naAction: "fail"` を無視し、欠損の行を除いて当てはめた。R は "missing values in object" で止まる | 中 | 1.43.0 | 1.44.3 | 独立レビュー |
+| TS1 | `aov(x, g)` (1 つの標本と群のラベル) が残差・当てはめ値・y を群の順に並べ替えて返し、`rows` は入力の順のままだったため、`residuals[i]` が `x[i]` の残差でなかった。欠損の値は `rows`・`inputRowCount`・`naAction` に跡を残さず落ちた | 高 | 0.6.1 | 1.44.3 | 独立レビュー |
 | MT9 | `baujat` が重みのある研究だけの x と y を、どの研究かを示さずに返し、重みのない研究の後では位置で研究と対応しなくなった (今は `studlab` も返す) | 低 | 1.20.0 | 1.44.3 | 独立レビュー |
 | MT8 | `rmaMv`・`rmaGlmm`: 範囲外の `btt` で metafor の文でなく素の TypeError になった | 低 | 1.27.0 | 1.44.3 | 独立レビュー |
 | MT7 | 長さを確かめていなかった: `metabias` の `counts` (Harbord・Peters、短いと少ない研究で検定し、長いと切り捨て)、`metareg` の `mods` の行数 (余りは無視、足りないと TypeError)、`rmaMv` の `slab` (null のラベル) | 中 | 1.20.0 | 1.44.3 | 独立レビュー |

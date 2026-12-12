@@ -5,7 +5,7 @@
 grep で節を探し、全体を読まない)。版の中身は CHANGELOG.md、R との違いは differences/ (docs/differences-from-r.md)、計画は
 ROADMAP.md、作業の細かい記録は experiments/*-log.md。
 
-## 今の状態 (2026-12-12、セッション 79: デバッグの段階、1.44.2 公開済み、1.44.3 は作業中・メタ分析まで修正済み)
+## 今の状態 (2026-12-12、セッション 79: デバッグの段階、1.44.2 公開済み、1.44.3 は作業中・検定の前半まで修正済み)
 
 - **機能追加の段階は 1.44.0 で終了** (ユーザーの決定 2026-12-12)。今は「バグを探してつぶし、信頼性を客観的に示す」段階。
   計画は ~/.claude/plans/fancy-fluttering-nova.md、記録はすべて **experiments/debug144-log.md** (決定・所見・修正の経緯を時系列で。
@@ -57,9 +57,14 @@ experiments/review1443-log.md (まずここを読む)。済んだもの (すべ�
   通過・Node 22 は既知の 4 件だけ。K7 で足した regtest の predictor の 3 値は網羅の todo に (R との照合は試験で済み)。
   format の metagen に「統合区間の水準」の 1 行が増えた。
 
-**次: ユーザーと決める**。CSV・混合・回帰・メタのすべてで誤りが出たので「2 分野続けて 0」にはまだなっていない。
-レビューを別の分野 (例: 生存・検定・時系列・記述) へ続けるか、1.44.3 として公開するか。公開前に Linux の試験と
-独立コードレビュー (src の差分全体: main からの差分) を。
+- 検定 (前半: t・wilcox・var・ks・正規性・ansari・Brunner-Munzel・oneway・aov・順位・Levene・相関・式・群): 5 件を修正
+  (test/tests1443.test.ts、台帳 TS1〜TS4、D1461、review1443-log.md の 9 節)。全体の試験 Node 24 通過・Node 22 は既知の 4 件だけ。
+
+**ユーザーの決定 (2026-12-12): 1.44.3 はまだ公開せず、レビューを続ける**。検定 (src/htest、約 3 万行) は分けて進める:
+前半済み → 表と割合 (tableTests・chisq・fisher・prop・binom・poisson・mcnemar・mantelhaen・twoByTwo・boschloo・binomCI・
+trendTests) → 多重比較 (pairwise・pAdjust・multipleComparisons・dunnett・conoverNemenyi・williams・scheffe) → ROC →
+サンプルサイズと検出力 → 同等性・一致・mcreg ほか。進め方はメタ分析・検定 (前半) と同じ (レビュー 1 体 → 私が再現 →
+修正 1 体 → 私が差分を読み全体の試験・台帳・コミット)。公開前に Linux の試験と独立コードレビュー (main からの src の差分全体) を。
 
 **1.44.2 を 2026-12-12 に公開** (読みやすい出力のデバッグの版、記録は experiments/format1442-log.md)。main 63c2fee4、タグ
 v1.44.2、npm 承認済み (staged a06dc655)。CI は Node 22 の「pairs by 320 groups」が 61.6 秒で時間切れ (前回 37 秒、同じ実行の

@@ -1,0 +1,54 @@
+Loading required package: lattice
+
+Attaching package: ‘BSDA’
+
+The following object is masked from ‘package:datasets’:
+
+    Orange
+
+== T1
+res : -1.00000000000000e+00 -1.66666666666667e+00 -1.66533453693773e-16 -6.66666666666667e-01  1.00000000000000e+00  2.33333333333333e+00 
+fit : 2.00000000000000 6.66666666666667 2.00000000000000 6.66666666666667 2.00000000000000 6.66666666666667 
+res2 : -1.333333333333334 -0.333333333333333 -3.000000000000000  3.000000000000000  1.666666666666667 
+names2 : 1 3 5 6 7 
+naaction2 : 2 4 
+ss2 : 16.1333333333333 22.6666666666667 
+res3 : -1.5 -1.0  1.5  1.0  3.0 -3.0 
+== T2
+fail : ERROR: missing values in object 
+omit :  1.000000000000000  2.000000000000000  6.914141414141402 17.555555555555578  6.914141414141402  8.777777777777789  0.787686996547754                 NA  0.468436890364575                 NA  2.000000000000000  5.000000000000000  3.680555555555555  5.486111111111112  1.840277777777777  1.097222222222223  1.677215189873417                 NA  0.277097686727546                 NA 
+exclude :  1.000000000000000  2.000000000000000  6.914141414141402 17.555555555555578  6.914141414141402  8.777777777777789  0.787686996547754                 NA  0.468436890364575                 NA  2.000000000000000  5.000000000000000  3.680555555555555  5.486111111111112  1.840277777777777  1.097222222222223  1.677215189873417                 NA  0.277097686727546                 NA 
+fail id : ERROR: missing values in object 
+omit id : ERROR: 'qr' and 'y' must have the same number of rows 
+== T3
+friedman : 2.000000000000000 0.367879441171442 
+friedman plain : 2.000000000000000 0.367879441171442 
+quade : 3.42857142857143 0.10162962962963 
+quade plain : 2.130434782608696 0.199940719353001 
+quade sqrt : 3.42857142857143 0.10162962962963 
+pg log : ERROR: argument "groups" is missing, with no default 
+pg plain : ERROR: argument "groups" is missing, with no default 
+friedman factor : ERROR: incorrect specification for 'formula' 
+== T4
+t mu : ERROR: 'mu' must be a single number 
+t conf : ERROR: 'conf.level' must be a single number between 0 and 1 
+w mu : ERROR: 'mu' must be a single number 
+w conf : 0.03125 
+w conf ci : ERROR: 'conf.level' must be a single number between 0 and 1 
+w tol : 0.03125 
+w tol ci : ERROR: invalid 'tol' value 
+var ratio : ERROR: 'ratio' must be a single positive number 
+var conf : ERROR: 'conf.level' must be a single number between 0 and 1 
+cor conf : ERROR: 'conf.level' must be a single number between 0 and 1 
+cor conf kendall : 0.00277777777777777 
+ansari conf : 0.39044289044289 
+ansari conf ci : ERROR: 'conf.level' must be a single number between 0 and 1 
+bm alpha : NA NA 
+z mu : ERROR: mu must be a single number 
+z conf : ERROR: conf.level must be a number between 0 and 1 
+tukey conf :  0.765000000000000  0.215000000000000 -0.550000000000000                 NA                 NA                 NA                 NA                 NA                 NA  0.709199990648314  0.972334197429162  0.849659474113847 
+== T5
+t pair log : -5.5414879420289607  0.0051854750436828 -2.6389201141130325 
+w pair log : 0.0000 0.0625 
+t pair arith : 0.693481160579583 0.526171863043570 
+t pair log NA : -4.27806888764421  3.00000000000000 

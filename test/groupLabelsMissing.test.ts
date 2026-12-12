@@ -22,18 +22,30 @@ const XG: [string, Record<string, unknown>?][] = [
 ];
 const call = (fn: string, opts: Record<string, unknown> | undefined, xs: number[], gs: unknown[]) =>
   opts === undefined ? A[fn]!(xs, gs) : A[fn]!(xs, gs, opts);
-const plain = (v: unknown): unknown => JSON.parse(JSON.stringify(v, (_k, n) => (typeof n === "number" && !Number.isFinite(n) ? String(n) : n)));
+// (aov's row record (rows, inputRowCount, naAction) refers to the input rows since 1.44.3 (T1), so it differs from the
+// fit without the rows by design: left out here and checked against the input below)
+const ROW_RECORD = new Set(["rows", "inputRowCount", "naAction"]);
+const plainOf = (skipRows: boolean) => (v: unknown): unknown =>
+  JSON.parse(JSON.stringify(v, (k, n) => (skipRows && ROW_RECORD.has(k) ? undefined : typeof n === "number" && !Number.isFinite(n) ? String(n) : n)));
+const plain = plainOf(false);
 
 describe("missing group labels drop their observations (x, g forms)", () => {
   R.setWarningHandler(() => undefined);
   for (const [fn, opts] of XG) {
     it(fn, () => {
+      const plain = plainOf(fn === "aov");
       expect(typeof A[fn]).toBe("function");
       const ref = plain(call(fn, opts, without(x), without(g)));
       expect(plain(call(fn, opts, x, withMissing(g, null)))).toEqual(ref);
       expect(plain(call(fn, opts, x, withMissing(g, undefined)))).toEqual(ref);
       expect(plain(call(fn, opts, x, withMissing(gNum, NaN)))).toEqual(plain(call(fn, opts, without(x), without(gNum))));
     });
+  it("aov's row record refers to the input rows (1.44.3, T1)", () => {
+    const fit = A.aov!(x, withMissing(g, null)) as { rows: number[]; inputRowCount: number; naAction: { omitted: number[] } };
+    expect(fit.inputRowCount).toBe(x.length);
+    expect(fit.naAction.omitted).toEqual(DROP);
+    expect(fit.rows).toEqual(x.map((_, i) => i).filter((i) => !DROP.includes(i)));
+  });
   }
   it("lda (grouping)", () => {
     const m = x.map((v, i) => [v, (i * 7) % 5]);

@@ -1,0 +1,5 @@
+friedman factor group : ERROR: incorrect specification for 'formula' 
+friedman factor block : ERROR: incorrect specification for 'formula' 
+quade factor group : ERROR: incorrect specification for 'formula' 
+quade factor block : ERROR: incorrect specification for 'formula' 
+quade I response : 2.1304347826087 

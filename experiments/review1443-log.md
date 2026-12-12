@@ -155,3 +155,18 @@
   factors になかった)、Node 22 はそれと既知の precleanroomBits の 4 件。factors/tests.json の regtest の predictor の
   1 行だけ機械の生成に合わせ (--write-factors は他のファイルも書き換えるので使わず手で)、`--write-todo` で 3 値を todo に
   (照合は test/meta1443.test.ts の R の値 (probe fix1) で済み、網羅の配列には入れていない)。fuzzCoverage は通過。
+
+## 9. 検定 (前半) (2026-12-12、セッション 79)
+- ユーザーの決定 (2026-12-12): 1.44.3 はまだ公開せず、レビューを続ける。検定 (src/htest、約 3 万行) は分けて、まず前半
+  (tTest・wilcoxTest・varTest・ksTest・normalityTests・ansariTest・brunnerMunzelTest・onewayTest・aov・rankTests・
+  leveneTest・cor・testFormula・groups、約 4800 行)。報告 experiments/review1443-tests1.md、土台 a3bc7422。
+- 報告 (エージェント約 21 万 token): 確認済み 5 件 (高 1・中 3・低 1)。私も T1・T3・T4・T5 を再現。
+- 修正 (別のエージェント約 16 万 token、test/tests1443.test.ts 19 件、修正前で 17 件落ちる):
+  - T1: `aov(x, g)` は入力の順のまま `aov("y ~ g")` と同じ道で (残差が群の順に並べ替わっていた)。私の確かめ: 欠損で空に
+    なる群・null のラベル・数のラベル (2, 10, 1) で修正前後を比べ、修正後が入力の順で正しい。
+  - T2: Error() の項でも naAction "fail" は "missing values in object"。T3: blockData は式全体を評価 (log(y) ~ w | b)、
+    群とブロックは名前だけ (R と同じエラー)。T4: naNumber(...) ?? 既定値 (null は NaN の検査で止まる)、D1461
+    (brunnerMunzel の confLevel NaN/null はエラー、lawstat は NA の区間)。T5: Pair() の引数に式。
+  - 既存の試験 test/groupLabelsMissing.test.ts の aov が落ちた (行の記録が入力に対応するようになった、設計どおり)。aov だけ
+    rows・inputRowCount・naAction を比較から外し、それらが入力と対応することを別の it で確かめる形に私が直した。
+  - 台帳 TS1〜TS4 (T5 は TS3 にまとめた)。全体の試験 Node 24 通過 (12817 件)、Node 22 は既知の precleanroomBits の 4 件だけ。

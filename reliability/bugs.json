@@ -1090,6 +1090,46 @@
    "area": "meta",
    "en": "`baujat` returned x and y only for the studies with weight, without saying which; after a study without weight they no longer lined up with the studies by position (now `studlab` too)",
    "ja": "`baujat` が重みのある研究だけの x と y を、どの研究かを示さずに返し、重みのない研究の後では位置で研究と対応しなくなった (今は `studlab` も返す)"
+  },
+  {
+   "id": "TS1",
+   "since": "0.6.1",
+   "fixed": "1.44.3",
+   "severity": "high",
+   "foundBy": "review",
+   "area": "tests",
+   "en": "`aov(x, g)` (one sample with group labels) returned the residuals, fitted values and y sorted by group while `rows` gave the input order, so `residuals[i]` was not the residual of `x[i]`; a missing value left no trace in `rows`, `inputRowCount` and `naAction`",
+   "ja": "`aov(x, g)` (1 つの標本と群のラベル) が残差・当てはめ値・y を群の順に並べ替えて返し、`rows` は入力の順のままだったため、`residuals[i]` が `x[i]` の残差でなかった。欠損の値は `rows`・`inputRowCount`・`naAction` に跡を残さず落ちた"
+  },
+  {
+   "id": "TS2",
+   "since": "1.43.0",
+   "fixed": "1.44.3",
+   "severity": "medium",
+   "foundBy": "review",
+   "area": "tests",
+   "en": "`aov` with an `Error()` term ignored `naAction: \"fail\"` and left out the rows with missing values; R stops with \"missing values in object\"",
+   "ja": "`Error()` の項のある `aov` が `naAction: \"fail\"` を無視し、欠損の行を除いて当てはめた。R は \"missing values in object\" で止まる"
+  },
+  {
+   "id": "TS3",
+   "since": "0.11.0",
+   "fixed": "1.44.3",
+   "severity": "medium",
+   "foundBy": "review",
+   "area": "tests",
+   "en": "`friedmanTest`, `quadeTest` and `pageTest` stopped on a transformed response (`\"log(y) ~ w | b\"`) with \"object 'log(y)' not found\"; `tTest` and `wilcoxTest` did not take expressions inside `Pair()`",
+   "ja": "`friedmanTest`・`quadeTest`・`pageTest` が変換した応答 (`\"log(y) ~ w | b\"`) で \"object 'log(y)' not found\" で止まった。`tTest`・`wilcoxTest` が `Pair()` の中の式を受けなかった"
+  },
+  {
+   "id": "TS4",
+   "since": "0.5.0",
+   "fixed": "1.44.3",
+   "severity": "medium",
+   "foundBy": "review",
+   "area": "tests",
+   "en": "A number option given as null (`mu`, `ratio`, `confLevel`, `tolRoot` of the t, Wilcoxon, F, z, correlation, Ansari, Brunner-Munzel tests and `TukeyHSD`) became its default silently; null is a missing value (R's NA) and is now an error as NaN",
+   "ja": "数の選択肢に null (t・Wilcoxon・F・z・相関・Ansari・Brunner-Munzel の検定と `TukeyHSD` の `mu`・`ratio`・`confLevel`・`tolRoot`) を渡すと黙って既定値になった。null は欠損 (R の NA) なので、今は NaN と同じくエラー"
   }
  ]
 }

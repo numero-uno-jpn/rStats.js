@@ -177,14 +177,14 @@ where R is at fault, the report sent to R's maintainers.
 <!-- reliability:differences -->
 | Classification | Entries |
 |---|---:|
-| design choice | 617 |
+| design choice | 618 |
 | R fails | 387 |
 | R inaccurate | 223 |
 | R bug | 117 |
 | matched to R | 49 |
 | unsupported | 34 |
 | note | 33 |
-| **total** | 1460 |
+| **total** | 1461 |
 <!-- /reliability:differences -->
 
 ## Bugs found in released versions
@@ -197,6 +197,10 @@ when known.
 <!-- reliability:bugs -->
 | Id | What | Severity | Since | Fixed in | Found by |
 |---|---|---|---|---|---|
+| TS4 | A number option given as null (`mu`, `ratio`, `confLevel`, `tolRoot` of the t, Wilcoxon, F, z, correlation, Ansari, Brunner-Munzel tests and `TukeyHSD`) became its default silently; null is a missing value (R's NA) and is now an error as NaN | medium | 0.5.0 | 1.44.3 | independent review |
+| TS3 | `friedmanTest`, `quadeTest` and `pageTest` stopped on a transformed response (`"log(y) ~ w | b"`) with "object 'log(y)' not found"; `tTest` and `wilcoxTest` did not take expressions inside `Pair()` | medium | 0.11.0 | 1.44.3 | independent review |
+| TS2 | `aov` with an `Error()` term ignored `naAction: "fail"` and left out the rows with missing values; R stops with "missing values in object" | medium | 1.43.0 | 1.44.3 | independent review |
+| TS1 | `aov(x, g)` (one sample with group labels) returned the residuals, fitted values and y sorted by group while `rows` gave the input order, so `residuals[i]` was not the residual of `x[i]`; a missing value left no trace in `rows`, `inputRowCount` and `naAction` | high | 0.6.1 | 1.44.3 | independent review |
 | MT9 | `baujat` returned x and y only for the studies with weight, without saying which; after a study without weight they no longer lined up with the studies by position (now `studlab` too) | low | 1.20.0 | 1.44.3 | independent review |
 | MT8 | `rmaMv` and `rmaGlmm`: a `btt` out of range gave a raw TypeError instead of metafor's message | low | 1.27.0 | 1.44.3 | independent review |
 | MT7 | Lengths not checked: `metabias`' `counts` (Harbord, Peters; short ones tested fewer studies, long ones were cut), `metareg`'s rows of `mods` (extra rows ignored, too few a TypeError) and `rmaMv`'s `slab` (null labels) | medium | 1.20.0 | 1.44.3 | independent review |

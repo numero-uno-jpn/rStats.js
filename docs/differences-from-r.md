@@ -22,7 +22,7 @@ values give R's value, the true value where it was computed, and rStats.js's.
 - [Where R is in error](#r-bug) (117)
 - [Where R fails and rStats.js returns a value](#r-fails) (387)
 - [Where R is inaccurate and rStats.js is closer to the truth](#r-inaccurate) (223)
-- [Deliberate differences](#design-choice) (617)
+- [Deliberate differences](#design-choice) (618)
 - [Behaviour matched to R](#matched) (49)
 - [Not supported](#unsupported) (34)
 - [Notes](#note) (33)
@@ -1426,6 +1426,7 @@ rStats.js deliberately differs: interface, defaults, stricter checks, convention
 | D1327 | 1.35.1 | williamsTest and tukeyTest with a missing value | : PMCMRplus does not drop it (the statistics of its group, for williamsTest all, are NA); rStats.js drops it, as the other tests. | R: PMCMRplus |
 | D1330 | 1.35.1 | pgrubbs and qgrubbs outside their support | : R's pgrubbs at q NaN is 1 and below 0 comes from its formula outside the support (0.5 for n = 3), and qgrubbs at p 0 and 1 is NaN; rStats.js's distribution function is 0 below 0 (G is not negative) and its quantiles at 0 and 1 are the ends of G's support. | R: base R |
 | D1354 | 1.35.1 | rocTest of two curves with partialAuc | (`rocTest`, 1.35.1): rStats.js applies partialAuc (and refuses it with DeLong's test); pROC's roc.test of two roc objects reuses each curve's own AUC (reuse.auc = TRUE: the curves were made without a partial AUC), so it tests the full AUCs (estimates 0.5 and 0.645 where the partial AUCs are 0.02 and 0.054). | R: pROC |
+| D1461 | 1.44.3 | `brunnerMunzelTest` with `confLevel` `NaN` or `null` | (lawstat's `alpha = NA`) throws "confLevel must be a number between 0 and 1" (`null` is a missing value from 1.44.3; before, it was taken as the default 0.95). lawstat returns the test with an interval of `NA`. experiments/review1443-tests1-fix1.R (1.44.3). | R: lawstat |
 
 <a id="design-choice-multiple-comparisons"></a>
 

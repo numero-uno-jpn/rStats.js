@@ -27,7 +27,7 @@
 //   The two-sample interval is clamped at the ends and the confidence level is kept
 
 // generated: na-normalize.mjs (import)
-import { naNumbers } from "../internal/missing.js";
+import { naNumber, naNumbers } from "../internal/missing.js";
 import { psignrank1, qsignrank1 } from "../distributions/signrank.js";
 import { pwilcox1, qwilcox1 } from "../distributions/wilcox.js";
 import { dnorm, pnorm, qnorm } from "../distributions/normal.js";
@@ -186,13 +186,15 @@ export function wilcoxTest(
     options = y as WilcoxTestOptions;
   else ys = y as Sample | undefined;
   const alternative = matchAlternative(options.alternative);
-  const mu = options.mu ?? 0;
+  // 1.44.3 (T4): null is R's NA (NaN, rejected below), not the default; undefined is the default (confLevel and
+  // tolRoot only with the interval, as R)
+  const mu = naNumber(options.mu) ?? 0;
   const paired = options.paired ?? false;
   const exact = options.exact ?? null;
   const correct = correctionTerms(options.correct ?? true);
   const confInt = options.confInt ?? false;
-  const confLevel = options.confLevel ?? 0.95;
-  const tolRoot = options.tolRoot ?? 1e-4;
+  const confLevel = naNumber(options.confLevel) ?? 0.95;
+  const tolRoot = naNumber(options.tolRoot) ?? 1e-4;
   if (!Number.isFinite(mu))
     throw new RangeError("mu must be a single finite number");
   if (confInt && !(confLevel > 0 && confLevel < 1)) {
