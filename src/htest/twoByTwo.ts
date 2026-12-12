@@ -387,7 +387,8 @@ export function oddsRatio(table: readonly Counts[], options: OddsRatioOptions = 
   table = naNumbers(table); // generated: na-normalize.mjs
   const method = matchChoice(options.method, OR_METHODS);
   if (table.length !== 2 || table.some((r) => r.length !== 2)) throw new TypeError("'table' must be a 2 x 2 table");
-  const confLevel = options.confLevel ?? 0.95;
+  // 1.44.3 (U2): null is R's NA (NaN, rejected by intervalLevel), not the default; undefined is the default
+  const confLevel = naNumber(options.confLevel) ?? 0.95;
   const { alpha, kappa, chisq } = intervalLevel(confLevel, undefined);
   const t = table.map((r, i) => Array.from(r, (v, j) => checkCount(v, `table[${i}][${j}]`)));
   const [[a, b], [c, d]] = t as [[number, number], [number, number]];

@@ -172,14 +172,14 @@ R の列は R 4.6.2 の **既定の設定** (`nls` の相対の収束判定 1e-5
 <!-- reliability:differences -->
 | 分類 | 件数 |
 |---|---:|
-| 設計上の選択 | 618 |
+| 設計上の選択 | 620 |
 | R が失敗する入力 | 387 |
 | R が不正確 | 223 |
 | R の誤り | 117 |
 | R に合わせた | 49 |
 | 未対応 | 34 |
 | 注記 | 33 |
-| **全体** | 1461 |
+| **全体** | 1463 |
 <!-- /reliability:differences -->
 
 ## 公開した版で見つかった誤り
@@ -191,6 +191,11 @@ R の列は R 4.6.2 の **既定の設定** (`nls` の相対の収束判定 1e-5
 <!-- reliability:bugs -->
 | 番号 | 内容 | 重さ | 入った版 | 直した版 | 見つけ方 |
 |---|---|---|---|---|---|
+| TS9 | `fisherTest` にベクトル (表でない) を渡すと "all entries of the table are zero" になった。今は R と同じ "if 'x' is not a matrix, 'y' must be given" | 低 | 0.5.0 | 1.44.3 | 独立レビュー |
+| TS8 | `levels` に重複のある `jonckheereTest` が群の順を黙って並べ替えた (JT 12 のところ 4)。今は R と同じ "factor level [k] is duplicated" | 中 | 0.10.0 | 1.44.3 | 独立レビュー |
+| TS7 | 数の選択肢に null (`binomTest` の `p`・`confLevel`、`poissonTest` の `r`・`T`、`fisherTest` の `or`、割合・表・区間の関数の `confLevel`) を渡すと黙って既定値になった。今は NaN と同じくエラー (D1463) | 中 | 0.5.0 | 1.44.3 | 独立レビュー |
+| TS6 | 2 × 2 より大きい表の `fisherTest` の正確検定に上限がなく、n = 250 の 5 × 5 表で約 90 秒後にメモリを使い切ってプロセスが落ちた (捕まえられない)。今は 2e8 手順 (約 2.5 GB) で simulatePValue を勧めるエラー (D1462) | 中 | 0.5.0 | 1.44.3 | 独立レビュー |
+| TS5 | `chisqTest` (と `propTest`・`propTrendTest`) で度数が文字列 (ファイルから読んだセル) のとき、文字列として連結して誤った統計量を返した (1.456 のところ X-squared 328)。今は R と同じ "invalid 'type' (character) of argument"。`fisherTest`・`binomTest` は誤解を招くエラーだった | 高 | 0.5.0 | 1.44.3 | 独立レビュー |
 | TS4 | 数の選択肢に null (t・Wilcoxon・F・z・相関・Ansari・Brunner-Munzel の検定と `TukeyHSD` の `mu`・`ratio`・`confLevel`・`tolRoot`) を渡すと黙って既定値になった。null は欠損 (R の NA) なので、今は NaN と同じくエラー | 中 | 0.5.0 | 1.44.3 | 独立レビュー |
 | TS3 | `friedmanTest`・`quadeTest`・`pageTest` が変換した応答 (`"log(y) ~ w | b"`) で "object 'log(y)' not found" で止まった。`tTest`・`wilcoxTest` が `Pair()` の中の式を受けなかった | 中 | 0.11.0 | 1.44.3 | 独立レビュー |
 | TS2 | `Error()` の項のある `aov` が `naAction: "fail"` を無視し、欠損の行を除いて当てはめた。R は "missing values in object" で止まる | 中 | 1.43.0 | 1.44.3 | 独立レビュー |

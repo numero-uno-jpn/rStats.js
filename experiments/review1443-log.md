@@ -170,3 +170,20 @@
   - 既存の試験 test/groupLabelsMissing.test.ts の aov が落ちた (行の記録が入力に対応するようになった、設計どおり)。aov だけ
     rows・inputRowCount・naAction を比較から外し、それらが入力と対応することを別の it で確かめる形に私が直した。
   - 台帳 TS1〜TS4 (T5 は TS3 にまとめた)。全体の試験 Node 24 通過 (12817 件)、Node 22 は既知の precleanroomBits の 4 件だけ。
+
+## 10. 検定 (表と割合) (2026-12-12〜13、セッション 79)
+- 範囲: tableTests・chisqTest・fisherTest・propTest・binomTest・poissonTest・mcnemarTest・mantelhaenTest・twoByTwo・
+  boschlooTest・binomCI・trendTests (約 4800 行)。報告 experiments/review1443-tests2.md、土台 9c64c5fa。
+- 報告 (エージェント約 18 万 token): 確認済み 5 件 (高 1・中 3・低 1 相当)。私も U2〜U5 を再現、U1 は 4×4・n=120 で 1.7 秒を確認。
+- 修正 (別のエージェント約 17 万 token、test/tests1443b.test.ts、修正前で 12/13 落ちる):
+  - U4: types.ts の checkNotCharacter (chisqTest・propTest・propTrendTest、binomTest は R の文、fisherTest は入口の検査)。
+  - U2: naNumber(...) ?? 既定値 (binomTest・propTest・poissonTest・fisherTest・mantelhaen・tableTests・binomCI・oddsRatio)、
+    D1463 (poissonTest の度数 1 つで confLevel NaN/null はエラー、R は NA の区間)。U3: orderedGroups で重複の水準はエラー。
+    U5: ベクトル 1 本はエラー。
+  - U1: 網の仕事量 (経路を運ぶ 1、セルの組 10、経路をためる 10) に上限。エージェントは 5e7 (約 4 秒) にしたが、それだと修正前に
+    値を返していた表 (各度数 9 の 4×4 など) も断るので、**ユーザーに確認: 「落ちないことだけ守る」**。私が測った:
+    各度数 9 の 4×4 (n=144) は 6.6e7・4.6 秒・0.86 GB、4×4・n=200 は 4.1e8・34 秒・4.0 GB (落ちる寸前)。メモリは仕事量に
+    ほぼ比例 (1e6 あたり約 10 MB) なので上限を 2e8 に (5×5・n=250 は 17.7 秒・2.5 GB でエラー)。コメント・TSDoc・訳・
+    D1462 を直し、n=144 が値 1 を返す試験を足し、tests1443b を test/heavy.json に (U1 の試験が 20 秒前後)。
+  - 全体の試験 (上限 5e7 の版): Node 24 通過 (12831 件)、Node 22 は既知の 4 件だけ。上限を 2e8 にした後は fisherTest と
+    heavy.json に関係する 17 ファイル (266 件)・tsc・差異の検査・api-ja stale 0。台帳 TS5〜TS9。

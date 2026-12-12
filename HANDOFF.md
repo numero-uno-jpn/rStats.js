@@ -5,7 +5,7 @@
 grep で節を探し、全体を読まない)。版の中身は CHANGELOG.md、R との違いは differences/ (docs/differences-from-r.md)、計画は
 ROADMAP.md、作業の細かい記録は experiments/*-log.md。
 
-## 今の状態 (2026-12-12、セッション 79: デバッグの段階、1.44.2 公開済み、1.44.3 は作業中・検定の前半まで修正済み)
+## 今の状態 (2026-12-12、セッション 79: デバッグの段階、1.44.2 公開済み、1.44.3 は作業中・検定の表と割合まで修正済み)
 
 - **機能追加の段階は 1.44.0 で終了** (ユーザーの決定 2026-12-12)。今は「バグを探してつぶし、信頼性を客観的に示す」段階。
   計画は ~/.claude/plans/fancy-fluttering-nova.md、記録はすべて **experiments/debug144-log.md** (決定・所見・修正の経緯を時系列で。
@@ -60,9 +60,11 @@ experiments/review1443-log.md (まずここを読む)。済んだもの (すべ�
 - 検定 (前半: t・wilcox・var・ks・正規性・ansari・Brunner-Munzel・oneway・aov・順位・Levene・相関・式・群): 5 件を修正
   (test/tests1443.test.ts、台帳 TS1〜TS4、D1461、review1443-log.md の 9 節)。全体の試験 Node 24 通過・Node 22 は既知の 4 件だけ。
 
+- 検定 (表と割合): 5 件を修正 (test/tests1443b.test.ts (heavy)、台帳 TS5〜TS9、D1462・D1463、review1443-log.md の 10 節)。
+  fisherTest の r×c の上限はユーザーの決定で「落ちないことだけ守る」= 2e8 手順 (約 2.5 GB・18 秒)。
+
 **ユーザーの決定 (2026-12-12): 1.44.3 はまだ公開せず、レビューを続ける**。検定 (src/htest、約 3 万行) は分けて進める:
-前半済み → 表と割合 (tableTests・chisq・fisher・prop・binom・poisson・mcnemar・mantelhaen・twoByTwo・boschloo・binomCI・
-trendTests) → 多重比較 (pairwise・pAdjust・multipleComparisons・dunnett・conoverNemenyi・williams・scheffe) → ROC →
+前半済み → 表と割合済み → 多重比較 (pairwise・pAdjust・multipleComparisons・dunnett・conoverNemenyi・williams・scheffe) → ROC →
 サンプルサイズと検出力 → 同等性・一致・mcreg ほか。進め方はメタ分析・検定 (前半) と同じ (レビュー 1 体 → 私が再現 →
 修正 1 体 → 私が差分を読み全体の試験・台帳・コミット)。公開前に Linux の試験と独立コードレビュー (main からの src の差分全体) を。
 

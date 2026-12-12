@@ -22,7 +22,7 @@ values give R's value, the true value where it was computed, and rStats.js's.
 - [Where R is in error](#r-bug) (117)
 - [Where R fails and rStats.js returns a value](#r-fails) (387)
 - [Where R is inaccurate and rStats.js is closer to the truth](#r-inaccurate) (223)
-- [Deliberate differences](#design-choice) (618)
+- [Deliberate differences](#design-choice) (620)
 - [Behaviour matched to R](#matched) (49)
 - [Not supported](#unsupported) (34)
 - [Notes](#note) (33)
@@ -1427,6 +1427,8 @@ rStats.js deliberately differs: interface, defaults, stricter checks, convention
 | D1330 | 1.35.1 | pgrubbs and qgrubbs outside their support | : R's pgrubbs at q NaN is 1 and below 0 comes from its formula outside the support (0.5 for n = 3), and qgrubbs at p 0 and 1 is NaN; rStats.js's distribution function is 0 below 0 (G is not negative) and its quantiles at 0 and 1 are the ends of G's support. | R: base R |
 | D1354 | 1.35.1 | rocTest of two curves with partialAuc | (`rocTest`, 1.35.1): rStats.js applies partialAuc (and refuses it with DeLong's test); pROC's roc.test of two roc objects reuses each curve's own AUC (reuse.auc = TRUE: the curves were made without a partial AUC), so it tests the full AUCs (estimates 0.5 and 0.645 where the partial AUCs are 0.02 and 0.054). | R: pROC |
 | D1461 | 1.44.3 | `brunnerMunzelTest` with `confLevel` `NaN` or `null` | (lawstat's `alpha = NA`) throws "confLevel must be a number between 0 and 1" (`null` is a missing value from 1.44.3; before, it was taken as the default 0.95). lawstat returns the test with an interval of `NA`. experiments/review1443-tests1-fix1.R (1.44.3). | R: lawstat |
+| D1462 | 1.44.3 | The exact test of `fisherTest` for a table larger than 2 × 2 | stops with a RangeError that suggests `simulatePValue: true` when the network algorithm needs more than 2e8 steps (1.44.3; about 2.5 GB of memory and 15-20 s: the limit guards against a crash, not against slowness). The limit counts steps, so it does not depend on the machine. R's `fisher.test` stops with "FEXACT error 6" or "7" ("Increase workspace or consider using 'simulate.p.value=TRUE'") when its `workspace` (default 200000) is too small, so the tables each refuses differ: a 3 × 5 table of n = 189 is an error in R with the default workspace and gives 0.2023727 here; a 4 × 4 table of 12 and 13 (n = 200) gives 1 in R at once and is an error here (a 4 × 4 table of equal counts 9, n = 144, is computed here in about 5 s). Before 1.44.3 there was no limit: a 4 × 4 table of n = 200 took 33 s and a 5 × 5 table of n = 250 ran out of memory and crashed the process (R: "FEXACT error 6"). experiments/review1443-tests2-fix1.R and -fix3.R (1.44.3). | R: base R |
+| D1463 | 1.44.3 | `poissonTest` of one count with `confLevel` `NaN` or `null` | throws "confLevel must be a number between 0 and 1" (`null` is a missing value from 1.44.3; before, it was taken as the default 0.95). R's `poisson.test(7, conf.level = NA)` returns the test with an interval of `NA`; with two counts R stops ("'conf.level' must be a single number between 0 and 1"), as rStats.js does. experiments/review1443-tests2-fix1.R (1.44.3). | R: base R |
 
 <a id="design-choice-multiple-comparisons"></a>
 

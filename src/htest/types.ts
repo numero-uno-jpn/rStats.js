@@ -90,6 +90,17 @@ export function isCount(v: number): boolean {
   return Number.isFinite(v) && v >= 0 && Math.abs(v - Math.round(v)) <= 1e-7;
 }
 
+/**
+ * 1.44.3 (U4): throws R's "invalid 'type' (character) of argument" where a count (or a row of counts) holds a string.
+ * A string read from a file gets through the checks of `>= 0` (it is compared as a number) and is then joined as text
+ * by `+`: chisqTest([["12", "5"], ["7", "9"]]) gave X-squared 328 (1.456 with numbers)
+ */
+export function checkNotCharacter(x: unknown, message = "invalid 'type' (character) of argument"): void {
+  const bad = (v: unknown, depth: number): boolean =>
+    typeof v === "string" || (depth < 2 && Array.isArray(v) && v.some((w) => bad(w, depth + 1)));
+  if (bad(x, 0)) throw new TypeError(message);
+}
+
 /** Validate the confidence level strictly inside (0, 1), as most of R's tests require */
 export function checkConfLevelOpen(level: number): void {
   if (!(Number.isFinite(level) && level > 0 && level < 1)) {

@@ -1130,6 +1130,56 @@
    "area": "tests",
    "en": "A number option given as null (`mu`, `ratio`, `confLevel`, `tolRoot` of the t, Wilcoxon, F, z, correlation, Ansari, Brunner-Munzel tests and `TukeyHSD`) became its default silently; null is a missing value (R's NA) and is now an error as NaN",
    "ja": "数の選択肢に null (t・Wilcoxon・F・z・相関・Ansari・Brunner-Munzel の検定と `TukeyHSD` の `mu`・`ratio`・`confLevel`・`tolRoot`) を渡すと黙って既定値になった。null は欠損 (R の NA) なので、今は NaN と同じくエラー"
+  },
+  {
+   "id": "TS5",
+   "since": "0.5.0",
+   "fixed": "1.44.3",
+   "severity": "high",
+   "foundBy": "review",
+   "area": "tests",
+   "en": "`chisqTest` (and `propTest`, `propTrendTest`) with counts given as strings (cells read from a file) joined them as text and returned a wrong statistic (X-squared 328 for 1.456); now R's \"invalid 'type' (character) of argument\"; `fisherTest` and `binomTest` gave misleading errors",
+   "ja": "`chisqTest` (と `propTest`・`propTrendTest`) で度数が文字列 (ファイルから読んだセル) のとき、文字列として連結して誤った統計量を返した (1.456 のところ X-squared 328)。今は R と同じ \"invalid 'type' (character) of argument\"。`fisherTest`・`binomTest` は誤解を招くエラーだった"
+  },
+  {
+   "id": "TS6",
+   "since": "0.5.0",
+   "fixed": "1.44.3",
+   "severity": "medium",
+   "foundBy": "review",
+   "area": "tests",
+   "en": "`fisherTest`'s exact test of a table larger than 2 x 2 had no limit: a 5 x 5 table of n = 250 ran out of memory after about 90 s and crashed the process (it cannot be caught); it now stops with an error that suggests simulatePValue at 2e8 steps (about 2.5 GB, D1462)",
+   "ja": "2 × 2 より大きい表の `fisherTest` の正確検定に上限がなく、n = 250 の 5 × 5 表で約 90 秒後にメモリを使い切ってプロセスが落ちた (捕まえられない)。今は 2e8 手順 (約 2.5 GB) で simulatePValue を勧めるエラー (D1462)"
+  },
+  {
+   "id": "TS7",
+   "since": "0.5.0",
+   "fixed": "1.44.3",
+   "severity": "medium",
+   "foundBy": "review",
+   "area": "tests",
+   "en": "A number option given as null (`p` and `confLevel` of `binomTest`, `r` and `T` of `poissonTest`, `or` of `fisherTest`, `confLevel` of the proportion, table and interval functions) became its default silently; null is now an error as NaN (D1463)",
+   "ja": "数の選択肢に null (`binomTest` の `p`・`confLevel`、`poissonTest` の `r`・`T`、`fisherTest` の `or`、割合・表・区間の関数の `confLevel`) を渡すと黙って既定値になった。今は NaN と同じくエラー (D1463)"
+  },
+  {
+   "id": "TS8",
+   "since": "0.10.0",
+   "fixed": "1.44.3",
+   "severity": "medium",
+   "foundBy": "review",
+   "area": "tests",
+   "en": "`jonckheereTest` with a repeated entry in `levels` reordered the groups silently (JT 4 for 12); now R's \"factor level [k] is duplicated\"",
+   "ja": "`levels` に重複のある `jonckheereTest` が群の順を黙って並べ替えた (JT 12 のところ 4)。今は R と同じ \"factor level [k] is duplicated\""
+  },
+  {
+   "id": "TS9",
+   "since": "0.5.0",
+   "fixed": "1.44.3",
+   "severity": "low",
+   "foundBy": "review",
+   "area": "tests",
+   "en": "`fisherTest` with a vector (not a table) failed with \"all entries of the table are zero\"; now R's \"if 'x' is not a matrix, 'y' must be given\"",
+   "ja": "`fisherTest` にベクトル (表でない) を渡すと \"all entries of the table are zero\" になった。今は R と同じ \"if 'x' is not a matrix, 'y' must be given\""
   }
  ]
 }
