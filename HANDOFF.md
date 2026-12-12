@@ -5,7 +5,7 @@
 grep で節を探し、全体を読まない)。版の中身は CHANGELOG.md、R との違いは differences/ (docs/differences-from-r.md)、計画は
 ROADMAP.md、作業の細かい記録は experiments/*-log.md。
 
-## 今の状態 (2026-12-12、セッション 77: デバッグの段階、1.44.1 公開済み、1.44.2 は公開の手前)
+## 今の状態 (2026-12-12、セッション 77: デバッグの段階、1.44.2 公開済み)
 
 - **機能追加の段階は 1.44.0 で終了** (ユーザーの決定 2026-12-12)。今は「バグを探してつぶし、信頼性を客観的に示す」段階。
   計画は ~/.claude/plans/fancy-fluttering-nova.md、記録はすべて **experiments/debug144-log.md** (決定・所見・修正の経緯を時系列で。
@@ -34,20 +34,21 @@ ROADMAP.md、作業の細かい記録は experiments/*-log.md。
 
 ## 次にやること
 
-**1.44.2 (セッション 77、2026-12-12): 作業ブランチ dev/format-1.44.2 (手元だけ) で中身は完成、公開の手前**。記録は
-experiments/format1442-log.md (計画 ~/.claude/plans/bright-waddling-pony.md の A・B・C をすべて実施)。
-- A: 機械の点検 (辞書の欠け 約 470 → 8 言語に。常設の試験 test/formatDictionaries.test.ts)、利用者のデータの列名を訳さない
-  印 (src/internal/dataMark.ts。ユーザーの決定: データの印で区別)、端のケース 85 値、Jev の全件 (a) 3535 件・(b) 505 件。
-- B: R018 は据え置き (ユーザーの決定)。反例 x = (1, 2, 2, 4)、y = (2, 3, 5, 5) を D0079 に。返事の文案は
-  experiments/r018-144/reply-draft.md (ユーザーは 12-12 02:22 UTC にお礼のコメントを送付済み。続きを送るかはユーザー)。
-- C: /format の独立レビュー 18 件と、公開前の差分のレビュー 8 件をすべて直した (test/format1442.test.ts)。台帳 FM1〜FM15。
-- 迷う訳の一覧 (外部の確認に回す): experiments/format1442-translations-to-check.md。
+**1.44.2 を 2026-12-12 に公開** (読みやすい出力のデバッグの版、記録は experiments/format1442-log.md)。main 63c2fee4、タグ
+v1.44.2、npm 承認済み (staged a06dc655)。CI は Node 22 の「pairs by 320 groups」が 61.6 秒で時間切れ (前回 37 秒、同じ実行の
+Node 24 は 36 秒: 機械の揺れ) → 落ちたジョブだけやり直して緑。公開後の確認: npm の latest 1.44.2、jsDelivr の dist 97
+ファイル (入口 19・chunk 78) すべて 200、Pages の API 英日 1.44.2、公開中のデモ (playwright: v1.44.2 を jsDelivr から、
+退避なし、エラー 0)。作業ブランチ dev/format-1.44.2 は手元だけ (archive に push するか・消すかはユーザーに聞く)。
+- 中身: 利用者のデータの列名をそのまま (src/internal/dataMark.ts の印)、辞書の欠け 約 470 を 8 言語に (常設の試験
+  test/formatDictionaries.test.ts、許す一覧 test/fixtures/format-untranslated.json)、Jev (a) 3535 件・(b) 505 件、
+  /format の独立レビュー 18 件と差分のレビュー 8 件をすべて修正 (test/format1442.test.ts)、台帳 FM1〜FM15。
+- R018 は据え置き (ユーザーの決定)。反例 x = (1, 2, 2, 4)、y = (2, 3, 5, 5) を D0079 に。続きのコメントの文案は
+  experiments/r018-144/reply-draft.md (送る前に ChatGPT で裏取り: chatgpt-request.md。送るのはユーザー)。
+- 迷う訳の一覧 (外部の確認): experiments/format1442-translations-to-check.md。
 
-残り (公開の手順): 今の HEAD で全体の試験 (Node 24・22)、Linux で format 関係の試験、`node scripts/reliability.mjs`、
-版を 1.44.2 に (CHANGELOG の見出しは "unreleased")、main に 1 コミット、CI、タグ、npm の承認 (ユーザー)。
-
-その後 (1.44.3 以降): 独立レビューを CSV の読み込み → 混合モデル → 回帰の各関数 → メタ分析の順に (2 分野続けて確認済みの
-誤りが 0 なら止める)。依頼文は briefs/debug/review-prompt.md。
+次 (1.44.3 以降): 独立レビューを CSV の読み込み → 混合モデル → 回帰の各関数 → メタ分析の順に (2 分野続けて確認済みの
+誤りが 0 なら止める)。依頼文は briefs/debug/review-prompt.md。注意: 時間の試験 (debug144-emmeans の 320 群、60 秒) は
+CI の Node 22 で揺れる。また落ちたら制限を見直す。
 
 ## ユーザーがすること (待ち)
 
