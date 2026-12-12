@@ -32,7 +32,8 @@ found by a machine check of the dictionaries, by Jev (a judging model) over ever
   was overwritten by the column.
 - `rma` with a moderator given as a vector names its coefficient "mods", as metafor (it was "").
 - `localeEn()`, `localeJa()` and the locales of `/locales` return copies: editing one no longer changes the library's
-  words. A locale of one's own may leave out `labels`, `messages` or `terms`.
+  words. A locale of one's own without `labels`, `messages` or `terms` (from JavaScript, unchecked by the type) no
+  longer fails.
 
 ### Fixed
 

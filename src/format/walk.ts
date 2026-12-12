@@ -77,11 +77,10 @@ function walkObject(x: Obj, o: WalkOptions, ctx: Ctx): Block[] {
   return generic(x, new Set(), ctx, { brief: false, depth: 0 });
 }
 
-/** Whether v is a result that a layout of its own shows (a family's, or a table's) */
+/** Whether v is a result that a layout of its own shows (a family's: a list of plain tables stays as before) */
 function isResult(v: unknown, ctx: Ctx): boolean {
   if (!isObj(v) || ctx.seen.has(v)) return false;
   const y = stateless(v);
-  if (objectTable(y, ctx) !== undefined) return true;
   return FAMILIES.some((f) => {
     try {
       return f.test(y);

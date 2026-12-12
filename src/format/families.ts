@@ -471,7 +471,7 @@ const medpolish: Family = {
     const vec = (k: string): Text => Array.from(x[k] as ArrayLike<number>, num).join(", ");
     return {
       head: [
-        { type: "fields", rows: [{ label: { label: "overall" }, value: num(x.overall as number) }, { label: { label: "row" }, value: vec("row") }, { label: { label: "col" }, value: vec("col") }] },
+        { type: "fields", rows: [{ label: { label: "overall" }, value: num(x.overall as number) }, { label: { label: "rowEffects" }, value: vec("row") }, { label: { label: "colEffects" }, value: vec("col") }] },
         matrixBlock(x.residuals as ArrayLike<number>[], undefined, undefined, ctx, "residuals"),
       ],
       used: new Set(["overall", "row", "col", "residuals"]),

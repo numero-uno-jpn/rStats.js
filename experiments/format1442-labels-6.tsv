@@ -1,5 +1,5 @@
 absResidual	绝对残差	절대 잔차	residuos absolutos	absolute Residuen	résidus absolus	resíduos absolutos
-add	加到单元格的值	셀에 더하는 값	valor añadido a las celdas	zu den Zellen addierter Wert	valeur ajoutée aux cellules	valor somado às células
+add	加上的常数	더하는 상수	constante añadida	addierte Konstante	constante ajoutée	constante adicionada
 aliased	线性相关	선형 종속	linealmente dependiente	linear abhängig	linéairement dépendant	linearmente dependente
 allSig	全部显著	모두 유의	todas significativas	alle signifikant	toutes significatives	todas significativas
 apparentPrevalence	表观患病率	겉보기 유병률	prevalencia aparente	scheinbare Prävalenz	prévalence apparente	prevalência aparente
@@ -38,8 +38,8 @@ clusters	聚类	군집	conglomerados	Cluster	clusters	agrupamentos
 CO	CMH 统计量	CMH 통계량	estadístico CMH	CMH-Statistik	statistique CMH	estatística CMH
 COp	CMH p 值	CMH p 값	valor p de CMH	CMH-p-Wert	valeur p CMH	valor-p CMH
 code	代码	코드	código	Code	code	código
-col	列效应	열 효과	efectos de columna	Spalteneffekte	effets de colonne	efeitos de coluna
-row	行效应	행 효과	efectos de fila	Zeileneffekte	effets de ligne	efeitos de linha
+colEffects	列效应	열 효과	efectos de columna	Spalteneffekte	effets de colonne	efeitos de coluna
+rowEffects	行效应	행 효과	efectos de fila	Zeileneffekte	effets de ligne	efeitos de linha
 overall	总体效应	전체 효과	efecto global	Gesamteffekt	effet global	efeito global
 common	共同效应	공통 효과	efecto común	gemeinsamer Effekt	effet commun	efeito comum
 random	随机效应	변량효과	efectos aleatorios	Zufallseffekte	effets aléatoires	efeitos aleatórios
@@ -65,14 +65,8 @@ critValue	临界值	임계값	valor crítico	kritischer Wert	valeur critique	val
 curves	曲线	곡선	curvas	Kurven	courbes	curvas
 cusum	CUSUM	CUSUM	CUSUM	CUSUM	CUSUM	CUSUM
 cvCrit	交叉验证准则	교차검증 기준	criterio de validación cruzada	Kreuzvalidierungskriterium	critère de validation croisée	critério de validação cruzada
-d0	ACME (对照)	ACME (대조)	ACME (control)	ACME (Kontrolle)	ACME (contrôle)	ACME (controle)
-d1	ACME (处理)	ACME (처치)	ACME (tratado)	ACME (behandelt)	ACME (traité)	ACME (tratado)
 dAvg	ACME (平均)	ACME (평균)	ACME (promedio)	ACME (Mittel)	ACME (moyenne)	ACME (média)
-z0	ADE (对照)	ADE (대조)	ADE (control)	ADE (Kontrolle)	ADE (contrôle)	ADE (controle)
-z1	ADE (处理)	ADE (처치)	ADE (tratado)	ADE (behandelt)	ADE (traité)	ADE (tratado)
 zAvg	ADE (平均)	ADE (평균)	ADE (promedio)	ADE (Mittel)	ADE (moyenne)	ADE (média)
-n0	被中介的比例 (对照)	매개된 비율 (대조)	proporción mediada (control)	vermittelter Anteil (Kontrolle)	proportion médiée (contrôle)	proporção mediada (controle)
-n1	被中介的比例 (处理)	매개된 비율 (처치)	proporción mediada (tratado)	vermittelter Anteil (behandelt)	proportion médiée (traité)	proporção mediada (tratado)
 nAvg	被中介的比例 (平均)	매개된 비율 (평균)	proporción mediada (promedio)	vermittelter Anteil (Mittel)	proportion médiée (moyenne)	proporção mediada (média)
 decay	权重衰减	가중치 감쇠	decaimiento de pesos	Gewichtsverfall	décroissance des poids	decaimento de pesos
 decisionInterval	决策区间	결정 구간	intervalo de decisión	Entscheidungsintervall	intervalle de décision	intervalo de decisão
@@ -136,7 +130,7 @@ failed	失败	실패	fallido	fehlgeschlagen	échec	falhou
 failures	失败次数	실패 횟수	fallos	Ausfälle	échecs	falhas
 familySpec	分布族	분포족	familia	Verteilungsfamilie	famille	família
 fpr	假阳性率	위양성률	tasa de falsos positivos	Falsch-positiv-Rate	taux de faux positifs	taxa de falsos positivos
-format	显示格式	표시 형식	formato de presentación	Anzeigeformat	format d'affichage	formato de exibição
+format	格式	형식	formato	Format	format	formato
 ftResiduals	Freeman-Tukey 残差	Freeman-Tukey 잔차	residuos de Freeman-Tukey	Freeman-Tukey-Residuen	résidus de Freeman-Tukey	resíduos de Freeman-Tukey
 gof	拟合优度	적합도	bondad de ajuste	Anpassungsgüte	qualité d'ajustement	qualidade de ajuste
 gofn	按项数的拟合优度	항 수별 적합도	bondad de ajuste por número de términos	Anpassungsgüte nach Anzahl der Terme	qualité d'ajustement selon le nombre de termes	qualidade de ajuste por número de termos
@@ -165,7 +159,6 @@ knot	节点	매듭점	nudo	Knoten	nœud	nó
 layers	层	층	capas	Schichten	couches	camadas
 lcl	下控制限	하한 관리한계	límite de control inferior	untere Kontrollgrenze	limite de contrôle inférieure	limite de controle inferior
 ucl	上控制限	상한 관리한계	límite de control superior	obere Kontrollgrenze	limite de contrôle supérieure	limite de controle superior
-lev	杠杆值	레버리지	apalancamiento	Hebelwert	levier	alavancagem
 leverageSmooth	杠杆值 (平滑)	레버리지 (평활)	apalancamiento (suavizado)	Hebelwert (geglättet)	levier (lissé)	alavancagem (suavizada)
 Lik	似然	우도	verosimilitud	Likelihood	vraisemblance	verossimilhança
 linkPhi	精度的连接函数	정밀도의 연결함수	función de enlace para la precisión	Link-Funktion für die Präzision	fonction de lien pour la précision	função de ligação para a precisão
@@ -231,7 +224,6 @@ npar	npar	npar	npar	npar	npar	npar
 nsigmas	sigma 数	시그마 수	número de sigmas	Anzahl der Sigmas	nombre de sigmas	número de sigmas
 nuisanceParameter	局外参数	장애 모수	parámetro de molestia	Störparameter	paramètre de nuisance	parâmetro de perturbação
 origN	原始长度	원래 길이	longitud original	ursprüngliche Länge	longueur d'origine	comprimento original
-out	离群值	이상값	atípicos	Ausreißer	valeurs aberrantes	valores atípicos
 pad	填充	패딩	relleno	Auffüllung	remplissage	preenchimento
 PAdjusted	调整后 p 值	보정된 p 값	valor p ajustado	angepasster p-Wert	valeur p ajustée	valor-p ajustado
 penCrit	惩罚准则	벌점 기준	criterio penalizado	penalisiertes Kriterium	critère pénalisé	critério penalizado
@@ -239,11 +231,9 @@ predictors	预测变量	예측변수	predictores	Prädiktoren	prédicteurs	predi
 predictorVariables	预测变量	예측변수	predictores	Prädiktoren	prédicteurs	preditores
 prevalence	患病率	유병률	prevalencia	Prävalenz	prévalence	prevalência
 prob	概率	확률	probabilidades	Wahrscheinlichkeiten	probabilités	probabilidades
-ps	倾向评分	성향 점수	puntuación de propensión	Propensity-Score	score de propension	escore de propensão
 qq	Q-Q	Q-Q	Q-Q	Q-Q	Q-Q	Q-Q
 rater	评分者	평가자	evaluador	Beurteiler	évaluateur	avaliador
 raters	评分者数	평가자 수	número de evaluadores	Anzahl der Beurteiler	nombre d'évaluateurs	número de avaliadores
-raw	原始尺度	원래 척도	escala original	Rohskala	échelle brute	escala bruta
 rawHessian	Hessian 矩阵 (变换前)	헤세 행렬 (변환 전)	hessiana (sin transformar)	Hesse-Matrix (untransformiert)	hessienne (non transformée)	hessiana (não transformada)
 reject	拒绝	기각	rechazado	verworfen	rejeté	rejeitado
 residDeviance	残差偏差	잔차 이탈도	devianza residual	Residuendevianz	déviance résiduelle	deviância residual
@@ -281,7 +271,6 @@ seShift	偏移量 (标准误单位)	이동 (표준오차 단위)	desplazamiento 
 slab	研究标签	연구 라벨	etiquetas de estudio	Studienbezeichnungen	étiquettes des études	rótulos dos estudos
 span	跨度	스팬	amplitud	Spanne	empan	amplitude
 spar	平滑参数	평활 모수	parámetro de suavizado	Glättungsparameter	paramètre de lissage	parâmetro de suavização
-spec	谱	스펙트럼	espectro	Spektrum	spectre	espectro
 stabilized	稳定化	안정화	estabilizado	stabilisiert	stabilisé	estabilizado
 statisticName	统计量	통계량	estadístico	Statistik	statistique	estatística
 stdDevMethod	标准差方法	표준편차 방법	método de desviación estándar	Methode der Standardabweichung	méthode de l'écart type	método do desvio padrão
@@ -297,7 +286,6 @@ terms	项	항	términos	Terme	termes	termos
 thetaEstimated	估计的 θ	추정된 θ	θ estimado	geschätztes θ	θ estimé	θ estimado
 title	标题	제목	título	Titel	titre	título
 titles	标题	제목	títulos	Titel	titres	títulos
-to	补正的单元格	보정된 셀	celdas corregidas	korrigierte Zellen	cellules corrigées	células corrigidas
 traceHat	帽子矩阵的迹	햇 행렬의 대각합	traza de la matriz sombrero	Spur der Hat-Matrix	trace de la matrice chapeau	traço da matriz chapéu
 treat	处理	처치	tratamiento	Behandlung	traitement	tratamento
 treat1	处理 1	처치 1	tratamiento 1	Behandlung 1	traitement 1	tratamento 1

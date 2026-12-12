@@ -891,7 +891,7 @@ export function asFactor(file: DataFileResult, options: AsFactorOptions = {}): A
     });
     levels[name] = lev;
   }
-  return { data: markData(data), levels };
+  return { data: markData(data), levels: markData(levels) };
 }
 
 function unique(xs: readonly string[]): string[] {

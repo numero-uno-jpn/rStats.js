@@ -811,7 +811,8 @@ function read(fn: string, input: string | FileBytes, options: ReadTableOptions, 
       }
     }
   }
-  const result: ReadTableResult = { data: markData(data), columns, levels, rowNames, nrow, encoding, warnings };
+  // (levels is keyed by the data's column names: marked too)
+  const result: ReadTableResult = { data: markData(data), columns, levels: markData(levels), rowNames, nrow, encoding, warnings };
   return reported(fn, result);
 }
 

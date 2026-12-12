@@ -3,8 +3,8 @@ import { describe, expect, it } from "vitest";
 import { format, localeEn, localeJa, resolveText, type FormatLocale } from "../src/entries/format.js";
 import { localeDe } from "../src/entries/locales.js";
 import { binomTest, lm, medpolish, rma, split, tapply, varTest } from "../src/index.js";
-import { addmargins, xtabs } from "../src/entries/descriptive.js";
-import { jonckheereTest, propTest } from "../src/entries/tests.js";
+import { addmargins, naOmit, xtabs } from "../src/entries/descriptive.js";
+import { jonckheereTest, propTest, pwrT2nTest } from "../src/entries/tests.js";
 import { formatNumber } from "../src/format/number.js";
 import { displayWidth } from "../src/format/render.js";
 import { readCsv } from "../src/entries/io.js";
@@ -120,5 +120,24 @@ describe("format: faults found in 1.44.2", () => {
     expect(format(lm("y ~ x1 + x2", { y: [1, 3, 2, 5, 4, 6], x1: [1, 2, 3, 4, 5, 6], x2: [2, 4, 6, 8, 10, 12] }))).toMatch(/^x2\s+NA\s+NA\s+NA\s+NA$/m);
     const r = rma([0.1, 0.3, 0.35, 0.65, 0.45, 0.2], [0.04, 0.03, 0.05, 0.02, 0.03, 0.04], { mods: [1, 2, 3, 4, 5, 2] });
     expect((r as unknown as { beta: { rowNames: string[] } }).beta.rowNames).toEqual(["intrcpt", "mods"]);
+  });
+  it("the review of the diff (R1): labels added for one result do not rename another's field", () => {
+    const s = format(pwrT2nTest({ n1: 20, n2: 30, d: 0.5 }));
+    expect(s).toMatch(/^n1\s+20$/m);
+    expect(s).not.toContain("proportion mediated");
+    expect(format(pwrT2nTest({ n1: 20, n2: 30, d: 0.5 }), ja)).not.toContain("媒介");
+  });
+  it("the review of the diff (R2, R7): naOmit keeps the data's names; readCsv's levels are the data's", () => {
+    const r = readCsv("df,p,group\n1,0.5,a\nNA,0.1,b\n3,0.00001,a\n");
+    const s = format(naOmit(r.data), ja);
+    expect(s.split("\n")[0]).toMatch(/^\s*df\s+p\s+group$/);
+    expect(s).not.toContain("<");
+    expect(format(r, ja)).not.toMatch(/^群/m);
+  });
+  it("the review of the diff (R6): only the columns the summary makes clash", () => {
+    const g = ["a", "a", "b", "b", "c", "c", "a", "b", "c", "a"];
+    const y = [1, 2, 3, 4, 5, 6, 2, 3, 4, 1];
+    expect(() => emmSummary(emmeans(lm("y ~ t.ratio", { y, "t.ratio": g }), "~ t.ratio"), { infer: [true, false] })).not.toThrow();
+    expect(() => emmSummary(emmeans(lm("y ~ t.ratio", { y, "t.ratio": g }), "~ t.ratio"), { infer: [false, true] })).toThrow(/the variable 't.ratio'/);
   });
 });

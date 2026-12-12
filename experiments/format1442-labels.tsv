@@ -2,7 +2,7 @@
 # their English form as the English label. Names of the data or of a model (variables, levels, parameters) and R's
 # identifiers and symbols are in format1442-keep.txt instead.
 absResidual	absolute residuals	残差の絶対値
-add	value added to cells	セルに加える値
+add	added constant	加える定数
 aliased	aliased	一次従属
 allSig	all significant	すべて有意
 apparentPrevalence	apparent prevalence	見かけの有病率
@@ -41,8 +41,8 @@ clusters	clusters	クラスター
 CO	CMH statistic	CMH 統計量
 COp	CMH p-value	CMH の p 値
 code	code	コード
-col	column effects	列の効果
-row	row effects	行の効果
+colEffects	column effects	列の効果
+rowEffects	row effects	行の効果
 overall	overall effect	全体の効果
 common	common effect	共通効果
 random	random effects	変量効果
@@ -68,14 +68,8 @@ critValue	critical value	臨界値
 curves	curves	曲線
 cusum	CUSUM	CUSUM
 cvCrit	cross-validation criterion	交差検証の基準
-d0	ACME (control)	ACME (対照)
-d1	ACME (treated)	ACME (処置)
 dAvg	ACME (average)	ACME (平均)
-z0	ADE (control)	ADE (対照)
-z1	ADE (treated)	ADE (処置)
 zAvg	ADE (average)	ADE (平均)
-n0	proportion mediated (control)	媒介された割合 (対照)
-n1	proportion mediated (treated)	媒介された割合 (処置)
 nAvg	proportion mediated (average)	媒介された割合 (平均)
 decay	weight decay	重み減衰
 decisionInterval	decision interval	決定区間
@@ -139,7 +133,7 @@ failed	failed	失敗
 failures	failures	失敗した回数
 familySpec	family	分布族
 fpr	false positive rate	偽陽性率
-format	display format	表示形式
+format	format	形式
 ftResiduals	Freeman-Tukey residuals	Freeman-Tukey 残差
 gof	goodness of fit	適合度
 gofn	goodness of fit by number of terms	項の数ごとの適合度
@@ -168,7 +162,6 @@ knot	knots	節点
 layers	layers	層
 lcl	lower control limit	下方管理限界
 ucl	upper control limit	上方管理限界
-lev	leverage	てこ比
 leverageSmooth	leverage (smoothed)	てこ比 (平滑化)
 Lik	likelihood	尤度
 linkPhi	link for precision	精度のリンク
@@ -234,7 +227,6 @@ npar	npar	パラメータ数
 nsigmas	sigmas	シグマの数
 nuisanceParameter	nuisance parameter	局外パラメータ
 origN	original length	元の長さ
-out	outliers	外れ値
 pad	padding	パディング
 PAdjusted	adjusted p-value	調整済み p 値
 penCrit	penalized criterion	罰則つきの基準
@@ -242,11 +234,9 @@ predictors	predictors	予測変数
 predictorVariables	predictors	予測変数
 prevalence	prevalence	有病率
 prob	probabilities	確率
-ps	propensity score	傾向スコア
 qq	Q-Q	Q-Q
 rater	raters	評価者
 raters	raters	評価者の数
-raw	raw scale	元の尺度
 rawHessian	Hessian (untransformed)	ヘッセ行列 (変換前)
 reject	rejected	棄却
 residDeviance	residual deviance	残差逸脱度
@@ -284,7 +274,6 @@ seShift	shift (standard errors)	検出するずれ (標準誤差の単位)
 slab	study labels	研究のラベル
 span	span	スパン
 spar	smoothing parameter	平滑化パラメータ
-spec	spectrum	スペクトル
 stabilized	stabilized	安定化
 statisticName	statistic	統計量の名前
 stdDevMethod	standard deviation method	標準偏差の手法
@@ -300,7 +289,6 @@ terms	terms	項
 thetaEstimated	θ estimated	θ を推定
 title	title	表題
 titles	titles	表題
-to	cells corrected	補正するセル
 traceHat	trace of the hat matrix	ハット行列のトレース
 treat	treatment	処置
 treat1	treatment 1	処置 1

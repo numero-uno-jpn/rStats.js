@@ -123,3 +123,19 @@
 - 手引き 12 章の toBlocks の例 (英日) を新しい形に (統計量と母数の名前が term)。
 - 注意: zsh では `$files` が 1 語のまま渡る。ファイルの一覧は xargs で渡す (E1 の後の「データ操作と /io の試験」は
   実はファイル指定が効かず全体が流れていた。結果は全体の試験として有効)。
+
+## 公開前の差分の独立レビュー (2026-12-12、エージェント約 16 万 token)
+- `git diff main..HEAD -- src` (abb923ef)。報告 experiments/format1442-review-diff.md: 確認済み 8 件 (高 1・中 1・低 6)、疑い 2。
+- **R1 (高)**: 今回足した label n1 (mediate の「媒介された割合 (処置)」) が pwrT2nTest・ph2simon・tTOST の標本サイズ n1 に
+  当たった。足した label と同じ名前の欄を持つ src のファイルを機械で数えて洗い直し (約 100 名)、意味の違うものを直した:
+  d0・d1・z0・z1・n0・n1 (mediate 専用)、out (ph2simon の候補)、spec (ets のモデル)、to (density の範囲の終わり)、
+  lev (lda の水準)、ps (mjca)、raw (/io) は R の名前のまま (許す一覧)。row・col は medpolish 専用の rowEffects・
+  colEffects に。add は「加える定数」(cmdscale と labbe の両方)、format は「形式」(io と asFactor の両方)。
+- R2: naOmit の結果に印 (データフレームを返す関数で唯一抜けていた)。R7: readCsv と asFactor の levels (列名が鍵) にも印。
+- R4 (低): random は 1.40.0 から日本語などで「変量効果」。decompose の random (残りの成分) にも当たるのは以前から。英語も
+  そろえた形のまま (記録だけ)。
+- R6: emmSummary の名前の衝突は、実際に作る列だけで判定 (put)。メッセージから関数名を外した (emmConfint などからも呼ばれる)。
+- R8: FormatLocale の型は変えない (localeJa().labels を読む側が壊れる)。CHANGELOG の書き方を「型の検査のない JavaScript から」に。
+- R10: 結果の一覧の表示は、部分がどれも family の結果のときだけ (表だけの部分の並びは前のまま)。
+- R9 (margin の二義) は迷う訳の一覧に既にある。
+- 試験は test/format1442.test.ts (R1・R2/R7・R6。修正前のコードで落ちるのを確認)。

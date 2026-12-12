@@ -1282,15 +1282,17 @@ function summaryOf(fn: string, grid: EmmGrid, options: EmmSummaryOptions): EmmSu
     data[v.name] = col;
   }
   const estCol = back ? grid.invLabel : grid.estName;
-  // (a variable with the name of one of the summary's columns would be overwritten by it in `data`, and the readers of
+  // (a variable with the name of a column the summary makes would be overwritten by it in `data`, and the readers of
   // the summary would take one for the other: an error, 1.44.2. R's data frame keeps both columns under one name)
-  const own = [estCol, "SE", "df", "lower.CL", "upper.CL", "asymp.LCL", "asymp.UCL", "null", "t.ratio", "z.ratio", "p.value"];
-  const clash = grid.variables.map((v) => v.name).find((name) => own.includes(name));
-  if (clash !== undefined) throw new RangeError(`emmSummary: the variable '${clash}' has the name of a column of the summary; rename it in the data`);
+  const variableNames = new Set(grid.variables.map((v) => v.name));
+  const put = (name: string, col: (number | string)[]): void => {
+    if (variableNames.has(name)) throw new RangeError(`the variable '${name}' has the name of a column of the summary of the estimated marginal means; rename it in the data`);
+    data[name] = col;
+  };
   const backEst = (x: number, i: number): number => (!back ? x : bias === undefined ? tran!.linkinv(x) : bias.value(x, i));
-  data[estCol] = est.map(backEst);
-  data.SE = se.map((s, i) => (!back ? s : s * Math.abs(bias === undefined ? tran!.muEta(est[i]!) : bias.slope(est[i]!, i))));
-  data.df = df;
+  put(estCol, est.map(backEst));
+  put("SE", se.map((s, i) => (!back ? s : s * Math.abs(bias === undefined ? tran!.muEta(est[i]!) : bias.slope(est[i]!, i)))));
+  put("df", df);
   columns.push(estCol, "SE", "df");
   if (infer[0]) {
     const [lo, hi] = asymp ? ["asymp.LCL", "asymp.UCL"] : ["lower.CL", "upper.CL"];
@@ -1301,20 +1303,20 @@ function summaryOf(fn: string, grid: EmmGrid, options: EmmSummaryOptions): EmmSu
     // monotone and R swaps all three rows, two of them into decreasing order)
     const first = Array.from({ length: n }, (_, i) => i).find((i) => !Number.isNaN(L[i]!) && !Number.isNaN(U[i]!));
     if (back && (bias === undefined ? tran!.decreasing === true : first !== undefined && L[first]! > U[first]!)) [L, U] = [U, L];
-    data[lo] = L;
-    data[hi] = U;
+    put(lo, L);
+    put(hi, U);
     columns.push(lo, hi);
   }
   if (infer[1]) {
     // (on the response scale only where the back-transformed null is not 0, as R: not for the sqrt link; 1.34.1,
     // BUG-emmixed-10; and only where a null is not 0, given or not, as R: 1.35.1, check1351 emmixed log)
     if (nulls.some((v, i) => (back ? backEst(v, i) : v) !== 0)) {
-      data.null = nulls.map(backEst);
+      put("null", nulls.map(backEst));
       columns.push("null");
     }
     const tName = asymp ? "z.ratio" : "t.ratio";
-    data[tName] = tRatio;
-    data["p.value"] = pv;
+    put(tName, tRatio);
+    put("p.value", pv);
     columns.push(tName, "p.value");
   }
   // (non-estimable rows: NaN, without a note column, as R's data frame; log 7.5)
