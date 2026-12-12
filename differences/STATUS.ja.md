@@ -284,7 +284,7 @@
 | R015 | DescTools | JonckheereTerpstraTest: two-sided p-values above 1 and negative exact p-values on R 4.6 | 文案あり |  | 2026-11-30 | D0262, D0263 |
 | R016 | epiR | epi.2by2 (OR.strata.score): The score interval of the odds ratio is searched in steps from 1.1 times the estimate | 文案あり |  | 2026-11-30 | D0068 |
 | R017 | Exact | exact.test(method = "boschloo"), two-sided "square": The rejection region is completed by Barnard's convexity | 文案あり |  | 2026-11-30 | D0071 |
-| [R018](https://bugs.r-project.org/show_bug.cgi?id=19404) | R (stats) | wilcox.test: exact conditional interval with ties reports conf.level 1 when a limit is the smallest or largest difference | 送付済み | 2026-12-06 | 2026-11-30 | D0079 |
+| [R018](https://bugs.r-project.org/show_bug.cgi?id=19404) | R (stats) | wilcox.test: exact conditional interval with ties reports conf.level 1 when a limit is the smallest or largest difference | 送付済み | 2026-12-06 | 2026-12-12 | D0079 |
 | R019 | R (stats) | mcnemar.test (continuity correction): With fractional counts whose discordant cells differ by less than 1 | 取り下げ |  | 2026-11-30 | D0081 |
 | R020 | dunn.test | step-wise adjustments (holm, hs, hochberg, bh, by): Tied p-values are ranked in the order of the comparisons | 文案あり |  | 2026-11-30 | D0086 |
 | [R021](https://bugs.r-project.org/show_bug.cgi?id=19403) | R (stats) | binomial glm with large prior weights reports converged = TRUE at coefficients of 1e15 (no separation): the default start depends on the weights | 送付済み | 2026-12-06 | 2026-11-30 | D0087 |
@@ -358,7 +358,7 @@
 | D0068 | 確定 | epiR | R016 | epiR のオッズ比のスコア区間 (epi.2by2 の OR.strata.score) — 推定値の 1.1 倍 (または 1/1.1 倍) から 0.1% 刻みで進むので、大きな表では区間がちょうど … |
 | D0071 | 確定 | Exact | R017 | Exact の両側 "square" の Boschloo 検定 — 棄却域を Barnard の凸性で補うが、両側の統計量はこの性質を持たない。20/60 対 9/25 では Fisher の p 値が 1 の表 … |
 | D0078 | 確定 | base-r |  | wilcox.test(x, conf.int = TRUE) (1 標本または対応あり) の正確法で、同順位かゼロがある場合 (R 4.6 の条件付き区間) — 下端を P(V > v) <= alpha' … |
-| D0079 | 確定 | base-r | R018 | wilcox.test(x, y, conf.int = TRUE) の正確法で、同順位がある場合 (R 4.6 の条件付き区間) — 最初や最後の差にある端の裾を 0 と報告し、水準を過大にする … |
+| D0079 | 確定 | base-r | R018 | wilcox.test(x, y, conf.int = TRUE) の正確法で、同順位がある場合 (R 4.6 の条件付き区間) — 最初や最後の差にある端の裾を 0 … |
 | D0086 | 確定 | dunn.test | R020 | 同順位の p 値がある dunn.test の段階的な調整 (holm、hs、hochberg、bh、by) — 同順位を比較の順に順位付けし、同じ p 値に違う調整値が付く (holm で … |
 | D0087 | 確定 |  | R021 | IRLS のステップで deviance が増える glm (すべての重みが 1000 の binomial の y ~ x) — glm.fit はそのステップを受け入れる。deviance は … |
 | D0101 | 確定 |  | R022 | 重み 0 の行がある gaussian glm の AIC — Inf。family の aic がその行の重みの log(0) を取り、n にも数える — その行は尤度に入れない (すべての … |

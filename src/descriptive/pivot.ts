@@ -8,6 +8,7 @@
 // its `onWarning` option.
 
 import { formatR } from "../htest/core/simulate.js";
+import { markData } from "../internal/dataMark.js";
 import type { DataFrame } from "../models/modelFrame.js";
 import { addColumn, compareValues, isMissing, pick, rowCount, type Column, type DataValue } from "./dataFrames.js";
 import { reportWarnings } from "../internal/warnings.js";
@@ -368,7 +369,7 @@ export function pivotLonger(data: DataFrame, options: PivotLongerOptions): DataF
   });
   if (options.onWarning !== undefined) for (const w of new Set(warnings)) options.onWarning(w);
   else reportWarnings("pivotLonger", warnings);
-  return out;
+  return markData(out);
 }
 
 // ---- pivotWider ----
@@ -569,5 +570,5 @@ export function pivotWider(data: DataFrame, options: PivotWiderOptions = {}): Da
   } else {
     for (const v of valuesFrom) for (const m of nameOrder) addColumn(out, columnName(v, m), columnOf(v, m));
   }
-  return out;
+  return markData(out);
 }

@@ -10,6 +10,7 @@
 import { STATE_FIELDS } from "../internal/fitState.js";
 import type { Block, Text } from "./ir.js";
 import { type Ctx, type Obj, columnTable, isBoolArray, isMatrix, isNumArray, isObj, isPName, isScalar, isStrArray, namedMatrix, namesByLength, NAME_ARRAYS, sameArray, scalarText } from "./shape.js";
+import { isMarkedData, markData } from "../internal/dataMark.js";
 
 type TableBlock = Extract<Block, { type: "table" }>;
 
@@ -18,7 +19,7 @@ const LABEL_KEYS = new Set([...NAME_ARRAYS, "statisticName", "parameterName", "n
 /** Pairs that hold the same scalar under two names (the second is not shown when it equals the first) */
 const ALIASES: Readonly<Record<string, string>> = { stdError: "stdErr", stdErr: "stdError", PVAL: "pValue", STATISTIC: "statistic", nObs: "nobs", AIC: "aic", BIC: "bic", logLik: "loglik" };
 /** Lists of sentences shown as lists */
-const LIST_KEYS = new Set(["warnings", "messages", "notes"]);
+export const LIST_KEYS = new Set(["warnings", "messages", "notes"]);
 /** Vectors shown on one line up to this length; tables up to `MAX_ROWS` rows (more with `full`) */
 const SHORT = 10;
 const MAX_ROWS = 20;
@@ -42,7 +43,12 @@ export function generic(x: Obj, used: ReadonlySet<string>, ctx: Ctx, g: GenericO
   const shownScalars = new Map<string, unknown>();
   const shownArrays: ArrayLike<number>[] = [];
   const done = new Set<string>(used);
-  const names = namesByLength(x);
+  // (the keys of the user's data, and of a Map such as split()'s groups, are its names: shown as they are, and no
+  // column of it names the others; 1.44.2)
+  const dataNames = isMarkedData(x);
+  const names = dataNames ? new Map<number, { key: string; names: string[] }>() : namesByLength(x);
+  const name = (k: string): Text => (dataNames ? k : { label: k });
+  const titled = <T extends Block>(b: T): T => (dataNames && "title" in b ? { ...b, title: (b as { title?: Text }).title === undefined ? undefined : name((b as { title: { label?: string } }).title.label ?? "") } : b);
   const showAll = o.full;
   const room = (n: number): boolean => showAll || n <= MAX_ROWS;
 
@@ -111,13 +117,13 @@ export function generic(x: Obj, used: ReadonlySet<string>, ctx: Ctx, g: GenericO
       continue;
     }
     try {
-      const v = v0 instanceof Map ? Object.fromEntries(v0) : v0 instanceof Set ? Array.from(v0) : v0;
+      const v = v0 instanceof Map ? markData(Object.fromEntries(v0)) : v0 instanceof Set ? Array.from(v0) : v0;
       // scalars
       if (isScalar(v) || typeof v === "bigint") {
         const alias = ALIASES[k];
         if (alias !== undefined && shownScalars.has(alias) && shownScalars.get(alias) === v) continue;
         if (g.brief && g.depth === 0 && typeof v === "string" && v.length > 80) continue;
-        fields.push({ label: { label: k }, value: typeof v === "string" ? { term: v } : scalarText(v, ctx) });
+        fields.push({ label: name(k), value: typeof v === "string" ? { term: v } : scalarText(v, ctx) });
         shownScalars.set(k, v);
         continue;
       }
@@ -129,7 +135,7 @@ export function generic(x: Obj, used: ReadonlySet<string>, ctx: Ctx, g: GenericO
         if ((room(r) && c <= 12 && !g.brief) || showAll) {
           const rn = explicitNames(x, "rowNames", r) ?? names.get(r)?.names;
           const cn = explicitNames(x, "colNames", c) ?? (r === c ? rn : undefined) ?? names.get(c)?.names;
-          tables.push(matrixBlock(v, rn, cn, ctx, k));
+          tables.push(titled(matrixBlock(v, rn, cn, ctx, k)));
         } else hidden.push(k);
         continue;
       }
@@ -137,27 +143,28 @@ export function generic(x: Obj, used: ReadonlySet<string>, ctx: Ctx, g: GenericO
       if (isNumArray(v)) {
         if (shownArrays.some((a) => sameArray(a, v))) continue;
         shownArrays.push(v);
-        if ((v.length <= SHORT && !(g.brief && v.length > 4)) || showAll) fields.push({ label: { label: k }, value: Array.from(v, ctx.num).join(", ") });
+        if ((v.length <= SHORT && !(g.brief && v.length > 4)) || showAll) fields.push({ label: name(k), value: Array.from(v, ctx.num).join(", ") });
         else hidden.push(k);
         continue;
       }
       if (Array.isArray(v) && v.every((y) => y === null || isScalar(y))) {
-        if (v.length <= SHORT || showAll) fields.push({ label: { label: k }, value: { join: v.map((y) => scalarText(y, ctx)), sep: ", " } });
+        if (v.length <= SHORT || showAll) fields.push({ label: name(k), value: { join: v.map((y) => scalarText(y, ctx)), sep: ", " } });
         else hidden.push(k);
         continue;
       }
       // arrays of row objects
       if (Array.isArray(v) && v.every(isObj)) {
-        if (room(v.length) && (!g.brief || v.length <= 6 || showAll) && (g.depth === 0 || showAll)) tables.push(rowsBlock(v as Obj[], ctx, k));
+        if (room(v.length) && (!g.brief || v.length <= 6 || showAll) && (g.depth === 0 || showAll)) tables.push(titled(rowsBlock(v as Obj[], ctx, k)));
         else hidden.push(k);
         continue;
       }
       if (isObj(v)) {
         if (ctx.seen.has(v)) {
-          fields.push({ label: { label: k }, value: "<circular>" });
+          fields.push({ label: name(k), value: "<circular>" });
           continue;
         }
-        const t = objectTable(v, ctx, k);
+        const t0 = objectTable(v, ctx, k);
+        const t = t0 === undefined ? undefined : titled(t0);
         if (t !== undefined) {
           if ((room(t.cells.length) && (!g.brief || t.cells.length <= 8) && (g.depth === 0 || showAll)) || showAll) tables.push(t);
           else hidden.push(k);
@@ -171,8 +178,8 @@ export function generic(x: Obj, used: ReadonlySet<string>, ctx: Ctx, g: GenericO
           ctx.seen.delete(v);
           if (sub.length > 0) {
             const first = sub[0]!;
-            if (first.type === "fields" && first.title === undefined) tables.push({ ...first, title: { label: k } }, ...sub.slice(1));
-            else tables.push({ type: "fields", title: { label: k }, rows: [] }, ...sub);
+            if (first.type === "fields" && first.title === undefined) tables.push({ ...first, title: name(k) }, ...sub.slice(1));
+            else tables.push({ type: "fields", title: name(k), rows: [] }, ...sub);
           }
         } else hidden.push(k);
         continue;
@@ -205,13 +212,21 @@ function cell(v: unknown, ctx: Ctx, p: boolean): Text {
   return scalarText(v, ctx);
 }
 
+/** Whether the numbers of v are all in [0, 1] or missing (a column or a row that can be shown as p-values) */
+function probabilities(v: unknown): boolean {
+  if (!Array.isArray(v) && !ArrayBuffer.isView(v)) return true;
+  return Array.from(v as ArrayLike<unknown>).every((y) => typeof y !== "number" || Number.isNaN(y) || (y >= 0 && y <= 1));
+}
+
 /** A table of parallel columns */
 export function columnsBlock(x: Obj, keys: readonly string[], n: number, rowNames: string[] | undefined, ctx: Ctx, title?: Text): TableBlock {
-  const cols = keys.map((k) => ({ k, v: x[k] as ArrayLike<unknown>, p: isPName(k) }));
+  // (the user's data shows its own names: a column "df" or "p" is neither translated nor printed as a p-value)
+  const data = isMarkedData(x);
+  const cols = keys.map((k) => ({ k, v: x[k] as ArrayLike<unknown>, p: !data && isPName(k) && probabilities(x[k]) }));
   return {
     type: "table",
     ...(title !== undefined && { title }),
-    columns: keys.map((k) => ({ label: k })),
+    columns: keys.map((k): Text => (data ? k : { label: k })),
     rowNames: rowNames ?? Array.from({ length: n }, (_, i) => String(i + 1)),
     cells: Array.from({ length: n }, (_, i) => cols.map((c) => cell(c.v[i], ctx, c.p))),
   };
@@ -219,7 +234,8 @@ export function columnsBlock(x: Obj, keys: readonly string[], n: number, rowName
 
 export function matrixBlock(v: readonly ArrayLike<number>[], rowNames: readonly string[] | undefined, colNames: readonly string[] | undefined, ctx: Ctx, title?: string): TableBlock {
   const c = v[0]!.length;
-  const p = title !== undefined && isPName(title);
+  // (a matrix named as p-values, all in [0, 1]: kalmanLike's P is a covariance, 1.44.2)
+  const p = title !== undefined && isPName(title) && v.every(probabilities);
   return {
     type: "table",
     ...(title !== undefined && { title: { label: title } }),
@@ -252,7 +268,8 @@ export function objectTable(v: Obj, ctx: Ctx, title?: string): TableBlock | unde
   if (m !== undefined) return { ...matrixBlock(m.rows, m.rowNames, m.colNames, ctx), ...(t !== undefined && { title: t }) };
   const cols = columnTable(v);
   if (cols !== undefined && cols.keys.some((k) => isNumArray(v[k]) || isStrArray(v[k]))) {
-    const names = namesByLength(v).get(cols.n);
+    // (in the user's data a column "names" or "levels" is a column, not the row names; 1.44.2)
+    const names = isMarkedData(v) ? undefined : namesByLength(v).get(cols.n);
     const keys = names !== undefined ? cols.keys.filter((k) => k !== names.key) : cols.keys;
     if (keys.length === 0) return undefined;
     return columnsBlock(v, keys, cols.n, names?.names, ctx, t);
@@ -264,11 +281,12 @@ export function objectTable(v: Obj, ctx: Ctx, title?: string): TableBlock | unde
 export function rowsBlock(rows: readonly Obj[], ctx: Ctx, title?: string): TableBlock {
   const keys: string[] = [];
   for (const r of rows) for (const k of Object.keys(r)) if (!keys.includes(k) && typeof r[k] !== "function") keys.push(k);
-  const ps = keys.map(isPName);
+  const data = isMarkedData(rows);
+  const ps = keys.map((k) => !data && isPName(k) && rows.every((r) => probabilities([r[k]])));
   return {
     type: "table",
     ...(title !== undefined && { title: { label: title } }),
-    columns: keys.map((k) => ({ label: k })),
+    columns: keys.map((k): Text => (data ? k : { label: k })),
     cells: rows.map((r) => keys.map((k, j) => (r[k] === undefined ? "" : cell(r[k], ctx, ps[j]!)))),
   };
 }

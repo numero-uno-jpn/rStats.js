@@ -7,6 +7,7 @@
 
 import type { DataFrame } from "../models/modelFrame.js";
 import { reported } from "../internal/warnings.js";
+import { markData } from "../internal/dataMark.js";
 import type { BinaryBufferInput } from "./binary.js";
 import { readXlsxCells, type XlsxRawCell } from "./xlsx.js";
 import { civilDate, splitDays } from "./civil-date.js";
@@ -428,7 +429,7 @@ export function readXlsx(bytes: FileBytes, options: ReadXlsxOptions = {}): ReadX
     }
   }
   // each warning once, in the order of its first cell (R prints a repeated one once per cell)
-  return reported("readXlsx", { data, columns, nrow, sheet: book.sheetName, warnings: [...new Set(warnings)] });
+  return reported("readXlsx", { data: markData(data), columns, nrow, sheet: book.sheetName, warnings: [...new Set(warnings)] });
 }
 
 /**

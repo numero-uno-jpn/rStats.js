@@ -5,7 +5,7 @@
 grep で節を探し、全体を読まない)。版の中身は CHANGELOG.md、R との違いは differences/ (docs/differences-from-r.md)、計画は
 ROADMAP.md、作業の細かい記録は experiments/*-log.md。
 
-## 今の状態 (2026-12-12、セッション 76: デバッグの段階、1.44.1 公開済み)
+## 今の状態 (2026-12-12、セッション 77: デバッグの段階、1.44.1 公開済み、1.44.2 は公開の手前)
 
 - **機能追加の段階は 1.44.0 で終了** (ユーザーの決定 2026-12-12)。今は「バグを探してつぶし、信頼性を客観的に示す」段階。
   計画は ~/.claude/plans/fancy-fluttering-nova.md、記録はすべて **experiments/debug144-log.md** (決定・所見・修正の経緯を時系列で。
@@ -34,28 +34,20 @@ ROADMAP.md、作業の細かい記録は experiments/*-log.md。
 
 ## 次にやること
 
-**1.44.2 の計画はユーザーの承認済み (2026-12-12、セッション 76 の終わり): ~/.claude/plans/bright-waddling-pony.md**。範囲は
-A (/format の点検: 機械で辞書の欠けを数える → コーパスに端のケース約 100 値 → Jev の全件判定 → 確率の低い順に読んで直す)・
-B (R018: wilcox.test の conf.level を R の規則に)・C (/format の独立レビュー、A の後) をすべて 1.44.2 に (ユーザーの決定)。
-日本語以外の 6 言語は明らかな誤り (訳し漏れ・取り違え・意味の誤り) だけ直し、自然さや語の選び方で迷うものは一覧にして外部の
-確認に回す (ユーザーの決定)。作業ブランチ dev/format-1.44.2 (main から)、記録 experiments/format1442-log.md。
-以下の 1〜3 はその中身の詳細。
+**1.44.2 (セッション 77、2026-12-12): 作業ブランチ dev/format-1.44.2 (手元だけ) で中身は完成、公開の手前**。記録は
+experiments/format1442-log.md (計画 ~/.claude/plans/bright-waddling-pony.md の A・B・C をすべて実施)。
+- A: 機械の点検 (辞書の欠け 約 470 → 8 言語に。常設の試験 test/formatDictionaries.test.ts)、利用者のデータの列名を訳さない
+  印 (src/internal/dataMark.ts。ユーザーの決定: データの印で区別)、端のケース 85 値、Jev の全件 (a) 3535 件・(b) 505 件。
+- B: R018 は据え置き (ユーザーの決定)。反例 x = (1, 2, 2, 4)、y = (2, 3, 5, 5) を D0079 に。返事の文案は
+  experiments/r018-144/reply-draft.md (ユーザーは 12-12 02:22 UTC にお礼のコメントを送付済み。続きを送るかはユーザー)。
+- C: /format の独立レビュー 18 件と、公開前の差分のレビュー 8 件をすべて直した (test/format1442.test.ts)。台帳 FM1〜FM15。
+- 迷う訳の一覧 (外部の確認に回す): experiments/format1442-translations-to-check.md。
 
-1. **/format の点検を Jev で (1.44.2、ユーザーの提案 2026-12-12: /format にバグが残っていそう)**。試走は済み
-   (experiments/jev-format144/README.md): 数の誤り・取り違えは「英語版と同じ内容」の問いで AUC 1.00、訳し漏れは拾えない
-   (スクリプトで)。試走で見つかった本物: coeftest の rank が日本語で「順位」(正しくは「階数」)、balTab の treated・Contin.・
-   All (ESS) (de・zh)、silhouette の neighbor・sil width (de)、ph2single の type IIError (ja)、roc・auc の cases → cas (fr、要確認)。
-   次: 全 417 値 × 7 言語の判定 (約 2900 件、試走の約 4 倍の費用)、訳し漏れのスクリプト、確率の低い順に読んで直す。端のケース
-   (NaN・空・警告・長い名前・多い水準) の値も足す。鍵は ~/.config/typesafe/key (600、ユーザーが記入、値は表示しない)。
-   Jev の API: POST https://api.typesafe.ai/v1/systemone、model jev-latest、questions は type "noul" (命題が正しい確率)。
-2. R018 (PR#19404) の返事への対応 (ユーザーの決定 2026-12-12、1.44.2): wilcox.test の同順位のある正確な区間の conf.level は
-   元のデータの帰無分布で測る (Hothorn の返事、R が正しい)。probe で R の規則を確かめ → wilcoxTest.ts の conditionalCI を
-   合わせる → D0079 を r-bug から外し、R018 に返事を記録して withdrawn に。詳細は experiments/debug144-log.md の末尾。
-3. 1.44.2 以降: 独立レビューを /format (Jev の後) → CSV の読み込み → 混合モデル → 回帰の各関数 → メタ分析の順に (2 分野続けて確認済みの
-   誤りが 0 なら止める)。1 分野あたりレビューと修正で約 40 万 token。依頼文は briefs/debug/review-prompt.md。
-4. 記録だけの候補: デモの試験の R のコードの幅は今後も環境で揺れうる (上限 100 にした)。0/1/2 の状態を R の Surv は 1/2 とみて 0 を NA にし警告、rStats.js は survSplit も Surv の読み方も直さない
-   (Surv 全体で見る)。契約の監査の残り (na-row・length-mismatch-silent・zero-weight の所見の仕分けは未了、
-   experiments/debug144-contract4)。
+残り (公開の手順): 今の HEAD で全体の試験 (Node 24・22)、Linux で format 関係の試験、`node scripts/reliability.mjs`、
+版を 1.44.2 に (CHANGELOG の見出しは "unreleased")、main に 1 コミット、CI、タグ、npm の承認 (ユーザー)。
+
+その後 (1.44.3 以降): 独立レビューを CSV の読み込み → 混合モデル → 回帰の各関数 → メタ分析の順に (2 分野続けて確認済みの
+誤りが 0 なら止める)。依頼文は briefs/debug/review-prompt.md。
 
 ## ユーザーがすること (待ち)
 

@@ -171,11 +171,11 @@ it. Tree-shaking keeps only the imported functions and their dependencies.
 | `qbeta` | 99.2 KB | 44.2 KB |
 | `pt`, `qt` | 90.5 KB | 40.7 KB |
 | `glm`, `glmSummary` / `glm` with all its methods | 128.6 / 170.9 KB | 50.5 / 68.6 KB |
-| everything in the main entry point | 1404.8 KB | 518.5 KB |
+| everything in the main entry point | 1405.0 KB | 518.5 KB |
 | `@numero-uno-jpn/rstats/distributions` (all of it) | 265.6 KB | 103.8 KB |
-| `@numero-uno-jpn/rstats/tests` (all of it) | 1176.8 KB | 439.5 KB |
-| `@numero-uno-jpn/rstats/linalg` (all of it) | 70.9 KB | 25.6 KB |
-| `@numero-uno-jpn/rstats/descriptive` (all of it) | 235.7 KB | 95.2 KB |
+| `@numero-uno-jpn/rstats/tests` (all of it) | 1177.0 KB | 439.6 KB |
+| `@numero-uno-jpn/rstats/linalg` (all of it) | 71.1 KB | 25.7 KB |
+| `@numero-uno-jpn/rstats/descriptive` (all of it) | 235.9 KB | 95.3 KB |
 | `@numero-uno-jpn/rstats/numerics` (all of it) | 96.2 KB | 38.4 KB |
 | `@numero-uno-jpn/rstats/special` (all of it) | 68.6 KB | 30.7 KB |
 | `@numero-uno-jpn/rstats/mixed`: `lmer` alone / with lmerTest's tests | 75.7 / 190.8 KB | 28.4 / 79.1 KB |
@@ -189,11 +189,11 @@ it. Tree-shaking keeps only the imported functions and their dependencies.
 | `@numero-uno-jpn/rstats/timeseries` (all of it) | 379.8 KB | 152.0 KB |
 | `@numero-uno-jpn/rstats/smoothing` (all of it) | 172.5 KB | 72.8 KB |
 | `@numero-uno-jpn/rstats/causal` (all of it) | 252.0 KB | 100.8 KB |
-| `@numero-uno-jpn/rstats/plot` (all of it) | 457.2 KB | 177.1 KB |
-| `@numero-uno-jpn/rstats/emmeans` (all of it) | 315.6 KB | 124.2 KB |
-| `@numero-uno-jpn/rstats/io` (all of it) | 179.8 KB | 55.5 KB |
-| `@numero-uno-jpn/rstats/format` (all of it) | 79.8 KB | 26.7 KB |
-| `@numero-uno-jpn/rstats/locales` (all of it) | 156.3 KB | 31.5 KB |
+| `@numero-uno-jpn/rstats/plot` (all of it) | 457.4 KB | 177.2 KB |
+| `@numero-uno-jpn/rstats/emmeans` (all of it) | 315.9 KB | 124.3 KB |
+| `@numero-uno-jpn/rstats/io` (all of it) | 180.1 KB | 55.6 KB |
+| `@numero-uno-jpn/rstats/format` (all of it) | 109.4 KB | 35.7 KB |
+| `@numero-uno-jpn/rstats/locales` (all of it) | 229.6 KB | 64.1 KB |
 
 The subpath rows are an area bundled on its own. The per-area CDN files (`dist/<area>.js`) share code between areas
 through `dist/chunks/`, so one area loaded from them transfers more: 38 KB (`special`) to 472 KB (`tests`) gzipped,

@@ -1,0 +1,34 @@
+Forecasts from {model}	{model} 的预测	{model}에 의한 예측	Predicciones de {model}	Prognosen aus {model}	Prévisions à partir de {model}	Previsões de {model}
+AR ({p}) spectrum	AR ({p}) 谱	AR ({p}) 스펙트럼	espectro AR ({p})	AR-({p})-Spektrum	spectre AR ({p})	espectro AR ({p})
+Smoothed Periodogram	平滑周期图	평활 주기도	Periodograma suavizado	Geglättetes Periodogramm	Périodogramme lissé	Periodograma suavizado
+Raw Periodogram	原始周期图	원시 주기도	Periodograma bruto	Rohes Periodogramm	Périodogramme brut	Periodograma bruto
+Median of Differences	差值的中位数	차이의 중앙값	Mediana de las diferencias	Median der Differenzen	Médiane des différences	Mediana das diferenças
+Rank-Biserial Correlation	秩双列相关	순위 이연 상관	Correlación biserial de rangos	Rang-Biseriale Korrelation	Corrélation bisériale de rangs	Correlação bisserial de postos
+AUC of {roc}	{roc} 的 AUC	{roc}의 AUC	AUC de {roc}	AUC von {roc}	AUC de {roc}	AUC de {roc}
+difference in proportion	比例之差	비율의 차이	diferencia de proporciones	Differenz der Anteile	différence de proportions	diferença de proporções
+median-unbiased estimate & mid-p exact CI	中位数无偏估计与 mid-p 精确置信区间	중앙값 불편추정과 mid-p 정확 신뢰구간	estimación mediana insesgada e IC exacto mid-p	medianerwartungstreue Schätzung und exaktes mid-p-KI	estimation médiane sans biais et IC exact mid-p	estimativa mediana não viesada e IC exato mid-p
+successful convergence	收敛成功	수렴 성공	convergencia exitosa	Konvergenz erfolgreich	convergence réussie	convergência bem-sucedida
+Hessian is numerically singular: parameters are not uniquely determined	Hessian 数值奇异: 参数不能唯一确定	헤세 행렬이 수치적으로 특이함: 모수가 유일하게 결정되지 않음	la hessiana es numéricamente singular: los parámetros no están determinados de forma única	Hesse-Matrix numerisch singulär: Parameter sind nicht eindeutig bestimmt	la hessienne est numériquement singulière : les paramètres ne sont pas déterminés de façon unique	a hessiana é numericamente singular: os parâmetros não são determinados de forma única
+Not all thresholds are increasing: fit is invalid	并非所有阈值都递增: 拟合无效	모든 임계값이 증가하지는 않음: 적합이 무효	no todos los umbrales son crecientes: el ajuste no es válido	Nicht alle Schwellenwerte sind steigend: Anpassung ist ungültig	les seuils ne sont pas tous croissants : l'ajustement est invalide	nem todos os limiares são crescentes: o ajuste é inválido
+the Hessian is numerically singular	Hessian 数值奇异	헤세 행렬이 수치적으로 특이함	la hessiana es numéricamente singular	die Hesse-Matrix ist numerisch singulär	la hessienne est numériquement singulière	a hessiana é numericamente singular
+t value	t 值	t 값	valor t	t-Wert	valeur t	valor t
+z value	z 值	z 값	valor z	z-Wert	valeur z	valor z
+rejected	拒绝	기각	rechazada	verworfen	rejetée	rejeitada
+not rejected	未拒绝	기각하지 않음	no rechazada	nicht verworfen	non rejetée	não rejeitada
+exact	精确	정확	exacto	exakt	exact	exato
+analytical	解析的	해석적	analítico	analytisch	analytique	analítico
+categorical	分类	범주형	categórico	kategorial	catégoriel	categórico
+numeric	数值	수치형	numérico	numerisch	numérique	numérico
+two.sided	双侧	양측	bilateral	zweiseitig	bilatéral	bilateral
+one.sided	单侧	단측	unilateral	einseitig	unilatéral	unilateral
+greater	单侧 (大于)	단측 (큼)	unilateral (mayor)	einseitig (größer)	unilatéral (supérieur)	unilateral (maior)
+less	单侧 (小于)	단측 (작음)	unilateral (menor)	einseitig (kleiner)	unilatéral (inférieur)	unilateral (menor)
+number of successes	成功次数	성공 횟수	número de éxitos	Anzahl der Erfolge	nombre de succès	número de sucessos
+number of events	事件数	사건 수	número de eventos	Anzahl der Ereignisse	nombre d'événements	número de eventos
+number of trials	试验次数	시행 횟수	número de ensayos	Anzahl der Versuche	nombre d'essais	número de ensaios
+test statistic	检验统计量	검정통계량	estadístico de prueba	Prüfgröße	statistique de test	estatística de teste
+Brunner-Munzel Test Statistic	Brunner-Munzel 检验统计量	Brunner-Munzel 검정통계량	estadístico de Brunner-Munzel	Brunner-Munzel-Prüfgröße	statistique de Brunner-Munzel	estatística de Brunner-Munzel
+num df	分子 df	분자 자유도	gl del numerador	Zähler-df	ddl du numérateur	gl do numerador
+denom df	分母 df	분모 자유도	gl del denominador	Nenner-df	ddl du dénominateur	gl do denominador
+time base	时间基准	시간 기준	base temporal	Zeitbasis	base de temps	base de tempo
+statistic	统计量	통계량	estadístico	Prüfgröße	statistique	estatística

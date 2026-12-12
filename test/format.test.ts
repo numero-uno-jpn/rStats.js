@@ -32,11 +32,15 @@ describe("formatNumber", () => {
 });
 
 describe("labels and alignment", () => {
-  it("looks a label up in the locale, then in English, then splits the property's name", () => {
+  it("looks a label up in the locale, then in English, then keeps the name as it is (1.44.2)", () => {
     expect(resolve({ label: "pValue" }, ja)).toBe("p 値");
     expect(resolve({ label: "power" }, { ...ja, labels: {} })).toBe("power");
-    expect(resolve({ label: "fooBarDf" }, ja)).toBe("foo bar df");
-    expect(resolve({ label: "pval.foo" }, ja)).toBe("pval foo");
+    // (a name in no dictionary is a variable's or a level's: neither split into words nor changed)
+    expect(resolve({ label: "fooBarDf" }, ja)).toBe("fooBarDf");
+    expect(resolve({ label: "Sepal.Length" }, ja)).toBe("Sepal.Length");
+    // (R's column names padded with spaces are looked up trimmed; the prototype's keys are not labels)
+    expect(resolve({ label: "   Df" }, ja)).toBe("自由度");
+    expect(resolve({ label: "constructor" }, ja)).toBe("constructor");
     expect(resolve({ label: "F value" }, { tag: "xx", labels: {}, messages: {}, terms: {} })).toBe("F value");
   });
   it("counts East Asian wide characters as two columns", () => {
@@ -174,11 +178,11 @@ describe("families", () => {
 
 // The edges of the numbers shown (HANDOFF's C, 2026-12-10, session 68)
 describe("format: the edges of the numbers", () => {
-  it("keeps the other rows of a coefficient table with an aliased coefficient (its row empty)", () => {
+  it("keeps the other rows of a coefficient table with an aliased coefficient (its row NA, as R; NaN before 1.44.2)", () => {
     const s = format(lm("y ~ x1 + x2", { y: [1, 3, 2, 5, 4, 7], x1: [1, 2, 3, 4, 5, 6], x2: [2, 4, 6, 8, 10, 12] }));
     expect(s).toMatch(/estimate\s+standard error\s+t value\s+p-value/);
     expect(s).toMatch(/x1\s+1\.029\s+0\.2624\s+3\.92\s+0\.01725/);
-    expect(s).toMatch(/x2\s+NaN\s+NaN\s+NaN\s+NaN/);
+    expect(s).toMatch(/x2\s+NA\s+NA\s+NA\s+NA$/m);
   });
   it("writes a p-value below the floor as \"p-value < 0.0001\", not \"= <\" (English and Japanese)", () => {
     const t = chisqTest([[1000, 10], [10, 1000]]);

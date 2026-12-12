@@ -1,5 +1,5 @@
 {
- "about": "Bugs found in released versions, from the debugging stage after 1.44.0 on (experiments/debug144-log.md). Read by scripts/reliability.mjs for docs/reliability.md. since: the first version with the bug when known; fixed: the version with the fix (null while open); foundBy: review, contract, nist, fuzz, user, test.",
+ "about": "Bugs found in released versions, from the debugging stage after 1.44.0 on (experiments/debug144-log.md). Read by scripts/reliability.mjs for docs/reliability.md. since: the first version with the bug when known; fixed: the version with the fix (null while open); foundBy: review, contract, nist, fuzz, user, test, audit (a machine check, as the dictionaries' gaps), jev (Jev, a judging model).",
  "bugs": [
   {
    "id": "F1",
@@ -590,6 +590,156 @@
    "area": "descriptive",
    "en": "`qccGroups` put the value of a row with a missing label into a group \"null\"; R leaves the row out (and a NaN label is a group of its own)",
    "ja": "`qccGroups` が欠測のラベルの行の値を「null」という群に入れた。R はその行を落とす (NaN のラベルは 1 つの群)"
+  },
+  {
+   "id": "FM1",
+   "since": "1.39.0",
+   "fixed": "1.44.2",
+   "severity": "medium",
+   "foundBy": "audit",
+   "area": "format",
+   "en": "format translated or rewrote the column names of the user's data: a column `df`, `mean` or `p` of `fromRows`, `readCsv` and the other data functions was shown as the degrees of freedom, the mean or a p-value (自由度 in Japanese), and `Sepal.Length` as \"sepal length\"",
+   "ja": "format が利用者のデータの列名を訳したり書き換えたりした: `fromRows`・`readCsv` などの結果の列 `df`・`mean`・`p` を自由度・平均・p 値として (日本語では「自由度」)、`Sepal.Length` を「sepal length」と表示した"
+  },
+  {
+   "id": "FM2",
+   "since": "1.40.0",
+   "fixed": "1.44.2",
+   "severity": "low",
+   "foundBy": "audit",
+   "area": "format",
+   "en": "about 470 names of result properties and of R's table columns (glmAnova's Deviance and Resid. Df, polrAnova's padded `   Df`) had no dictionary entry and were shown in English, split into words, in every language",
+   "ja": "結果のプロパティ名と R の表の列名 約 470 (glmAnova の Deviance・Resid. Df、前に空白のある polrAnova の `   Df` など) が辞書になく、どの言語でも英語のまま (語に分けて) 表示された"
+  },
+  {
+   "id": "FM3",
+   "since": "1.39.0",
+   "fixed": "1.44.2",
+   "severity": "medium",
+   "foundBy": "audit",
+   "area": "format",
+   "en": "a test with two parameters printed them as `num df,denom df = 4, 4` (R: `num df = 4, denom df = 4`; var.test, oneway.test); worded names of statistics (number of successes) were not translated",
+   "ja": "母数が 2 つの検定が `num df,denom df = 4, 4` と表示した (R は `num df = 4, denom df = 4`。var.test、oneway.test)。語の統計量の名前 (number of successes) を訳さなかった"
+  },
+  {
+   "id": "FM4",
+   "since": "1.39.0",
+   "fixed": "1.44.2",
+   "severity": "medium",
+   "foundBy": "audit",
+   "area": "format",
+   "en": "matrices given as `{ rows, columns, values }` (rlmSummary, rlmVcov, the confint of polr and nls) were shown without their row and column names (numbered [1,], [,1]); a result shown as a table alone lost its warnings",
+   "ja": "`{ rows, columns, values }` の形の行列 (rlmSummary・rlmVcov・polr と nls の confint) を行名・列名なし ([1,]、[,1] の番号) で表示した。表だけで表示する結果は警告が落ちた"
+  },
+  {
+   "id": "FM5",
+   "since": "1.39.0",
+   "fixed": "1.44.2",
+   "severity": "medium",
+   "foundBy": "jev",
+   "area": "format",
+   "en": "`emmeans(fit, \"pairwise ~ g\")` (a list of the means and the contrasts) was formatted as an empty string",
+   "ja": "`emmeans(fit, \"pairwise ~ g\")` (平均と対比のリスト) を format すると空の文字列になった"
+  },
+  {
+   "id": "FM6",
+   "since": "1.39.0",
+   "fixed": "1.44.2",
+   "severity": "medium",
+   "foundBy": "jev",
+   "area": "format",
+   "en": "a matrix named `P` that is not p-values (kalmanLike's covariance) was labelled \"p-value\" and could be printed as \"< 0.0001\"",
+   "ja": "p 値でない `P` という名前の行列 (kalmanLike の共分散) を「p-value」と表示し、「< 0.0001」と書くことがあった"
+  },
+  {
+   "id": "FM7",
+   "since": "1.39.0",
+   "fixed": "1.44.2",
+   "severity": "medium",
+   "foundBy": "jev",
+   "area": "format",
+   "en": "tapply's result `{ dim, dimnames, values }` was shown without its names, and without its values when there were more than four (\"dimensions 12\" alone)",
+   "ja": "tapply の結果 `{ dim, dimnames, values }` を名前なしで、値が 5 個以上では値もなしで (「dimensions 12」だけ) 表示した"
+  },
+  {
+   "id": "FM8",
+   "since": "1.39.0",
+   "fixed": "1.44.2",
+   "severity": "high",
+   "foundBy": "review",
+   "area": "format",
+   "en": "a column of the user's data named `names`, `labels`, `levels`, `groups`, `values` or `strata` became the row names (its header and the row numbers lost); a column named like an internal field (`standardErrors`, `usedRows`) was dropped silently",
+   "ja": "利用者のデータの列 `names`・`labels`・`levels`・`groups`・`values`・`strata` が行名になった (見出しと行番号が消えた)。内部の欄と同じ名前の列 (`standardErrors`・`usedRows`) は黙って消えた"
+  },
+  {
+   "id": "FM9",
+   "since": "1.39.0",
+   "fixed": "1.44.2",
+   "severity": "high",
+   "foundBy": "review",
+   "area": "format",
+   "en": "`split()`'s groups (the data's levels) were shown as labels: a level `df`, `estimate`, `se` or `aic` became the degrees of freedom, the estimate, the standard error or AIC",
+   "ja": "`split()` の群 (データの水準) を label として表示した: 水準 `df`・`estimate`・`se`・`aic` が自由度・推定値・標準誤差・AIC になった"
+  },
+  {
+   "id": "FM10",
+   "since": "1.23.0",
+   "fixed": "1.44.2",
+   "severity": "high",
+   "foundBy": "review",
+   "area": "emmeans",
+   "en": "`emmSummary` with a model variable named as one of its columns (`df`, `SE`, `p.value`, ...) overwrote the variable with that column (the degrees of freedom shown as the levels); now an error that asks to rename the variable",
+   "ja": "モデルの変数の名前が要約の列 (`df`・`SE`・`p.value` など) と同じとき、`emmSummary` が変数をその列で上書きした (水準の代わりに自由度を表示)。変数の名前を変えるよう求めるエラーにした"
+  },
+  {
+   "id": "FM11",
+   "since": "1.39.0",
+   "fixed": "1.44.2",
+   "severity": "medium",
+   "foundBy": "review",
+   "area": "format",
+   "en": "contingency tables (`xtabs`, `propTable`, `addmargins`, `marginTable`) were shown as a flat list of counts without level names (`addmargins` with no count at all); medpolish's row effects, column effects and trace joined in one table when they had one length",
+   "ja": "分割表 (`xtabs`・`propTable`・`addmargins`・`marginTable`) を水準名なしの数の並びで (`addmargins` は数もなしで) 表示した。medpolish の行の効果・列の効果・反復の履歴が同じ長さのとき 1 つの表にした"
+  },
+  {
+   "id": "FM12",
+   "since": "1.39.0",
+   "fixed": "1.44.2",
+   "severity": "medium",
+   "foundBy": "review",
+   "area": "format",
+   "en": "an alternative other than two.sided, less and greater (jonckheereTest's increasing) was printed as the dictionary key `alternative.increasing.plain`",
+   "ja": "two.sided・less・greater 以外の対立仮説 (jonckheereTest の increasing) を辞書の鍵 `alternative.increasing.plain` のまま表示した"
+  },
+  {
+   "id": "FM13",
+   "since": "1.39.0",
+   "fixed": "1.44.2",
+   "severity": "medium",
+   "foundBy": "review",
+   "area": "format",
+   "en": "a locale of one's own without `labels`, `messages` or `terms` failed with a TypeError; `localeEn()` and the other locales returned the library's own dictionaries, so that editing one changed every later output; `resolveText({ msg: \"toString\" })` threw",
+   "ja": "`labels`・`messages`・`terms` のどれかがない自作の locale が TypeError になった。`localeEn()` などがライブラリの辞書そのものを返し、変更が以後の出力すべてに及んだ。`resolveText({ msg: \"toString\" })` が例外を投げた"
+  },
+  {
+   "id": "FM14",
+   "since": "1.39.0",
+   "fixed": "1.44.2",
+   "severity": "low",
+   "foundBy": "review",
+   "area": "format",
+   "en": "9999.7 was printed as `1.000e+4`; CJK extension characters, emoji and combining marks misaligned tables; a line break in a cell broke the table (Markdown too); aliased coefficients showed NaN where R prints NA; `prop 3` and the fallback word `parameter` were not translated; a one-column data frame named `warnings` was shown twice",
+   "ja": "9999.7 を `1.000e+4` と表示した。拡張漢字・絵文字・結合文字で表の桁がずれた。セルの改行で表が崩れた (Markdown も)。一次従属の係数を NaN と表示した (R は NA)。`prop 3` と代わりの語 `parameter` を訳さなかった。列 `warnings` だけのデータを 2 回表示した"
+  },
+  {
+   "id": "FM15",
+   "since": "1.20.0",
+   "fixed": "1.44.2",
+   "severity": "low",
+   "foundBy": "review",
+   "area": "meta",
+   "en": "`rma` with a moderator given as a vector named its coefficient \"\" (metafor: \"mods\")",
+   "ja": "`rma` に調整変数をベクトルで渡すと係数の名前が \"\" になった (metafor は \"mods\")"
   }
  ]
 }

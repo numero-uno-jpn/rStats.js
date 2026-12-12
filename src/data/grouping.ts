@@ -9,6 +9,7 @@
 // level's value.
 
 import { formatR } from "../htest/core/simulate.js";
+import { markData } from "../internal/dataMark.js";
 import { numberLevels } from "../internal/levels.js";
 import { expandRhs, formulaVariables, parseFormula } from "../models/formula.js";
 import { compareCodePoints, type DataFrame } from "../models/modelFrame.js";
@@ -253,7 +254,7 @@ export function split<T>(
     const name = cellLevels(g, cell).map(levelName).join(sep);
     // Two different combinations of levels whose names joined with sep coincide would overwrite one another
     if (out.has(name)) throw new RangeError(`the group names joined with '${sep}' are not unique ('${name}'); use another sep`);
-    out.set(name, frame ? rowsOf(x as DataFrame, rows) : rows.map((i) => xs[i]!));
+    out.set(name, frame ? markData(rowsOf(x as DataFrame, rows)) : rows.map((i) => xs[i]!));
   });
   return out;
 }
@@ -408,7 +409,7 @@ export function aggregate(
     const valueCols = values.map((v) => numericColumn(v, has(v) ? data[v] : undefined));
     const groupCols = groups.map((v) => labelColumn(data, v));
     const keep = (i: number) => valueCols.every((c) => !Number.isNaN(c[i]!)) && groupCols.every((c) => !isMissing(c[i]!));
-    return aggregateRows(values, valueCols, groups, groupCols, keep, fun);
+    return markData(aggregateRows(values, valueCols, groups, groupCols, keep, fun));
   }
   if (typeof first !== "object" || first === null) throw new TypeError("x must be a data frame");
   const values = Object.keys(first);
@@ -416,5 +417,5 @@ export function aggregate(
   const groups = Object.keys(second);
   if (groups.length === 0) throw new RangeError("'by' must name at least one grouping column");
   const groupCols = groups.map((v) => labelColumn(second as DataFrame, v));
-  return aggregateRows(values, valueCols, groups, groupCols, () => true, fun);
+  return markData(aggregateRows(values, valueCols, groups, groupCols, () => true, fun));
 }

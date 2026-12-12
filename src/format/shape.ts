@@ -41,6 +41,11 @@ export const isPName = (k: string): boolean => /^(p|P|pval|pvalue|pValue|PVAL|pA
 
 /** A matrix given with its names (metafor's coefficient matrices: { dim, rowNames, colNames, rows }) */
 export function namedMatrix(v: Obj): { rows: ArrayLike<number>[]; rowNames?: string[]; colNames?: string[] } | undefined {
+  // (also the form { rows: names, columns: names, values: matrix } of rlm's summary and vcov and of the confint of
+  // polr and nls, 1.44.2: before, its names were shown as lists above a matrix numbered [1,], [,1])
+  if (isStrArray(v.rows) && isStrArray(v.columns) && isMatrix(v.values) && v.values.length === v.rows.length && v.values[0]!.length === v.columns.length) {
+    return { rows: v.values, rowNames: v.rows, colNames: v.columns };
+  }
   if (!isMatrix(v.rows)) return undefined;
   const names = (n: unknown): string[] | undefined => (isStrArray(n) ? n : typeof n === "string" ? [n] : undefined);
   const rowNames = names(v.rowNames);

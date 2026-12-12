@@ -1,0 +1,7 @@
+# 1.44.2 F18: the name of a moderator given as a vector in metafor's rma (public output only)
+suppressPackageStartupMessages(library(metafor))
+yi <- c(0.1, 0.3, 0.35, 0.65, 0.45, 0.2); vi <- c(0.04, 0.03, 0.05, 0.02, 0.03, 0.04); x <- c(1, 2, 3, 4, 5, 2)
+print(rownames(coef(summary(rma(yi, vi, mods = x)))))
+print(rownames(coef(summary(rma(yi, vi, mods = cbind(x))))))
+print(rownames(coef(summary(rma(yi, vi, mods = cbind(x, x^2))))))
+print(rownames(coef(summary(rma(yi, vi, mods = c(1, 2, 3, 4, 5, 2))))))

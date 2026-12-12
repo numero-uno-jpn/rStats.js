@@ -5,6 +5,7 @@
 
 import type { DataFrame } from "../models/modelFrame.js";
 import { addColumn } from "./dataFrames.js";
+import { markData } from "../internal/dataMark.js";
 
 /**
  * A vector: numbers (`NaN` missing), or strings, booleans or numbers with `null` for a missing value.
@@ -80,5 +81,6 @@ export function naOmit(x: MissingVector | DataFrame): (number | string | boolean
     // (addColumn: a column named "__proto__" stays an own column; issue #35)
     addColumn(out as DataFrame, name, column instanceof Float64Array ? Float64Array.from(kept as number[]) : kept);
   }
-  return out;
+  // (the user's data, marked as the other data frame functions mark theirs: format shows its names as they are)
+  return markData(out);
 }

@@ -191,6 +191,21 @@ R の列は R 4.6.2 の **既定の設定** (`nls` の相対の収束判定 1e-5
 <!-- reliability:bugs -->
 | 番号 | 内容 | 重さ | 入った版 | 直した版 | 見つけ方 |
 |---|---|---|---|---|---|
+| FM15 | `rma` に調整変数をベクトルで渡すと係数の名前が "" になった (metafor は "mods") | 低 | 1.20.0 | 1.44.2 | 独立レビュー |
+| FM14 | 9999.7 を `1.000e+4` と表示した。拡張漢字・絵文字・結合文字で表の桁がずれた。セルの改行で表が崩れた (Markdown も)。一次従属の係数を NaN と表示した (R は NA)。`prop 3` と代わりの語 `parameter` を訳さなかった。列 `warnings` だけのデータを 2 回表示した | 低 | 1.39.0 | 1.44.2 | 独立レビュー |
+| FM13 | `labels`・`messages`・`terms` のどれかがない自作の locale が TypeError になった。`localeEn()` などがライブラリの辞書そのものを返し、変更が以後の出力すべてに及んだ。`resolveText({ msg: "toString" })` が例外を投げた | 中 | 1.39.0 | 1.44.2 | 独立レビュー |
+| FM12 | two.sided・less・greater 以外の対立仮説 (jonckheereTest の increasing) を辞書の鍵 `alternative.increasing.plain` のまま表示した | 中 | 1.39.0 | 1.44.2 | 独立レビュー |
+| FM11 | 分割表 (`xtabs`・`propTable`・`addmargins`・`marginTable`) を水準名なしの数の並びで (`addmargins` は数もなしで) 表示した。medpolish の行の効果・列の効果・反復の履歴が同じ長さのとき 1 つの表にした | 中 | 1.39.0 | 1.44.2 | 独立レビュー |
+| FM10 | モデルの変数の名前が要約の列 (`df`・`SE`・`p.value` など) と同じとき、`emmSummary` が変数をその列で上書きした (水準の代わりに自由度を表示)。変数の名前を変えるよう求めるエラーにした | 高 | 1.23.0 | 1.44.2 | 独立レビュー |
+| FM9 | `split()` の群 (データの水準) を label として表示した: 水準 `df`・`estimate`・`se`・`aic` が自由度・推定値・標準誤差・AIC になった | 高 | 1.39.0 | 1.44.2 | 独立レビュー |
+| FM8 | 利用者のデータの列 `names`・`labels`・`levels`・`groups`・`values`・`strata` が行名になった (見出しと行番号が消えた)。内部の欄と同じ名前の列 (`standardErrors`・`usedRows`) は黙って消えた | 高 | 1.39.0 | 1.44.2 | 独立レビュー |
+| FM7 | tapply の結果 `{ dim, dimnames, values }` を名前なしで、値が 5 個以上では値もなしで (「dimensions 12」だけ) 表示した | 中 | 1.39.0 | 1.44.2 | Jev (判定 AI) |
+| FM6 | p 値でない `P` という名前の行列 (kalmanLike の共分散) を「p-value」と表示し、「< 0.0001」と書くことがあった | 中 | 1.39.0 | 1.44.2 | Jev (判定 AI) |
+| FM5 | `emmeans(fit, "pairwise ~ g")` (平均と対比のリスト) を format すると空の文字列になった | 中 | 1.39.0 | 1.44.2 | Jev (判定 AI) |
+| FM4 | `{ rows, columns, values }` の形の行列 (rlmSummary・rlmVcov・polr と nls の confint) を行名・列名なし ([1,]、[,1] の番号) で表示した。表だけで表示する結果は警告が落ちた | 中 | 1.39.0 | 1.44.2 | 機械の点検 |
+| FM3 | 母数が 2 つの検定が `num df,denom df = 4, 4` と表示した (R は `num df = 4, denom df = 4`。var.test、oneway.test)。語の統計量の名前 (number of successes) を訳さなかった | 中 | 1.39.0 | 1.44.2 | 機械の点検 |
+| FM2 | 結果のプロパティ名と R の表の列名 約 470 (glmAnova の Deviance・Resid. Df、前に空白のある polrAnova の `   Df` など) が辞書になく、どの言語でも英語のまま (語に分けて) 表示された | 低 | 1.40.0 | 1.44.2 | 機械の点検 |
+| FM1 | format が利用者のデータの列名を訳したり書き換えたりした: `fromRows`・`readCsv` などの結果の列 `df`・`mean`・`p` を自由度・平均・p 値として (日本語では「自由度」)、`Sepal.Length` を「sepal length」と表示した | 中 | 1.39.0 | 1.44.2 | 機械の点検 |
 | Q1 | `qccGroups` が欠測のラベルの行の値を「null」という群に入れた。R はその行を落とす (NaN のラベルは 1 つの群) | 中 | ? | 1.44.1 | 独立レビュー |
 | M10 | `lmerPredict` と `glmerPredict` が、モデルの使わない列でも `newdata` の最初の列から行数を取った (`lm` は予測できるのに「variable lengths differ」) | 中 | ? | 1.44.1 | 独立レビュー |
 | F8 | 選択肢で `null` を与えた分布の母数が既定値になった (`dnorm(1, { mean: null })` が平均 0)。R の `NA` は NA を返す | 中 | ? | 1.44.1 | 契約の試験 |

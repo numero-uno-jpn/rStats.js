@@ -3,10 +3,11 @@
 // log-rank tests, metafor's models, estimated marginal means, ARIMA fits and principal components. Each layout shows
 // the family's main parts and names what it used; the generic walk adds the rest. Written for rStats.js (no ported
 // code).
+import { en } from "./locale.js";
 import type { Block, Text } from "./ir.js";
 import { columnsBlock, matrixBlock, objectTable } from "./generic.js";
 import { formatNumber, P_FLOOR } from "./number.js";
-import { type Ctx, type Obj, columnTable, isMatrix, isNumArray, isObj, isPName, isStrArray, namedMatrix } from "./shape.js";
+import { type Ctx, type Obj, columnTable, isMatrix, isNumArray, isObj, isPName, isStrArray, namedMatrix, scalarText } from "./shape.js";
 import { rowsCovariance } from "../models/emmeans.js";
 
 export interface Layout {
@@ -42,16 +43,26 @@ const htest: Family = {
     const head: Block[] = [{ type: "title", text: { term: x.method as string } }];
     // "t = 3.327, df = 14, p-value = 0.004987"
     const parts: Text[] = [];
-    if (num0(x.statistic)) parts.push(`${(x.statisticName as string | undefined) ?? "statistic"} = ${num(x.statistic)}`);
-    if (num0(x.parameter)) parts.push(`${(x.parameterName as string | undefined) ?? "parameter"} = ${num(x.parameter)}`);
-    else if (isNumArray(x.parameter)) parts.push(`${(x.parameterName as string | undefined) ?? "parameter"} = ${Array.from(x.parameter, num).join(", ")}`);
+    // (the names are terms: R's symbols such as "t" and "X-squared" have no entry and stay; worded names such as
+    // "number of successes" are translated. Several parameters are named one by one, "num df = 4, denom df = 4", as R)
+    const named = (name: unknown, fallback: string, value: number): Text => ({ join: [{ term: typeof name === "string" ? name : fallback }, ` = ${num(value)}`], sep: "" });
+    if (num0(x.statistic)) parts.push(named(x.statisticName, "statistic", x.statistic));
+    if (num0(x.parameter)) parts.push(named(Array.isArray(x.parameterName) ? x.parameterName[0] : x.parameterName, "parameter", x.parameter));
+    else if (isNumArray(x.parameter)) {
+      const ps = Array.from(x.parameter);
+      const names = isStrArray(x.parameterName) && x.parameterName.length === ps.length ? x.parameterName : undefined;
+      if (names !== undefined) ps.forEach((v, i) => parts.push(named(names[i], "parameter", v)));
+      else parts.push({ join: [{ term: typeof x.parameterName === "string" ? x.parameterName : "parameter" }, ` = ${ps.map(num).join(", ")}`], sep: "" });
+    }
     // below the floor the value is "< 0.0001": "p-value < 0.0001", not "p-value = < 0.0001" (as R's "p-value < 2.2e-16")
     parts.push({ join: [{ label: "pValue" }, (x.pValue as number) < P_FLOOR ? " " : " = ", pval(x.pValue as number)], sep: "" });
     head.push(line({ join: parts, sep: ", " }));
     if (typeof x.alternative === "string") {
       const alt = x.alternative;
-      if (typeof x.nullValueName === "string" && num0(x.nullValue)) head.push(line(msg(`alternative.${alt}`, { name: { term: x.nullValueName }, value: num(x.nullValue) })));
-      else head.push(line(msg(`alternative.${alt}.plain`)));
+      if (typeof x.nullValueName === "string" && num0(x.nullValue) && Object.hasOwn(en.messages, `alternative.${alt}`)) head.push(line(msg(`alternative.${alt}`, { name: { term: x.nullValueName }, value: num(x.nullValue) })));
+      // (an alternative of its own, jonckheereTest's "increasing", is named as it is: there is no sentence for it, 1.44.2)
+      else if (Object.hasOwn(en.messages, `alternative.${alt}.plain`)) head.push(line(msg(`alternative.${alt}.plain`)));
+      else head.push(line(msg("alternative.other.plain", { alt: { term: alt } })));
     }
     if (isNumArray(x.confInt) && x.confInt.length === 2) {
       const level = num0(x.confLevel) ? num(100 * x.confLevel) : "95";
@@ -101,8 +112,10 @@ const MODEL_FIELDS = new Set(["dfResidual", "sigma", "rSquared", "adjRSquared", 
 function coefficientTable(x: Obj, names: readonly string[], ctx: Ctx, title: Text = msg("coefficients")): Block | undefined {
   if (isObj(x.coefTable)) {
     let ct = x.coefTable;
-    // aliased coefficients (NaN) have no row in the table (as R's coef(summary(fit))): their rows put back empty, as R
-    // prints them, so that the other rows keep their standard errors and tests (they were left out with the columns)
+    // aliased coefficients (NaN) have no row in the table (as R's coef(summary(fit))): their rows put back as "NA", as
+    // R prints them, so that the other rows keep their standard errors and tests (they were left out with the columns;
+    // before 1.44.2 the rows showed NaN)
+    const aliased = new Set<number>();
     if (isNumArray(x.coefficients) && x.coefficients.length === names.length) {
       const b = Array.from(x.coefficients);
       const kept = b.flatMap((v, i) => (Number.isNaN(v) ? [] : [i]));
@@ -113,10 +126,14 @@ function coefficientTable(x: Obj, names: readonly string[], ctx: Ctx, title: Tex
           kept.forEach((i, j) => (full[i] = v[j]!));
           return [k, full];
         }));
+        b.forEach((v, i) => Number.isNaN(v) && aliased.add(i));
       }
     }
     const cols = Object.keys(ct).filter((k) => isNumArray(ct[k]) && (ct[k] as ArrayLike<number>).length === names.length);
-    if (cols.length > 0) return { ...columnsBlock(ct, cols, names.length, [...names], ctx), title };
+    if (cols.length > 0) {
+      const t = columnsBlock(ct, cols, names.length, [...names], ctx);
+      return { ...t, cells: t.cells.map((row, i) => (aliased.has(i) ? row.map(() => "NA") : row)), title };
+    }
   }
   if (isNumArray(x.coefficients)) return { type: "table", title, columns: [{ label: "estimate" }], rowNames: [...names], cells: Array.from(x.coefficients, (v) => [ctx.num(v)]) };
   return undefined;
@@ -323,7 +340,8 @@ const emmGrid: Family = {
     const gkeys = cols?.keys ?? [];
     const n = L.length;
     const estName = typeof x.estName === "string" ? x.estName : "estimate";
-    const columns: Text[] = [...gkeys.map((k) => ({ label: k })), { label: estName }, ...(se !== undefined ? [{ label: "SE" }] : [])];
+    // (the grid's variables are the model's names, shown as they are; "contrast" is emmeans' own)
+    const columns: Text[] = [...gkeys.map((k): Text => (k === "contrast" ? { label: k } : k)), { label: estName }, ...(se !== undefined ? [{ label: "SE" }] : [])];
     const cells = Array.from({ length: n }, (_, i) => [
       ...gkeys.map((k) => {
         const v = (grid[k] as ArrayLike<unknown>)[i];
@@ -347,7 +365,11 @@ const emmSummary: Family = {
     const keys = (x.columns as string[]).filter((k) => data[k] !== undefined);
     const n = columnTable(data)!.n;
     const t = columnsBlock(data, keys, n, undefined, ctx);
-    return { head: [{ type: "table", columns: t.columns, cells: t.cells }], used: new Set(["columns", "data"]) };
+    // (the columns before the estimate, which precedes "SE", are the grid's variables: the model's names, shown as they
+    // are, except emmeans' own "contrast")
+    const se = keys.indexOf("SE");
+    const columns = t.columns.map((c, j): Text => (j < se - 1 && keys[j] !== "contrast" ? keys[j]! : c));
+    return { head: [{ type: "table", columns, cells: t.cells }], used: new Set(["columns", "data"]) };
   },
 };
 
@@ -397,4 +419,64 @@ const prcomp: Family = {
 };
 
 /** The families in the order they are tried (the first that fits is used) */
-export const FAMILIES: readonly Family[] = [power, htest, mixed, coxph, survfit, survdiff, rma, emmGrid, emmSummary, arima, prcomp, model];
+// ---------------------------------------------------------------------------------------------------------------
+// R's arrays: tapply's { dim, dimnames, values } and the contingency tables { counts, dim, names, levels } (xtabs,
+// addmargins, propTable, marginTable): one dimension as a named row, two as a table (values in column-major order, as
+// R), more as one row per cell. The dimensions' names head the table. Before 1.44.2 the level names were left out,
+// and the values too past four
+
+const rArray: Family = {
+  name: "rArray",
+  test: (x) => {
+    const vals = x.values ?? x.counts;
+    const dn = x.dimnames ?? x.levels;
+    return isNumArray(x.dim) && x.dim.length > 0 && Array.isArray(dn) && dn.length === x.dim.length && Array.isArray(vals) &&
+      vals.length === Array.from(x.dim).reduce((a, b) => a * b, 1) && (dn as unknown[]).every((d, i) => Array.isArray(d) && d.length === (x.dim as ArrayLike<number>)[i]);
+  },
+  layout(x, ctx) {
+    const dim = Array.from(x.dim as ArrayLike<number>);
+    const counts = x.values === undefined;
+    const levels = ((x.dimnames ?? x.levels) as unknown[][]).map((d) => d.map(String));
+    const vals = (x.values ?? x.counts) as unknown[];
+    const dimNames = isStrArray(x.names) && x.names.length === dim.length ? x.names : undefined;
+    const cell = (v: unknown): Text => (typeof v === "number" ? ctx.num(v) : v === null || v === undefined ? "" : scalarText(v, ctx));
+    const used = new Set(["dim", "dimnames", "values", "counts", "levels", "names"]);
+    // (the title: the dimensions' names, rows \ columns, as the corner of R's print; the data's names, not labels)
+    const title = dimNames !== undefined && dimNames.some((n) => n !== "") ? { title: dim.length === 2 ? `${dimNames[0]} \\ ${dimNames[1]}` : dimNames.join(" × ") } : {};
+    if (dim.length === 1) return { head: [{ type: "table", ...title, columns: levels[0]!, cells: [vals.map(cell)] }], used };
+    if (dim.length === 2) {
+      const [r, c] = dim as [number, number];
+      return { head: [{ type: "table", ...title, columns: levels[1]!, rowNames: levels[0]!, cells: Array.from({ length: r }, (_, i) => Array.from({ length: c }, (_, j) => cell(vals[i + j * r]))) }], used };
+    }
+    const rows: Text[][] = vals.map((v, k) => {
+      let rest = k;
+      const at = dim.map((d, a) => { const i = rest % d; rest = (rest - i) / d; return levels[a]![i]!; });
+      return [...at, cell(v)];
+    });
+    const heads: Text[] = dim.map((_, a) => (dimNames?.[a] ? dimNames[a]! : `[${a + 1}]`));
+    return { head: [{ type: "table", columns: [...heads, { label: counts ? "counts" : "value" }], cells: rows }], used };
+  },
+};
+
+// ---------------------------------------------------------------------------------------------------------------
+// medpolish: the overall, row and column effects, then the residuals. Its row effects, column effects and trace can
+// have one length (a 3 x 3 table and 3 iterations), and the rule of parallel columns joined them in one table as if
+// they were rows of one thing (1.44.2)
+
+const medpolish: Family = {
+  name: "medpolish",
+  test: (x) => num0(x.overall) && isNumArray(x.row) && isNumArray(x.col) && isMatrix(x.residuals) && isNumArray(x.trace),
+  layout(x, ctx) {
+    const { num } = ctx;
+    const vec = (k: string): Text => Array.from(x[k] as ArrayLike<number>, num).join(", ");
+    return {
+      head: [
+        { type: "fields", rows: [{ label: { label: "overall" }, value: num(x.overall as number) }, { label: { label: "rowEffects" }, value: vec("row") }, { label: { label: "colEffects" }, value: vec("col") }] },
+        matrixBlock(x.residuals as ArrayLike<number>[], undefined, undefined, ctx, "residuals"),
+      ],
+      used: new Set(["overall", "row", "col", "residuals"]),
+    };
+  },
+};
+
+export const FAMILIES: readonly Family[] = [power, htest, mixed, coxph, survfit, survdiff, rma, emmGrid, emmSummary, arima, prcomp, rArray, medpolish, model];

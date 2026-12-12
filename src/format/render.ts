@@ -1,20 +1,10 @@
 // Renderers of the intermediate form: plain text (aligned for a monospaced console, East Asian wide characters
 // counted as two columns) and Markdown. The texts are looked up in the locale, then in English, and a label in neither
-// is the property's name split into words. Written for rStats.js (no ported code).
+// is the name as it is (the names of the data and of a model: variables, levels, parameters). Written for rStats.js (no
+// ported code).
 import type { Block, Text } from "./ir.js";
 import { en, type FormatLocale } from "./locale.js";
 import { maxOf } from "../internal/extremes.js";
-
-/** A label from a property's name: camelCase and dots split into words ("residDf" -> "resid df"); names with spaces
- * or other punctuation (R's column names such as "F value") as they are */
-function humanize(name: string): string {
-  if (!/^[A-Za-z][A-Za-z0-9._]*$/.test(name)) return name;
-  return name
-    .replace(/([a-z0-9])([A-Z])/g, "$1 $2")
-    .replace(/[._]+/g, " ")
-    .replace(/\b([A-Z])([a-z])/g, (_, a: string, b: string) => a.toLowerCase() + b)
-    .trim();
-}
 
 /** The terms of a locale whose English key has placeholders ("mean in group {a}"), as regular expressions: R builds
  * some names from the data (t.test's formula form names its groups), so that no fixed key can match them */
@@ -53,13 +43,23 @@ function resolveTerm(term: string, locale: FormatLocale): string {
   return s;
 }
 
+/** A property's label: the locale's, else the English one, else the name itself; R's column names padded with spaces
+ * ("   Df" of polr's anova) are looked up trimmed. Own keys only, as for the terms */
+function label(name: string, locale: FormatLocale): string {
+  const own = (d: Readonly<Record<string, string>>, k: string): string | undefined => (Object.hasOwn(d, k) ? d[k] : undefined);
+  const k = name.trim();
+  return own(locale.labels, name) ?? own(en.labels, name) ?? own(locale.labels, k) ?? own(en.labels, k) ?? name;
+}
+
 export function resolve(t: Text, locale: FormatLocale): string {
   if (typeof t === "string") return t;
-  if ("label" in t) return locale.labels[t.label] ?? en.labels[t.label] ?? humanize(t.label);
+  if ("label" in t) return label(t.label, locale);
   if ("term" in t) return resolveTerm(t.term, locale);
   if ("join" in t) return t.join.map((x) => resolve(x, locale)).join(t.sep);
-  if ("explain" in t) return locale.explain?.[t.family]?.[t.explain] ?? en.explain?.[t.family]?.[t.explain] ?? "";
-  const template = locale.messages[t.msg] ?? en.messages[t.msg] ?? t.msg;
+  // (own keys only, as for labels and terms: { msg: "toString" } found the prototype's function; 1.44.2)
+  const own = <T>(d: Readonly<Record<string, T>> | undefined, k: string): T | undefined => (d !== undefined && Object.hasOwn(d, k) ? d[k] : undefined);
+  if ("explain" in t) return own(own(locale.explain, t.family), t.explain) ?? own(own(en.explain, t.family), t.explain) ?? "";
+  const template = own(locale.messages, t.msg) ?? own(en.messages, t.msg) ?? t.msg;
   return template.replace(/\{(\w+)\}/g, (m, k: string) => (t.params?.[k] !== undefined ? resolve(t.params[k]!, locale) : m));
 }
 
@@ -68,7 +68,11 @@ export function displayWidth(s: string): number {
   let w = 0;
   for (const ch of s) {
     const c = ch.codePointAt(0)!;
+    // (combining marks, zero-width characters and variation selectors take no column; 1.44.2)
+    if ((c >= 0x0300 && c <= 0x036f) || (c >= 0x200b && c <= 0x200f) || (c >= 0xfe00 && c <= 0xfe0f) || (c >= 0x1ab0 && c <= 0x1aff) || (c >= 0x20d0 && c <= 0x20ff)) continue;
     const wide =
+      (c >= 0x1f300 && c <= 0x1f64f) || (c >= 0x1f680 && c <= 0x1f6ff) || (c >= 0x1f900 && c <= 0x1faff) ||
+      (c >= 0x20000 && c <= 0x3fffd) ||
       (c >= 0x1100 && c <= 0x115f) ||
       (c >= 0x2e80 && c <= 0xa4cf) ||
       (c >= 0xac00 && c <= 0xd7a3) ||
@@ -109,9 +113,11 @@ export function renderText(blocks: readonly Block[], locale: FormatLocale): stri
       }
       case "table": {
         if (b.title !== undefined) out.push(r(b.title));
-        const head = b.columns.map(r);
-        const cells = b.cells.map((row) => row.map(r));
-        const names = (b.rowNames ?? []).map(r);
+        // (a line break in a cell or a name, from the data, is written "\\n": the table keeps one line per row; 1.44.2)
+        const one = (t: Text): string => r(t).replace(/\r\n|\r|\n/g, "\\n");
+        const head = b.columns.map(one);
+        const cells = b.cells.map((row) => row.map(one));
+        const names = (b.rowNames ?? []).map(one);
         const nw = Math.max(0, maxOf(names.map(displayWidth)));
         const widths = head.map((h, j) => Math.max(displayWidth(h), maxOf(cells.map((row) => displayWidth(row[j] ?? "")))));
         const line = (first: string, cols: string[]): string =>
@@ -133,7 +139,8 @@ export function renderText(blocks: readonly Block[], locale: FormatLocale): stri
 
 export function renderMarkdown(blocks: readonly Block[], locale: FormatLocale): string {
   const r = (t: Text): string => resolve(t, locale);
-  const cell = (s: string): string => s.replace(/\|/g, "\\|");
+  // (a line break would end the table's row: <br>, as Markdown tables write it; 1.44.2)
+  const cell = (s: string): string => s.replace(/\|/g, "\\|").replace(/\r\n|\r|\n/g, "<br>");
   const out: string[] = [];
   for (const b of blocks.filter((x) => !(x.type === "note" && x.developer === true))) {
     switch (b.type) {

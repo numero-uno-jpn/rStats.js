@@ -6,6 +6,7 @@
 
 // generated: na-normalize.mjs (import)
 import { naOptions } from "../internal/missing.js";
+import { markData } from "../internal/dataMark.js";
 import { attachState, stateOf } from "../internal/fitState.js";
 import { parseFormula } from "./formula.js";
 import { deparseExpr, evalExpr, type Expr } from "./formulaExpr.js";
@@ -186,7 +187,7 @@ export function survSplit(formula: string, data: DataFrame, options: SurvSplitOp
       }
     });
   }
-  return out as DataFrame;
+  return markData(out as DataFrame);
 }
 
 /**
@@ -478,5 +479,5 @@ export function tmerge(data1: DataFrame, data2: DataFrame, options: TmergeOption
   for (const r of rows) for (const c of Object.keys(r)) if (!allCols.includes(c)) allCols.push(c);
   const out: DataFrame = Object.fromEntries(allCols.map((c) => [c, rows.map((r) => (r[c] === undefined ? null : r[c]!))])) as DataFrame;
   attachState<TmergeState>(out, TMERGE, { eventVars, idname, tstartname, tstopname, counts });
-  return out;
+  return markData(out);
 }

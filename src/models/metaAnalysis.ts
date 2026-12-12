@@ -786,6 +786,9 @@ export function buildDesign(
       if (v.length !== k) throw new RangeError("variable lengths differ (found for 'mods')");
       rows = v.map((z) => [z]);
       rawModeratorCount = 1;
+      // (a vector is named "mods", as metafor: experiments/format1442-f18-probe; it was "", a row without a name)
+      names = ["mods"];
+      explicitNames = true;
     } else {
       const matrix = mods as MatrixInput;
       if (matrix.length === k) {
