@@ -5,14 +5,19 @@
 grep で節を探し、全体を読まない)。版の中身は CHANGELOG.md、R との違いは differences/ (docs/differences-from-r.md)、計画は
 ROADMAP.md、作業の細かい記録は experiments/*-log.md。
 
-## 今の状態 (2026-12-12、セッション 76: デバッグの段階、1.44.1 を公開中)
+## 今の状態 (2026-12-12、セッション 76: デバッグの段階、1.44.1 公開済み)
 
 - **機能追加の段階は 1.44.0 で終了** (ユーザーの決定 2026-12-12)。今は「バグを探してつぶし、信頼性を客観的に示す」段階。
   計画は ~/.claude/plans/fancy-fluttering-nova.md、記録はすべて **experiments/debug144-log.md** (決定・所見・修正の経緯を時系列で。
   まずここの末尾を読む)。
 - **1.44.1** (デバッグの最初の版、新しい関数なし): 独立レビュー 4 分野 (M・I・E・S) と公開前の差分のレビュー (D1〜D4)、契約の監査
   (null = 欠損、分布の母数の null、空の入力の F4)、NIST (F1) の修正。CHANGELOG の 1.44.1、信頼性のページ docs/reliability.md
-  (英日、数は `node scripts/reliability.mjs`)、公開後の誤りの台帳 reliability/bugs.json (59 件)。公開の記録は公開の後にここへ書く。
+  (英日、数は `node scripts/reliability.mjs`)、公開後の誤りの台帳 reliability/bugs.json (59 件)。
+  **公開の記録 (2026-12-12)**: main 3c0bac40 (公開のコミット) + 5fd14238 (デモの試験の R のコードの行の上限 90 → 100: CI の
+  Linux で 2 回落ちた。デモは 80 で一度並べ、枠の幅 (40〜100) で並べ直すので、試験がどちらを読むかで変わった)、タグ v1.44.1、
+  npm 承認済み (staged 2f7db60d)。確認: npm の latest、jsDelivr の dist 95 ファイル (入口 19・chunk 76) すべて 200、Pages の
+  API 英日 1.44.1、公開中のデモ (playwright: v1.44.1 を jsDelivr から、一つ前の版への退避なし、エラー 0)。main への push と
+  タグの push は auto mode の判定で止められるので、ユーザーが `! git -C ... push ...` で流した。
 - 道具 (すべてコミット済み): 全体の試験の行の網羅率 `node scripts/fuzz-branches.mjs --all` (briefs/debug/coverage.json、98.1%)、
   R を使わない契約の試験 `node scripts/contract-run.mjs <dir>` と `scripts/contract-summary.mjs` (test/helpers/contract.ts:
   入力の書き換え・決定性・NA の行・重み 0・短い列・空・null と NaN・エンジンのエラー・遅さ)、NIST StRD 58 データの照合
@@ -29,13 +34,20 @@ ROADMAP.md、作業の細かい記録は experiments/*-log.md。
 
 ## 次にやること
 
-1. 1.44.1 の公開の後: HANDOFF に公開の記録、`archive/debug-1.44.1` に push、手元の作業ブランチを消すかはユーザーに聞く。
+1. **/format の点検を Jev で (1.44.2、ユーザーの提案 2026-12-12: /format にバグが残っていそう)**。試走は済み
+   (experiments/jev-format144/README.md): 数の誤り・取り違えは「英語版と同じ内容」の問いで AUC 1.00、訳し漏れは拾えない
+   (スクリプトで)。試走で見つかった本物: coeftest の rank が日本語で「順位」(正しくは「階数」)、balTab の treated・Contin.・
+   All (ESS) (de・zh)、silhouette の neighbor・sil width (de)、ph2single の type IIError (ja)、roc・auc の cases → cas (fr、要確認)。
+   次: 全 417 値 × 7 言語の判定 (約 2900 件、試走の約 4 倍の費用)、訳し漏れのスクリプト、確率の低い順に読んで直す。端のケース
+   (NaN・空・警告・長い名前・多い水準) の値も足す。鍵は ~/.config/typesafe/key (600、ユーザーが記入、値は表示しない)。
+   Jev の API: POST https://api.typesafe.ai/v1/systemone、model jev-latest、questions は type "noul" (命題が正しい確率)。
 2. R018 (PR#19404) の返事への対応 (ユーザーの決定 2026-12-12、1.44.2): wilcox.test の同順位のある正確な区間の conf.level は
    元のデータの帰無分布で測る (Hothorn の返事、R が正しい)。probe で R の規則を確かめ → wilcoxTest.ts の conditionalCI を
    合わせる → D0079 を r-bug から外し、R018 に返事を記録して withdrawn に。詳細は experiments/debug144-log.md の末尾。
-3. 1.44.2 以降: 独立レビューを CSV の読み込み → 混合モデル → 回帰の各関数 → メタ分析 → /format の順に (2 分野続けて確認済みの
+3. 1.44.2 以降: 独立レビューを /format (Jev の後) → CSV の読み込み → 混合モデル → 回帰の各関数 → メタ分析の順に (2 分野続けて確認済みの
    誤りが 0 なら止める)。1 分野あたりレビューと修正で約 40 万 token。依頼文は briefs/debug/review-prompt.md。
-4. 記録だけの候補: 0/1/2 の状態を R の Surv は 1/2 とみて 0 を NA にし警告、rStats.js は survSplit も Surv の読み方も直さない
+4. 手元の作業ブランチ dev/debug-1.44.x の扱いはユーザーに聞く (archive/debug-1.44.1 に push してから消すか)。
+5. 記録だけの候補: デモの試験の R のコードの幅は今後も環境で揺れうる (上限 100 にした)。0/1/2 の状態を R の Surv は 1/2 とみて 0 を NA にし警告、rStats.js は survSplit も Surv の読み方も直さない
    (Surv 全体で見る)。契約の監査の残り (na-row・length-mismatch-silent・zero-weight の所見の仕分けは未了、
    experiments/debug144-contract4)。
 
