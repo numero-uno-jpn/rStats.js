@@ -37,7 +37,7 @@ describe("the encoding of text that does not declare one", () => {
     const r = readCsv(iconv("名前,値\n山田,1\nひらがな,2\n", "EUC-JP"));
     expect(r.encoding).toBe("euc-jp");
     expect(r.data).toEqual({ 名前: ["山田", "ひらがな"], 値: [1, 2] });
-    expect(r.warnings).toEqual(["the text was read as EUC-JP (it is neither valid UTF-8 nor valid Shift_JIS)"]);
+    expect(r.warnings).toEqual(["the text was read as EUC-JP (it is not valid UTF-8, and EUC-JP fits it better than Shift_JIS); if the text is not Japanese (Chinese or Korean, say), give its encoding (\"GB18030\", \"Big5\", \"EUC-KR\")"]);
   });
 
   it("a short Shift_JIS text that is also valid UTF-8 is read as UTF-8 with a warning; encoding: \"CP932\" reads it", () => {

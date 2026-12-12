@@ -177,14 +177,14 @@ where R is at fault, the report sent to R's maintainers.
 <!-- reliability:differences -->
 | Classification | Entries |
 |---|---:|
-| design choice | 612 |
+| design choice | 614 |
 | R fails | 387 |
 | R inaccurate | 223 |
 | R bug | 117 |
 | matched to R | 49 |
 | unsupported | 34 |
 | note | 33 |
-| **total** | 1455 |
+| **total** | 1457 |
 <!-- /reliability:differences -->
 
 ## Bugs found in released versions
@@ -197,6 +197,13 @@ when known.
 <!-- reliability:bugs -->
 | Id | What | Severity | Since | Fixed in | Found by |
 |---|---|---|---|---|---|
+| CS7 | trimming a long run of blanks took time growing with its square (80 000 blanks: 10 s) | low | 1.36.0 | 1.44.3 | independent review |
+| CS6 | the warning of a text read as EUC-JP said "neither valid UTF-8 nor valid Shift_JIS" also for bytes valid in Shift_JIS; the strict error counted the header and blank lines (line 3 where R says line 2); a short UTF-8 file with one broken byte was read whole as windows-1252 | medium | 1.36.0 | 1.44.3 | independent review |
+| CS5 | `encoding: "UTF-16"` always read little-endian (a big-endian file was garbage without a warning); UTF-16 with a byte-order mark (Excel's Unicode text) was read as windows-1252 without `encoding`; ISO-2022-JP was read as UTF-8 with its escape sequences | high | 1.36.0 | 1.44.3 | independent review |
+| CS4 | make.names did not put X in front of a name starting with an invalid character: `#` gave `.` (R `X.`), `(円)` gave `.円.` (R `X.円.`), a full-width space before 氏名 gave `.氏名` | high | 1.36.0 | 1.44.3 | independent review |
+| CS3 | a leading blank (` 1`, a tab in TSV) made an integer column numeric; R keeps it integer (only a trailing blank makes it numeric); an integer `-0` was -0 | high | 1.36.0 | 1.44.3 | independent review |
+| CS2 | readCsv dropped blanks after a closing quote (`"x" ,1` gave `x`); R 4.6.2 keeps `"x "` unless strip.white | high | 1.36.0 | 1.44.3 | independent review |
+| CS1 | readCsv kept a line break inside quotes as written (`"x\r\ny"`, `"x\ry"`); R reads `"x\ny"` | high | 1.36.0 | 1.44.3 | independent review |
 | FM15 | `rma` with a moderator given as a vector named its coefficient "" (metafor: "mods") | low | 1.20.0 | 1.44.2 | independent review |
 | FM14 | 9999.7 was printed as `1.000e+4`; CJK extension characters, emoji and combining marks misaligned tables; a line break in a cell broke the table (Markdown too); aliased coefficients showed NaN where R prints NA; `prop 3` and the fallback word `parameter` were not translated; a one-column data frame named `warnings` was shown twice | low | 1.39.0 | 1.44.2 | independent review |
 | FM13 | a locale of one's own without `labels`, `messages` or `terms` failed with a TypeError; `localeEn()` and the other locales returned the library's own dictionaries, so that editing one changed every later output; `resolveText({ msg: "toString" })` threw | medium | 1.39.0 | 1.44.2 | independent review |

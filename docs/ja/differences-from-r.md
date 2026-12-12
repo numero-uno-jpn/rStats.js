@@ -23,7 +23,7 @@ R の誤りかどうかの判定・R やパッケージの作者への報告・�
 - [R の誤り](#r-bug) (117)
 - [R が失敗し、rStats.js は値を返す場合](#r-fails) (387)
 - [R が不正確で、rStats.js のほうが真値に近い場合](#r-inaccurate) (223)
-- [意図的な違い](#design-choice) (612)
+- [意図的な違い](#design-choice) (614)
 - [R に合わせた挙動](#matched) (49)
 - [対応していないもの](#unsupported) (34)
 - [補足](#note) (33)
@@ -1364,6 +1364,8 @@ rStats.js が意図して R と違う: 入出力、既定値、より厳しい�
 | D1384 | 1.37.0 | readDta | : 文字列の末尾の空白を残します。Stata の形式の説明は先頭と末尾の空白に意味があるとしています("Leading and trailing blanks are significant")。haven 2.5.5 は str# の列の末尾の空白を落とします (strL の列では残します)。ラベル (変数・値・データセットのラベル) の末尾の空白は haven と同じく落とします。 | R: haven |
 | D1385 | 1.37.0 | readDta | : 左寄せの日付の書式 (`%-td`・`%-d`・`%-tc`・`%-tC`) は Stata と同じく日付・日時として読みます ("-" は表示の寄せだけ)。haven 2.5.5 は数のまま返します。週〜年の書式 (`%tw`・`%tm`・`%tq`・`%th`・`%ty`) と営業日の暦 (`%tb`) はどちらも数のままです (ユーザーの決定、2026-12-08: 月は日ではない)。 | R: haven |
 | D1387 | 1.37.0 | readDta | (1.37.0、日本語): 形式 118 より前 (Stata 13 以前) のファイルは文字コードを宣言しません。`/io` のほかの読み込みと同じく、文字列のバイトに合う UTF-8・Shift_JIS・EUC-JP で読みます (Shift_JIS と EUC-JP では警告、どれにも合わなければwindows-1252)。haven は windows-1252 として読むので、haven 自身が version 8〜13 で書いた日本語のファイル (UTF-8 のバイト) は読めず ("Unable to convert string to the requested encoding")、日本語版 Stata の Shift_JIS のファイルは文字化けします。`encoding: "windows-1252"` で haven と同じに読みます。 haven の `encoding` は strL には効きません (何を指定しても UTF-8 として返す)。rStats.js はすべての文字列を同じ文字コードで読みます。 | R: haven |
+| D1456 | 1.44.3 | readTable・readCsv・readCsv2・readDelim・readDelim2 | (日本語の数、1.44.3): 数の前後の空白は全角 (U+3000) でもよく、全角の数字・符号・小数点・カンマを ASCII として読むと値がすべて数になる列 (１２３・－５・３．１４) は数値の列にして、その列を警告で示します。R はどちらの列も文字列のままです。 | R: R 本体 |
+| D1457 | 1.44.3 | readTable・readCsv・readCsv2・readDelim・readDelim2 | (Unicode の形と文字コード、1.44.3): 見た目が同じで Unicode の形が違う名前とテキスト (macOS の NFD と NFC) は、R と同じく別のままにし、R にない警告を出します。`encoding` がなければ、UTF-16 のBOM のあるバイト列 (Excel の「Unicode テキスト」) は UTF-16 として、ISO-2022-JP のエスケープのある 7 ビットのテキストはISO-2022-JP として読み、警告します。`encoding: "UTF-16"` は BOM に従います (ビッグエンディアンも。R の fileEncoding と同じ)。中国語・韓国語の文字コードは推定しません: Shift_JIS や EUC-JP で読んだときの警告で `encoding` ("GB18030"・"Big5"・"EUC-KR") を与えるよう案内します。 | R: R 本体 |
 
 <a id="design-choice-hypothesis-tests"></a>
 

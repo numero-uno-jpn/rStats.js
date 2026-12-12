@@ -22,7 +22,7 @@ values give R's value, the true value where it was computed, and rStats.js's.
 - [Where R is in error](#r-bug) (117)
 - [Where R fails and rStats.js returns a value](#r-fails) (387)
 - [Where R is inaccurate and rStats.js is closer to the truth](#r-inaccurate) (223)
-- [Deliberate differences](#design-choice) (612)
+- [Deliberate differences](#design-choice) (614)
 - [Behaviour matched to R](#matched) (49)
 - [Not supported](#unsupported) (34)
 - [Notes](#note) (33)
@@ -1363,6 +1363,8 @@ rStats.js deliberately differs: interface, defaults, stricter checks, convention
 | D1384 | 1.37.0 | readDta | : strings keep their trailing blanks, which Stata's documentation of the format calls significant ("Leading and trailing blanks are significant"). haven 2.5.5 drops the trailing blanks of str# columns (and keeps those of strLs). The labels (variable, value and data-set labels) lose their trailing blanks, as in haven. | R: haven |
 | D1385 | 1.37.0 | readDta | : the left-aligned date formats (`%-td`, `%-d`, `%-tc`, `%-tC`) are dates and date-times, as in Stata, where the "-" only aligns the text; haven 2.5.5 leaves them as numbers. The weekly to yearly formats (`%tw`, `%tm`, `%tq`, `%th`, `%ty`) and the business calendars (`%tb`) stay numbers in both (the user's decision of 2026-12-08: a month is not a day). | R: haven |
 | D1387 | 1.37.0 | readDta | (1.37.0, Japanese text): the files before format 118 (Stata 13 and earlier) do not declare their encoding; their strings are read as UTF-8, Shift_JIS or EUC-JP, the one their bytes fit (with a warning for Shift_JIS and EUC-JP; windows-1252 when none fits), as the other readers of `/io`. haven reads them as windows-1252: the Japanese files that haven itself writes in versions 8 to 13 (UTF-8 bytes) fail to read ("Unable to convert string to the requested encoding"), and Shift_JIS files of Japanese Stata come back garbled. `encoding: "windows-1252"` reads as haven does. haven's `encoding` does not apply to strLs (it gives their bytes as UTF-8 whatever it says); rStats.js decodes every string in the same encoding. | R: haven |
+| D1456 | 1.44.3 | readTable, readCsv, readCsv2, readDelim, readDelim2 | (Japanese numbers, 1.44.3): blanks around a number may be full-width (U+3000), and a column whose values are all numbers once full-width digits, signs, point and comma are read as ASCII (１２３, －５, ３．１４) is numeric, with a warning naming the column. R keeps both columns as text. | R: base R |
+| D1457 | 1.44.3 | readTable, readCsv, readCsv2, readDelim, readDelim2 | (Unicode forms and encodings, 1.44.3): names and texts that look the same but differ in their Unicode form (NFD, as macOS writes, against NFC) stay apart, as in R, with a warning that R does not give. Without `encoding`, bytes with a UTF-16 byte-order mark (Excel's "Unicode text") are read as UTF-16 and 7-bit text with ISO-2022-JP's escape sequences as ISO-2022-JP, with a warning; `encoding: "UTF-16"` follows the byte-order mark (big-endian too), as R's fileEncoding does. Chinese and Korean encodings are not guessed: the warning of a text read as Shift_JIS or EUC-JP says to give `encoding` ("GB18030", "Big5", "EUC-KR"). | R: base R |
 
 <a id="design-choice-hypothesis-tests"></a>
 

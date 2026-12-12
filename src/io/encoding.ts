@@ -135,7 +135,10 @@ export function chooseEncoding(bytes: readonly Uint8Array[]): EncodingChoice {
   if (sjis.invalid === 0) return { encoding: "shift_jis", invalid: 0, ambiguous: false };
   if (euc.invalid === 0) return { encoding: "euc-jp", invalid: 0, ambiguous: false };
   const best = [utf8, sjis, euc].reduce((a, b) => (b.invalid < a.invalid ? b : a));
-  if (best.invalid <= 0.2 * (best.invalid + best.wide)) return { encoding: best.label, invalid: best.invalid, ambiguous: false };
+  // (a short UTF-8 file with a broken byte or two and few other characters beyond ASCII: still UTF-8 when those few are
+  // Japanese there, as the documentation says, rather than windows-1252 for the whole text; Latin-1 bytes never make
+  // Japanese in UTF-8; 1.44.3)
+  if (best.invalid <= 0.2 * (best.invalid + best.wide) || (best.label === "utf-8" && best.japanese > 0 && best.invalid <= 2)) return { encoding: best.label, invalid: best.invalid, ambiguous: false };
   return { encoding: "windows-1252", invalid: 0, ambiguous: false };
 }
 
