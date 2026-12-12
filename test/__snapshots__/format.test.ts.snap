@@ -167,10 +167,10 @@ tau² estimator            REML
 CI of the random effects  classic
 CI of tau²                QP
 
-            estimate       SE    lower   upper  statistic    p-value  df
-common        0.1898  0.05432  0.08329  0.2962      3.493  0.0004773    
-random        0.2158  0.08138  0.05627  0.3753      2.651   0.008017    
-prediction             0.1522  -0.2068  0.6383                         4
+                estimate       SE    lower   upper  statistic    p-value  df
+common effect     0.1898  0.05432  0.08329  0.2962      3.493  0.0004773    
+random effects    0.2158  0.08138  0.05627  0.3753      2.651   0.008017    
+prediction                 0.1522  -0.2068  0.6383                         4
 
       estimate  lower   upper
 tau²   0.01654      0  0.2454
@@ -254,7 +254,7 @@ n         20
 標準偏差  1
 有意水準  0.05
 検出力    0.869
-対立仮説  two.sided
+対立仮説  両側
 注: n は*各*群の数"
 `;
 

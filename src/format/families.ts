@@ -323,7 +323,8 @@ const emmGrid: Family = {
     const gkeys = cols?.keys ?? [];
     const n = L.length;
     const estName = typeof x.estName === "string" ? x.estName : "estimate";
-    const columns: Text[] = [...gkeys.map((k) => ({ label: k })), { label: estName }, ...(se !== undefined ? [{ label: "SE" }] : [])];
+    // (the grid's variables are the model's names, shown as they are; "contrast" is emmeans' own)
+    const columns: Text[] = [...gkeys.map((k): Text => (k === "contrast" ? { label: k } : k)), { label: estName }, ...(se !== undefined ? [{ label: "SE" }] : [])];
     const cells = Array.from({ length: n }, (_, i) => [
       ...gkeys.map((k) => {
         const v = (grid[k] as ArrayLike<unknown>)[i];
@@ -347,7 +348,11 @@ const emmSummary: Family = {
     const keys = (x.columns as string[]).filter((k) => data[k] !== undefined);
     const n = columnTable(data)!.n;
     const t = columnsBlock(data, keys, n, undefined, ctx);
-    return { head: [{ type: "table", columns: t.columns, cells: t.cells }], used: new Set(["columns", "data"]) };
+    // (the columns before the estimate, which precedes "SE", are the grid's variables: the model's names, shown as they
+    // are, except emmeans' own "contrast")
+    const se = keys.indexOf("SE");
+    const columns = t.columns.map((c, j): Text => (j < se - 1 && keys[j] !== "contrast" ? keys[j]! : c));
+    return { head: [{ type: "table", columns, cells: t.cells }], used: new Set(["columns", "data"]) };
   },
 };
 

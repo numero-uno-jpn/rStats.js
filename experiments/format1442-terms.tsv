@@ -1,0 +1,27 @@
+# 1.44.2 E2: terms (English strings carried by results) that no dictionary had (key, English as the key, Japanese).
+# Method names, links, distributions and the data's names stay as they are.
+Forecasts from {model}	Forecasts from {model}	{model} による予測
+AR ({p}) spectrum	AR ({p}) spectrum	AR ({p}) スペクトル
+Smoothed Periodogram	Smoothed Periodogram	平滑化したピリオドグラム
+Raw Periodogram	Raw Periodogram	ピリオドグラム
+Median of Differences	Median of Differences	差の中央値
+Rank-Biserial Correlation	Rank-Biserial Correlation	順位双列相関
+AUC of {roc}	AUC of {roc}	{roc} の AUC
+difference in proportion	difference in proportion	比率の差
+median-unbiased estimate & mid-p exact CI	median-unbiased estimate & mid-p exact CI	中央値不偏推定と mid-p の正確な信頼区間
+successful convergence	successful convergence	収束に成功
+Hessian is numerically singular: parameters are not uniquely determined	Hessian is numerically singular: parameters are not uniquely determined	ヘッセ行列が数値的に特異: パラメータが一意に決まらない
+Not all thresholds are increasing: fit is invalid	Not all thresholds are increasing: fit is invalid	増加していない閾値がある: 当てはめは無効
+the Hessian is numerically singular	the Hessian is numerically singular	ヘッセ行列が数値的に特異
+t value	t value	t 値
+z value	z value	z 値
+rejected	rejected	棄却
+not rejected	not rejected	棄却しない
+exact	exact	正確
+analytical	analytical	解析的
+categorical	categorical	カテゴリ
+numeric	numeric	数値
+two.sided	two.sided	両側
+one.sided	one.sided	片側
+greater	greater	片側 (大きい)
+less	less	片側 (小さい)

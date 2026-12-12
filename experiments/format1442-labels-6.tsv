@@ -1,0 +1,360 @@
+absResidual	绝对残差	절대 잔차	residuos absolutos	absolute Residuen	résidus absolus	resíduos absolutos
+add	加到单元格的值	셀에 더하는 값	valor añadido a las celdas	zu den Zellen addierter Wert	valeur ajoutée aux cellules	valor somado às células
+aliased	线性相关	선형 종속	linealmente dependiente	linear abhängig	linéairement dépendant	linearmente dependente
+allSig	全部显著	모두 유의	todas significativas	alle signifikant	toutes significatives	todas significativas
+apparentPrevalence	表观患病率	겉보기 유병률	prevalencia aparente	scheinbare Prävalenz	prévalence apparente	prevalência aparente
+apriori	各类计数	클래스별 도수	recuentos por clase	Klassenhäufigkeiten	effectifs par classe	contagens por classe
+arm0	组 0	군 0	grupo 0	Gruppe 0	groupe 0	grupo 0
+arm1	组 1	군 1	grupo 1	Gruppe 1	groupe 1	grupo 1
+ase	渐近标准误	점근 표준오차	error estándar asintótico	asymptotischer Standardfehler	erreur standard asymptotique	erro padrão assintótico
+avgWidth	平均轮廓宽度	평균 실루엣 너비	anchura media de silueta	mittlere Silhouettenbreite	largeur moyenne de silhouette	largura média da silhueta
+bandwidth	带宽	대역폭	ancho de banda	Bandbreite	largeur de bande	largura de banda
+BD	Breslow-Day 统计量	Breslow-Day 통계량	estadístico de Breslow-Day	Breslow-Day-Statistik	statistique de Breslow-Day	estatística de Breslow-Day
+BDp	Breslow-Day p 值	Breslow-Day p 값	valor p de Breslow-Day	p-Wert nach Breslow-Day	valeur p de Breslow-Day	valor-p de Breslow-Day
+between	被试间	피험자간	entre sujetos	zwischen Personen	inter-sujets	entre sujeitos
+bias	偏倚	편향	sesgo	Verzerrung	biais	viés
+boot	自助法	부트스트랩	bootstrap	Bootstrap	bootstrap	bootstrap
+bootCi	自助法置信区间	부트스트랩 신뢰구간	intervalo de confianza bootstrap	Bootstrap-Konfidenzintervall	intervalle de confiance bootstrap	intervalo de confiança bootstrap
+bootCiType	自助法区间类型	부트스트랩 구간 유형	tipo de intervalo bootstrap	Bootstrap-Intervalltyp	type d'intervalle bootstrap	tipo de intervalo bootstrap
+bootN	自助法重复次数	부트스트랩 반복 횟수	repeticiones bootstrap	Bootstrap-Wiederholungen	répétitions bootstrap	repetições bootstrap
+bootStratified	分层自助法	층화 부트스트랩	bootstrap estratificado	stratifizierter Bootstrap	bootstrap stratifié	bootstrap estratificado
+boundary	位于边界上	경계에 있음	en el límite	an der Grenze	sur la frontière	na fronteira
+bounds	边界	경계	límites	Grenzen	bornes	limites
+cause	原因	원인	causa	Ursache	cause	causa
+centers	中心	중심	centros	Zentren	centres	centros
+centre	中心化的值	중심화 값	valores de centrado	Zentrierungswerte	valeurs de centrage	valores de centralização
+chi	卡方	카이제곱	chi cuadrado	Chi-Quadrat	khi-deux	qui-quadrado
+chi2	卡方	카이제곱	chi cuadrado	Chi-Quadrat	khi-deux	qui-quadrado
+chiDf	卡方 df	카이제곱 자유도	gl de chi cuadrado	df des Chi-Quadrat	ddl du khi-deux	gl do qui-quadrado
+chiP	卡方 p 值	카이제곱 p 값	valor p de chi cuadrado	p-Wert (Chi-Quadrat)	valeur p du khi-deux	valor-p do qui-quadrado
+Chisq	卡方	카이제곱	chi cuadrado	Chi-Quadrat	khi-deux	qui-quadrado
+chiSquare	卡方检验 p 值	카이제곱 검정 p 값	valor p de la prueba chi cuadrado	p-Wert des Chi-Quadrat-Tests	valeur p du test du khi-deux	valor-p do teste qui-quadrado
+ciMethod	区间方法	구간 방법	método del intervalo	Intervallmethode	méthode d'intervalle	método do intervalo
+closestTopleft	到左上角的距离	왼쪽 위 모서리까지의 거리	distancia al vértice superior izquierdo	Abstand zur oberen linken Ecke	distance au coin supérieur gauche	distância ao canto superior esquerdo
+clusAvgWidths	各聚类的平均宽度	군집별 평균 너비	anchura media por conglomerado	mittlere Breite je Cluster	largeur moyenne par cluster	largura média por agrupamento
+clusSizes	聚类大小	군집 크기	tamaños de conglomerado	Clustergrößen	tailles des clusters	tamanhos dos agrupamentos
+cluster	聚类	군집	conglomerado	Cluster	cluster	agrupamento
+clusters	聚类	군집	conglomerados	Cluster	clusters	agrupamentos
+CO	CMH 统计量	CMH 통계량	estadístico CMH	CMH-Statistik	statistique CMH	estatística CMH
+COp	CMH p 值	CMH p 값	valor p de CMH	CMH-p-Wert	valeur p CMH	valor-p CMH
+code	代码	코드	código	Code	code	código
+col	列效应	열 효과	efectos de columna	Spalteneffekte	effets de colonne	efeitos de coluna
+row	行效应	행 효과	efectos de fila	Zeileneffekte	effets de ligne	efeitos de linha
+overall	总体效应	전체 효과	efecto global	Gesamteffekt	effet global	efeito global
+common	共同效应	공통 효과	efecto común	gemeinsamer Effekt	effet commun	efeito comum
+random	随机效应	변량효과	efectos aleatorios	Zufallseffekte	effets aléatoires	efeitos aleatórios
+comparisons	比较	비교	comparaciones	Vergleiche	comparaisons	comparações
+components	方差成分	분산성분	componentes de varianza	Varianzkomponenten	composantes de variance	componentes de variância
+condH	Hessian 矩阵的条件数	헤세 행렬의 조건수	número de condición de la hessiana	Konditionszahl der Hesse-Matrix	nombre de conditionnement de la hessienne	número de condição da hessiana
+condVar	条件方差	조건부 분산	varianzas condicionales	bedingte Varianzen	variances conditionnelles	variâncias condicionais
+conf	缺口	노치	muesca	Kerbe	encoche	entalhe
+controls	对照	대조군	controles	Kontrollen	témoins	controles
+controlValue	对照值	대조 값	valor de control	Kontrollwert	valeur de contrôle	valor de controle
+treatValue	处理值	처치 값	valor del tratamiento	Behandlungswert	valeur du traitement	valor do tratamento
+cookContours	Cook 距离等高线	Cook 거리 등고선	contornos de la distancia de Cook	Cook-Distanz-Konturen	courbes de niveau de la distance de Cook	contornos da distância de Cook
+cookD	Cook 距离	Cook 거리	distancia de Cook	Cook-Distanz	distance de Cook	distância de Cook
+cooks	Cook 距离	Cook 거리	distancia de Cook	Cook-Distanz	distance de Cook	distância de Cook
+correct	连续性校正	연속성 보정	corrección por continuidad	Stetigkeitskorrektur	correction de continuité	correção de continuidade
+covariateDimensions	协变量维度	공변량 차원	dimensiones de las covariables	Kovariatendimensionen	dimensions des covariables	dimensões das covariáveis
+covRatio	协方差比	공분산 비	razón de covarianza	Kovarianzverhältnis	rapport de covariance	razão de covariância
+covScaled	缩放后的协方差	척도화된 공분산	covarianza escalada	skalierte Kovarianz	covariance mise à l'échelle	covariância escalonada
+covUnscaled	未缩放的协方差	척도화 이전 공분산	covarianza sin escalar	unskalierte Kovarianz	covariance non mise à l'échelle	covariância não escalonada
+criterion	准则	기준	criterio	Kriterium	critère	critério
+criticalDiff	临界差	임계 차이	diferencia crítica	kritische Differenz	différence critique	diferença crítica
+critValue	临界值	임계값	valor crítico	kritischer Wert	valeur critique	valor crítico
+curves	曲线	곡선	curvas	Kurven	courbes	curvas
+cusum	CUSUM	CUSUM	CUSUM	CUSUM	CUSUM	CUSUM
+cvCrit	交叉验证准则	교차검증 기준	criterio de validación cruzada	Kreuzvalidierungskriterium	critère de validation croisée	critério de validação cruzada
+d0	ACME (对照)	ACME (대조)	ACME (control)	ACME (Kontrolle)	ACME (contrôle)	ACME (controle)
+d1	ACME (处理)	ACME (처치)	ACME (tratado)	ACME (behandelt)	ACME (traité)	ACME (tratado)
+dAvg	ACME (平均)	ACME (평균)	ACME (promedio)	ACME (Mittel)	ACME (moyenne)	ACME (média)
+z0	ADE (对照)	ADE (대조)	ADE (control)	ADE (Kontrolle)	ADE (contrôle)	ADE (controle)
+z1	ADE (处理)	ADE (처치)	ADE (tratado)	ADE (behandelt)	ADE (traité)	ADE (tratado)
+zAvg	ADE (平均)	ADE (평균)	ADE (promedio)	ADE (Mittel)	ADE (moyenne)	ADE (média)
+n0	被中介的比例 (对照)	매개된 비율 (대조)	proporción mediada (control)	vermittelter Anteil (Kontrolle)	proportion médiée (contrôle)	proporção mediada (controle)
+n1	被中介的比例 (处理)	매개된 비율 (처치)	proporción mediada (tratado)	vermittelter Anteil (behandelt)	proportion médiée (traité)	proporção mediada (tratado)
+nAvg	被中介的比例 (平均)	매개된 비율 (평균)	proporción mediada (promedio)	vermittelter Anteil (Mittel)	proportion médiée (moyenne)	proporção mediada (média)
+decay	权重衰减	가중치 감쇠	decaimiento de pesos	Gewichtsverfall	décroissance des poids	decaimento de pesos
+decisionInterval	决策区间	결정 구간	intervalo de decisión	Entscheidungsintervall	intervalle de décision	intervalo de decisão
+degree	次数	차수	grado	Grad	degré	grau
+deltaEb	边界指数	경계 지수	exponente de frontera	Randexponent	exposant de frontière	expoente de fronteira
+demean	去除均值	평균 제거	media eliminada	Mittelwert entfernt	moyenne retirée	média removida
+detrend	去除趋势	추세 제거	tendencia eliminada	Trend entfernt	tendance retirée	tendência removida
+Deviance	偏差	이탈도	devianza	Devianz	déviance	deviância
+df.Q.heterogeneity	df (异质性)	자유도 (이질성)	gl (heterogeneidad)	df (Heterogenität)	ddl (hétérogénéité)	gl (heterogeneidade)
+df.Q.inconsistency	df (非一致性)	자유도 (비일관성)	gl (inconsistencia)	df (Inkonsistenz)	ddl (incohérence)	gl (inconsistência)
+Q.heterogeneity	Q (异质性)	Q (이질성)	Q (heterogeneidad)	Q (Heterogenität)	Q (hétérogénéité)	Q (heterogeneidade)
+Q.inconsistency	Q (非一致性)	Q (비일관성)	Q (inconsistencia)	Q (Inkonsistenz)	Q (incohérence)	Q (inconsistência)
+lower.I2	I² 的下限	I² 하한	límite inferior de I²	untere Grenze von I²	borne inférieure de I²	limite inferior de I²
+upper.I2	I² 的上限	I² 상한	límite superior de I²	obere Grenze von I²	borne supérieure de I²	limite superior de I²
+lower.common	下限 (共同效应)	하한 (공통 효과)	inferior (efecto común)	Untergrenze (gemeinsamer Effekt)	borne inférieure (effet commun)	inferior (efeito comum)
+upper.common	上限 (共同效应)	상한 (공통 효과)	superior (efecto común)	Obergrenze (gemeinsamer Effekt)	borne supérieure (effet commun)	superior (efeito comum)
+lower.random	下限 (随机效应)	하한 (변량효과)	inferior (efectos aleatorios)	Untergrenze (Zufallseffekte)	borne inférieure (effets aléatoires)	inferior (efeitos aleatórios)
+upper.random	上限 (随机效应)	상한 (변량효과)	superior (efectos aleatorios)	Obergrenze (Zufallseffekte)	borne supérieure (effets aléatoires)	superior (efeitos aleatórios)
+lower.predict	下限 (预测区间)	하한 (예측구간)	inferior (intervalo de predicción)	Untergrenze (Prognoseintervall)	borne inférieure (intervalle de prédiction)	inferior (intervalo de predição)
+upper.predict	上限 (预测区间)	상한 (예측구간)	superior (intervalo de predicción)	Obergrenze (Prognoseintervall)	borne supérieure (intervalle de prédiction)	superior (intervalo de predição)
+seTE.common	标准误 (共同效应)	표준오차 (공통 효과)	error estándar (efecto común)	Standardfehler (gemeinsamer Effekt)	erreur standard (effet commun)	erro padrão (efeito comum)
+seTE.random	标准误 (随机效应)	표준오차 (변량효과)	error estándar (efectos aleatorios)	Standardfehler (Zufallseffekte)	erreur standard (effets aléatoires)	erro padrão (efeitos aleatórios)
+seTE.direct.common	标准误 (直接比较, 共同效应)	표준오차 (직접 비교, 공통 효과)	error estándar (directo, efecto común)	Standardfehler (direkt, gemeinsamer Effekt)	erreur standard (directe, effet commun)	erro padrão (direto, efeito comum)
+seTE.direct.random	标准误 (直接比较, 随机效应)	표준오차 (직접 비교, 변량효과)	error estándar (directo, efectos aleatorios)	Standardfehler (direkt, Zufallseffekte)	erreur standard (directe, effets aléatoires)	erro padrão (direto, efeitos aleatórios)
+TE.common	效应 (共同效应)	효과 (공통 효과)	efecto (efecto común)	Effekt (gemeinsamer Effekt)	effet (effet commun)	efeito (efeito comum)
+TE.random	效应 (随机效应)	효과 (변량효과)	efecto (efectos aleatorios)	Effekt (Zufallseffekte)	effet (effets aléatoires)	efeito (efeitos aleatórios)
+TE.direct.common	效应 (直接比较, 共同效应)	효과 (직접 비교, 공통 효과)	efecto (directo, efecto común)	Effekt (direkt, gemeinsamer Effekt)	effet (direct, effet commun)	efeito (direto, efeito comum)
+TE.direct.random	效应 (直接比较, 随机效应)	효과 (직접 비교, 변량효과)	efecto (directo, efectos aleatorios)	Effekt (direkt, Zufallseffekte)	effet (direct, effets aléatoires)	efeito (direto, efeitos aleatórios)
+dfbetas	DFBETAS	DFBETAS	DFBETAS	DFBETAS	DFBETAS	DFBETAS
+dffit	DFFIT	DFFIT	DFFIT	DFFIT	DFFIT	DFFIT
+diagnosticOR	诊断比值比	진단 오즈비	razón de odds diagnóstica	diagnostisches Odds Ratio	odds ratio diagnostique	razão de chances diagnóstica
+difference	差	차이	diferencia	Differenz	différence	diferença
+diffAdj	差 (调整后)	차이 (보정 후)	diferencia (ajustada)	Differenz (angepasst)	différence (ajustée)	diferença (ajustada)
+diffUn	差 (调整前)	차이 (보정 전)	diferencia (sin ajustar)	Differenz (unangepasst)	différence (non ajustée)	diferença (não ajustada)
+vRatioAdj	方差比 (调整后)	분산비 (보정 후)	razón de varianzas (ajustada)	Varianzverhältnis (angepasst)	rapport de variances (ajusté)	razão de variâncias (ajustada)
+vRatioUn	方差比 (调整前)	분산비 (보정 전)	razón de varianzas (sin ajustar)	Varianzverhältnis (unangepasst)	rapport de variances (non ajusté)	razão de variâncias (não ajustada)
+dim	维数	차원	dimensiones	Dimensionen	dimensions	dimensões
+directHigh	直接效应 (高)	직접 효과 (높음)	efecto directo (alto)	direkter Effekt (hoch)	effet direct (élevé)	efeito direto (alto)
+directLow	直接效应 (低)	직접 효과 (낮음)	efecto directo (bajo)	direkter Effekt (niedrig)	effet direct (faible)	efeito direto (baixo)
+indirectHigh	间接效应 (高)	간접 효과 (높음)	efecto indirecto (alto)	indirekter Effekt (hoch)	effet indirect (élevé)	efeito indireto (alto)
+indirectLow	间接效应 (低)	간접 효과 (낮음)	efecto indirecto (bajo)	indirekter Effekt (niedrig)	effet indirect (faible)	efeito indireto (baixo)
+totalHigh	总效应 (高)	총 효과 (높음)	efecto total (alto)	Gesamteffekt (hoch)	effet total (élevé)	efeito total (alto)
+totalLow	总效应 (低)	총 효과 (낮음)	efecto total (bajo)	Gesamteffekt (niedrig)	effet total (faible)	efeito total (baixo)
+wHigh	调节变量 (高)	조절변수 (높음)	moderador (alto)	Moderator (hoch)	modérateur (élevé)	moderador (alto)
+wLow	调节变量 (低)	조절변수 (낮음)	moderador (bajo)	Moderator (niedrig)	modérateur (faible)	moderador (baixo)
+distMethod	距离	거리	distancia	Abstand	distance	distância
+distributionDf	分布的自由度	분포 자유도	gl de la distribución	df der Verteilung	ddl de la loi	gl da distribuição
+dof	自由度	자유도	grados de libertad	Freiheitsgrade	degrés de liberté	graus de liberdade
+drift	漂移	드리프트	deriva	Drift	dérive	deriva
+drop00	去除无事件的研究	사건이 없는 연구 제외	excluir estudios sin eventos	Studien ohne Ereignisse ausschließen	exclure les études sans événement	excluir estudos sem eventos
+efficacyBoundary	有效性边界	유효성 경계	frontera de eficacia	Wirksamkeitsgrenze	frontière d'efficacité	fronteira de eficácia
+encoding	编码	인코딩	codificación	Kodierung	encodage	codificação
+enp	等效参数个数	등가 모수 개수	número equivalente de parámetros	äquivalente Parameterzahl	nombre équivalent de paramètres	número equivalente de parâmetros
+errorRatio	误差比	오차 비	razón de error	Fehlerverhältnis	rapport d'erreur	razão de erro
+events	事件数	사건 수	eventos	Ereignisse	événements	eventos
+expCoef	exp(coef)	exp(coef)	exp(coef)	exp(coef)	exp(coef)	exp(coef)
+expression	表达式	식	expresión	Ausdruck	expression	expressão
+externalOffset	外部偏移量	외부 오프셋	desplazamiento externo	externer Offset	décalage externe	deslocamento externo
+extreme	极端点	극단점	puntos extremos	Extrempunkte	points extrêmes	pontos extremos
+factors	因子	요인	factores	Faktoren	facteurs	fatores
+failed	失败	실패	fallido	fehlgeschlagen	échec	falhou
+failures	失败次数	실패 횟수	fallos	Ausfälle	échecs	falhas
+familySpec	分布族	분포족	familia	Verteilungsfamilie	famille	família
+fn	假阴性	위음성	falsos negativos	falsch negativ	faux négatifs	falsos negativos
+fp	假阳性	위양성	falsos positivos	falsch positiv	faux positifs	falsos positivos
+tn	真阴性	진음성	verdaderos negativos	richtig negativ	vrais négatifs	verdadeiros negativos
+tp	真阳性	진양성	verdaderos positivos	richtig positiv	vrais positifs	verdadeiros positivos
+fpr	假阳性率	위양성률	tasa de falsos positivos	Falsch-positiv-Rate	taux de faux positifs	taxa de falsos positivos
+format	显示格式	표시 형식	formato de presentación	Anzeigeformat	format d'affichage	formato de exibição
+ftResiduals	Freeman-Tukey 残差	Freeman-Tukey 잔차	residuos de Freeman-Tukey	Freeman-Tukey-Residuen	résidus de Freeman-Tukey	resíduos de Freeman-Tukey
+gof	拟合优度	적합도	bondad de ajuste	Anpassungsgüte	qualité d'ajustement	qualidade de ajuste
+gofn	按项数的拟合优度	항 수별 적합도	bondad de ajuste por número de términos	Anpassungsgüte nach Anzahl der Terme	qualité d'ajustement selon le nombre de termes	qualidade de ajuste por número de termos
+headStart	起始优势	초기 우위	ventaja inicial	Vorsprung	avance initiale	vantagem inicial
+height	高度	높이	altura	Höhe	hauteur	altura
+history	历史值	이력	historial	Verlauf	historique	histórico
+icoef	仅截距模型的系数	절편만 있는 모형의 계수	coeficientes del modelo solo con intercepto	Koeffizienten des Modells nur mit Achsenabschnitt	coefficients du modèle à ordonnée seule	coeficientes do modelo somente com intercepto
+idf	仅截距模型的 df	절편만 있는 모형의 자유도	gl del modelo solo con intercepto	df des Modells nur mit Achsenabschnitt	ddl du modèle à ordonnée seule	gl do modelo somente com intercepto
+ifrac	信息比例	정보 비율	fracciones de información	Informationsanteile	fractions d'information	frações de informação
+im	虚部	허수부	parte imaginaria	Imaginärteil	partie imaginaire	parte imaginária
+re	实部	실수부	parte real	Realteil	partie réelle	parte real
+index	指标	지수	índice	Index	indice	índice
+indexControl	对照行	대조 행	filas de control	Kontrollzeilen	lignes témoins	linhas de controle
+indexTreated	处理行	처치 행	filas tratadas	behandelte Zeilen	lignes traitées	linhas tratadas
+inside	内部	내부	dentro	innen	intérieur	dentro
+INT	交互作用	교호작용	interacción	Interaktion	interaction	interação
+integrated	积分值	적분값	integrada	integriert	intégré	integrada
+penalized	罚则	벌점	penalizado	penalisiert	pénalisé	penalizado
+intervals	区间	구간	intervalos	Intervalle	intervalles	intervalos
+isInfluential	有影响的	영향력 있는	influyente	einflussreich	influent	influente
+jn	Johnson-Neyman 区间	Johnson-Neyman 구간	intervalo de Johnson-Neyman	Johnson-Neyman-Intervall	intervalle de Johnson-Neyman	intervalo de Johnson-Neyman
+joint	联合检验	결합 검정	prueba conjunta	gemeinsamer Test	test conjoint	teste conjunto
+k.all	研究数	연구 수	estudios	Studien	études	estudos
+k.yi	有结局的研究数	결과가 있는 연구 수	estudios con resultado	Studien mit Ergebnis	études avec un résultat	estudos com desfecho
+knot	节点	매듭점	nudo	Knoten	nœud	nó
+layers	层	층	capas	Schichten	couches	camadas
+lcl	下控制限	하한 관리한계	límite de control inferior	untere Kontrollgrenze	limite de contrôle inférieure	limite de controle inferior
+ucl	上控制限	상한 관리한계	límite de control superior	obere Kontrollgrenze	limite de contrôle supérieure	limite de controle superior
+lev	杠杆值	레버리지	apalancamiento	Hebelwert	levier	alavancagem
+leverageSmooth	杠杆值 (平滑)	레버리지 (평활)	apalancamiento (suavizado)	Hebelwert (geglättet)	levier (lissé)	alavancagem (suavizada)
+Lik	似然	우도	verosimilitud	Likelihood	vraisemblance	verossimilhança
+linkPhi	精度的连接函数	정밀도의 연결함수	función de enlace para la precisión	Link-Funktion für die Präzision	fonction de lien pour la précision	função de ligação para a precisão
+ll	对数似然	로그우도	log-verosimilitud	Log-Likelihood	log-vraisemblance	log-verossimilhança
+logLikelihood	对数似然	로그우도	log-verosimilitud	Log-Likelihood	log-vraisemblance	log-verossimilhança
+loglikFitted	对数似然 (拟合)	로그우도 (적합)	log-verosimilitud (ajustado)	Log-Likelihood (angepasst)	log-vraisemblance (ajustée)	log-verossimilhança (ajustada)
+loglikNull	对数似然 (零模型)	로그우도 (귀무)	log-verosimilitud (nulo)	Log-Likelihood (Null)	log-vraisemblance (nulle)	log-verossimilhança (nula)
+minus2LogLik	-2 对数似然	-2 로그우도	-2 log-verosimilitud	-2 Log-Likelihood	-2 log-vraisemblance	-2 log-verossimilhança
+location	位置	위치	posición	Lage	position	localização
+log	对数尺度	로그 척도	escala logarítmica	logarithmische Skala	échelle logarithmique	escala logarítmica
+logarithm	对数	로그	logaritmo	Logarithmus	logarithme	logaritmo
+modulus	模	크기	módulo	Betrag	module	módulo
+sign	符号	부호	signo	Vorzeichen	signe	sinal
+lowerLimitConfInt	下限的置信区间	하한의 신뢰구간	intervalo de confianza del límite inferior	Konfidenzintervall der Untergrenze	intervalle de confiance de la borne inférieure	intervalo de confiança do limite inferior
+upperLimitConfInt	上限的置信区间	상한의 신뢰구간	intervalo de confianza del límite superior	Konfidenzintervall der Obergrenze	intervalle de confiance de la borne supérieure	intervalo de confiança do limite superior
+meanDiffConfInt	均值差的置信区间	평균차의 신뢰구간	intervalo de confianza de la diferencia de medias	Konfidenzintervall der Mittelwertdifferenz	intervalle de confiance de la différence de moyennes	intervalo de confiança da diferença de médias
+LR stat.	LR 统计量	LR 통계량	estadístico LR	LR-Statistik	statistique LR	estatística LR
+Res.Df	残差 df	잔차 자유도	gl residuales	Residuen-df	ddl résiduels	gl do resíduo
+Res.Sum Sq	残差平方和	잔차 제곱합	suma de cuadrados residual	Residuen-Quadratsumme	somme des carrés résiduelle	soma de quadrados residual
+Resid. Dev	残差偏差	잔차 이탈도	devianza residual	Residuendevianz	déviance résiduelle	deviância residual
+Resid. Df	残差 df	잔차 자유도	gl residuales	Residuen-df	ddl résiduels	gl do resíduo
+Resid. df	残差 df	잔차 자유도	gl residuales	Residuen-df	ddl résiduels	gl do resíduo
+Model	模型	모형	Modelo	Modell	Modèle	Modelo
+Test	检验	검정	Prueba	Test	Test	Teste
+matEvent	按时间的事件数	시점별 사건 수	eventos por tiempo	Ereignisse nach Zeit	événements par temps	eventos por tempo
+matLambda	按时间的风险率	시점별 위험률	riesgos por tiempo	Hazardraten nach Zeit	risques par temps	riscos por tempo
+maxCusum	CUSUM 最大值	CUSUM 최댓값	CUSUM máximo	maximale CUSUM	CUSUM maximal	CUSUM máximo
+maxGradient	最大梯度	최대 기울기	gradiente máximo	maximaler Gradient	gradient maximal	gradiente máximo
+maxit	最大迭代次数	최대 반복 횟수	número máximo de iteraciones	maximale Iterationen	nombre maximal d'itérations	número máximo de iterações
+meanNames	均值项	평균 항	términos de la media	Terme des Mittelwerts	termes de la moyenne	termos da média
+precisionNames	精度项	정밀도 항	términos de precisión	Terme der Präzision	termes de précision	termos de precisão
+meanRhs	均值公式	평균 식	fórmula de la media	Formel für den Mittelwert	formule de la moyenne	fórmula da média
+merge	合并	병합	fusiones	Zusammenführungen	fusions	fusões
+meta	信息	정보	información	Information	information	informação
+methodCi	区间方法	구간 방법	método del intervalo	Intervallmethode	méthode d'intervalle	método do intervalo
+methodReg	回归方法	회귀 방법	método de regresión	Regressionsmethode	méthode de régression	método de regressão
+modrange	调节变量范围	조절변수 범위	rango del moderador	Bereich des Moderators	étendue du modérateur	amplitude do moderador
+nC	n (对照)	n (대조)	n (control)	n (Kontrolle)	n (contrôle)	n (controle)
+nE	n (实验)	n (실험)	n (experimental)	n (Experiment)	n (expérimental)	n (experimental)
+pC	比例 (对照)	비율 (대조)	proporción (control)	Anteil (Kontrolle)	proportion (contrôle)	proporção (controle)
+pE	比例 (实验)	비율 (실험)	proporción (experimental)	Anteil (Experiment)	proportion (expérimentale)	proporção (experimental)
+nCensored	删失数	중도절단 수	censurados	zensiert	censurés	censurados
+nSurvive	存活数	생존 수	supervivientes	Überlebende	survivants	sobreviventes
+ndrops	删除数	제외된 수	descartados	ausgeschlossen	écartés	descartados
+neg	下侧 CUSUM	하측 CUSUM	CUSUM inferior	untere CUSUM	CUSUM inférieur	CUSUM inferior
+pos	上侧 CUSUM	상측 CUSUM	CUSUM superior	obere CUSUM	CUSUM supérieur	CUSUM superior
+neighbor	最近的其他聚类	최근접 다른 군집	vecino más cercano	nächster Nachbar	voisin le plus proche	vizinho mais próximo
+silWidth	轮廓宽度	실루엣 너비	anchura de silueta	Silhouettenbreite	largeur de silhouette	largura da silhueta
+siSummary	摘要	요약	resumen	Zusammenfassung	résumé	resumo
+q1	第 1 四分位数	제1사분위수	primer cuartil	erstes Quartil	premier quartile	primeiro quartil
+q3	第 3 四分位数	제3사분위수	tercer cuartil	drittes Quartil	troisième quartile	terceiro quartil
+nGroups	组数	집단 수	grupos	Gruppen	groupes	grupos
+niter	迭代次数	반복 횟수	iteraciones	Iterationen	itérations	iterações
+nk	节点数	매듭점 수	número de nudos	Anzahl der Knoten	nombre de nœuds	número de nós
+nMissing	缺失数	결측 수	faltantes	fehlend	manquants	ausentes
+nnd	需诊断人数	진단에 필요한 수	número necesario para diagnosticar	notwendige Anzahl zur Diagnose	nombre nécessaire pour diagnostiquer	número necessário para diagnosticar
+nNeg	负数	음수	negativos	negativ	négatifs	negativos
+nPos	正数	양수	positivos	positiv	positifs	positivos
+normalKind	正态生成方式	정규 난수 방식	método normal	Normalverteilungsmethode	méthode de la loi normale	método normal
+sampleKind	抽样方式	표본추출 방식	método de muestreo	Stichprobenverfahren	méthode d'échantillonnage	método de amostragem
+npairs	配对数	쌍의 수	pares	Paare	paires	pares
+npar	npar	npar	npar	npar	npar	npar
+nsigmas	sigma 数	시그마 수	número de sigmas	Anzahl der Sigmas	nombre de sigmas	número de sigmas
+nuisanceParameter	局外参数	장애 모수	parámetro de molestia	Störparameter	paramètre de nuisance	parâmetro de perturbação
+origN	原始长度	원래 길이	longitud original	ursprüngliche Länge	longueur d'origine	comprimento original
+out	离群值	이상값	atípicos	Ausreißer	valeurs aberrantes	valores atípicos
+pad	填充	패딩	relleno	Auffüllung	remplissage	preenchimento
+PAdjusted	调整后 p 值	보정된 p 값	valor p ajustado	angepasster p-Wert	valeur p ajustée	valor-p ajustado
+penCrit	惩罚准则	벌점 기준	criterio penalizado	penalisiertes Kriterium	critère pénalisé	critério penalizado
+PVAL	p 值	p 값	valor p	p-Wert	valeur p	valor-p
+STATISTIC	统计量	통계량	estadístico	Statistik	statistique	estatística
+predictors	预测变量	예측변수	predictores	Prädiktoren	prédicteurs	preditores
+predictorVariables	预测变量	예측변수	predictores	Prädiktoren	prédicteurs	preditores
+prevalence	患病率	유병률	prevalencia	Prävalenz	prévalence	prevalência
+prob	概率	확률	probabilidades	Wahrscheinlichkeiten	probabilités	probabilidades
+ps	倾向评分	성향 점수	puntuación de propensión	Propensity-Score	score de propension	escore de propensão
+qq	Q-Q	Q-Q	Q-Q	Q-Q	Q-Q	Q-Q
+rater	评分者	평가자	evaluador	Beurteiler	évaluateur	avaliador
+raters	评分者数	평가자 수	número de evaluadores	Anzahl der Beurteiler	nombre d'évaluateurs	número de avaliadores
+raw	原始尺度	원래 척도	escala original	Rohskala	échelle brute	escala bruta
+rawHessian	Hessian 矩阵 (变换前)	헤세 행렬 (변환 전)	hessiana (sin transformar)	Hesse-Matrix (untransformiert)	hessienne (non transformée)	hessiana (não transformada)
+reject	拒绝	기각	rechazado	verworfen	rejeté	rejeitado
+residDeviance	残差偏差	잔차 이탈도	devianza residual	Residuendevianz	déviance résiduelle	deviância residual
+residual	残差	잔차	residuo	Residuum	résidu	resíduo
+residualQuantiles	残差分位数	잔차 분위수	cuantiles de los residuos	Residuenquantile	quantiles des résidus	quantis dos resíduos
+residualScale	残差尺度	잔차 척도	escala residual	Residuenskala	échelle résiduelle	escala residual
+residualsFitted	残差与拟合值	잔차 대 적합값	residuos frente a valores ajustados	Residuen gegen angepasste Werte	résidus en fonction des valeurs ajustées	resíduos vs. valores ajustados
+residualsFittedSmooth	残差与拟合值 (平滑)	잔차 대 적합값 (평활)	residuos frente a ajustados (suavizado)	Residuen gegen angepasste Werte (geglättet)	résidus en fonction des valeurs ajustées (lissé)	resíduos vs. ajustados (suavizado)
+scaleLocation	尺度-位置	척도-위치	escala-localización	Skalen-Lage	échelle-position	escala-localização
+scaleLocationSmooth	尺度-位置 (平滑)	척도-위치 (평활)	escala-localización (suavizado)	Skalen-Lage (geglättet)	échelle-position (lissé)	escala-localização (suavizada)
+responseLevels	响应水平	반응 수준	niveles de respuesta	Antwortstufen	niveaux de réponse	níveis de resposta
+yLevels	响应水平	반응 수준	niveles de respuesta	Antwortstufen	niveaux de réponse	níveis de resposta
+responseResiduals	响应残差	반응 잔차	residuos de respuesta	Antwortresiduen	résidus de réponse	resíduos de resposta
+workingResiduals	工作残差	작업 잔차	residuos de trabajo	Arbeitsresiduen	résidus de travail	resíduos de trabalho
+results	结果	결과	resultados	Ergebnisse	résultats	resultados
+ret	返回值	반환값	devuelto	zurückgegeben	renvoyé	retornado
+rhs	右侧	우변	lado derecho	rechte Seite	membre de droite	lado direito
+ridge	岭函数	릿지 함수	funciones ridge	Ridge-Funktionen	fonctions ridge	funções ridge
+rmst	RMST	RMST	RMST	RMST	RMST	RMST
+rmtl	RMTL	RMTL	RMTL	RMTL	RMTL	RMTL
+rmtlRatio	RMTL 比值	RMTL 비	razón RMTL	RMTL-Verhältnis	rapport RMTL	razão RMTL
+robustSE	稳健标准误	강건 표준오차	errores estándar robustos	robuste Standardfehler	erreurs standard robustes	erros padrão robustos
+roc1	ROC 曲线 1	ROC 곡선 1	curva ROC 1	ROC-Kurve 1	courbe ROC 1	curva ROC 1
+roc2	ROC 曲线 2	ROC 곡선 2	curva ROC 2	ROC-Kurve 2	courbe ROC 2	curva ROC 2
+runLength	游程长度	런의 길이	longitud de racha	Lauflänge	longueur de série	comprimento da sequência
+sampleSize	样本量	표본 크기	tamaño de muestra	Stichprobenumfang	taille d'échantillon	tamanho da amostra
+scaled	标度化的值	척도화한 값	valores escalados	skalierte Werte	valeurs mises à l'échelle	valores escalonados
+scaledCoef	标度化的系数	척도화한 계수	coeficientes escalados	skalierte Koeffizienten	coefficients mis à l'échelle	coeficientes escalonados
+seDiff	差值的标准误	차이의 표준오차	error estándar de la diferencia	Standardfehler der Differenz	erreur standard de la différence	erro padrão da diferença
+sensitivities	敏感度	민감도	sensibilidades	Sensitivitäten	sensibilités	sensibilidades
+specificities	特异度	특이도	especificidades	Spezifitäten	spécificités	especificidades
+thresholds	阈值	임계값	umbrales	Schwellenwerte	seuils	limiares
+ses	标准化效应量	표준화 효과크기	tamaño del efecto estandarizado	standardisierte Effektgröße	taille d'effet standardisée	tamanho de efeito padronizado
+seShift	偏移量 (标准误单位)	이동 (표준오차 단위)	desplazamiento (en errores estándar)	Verschiebung (in Standardfehlern)	décalage (en erreurs standard)	deslocamento (em erros padrão)
+slab	研究标签	연구 라벨	etiquetas de estudio	Studienbezeichnungen	étiquettes des études	rótulos dos estudos
+span	跨度	스팬	amplitud	Spanne	empan	amplitude
+spar	平滑参数	평활 모수	parámetro de suavizado	Glättungsparameter	paramètre de lissage	parâmetro de suavização
+spec	谱	스펙트럼	espectro	Spektrum	spectre	espectro
+stabilized	稳定化	안정화	estabilizado	stabilisiert	stabilisé	estabilizado
+statisticName	统计量	통계량	estadístico	Statistik	statistique	estatística
+stdDevMethod	标准差方法	표준편차 방법	método de desviación estándar	Methode der Standardabweichung	méthode de l'écart type	método do desvio padrão
+stDev	标准差	표준편차	desviación estándar	Standardabweichung	écart type	desvio padrão
+stdres	标准化残差	표준화 잔차	residuos estandarizados	standardisierte Residuen	résidus standardisés	resíduos padronizados
+step	步	단계	paso	Schritt	étape	passo
+strataLevels	层	층	estratos	Schichten	strates	estratos
+subject	受试者	피험자	sujeto	Person	sujet	sujeito
+surface	曲面	곡면	superficie	Fläche	surface	superfície
+taper	锥形窗	테이퍼	taper	Taper	taper	taper
+tauDefault	默认 τ	기본 τ	τ por defecto	Standard-τ	τ par défaut	τ padrão
+terms	项	항	términos	Terme	termes	termos
+thetaEstimated	估计的 θ	추정된 θ	θ estimado	geschätztes θ	θ estimé	θ estimado
+title	标题	제목	título	Titel	titre	título
+titles	标题	제목	títulos	Titel	titres	títulos
+to	补正的单元格	보정된 셀	celdas corregidas	korrigierte Zellen	cellules corrigées	células corrigidas
+traceHat	帽子矩阵的迹	햇 행렬의 대각합	traza de la matriz sombrero	Spur der Hat-Matrix	trace de la matrice chapeau	traço da matriz chapéu
+treat	处理	처치	tratamiento	Behandlung	traitement	tratamento
+treat1	处理 1	처치 1	tratamiento 1	Behandlung 1	traitement 1	tratamento 1
+treat2	处理 2	처치 2	tratamiento 2	Behandlung 2	traitement 2	tratamento 2
+treated	处理组	처치군	tratados	behandelt	traités	tratados
+trts	处理	처치	tratamientos	Behandlungen	traitements	tratamentos
+trueValue	真值恒定	참값이 일정함	valor verdadero constante	konstanter wahrer Wert	valeur vraie constante	valor verdadeiro constante
+two	标准差倍数	표준편차의 배수	múltiplo de la DE	Vielfaches der SD	multiple de l'écart type	múltiplo do DP
+typeIError	第一类错误	제1종 오류	error de tipo I	Fehler 1. Art	erreur de type I	erro do tipo I
+typeIIError	第二类错误	제2종 오류	error de tipo II	Fehler 2. Art	erreur de type II	erro do tipo II
+uftime	不同的失效时间	서로 다른 실패 시간	tiempos de fallo únicos	verschiedene Ausfallzeiten	temps de défaillance distincts	tempos de falha distintos
+uncensored	未删失数	비중도절단 수	no censurados	nicht zensiert	non censurés	não censurados
+uniquenesses	唯一性	고유분산	unicidades	Eindeutigkeiten	unicités	unicidades
+valueLabels	值标签	값 라벨	etiquetas de valores	Wertelabels	étiquettes de valeurs	rótulos de valores
+valuesIm	特征值 (虚部)	고유값 (허수부)	valores propios (parte imaginaria)	Eigenwerte (Imaginärteil)	valeurs propres (partie imaginaire)	autovalores (parte imaginária)
+valuesRe	特征值 (实部)	고유값 (실수부)	valores propios (parte real)	Eigenwerte (Realteil)	valeurs propres (partie réelle)	autovalores (parte real)
+variances	方差	분산	varianzas	Varianzen	variances	variâncias
+vcovAdj	调整后的协方差矩阵	보정된 공분산 행렬	covarianza ajustada	angepasste Kovarianz	covariance ajustée	covariância ajustada
+vectors	特征向量	고유벡터	vectores propios	Eigenvektoren	vecteurs propres	autovetores
+vectorsIm	特征向量 (虚部)	고유벡터 (허수부)	vectores propios (parte imaginaria)	Eigenvektoren (Imaginärteil)	vecteurs propres (partie imaginaire)	autovetores (parte imaginária)
+visits	已检验的模型	검토한 모형	modelos visitados	besuchte Modelle	modèles visités	modelos visitados
+within	被试内	피험자내	intrasujetos	innerhalb der Personen	intra-sujets	intrassujeitos
+wnobs	加权观测数	가중 관측치 수	observaciones ponderadas	gewichtete Beobachtungen	observations pondérées	observações ponderadas
+wtRes	加权残差	가중 잔차	residuos ponderados	gewichtete Residuen	résidus pondérés	resíduos ponderados
+xmean	x 的均值	x의 평균	media de x	Mittelwert von x	moyenne de x	média de x
+yin	原始 y	원래 y	y original	ursprüngliches y	y d'origine	y original
+ymax	y 最大值	y 최댓값	máximo de y	Maximum von y	maximum de y	máximo de y
+ymin	y 最小值	y 최솟값	mínimo de y	Minimum von y	minimum de y	mínimo de y
+zeta	阈值	임계값	umbrales	Schwellenwerte	seuils	limiares
+gloading	一般因子载荷	일반 요인 적재량	cargas del factor general	Ladungen des allgemeinen Faktors	chargements du facteur général	cargas do fator geral
+oblique	斜交载荷	사교 적재량	cargas oblicuas	schiefwinklige Ladungen	chargements obliques	cargas oblíquas
+orthog	正交载荷	직교 적재량	cargas ortogonales	orthogonale Ladungen	chargements orthogonaux	cargas ortogonais
+sl	Schmid-Leiman 载荷	Schmid-Leiman 적재량	cargas de Schmid-Leiman	Schmid-Leiman-Ladungen	chargements de Schmid-Leiman	cargas de Schmid-Leiman
+slNames	Schmid-Leiman 列	Schmid-Leiman 열	columnas de Schmid-Leiman	Schmid-Leiman-Spalten	colonnes de Schmid-Leiman	colunas de Schmid-Leiman
+omegaH	ω (层次)	ω (계층)	ω jerárquico	ω hierarchisch	ω hiérarchique	ω hierárquico
+omegaTot	ω (总体)	ω (전체)	ω total	ω total	ω total	ω total
+omegaLim	ω 上限	ω 상한	ω límite superior	ω-Obergrenze	ω limite supérieure	ω limite superior
+omegaGroup	按群组的 ω	집단별 ω	ω por grupo	ω nach Gruppe	ω par groupe	ω por grupo
+key	键	키	claves	Schlüssel	clés	chaves
+MH	MH 统计量	MH 통계량	estadístico MH	MH-Statistik	statistique MH	estatística MH
+MHp	MH p 值	MH p 값	valor p de MH	MH-p-Wert	valeur p MH	valor-p MH
+TA	Tarone 统计量	Tarone 통계량	estadístico de Tarone	Tarone-Statistik	statistique de Tarone	estatística de Tarone
+TAp	Tarone p 值	Tarone p 값	valor p de Tarone	Tarone-p-Wert	valeur p de Tarone	valor-p de Tarone
+fisher	Fisher 精确检验 p 值	Fisher 정확검정 p 값	valor p de la prueba exacta de Fisher	p-Wert des exakten Fisher-Tests	valeur p du test exact de Fisher	valor-p do teste exato de Fisher
+midp	mid-p 精确 p 值	mid-p 정확 p 값	valor p exacto mid-p	exakter mid-p-Wert	valeur p exacte mid-p	valor-p exato mid-p
+leverage	杠杆值	레버리지	apalancamiento	Hebelwert	levier	alavancagem
+values	值	값	valores	Werte	valeurs	valores
+null	零假设值	귀무 값	valor nulo	Nullwert	valeur nulle	valor nulo
+oneDelta	one.delta	one.delta	one.delta	one.delta	one.delta	one.delta
+twoDelta	two.delta	two.delta	two.delta	two.delta	two.delta	two.delta
+priorGiven	给定的先验权重	주어진 사전 가중치	pesos a priori dados	vorgegebene a-priori-Gewichte	poids a priori donnés	pesos a priori fornecidos
+yGiven	给定的 y	주어진 y	y dado	gegebenes y	y donné	y dado
+xScaled	x (标度化)	x (척도화)	x (escalado)	x (skaliert)	x (mis à l'échelle)	x (escalonado)

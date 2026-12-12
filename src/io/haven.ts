@@ -12,6 +12,7 @@
 import { compareCodePoints, type DataFrame } from "../models/modelFrame.js";
 import { levelText } from "../internal/levels.js";
 import { reported } from "../internal/warnings.js";
+import { markData } from "../internal/dataMark.js";
 import type { BinaryBufferInput } from "./binary.js";
 import { bytesOf, chooseEncoding, encodingLabel, encodingName } from "./encoding.js";
 import { decodeIbmHexFloat } from "./ibm-hex-float.js";
@@ -354,7 +355,7 @@ function finish(source: string, cols: RawColumn[], nrow: number, label: string, 
       ...(tags && tags.some((t) => t !== null) ? { missingTags: tags } : {}),
     });
   }
-  return reported(source, { data, variables, label: label === "" ? null : label, nrow: to - from, encoding, warnings });
+  return reported(source, { data: markData(data), variables, label: label === "" ? null : label, nrow: to - from, encoding, warnings });
 }
 
 /**
@@ -890,7 +891,7 @@ export function asFactor(file: DataFileResult, options: AsFactorOptions = {}): A
     });
     levels[name] = lev;
   }
-  return { data, levels };
+  return { data: markData(data), levels };
 }
 
 function unique(xs: readonly string[]): string[] {

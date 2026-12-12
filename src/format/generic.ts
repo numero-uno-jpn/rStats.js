@@ -10,6 +10,7 @@
 import { STATE_FIELDS } from "../internal/fitState.js";
 import type { Block, Text } from "./ir.js";
 import { type Ctx, type Obj, columnTable, isBoolArray, isMatrix, isNumArray, isObj, isPName, isScalar, isStrArray, namedMatrix, namesByLength, NAME_ARRAYS, sameArray, scalarText } from "./shape.js";
+import { isMarkedData } from "../internal/dataMark.js";
 
 type TableBlock = Extract<Block, { type: "table" }>;
 
@@ -207,11 +208,13 @@ function cell(v: unknown, ctx: Ctx, p: boolean): Text {
 
 /** A table of parallel columns */
 export function columnsBlock(x: Obj, keys: readonly string[], n: number, rowNames: string[] | undefined, ctx: Ctx, title?: Text): TableBlock {
-  const cols = keys.map((k) => ({ k, v: x[k] as ArrayLike<unknown>, p: isPName(k) }));
+  // (the user's data shows its own names: a column "df" or "p" is neither translated nor printed as a p-value)
+  const data = isMarkedData(x);
+  const cols = keys.map((k) => ({ k, v: x[k] as ArrayLike<unknown>, p: !data && isPName(k) }));
   return {
     type: "table",
     ...(title !== undefined && { title }),
-    columns: keys.map((k) => ({ label: k })),
+    columns: keys.map((k): Text => (data ? k : { label: k })),
     rowNames: rowNames ?? Array.from({ length: n }, (_, i) => String(i + 1)),
     cells: Array.from({ length: n }, (_, i) => cols.map((c) => cell(c.v[i], ctx, c.p))),
   };
@@ -264,11 +267,12 @@ export function objectTable(v: Obj, ctx: Ctx, title?: string): TableBlock | unde
 export function rowsBlock(rows: readonly Obj[], ctx: Ctx, title?: string): TableBlock {
   const keys: string[] = [];
   for (const r of rows) for (const k of Object.keys(r)) if (!keys.includes(k) && typeof r[k] !== "function") keys.push(k);
-  const ps = keys.map(isPName);
+  const data = isMarkedData(rows);
+  const ps = keys.map((k) => !data && isPName(k));
   return {
     type: "table",
     ...(title !== undefined && { title: { label: title } }),
-    columns: keys.map((k) => ({ label: k })),
+    columns: keys.map((k): Text => (data ? k : { label: k })),
     cells: rows.map((r) => keys.map((k, j) => (r[k] === undefined ? "" : cell(r[k], ctx, ps[j]!)))),
   };
 }

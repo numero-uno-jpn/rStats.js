@@ -1,20 +1,10 @@
 // Renderers of the intermediate form: plain text (aligned for a monospaced console, East Asian wide characters
 // counted as two columns) and Markdown. The texts are looked up in the locale, then in English, and a label in neither
-// is the property's name split into words. Written for rStats.js (no ported code).
+// is the name as it is (the names of the data and of a model: variables, levels, parameters). Written for rStats.js (no
+// ported code).
 import type { Block, Text } from "./ir.js";
 import { en, type FormatLocale } from "./locale.js";
 import { maxOf } from "../internal/extremes.js";
-
-/** A label from a property's name: camelCase and dots split into words ("residDf" -> "resid df"); names with spaces
- * or other punctuation (R's column names such as "F value") as they are */
-function humanize(name: string): string {
-  if (!/^[A-Za-z][A-Za-z0-9._]*$/.test(name)) return name;
-  return name
-    .replace(/([a-z0-9])([A-Z])/g, "$1 $2")
-    .replace(/[._]+/g, " ")
-    .replace(/\b([A-Z])([a-z])/g, (_, a: string, b: string) => a.toLowerCase() + b)
-    .trim();
-}
 
 /** The terms of a locale whose English key has placeholders ("mean in group {a}"), as regular expressions: R builds
  * some names from the data (t.test's formula form names its groups), so that no fixed key can match them */
@@ -53,9 +43,17 @@ function resolveTerm(term: string, locale: FormatLocale): string {
   return s;
 }
 
+/** A property's label: the locale's, else the English one, else the name itself; R's column names padded with spaces
+ * ("   Df" of polr's anova) are looked up trimmed. Own keys only, as for the terms */
+function label(name: string, locale: FormatLocale): string {
+  const own = (d: Readonly<Record<string, string>>, k: string): string | undefined => (Object.hasOwn(d, k) ? d[k] : undefined);
+  const k = name.trim();
+  return own(locale.labels, name) ?? own(en.labels, name) ?? own(locale.labels, k) ?? own(en.labels, k) ?? name;
+}
+
 export function resolve(t: Text, locale: FormatLocale): string {
   if (typeof t === "string") return t;
-  if ("label" in t) return locale.labels[t.label] ?? en.labels[t.label] ?? humanize(t.label);
+  if ("label" in t) return label(t.label, locale);
   if ("term" in t) return resolveTerm(t.term, locale);
   if ("join" in t) return t.join.map((x) => resolve(x, locale)).join(t.sep);
   if ("explain" in t) return locale.explain?.[t.family]?.[t.explain] ?? en.explain?.[t.family]?.[t.explain] ?? "";

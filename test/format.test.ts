@@ -32,11 +32,15 @@ describe("formatNumber", () => {
 });
 
 describe("labels and alignment", () => {
-  it("looks a label up in the locale, then in English, then splits the property's name", () => {
+  it("looks a label up in the locale, then in English, then keeps the name as it is (1.44.2)", () => {
     expect(resolve({ label: "pValue" }, ja)).toBe("p 値");
     expect(resolve({ label: "power" }, { ...ja, labels: {} })).toBe("power");
-    expect(resolve({ label: "fooBarDf" }, ja)).toBe("foo bar df");
-    expect(resolve({ label: "pval.foo" }, ja)).toBe("pval foo");
+    // (a name in no dictionary is a variable's or a level's: neither split into words nor changed)
+    expect(resolve({ label: "fooBarDf" }, ja)).toBe("fooBarDf");
+    expect(resolve({ label: "Sepal.Length" }, ja)).toBe("Sepal.Length");
+    // (R's column names padded with spaces are looked up trimmed; the prototype's keys are not labels)
+    expect(resolve({ label: "   Df" }, ja)).toBe("自由度");
+    expect(resolve({ label: "constructor" }, ja)).toBe("constructor");
     expect(resolve({ label: "F value" }, { tag: "xx", labels: {}, messages: {}, terms: {} })).toBe("F value");
   });
   it("counts East Asian wide characters as two columns", () => {

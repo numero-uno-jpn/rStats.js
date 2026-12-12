@@ -1,0 +1,66 @@
+# 1.44.2: /format の点検 (Jev・機械・独立レビュー) と R018 — 作業の記録
+
+計画は ~/.claude/plans/bright-waddling-pony.md (ユーザーの承認 2026-12-12)。作業ブランチ dev/format-1.44.2 (main d8ea8ac8 から)。
+
+## A1. 機械の点検 (2026-12-12、セッション 77)
+
+- 一時の試験 test/_formatGaps.tmp.test.ts (コミットしない) で、コーパス (exampleValues、273 関数) の各オブジェクトの値を
+  `toBlocks(v, { locale, full })` (full は false・true) で歩き、各言語の辞書に自分の項目がない label・term・msg・explain を
+  関数ごとに集めた。結果は experiments/jev-format144/gaps.json (キーの末尾 `@full` は full のときだけ出るもの)。
+- 数: 英語は label 541 (humanize に落ちる)、日本語ほか 6 言語はどれも同じ形で label 467・term 102 (6 言語の欠けは日本語と
+  同じ集合。msg・explain の欠けは 0)。日本語の簡潔表示の label は 381、full だけのものは 121。
+- 英語にあり日本語にない label は AIC・BIC・aic・bic・auc・alpha・beta・lambda・Q だけで、英語の辞書の値 (記号・略語) が
+  そのまま出るので問題なし。
+
+### 見つかった誤りの型 (読んで確かめたもの)
+
+- **E1 利用者のデータの列名が訳される・書き換わる**: generic.ts の columnsBlock・rowsBlock・objectTable は列名を
+  `{ label: k }` にするので、`fromRows([{ df, mean, p, "Sepal.Length", n }])` を日本語で表示すると
+  「自由度 平均 p 値 sepal length n」になる (英語でも "Sepal.Length" → "sepal length"、"myVar" → "my var")。
+  列 p は p 値の書式にもなる。readCsv などの /io、fromRows・pivotLonger・merge・aggregate・tmerge・survSplit の結果も同じ。
+- **E2 R の表の列名の訳し漏れ**: glmAnova (Deviance・Resid. Df・Resid. Dev・Pr(>Chi))、polrAnova (`   Df` は前に空白、
+  LR stat.・Pr(Chi)・Resid. df・Test・Model)、nlsAnova (Res.Df・Res.Sum Sq・Model)、lmerAnova・glmerAnova (Chisq) が
+  7 言語で英語のまま。辞書の "Df" は空白つきの名前に当たらない。
+
+### ユーザーの決定 (2026-12-12、セッション 77)
+- E1: **データの印で区別** (推奨)。データを返す関数の結果に列挙されない印を付け、format は印のある表の列名をそのまま出す。
+  どの表でも humanize (名前を語に分ける) はやめ、辞書にない名前はそのまま出す。
+- E2: **すべてを 7 言語に** (推奨)。英語の label と日本語は私、他の 6 言語は 1.40.0 と同じく Haiku のエージェント 1 体。
+
+### E1 の修正
+- src/internal/dataMark.ts: `Symbol.for("rstats.js:data")` の列挙されない印 (`markData`・`isMarkedData`)。別の版の
+  ライブラリでも通じ、toEqual・JSON・Object.keys には見えない。
+- 印を付けた結果: /io の readTable の族・readXlsx・haven の 5 関数の `data` と asFactor の `data`、fromRows・toRows・merge・
+  subset・rbind/cbind (データフレームのとき)・pivotLonger・pivotWider・aggregate・split (データフレームの値)・survSplit・tmerge。
+- generic.ts の columnsBlock・rowsBlock: 印があれば列名は文字列のまま、列 p も p 値の書式にしない。emmeans の格子と
+  emmSummary の表は、推定値より前の列 (格子の変数 = モデルの名前) をそのまま ("contrast" だけは emmeans の語として訳す)。
+- render.ts: humanize を除き、辞書にない label は名前のまま。前後に空白のある R の列名 ("   Df") は trim して引く。
+  自分のキーだけを引く (Object.hasOwn: "constructor" が prototype を拾わない)。
+- 注意: option-keys.mjs --write は `import { checkOptions }` の後ろの行を生成ブロックとして書き直すので、そこに足した import が
+  消えた。markData の import はファイルの先頭の import の直後に置いた。
+- 試験: test/formatData.test.ts (旧コードで 2 件落ち、新コードで通る)。
+
+### E2 の修正
+- 文脈の一覧 (experiments/jev-format144/missing-en-context.txt: 英語の辞書にない label ごとに関数と出方) を読んで、
+  結果のプロパティ名 約 340 を experiments/format1442-labels.tsv (名前・英語・日本語) に、結果の文字列 25 を
+  format1442-terms.tsv に。記号・略語 (AIC、rho2、Theta)、R の識別子 (qraux、useLapack)、例のデータとモデルの名前
+  (x、dose、high|low、式) はそのまま (test/fixtures/format-untranslated.json)。
+- 日本語の辞書にある 65 語は英語の辞書になかった (humanize で同じ語になっていた) ので英語にも足した。
+- 6 言語は Haiku のエージェント 1 体 (format1442-labels-6.tsv・terms-6.tsv、列数・空・placeholder の検査は通過、抜き取りで
+  読んで問題なし)。差し込みは scripts/format-labels-merge.mjs。
+- 目に見える変化の例: glmAnova・polrAnova・nlsAnova の列 (Deviance → 逸脱度、Resid. Df → 残差の自由度)、
+  powerTTest の alternative "two.sided" → 両側、metagen の行 common/random → common effect/random effects。
+- 常設の試験 test/formatDictionaries.test.ts: 8 言語それぞれで、例の値に出る label・term がその言語の辞書にあるか
+  許す一覧にあること (英語だけでよい略語は englishOnly の 9 語)。ドイツ語の silWidth を消すと落ちるのを確かめた。
+
+## B. R018 の probe (2026-12-12)
+- experiments/r018-144/: cases.json (2 標本 8 組・1 標本 6 組)、probe.R (R 4.6.2、対立仮説 3 × 水準 0.8/0.9/0.95)、
+  compare.test.ts (総当たりで候補の規則を計算)、compare-out.txt。
+- 2 標本 72 件: R の水準は全件「rStats.js の今の規則 (ずらしたデータの帰無分布の、最後に棄却した点の裾)、ただし端が最初・
+  最後の差にあるときだけ裾を 0」と一致。端が内側のときは rStats.js と R は同じ。
+- Hothorn の説明 (元のデータの同順位の形の帰無分布で測る) は全件には合わない: 元の分布の裾で一致するのは 20/72。反例
+  x = (1, 2, 2, 4)、y = (2, 3, 5, 5)、両側 0.95: 区間 [-4, 2] は両端が最初・最後の差。元のデータでも W = 16 (最大) は
+  {7.5, 7.5, 6, 5} の 1 通りで P = 1/70 があり、元の分布で測っても水準は 1 - 2/70 = 0.9714。R は 1 を報告する。
+- 1 標本: 上端 (less の側) は rStats.js と R が同じ規則。下端は既知の別の差異 (R は狭義の裾 P(V > v)) で区間も水準も違う。
+- **ユーザーの決定**: R に返事し、今は据え置き (推奨)。rStats.js の規則は変えない。反例を添えた返事の文案を作る (送るのは
+  ユーザー、先に ChatGPT で裏取り)。D0079 は r-bug のまま説明を新しい根拠に書き直し、R018 に返事を記録する。

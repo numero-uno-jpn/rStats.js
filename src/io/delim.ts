@@ -10,6 +10,7 @@
 
 import type { DataFrame } from "../models/modelFrame.js";
 import { reported } from "../internal/warnings.js";
+import { markData } from "../internal/dataMark.js";
 import { compareCodePoints } from "../models/modelFrame.js";
 import { levelText } from "../internal/levels.js";
 import { chooseEncoding, encodingLabel, encodingName, invalidSequences } from "./encoding.js";
@@ -624,7 +625,7 @@ function read(fn: string, input: string | FileBytes, options: ReadTableOptions, 
       const type = c === "double" ? "numeric" : c === null || c === undefined ? ((options.tryLogical ?? true) ? "logical" : "integer") : c;
       columns0.push({ name: n0, type: type as TableColumn["type"] });
     });
-    return reported(fn, { data, columns: columns0, levels: {}, rowNames: null, nrow: 0, encoding, warnings });
+    return reported(fn, { data: markData(data), columns: columns0, levels: {}, rowNames: null, nrow: 0, encoding, warnings });
   }
 
   // the number of columns: the most fields among the first line's count (col.names' length when given) and the next
@@ -810,7 +811,7 @@ function read(fn: string, input: string | FileBytes, options: ReadTableOptions, 
       }
     }
   }
-  const result: ReadTableResult = { data, columns, levels, rowNames, nrow, encoding, warnings };
+  const result: ReadTableResult = { data: markData(data), columns, levels, rowNames, nrow, encoding, warnings };
   return reported(fn, result);
 }
 
