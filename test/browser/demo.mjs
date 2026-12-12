@@ -391,7 +391,10 @@ async function testCodeBlocks(page, { libs = true } = {}) {
   await page.waitForFunction((sel) => document.querySelector(sel)?.textContent.includes("\n"), code, { timeout: 20000 });
   const r = await page.textContent(code);
   check("code: R formatted on several lines", r.split("\n").length > 20 && r.includes("\n  d <- data.frame("), r.slice(0, 60));
-  check("code: R lines within the width (bar long atoms)", r.split("\n").filter((l) => l.length > 90).length === 0);
+  // (the block's width in characters is 40 to 100, codeBlock() in demo/util.js: the code is first laid out at 80 and
+  // again at the block's width once it is shown, which is wider in the 960-px dialog; the check read either. A limit of
+  // 90 failed on CI's Linux, where the second layout came first: 5b4aa183, 3c0bac40)
+  check("code: R lines within the width (bar long atoms)", r.split("\n").filter((l) => l.length > 100).length === 0);
   if (libs) {
     await page.waitForFunction(() => /\n {2}\S/.test(document.querySelector('[data-testid="run-code"]')?.value ?? ""), null, { timeout: 20000 });
     const js = await page.inputValue(tid("run-code"));
