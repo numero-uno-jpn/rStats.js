@@ -262,3 +262,11 @@
 - 試走 (smoothing): 1 回目は所見 1 件で T.stats.loess を呼んだ。dist/rstats.js に各分野の関数がない (573 個) と分かり、
   すべての入口をまとめた T (917 個) に。--reuse で所見を再利用して判定をやり直せる。11 件中 GLM の確認 5 件 (偽の警報を含む:
   G2 の naAction "fail" はライブラリの名前の付け方)。1 部分あたり約 0.07 ドル。
+- 全 17 部分のうち 15 部分のレビューが終わった (special1・special2 は流し中)。鍵の週の上限 2 ドルに達し、ユーザーが上限を
+  上げた。reasoning.max_tokens は提供元 (Modal) が無視するので effort に (レビュー "medium"、修正 "low")。
+- 修正も GLM に外注 (ユーザーの決定): scripts/glm-fix.mjs、まとまり briefs/debug/glm-fixes.json。文字列の置き換えと vitest を
+  返させ、当てて新しい試験・関係する試験 (最大 40)・tsc を流し、落ちたら 1 回だけ直させ、駄目なら戻す。通ったら修正前の
+  コードで新しい試験が落ちるのを確かめる。1 回目: descriptive 7・multivariate 3・plot 1・loess 3・arima 2・時系列 4 = 20 件
+  (どの試験も修正前で落ちる)。戻したもの: plot H1 (空の ecdf は意図した設計、既存の試験)、smoothing G4 (R と照合済みの試験を
+  壊した、保留)。私が戻したもの: plot G1 (GLM の R のコードが自分で "n = " を作っていた。R の図は "N =")。
+  全体の試験 Node 24 通過 (12897 件)、Node 22 は既知の 4 件だけ、api-ja stale 0、na-normalize 0。台帳 GL1〜GL5。

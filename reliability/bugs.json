@@ -1330,6 +1330,56 @@
    "area": "tests",
    "en": "Options given as null in the agreement, ICC, Bland-Altman, method comparison, equivalence and polychoric functions (`exact`, `r0`, `confLevel`, `errorRatio`, `nsamples`, `alpha`, `mu`, `ML`, `stdErr` and others) became their defaults; now errors as R's NA",
    "ja": "一致・ICC・Bland-Altman・方法比較・同等性・ポリコリックの関数で null を渡した選択肢 (`exact`・`r0`・`confLevel`・`errorRatio`・`nsamples`・`alpha`・`mu`・`ML`・`stdErr` など) が既定値になった。今は R の NA と同じくエラー"
+  },
+  {
+   "id": "GL1",
+   "since": "0.5.0",
+   "fixed": "1.44.3",
+   "severity": "medium",
+   "foundBy": "review",
+   "area": "descriptive",
+   "en": "Unknown or null choices taken as defaults: `hist`'s breaks rule, `rank`'s tiesMethod (abbreviations now as R's match.arg) and naLast (null is na.last = NA, which removes the missing values), `table`'s useNA, `tabulate`'s nbins, `mad`'s center and constant; `cut` with a one-element breaks now takes it as the number of intervals (found by GLM-5.3 Flash, checked by Claude)",
+   "ja": "未知・null の選択肢が既定値になった: `hist` の breaks の規則、`rank` の tiesMethod (省略形は R の match.arg と同じく受ける) と naLast (null は na.last = NA で欠損を除く)、`table` の useNA、`tabulate` の nbins、`mad` の center・constant。長さ 1 の breaks の `cut` は区間の数として扱う (GLM-5.3 Flash が発見、Claude が点検)"
+  },
+  {
+   "id": "GL2",
+   "since": "0.10.0",
+   "fixed": "1.44.3",
+   "severity": "medium",
+   "foundBy": "review",
+   "area": "multivariate",
+   "en": "`dist` coerced \"\" to 0 (R: NA) and warned \"NAs introduced by coercion\" for numeric strings too; `lda` with CV and a class of one observation threw an error where R gives that observation an NA class (found by GLM-5.3 Flash, checked by Claude)",
+   "ja": "`dist` が \"\" を 0 にし (R は NA)、数の文字列にも \"NAs introduced by coercion\" を出した。1 観測の群のある CV の `lda` がエラーになった (R はその観測を NA の群に) (GLM-5.3 Flash が発見、Claude が点検)"
+  },
+  {
+   "id": "GL3",
+   "since": "0.10.0",
+   "fixed": "1.44.3",
+   "severity": "high",
+   "foundBy": "review",
+   "area": "smoothing",
+   "en": "`loess` with a formula kept the rows with a missing weight (NaN s), accepted unknown `surface` and `statistics` values, and fitted a span too small for any point where R stops with \"span is too small\" (found by GLM-5.3 Flash, checked by Claude)",
+   "ja": "式の `loess` が欠損の重みの行を残し (s が NaN)、未知の `surface`・`statistics` を受け、どの点も入らない小さな span を当てはめた (R は \"span is too small\") (GLM-5.3 Flash が発見、Claude が点検)"
+  },
+  {
+   "id": "GL4",
+   "since": "1.5.0",
+   "fixed": "1.44.3",
+   "severity": "medium",
+   "foundBy": "review",
+   "area": "timeseries",
+   "en": "Unknown choices fitted silently: `arima`'s method (\"css\"), `croston`'s type, `dmTest`'s alternative, `ndiffs`' test, `ets`' ic; `arima` accepted xreg columns of another length than the series (found by GLM-5.3 Flash, checked by Claude)",
+   "ja": "未知の選択肢で黙って当てはめた: `arima` の method (\"css\")、`croston` の type、`dmTest` の alternative、`ndiffs` の test、`ets` の ic。`arima` が系列と長さの違う xreg の列を受けた (GLM-5.3 Flash が発見、Claude が点検)"
+  },
+  {
+   "id": "GL5",
+   "since": "1.21.0",
+   "fixed": "1.44.3",
+   "severity": "low",
+   "foundBy": "review",
+   "area": "plot",
+   "en": "`qqPlotData`'s axis labels were \"Theoretical quantiles\" and \"Sample quantiles\"; R's qqnorm uses \"Theoretical Quantiles\" and \"Sample Quantiles\" (found by GLM-5.3 Flash, checked by Claude)",
+   "ja": "`qqPlotData` の軸のラベルが \"Theoretical quantiles\"・\"Sample quantiles\" だった。R の qqnorm は \"Theoretical Quantiles\"・\"Sample Quantiles\" (GLM-5.3 Flash が発見、Claude が点検)"
   }
  ]
 }

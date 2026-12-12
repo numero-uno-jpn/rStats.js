@@ -598,6 +598,8 @@ export function ets(y: readonly number[], options: EtsOptions = {}): EtsResult {
   const fixed: Partial<Record<"alpha" | "beta" | "gamma" | "phi", number>> = {};
   for (const k of ["alpha", "beta", "gamma", "phi"] as const) if (options[k] !== undefined) fixed[k] = options[k]!;
   const ic = options.ic ?? "aicc"; const nmse = options.nmse ?? 3; const biasadj = options.biasadj ?? false;
+  // 1.44.3 (GLM timeseries1 H6): an unknown ic is R's match.arg error, not the AICc ranking
+  if (ic !== "aicc" && ic !== "aic" && ic !== "bic") throw new RangeError("'arg' should be one of \"aicc\", \"aic\", \"bic\"");
   // a constant series without missing values and no model given: forecast's simple exponential smoothing with alpha
   // 0.99999 started at the first value, no likelihood (R's NULL: NaN), the options left unused (lambda too) except
   // that rStats.js still checks them (R does not: ets(rep(20, 20), nmse = -1) is the same fit); a model given, also

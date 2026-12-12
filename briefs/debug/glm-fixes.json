@@ -1,0 +1,136 @@
+{
+ "$comment": "The groups of scripts/glm-fix.mjs: findings of GLM's reviews that Claude checked (experiments/review1443-glm-triage.md). notes: Claude's guidance for a finding.",
+ "groups": {
+  "smoothing": {
+   "items": [
+    [
+     "smoothing",
+     "G3"
+    ],
+    [
+     "smoothing",
+     "H2"
+    ],
+    [
+     "smoothing",
+     "H3"
+    ]
+   ],
+   "notes": {
+    "smoothing H2": "rows with a missing weight are dropped like rows with a missing response or predictor (R's na.omit on the model frame)",
+    "smoothing H3": "R's error text is 'span is too small'",
+    "smoothing G4 (held)": "the fix broke tests compared with R (test/smooth130tukey.test.ts): held"
+   }
+  },
+  "descriptive": {
+   "items": [
+    [
+     "descriptive1",
+     "G2"
+    ],
+    [
+     "descriptive1",
+     "H4"
+    ],
+    [
+     "descriptive2",
+     "G2"
+    ],
+    [
+     "descriptive2",
+     "G3"
+    ],
+    [
+     "descriptive2",
+     "G5"
+    ],
+    [
+     "descriptive2",
+     "G6"
+    ],
+    [
+     "descriptive2",
+     "H2"
+    ]
+   ],
+   "notes": {
+    "descriptive2 G3": "naLast null is R's na.last = NA: the missing values are removed from the result, as R's rank does",
+    "descriptive2 H2": "a single number in breaks is the number of intervals, as R's cut"
+   }
+  },
+  "multivariate": {
+   "items": [
+    [
+     "multivariate",
+     "G4"
+    ],
+    [
+     "multivariate",
+     "H4"
+    ],
+    [
+     "multivariate",
+     "H5"
+    ]
+   ],
+   "notes": {
+    "multivariate H4": "with CV a class of one observation: R returns NA class and NA posteriors for that observation instead of an error",
+    "multivariate H5": "the warning only when a value does not coerce to a number"
+   }
+  },
+  "plot": {
+   "items": [
+    [
+     "plot",
+     "G1"
+    ],
+    [
+     "plot",
+     "G2"
+    ]
+   ],
+   "notes": {
+    "plot H1 (dropped)": "empty ecdf data is intended: test/plotEdge121.test.ts"
+   }
+  },
+  "timeseries": {
+   "items": [
+    [
+     "timeseries1",
+     "G2"
+    ],
+    [
+     "timeseries1",
+     "H1"
+    ]
+   ],
+   "notes": {
+    "timeseries1 G2": "R's error: lengths of 'x' and 'xreg' do not match",
+    "timeseries1 H1": "R's match.arg is case-sensitive: 'css' is an error"
+   }
+  },
+  "timeseries2": {
+   "items": [
+    [
+     "timeseries1",
+     "H3"
+    ],
+    [
+     "timeseries1",
+     "H4"
+    ],
+    [
+     "timeseries1",
+     "H5"
+    ],
+    [
+     "timeseries1",
+     "H6"
+    ]
+   ],
+   "notes": {
+    "timeseries1 H3": "every one of the four findings needs its own fix in its own file: croston type, dmTest alternative, ndiffs test, ets ic; each an error with R's match.arg message"
+   }
+  }
+ }
+}

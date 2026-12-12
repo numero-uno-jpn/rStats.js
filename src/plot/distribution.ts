@@ -64,9 +64,10 @@ export function qqPlotData(y: Sample) {
     /** Labels and the line's coefficients. */
     meta: {
       /** The x axis label. */
-      xLabel: "Theoretical quantiles",
+      // 1.44.3 (GLM plot G2): R's qqnorm labels the axes in title case.
+      xLabel: "Theoretical Quantiles",
       /** The y axis label. */
-      yLabel: "Sample quantiles",
+      yLabel: "Sample Quantiles",
       /** The intercept of the line. */
       intercept,
       /** The slope of the line. */

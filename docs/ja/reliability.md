@@ -191,6 +191,11 @@ R の列は R 4.6.2 の **既定の設定** (`nls` の相対の収束判定 1e-5
 <!-- reliability:bugs -->
 | 番号 | 内容 | 重さ | 入った版 | 直した版 | 見つけ方 |
 |---|---|---|---|---|---|
+| GL5 | `qqPlotData` の軸のラベルが "Theoretical quantiles"・"Sample quantiles" だった。R の qqnorm は "Theoretical Quantiles"・"Sample Quantiles" (GLM-5.3 Flash が発見、Claude が点検) | 低 | 1.21.0 | 1.44.3 | 独立レビュー |
+| GL4 | 未知の選択肢で黙って当てはめた: `arima` の method ("css")、`croston` の type、`dmTest` の alternative、`ndiffs` の test、`ets` の ic。`arima` が系列と長さの違う xreg の列を受けた (GLM-5.3 Flash が発見、Claude が点検) | 中 | 1.5.0 | 1.44.3 | 独立レビュー |
+| GL3 | 式の `loess` が欠損の重みの行を残し (s が NaN)、未知の `surface`・`statistics` を受け、どの点も入らない小さな span を当てはめた (R は "span is too small") (GLM-5.3 Flash が発見、Claude が点検) | 高 | 0.10.0 | 1.44.3 | 独立レビュー |
+| GL2 | `dist` が "" を 0 にし (R は NA)、数の文字列にも "NAs introduced by coercion" を出した。1 観測の群のある CV の `lda` がエラーになった (R はその観測を NA の群に) (GLM-5.3 Flash が発見、Claude が点検) | 中 | 0.10.0 | 1.44.3 | 独立レビュー |
+| GL1 | 未知・null の選択肢が既定値になった: `hist` の breaks の規則、`rank` の tiesMethod (省略形は R の match.arg と同じく受ける) と naLast (null は na.last = NA で欠損を除く)、`table` の useNA、`tabulate` の nbins、`mad` の center・constant。長さ 1 の breaks の `cut` は区間の数として扱う (GLM-5.3 Flash が発見、Claude が点検) | 中 | 0.5.0 | 1.44.3 | 独立レビュー |
 | TS24 | 一致・ICC・Bland-Altman・方法比較・同等性・ポリコリックの関数で null を渡した選択肢 (`exact`・`r0`・`confLevel`・`errorRatio`・`nsamples`・`alpha`・`mu`・`ML`・`stdErr` など) が既定値になった。今は R の NA と同じくエラー | 中 | 0.10.0 | 1.44.3 | 独立レビュー |
 | TS23 | 差が定数の `tTOST` (対応のある・1 標本): rmCorrection で根の探索の素のエラー、SMD の SE と区間が警告なしで NaN。今は TOSTER の "the standard deviation is zero" と理由を言うエラー (D1470)。省略した hypothesis ("ME") の `logTOST` が MET の注記を落とした | 中 | 1.3.0 | 1.44.3 | 独立レビュー |
 | TS22 | x が定数・無限の `polyserial` が黙って rho NaN を返した (stdErr では関係のないエラー)。今は polycor と同じくエラー (D1318 を更新)。`polychor(table, undefined, options)` が選択肢を無視した | 中 | 0.10.0 | 1.44.3 | 独立レビュー |

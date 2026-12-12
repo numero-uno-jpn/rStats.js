@@ -217,12 +217,14 @@ export function mad(x: Sample, options: MadOptions = {}): number
    checkOptions(options, MAD_KEYS, "mad"); // generated: option-keys.mjs
    x = naNumbers(x); // generated: na-normalize.mjs
   const naRm = options.naRm ?? false;
-  const constant = options.constant ?? 1.4826;
+  // 1.44.3 (descriptive1 H4): null is R's NA, not the default; NA propagates to the result
+  const constant = options.constant === null ? NaN : (options.constant ?? 1.4826);
   const low = options.low ?? false;
   const high = options.high ?? false;
   const v = naRm ? Array.from(x).filter((t) => !Number.isNaN(t)) : Array.from(x);
   const n = v.length;
-  const center = options.center ?? median(v);
+  // 1.44.3 (descriptive1 H4): null is R's NA, not the default; abs(x - NA) is NA
+  const center = options.center === null ? NaN : (options.center ?? median(v));
   const dev = v.map((t) => Math.abs(t - center));
   if (n % 2 === 0 && (low || high)) {
     if (low && high) throw new RangeError("'low' and 'high' cannot be both TRUE");

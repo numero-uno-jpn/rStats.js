@@ -629,6 +629,9 @@ function arimaFit(x: number[], options: ArimaOptions): ArimaResult {
   // (experiments/check1351-p2j-arima-probe2.txt)
   if (x.filter((v) => !Number.isNaN(v)).length - delta.length <= 0) throw new RangeError("too few non-missing observations");
   const xreg0 = (options.xreg ?? []).map((col) => col.map(Number));
+  // 1.44.3 (GLM timeseries1 G2): R stops with "lengths of 'x' and 'xreg' do not match" (a short column would become
+  // NaN tails treated as missing observations, a long one silently truncated)
+  if (xreg0.some((col) => col.length !== n)) throw new RangeError("lengths of 'x' and 'xreg' do not match");
   const includeMean = (options.includeMean ?? true) && d + D === 0;
   const xreg = includeMean ? [new Array<number>(n).fill(1), ...xreg0] : xreg0;
   const nreg = xreg.length; const narma = p + q + P + Q; const ncoef = narma + nreg;
@@ -642,6 +645,9 @@ function arimaFit(x: number[], options: ArimaOptions): ArimaResult {
   if (fixed.length !== ncoef) throw new RangeError(`wrong length for 'fixed' (${fixed.length} instead of ${ncoef})`);
   const mask = fixed.map((v) => Number.isNaN(v));
   let method = options.method ?? "CSS-ML";
+  // 1.44.3 (GLM timeseries1 H1): R's match.arg stops for anything else than "CSS-ML", "ML" or "CSS" (an unknown value
+  // would fall through to the ML branch and silently fit a different method)
+  if (!["CSS-ML", "ML", "CSS"].includes(method)) throw new RangeError(`'arg' should be one of "CSS-ML", "ML", "CSS"`);
   if (method === "CSS-ML" && x.some((v) => Number.isNaN(v))) method = "ML"; // R: ML when there are missing values
   const kappa = options.kappa ?? 1e6;
   let transformPars = (options.transformPars ?? true) && method !== "CSS";

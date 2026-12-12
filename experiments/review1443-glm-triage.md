@@ -22,6 +22,9 @@
 ## 偽の警報・保留 (直さない)
 - 出力が R と同じ: multivariate G1 (mjca の rowdist)、H1 (cmdscale の xRet)、descriptive1 H6 (ewmaSmooth)。
 - rStats.js が正しい: descriptive1 H7 (fivenum の溢れ、R は Inf)。
+- R の出力でない: plot G1 (GLM の R のコードが自分で "n = " の文字列を作っていた。R の density の図のラベルは "N = ..."。直したのを私が戻した)。
 - 名前の付け方: smoothing G2 (runmed の naAction "fail")。
+- 意図した設計: plot H1 (空・全欠損の ecdfPlotData は空のデータ、test/plotEdge121.test.ts が確かめている。GLM の修正の試行で判明)。
+- 保留: smoothing G4 (GLM の修正が R と照合済みの test/smooth130tukey.test.ts を壊した)。
 - 判断できず保留: distributions1 G3 (pbeta の退化した形と負の q、R 1・0.5)、multivariate G2 (naiveBayesPredict の欠けた
   予測変数、R も予測する)、G5 (mjca の Burt の inertiaE)、H3 (caSummary の qlt、R はエラー)。

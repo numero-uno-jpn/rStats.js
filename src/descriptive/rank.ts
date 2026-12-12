@@ -89,8 +89,17 @@ export function rank(x: Sample, options: RankOptions = {}): number[]
  {
    checkOptions(options, RANK_KEYS, "rank"); // generated: option-keys.mjs
    x = naNumbers(x); // generated: na-normalize.mjs
-  const method = options.tiesMethod ?? "average";
-  const naLast = options.naLast ?? "last";
+  // 1.44.3 (descriptive2 G2): R's match.arg validates ties.method (abbreviations allowed; null is R's NA)
+  const givenMethod = options.tiesMethod;
+  if (givenMethod === null) throw new RangeError("'arg' must be NULL or a character vector");
+  let method: TiesMethod = "average";
+  if (givenMethod !== undefined) {
+    const m = (["average", "first", "last", "random", "max", "min"] as const).filter((c) => c.startsWith(givenMethod));
+    if (m.length !== 1) throw new RangeError("'arg' should be one of “average”, “first”, “last”, “random”, “max”, “min”");
+    method = m[0]!;
+  }
+  // 1.44.3 (descriptive2 G3): null is R's na.last = NA, not the default
+  const naLast = options.naLast === null ? "remove" : (options.naLast ?? "last");
   const present: number[] = [];
   const missing: number[] = [];
   for (let i = 0; i < x.length; i++) (Number.isNaN(x[i]!) ? missing : present).push(i);
@@ -98,6 +107,8 @@ export function rank(x: Sample, options: RankOptions = {}): number[]
     present.map((i) => x[i]!),
     method,
   );
+  // 1.44.3 (descriptive2 G3): na.last = NA removes the missing values from the result
+  if (naLast === "remove") return r;
   const out = new Array<number>(x.length);
   const shift = naLast === "first" ? missing.length : 0;
   present.forEach((i, k) => (out[i] = r[k]! + shift));

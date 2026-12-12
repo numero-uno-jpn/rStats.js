@@ -41,6 +41,8 @@ process.on("unhandledRejection", (e) => { console.error(redact(e?.stack ?? e)); 
 // the model's largest output (131072, OpenRouter's top_provider.max_completion_tokens): an answer cut at the limit is
 // wasted, so the limit is the largest (the user's instruction)
 const MAX_OUT = 131072;
+// (the provider ignores reasoning.max_tokens: an effort level instead, GLM_EFFORT, default "medium")
+const REASONING = { effort: process.env.GLM_EFFORT ?? "medium" };
 async function glm(system, user, maxTokens = MAX_OUT) {
   for (let attempt = 1; attempt <= 3; attempt++) {
     const res = await fetch("https://openrouter.ai/api/v1/chat/completions", {
@@ -51,6 +53,9 @@ async function glm(system, user, maxTokens = MAX_OUT) {
         messages: [{ role: "system", content: system }, { role: "user", content: user }],
         temperature: 0.2,
         max_tokens: maxTokens,
+        // the reasoning capped so that the answer always has room: uncapped, it ran on to the whole 131072 tokens and the
+        // answer was empty (18 calls of the first full run, about half of its cost)
+        reasoning: REASONING,
         response_format: { type: "json_object" },
       }),
     });
@@ -62,7 +67,11 @@ async function glm(system, user, maxTokens = MAX_OUT) {
       const json = parseJson(text);
       if (json !== undefined) return json;
       appendFileSync(LOG, `unparsable answer (${text.length} chars): ${text.slice(0, 300)}\n`);
-    } else appendFileSync(LOG, `error: ${JSON.stringify(body).slice(0, 500)}\n`);
+    } else {
+      appendFileSync(LOG, `error: ${JSON.stringify(body).slice(0, 500)}\n`);
+      // (the key's spending limit: retrying only fails again)
+      if (res.status === 402 || res.status === 403) throw new Error(`OpenRouter ${res.status}: ${redact(body?.error?.message ?? "").slice(0, 160)}`);
+    }
   }
   throw new Error("no usable answer after 3 tries (see calls.log)");
 }

@@ -336,6 +336,8 @@ export function dmTest(e1: readonly number[], e2: readonly number[], options: { 
   e1 = naNumbers(e1); // generated: na-normalize.mjs
   e2 = naNumbers(e2); // generated: na-normalize.mjs
   let h = options.h ?? 1; const power = options.power ?? 2; const alt = options.alternative ?? "two.sided";
+  // 1.44.3 (GLM timeseries1 H4): an unknown alternative is R's match.arg error, not the greater-sided p-value
+  if (alt !== "two.sided" && alt !== "less" && alt !== "greater") throw new RangeError("'arg' should be one of \"two.sided\", \"less\", \"greater\"");
   // (forecast's check; experiments/fuzz1351-timeseries-urtest.json)
   if (!(h >= 1)) throw new RangeError("h must be at least 1");
   if (e1.length !== e2.length) throw new RangeError("dmTest: e1 and e2 must have the same length");
