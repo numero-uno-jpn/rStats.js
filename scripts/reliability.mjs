@@ -9,6 +9,8 @@
 //                (test/nist.test.ts, run here) and R's (test/fixtures/nist/r-estimates.json; scripts/nist-r.mjs)
 //   differences  the entries of the differences database per classification (differences/entries/)
 //   bugs         the bugs found after a release (reliability/bugs.json), newest first
+//   earlier      the fixes of the releases before the ledger: the items under "### Fixed" of CHANGELOG.md per release
+//                up to 1.44.0 (counted, not listed; the user's decision 2026-12-12)
 //
 //   node scripts/reliability.mjs [--check]     (--check: exit 1 when a page would change)
 //
@@ -29,6 +31,20 @@ const fuzz = json("briefs/check-1.35.1/coverage.json");
 const cov = json("briefs/debug/coverage.json");
 const rMeta = json("test/fixtures/fuzz135.json");
 const bugs = json("reliability/bugs.json");
+// the top-level items under "### Fixed" of each release up to 1.44.0 (the ledger starts with 1.44.1)
+const changelog = readFileSync(`${root}CHANGELOG.md`, "utf8");
+const earlier = (() => {
+  const releases = [];
+  for (const part of changelog.split(/^## /m).slice(1)) {
+    const version = /^(\d+\.\d+\.\d+)/.exec(part)?.[1];
+    if (version === undefined) continue;
+    const [a, b, c] = version.split(".").map(Number);
+    if (a > 1 || (a === 1 && (b > 44 || (b === 44 && c > 0)))) continue;
+    const fixed = /^### Fixed\n([\s\S]*?)(?=^### |(?![\s\S]))/m.exec(part)?.[1] ?? "";
+    releases.push({ version, fixes: (fixed.match(/^- /gm) ?? []).length });
+  }
+  return releases;
+})();
 const diffs = readdirSync(`${root}differences/entries`).flatMap((f) => {
   const d = json(`differences/entries/${f}`);
   return Array.isArray(d) ? d : (d.entries ?? []);
@@ -100,6 +116,13 @@ const blocks = {
     const rows = [...c].sort((a, b) => b[1] - a[1]).map(([k, n]) => `| ${label[k] ?? k} | ${n} |`);
     return [ja(lang) ? "| 分類 | 件数 |" : "| Classification | Entries |", "|---|---:|", ...rows, `| **${ja(lang) ? "全体" : "total"}** | ${diffs.length} |`].join("\n");
   },
+  earlier: (lang) => {
+    const n = earlier.reduce((t, r) => t + r.fixes, 0);
+    const withFixes = earlier.filter((r) => r.fixes > 0).length;
+    return ja(lang)
+      ? `1.44.0 までの ${earlier.length} 版のうち ${withFixes} 版の CHANGELOG.md の「Fixed」に、修正の項目が合わせて ${fmt(n)} 件あります (1 項目に複数の修正を含むことがあります)。`
+      : `Up to 1.44.0, the "Fixed" sections of CHANGELOG.md list ${fmt(n)} items in ${withFixes} of ${earlier.length} releases (an item may hold several fixes).`;
+  },
   bugs: (lang) => {
     const head = ja(lang) ? "| 番号 | 内容 | 重さ | 入った版 | 直した版 | 見つけ方 |" : "| Id | What | Severity | Since | Fixed in | Found by |";
     const found = ja(lang)
@@ -118,9 +141,10 @@ for (const [lang, file] of [["en", "docs/reliability.md"], ["ja", "docs/ja/relia
   const before = readFileSync(`${root}${file}`, "utf8");
   let text = before;
   for (const [name, make] of Object.entries(blocks)) {
-    const re = new RegExp(`(<!-- reliability:${name} -->\\n)[\\s\\S]*?(\\n<!-- /reliability:${name} -->)`);
+    // (the block may be empty, as on a new page)
+    const re = new RegExp(`(<!-- reliability:${name} -->\\n)[\\s\\S]*?(<!-- /reliability:${name} -->)`);
     if (!re.test(text)) throw new Error(`${file}: no block ${name}`);
-    text = text.replace(re, (_, a, b) => `${a}${make(lang, nist)}${b}`);
+    text = text.replace(re, (_, a, b) => `${a}${make(lang, nist)}\n${b}`);
   }
   if (text !== before) {
     changed = true;

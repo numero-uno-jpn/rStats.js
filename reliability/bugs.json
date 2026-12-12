@@ -490,6 +490,86 @@
    "area": "survival",
    "en": "`survreg` ordered numeric strata as text (1, 10, 11, 2)",
    "ja": "`survreg` が数の層を文字の順 (1, 10, 11, 2) に並べた"
+  },
+  {
+   "id": "E13",
+   "since": null,
+   "fixed": "1.44.1",
+   "severity": "low",
+   "foundBy": "review",
+   "area": "emmeans",
+   "en": "The note \"Results may be misleading due to involvement in interactions\" was missing for a `nuisance` factor (or a factor averaged by an earlier `emmeans`) that interacts with the means' variables",
+   "ja": "交互作用に関わる `nuisance` の因子 (や前の `emmeans` で平均した因子) について、注記「Results may be misleading due to involvement in interactions」が出なかった"
+  },
+  {
+   "id": "S12",
+   "since": null,
+   "fixed": "1.44.1",
+   "severity": "low",
+   "foundBy": "review",
+   "area": "survival",
+   "en": "`survSplit` wrote a 1/2 status as it was on the last piece and 0 on the others (mixing 0/1/2), TRUE/FALSE as booleans, and did not split a row with only its status missing; R writes the status as Surv reads it",
+   "ja": "`survSplit` が 1/2 の状態を最後の断片にそのまま、ほかの断片に 0 と書き (0/1/2 が混ざる)、TRUE/FALSE を真偽値のまま書き、状態だけ欠測の行を分けなかった。R は Surv の読み方で書く"
+  },
+  {
+   "id": "S13",
+   "since": null,
+   "fixed": "1.44.1",
+   "severity": "high",
+   "foundBy": "test",
+   "area": "survival",
+   "en": "`survfit`'s robust variance of more than 300 subjects (right-censored, no id) was NaN for weights near 1e200 or 1e-200",
+   "ja": "`survfit` の頑健な分散が、300 被験者を超える (右打ち切り、id なし) と重みが 1e200 や 1e-200 付近で NaN だった"
+  },
+  {
+   "id": "F4",
+   "since": null,
+   "fixed": "1.44.1",
+   "severity": "low",
+   "foundBy": "contract",
+   "area": "tests",
+   "en": "Empty input failed with the engine's error (\"Cannot read properties of undefined\") in `cov`/`cor` of a matrix without columns, `netmeta`, `discomb`, `betareg`, `rq`, `rma.mv`, `rma.glmm`, `manova`, `terasvirtaTest`, and in `predictSpline` and `polySpline` with a malformed spline object",
+   "ja": "空の入力でエンジンのエラー (「Cannot read properties of undefined」) になった: 列のない行列の `cov`・`cor`、`netmeta`、`discomb`、`betareg`、`rq`、`rma.mv`、`rma.glmm`、`manova`、`terasvirtaTest`、形の合わないスプラインの `predictSpline`・`polySpline`"
+  },
+  {
+   "id": "F5",
+   "since": null,
+   "fixed": "1.44.1",
+   "severity": "high",
+   "foundBy": "contract",
+   "area": "timeseries",
+   "en": "`arima` fitted a negative order such as (-1, 0, 0) without error, and failed with the engine's error on an empty, short or fractional order (R: an error, and 1.5 is 1)",
+   "ja": "`arima` が負の order (-1, 0, 0 など) をエラーなしで当てはめ、空・短い・小数の order でエンジンのエラーになった (R はエラー、1.5 は 1)"
+  },
+  {
+   "id": "F6",
+   "since": null,
+   "fixed": "1.44.1",
+   "severity": "medium",
+   "foundBy": "review",
+   "area": "tests",
+   "en": "Calls that spread a data-length array into arguments (`Math.max(...x)`) failed with \"Maximum call stack size exceeded\" beyond about 100,000 values (`survfit` and `survreg` of 300,000 rows, `rbind`, `cbind`, `lda`)",
+   "ja": "データの長さの配列を引数に展開する呼び出し (`Math.max(...x)`) が約 10 万を超えると「Maximum call stack size exceeded」になった (30 万行の `survfit`・`survreg`、`rbind`・`cbind`・`lda`)"
+  },
+  {
+   "id": "F7",
+   "since": null,
+   "fixed": "1.44.1",
+   "severity": "high",
+   "foundBy": "contract",
+   "area": "tests",
+   "en": "A missing value given as `null` in numeric input was counted as 0 by about 330 functions (`mean([1, null, 3])` was 4/3), though the documentation and the data-file readers give missing values as `null`",
+   "ja": "数の入力の `null` の欠測値を約 330 の関数が 0 と数えた (`mean([1, null, 3])` が 4/3)。文書とデータファイルの読み込みは欠測値を `null` で返す"
+  },
+  {
+   "id": "F8",
+   "since": null,
+   "fixed": "1.44.1",
+   "severity": "medium",
+   "foundBy": "contract",
+   "area": "distributions",
+   "en": "A distribution parameter given as `null` in the options was the default (`dnorm(1, { mean: null })` used mean 0); R's `NA` gives NA",
+   "ja": "選択肢で `null` を与えた分布の母数が既定値になった (`dnorm(1, { mean: null })` が平均 0)。R の `NA` は NA を返す"
   }
  ]
 }

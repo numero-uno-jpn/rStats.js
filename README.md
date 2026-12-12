@@ -273,6 +273,8 @@ Only in their own subpath (`@numero-uno-jpn/rstats/<area>`, `dist/<area>.js` on 
 - [Migrating from jStat](docs/migrating-from-jstat.md): the replacement for every jStat function.
 - [Differences from R](docs/differences-from-r.md), [accuracy](docs/accuracy.md) and
   [performance](docs/performance.md) (speed, bundle sizes, limits).
+- [Reliability](docs/reliability.md): the checks in numbers (comparisons with R, line coverage, NIST's reference
+  datasets) and every bug found in a released version.
 - [llms.txt](llms.txt): how R code translates to rStats.js calls, for AI coding assistants (also in the npm package and
   at <https://numero-uno-jpn.github.io/rStats.js/llms.txt>).
 - [Demo](https://numero-uno-jpn.github.io/rStats.js/demo/): every function in the browser, compared with R.

@@ -271,6 +271,8 @@ eigen([[2, 1], [1, 3]]).values;     // ≈ [3.618033989, 1.381966011]
 - [jStat からの移行](docs/ja/migrating-from-jstat.md): jStat のすべての関数の置き換え。
 - [R との違い](docs/ja/differences-from-r.md)、[精度](docs/ja/accuracy.md)、[性能](docs/ja/performance.md) (速さ、
   バンドルの大きさ、上限)。
+- [信頼性](docs/ja/reliability.md): 確かめ方を数で (R との照合、行の網羅率、NIST の参照データ) と、公開した版で
+  見つかったすべての誤り。
 - [llms.txt](llms.txt): AI のコーディング支援向けに、R のコードを rStats.js の呼び出しに書き換える方法 (英語。npm の
   パッケージにも入っていて、<https://numero-uno-jpn.github.io/rStats.js/llms.txt> でも読めます)。
 - [デモ](https://numero-uno-jpn.github.io/rStats.js/demo/): すべての関数をブラウザで試し、R と比べられます。
