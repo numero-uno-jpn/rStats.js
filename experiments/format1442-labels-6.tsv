@@ -136,10 +136,6 @@ factors	因子	요인	factores	Faktoren	facteurs	fatores
 failed	失败	실패	fallido	fehlgeschlagen	échec	falhou
 failures	失败次数	실패 횟수	fallos	Ausfälle	échecs	falhas
 familySpec	分布族	분포족	familia	Verteilungsfamilie	famille	família
-fn	假阴性	위음성	falsos negativos	falsch negativ	faux négatifs	falsos negativos
-fp	假阳性	위양성	falsos positivos	falsch positiv	faux positifs	falsos positivos
-tn	真阴性	진음성	verdaderos negativos	richtig negativ	vrais négatifs	verdadeiros negativos
-tp	真阳性	진양성	verdaderos positivos	richtig positiv	vrais positifs	verdadeiros positivos
 fpr	假阳性率	위양성률	tasa de falsos positivos	Falsch-positiv-Rate	taux de faux positifs	taxa de falsos positivos
 format	显示格式	표시 형식	formato de presentación	Anzeigeformat	format d'affichage	formato de exibição
 ftResiduals	Freeman-Tukey 残差	Freeman-Tukey 잔차	residuos de Freeman-Tukey	Freeman-Tukey-Residuen	résidus de Freeman-Tukey	resíduos de Freeman-Tukey

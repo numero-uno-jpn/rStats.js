@@ -42,9 +42,17 @@ const htest: Family = {
     const head: Block[] = [{ type: "title", text: { term: x.method as string } }];
     // "t = 3.327, df = 14, p-value = 0.004987"
     const parts: Text[] = [];
-    if (num0(x.statistic)) parts.push(`${(x.statisticName as string | undefined) ?? "statistic"} = ${num(x.statistic)}`);
-    if (num0(x.parameter)) parts.push(`${(x.parameterName as string | undefined) ?? "parameter"} = ${num(x.parameter)}`);
-    else if (isNumArray(x.parameter)) parts.push(`${(x.parameterName as string | undefined) ?? "parameter"} = ${Array.from(x.parameter, num).join(", ")}`);
+    // (the names are terms: R's symbols such as "t" and "X-squared" have no entry and stay; worded names such as
+    // "number of successes" are translated. Several parameters are named one by one, "num df = 4, denom df = 4", as R)
+    const named = (name: unknown, fallback: string, value: number): Text => ({ join: [{ term: typeof name === "string" ? name : fallback }, ` = ${num(value)}`], sep: "" });
+    if (num0(x.statistic)) parts.push(named(x.statisticName, "statistic", x.statistic));
+    if (num0(x.parameter)) parts.push(named(Array.isArray(x.parameterName) ? x.parameterName[0] : x.parameterName, "parameter", x.parameter));
+    else if (isNumArray(x.parameter)) {
+      const ps = Array.from(x.parameter);
+      const names = isStrArray(x.parameterName) && x.parameterName.length === ps.length ? x.parameterName : undefined;
+      if (names !== undefined) ps.forEach((v, i) => parts.push(named(names[i], "parameter", v)));
+      else parts.push({ join: [{ term: typeof x.parameterName === "string" ? x.parameterName : "parameter" }, ` = ${ps.map(num).join(", ")}`], sep: "" });
+    }
     // below the floor the value is "< 0.0001": "p-value < 0.0001", not "p-value = < 0.0001" (as R's "p-value < 2.2e-16")
     parts.push({ join: [{ label: "pValue" }, (x.pValue as number) < P_FLOOR ? " " : " = ", pval(x.pValue as number)], sep: "" });
     head.push(line({ join: parts, sep: ", " }));

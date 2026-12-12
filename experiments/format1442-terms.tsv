@@ -25,3 +25,12 @@ two.sided	two.sided	両側
 one.sided	one.sided	片側
 greater	greater	片側 (大きい)
 less	less	片側 (小さい)
+number of successes	number of successes	成功数
+number of events	number of events	イベント数
+number of trials	number of trials	試行数
+test statistic	test statistic	検定統計量
+Brunner-Munzel Test Statistic	Brunner-Munzel Test Statistic	Brunner-Munzel 検定統計量
+num df	num df	分子の自由度
+denom df	denom df	分母の自由度
+time base	time base	時間の基準
+statistic	statistic	統計量

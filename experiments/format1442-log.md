@@ -66,3 +66,24 @@
   ユーザー、先に ChatGPT で裏取り)。D0079 は r-bug のまま説明を新しい根拠に書き直し、R018 に返事を記録する。
 - 2026-12-12: ユーザーは PR#19404 に既にお礼のコメント (02:22 UTC、説明に納得) を送っていた。R018 の記録に足し、返事の
   文案を「続きのコメント」の形に、ChatGPT への依頼文にもその経緯と問い (続きとして送るのが妥当か) を足した。
+
+## A2・A3 (2026-12-12)
+- 端のケース 85 値 (experiments/jev-format144/edgeValues.ts: htest・lm・glm・生存・emmeans・メタ・多変量・時系列・
+  記述・/io・混合・検出力・ROC)、作れなかったものは 0。コーパスを今のコードで作り直した (corpus2.jsonl、507 値)。
+- Jev の全件判定: 3535 件 (乱数の種の 2 値は除く)、エラー 0、入力 376 万トークン (full-items.jsonl → full-answers.jsonl)。
+- 訳し漏れのスクリプト (東アジアの 3 言語の出力に残るラテン文字の語を数える) と Jev の低い順で見つけた本物:
+  - **htest の母数が 2 つのとき「num df,denom df = 4, 4」** (R は "num df = 4, denom df = 4")。1 つずつ名前と値を並べる。
+  - 統計量・母数の名前を term に: 記号 (t、df、X-squared、Kruskal-Wallis chi-squared) は今のまま (許す一覧)、
+    語の名前 (number of successes、number of trials、number of events、test statistic、Brunner-Munzel Test Statistic、
+    num df、denom df、time base、既定の statistic) は 7 言語に訳を足した。
+  - **{ rows: 名前, columns: 名前, values: 行列 } の形** (rlmSummary・rlmVcov・polrConfint・nlsConfint) が、名前を一覧に
+    出して番号の行列 ([1,], [,1]) で表示されていた → shape.ts の namedMatrix で名前つきの行列に。表だけのオブジェクト
+    (walkObject の最初の分岐) は warnings・messages・notes を落としていた → 表の後に出す。
+  - **emmeans(fit, "pairwise ~ g") の結果 (EmmList) が空の文字列** (全言語、Jev の最低 0.03〜0.05): 部分がどれも
+    オブジェクトで、簡潔表示は入れ子のオブジェクトを出さない。部分がどれも単独で表示できる結果なら、名前の見出しの下に
+    それぞれを単独のときと同じ形で出す (walk.ts)。
+  - label の衝突: 今回足した fn (偽陰性) が emmeans の model の fn: "emmeans" (関数名) に当たった → coords の fn・fp・
+    tn・tp は略語のまま (許す一覧へ)。margin は loglin (周辺) と同等性・非劣性の限界 (binomDiffEquivalenceTest、trialSize)
+    で意味が違う → 限界の意味 (マージン、界值、마진、Marge) に。within・between は aovEz と blandAltmanRepeated で
+    被験者内・被験者間 → 7 言語でその対に。trueValue (値は varying/constant) の訳「真の値が一定」は誤り → 真の値。
+- 迷う訳 (外部の確認に回す): margin (loglin では周辺の意味)、SE の訳 (fr ES、pt EP)、de の Prüfgröße と Teststatistik。

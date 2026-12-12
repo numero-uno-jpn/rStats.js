@@ -19,7 +19,7 @@ const LABEL_KEYS = new Set([...NAME_ARRAYS, "statisticName", "parameterName", "n
 /** Pairs that hold the same scalar under two names (the second is not shown when it equals the first) */
 const ALIASES: Readonly<Record<string, string>> = { stdError: "stdErr", stdErr: "stdError", PVAL: "pValue", STATISTIC: "statistic", nObs: "nobs", AIC: "aic", BIC: "bic", logLik: "loglik" };
 /** Lists of sentences shown as lists */
-const LIST_KEYS = new Set(["warnings", "messages", "notes"]);
+export const LIST_KEYS = new Set(["warnings", "messages", "notes"]);
 /** Vectors shown on one line up to this length; tables up to `MAX_ROWS` rows (more with `full`) */
 const SHORT = 10;
 const MAX_ROWS = 20;

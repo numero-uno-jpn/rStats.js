@@ -23,3 +23,12 @@ two.sided	双侧	양측	bilateral	zweiseitig	bilatéral	bilateral
 one.sided	单侧	단측	unilateral	einseitig	unilatéral	unilateral
 greater	单侧 (大于)	단측 (큼)	unilateral (mayor)	einseitig (größer)	unilatéral (supérieur)	unilateral (maior)
 less	单侧 (小于)	단측 (작음)	unilateral (menor)	einseitig (kleiner)	unilatéral (inférieur)	unilateral (menor)
+number of successes	成功次数	성공 횟수	número de éxitos	Anzahl der Erfolge	nombre de succès	número de sucessos
+number of events	事件数	사건 수	número de eventos	Anzahl der Ereignisse	nombre d'événements	número de eventos
+number of trials	试验次数	시행 횟수	número de ensayos	Anzahl der Versuche	nombre d'essais	número de ensaios
+test statistic	检验统计量	검정통계량	estadístico de prueba	Prüfgröße	statistique de test	estatística de teste
+Brunner-Munzel Test Statistic	Brunner-Munzel 检验统计量	Brunner-Munzel 검정통계량	estadístico de Brunner-Munzel	Brunner-Munzel-Prüfgröße	statistique de Brunner-Munzel	estatística de Brunner-Munzel
+num df	分子 df	분자 자유도	gl del numerador	Zähler-df	ddl du numérateur	gl do numerador
+denom df	分母 df	분모 자유도	gl del denominador	Nenner-df	ddl du dénominateur	gl do denominador
+time base	时间基准	시간 기준	base temporal	Zeitbasis	base de temps	base de tempo
+statistic	统计量	통계량	estadístico	Prüfgröße	statistique	estatística

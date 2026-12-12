@@ -139,10 +139,6 @@ factors	factors	因子
 failed	failed	失敗
 failures	failures	失敗した回数
 familySpec	family	分布族
-fn	false negatives	偽陰性
-fp	false positives	偽陽性
-tn	true negatives	真陰性
-tp	true positives	真陽性
 fpr	false positive rate	偽陽性率
 format	display format	表示形式
 ftResiduals	Freeman-Tukey residuals	Freeman-Tukey 残差
@@ -314,7 +310,7 @@ treat1	treatment 1	処置 1
 treat2	treatment 2	処置 2
 treated	treated	処置
 trts	treatments	処置
-trueValue	true value constant	真の値が一定
+trueValue	true value	真の値
 two	SD multiple	標準偏差の倍数
 typeIError	type I error	第 1 種の過誤
 typeIIError	type II error	第 2 種の過誤
