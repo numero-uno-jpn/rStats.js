@@ -29,6 +29,12 @@ against R and are not a priority.
 
 ## Status
 
+1.44.2: a debugging release of the readable output (`format`, `print`, the locales; no new functions): the user's data
+keeps its column names (not translated, not split into words), every property the doc examples show has a label in
+the 8 languages, and the display faults found by a machine check, by Jev (a judging model) over the doc examples and
+85 edge cases, and by two independent reviews are fixed (emmeans' pairwise list, contingency tables, tapply's arrays,
+two parameters, matrices with names). wilcox.test's conditional interval keeps its level (R018 answered).
+
 1.44.1: a debugging release, the first of the debugging stage that follows 1.44.0 (no new functions: the user,
 2026-12-12): bugs that the comparisons with R did not catch, found by independent reviews (the model-fitting core, the
 readers of data files, emmeans, survival analysis, the changes of the release), a contract audit of every public

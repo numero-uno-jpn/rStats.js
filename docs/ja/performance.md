@@ -165,11 +165,11 @@ M シリーズの Mac で 5〜10 群なら比較 1 つに約 1 秒、30 群 (自
 | `qbeta` | 99.2 KB | 44.2 KB |
 | `pt`、`qt` | 90.5 KB | 40.7 KB |
 | `glm`、`glmSummary` / `glm` とすべてのメソッド | 128.6 / 170.9 KB | 50.5 / 68.6 KB |
-| メインの入口のすべて | 1404.8 KB | 518.5 KB |
+| メインの入口のすべて | 1405.0 KB | 518.5 KB |
 | `@numero-uno-jpn/rstats/distributions` (全体) | 265.6 KB | 103.8 KB |
-| `@numero-uno-jpn/rstats/tests` (全体) | 1176.8 KB | 439.5 KB |
-| `@numero-uno-jpn/rstats/linalg` (全体) | 70.9 KB | 25.6 KB |
-| `@numero-uno-jpn/rstats/descriptive` (全体) | 235.7 KB | 95.2 KB |
+| `@numero-uno-jpn/rstats/tests` (全体) | 1177.0 KB | 439.6 KB |
+| `@numero-uno-jpn/rstats/linalg` (全体) | 71.1 KB | 25.7 KB |
+| `@numero-uno-jpn/rstats/descriptive` (全体) | 235.9 KB | 95.3 KB |
 | `@numero-uno-jpn/rstats/numerics` (全体) | 96.2 KB | 38.4 KB |
 | `@numero-uno-jpn/rstats/special` (全体) | 68.6 KB | 30.7 KB |
 | `@numero-uno-jpn/rstats/mixed`: `lmer` だけ / lmerTest の検定も | 75.7 / 190.8 KB | 28.4 / 79.1 KB |
@@ -183,11 +183,11 @@ M シリーズの Mac で 5〜10 群なら比較 1 つに約 1 秒、30 群 (自
 | `@numero-uno-jpn/rstats/timeseries` (全体) | 379.8 KB | 152.0 KB |
 | `@numero-uno-jpn/rstats/smoothing` (全体) | 172.5 KB | 72.8 KB |
 | `@numero-uno-jpn/rstats/causal` (全体) | 252.0 KB | 100.8 KB |
-| `@numero-uno-jpn/rstats/plot` (全体) | 457.2 KB | 177.1 KB |
-| `@numero-uno-jpn/rstats/emmeans` (全体) | 315.6 KB | 124.2 KB |
-| `@numero-uno-jpn/rstats/io` (全体) | 179.8 KB | 55.5 KB |
-| `@numero-uno-jpn/rstats/format` (全体) | 79.8 KB | 26.7 KB |
-| `@numero-uno-jpn/rstats/locales` (全体) | 156.3 KB | 31.5 KB |
+| `@numero-uno-jpn/rstats/plot` (全体) | 457.4 KB | 177.2 KB |
+| `@numero-uno-jpn/rstats/emmeans` (全体) | 315.9 KB | 124.3 KB |
+| `@numero-uno-jpn/rstats/io` (全体) | 180.1 KB | 55.6 KB |
+| `@numero-uno-jpn/rstats/format` (全体) | 109.4 KB | 35.7 KB |
+| `@numero-uno-jpn/rstats/locales` (全体) | 229.6 KB | 64.1 KB |
 
 サブパスの行は、その分野だけをバンドルした大きさです。CDN 向けの分野ごとのファイル (`dist/<area>.js`) は分野の間でコードを
 `dist/chunks/` で共有するため、そこから 1 分野を読み込むと転送量はこれより多くなります。chunk を含めて gzip で 38 KB

@@ -7,7 +7,7 @@ While the version is 0.x, a minor release (0.y.0) may contain breaking changes;
 they are listed under **Breaking** for each release. From 1.0.0 the project follows
 [Semantic Versioning](https://semver.org/).
 
-## 1.44.2 - unreleased
+## 1.44.2 - 2026-12-12
 
 A debugging release of the readable output (`format`, `print`, `toBlocks`, the locales of `/locales`): no new
 functions. `format` is not compared with R string by string, so these faults had escaped the comparisons; they were
