@@ -1,10 +1,12 @@
 # R018 (PR#19404): draft of the reply to Torsten Hothorn (1.44.2, not sent; the user sends it after the check below)
 
-Thank you for the explanation: the achieved level is measured under the null distribution given by the pattern of ties
-of the original data, and in my example c(1, 2, 3) vs c(3, 4, 5) the tail beyond -4 has probability 0 under that
-distribution, so 1 is right there. I agree with that, and I withdraw the example.
+(The user already thanked the maintainer and accepted the explanation in a comment of 2026-12-12 02:22 UTC; this is a
+follow-up after that comment.)
 
-With the same principle, though, here is a case where the reported level still seems too high:
+A follow-up to my last comment: I tried the principle (the achieved level under the fixed conditional null
+distribution of the original data) on more data, and found one case that I cannot reconcile with it.
+
+Here the reported level still seems too high:
 
 ```r
 x <- c(1, 2, 2, 4); y <- c(2, 3, 5, 5)
