@@ -7,7 +7,7 @@ While the version is 0.x, a minor release (0.y.0) may contain breaking changes;
 they are listed under **Breaking** for each release. From 1.0.0 the project follows
 [Semantic Versioning](https://semver.org/).
 
-## 1.44.1 - unreleased
+## 1.44.1 - 2026-12-12
 
 A debugging release: no new functions. Bugs that the comparisons with R did not catch, found by independent reviews
 of the model-fitting core, the readers of binary data files, emmeans and survival analysis, by a contract audit of
