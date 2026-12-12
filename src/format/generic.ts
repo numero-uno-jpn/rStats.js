@@ -206,11 +206,17 @@ function cell(v: unknown, ctx: Ctx, p: boolean): Text {
   return scalarText(v, ctx);
 }
 
+/** Whether the numbers of v are all in [0, 1] or missing (a column or a row that can be shown as p-values) */
+function probabilities(v: unknown): boolean {
+  if (!Array.isArray(v) && !ArrayBuffer.isView(v)) return true;
+  return Array.from(v as ArrayLike<unknown>).every((y) => typeof y !== "number" || Number.isNaN(y) || (y >= 0 && y <= 1));
+}
+
 /** A table of parallel columns */
 export function columnsBlock(x: Obj, keys: readonly string[], n: number, rowNames: string[] | undefined, ctx: Ctx, title?: Text): TableBlock {
   // (the user's data shows its own names: a column "df" or "p" is neither translated nor printed as a p-value)
   const data = isMarkedData(x);
-  const cols = keys.map((k) => ({ k, v: x[k] as ArrayLike<unknown>, p: !data && isPName(k) }));
+  const cols = keys.map((k) => ({ k, v: x[k] as ArrayLike<unknown>, p: !data && isPName(k) && probabilities(x[k]) }));
   return {
     type: "table",
     ...(title !== undefined && { title }),
@@ -222,7 +228,8 @@ export function columnsBlock(x: Obj, keys: readonly string[], n: number, rowName
 
 export function matrixBlock(v: readonly ArrayLike<number>[], rowNames: readonly string[] | undefined, colNames: readonly string[] | undefined, ctx: Ctx, title?: string): TableBlock {
   const c = v[0]!.length;
-  const p = title !== undefined && isPName(title);
+  // (a matrix named as p-values, all in [0, 1]: kalmanLike's P is a covariance, 1.44.2)
+  const p = title !== undefined && isPName(title) && v.every(probabilities);
   return {
     type: "table",
     ...(title !== undefined && { title: { label: title } }),
@@ -268,7 +275,7 @@ export function rowsBlock(rows: readonly Obj[], ctx: Ctx, title?: string): Table
   const keys: string[] = [];
   for (const r of rows) for (const k of Object.keys(r)) if (!keys.includes(k) && typeof r[k] !== "function") keys.push(k);
   const data = isMarkedData(rows);
-  const ps = keys.map((k) => !data && isPName(k));
+  const ps = keys.map((k) => !data && isPName(k) && rows.every((r) => probabilities([r[k]])));
   return {
     type: "table",
     ...(title !== undefined && { title: { label: title } }),

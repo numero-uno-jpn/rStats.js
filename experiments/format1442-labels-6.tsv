@@ -120,7 +120,6 @@ wHigh	调节变量 (高)	조절변수 (높음)	moderador (alto)	Moderator (hoch)
 wLow	调节变量 (低)	조절변수 (낮음)	moderador (bajo)	Moderator (niedrig)	modérateur (faible)	moderador (baixo)
 distMethod	距离	거리	distancia	Abstand	distance	distância
 distributionDf	分布的自由度	분포 자유도	gl de la distribución	df der Verteilung	ddl de la loi	gl da distribuição
-dof	自由度	자유도	grados de libertad	Freiheitsgrade	degrés de liberté	graus de liberdade
 drift	漂移	드리프트	deriva	Drift	dérive	deriva
 drop00	去除无事件的研究	사건이 없는 연구 제외	excluir estudios sin eventos	Studien ohne Ereignisse ausschließen	exclure les études sans événement	excluir estudos sem eventos
 efficacyBoundary	有效性边界	유효성 경계	frontera de eficacia	Wirksamkeitsgrenze	frontière d'efficacité	fronteira de eficácia
@@ -236,8 +235,6 @@ out	离群值	이상값	atípicos	Ausreißer	valeurs aberrantes	valores atípico
 pad	填充	패딩	relleno	Auffüllung	remplissage	preenchimento
 PAdjusted	调整后 p 值	보정된 p 값	valor p ajustado	angepasster p-Wert	valeur p ajustée	valor-p ajustado
 penCrit	惩罚准则	벌점 기준	criterio penalizado	penalisiertes Kriterium	critère pénalisé	critério penalizado
-PVAL	p 值	p 값	valor p	p-Wert	valeur p	valor-p
-STATISTIC	统计量	통계량	estadístico	Statistik	statistique	estatística
 predictors	预测变量	예측변수	predictores	Prädiktoren	prédicteurs	preditores
 predictorVariables	预测变量	예측변수	predictores	Prädiktoren	prédicteurs	preditores
 prevalence	患病率	유병률	prevalencia	Prävalenz	prévalence	prevalência

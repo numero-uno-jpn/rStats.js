@@ -87,3 +87,15 @@
     で意味が違う → 限界の意味 (マージン、界值、마진、Marge) に。within・between は aovEz と blandAltmanRepeated で
     被験者内・被験者間 → 7 言語でその対に。trueValue (値は varying/constant) の訳「真の値が一定」は誤り → 真の値。
 - 迷う訳 (外部の確認に回す): margin (loglin では周辺の意味)、SE の訳 (fr ES、pt EP)、de の Prüfgröße と Teststatistik。
+- Jev (a) の低い順の続き: **kalman の状態の共分散 P が「p-value」と表示** (以前からの label の衝突。isPName で p 値の書式にも
+  なりうる)。factanal は statistic と STATISTIC、pValue と PVAL、df と dof を両方持ち、今回 STATISTIC などに訳を付けたため
+  同じ見出しが 2 行ずつに → P・STATISTIC・PVAL・dof は R の名前のまま (8 言語の辞書から外し許す一覧へ。英語の P も
+  "p-value" をやめた: dunnTest の列 P は R の名前で出る)。p 値の書式は、名前が p 値らしくても値がすべて 0〜1 のときだけ。
+  これより下 (確率 0.5 前後) は語の選び方の違いだけで、当たりが続かなくなったので止めた。
+- (b) 英語の出力と結果の値 (JSON の要約: 数は 6 桁、配列は 12 個まで、深さ 4) を比べる問い "faithful": 試走 180 件
+  (60 値 × きれい・数の変更・入れ替え) で AUC 0.996 (数の変更)・0.989 (入れ替え)、入力 17 万トークン。全件 505 件
+  (入力 45 万トークン、エラー 0)。低い順の本物: **tapply の結果 { dim, dimnames, values } が「dimensions 12」だけ**
+  (名前を隠し、値が 5 個以上だと値も出ない) → families.ts に rArray (1 次元は名前の行、2 次元は R と同じ列優先の表、
+  3 次元以上は 1 セル 1 行)。他の低いもの (乱数の種の整数、Map、空のデータ) は要約の側の偽の警報。
+- 道具: make_trial_b.py・run_b.py・values.jsonl・trial-b*.jsonl・full-b*.jsonl。
+- Jev の費用の合計: (a) 376 万 + (b) 試走 17 万 + 全件 45 万 = 約 438 万入力トークン (計画の見積もり約 400 万)。

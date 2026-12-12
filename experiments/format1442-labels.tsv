@@ -123,7 +123,6 @@ wHigh	moderator (high)	調整変数 (高)
 wLow	moderator (low)	調整変数 (低)
 distMethod	distance	距離
 distributionDf	distribution df	分布の自由度
-dof	degrees of freedom	自由度
 drift	drift	ドリフト
 drop00	drop studies with no events	イベントのない研究を除く
 efficacyBoundary	efficacy boundary	有効性の境界
@@ -239,8 +238,6 @@ out	outliers	外れ値
 pad	padding	パディング
 PAdjusted	adjusted p-value	調整済み p 値
 penCrit	penalized criterion	罰則つきの基準
-PVAL	p-value	p 値
-STATISTIC	statistic	統計量
 predictors	predictors	予測変数
 predictorVariables	predictors	予測変数
 prevalence	prevalence	有病率

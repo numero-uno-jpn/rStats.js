@@ -6,7 +6,7 @@
 import type { Block, Text } from "./ir.js";
 import { columnsBlock, matrixBlock, objectTable } from "./generic.js";
 import { formatNumber, P_FLOOR } from "./number.js";
-import { type Ctx, type Obj, columnTable, isMatrix, isNumArray, isObj, isPName, isStrArray, namedMatrix } from "./shape.js";
+import { type Ctx, type Obj, columnTable, isMatrix, isNumArray, isObj, isPName, isStrArray, namedMatrix, scalarText } from "./shape.js";
 import { rowsCovariance } from "../models/emmeans.js";
 
 export interface Layout {
@@ -410,4 +410,32 @@ const prcomp: Family = {
 };
 
 /** The families in the order they are tried (the first that fits is used) */
-export const FAMILIES: readonly Family[] = [power, htest, mixed, coxph, survfit, survdiff, rma, emmGrid, emmSummary, arima, prcomp, model];
+// ---------------------------------------------------------------------------------------------------------------
+// R's arrays { dim, dimnames, values } (tapply): one dimension as a named row, two as a table (values in column-major
+// order, as R), more as one row per cell. Before 1.44.2 the names were left out, and the values too past four
+
+const rArray: Family = {
+  name: "rArray",
+  test: (x) => isNumArray(x.dim) && x.dim.length > 0 && Array.isArray(x.dimnames) && x.dimnames.length === x.dim.length && Array.isArray(x.values) &&
+    x.values.length === Array.from(x.dim).reduce((a, b) => a * b, 1) && (x.dimnames as unknown[]).every((d, i) => Array.isArray(d) && d.length === (x.dim as ArrayLike<number>)[i]),
+  layout(x, ctx) {
+    const dim = Array.from(x.dim as ArrayLike<number>);
+    const names = (x.dimnames as unknown[][]).map((d) => d.map(String));
+    const vals = x.values as unknown[];
+    const cell = (v: unknown): Text => (typeof v === "number" ? ctx.num(v) : v === null || v === undefined ? "" : scalarText(v, ctx));
+    const used = new Set(["dim", "dimnames", "values"]);
+    if (dim.length === 1) return { head: [{ type: "table", columns: names[0]!, cells: [vals.map(cell)] }], used };
+    if (dim.length === 2) {
+      const [r, c] = dim as [number, number];
+      return { head: [{ type: "table", columns: names[1]!, rowNames: names[0]!, cells: Array.from({ length: r }, (_, i) => Array.from({ length: c }, (_, j) => cell(vals[i + j * r]))) }], used };
+    }
+    const rows: Text[][] = vals.map((v, k) => {
+      let rest = k;
+      const at = dim.map((d, a) => { const i = rest % d; rest = (rest - i) / d; return names[a]![i]!; });
+      return [...at, cell(v)];
+    });
+    return { head: [{ type: "table", columns: [...dim.map((_, a) => `[${a + 1}]`), { label: "value" }], cells: rows }], used };
+  },
+};
+
+export const FAMILIES: readonly Family[] = [power, htest, mixed, coxph, survfit, survdiff, rma, emmGrid, emmSummary, arima, prcomp, rArray, model];

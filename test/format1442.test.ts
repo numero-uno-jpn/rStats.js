@@ -2,7 +2,7 @@
 import { describe, expect, it } from "vitest";
 import { format, localeJa } from "../src/entries/format.js";
 import { localeDe } from "../src/entries/locales.js";
-import { binomTest, lm, varTest } from "../src/index.js";
+import { binomTest, lm, tapply, varTest } from "../src/index.js";
 import { emmeans } from "../src/entries/emmeans.js";
 
 const ja = { locale: localeJa() };
@@ -32,5 +32,23 @@ describe("format: faults found in 1.44.2", () => {
     expect(s).toMatch(/^contrasts$/m);
     expect(s).toMatch(/hi - lo\s+6\s+0\.8165/);
     expect(format(emmeans(fit, "pairwise ~ g"), ja)).toMatch(/hi - lo/);
+  });
+  it("a matrix named P that is not p-values (kalmanLike's covariance) keeps its numbers and its name", () => {
+    const s = format({ a: [1.2], P: [[0.00001, 0], [0, 2]], Pn: [[2]] });
+    expect(s).toMatch(/^P$/m);
+    expect(s).not.toContain("p-value");
+    expect(s).not.toContain("<");
+    // (a column of p-values is still shown as p-values)
+    expect(format({ Z: [1.5, 3.9], P: [0.13, 0.00001] })).toContain("< 0.0001");
+  });
+  it("tapply's array shows its names and every value (was 'dimensions 12' alone)", () => {
+    const g = Array.from({ length: 24 }, (_, i) => `g${i % 12}`);
+    const s = format(tapply(Array.from({ length: 24 }, (_, i) => i), g, (v: number[]) => v.length));
+    expect(s.split("\n")[0]).toMatch(/^\s*g0\s+g1\s+g10/);
+    expect(s.split("\n")[1]).toMatch(/^\s*2(\s+2){11}$/);
+    const t = format(tapply([1, 2, 3, 4, 5, 6], [["a", "b", "a", "b", "a", "b"], ["u", "u", "v", "v", "w", "w"]], (v: number[]) => v[0]!));
+    expect(t).toMatch(/^\s+u\s+v\s+w$/m);
+    expect(t).toMatch(/^a\s+1\s+3\s+5$/m);
+    expect(t).toMatch(/^b\s+2\s+4\s+6$/m);
   });
 });
