@@ -18,7 +18,7 @@ import { solve } from "../linalg/solve.js";
 import { maxOf, midpoint, minOf } from "../internal/extremes.js";
 import { mergeTiedTimes } from "./tiedTimes.js";
 import { reported, unreported } from "../internal/warnings.js";
-import { wideSum, wideSumAdd, wideSumValue } from "../internal/summary.js";
+import { ldexp, wideSum, wideSumAdd, wideSumValue } from "../internal/summary.js";
 import type { DataFrame } from "./modelFrame.js";
 import { survfitGroups } from "./survivalFormula.js";
 import type { CoxphFormulaResult } from "./coxph.js";
@@ -502,9 +502,6 @@ const INFINITE_RMEAN = "the restricted mean is NaN: the largest time is infinite
 /** Above this number of rows in a curve, survfit's counting-process risk set is kept up with any weights (S9) */
 const RISK_SCAN_ROWS = 2000;
 
-/** Above this number of subjects in a curve, survfit's robust variance is kept up per subject (S9) */
-const ROBUST_EXACT_SUBJECTS = 300;
-
 function survfitArrays(time: readonly number[], status: readonly number[], options: SurvfitOptions = {}): SurvfitResult {
   const { group, start: startTimes, id, weights, ctype = 1, stype = 1, rmean = "common",
     confType: confTypeInput = "log", confInt = 0.95, scale = 1 } = options;
@@ -647,21 +644,26 @@ function survfitArrays(time: readonly number[], status: readonly number[], optio
     const byStart = keptRisk ? rows.slice().sort((a,b)=>a.start-b.start) : [];
     const riskSum=wideSum();
     let entered=0, leftRisk=0, riskCount=0;
-    // The robust variance of a curve of many subjects kept up per subject as the event times are passed (O(n) per
-    // time, not O(n m)); a small curve keeps the loop below, whose numbers it reproduces bit for bit (S9)
+    // The robust variance kept up per subject as the event times are passed (O(n) per time, not O(n m)). Every curve,
+    // also a small one: an earlier loop over the subjects and the event times for 300 subjects or fewer gave the same
+    // numbers up to rounding (2.7e-15) and was taken out (S9, the user's decision 2026-12-12)
     const robustSubjects = !robust ? [] : subjectRows === undefined ? rows : Array.from(subjectRows.values(), groupRows => groupRows[0]!);
-    const fastRobust = robustSubjects.length > ROBUST_EXACT_SUBJECTS;
-    const accH = fastRobust ? new Float64Array(robustSubjects.length) : undefined;
-    const accS = fastRobust ? new Float64Array(robustSubjects.length) : undefined;
+    const accH = robust ? new Float64Array(robustSubjects.length) : undefined;
+    const accS = robust ? new Float64Array(robustSubjects.length) : undefined;
     let passed = 0, firstOpen = 0, closedS = 0, closedH = 0;
     const commonRisk = startTimes === undefined && subjectRows === undefined;
     let closePtr = 0, commonH = 0, commonS = 0;
-    const closed = fastRobust && commonRisk ? new Uint8Array(rows.length) : undefined;
+    const closed = robust && commonRisk ? new Uint8Array(rows.length) : undefined;
     const openW2 = wideSum();
-    if (fastRobust && commonRisk) for (const o of rows) wideSumAdd(openW2, o.weight*o.weight, 2*rows.length);
+    // (the open rows' squared weights by a power of two, and the common sums by its inverse: the variance does not
+    // depend on the weights' scale, but w^2 and the common sums' squares apart over- or underflow for weights near
+    // 1e200 or 1e-200; exact)
+    const wTop = robust && commonRisk ? maxOf(rows.map(o=>o.weight).filter(w=>Number.isFinite(w)&&w>0)) : 0;
+    const wShift = wTop > 0 && Number.isFinite(wTop) ? -Math.floor(Math.log2(wTop)) : 0;
+    if (robust && commonRisk) for (const o of rows) wideSumAdd(openW2, ldexp(o.weight, wShift)**2, 2*rows.length);
     const closeRow = (r:number, h:number, sS:number): void => {
       const w = rows[r]!.weight;
-      closed![r] = 1; closedS += (w*sS)**2; closedH += (w*h)**2; wideSumAdd(openW2, -(w*w), 2*rows.length);
+      closed![r] = 1; closedS += (w*sS)**2; closedH += (w*h)**2; wideSumAdd(openW2, -(ldexp(w, wShift)**2), 2*rows.length);
     };
     for(let i=0;i<rows.length;){
       const t=rows[i]!.time;
@@ -708,10 +710,10 @@ function survfitArrays(time: readonly number[], status: readonly number[], optio
       }
       const sigma=stype===1?Math.sqrt(green):Math.sqrt(varH);
       let robustS=0, robustH=0;
-      if (fastRobust && commonRisk) {
+      if (robust && commonRisk) {
         // Right-censored rows without id: every row still in the risk set has had the same terms (at risk, no event),
         // so they share one pair of sums; a row leaves with that value (plus its own event's term) and its squares
-        // are added once. O(n + m) in all; the same as the loop below up to rounding (S9)
+        // are added once. O(n + m) in all; the same as a loop over the subjects and the event times up to rounding (S9)
         for(;passed<eventRows.length;passed++){
           const ev=eventRows[passed]!, h=ev.d/ev.n;
           let fd=0,fn=0;
@@ -727,10 +729,10 @@ function survfitArrays(time: readonly number[], status: readonly number[], optio
           if(useS) commonS-=termS(0);
         }
         const w2=wideSumValue(openW2);
-        robustS=Math.sqrt((closedS+w2*commonS**2)*(S*S));robustH=Math.sqrt(closedH+w2*commonH**2);
-      } else if (fastRobust) {
-        // each subject's sums over the event times passed, the terms of the loop below; dS is S times the sum of its
-        // terms over S, and the variance S^2 times the sum of their squares (the same up to rounding)
+        robustS=Math.sqrt((closedS+w2*ldexp(commonS,-wShift)**2)*(S*S));robustH=Math.sqrt(closedH+w2*ldexp(commonH,-wShift)**2);
+      } else if (robust) {
+        // each subject's sums over the event times passed (the influence terms); dS is S times the sum of its terms
+        // over S, and the variance S^2 times the sum of their squares
         for(;passed<eventRows.length;passed++){
           const ev=eventRows[passed]!, h=ev.d/ev.n;
           let fd=0,fn=0;
@@ -753,28 +755,6 @@ function survfitArrays(time: readonly number[], status: readonly number[], optio
         let vS=closedS,vH=closedH;
         for(let s=firstOpen;s<robustSubjects.length;s++){const w=robustSubjects[s]!.weight;vS+=(w*accS![s]!)**2;vH+=(w*accH![s]!)**2;}
         vS*=S*S;
-        robustS=Math.sqrt(vS);robustH=Math.sqrt(vH);
-      } else if (robust) {
-        let vS=0,vH=0;
-        const subjects = subjectRows === undefined ? rows : Array.from(subjectRows.values(), groupRows => groupRows[0]!);
-        for (const subject of subjects) {
-          const ownRows = subjectRows?.get(subject.id) ?? [subject];
-          let dS=0,dH=0;
-          for (const ev of eventRows) {
-            if (ev.t>t) break;
-            const atRisk=ownRows.some(row=>row.start<ev.t&&row.time>=ev.t);
-            const event=ownRows.some(row=>row.time===ev.t&&row.event);
-            const h=ev.d/ev.n;
-            if (ctype===1) dH+=(Number(event)-Number(atRisk)*h)/ev.n;
-            else {
-              let fd=0,fn=0;
-              for(let k=0;k<ev.e;k++){const a=ev.d/ev.e,den=ev.n-k*a;fd+=(den+ k*a)/(ev.e*den*den);fn-=a/(den*den);}
-              dH+=fd*Number(event)+fn*Number(atRisk);
-            }
-            if(stype===1 && h<1) dS-=S*(Number(event)-Number(atRisk)*h)/((1-h)*ev.n);
-          }
-          vS+=(subject.weight*dS)**2;vH+=(subject.weight*dH)**2;
-        }
         robustS=Math.sqrt(vS);robustH=Math.sqrt(vH);
       }
       // Robust stype 1 uses the KM influence variance; stype 2 uses the cumulative-hazard influence variance.

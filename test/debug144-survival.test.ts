@@ -1,7 +1,7 @@
 // The bugs of survival analysis found in the debugging stage after 1.44.0 (experiments/debug144-review-survival.md,
 // experiments/debug144-log.md S1-S12), each with the input that showed it.
 import { describe, expect, it } from "vitest";
-import { coxph, survdiff, survfit, survfitCoxph, survreg, survregPredict, tmerge } from "../src/entries/tests.js";
+import { coxph, survdiff, survfit, survfitCoxph, survreg, survregPredict, survSplit, tmerge } from "../src/entries/tests.js";
 
 const without = <T,>(a: readonly T[], i: number): T[] => a.filter((_, k) => k !== i);
 const withValue = <T,>(a: readonly T[], i: number, v: unknown): T[] => a.map((e, k) => (k === i ? (v as T) : e));
@@ -212,5 +212,64 @@ describe("the same null pattern elsewhere: tmerge's tstart and tstop", () => {
   it("a null start is missing (an error for the interval), not 0", () => {
     const d1 = { id: [1, 2], s: [null, 1], e: [5, 6] } as unknown as Record<string, number[]>;
     expect(() => tmerge(d1, d1, { id: "id", tstart: "s", tstop: "e" })).toThrow(/not positive \(start NaN/);
+  });
+});
+
+describe("S12: survSplit writes the event as Surv reads the status (R 4.6.2, experiments/debug144-s12e13-probe.txt)", () => {
+  const d = { time: [5, 12, 20, 3, 9, 6], status: [2, 1, 2, 2, 1, NaN], x: [1, 2, 3, 4, 5, 6] };
+  const R = {
+    time: [4, 5, 4, 7, 12, 4, 7, 20, 3, 4, 7, 9, 4, 6],
+    status: [0, 1, 0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0, NaN],
+    x: [1, 1, 2, 2, 2, 3, 3, 3, 4, 5, 5, 5, 6, 6],
+    tstart: [0, 4, 0, 4, 7, 0, 4, 7, 0, 0, 4, 7, 0, 4],
+  };
+  it("a 1/2 status as 0/1; a missing status alone is split, NaN on its last piece", () => {
+    expect(survSplit("Surv(time, status) ~ .", d, { cut: [4, 7] })).toEqual(R);
+    // the same output from 0/1 data
+    expect(survSplit("Surv(time, status) ~ .", { ...d, status: d.status.map((v) => v - 1) }, { cut: [4, 7] })).toEqual(R);
+    // null is missing as NaN
+    expect(survSplit("Surv(time, status) ~ .", { ...d, status: [2, 1, 2, 2, 1, null] } as never, { cut: [4, 7] })).toEqual(R);
+  });
+  it("every status 1: a 0/1 coding (events)", () => {
+    const s = survSplit("Surv(time, status) ~ .", { ...d, status: [1, 1, 1, 1, 1, NaN] }, { cut: [4, 7] });
+    expect(s.status).toEqual([0, 1, 0, 0, 1, 0, 0, 1, 1, 0, 0, 1, 0, NaN]);
+  });
+  it("TRUE/FALSE as the numbers 1/0", () => {
+    const s = survSplit("Surv(time, status) ~ .", { ...d, status: [true, false, true, true, false, null] } as never, { cut: [4, 7] });
+    expect(s.status).toEqual(R.status);
+    // with another event name: the status column kept as it is, the event 0/1
+    const e = survSplit("Surv(time, status) ~ .", { time: [5, 12], status: [true, false] }, { cut: [4, 7], event: "ev" });
+    expect(e.status).toEqual([true, true, false, false, false]);
+    expect(e.ev).toEqual([0, 1, 0, 0, 0]);
+  });
+  it("counting process and an event name with a 1/2 status", () => {
+    const c = survSplit("Surv(t0, time, status) ~ .", { t0: [0, 1, 2], time: [5, 12, 20], status: [2, 1, 2] }, { cut: [4, 7] });
+    expect(c.status).toEqual([0, 1, 0, 0, 0, 0, 0, 1]);
+    const e = survSplit("Surv(time, status) ~ .", d, { cut: [4, 7], event: "ev" });
+    expect(e.status).toEqual([2, 2, 1, 1, 1, 2, 2, 2, 2, 1, 1, 1, NaN, NaN]);
+    expect(e.ev).toEqual([0, 1, 0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0, NaN]);
+  });
+  it("a missing status with episode and id (experiments/debug144-s12-probe2.txt)", () => {
+    const s = survSplit("Surv(time, status) ~ .", { time: [5, NaN, 9, 6], status: [2, 2, 1, NaN], x: [1, 2, 3, 4] }, { cut: [4, 7], episode: "ep", id: "id" });
+    expect(s.status).toEqual([0, 1, 1, 0, 0, 0, 0, NaN]); // (the row with a missing time: R's status is not stable)
+    expect(s.ep).toEqual([1, 2, NaN, 1, 2, 3, 1, 2]);
+    expect(s.tstart).toEqual([0, 4, 0, 0, 4, 7, 0, 4]);
+  });
+});
+
+describe("S9: survfit's robust variance in one computation for every size, whatever the weights' scale", () => {
+  it("400 subjects with weights scaled by 1e200 and 1e-200: the same standard errors (were Infinity or NaN)", () => {
+    const n = 400;
+    const time = Array.from({ length: n }, (_, i) => 1 + ((i * 37) % 101) + (i % 3) * 0.5);
+    const status = Array.from({ length: n }, (_, i) => (i % 4 === 0 ? 0 : 1));
+    const w = Array.from({ length: n }, (_, i) => 0.5 + ((i * 13) % 7) / 4);
+    const a = survfit(time, status, { weights: w, robust: true });
+    expect(a.stdErr.some((e) => Number.isFinite(e) && e > 0)).toBe(true);
+    for (const sc of [1e200, 1e-200]) {
+      const b = survfit(time, status, { weights: w.map((v) => v * sc), robust: true });
+      a.stdErr.forEach((e, j) => {
+        if (Number.isFinite(e) && e > 0) expect(Math.abs(b.stdErr[j]! / e - 1)).toBeLessThan(1e-12);
+      });
+    }
   });
 });

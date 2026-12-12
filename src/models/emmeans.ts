@@ -252,8 +252,13 @@ function emmeansOf(fn: string, object: object, specs: string | readonly string[]
   const messages: string[] = [];
   // (a counterfactual grid: the model's variables averaged over the observations too; log135 3.3)
   if (cf !== undefined) averaged.push(...cf.averaged);
-  if ((!g.regridded || cf !== undefined) && averaged.some((a) => g.model.terms.some((t) => t.variables.includes(a) && t.variables.some((x) => target.includes(x))))) {
-    messages.push("NOTE: Results may be misleading due to involvement in interactions");
+  // (and the factors the grid was averaged over before: the nuisance factors, a previous emmeans' factors, as R; R
+  // leaves the note out for a nuisance factor when `by` is given, which this does not follow: the factor is averaged
+  // over all the same. The user's decision E13 2026-12-12, experiments/debug144-s12e13-probe.txt)
+  averaged.push(...g.avgdOver.filter((a) => !averaged.includes(a) && !target.includes(a)));
+  const interactionNote = "NOTE: Results may be misleading due to involvement in interactions";
+  if ((!g.regridded || cf !== undefined) && !(g.messages ?? []).includes(interactionNote) && averaged.some((a) => g.model.terms.some((t) => t.variables.includes(a) && t.variables.some((x) => target.includes(x))))) {
+    messages.push(interactionNote);
   }
   // the variables averaged over that have more than one value: factors, and covariates given several values in `at`
   // (a factor given one level in `at` and covariates at one value are not listed; 1.34.1, BUG-emmixed-5: the factors

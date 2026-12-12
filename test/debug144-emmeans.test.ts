@@ -209,3 +209,32 @@ describe("E14: emtrends with regrid \"response\" and a transformed var (found wh
     expect(Math.abs(byLog[0]! / (byX[0]! * x0) - 1)).toBeLessThan(1e-3);
   });
 });
+
+describe("E13: the interaction note also for the factors averaged before (nuisance, a previous emmeans), as R", () => {
+  // R 4.6.2 (experiments/debug144-s12e13-probe.txt): expand.grid(A, B, C, rep = 1:2), y rounded rnorm with seed 1
+  const NOTE = "NOTE: Results may be misleading due to involvement in interactions";
+  const n = 24;
+  const A = Array.from({ length: n }, (_, i) => ["a1", "a2"][i % 2]!);
+  const B = Array.from({ length: n }, (_, i) => ["b1", "b2", "b3"][Math.floor(i / 2) % 3]!);
+  const C = Array.from({ length: n }, (_, i) => ["c1", "c2"][Math.floor(i / 6) % 2]!);
+  const y = [-0.63, 0.18, -0.84, 1.6, 0.33, -0.82, 0.49, 0.74, 0.58, -0.31, 1.51, 0.39, -0.62, -2.21, 1.12, -0.04, -0.02, 0.94, 0.82, 0.59, 0.92, 0.78, 0.07, -1.99];
+  const f = lm("y ~ A * B + C", { y, A, B, C });
+  const notes = (e: { messages?: string[] }): number => (e.messages ?? []).filter((m) => m === NOTE).length;
+  it("the means are R's (the data are the probe's)", () => {
+    const m = emmSummary(emmeans(refGrid(f, { nuisance: ["B"] }), "A")).data.emmean as number[];
+    expect(m[0]).toBeCloseTo(0.3108, 4);
+    expect(m[1]).toBeCloseTo(-0.0125, 4);
+  });
+  it("R's note in each case of the probe, once", () => {
+    expect(notes(emmeans(refGrid(f, { nuisance: ["B"] }), "A"))).toBe(1);
+    expect(notes(emmeans(refGrid(f, { nuisance: ["C"] }), "A"))).toBe(1);
+    expect(notes(emmeans(refGrid(f, { nuisance: ["B"] }), "C"))).toBe(0);
+    expect(notes(emmeans(f, "A"))).toBe(1);
+    expect(notes(emmeans(refGrid(f, { nuisance: ["B", "C"] }), "A"))).toBe(1);
+    expect(notes(emmeans(emmeans(f, ["A", "B"]), "A"))).toBe(1);
+    expect(notes(emmeans(emmeans(f, ["A", "C"]), "A"))).toBe(1);
+  });
+  it("with by: the note although R leaves it out (B is averaged over all the same; the user's decision)", () => {
+    expect(notes(emmeans(refGrid(f, { nuisance: ["B"] }), "A", { by: "C" }))).toBe(1);
+  });
+});

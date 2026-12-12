@@ -68,9 +68,12 @@ const simpleName = (e: Expr): string | undefined => (e.t === "name" ? e.v : unde
 /**
  * Split each row of survival data at the given times. Equivalent to R's `survival::survSplit()`. Each interval
  * (start, stop] is cut at the cut points strictly inside it; the event is kept on the last piece (0 on the others),
- * the other variables are copied. The formula's left side is `Surv(time, status)` (the start variable `start` is
- * created, starting at `zero`) or `Surv(start, stop, status)`; its right side names the variables kept (`.` for all).
- * Rows with a missing time or status are copied unchanged (their episode is NaN: R gives an unrelated number).
+ * the other variables are copied. The event is written as Surv reads the status, as R does: 0/1, with TRUE/FALSE as
+ * 1/0 and a 1/2 coding (every value 1 or 2, some 2) as 0/1; a missing status is NaN on the last piece. The formula's
+ * left side is `Surv(time, status)` (the start variable `start` is created, starting at `zero`) or
+ * `Surv(start, stop, status)`; its right side names the variables kept (`.` for all). Rows with a missing time or
+ * start are copied unchanged (their episode is NaN: R gives an unrelated number); a row with only its status missing
+ * is split as the others.
  * The columns: the right side's variables (all of the data's with `.`), the id if created, the start, stop and event
  * variables when not among them, then the episode. No cut points: the data with the start variable (R fails).
  *
@@ -145,12 +148,19 @@ export function survSplit(formula: string, data: DataFrame, options: SurvSplitOp
   for (const c of [sName, stopName, eventName]) if (!order.includes(c)) order.push(c);
   if (episode !== undefined) order.push(episode);
   const out: Record<string, Cell[]> = Object.fromEntries(order.map((c) => [c, [] as Cell[]]));
-  const isBoolStatus = statusRaw.some((v) => typeof v === "boolean");
+  // The event as Surv reads the status, as R writes it (experiments/debug144-s12e13-probe.txt, the user's decision S12
+  // 2026-12-12): TRUE/FALSE as 1/0, a 1/2 coding (every value 1 or 2 and some 2, as survivalFormula.ts) as 0/1, a
+  // missing value as NaN. (R's status on a row with a missing time is not stable; this one writes the row's own.)
+  const statusNum = statusRaw.map((v) => (isMissing(v) ? NaN : typeof v === "boolean" ? (v ? 1 : 0) : Number(v)));
+  const statusOk = statusNum.filter((v) => !Number.isNaN(v));
+  const oneTwo = statusOk.length > 0 && statusOk.every((v) => v === 1 || v === 2) && statusOk.includes(2);
+  const status = oneTwo ? statusNum.map((v) => v - 1) : statusNum;
   for (let i = 0; i < n; i++) {
     const t = time[i]!;
-    const s = statusRaw[i]!;
+    const s = status[i]!;
     const a = startVals[i]!;
-    const missing = Number.isNaN(t) || isMissing(s) || Number.isNaN(a);
+    // (a missing status alone: the row is split, its last piece NaN, as R)
+    const missing = Number.isNaN(t) || Number.isNaN(a);
     const pieces: [number, number][] = [];
     if (missing) pieces.push([a, t]);
     else {
@@ -168,7 +178,7 @@ export function survSplit(formula: string, data: DataFrame, options: SurvSplitOp
         if (c === sName) v = p0;
         else if (c === stopName) v = missing && c === simpleName(tExpr) ? (data[c] as ArrayLike<Cell>)[i]! : p1;
         else if (c === eventName) {
-          v = last ? s : isBoolStatus ? false : 0;
+          v = last ? s : 0;
         } else if (c === episode) v = missing ? NaN : 1 + cuts.filter((x) => x <= p0).length;
         else if (newId && c === id) v = i + 1;
         else v = (data[c] as ArrayLike<Cell>)[i]!;
