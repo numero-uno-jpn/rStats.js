@@ -5,41 +5,36 @@
 grep で節を探し、全体を読まない)。版の中身は CHANGELOG.md、R との違いは differences/ (docs/differences-from-r.md)、計画は
 ROADMAP.md、作業の細かい記録は experiments/*-log.md。
 
-## 今の状態 (2026-12-12、セッション 75: デバッグの段階)
+## 今の状態 (2026-12-12、セッション 76: デバッグの段階、1.44.1 を公開中)
 
 - **機能追加の段階は 1.44.0 で終了** (ユーザーの決定 2026-12-12)。今は「バグを探してつぶし、信頼性を客観的に示す」段階。
   計画は ~/.claude/plans/fancy-fluttering-nova.md、記録はすべて **experiments/debug144-log.md** (決定・所見・修正の経緯を時系列で。
-  まずここの末尾を読む)。作業ブランチ **dev/debug-1.44.x** (手元だけ、push していない)。
+  まずここの末尾を読む)。
+- **1.44.1** (デバッグの最初の版、新しい関数なし): 独立レビュー 4 分野 (M・I・E・S) と公開前の差分のレビュー (D1〜D4)、契約の監査
+  (null = 欠損、分布の母数の null、空の入力の F4)、NIST (F1) の修正。CHANGELOG の 1.44.1、信頼性のページ docs/reliability.md
+  (英日、数は `node scripts/reliability.mjs`)、公開後の誤りの台帳 reliability/bugs.json (59 件)。公開の記録は公開の後にここへ書く。
 - 道具 (すべてコミット済み): 全体の試験の行の網羅率 `node scripts/fuzz-branches.mjs --all` (briefs/debug/coverage.json、98.1%)、
   R を使わない契約の試験 `node scripts/contract-run.mjs <dir>` と `scripts/contract-summary.mjs` (test/helpers/contract.ts:
   入力の書き換え・決定性・NA の行・重み 0・短い列・空・null と NaN・エンジンのエラー・遅さ)、NIST StRD 58 データの照合
   (test/nist.test.ts、下限 test/fixtures/nist/floors.json、R 側 scripts/nist-r.mjs)、独立レビューの依頼文の雛形
-  briefs/debug/review-prompt.md、公開後のバグの台帳 reliability/bugs.json と信頼性のページの数の生成 scripts/reliability.mjs (下書き)。
-- 見つけて直した誤り (コミット済み): F1 (anova の丸めの境 1e-24 → 1e-30、NIST SmLs07〜09)、F2・F3 (契約の試験)、独立レビュー 4 分野
-  — モデルの共通部 M1〜M9、データファイルの読み込み I1〜I13、emmeans E1〜E12・E14、生存時間解析 S1〜S11 — と、配列の展開の上限
-  (Math.max(...x) 208 か所を maxOf・minOf に)。退行の試験は test/debug144*.test.ts と test/io/debug144-io.test.ts。
-- 1.44.0 (2026-12-12 公開、main 88045d55) の記録は CHANGELOG と git の履歴。手元に残っているもの (消すかはユーザーに聞く):
+  briefs/debug/review-prompt.md、公開後のバグの台帳 reliability/bugs.json と信頼性のページの数の生成 scripts/reliability.mjs。
+- 手元に残っているもの (消すかはユーザーに聞く):
   dev/ssize-1.44 (worktree `.claude/worktrees/ssize144`)、dev/na-1.43 (worktree `.claude/worktrees/agent-aaacebacd74322d35`)、
-  dev/mass-reports、dev/na-guide14 (worktree `.claude/worktrees/guide14`)。
-- Node 24 の全体の試験は bb9be736 の時点で 1082 ファイル・12,444 件すべて通過 (その後の修正の後は未実施)。
-- null = 欠損 (文書の約束どおり、数の配列の null・undefined を NaN と同じに): 公開関数の先頭に生成した行 (src/internal/missing.ts、
-  scripts/na-normalize.mjs、660 関数)。契約の監査で 328 関数 → 38 関数 (うち 13 は試験の側)。全体の試験は通過
-  (unknownOptions の落ちは私の import の位置の誤りで、直した)。詳しくは記録の「null = 欠損の修正」。
+  dev/mass-reports、dev/na-guide14 (worktree `.claude/worktrees/guide14`)、dev/debug-1.44.x (1.44.1 の作業ブランチ)。
+- 試験 (1.44.1 の公開前): Node 24・Node 22 の全体の試験は通過 (Node 22 は既知の precleanroomBits の 4 件だけ)。Linux x86_64 は
+  今回の退行の試験・生存時間・arima の 8 ファイル。
+- 注意: `node scripts/fuzz-coverage.mjs --write-factors` は人の書いた $comment を消し、関係のないファイルも書き換える (使ったら
+  git で戻す)。src の条件式を足すと網羅の「群」が変わり fuzzCoverage.test.ts が落ちることがある (factors/<分野>.json の
+  groupsEdited で据え置く。F4 のスプラインの例)。
 
 ## 次にやること
 
-1. 選択肢の数の null を NaN に (ユーザーの決定 2026-12-12): 残る 25 の分布の関数 (dnorm(1, { mean: null }) が既定値になる、R は
-   NA)。scripts/na-normalize.mjs の naOptions を数のスカラーの選択肢にも広げ、undefined は既定値のまま。契約の監査
-   (`node scripts/contract-run.mjs experiments/debug144-contract4`、約 1 時間) で null-vs-nan が試験の側の 13 関数だけになるのを確かめる。
-2. ユーザーの決定済みの小さな修正を入れる (experiments/debug144-log.md「ユーザーの決定」): F4 (空の入力でエンジンのエラーになる
-   約 12 か所に意味のあるエラー、場所は記録の「内部の落ち方」)、S12 (survSplit は R と同じく 1/2 の状態を 0/1 に直して書く)、
-   E13 (nuisance の因子が交互作用に関わるとき R と同じ注記)、S9 (survfit の頑健な分散を速い計算に 1 本化)。
-3. 1.44.1 の公開の準備: api-ja-extract で古くなった訳 (tTOST の @throws など) を訳し直す、全体の試験 (Node 24・22)、Linux、1.44.0 からの src の全差分の独立レビュー、CHANGELOG ("Changed results"
-   節に挙動の変わる点: null = 欠損、新しいエラー)、信頼性のページ docs/reliability.md と docs/ja/reliability.md (本文を書き
-   scripts/reliability.mjs で数を入れる。NIST の表は R と並べ、R は既定の設定であることを注記)、版を上げる。push・タグ・npm は
-   ユーザーの了承の後 (下の「公開の手順」)。
-4. 1.44.1 の後: 独立レビューを CSV の読み込み → 混合モデル → 回帰の各関数 → メタ分析 → /format の順に (2 分野続けて確認済みの
-   誤りが 0 なら止める)。1 分野あたりレビューと修正で約 40 万 token。
+1. 1.44.1 の公開の後: HANDOFF に公開の記録、`archive/debug-1.44.1` に push、手元の作業ブランチを消すかはユーザーに聞く。
+2. 1.44.2 以降: 独立レビューを CSV の読み込み → 混合モデル → 回帰の各関数 → メタ分析 → /format の順に (2 分野続けて確認済みの
+   誤りが 0 なら止める)。1 分野あたりレビューと修正で約 40 万 token。依頼文は briefs/debug/review-prompt.md。
+3. 記録だけの候補: 0/1/2 の状態を R の Surv は 1/2 とみて 0 を NA にし警告、rStats.js は survSplit も Surv の読み方も直さない
+   (Surv 全体で見る)。契約の監査の残り (na-row・length-mismatch-silent・zero-weight の所見の仕分けは未了、
+   experiments/debug144-contract4)。
 
 ## ユーザーがすること (待ち)
 
