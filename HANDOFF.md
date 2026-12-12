@@ -47,8 +47,11 @@ experiments/review1443-log.md (まずここを読む)。済んだもの (すべ�
   (review1443-log.md の 4 節、仕様 oracle/lmertest-behaviour.md の 2 節)。clmAnova も同時に直った。台帳 MX7。
   全体の試験: Node 24 は通過 (1089 ファイル)、Node 22 も既知の precleanroomBits の 4 件だけ。Linux は未実施 (公開前に)。
 
-**次: ユーザーと決める**: 残りの分野 (回帰の各関数 → メタ分析。2 分野続けて確認済みの誤りが 0 なら止める) を続けるか、
-ここまでを 1.44.3 として公開するか。
+- 回帰の前半 (rq・nls・rlm・glmNb・betareg・tobit・multinom): 7 件を修正 (bd8936f6、test/regression1443.test.ts)。台帳 RG1〜RG5、D1458。
+
+**ユーザーの決定 (2026-12-12): 公開せずにレビューを続ける**。回帰の後半 (clm・polr・gee・glmnet・aovTables・loglin・
+bradleyterry・mle) をエージェントがレビュー中 (報告 experiments/review1443-regression2.md)。その後メタ分析。2 分野続けて
+確認済みの誤りが 0 なら止める。Node 22 の全体の試験は bd8936f6 で未実施。
 
 **1.44.2 を 2026-12-12 に公開** (読みやすい出力のデバッグの版、記録は experiments/format1442-log.md)。main 63c2fee4、タグ
 v1.44.2、npm 承認済み (staged a06dc655)。CI は Node 22 の「pairs by 320 groups」が 61.6 秒で時間切れ (前回 37 秒、同じ実行の

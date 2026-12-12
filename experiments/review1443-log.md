@@ -107,3 +107,7 @@
   - G7 (port 以外の lower/upper はエラー、R は警告して無視) は D0401 で記録済みの設計なので直さない (一度直して戻した)。
 - TSDoc 2 か所と日本語版の訳、台帳 RG1〜RG5。M1 の試験の JSON の import に `with { type: "json" }` を足した (tsc の誤り、
   vitest は通っていた)。
+
+## 6. 回帰 (後半) (2026-12-12、セッション 78)
+- 範囲: clm・polr・gee・glmnet・aovTables・loglin・bradleyterry・mle (約 7700 行)。報告 experiments/review1443-regression2.md。
+  土台 bd8936f6。
