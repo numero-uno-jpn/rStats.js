@@ -15,7 +15,8 @@
 //   (1 - prevalence)/(cost prevalence) as Zweig and Campbell, Clin Chem 39, 1993).
 
 // generated: na-normalize.mjs (import)
-import { naNumbers, naOptions } from "../internal/missing.js";
+import { naNumber, naNumbers, naOptions } from "../internal/missing.js";
+import { rejectNullOptions } from "../internal/missing.js";
 import { parseFormula, termsOf } from "../models/formula.js";
 import { modelFrame, type DataFrame } from "../models/modelFrame.js";
 import { midpoint } from "../internal/extremes.js";
@@ -321,6 +322,8 @@ export function rocFromResponse(
   predictor: readonly number[],
   options: { levels?: readonly RocResponseValue[] | undefined; direction?: string | undefined; naRm?: boolean | undefined },
 ): RocResult {
+  // 1.44.3 (W5): a null naRm is R's NA, an error (before: the missing rows were dropped)
+  rejectNullOptions(options, ["naRm"]);
   const direction = checkDirection(options.direction);
   const w = new Warnings();
   const labels = response.map(labelOf);
@@ -437,6 +440,8 @@ export function roc(
   }
   if (isPlainObject(x)) {
     const opts = (y ?? {}) as RocOptions;
+    // 1.44.3 (W5): a null naRm is R's NA, an error (before: the missing values were dropped)
+    rejectNullOptions(opts, ["naRm"]);
     if (opts.levels !== undefined) throw new RangeError("'levels' cannot be given with controls and cases");
     const s = x as RocSamples;
     if (s.controls === undefined || s.cases === undefined) throw new TypeError("'controls' and 'cases' must both be given");
@@ -664,7 +669,9 @@ function mcClishFromIntegers(X: readonly bigint[], Y: readonly bigint[], bdx: bi
 export function auc(curve: RocResult, options: AucOptions = {}): AucResult {
   checkOptions(options, AUC_KEYS, "auc"); // generated: option-keys.mjs
   options = naOptions(options, ["partialAuc"]); // generated: na-normalize.mjs
-  const focus = matchChoice(options.focus, ["specificity", "sensitivity"] as const);
+  // 1.44.3 (W5, W6): a null focus or correct is an error, not the default
+  const focus = matchChoice(options.focus, ["specificity", "sensitivity"] as const, "focus");
+  rejectNullOptions(options, ["correct"]);
   const correct = options.correct ?? false;
   if (options.partialAuc === undefined) {
     return reported("auc", { auc: curve.auc, partialAuc: null, focus, correct, warnings: [] });
@@ -698,7 +705,9 @@ export interface AucSpec {
 
 /** The partial-AUC specification of options as {@link auc} takes them, or null for the full AUC (checked as auc) */
 export function aucSpecOf(options: AucOptions): AucSpec | null {
-  const focus = matchChoice(options.focus, ["specificity", "sensitivity"] as const);
+  // 1.44.3 (W5, W6): a null focus or correct is an error, not the default (ciAuc, varRoc, rocTest, ... through here)
+  const focus = matchChoice(options.focus, ["specificity", "sensitivity"] as const, "focus");
+  rejectNullOptions(options, ["correct"]);
   const correct = options.correct ?? false;
   if (options.partialAuc === undefined) return null;
   const pa = options.partialAuc;
@@ -878,8 +887,9 @@ export function coords(curve: RocResult, x: "all" | "best" | (string & {}) | num
   checkOptions(options, COORDS_KEYS, "coords"); // generated: option-keys.mjs
   x = naNumbers(x); // generated: na-normalize.mjs
   options = naOptions(options, ["bestWeights"]); // generated: na-normalize.mjs
-  const bestMethod = matchChoice(options.bestMethod, ["youden", "closest.topleft", "topleft"] as const);
-  const weights = options.bestWeights ?? [1, 0.5];
+  // 1.44.3 (W5, W6): a null bestMethod or bestWeights is an error (bestWeights through the check below), not the default
+  const bestMethod = matchChoice(options.bestMethod, ["youden", "closest.topleft", "topleft"] as const, "bestMethod");
+  const weights = naNumber(options.bestWeights) ?? [1, 0.5];
   if (!Array.isArray(weights) || weights.length !== 2 || weights.some((v) => typeof v !== "number")) {
     throw new TypeError("'best.weights' must be a numeric vector of length 2");
   }

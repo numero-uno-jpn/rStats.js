@@ -3896,6 +3896,114 @@
       ]
     },
     {
+      "id": "D1464",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Deliberate differences",
+          "Hypothesis tests"
+        ],
+        "ja": [
+          "意図的な違い",
+          "仮説検定"
+        ]
+      },
+      "version": "1.44.3",
+      "text": {
+        "en": "- **`powerRocTest(roc1, roc2)` of two curves of one response with a missing predictor value** uses the variances,\n  the covariance and the sizes of the curves paired as `rocTest` and `covRoc` pair them: rebuilt on the observations\n  where neither predictor is missing (1.44.3; before, the variances were of the curves as given and the covariance of\n  the paired ones). pROC's `power.roc.test` takes the curves as they are: power 0.0351 where its value on the\n  complete cases is rStats.js's 0.03166 (see also D1352 for the covariance). experiments/review1443-tests4-fix1.R\n  (1.44.3).",
+        "ja": "- **予測変数に欠測値がある 1 つの応答の 2 つの曲線の `powerRocTest(roc1, roc2)`** は、`rocTest` や `covRoc` と同じく\n  対にした曲線 (どちらの予測変数も欠けていない観測で作り直したもの) の分散・共分散・大きさを使います (1.44.3。それより\n  前は分散が与えた曲線のもの、共分散が対にした曲線のものでした)。pROC の `power.roc.test` は曲線をそのまま取ります:\n  完全な症例での値が rStats.js の 0.03166 のところ、検出力 0.0351 です (共分散は D1352 も参照)。\n  experiments/review1443-tests4-fix1.R (1.44.3)。"
+      },
+      "functions": [
+        "covRoc",
+        "powerRocTest",
+        "rocTest"
+      ],
+      "rFunctions": [
+        "power.roc.test"
+      ],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/review1443-tests4-fix1.R"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-13"
+      },
+      "notes": "",
+      "tags": [
+        "area:hypothesis-tests",
+        "pkg:pROC",
+        "topic:missing",
+        "topic:r-version"
+      ]
+    },
+    {
+      "id": "D1465",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Deliberate differences",
+          "Hypothesis tests"
+        ],
+        "ja": [
+          "意図的な違い",
+          "仮説検定"
+        ]
+      },
+      "version": "1.44.3",
+      "text": {
+        "en": "- **`timeROCCompare` and `timeROCAucDiff` of two fits whose markers are missing at different rows** throw \"the two\n  fits dropped different subjects with missing values: fit both on the subjects with both markers\" (1.44.3; before, the\n  check compared only the times and event indicators kept, so rows of equal time and status passed). timeROC's\n  `compare` subtracts the iid representations subject by subject as they are, so it pairs different subjects without\n  a message: p-values 0.1948 and 0.7002 where the fits on the common rows give 0.1107 and 0.5673. The fits keep the\n  indices of their rows (`timeRocData.kept`) for the check. experiments/review1443-tests4-fix1.R (1.44.3).",
+        "ja": "- **マーカーの欠測の行が違う 2 つの当てはめの `timeROCCompare` と `timeROCAucDiff`** は \"the two fits dropped different\n  subjects with missing values: fit both on the subjects with both markers\" で止まります (1.44.3。それより前は残した\n  時間とイベントの指標だけを比べていたので、時間と状態が等しい行なら通っていました)。timeROC の `compare` は iid 表現を\n  そのまま対象ごとに引くので、違う対象どうしを黙って対にします: 共通の行での当てはめでは 0.1107 と 0.5673 のところ、p 値は\n  0.1948 と 0.7002 です。当てはめは確かめのために行の添字 (`timeRocData.kept`) を持ちます。\n  experiments/review1443-tests4-fix1.R (1.44.3)。"
+      },
+      "functions": [
+        "timeROCAucDiff",
+        "timeROCCompare"
+      ],
+      "rFunctions": [
+        "compare"
+      ],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/review1443-tests4-fix1.R"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-13"
+      },
+      "notes": "",
+      "tags": [
+        "area:survival-analysis",
+        "pkg:timeROC",
+        "topic:missing",
+        "topic:output",
+        "topic:p-values"
+      ]
+    },
+    {
       "id": "D0437",
       "kind": "item",
       "section": {

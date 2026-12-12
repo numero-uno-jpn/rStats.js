@@ -180,11 +180,8 @@ const KNOWN: KnownFuzz[] = [
     when: (c) => c.opts.method === "density" && (c.factors?.["@scaleTiny"] === "yes" || c.factors?.["@scaleHuge"] === "yes") && c.factors?.["@ties"] === "yes",
     reason: "UNRESOLVED-roc-2 (P1, not examined): density smoothing of tied data at 1e±300 (rStats.js NaN or other specificities)",
   },
-  {
-    fn: "multiclass.roc",
-    when: (c) => c.input.scores !== undefined && c.factors?.["@na"] === "yes",
-    reason: "UNRESOLVED-roc-3 (P1, not examined): class scores with a missing value: the pairwise AUCs differ by 1e-3 to 1e-2 (which observations each pair drops)",
-  },
+  // (UNRESOLVED-roc-3, class scores with a missing value, was resolved in 1.44.3 (W3): a missing score drops its row only
+  // from the curves of its column, as pROC)
 ];
 
 describe("fuzz1351-tests-roc: smooth, multiclass.roc, roc.test and epi.tests on covering arrays", () => {

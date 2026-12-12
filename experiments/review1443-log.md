@@ -202,3 +202,17 @@
     etaSquared などの論理値、matchChoice を通る alternative の null は "Cannot read properties of null" の TypeError、
     free1way の `@throws` の "missing values in the response" は古い (欠損の応答は落ちる)。
   - 台帳 TS10・TS11。全体の試験 Node 24 通過 (12841 件、上限 2e8 の fisherTest を含む)、Node 22 は既知の 4 件だけ。
+
+## 12. 検定 (ROC と診断の検定) (2026-12-13、セッション 79)
+- 範囲: timeROC・roc・rocTest・rocVar・smoothRoc・rocVenkatraman・ciCoords・multiclassRoc・diagnosticTests (約 5000 行)。
+  報告 experiments/review1443-tests4.md、土台 277f4053。
+- 報告 (エージェント約 19 万 token): 確認済み 6 件 (高 4・中 1・低 1)。私も W1 (Z -0.4、R -0.2259) と W4 を再現。
+- 修正 (別のエージェント約 19 万 token、test/tests1443d.test.ts 10 件、修正前で 9 件落ちる):
+  - W1: pairedCurves の近道は残した行の添字まで一致するときだけ (応答が違う場合は R と同じくそのまま)。powerRocTest の
+    2 曲線も pairedCurves を通す (分散と共分散が別の曲線から取られて混ざっていた)、D1464。
+  - W2・W3: multiclassRoc の列ごとのスコアの null は欠損、欠損はその列の曲線からだけ落とす (R 0.868056)。網羅の試験の既知の
+    差異 UNRESOLVED-roc-3 がこれで解けたので test/fuzz1351-tests-roc.test.ts の KNOWN から私が外した。
+  - W4: timeRocData に kept を足し、timeROCCompare は残した行が違えばエラー (R の compare は確かめずに引く)、D1465。
+  - W5・W6: 数は naNumber、論理値・文字列は rejectNullOptions、matchChoice・matchAlternative は null で選択肢の名前を言う
+    RangeError (undefined の既定値と既存の文は変えない。ROC 以外の約 80 か所は名前を渡していないので 'arg')。
+  - 台帳 TS12〜TS15。全体の試験 Node 24 通過 (12851 件)、Node 22 は既知の 4 件だけ。

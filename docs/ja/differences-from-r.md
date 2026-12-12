@@ -23,7 +23,7 @@ R の誤りかどうかの判定・R やパッケージの作者への報告・�
 - [R の誤り](#r-bug) (117)
 - [R が失敗し、rStats.js は値を返す場合](#r-fails) (387)
 - [R が不正確で、rStats.js のほうが真値に近い場合](#r-inaccurate) (223)
-- [意図的な違い](#design-choice) (620)
+- [意図的な違い](#design-choice) (622)
 - [R に合わせた挙動](#matched) (49)
 - [対応していないもの](#unsupported) (34)
 - [補足](#note) (33)
@@ -1430,6 +1430,7 @@ rStats.js が意図して R と違う: 入出力、既定値、より厳しい�
 | D1461 | 1.44.3 | `confLevel` が `NaN` または `null` の `brunnerMunzelTest` | (lawstat の `alpha = NA`) は "confLevel must be a number between 0 and 1" で止まります (`null` は 1.44.3 から欠測値です。それより前は既定の 0.95 として扱っていました)。lawstatは検定を行い、区間を `NA` で返します。experiments/review1443-tests1-fix1.R (1.44.3)。 | R: lawstat |
 | D1462 | 1.44.3 | 2 × 2 より大きい表に対する `fisherTest` の正確検定 | は、ネットワーク法の手順が 2e8 回を超えると、`simulatePValue: true` を勧める RangeError で止まります (1.44.3。メモリ約 2.5 GB・15〜20 秒です。上限は遅さでなくプロセスが落ちるのを防ぐためのものです)。上限は手順の回数で数えるので、計算機によりません。R の `fisher.test` は `workspace` (既定 200000) が足りないと "FEXACT error 6" や "7" ("Increase workspace or consider using 'simulate.p.value=TRUE'") で止まるため、止まる表がそれぞれ違います。n = 189 の 3 × 5 表は既定のworkspace の R ではエラーで、rStats.js では 0.2023727 を返します。12 と 13 の 4 × 4 表 (n = 200) は R ではすぐに 1 を返し、rStats.js ではエラーです (各度数が 9 の 4 × 4 表、n = 144 は約 5 秒で計算します)。1.44.3 より前は上限が無く、n = 200 の 4 × 4 表は 33 秒かかり、n = 250 の5 × 5 表はメモリを使い切ってプロセスが落ちていました (R は "FEXACT error 6")。experiments/review1443-tests2-fix1.Rと -fix3.R (1.44.3)。 | R: R 本体 |
 | D1463 | 1.44.3 | `confLevel` が `NaN` または `null` の、度数 1 つの `poissonTest` | は "confLevel must be a number between 0 and 1"で止まります (`null` は 1.44.3 から欠測値です。それより前は既定の 0.95 として扱っていました)。R の`poisson.test(7, conf.level = NA)` は検定を行い、区間を `NA` で返します。度数 2 つでは R も止まり ("'conf.level' must be a single number between 0 and 1")、rStats.js と同じです。experiments/review1443-tests2-fix1.R (1.44.3)。 | R: R 本体 |
+| D1464 | 1.44.3 | 予測変数に欠測値がある 1 つの応答の 2 つの曲線の `powerRocTest(roc1, roc2)` | は、`rocTest` や `covRoc` と同じく対にした曲線 (どちらの予測変数も欠けていない観測で作り直したもの) の分散・共分散・大きさを使います (1.44.3。それより前は分散が与えた曲線のもの、共分散が対にした曲線のものでした)。pROC の `power.roc.test` は曲線をそのまま取ります:完全な症例での値が rStats.js の 0.03166 のところ、検出力 0.0351 です (共分散は D1352 も参照)。experiments/review1443-tests4-fix1.R (1.44.3)。 | R: pROC |
 
 <a id="design-choice-multiple-comparisons"></a>
 
@@ -1742,6 +1743,7 @@ rStats.js が意図して R と違う: 入出力、既定値、より厳しい�
 | D1351 | 1.35.1 | 1e8 付近の時刻での共変量つきの rmst2 | (`rmst2`, 1.35.1): R のポアソンの当てはめは "glm.fit: algorithm did not converge" と警告しますが、値は一致します。rStats.js は警告しません。 |  |
 | D1356 | 1.35.1 | 丸め誤差の範囲で互いに近い時刻での survSplit | (`survSplit`, 1.35.1): R はまず、丸め誤差の範囲にある時刻と切断点を併合します (timefix = TRUE: 1e-300 付近の時刻、または 1e8 付近で差が約 1.5 未満の時刻)。rStats.js は与えられた値で分割します (R の結果は併合した時刻での rStats.js の結果です)。 | R: R 本体 |
 | D1368 | 1.35.1 | survfit の collapse | (`survfit`, 1.35.1): collapse が false のときは行をそのままにしますが、R の collapse はラベルのベクトルで、FALSE は長さ 1 のものです ("Wrong length for 'collapse'")。また rStats.js は、当てはめが時刻の欠測の行を落とした場合に、データの行ごとまたは使った行ごとに 1 つのラベルを受け付けますが、R は使った行ごとに 1 つを求めます。 | R: R 本体 |
+| D1465 | 1.44.3 | マーカーの欠測の行が違う 2 つの当てはめの `timeROCCompare` と `timeROCAucDiff` | は "the two fits dropped different subjects with missing values: fit both on the subjects with both markers" で止まります (1.44.3。それより前は残した時間とイベントの指標だけを比べていたので、時間と状態が等しい行なら通っていました)。timeROC の `compare` は iid 表現をそのまま対象ごとに引くので、違う対象どうしを黙って対にします: 共通の行での当てはめでは 0.1107 と 0.5673 のところ、p 値は0.1948 と 0.7002 です。当てはめは確かめのために行の添字 (`timeRocData.kept`) を持ちます。experiments/review1443-tests4-fix1.R (1.44.3)。 | R: timeROC |
 
 <a id="design-choice-meta-analysis"></a>
 

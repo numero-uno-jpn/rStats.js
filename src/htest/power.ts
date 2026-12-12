@@ -23,9 +23,14 @@ const POWER_ANOVA_TEST_KEYS = ["groups", "n", "betweenVar", "withinVar", "sigLev
 
 const TOL = Number.EPSILON ** 0.25;
 
-/** R's match.arg: the value in full, also from an unambiguous abbreviation */
-export function matchChoice<T extends string>(value: string | undefined, choices: readonly T[]): T {
+/**
+ * R's match.arg: the value in full, also from an unambiguous abbreviation; `name` (the option's) for the error of a
+ * null value
+ */
+export function matchChoice<T extends string>(value: string | null | undefined, choices: readonly T[], name = "arg"): T {
   if (value === undefined) return choices[0]!;
+  // 1.44.3 (W6): null is R's NA, an error naming the option as rejectNullOptions's (before: a raw TypeError on .length)
+  if (value === null) throw new RangeError(`'arg' must be NULL or a character vector: '${name}' is null`);
   const exact = choices.find((c) => c === value);
   if (exact !== undefined) return exact;
   const hit = choices.filter((c) => c.startsWith(value));

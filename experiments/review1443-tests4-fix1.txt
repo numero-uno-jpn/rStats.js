@@ -1,0 +1,30 @@
+== W1 paired curves with missing predictors at different rows of one class
+[1] "DeLong's test for two correlated ROC curves"
+[1] -0.225876975726313  0.821297105776079  0.875000000000000  0.916666666666667
+[5] -0.403213768844327  0.319880435510994
+[1] 4 6
+[1] "Bootstrap test for two correlated ROC curves"
+[1] -0.268210224640369  0.788537505118905
+[1] -0.268210224640369  0.788537505118905
+[1] "Venkatraman's test for two paired ROC curves"
+[1] 2.00 0.88
+cov as is / on the common rows (delong)
+[1] -0.00400000000000000 -0.00555555555555555
+power.roc.test(r1, r2) / on the common rows
+[1] 0.0351087
+[1] 0.0316624525830213
+== W1b different original responses, equal after the removals
+[1] "DeLong's test for two correlated ROC curves"
+[1] -0.401609664451250  0.687971316180640  0.888888888888889  0.944444444444444
+== W3 scores per class with a missing score
+[1] 0.868055555555556
+[1] 0.868055555555555
+== W2 (NA in place of null) the doc example
+[1] 0.925925925925926
+== W4 compare with markers missing at different rows of equal (time, delta)
+[1] 11 11
+[1] 0.50 0.50 0.75 0.60
+[1] 0.194796867052698 0.700240933458766
+[1] 0.110697812284333 0.567269435267108
+markers missing at rows of different (time, delta)
+[1] 0.0802693013554694 0.5478779393880313

@@ -20,7 +20,8 @@
 //   against 0.5 with V(theta) = 0.0099 e^(-A^2/2) ((5 A^2 + 8) + (A^2 + 8) / kappa), A = 1.414 qnorm(theta).
 
 // generated: na-normalize.mjs (import)
-import { naOptions } from "../internal/missing.js";
+import { naNumber, naOptions } from "../internal/missing.js";
+import { rejectNullOptions } from "../internal/missing.js";
 import { pnorm, qnorm } from "../distributions/normal.js";
 import { variance } from "../internal/summary.js";
 import { uniroot } from "../internal/uniroot.js";
@@ -83,7 +84,9 @@ export interface VarRocResult {
 const DELONG_PARTIAL = 'DeLong method is not supported for partial AUC. Use method="bootstrap" instead.';
 
 function methodOf(options: VarRocOptions, spec: AucSpec | null): "delong" | "bootstrap" | "obuchowski" {
-  const method = options.method === undefined && spec !== null ? "bootstrap" : matchChoice(options.method, ["delong", "bootstrap", "obuchowski"] as const);
+  // 1.44.3 (W5, W6): a null method or bootStratified is an error, not the default (varRoc and covRoc come here)
+  rejectNullOptions(options, ["bootStratified"]);
+  const method = options.method === undefined && spec !== null ? "bootstrap" : matchChoice(options.method, ["delong", "bootstrap", "obuchowski"] as const, "method");
   if (spec !== null && method === "delong") throw new Error(DELONG_PARTIAL);
   if (spec !== null && method === "obuchowski" && spec.focus === "sensitivity") {
     throw new Error('Obuchowski method is not supported for partial AUC on sensitivity region. Use method="bootstrap" instead.');
@@ -228,7 +231,8 @@ export function varRoc(curve: RocResult, options: VarRocOptions = {}): VarRocRes
     const { k10, k01 } = placements(curve);
     value = delongS(k10, k01, curve.controls.length, curve.cases.length);
   } else if (method === "bootstrap") {
-    value = variance(bootAucs(curve, spec, options.bootN ?? 2000, options.bootStratified ?? true, w));
+    // 1.44.3 (W5): a null bootN is a missing value, an error in bootAucs's check (before: 2000)
+    value = variance(bootAucs(curve, spec, naNumber(options.bootN) ?? 2000, options.bootStratified ?? true, w));
   } else {
     const p = binormalFit(curve);
     const R = curve.controls.length / curve.cases.length;
@@ -282,7 +286,8 @@ export function covRoc(roc1: RocResult, roc2: RocResult, options: VarRocOptions 
     const p2 = placements(r2);
     value = covariance(p1.k10, p2.k10) / (4 * n * n) / m + covariance(p1.k01, p2.k01) / (4 * m * m) / n;
   } else if (method === "bootstrap") {
-    const bootN = options.bootN ?? 2000;
+    // 1.44.3 (W5): a null bootN is a missing value, an error in the check (before: 2000)
+    const bootN = naNumber(options.bootN) ?? 2000;
     checkBootN(bootN);
     const stratified = options.bootStratified ?? true;
     const a1: number[] = [];
@@ -490,7 +495,8 @@ function checkProb(v: number, name: string): void {
  *   0.5 with Obuchowski et al. (2004)'s variance;
  * - two paired curves from {@link roc}: the test of their difference, the first curve the reference, with the
  *   variances and covariance of {@link varRoc}/{@link covRoc} (DeLong's by default, the bootstrap for partial AUCs:
- *   pROC stops there, contrary to its help);
+ *   pROC stops there, contrary to its help) and the sizes of the curves paired as {@link rocTest} pairs them (where a
+ *   predictor is missing, on the observations where neither is; pROC takes the curves as they are);
  * - two curves given by their binormal parameters ({@link BinormalPairParameters}): Obuchowski and McClish (1997).
  *
  * Exactly one of power, the sizes, `sigLevel` (`null`) and (one curve) `auc` is computed (`sigLevel: null` without the
@@ -560,13 +566,15 @@ function sizesOf(o: PowerRocTestOptions, kappa: number): { target: "power" | "n"
 }
 
 function alternativeOf(o: PowerRocTestOptions): "two.sided" | "one.sided" {
-  return matchChoice(o.alternative, ["two.sided", "one.sided"] as const);
+  // 1.44.3 (W6): a null alternative is an error naming it
+  return matchChoice(o.alternative, ["two.sided", "one.sided"] as const, "alternative");
 }
 
 function oneCurve(o: PowerRocTestOptions, w: Warnings): PowerRocTestResult {
   const alternative = alternativeOf(o);
   const twoSided = alternative === "two.sided";
-  const kappa = o.kappa ?? 1;
+  // 1.44.3 (W5): a null kappa is a missing value, an error below (before: 1)
+  const kappa = naNumber(o.kappa) ?? 1;
   if (!(kappa > 0)) throw new RangeError("'kappa' must be positive");
   const { target, ncases, ncontrols } = sizesOf(o, kappa);
   const sig = o.sigLevel ?? 0.05;
@@ -604,7 +612,8 @@ function fromParameters(p: BinormalPairParameters, o: PowerRocTestOptions, w: Wa
   const missing = (["A1", "B1", "A2", "B2", "rn", "ra", "delta"] as const).filter((k) => !isNum(p[k]));
   if (missing.length > 0) throw new RangeError(`Missing parameter(s): ${missing.join(", ")}`);
   const alternative = alternativeOf(o);
-  const kappa = o.kappa ?? 1;
+  // 1.44.3 (W5): a null kappa is a missing value, an error below (before: 1)
+  const kappa = naNumber(o.kappa) ?? 1;
   if (!(kappa > 0)) throw new RangeError("'kappa' must be positive");
   const ignored = (["method", "bootN", "bootStratified", "partialAuc", "focus", "correct", "auc"] as const).filter((k) => o[k] !== undefined);
   if (ignored.length > 0) w.add(`The following arguments were ignored: ${ignored.join(", ")}`);
@@ -632,6 +641,10 @@ function fromParameters(p: BinormalPairParameters, o: PowerRocTestOptions, w: Wa
 function twoCurves(r1: RocResult, r2: RocResult, o: PowerRocTestOptions, w: Warnings): PowerRocTestResult {
   // (only with a partial AUC: pROC computes the power of full AUCs whatever partial.auc.correct says; 1.35.1 P3u)
   if (o.correct === true && aucSpecOf(o) !== null) throw new Error("Cannot compute power with corrected partial AUCs");
+  // 1.44.3 (W1): the variances, the covariance and the sizes of the paired curves (rebuilt on the common rows when
+  // the predictors are missing at different rows), as rocTest and covRoc pair them; pROC takes the curves as they are
+  const pairs = pairedCurves(r1, r2);
+  if (pairs !== undefined) [r1, r2] = pairs;
   const alternative = alternativeOf(o);
   const vo: VarRocOptions = {};
   for (const k of ["method", "partialAuc", "focus", "bootN", "bootStratified"] as const) if (o[k] !== undefined) (vo as Record<string, unknown>)[k] = o[k];
@@ -643,7 +656,9 @@ function twoCurves(r1: RocResult, r2: RocResult, o: PowerRocTestOptions, w: Warn
   for (const m of [...v1.warnings, ...v2.warnings, ...cv.warnings]) w.add(m);
   const ncases = r1.cases.length;
   const ncontrols = r1.controls.length;
-  const kappa = o.kappa ?? ncontrols / ncases;
+  // 1.44.3 (W5): a null kappa is a missing value, an error (before: the curves' ratio)
+  const kappa = naNumber(o.kappa) ?? ncontrols / ncases;
+  if (Number.isNaN(kappa)) throw new RangeError("'kappa' must be positive");
   const power = o.power ?? null;
   const target: "power" | "n" | "sig" = power === null ? "power" : o.sigLevel === null ? "sig" : "n";
   const sig = o.sigLevel ?? 0.05;

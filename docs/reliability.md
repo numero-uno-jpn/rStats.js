@@ -177,14 +177,14 @@ where R is at fault, the report sent to R's maintainers.
 <!-- reliability:differences -->
 | Classification | Entries |
 |---|---:|
-| design choice | 620 |
+| design choice | 622 |
 | R fails | 387 |
 | R inaccurate | 223 |
 | R bug | 117 |
 | matched to R | 49 |
 | unsupported | 34 |
 | note | 33 |
-| **total** | 1463 |
+| **total** | 1465 |
 <!-- /reliability:differences -->
 
 ## Bugs found in released versions
@@ -197,6 +197,10 @@ when known.
 <!-- reliability:bugs -->
 | Id | What | Severity | Since | Fixed in | Found by |
 |---|---|---|---|---|---|
+| TS15 | Options given as null in the ROC functions (`correct`, `confLevel`, `bootN`, `bootStratified`, `bestWeights`, `n` of `smoothRoc`, `iid`, `cause`, `level` of timeROC and others) became their defaults silently; a null choice (`method`, `alternative`, `focus`) failed with a raw TypeError in the shared helpers; now each is an error naming the option | medium | 1.19.0 | 1.44.3 | independent review |
+| TS14 | `timeROCCompare` and `timeROCAucDiff` took two fits as of the same subjects when the rows they dropped for a missing marker had the same time and status, and subtracted the iid terms of different subjects; now different kept rows are an error (D1465) | high | 1.19.0 | 1.44.3 | independent review |
+| TS13 | `multiclassRoc` with a score column per class: a null score became 0, and a row with a missing score in any column was dropped from every pair (pROC drops it only from the curves of that column) | high | 1.35.0 | 1.44.3 | independent review |
+| TS12 | `rocTest` (paired DeLong and bootstrap), `covRoc` and `powerRocTest` of two curves of one response used the curves as they were when the labels of their kept rows formed the same sequence, even if different rows were missing (one missing value in each predictor within a run of one class): different subjects were paired; now the curves are rebuilt on the common rows, as R's roc.test (D1464 for powerRocTest) | high | 1.28.0 | 1.44.3 | independent review |
 | TS11 | Options given as null in the post hoc tests, `pAdjust`, `free1way`, `grubbsTest` and the effect sizes (`n`, `mu`, `B`, `nperm`, `type`, logical options such as `poolSd` and `paired`, `pAdjustMethod`) became their defaults silently; null is now an error as R's NA | medium | 0.5.0 | 1.44.3 | independent review |
 | TS10 | `free1way` did not drop the rows with a missing value consistently: a NaN group label or a missing block became a level of its own, a missing `event` was taken as a censoring, a missing weight was an error, and `nbins` took its quantiles also from rows dropped afterwards; now such rows are dropped once, before the classes, as R does | high | 1.33.0 | 1.44.3 | independent review |
 | TS9 | `fisherTest` with a vector (not a table) failed with "all entries of the table are zero"; now R's "if 'x' is not a matrix, 'y' must be given" | low | 0.5.0 | 1.44.3 | independent review |

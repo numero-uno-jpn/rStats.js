@@ -67,8 +67,10 @@ export interface HTest {
 }
 
 /** Like R's match.arg, abbreviations ("two", "l", "g") are also accepted */
-export function matchAlternative(a: string | undefined): Alternative {
+export function matchAlternative(a: string | null | undefined): Alternative {
   if (a === undefined) return "two.sided";
+  // 1.44.3 (W6): null is R's NA, an error naming the option as rejectNullOptions's (before: a raw TypeError on .length)
+  if (a === null) throw new RangeError("'arg' must be NULL or a character vector: 'alternative' is null");
   const all: Alternative[] = ["two.sided", "less", "greater"];
   const hit = all.filter((v) => v.startsWith(a));
   if (a.length === 0 || hit.length !== 1) throw new RangeError(`invalid alternative "${a}" (expected "two.sided", "less" or "greater")`);

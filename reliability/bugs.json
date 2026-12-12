@@ -1200,6 +1200,46 @@
    "area": "tests",
    "en": "Options given as null in the post hoc tests, `pAdjust`, `free1way`, `grubbsTest` and the effect sizes (`n`, `mu`, `B`, `nperm`, `type`, logical options such as `poolSd` and `paired`, `pAdjustMethod`) became their defaults silently; null is now an error as R's NA",
    "ja": "事後検定・`pAdjust`・`free1way`・`grubbsTest`・効果量で null を渡した選択肢 (`n`・`mu`・`B`・`nperm`・`type`、`poolSd`・`paired` などの論理値、`pAdjustMethod`) が黙って既定値になった。今は R の NA と同じくエラー"
+  },
+  {
+   "id": "TS12",
+   "since": "1.28.0",
+   "fixed": "1.44.3",
+   "severity": "high",
+   "foundBy": "review",
+   "area": "tests",
+   "en": "`rocTest` (paired DeLong and bootstrap), `covRoc` and `powerRocTest` of two curves of one response used the curves as they were when the labels of their kept rows formed the same sequence, even if different rows were missing (one missing value in each predictor within a run of one class): different subjects were paired; now the curves are rebuilt on the common rows, as R's roc.test (D1464 for powerRocTest)",
+   "ja": "1 つの応答の 2 本の曲線について、残した行のラベルの並びが同じなら、欠損の行が違っても (同じ群の続きの中で各予測変数に 1 つずつ欠損)、`rocTest` (対応のある DeLong・bootstrap)・`covRoc`・`powerRocTest` が曲線をそのまま使い、違う対象どうしを対にした。今は R の roc.test と同じく共通の行で作り直す (powerRocTest は D1464)"
+  },
+  {
+   "id": "TS13",
+   "since": "1.35.0",
+   "fixed": "1.44.3",
+   "severity": "high",
+   "foundBy": "review",
+   "area": "tests",
+   "en": "`multiclassRoc` with a score column per class: a null score became 0, and a row with a missing score in any column was dropped from every pair (pROC drops it only from the curves of that column)",
+   "ja": "クラスごとのスコアの列を渡した `multiclassRoc` で、null のスコアが 0 になり、どれか 1 列に欠損のある行を全部の対から落とした (pROC はその列を使う曲線からだけ落とす)"
+  },
+  {
+   "id": "TS14",
+   "since": "1.19.0",
+   "fixed": "1.44.3",
+   "severity": "high",
+   "foundBy": "review",
+   "area": "tests",
+   "en": "`timeROCCompare` and `timeROCAucDiff` took two fits as of the same subjects when the rows they dropped for a missing marker had the same time and status, and subtracted the iid terms of different subjects; now different kept rows are an error (D1465)",
+   "ja": "`timeROCCompare`・`timeROCAucDiff` が、マーカーの欠損で落とした行の時刻と状態が同じなら 2 つの当てはめを同じ対象と見なし、違う対象の iid の項を引き算した。今は残した行が違えばエラー (D1465)"
+  },
+  {
+   "id": "TS15",
+   "since": "1.19.0",
+   "fixed": "1.44.3",
+   "severity": "medium",
+   "foundBy": "review",
+   "area": "tests",
+   "en": "Options given as null in the ROC functions (`correct`, `confLevel`, `bootN`, `bootStratified`, `bestWeights`, `n` of `smoothRoc`, `iid`, `cause`, `level` of timeROC and others) became their defaults silently; a null choice (`method`, `alternative`, `focus`) failed with a raw TypeError in the shared helpers; now each is an error naming the option",
+   "ja": "ROC の関数で null を渡した選択肢 (`correct`・`confLevel`・`bootN`・`bootStratified`・`bestWeights`・`smoothRoc` の `n`・timeROC の `iid`・`cause`・`level` など) が黙って既定値になり、文字列の選択肢 (`method`・`alternative`・`focus`) の null は共通の補助関数で素の TypeError になった。今はどれも選択肢の名前を言うエラー"
   }
  ]
 }

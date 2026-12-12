@@ -5,7 +5,8 @@
 // sections 4, 5 and "1.35.0"; no ported code).
 
 // generated: na-normalize.mjs (import)
-import { naNumbers, naOptions } from "../internal/missing.js";
+import { naNumber, naNumbers, naOptions } from "../internal/missing.js";
+import { rejectNullOptions } from "../internal/missing.js";
 import { quantile } from "../descriptive/quantile.js";
 import { reported, unreported, Warnings } from "../internal/warnings.js";
 import { unifIndex } from "../random/rng.js";
@@ -117,11 +118,14 @@ export function ciCoords(curve: RocResult, x: number | readonly number[] | "best
   const ret = options.ret === undefined ? (["threshold", "specificity", "sensitivity"] as CiCoordsRet[]) : Array.from(options.ret);
   if (ret.length === 0) throw new RangeError("'ret' must name at least one coordinate");
   for (const r of ret) if (!RETS.includes(r)) throw new RangeError(`unknown coordinate in 'ret': ${String(r)}`);
-  const policy = matchChoice(options.bestPolicy, ["stop", "omit", "random"] as const);
-  const confLevel = options.confLevel ?? 0.95;
+  // 1.44.3 (W5, W6): a null bestPolicy or bootStratified is an error, a null confLevel or bootN a missing value (an
+  // error in the checks), not the default
+  const policy = matchChoice(options.bestPolicy, ["stop", "omit", "random"] as const, "bestPolicy");
+  const confLevel = naNumber(options.confLevel) ?? 0.95;
   checkConfLevel(confLevel);
-  const bootN = options.bootN ?? 2000;
+  const bootN = naNumber(options.bootN) ?? 2000;
   checkBootN(bootN);
+  rejectNullOptions(options, ["bootStratified"]);
   const stratified = options.bootStratified ?? true;
   if (typeof stratified !== "boolean") throw new TypeError("'bootStratified' must be true or false");
   const best = x === "best";

@@ -13,6 +13,7 @@
 // data order within ties, which is not followed here.
 // generated: na-normalize.mjs (import)
 import { naNumber, naNumbers, naOptions } from "../internal/missing.js";
+import { rejectNullOptions } from "../internal/missing.js";
 import { pnorm, qnorm, pnorm1, qnorm1 } from "../distributions/normal.js";
 import { pbvnorm } from "../distributions/bvnorm.js";
 import { quantile } from "../descriptive/quantile.js";
@@ -116,8 +117,8 @@ interface TimeROCCommon {
   tp?: number[][];
   /** R's warnings: always an empty array (timeROC gives none; experiments/tdroc119-edge.json, check134-C2-roc.json). */
   warnings: string[];
-  /** The times and event indicators of the subjects: `timeROCCompare` checks that two fits come from the same subjects. R has no such element. */
-  timeRocData?: { time: readonly number[]; delta: readonly number[] };
+  /** The times and event indicators of the subjects and the rows kept (their indices in the input): `timeROCCompare` checks that two fits come from the same subjects. R has no such element. */
+  timeRocData?: { time: readonly number[]; delta: readonly number[]; kept?: readonly number[] };
 }
 
 /**
@@ -179,7 +180,7 @@ export interface TimeROCCompetingResult extends TimeROCCommon {
 export type TimeROCResult = TimeROCSingleResult | TimeROCCompetingResult;
 
 /** What compare needs to check that two fits come from the same subjects (the field timeRocData), if a fit has it */
-const fitData = (r: TimeROCResult): { time: readonly number[]; delta: readonly number[] } | undefined => {
+const fitData = (r: TimeROCResult): { time: readonly number[]; delta: readonly number[]; kept?: readonly number[] } | undefined => {
   const d = typeof r === "object" && r !== null ? r.timeRocData : undefined;
   return typeof d === "object" && d !== null ? d : undefined;
 };
@@ -593,6 +594,8 @@ function aalenWeights(data: Data, Z: number[][], times: readonly number[]): Cond
 
 interface Prepared {
   data: Data;
+  /** The rows kept (indices in the input) */
+  kept: number[];
   cause: number;
   competing: boolean;
   times: number[];
@@ -611,7 +614,9 @@ function prepareFit(time: readonly number[], delta: readonly number[], marker: r
   const otherMarkers = options.otherMarkers === undefined ? undefined : keep.map((i) => options.otherMarkers![i]!);
   const times = checkVector(options.times ?? [], "times");
   if (times.length === 0) throw new RangeError("'times' must have at least one time");
-  const cause = options.cause ?? 1;
+  // 1.44.3 (W5): a null cause is a missing value (an error below) and a null weighting an error, not the defaults
+  rejectNullOptions(options, [], ["weighting"]);
+  const cause = naNumber(options.cause) ?? 1;
   if (!Number.isInteger(cause) || cause <= 0) throw new RangeError("'cause' must be a positive integer");
   const weighting = options.weighting ?? "marginal";
   if (!["marginal", "cox", "aalen"].includes(weighting)) throw new RangeError(`'weighting' must be "marginal", "cox" or "aalen"`);
@@ -622,7 +627,7 @@ function prepareFit(time: readonly number[], delta: readonly number[], marker: r
     const Z = covariates(data, otherMarkers);
     cond = weighting === "cox" ? coxWeights(data, Z, times) : aalenWeights(data, Z, times);
   }
-  return { data, cause, competing, times, weighting, cond };
+  return { data, kept: keep, cause, competing, times, weighting, cond };
 }
 
 function atTimes(p: Prepared): AtTime[] {
@@ -704,6 +709,8 @@ export function timeROC(time: readonly number[], delta: readonly number[], marke
   delta = naNumbers(delta); // generated: na-normalize.mjs
   marker = naNumbers(marker); // generated: na-normalize.mjs
   options = naOptions(options, ["times", "otherMarkers"]); // generated: na-normalize.mjs
+  // 1.44.3 (W5): a null iid or roc is R's NA, an error (before: the default)
+  rejectNullOptions(options, ["iid", "roc"]);
   const p = prepareFit(time, delta, marker, options, "timeROC");
   const iid = options.iid ?? false;
   if (iid && p.weighting !== "marginal") throw new RangeError("weighting must be marginal for computing the iid representation (as R)");
@@ -747,7 +754,7 @@ export function timeROC(time: readonly number[], delta: readonly number[], marke
       ...(iid ? { inference: { iid1: r1.map((r) => sorted(data, r.inf)), sd1: r1.map((r) => sdOver(r.inf)), iid2: r2.map((r) => sorted(data, r.inf)), sd2: r2.map((r) => sdOver(r.inf)) } } : {}),
     };
   }
-  result.timeRocData = { time: data.time, delta: data.delta };
+  result.timeRocData = { time: data.time, delta: data.delta, kept: p.kept };
   return result;
 }
 
@@ -853,9 +860,10 @@ function intervals(list: readonly { auc: number[]; iid: number[][]; sd: number[]
  */
 export function timeROCConfint(fit: TimeROCResult, options: TimeROCConfintOptions = {}): TimeROCConfintResult {
   checkOptions(options, TIME_ROCCONFINT_KEYS, "timeROCConfint"); // generated: option-keys.mjs
-  const level = options.level ?? 0.95;
+  // 1.44.3 (W5): a null level or nSim is a missing value, an error below (before: the default)
+  const level = naNumber(options.level) ?? 0.95;
   if (!(level > 0 && level < 1)) throw new RangeError("'level' must be in (0, 1)");
-  const nSim = options.nSim ?? 2000;
+  const nSim = naNumber(options.nSim) ?? 2000;
   if (!Number.isInteger(nSim) || nSim < 1) throw new RangeError("'nSim' must be a positive integer");
   const a1 = iidOf(fit, 1);
   if (!fit.competingRisks) return { times: fit.times, level, auc: intervals([a1], level, nSim)[0]!, warnings: [...fit.warnings] };
@@ -947,6 +955,8 @@ function comparison(x: { auc: number[]; iid: number[][] }, y: { auc: number[]; i
  */
 export function timeROCCompare(x: TimeROCResult, y: TimeROCResult, options: TimeROCCompareOptions = {}): TimeROCCompareResult {
   checkOptions(options, TIME_ROCCOMPARE_KEYS, "timeROCCompare"); // generated: option-keys.mjs
+  // 1.44.3 (W5): a null adjusted is R's NA, an error (before: false)
+  rejectNullOptions(options, ["adjusted"]);
   const adjusted = options.adjusted ?? false;
   const dx = fitData(x);
   const dy = fitData(y);
@@ -955,6 +965,10 @@ export function timeROCCompare(x: TimeROCResult, y: TimeROCResult, options: Time
   if (x.n !== y.n || x.times.length !== y.times.length || x.times.some((t, j) => t !== y.times[j]) || x.competingRisks !== y.competingRisks
     || (dx && dy && (dx.time.some((t, i) => t !== dy.time[i]) || dx.delta.some((t, i) => t !== dy.delta[i]))))
     throw new RangeError("the two fits must come from the same subjects and times");
+  // 1.44.3 (W4): the same rows kept, not only equal (time, delta): markers missing at different rows of equal times
+  // would subtract the iid of different subjects (R's compare does so silently; the iid cannot be rebuilt here)
+  if (dx?.kept && dy?.kept && (dx.kept.length !== dy.kept.length || dx.kept.some((k, i) => k !== dy.kept![i])))
+    throw new RangeError("the two fits dropped different subjects with missing values: fit both on the subjects with both markers");
   if (!x.competingRisks) return { times: x.times, auc: comparison(iidOf(x, 1), iidOf(y, 1), adjusted), warnings: [...new Set([...x.warnings, ...y.warnings])] };
   return { times: x.times, auc1: comparison(iidOf(x, 1), iidOf(y, 1), adjusted), auc2: comparison(iidOf(x, 2), iidOf(y, 2), adjusted),
     warnings: [...new Set([...x.warnings, ...y.warnings])] };
@@ -1259,6 +1273,8 @@ export function seSpPPVNPV(cutpoint: number, time: readonly number[], delta: rea
   marker = naNumbers(marker); // generated: na-normalize.mjs
   options = naOptions(options, ["times", "otherMarkers"]); // generated: na-normalize.mjs
   if (typeof cutpoint !== "number" || Number.isNaN(cutpoint)) throw new RangeError("'cutpoint' must be a number");
+  // 1.44.3 (W5): a null iid is R's NA, an error (before: false)
+  rejectNullOptions(options, ["iid"]);
   const p = prepareFit(time, delta, marker, options, "seSpPPVNPV");
   const iid = options.iid ?? false;
   if (iid && p.weighting !== "marginal") throw new RangeError("weighting must be marginal for computing the iid representation (as R)");
@@ -1369,11 +1385,12 @@ export interface TimeROCAucCurveResult {
  */
 export function timeROCAucCurve(fit: TimeROCResult, options: TimeROCAucCurveOptions = {}): TimeROCAucCurveResult {
   checkOptions(options, TIME_ROCAUC_CURVE_KEYS, "timeROCAucCurve"); // generated: option-keys.mjs
-  const which = options.fp ?? 2;
+  // 1.44.3 (W5): a null fp, level or nSim is a missing value, an error below (before: the default)
+  const which = naNumber(options.fp) ?? 2;
   if (which !== 1 && which !== 2) throw new RangeError("'fp' must be 1 or 2");
-  const level = options.level ?? 0.95;
+  const level = naNumber(options.level) ?? 0.95;
   if (!(level > 0 && level < 1)) throw new RangeError("'level' must be in (0, 1)");
-  const nSim = options.nSim ?? 2000;
+  const nSim = naNumber(options.nSim) ?? 2000;
   if (!Number.isInteger(nSim) || nSim < 1) throw new RangeError("'nSim' must be a positive integer");
   const a = iidOf(fit, which);
   const iv = intervals([a], level, nSim)[0]!;
@@ -1416,9 +1433,10 @@ export interface TimeROCAucDiffResult {
  */
 export function timeROCAucDiff(x: TimeROCResult, y: TimeROCResult, options: Omit<TimeROCAucCurveOptions, "nSim"> = {}): TimeROCAucDiffResult {
   checkOptions(options, TIME_ROCAUC_DIFF_KEYS, "timeROCAucDiff"); // generated: option-keys.mjs
-  const which = options.fp ?? 2;
+  // 1.44.3 (W5): a null fp or level is a missing value, an error below (before: the default)
+  const which = naNumber(options.fp) ?? 2;
   if (which !== 1 && which !== 2) throw new RangeError("'fp' must be 1 or 2");
-  const level = options.level ?? 0.95;
+  const level = naNumber(options.level) ?? 0.95;
   if (!(level > 0 && level < 1)) throw new RangeError("'level' must be in (0, 1)");
   timeROCCompare(x, y);
   const a = iidOf(x, which);
@@ -1614,6 +1632,8 @@ export function survivalROC(time: readonly number[], status: readonly number[], 
   marker = naNumbers(marker); // generated: na-normalize.mjs
   options = naOptions(options, ["cutValues"]); // generated: na-normalize.mjs
   if (options === null || typeof options !== "object") throw new TypeError("survivalROC: 'options' with 'predictTime' is required");
+  // 1.44.3 (W5): a null method is an error (before: the default)
+  rejectNullOptions(options, [], ["method"]);
   const method = options.method ?? (options.span !== undefined || options.lambda !== undefined ? "NNE" : "KM");
   if (method !== "KM" && method !== "NNE") throw new RangeError(`'method' must be "KM" or "NNE"`);
   if (method === "NNE") {

@@ -14,7 +14,7 @@
 // Zero cells give what the formulas give (Inf, 0 and NaN limits), as epiR; no correction is added.
 
 // generated: na-normalize.mjs (import)
-import { naNumbers } from "../internal/missing.js";
+import { naNumber, naNumbers } from "../internal/missing.js";
 import { qnorm } from "../distributions/normal.js";
 import { reported, unreported } from "../internal/warnings.js";
 import { binomCI } from "./binomCI.js";
@@ -133,8 +133,9 @@ export interface DiagnosticTestsResult {
 export function diagnosticTests(table: readonly (readonly number[])[], options: DiagnosticTestsOptions = {}): DiagnosticTestsResult {
   checkOptions(options, DIAGNOSTIC_TESTS_KEYS, "diagnosticTests"); // generated: option-keys.mjs
   table = naNumbers(table); // generated: na-normalize.mjs
-  const method = matchChoice(options.method, ["exact", "wilson", "jeffreys"] as const);
-  const confLevel = options.confLevel ?? 0.95;
+  // 1.44.3 (W5, W6): a null method is an error, a null confLevel a missing value (an error in the check), not the default
+  const method = matchChoice(options.method, ["exact", "wilson", "jeffreys"] as const, "method");
+  const confLevel = naNumber(options.confLevel) ?? 0.95;
   checkConfLevelOpen(confLevel);
   if (!Array.isArray(table) || table.length !== 2 || table.some((r) => !(Array.isArray(r) || ArrayBuffer.isView(r)) || (r as ArrayLike<number>).length !== 2)) {
     throw new TypeError("'table' must be a 2 x 2 table (an array of two rows of two counts)");
