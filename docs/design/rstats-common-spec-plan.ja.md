@@ -656,7 +656,7 @@ tTest の仕様は初期サンプルであり、すべての境界条件・メ�
 
 `scripts/rstats-cs/check-exports.mjs` を追加した。package.json の `exports` に記載された型宣言エントリから対応する `src` のエントリポイントを特定し、TypeScript Compiler API で各モジュールの export symbol を解決する。カタログに登録された関数名が、少なくとも1つの公開エントリポイントから実行時値として export されていることを検査する。
 
-この段階では名前と公開到達性だけを照合する。引数の型・順序、overload、options のキーと既定値、戻り値フィールドの一致はまだ保証しない。型だけの export を関数として誤認しないよう、alias 解決後に value symbol であることを確認する。package.json の公開 export を起点とするため、内部モジュールに存在するだけの関数は合格しない。
+照合対象は公開到達性に加えて、overload 数、各 overload の引数数・名前・位置・必須/任意の別まで拡張した。型だけの export を関数として誤認しないよう、alias 解決後に value symbol であることを確認する。package.json の公開 export を起点とするため、内部モジュールに存在するだけの関数は合格しない。
 
 `npm run spec:validate` にこの照合を組み込んだ。TypeScript は既存の開発依存を利用し、新たな依存は追加していない。CI・ローカルでの実行結果は未確認であり、最後の一括検証で確認する。
 
