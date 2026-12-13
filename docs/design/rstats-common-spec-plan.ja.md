@@ -843,3 +843,9 @@ option descriptor の `requires` が参照する引数 ID を、同じ overload 
 ### A.36 accepted value / UI choice の重複拒否
 
 function schema の `acceptedValues`、`acceptedTypes`、interface control の `options` に `uniqueItems` を設定した。意味上集合として扱う値に重複があると UI 表示や適合判定が曖昧になるためである。Ajv 回帰プローブでは tTest の acceptedValues に重複値を追加した文書が拒否されることを確認対象に加えた。
+
+### A.37 vector / matrix の要素形状照合
+
+TypeScript checker に、共通型 ID が明確な vector / matrix の構造照合を追加した。数値・整数・文字列・boolean vector は配列/tuple の要素型を確認し、数値 vector では JavaScript numeric typed arrays も許容する。matrix と integer-matrix は二次元配列の行要素型を確認する。これにより GLM の係数・予測値・警告・formula metadata、tTest の信頼区間、GLM の `usedRows` などの形状を静的に照合する。
+
+整数 vector/matrix は TypeScript 上では number 配列として表現されるため、整数値であること自体は保証しない。意味的な型や特殊な container、scalar/vector union は引き続き自動推測しない。計算や値の検査は行わない。
