@@ -105,6 +105,13 @@
       "area": "descriptive",
       "spec": "functions/descriptive/diff.json",
       "status": "draft"
+    },
+    {
+      "id": "rstats.descriptive.quantile",
+      "name": "quantile",
+      "area": "descriptive",
+      "spec": "functions/descriptive/quantile.json",
+      "status": "draft"
     }
   ]
 }
