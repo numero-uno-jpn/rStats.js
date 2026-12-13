@@ -787,3 +787,13 @@ TypeScript API checker は `implementations.typescript.source` を TypeScript Pr
 ### A.29 public entry point と実装 symbol の同一性
 
 実装ソースが宣言 symbol を export するだけでなく、package entry point の public export が同じ TypeScript symbol に解決されることも確認する。名前が偶然一致する別関数や、誤った実装ファイルへの参照を検出する。
+
+### A.30 result field の optionality と条件式の保守的処理
+
+result field schema に任意の boolean `required` を追加し、TypeScript API checker が指定された場合に property の optionality と照合する。tTest の継承 result type で optional な `parameterName`、`estimateNames`、`nullValueName`、GLM の `naAction` と `formulaInfo` を明示した。
+
+GLM result contract には TypeScript の公開 result interface に存在する `usedRows`、`inputRowCount`、`fitOptions` も追加し、`boolean-vector` を共通型として登録した。これらは計算を追加するものではなく、返却フィールドの記述を型定義に合わせる変更である。
+
+また、checker は `overload == name` 以外の `conditional` を無条件として誤処理しない。未対応条件は評価せず、その field の自動照合をスキップする。条件式の意味を推測して誤検出するよりも、未対応範囲を明示する方針とした。Ajv 回帰プローブには result field の `required` が boolean 以外なら拒否するケースを追加した。
+
+未実行検証のまま。最終一括検証まで Actions は起動しない。
