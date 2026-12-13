@@ -210,6 +210,16 @@
       "id": "boolean-vector",
       "kind": "vector",
       "description": "A one-dimensional sequence of boolean values."
+    },
+    {
+      "id": "p-adjust-method",
+      "kind": "semantic",
+      "description": "One of the supported p-value adjustment methods: holm, hochberg, hommel, bonferroni, BH, BY, fdr, or none; unambiguous abbreviations are accepted."
+    },
+    {
+      "id": "p-adjust-options-or-method",
+      "kind": "semantic",
+      "description": "Either the pAdjust options record or a method name string passed directly."
     }
   ]
 }
