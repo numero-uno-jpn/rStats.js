@@ -114,6 +114,18 @@ try {
       } else {
         console.log("PASS function: rejects invalid option required-flag types");
       }
+
+      const invalidAcceptedValue = JSON.parse(await readFile(validData, "utf8"));
+      invalidAcceptedValue.contract.overloads[0].arguments.find((arg) => arg.id === "options").options[0].acceptedValues = [42];
+      const invalidAcceptedValuePath = join(temporaryDirectory, "function.invalid-accepted-value.json");
+      await writeFile(invalidAcceptedValuePath, JSON.stringify(invalidAcceptedValue, null, 2) + "\n");
+      const invalidAcceptedValueResult = validate(schema, invalidAcceptedValuePath);
+      if (invalidAcceptedValueResult.status === 0) {
+        failures += 1;
+        console.error("FAIL function: schema accepted a non-string accepted-value entry");
+      } else {
+        console.log("PASS function: rejects non-string accepted-value entries");
+      }
     }
   }
 } finally {
