@@ -161,7 +161,8 @@ try {
       for (const option of options ?? []) {
         const optionPath = `${prefix}.${option.id}`;
         validControlArguments.add(optionPath);
-        optionDescriptors.set(optionPath, option);
+        if (!optionDescriptors.has(optionPath)) optionDescriptors.set(optionPath, []);
+        optionDescriptors.get(optionPath).push(option);
         addControlOptions(option.options, optionPath);
       }
     };
@@ -178,13 +179,17 @@ try {
         fail(`${entry.spec}: interface control references unknown argument or option "${control.argument}"`);
         continue;
       }
-      const option = optionDescriptors.get(control.argument);
-      if (Array.isArray(control.options) && Array.isArray(option?.acceptedValues)) {
-        const uiValues = control.options;
-        const acceptedValues = option.acceptedValues;
-        if (uiValues.length !== acceptedValues.length ||
-            uiValues.some((value, index) => value !== acceptedValues[index])) {
-          fail(`${entry.spec}: interface choices for "${control.argument}" differ from its acceptedValues contract`);
+      const descriptors = optionDescriptors.get(control.argument) ?? [];
+      if (Array.isArray(control.options)) {
+        for (const option of descriptors) {
+          if (!Array.isArray(option.acceptedValues)) continue;
+          const uiValues = control.options;
+          const acceptedValues = option.acceptedValues;
+          if (uiValues.length !== acceptedValues.length ||
+              uiValues.some((value, index) => value !== acceptedValues[index])) {
+            fail(`${entry.spec}: interface choices for "${control.argument}" differ from its acceptedValues contract in at least one overload`);
+            break;
+          }
         }
       }
     }
