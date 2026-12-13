@@ -147,6 +147,10 @@ function arrayElementCategories(type) {
 }
 
 function vectorMemberMatches(type, expectedCategory, expectedLength) {
+  if ((type.flags & ts.TypeFlags.Union) !== 0) {
+    const constituents = type.types.filter((member) => (member.flags & (ts.TypeFlags.Undefined | ts.TypeFlags.Null | ts.TypeFlags.Void)) === 0);
+    return constituents.length > 0 && constituents.every((member) => vectorMemberMatches(member, expectedCategory, expectedLength));
+  }
   const categories = arrayElementCategories(type);
   if (categories) {
     if (expectedLength !== undefined && (!checker.isTupleType(type) || categories.length !== expectedLength)) return false;
