@@ -57,7 +57,7 @@ Metro Interstate Traffic Volume は UCI のカタログ上のインスタンス�
 
 ```sh
 python scripts/curate-uci-datasets.py
-python scripts/generate-synthetic-datasets.py
+python scripts/generate-synthetic-datasets.py\npython scripts/verify-synthetic-datasets.py
 ```
 
 GitHub Actions も両スクリプトを実行し、データファイル・metadata・NOTICE・catalog.json を更新します。UCI データには元ファイルと収録ファイルの SHA-256、合成データには固定シード・生成条件・収録ファイルの SHA-256 を記録します。
