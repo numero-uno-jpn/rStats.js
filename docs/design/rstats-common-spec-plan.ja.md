@@ -667,3 +667,12 @@ tTest の仕様は初期サンプルであり、すべての境界条件・メ�
 1. この回帰テストを含む `npm run spec:validate` の CI 実行結果を確認する。
 2. TypeScript Compiler API を使い、対象関数の公開 export・引数順・options キー・既定値と仕様を照合する。
 3. 条件式 DSL の lexer/parser を独立実装し、許可リスト外の識別子・関数呼び出し・プロパティアクセスを拒否する。
+
+
+### A.9 TypeScript options-property comparison
+
+The TypeScript Compiler API checker now inspects each overload's `options` parameter when the contract describes its properties (either as an `options` array or a `properties` map). It compares the property-name set and required/optional status. For contract types `number`, `integer`, `boolean`, and `string`, it also compares the corresponding TypeScript primitive category; `integer` is treated as a TypeScript `number` because TypeScript has no distinct integer primitive.
+
+This is deliberately conservative. Semantic contract types (for example, family names, alternatives, vectors, matrices, and structured family specifications) are not inferred from TypeScript declarations. Accepted-value sets, numeric constraints, defaults, nested union branches, and result-field shapes remain separate checks. In particular, defaults must be sourced from explicit contract evidence and implementation behavior, not guessed from a TypeScript optional property. The checker reports mismatches; it does not modify runtime code or perform statistical calculations.
+
+Validation remains deferred to the final batch run, as requested; no GitHub Actions workflow has been started.
