@@ -64,6 +64,8 @@ export function sampleInt(n: number, options: SampleOptions = {}): number[] {
 function sampleInt1(n: number, options: SampleOptions): number[] {
   if (!Number.isFinite(n) || n < 0 || n > 4.5e15) throw new RangeError("n must be a non-negative number up to 4.5e15");
   n = Math.trunc(n);
+  // 1.44.3 (GLM random G1): a missing-value replace is R's NA, an error, not the default false
+  if (options.replace !== undefined && (options.replace === null || Number.isNaN(options.replace))) throw new RangeError("invalid 'replace' argument");
   const { replace = false, prob } = options;
   const sizeGiven = options.size !== undefined;
   const size = sizeGiven ? options.size! : n;

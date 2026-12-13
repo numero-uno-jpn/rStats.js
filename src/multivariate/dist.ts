@@ -75,12 +75,14 @@ function inputMatrix(input: unknown): { rows: number[][]; labels: string[] | nul
     if (input.length === 0) throw new RangeError("x must be a non-empty matrix or vector");
     if (!Array.isArray(input[0])) {
       const rows = input.map((v) => [coerce(v)]);
-      return { rows, labels: null, warning: input.some((v) => typeof v === "string") };
+      // 1.44.3 (GLM multivariate H5): warn only when a string does not coerce to a number
+      return { rows, labels: null, warning: input.some((v) => typeof v === "string" && Number.isNaN(coerce(v))) };
     }
     const raw = input as unknown[][];
     const width = raw[0]!.length;
     if (raw.some((r) => r.length !== width)) throw new RangeError("inconsistent number of columns");
-    const warning = raw.some((r) => r.some((v) => typeof v === "string"));
+    // 1.44.3 (GLM multivariate H5): warn only when a string does not coerce to a number
+    const warning = raw.some((r) => r.some((v) => typeof v === "string" && Number.isNaN(coerce(v))));
     return { rows: raw.map((r) => r.map(coerce)), labels: null, warning };
   }
   if (typeof input === "object" && input !== null) {
@@ -89,7 +91,8 @@ function inputMatrix(input: unknown): { rows: number[][]; labels: string[] | nul
     const n = columns[0]![1].length;
     if (columns.some(([, v]) => v.length !== n)) throw new RangeError("columns must have equal lengths");
     const rows = Array.from({ length: n }, (_, i) => columns.map(([, v]) => coerce(v[i])));
-    return { rows, labels: null, warning: columns.some(([, v]) => Array.from(v).some((x) => typeof x === "string")) };
+    // 1.44.3 (GLM multivariate H5): warn only when a string does not coerce to a number
+    return { rows, labels: null, warning: columns.some(([, v]) => Array.from(v).some((x) => typeof x === "string" && Number.isNaN(coerce(x)))) };
   }
   throw new TypeError("x must be a numeric vector, matrix, or data frame");
 }
@@ -98,7 +101,8 @@ function coerce(value: unknown): number {
   if (value === null || value === undefined) return NaN;
   if (typeof value === "boolean") return value ? 1 : 0;
   if (typeof value === "number") return value;
-  if (typeof value === "string") return value.trim() === "" ? 0 : Number(value);
+  // 1.44.3 (GLM multivariate G4): R's numeric coercion of "" (or whitespace-only) is NA, not 0
+  if (typeof value === "string") return value.trim() === "" ? NaN : Number(value);
   return Number(value);
 }
 

@@ -13,7 +13,7 @@
 //   noncentral t at the observed noncentrality) and its standard error.
 
 // generated: na-normalize.mjs (import)
-import { naNumbers, naOptions } from "../internal/missing.js";
+import { naNumber, naNumbers, naOptions } from "../internal/missing.js";
 import { qnorm } from "../distributions/normal.js";
 import { pt, pt1, qt, qt1 } from "../distributions/t.js";
 import { completePairs, dropNaN, ldexp, ldexpWide, mean, scaleToUnit, variance } from "../internal/summary.js";
@@ -381,9 +381,11 @@ export function settingsOf(options: TTOSTOptions): Settings & { hypothesis: "EQU
   const smdBounds = matchChoice(options.eqboundType, ["raw", "SMD"] as const) === "SMD";
   const smdCi = matchChoice(options.smdCi, ["nct", "goulet", "t", "z"] as const);
   const glass = options.glass === undefined ? undefined : matchChoice(options.glass, ["glass1", "glass2"] as const);
-  const alpha = options.alpha ?? 0.05;
+  // 1.44.3 (Y4): null numbers are missing values (the errors of NaN below), not the defaults (null logicals already
+  // fail in flag)
+  const alpha = naNumber(options.alpha) ?? 0.05;
   if (!(typeof alpha === "number" && alpha > 0 && alpha < 0.5)) throw new RangeError("'alpha' must be a single number in (0, 0.5)");
-  const mu = options.mu ?? 0;
+  const mu = naNumber(options.mu) ?? 0;
   if (!(typeof mu === "number" && Number.isFinite(mu))) throw new RangeError("'mu' must be a finite number");
   const flag = (v: boolean | undefined, name: string, def: boolean): boolean => {
     if (v !== undefined && typeof v !== "boolean") throw new TypeError(`'${name}' must be true or false`);
@@ -424,6 +426,13 @@ function tostCore(
 ): TTOSTResult {
   const { alpha, hypothesis } = s;
   const smd = standardised(m, s);
+  // 1.44.3 (Y3): a paired standardised difference whose standard error or interval needs the undefined correlation of
+  // the pairs (a constant sample) says so, as its estimate is finite
+  if (m.design === "paired" && Number.isNaN(m.oneMinusR) && !Number.isNaN(smd.estimate) && [smd.se, ...smd.confInt].some(Number.isNaN)) {
+    warnings.push(
+      "the standard error and interval of the standardised difference are NaN: the correlation of the pairs is undefined where x or y is constant",
+    );
+  }
   const dDenom = ldexp(smd.denom, kS);
   const raw: [number, number] = s.smdBounds ? [given[0] * dDenom, given[1] * dDenom] : given;
   // each bound as a value of moderate size times 2^kb (the SMD bounds times the denominator, in the SDs' units kS)
@@ -510,8 +519,9 @@ function tostCore(
  * @returns See {@link TTOSTResult}.
  * @throws TypeError without bounds, for options of the wrong type, or for samples that are not arrays of numbers
  *   (strings or booleans in them; `null` and `undefined` are missing values, as NaN); RangeError for infinite values, alpha outside (0, 0.5), bounds that are not finite or
- *   in the wrong order, an unknown choice, or fewer than 2 observations in a sample; Error where the t test has too
- *   few observations or the data are essentially constant.
+ *   in the wrong order, an unknown choice, fewer than 2 observations in a sample, or `rmCorrection` with paired samples
+ *   where x or y is constant (the correlation of the pairs is undefined; without it the warning "the standard deviation
+ *   is zero", as TOSTER's); Error where the t test has too few observations or the data are essentially constant.
  *
  * @example
  * ```ts
@@ -545,6 +555,7 @@ export function tTOST(x: Sample, y?: Sample, options: TTOSTOptions = {}): TTOSTR
   let k: number;
   let effect: number;
   let se: number;
+  const pairWarnings: string[] = [];
   if (oneSample) {
     const sc = scaleToUnit([dropNaN(Array.from(x))]);
     k = sc.k;
@@ -569,6 +580,19 @@ export function tTOST(x: Sample, y?: Sample, options: TTOSTOptions = {}): TTOSTR
     effect = mean(d) - ldexp(mu, -k);
     se = Math.sqrt(vd / d.length);
     m = { design: "paired", n: d.length, delta: mean(a) - mean(b) - ldexp(mu, -k), s1, s2, sdif, oneMinusR };
+    // 1.44.3 (Y3): where x or y is constant, the correlation of the pairs (1 - r: 0/0) is undefined. TOSTER warns as
+    // cor() does and stops (its SMD row is NA where it does not); here the correction that needs r is an error that
+    // says so (before: the root finder's "lower < upper is not fulfilled"), and the standardised difference without it
+    // is kept, with a warning where its standard error and interval need r (the goulet, t and z intervals)
+    const constant = (v: readonly number[]): boolean => v.every((u) => u === v[0]);
+    if (constant(a) || constant(b)) {
+      if (s.rmCorrection && s.glass === undefined) {
+        throw new RangeError(
+          "the correlation of the pairs is undefined (x or y is constant: the standard deviation is zero), so the repeated-measures correction (rmCorrection) cannot be computed",
+        );
+      }
+      pairWarnings.push("the standard deviation is zero");
+    }
   } else {
     const sc = scaleToUnit([dropNaN(Array.from(x)), dropNaN(Array.from(y!))]);
     k = sc.k;
@@ -582,7 +606,7 @@ export function tTOST(x: Sample, y?: Sample, options: TTOSTOptions = {}): TTOSTR
       : Math.sqrt(Math.sqrt(v1 / n1) ** 2 + Math.sqrt(v2 / n2) ** 2);
     m = { design: "two", n1, n2, delta: effect, s1: Math.sqrt(v1), s2: Math.sqrt(v2) };
   }
-  return tostCore("tTOST", effect, k, se, k, df, tt.method, m, k, s, given, []);
+  return tostCore("tTOST", effect, k, se, k, df, tt.method, m, k, s, given, pairWarnings);
 }
 
 /**

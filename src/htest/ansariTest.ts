@@ -18,7 +18,7 @@
 // returned as NaN (R's NA) follow R's documented and observed behaviour.
 
 // generated: na-normalize.mjs (import)
-import { naNumbers } from "../internal/missing.js";
+import { naNumber, naNumbers } from "../internal/missing.js";
 import { pnorm, qnorm } from "../distributions/normal.js";
 import { ldexp, rank } from "../internal/summary.js";
 import { uniroot } from "../internal/uniroot.js";
@@ -105,7 +105,9 @@ export function ansariTest(x: Sample | string, y: Sample | DataFrame, options: A
   if (n < 1) throw new RangeError("not enough 'y' observations");
   const alternative = matchAlternative(options.alternative);
   const confInt = options.confInt ?? false;
-  const confLevel = options.confLevel ?? 0.95;
+  // 1.44.3 (T4): null is R's NA (NaN, rejected below), not the default; undefined is the default (checked
+  // with the interval only, as R)
+  const confLevel = naNumber(options.confLevel) ?? 0.95;
   if (confInt) checkConfLevelOpen(confLevel);
   const N = m + n;
   const r = rank(xs.concat(ys));

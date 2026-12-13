@@ -192,6 +192,8 @@ function selectParameters(parameters: readonly Parameter[], names: readonly stri
   for (const item of requested) {
     if (typeof item === "number" || (typeof item === "string" && /^\d+$/.test(item))) {
       const index = (typeof item === "number" ? Math.trunc(item) : Number(item)) - 1;
+      // (an index out of range is skipped: R stops for some fits and methods ("subscript out of bounds") and skips it
+      // for others, glmer's profile among them; the comparisons with R take the skip. Review of 1.44.3, M2: kept)
       if (index >= 0 && index < parameters.length) selected.add(index);
       continue;
     }
@@ -207,7 +209,8 @@ function selectParameters(parameters: readonly Parameter[], names: readonly stri
     if (index >= 0) selected.add(index);
     else warnings.push(`Nothing selected by 'which="${String(item)}"'`);
   }
-  return [...selected].sort((a, b) => a - b);
+  // (in the order given, as R: [4, 1] gives the 4th, then the 1st; 1.44.3, they were sorted)
+  return [...selected];
 }
 
 /** Minimise the profile criterion with one user-scale parameter fixed. */
@@ -613,6 +616,8 @@ const LMER_CACHE = "lmerConfint";
 function confintLmerImpl(fit: LmerResult, options: MixedConfintOptions): MixedConfintResult {
   const internals = lmerInternals(fit);
   const level = options.level ?? 0.95;
+  // (a level that is not a number is an error, as R's: "0.9" gave NaN or was read as 0.9; 1.44.3)
+  if (typeof level !== "number") throw new TypeError("'level' must be a number");
   const method = options.method ?? "profile";
   if (method !== "profile" && method !== "Wald" && method !== "boot") throw new RangeError(`invalid 'method': ${String(method)}`);
   const set = parameterSet(internals.structure.terms, internals.structure.groups, fit.varCorr, fit.fixef, fit.fixefNames, fit.sigma);
@@ -718,6 +723,8 @@ export function confintLmer(fit: LmerResult, options: MixedConfintOptions = {}):
 export function confintGlmer(fit: GlmerResult, options: MixedConfintOptions = {}): MixedConfintResult {
   checkOptions(options, CONFINT_GLMER_KEYS, "confintGlmer"); // generated: option-keys.mjs
   const level = options.level ?? 0.95;
+  // (a level that is not a number is an error, as R's: "0.9" gave NaN or was read as 0.9; 1.44.3)
+  if (typeof level !== "number") throw new TypeError("'level' must be a number");
   const method = options.method ?? "profile";
   if (method !== "profile" && method !== "Wald" && method !== "boot") throw new RangeError(`invalid 'method': ${String(method)}`);
   // nAGQ = 0 has no deviance in β to profile (R fails with "theta size mismatch"); nAGQ > 1 profiles the AGQ

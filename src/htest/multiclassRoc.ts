@@ -6,6 +6,7 @@
 
 // generated: na-normalize.mjs (import)
 import { naNumbers } from "../internal/missing.js";
+import { rejectNullOptions } from "../internal/missing.js";
 import { reported, unreported, Warnings } from "../internal/warnings.js";
 import { labelOf, roc, sortedLevels, type RocDirection, type RocResponseValue, type RocResult } from "./roc.js";
 import type { Sample } from "./types.js";
@@ -76,7 +77,8 @@ export interface MulticlassRocResult {
  * score per class (an object of columns named by the classes, such as predicted probabilities), each pair (i, j) gives
  * A(i|j), the probability that the score of class i is higher for a member of i than for a member of j (ties half),
  * and A(j|i), and the multi-class AUC is the mean over the pairs of (A(i|j) + A(j|i))/2 (direction `"<"`: of the
- * complements). Observations with a missing class or predictor are dropped.
+ * complements). Observations with a missing class or predictor are dropped (with scores per class, a missing score
+ * only from the curves of its class's column, as pROC).
  *
  * @param response The class of each observation (numbers, strings or booleans; `null` or `NaN` for a missing one).
  * @param predictor One predictor, or the scores of the classes as an object of columns named by the classes.
@@ -125,6 +127,8 @@ export function multiclassRoc(
     });
     if (new Set(levels).size !== levels.length) throw new RangeError("'levels' must not repeat a class");
   }
+  // 1.44.3 (W5): a null direction is an error, not the default
+  rejectNullOptions(options, [], ["direction"]);
   const direction = options.direction ?? (multivariate ? ">" : "auto");
   if (direction !== "auto" && direction !== "<" && direction !== ">") throw new RangeError("'direction' must be \"auto\", \"<\" or \">\"");
   const pairs: MulticlassRocPair[] = [];
@@ -149,15 +153,17 @@ export function multiclassRoc(
     if (notClasses.length > 0) w.add(`The following classes were not found in 'response': ${notClasses.join(", ")}.`);
     levels = names.filter((c) => levels.includes(c));
     if (levels.length < 2) throw new RangeError("'response' must have at least two levels");
-    const score = (c: string): number[] => Array.from(columns![c] as ArrayLike<number>, Number);
-    // the observations with a class and every score
-    const rows = labels.map((_, k) => k).filter((k) => labels[k] !== null && levels.every((c) => !Number.isNaN(score(c)[k]!)));
+    // 1.44.3 (W2): a null (or undefined) score is a missing value, not Number(null) = 0
+    const score = (c: string): number[] => Array.from(columns![c] as ArrayLike<number | null | undefined>, (v) => Number(v ?? NaN));
     for (let i = 0; i < levels.length; i++) {
       for (let j = i + 1; j < levels.length; j++) {
         const [li, lj] = [levels[i]!, levels[j]!];
         // A(i|j): class i's score, the members of i as the controls (higher, direction ">"), and A(j|i) likewise
         const curveOfScore = (own: string, other: string): RocResult => {
           const s = score(own);
+          // 1.44.3 (W3): the observations with a class and this column's score: a missing score drops its row only
+          // from the curves of its column, as pROC (before: from every pair)
+          const rows = labels.map((_, k) => k).filter((k) => labels[k] !== null && !Number.isNaN(s[k]!));
           return unreported(() =>
             roc({ controls: rows.filter((k) => labels[k] === own).map((k) => s[k]!), cases: rows.filter((k) => labels[k] === other).map((k) => s[k]!) }, { direction }),
           );

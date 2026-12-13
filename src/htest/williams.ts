@@ -18,7 +18,7 @@
 //   from it, p = mean(|t*| >= |t|); the first dose's p-value is the two-sided normal one), as PMCMRplus.
 
 // generated: na-normalize.mjs (import)
-import { naNumbers } from "../internal/missing.js";
+import { naNumber, naNumbers } from "../internal/missing.js";
 import { qnorm, pnorm } from "../distributions/normal.js";
 import { qt } from "../distributions/t.js";
 import { rank, tieCounts } from "../internal/summary.js";
@@ -320,7 +320,8 @@ export function shirleyWilliamsTest(x: Sample, g: readonly GroupLabel[], options
   x = naNumbers(x); // generated: na-normalize.mjs
   let alternative = matchAlternative(options.alternative);
   let method = matchChoice(options.method, ["look-up", "boot"] as const);
-  const nperm = options.nperm ?? 10000;
+  // 1.44.3 (V6): null is R's NA (NaN, rejected below), not the default; undefined is the default
+  const nperm = naNumber(options.nperm) ?? 10000;
   if (!(Number.isInteger(nperm) && nperm >= 1 && nperm <= 2 ** 24)) throw new RangeError("nperm must be an integer from 1 to 2^24");
   const warnings: string[] = [];
   if (alternative === "two.sided" && method === "look-up") {

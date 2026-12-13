@@ -356,6 +356,16 @@ export function loess(xIn: string | readonly number[] | readonly (readonly numbe
     X = f.x; Y = f.y;
     formulaRows = { rows: f.rows, total: f.total };
     if (wIn !== undefined && wIn.length === f.total && f.rows.length < f.total) wIn = f.rows.map((i) => wIn![i]!);
+    // 1.44.3 (GLM smoothing H2): a row with a missing weight is omitted, as R's na.omit on the model frame
+    if (wIn !== undefined) {
+      const keepW = wIn.map((v) => !Number.isNaN(v));
+      if (keepW.some((k) => !k)) {
+        X = X.filter((_, i) => keepW[i]!);
+        Y = Y.filter((_, i) => keepW[i]!);
+        wIn = wIn.filter((_, i) => keepW[i]!);
+        formulaRows = { rows: formulaRows!.rows.filter((_, i) => keepW[i]!), total: formulaRows!.total };
+      }
+    }
   } else {
     Y = Array.from(yIn as readonly number[]);
     X = (xIn as readonly unknown[]).map((r) => (typeof r === "number" ? [r] : Array.from(r as readonly number[])));
@@ -383,6 +393,8 @@ export function loess(xIn: string | readonly number[] | readonly (readonly numbe
     }
   }
   if (!(span > 0)) throw new RangeError("span is too small");
+  // 1.44.3 (GLM smoothing H3): a span with no points in the local fit is R's "span is too small" error
+  if (span <= 1 && Math.floor(n * span + 1e-5) < 1) throw new RangeError("span is too small");
   // x centred (each predictor less its mean: the local fits do not change, rounding at large offsets does; Choice 12)
   const centre = X[0]!.map((_, j) => X.reduce((a, r) => a + r[j]!, 0) / n);
   X = X.map((r) => r.map((v, j) => v - centre[j]!));
@@ -398,6 +410,11 @@ export function loess(xIn: string | readonly number[] | readonly (readonly numbe
   const surface = (options.surface ?? "interpolate") === "interpolate" && p === 1 && xRange > 0 ? "interpolate" : "direct";
   const family = options.family ?? "gaussian";
   if (family !== "gaussian" && family !== "symmetric") throw new RangeError("'family' must be \"gaussian\" or \"symmetric\"");
+  // 1.44.3 (GLM smoothing G3): R validates surface and statistics with match.arg
+  const surfaceOpt = options.surface ?? "interpolate";
+  if (surfaceOpt !== "interpolate" && surfaceOpt !== "direct") throw new RangeError("'arg' should be one of \"interpolate\", \"direct\"");
+  const statsOpt = options.statistics ?? "approximate";
+  if (statsOpt !== "approximate" && statsOpt !== "exact" && statsOpt !== "none") throw new RangeError("'arg' should be one of \"approximate\", \"exact\", \"none\"");
   // (R checks as.integer(iterations) > 0 for either family: 0.5 is an error; 1.35.1, experiments/fuzz1351-smoothing-models.R)
   if (options.iterations !== undefined && !(Math.trunc(options.iterations) > 0)) throw new RangeError("as.integer(iterations) > 0L is not TRUE");
   const iterations = family === "symmetric" ? Math.trunc(options.iterations ?? 4) : 1;

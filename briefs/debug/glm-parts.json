@@ -1,0 +1,275 @@
+{
+ "$comment": "The parts of src for scripts/glm-review.mjs (1.44.3): the areas not reviewed by Claude's agents, in files of at most about 6000 lines.",
+ "parts": {
+  "descriptive1": {
+   "title": "descriptive statistics, 1 of 2",
+   "files": [
+    "src/descriptive/basic.ts",
+    "src/descriptive/boxplotStats.ts",
+    "src/descriptive/cov.ts",
+    "src/descriptive/dataFrames.ts",
+    "src/descriptive/density.ts",
+    "src/descriptive/factanal.ts",
+    "src/descriptive/hist.ts",
+    "src/descriptive/lowess.ts",
+    "src/descriptive/missing.ts",
+    "src/descriptive/moments.ts",
+    "src/descriptive/omega.ts",
+    "src/descriptive/pivot.ts",
+    "src/descriptive/qcc.ts",
+    "src/descriptive/qccTools.ts",
+    "src/descriptive/qq.ts",
+    "src/descriptive/quantile.ts"
+   ]
+  },
+  "descriptive2": {
+   "title": "descriptive statistics, 2 of 2",
+   "files": [
+    "src/descriptive/rank.ts",
+    "src/descriptive/table.ts",
+    "src/descriptive/xtabs.ts"
+   ]
+  },
+  "multivariate": {
+   "title": "multivariate analysis",
+   "files": [
+    "src/multivariate/ca.ts",
+    "src/multivariate/cancor.ts",
+    "src/multivariate/ckmeans.ts",
+    "src/multivariate/classIntervals.ts",
+    "src/multivariate/cmdscale.ts",
+    "src/multivariate/dist.ts",
+    "src/multivariate/hclust.ts",
+    "src/multivariate/isoMDS.ts",
+    "src/multivariate/kmeans.ts",
+    "src/multivariate/lda.ts",
+    "src/multivariate/manova.ts",
+    "src/multivariate/mjca.ts",
+    "src/multivariate/naiveBayes.ts",
+    "src/multivariate/princomp.ts",
+    "src/multivariate/sammon.ts",
+    "src/multivariate/silhouette.ts"
+   ]
+  },
+  "timeseries1": {
+   "title": "time series, 1 of 2",
+   "files": [
+    "src/timeseries/acf.ts",
+    "src/timeseries/arima.ts",
+    "src/timeseries/armaTools.ts",
+    "src/timeseries/autoArima.ts",
+    "src/timeseries/ets.ts",
+    "src/timeseries/fft.ts",
+    "src/timeseries/forecastArima.ts",
+    "src/timeseries/forecastDispatch.ts",
+    "src/timeseries/forecastSimple.ts",
+    "src/timeseries/forecastUtils.ts",
+    "src/timeseries/holtWinters.ts",
+    "src/timeseries/input.ts",
+    "src/timeseries/kalman.ts",
+    "src/timeseries/kernel.ts",
+    "src/timeseries/ocsbCritical.ts"
+   ]
+  },
+  "timeseries2": {
+   "title": "time series, 2 of 2",
+   "files": [
+    "src/timeseries/scale.ts",
+    "src/timeseries/spectrum.ts",
+    "src/timeseries/statsTs.ts",
+    "src/timeseries/stl.ts",
+    "src/timeseries/structTS.ts",
+    "src/timeseries/tseries.ts"
+   ]
+  },
+  "causal": {
+   "title": "causal inference",
+   "files": [
+    "src/causal/balance.ts",
+    "src/causal/match.ts",
+    "src/causal/mediate.ts",
+    "src/causal/mediationProcedures.ts",
+    "src/causal/moderation.ts",
+    "src/causal/scale.ts",
+    "src/causal/weightit.ts"
+   ]
+  },
+  "smoothing": {
+   "title": "smoothing",
+   "files": [
+    "src/smoothing/ksmooth.ts",
+    "src/smoothing/loess.ts",
+    "src/smoothing/ppr.ts",
+    "src/smoothing/runmed.ts",
+    "src/smoothing/smoothSpline.ts",
+    "src/smoothing/tukeySmooth.ts"
+   ]
+  },
+  "plot": {
+   "title": "data for plots",
+   "files": [
+    "src/plot/distribution.ts",
+    "src/plot/emmeans.ts",
+    "src/plot/meta.ts",
+    "src/plot/models.ts",
+    "src/plot/multivariate.ts",
+    "src/plot/ordinal.ts",
+    "src/plot/quality.ts",
+    "src/plot/survival.ts",
+    "src/plot/types.ts"
+   ]
+  },
+  "distributions1": {
+   "title": "probability distributions, 1 of 3",
+   "files": [
+    "src/distributions/arcsine.ts",
+    "src/distributions/beta.ts",
+    "src/distributions/binomial.ts",
+    "src/distributions/birthday.ts",
+    "src/distributions/bvnorm.ts",
+    "src/distributions/cauchy.ts",
+    "src/distributions/chisq.ts",
+    "src/distributions/exponential.ts",
+    "src/distributions/f.ts",
+    "src/distributions/gamma.ts",
+    "src/distributions/geometric.ts",
+    "src/distributions/hypergeometric.ts",
+    "src/distributions/invgamma.ts",
+    "src/distributions/kumaraswamy.ts",
+    "src/distributions/laplace.ts",
+    "src/distributions/logistic.ts",
+    "src/distributions/lognormal.ts",
+    "src/distributions/multinomial.ts",
+    "src/distributions/mvt.ts",
+    "src/distributions/nbeta.ts"
+   ]
+  },
+  "distributions2": {
+   "title": "probability distributions, 2 of 3",
+   "files": [
+    "src/distributions/nchisq.ts",
+    "src/distributions/negbinomial.ts",
+    "src/distributions/normal.ts",
+    "src/distributions/nt.ts",
+    "src/distributions/pareto.ts",
+    "src/distributions/poisson.ts",
+    "src/distributions/signrank.ts",
+    "src/distributions/smirnov.ts",
+    "src/distributions/summary.ts",
+    "src/distributions/t.ts",
+    "src/distributions/triangular.ts",
+    "src/distributions/tukey.ts"
+   ]
+  },
+  "distributions3": {
+   "title": "probability distributions, 3 of 3",
+   "files": [
+    "src/distributions/uniform.ts",
+    "src/distributions/weibull.ts",
+    "src/distributions/wilcox.ts"
+   ]
+  },
+  "random": {
+   "title": "random numbers",
+   "files": [
+    "src/random/as241.ts",
+    "src/random/beta.ts",
+    "src/random/binomial.ts",
+    "src/random/common.ts",
+    "src/random/continuous.ts",
+    "src/random/extra.ts",
+    "src/random/gamma.ts",
+    "src/random/hyper.ts",
+    "src/random/invgauss.ts",
+    "src/random/lecuyer.ts",
+    "src/random/mt.ts",
+    "src/random/mvrnorm.ts",
+    "src/random/poisson.ts",
+    "src/random/r2dtable.ts",
+    "src/random/rank.ts",
+    "src/random/rng.ts",
+    "src/random/sample.ts",
+    "src/random/streams.ts",
+    "src/random/wishart.ts"
+   ]
+  },
+  "numerics": {
+   "title": "numerical routines",
+   "files": [
+    "src/numerics/deriv.ts",
+    "src/numerics/integrate.ts",
+    "src/numerics/interp.ts",
+    "src/numerics/ode.ts",
+    "src/numerics/polyroot.ts"
+   ]
+  },
+  "optim": {
+   "title": "optimisation and integration",
+   "files": [
+    "src/optim/constrOptim.ts",
+    "src/optim/lbfgsb.ts",
+    "src/optim/localmin.ts",
+    "src/optim/nlm.ts",
+    "src/optim/nlminb.ts",
+    "src/optim/optim.ts",
+    "src/integrate/quadpack.ts"
+   ]
+  },
+  "linalg": {
+   "title": "linear algebra",
+   "files": [
+    "src/linalg/balance.ts",
+    "src/linalg/basic.ts",
+    "src/linalg/chol.ts",
+    "src/linalg/dot.ts",
+    "src/linalg/eigen.ts",
+    "src/linalg/expm.ts",
+    "src/linalg/kappa.ts",
+    "src/linalg/lu.ts",
+    "src/linalg/matrix.ts",
+    "src/linalg/norm.ts",
+    "src/linalg/ops.ts",
+    "src/linalg/qr.ts",
+    "src/linalg/schur.ts",
+    "src/linalg/solve.ts",
+    "src/linalg/svd.ts",
+    "src/linalg/symmetricLeading.ts"
+   ]
+  },
+  "special1": {
+   "title": "special functions, 1 of 2",
+   "files": [
+    "src/special/besselIK.ts",
+    "src/special/besselJY.ts",
+    "src/special/besselSeries.ts",
+    "src/special/beta.ts",
+    "src/special/choose.ts",
+    "src/special/constants.ts",
+    "src/special/dd.ts",
+    "src/special/erf.ts",
+    "src/special/extra.ts",
+    "src/special/gamma.ts",
+    "src/special/igam.ts",
+    "src/special/igamAsympCoeff.ts",
+    "src/special/igami.ts",
+    "src/special/incbet.ts",
+    "src/special/incbetLargeA.ts",
+    "src/special/incbetPrefactor.ts",
+    "src/special/incbetTemme.ts",
+    "src/special/lgammaDiff.ts"
+   ]
+  },
+  "special2": {
+   "title": "special functions, 2 of 2",
+   "files": [
+    "src/special/loader.ts",
+    "src/special/log1p.ts",
+    "src/special/log1pmx.ts",
+    "src/special/ndtri.ts",
+    "src/special/polevl.ts",
+    "src/special/psigamma.ts",
+    "src/special/rCompatible.ts"
+   ]
+  }
+ }
+}

@@ -17,6 +17,7 @@
 
 // generated: na-normalize.mjs (import)
 import { naNumbers } from "../internal/missing.js";
+import { rejectNullOptions } from "../internal/missing.js";
 import { pnorm } from "../distributions/normal.js";
 import { ptukey } from "../distributions/tukey.js";
 import { pt } from "../distributions/t.js";
@@ -231,6 +232,8 @@ export function checkPooledVariance(df: number, ssWithin: number): void {
 export function kwAllPairsDunnTest(x: Sample, g: readonly GroupLabel[], options: KwAllPairsDunnTestOptions = {}): PMCMRResult {
   checkOptions(options, KW_ALL_PAIRS_DUNN_TEST_KEYS, "kwAllPairsDunnTest"); // generated: option-keys.mjs
   x = naNumbers(x); // generated: na-normalize.mjs
+  // 1.44.3 (V6): a null pAdjustMethod is R's NA, an error (before: the default)
+  rejectNullOptions(options, [], ["pAdjustMethod"]);
   const adjust = options.pAdjustMethod ?? "holm";
   const d = layout(x, g);
   const { R, C } = meanRanks(d);
@@ -258,6 +261,8 @@ export function kwManyOneDunnTest(x: Sample, g: readonly GroupLabel[], options: 
   checkOptions(options, KW_MANY_ONE_DUNN_TEST_KEYS, "kwManyOneDunnTest"); // generated: option-keys.mjs
   x = naNumbers(x); // generated: na-normalize.mjs
   const alternative = matchAlternative(options.alternative);
+  // 1.44.3 (V6): a null pAdjustMethod is R's NA, an error (before: the default)
+  rejectNullOptions(options, [], ["pAdjustMethod"]);
   const adjust = options.pAdjustMethod ?? "single-step";
   const d = layout(x, g);
   const { R, C } = meanRanks(d);
@@ -343,6 +348,8 @@ export function manyOneUTest(x: Sample, g: readonly GroupLabel[], options: ManyO
   checkOptions(options, MANY_ONE_UTEST_KEYS, "manyOneUTest"); // generated: option-keys.mjs
   x = naNumbers(x); // generated: na-normalize.mjs
   const alternative = matchAlternative(options.alternative);
+  // 1.44.3 (V6): a null pAdjustMethod is R's NA, an error (before: the default)
+  rejectNullOptions(options, [], ["pAdjustMethod"]);
   const adjust = options.pAdjustMethod ?? "single-step";
   const d = layout(x, g);
   if (adjust === "single-step" && d.k < 3) {
@@ -447,6 +454,8 @@ export function tamhaneT2Test(
   // variances stay finite even when the original data are around 1e100 (the T2 choice avoids R's overflow artifact).
   const scaled = groupMoments(d.groups);
   const gm = groupMoments(scaled.groups);
+  // 1.44.3 (V6): a null welch is R's NA, an error (before: the default)
+  rejectNullOptions(options, ["welch"]);
   const welch = options.welch ?? true;
   const m = d.k * (d.k - 1) / 2;
   const statistic = lowerTable(d.k, (i, j) => {
@@ -590,6 +599,8 @@ export interface DunnTestResult {
 export function dunnTest(x: Sample, g: readonly GroupLabel[], options: DunnTestOptions = {}): DunnTestResult {
   checkOptions(options, DUNN_TEST_KEYS, "dunnTest"); // generated: option-keys.mjs
   x = naNumbers(x); // generated: na-normalize.mjs
+  // 1.44.3 (V6): a null method or altp is R's NA, an error (R: "missing value where TRUE/FALSE needed" for both)
+  rejectNullOptions(options, ["altp", "method"]);
   const method = options.method ?? "none";
   const altp = options.altp ?? false;
   const d = layout(x, g);

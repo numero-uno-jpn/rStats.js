@@ -35,7 +35,7 @@ describe("the demo's sample files", () => {
     const sjis = readCsv(bytes("survey-ja-sjis.csv"));
     expect(sjis.data).toEqual(TEXT_JA);
     expect(sjis.encoding).toBe("shift_jis");
-    expect(sjis.warnings).toEqual(["the text was read as Shift_JIS (it is not valid UTF-8)"]);
+    expect(sjis.warnings).toEqual(["the text was read as Shift_JIS (it is not valid UTF-8); if the text is not Japanese (Chinese or Korean, say), give its encoding (\"GB18030\", \"Big5\", \"EUC-KR\")"]);
     expect(readCsv(bytes("survey-ja-sjis.csv"), { encoding: "CP932" }).warnings).toEqual([]);
   });
 

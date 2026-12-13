@@ -7,7 +7,7 @@
 // n_i = size - 1, N = sum n_i and s_p^2 the pooled variance; chi-squared with k - 1 degrees of freedom.
 
 // generated: na-normalize.mjs (import)
-import { naNumbers } from "../internal/missing.js";
+import { naNumber, naNumbers } from "../internal/missing.js";
 import { pf1, qf1 } from "../distributions/f.js";
 import { pgamma1 } from "../distributions/gamma.js";
 import { groupMoments, ldexpWide } from "../internal/summary.js";
@@ -91,10 +91,11 @@ export function varTest(x: Sample | string, y: Sample | DataFrame, options: VarT
   // as in R, infinite values are dropped along with NaN
   const xs = Array.from(x).filter(Number.isFinite);
   const ys = Array.from(y as Sample).filter(Number.isFinite);
-  const ratio = options.ratio ?? 1;
+  // 1.44.3 (T4): null is R's NA (NaN, rejected below), not the default; undefined is the default
+  const ratio = naNumber(options.ratio) ?? 1;
   if (!(Number.isFinite(ratio) && ratio > 0)) throw new RangeError("'ratio' must be a single positive number");
   const alternative = matchAlternative(options.alternative);
-  const confLevel = options.confLevel ?? 0.95;
+  const confLevel = naNumber(options.confLevel) ?? 0.95;
   checkConfLevelOpen(confLevel);
   const dfx = xs.length - 1;
   const dfy = ys.length - 1;

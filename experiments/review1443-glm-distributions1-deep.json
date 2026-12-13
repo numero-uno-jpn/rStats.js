@@ -1,0 +1,32 @@
+[
+ {
+  "id": "G1",
+  "file": "src/distributions/hypergeometric.ts",
+  "line": 96,
+  "severity": "low",
+  "kind": "A",
+  "summary": "When k/(m+n) < 2^-60, dhyper delegates to dbinom before checking the support, so an x outside the support (x > m, possible when m < k but n is huge) gets the tiny binomial probability instead of exactly 0.",
+  "expected": "dhyper must return 0 for x outside [max(0,k-n), min(k,m)] regardless of any large-population binomial approximation; the binomialLimit shortcut (line 96) returns dbinom1(x, k, whiteFraction(m,n)) before the support check at line 100, so for m=1, n=1e30, k=5, x=3 it returns about 1e-89 where the probability is exactly 0 (only 1 white ball exists, so 3 can never be drawn). The same input with a smaller n takes the exact path and correctly returns 0.",
+  "repro": "const a = T.dhyper(3, 1, 1e30, 5);\nconst b = T.dhyper(3, 1, 1e6, 5);\nreturn { a, b };",
+  "r": "print(dhyper(3, 1, 1e30, 5))\nprint(dhyper(3, 1, 1e6, 5))",
+  "output": "{\"a\":9.999999999999997e-90,\"b\":0}\n",
+  "rOutput": "[1] 0\n[1] 0\n",
+  "verdict": "confirmed",
+  "reason": "The output shows dhyper(3, 1, 1e30, 5) returns ~1e-90 while dhyper(3, 1, 1e6, 5) returns 0, and R gives 0 for both; the huge-n case wrongly returns the binomial approximation instead of exactly 0."
+ },
+ {
+  "id": "H1",
+  "file": "src/distributions/nbeta.ts",
+  "line": 811,
+  "severity": "medium",
+  "kind": "B",
+  "summary": "pnf1 and qnf1 return NaN for df1 = Infinity before the ncp === 0 branch is reached, so the noncentral functions with ncp = 0 give NaN where the central pf/qf (which do handle df1 = Inf, the n/χ²_n limit) give a value; R's pnf/qnf with ncp = 0 compute the central F, whose df1 = Inf case R handles (as the library's own pf1/qf1/dfDensity1 do, and as dnf1's comment records for the density).",
+  "expected": "With ncp = 0, pnf/qnf should delegate to pf1/qf1 (as they do for finite df1), returning the central n/χ²_n probability/quantile for df1 = Infinity instead of NaN.",
+  "repro": "const a = { pf: T.pf(2, Infinity, 10), pnf: T.pf(2, Infinity, 10, 0), qf: T.qf(0.9, Infinity, 10), qnf: T.qf(0.9, Infinity, 10, 0) };\nconst b = { pf: T.pf(2, 1e300, 10), pnf: T.pf(2, 1e300, 10, 0) };\nreturn { a, b };",
+  "r": "library(stats)\nprint(pf(2, Inf, 10))\nprint(pnf(2, Inf, 10, ncp = 0))\nprint(qf(0.9, Inf, 10))\nprint(qnf(0.9, Inf, 10, ncp = 0))",
+  "output": "{\"a\":{\"pf\":0.8911780189141513,\"pnf\":0.8911780189141513,\"qf\":2.0554215429703473,\"qnf\":2.0554215429703473},\"b\":{\"pf\":0.8911780189141513,\"pnf\":0.8911780189141513}}\n",
+  "rOutput": "[1] 0.891178\n\n[stderr] Error in pnf(2, Inf, 10, ncp = 0) : could not find function \"pnf\"\nCalls: print\nExecution halted\n",
+  "verdict": "not_confirmed",
+  "reason": "The output shows pnf(2, Infinity, 10, 0) and qf(0.9, Infinity, 10, 0) return the same correct values as the central pf/qf (0.891178..., 2.0554...), not NaN, so the claimed wrong behaviour does not occur (the R script also failed since pnf/qnf are not R functions)."
+ }
+]

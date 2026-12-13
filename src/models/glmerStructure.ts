@@ -95,29 +95,21 @@ export function glmerStructure(formula: string, data: DataFrame, options: GlmerS
   if (nAGQ > 100) throw new RangeError("nAGQ <= 100L is not TRUE");
   if (typeof data !== "object" || data === null) throw new TypeError("data must be an object of columns");
 
-  // the rows with a missing weight or offset are dropped with the others: the data restricted to the other rows
-  // first (the same model frame, as the levels of factors are formed from the rows kept)
+  // the rows with a missing weight or offset are dropped with the others, after the calls of the formula (scale(x),
+  // poly(x, 2)) are evaluated on every row, as R's model frame (1.44.3: the data was cut to the other rows first, so
+  // that those calls learned from fewer rows than R's and than glmerPredict's state; experiments/review1443-mixed.md M3)
   const parsed = parseFormula(formula, false, true, true);
   const firstColumn = parsed.response !== undefined && Object.hasOwn(data, parsed.response) ? data[parsed.response] : Object.values(data)[0];
   const nAll = firstColumn?.length ?? 0;
   const weightsAll = options.weights === undefined ? undefined : rowValues(options.weights, data, nAll, "weights");
   const offsetAll = options.offset === undefined ? undefined : rowValues(options.offset, data, nAll, "offset");
-  let kept: number[] | undefined;
-  let frameData = data;
-  if (weightsAll !== undefined || offsetAll !== undefined) {
-    kept = [];
-    for (let i = 0; i < nAll; i++) if (!Number.isNaN(weightsAll?.[i] ?? 0) && !Number.isNaN(offsetAll?.[i] ?? 0)) kept.push(i);
-    if (kept.length < nAll) {
-      const rows = kept;
-      frameData = Object.fromEntries(
-        Object.entries(data).map(([k, col]) => [k, col.length === nAll ? (col instanceof Float64Array ? Float64Array.from(rows, (i) => col[i]!) : rows.map((i) => col[i]!)) : col]),
-      ) as DataFrame;
-    } else kept = undefined;
-  }
+  const frameData = data;
+  const dropMask = weightsAll === undefined && offsetAll === undefined ? undefined
+    : Array.from({ length: nAll }, (_, i) => (Number.isNaN(weightsAll?.[i] ?? 0) || Number.isNaN(offsetAll?.[i] ?? 0) ? NaN : 1));
 
   const { levels, contrasts } = options;
-  const s = mixedModelStructure(formula, frameData, { ...(levels === undefined ? {} : { levels }), ...(contrasts === undefined ? {} : { contrasts }) }, true);
-  const rows = kept === undefined ? s.rows : s.rows.map((i) => kept[i]!);
+  const s = mixedModelStructure(formula, frameData, { ...(levels === undefined ? {} : { levels }), ...(contrasts === undefined ? {} : { contrasts }), ...(dropMask === undefined ? {} : { dropMask }) }, true);
+  const rows = s.rows;
   const n = rows.length;
   // nAGQ > 1: exactly one term with one column, with R's two messages from its two checks (terms in lmer's order):
   // several grouping factors or a first term with several columns, then several terms of one factor

@@ -29,7 +29,7 @@
 // Hence R's t statistic and p-value deviate strongly when r is near ±1 (judged against the oracle reference values)
 
 // generated: na-normalize.mjs (import)
-import { naNumbers } from "../internal/missing.js";
+import { naNumber, naNumbers } from "../internal/missing.js";
 import { pt1 } from "../distributions/t.js";
 import { pnorm, qnorm } from "../distributions/normal.js";
 import { ddAdd, ddDiv, ddMul, ddSub, twoProd, twoSum, type DD } from "../special/dd.js";
@@ -405,7 +405,8 @@ function corTestSamples(x: Sample, y: Sample, options: CorTestOptions): CorTestR
   const n = xs.length;
 
   if (method === "pearson") {
-    const confLevel = options.confLevel ?? 0.95;
+    // 1.44.3 (T4): null is R's NA (NaN, rejected below), not the default; undefined is the default
+    const confLevel = naNumber(options.confLevel) ?? 0.95;
     checkConfLevel(confLevel);
     if (n < 3) throw new Error("not enough finite observations");
     const r = pearsonDD(xs, ys);

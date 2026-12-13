@@ -191,10 +191,16 @@ export function btm(contests: DataFrame, options: BtmOptions): BtmResult {
   const linkName = options.link ?? "logit";
   const link = LINKS[linkName];
   if (link === undefined) throw new RangeError(`unknown link "${linkName}"`);
-  const p1 = column(contests, options.player1).map(String), p2 = column(contests, options.player2).map(String);
-  const levels = options.levels ? [...options.levels] : [...new Set([...p1, ...p2])].sort();
+  // a contest with a missing player (null, undefined, NaN) is dropped, as one with a missing outcome (R's model frame;
+  // 1.44.3: String() made the missing value a player "null" with an ability of its own)
+  const absent = (v: unknown): boolean => v === null || v === undefined || (typeof v === "number" && Number.isNaN(v));
+  const raw1 = column(contests, options.player1), raw2 = column(contests, options.player2);
+  const lost = raw1.map((v, k) => absent(v) || absent(raw2[k]));
+  const p1 = raw1.map(String), p2 = raw2.map(String);
+  const levels = options.levels ? [...options.levels] : [...new Set([...p1.filter((_, k) => !absent(raw1[k])), ...p2.filter((_, k) => !absent(raw2[k]))])].sort();
   const index = new Map(levels.map((l, i) => [l, i]));
-  const i1 = p1.map((p) => index.get(p)), i2 = p2.map((p) => index.get(p));
+  // (the contests dropped take the first player's index, unused: their outcomes are NaN below)
+  const i1 = p1.map((p, k) => (lost[k] ? 0 : index.get(p))), i2 = p2.map((p, k) => (lost[k] ? 0 : index.get(p)));
   if (i1.some((i) => i === undefined) || i2.some((i) => i === undefined)) throw new RangeError("a player is not among the levels");
   const K = p1.length, q = levels.length;
   let win1: number[], win2: number[];
@@ -205,6 +211,7 @@ export function btm(contests: DataFrame, options: BtmOptions): BtmResult {
     win1 = column(contests, options.outcome[0]).map(numberOf);
     win2 = column(contests, options.outcome[1]).map(numberOf);
   }
+  win1 = win1.map((v, k) => (lost[k] ? NaN : v)); win2 = win2.map((v, k) => (lost[k] ? NaN : v));
   const refcat = options.refcat ?? levels[0]!;
   if (!index.has(refcat)) throw new RangeError(`refcat "${refcat}" is not a player`);
   if (terms.random && terms.covariates.length === 0) {

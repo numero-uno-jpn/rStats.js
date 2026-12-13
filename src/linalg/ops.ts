@@ -163,7 +163,8 @@ function elementwise(x: Operand, y: Operand, f: (a: number, b: number) => number
   const nr = mat.length;
   const size = nr * p;
   if (v.length > size) throw new RangeError(`dims [product ${size}] do not match the length of object [${v.length}]`);
-  if (v.length === 0) return mat.map((r) => r.map((m) => (isMatrix(x) ? f(m, NaN) : f(NaN, m))));
+  // 1.44.3 (GLM linalg G3): R: arithmetic with a zero-length operand gives a zero-length result
+  if (v.length === 0) return [];
   if (size % v.length !== 0) reportWarnings(source, [RECYCLE_WARNING]);
   return mat.map((r, i) =>
     r.map((m, j) => {
@@ -305,8 +306,9 @@ export function outer(x: Sample, y: Sample, ...args: unknown[]): number[][]
    x = naNumbers(x); // generated: na-normalize.mjs
    y = naNumbers(y); // generated: na-normalize.mjs
   const { fun = "*" } = optionalArgs<OuterOptions>(["fun"], args);
-  const f = typeof fun === "function" ? fun : OUTER_OPS[fun];
-  if (f === undefined) throw new RangeError(`invalid fun "${String(fun)}"`);
+  // 1.44.3 (GLM linalg G4): only the table's own keys name operations (R: match.fun's "object 'x' of mode 'function' was not found")
+  const f = typeof fun === "function" ? fun : Object.hasOwn(OUTER_OPS, fun) ? OUTER_OPS[fun] : undefined;
+  if (f === undefined) throw new RangeError(`object '${String(fun)}' of mode 'function' was not found`);
   const u = Array.from(x);
   const v = Array.from(y);
   return u.map((a) => v.map((b) => f(a, b)));

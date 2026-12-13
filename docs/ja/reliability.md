@@ -172,14 +172,14 @@ R の列は R 4.6.2 の **既定の設定** (`nls` の相対の収束判定 1e-5
 <!-- reliability:differences -->
 | 分類 | 件数 |
 |---|---:|
-| 設計上の選択 | 612 |
-| R が失敗する入力 | 387 |
+| 設計上の選択 | 626 |
+| R が失敗する入力 | 388 |
 | R が不正確 | 223 |
 | R の誤り | 117 |
 | R に合わせた | 49 |
 | 未対応 | 34 |
 | 注記 | 33 |
-| **全体** | 1455 |
+| **全体** | 1470 |
 <!-- /reliability:differences -->
 
 ## 公開した版で見つかった誤り
@@ -191,6 +191,77 @@ R の列は R 4.6.2 の **既定の設定** (`nls` の相対の収束判定 1e-5
 <!-- reliability:bugs -->
 | 番号 | 内容 | 重さ | 入った版 | 直した版 | 見つけ方 |
 |---|---|---|---|---|---|
+| GL12 | 関数と選択肢の約 580 組で null の選択肢が既定値になった (契約の監査の性質 option-null で発見)。今は checkOptions でエラー (型が null を許すもの、関数が自分で扱うもの、分布の母数 (NaN) を除く) | 中 | 0.5.0 | 1.44.3 | 独立レビュー |
+| GL11 | (x, y) の形の `naiveBayes` が `naAction` を無視した (式の形だけ効いた)。nd を超える dim の `caCoord` が残した次元の外を読んだ (R は subscript out of bounds)。prob も渡した `distSummary("nbinom")` が黙って mu を使った (GLM-5.3 Flash が発見、Claude が点検) | 中 | 1.20.0 | 1.44.3 | 独立レビュー |
+| GL10 | 二項の極限の `dhyper` が台の外の x (x > m) に小さな正の密度 (1e-89) を返した。正しくは 0 (GLM-5.3 Flash が発見、Claude が点検) | 高 | 0.5.0 | 1.44.3 | 独立レビュー |
+| GL9 | 長さ 0 のベクトルと行列の要素ごとの演算が NaN の行列を返し (R は長さ 0)、`outer` が "constructor" などの名前を関数として受けた (GLM-5.3 Flash が発見、Claude が点検) | 低 | 0.5.0 | 1.44.3 | 独立レビュー |
+| GL8 | null・NaN の `replace` の `sample` が非復元で抽出し、null の tol の `mvrnorm` が既定値を使った。今は R の NA と同じくエラー (GLM-5.3 Flash が発見、Claude が点検) | 中 | 0.5.0 | 1.44.3 | 独立レビュー |
+| GL7 | Wilcoxon・一様・Weibull の分布の関数で null の `log`・`lowerTail`・`logP` を false として扱った (普通の密度や下側)。今は R の NA と同じくエラー (GLM-5.3 Flash が発見、Claude が点検) | 高 | 0.5.0 | 1.44.3 | 独立レビュー |
+| GL6 | null の選択肢が既定値になった: `uniroot` の fLower/fUpper、`approx` の yleft/yright (今はデータの外で NA)、`grad`・`jacobian`・`hessian`・`ode` の method、`optim` の control (fnscale・maxit・abstol)。`spline`・`splinefun` が省略した method を R の match.arg のように受けなかった (GLM-5.3 Flash が発見、Claude が点検) | 中 | 0.5.0 | 1.44.3 | 独立レビュー |
+| GL5 | `qqPlotData` の軸のラベルが "Theoretical quantiles"・"Sample quantiles" だった。R の qqnorm は "Theoretical Quantiles"・"Sample Quantiles" (GLM-5.3 Flash が発見、Claude が点検) | 低 | 1.21.0 | 1.44.3 | 独立レビュー |
+| GL4 | 未知の選択肢で黙って当てはめた: `arima` の method ("css")、`croston` の type、`dmTest` の alternative、`ndiffs` の test、`ets` の ic。`arima` が系列と長さの違う xreg の列を受けた (GLM-5.3 Flash が発見、Claude が点検) | 中 | 1.5.0 | 1.44.3 | 独立レビュー |
+| GL3 | 式の `loess` が欠損の重みの行を残し (s が NaN)、未知の `surface`・`statistics` を受け、どの点も入らない小さな span を当てはめた (R は "span is too small") (GLM-5.3 Flash が発見、Claude が点検) | 高 | 0.10.0 | 1.44.3 | 独立レビュー |
+| GL2 | `dist` が "" を 0 にし (R は NA)、数の文字列にも "NAs introduced by coercion" を出した。1 観測の群のある CV の `lda` がエラーになった (R はその観測を NA の群に) (GLM-5.3 Flash が発見、Claude が点検) | 中 | 0.10.0 | 1.44.3 | 独立レビュー |
+| GL1 | 未知・null の選択肢が既定値になった: `hist` の breaks の規則、`rank` の tiesMethod (省略形は R の match.arg と同じく受ける) と naLast (null は na.last = NA で欠損を除く)、`table` の useNA、`tabulate` の nbins、`mad` の center・constant。長さ 1 の breaks の `cut` は区間の数として扱う (GLM-5.3 Flash が発見、Claude が点検) | 中 | 0.5.0 | 1.44.3 | 独立レビュー |
+| TS24 | 一致・ICC・Bland-Altman・方法比較・同等性・ポリコリックの関数で null を渡した選択肢 (`exact`・`r0`・`confLevel`・`errorRatio`・`nsamples`・`alpha`・`mu`・`ML`・`stdErr` など) が既定値になった。今は R の NA と同じくエラー | 中 | 0.10.0 | 1.44.3 | 独立レビュー |
+| TS23 | 差が定数の `tTOST` (対応のある・1 標本): rmCorrection で根の探索の素のエラー、SMD の SE と区間が警告なしで NaN。今は TOSTER の "the standard deviation is zero" と理由を言うエラー (D1470)。省略した hypothesis ("ME") の `logTOST` が MET の注記を落とした | 中 | 1.3.0 | 1.44.3 | 独立レビュー |
+| TS22 | x が定数・無限の `polyserial` が黙って rho NaN を返した (stdErr では関係のないエラー)。今は polycor と同じくエラー (D1318 を更新)。`polychor(table, undefined, options)` が選択肢を無視した | 中 | 0.10.0 | 1.44.3 | 独立レビュー |
+| TS21 | `cronbachAlpha` が定数の項目を「削除した」と警告しながら残していた: psych の 0.919 のところ raw alpha 0.689、stdAlpha・G6・averageR は NaN。今は定数の項目を先に除いてから全ての量を計算する (2 項目の alphaDrop で残る 1 項目の alpha は NaN のまま、D1469) | 高 | 0.10.0 | 1.44.3 | 独立レビュー |
+| TS20 | 解く量にならないサンプルサイズ・検出力の選択肢 (`strict`・`tol`・`alpha`・`r`・`sidedTest`・`nfractional`・powerPaired2x2 の `sigLevel`・gsdesign の `r`・`sd`・`probability` など) の null が既定値になり、`wpRmanova` の alpha の null は power NaN を返した。今はエラー。`sidedTest` の 1・2 以外はエラーにし、`nfractional` の TSDoc が挙動と逆だったのを直した | 中 | 0.10.0 | 1.44.3 | 独立レビュー |
+| TS19 | sigLevel を解く `powerTTest` が 1 を超える値を警告なしで返した。今は power.prop.test の警告 (D1467)。片側の水準以下の power の `gsdesign` が極端に小さいサンプルサイズを返した。今はエラー (D1468) | 中 | 0.10.0 | 1.44.3 | 独立レビュー |
+| TS18 | `n` を与えて power を求める `epiSsninfb`・`epiSsninfc` が、真の差が帰無の側にあるとき "Target power is not reachable" で止まった。epiR は power を返す | 中 | 1.5.0 | 1.44.3 | 独立レビュー |
+| TS17 | power が alpha 以下のとき、`wpRmanova` が n を解いて n = 2.008 を返した (その n での検出力は 0.05。ng の直上で検出力が 0 に跳ぶ所を根と取った)。今は WebPower と同じくエラー | 高 | 1.44.0 | 1.44.3 | 独立レビュー |
+| TS16 | 効果 0 で power が水準に等しいとき、`pwrAnovaTest` (n・k を解く) と `pwrF2Test` (u・v を解く) が探索区間の端 (n = 1e9、k = 93.4、u = v = 1) を返した。今は他の pwr の関数と同じくエラー (D1466) | 高 | 0.10.0 | 1.44.3 | 独立レビュー |
+| TS15 | ROC の関数で null を渡した選択肢 (`correct`・`confLevel`・`bootN`・`bootStratified`・`bestWeights`・`smoothRoc` の `n`・timeROC の `iid`・`cause`・`level` など) が黙って既定値になり、文字列の選択肢 (`method`・`alternative`・`focus`) の null は共通の補助関数で素の TypeError になった。今はどれも選択肢の名前を言うエラー | 中 | 1.19.0 | 1.44.3 | 独立レビュー |
+| TS14 | `timeROCCompare`・`timeROCAucDiff` が、マーカーの欠損で落とした行の時刻と状態が同じなら 2 つの当てはめを同じ対象と見なし、違う対象の iid の項を引き算した。今は残した行が違えばエラー (D1465) | 高 | 1.19.0 | 1.44.3 | 独立レビュー |
+| TS13 | クラスごとのスコアの列を渡した `multiclassRoc` で、null のスコアが 0 になり、どれか 1 列に欠損のある行を全部の対から落とした (pROC はその列を使う曲線からだけ落とす) | 高 | 1.35.0 | 1.44.3 | 独立レビュー |
+| TS12 | 1 つの応答の 2 本の曲線について、残した行のラベルの並びが同じなら、欠損の行が違っても (同じ群の続きの中で各予測変数に 1 つずつ欠損)、`rocTest` (対応のある DeLong・bootstrap)・`covRoc`・`powerRocTest` が曲線をそのまま使い、違う対象どうしを対にした。今は R の roc.test と同じく共通の行で作り直す (powerRocTest は D1464) | 高 | 1.28.0 | 1.44.3 | 独立レビュー |
+| TS11 | 事後検定・`pAdjust`・`free1way`・`grubbsTest`・効果量で null を渡した選択肢 (`n`・`mu`・`B`・`nperm`・`type`、`poolSd`・`paired` などの論理値、`pAdjustMethod`) が黙って既定値になった。今は R の NA と同じくエラー | 中 | 0.5.0 | 1.44.3 | 独立レビュー |
+| TS10 | `free1way` が欠損のある行を一貫して落とさなかった: NaN の群のラベルや欠損のブロックが独自の水準になり、欠損の `event` は打ち切りとして扱われ、欠損の重みはエラーになり、`nbins` は後で落とす行も含めて分位点を求めた。今はそのような行を区切りの前に一度で落とす (R と同じ) | 高 | 1.33.0 | 1.44.3 | 独立レビュー |
+| TS9 | `fisherTest` にベクトル (表でない) を渡すと "all entries of the table are zero" になった。今は R と同じ "if 'x' is not a matrix, 'y' must be given" | 低 | 0.5.0 | 1.44.3 | 独立レビュー |
+| TS8 | `levels` に重複のある `jonckheereTest` が群の順を黙って並べ替えた (JT 12 のところ 4)。今は R と同じ "factor level [k] is duplicated" | 中 | 0.10.0 | 1.44.3 | 独立レビュー |
+| TS7 | 数の選択肢に null (`binomTest` の `p`・`confLevel`、`poissonTest` の `r`・`T`、`fisherTest` の `or`、割合・表・区間の関数の `confLevel`) を渡すと黙って既定値になった。今は NaN と同じくエラー (D1463) | 中 | 0.5.0 | 1.44.3 | 独立レビュー |
+| TS6 | 2 × 2 より大きい表の `fisherTest` の正確検定に上限がなく、n = 250 の 5 × 5 表で約 90 秒後にメモリを使い切ってプロセスが落ちた (捕まえられない)。今は 1e8 手順 (約 1.5 GB) で simulatePValue を勧めるエラー (D1462) | 中 | 0.5.0 | 1.44.3 | 独立レビュー |
+| TS5 | `chisqTest` (と `propTest`・`propTrendTest`) で度数が文字列 (ファイルから読んだセル) のとき、文字列として連結して誤った統計量を返した (1.456 のところ X-squared 328)。今は R と同じ "invalid 'type' (character) of argument"。`fisherTest`・`binomTest` は誤解を招くエラーだった | 高 | 0.5.0 | 1.44.3 | 独立レビュー |
+| TS4 | 数の選択肢に null (t・Wilcoxon・F・z・相関・Ansari・Brunner-Munzel の検定と `TukeyHSD` の `mu`・`ratio`・`confLevel`・`tolRoot`) を渡すと黙って既定値になった。null は欠損 (R の NA) なので、今は NaN と同じくエラー | 中 | 0.5.0 | 1.44.3 | 独立レビュー |
+| TS3 | `friedmanTest`・`quadeTest`・`pageTest` が変換した応答 (`"log(y) ~ w | b"`) で "object 'log(y)' not found" で止まった。`tTest`・`wilcoxTest` が `Pair()` の中の式を受けなかった | 中 | 0.11.0 | 1.44.3 | 独立レビュー |
+| TS2 | `Error()` の項のある `aov` が `naAction: "fail"` を無視し、欠損の行を除いて当てはめた。R は "missing values in object" で止まる | 中 | 1.43.0 | 1.44.3 | 独立レビュー |
+| TS1 | `aov(x, g)` (1 つの標本と群のラベル) が残差・当てはめ値・y を群の順に並べ替えて返し、`rows` は入力の順のままだったため、`residuals[i]` が `x[i]` の残差でなかった。欠損の値は `rows`・`inputRowCount`・`naAction` に跡を残さず落ちた | 高 | 0.6.1 | 1.44.3 | 独立レビュー |
+| MT9 | `baujat` が重みのある研究だけの x と y を、どの研究かを示さずに返し、重みのない研究の後では位置で研究と対応しなくなった (今は `studlab` も返す) | 低 | 1.20.0 | 1.44.3 | 独立レビュー |
+| MT8 | `rmaMv`・`rmaGlmm`: 範囲外の `btt` で metafor の文でなく素の TypeError になった | 低 | 1.27.0 | 1.44.3 | 独立レビュー |
+| MT7 | 長さを確かめていなかった: `metabias` の `counts` (Harbord・Peters、短いと少ない研究で検定し、長いと切り捨て)、`metareg` の `mods` の行数 (余りは無視、足りないと TypeError)、`rmaMv` の `slab` (null のラベル) | 中 | 1.20.0 | 1.44.3 | 独立レビュー |
+| MT6 | `netmeta` が未知の `referenceGroup` をそのまま保存し、`netsplit` の比較のラベルが黙って変わった。今は netmeta と同じ規則で処置に照合し (完全一致・大文字小文字を無視・一意な先頭)、無ければエラー | 中 | 1.20.0 | 1.44.3 | 独立レビュー |
+| MT5 | 調整変数のある `rma` の当てはめに対する `regtest` が調整変数を落として検定し、未知の `predictor` (metafor の "ni" など) を黙って "vi" として扱った。今は調整変数を残し、"ni"・"sqrtni"・"sqrtninv" に対応、それ以外はエラー | 高 | 1.5.0 | 1.44.3 | 独立レビュー |
+| MT4 | `metaSubgroup(..., {tauCommon: true})` が全体の当てはめの推定法によらず REML で共通の tau² を推定し、部分群の変量効果と Q.b が誤った | 高 | 1.20.0 | 1.44.3 | 独立レビュー |
+| MT3 | `trimfill`・`metainf`・`metacum` が当てはめの `levelMa` を無視して 95 % の区間を出し、`trimfill` は Hartung-Knapp の区間も引き継がなかった。meta は両方を使う | 高 | 1.20.0 | 1.44.3 | 独立レビュー |
+| MT2 | 欠損・無限の調整変数 (NaN・null・±Inf、式の data 経由も) で、`rma`・`rmaMv`・`rmaGlmm`・`metareg` がその調整変数を「冗長」として列ごと落とし、研究はすべて残した (式では「variable lengths differ」という誤ったエラー)。今は `rmaMv`・`metareg` は R と同じくその研究を除き、`rma`・`rmaGlmm` はエラー (D1335・D1460) | 高 | 1.5.0 | 1.44.3 | 独立レビュー |
+| MT1 | 調整変数が 2 つ以上のモデルで数値ベクトルの `newmods` を渡すと、`predictRma` が要素ごとに切片を二重に足して予測し、誤った予測を要素の数だけ返した。metafor はベクトルを 1 行として扱う | 高 | 1.5.0 | 1.44.3 | 独立レビュー |
+| RG12 | `polrAnova`: モデルのラベルに連続した空白が残った (パターンが空白でなく逆スラッシュに当たっていた) | 低 | 1.7.0 | 1.44.3 | 独立レビュー |
+| RG11 | `btm`: 欠損の選手が "null" という選手になり、独自の能力を持った。R はその対戦を落とす | 中 | 1.18.0 | 1.44.3 | 独立レビュー |
+| RG10 | newdata なし・`naAction: "exclude"`・重み 0 の行のある `clmPredict` が、欠損の行を埋めずに返し、後の行がずれた | 中 | 1.25.0 | 1.44.3 | 独立レビュー |
+| RG9 | `dummyCoef` が当てはめの記録した対比を、もう一度渡さない限り無視した。`contr.sum` で値が誤っていた | 高 | 1.33.0 | 1.44.3 | 独立レビュー |
+| RG8 | データフレームの `loglm`: 因子の NaN・undefined が水準になり、その空のセルを構造的 0 に数えた (R の df 7 に対して 6)。負の度数を受け付けた (今は `loglin` と同じエラー、D1459) | 高 | 1.17.0 | 1.44.3 | 独立レビュー |
+| RG7 | `glmnet` と `cvGlmnet`: 欠損の下限・上限で係数がすべて 0、文字列や多項の y の欠損のラベルが独自のクラス、欠損の fold の番号で cvm がすべて NaN になった (R はどれも止まる)。長さの違う 0 だけの多項の offset を受け付けた。Infinity の罰の係数と減少しない lambda をエラーにしていた (R は変数を除く・並べ替える) | 高 | 1.8.0 | 1.44.3 | 独立レビュー |
+| RG6 | `polr`: 式の `offset()` の列の欠損を 0 と読み、その行を残した (R は落とす)。データより長い `offset` の選択肢を黙って切り詰めた | 高 | 1.7.0 | 1.44.3 | 独立レビュー |
+| RG5 | `nlsPredict` がモデルの変数のない newdata にエラーでなくすべて NaN を返した | 低 | 1.7.0 | 1.44.3 | 独立レビュー |
+| RG4 | `multinom`: すべての行の重みが 0 の応答の水準で、係数が発散しても警告がなかった (nnet も同じ)。`multinomSummary` の擬似 R² の n が重み 0 の行を数えた | 低 | 1.14.0 | 1.44.3 | 独立レビュー |
+| RG3 | `multinomPredict` が式の中で作った因子 (`y ~ factor(g)`) の後の newdata で "object 'factor(g)' not found" で失敗した | 中 | 1.14.0 | 1.44.3 | 独立レビュー |
+| RG2 | `nls`: 欠損 (NaN・null) の重みがエラーだった。R は欠損値としてその行を落とす | 中 | ? | 1.44.3 | 独立レビュー |
+| RG1 | `nls` の自己開始モデルが開始値をパラメータの位置ではなく名前で引いた (尺度の違う `SSlogis(x, a, m, s)`、`SSmicmen(conc, K, Vm)`、`SSasymp(t, a, b, c)`)。SSfol は Dose を時間とし、lCl の開始値が固定だった。R が当てはめる所で失敗した | 中 | 1.31.0 | 1.44.3 | 独立レビュー |
+| MX7 | `lmerAnova` と `clmAnova` (Type II・III) の「ある項を含む項」の規則が lmerTest と違い、大きい項が周辺の項のない変数を含むモデル (`y ~ x + f:x`、`y ~ h + h:f`、`y ~ h + h:x:f`) で黙って別の F・Chisq を返した。lmerTest は対比で符号化された変数だけを数える | 高 | 0.14.0 | 1.44.3 | 独立レビュー |
+| MX6 | `kenwardRoger(fit).ddf(L)` が幅の違う L に NaN を返した (pbkrtest はエラー)。結果がキャッシュそのもので、変更が以後の呼び出しと emmeans に及んだ | 中 | 1.23.0 | 1.44.3 | 独立レビュー |
+| MX5 | `confintLmer`・`confintGlmer` が数でない `level` ("0.9") を黙って読んだ (Wald と profile は NaN、bootstrap は 0.9)。順不同の `parm` の行を並べ替えて返した | 中 | 1.10.0 | 1.44.3 | 独立レビュー |
+| MX4 | glmerPredict が `newoffset` の長さを newdata の最初の列 (モデルの使わない列でも) と比べた。newdata の `undefined` を欠測として扱わなかった | 中 | 1.0.0 | 1.44.3 | 独立レビュー |
+| MX3 | glmer が重み・offset の欠けた行を、式の関数 (`scale(x)`・`poly`・`ns`) の計算の前に落とした。R より少ない行で計算され (推定値が違う)、glmerPredict の予測も当てはめと合わなかった | 高 | 1.0.0 | 1.44.3 | 独立レビュー |
+| MX2 | `simulate` の `reForm` が列名の一部で列を選んだ (`(0 + x2 | g)` が `x` も選ぶ)。空白のある `"~ 0"` と因子の列を拒んだ | 高 | 1.6.0 | 1.44.3 | 独立レビュー |
+| MX1 | `simulate` に `useU: true` か `reForm: null` と theta なしの `newparams` を渡すと、変量効果を 2 回足した (当てはめ値ではなく Xβ̂ + 2Zb̂ が中心) | 高 | 1.6.0 | 1.44.3 | 独立レビュー |
+| CS7 | 長い空白の並びを削る時間が長さの 2 乗で増えた (80,000 個で 10 秒) | 低 | 1.36.0 | 1.44.3 | 独立レビュー |
+| CS6 | EUC-JP で読んだときの警告が Shift_JIS として正しいバイトでも「UTF-8 でも Shift_JIS でもない」と言った。strict の誤りの行番号が見出しと空行を数えた (R の 2 行目を 3 行目)。壊れたバイトが 1 つの短い UTF-8 を丸ごと windows-1252 で読んだ | 中 | 1.36.0 | 1.44.3 | 独立レビュー |
+| CS5 | `encoding: "UTF-16"` を常にリトルエンディアンで読んだ (ビッグエンディアンのファイルは警告なしに文字化け)。`encoding` なしでは BOM つきの UTF-16 (Excel の Unicode テキスト) を windows-1252 で、ISO-2022-JP をエスケープを残したまま UTF-8 で読んだ | 高 | 1.36.0 | 1.44.3 | 独立レビュー |
+| CS4 | make.names が不正な文字で始まる名前の前に X を付けなかった: `#` が `.` (R は `X.`)、`(円)` が `.円.` (R は `X.円.`)、全角空白で始まる 氏名 が `.氏名` | 高 | 1.36.0 | 1.44.3 | 独立レビュー |
+| CS3 | 前に空白のある数 (` 1`、TSV のタブ) が整数の列を実数にした。R は整数のまま (後ろの空白だけが実数にする)。整数の `-0` が -0 だった | 高 | 1.36.0 | 1.44.3 | 独立レビュー |
+| CS2 | readCsv が閉じ引用符の後の空白を落とした (`"x" ,1` が `x`)。R 4.6.2 は strip.white でなければ `"x "` | 高 | 1.36.0 | 1.44.3 | 独立レビュー |
+| CS1 | readCsv が引用符の中の改行を書かれたまま (`"x\r\ny"`・`"x\ry"`) 読んだ。R は `"x\ny"` | 高 | 1.36.0 | 1.44.3 | 独立レビュー |
 | FM15 | `rma` に調整変数をベクトルで渡すと係数の名前が "" になった (metafor は "mods") | 低 | 1.20.0 | 1.44.2 | 独立レビュー |
 | FM14 | 9999.7 を `1.000e+4` と表示した。拡張漢字・絵文字・結合文字で表の桁がずれた。セルの改行で表が崩れた (Markdown も)。一次従属の係数を NaN と表示した (R は NA)。`prop 3` と代わりの語 `parameter` を訳さなかった。列 `warnings` だけのデータを 2 回表示した | 低 | 1.39.0 | 1.44.2 | 独立レビュー |
 | FM13 | `labels`・`messages`・`terms` のどれかがない自作の locale が TypeError になった。`localeEn()` などがライブラリの辞書そのものを返し、変更が以後の出力すべてに及んだ。`resolveText({ msg: "toString" })` が例外を投げた | 中 | 1.39.0 | 1.44.2 | 独立レビュー |

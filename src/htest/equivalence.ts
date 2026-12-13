@@ -16,6 +16,7 @@
 
 // generated: na-normalize.mjs (import)
 import { naNumber, naNumbers } from "../internal/missing.js";
+import { rejectNullOptions } from "../internal/missing.js";
 import { pnorm } from "../distributions/normal.js";
 import { pt1, qt1 } from "../distributions/t.js";
 import { reported, unreported } from "../internal/warnings.js";
@@ -123,7 +124,9 @@ export function tost(x: Sample, y: Sample, options: TostOptions = {}): TostResul
   checkOptions(options, TOST_KEYS, "tost"); // generated: option-keys.mjs
   x = naNumbers(x); // generated: na-normalize.mjs
   y = naNumbers(y); // generated: na-normalize.mjs
-  const epsilon = options.epsilon ?? 1;
+  // 1.44.3 (Y4): null numbers are missing values (the errors of NaN below) and null logicals errors, not the defaults
+  rejectNullOptions(options, ["paired", "varEqual"]);
+  const epsilon = naNumber(options.epsilon) ?? 1;
   if (!(typeof epsilon === "number" && epsilon > 0 && epsilon < Infinity)) throw new RangeError("'epsilon' must be a positive number");
   let confLevel: number;
   // the upper tail probability of the t quantile: alpha itself where given (1 - confLevel would lose its digits)
@@ -134,7 +137,7 @@ export function tost(x: Sample, y: Sample, options: TostOptions = {}): TostResul
     confLevel = 1 - options.alpha;
     tail = options.alpha;
   } else {
-    confLevel = options.confLevel ?? 0.95;
+    confLevel = naNumber(options.confLevel) ?? 0.95;
     checkConfLevelOpen(confLevel);
     if (!(confLevel > 0.5)) throw new RangeError("'confLevel' must be greater than 0.5");
     tail = 1 - confLevel;
@@ -281,7 +284,8 @@ export function binomDiffEquivalenceTest(
   const margin = options.margin;
   if (margin === undefined) throw new TypeError("'margin' is required");
   if (!(typeof margin === "number" && margin > 0 && margin < 1)) throw new RangeError("'margin' must be a single number in (0, 1)");
-  const alpha = options.alpha ?? 0.05;
+  // 1.44.3 (Y4): a null alpha is a missing value (the error of NaN), not the default
+  const alpha = naNumber(options.alpha) ?? 0.05;
   checkAlpha(alpha, "alpha");
   const [a1, m1] = checkTrials(x1, n1, "x1", "n1");
   const [a2, m2] = checkTrials(x2, n2, "x2", "n2");

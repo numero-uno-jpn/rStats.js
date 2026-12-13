@@ -5,6 +5,8 @@
 // Medicine 16, 2143-2156. Written for rStats.js from the papers, pROC's help page and the output of its public
 // functions (oracle/roc-behaviour.md, sections 8 and "1.35.0"; no ported code).
 
+// generated: na-normalize.mjs (import)
+import { naNumber } from "../internal/missing.js";
 import { density, bwNrd, bwNrd0 } from "../descriptive/density.js";
 import { pnorm, qnorm } from "../distributions/normal.js";
 import { reported, unreported } from "../internal/warnings.js";
@@ -91,8 +93,10 @@ export interface SmoothRocResult {
  */
 export function smoothRoc(curve: RocResult, options: SmoothRocOptions = {}): SmoothRocResult {
   checkOptions(options, SMOOTH_ROC_KEYS, "smoothRoc"); // generated: option-keys.mjs
-  const method = matchChoice(options.method, ["binormal", "density"] as const);
-  const n = options.n ?? 512;
+  // 1.44.3 (W5, W6): a null method is an error, a null n, bw or adjust a missing value (an error in the checks), not
+  // the default
+  const method = matchChoice(options.method, ["binormal", "density"] as const, "method");
+  const n = naNumber(options.n) ?? 512;
   if (!(Number.isInteger(n) && n >= 2 && n <= 2 ** 24)) throw new RangeError("'n' must be an integer from 2 to 2^24");
   const direction = curve.direction;
   if (method === "binormal") {
@@ -152,7 +156,7 @@ export function smoothRoc(curve: RocResult, options: SmoothRocOptions = {}): Smo
   }
   // density: the bandwidth from all the observations, the grid three bandwidths beyond them
   const all = [...curve.controls, ...curve.cases];
-  const bwIn = options.bw ?? "nrd0";
+  const bwIn = naNumber(options.bw) ?? "nrd0";
   let bw: number;
   if (typeof bwIn === "number") {
     if (!(bwIn > 0 && bwIn < Infinity)) throw new RangeError("'bw' must be a positive finite number");
@@ -161,7 +165,8 @@ export function smoothRoc(curve: RocResult, options: SmoothRocOptions = {}): Smo
     const rule = matchChoice(bwIn.toLowerCase(), ["nrd0", "nrd"] as const);
     bw = rule === "nrd0" ? bwNrd0(all) : bwNrd(all);
   }
-  const adjust = options.adjust ?? 1;
+  const adjust = naNumber(options.adjust) ?? 1;
+  if (Number.isNaN(adjust)) throw new RangeError("'adjust' must be a number");
   let lo = Infinity;
   let hi = -Infinity;
   for (const v of all) {

@@ -19,7 +19,8 @@
 //   then forms the mean squares from the components with n the number of rows (subjects with no rating included).
 
 // generated: na-normalize.mjs (import)
-import { naNumbers } from "../internal/missing.js";
+import { naNumber, naNumbers } from "../internal/missing.js";
+import { rejectNullOptions } from "../internal/missing.js";
 import { pf1, qf1 } from "../distributions/f.js";
 import { ldexp, ldexpWide, scaleToUnit } from "../internal/summary.js";
 import { reported } from "../internal/warnings.js";
@@ -382,6 +383,8 @@ function remlCrossed(
 export function ICC(x: readonly (readonly number[])[], options: ICCOptions = {}): ICCResult {
   checkOptions(options, ICC_KEYS, "ICC"); // generated: option-keys.mjs
   x = naNumbers(x); // generated: na-normalize.mjs
+  // 1.44.3 (Y4): a null lmer is an error and a null confLevel a missing value (R's NA), not the defaults
+  rejectNullOptions(options, ["lmer"]);
   const lmer = options.lmer ?? true;
   if (typeof lmer !== "boolean") throw new TypeError("'lmer' must be true or false");
   let alpha: number;
@@ -391,7 +394,7 @@ export function ICC(x: readonly (readonly number[])[], options: ICCOptions = {})
     if (!(typeof alpha === "number" && alpha > 0 && alpha < 1)) throw new RangeError("'alpha' must be a single number in (0, 1)");
     confLevel = 1 - alpha;
   } else {
-    confLevel = options.confLevel ?? 0.95;
+    confLevel = naNumber(options.confLevel) ?? 0.95;
     checkConfLevelOpen(confLevel);
     alpha = 1 - confLevel;
   }

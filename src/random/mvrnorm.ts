@@ -191,6 +191,8 @@ export function mvrnorm(n: number, mu: readonly number[], Sigma: MatrixInput, op
   n = naNumber(n); // generated: na-normalize.mjs
   mu = naNumbers(mu); // generated: na-normalize.mjs
   Sigma = naNumbers(Sigma); // generated: na-normalize.mjs
+  // 1.44.3 (GLM random H4): a missing-value tol is R's NA, an error, not the default 1e-6
+  if (options.tol !== undefined && (options.tol === null || Number.isNaN(options.tol))) throw new RangeError("missing value where TRUE/FALSE needed");
   const tol = options.tol ?? 1e-6;
   const S = Array.from(Sigma, (r) => Array.from(r));
   if (S.some((r) => r.length !== S[0]!.length)) throw new TypeError("all rows of the matrix must have the same length");

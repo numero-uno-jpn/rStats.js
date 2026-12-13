@@ -3739,6 +3739,271 @@
       ]
     },
     {
+      "id": "D1461",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Deliberate differences",
+          "Hypothesis tests"
+        ],
+        "ja": [
+          "意図的な違い",
+          "仮説検定"
+        ]
+      },
+      "version": "1.44.3",
+      "text": {
+        "en": "- **`brunnerMunzelTest` with `confLevel` `NaN` or `null`** (lawstat's `alpha = NA`) throws \"confLevel must be a\n  number between 0 and 1\" (`null` is a missing value from 1.44.3; before, it was taken as the default 0.95). lawstat\n  returns the test with an interval of `NA`. experiments/review1443-tests1-fix1.R (1.44.3).",
+        "ja": "- **`confLevel` が `NaN` または `null` の `brunnerMunzelTest`** (lawstat の `alpha = NA`) は \"confLevel must be a number\n  between 0 and 1\" で止まります (`null` は 1.44.3 から欠測値です。それより前は既定の 0.95 として扱っていました)。lawstat\n  は検定を行い、区間を `NA` で返します。experiments/review1443-tests1-fix1.R (1.44.3)。"
+      },
+      "functions": [
+        "brunnerMunzelTest"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-12"
+      },
+      "notes": "",
+      "tags": [
+        "area:hypothesis-tests",
+        "pkg:lawstat",
+        "topic:intervals",
+        "topic:missing",
+        "topic:validation"
+      ]
+    },
+    {
+      "id": "D1462",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Deliberate differences",
+          "Hypothesis tests"
+        ],
+        "ja": [
+          "意図的な違い",
+          "仮説検定"
+        ]
+      },
+      "version": "1.44.3",
+      "text": {
+        "en": "- **The exact test of `fisherTest` for a table larger than 2 × 2** stops with a RangeError that suggests\n  `simulatePValue: true` when the network algorithm needs more than 1e8 steps (1.44.3; about 1.5 GB of memory and 9 s: the limit guards\n  against a crash, not against slowness). The limit counts steps, so it does not depend on the machine. R's `fisher.test` stops with \"FEXACT error 6\" or \"7\" (\"Increase\n  workspace or consider using 'simulate.p.value=TRUE'\") when its `workspace` (default 200000) is too small, so the\n  tables each refuses differ: a 3 × 5 table of n = 189 is an error in R with the default workspace and gives 0.2023727\n  here; a 4 × 4 table of 12 and 13 (n = 200) gives 1 in R at once and is an error here (a 4 × 4 table of equal counts\n  9, n = 144, is computed here in about 5 s). Before 1.44.3 there\n  was no limit: a 4 × 4 table of n = 200 took 33 s and a 5 × 5 table of n = 250 ran out of memory and crashed the\n  process (R: \"FEXACT error 6\"). experiments/review1443-tests2-fix1.R and -fix3.R (1.44.3).",
+        "ja": "- **2 × 2 より大きい表に対する `fisherTest` の正確検定**は、ネットワーク法の手順が 1e8 回を超えると、\n  `simulatePValue: true` を勧める RangeError で止まります (1.44.3。メモリ約 1.5 GB・約 9 秒です。上限は遅さでなく\n  プロセスが落ちるのを防ぐためのものです)。上限は手順の回数で数えるので、計算機に\n  よりません。R の `fisher.test` は `workspace` (既定 200000) が足りないと \"FEXACT error 6\" や \"7\" (\"Increase workspace\n  or consider using 'simulate.p.value=TRUE'\") で止まるため、止まる表がそれぞれ違います。n = 189 の 3 × 5 表は既定の\n  workspace の R ではエラーで、rStats.js では 0.2023727 を返します。12 と 13 の 4 × 4 表 (n = 200) は R ではすぐに 1 を返し、\n  rStats.js ではエラーです (各度数が 9 の 4 × 4 表、n = 144 は約 5 秒で計算します)。1.44.3 より前は上限が無く、n = 200 の 4 × 4 表は 33 秒かかり、n = 250 の\n  5 × 5 表はメモリを使い切ってプロセスが落ちていました (R は \"FEXACT error 6\")。experiments/review1443-tests2-fix1.R\n  と -fix3.R (1.44.3)。"
+      },
+      "functions": [
+        "fisherTest"
+      ],
+      "rFunctions": [
+        "fisher.test"
+      ],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/review1443-tests2-fix1.R",
+        "experiments/review1443-tests2-fix3.R"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-12"
+      },
+      "notes": "",
+      "tags": [
+        "area:hypothesis-tests",
+        "pkg:base-r",
+        "topic:large",
+        "topic:p-values",
+        "topic:random",
+        "topic:validation"
+      ]
+    },
+    {
+      "id": "D1463",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Deliberate differences",
+          "Hypothesis tests"
+        ],
+        "ja": [
+          "意図的な違い",
+          "仮説検定"
+        ]
+      },
+      "version": "1.44.3",
+      "text": {
+        "en": "- **`poissonTest` of one count with `confLevel` `NaN` or `null`** throws \"confLevel must be a number between 0 and 1\"\n  (`null` is a missing value from 1.44.3; before, it was taken as the default 0.95). R's `poisson.test(7, conf.level =\n  NA)` returns the test with an interval of `NA`; with two counts R stops (\"'conf.level' must be a single number between\n  0 and 1\"), as rStats.js does. experiments/review1443-tests2-fix1.R (1.44.3).",
+        "ja": "- **`confLevel` が `NaN` または `null` の、度数 1 つの `poissonTest`** は \"confLevel must be a number between 0 and 1\"\n  で止まります (`null` は 1.44.3 から欠測値です。それより前は既定の 0.95 として扱っていました)。R の\n  `poisson.test(7, conf.level = NA)` は検定を行い、区間を `NA` で返します。度数 2 つでは R も止まり (\"'conf.level' must be\n  a single number between 0 and 1\")、rStats.js と同じです。experiments/review1443-tests2-fix1.R (1.44.3)。"
+      },
+      "functions": [
+        "poissonTest"
+      ],
+      "rFunctions": [
+        "poisson.test"
+      ],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/review1443-tests2-fix1.R"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-12"
+      },
+      "notes": "",
+      "tags": [
+        "area:hypothesis-tests",
+        "pkg:base-r",
+        "topic:intervals",
+        "topic:missing",
+        "topic:validation"
+      ]
+    },
+    {
+      "id": "D1464",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Deliberate differences",
+          "Hypothesis tests"
+        ],
+        "ja": [
+          "意図的な違い",
+          "仮説検定"
+        ]
+      },
+      "version": "1.44.3",
+      "text": {
+        "en": "- **`powerRocTest(roc1, roc2)` of two curves of one response with a missing predictor value** uses the variances,\n  the covariance and the sizes of the curves paired as `rocTest` and `covRoc` pair them: rebuilt on the observations\n  where neither predictor is missing (1.44.3; before, the variances were of the curves as given and the covariance of\n  the paired ones). pROC's `power.roc.test` takes the curves as they are: power 0.0351 where its value on the\n  complete cases is rStats.js's 0.03166 (see also D1352 for the covariance). experiments/review1443-tests4-fix1.R\n  (1.44.3).",
+        "ja": "- **予測変数に欠測値がある 1 つの応答の 2 つの曲線の `powerRocTest(roc1, roc2)`** は、`rocTest` や `covRoc` と同じく\n  対にした曲線 (どちらの予測変数も欠けていない観測で作り直したもの) の分散・共分散・大きさを使います (1.44.3。それより\n  前は分散が与えた曲線のもの、共分散が対にした曲線のものでした)。pROC の `power.roc.test` は曲線をそのまま取ります:\n  完全な症例での値が rStats.js の 0.03166 のところ、検出力 0.0351 です (共分散は D1352 も参照)。\n  experiments/review1443-tests4-fix1.R (1.44.3)。"
+      },
+      "functions": [
+        "covRoc",
+        "powerRocTest",
+        "rocTest"
+      ],
+      "rFunctions": [
+        "power.roc.test"
+      ],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/review1443-tests4-fix1.R"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-13"
+      },
+      "notes": "",
+      "tags": [
+        "area:hypothesis-tests",
+        "pkg:pROC",
+        "topic:missing",
+        "topic:r-version"
+      ]
+    },
+    {
+      "id": "D1465",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Deliberate differences",
+          "Hypothesis tests"
+        ],
+        "ja": [
+          "意図的な違い",
+          "仮説検定"
+        ]
+      },
+      "version": "1.44.3",
+      "text": {
+        "en": "- **`timeROCCompare` and `timeROCAucDiff` of two fits whose markers are missing at different rows** throw \"the two\n  fits dropped different subjects with missing values: fit both on the subjects with both markers\" (1.44.3; before, the\n  check compared only the times and event indicators kept, so rows of equal time and status passed). timeROC's\n  `compare` subtracts the iid representations subject by subject as they are, so it pairs different subjects without\n  a message: p-values 0.1948 and 0.7002 where the fits on the common rows give 0.1107 and 0.5673. The fits keep the\n  indices of their rows (`timeRocData.kept`) for the check. experiments/review1443-tests4-fix1.R (1.44.3).",
+        "ja": "- **マーカーの欠測の行が違う 2 つの当てはめの `timeROCCompare` と `timeROCAucDiff`** は \"the two fits dropped different\n  subjects with missing values: fit both on the subjects with both markers\" で止まります (1.44.3。それより前は残した\n  時間とイベントの指標だけを比べていたので、時間と状態が等しい行なら通っていました)。timeROC の `compare` は iid 表現を\n  そのまま対象ごとに引くので、違う対象どうしを黙って対にします: 共通の行での当てはめでは 0.1107 と 0.5673 のところ、p 値は\n  0.1948 と 0.7002 です。当てはめは確かめのために行の添字 (`timeRocData.kept`) を持ちます。\n  experiments/review1443-tests4-fix1.R (1.44.3)。"
+      },
+      "functions": [
+        "timeROCAucDiff",
+        "timeROCCompare"
+      ],
+      "rFunctions": [
+        "compare"
+      ],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/review1443-tests4-fix1.R"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-13"
+      },
+      "notes": "",
+      "tags": [
+        "area:survival-analysis",
+        "pkg:timeROC",
+        "topic:missing",
+        "topic:output",
+        "topic:p-values"
+      ]
+    },
+    {
       "id": "D0437",
       "kind": "item",
       "section": {
@@ -8029,8 +8294,8 @@
       },
       "version": "1.35.1",
       "text": {
-        "en": "- **polychor on degenerate tables** (`polychor`, 1.35.1): with constant x polycor stops (\"missing value where TRUE/FALSE needed\") where rStats.js returns rho NaN; with ML and std.err where the correlation stops at polycor's bound 0.9999 its finite-difference Hessian is singular and it stops (\"Lapack routine dgesv: system is exactly singular\") where rStats.js returns 0.9999 with its warnings and var NaN; and near ±1 the two-step likelihood is flat to 1e-13 over an interval, so the two stop at different points of it (polycor's once 3.6e-6 below the maximum).",
-        "ja": "- **退化した表での polychor** (`polychor`, 1.35.1): x が定数のとき、polycor は停止します (\"missing value where TRUE/FALSE needed\") が、rStats.js は rho が NaN を返します。ML と std.err で相関が polycor の境界 0.9999 で止まるとき、その有限差分のヘッセ行列は特異で、polycor は停止します (\"Lapack routine dgesv: system is exactly singular\") が、rStats.js は警告つきで 0.9999 を返し、var は NaN です。また ±1 付近では 2 段階の尤度がある区間で 1e-13 まで平坦なので、両者はその区間の別の点で止まります (polycor は最大値より 3.6e-6 下で止まったことがあります)。"
+        "en": "- **polychor on degenerate tables** (`polychor`, 1.35.1): with ML and std.err where the correlation stops at polycor's bound 0.9999 its finite-difference Hessian is singular and it stops (\"Lapack routine dgesv: system is exactly singular\") where rStats.js returns 0.9999 with its warnings and var NaN; and near ±1 the two-step likelihood is flat to 1e-13 over an interval, so the two stop at different points of it (polycor's once 3.6e-6 below the maximum). (polyserial with a constant x, where polycor stops with \"missing value where TRUE/FALSE needed\", returned rho NaN until 1.44.3; since then it is an error, as in polycor.)",
+        "ja": "- **退化した表での polychor** (`polychor`, 1.35.1): ML と std.err で相関が polycor の境界 0.9999 で止まるとき、その有限差分のヘッセ行列は特異で、polycor は停止します (\"Lapack routine dgesv: system is exactly singular\") が、rStats.js は警告つきで 0.9999 を返し、var は NaN です。また ±1 付近では 2 段階の尤度がある区間で 1e-13 まで平坦なので、両者はその区間の別の点で止まります (polycor は最大値より 3.6e-6 下で止まったことがあります)。 (x が定数の polyserial は、polycor が \"missing value where TRUE/FALSE needed\" で停止するところ、1.44.3 より前は rho NaN を返していました。それ以降は polycor と同じくエラーです。)"
       },
       "functions": [
         "polychor"
@@ -8048,7 +8313,8 @@
       },
       "reports": [],
       "evidence": [
-        "experiments/check1351-p3s-polychor2s1.txt"
+        "experiments/check1351-p3s-polychor2s1.txt",
+        "experiments/review1443-tests6-fix1.R"
       ],
       "followUp": [],
       "review": {
@@ -8064,7 +8330,120 @@
         "topic:degenerate",
         "topic:intervals",
         "topic:missing",
-        "topic:output"
+        "topic:output",
+        "topic:validation"
+      ]
+    },
+    {
+      "id": "D1469",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Deliberate differences",
+          "Hypothesis tests"
+        ],
+        "ja": [
+          "意図的な違い",
+          "仮説検定"
+        ]
+      },
+      "version": "1.44.3",
+      "text": {
+        "en": "- **Alpha with one of two items dropped** (`cronbachAlpha`, 1.44.3): with two items (also where two are left after the\n  constant items are deleted), `alphaDrop` is `[NaN, NaN]`: alpha of the one item left is 0/0 (k/(k − 1) with k = 1).\n  psych's `alpha.drop$raw_alpha` gives numbers there that are not alpha: in the cases checked, the covariance of the two\n  items over the variance of the item left (0.8333 and 0.9615 for `cbind(c(1, 2, 3, 4, 2), c(2, 3, 3, 5, 2))`); its\n  documentation does not describe them. experiments/review1443-tests6-fix1.R (1.44.3).",
+        "ja": "- **2 項目から 1 項目を除いたときの alpha** (`cronbachAlpha`、1.44.3): 項目が 2 つのとき (定数の項目を除いて 2 つ残るときも)、\n  `alphaDrop` は `[NaN, NaN]` です。残る 1 項目の alpha は 0/0 (k = 1 で k/(k − 1)) です。psych の `alpha.drop$raw_alpha` は\n  ここで数を返しますが、それは alpha ではなく、確かめた例では 2 項目の共分散を残った項目の分散で割った値でした\n  (`cbind(c(1, 2, 3, 4, 2), c(2, 3, 3, 5, 2))` で 0.8333 と 0.9615)。psych の文書にも説明はありません。\n  experiments/review1443-tests6-fix1.R (1.44.3)。"
+      },
+      "functions": [
+        "cronbachAlpha"
+      ],
+      "rFunctions": [
+        "psych::alpha"
+      ],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/review1443-tests6-fix1.R"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-13"
+      },
+      "notes": "",
+      "tags": [
+        "area:agreement-reliability-and-factor-analysis",
+        "pkg:psych",
+        "topic:degenerate"
+      ],
+      "tagEdits": {
+        "remove": [
+          "topic:validation"
+        ]
+      }
+    },
+    {
+      "id": "D1470",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Deliberate differences",
+          "Hypothesis tests"
+        ],
+        "ja": [
+          "意図的な違い",
+          "仮説検定"
+        ]
+      },
+      "version": "1.44.3",
+      "text": {
+        "en": "- **Paired `tTOST` where x or y is constant** (`tTOST`, `logTOST`, 1.44.3): the correlation of the pairs is undefined.\n  TOSTER warns \"the standard deviation is zero\" (from cor) and then stops (\"object 'Best.Low' not found\") for the default\n  interval, with SMD bounds and with the repeated-measures correction, and gives NA for the whole row of the\n  standardised difference with the goulet and t intervals. rStats.js gives the same warning with the tests and the\n  standardised difference that does not need the correlation (Hedges's g(z) with its nct interval); with the goulet, t\n  and z intervals the estimate is kept and its standard error and interval are NaN, with a warning that says why; the\n  repeated-measures correction (`rmCorrection`) is an error that names the cause (before 1.44.3, the root finder's\n  \"lower < upper is not fulfilled\"). experiments/review1443-tests6-fix1.R (1.44.3).",
+        "ja": "- **x か y が定数の対応のある `tTOST`** (`tTOST`、`logTOST`、1.44.3): 対の相関は定義されません。TOSTER は (cor からの)\n  警告 \"the standard deviation is zero\" を出したうえで、既定の区間、SMD の境界、反復測定の補正のいずれでも停止し\n  (\"object 'Best.Low' not found\")、goulet と t の区間では標準化差の行全体が NA です。rStats.js は同じ警告を出し、検定と、\n  相関を要しない標準化差 (Hedges's g(z) と nct の区間) を返します。goulet・t・z の区間では推定値はそのままで、標準誤差と\n  区間は NaN になり、理由を述べる警告を付けます。反復測定の補正 (`rmCorrection`) は原因を述べるエラーです (1.44.3 より前は\n  根の探索の \"lower < upper is not fulfilled\")。experiments/review1443-tests6-fix1.R (1.44.3)。"
+      },
+      "functions": [
+        "logTOST",
+        "tTOST"
+      ],
+      "rFunctions": [
+        "TOSTER::t_TOST",
+        "TOSTER::log_TOST"
+      ],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-fails",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/review1443-tests6-fix1.R"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-13"
+      },
+      "notes": "",
+      "tags": [
+        "area:hypothesis-tests",
+        "pkg:TOSTER",
+        "topic:degenerate",
+        "topic:intervals",
+        "topic:output",
+        "topic:validation"
       ]
     },
     {

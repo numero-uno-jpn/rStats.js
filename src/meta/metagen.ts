@@ -148,6 +148,8 @@ export interface MetaResult {
   methodRandomCi: "classic" | "HK";
   /** The tau2 interval method used. */
   methodTauCi: "QP" | "J" | "BJ";
+  /** The confidence level of the pooled intervals (meta's level.ma), which metainf, metacum and trimfill use. */
+  levelMa: number;
   /** The summary measure of {@link metabin} (`"RR"`, `"OR"` or `"RD"`; absent for the other functions): {@link metabias}' Harbord test uses it. */
   sm?: string;
   /** R's warnings, each once, in R's order (an empty array when there are none). */
@@ -293,7 +295,8 @@ function metaCoreScaled(TE: readonly number[], seTE: readonly number[], options:
     // one study: no between-study variance (R's NA)
     tau2: k > 1 ? tau2 : NaN, "lower.tau2": lt, "upper.tau2": ut, tau: k > 1 ? Math.sqrt(tau2) : NaN, "lower.tau": Math.sqrt(lt), "upper.tau": Math.sqrt(ut),
     H, "lower.H": lH, "upper.H": uH, I2, "lower.I2": lI2, "upper.I2": uI2,
-    "w.common": w, "w.random": wr, methodTau, methodRandomCi: ciMethod, methodTauCi, warnings: [],
+    // 1.44.3 (K4): levelMa kept, for metainf, metacum and trimfill (meta's x$level.ma)
+    "w.common": w, "w.random": wr, methodTau, methodRandomCi: ciMethod, methodTauCi, levelMa, warnings: [],
   };
 }
 

@@ -204,6 +204,9 @@ function analyse(t, paramName, depth, seen) {
   }
   const values = {};
   const kinds = {};
+  // 1.44.3: the keys whose type allows null (null has a meaning of its own there); a null for any other key is R's NA
+  // and an error (src/internal/nullableOptions.ts, checked by checkOptions)
+  const nullable = [...propTypes].filter(([, types]) => types.some((t) => (t.isUnionType() ? t.getTypes() : [t]).some((m) => m.flags & TypeFlags.Null))).map(([k]) => k);
   for (const [key, types] of propTypes) {
     const v = literalValues(types);
     if (v.length) values[key] = v;
@@ -222,8 +225,9 @@ function analyse(t, paramName, depth, seen) {
           const prev = nested.find((n) => n.path === key);
           if (prev) {
             for (const k of inner.keys) if (!prev.keys.includes(k)) prev.keys.push(k);
+            for (const k of inner.nullable) if (!prev.nullable.includes(k)) prev.nullable.push(k);
           } else {
-            nested.push({ path: key, keys: inner.keys, ...(inner.flags.length ? { flags: inner.flags } : {}), type: typeText(pt) });
+            nested.push({ path: key, keys: inner.keys, nullable: [...inner.nullable], ...(inner.flags.length ? { flags: inner.flags } : {}), type: typeText(pt) });
           }
           for (const n of inner.nested) nested.push({ ...n, path: `${key}.${n.path}` });
           for (const n of inner.nestedExcluded) nestedExcluded.push({ ...n, path: `${key}.${n.path}` });
@@ -239,7 +243,7 @@ function analyse(t, paramName, depth, seen) {
       }
     }
   }
-  return { kind: "options", keys, nested, nestedExcluded, flags, values, kinds };
+  return { kind: "options", keys, nested, nestedExcluded, flags, values, kinds, nullable };
 }
 
 /** The kind of a parameter for the table: options, primitive, or excluded with the reasons. */
@@ -335,6 +339,8 @@ for (const entryFile of entries) {
           sigOut.options.push(optionEntry(p, pt, index, rest, a));
           const pos = (fn.byPosition[index] ??= { keys: [], nested: {} });
           for (const k of a.keys) if (!pos.keys.includes(k)) pos.keys.push(k);
+          for (const k of a.nullable) if (!(pos.nullable ??= []).includes(k)) pos.nullable.push(k);
+          for (const n of a.nested) for (const k of n.nullable ?? []) if (!((pos.nestedNullable ??= {})[n.path] ??= []).includes(k)) pos.nestedNullable[n.path].push(k);
           for (const [k, v] of Object.entries(a.values)) {
             const list = ((pos.values ??= {})[k] ??= []);
             for (const x of v) if (!list.includes(x)) list.push(x);
@@ -726,5 +732,57 @@ const json = (v) => `${JSON.stringify(v, null, 2)}\n`;
 if (tablePath) writeFileSync(tablePath, json(out));
 else if (!write) process.stdout.write(json(out));
 if (write) writeChecks(withOptions);
+const HANDLED_ELSEWHERE = {
+  lmer: ["REML"], lmerPredict: ["allowNewLevels"], optim: ["control.fnscale", "control.maxit", "control.abstol"], coxph: ["control.timefix"],
+  uniroot: ["extendInt", "fLower", "fUpper"], grad: ["method"], jacobian: ["method"], hessian: ["method"], cohensD: ["mu", "pooledSd", "paired", "adjust"],
+  hedgesG: ["mu", "pooledSd", "paired", "adjust"], tabulate: ["nbins"], fisherTest: ["or", "confLevel"], binomTest: ["p", "confLevel"],
+  kwAllPairsConoverTest: ["pAdjustMethod"], glmerAnova: ["refit"], sample: ["replace"], sampleInt: ["replace"], epiSssupb: ["sidedTest", "nfractional"], lmerAnova: ["refit"],
+  epiSssupc: ["sidedTest", "nfractional"], timeROC: ["weighting", "cause", "iid", "roc"],
+  // (the full tests after the exemptions were narrowed: handled in helpers, with tests of their own)
+  wpRmanova: ["alpha"], coords: ["bestWeights", "bestMethod", "bestPolicy"], tost: ["confLevel"], ansariTest: ["confLevel"], corTest: ["confLevel"], icc: ["confLevel"], mantelhaenTest: ["confLevel"],
+  propTest: ["confLevel"], wilcoxTest: ["confLevel", "tolRoot", "mu"], lmerContest: ["confint", "joint"], auc: ["focus", "correct"], approx: ["method", "rule"],
+  free1way: ["mu", "B"], poissonTest: ["r", "T", "confLevel"], powerPaired2x2: ["sigLevel", "nullOddsRatio", "errbound"], powerTTest: ["tol"], powerPropTest: ["tol"],
+  glmnet: ["upperLimits", "lowerLimits"], rocTest: ["alternative", "method", "confLevel", "bootN", "bootStratified"], ICC: ["confLevel"], diagnosticTests: ["confLevel"],
+  shirleyWilliamsTest: ["nperm"], ciAuc: ["confLevel", "bootN", "bootStratified", "method"], ciCoords: ["confLevel", "bootN", "bootStratified"], smoothRoc: ["n", "bw", "adjust"],
+};
+// 1.44.3: the options whose type allows null, by function, under the names checkOptions gives them (a nested key as
+// "path.key", with the position's name in front where POSITION_PATHS gives one)
+if (write) {
+  const reg = {};
+  for (const f of withOptions) {
+    for (const [p, pos] of Object.entries(f.byPosition)) {
+      const named = POSITION_PATHS[f.name]?.[Number(p)];
+      const pre = (path) => [named, path].filter(Boolean).join(".");
+      const add = (k) => { if (!(reg[f.name] ??= []).includes(k)) reg[f.name].push(k); };
+      for (const k of pos.nullable ?? []) add(pre("") ? `${pre("")}.${k}` : k);
+      for (const [path, ks] of Object.entries(pos.nestedNullable ?? {})) for (const k of ks) add(`${pre(path)}.${k}`);
+    }
+  }
+  // the numbers that naOptions turns from null into NaN at the start of a function (R's NA propagates there, as
+  // dnorm(1, mean = NA) is NA: the user's decision of 2026-12-12, kept on 2026-12-13): not errors either
+  for (const file of sourceFiles(`${root}src`)) {
+    const text = readFileSync(file, "utf8");
+    const starts = [...text.matchAll(/^export function (\w+)/gm)];
+    starts.forEach((m, i) => {
+      const part = text.slice(m.index, starts[i + 1]?.index ?? text.length);
+      const add = (k) => { if (!(reg[m[1]] ??= []).includes(k)) reg[m[1]].push(k); };
+      const listed = (text) => text.split(",").map((x) => x.trim().replace(/^["']|["']$/g, "")).filter(Boolean);
+      // (only the distributions' and random numbers' parameters, the scope of the decision of 2026-12-12: elsewhere the
+      // NaN of naOptions was then taken as the default, which the contract audit's option-null found again)
+      if (/\/src\/(distributions|random)\//.test(file)) for (const n of part.matchAll(/naOptions\(\w+, \[([^\]]*)\](?:, \[([^\]]*)\])?\)/g)) for (const k of listed(`${n[1]},${n[2] ?? ""}`)) add(k);
+      // and the options whose null the function deals with itself, with R's message or a meaning of its own (1.44.3:
+      // the reviews' fixes, lmer's logical null): rejectNullOptions, naNumber(options.x), options.x === null, matchChoice
+      // and matchAlternative (which name the option for null)
+      for (const n of part.matchAll(/rejectNullOptions\(\w+, \[([^\]]*)\](?:, \[([^\]]*)\])?\)/g)) for (const k of listed(`${n[1]},${n[2] ?? ""}`)) add(k);
+      for (const n of part.matchAll(/\b(?:options|opts|o|control)\.(\w+)\s*===?\s*null\b/g)) add(n[1]);
+
+    });
+  }
+  // the options whose null a helper of the function deals with (found by the full tests of 1.44.3: their own messages,
+  // or a meaning of their own such as lmer's logical null for the default, test/lmerReport014.test.ts)
+  for (const [fn, keys] of Object.entries({ ...HANDLED_ELSEWHERE, ...JSON.parse(readFileSync(`${root}briefs/debug/null-handled.json`, "utf8")).handled })) for (const k of keys) if (!(reg[fn] ??= []).includes(k)) reg[fn].push(k);
+  const body = Object.keys(reg).sort().map((k) => `  ${JSON.stringify(k)}: ${JSON.stringify(reg[k].sort())},`).join("\n");
+  writeFileSync(`${root}src/internal/nullableOptions.ts`, `// Generated by \`node scripts/option-keys.mjs --write\` from the option types; do not edit.\n// The options whose type allows null (a meaning of its own, such as the quantity to solve for) and the numbers that\n// naOptions turns into NaN (R's NA propagates, as dnorm(1, mean = NA) is NA), by function: a null for any other option\n// is R's NA and an error in checkOptions (1.44.3, the user's decisions of 2026-12-12 and 2026-12-13).\nexport const NULLABLE_OPTIONS: Readonly<Record<string, readonly string[]>> = {\n${body}\n};\n`);
+}
 if (excludedPath) writeFileSync(excludedPath, json(excludedList));
 process.stderr.write(`${withOptions.length} functions with options of ${counts.functions}; ${counts.optionParameters} option parameters, ${counts.excludedParameters} excluded\n`);

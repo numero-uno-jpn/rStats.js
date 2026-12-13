@@ -68,7 +68,8 @@ const KNOWN: KnownFuzz[] = [
   ...["icc", "alpha", "partial.r"].map((fn) => ({ fn, when: scaled, reason: SCALE })),
   ...["icc", "kappam.fleiss", "partial.r"].map((fn) => ({ fn, when: hasNa, reason: NA })),
   ...["kappa2", "icc"].map((fn) => ({ fn, when: fewComplete, reason: "D0401: fewer than two complete subjects have no agreement (rStats.js: \"at least 2 complete rating pairs are needed\", \"at least 2 subjects and 2 raters are needed\"); irr returns NaN" })),
-  ...["alpha", "partial.r"].map((fn) => ({ fn, when: (c: FuzzCase) => constant(c) && c.r.error !== undefined, reason: "D0979's kind: all values equal (no variance, no correlation): psych stops (alpha: \"'x' is empty\" after deleting the items without variance; partial.r: \"infinite or missing values in 'x'\"); rStats.js returns NaN" })),
+  // (alpha removed in 1.44.3 (Y1): cronbachAlpha deletes the constant items and stops with fewer than two left, as psych)
+  ...["partial.r"].map((fn) => ({ fn, when: (c: FuzzCase) => constant(c) && c.r.error !== undefined, reason: "D0979's kind: all values equal (no variance, no correlation): psych stops (partial.r: \"infinite or missing values in 'x'\"); rStats.js returns NaN" })),
   { fn: "icc", when: (c) => c.opts.r0 !== undefined && !(Number(c.opts.r0) >= -1 && Number(c.opts.r0) < 1), reason: "D0401: an r0 outside [-1, 1) has no meaning (an error in rStats.js); irr returns its F test against it" },
   { fn: "alpha", when: (c) => ax(c, "largeN") && (c.r.warnings ?? []).every((w) => /Number of categories should be increased/.test(w)), reason: "D1324 (NEW-htestA-6, R's warning): psych's alpha of 10000 rows warns \"Number of categories should be increased in order to count frequencies\" (its table of response frequencies, not part of alpha); the coefficients agree" },
 ];

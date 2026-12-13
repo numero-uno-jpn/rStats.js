@@ -7,6 +7,54 @@ While the version is 0.x, a minor release (0.y.0) may contain breaking changes;
 they are listed under **Breaking** for each release. From 1.0.0 the project follows
 [Semantic Versioning](https://semver.org/).
 
+## 1.44.3 - 2026-12-13
+
+A debugging release: no new functions. Independent reviews of the CSV readers, the mixed models, the regression
+models, the meta-analysis and every hypothesis test (one agent per part, each finding run and compared with R), GLM-5.3
+Flash's reviews of the remaining areas (descriptive statistics, multivariate analysis, time series, smoothing, plots,
+distributions, random numbers, numerical routines, linear algebra, special functions) checked by Claude, and a new
+property of the contract audit (option-null) over every fuzz case. About 150 faults are fixed; each is in
+reliability/bugs.json (CS, MX, RG, MT, TS and GL entries) and in docs/reliability.md, with the logs
+experiments/review1443-log.md and experiments/review1443-glm-triage.md.
+
+### Changed results
+
+- **An option given as null is R's NA and an error** (`option 'paired' of tTest is null (R's NA); leave it out for its
+  default`), unless its type allows null (a meaning of its own, such as the quantity a power function solves for), the
+  function deals with null itself, or it is a parameter of a distribution or of the random numbers (NaN there, as
+  `dnorm(1, mean = NA)` is NA in R). It silently became the default in about 580 pairs of a function and an option.
+  Leaving the option out (or undefined) still gives the default. The list is generated (src/internal/nullableOptions.ts).
+- Unknown choices are errors with R's match.arg message, where they were taken as another choice: `hist`'s breaks,
+  `rank`'s tiesMethod (abbreviations accepted), `loess`'s surface and statistics, `arima`'s method, `croston`'s type,
+  `dmTest`'s alternative, `ndiffs`' test, `ets`' ic, `regtest`'s predictor (which also gains "ni", "sqrtni" and
+  "sqrtninv"), `spline` and `splinefun` (abbreviated methods accepted).
+- `fisherTest`'s exact test of a table larger than 2 x 2 stops with an error that suggests `simulatePValue` beyond 1e8
+  steps of the network algorithm (about 1.5 GB and 9 s): a 5 x 5 table of n = 250 ran out of memory and crashed the
+  process (D1462).
+- `cronbachAlpha` deletes a constant item before every quantity, as psych and its warning say (raw alpha and the
+  others were wrong).
+- `aov(x, g)` returns the residuals, fitted values and rows in the input order (they were sorted by group).
+- `qqPlotData`'s axis labels are "Theoretical Quantiles" and "Sample Quantiles", as R's qqnorm.
+
+### Fixed
+
+- Rows out of step: paired ROC curves with missing values at different rows (`rocTest`, `covRoc`, `powerRocTest`),
+  `timeROCCompare` of fits that kept different rows (an error, D1465), `multiclassRoc`'s missing scores, `free1way`'s
+  missing groups, blocks, events and weights, `loess`'s missing weights with a formula, the moderators of `rma`,
+  `rmaMv`, `rmaGlmm` and `metareg` with missing values (D1460), `naiveBayes`'s naAction on the (x, y) form, the CSV
+  readers, the mixed models' data paths, `polr`'s offsets, `glmnet`'s limits and folds, `btm`'s missing players.
+- Options ignored on one form or branch: `trimfill`, `metainf` and `metacum` keep the fit's level and Hartung-Knapp,
+  `metaSubgroup`'s common tau2 uses the fit's estimator, `regtest` keeps the fit's moderators, `predictRma`'s vector
+  newmods, `aov`'s Error() strata with naAction "fail", the transformed responses of `friedmanTest`, `quadeTest`,
+  `pageTest` and `Pair()`.
+- Wrong values or missing errors: the power functions' searches (`pwrAnovaTest`, `pwrF2Test`, `wpRmanova`, D1466),
+  `powerTTest`'s sigLevel outside [0, 1] (a warning, D1467), `gsdesign` with a power at or below the level (D1468),
+  `epiSsninfb`/`epiSsninfc` for a given n, `dhyper` outside the support in its binomial limit, `jonckheereTest`'s
+  repeated levels, counts as strings in the table tests, `lda` with CV and a class of one observation, `cut` with one
+  break, `dist`'s empty strings, `tTOST` with constant differences (D1470), `polyserial`'s constant x (D1318),
+  `arima`'s xreg of another length, `caCoord`'s dims beyond nd, element-wise operations with a zero-length vector,
+  `netmeta`'s reference group, and the length checks of `metabias`, `metareg` and `rmaMv`.
+
 ## 1.44.2 - 2026-12-12
 
 A debugging release of the readable output (`format`, `print`, `toBlocks`, the locales of `/locales`): no new

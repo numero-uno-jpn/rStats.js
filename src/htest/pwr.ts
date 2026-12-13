@@ -237,8 +237,8 @@ function solveEffect(f: (x: number) => number, lower: number, upper: number, pow
  * not of opposite sign" unless the power is exactly the level, where rStats.js's search returned the lower end
  * (pwr.p.test with h = 0, sig.level = power = 0.5: 1.35.1 P3t, experiments/fuzz1351-tests-Bpwr.json)
  */
-function solveSize(es: number, name: string, f: (x: number) => number, lower: number, upper: number): number {
-  if (es === 0) throw new RangeError(`the sample size cannot be determined when '${name}' is 0: the power does not depend on it`);
+function solveSize(es: number, name: string, f: (x: number) => number, lower: number, upper: number, what = "the sample size"): number {
+  if (es === 0) throw new RangeError(`${what} cannot be determined when '${name}' is 0: the power does not depend on it`);
   return solveFor(f, lower, upper);
 }
 
@@ -956,8 +956,11 @@ export function pwrAnovaTest(options: PwrAnovaTestOptions = {}): PwrAnovaTestRes
   if (isUnknown(power)) power = powerOf(k!, n!, f!, sigLevel!);
   else {
     const target = power;
-    if (isUnknown(k)) k = solveFor((x) => powerOf(x, n!, f!, sigLevel!) - target, 2 + 1e-10, 100);
-    else if (isUnknown(n)) n = solveFor((x) => powerOf(k!, x, f!, sigLevel!) - target, 2 + 1e-10, 1e9);
+    // 1.44.3 (X1): with f = 0 the power is the level at every k and n; with the power equal to the level the search
+    // returned an end of its interval (n 1e9, k 93.4). An error, as the other pwr functions (pwr: "f() values at end
+    // points not of opposite sign")
+    if (isUnknown(k)) k = solveSize(f!, "f", (x) => powerOf(x, n!, f!, sigLevel!) - target, 2 + 1e-10, 100, "the number of groups");
+    else if (isUnknown(n)) n = solveSize(f!, "f", (x) => powerOf(k!, x, f!, sigLevel!) - target, 2 + 1e-10, 1e9);
     else if (isUnknown(f)) f = solveFor((x) => powerOf(k!, n!, x, sigLevel!) - target, 1e-7, 1e7);
     else sigLevel = solveFor((x) => powerOf(k!, n!, f!, x) - target, 1e-10, 1 - 1e-10);
   }
@@ -1045,8 +1048,11 @@ export function pwrF2Test(options: PwrF2TestOptions = {}): PwrF2TestResult {
   if (isUnknown(power)) power = powerOf(u!, v!, f2!, sigLevel!);
   else {
     const target = power;
-    if (isUnknown(u)) u = solveFor((x) => powerOf(x, v!, f2!, sigLevel!) - target, 1 + 1e-10, 100);
-    else if (isUnknown(v)) v = solveFor((x) => powerOf(u!, x, f2!, sigLevel!) - target, 1 + 1e-10, 1e9);
+    // 1.44.3 (X1): with f2 = 0 the power is the level at every u and v; with the power equal to the level the search
+    // returned an end of its interval (1). An error, as the other pwr functions (pwr stops for v; for u it returns a
+    // point picked by the rounding of the power, 1.438 for v = 50: D1466)
+    if (isUnknown(u)) u = solveSize(f2!, "f2", (x) => powerOf(x, v!, f2!, sigLevel!) - target, 1 + 1e-10, 100, "the degrees of freedom 'u'");
+    else if (isUnknown(v)) v = solveSize(f2!, "f2", (x) => powerOf(u!, x, f2!, sigLevel!) - target, 1 + 1e-10, 1e9, "the degrees of freedom 'v'");
     else if (isUnknown(f2)) f2 = solveFor((x) => powerOf(u!, v!, x, sigLevel!) - target, 1e-7, 1e7);
     else sigLevel = solveFor((x) => powerOf(u!, v!, f2!, x) - target, 1e-10, 1 - 1e-10);
   }

@@ -7,6 +7,7 @@
     "test/cmdscale.test.ts",
     "test/emmeans123edge.test.ts",
     "test/equivalence.test.ts",
+    "test/tests1443b.test.ts",
     "test/ets.test.ts",
     "test/glmnet.test.ts",
     "test/metafor135.test.ts",

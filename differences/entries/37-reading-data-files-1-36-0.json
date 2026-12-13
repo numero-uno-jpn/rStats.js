@@ -705,6 +705,122 @@
       ]
     },
     {
+      "id": "D1456",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Reading data files (1.36.0, 1.37.0)"
+        ],
+        "ja": [
+          "データファイルの読み込み (1.36.0、1.37.0)"
+        ]
+      },
+      "version": "1.44.3",
+      "text": {
+        "en": "- **readTable, readCsv, readCsv2, readDelim, readDelim2** (Japanese numbers, 1.44.3): blanks around a number may be\n  full-width (U+3000), and a column whose values are all numbers once full-width digits, signs, point and comma are\n  read as ASCII (１２３, －５, ３．１４) is numeric, with a warning naming the column. R keeps both columns as text.",
+        "ja": "- **readTable・readCsv・readCsv2・readDelim・readDelim2** (日本語の数、1.44.3): 数の前後の空白は全角 (U+3000) でもよく、全角の\n  数字・符号・小数点・カンマを ASCII として読むと値がすべて数になる列 (１２３・－５・３．１４) は数値の列にして、その列を警告で\n  示します。R はどちらの列も文字列のままです。"
+      },
+      "functions": [
+        "readTable",
+        "readCsv",
+        "readCsv2",
+        "readDelim",
+        "readDelim2"
+      ],
+      "rFunctions": [
+        "utils::read.table()",
+        "utils::read.csv()",
+        "utils::read.csv2()",
+        "utils::read.delim()",
+        "utils::read.delim2()"
+      ],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/review1443-csv.md",
+        "experiments/review1443-log.md"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-12"
+      },
+      "notes": "",
+      "tags": [
+        "area:data-files",
+        "pkg:base-r",
+        "topic:output"
+      ]
+    },
+    {
+      "id": "D1457",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Reading data files (1.36.0, 1.37.0)"
+        ],
+        "ja": [
+          "データファイルの読み込み (1.36.0、1.37.0)"
+        ]
+      },
+      "version": "1.44.3",
+      "text": {
+        "en": "- **readTable, readCsv, readCsv2, readDelim, readDelim2** (Unicode forms and encodings, 1.44.3): names and texts that\n  look the same but differ in their Unicode form (NFD, as macOS writes, against NFC) stay apart, as in R, with a\n  warning that R does not give. Without `encoding`, bytes with a UTF-16 byte-order mark (Excel's \"Unicode text\") are\n  read as UTF-16 and 7-bit text with ISO-2022-JP's escape sequences as ISO-2022-JP, with a warning; `encoding:\n  \"UTF-16\"` follows the byte-order mark (big-endian too), as R's fileEncoding does. Chinese and Korean encodings are\n  not guessed: the warning of a text read as Shift_JIS or EUC-JP says to give `encoding` (\"GB18030\", \"Big5\", \"EUC-KR\").",
+        "ja": "- **readTable・readCsv・readCsv2・readDelim・readDelim2** (Unicode の形と文字コード、1.44.3): 見た目が同じで Unicode の形が違う\n  名前とテキスト (macOS の NFD と NFC) は、R と同じく別のままにし、R にない警告を出します。`encoding` がなければ、UTF-16 の\n  BOM のあるバイト列 (Excel の「Unicode テキスト」) は UTF-16 として、ISO-2022-JP のエスケープのある 7 ビットのテキストは\n  ISO-2022-JP として読み、警告します。`encoding: \"UTF-16\"` は BOM に従います (ビッグエンディアンも。R の fileEncoding と\n  同じ)。中国語・韓国語の文字コードは推定しません: Shift_JIS や EUC-JP で読んだときの警告で `encoding` (\"GB18030\"・\"Big5\"・\n  \"EUC-KR\") を与えるよう案内します。"
+      },
+      "functions": [
+        "readTable",
+        "readCsv",
+        "readCsv2",
+        "readDelim",
+        "readDelim2"
+      ],
+      "rFunctions": [
+        "utils::read.table()",
+        "utils::read.csv()",
+        "utils::read.csv2()",
+        "utils::read.delim()",
+        "utils::read.delim2()"
+      ],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/review1443-csv.md",
+        "experiments/review1443-log.md"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-12"
+      },
+      "notes": "",
+      "tags": [
+        "area:data-files",
+        "pkg:base-r",
+        "topic:output"
+      ]
+    },
+    {
       "id": "D1384",
       "kind": "item",
       "section": {

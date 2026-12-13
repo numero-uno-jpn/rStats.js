@@ -399,6 +399,11 @@
     "en": "The number of studies.",
     "ja": "研究数です。"
   },
+  "MetaResult.levelMa#summary": {
+    "hash": "73d243023dfa",
+    "en": "The confidence level of the pooled intervals (meta's level.ma), which metainf, metacum and trimfill use.",
+    "ja": "統合区間の信頼水準です (meta の level.ma)。metainf、metacum、trimfill はこの値を使います。"
+  },
   "MetaResult.lower.H#summary": {
     "hash": "5b88bfa31bef",
     "en": "The lower bound of the H interval (at `levelHetstat`).",
@@ -975,9 +980,9 @@
     "ja": "Q の p 値です (カイ二乗分布の上側確率。自由度がない場合は NaN)。"
   },
   "NetmetaResult.referenceGroup#summary": {
-    "hash": "85b1d588e7b0",
-    "en": "The reference treatment, or null when none was given.",
-    "ja": "参照治療です。指定がなければ null です。"
+    "hash": "9644036033bb",
+    "en": "The reference treatment, or null when none was given. The one given is matched to a treatment as netmeta does\n(exactly, then ignoring case, then by a unique start); none matching is an error.",
+    "ja": "参照治療です。指定がなければ null です。指定した値は netmeta と同じく治療に照合します (完全一致、次に大文字小文字を区別しない一致、次に一意な先頭部分の一致)。一致するものがなければエラーです。"
   },
   "NetmetaResult.seTE#summary": {
     "hash": "105dbd7d08f9",
@@ -1170,9 +1175,9 @@
     "ja": "百分率で表した信頼水準です (既定は当てはめのもの)。metafor と同じく、(0.5, 1) の値は割合、(0, 0.5] の値は alpha として扱います。"
   },
   "PredictRmaOptions.newmods#summary": {
-    "hash": "84a75b74624b",
-    "en": "The moderator values to predict at (one row per prediction, without the intercept column).",
-    "ja": "予測するモデレーターの値です (予測ごとに 1 行。切片の列は含めません)。"
+    "hash": "8176f85cf4fd",
+    "en": "The moderator values to predict at (one row per prediction, without the intercept column). A vector is one value\nper prediction for a model with one moderator, and one row for a model with two or more (as metafor).",
+    "ja": "予測するモデレーターの値です (予測ごとに 1 行。切片の列は含めません)。ベクトルは、モデレーターが 1 つのモデルでは予測ごとの値、2 つ以上のモデルでは 1 行として扱います (metafor と同じ)。"
   },
   "PredictRmaOptions.predtype#summary": {
     "hash": "1a967330d311",
@@ -1295,14 +1300,14 @@
     "ja": "回帰モデルです: \"rma\" (既定。メタ回帰) または \"lm\" (重み付き線形回帰)。"
   },
   "RegtestOptions.ni#summary": {
-    "hash": "6982ef606429",
-    "en": "The sample sizes of the studies, for the predictor \"ninv\" (as metafor's `ni`).",
-    "ja": "研究の標本サイズです。予測変数 \"ninv\" に使います (metafor の `ni` と同じ)。"
+    "hash": "9a40473eedbe",
+    "en": "The sample sizes of the studies, for the predictors \"ni\", \"ninv\", \"sqrtni\" and \"sqrtninv\" (as metafor's `ni`).",
+    "ja": "研究の標本サイズです。予測変数 \"ni\"、\"ninv\"、\"sqrtni\"、\"sqrtninv\" に使います (metafor の `ni` と同じ)。"
   },
   "RegtestOptions.predictor#summary": {
-    "hash": "29df52426f24",
-    "en": "The predictor: the standard error \"sei\" (default), the variance \"vi\" or \"ninv\" (the inverse of `ni`).",
-    "ja": "予測変数です: 標準誤差 \"sei\" (既定)、分散 \"vi\"、または \"ninv\" (`ni` の逆数)。"
+    "hash": "75761698d2af",
+    "en": "The predictor: the standard error \"sei\" (default), the variance \"vi\", or from the sample sizes `ni`: \"ni\", \"ninv\"\n(1 / ni), \"sqrtni\" (the square root of ni) or \"sqrtninv\" (1 / sqrt(ni)).",
+    "ja": "予測変数です: 標準誤差 \"sei\" (既定)、分散 \"vi\"、または標本サイズ `ni` からの \"ni\"、\"ninv\" (1 / ni)、\"sqrtni\" (ni の平方根)、\"sqrtninv\" (1 / sqrt(ni))。"
   },
   "RegtestOptions.retFit#summary": {
     "hash": "a09f5e05a111",
@@ -2974,6 +2979,11 @@
     "en": "The coordinates of Baujat's plot (meta's `baujat()`): x = each study's contribution to Q, w (TE - TE.common)^2;\ny = its influence on the common estimate, (TE.common - TE.common without it)^2 / seTE.common without it^2.\nEquivalent to `meta::baujat()` in R.",
     "ja": "Baujat プロットの座標です (meta の `baujat()`): x は各研究の Q への寄与 w (TE - TE.common)^2、y は共通効果推定値への影響 (その研究を除いた TE.common と TE.common の差)^2 / (その研究を除いた seTE.common)^2 です。\nR の `meta::baujat()` と同等です。"
   },
+  "baujat.studlab#summary": {
+    "hash": "8afbea2b4fc8",
+    "en": "The study of each value: its number in `m` (1-based, R's default labels), since the studies without weight (a\nseTE of 0 in metagen) have no value.",
+    "ja": "各値の研究です: `m` での番号 (1 から始まる、R の既定のラベル)。重みのない研究 (metagen で seTE が 0 のもの) には値がないためです。"
+  },
   "baujat.x#summary": {
     "hash": "af03843ba1ab",
     "en": "Each study's contribution to Q.",
@@ -3205,9 +3215,9 @@
     "ja": "単一発生率のメタ分析です (meta の `metarate()`): sm は \"IRLN\" (対数発生率、既定)、\"IR\"、\"IRS\" (平方根)、または \"IRFT\" (Freeman-Tukey) です。IR と IRLN では、イベント数が 0 の場合に 0.5 を加えます。\nR の `meta::metarate()` と同等です。"
   },
   "metareg#summary": {
-    "hash": "e87d81c9b27d",
-    "en": "Meta-regression (meta's `metareg()`): rma(TE, seTE^2, mods, method = the meta-analysis's tau2 method) on the studies\nwith finite values. `mods` has one row per study (all studies, as given to the meta function). Studies without\nweight are left out with metafor's note \"n study / studies with NAs omitted from model fitting.\" in `warnings`.\nEquivalent to `meta::metareg()` in R.",
-    "ja": "メタ回帰です (meta の `metareg()`): 有限値を持つ研究に対して、rma(TE, seTE^2, mods, method = メタ分析の tau2 推定方法) を当てはめます。`mods` は研究ごとに 1 行を持ち、メタ分析関数に渡されたすべての研究を含みます。重みのない研究は除かれ、metafor の注記 \"n study / studies with NAs omitted from model fitting.\" が `warnings` に入ります。\nR の `meta::metareg()` と同等です。"
+    "hash": "f826ec7d0d10",
+    "en": "Meta-regression (meta's `metareg()`): rma(TE, seTE^2, mods, method = the meta-analysis's tau2 method) on the studies\nwith finite values. `mods` has one row per study (all studies, as given to the meta function). Studies without\nweight or with a missing (NaN) moderator are left out with metafor's note \"n study / studies with NAs omitted from\nmodel fitting.\" in `warnings`; an infinite moderator is an error, as in R.\nEquivalent to `meta::metareg()` in R.",
+    "ja": "メタ回帰です (meta の `metareg()`): 有限値を持つ研究に対して、rma(TE, seTE^2, mods, method = メタ分析の tau2 推定方法) を当てはめます。`mods` は研究ごとに 1 行を持ち、メタ分析関数に渡されたすべての研究を含みます。重みのない研究とモデレーターが欠測 (NaN) の研究は除かれ、metafor の注記 \"n study / studies with NAs omitted from model fitting.\" が `warnings` に入ります。モデレーターが無限大ならエラーです (R と同じ)。\nR の `meta::metareg()` と同等です。"
   },
   "netcomb#summary": {
     "hash": "611b32cfd73f",
@@ -3480,14 +3490,14 @@
     "ja": "回帰モデルを用いてファンネルプロットの非対称性を検定します。R の `metafor::regtest()` と同等です。"
   },
   "regtest.ci.lb#summary": {
-    "hash": "99805a9d30ea",
-    "en": "The lower bound of the confidence interval of est.",
-    "ja": "est の信頼区間の下限です。"
+    "hash": "1f398fb3da2d",
+    "en": "The lower bound of the confidence interval of est (NaN where est is).",
+    "ja": "est の信頼区間の下限です (est が NaN なら NaN)。"
   },
   "regtest.ci.ub#summary": {
-    "hash": "51209de5c86a",
-    "en": "The upper bound of the confidence interval of est.",
-    "ja": "est の信頼区間の上限です。"
+    "hash": "b0bda362e265",
+    "en": "The upper bound of the confidence interval of est (NaN where est is).",
+    "ja": "est の信頼区間の上限です (est が NaN なら NaN)。"
   },
   "regtest.dfs#summary": {
     "hash": "169550eb7de7",
@@ -3495,9 +3505,9 @@
     "ja": "検定の自由度です (モデル \"rma\" で z 検定のときは NaN)。"
   },
   "regtest.est#summary": {
-    "hash": "bb608d38c93d",
-    "en": "The estimated effect at predictor value 0.",
-    "ja": "予測変数の値が 0 のときの推定効果です。"
+    "hash": "8d0716697778",
+    "en": "The estimated effect at predictor value 0 (the limit estimate). NaN (R's NULL) for the predictors \"ni\" and \"sqrtni\"\nand for a fit with moderators.",
+    "ja": "予測変数の値が 0 のときの推定効果 (極限の推定値) です。予測変数 \"ni\" と \"sqrtni\"、およびモデレーターのある当てはめでは NaN (R の NULL) です。"
   },
   "regtest.fit#summary": {
     "hash": "05793ef6e09d",

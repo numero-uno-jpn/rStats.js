@@ -129,7 +129,8 @@ export function metaSubgroup(overall: MetaResult, subgroup: readonly (string | n
     const c = extremeEffectScale(idx.map((i) => overall.TE[i]!), idx.map((i) => overall.seTE[i]!));
     // to the maximum, as metagen's tau2 from 1.21.0 (threshold relative to the mean variance)
     const vs = idx.map((i) => (overall.seTE[i]! / c) ** 2); const meanV = vs.reduce((a, b) => a + b, 0) / vs.length;
-    tau2Common = unreported(() => rma(idx.map((i) => overall.TE[i]! / c), vs, { method: (options.methodTau ?? "REML") as MetaMethod, mods, control: { threshold: 1e-13 * meanV, maxiter: 1000 } })).tau2 * c * c;
+    // 1.44.3 (K5): by the estimator of `overall` unless one is given, as meta (it was REML whatever overall used)
+    tau2Common = unreported(() => rma(idx.map((i) => overall.TE[i]! / c), vs, { method: (options.methodTau ?? overall.methodTau ?? "REML") as MetaMethod, mods, control: { threshold: 1e-13 * meanV, maxiter: 1000 } })).tau2 * c * c;
   }
   const fits = levels.map((l) => {
     const rows = subgroup.map((g, i) => (String(g) === l && ok.has(i) ? i : -1)).filter((i) => i >= 0);
@@ -233,6 +234,8 @@ function metabiasTest(m: MetaResult, options: Parameters<typeof metabias>[1] & o
     return { statistic: zv, df: k - 2, pValue: 2 * pt1(-Math.abs(zv), k - 2, true, false), estimate: [b, sb], method: "Linear regression test of funnel plot asymmetry (methods of moment)" };
   }
   const c = options.counts; if (!c) throw new RangeError(`metabias: method '${method}' needs the 2 x 2 counts`);
+  // 1.44.3 (K9): one count per study of m (short counts tested fewer studies, long ones were cut silently)
+  for (const key of ["e1", "n1", "e2", "n2"] as const) if (c[key].length !== m.TE.length) throw new RangeError(`metabias: counts.${key} must have one value per study (${m.TE.length}), not ${c[key].length}`);
   const a = idx.map((i) => c.e1[i]!), b = idx.map((i) => c.n1[i]! - c.e1[i]!), cc = idx.map((i) => c.e2[i]!), d = idx.map((i) => c.n2[i]! - c.e2[i]!);
   if (method === "Harbord") {
     const N = a.map((x, j) => x + b[j]! + cc[j]! + d[j]!); const n1 = a.map((x, j) => x + b[j]!), m1 = a.map((x, j) => x + cc[j]!);
@@ -258,14 +261,19 @@ function metabiasTest(m: MetaResult, options: Parameters<typeof metabias>[1] & o
 /**
  * Meta-regression (meta's `metareg()`): rma(TE, seTE^2, mods, method = the meta-analysis's tau2 method) on the studies
  * with finite values. `mods` has one row per study (all studies, as given to the meta function). Studies without
- * weight are left out with metafor's note "n study / studies with NAs omitted from model fitting." in `warnings`.
+ * weight or with a missing (NaN) moderator are left out with metafor's note "n study / studies with NAs omitted from
+ * model fitting." in `warnings`; an infinite moderator is an error, as in R.
  * Equivalent to `meta::metareg()` in R.
  *
  * @category Meta-analysis
  */
 export function metareg(m: MetaResult, mods: readonly (readonly number[])[]): RmaResult {
   mods = naNumbers(mods); // generated: na-normalize.mjs
-  const idx = finiteIdx(m);
+  // 1.44.3 (K10): one row per study (extra rows were ignored, too few gave a TypeError)
+  if (mods.length !== m.TE.length) throw new RangeError(`metareg: mods must have one row per study (${m.TE.length}), not ${mods.length}`);
+  // 1.44.3 (K2): a study with a missing moderator is left out too and counted in the note, as meta's metareg (the
+  // column was dropped before); an infinite one stops in rma with metafor's message
+  const idx = finiteIdx(m).filter((i) => !mods[i]!.some(Number.isNaN));
   // TE and seTE divided by a power of two beyond 2^+-200 before squaring, the fit mapped back (log 110)
   const te = idx.map((i) => m.TE[i]!), se = idx.map((i) => m.seTE[i]!); const c = extremeEffectScale(te, se);
   const r = unreported(() => rma(te.map((t) => t / c), se.map((s) => (s / c) ** 2), { method: m.methodTau as MetaMethod, mods: idx.map((i) => [...mods[i]!]), ...(m.methodRandomCi === "HK" ? { test: "knha" as const } : {}) }));
@@ -324,7 +332,8 @@ function refitOf(m: MetaResult): ((rows: readonly number[], over: MetaCommonOpti
 function sequenceOf(m: MetaResult, subsets: number[][], pooled: "common" | "random", options: MetaCommonOptions & { pooled?: unknown }): MetaInfluenceResult {
   const out: MetaInfluenceResult = { TE: [], seTE: [], lower: [], upper: [], pval: [], tau2: [], I2: [], warnings: (m.warnings ?? []).slice() };
   const { pooled: _pooled, ...given } = options; void _pooled;
-  const opt: MetaCommonOptions = { methodTau: m.methodTau, methodRandomCi: m.methodRandomCi, ...given };
+  // 1.44.3 (K4): the fit's levelMa too, as meta (the steps were at 0.95 whatever m used)
+  const opt: MetaCommonOptions = { methodTau: m.methodTau, methodRandomCi: m.methodRandomCi, levelMa: m.levelMa, ...given };
   const refit = refitOf(m); const weighted = new Set(finiteIdx(m));
   for (const all of subsets) {
     const rows = all.filter((i) => weighted.has(i));
@@ -384,6 +393,11 @@ export function baujat(m: MetaResult): {
   x: number[];
   /** Each study's influence on the common estimate. */
   y: number[];
+  /**
+   * The study of each value: its number in `m` (1-based, R's default labels), since the studies without weight (a
+   * seTE of 0 in metagen) have no value.
+   */
+  studlab: string[];
 } {
   // TE and seTE divided by a power of two beyond 2^+-200 (x and y do not depend on it; log 110)
   const idx = finiteIdx(m); const x: number[] = [], y: number[] = [];
@@ -401,7 +415,9 @@ export function baujat(m: MetaResult): {
     const te = sum(w.map((wj, t) => wj * T[rest[t]!]!)) / sum(w);
     y.push((TC - te) ** 2 * sum(w));
   }
-  return { x, y };
+  // 1.44.3 (K14): the studies of the values, which no longer lined up with m's by position after one without weight
+  // (R's baujat stops there: experiments/review1443-meta-fix1.R)
+  return { x, y, studlab: idx.map((i) => String(i + 1)) };
 }
 
 /**
@@ -475,7 +491,8 @@ export function trimfill(m: MetaResult, options: MetaCommonOptions & { side?: "l
   theta = fe(k - k0);
   const filledY = ys.slice(k - k0).map((v) => 2 * theta - v); const filledS = ss.slice(k - k0);
   const TE = [...te0, ...filledY.map((v) => sgn * v)].map((v) => v * cs), seTE = [...se0, ...filledS].map((v) => v * cs);
-  const meta = metaCore(TE, seTE, { methodTau: options.methodTau ?? m.methodTau, ...options });
+  // 1.44.3 (K3): the interval method and levelMa of m too, as meta's trimfill (it was classic at 0.95)
+  const meta = metaCore(TE, seTE, { methodTau: options.methodTau ?? m.methodTau, methodRandomCi: m.methodRandomCi, levelMa: m.levelMa, ...options });
   return reported("trimfill", { k0, side, TE, seTE, filled: TE.map((_, i) => i >= k), meta, warnings: [...(m.warnings ?? []), ...droppedNote(m)] }, m);
 }
 

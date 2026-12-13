@@ -343,6 +343,7 @@ const labels: Record<string, string> = {
   methodTau: "tau² の推定法",
   methodRandomCi: "変量効果の信頼区間",
   methodTauCi: "tau² の信頼区間",
+  levelMa: "統合区間の水準",
   sm: "要約指標",
   emmean: "emmean",
   SE: "標準誤差",

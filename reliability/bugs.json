@@ -740,6 +740,716 @@
    "area": "meta",
    "en": "`rma` with a moderator given as a vector named its coefficient \"\" (metafor: \"mods\")",
    "ja": "`rma` に調整変数をベクトルで渡すと係数の名前が \"\" になった (metafor は \"mods\")"
+  },
+  {
+   "id": "CS1",
+   "since": "1.36.0",
+   "fixed": "1.44.3",
+   "severity": "high",
+   "foundBy": "review",
+   "area": "io",
+   "en": "readCsv kept a line break inside quotes as written (`\"x\\r\\ny\"`, `\"x\\ry\"`); R reads `\"x\\ny\"`",
+   "ja": "readCsv が引用符の中の改行を書かれたまま (`\"x\\r\\ny\"`・`\"x\\ry\"`) 読んだ。R は `\"x\\ny\"`"
+  },
+  {
+   "id": "CS2",
+   "since": "1.36.0",
+   "fixed": "1.44.3",
+   "severity": "high",
+   "foundBy": "review",
+   "area": "io",
+   "en": "readCsv dropped blanks after a closing quote (`\"x\" ,1` gave `x`); R 4.6.2 keeps `\"x \"` unless strip.white",
+   "ja": "readCsv が閉じ引用符の後の空白を落とした (`\"x\" ,1` が `x`)。R 4.6.2 は strip.white でなければ `\"x \"`"
+  },
+  {
+   "id": "CS3",
+   "since": "1.36.0",
+   "fixed": "1.44.3",
+   "severity": "high",
+   "foundBy": "review",
+   "area": "io",
+   "en": "a leading blank (` 1`, a tab in TSV) made an integer column numeric; R keeps it integer (only a trailing blank makes it numeric); an integer `-0` was -0",
+   "ja": "前に空白のある数 (` 1`、TSV のタブ) が整数の列を実数にした。R は整数のまま (後ろの空白だけが実数にする)。整数の `-0` が -0 だった"
+  },
+  {
+   "id": "CS4",
+   "since": "1.36.0",
+   "fixed": "1.44.3",
+   "severity": "high",
+   "foundBy": "review",
+   "area": "io",
+   "en": "make.names did not put X in front of a name starting with an invalid character: `#` gave `.` (R `X.`), `(円)` gave `.円.` (R `X.円.`), a full-width space before 氏名 gave `.氏名`",
+   "ja": "make.names が不正な文字で始まる名前の前に X を付けなかった: `#` が `.` (R は `X.`)、`(円)` が `.円.` (R は `X.円.`)、全角空白で始まる 氏名 が `.氏名`"
+  },
+  {
+   "id": "CS5",
+   "since": "1.36.0",
+   "fixed": "1.44.3",
+   "severity": "high",
+   "foundBy": "review",
+   "area": "io",
+   "en": "`encoding: \"UTF-16\"` always read little-endian (a big-endian file was garbage without a warning); UTF-16 with a byte-order mark (Excel's Unicode text) was read as windows-1252 without `encoding`; ISO-2022-JP was read as UTF-8 with its escape sequences",
+   "ja": "`encoding: \"UTF-16\"` を常にリトルエンディアンで読んだ (ビッグエンディアンのファイルは警告なしに文字化け)。`encoding` なしでは BOM つきの UTF-16 (Excel の Unicode テキスト) を windows-1252 で、ISO-2022-JP をエスケープを残したまま UTF-8 で読んだ"
+  },
+  {
+   "id": "CS6",
+   "since": "1.36.0",
+   "fixed": "1.44.3",
+   "severity": "medium",
+   "foundBy": "review",
+   "area": "io",
+   "en": "the warning of a text read as EUC-JP said \"neither valid UTF-8 nor valid Shift_JIS\" also for bytes valid in Shift_JIS; the strict error counted the header and blank lines (line 3 where R says line 2); a short UTF-8 file with one broken byte was read whole as windows-1252",
+   "ja": "EUC-JP で読んだときの警告が Shift_JIS として正しいバイトでも「UTF-8 でも Shift_JIS でもない」と言った。strict の誤りの行番号が見出しと空行を数えた (R の 2 行目を 3 行目)。壊れたバイトが 1 つの短い UTF-8 を丸ごと windows-1252 で読んだ"
+  },
+  {
+   "id": "CS7",
+   "since": "1.36.0",
+   "fixed": "1.44.3",
+   "severity": "low",
+   "foundBy": "review",
+   "area": "io",
+   "en": "trimming a long run of blanks took time growing with its square (80 000 blanks: 10 s)",
+   "ja": "長い空白の並びを削る時間が長さの 2 乗で増えた (80,000 個で 10 秒)"
+  },
+  {
+   "id": "MX1",
+   "since": "1.6.0",
+   "fixed": "1.44.3",
+   "severity": "high",
+   "foundBy": "review",
+   "area": "mixed",
+   "en": "`simulate` with `useU: true` or `reForm: null` and `newparams` without `theta` added the random effects twice (centred on Xβ̂ + 2Zb̂ instead of the fitted values)",
+   "ja": "`simulate` に `useU: true` か `reForm: null` と theta なしの `newparams` を渡すと、変量効果を 2 回足した (当てはめ値ではなく Xβ̂ + 2Zb̂ が中心)"
+  },
+  {
+   "id": "MX2",
+   "since": "1.6.0",
+   "fixed": "1.44.3",
+   "severity": "high",
+   "foundBy": "review",
+   "area": "mixed",
+   "en": "`simulate`'s `reForm` matched a column by a part of its name (`(0 + x2 | g)` took `x` too) and refused `\"~ 0\"` with a space and a factor's columns",
+   "ja": "`simulate` の `reForm` が列名の一部で列を選んだ (`(0 + x2 | g)` が `x` も選ぶ)。空白のある `\"~ 0\"` と因子の列を拒んだ"
+  },
+  {
+   "id": "MX3",
+   "since": "1.0.0",
+   "fixed": "1.44.3",
+   "severity": "high",
+   "foundBy": "review",
+   "area": "mixed",
+   "en": "glmer dropped the rows with a missing weight or offset before evaluating the formula's calls (`scale(x)`, `poly`, `ns`), so that they were formed on fewer rows than R's (other estimates), and glmerPredict's predictions disagreed with the fit",
+   "ja": "glmer が重み・offset の欠けた行を、式の関数 (`scale(x)`・`poly`・`ns`) の計算の前に落とした。R より少ない行で計算され (推定値が違う)、glmerPredict の予測も当てはめと合わなかった"
+  },
+  {
+   "id": "MX4",
+   "since": "1.0.0",
+   "fixed": "1.44.3",
+   "severity": "medium",
+   "foundBy": "review",
+   "area": "mixed",
+   "en": "glmerPredict checked `newoffset`'s length against newdata's first column (a column the model does not use); `undefined` in newdata was not missing",
+   "ja": "glmerPredict が `newoffset` の長さを newdata の最初の列 (モデルの使わない列でも) と比べた。newdata の `undefined` を欠測として扱わなかった"
+  },
+  {
+   "id": "MX5",
+   "since": "1.10.0",
+   "fixed": "1.44.3",
+   "severity": "medium",
+   "foundBy": "review",
+   "area": "mixed",
+   "en": "`confintLmer` and `confintGlmer` read a `level` that is not a number (\"0.9\") silently: NaN for Wald and profile, 0.9 for the bootstrap; the rows of a `parm` given out of order came back sorted",
+   "ja": "`confintLmer`・`confintGlmer` が数でない `level` (\"0.9\") を黙って読んだ (Wald と profile は NaN、bootstrap は 0.9)。順不同の `parm` の行を並べ替えて返した"
+  },
+  {
+   "id": "MX6",
+   "since": "1.23.0",
+   "fixed": "1.44.3",
+   "severity": "medium",
+   "foundBy": "review",
+   "area": "mixed",
+   "en": "`kenwardRoger(fit).ddf(L)` with an L of the wrong width returned NaN (pbkrtest: an error); the result was the cached object itself, so that changing it changed later calls and emmeans",
+   "ja": "`kenwardRoger(fit).ddf(L)` が幅の違う L に NaN を返した (pbkrtest はエラー)。結果がキャッシュそのもので、変更が以後の呼び出しと emmeans に及んだ"
+  },
+  {
+   "id": "MX7",
+   "since": "0.14.0",
+   "fixed": "1.44.3",
+   "severity": "high",
+   "foundBy": "review",
+   "area": "mixed",
+   "en": "`lmerAnova` and `clmAnova` (Types II and III) used another rule than lmerTest for which terms contain a term, so a model whose larger term held a variable without its own margin (`y ~ x + f:x`, `y ~ h + h:f`, `y ~ h + h:x:f`) silently got other F or Chisq values; lmerTest counts only the variables coded by contrasts",
+   "ja": "`lmerAnova` と `clmAnova` (Type II・III) の「ある項を含む項」の規則が lmerTest と違い、大きい項が周辺の項のない変数を含むモデル (`y ~ x + f:x`、`y ~ h + h:f`、`y ~ h + h:x:f`) で黙って別の F・Chisq を返した。lmerTest は対比で符号化された変数だけを数える"
+  },
+  {
+   "id": "RG1",
+   "since": "1.31.0",
+   "fixed": "1.44.3",
+   "severity": "medium",
+   "foundBy": "review",
+   "area": "regression",
+   "en": "`nls` with a self-starting model looked its starting values up by the parameters' names, not their position in the call (`SSlogis(x, a, m, s)` at another scale, `SSmicmen(conc, K, Vm)`, `SSasymp(t, a, b, c)`), and SSfol took Dose as its time with a fixed start for lCl: the fit failed where R fits",
+   "ja": "`nls` の自己開始モデルが開始値をパラメータの位置ではなく名前で引いた (尺度の違う `SSlogis(x, a, m, s)`、`SSmicmen(conc, K, Vm)`、`SSasymp(t, a, b, c)`)。SSfol は Dose を時間とし、lCl の開始値が固定だった。R が当てはめる所で失敗した"
+  },
+  {
+   "id": "RG2",
+   "since": null,
+   "fixed": "1.44.3",
+   "severity": "medium",
+   "foundBy": "review",
+   "area": "regression",
+   "en": "`nls`: a missing (NaN, null) weight was an error; R drops the row as a missing value",
+   "ja": "`nls`: 欠損 (NaN・null) の重みがエラーだった。R は欠損値としてその行を落とす"
+  },
+  {
+   "id": "RG3",
+   "since": "1.14.0",
+   "fixed": "1.44.3",
+   "severity": "medium",
+   "foundBy": "review",
+   "area": "regression",
+   "en": "`multinomPredict` with newdata after a factor made in the formula (`y ~ factor(g)`) failed with \"object 'factor(g)' not found\"",
+   "ja": "`multinomPredict` が式の中で作った因子 (`y ~ factor(g)`) の後の newdata で \"object 'factor(g)' not found\" で失敗した"
+  },
+  {
+   "id": "RG4",
+   "since": "1.14.0",
+   "fixed": "1.44.3",
+   "severity": "low",
+   "foundBy": "review",
+   "area": "regression",
+   "en": "`multinom`: a response level whose rows all have weight 0 gave unbounded coefficients without a warning (nnet too); `multinomSummary`'s pseudo R² counted the rows of weight 0 in n",
+   "ja": "`multinom`: すべての行の重みが 0 の応答の水準で、係数が発散しても警告がなかった (nnet も同じ)。`multinomSummary` の擬似 R² の n が重み 0 の行を数えた"
+  },
+  {
+   "id": "RG5",
+   "since": "1.7.0",
+   "fixed": "1.44.3",
+   "severity": "low",
+   "foundBy": "review",
+   "area": "regression",
+   "en": "`nlsPredict` with newdata without a variable of the model returned NaN for every row instead of an error",
+   "ja": "`nlsPredict` がモデルの変数のない newdata にエラーでなくすべて NaN を返した"
+  },
+  {
+   "id": "RG6",
+   "since": "1.7.0",
+   "fixed": "1.44.3",
+   "severity": "high",
+   "foundBy": "review",
+   "area": "regression",
+   "en": "`polr`: a missing value in the formula's `offset()` column was read as 0 and its row kept (R drops it); an `offset` option longer than the data was cut short without an error",
+   "ja": "`polr`: 式の `offset()` の列の欠損を 0 と読み、その行を残した (R は落とす)。データより長い `offset` の選択肢を黙って切り詰めた"
+  },
+  {
+   "id": "RG7",
+   "since": "1.8.0",
+   "fixed": "1.44.3",
+   "severity": "high",
+   "foundBy": "review",
+   "area": "regression",
+   "en": "`glmnet` and `cvGlmnet`: a missing lower or upper limit made every coefficient 0, a missing label in a string or multinomial y became a class of its own, a missing fold id made every cvm NaN (R stops in each case); a multinomial offset of zeros of the wrong length was accepted; an Infinity penalty factor and a lambda that is not decreasing were errors where R excludes the variable or sorts the lambdas",
+   "ja": "`glmnet` と `cvGlmnet`: 欠損の下限・上限で係数がすべて 0、文字列や多項の y の欠損のラベルが独自のクラス、欠損の fold の番号で cvm がすべて NaN になった (R はどれも止まる)。長さの違う 0 だけの多項の offset を受け付けた。Infinity の罰の係数と減少しない lambda をエラーにしていた (R は変数を除く・並べ替える)"
+  },
+  {
+   "id": "RG8",
+   "since": "1.17.0",
+   "fixed": "1.44.3",
+   "severity": "high",
+   "foundBy": "review",
+   "area": "regression",
+   "en": "`loglm` on a data frame: NaN or undefined in a factor became a level whose empty cells counted as structural zeros (df 6 where R's is 7); a negative frequency was accepted (now an error, as `loglin`; D1459)",
+   "ja": "データフレームの `loglm`: 因子の NaN・undefined が水準になり、その空のセルを構造的 0 に数えた (R の df 7 に対して 6)。負の度数を受け付けた (今は `loglin` と同じエラー、D1459)"
+  },
+  {
+   "id": "RG9",
+   "since": "1.33.0",
+   "fixed": "1.44.3",
+   "severity": "high",
+   "foundBy": "review",
+   "area": "regression",
+   "en": "`dummyCoef` ignored the contrasts the fit records unless they were passed again: with `contr.sum` its values were wrong",
+   "ja": "`dummyCoef` が当てはめの記録した対比を、もう一度渡さない限り無視した。`contr.sum` で値が誤っていた"
+  },
+  {
+   "id": "RG10",
+   "since": "1.25.0",
+   "fixed": "1.44.3",
+   "severity": "medium",
+   "foundBy": "review",
+   "area": "regression",
+   "en": "`clmPredict` without newdata, with `naAction: \"exclude\"` and a row of weight 0, returned values without the padding at the missing rows, later rows shifted",
+   "ja": "newdata なし・`naAction: \"exclude\"`・重み 0 の行のある `clmPredict` が、欠損の行を埋めずに返し、後の行がずれた"
+  },
+  {
+   "id": "RG11",
+   "since": "1.18.0",
+   "fixed": "1.44.3",
+   "severity": "medium",
+   "foundBy": "review",
+   "area": "regression",
+   "en": "`btm`: a missing player became a player \"null\" with an ability of its own; R drops the contest",
+   "ja": "`btm`: 欠損の選手が \"null\" という選手になり、独自の能力を持った。R はその対戦を落とす"
+  },
+  {
+   "id": "RG12",
+   "since": "1.7.0",
+   "fixed": "1.44.3",
+   "severity": "low",
+   "foundBy": "review",
+   "area": "regression",
+   "en": "`polrAnova`: runs of spaces stayed in the model labels (a pattern matched a backslash instead of white space)",
+   "ja": "`polrAnova`: モデルのラベルに連続した空白が残った (パターンが空白でなく逆スラッシュに当たっていた)"
+  },
+  {
+   "id": "MT1",
+   "since": "1.5.0",
+   "fixed": "1.44.3",
+   "severity": "high",
+   "foundBy": "review",
+   "area": "meta",
+   "en": "`predictRma` with a numeric vector `newmods` for a model of two or more moderators took each element as a prediction with the intercept added twice: wrong predictions, one per element; metafor takes the vector as one row",
+   "ja": "調整変数が 2 つ以上のモデルで数値ベクトルの `newmods` を渡すと、`predictRma` が要素ごとに切片を二重に足して予測し、誤った予測を要素の数だけ返した。metafor はベクトルを 1 行として扱う"
+  },
+  {
+   "id": "MT2",
+   "since": "1.5.0",
+   "fixed": "1.44.3",
+   "severity": "high",
+   "foundBy": "review",
+   "area": "meta",
+   "en": "A missing or infinite moderator (NaN, null, ±Inf, also through a formula's data) dropped the whole moderator as \"redundant\" and kept every study in `rma`, `rmaMv`, `rmaGlmm` and `metareg` (a formula gave the wrong error \"variable lengths differ\"); now `rmaMv` and `metareg` leave the study out as R, `rma` and `rmaGlmm` stop (D1335, D1460)",
+   "ja": "欠損・無限の調整変数 (NaN・null・±Inf、式の data 経由も) で、`rma`・`rmaMv`・`rmaGlmm`・`metareg` がその調整変数を「冗長」として列ごと落とし、研究はすべて残した (式では「variable lengths differ」という誤ったエラー)。今は `rmaMv`・`metareg` は R と同じくその研究を除き、`rma`・`rmaGlmm` はエラー (D1335・D1460)"
+  },
+  {
+   "id": "MT3",
+   "since": "1.20.0",
+   "fixed": "1.44.3",
+   "severity": "high",
+   "foundBy": "review",
+   "area": "meta",
+   "en": "`trimfill`, `metainf` and `metacum` ignored the fit's `levelMa` (95 % intervals), and `trimfill` also its Hartung-Knapp interval; meta uses both",
+   "ja": "`trimfill`・`metainf`・`metacum` が当てはめの `levelMa` を無視して 95 % の区間を出し、`trimfill` は Hartung-Knapp の区間も引き継がなかった。meta は両方を使う"
+  },
+  {
+   "id": "MT4",
+   "since": "1.20.0",
+   "fixed": "1.44.3",
+   "severity": "high",
+   "foundBy": "review",
+   "area": "meta",
+   "en": "`metaSubgroup(..., {tauCommon: true})` estimated the common tau² by REML whatever estimator the overall fit used, which changed the subgroup random effects and Q.b",
+   "ja": "`metaSubgroup(..., {tauCommon: true})` が全体の当てはめの推定法によらず REML で共通の tau² を推定し、部分群の変量効果と Q.b が誤った"
+  },
+  {
+   "id": "MT5",
+   "since": "1.5.0",
+   "fixed": "1.44.3",
+   "severity": "high",
+   "foundBy": "review",
+   "area": "meta",
+   "en": "`regtest` on an `rma` fit with moderators left the moderators out of the test, and an unknown `predictor` (e.g. metafor's \"ni\") was taken as \"vi\" silently; now the moderators stay and \"ni\", \"sqrtni\" and \"sqrtninv\" are supported, others are an error",
+   "ja": "調整変数のある `rma` の当てはめに対する `regtest` が調整変数を落として検定し、未知の `predictor` (metafor の \"ni\" など) を黙って \"vi\" として扱った。今は調整変数を残し、\"ni\"・\"sqrtni\"・\"sqrtninv\" に対応、それ以外はエラー"
+  },
+  {
+   "id": "MT6",
+   "since": "1.20.0",
+   "fixed": "1.44.3",
+   "severity": "medium",
+   "foundBy": "review",
+   "area": "meta",
+   "en": "`netmeta` stored an unknown `referenceGroup`, and `netsplit` then changed its comparison labels silently; now it is matched to a treatment as netmeta does (exactly, ignoring case, a unique start) or an error",
+   "ja": "`netmeta` が未知の `referenceGroup` をそのまま保存し、`netsplit` の比較のラベルが黙って変わった。今は netmeta と同じ規則で処置に照合し (完全一致・大文字小文字を無視・一意な先頭)、無ければエラー"
+  },
+  {
+   "id": "MT7",
+   "since": "1.20.0",
+   "fixed": "1.44.3",
+   "severity": "medium",
+   "foundBy": "review",
+   "area": "meta",
+   "en": "Lengths not checked: `metabias`' `counts` (Harbord, Peters; short ones tested fewer studies, long ones were cut), `metareg`'s rows of `mods` (extra rows ignored, too few a TypeError) and `rmaMv`'s `slab` (null labels)",
+   "ja": "長さを確かめていなかった: `metabias` の `counts` (Harbord・Peters、短いと少ない研究で検定し、長いと切り捨て)、`metareg` の `mods` の行数 (余りは無視、足りないと TypeError)、`rmaMv` の `slab` (null のラベル)"
+  },
+  {
+   "id": "MT8",
+   "since": "1.27.0",
+   "fixed": "1.44.3",
+   "severity": "low",
+   "foundBy": "review",
+   "area": "meta",
+   "en": "`rmaMv` and `rmaGlmm`: a `btt` out of range gave a raw TypeError instead of metafor's message",
+   "ja": "`rmaMv`・`rmaGlmm`: 範囲外の `btt` で metafor の文でなく素の TypeError になった"
+  },
+  {
+   "id": "MT9",
+   "since": "1.20.0",
+   "fixed": "1.44.3",
+   "severity": "low",
+   "foundBy": "review",
+   "area": "meta",
+   "en": "`baujat` returned x and y only for the studies with weight, without saying which; after a study without weight they no longer lined up with the studies by position (now `studlab` too)",
+   "ja": "`baujat` が重みのある研究だけの x と y を、どの研究かを示さずに返し、重みのない研究の後では位置で研究と対応しなくなった (今は `studlab` も返す)"
+  },
+  {
+   "id": "TS1",
+   "since": "0.6.1",
+   "fixed": "1.44.3",
+   "severity": "high",
+   "foundBy": "review",
+   "area": "tests",
+   "en": "`aov(x, g)` (one sample with group labels) returned the residuals, fitted values and y sorted by group while `rows` gave the input order, so `residuals[i]` was not the residual of `x[i]`; a missing value left no trace in `rows`, `inputRowCount` and `naAction`",
+   "ja": "`aov(x, g)` (1 つの標本と群のラベル) が残差・当てはめ値・y を群の順に並べ替えて返し、`rows` は入力の順のままだったため、`residuals[i]` が `x[i]` の残差でなかった。欠損の値は `rows`・`inputRowCount`・`naAction` に跡を残さず落ちた"
+  },
+  {
+   "id": "TS2",
+   "since": "1.43.0",
+   "fixed": "1.44.3",
+   "severity": "medium",
+   "foundBy": "review",
+   "area": "tests",
+   "en": "`aov` with an `Error()` term ignored `naAction: \"fail\"` and left out the rows with missing values; R stops with \"missing values in object\"",
+   "ja": "`Error()` の項のある `aov` が `naAction: \"fail\"` を無視し、欠損の行を除いて当てはめた。R は \"missing values in object\" で止まる"
+  },
+  {
+   "id": "TS3",
+   "since": "0.11.0",
+   "fixed": "1.44.3",
+   "severity": "medium",
+   "foundBy": "review",
+   "area": "tests",
+   "en": "`friedmanTest`, `quadeTest` and `pageTest` stopped on a transformed response (`\"log(y) ~ w | b\"`) with \"object 'log(y)' not found\"; `tTest` and `wilcoxTest` did not take expressions inside `Pair()`",
+   "ja": "`friedmanTest`・`quadeTest`・`pageTest` が変換した応答 (`\"log(y) ~ w | b\"`) で \"object 'log(y)' not found\" で止まった。`tTest`・`wilcoxTest` が `Pair()` の中の式を受けなかった"
+  },
+  {
+   "id": "TS4",
+   "since": "0.5.0",
+   "fixed": "1.44.3",
+   "severity": "medium",
+   "foundBy": "review",
+   "area": "tests",
+   "en": "A number option given as null (`mu`, `ratio`, `confLevel`, `tolRoot` of the t, Wilcoxon, F, z, correlation, Ansari, Brunner-Munzel tests and `TukeyHSD`) became its default silently; null is a missing value (R's NA) and is now an error as NaN",
+   "ja": "数の選択肢に null (t・Wilcoxon・F・z・相関・Ansari・Brunner-Munzel の検定と `TukeyHSD` の `mu`・`ratio`・`confLevel`・`tolRoot`) を渡すと黙って既定値になった。null は欠損 (R の NA) なので、今は NaN と同じくエラー"
+  },
+  {
+   "id": "TS5",
+   "since": "0.5.0",
+   "fixed": "1.44.3",
+   "severity": "high",
+   "foundBy": "review",
+   "area": "tests",
+   "en": "`chisqTest` (and `propTest`, `propTrendTest`) with counts given as strings (cells read from a file) joined them as text and returned a wrong statistic (X-squared 328 for 1.456); now R's \"invalid 'type' (character) of argument\"; `fisherTest` and `binomTest` gave misleading errors",
+   "ja": "`chisqTest` (と `propTest`・`propTrendTest`) で度数が文字列 (ファイルから読んだセル) のとき、文字列として連結して誤った統計量を返した (1.456 のところ X-squared 328)。今は R と同じ \"invalid 'type' (character) of argument\"。`fisherTest`・`binomTest` は誤解を招くエラーだった"
+  },
+  {
+   "id": "TS6",
+   "since": "0.5.0",
+   "fixed": "1.44.3",
+   "severity": "medium",
+   "foundBy": "review",
+   "area": "tests",
+   "en": "`fisherTest`'s exact test of a table larger than 2 x 2 had no limit: a 5 x 5 table of n = 250 ran out of memory after about 90 s and crashed the process (it cannot be caught); it now stops with an error that suggests simulatePValue at 1e8 steps (about 1.5 GB, D1462)",
+   "ja": "2 × 2 より大きい表の `fisherTest` の正確検定に上限がなく、n = 250 の 5 × 5 表で約 90 秒後にメモリを使い切ってプロセスが落ちた (捕まえられない)。今は 1e8 手順 (約 1.5 GB) で simulatePValue を勧めるエラー (D1462)"
+  },
+  {
+   "id": "TS7",
+   "since": "0.5.0",
+   "fixed": "1.44.3",
+   "severity": "medium",
+   "foundBy": "review",
+   "area": "tests",
+   "en": "A number option given as null (`p` and `confLevel` of `binomTest`, `r` and `T` of `poissonTest`, `or` of `fisherTest`, `confLevel` of the proportion, table and interval functions) became its default silently; null is now an error as NaN (D1463)",
+   "ja": "数の選択肢に null (`binomTest` の `p`・`confLevel`、`poissonTest` の `r`・`T`、`fisherTest` の `or`、割合・表・区間の関数の `confLevel`) を渡すと黙って既定値になった。今は NaN と同じくエラー (D1463)"
+  },
+  {
+   "id": "TS8",
+   "since": "0.10.0",
+   "fixed": "1.44.3",
+   "severity": "medium",
+   "foundBy": "review",
+   "area": "tests",
+   "en": "`jonckheereTest` with a repeated entry in `levels` reordered the groups silently (JT 4 for 12); now R's \"factor level [k] is duplicated\"",
+   "ja": "`levels` に重複のある `jonckheereTest` が群の順を黙って並べ替えた (JT 12 のところ 4)。今は R と同じ \"factor level [k] is duplicated\""
+  },
+  {
+   "id": "TS9",
+   "since": "0.5.0",
+   "fixed": "1.44.3",
+   "severity": "low",
+   "foundBy": "review",
+   "area": "tests",
+   "en": "`fisherTest` with a vector (not a table) failed with \"all entries of the table are zero\"; now R's \"if 'x' is not a matrix, 'y' must be given\"",
+   "ja": "`fisherTest` にベクトル (表でない) を渡すと \"all entries of the table are zero\" になった。今は R と同じ \"if 'x' is not a matrix, 'y' must be given\""
+  },
+  {
+   "id": "TS10",
+   "since": "1.33.0",
+   "fixed": "1.44.3",
+   "severity": "high",
+   "foundBy": "review",
+   "area": "tests",
+   "en": "`free1way` did not drop the rows with a missing value consistently: a NaN group label or a missing block became a level of its own, a missing `event` was taken as a censoring, a missing weight was an error, and `nbins` took its quantiles also from rows dropped afterwards; now such rows are dropped once, before the classes, as R does",
+   "ja": "`free1way` が欠損のある行を一貫して落とさなかった: NaN の群のラベルや欠損のブロックが独自の水準になり、欠損の `event` は打ち切りとして扱われ、欠損の重みはエラーになり、`nbins` は後で落とす行も含めて分位点を求めた。今はそのような行を区切りの前に一度で落とす (R と同じ)"
+  },
+  {
+   "id": "TS11",
+   "since": "0.5.0",
+   "fixed": "1.44.3",
+   "severity": "medium",
+   "foundBy": "review",
+   "area": "tests",
+   "en": "Options given as null in the post hoc tests, `pAdjust`, `free1way`, `grubbsTest` and the effect sizes (`n`, `mu`, `B`, `nperm`, `type`, logical options such as `poolSd` and `paired`, `pAdjustMethod`) became their defaults silently; null is now an error as R's NA",
+   "ja": "事後検定・`pAdjust`・`free1way`・`grubbsTest`・効果量で null を渡した選択肢 (`n`・`mu`・`B`・`nperm`・`type`、`poolSd`・`paired` などの論理値、`pAdjustMethod`) が黙って既定値になった。今は R の NA と同じくエラー"
+  },
+  {
+   "id": "TS12",
+   "since": "1.28.0",
+   "fixed": "1.44.3",
+   "severity": "high",
+   "foundBy": "review",
+   "area": "tests",
+   "en": "`rocTest` (paired DeLong and bootstrap), `covRoc` and `powerRocTest` of two curves of one response used the curves as they were when the labels of their kept rows formed the same sequence, even if different rows were missing (one missing value in each predictor within a run of one class): different subjects were paired; now the curves are rebuilt on the common rows, as R's roc.test (D1464 for powerRocTest)",
+   "ja": "1 つの応答の 2 本の曲線について、残した行のラベルの並びが同じなら、欠損の行が違っても (同じ群の続きの中で各予測変数に 1 つずつ欠損)、`rocTest` (対応のある DeLong・bootstrap)・`covRoc`・`powerRocTest` が曲線をそのまま使い、違う対象どうしを対にした。今は R の roc.test と同じく共通の行で作り直す (powerRocTest は D1464)"
+  },
+  {
+   "id": "TS13",
+   "since": "1.35.0",
+   "fixed": "1.44.3",
+   "severity": "high",
+   "foundBy": "review",
+   "area": "tests",
+   "en": "`multiclassRoc` with a score column per class: a null score became 0, and a row with a missing score in any column was dropped from every pair (pROC drops it only from the curves of that column)",
+   "ja": "クラスごとのスコアの列を渡した `multiclassRoc` で、null のスコアが 0 になり、どれか 1 列に欠損のある行を全部の対から落とした (pROC はその列を使う曲線からだけ落とす)"
+  },
+  {
+   "id": "TS14",
+   "since": "1.19.0",
+   "fixed": "1.44.3",
+   "severity": "high",
+   "foundBy": "review",
+   "area": "tests",
+   "en": "`timeROCCompare` and `timeROCAucDiff` took two fits as of the same subjects when the rows they dropped for a missing marker had the same time and status, and subtracted the iid terms of different subjects; now different kept rows are an error (D1465)",
+   "ja": "`timeROCCompare`・`timeROCAucDiff` が、マーカーの欠損で落とした行の時刻と状態が同じなら 2 つの当てはめを同じ対象と見なし、違う対象の iid の項を引き算した。今は残した行が違えばエラー (D1465)"
+  },
+  {
+   "id": "TS15",
+   "since": "1.19.0",
+   "fixed": "1.44.3",
+   "severity": "medium",
+   "foundBy": "review",
+   "area": "tests",
+   "en": "Options given as null in the ROC functions (`correct`, `confLevel`, `bootN`, `bootStratified`, `bestWeights`, `n` of `smoothRoc`, `iid`, `cause`, `level` of timeROC and others) became their defaults silently; a null choice (`method`, `alternative`, `focus`) failed with a raw TypeError in the shared helpers; now each is an error naming the option",
+   "ja": "ROC の関数で null を渡した選択肢 (`correct`・`confLevel`・`bootN`・`bootStratified`・`bestWeights`・`smoothRoc` の `n`・timeROC の `iid`・`cause`・`level` など) が黙って既定値になり、文字列の選択肢 (`method`・`alternative`・`focus`) の null は共通の補助関数で素の TypeError になった。今はどれも選択肢の名前を言うエラー"
+  },
+  {
+   "id": "TS16",
+   "since": "0.10.0",
+   "fixed": "1.44.3",
+   "severity": "high",
+   "foundBy": "review",
+   "area": "tests",
+   "en": "`pwrAnovaTest` (solving n or k) and `pwrF2Test` (solving u or v) with an effect of 0 and the power equal to the level returned an end of the search interval (n = 1e9, k = 93.4, u = v = 1); now an error, as the other pwr functions (D1466)",
+   "ja": "効果 0 で power が水準に等しいとき、`pwrAnovaTest` (n・k を解く) と `pwrF2Test` (u・v を解く) が探索区間の端 (n = 1e9、k = 93.4、u = v = 1) を返した。今は他の pwr の関数と同じくエラー (D1466)"
+  },
+  {
+   "id": "TS17",
+   "since": "1.44.0",
+   "fixed": "1.44.3",
+   "severity": "high",
+   "foundBy": "review",
+   "area": "tests",
+   "en": "`wpRmanova` solving n for a power at or below alpha returned n = 2.008, where the power is 0.05 (the jump of the power to 0 just above ng was taken for a root); now an error, as WebPower",
+   "ja": "power が alpha 以下のとき、`wpRmanova` が n を解いて n = 2.008 を返した (その n での検出力は 0.05。ng の直上で検出力が 0 に跳ぶ所を根と取った)。今は WebPower と同じくエラー"
+  },
+  {
+   "id": "TS18",
+   "since": "1.5.0",
+   "fixed": "1.44.3",
+   "severity": "medium",
+   "foundBy": "review",
+   "area": "tests",
+   "en": "`epiSsninfb` and `epiSsninfc` with `n` given (the power computed) threw \"Target power is not reachable\" when the true difference was on the null side; epiR returns the power",
+   "ja": "`n` を与えて power を求める `epiSsninfb`・`epiSsninfc` が、真の差が帰無の側にあるとき \"Target power is not reachable\" で止まった。epiR は power を返す"
+  },
+  {
+   "id": "TS19",
+   "since": "0.10.0",
+   "fixed": "1.44.3",
+   "severity": "medium",
+   "foundBy": "review",
+   "area": "tests",
+   "en": "`powerTTest` solving sigLevel returned a value above 1 with no warning; now power.prop.test's warning (D1467). `gsdesign` with a power at or below the one-sided level returned a tiny sample size; now an error (D1468)",
+   "ja": "sigLevel を解く `powerTTest` が 1 を超える値を警告なしで返した。今は power.prop.test の警告 (D1467)。片側の水準以下の power の `gsdesign` が極端に小さいサンプルサイズを返した。今はエラー (D1468)"
+  },
+  {
+   "id": "TS20",
+   "since": "0.10.0",
+   "fixed": "1.44.3",
+   "severity": "medium",
+   "foundBy": "review",
+   "area": "tests",
+   "en": "Options of the sample size and power functions that are never solved for (`strict`, `tol`, `alpha`, `r`, `sidedTest`, `nfractional`, `sigLevel` of powerPaired2x2, gsdesign's `r` and `sd`, `probability` and others) became their defaults when given as null, and `wpRmanova`'s null alpha gave a power of NaN; now errors. `sidedTest` other than 1 or 2 is an error, and the TSDoc of `nfractional` said the opposite of what it does",
+   "ja": "解く量にならないサンプルサイズ・検出力の選択肢 (`strict`・`tol`・`alpha`・`r`・`sidedTest`・`nfractional`・powerPaired2x2 の `sigLevel`・gsdesign の `r`・`sd`・`probability` など) の null が既定値になり、`wpRmanova` の alpha の null は power NaN を返した。今はエラー。`sidedTest` の 1・2 以外はエラーにし、`nfractional` の TSDoc が挙動と逆だったのを直した"
+  },
+  {
+   "id": "TS21",
+   "since": "0.10.0",
+   "fixed": "1.44.3",
+   "severity": "high",
+   "foundBy": "review",
+   "area": "tests",
+   "en": "`cronbachAlpha` warned that a constant item \"was deleted\" but kept it: raw alpha 0.689 where psych gives 0.919, and stdAlpha, G6 and averageR were NaN; now the constant items are deleted before every quantity (alpha of the one item left by alphaDrop with two items stays NaN, D1469)",
+   "ja": "`cronbachAlpha` が定数の項目を「削除した」と警告しながら残していた: psych の 0.919 のところ raw alpha 0.689、stdAlpha・G6・averageR は NaN。今は定数の項目を先に除いてから全ての量を計算する (2 項目の alphaDrop で残る 1 項目の alpha は NaN のまま、D1469)"
+  },
+  {
+   "id": "TS22",
+   "since": "0.10.0",
+   "fixed": "1.44.3",
+   "severity": "medium",
+   "foundBy": "review",
+   "area": "tests",
+   "en": "`polyserial` with a constant or infinite x returned rho NaN without a word (with stdErr, an unrelated error); now an error, as polycor (D1318 updated). `polychor(table, undefined, options)` ignored its options",
+   "ja": "x が定数・無限の `polyserial` が黙って rho NaN を返した (stdErr では関係のないエラー)。今は polycor と同じくエラー (D1318 を更新)。`polychor(table, undefined, options)` が選択肢を無視した"
+  },
+  {
+   "id": "TS23",
+   "since": "1.3.0",
+   "fixed": "1.44.3",
+   "severity": "medium",
+   "foundBy": "review",
+   "area": "tests",
+   "en": "`tTOST` (paired or one sample) with constant differences: the root finder's raw error with rmCorrection, and NaN standard errors and intervals of the SMD without a warning; now TOSTER's \"the standard deviation is zero\" and errors that say why (D1470). `logTOST` with an abbreviated hypothesis (\"ME\") left out the MET note",
+   "ja": "差が定数の `tTOST` (対応のある・1 標本): rmCorrection で根の探索の素のエラー、SMD の SE と区間が警告なしで NaN。今は TOSTER の \"the standard deviation is zero\" と理由を言うエラー (D1470)。省略した hypothesis (\"ME\") の `logTOST` が MET の注記を落とした"
+  },
+  {
+   "id": "TS24",
+   "since": "0.10.0",
+   "fixed": "1.44.3",
+   "severity": "medium",
+   "foundBy": "review",
+   "area": "tests",
+   "en": "Options given as null in the agreement, ICC, Bland-Altman, method comparison, equivalence and polychoric functions (`exact`, `r0`, `confLevel`, `errorRatio`, `nsamples`, `alpha`, `mu`, `ML`, `stdErr` and others) became their defaults; now errors as R's NA",
+   "ja": "一致・ICC・Bland-Altman・方法比較・同等性・ポリコリックの関数で null を渡した選択肢 (`exact`・`r0`・`confLevel`・`errorRatio`・`nsamples`・`alpha`・`mu`・`ML`・`stdErr` など) が既定値になった。今は R の NA と同じくエラー"
+  },
+  {
+   "id": "GL1",
+   "since": "0.5.0",
+   "fixed": "1.44.3",
+   "severity": "medium",
+   "foundBy": "review",
+   "area": "descriptive",
+   "en": "Unknown or null choices taken as defaults: `hist`'s breaks rule, `rank`'s tiesMethod (abbreviations now as R's match.arg) and naLast (null is na.last = NA, which removes the missing values), `table`'s useNA, `tabulate`'s nbins, `mad`'s center and constant; `cut` with a one-element breaks now takes it as the number of intervals (found by GLM-5.3 Flash, checked by Claude)",
+   "ja": "未知・null の選択肢が既定値になった: `hist` の breaks の規則、`rank` の tiesMethod (省略形は R の match.arg と同じく受ける) と naLast (null は na.last = NA で欠損を除く)、`table` の useNA、`tabulate` の nbins、`mad` の center・constant。長さ 1 の breaks の `cut` は区間の数として扱う (GLM-5.3 Flash が発見、Claude が点検)"
+  },
+  {
+   "id": "GL2",
+   "since": "0.10.0",
+   "fixed": "1.44.3",
+   "severity": "medium",
+   "foundBy": "review",
+   "area": "multivariate",
+   "en": "`dist` coerced \"\" to 0 (R: NA) and warned \"NAs introduced by coercion\" for numeric strings too; `lda` with CV and a class of one observation threw an error where R gives that observation an NA class (found by GLM-5.3 Flash, checked by Claude)",
+   "ja": "`dist` が \"\" を 0 にし (R は NA)、数の文字列にも \"NAs introduced by coercion\" を出した。1 観測の群のある CV の `lda` がエラーになった (R はその観測を NA の群に) (GLM-5.3 Flash が発見、Claude が点検)"
+  },
+  {
+   "id": "GL3",
+   "since": "0.10.0",
+   "fixed": "1.44.3",
+   "severity": "high",
+   "foundBy": "review",
+   "area": "smoothing",
+   "en": "`loess` with a formula kept the rows with a missing weight (NaN s), accepted unknown `surface` and `statistics` values, and fitted a span too small for any point where R stops with \"span is too small\" (found by GLM-5.3 Flash, checked by Claude)",
+   "ja": "式の `loess` が欠損の重みの行を残し (s が NaN)、未知の `surface`・`statistics` を受け、どの点も入らない小さな span を当てはめた (R は \"span is too small\") (GLM-5.3 Flash が発見、Claude が点検)"
+  },
+  {
+   "id": "GL4",
+   "since": "1.5.0",
+   "fixed": "1.44.3",
+   "severity": "medium",
+   "foundBy": "review",
+   "area": "timeseries",
+   "en": "Unknown choices fitted silently: `arima`'s method (\"css\"), `croston`'s type, `dmTest`'s alternative, `ndiffs`' test, `ets`' ic; `arima` accepted xreg columns of another length than the series (found by GLM-5.3 Flash, checked by Claude)",
+   "ja": "未知の選択肢で黙って当てはめた: `arima` の method (\"css\")、`croston` の type、`dmTest` の alternative、`ndiffs` の test、`ets` の ic。`arima` が系列と長さの違う xreg の列を受けた (GLM-5.3 Flash が発見、Claude が点検)"
+  },
+  {
+   "id": "GL5",
+   "since": "1.21.0",
+   "fixed": "1.44.3",
+   "severity": "low",
+   "foundBy": "review",
+   "area": "plot",
+   "en": "`qqPlotData`'s axis labels were \"Theoretical quantiles\" and \"Sample quantiles\"; R's qqnorm uses \"Theoretical Quantiles\" and \"Sample Quantiles\" (found by GLM-5.3 Flash, checked by Claude)",
+   "ja": "`qqPlotData` の軸のラベルが \"Theoretical quantiles\"・\"Sample quantiles\" だった。R の qqnorm は \"Theoretical Quantiles\"・\"Sample Quantiles\" (GLM-5.3 Flash が発見、Claude が点検)"
+  },
+  {
+   "id": "GL6",
+   "since": "0.5.0",
+   "fixed": "1.44.3",
+   "severity": "medium",
+   "foundBy": "review",
+   "area": "numerics",
+   "en": "Null options taken as defaults: `uniroot`'s fLower/fUpper, `approx`'s yleft/yright (now NA outside the data), the method of `grad`, `jacobian`, `hessian` and `ode`, `optim`'s control (fnscale, maxit, abstol); `spline` and `splinefun` did not take an abbreviated method as R's match.arg (found by GLM-5.3 Flash, checked by Claude)",
+   "ja": "null の選択肢が既定値になった: `uniroot` の fLower/fUpper、`approx` の yleft/yright (今はデータの外で NA)、`grad`・`jacobian`・`hessian`・`ode` の method、`optim` の control (fnscale・maxit・abstol)。`spline`・`splinefun` が省略した method を R の match.arg のように受けなかった (GLM-5.3 Flash が発見、Claude が点検)"
+  },
+  {
+   "id": "GL7",
+   "since": "0.5.0",
+   "fixed": "1.44.3",
+   "severity": "high",
+   "foundBy": "review",
+   "area": "distributions",
+   "en": "A null `log`, `lowerTail` or `logP` in the Wilcoxon, uniform and Weibull distribution functions was taken as false (the plain density or the lower tail); now an error as R's NA (found by GLM-5.3 Flash, checked by Claude)",
+   "ja": "Wilcoxon・一様・Weibull の分布の関数で null の `log`・`lowerTail`・`logP` を false として扱った (普通の密度や下側)。今は R の NA と同じくエラー (GLM-5.3 Flash が発見、Claude が点検)"
+  },
+  {
+   "id": "GL8",
+   "since": "0.5.0",
+   "fixed": "1.44.3",
+   "severity": "medium",
+   "foundBy": "review",
+   "area": "distributions",
+   "en": "`sample` with a null or NaN `replace` sampled without replacement, and `mvrnorm` with a null tol used the default; now errors as R's NA (found by GLM-5.3 Flash, checked by Claude)",
+   "ja": "null・NaN の `replace` の `sample` が非復元で抽出し、null の tol の `mvrnorm` が既定値を使った。今は R の NA と同じくエラー (GLM-5.3 Flash が発見、Claude が点検)"
+  },
+  {
+   "id": "GL9",
+   "since": "0.5.0",
+   "fixed": "1.44.3",
+   "severity": "low",
+   "foundBy": "review",
+   "area": "numerics",
+   "en": "Element-wise operations of a matrix with a zero-length vector returned a matrix of NaN (R: a zero-length result), and `outer` accepted names such as \"constructor\" as its function (found by GLM-5.3 Flash, checked by Claude)",
+   "ja": "長さ 0 のベクトルと行列の要素ごとの演算が NaN の行列を返し (R は長さ 0)、`outer` が \"constructor\" などの名前を関数として受けた (GLM-5.3 Flash が発見、Claude が点検)"
+  },
+  {
+   "id": "GL10",
+   "since": "0.5.0",
+   "fixed": "1.44.3",
+   "severity": "high",
+   "foundBy": "review",
+   "area": "distributions",
+   "en": "`dhyper` in its binomial limit gave an x outside the support (x > m) a small positive density (1e-89) where it is 0 (found by GLM-5.3 Flash, checked by Claude)",
+   "ja": "二項の極限の `dhyper` が台の外の x (x > m) に小さな正の密度 (1e-89) を返した。正しくは 0 (GLM-5.3 Flash が発見、Claude が点検)"
+  },
+  {
+   "id": "GL11",
+   "since": "1.20.0",
+   "fixed": "1.44.3",
+   "severity": "medium",
+   "foundBy": "review",
+   "area": "multivariate",
+   "en": "`naiveBayes` ignored `naAction` on the (x, y) form (honoured for the formula only), and `caCoord` read past the retained dimensions for a dim beyond nd (R: subscript out of bounds); `distSummary(\"nbinom\")` silently used mu when prob was given too (found by GLM-5.3 Flash, checked by Claude)",
+   "ja": "(x, y) の形の `naiveBayes` が `naAction` を無視した (式の形だけ効いた)。nd を超える dim の `caCoord` が残した次元の外を読んだ (R は subscript out of bounds)。prob も渡した `distSummary(\"nbinom\")` が黙って mu を使った (GLM-5.3 Flash が発見、Claude が点検)"
+  },
+  {
+   "id": "GL12",
+   "since": "0.5.0",
+   "fixed": "1.44.3",
+   "severity": "medium",
+   "foundBy": "review",
+   "area": "tests",
+   "en": "Options given as null became their defaults in about 580 pairs of a function and an option (found by the contract audit's property option-null); now an error in checkOptions unless the type allows null, the function deals with null itself, or it is a distribution's parameter (NaN)",
+   "ja": "関数と選択肢の約 580 組で null の選択肢が既定値になった (契約の監査の性質 option-null で発見)。今は checkOptions でエラー (型が null を許すもの、関数が自分で扱うもの、分布の母数 (NaN) を除く)"
   }
  ]
 }

@@ -125,7 +125,8 @@ export interface LdaPrediction {
  */
 export interface LdaCVResult {
   /** Leave-one-out predicted class label for each training observation. */
-  class: string[];
+  // 1.44.3 (GLM multivariate H4): R's NA class for an observation whose class the refit empties is null
+  class: (string | null)[];
   /** Leave-one-out posterior class probabilities, with classes in columns. */
   posterior: LdaTable;
   /** R's warnings, each once, in R's order (an empty array when there are none): those of the fit to all the data. */
@@ -338,10 +339,24 @@ export function lda(x: VectorOrMatrix | string, grouping: readonly GroupLabel[] 
     naFail(naActionOption(options.naAction, "lda"), d.frame.rows.length, frameRows(gdata));
     const fit = fitCore(values, groups, options, names, declared);
     if (!options.CV) return recordNaAction(reported("lda", fit), naActionOption(options.naAction, "lda"), d.frame.rows, frameRows(gdata));
-    const classes: string[] = [];
+    const classes: (string | null)[] = [];
     const posterior: number[][] = [];
     const fullPrior = fit.prior;
+    // 1.44.3 (GLM multivariate H4): a leave-one-out refit that empties the observation's own class has no
+    // mean for it; R gives that observation the NA class and NaN posteriors instead of failing the prior check
+    const cvCounts = new Map<string, number>();
+    for (const g of groups) {
+      if (g !== null && g !== undefined && !(typeof g === "number" && Number.isNaN(g))) {
+        cvCounts.set(String(g), (cvCounts.get(String(g)) ?? 0) + 1);
+      }
+    }
     for (let i = 0; i < values.length; i++) {
+      const gi = groups[i]!;
+      if (gi !== null && gi !== undefined && !(typeof gi === "number" && Number.isNaN(gi)) && cvCounts.get(String(gi)) === 1) {
+        classes.push(null);
+        posterior.push(fit._activeLev.map(() => NaN));
+        continue;
+      }
       const xx = values.filter((_, j) => j !== i);
       const gg = groups.filter((_, j) => j !== i);
       const sub = fitCore(xx, gg, { ...options, prior: fullPrior, CV: false }, names, declared);
@@ -377,10 +392,24 @@ export function lda(x: VectorOrMatrix | string, grouping: readonly GroupLabel[] 
   }
   const fit = fitCore(values, groups, options, names, options.groupLevels);
   if (!options.CV) return matrixRows === undefined ? reported("lda", fit) : recordNaAction(reported("lda", fit), matrixRows.na, matrixRows.rows, matrixRows.nInput);
-  const classes: string[] = [];
+  const classes: (string | null)[] = [];
   const posterior: number[][] = [];
   const fullPrior = fit.prior;
+  // 1.44.3 (GLM multivariate H4): a leave-one-out refit that empties the observation's own class has no
+  // mean for it; R gives that observation the NA class and NaN posteriors instead of failing the prior check
+  const cvCounts = new Map<string, number>();
+  for (const g of groups) {
+    if (g !== null && g !== undefined && !(typeof g === "number" && Number.isNaN(g))) {
+      cvCounts.set(String(g), (cvCounts.get(String(g)) ?? 0) + 1);
+    }
+  }
   for (let i = 0; i < values.length; i++) {
+    const gi = groups[i]!;
+    if (gi !== null && gi !== undefined && !(typeof gi === "number" && Number.isNaN(gi)) && cvCounts.get(String(gi)) === 1) {
+      classes.push(null);
+      posterior.push(fit.lev.map(() => NaN));
+      continue;
+    }
     const xx = values.filter((_, j) => j !== i);
     const gg = groups.filter((_, j) => j !== i);
     const sub = fitCore(xx, gg, { ...options, prior: fullPrior, CV: false }, names, options.groupLevels);

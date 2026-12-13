@@ -2625,9 +2625,9 @@
     "ja": "各時点でどの種類の事象も起きていない確率です。生存者の重み付きの質量で、周辺の重みでは Kaplan-Meier に厳密に一致します (R と同じ)。"
   },
   "TimeROCCompetingResult.timeRocData#summary": {
-    "hash": "eeb5f809762f",
-    "en": "The times and event indicators of the subjects: `timeROCCompare` checks that two fits come from the same subjects. R has no such element.",
-    "ja": "対象者の時間とイベントの指示変数です。`timeROCCompare` が、2 つの当てはめが同じ対象者からのものかを確かめます。R にはこの要素はありません。"
+    "hash": "18210ef4cadf",
+    "en": "The times and event indicators of the subjects and the rows kept (their indices in the input): `timeROCCompare` checks that two fits come from the same subjects. R has no such element.",
+    "ja": "対象者の時間とイベントの指示変数、および残した行 (入力での添字) です。`timeROCCompare` が、2 つの当てはめが同じ対象者からのものかを確かめます。R にはこの要素はありません。"
   },
   "TimeROCCompetingResult.times#summary": {
     "hash": "7df557ce0f55",
@@ -2815,9 +2815,9 @@
     "ja": "各時点でどの種類の事象も起きていない確率です。生存者の重み付きの質量で、周辺の重みでは Kaplan-Meier に厳密に一致します (R と同じ)。"
   },
   "TimeROCSingleResult.timeRocData#summary": {
-    "hash": "eeb5f809762f",
-    "en": "The times and event indicators of the subjects: `timeROCCompare` checks that two fits come from the same subjects. R has no such element.",
-    "ja": "対象者の時間とイベントの指示変数です。`timeROCCompare` が、2 つの当てはめが同じ対象者からのものかを確かめます。R にはこの要素はありません。"
+    "hash": "18210ef4cadf",
+    "en": "The times and event indicators of the subjects and the rows kept (their indices in the input): `timeROCCompare` checks that two fits come from the same subjects. R has no such element.",
+    "ja": "対象者の時間とイベントの指示変数、および残した行 (入力での添字) です。`timeROCCompare` が、2 つの当てはめが同じ対象者からのものかを確かめます。R にはこの要素はありません。"
   },
   "TimeROCSingleResult.times#summary": {
     "hash": "7df557ce0f55",

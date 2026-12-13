@@ -162,6 +162,16 @@ interface Field {
   raw: string;
 }
 
+/** Whether bytes are ISO-2022-JP: 7-bit, with its escape sequences to JIS X 0208 (ESC $ B, ESC $ @) or JIS X 0201 */
+function isIso2022jp(b: Uint8Array): boolean {
+  let esc = false;
+  for (let i = 0; i < b.length; i++) {
+    if (b[i]! >= 0x80) return false;
+    if (b[i] === 0x1b && i + 2 < b.length && ((b[i + 1] === 0x24 && (b[i + 2] === 0x42 || b[i + 2] === 0x40)) || (b[i + 1] === 0x28 && b[i + 2] === 0x4a))) esc = true;
+  }
+  return esc;
+}
+
 /** The text of the input: a string as it is, bytes decoded; a byte-order mark dropped */
 function textOf(input: string | FileBytes, encoding: string | undefined, fn: string, warnings: string[]): { text: string; encoding: string | null } {
   let text: string;
@@ -171,18 +181,38 @@ function textOf(input: string | FileBytes, encoding: string | undefined, fn: str
   } else if (input instanceof ArrayBuffer || ArrayBuffer.isView(input)) {
     const u8 = input instanceof ArrayBuffer ? new Uint8Array(input) : new Uint8Array(input.buffer, input.byteOffset, input.byteLength);
     const bom = u8[0] === 0xef && u8[1] === 0xbb && u8[2] === 0xbf;
-    const body = bom ? u8.subarray(3) : u8;
+    // (a UTF-16 byte-order mark, as Excel's "Unicode text" writes: FF FE little-endian, FE FF big-endian; 1.44.3)
+    const bom16 = u8[0] === 0xff && u8[1] === 0xfe ? "utf-16le" : u8[0] === 0xfe && u8[1] === 0xff ? "utf-16be" : undefined;
+    let body = bom ? u8.subarray(3) : u8;
     let invalid: number;
-    if (encoding === undefined || encoding.toLowerCase() === "auto") {
+    const auto = encoding === undefined || encoding.toLowerCase() === "auto";
+    const not = "if the text is not Japanese (Chinese or Korean, say), give its encoding (\"GB18030\", \"Big5\", \"EUC-KR\")";
+    if (auto && bom16 !== undefined) {
+      enc = bom16;
+      body = u8.subarray(2);
+      invalid = invalidSequences(enc, [body]);
+      warnings.push(`the text was read as ${bom16 === "utf-16le" ? "UTF-16LE" : "UTF-16BE"} (its byte-order mark)`);
+    } else if (auto && !bom && isIso2022jp(body)) {
+      // (ISO-2022-JP is 7-bit, so valid UTF-8: its escape sequences tell it; 1.44.3, it was read as UTF-8 with them kept)
+      enc = "iso-2022-jp";
+      invalid = invalidSequences(enc, [body]);
+      warnings.push("the text was read as ISO-2022-JP (its escape sequences)");
+    } else if (auto) {
       const c = bom ? { encoding: "utf-8" as const, invalid: invalidSequences("utf-8", [body]), ambiguous: false } : chooseEncoding([body]);
       enc = c.encoding;
       invalid = c.invalid;
       if (c.ambiguous) warnings.push("the text was read as UTF-8, but it has no Japanese as UTF-8 and is also valid Shift_JIS: give encoding: \"CP932\" if it looks garbled");
-      if (invalid === 0 && enc === "shift_jis") warnings.push("the text was read as Shift_JIS (it is not valid UTF-8)");
-      if (invalid === 0 && enc === "euc-jp") warnings.push("the text was read as EUC-JP (it is neither valid UTF-8 nor valid Shift_JIS)");
+      if (invalid === 0 && enc === "shift_jis") warnings.push(`the text was read as Shift_JIS (it is not valid UTF-8); ${not}`);
+      // (1.44.3: it said "neither valid UTF-8 nor valid Shift_JIS", also where the bytes are valid Shift_JIS as well)
+      if (invalid === 0 && enc === "euc-jp") warnings.push(`the text was read as EUC-JP (it is not valid UTF-8, and EUC-JP fits it better than Shift_JIS); ${not}`);
       if (enc === "windows-1252") warnings.push("the text is not UTF-8, Shift_JIS or EUC-JP (too many bytes invalid in each); it was read as windows-1252");
     } else {
       enc = encodingLabel(encoding, fn);
+      // (an encoding "UTF-16" without the byte order follows the byte-order mark, as R's: big-endian too; 1.44.3)
+      if (enc === "utf-16le" && encoding.toUpperCase().replace(/[-_\s]/g, "") === "UTF16") {
+        enc = bom16 ?? "utf-16le";
+        if (bom16 !== undefined) body = u8.subarray(2);
+      } else if (bom16 !== undefined && bom16 === enc) body = u8.subarray(2);
       invalid = invalidSequences(enc, [body]);
     }
     text = new TextDecoder(enc).decode(body);
@@ -224,6 +254,16 @@ function lineList(lines: readonly number[]): string {
   return `${lines.length === 1 ? "line" : "lines"} ${shown}${more}`;
 }
 
+/** Blanks (spaces and tabs) at both ends removed, in time linear in the text (a regular expression took time growing
+ * with the square of a long run of blanks: 80 000 blanks took 10 s; 1.44.3) */
+function trimBlanks(t: string): string {
+  let a = 0;
+  let b = t.length;
+  while (a < b && (t[a] === " " || t[a] === "\t")) a++;
+  while (b > a && (t[b - 1] === " " || t[b - 1] === "\t")) b--;
+  return a === 0 && b === t.length ? t : t.slice(a, b);
+}
+
 const ESCAPES: Record<string, string> = { n: "\n", t: "\t", r: "\r", "0": "\0", a: "\x07", b: "\b", f: "\f", v: "\v", "\\": "\\", '"': '"', "'": "'", " ": " " };
 
 /**
@@ -250,10 +290,11 @@ function tokenize(text: string, o: { sep: string; quote: string; comment: string
   let quoteRecord = -1;
   const endField = () => {
     let t = cur;
-    // blanks after a closing quote are not the field's (R: "x" , is x)
-    if (quoted && !ws && closeAt >= 0) t = t.slice(0, closeAt) + t.slice(closeAt).replace(/[ \t]+$/, "");
-    if (!quoted && (o.stripWhite || ws)) t = t.replace(/^[ \t]+|[ \t]+$/g, "");
-    fields.push({ text: t, quoted, raw: quoted ? raw.replace(/^[ \t]+|[ \t]+$/g, "") : t });
+    // blanks after a closing quote are the field's, as R 4.6.2 reads them ("x" ,1 is "x "), unless stripWhite (1.44.3:
+    // they were dropped, from a reading of R that R's output contradicts; experiments/review1443-csv.md C2)
+    if (quoted && !ws && closeAt >= 0 && o.stripWhite) t = t.slice(0, closeAt) + trimBlanks(t.slice(closeAt));
+    if (!quoted && (o.stripWhite || ws)) t = trimBlanks(t);
+    fields.push({ text: t, quoted, raw: quoted ? trimBlanks(raw) : t });
     cur = "";
     raw = "";
     quoted = false;
@@ -276,6 +317,16 @@ function tokenize(text: string, o: { sep: string; quote: string; comment: string
     const ch = text[i]!;
     if (ch === "\n" || (ch === "\r" && text[i + 1] !== "\n")) line++;
     if (q !== "") {
+      // a line break inside quotes is "\n" whatever the file's (CRLF, CR), as R reads it (1.44.3: kept as written)
+      if (ch === "\r") {
+        cur += "\n";
+        raw += "\n";
+        if (text[i + 1] === "\n") {
+          i++;
+          line++;
+        }
+        continue;
+      }
       raw += ch;
       if (o.allowEscapes && ch === "\\" && i + 1 < n) {
         cur += ESCAPES[text[i + 1]!] ?? text[i + 1]!;
@@ -363,8 +414,10 @@ const RESERVED = new Set(["if", "else", "repeat", "while", "function", "for", "n
   "Inf", "NaN", "NA", "NA_integer_", "NA_real_", "NA_character_", "NA_complex_", "in"]);
 export function makeNames(names: readonly string[], unique = true): string[] {
   let out = names.map((nm) => {
-    let s = nm.replace(/[^\p{L}\p{N}._]/gu, ".");
-    if (s === "" || /^[\p{N}_]/u.test(s) || /^\.\p{N}/u.test(s)) s = `X${s}`;
+    // "X" in front of a name that does not start with a letter, or with "." not followed by a digit, judged on the name
+    // as given (then the invalid characters are "."), as R: "#" is "X.", "(円)" "X.円." (1.44.3: "." and ".円.")
+    let s = /^(\p{L}|\.(?!\p{N}))/u.test(nm) ? nm : `X${nm}`;
+    s = s.replace(/[^\p{L}\p{N}._]/gu, ".");
     if (RESERVED.has(s)) s = `${s}.`;
     return s;
   });
@@ -414,9 +467,10 @@ function parseDouble(t: string, dec: string): number | null {
   return null;
 }
 
-/** Whether a text is an integer as type.convert reads one: digits with a sign, no blanks, within 32 bits */
+/** Whether a text is an integer as type.convert reads one: digits with a sign, blanks before them but not after (R
+ * 4.6.2: " 1" is an integer, "1 " a double; 1.44.3), within 32 bits */
 function isInteger(t: string): boolean {
-  if (!/^[+-]?\d+$/.test(t)) return false;
+  if (!/^[ \t]*[+-]?\d+$/.test(t)) return false;
   const v = Number(t);
   return v >= -2147483647 && v <= 2147483647;
 }
@@ -436,6 +490,23 @@ function complexText(t: string): string {
 }
 const COMPLEX = /^\s*[+-]?(\d+\.?\d*|\.\d+)([eE][+-]?\d+)?(\s*[+-]\s*(\d+\.?\d*|\.\d+)([eE][+-]?\d+)?i)?\s*$|^\s*[+-]?(\d+\.?\d*|\.\d+)([eE][+-]?\d+)?i\s*$/;
 
+/** A full-width digit, sign, point, comma or exponent letter, or the minus sign U+2212 */
+const FULL_WIDTH = /[\uff10-\uff19\uff0b\uff0d\uff0e\uff0c\uff45\uff25\u2212]/;
+/** Full-width digits, signs, point, comma and exponent letters as ASCII; U+2212 as "-" */
+const halfWidth = (t: string): string =>
+  t.replace(/[\uff10-\uff19\uff0b\uff0d\uff0e\uff0c\uff45\uff25]/g, (c) => String.fromCharCode(c.charCodeAt(0) - 0xfee0)).replace(/\u2212/g, "-");
+
+/** Texts that look the same but differ in their Unicode form (NFC against NFD, as macOS writes file names): each
+ * group of two or more, as "name" */
+function formTwins(texts: Iterable<string>): string[] {
+  const byNfc = new Map<string, Set<string>>();
+  for (const t of texts) {
+    const k = t.normalize("NFC");
+    (byNfc.get(k) ?? byNfc.set(k, new Set()).get(k)!).add(t);
+  }
+  return [...byNfc].filter(([, set]) => set.size > 1).map(([k]) => k);
+}
+
 /** The significant digits of a number's text (for numerals): leading zeros and the exponent left out */
 function digitsOf(t: string): number {
   const m = /^\s*[+-]?(\d*)\.?(\d*)/.exec(t);
@@ -454,7 +525,8 @@ function convert(values: (string | null)[], cls: TableColClass | undefined,
     // (a column of only NA is logical; integer when logical is not tried: R's tryLogical = FALSE)
     if (present.length === 0) return { type: o.tryLogical ? "logical" : "integer", values: values.map(() => null) };
     if (o.tryLogical && present.every((v) => LOGICAL.has(v))) return { type: "logical", values: values.map((v) => (v === null ? null : LOGICAL.get(v)!)) };
-    if (present.every(isInteger)) return { type: "integer", values: values.map((v) => (v === null ? null : Number(v))) };
+    // (an integer "-0" is 0, as R's integers: 1.44.3)
+    if (present.every(isInteger)) return { type: "integer", values: values.map((v) => (v === null ? null : Number(v) + 0)) };
     const nums = present.map((v) => parseDouble(v, o.dec));
     if (nums.every((v) => v !== null)) {
       const lossy = present.some((v) => digitsOf(v) > 15);
@@ -466,6 +538,17 @@ function convert(values: (string | null)[], cls: TableColClass | undefined,
       }
     } else if (present.every((v) => COMPLEX.test(withDot(v, o.dec)))) {
       return { type: "complex", values: values.map((v) => (v === null ? null : complexText(withDot(v, o.dec)))) };
+    }
+    // beyond R: full-width digits, signs, point and comma (１２３, －５, ３．１４), common in Japanese spreadsheets, read as
+    // numbers when every value of the column is then a number (with a warning; 1.44.3, the user's decision). R keeps the
+    // column as text
+    if (present.some((v) => FULL_WIDTH.test(v))) {
+      const half = present.map(halfWidth);
+      const int = half.every(isInteger);
+      if (int || half.every((v) => parseDouble(v, o.dec) !== null)) {
+        warnings.push(`column '${name}': full-width digits read as numbers`);
+        return { type: int ? "integer" : "numeric", values: values.map((v) => (v === null ? null : int ? Number(halfWidth(v)) + 0 : parseDouble(halfWidth(v), o.dec))) };
+      }
     }
     if (o.asIs) return { type: "character", values };
     return { type: "factor", values };
@@ -698,7 +781,8 @@ function read(fn: string, input: string | FileBytes, options: ReadTableOptions, 
     for (let start = 0; start < Math.max(rec.length, 1) && rows.length < nr; start += ncol) {
       const part = rec.slice(start, start + ncol);
       if (part.length < ncol && !fill) {
-        if (strict) throw new RangeError(`line ${i + 1 + skip + (header ? 1 : 0)} did not have ${ncol} elements`);
+        // (the line of the data, the header, skipped and blank lines not counted, as R: 1.44.3)
+        if (strict) throw new RangeError(`line ${i + 1} did not have ${ncol} elements`);
         // beyond R (which stops): the missing fields are empty, as fill makes them
         short.push(recLines[i]!);
       }
@@ -795,6 +879,10 @@ function read(fn: string, input: string | FileBytes, options: ReadTableOptions, 
     rowNames = unique;
   }
 
+  // (names and texts that look the same in two Unicode forms stay apart, as in R: a warning says so; 1.44.3)
+  // (on the names as written: make.names turns a combining mark into ".")
+  const twinNames = formTwins(rawNames);
+  if (twinNames.length > 0) warnings.push(`column names that look the same differ in their Unicode form (NFC and NFD): ${twinNames.map((t) => `"${t}"`).join(", ")}; they are kept apart`);
   const data: Record<string, (number | string | boolean | null)[]> = {};
   const columns: TableColumn[] = [];
   const levels: Record<string, string[]> = {};
@@ -806,6 +894,10 @@ function read(fn: string, input: string | FileBytes, options: ReadTableOptions, 
       const name = names[j]!;
       data[name] = r.values;
       columns.push({ name, type: r.type });
+      if (r.type === "character" || r.type === "factor") {
+        const twins = formTwins(new Set(r.values.filter((v): v is string => typeof v === "string")));
+        if (twins.length > 0) warnings.push(`column '${name}': values that look the same differ in their Unicode form (NFC and NFD): ${twins.slice(0, 5).map((t) => `"${t}"`).join(", ")}; they are kept apart`);
+      }
       if (r.type === "factor") {
         levels[name] = [...new Set(r.values.filter((v): v is string => typeof v === "string"))].sort(compareCodePoints);
       }
@@ -822,6 +914,12 @@ function read(fn: string, input: string | FileBytes, options: ReadTableOptions, 
  * `encoding` says; a byte-order mark is dropped). Each column is converted as R's type.convert does: logical (T, F,
  * TRUE, FALSE), integer, double, complex (kept as its text), else character (or a factor with stringsAsFactors).
  * Equivalent to R's `read.table()`.
+ *
+ * Beyond R, for Japanese files: blanks around a number may be full-width (U+3000), and a column whose values are all
+ * numbers once full-width digits, signs, point and comma are read as ASCII (１２３, －５, ３．１４) is numeric, with a
+ * warning (R keeps both as text). Names and texts that look the same but differ in their Unicode form (NFD, as macOS
+ * writes, against NFC) stay apart, as in R, with a warning. Bytes with a UTF-16 byte-order mark (Excel's "Unicode
+ * text") and ISO-2022-JP are found too; Chinese and Korean encodings are not guessed (give `encoding`).
  *
  * @param input - the text, or the bytes of a file
  * @category Data files

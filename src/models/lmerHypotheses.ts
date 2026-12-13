@@ -4,8 +4,9 @@
 //
 // Written for rStats.js (no ported code) from oracle/lmertest-behaviour.md (section 2). Type I: the transposed unit
 // lower triangular factor of the Doolittle factorisation of X'X, its rows grouped by term (sequential sums of
-// squares). Type II: for a term contained in no other (containment: the variables of the other include its own and
-// more, the numeric variables being the same), the identity's rows for its columns; otherwise the Doolittle factor of
+// squares). Type II: for a term contained in no other (containment, {@link containingTerms}: among the variables coded
+// by contrasts, those of the other include its own and more, the numeric ones being the same), the identity's rows
+// for its columns; otherwise the Doolittle factor of
 // X'X with the columns reordered so that the term and the terms containing it come last. Type III: the full-dummy
 // matrix rdX (all levels of every factor), mapped to the coefficients of X with treatment contrasts by ginv, rounded
 // (R's zapsmall), with the columns of each contained term made orthogonal to those of the terms containing it, then
@@ -28,6 +29,11 @@ export interface FixedEffectsTerm {
   label: string;
   /** Its variables, in the order of the label. */
   variables: string[];
+  /**
+   * R's code of each variable in the term (the term's column of R's `factors` attribute): 1 coded by contrasts, 2 by
+   * indicators of all its levels (the term without that variable is not a term of the formula).
+   */
+  codes: number[];
 }
 
 /**
@@ -127,7 +133,7 @@ export function fixedEffectsDescription(formula: string, data: DataFrame, option
     colNames: keep.map((j) => d.colNames[j]!),
     assign: keep.map((j) => d.assign[j]!),
     intercept: terms.intercept,
-    terms: terms.terms.map((t, k) => ({ label: terms.termLabels[k]!, variables: t.map((v) => terms.variables[v]!) })),
+    terms: terms.terms.map((t, k) => ({ label: terms.termLabels[k]!, variables: t.map((v) => terms.variables[v]!), codes: t.map((v) => terms.factors[v]![k]!) })),
     variables: variables.map(({ name, v }) => ({ name, frame: frame.variables[v]! })),
     contrasts,
   };
@@ -217,16 +223,22 @@ function doolittleUnit(s: readonly (readonly number[])[]): { L: number[][]; U: n
 }
 
 /**
- * For each term, the indices of the terms that contain it: those whose variables include all of its own and at
- * least one more, with the same numeric variables (in the order of the terms).
+ * For each term, the indices of the terms that contain it (in the order of the terms), by lmerTest's rule as its
+ * output shows it (oracle/lmertest-behaviour.md, section 2, "Containment"): only the variables coded by contrasts
+ * in a term (R's code 1) count. Term A is contained in term B when those of A are among those of B, B has more of
+ * them, and the numeric ones are the same. So `x` is not contained in `f:x` when `f` has no main effect (x has code
+ * 2 there), while a term whose variables all have code 2, such as `h:x:f` in `y ~ h + h:x:f`, is contained in the
+ * factor `h`. The rule fits 52 designed formulas of lmerTest (Types II and III) and 6 of ordinal's clm
+ * (experiments/m1443-containment-probe*.R); it was not taken from any source.
  */
 export function containingTerms(desc: FixedEffectsDescription): number[][] {
   const numeric = new Set(desc.variables.filter((v) => v.frame.kind === "numeric").map((v) => v.name));
-  const numericOf = (t: FixedEffectsTerm): string => t.variables.filter((v) => numeric.has(v)).sort().join("\u0000");
-  return desc.terms.map((a) =>
-    desc.terms
+  const contrasted = desc.terms.map((t) => t.variables.filter((_, i) => t.codes[i] === 1));
+  const numericOf = (vs: readonly string[]): string => vs.filter((v) => numeric.has(v)).sort().join("\u0000");
+  return contrasted.map((a, i) =>
+    contrasted
       .map((b, k) => ({ b, k }))
-      .filter(({ b }) => a.variables.every((v) => b.variables.includes(v)) && b.variables.length > a.variables.length && numericOf(a) === numericOf(b))
+      .filter(({ b, k }) => k !== i && b.length > a.length && a.every((v) => b.includes(v)) && numericOf(a) === numericOf(b))
       .map(({ k }) => k),
   );
 }

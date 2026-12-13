@@ -270,6 +270,7 @@ const labels: Record<string, string> = {
   methodTau: "tau² estimator",
   methodRandomCi: "CI of the random effects",
   methodTauCi: "CI of tau²",
+  levelMa: "level of the pooled CIs",
   sm: "summary measure",
   emmean: "emmean",
   SE: "SE",

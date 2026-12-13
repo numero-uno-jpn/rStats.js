@@ -50,6 +50,8 @@ export function ode(y: readonly number[], times: readonly number[], func: OdeFun
   y = naNumbers(y); // generated: na-normalize.mjs
   times = naNumbers(times); // generated: na-normalize.mjs
   parms = naNumbers(parms); // generated: na-normalize.mjs
+  // 1.44.3 (GLM numerics G5): a null (NA) method matches nothing in match.arg: an error
+  if (options.method === null) throw new RangeError(`'arg' should be one of "euler", "rk2", "rk4"`);
   const method = options.method ?? "rk4";
   if (method !== "euler" && method !== "rk2" && method !== "rk4") throw new RangeError(`unknown method '${String(method)}'`);
   // an infinite or NaN time gives an infinite or NaN step, and the state became NaN even with a zero derivative

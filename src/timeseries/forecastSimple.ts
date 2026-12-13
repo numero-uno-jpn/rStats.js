@@ -318,6 +318,8 @@ export function croston(y: readonly number[], options: { h?: number; alpha?: num
   checkOptions(options, CROSTON_KEYS, "croston"); // generated: option-keys.mjs
   y = naNumbers(y); // generated: na-normalize.mjs
   const h = horizonOf(options.h ?? 10, "croston"); const alpha = options.alpha ?? 0.1; const type = options.type ?? "croston";
+  // 1.44.3 (GLM timeseries1 H3): an unknown type is R's match.arg error, not the sbj forecast
+  if (type !== "croston" && type !== "sba" && type !== "sbj") throw new RangeError("'arg' should be one of \"croston\", \"sba\", \"sbj\"");
   // (R's check)
   if (!(alpha >= 0 && alpha <= 1)) throw new RangeError("alpha must be between 0 and 1");
   const k = type === "croston" ? 1 : type === "sba" ? 1 - alpha / 2 : 1 - alpha / (2 - alpha);

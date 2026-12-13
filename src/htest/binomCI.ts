@@ -110,7 +110,8 @@ export interface IntervalLevel {
 /** Checks the level and sides, and the two-sided level that a one-sided limit is computed at (as DescTools) */
 export function intervalLevel(confLevel: number | undefined, sides: string | undefined): IntervalLevel {
   const s = matchChoice(sides, SIDES);
-  const c = confLevel ?? 0.95;
+  // 1.44.3 (U2): null is R's NA (NaN, rejected below), not the default; undefined is the default
+  const c = naNumber(confLevel) ?? 0.95;
   if (!(typeof c === "number" && c > 0 && c < 1)) throw new RangeError("'confLevel' must be a single number in (0, 1)");
   const level = s === "two.sided" ? c : 1 - 2 * (1 - c);
   if (!(level >= 0)) throw new RangeError("a one-sided 'confLevel' must be at least 0.5");

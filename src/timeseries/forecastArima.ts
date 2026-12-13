@@ -448,6 +448,8 @@ export function ndiffs(x: readonly number[], options: { alpha?: number; test?: "
   checkOptions(options, NDIFFS_KEYS, "ndiffs"); // generated: option-keys.mjs
   x = naNumbers(x); // generated: na-normalize.mjs
   let alpha = options.alpha ?? 0.05; const test = options.test ?? "kpss"; const type = options.type ?? "level"; const maxD = options.maxD ?? 2;
+  // 1.44.3 (GLM timeseries1 H5): an unknown test is R's match.arg error, not the Phillips-Perron test
+  if (test !== "kpss" && test !== "adf" && test !== "pp") throw new RangeError("'arg' should be one of \"kpss\", \"adf\", \"pp\"");
   // forecast's limits of alpha (the tables' range), with its warnings (experiments/fuzz1351-timeseries-urtest.json)
   if (alpha < 0.01) { reportWarnings("ndiffs", ["Specified alpha value is less than the minimum, setting alpha=0.01"]); alpha = 0.01; }
   if (alpha > 0.1) { reportWarnings("ndiffs", ["Specified alpha value is larger than the maximum, setting alpha=0.1"]); alpha = 0.1; }

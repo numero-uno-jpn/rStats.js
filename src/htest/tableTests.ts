@@ -24,7 +24,7 @@
 //   Multivariate Analysis, 1975, section 14.7): sqrt(O) + sqrt(O + 1) - sqrt(4E + 1), approximately N(0, 1)
 
 // generated: na-normalize.mjs (import)
-import { naNumbers, naOptions } from "../internal/missing.js";
+import { naNumber, naNumbers, naOptions } from "../internal/missing.js";
 import { pgamma1 } from "../distributions/gamma.js";
 import { pnorm, qnorm } from "../distributions/normal.js";
 import { ldexp } from "../internal/summary.js";
@@ -537,7 +537,8 @@ export interface GoodmanKruskalGammaResult {
 export function goodmanKruskalGamma(table: readonly Counts[], options: GoodmanKruskalGammaOptions = {}): GoodmanKruskalGammaResult {
   checkOptions(options, GOODMAN_KRUSKAL_GAMMA_KEYS, "goodmanKruskalGamma"); // generated: option-keys.mjs
   table = naNumbers(table); // generated: na-normalize.mjs
-  const confLevel = options.confLevel ?? 0.95;
+  // 1.44.3 (U2): null is R's NA (NaN, rejected below), not the default; undefined is the default
+  const confLevel = naNumber(options.confLevel) ?? 0.95;
   if (!(typeof confLevel === "number" && confLevel > 0 && confLevel < 1)) throw new RangeError("'confLevel' must be a single number in (0, 1)");
   const t0 = countTable(table);
   // counts scaled by 2^-k (k even) where the total is beyond 2^±250: C and D grow as the square of the total and

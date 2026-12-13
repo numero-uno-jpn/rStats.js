@@ -699,14 +699,14 @@ export function optim(par: readonly number[], fn: (par: number[]) => number, opt
     method = "L-BFGS-B";
   }
   const parscale = recycle(control.parscale, n, 1);
-  const fnscale = control.fnscale ?? 1;
+  const fnscale = control.fnscale === null ? NaN : (control.fnscale ?? 1); // 1.44.3 (GLM optim H3): null is NA, not the default
   const ndeps = recycle(control.ndeps, n, 1e-3);
-  const maxit0 = control.maxit ?? (method === "Nelder-Mead" ? 500 : method === "SANN" ? 10000 : 100);
+  const maxit0 = control.maxit === null ? NaN : (control.maxit ?? (method === "Nelder-Mead" ? 500 : method === "SANN" ? 10000 : 100)); // 1.44.3 (GLM optim H3): null is NA, not the default
   // R's as.integer: truncated, and an error beyond the integer range (Infinity kept SANN's loop running forever)
   if (!(Math.abs(maxit0) <= 2147483647)) throw new RangeError("'maxit' is not an integer");
   const maxit = Math.trunc(maxit0);
   const reltol = control.reltol ?? Math.sqrt(2 ** -52);
-  const abstol = control.abstol ?? -Infinity;
+  const abstol = control.abstol === null ? NaN : (control.abstol ?? -Infinity); // 1.44.3 (GLM optim H3): null is NA, not the default
   if (!(reltol >= 0 && reltol < Infinity)) throw new RangeError("'reltol' must be a non-negative finite number");
   if (Number.isNaN(abstol)) throw new RangeError("'abstol' must not be NaN");
   if (method === "Nelder-Mead" && n === 1)

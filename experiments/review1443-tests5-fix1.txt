@@ -1,0 +1,33 @@
+X1 anova n? f0 : ERR f() values at end points not of opposite sign 
+X1 anova k? f0 : ERR f() values at end points not of opposite sign 
+X1 f2 v? f2 0 : ERR f() values at end points not of opposite sign 
+X1 f2 u? f2 0 : u 1.437999419 v 50 f2 0 sig.level 0.05 power 0.05 
+X1 f2 u? f2 0 v 20 : u 34.78732676 v 20 f2 0 sig.level 0.05 power 0.05 
+X1 f2 u? f2 0 power .06 : ERR f() values at end points not of opposite sign 
+X2 rmanova n? .04 : ERR f() values at end points not of opposite sign 
+X2 rmanova n? .05 : ERR f() values at end points not of opposite sign 
+X2 rmanova n? .0501 : ERR f() values at end points not of opposite sign 
+X3 ninfb n=200 : n.total 200 n.treat 100 n.control 100 delta 0.1 power 0.0009064889069 
+X3 ninfc n=100 : n.total 100 n.treat 50 n.control 50 delta 1 power 1.700154203e-05 
+X3 ninfb n=NA : ERR Target power is not reachable. Check the exact specification of the hypotheses. 
+X4 t sig? WARN NaNs produced 
+X4 t sig? WARN NaNs produced 
+X4 t sig? WARN NaNs produced 
+X4 t sig? WARN NaNs produced 
+X4 t sig? WARN NaNs produced 
+X4 t sig? WARN NaNs produced 
+X4 t sig? WARN NaNs produced 
+X4 t sig? WARN NaNs produced 
+X4 t sig? WARN NaNs produced 
+X4 t sig? : n 20 delta 1 sd 1 sig.level 1.740967792 power 0.99999 
+X4 prop sig? high WARN NaNs produced 
+X4 prop sig? high : ERR did not succeed extending the interval endpoints for f(lower) * f(upper) <= 0 
+X4 anova sig? high : groups 3 n 5 between.var 1 within.var 3 sig.level 0.9947323848 power 0.999 
+X7 gs power .01 : sig.level 0.05 power 0.01 delta.eb 0.5 delta 1 sd 1 sample.size 0.5479446227 r 1 
+X7 gs power .025 : ERR ‘upper’ not specified or contains NA 
+X7 gs power .02 one : sig.level 0.05 power 0.02 delta.eb 0.5 delta 1 sd 1 sample.size 0.6944560196 r 1 
+X7 gs power .03 : sig.level 0.05 power 0.03 delta.eb 0.5 delta 1 sd 1 sample.size 0.02549469901 r 1 
+X8 ninfb sided 7 : ERR unused argument (sided.test = 7) 
+X8 equb sided 7 : ERR unused argument (sided.test = 7) 
+X8 supb sided 7 : ERR The number of sides of the test must be either 1 or 2. 
+X8 supb nfrac : ERR argument "sided.test" is missing, with no default 

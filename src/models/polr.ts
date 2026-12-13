@@ -18,6 +18,7 @@ import type { FormulaState } from "./formulaExpr.js";
 import { design, type DesignContrast } from "./modelMatrix.js";
 import type { DataFrame } from "./modelFrame.js";
 import { dataRowCount } from "./inputRows.js";
+import { rowValues, type Column } from "./glmerStructure.js";
 import type { Sample } from "../htest/types.js";
 import { type NaActionOptions, type NaActionResult, padFields, padOut, withNaAction } from "./naAction.js";
 import { withoutNaAction } from "./naAction.js";
@@ -703,6 +704,19 @@ function polrFit(formula: string, data: DataFrame, options: PolrOptions = {}): P
   if (options.levels !== undefined) designOptions.levels = options.levels;
   if (options.contrasts !== undefined) designOptions.contrasts = options.contrasts;
   designOptions.anyResponse = true;
+  // the formula's offset column is in the frame, so that a row with a missing offset is dropped as a missing value
+  // (1.44.3: it was read with Number() after the frame, a null became 0 and its row was kept; R drops it)
+  if (extracted.column !== undefined) designOptions.extraVariables = [extracted.column];
+  // the offset option is a variable of the frame too (R's "(offset)", as glm's): one value per row of the data, and a
+  // row with a missing one dropped (1.44.3: a longer offset was cut short without an error, a shorter one gave the
+  // misleading "offset must contain finite values")
+  const offsetAll = options.offset === undefined
+    ? undefined
+    : rowValues(options.offset as Column, data, dataRowCount(data, [parsed.response]) ?? 0, "offset");
+  if (offsetAll !== undefined) {
+    designOptions.matrices = { "(offset)": { cols: [offsetAll], names: [""] } };
+    designOptions.extraVariables = ["(offset)"];
+  }
   const d = design(parsed, data, designOptions);
   const response = d.frame.variables[0];
   if (response === undefined || response.kind !== "factor") throw new TypeError("response must be a factor");
@@ -744,7 +758,7 @@ function polrFit(formula: string, data: DataFrame, options: PolrOptions = {}): P
   });
   const scaledX = xc.map(row => row.map((value, j) => value / columnScales[j]!));
   const shiftOf = (beta: readonly number[]): number => beta.reduce((sum, b, j) => sum + centre[j]! * b, 0);
-  const offsetSource = options.offset ?? (extracted.column === undefined ? undefined : data[extracted.column]);
+  const offsetSource = offsetAll ?? (extracted.column === undefined ? undefined : data[extracted.column]);
   const offset = offsetSource === undefined
     ? new Array<number>(d.frame.rows.length).fill(0)
     : d.frame.rows.map((row) => Number(offsetSource[row]));
@@ -1325,9 +1339,10 @@ export function polrAnova(...fits: PolrResult[]): PolrAnovaResult {
     }
   }
 
+  // (1.44.3: the pattern was /\\s+/, a backslash and s's, so runs of spaces stayed in the labels)
   const modelLabels = fits.map((fit) => {
     const separator = fit.model.formula.indexOf("~");
-    return separator < 0 ? fit.model.formula : fit.model.formula.slice(separator + 1).trim().replace(/\\s+/g, " ");
+    return separator < 0 ? fit.model.formula : fit.model.formula.slice(separator + 1).trim().replace(/\s+/g, " ");
   });
   const residualDf = fits.map((fit) => fit.nobs - fit.edf);
   const residualDeviance = fits.map((fit) => fit.deviance);

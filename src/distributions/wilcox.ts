@@ -28,6 +28,7 @@
 
 // generated: na-normalize.mjs (import)
 import { naNumber, naNumbers } from "../internal/missing.js";
+import { rejectNullOptions } from "../internal/missing.js";
 import { vectorize, type Vectorizable, type VectorResult } from "../internal/vectorize.js";
 import { d0, dt0, dt1, quantileBoundaries, type DensityOptions, type TailOptions } from "../internal/dpq.js";
 import { discreteQuantile } from "../internal/discrete.js";
@@ -393,6 +394,8 @@ export function dwilcox<T extends Vectorizable>(x: T, m: number, n: number, opti
   x = naNumbers(naNumber(x)); // generated: na-normalize.mjs
   m = naNumber(m); // generated: na-normalize.mjs
   n = naNumber(n); // generated: na-normalize.mjs
+  // 1.44.3 (GLM distributions3 G1): a null `log` is R's NA, not the default false
+  rejectNullOptions(options, ["log"], []);
   const log = options.log ?? false;
   return vectorize(x, (v) => dwilcox1(v, m, n, log));
 }
@@ -425,6 +428,8 @@ export function pwilcox<T extends Vectorizable>(q: T, m: number, n: number, opti
   q = naNumbers(naNumber(q)); // generated: na-normalize.mjs
   m = naNumber(m); // generated: na-normalize.mjs
   n = naNumber(n); // generated: na-normalize.mjs
+  // 1.44.3 (GLM distributions3 G1): a null `lowerTail`/`logP` is R's NA, not the default (a NA logical is never the upper tail)
+  rejectNullOptions(options, ["lowerTail", "logP"], []);
   const { lowerTail = true, logP = false } = options;
   return vectorize(q, (v) => pwilcox1(v, m, n, lowerTail, logP));
 }
@@ -457,6 +462,8 @@ export function qwilcox<T extends Vectorizable>(p: T, m: number, n: number, opti
   p = naNumbers(naNumber(p)); // generated: na-normalize.mjs
   m = naNumber(m); // generated: na-normalize.mjs
   n = naNumber(n); // generated: na-normalize.mjs
+  // 1.44.3 (GLM distributions3 G1): a null `lowerTail`/`logP` is R's NA, not the default (a NA logical is never the upper tail)
+  rejectNullOptions(options, ["lowerTail", "logP"], []);
   const { lowerTail = true, logP = false } = options;
   return vectorize(p, (v) => qwilcox1(v, m, n, lowerTail, logP));
 }

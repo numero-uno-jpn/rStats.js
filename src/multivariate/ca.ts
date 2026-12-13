@@ -465,7 +465,9 @@ export function caCoord(result: CaFit, options: CaCoordOptions = {}): CaMatrix |
     ];
   if (!allowed.includes(type)) throw new RangeError("invalid coordinate type");
   const dims = options.dim === undefined ? result.sv.map((_, i) => i) : Array.from(options.dim).map((v) => v - 1);
-  if (dims.some((i) => !Number.isInteger(i) || i < 0 || i >= result.sv.length))
+  // 1.44.3 (GLM multivariate-deep H2): ca keeps only min(nd, sv.length) coordinate columns, so dims must be checked against those
+  const retained = result.nd === "NA" ? result.sv.length : Math.min(result.nd, result.sv.length);
+  if (dims.some((i) => !Number.isInteger(i) || i < 0 || i >= retained))
     throw new RangeError("subscript out of bounds");
   const make = (values: number[][], _mass: number[], side: "row" | "col", mode: string): CaMatrix =>
     mat(

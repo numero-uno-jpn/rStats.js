@@ -93,11 +93,12 @@ export function dhyper1(x: number, m: number, n: number, k: number, log: boolean
   n = roundHalfEven(n);
   k = roundHalfEven(k);
   if (m < 0 || n < 0 || k < 0 || k > m + n) return NaN;
-  if (binomialLimit(m, n, k)) return dbinom1(x, k, whiteFraction(m, n), log);
   if (nonInt(x)) return d0(log);
   x = roundHalfEven(x);
   const [lo, hi] = support(m, n, k);
+  // 1.44.3 (distributions1-deep G1): an x outside the support has density 0 even in the binomial limit (the approximation applies only inside the support)
   if (x < lo || x > hi) return d0(log);
+  if (binomialLimit(m, n, k)) return dbinom1(x, k, whiteFraction(m, n), log);
   if (k === 0) return log ? 0 : 1;
   if (!exactTotal(m, n)) return NaN;
   if (k === m + n) return log ? 0 : 1;

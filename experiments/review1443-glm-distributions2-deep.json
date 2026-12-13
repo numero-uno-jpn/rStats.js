@@ -1,0 +1,16 @@
+[
+ {
+  "id": "G1",
+  "file": "src/distributions/summary.ts",
+  "line": 595,
+  "severity": "low",
+  "kind": "B",
+  "summary": "distSummary(\"nbinom\", ...) accepts both `prob` and `mu` but silently uses `mu` and ignores `prob`, whereas the library's own dnbinom/pnbinom/qnbinom throw a TypeError when both are given (\"specify exactly one of prob and mu\"), so one of two interacting parameters is silently overridden on this input form.",
+  "expected": "Giving both `prob` and `mu` should be rejected (as dnbinom does), not silently resolved in favour of `mu`; negbinomial() in this file branches on `mu !== undefined` first and never looks at `prob` in that branch, so a caller who specifies the parameterization by `prob` gets the `mu` distribution's mean/variance/mode with no warning.",
+  "repro": "const both = T.distSummary(\"nbinom\", { size: 5, prob: 0.5, mu: 100 });\nconst muOnly = T.distSummary(\"nbinom\", { size: 5, mu: 100 });\nconst probOnly = T.distSummary(\"nbinom\", { size: 5, prob: 0.5 });\nlet dnbinomThrows = false;\ntry { T.dnbinom(1, 5, { prob: 0.5, mu: 100 }); } catch (e) { dnbinomThrows = true; }\nreturn { bothMean: both.mean, muOnlyMean: muOnly.mean, probOnlyMean: probOnly.mean, dnbinomThrows };\n// bothMean === muOnlyMean === 100: the given prob: 0.5 (mean 5) is silently ignored,\n// while dnbinom with the same two parameters throws.",
+  "r": "",
+  "output": "{\"bothMean\":100,\"muOnlyMean\":100,\"probOnlyMean\":5,\"dnbinomThrows\":true}\n",
+  "verdict": "confirmed",
+  "reason": "Output shows distSummary with both prob and mu returns mean 100 (same as mu-only) instead of 5 (prob-only), silently ignoring prob, while dnbinom with the same parameters throws as expected."
+ }
+]

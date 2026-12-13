@@ -137,7 +137,10 @@ export interface NetmetaResult {
   "w.common": number[];
   /** The random-effects weight of each contrast. */
   "w.random": number[];
-  /** The reference treatment, or null when none was given. */
+  /**
+   * The reference treatment, or null when none was given. The one given is matched to a treatment as netmeta does
+   * (exactly, then ignoring case, then by a unique start); none matching is an error.
+   */
   referenceGroup: string | null;
   /** The confidence level of the network intervals (`levelMa`, default 0.95). */
   level: number;
@@ -245,6 +248,18 @@ export function netmeta(TE: readonly number[], seTE: readonly number[], treat1: 
     if (treat1[i] === treat2[i]) throw new RangeError("netmeta: treat1 and treat2 must differ");
   }
   const trts = [...new Set([...treat1, ...treat2])].sort(); const n = trts.length;
+  // 1.44.3 (K8): the reference group matched to a treatment as netmeta does (exactly, then ignoring case, then by a
+  // unique start: experiments/review1443-meta-fix2.R), with netmeta's error when none matches (an unknown one was
+  // stored and changed netsplit's labels silently); "" is netmeta's "no reference group" and stays
+  let referenceGroup: string | null = options.referenceGroup ?? null;
+  if (referenceGroup !== null && referenceGroup !== "" && !trts.includes(referenceGroup)) {
+    const want = referenceGroup.toLowerCase();
+    const same = trts.filter((t) => t.toLowerCase() === want);
+    const start = trts.filter((t) => t.toLowerCase().startsWith(want));
+    const found = same.length === 1 ? same[0]! : start.length === 1 ? start[0]! : undefined;
+    if (found === undefined) throw new RangeError(`Admissible values for argument 'reference.group':\n  ${trts.map((t) => `'${t}'`).join(" - ")}\n  (unmatched value: '${referenceGroup}')`);
+    referenceGroup = found;
+  }
   if (netconnection(treat1, treat2, studlab)["n.subnets"] > 1) throw new RangeError("netmeta: the network is not connected (see netconnection)");
   // (beyond 2^+-200 on TE / c, as the fit below: the tolerance is absolute, as netmeta's, on data of a usual scale)
   const c0 = extremeEffectScale(TE, seTE);
@@ -326,7 +341,7 @@ export function netmeta(TE: readonly number[], seTE: readonly number[], treat1: 
     ...(oneDesign
       ? { "Q.heterogeneity": NaN, "df.Q.heterogeneity": NaN, "Q.inconsistency": NaN, "df.Q.inconsistency": NaN }
       : { "Q.heterogeneity": qHet, "df.Q.heterogeneity": dfHet, "Q.inconsistency": fitC.Q - qHet, "df.Q.inconsistency": dfQ - dfHet }),
-    "w.common": fitC.w, "w.random": fitR.w, referenceGroup: options.referenceGroup ?? null, level: levelMa,
+    "w.common": fitC.w, "w.random": fitR.w, referenceGroup, level: levelMa,
     warnings: [],
   });
 }

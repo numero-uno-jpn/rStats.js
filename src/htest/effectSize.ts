@@ -8,7 +8,8 @@
 // the exact roots (Brent's method run to the resolution of doubles).
 
 // generated: na-normalize.mjs (import)
-import { naNumbers } from "../internal/missing.js";
+import { naNumber, naNumbers } from "../internal/missing.js";
+import { rejectNullOptions } from "../internal/missing.js";
 import { pf, qf } from "../distributions/f.js";
 import { pt } from "../distributions/t.js";
 import { completePairs, dropNaN, groupMoments, ldexp, mean, pairedDifferences, satterthwaiteDfSe, scaleToUnit, variance } from "../internal/summary.js";
@@ -99,8 +100,12 @@ function ncpOfT(t: number, df: number, p: number): number {
 }
 
 function standardizedDifference(x: Sample, y: Sample | undefined, options: CohensDOptions, adjust: boolean): CohensDResult {
+  // 1.44.3 (V6): null is R's NA (NaN for mu, rejected below; an error for pooledSd, paired and adjust), not the
+  // default; undefined is the default
+  rejectNullOptions(options, ["pooledSd", "paired", "adjust"]);
   const pooled = options.pooledSd ?? true;
-  const mu = options.mu ?? 0;
+  const mu = naNumber(options.mu) ?? 0;
+  if (Number.isNaN(mu)) throw new RangeError("'mu' must be a number");
   const paired = options.paired ?? false;
   const ci = options.ci === undefined ? 0.95 : options.ci;
   checkCi(ci);

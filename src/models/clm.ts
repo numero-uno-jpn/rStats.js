@@ -697,7 +697,7 @@ function clmFit(formula: string, data: DataFrame, options: ClmOptions = {}): Clm
     colNames: ["(Intercept)", ...xKeep.map((j) => xNamesAll[j]!)],
     assign: [0, ...xKeep.map((j) => d.assign[xCols[j]!]!)],
     intercept: true,
-    terms: d.terms.terms.map((t, k) => ({ label: d.terms.termLabels[k]!, variables: t.map((v) => d.terms.variables[v]!) })),
+    terms: d.terms.terms.map((t, k) => ({ label: d.terms.termLabels[k]!, variables: t.map((v) => d.terms.variables[v]!), codes: t.map((v) => d.terms.factors[v]![k]!) })),
     variables: d.terms.variables.map((name, v) => ({ name, v })).filter(({ v }) => v !== 0 && d.terms.terms.some((t) => t.includes(v))).map(({ name, v }) => ({ name, frame: d.frame.variables[v]! })),
     contrasts: Object.fromEntries(d.terms.variables.filter((_, v) => d.frame.variables[v]?.kind === "factor" && v !== 0).map((n) => [n, contrasts?.[n] ?? "contr.treatment"])),
   };
@@ -977,9 +977,11 @@ const expit = (x: number): number => (x >= 0 ? 1 / (1 + Math.exp(-x)) : Math.exp
 export function clmPredict(fit: ClmResult, options: ClmPredictOptions = {}): ClmPredictResult {
   checkOptions(options, CLM_PREDICT_KEYS, "clmPredict"); // generated: option-keys.mjs
   const out = clmPredictRows(fit, options);
-  // the per-row fields named (never guessed by their length, 1.43.0 review)
+  // the per-row fields named (never guessed by their length, 1.43.0 review); without newdata the values are those of
+  // the rows of positive weight, padded at the rows left out for a missing value, the rows of weight 0 staying out (as
+  // lm's hat values; 1.44.3: with a row of weight 0 they were not padded at all)
   return (options as { newdata?: unknown } | undefined)?.newdata === undefined
-    ? padFields(fit, out, ["fit", "seFit", "lwr", "upr", "cprob1", "cprob2", "seCprob1", "seCprob2", "eta1", "eta2", "seEta1", "seEta2", "lwr1", "lwr2", "upr1", "upr2"])
+    ? padFields(fit, out, ["fit", "seFit", "lwr", "upr", "cprob1", "cprob2", "seCprob1", "seCprob2", "eta1", "eta2", "seEta1", "seEta2", "lwr1", "lwr2", "upr1", "upr2"], undefined, stateOf(fit, "clmPredict").problem.weights)
     : out;
 }
 

@@ -69,7 +69,8 @@ export function tabulate(bin: Sample, ...args: unknown[]): number[]
     nbins = 1;
     for (const b of bins) if (b > nbins) nbins = b;
   } else {
-    if (Number.isNaN(given)) throw new RangeError("missing value where TRUE/FALSE needed");
+    // 1.44.3 (descriptive2 G6): null is R's NA, which errors like a NaN nbin
+    if (given === null || Number.isNaN(given)) throw new RangeError("missing value where TRUE/FALSE needed");
     // (truncated towards 0 first, as R's as.integer: -0.5 is 0 bins)
     if (Math.trunc(given) < 0) throw new RangeError("invalid 'nbin' argument");
     if (given >= 2 ** 31) throw new RangeError("attempt to make a table with >= 2^31 elements");
@@ -113,6 +114,8 @@ export function table(
 } {
   checkOptions(options, TABLE_KEYS, "table"); // generated: option-keys.mjs
   x = naNumbers(x); // generated: na-normalize.mjs
+  // 1.44.3 (descriptive2 G5): null is R's NA, which R's match.arg rejects
+  if (options.useNA === null) throw new RangeError("'arg' must be NULL or a character vector");
   const useNA = options.useNA ?? "no";
   if (useNA !== "no" && useNA !== "ifany" && useNA !== "always") throw new RangeError("'arg' should be one of “no”, “ifany”, “always”");
   const levels = numberLevels(Array.from(x));
@@ -188,6 +191,8 @@ export function cut(x: Sample, breaks: number | readonly number[], options: CutO
    checkOptions(options, CUT_KEYS, "cut"); // generated: option-keys.mjs
    x = naNumbers(x); // generated: na-normalize.mjs
    breaks = naNumbers(naNumber(breaks)); // generated: na-normalize.mjs
+  // 1.44.3 (descriptive2 H2): a single number in breaks is the number of intervals, as in R's cut
+  if (Array.isArray(breaks) && breaks.length === 1) breaks = breaks[0]!;
   const right = options.right ?? true;
   const includeLowest = options.includeLowest ?? false;
   const xs = Array.from(x);

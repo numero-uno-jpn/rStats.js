@@ -158,7 +158,8 @@ function columnOf(data: DataFrame, name: string): readonly (number | string | bo
 
 /** A value as the label of a factor level (as the model frame forms them), or null if missing */
 export function labelOf(x: number | string | boolean | null): string | null {
-  if (x === null || (typeof x === "number" && Number.isNaN(x))) return null;
+  // (undefined is missing too, as in the fit's data: 1.44.3)
+  if (x === null || x === undefined || (typeof x === "number" && Number.isNaN(x))) return null;
   return typeof x === "boolean" ? (x ? "TRUE" : "FALSE") : levelText(x);
 }
 
@@ -256,7 +257,6 @@ function predictModel(m: PredictionModel, options: GlmerPredictOptions): MixedPr
     if (m.offsetColumn !== undefined) {
       throw new RangeError(`newoffset cannot be given: the fit's offset is the column '${m.offsetColumn}', read from newdata`);
     }
-    if (newoffset.length !== (Object.values(newdata)[0]?.length ?? 0)) throw new RangeError("newoffset must have one value per row of newdata");
   }
 
   // the fit's data at its rows, from which every model matrix of the prediction takes its terms and levels
@@ -290,6 +290,8 @@ function predictModel(m: PredictionModel, options: GlmerPredictOptions): MixedPr
   ];
   const nRows = newdata === undefined ? fitRows.length
     : usedRowCount(usedNames, calls, data) ?? (Object.values(newdata)[0]?.length ?? 0);
+  // (one offset per row used, counted from the model's variables, not from newdata's first column: 1.44.3)
+  if (newoffset !== undefined && newoffset.length !== nRows) throw new RangeError("newoffset must have one value per row of newdata");
   const fetch = (name: string): readonly (number | string | boolean | null)[] | Float64Array => {
     // (a variable of several columns: its first column, for the checks of length)
     const col = columnOf(data, name) ?? evaluated?.matrices[name]?.cols[0];
@@ -308,7 +310,7 @@ function predictModel(m: PredictionModel, options: GlmerPredictOptions): MixedPr
     const col = fetch(name);
     if (fv.kind === "numeric") {
       const values = Array.from(col as ArrayLike<number | string | boolean | null>, (x) => {
-        if (x === null) return NaN;
+        if (x === null || x === undefined) return NaN;
         // (R's message of predict for lm, which checks the classes of newdata's variables)
         if (typeof x !== "number") throw new TypeError(`variable '${name}' was fitted with type "numeric" but type "${rType(x)}" was supplied`);
         return x;
@@ -566,6 +568,29 @@ function selectTerms(
   });
   if (missingNames.length > 0) throw new RangeError(`random effects specified in re.form that were not present in original model ${missingNames.join(", ")}`);
   return out;
+}
+
+/**
+ * The columns of the random-effects terms (index of the fit's term and of its column) that a reForm formula selects,
+ * each of the formula's terms apart, read as predict reads it: for simulate (1.44.3: simulate read the formula with a
+ * regular expression and matched a column by a substring of the term, so that (0 + x2 | g) took x too, and "~ 0" or a
+ * factor's columns were refused)
+ */
+export function reFormColumns(
+  structure: MixedModelStructure,
+  snapshot: DataFrame,
+  formula: string,
+  structureOptions: PredictionModel["structureOptions"],
+  generalised: boolean,
+  reForm: string,
+): { term: number; column: number }[][] {
+  const fitRows = structure.rows;
+  const fitData: DataFrame = Object.fromEntries(
+    Object.entries(snapshot).map(([k, col]) => [k, col instanceof Float64Array ? Float64Array.from(fitRows, (i) => col[i]!) : fitRows.map((i) => col[i]!)]),
+  );
+  const fixed = fixedPartDesign(formula, fitData, structureOptions, generalised);
+  const m = { structure, snapshot, structureOptions } as unknown as PredictionModel;
+  return selectTerms(m, fixed.parsed, fixed.bars, fitData, reForm).map((t) => t.columns);
 }
 
 /** The variables of a one-sided formula's right-hand side */

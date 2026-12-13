@@ -159,16 +159,17 @@ export function poissonTest(x: number | readonly number[], options: PoissonTestO
   if (!xs.every(isCount)) throw new RangeError("'x' must be finite, nonnegative, and integer");
   const counts = xs.map(Math.round);
   const k = counts.length;
-  const Traw = options.T ?? 1;
+  // 1.44.3 (U2): null is R's NA (NaN, rejected below), not the default; undefined is the default
+  const Traw = naNumber(options.T) ?? 1;
   const T = typeof Traw === "number" ? new Array<number>(k).fill(Traw) : Array.from(Traw);
   if (T.length !== k) throw new RangeError("'x' and 'T' have incompatible length");
   // a time base of 0 defines no rate (R accepts it and returns NaN or Infinity for the estimate and the interval); a
   // rate r of 0 is accepted, as in R (the counts then have mean 0 under the null hypothesis)
   if (!T.every((t) => Number.isFinite(t) && t > 0)) throw new RangeError("'T' must be positive");
-  const r = options.r ?? 1;
+  const r = naNumber(options.r) ?? 1;
   if (!(Number.isFinite(r) && r >= 0)) throw new RangeError("'r' must be a single positive number");
   const alternative = matchAlternative(options.alternative);
-  const confLevel = options.confLevel ?? 0.95;
+  const confLevel = naNumber(options.confLevel) ?? 0.95;
   // as in R, the one-sample interval takes the closed range (at 1 it is [0, Inf)); the two-sample one goes through
   // binomTest, which needs 0 < confLevel < 1
   if (k === 2) checkConfLevelOpen(confLevel);

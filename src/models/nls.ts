@@ -57,7 +57,7 @@ export interface NlsOptions extends NaActionOptions {
   start?: Record<string, number>;
   /** Nonlinear least-squares algorithm. */
   algorithm?: NlsAlgorithm;
-  /** Non-negative observation weights, or the name of a data column. */
+  /** Non-negative observation weights, or the name of a data column. A missing weight (NaN, null) drops its row. */
   weights?: Sample | string;
   /** Lower parameter bounds for the bounded algorithm. */
   lower?: number | readonly number[] | Record<string, number>;
@@ -228,6 +228,38 @@ function expressionVariables(expr: NlsExpr, out = new Set<string>()): Set<string
   else if (expr.type === "binary") { expressionVariables(expr.left, out); expressionVariables(expr.right, out); }
   else if (expr.type === "call") expr.args.forEach(x => expressionVariables(x, out));
   return out;
+}
+
+// The parameters of each self-starting model in the order of its call (after its inputs), by the names R's
+// documentation gives them, and the number of its inputs (SSfol: Dose, then time)
+const SELF_START_PARAMETERS: Record<string, { inputs: number; parameters: string[] }> = {
+  SSlogis: { inputs: 1, parameters: ["Asym", "xmid", "scal"] },
+  SSfpl: { inputs: 1, parameters: ["A", "B", "xmid", "scal"] },
+  SSmicmen: { inputs: 1, parameters: ["Vm", "K"] },
+  SSasymp: { inputs: 1, parameters: ["Asym", "R0", "lrc"] },
+  SSasympOff: { inputs: 1, parameters: ["Asym", "lrc", "c0"] },
+  SSasympOrig: { inputs: 1, parameters: ["Asym", "lrc"] },
+  SSbiexp: { inputs: 1, parameters: ["A1", "lrc1", "A2", "lrc2"] },
+  SSfol: { inputs: 2, parameters: ["lKe", "lKa", "lCl"] },
+  SSgompertz: { inputs: 1, parameters: ["Asym", "b2", "b3"] },
+  SSweibull: { inputs: 1, parameters: ["Asym", "Drop", "lrc", "pwr"] },
+};
+
+/**
+ * The self-starting call of a formula whose arguments are plain names: its inputs and, for each parameter as the
+ * formula names it, the model's own name for that position (1.44.3: the starts were looked up by the names the
+ * formula used, so `SSlogis(x, a, m, s)` or `SSmicmen(conc, K, Vm)` started from 1 or from another parameter's value,
+ * and SSfol's x was Dose; R's starts follow the position). undefined if there is none or its arguments are not names.
+ */
+function selfStartCall(formula: string): { model: string; inputs: string[]; canonical: Map<string, string> } | undefined {
+  const m = /\b(SS[A-Za-z]+)\s*\(([^()]*)\)/.exec(formula);
+  if (m === null) return undefined;
+  const spec = SELF_START_PARAMETERS[m[1]!];
+  if (spec === undefined) return undefined;
+  const args = m[2]!.split(",").map((a) => a.trim());
+  if (args.length !== spec.inputs + spec.parameters.length || !args.every((a) => /^[A-Za-z.][A-Za-z0-9._]*$/.test(a))) return undefined;
+  const canonical = new Map(args.slice(spec.inputs).map((a, k) => [a, spec.parameters[k]!] as const));
+  return { model: m[1]!, inputs: args.slice(0, spec.inputs), canonical };
 }
 
 // The generic starting values of the self-starting models, from the predictor x and the response y (1.31.0: they
@@ -764,12 +796,17 @@ function nlsFit(formula: string, data: DataFrame, options: NlsOptions = {}, fram
   if (options.start && Object.values(options.start).some(v => !Number.isFinite(v))) throw new RangeError("starting values must be finite");
   // the self-starting values from the complete rows only (1.35.1 P3b, experiments/fuzz1351-regression-nls.R: a
   // missing response made every start NaN, "could not obtain finite starting values", where R starts from the rest)
-  const startX = column(data, variables.find(v => dataNames.has(v)) ?? parsed.response);
+  // the self-starting call's predictor (SSfol: its time) and its parameters by position
+  const ssCall = options.start ? undefined : selfStartCall(formula);
+  const ssInput = ssCall?.inputs[ssCall.inputs.length - 1];
+  const canonicalOf = (name: string): string => ssCall?.canonical.get(name) ?? name;
+  const startPredictor = ssInput !== undefined && dataNames.has(ssInput) ? ssInput : variables.find(v => dataNames.has(v));
+  const startX = column(data, startPredictor ?? parsed.response);
   const complete = rawY.map((v, i) => Number.isFinite(v) && Number.isFinite(startX[i]!));
   const startXs = startX.filter((_, i) => complete[i]), startYs = rawY.filter((_, i) => complete[i]);
-  let start = options.start ? parameterNames.map(name => options.start![name]!) : parameterNames.map(name => initialValue(name, startXs, startYs));
+  let start = options.start ? parameterNames.map(name => options.start![name]!) : parameterNames.map(name => initialValue(canonicalOf(name), startXs, startYs));
   if (!options.start && /\bSSmicmen\s*\(/.test(formula)) {
-    const predictorName = variables.find(name => dataNames.has(name));
+    const predictorName = startPredictor;
     if (predictorName) {
       const x = column(data, predictorName);
       const pairs = rawY.map((value, i) => [x[i]!, value] as const)
@@ -782,14 +819,14 @@ function nlsFit(formula: string, data: DataFrame, options: NlsOptions = {}, fram
       const intercept = meanV - slope * meanU;
       if (intercept > 0 && slope > 0) {
         for (let i = 0; i < parameterNames.length; i++) {
-          if (parameterNames[i] === "Vm") start[i] = 1 / intercept;
-          if (parameterNames[i] === "K") start[i] = slope / intercept;
+          if (canonicalOf(parameterNames[i]!) === "Vm") start[i] = 1 / intercept;
+          if (canonicalOf(parameterNames[i]!) === "K") start[i] = slope / intercept;
         }
       }
     }
   }
   if (!options.start) {
-    const predictorName = variables.find(name => dataNames.has(name));
+    const predictorName = startPredictor;
     if (predictorName) {
       const x0 = column(data, predictorName);
       const keep = rawY.map((v, i) => Number.isFinite(v) && Number.isFinite(x0[i]!));
@@ -800,18 +837,38 @@ function nlsFit(formula: string, data: DataFrame, options: NlsOptions = {}, fram
       else if (/\bSSfpl\s*\(/.test(formula)) improved = fourParameterLogisticStart(x, yk);
       else if (/\bSSweibull\s*\(/.test(formula)) improved = weibullRiseStart(x, yk);
       if (improved) for (let i = 0; i < parameterNames.length; i++) {
-        const value = improved[parameterNames[i]!];
+        const value = improved[canonicalOf(parameterNames[i]!)];
         if (value !== undefined && Number.isFinite(value)) start[i] = value;
       }
+    }
+  }
+  // SSfol: lCl only scales the curve (y = exp(-lCl) g(Dose, t; lKe, lKa)), so its start is the least-squares scale
+  // given the rates' starts, which follows the units of Dose and of the response (1.44.3: a fixed start failed with
+  // Dose 0.402 or 402 where R fits)
+  if (ssCall?.model === "SSfol" && dataNames.has(ssCall.inputs[0]!) && ssInput !== undefined && dataNames.has(ssInput)) {
+    const at = (canon: string): number => parameterNames.findIndex(name => canonicalOf(name) === canon);
+    const iKe = at("lKe"), iKa = at("lKa"), iCl = at("lCl");
+    if (iKe >= 0 && iKa >= 0 && iCl >= 0) {
+      const dose = column(data, ssCall.inputs[0]!), time = column(data, ssInput);
+      const ke = Math.exp(start[iKe]!), ka = Math.exp(start[iKa]!);
+      let syg = 0, sgg = 0;
+      rawY.forEach((y, i) => {
+        const g = dose[i]! * ke * ka * (Math.exp(-ke * time[i]!) - Math.exp(-ka * time[i]!)) / (ka - ke);
+        if (Number.isFinite(y) && Number.isFinite(g)) { syg += y * g; sgg += g * g; }
+      });
+      const scale = syg / sgg;
+      if (scale > 0 && Number.isFinite(scale)) start[iCl] = -Math.log(scale);
     }
   }
   if (start.some(v => !Number.isFinite(v))) throw new RangeError("could not obtain finite starting values");
 
   const weightRaw = typeof options.weights === "string"
     ? column(data, options.weights)
-    : options.weights === undefined ? Array(n).fill(1) as number[] : Array.from(options.weights);
+    : options.weights === undefined ? Array(n).fill(1) as number[] : Array.from(naNumbers(options.weights) as ArrayLike<number>, Number);
   if (weightRaw.length !== n) throw new RangeError("weights must have one value per observation");
-  if (weightRaw.some(w => !Number.isFinite(w) || w < 0)) throw new RangeError("weights must be finite and non-negative");
+  // a missing weight (NaN, null) drops its row as a missing value does (R's model frame and na.omit; 1.44.3: it was
+  // an error); an infinite or negative one is an error
+  if (weightRaw.some(w => !Number.isNaN(w) && (!Number.isFinite(w) || w < 0))) throw new RangeError("weights must be finite and non-negative");
 
   const predictorNames = variables.filter(name => dataNames.has(name));
   const dataColumns: Record<string, number[]> = {};
@@ -826,7 +883,7 @@ function nlsFit(formula: string, data: DataFrame, options: NlsOptions = {}, fram
     if (infinite(rawY[i]!) || predictorNames.some(name => infinite(dataColumns[name]![i]!))) {
       throw new RangeError("NA/NaN/Inf in the response or the predictors: row " + (i + 1) + " has an infinite value");
     }
-    if (Number.isNaN(rawY[i]!) || predictorNames.some(name => Number.isNaN(dataColumns[name]![i]!))) continue;
+    if (Number.isNaN(rawY[i]!) || Number.isNaN(weightRaw[i]!) || predictorNames.some(name => Number.isNaN(dataColumns[name]![i]!))) continue;
     frameRowsNa.push(i);
     if (weightRaw[i] === 0) continue;
     rows.push(i);
@@ -969,7 +1026,11 @@ export function nlsPredict(fit: NlsResult, options: NlsPredictOptions): number[]
     try {
       const value = evaluateNlsExpression(fit.expression, row, fit.coefficients);
       out.push(fit.algorithm === "plinear" ? fit.coefficients[".lin"]! * value : value);
-    } catch {
+    } catch (error) {
+      // a variable of the model missing from newdata is an error (1.44.3: every prediction was NaN; R's predict
+      // returned the fit's own fitted values, of another length)
+      const missing = error instanceof Error ? /^unknown variable in nonlinear formula: (.*)$/.exec(error.message) : null;
+      if (missing !== null) throw new Error(`nlsPredict: object '${missing[1]}' not found in newdata`);
       out.push(Number.NaN);
     }
   }

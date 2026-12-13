@@ -483,10 +483,10 @@
   "uncoveredFunctions": 1,
   "keys": 3098,
   "uncoveredKeys": 236,
-  "values": 2066,
-  "uncoveredValues": 262,
-  "pairs": 486176,
-  "uncoveredPairs": 98779,
+  "values": 2069,
+  "uncoveredValues": 265,
+  "pairs": 486287,
+  "uncoveredPairs": 98890,
   "triples": 181607,
   "uncoveredTriples": 66773,
   "axisGaps": 3482,
@@ -680,10 +680,10 @@
    "uncoveredFunctions": 1,
    "keys": 1158,
    "uncoveredKeys": 138,
-   "values": 1039,
-   "uncoveredValues": 103,
-   "pairs": 174480,
-   "uncoveredPairs": 50862,
+   "values": 1042,
+   "uncoveredValues": 106,
+   "pairs": 174591,
+   "uncoveredPairs": 50973,
    "triples": 55334,
    "uncoveredTriples": 22034,
    "axisGaps": 1478,
@@ -3058,6 +3058,21 @@
     "default"
    ],
    [
+    "regtest",
+    "predictor",
+    "ni"
+   ],
+   [
+    "regtest",
+    "predictor",
+    "sqrtni"
+   ],
+   [
+    "regtest",
+    "predictor",
+    "sqrtninv"
+   ],
+   [
     "survfitCoxph",
     "ties",
     "breslow"
@@ -4368,8 +4383,8 @@
     "5d5ac2e79025"
    ],
    "regtest": [
-    475,
-    "c4464818fa66"
+    586,
+    "0d380338e6fb"
    ],
    "rma": [
     1443,
@@ -36751,8 +36766,11 @@
    "values": {
     "model=lm": 32,
     "model=rma": 40,
+    "predictor=ni": 0,
     "predictor=ninv": 12,
     "predictor=sei": 30,
+    "predictor=sqrtni": 0,
+    "predictor=sqrtninv": 0,
     "predictor=vi": 27
    },
    "axes": {
@@ -36782,8 +36800,8 @@
    "factors": 17,
    "groups": 0,
    "pairs": {
-    "total": 785,
-    "uncovered": 475
+    "total": 896,
+    "uncovered": 586
    },
    "triples": {
     "total": 0,

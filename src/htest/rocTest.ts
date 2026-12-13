@@ -14,7 +14,8 @@
 //   (ciAuc) or the standard deviation of the differences (rocTest).
 
 // generated: na-normalize.mjs (import)
-import { naNumbers, naOptions } from "../internal/missing.js";
+import { naNumber, naNumbers, naOptions } from "../internal/missing.js";
+import { rejectNullOptions } from "../internal/missing.js";
 import { quantile } from "../descriptive/quantile.js";
 import { pnorm, qnorm } from "../distributions/normal.js";
 import { pt1 } from "../distributions/t.js";
@@ -241,10 +242,13 @@ export interface CiAucResult {
 export function ciAuc(curve: RocResult, options: CiAucOptions = {}): CiAucResult {
   checkOptions(options, CI_AUC_KEYS, "ciAuc"); // generated: option-keys.mjs
   options = naOptions(options, ["partialAuc"]); // generated: na-normalize.mjs
-  const confLevel = options.confLevel ?? 0.95;
+  // 1.44.3 (W5, W6): a null confLevel or bootN is a missing value (an error in the checks), a null method or
+  // bootStratified an error, not the default
+  rejectNullOptions(options, ["bootStratified"]);
+  const confLevel = naNumber(options.confLevel) ?? 0.95;
   checkConfLevel(confLevel);
   const spec = aucSpecOf(options);
-  const method = options.method === undefined && spec !== null ? "bootstrap" : matchChoice(options.method, ["delong", "bootstrap"] as const);
+  const method = options.method === undefined && spec !== null ? "bootstrap" : matchChoice(options.method, ["delong", "bootstrap"] as const, "method");
   if (spec !== null && method === "delong") throw new Error('DeLong method is not supported for partial AUC. Use method="bootstrap" instead.');
   const w = new Warnings();
   if (isPerfect(curve)) w.add("ci.auc() of a ROC curve with AUC == 1 is always 1-1 and can be misleading.");
@@ -264,7 +268,7 @@ export function ciAuc(curve: RocResult, options: CiAucOptions = {}): CiAucResult
       confLevel === 1 ? [0, 1] : sd === 0 ? [theta, theta] : [clip(theta + qnorm(a2) * sd), clip(theta + zOf(confLevel) * sd)];
     return reported("ciAuc", { estimate: theta, median: null, confInt, confLevel, method, variance: S, warnings: w.list });
   }
-  const bootN = options.bootN ?? 2000;
+  const bootN = naNumber(options.bootN) ?? 2000;
   checkBootN(bootN);
   const stratified = options.bootStratified ?? true;
   const aucs: number[] = [];
@@ -367,15 +371,18 @@ const sameArray = <T>(a: readonly T[], b: readonly T[]): boolean => a.length ===
 
 /**
  * The paired versions of two curves (pROC's pairing): as they are when their responses after the removals are
- * identical, rebuilt on the observations where neither predictor nor the response is missing when their original
- * responses are; undefined when they are not paired
+ * identical (and, for identical original responses, the same rows were kept), rebuilt on the observations where
+ * neither predictor nor the response is missing when their original responses are; undefined when they are not paired
  */
 export function pairedCurves(r1: RocResult, r2: RocResult): [RocResult, RocResult] | undefined {
   const d1 = rocData(r1);
   const d2 = rocData(r2);
   if (d1?.labels == null || d2?.labels == null || !sameArray(r1.levels, r2.levels)) return undefined;
   const kept = (d: typeof d1): string[] => d.kept.map((i) => d.labels![i]!);
-  if (sameArray(kept(d1), kept(d2)) && sameArray(d1.isCase, d2.isCase)) return [r1, r2];
+  // 1.44.3 (W1): as they are only when the same rows were kept; equal labels at different rows (a missing value in
+  // each predictor within a run of one class) would pair different subjects. R's roc.test rebuilds on the common rows
+  const sameRows = !sameArray(d1.labels, d2.labels) || sameArray(d1.kept, d2.kept);
+  if (sameRows && sameArray(kept(d1), kept(d2)) && sameArray(d1.isCase, d2.isCase)) return [r1, r2];
   if (!sameArray(d1.labels, d2.labels)) return undefined;
   const rows = d1.labels.map((_, i) => i).filter((i) => d1.labels![i] !== null && !Number.isNaN(d1.predictor[i]!) && !Number.isNaN(d2.predictor[i]!));
   const rebuild = (r: RocResult, d: typeof d1): RocResult =>
@@ -483,12 +490,15 @@ export function rocTest(
     r2 = rocFromResponse(resp, rows.map((i) => p2[i]!), curveOpts);
     for (const m of r1.warnings) w.add(m);
   }
+  // 1.44.3 (W5, W6): a null confLevel or bootN is a missing value (an error in the checks), a null alternative, method
+  // or bootStratified an error, not the default
+  rejectNullOptions(options, ["bootStratified"]);
   const alternative = matchAlternative(options.alternative);
   const spec = aucSpecOf(options);
   const method =
     options.method === undefined && spec !== null
       ? "bootstrap"
-      : matchChoice(options.method, ["delong", "bootstrap", "venkatraman", "specificity", "sensitivity"] as const);
+      : matchChoice(options.method, ["delong", "bootstrap", "venkatraman", "specificity", "sensitivity"] as const, "method");
   if (method === "venkatraman") {
     if (spec !== null) throw new Error("Partial AUC is not supported for Venkatraman's test.");
     if (alternative !== "two.sided") throw new Error("Only two-sided tests are available for Venkatraman.");
@@ -502,7 +512,7 @@ export function rocTest(
     if (!(v >= 0 && v <= 1)) throw new Error(`Input ${coordinate} (${formatR(v)}) not in range (0-1)`);
     at = v;
   }
-  const confLevel = options.confLevel ?? 0.95;
+  const confLevel = naNumber(options.confLevel) ?? 0.95;
   checkConfLevel(confLevel);
   if (isPerfect(r1) && isPerfect(r2)) w.add("roc.test() of two ROC curves with AUC == 1 has always p.value = 1 and can be misleading.");
   const pairs = pairedCurves(r1, r2);
@@ -591,7 +601,7 @@ export function rocTest(
     });
   }
   // bootstrap
-  const bootN = options.bootN ?? 2000;
+  const bootN = naNumber(options.bootN) ?? 2000;
   checkBootN(bootN);
   if (method === "venkatraman") {
     if (r1.direction !== r2.direction) w.add("Venkatraman's test should not be applied to ROC curves with different directions.");

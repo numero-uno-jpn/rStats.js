@@ -20,6 +20,16 @@ const fixture = JSON.parse(readFileSync(new URL("./fixtures/precleanroom-bits.js
 
 /** Cases whose result changed on purpose, with the section of the log that decides it */
 const decided: Record<string, Record<string, string>> = {};
+/** The same by a pattern of the case names, for a decision that covers many cases */
+const decidedPatterns: Record<string, Array<[RegExp, string]>> = {
+  G1: [[/^both prob and mu$/, "1.44.3 GLM distributions2-deep G1: distSummary's nbinom with prob and mu both is an error, as dnbinom"]],
+  G4: [
+    // R: matrix(1:4, 2) + numeric(0) is numeric(0) (experiments/review1443-log.md 15, GLM linalg G3)
+    [/^(add|subtract|multiply|divide) (\S+ v0|v0 \S+|\S+ m0|m0 \S+)$/, "1.44.3 GLM linalg G3: an operation with a zero-length vector is zero-length, as R"],
+    [/^outer bad fun$/, "1.44.3 GLM linalg G4: R's message for a function name not found"],
+  ],
+  G5: [[/^(spline|splineN|splineMM) (empty|len) foo$/, "1.44.3 GLM numerics H1: the method is matched first, as R's match.arg"]],
+};
 
 /**
  * The functions of a group already rewritten while the rest of it is not (a group is settled as a whole): their cases
@@ -37,7 +47,7 @@ for (const [group, rec] of Object.entries(fixture.groups)) {
     const changed: string[] = [];
     for (const c of mine) {
       const got = outcome(c.run);
-      if (decided[group]?.[c.name] !== undefined || inProgress[group]?.some((p) => c.name.startsWith(p))) continue;
+      if (decided[group]?.[c.name] !== undefined || decidedPatterns[group]?.some(([re]) => re.test(c.name)) || inProgress[group]?.some((p) => c.name.startsWith(p))) continue;
       if (JSON.stringify(got) !== JSON.stringify(rec.results[c.name])) changed.push(`${c.name}\n  old ${JSON.stringify(rec.results[c.name])}\n  new ${JSON.stringify(got)}`);
     }
     it("gives the same results", () => expect(changed.slice(0, 20).join("\n")).toBe(""));

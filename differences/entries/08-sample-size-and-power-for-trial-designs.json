@@ -1291,6 +1291,171 @@
           "topic:degenerate"
         ]
       }
+    },
+    {
+      "id": "D1466",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Sample size and power for trial designs"
+        ],
+        "ja": [
+          "試験デザインの標本サイズと検出力"
+        ]
+      },
+      "version": "1.44.3",
+      "text": {
+        "en": "- **Solving `pwrF2Test` for u or v, or `pwrAnovaTest` for k or n, with no effect** (`f2 = 0`, `f = 0`; `pwrF2Test`,\n  `pwrAnovaTest`, 1.44.3): the power is the level at every u, v, k and n, so rStats.js says that the quantity cannot be\n  determined, as the other pwr functions (before, with the power equal to the level, an end of the search interval was\n  returned: n 1e9, k 93.43, u and v 1). pwr stops with \"f() values at end points not of opposite sign\", except for u,\n  where its search stops at a point picked by the rounding of the power (`pwr.f2.test(v = 50, f2 = 0, power = 0.05)`:\n  u 1.438; with v = 20, 34.79). experiments/review1443-tests5-fix1.R (1.44.3).",
+        "ja": "- **効果がないとき (`f2 = 0`、`f = 0`) に `pwrF2Test` の u か v、`pwrAnovaTest` の k か n を求める場合** (`pwrF2Test`、\n  `pwrAnovaTest`、1.44.3): 検出力はどの u・v・k・n でも水準に等しいので、rStats.js はほかの pwr の関数と同じく、その量は\n  決まらないとエラーにします (それより前は、検出力が水準に等しいとき探索区間の端を返していました: n 1e9、k 93.43、u と v は\n  1)。pwr は \"f() values at end points not of opposite sign\" で止まりますが、u だけは検出力の丸めで決まる点で探索が止まります\n  (`pwr.f2.test(v = 50, f2 = 0, power = 0.05)` は u 1.438、v = 20 なら 34.79)。experiments/review1443-tests5-fix1.R (1.44.3)。"
+      },
+      "functions": [
+        "pwrAnovaTest",
+        "pwrF2Test"
+      ],
+      "rFunctions": [
+        "pwr.f2.test"
+      ],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/review1443-tests5-fix1.R"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-13"
+      },
+      "notes": "",
+      "tags": [
+        "area:effect-sizes-and-power",
+        "pkg:pwr",
+        "topic:convergence",
+        "topic:intervals"
+      ]
+    },
+    {
+      "id": "D1467",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Sample size and power for trial designs"
+        ],
+        "ja": [
+          "試験デザインの標本サイズと検出力"
+        ]
+      },
+      "version": "1.44.3",
+      "text": {
+        "en": "- **`powerTTest` solving for `sigLevel` where the root is outside [0, 1]** (`powerTTest`, 1.44.3): the value is R's (the\n  search extended beyond the interval: 1.7409678 for n 20, delta 1, power 0.99999), with the warning \"No significance\n  level [0, 1] can be found to achieve the desired power\", which R's power.prop.test gives in that case (and\n  `powerPropTest` with it); R's power.t.test warns only \"NaNs produced\", from the distribution functions at the trial\n  points of its search. Before, no warning. experiments/review1443-tests5-fix1.R (1.44.3).",
+        "ja": "- **根が [0, 1] の外にあるときの `powerTTest` の `sigLevel` の探索** (`powerTTest`、1.44.3): 値は R と同じ (区間の外へ広げた\n  探索。n 20、delta 1、power 0.99999 で 1.7409678) で、R の power.prop.test がこの場合に出す警告 (`powerPropTest` も同じ)\n  \"No significance level [0, 1] can be found to achieve the desired power\" を返します。R の power.t.test の警告は、探索の\n  試しの点での分布関数からの \"NaNs produced\" だけです。それより前は警告なしでした。experiments/review1443-tests5-fix1.R\n  (1.44.3)。"
+      },
+      "functions": [
+        "powerTTest"
+      ],
+      "rFunctions": [
+        "power.t.test",
+        "power.prop.test"
+      ],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/review1443-tests5-fix1.R"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-13"
+      },
+      "notes": "",
+      "tags": [
+        "area:effect-sizes-and-power",
+        "pkg:base-r",
+        "topic:intervals",
+        "topic:output"
+      ],
+      "tagEdits": {
+        "remove": [
+          "topic:r-version"
+        ]
+      }
+    },
+    {
+      "id": "D1468",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Sample size and power for trial designs"
+        ],
+        "ja": [
+          "試験デザインの標本サイズと検出力"
+        ]
+      },
+      "version": "1.44.3",
+      "text": {
+        "en": "- **`gsdesignNormal`, `gsdesignBinomial` and `gsdesignSurvival` with a power at or below the one-sided level**\n  (`sigLevel / 2` two-sided, `sigLevel` one-sided; 1.44.3): the power with no effect is that level, so a power at or\n  below it needs a drift of 0 or less, no effect in the stated direction; rStats.js throws \"'power' must exceed the\n  one-sided significance level\". Before, it returned the negative drift and a tiny size (0.548 for power 0.01 with\n  `ifrac` [0.5, 1] and delta 1). clinfun is not consistent: it returns that value at power 0.01 (0.5479446) and at 0.02\n  one-sided (0.6944560), and stops at 0.025 (\"'upper' not specified or contains NA\").\n  experiments/review1443-tests5-fix1.R (1.44.3).",
+        "ja": "- **検出力が片側の水準以下のときの `gsdesignNormal`・`gsdesignBinomial`・`gsdesignSurvival`** (両側なら `sigLevel / 2`、\n  片側なら `sigLevel`。1.44.3): 効果がないときの検出力がその水準なので、それ以下の検出力にはドリフトが 0 以下、つまり述べた\n  向きの効果がないことが要ります。rStats.js は \"'power' must exceed the one-sided significance level\" で止まります。それより\n  前は負のドリフトと非常に小さな大きさを返していました (`ifrac` [0.5, 1]、delta 1、検出力 0.01 で 0.548)。clinfun は一貫せず、\n  検出力 0.01 (0.5479446) と片側の 0.02 (0.6944560) では値を返し、0.025 では止まります (\"'upper' not specified or contains\n  NA\")。experiments/review1443-tests5-fix1.R (1.44.3)。"
+      },
+      "functions": [
+        "gsdesignBinomial",
+        "gsdesignNormal",
+        "gsdesignSurvival"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/review1443-tests5-fix1.R"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-13"
+      },
+      "notes": "",
+      "tags": [
+        "area:effect-sizes-and-power",
+        "pkg:clinfun",
+        "topic:convergence",
+        "topic:validation"
+      ],
+      "tagEdits": {
+        "add": [
+          "topic:validation"
+        ],
+        "remove": [
+          "topic:r-version"
+        ]
+      }
     }
   ]
 }

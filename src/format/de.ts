@@ -254,6 +254,7 @@ const labels: Record<string, string> = {
   methodTau: "tau²-Schätzer",
   methodRandomCi: "KI der Zufallseffekte",
   methodTauCi: "KI von tau²",
+  levelMa: "Niveau der gepoolten KI",
   sm: "Effektmaß",
   emmean: "emmean",
   "lower.CL": "untere KI-Grenze",

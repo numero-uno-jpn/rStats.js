@@ -15,7 +15,7 @@
 //   (Landis, Heyman and Koch, Int. Stat. Review 46, 1978); chi-squared with (I - 1)(J - 1) degrees of freedom.
 
 // generated: na-normalize.mjs (import)
-import { naNumbers } from "../internal/missing.js";
+import { naNumber, naNumbers } from "../internal/missing.js";
 import { pgamma1 } from "../distributions/gamma.js";
 import { pnorm, qnorm } from "../distributions/normal.js";
 import { solve } from "../linalg/solve.js";
@@ -96,7 +96,8 @@ export function mantelhaenTest(
   const alternative = matchAlternative(options.alternative);
   const correct = options.correct ?? true;
   const exact = options.exact ?? false;
-  const confLevel = options.confLevel ?? 0.95;
+  // 1.44.3 (U2): null is R's NA (NaN, rejected below), not the default; undefined is the default
+  const confLevel = naNumber(options.confLevel) ?? 0.95;
   checkConfLevelOpen(confLevel);
 
   if (I === 2 && J === 2) {

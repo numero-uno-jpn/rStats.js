@@ -275,8 +275,9 @@ export function approx(
   if (nx === 0) throw new RangeError("zero non-NA points");
   // As in R, f is checked only for the constant method
   if (method === "constant" && !(f >= 0 && f <= 1)) throw new RangeError("approx(): invalid f value");
-  const yleft = options.yleft ?? (ruleLeft === 1 ? NaN : pts.y[0]!);
-  const yright = options.yright ?? (ruleRight === 1 ? NaN : pts.y[nx - 1]!);
+  // 1.44.3 (GLM numerics G2): null (NA) yleft/yright is used as NA outside the data, not replaced by the default
+  const yleft = options.yleft === null ? NaN : options.yleft ?? (ruleLeft === 1 ? NaN : pts.y[0]!);
+  const yright = options.yright === null ? NaN : options.yright ?? (ruleRight === 1 ? NaN : pts.y[nx - 1]!);
   let xout: number[];
   if (options.xout !== undefined) xout = Array.from(options.xout);
   else {
@@ -619,6 +620,16 @@ export interface SplineOptions {
   ties?: Ties;
 }
 
+// 1.44.3 (GLM numerics H1): the spline method as R's match.arg: the full name or a unique prefix; anything else an error
+function splineMethod(m: unknown, choices: readonly string[]): string {
+  if (m === undefined) return choices[0]!;
+  if (typeof m === "string" && m.length > 0) {
+    const hit = choices.filter((v) => v.startsWith(m));
+    if (hit.length === 1) return hit[0]!;
+  }
+  throw new RangeError(`invalid spline method '${String(m)}'`);
+}
+
 /**
  * Cubic spline interpolation at given or equally spaced points. Equivalent to R's `spline()`.
  *
@@ -647,7 +658,9 @@ export function spline(
   x = naNumbers(x); // generated: na-normalize.mjs
   y = naNumbers(y); // generated: na-normalize.mjs
   options = naOptions(options, ["xout"]); // generated: na-normalize.mjs
-  const { method = "fmm", ties = "mean" } = options;
+  // 1.44.3 (GLM numerics H1): the method is matched by unique prefix, as in R
+  const method = splineMethod(options.method, ["fmm", "periodic", "natural", "hyman"]) as SplineMethod;
+  const ties = options.ties ?? "mean";
   const warned = interpWarnings("spline", x, y, options.ties, method);
   let sp = cubicSpline(x, y, method, ties);
   // knots whose range overflows (x from -1e308 to 1e308; R gives NaN): the spline in x / 2^k, evaluated at xout / 2^k
@@ -736,7 +749,9 @@ export function splinefun(x: Sample, y: Sample, options: SplinefunOptions = {}):
 
 /** splinefun as a function of x and the order of derivative */
 function splinefunOrder(x: Sample, y: Sample, options: SplinefunOptions): (xq: Sample, deriv: number) => number[] {
-  const { method = "fmm", ties = "mean" } = options;
+  // 1.44.3 (GLM numerics H1): the method is matched by unique prefix, as in R
+  const method = splineMethod(options.method, ["fmm", "periodic", "natural", "monoH.FC", "hyman"]) as SplineMethod | "monoH.FC";
+  const ties = options.ties ?? "mean";
   // knots whose range overflows: built in x / 2^k (see knotScale), as spline
   if (method === "monoH.FC") {
     let pts = regularize(x, y, ties);

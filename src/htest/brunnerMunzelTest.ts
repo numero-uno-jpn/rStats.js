@@ -13,7 +13,7 @@
 // documented and observed behaviour; the p-values use the upper tail directly (lawstat's 1 - pt loses small ones).
 
 // generated: na-normalize.mjs (import)
-import { naNumbers } from "../internal/missing.js";
+import { naNumber, naNumbers } from "../internal/missing.js";
 import { pt1, qt1 } from "../distributions/t.js";
 import { rank } from "../internal/summary.js";
 import { checkConfLevel, matchAlternative, type Alternative, type HTest, type Sample } from "./types.js";
@@ -68,7 +68,8 @@ export function brunnerMunzelTest(x: Sample, y: Sample, options: BrunnerMunzelTe
   if (n1 < 2) throw new RangeError("not enough 'x' observations");
   if (n2 < 2) throw new RangeError("not enough 'y' observations");
   const alternative = matchAlternative(options.alternative);
-  const confLevel = options.confLevel ?? 0.95;
+  // 1.44.3 (T4): null is R's NA (NaN, rejected below), not the default; undefined is the default
+  const confLevel = naNumber(options.confLevel) ?? 0.95;
   checkConfLevel(confLevel);
 
   const pooled = rank(xs.concat(ys));

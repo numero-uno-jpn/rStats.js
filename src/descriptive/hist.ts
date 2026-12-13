@@ -290,6 +290,9 @@ export function hist(x: Sample, options: HistOptions = {}): HistResult
     if (typeof spec === "number") nb = Math.min(spec, 1e6);
     else {
       const rule = (spec as string).toLowerCase();
+      // 1.44.3 (descriptive1 G2): R's match.arg rejects an unknown breaks rule
+      if (rule !== "sturges" && rule !== "scott" && rule !== "fd" && rule !== "freedman-diaconis")
+        throw new RangeError("'arg' should be one of “sturges”, “fd”, “freedman-diaconis”, “scott”");
       nb = classCount(xs, rule === "freedman-diaconis" ? "fd" : rule);
     }
     if (!Number.isFinite(nb) || nb < 1) throw new RangeError("invalid number of 'breaks'");

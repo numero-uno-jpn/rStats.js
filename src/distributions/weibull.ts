@@ -13,6 +13,7 @@
 
 // generated: na-normalize.mjs (import)
 import { naNumber, naNumbers, naOptions } from "../internal/missing.js";
+import { rejectNullOptions } from "../internal/missing.js";
 import { vectorize, type Vectorizable, type VectorResult } from "../internal/vectorize.js";
 import { d0, dt0, quantileBoundaries, type DensityOptions, type TailOptions } from "../internal/dpq.js";
 import { ddExp, expNeg, expNegOver, log1mExp, logOneMinusExpNeg, standardizeDD } from "../internal/ddexp.js";
@@ -183,6 +184,8 @@ export function dweibull<T extends Vectorizable>(
   x = naNumbers(naNumber(x)); // generated: na-normalize.mjs
   shape = naNumber(shape); // generated: na-normalize.mjs
   options = naOptions(options, [], ["scale"]); // generated: na-normalize.mjs
+  // 1.44.3 (GLM distributions3 G3): a null `log` is R's NA, not the default false
+  rejectNullOptions(options, ["log"], []);
   const { scale = 1, log = false } = options;
   return vectorize(x, (v) => dweibull1(v, shape, scale, log));
 }
@@ -212,6 +215,8 @@ export function pweibull<T extends Vectorizable>(
   q = naNumbers(naNumber(q)); // generated: na-normalize.mjs
   shape = naNumber(shape); // generated: na-normalize.mjs
   options = naOptions(options, [], ["scale"]); // generated: na-normalize.mjs
+  // 1.44.3 (GLM distributions3 G3): a null `lowerTail`/`logP` is R's NA, not the default (a NA logical is never the upper tail)
+  rejectNullOptions(options, ["lowerTail", "logP"], []);
   const { scale = 1, lowerTail = true, logP = false } = options;
   return vectorize(q, (v) => pweibull1(v, shape, scale, lowerTail, logP));
 }
@@ -241,6 +246,8 @@ export function qweibull<T extends Vectorizable>(
   p = naNumbers(naNumber(p)); // generated: na-normalize.mjs
   shape = naNumber(shape); // generated: na-normalize.mjs
   options = naOptions(options, [], ["scale"]); // generated: na-normalize.mjs
+  // 1.44.3 (GLM distributions3 G3): a null `lowerTail`/`logP` is R's NA, not the default (a NA logical is never the upper tail)
+  rejectNullOptions(options, ["lowerTail", "logP"], []);
   const { scale = 1, lowerTail = true, logP = false } = options;
   return vectorize(p, (v) => qweibull1(v, shape, scale, lowerTail, logP));
 }

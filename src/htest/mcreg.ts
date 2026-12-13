@@ -41,7 +41,8 @@
 // interval are scaled back at the end (exact).
 
 // generated: na-normalize.mjs (import)
-import { naNumbers } from "../internal/missing.js";
+import { naNumber, naNumbers } from "../internal/missing.js";
+import { rejectNullOptions } from "../internal/missing.js";
 import { pnorm, qnorm } from "../distributions/normal.js";
 import { qt1 } from "../distributions/t.js";
 import { quantile } from "../descriptive/quantile.js";
@@ -1040,12 +1041,15 @@ export function mcreg(x: Sample, y: Sample, options: McregOptions = {}): McregRe
   x = naNumbers(x); // generated: na-normalize.mjs
   y = naNumbers(y); // generated: na-normalize.mjs
   const methodReg = matchChoice(options.methodReg, METHODS);
+  // 1.44.3 (Y4): a null methodCi or naRm is an error and null numbers are missing values (the errors of NaN below), not
+  // the defaults
+  rejectNullOptions(options, ["naRm"], ["methodCi"]);
   // weighted Deming has no analytical interval and defaults to the jackknife
   const methodCi = matchChoice(options.methodCi ?? (methodReg === "WDeming" ? "jackknife" : "analytical"), CI_METHODS);
   const equi = methodReg === "PBequi" || methodReg === "TS";
   const bootstrap = methodCi === "bootstrap" || methodCi === "nestedbootstrap";
   const methodBootstrapCi = matchChoice(options.methodBootstrapCi, BOOT_METHODS);
-  const confLevel = options.confLevel ?? 0.95;
+  const confLevel = naNumber(options.confLevel) ?? 0.95;
   if (!(typeof confLevel === "number" && confLevel > 0 && confLevel < 1)) throw new RangeError("'confLevel' must be a single number in (0, 1)");
   const slopeMeasure = matchChoice(options.slopeMeasure, ["radian", "tangent"] as const);
   const tangent = slopeMeasure === "tangent";
@@ -1053,16 +1057,16 @@ export function mcreg(x: Sample, y: Sample, options: McregOptions = {}): McregRe
   const linreg = methodReg === "LinReg" || methodReg === "WLinReg";
   // the Passing-Bablok family and Theil-Sen work on slopes dy/dx: x and y are scaled by one power of 2
   const pabaLike = !deming && !linreg;
-  const errorRatio = deming ? (options.errorRatio ?? 1) : 1;
+  const errorRatio = deming ? (naNumber(options.errorRatio) ?? 1) : 1;
   if (deming && !(typeof errorRatio === "number" && errorRatio > 0 && errorRatio < Infinity)) {
     throw new RangeError("'errorRatio' must be a positive finite number");
   }
-  const nsamples = positiveInteger(options.nsamples ?? 999, "nsamples");
-  const nnested = positiveInteger(options.nnested ?? 25, "nnested");
-  const iterMax = positiveInteger(options.iterMax ?? 30, "iterMax");
-  const threshold = options.threshold ?? 1e-6;
+  const nsamples = positiveInteger(naNumber(options.nsamples) ?? 999, "nsamples");
+  const nnested = positiveInteger(naNumber(options.nnested) ?? 25, "nnested");
+  const iterMax = positiveInteger(naNumber(options.iterMax) ?? 30, "iterMax");
+  const threshold = naNumber(options.threshold) ?? 1e-6;
   if (!(typeof threshold === "number" && threshold >= 0 && threshold < Infinity)) throw new RangeError("'threshold' must be a nonnegative number");
-  const nBins = options.nBins ?? 1e6;
+  const nBins = naNumber(options.nBins) ?? 1e6;
   if (!(typeof nBins === "number" && Number.isInteger(nBins) && nBins >= 1 && nBins <= 1e8)) {
     throw new RangeError("'nBins' must be a positive integer of at most 1e8");
   }

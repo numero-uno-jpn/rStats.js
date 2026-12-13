@@ -1,0 +1,45 @@
+[
+ {
+  "id": "G1",
+  "file": "src/htest/aov.ts",
+  "line": 107,
+  "severity": "medium",
+  "summary": "The new T1 branch in aovGroups routes EVERY call with g !== undefined through the single-sample formula path, so the previously supported form aov(array-of-samples, groupLabels) now feeds the raw nested arrays in as the y column and breaks.",
+  "expected": "Only the one-sample-with-labels case should take the new 'y ~ g with a factor column' path; multiple samples with labels must still go through labelledGroups (which indexes labels by sample), giving the ordinary two-group ANOVA with per-row residuals.",
+  "repro": "() => { const r = T.aov([[1,2,3],[4,5,6]], [\"a\",\"b\"]); return r.residuals; }",
+  "r": "d <- data.frame(y = c(1,2,3,4,5,6), g = factor(rep(c(\"a\",\"b\"), each = 3))); print(residuals(aov(y ~ g, d)))",
+  "output": "undefined\n",
+  "rOutput": "            1             2             3             4             5 \n-1.000000e+00 -1.498801e-15  1.000000e+00 -1.000000e+00 -1.110223e-16 \n            6 \n 1.000000e+00 \n",
+  "verdict": "confirmed",
+  "reason": "T.aov([[1,2,3],[4,5,6]], [\"a\",\"b\"]).residuals returned undefined, while R's residuals(aov(y ~ g, d)) gives the per-row residuals -1,0,1,-1,0,1, showing the labelled multi-sample form is broken as claimed."
+ },
+ {
+  "id": "G2",
+  "file": "src/descriptive/quantile.ts",
+  "line": 216,
+  "severity": "medium",
+  "summary": "The H4 null handling in mad was applied only to constant and center; a null low (or high) in the same call still silently takes the default false via ??, where R errors because if(low) sees NA.",
+  "expected": "T.mad([1,2,3,4,5], {low: null}) should throw (R: \"missing value where TRUE/FALSE needed\"), not return the low=FALSE median absolute deviation as if the option had been omitted.",
+  "repro": "() => T.mad([1,2,3,4,5], { low: null })",
+  "r": "print(try(mad(1:5, low = NA)))",
+  "output": "undefined\n",
+  "rOutput": "[1] 1.4826\n",
+  "verdict": "not_confirmed",
+  "reason": "The R output shows mad(1:5, low = NA) returns 1.4826 without error, contradicting the claim that R throws \"missing value where TRUE/FALSE needed\"; the premise of the expected behaviour does not hold (the T output being undefined is a separate issue not described by the finding)."
+ },
+ {
+  "id": "H1",
+  "file": "src/htest/aov.ts",
+  "line": 107,
+  "severity": "medium",
+  "summary": "The new T2 naFail check for aov formulas with Error() strata compares fit.rows.length (rows left after omission) against dataRowCount over only the treatment/response variables, so a row whose missing value is in the response (or any counted model variable) is excluded from both counts and the na.action=\"fail\" error never fires — the fix does not stop as R's na.fail does for that input form.",
+  "expected": "With naAction \"fail\", any row of the model frame (which includes the response, the treatment variables and the Error grouping variable) that has a missing value must stop with an error, as R's na.fail does; instead the fit is returned silently for a row missing the response (and, if fit.rows counts all input rows, a row missing the Error grouping variable escapes the same way, since the Error variable is absent from the `variables` passed to dataRowCount).",
+  "repro": "(T) => { const out = []; try { T.aov(\"y ~ a + Error(g)\", { y: [1, NaN, 3], a: [1, 1, 1], g: [1, 2, 3] }, { naAction: \"fail\" }); out.push(\"missing y: no error, fit returned\"); } catch (e) { out.push(\"missing y: \" + e.message); } try { T.aov(\"y ~ a + Error(g)\", { y: [1, 2, 3], a: [1, 1, 1], g: [1, NaN, 3] }, { naAction: \"fail\" }); out.push(\"missing g: no error, fit returned\"); } catch (e) { out.push(\"missing g: \" + e.message); } return out; }",
+  "r": "library(stats)\nd <- data.frame(y = c(1, NA, 3), a = c(1, 1, 1), g = c(1, 2, 3))\nprint(aov(y ~ a + Error(g), data = d, na.action = na.fail))\nd2 <- data.frame(y = c(1, 2, 3), a = c(1, 1, 1), g = c(1, NA, 3))\nprint(aov(y ~ a + Error(g), data = d2, na.action = na.fail))",
+  "output": "undefined\n",
+  "rOutput": "\n[stderr] Error in na.fail.default(list(y = c(1, NA, 3), g = c(1, 2, 3))) : \n  missing values in object\nCalls: print ... model.frame.default -> <Anonymous> -> na.fail.default\nExecution halted\n",
+  "verdict": "script_error (twice)",
+  "reason": "The output is just \"undefined\", meaning the script body did not return the collected results, so it does not show whether the fits were returned silently or errors thrown; the claim is neither demonstrated nor refuted.",
+  "fixedRepro": "(T) => { const out = []; try { T.aov(\"y ~ a + Error(g)\", { y: [1, NaN, 3], a: [1, 1, 1], g: [1, 2, 3] }, { naAction: \"fail\" }); out.push(\"missing y: no error, fit returned\"); } catch (e) { out.push(\"missing y: \" + e.message); } try { T.aov(\"y ~ a + Error(g)\", { y: [1, 2, 3], a: [1, 1, 1], g: [1, NaN, 3] }, { naAction: \"fail\" }); out.push(\"missing g: no error, fit returned\"); } catch (e) { out.push(\"missing g: \" + e.message); } return out; }"
+ }
+]

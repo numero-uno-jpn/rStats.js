@@ -41,7 +41,7 @@
 // R's hybrid is not implemented.
 
 // generated: na-normalize.mjs (import)
-import { naNumbers } from "../internal/missing.js";
+import { naNumber, naNumbers } from "../internal/missing.js";
 import { dhyper1, phyper1 } from "../distributions/hypergeometric.js";
 import { roundHalfEven } from "../internal/integer.js";
 import { logFactorialTable, MAX_TABLE_TOTAL, rcont2 } from "../random/r2dtable.js";
@@ -115,6 +115,10 @@ export interface FisherTestResult extends Omit<HTest, "statistic" | "statisticNa
  * With `simulatePValue: true`, the p-value of a table larger than 2 x 2 is computed from `B` random tables with the
  * observed margins, drawn from the random stream of {@link setSeed} exactly as in R.
  *
+ * The exact test of a table larger than 2 x 2 stops with a RangeError that suggests `simulatePValue` when it needs more
+ * than 1e8 steps of the network algorithm (about 1.5 GB of memory and 9 s; a 4 x 4 table of n = 200 is beyond it),
+ * as R stops with "FEXACT error" when its `workspace` is too small.
+ *
  * With `midp: true` (2 x 2 only), the mid-p version of exact2x2's `fisher.exact()`: the p-value and the interval come
  * from the mid-p tails (two-sided: the central test, twice the smaller tail, at most 1), the limits are the roots of
  * the mid-p tails to the precision of the doubles (exact2x2's search stops up to 1% from them), and `method` is
@@ -143,11 +147,14 @@ export function fisherTest(x: readonly Counts[], options: FisherTestOptions = {}
   checkOptions(options, FISHER_TEST_KEYS, "fisherTest"); // generated: option-keys.mjs
   x = naNumbers(x); // generated: na-normalize.mjs
   const nr = x.length;
+  // 1.44.3 (U5): a vector (rows that are not arrays) is not a table; there is no y here (R: fisher.test(x, y))
+  if (nr > 0 && x.every((r) => !Array.isArray(r) && !ArrayBuffer.isView(r))) throw new TypeError("if 'x' is not a matrix, 'y' must be given");
   const nc = nr === 0 ? 0 : x[0]!.length;
   if (x.some((r) => r.length !== nc)) throw new TypeError("all rows of the matrix must have the same length");
   if (nr < 2 || nc < 2) throw new TypeError("'x' must have at least 2 rows and columns");
   const raw = x.map((r) => Array.from(r));
-  if (raw.flat().some((v) => Number.isNaN(v) || v < 0)) {
+  // 1.44.3 (U4): a count that is not a number (a string read from a file) is rejected, as R does, not compared as text
+  if (raw.flat().some((v) => typeof v !== "number" || Number.isNaN(v) || v < 0)) {
     throw new RangeError("all entries of 'x' must be non-negative and finite");
   }
   if (raw.flat().some((v) => v === Infinity)) throw new RangeError("'x' has entries too large to be integer");
@@ -424,9 +431,10 @@ function oddsRatioRoot(f: (psi: number) => number, belowOne: boolean): number {
 
 function fisher2x2(t: number[][], options: FisherTestOptions, method: string): FisherTestResult {
   const alternative = matchAlternative(options.alternative);
-  const or = options.or ?? 1;
+  // 1.44.3 (U2): null is R's NA (NaN, rejected below), not the default; undefined is the default
+  const or = naNumber(options.or) ?? 1;
   if (!(or >= 0)) throw new RangeError("'or' must be a single number between 0 and Inf");
-  const confLevel = options.confLevel ?? 0.95;
+  const confLevel = naNumber(options.confLevel) ?? 0.95;
   if (!(confLevel > 0 && confLevel < 1)) throw new RangeError("confLevel must be a single number between 0 and 1");
   const [[a, b], [c, d]] = t as [[number, number], [number, number]];
   const x = a;
@@ -571,7 +579,29 @@ class LogSum {
   }
 }
 
+/**
+ * 1.44.3 (U1): the most work the exact r x c test may do, in units of about 70 ns here: one unit per path carried
+ * along an edge, 10 per cell combination enumerated while the network is built (about 0.6-0.9 us each) and 10 per path
+ * stored at a node (its memory). The network has no size limit of its own: a 4 x 4 table with n = 200 took 33 s and a
+ * 5 x 5 table with n = 250 ran out of memory and crashed the process (it cannot be caught). R's FEXACT stops with
+ * "FEXACT error 6/7 ... Increase workspace" at a size set by `workspace`; this limit counts steps instead, so it does
+ * not depend on the machine. The limit is set by memory, not time (the user's decision, 1.44.3): the memory grows with
+ * the work (about 10 MB per 1e6), so 1e8 is about 1.5 GB and 9 s here (2e8, 2.5 GB, was killed in a Linux container
+ * under emulation, 1.44.3); tables the network handled before keep
+ * their values where they fit (a 4 x 4 table of equal counts 9, n = 144: 6.6e7, 4.6 s, 0.9 GB), and a 4 x 4 table of
+ * n = 200 (4.1e8: 34 s and 4 GB, at the edge of a crash) is an error now (D1462)
+ */
+const RXC_WORK_LIMIT = 1e8;
+
+function rxcTooLarge(): never {
+  throw new RangeError(
+    `the exact test of this r x c table needs more than ${RXC_WORK_LIMIT} steps of the network algorithm (R: FEXACT error, workspace too small); use simulatePValue: true for a Monte Carlo p-value`,
+  );
+}
+
 function fisherRxC(t: number[][]): number {
+  // 1.44.3 (U1): the work done so far, against RXC_WORK_LIMIT
+  let work = 0;
   // Drop rows and columns with zero sum (they do not affect the probability)
   let rows = t.filter((r) => r.some((v) => v > 0));
   if (rows.length === 0) throw new RangeError("all entries of the table are zero");
@@ -625,6 +655,7 @@ function fisherRxC(t: number[][]): number {
     const xs = new Array<number>(nr).fill(0);
     const rec = (i: number, rest: number, edge: DD): void => {
       if (i === nr - 1) {
+        if ((work += 10) > RXC_WORK_LIMIT) rxcTooLarge();
         xs[i] = rest;
         const e = ddSub(edge, logFact(rest));
         const R2 = R.map((r, k) => r - xs[k]!).sort((a, b) => a - b);
@@ -718,10 +749,12 @@ function fisherRxC(t: number[][]): number {
           // Both signs are negative, so the simplified double-double sum suffices
           const [h, l] = dd2(pastHi[i]!, pastLo[i]!, eh, el);
           const c = count[i]! * mult;
+          if (++work > RXC_WORK_LIMIT) rxcTooLarge();
           if (settle(to, h, l, c)) continue;
           // Unsettled paths with the same value are merged and advanced at the next stage
           const k = to.index.get(h);
           if (k === undefined) {
+            if ((work += 10) > RXC_WORK_LIMIT) rxcTooLarge();
             to.index.set(h, to.count.length);
             to.pastHi.push(h);
             to.pastLo.push(l);

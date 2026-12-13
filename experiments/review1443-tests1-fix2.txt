@@ -1,0 +1,4 @@
+pg log : ERROR: argument "groups" is missing, with no default 
+pg plain : ERROR: argument "groups" is missing, with no default 
+pg sqrt : ERROR: argument "groups" is missing, with no default 
+quade log : 3.42857142857143 0.10162962962963 

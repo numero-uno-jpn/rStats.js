@@ -4384,7 +4384,7 @@ const SUBNORMAL: Entry[] = [
     },
   },
   {
-    where: "distributions/weibull.ts:59",
+    where: "distributions/weibull.ts:60",
     anchors: ["s < 1e300 && Number.isFinite(p)"],
     fns: "dweibull, pweibull",
     condition: "shape < 1e300 and the product finite",
@@ -4395,7 +4395,7 @@ const SUBNORMAL: Entry[] = [
       "or beyond 1e284, and t is 1, 0 or Infinity on both sides",
   },
   {
-    where: "distributions/weibull.ts:106",
+    where: "distributions/weibull.ts:107",
     anchors: ["e[0] < -2500"],
     fns: "dweibull",
     condition: "E < -2500",

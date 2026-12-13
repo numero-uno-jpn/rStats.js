@@ -1017,11 +1017,15 @@ export function rmaMv(yi: readonly number[], V: readonly number[] | readonly (re
     for (let i = 0; i < kAll; i++) for (let j = 0; j < i; j++) if (Math.abs(Vfull[i * kAll + j]! - Vfull[j * kAll + i]!) > 1e-12 * Math.max(Math.abs(Vfull[i * kAll + j]!), Math.sqrt(Math.abs(Vfull[i * kAll + i]! * Vfull[j * kAll + j]!)))) throw new RangeError("'V' must be a symmetric matrix.");
   }
   const slabAll = options.slab !== undefined ? Array.from(options.slab, String) : Array.from({ length: kAll }, (_, i) => String(i + 1));
+  // 1.44.3 (K12): metafor's check of the length (a short slab gave null labels)
+  if (slabAll.length !== kAll) throw new RangeError(`Length of the 'slab' argument (${slabAll.length}) does not correspond to the size of the dataset (${kAll}).`);
   const structs = options.struct === undefined ? ["CS", "CS"] as RmaMvStruct[] : typeof options.struct === "string" ? [options.struct, options.struct] : Array.from(options.struct);
   // (no studies or one: metafor's message, before the design is built; F4, experiments/debug144-f4-probe.txt)
   if (kAll <= 1) throw new RangeError("Processing terminated since k <= 1.");
   // the design (all rows), then the rows with missing values dropped
   const built = buildDesign(kAll, options.mods, options.intercept ?? true, options.data);
+  // 1.44.3 (K2): an infinite moderator stops, with metafor's message; a missing one (NaN) drops its row below, as metafor
+  if (built.x.some((r) => r.some((v) => v === Infinity || v === -Infinity))) throw new RangeError("Error in check for redundant predictors.");
   for (const w of built.warnings) warnings.push(w);
   if (options.sparse !== undefined && typeof options.sparse !== "boolean") throw new TypeError("'sparse' must be true or false.");
   const ok = Array.from({ length: kAll }, (_, i) => Number.isFinite(yAll[i]!) && Number.isFinite(Vfull[i * kAll + i]!) && built.x[i]!.every(Number.isFinite));
@@ -1187,6 +1191,8 @@ export function rmaMv(yi: readonly number[], V: readonly number[] | readonly (re
   const QEp = QEdf > 0 ? (pchisq(QE, QEdf, { lowerTail: false }) as number) : 1;
   // QM over btt
   const btt = options.btt !== undefined ? Array.from(options.btt, (b) => b - 1) : Array.from({ length: p }, (_, j) => j).filter((j) => p === 1 || j !== icol || icol < 0);
+  // 1.44.3 (K13): metafor's message for a coefficient that does not exist (it was a TypeError from an undefined row)
+  if (btt.some((j) => !(Number.isInteger(j) && j >= 0 && j < p))) throw new RangeError("Non-existent coefficient(s) specified via 'btt'.");
   const intOnly = p === 1 && icol === 0;
   let QM = NaN, QMp = NaN; const m = btt.length;
   const QMdf: [number, number] = [m, test === "t" ? minOf(btt.map((j) => ddf[j]!)) : NaN];

@@ -234,6 +234,9 @@ function prepare(o: RmaGlmmOptions): Prepared & { warnings: string[]; info: Retu
         : unreported(() => escalc("IRLN", { xi: a, ti: b, add: o.add ?? 0.5, to: o.to ?? "only0" }));
   for (const w of esc.warnings) warnings.push(w);
   const info = buildDesign(k, o.mods, o.intercept ?? true, o.data);
+  // 1.44.3 (K2): a missing or infinite moderator is an error, as a missing count (D1335; metafor leaves out the study
+  // with NA and stops with this message for Inf); it dropped the whole column before
+  if (info.x.some((r) => !r.every(Number.isFinite))) throw new RangeError("NA/NaN/Inf in 'x'");
   for (const w of info.warnings) warnings.push(w);
   // the tables without information (no events or only events in both groups) are left out when drop00 (default)
   const keep = Array.from({ length: k }, (_, i) => {
@@ -521,6 +524,8 @@ export function rmaGlmm(options: RmaGlmmOptions): RmaGlmmResult {
   const zval = beta.map((b, i) => b / se[i]!);
   const pval = zval.map((z) => (test === "z" ? 2 * (pnorm(-Math.abs(z)) as number) : 2 * pt1(Math.abs(z), df, false, false)));
   const btt = options.btt !== undefined ? Array.from(options.btt, (b) => b - 1) : Array.from({ length: p }, (_, j) => j).filter((j) => p === 1 || !hasInt || j !== 0);
+  // 1.44.3 (K13): metafor's message for a coefficient that does not exist (it was a TypeError from an undefined row)
+  if (btt.some((j) => !(Number.isInteger(j) && j >= 0 && j < p))) throw new RangeError("Non-existent coefficient(s) specified via 'btt'.");
   let QM = NaN, QMp = NaN;
   const m = btt.length;
   if (m > 0) {
