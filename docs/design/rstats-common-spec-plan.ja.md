@@ -1060,3 +1060,8 @@ tTest の naAction を string から専用 semantic type t-test-na-action に変
 binomTest の p / alternative / confLevel を options descriptor として追加し、型・optional 性・default・alternative の canonical acceptedValues と abbreviation 規則を機械可読化した。既存の binomial-test-options record fields と対応させ、option object の公開 interface と関数契約を同じ registry 参照で照合できるようにした。
 
 second argument n に options object を渡す overload 位置の受理は引き続き argument type と semantic variant で表現し、同じ option fields を重複記述しない。
+### A.67 result container type の静的照合
+
+function contract の result.type も TypeScript return type と照合するようにした。現在の対象では pAdjust の numeric-vector result が具体的な配列形状として検査対象になる。generic conditional return type の dnorm は TypeScript が型変数に依存した条件型として保持するため、checker は条件型を無理に展開せず未判定とする。test-result / glm-result のように共通 record fields が未定義の result record も推測しない。
+
+result field ごとの既存チェックは維持し、container type と field metadata を別々に検査する。
