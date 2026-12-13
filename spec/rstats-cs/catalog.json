@@ -224,6 +224,27 @@
       "area": "distributions",
       "spec": "functions/distributions/qgamma.json",
       "status": "draft"
+    },
+    {
+      "id": "rstats.distribution.dexp",
+      "name": "dexp",
+      "area": "distributions",
+      "spec": "functions/distributions/dexp.json",
+      "status": "draft"
+    },
+    {
+      "id": "rstats.distribution.pexp",
+      "name": "pexp",
+      "area": "distributions",
+      "spec": "functions/distributions/pexp.json",
+      "status": "draft"
+    },
+    {
+      "id": "rstats.distribution.qexp",
+      "name": "qexp",
+      "area": "distributions",
+      "spec": "functions/distributions/qexp.json",
+      "status": "draft"
     }
   ]
 }
