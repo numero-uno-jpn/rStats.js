@@ -716,3 +716,9 @@ No tests have been executed; the final batch validation remains pending and no G
 Ajv 回帰プローブには、受理値配列への数値混入とエラー条件への未定義プロパティ追加を拒否するケースを追加した。これは仕様文書の型安全性を高める変更であり、統計計算ロジックには触れていない。
 
 まだ実行検証はしていない。最終一括検証まで Actions は起動しない。
+
+### A.15 Overload 条件付き result field
+
+GLM のように overload ごとに戻り値の構造が異なる関数では、共通の result 定義に含まれる全フィールドを各 overload に一律要求すると誤検出になる。そこで result field の `conditional` が単純な `overload == name` 形式の場合、該当 overload に限ってフィールド存在を照合するようにした。formula 専用フィールドは formula overload のみで確認し、matrix overload には要求しない。
+
+この段階では上記の単純な条件形式だけを認識する。任意の条件式を評価したり、統計計算を実行したりはしない。条件式の一般化は別途文法を定義してから行う。
