@@ -5,7 +5,7 @@ This directory contains the language-neutral public contracts for rStats functio
 ## Status
 
 - Format version: `0.1.0` (experimental)
-- Current scope: six representative function contracts (`tTest`, `pAdjust`, `binomTest`, `shapiroTest`, `dnorm`, and `glm`)
+- Current scope: twelve draft function contracts across hypothesis tests, distributions, models, and descriptive summaries
 - Compatibility: additive only; this directory does not alter the runtime API.
 - License: MIT, subject to the repository license and provenance policy.
 
@@ -76,7 +76,7 @@ constraints.
 
 ## Current coverage
 
-The experimental catalogue currently contains six drafts:
+The experimental catalogue currently contains twelve drafts:
 
 - `tTest`: two overloads; hypothesis-test options and test-result fields.
 - `pAdjust`: multiple-comparison p-value adjustment methods, method aliases, NaN preservation, and comparison-count boundaries.
