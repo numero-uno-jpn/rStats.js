@@ -63,6 +63,36 @@
       "notice": "real/student-performance/NOTICE.md"
     },
     {
+      "id": "air-quality",
+      "name": "Air Quality",
+      "file": "real/air-quality/data.csv",
+      "format": "csv",
+      "rows": 9357,
+      "columns": 15,
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "origin": "real",
+      "sourceRepository": "https://archive.ics.uci.edu/",
+      "sourceDoi": "10.24432/C59K5F",
+      "metadata": "real/air-quality/metadata.json",
+      "notice": "real/air-quality/NOTICE.md"
+    },
+    {
+      "id": "breast-cancer-wisconsin-diagnostic",
+      "name": "Breast Cancer Wisconsin (Diagnostic)",
+      "file": "real/breast-cancer-wisconsin-diagnostic/data.csv",
+      "format": "csv",
+      "rows": 569,
+      "columns": 32,
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "origin": "real",
+      "sourceRepository": "https://archive.ics.uci.edu/",
+      "sourceDoi": "10.24432/C5DW2B",
+      "metadata": "real/breast-cancer-wisconsin-diagnostic/metadata.json",
+      "notice": "real/breast-cancer-wisconsin-diagnostic/NOTICE.md"
+    },
+    {
       "id": "bank-marketing",
       "name": "Bank Marketing",
       "file": "real/bank-marketing/data.csv",
@@ -76,6 +106,58 @@
       "sourceDoi": "10.24432/C5K306",
       "metadata": "real/bank-marketing/metadata.json",
       "notice": "real/bank-marketing/NOTICE.md"
+    },
+    {
+      "id": "survival-cohort",
+      "name": "Synthetic survival cohort",
+      "file": "synthetic/survival-cohort/data.csv",
+      "format": "csv",
+      "rows": 800,
+      "columns": 6,
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "origin": "synthetic",
+      "metadata": "synthetic/survival-cohort/metadata.json",
+      "notice": "synthetic/survival-cohort/NOTICE.md"
+    },
+    {
+      "id": "longitudinal-mixed",
+      "name": "Synthetic longitudinal mixed-model data",
+      "file": "synthetic/longitudinal-mixed/data.csv",
+      "format": "csv",
+      "rows": 539,
+      "columns": 7,
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "origin": "synthetic",
+      "metadata": "synthetic/longitudinal-mixed/metadata.json",
+      "notice": "synthetic/longitudinal-mixed/NOTICE.md"
+    },
+    {
+      "id": "meta-analysis",
+      "name": "Synthetic binary-outcome meta-analysis",
+      "file": "synthetic/meta-analysis/data.csv",
+      "format": "csv",
+      "rows": 40,
+      "columns": 7,
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "origin": "synthetic",
+      "metadata": "synthetic/meta-analysis/metadata.json",
+      "notice": "synthetic/meta-analysis/NOTICE.md"
+    },
+    {
+      "id": "numerical-stress",
+      "name": "Synthetic numerical stress-test data",
+      "file": "synthetic/numerical-stress/data.csv",
+      "format": "csv",
+      "rows": 256,
+      "columns": 8,
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "origin": "synthetic",
+      "metadata": "synthetic/numerical-stress/metadata.json",
+      "notice": "synthetic/numerical-stress/NOTICE.md"
     }
   ]
 }

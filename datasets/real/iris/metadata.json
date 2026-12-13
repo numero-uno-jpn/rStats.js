@@ -24,6 +24,7 @@
   "sourceDownloadUrl": "https://archive.ics.uci.edu/static/public/53/data.csv",
   "sourceFileSha256": "daaeb5e3e889d07fbdd44544f5a39fe2372a07172e25899d577be0ad74df9e65",
   "localFileSha256": "ea110d42c2240c77fd292751dfdc4db00c699fee569528ed33ca270838b6f9f4",
+  "missingValueCodes": [],
   "transformations": [
     "Re-serialized the official UCI CSV as UTF-8 comma-separated CSV; column names, observations, and row order are retained."
   ],
@@ -36,5 +37,5 @@
     "discriminant analysis",
     "clustering"
   ],
-  "retrievedAt": "2026-12-13T14:01:23+00:00"
+  "retrievedAt": "2026-12-13T14:48:15+00:00"
 }

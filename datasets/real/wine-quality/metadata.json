@@ -32,6 +32,7 @@
   "sourceDownloadUrl": "https://archive.ics.uci.edu/static/public/186/data.csv",
   "sourceFileSha256": "428bd8df7313b159988405ae5e3be6d363993d73f7ffc2adedfdc1d496508191",
   "localFileSha256": "db9e62a0e8d7cca415cbb1d975dacdd9466c05ca05f5523c2dd5cdfb2320482d",
+  "missingValueCodes": [],
   "transformations": [
     "Re-serialized the official UCI CSV as UTF-8 comma-separated CSV; the original color column identifies red and white wines. Column names, observations, and row order are retained."
   ],
@@ -44,5 +45,5 @@
     "outlier analysis",
     "model diagnostics"
   ],
-  "retrievedAt": "2026-12-13T14:01:23+00:00"
+  "retrievedAt": "2026-12-13T14:48:15+00:00"
 }

@@ -52,6 +52,7 @@
   "sourceDownloadUrl": "https://archive.ics.uci.edu/static/public/320/data.csv",
   "sourceFileSha256": "5be7b02f13f5800fddd66e2c8d834cd00ece14c552fb404def2397b31b63236b",
   "localFileSha256": "3fb408fe4b66d4cdb90ad4ec5e3fb6de94ba662d0471a3d46c03da483069f76b",
+  "missingValueCodes": [],
   "transformations": [
     "Re-serialized the official UCI data.csv as UTF-8 comma-separated CSV; column names, observations, and row order are retained. This UCI download is the 649-row Portuguese-course table."
   ],
@@ -62,5 +63,5 @@
     "interaction analysis",
     "categorical analysis"
   ],
-  "retrievedAt": "2026-12-13T14:01:23+00:00"
+  "retrievedAt": "2026-12-13T14:48:15+00:00"
 }
