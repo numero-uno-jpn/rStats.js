@@ -1273,3 +1273,10 @@ catalog は29関数となった。実行検証は未実施。
 `dgamma`、`pgamma`、`qgamma` を追加した。`gamma-density-options` と `gamma-tail-options` を共通型 registry に定義し、shape、rate / scale の相互制約、log density、lowerTail、logP を仕様化した。support 外の評価点、shape = 0 の境界、無効な shape / scale、rate と scale の同時指定エラー、確率端点を記録した。
 
 catalog は32関数となった。実行検証は未実施。
+
+
+### A.103 Exponential 分布の density / CDF / quantile
+
+`dexp`、`pexp`、`qexp` を追加した。`exponential-density-options` と `exponential-tail-options` を定義し、rate、log density、lowerTail、logP を仕様化した。support の境界、rate が負・ゼロ・無限大の場合の戻り値、確率端点を記録した。
+
+catalog は35関数となった。実行検証は未実施。
