@@ -19,14 +19,16 @@
             "position": 1,
             "type": "numeric-vector",
             "required": true,
-            "description": "First sample."
+            "description": "First sample; NaN observations are omitted.",
+            "allowNaN": true
           },
           {
             "id": "y",
             "position": 2,
             "type": "numeric-vector-or-t-test-options",
             "required": false,
-            "description": "Second sample for a two-sample or paired test; alternatively the options object."
+            "description": "Second sample for a two-sample or paired test, with NaN observations omitted; alternatively the options object.",
+            "allowNaN": true
           },
           {
             "id": "options",
