@@ -94,7 +94,7 @@
     ]
   },
   "result": {
-    "type": "test-result",
+    "type": "binom-test-result",
     "fields": [
       {
         "id": "method",
@@ -133,7 +133,7 @@
       },
       {
         "id": "confInt",
-        "type": "numeric-vector",
+        "type": "number-pair",
         "description": "Clopper-Pearson confidence interval."
       },
       {
