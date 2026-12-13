@@ -382,7 +382,8 @@
               }
             ]
           }
-        ]
+        ],
+        "resultType": "glm-formula-result"
       },
       {
         "id": "matrix",
@@ -745,7 +746,8 @@
               }
             ]
           }
-        ]
+        ],
+        "resultType": "glm-result"
       }
     ]
   },
