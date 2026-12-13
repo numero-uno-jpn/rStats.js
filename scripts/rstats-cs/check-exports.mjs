@@ -170,6 +170,10 @@ function matrixMemberMatches(type, expectedCategory) {
 const commonTypeById = new Map(sharedTypes.types.map((type) => [type.id, type]));
 
 function matchesCommonType(type, typeId, active = new Set()) {
+  if ((type.flags & ts.TypeFlags.TypeParameter) !== 0) {
+    const constraint = checker.getBaseConstraintOfType(type);
+    if (constraint && constraint !== type) return matchesCommonType(constraint, typeId, active);
+  }
   const definition = commonTypeById.get(typeId);
   if (!definition || active.has(typeId)) return null;
   if (definition.kind === "scalar") {
