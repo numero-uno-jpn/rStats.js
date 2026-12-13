@@ -1137,3 +1137,8 @@ mutation suite に未知の overload resultType ID を拒否するケースを�
 function schema regression suite に overload `resultType` が文字列以外の場合の拒否テストを追加した。同時に既存の common-types mutation fixtures 4箇所で JSON 末尾に literal `\\n` を付加していた二重 escape を修正し、正常な JSON 文書を Ajv に渡すようにした。これにより schema probe が JSON parse failure ではなく対象 schema の invariant を検査する。
 
 test-bootstrap suite の function-spec mutation fixtures と同じく、JSON.stringify の末尾には通常の改行を付ける。
+### A.82 formula / data-frame の TypeScript shape 検査
+
+common type kind `formula` は TypeScript string と照合し、`table` は string index signature の値が許容列型（number / string / boolean / null の配列、または Float64Array）であることを確認する checker を追加した。これにより GLM formula overload の formula 引数と data-frame 引数も静的 shape 検査対象になった。
+
+data-frame の行数一致や列間の意味的制約までは TypeScript 型だけでは証明できないため、検査対象は列コンテナの静的型に限定する。
