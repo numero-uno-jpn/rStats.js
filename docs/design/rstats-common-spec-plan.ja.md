@@ -1217,3 +1217,10 @@ t-test / binomial / Shapiro-Wilk の result records と GLM formula / matrix ove
 `rank` を追加し、6種類の ties method（average / first / last / random / max / min）、NaN の配置（last / first / keep）、一意な略記の受理、random tie-breaking と乱数状態への依存を仕様化した。
 
 `rank-ties-method`、`rank-na-last` の有限 domain と `rank-options` record を共通型 registry に追加し、`test/rank.test.ts` を追跡先として登録した。catalog は19関数となった。実行検証は未実施。
+
+
+### A.95 追加の記述統計と結果 record
+
+`geometricMean`、`modes`、`meanAD` を追加した。`geometricMean` は負値・ゼロ・正の無限大の組合せと NaN 除去を明示した。`modes` は最頻値が複数ある場合の全列挙、全値が一度しか現れない場合の sentinel 結果を `modes-result` record で表現した。`meanAD` は平均・中央値・数値指定の center union を `mean-ad-center` として定義した。
+
+これにより catalog は22関数、記述統計は16関数となった。共通型 registry は `mean-ad-center-name`、`mean-ad-center`、`mean-ad-options`、`modes-result` を追加した。実行検証は未実施。
