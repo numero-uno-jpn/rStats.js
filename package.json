@@ -139,7 +139,8 @@
     "docs": "npx --yes typedoc@0.28.20",
     "prepack": "npm run build",
     "size": "npm run build && node scripts/size.mjs",
-    "test:browser": "npm run build && node test/browser/run.mjs && node test/browser/demo.mjs"
+    "test:browser": "npm run build && node test/browser/run.mjs && node test/browser/demo.mjs",
+    "spec:validate": "node scripts/rstats-cs/validate.mjs"
   },
   "engines": {
     "node": ">=22"
