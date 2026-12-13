@@ -213,7 +213,12 @@ function matchesCommonType(type, typeId, active = new Set()) {
   if (definition.kind !== "semantic") return null;
   if (Array.isArray(definition.acceptedValues)) {
     const values = stringLiteralSet(type);
-    if (values) return definition.acceptedValues.every((value) => values.has(value));
+    if (values) {
+      if ((type.flags & ts.TypeFlags.Union) === 0 && values.size === 1) {
+        return definition.acceptedValues.includes([...values][0]);
+      }
+      return definition.acceptedValues.every((value) => values.has(value));
+    }
   }
   if (!Array.isArray(definition.variants)) return null;
 
