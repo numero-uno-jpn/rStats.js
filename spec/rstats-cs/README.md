@@ -25,8 +25,8 @@ npm run spec:validate
 ```
 
 Validation combines five checks. The repository-owned bootstrap checker verifies catalogue-to-file
-consistency, unique function and field IDs, required sections, argument positions, nested option IDs,
-and shared-type references. Ajv CLI `5.0.0`, explicitly configured for JSON Schema Draft 2020-12,
+consistency, unique function, overload, and field IDs, required sections, contiguous argument positions, nested option IDs, function-name consistency,
+shared-type references, and interface-control references. Ajv CLI `5.0.0`, explicitly configured for JSON Schema Draft 2020-12,
 validates the catalogue, shared-type registry, and every function contract. The Ajv regression probe
 requires canonical documents to pass and malformed mutations to fail. The TypeScript Compiler API
 checker verifies runtime-value exports, overload counts, argument counts/names/order/optionality,
