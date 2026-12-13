@@ -19,7 +19,7 @@
     {
       "id": "numeric-vector",
       "kind": "vector",
-      "description": "Ordered one-dimensional numeric sample. The tTest sample API accepts readonly number arrays and Float64Array; NaN values are treated as missing.",
+      "description": "Ordered one-dimensional numeric sample. Missing-value and non-finite-value handling are defined by the consuming function.",
       "elementType": "number"
     },
     {
@@ -179,7 +179,7 @@
     {
       "id": "sample-vector",
       "kind": "vector",
-      "description": "One-dimensional numeric vector; missingness and length rules are defined by the consuming function.",
+      "description": "One-dimensional numeric vector. Missing-value and length rules are defined by the consuming function.",
       "elementType": "number"
     },
     {
