@@ -149,7 +149,8 @@
           "type": "array",
           "items": {
             "type": "string"
-          }
+          },
+          "uniqueItems": true
         },
         "aliases": {
           "type": "array",
@@ -194,7 +195,8 @@
           "type": "array",
           "items": {
             "type": "string"
-          }
+          },
+          "uniqueItems": true
         },
         "allowNull": {
           "type": "boolean"
@@ -383,7 +385,8 @@
                 "type": "array",
                 "items": {
                   "type": "string"
-                }
+                },
+                "uniqueItems": true
               },
               "enabledWhen": {
                 "type": "string"
@@ -447,7 +450,8 @@
           "type": "array",
           "items": {
             "type": "string"
-          }
+          },
+          "uniqueItems": true
         },
         "constraints": {
           "type": "array",
