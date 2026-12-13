@@ -2504,6 +2504,25 @@
           "description": "When true, remove NaN values before computing."
         }
       ]
+    },
+    {
+      "id": "diff-options",
+      "kind": "record",
+      "description": "Options for lagged and iterated finite differences.",
+      "fields": [
+        {
+          "id": "lag",
+          "type": "integer",
+          "required": false,
+          "description": "Positive integer distance between observations being subtracted."
+        },
+        {
+          "id": "differences",
+          "type": "integer",
+          "required": false,
+          "description": "Positive integer number of successive differencing passes."
+        }
+      ]
     }
   ]
 }
