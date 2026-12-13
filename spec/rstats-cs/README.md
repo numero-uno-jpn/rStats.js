@@ -29,8 +29,9 @@ consistency, unique function and field IDs, required sections, argument position
 references. It is followed by Ajv CLI `5.0.0`, explicitly configured for JSON Schema Draft 2020-12,
 which validates the catalogue, shared-type registry, and every function contract against their
 respective schemas. Ajv CLI is invoked at a pinned version through `npx`; it is a development/CI
-validator only and is not a runtime dependency of rStats.js. The schema validation does not execute
-or interpret the declarative constraint expressions.
+validator only and is not a runtime dependency of rStats.js. The follow-up regression probe
+checks that each schema accepts its canonical document and rejects an unexpected top-level
+property. The schema validation does not execute or interpret the declarative constraint expressions.
 
 ## Contract authoring rules
 
