@@ -30,6 +30,8 @@ jobs:
         run: python scripts/curate-uci-datasets.py
       - name: Generate deterministic synthetic validation datasets
         run: python scripts/generate-synthetic-datasets.py
+      - name: Verify known statistical results in synthetic datasets
+        run: python scripts/verify-synthetic-datasets.py
       - name: Commit curated data and provenance
         run: |
           git config user.name "github-actions[bot]"
