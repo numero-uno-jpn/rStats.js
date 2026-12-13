@@ -24,21 +24,28 @@ Run:
 npm run spec:validate
 ```
 
-Validation combines five checks. The repository-owned bootstrap checker verifies catalogue-to-file
-consistency, unique function, overload, and field IDs, required sections, contiguous argument positions, nested option IDs, function-name consistency,
-shared-type references, and interface-control references. Ajv CLI `5.0.0`, explicitly configured for JSON Schema Draft 2020-12,
-validates the catalogue, shared-type registry, and every function contract. The Ajv regression probe
-requires canonical documents to pass and malformed mutations to fail. The TypeScript Compiler API
-checker verifies runtime-value exports, overload counts, argument counts/names/order/optionality,
-option-property names and requiredness, primitive option categories, finite string-literal accepted-value sets (including nested records), and nested object option properties, and object-result field presence
-and primitive categories. It respects simple `overload == name` result-field conditions. It does not
-infer semantic types, accepted-value meaning, statistical constraints, defaults, nested discriminated
-unions, or scalar/vector element types from TypeScript declarations. The function schema strictly
-checks option metadata and accepted-value strings. Finally, the constraint-expression validator parses
-every declarative constraint using the restricted grammar below. It rejects JavaScript syntax,
-unknown function calls, property access, and malformed expressions; it never evaluates them. Ajv CLI
-is invoked at a pinned version through `npx`; it is a development/CI validator only and is not a
-runtime dependency of rStats.js.
+Validation combines five checks:
+
+1. **Bootstrap invariants** — catalogue/file consistency, unique function and overload IDs, required
+   sections, contiguous argument positions, nested option IDs, function-name consistency, shared-type
+   references, and interface-control references. The path-containment check is platform-independent.
+2. **JSON Schema** — Ajv CLI `5.0.0`, explicitly configured for Draft 2020-12, validates the catalogue,
+   shared-type registry, and every function contract. The schema constrains option metadata, accepted
+   value strings, and error/warning condition objects.
+3. **Schema regression probes** — canonical documents must pass; mutations with unknown properties,
+   invalid option required-flag types, non-string accepted values, and malformed error metadata must fail.
+4. **TypeScript API consistency** — the Compiler API checks runtime-value exports, overload counts,
+   argument counts/names/order/optionality, option-property names and requiredness, primitive option
+   categories, finite string-literal accepted-value sets (including nested records), nested object
+   option properties, and object-result field presence/primitive categories. It respects simple
+   `overload == name` result-field conditions. It does not infer semantic types, statistical constraints,
+   defaults, nested discriminated unions, or scalar/vector element types from TypeScript declarations.
+5. **Constraint-expression syntax** — a restricted parser validates every declarative constraint without
+   evaluating it. It rejects JavaScript syntax, unknown function calls, property access, assignments,
+   and malformed expressions.
+
+Ajv CLI is invoked at a pinned version through `npx`; it is a development/CI validator only and is not
+a runtime dependency of rStats.js.
 
 ## Contract authoring rules
 
