@@ -9,19 +9,18 @@
 | Palmer Penguins | 344行 × 8列 | CC0 1.0 | 記述統計、欠損値、相関、ANOVA、回帰、PCA、クラスタリング |
 | Iris | 150行 × 5列 | CC BY 4.0 | ANOVA、MANOVA、PCA、判別分析 |
 | Wine Quality | 6,497行 × 13列 | CC BY 4.0 | 回帰、順序尺度、群比較、診断 |
-| Student Performance — Mathematics | 395行 × 33列 | CC BY 4.0 | 重回帰、ANOVA、交互作用 |
-| Student Performance — Portuguese | 395行 × 33列 | CC BY 4.0 | 重回帰、ANOVA、交互作用 |
+| Student Performance | 649行 × 33列 | CC BY 4.0 | 重回帰、ANOVA、交互作用、カテゴリ解析 |
 | Bank Marketing | 45,211行 × 17列 | CC BY 4.0 | 分割表、カイ二乗、ロジスティック回帰、ROC/AUC |
 
-Student Performance は UCI の1データセットに数学・ポルトガル語の2ファイルが含まれるため、解析時の混同を避けて2つのカタログ項目として保持します。Wine Quality は赤・白の2ファイルを結合し、元の区分を示す `wine_type` を追加しています。
+Student Performance は UCI の公式 `data.csv` がポルトガル語科目の649標本を提供するため、その版を収録しています。Wine Quality は赤・白の両方を含む6,497標本で、`color` 列が元の区分を保持します。
 
 ## 取得元とライセンス確認
 
 | データ | UCI ページ・DOI | 収録内容 |
 |---|---|---|
 | Iris | https://archive.ics.uci.edu/dataset/53/iris — DOI: 10.24432/C56C76 | 150標本、3種、4測定値 |
-| Wine Quality | https://archive.ics.uci.edu/dataset/186/wine%2Bquality — DOI: 10.24432/C56S3T | 赤1,599標本、白4,898標本、11測定値と品質 |
-| Student Performance | https://archive.ics.uci.edu/dataset/320/student%2Bperformance — DOI: 10.24432/C5TG7T | 数学・ポルトガル語それぞれ395標本 |
+| Wine Quality | https://archive.ics.uci.edu/dataset/186/wine%2Bquality — DOI: 10.24432/C56S3T | 赤・白計6,497標本、11測定値と品質・色 |
+| Student Performance | https://archive.ics.uci.edu/dataset/320/student%2Bperformance — DOI: 10.24432/C5TG7T | ポルトガル語科目649標本 |
 | Bank Marketing | https://archive.ics.uci.edu/dataset/222/bankmarketing — DOI: 10.24432/C5K306 | 全データ45,211標本、顧客属性・勧誘履歴・契約結果 |
 
 各 UCI データセットの個別ページは CC BY 4.0 を明示しています。CC BY 4.0 は適切なクレジット表示、ライセンスへのリンク、変更点の表示を条件に共有・改変を認めます。各 `NOTICE.md` に作成者・引用・DOI・ライセンス・加工内容を記載しています。
@@ -31,29 +30,25 @@ Student Performance は UCI の1データセットに数学・ポルトガル語
 
 ## 再現可能な取得・加工
 
-`scripts/curate-uci-datasets.py` が UCI の公式アーカイブを取得し、行数・列数を検証したうえで CSV とメタデータを生成します。`.github/workflows/curate-uci-datasets.yml` はこのスクリプトの変更時に実行され、生成されたデータと NOTICE をブランチへコミットします。
+`scripts/curate-uci-datasets.py` は UCI の公式 `/static/public/{id}/data.csv` エンドポイントから CSV を取得し、期待する行数・列数を検証して収録ファイルを生成します。`.github/workflows/curate-uci-datasets.yml` はこのスクリプトの変更時に実行され、生成されたデータと NOTICE をブランチへコミットします。
 
-各メタデータと NOTICE には、取得日時、元アーカイブの SHA-256、元ファイルの SHA-256、収録 CSV の SHA-256 を記録します。元データの更新があった場合に差分を追跡できます。
+各メタデータと NOTICE には、取得日時、元 CSV の SHA-256、収録 CSV の SHA-256 を記録します。
 
 ### 加工内容
 
-- **Iris：** 元ファイルに列名がないため、5列の説明的な列名を追加。観測値・順序は変更しません。
-- **Wine Quality：** セミコロン区切りをカンマ区切りに変換。赤・白を結合し、`wine_type` を追加。測定値と品質値は保持します。
-- **Student Performance：** セミコロン区切りをカンマ区切りに変換。数学とポルトガル語を別々に保持し、同一生徒の可能性があるレコードを統合・重複排除しません。
-- **Bank Marketing：** セミコロン区切りをカンマ区切りに変換。小規模な `bank.csv` ではなく、45,211行の `bank-full.csv` を収録します。
+4つの UCI CSV は UTF-8 のカンマ区切り CSV として再出力しています。列名、観測値、行順は保持します。Bank Marketing の `NaN` などの欠損表現も保持します。Wine Quality の `color` 列は赤・白の区分を表します。
 
 ## 統計的な利用上の注意
 
 - 実データは観察データです。関連や予測性能を因果効果と混同しないでください。
 - Student Performance の G1・G2 は最終成績 G3 より前の学期成績です。G3 を予測するときに G1・G2 を使うと、予測時点によっては情報漏洩に近い設定になります。
-- Student Performance の数学・ポルトガル語ファイルは同一生徒を含み得ます。2ファイルを独立標本として単純に結合・比較しないでください。
 - Bank Marketing はキャンペーン履歴を含み、目的変数のクラス比が偏っています。正解率だけでモデルを評価しないでください。
 - Wine Quality の品質スコアは順序尺度としての性質を持ちます。連続量として扱う回帰と順序モデルの前提を区別してください。
 - Iris は古典的な小規模データであり、汎化性能の評価では標本数の少なさに注意してください。
 
 ## 今後の追加候補
 
-現在の5種類（カタログ項目数は6件）で、記述統計、連続値の群比較、回帰、カテゴリ応答、分類、ROC/AUC、多変量解析の基本例を広く扱えます。一方、生存時間、時系列、反復測定・混合モデル、メタ分析を実データで十分に試すには追加候補が必要です。
+現在の5種類で、記述統計、連続値の群比較、回帰、カテゴリ応答、分類、ROC/AUC、多変量解析の基本例を広く扱えます。一方、生存時間、時系列、反復測定・混合モデル、メタ分析を実データで十分に試すには追加候補が必要です。
 
 | 解析領域 | 必要なデータ | 今後の方針 |
 |---|---|---|
