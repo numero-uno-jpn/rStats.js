@@ -76,7 +76,7 @@ constraints.
 
 ## Current coverage
 
-The experimental catalogue currently contains eighteen drafts:
+The experimental catalogue currently contains nineteen drafts:
 
 - `tTest`: two overloads; hypothesis-test options and test-result fields.
 - `pAdjust`: multiple-comparison p-value adjustment methods, method aliases, NaN preservation, and comparison-count boundaries.
