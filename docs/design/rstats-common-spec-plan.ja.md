@@ -1238,3 +1238,10 @@ Pearson / Spearman / Kendall の定義、5種類の missing-value policy、pairw
 新たに追加した `geometricMean`、`modes`、`meanAD`、`cov`、`cor` の5仕様について、common-types registry に対する引数型・結果型の参照解決と、options record のフィールド ID / 型 / requiredness の一致を静的に確認した。不一致は0件。catalog は24件（うち descriptive 18件）であることも確認した。
 
 これはファイル内容の静的照合であり、JSON Schema / Ajv、TypeScript Compiler API、Vitest、npm scripts、CI の実行結果ではない。ユーザーの指示に従い実行検証は保留し、仕様拡張を続ける。
+
+
+### A.98 正規分布の累積分布関数・分位点
+
+分布関数領域を拡張し、`pnorm` と `qnorm` を追加した。`NormalOptions` に対応する `normal-options` 共通 record を定義し、mean / sd / lowerTail / logP の既定値、下側・上側確率、対数確率、端点、NaN、負の標準偏差、sd = 0 の境界挙動を記述した。既存の `dnorm` と合わせ、正規分布の density / CDF / quantile の3関数が catalog に揃った。
+
+catalog は26関数となった。すべて draft を維持し、実行検証は未実施。
