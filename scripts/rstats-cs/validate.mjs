@@ -21,6 +21,30 @@ const readJson = async (relativePath) => {
   return JSON.parse(await readFile(fullPath, "utf8"));
 };
 
+const primitiveDefaultTypes = new Map([
+  ["number", "number"],
+  ["integer", "integer"],
+  ["boolean", "boolean"],
+  ["string", "string"],
+]);
+const validateDefault = (descriptor, context) => {
+  if (!Object.hasOwn(descriptor, "default")) return;
+  const expected = primitiveDefaultTypes.get(descriptor.type);
+  const value = descriptor.default;
+  if (expected === "number" && (typeof value !== "number" || !Number.isFinite(value))) {
+    fail(`${context}: default must be a finite number`);
+  } else if (expected === "integer" && (typeof value !== "number" || !Number.isInteger(value))) {
+    fail(`${context}: default must be an integer`);
+  } else if (expected === "boolean" && typeof value !== "boolean") {
+    fail(`${context}: default must be a boolean`);
+  } else if (expected === "string" && typeof value !== "string") {
+    fail(`${context}: default must be a string`);
+  }
+  if (Array.isArray(descriptor.acceptedValues) && !descriptor.acceptedValues.includes(value)) {
+    fail(`${context}: default is not included in acceptedValues`);
+  }
+};
+
 const fail = (message) => {
   console.error(`rStats-CS: ${message}`);
   process.exitCode = 1;
@@ -114,12 +138,14 @@ try {
         if (seenArgumentIds.has(arg.id)) fail(`${entry.spec}: duplicate argument ID ${arg.id} in overload ${index + 1}`);
         seenArgumentIds.add(arg.id);
         if (!typeIds.has(arg.type)) fail(`${entry.spec}: unknown argument type ID: ${arg.type}`);
+        validateDefault(arg, `${entry.spec}: argument "${arg.id}"`);
         const checkOptions = (options, scope) => {
           const optionIds = new Set();
           for (const option of options ?? []) {
             if (optionIds.has(option.id)) fail(`${entry.spec}: duplicate option ID ${option.id} in ${scope}`);
             optionIds.add(option.id);
             if (!typeIds.has(option.type)) fail(`${entry.spec}: unknown option type ID: ${option.type}`);
+            validateDefault(option, `${entry.spec}: option "${option.id}"`);
             if (typeof option.requires === "string" && !argumentIds.has(option.requires)) {
               fail(`${entry.spec}: option "${option.id}" requires unknown argument "${option.requires}" in overload ${overload.id}`);
             }
