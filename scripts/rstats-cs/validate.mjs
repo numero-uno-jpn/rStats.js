@@ -7,13 +7,16 @@
  * command in package.json.
  */
 import { readFile } from "node:fs/promises";
-import { resolve, dirname, join } from "node:path";
+import { resolve, dirname, join, relative, isAbsolute, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "../../spec/rstats-cs");
 const readJson = async (relativePath) => {
   const fullPath = resolve(root, relativePath);
-  if (!fullPath.startsWith(root + "/")) throw new Error(`Path escapes spec root: ${relativePath}`);
+  const fromRoot = relative(root, fullPath);
+  if (fromRoot === ".." || fromRoot.startsWith(`..${sep}`) || isAbsolute(fromRoot)) {
+    throw new Error(`Path escapes spec root: ${relativePath}`);
+  }
   return JSON.parse(await readFile(fullPath, "utf8"));
 };
 
