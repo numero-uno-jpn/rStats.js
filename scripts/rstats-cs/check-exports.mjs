@@ -197,7 +197,12 @@ function matchesCommonType(type, typeId, active = new Set()) {
     if (properties.some((property) => !definition.fields.some((field) => field.id === property.getName()))) return false;
     return true;
   }
-  if (definition.kind !== "semantic" || !Array.isArray(definition.variants)) return null;
+  if (definition.kind !== "semantic") return null;
+  if (Array.isArray(definition.acceptedValues)) {
+    const values = stringLiteralSet(type);
+    if (values) return definition.acceptedValues.every((value) => values.has(value));
+  }
+  if (!Array.isArray(definition.variants)) return null;
 
   const nextActive = new Set(active);
   nextActive.add(typeId);
