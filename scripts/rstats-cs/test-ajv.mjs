@@ -188,6 +188,42 @@ try {
         console.log("PASS function: rejects unsupported error condition kinds");
       }
 
+      const invalidVerification = JSON.parse(await readFile(validData, "utf8"));
+      invalidVerification.verification = { tests: "test/ttest.test.ts" };
+      const invalidVerificationPath = join(temporaryDirectory, "function.invalid-verification.json");
+      await writeFile(invalidVerificationPath, JSON.stringify(invalidVerification, null, 2) + "\\n");
+      const invalidVerificationResult = validate(schema, invalidVerificationPath);
+      if (invalidVerificationResult.status === 0) {
+        failures += 1;
+        console.error("FAIL function: schema accepted a non-array verification category");
+      } else {
+        console.log("PASS function: rejects non-array verification categories");
+      }
+
+      const duplicateVerification = JSON.parse(await readFile(validData, "utf8"));
+      duplicateVerification.verification = { tests: ["test/ttest.test.ts", "test/ttest.test.ts"] };
+      const duplicateVerificationPath = join(temporaryDirectory, "function.duplicate-verification.json");
+      await writeFile(duplicateVerificationPath, JSON.stringify(duplicateVerification, null, 2) + "\\n");
+      const duplicateVerificationResult = validate(schema, duplicateVerificationPath);
+      if (duplicateVerificationResult.status === 0) {
+        failures += 1;
+        console.error("FAIL function: schema accepted duplicate verification paths");
+      } else {
+        console.log("PASS function: rejects duplicate verification paths");
+      }
+
+      const unknownVerificationCategory = JSON.parse(await readFile(validData, "utf8"));
+      unknownVerificationCategory.verification = { examples: ["test/ttest.test.ts"] };
+      const unknownVerificationPath = join(temporaryDirectory, "function.unknown-verification-category.json");
+      await writeFile(unknownVerificationPath, JSON.stringify(unknownVerificationCategory, null, 2) + "\\n");
+      const unknownVerificationResult = validate(schema, unknownVerificationPath);
+      if (unknownVerificationResult.status === 0) {
+        failures += 1;
+        console.error("FAIL function: schema accepted an unknown verification category");
+      } else {
+        console.log("PASS function: rejects unknown verification categories");
+      }
+
       const overloadConstraint = JSON.parse(await readFile(validData, "utf8"));
       overloadConstraint.contract.overloads[0].constraints = [{
         kind: "range",
