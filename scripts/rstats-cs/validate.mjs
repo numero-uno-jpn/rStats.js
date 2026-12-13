@@ -90,7 +90,10 @@ try {
   }
 
   for (const type of sharedTypes.types) {
-    if (Object.hasOwn(type, "variants")) {
+    if (Object.hasOwn(type, "acceptedValues") && type.kind !== "semantic") {
+      fail(`shared type "${type.id}" may declare acceptedValues only when kind is semantic`);
+    }
+        if (Object.hasOwn(type, "variants")) {
       if (type.kind !== "semantic") {
         fail(`shared type "${type.id}" may declare variants only when kind is semantic`);
       } else if (!Array.isArray(type.variants) || type.variants.length < 2) {
