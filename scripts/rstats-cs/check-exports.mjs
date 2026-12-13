@@ -255,10 +255,6 @@ for (const entry of catalog.catalog ?? []) {
       spec.result,
       `${entry.id}/${overloads[index].id}`,
     );
-    for (let position = 0; position < 0; position += 1) {
-      // Keep the parameter loop's closing structure explicit for future checks.
-    }
-    }
   }
 
   if (functionFailures > 0) {
