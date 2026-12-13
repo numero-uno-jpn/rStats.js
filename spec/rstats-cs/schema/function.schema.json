@@ -141,14 +141,7 @@
         "required": {
           "type": "boolean"
         },
-        "default": {
-          "type": [
-            "string",
-            "number",
-            "boolean",
-            "null"
-          ]
-        },
+        "default": {},
         "description": {
           "type": "string"
         },
@@ -169,6 +162,48 @@
           "items": {
             "type": "string"
           }
+        },
+        "options": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/option"
+          }
+        },
+        "forms": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "constraints": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/constraint"
+          }
+        },
+        "conditional": {
+          "type": "string"
+        },
+        "defaultExpression": {
+          "type": "string"
+        },
+        "valueShape": {
+          "type": "string"
+        },
+        "acceptedTypes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "allowNull": {
+          "type": "boolean"
+        },
+        "allowNaN": {
+          "type": "boolean"
+        },
+        "allowInfinity": {
+          "type": "boolean"
         }
       }
     },
@@ -341,6 +376,9 @@
               },
               "options": {
                 "type": "array"
+              },
+              "enabledWhen": {
+                "type": "string"
               }
             }
           }
@@ -374,6 +412,109 @@
           }
         }
       }
-    }
+    },
+    "option": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "type",
+        "required"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "type": {
+          "type": "string"
+        },
+        "required": {
+          "type": "boolean"
+        },
+        "default": {},
+        "description": {
+          "type": "string"
+        },
+        "acceptedValues": {
+          "type": "array"
+        },
+        "constraints": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/constraint"
+          }
+        },
+        "conditional": {
+          "type": "string"
+        },
+        "gui": {
+          "type": "object"
+        },
+        "allowNull": {
+          "type": "boolean"
+        },
+        "allowNaN": {
+          "type": "boolean"
+        },
+        "allowInfinity": {
+          "type": "boolean"
+        },
+        "valueShape": {
+          "type": "string"
+        },
+        "forms": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "aliases": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "constraint": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "expression",
+        "message"
+      ],
+      "properties": {
+        "kind": {
+          "enum": [
+            "range",
+            "enum",
+            "length",
+            "shape",
+            "relationship",
+            "domain",
+            "missingness",
+            "custom"
+          ]
+        },
+        "expression": {
+          "type": "string"
+        },
+        "message": {
+          "type": "string"
+        },
+        "severity": {
+          "enum": [
+            "error",
+            "warning",
+            "info"
+          ]
+        },
+        "appliesTo": {
+          "type": "string"
+        }
+      }
+    },
+    "overload": {}
   }
 }
