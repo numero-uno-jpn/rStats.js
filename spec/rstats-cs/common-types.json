@@ -122,7 +122,11 @@
     {
       "id": "glm-link",
       "kind": "semantic",
-      "description": "A named generalized linear model link or a power-link object."
+      "description": "A named generalized linear model link or a power-link object.",
+      "variants": [
+        "string",
+        "glm-power-link"
+      ]
     },
     {
       "id": "glm-family-spec",
@@ -198,7 +202,11 @@
     {
       "id": "numeric-vector-or-column-name",
       "kind": "semantic",
-      "description": "Numeric vector parallel to data rows or a string naming a numeric data-frame column."
+      "description": "Numeric vector parallel to data rows or a string naming a numeric data-frame column.",
+      "variants": [
+        "numeric-vector",
+        "string"
+      ]
     },
     {
       "id": "glm-family-name-or-spec",
@@ -258,7 +266,11 @@
     {
       "id": "p-adjust-options-or-method",
       "kind": "semantic",
-      "description": "Either the pAdjust options record or a method name string passed directly."
+      "description": "Either the pAdjust options record or a method name string passed directly.",
+      "variants": [
+        "p-adjust-options",
+        "p-adjust-method"
+      ]
     },
     {
       "id": "count-pair",
@@ -288,6 +300,16 @@
         "number",
         "binomial-test-options"
       ]
+    },
+    {
+      "id": "p-adjust-options",
+      "kind": "record",
+      "description": "Options record for p-value adjustment, containing the method and optional comparison count."
+    },
+    {
+      "id": "glm-power-link",
+      "kind": "record",
+      "description": "Power-link specification object accepted by glm link configuration."
     }
   ]
 }
