@@ -41,7 +41,45 @@
     {
       "id": "t-test-options",
       "kind": "record",
-      "description": "Options accepted by tTest; the complete keys and defaults are recorded in the function contract."
+      "description": "Options accepted by tTest; the complete keys and defaults are recorded in the function contract.",
+      "fields": [
+        {
+          "id": "alternative",
+          "type": "alternative-hypothesis",
+          "required": false,
+          "description": "Alternative hypothesis."
+        },
+        {
+          "id": "mu",
+          "type": "number",
+          "required": false,
+          "description": "Null-hypothesis mean or mean difference."
+        },
+        {
+          "id": "paired",
+          "type": "boolean",
+          "required": false,
+          "description": "Whether samples are paired."
+        },
+        {
+          "id": "varEqual",
+          "type": "boolean",
+          "required": false,
+          "description": "Whether equal variances are assumed."
+        },
+        {
+          "id": "confLevel",
+          "type": "number",
+          "required": false,
+          "description": "Confidence level."
+        },
+        {
+          "id": "naAction",
+          "type": "t-test-na-action",
+          "required": false,
+          "description": "Formula-form missing-row action."
+        }
+      ]
     },
     {
       "id": "numeric-vector-or-t-test-options",
@@ -106,7 +144,27 @@
     {
       "id": "distribution-density-options",
       "kind": "record",
-      "description": "Options for a probability density or mass function, defined by the specific function contract."
+      "description": "Options for a probability density or mass function, defined by the specific function contract.",
+      "fields": [
+        {
+          "id": "mean",
+          "type": "number",
+          "required": false,
+          "description": "Distribution mean."
+        },
+        {
+          "id": "sd",
+          "type": "number",
+          "required": false,
+          "description": "Distribution standard deviation."
+        },
+        {
+          "id": "log",
+          "type": "boolean",
+          "required": false,
+          "description": "Whether to return log density."
+        }
+      ]
     },
     {
       "id": "logical-scalar",
@@ -184,12 +242,130 @@
     {
       "id": "glm-options",
       "kind": "record",
-      "description": "Options for matrix-form glm."
+      "description": "Options for matrix-form glm.",
+      "fields": [
+        {
+          "id": "family",
+          "type": "glm-family-name-or-spec",
+          "required": false,
+          "description": "Error family name or family specification."
+        },
+        {
+          "id": "link",
+          "type": "glm-link",
+          "required": false,
+          "description": "Link name or power-link specification."
+        },
+        {
+          "id": "weights",
+          "type": "numeric-vector",
+          "required": false,
+          "description": "Prior weights."
+        },
+        {
+          "id": "offset",
+          "type": "numeric-vector",
+          "required": false,
+          "description": "Linear predictor offset."
+        },
+        {
+          "id": "start",
+          "type": "sample-vector",
+          "required": false,
+          "description": "Starting coefficients."
+        },
+        {
+          "id": "epsilon",
+          "type": "number",
+          "required": false,
+          "description": "Convergence tolerance."
+        },
+        {
+          "id": "maxit",
+          "type": "integer",
+          "required": false,
+          "description": "Maximum iteration count."
+        },
+        {
+          "id": "intercept",
+          "type": "boolean",
+          "required": false,
+          "description": "Whether to include an intercept."
+        },
+        {
+          "id": "naAction",
+          "type": "na-action",
+          "required": false,
+          "description": "Missing-row action."
+        }
+      ]
     },
     {
       "id": "glm-formula-options",
       "kind": "record",
-      "description": "Options for formula-form glm."
+      "description": "Options for formula-form glm.",
+      "fields": [
+        {
+          "id": "family",
+          "type": "glm-family-name-or-spec",
+          "required": false,
+          "description": "Error family name or family specification."
+        },
+        {
+          "id": "link",
+          "type": "glm-link",
+          "required": false,
+          "description": "Link name or power-link specification."
+        },
+        {
+          "id": "weights",
+          "type": "numeric-vector-or-column-name",
+          "required": false,
+          "description": "Prior weights or numeric column name."
+        },
+        {
+          "id": "offset",
+          "type": "numeric-vector-or-column-name",
+          "required": false,
+          "description": "Offset vector or numeric column name."
+        },
+        {
+          "id": "start",
+          "type": "sample-vector",
+          "required": false,
+          "description": "Starting coefficients."
+        },
+        {
+          "id": "epsilon",
+          "type": "number",
+          "required": false,
+          "description": "Convergence tolerance."
+        },
+        {
+          "id": "maxit",
+          "type": "integer",
+          "required": false,
+          "description": "Maximum iteration count."
+        },
+        {
+          "id": "naAction",
+          "type": "na-action",
+          "required": false,
+          "description": "Missing-row action."
+        },
+        {
+          "id": "contrasts",
+          "type": "factor-contrast-map",
+          "required": false,
+          "description": "Factor contrast definitions."
+        },
+        {
+          "id": "levels",
+          "type": "factor-level-map",
+          "required": false,
+          "description": "Factor levels."
+        }
+      ]
     },
     {
       "id": "glm-result",
@@ -427,6 +603,15 @@
         "mu",
         "mu^2",
         "mu^3"
+      ]
+    },
+    {
+      "id": "t-test-na-action",
+      "kind": "semantic",
+      "description": "Missing-row action for formula-form t-tests: omit or fail.",
+      "acceptedValues": [
+        "omit",
+        "fail"
       ]
     }
   ]
