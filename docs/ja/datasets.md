@@ -1,24 +1,40 @@
 # データセット・カタログ
 
-> **重要：ライセンスについて**  
-> リポジトリのルートにある MIT ライセンスは rStats.js のソフトウェア本体に適用されます。**このリポジトリに収録されたデータファイルに MIT ライセンスが自動的に適用されるわけではありません。** データセットはそれぞれ独立したライセンス・利用条件に従います。コピー、改変、再配布、商用利用は個々のデータセットの条件に従ってください。[データ収録方針](../../datasets/README.md)も参照してください。
+> **ライセンスに関する重要事項：** リポジトリの MIT ライセンスは rStats.js のソフトウェア本体に適用されます。収録データに MIT ライセンスが自動的に適用されるわけではありません。各データセット固有のライセンス・出典・利用条件に従ってください。[データ収録方針](../../datasets/README.md)も参照してください。
+
+**全11種類（実データ7種類＋合成データ4種類）**を収録しています。
+
+## 実データ
 
 | データセット | 規模 | ライセンス | 主な用途 |
 |---|---:|---|---|
-| [Palmer Penguins](../../datasets/real/palmer-penguins/data.csv) | 344行 × 8列 | CC0 1.0 | 記述統計、欠損値、相関、群間比較、ANOVA、回帰、PCA、クラスタリング |
-| [Iris](../../datasets/real/iris/data.csv) | 150行 × 5列 | CC BY 4.0 | 記述統計、相関、ANOVA、MANOVA、PCA、判別分析、クラスタリング |
-| [Wine Quality](../../datasets/real/wine-quality/data.csv) | 6,497行 × 13列 | CC BY 4.0 | 回帰、順序尺度アウトカム、群間比較、外れ値、モデル診断 |
+| [Palmer Penguins](../../datasets/real/palmer-penguins/data.csv) | 344行 × 8列 | CC0 1.0 | 記述統計、群間比較、回帰、PCA、クラスタリング |
+| [Iris](../../datasets/real/iris/data.csv) | 150行 × 5列 | CC BY 4.0 | ANOVA、MANOVA、PCA、判別分析 |
+| [Wine Quality](../../datasets/real/wine-quality/data.csv) | 6,497行 × 13列 | CC BY 4.0 | 回帰、順序尺度、群間比較、モデル診断 |
 | [Student Performance](../../datasets/real/student-performance/data.csv) | 649行 × 33列 | CC BY 4.0 | 重回帰、ANOVA、交互作用、カテゴリ解析 |
-| [Bank Marketing](../../datasets/real/bank-marketing/data.csv) | 45,211行 × 17列 | CC BY 4.0 | クロス集計、カイ二乗検定、ロジスティック回帰、ROC/AUC、クラス不均衡 |
+| [Bank Marketing](../../datasets/real/bank-marketing/data.csv) | 45,211行 × 17列 | CC BY 4.0 | クロス集計、カイ二乗、ロジスティック回帰、ROC/AUC |
+| [Air Quality](../../datasets/real/air-quality/data.csv) | 9,358行 × 15列 | CC BY 4.0 | 時系列、トレンド、自己相関、欠損値解析 |
+| [Breast Cancer Wisconsin (Diagnostic)](../../datasets/real/breast-cancer-wisconsin-diagnostic/data.csv) | 569行 × 32列 | CC BY 4.0 | 分類、ロジスティック回帰、ROC/AUC、感度・特異度 |
+
+## 合成データ（検証用）
+
+[合成データ生成スクリプト](../../scripts/generate-synthetic-datasets.py)で固定乱数シードから再生成できます。4種類とも CC0 1.0 で公開し、生成条件・真のパラメータ・利用上の注意を各メタデータと NOTICE に記録しています。
+
+| データセット | 規模 | 主な用途 |
+|---|---:|---|
+| [Synthetic survival cohort](../../datasets/synthetic/survival-cohort/data.csv) | 800行 × 6列 | Kaplan–Meier、Log-rank、Cox回帰、打ち切り |
+| [Synthetic longitudinal mixed-model data](../../datasets/synthetic/longitudinal-mixed/data.csv) | カタログ参照 | 反復測定、ランダム切片・傾き、群×時間交互作用 |
+| [Synthetic binary-outcome meta-analysis](../../datasets/synthetic/meta-analysis/data.csv) | 40研究 × 7列 | 固定効果・ランダム効果、異質性、予測区間、Forest plot |
+| [Synthetic numerical stress-test data](../../datasets/synthetic/numerical-stress/data.csv) | 256行 × 8列 | 欠損、外れ値、多重共線性、ランク判定、極端な尺度 |
 
 ## データセットごとの注意点
 
-- **Palmer Penguins：** 3種のペンギンに関する観察データです。無作為化実験ではありません。
-- **Iris：** UCI の公式 CSV に含まれる列名と観測値を保持しています。
-- **Wine Quality：** 赤・白の計6,497標本を含み、元データの `color` 列で区別できます。品質スコアは順序尺度としての性質を持ちます。
-- **Student Performance：** UCI の公式 CSV はポルトガル語科目の649標本です。数学科目の別ファイルと混同しないでください。G1・G2 を使って G3 を予測する場合は、予測時点に応じた情報漏洩に注意してください。
-- **Bank Marketing：** 45,211行の全データを収録しています。観察データであり、予測上の関連を因果効果と解釈しないでください。UCI の欠損表現 `NaN` は保持しています。
+- **Air Quality：** センサー測定値の欠損を `-200` で表しています。数値解析の前に欠損値へ変換してください。時系列を構成する際は日付・時刻を保持してください。
+- **Breast Cancer Wisconsin (Diagnostic)：** 穿刺吸引細胞診画像から抽出された特徴量と診断ラベルを持つ歴史的データです。統計教育・手法検証専用であり、実際の診断や患者管理には使用できません。
+- **Student Performance：** 収録した UCI 公式 CSV はポルトガル語科目の649標本です。G1・G2 から G3 を予測する場合は、予測時点に応じた情報漏洩に注意してください。
+- **Bank Marketing：** 観察データであり、予測上の関連を因果効果と解釈しないでください。
+- **合成データ：** 既知の生成パラメータはシミュレーション検証に利用できますが、有限標本での推定値が真値と一致するわけではありません。現実の母集団を再現するモデルではありません。
 
-各データセットのディレクトリに `metadata.json` と `NOTICE.md` を置き、出典、DOI、ライセンス、加工内容、チェックサムを記録しています。UCI の4データは CC BY 4.0、Palmer Penguins は CC0 1.0 です。いずれのデータにもリポジトリの MIT ライセンスを適用していません。
+実データ7種類の内訳は CC0 1.0 が1種類、CC BY 4.0 が6種類です。合成データ4種類は CC0 1.0 です。いずれのデータにもリポジトリの MIT ライセンスを適用していません。
 
-[英語版カタログ](../datasets.md)と[候補調査・整備記録](dataset-catalog-research.md)も参照してください。
+[英語版カタログ](../datasets.md)、[データ収録方針](../../datasets/README.md)、[候補調査・整備記録](dataset-catalog-research.md)も参照してください。
