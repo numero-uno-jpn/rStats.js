@@ -70,16 +70,25 @@ try {
     }
     for (const [index, overload] of (spec.contract?.overloads ?? []).entries()) {
       const positions = new Set();
+      const argumentIds = new Set();
       for (const arg of overload.arguments ?? []) {
         if (positions.has(arg.position)) fail(`${entry.spec}: duplicate argument position ${arg.position} in overload ${index + 1}`);
         positions.add(arg.position);
+        if (argumentIds.has(arg.id)) fail(`${entry.spec}: duplicate argument ID ${arg.id} in overload ${index + 1}`);
+        argumentIds.add(arg.id);
         if (!typeIds.has(arg.type)) fail(`${entry.spec}: unknown argument type ID: ${arg.type}`);
-        for (const property of Object.values(arg.properties ?? {})) {
-          if (property.type && !typeIds.has(property.type)) fail(`${entry.spec}: unknown option type ID: ${property.type}`);
+        const optionIds = new Set();
+        for (const option of arg.options ?? []) {
+          if (optionIds.has(option.id)) fail(`${entry.spec}: duplicate option ID ${option.id} in argument ${arg.id}`);
+          optionIds.add(option.id);
+          if (!typeIds.has(option.type)) fail(`${entry.spec}: unknown option type ID: ${option.type}`);
         }
       }
     }
+    const resultIds = new Set();
     for (const field of spec.result?.fields ?? []) {
+      if (resultIds.has(field.id)) fail(`${entry.spec}: duplicate result field ID: ${field.id}`);
+      resultIds.add(field.id);
       if (!typeIds.has(field.type)) fail(`${entry.spec}: unknown result field type ID: ${field.type}`);
     }
   }
