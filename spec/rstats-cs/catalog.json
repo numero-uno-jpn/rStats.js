@@ -21,6 +21,13 @@
       "area": "generalized-linear-models",
       "spec": "functions/models/glm.json",
       "status": "draft"
+    },
+    {
+      "id": "rstats.hypothesis.p-adjust",
+      "name": "pAdjust",
+      "area": "hypothesis-tests",
+      "spec": "functions/hypothesis-tests/p-adjust.json",
+      "status": "draft"
     }
   ]
 }
