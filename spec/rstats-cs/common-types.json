@@ -2722,6 +2722,31 @@
           "description": "Interpret or return probabilities on the natural-log scale; default false."
         }
       ]
+    },
+    {
+      "id": "t-tail-options",
+      "kind": "record",
+      "description": "Tail, log-probability, and optional noncentrality parameter for Student t distribution probability and quantile functions.",
+      "fields": [
+        {
+          "id": "lowerTail",
+          "type": "boolean",
+          "required": false,
+          "description": "Use the lower tail when true; use the upper tail when false."
+        },
+        {
+          "id": "logP",
+          "type": "boolean",
+          "required": false,
+          "description": "Interpret input or return output probabilities on the natural-log scale."
+        },
+        {
+          "id": "ncp",
+          "type": "number",
+          "required": false,
+          "description": "Noncentrality parameter; omitted or zero selects the central Student t distribution."
+        }
+      ]
     }
   ]
 }
