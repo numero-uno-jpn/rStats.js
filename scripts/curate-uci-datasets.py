@@ -154,15 +154,18 @@ write_record("iris", "Iris", "real/iris/data.csv", iris_rows, iris_header, "iris
 # Wine Quality: combine the red and white source tables and add an explicit type column.
 wine_header = None
 wine_rows = []
+wine_source_payload = []
 for color, filename in [("red", "winequality-red.csv"), ("white", "winequality-white.csv")]:
     raw = member(archives["wine"], filename)
     SOURCE_HASHES[("wine", filename)] = digest(raw)
+    wine_source_payload.append(raw)
     header, rows = parse_csv(raw, delimiter=";")
     if wine_header is None:
         wine_header = header
     elif header != wine_header:
         raise RuntimeError("Wine Quality source schemas differ")
     wine_rows.extend([[color] + row for row in rows])
+SOURCE_HASHES[("wine", "winequality-red.csv + winequality-white.csv")] = digest(b"\0".join(wine_source_payload))
 wine_header = ["wine_type"] + wine_header
 if len(wine_rows) != 6497:
     raise RuntimeError("Unexpected Wine Quality row count")
