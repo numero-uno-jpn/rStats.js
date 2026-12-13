@@ -797,3 +797,11 @@ GLM result contract には TypeScript の公開 result interface に存在する
 また、checker は `overload == name` 以外の `conditional` を無条件として誤処理しない。未対応条件は評価せず、その field の自動照合をスキップする。条件式の意味を推測して誤検出するよりも、未対応範囲を明示する方針とした。Ajv 回帰プローブには result field の `required` が boolean 以外なら拒否するケースを追加した。
 
 未実行検証のまま。最終一括検証まで Actions は起動しない。
+
+### A.31 実装内に直接記述された option default の照合
+
+TypeScript Compiler API checker に、実装関数本体から直接読み取れる literal default の抽出を追加した。現段階で対象とするのは、`options` の object destructuring default と、`options.name ?? literal` の形である。文字列・数値・真偽値・null、および符号付き数値 literal を扱い、仕様書の `default` と値を比較する。実装側に直接 default があるのに仕様書が省略している場合も不一致とする。
+
+helper function 内で与えられる default、関数呼び出しの戻り値、条件式や計算式による default は推測しない。複数の異なる literal default が同じ option に現れる場合も曖昧として照合対象から外す。これは意図的な保守性であり、未解析の helper semantics を統計計算や独自ロジックで再現しない。既存の dnorm の destructuring default と tTest の直接指定 default のうち抽出可能な項目が対象となる。
+
+この checker はソースを静的に読むだけで、実行も統計計算も行わない。未実行検証のまま、最終一括検証まで Actions は起動しない。
