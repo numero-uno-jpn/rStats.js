@@ -1085,3 +1085,8 @@ shared type registry の cross-file invariant を回帰テストできるよう�
 option descriptor の acceptedValues も、参照する共通 semantic type の acceptedValues と照合するようにした。semantic union の場合は variants をたどり、有限 domain を持つ variant が一つあれば、その canonical value list と option descriptor が一致することを確認する。glm family name のように string と record の両方を持つ union も扱う。string 型全体など registry に有限 domain がない場合は推測しない。
 
 bootstrap mutation suite に domain の一部を欠落させる mutation を追加し、function contract と shared semantic type の不一致を検出する構成にした。
+### A.72 shared type / function contract の最終静的照合
+
+現行 registry と6つの function spec を横断し、共通 type ID の解決、vector/matrix elementType、固定長 vector、record field 参照、semantic variant、循環の有無を再確認した。さらに option descriptor と record fields の type / requiredness を48項目、finite semantic domain と option acceptedValues の一致を12項目照合し、不一致は見つからなかった。
+
+この照合は取得した GitHub 文書を対象にした静的チェックである。bootstrap mutation suite、Ajv、TypeScript Compiler API checker、Vitest、CI はまだ実行していない。
