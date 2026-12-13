@@ -119,7 +119,7 @@ for (const expression of [
   "not (value < 0 or value == 0)",
   "allNonNegativeFinite(value)",
   'family == "binomial" or family == "poisson"',
-]) parseExpression(expression);
+]) validateConstraintExpression(expression);
 
 function validateConstraintExpression(source) {
   parseExpression(source);
