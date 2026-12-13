@@ -62,7 +62,7 @@ The GitHub Actions workflow runs both scripts and commits updated data and prove
 - Real-world datasets are observational or historical records; predictive associations are not automatically causal effects.
 - Metro Interstate Traffic Volume uses the source sentinel `-200` for missing sensor values. Recode it to missing before analyses that require numeric measurements.
 - Breast Cancer Wisconsin (Diagnostic) is a historical educational classification dataset, not a clinical decision tool. It must not be used to diagnose or manage patients.
-- Synthetic datasets are deliberately simplified method-validation fixtures. Their true parameters are useful for simulation checks but do not represent real populations or trials.
+- Synthetic datasets are deliberately simplified method-validation fixtures. Their true parameters are useful for simulation checks but do not represent real populations or trials. The synthetic Air Quality series is a newly generated teaching fixture, not a reconstruction of the excluded UCI Air Quality data; its known OLS coefficients are checked by `scripts/verify-synthetic-datasets.py`.
 - Numerical-stress columns are intentionally ill-conditioned or on extreme scales; do not blindly combine every column into a single model.
 
 See the [English catalog](../docs/datasets.md), [Japanese catalog](../docs/ja/datasets.md), and [curation research notes](../docs/ja/dataset-catalog-research.md).
