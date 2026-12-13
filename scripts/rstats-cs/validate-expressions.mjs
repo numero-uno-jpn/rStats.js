@@ -22,7 +22,7 @@ function tokenize(source) {
       /^[A-Za-z_][A-Za-z0-9_]*/.exec(rest) ??
       /^(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?/.exec(rest) ??
       /^(?:"(?:[^"\\]|\\.)*"|'(?:[^'\\]|\\.)*')/.exec(rest) ??
-      /^[(),]/.exec(rest);
+      /^[(),+\\-]/.exec(rest);
     if (!match) throw new Error(\`unexpected token at offset \${offset}\`);
     tokens.push(match[0]);
     offset += match[0].length;
@@ -48,6 +48,12 @@ function parseExpression(source) {
       take();
       disjunction();
       expect(")");
+      return;
+    }
+    if (peek() === "+" || peek() === "-") {
+      take();
+      if (!peek() || !/^(?:\\d|\\.)/.test(peek())) throw new Error("unary sign must precede a numeric literal");
+      take();
       return;
     }
     if (peek() === "true" || peek() === "false" || peek() === "null") { take(); return; }
@@ -100,6 +106,7 @@ for (const expression of invalidExamples) {
 }
 for (const expression of [
   "value >= 0",
+  "value > -1.25e-3",
   "isFinite(value) and value > 0",
   "not (value < 0 or value == 0)",
   "allNonNegativeFinite(value)",
