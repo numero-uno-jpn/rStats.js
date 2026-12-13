@@ -203,6 +203,27 @@
       "area": "distributions",
       "spec": "functions/distributions/dt.json",
       "status": "draft"
+    },
+    {
+      "id": "rstats.distribution.dgamma",
+      "name": "dgamma",
+      "area": "distributions",
+      "spec": "functions/distributions/dgamma.json",
+      "status": "draft"
+    },
+    {
+      "id": "rstats.distribution.pgamma",
+      "name": "pgamma",
+      "area": "distributions",
+      "spec": "functions/distributions/pgamma.json",
+      "status": "draft"
+    },
+    {
+      "id": "rstats.distribution.qgamma",
+      "name": "qgamma",
+      "area": "distributions",
+      "spec": "functions/distributions/qgamma.json",
+      "status": "draft"
     }
   ]
 }
