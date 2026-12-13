@@ -115,8 +115,7 @@ try {
       for (const arg of overload.arguments ?? []) {
         validControlArguments.add(arg.id);
         if (arg.id === "options") {
-          const optionList = arg.options ?? Object.entries(arg.properties ?? {}).map(([id, value]) => ({ id, ...value }));
-          addControlOptions(optionList);
+          addControlOptions(arg.options);
         }
       }
     }
