@@ -1120,3 +1120,8 @@ shared registry の mutation tests が最後の mutation 状態を残したま�
 function contract mutation 用の一時 JSON を書き出す際、改行エスケープが二重になって JSON の末尾に文字列 `\\n` が残る問題を修正した。JSON.stringify の出力に通常の改行を一つ付ける形に統一し、診断メッセージの改行も修正した。
 
 これにより option type / requiredness / acceptedValues の drift tests が、JSON parse error ではなく意図した validator invariant を検査する。
+### A.79 shared record に存在しない option ID の mutation coverage
+
+function contract が shared record に存在しない option ID を追加した場合の拒否テストを追加した。これにより type / requiredness / acceptedValues の不一致だけでなく、共通 record のフィールド名と function contract の option ID の不一致も検出対象になった。
+
+option descriptor の部分集合は引き続き許容し、宣言された option が shared record の field と一致することを検査する。
