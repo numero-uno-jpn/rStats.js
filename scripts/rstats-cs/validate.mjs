@@ -309,6 +309,9 @@ try {
     const overloadIds = new Set();
     for (const [index, overload] of (spec.contract?.overloads ?? []).entries()) {
       if (!overload.id) fail(`${entry.spec}: overload ${index + 1} is missing an ID`);
+      if (overload.resultType !== undefined && !typeIds.has(overload.resultType)) {
+        fail(`${entry.spec}: overload "${overload.id}" references unknown result type ID: ${overload.resultType}`);
+      }
       if (overloadIds.has(overload.id)) fail(`${entry.spec}: duplicate overload ID ${overload.id}`);
       overloadIds.add(overload.id);
       const positions = new Set();
