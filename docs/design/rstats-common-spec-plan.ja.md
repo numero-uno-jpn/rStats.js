@@ -1050,3 +1050,8 @@ constraint が取得できない場合は従来どおり未判定として扱い
 optional parameter や optional record field は TypeScript 上で undefined を含む union として現れる。record checker と matrix checker が union 全体を単一 object / array として扱わないよう、nullish constituent を除いた各実体型を個別に検査するようにした。semantic union の acceptedValues 判定は literal union 全体を必要とするため、そちらの既存経路は維持し、record / matrix の形状判定に限定して union を展開する。
 
 これにより tTest / pAdjust / binomTest / glm / dnorm の optional options を含む宣言を、undefined の存在だけで誤って拒否しない。
+### A.65 option metadata の optional default と overload 共通 interface の整合
+
+function contract の option descriptor で required が省略された場合は optional と解釈するよう、TypeScript checker の requiredness 比較を修正した。また、複数 overload が同じ options interface を共有しながら overload ごとに有効な option subset を記述する場合、別 overload で宣言済みの property を未文書化 property と誤判定しないようにした。tTest の formula form における paired 指定は、既存の error condition により拒否される挙動を維持する。
+
+tTest の naAction を string から専用 semantic type t-test-na-action に変更し、omit / fail の有限 domain を共通型 registry と揃えた。
