@@ -6,7 +6,7 @@
  * Full Draft 2020-12 validation will be added with an explicitly adopted dependency.
  */
 import { readFile } from "node:fs/promises";
-import { resolve, dirname, join, normalize } from "node:path";
+import { resolve, dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "../../spec/rstats-cs");
@@ -25,6 +25,17 @@ try {
   const catalog = await readJson("catalog.json");
   if (catalog.formatVersion !== "0.1.0" || !Array.isArray(catalog.catalog)) {
     throw new Error("catalog.json must declare formatVersion 0.1.0 and a catalog array");
+  }
+
+  const sharedTypes = await readJson("common-types.json");
+  if (sharedTypes.formatVersion !== catalog.formatVersion || !Array.isArray(sharedTypes.types)) {
+    throw new Error("common-types.json must declare the catalogue formatVersion and a types array");
+  }
+  const typeIds = new Set();
+  for (const type of sharedTypes.types) {
+    if (!type.id || !type.kind || !type.description) fail("shared type is missing id, kind, or description");
+    if (typeIds.has(type.id)) fail(`duplicate shared type ID: ${type.id}`);
+    typeIds.add(type.id);
   }
 
   const ids = new Set();
@@ -62,7 +73,14 @@ try {
       for (const arg of overload.arguments ?? []) {
         if (positions.has(arg.position)) fail(`${entry.spec}: duplicate argument position ${arg.position} in overload ${index + 1}`);
         positions.add(arg.position);
+        if (!typeIds.has(arg.type)) fail(`${entry.spec}: unknown argument type ID: ${arg.type}`);
+        for (const property of Object.values(arg.properties ?? {})) {
+          if (property.type && !typeIds.has(property.type)) fail(`${entry.spec}: unknown option type ID: ${property.type}`);
+        }
       }
+    }
+    for (const field of spec.result?.fields ?? []) {
+      if (!typeIds.has(field.type)) fail(`${entry.spec}: unknown result field type ID: ${field.type}`);
     }
   }
 
