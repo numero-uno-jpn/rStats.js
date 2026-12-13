@@ -126,6 +126,18 @@ try {
       } else {
         console.log("PASS function: rejects non-string accepted-value entries");
       }
+
+      const unknownErrorField = JSON.parse(await readFile(validData, "utf8"));
+      unknownErrorField.errors.conditions[0].__undocumented = true;
+      const unknownErrorPath = join(temporaryDirectory, "function.invalid-error-field.json");
+      await writeFile(unknownErrorPath, JSON.stringify(unknownErrorField, null, 2) + "\n");
+      const unknownErrorResult = validate(schema, unknownErrorPath);
+      if (unknownErrorResult.status === 0) {
+        failures += 1;
+        console.error("FAIL function: schema accepted an undocumented error-condition property");
+      } else {
+        console.log("PASS function: rejects undocumented error-condition properties");
+      }
     }
   }
 } finally {
