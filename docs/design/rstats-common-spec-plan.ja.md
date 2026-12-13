@@ -955,3 +955,10 @@ TypeScript API checker の vector / matrix 要素型対応表をコード内の�
 共通型 registry の semantic 型のうち、既存の説明から構成要素が明確な10型に `variants` を追加した。numeric vector と options record の union、scalar と vector の union、matrix と vector の union、GLM family name と family specification、integer count と count pair などを共通型 ID の参照として表現する。
 
 JSON Schema は `variants` を semantic kind に限定し、2件以上の一意な文字列 ID を要求する。bootstrap validator は各参照先の registry 登録を確認する。Ajv regression probe は schema 単体で検査できる variant 数の下限を対象とし、他ファイル参照の解決は bootstrap 側の責務として分離する。variant に列挙値・undefined・null・関数固有の条件を含む semantic type は無理に分解せず、既存の自然言語 description を維持する。variant の記述は意味の完全な機械化ではなく、共通型同士で構成される部分の参照可能化である。
+
+
+### A.52 semantic variant graph の循環検出
+
+semantic type の `variants` 参照を有向グラフとして扱い、semantic type 間の循環参照を bootstrap validator で拒否するようにした。参照先の存在確認だけでは、自己参照や複数型を経由した再帰 union が通過し、後続の仕様解釈や型展開を停止できなくなる可能性があるためである。
+
+DFS の visiting / visited 状態で循環を検出し、検出時は参照経路をエラーに含める。現在の registry に循環は存在しない。これは仕様メタデータの健全性検査であり、型展開や統計計算は行わない。
