@@ -736,3 +736,14 @@ TypeScript Compiler API チェッカーを拡張し、TypeScript 側の型が有
 ### A.18 ネストした受理値集合の照合
 
 ネストした option record 内の `acceptedValues` も、TypeScript の有限文字列リテラル union と照合するようにした。これにより GLM family specification の variance など、入れ子になった設定値の集合も契約と型宣言の間で検出できる。広い string 型や複数の異なる構造を持つ union は引き続き推測せずスキップする。
+
+### A.19 カタログ・UI参照の整合性
+
+bootstrap validator に以下の横断検査を追加した。
+
+- カタログの関数名と仕様書の `function.name` が一致すること。
+- overload ID が仕様書内で一意であること。
+- 引数 position が配列順と一致し、1 から連続していること。
+- UI control の `argument` が実在する引数または option（`options.foo` 形式を含む）を参照すること。ネストした option も参照候補に含める。
+
+これらは宣言的な仕様データの整合性検査であり、実行時コードや統計計算には介入しない。
