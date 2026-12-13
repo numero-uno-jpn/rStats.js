@@ -84,6 +84,27 @@
       "area": "descriptive",
       "spec": "functions/descriptive/range.json",
       "status": "draft"
+    },
+    {
+      "id": "rstats.descriptive.prod",
+      "name": "prod",
+      "area": "descriptive",
+      "spec": "functions/descriptive/prod.json",
+      "status": "draft"
+    },
+    {
+      "id": "rstats.descriptive.cumsum",
+      "name": "cumsum",
+      "area": "descriptive",
+      "spec": "functions/descriptive/cumsum.json",
+      "status": "draft"
+    },
+    {
+      "id": "rstats.descriptive.diff",
+      "name": "diff",
+      "area": "descriptive",
+      "spec": "functions/descriptive/diff.json",
+      "status": "draft"
     }
   ]
 }
