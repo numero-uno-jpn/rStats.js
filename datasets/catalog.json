@@ -158,6 +158,19 @@
       "origin": "synthetic",
       "metadata": "synthetic/numerical-stress/metadata.json",
       "notice": "synthetic/numerical-stress/NOTICE.md"
+    },
+    {
+      "id": "air-quality-timeseries",
+      "name": "Synthetic Air Quality hourly time series",
+      "file": "synthetic/air-quality-timeseries/data.csv",
+      "format": "csv",
+      "rows": 9358,
+      "columns": 15,
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "origin": "synthetic",
+      "metadata": "synthetic/air-quality-timeseries/metadata.json",
+      "notice": "synthetic/air-quality-timeseries/NOTICE.md"
     }
   ]
 }

@@ -6,7 +6,7 @@
 - Download: https://archive.ics.uci.edu/static/public/17/data.csv
 - Source file: `data.csv`
 - Source CSV SHA-256: `3487b754ff02c93cdc8a18afafe223961d9cfbfdb932e57483e52581042767d7`
-- Retrieved: 2026-12-13T14:50:28+00:00
+- Retrieved: 2026-12-13T15:07:38+00:00
 - Local CSV SHA-256: `60c26b254a205a17d247467379303779d6febe06bf5684b1f4a403a4573de151`
 
 ## Attribution
