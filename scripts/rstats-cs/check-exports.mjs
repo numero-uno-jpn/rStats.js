@@ -203,6 +203,11 @@ function matchesCommonType(type, typeId, active = new Set()) {
     return expected ? optionTypeCategory(type) === expected : null;
   }
   if (definition.kind === "vector") {
+    if (definition.itemType) {
+      if (!checker.isArrayType(type) && !checker.isTupleType(type)) return false;
+      const item = checker.getTypeArguments(type)[0];
+      return item ? matchesCommonType(item, definition.itemType, active) : null;
+    }
     const expected = vectorElementCategories.get(typeId);
     return expected ? vectorMemberMatches(type, expected, definition.length) : null;
   }
@@ -216,6 +221,10 @@ function matchesCommonType(type, typeId, active = new Set()) {
   }
   if (definition.kind === "table") {
     return tableMemberMatches(type);
+  }
+  if (definition.kind === "map") {
+    const valueType = checker.getIndexTypeOfType(type, ts.IndexKind.String);
+    return valueType ? matchesCommonType(valueType, definition.valueType, active) : null;
   }
   if (definition.kind === "record" && Array.isArray(definition.fields)) {
     if ((type.flags & ts.TypeFlags.Union) !== 0) {
@@ -268,7 +277,7 @@ let unverifiedShapeChecks = 0;
 
 function checkDeclaredShape(type, typeId, context) {
   const definition = commonTypeById.get(typeId);
-  if (!definition || !["vector", "matrix", "table", "formula", "record", "semantic"].includes(definition.kind)) return 0;
+  if (!definition || !["vector", "matrix", "table", "map", "formula", "record", "semantic"].includes(definition.kind)) return 0;
   const matches = matchesCommonType(type, typeId);
   if (matches === true) return 0;
   if (matches === null) {
