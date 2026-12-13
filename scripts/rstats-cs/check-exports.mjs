@@ -180,6 +180,19 @@ function matchesCommonType(type, typeId, active = new Set()) {
     const expected = matrixElementCategories.get(typeId);
     return expected ? matrixMemberMatches(type, expected) : null;
   }
+  if (definition.kind === "record" && Array.isArray(definition.fields)) {
+    const properties = checker.getPropertiesOfType(type);
+    const actualByName = new Map(properties.map((property) => [property.getName(), property]));
+    for (const field of definition.fields) {
+      const property = actualByName.get(field.id);
+      if (!property || ((property.flags & ts.SymbolFlags.Optional) === 0) !== field.required) return false;
+      const declaration = property.valueDeclaration ?? property.declarations?.[0];
+      const propertyType = checker.getTypeOfSymbolAtLocation(property, declaration ?? type.symbol?.valueDeclaration);
+      if (matchesCommonType(propertyType, field.type, active) === false) return false;
+    }
+    if (properties.some((property) => !definition.fields.some((field) => field.id === property.getName()))) return false;
+    return true;
+  }
   if (definition.kind !== "semantic" || !Array.isArray(definition.variants)) return null;
 
   const nextActive = new Set(active);
