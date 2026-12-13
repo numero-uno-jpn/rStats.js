@@ -6,6 +6,7 @@ on:
       - docs/dataset-catalog-initial
     paths:
       - scripts/curate-uci-datasets.py
+      - scripts/generate-synthetic-datasets.py
       - .github/workflows/curate-uci-datasets.yml
 
 permissions:
@@ -23,6 +24,8 @@ jobs:
           python-version: "3.12"
       - name: Download, validate, and curate UCI datasets
         run: python scripts/curate-uci-datasets.py
+      - name: Generate deterministic synthetic validation datasets
+        run: python scripts/generate-synthetic-datasets.py
       - name: Commit curated data and provenance
         run: |
           git config user.name "github-actions[bot]"
