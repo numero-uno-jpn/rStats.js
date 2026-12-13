@@ -214,7 +214,10 @@ function matchesCommonType(type, typeId, active = new Set()) {
       }
       if (!checker.isArrayType(type) && !checker.isTupleType(type)) return false;
       const item = checker.getTypeArguments(type)[0];
-      return item ? matchesCommonType(item, definition.itemType, active) : null;
+      if (!item) return null;
+      const nextActive = new Set(active);
+      nextActive.add(typeId);
+      return matchesCommonType(item, definition.itemType, nextActive);
     }
     const expected = vectorElementCategories.get(typeId);
     return expected ? vectorMemberMatches(type, expected, definition.length) : null;
@@ -244,13 +247,18 @@ function matchesCommonType(type, typeId, active = new Set()) {
       return results.includes(false) ? false : results.includes(null) ? null : true;
     }
     const valueType = checker.getIndexTypeOfType(type, ts.IndexKind.String);
-    return valueType ? matchesCommonType(valueType, definition.valueType, active) : null;
+    if (!valueType) return null;
+    const nextActive = new Set(active);
+    nextActive.add(typeId);
+    return matchesCommonType(valueType, definition.valueType, nextActive);
   }
   if (definition.kind === "record" && Array.isArray(definition.fields)) {
     if ((type.flags & ts.TypeFlags.Union) !== 0) {
       const constituents = type.types.filter((member) => (member.flags & (ts.TypeFlags.Undefined | ts.TypeFlags.Null | ts.TypeFlags.Void)) === 0);
       return constituents.length > 0 && constituents.every((member) => matchesCommonType(member, typeId, active));
     }
+    const nextActive = new Set(active);
+    nextActive.add(typeId);
     const properties = checker.getPropertiesOfType(type);
     const actualByName = new Map(properties.map((property) => [property.getName(), property]));
     let hasUnverifiedField = false;
@@ -259,7 +267,7 @@ function matchesCommonType(type, typeId, active = new Set()) {
       if (!property || ((property.flags & ts.SymbolFlags.Optional) === 0) !== field.required) return false;
       const declaration = property.valueDeclaration ?? property.declarations?.[0];
       const propertyType = checker.getTypeOfSymbolAtLocation(property, declaration ?? type.symbol?.valueDeclaration);
-      const fieldMatch = matchesCommonType(propertyType, field.type, active);
+      const fieldMatch = matchesCommonType(propertyType, field.type, nextActive);
       if (fieldMatch === false) return false;
       if (fieldMatch === null) hasUnverifiedField = true;
     }
