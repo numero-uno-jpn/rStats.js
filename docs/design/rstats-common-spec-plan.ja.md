@@ -916,3 +916,13 @@ catalog に登録された5仕様を Git tree と照合した。各 specificatio
 参照している common type ID はすべて registry に定義され、verification の test / fixture / oracle path もすべて
 repository 内に存在することを静的に確認した。これは JSON Schema・TypeScript checker・Vitest・R oracle の実行結果ではない。
 GitHub Actions とローカルのテスト実行は引き続き保留し、統計計算コードには変更を加えていない。
+
+
+### A.47 binomTest の第6仕様追加
+
+exact binomial test の `binomTest` を第6 draft contract として追加した。scalar success count + trial count と
+`[successes, failures]` pair の2形式、第二引数への options 配置、count の整数・範囲条件、帰無確率と
+alternative / confidence level、probability-ordering による両側 p 値、Clopper-Pearson 区間を記録した。
+
+既存の `test/htest-basic.test.ts`、`test/fixtures/binomTest.json`、fuzz および退化ケースの R oracle を
+verification metadata に登録し、共通型 registry と catalog を更新した。新しい数値期待値や計算コードは作成していない。
