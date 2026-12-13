@@ -65,6 +65,86 @@
       "id": "string-or-string-vector",
       "kind": "semantic",
       "description": "A single estimate label or multiple labels corresponding to vector estimates."
+    },
+    {
+      "id": "numeric-input",
+      "kind": "semantic",
+      "description": "A numeric scalar or one-dimensional numeric vector accepted by a vectorized distribution function."
+    },
+    {
+      "id": "numeric-result",
+      "kind": "semantic",
+      "description": "A numeric scalar or a one-dimensional numeric result whose container shape and typed-array representation follow the input."
+    },
+    {
+      "id": "distribution-density-options",
+      "kind": "record",
+      "description": "Options for a probability density or mass function, defined by the specific function contract."
+    },
+    {
+      "id": "logical-scalar",
+      "kind": "scalar",
+      "description": "Boolean logical value."
+    },
+    {
+      "id": "matrix",
+      "kind": "matrix",
+      "description": "Rectangular numeric matrix represented as an array of rows or a supported matrix input object."
+    },
+    {
+      "id": "glm-family-name",
+      "kind": "semantic",
+      "description": "A generalized linear model family name supported by rStats.js glm."
+    },
+    {
+      "id": "glm-link",
+      "kind": "semantic",
+      "description": "A named generalized linear model link or a power-link object."
+    },
+    {
+      "id": "glm-family-spec",
+      "kind": "record",
+      "description": "A family specification containing a family name and optional link, quasi variance, negative-binomial shape, and theta-estimation metadata."
+    },
+    {
+      "id": "glm-options",
+      "kind": "record",
+      "description": "Options for matrix-form glm."
+    },
+    {
+      "id": "glm-formula-options",
+      "kind": "record",
+      "description": "Options for formula-form glm."
+    },
+    {
+      "id": "glm-result",
+      "kind": "record",
+      "description": "Result of a generalized linear model fit, including coefficients, fitted values, diagnostics, and stored model data."
+    },
+    {
+      "id": "glm-formula-result",
+      "kind": "record",
+      "description": "Formula-form generalized linear model result, extending the matrix-form result with formula term metadata."
+    },
+    {
+      "id": "numeric-matrix-or-vector",
+      "kind": "semantic",
+      "description": "A numeric matrix or a numeric vector accepted as a predictor design."
+    },
+    {
+      "id": "numeric-vector-or-matrix",
+      "kind": "semantic",
+      "description": "A numeric vector or matrix accepted for the response, including two-column binomial responses where supported."
+    },
+    {
+      "id": "sample-vector",
+      "kind": "vector",
+      "description": "One-dimensional numeric vector; missingness and length rules are defined by the consuming function."
+    },
+    {
+      "id": "optional-string",
+      "kind": "semantic",
+      "description": "A string value or an omitted value."
     }
   ]
 }
