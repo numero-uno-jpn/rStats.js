@@ -393,14 +393,16 @@
             "position": 1,
             "type": "numeric-matrix-or-vector",
             "required": true,
-            "description": "Predictor design matrix or one-predictor vector. A matrix with zero columns represents an intercept-only model."
+            "description": "Predictor design matrix or one-predictor vector. NaN values mark rows handled by naAction.",
+            "allowNaN": true
           },
           {
             "id": "y",
             "position": 2,
             "type": "numeric-vector-or-matrix",
             "required": true,
-            "description": "Numeric response vector, or a two-column successes/failures matrix for binomial families."
+            "description": "Numeric response vector, or a two-column successes/failures matrix for binomial families. NaN values mark rows handled by naAction.",
+            "allowNaN": true
           },
           {
             "id": "options",
