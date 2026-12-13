@@ -196,15 +196,15 @@
       {
         "argument": "x",
         "widget": "number-or-count-pair-input",
-        "label": "Successes",
+        "label": "Success count or pair",
         "help": "Enter the number of successes or a [successes, failures] pair.",
         "order": 1
       },
       {
         "argument": "n",
-        "widget": "number-input",
+        "widget": "integer-input",
         "label": "Number of trials",
-        "help": "Required for a scalar success count; omit when x is a count pair.",
+        "help": "Required for a scalar success count; when x is a pair, omit n or use this argument position for the options object.",
         "order": 2
       },
       {
