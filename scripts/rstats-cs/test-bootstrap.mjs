@@ -88,9 +88,9 @@ try {
     doc.types.find((type) => type.id === "p-adjust-options").fields[0].type = "not-registered";
   }, "unknown field type", originalRegistry);
 
-  await expectFailure("record-semantic reference cycle", (doc) => {
-    doc.types.find((type) => type.id === "t-test-options").fields[0].type = "numeric-vector-or-t-test-options";
-  }, "cyclic shared type reference", originalRegistry);
+  await expectFailure("semantic variant reference cycle", (doc) => {
+    doc.types.find((type) => type.id === "numeric-input").variants[0] = "numeric-input";
+  }, "cyclic semantic variant reference", originalRegistry);
 
   await expectFailure("malformed record field descriptor", (doc) => {
     doc.types.find((type) => type.id === "p-adjust-options").fields[0] = null;
@@ -107,6 +107,14 @@ try {
   await expectFailure("invalid vector element reference", (doc) => {
     doc.types.find((type) => type.id === "numeric-vector").elementType = "not-registered";
   }, "elementType must reference a registered scalar", originalRegistry);
+
+  await expectFailure("invalid vector item reference", (doc) => {
+    doc.types.find((type) => type.id === "expression-argument-vector").itemType = "not-registered";
+  }, "references unknown itemType", originalRegistry);
+
+  await expectFailure("invalid map value reference", (doc) => {
+    doc.types.find((type) => type.id === "formula-state-map").valueType = "not-registered";
+  }, "must reference a registered valueType", originalRegistry);
 
   await expectFailure("unknown semantic variant", (doc) => {
     doc.types.find((type) => type.id === "numeric-input").variants[0] = "not-registered";
