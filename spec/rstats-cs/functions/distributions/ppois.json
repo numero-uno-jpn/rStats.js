@@ -1,0 +1,137 @@
+{
+  "formatVersion": "0.1.0",
+  "function": {
+    "id": "rstats.distribution.ppois",
+    "name": "ppois",
+    "area": "distributions"
+  },
+  "contract": {
+    "overloads": [
+      {
+        "id": "vectorized",
+        "description": "Evaluate the Poisson cumulative distribution function.",
+        "arguments": [
+          {
+            "id": "q",
+            "position": 1,
+            "type": "numeric-input",
+            "required": true,
+            "description": "Count threshold(s)."
+          },
+          {
+            "id": "lambda",
+            "position": 2,
+            "type": "number",
+            "required": true,
+            "description": "Poisson rate and mean parameter; must be non-negative."
+          },
+          {
+            "id": "options",
+            "position": 3,
+            "type": "poisson-tail-options",
+            "required": false,
+            "default": {},
+            "description": "Output probability options.",
+            "options": [
+              {
+                "id": "lowerTail",
+                "type": "boolean",
+                "required": false,
+                "default": true,
+                "description": "Use lower-tail probability."
+              },
+              {
+                "id": "logP",
+                "type": "boolean",
+                "required": false,
+                "default": false,
+                "description": "Use log probabilities."
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "semantics": {
+    "summary": "Evaluates the Poisson cumulative distribution function or its upper-tail complement.",
+    "details": [
+      "For a Poisson random variable X with mean λ, the lower-tail result is P(X ≤ q); when lowerTail is false, the upper-tail result P(X > q) is returned.",
+      "The default lowerTail is true and logP is false.",
+      "When logP is true, the returned probability is its natural logarithm.",
+      "NaN in q or lambda produces NaN. A negative lambda produces NaN.",
+      "A threshold below zero gives the lower-tail endpoint zero; positive infinity gives the upper support endpoint.",
+      "Vectorized input preserves scalar, array, or Float64Array representation."
+    ],
+    "statisticalNotes": [
+      "The function is vectorized: scalar input returns a scalar, while array or Float64Array input preserves its length and container representation."
+    ]
+  },
+  "result": {
+    "type": "numeric-result",
+    "fields": [
+      {
+        "id": "value",
+        "type": "numeric-result",
+        "description": "Probability mass, cumulative probability, or quantile with the same shape as the input."
+      }
+    ]
+  },
+  "errors": {
+    "conditions": [
+      {
+        "when": "options contains a key outside the function's documented option set",
+        "message": "An unknown-option TypeError is raised for ppois.",
+        "kind": "TypeError"
+      }
+    ],
+    "warnings": []
+  },
+  "interface": {
+    "controls": [
+      {
+        "argument": "q",
+        "widget": "numeric-vector-input",
+        "label": "Count threshold(s).",
+        "order": 1
+      },
+      {
+        "argument": "lambda",
+        "widget": "number-input",
+        "label": "Rate / mean",
+        "group": "distribution-parameters",
+        "order": 2
+      },
+      {
+        "argument": "options.lowerTail",
+        "widget": "checkbox",
+        "label": "Lower tail",
+        "group": "probability",
+        "order": 3
+      },
+      {
+        "argument": "options.logP",
+        "widget": "checkbox",
+        "label": "Log probability",
+        "group": "probability",
+        "order": 4
+      }
+    ]
+  },
+  "implementations": {
+    "typescript": {
+      "status": "implemented",
+      "symbol": "ppois",
+      "source": "src/distributions/poisson.ts"
+    }
+  },
+  "verification": {
+    "tests": [
+      "test/fuzz1351-distributions-dpq.test.ts",
+      "test/distributionProperties.test.ts",
+      "test/core129distributions.test.ts"
+    ],
+    "fixtures": [],
+    "oracle": []
+  }
+}
