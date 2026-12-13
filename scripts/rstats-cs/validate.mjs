@@ -70,6 +70,19 @@ try {
     sharedTypeById.set(type.id, type);
   }
   for (const type of sharedTypes.types) {
+    if (Object.hasOwn(type, "variants")) {
+      if (type.kind !== "semantic") {
+        fail(`shared type "${type.id}" may declare variants only when kind is semantic`);
+      } else if (!Array.isArray(type.variants) || type.variants.length < 2) {
+        fail(`shared semantic type "${type.id}" must declare at least two variants`);
+      } else {
+        for (const variantId of type.variants) {
+          if (!sharedTypeById.has(variantId)) {
+            fail(`shared semantic type "${type.id}" references unknown variant: ${variantId}`);
+          }
+        }
+      }
+    }
     if (["vector", "matrix"].includes(type.kind)) {
       if (typeof type.elementType !== "string") {
         fail(`shared type "${type.id}" must declare an elementType`);
