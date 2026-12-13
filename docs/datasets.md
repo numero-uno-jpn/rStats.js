@@ -2,7 +2,7 @@
 
 > **Licensing notice:** The MIT license applies to the rStats.js software, not automatically to the datasets. Each dataset has its own license and provenance. See the [dataset collection policy](../datasets/README.md).
 
-The collection contains **11 datasets: 7 real-world datasets and 4 reproducible synthetic validation datasets**.
+The collection contains **12 datasets: 7 real-world datasets and 5 reproducible synthetic validation datasets**.
 
 ## Real-world datasets
 
