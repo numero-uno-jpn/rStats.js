@@ -30,7 +30,7 @@ and shared-type references. Ajv CLI `5.0.0`, explicitly configured for JSON Sche
 validates the catalogue, shared-type registry, and every function contract. The Ajv regression probe
 requires canonical documents to pass and malformed mutations to fail. The TypeScript Compiler API
 checker verifies runtime-value exports, overload counts, argument counts/names/order/optionality,
-option-property names and requiredness, primitive option categories, finite string-literal accepted-value sets, and nested object option properties, and object-result field presence
+option-property names and requiredness, primitive option categories, finite string-literal accepted-value sets (including nested records), and nested object option properties, and object-result field presence
 and primitive categories. It respects simple `overload == name` result-field conditions. It does not
 infer semantic types, accepted-value meaning, statistical constraints, defaults, nested discriminated
 unions, or scalar/vector element types from TypeScript declarations. The function schema strictly
