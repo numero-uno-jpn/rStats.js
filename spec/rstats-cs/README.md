@@ -94,6 +94,6 @@ types or expose identical result fields.
 Each function contract may include an optional `verification` section with repository-relative
 `tests`, `fixtures`, and `oracle` path arrays. These are traceability links to existing project
 assets, not a claim that every linked test covers every contract clause. The bootstrap validator
-checks that each path is unique within its category, uses the expected directory (`test/`, `test/fixtures/`, or `oracle/`), resolves inside the repository even through symlinks, and names a regular file.
+checks that each path is unique within its category, uses the expected directory (`test/`, `test/fixtures/`, or `oracle/`), resolves inside both the repository and its declared category directory even through symlinks, and names a regular file.
 The references do not copy fixture values into the contract, generate new expected results, or
 execute statistical calculations.
