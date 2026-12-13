@@ -163,6 +163,19 @@ try {
         console.log("PASS function: rejects non-boolean result-field required flags");
       }
 
+      const duplicateAcceptedValue = JSON.parse(await readFile(validData, "utf8"));
+      const alternative = duplicateAcceptedValue.contract.overloads[0].arguments.find((arg) => arg.id === "options").options.find((option) => option.id === "alternative");
+      alternative.acceptedValues.push(alternative.acceptedValues[0]);
+      const duplicateAcceptedValuePath = join(temporaryDirectory, "function.duplicate-accepted-value.json");
+      await writeFile(duplicateAcceptedValuePath, JSON.stringify(duplicateAcceptedValue, null, 2) + "\n");
+      const duplicateAcceptedValueResult = validate(schema, duplicateAcceptedValuePath);
+      if (duplicateAcceptedValueResult.status === 0) {
+        failures += 1;
+        console.error("FAIL function: schema accepted duplicate acceptedValues");
+      } else {
+        console.log("PASS function: rejects duplicate acceptedValues");
+      }
+
       const overloadConstraint = JSON.parse(await readFile(validData, "utf8"));
       overloadConstraint.contract.overloads[0].constraints = [{
         kind: "range",
