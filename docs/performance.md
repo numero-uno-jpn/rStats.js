@@ -162,38 +162,38 @@ it. Tree-shaking keeps only the imported functions and their dependencies.
 
 | Import | Minified | gzip |
 |---|---|---|
-| `pnorm` | 3.7 KB | 1.9 KB |
-| `setSeed`, `rnorm` | 4.6 KB | 2.2 KB |
-| `solve` / `svd` / `eigen` | 5.9 / 5.5 / 13.0 KB | 2.5 / 2.5 / 5.2 KB |
-| `wilcoxTest` | 71.1 KB | 27.5 KB |
-| `fisherTest` | 63.5 KB | 28.3 KB |
-| `tTest` | 97.1 KB | 40.5 KB |
-| `qbeta` | 99.2 KB | 44.2 KB |
-| `pt`, `qt` | 90.5 KB | 40.7 KB |
-| `glm`, `glmSummary` / `glm` with all its methods | 128.6 / 170.9 KB | 50.5 / 68.6 KB |
-| everything in the main entry point | 1405.0 KB | 518.5 KB |
-| `@numero-uno-jpn/rstats/distributions` (all of it) | 265.6 KB | 103.8 KB |
-| `@numero-uno-jpn/rstats/tests` (all of it) | 1177.0 KB | 439.6 KB |
-| `@numero-uno-jpn/rstats/linalg` (all of it) | 71.1 KB | 25.7 KB |
-| `@numero-uno-jpn/rstats/descriptive` (all of it) | 235.9 KB | 95.3 KB |
-| `@numero-uno-jpn/rstats/numerics` (all of it) | 96.2 KB | 38.4 KB |
-| `@numero-uno-jpn/rstats/special` (all of it) | 68.6 KB | 30.7 KB |
-| `@numero-uno-jpn/rstats/mixed`: `lmer` alone / with lmerTest's tests | 75.7 / 190.8 KB | 28.4 / 79.1 KB |
-| `@numero-uno-jpn/rstats/mixed`: `glmer` alone / with `glmerSummary`, `glmerAnova`, `glmerPredict` | 146.2 / 193.5 KB | 57.6 / 77.7 KB |
-| `@numero-uno-jpn/rstats/mixed` (all of it) | 398.4 KB | 156.3 KB |
-| `@numero-uno-jpn/rstats/regression`: `polr` alone / with all its methods | 148.6 / 188.9 KB | 58.7 / 76.3 KB |
-| `@numero-uno-jpn/rstats/regression`: `rlm` alone / with all its methods | 63.0 / 63.5 KB | 23.4 / 23.6 KB |
-| `@numero-uno-jpn/rstats/regression`: `nls` alone / with all its methods | 24.8 / 111.0 KB | 9.1 / 47.1 KB |
-| `@numero-uno-jpn/rstats/regression` (all of it) | 563.4 KB | 213.5 KB |
-| `@numero-uno-jpn/rstats/multivariate` (all of it) | 238.6 KB | 93.3 KB |
-| `@numero-uno-jpn/rstats/timeseries` (all of it) | 379.8 KB | 152.0 KB |
-| `@numero-uno-jpn/rstats/smoothing` (all of it) | 172.5 KB | 72.8 KB |
-| `@numero-uno-jpn/rstats/causal` (all of it) | 252.0 KB | 100.8 KB |
-| `@numero-uno-jpn/rstats/plot` (all of it) | 457.4 KB | 177.2 KB |
-| `@numero-uno-jpn/rstats/emmeans` (all of it) | 315.9 KB | 124.3 KB |
-| `@numero-uno-jpn/rstats/io` (all of it) | 180.1 KB | 55.6 KB |
-| `@numero-uno-jpn/rstats/format` (all of it) | 109.4 KB | 35.7 KB |
-| `@numero-uno-jpn/rstats/locales` (all of it) | 229.6 KB | 64.1 KB |
+| `pnorm` | 9.6 KB | 3.9 KB |
+| `setSeed`, `rnorm` | 10.5 KB | 4.2 KB |
+| `solve` / `svd` / `eigen` | 11.8 / 11.4 / 18.9 KB | 4.4 / 4.4 / 7.1 KB |
+| `wilcoxTest` | 77.6 KB | 29.7 KB |
+| `fisherTest` | 70.0 KB | 30.6 KB |
+| `tTest` | 103.6 KB | 43.1 KB |
+| `qbeta` | 105.1 KB | 46.5 KB |
+| `pt`, `qt` | 96.4 KB | 43.0 KB |
+| `glm`, `glmSummary` / `glm` with all its methods | 134.5 / 176.8 KB | 52.7 / 70.8 KB |
+| everything in the main entry point | 1421.0 KB | 523.7 KB |
+| `@numero-uno-jpn/rstats/distributions` (all of it) | 272.3 KB | 106.4 KB |
+| `@numero-uno-jpn/rstats/tests` (all of it) | 1191.6 KB | 444.8 KB |
+| `@numero-uno-jpn/rstats/linalg` (all of it) | 77.0 KB | 27.6 KB |
+| `@numero-uno-jpn/rstats/descriptive` (all of it) | 242.6 KB | 97.6 KB |
+| `@numero-uno-jpn/rstats/numerics` (all of it) | 102.8 KB | 40.6 KB |
+| `@numero-uno-jpn/rstats/special` (all of it) | 74.5 KB | 32.9 KB |
+| `@numero-uno-jpn/rstats/mixed`: `lmer` alone / with lmerTest's tests | 81.7 / 196.8 KB | 30.4 / 80.9 KB |
+| `@numero-uno-jpn/rstats/mixed`: `glmer` alone / with `glmerSummary`, `glmerAnova`, `glmerPredict` | 152.0 / 199.2 KB | 59.5 / 79.5 KB |
+| `@numero-uno-jpn/rstats/mixed` (all of it) | 404.5 KB | 157.9 KB |
+| `@numero-uno-jpn/rstats/regression`: `polr` alone / with all its methods | 154.8 / 195.0 KB | 60.7 / 78.3 KB |
+| `@numero-uno-jpn/rstats/regression`: `rlm` alone / with all its methods | 68.9 / 69.4 KB | 25.3 / 25.5 KB |
+| `@numero-uno-jpn/rstats/regression`: `nls` alone / with all its methods | 32.1 / 118.6 KB | 11.6 / 49.9 KB |
+| `@numero-uno-jpn/rstats/regression` (all of it) | 572.9 KB | 216.6 KB |
+| `@numero-uno-jpn/rstats/multivariate` (all of it) | 245.6 KB | 95.7 KB |
+| `@numero-uno-jpn/rstats/timeseries` (all of it) | 386.4 KB | 154.3 KB |
+| `@numero-uno-jpn/rstats/smoothing` (all of it) | 179.0 KB | 74.9 KB |
+| `@numero-uno-jpn/rstats/causal` (all of it) | 258.3 KB | 103.2 KB |
+| `@numero-uno-jpn/rstats/plot` (all of it) | 464.5 KB | 179.7 KB |
+| `@numero-uno-jpn/rstats/emmeans` (all of it) | 322.3 KB | 126.7 KB |
+| `@numero-uno-jpn/rstats/io` (all of it) | 188.0 KB | 58.4 KB |
+| `@numero-uno-jpn/rstats/format` (all of it) | 115.4 KB | 37.7 KB |
+| `@numero-uno-jpn/rstats/locales` (all of it) | 229.9 KB | 64.2 KB |
 
 The subpath rows are an area bundled on its own. The per-area CDN files (`dist/<area>.js`) share code between areas
 through `dist/chunks/`, so one area loaded from them transfers more: 38 KB (`special`) to 472 KB (`tests`) gzipped,

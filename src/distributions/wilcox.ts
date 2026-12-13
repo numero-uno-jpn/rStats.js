@@ -27,7 +27,8 @@
 // center for m = n = 400); a method stable for large samples near the center remains to be found.
 
 // generated: na-normalize.mjs (import)
-import { naNumber, naNumbers, rejectNullOptions } from "../internal/missing.js";
+import { naNumber, naNumbers } from "../internal/missing.js";
+import { rejectNullOptions } from "../internal/missing.js";
 import { vectorize, type Vectorizable, type VectorResult } from "../internal/vectorize.js";
 import { d0, dt0, dt1, quantileBoundaries, type DensityOptions, type TailOptions } from "../internal/dpq.js";
 import { discreteQuantile } from "../internal/discrete.js";

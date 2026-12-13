@@ -29,6 +29,10 @@ SciPy (`scipy.stats`、`scipy.special`、`scipy.linalg`) は移植元のコー�
 
 ## 現状
 
+1.44.3: デバッグの版 (新しい関数はない)。CSV の読み込み・混合モデル・回帰・メタ分析・すべての検定の独立レビュー、残りの分野の
+GLM-5.3 Flash のレビュー (Claude が点検)、契約の監査の option-null。約 150 件の誤りを直し、選択肢の null は R の NA として
+エラーに (分布の母数は NaN のまま)。experiments/review1443-log.md。
+
 1.44.2: 読みやすい出力 (`format`・`print`・locale) のデバッグの版 (新しい関数はない)。利用者のデータの列名をそのまま
 出す (訳さない・語に分けない)、例に出るすべての欄に 8 言語の label、機械の点検・Jev (判定の AI) による例と端のケース
 85 値の判定・独立レビュー 2 回で見つかった表示の誤りを直した (emmeans の pairwise のリスト、分割表、tapply の配列、

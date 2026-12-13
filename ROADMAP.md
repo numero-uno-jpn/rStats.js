@@ -29,6 +29,11 @@ against R and are not a priority.
 
 ## Status
 
+1.44.3: a debugging release (no new functions): independent reviews of the CSV readers, the mixed models, the regression
+models, the meta-analysis and every hypothesis test, GLM-5.3 Flash's reviews of the remaining areas checked by Claude, and
+the contract audit's option-null; about 150 faults fixed, and an option given as null is now R's NA and an error (a
+distribution's parameter stays NaN). experiments/review1443-log.md.
+
 1.44.2: a debugging release of the readable output (`format`, `print`, the locales; no new functions): the user's data
 keeps its column names (not translated, not split into words), every property the doc examples show has a label in
 the 8 languages, and the display faults found by a machine check, by Jev (a judging model) over the doc examples and
