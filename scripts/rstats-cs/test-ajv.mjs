@@ -150,6 +150,33 @@ try {
       } else {
         console.log("PASS function: rejects legacy properties-map representation");
       }
+
+      const overloadConstraint = JSON.parse(await readFile(validData, "utf8"));
+      overloadConstraint.contract.overloads[0].constraints = [{
+        kind: "range",
+        expression: "value > 0",
+        message: "Value must be positive.",
+      }];
+      const overloadConstraintPath = join(temporaryDirectory, "function.valid-overload-constraint.json");
+      await writeFile(overloadConstraintPath, JSON.stringify(overloadConstraint, null, 2) + "\n");
+      const overloadConstraintResult = validate(schema, overloadConstraintPath);
+      if (overloadConstraintResult.status !== 0) {
+        failures += 1;
+        console.error("FAIL function: schema rejected a valid overload-level constraint");
+      } else {
+        console.log("PASS function: accepts valid overload-level constraints");
+      }
+
+      overloadConstraint.contract.overloads[0].constraints[0].__unexpected = true;
+      const unknownConstraintPath = join(temporaryDirectory, "function.invalid-overload-constraint.json");
+      await writeFile(unknownConstraintPath, JSON.stringify(overloadConstraint, null, 2) + "\n");
+      const unknownConstraintResult = validate(schema, unknownConstraintPath);
+      if (unknownConstraintResult.status === 0) {
+        failures += 1;
+        console.error("FAIL function: schema accepted an unknown overload-constraint property");
+      } else {
+        console.log("PASS function: rejects unknown overload-constraint properties");
+      }
     }
   }
 } finally {
