@@ -5,7 +5,7 @@ This directory contains the language-neutral public contracts for rStats functio
 ## Status
 
 - Format version: `0.1.0` (experimental)
-- Initial scope: four representative function contracts (`tTest`, `pAdjust`, `dnorm`, and `glm`)
+- Current scope: five representative function contracts (`tTest`, `pAdjust`, `shapiroTest`, `dnorm`, and `glm`)
 - Compatibility: additive only; this directory does not alter the runtime API.
 - License: MIT, subject to the repository license and provenance policy.
 
