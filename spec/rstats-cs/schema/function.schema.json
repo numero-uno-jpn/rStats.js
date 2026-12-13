@@ -491,6 +491,27 @@
           "items": {
             "type": "string"
           }
+        },
+        "acceptsUnambiguousAbbreviations": {
+          "type": "boolean"
+        },
+        "requires": {
+          "type": "string"
+        },
+        "minimum": {
+          "type": "number"
+        },
+        "maximum": {
+          "type": "number"
+        },
+        "minimumInclusive": {
+          "type": "boolean"
+        },
+        "maximumInclusive": {
+          "type": "boolean"
+        },
+        "appliesTo": {
+          "type": "string"
         }
       }
     },
