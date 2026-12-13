@@ -291,6 +291,26 @@ for (const entry of catalog.catalog ?? []) {
     continue;
   }
 
+  const implementation = spec.implementations?.typescript;
+  if (implementation?.status === "implemented" && typeof implementation.source === "string") {
+    const implementationPath = resolve(root, implementation.source);
+    const implementationFile = program.getSourceFile(implementationPath);
+    const implementationModule = implementationFile && checker.getSymbolAtLocation(implementationFile);
+    const implementationExport = implementationModule
+      ? checker.getExportsOfModule(implementationModule).find((symbol) => symbol.getName() === implementation.symbol)
+      : undefined;
+    let resolvedImplementationExport = implementationExport;
+    if (resolvedImplementationExport && (resolvedImplementationExport.flags & ts.SymbolFlags.Alias) !== 0) {
+      resolvedImplementationExport = checker.getAliasedSymbol(resolvedImplementationExport);
+    }
+    if (!resolvedImplementationExport || (resolvedImplementationExport.flags & ts.SymbolFlags.Value) === 0) {
+      functionFailures += 1;
+      console.error(
+        `FAIL ${entry.id}: implementation source ${implementation.source} does not export runtime value "${implementation.symbol}"`,
+      );
+    }
+  }
+
   const signatures = getCallSignatures(found.symbol);
   const overloads = spec.contract?.overloads ?? [];
   let functionFailures = 0;
