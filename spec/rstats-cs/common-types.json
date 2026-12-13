@@ -2866,6 +2866,62 @@
           "description": "Interpret or return log probabilities when true; default false."
         }
       ]
+    },
+    {
+      "id": "uniform-density-options",
+      "kind": "record",
+      "description": "Interval endpoints and log-density output for the uniform density function.",
+      "fields": [
+        {
+          "id": "min",
+          "type": "number",
+          "required": false,
+          "description": "Lower endpoint; default 0."
+        },
+        {
+          "id": "max",
+          "type": "number",
+          "required": false,
+          "description": "Upper endpoint; default 1."
+        },
+        {
+          "id": "log",
+          "type": "boolean",
+          "required": false,
+          "description": "Return log density when true; default false."
+        }
+      ]
+    },
+    {
+      "id": "uniform-tail-options",
+      "kind": "record",
+      "description": "Interval endpoints, tail selection, and log-probability scale for uniform probability and quantile functions.",
+      "fields": [
+        {
+          "id": "min",
+          "type": "number",
+          "required": false,
+          "description": "Lower endpoint; default 0."
+        },
+        {
+          "id": "max",
+          "type": "number",
+          "required": false,
+          "description": "Upper endpoint; default 1."
+        },
+        {
+          "id": "lowerTail",
+          "type": "boolean",
+          "required": false,
+          "description": "Use the lower tail when true; default true."
+        },
+        {
+          "id": "logP",
+          "type": "boolean",
+          "required": false,
+          "description": "Interpret or return log probabilities when true; default false."
+        }
+      ]
     }
   ]
 }
