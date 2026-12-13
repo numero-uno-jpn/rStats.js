@@ -138,7 +138,7 @@
                   },
                   {
                     "id": "variance",
-                    "type": "string",
+                    "type": "quasi-variance",
                     "required": false,
                     "acceptedValues": [
                       "constant",
@@ -506,7 +506,7 @@
                   },
                   {
                     "id": "variance",
-                    "type": "string",
+                    "type": "quasi-variance",
                     "required": false,
                     "acceptedValues": [
                       "constant",
