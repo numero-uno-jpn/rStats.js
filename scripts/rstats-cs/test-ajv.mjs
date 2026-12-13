@@ -114,6 +114,30 @@ try {
         console.log("PASS common-types: rejects non-positive fixed vector lengths");
       }
 
+      const invalidRecordField = JSON.parse(await readFile(validData, "utf8"));
+      invalidRecordField.types.find((type) => type.id === "p-adjust-options").fields[0].required = "no";
+      const invalidRecordFieldPath = join(temporaryDirectory, "common-types.invalid-record-field.json");
+      await writeFile(invalidRecordFieldPath, JSON.stringify(invalidRecordField, null, 2) + "\\n");
+      const invalidRecordFieldResult = validate(schema, invalidRecordFieldPath);
+      if (invalidRecordFieldResult.status === 0) {
+        failures += 1;
+        console.error("FAIL common-types: schema accepted a non-boolean record field required flag");
+      } else {
+        console.log("PASS common-types: rejects invalid record field metadata");
+      }
+
+      const misplacedFields = JSON.parse(await readFile(validData, "utf8"));
+      misplacedFields.types.find((type) => type.id === "number").fields = [{ id: "x", type: "number", required: true }];
+      const misplacedFieldsPath = join(temporaryDirectory, "common-types.misplaced-fields.json");
+      await writeFile(misplacedFieldsPath, JSON.stringify(misplacedFields, null, 2) + "\\n");
+      const misplacedFieldsResult = validate(schema, misplacedFieldsPath);
+      if (misplacedFieldsResult.status === 0) {
+        failures += 1;
+        console.error("FAIL common-types: schema accepted fields on a scalar type");
+      } else {
+        console.log("PASS common-types: rejects record fields on non-record types");
+      }
+
       const misplacedLength = JSON.parse(await readFile(validData, "utf8"));
       misplacedLength.types.find((type) => type.id === "number").length = 2;
       const misplacedLengthPath = join(temporaryDirectory, "common-types.misplaced-length.json");
