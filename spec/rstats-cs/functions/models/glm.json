@@ -1,0 +1,756 @@
+{
+  "formatVersion": "0.1.0",
+  "function": {
+    "id": "rstats.models.glm",
+    "name": "glm",
+    "area": "generalized-linear-models",
+    "aliases": [
+      "generalized linear model",
+      "iteratively reweighted least squares"
+    ]
+  },
+  "contract": {
+    "overloads": [
+      {
+        "id": "formula",
+        "description": "Fit a generalized linear model from a formula and a column-oriented data frame.",
+        "arguments": [
+          {
+            "id": "formula",
+            "position": 1,
+            "type": "formula",
+            "required": true,
+            "description": "Model formula. Examples include y ~ x1 * f and cbind(successes, failures) ~ dose.",
+            "forms": [
+              "response ~ terms",
+              "cbind(successes, failures) ~ terms"
+            ],
+            "notes": [
+              "The formula parser and model-matrix grammar define the supported terms."
+            ]
+          },
+          {
+            "id": "data",
+            "position": 2,
+            "type": "data-frame",
+            "required": true,
+            "description": "Object containing the columns referenced by the formula, weights, and offset."
+          },
+          {
+            "id": "options",
+            "position": 3,
+            "type": "glm-formula-options",
+            "required": false,
+            "default": {},
+            "description": "Family, link, missing-row action, fitting controls, weights, offset, and factor coding.",
+            "options": [
+              {
+                "id": "family",
+                "type": "glm-family-name-or-spec",
+                "required": false,
+                "default": "gaussian",
+                "description": "Error distribution and variance family.",
+                "acceptedValues": [
+                  "gaussian",
+                  "binomial",
+                  "quasibinomial",
+                  "poisson",
+                  "quasipoisson",
+                  "Gamma",
+                  "inverse.gaussian",
+                  "quasi",
+                  "negative.binomial"
+                ],
+                "gui": {
+                  "widget": "select",
+                  "group": "model",
+                  "order": 1
+                }
+              },
+              {
+                "id": "link",
+                "type": "glm-link",
+                "required": false,
+                "description": "Link function overriding the family object's link. Named links or a power-link object are accepted.",
+                "acceptedValues": [
+                  "identity",
+                  "log",
+                  "inverse",
+                  "logit",
+                  "probit",
+                  "cauchit",
+                  "cloglog",
+                  "sqrt",
+                  "1/mu^2"
+                ],
+                "gui": {
+                  "widget": "select-or-object",
+                  "group": "model",
+                  "order": 2
+                }
+              },
+              {
+                "id": "weights",
+                "type": "numeric-vector-or-column-name",
+                "required": false,
+                "description": "Non-negative prior weights as an array parallel to data rows or the name of a numeric column.",
+                "gui": {
+                  "widget": "vector-or-column",
+                  "group": "data",
+                  "order": 3
+                }
+              },
+              {
+                "id": "offset",
+                "type": "numeric-vector-or-column-name",
+                "required": false,
+                "description": "Offset added to the linear predictor, as an array parallel to data rows or a numeric column name.",
+                "gui": {
+                  "widget": "vector-or-column",
+                  "group": "data",
+                  "order": 4
+                }
+              },
+              {
+                "id": "naAction",
+                "type": "na-action",
+                "required": false,
+                "default": "omit",
+                "acceptedValues": [
+                  "omit",
+                  "exclude",
+                  "fail"
+                ],
+                "description": "Handling of rows with missing values. Omit drops rows; exclude also pads per-row extractor outputs; fail raises an error.",
+                "gui": {
+                  "widget": "select",
+                  "group": "data",
+                  "order": 5
+                }
+              },
+              {
+                "id": "epsilon",
+                "type": "number",
+                "required": false,
+                "default": 1e-8,
+                "description": "Convergence tolerance on relative deviance change.",
+                "constraints": [
+                  {
+                    "kind": "range",
+                    "expression": "value > 0",
+                    "message": "epsilon must be positive.",
+                    "severity": "error"
+                  }
+                ],
+                "gui": {
+                  "widget": "number",
+                  "group": "fitting",
+                  "order": 6
+                }
+              },
+              {
+                "id": "maxit",
+                "type": "integer",
+                "required": false,
+                "default": 25,
+                "description": "Maximum number of iterations.",
+                "constraints": [
+                  {
+                    "kind": "range",
+                    "expression": "value >= 1",
+                    "message": "maxit must be at least 1.",
+                    "severity": "error"
+                  }
+                ],
+                "gui": {
+                  "widget": "integer",
+                  "group": "fitting",
+                  "order": 7
+                }
+              },
+              {
+                "id": "contrasts",
+                "type": "factor-contrast-map",
+                "required": false,
+                "description": "Contrast coding per factor, using the model-matrix contrast definitions.",
+                "gui": {
+                  "widget": "advanced-object",
+                  "group": "factor-coding",
+                  "order": 8
+                }
+              },
+              {
+                "id": "levels",
+                "type": "factor-level-map",
+                "required": false,
+                "description": "Explicit levels per factor.",
+                "gui": {
+                  "widget": "advanced-object",
+                  "group": "factor-coding",
+                  "order": 9
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "matrix",
+        "description": "Fit a generalized linear model from a predictor matrix or vector and a response vector or matrix.",
+        "arguments": [
+          {
+            "id": "x",
+            "position": 1,
+            "type": "numeric-matrix-or-vector",
+            "required": true,
+            "description": "Predictor design matrix or one-predictor vector. A matrix with zero columns represents an intercept-only model."
+          },
+          {
+            "id": "y",
+            "position": 2,
+            "type": "numeric-vector-or-matrix",
+            "required": true,
+            "description": "Numeric response vector, or a two-column successes/failures matrix for binomial families."
+          },
+          {
+            "id": "options",
+            "position": 3,
+            "type": "glm-options",
+            "required": false,
+            "default": {},
+            "description": "Family, link, weights, offset, starting coefficients, intercept, and fitting controls.",
+            "options": [
+              {
+                "id": "family",
+                "type": "glm-family-name-or-spec",
+                "required": false,
+                "default": "gaussian",
+                "description": "Error distribution and variance family.",
+                "acceptedValues": [
+                  "gaussian",
+                  "binomial",
+                  "quasibinomial",
+                  "poisson",
+                  "quasipoisson",
+                  "Gamma",
+                  "inverse.gaussian",
+                  "quasi",
+                  "negative.binomial"
+                ],
+                "gui": {
+                  "widget": "select",
+                  "group": "model",
+                  "order": 1
+                }
+              },
+              {
+                "id": "link",
+                "type": "glm-link",
+                "required": false,
+                "description": "Link function overriding the family object's link.",
+                "acceptedValues": [
+                  "identity",
+                  "log",
+                  "inverse",
+                  "logit",
+                  "probit",
+                  "cauchit",
+                  "cloglog",
+                  "sqrt",
+                  "1/mu^2"
+                ],
+                "gui": {
+                  "widget": "select-or-object",
+                  "group": "model",
+                  "order": 2
+                }
+              },
+              {
+                "id": "weights",
+                "type": "numeric-vector",
+                "required": false,
+                "description": "Non-negative prior weights, one per observation.",
+                "gui": {
+                  "widget": "numeric-vector",
+                  "group": "data",
+                  "order": 3
+                }
+              },
+              {
+                "id": "offset",
+                "type": "numeric-vector",
+                "required": false,
+                "description": "Offset added to the linear predictor, one per observation.",
+                "gui": {
+                  "widget": "numeric-vector",
+                  "group": "data",
+                  "order": 4
+                }
+              },
+              {
+                "id": "start",
+                "type": "numeric-vector",
+                "required": false,
+                "description": "Starting coefficient values, intercept first.",
+                "gui": {
+                  "widget": "numeric-vector",
+                  "group": "fitting",
+                  "order": 5
+                }
+              },
+              {
+                "id": "epsilon",
+                "type": "number",
+                "required": false,
+                "default": 1e-8,
+                "description": "Convergence tolerance on relative deviance change.",
+                "constraints": [
+                  {
+                    "kind": "range",
+                    "expression": "value > 0",
+                    "message": "epsilon must be positive.",
+                    "severity": "error"
+                  }
+                ],
+                "gui": {
+                  "widget": "number",
+                  "group": "fitting",
+                  "order": 6
+                }
+              },
+              {
+                "id": "maxit",
+                "type": "integer",
+                "required": false,
+                "default": 25,
+                "description": "Maximum number of iterations.",
+                "constraints": [
+                  {
+                    "kind": "range",
+                    "expression": "value >= 1",
+                    "message": "maxit must be at least 1.",
+                    "severity": "error"
+                  }
+                ],
+                "gui": {
+                  "widget": "integer",
+                  "group": "fitting",
+                  "order": 7
+                }
+              },
+              {
+                "id": "intercept",
+                "type": "boolean",
+                "required": false,
+                "default": true,
+                "description": "Include an intercept column before the predictors.",
+                "gui": {
+                  "widget": "checkbox",
+                  "group": "model",
+                  "order": 8
+                }
+              },
+              {
+                "id": "naAction",
+                "type": "na-action",
+                "required": false,
+                "default": "omit",
+                "acceptedValues": [
+                  "omit",
+                  "exclude",
+                  "fail"
+                ],
+                "description": "Handling of rows with missing values.",
+                "gui": {
+                  "widget": "select",
+                  "group": "data",
+                  "order": 9
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "semantics": {
+    "summary": "Fits a generalized linear model by iteratively reweighted least squares (IRLS), using either a formula/data-frame interface or a matrix interface.",
+    "details": [
+      "The formula interface constructs a model matrix using the formula terms, factor levels, and contrast settings, then fits the resulting response and design.",
+      "The matrix interface accepts a predictor matrix (or a vector for one predictor) and a numeric response; for binomial families the response may also be a two-column successes/failures matrix.",
+      "The default family is gaussian with its default identity link.",
+      "Prior weights are non-negative. An offset is added to the linear predictor. Starting coefficients are supplied in intercept-first order.",
+      "Formula-form weights and offsets may be arrays parallel to data rows or names of numeric columns. Rows missing in formula variables, weights, or offset are omitted or handled by naAction.",
+      "Matrix-form rows with missing values in predictors, response, weights, or offset are omitted or handled by naAction.",
+      "naAction omit and exclude fit on the same retained rows. exclude additionally pads per-row extractor outputs with NaN at omitted input rows. fail raises an error if any row is omitted.",
+      "Iterations stop according to the relative deviance-change tolerance or the maximum iteration count. The result records whether convergence was achieved and whether the final step was truncated.",
+      "Family and link compatibility is function-specific. A named link may be used with any family except quasi, which has its own allowed link set.",
+      "Quasi families do not have a likelihood-based AIC; the returned AIC is NaN."
+    ],
+    "statisticalNotes": [
+      "IRLS solves a sequence of weighted least-squares problems to estimate the model coefficients.",
+      "Binomial response encodings include a numeric response, two-column successes/failures, proportions with trial counts supplied as weights, and logical or string responses as documented by the function.",
+      "Coefficients for aliased columns are NaN; rank records the numerical rank of the design.",
+      "The returned object retains model data and settings required by downstream refitting and inference functions."
+    ]
+  },
+  "result": {
+    "type": "glm-result",
+    "fields": [
+      {
+        "id": "coefficients",
+        "type": "numeric-vector",
+        "description": "Estimated coefficients; NaN for aliased columns."
+      },
+      {
+        "id": "fittedValues",
+        "type": "numeric-vector",
+        "description": "Fitted means for retained rows."
+      },
+      {
+        "id": "linearPredictors",
+        "type": "numeric-vector",
+        "description": "Linear predictors including the offset."
+      },
+      {
+        "id": "deviance",
+        "type": "number",
+        "description": "Residual deviance."
+      },
+      {
+        "id": "nullDeviance",
+        "type": "number",
+        "description": "Null deviance."
+      },
+      {
+        "id": "aic",
+        "type": "number",
+        "description": "AIC; NaN for quasi families."
+      },
+      {
+        "id": "rank",
+        "type": "integer",
+        "description": "Numerical rank of the model matrix."
+      },
+      {
+        "id": "dfResidual",
+        "type": "integer",
+        "description": "Residual degrees of freedom."
+      },
+      {
+        "id": "dfNull",
+        "type": "integer",
+        "description": "Degrees of freedom of the null deviance."
+      },
+      {
+        "id": "iter",
+        "type": "integer",
+        "description": "Number of IRLS iterations."
+      },
+      {
+        "id": "converged",
+        "type": "boolean",
+        "description": "Whether the iterations converged."
+      },
+      {
+        "id": "boundary",
+        "type": "boolean",
+        "description": "Whether the final iteration step was truncated."
+      },
+      {
+        "id": "y",
+        "type": "numeric-vector",
+        "description": "Response after family-specific preparation."
+      },
+      {
+        "id": "priorWeights",
+        "type": "numeric-vector",
+        "description": "Prior weights after response preparation."
+      },
+      {
+        "id": "weights",
+        "type": "numeric-vector",
+        "description": "Working weights from the last weighted least-squares step."
+      },
+      {
+        "id": "residuals",
+        "type": "numeric-vector",
+        "description": "Working residuals."
+      },
+      {
+        "id": "family",
+        "type": "glm-family-name",
+        "description": "Resolved family name."
+      },
+      {
+        "id": "link",
+        "type": "string",
+        "description": "Resolved link name."
+      },
+      {
+        "id": "warnings",
+        "type": "string-vector",
+        "description": "Warnings generated during fitting, in order of first occurrence."
+      },
+      {
+        "id": "qr",
+        "type": "qr-decomposition-or-undefined",
+        "description": "QR decomposition of the last weighted least-squares problem; undefined for a model without columns."
+      },
+      {
+        "id": "model",
+        "type": "glm-model-state",
+        "description": "Stored model data and settings used by refit and inference methods."
+      },
+      {
+        "id": "naAction",
+        "type": "na-action-info",
+        "description": "Missing-row information, present when any input row was omitted."
+      },
+      {
+        "id": "formula",
+        "type": "string",
+        "description": "Formula string; formula overload only.",
+        "conditional": "overload == formula"
+      },
+      {
+        "id": "response",
+        "type": "string",
+        "description": "Response variable name; formula overload only.",
+        "conditional": "overload == formula"
+      },
+      {
+        "id": "coefNames",
+        "type": "string-vector",
+        "description": "Coefficient names; formula overload only.",
+        "conditional": "overload == formula"
+      },
+      {
+        "id": "assign",
+        "type": "integer-vector",
+        "description": "Term index assigned to each coefficient; formula overload only.",
+        "conditional": "overload == formula"
+      },
+      {
+        "id": "termLabels",
+        "type": "string-vector",
+        "description": "Labels of model terms; formula overload only.",
+        "conditional": "overload == formula"
+      },
+      {
+        "id": "order",
+        "type": "integer-vector",
+        "description": "Degree of each model term; formula overload only.",
+        "conditional": "overload == formula"
+      },
+      {
+        "id": "variables",
+        "type": "string-vector",
+        "description": "Formula variables; formula overload only.",
+        "conditional": "overload == formula"
+      },
+      {
+        "id": "factors",
+        "type": "integer-matrix",
+        "description": "Term-to-variable factor codes; formula overload only.",
+        "conditional": "overload == formula"
+      },
+      {
+        "id": "formulaInfo",
+        "type": "formula-model-info-or-undefined",
+        "description": "Stored formula design metadata, when present.",
+        "conditional": "overload == formula"
+      }
+    ]
+  },
+  "errors": {
+    "conditions": [
+      {
+        "when": "An options object contains an unrecognized top-level or nested family/link key",
+        "message": "An unknown-option TypeError is raised.",
+        "kind": "TypeError"
+      },
+      {
+        "when": "naAction is not omit, exclude, or fail",
+        "message": "A RangeError lists the accepted naAction values.",
+        "kind": "RangeError"
+      },
+      {
+        "when": "The selected family and link combination is unsupported",
+        "message": "A RangeError reports the invalid link for the selected family.",
+        "kind": "RangeError"
+      },
+      {
+        "when": "A formula is syntactically invalid or contains unsupported terms",
+        "message": "A SyntaxError beginning with 'invalid formula' is raised.",
+        "kind": "SyntaxError"
+      },
+      {
+        "when": "A row contains missing values and naAction is fail",
+        "message": "A RangeError with the message 'missing values in object' is raised.",
+        "kind": "RangeError"
+      },
+      {
+        "when": "Prior weights contain negative values",
+        "message": "A RangeError is raised.",
+        "kind": "RangeError"
+      }
+    ],
+    "warnings": [
+      {
+        "when": "IRLS reaches the iteration limit without convergence",
+        "message": "A non-convergence warning is recorded in the result warnings."
+      },
+      {
+        "when": "The fitting step reaches a boundary or fitted values approach a family boundary",
+        "message": "A boundary-related warning may be recorded."
+      },
+      {
+        "when": "The model matrix contains aliased columns",
+        "message": "A non-estimable coefficient warning may be recorded; aliased coefficients are NaN."
+      }
+    ]
+  },
+  "interface": {
+    "controls": [
+      {
+        "argument": "formula",
+        "widget": "formula-editor",
+        "label": "Model formula",
+        "help": "Specify response ~ predictors, including supported interactions and factor terms.",
+        "order": 1,
+        "visibleWhen": "overload == formula"
+      },
+      {
+        "argument": "data",
+        "widget": "data-frame-picker",
+        "label": "Data",
+        "order": 2,
+        "visibleWhen": "overload == formula"
+      },
+      {
+        "argument": "x",
+        "widget": "matrix-picker",
+        "label": "Predictors",
+        "order": 1,
+        "visibleWhen": "overload == matrix"
+      },
+      {
+        "argument": "y",
+        "widget": "vector-or-matrix-picker",
+        "label": "Response",
+        "order": 2,
+        "visibleWhen": "overload == matrix"
+      },
+      {
+        "argument": "options.family",
+        "widget": "select",
+        "label": "Family",
+        "group": "model",
+        "order": 3,
+        "options": [
+          "gaussian",
+          "binomial",
+          "quasibinomial",
+          "poisson",
+          "quasipoisson",
+          "Gamma",
+          "inverse.gaussian",
+          "quasi",
+          "negative.binomial"
+        ]
+      },
+      {
+        "argument": "options.link",
+        "widget": "select-or-object",
+        "label": "Link function",
+        "group": "model",
+        "order": 4
+      },
+      {
+        "argument": "options.weights",
+        "widget": "vector-or-column",
+        "label": "Prior weights",
+        "group": "data",
+        "order": 5
+      },
+      {
+        "argument": "options.offset",
+        "widget": "vector-or-column",
+        "label": "Offset",
+        "group": "data",
+        "order": 6
+      },
+      {
+        "argument": "options.naAction",
+        "widget": "select",
+        "label": "Missing-value action",
+        "group": "data",
+        "order": 7,
+        "options": [
+          "omit",
+          "exclude",
+          "fail"
+        ]
+      },
+      {
+        "argument": "options.epsilon",
+        "widget": "number-input",
+        "label": "Convergence tolerance",
+        "group": "advanced-fitting",
+        "order": 8,
+        "advanced": true
+      },
+      {
+        "argument": "options.maxit",
+        "widget": "integer-input",
+        "label": "Maximum iterations",
+        "group": "advanced-fitting",
+        "order": 9,
+        "advanced": true
+      },
+      {
+        "argument": "options.start",
+        "widget": "numeric-vector-input",
+        "label": "Starting coefficients",
+        "group": "advanced-fitting",
+        "order": 10,
+        "advanced": true,
+        "visibleWhen": "overload == matrix"
+      },
+      {
+        "argument": "options.intercept",
+        "widget": "checkbox",
+        "label": "Include intercept",
+        "group": "model",
+        "order": 11,
+        "visibleWhen": "overload == matrix"
+      },
+      {
+        "argument": "options.contrasts",
+        "widget": "advanced-object",
+        "label": "Factor contrasts",
+        "group": "factor-coding",
+        "order": 12,
+        "advanced": true,
+        "visibleWhen": "overload == formula"
+      },
+      {
+        "argument": "options.levels",
+        "widget": "advanced-object",
+        "label": "Factor levels",
+        "group": "factor-coding",
+        "order": 13,
+        "advanced": true,
+        "visibleWhen": "overload == formula"
+      }
+    ]
+  },
+  "implementations": {
+    "typescript": {
+      "status": "implemented",
+      "symbol": "glm",
+      "source": "src/models/glm.ts"
+    }
+  }
+}
