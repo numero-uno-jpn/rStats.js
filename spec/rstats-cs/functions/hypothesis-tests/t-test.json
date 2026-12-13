@@ -76,7 +76,7 @@
               },
               {
                 "id": "naAction",
-                "type": "string",
+                "type": "t-test-na-action",
                 "acceptedValues": [
                   "omit",
                   "fail"
@@ -145,7 +145,7 @@
               },
               {
                 "id": "naAction",
-                "type": "string",
+                "type": "t-test-na-action",
                 "acceptedValues": [
                   "omit",
                   "fail"
