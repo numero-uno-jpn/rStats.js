@@ -1,0 +1,47 @@
+// The check that an options object has no key the function does not know: a misspelt key ({ lowertail: false })
+// would otherwise be ignored and give a wrong result without a sign. The key lists are generated from the option
+// types by scripts/option-keys.mjs.
+//
+// Provenance (audit of 2026-12-08, briefs/precleanroom-audit.ja.md): written for rStats.js, no ported code. Its
+// lines from 2026-10-24 to 11-09 are fixes from the external reviews and issues (docs/review-logs) and API
+// documentation, made from R's output and the reports, not from R's source.
+import { NULLABLE_OPTIONS } from "./nullableOptions.js";
+/**
+ * Throws a RangeError if `options` has an enumerable key that is not in `keys`, or a key whose value is null where the
+ * option's type does not allow null (src/internal/nullableOptions.ts). `undefined` and `null` options, and
+ * values that are not objects, are left to the function. A key whose value is `undefined` is still checked. `path` is
+ * the key of a nested options object (such as `"control"`), written before the unknown key in the message.
+ */
+export function checkOptions(options, keys, fnName, path) {
+    if (typeof options !== "object" || options === null)
+        return;
+    for (const key in options) {
+        const name = path === undefined ? key : `${path}.${key}`;
+        if (Array.isArray(keys) ? keys.includes(key) : keys.has(key)) {
+            // 1.44.3: an option given as null is R's NA, an error, unless its type allows null (a meaning of its own, such as
+            // the quantity a power function solves for): it silently became the default in 583 pairs of a function and an
+            // option (experiments/review1443-log.md 16; the user's decision of 2026-12-13). Leaving the option out (or
+            // undefined) still gives its default
+            if (options[key] === null && !NULLABLE_OPTIONS[fnName]?.includes(name)) {
+                throw new RangeError(`option '${name}' of ${fnName} is null (R's NA); leave it out for its default`);
+            }
+            continue;
+        }
+        throw new RangeError(`unknown option '${name}' for ${fnName} (known: ${[...keys].join(", ")})`);
+    }
+}
+/**
+ * The nested options object at `path` (keys joined by dots, as `"family.link"`) of `options`, or `undefined` where a
+ * step is not an object (a family given by name) or is an array (a seasonal order given as `[0, 1, 1]`, which the
+ * option's type allows besides an object): what checkOptions is called with for a nested object.
+ */
+export function nestedOptions(options, path) {
+    let v = options;
+    for (const key of path.split(".")) {
+        if (typeof v !== "object" || v === null || Array.isArray(v))
+            return undefined;
+        v = v[key];
+    }
+    // an array is a value of its own form (arima's seasonal order), not an options object whose keys are its indices
+    return Array.isArray(v) ? undefined : v;
+}
