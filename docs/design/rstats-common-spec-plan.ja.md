@@ -1150,3 +1150,10 @@ GLM の戻り値・formula 追加情報・内部 model state・missing-row metad
 ### A.84 formula type matcher の未判定伝播
 
 formula-kind の型照合でも、TypeScript の型分類が未確定の場合を不一致と誤判定しないようにした。string と確定できる場合だけ一致、別の primitive category と確定できる場合は不一致、union / generic 等で分類不能の場合は未判定とする。
+### A.85 recursive record / typed map の共通型表現
+
+QR decomposition と formula prediction metadata を機械照合するため、common type に `map` kind と map value type、vector の record/semantic `itemType` を追加した。vector は従来の scalar `elementType` か非 scalar `itemType` のどちらか一方を宣言する。map は string-keyed index signature の value type を宣言する。
+
+formula AST / expression AST / stored call state / FormulaModelInfo / QR decomposition を record と semantic union で構造化した。FormulaNode と Expr は再帰的な AST であるため、record field を経由する再帰参照は許容し、semantic variants 自体の循環だけを禁止する。これにより再帰データ構造を表現しつつ、union 定義の直接循環は検出できる。
+
+bootstrap mutation suite に semantic variant cycle、未知の vector itemType、未知の map valueType の拒否ケースを追加した。
