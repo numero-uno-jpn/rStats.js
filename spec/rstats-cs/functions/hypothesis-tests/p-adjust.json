@@ -1,0 +1,180 @@
+{
+  "formatVersion": "0.1.0",
+  "function": {
+    "id": "rstats.hypothesis.p-adjust",
+    "name": "pAdjust",
+    "area": "hypothesis-tests",
+    "aliases": [
+      "p.adjust",
+      "multiple-comparison p-value adjustment"
+    ]
+  },
+  "contract": {
+    "overloads": [
+      {
+        "id": "vectorized",
+        "description": "Adjust a vector of p-values using a selected multiple-comparison procedure.",
+        "arguments": [
+          {
+            "id": "p",
+            "position": 1,
+            "type": "numeric-vector",
+            "required": true,
+            "description": "Input p-values. NaN values are left in place and excluded from the adjustment."
+          },
+          {
+            "id": "options",
+            "position": 2,
+            "type": "p-adjust-options-or-method",
+            "required": false,
+            "default": {},
+            "description": "Adjustment method and optional comparison count; a method name may be passed directly.",
+            "options": [
+              {
+                "id": "method",
+                "type": "p-adjust-method",
+                "required": false,
+                "default": "holm",
+                "acceptedValues": [
+                  "holm",
+                  "hochberg",
+                  "hommel",
+                  "bonferroni",
+                  "BH",
+                  "BY",
+                  "fdr",
+                  "none"
+                ],
+                "acceptsUnambiguousAbbreviations": true,
+                "description": "Adjustment procedure. Unambiguous prefixes are accepted."
+              },
+              {
+                "id": "n",
+                "type": "number",
+                "required": false,
+                "description": "Number of comparisons; defaults to the number of non-NaN p-values."
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "semantics": {
+    "summary": "Adjusts p-values for multiple comparisons using Bonferroni, Holm, Hochberg, Hommel, Benjamini-Hochberg, Benjamini-Yekutieli, or no adjustment.",
+    "details": [
+      "The output has the same length and order as p; NaN entries remain NaN and are excluded when counting the observed p-values.",
+      "The default method is Holm. The method name fdr is an alias for BH. Unambiguous method abbreviations are accepted.",
+      "The default n is the number of non-NaN p-values. n must be at least that count and must be finite.",
+      "Bonferroni multiplies each p-value by n and caps the result at 1.",
+      "Holm sorts p-values in ascending order and applies the cumulative maximum of (n - i + 1) times the i-th ordered p-value, capped at 1.",
+      "Hochberg sorts p-values in ascending order and applies the reverse cumulative minimum of (n - i + 1) times the i-th ordered p-value, capped at 1.",
+      "Benjamini-Hochberg applies the reverse cumulative minimum of n times the i-th ordered p-value divided by i, capped at 1.",
+      "Benjamini-Yekutieli applies the Benjamini-Hochberg procedure with the harmonic factor sum(1/k, k=1..n).",
+      "Hommel uses the Simes-based family-wise adjustment procedure. For n = 2 it returns the same values as Hochberg.",
+      "Values outside [0, 1] are processed as supplied: results are capped above at 1 but are not bounded below.",
+      "When n is at most 1, or when there are no non-NaN p-values, the input values are returned unchanged.",
+      "For Hommel, n must be an integer and must not exceed 65536. For an empty p vector with n > 0 and method Hommel, this implementation returns an empty vector; R returns a length-one result, a documented difference."
+    ],
+    "statisticalNotes": [
+      "Adjusted p-values control family-wise error rate for Bonferroni, Holm, Hochberg, and Hommel under their respective assumptions; BH and BY control false discovery rate under their respective dependence assumptions.",
+      "The p-values are not validated to lie in [0, 1]; this follows the documented implementation behavior and should not be interpreted as a recommendation to supply out-of-range p-values."
+    ]
+  },
+  "result": {
+    "type": "numeric-vector",
+    "fields": []
+  },
+  "errors": {
+    "conditions": [
+      {
+        "when": "options contains an unknown key",
+        "message": "An unknown-option TypeError is raised.",
+        "kind": "TypeError"
+      },
+      {
+        "when": "method is empty, invalid, or an ambiguous abbreviation",
+        "message": "A RangeError describing the invalid method is raised.",
+        "kind": "RangeError"
+      },
+      {
+        "when": "n is smaller than the number of non-NaN p-values",
+        "message": "A RangeError states that n must be at least the number of non-NaN p-values.",
+        "kind": "RangeError"
+      },
+      {
+        "when": "n is infinite",
+        "message": "A RangeError states that n must be finite.",
+        "kind": "RangeError"
+      },
+      {
+        "when": "method is Hommel and n is not an integer",
+        "message": "A RangeError states that n must be an integer for Hommel.",
+        "kind": "RangeError"
+      },
+      {
+        "when": "method is Hommel and n exceeds 65536",
+        "message": "A RangeError states the maximum supported Hommel n.",
+        "kind": "RangeError"
+      }
+    ],
+    "warnings": []
+  },
+  "interface": {
+    "controls": [
+      {
+        "argument": "p",
+        "widget": "numeric-vector-input",
+        "label": "P-values",
+        "help": "Enter the unadjusted p-values.",
+        "order": 1
+      },
+      {
+        "argument": "options.method",
+        "widget": "select",
+        "label": "Adjustment method",
+        "help": "Choose a multiple-comparison adjustment procedure.",
+        "group": "method",
+        "order": 2,
+        "options": [
+          "holm",
+          "hochberg",
+          "hommel",
+          "bonferroni",
+          "BH",
+          "BY",
+          "fdr",
+          "none"
+        ]
+      },
+      {
+        "argument": "options.n",
+        "widget": "integer-input",
+        "label": "Number of comparisons",
+        "help": "Defaults to the number of non-missing p-values; must not be smaller.",
+        "group": "advanced",
+        "order": 3,
+        "advanced": true
+      }
+    ]
+  },
+  "implementations": {
+    "typescript": {
+      "status": "implemented",
+      "symbol": "pAdjust",
+      "source": "src/htest/pAdjust.ts"
+    }
+  },
+  "verification": {
+    "tests": [
+      "test/padjust.test.ts"
+    ],
+    "fixtures": [
+      "test/fixtures/pAdjust.json"
+    ],
+    "oracle": [
+      "oracle/padjust.R",
+      "oracle/_htest.R"
+    ]
+  }
+}
