@@ -35,6 +35,13 @@
       "area": "hypothesis-tests",
       "spec": "functions/hypothesis-tests/shapiro-test.json",
       "status": "draft"
+    },
+    {
+      "id": "rstats.hypothesis.binom-test",
+      "name": "binomTest",
+      "area": "hypothesis-tests",
+      "spec": "functions/hypothesis-tests/binom-test.json",
+      "status": "draft"
     }
   ]
 }
