@@ -1,0 +1,169 @@
+{
+  "formatVersion": "0.1.0",
+  "function": {
+    "id": "rstats.distribution.qgamma",
+    "name": "qgamma",
+    "area": "distributions"
+  },
+  "contract": {
+    "overloads": [
+      {
+        "id": "vectorized",
+        "description": "Evaluate the gamma quantile function.",
+        "arguments": [
+          {
+            "id": "p",
+            "position": 1,
+            "type": "numeric-input",
+            "required": true,
+            "description": "Probability value(s), or log probabilities when logP is true."
+          },
+          {
+            "id": "shape",
+            "position": 2,
+            "type": "number",
+            "required": true,
+            "description": "Gamma shape parameter."
+          },
+          {
+            "id": "options",
+            "position": 3,
+            "type": "gamma-tail-options",
+            "required": false,
+            "default": {},
+            "description": "Gamma parameterization and output-tail options.",
+            "options": [
+              {
+                "id": "rate",
+                "type": "number",
+                "required": false,
+                "description": "Rate; defaults to 1 when scale is also omitted."
+              },
+              {
+                "id": "scale",
+                "type": "number",
+                "required": false,
+                "description": "Scale; defaults to 1/rate."
+              },
+              {
+                "id": "lowerTail",
+                "type": "boolean",
+                "required": false,
+                "default": true,
+                "description": "Use lower-tail probability when true."
+              },
+              {
+                "id": "logP",
+                "type": "boolean",
+                "required": false,
+                "default": false,
+                "description": "Interpret or return log probabilities."
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "semantics": {
+    "summary": "Evaluates the inverse gamma cumulative distribution function.",
+    "details": [
+      "For lowerTail true, returns the gamma quantile corresponding to cumulative probability p; when lowerTail is false, it uses the upper-tail probability.",
+      "The rate parameter is the reciprocal of scale. The defaults are rate 1, scale 1, lowerTail true, and logP false.",
+      "If rate and scale are both supplied, scale must equal 1/rate within the implementation's relative tolerance of 1e-15; otherwise RangeError is raised.",
+      "When logP is true, p is interpreted as a natural-log probability.",
+      "Probability endpoints map to zero or positive infinity according to the requested tail; invalid probability inputs produce NaN.",
+      "NaN in p, shape, or the effective scale produces NaN. Negative shape or non-positive scale produces NaN.",
+      "When shape is zero, the quantile is zero for interior probabilities; an infinite shape maps interior probabilities to positive infinity."
+    ],
+    "statisticalNotes": [
+      "The function is vectorized: scalar input returns a scalar, while array or Float64Array input preserves its length and container representation."
+    ]
+  },
+  "result": {
+    "type": "numeric-result",
+    "fields": [
+      {
+        "id": "value",
+        "type": "numeric-result",
+        "description": "Density, probability, or quantile result with the same shape as the input."
+      }
+    ]
+  },
+  "errors": {
+    "conditions": [
+      {
+        "when": "rate and scale are both supplied but their product differs from 1 by at least 1e-15",
+        "message": "A RangeError states that rate and scale can both be given only when scale equals 1/rate.",
+        "kind": "RangeError"
+      },
+      {
+        "when": "options contains a key outside the function's documented option set",
+        "message": "An unknown-option TypeError is raised for qgamma.",
+        "kind": "TypeError"
+      }
+    ],
+    "warnings": []
+  },
+  "interface": {
+    "controls": [
+      {
+        "argument": "p",
+        "widget": "numeric-vector-input",
+        "label": "Probability value(s), or log probabilities when logP is true.",
+        "order": 1
+      },
+      {
+        "argument": "shape",
+        "widget": "number-input",
+        "label": "Shape",
+        "group": "distribution-parameters",
+        "order": 2
+      },
+      {
+        "argument": "options.rate",
+        "widget": "number-input",
+        "label": "Rate",
+        "group": "distribution-parameters",
+        "order": 3
+      },
+      {
+        "argument": "options.scale",
+        "widget": "number-input",
+        "label": "Scale",
+        "group": "distribution-parameters",
+        "order": 4
+      },
+      {
+        "argument": "options.lowerTail",
+        "widget": "checkbox",
+        "label": "Lower tail",
+        "group": "probability",
+        "order": 5
+      },
+      {
+        "argument": "options.logP",
+        "widget": "checkbox",
+        "label": "Log probability",
+        "group": "probability",
+        "order": 6
+      }
+    ]
+  },
+  "implementations": {
+    "typescript": {
+      "status": "implemented",
+      "symbol": "qgamma",
+      "source": "src/distributions/gamma.ts"
+    }
+  },
+  "verification": {
+    "tests": [
+      "test/fuzz1351-distributions-dpq.test.ts",
+      "test/distributionProperties.test.ts",
+      "test/core129distributions.test.ts"
+    ],
+    "fixtures": [],
+    "oracle": []
+  }
+}
