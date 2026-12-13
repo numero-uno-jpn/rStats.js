@@ -839,3 +839,7 @@ bootstrap validator は interface control の `options` 配列と、対応する
 ### A.35 option prerequisite の参照整合性
 
 option descriptor の `requires` が参照する引数 ID を、同じ overload の全引数集合と照合する。引数の宣言順に依存せず、nested option に prerequisite が追加された場合も再帰的に検査する。未知の引数を prerequisite として記述した契約は bootstrap 段階で失敗する。
+
+### A.36 accepted value / UI choice の重複拒否
+
+function schema の `acceptedValues`、`acceptedTypes`、interface control の `options` に `uniqueItems` を設定した。意味上集合として扱う値に重複があると UI 表示や適合判定が曖昧になるためである。Ajv 回帰プローブでは tTest の acceptedValues に重複値を追加した文書が拒否されることを確認対象に加えた。
