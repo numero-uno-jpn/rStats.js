@@ -25,7 +25,7 @@ rStats.js のショーケースと統計計算の検証に必要なデータを�
 | Synthetic survival cohort | 800 × 6 | 指数ベースラインハザード、既知の共変量係数、独立打ち切り | Kaplan–Meier、Log-rank、Cox |
 | Synthetic longitudinal mixed-model data | 539行 × 7列 | ランダム切片・傾き、固定効果、群×時間交互作用、不均衡な測定 | 反復測定、線形混合モデル |
 | Synthetic binary-outcome meta-analysis | 40 × 7 | 研究間効果の平均と異質性 τ が既知 | 固定・ランダム効果、Q、I²、Forest plot |
-| Synthetic numerical stress-test data | 256 × 8 | 極端な尺度、近似重複列、ほぼ定数の列、外れ値、欠損 | 数値安定性、ランク判定、欠損処理 |
+| Synthetic numerical stress-test data | 256 × 8 | 極端な尺度、近似重複列、ほぼ定数の列、外れ値、欠損 | 数値安定性、ランク判定、欠損処理 |\n| Synthetic Air Quality hourly time series | 9,358 × 15 | 時間単位の季節性、センサー風変数、既知の回帰係数 | 時系列、相関、重回帰、トレンド可視化 |
 
 ## UCI データの出典・ライセンス
 
