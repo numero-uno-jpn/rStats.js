@@ -12,6 +12,7 @@ This directory contains the language-neutral public contracts for rStats functio
 ## Layout
 
 - `catalog.json`: index of function specifications.
+- `common-types.json`: registry of language-neutral type IDs referenced by contracts.
 - `schema/`: JSON Schema definitions for catalogues, function contracts, and shared types.
 - `functions/`: one JSON file per function contract.
 
