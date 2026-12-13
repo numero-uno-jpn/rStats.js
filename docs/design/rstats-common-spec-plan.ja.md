@@ -747,3 +747,7 @@ bootstrap validator に以下の横断検査を追加した。
 - UI control の `argument` が実在する引数または option（`options.foo` 形式を含む）を参照すること。ネストした option も参照候補に含める。
 
 これらは宣言的な仕様データの整合性検査であり、実行時コードや統計計算には介入しない。
+
+### A.20 パス検証のクロスプラットフォーム化
+
+bootstrap validator の spec root containment check を、`/` の文字列 prefix 比較から Node.js の `path.relative` / `isAbsolute` / `sep` による判定へ変更した。Windows の区切り文字でも正しく動作し、root 外へのパス参照を引き続き拒否する。
