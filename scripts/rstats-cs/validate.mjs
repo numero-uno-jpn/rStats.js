@@ -89,6 +89,48 @@ try {
     if (spec.function?.name !== entry.name) {
       fail(`${entry.spec}: function.name does not match catalogue name ${entry.name}`);
     }
+    const verification = spec.verification;
+    if (verification !== undefined) {
+      if (!verification || typeof verification !== "object" || Array.isArray(verification)) {
+        fail(`${entry.spec}: verification must be an object`);
+      } else {
+        for (const kind of ["tests", "fixtures", "oracle"]) {
+          const references = verification[kind] ?? [];
+          if (!Array.isArray(references)) {
+            fail(`${entry.spec}: verification.${kind} must be an array`);
+            continue;
+          }
+          const seenReferences = new Set();
+          for (const reference of references) {
+            if (typeof reference !== "string" || reference.length === 0) {
+              fail(`${entry.spec}: verification.${kind} entries must be non-empty paths`);
+              continue;
+            }
+            if (seenReferences.has(reference)) {
+              fail(`${entry.spec}: duplicate verification path in ${kind}: ${reference}`);
+              continue;
+            }
+            seenReferences.add(reference);
+            const resolvedPath = resolve(repoRoot, reference);
+            const fromRepoRoot = relative(repoRoot, resolvedPath);
+            if (fromRepoRoot === ".." || fromRepoRoot.startsWith(`..${sep}`) || isAbsolute(fromRepoRoot)) {
+              fail(`${entry.spec}: verification path escapes repository root: ${reference}`);
+              continue;
+            }
+            try {
+              await access(resolvedPath);
+            } catch {
+              fail(`${entry.spec}: verification path not found: ${reference}`);
+            }
+          }
+        }
+        for (const key of Object.keys(verification)) {
+          if (!["tests", "fixtures", "oracle"].includes(key)) {
+            fail(`${entry.spec}: unknown verification category ${key}`);
+          }
+        }
+      }
+    }
     const typescriptImplementation = spec.implementations?.typescript;
     if (typescriptImplementation?.status === "implemented") {
       if (typescriptImplementation.symbol !== entry.name) {
