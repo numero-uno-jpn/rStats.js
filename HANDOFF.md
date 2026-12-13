@@ -78,6 +78,11 @@ experiments/review1443-log.md (まずここを読む)。済んだもの (すべ�
   修正 scripts/glm-fix.mjs、私の点検 experiments/review1443-glm-triage.md (GLM の「確認」の約 3 割は偽の警報)。
   修正 33 件 (台帳 GL1〜GL9)、保留 7 件 (triage の末尾)。review1443-log.md の 15 節。
 
+- **null の選択肢は中心でエラー** (ユーザーの決定 2026-12-13): checkOptions と生成される src/internal/nullableOptions.ts
+  (scripts/option-keys.mjs --write)。分布・乱数の母数は NaN のまま。新しい選択肢で null を自分で扱うなら HANDLED_ELSEWHERE か
+  briefs/debug/null-handled.json に。契約の監査の性質 option-null で確かめる (CONTRACT_ONLY=option-null node scripts/contract-run.mjs)。
+  review1443-log.md の 16 節。
+
 **ユーザーの決定 (2026-12-12): 1.44.3 はまだ公開せず、レビューを続ける**。検定 (src/htest、約 3 万行) は分けて進める:
 前半済み → 表と割合済み → 多重比較ほか済み → ROC 済み →
 サンプルサイズと検出力済み → 同等性・一致・mcreg ほか済み。次の分野はユーザーと決める (未レビュー: 時系列・記述・分布・多変量・平滑化・因果・数値計算・線形代数・特殊関数・乱数・描画など)。進め方はメタ分析・検定 (前半) と同じ (レビュー 1 体 → 私が再現 →

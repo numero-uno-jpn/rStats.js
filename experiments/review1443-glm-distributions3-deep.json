@@ -1,0 +1,17 @@
+[
+ {
+  "id": "G1",
+  "file": "src/distributions/weibull.ts",
+  "line": 81,
+  "severity": "low",
+  "kind": "B",
+  "summary": "dweibull's `x === 0 && shape < 1` short-circuit returns +Infinity before the infinite-parameter branch, so for the input form scale = Infinity it returns Infinity where the defining formula (which this file evaluates as is for every other x when a parameter is infinite) gives 0 × Inf = NaN.",
+  "expected": "For infinite parameters the file's stated policy (header comment) and R's behaviour are to evaluate the defining formula as is: for x = 0, shape < 1, scale = Inf the density formula (shape/scale)·(x/scale)^(shape-1)·exp(-t) evaluates to 0 · Inf = NaN (and its log form to -Inf + Inf = NaN), so NaN should be returned — exactly as the neighbouring branch already does for every x > 0 with scale = Inf. The short-circuit is only needed for finite scale (where the formula legitimately gives Inf); it should be gated on finite parameters or moved inside the allFinite branch.",
+  "repro": "const finiteScale = T.dweibull(0, 0.5);                      // Infinity — correct, matches R\nconst infiniteScale = T.dweibull(0, 0.5, { scale: Infinity }); // Infinity — should be NaN like every other x under scale = Inf\nconst infiniteScalePos = T.dweibull(1, 0.5, { scale: Infinity }); // 0 — x > 0 takes the infinite-scale formula/limit path\nconst logForm = T.dweibull(0, 0.5, { scale: Infinity, log: true }); // Infinity — should be NaN\nreturn { finiteScale, infiniteScale, infiniteScalePos, logForm };",
+  "r": "print(dweibull(0, 0.5))\nprint(dweibull(0, 0.5, scale = Inf))\nprint(dweibull(1, 0.5, scale = Inf))\nprint(dweibull(0, 0.5, scale = Inf, log = TRUE))",
+  "output": "{\"finiteScale\":\"Infinity\",\"infiniteScale\":\"Infinity\",\"infiniteScalePos\":0,\"logForm\":\"Infinity\"}\n",
+  "rOutput": "[1] Inf\n[1] Inf\n[1] NaN\n[1] Inf\n\n[stderr] Warning message:\nIn dweibull(1, 0.5, scale = Inf) : NaNs produced\n",
+  "verdict": "confirmed",
+  "reason": "The output shows dweibull(0, 0.5, {scale: Infinity}) returns Infinity (and its log form Infinity), whereas R returns NaN for the density formula under scale = Inf, matching the claimed inconsistency with the file's infinite-parameter policy."
+ }
+]

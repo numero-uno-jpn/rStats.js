@@ -39,3 +39,9 @@
   止まっていて比較になっていない)。
 - linalg: 本物 G3 (長さ 0 のベクトルとの要素ごとの演算が NaN の行列、R は長さ 0)、G4 (outer の fun で "constructor" などを
   受ける)。保留 H2 (applyQ の階数落ち: R の出力は 7 桁の表示で 1.00000001 と区別できず証拠にならない)。special2 は所見 0。
+
+## 3 回目: 深い型だけの依頼文 (briefs/debug/glm-review-prompt-deep.md、8 部分)
+- 所見 0: causal・special2・timeseries1 (2 件とも GLM が取り下げ)。timeseries2 は考える過程が止まらず失敗。
+- 本物 4 件 (直す): distributions1 G1 (dhyper の台の外で 1e-89、R は 0)、distributions2 G1 (distSummary の nbinom で prob と
+  mu の両方を黙って mu)、multivariate G2 (naiveBayes の naAction が (x, y) の形で無視)、H2 (caCoord の nd を超える dim)。
+- 直さない: distributions3 G1 (x = 0・scale = Inf の端)、multivariate H1 (mjca の補助カテゴリ、R の出力で判断できない)。

@@ -579,7 +579,8 @@ export const CALLS: Record<string, FuzzCall> = onceEach({
       return { order: f.order, ar: f.ar, "var.pred": f.varPred, "x.mean": f.xMean, aic: f.aic, warnings: f.warnings };
     },
   },
-  acf: { call: (i, o) => ({ acf: acf(tsOf(i).x, o).acf, warnings: [] }) },
+  // (R's na.action = NULL is the default: not given, since 1.44.3 a null option is R's NA and an error)
+  acf: { call: (i, o) => ({ acf: acf(tsOf(i).x, { ...o, naAction: o.naAction ?? undefined }).acf, warnings: [] }) },
   StructTS: {
     call: (i, o) => {
       const s = tsOf(i);

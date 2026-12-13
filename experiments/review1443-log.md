@@ -278,3 +278,21 @@
   文・spline の method を先に確かめる 6 例: どれも意図した変化、R で matrix(1:4, 2) + numeric(0) は numeric(0) を確認) →
   precleanroomBits.test.ts に decidedPatterns (名前のパターンと理由) を足した。Node 24 通過 (修正後 15/15)、Node 22 は既知の
   4 件だけ (emmeans の 320 群は同時に流した負荷で落ち、単独では通る)。
+
+## 16. null の選択肢の一掃 (機械、2026-12-13、セッション 79)
+- ユーザーの決定: 浅い型は LLM でなく機械で全 src を一掃する。scripts/option-null-sweep.mjs (TypeScript 5 の型検査器で静的に、
+  1129 か所: 上流の naOptions を追えず偽の警報が多い) と、契約の監査の新しい性質 option-null (test/helpers/contract.ts:
+  JS の選択肢を 1 つずつ null にして、外したときと同じ答えなら「黙って既定値」、外すと答えが変わる例だけ) を作った。
+  網羅の配列の全 189 ファイルで 583 組 (関数と選択肢、所見 1805)。
+- ユーザーの決定: 型が null を許さない選択肢の null はエラー。分布・乱数の母数 (naOptions で NaN) は 12-12 の決定どおり NaN
+  のまま (確認した)。実装: scripts/option-keys.mjs が src/internal/nullableOptions.ts を生成 (型が null を許すもの・分布と
+  乱数の naOptions の数・関数が自分で扱うもの (rejectNullOptions・=== null・naNumber/matchChoice/matchAlternative の第 1 引数・
+  手書きの HANDLED_ELSEWHERE と briefs/debug/null-handled.json)。checkOptions がそれ以外の null を
+  "option 'x' of f is null (R's NA); leave it out for its default" で止める。test/optionNull1443.test.ts。
+- 調整: 広い除外 (選択肢を関数に渡す形) と分布以外の naOptions の除外は、NaN を既定値として扱う所で null が既定値のまま
+  だったので外した。これまでの修正の試験 (R に忠実な個別の扱い) が落ちた組は除外の一覧へ (自動で足して通るまで)。
+  網羅の試験の acf は R の NULL を未指定に写すよう直した。
+- 結果: 一掃は 583 組 → 77 組。残りの 3 組を直接呼んで確かめるとライブラリは正しい (null はエラーまたは NaN): 網羅の試験の
+  呼び出しの写し方が選択肢を組み立て直すときに null を落としていると判断。全体の試験 Node 24 通過 (12914 件)、Node 22 は
+  既知の 4 件だけ。
+- 深い型の GLM のレビュー (8 部分) と点検は experiments/review1443-glm-triage.md の 3 回目。

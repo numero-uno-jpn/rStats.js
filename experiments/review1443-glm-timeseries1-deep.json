@@ -1,0 +1,32 @@
+[
+ {
+  "id": "G1",
+  "file": "src/timeseries/ets.ts",
+  "line": 556,
+  "severity": "high",
+  "kind": "B",
+  "summary": "unscaleFit() rescales the initial seasonal states back to the data scale only for additive seasonality; for multiplicative seasonality the standardized fit's states (which equal the true states divided by the power-of-two scale c that ets always divides the series by) are returned unscaled, so par.s and the seasonal columns of states are wrong by a factor of c.",
+  "expected": "Multiplicative seasonal ETS is scale-equivariant: fitting z and z*64 gives identical standardized fits, and the reported seasonal states must differ by exactly 64 (R's ets reports states on the data scale). Instead both calls return the same values (ratio 1), i.e. every multiplicative-seasonal ets/hw fit reports seasonal states off by the factor c = 2^floor(log2(max|x|)) (e.g. 64 for data near 100). The fitted values and forecasts are mapped back correctly; only par.s and states are not.",
+  "repro": "const y = [10,12,13,10,14,15,11,13,10,12,14,11,13,15,10,12];\nconst a = T.ets(y, { frequency: 4, model: \"MAM\" });\nconst b = T.ets(y.map((v) => v * 64), { frequency: 4, model: \"MAM\" });\nreturn {\n  aS: a.par.s,\n  bS: b.par.s,\n  ratio: b.par.s.map((v, i) => v / a.par.s[i]), // should be 64 in every entry; comes out 1\n  lastStatesA: a.states[a.states.length - 1],\n  lastStatesB: b.states[b.states.length - 1],\n  fittedOk: b.fitted.map((v, i) => v / a.fitted[i]), // 64, showing only the states are wrong\n};",
+  "r": "library(forecast)\ny <- ts(c(10,12,13,10,14,15,11,13,10,12,14,11,13,15,10,12), frequency=4)\nf1 <- ets(y, model=\"MAM\")\nf2 <- ets(64*y, model=\"MAM\")\nprint(f1$par)\nprint(f2$par)\nprint(f1$states[nrow(f1$states),])\nprint(f2$states[nrow(f2$states),])",
+  "output": "{\"aS\":[0.9304205937263779,0.9881500779755923,1.1047954346936635],\"bS\":[0.9304205937263779,0.9881500779755923,1.1047954346936635],\"ratio\":[1,1,1],\"lastStatesA\":[12.624108246224862,0.05796375279754114,0.9304229954567176,0.9881483167686655,1.1047973270253293,0.9766313854407527],\"lastStatesB\":[807.9429277583912,3.709680179042633,0.9304229954567176,0.9881483167686655,1.1047973270253293,0.9766313854407527],\"fittedOk\":[64,64,64,64,64,64,64,64,64,64,64,64,64,64,64,64]}\n",
+  "rOutput": "       alpha         beta        gamma            l            b           s0 \n2.940228e-04 1.000012e-04 1.000072e-04 1.162499e+01 6.219558e-02 9.372253e-01 \n          s1           s2 \n9.865482e-01 1.100438e+00 \n       alpha         beta        gamma            l            b           s0 \n8.659044e-04 8.658918e-04 3.364647e-04 7.547777e+02 4.152946e+00 9.290900e-01 \n          s1           s2 \n9.882024e-01 1.102781e+00 \n          l           b          s1          s2          s3          s4 \n12.62091039  0.06224699  0.93722583  0.98654819  1.10044317  0.97578757 \n          l           b          s1          s2          s3          s4 \n820.2272466   4.0215943   0.9290841   0.9881805   1.1027730   0.9798986 \n",
+  "verdict": "not_confirmed",
+  "reason": "The output shows ratio 1 for par.s, but R's own output shows the same behaviour: f2$par s0/s1/s2 (0.929, 0.988, 1.103) and f2's last states are essentially identical to f1's, not scaled by 64. So the library's unscaled multiplicative seasonal states match R's ets, contradicting the claim that R reports them on the data scale."
+ },
+ {
+  "id": "G2",
+  "file": "src/timeseries/holtWinters.ts",
+  "line": 114,
+  "severity": "medium",
+  "kind": "B",
+  "summary": "holtWinters() fits the series divided by a power of two c at extreme scales but maps the seasonal coefficients back only for additive seasonality, so for seasonal=\"multiplicative\" the reported seasonal coefficients (and hence predictHoltWinters' predictions and intervals) are too small by a factor of c.",
+  "expected": "Multiplicative Holt-Winters is scale-equivariant: fitting x and x*k scales the level, trend, seasonal coefficients, fitted values and predictions all by k. The code multiplies the level and trend coefficients by c but not the seasonal ones (i < nb || add ? v*c : v), so predictions come out as pred_true/c instead of pred_true.",
+  "repro": "const base = [1,2,1,2,1,2,1,2,1,2,1,2];\nconst small = T.holtWinters(base, { frequency: 2, seasonal: \"multiplicative\", beta: false });\nconst big = T.holtWinters(base.map((v) => v * 2 ** 300), { frequency: 2, seasonal: \"multiplicative\", beta: false });\nconst ps = T.predictHoltWinters(small, { nAhead: 2 }).fit;\nconst pb = T.predictHoltWinters(big, { nAhead: 2 }).fit;\nreturn {\n  smallPred: ps,\n  bigPred: pb,\n  predRatio: pb.map((v, i) => v / ps[i]), // should be 2**300; comes out 0.5\n  smallSeasonal: small.coefficients.slice(1),\n  bigSeasonal: big.coefficients.slice(1), // should be 2**300 x small; is small/2\n};",
+  "r": "base <- ts(rep(1:2, 6), frequency=2)\ns1 <- HoltWinters(base, seasonal=\"multiplicative\", beta=FALSE)\ns2 <- HoltWinters(base*2^300, seasonal=\"multiplicative\", beta=FALSE)\nprint(predict(s1, n.ahead=2))\nprint(predict(s2, n.ahead=2))\nprint(s1$coefficients)\nprint(s2$coefficients)",
+  "output": "{\"smallPred\":[0.9999999999999998,1.9999999999999996],\"bigPred\":[2.0370359763344856e+90,4.0740719526689713e+90],\"predRatio\":[2.037035976334486e+90,2.037035976334486e+90],\"smallSeasonal\":[0.6666666666666666,1.3333333333333333],\"bigSeasonal\":[0.6666666666666666,1.3333333333333333]}\n",
+  "rOutput": "Time Series:\nStart = c(7, 1) \nEnd = c(7, 2) \nFrequency = 2 \n     fit\n[1,]   1\n[2,]   2\nTime Series:\nStart = c(7, 1) \nEnd = c(7, 2) \nFrequency = 2 \n              fit\n[1,] 2.037036e+90\n[2,] 4.074072e+90\n        a        s1        s2 \n1.5000000 0.6666667 1.3333333 \n           a           s1           s2 \n3.055554e+90 6.666667e-01 1.333333e+00 \n\n[stderr] Warning message:\nIn HoltWinters(base, seasonal = \"multiplicative\", beta = FALSE) :\n  optimization difficulties: ERROR: ABNORMAL_TERMINATION_IN_LNSRCH\nWarning message:\nIn HoltWinters(base * 2^300, seasonal = \"multiplicative\", beta = FALSE) :\n  optimization difficulties: ERROR: ABNORMAL_TERMINATION_IN_LNSRCH\n",
+  "verdict": "not_confirmed",
+  "reason": "The output shows predRatio ≈ 2.037e90 = 2^300, i.e. predictions ARE scaled correctly (the claim predicted 0.5), and the identical seasonal coefficients match R's output, where s1/s2 are also 0.667/1.333 for both scales (multiplicative seasonal coefficients are scale-invariant in R too)."
+ }
+]

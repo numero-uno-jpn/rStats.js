@@ -24,10 +24,13 @@ if (args[0] === "--list" || args.length === 0) {
   process.exit(0);
 }
 const part = args[0];
+// (--prompt <name>: briefs/debug/glm-review-prompt-<name>.md, the report experiments/review1443-glm-<part>-<name>.md)
+const promptName = args.includes("--prompt") ? args[args.indexOf("--prompt") + 1] : undefined;
+const tag = promptName ? `${part}-${promptName}` : part;
 const useR = !args.includes("--no-r");
 const spec = PARTS.parts[part];
 if (spec === undefined) throw new Error(`unknown part ${part}`);
-const WORK = join(homedir(), ".claude/jobs/e76da9c2/tmp/glm", part);
+const WORK = join(homedir(), ".claude/jobs/e76da9c2/tmp/glm", tag);
 mkdirSync(WORK, { recursive: true });
 const LOG = join(WORK, "calls.log");
 // (the file has comment lines starting with #; the key is the other line)
@@ -93,7 +96,7 @@ const ENTRIES = readdirSync(join(ROOT, "dist")).filter((f) => f.endsWith(".js") 
 const T = Object.assign({}, ...(await Promise.all(ENTRIES.map((f) => import(join(ROOT, "dist", f))))));
 const exportsList = Object.keys(T).sort().join(", ");
 
-const SYSTEM = readFileSync(join(ROOT, "briefs/debug/glm-review-prompt.md"), "utf8");
+const SYSTEM = readFileSync(join(ROOT, `briefs/debug/glm-review-prompt${promptName ? `-${promptName}` : ""}.md`), "utf8");
 const user = `Part: ${part} (${spec.title}).\n\nThe exports of the library object T (call them as T.name(...)):\n${exportsList}\n\nThe source of this part:\n\n${source}`;
 
 // a finding's script: run confined (read dist and its own folder only)
@@ -124,7 +127,7 @@ function runR(id, code) {
 console.log(`${part}: ${spec.files.length} files, asking ${MODEL}`);
 // two rounds: the second asks for findings other than those of the first
 // (--reuse: the findings of the last run, their scripts run and judged again)
-const JSON_OUT = join(ROOT, `experiments/review1443-glm-${part}.json`);
+const JSON_OUT = join(ROOT, `experiments/review1443-glm-${tag}.json`);
 let findings;
 if (args.includes("--reuse")) {
   findings = JSON.parse(readFileSync(JSON_OUT, "utf8")).map(({ id, file, line, severity, summary, expected, repro, r }) => ({ id, file, line, severity, summary, expected, repro, r }));
@@ -173,6 +176,6 @@ const md = [`# Review 1.44.3 (GLM-5.3 Flash): ${part}`, "", `${spec.title}. Mode
   ...ok.flatMap((f) => [`### ${f.id}`, `${f.summary}`, "", `Expected: ${f.expected}`, "", "```js", f.repro, "```", "Output:", "```", f.output.trim(), "```",
     ...(f.rOutput ? ["R:", "```r", f.r.trim(), "```", "```", f.rOutput.trim(), "```"] : []), `Verdict: ${f.reason}`, ""]),
   `Confirmed by the model: ${ok.length} of ${findings.length}`, ""].join("\n");
-writeFileSync(join(ROOT, `experiments/review1443-glm-${part}.md`), md);
+writeFileSync(join(ROOT, `experiments/review1443-glm-${tag}.md`), md);
 writeFileSync(JSON_OUT, JSON.stringify(findings, null, 1));
-console.log(`confirmed ${ok.length} of ${findings.length}: experiments/review1443-glm-${part}.md`);
+console.log(`confirmed ${ok.length} of ${findings.length}: experiments/review1443-glm-${tag}.md`);
