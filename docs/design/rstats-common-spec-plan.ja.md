@@ -1045,3 +1045,8 @@ TypeScript checker の vector shape 判定を union constituent ごとに行う�
 dnorm の入力は Vectorizable constraint を持つ generic parameter で宣言されている。checker が generic parameter 自体を array / scalar として判定すると、実際の許容形状を認識できないため、TypeScript Compiler API から base constraint を取得して共通型照合へ渡すようにした。これにより generic API の型変数名や型パラメータの存在を理由に、vectorized input の静的照合が誤って失敗しない。
 
 constraint が取得できない場合は従来どおり未判定として扱い、実装から型を推測しない。
+### A.64 optional union を含む record / matrix shape の照合
+
+optional parameter や optional record field は TypeScript 上で undefined を含む union として現れる。record checker と matrix checker が union 全体を単一 object / array として扱わないよう、nullish constituent を除いた各実体型を個別に検査するようにした。semantic union の acceptedValues 判定は literal union 全体を必要とするため、そちらの既存経路は維持し、record / matrix の形状判定に限定して union を展開する。
+
+これにより tTest / pAdjust / binomTest / glm / dnorm の optional options を含む宣言を、undefined の存在だけで誤って拒否しない。
