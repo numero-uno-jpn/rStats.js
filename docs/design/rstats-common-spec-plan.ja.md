@@ -1315,3 +1315,8 @@ catalog は44関数となった。実行検証は未実施。
 `dbeta`、`pbeta`、`qbeta` を追加した。`beta-density-options` と `beta-tail-options` に log、lowerTail、logP、ncp を定義し、central / noncentral beta の切替、support [0, 1]、shape parameter の境界、point-mass convention、確率端点を記録した。
 
 catalog は47関数となった。実行検証は未実施。
+
+
+### A.109 Beta 分布仕様の型参照照合
+
+`dbeta`、`pbeta`、`qbeta` の3仕様について、common-types registry の引数型・結果型参照と options record の field ID / type / requiredness を静的に照合した。不一致は0件。これはファイル間の静的照合であり、schema validator や TypeScript checker の実行を意味しない。
