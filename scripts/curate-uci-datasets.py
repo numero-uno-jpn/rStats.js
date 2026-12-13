@@ -42,12 +42,12 @@ SOURCES = [
         "transformations": ["Re-serialized the official UCI data.csv as UTF-8 comma-separated CSV; column names, observations, and row order are retained. This UCI download is the 649-row Portuguese-course table."],
     },
     {
-        "id": "air-quality", "uci_id": 360, "slug": "air%20quality", "name": "Air Quality",
-        "doi": "10.24432/C59K5F", "rows": 9357, "columns": 15, "missingTokens": ["-200"],
-        "citation": "Vito, S. (2008). Air Quality [Dataset]. UCI Machine Learning Repository. https://doi.org/10.24432/C59K5F",
-        "analyses": ["time series exploration", "trend and seasonality", "autocorrelation", "missing-data analysis", "multiple regression"],
-        "description": "Hourly air-quality sensor measurements from an Italian city, with date/time fields and missing-value codes.",
-        "transformations": ["Re-serialized the official UCI CSV as UTF-8 comma-separated CSV. The original time fields and -200 missing-value sentinel are retained; convert -200 to missing before analyses where appropriate."],
+        "id": "metro-interstate-traffic-volume", "uci_id": 492, "slug": "metro+interstate+traffic+volume", "name": "Metro Interstate Traffic Volume",
+        "doi": "10.24432/C5X60B", "rows": 48204, "columns": 9,
+        "citation": "Hogue, J. (2019). Metro Interstate Traffic Volume [Dataset]. UCI Machine Learning Repository. https://doi.org/10.24432/C5X60B",
+        "analyses": ["time series exploration", "trend and seasonality", "autocorrelation", "regression", "forecasting", "holiday and weather effects"],
+        "description": "Hourly westbound I-94 traffic volume with weather and holiday variables from the Minneapolis–St Paul area.",
+        "transformations": ["Re-serialized the official UCI CSV as UTF-8 comma-separated CSV; all nine columns and chronological source records are retained."],
     },
     {
         "id": "breast-cancer-wisconsin-diagnostic", "uci_id": 17, "slug": "breast-cancer-wisconsin-diagnostic", "name": "Breast Cancer Wisconsin (Diagnostic)",
