@@ -62,10 +62,23 @@ try {
     throw new Error("common-types.json must declare the catalogue formatVersion and a types array");
   }
   const typeIds = new Set();
+  const sharedTypeById = new Map();
   for (const type of sharedTypes.types) {
     if (!type.id || !type.kind || !type.description) fail("shared type is missing id, kind, or description");
     if (typeIds.has(type.id)) fail(`duplicate shared type ID: ${type.id}`);
     typeIds.add(type.id);
+    sharedTypeById.set(type.id, type);
+  }
+  for (const type of sharedTypes.types) {
+    if (["vector", "matrix"].includes(type.kind)) {
+      if (typeof type.elementType !== "string") {
+        fail(`shared type "${type.id}" must declare an elementType`);
+      } else if (sharedTypeById.get(type.elementType)?.kind !== "scalar") {
+        fail(`shared type "${type.id}" elementType must reference a registered scalar type: ${type.elementType}`);
+      }
+    } else if (Object.hasOwn(type, "elementType")) {
+      fail(`shared type "${type.id}" may declare elementType only when kind is vector or matrix`);
+    }
   }
 
   const ids = new Set();
