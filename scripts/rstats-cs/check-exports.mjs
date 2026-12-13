@@ -253,8 +253,11 @@ function checkResultFields(signature, resultSpec, context, overloadId) {
 
   let count = 0;
   for (const field of expected) {
-    const overloadCondition = /^overload\s*==\s*([A-Za-z0-9_-]+)$/.exec(field.conditional ?? "");
-    if (overloadCondition && overloadCondition[1] !== overloadId) continue;
+    if (field.conditional) {
+      const overloadCondition = /^overload\s*==\s*([A-Za-z0-9_-]+)$/.exec(field.conditional);
+      // Conditions outside the explicitly supported overload selector are not interpreted here.
+      if (!overloadCondition || overloadCondition[1] !== overloadId) continue;
+    }
     const matches = objectConstituents.flatMap((type) =>
       checker.getPropertiesOfType(type).filter((property) => property.getName() === field.id),
     );
@@ -262,6 +265,13 @@ function checkResultFields(signature, resultSpec, context, overloadId) {
       count += 1;
       console.error(\`FAIL \${context}: result field "\${field.id}" is absent from the TypeScript return type\`);
       continue;
+    }
+    if (typeof field.required === "boolean") {
+      const actualRequired = matches.some((property) => (property.flags & ts.SymbolFlags.Optional) === 0);
+      if (actualRequired !== field.required) {
+        count += 1;
+        console.error(`FAIL ${context}: result field "${field.id}" requiredness differs (spec: ${field.required}; TypeScript: ${actualRequired})`);
+      }
     }
     const expectedCategory = field.type === "integer" ? "number" : field.type;
     if (["number", "boolean", "string"].includes(expectedCategory)) {
