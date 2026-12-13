@@ -941,3 +941,10 @@ catalog の6仕様について、JSON document の読み取り、各 spec / impl
 共通型 registry の vector / matrix 定義に scalar type ID の `elementType` を追加した。numeric / integer / string / boolean の各 vector、numeric / integer matrix、および count pair を明示的に分類する。scalar・record・semantic union にはこの属性を付けず、複合的な受理形状を単純な配列型へ誤って縮約しない。
 
 JSON Schema は vector / matrix に `elementType` を必須とし、それ以外の kind では禁止する。bootstrap validator は参照先が registry に存在し、かつ scalar kind であることを確認する。Ajv regression probes に欠落・誤配置ケースを追加した。これは言語非依存の型メタデータ整備であり、runtime API・統計計算・数値 fixture は変更しない。
+
+
+### A.50 TypeScript shape checker の registry 駆動化
+
+TypeScript API checker の vector / matrix 要素型対応表をコード内の重複定義から共通型 registry 由来へ変更した。各 vector / matrix type ID の期待要素カテゴリは `elementType` を参照し、integer は TypeScript の number 表現へ対応付ける。今後、新しい共通 vector / matrix 型を追加した際に checker 側の別表を更新し忘れる不整合を減らす。
+
+これは既存の静的型形状チェックの情報源を統一する変更であり、型の意味を TypeScript から推測したり、runtime・統計計算を変更したりしない。検証実行は最終一括検証に留保する。
