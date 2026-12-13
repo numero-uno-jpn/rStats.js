@@ -325,12 +325,34 @@
     {
       "id": "p-adjust-options",
       "kind": "record",
-      "description": "Options record for p-value adjustment, containing the method and optional comparison count."
+      "description": "Options record for p-value adjustment, containing the method and optional comparison count.",
+      "fields": [
+        {
+          "id": "method",
+          "type": "p-adjust-method",
+          "required": false,
+          "description": "Adjustment method name; unambiguous abbreviations are accepted."
+        },
+        {
+          "id": "n",
+          "type": "number",
+          "required": false,
+          "description": "Number of comparisons."
+        }
+      ]
     },
     {
       "id": "glm-power-link",
       "kind": "record",
-      "description": "Power-link specification object accepted by glm link configuration."
+      "description": "Power-link specification object accepted by glm link configuration.",
+      "fields": [
+        {
+          "id": "power",
+          "type": "number",
+          "required": true,
+          "description": "Exponent of the power link."
+        }
+      ]
     }
   ]
 }
