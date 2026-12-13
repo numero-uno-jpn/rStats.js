@@ -16,6 +16,66 @@
       "sourceFile": "inst/extdata/penguins.csv",
       "metadata": "real/palmer-penguins/metadata.json",
       "notice": "real/palmer-penguins/NOTICE.md"
+    },
+    {
+      "id": "iris",
+      "name": "Iris",
+      "file": "real/iris/data.csv",
+      "format": "csv",
+      "rows": 150,
+      "columns": 5,
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "origin": "real",
+      "sourceRepository": "https://archive.ics.uci.edu/",
+      "sourceDoi": "10.24432/C56C76",
+      "metadata": "real/iris/metadata.json",
+      "notice": "real/iris/NOTICE.md"
+    },
+    {
+      "id": "wine-quality",
+      "name": "Wine Quality",
+      "file": "real/wine-quality/data.csv",
+      "format": "csv",
+      "rows": 6497,
+      "columns": 13,
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "origin": "real",
+      "sourceRepository": "https://archive.ics.uci.edu/",
+      "sourceDoi": "10.24432/C56S3T",
+      "metadata": "real/wine-quality/metadata.json",
+      "notice": "real/wine-quality/NOTICE.md"
+    },
+    {
+      "id": "student-performance",
+      "name": "Student Performance",
+      "file": "real/student-performance/data.csv",
+      "format": "csv",
+      "rows": 649,
+      "columns": 33,
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "origin": "real",
+      "sourceRepository": "https://archive.ics.uci.edu/",
+      "sourceDoi": "10.24432/C5TG7T",
+      "metadata": "real/student-performance/metadata.json",
+      "notice": "real/student-performance/NOTICE.md"
+    },
+    {
+      "id": "bank-marketing",
+      "name": "Bank Marketing",
+      "file": "real/bank-marketing/data.csv",
+      "format": "csv",
+      "rows": 45211,
+      "columns": 17,
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "origin": "real",
+      "sourceRepository": "https://archive.ics.uci.edu/",
+      "sourceDoi": "10.24432/C5K306",
+      "metadata": "real/bank-marketing/metadata.json",
+      "notice": "real/bank-marketing/NOTICE.md"
     }
   ]
 }
