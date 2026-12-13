@@ -692,3 +692,11 @@ For documented object result fields whose contract type is the primitive `number
 The check remains intentionally limited: it does not yet verify optionality, aliases, nested records, vector element types, or whether a conditional field is available under the correct overload. The next stage should formalize those rules from the contract schema before expanding the checker. No statistical formula or calculation is implemented in this validation tooling; calculations remain delegated to rStats.js.
 
 No local tests or Actions workflows have been run; the full validation is reserved for the final batch as instructed.
+
+### A.12 Declarative constraint-expression parser
+
+A dependency-free parser now validates every `constraints[].expression` in all catalogue function specs. It implements the documented grammar (identifiers, numeric/string/boolean literals, comparisons, boolean operators, parentheses, and the three fixed predicates) and rejects property access, assignments, arbitrary calls, malformed syntax, and trailing tokens. The script includes valid/invalid parser probes and is part of `npm run spec:validate`.
+
+This parser deliberately does not evaluate expressions. It is a syntax and allowlist boundary, not a constraint solver and not a statistical engine. It must never reimplement statistical calculations; any numerical evaluation in the future belongs to rStats.js. The current expression set in the three draft contracts is covered by the grammar.
+
+The parser and its probes have not been executed in this session. As requested, all validation remains queued for the final batch; GitHub Actions has not been triggered.
