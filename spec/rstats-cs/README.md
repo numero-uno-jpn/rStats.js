@@ -44,3 +44,30 @@ the repository adopts an explicit validator dependency.
 
 The initial `tTest` contract was authored from the repository's own public TypeScript declarations,
 TSDoc, and implementation behavior. It does not reproduce third-party source code or documentation.
+
+
+## Declarative constraint expressions
+
+The `expression` field of a constraint is a restricted expression string, not executable JavaScript.
+The initial grammar supports identifiers (such as `value`, `family`, and `link`), numeric and string
+literals, comparison operators (`==`, `!=`, `<`, `<=`, `>`, `>=`), boolean operators
+(`and`, `or`, `not`), and parentheses. Function calls, property access, assignments, and arbitrary
+code are not allowed. A future validator must parse this grammar rather than evaluate the expression
+as JavaScript.
+
+GUI metadata is advisory presentation metadata. It must not change statistical validity or runtime
+behavior. Conditions such as `visibleWhen` and `enabledWhen` are UI rules, not statistical
+constraints.
+
+## Current coverage
+
+The experimental catalogue currently contains three drafts:
+
+- `tTest`: two overloads; hypothesis-test options and test-result fields.
+- `dnorm`: vectorized scalar/array input, output-shape preservation, and degenerate standard-deviation behavior.
+- `glm`: formula/data-frame and matrix interfaces, family/link selection, nested options, missing-row actions,
+  convergence controls, warnings, and formula-only result fields.
+
+These are design probes, not yet stable public contracts. In particular, the GLM contract intentionally records
+the distinction between formula and matrix forms. Do not infer that the two interfaces accept identical option
+types or expose identical result fields.
