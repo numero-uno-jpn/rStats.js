@@ -116,6 +116,30 @@ try {
     }
 
     if (testCase.name === "common-types") {
+      const emptyAcceptedValues = JSON.parse(await readFile(validData, "utf8"));
+      emptyAcceptedValues.types.find((type) => type.id === "alternative-hypothesis").acceptedValues = [];
+      const emptyAcceptedValuesPath = join(temporaryDirectory, "common-types.empty-accepted-values.json");
+      await writeFile(emptyAcceptedValuesPath, JSON.stringify(emptyAcceptedValues, null, 2) + "\n");
+      const emptyAcceptedValuesResult = validate(schema, emptyAcceptedValuesPath);
+      if (emptyAcceptedValuesResult.status === 0) {
+        failures += 1;
+        console.error("FAIL common-types: schema accepted an empty semantic acceptedValues list");
+      } else {
+        console.log("PASS common-types: rejects empty semantic acceptedValues");
+      }
+
+      const misplacedAcceptedValues = JSON.parse(await readFile(validData, "utf8"));
+      misplacedAcceptedValues.types.find((type) => type.id === "number").acceptedValues = ["1"];
+      const misplacedAcceptedValuesPath = join(temporaryDirectory, "common-types.misplaced-accepted-values.json");
+      await writeFile(misplacedAcceptedValuesPath, JSON.stringify(misplacedAcceptedValues, null, 2) + "\n");
+      const misplacedAcceptedValuesResult = validate(schema, misplacedAcceptedValuesPath);
+      if (misplacedAcceptedValuesResult.status === 0) {
+        failures += 1;
+        console.error("FAIL common-types: schema accepted acceptedValues on a scalar type");
+      } else {
+        console.log("PASS common-types: rejects acceptedValues on non-semantic types");
+      }
+
       const malformedVariants = JSON.parse(await readFile(validData, "utf8"));
       malformedVariants.types.find((type) => type.id === "numeric-input").variants = ["number"];
       const malformedVariantsPath = join(temporaryDirectory, "common-types.malformed-variants.json");
