@@ -23,7 +23,7 @@
 | データセット | 規模 | 主な用途 |
 |---|---:|---|
 | [Synthetic survival cohort](../../datasets/synthetic/survival-cohort/data.csv) | 800行 × 6列 | Kaplan–Meier、Log-rank、Cox回帰、打ち切り |
-| [Synthetic longitudinal mixed-model data](../../datasets/synthetic/longitudinal-mixed/data.csv) | カタログ参照 | 反復測定、ランダム切片・傾き、群×時間交互作用 |
+| [Synthetic longitudinal mixed-model data](../../datasets/synthetic/longitudinal-mixed/data.csv) | 539行 × 7列 | 反復測定、ランダム切片・傾き、群×時間交互作用 |
 | [Synthetic binary-outcome meta-analysis](../../datasets/synthetic/meta-analysis/data.csv) | 40研究 × 7列 | 固定効果・ランダム効果、異質性、予測区間、Forest plot |
 | [Synthetic numerical stress-test data](../../datasets/synthetic/numerical-stress/data.csv) | 256行 × 8列 | 欠損、外れ値、多重共線性、ランク判定、極端な尺度 |
 
