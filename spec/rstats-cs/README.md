@@ -31,7 +31,7 @@ which validates the catalogue, shared-type registry, and every function contract
 respective schemas. Ajv CLI is invoked at a pinned version through `npx`; it is a development/CI
 validator only and is not a runtime dependency of rStats.js. The follow-up regression probe
 checks that each schema accepts its canonical document and rejects an unexpected top-level
-property. The schema validation does not execute or interpret the declarative constraint expressions.
+property. The TypeScript Compiler API check then verifies that every catalogue function name is available as a runtime value from at least one package entry point. It uses the source entry points corresponding to the package's declared type exports; it does not yet compare parameter types, overloads, option defaults, or result shapes. The schema validation does not execute or interpret the declarative constraint expressions.
 
 ## Contract authoring rules
 
