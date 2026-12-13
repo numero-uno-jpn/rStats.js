@@ -7,6 +7,20 @@
       "area": "hypothesis-tests",
       "spec": "functions/hypothesis-tests/t-test.json",
       "status": "draft"
+    },
+    {
+      "id": "rstats.distribution.dnorm",
+      "name": "dnorm",
+      "area": "distributions",
+      "spec": "functions/distributions/dnorm.json",
+      "status": "draft"
+    },
+    {
+      "id": "rstats.models.glm",
+      "name": "glm",
+      "area": "generalized-linear-models",
+      "spec": "functions/models/glm.json",
+      "status": "draft"
     }
   ]
 }
