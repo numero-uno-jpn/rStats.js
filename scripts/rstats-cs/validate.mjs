@@ -123,6 +123,11 @@ try {
           }
         };
         checkOptions(arg.options, `argument ${arg.id}`);
+        for (const option of arg.options ?? []) {
+          if (typeof option.requires === "string" && !argumentIds.has(option.requires)) {
+            fail(`${entry.spec}: option "${option.id}" requires unknown argument "${option.requires}" in overload ${overload.id}`);
+          }
+        }
       }
     }
     const validControlArguments = new Set();
