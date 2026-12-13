@@ -69,25 +69,27 @@ try {
     typeIds.add(type.id);
     sharedTypeById.set(type.id, type);
   }
-  const variantVisitState = new Map();
-  const visitVariantType = (typeId, trail = []) => {
-    const state = variantVisitState.get(typeId) ?? 0;
+  const typeVisitState = new Map();
+  const visitTypeReferences = (typeId, trail = []) => {
+    const state = typeVisitState.get(typeId) ?? 0;
     if (state === 2) return;
     if (state === 1) {
-      fail(`cyclic semantic variant reference: ${[...trail, typeId].join(" -> ")}`);
+      fail(`cyclic shared type reference: ${[...trail, typeId].join(" -> ")}`);
       return;
     }
     const type = sharedTypeById.get(typeId);
-    if (!type || type.kind !== "semantic" || !Array.isArray(type.variants)) return;
-    variantVisitState.set(typeId, 1);
-    for (const childId of type.variants) {
-      visitVariantType(childId, [...trail, typeId]);
+    if (!type) return;
+    typeVisitState.set(typeId, 1);
+    const references = [
+      ...(Array.isArray(type.variants) ? type.variants : []),
+      ...(Array.isArray(type.fields) ? type.fields.map((field) => field.type) : []),
+    ];
+    for (const childId of references) {
+      visitTypeReferences(childId, [...trail, typeId]);
     }
-    variantVisitState.set(typeId, 2);
+    typeVisitState.set(typeId, 2);
   };
-  for (const type of sharedTypes.types) {
-    if (type.kind === "semantic") visitVariantType(type.id);
-  }
+  for (const type of sharedTypes.types) visitTypeReferences(type.id);
 
   for (const type of sharedTypes.types) {
     if (Object.hasOwn(type, "acceptedValues") && type.kind !== "semantic") {
