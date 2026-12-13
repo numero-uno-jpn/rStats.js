@@ -245,6 +245,27 @@
       "area": "distributions",
       "spec": "functions/distributions/qexp.json",
       "status": "draft"
+    },
+    {
+      "id": "rstats.distribution.dunif",
+      "name": "dunif",
+      "area": "distributions",
+      "spec": "functions/distributions/dunif.json",
+      "status": "draft"
+    },
+    {
+      "id": "rstats.distribution.punif",
+      "name": "punif",
+      "area": "distributions",
+      "spec": "functions/distributions/punif.json",
+      "status": "draft"
+    },
+    {
+      "id": "rstats.distribution.qunif",
+      "name": "qunif",
+      "area": "distributions",
+      "spec": "functions/distributions/qunif.json",
+      "status": "draft"
     }
   ]
 }
