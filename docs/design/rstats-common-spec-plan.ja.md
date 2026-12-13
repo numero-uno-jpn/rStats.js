@@ -1162,3 +1162,10 @@ bootstrap mutation suite に semantic variant cycle、未知の vector itemType�
 TypeScript source の property inventory と common-types record を照合した。QR decomposition は6 fields、FormulaModelInfo は9 fields、PolyCoefs は4 fields で、各フィールド名と optionality に不一致はなかった。FormulaNode の各 discriminated variant と CallState の各 variant も、対応する record field inventory を確認した。
 
 checker は QR の undefined union、FormulaModelInfo 内の string-keyed maps、DataFrame table、再帰 AST、record item arrays をそれぞれの共通型定義に基づいて検査する。再帰の深さ自体を静的に証明するものではないため、再帰辺に到達した部分は未判定として集計する。
+### A.87 hypothesis-test result records と有限 domain の精緻化
+
+共通 `test-result` を HTest interface と一致させ、t-test / binomial / Shapiro-Wilk の戻り値を個別 record に分けた。t-test と binomial は HTest を拡張する一方、Shapiro-Wilk は alternative を持たないため、共通 record の optionality を緩めずにそれぞれの実際の戻り値 shape を表現できる。confidence interval は固定長2要素 tuple として `number-pair` に統一した。
+
+GLM の factor contrast / factor level options は TypeScript の `Record<string, ...>` に合わせて map kind に変更した。さらに `glm-link` を自由な string ではなく、実装が受け付ける named link domain と power-link record の union に分けた。`optional-string` も string / undefined の明示的な variant とした。
+
+t-test・binomial・Shapiro-Wilk の result fields と shared record fields を照合した。HTest は14 fields、t-test result は16 fields、binomial result は14 fields、Shapiro-Wilk result は13 fieldsで、各関数仕様と optionality の不一致は解消した。
