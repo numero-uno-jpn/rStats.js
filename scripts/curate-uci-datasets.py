@@ -43,7 +43,7 @@ SOURCES = [
     },
     {
         "id": "air-quality", "uci_id": 360, "slug": "air%20quality", "name": "Air Quality",
-        "doi": "10.24432/C59K5F", "rows": 9358, "columns": 15,
+        "doi": "10.24432/C59K5F", "rows": 9358, "columns": 15, "missingTokens": ["-200"],
         "citation": "Vito, S. (2008). Air Quality [Dataset]. UCI Machine Learning Repository. https://doi.org/10.24432/C59K5F",
         "analyses": ["time series exploration", "trend and seasonality", "autocorrelation", "missing-data analysis", "multiple regression"],
         "description": "Hourly air-quality sensor measurements from an Italian city, with date/time fields and missing-value codes.",
@@ -113,7 +113,7 @@ for source in SOURCES:
     local_hash = sha256(output.read_bytes())
     missing = sum(
         1 for row in rows for value in row
-        if value.strip().lower() in {"", "na", "n/a", "nan", "?"}
+        if value.strip().lower() in ({"", "na", "n/a", "nan", "?"} | set(source.get("missingTokens", [])))
     )
     metadata = {
         "id": source["id"], "name": source["name"], "description": source["description"],
@@ -124,6 +124,7 @@ for source in SOURCES:
         "sourceDatasetUrl": source_url, "sourceDoi": source["doi"],
         "sourceFile": "data.csv", "sourceDownloadUrl": download_url,
         "sourceFileSha256": source_hash, "localFileSha256": local_hash,
+        "missingValueCodes": source.get("missingTokens", []),
         "transformations": source["transformations"],
         "suggestedAnalyses": source["analyses"], "retrievedAt": RETRIEVED_AT,
     }
