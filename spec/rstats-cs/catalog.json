@@ -42,6 +42,48 @@
       "area": "hypothesis-tests",
       "spec": "functions/hypothesis-tests/binom-test.json",
       "status": "draft"
+    },
+    {
+      "id": "rstats.descriptive.sum",
+      "name": "sum",
+      "area": "descriptive",
+      "spec": "functions/descriptive/sum.json",
+      "status": "draft"
+    },
+    {
+      "id": "rstats.descriptive.mean",
+      "name": "mean",
+      "area": "descriptive",
+      "spec": "functions/descriptive/mean.json",
+      "status": "draft"
+    },
+    {
+      "id": "rstats.descriptive.variance",
+      "name": "variance",
+      "area": "descriptive",
+      "spec": "functions/descriptive/variance.json",
+      "status": "draft"
+    },
+    {
+      "id": "rstats.descriptive.sd",
+      "name": "sd",
+      "area": "descriptive",
+      "spec": "functions/descriptive/sd.json",
+      "status": "draft"
+    },
+    {
+      "id": "rstats.descriptive.median",
+      "name": "median",
+      "area": "descriptive",
+      "spec": "functions/descriptive/median.json",
+      "status": "draft"
+    },
+    {
+      "id": "rstats.descriptive.range",
+      "name": "range",
+      "area": "descriptive",
+      "spec": "functions/descriptive/range.json",
+      "status": "draft"
     }
   ]
 }
