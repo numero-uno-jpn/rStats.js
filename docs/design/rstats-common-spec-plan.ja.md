@@ -1040,3 +1040,8 @@ t-test-options と distribution-density-options に全 option field を追加し
 TypeScript checker の vector shape 判定を union constituent ごとに行うようにし、MatrixInput の各 row が readonly number[] または Float64Array の union である公開型を正しく扱えるようにした。GLM matrix overload の predictor / response は matrix と vector の union であり、matrix row 自体にも複数の許容表現があるため、単一の array element type として判定すると誤検出する。
 
 現在の6仕様について common type ID の参照解決、vector/matrix elementType、fixed length、record field type、semantic variant、reference graph の循環を再点検した。静的 registry checks では unresolved reference と cycle は見つからなかった。これは GitHub 上の内容を使った静的確認であり、Ajv / TypeScript checker / Vitest を実行した結果ではない。
+### A.63 generic parameter の constraint に基づく shape 照合
+
+dnorm の入力は Vectorizable constraint を持つ generic parameter で宣言されている。checker が generic parameter 自体を array / scalar として判定すると、実際の許容形状を認識できないため、TypeScript Compiler API から base constraint を取得して共通型照合へ渡すようにした。これにより generic API の型変数名や型パラメータの存在を理由に、vectorized input の静的照合が誤って失敗しない。
+
+constraint が取得できない場合は従来どおり未判定として扱い、実装から型を推測しない。
