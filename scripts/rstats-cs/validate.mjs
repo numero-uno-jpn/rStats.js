@@ -2,8 +2,9 @@
 /**
  * Bootstrap checks for the experimental rStats-CS catalogue.
  *
- * This is intentionally dependency-free and is not a JSON Schema validator.
- * Full Draft 2020-12 validation will be added with an explicitly adopted dependency.
+ * This dependency-free layer checks rStats-CS cross-file invariants. Full Draft
+ * 2020-12 JSON Schema validation is performed separately by the pinned Ajv CLI
+ * command in package.json.
  */
 import { readFile } from "node:fs/promises";
 import { resolve, dirname, join } from "node:path";
