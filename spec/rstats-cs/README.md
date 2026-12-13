@@ -37,8 +37,7 @@ Validation combines five checks:
 4. **TypeScript API consistency** — the Compiler API checks runtime-value exports from both the declared implementation source and public package entry points, verifies that both resolve to the same symbol, and checks overload counts,
    argument counts/names/order/optionality, option-property names and requiredness, primitive option
    categories, finite string-literal accepted-value sets (including string/object unions and nested records), nested object
-   option properties, and field presence/primitive categories for single object-shaped returns (ambiguous object unions are skipped). It respects simple
-   `overload == name` result-field conditions. It does not infer semantic types, statistical constraints,
+   option properties, and field presence, explicit requiredness, and primitive categories for single object-shaped returns (ambiguous object unions are skipped). It respects only the explicitly supported `overload == name` result-field condition; other conditions are not guessed. Result fields can declare `required` when their TypeScript optionality is part of the contract. It does not infer semantic types, statistical constraints,
    defaults, nested discriminated unions, or scalar/vector element types from TypeScript declarations.
 5. **Constraint-expression syntax** — a restricted parser validates every declarative constraint without
    evaluating it. It rejects JavaScript syntax, unknown function calls, property access, assignments,
