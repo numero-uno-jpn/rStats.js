@@ -165,5 +165,17 @@
       "symbol": "dnorm",
       "source": "src/distributions/normal.ts"
     }
+  },
+  "verification": {
+    "tests": [
+      "test/dist.test.ts",
+      "test/degenerate134c-dist.test.ts"
+    ],
+    "fixtures": [
+      "test/fixtures/dnorm.json"
+    ],
+    "oracle": [
+      "oracle/_fuzz1351-distributions-dpq.R"
+    ]
   }
 }
