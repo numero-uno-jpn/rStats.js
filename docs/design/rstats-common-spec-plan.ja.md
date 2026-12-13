@@ -893,3 +893,8 @@ bootstrap 側では tests は `test/`、fixtures は `test/fixtures/`、oracle �
 既存の `test/padjust.test.ts`、`test/fixtures/pAdjust.json`、`oracle/padjust.R` および共有 oracle helper
 を verification metadata に登録した。共通型 registry と catalog も更新した。数値期待値の新規作成や
 統計計算コードの変更は行っていない。検証コマンドは未実行。
+
+
+### A.44 primitive overload と options record の union 照合
+
+`pAdjust` の options 引数は options record と method string の union である。既存の option-property checker は union 全体の共通プロパティだけを見ていたため、object と primitive の union で record の項目を見失う。checker を修正し、union に object constituent がちょうど1つある場合、その object constituent だけを照合するようにした。複数の object variant は引き続き誤って合成せず skip する。これは静的な型照合のみであり、実行時動作や統計計算には触れない。
