@@ -47,6 +47,37 @@
     },
     "compatibility": {
       "type": "object"
+    },
+    "verification": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Links to repository-owned tests, fixtures, and R oracle scripts used when reviewing this contract.",
+      "properties": {
+        "tests": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "fixtures": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "oracle": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
     }
   },
   "$defs": {
