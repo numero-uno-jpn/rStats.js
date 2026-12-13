@@ -76,13 +76,13 @@ constraints.
 
 ## Current coverage
 
-The experimental catalogue currently contains twenty-four drafts:
+The experimental catalogue currently contains twenty-six drafts:
 
 - `tTest`: two overloads; hypothesis-test options and test-result fields.
 - `pAdjust`: multiple-comparison p-value adjustment methods, method aliases, NaN preservation, and comparison-count boundaries.
 - `shapiroTest`: Shapiro-Wilk normality test, missing-value handling, sample-size limits, and test-result metadata.
 - `binomTest`: exact binomial test, scalar/pair count forms, probability-ordering p-value, and Clopper-Pearson interval.
-- `dnorm`: vectorized scalar/array input, output-shape preservation, and degenerate standard-deviation behavior.
+- `dnorm`, `pnorm`, and `qnorm`: vectorized normal density, cumulative probability, and inverse quantile functions, including tail and log-probability conventions and degenerate standard-deviation behavior.
 - `glm`: formula/data-frame and matrix interfaces, family/link selection, nested options, missing-row actions,
   convergence controls, warnings, and formula-only result fields.
 
