@@ -676,3 +676,11 @@ The TypeScript Compiler API checker now inspects each overload's `options` param
 This is deliberately conservative. Semantic contract types (for example, family names, alternatives, vectors, matrices, and structured family specifications) are not inferred from TypeScript declarations. Accepted-value sets, numeric constraints, defaults, nested union branches, and result-field shapes remain separate checks. In particular, defaults must be sourced from explicit contract evidence and implementation behavior, not guessed from a TypeScript optional property. The checker reports mismatches; it does not modify runtime code or perform statistical calculations.
 
 Validation remains deferred to the final batch run, as requested; no GitHub Actions workflow has been started.
+
+### A.10 TypeScript result-field presence check
+
+The API checker now also compares documented result-field IDs with the TypeScript return type for object-shaped returns. For union return types, a documented field is accepted when it is present on at least one constituent, which accommodates formula-specific result extensions. Scalar/vector returns are not treated as object records; their shape remains described by the language-neutral result contract.
+
+This check currently verifies field presence only. It does not yet compare field types, optionality, conditional semantics, aliases, or nested record structures. These require explicit rules for discriminated unions and language-neutral type references; they must not be approximated by ad hoc JavaScript calculations or by assuming that a TypeScript type name proves statistical semantics. Runtime statistical calculations remain the responsibility of rStats.js itself.
+
+Validation is still deferred to the final batch run. No Actions workflow has been started.
