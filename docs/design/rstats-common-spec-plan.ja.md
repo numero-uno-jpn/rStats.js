@@ -1014,3 +1014,17 @@ TypeScript checker は record variant の field 名・requiredness・宣言さ�
 従来の semantic variant 間だけの循環検出を、semantic `variants` と record `fields` の両方を辺として扱う shared type reference graph 全体へ拡張した。record field が semantic type を参照し、その variant が元の record に戻るような複合循環も拒否する。
 
 これは型の再帰展開を安全にするための metadata validation であり、現在の registry に循環はない。実行テストは未実施。
+
+
+### A.59 semantic acceptedValues の TypeScript literal union 照合
+
+共通型 registry の有限文字列 domain を TypeScript の literal union と照合するようにした。実際の TypeScript 型が literal union として表現されている場合、registry の canonical acceptedValues がすべて含まれることを検査する。string intersection などで広い string 型に拡張された場合は、静的に証明できないため skip する。略記を許す関数固有の入力規則を、canonical domain だけで誤って狭めない。
+
+これにより `glm-family-name`、`quasi-variance`、`na-action` などの列挙型を静的に照合できる。
+
+
+### A.60 binomial options と GLM family record の構造化
+
+`binomial-test-options` に p / alternative / confLevel、`glm-family-spec` に family / link / variance / theta / thetaEstimated の field metadata を追加した。さらに `glm-family-name` と新設 `quasi-variance` の canonical acceptedValues を登録した。
+
+これにより binomTest の options object と GLM の family object について、record field の存在・必須性・型参照が共通型 registry から追跡できる。TypeScript checker は既存の record-field 検査を通じて object structure を確認し、有限 literal union は canonical acceptedValues の包含を確認する。runtime の入力許容範囲や統計計算には変更を加えない。
