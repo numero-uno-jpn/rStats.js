@@ -1,0 +1,122 @@
+{
+  "formatVersion": "0.1.0",
+  "function": {
+    "id": "rstats.distribution.dpois",
+    "name": "dpois",
+    "area": "distributions"
+  },
+  "contract": {
+    "overloads": [
+      {
+        "id": "vectorized",
+        "description": "Evaluate the Poisson probability mass function.",
+        "arguments": [
+          {
+            "id": "x",
+            "position": 1,
+            "type": "numeric-input",
+            "required": true,
+            "description": "Count value(s)."
+          },
+          {
+            "id": "lambda",
+            "position": 2,
+            "type": "number",
+            "required": true,
+            "description": "Poisson rate and mean parameter; must be non-negative."
+          },
+          {
+            "id": "options",
+            "position": 3,
+            "type": "poisson-density-options",
+            "required": false,
+            "default": {},
+            "description": "Output probability options.",
+            "options": [
+              {
+                "id": "log",
+                "type": "boolean",
+                "required": false,
+                "default": false,
+                "description": "Return log probability mass."
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "semantics": {
+    "summary": "Evaluates the probability mass function of a Poisson distribution.",
+    "details": [
+      "For λ ≥ 0, the mass at non-negative integer x is exp(−λ) λ^x / x!.",
+      "The default output is probability mass; log true returns its natural logarithm.",
+      "Negative, non-finite, or non-integer x values have zero mass; values within the implementation's integer tolerance are rounded to the nearest integer with ties to even.",
+      "NaN in x or lambda produces NaN. A negative lambda produces NaN.",
+      "Vectorized input preserves scalar, array, or Float64Array representation."
+    ],
+    "statisticalNotes": [
+      "The function is vectorized: scalar input returns a scalar, while array or Float64Array input preserves its length and container representation."
+    ]
+  },
+  "result": {
+    "type": "numeric-result",
+    "fields": [
+      {
+        "id": "value",
+        "type": "numeric-result",
+        "description": "Probability mass, cumulative probability, or quantile with the same shape as the input."
+      }
+    ]
+  },
+  "errors": {
+    "conditions": [
+      {
+        "when": "options contains a key outside the function's documented option set",
+        "message": "An unknown-option TypeError is raised for dpois.",
+        "kind": "TypeError"
+      }
+    ],
+    "warnings": []
+  },
+  "interface": {
+    "controls": [
+      {
+        "argument": "x",
+        "widget": "numeric-vector-input",
+        "label": "Count value(s).",
+        "order": 1
+      },
+      {
+        "argument": "lambda",
+        "widget": "number-input",
+        "label": "Rate / mean",
+        "group": "distribution-parameters",
+        "order": 2
+      },
+      {
+        "argument": "options.log",
+        "widget": "checkbox",
+        "label": "Return log probability",
+        "group": "output",
+        "order": 3
+      }
+    ]
+  },
+  "implementations": {
+    "typescript": {
+      "status": "implemented",
+      "symbol": "dpois",
+      "source": "src/distributions/poisson.ts"
+    }
+  },
+  "verification": {
+    "tests": [
+      "test/fuzz1351-distributions-dpq.test.ts",
+      "test/distributionProperties.test.ts",
+      "test/core129distributions.test.ts"
+    ],
+    "fixtures": [],
+    "oracle": []
+  }
+}
