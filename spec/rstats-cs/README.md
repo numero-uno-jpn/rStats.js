@@ -39,9 +39,7 @@ Validation combines five checks:
    categories, finite string-literal accepted-value sets (including string/object unions and nested records), nested object
    option properties, direct literal defaults visible in the implementation body, and field presence, explicit requiredness, and primitive categories for single object-shaped returns (ambiguous object unions are skipped). It respects only the explicitly supported `overload == name` result-field condition; other conditions are not guessed. Result fields can declare `required` when their TypeScript optionality is part of the contract. It does not infer semantic types, statistical constraints,
    defaults, nested discriminated unions, or scalar/vector element types from TypeScript declarations.
-5. **Constraint-expression syntax** — a restricted parser validates every declarative constraint without
-   evaluating it. It rejects JavaScript syntax, unknown function calls, property access, assignments,
-   and malformed expressions.
+5. **Expression syntax** — a restricted parser validates every declarative constraint and interface `visibleWhen` / `enabledWhen` condition without evaluating it. Interface conditions are limited to known overload selectors and overload IDs. It rejects JavaScript syntax, unknown identifiers/function calls, property access, assignments, and malformed expressions.
 
 Ajv CLI is invoked at a pinned version through `npx`; it is a development/CI validator only and is not
 a runtime dependency of rStats.js.
