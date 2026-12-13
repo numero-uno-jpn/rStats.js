@@ -197,6 +197,9 @@ when known.
 <!-- reliability:bugs -->
 | Id | What | Severity | Since | Fixed in | Found by |
 |---|---|---|---|---|---|
+| GL12 | Options given as null became their defaults in about 580 pairs of a function and an option (found by the contract audit's property option-null); now an error in checkOptions unless the type allows null, the function deals with null itself, or it is a distribution's parameter (NaN) | medium | 0.5.0 | 1.44.3 | independent review |
+| GL11 | `naiveBayes` ignored `naAction` on the (x, y) form (honoured for the formula only), and `caCoord` read past the retained dimensions for a dim beyond nd (R: subscript out of bounds); `distSummary("nbinom")` silently used mu when prob was given too (found by GLM-5.3 Flash, checked by Claude) | medium | 1.20.0 | 1.44.3 | independent review |
+| GL10 | `dhyper` in its binomial limit gave an x outside the support (x > m) a small positive density (1e-89) where it is 0 (found by GLM-5.3 Flash, checked by Claude) | high | 0.5.0 | 1.44.3 | independent review |
 | GL9 | Element-wise operations of a matrix with a zero-length vector returned a matrix of NaN (R: a zero-length result), and `outer` accepted names such as "constructor" as its function (found by GLM-5.3 Flash, checked by Claude) | low | 0.5.0 | 1.44.3 | independent review |
 | GL8 | `sample` with a null or NaN `replace` sampled without replacement, and `mvrnorm` with a null tol used the default; now errors as R's NA (found by GLM-5.3 Flash, checked by Claude) | medium | 0.5.0 | 1.44.3 | independent review |
 | GL7 | A null `log`, `lowerTail` or `logP` in the Wilcoxon, uniform and Weibull distribution functions was taken as false (the plain density or the lower tail); now an error as R's NA (found by GLM-5.3 Flash, checked by Claude) | high | 0.5.0 | 1.44.3 | independent review |

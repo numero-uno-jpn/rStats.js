@@ -191,6 +191,9 @@ R の列は R 4.6.2 の **既定の設定** (`nls` の相対の収束判定 1e-5
 <!-- reliability:bugs -->
 | 番号 | 内容 | 重さ | 入った版 | 直した版 | 見つけ方 |
 |---|---|---|---|---|---|
+| GL12 | 関数と選択肢の約 580 組で null の選択肢が既定値になった (契約の監査の性質 option-null で発見)。今は checkOptions でエラー (型が null を許すもの、関数が自分で扱うもの、分布の母数 (NaN) を除く) | 中 | 0.5.0 | 1.44.3 | 独立レビュー |
+| GL11 | (x, y) の形の `naiveBayes` が `naAction` を無視した (式の形だけ効いた)。nd を超える dim の `caCoord` が残した次元の外を読んだ (R は subscript out of bounds)。prob も渡した `distSummary("nbinom")` が黙って mu を使った (GLM-5.3 Flash が発見、Claude が点検) | 中 | 1.20.0 | 1.44.3 | 独立レビュー |
+| GL10 | 二項の極限の `dhyper` が台の外の x (x > m) に小さな正の密度 (1e-89) を返した。正しくは 0 (GLM-5.3 Flash が発見、Claude が点検) | 高 | 0.5.0 | 1.44.3 | 独立レビュー |
 | GL9 | 長さ 0 のベクトルと行列の要素ごとの演算が NaN の行列を返し (R は長さ 0)、`outer` が "constructor" などの名前を関数として受けた (GLM-5.3 Flash が発見、Claude が点検) | 低 | 0.5.0 | 1.44.3 | 独立レビュー |
 | GL8 | null・NaN の `replace` の `sample` が非復元で抽出し、null の tol の `mvrnorm` が既定値を使った。今は R の NA と同じくエラー (GLM-5.3 Flash が発見、Claude が点検) | 中 | 0.5.0 | 1.44.3 | 独立レビュー |
 | GL7 | Wilcoxon・一様・Weibull の分布の関数で null の `log`・`lowerTail`・`logP` を false として扱った (普通の密度や下側)。今は R の NA と同じくエラー (GLM-5.3 Flash が発見、Claude が点検) | 高 | 0.5.0 | 1.44.3 | 独立レビュー |

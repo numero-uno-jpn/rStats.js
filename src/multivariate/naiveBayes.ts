@@ -167,6 +167,21 @@ export function naiveBayes(a: string | DataFrame | readonly (readonly number[])[
       cols = Object.fromEntries(nm.map((v, j) => [v, rows.map((r) => r[j]!)]));
     } else {
       cols = a as Record<string, ArrayLike<Cell>>;
+      // 1.44.3 (GLM multivariate-deep G2): naAction was ignored on the (x, y) form; apply it as in the formula form
+      if (options.naAction !== undefined) {
+        const na = naActionOption(options.naAction, "naiveBayes");
+        const miss = (v: unknown): boolean => v === null || v === undefined || (typeof v === "number" && Number.isNaN(v));
+        const vars = Object.keys(cols);
+        const all = yCol.length;
+        const keep = Array.from({ length: all }, (_, i) => i).filter((i) => !miss(yCol[i]) && vars.every((v) => !miss(cols[v]![i])));
+        naFail(na, keep.length, all);
+        if (keep.length < all) {
+          naKept = { action: na, rows: keep, total: all };
+          const y0 = yCol;
+          cols = Object.fromEntries(Object.entries(cols).map(([v, c]) => [v, keep.map((i) => c[i]!)]));
+          yCol = keep.map((i) => y0[i]!);
+        }
+      }
     }
   }
   const n = yCol.length;

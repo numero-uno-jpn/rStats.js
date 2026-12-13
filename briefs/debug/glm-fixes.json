@@ -228,29 +228,47 @@
    },
    "done": true
   },
-  "deep": {
+  "deep-dhyper": {
    "items": [
     [
      "distributions1-deep",
      "G1"
-    ],
+    ]
+   ],
+   "notes": {
+    "distributions1-deep G1": "an x outside the support has density 0 whatever branch computes it; with log the density 0 is -Infinity (log(0)), never 0"
+   }
+  },
+  "deep-distsummary": {
+   "items": [
     [
      "distributions2-deep",
      "G1"
-    ],
+    ]
+   ],
+   "notes": {
+    "distributions2-deep G1": "prob and mu both given is an error, as dnbinom's"
+   }
+  },
+  "deep-naivebayes": {
+   "items": [
     [
      "multivariate-deep",
      "G2"
-    ],
+    ]
+   ],
+   "notes": {
+    "multivariate-deep G2": "naAction applies to the (x, y) form as to the formula form"
+   }
+  },
+  "deep-cacoord": {
+   "items": [
     [
      "multivariate-deep",
      "H2"
     ]
    ],
    "notes": {
-    "distributions1-deep G1": "an x outside the support has density 0 whatever branch computes it",
-    "distributions2-deep G1": "prob and mu both given is an error, as dnbinom's",
-    "multivariate-deep G2": "naAction applies to the (x, y) form as to the formula form",
     "multivariate-deep H2": "a dim beyond the retained dimensions is an error (R: subscript out of bounds)"
    }
   }

@@ -464,6 +464,8 @@ function geometric(p: number): DistSummary {
 }
 
 function negbinomial(size: number, prob: number | undefined, mu: number | undefined): DistSummary {
+  // 1.44.3 (GLM distributions2-deep G1): both parameterizations given is an error, as dnbinom does
+  if (prob !== undefined && mu !== undefined) throw new TypeError("specify exactly one of prob and mu");
   if (!(size >= 0) || size === Infinity) return NAN;
   let p: Sc;
   let q: Sc;

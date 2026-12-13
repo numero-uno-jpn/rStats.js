@@ -22,6 +22,7 @@ const fixture = JSON.parse(readFileSync(new URL("./fixtures/precleanroom-bits.js
 const decided: Record<string, Record<string, string>> = {};
 /** The same by a pattern of the case names, for a decision that covers many cases */
 const decidedPatterns: Record<string, Array<[RegExp, string]>> = {
+  G1: [[/^both prob and mu$/, "1.44.3 GLM distributions2-deep G1: distSummary's nbinom with prob and mu both is an error, as dnbinom"]],
   G4: [
     // R: matrix(1:4, 2) + numeric(0) is numeric(0) (experiments/review1443-log.md 15, GLM linalg G3)
     [/^(add|subtract|multiply|divide) (\S+ v0|v0 \S+|\S+ m0|m0 \S+)$/, "1.44.3 GLM linalg G3: an operation with a zero-length vector is zero-length, as R"],

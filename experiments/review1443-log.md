@@ -296,3 +296,7 @@
   呼び出しの写し方が選択肢を組み立て直すときに null を落としていると判断。全体の試験 Node 24 通過 (12914 件)、Node 22 は
   既知の 4 件だけ。
 - 深い型の GLM のレビュー (8 部分) と点検は experiments/review1443-glm-triage.md の 3 回目。
+- 深い型の修正 (GLM): 4 件を 1 件ずつのまとまりに (1 件の失敗で他が戻らないように)。dhyper は 1 回目に log = true で 0 を返し
+  R と照合済みの 88 件を壊して戻された → 「対数では -Infinity」の注意を足して通った。distSummary・naiveBayes・caCoord も通過
+  (どれも修正前で落ちる)。前に私が入れた試験の 2 行の tsc の誤り (exactOptionalPropertyTypes) も、この修正の確かめで見つかった
+  (全体の試験は vitest だけなので tsc は別に流す)。台帳 GL10〜GL12。
