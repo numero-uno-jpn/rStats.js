@@ -1115,3 +1115,8 @@ bootstrap mutation suite に function spec 側の mutation を追加した。pAd
 shared registry の mutation tests が最後の mutation 状態を残したまま function spec の mutation tests に進まないよう、spec 側のテスト群の直前に canonical registry を復元するようにした。これにより acceptedValues mismatch の検査が registry mutation の残骸によって偶然通過する false positive を防ぐ。
 
 各 spec mutation 自体も元ファイルを finally で復元する。
+### A.78 bootstrap mutation suite の JSON fixture newline 修正
+
+function contract mutation 用の一時 JSON を書き出す際、改行エスケープが二重になって JSON の末尾に文字列 `\\n` が残る問題を修正した。JSON.stringify の出力に通常の改行を一つ付ける形に統一し、診断メッセージの改行も修正した。
+
+これにより option type / requiredness / acceptedValues の drift tests が、JSON parse error ではなく意図した validator invariant を検査する。
