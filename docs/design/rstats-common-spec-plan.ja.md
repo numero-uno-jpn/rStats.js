@@ -775,3 +775,7 @@ result checker も nested option checker と同様、戻り値が複数の objec
 ### A.26 string/object union の受理値照合
 
 有限文字列 union と object variant の union（GLM の family 名または family specification、link 名または power-link object）について、object constituent を除外して文字列値集合を抽出するようにした。文字列側の集合が有限リテラルである場合に限り、仕様書の `acceptedValues` と照合する。広い `string` を含む型など、有限集合を保証できない型は従来どおりスキップする。
+
+### A.27 TypeScript implementation metadata の実在確認
+
+bootstrap validator は `implementations.typescript.status` が `implemented` の関数について、実装 symbol がカタログ関数名と一致すること、source path が repository root の内側にあること、指定ファイルが実在することを検査する。仕様書に記載された実装対応表が、実際の TypeScript ソースと乖離するのを防ぐ。
