@@ -83,6 +83,10 @@
           },
           "minItems": 1,
           "uniqueItems": true
+        },
+        "length": {
+          "type": "integer",
+          "minimum": 1
         }
       },
       "allOf": [
@@ -213,6 +217,52 @@
             "not": {
               "required": [
                 "acceptedValues"
+              ]
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "vector"
+              }
+            },
+            "required": [
+              "kind"
+            ]
+          },
+          "then": {
+            "properties": {
+              "length": {
+                "type": "integer",
+                "minimum": 1
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "enum": [
+                  "scalar",
+                  "matrix",
+                  "table",
+                  "formula",
+                  "record",
+                  "semantic"
+                ]
+              }
+            },
+            "required": [
+              "kind"
+            ]
+          },
+          "then": {
+            "not": {
+              "required": [
+                "length"
               ]
             }
           }
