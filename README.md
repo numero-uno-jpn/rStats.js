@@ -432,3 +432,7 @@ rules (no code from R or GPL packages). Notes on speed and the double-double ari
 MIT. Numerical kernels are ported from SciPy's xsf, scipy.stats and C translation of QUADPACK
 (BSD-3), Boost.Math (BSL-1.0), statsmodels (BSD-3) and the LAPACK reference implementation
 (modified BSD), plus public-domain LINPACK, EISPACK, Cephes, QUADPACK and netlib code. See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+
+## Sample datasets
+
+The repository includes a small, separately licensed dataset collection for trying rStats.js. See the [dataset catalog](docs/datasets.md) and [collection policy](datasets/README.md). Dataset files have their own licenses; the repository's MIT license does not automatically apply to them.
