@@ -172,6 +172,28 @@ function checkOptionProperties(parameter, argument, context) {
   return count;
 }
 
+
+function checkResultFields(signature, resultSpec, context) {
+  const expected = resultSpec?.fields ?? [];
+  if (expected.length === 0) return 0;
+  const returnType = signature.getReturnType();
+  const constituents = (returnType.flags & ts.TypeFlags.Union) !== 0 ? returnType.types : [returnType];
+  const objectConstituents = constituents.filter((type) => (type.flags & (ts.TypeFlags.Object | ts.TypeFlags.Intersection)) !== 0);
+  if (objectConstituents.length === 0) return 0; // Scalar/vector return contracts describe the value, not object members.
+
+  let count = 0;
+  for (const field of expected) {
+    const present = objectConstituents.some((type) =>
+      checker.getPropertiesOfType(type).some((property) => property.getName() === field.id),
+    );
+    if (!present) {
+      count += 1;
+      console.error(\`FAIL \${context}: result field "\${field.id}" is absent from the TypeScript return type\`);
+    }
+  }
+  return count;
+}
+
 let failures = 0;
 for (const entry of catalog.catalog ?? []) {
   const specPath = resolve(root, "spec/rstats-cs", entry.spec);
@@ -227,6 +249,15 @@ for (const entry of catalog.catalog ?? []) {
           `${entry.id}/${overloads[index].id}`,
         );
       }
+    }
+    functionFailures += checkResultFields(
+      signatures[index],
+      spec.result,
+      `${entry.id}/${overloads[index].id}`,
+    );
+    for (let position = 0; position < 0; position += 1) {
+      // Keep the parameter loop's closing structure explicit for future checks.
+    }
     }
   }
 
