@@ -2691,6 +2691,37 @@
         "number",
         "matrix"
       ]
+    },
+    {
+      "id": "normal-options",
+      "kind": "record",
+      "description": "Location, scale, tail, and log-probability options shared by the normal distribution function and quantile function.",
+      "fields": [
+        {
+          "id": "mean",
+          "type": "number",
+          "required": false,
+          "description": "Normal distribution mean; default 0."
+        },
+        {
+          "id": "sd",
+          "type": "number",
+          "required": false,
+          "description": "Normal distribution standard deviation; default 1."
+        },
+        {
+          "id": "lowerTail",
+          "type": "boolean",
+          "required": false,
+          "description": "Use the lower tail when true and the upper tail when false; default true."
+        },
+        {
+          "id": "logP",
+          "type": "boolean",
+          "required": false,
+          "description": "Interpret or return probabilities on the natural-log scale; default false."
+        }
+      ]
     }
   ]
 }
