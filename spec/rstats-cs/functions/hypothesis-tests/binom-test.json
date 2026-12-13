@@ -35,7 +35,36 @@
             "type": "binomial-test-options",
             "required": false,
             "default": {},
-            "description": "Test options when using the scalar x/n form."
+            "description": "Test options when using the scalar x/n form.",
+            "options": [
+              {
+                "id": "p",
+                "type": "number",
+                "required": false,
+                "default": 0.5,
+                "description": "Hypothesized probability of success."
+              },
+              {
+                "id": "alternative",
+                "type": "alternative-hypothesis",
+                "required": false,
+                "default": "two.sided",
+                "acceptedValues": [
+                  "two.sided",
+                  "less",
+                  "greater"
+                ],
+                "acceptsUnambiguousAbbreviations": true,
+                "description": "Alternative hypothesis."
+              },
+              {
+                "id": "confLevel",
+                "type": "number",
+                "required": false,
+                "default": 0.95,
+                "description": "Confidence level."
+              }
+            ]
           }
         ]
       }
