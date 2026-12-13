@@ -73,6 +73,10 @@ try {
     doc.types.find((type) => type.id === "t-test-options").fields[0].type = "numeric-vector-or-t-test-options";
   }, "cyclic shared type reference", originalRegistry);
 
+  await expectFailure("malformed record field descriptor", (doc) => {
+    doc.types.find((type) => type.id === "p-adjust-options").fields[0] = null;
+  }, "malformed field descriptor", originalRegistry);
+
   await expectFailure("duplicate record field ID", (doc) => {
     doc.types.find((type) => type.id === "p-adjust-options").fields[1].id = "method";
   }, "duplicate field ID", originalRegistry);
