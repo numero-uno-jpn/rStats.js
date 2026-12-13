@@ -1224,3 +1224,10 @@ t-test / binomial / Shapiro-Wilk の result records と GLM formula / matrix ove
 `geometricMean`、`modes`、`meanAD` を追加した。`geometricMean` は負値・ゼロ・正の無限大の組合せと NaN 除去を明示した。`modes` は最頻値が複数ある場合の全列挙、全値が一度しか現れない場合の sentinel 結果を `modes-result` record で表現した。`meanAD` は平均・中央値・数値指定の center union を `mean-ad-center` として定義した。
 
 これにより catalog は22関数、記述統計は16関数となった。共通型 registry は `mean-ad-center-name`、`mean-ad-center`、`mean-ad-options`、`modes-result` を追加した。実行検証は未実施。
+
+
+### A.96 共分散・相関の行列契約
+
+`cov` と `cor` を追加した。ベクトル2本からの scalar result と、matrix-like input からの matrix result を overload で区別し、関数全体の戻り値は `number-or-matrix` union で表現した。共通型 `cor-method` / `cor-use` の有限 domain と `cor-options` record を追加した。
+
+Pearson / Spearman / Kendall の定義、5種類の missing-value policy、pairwise-complete covariance の method 制限、行列入力の列対応、寸法不一致・欠損値エラーを記述した。catalog は24関数、記述統計は18関数となった。実行検証は未実施。
