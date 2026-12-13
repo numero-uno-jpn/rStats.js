@@ -1,0 +1,73 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://rstats.js/spec/rstats-cs/schema/common-types.schema.json",
+  "title": "rStats-CS shared type definitions",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "formatVersion",
+    "types"
+  ],
+  "properties": {
+    "formatVersion": {
+      "const": "0.1.0"
+    },
+    "types": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/typeDefinition"
+      },
+      "minItems": 1
+    }
+  },
+  "$defs": {
+    "typeDefinition": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "kind",
+        "description"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9-]*$"
+        },
+        "kind": {
+          "enum": [
+            "scalar",
+            "vector",
+            "matrix",
+            "table",
+            "formula",
+            "record",
+            "semantic"
+          ]
+        },
+        "description": {
+          "type": "string",
+          "minLength": 1
+        },
+        "elementType": {
+          "type": "string"
+        },
+        "missingValues": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "shape": {
+          "type": "string"
+        },
+        "notes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  }
+}
