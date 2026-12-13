@@ -1174,3 +1174,12 @@ t-test・binomial・Shapiro-Wilk の result fields と shared record fields を�
 6つの function spec の result type / result field と common registry の参照整合を再確認した。t-test・binomial・Shapiro-Wilk の各 result record は TypeScript の継承を含む実際の戻り値 shape と一致した。binomial の `parameterName` は HTest 由来の optional property であるため、function spec 側も `required: false` に修正した。
 
 GLM の formula / matrix overload について、overload-specific resultType ごとに conditional result fields を振り分け、34 / 34 と 24 / 24 fields が type / requiredness とも一致することを確認した。GLM formula options も NaActionOptions / GlmOptions からの継承と Omit を反映した10 fieldsが registry と一致した。
+### A.89 実装範囲の最終静的検証と実行検証の境界
+
+common-types registry 120件を横断し、ID重複、未解決の elementType / itemType / valueType / field type / variant、vector shape metadata の不整合、semantic variant cycle、空の record を検査した。不整合は0件。全6 function spec の argument / option / result / overload resultType 参照も解決した。
+
+t-test / binomial / Shapiro-Wilk の result records と GLM formula / matrix overload の result records は、function spec field の型と requiredness を common record metadata と照合し、不一致は0件。GLM formula result は34 fields、matrix result は24 fieldsで一致した。
+
+ここまでの作業で、予定していた common type 表現の拡張、QR / FormulaModelInfo / FormulaNode / Expr / CallState の構造化、仮説検定 result の overload 別構造化、map / record-vector shape checker、schema / bootstrap / Ajv regression probes、README / 設計記録を完了した。
+
+ただし、この実行環境には対象ブランチの checkout がなく、GitHub Actions の workflow_dispatch 実行機能も利用できない。npm run spec:validate、TypeScript Compiler API checker、Vitest、CI は実行していない。上記は GitHub 上の現行ファイルに対する静的内容検証であり、実行成功を意味しない。main への統合や PR 作成は行わない。
