@@ -13,7 +13,7 @@
 | [Wine Quality](../../datasets/real/wine-quality/data.csv) | 6,497行 × 13列 | CC BY 4.0 | 回帰、順序尺度、群間比較、モデル診断 |
 | [Student Performance](../../datasets/real/student-performance/data.csv) | 649行 × 33列 | CC BY 4.0 | 重回帰、ANOVA、交互作用、カテゴリ解析 |
 | [Bank Marketing](../../datasets/real/bank-marketing/data.csv) | 45,211行 × 17列 | CC BY 4.0 | クロス集計、カイ二乗、ロジスティック回帰、ROC/AUC |
-| [Air Quality](../../datasets/real/air-quality/data.csv) | 9,357行 × 15列 | CC BY 4.0 | 時系列、トレンド、自己相関、欠損値解析 |
+| [Metro Interstate Traffic Volume](../../datasets/real/metro-interstate-traffic-volume/data.csv) | 48,204行 × 15列 | CC BY 4.0 | 時系列、トレンド、自己相関、回帰、予測、回帰、予測 |
 | [Breast Cancer Wisconsin (Diagnostic)](../../datasets/real/breast-cancer-wisconsin-diagnostic/data.csv) | 569行 × 32列 | CC BY 4.0 | 分類、ロジスティック回帰、ROC/AUC、感度・特異度 |
 
 ## 合成データ（検証用）
@@ -29,7 +29,7 @@
 
 ## データセットごとの注意点
 
-- **Air Quality：** センサー測定値の欠損を `-200` で表しています。数値解析の前に欠損値へ変換してください。時系列を構成する際は日付・時刻を保持してください。
+- **Metro Interstate Traffic Volume：** I-94 の時間別交通量と気象・休日情報を含みます。時系列の学習・評価分割では日付時刻と時系列順を保持し、未来情報の漏洩を避けてください。
 - **Breast Cancer Wisconsin (Diagnostic)：** 穿刺吸引細胞診画像から抽出された特徴量と診断ラベルを持つ歴史的データです。統計教育・手法検証専用であり、実際の診断や患者管理には使用できません。
 - **Student Performance：** 収録した UCI 公式 CSV はポルトガル語科目の649標本です。G1・G2 から G3 を予測する場合は、予測時点に応じた情報漏洩に注意してください。
 - **Bank Marketing：** 観察データであり、予測上の関連を因果効果と解釈しないでください。
