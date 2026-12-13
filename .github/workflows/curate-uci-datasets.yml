@@ -9,6 +9,10 @@ on:
       - scripts/generate-synthetic-datasets.py
       - .github/workflows/curate-uci-datasets.yml
 
+concurrency:
+  group: dataset-curation-${{ github.ref }}
+  cancel-in-progress: true
+
 permissions:
   contents: write
 
