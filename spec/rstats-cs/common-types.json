@@ -122,7 +122,18 @@
     {
       "id": "glm-family-name",
       "kind": "semantic",
-      "description": "A generalized linear model family name supported by rStats.js glm."
+      "description": "A generalized linear model family name supported by rStats.js glm.",
+      "acceptedValues": [
+        "gaussian",
+        "binomial",
+        "quasibinomial",
+        "poisson",
+        "quasipoisson",
+        "Gamma",
+        "inverse.gaussian",
+        "quasi",
+        "negative.binomial"
+      ]
     },
     {
       "id": "glm-link",
@@ -136,7 +147,39 @@
     {
       "id": "glm-family-spec",
       "kind": "record",
-      "description": "A family specification containing a family name and optional link, quasi variance, negative-binomial shape, and theta-estimation metadata."
+      "description": "A family specification containing a family name and optional link, quasi variance, negative-binomial shape, and theta-estimation metadata.",
+      "fields": [
+        {
+          "id": "family",
+          "type": "glm-family-name",
+          "required": true,
+          "description": "Family identifier."
+        },
+        {
+          "id": "link",
+          "type": "glm-link",
+          "required": false,
+          "description": "Named link or power-link specification."
+        },
+        {
+          "id": "variance",
+          "type": "quasi-variance",
+          "required": false,
+          "description": "Variance function for the quasi family."
+        },
+        {
+          "id": "theta",
+          "type": "number",
+          "required": false,
+          "description": "Negative-binomial shape parameter."
+        },
+        {
+          "id": "thetaEstimated",
+          "type": "boolean",
+          "required": false,
+          "description": "Whether the shape parameter was estimated."
+        }
+      ]
     },
     {
       "id": "glm-options",
@@ -311,7 +354,27 @@
     {
       "id": "binomial-test-options",
       "kind": "record",
-      "description": "Options for the exact binomial test: hypothesized probability, alternative hypothesis, and confidence level."
+      "description": "Options for the exact binomial test: hypothesized probability, alternative hypothesis, and confidence level.",
+      "fields": [
+        {
+          "id": "p",
+          "type": "number",
+          "required": false,
+          "description": "Hypothesized success probability."
+        },
+        {
+          "id": "alternative",
+          "type": "alternative-hypothesis",
+          "required": false,
+          "description": "Alternative hypothesis."
+        },
+        {
+          "id": "confLevel",
+          "type": "number",
+          "required": false,
+          "description": "Confidence level."
+        }
+      ]
     },
     {
       "id": "number-or-binomial-options",
@@ -352,6 +415,18 @@
           "required": true,
           "description": "Exponent of the power link."
         }
+      ]
+    },
+    {
+      "id": "quasi-variance",
+      "kind": "semantic",
+      "description": "One of the supported variance functions for the quasi family.",
+      "acceptedValues": [
+        "constant",
+        "mu(1-mu)",
+        "mu",
+        "mu^2",
+        "mu^3"
       ]
     }
   ]
