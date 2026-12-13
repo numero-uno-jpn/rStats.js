@@ -18,7 +18,7 @@ describe("an option given as null", () => {
     expect(() => T.metagen([0.2, 0.4, 0.3], [0.1, 0.2, 0.15], { methodTau: nul })).toThrow(/is null \(R's NA\)/);
   });
   it("leaves the default where the option is left out or undefined", () => {
-    expect(T.tTest(x, y, { paired: undefined }).statistic).toBeCloseTo(T.tTest(x, y).statistic, 14);
+    expect(T.tTest(x, y, { paired: undefined as never }).statistic).toBeCloseTo(T.tTest(x, y).statistic, 14);
     expect(T.quantile(x, [0.5], {})).toEqual(T.quantile(x, [0.5]));
   });
   it("keeps a distribution's parameter as R's NA (NaN), the decision of 2026-12-12", () => {
