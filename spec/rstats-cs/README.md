@@ -87,3 +87,13 @@ The experimental catalogue currently contains three drafts:
 These are design probes, not yet stable public contracts. In particular, the GLM contract intentionally records
 the distinction between formula and matrix forms. Do not infer that the two interfaces accept identical option
 types or expose identical result fields.
+
+
+## Verification references
+
+Each function contract may include an optional `verification` section with repository-relative
+`tests`, `fixtures`, and `oracle` path arrays. These are traceability links to existing project
+assets, not a claim that every linked test covers every contract clause. The bootstrap validator
+checks that each path is unique within its category, remains inside the repository, and exists.
+The references do not copy fixture values into the contract, generate new expected results, or
+execute statistical calculations.
