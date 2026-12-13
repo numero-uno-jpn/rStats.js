@@ -114,6 +114,30 @@ try {
         console.log("PASS common-types: rejects non-positive fixed vector lengths");
       }
 
+      const emptyRecordFields = JSON.parse(await readFile(validData, "utf8"));
+      emptyRecordFields.types.find((type) => type.id === "p-adjust-options").fields = [];
+      const emptyRecordFieldsPath = join(temporaryDirectory, "common-types.empty-record-fields.json");
+      await writeFile(emptyRecordFieldsPath, JSON.stringify(emptyRecordFields, null, 2) + "\\n");
+      const emptyRecordFieldsResult = validate(schema, emptyRecordFieldsPath);
+      if (emptyRecordFieldsResult.status === 0) {
+        failures += 1;
+        console.error("FAIL common-types: schema accepted an empty record fields list");
+      } else {
+        console.log("PASS common-types: rejects empty record fields lists");
+      }
+
+      const missingRecordFieldType = JSON.parse(await readFile(validData, "utf8"));
+      delete missingRecordFieldType.types.find((type) => type.id === "p-adjust-options").fields[0].type;
+      const missingRecordFieldTypePath = join(temporaryDirectory, "common-types.missing-record-field-type.json");
+      await writeFile(missingRecordFieldTypePath, JSON.stringify(missingRecordFieldType, null, 2) + "\\n");
+      const missingRecordFieldTypeResult = validate(schema, missingRecordFieldTypePath);
+      if (missingRecordFieldTypeResult.status === 0) {
+        failures += 1;
+        console.error("FAIL common-types: schema accepted a record field without a type");
+      } else {
+        console.log("PASS common-types: rejects record fields without a type reference");
+      }
+
       const invalidRecordField = JSON.parse(await readFile(validData, "utf8"));
       invalidRecordField.types.find((type) => type.id === "p-adjust-options").fields[0].required = "no";
       const invalidRecordFieldPath = join(temporaryDirectory, "common-types.invalid-record-field.json");
