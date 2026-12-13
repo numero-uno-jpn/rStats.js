@@ -65,7 +65,114 @@
                   "widget": "select",
                   "group": "model",
                   "order": 1
-                }
+                },
+                "options": [
+                  {
+                    "id": "family",
+                    "type": "glm-family-name",
+                    "required": true,
+                    "description": "Family identifier."
+                  },
+                  {
+                    "id": "link",
+                    "type": "glm-link",
+                    "required": false,
+                    "description": "Link function; defaults to the selected family's default.",
+                    "allowedValuesBy": {
+                      "gaussian": [
+                        "identity",
+                        "log",
+                        "inverse"
+                      ],
+                      "binomial": [
+                        "logit",
+                        "probit",
+                        "cauchit",
+                        "log",
+                        "cloglog"
+                      ],
+                      "quasibinomial": [
+                        "logit",
+                        "probit",
+                        "cauchit",
+                        "log",
+                        "cloglog"
+                      ],
+                      "poisson": [
+                        "log",
+                        "identity",
+                        "sqrt"
+                      ],
+                      "quasipoisson": [
+                        "log",
+                        "identity",
+                        "sqrt"
+                      ],
+                      "Gamma": [
+                        "inverse",
+                        "identity",
+                        "log"
+                      ],
+                      "inverse.gaussian": [
+                        "1/mu^2",
+                        "inverse",
+                        "identity",
+                        "log"
+                      ],
+                      "quasi": [
+                        "identity",
+                        "logit",
+                        "probit",
+                        "cloglog",
+                        "inverse",
+                        "log",
+                        "1/mu^2",
+                        "sqrt"
+                      ],
+                      "negative.binomial": [
+                        "log",
+                        "sqrt",
+                        "identity"
+                      ]
+                    }
+                  },
+                  {
+                    "id": "variance",
+                    "type": "string",
+                    "required": false,
+                    "acceptedValues": [
+                      "constant",
+                      "mu(1-mu)",
+                      "mu",
+                      "mu^2",
+                      "mu^3"
+                    ],
+                    "conditional": "family == quasi",
+                    "description": "Variance function for the quasi family; defaults to constant."
+                  },
+                  {
+                    "id": "theta",
+                    "type": "number",
+                    "required": false,
+                    "constraints": [
+                      {
+                        "kind": "range",
+                        "expression": "value > 0",
+                        "message": "theta must be positive; positive infinity is the Poisson limit.",
+                        "severity": "error"
+                      }
+                    ],
+                    "conditional": "family == negative.binomial",
+                    "description": "Positive shape parameter for the negative-binomial family; positive infinity is the Poisson limit."
+                  },
+                  {
+                    "id": "thetaEstimated",
+                    "type": "boolean",
+                    "required": false,
+                    "conditional": "family == negative.binomial",
+                    "description": "Marks theta as estimated by maximum likelihood; dispersion is then fixed at 1."
+                  }
+                ]
               },
               {
                 "id": "link",
@@ -87,7 +194,68 @@
                   "widget": "select-or-object",
                   "group": "model",
                   "order": 2
-                }
+                },
+                "allowedValuesBy": {
+                  "gaussian": [
+                    "identity",
+                    "log",
+                    "inverse"
+                  ],
+                  "binomial": [
+                    "logit",
+                    "probit",
+                    "cauchit",
+                    "log",
+                    "cloglog"
+                  ],
+                  "quasibinomial": [
+                    "logit",
+                    "probit",
+                    "cauchit",
+                    "log",
+                    "cloglog"
+                  ],
+                  "poisson": [
+                    "log",
+                    "identity",
+                    "sqrt"
+                  ],
+                  "quasipoisson": [
+                    "log",
+                    "identity",
+                    "sqrt"
+                  ],
+                  "Gamma": [
+                    "inverse",
+                    "identity",
+                    "log"
+                  ],
+                  "inverse.gaussian": [
+                    "1/mu^2",
+                    "inverse",
+                    "identity",
+                    "log"
+                  ],
+                  "quasi": [
+                    "identity",
+                    "logit",
+                    "probit",
+                    "cloglog",
+                    "inverse",
+                    "log",
+                    "1/mu^2",
+                    "sqrt"
+                  ],
+                  "negative.binomial": [
+                    "log",
+                    "sqrt",
+                    "identity"
+                  ]
+                },
+                "notes": [
+                  "For the quasi family, only its explicitly listed links are available.",
+                  "A power-link object is supported only for quasi and negative.binomial families."
+                ]
               },
               {
                 "id": "weights",
@@ -98,7 +266,15 @@
                   "widget": "vector-or-column",
                   "group": "data",
                   "order": 3
-                }
+                },
+                "constraints": [
+                  {
+                    "kind": "range",
+                    "expression": "value >= 0",
+                    "message": "Prior weights must be non-negative and finite.",
+                    "severity": "error"
+                  }
+                ]
               },
               {
                 "id": "offset",
@@ -109,7 +285,15 @@
                   "widget": "vector-or-column",
                   "group": "data",
                   "order": 4
-                }
+                },
+                "constraints": [
+                  {
+                    "kind": "custom",
+                    "expression": "all values are finite",
+                    "message": "Offsets must be finite.",
+                    "severity": "error"
+                  }
+                ]
               },
               {
                 "id": "naAction",
@@ -138,7 +322,7 @@
                   {
                     "kind": "range",
                     "expression": "value > 0",
-                    "message": "epsilon must be positive.",
+                    "message": "epsilon must be positive and finite.",
                     "severity": "error"
                   }
                 ],
@@ -153,12 +337,12 @@
                 "type": "integer",
                 "required": false,
                 "default": 25,
-                "description": "Maximum number of iterations.",
+                "description": "Maximum number of iterations. Default 25; positive fractional values are truncated to an integer.",
                 "constraints": [
                   {
                     "kind": "range",
-                    "expression": "value >= 1",
-                    "message": "maxit must be at least 1.",
+                    "expression": "value > 0",
+                    "message": "maxit must be positive and finite; positive fractional values are truncated to an integer.",
                     "severity": "error"
                   }
                 ],
@@ -241,7 +425,114 @@
                   "widget": "select",
                   "group": "model",
                   "order": 1
-                }
+                },
+                "options": [
+                  {
+                    "id": "family",
+                    "type": "glm-family-name",
+                    "required": true,
+                    "description": "Family identifier."
+                  },
+                  {
+                    "id": "link",
+                    "type": "glm-link",
+                    "required": false,
+                    "description": "Link function; defaults to the selected family's default.",
+                    "allowedValuesBy": {
+                      "gaussian": [
+                        "identity",
+                        "log",
+                        "inverse"
+                      ],
+                      "binomial": [
+                        "logit",
+                        "probit",
+                        "cauchit",
+                        "log",
+                        "cloglog"
+                      ],
+                      "quasibinomial": [
+                        "logit",
+                        "probit",
+                        "cauchit",
+                        "log",
+                        "cloglog"
+                      ],
+                      "poisson": [
+                        "log",
+                        "identity",
+                        "sqrt"
+                      ],
+                      "quasipoisson": [
+                        "log",
+                        "identity",
+                        "sqrt"
+                      ],
+                      "Gamma": [
+                        "inverse",
+                        "identity",
+                        "log"
+                      ],
+                      "inverse.gaussian": [
+                        "1/mu^2",
+                        "inverse",
+                        "identity",
+                        "log"
+                      ],
+                      "quasi": [
+                        "identity",
+                        "logit",
+                        "probit",
+                        "cloglog",
+                        "inverse",
+                        "log",
+                        "1/mu^2",
+                        "sqrt"
+                      ],
+                      "negative.binomial": [
+                        "log",
+                        "sqrt",
+                        "identity"
+                      ]
+                    }
+                  },
+                  {
+                    "id": "variance",
+                    "type": "string",
+                    "required": false,
+                    "acceptedValues": [
+                      "constant",
+                      "mu(1-mu)",
+                      "mu",
+                      "mu^2",
+                      "mu^3"
+                    ],
+                    "conditional": "family == quasi",
+                    "description": "Variance function for the quasi family; defaults to constant."
+                  },
+                  {
+                    "id": "theta",
+                    "type": "number",
+                    "required": false,
+                    "constraints": [
+                      {
+                        "kind": "range",
+                        "expression": "value > 0",
+                        "message": "theta must be positive; positive infinity is the Poisson limit.",
+                        "severity": "error"
+                      }
+                    ],
+                    "conditional": "family == negative.binomial",
+                    "description": "Positive shape parameter for the negative-binomial family; positive infinity is the Poisson limit."
+                  },
+                  {
+                    "id": "thetaEstimated",
+                    "type": "boolean",
+                    "required": false,
+                    "conditional": "family == negative.binomial",
+                    "description": "Marks theta as estimated by maximum likelihood; dispersion is then fixed at 1."
+                  }
+                ]
               },
               {
                 "id": "link",
@@ -263,7 +554,68 @@
                   "widget": "select-or-object",
                   "group": "model",
                   "order": 2
-                }
+                },
+                "allowedValuesBy": {
+                  "gaussian": [
+                    "identity",
+                    "log",
+                    "inverse"
+                  ],
+                  "binomial": [
+                    "logit",
+                    "probit",
+                    "cauchit",
+                    "log",
+                    "cloglog"
+                  ],
+                  "quasibinomial": [
+                    "logit",
+                    "probit",
+                    "cauchit",
+                    "log",
+                    "cloglog"
+                  ],
+                  "poisson": [
+                    "log",
+                    "identity",
+                    "sqrt"
+                  ],
+                  "quasipoisson": [
+                    "log",
+                    "identity",
+                    "sqrt"
+                  ],
+                  "Gamma": [
+                    "inverse",
+                    "identity",
+                    "log"
+                  ],
+                  "inverse.gaussian": [
+                    "1/mu^2",
+                    "inverse",
+                    "identity",
+                    "log"
+                  ],
+                  "quasi": [
+                    "identity",
+                    "logit",
+                    "probit",
+                    "cloglog",
+                    "inverse",
+                    "log",
+                    "1/mu^2",
+                    "sqrt"
+                  ],
+                  "negative.binomial": [
+                    "log",
+                    "sqrt",
+                    "identity"
+                  ]
+                },
+                "notes": [
+                  "For the quasi family, only its explicitly listed links are available.",
+                  "A power-link object is supported only for quasi and negative.binomial families."
+                ]
               },
               {
                 "id": "weights",
@@ -274,7 +626,15 @@
                   "widget": "numeric-vector",
                   "group": "data",
                   "order": 3
-                }
+                },
+                "constraints": [
+                  {
+                    "kind": "range",
+                    "expression": "value >= 0",
+                    "message": "Prior weights must be non-negative and finite.",
+                    "severity": "error"
+                  }
+                ]
               },
               {
                 "id": "offset",
@@ -285,7 +645,15 @@
                   "widget": "numeric-vector",
                   "group": "data",
                   "order": 4
-                }
+                },
+                "constraints": [
+                  {
+                    "kind": "custom",
+                    "expression": "all values are finite",
+                    "message": "Offsets must be finite.",
+                    "severity": "error"
+                  }
+                ]
               },
               {
                 "id": "start",
@@ -308,7 +676,7 @@
                   {
                     "kind": "range",
                     "expression": "value > 0",
-                    "message": "epsilon must be positive.",
+                    "message": "epsilon must be positive and finite.",
                     "severity": "error"
                   }
                 ],
@@ -323,12 +691,12 @@
                 "type": "integer",
                 "required": false,
                 "default": 25,
-                "description": "Maximum number of iterations.",
+                "description": "Maximum number of iterations. Default 25; positive fractional values are truncated to an integer.",
                 "constraints": [
                   {
                     "kind": "range",
-                    "expression": "value >= 1",
-                    "message": "maxit must be at least 1.",
+                    "expression": "value > 0",
+                    "message": "maxit must be positive and finite; positive fractional values are truncated to an integer.",
                     "severity": "error"
                   }
                 ],
@@ -385,7 +753,10 @@
       "naAction omit and exclude fit on the same retained rows. exclude additionally pads per-row extractor outputs with NaN at omitted input rows. fail raises an error if any row is omitted.",
       "Iterations stop according to the relative deviance-change tolerance or the maximum iteration count. The result records whether convergence was achieved and whether the final step was truncated.",
       "Family and link compatibility is function-specific. A named link may be used with any family except quasi, which has its own allowed link set.",
-      "Quasi families do not have a likelihood-based AIC; the returned AIC is NaN."
+      "Quasi families do not have a likelihood-based AIC; the returned AIC is NaN.",
+      "For matrix form, weights must have one value per response row and be finite and non-negative; offsets must have one finite value per response row.",
+      "epsilon must be positive and finite. maxit must be positive and finite; a positive fractional maxit is truncated to its integer part, with a minimum of one iteration when the value is between zero and one.",
+      "Family/link compatibility is constrained by the selected family: gaussian allows identity, log, inverse; binomial and quasibinomial allow logit, probit, cauchit, log, cloglog; poisson and quasipoisson allow log, identity, sqrt; Gamma allows inverse, identity, log; inverse.gaussian allows 1/mu^2, inverse, identity, log; quasi has its own restricted set; negative.binomial allows log, sqrt, identity. Power links are available for quasi and negative.binomial."
     ],
     "statisticalNotes": [
       "IRLS solves a sequence of weighted least-squares problems to estimate the model coefficients.",
@@ -593,6 +964,31 @@
       {
         "when": "Prior weights contain negative values",
         "message": "A RangeError is raised.",
+        "kind": "RangeError"
+      },
+      {
+        "when": "epsilon is non-positive or non-finite",
+        "message": "A RangeError states that epsilon must be greater than zero and finite.",
+        "kind": "RangeError"
+      },
+      {
+        "when": "maxit is non-positive or non-finite",
+        "message": "A RangeError states that the maximum number of iterations must be greater than zero.",
+        "kind": "RangeError"
+      },
+      {
+        "when": "Prior weights contain a non-finite value",
+        "message": "A RangeError states that non-finite weights are not allowed.",
+        "kind": "RangeError"
+      },
+      {
+        "when": "An offset contains a non-finite value",
+        "message": "A RangeError states that the offset must be finite.",
+        "kind": "RangeError"
+      },
+      {
+        "when": "The number of weights or offsets differs from the number of response rows",
+        "message": "A RangeError reports that variable lengths differ.",
         "kind": "RangeError"
       }
     ],
