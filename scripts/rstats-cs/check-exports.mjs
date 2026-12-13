@@ -376,6 +376,7 @@ for (const entry of catalog.catalog ?? []) {
 
   let functionFailures = 0;
   const implementation = spec.implementations?.typescript;
+  let resolvedImplementationExport;
   if (implementation?.status === "implemented" && typeof implementation.source === "string") {
     const implementationPath = resolve(root, implementation.source);
     const implementationFile = program.getSourceFile(implementationPath);
@@ -383,7 +384,7 @@ for (const entry of catalog.catalog ?? []) {
     const implementationExport = implementationModule
       ? checker.getExportsOfModule(implementationModule).find((symbol) => symbol.getName() === implementation.symbol)
       : undefined;
-    let resolvedImplementationExport = implementationExport;
+    resolvedImplementationExport = implementationExport;
     if (resolvedImplementationExport && (resolvedImplementationExport.flags & ts.SymbolFlags.Alias) !== 0) {
       resolvedImplementationExport = checker.getAliasedSymbol(resolvedImplementationExport);
     }
