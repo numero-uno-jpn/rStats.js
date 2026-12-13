@@ -805,3 +805,9 @@ TypeScript Compiler API checker に、実装関数本体から直接読み取れ
 helper function 内で与えられる default、関数呼び出しの戻り値、条件式や計算式による default は推測しない。複数の異なる literal default が同じ option に現れる場合も曖昧として照合対象から外す。これは意図的な保守性であり、未解析の helper semantics を統計計算や独自ロジックで再現しない。既存の dnorm の destructuring default と tTest の直接指定 default のうち抽出可能な項目が対象となる。
 
 この checker はソースを静的に読むだけで、実行も統計計算も行わない。未実行検証のまま、最終一括検証まで Actions は起動しない。
+
+### A.32 UI 条件式の DSL 検証
+
+制約式 parser を拡張し、interface control の `visibleWhen` と `enabledWhen` も構文検査する。現行の条件は `overload == formula` / `overload == matrix` なので、識別子を `overload` と当該仕様書に定義された overload ID、および boolean/null literal に限定した。構文解析のみで、条件式の評価や GUI の動作実行はしない。回帰プローブには既知 overload 条件の受理と、未知 overload ID・property access の拒否を追加した。
+
+さらに UI control の option 参照は `options.foo` / `options.foo.bar` の完全修飾形式のみを有効とし、誤った裸の option ID を受理しないようにした。
