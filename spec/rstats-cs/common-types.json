@@ -2954,6 +2954,38 @@
           "description": "Interpret or return log probabilities when true; default false."
         }
       ]
+    },
+    {
+      "id": "poisson-density-options",
+      "kind": "record",
+      "description": "Log-probability output option for the Poisson probability mass function.",
+      "fields": [
+        {
+          "id": "log",
+          "type": "boolean",
+          "required": false,
+          "description": "Return log probability mass when true; default false."
+        }
+      ]
+    },
+    {
+      "id": "poisson-tail-options",
+      "kind": "record",
+      "description": "Tail selection and log-probability scale for Poisson cumulative and quantile functions.",
+      "fields": [
+        {
+          "id": "lowerTail",
+          "type": "boolean",
+          "required": false,
+          "description": "Use the lower tail when true; default true."
+        },
+        {
+          "id": "logP",
+          "type": "boolean",
+          "required": false,
+          "description": "Interpret or return log probabilities when true; default false."
+        }
+      ]
     }
   ]
 }
