@@ -101,6 +101,15 @@ try {
     if (type.kind !== "semantic") return [];
     return (type.variants ?? []).flatMap((variantId) => recordDefinitionsFor(variantId, nextSeen));
   };
+  const acceptedValueDomainsFor = (typeId, seen = new Set()) => {
+    if (seen.has(typeId)) return [];
+    const type = sharedTypeById.get(typeId);
+    if (!type || type.kind !== "semantic") return [];
+    if (Array.isArray(type.acceptedValues)) return [type.acceptedValues];
+    const nextSeen = new Set(seen);
+    nextSeen.add(typeId);
+    return (type.variants ?? []).flatMap((variantId) => acceptedValueDomainsFor(variantId, nextSeen));
+  };
   const checkOptionDescriptors = (typeId, options, context) => {
     const records = recordDefinitionsFor(typeId).filter((type) => Array.isArray(type.fields));
     if (records.length === 0) return;
@@ -115,6 +124,14 @@ try {
       if (!matching) {
         fail(`${context}: option "${option.id}" differs from shared record metadata (type: ${candidates.map((field) => field.type).join("/")}; required: ${candidates.map((field) => field.required).join("/")})`);
         continue;
+      }
+      if (Array.isArray(option.acceptedValues)) {
+        const domains = acceptedValueDomainsFor(matching.type);
+        if (domains.length > 0 && !domains.some((values) =>
+          values.length === option.acceptedValues.length && values.every((value, index) => value === option.acceptedValues[index]),
+        )) {
+          fail(`${context}: option "${option.id}" acceptedValues differ from the shared semantic type domain`);
+        }
       }
       if (Array.isArray(option.options) && option.options.length > 0) {
         checkOptionDescriptors(matching.type, option.options, `${context}.${option.id}`);
