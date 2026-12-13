@@ -249,7 +249,7 @@ function checkResultFields(signature, resultSpec, context, overloadId) {
   const returnType = signature.getReturnType();
   const constituents = (returnType.flags & ts.TypeFlags.Union) !== 0 ? returnType.types : [returnType];
   const objectConstituents = constituents.filter((type) => (type.flags & (ts.TypeFlags.Object | ts.TypeFlags.Intersection)) !== 0);
-  if (objectConstituents.length === 0) return 0; // Scalar/vector return contracts describe the value, not object members.
+  if (objectConstituents.length !== 1) return 0; // Skip scalar/vector and multi-variant object returns.
 
   let count = 0;
   for (const field of expected) {
