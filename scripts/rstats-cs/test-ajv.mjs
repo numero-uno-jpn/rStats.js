@@ -116,16 +116,16 @@ try {
     }
 
     if (testCase.name === "common-types") {
-      const unknownVariant = JSON.parse(await readFile(validData, "utf8"));
-      unknownVariant.types.find((type) => type.id === "numeric-input").variants[1] = "unknown-type";
-      const unknownVariantPath = join(temporaryDirectory, "common-types.unknown-variant.json");
-      await writeFile(unknownVariantPath, JSON.stringify(unknownVariant, null, 2) + "\n");
-      const unknownVariantResult = validate(schema, unknownVariantPath);
-      if (unknownVariantResult.status === 0) {
+      const malformedVariants = JSON.parse(await readFile(validData, "utf8"));
+      malformedVariants.types.find((type) => type.id === "numeric-input").variants = ["number"];
+      const malformedVariantsPath = join(temporaryDirectory, "common-types.malformed-variants.json");
+      await writeFile(malformedVariantsPath, JSON.stringify(malformedVariants, null, 2) + "\n");
+      const malformedVariantsResult = validate(schema, malformedVariantsPath);
+      if (malformedVariantsResult.status === 0) {
         failures += 1;
-        console.error("FAIL common-types: schema accepted a malformed variants declaration");
+        console.error("FAIL common-types: schema accepted fewer than two semantic variants");
       } else {
-        console.log("PASS common-types: rejects malformed semantic variants");
+        console.log("PASS common-types: rejects semantic variants with fewer than two members");
       }
     }
 
