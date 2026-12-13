@@ -280,8 +280,9 @@ function matchesCommonType(type, typeId, active = new Set()) {
 
   const nextActive = new Set(active);
   nextActive.add(typeId);
+  const allowsNullish = definition.variants.some((variantId) => variantId === "undefined" || variantId === "null");
   const constituents = (type.flags & ts.TypeFlags.Union) !== 0
-    ? type.types.filter((member) => (member.flags & (ts.TypeFlags.Undefined | ts.TypeFlags.Null | ts.TypeFlags.Void)) === 0)
+    ? type.types.filter((member) => allowsNullish || (member.flags & (ts.TypeFlags.Undefined | ts.TypeFlags.Null | ts.TypeFlags.Void)) === 0)
     : [type];
   if (constituents.length === 0) return false;
   const outcomes = constituents.map((member) => {
