@@ -1231,3 +1231,10 @@ t-test / binomial / Shapiro-Wilk の result records と GLM formula / matrix ove
 `cov` と `cor` を追加した。ベクトル2本からの scalar result と、matrix-like input からの matrix result を overload で区別し、関数全体の戻り値は `number-or-matrix` union で表現した。共通型 `cor-method` / `cor-use` の有限 domain と `cor-options` record を追加した。
 
 Pearson / Spearman / Kendall の定義、5種類の missing-value policy、pairwise-complete covariance の method 制限、行列入力の列対応、寸法不一致・欠損値エラーを記述した。catalog は24関数、記述統計は18関数となった。実行検証は未実施。
+
+
+### A.97 追加した記述統計仕様の参照整合確認
+
+新たに追加した `geometricMean`、`modes`、`meanAD`、`cov`、`cor` の5仕様について、common-types registry に対する引数型・結果型の参照解決と、options record のフィールド ID / 型 / requiredness の一致を静的に確認した。不一致は0件。catalog は24件（うち descriptive 18件）であることも確認した。
+
+これはファイル内容の静的照合であり、JSON Schema / Ajv、TypeScript Compiler API、Vitest、npm scripts、CI の実行結果ではない。ユーザーの指示に従い実行検証は保留し、仕様拡張を続ける。
