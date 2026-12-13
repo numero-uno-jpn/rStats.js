@@ -308,6 +308,27 @@
       "area": "distributions",
       "spec": "functions/distributions/qpois.json",
       "status": "draft"
+    },
+    {
+      "id": "rstats.distribution.dbeta",
+      "name": "dbeta",
+      "area": "distributions",
+      "spec": "functions/distributions/dbeta.json",
+      "status": "draft"
+    },
+    {
+      "id": "rstats.distribution.pbeta",
+      "name": "pbeta",
+      "area": "distributions",
+      "spec": "functions/distributions/pbeta.json",
+      "status": "draft"
+    },
+    {
+      "id": "rstats.distribution.qbeta",
+      "name": "qbeta",
+      "area": "distributions",
+      "spec": "functions/distributions/qbeta.json",
+      "status": "draft"
     }
   ]
 }
