@@ -119,6 +119,11 @@ try {
   await writeFile(registryPath, JSON.stringify(originalRegistry, null, 2) + "\n");
 
   const pAdjustSpecPath = "functions/hypothesis-tests/p-adjust.json";
+  await expectSpecFailure("option is absent from shared record", pAdjustSpecPath, (spec) => {
+    spec.contract.overloads[0].arguments.find((argument) => argument.id === "options")
+      .options.find((option) => option.id === "method").id = "unknownMethod";
+  }, "is not declared by shared record type");
+
   await expectSpecFailure("option type differs from shared record", pAdjustSpecPath, (spec) => {
     spec.contract.overloads[0].arguments.find((argument) => argument.id === "options")
       .options.find((option) => option.id === "method").type = "number";
