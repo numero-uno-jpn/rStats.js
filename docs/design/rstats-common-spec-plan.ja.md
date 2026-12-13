@@ -1125,3 +1125,10 @@ function contract mutation 用の一時 JSON を書き出す際、改行エス�
 function contract が shared record に存在しない option ID を追加した場合の拒否テストを追加した。これにより type / requiredness / acceptedValues の不一致だけでなく、共通 record のフィールド名と function contract の option ID の不一致も検出対象になった。
 
 option descriptor の部分集合は引き続き許容し、宣言された option が shared record の field と一致することを検査する。
+### A.80 overload ごとの resultType と GLM 戻り値 record
+
+function contract の overload に optional `resultType` を追加した。未指定なら従来どおり function-level `result.type` を使い、指定時は common-types registry の型 ID を参照する。schema / bootstrap validator / TypeScript checker を連動させ、未知の result type ID は拒否する。
+
+GLM formula overload は `glm-formula-result`、matrix overload は `glm-result` を宣言した。両 record に TypeScript の戻り値 interface の field metadata を定義し、`glm-model-state` と `na-action-info` も構造化した。これにより coefficients・fit diagnostics・stored model・missing-row metadata・formula-only fields の型、optional/required、nested record shape を静的照合できる。QR object と FormulaModelInfo の内部構造はまだ共通型で十分に表現していないため、その部分は unverified のまま残す。
+
+mutation suite に未知の overload resultType ID を拒否するケースを追加した。
