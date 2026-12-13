@@ -868,7 +868,7 @@ function schema の error condition `kind` を `Error`、`TypeError`、`RangeErr
 各関数仕様に任意の `verification` セクションを設け、既存のテスト、fixture、R oracle
 スクリプトへの repository-relative path を記録した。初期3仕様について、tTest は
 `test/ttest.test.ts`・`test/fixtures/tTest.json`・`oracle/ttest.R`、dnorm は
-`test/dist.test.ts` と退化境界テスト・`test/fixtures/dnorm.json`・既存 DPQ oracle、
+`test/fuzz1351-distributions-dpq.test.ts` と退化境界テスト・`test/fixtures/dnorm.json`・既存 DPQ oracle、
 GLM は `test/glm.test.ts`・`test/fixtures/glm.json`・通常および退化ケースの oracle
 を関連付けた。
 
