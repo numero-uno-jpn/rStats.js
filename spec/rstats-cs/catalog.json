@@ -266,6 +266,27 @@
       "area": "distributions",
       "spec": "functions/distributions/qunif.json",
       "status": "draft"
+    },
+    {
+      "id": "rstats.distribution.dbinom",
+      "name": "dbinom",
+      "area": "distributions",
+      "spec": "functions/distributions/dbinom.json",
+      "status": "draft"
+    },
+    {
+      "id": "rstats.distribution.pbinom",
+      "name": "pbinom",
+      "area": "distributions",
+      "spec": "functions/distributions/pbinom.json",
+      "status": "draft"
+    },
+    {
+      "id": "rstats.distribution.qbinom",
+      "name": "qbinom",
+      "area": "distributions",
+      "spec": "functions/distributions/qbinom.json",
+      "status": "draft"
     }
   ]
 }
