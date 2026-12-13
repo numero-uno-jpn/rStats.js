@@ -171,6 +171,23 @@ function matrixMemberMatches(type, expectedCategory) {
   return Boolean(rowType && vectorMemberMatches(rowType, expectedCategory));
 }
 
+function tableMemberMatches(type) {
+  const indexType = checker.getIndexTypeOfType(type, ts.IndexKind.String);
+  if (!indexType) return null;
+  const columns = (indexType.flags & ts.TypeFlags.Union) !== 0 ? indexType.types : [indexType];
+  return columns.every((column) => {
+    const symbolName = column.getSymbol()?.getName() ?? column.aliasSymbol?.getName();
+    if (symbolName === "Float64Array") return true;
+    if (!checker.isArrayType(column)) return false;
+    const elementType = checker.getTypeArguments(column)[0];
+    if (!elementType) return false;
+    const values = (elementType.flags & ts.TypeFlags.Union) !== 0 ? elementType.types : [elementType];
+    return values.length > 0 && values.every((value) =>
+      (value.flags & (ts.TypeFlags.NumberLike | ts.TypeFlags.StringLike | ts.TypeFlags.BooleanLike | ts.TypeFlags.Null)) !== 0,
+    );
+  });
+}
+
 const commonTypeById = new Map(sharedTypes.types.map((type) => [type.id, type]));
 
 function matchesCommonType(type, typeId, active = new Set()) {
@@ -192,6 +209,12 @@ function matchesCommonType(type, typeId, active = new Set()) {
   if (definition.kind === "matrix") {
     const expected = matrixElementCategories.get(typeId);
     return expected ? matrixMemberMatches(type, expected) : null;
+  }
+  if (definition.kind === "formula") {
+    return optionTypeCategory(type) === "string";
+  }
+  if (definition.kind === "table") {
+    return tableMemberMatches(type);
   }
   if (definition.kind === "record" && Array.isArray(definition.fields)) {
     if ((type.flags & ts.TypeFlags.Union) !== 0) {
@@ -244,7 +267,7 @@ let unverifiedShapeChecks = 0;
 
 function checkDeclaredShape(type, typeId, context) {
   const definition = commonTypeById.get(typeId);
-  if (!definition || !["vector", "matrix", "record", "semantic"].includes(definition.kind)) return 0;
+  if (!definition || !["vector", "matrix", "table", "formula", "record", "semantic"].includes(definition.kind)) return 0;
   const matches = matchesCommonType(type, typeId);
   if (matches === true) return 0;
   if (matches === null) {
