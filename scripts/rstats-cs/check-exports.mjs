@@ -310,6 +310,12 @@ for (const entry of catalog.catalog ?? []) {
         `FAIL ${entry.id}: implementation source ${implementation.source} does not export runtime value "${implementation.symbol}"`,
       );
     }
+    if (resolvedImplementationExport && resolvedImplementationExport !== found.symbol) {
+      functionFailures += 1;
+      console.error(
+        `FAIL ${entry.id}: public package export does not resolve to the declared implementation symbol from ${implementation.source}`,
+      );
+    }
   }
 
   const signatures = getCallSignatures(found.symbol);
