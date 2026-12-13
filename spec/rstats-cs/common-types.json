@@ -2766,6 +2766,62 @@
           "description": "Noncentrality parameter; omitted or zero selects the central distribution."
         }
       ]
+    },
+    {
+      "id": "gamma-density-options",
+      "kind": "record",
+      "description": "Rate/scale parameterization and log-density output for the gamma density function.",
+      "fields": [
+        {
+          "id": "rate",
+          "type": "number",
+          "required": false,
+          "description": "Rate parameter; default 1 when neither rate nor scale is supplied."
+        },
+        {
+          "id": "scale",
+          "type": "number",
+          "required": false,
+          "description": "Scale parameter; defaults to the reciprocal of rate."
+        },
+        {
+          "id": "log",
+          "type": "boolean",
+          "required": false,
+          "description": "Return log density when true; default false."
+        }
+      ]
+    },
+    {
+      "id": "gamma-tail-options",
+      "kind": "record",
+      "description": "Rate/scale parameterization, tail selection, and log-probability scale for gamma probability and quantile functions.",
+      "fields": [
+        {
+          "id": "rate",
+          "type": "number",
+          "required": false,
+          "description": "Rate parameter; default 1 when neither rate nor scale is supplied."
+        },
+        {
+          "id": "scale",
+          "type": "number",
+          "required": false,
+          "description": "Scale parameter; defaults to the reciprocal of rate."
+        },
+        {
+          "id": "lowerTail",
+          "type": "boolean",
+          "required": false,
+          "description": "Use the lower tail when true; default true."
+        },
+        {
+          "id": "logP",
+          "type": "boolean",
+          "required": false,
+          "description": "Interpret or return log probabilities when true; default false."
+        }
+      ]
     }
   ]
 }
