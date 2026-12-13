@@ -660,14 +660,28 @@ tTest の仕様は初期サンプルであり、すべての境界条件・メ�
 
 `npm run spec:validate` にこの照合を組み込んだ。TypeScript は既存の開発依存を利用し、新たな依存は追加していない。CI・ローカルでの実行結果は未確認であり、最後の一括検証で確認する。
 
-### A.7 次の作業
+### A.7 検証基盤の実装状況と次の作業（2026-12-14 更新）
 
-**追加済み:** `scripts/rstats-cs/test-ajv.mjs` を追加し、カタログ・共通型・関数の各スキーマについて、実際の仕様ファイルを受理する正常系と、未知のトップレベル項目を拒否する異常系を検査するようにした。`npm run spec:validate` の末尾から実行する。Ajv CLI のバージョンは既存の検証と同じ 5.0.0 に固定し、実行時依存・lockfile は増やしていない。
+この節の初版に記載した Ajv 導入、TypeScript 公開 API 照合、制約式 parser は後続節のとおり実装済みである。現在の `npm run spec:validate` は、bootstrap 検査、Ajv による Draft 2020-12 検証、schema regression probes、TypeScript Compiler API による公開 API / options / result / 直接 literal default 照合、制約式と UI 条件式の構文検査を順に実行する。
 
-1. この回帰テストを含む `npm run spec:validate` の CI 実行結果を確認する。
-2. TypeScript Compiler API を使い、対象関数の公開 export・引数順・options キー・既定値と仕様を照合する。
-3. 条件式 DSL の lexer/parser を独立実装し、許可リスト外の識別子・関数呼び出し・プロパティアクセスを拒否する。
+現在の自動照合範囲：
 
+- カタログと関数仕様の ID・名前・ファイル参照、実装 symbol/source path の整合性。
+- overload と引数の数・順序・名前・必須性、option の名前・必須性・基本型・有限文字列受理値・nested object 構造。
+- 実装関数本体に直接記述された一部の literal default。
+- object-shaped result のフィールド存在・基本型・明示された optionality、および単純な overload 条件。
+- UI control の引数/option 参照、選択肢と acceptedValues、option prerequisite の参照。
+- 制約式と UI 表示/有効条件の構文・識別子 allowlist。
+
+次の段階では、次の項目を優先する。
+
+1. scalar / vector / matrix / record の型形状と要素型を、言語非依存の共通型定義に沿って段階的に照合する。
+2. helper 経由の default や条件付き default を、推測ではなく明示的な default metadata / source evidence に基づいて扱う。
+3. error / warning 条件と既存テスト・fixture の対応を記録し、契約の説明漏れを減らす。
+4. 仕様対象関数を増やし、分布・検定・回帰・モデルの異なる API 形状でスキーマを検証する。
+5. 仕様由来の適合テストを追加する場合も、数値期待値は既存 fixture / R oracle などの根拠あるデータを参照する。統計計算を検証ツールに独自実装しない。
+
+検証スクリプトは追加・変更されているが、ユーザーの Actions 利用枠を消費しないよう、この作業中はローカルテストも GitHub Actions も実行していない。現時点で検証成功とは扱わず、最終一括検証を保留している。
 
 ### A.9 TypeScript options-property comparison
 
