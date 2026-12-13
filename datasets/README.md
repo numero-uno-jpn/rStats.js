@@ -1,6 +1,6 @@
 # rStats.js datasets
 
-This directory contains sample datasets for the rStats.js showcase and statistical validation. Real-world datasets and project-generated synthetic datasets are cataloged separately.
+This directory contains **11 datasets** for the rStats.js showcase and statistical validation: 7 real-world datasets and 4 project-generated synthetic datasets.
 
 ## Software license and dataset licenses are independent
 
@@ -31,7 +31,7 @@ This directory contains sample datasets for the rStats.js showcase and statistic
 | ID | Dataset | Rows | Columns | Main coverage |
 |---|---|---:|---:|---|
 | `survival-cohort` | Synthetic survival cohort | 800 | 6 | Kaplan–Meier, log-rank, Cox model, censoring |
-| `longitudinal-mixed` | Synthetic longitudinal mixed-model data | See catalog | 7 | Repeated measures, random intercept/slope, interaction |
+| `longitudinal-mixed` | Synthetic longitudinal mixed-model data | 539 × 7 | 7 | Repeated measures, random intercept/slope, interaction |
 | `meta-analysis` | Synthetic binary-outcome meta-analysis | 40 | 7 | Fixed/random effects, heterogeneity, forest plot |
 | `numerical-stress` | Synthetic numerical stress-test data | 256 | 8 | Missingness, outliers, collinearity, extreme scales |
 
