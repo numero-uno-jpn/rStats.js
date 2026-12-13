@@ -727,3 +727,8 @@ GLM のように overload ごとに戻り値の構造が異なる関数では、
 
 制約式パーサーが正負の符号を持つ数値リテラル（小数・指数表記を含む）を扱えるようにした。単項符号は数値リテラルの直前に限り、任意の式に対する単項演算には拡張していない。回帰用の有効式に負の指数表記を追加した。
 
+### A.17 受理値と nested option の型照合
+
+TypeScript Compiler API チェッカーを拡張し、TypeScript 側の型が有限の文字列リテラル union として表現される場合、仕様書の `acceptedValues` を照合するようにした。仕様側が `acceptsUnambiguousAbbreviations` を明示する場合は、仕様の完全名が TypeScript の受理集合に含まれることを確認し、略語の追加分は許容する。それ以外は受理値集合の一致を要求する。型が広い `string` やオブジェクトとの union の場合は推測せず、この比較をスキップする。
+
+さらに、`options` の中にネストしたオブジェクト定義がある場合、TypeScript の object constituent からプロパティ名、必須性、基本型カテゴリを照合する。GLM の family specification を対象とし、文字列 family 名との union はオブジェクト部分だけを検査する。統計的な意味や制約式の真偽は推論しない。
