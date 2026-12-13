@@ -684,3 +684,11 @@ The API checker now also compares documented result-field IDs with the TypeScrip
 This check currently verifies field presence only. It does not yet compare field types, optionality, conditional semantics, aliases, or nested record structures. These require explicit rules for discriminated unions and language-neutral type references; they must not be approximated by ad hoc JavaScript calculations or by assuming that a TypeScript type name proves statistical semantics. Runtime statistical calculations remain the responsibility of rStats.js itself.
 
 Validation is still deferred to the final batch run. No Actions workflow has been started.
+
+### A.11 Result-field primitive categories
+
+For documented object result fields whose contract type is the primitive `number`, `integer`, `boolean`, or `string`, the checker now compares the TypeScript property category as well as field presence. As with options, `integer` maps to the TypeScript `number` category. Semantic IDs and vector/record types are not guessed from structural resemblance.
+
+The check remains intentionally limited: it does not yet verify optionality, aliases, nested records, vector element types, or whether a conditional field is available under the correct overload. The next stage should formalize those rules from the contract schema before expanding the checker. No statistical formula or calculation is implemented in this validation tooling; calculations remain delegated to rStats.js.
+
+No local tests or Actions workflows have been run; the full validation is reserved for the final batch as instructed.
