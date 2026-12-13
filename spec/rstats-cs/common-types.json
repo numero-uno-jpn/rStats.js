@@ -2822,6 +2822,50 @@
           "description": "Interpret or return log probabilities when true; default false."
         }
       ]
+    },
+    {
+      "id": "exponential-density-options",
+      "kind": "record",
+      "description": "Rate parameter and log-density output for the exponential density function.",
+      "fields": [
+        {
+          "id": "rate",
+          "type": "number",
+          "required": false,
+          "description": "Exponential rate parameter; default 1."
+        },
+        {
+          "id": "log",
+          "type": "boolean",
+          "required": false,
+          "description": "Return log density when true; default false."
+        }
+      ]
+    },
+    {
+      "id": "exponential-tail-options",
+      "kind": "record",
+      "description": "Rate parameter, tail selection, and log-probability scale for exponential probability and quantile functions.",
+      "fields": [
+        {
+          "id": "rate",
+          "type": "number",
+          "required": false,
+          "description": "Exponential rate parameter; default 1."
+        },
+        {
+          "id": "lowerTail",
+          "type": "boolean",
+          "required": false,
+          "description": "Use the lower tail when true; default true."
+        },
+        {
+          "id": "logP",
+          "type": "boolean",
+          "required": false,
+          "description": "Interpret or return log probabilities when true; default false."
+        }
+      ]
     }
   ]
 }
