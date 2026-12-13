@@ -28,6 +28,13 @@
       "area": "hypothesis-tests",
       "spec": "functions/hypothesis-tests/p-adjust.json",
       "status": "draft"
+    },
+    {
+      "id": "rstats.hypothesis.shapiro-test",
+      "name": "shapiroTest",
+      "area": "hypothesis-tests",
+      "spec": "functions/hypothesis-tests/shapiro-test.json",
+      "status": "draft"
     }
   ]
 }
