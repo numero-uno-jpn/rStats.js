@@ -43,7 +43,7 @@ SOURCES = [
     },
     {
         "id": "air-quality", "uci_id": 360, "slug": "air%20quality", "name": "Air Quality",
-        "doi": "10.24432/C59K5F", "rows": 9358, "columns": 15, "missingTokens": ["-200"],
+        "doi": "10.24432/C59K5F", "rows": 9357, "columns": 15, "missingTokens": ["-200"],
         "citation": "Vito, S. (2008). Air Quality [Dataset]. UCI Machine Learning Repository. https://doi.org/10.24432/C59K5F",
         "analyses": ["time series exploration", "trend and seasonality", "autocorrelation", "missing-data analysis", "multiple regression"],
         "description": "Hourly air-quality sensor measurements from an Italian city, with date/time fields and missing-value codes.",
