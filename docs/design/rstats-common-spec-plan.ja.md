@@ -1301,3 +1301,10 @@ catalog は41関数となった。実行検証は未実施。
 `dpois`、`ppois`、`qpois` を追加した。`poisson-density-options` と `poisson-tail-options` を定義し、lambda、整数カウントの扱い、lowerTail / logP、負の lambda、確率端点、lambda = 0 の量子化挙動を記録した。
 
 catalog は44関数となった。実行検証は未実施。
+
+
+### A.107 分布関数の追加仕様を静的照合
+
+今回追加した gamma / exponential / uniform / binomial / Poisson の15関数仕様について、引数型・結果型の common-types 参照解決と、options record のフィールド ID / type / requiredness を3バッチに分けて静的照合した。いずれのバッチも不一致は0件。catalog は44関数（distributions 21、descriptive 18）となった。
+
+この照合はJSONファイル間の参照・option metadataの確認に限る。Ajv、TypeScript Compiler API、Vitest、npm scripts、CIは実行していない。
