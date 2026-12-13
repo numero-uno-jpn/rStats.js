@@ -138,6 +138,10 @@ try {
     spec.contract.overloads[0].arguments.find((argument) => argument.id === "options")
       .options.find((option) => option.id === "method").acceptedValues.pop();
   }, "acceptedValues differ from the shared semantic type domain");
+
+  await expectSpecFailure("unknown overload result type", "functions/models/glm.json", (spec) => {
+    spec.contract.overloads.find((overload) => overload.id === "formula").resultType = "not-registered";
+  }, "references unknown result type ID");
 } finally {
   await rm(tempRoot, { recursive: true, force: true });
 }
