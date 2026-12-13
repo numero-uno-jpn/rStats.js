@@ -67,6 +67,8 @@ jobs:
           node-version: ${{ matrix.node }}
           cache: npm
       - run: npm ci
+      - name: Validate rStats-CS contracts
+        run: npm run spec:validate
       - run: npm run typecheck
       - name: Choose the suite (full or light)
         id: scope
