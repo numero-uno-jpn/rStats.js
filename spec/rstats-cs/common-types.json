@@ -2591,6 +2591,56 @@
           "description": "Place NaN values first or last, or preserve them as NaN."
         }
       ]
+    },
+    {
+      "id": "mean-ad-center-name",
+      "kind": "semantic",
+      "description": "Named center used by mean absolute deviation.",
+      "acceptedValues": [
+        "mean",
+        "median"
+      ]
+    },
+    {
+      "id": "mean-ad-center",
+      "kind": "semantic",
+      "description": "Either the arithmetic mean, the median, or an explicit numeric center.",
+      "variants": [
+        "mean-ad-center-name",
+        "number"
+      ]
+    },
+    {
+      "id": "mean-ad-options",
+      "kind": "record",
+      "description": "Options for mean absolute deviation.",
+      "fields": [
+        {
+          "id": "center",
+          "type": "mean-ad-center",
+          "required": false,
+          "description": "Center used to calculate absolute deviations; defaults to the arithmetic mean."
+        }
+      ]
+    },
+    {
+      "id": "modes-result",
+      "kind": "record",
+      "description": "Most frequent values and their shared frequency.",
+      "fields": [
+        {
+          "id": "value",
+          "type": "numeric-vector",
+          "required": true,
+          "description": "All values tied for the highest frequency, in ascending order; [NaN] when no value repeats."
+        },
+        {
+          "id": "frequency",
+          "type": "number",
+          "required": true,
+          "description": "Frequency shared by the returned modes; NaN when no value repeats."
+        }
+      ]
     }
   ]
 }
