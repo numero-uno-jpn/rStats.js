@@ -82,7 +82,7 @@ try {
     typeVisitState.set(typeId, 1);
     const references = [
       ...(Array.isArray(type.variants) ? type.variants : []),
-      ...(Array.isArray(type.fields) ? type.fields.map((field) => field.type) : []),
+      ...(Array.isArray(type.fields) ? type.fields.map((field) => field && typeof field === "object" ? field.type : undefined) : []),
     ];
     for (const childId of references) {
       visitTypeReferences(childId, [...trail, typeId]);
