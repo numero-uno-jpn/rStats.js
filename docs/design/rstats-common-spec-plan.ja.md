@@ -755,3 +755,7 @@ bootstrap validator の spec root containment check を、`/` の文字列 prefi
 ### A.21 option 定義の単一形式化
 
 現行3仕様の確認により、旧形式の `argument.properties` map は使用されていないことを確認した。曖昧な二重表現を残さないため、function schema からこの未使用フィールドを削除し、全 option を `options` 配列に統一した。TypeScript checker と UI control 参照検査からも旧 map の fallback を削除した。これにより option descriptor の必須 ID・型・必須性などを一貫して schema 検証できる。
+
+### A.22 overload-level constraint schema の統一
+
+overload に直接付与する `constraints` が、option の `constraints` と異なり自由形式の object として扱われていたため、共通の `$defs/constraint` を参照するよう統一した。回帰プローブでは、正しい overload-level constraint が受理されることと、未知フィールドを追加したものが拒否されることを両方確認する。
