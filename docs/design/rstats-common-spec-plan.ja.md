@@ -875,3 +875,10 @@ GLM は `test/glm.test.ts`・`test/fixtures/glm.json`・通常および退化ケ
 bootstrap validator は参照先の実在、repository root containment、カテゴリ内重複を検査する。
 これらは既存資産への索引であり、未確認のテストカバレッジや数値期待値を新設・推測しない。
 統計計算の実行やテスト実行は行っていない。
+
+
+### A.42 verification metadata の schema 回帰と参照カテゴリ
+
+verification metadata の schema 回帰プローブを追加し、カテゴリ値が配列でないケース、同一カテゴリ内の重複 path、未知のカテゴリを拒否対象とした。また tTest / GLM の oracle script が source する共有 helper も参照一覧に含め、fixture 生成経路の依存関係をたどれるようにした。
+
+bootstrap 側では tests は `test/`、fixtures は `test/fixtures/`、oracle は `oracle/` 配下に限定する。さらに symlink 解決後の実パスが repository root 内にあり、通常ファイルであることを確認する。検証コマンド自体は未実行。
