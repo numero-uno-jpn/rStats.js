@@ -235,7 +235,8 @@ function checkOptionProperties(parameter, argument, context) {
   const declaration = parameter.valueDeclaration ?? parameter.declarations?.[0];
   if (!declaration) return 0;
   const optionType = checker.getTypeOfSymbolAtLocation(parameter, declaration);
-  const actualProperties = checker.getPropertiesOfType(optionType);
+  const nonNullableOptionType = checker.getNonNullableType(optionType);
+  const actualProperties = checker.getPropertiesOfType(nonNullableOptionType);
   const actualByName = new Map(actualProperties.map((property) => [property.getName(), property]));
   let count = 0;
 
