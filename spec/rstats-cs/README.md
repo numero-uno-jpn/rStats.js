@@ -32,7 +32,7 @@ Validation combines five checks:
    shared-type registry, and every function contract. The schema constrains option metadata, accepted
    value strings, and error/warning condition objects.
 3. **Schema regression probes** — canonical documents must pass; mutations with unknown properties,
-   invalid option/result required-flag types, duplicate accepted values, non-string accepted values, unsupported error kinds, malformed error metadata, and malformed verification metadata, invalid fixed vector lengths, malformed shared record fields, and option type/requiredness/accepted-value drift from shared records must fail.
+   invalid option/result required-flag types, duplicate accepted values, non-string accepted values, unsupported error kinds, malformed error metadata, and malformed verification metadata, invalid fixed vector lengths, malformed shared record fields, and undocumented option IDs and option type/requiredness/accepted-value drift from shared records must fail.
 4. **TypeScript API consistency** — the Compiler API checks runtime-value exports from both the declared implementation source and every mapped public package entry point (unmappable or missing entry sources fail closed), verifies that both resolve to the same symbol, and checks overload counts,
    argument counts/names/order/optionality, option-property names and requiredness, primitive option
    categories, finite string-literal accepted-value sets (including string/object unions and nested records), nested object
