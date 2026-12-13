@@ -313,7 +313,8 @@
               "kind": {
                 "type": "string"
               }
-            }
+            },
+            "additionalProperties": false
           }
         },
         "warnings": {
@@ -331,7 +332,8 @@
               "message": {
                 "type": "string"
               }
-            }
+            },
+            "additionalProperties": false
           }
         }
       }
