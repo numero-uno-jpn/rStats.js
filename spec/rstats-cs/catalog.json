@@ -133,6 +133,27 @@
       "area": "descriptive",
       "spec": "functions/descriptive/rank.json",
       "status": "draft"
+    },
+    {
+      "id": "rstats.descriptive.geometricMean",
+      "name": "geometricMean",
+      "area": "descriptive",
+      "spec": "functions/descriptive/geometricMean.json",
+      "status": "draft"
+    },
+    {
+      "id": "rstats.descriptive.modes",
+      "name": "modes",
+      "area": "descriptive",
+      "spec": "functions/descriptive/modes.json",
+      "status": "draft"
+    },
+    {
+      "id": "rstats.descriptive.meanAD",
+      "name": "meanAD",
+      "area": "descriptive",
+      "spec": "functions/descriptive/meanAD.json",
+      "status": "draft"
     }
   ]
 }
