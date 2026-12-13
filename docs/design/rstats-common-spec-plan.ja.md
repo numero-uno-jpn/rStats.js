@@ -882,3 +882,14 @@ bootstrap validator は参照先の実在、repository root containment、カテ
 verification metadata の schema 回帰プローブを追加し、カテゴリ値が配列でないケース、同一カテゴリ内の重複 path、未知のカテゴリを拒否対象とした。また tTest / GLM の oracle script が source する共有 helper も参照一覧に含め、fixture 生成経路の依存関係をたどれるようにした。
 
 bootstrap 側では tests は `test/`、fixtures は `test/fixtures/`、oracle は `oracle/` 配下に限定する。さらに symlink 解決後の実パスが repository root と宣言カテゴリのディレクトリ内にあり、通常ファイルであることを確認する。検証コマンド自体は未実行。
+
+
+### A.43 pAdjust の第4仕様追加
+
+既存の TypeScript API、TSDoc、fixture、Vitest suite、R oracle を参照し、4つ目の draft contract として
+`pAdjust` を追加した。method の8種類、`fdr` alias、unambiguous abbreviation、NaN の位置保持、
+`n` の既定値と境界、Hommel 固有の整数・上限条件、R との既知差を契約に記録した。
+
+既存の `test/padjust.test.ts`、`test/fixtures/pAdjust.json`、`oracle/padjust.R` および共有 oracle helper
+を verification metadata に登録した。共通型 registry と catalog も更新した。数値期待値の新規作成や
+統計計算コードの変更は行っていない。検証コマンドは未実行。
