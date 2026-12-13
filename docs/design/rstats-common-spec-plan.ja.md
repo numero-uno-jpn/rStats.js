@@ -1070,3 +1070,8 @@ result field ごとの既存チェックは維持し、container type と field 
 common-types schema の regression probes に、空の record fields 配列と type 参照を欠く field descriptor を拒否するケースを追加した。既存の probe と合わせ、record kind の限定、field requiredness の boolean 制約、field type の必須性、空配列の禁止を個別に検査できる。
 
 これらは schema mutation に対するテストケース追加であり、Ajv CLI 自体の実行は未実施。
+### A.69 function option descriptor と shared record の cross-file 整合検査
+
+bootstrap validator に、function contract の option descriptor と common-types registry の record fields を照合する検査を追加した。semantic union の variants をたどり、対応する record field の ID・type ID・requiredness を比較する。nested options も field type から再帰的に照合する。overload ごとの option subset は許容し、共通 interface に存在する未使用 field を各 overload で重複宣言させない。
+
+これにより仕様ファイルと共通型 registry の二重記述が drift した場合、schema 検証後の bootstrap 段階で検出できる。現在の6仕様で確認した38 option field descriptor は共通 record metadata と一致している。
