@@ -622,7 +622,7 @@ for (const entry of catalog.catalog ?? []) {
     }
     functionFailures += checkDeclaredShape(
       signatures[index].getReturnType(),
-      spec.result?.type,
+      overloads[index].resultType ?? spec.result?.type,
       `${entry.id}/${overloads[index].id}.return`,
     );
     functionFailures += checkResultFields(
