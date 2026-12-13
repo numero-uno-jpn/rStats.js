@@ -200,15 +200,18 @@ function matchesCommonType(type, typeId, active = new Set()) {
     }
     const properties = checker.getPropertiesOfType(type);
     const actualByName = new Map(properties.map((property) => [property.getName(), property]));
+    let hasUnverifiedField = false;
     for (const field of definition.fields) {
       const property = actualByName.get(field.id);
       if (!property || ((property.flags & ts.SymbolFlags.Optional) === 0) !== field.required) return false;
       const declaration = property.valueDeclaration ?? property.declarations?.[0];
       const propertyType = checker.getTypeOfSymbolAtLocation(property, declaration ?? type.symbol?.valueDeclaration);
-      if (matchesCommonType(propertyType, field.type, active) === false) return false;
+      const fieldMatch = matchesCommonType(propertyType, field.type, active);
+      if (fieldMatch === false) return false;
+      if (fieldMatch === null) hasUnverifiedField = true;
     }
     if (properties.some((property) => !definition.fields.some((field) => field.id === property.getName()))) return false;
-    return true;
+    return hasUnverifiedField ? null : true;
   }
   if (definition.kind !== "semantic") return null;
   if (Array.isArray(definition.acceptedValues)) {
@@ -228,18 +231,26 @@ function matchesCommonType(type, typeId, active = new Set()) {
     ? type.types.filter((member) => (member.flags & (ts.TypeFlags.Undefined | ts.TypeFlags.Null | ts.TypeFlags.Void)) === 0)
     : [type];
   if (constituents.length === 0) return false;
-  return constituents.every((member) => {
+  const outcomes = constituents.map((member) => {
     const results = definition.variants.map((variantId) => matchesCommonType(member, variantId, nextActive));
-    return results.includes(true) || results.includes(null);
+    if (results.includes(true)) return true;
+    return results.includes(null) ? null : false;
   });
+  if (outcomes.includes(false)) return false;
+  return outcomes.includes(null) ? null : true;
 }
+
+let unverifiedShapeChecks = 0;
 
 function checkDeclaredShape(type, typeId, context) {
   const definition = commonTypeById.get(typeId);
   if (!definition || !["vector", "matrix", "record", "semantic"].includes(definition.kind)) return 0;
   const matches = matchesCommonType(type, typeId);
-  if (matches !== false && matches !== null) return 0;
-  if (matches === null) return 0; // The declared structure is not expressible by the supported static checks.
+  if (matches === true) return 0;
+  if (matches === null) {
+    unverifiedShapeChecks += 1;
+    return 0;
+  }
   console.error(`FAIL ${context}: TypeScript shape does not match contract type "${typeId}"`);
   return 1;
 }
@@ -636,6 +647,6 @@ if (failures > 0) {
   process.exitCode = 1;
 } else {
   console.log(
-    `rStats-CS TypeScript API check passed (${catalog.catalog.length} functions; ${entryPoints.size} public entry points; arguments, options, and object-result fields checked).`,
+    `rStats-CS TypeScript API check passed (${catalog.catalog.length} functions; ${entryPoints.size} public entry points; arguments, options, and object-result fields checked; ${unverifiedShapeChecks} shape check(s) not statically expressible).`,
   );
 }
