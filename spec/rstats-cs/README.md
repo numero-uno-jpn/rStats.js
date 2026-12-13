@@ -51,9 +51,10 @@ TSDoc, and implementation behavior. It does not reproduce third-party source cod
 The `expression` field of a constraint is a restricted expression string, not executable JavaScript.
 The initial grammar supports identifiers (such as `value`, `family`, and `link`), numeric and string
 literals, comparison operators (`==`, `!=`, `<`, `<=`, `>`, `>=`), boolean operators
-(`and`, `or`, `not`), and parentheses. Function calls, property access, assignments, and arbitrary
-code are not allowed. A future validator must parse this grammar rather than evaluate the expression
-as JavaScript.
+(`and`, `or`, `not`), parentheses, and only these fixed predicates: `isFinite(identifier)`,
+`allFinite(identifier)`, and `allNonNegativeFinite(identifier)`. No other function calls, property
+access, assignments, or arbitrary code are allowed. A future validator must parse this grammar rather
+than evaluate the expression as JavaScript.
 
 GUI metadata is advisory presentation metadata. It must not change statistical validity or runtime
 behavior. Conditions such as `visibleWhen` and `enabledWhen` are UI rules, not statistical
