@@ -767,3 +767,7 @@ overload に直接付与する `constraints` が、option の `constraints` と�
 ### A.24 discriminated union の誤照合防止
 
 nested option 型に複数の object constituent がある場合、プロパティ集合を単純に合成すると、別 variant のフィールドを同時に必須と誤認する可能性がある。checker は object constituent がちょうど1つの場合に限って nested record を照合し、複数 variant は未対応としてスキップする。現行 GLM family specification は単一 object constituent のため対象となる。
+
+### A.25 複数 object union の result shape を保守的に扱う
+
+result checker も nested option checker と同様、戻り値が複数の object constituent を持つ union の場合は field 照合をスキップする。複数 variant のフィールド集合を合成してしまうと、各 variant で常に存在するかのような誤った判定をするためである。現行 GLM は overload ごとに別の戻り値型を宣言しているため、各 overload の単一 result type を個別に照合できる。
