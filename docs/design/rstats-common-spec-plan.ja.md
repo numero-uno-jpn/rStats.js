@@ -1203,3 +1203,10 @@ t-test / binomial / Shapiro-Wilk の result records と GLM formula / matrix ove
 記述統計の中でも統計的な定義の選択が結果に影響する `quantile` を追加した。Hyndman–Fan の9種類の定義、type 7 の既定値、scalar probability と probability vector の2 overload、既定確率ベクトル、確率の端点許容誤差、NaN 除去と空標本の挙動を仕様化した。
 
 共通型 `quantile-options` を追加し、overload 別 resultType を使って scalar / vector の戻り値差を表現した。catalog と README を更新し、draft は合計16関数となった。実行検証は行っていない。
+
+
+### A.93 四分位範囲とTukey五数要約
+
+`IQR` と `fivenum` を追加した。`IQR` は選択された Hyndman–Fan 定義に基づく第3四分位点と第1四分位点の差として記述し、`quantile-options` を共有する。`fivenum` は NaN を常に除外し、Tukey の hinge depth に基づく最小値・下側ヒンジ・中央値・上側ヒンジ・最大値を返す仕様とした。5要素 tuple を表す固定長共通型 `five-number-summary` を追加した。
+
+全18関数を catalog に登録し、README の coverage を更新した。実行検証は未実施。
