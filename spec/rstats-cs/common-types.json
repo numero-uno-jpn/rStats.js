@@ -208,7 +208,7 @@
     },
     {
       "id": "boolean-vector",
-      "kind": "array",
+      "kind": "vector",
       "description": "A one-dimensional sequence of boolean values."
     }
   ]
