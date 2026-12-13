@@ -1294,3 +1294,10 @@ catalog は38関数となった。実行検証は未実施。
 `dbinom`、`pbinom`、`qbinom` を追加した。`binomial-density-options` と `binomial-tail-options` を定義し、試行回数・成功確率の条件、mass / cumulative probability / discrete quantile の違い、size の関数別扱い（density/CDF は整数要件、quantile は ties-to-even rounding）、probability endpoints、degenerate probability cases を記録した。
 
 catalog は41関数となった。実行検証は未実施。
+
+
+### A.106 Poisson 分布の mass / CDF / quantile
+
+`dpois`、`ppois`、`qpois` を追加した。`poisson-density-options` と `poisson-tail-options` を定義し、lambda、整数カウントの扱い、lowerTail / logP、負の lambda、確率端点、lambda = 0 の量子化挙動を記録した。
+
+catalog は44関数となった。実行検証は未実施。
