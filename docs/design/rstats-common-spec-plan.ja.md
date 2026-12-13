@@ -991,3 +991,12 @@ JSON Schema は空でない一意な文字列配列を要求し、Ajv regression
 `numeric-vector` と `sample-vector` の共通型 description から、NaN を missing とする関数固有の説明を取り除き、欠損・非有限値の扱いは consuming function が定義すると明確化した。従来の共通説明は tTest の挙動を型全体へ一般化しており、Shapiro-Wilk の NaN 除外、GLM の行単位 naAction、dnorm の NaN 伝播などと混同する余地があった。
 
 該当する関数契約では、tTest の sample x/y、shapiroTest の x、GLM matrix form の x/y に `allowNaN: true` を明示し、説明文に各関数の欠損処理を記載した。dnorm の NaN 伝播は既存の契約記述を維持する。これは入力契約の局所化であり、runtime behavior の変更ではない。
+
+
+### A.56 固定長 vector と semantic variant の TypeScript 照合
+
+`count-pair` に固定長 `length: 2` を追加し、vector の固定長を共通型 registry で表現できるようにした。JSON Schema と bootstrap validator は、正の整数であること、および vector 以外に指定されないことを検査する。Ajv regression probe にゼロ長と scalar への誤配置を拒否するケースを追加した。
+
+TypeScript API checker は、引数・option・結果フィールドの共通型 ID を参照し、registry に記載された scalar / vector / matrix と semantic variant のうち、静的に表現可能な形状を照合する。`number-or-count-pair` では scalar number または要素数2の tuple を要求し、一般配列を固定長 pair と誤認しない。record の構造、関数固有の数値条件、variant に含まれない意味は推測せず、照合対象外として明示的に残す。
+
+これは共通仕様と静的 checker の強化であり、公開 runtime API・統計計算・fixture は変更しない。実行テストはこの作業段階では未実施。
