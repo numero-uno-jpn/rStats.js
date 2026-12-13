@@ -104,7 +104,7 @@ function stringLiteralSet(type) {
   const constituents = (type.flags & ts.TypeFlags.Union) !== 0 ? type.types : [type];
   const values = new Set();
   for (const member of constituents) {
-    if ((member.flags & (ts.TypeFlags.Undefined | ts.TypeFlags.Null | ts.TypeFlags.Void)) !== 0) continue;
+    if ((member.flags & (ts.TypeFlags.Undefined | ts.TypeFlags.Null | ts.TypeFlags.Void | ts.TypeFlags.Object)) !== 0) continue;
     if ((member.flags & ts.TypeFlags.StringLiteral) === 0) return null;
     values.add(member.value);
   }
