@@ -1,35 +1,25 @@
 # データセット・カタログ
 
 > **重要：ライセンスについて**  
-> リポジトリのルートにある MIT ライセンスは rStats.js のソフトウェア本体に適用されます。**このリポジトリに収録されたデータファイルに、MIT ライセンスが自動的に適用されるわけではありません。** データセットはそれぞれ独立したライセンス・利用条件に従います。データのコピー、改変、再配布、商用利用は、必ず個々のデータセットに記載された条件に従ってください。[データ収録方針](../../datasets/README.md)も参照してください。
+> リポジトリのルートにある MIT ライセンスは rStats.js のソフトウェア本体に適用されます。**このリポジトリに収録されたデータファイルに MIT ライセンスが自動的に適用されるわけではありません。** データセットはそれぞれ独立したライセンス・利用条件に従います。コピー、改変、再配布、商用利用は個々のデータセットの条件に従ってください。[データ収録方針](../../datasets/README.md)も参照してください。
 
-rStats.js の利用者が統計関数を試すためのデータ集です。ライブラリ本体のライセンスとデータのライセンスを分けて管理します。
+| データセット | 規模 | ライセンス | 主な用途 |
+|---|---:|---|---|
+| [Palmer Penguins](../../datasets/real/palmer-penguins/data.csv) | 344行 × 8列 | CC0 1.0 | 記述統計、欠損値、相関、群間比較、ANOVA、回帰、PCA、クラスタリング |
+| [Iris](../../datasets/real/iris/data.csv) | 150行 × 5列 | CC BY 4.0 | 記述統計、相関、ANOVA、MANOVA、PCA、判別分析、クラスタリング |
+| [Wine Quality](../../datasets/real/wine-quality/data.csv) | 6,497行 × 13列 | CC BY 4.0 | 回帰、順序尺度アウトカム、群間比較、外れ値、モデル診断 |
+| [Student Performance — Mathematics](../../datasets/real/student-performance-math/data.csv) | 395行 × 33列 | CC BY 4.0 | 重回帰、ANOVA、交互作用、カテゴリ解析 |
+| [Student Performance — Portuguese](../../datasets/real/student-performance-portuguese/data.csv) | 395行 × 33列 | CC BY 4.0 | 重回帰、ANOVA、交互作用、カテゴリ解析 |
+| [Bank Marketing](../../datasets/real/bank-marketing/data.csv) | 45,211行 × 17列 | CC BY 4.0 | クロス集計、カイ二乗検定、ロジスティック回帰、ROC/AUC、クラス不均衡 |
 
-## Palmer Archipelago のペンギンデータ
+## データセットごとの注意点
 
-- **CSV:** [data.csv](../../datasets/real/palmer-penguins/data.csv)
-- **変数・詳細:** [メタデータ](../../datasets/real/palmer-penguins/metadata.json)
-- **出典・権利・引用:** [NOTICE](../../datasets/real/palmer-penguins/NOTICE.md)
-- **ライセンス:** CC0 1.0（このデータセット固有。MIT ではありません）
-- **規模:** 344 観測、8 変数
+- **Palmer Penguins：** 3種のペンギンに関する観察データです。無作為化実験ではありません。
+- **Iris：** 元の UCI ファイルには列名がないため、値を変更せず説明的な列名を付けています。
+- **Wine Quality：** 赤ワイン1,599行と白ワイン4,898行を結合し、出所を示す `wine_type` 列を追加しています。
+- **Student Performance：** 数学とポルトガル語のデータは別々に保持しています。同じ生徒が両方に含まれる可能性があるため、独立した標本群とみなさないでください。
+- **Bank Marketing：** 小規模版ではなく45,211行の全データを収録しています。観察データであり、予測上の関連を因果効果と解釈しないでください。
 
-南極半島パーマー諸島の3種のペンギンについて、くちばしの寸法、フリッパー長、体重、性別、観測年などを記録した観察データです。記述統計、欠損値、相関、群間比較、一元配置分散分析、線形回帰、主成分分析、クラスタリングなどに利用できます。無作為化実験ではないため、因果効果を示すデータとして扱わないでください。
+各データセットのディレクトリに `metadata.json` と `NOTICE.md` を置き、出典、DOI、ライセンス、加工内容、チェックサムを記録しています。UCI の4データは CC BY 4.0、Palmer Penguins は CC0 1.0 です。いずれのデータにもリポジトリの MIT ライセンスを適用していません。
 
-この CSV は、上流プロジェクトが示す CC0 1.0 の条件で収録しています。出典とライセンス文書を同梱していますが、これはデータを MIT に再許諾するものではありません。
-
-## 今後の追加候補
-
-現在の収録は Palmer Penguins の1種類です。代表的な解析をカバーするにはまだ不足しているため、次の UCI データを追加候補として審査しています。
-
-- [Iris](https://archive.ics.uci.edu/dataset/53/iris)：ANOVA、MANOVA、PCA、判別分析
-- [Wine Quality](https://archive.ics.uci.edu/dataset/186/wine%2Bquality)：重回帰、順序回帰、モデル診断
-- [Student Performance](https://archive.ics.uci.edu/dataset/320/student%2Bperformance)：重回帰、交互作用、カテゴリ解析
-- [Bank Marketing](https://archive.ics.uci.edu/dataset/222/bankmarketing)：ロジスティック回帰、分割表、ROC/AUC
-
-これらは配布元の個別ページで CC BY 4.0 が表示されている候補ですが、**現時点ではこのリポジトリにデータファイルを収録していません**。元ファイルの取得・内容照合・NOTICE 作成が済むまでは、収録済みデータとして扱わないでください。詳細は[候補調査と整備計画](dataset-catalog-research.md)を参照してください。
-
-## データの追加
-
-データそのものの利用許諾を確認し、再配布・商用利用・表示義務・出典・バージョン・加工内容を記録してください。ソフトウェアのライセンスや配布サイトの利用条件だけを根拠に、データの再配布が許されると判断してはいけません。許諾が不明なデータはファイルをコピーせず、調査候補として記載するだけにします。
-
-データを別のプロジェクトへ再配布する場合も、rStats.js の MIT ライセンスではなく、そのデータセット固有のライセンスと NOTICE を確認してください。
+[英語版カタログ](../datasets.md)と[候補調査・整備記録](dataset-catalog-research.md)も参照してください。
