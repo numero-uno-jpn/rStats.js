@@ -145,6 +145,66 @@
       "id": "optional-string",
       "kind": "semantic",
       "description": "A string value or an omitted value."
+    },
+    {
+      "id": "integer",
+      "kind": "scalar",
+      "description": "Integer-valued numeric quantity."
+    },
+    {
+      "id": "integer-vector",
+      "kind": "vector",
+      "description": "Ordered one-dimensional integer values."
+    },
+    {
+      "id": "integer-matrix",
+      "kind": "matrix",
+      "description": "Rectangular matrix of integer codes."
+    },
+    {
+      "id": "numeric-vector-or-column-name",
+      "kind": "semantic",
+      "description": "Numeric vector parallel to data rows or a string naming a numeric data-frame column."
+    },
+    {
+      "id": "glm-family-name-or-spec",
+      "kind": "semantic",
+      "description": "A supported family name or structured family specification."
+    },
+    {
+      "id": "na-action",
+      "kind": "semantic",
+      "description": "One of omit, exclude, or fail for model fitting."
+    },
+    {
+      "id": "factor-contrast-map",
+      "kind": "record",
+      "description": "Map of factor column names to contrast specifications."
+    },
+    {
+      "id": "factor-level-map",
+      "kind": "record",
+      "description": "Map of factor column names to explicit category levels."
+    },
+    {
+      "id": "qr-decomposition-or-undefined",
+      "kind": "semantic",
+      "description": "QR decomposition result or undefined when the model has no design columns."
+    },
+    {
+      "id": "glm-model-state",
+      "kind": "record",
+      "description": "Stored design matrix, response, prior weights, offset, family, fitting controls, and retained row indices."
+    },
+    {
+      "id": "na-action-info",
+      "kind": "record",
+      "description": "Missing-row action metadata: action type, omitted zero-based row indices, and original input row count."
+    },
+    {
+      "id": "formula-model-info-or-undefined",
+      "kind": "semantic",
+      "description": "Stored formula, terms, factor levels, contrasts, and prediction reconstruction metadata, or undefined."
     }
   ]
 }
