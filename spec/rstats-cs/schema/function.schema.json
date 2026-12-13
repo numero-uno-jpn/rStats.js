@@ -110,7 +110,7 @@
               "constraints": {
                 "type": "array",
                 "items": {
-                  "type": "object"
+                  "$ref": "#/$defs/constraint"
                 }
               }
             }
