@@ -168,6 +168,20 @@
       "area": "descriptive",
       "spec": "functions/descriptive/cor.json",
       "status": "draft"
+    },
+    {
+      "id": "rstats.distribution.pnorm",
+      "name": "pnorm",
+      "area": "distributions",
+      "spec": "functions/distributions/pnorm.json",
+      "status": "draft"
+    },
+    {
+      "id": "rstats.distribution.qnorm",
+      "name": "qnorm",
+      "area": "distributions",
+      "spec": "functions/distributions/qnorm.json",
+      "status": "draft"
     }
   ]
 }
