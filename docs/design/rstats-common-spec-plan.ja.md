@@ -1189,3 +1189,10 @@ t-test / binomial / Shapiro-Wilk の result records と GLM formula / matrix ove
 実行検証を保留したまま、Phase 3 の関数仕様カバレッジ拡大に着手した。既存の公開 entry point と実装を確認し、記述統計から `sum`、`mean`、`variance`、`sd`、`median`、`range` の6関数を追加した。共通オプション型 `na-rm-options` と `mean-options` を registry に追加し、NaN の欠損値としての扱い、`naRm`、標本分散・標本標準偏差の分母、trimmed mean の境界、空入力時の結果を関数契約に記録した。
 
 6関数を catalog に登録し、README の対象範囲とカバレッジ一覧を更新した。各仕様は draft のまま維持する。ここでは実行検証を行っていないため、schema / TypeScript checker / test の実行成功を意味しない。また、NaN/Infinity の挙動などは現行実装の公開契約として記録したもので、R と完全同一であるとの主張ではない。
+
+
+### A.91 記述統計の基本演算を追加
+
+記述統計の仕様範囲をさらに拡張し、`prod`、`cumsum`、`diff` を追加した。`prod` は空積・NaN除去・ゼロと無限大の組合せ、`cumsum` は累積出力とNaN以降の伝播、`diff` はlag / differences の既定値・正整数制約・出力長を記述した。
+
+`diff-options` を共通型 registry に追加し、3関数を catalog に登録した。記述統計の仕様は合計9関数、全カタログは15関数となった。すべて draft のままであり、実行検証は依然として保留している。
