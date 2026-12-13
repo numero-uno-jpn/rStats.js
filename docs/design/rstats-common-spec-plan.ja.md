@@ -973,3 +973,14 @@ DFS の visiting / visited 状態で循環を検出し、検出時は参照経�
 - `glm-link`: string link name / 新設した `glm-power-link` record
 
 これにより pAdjust の options record と GLM power-link object が registry 上で独立した共通型 ID を持つ。record の内部フィールドや列挙値は関数固有契約の記述を正とし、ここでは variant の大枠のみを登録した。
+
+
+### A.54 semantic type の有限文字列 domain を明示
+
+有限の文字列値集合を持つ semantic type について、`acceptedValues` を追加した。
+
+- alternative-hypothesis: `two.sided` / `less` / `greater`
+- na-action: `omit` / `exclude` / `fail`
+- p-adjust-method: 8つの正式 method 名
+
+JSON Schema は空でない一意な文字列配列を要求し、bootstrap validator は semantic kind 以外での指定を拒否する。p-adjust-method の unambiguous abbreviation は正式値集合とは別の受理規則であり、各関数契約に記述された abbreviation の規則を維持する。ここでの acceptedValues は canonical domain の列挙であり、すべての入力表記を列挙したものではない。
