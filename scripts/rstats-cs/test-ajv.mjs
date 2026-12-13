@@ -88,6 +88,33 @@ try {
     } else {
       console.log(`PASS ${testCase.name}: accepts canonical data and rejects unknown properties`);
     }
+
+    if (testCase.name === "function") {
+      const malformed = JSON.parse(await readFile(validData, "utf8"));
+      const option = malformed.contract.overloads[0].arguments.find((arg) => arg.id === "options").options[0];
+      option.__unexpectedOptionProperty = true;
+      const malformedPath = join(temporaryDirectory, "function.invalid-option.json");
+      await writeFile(malformedPath, JSON.stringify(malformed, null, 2) + "\n");
+      const malformedResult = validate(schema, malformedPath);
+      if (malformedResult.status === 0) {
+        failures += 1;
+        console.error("FAIL function: schema accepted an unknown option-descriptor property");
+      } else {
+        console.log("PASS function: rejects unknown option-descriptor properties");
+      }
+
+      const wrongType = JSON.parse(await readFile(validData, "utf8"));
+      wrongType.contract.overloads[0].arguments.find((arg) => arg.id === "options").options[0].required = "false";
+      const wrongTypePath = join(temporaryDirectory, "function.invalid-option-type.json");
+      await writeFile(wrongTypePath, JSON.stringify(wrongType, null, 2) + "\n");
+      const wrongTypeResult = validate(schema, wrongTypePath);
+      if (wrongTypeResult.status === 0) {
+        failures += 1;
+        console.error("FAIL function: schema accepted a non-boolean option required flag");
+      } else {
+        console.log("PASS function: rejects invalid option required-flag types");
+      }
+    }
   }
 } finally {
   await rm(temporaryDirectory, { recursive: true, force: true });
