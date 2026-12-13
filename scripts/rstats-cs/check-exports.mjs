@@ -146,6 +146,28 @@ function checkOptionObjectType(optionType, expected, context) {
       count += 1;
       console.error(\`FAIL \${context}: nested option "\${option.id}" type differs (spec: \${option.type}; TypeScript: \${category})\`);
     }
+    if (Array.isArray(option.acceptedValues)) {
+      const literalValues = stringLiteralSet(actualType);
+      if (literalValues) {
+        for (const value of option.acceptedValues) {
+          if (!literalValues.has(value)) {
+            count += 1;
+            console.error(\`FAIL \${context}: nested option "\${option.id}" accepts "\${value}" in the contract but not in TypeScript\`);
+          }
+        }
+        if (!option.acceptsUnambiguousAbbreviations) {
+          for (const value of literalValues) {
+            if (!option.acceptedValues.includes(value)) {
+              count += 1;
+              console.error(\`FAIL \${context}: TypeScript nested option "\${option.id}" accepts undocumented value "\${value}"\`);
+            }
+          }
+        }
+      }
+    }
+    if (Array.isArray(option.options) && option.options.length > 0) {
+      count += checkOptionObjectType(actualType, option.options, \`\${context}.\${option.id}\`);
+    }
   }
   const expectedNames = new Set(expected.map((option) => option.id));
   for (const name of actualProperties.keys()) {
