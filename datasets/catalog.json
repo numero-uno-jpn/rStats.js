@@ -63,19 +63,19 @@
       "notice": "real/student-performance/NOTICE.md"
     },
     {
-      "id": "air-quality",
-      "name": "Air Quality",
-      "file": "real/air-quality/data.csv",
+      "id": "metro-interstate-traffic-volume",
+      "name": "Metro Interstate Traffic Volume",
+      "file": "real/metro-interstate-traffic-volume/data.csv",
       "format": "csv",
-      "rows": 9357,
-      "columns": 15,
+      "rows": 48204,
+      "columns": 9,
       "license": "CC BY 4.0",
       "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
       "origin": "real",
       "sourceRepository": "https://archive.ics.uci.edu/",
-      "sourceDoi": "10.24432/C59K5F",
-      "metadata": "real/air-quality/metadata.json",
-      "notice": "real/air-quality/NOTICE.md"
+      "sourceDoi": "10.24432/C5X60B",
+      "metadata": "real/metro-interstate-traffic-volume/metadata.json",
+      "notice": "real/metro-interstate-traffic-volume/NOTICE.md"
     },
     {
       "id": "breast-cancer-wisconsin-diagnostic",

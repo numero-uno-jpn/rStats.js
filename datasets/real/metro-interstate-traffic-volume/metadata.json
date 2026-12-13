@@ -1,0 +1,44 @@
+{
+  "id": "metro-interstate-traffic-volume",
+  "name": "Metro Interstate Traffic Volume",
+  "description": "Hourly westbound I-94 traffic volume with weather and holiday variables from the Minneapolis–St Paul area.",
+  "format": "csv",
+  "file": "real/metro-interstate-traffic-volume/data.csv",
+  "rows": 48204,
+  "columns": 9,
+  "columnNames": [
+    "holiday",
+    "temp",
+    "rain_1h",
+    "snow_1h",
+    "clouds_all",
+    "weather_main",
+    "weather_description",
+    "date_time",
+    "traffic_volume"
+  ],
+  "missingValues": 0,
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "origin": "real",
+  "sourceRepository": "https://archive.ics.uci.edu/",
+  "sourceDatasetUrl": "https://archive.ics.uci.edu/dataset/492/metro+interstate+traffic+volume",
+  "sourceDoi": "10.24432/C5X60B",
+  "sourceFile": "data.csv",
+  "sourceDownloadUrl": "https://archive.ics.uci.edu/static/public/492/data.csv",
+  "sourceFileSha256": "749c90d720360a4215bb15345526073c079ba4cc95e3fa558796d083f85fce9e",
+  "localFileSha256": "0411ba6c43127a29cefa4d8f39708b9d77979d9dcf895f2d212506fe947b673c",
+  "missingValueCodes": [],
+  "transformations": [
+    "Re-serialized the official UCI CSV as UTF-8 comma-separated CSV; all nine columns and chronological source records are retained."
+  ],
+  "suggestedAnalyses": [
+    "time series exploration",
+    "trend and seasonality",
+    "autocorrelation",
+    "regression",
+    "forecasting",
+    "holiday and weather effects"
+  ],
+  "retrievedAt": "2026-12-13T14:50:28+00:00"
+}
