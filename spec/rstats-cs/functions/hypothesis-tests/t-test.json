@@ -210,7 +210,8 @@
       {
         "id": "parameterName",
         "type": "string",
-        "description": "Name of the parameter; df."
+        "description": "Name of the parameter; df.",
+        "required": false
       },
       {
         "id": "pValue",
@@ -235,7 +236,8 @@
       {
         "id": "estimateNames",
         "type": "string-or-string-vector",
-        "description": "Labels corresponding to the estimate."
+        "description": "Labels corresponding to the estimate.",
+        "required": false
       },
       {
         "id": "nullValue",
@@ -245,7 +247,8 @@
       {
         "id": "nullValueName",
         "type": "string",
-        "description": "Label for the null-hypothesis value."
+        "description": "Label for the null-hypothesis value.",
+        "required": false
       },
       {
         "id": "stdErr",
