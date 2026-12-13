@@ -186,9 +186,81 @@ def make_numerical(rng):
          "The response column contains four literal NA tokens.",
          "This is a numerical test fixture, not a population sample."])
 
+
+def make_air_quality(rng):
+    """Synthetic hourly air-quality series with an exactly known regression signal."""
+    from datetime import datetime, timedelta
+    n = 9358
+    start = datetime(2004, 3, 10)
+    temps, rhs, raw = [], [], []
+    for i in range(n):
+        day = i / 24.0
+        hour = i % 24
+        temp = 18.0 + 8.0*math.sin(2*math.pi*day/365.25) + 4.0*math.sin(2*math.pi*hour/24 - 1.0)
+        rh = 55.0 + 14.0*math.sin(2*math.pi*hour/24 + 0.7) + 5.0*math.cos(2*math.pi*day/31.0)
+        temps.append(temp)
+        rhs.append(rh)
+        raw.append(math.sin(i*0.17320508075688773) + 0.37*math.cos(i*0.07106781186547524))
+    # Remove the intercept, temperature, and humidity components from the
+    # deterministic residual so the population/sample OLS coefficients are
+    # exactly the declared coefficients (up to CSV rounding).
+    mean_t, mean_r = sum(temps)/n, sum(rhs)/n
+    tc, rc = [v-mean_t for v in temps], [v-mean_r for v in rhs]
+    dot = lambda a,b: sum(x*y for x,y in zip(a,b))
+    norm_t = dot(tc,tc)
+    slope_r_t = dot(rc,tc)/norm_t
+    r_orth = [r-slope_r_t*t for r,t in zip(rc,tc)]
+    residual = raw[:]
+    residual_mean = sum(residual)/n
+    residual = [v-residual_mean for v in residual]
+    proj_t = dot(residual,tc)/norm_t
+    residual = [v-proj_t*t for v,t in zip(residual,tc)]
+    proj_r = dot(residual,r_orth)/dot(r_orth,r_orth)
+    residual = [v-proj_r*r for v,r in zip(residual,r_orth)]
+    scale = math.sqrt(dot(residual,residual)/n)
+    residual = [v/scale for v in residual]
+
+    rows = []
+    for i in range(n):
+        dt = start + timedelta(hours=i)
+        t, rh = temps[i], rhs[i]
+        co = 2.0 + 0.035*t + 0.012*rh + 0.25*residual[i]
+        c6h6 = max(0.1, 1.8 + 0.72*co + 0.08*math.sin(i/19))
+        rows.append([
+            dt.strftime("%d/%m/%Y"), dt.strftime("%H.%M.%S"),
+            f"{co:.10f}", f"{900+18*co+2.2*t:.6f}",
+            f"{110+22*math.sin(i/37):.6f}", f"{c6h6:.6f}",
+            f"{650+24*c6h6+15*math.cos(i/29):.6f}",
+            f"{80+31*co+8*math.sin(i/53):.6f}",
+            f"{1050-5*co+12*math.cos(i/41):.6f}",
+            f"{42+7*co+0.11*rh:.6f}",
+            f"{950+3.5*rh+9*math.sin(i/61):.6f}",
+            f"{700+14*co+0.9*rh+13*math.cos(i/47):.6f}",
+            f"{t:.6f}", f"{rh:.6f}",
+            f"{0.8+0.012*rh+0.002*t:.6f}"
+        ])
+    header = ["Date","Time","CO(GT)","PT08.S1(CO)","NMHC(GT)","C6H6(GT)",
+              "PT08.S2(NMHC)","NOx(GT)","PT08.S3(NOx)","NO2(GT)",
+              "PT08.S4(NO2)","PT08.S5(O3)","T","RH","AH"]
+    return write_dataset(
+        "air-quality-timeseries", "Synthetic Air Quality hourly time series",
+        "Artificial hourly multi-sensor air-quality series shaped for time-series, correlation, and regression demonstrations; it is not a reconstruction of the excluded UCI measurements.",
+        header, rows,
+        ["hourly time-series exploration","daily and annual seasonality","correlation analysis",
+         "multiple linear regression","sensor-variable relationships","trend visualization"],
+        {"n_hours":n,"start":"2004-03-10 00:00:00","frequency":"hourly",
+         "known_ols_model":"CO(GT) = 2.0 + 0.035*T + 0.012*RH + error",
+         "true_coefficients":{"intercept":2.0,"T":0.035,"RH":0.012},
+         "error":"deterministic, unit-standard-deviation residual orthogonal to intercept, T, and RH",
+         "residual_sd":0.25,"seasonality":"deterministic annual, monthly, and daily sinusoidal components",
+         "schema_note":"15 columns modeled on the general shape of the formerly considered Air Quality teaching dataset; all observations and values are newly generated"},
+        ["This is wholly synthetic and is not sourced from, derived from, or a substitute measurement for the excluded UCI Air Quality dataset.",
+         "The deliberately orthogonal residual makes the stated finite-sample OLS coefficients exactly recoverable, apart from decimal serialization.",
+         "The simplified sensor relationships are pedagogical and should not be interpreted as atmospheric chemistry or real sensor calibration."])
+
 def main():
     rng = random.Random(SEED)
-    synthetic = [make_survival(rng),make_longitudinal(rng),make_meta(rng),make_numerical(rng)]
+    synthetic = [make_survival(rng),make_longitudinal(rng),make_meta(rng),make_numerical(rng),make_air_quality(rng)]
     catalog_path = ROOT / "datasets" / "catalog.json"
     catalog = json.loads(catalog_path.read_text(encoding="utf-8"))
     real = [item for item in catalog["datasets"] if item.get("origin") == "real"]
