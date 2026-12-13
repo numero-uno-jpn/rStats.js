@@ -1210,3 +1210,10 @@ t-test / binomial / Shapiro-Wilk の result records と GLM formula / matrix ove
 `IQR` と `fivenum` を追加した。`IQR` は選択された Hyndman–Fan 定義に基づく第3四分位点と第1四分位点の差として記述し、`quantile-options` を共有する。`fivenum` は NaN を常に除外し、Tukey の hinge depth に基づく最小値・下側ヒンジ・中央値・上側ヒンジ・最大値を返す仕様とした。5要素 tuple を表す固定長共通型 `five-number-summary` を追加した。
 
 全18関数を catalog に登録し、README の coverage を更新した。実行検証は未実施。
+
+
+### A.94 順位付けと同順位処理の仕様
+
+`rank` を追加し、6種類の ties method（average / first / last / random / max / min）、NaN の配置（last / first / keep）、一意な略記の受理、random tie-breaking と乱数状態への依存を仕様化した。
+
+`rank-ties-method`、`rank-na-last` の有限 domain と `rank-options` record を共通型 registry に追加し、`test/rank.test.ts` を追跡先として登録した。catalog は19関数となった。実行検証は未実施。
