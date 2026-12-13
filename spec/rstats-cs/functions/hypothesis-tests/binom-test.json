@@ -124,7 +124,8 @@
       {
         "id": "parameterName",
         "type": "string",
-        "description": "Name of the parameter; number of trials."
+        "description": "Name of the parameter; number of trials.",
+        "required": false
       },
       {
         "id": "pValue",
