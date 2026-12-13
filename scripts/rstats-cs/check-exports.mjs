@@ -34,7 +34,7 @@ for (const [subpath, target] of Object.entries(packageJson.exports ?? {})) {
   const declarationTarget = typeof target === "string" ? target : target?.types;
   const sourcePath = sourcePathForExport(declarationTarget);
   if (!sourcePath) {
-    throw new Error(\`Cannot map public export \${subpath} to a TypeScript source entry point (types target: \${String(declarationTarget)})\`);
+    throw new Error(`Cannot map public export ${subpath} to a TypeScript source entry point (types target: ${String(declarationTarget)})`);
   }
   entryPoints.set(subpath, sourcePath);
 }
@@ -60,9 +60,9 @@ const checker = program.getTypeChecker();
 const exportedFunctions = new Map();
 for (const [subpath, sourcePath] of entryPoints) {
   const sourceFile = program.getSourceFile(sourcePath);
-  if (!sourceFile) throw new Error(\`Public TypeScript entry point source file not found: \${sourcePath}\`);
+  if (!sourceFile) throw new Error(`Public TypeScript entry point source file not found: ${sourcePath}`);
   const moduleSymbol = checker.getSymbolAtLocation(sourceFile);
-  if (!moduleSymbol) throw new Error(\`Public TypeScript entry point is not a module: \${sourcePath}\`);
+  if (!moduleSymbol) throw new Error(`Public TypeScript entry point is not a module: ${sourcePath}`);
   for (const exported of checker.getExportsOfModule(moduleSymbol)) {
     let resolved = exported;
     if ((exported.flags & ts.SymbolFlags.Alias) !== 0) {
@@ -253,51 +253,51 @@ function checkOptionObjectType(optionType, expected, context) {
     const actual = actualProperties.get(option.id);
     if (!actual) {
       count += 1;
-      console.error(\`FAIL \${context}: nested option "\${option.id}" is absent from the TypeScript object type\`);
+      console.error(`FAIL ${context}: nested option "${option.id}" is absent from the TypeScript object type`);
       continue;
     }
     const declaration = actual.valueDeclaration ?? actual.declarations?.[0];
     const required = (actual.flags & ts.SymbolFlags.Optional) === 0;
     if (required !== option.required) {
       count += 1;
-      console.error(\`FAIL \${context}: nested option "\${option.id}" requiredness differs (spec: \${option.required}; TypeScript: \${required})\`);
+      console.error(`FAIL ${context}: nested option "${option.id}" requiredness differs (spec: ${option.required}; TypeScript: ${required})`);
     }
     const actualType = checker.getTypeOfSymbolAtLocation(actual, declaration ?? objectTypes[0]);
     const category = optionTypeCategory(actualType);
     const expectedCategory = option.type === "integer" ? "number" : option.type;
     if (["number", "boolean", "string"].includes(expectedCategory) && category && category !== expectedCategory) {
       count += 1;
-      console.error(\`FAIL \${context}: nested option "\${option.id}" type differs (spec: \${option.type}; TypeScript: \${category})\`);
+      console.error(`FAIL ${context}: nested option "${option.id}" type differs (spec: ${option.type}; TypeScript: ${category})`);
     }
-    count += checkDeclaredShape(actualType, option.type, \`\${context}.\${option.id}\`);
+    count += checkDeclaredShape(actualType, option.type, `${context}.${option.id}`);
     if (Array.isArray(option.acceptedValues)) {
       const literalValues = stringLiteralSet(actualType);
       if (literalValues) {
         for (const value of option.acceptedValues) {
           if (!literalValues.has(value)) {
             count += 1;
-            console.error(\`FAIL \${context}: nested option "\${option.id}" accepts "\${value}" in the contract but not in TypeScript\`);
+            console.error(`FAIL ${context}: nested option "${option.id}" accepts "${value}" in the contract but not in TypeScript`);
           }
         }
         if (!option.acceptsUnambiguousAbbreviations) {
           for (const value of literalValues) {
             if (!option.acceptedValues.includes(value)) {
               count += 1;
-              console.error(\`FAIL \${context}: TypeScript nested option "\${option.id}" accepts undocumented value "\${value}"\`);
+              console.error(`FAIL ${context}: TypeScript nested option "${option.id}" accepts undocumented value "${value}"`);
             }
           }
         }
       }
     }
     if (Array.isArray(option.options) && option.options.length > 0) {
-      count += checkOptionObjectType(actualType, option.options, \`\${context}.\${option.id}\`);
+      count += checkOptionObjectType(actualType, option.options, `${context}.${option.id}`);
     }
   }
   const expectedNames = new Set(expected.map((option) => option.id));
   for (const name of actualProperties.keys()) {
     if (!expectedNames.has(name)) {
       count += 1;
-      console.error(\`FAIL \${context}: TypeScript nested options type has undocumented option "\${name}"\`);
+      console.error(`FAIL ${context}: TypeScript nested options type has undocumented option "${name}"`);
     }
   }
   return count;
@@ -327,7 +327,7 @@ function checkOptionProperties(parameter, argument, context) {
     const actual = actualByName.get(option.id);
     if (!actual) {
       count += 1;
-      console.error(\`FAIL \${context}: option "\${option.id}" is absent from the TypeScript options type\`);
+      console.error(`FAIL ${context}: option "${option.id}" is absent from the TypeScript options type`);
       continue;
     }
     const actualDeclaration = actual.valueDeclaration ?? actual.declarations?.[0];
@@ -335,7 +335,7 @@ function checkOptionProperties(parameter, argument, context) {
     if (actualRequired !== option.required) {
       count += 1;
       console.error(
-        \`FAIL \${context}: option "\${option.id}" requiredness differs (spec: \${option.required}; TypeScript: \${actualRequired})\`,
+        `FAIL ${context}: option "${option.id}" requiredness differs (spec: ${option.required}; TypeScript: ${actualRequired})`,
       );
     }
     const actualType = checker.getTypeOfSymbolAtLocation(actual, actualDeclaration ?? declaration);
@@ -344,31 +344,31 @@ function checkOptionProperties(parameter, argument, context) {
     if (["number", "boolean", "string"].includes(expectedCategory) && category && category !== expectedCategory) {
       count += 1;
       console.error(
-        \`FAIL \${context}: option "\${option.id}" type differs (spec: \${option.type}; TypeScript category: \${category})\`,
+        `FAIL ${context}: option "${option.id}" type differs (spec: ${option.type}; TypeScript category: ${category})`,
       );
     }
-    count += checkDeclaredShape(actualType, option.type, \`\${context}.\${option.id}\`);
+    count += checkDeclaredShape(actualType, option.type, `${context}.${option.id}`);
     if (Array.isArray(option.acceptedValues)) {
       const literalValues = stringLiteralSet(actualType);
       if (literalValues) {
         for (const value of option.acceptedValues) {
           if (!literalValues.has(value)) {
             count += 1;
-            console.error(\`FAIL \${context}: option "\${option.id}" accepts "\${value}" in the contract but not in TypeScript\`);
+            console.error(`FAIL ${context}: option "${option.id}" accepts "${value}" in the contract but not in TypeScript`);
           }
         }
         if (!option.acceptsUnambiguousAbbreviations) {
           for (const value of literalValues) {
             if (!option.acceptedValues.includes(value)) {
               count += 1;
-              console.error(\`FAIL \${context}: TypeScript option "\${option.id}" accepts undocumented value "\${value}"\`);
+              console.error(`FAIL ${context}: TypeScript option "${option.id}" accepts undocumented value "${value}"`);
             }
           }
         }
       }
     }
     if (Array.isArray(option.options) && option.options.length > 0) {
-      count += checkOptionObjectType(actualType, option.options, \`\${context}.\${option.id}\`);
+      count += checkOptionObjectType(actualType, option.options, `${context}.${option.id}`);
     }
   }
 
@@ -376,7 +376,7 @@ function checkOptionProperties(parameter, argument, context) {
   for (const actual of actualProperties) {
     if (!expectedNames.has(actual.getName())) {
       count += 1;
-      console.error(\`FAIL \${context}: TypeScript options type has undocumented option "\${actual.getName()}"\`);
+      console.error(`FAIL ${context}: TypeScript options type has undocumented option "${actual.getName()}"`);
     }
   }
   return count;
@@ -446,10 +446,10 @@ function checkOptionDefaults(defaults, argument, context) {
     const actual = defaults.get(option.id);
     if (!Object.hasOwn(option, "default")) {
       count += 1;
-      console.error(\`FAIL \${context}: TypeScript supplies a literal default for option "\${option.id}" but the contract omits it\`);
+      console.error(`FAIL ${context}: TypeScript supplies a literal default for option "${option.id}" but the contract omits it`);
     } else if (!Object.is(option.default, actual)) {
       count += 1;
-      console.error(\`FAIL \${context}: option "\${option.id}" default differs (spec: \${JSON.stringify(option.default)}; TypeScript: \${JSON.stringify(actual)})\`);
+      console.error(`FAIL ${context}: option "${option.id}" default differs (spec: ${JSON.stringify(option.default)}; TypeScript: ${JSON.stringify(actual)})`);
     }
   }
   return count;
@@ -475,7 +475,7 @@ function checkResultFields(signature, resultSpec, context, overloadId) {
     );
     if (matches.length === 0) {
       count += 1;
-      console.error(\`FAIL \${context}: result field "\${field.id}" is absent from the TypeScript return type\`);
+      console.error(`FAIL ${context}: result field "${field.id}" is absent from the TypeScript return type`);
       continue;
     }
     if (typeof field.required === "boolean") {
@@ -494,14 +494,14 @@ function checkResultFields(signature, resultSpec, context, overloadId) {
       if (categories.length > 0 && !categories.includes(expectedCategory)) {
         count += 1;
         console.error(
-          \`FAIL \${context}: result field "\${field.id}" type differs (spec: \${field.type}; TypeScript: \${[...new Set(categories)].join("/")})\`,
+          `FAIL ${context}: result field "${field.id}" type differs (spec: ${field.type}; TypeScript: ${[...new Set(categories)].join("/")})`,
         );
       }
     }
     for (const property of matches) {
       const declaration = property.valueDeclaration ?? property.declarations?.[0];
       const actualType = checker.getTypeOfSymbolAtLocation(property, declaration ?? signature.declaration);
-      count += checkDeclaredShape(actualType, field.type, \`\${context}.\${field.id}\`);
+      count += checkDeclaredShape(actualType, field.type, `${context}.${field.id}`);
     }
   }
   return count;
