@@ -116,6 +116,8 @@ try {
     doc.types.find((type) => type.id === "alternative-hypothesis").acceptedValues.pop();
   }, "acceptedValues differ from the shared semantic type domain", originalRegistry);
 
+  await writeFile(registryPath, JSON.stringify(originalRegistry, null, 2) + "\\n");
+
   const pAdjustSpecPath = "functions/hypothesis-tests/p-adjust.json";
   await expectSpecFailure("option type differs from shared record", pAdjustSpecPath, (spec) => {
     spec.contract.overloads[0].arguments.find((argument) => argument.id === "options")
