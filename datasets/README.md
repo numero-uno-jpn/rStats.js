@@ -23,7 +23,7 @@ This directory contains sample datasets for the rStats.js showcase and statistic
 | `wine-quality` | Wine Quality (red + white) | 6,497 | 13 | CC BY 4.0 | Regression, ordinal outcomes, diagnostics |
 | `student-performance` | Student Performance (Portuguese course) | 649 | 33 | CC BY 4.0 | Regression, ANOVA, interactions |
 | `bank-marketing` | Bank Marketing (full) | 45,211 | 17 | CC BY 4.0 | Contingency tables, logistic regression, ROC/AUC |
-| `air-quality` | Air Quality | 9,358 | 15 | CC BY 4.0 | Time series, trend, autocorrelation, missing data |
+| `air-quality` | Air Quality | 9,357 | 15 | CC BY 4.0 | Time series, trend, autocorrelation, missing data |
 | `breast-cancer-wisconsin-diagnostic` | Breast Cancer Wisconsin (Diagnostic) | 569 | 32 | CC BY 4.0 | Classification, logistic regression, ROC/AUC |
 
 ### Synthetic validation datasets
