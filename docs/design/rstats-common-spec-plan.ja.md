@@ -1095,3 +1095,8 @@ bootstrap mutation suite に domain の一部を欠落させる mutation を追�
 bootstrap validator の record field descriptor 検査を厳格化し、null / 配列 / 不正な id・type・required を安全に拒否するようにした。reference graph traversal と option cross-check も malformed field entry に遭遇して例外終了せず、検査エラーとして扱う。mutation suite に null field descriptor の拒否ケースを追加した。
 
 正常な registry の意味や runtime API は変更していない。
+### A.74 acceptedValues variant の個別 literal 判定
+
+semantic type の variants を照合する際、有限 acceptedValues を持つ variant に対して TypeScript union の各 constituent が個別に渡されるケースを扱うようにした。単一 string literal は canonical domain への所属を判定し、union 全体として渡された場合は canonical domain が union に含まれることを確認する。これにより GlmFamilyName の literal union が glm-family-name-or-spec の record alternative と共存しても、各 family literal を誤って拒否しない。
+
+string 全体や略記を含む広い型については、静的に証明できない部分を従来どおり未判定とする。
