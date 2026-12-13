@@ -162,6 +162,10 @@ function vectorMemberMatches(type, expectedCategory, expectedLength) {
 }
 
 function matrixMemberMatches(type, expectedCategory) {
+  if ((type.flags & ts.TypeFlags.Union) !== 0) {
+    const constituents = type.types.filter((member) => (member.flags & (ts.TypeFlags.Undefined | ts.TypeFlags.Null | ts.TypeFlags.Void)) === 0);
+    return constituents.length > 0 && constituents.every((member) => matrixMemberMatches(member, expectedCategory));
+  }
   if (!checker.isArrayType(type)) return false;
   const rowType = checker.getTypeArguments(type)[0];
   return Boolean(rowType && vectorMemberMatches(rowType, expectedCategory));
@@ -189,6 +193,10 @@ function matchesCommonType(type, typeId, active = new Set()) {
     return expected ? matrixMemberMatches(type, expected) : null;
   }
   if (definition.kind === "record" && Array.isArray(definition.fields)) {
+    if ((type.flags & ts.TypeFlags.Union) !== 0) {
+      const constituents = type.types.filter((member) => (member.flags & (ts.TypeFlags.Undefined | ts.TypeFlags.Null | ts.TypeFlags.Void)) === 0);
+      return constituents.length > 0 && constituents.every((member) => matchesCommonType(member, typeId, active));
+    }
     const properties = checker.getPropertiesOfType(type);
     const actualByName = new Map(properties.map((property) => [property.getName(), property]));
     for (const field of definition.fields) {
