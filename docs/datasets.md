@@ -9,8 +9,8 @@ The [dataset collection](../datasets/README.md) provides real-world sample data 
 | [Palmer Penguins](../datasets/real/palmer-penguins/data.csv) | 344 × 8 | CC0 1.0 | Descriptives, missing data, correlations, group comparisons, ANOVA, regression, PCA, clustering |
 | [Iris](../datasets/real/iris/data.csv) | 150 × 5 | CC BY 4.0 | Descriptives, correlations, ANOVA, MANOVA, PCA, discriminant analysis, clustering |
 | [Wine Quality](../datasets/real/wine-quality/data.csv) | 6,497 × 13 | CC BY 4.0 | Regression, ordinal outcomes, group comparisons, outliers, model diagnostics |
-| [Student Performance — Mathematics](../datasets/real/student-performance-math/data.csv) | 395 × 33 | CC BY 4.0 | Multiple regression, ANOVA, interactions, categorical analysis |
-| [Student Performance — Portuguese](../datasets/real/student-performance-portuguese/data.csv) | 395 × 33 | CC BY 4.0 | Multiple regression, ANOVA, interactions, categorical analysis |
+| [Student Performance (Portuguese course)](../datasets/real/student-performance/data.csv) | 649 × 33 | CC BY 4.0 | Multiple regression, ANOVA, interactions, categorical analysis |
+| [Student Performance](../datasets/real/student-performance/data.csv) | 395 × 33 | CC BY 4.0 | Multiple regression, ANOVA, interactions, categorical analysis |
 | [Bank Marketing](../datasets/real/bank-marketing/data.csv) | 45,211 × 17 | CC BY 4.0 | Frequency tables, chi-square tests, logistic regression, ROC/AUC, class imbalance |
 
 ## Dataset-specific provenance and limitations
