@@ -33,7 +33,7 @@ This directory contains **12 datasets** for the rStats.js showcase and statistic
 | `survival-cohort` | Synthetic survival cohort | 800 | 6 | Kaplan–Meier, log-rank, Cox model, censoring |
 | `longitudinal-mixed` | Synthetic longitudinal mixed-model data | 539 × 7 | 7 | Repeated measures, random intercept/slope, interaction |
 | `meta-analysis` | Synthetic binary-outcome meta-analysis | 40 | 7 | Fixed/random effects, heterogeneity, forest plot |
-| `numerical-stress` | Synthetic numerical stress-test data | 256 | 8 | Missingness, outliers, collinearity, extreme scales |
+| `numerical-stress` | Synthetic numerical stress-test data | 256 | 8 | Missingness, outliers, collinearity, extreme scales |\n| `air-quality-timeseries` | Synthetic Air Quality hourly time series | 9,358 | 15 | Hourly seasonality, correlations, multiple regression |
 
 The machine-readable [catalog](catalog.json) is authoritative for exact dimensions and file locations.
 
