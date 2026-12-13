@@ -5,7 +5,7 @@ This directory contains the language-neutral public contracts for rStats functio
 ## Status
 
 - Format version: `0.1.0` (experimental)
-- Initial scope: three representative function contracts (`tTest`, `dnorm`, and `glm`)
+- Initial scope: four representative function contracts (`tTest`, `pAdjust`, `dnorm`, and `glm`)
 - Compatibility: additive only; this directory does not alter the runtime API.
 - License: MIT, subject to the repository license and provenance policy.
 
@@ -28,12 +28,12 @@ Validation combines five checks:
 
 1. **Bootstrap invariants** — catalogue/file consistency, unique function and overload IDs, required
    sections, contiguous argument positions, nested option IDs, prerequisite argument references, primitive default types, and default membership in accepted-value sets (all option definitions use the canonical `options` array), function-name consistency, shared-type
-   references, interface-control references, and equality between UI choices and option accepted-value lists. The path-containment check is platform-independent.
+   references, interface-control references, and equality between UI choices and option accepted-value lists. Verification references are checked for category, existence, regular-file status, and repository containment.
 2. **JSON Schema** — Ajv CLI `5.0.0`, explicitly configured for Draft 2020-12, validates the catalogue,
    shared-type registry, and every function contract. The schema constrains option metadata, accepted
    value strings, and error/warning condition objects.
 3. **Schema regression probes** — canonical documents must pass; mutations with unknown properties,
-   invalid option/result required-flag types, duplicate accepted values, non-string accepted values, unsupported error kinds, and malformed error metadata must fail.
+   invalid option/result required-flag types, duplicate accepted values, non-string accepted values, unsupported error kinds, malformed error metadata, and malformed verification metadata must fail.
 4. **TypeScript API consistency** — the Compiler API checks runtime-value exports from both the declared implementation source and every mapped public package entry point (unmappable or missing entry sources fail closed), verifies that both resolve to the same symbol, and checks overload counts,
    argument counts/names/order/optionality, option-property names and requiredness, primitive option
    categories, finite string-literal accepted-value sets (including string/object unions and nested records), nested object
@@ -77,7 +77,7 @@ constraints.
 
 ## Current coverage
 
-The experimental catalogue currently contains three drafts:
+The experimental catalogue currently contains four drafts:
 
 - `tTest`: two overloads; hypothesis-test options and test-result fields.
 - `pAdjust`: multiple-comparison p-value adjustment methods, method aliases, NaN preservation, and comparison-count boundaries.
