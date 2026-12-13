@@ -154,6 +154,20 @@
       "area": "descriptive",
       "spec": "functions/descriptive/meanAD.json",
       "status": "draft"
+    },
+    {
+      "id": "rstats.descriptive.cov",
+      "name": "cov",
+      "area": "descriptive",
+      "spec": "functions/descriptive/cov.json",
+      "status": "draft"
+    },
+    {
+      "id": "rstats.descriptive.cor",
+      "name": "cor",
+      "area": "descriptive",
+      "spec": "functions/descriptive/cor.json",
+      "status": "draft"
     }
   ]
 }
