@@ -18,7 +18,7 @@
   "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
   "origin": "real",
   "sourceRepository": "https://archive.ics.uci.edu/",
-  "sourceDatasetUrl": "https://archive.ics.uci.edu/dataset/53",
+  "sourceDatasetUrl": "https://archive.ics.uci.edu/dataset/53/iris",
   "sourceDoi": "10.24432/C56C76",
   "sourceFile": "data.csv",
   "sourceDownloadUrl": "https://archive.ics.uci.edu/static/public/53/data.csv",
@@ -36,5 +36,5 @@
     "discriminant analysis",
     "clustering"
   ],
-  "retrievedAt": "2026-12-13T14:00:36+00:00"
+  "retrievedAt": "2026-12-13T14:01:23+00:00"
 }

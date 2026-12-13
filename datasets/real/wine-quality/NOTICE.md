@@ -1,12 +1,12 @@
 # Wine Quality — data notice
 
 - Source: UCI Machine Learning Repository
-- Dataset page: https://archive.ics.uci.edu/dataset/186
+- Dataset page: https://archive.ics.uci.edu/dataset/186/wine+quality
 - DOI: https://doi.org/10.24432/C56S3T
 - Download: https://archive.ics.uci.edu/static/public/186/data.csv
 - Source file: `data.csv`
 - Source CSV SHA-256: `428bd8df7313b159988405ae5e3be6d363993d73f7ffc2adedfdc1d496508191`
-- Retrieved: 2026-12-13T14:00:36+00:00
+- Retrieved: 2026-12-13T14:01:23+00:00
 - Local CSV SHA-256: `db9e62a0e8d7cca415cbb1d975dacdd9466c05ca05f5523c2dd5cdfb2320482d`
 
 ## Attribution

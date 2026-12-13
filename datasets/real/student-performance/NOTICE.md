@@ -1,12 +1,12 @@
 # Student Performance — data notice
 
 - Source: UCI Machine Learning Repository
-- Dataset page: https://archive.ics.uci.edu/dataset/320
+- Dataset page: https://archive.ics.uci.edu/dataset/320/student+performance
 - DOI: https://doi.org/10.24432/C5TG7T
 - Download: https://archive.ics.uci.edu/static/public/320/data.csv
 - Source file: `data.csv`
 - Source CSV SHA-256: `5be7b02f13f5800fddd66e2c8d834cd00ece14c552fb404def2397b31b63236b`
-- Retrieved: 2026-12-13T14:00:36+00:00
+- Retrieved: 2026-12-13T14:01:23+00:00
 - Local CSV SHA-256: `3fb408fe4b66d4cdb90ad4ec5e3fb6de94ba662d0471a3d46c03da483069f76b`
 
 ## Attribution

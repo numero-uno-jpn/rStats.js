@@ -26,7 +26,7 @@
   "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
   "origin": "real",
   "sourceRepository": "https://archive.ics.uci.edu/",
-  "sourceDatasetUrl": "https://archive.ics.uci.edu/dataset/186",
+  "sourceDatasetUrl": "https://archive.ics.uci.edu/dataset/186/wine+quality",
   "sourceDoi": "10.24432/C56S3T",
   "sourceFile": "data.csv",
   "sourceDownloadUrl": "https://archive.ics.uci.edu/static/public/186/data.csv",
@@ -44,5 +44,5 @@
     "outlier analysis",
     "model diagnostics"
   ],
-  "retrievedAt": "2026-12-13T14:00:36+00:00"
+  "retrievedAt": "2026-12-13T14:01:23+00:00"
 }

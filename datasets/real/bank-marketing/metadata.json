@@ -30,7 +30,7 @@
   "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
   "origin": "real",
   "sourceRepository": "https://archive.ics.uci.edu/",
-  "sourceDatasetUrl": "https://archive.ics.uci.edu/dataset/222",
+  "sourceDatasetUrl": "https://archive.ics.uci.edu/dataset/222/bank+marketing",
   "sourceDoi": "10.24432/C5K306",
   "sourceFile": "data.csv",
   "sourceDownloadUrl": "https://archive.ics.uci.edu/static/public/222/data.csv",
@@ -46,5 +46,5 @@
     "ROC/AUC",
     "class-imbalance analysis"
   ],
-  "retrievedAt": "2026-12-13T14:00:36+00:00"
+  "retrievedAt": "2026-12-13T14:01:23+00:00"
 }

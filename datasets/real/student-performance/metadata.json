@@ -46,7 +46,7 @@
   "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
   "origin": "real",
   "sourceRepository": "https://archive.ics.uci.edu/",
-  "sourceDatasetUrl": "https://archive.ics.uci.edu/dataset/320",
+  "sourceDatasetUrl": "https://archive.ics.uci.edu/dataset/320/student+performance",
   "sourceDoi": "10.24432/C5TG7T",
   "sourceFile": "data.csv",
   "sourceDownloadUrl": "https://archive.ics.uci.edu/static/public/320/data.csv",
@@ -62,5 +62,5 @@
     "interaction analysis",
     "categorical analysis"
   ],
-  "retrievedAt": "2026-12-13T14:00:36+00:00"
+  "retrievedAt": "2026-12-13T14:01:23+00:00"
 }
