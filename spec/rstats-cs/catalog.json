@@ -112,6 +112,20 @@
       "area": "descriptive",
       "spec": "functions/descriptive/quantile.json",
       "status": "draft"
+    },
+    {
+      "id": "rstats.descriptive.iqr",
+      "name": "IQR",
+      "area": "descriptive",
+      "spec": "functions/descriptive/iqr.json",
+      "status": "draft"
+    },
+    {
+      "id": "rstats.descriptive.fivenum",
+      "name": "fivenum",
+      "area": "descriptive",
+      "spec": "functions/descriptive/fivenum.json",
+      "status": "draft"
     }
   ]
 }
