@@ -114,7 +114,7 @@ function stringLiteralSet(type) {
 function checkOptionObjectType(optionType, expected, context) {
   const constituents = (optionType.flags & ts.TypeFlags.Union) !== 0 ? optionType.types : [optionType];
   const objectTypes = constituents.filter((type) => (type.flags & ts.TypeFlags.Object) !== 0);
-  if (objectTypes.length === 0) return 0;
+  if (objectTypes.length !== 1) return 0; // Do not merge distinct discriminated object variants.
   let count = 0;
   const actualProperties = new Map();
   for (const type of objectTypes) {
