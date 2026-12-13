@@ -138,6 +138,18 @@ try {
       } else {
         console.log("PASS function: rejects undocumented error-condition properties");
       }
+
+      const legacyProperties = JSON.parse(await readFile(validData, "utf8"));
+      legacyProperties.contract.overloads[0].arguments.find((arg) => arg.id === "options").properties = {};
+      const legacyPropertiesPath = join(temporaryDirectory, "function.legacy-properties.json");
+      await writeFile(legacyPropertiesPath, JSON.stringify(legacyProperties, null, 2) + "\n");
+      const legacyPropertiesResult = validate(schema, legacyPropertiesPath);
+      if (legacyPropertiesResult.status === 0) {
+        failures += 1;
+        console.error("FAIL function: schema accepted the legacy properties-map representation");
+      } else {
+        console.log("PASS function: rejects legacy properties-map representation");
+      }
     }
   }
 } finally {
