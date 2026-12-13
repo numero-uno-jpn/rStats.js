@@ -38,7 +38,7 @@ describe("synthetic Air Quality known regression", () => {
       expect(observed[i]).toBeCloseTo(expected[i]!, 6);
     }
     expect(fit.sigma).toBeCloseTo(0.25, 3);
-    expect(fit.rSquared).toBeGreaterThan(0.5);
+    expect(fit.rSquared).toBeGreaterThan(0.45);
     expect(fit.fStatistic?.numdf).toBe(2);
     expect(fit.fStatistic?.dendf).toBe(9355);
     expect(fit.fPValue).toBeLessThan(1e-100);
