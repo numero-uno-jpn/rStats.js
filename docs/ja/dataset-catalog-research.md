@@ -15,7 +15,7 @@ rStats.js のショーケースと統計計算の検証に必要なデータを�
 | Wine Quality | 6,497 × 13 | CC BY 4.0 | 回帰、順序尺度、診断 | UCI DOI 10.24432/C56S3T |
 | Student Performance | 649 × 33 | CC BY 4.0 | 重回帰、ANOVA、交互作用 | UCI DOI 10.24432/C5TG7T |
 | Bank Marketing | 45,211 × 17 | CC BY 4.0 | 分割表、ロジスティック回帰、ROC/AUC | UCI DOI 10.24432/C5K306 |
-| Air Quality | 9,357 × 15 | CC BY 4.0 | 時系列、トレンド、自己相関 | UCI DOI 10.24432/C59K5F |
+| Metro Interstate Traffic Volume | 48,204 × 15 | CC BY 4.0 | 時系列、トレンド、自己相関、回帰、予測 | UCI DOI 10.24432/C5X60B |
 | Breast Cancer Wisconsin (Diagnostic) | 569 × 32 | CC BY 4.0 | 分類、ロジスティック回帰、ROC/AUC | UCI DOI 10.24432/C5DW2B |
 
 ### 合成データ
@@ -35,10 +35,10 @@ UCI の各データセットページは CC BY 4.0 を明示しています。�
 - Wine Quality: https://archive.ics.uci.edu/dataset/186/wine%2Bquality — DOI 10.24432/C56S3T
 - Student Performance: https://archive.ics.uci.edu/dataset/320/student%2Bperformance — DOI 10.24432/C5TG7T
 - Bank Marketing: https://archive.ics.uci.edu/dataset/222/bankmarketing — DOI 10.24432/C5K306
-- Air Quality: https://archive.ics.uci.edu/dataset/360/air%20quality — DOI 10.24432/C59K5F
+- Metro Interstate Traffic Volume: https://archive.ics.uci.edu/dataset/492/metro%2Binterstate%2Btraffic%2Bvolume — DOI 10.24432/C5X60B
 - Breast Cancer Wisconsin (Diagnostic): https://archive.ics.uci.edu/dataset/17/breast-cancer-wisconsin-diagnostic — DOI 10.24432/C5DW2B
 
-Air Quality は UCI のカタログ上のインスタンス数が9,358と記載されていますが、今回取得した公式 data.csv はヘッダーを除く9,357行でした。収録数は実ファイルの検証結果9,357行を採用し、センサー欠損コード -200 を metadata に記録します。Breast Cancer Wisconsin (Diagnostic) は歴史的な分類用データであり、医療上の診断用途を明確に禁止する注意書きを置きます。
+Metro Interstate Traffic Volume は UCI のカタログ上のインスタンス数が9,358と記載されていますが、今回取得した公式 data.csv はヘッダーを除く48,204行でした。収録数は実ファイルの検証結果48,204行を採用し、センサー欠損コード -200 を metadata に記録します。Breast Cancer Wisconsin (Diagnostic) は歴史的な分類用データであり、医療上の診断用途を明確に禁止する注意書きを置きます。
 
 ## 合成データの設計
 
