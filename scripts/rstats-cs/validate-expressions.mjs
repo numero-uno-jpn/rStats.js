@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Parse declarative rStats-CS constraint expressions without evaluating them.
+ * Parse declarative rStats-CS constraint and interface-condition expressions without evaluating them.
  * This is a deliberately small grammar, not JavaScript.
  */
 import { readFile } from "node:fs/promises";
@@ -113,6 +113,24 @@ for (const expression of [
   'family == "binomial" or family == "poisson"',
 ]) parseExpression(expression);
 
+function validateInterfaceCondition(source, overloadIds) {
+  parseExpression(source);
+  const allowed = new Set(["overload", "true", "false", "null", ...overloadIds]);
+  const identifiers = tokenize(source).filter((token) => /^[A-Za-z_][A-Za-z0-9_]*$/.test(token));
+  for (const identifier of identifiers) {
+    if (!allowed.has(identifier)) throw new Error(`identifier "${identifier}" is not allowed in an interface condition`);
+  }
+}
+
+for (const expression of ["overload == formula", "overload == matrix"]) {
+  validateInterfaceCondition(expression, ["formula", "matrix"]);
+}
+for (const expression of ["overload == unknown", "window.alert(1)"]) {
+  let accepted = false;
+  try { validateInterfaceCondition(expression, ["formula", "matrix"]); accepted = true; } catch {}
+  if (accepted) throw new Error(`interface-condition parser accepted invalid expression: ${expression}`);
+}
+
 async function readJson(path) {
   const fullPath = resolve(root, path);
   const fromRoot = relative(root, fullPath);
@@ -139,6 +157,23 @@ let checked = 0;
 let failures = 0;
 for (const entry of catalog.catalog ?? []) {
   const spec = await readJson(entry.spec);
+  const overloadIds = (spec.contract?.overloads ?? []).map((overload) => overload.id);
+  for (const [index, control] of (spec.interface?.controls ?? []).entries()) {
+    for (const key of ["visibleWhen", "enabledWhen"]) {
+      const condition = control[key];
+      if (condition === undefined) continue;
+      checked += 1;
+      try {
+        if (typeof condition !== "string") throw new Error(`${key} must be a string`);
+        validateInterfaceCondition(condition, overloadIds);
+      } catch (error) {
+        failures += 1;
+        console.error(
+          `FAIL ${entry.spec} interface control ${index + 1} ${key}: ${error instanceof Error ? error.message : String(error)}`,
+        );
+      }
+    }
+  }
   for (const [index, constraint] of collectConstraints(spec).entries()) {
     checked += 1;
     try {
