@@ -1028,3 +1028,9 @@ TypeScript checker は record variant の field 名・requiredness・宣言さ�
 `binomial-test-options` に p / alternative / confLevel、`glm-family-spec` に family / link / variance / theta / thetaEstimated の field metadata を追加した。さらに `glm-family-name` と新設 `quasi-variance` の canonical acceptedValues を登録した。
 
 これにより binomTest の options object と GLM の family object について、record field の存在・必須性・型参照が共通型 registry から追跡できる。TypeScript checker は既存の record-field 検査を通じて object structure を確認し、有限 literal union は canonical acceptedValues の包含を確認する。runtime の入力許容範囲や統計計算には変更を加えない。
+
+### A.61 残る公開 option record の構造化
+
+t-test-options と distribution-density-options に全 option field を追加し、glm-options と glm-formula-options にもそれぞれの公開 TypeScript interface に対応する field metadata を追加した。t-test の formula form に固有の欠損処理は、新設 t-test-na-action の omit / fail として分離した。
+
+これにより6つの draft function contract で参照する主要な option record のうち、共通型 registry が定義する field 構造をより広く機械照合できる。formula / matrix GLM の weights・offset の型の違いも別 record に保持し、両者を一つの曖昧な options 型へ統合しない。runtime API と統計計算には変更を加えていない。
