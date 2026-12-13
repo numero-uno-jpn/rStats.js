@@ -60,7 +60,12 @@
     {
       "id": "alternative-hypothesis",
       "kind": "semantic",
-      "description": "One of two.sided, less, or greater."
+      "description": "One of two.sided, less, or greater.",
+      "acceptedValues": [
+        "two.sided",
+        "less",
+        "greater"
+      ]
     },
     {
       "id": "number-or-numeric-vector",
@@ -220,7 +225,12 @@
     {
       "id": "na-action",
       "kind": "semantic",
-      "description": "One of omit, exclude, or fail for model fitting."
+      "description": "One of omit, exclude, or fail for model fitting.",
+      "acceptedValues": [
+        "omit",
+        "exclude",
+        "fail"
+      ]
     },
     {
       "id": "factor-contrast-map",
@@ -261,7 +271,17 @@
     {
       "id": "p-adjust-method",
       "kind": "semantic",
-      "description": "One of the supported p-value adjustment methods: holm, hochberg, hommel, bonferroni, BH, BY, fdr, or none; unambiguous abbreviations are accepted."
+      "description": "One of the supported p-value adjustment methods: holm, hochberg, hommel, bonferroni, BH, BY, fdr, or none; unambiguous abbreviations are accepted.",
+      "acceptedValues": [
+        "holm",
+        "hochberg",
+        "hommel",
+        "bonferroni",
+        "BH",
+        "BY",
+        "fdr",
+        "none"
+      ]
     },
     {
       "id": "p-adjust-options-or-method",
