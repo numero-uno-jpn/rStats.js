@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "datasets": [
+    {
+      "id": "palmer-penguins",
+      "name": "Palmer Archipelago penguins (simplified)",
+      "file": "real/palmer-penguins/data.csv",
+      "format": "csv",
+      "rows": 344,
+      "columns": 8,
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "origin": "real",
+      "sourceRepository": "https://github.com/allisonhorst/palmerpenguins",
+      "sourceCommit": "8957207b78d6ccd1b4654a9dd9c9041b657478ab",
+      "sourceFile": "inst/extdata/penguins.csv",
+      "metadata": "real/palmer-penguins/metadata.json",
+      "notice": "real/palmer-penguins/NOTICE.md"
+    }
+  ]
+}
