@@ -2747,6 +2747,25 @@
           "description": "Noncentrality parameter; omitted or zero selects the central Student t distribution."
         }
       ]
+    },
+    {
+      "id": "t-density-options",
+      "kind": "record",
+      "description": "Density output scale and optional noncentrality parameter for the Student t density function.",
+      "fields": [
+        {
+          "id": "log",
+          "type": "boolean",
+          "required": false,
+          "description": "Return the log density when true; default false."
+        },
+        {
+          "id": "ncp",
+          "type": "number",
+          "required": false,
+          "description": "Noncentrality parameter; omitted or zero selects the central distribution."
+        }
+      ]
     }
   ]
 }
