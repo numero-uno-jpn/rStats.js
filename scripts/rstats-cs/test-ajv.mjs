@@ -102,6 +102,30 @@ try {
         console.log("PASS common-types: rejects vector or matrix types without elementType");
       }
 
+      const invalidLength = JSON.parse(await readFile(validData, "utf8"));
+      invalidLength.types.find((type) => type.id === "count-pair").length = 0;
+      const invalidLengthPath = join(temporaryDirectory, "common-types.invalid-length.json");
+      await writeFile(invalidLengthPath, JSON.stringify(invalidLength, null, 2) + "\n");
+      const invalidLengthResult = validate(schema, invalidLengthPath);
+      if (invalidLengthResult.status === 0) {
+        failures += 1;
+        console.error("FAIL common-types: schema accepted a non-positive fixed vector length");
+      } else {
+        console.log("PASS common-types: rejects non-positive fixed vector lengths");
+      }
+
+      const misplacedLength = JSON.parse(await readFile(validData, "utf8"));
+      misplacedLength.types.find((type) => type.id === "number").length = 2;
+      const misplacedLengthPath = join(temporaryDirectory, "common-types.misplaced-length.json");
+      await writeFile(misplacedLengthPath, JSON.stringify(misplacedLength, null, 2) + "\n");
+      const misplacedLengthResult = validate(schema, misplacedLengthPath);
+      if (misplacedLengthResult.status === 0) {
+        failures += 1;
+        console.error("FAIL common-types: schema accepted length on a scalar type");
+      } else {
+        console.log("PASS common-types: rejects fixed lengths on non-vector types");
+      }
+
       const misplacedElementType = JSON.parse(await readFile(validData, "utf8"));
       misplacedElementType.types.find((type) => type.id === "number").elementType = "string";
       const misplacedElementTypePath = join(temporaryDirectory, "common-types.misplaced-element-type.json");
