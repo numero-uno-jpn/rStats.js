@@ -99,7 +99,7 @@ try {
         failures += 1;
         console.error("FAIL common-types: schema accepted a vector without elementType");
       } else {
-        console.log("PASS common-types: rejects vector or matrix types without elementType");
+        console.log("PASS common-types: rejects a numeric vector without its scalar elementType");
       }
 
       const invalidLength = JSON.parse(await readFile(validData, "utf8"));
