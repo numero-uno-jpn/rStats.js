@@ -23,7 +23,7 @@ This directory contains **11 datasets** for the rStats.js showcase and statistic
 | `wine-quality` | Wine Quality (red + white) | 6,497 | 13 | CC BY 4.0 | Regression, ordinal outcomes, diagnostics |
 | `student-performance` | Student Performance (Portuguese course) | 649 | 33 | CC BY 4.0 | Regression, ANOVA, interactions |
 | `bank-marketing` | Bank Marketing (full) | 45,211 | 17 | CC BY 4.0 | Contingency tables, logistic regression, ROC/AUC |
-| `air-quality` | Air Quality | 9,357 | 15 | CC BY 4.0 | Time series, trend, autocorrelation, missing data |
+| `metro-interstate-traffic-volume` | Metro Interstate Traffic Volume | 48,204 | 15 | CC BY 4.0 | Time series, trend, autocorrelation, missing data |
 | `breast-cancer-wisconsin-diagnostic` | Breast Cancer Wisconsin (Diagnostic) | 569 | 32 | CC BY 4.0 | Classification, logistic regression, ROC/AUC |
 
 ### Synthetic validation datasets
@@ -60,7 +60,7 @@ The GitHub Actions workflow runs both scripts and commits updated data and prove
 ## Interpretation and safety
 
 - Real-world datasets are observational or historical records; predictive associations are not automatically causal effects.
-- Air Quality uses the source sentinel `-200` for missing sensor values. Recode it to missing before analyses that require numeric measurements.
+- Metro Interstate Traffic Volume uses the source sentinel `-200` for missing sensor values. Recode it to missing before analyses that require numeric measurements.
 - Breast Cancer Wisconsin (Diagnostic) is a historical educational classification dataset, not a clinical decision tool. It must not be used to diagnose or manage patients.
 - Synthetic datasets are deliberately simplified method-validation fixtures. Their true parameters are useful for simulation checks but do not represent real populations or trials.
 - Numerical-stress columns are intentionally ill-conditioned or on extreme scales; do not blindly combine every column into a single model.
