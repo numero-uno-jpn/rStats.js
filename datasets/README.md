@@ -7,7 +7,7 @@ This directory contains **11 datasets** for the rStats.js showcase and statistic
 **The repository-root MIT license applies to the rStats.js software. It does not automatically apply to, relicense, or grant permission to redistribute any dataset in this directory.**
 
 - Every dataset has its own license, source, attribution, and reuse conditions.
-- The seven real datasets from UCI are distributed under the source dataset's CC BY 4.0 terms. Palmer Penguins is CC0 1.0.
+- The six UCI real-world datasets are distributed under the source dataset's CC BY 4.0 terms. Palmer Penguins is CC0 1.0.
 - The four project-generated synthetic datasets are dedicated under CC0 1.0.
 - Do not describe any dataset as MIT-licensed merely because it is stored in this repository.
 - Keep each dataset's NOTICE and metadata alongside its data file.
