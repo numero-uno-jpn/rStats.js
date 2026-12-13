@@ -220,6 +220,26 @@
       "id": "p-adjust-options-or-method",
       "kind": "semantic",
       "description": "Either the pAdjust options record or a method name string passed directly."
+    },
+    {
+      "id": "count-pair",
+      "kind": "vector",
+      "description": "A two-element ordered pair of non-negative integer counts: successes followed by failures."
+    },
+    {
+      "id": "number-or-count-pair",
+      "kind": "semantic",
+      "description": "Either a scalar non-negative integer success count or a two-element [successes, failures] count pair."
+    },
+    {
+      "id": "binomial-test-options",
+      "kind": "record",
+      "description": "Options for the exact binomial test: hypothesized probability, alternative hypothesis, and confidence level."
+    },
+    {
+      "id": "number-or-binomial-options",
+      "kind": "semantic",
+      "description": "Either a numeric number of trials or the binomial test options record in the second argument position."
     }
   ]
 }
