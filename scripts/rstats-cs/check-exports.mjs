@@ -146,9 +146,13 @@ function arrayElementCategories(type) {
   return elements.map(optionTypeCategory);
 }
 
-function vectorMemberMatches(type, expectedCategory) {
+function vectorMemberMatches(type, expectedCategory, expectedLength) {
   const categories = arrayElementCategories(type);
-  if (categories) return categories.every((category) => category === expectedCategory);
+  if (categories) {
+    if (expectedLength !== undefined && (!checker.isTupleType(type) || categories.length !== expectedLength)) return false;
+    return categories.every((category) => category === expectedCategory);
+  }
+  if (expectedLength !== undefined) return false;
   const symbolName = type.getSymbol()?.getName() ?? type.aliasSymbol?.getName();
   return expectedCategory === "number" && numericTypedArrayNames.has(symbolName);
 }
@@ -159,20 +163,44 @@ function matrixMemberMatches(type, expectedCategory) {
   return Boolean(rowType && vectorMemberMatches(rowType, expectedCategory));
 }
 
-function checkDeclaredShape(type, typeId, context) {
-  const vectorCategory = vectorElementCategories.get(typeId);
-  const matrixCategory = matrixElementCategories.get(typeId);
-  if (!vectorCategory && !matrixCategory) return 0;
+const commonTypeById = new Map(sharedTypes.types.map((type) => [type.id, type]));
+
+function matchesCommonType(type, typeId, active = new Set()) {
+  const definition = commonTypeById.get(typeId);
+  if (!definition || active.has(typeId)) return null;
+  if (definition.kind === "scalar") {
+    const expected = scalarTypeCategories.get(typeId);
+    return expected ? optionTypeCategory(type) === expected : null;
+  }
+  if (definition.kind === "vector") {
+    const expected = vectorElementCategories.get(typeId);
+    return expected ? vectorMemberMatches(type, expected, definition.length) : null;
+  }
+  if (definition.kind === "matrix") {
+    const expected = matrixElementCategories.get(typeId);
+    return expected ? matrixMemberMatches(type, expected) : null;
+  }
+  if (definition.kind !== "semantic" || !Array.isArray(definition.variants)) return null;
+
+  const nextActive = new Set(active);
+  nextActive.add(typeId);
   const constituents = (type.flags & ts.TypeFlags.Union) !== 0
     ? type.types.filter((member) => (member.flags & (ts.TypeFlags.Undefined | ts.TypeFlags.Null | ts.TypeFlags.Void)) === 0)
     : [type];
-  const matches = constituents.length > 0 && constituents.every((member) =>
-    vectorCategory
-      ? vectorMemberMatches(member, vectorCategory)
-      : matrixMemberMatches(member, matrixCategory),
-  );
-  if (matches) return 0;
-  console.error(\`FAIL \${context}: TypeScript shape does not match contract type "\${typeId}"\`);
+  if (constituents.length === 0) return false;
+  return constituents.every((member) => {
+    const results = definition.variants.map((variantId) => matchesCommonType(member, variantId, nextActive));
+    return results.includes(true) || results.includes(null);
+  });
+}
+
+function checkDeclaredShape(type, typeId, context) {
+  const definition = commonTypeById.get(typeId);
+  if (!definition || !["vector", "matrix", "semantic"].includes(definition.kind)) return 0;
+  const matches = matchesCommonType(type, typeId);
+  if (matches !== false && matches !== null) return 0;
+  if (matches === null) return 0; // The declared structure is not expressible by the supported static checks.
+  console.error(`FAIL ${context}: TypeScript shape does not match contract type "${typeId}"`);
   return 1;
 }
 
@@ -521,6 +549,11 @@ for (const entry of catalog.catalog ?? []) {
         console.error(
           `FAIL ${entry.id}/${overloads[index].id}: argument ${actualPosition} differs (spec: ${argument.id}, required=${argument.required}; TypeScript: ${actualName}, required=${actualRequired})`,
         );
+      }
+      const parameterDeclaration = parameter.valueDeclaration ?? parameter.declarations?.[0];
+      if (parameterDeclaration) {
+        const actualArgumentType = checker.getTypeOfSymbolAtLocation(parameter, parameterDeclaration);
+        functionFailures += checkDeclaredShape(actualArgumentType, argument.type, `${entry.id}/${overloads[index].id}.${argument.id}`);
       }
       if (argument.id === "options") {
         functionFailures += checkOptionDefaults(directOptionDefaults, argument, `${entry.id}/${overloads[index].id}`);
