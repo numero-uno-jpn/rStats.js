@@ -362,5 +362,16 @@
       "symbol": "tTest",
       "source": "src/htest/tTest.ts"
     }
+  },
+  "verification": {
+    "tests": [
+      "test/ttest.test.ts"
+    ],
+    "fixtures": [
+      "test/fixtures/tTest.json"
+    ],
+    "oracle": [
+      "oracle/ttest.R"
+    ]
   }
 }
