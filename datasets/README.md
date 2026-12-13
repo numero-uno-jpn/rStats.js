@@ -1,37 +1,68 @@
 # rStats.js datasets
 
-This directory contains sample datasets distributed separately from the library source.
+This directory contains sample datasets for the rStats.js showcase and statistical validation. Real-world datasets and project-generated synthetic datasets are cataloged separately.
 
-## Important: software license and data licenses are separate
+## Software license and dataset licenses are independent
 
-**The MIT license in the repository root covers the rStats.js software. It does not automatically cover, relicense, or grant permission to redistribute any dataset in this directory.** Each dataset is a separate work or collection of information and must be used under its own license and source-specific conditions.
+**The repository-root MIT license applies to the rStats.js software. It does not automatically apply to, relicense, or grant permission to redistribute any dataset in this directory.**
 
-- Do not assume a CSV is MIT-licensed because it is stored in this repository.
-- Do not apply the repository's MIT license to the contents of `datasets/`.
-- Each dataset retains its own license. Follow its terms for copying, modification, redistribution, commercial use, attribution, and change notices.
-- The MIT license continues to govern the rStats.js code independently.
-- If rights or redistribution terms are unclear, do not include the data file.
+- Every dataset has its own license, source, attribution, and reuse conditions.
+- The seven real datasets from UCI are distributed under the source dataset's CC BY 4.0 terms. Palmer Penguins is CC0 1.0.
+- The four project-generated synthetic datasets are dedicated under CC0 1.0.
+- Do not describe any dataset as MIT-licensed merely because it is stored in this repository.
+- Keep each dataset's NOTICE and metadata alongside its data file.
 
-## Dataset records
+## Collection overview
 
-Each dataset directory contains the data file, `metadata.json`, and `NOTICE.md`. Metadata records schema, dimensions, missing-value count, suggested analyses, provenance, and checksums. Notices record citation, license, and transformations.
+### Real-world datasets
 
-## Current collection
+| ID | Dataset | Rows | Columns | License | Main coverage |
+|---|---|---:|---:|---|---|
+| `palmer-penguins` | Palmer Archipelago penguins | 344 | 8 | CC0 1.0 | Descriptives, group comparisons, regression, PCA |
+| `iris` | Iris | 150 | 5 | CC BY 4.0 | ANOVA, MANOVA, PCA, discriminant analysis |
+| `wine-quality` | Wine Quality (red + white) | 6,497 | 13 | CC BY 4.0 | Regression, ordinal outcomes, diagnostics |
+| `student-performance` | Student Performance (Portuguese course) | 649 | 33 | CC BY 4.0 | Regression, ANOVA, interactions |
+| `bank-marketing` | Bank Marketing (full) | 45,211 | 17 | CC BY 4.0 | Contingency tables, logistic regression, ROC/AUC |
+| `air-quality` | Air Quality | 9,358 | 15 | CC BY 4.0 | Time series, trend, autocorrelation, missing data |
+| `breast-cancer-wisconsin-diagnostic` | Breast Cancer Wisconsin (Diagnostic) | 569 | 32 | CC BY 4.0 | Classification, logistic regression, ROC/AUC |
 
-| ID | Dataset | Rows | Columns | License |
+### Synthetic validation datasets
+
+| ID | Dataset | Rows | Columns | Main coverage |
 |---|---|---:|---:|---|
-| `palmer-penguins` | Palmer Archipelago penguins (simplified) | 344 | 8 | CC0 1.0 |
-| `iris` | Iris | 150 | 5 | CC BY 4.0 |
-| `wine-quality` | Wine Quality (red + white) | 6,497 | 13 | CC BY 4.0 |
-| `student-performance` | Student Performance (Portuguese course) | 649 | 33 | CC BY 4.0 |
-| `bank-marketing` | Bank Marketing (full) | 45,211 | 17 | CC BY 4.0 |
+| `survival-cohort` | Synthetic survival cohort | 800 | 6 | Kaplan–Meier, log-rank, Cox model, censoring |
+| `longitudinal-mixed` | Synthetic longitudinal mixed-model data | See catalog | 7 | Repeated measures, random intercept/slope, interaction |
+| `meta-analysis` | Synthetic binary-outcome meta-analysis | 40 | 7 | Fixed/random effects, heterogeneity, forest plot |
+| `numerical-stress` | Synthetic numerical stress-test data | 256 | 8 | Missingness, outliers, collinearity, extreme scales |
 
-The Palmer Penguins data remains under CC0 1.0; see its [NOTICE](real/palmer-penguins/NOTICE.md) and [license text](real/palmer-penguins/LICENSE-CC0-1.0.md). The four UCI datasets remain under their own CC BY 4.0 terms. None of these data files is relicensed under MIT.
+The machine-readable [catalog](catalog.json) is authoritative for exact dimensions and file locations.
 
-The [machine-readable catalog](catalog.json), [English catalog](../docs/datasets.md), [Japanese catalog](../docs/ja/datasets.md), and [research memo](../docs/ja/dataset-catalog-research.md) provide further details.
+## Provenance, metadata, and reproducibility
 
-## Reproducible curation
+Every dataset directory contains:
+- `data.csv`: the distributed data.
+- `metadata.json`: schema, dimensions, origin, license, suggested analyses, and provenance or generation parameters.
+- `NOTICE.md`: attribution, license, transformations, and limitations.
 
-The UCI data files are obtained and validated by `scripts/curate-uci-datasets.py` from UCI's official per-dataset CSV endpoint. The script records source and local SHA-256 digests and documents every local transformation. The workflow in `.github/workflows/curate-uci-datasets.yml` runs when the curation script changes on the catalog branch.
+For UCI datasets, the curation script records source and local SHA-256 digests and validates expected dimensions. For synthetic datasets, the generator uses a fixed seed and records the generating parameters and local digest. The synthetic generator is deterministic; running it again recreates the same CSV content.
 
-The collection does not add runtime dependencies or change the rStats.js API.
+## Rebuild the collection
+
+From the repository root, with Python 3.12 and network access:
+
+```sh
+python scripts/curate-uci-datasets.py
+python scripts/generate-synthetic-datasets.py
+```
+
+The GitHub Actions workflow runs both scripts and commits updated data and provenance when either script or the workflow changes on the catalog branch. These scripts do not add runtime dependencies or change the rStats.js API.
+
+## Interpretation and safety
+
+- Real-world datasets are observational or historical records; predictive associations are not automatically causal effects.
+- Air Quality uses the source sentinel `-200` for missing sensor values. Recode it to missing before analyses that require numeric measurements.
+- Breast Cancer Wisconsin (Diagnostic) is a historical educational classification dataset, not a clinical decision tool. It must not be used to diagnose or manage patients.
+- Synthetic datasets are deliberately simplified method-validation fixtures. Their true parameters are useful for simulation checks but do not represent real populations or trials.
+- Numerical-stress columns are intentionally ill-conditioned or on extreme scales; do not blindly combine every column into a single model.
+
+See the [English catalog](../docs/datasets.md), [Japanese catalog](../docs/ja/datasets.md), and [curation research notes](../docs/ja/dataset-catalog-research.md).
