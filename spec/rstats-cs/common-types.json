@@ -2922,6 +2922,38 @@
           "description": "Interpret or return log probabilities when true; default false."
         }
       ]
+    },
+    {
+      "id": "binomial-density-options",
+      "kind": "record",
+      "description": "Log-probability output option for the binomial probability mass function.",
+      "fields": [
+        {
+          "id": "log",
+          "type": "boolean",
+          "required": false,
+          "description": "Return log probability mass when true; default false."
+        }
+      ]
+    },
+    {
+      "id": "binomial-tail-options",
+      "kind": "record",
+      "description": "Tail selection and log-probability scale for binomial cumulative and quantile functions.",
+      "fields": [
+        {
+          "id": "lowerTail",
+          "type": "boolean",
+          "required": false,
+          "description": "Use the lower tail when true; default true."
+        },
+        {
+          "id": "logP",
+          "type": "boolean",
+          "required": false,
+          "description": "Interpret or return log probabilities when true; default false."
+        }
+      ]
     }
   ]
 }
