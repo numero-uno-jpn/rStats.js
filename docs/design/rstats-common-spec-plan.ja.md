@@ -857,3 +857,7 @@ package.json の各 public export（`./package.json` を除く）について、
 ### A.39 default metadata の基本整合性
 
 bootstrap validator は argument / option descriptor の default について、型が明確な `number`・`integer`・`boolean`・`string` をそれぞれ有限数値・整数・真偽値・文字列として検査する。また `acceptedValues` がある場合、default がその集合に含まれることを確認する。semantic type の default は、acceptedValues が定義されている場合の集合照合にとどめ、型を推測しない。nested option も再帰的に検査する。
+
+### A.40 error condition kind の列挙制約
+
+function schema の error condition `kind` を `Error`、`TypeError`、`RangeError`、`SyntaxError` に限定した。現行3仕様の宣言値を確認したうえで、未知の例外クラス名が typo や架空の runtime error として紛れ込まないようにする。Ajv 回帰プローブに未対応の kind を拒否するケースを追加した。
