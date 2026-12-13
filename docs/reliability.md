@@ -197,6 +197,10 @@ when known.
 <!-- reliability:bugs -->
 | Id | What | Severity | Since | Fixed in | Found by |
 |---|---|---|---|---|---|
+| GL9 | Element-wise operations of a matrix with a zero-length vector returned a matrix of NaN (R: a zero-length result), and `outer` accepted names such as "constructor" as its function (found by GLM-5.3 Flash, checked by Claude) | low | 0.5.0 | 1.44.3 | independent review |
+| GL8 | `sample` with a null or NaN `replace` sampled without replacement, and `mvrnorm` with a null tol used the default; now errors as R's NA (found by GLM-5.3 Flash, checked by Claude) | medium | 0.5.0 | 1.44.3 | independent review |
+| GL7 | A null `log`, `lowerTail` or `logP` in the Wilcoxon, uniform and Weibull distribution functions was taken as false (the plain density or the lower tail); now an error as R's NA (found by GLM-5.3 Flash, checked by Claude) | high | 0.5.0 | 1.44.3 | independent review |
+| GL6 | Null options taken as defaults: `uniroot`'s fLower/fUpper, `approx`'s yleft/yright (now NA outside the data), the method of `grad`, `jacobian`, `hessian` and `ode`, `optim`'s control (fnscale, maxit, abstol); `spline` and `splinefun` did not take an abbreviated method as R's match.arg (found by GLM-5.3 Flash, checked by Claude) | medium | 0.5.0 | 1.44.3 | independent review |
 | GL5 | `qqPlotData`'s axis labels were "Theoretical quantiles" and "Sample quantiles"; R's qqnorm uses "Theoretical Quantiles" and "Sample Quantiles" (found by GLM-5.3 Flash, checked by Claude) | low | 1.21.0 | 1.44.3 | independent review |
 | GL4 | Unknown choices fitted silently: `arima`'s method ("css"), `croston`'s type, `dmTest`'s alternative, `ndiffs`' test, `ets`' ic; `arima` accepted xreg columns of another length than the series (found by GLM-5.3 Flash, checked by Claude) | medium | 1.5.0 | 1.44.3 | independent review |
 | GL3 | `loess` with a formula kept the rows with a missing weight (NaN s), accepted unknown `surface` and `statistics` values, and fitted a span too small for any point where R stops with "span is too small" (found by GLM-5.3 Flash, checked by Claude) | high | 0.10.0 | 1.44.3 | independent review |

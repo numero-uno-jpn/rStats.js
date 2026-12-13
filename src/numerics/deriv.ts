@@ -99,6 +99,8 @@ function shifted(x: readonly number[], i: number, h: number): number[] {
 }
 
 function method(options: DerivOptions): "Richardson" | "simple" {
+  // 1.44.3 (GLM numerics G4): a null (NA) method matches nothing in match.arg: an error
+  if (options.method === null) throw new RangeError(`'arg' should be one of "Richardson", "simple"`);
   const m = options.method ?? "Richardson";
   if (m !== "Richardson" && m !== "simple") throw new RangeError(`unknown method "${String(m)}" (expected "Richardson" or "simple")`);
   return m;
@@ -207,6 +209,8 @@ export function jacobian(func: (x: number[]) => readonly number[], x: readonly n
 export function hessian(func: (x: number[]) => number, x: readonly number[], options: DerivOptions = {}): number[][] {
   checkOptions(options, HESSIAN_KEYS, "hessian"); // generated: option-keys.mjs
   x = naNumbers(x); // generated: na-normalize.mjs
+  // 1.44.3 (GLM numerics G4): a null (NA) method matches nothing in match.arg: an error
+  if (options.method === null) throw new RangeError(`'arg' should be one of "Richardson"`);
   if ((options.method ?? "Richardson") !== "Richardson") throw new RangeError('hessian supports only method "Richardson"');
   const xs = [...x];
   const n = xs.length;

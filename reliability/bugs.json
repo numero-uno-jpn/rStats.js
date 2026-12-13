@@ -1380,6 +1380,46 @@
    "area": "plot",
    "en": "`qqPlotData`'s axis labels were \"Theoretical quantiles\" and \"Sample quantiles\"; R's qqnorm uses \"Theoretical Quantiles\" and \"Sample Quantiles\" (found by GLM-5.3 Flash, checked by Claude)",
    "ja": "`qqPlotData` の軸のラベルが \"Theoretical quantiles\"・\"Sample quantiles\" だった。R の qqnorm は \"Theoretical Quantiles\"・\"Sample Quantiles\" (GLM-5.3 Flash が発見、Claude が点検)"
+  },
+  {
+   "id": "GL6",
+   "since": "0.5.0",
+   "fixed": "1.44.3",
+   "severity": "medium",
+   "foundBy": "review",
+   "area": "numerics",
+   "en": "Null options taken as defaults: `uniroot`'s fLower/fUpper, `approx`'s yleft/yright (now NA outside the data), the method of `grad`, `jacobian`, `hessian` and `ode`, `optim`'s control (fnscale, maxit, abstol); `spline` and `splinefun` did not take an abbreviated method as R's match.arg (found by GLM-5.3 Flash, checked by Claude)",
+   "ja": "null の選択肢が既定値になった: `uniroot` の fLower/fUpper、`approx` の yleft/yright (今はデータの外で NA)、`grad`・`jacobian`・`hessian`・`ode` の method、`optim` の control (fnscale・maxit・abstol)。`spline`・`splinefun` が省略した method を R の match.arg のように受けなかった (GLM-5.3 Flash が発見、Claude が点検)"
+  },
+  {
+   "id": "GL7",
+   "since": "0.5.0",
+   "fixed": "1.44.3",
+   "severity": "high",
+   "foundBy": "review",
+   "area": "distributions",
+   "en": "A null `log`, `lowerTail` or `logP` in the Wilcoxon, uniform and Weibull distribution functions was taken as false (the plain density or the lower tail); now an error as R's NA (found by GLM-5.3 Flash, checked by Claude)",
+   "ja": "Wilcoxon・一様・Weibull の分布の関数で null の `log`・`lowerTail`・`logP` を false として扱った (普通の密度や下側)。今は R の NA と同じくエラー (GLM-5.3 Flash が発見、Claude が点検)"
+  },
+  {
+   "id": "GL8",
+   "since": "0.5.0",
+   "fixed": "1.44.3",
+   "severity": "medium",
+   "foundBy": "review",
+   "area": "distributions",
+   "en": "`sample` with a null or NaN `replace` sampled without replacement, and `mvrnorm` with a null tol used the default; now errors as R's NA (found by GLM-5.3 Flash, checked by Claude)",
+   "ja": "null・NaN の `replace` の `sample` が非復元で抽出し、null の tol の `mvrnorm` が既定値を使った。今は R の NA と同じくエラー (GLM-5.3 Flash が発見、Claude が点検)"
+  },
+  {
+   "id": "GL9",
+   "since": "0.5.0",
+   "fixed": "1.44.3",
+   "severity": "low",
+   "foundBy": "review",
+   "area": "numerics",
+   "en": "Element-wise operations of a matrix with a zero-length vector returned a matrix of NaN (R: a zero-length result), and `outer` accepted names such as \"constructor\" as its function (found by GLM-5.3 Flash, checked by Claude)",
+   "ja": "長さ 0 のベクトルと行列の要素ごとの演算が NaN の行列を返し (R は長さ 0)、`outer` が \"constructor\" などの名前を関数として受けた (GLM-5.3 Flash が発見、Claude が点検)"
   }
  ]
 }

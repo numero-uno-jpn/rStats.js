@@ -28,3 +28,14 @@
 - 保留: smoothing G4 (GLM の修正が R と照合済みの test/smooth130tukey.test.ts を壊した)。
 - 判断できず保留: distributions1 G3 (pbeta の退化した形と負の q、R 1・0.5)、multivariate G2 (naiveBayesPredict の欠けた
   予測変数、R も予測する)、G5 (mjca の Burt の inertiaE)、H3 (caSummary の qlt、R はエラー)。
+
+## 2 回目の点検 (numerics・distributions3・random・optim、GLM の確認 16 件)
+- 本物 11 件: numerics G1 (uniroot の fLower/fUpper の null)、G2 (approx の yleft/yright の null、R は外側で NA)、G4 (grad 等の
+  method の null)、G5 (ode の method の null)、H1 (spline・splinefun の method の省略形、R は部分一致で受ける)、distributions3
+  G1・G2・G3 (dwilcox 等・一様・Weibull の log・lowerTail・logP の null)、random G1 (sample の replace の null・NaN、R はエラー)、
+  H4 (mvrnorm の tol の null)、optim H3 (optim の control の null)。
+- 直さない: distributions3 H1・H2 (極端な母数で R は NaN、rStats.js の 0 が数学的に正しい)、random H1 (rbits: R と照合済みの
+  sample の試験が通る)。保留: optim H1 (constrOptim の value、R の出力なし)、G2 (nlminb の NaN、R のコードが利用者の関数で
+  止まっていて比較になっていない)。
+- linalg: 本物 G3 (長さ 0 のベクトルとの要素ごとの演算が NaN の行列、R は長さ 0)、G4 (outer の fun で "constructor" などを
+  受ける)。保留 H2 (applyQ の階数落ち: R の出力は 7 桁の表示で 1.00000001 と区別できず証拠にならない)。special2 は所見 0。

@@ -16,6 +16,10 @@
 // - slow: a perturbed call takes more than 20 times the plain call and more than 3 s
 // - null-vs-nan: the NA row with null for its missing numbers (as JavaScript users write them) gives another answer
 //   than with NaN (1.44.x: survival's vector forms read null as 0, experiments/debug144-log.md S1-S3)
+// - option-null (1.44.3): a JavaScript option set to null (R's NA) gives the very answer of the option left out, where
+//   the option matters for the case (leaving it out changes the answer): null silently became the default (the
+//   pattern of the reviews' T4, U2, V6, W5, X5, Y4 and GLM's findings). It is set on the options after the R names are
+//   mapped (the cases write R's NULL as null). CONTRACT_ONLY=option-null runs this property alone.
 // A finding is one JSON line in the file named by FUZZ_CONTRACT; the case being run is written to <file>.progress
 // before each call (a call that never returns leaves its case there). Nothing is asserted. Summaries:
 // node scripts/contract-summary.mjs <file>.
@@ -147,6 +151,21 @@ export interface ContractOptions { perFunction: number }
  * Runs the contract audit on the cases of an experiment (those `select` accepts; a sample of `perFunction` per function,
  * evenly spread) and appends the findings to `out`. Returns the number of cases audited per function.
  */
+/** The property option-null: each scalar JavaScript option, left out and set to null */
+function optionNull(c: Case, baseValue: unknown, call: (o: Record<string, unknown>, tag: string) => Outcome, mapped: Record<string, unknown>, report: (p: string, d: unknown) => void): void {
+  for (const [k, v] of Object.entries(mapped)) {
+    if (!(typeof v === "number" || typeof v === "string" || typeof v === "boolean")) continue;
+    const without = { ...mapped };
+    delete without[k];
+    const left = call(without, `option ${k} left out`);
+    // (the option must matter here: leaving it out changes the answer)
+    if (!left.ok || differences(baseValue, left.value, false).length === 0) continue;
+    const nul = call({ ...mapped, [k]: null }, `option ${k} null`);
+    if (isEngine(nul)) report("crash", { call: `option ${k} null`, error: nul.ok ? undefined : nul.error });
+    else if (nul.ok && differences(left.value, nul.value, false).length === 0) report("option-null", { key: k, given: v });
+  }
+}
+
 export function contractAudit(
   experiment: string,
   cases: Case[],
@@ -178,6 +197,12 @@ export function contractAudit(
       // the plain call, with the arrays it decoded
       decoded = [];
       const base = go(c, "base");
+      if (process.env.CONTRACT_ONLY === "option-null") {
+        decoded = undefined;
+        audited[fn] = (audited[fn] ?? 0) + 1;
+        if (base.ok) optionNull(c, base.value, (o, tag) => { writeFileSync(`${out}.progress`, `${where} ${tag}\n`); f.before?.(c); return run(f.call, c.input, o); }, f.opts(c.opts), report);
+        continue;
+      }
       const seen = decoded;
       decoded = undefined;
       for (const [a, copy] of seen) {
@@ -196,6 +221,7 @@ export function contractAudit(
       }
       audited[fn] = (audited[fn] ?? 0) + 1;
       if (!base.ok) continue;
+      optionNull(c, base.value, (o, tag) => { writeFileSync(`${out}.progress`, `${where} ${tag}\n`); f.before?.(c); return run(f.call, c.input, o); }, f.opts(c.opts), report);
       const slow = (o: Outcome, tag: string): void => {
         if (o.ms > 3000 && o.ms > 20 * base.ms) report("slow", { call: tag, ms: Math.round(o.ms), baseMs: Math.round(base.ms) });
       };

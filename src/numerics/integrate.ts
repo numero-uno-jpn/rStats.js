@@ -305,8 +305,9 @@ export function unirootCore(f: (x: number) => number, lower: number, upper: numb
   if (!(maxiter >= 1 && maxiter < Infinity)) throw new RangeError("'maxiter' must be a positive integer");
   const extendInt = extendIntArg(options.extendInt);
   if (!(lower < upper)) throw new RangeError("lower < upper  is not fulfilled");
-  let fLo = options.fLower ?? f(lower);
-  let fUp = options.fUpper ?? f(upper);
+  // 1.44.3 (GLM numerics G1): null (NA) fLower/fUpper is an error, not a silent re-computation of f at the endpoint
+  let fLo = options.fLower === undefined ? f(lower) : naNumber(options.fLower);
+  let fUp = options.fUpper === undefined ? f(upper) : naNumber(options.fUpper);
   if (Number.isNaN(fLo)) throw new RangeError("f.lower = f(lower) is NA");
   if (Number.isNaN(fUp)) throw new RangeError("f.upper = f(upper) is NA");
 

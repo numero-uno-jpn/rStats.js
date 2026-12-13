@@ -5,7 +5,7 @@
 grep で節を探し、全体を読まない)。版の中身は CHANGELOG.md、R との違いは differences/ (docs/differences-from-r.md)、計画は
 ROADMAP.md、作業の細かい記録は experiments/*-log.md。
 
-## 今の状態 (2026-12-12、セッション 79: デバッグの段階、1.44.2 公開済み、1.44.3 は作業中・検定のすべてを修正済み)
+## 今の状態 (2026-12-12、セッション 79: デバッグの段階、1.44.2 公開済み、1.44.3 は作業中・検定のすべてと GLM の外注分を修正済み)
 
 - **機能追加の段階は 1.44.0 で終了** (ユーザーの決定 2026-12-12)。今は「バグを探してつぶし、信頼性を客観的に示す」段階。
   計画は ~/.claude/plans/fancy-fluttering-nova.md、記録はすべて **experiments/debug144-log.md** (決定・所見・修正の経緯を時系列で。
@@ -72,6 +72,11 @@ experiments/review1443-log.md (まずここを読む)。済んだもの (すべ�
 
 - 検定 (同等性・一致・mcreg ほか): 7 件を修正 (test/tests1443f.test.ts、台帳 TS21〜TS24、D1469・D1470、review1443-log.md の 14 節)。
   **これで検定 (src/htest) の 6 部分すべてのレビューと修正が済んだ** (6 部分で計 37 件)。
+
+- **残りの分野 (記述・多変量・時系列・因果・平滑化・描画・分布・乱数・数値・最適化・線形代数・特殊関数) は GLM-5.3 Flash に
+  外注** (ユーザーの決定 2026-12-13、Claude の token の節約。モデルは z-ai/glm-5.3-flash だけ)。レビュー scripts/glm-review.mjs、
+  修正 scripts/glm-fix.mjs、私の点検 experiments/review1443-glm-triage.md (GLM の「確認」の約 3 割は偽の警報)。
+  修正 33 件 (台帳 GL1〜GL9)、保留 7 件 (triage の末尾)。review1443-log.md の 15 節。
 
 **ユーザーの決定 (2026-12-12): 1.44.3 はまだ公開せず、レビューを続ける**。検定 (src/htest、約 3 万行) は分けて進める:
 前半済み → 表と割合済み → 多重比較ほか済み → ROC 済み →

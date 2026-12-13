@@ -135,5 +135,6 @@ async function fixGroup(name) {
   console.log(`${name}: ${res.ok ? "passed" : "reverted"}`);
 }
 
-const which = process.argv[2] === "--all" ? Object.keys(CONF.groups) : [process.argv[2]];
+// (--all: the groups not marked done)
+const which = process.argv[2] === "--all" ? Object.keys(CONF.groups).filter((g) => !CONF.groups[g].done) : [process.argv[2]];
 for (const g of which) await fixGroup(g).catch((e) => console.log(`${g}: failed: ${redact(e.message)}`)); // one at a time: the groups touch different files, but the tests share the tree

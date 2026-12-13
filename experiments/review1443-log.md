@@ -270,3 +270,11 @@
   (どの試験も修正前で落ちる)。戻したもの: plot H1 (空の ecdf は意図した設計、既存の試験)、smoothing G4 (R と照合済みの試験を
   壊した、保留)。私が戻したもの: plot G1 (GLM の R のコードが自分で "n = " を作っていた。R の図は "N =")。
   全体の試験 Node 24 通過 (12897 件)、Node 22 は既知の 4 件だけ、api-ja stale 0、na-normalize 0。台帳 GL1〜GL5。
+- 2 回目の修正 (GLM): numerics 5・distributions 3・random 2・optim 1・linalg 2 = 13 件 (どの試験も修正前で落ちる)。
+  numerics の修正が spline の TSDoc と本体のあいだに補助関数を挟み、@category の試験 (categories.test.ts) を壊した (random の
+  まとまりの関係する試験で見つかった) → 私が補助関数を TSDoc の前に移した。台帳 GL6〜GL9。special2 は所見 0、special1 は
+  入力が 13 万 token で考える過程が止まらず、effort "low" で流し直し中。
+- 2 回目の修正の全体の試験: Node 24 で precleanroomBits の G4・G5 が新しく落ちた (linalg G3 の長さ 0 の演算 177 例・outer の
+  文・spline の method を先に確かめる 6 例: どれも意図した変化、R で matrix(1:4, 2) + numeric(0) は numeric(0) を確認) →
+  precleanroomBits.test.ts に decidedPatterns (名前のパターンと理由) を足した。Node 24 通過 (修正後 15/15)、Node 22 は既知の
+  4 件だけ (emmeans の 320 群は同時に流した負荷で落ち、単独では通る)。

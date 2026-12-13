@@ -191,6 +191,10 @@ R の列は R 4.6.2 の **既定の設定** (`nls` の相対の収束判定 1e-5
 <!-- reliability:bugs -->
 | 番号 | 内容 | 重さ | 入った版 | 直した版 | 見つけ方 |
 |---|---|---|---|---|---|
+| GL9 | 長さ 0 のベクトルと行列の要素ごとの演算が NaN の行列を返し (R は長さ 0)、`outer` が "constructor" などの名前を関数として受けた (GLM-5.3 Flash が発見、Claude が点検) | 低 | 0.5.0 | 1.44.3 | 独立レビュー |
+| GL8 | null・NaN の `replace` の `sample` が非復元で抽出し、null の tol の `mvrnorm` が既定値を使った。今は R の NA と同じくエラー (GLM-5.3 Flash が発見、Claude が点検) | 中 | 0.5.0 | 1.44.3 | 独立レビュー |
+| GL7 | Wilcoxon・一様・Weibull の分布の関数で null の `log`・`lowerTail`・`logP` を false として扱った (普通の密度や下側)。今は R の NA と同じくエラー (GLM-5.3 Flash が発見、Claude が点検) | 高 | 0.5.0 | 1.44.3 | 独立レビュー |
+| GL6 | null の選択肢が既定値になった: `uniroot` の fLower/fUpper、`approx` の yleft/yright (今はデータの外で NA)、`grad`・`jacobian`・`hessian`・`ode` の method、`optim` の control (fnscale・maxit・abstol)。`spline`・`splinefun` が省略した method を R の match.arg のように受けなかった (GLM-5.3 Flash が発見、Claude が点検) | 中 | 0.5.0 | 1.44.3 | 独立レビュー |
 | GL5 | `qqPlotData` の軸のラベルが "Theoretical quantiles"・"Sample quantiles" だった。R の qqnorm は "Theoretical Quantiles"・"Sample Quantiles" (GLM-5.3 Flash が発見、Claude が点検) | 低 | 1.21.0 | 1.44.3 | 独立レビュー |
 | GL4 | 未知の選択肢で黙って当てはめた: `arima` の method ("css")、`croston` の type、`dmTest` の alternative、`ndiffs` の test、`ets` の ic。`arima` が系列と長さの違う xreg の列を受けた (GLM-5.3 Flash が発見、Claude が点検) | 中 | 1.5.0 | 1.44.3 | 独立レビュー |
 | GL3 | 式の `loess` が欠損の重みの行を残し (s が NaN)、未知の `surface`・`statistics` を受け、どの点も入らない小さな span を当てはめた (R は "span is too small") (GLM-5.3 Flash が発見、Claude が点検) | 高 | 0.10.0 | 1.44.3 | 独立レビュー |

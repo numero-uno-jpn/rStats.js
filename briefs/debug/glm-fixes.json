@@ -20,7 +20,8 @@
     "smoothing H2": "rows with a missing weight are dropped like rows with a missing response or predictor (R's na.omit on the model frame)",
     "smoothing H3": "R's error text is 'span is too small'",
     "smoothing G4 (held)": "the fix broke tests compared with R (test/smooth130tukey.test.ts): held"
-   }
+   },
+   "done": true
   },
   "descriptive": {
    "items": [
@@ -56,7 +57,8 @@
    "notes": {
     "descriptive2 G3": "naLast null is R's na.last = NA: the missing values are removed from the result, as R's rank does",
     "descriptive2 H2": "a single number in breaks is the number of intervals, as R's cut"
-   }
+   },
+   "done": true
   },
   "multivariate": {
    "items": [
@@ -76,7 +78,8 @@
    "notes": {
     "multivariate H4": "with CV a class of one observation: R returns NA class and NA posteriors for that observation instead of an error",
     "multivariate H5": "the warning only when a value does not coerce to a number"
-   }
+   },
+   "done": true
   },
   "plot": {
    "items": [
@@ -91,7 +94,8 @@
    ],
    "notes": {
     "plot H1 (dropped)": "empty ecdf data is intended: test/plotEdge121.test.ts"
-   }
+   },
+   "done": true
   },
   "timeseries": {
    "items": [
@@ -107,7 +111,8 @@
    "notes": {
     "timeseries1 G2": "R's error: lengths of 'x' and 'xreg' do not match",
     "timeseries1 H1": "R's match.arg is case-sensitive: 'css' is an error"
-   }
+   },
+   "done": true
   },
   "timeseries2": {
    "items": [
@@ -130,6 +135,92 @@
    ],
    "notes": {
     "timeseries1 H3": "every one of the four findings needs its own fix in its own file: croston type, dmTest alternative, ndiffs test, ets ic; each an error with R's match.arg message"
+   },
+   "done": true
+  },
+  "numerics": {
+   "items": [
+    [
+     "numerics",
+     "G1"
+    ],
+    [
+     "numerics",
+     "G2"
+    ],
+    [
+     "numerics",
+     "G4"
+    ],
+    [
+     "numerics",
+     "G5"
+    ],
+    [
+     "numerics",
+     "H1"
+    ]
+   ],
+   "notes": {
+    "numerics G2": "yleft/yright null is R's NA: values outside the data are NA (NaN here)",
+    "numerics H1": "R's match.arg partial matching: an unambiguous abbreviation is accepted"
+   }
+  },
+  "distributions": {
+   "items": [
+    [
+     "distributions3",
+     "G1"
+    ],
+    [
+     "distributions3",
+     "G2"
+    ],
+    [
+     "distributions3",
+     "G3"
+    ]
+   ],
+   "notes": {
+    "distributions3 G1": "a null logical option (log, lowerTail, logP) is R's NA: an error (rejectNullOptions), as R's d/p/q functions with NA there"
+   }
+  },
+  "random": {
+   "items": [
+    [
+     "random",
+     "G1"
+    ],
+    [
+     "random",
+     "H4"
+    ]
+   ],
+   "notes": {
+    "random G1": "R's error text: invalid 'replace' argument"
+   }
+  },
+  "optim": {
+   "items": [
+    [
+     "optim",
+     "H3"
+    ]
+   ]
+  },
+  "linalg": {
+   "items": [
+    [
+     "linalg",
+     "G3"
+    ],
+    [
+     "linalg",
+     "G4"
+    ]
+   ],
+   "notes": {
+    "linalg G4": "an unknown fun name is an error; look the name up only among the table's own keys (Object.hasOwn)"
    }
   }
  }
