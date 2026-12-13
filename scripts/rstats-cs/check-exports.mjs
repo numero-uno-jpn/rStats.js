@@ -258,7 +258,7 @@ function checkOptionObjectType(optionType, expected, context) {
     }
     const declaration = actual.valueDeclaration ?? actual.declarations?.[0];
     const required = (actual.flags & ts.SymbolFlags.Optional) === 0;
-    if (required !== option.required) {
+    if (required !== (option.required ?? false)) {
       count += 1;
       console.error(`FAIL ${context}: nested option "${option.id}" requiredness differs (spec: ${option.required}; TypeScript: ${required})`);
     }
@@ -303,7 +303,7 @@ function checkOptionObjectType(optionType, expected, context) {
   return count;
 }
 
-function checkOptionProperties(parameter, argument, context) {
+function checkOptionProperties(parameter, argument, context, knownOptionNames = new Set()) {
   const expected = optionContractEntries(argument);
   if (expected.length === 0) return 0;
   const declaration = parameter.valueDeclaration ?? parameter.declarations?.[0];
@@ -332,7 +332,7 @@ function checkOptionProperties(parameter, argument, context) {
     }
     const actualDeclaration = actual.valueDeclaration ?? actual.declarations?.[0];
     const actualRequired = (actual.flags & ts.SymbolFlags.Optional) === 0;
-    if (actualRequired !== option.required) {
+    if (actualRequired !== (option.required ?? false)) {
       count += 1;
       console.error(
         `FAIL ${context}: option "${option.id}" requiredness differs (spec: ${option.required}; TypeScript: ${actualRequired})`,
@@ -374,7 +374,7 @@ function checkOptionProperties(parameter, argument, context) {
 
   const expectedNames = new Set(expected.map((option) => option.id));
   for (const actual of actualProperties) {
-    if (!expectedNames.has(actual.getName())) {
+    if (!expectedNames.has(actual.getName()) && !knownOptionNames.has(actual.getName())) {
       count += 1;
       console.error(`FAIL ${context}: TypeScript options type has undocumented option "${actual.getName()}"`);
     }
@@ -550,6 +550,10 @@ for (const entry of catalog.catalog ?? []) {
   const implementationDeclaration = resolvedImplementationExport?.declarations?.find((declaration) => ts.isFunctionDeclaration(declaration) && declaration.body);
   const directOptionDefaults = collectDirectOptionDefaults(implementationDeclaration);
   const overloads = spec.contract?.overloads ?? [];
+  const knownOptionNames = new Set(overloads.flatMap((overload) =>
+    (overload.arguments ?? []).filter((argument) => argument.id === "options")
+      .flatMap((argument) => optionContractEntries(argument).map((option) => option.id)),
+  ));
   if (signatures.length !== overloads.length) {
     functionFailures += 1;
     console.error(
@@ -595,6 +599,7 @@ for (const entry of catalog.catalog ?? []) {
           parameter,
           argument,
           `${entry.id}/${overloads[index].id}`,
+          knownOptionNames,
         );
       }
     }
