@@ -1,0 +1,99 @@
+#!/usr/bin/env node
+/** Mutation tests for the dependency-free rStats-CS bootstrap validator. */
+import { cp, mkdtemp, mkdir, readFile, rm, writeFile } from "node:fs/promises";
+import { tmpdir } from "node:os";
+import { dirname, resolve, join } from "node:path";
+import { fileURLToPath } from "node:url";
+import { spawnSync } from "node:child_process";
+
+const repoRoot = resolve(dirname(fileURLToPath(import.meta.url)), "../..");
+const tempRoot = await mkdtemp(join(tmpdir(), "rstats-cs-bootstrap-"));
+const specRoot = resolve(tempRoot, "spec/rstats-cs");
+const registryPath = resolve(specRoot, "common-types.json");
+const validatorPath = resolve(tempRoot, "scripts/rstats-cs/validate.mjs");
+let failures = 0;
+
+function runValidator() {
+  const result = spawnSync(process.execPath, [validatorPath], { cwd: tempRoot, encoding: "utf8" });
+  if (result.error) throw result.error;
+  return { status: result.status, output: [result.stdout, result.stderr].filter(Boolean).join("\n") };
+}
+
+async function expectFailure(name, mutate, expectedMessage, originalRegistry) {
+  const document = JSON.parse(JSON.stringify(originalRegistry));
+  mutate(document);
+  await writeFile(registryPath, JSON.stringify(document, null, 2) + "\n");
+  const result = runValidator();
+  if (result.status === 0 || !result.output.includes(expectedMessage)) {
+    failures += 1;
+    process.stderr.write("FAIL " + name + ": expected validator failure containing " + expectedMessage + "\n" + result.output + "\n");
+  } else {
+    process.stdout.write("PASS " + name + "\n");
+  }
+}
+
+try {
+  await cp(resolve(repoRoot, "spec/rstats-cs"), specRoot, { recursive: true });
+  await mkdir(dirname(validatorPath), { recursive: true });
+  await cp(resolve(repoRoot, "scripts/rstats-cs/validate.mjs"), validatorPath);
+
+  const catalog = JSON.parse(await readFile(resolve(specRoot, "catalog.json"), "utf8"));
+  for (const entry of catalog.catalog) {
+    const spec = JSON.parse(await readFile(resolve(specRoot, entry.spec), "utf8"));
+    for (const kind of ["tests", "fixtures", "oracle"]) {
+      for (const reference of spec.verification?.[kind] ?? []) {
+        const target = resolve(tempRoot, reference);
+        await mkdir(dirname(target), { recursive: true });
+        await writeFile(target, "");
+      }
+    }
+    const source = spec.implementations?.typescript?.source;
+    if (source) {
+      const target = resolve(tempRoot, source);
+      await mkdir(dirname(target), { recursive: true });
+      await writeFile(target, "");
+    }
+  }
+
+  const originalRegistry = JSON.parse(await readFile(registryPath, "utf8"));
+  const canonical = runValidator();
+  if (canonical.status !== 0) {
+    failures += 1;
+    process.stderr.write("FAIL canonical registry: validator rejected current registry\n" + canonical.output + "\n");
+  } else {
+    process.stdout.write("PASS canonical registry\n");
+  }
+
+  await expectFailure("unknown record field type", (doc) => {
+    doc.types.find((type) => type.id === "p-adjust-options").fields[0].type = "not-registered";
+  }, "unknown field type", originalRegistry);
+
+  await expectFailure("record-semantic reference cycle", (doc) => {
+    doc.types.find((type) => type.id === "t-test-options").fields[0].type = "numeric-vector-or-t-test-options";
+  }, "cyclic shared type reference", originalRegistry);
+
+  await expectFailure("duplicate record field ID", (doc) => {
+    doc.types.find((type) => type.id === "p-adjust-options").fields[1].id = "method";
+  }, "duplicate field ID", originalRegistry);
+
+  await expectFailure("invalid fixed vector length", (doc) => {
+    doc.types.find((type) => type.id === "count-pair").length = 0;
+  }, "length must be a positive integer", originalRegistry);
+
+  await expectFailure("invalid vector element reference", (doc) => {
+    doc.types.find((type) => type.id === "numeric-vector").elementType = "not-registered";
+  }, "elementType must reference a registered scalar", originalRegistry);
+
+  await expectFailure("unknown semantic variant", (doc) => {
+    doc.types.find((type) => type.id === "numeric-input").variants[0] = "not-registered";
+  }, "references unknown variant", originalRegistry);
+} finally {
+  await rm(tempRoot, { recursive: true, force: true });
+}
+
+if (failures > 0) {
+  process.stderr.write("rStats-CS bootstrap mutation tests failed (" + failures + ").\n");
+  process.exitCode = 1;
+} else {
+  process.stdout.write("rStats-CS bootstrap mutation tests passed.\n");
+}
