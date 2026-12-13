@@ -32,7 +32,10 @@ for (const [subpath, target] of Object.entries(packageJson.exports ?? {})) {
   if (subpath === "./package.json") continue;
   const declarationTarget = typeof target === "string" ? target : target?.types;
   const sourcePath = sourcePathForExport(declarationTarget);
-  if (sourcePath) entryPoints.set(subpath, sourcePath);
+  if (!sourcePath) {
+    throw new Error(\`Cannot map public export \${subpath} to a TypeScript source entry point (types target: \${String(declarationTarget)})\`);
+  }
+  entryPoints.set(subpath, sourcePath);
 }
 
 if (!entryPoints.has(".")) {
@@ -56,8 +59,9 @@ const checker = program.getTypeChecker();
 const exportedFunctions = new Map();
 for (const [subpath, sourcePath] of entryPoints) {
   const sourceFile = program.getSourceFile(sourcePath);
-  const moduleSymbol = sourceFile && checker.getSymbolAtLocation(sourceFile);
-  if (!moduleSymbol) continue;
+  if (!sourceFile) throw new Error(\`Public TypeScript entry point source file not found: \${sourcePath}\`);
+  const moduleSymbol = checker.getSymbolAtLocation(sourceFile);
+  if (!moduleSymbol) throw new Error(\`Public TypeScript entry point is not a module: \${sourcePath}\`);
   for (const exported of checker.getExportsOfModule(moduleSymbol)) {
     let resolved = exported;
     if ((exported.flags & ts.SymbolFlags.Alias) !== 0) {
