@@ -983,4 +983,4 @@ DFS の visiting / visited 状態で循環を検出し、検出時は参照経�
 - na-action: `omit` / `exclude` / `fail`
 - p-adjust-method: 8つの正式 method 名
 
-JSON Schema は空でない一意な文字列配列を要求し、bootstrap validator は semantic kind 以外での指定を拒否する。p-adjust-method の unambiguous abbreviation は正式値集合とは別の受理規則であり、各関数契約に記述された abbreviation の規則を維持する。ここでの acceptedValues は canonical domain の列挙であり、すべての入力表記を列挙したものではない。
+JSON Schema は空でない一意な文字列配列を要求し、Ajv regression probe で空配列と scalar への誤配置を拒否する。bootstrap validator も semantic kind 以外での指定を拒否する。p-adjust-method の unambiguous abbreviation は正式値集合とは別の受理規則であり、各関数契約に記述された abbreviation の規則を維持する。ここでの acceptedValues は canonical domain の列挙であり、すべての入力表記を列挙したものではない。
