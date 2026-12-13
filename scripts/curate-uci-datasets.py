@@ -42,6 +42,22 @@ SOURCES = [
         "transformations": ["Re-serialized the official UCI data.csv as UTF-8 comma-separated CSV; column names, observations, and row order are retained. This UCI download is the 649-row Portuguese-course table."],
     },
     {
+        "id": "air-quality", "uci_id": 360, "slug": "air%20quality", "name": "Air Quality",
+        "doi": "10.24432/C59K5F", "rows": 9358, "columns": 15,
+        "citation": "Vito, S. (2008). Air Quality [Dataset]. UCI Machine Learning Repository. https://doi.org/10.24432/C59K5F",
+        "analyses": ["time series exploration", "trend and seasonality", "autocorrelation", "missing-data analysis", "multiple regression"],
+        "description": "Hourly air-quality sensor measurements from an Italian city, with date/time fields and missing-value codes.",
+        "transformations": ["Re-serialized the official UCI CSV as UTF-8 comma-separated CSV. The original time fields and -200 missing-value sentinel are retained; convert -200 to missing before analyses where appropriate."],
+    },
+    {
+        "id": "breast-cancer-wisconsin-diagnostic", "uci_id": 17, "slug": "breast-cancer-wisconsin-diagnostic", "name": "Breast Cancer Wisconsin (Diagnostic)",
+        "doi": "10.24432/C5DW2B", "rows": 569, "columns": 32,
+        "citation": "Wolberg, W., Mangasarian, O., Street, N., & Street, W. (1993). Breast Cancer Wisconsin (Diagnostic) [Dataset]. UCI Machine Learning Repository. https://doi.org/10.24432/C5DW2B",
+        "analyses": ["logistic regression", "classification", "ROC/AUC", "sensitivity and specificity", "PCA", "discriminant analysis"],
+        "description": "Fine-needle aspirate nuclear measurements with benign/malignant diagnostic labels; for statistical education, not clinical use.",
+        "transformations": ["Re-serialized the official UCI CSV as UTF-8 comma-separated CSV; the sample identifier and diagnosis label are retained."],
+    },
+    {
         "id": "bank-marketing", "uci_id": 222, "slug": "bank+marketing", "name": "Bank Marketing",
         "doi": "10.24432/C5K306", "rows": 45211, "columns": 17,
         "citation": "Moro, S., Rita, P., & Cortez, P. (2014). Bank Marketing [Dataset]. UCI Machine Learning Repository. https://doi.org/10.24432/C5K306",
