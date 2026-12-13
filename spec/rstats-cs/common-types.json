@@ -270,7 +270,7 @@
         },
         {
           "id": "start",
-          "type": "sample-vector",
+          "type": "numeric-vector",
           "required": false,
           "description": "Starting coefficients."
         },
