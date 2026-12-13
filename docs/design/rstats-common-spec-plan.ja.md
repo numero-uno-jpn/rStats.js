@@ -1075,3 +1075,8 @@ common-types schema の regression probes に、空の record fields 配列と t
 bootstrap validator に、function contract の option descriptor と common-types registry の record fields を照合する検査を追加した。semantic union の variants をたどり、対応する record field の ID・type ID・requiredness を比較する。nested options も field type から再帰的に照合する。overload ごとの option subset は許容し、共通 interface に存在する未使用 field を各 overload で重複宣言させない。
 
 これにより仕様ファイルと共通型 registry の二重記述が drift した場合、schema 検証後の bootstrap 段階で検出できる。現在の6仕様で確認した38 option field descriptor は共通 record metadata と一致している。
+### A.70 bootstrap validator の mutation test suite
+
+shared type registry の cross-file invariant を回帰テストできるよう、bootstrap validator を一時的な最小 repository copy 上で実行する mutation test suite を追加した。canonical registry の受理に加え、未知の record field type、record と semantic variant をまたぐ循環、重複 field ID、不正な固定長、未知の elementType、未知の semantic variant を拒否することを確認する構成である。
+
+テストは実 repository のファイルを変更せず、一時ディレクトリを finally で削除する。npm run spec:validate に組み込んだが、現時点では CI / Node 実行は未実施。
