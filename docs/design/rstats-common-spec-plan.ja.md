@@ -1142,3 +1142,8 @@ test-bootstrap suite の function-spec mutation fixtures と同じく、JSON.str
 common type kind `formula` は TypeScript string と照合し、`table` は string index signature の値が許容列型（number / string / boolean / null の配列、または Float64Array）であることを確認する checker を追加した。これにより GLM formula overload の formula 引数と data-frame 引数も静的 shape 検査対象になった。
 
 data-frame の行数一致や列間の意味的制約までは TypeScript 型だけでは証明できないため、検査対象は列コンテナの静的型に限定する。
+### A.83 GLM result record と TypeScript interface の field inventory 照合
+
+GLM の戻り値・formula 追加情報・内部 model state・missing-row metadata の4 record について、TypeScript interface の property 名と optionality を静的に棚卸しし、registry の field descriptor と比較した。照合結果は 24 / 24、34 / 34、13 / 13、3 / 3 fields で、欠落・余分・requiredness 不一致はなかった。
+
+この比較は property 名と optionality の inventory 照合であり、型の実際の適合判定は TypeScript Compiler API checker の CI 実行で確認する必要がある。
