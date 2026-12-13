@@ -42,13 +42,7 @@
     "fields": []
   },
   "errors": {
-    "conditions": [
-      {
-        "when": "options are supplied",
-        "message": "fivenum accepts only the sample argument.",
-        "kind": "TypeError"
-      }
-    ],
+    "conditions": [],
     "warnings": []
   },
   "interface": {
