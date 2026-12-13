@@ -93,6 +93,22 @@ try {
     if (Object.hasOwn(type, "acceptedValues") && type.kind !== "semantic") {
       fail(`shared type "${type.id}" may declare acceptedValues only when kind is semantic`);
     }
+    if (Object.hasOwn(type, "fields")) {
+      if (type.kind !== "record" || !Array.isArray(type.fields) || type.fields.length === 0) {
+        fail(`shared type "${type.id}" fields must be a non-empty list declared only for records`);
+      } else {
+        const fieldIds = new Set();
+        for (const field of type.fields) {
+          if (!field.id || !field.type || typeof field.required !== "boolean") {
+            fail(`shared record type "${type.id}" has a field missing id, type, or required`);
+            continue;
+          }
+          if (fieldIds.has(field.id)) fail(`shared record type "${type.id}" has duplicate field ID: ${field.id}`);
+          fieldIds.add(field.id);
+          if (!sharedTypeById.has(field.type)) fail(`shared record type "${type.id}" references unknown field type: ${field.type}`);
+        }
+      }
+    }
         if (Object.hasOwn(type, "variants")) {
       if (type.kind !== "semantic") {
         fail(`shared type "${type.id}" may declare variants only when kind is semantic`);
