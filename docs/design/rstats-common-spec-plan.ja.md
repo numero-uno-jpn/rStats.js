@@ -700,3 +700,11 @@ A dependency-free parser now validates every `constraints[].expression` in all c
 This parser deliberately does not evaluate expressions. It is a syntax and allowlist boundary, not a constraint solver and not a statistical engine. It must never reimplement statistical calculations; any numerical evaluation in the future belongs to rStats.js. The current expression set in the three draft contracts is covered by the grammar.
 
 The parser and its probes have not been executed in this session. As requested, all validation remains queued for the final batch; GitHub Actions has not been triggered.
+
+### A.13 Option contract normalization and schema hardening
+
+The two `tTest` overloads now express option descriptors through the same `options` array used by `dnorm` and `glm`, rather than the older untyped `properties` map. The function schema explicitly validates additional descriptor metadata already used by the contracts: unambiguous abbreviations, prerequisites, minimum/maximum bounds, inclusivity, and applicability. This preserves the existing semantics while making malformed metadata detectable.
+
+The Ajv regression probe now mutates a canonical function contract in two additional ways and requires rejection: an unknown property inside an option descriptor, and a non-boolean `required` value. These are schema regression cases, not statistical tests. The bootstrap checker continues to verify unique nested option IDs and registered type references.
+
+No tests have been executed; the final batch validation remains pending and no GitHub Actions have been triggered.
