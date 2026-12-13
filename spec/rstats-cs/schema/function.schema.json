@@ -143,6 +143,10 @@
                 "items": {
                   "$ref": "#/$defs/constraint"
                 }
+              },
+              "resultType": {
+                "type": "string",
+                "description": "Optional shared result type override for this overload; defaults to result.type."
               }
             }
           }
