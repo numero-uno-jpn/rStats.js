@@ -69,7 +69,6 @@
       {
         "id": "matrix-or-mixed",
         "description": "Compute a matrix between columns of matrix-like inputs, or between the columns of x and y. When y is omitted, x must be matrix-like.",
-        "resultType": "matrix",
         "arguments": [
           {
             "id": "x",
@@ -147,7 +146,7 @@
     ]
   },
   "result": {
-    "type": "matrix",
+    "type": "number-or-matrix",
     "fields": []
   },
   "errors": {
