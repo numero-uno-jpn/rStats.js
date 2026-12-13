@@ -2523,6 +2523,25 @@
           "description": "Positive integer number of successive differencing passes."
         }
       ]
+    },
+    {
+      "id": "quantile-options",
+      "kind": "record",
+      "description": "Options for Hyndman-Fan sample quantiles and derived quantile summaries.",
+      "fields": [
+        {
+          "id": "type",
+          "type": "number",
+          "required": false,
+          "description": "Hyndman-Fan quantile definition, an integer from 1 through 9; default 7."
+        },
+        {
+          "id": "naRm",
+          "type": "boolean",
+          "required": false,
+          "description": "Remove NaN observations before computing."
+        }
+      ]
     }
   ]
 }
