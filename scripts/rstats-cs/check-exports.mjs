@@ -243,8 +243,10 @@ function checkOptionProperties(parameter, argument, context) {
   const constituents = (nonNullableOptionType.flags & ts.TypeFlags.Union) !== 0
     ? nonNullableOptionType.types
     : [nonNullableOptionType];
+  const expectedNames = new Set(expected.map((option) => option.id));
   const objectTypes = constituents.filter((type) =>
-    (type.flags & (ts.TypeFlags.Object | ts.TypeFlags.Intersection)) !== 0,
+    (type.flags & (ts.TypeFlags.Object | ts.TypeFlags.Intersection)) !== 0 &&
+    checker.getPropertiesOfType(type).some((property) => expectedNames.has(property.getName())),
   );
   if (objectTypes.length !== 1) return 0; // Do not merge multiple object variants or infer properties from primitive alternatives.
   const actualProperties = checker.getPropertiesOfType(objectTypes[0]);
