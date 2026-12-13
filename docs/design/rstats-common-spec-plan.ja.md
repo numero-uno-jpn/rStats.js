@@ -1245,3 +1245,10 @@ Pearson / Spearman / Kendall の定義、5種類の missing-value policy、pairw
 分布関数領域を拡張し、`pnorm` と `qnorm` を追加した。`NormalOptions` に対応する `normal-options` 共通 record を定義し、mean / sd / lowerTail / logP の既定値、下側・上側確率、対数確率、端点、NaN、負の標準偏差、sd = 0 の境界挙動を記述した。既存の `dnorm` と合わせ、正規分布の density / CDF / quantile の3関数が catalog に揃った。
 
 catalog は26関数となった。すべて draft を維持し、実行検証は未実施。
+
+
+### A.99 Student t 分布の累積分布関数・分位点
+
+分布関数領域に `pt` と `qt` を追加した。`t-tail-options` 共通 record を定義し、degrees of freedom、lowerTail、logP、noncentrality parameter（ncp）を仕様化した。ncp が未指定または0なら central t、非ゼロなら noncentral t を使うこと、df が非正または入力に NaN がある場合の結果、df が無限大のときの正規分布極限、確率端点を記録した。
+
+catalog は28関数となった。実行検証は未実施。
