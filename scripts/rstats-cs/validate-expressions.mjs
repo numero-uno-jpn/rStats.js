@@ -123,7 +123,7 @@ for (const expression of [
 
 function validateConstraintExpression(source) {
   parseExpression(source);
-  const allowed = new Set(["value", "family", "link", "true", "false", "null", ...allowedPredicates]);
+  const allowed = new Set(["value", "family", "link", "true", "false", "null", "and", "or", "not", ...allowedPredicates]);
   const identifiers = tokenize(source).filter((token) => /^[A-Za-z_][A-Za-z0-9_]*$/.test(token));
   for (const identifier of identifiers) {
     if (!allowed.has(identifier)) throw new Error(`identifier "${identifier}" is not allowed in a constraint`);
@@ -132,7 +132,7 @@ function validateConstraintExpression(source) {
 
 function validateInterfaceCondition(source, overloadIds) {
   parseExpression(source);
-  const allowed = new Set(["overload", "true", "false", "null", ...overloadIds]);
+  const allowed = new Set(["overload", "true", "false", "null", "and", "or", "not", ...overloadIds]);
   const identifiers = tokenize(source).filter((token) => /^[A-Za-z_][A-Za-z0-9_]*$/.test(token));
   for (const identifier of identifiers) {
     if (!allowed.has(identifier)) throw new Error(`identifier "${identifier}" is not allowed in an interface condition`);
