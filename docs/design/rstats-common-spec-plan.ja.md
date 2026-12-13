@@ -708,3 +708,11 @@ The two `tTest` overloads now express option descriptors through the same `optio
 The Ajv regression probe now mutates a canonical function contract in two additional ways and requires rejection: an unknown property inside an option descriptor, and a non-boolean `required` value. These are schema regression cases, not statistical tests. The bootstrap checker continues to verify unique nested option IDs and registered type references.
 
 No tests have been executed; the final batch validation remains pending and no GitHub Actions have been triggered.
+
+### A.14 Contract schemaの厳格化
+
+受理値メタデータの配列要素を文字列に限定し、`acceptedTypes`、`allowedValuesBy`、GUI の選択肢にも同じ型制約を適用した。現行3仕様の受理値はすべて文字列であり、数値などを誤って混入させないための構造的検証である。また、エラー条件と警告条件のオブジェクトに `additionalProperties: false` を設定し、未定義フィールドを拒否する。
+
+Ajv 回帰プローブには、受理値配列への数値混入とエラー条件への未定義プロパティ追加を拒否するケースを追加した。これは仕様文書の型安全性を高める変更であり、統計計算ロジックには触れていない。
+
+まだ実行検証はしていない。最終一括検証まで Actions は起動しない。
