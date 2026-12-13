@@ -173,7 +173,7 @@ function checkOptionProperties(parameter, argument, context) {
 }
 
 
-function checkResultFields(signature, resultSpec, context) {
+function checkResultFields(signature, resultSpec, context, overloadId) {
   const expected = resultSpec?.fields ?? [];
   if (expected.length === 0) return 0;
   const returnType = signature.getReturnType();
@@ -183,6 +183,8 @@ function checkResultFields(signature, resultSpec, context) {
 
   let count = 0;
   for (const field of expected) {
+    const overloadCondition = /^overload\\s*==\\s*([A-Za-z0-9_-]+)$/.exec(field.conditional ?? "");
+    if (overloadCondition && overloadCondition[1] !== overloadId) continue;
     const matches = objectConstituents.flatMap((type) =>
       checker.getPropertiesOfType(type).filter((property) => property.getName() === field.id),
     );
@@ -268,6 +270,7 @@ for (const entry of catalog.catalog ?? []) {
       signatures[index],
       spec.result,
       `${entry.id}/${overloads[index].id}`,
+      overloads[index].id,
     );
   }
 
