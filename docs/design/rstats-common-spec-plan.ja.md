@@ -783,3 +783,7 @@ bootstrap validator は `implementations.typescript.status` が `implemented` �
 ### A.28 実装ソースからの runtime export 照合
 
 TypeScript API checker は `implementations.typescript.source` を TypeScript Program 内で解決し、そのモジュール自身が `implementations.typescript.symbol` を runtime value として export していることも確認する。bootstrap のファイル実在検査だけでなく、仕様書の symbol と実装モジュールの実際の export の対応を照合する。
+
+### A.29 public entry point と実装 symbol の同一性
+
+実装ソースが宣言 symbol を export するだけでなく、package entry point の public export が同じ TypeScript symbol に解決されることも確認する。名前が偶然一致する別関数や、誤った実装ファイルへの参照を検出する。
