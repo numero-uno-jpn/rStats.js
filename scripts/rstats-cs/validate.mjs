@@ -6,11 +6,12 @@
  * 2020-12 JSON Schema validation is performed separately by the pinned Ajv CLI
  * command in package.json.
  */
-import { readFile } from "node:fs/promises";
+import { readFile, access } from "node:fs/promises";
 import { resolve, dirname, join, relative, isAbsolute, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "../../spec/rstats-cs");
+const repoRoot = resolve(root, "../..");
 const readJson = async (relativePath) => {
   const fullPath = resolve(root, relativePath);
   const fromRoot = relative(root, fullPath);
@@ -63,6 +64,27 @@ try {
     }
     if (spec.function?.name !== entry.name) {
       fail(`${entry.spec}: function.name does not match catalogue name ${entry.name}`);
+    }
+    const typescriptImplementation = spec.implementations?.typescript;
+    if (typescriptImplementation?.status === "implemented") {
+      if (typescriptImplementation.symbol !== entry.name) {
+        fail(`${entry.spec}: TypeScript implementation symbol does not match catalogue name ${entry.name}`);
+      }
+      if (typeof typescriptImplementation.source !== "string") {
+        fail(`${entry.spec}: implemented TypeScript entry is missing its source path`);
+      } else {
+        const sourcePath = resolve(repoRoot, typescriptImplementation.source);
+        const fromRepoRoot = relative(repoRoot, sourcePath);
+        if (fromRepoRoot === ".." || fromRepoRoot.startsWith(`..${sep}`) || isAbsolute(fromRepoRoot)) {
+          fail(`${entry.spec}: TypeScript source path escapes repository root`);
+        } else {
+          try {
+            await access(sourcePath);
+          } catch {
+            fail(`${entry.spec}: TypeScript source file not found: ${typescriptImplementation.source}`);
+          }
+        }
+      }
     }
     for (const section of ["contract", "semantics", "result", "errors", "interface", "implementations"]) {
       if (spec[section] === undefined || spec[section] === null) {
