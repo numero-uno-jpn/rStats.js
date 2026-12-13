@@ -1,6 +1,6 @@
 # rStats.js datasets
 
-This directory contains **11 datasets** for the rStats.js showcase and statistical validation: 7 real-world datasets and 4 project-generated synthetic datasets.
+This directory contains **12 datasets** for the rStats.js showcase and statistical validation: 7 real-world datasets and 5 project-generated synthetic datasets.
 
 ## Software license and dataset licenses are independent
 
