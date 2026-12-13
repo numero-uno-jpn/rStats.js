@@ -151,6 +151,18 @@ try {
         console.log("PASS function: rejects legacy properties-map representation");
       }
 
+      const invalidResultRequired = JSON.parse(await readFile(validData, "utf8"));
+      invalidResultRequired.result.fields[0].required = "yes";
+      const invalidResultRequiredPath = join(temporaryDirectory, "function.invalid-result-required.json");
+      await writeFile(invalidResultRequiredPath, JSON.stringify(invalidResultRequired, null, 2) + "\\n");
+      const invalidResultRequiredResult = validate(schema, invalidResultRequiredPath);
+      if (invalidResultRequiredResult.status === 0) {
+        failures += 1;
+        console.error("FAIL function: schema accepted a non-boolean result-field required flag");
+      } else {
+        console.log("PASS function: rejects non-boolean result-field required flags");
+      }
+
       const overloadConstraint = JSON.parse(await readFile(validData, "utf8"));
       overloadConstraint.contract.overloads[0].constraints = [{
         kind: "range",
