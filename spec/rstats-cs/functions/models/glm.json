@@ -1175,5 +1175,17 @@
       "symbol": "glm",
       "source": "src/models/glm.ts"
     }
+  },
+  "verification": {
+    "tests": [
+      "test/glm.test.ts"
+    ],
+    "fixtures": [
+      "test/fixtures/glm.json"
+    ],
+    "oracle": [
+      "oracle/glm.R",
+      "oracle/_degenerate134-lmglm.R"
+    ]
   }
 }
