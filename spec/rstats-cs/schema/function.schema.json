@@ -485,6 +485,12 @@
           "additionalProperties": {
             "type": "array"
           }
+        },
+        "notes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
         }
       }
     },
