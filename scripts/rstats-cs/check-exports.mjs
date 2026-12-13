@@ -240,7 +240,14 @@ function checkOptionProperties(parameter, argument, context) {
   if (!declaration) return 0;
   const optionType = checker.getTypeOfSymbolAtLocation(parameter, declaration);
   const nonNullableOptionType = checker.getNonNullableType(optionType);
-  const actualProperties = checker.getPropertiesOfType(nonNullableOptionType);
+  const constituents = (nonNullableOptionType.flags & ts.TypeFlags.Union) !== 0
+    ? nonNullableOptionType.types
+    : [nonNullableOptionType];
+  const objectTypes = constituents.filter((type) =>
+    (type.flags & (ts.TypeFlags.Object | ts.TypeFlags.Intersection)) !== 0,
+  );
+  if (objectTypes.length !== 1) return 0; // Do not merge multiple object variants or infer properties from primitive alternatives.
+  const actualProperties = checker.getPropertiesOfType(objectTypes[0]);
   const actualByName = new Map(actualProperties.map((property) => [property.getName(), property]));
   let count = 0;
 
