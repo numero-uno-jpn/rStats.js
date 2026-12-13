@@ -759,3 +759,7 @@ bootstrap validator の spec root containment check を、`/` の文字列 prefi
 ### A.22 overload-level constraint schema の統一
 
 overload に直接付与する `constraints` が、option の `constraints` と異なり自由形式の object として扱われていたため、共通の `$defs/constraint` を参照するよう統一した。回帰プローブでは、正しい overload-level constraint が受理されることと、未知フィールドを追加したものが拒否されることを両方確認する。
+
+### A.23 制約式 validator のパス境界
+
+制約式 validator にも bootstrap validator と同じ spec root containment check を追加した。カタログに記載された spec path が root 外を指す場合、ファイルを読み込む前に拒否する。validator を単独実行した場合も同じ境界を守る。
