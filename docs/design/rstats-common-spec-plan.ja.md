@@ -1280,3 +1280,10 @@ catalog は32関数となった。実行検証は未実施。
 `dexp`、`pexp`、`qexp` を追加した。`exponential-density-options` と `exponential-tail-options` を定義し、rate、log density、lowerTail、logP を仕様化した。support の境界、rate が負・ゼロ・無限大の場合の戻り値、確率端点を記録した。
 
 catalog は35関数となった。実行検証は未実施。
+
+
+### A.104 Uniform 分布の density / CDF / quantile
+
+`dunif`、`punif`、`qunif` を追加した。`uniform-density-options` と `uniform-tail-options` を定義し、min / max、log density、lowerTail、logP を仕様化した。reversed interval、非有限端点、min = max の退化境界、区間端点と確率端点を関数ごとに記録した。
+
+catalog は38関数となった。実行検証は未実施。
