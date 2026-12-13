@@ -811,3 +811,9 @@ helper function 内で与えられる default、関数呼び出しの戻り値�
 制約式 parser を拡張し、interface control の `visibleWhen` と `enabledWhen` も構文検査する。現行の条件は `overload == formula` / `overload == matrix` なので、識別子を `overload` と当該仕様書に定義された overload ID、および boolean/null literal に限定した。構文解析のみで、条件式の評価や GUI の動作実行はしない。回帰プローブには既知 overload 条件の受理と、未知 overload ID・property access の拒否を追加した。
 
 さらに UI control の option 参照は `options.foo` / `options.foo.bar` の完全修飾形式のみを有効とし、誤った裸の option ID を受理しないようにした。
+
+### A.33 constraint expression の識別子 allowlist
+
+構文だけでなく識別子も検証するようにした。制約式で利用できる変数は現行 DSL の `value` に加え、関数間・option 間条件を記述するための `family` と `link` に限定し、固定 predicate 名以外の関数呼び出しは引き続き拒否する。未知の識別子を比較式や predicate 引数に使った場合も失敗する。回帰プローブに `unknown > 0` と `allFinite(unknown)` を追加した。
+
+この段階でも式は解析するだけであり、変数の値を取得したり条件を評価したりしない。
