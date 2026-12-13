@@ -313,6 +313,12 @@
                 }
               },
               {
+                "id": "start",
+                "type": "sample-vector",
+                "required": false,
+                "description": "Starting coefficients in model-matrix column order, including the intercept when present."
+              },
+              {
                 "id": "epsilon",
                 "type": "number",
                 "required": false,
