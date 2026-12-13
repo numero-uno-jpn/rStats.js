@@ -1308,3 +1308,10 @@ catalog は44関数となった。実行検証は未実施。
 今回追加した gamma / exponential / uniform / binomial / Poisson の15関数仕様について、引数型・結果型の common-types 参照解決と、options record のフィールド ID / type / requiredness を3バッチに分けて静的照合した。いずれのバッチも不一致は0件。catalog は44関数（distributions 21、descriptive 18）となった。
 
 この照合はJSONファイル間の参照・option metadataの確認に限る。Ajv、TypeScript Compiler API、Vitest、npm scripts、CIは実行していない。
+
+
+### A.108 Beta 分布の density / CDF / quantile
+
+`dbeta`、`pbeta`、`qbeta` を追加した。`beta-density-options` と `beta-tail-options` に log、lowerTail、logP、ncp を定義し、central / noncentral beta の切替、support [0, 1]、shape parameter の境界、point-mass convention、確率端点を記録した。
+
+catalog は47関数となった。実行検証は未実施。
