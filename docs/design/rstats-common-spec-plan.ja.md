@@ -926,3 +926,11 @@ alternative / confidence level、probability-ordering による両側 p 値、Cl
 
 既存の `test/htest-basic.test.ts`、`test/fixtures/binomTest.json`、fuzz および退化ケースの R oracle を
 verification metadata に登録し、共通型 registry と catalog を更新した。新しい数値期待値や計算コードは作成していない。
+
+
+### A.48 6仕様の静的整合性確認
+
+catalog の6仕様について、JSON document の読み取り、各 spec / implementation source の Git tree 上の存在、
+参照 common type ID の解決、verification path のカテゴリ prefix と実在を静的に再確認した。6件すべてで
+未解決 type と参照先欠落は見つからなかった。これは実行時の schema / TypeScript / Vitest 検証の代替ではない。
+ローカルテストと Actions は実行していない。
