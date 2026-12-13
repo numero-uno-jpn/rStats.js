@@ -47,7 +47,7 @@
     ]
   },
   "result": {
-    "type": "test-result",
+    "type": "shapiro-test-result",
     "fields": [
       {
         "id": "method",
@@ -88,7 +88,7 @@
       },
       {
         "id": "confInt",
-        "type": "numeric-vector",
+        "type": "number-pair",
         "description": "Optional confidence interval; not returned by this function.",
         "required": false
       },
