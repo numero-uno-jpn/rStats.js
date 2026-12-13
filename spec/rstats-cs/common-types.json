@@ -2682,6 +2682,15 @@
           "description": "Policy for missing observations; unambiguous prefixes are accepted."
         }
       ]
+    },
+    {
+      "id": "number-or-matrix",
+      "kind": "semantic",
+      "description": "A scalar numeric result for two-vector input or a numeric matrix result for matrix-like input.",
+      "variants": [
+        "number",
+        "matrix"
+      ]
     }
   ]
 }
