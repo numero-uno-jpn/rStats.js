@@ -115,6 +115,20 @@ try {
       }
     }
 
+    if (testCase.name === "common-types") {
+      const unknownVariant = JSON.parse(await readFile(validData, "utf8"));
+      unknownVariant.types.find((type) => type.id === "numeric-input").variants[1] = "unknown-type";
+      const unknownVariantPath = join(temporaryDirectory, "common-types.unknown-variant.json");
+      await writeFile(unknownVariantPath, JSON.stringify(unknownVariant, null, 2) + "\n");
+      const unknownVariantResult = validate(schema, unknownVariantPath);
+      if (unknownVariantResult.status === 0) {
+        failures += 1;
+        console.error("FAIL common-types: schema accepted a malformed variants declaration");
+      } else {
+        console.log("PASS common-types: rejects malformed semantic variants");
+      }
+    }
+
     if (testCase.name === "function") {
       const malformed = JSON.parse(await readFile(validData, "utf8"));
       const option = malformed.contract.overloads[0].arguments.find((arg) => arg.id === "options").options[0];
