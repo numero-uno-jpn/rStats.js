@@ -157,9 +157,6 @@
             "type": "string"
           }
         },
-        "properties": {
-          "type": "object"
-        },
         "notes": {
           "type": "array",
           "items": {
