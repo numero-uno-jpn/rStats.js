@@ -199,11 +199,19 @@ function matchesCommonType(type, typeId, active = new Set()) {
   const definition = commonTypeById.get(typeId);
   if (!definition || active.has(typeId)) return null;
   if (definition.kind === "scalar") {
+    if (typeId === "undefined") return (type.flags & ts.TypeFlags.Undefined) !== 0;
+    if (typeId === "null") return (type.flags & ts.TypeFlags.Null) !== 0;
     const expected = scalarTypeCategories.get(typeId);
     return expected ? optionTypeCategory(type) === expected : null;
   }
   if (definition.kind === "vector") {
     if (definition.itemType) {
+      if ((type.flags & ts.TypeFlags.Union) !== 0) {
+        const constituents = type.types.filter((member) => (member.flags & (ts.TypeFlags.Undefined | ts.TypeFlags.Null | ts.TypeFlags.Void)) === 0);
+        if (constituents.length === 0) return false;
+        const results = constituents.map((member) => matchesCommonType(member, typeId, active));
+        return results.includes(false) ? false : results.includes(null) ? null : true;
+      }
       if (!checker.isArrayType(type) && !checker.isTupleType(type)) return false;
       const item = checker.getTypeArguments(type)[0];
       return item ? matchesCommonType(item, definition.itemType, active) : null;
@@ -220,9 +228,21 @@ function matchesCommonType(type, typeId, active = new Set()) {
     return category === "string" ? true : category === null ? null : false;
   }
   if (definition.kind === "table") {
+    if ((type.flags & ts.TypeFlags.Union) !== 0) {
+      const constituents = type.types.filter((member) => (member.flags & (ts.TypeFlags.Undefined | ts.TypeFlags.Null | ts.TypeFlags.Void)) === 0);
+      if (constituents.length === 0) return false;
+      const results = constituents.map((member) => tableMemberMatches(member));
+      return results.includes(false) ? false : results.includes(null) ? null : true;
+    }
     return tableMemberMatches(type);
   }
   if (definition.kind === "map") {
+    if ((type.flags & ts.TypeFlags.Union) !== 0) {
+      const constituents = type.types.filter((member) => (member.flags & (ts.TypeFlags.Undefined | ts.TypeFlags.Null | ts.TypeFlags.Void)) === 0);
+      if (constituents.length === 0) return false;
+      const results = constituents.map((member) => matchesCommonType(member, typeId, active));
+      return results.includes(false) ? false : results.includes(null) ? null : true;
+    }
     const valueType = checker.getIndexTypeOfType(type, ts.IndexKind.String);
     return valueType ? matchesCommonType(valueType, definition.valueType, active) : null;
   }
