@@ -881,4 +881,4 @@ bootstrap validator は参照先の実在、repository root containment、カテ
 
 verification metadata の schema 回帰プローブを追加し、カテゴリ値が配列でないケース、同一カテゴリ内の重複 path、未知のカテゴリを拒否対象とした。また tTest / GLM の oracle script が source する共有 helper も参照一覧に含め、fixture 生成経路の依存関係をたどれるようにした。
 
-bootstrap 側では tests は `test/`、fixtures は `test/fixtures/`、oracle は `oracle/` 配下に限定する。さらに symlink 解決後の実パスが repository root 内にあり、通常ファイルであることを確認する。検証コマンド自体は未実行。
+bootstrap 側では tests は `test/`、fixtures は `test/fixtures/`、oracle は `oracle/` 配下に限定する。さらに symlink 解決後の実パスが repository root と宣言カテゴリのディレクトリ内にあり、通常ファイルであることを確認する。検証コマンド自体は未実行。
