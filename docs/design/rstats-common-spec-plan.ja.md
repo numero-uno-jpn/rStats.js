@@ -1065,3 +1065,8 @@ second argument n に options object を渡す overload 位置の受理は引き
 function contract の result.type も TypeScript return type と照合するようにした。現在の対象では pAdjust の numeric-vector result が具体的な配列形状として検査対象になる。generic conditional return type の dnorm は TypeScript が型変数に依存した条件型として保持するため、checker は条件型を無理に展開せず未判定とする。test-result / glm-result のように共通 record fields が未定義の result record も推測しない。
 
 result field ごとの既存チェックは維持し、container type と field metadata を別々に検査する。
+### A.68 record schema regression の境界ケース追加
+
+common-types schema の regression probes に、空の record fields 配列と type 参照を欠く field descriptor を拒否するケースを追加した。既存の probe と合わせ、record kind の限定、field requiredness の boolean 制約、field type の必須性、空配列の禁止を個別に検査できる。
+
+これらは schema mutation に対するテストケース追加であり、Ajv CLI 自体の実行は未実施。
