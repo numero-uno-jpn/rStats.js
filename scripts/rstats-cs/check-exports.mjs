@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
- * Check that every function in the rStats-CS catalogue is exposed as a runtime
- * value by at least one package entry point.
+ * Check that the rStats-CS catalogue matches the public TypeScript API and
+ * object-shaped result declarations.
  *
  * This uses the TypeScript Compiler API and the source entry points declared
  * by package.json. It deliberately does not inspect implementation bodies or
@@ -52,28 +52,6 @@ const program = ts.createProgram({
   options: parsed.options,
 });
 const checker = program.getTypeChecker();
-
-const runtimeExports = new Map();
-for (const [subpath, sourcePath] of entryPoints) {
-  const sourceFile = program.getSourceFile(sourcePath);
-  if (!sourceFile) {
-    throw new Error(`Entry point source not included in TypeScript program: ${relative(root, sourcePath).split(sep).join("/")}`);
-  }
-  const moduleSymbol = checker.getSymbolAtLocation(sourceFile);
-  if (!moduleSymbol) {
-    throw new Error(`Could not resolve module symbol for entry point: ${relative(root, sourcePath)}`);
-  }
-
-  const names = new Set();
-  for (const exported of checker.getExportsOfModule(moduleSymbol)) {
-    let resolved = exported;
-    if ((exported.flags & ts.SymbolFlags.Alias) !== 0) {
-      resolved = checker.getAliasedSymbol(exported);
-    }
-    if ((resolved.flags & ts.SymbolFlags.Value) !== 0) names.add(exported.getName());
-  }
-  runtimeExports.set(subpath, names);
-}
 
 const exportedFunctions = new Map();
 for (const [subpath, sourcePath] of entryPoints) {
@@ -288,6 +266,6 @@ if (failures > 0) {
   process.exitCode = 1;
 } else {
   console.log(
-    `rStats-CS TypeScript API check passed (${catalog.catalog.length} functions; ${entryPoints.size} public entry points).`,
+    `rStats-CS TypeScript API check passed (${catalog.catalog.length} functions; ${entryPoints.size} public entry points; arguments, options, and object-result fields checked).`,
   );
 }
