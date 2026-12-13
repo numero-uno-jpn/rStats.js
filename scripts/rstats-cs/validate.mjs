@@ -130,6 +130,12 @@ try {
                 fail(`${entry.spec}: verification symlink escapes repository root: ${reference}`);
                 continue;
               }
+              const realCategoryRoot = await realpath(resolve(repoRoot, expectedPrefix));
+              const actualCategoryRelative = relative(realCategoryRoot, actualPath);
+              if (actualCategoryRelative === ".." || actualCategoryRelative.startsWith(`..${sep}`) || isAbsolute(actualCategoryRelative)) {
+                fail(`${entry.spec}: verification path escapes its ${kind} directory: ${reference}`);
+                continue;
+              }
               if (!(await stat(actualPath)).isFile()) {
                 fail(`${entry.spec}: verification path is not a file: ${reference}`);
               }
