@@ -13,7 +13,7 @@
 | [Wine Quality](../../datasets/real/wine-quality/data.csv) | 6,497行 × 13列 | CC BY 4.0 | 回帰、順序尺度、群間比較、モデル診断 |
 | [Student Performance](../../datasets/real/student-performance/data.csv) | 649行 × 33列 | CC BY 4.0 | 重回帰、ANOVA、交互作用、カテゴリ解析 |
 | [Bank Marketing](../../datasets/real/bank-marketing/data.csv) | 45,211行 × 17列 | CC BY 4.0 | クロス集計、カイ二乗、ロジスティック回帰、ROC/AUC |
-| [Air Quality](../../datasets/real/air-quality/data.csv) | 9,358行 × 15列 | CC BY 4.0 | 時系列、トレンド、自己相関、欠損値解析 |
+| [Air Quality](../../datasets/real/air-quality/data.csv) | 9,357行 × 15列 | CC BY 4.0 | 時系列、トレンド、自己相関、欠損値解析 |
 | [Breast Cancer Wisconsin (Diagnostic)](../../datasets/real/breast-cancer-wisconsin-diagnostic/data.csv) | 569行 × 32列 | CC BY 4.0 | 分類、ロジスティック回帰、ROC/AUC、感度・特異度 |
 
 ## 合成データ（検証用）
