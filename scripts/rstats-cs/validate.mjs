@@ -128,7 +128,6 @@ try {
     const validControlArguments = new Set();
     const addControlOptions = (options, prefix = "options") => {
       for (const option of options ?? []) {
-        validControlArguments.add(option.id);
         validControlArguments.add(`${prefix}.${option.id}`);
         addControlOptions(option.options, `${prefix}.${option.id}`);
       }
