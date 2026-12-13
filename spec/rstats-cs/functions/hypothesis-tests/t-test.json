@@ -33,7 +33,50 @@
             "position": 3,
             "type": "t-test-options",
             "required": false,
-            "description": "Test options."
+            "description": "Test options.",
+            "properties": {
+              "alternative": {
+                "type": "alternative-hypothesis",
+                "default": "two.sided",
+                "acceptedValues": [
+                  "two.sided",
+                  "less",
+                  "greater"
+                ],
+                "acceptsUnambiguousAbbreviations": true
+              },
+              "mu": {
+                "type": "number",
+                "default": 0
+              },
+              "paired": {
+                "type": "boolean",
+                "default": false,
+                "requires": "y"
+              },
+              "varEqual": {
+                "type": "boolean",
+                "default": false,
+                "description": "When true, use the pooled-variance procedure."
+              },
+              "confLevel": {
+                "type": "number",
+                "default": 0.95,
+                "minimum": 0,
+                "maximum": 1,
+                "minimumInclusive": true,
+                "maximumInclusive": true
+              },
+              "naAction": {
+                "type": "string",
+                "acceptedValues": [
+                  "omit",
+                  "fail"
+                ],
+                "default": "omit",
+                "appliesTo": "formula overload only"
+              }
+            }
           }
         ]
       },
@@ -60,7 +103,43 @@
             "position": 3,
             "type": "t-test-options",
             "required": false,
-            "description": "Test options; paired is not allowed in formula form."
+            "description": "Test options; paired is not allowed in formula form.",
+            "properties": {
+              "alternative": {
+                "type": "alternative-hypothesis",
+                "default": "two.sided",
+                "acceptedValues": [
+                  "two.sided",
+                  "less",
+                  "greater"
+                ],
+                "acceptsUnambiguousAbbreviations": true
+              },
+              "mu": {
+                "type": "number",
+                "default": 0
+              },
+              "varEqual": {
+                "type": "boolean",
+                "default": false
+              },
+              "confLevel": {
+                "type": "number",
+                "default": 0.95,
+                "minimum": 0,
+                "maximum": 1,
+                "minimumInclusive": true,
+                "maximumInclusive": true
+              },
+              "naAction": {
+                "type": "string",
+                "acceptedValues": [
+                  "omit",
+                  "fail"
+                ],
+                "default": "omit"
+              }
+            }
           }
         ]
       }
@@ -74,7 +153,9 @@
       "With paired=true, tests the mean of paired differences x - y.",
       "Welch's two-sample procedure is the default; varEqual=true requests the pooled-variance procedure.",
       "alternative selects the lower-tailed, upper-tailed, or two-sided alternative.",
-      "NaN observations are omitted. In paired mode, pairs with a missing value are omitted together."
+      "NaN observations are omitted. In paired mode, pairs with a missing value are omitted together.",
+      "The alternative option accepts unambiguous abbreviations; the result always reports the full alternative name.",
+      "For formula input, naAction accepts omit (default) or fail; naAction is not used with vector input."
     ],
     "hypotheses": [
       "One sample: H0: mean(x) = mu.",
@@ -185,8 +266,8 @@
         "kind": "RangeError"
       },
       {
-        "when": "confLevel is outside the accepted open interval (0, 1)",
-        "message": "Confidence level validation fails",
+        "when": "confLevel is not finite or is outside the closed interval [0, 1]",
+        "message": "confLevel must be a number between 0 and 1",
         "kind": "RangeError"
       },
       {
@@ -203,6 +284,16 @@
         "when": "paired is specified in formula form",
         "message": "cannot use 'paired' in formula method",
         "kind": "Error"
+      },
+      {
+        "when": "alternative is null, empty, or does not uniquely abbreviate one supported alternative",
+        "message": "A RangeError describing the invalid alternative is raised.",
+        "kind": "RangeError"
+      },
+      {
+        "when": "naAction is not omit or fail in formula form",
+        "message": "A RangeError describing the allowed naAction values is raised.",
+        "kind": "RangeError"
       }
     ],
     "warnings": []
