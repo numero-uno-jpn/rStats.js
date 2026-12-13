@@ -20,7 +20,8 @@
             "position": 1,
             "type": "numeric-vector",
             "required": true,
-            "description": "Sample observations. NaN values are omitted before the sample-size check."
+            "description": "Sample observations. NaN values are omitted before the sample-size check.",
+            "allowNaN": true
           }
         ]
       }
