@@ -1157,3 +1157,8 @@ QR decomposition と formula prediction metadata を機械照合するため、c
 formula AST / expression AST / stored call state / FormulaModelInfo / QR decomposition を record と semantic union で構造化した。FormulaNode と Expr は再帰的な AST であるため、record field を経由する再帰参照は許容し、semantic variants 自体の循環だけを禁止する。これにより再帰データ構造を表現しつつ、union 定義の直接循環は検出できる。
 
 bootstrap mutation suite に semantic variant cycle、未知の vector itemType、未知の map valueType の拒否ケースを追加した。
+### A.86 QR / FormulaModelInfo / AST record inventory
+
+TypeScript source の property inventory と common-types record を照合した。QR decomposition は6 fields、FormulaModelInfo は9 fields、PolyCoefs は4 fields で、各フィールド名と optionality に不一致はなかった。FormulaNode の各 discriminated variant と CallState の各 variant も、対応する record field inventory を確認した。
+
+checker は QR の undefined union、FormulaModelInfo 内の string-keyed maps、DataFrame table、再帰 AST、record item arrays をそれぞれの共通型定義に基づいて検査する。再帰の深さ自体を静的に証明するものではないため、再帰辺に到達した部分は未判定として集計する。
