@@ -1,0 +1,152 @@
+{
+  "formatVersion": "0.1.0",
+  "function": {
+    "id": "rstats.distribution.qunif",
+    "name": "qunif",
+    "area": "distributions"
+  },
+  "contract": {
+    "overloads": [
+      {
+        "id": "vectorized",
+        "description": "Evaluate the uniform quantile function.",
+        "arguments": [
+          {
+            "id": "p",
+            "position": 1,
+            "type": "numeric-input",
+            "required": true,
+            "description": "Probability value(s), or log probabilities when logP is true."
+          },
+          {
+            "id": "options",
+            "position": 2,
+            "type": "uniform-tail-options",
+            "required": false,
+            "default": {},
+            "description": "Uniform interval and output options.",
+            "options": [
+              {
+                "id": "min",
+                "type": "number",
+                "required": false,
+                "default": 0,
+                "description": "Lower endpoint."
+              },
+              {
+                "id": "max",
+                "type": "number",
+                "required": false,
+                "default": 1,
+                "description": "Upper endpoint."
+              },
+              {
+                "id": "lowerTail",
+                "type": "boolean",
+                "required": false,
+                "default": true,
+                "description": "Use lower-tail probability."
+              },
+              {
+                "id": "logP",
+                "type": "boolean",
+                "required": false,
+                "default": false,
+                "description": "Use log probabilities."
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "semantics": {
+    "summary": "Evaluates the inverse uniform cumulative distribution function.",
+    "details": [
+      "For finite endpoints a and b with b ≥ a, the lower-tail quantile is a + p(b−a); the upper-tail quantile uses the complementary probability.",
+      "The defaults are min 0, max 1, lowerTail true, and logP false.",
+      "When logP is true, p is interpreted as a natural-log probability.",
+      "Probability endpoints map to min or max according to the requested tail; invalid probability inputs produce NaN.",
+      "NaN in p, min, or max produces NaN. A reversed interval or non-finite endpoint produces NaN.",
+      "When min equals max, every valid probability maps to that common endpoint.",
+      "Vectorized input preserves scalar, array, or Float64Array representation."
+    ],
+    "statisticalNotes": [
+      "The function is vectorized: scalar input returns a scalar, while array or Float64Array input preserves its length and container representation."
+    ]
+  },
+  "result": {
+    "type": "numeric-result",
+    "fields": [
+      {
+        "id": "value",
+        "type": "numeric-result",
+        "description": "Density, probability, or quantile result with the same shape as the input."
+      }
+    ]
+  },
+  "errors": {
+    "conditions": [
+      {
+        "when": "options contains a key outside the function's documented option set",
+        "message": "An unknown-option TypeError is raised for qunif.",
+        "kind": "TypeError"
+      }
+    ],
+    "warnings": []
+  },
+  "interface": {
+    "controls": [
+      {
+        "argument": "p",
+        "widget": "numeric-vector-input",
+        "label": "Probability value(s), or log probabilities when logP is true.",
+        "order": 1
+      },
+      {
+        "argument": "options.min",
+        "widget": "number-input",
+        "label": "Minimum",
+        "group": "interval",
+        "order": 2
+      },
+      {
+        "argument": "options.max",
+        "widget": "number-input",
+        "label": "Maximum",
+        "group": "interval",
+        "order": 3
+      },
+      {
+        "argument": "options.lowerTail",
+        "widget": "checkbox",
+        "label": "Lower tail",
+        "group": "probability",
+        "order": 4
+      },
+      {
+        "argument": "options.logP",
+        "widget": "checkbox",
+        "label": "Log probability",
+        "group": "probability",
+        "order": 5
+      }
+    ]
+  },
+  "implementations": {
+    "typescript": {
+      "status": "implemented",
+      "symbol": "qunif",
+      "source": "src/distributions/uniform.ts"
+    }
+  },
+  "verification": {
+    "tests": [
+      "test/fuzz1351-distributions-dpq.test.ts",
+      "test/distributionProperties.test.ts",
+      "test/core129distributions.test.ts"
+    ],
+    "fixtures": [],
+    "oracle": []
+  }
+}
