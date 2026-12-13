@@ -33,6 +33,7 @@ async function expectFailure(name, mutate, expectedMessage, originalRegistry) {
 }
 
 try {
+  await mkdir(dirname(specRoot), { recursive: true });
   await cp(resolve(repoRoot, "spec/rstats-cs"), specRoot, { recursive: true });
   await mkdir(dirname(validatorPath), { recursive: true });
   await cp(resolve(repoRoot, "scripts/rstats-cs/validate.mjs"), validatorPath);
