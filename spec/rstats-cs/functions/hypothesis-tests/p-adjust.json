@@ -149,7 +149,7 @@
       },
       {
         "argument": "options.n",
-        "widget": "integer-input",
+        "widget": "number-input",
         "label": "Number of comparisons",
         "help": "Defaults to the number of non-missing p-values; must not be smaller.",
         "group": "advanced",
