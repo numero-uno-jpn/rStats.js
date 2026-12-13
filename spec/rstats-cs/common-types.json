@@ -816,7 +816,11 @@
     {
       "id": "qr-decomposition-or-undefined",
       "kind": "semantic",
-      "description": "QR decomposition result or undefined when the model has no design columns."
+      "description": "QR decomposition result or undefined when the model has no design columns.",
+      "variants": [
+        "qr-decomposition",
+        "undefined"
+      ]
     },
     {
       "id": "glm-model-state",
@@ -931,7 +935,11 @@
     {
       "id": "formula-model-info-or-undefined",
       "kind": "semantic",
-      "description": "Stored formula, terms, factor levels, contrasts, and prediction reconstruction metadata, or undefined."
+      "description": "Stored formula, terms, factor levels, contrasts, and prediction reconstruction metadata, or undefined.",
+      "variants": [
+        "formula-model-info",
+        "undefined"
+      ]
     },
     {
       "id": "boolean-vector",
@@ -1073,6 +1081,1010 @@
       "acceptedValues": [
         "omit",
         "exclude"
+      ]
+    },
+    {
+      "id": "undefined",
+      "kind": "scalar",
+      "description": "Undefined value used as an explicit alternative in result and metadata types."
+    },
+    {
+      "id": "null",
+      "kind": "scalar",
+      "description": "Null value used in expression and formula evaluation state types."
+    },
+    {
+      "id": "qr-decomposition",
+      "kind": "record",
+      "description": "Compact Householder QR decomposition.",
+      "fields": [
+        {
+          "id": "qr",
+          "type": "matrix",
+          "required": true,
+          "description": "qr field."
+        },
+        {
+          "id": "rank",
+          "type": "integer",
+          "required": true,
+          "description": "rank field."
+        },
+        {
+          "id": "qraux",
+          "type": "numeric-vector",
+          "required": true,
+          "description": "qraux field."
+        },
+        {
+          "id": "pivot",
+          "type": "integer-vector",
+          "required": true,
+          "description": "pivot field."
+        },
+        {
+          "id": "useLapack",
+          "type": "boolean",
+          "required": true,
+          "description": "useLapack field."
+        },
+        {
+          "id": "weightExponent",
+          "type": "number",
+          "required": false,
+          "description": "weightExponent field."
+        }
+      ]
+    },
+    {
+      "id": "formula-var-kind",
+      "kind": "semantic",
+      "description": "Formula AST variable-node discriminant.",
+      "acceptedValues": [
+        "var"
+      ]
+    },
+    {
+      "id": "formula-dot-kind",
+      "kind": "semantic",
+      "description": "Formula AST dot-node discriminant.",
+      "acceptedValues": [
+        "dot"
+      ]
+    },
+    {
+      "id": "formula-num-kind",
+      "kind": "semantic",
+      "description": "Formula AST numeric-node discriminant.",
+      "acceptedValues": [
+        "num"
+      ]
+    },
+    {
+      "id": "formula-binary-kind",
+      "kind": "semantic",
+      "description": "Formula AST binary-node discriminant.",
+      "acceptedValues": [
+        "binary"
+      ]
+    },
+    {
+      "id": "formula-unary-kind",
+      "kind": "semantic",
+      "description": "Formula AST unary-node discriminant.",
+      "acceptedValues": [
+        "unary"
+      ]
+    },
+    {
+      "id": "formula-paren-kind",
+      "kind": "semantic",
+      "description": "Formula AST parenthesized-node discriminant.",
+      "acceptedValues": [
+        "paren"
+      ]
+    },
+    {
+      "id": "formula-error-kind",
+      "kind": "semantic",
+      "description": "Formula AST Error-node discriminant.",
+      "acceptedValues": [
+        "Error"
+      ]
+    },
+    {
+      "id": "formula-bar-kind",
+      "kind": "semantic",
+      "description": "Formula AST random-effects bar-node discriminant.",
+      "acceptedValues": [
+        "bar"
+      ]
+    },
+    {
+      "id": "formula-binary-operator",
+      "kind": "semantic",
+      "description": "Supported binary formula operators.",
+      "acceptedValues": [
+        "+",
+        "-",
+        "*",
+        "/",
+        ":",
+        "%in%",
+        "^"
+      ]
+    },
+    {
+      "id": "formula-unary-operator",
+      "kind": "semantic",
+      "description": "Supported unary formula operators.",
+      "acceptedValues": [
+        "+",
+        "-"
+      ]
+    },
+    {
+      "id": "formula-special",
+      "kind": "semantic",
+      "description": "Special formula variable call kinds.",
+      "acceptedValues": [
+        "offset",
+        "strata",
+        "cluster",
+        "frailty"
+      ]
+    },
+    {
+      "id": "formula-var-node",
+      "kind": "record",
+      "description": "Variable or call node in a parsed formula.",
+      "fields": [
+        {
+          "id": "type",
+          "type": "formula-var-kind",
+          "required": true,
+          "description": "type field."
+        },
+        {
+          "id": "name",
+          "type": "string",
+          "required": true,
+          "description": "name field."
+        },
+        {
+          "id": "expr",
+          "type": "expression-tree-or-undefined",
+          "required": false,
+          "description": "expr field."
+        },
+        {
+          "id": "special",
+          "type": "formula-special-or-undefined",
+          "required": false,
+          "description": "special field."
+        }
+      ]
+    },
+    {
+      "id": "formula-dot-node",
+      "kind": "record",
+      "description": "Dot node representing expansion to eligible data columns.",
+      "fields": [
+        {
+          "id": "type",
+          "type": "formula-dot-kind",
+          "required": true,
+          "description": "type field."
+        }
+      ]
+    },
+    {
+      "id": "formula-num-node",
+      "kind": "record",
+      "description": "Numeric literal node in a parsed formula.",
+      "fields": [
+        {
+          "id": "type",
+          "type": "formula-num-kind",
+          "required": true,
+          "description": "type field."
+        },
+        {
+          "id": "value",
+          "type": "number",
+          "required": true,
+          "description": "value field."
+        },
+        {
+          "id": "text",
+          "type": "string",
+          "required": true,
+          "description": "text field."
+        }
+      ]
+    },
+    {
+      "id": "formula-binary-node",
+      "kind": "record",
+      "description": "Binary operation node in a parsed formula.",
+      "fields": [
+        {
+          "id": "type",
+          "type": "formula-binary-kind",
+          "required": true,
+          "description": "type field."
+        },
+        {
+          "id": "op",
+          "type": "formula-binary-operator",
+          "required": true,
+          "description": "op field."
+        },
+        {
+          "id": "left",
+          "type": "formula-node",
+          "required": true,
+          "description": "left field."
+        },
+        {
+          "id": "right",
+          "type": "formula-node",
+          "required": true,
+          "description": "right field."
+        }
+      ]
+    },
+    {
+      "id": "formula-unary-node",
+      "kind": "record",
+      "description": "Unary operation node in a parsed formula.",
+      "fields": [
+        {
+          "id": "type",
+          "type": "formula-unary-kind",
+          "required": true,
+          "description": "type field."
+        },
+        {
+          "id": "op",
+          "type": "formula-unary-operator",
+          "required": true,
+          "description": "op field."
+        },
+        {
+          "id": "arg",
+          "type": "formula-node",
+          "required": true,
+          "description": "arg field."
+        }
+      ]
+    },
+    {
+      "id": "formula-paren-node",
+      "kind": "record",
+      "description": "Parenthesized formula node.",
+      "fields": [
+        {
+          "id": "type",
+          "type": "formula-paren-kind",
+          "required": true,
+          "description": "type field."
+        },
+        {
+          "id": "arg",
+          "type": "formula-node",
+          "required": true,
+          "description": "arg field."
+        }
+      ]
+    },
+    {
+      "id": "formula-error-node",
+      "kind": "record",
+      "description": "Error term node in an ANOVA formula.",
+      "fields": [
+        {
+          "id": "type",
+          "type": "formula-error-kind",
+          "required": true,
+          "description": "type field."
+        },
+        {
+          "id": "arg",
+          "type": "formula-node",
+          "required": true,
+          "description": "arg field."
+        }
+      ]
+    },
+    {
+      "id": "formula-bar-node",
+      "kind": "record",
+      "description": "Random-effects bar or double-bar formula node.",
+      "fields": [
+        {
+          "id": "type",
+          "type": "formula-bar-kind",
+          "required": true,
+          "description": "type field."
+        },
+        {
+          "id": "double",
+          "type": "boolean",
+          "required": true,
+          "description": "double field."
+        },
+        {
+          "id": "lhs",
+          "type": "formula-node",
+          "required": true,
+          "description": "lhs field."
+        },
+        {
+          "id": "group",
+          "type": "formula-node",
+          "required": true,
+          "description": "group field."
+        }
+      ]
+    },
+    {
+      "id": "formula-node",
+      "kind": "semantic",
+      "description": "Discriminated union of parsed formula AST node records.",
+      "variants": [
+        "formula-var-node",
+        "formula-dot-node",
+        "formula-num-node",
+        "formula-binary-node",
+        "formula-unary-node",
+        "formula-paren-node",
+        "formula-error-node",
+        "formula-bar-node"
+      ]
+    },
+    {
+      "id": "expression-number-kind",
+      "kind": "semantic",
+      "description": "Numeric expression AST discriminant.",
+      "acceptedValues": [
+        "num"
+      ]
+    },
+    {
+      "id": "expression-string-kind",
+      "kind": "semantic",
+      "description": "String expression AST discriminant.",
+      "acceptedValues": [
+        "str"
+      ]
+    },
+    {
+      "id": "expression-boolean-kind",
+      "kind": "semantic",
+      "description": "Boolean expression AST discriminant.",
+      "acceptedValues": [
+        "bool"
+      ]
+    },
+    {
+      "id": "expression-name-kind",
+      "kind": "semantic",
+      "description": "Name expression AST discriminant.",
+      "acceptedValues": [
+        "name"
+      ]
+    },
+    {
+      "id": "expression-call-kind",
+      "kind": "semantic",
+      "description": "Function-call expression AST discriminant.",
+      "acceptedValues": [
+        "call"
+      ]
+    },
+    {
+      "id": "expression-unary-kind",
+      "kind": "semantic",
+      "description": "Unary expression AST discriminant.",
+      "acceptedValues": [
+        "un"
+      ]
+    },
+    {
+      "id": "expression-binary-kind",
+      "kind": "semantic",
+      "description": "Binary expression AST discriminant.",
+      "acceptedValues": [
+        "bin"
+      ]
+    },
+    {
+      "id": "expression-paren-kind",
+      "kind": "semantic",
+      "description": "Parenthesized expression AST discriminant.",
+      "acceptedValues": [
+        "paren"
+      ]
+    },
+    {
+      "id": "expression-unary-operator",
+      "kind": "semantic",
+      "description": "Supported unary expression operators.",
+      "acceptedValues": [
+        "-",
+        "+",
+        "!"
+      ]
+    },
+    {
+      "id": "expression-number-node",
+      "kind": "record",
+      "description": "Numeric expression AST node.",
+      "fields": [
+        {
+          "id": "t",
+          "type": "expression-number-kind",
+          "required": true,
+          "description": "t field."
+        },
+        {
+          "id": "v",
+          "type": "number",
+          "required": true,
+          "description": "v field."
+        }
+      ]
+    },
+    {
+      "id": "expression-string-node",
+      "kind": "record",
+      "description": "String expression AST node.",
+      "fields": [
+        {
+          "id": "t",
+          "type": "expression-string-kind",
+          "required": true,
+          "description": "t field."
+        },
+        {
+          "id": "v",
+          "type": "string",
+          "required": true,
+          "description": "v field."
+        }
+      ]
+    },
+    {
+      "id": "expression-boolean-node",
+      "kind": "record",
+      "description": "Boolean expression AST node.",
+      "fields": [
+        {
+          "id": "t",
+          "type": "expression-boolean-kind",
+          "required": true,
+          "description": "t field."
+        },
+        {
+          "id": "v",
+          "type": "boolean",
+          "required": true,
+          "description": "v field."
+        }
+      ]
+    },
+    {
+      "id": "expression-name-node",
+      "kind": "record",
+      "description": "Name expression AST node.",
+      "fields": [
+        {
+          "id": "t",
+          "type": "expression-name-kind",
+          "required": true,
+          "description": "t field."
+        },
+        {
+          "id": "v",
+          "type": "string",
+          "required": true,
+          "description": "v field."
+        }
+      ]
+    },
+    {
+      "id": "expression-argument",
+      "kind": "record",
+      "description": "Named or positional expression call argument.",
+      "fields": [
+        {
+          "id": "name",
+          "type": "string",
+          "required": false,
+          "description": "name field."
+        },
+        {
+          "id": "value",
+          "type": "expression-node",
+          "required": true,
+          "description": "value field."
+        }
+      ]
+    },
+    {
+      "id": "expression-argument-vector",
+      "kind": "vector",
+      "description": "Ordered list of expression call arguments.",
+      "itemType": "expression-argument"
+    },
+    {
+      "id": "expression-call-node",
+      "kind": "record",
+      "description": "Function call expression AST node.",
+      "fields": [
+        {
+          "id": "t",
+          "type": "expression-call-kind",
+          "required": true,
+          "description": "t field."
+        },
+        {
+          "id": "fn",
+          "type": "string",
+          "required": true,
+          "description": "fn field."
+        },
+        {
+          "id": "args",
+          "type": "expression-argument-vector",
+          "required": true,
+          "description": "args field."
+        }
+      ]
+    },
+    {
+      "id": "expression-unary-node",
+      "kind": "record",
+      "description": "Unary expression AST node.",
+      "fields": [
+        {
+          "id": "t",
+          "type": "expression-unary-kind",
+          "required": true,
+          "description": "t field."
+        },
+        {
+          "id": "op",
+          "type": "expression-unary-operator",
+          "required": true,
+          "description": "op field."
+        },
+        {
+          "id": "arg",
+          "type": "expression-node",
+          "required": true,
+          "description": "arg field."
+        }
+      ]
+    },
+    {
+      "id": "expression-binary-node",
+      "kind": "record",
+      "description": "Binary expression AST node.",
+      "fields": [
+        {
+          "id": "t",
+          "type": "expression-binary-kind",
+          "required": true,
+          "description": "t field."
+        },
+        {
+          "id": "op",
+          "type": "string",
+          "required": true,
+          "description": "op field."
+        },
+        {
+          "id": "l",
+          "type": "expression-node",
+          "required": true,
+          "description": "l field."
+        },
+        {
+          "id": "r",
+          "type": "expression-node",
+          "required": true,
+          "description": "r field."
+        }
+      ]
+    },
+    {
+      "id": "expression-paren-node",
+      "kind": "record",
+      "description": "Parenthesized expression AST node.",
+      "fields": [
+        {
+          "id": "t",
+          "type": "expression-paren-kind",
+          "required": true,
+          "description": "t field."
+        },
+        {
+          "id": "arg",
+          "type": "expression-node",
+          "required": true,
+          "description": "arg field."
+        }
+      ]
+    },
+    {
+      "id": "expression-node",
+      "kind": "semantic",
+      "description": "Discriminated union of expression AST node records.",
+      "variants": [
+        "expression-number-node",
+        "expression-string-node",
+        "expression-boolean-node",
+        "expression-name-node",
+        "expression-call-node",
+        "expression-unary-node",
+        "expression-binary-node",
+        "expression-paren-node"
+      ]
+    },
+    {
+      "id": "expression-tree-or-undefined",
+      "kind": "semantic",
+      "description": "Expression AST or undefined when a formula variable is not a call.",
+      "variants": [
+        "expression-node",
+        "undefined"
+      ]
+    },
+    {
+      "id": "poly-coefficients",
+      "kind": "record",
+      "description": "Stored orthogonal polynomial call coefficients.",
+      "fields": [
+        {
+          "id": "alpha",
+          "type": "numeric-vector",
+          "required": true,
+          "description": "alpha field."
+        },
+        {
+          "id": "norm2",
+          "type": "numeric-vector",
+          "required": true,
+          "description": "norm2 field."
+        },
+        {
+          "id": "center",
+          "type": "number",
+          "required": true,
+          "description": "center field."
+        },
+        {
+          "id": "scale",
+          "type": "number",
+          "required": true,
+          "description": "scale field."
+        }
+      ]
+    },
+    {
+      "id": "poly-coefficients-vector",
+      "kind": "vector",
+      "description": "Per-column polynomial coefficient records.",
+      "itemType": "poly-coefficients"
+    },
+    {
+      "id": "call-state-poly-kind",
+      "kind": "semantic",
+      "description": "poly() call-state discriminant.",
+      "acceptedValues": [
+        "poly"
+      ]
+    },
+    {
+      "id": "call-state-scale-kind",
+      "kind": "semantic",
+      "description": "scale() call-state discriminant.",
+      "acceptedValues": [
+        "scale"
+      ]
+    },
+    {
+      "id": "call-state-spline-kind",
+      "kind": "semantic",
+      "description": "ns() or bs() call-state discriminant.",
+      "acceptedValues": [
+        "ns",
+        "bs"
+      ]
+    },
+    {
+      "id": "call-state-factor-kind",
+      "kind": "semantic",
+      "description": "factor() call-state discriminant.",
+      "acceptedValues": [
+        "factor"
+      ]
+    },
+    {
+      "id": "number-or-null",
+      "kind": "semantic",
+      "description": "Number or null, used for scale centering values.",
+      "acceptedValues": [
+        "number",
+        "null"
+      ]
+    },
+    {
+      "id": "design-contrast",
+      "kind": "semantic",
+      "description": "Contrast name accepted by the formula model-matrix implementation.",
+      "acceptedValues": [
+        "contr.treatment",
+        "contr.sum",
+        "contr.helmert",
+        "contr.poly"
+      ]
+    },
+    {
+      "id": "call-state-poly",
+      "kind": "record",
+      "description": "Stored state for a poly() call.",
+      "fields": [
+        {
+          "id": "kind",
+          "type": "call-state-poly-kind",
+          "required": true,
+          "description": "kind field."
+        },
+        {
+          "id": "raw",
+          "type": "boolean",
+          "required": true,
+          "description": "raw field."
+        },
+        {
+          "id": "degree",
+          "type": "integer-vector",
+          "required": true,
+          "description": "degree field."
+        },
+        {
+          "id": "coefs",
+          "type": "poly-coefficients-vector",
+          "required": false,
+          "description": "coefs field."
+        }
+      ]
+    },
+    {
+      "id": "call-state-scale",
+      "kind": "record",
+      "description": "Stored state for a scale() call.",
+      "fields": [
+        {
+          "id": "kind",
+          "type": "call-state-scale-kind",
+          "required": true,
+          "description": "kind field."
+        },
+        {
+          "id": "center",
+          "type": "number-or-null",
+          "required": true,
+          "description": "center field."
+        },
+        {
+          "id": "scale",
+          "type": "number-or-null",
+          "required": true,
+          "description": "scale field."
+        },
+        {
+          "id": "origin",
+          "type": "number",
+          "required": false,
+          "description": "origin field."
+        },
+        {
+          "id": "offset",
+          "type": "number",
+          "required": false,
+          "description": "offset field."
+        }
+      ]
+    },
+    {
+      "id": "call-state-spline",
+      "kind": "record",
+      "description": "Stored state for ns() or bs() spline calls.",
+      "fields": [
+        {
+          "id": "kind",
+          "type": "call-state-spline-kind",
+          "required": true,
+          "description": "kind field."
+        },
+        {
+          "id": "knots",
+          "type": "numeric-vector",
+          "required": true,
+          "description": "knots field."
+        },
+        {
+          "id": "boundary",
+          "type": "number-pair",
+          "required": true,
+          "description": "boundary field."
+        },
+        {
+          "id": "degree",
+          "type": "integer",
+          "required": true,
+          "description": "degree field."
+        },
+        {
+          "id": "intercept",
+          "type": "boolean",
+          "required": true,
+          "description": "intercept field."
+        },
+        {
+          "id": "origin",
+          "type": "number",
+          "required": false,
+          "description": "origin field."
+        },
+        {
+          "id": "relKnots",
+          "type": "numeric-vector",
+          "required": false,
+          "description": "relKnots field."
+        },
+        {
+          "id": "relBoundary",
+          "type": "number-pair",
+          "required": false,
+          "description": "relBoundary field."
+        }
+      ]
+    },
+    {
+      "id": "call-state-factor",
+      "kind": "record",
+      "description": "Stored state for a factor() call.",
+      "fields": [
+        {
+          "id": "kind",
+          "type": "call-state-factor-kind",
+          "required": true,
+          "description": "kind field."
+        },
+        {
+          "id": "levels",
+          "type": "string-vector",
+          "required": true,
+          "description": "levels field."
+        },
+        {
+          "id": "given",
+          "type": "boolean",
+          "required": true,
+          "description": "given field."
+        }
+      ]
+    },
+    {
+      "id": "call-state",
+      "kind": "semantic",
+      "description": "Discriminated union of stored formula-call state records.",
+      "variants": [
+        "call-state-poly",
+        "call-state-scale",
+        "call-state-spline",
+        "call-state-factor"
+      ]
+    },
+    {
+      "id": "formula-state-map",
+      "kind": "map",
+      "description": "String-keyed map of call labels to their learned formula call state.",
+      "valueType": "call-state"
+    },
+    {
+      "id": "formula-special-or-undefined",
+      "kind": "semantic",
+      "description": "Special formula marker or undefined.",
+      "variants": [
+        "formula-special",
+        "undefined"
+      ]
+    },
+    {
+      "id": "number-pair",
+      "kind": "vector",
+      "description": "A pair of numeric values.",
+      "itemType": null,
+      "elementType": "number",
+      "length": 2
+    },
+    {
+      "id": "string-vector-map",
+      "kind": "map",
+      "description": "String-keyed map of factor names to their level vectors.",
+      "valueType": "string-vector"
+    },
+    {
+      "id": "design-contrast-map",
+      "kind": "map",
+      "description": "String-keyed map of factor names to their design contrast names.",
+      "valueType": "design-contrast"
+    },
+    {
+      "id": "formula-model-info",
+      "kind": "record",
+      "description": "Stored formula, terms, factor levels, contrasts, and prediction reconstruction metadata.",
+      "fields": [
+        {
+          "id": "rhs",
+          "type": "formula-node",
+          "required": true,
+          "description": "rhs field."
+        },
+        {
+          "id": "intercept",
+          "type": "boolean",
+          "required": true,
+          "description": "intercept field."
+        },
+        {
+          "id": "state",
+          "type": "formula-state-map",
+          "required": true,
+          "description": "state field."
+        },
+        {
+          "id": "xlevels",
+          "type": "string-vector-map",
+          "required": true,
+          "description": "xlevels field."
+        },
+        {
+          "id": "contrasts",
+          "type": "design-contrast-map",
+          "required": false,
+          "description": "contrasts field."
+        },
+        {
+          "id": "colNames",
+          "type": "string-vector",
+          "required": true,
+          "description": "colNames field."
+        },
+        {
+          "id": "offsetColumn",
+          "type": "string",
+          "required": false,
+          "description": "offsetColumn field."
+        },
+        {
+          "id": "data",
+          "type": "data-frame",
+          "required": false,
+          "description": "data field."
+        },
+        {
+          "id": "rows",
+          "type": "integer-vector",
+          "required": false,
+          "description": "rows field."
+        }
       ]
     }
   ]
