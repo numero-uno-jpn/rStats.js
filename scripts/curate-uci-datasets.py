@@ -18,7 +18,7 @@ RETRIEVED_AT = datetime.now(timezone.utc).replace(microsecond=0).isoformat()
 
 SOURCES = [
     {
-        "id": "iris", "uci_id": 53, "name": "Iris",
+        "id": "iris", "uci_id": 53, "slug": "iris", "name": "Iris",
         "doi": "10.24432/C56C76", "rows": 150, "columns": 5,
         "citation": "Fisher, R. A. (1936). Iris [Dataset]. UCI Machine Learning Repository. https://doi.org/10.24432/C56C76",
         "analyses": ["descriptive statistics", "correlation", "one-way ANOVA", "MANOVA", "PCA", "discriminant analysis", "clustering"],
@@ -26,7 +26,7 @@ SOURCES = [
         "transformations": ["Re-serialized the official UCI CSV as UTF-8 comma-separated CSV; column names, observations, and row order are retained."],
     },
     {
-        "id": "wine-quality", "uci_id": 186, "name": "Wine Quality",
+        "id": "wine-quality", "uci_id": 186, "slug": "wine+quality", "name": "Wine Quality",
         "doi": "10.24432/C56S3T", "rows": 6497, "columns": 13,
         "citation": "Cortez, P., Cerdeira, A., Almeida, F., Matos, T., & Reis, J. (2009). Wine Quality [Dataset]. UCI Machine Learning Repository. https://doi.org/10.24432/C56S3T",
         "analyses": ["descriptive statistics", "correlation", "multiple regression", "ordinal regression", "group comparisons", "outlier analysis", "model diagnostics"],
@@ -34,7 +34,7 @@ SOURCES = [
         "transformations": ["Re-serialized the official UCI CSV as UTF-8 comma-separated CSV; the original color column identifies red and white wines. Column names, observations, and row order are retained."],
     },
     {
-        "id": "student-performance", "uci_id": 320, "name": "Student Performance",
+        "id": "student-performance", "uci_id": 320, "slug": "student+performance", "name": "Student Performance",
         "doi": "10.24432/C5TG7T", "rows": 649, "columns": 33,
         "citation": "Cortez, P. (2008). Student Performance [Dataset]. UCI Machine Learning Repository. https://doi.org/10.24432/C5TG7T",
         "analyses": ["descriptive statistics", "multiple regression", "ANOVA", "interaction analysis", "categorical analysis"],
@@ -42,7 +42,7 @@ SOURCES = [
         "transformations": ["Re-serialized the official UCI data.csv as UTF-8 comma-separated CSV; column names, observations, and row order are retained. This UCI download is the 649-row Portuguese-course table."],
     },
     {
-        "id": "bank-marketing", "uci_id": 222, "name": "Bank Marketing",
+        "id": "bank-marketing", "uci_id": 222, "slug": "bank+marketing", "name": "Bank Marketing",
         "doi": "10.24432/C5K306", "rows": 45211, "columns": 17,
         "citation": "Moro, S., Rita, P., & Cortez, P. (2014). Bank Marketing [Dataset]. UCI Machine Learning Repository. https://doi.org/10.24432/C5K306",
         "analyses": ["frequency tables", "chi-square tests", "logistic regression", "ROC/AUC", "class-imbalance analysis"],
@@ -80,7 +80,7 @@ def write_csv(path: Path, header: list[str], rows: list[list[str]]) -> None:
 
 catalog = []
 for source in SOURCES:
-    source_url = f"https://archive.ics.uci.edu/dataset/{source['uci_id']}"
+    source_url = f"https://archive.ics.uci.edu/dataset/{source['uci_id']}/{source['slug']}"
     download_url = f"https://archive.ics.uci.edu/static/public/{source['uci_id']}/data.csv"
     raw = fetch(source)
     source_hash = sha256(raw)
