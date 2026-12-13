@@ -105,6 +105,14 @@ for (const expression of invalidExamples) {
   if (accepted) throw new Error(\`constraint parser accepted invalid expression: \${expression}\`);
 }
 for (const expression of [
+  "unknown > 0",
+  "allFinite(unknown)",
+]) {
+  let accepted = false;
+  try { validateConstraintExpression(expression); accepted = true; } catch {}
+  if (accepted) throw new Error(`constraint parser accepted unknown identifier: ${expression}`);
+}
+for (const expression of [
   "value >= 0",
   "value > -1.25e-3",
   "isFinite(value) and value > 0",
@@ -112,6 +120,15 @@ for (const expression of [
   "allNonNegativeFinite(value)",
   'family == "binomial" or family == "poisson"',
 ]) parseExpression(expression);
+
+function validateConstraintExpression(source) {
+  parseExpression(source);
+  const allowed = new Set(["value", "family", "link", "true", "false", "null", ...allowedPredicates]);
+  const identifiers = tokenize(source).filter((token) => /^[A-Za-z_][A-Za-z0-9_]*$/.test(token));
+  for (const identifier of identifiers) {
+    if (!allowed.has(identifier)) throw new Error(`identifier "${identifier}" is not allowed in a constraint`);
+  }
+}
 
 function validateInterfaceCondition(source, overloadIds) {
   parseExpression(source);
@@ -178,7 +195,7 @@ for (const entry of catalog.catalog ?? []) {
     checked += 1;
     try {
       if (typeof constraint.expression !== "string") throw new Error("expression must be a string");
-      parseExpression(constraint.expression);
+      validateConstraintExpression(constraint.expression);
     } catch (error) {
       failures += 1;
       console.error(
