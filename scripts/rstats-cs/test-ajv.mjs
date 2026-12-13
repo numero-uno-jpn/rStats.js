@@ -117,7 +117,7 @@ try {
       const emptyRecordFields = JSON.parse(await readFile(validData, "utf8"));
       emptyRecordFields.types.find((type) => type.id === "p-adjust-options").fields = [];
       const emptyRecordFieldsPath = join(temporaryDirectory, "common-types.empty-record-fields.json");
-      await writeFile(emptyRecordFieldsPath, JSON.stringify(emptyRecordFields, null, 2) + "\\n");
+      await writeFile(emptyRecordFieldsPath, JSON.stringify(emptyRecordFields, null, 2) + "\n");
       const emptyRecordFieldsResult = validate(schema, emptyRecordFieldsPath);
       if (emptyRecordFieldsResult.status === 0) {
         failures += 1;
@@ -129,7 +129,7 @@ try {
       const missingRecordFieldType = JSON.parse(await readFile(validData, "utf8"));
       delete missingRecordFieldType.types.find((type) => type.id === "p-adjust-options").fields[0].type;
       const missingRecordFieldTypePath = join(temporaryDirectory, "common-types.missing-record-field-type.json");
-      await writeFile(missingRecordFieldTypePath, JSON.stringify(missingRecordFieldType, null, 2) + "\\n");
+      await writeFile(missingRecordFieldTypePath, JSON.stringify(missingRecordFieldType, null, 2) + "\n");
       const missingRecordFieldTypeResult = validate(schema, missingRecordFieldTypePath);
       if (missingRecordFieldTypeResult.status === 0) {
         failures += 1;
@@ -141,7 +141,7 @@ try {
       const invalidRecordField = JSON.parse(await readFile(validData, "utf8"));
       invalidRecordField.types.find((type) => type.id === "p-adjust-options").fields[0].required = "no";
       const invalidRecordFieldPath = join(temporaryDirectory, "common-types.invalid-record-field.json");
-      await writeFile(invalidRecordFieldPath, JSON.stringify(invalidRecordField, null, 2) + "\\n");
+      await writeFile(invalidRecordFieldPath, JSON.stringify(invalidRecordField, null, 2) + "\n");
       const invalidRecordFieldResult = validate(schema, invalidRecordFieldPath);
       if (invalidRecordFieldResult.status === 0) {
         failures += 1;
@@ -153,7 +153,7 @@ try {
       const misplacedFields = JSON.parse(await readFile(validData, "utf8"));
       misplacedFields.types.find((type) => type.id === "number").fields = [{ id: "x", type: "number", required: true }];
       const misplacedFieldsPath = join(temporaryDirectory, "common-types.misplaced-fields.json");
-      await writeFile(misplacedFieldsPath, JSON.stringify(misplacedFields, null, 2) + "\\n");
+      await writeFile(misplacedFieldsPath, JSON.stringify(misplacedFields, null, 2) + "\n");
       const misplacedFieldsResult = validate(schema, misplacedFieldsPath);
       if (misplacedFieldsResult.status === 0) {
         failures += 1;
@@ -249,6 +249,18 @@ try {
         console.error("FAIL function: schema accepted a non-boolean option required flag");
       } else {
         console.log("PASS function: rejects invalid option required-flag types");
+      }
+
+      const invalidOverloadResultType = JSON.parse(await readFile(validData, "utf8"));
+      invalidOverloadResultType.contract.overloads[0].resultType = 42;
+      const invalidOverloadResultTypePath = join(temporaryDirectory, "function.invalid-overload-result-type.json");
+      await writeFile(invalidOverloadResultTypePath, JSON.stringify(invalidOverloadResultType, null, 2) + "\n");
+      const invalidOverloadResultTypeResult = validate(schema, invalidOverloadResultTypePath);
+      if (invalidOverloadResultTypeResult.status === 0) {
+        failures += 1;
+        console.error("FAIL function: schema accepted a non-string overload resultType");
+      } else {
+        console.log("PASS function: rejects non-string overload resultType");
       }
 
       const invalidAcceptedValue = JSON.parse(await readFile(validData, "utf8"));
