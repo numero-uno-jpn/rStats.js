@@ -473,6 +473,18 @@
           "items": {
             "type": "string"
           }
+        },
+        "options": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/option"
+          }
+        },
+        "allowedValuesBy": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "array"
+          }
         }
       }
     },
