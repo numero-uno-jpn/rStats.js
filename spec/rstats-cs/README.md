@@ -12,7 +12,7 @@ This directory contains the language-neutral public contracts for rStats functio
 ## Layout
 
 - `catalog.json`: index of function specifications.
-- `common-types.json`: registry of language-neutral type IDs referenced by contracts. Vector and matrix definitions declare a scalar `elementType`; fixed-length vectors may declare `length`. Record definitions may declare typed, required/optional `fields`. Semantic types may declare `acceptedValues` for finite string domains and a `variants` list of referenced common type IDs when their alternatives are structurally expressible; prose remains authoritative for alternatives involving literals, omission, or function-specific conditions.
+- `common-types.json`: registry of language-neutral type IDs referenced by contracts. Numeric/string/boolean vectors and matrices declare a scalar `elementType`; vectors of records or semantic values declare an `itemType`; string-keyed maps declare a `valueType`. Fixed-length vectors may declare `length`. Records may contain typed, required/optional fields and may be recursive for syntax trees; semantic variant cycles are rejected. Semantic types may declare `acceptedValues` for finite string domains and a `variants` list of referenced common type IDs when their alternatives are structurally expressible; prose remains authoritative for alternatives involving literals, omission, or function-specific conditions.
 - `schema/`: JSON Schema definitions for catalogues, function contracts, and shared types.
 - `functions/`: one JSON file per function contract.
 
@@ -27,7 +27,7 @@ npm run spec:validate
 Validation combines five checks:
 
 1. **Bootstrap invariants** — catalogue/file consistency, unique function and overload IDs, required
-   sections, contiguous argument positions, nested option IDs, prerequisite argument references, primitive default types, and default membership in accepted-value sets (all option definitions use the canonical `options` array), function-name consistency, shared-type references (including scalar element types, fixed vector lengths, record field types, option-descriptor alignment with shared record fields, and acyclic variant/field references), interface-control references, and equality between UI choices and option accepted-value lists. Verification references are checked for category, existence, regular-file status, and repository containment.
+   sections, contiguous argument positions, nested option IDs, prerequisite argument references, primitive default types, and default membership in accepted-value sets (all option definitions use the canonical `options` array), function-name consistency, shared-type references (including scalar element types, vector item types, map value types, fixed vector lengths, record field types, option-descriptor alignment with shared record fields, and acyclic semantic variant references), interface-control references, and equality between UI choices and option accepted-value lists. Verification references are checked for category, existence, regular-file status, and repository containment.
 2. **JSON Schema** — Ajv CLI `5.0.0`, explicitly configured for Draft 2020-12, validates the catalogue,
    shared-type registry, and every function contract. The schema constrains option metadata, accepted
    value strings, and error/warning condition objects.
