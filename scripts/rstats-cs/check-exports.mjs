@@ -105,6 +105,73 @@ function isOptionalParameter(parameter) {
   );
 }
 
+
+function optionContractEntries(argument) {
+  if (Array.isArray(argument.options)) return argument.options;
+  if (argument.properties && typeof argument.properties === "object") {
+    return Object.entries(argument.properties).map(([id, value]) => ({ id, ...value }));
+  }
+  return [];
+}
+
+function optionTypeCategory(type) {
+  const flags = type.flags;
+  if ((flags & ts.TypeFlags.BooleanLike) !== 0) return "boolean";
+  if ((flags & ts.TypeFlags.NumberLike) !== 0) return "number";
+  if ((flags & ts.TypeFlags.StringLike) !== 0) return "string";
+  if ((flags & ts.TypeFlags.Union) !== 0) {
+    const categories = new Set(type.types.map(optionTypeCategory).filter(Boolean));
+    return categories.size === 1 ? [...categories][0] : null;
+  }
+  return null;
+}
+
+function checkOptionProperties(parameter, argument, context) {
+  const expected = optionContractEntries(argument);
+  if (expected.length === 0) return 0;
+  const declaration = parameter.valueDeclaration ?? parameter.declarations?.[0];
+  if (!declaration) return 0;
+  const optionType = checker.getTypeOfSymbolAtLocation(parameter, declaration);
+  const actualProperties = checker.getPropertiesOfType(optionType);
+  const actualByName = new Map(actualProperties.map((property) => [property.getName(), property]));
+  let count = 0;
+
+  for (const option of expected) {
+    const actual = actualByName.get(option.id);
+    if (!actual) {
+      count += 1;
+      console.error(\`FAIL \${context}: option "\${option.id}" is absent from the TypeScript options type\`);
+      continue;
+    }
+    const actualDeclaration = actual.valueDeclaration ?? actual.declarations?.[0];
+    const actualRequired = (actual.flags & ts.SymbolFlags.Optional) === 0;
+    if (actualRequired !== option.required) {
+      count += 1;
+      console.error(
+        \`FAIL \${context}: option "\${option.id}" requiredness differs (spec: \${option.required}; TypeScript: \${actualRequired})\`,
+      );
+    }
+    const actualType = checker.getTypeOfSymbolAtLocation(actual, actualDeclaration ?? declaration);
+    const category = optionTypeCategory(actualType);
+    const expectedCategory = option.type === "integer" ? "number" : option.type;
+    if (["number", "boolean", "string"].includes(expectedCategory) && category && category !== expectedCategory) {
+      count += 1;
+      console.error(
+        \`FAIL \${context}: option "\${option.id}" type differs (spec: \${option.type}; TypeScript category: \${category})\`,
+      );
+    }
+  }
+
+  const expectedNames = new Set(expected.map((option) => option.id));
+  for (const actual of actualProperties) {
+    if (!expectedNames.has(actual.getName())) {
+      count += 1;
+      console.error(\`FAIL \${context}: TypeScript options type has undocumented option "\${actual.getName()}"\`);
+    }
+  }
+  return count;
+}
+
 let failures = 0;
 for (const entry of catalog.catalog ?? []) {
   const specPath = resolve(root, "spec/rstats-cs", entry.spec);
@@ -151,6 +218,13 @@ for (const entry of catalog.catalog ?? []) {
         functionFailures += 1;
         console.error(
           `FAIL ${entry.id}/${overloads[index].id}: argument ${actualPosition} differs (spec: ${argument.id}, required=${argument.required}; TypeScript: ${actualName}, required=${actualRequired})`,
+        );
+      }
+      if (argument.id === "options") {
+        functionFailures += checkOptionProperties(
+          parameter,
+          argument,
+          `${entry.id}/${overloads[index].id}`,
         );
       }
     }
