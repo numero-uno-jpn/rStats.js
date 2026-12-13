@@ -861,3 +861,17 @@ bootstrap validator は argument / option descriptor の default について、
 ### A.40 error condition kind の列挙制約
 
 function schema の error condition `kind` を `Error`、`TypeError`、`RangeError`、`SyntaxError` に限定した。現行3仕様の宣言値を確認したうえで、未知の例外クラス名が typo や架空の runtime error として紛れ込まないようにする。Ajv 回帰プローブに未対応の kind を拒否するケースを追加した。
+
+
+### A.41 既存テスト・fixture・R oracle への追跡可能性
+
+各関数仕様に任意の `verification` セクションを設け、既存のテスト、fixture、R oracle
+スクリプトへの repository-relative path を記録した。初期3仕様について、tTest は
+`test/ttest.test.ts`・`test/fixtures/tTest.json`・`oracle/ttest.R`、dnorm は
+`test/dist.test.ts` と退化境界テスト・`test/fixtures/dnorm.json`・既存 DPQ oracle、
+GLM は `test/glm.test.ts`・`test/fixtures/glm.json`・通常および退化ケースの oracle
+を関連付けた。
+
+bootstrap validator は参照先の実在、repository root containment、カテゴリ内重複を検査する。
+これらは既存資産への索引であり、未確認のテストカバレッジや数値期待値を新設・推測しない。
+統計計算の実行やテスト実行は行っていない。
