@@ -330,7 +330,7 @@ for (const entry of catalog.catalog ?? []) {
     failures += functionFailures;
   } else {
     console.log(
-      `PASS ${entry.id}: ${entry.name} from ${found.subpath}; ${signatures.length} overload(s), argument names/order/optionality match`,
+      `PASS ${entry.id}: ${entry.name} from ${found.subpath}; ${signatures.length} overload(s), arguments/options/results checked`,
     );
   }
 }
