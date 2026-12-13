@@ -849,3 +849,7 @@ function schema の `acceptedValues`、`acceptedTypes`、interface control の `
 TypeScript checker に、共通型 ID が明確な vector / matrix の構造照合を追加した。数値・整数・文字列・boolean vector は配列/tuple の要素型を確認し、数値 vector では JavaScript numeric typed arrays も許容する。matrix と integer-matrix は二次元配列の行要素型を確認する。これにより GLM の係数・予測値・警告・formula metadata、tTest の信頼区間、GLM の `usedRows` などの形状を静的に照合する。
 
 整数 vector/matrix は TypeScript 上では number 配列として表現されるため、整数値であること自体は保証しない。意味的な型や特殊な container、scalar/vector union は引き続き自動推測しない。計算や値の検査は行わない。
+
+### A.38 public entry point mapping の fail-closed 化
+
+package.json の各 public export（`./package.json` を除く）について、型宣言 target から `src` の entry point を導出できない場合や、TypeScript Program に source file / module symbol が存在しない場合は checker を即時失敗させる。従来のように該当 entry point を黙って skip し、別の export から関数が見つかったことで検査を通過することを防ぐ。
