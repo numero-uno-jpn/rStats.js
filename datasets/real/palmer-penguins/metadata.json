@@ -1,0 +1,87 @@
+{
+  "id": "palmer-penguins",
+  "name": "Palmer Archipelago penguins (simplified)",
+  "description": "Measurements of adult penguins from three species observed on islands in the Palmer Archipelago, Antarctica.",
+  "origin": {
+    "type": "real",
+    "provider": "Palmer Station Antarctica LTER and Kristen B. Gorman",
+    "package": "palmerpenguins",
+    "citation": "Horst AM, Hill AP, Gorman KB (2020). palmerpenguins: Palmer Archipelago (Antarctica) penguin data. doi:10.5281/zenodo.3960218.",
+    "sourceRepository": "https://github.com/allisonhorst/palmerpenguins",
+    "sourceCommit": "8957207b78d6ccd1b4654a9dd9c9041b657478ab",
+    "sourceFile": "inst/extdata/penguins.csv"
+  },
+  "license": {
+    "spdx": "CC0-1.0",
+    "url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "commercialUse": true,
+    "redistribution": true,
+    "attributionRequired": false,
+    "evidence": "Upstream README states data are available under CC0 in accordance with Palmer Station LTER and LTER data policies; upstream LICENSE.md contains CC0 1.0 legal code."
+  },
+  "dimensions": {
+    "rows": 344,
+    "columns": 8
+  },
+  "missingValues": "Missing values are represented by NA; do not silently convert them to zero.",
+  "variables": [
+    {
+      "name": "species",
+      "type": "categorical",
+      "description": "Species: Adelie, Chinstrap, Gentoo"
+    },
+    {
+      "name": "island",
+      "type": "categorical",
+      "description": "Island: Biscoe, Dream, Torgersen"
+    },
+    {
+      "name": "bill_length_mm",
+      "type": "numeric",
+      "unit": "mm",
+      "description": "Bill length"
+    },
+    {
+      "name": "bill_depth_mm",
+      "type": "numeric",
+      "unit": "mm",
+      "description": "Bill depth"
+    },
+    {
+      "name": "flipper_length_mm",
+      "type": "numeric",
+      "unit": "mm",
+      "description": "Flipper length"
+    },
+    {
+      "name": "body_mass_g",
+      "type": "numeric",
+      "unit": "g",
+      "description": "Body mass"
+    },
+    {
+      "name": "sex",
+      "type": "categorical",
+      "description": "Recorded sex; some values missing"
+    },
+    {
+      "name": "year",
+      "type": "integer",
+      "description": "Year of egg date"
+    }
+  ],
+  "recommendedAnalyses": [
+    "descriptive and grouped summaries",
+    "missing-data summaries",
+    "correlation",
+    "two-sample comparisons and one-way ANOVA",
+    "linear regression",
+    "PCA and clustering using four measurement variables"
+  ],
+  "caveats": [
+    "Observational ecological data, not a randomized experiment.",
+    "Species and island are not independently randomized; avoid causal interpretations.",
+    "Group structure may matter for inferential analyses.",
+    "Simplified table renames bill measurements; consult upstream documentation for raw data and processing."
+  ]
+}
