@@ -191,7 +191,7 @@ try {
       const invalidVerification = JSON.parse(await readFile(validData, "utf8"));
       invalidVerification.verification = { tests: "test/ttest.test.ts" };
       const invalidVerificationPath = join(temporaryDirectory, "function.invalid-verification.json");
-      await writeFile(invalidVerificationPath, JSON.stringify(invalidVerification, null, 2) + "\\n");
+      await writeFile(invalidVerificationPath, JSON.stringify(invalidVerification, null, 2) + "\n");
       const invalidVerificationResult = validate(schema, invalidVerificationPath);
       if (invalidVerificationResult.status === 0) {
         failures += 1;
@@ -203,7 +203,7 @@ try {
       const duplicateVerification = JSON.parse(await readFile(validData, "utf8"));
       duplicateVerification.verification = { tests: ["test/ttest.test.ts", "test/ttest.test.ts"] };
       const duplicateVerificationPath = join(temporaryDirectory, "function.duplicate-verification.json");
-      await writeFile(duplicateVerificationPath, JSON.stringify(duplicateVerification, null, 2) + "\\n");
+      await writeFile(duplicateVerificationPath, JSON.stringify(duplicateVerification, null, 2) + "\n");
       const duplicateVerificationResult = validate(schema, duplicateVerificationPath);
       if (duplicateVerificationResult.status === 0) {
         failures += 1;
@@ -215,7 +215,7 @@ try {
       const unknownVerificationCategory = JSON.parse(await readFile(validData, "utf8"));
       unknownVerificationCategory.verification = { examples: ["test/ttest.test.ts"] };
       const unknownVerificationPath = join(temporaryDirectory, "function.unknown-verification-category.json");
-      await writeFile(unknownVerificationPath, JSON.stringify(unknownVerificationCategory, null, 2) + "\\n");
+      await writeFile(unknownVerificationPath, JSON.stringify(unknownVerificationCategory, null, 2) + "\n");
       const unknownVerificationResult = validate(schema, unknownVerificationPath);
       if (unknownVerificationResult.status === 0) {
         failures += 1;
