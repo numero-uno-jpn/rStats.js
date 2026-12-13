@@ -243,6 +243,79 @@ function checkOptionProperties(parameter, argument, context) {
   return count;
 }
 
+function literalValue(expression) {
+  if (ts.isStringLiteral(expression) || ts.isNoSubstitutionTemplateLiteral(expression)) return expression.text;
+  if (ts.isNumericLiteral(expression)) return Number(expression.text.replaceAll("_", ""));
+  if (expression.kind === ts.SyntaxKind.TrueKeyword) return true;
+  if (expression.kind === ts.SyntaxKind.FalseKeyword) return false;
+  if (expression.kind === ts.SyntaxKind.NullKeyword) return null;
+  if (ts.isPrefixUnaryExpression(expression) &&
+      (expression.operator === ts.SyntaxKind.MinusToken || expression.operator === ts.SyntaxKind.PlusToken) &&
+      ts.isNumericLiteral(expression.operand)) {
+    const value = Number(expression.operand.text.replaceAll("_", ""));
+    return expression.operator === ts.SyntaxKind.MinusToken ? -value : value;
+  }
+  return undefined;
+}
+
+function collectDirectOptionDefaults(implementationDeclaration) {
+  const defaults = new Map();
+  const ambiguous = new Set();
+  const add = (name, value) => {
+    if (value === undefined) return;
+    if (defaults.has(name) && !Object.is(defaults.get(name), value)) {
+      defaults.delete(name);
+      ambiguous.add(name);
+    } else if (!ambiguous.has(name)) {
+      defaults.set(name, value);
+    }
+  };
+  const body = implementationDeclaration?.body;
+  if (!body) return defaults;
+  const visit = (node) => {
+    if (node !== body && ts.isFunctionDeclaration(node)) return;
+    if (ts.isVariableDeclaration(node) && ts.isObjectBindingPattern(node.name) &&
+        node.initializer && ts.isIdentifier(node.initializer) && node.initializer.text === "options") {
+      for (const element of node.name.elements) {
+        if (element.dotDotDotToken || !element.initializer) continue;
+        const key = element.propertyName ?? element.name;
+        if (!ts.isIdentifier(key) && !ts.isStringLiteral(key)) continue;
+        add(key.text, literalValue(element.initializer));
+      }
+    }
+    if (ts.isBinaryExpression(node) && node.operatorToken.kind === ts.SyntaxKind.QuestionQuestionToken) {
+      const left = node.left;
+      if (ts.isPropertyAccessExpression(left) &&
+          ts.isIdentifier(left.expression) && left.expression.text === "options") {
+        add(left.name.text, literalValue(node.right));
+      } else if (ts.isElementAccessExpression(left) &&
+                 ts.isIdentifier(left.expression) && left.expression.text === "options" &&
+                 left.argumentExpression && (ts.isStringLiteral(left.argumentExpression) || ts.isNumericLiteral(left.argumentExpression))) {
+        add(left.argumentExpression.text, literalValue(node.right));
+      }
+    }
+    ts.forEachChild(node, visit);
+  };
+  visit(body);
+  return defaults;
+}
+
+function checkOptionDefaults(defaults, argument, context) {
+  let count = 0;
+  for (const option of optionContractEntries(argument)) {
+    if (!defaults.has(option.id)) continue; // Defaults supplied through helpers or computed expressions are not inferred.
+    const actual = defaults.get(option.id);
+    if (!Object.hasOwn(option, "default")) {
+      count += 1;
+      console.error(\`FAIL \${context}: TypeScript supplies a literal default for option "\${option.id}" but the contract omits it\`);
+    } else if (!Object.is(option.default, actual)) {
+      count += 1;
+      console.error(\`FAIL \${context}: option "\${option.id}" default differs (spec: \${JSON.stringify(option.default)}; TypeScript: \${JSON.stringify(actual)})\`);
+    }
+  }
+  return count;
+}
+
 function checkResultFields(signature, resultSpec, context, overloadId) {
   const expected = resultSpec?.fields ?? [];
   if (expected.length === 0) return 0;
@@ -329,6 +402,8 @@ for (const entry of catalog.catalog ?? []) {
   }
 
   const signatures = getCallSignatures(found.symbol);
+  const implementationDeclaration = resolvedImplementationExport?.declarations?.find((declaration) => ts.isFunctionDeclaration(declaration) && declaration.body);
+  const directOptionDefaults = collectDirectOptionDefaults(implementationDeclaration);
   const overloads = spec.contract?.overloads ?? [];
   if (signatures.length !== overloads.length) {
     functionFailures += 1;
@@ -365,6 +440,7 @@ for (const entry of catalog.catalog ?? []) {
         );
       }
       if (argument.id === "options") {
+        functionFailures += checkOptionDefaults(directOptionDefaults, argument, `${entry.id}/${overloads[index].id}`);
         functionFailures += checkOptionProperties(
           parameter,
           argument,
