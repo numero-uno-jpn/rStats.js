@@ -1110,3 +1110,8 @@ semantic union の shape 照合で、ある variant が静的に判定不能で�
 bootstrap mutation suite に function spec 側の mutation を追加した。pAdjust の method option について、shared record field と異なる type、requiredness、acceptedValues を与えた場合に validator が拒否することを検査する。テストごとに元の spec JSON を保存し、成功・失敗にかかわらず finally で復元するため、一時 repository 内の canonical spec は汚染されない。
 
 これにより common-types 側の不正値だけでなく、function contract 側の二重記述が drift した場合も回帰テストできる。
+### A.77 mutation test 間の fixture isolation 修正
+
+shared registry の mutation tests が最後の mutation 状態を残したまま function spec の mutation tests に進まないよう、spec 側のテスト群の直前に canonical registry を復元するようにした。これにより acceptedValues mismatch の検査が registry mutation の残骸によって偶然通過する false positive を防ぐ。
+
+各 spec mutation 自体も元ファイルを finally で復元する。
