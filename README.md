@@ -435,4 +435,6 @@ MIT. Numerical kernels are ported from SciPy's xsf, scipy.stats and C translatio
 
 ## Sample datasets
 
-The repository includes a small, separately licensed dataset collection for trying rStats.js. See the [dataset catalog](docs/datasets.md) and [collection policy](datasets/README.md). Dataset files have their own licenses; the repository's MIT license does not automatically apply to them.
+> **Licensing notice:** The repository's MIT license covers the rStats.js software only. It does not automatically apply to the dataset files. Each dataset has its own license and provenance; use and redistribute each dataset only under its own terms. See the [dataset collection policy](datasets/README.md) and [catalog](docs/datasets.md).
+
+The repository includes sample datasets for trying rStats.js. Dataset files are licensed separately from the library source.
