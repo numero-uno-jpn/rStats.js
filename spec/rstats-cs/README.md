@@ -80,6 +80,7 @@ constraints.
 The experimental catalogue currently contains three drafts:
 
 - `tTest`: two overloads; hypothesis-test options and test-result fields.
+- `pAdjust`: multiple-comparison p-value adjustment methods, method aliases, NaN preservation, and comparison-count boundaries.
 - `dnorm`: vectorized scalar/array input, output-shape preservation, and degenerate standard-deviation behavior.
 - `glm`: formula/data-frame and matrix interfaces, family/link selection, nested options, missing-row actions,
   convergence controls, warnings, and formula-only result fields.
