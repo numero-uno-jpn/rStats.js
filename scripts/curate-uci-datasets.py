@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 import csv
-import hashlib
+import hashlib  # source and distribution integrity digests
 import io
 import json
 import urllib.request
