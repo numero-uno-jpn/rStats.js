@@ -114,7 +114,9 @@ try {
     const records = recordDefinitionsFor(typeId).filter((type) => Array.isArray(type.fields));
     if (records.length === 0) return;
     for (const option of options ?? []) {
-      const candidates = records.flatMap((record) => record.fields.filter((field) => field.id === option.id));
+      const candidates = records.flatMap((record) => record.fields.filter((field) =>
+        field && typeof field === "object" && field.id === option.id,
+      ));
       if (candidates.length === 0) {
         fail(`${context}: option "${option.id}" is not declared by shared record type "${typeId}"`);
         continue;
@@ -149,8 +151,11 @@ try {
       } else {
         const fieldIds = new Set();
         for (const field of type.fields) {
-          if (!field.id || !field.type || typeof field.required !== "boolean") {
-            fail(`shared record type "${type.id}" has a field missing id, type, or required`);
+          if (!field || typeof field !== "object" || Array.isArray(field) ||
+              typeof field.id !== "string" || field.id.length === 0 ||
+              typeof field.type !== "string" || field.type.length === 0 ||
+              typeof field.required !== "boolean") {
+            fail(`shared record type "${type.id}" has a malformed field descriptor`);
             continue;
           }
           if (fieldIds.has(field.id)) fail(`shared record type "${type.id}" has duplicate field ID: ${field.id}`);
