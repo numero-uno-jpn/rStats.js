@@ -371,7 +371,8 @@
       "test/fixtures/tTest.json"
     ],
     "oracle": [
-      "oracle/ttest.R"
+      "oracle/ttest.R",
+      "oracle/_htest.R"
     ]
   }
 }
