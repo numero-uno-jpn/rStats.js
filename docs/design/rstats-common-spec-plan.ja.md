@@ -1196,3 +1196,10 @@ t-test / binomial / Shapiro-Wilk の result records と GLM formula / matrix ove
 記述統計の仕様範囲をさらに拡張し、`prod`、`cumsum`、`diff` を追加した。`prod` は空積・NaN除去・ゼロと無限大の組合せ、`cumsum` は累積出力とNaN以降の伝播、`diff` はlag / differences の既定値・正整数制約・出力長を記述した。
 
 `diff-options` を共通型 registry に追加し、3関数を catalog に登録した。記述統計の仕様は合計9関数、全カタログは15関数となった。すべて draft のままであり、実行検証は依然として保留している。
+
+
+### A.92 標本分位点の仕様追加
+
+記述統計の中でも統計的な定義の選択が結果に影響する `quantile` を追加した。Hyndman–Fan の9種類の定義、type 7 の既定値、scalar probability と probability vector の2 overload、既定確率ベクトル、確率の端点許容誤差、NaN 除去と空標本の挙動を仕様化した。
+
+共通型 `quantile-options` を追加し、overload 別 resultType を使って scalar / vector の戻り値差を表現した。catalog と README を更新し、draft は合計16関数となった。実行検証は行っていない。
