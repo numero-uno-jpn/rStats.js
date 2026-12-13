@@ -85,11 +85,7 @@ function isOptionalParameter(parameter) {
 
 
 function optionContractEntries(argument) {
-  if (Array.isArray(argument.options)) return argument.options;
-  if (argument.properties && typeof argument.properties === "object") {
-    return Object.entries(argument.properties).map(([id, value]) => ({ id, ...value }));
-  }
-  return [];
+  return Array.isArray(argument.options) ? argument.options : [];
 }
 
 function optionTypeCategory(type) {
