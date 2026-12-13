@@ -111,6 +111,59 @@ function stringLiteralSet(type) {
   return values.size > 0 ? values : null;
 }
 
+const vectorElementCategories = new Map([
+  ["numeric-vector", "number"],
+  ["integer-vector", "number"],
+  ["string-vector", "string"],
+  ["boolean-vector", "boolean"],
+  ["sample-vector", "number"],
+]);
+const matrixElementCategories = new Map([
+  ["matrix", "number"],
+  ["integer-matrix", "number"],
+]);
+const numericTypedArrayNames = new Set([
+  "Int8Array", "Uint8Array", "Uint8ClampedArray", "Int16Array", "Uint16Array",
+  "Int32Array", "Uint32Array", "Float32Array", "Float64Array",
+]);
+
+function arrayElementCategories(type) {
+  if (!checker.isArrayType(type) && !checker.isTupleType(type)) return null;
+  const elements = checker.getTypeArguments(type);
+  if (elements.length === 0) return null;
+  return elements.map(optionTypeCategory);
+}
+
+function vectorMemberMatches(type, expectedCategory) {
+  const categories = arrayElementCategories(type);
+  if (categories) return categories.every((category) => category === expectedCategory);
+  const symbolName = type.getSymbol()?.getName() ?? type.aliasSymbol?.getName();
+  return expectedCategory === "number" && numericTypedArrayNames.has(symbolName);
+}
+
+function matrixMemberMatches(type, expectedCategory) {
+  if (!checker.isArrayType(type)) return false;
+  const rowType = checker.getTypeArguments(type)[0];
+  return Boolean(rowType && vectorMemberMatches(rowType, expectedCategory));
+}
+
+function checkDeclaredShape(type, typeId, context) {
+  const vectorCategory = vectorElementCategories.get(typeId);
+  const matrixCategory = matrixElementCategories.get(typeId);
+  if (!vectorCategory && !matrixCategory) return 0;
+  const constituents = (type.flags & ts.TypeFlags.Union) !== 0
+    ? type.types.filter((member) => (member.flags & (ts.TypeFlags.Undefined | ts.TypeFlags.Null | ts.TypeFlags.Void)) === 0)
+    : [type];
+  const matches = constituents.length > 0 && constituents.every((member) =>
+    vectorCategory
+      ? vectorMemberMatches(member, vectorCategory)
+      : matrixMemberMatches(member, matrixCategory),
+  );
+  if (matches) return 0;
+  console.error(\`FAIL \${context}: TypeScript shape does not match contract type "\${typeId}"\`);
+  return 1;
+}
+
 function checkOptionObjectType(optionType, expected, context) {
   const constituents = (optionType.flags & ts.TypeFlags.Union) !== 0 ? optionType.types : [optionType];
   const objectTypes = constituents.filter((type) => (type.flags & ts.TypeFlags.Object) !== 0);
@@ -142,6 +195,7 @@ function checkOptionObjectType(optionType, expected, context) {
       count += 1;
       console.error(\`FAIL \${context}: nested option "\${option.id}" type differs (spec: \${option.type}; TypeScript: \${category})\`);
     }
+    count += checkDeclaredShape(actualType, option.type, \`\${context}.\${option.id}\`);
     if (Array.isArray(option.acceptedValues)) {
       const literalValues = stringLiteralSet(actualType);
       if (literalValues) {
@@ -209,6 +263,7 @@ function checkOptionProperties(parameter, argument, context) {
         \`FAIL \${context}: option "\${option.id}" type differs (spec: \${option.type}; TypeScript category: \${category})\`,
       );
     }
+    count += checkDeclaredShape(actualType, option.type, \`\${context}.\${option.id}\`);
     if (Array.isArray(option.acceptedValues)) {
       const literalValues = stringLiteralSet(actualType);
       if (literalValues) {
@@ -358,6 +413,11 @@ function checkResultFields(signature, resultSpec, context, overloadId) {
           \`FAIL \${context}: result field "\${field.id}" type differs (spec: \${field.type}; TypeScript: \${[...new Set(categories)].join("/")})\`,
         );
       }
+    }
+    for (const property of matches) {
+      const declaration = property.valueDeclaration ?? property.declarations?.[0];
+      const actualType = checker.getTypeOfSymbolAtLocation(property, declaration ?? signature.declaration);
+      count += checkDeclaredShape(actualType, field.type, \`\${context}.\${field.id}\`);
     }
   }
   return count;
