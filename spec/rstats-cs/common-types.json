@@ -2641,6 +2641,47 @@
           "description": "Frequency shared by the returned modes; NaN when no value repeats."
         }
       ]
+    },
+    {
+      "id": "cor-method",
+      "kind": "semantic",
+      "description": "Association measure used by covariance and correlation functions.",
+      "acceptedValues": [
+        "pearson",
+        "kendall",
+        "spearman"
+      ]
+    },
+    {
+      "id": "cor-use",
+      "kind": "semantic",
+      "description": "Missing-observation policy for covariance and correlation.",
+      "acceptedValues": [
+        "everything",
+        "all.obs",
+        "complete.obs",
+        "na.or.complete",
+        "pairwise.complete.obs"
+      ]
+    },
+    {
+      "id": "cor-options",
+      "kind": "record",
+      "description": "Options shared by covariance and correlation.",
+      "fields": [
+        {
+          "id": "method",
+          "type": "cor-method",
+          "required": false,
+          "description": "Pearson, Kendall, or Spearman method; unambiguous prefixes are accepted."
+        },
+        {
+          "id": "use",
+          "type": "cor-use",
+          "required": false,
+          "description": "Policy for missing observations; unambiguous prefixes are accepted."
+        }
+      ]
     }
   ]
 }
