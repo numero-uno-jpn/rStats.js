@@ -1183,3 +1183,9 @@ t-test / binomial / Shapiro-Wilk の result records と GLM formula / matrix ove
 ここまでの作業で、予定していた common type 表現の拡張、QR / FormulaModelInfo / FormulaNode / Expr / CallState の構造化、仮説検定 result の overload 別構造化、map / record-vector shape checker、schema / bootstrap / Ajv regression probes、README / 設計記録を完了した。
 
 ただし、この実行環境には対象ブランチの checkout がなく、GitHub Actions の workflow_dispatch 実行機能も利用できない。npm run spec:validate、TypeScript Compiler API checker、Vitest、CI は実行していない。上記は GitHub 上の現行ファイルに対する静的内容検証であり、実行成功を意味しない。main への統合や PR 作成は行わない。
+
+### A.90 記述統計の仕様カバレッジ拡張
+
+実行検証を保留したまま、Phase 3 の関数仕様カバレッジ拡大に着手した。既存の公開 entry point と実装を確認し、記述統計から `sum`、`mean`、`variance`、`sd`、`median`、`range` の6関数を追加した。共通オプション型 `na-rm-options` と `mean-options` を registry に追加し、NaN の欠損値としての扱い、`naRm`、標本分散・標本標準偏差の分母、trimmed mean の境界、空入力時の結果を関数契約に記録した。
+
+6関数を catalog に登録し、README の対象範囲とカバレッジ一覧を更新した。各仕様は draft のまま維持する。ここでは実行検証を行っていないため、schema / TypeScript checker / test の実行成功を意味しない。また、NaN/Infinity の挙動などは現行実装の公開契約として記録したもので、R と完全同一であるとの主張ではない。
