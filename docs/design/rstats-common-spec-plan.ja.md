@@ -779,3 +779,7 @@ result checker も nested option checker と同様、戻り値が複数の objec
 ### A.27 TypeScript implementation metadata の実在確認
 
 bootstrap validator は `implementations.typescript.status` が `implemented` の関数について、実装 symbol がカタログ関数名と一致すること、source path が repository root の内側にあること、指定ファイルが実在することを検査する。仕様書に記載された実装対応表が、実際の TypeScript ソースと乖離するのを防ぐ。
+
+### A.28 実装ソースからの runtime export 照合
+
+TypeScript API checker は `implementations.typescript.source` を TypeScript Program 内で解決し、そのモジュール自身が `implementations.typescript.symbol` を runtime value として export していることも確認する。bootstrap のファイル実在検査だけでなく、仕様書の symbol と実装モジュールの実際の export の対応を照合する。
