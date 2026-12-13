@@ -1147,3 +1147,6 @@ data-frame の行数一致や列間の意味的制約までは TypeScript 型だ
 GLM の戻り値・formula 追加情報・内部 model state・missing-row metadata の4 record について、TypeScript interface の property 名と optionality を静的に棚卸しし、registry の field descriptor と比較した。照合結果は 24 / 24、34 / 34、13 / 13、3 / 3 fields で、欠落・余分・requiredness 不一致はなかった。
 
 この比較は property 名と optionality の inventory 照合であり、型の実際の適合判定は TypeScript Compiler API checker の CI 実行で確認する必要がある。
+### A.84 formula type matcher の未判定伝播
+
+formula-kind の型照合でも、TypeScript の型分類が未確定の場合を不一致と誤判定しないようにした。string と確定できる場合だけ一致、別の primitive category と確定できる場合は不一致、union / generic 等で分類不能の場合は未判定とする。
