@@ -13,7 +13,7 @@ The collection contains **11 datasets: 7 real-world datasets and 4 reproducible 
 | [Wine Quality](../datasets/real/wine-quality/data.csv) | 6,497 × 13 | CC BY 4.0 | Regression, ordinal outcomes, group comparisons, diagnostics |
 | [Student Performance (Portuguese course)](../datasets/real/student-performance/data.csv) | 649 × 33 | CC BY 4.0 | Multiple regression, ANOVA, interactions, categorical analysis |
 | [Bank Marketing](../datasets/real/bank-marketing/data.csv) | 45,211 × 17 | CC BY 4.0 | Frequency tables, chi-square, logistic regression, ROC/AUC |
-| [Air Quality](../datasets/real/air-quality/data.csv) | 9,358 × 15 | CC BY 4.0 | Time series, trend, autocorrelation, missing-data analysis |
+| [Air Quality](../datasets/real/air-quality/data.csv) | 9,357 × 15 | CC BY 4.0 | Time series, trend, autocorrelation, missing-data analysis |
 | [Breast Cancer Wisconsin (Diagnostic)](../datasets/real/breast-cancer-wisconsin-diagnostic/data.csv) | 569 × 32 | CC BY 4.0 | Classification, logistic regression, ROC/AUC, sensitivity/specificity |
 
 ## Synthetic validation datasets
