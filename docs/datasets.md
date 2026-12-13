@@ -14,6 +14,10 @@ The [dataset collection](../datasets/README.md) provides small data files for tr
 
 The data describe three penguin species on three islands, including bill dimensions, flipper length, body mass, sex, and year. Suggested analyses: descriptive summaries, missing-data exploration, correlations, group comparisons, one-way ANOVA, linear regression, PCA, and clustering. This is observational ecological data, not a randomized experiment.
 
+## Planned additions
+
+The current collection contains only Palmer Penguins, so it does not yet cover the full range of analyses. Iris, Wine Quality, Student Performance, and Bank Marketing are being assessed as next candidates. Their UCI dataset pages state CC BY 4.0, but **their data files have not yet been added to this repository**. They will be listed as included datasets only after the source files have been obtained and checked and dataset-specific notices have been prepared. See the [research and curation plan](ja/dataset-catalog-research.md).
+
 ## Adding datasets
 
 Verify the license of the data itself, not just the software package or hosting site. Confirm redistribution and commercial use, preserve attribution, pin the source version, and document transformations. If rights are unclear, list the dataset as a research candidate without copying the data. Never imply that inclusion in this repository makes a dataset MIT-licensed.
