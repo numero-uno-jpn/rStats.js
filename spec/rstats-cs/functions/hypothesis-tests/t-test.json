@@ -34,8 +34,9 @@
             "type": "t-test-options",
             "required": false,
             "description": "Test options.",
-            "properties": {
-              "alternative": {
+            "options": [
+              {
+                "id": "alternative",
                 "type": "alternative-hypothesis",
                 "default": "two.sided",
                 "acceptedValues": [
@@ -45,21 +46,25 @@
                 ],
                 "acceptsUnambiguousAbbreviations": true
               },
-              "mu": {
+              {
+                "id": "mu",
                 "type": "number",
                 "default": 0
               },
-              "paired": {
+              {
+                "id": "paired",
                 "type": "boolean",
                 "default": false,
                 "requires": "y"
               },
-              "varEqual": {
+              {
+                "id": "varEqual",
                 "type": "boolean",
                 "default": false,
                 "description": "When true, use the pooled-variance procedure."
               },
-              "confLevel": {
+              {
+                "id": "confLevel",
                 "type": "number",
                 "default": 0.95,
                 "minimum": 0,
@@ -67,7 +72,8 @@
                 "minimumInclusive": true,
                 "maximumInclusive": true
               },
-              "naAction": {
+              {
+                "id": "naAction",
                 "type": "string",
                 "acceptedValues": [
                   "omit",
@@ -76,7 +82,7 @@
                 "default": "omit",
                 "appliesTo": "formula overload only"
               }
-            }
+            ]
           }
         ]
       },
@@ -104,8 +110,9 @@
             "type": "t-test-options",
             "required": false,
             "description": "Test options; paired is not allowed in formula form.",
-            "properties": {
-              "alternative": {
+            "options": [
+              {
+                "id": "alternative",
                 "type": "alternative-hypothesis",
                 "default": "two.sided",
                 "acceptedValues": [
@@ -115,15 +122,18 @@
                 ],
                 "acceptsUnambiguousAbbreviations": true
               },
-              "mu": {
+              {
+                "id": "mu",
                 "type": "number",
                 "default": 0
               },
-              "varEqual": {
+              {
+                "id": "varEqual",
                 "type": "boolean",
                 "default": false
               },
-              "confLevel": {
+              {
+                "id": "confLevel",
                 "type": "number",
                 "default": 0.95,
                 "minimum": 0,
@@ -131,7 +141,8 @@
                 "minimumInclusive": true,
                 "maximumInclusive": true
               },
-              "naAction": {
+              {
+                "id": "naAction",
                 "type": "string",
                 "acceptedValues": [
                   "omit",
@@ -139,7 +150,7 @@
                 ],
                 "default": "omit"
               }
-            }
+            ]
           }
         ]
       }
