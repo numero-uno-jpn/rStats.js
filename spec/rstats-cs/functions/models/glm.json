@@ -270,7 +270,7 @@
                 "constraints": [
                   {
                     "kind": "range",
-                    "expression": "value >= 0",
+                    "expression": "allNonNegativeFinite(value)",
                     "message": "Prior weights must be non-negative and finite.",
                     "severity": "error"
                   }
@@ -289,7 +289,7 @@
                 "constraints": [
                   {
                     "kind": "custom",
-                    "expression": "all values are finite",
+                    "expression": "allFinite(value)",
                     "message": "Offsets must be finite.",
                     "severity": "error"
                   }
@@ -321,7 +321,7 @@
                 "constraints": [
                   {
                     "kind": "range",
-                    "expression": "value > 0",
+                    "expression": "isFinite(value) and value > 0",
                     "message": "epsilon must be positive and finite.",
                     "severity": "error"
                   }
@@ -341,7 +341,7 @@
                 "constraints": [
                   {
                     "kind": "range",
-                    "expression": "value > 0",
+                    "expression": "isFinite(value) and value > 0",
                     "message": "maxit must be positive and finite; positive fractional values are truncated to an integer.",
                     "severity": "error"
                   }
@@ -630,7 +630,7 @@
                 "constraints": [
                   {
                     "kind": "range",
-                    "expression": "value >= 0",
+                    "expression": "allNonNegativeFinite(value)",
                     "message": "Prior weights must be non-negative and finite.",
                     "severity": "error"
                   }
@@ -649,7 +649,7 @@
                 "constraints": [
                   {
                     "kind": "custom",
-                    "expression": "all values are finite",
+                    "expression": "allFinite(value)",
                     "message": "Offsets must be finite.",
                     "severity": "error"
                   }
@@ -675,7 +675,7 @@
                 "constraints": [
                   {
                     "kind": "range",
-                    "expression": "value > 0",
+                    "expression": "isFinite(value) and value > 0",
                     "message": "epsilon must be positive and finite.",
                     "severity": "error"
                   }
@@ -695,7 +695,7 @@
                 "constraints": [
                   {
                     "kind": "range",
-                    "expression": "value > 0",
+                    "expression": "isFinite(value) and value > 0",
                     "message": "maxit must be positive and finite; positive fractional values are truncated to an integer.",
                     "severity": "error"
                   }
