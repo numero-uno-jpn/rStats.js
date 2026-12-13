@@ -4,7 +4,7 @@
  * This is a deliberately small grammar, not JavaScript.
  */
 import { readFile } from "node:fs/promises";
-import { resolve, dirname } from "node:path";
+import { resolve, dirname, relative, isAbsolute, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "../../spec/rstats-cs");
@@ -114,7 +114,12 @@ for (const expression of [
 ]) parseExpression(expression);
 
 async function readJson(path) {
-  return JSON.parse(await readFile(resolve(root, path), "utf8"));
+  const fullPath = resolve(root, path);
+  const fromRoot = relative(root, fullPath);
+  if (fromRoot === ".." || fromRoot.startsWith(`..${sep}`) || isAbsolute(fromRoot)) {
+    throw new Error(`Path escapes spec root: ${path}`);
+  }
+  return JSON.parse(await readFile(fullPath, "utf8"));
 }
 function collectConstraints(value, found = []) {
   if (!value || typeof value !== "object") return found;
