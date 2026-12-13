@@ -58,6 +58,9 @@ try {
     if (spec.function?.id !== entry.id) {
       fail(`${entry.spec}: function.id does not match catalogue ID ${entry.id}`);
     }
+    if (spec.function?.name !== entry.name) {
+      fail(`${entry.spec}: function.name does not match catalogue name ${entry.name}`);
+    }
     for (const section of ["contract", "semantics", "result", "errors", "interface", "implementations"]) {
       if (spec[section] === undefined || spec[section] === null) {
         fail(`${entry.spec}: missing required section ${section}`);
@@ -69,10 +72,17 @@ try {
     if (!Array.isArray(spec.result?.fields)) {
       fail(`${entry.spec}: result.fields must be an array`);
     }
+    const overloadIds = new Set();
     for (const [index, overload] of (spec.contract?.overloads ?? []).entries()) {
+      if (!overload.id) fail(`${entry.spec}: overload ${index + 1} is missing an ID`);
+      if (overloadIds.has(overload.id)) fail(`${entry.spec}: duplicate overload ID ${overload.id}`);
+      overloadIds.add(overload.id);
       const positions = new Set();
       const argumentIds = new Set();
-      for (const arg of overload.arguments ?? []) {
+      for (const [argumentIndex, arg] of (overload.arguments ?? []).entries()) {
+        if (arg.position !== argumentIndex + 1) {
+          fail(`${entry.spec}: argument ${arg.id} in overload ${index + 1} must have position ${argumentIndex + 1}`);
+        }
         if (positions.has(arg.position)) fail(`${entry.spec}: duplicate argument position ${arg.position} in overload ${index + 1}`);
         positions.add(arg.position);
         if (argumentIds.has(arg.id)) fail(`${entry.spec}: duplicate argument ID ${arg.id} in overload ${index + 1}`);
@@ -90,6 +100,29 @@ try {
         checkOptions(arg.options, `argument ${arg.id}`);
       }
     }
+    const validControlArguments = new Set();
+    const addControlOptions = (options, prefix = "options") => {
+      for (const option of options ?? []) {
+        validControlArguments.add(option.id);
+        validControlArguments.add(`${prefix}.${option.id}`);
+        addControlOptions(option.options, `${prefix}.${option.id}`);
+      }
+    };
+    for (const overload of spec.contract?.overloads ?? []) {
+      for (const arg of overload.arguments ?? []) {
+        validControlArguments.add(arg.id);
+        if (arg.id === "options") {
+          const optionList = arg.options ?? Object.entries(arg.properties ?? {}).map(([id, value]) => ({ id, ...value }));
+          addControlOptions(optionList);
+        }
+      }
+    }
+    for (const control of spec.interface?.controls ?? []) {
+      if (!validControlArguments.has(control.argument)) {
+        fail(`${entry.spec}: interface control references unknown argument or option "${control.argument}"`);
+      }
+    }
+
     const resultIds = new Set();
     for (const field of spec.result?.fields ?? []) {
       if (resultIds.has(field.id)) fail(`${entry.spec}: duplicate result field ID: ${field.id}`);
