@@ -821,3 +821,7 @@ helper function 内で与えられる default、関数呼び出しの戻り値�
 ### A.34 UI 選択肢と acceptedValues の同期
 
 bootstrap validator は interface control の `options` 配列と、対応する `options.foo` contract descriptor の `acceptedValues` を順序も含めて照合する。UI だけに存在する選択肢や、契約に存在するのに UI から選べない値を検出する。acceptedValues が定義されない自由入力・オブジェクト型 control は対象外とする。
+
+### A.35 option prerequisite の参照整合性
+
+option descriptor の `requires` が参照する引数 ID を、同じ overload の全引数集合と照合する。引数の宣言順に依存せず、nested option に prerequisite が追加された場合も再帰的に検査する。未知の引数を prerequisite として記述した契約は bootstrap 段階で失敗する。
