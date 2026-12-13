@@ -16,6 +16,7 @@ const root = resolve(dirname(fileURLToPath(import.meta.url)), "../..");
 const readJson = async (path) => JSON.parse(await readFile(resolve(root, path), "utf8"));
 const packageJson = await readJson("package.json");
 const catalog = await readJson("spec/rstats-cs/catalog.json");
+const sharedTypes = await readJson("spec/rstats-cs/common-types.json");
 
 function sourcePathForExport(target) {
   if (typeof target !== "string" || !target.startsWith("./dist/")) return null;
@@ -115,17 +116,24 @@ function stringLiteralSet(type) {
   return values.size > 0 ? values : null;
 }
 
-const vectorElementCategories = new Map([
-  ["numeric-vector", "number"],
-  ["integer-vector", "number"],
-  ["string-vector", "string"],
-  ["boolean-vector", "boolean"],
-  ["sample-vector", "number"],
+const scalarTypeCategories = new Map([
+  ["number", "number"],
+  ["integer", "number"],
+  ["string", "string"],
+  ["boolean", "boolean"],
 ]);
-const matrixElementCategories = new Map([
-  ["matrix", "number"],
-  ["integer-matrix", "number"],
-]);
+const vectorElementCategories = new Map(
+  sharedTypes.types
+    .filter((type) => type.kind === "vector")
+    .map((type) => [type.id, scalarTypeCategories.get(type.elementType)])
+    .filter(([, category]) => category !== undefined),
+);
+const matrixElementCategories = new Map(
+  sharedTypes.types
+    .filter((type) => type.kind === "matrix")
+    .map((type) => [type.id, scalarTypeCategories.get(type.elementType)])
+    .filter(([, category]) => category !== undefined),
+);
 const numericTypedArrayNames = new Set([
   "Int8Array", "Uint8Array", "Uint8ClampedArray", "Int16Array", "Uint16Array",
   "Int32Array", "Uint32Array", "Float32Array", "Float64Array",
