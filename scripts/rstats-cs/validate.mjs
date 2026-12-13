@@ -103,15 +103,16 @@ try {
       if (overloadIds.has(overload.id)) fail(`${entry.spec}: duplicate overload ID ${overload.id}`);
       overloadIds.add(overload.id);
       const positions = new Set();
-      const argumentIds = new Set();
+      const argumentIds = new Set((overload.arguments ?? []).map((arg) => arg.id));
+      const seenArgumentIds = new Set();
       for (const [argumentIndex, arg] of (overload.arguments ?? []).entries()) {
         if (arg.position !== argumentIndex + 1) {
           fail(`${entry.spec}: argument ${arg.id} in overload ${index + 1} must have position ${argumentIndex + 1}`);
         }
         if (positions.has(arg.position)) fail(`${entry.spec}: duplicate argument position ${arg.position} in overload ${index + 1}`);
         positions.add(arg.position);
-        if (argumentIds.has(arg.id)) fail(`${entry.spec}: duplicate argument ID ${arg.id} in overload ${index + 1}`);
-        argumentIds.add(arg.id);
+        if (seenArgumentIds.has(arg.id)) fail(`${entry.spec}: duplicate argument ID ${arg.id} in overload ${index + 1}`);
+        seenArgumentIds.add(arg.id);
         if (!typeIds.has(arg.type)) fail(`${entry.spec}: unknown argument type ID: ${arg.type}`);
         const checkOptions = (options, scope) => {
           const optionIds = new Set();
@@ -119,15 +120,13 @@ try {
             if (optionIds.has(option.id)) fail(`${entry.spec}: duplicate option ID ${option.id} in ${scope}`);
             optionIds.add(option.id);
             if (!typeIds.has(option.type)) fail(`${entry.spec}: unknown option type ID: ${option.type}`);
+            if (typeof option.requires === "string" && !argumentIds.has(option.requires)) {
+              fail(`${entry.spec}: option "${option.id}" requires unknown argument "${option.requires}" in overload ${overload.id}`);
+            }
             checkOptions(option.options, `${scope}.${option.id}`);
           }
         };
         checkOptions(arg.options, `argument ${arg.id}`);
-        for (const option of arg.options ?? []) {
-          if (typeof option.requires === "string" && !argumentIds.has(option.requires)) {
-            fail(`${entry.spec}: option "${option.id}" requires unknown argument "${option.requires}" in overload ${overload.id}`);
-          }
-        }
       }
     }
     const validControlArguments = new Set();
