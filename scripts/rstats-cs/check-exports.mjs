@@ -183,12 +183,26 @@ function checkResultFields(signature, resultSpec, context) {
 
   let count = 0;
   for (const field of expected) {
-    const present = objectConstituents.some((type) =>
-      checker.getPropertiesOfType(type).some((property) => property.getName() === field.id),
+    const matches = objectConstituents.flatMap((type) =>
+      checker.getPropertiesOfType(type).filter((property) => property.getName() === field.id),
     );
-    if (!present) {
+    if (matches.length === 0) {
       count += 1;
       console.error(\`FAIL \${context}: result field "\${field.id}" is absent from the TypeScript return type\`);
+      continue;
+    }
+    const expectedCategory = field.type === "integer" ? "number" : field.type;
+    if (["number", "boolean", "string"].includes(expectedCategory)) {
+      const categories = matches.map((property) => {
+        const declaration = property.valueDeclaration ?? property.declarations?.[0];
+        return optionTypeCategory(checker.getTypeOfSymbolAtLocation(property, declaration ?? signature.declaration));
+      }).filter(Boolean);
+      if (categories.length > 0 && !categories.includes(expectedCategory)) {
+        count += 1;
+        console.error(
+          \`FAIL \${context}: result field "\${field.id}" type differs (spec: \${field.type}; TypeScript: \${[...new Set(categories)].join("/")})\`,
+        );
+      }
     }
   }
   return count;
