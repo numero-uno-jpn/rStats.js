@@ -1287,3 +1287,10 @@ catalog は35関数となった。実行検証は未実施。
 `dunif`、`punif`、`qunif` を追加した。`uniform-density-options` と `uniform-tail-options` を定義し、min / max、log density、lowerTail、logP を仕様化した。reversed interval、非有限端点、min = max の退化境界、区間端点と確率端点を関数ごとに記録した。
 
 catalog は38関数となった。実行検証は未実施。
+
+
+### A.105 Binomial 分布の mass / CDF / quantile
+
+`dbinom`、`pbinom`、`qbinom` を追加した。`binomial-density-options` と `binomial-tail-options` を定義し、試行回数・成功確率の条件、mass / cumulative probability / discrete quantile の違い、size の関数別扱い（density/CDF は整数要件、quantile は ties-to-even rounding）、probability endpoints、degenerate probability cases を記録した。
+
+catalog は41関数となった。実行検証は未実施。
