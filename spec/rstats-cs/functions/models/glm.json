@@ -939,6 +939,25 @@
         "description": "Stored formula design metadata, when present.",
         "conditional": "overload == formula",
         "required": false
+      },
+      {
+        "id": "usedRows",
+        "type": "boolean-vector",
+        "description": "Rows used by the last weighted least-squares step; optional implementation detail.",
+        "required": false
+      },
+      {
+        "id": "inputRowCount",
+        "type": "integer",
+        "description": "Number of input rows before missing-row omission; optional implementation detail.",
+        "required": false
+      },
+      {
+        "id": "fitOptions",
+        "type": "glm-formula-options",
+        "description": "Frozen copy of options used for formula-model refitting; formula overload only.",
+        "conditional": "overload == formula",
+        "required": false
       }
     ]
   },
