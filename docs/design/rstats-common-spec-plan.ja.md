@@ -853,3 +853,7 @@ TypeScript checker に、共通型 ID が明確な vector / matrix の構造照�
 ### A.38 public entry point mapping の fail-closed 化
 
 package.json の各 public export（`./package.json` を除く）について、型宣言 target から `src` の entry point を導出できない場合や、TypeScript Program に source file / module symbol が存在しない場合は checker を即時失敗させる。従来のように該当 entry point を黙って skip し、別の export から関数が見つかったことで検査を通過することを防ぐ。
+
+### A.39 default metadata の基本整合性
+
+bootstrap validator は argument / option descriptor の default について、型が明確な `number`・`integer`・`boolean`・`string` をそれぞれ有限数値・整数・真偽値・文字列として検査する。また `acceptedValues` がある場合、default がその集合に含まれることを確認する。semantic type の default は、acceptedValues が定義されている場合の集合照合にとどめ、型を推測しない。nested option も再帰的に検査する。
