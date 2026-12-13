@@ -1259,3 +1259,10 @@ catalog は28関数となった。実行検証は未実施。
 `dt` を追加し、`t-density-options` に log 出力と ncp を定義した。central / noncentral の切替、df の境界、無限大の評価点、df が無限大のときの正規密度極限、vectorized output shape を記録した。これにより Student t 分布の density / CDF / quantile の3関数が揃った。
 
 catalog は29関数となった。実行検証は未実施。
+
+
+### A.101 分布関数追加分の型参照照合
+
+`pnorm`、`qnorm`、`dt`、`pt`、`qt` の5仕様について、common-types registry に対する引数型・結果型の参照解決と options record の option ID / type / requiredness の一致を静的に確認した。不一致は0件。これらの関数は vectorized numeric input と numeric result の共通型を参照し、正規分布と Student t 分布のオプションを共有 record として記述している。
+
+この照合は静的なファイル確認であり、JSON Schema / TypeScript checker / Vitest / CI の実行ではない。
