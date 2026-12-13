@@ -27,7 +27,7 @@ npm run spec:validate
 Validation combines five checks:
 
 1. **Bootstrap invariants** — catalogue/file consistency, unique function and overload IDs, required
-   sections, contiguous argument positions, nested option IDs (all option definitions use the canonical `options` array), function-name consistency, shared-type
+   sections, contiguous argument positions, nested option IDs and prerequisite argument references (all option definitions use the canonical `options` array), function-name consistency, shared-type
    references, interface-control references, and equality between UI choices and option accepted-value lists. The path-containment check is platform-independent.
 2. **JSON Schema** — Ajv CLI `5.0.0`, explicitly configured for Draft 2020-12, validates the catalogue,
    shared-type registry, and every function contract. The schema constrains option metadata, accepted
