@@ -1132,3 +1132,8 @@ function contract の overload に optional `resultType` を追加した。未�
 GLM formula overload は `glm-formula-result`、matrix overload は `glm-result` を宣言した。両 record に TypeScript の戻り値 interface の field metadata を定義し、`glm-model-state` と `na-action-info` も構造化した。これにより coefficients・fit diagnostics・stored model・missing-row metadata・formula-only fields の型、optional/required、nested record shape を静的照合できる。QR object と FormulaModelInfo の内部構造はまだ共通型で十分に表現していないため、その部分は unverified のまま残す。
 
 mutation suite に未知の overload resultType ID を拒否するケースを追加した。
+### A.81 resultType schema probe と Ajv fixture newline の修正
+
+function schema regression suite に overload `resultType` が文字列以外の場合の拒否テストを追加した。同時に既存の common-types mutation fixtures 4箇所で JSON 末尾に literal `\\n` を付加していた二重 escape を修正し、正常な JSON 文書を Ajv に渡すようにした。これにより schema probe が JSON parse failure ではなく対象 schema の invariant を検査する。
+
+test-bootstrap suite の function-spec mutation fixtures と同じく、JSON.stringify の末尾には通常の改行を付ける。
