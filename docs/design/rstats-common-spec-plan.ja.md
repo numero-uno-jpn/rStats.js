@@ -1100,3 +1100,8 @@ bootstrap validator の record field descriptor 検査を厳格化し、null / �
 semantic type の variants を照合する際、有限 acceptedValues を持つ variant に対して TypeScript union の各 constituent が個別に渡されるケースを扱うようにした。単一 string literal は canonical domain への所属を判定し、union 全体として渡された場合は canonical domain が union に含まれることを確認する。これにより GlmFamilyName の literal union が glm-family-name-or-spec の record alternative と共存しても、各 family literal を誤って拒否しない。
 
 string 全体や略記を含む広い型については、静的に証明できない部分を従来どおり未判定とする。
+### A.75 TypeScript shape checker の unknown propagation
+
+semantic union の shape 照合で、ある variant が静的に判定不能であることを「一致」と同一視しないようにした。各 union constituent について、確実に一致する variant があれば一致、すべての variant が不一致なら不一致、どれも確定できず一つ以上が未判定なら未判定を返す。record field の型照合も同様に未判定状態を保持する。
+
+これにより broad string や未記述の record alternative を誤って「検証済み」と扱わない。checker の集計には静的に表現できなかった shape check 数を明示し、README にも判定不能の扱いを記載した。
