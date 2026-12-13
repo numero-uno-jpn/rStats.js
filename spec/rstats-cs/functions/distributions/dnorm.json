@@ -168,7 +168,7 @@
   },
   "verification": {
     "tests": [
-      "test/dist.test.ts",
+      "test/fuzz1351-distributions-dpq.test.ts",
       "test/degenerate134c-dist.test.ts"
     ],
     "fixtures": [
