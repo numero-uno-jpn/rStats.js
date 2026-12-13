@@ -104,6 +104,59 @@ function optionTypeCategory(type) {
   return null;
 }
 
+function stringLiteralSet(type) {
+  const constituents = (type.flags & ts.TypeFlags.Union) !== 0 ? type.types : [type];
+  const values = new Set();
+  for (const member of constituents) {
+    if ((member.flags & (ts.TypeFlags.Undefined | ts.TypeFlags.Null | ts.TypeFlags.Void)) !== 0) continue;
+    if ((member.flags & ts.TypeFlags.StringLiteral) === 0) return null;
+    values.add(member.value);
+  }
+  return values.size > 0 ? values : null;
+}
+
+function checkOptionObjectType(optionType, expected, context) {
+  const constituents = (optionType.flags & ts.TypeFlags.Union) !== 0 ? optionType.types : [optionType];
+  const objectTypes = constituents.filter((type) => (type.flags & ts.TypeFlags.Object) !== 0);
+  if (objectTypes.length === 0) return 0;
+  let count = 0;
+  const actualProperties = new Map();
+  for (const type of objectTypes) {
+    for (const property of checker.getPropertiesOfType(type)) {
+      if (!actualProperties.has(property.getName())) actualProperties.set(property.getName(), property);
+    }
+  }
+  for (const option of expected) {
+    const actual = actualProperties.get(option.id);
+    if (!actual) {
+      count += 1;
+      console.error(\`FAIL \${context}: nested option "\${option.id}" is absent from the TypeScript object type\`);
+      continue;
+    }
+    const declaration = actual.valueDeclaration ?? actual.declarations?.[0];
+    const required = (actual.flags & ts.SymbolFlags.Optional) === 0;
+    if (required !== option.required) {
+      count += 1;
+      console.error(\`FAIL \${context}: nested option "\${option.id}" requiredness differs (spec: \${option.required}; TypeScript: \${required})\`);
+    }
+    const actualType = checker.getTypeOfSymbolAtLocation(actual, declaration ?? objectTypes[0]);
+    const category = optionTypeCategory(actualType);
+    const expectedCategory = option.type === "integer" ? "number" : option.type;
+    if (["number", "boolean", "string"].includes(expectedCategory) && category && category !== expectedCategory) {
+      count += 1;
+      console.error(\`FAIL \${context}: nested option "\${option.id}" type differs (spec: \${option.type}; TypeScript: \${category})\`);
+    }
+  }
+  const expectedNames = new Set(expected.map((option) => option.id));
+  for (const name of actualProperties.keys()) {
+    if (!expectedNames.has(name)) {
+      count += 1;
+      console.error(\`FAIL \${context}: TypeScript nested options type has undocumented option "\${name}"\`);
+    }
+  }
+  return count;
+}
+
 function checkOptionProperties(parameter, argument, context) {
   const expected = optionContractEntries(argument);
   if (expected.length === 0) return 0;
@@ -138,6 +191,28 @@ function checkOptionProperties(parameter, argument, context) {
         \`FAIL \${context}: option "\${option.id}" type differs (spec: \${option.type}; TypeScript category: \${category})\`,
       );
     }
+    if (Array.isArray(option.acceptedValues)) {
+      const literalValues = stringLiteralSet(actualType);
+      if (literalValues) {
+        for (const value of option.acceptedValues) {
+          if (!literalValues.has(value)) {
+            count += 1;
+            console.error(\`FAIL \${context}: option "\${option.id}" accepts "\${value}" in the contract but not in TypeScript\`);
+          }
+        }
+        if (!option.acceptsUnambiguousAbbreviations) {
+          for (const value of literalValues) {
+            if (!option.acceptedValues.includes(value)) {
+              count += 1;
+              console.error(\`FAIL \${context}: TypeScript option "\${option.id}" accepts undocumented value "\${value}"\`);
+            }
+          }
+        }
+      }
+    }
+    if (Array.isArray(option.options) && option.options.length > 0) {
+      count += checkOptionObjectType(actualType, option.options, \`\${context}.\${option.id}\`);
+    }
   }
 
   const expectedNames = new Set(expected.map((option) => option.id));
@@ -149,7 +224,6 @@ function checkOptionProperties(parameter, argument, context) {
   }
   return count;
 }
-
 
 function checkResultFields(signature, resultSpec, context, overloadId) {
   const expected = resultSpec?.fields ?? [];
