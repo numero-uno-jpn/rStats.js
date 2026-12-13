@@ -2542,6 +2542,13 @@
           "description": "Remove NaN observations before computing."
         }
       ]
+    },
+    {
+      "id": "five-number-summary",
+      "kind": "vector",
+      "description": "Tukey five-number summary in minimum, lower hinge, median, upper hinge, maximum order.",
+      "elementType": "number",
+      "length": 5
     }
   ]
 }
