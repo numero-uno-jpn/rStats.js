@@ -46,7 +46,11 @@
     {
       "id": "numeric-vector-or-t-test-options",
       "kind": "semantic",
-      "description": "Either a numeric sample vector or the tTest options record in the second argument position."
+      "description": "Either a numeric sample vector or the tTest options record in the second argument position.",
+      "variants": [
+        "numeric-vector",
+        "t-test-options"
+      ]
     },
     {
       "id": "test-result",
@@ -61,22 +65,38 @@
     {
       "id": "number-or-numeric-vector",
       "kind": "semantic",
-      "description": "A scalar estimate for one-sample/paired tests or a two-element vector for independent two-sample tests."
+      "description": "A scalar estimate for one-sample/paired tests or a two-element vector for independent two-sample tests.",
+      "variants": [
+        "number",
+        "numeric-vector"
+      ]
     },
     {
       "id": "string-or-string-vector",
       "kind": "semantic",
-      "description": "A single estimate label or multiple labels corresponding to vector estimates."
+      "description": "A single estimate label or multiple labels corresponding to vector estimates.",
+      "variants": [
+        "string",
+        "string-vector"
+      ]
     },
     {
       "id": "numeric-input",
       "kind": "semantic",
-      "description": "A numeric scalar or one-dimensional numeric vector accepted by a vectorized distribution function."
+      "description": "A numeric scalar or one-dimensional numeric vector accepted by a vectorized distribution function.",
+      "variants": [
+        "number",
+        "numeric-vector"
+      ]
     },
     {
       "id": "numeric-result",
       "kind": "semantic",
-      "description": "A numeric scalar or a one-dimensional numeric result whose container shape and typed-array representation follow the input."
+      "description": "A numeric scalar or a one-dimensional numeric result whose container shape and typed-array representation follow the input.",
+      "variants": [
+        "number",
+        "numeric-vector"
+      ]
     },
     {
       "id": "distribution-density-options",
@@ -132,12 +152,20 @@
     {
       "id": "numeric-matrix-or-vector",
       "kind": "semantic",
-      "description": "A numeric matrix or a numeric vector accepted as a predictor design."
+      "description": "A numeric matrix or a numeric vector accepted as a predictor design.",
+      "variants": [
+        "matrix",
+        "numeric-vector"
+      ]
     },
     {
       "id": "numeric-vector-or-matrix",
       "kind": "semantic",
-      "description": "A numeric vector or matrix accepted for the response, including two-column binomial responses where supported."
+      "description": "A numeric vector or matrix accepted for the response, including two-column binomial responses where supported.",
+      "variants": [
+        "numeric-vector",
+        "matrix"
+      ]
     },
     {
       "id": "sample-vector",
@@ -175,7 +203,11 @@
     {
       "id": "glm-family-name-or-spec",
       "kind": "semantic",
-      "description": "A supported family name or structured family specification."
+      "description": "A supported family name or structured family specification.",
+      "variants": [
+        "glm-family-name",
+        "glm-family-spec"
+      ]
     },
     {
       "id": "na-action",
@@ -237,7 +269,11 @@
     {
       "id": "number-or-count-pair",
       "kind": "semantic",
-      "description": "Either a scalar non-negative integer success count or a two-element [successes, failures] count pair."
+      "description": "Either a scalar non-negative integer success count or a two-element [successes, failures] count pair.",
+      "variants": [
+        "integer",
+        "count-pair"
+      ]
     },
     {
       "id": "binomial-test-options",
@@ -247,7 +283,11 @@
     {
       "id": "number-or-binomial-options",
       "kind": "semantic",
-      "description": "Either a numeric number of trials or the binomial test options record in the second argument position."
+      "description": "Either a numeric number of trials or the binomial test options record in the second argument position.",
+      "variants": [
+        "number",
+        "binomial-test-options"
+      ]
     }
   ]
 }
