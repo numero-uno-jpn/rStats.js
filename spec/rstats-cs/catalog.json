@@ -126,6 +126,13 @@
       "area": "descriptive",
       "spec": "functions/descriptive/fivenum.json",
       "status": "draft"
+    },
+    {
+      "id": "rstats.descriptive.rank",
+      "name": "rank",
+      "area": "descriptive",
+      "spec": "functions/descriptive/rank.json",
+      "status": "draft"
     }
   ]
 }
