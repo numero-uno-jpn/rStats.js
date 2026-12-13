@@ -89,6 +89,32 @@ try {
       console.log(`PASS ${testCase.name}: accepts canonical data and rejects unknown properties`);
     }
 
+    if (testCase.name === "common-types") {
+      const missingElementType = JSON.parse(await readFile(validData, "utf8"));
+      delete missingElementType.types.find((type) => type.id === "numeric-vector").elementType;
+      const missingElementTypePath = join(temporaryDirectory, "common-types.missing-element-type.json");
+      await writeFile(missingElementTypePath, JSON.stringify(missingElementType, null, 2) + "\n");
+      const missingElementTypeResult = validate(schema, missingElementTypePath);
+      if (missingElementTypeResult.status === 0) {
+        failures += 1;
+        console.error("FAIL common-types: schema accepted a vector without elementType");
+      } else {
+        console.log("PASS common-types: rejects vector or matrix types without elementType");
+      }
+
+      const misplacedElementType = JSON.parse(await readFile(validData, "utf8"));
+      misplacedElementType.types.find((type) => type.id === "number").elementType = "string";
+      const misplacedElementTypePath = join(temporaryDirectory, "common-types.misplaced-element-type.json");
+      await writeFile(misplacedElementTypePath, JSON.stringify(misplacedElementType, null, 2) + "\n");
+      const misplacedElementTypeResult = validate(schema, misplacedElementTypePath);
+      if (misplacedElementTypeResult.status === 0) {
+        failures += 1;
+        console.error("FAIL common-types: schema accepted elementType on a scalar");
+      } else {
+        console.log("PASS common-types: rejects elementType on non-vector/matrix types");
+      }
+    }
+
     if (testCase.name === "function") {
       const malformed = JSON.parse(await readFile(validData, "utf8"));
       const option = malformed.contract.overloads[0].arguments.find((arg) => arg.id === "options").options[0];
