@@ -654,7 +654,8 @@ tTest の仕様は初期サンプルであり、すべての境界条件・メ�
 
 ### A.7 次の作業
 
-1. GitHub Actions で `npm run spec:validate` を実行し、スキーマと実データの不一致があればスキーマまたは仕様側を修正する。
-2. Ajv による正常系・異常系の小さな回帰テストを追加し、制約を緩めた変更を検出できるようにする。
-3. TypeScript Compiler API を使い、対象関数の公開 export・引数順・options キー・既定値と仕様を照合する。
-4. 条件式 DSL の lexer/parser を独立実装し、許可リスト外の識別子・関数呼び出し・プロパティアクセスを拒否する。
+**追加済み:** `scripts/rstats-cs/test-ajv.mjs` を追加し、カタログ・共通型・関数の各スキーマについて、実際の仕様ファイルを受理する正常系と、未知のトップレベル項目を拒否する異常系を検査するようにした。`npm run spec:validate` の末尾から実行する。Ajv CLI のバージョンは既存の検証と同じ 5.0.0 に固定し、実行時依存・lockfile は増やしていない。
+
+1. この回帰テストを含む `npm run spec:validate` の CI 実行結果を確認する。
+2. TypeScript Compiler API を使い、対象関数の公開 export・引数順・options キー・既定値と仕様を照合する。
+3. 条件式 DSL の lexer/parser を独立実装し、許可リスト外の識別子・関数呼び出し・プロパティアクセスを拒否する。
