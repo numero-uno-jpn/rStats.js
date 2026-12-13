@@ -174,6 +174,7 @@ function matrixMemberMatches(type, expectedCategory) {
 const commonTypeById = new Map(sharedTypes.types.map((type) => [type.id, type]));
 
 function matchesCommonType(type, typeId, active = new Set()) {
+  if ((type.flags & ts.TypeFlags.Conditional) !== 0) return null;
   if ((type.flags & ts.TypeFlags.TypeParameter) !== 0) {
     const constraint = checker.getBaseConstraintOfType(type);
     if (constraint && constraint !== type) return matchesCommonType(constraint, typeId, active);
@@ -603,6 +604,11 @@ for (const entry of catalog.catalog ?? []) {
         );
       }
     }
+    functionFailures += checkDeclaredShape(
+      signatures[index].getReturnType(),
+      spec.result?.type,
+      `${entry.id}/${overloads[index].id}.return`,
+    );
     functionFailures += checkResultFields(
       signatures[index],
       spec.result,
