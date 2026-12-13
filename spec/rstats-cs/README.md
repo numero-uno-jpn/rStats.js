@@ -5,7 +5,7 @@ This directory contains the language-neutral public contracts for rStats functio
 ## Status
 
 - Format version: `0.1.0` (experimental)
-- Initial scope: one representative function contract, `tTest`
+- Initial scope: three representative function contracts (`tTest`, `dnorm`, and `glm`)
 - Compatibility: additive only; this directory does not alter the runtime API.
 - License: MIT, subject to the repository license and provenance policy.
 
@@ -24,14 +24,13 @@ Run:
 npm run spec:validate
 ```
 
-Validation has two layers. The repository-owned bootstrap checker verifies catalogue-to-file
+Validation combines four checks. The repository-owned bootstrap checker verifies catalogue-to-file
 consistency, unique function and field IDs, required sections, argument positions, and shared-type
-references. It is followed by Ajv CLI `5.0.0`, explicitly configured for JSON Schema Draft 2020-12,
-which validates the catalogue, shared-type registry, and every function contract against their
-respective schemas. Ajv CLI is invoked at a pinned version through `npx`; it is a development/CI
+references. Ajv CLI `5.0.0`, explicitly configured for JSON Schema Draft 2020-12, validates the
+catalogue, shared-type registry, and every function contract against their respective schemas. Ajv CLI is invoked at a pinned version through `npx`; it is a development/CI
 validator only and is not a runtime dependency of rStats.js. The follow-up regression probe
 checks that each schema accepts its canonical document and rejects an unexpected top-level
-property. The TypeScript Compiler API check resolves the source entry points corresponding to the package's declared type exports. For every catalogue function it verifies runtime-value export, overload count, and each overload's argument count, names, order, and required/optional status. For options records it also checks the declared property names and required/optional status, and compares primitive string/number/boolean categories when the contract uses those primitive type IDs. It intentionally does not infer semantic types from TypeScript unions, validate accepted-value sets or constraints, or compare defaults (which are not represented reliably in declaration types), nested discriminated-union branches, or result-field presence and primitive string/number/boolean categories for object-shaped returns; scalar/vector returns are skipped. The schema validation does not execute or interpret the declarative constraint expressions.
+property. The TypeScript Compiler API check resolves the source entry points corresponding to the package's declared type exports. For every catalogue function it verifies runtime-value export, overload count, and each overload's argument count, names, order, and required/optional status. For options records it also checks the declared property names and required/optional status, and compares primitive string/number/boolean categories when the contract uses those primitive type IDs. It intentionally does not infer semantic types from TypeScript unions, validate accepted-value sets or constraints, or compare defaults (which are not represented reliably in declaration types), nested discriminated-union branches, or result-field presence and primitive string/number/boolean categories for object-shaped returns; scalar/vector returns are skipped. The constraint-expression validator parses every declarative constraint using the restricted grammar below and rejects JavaScript syntax, unknown function calls, property access, and malformed expressions. It never evaluates an expression.
 
 ## Contract authoring rules
 
