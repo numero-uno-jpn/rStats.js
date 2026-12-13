@@ -1252,3 +1252,10 @@ catalog は26関数となった。すべて draft を維持し、実行検証は
 分布関数領域に `pt` と `qt` を追加した。`t-tail-options` 共通 record を定義し、degrees of freedom、lowerTail、logP、noncentrality parameter（ncp）を仕様化した。ncp が未指定または0なら central t、非ゼロなら noncentral t を使うこと、df が非正または入力に NaN がある場合の結果、df が無限大のときの正規分布極限、確率端点を記録した。
 
 catalog は28関数となった。実行検証は未実施。
+
+
+### A.100 Student t 密度関数
+
+`dt` を追加し、`t-density-options` に log 出力と ncp を定義した。central / noncentral の切替、df の境界、無限大の評価点、df が無限大のときの正規密度極限、vectorized output shape を記録した。これにより Student t 分布の density / CDF / quantile の3関数が揃った。
+
+catalog は29関数となった。実行検証は未実施。
