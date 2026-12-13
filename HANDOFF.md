@@ -5,7 +5,7 @@
 grep で節を探し、全体を読まない)。版の中身は CHANGELOG.md、R との違いは differences/ (docs/differences-from-r.md)、計画は
 ROADMAP.md、作業の細かい記録は experiments/*-log.md。
 
-## 今の状態 (2026-12-12、セッション 79: デバッグの段階、1.44.2 公開済み、1.44.3 は作業中・検定のすべてと GLM の外注分を修正済み)
+## 今の状態 (2026-12-12、セッション 79: デバッグの段階、1.44.2 公開済み、1.44.3 公開済み)
 
 - **機能追加の段階は 1.44.0 で終了** (ユーザーの決定 2026-12-12)。今は「バグを探してつぶし、信頼性を客観的に示す」段階。
   計画は ~/.claude/plans/fancy-fluttering-nova.md、記録はすべて **experiments/debug144-log.md** (決定・所見・修正の経緯を時系列で。
@@ -82,6 +82,13 @@ experiments/review1443-log.md (まずここを読む)。済んだもの (すべ�
   (scripts/option-keys.mjs --write)。分布・乱数の母数は NaN のまま。新しい選択肢で null を自分で扱うなら HANDLED_ELSEWHERE か
   briefs/debug/null-handled.json に。契約の監査の性質 option-null で確かめる (CONTRACT_ONLY=option-null node scripts/contract-run.mjs)。
   review1443-log.md の 16 節。
+
+**1.44.3 を 2026-12-13 に公開**: main 85d67be8 (作業ブランチ dev/review-1.44.3 の bd123d18 を 1 コミットに)、CI 緑 (Node 24・22・
+browser)、タグ v1.44.3、npm 承認済み (staged fa7678e0)。main とタグの push はユーザーが `!` で。公開後の確認: npm の latest
+1.44.3、jsDelivr の入口 19・公開版がたどる chunk 78 すべて 200 (手元の dist の参照で 1 件 404 に見えたのは手元のビルドが古いため)、
+Pages の API 英日 1.44.3、公開中のデモ (playwright: v1.44.3、退避なし、エラー 0。1 回目は 503 で一時的)。
+**次の版は未定** (候補: 保留の件 experiments/review1443-glm-triage.md、GLM が失敗した timeseries2・special1、網羅の試験の写し方が
+null を落とす 77 組の整理)。手元の dev/review-1.44.3 を archive に push するか・消すかはユーザーに聞く。
 
 **1.44.3 の公開の準備 (2026-12-13、ユーザーの決定「公開の準備に進む」)**: Linux の試験 (このブランチの試験 35 ファイル:
 fisherTest の上限 2e8 が docker で SIGKILL → 1e8 に下げた。エミュレーションでは U1 の試験が 120 秒の時間切れ、CI の実機なら
