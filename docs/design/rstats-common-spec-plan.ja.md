@@ -771,3 +771,7 @@ nested option 型に複数の object constituent がある場合、プロパテ�
 ### A.25 複数 object union の result shape を保守的に扱う
 
 result checker も nested option checker と同様、戻り値が複数の object constituent を持つ union の場合は field 照合をスキップする。複数 variant のフィールド集合を合成してしまうと、各 variant で常に存在するかのような誤った判定をするためである。現行 GLM は overload ごとに別の戻り値型を宣言しているため、各 overload の単一 result type を個別に照合できる。
+
+### A.26 string/object union の受理値照合
+
+有限文字列 union と object variant の union（GLM の family 名または family specification、link 名または power-link object）について、object constituent を除外して文字列値集合を抽出するようにした。文字列側の集合が有限リテラルである場合に限り、仕様書の `acceptedValues` と照合する。広い `string` を含む型など、有限集合を保証できない型は従来どおりスキップする。
