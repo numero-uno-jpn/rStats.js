@@ -205,6 +205,11 @@
       "id": "formula-model-info-or-undefined",
       "kind": "semantic",
       "description": "Stored formula, terms, factor levels, contrasts, and prediction reconstruction metadata, or undefined."
+    },
+    {
+      "id": "boolean-vector",
+      "kind": "array",
+      "description": "A one-dimensional sequence of boolean values."
     }
   ]
 }
