@@ -182,7 +182,7 @@
     ]
   },
   "result": {
-    "type": "test-result",
+    "type": "t-test-result",
     "fields": [
       {
         "id": "method",
@@ -222,7 +222,7 @@
       },
       {
         "id": "confInt",
-        "type": "numeric-vector",
+        "type": "number-pair",
         "description": "Two endpoints of the confidence interval."
       },
       {
