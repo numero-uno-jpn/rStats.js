@@ -42,7 +42,8 @@
             "table",
             "formula",
             "record",
-            "semantic"
+            "semantic",
+            "map"
           ]
         },
         "description": {
@@ -117,6 +118,14 @@
             }
           },
           "uniqueItems": true
+        },
+        "itemType": {
+          "type": "string",
+          "minLength": 1
+        },
+        "valueType": {
+          "type": "string",
+          "minLength": 1
         }
       },
       "allOf": [
@@ -124,10 +133,7 @@
           "if": {
             "properties": {
               "kind": {
-                "enum": [
-                  "vector",
-                  "matrix"
-                ]
+                "const": "matrix"
               }
             },
             "required": [
@@ -333,6 +339,128 @@
             "not": {
               "required": [
                 "fields"
+              ]
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "vector"
+              }
+            },
+            "required": [
+              "kind"
+            ]
+          },
+          "then": {
+            "oneOf": [
+              {
+                "required": [
+                  "elementType"
+                ],
+                "not": {
+                  "required": [
+                    "itemType"
+                  ]
+                }
+              },
+              {
+                "required": [
+                  "itemType"
+                ],
+                "not": {
+                  "required": [
+                    "elementType"
+                  ]
+                }
+              }
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "map"
+              }
+            },
+            "required": [
+              "kind"
+            ]
+          },
+          "then": {
+            "required": [
+              "valueType"
+            ],
+            "not": {
+              "anyOf": [
+                {
+                  "required": [
+                    "elementType"
+                  ]
+                },
+                {
+                  "required": [
+                    "itemType"
+                  ]
+                },
+                {
+                  "required": [
+                    "length"
+                  ]
+                },
+                {
+                  "required": [
+                    "fields"
+                  ]
+                },
+                {
+                  "required": [
+                    "variants"
+                  ]
+                },
+                {
+                  "required": [
+                    "acceptedValues"
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "enum": [
+                  "scalar",
+                  "matrix",
+                  "table",
+                  "formula",
+                  "record",
+                  "semantic"
+                ]
+              }
+            },
+            "required": [
+              "kind"
+            ]
+          },
+          "then": {
+            "not": {
+              "anyOf": [
+                {
+                  "required": [
+                    "itemType"
+                  ]
+                },
+                {
+                  "required": [
+                    "valueType"
+                  ]
+                }
               ]
             }
           }
