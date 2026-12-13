@@ -817,3 +817,7 @@ helper function 内で与えられる default、関数呼び出しの戻り値�
 構文だけでなく識別子も検証するようにした。制約式で利用できる変数は現行 DSL の `value` に加え、関数間・option 間条件を記述するための `family` と `link` に限定し、固定 predicate 名以外の関数呼び出しは引き続き拒否する。未知の識別子を比較式や predicate 引数に使った場合も失敗する。回帰プローブに `unknown > 0` と `allFinite(unknown)` を追加した。
 
 この段階でも式は解析するだけであり、変数の値を取得したり条件を評価したりしない。
+
+### A.34 UI 選択肢と acceptedValues の同期
+
+bootstrap validator は interface control の `options` 配列と、対応する `options.foo` contract descriptor の `acceptedValues` を順序も含めて照合する。UI だけに存在する選択肢や、契約に存在するのに UI から選べない値を検出する。acceptedValues が定義されない自由入力・オブジェクト型 control は対象外とする。
