@@ -209,7 +209,7 @@ function matchesCommonType(type, typeId, active = new Set()) {
 
 function checkDeclaredShape(type, typeId, context) {
   const definition = commonTypeById.get(typeId);
-  if (!definition || !["vector", "matrix", "semantic"].includes(definition.kind)) return 0;
+  if (!definition || !["vector", "matrix", "record", "semantic"].includes(definition.kind)) return 0;
   const matches = matchesCommonType(type, typeId);
   if (matches !== false && matches !== null) return 0;
   if (matches === null) return 0; // The declared structure is not expressible by the supported static checks.
