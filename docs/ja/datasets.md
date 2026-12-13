@@ -17,6 +17,17 @@ rStats.js の利用者が統計関数を試すためのデータ集です。ラ�
 
 この CSV は、上流プロジェクトが示す CC0 1.0 の条件で収録しています。出典とライセンス文書を同梱していますが、これはデータを MIT に再許諾するものではありません。
 
+## 今後の追加候補
+
+現在の収録は Palmer Penguins の1種類です。代表的な解析をカバーするにはまだ不足しているため、次の UCI データを追加候補として審査しています。
+
+- [Iris](https://archive.ics.uci.edu/dataset/53/iris)：ANOVA、MANOVA、PCA、判別分析
+- [Wine Quality](https://archive.ics.uci.edu/dataset/186/wine%2Bquality)：重回帰、順序回帰、モデル診断
+- [Student Performance](https://archive.ics.uci.edu/dataset/320/student%2Bperformance)：重回帰、交互作用、カテゴリ解析
+- [Bank Marketing](https://archive.ics.uci.edu/dataset/222/bankmarketing)：ロジスティック回帰、分割表、ROC/AUC
+
+これらは配布元の個別ページで CC BY 4.0 が表示されている候補ですが、**現時点ではこのリポジトリにデータファイルを収録していません**。元ファイルの取得・内容照合・NOTICE 作成が済むまでは、収録済みデータとして扱わないでください。詳細は[候補調査と整備計画](dataset-catalog-research.md)を参照してください。
+
 ## データの追加
 
 データそのものの利用許諾を確認し、再配布・商用利用・表示義務・出典・バージョン・加工内容を記録してください。ソフトウェアのライセンスや配布サイトの利用条件だけを根拠に、データの再配布が許されると判断してはいけません。許諾が不明なデータはファイルをコピーせず、調査候補として記載するだけにします。
