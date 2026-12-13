@@ -2,22 +2,25 @@
 
 > **Licensing notice:** The MIT license applies to the rStats.js software, not automatically to the datasets listed here. Each data file has its own license and provenance. Use, copy, and redistribute each dataset only under its own stated terms. See the [dataset collection policy](../datasets/README.md).
 
-The [dataset collection](../datasets/README.md) provides small data files for trying rStats.js. It is independent of the software license; each dataset has its own license and provenance.
+The [dataset collection](../datasets/README.md) provides real-world sample data for trying rStats.js. Dataset licensing is independent of the software license.
 
-## Palmer Archipelago penguins
+| Dataset | Size | License | Useful analyses |
+|---|---:|---|---|
+| [Palmer Penguins](../datasets/real/palmer-penguins/data.csv) | 344 × 8 | CC0 1.0 | Descriptives, missing data, correlations, group comparisons, ANOVA, regression, PCA, clustering |
+| [Iris](../datasets/real/iris/data.csv) | 150 × 5 | CC BY 4.0 | Descriptives, correlations, ANOVA, MANOVA, PCA, discriminant analysis, clustering |
+| [Wine Quality](../datasets/real/wine-quality/data.csv) | 6,497 × 13 | CC BY 4.0 | Regression, ordinal outcomes, group comparisons, outliers, model diagnostics |
+| [Student Performance — Mathematics](../datasets/real/student-performance-math/data.csv) | 395 × 33 | CC BY 4.0 | Multiple regression, ANOVA, interactions, categorical analysis |
+| [Student Performance — Portuguese](../datasets/real/student-performance-portuguese/data.csv) | 395 × 33 | CC BY 4.0 | Multiple regression, ANOVA, interactions, categorical analysis |
+| [Bank Marketing](../datasets/real/bank-marketing/data.csv) | 45,211 × 17 | CC BY 4.0 | Frequency tables, chi-square tests, logistic regression, ROC/AUC, class imbalance |
 
-- **CSV:** [data.csv](../datasets/real/palmer-penguins/data.csv)
-- **Variables and details:** [metadata](../datasets/real/palmer-penguins/metadata.json)
-- **Rights and citation:** [NOTICE](../datasets/real/palmer-penguins/NOTICE.md)
-- **License:** CC0 1.0 (dataset-specific; not MIT)
-- **Size:** 344 observations, 8 variables
+## Dataset-specific provenance and limitations
 
-The data describe three penguin species on three islands, including bill dimensions, flipper length, body mass, sex, and year. Suggested analyses: descriptive summaries, missing-data exploration, correlations, group comparisons, one-way ANOVA, linear regression, PCA, and clustering. This is observational ecological data, not a randomized experiment.
+- **Palmer Penguins:** observational ecological data on three penguin species. It is not a randomized experiment.
+- **Iris:** the original UCI file has no header; descriptive column names were added without changing observations.
+- **Wine Quality:** the red (1,599) and white (4,898) source tables are combined. A `wine_type` column identifies the source table. This is a derived convenience file.
+- **Student Performance:** mathematics and Portuguese records are kept as two separate datasets. The same students may appear in both; do not treat the two files as independent cohorts without checking the study design.
+- **Bank Marketing:** the full 45,211-row file is included, rather than the smaller sample. It contains observational campaign records; predictive associations should not be interpreted as causal effects.
 
-## Planned additions
+Every dataset directory includes `metadata.json` and `NOTICE.md` with attribution, source DOI, license, transformations, and checksums. The UCI datasets are CC BY 4.0; the Palmer Penguins dataset is CC0 1.0. None is covered by the repository MIT license.
 
-The current collection contains only Palmer Penguins, so it does not yet cover the full range of analyses. Iris, Wine Quality, Student Performance, and Bank Marketing are being assessed as next candidates. Their UCI dataset pages state CC BY 4.0, but **their data files have not yet been added to this repository**. They will be listed as included datasets only after the source files have been obtained and checked and dataset-specific notices have been prepared. See the [research and curation plan](ja/dataset-catalog-research.md).
-
-## Adding datasets
-
-Verify the license of the data itself, not just the software package or hosting site. Confirm redistribution and commercial use, preserve attribution, pin the source version, and document transformations. If rights are unclear, list the dataset as a research candidate without copying the data. Never imply that inclusion in this repository makes a dataset MIT-licensed.
+See the [Japanese catalog](ja/datasets.md) and [research and curation notes](ja/dataset-catalog-research.md).
