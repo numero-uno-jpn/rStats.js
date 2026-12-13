@@ -211,7 +211,8 @@ function matchesCommonType(type, typeId, active = new Set()) {
     return expected ? matrixMemberMatches(type, expected) : null;
   }
   if (definition.kind === "formula") {
-    return optionTypeCategory(type) === "string";
+    const category = optionTypeCategory(type);
+    return category === "string" ? true : category === null ? null : false;
   }
   if (definition.kind === "table") {
     return tableMemberMatches(type);
