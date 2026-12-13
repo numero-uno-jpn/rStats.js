@@ -154,7 +154,7 @@ try {
       const invalidResultRequired = JSON.parse(await readFile(validData, "utf8"));
       invalidResultRequired.result.fields[0].required = "yes";
       const invalidResultRequiredPath = join(temporaryDirectory, "function.invalid-result-required.json");
-      await writeFile(invalidResultRequiredPath, JSON.stringify(invalidResultRequired, null, 2) + "\\n");
+      await writeFile(invalidResultRequiredPath, JSON.stringify(invalidResultRequired, null, 2) + "\n");
       const invalidResultRequiredResult = validate(schema, invalidResultRequiredPath);
       if (invalidResultRequiredResult.status === 0) {
         failures += 1;
