@@ -6,12 +6,13 @@
  * 2020-12 JSON Schema validation is performed separately by the pinned Ajv CLI
  * command in package.json.
  */
-import { readFile, access } from "node:fs/promises";
+import { readFile, access, realpath, stat } from "node:fs/promises";
 import { resolve, dirname, join, relative, isAbsolute, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "../../spec/rstats-cs");
 const repoRoot = resolve(root, "../..");
+const realRepoRoot = await realpath(repoRoot);
 const readJson = async (relativePath) => {
   const fullPath = resolve(root, relativePath);
   const fromRoot = relative(root, fullPath);
@@ -111,6 +112,11 @@ try {
               continue;
             }
             seenReferences.add(reference);
+            const expectedPrefix = kind === "tests" ? "test/" : kind === "fixtures" ? "test/fixtures/" : "oracle/";
+            if (!reference.startsWith(expectedPrefix)) {
+              fail(`${entry.spec}: verification.${kind} path must be under ${expectedPrefix}: ${reference}`);
+              continue;
+            }
             const resolvedPath = resolve(repoRoot, reference);
             const fromRepoRoot = relative(repoRoot, resolvedPath);
             if (fromRepoRoot === ".." || fromRepoRoot.startsWith(`..${sep}`) || isAbsolute(fromRepoRoot)) {
@@ -118,9 +124,17 @@ try {
               continue;
             }
             try {
-              await access(resolvedPath);
+              const actualPath = await realpath(resolvedPath);
+              const actualRelative = relative(realRepoRoot, actualPath);
+              if (actualRelative === ".." || actualRelative.startsWith(`..${sep}`) || isAbsolute(actualRelative)) {
+                fail(`${entry.spec}: verification symlink escapes repository root: ${reference}`);
+                continue;
+              }
+              if (!(await stat(actualPath)).isFile()) {
+                fail(`${entry.spec}: verification path is not a file: ${reference}`);
+              }
             } catch {
-              fail(`${entry.spec}: verification path not found: ${reference}`);
+              fail(`${entry.spec}: verification file not found: ${reference}`);
             }
           }
         }
