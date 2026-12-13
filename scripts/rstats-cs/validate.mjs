@@ -74,16 +74,13 @@ try {
     const state = typeVisitState.get(typeId) ?? 0;
     if (state === 2) return;
     if (state === 1) {
-      fail(`cyclic shared type reference: ${[...trail, typeId].join(" -> ")}`);
+      fail(`cyclic semantic variant reference: ${[...trail, typeId].join(" -> ")}`);
       return;
     }
     const type = sharedTypeById.get(typeId);
     if (!type) return;
     typeVisitState.set(typeId, 1);
-    const references = [
-      ...(Array.isArray(type.variants) ? type.variants : []),
-      ...(Array.isArray(type.fields) ? type.fields.map((field) => field && typeof field === "object" ? field.type : undefined) : []),
-    ];
+    const references = Array.isArray(type.variants) ? type.variants : [];
     for (const childId of references) {
       visitTypeReferences(childId, [...trail, typeId]);
     }
@@ -180,13 +177,18 @@ try {
     if (Object.hasOwn(type, "length") && (type.kind !== "vector" || !Number.isInteger(type.length) || type.length < 1)) {
       fail(`shared type "${type.id}" length must be a positive integer declared only for vectors`);
     }
-    if (["vector", "matrix"].includes(type.kind)) {
-      if (typeof type.elementType !== "string") {
-        fail(`shared type "${type.id}" must declare an elementType`);
-      } else if (sharedTypeById.get(type.elementType)?.kind !== "scalar") {
-        fail(`shared type "${type.id}" elementType must reference a registered scalar type: ${type.elementType}`);
-      }
-    } else if (Object.hasOwn(type, "elementType")) {
+    if (type.kind === "matrix" || (type.kind === "vector" && !Object.hasOwn(type, "itemType"))) {
+      if (typeof type.elementType !== "string") fail(`shared type "${type.id}" must declare an elementType`);
+      else if (sharedTypeById.get(type.elementType)?.kind !== "scalar") fail(`shared type "${type.id}" elementType must reference a registered scalar type: ${type.elementType}`);
+    }
+    if (type.kind === "vector" && Object.hasOwn(type, "itemType") && !sharedTypeById.has(type.itemType)) {
+      fail(`shared vector type "${type.id}" references unknown itemType: ${type.itemType}`);
+    }
+    if (type.kind !== "vector" && Object.hasOwn(type, "itemType")) fail(`shared type "${type.id}" may declare itemType only for vectors`);
+    if (type.kind === "map") {
+      if (typeof type.valueType !== "string" || !sharedTypeById.has(type.valueType)) fail(`shared map type "${type.id}" must reference a registered valueType`);
+    } else if (Object.hasOwn(type, "valueType")) fail(`shared type "${type.id}" may declare valueType only for maps`);
+    if (type.kind !== "vector" && type.kind !== "matrix" && Object.hasOwn(type, "elementType")) {
       fail(`shared type "${type.id}" may declare elementType only when kind is vector or matrix`);
     }
   }
