@@ -1,0 +1,70 @@
+{
+  "formatVersion": "0.1.0",
+  "types": [
+    {
+      "id": "number",
+      "kind": "scalar",
+      "description": "Finite or non-finite IEEE-754 numeric value; validity is defined by each argument contract."
+    },
+    {
+      "id": "string",
+      "kind": "scalar",
+      "description": "Unicode text value."
+    },
+    {
+      "id": "boolean",
+      "kind": "scalar",
+      "description": "Boolean value."
+    },
+    {
+      "id": "numeric-vector",
+      "kind": "vector",
+      "description": "Ordered one-dimensional numeric sample. The tTest sample API accepts readonly number arrays and Float64Array; NaN values are treated as missing."
+    },
+    {
+      "id": "string-vector",
+      "kind": "vector",
+      "description": "Ordered one-dimensional string values."
+    },
+    {
+      "id": "data-frame",
+      "kind": "table",
+      "description": "Column-oriented object whose properties are named columns. Formula methods select only referenced columns; missingness is defined by the consuming function."
+    },
+    {
+      "id": "formula",
+      "kind": "formula",
+      "description": "Formula string interpreted by the target statistical function; grammar and supported forms are function-specific."
+    },
+    {
+      "id": "t-test-options",
+      "kind": "record",
+      "description": "Options accepted by tTest; the complete keys and defaults are recorded in the function contract."
+    },
+    {
+      "id": "numeric-vector-or-t-test-options",
+      "kind": "semantic",
+      "description": "Either a numeric sample vector or the tTest options record in the second argument position."
+    },
+    {
+      "id": "test-result",
+      "kind": "record",
+      "description": "Structured hypothesis-test result with statistic, p-value, estimates, confidence interval, and metadata."
+    },
+    {
+      "id": "alternative-hypothesis",
+      "kind": "semantic",
+      "description": "One of two.sided, less, or greater."
+    },
+    {
+      "id": "number-or-numeric-vector",
+      "kind": "semantic",
+      "description": "A scalar estimate for one-sample/paired tests or a two-element vector for independent two-sample tests."
+    },
+    {
+      "id": "string-or-string-vector",
+      "kind": "semantic",
+      "description": "A single estimate label or multiple labels corresponding to vector estimates."
+    }
+  ]
+}
