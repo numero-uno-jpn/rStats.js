@@ -38,6 +38,8 @@ jobs:
           if git diff --cached --quiet; then
             echo "No dataset changes."
           else
-            git commit -m "data: add CC BY 4.0 UCI teaching datasets"
-            git push
+            git commit -m "data: update licensed real and synthetic teaching datasets"
+            git fetch origin "$GITHUB_REF_NAME"
+            git rebase "origin/$GITHUB_REF_NAME"
+            git push origin "HEAD:$GITHUB_REF_NAME"
           fi
