@@ -1000,3 +1000,17 @@ JSON Schema は空でない一意な文字列配列を要求し、Ajv regression
 TypeScript API checker は、引数・option・結果フィールドの共通型 ID を参照し、registry に記載された scalar / vector / matrix と semantic variant のうち、静的に表現可能な形状を照合する。`number-or-count-pair` では scalar number または要素数2の tuple を要求し、一般配列を固定長 pair と誤認しない。record の構造、関数固有の数値条件、variant に含まれない意味は推測せず、照合対象外として明示的に残す。
 
 これは共通仕様と静的 checker の強化であり、公開 runtime API・統計計算・fixture は変更しない。実行テストはこの作業段階では未実施。
+
+
+### A.57 共通 record のフィールド構造を明示
+
+`p-adjust-options` と `glm-power-link` について、共通型 registry に record field metadata を追加した。前者は optional な `method` / `n`、後者は required な `power` を持つ。各 field は共通型 ID と requiredness を参照し、JSON Schema と bootstrap validator が field descriptor、重複 ID、型参照を検査する。
+
+TypeScript checker は record variant の field 名・requiredness・宣言された field type を照合し、余分な field も検出する。これにより `p-adjust-options-or-method` と `glm-link` の object variant の一部を、単なる説明文でなく機械検査可能な構造として表せる。record metadata を持たない既存 record は推測で補完せず、従来どおり未検査とする。
+
+
+### A.58 shared type reference graph の全体循環検出
+
+従来の semantic variant 間だけの循環検出を、semantic `variants` と record `fields` の両方を辺として扱う shared type reference graph 全体へ拡張した。record field が semantic type を参照し、その variant が元の record に戻るような複合循環も拒否する。
+
+これは型の再帰展開を安全にするための metadata validation であり、現在の registry に循環はない。実行テストは未実施。
