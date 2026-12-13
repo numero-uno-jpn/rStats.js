@@ -19,12 +19,14 @@
     {
       "id": "numeric-vector",
       "kind": "vector",
-      "description": "Ordered one-dimensional numeric sample. The tTest sample API accepts readonly number arrays and Float64Array; NaN values are treated as missing."
+      "description": "Ordered one-dimensional numeric sample. The tTest sample API accepts readonly number arrays and Float64Array; NaN values are treated as missing.",
+      "elementType": "number"
     },
     {
       "id": "string-vector",
       "kind": "vector",
-      "description": "Ordered one-dimensional string values."
+      "description": "Ordered one-dimensional string values.",
+      "elementType": "string"
     },
     {
       "id": "data-frame",
@@ -89,7 +91,8 @@
     {
       "id": "matrix",
       "kind": "matrix",
-      "description": "Rectangular numeric matrix represented as an array of rows or a supported matrix input object."
+      "description": "Rectangular numeric matrix represented as an array of rows or a supported matrix input object.",
+      "elementType": "number"
     },
     {
       "id": "glm-family-name",
@@ -139,7 +142,8 @@
     {
       "id": "sample-vector",
       "kind": "vector",
-      "description": "One-dimensional numeric vector; missingness and length rules are defined by the consuming function."
+      "description": "One-dimensional numeric vector; missingness and length rules are defined by the consuming function.",
+      "elementType": "number"
     },
     {
       "id": "optional-string",
@@ -154,12 +158,14 @@
     {
       "id": "integer-vector",
       "kind": "vector",
-      "description": "Ordered one-dimensional integer values."
+      "description": "Ordered one-dimensional integer values.",
+      "elementType": "integer"
     },
     {
       "id": "integer-matrix",
       "kind": "matrix",
-      "description": "Rectangular matrix of integer codes."
+      "description": "Rectangular matrix of integer codes.",
+      "elementType": "integer"
     },
     {
       "id": "numeric-vector-or-column-name",
@@ -209,7 +215,8 @@
     {
       "id": "boolean-vector",
       "kind": "vector",
-      "description": "A one-dimensional sequence of boolean values."
+      "description": "A one-dimensional sequence of boolean values.",
+      "elementType": "boolean"
     },
     {
       "id": "p-adjust-method",
@@ -224,7 +231,8 @@
     {
       "id": "count-pair",
       "kind": "vector",
-      "description": "A two-element ordered pair of non-negative integer counts: successes followed by failures."
+      "description": "A two-element ordered pair of non-negative integer counts: successes followed by failures.",
+      "elementType": "integer"
     },
     {
       "id": "number-or-count-pair",
