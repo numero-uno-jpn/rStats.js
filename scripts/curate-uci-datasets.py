@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Fetch, validate, and document the four UCI sample datasets."""
+"""Fetch, validate, and document the four UCI sample datasets.\n\nRun from the repository root or through the catalog curation workflow.\n"""
 from __future__ import annotations
 
 import csv
