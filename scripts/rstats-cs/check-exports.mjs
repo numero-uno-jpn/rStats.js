@@ -291,6 +291,7 @@ for (const entry of catalog.catalog ?? []) {
     continue;
   }
 
+  let functionFailures = 0;
   const implementation = spec.implementations?.typescript;
   if (implementation?.status === "implemented" && typeof implementation.source === "string") {
     const implementationPath = resolve(root, implementation.source);
@@ -313,7 +314,6 @@ for (const entry of catalog.catalog ?? []) {
 
   const signatures = getCallSignatures(found.symbol);
   const overloads = spec.contract?.overloads ?? [];
-  let functionFailures = 0;
   if (signatures.length !== overloads.length) {
     functionFailures += 1;
     console.error(
