@@ -182,6 +182,20 @@
       "area": "distributions",
       "spec": "functions/distributions/qnorm.json",
       "status": "draft"
+    },
+    {
+      "id": "rstats.distribution.pt",
+      "name": "pt",
+      "area": "distributions",
+      "spec": "functions/distributions/pt.json",
+      "status": "draft"
+    },
+    {
+      "id": "rstats.distribution.qt",
+      "name": "qt",
+      "area": "distributions",
+      "spec": "functions/distributions/qt.json",
+      "status": "draft"
     }
   ]
 }
