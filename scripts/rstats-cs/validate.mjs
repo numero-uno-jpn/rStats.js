@@ -106,6 +106,9 @@ try {
         }
       }
     }
+    if (Object.hasOwn(type, "length") && (type.kind !== "vector" || !Number.isInteger(type.length) || type.length < 1)) {
+      fail(`shared type "${type.id}" length must be a positive integer declared only for vectors`);
+    }
     if (["vector", "matrix"].includes(type.kind)) {
       if (typeof type.elementType !== "string") {
         fail(`shared type "${type.id}" must declare an elementType`);
