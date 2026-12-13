@@ -962,3 +962,14 @@ JSON Schema は `variants` を semantic kind に限定し、2件以上の一意�
 semantic type の `variants` 参照を有向グラフとして扱い、semantic type 間の循環参照を bootstrap validator で拒否するようにした。参照先の存在確認だけでは、自己参照や複数型を経由した再帰 union が通過し、後続の仕様解釈や型展開を停止できなくなる可能性があるためである。
 
 DFS の visiting / visited 状態で循環を検出し、検出時は参照経路をエラーに含める。現在の registry に循環は存在しない。これは仕様メタデータの健全性検査であり、型展開や統計計算は行わない。
+
+
+### A.53 semantic variant registry の追加整備
+
+残る semantic 型を監査し、構成要素を既存型または明確な record として表現できる3型を追加した。
+
+- `numeric-vector-or-column-name`: numeric vector / string column name
+- `p-adjust-options-or-method`: 新設した `p-adjust-options` record / p-adjust-method
+- `glm-link`: string link name / 新設した `glm-power-link` record
+
+これにより pAdjust の options record と GLM power-link object が registry 上で独立した共通型 ID を持つ。record の内部フィールドや列挙値は関数固有契約の記述を正とし、ここでは variant の大枠のみを登録した。
