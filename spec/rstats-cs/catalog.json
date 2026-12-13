@@ -196,6 +196,13 @@
       "area": "distributions",
       "spec": "functions/distributions/qt.json",
       "status": "draft"
+    },
+    {
+      "id": "rstats.distribution.dt",
+      "name": "dt",
+      "area": "distributions",
+      "spec": "functions/distributions/dt.json",
+      "status": "draft"
     }
   ]
 }
