@@ -370,12 +370,364 @@
     {
       "id": "glm-result",
       "kind": "record",
-      "description": "Result of a generalized linear model fit, including coefficients, fitted values, diagnostics, and stored model data."
+      "description": "Result of a generalized linear model fit, including coefficients, fitted values, diagnostics, and stored model data.",
+      "fields": [
+        {
+          "id": "coefficients",
+          "type": "numeric-vector",
+          "required": true,
+          "description": "Estimated coefficients; NaN for aliased columns."
+        },
+        {
+          "id": "fittedValues",
+          "type": "numeric-vector",
+          "required": true,
+          "description": "Fitted means for retained rows."
+        },
+        {
+          "id": "linearPredictors",
+          "type": "numeric-vector",
+          "required": true,
+          "description": "Linear predictors including the offset."
+        },
+        {
+          "id": "deviance",
+          "type": "number",
+          "required": true,
+          "description": "Residual deviance."
+        },
+        {
+          "id": "nullDeviance",
+          "type": "number",
+          "required": true,
+          "description": "Null deviance."
+        },
+        {
+          "id": "aic",
+          "type": "number",
+          "required": true,
+          "description": "AIC; NaN for quasi families."
+        },
+        {
+          "id": "rank",
+          "type": "integer",
+          "required": true,
+          "description": "Numerical rank of the model matrix."
+        },
+        {
+          "id": "dfResidual",
+          "type": "integer",
+          "required": true,
+          "description": "Residual degrees of freedom."
+        },
+        {
+          "id": "dfNull",
+          "type": "integer",
+          "required": true,
+          "description": "Degrees of freedom of the null deviance."
+        },
+        {
+          "id": "iter",
+          "type": "integer",
+          "required": true,
+          "description": "Number of IRLS iterations."
+        },
+        {
+          "id": "converged",
+          "type": "boolean",
+          "required": true,
+          "description": "Whether the iterations converged."
+        },
+        {
+          "id": "boundary",
+          "type": "boolean",
+          "required": true,
+          "description": "Whether the final iteration step was truncated."
+        },
+        {
+          "id": "y",
+          "type": "numeric-vector",
+          "required": true,
+          "description": "Response after family-specific preparation."
+        },
+        {
+          "id": "priorWeights",
+          "type": "numeric-vector",
+          "required": true,
+          "description": "Prior weights after response preparation."
+        },
+        {
+          "id": "weights",
+          "type": "numeric-vector",
+          "required": true,
+          "description": "Working weights from the last weighted least-squares step."
+        },
+        {
+          "id": "residuals",
+          "type": "numeric-vector",
+          "required": true,
+          "description": "Working residuals."
+        },
+        {
+          "id": "family",
+          "type": "glm-family-name",
+          "required": true,
+          "description": "Resolved family name."
+        },
+        {
+          "id": "link",
+          "type": "string",
+          "required": true,
+          "description": "Resolved link name."
+        },
+        {
+          "id": "warnings",
+          "type": "string-vector",
+          "required": true,
+          "description": "Warnings generated during fitting, in order of first occurrence."
+        },
+        {
+          "id": "qr",
+          "type": "qr-decomposition-or-undefined",
+          "required": true,
+          "description": "QR decomposition of the last weighted least-squares problem; undefined for a model without columns."
+        },
+        {
+          "id": "model",
+          "type": "glm-model-state",
+          "required": true,
+          "description": "Stored model data and settings used by refit and inference methods."
+        },
+        {
+          "id": "naAction",
+          "type": "na-action-info",
+          "required": false,
+          "description": "Missing-row information, present when any input row was omitted."
+        },
+        {
+          "id": "usedRows",
+          "type": "boolean-vector",
+          "required": false,
+          "description": "Rows used by the last weighted least-squares step; optional implementation detail."
+        },
+        {
+          "id": "inputRowCount",
+          "type": "integer",
+          "required": false,
+          "description": "Number of input rows before missing-row omission; optional implementation detail."
+        }
+      ]
     },
     {
       "id": "glm-formula-result",
       "kind": "record",
-      "description": "Formula-form generalized linear model result, extending the matrix-form result with formula term metadata."
+      "description": "Formula-form generalized linear model result, extending the matrix-form result with formula term metadata.",
+      "fields": [
+        {
+          "id": "coefficients",
+          "type": "numeric-vector",
+          "required": true,
+          "description": "Estimated coefficients; NaN for aliased columns."
+        },
+        {
+          "id": "fittedValues",
+          "type": "numeric-vector",
+          "required": true,
+          "description": "Fitted means for retained rows."
+        },
+        {
+          "id": "linearPredictors",
+          "type": "numeric-vector",
+          "required": true,
+          "description": "Linear predictors including the offset."
+        },
+        {
+          "id": "deviance",
+          "type": "number",
+          "required": true,
+          "description": "Residual deviance."
+        },
+        {
+          "id": "nullDeviance",
+          "type": "number",
+          "required": true,
+          "description": "Null deviance."
+        },
+        {
+          "id": "aic",
+          "type": "number",
+          "required": true,
+          "description": "AIC; NaN for quasi families."
+        },
+        {
+          "id": "rank",
+          "type": "integer",
+          "required": true,
+          "description": "Numerical rank of the model matrix."
+        },
+        {
+          "id": "dfResidual",
+          "type": "integer",
+          "required": true,
+          "description": "Residual degrees of freedom."
+        },
+        {
+          "id": "dfNull",
+          "type": "integer",
+          "required": true,
+          "description": "Degrees of freedom of the null deviance."
+        },
+        {
+          "id": "iter",
+          "type": "integer",
+          "required": true,
+          "description": "Number of IRLS iterations."
+        },
+        {
+          "id": "converged",
+          "type": "boolean",
+          "required": true,
+          "description": "Whether the iterations converged."
+        },
+        {
+          "id": "boundary",
+          "type": "boolean",
+          "required": true,
+          "description": "Whether the final iteration step was truncated."
+        },
+        {
+          "id": "y",
+          "type": "numeric-vector",
+          "required": true,
+          "description": "Response after family-specific preparation."
+        },
+        {
+          "id": "priorWeights",
+          "type": "numeric-vector",
+          "required": true,
+          "description": "Prior weights after response preparation."
+        },
+        {
+          "id": "weights",
+          "type": "numeric-vector",
+          "required": true,
+          "description": "Working weights from the last weighted least-squares step."
+        },
+        {
+          "id": "residuals",
+          "type": "numeric-vector",
+          "required": true,
+          "description": "Working residuals."
+        },
+        {
+          "id": "family",
+          "type": "glm-family-name",
+          "required": true,
+          "description": "Resolved family name."
+        },
+        {
+          "id": "link",
+          "type": "string",
+          "required": true,
+          "description": "Resolved link name."
+        },
+        {
+          "id": "warnings",
+          "type": "string-vector",
+          "required": true,
+          "description": "Warnings generated during fitting, in order of first occurrence."
+        },
+        {
+          "id": "qr",
+          "type": "qr-decomposition-or-undefined",
+          "required": true,
+          "description": "QR decomposition of the last weighted least-squares problem; undefined for a model without columns."
+        },
+        {
+          "id": "model",
+          "type": "glm-model-state",
+          "required": true,
+          "description": "Stored model data and settings used by refit and inference methods."
+        },
+        {
+          "id": "naAction",
+          "type": "na-action-info",
+          "required": false,
+          "description": "Missing-row information, present when any input row was omitted."
+        },
+        {
+          "id": "formula",
+          "type": "string",
+          "required": true,
+          "description": "Formula string; formula overload only."
+        },
+        {
+          "id": "response",
+          "type": "string",
+          "required": true,
+          "description": "Response variable name; formula overload only."
+        },
+        {
+          "id": "coefNames",
+          "type": "string-vector",
+          "required": true,
+          "description": "Coefficient names; formula overload only."
+        },
+        {
+          "id": "assign",
+          "type": "integer-vector",
+          "required": true,
+          "description": "Term index assigned to each coefficient; formula overload only."
+        },
+        {
+          "id": "termLabels",
+          "type": "string-vector",
+          "required": true,
+          "description": "Labels of model terms; formula overload only."
+        },
+        {
+          "id": "order",
+          "type": "integer-vector",
+          "required": true,
+          "description": "Degree of each model term; formula overload only."
+        },
+        {
+          "id": "variables",
+          "type": "string-vector",
+          "required": true,
+          "description": "Formula variables; formula overload only."
+        },
+        {
+          "id": "factors",
+          "type": "integer-matrix",
+          "required": true,
+          "description": "Term-to-variable factor codes; formula overload only."
+        },
+        {
+          "id": "formulaInfo",
+          "type": "formula-model-info-or-undefined",
+          "required": false,
+          "description": "Stored formula design metadata, when present."
+        },
+        {
+          "id": "usedRows",
+          "type": "boolean-vector",
+          "required": false,
+          "description": "Rows used by the last weighted least-squares step; optional implementation detail."
+        },
+        {
+          "id": "inputRowCount",
+          "type": "integer",
+          "required": false,
+          "description": "Number of input rows before missing-row omission; optional implementation detail."
+        },
+        {
+          "id": "fitOptions",
+          "type": "glm-formula-options",
+          "required": false,
+          "description": "Frozen copy of options used for formula-model refitting; formula overload only."
+        }
+      ]
     },
     {
       "id": "numeric-matrix-or-vector",
@@ -469,12 +821,112 @@
     {
       "id": "glm-model-state",
       "kind": "record",
-      "description": "Stored design matrix, response, prior weights, offset, family, fitting controls, and retained row indices."
+      "description": "Stored design matrix, response, prior weights, offset, family, fitting controls, and retained row indices.",
+      "fields": [
+        {
+          "id": "x",
+          "type": "matrix",
+          "required": true,
+          "description": "Model matrix after missing-row omission."
+        },
+        {
+          "id": "columnNames",
+          "type": "string-vector",
+          "required": true,
+          "description": "Model matrix column names."
+        },
+        {
+          "id": "yGiven",
+          "type": "numeric-vector-or-matrix",
+          "required": true,
+          "description": "Response as supplied, as a vector or two-column matrix."
+        },
+        {
+          "id": "priorGiven",
+          "type": "numeric-vector",
+          "required": true,
+          "description": "Prior weights as supplied."
+        },
+        {
+          "id": "offset",
+          "type": "numeric-vector",
+          "required": true,
+          "description": "Offset, one per row."
+        },
+        {
+          "id": "hasOffset",
+          "type": "boolean",
+          "required": true,
+          "description": "Whether an offset was supplied."
+        },
+        {
+          "id": "intercept",
+          "type": "boolean",
+          "required": true,
+          "description": "Whether the model includes an intercept."
+        },
+        {
+          "id": "familySpec",
+          "type": "glm-family-spec",
+          "required": true,
+          "description": "Resolved family and link specification."
+        },
+        {
+          "id": "epsilon",
+          "type": "number",
+          "required": true,
+          "description": "Convergence tolerance."
+        },
+        {
+          "id": "maxit",
+          "type": "integer",
+          "required": true,
+          "description": "Maximum iteration count."
+        },
+        {
+          "id": "start",
+          "type": "numeric-vector",
+          "required": true,
+          "description": "Starting coefficients, or undefined when not supplied."
+        },
+        {
+          "id": "yScale",
+          "type": "number",
+          "required": false,
+          "description": "Power-of-two response scaling exponent when present."
+        },
+        {
+          "id": "rows",
+          "type": "integer-vector",
+          "required": true,
+          "description": "Zero-based input row indices used by the fit."
+        }
+      ]
     },
     {
       "id": "na-action-info",
       "kind": "record",
-      "description": "Missing-row action metadata: action type, omitted zero-based row indices, and original input row count."
+      "description": "Missing-row action metadata: action type, omitted zero-based row indices, and original input row count.",
+      "fields": [
+        {
+          "id": "type",
+          "type": "na-action-info-type",
+          "required": true,
+          "description": "Missing-row action recorded on the fit."
+        },
+        {
+          "id": "omitted",
+          "type": "integer-vector",
+          "required": true,
+          "description": "Zero-based indices of omitted input rows."
+        },
+        {
+          "id": "nInput",
+          "type": "integer",
+          "required": true,
+          "description": "Number of input rows."
+        }
+      ]
     },
     {
       "id": "formula-model-info-or-undefined",
@@ -612,6 +1064,15 @@
       "acceptedValues": [
         "omit",
         "fail"
+      ]
+    },
+    {
+      "id": "na-action-info-type",
+      "kind": "semantic",
+      "description": "Missing-row action recorded in a fitted result; fail is not a recorded outcome.",
+      "acceptedValues": [
+        "omit",
+        "exclude"
       ]
     }
   ]
