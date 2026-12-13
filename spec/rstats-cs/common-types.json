@@ -2010,7 +2010,6 @@
       "id": "number-pair",
       "kind": "vector",
       "description": "A pair of numeric values.",
-      "itemType": null,
       "elementType": "number",
       "length": 2
     },
