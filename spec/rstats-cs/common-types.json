@@ -296,7 +296,8 @@
       "id": "count-pair",
       "kind": "vector",
       "description": "A two-element ordered pair of non-negative integer counts: successes followed by failures.",
-      "elementType": "integer"
+      "elementType": "integer",
+      "length": 2
     },
     {
       "id": "number-or-count-pair",
