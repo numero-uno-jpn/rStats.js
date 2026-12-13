@@ -114,6 +114,30 @@ try {
         console.log("PASS common-types: rejects non-positive fixed vector lengths");
       }
 
+      const missingMapValueType = JSON.parse(await readFile(validData, "utf8"));
+      delete missingMapValueType.types.find((type) => type.id === "formula-state-map").valueType;
+      const missingMapValueTypePath = join(temporaryDirectory, "common-types.missing-map-value-type.json");
+      await writeFile(missingMapValueTypePath, JSON.stringify(missingMapValueType, null, 2) + "\n");
+      const missingMapValueTypeResult = validate(schema, missingMapValueTypePath);
+      if (missingMapValueTypeResult.status === 0) {
+        failures += 1;
+        console.error("FAIL common-types: schema accepted a map without valueType");
+      } else {
+        console.log("PASS common-types: rejects maps without valueType");
+      }
+
+      const invalidVectorItemType = JSON.parse(await readFile(validData, "utf8"));
+      invalidVectorItemType.types.find((type) => type.id === "expression-argument-vector").itemType = 42;
+      const invalidVectorItemTypePath = join(temporaryDirectory, "common-types.invalid-vector-item-type.json");
+      await writeFile(invalidVectorItemTypePath, JSON.stringify(invalidVectorItemType, null, 2) + "\n");
+      const invalidVectorItemTypeResult = validate(schema, invalidVectorItemTypePath);
+      if (invalidVectorItemTypeResult.status === 0) {
+        failures += 1;
+        console.error("FAIL common-types: schema accepted a non-string vector itemType");
+      } else {
+        console.log("PASS common-types: rejects non-string vector itemType");
+      }
+
       const emptyRecordFields = JSON.parse(await readFile(validData, "utf8"));
       emptyRecordFields.types.find((type) => type.id === "p-adjust-options").fields = [];
       const emptyRecordFieldsPath = join(temporaryDirectory, "common-types.empty-record-fields.json");
