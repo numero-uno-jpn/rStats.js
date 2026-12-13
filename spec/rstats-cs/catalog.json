@@ -1,0 +1,12 @@
+{
+  "formatVersion": "0.1.0",
+  "catalog": [
+    {
+      "id": "rstats.hypothesis.t-test",
+      "name": "tTest",
+      "area": "hypothesis-tests",
+      "spec": "functions/hypothesis-tests/t-test.json",
+      "status": "draft"
+    }
+  ]
+}
