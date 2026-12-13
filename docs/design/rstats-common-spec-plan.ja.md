@@ -1055,3 +1055,8 @@ optional parameter や optional record field は TypeScript 上で undefined を
 function contract の option descriptor で required が省略された場合は optional と解釈するよう、TypeScript checker の requiredness 比較を修正した。また、複数 overload が同じ options interface を共有しながら overload ごとに有効な option subset を記述する場合、別 overload で宣言済みの property を未文書化 property と誤判定しないようにした。tTest の formula form における paired 指定は、既存の error condition により拒否される挙動を維持する。
 
 tTest の naAction を string から専用 semantic type t-test-na-action に変更し、omit / fail の有限 domain を共通型 registry と揃えた。
+### A.66 binomTest options descriptor の明示
+
+binomTest の p / alternative / confLevel を options descriptor として追加し、型・optional 性・default・alternative の canonical acceptedValues と abbreviation 規則を機械可読化した。既存の binomial-test-options record fields と対応させ、option object の公開 interface と関数契約を同じ registry 参照で照合できるようにした。
+
+second argument n に options object を渡す overload 位置の受理は引き続き argument type と semantic variant で表現し、同じ option fields を重複記述しない。
