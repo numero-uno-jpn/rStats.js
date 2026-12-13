@@ -984,3 +984,10 @@ DFS の visiting / visited 状態で循環を検出し、検出時は参照経�
 - p-adjust-method: 8つの正式 method 名
 
 JSON Schema は空でない一意な文字列配列を要求し、Ajv regression probe で空配列と scalar への誤配置を拒否する。bootstrap validator も semantic kind 以外での指定を拒否する。p-adjust-method の unambiguous abbreviation は正式値集合とは別の受理規則であり、各関数契約に記述された abbreviation の規則を維持する。ここでの acceptedValues は canonical domain の列挙であり、すべての入力表記を列挙したものではない。
+
+
+### A.55 共通 numeric vector から関数固有の NaN 意味を分離
+
+`numeric-vector` と `sample-vector` の共通型 description から、NaN を missing とする関数固有の説明を取り除き、欠損・非有限値の扱いは consuming function が定義すると明確化した。従来の共通説明は tTest の挙動を型全体へ一般化しており、Shapiro-Wilk の NaN 除外、GLM の行単位 naAction、dnorm の NaN 伝播などと混同する余地があった。
+
+該当する関数契約では、tTest の sample x/y、shapiroTest の x、GLM matrix form の x/y に `allowNaN: true` を明示し、説明文に各関数の欠損処理を記載した。dnorm の NaN 伝播は既存の契約記述を維持する。これは入力契約の局所化であり、runtime behavior の変更ではない。
