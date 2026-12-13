@@ -1105,3 +1105,8 @@ string 全体や略記を含む広い型については、静的に証明でき�
 semantic union の shape 照合で、ある variant が静的に判定不能であることを「一致」と同一視しないようにした。各 union constituent について、確実に一致する variant があれば一致、すべての variant が不一致なら不一致、どれも確定できず一つ以上が未判定なら未判定を返す。record field の型照合も同様に未判定状態を保持する。
 
 これにより broad string や未記述の record alternative を誤って「検証済み」と扱わない。checker の集計には静的に表現できなかった shape check 数を明示し、README にも判定不能の扱いを記載した。
+### A.76 function contract metadata drift の mutation coverage
+
+bootstrap mutation suite に function spec 側の mutation を追加した。pAdjust の method option について、shared record field と異なる type、requiredness、acceptedValues を与えた場合に validator が拒否することを検査する。テストごとに元の spec JSON を保存し、成功・失敗にかかわらず finally で復元するため、一時 repository 内の canonical spec は汚染されない。
+
+これにより common-types 側の不正値だけでなく、function contract 側の二重記述が drift した場合も回帰テストできる。
