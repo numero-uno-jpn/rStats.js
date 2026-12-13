@@ -1080,3 +1080,8 @@ bootstrap validator に、function contract の option descriptor と common-typ
 shared type registry の cross-file invariant を回帰テストできるよう、bootstrap validator を一時的な最小 repository copy 上で実行する mutation test suite を追加した。canonical registry の受理に加え、未知の record field type、record と semantic variant をまたぐ循環、重複 field ID、不正な固定長、未知の elementType、未知の semantic variant を拒否することを確認する構成である。
 
 テストは実 repository のファイルを変更せず、一時ディレクトリを finally で削除する。npm run spec:validate に組み込んだが、現時点では CI / Node 実行は未実施。
+### A.71 option acceptedValues と semantic domain の照合
+
+option descriptor の acceptedValues も、参照する共通 semantic type の acceptedValues と照合するようにした。semantic union の場合は variants をたどり、有限 domain を持つ variant が一つあれば、その canonical value list と option descriptor が一致することを確認する。glm family name のように string と record の両方を持つ union も扱う。string 型全体など registry に有限 domain がない場合は推測しない。
+
+bootstrap mutation suite に domain の一部を欠落させる mutation を追加し、function contract と shared semantic type の不一致を検出する構成にした。
