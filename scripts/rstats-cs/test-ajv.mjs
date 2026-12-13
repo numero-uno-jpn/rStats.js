@@ -176,6 +176,18 @@ try {
         console.log("PASS function: rejects duplicate acceptedValues");
       }
 
+      const invalidErrorKind = JSON.parse(await readFile(validData, "utf8"));
+      invalidErrorKind.errors.conditions[0].kind = "NotAnErrorClass";
+      const invalidErrorKindPath = join(temporaryDirectory, "function.invalid-error-kind.json");
+      await writeFile(invalidErrorKindPath, JSON.stringify(invalidErrorKind, null, 2) + "\n");
+      const invalidErrorKindResult = validate(schema, invalidErrorKindPath);
+      if (invalidErrorKindResult.status === 0) {
+        failures += 1;
+        console.error("FAIL function: schema accepted an unsupported error condition kind");
+      } else {
+        console.log("PASS function: rejects unsupported error condition kinds");
+      }
+
       const overloadConstraint = JSON.parse(await readFile(validData, "utf8"));
       overloadConstraint.contract.overloads[0].constraints = [{
         kind: "range",
