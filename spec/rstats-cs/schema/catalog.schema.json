@@ -1,0 +1,60 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://rstats.js/spec/rstats-cs/schema/catalog.schema.json",
+  "title": "rStats-CS function catalogue",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "formatVersion",
+    "catalog"
+  ],
+  "properties": {
+    "formatVersion": {
+      "const": "0.1.0"
+    },
+    "catalog": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/catalogEntry"
+      },
+      "minItems": 1
+    }
+  },
+  "$defs": {
+    "catalogEntry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "name",
+        "area",
+        "spec"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^rstats\\.[a-z0-9.-]+$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "area": {
+          "type": "string",
+          "minLength": 1
+        },
+        "spec": {
+          "type": "string",
+          "pattern": "^functions/.+\\.json$"
+        },
+        "status": {
+          "enum": [
+            "draft",
+            "reviewed",
+            "stable"
+          ]
+        }
+      }
+    }
+  }
+}
