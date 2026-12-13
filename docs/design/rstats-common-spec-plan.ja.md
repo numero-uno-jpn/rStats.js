@@ -908,3 +908,11 @@ NaN 除外後の標本数 3〜5000、有限値要件、全値同一の拒否、W
 退化データ用 R oracle を参照先として登録した。
 
 この追加は仕様・カタログ・既存検証資産への索引のみであり、統計計算コードや fixture の数値を変更していない。
+
+
+### A.46 5仕様の静的参照整合性レビュー
+
+catalog に登録された5仕様を Git tree と照合した。各 specification file と TypeScript implementation source が存在し、
+参照している common type ID はすべて registry に定義され、verification の test / fixture / oracle path もすべて
+repository 内に存在することを静的に確認した。これは JSON Schema・TypeScript checker・Vitest・R oracle の実行結果ではない。
+GitHub Actions とローカルのテスト実行は引き続き保留し、統計計算コードには変更を加えていない。
