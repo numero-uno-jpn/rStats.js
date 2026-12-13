@@ -91,6 +91,37 @@ try {
   };
   for (const type of sharedTypes.types) visitTypeReferences(type.id);
 
+  const recordDefinitionsFor = (typeId, seen = new Set()) => {
+    if (seen.has(typeId)) return [];
+    const type = sharedTypeById.get(typeId);
+    if (!type) return [];
+    const nextSeen = new Set(seen);
+    nextSeen.add(typeId);
+    if (type.kind === "record") return [type];
+    if (type.kind !== "semantic") return [];
+    return (type.variants ?? []).flatMap((variantId) => recordDefinitionsFor(variantId, nextSeen));
+  };
+  const checkOptionDescriptors = (typeId, options, context) => {
+    const records = recordDefinitionsFor(typeId).filter((type) => Array.isArray(type.fields));
+    if (records.length === 0) return;
+    for (const option of options ?? []) {
+      const candidates = records.flatMap((record) => record.fields.filter((field) => field.id === option.id));
+      if (candidates.length === 0) {
+        fail(`${context}: option "${option.id}" is not declared by shared record type "${typeId}"`);
+        continue;
+      }
+      const expectedRequired = option.required ?? false;
+      const matching = candidates.find((field) => field.type === option.type && field.required === expectedRequired);
+      if (!matching) {
+        fail(`${context}: option "${option.id}" differs from shared record metadata (type: ${candidates.map((field) => field.type).join("/")}; required: ${candidates.map((field) => field.required).join("/")})`);
+        continue;
+      }
+      if (Array.isArray(option.options) && option.options.length > 0) {
+        checkOptionDescriptors(matching.type, option.options, `${context}.${option.id}`);
+      }
+    }
+  };
+
   for (const type of sharedTypes.types) {
     if (Object.hasOwn(type, "acceptedValues") && type.kind !== "semantic") {
       fail(`shared type "${type.id}" may declare acceptedValues only when kind is semantic`);
@@ -270,6 +301,9 @@ try {
         if (seenArgumentIds.has(arg.id)) fail(`${entry.spec}: duplicate argument ID ${arg.id} in overload ${index + 1}`);
         seenArgumentIds.add(arg.id);
         if (!typeIds.has(arg.type)) fail(`${entry.spec}: unknown argument type ID: ${arg.type}`);
+        if (Array.isArray(arg.options) && arg.options.length > 0) {
+          checkOptionDescriptors(arg.type, arg.options, `${entry.spec}: overload "${overload.id}" argument "${arg.id}"`);
+        }
         validateDefault(arg, `${entry.spec}: argument "${arg.id}"`);
         const checkOptions = (options, scope) => {
           const optionIds = new Set();
