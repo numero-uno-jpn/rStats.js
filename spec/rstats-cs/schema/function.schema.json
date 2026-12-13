@@ -313,7 +313,13 @@
                 "type": "string"
               },
               "kind": {
-                "type": "string"
+                "type": "string",
+                "enum": [
+                  "Error",
+                  "TypeError",
+                  "RangeError",
+                  "SyntaxError"
+                ]
               }
             },
             "additionalProperties": false
