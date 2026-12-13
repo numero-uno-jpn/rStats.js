@@ -751,3 +751,7 @@ bootstrap validator に以下の横断検査を追加した。
 ### A.20 パス検証のクロスプラットフォーム化
 
 bootstrap validator の spec root containment check を、`/` の文字列 prefix 比較から Node.js の `path.relative` / `isAbsolute` / `sep` による判定へ変更した。Windows の区切り文字でも正しく動作し、root 外へのパス参照を引き続き拒否する。
+
+### A.21 option 定義の単一形式化
+
+現行3仕様の確認により、旧形式の `argument.properties` map は使用されていないことを確認した。曖昧な二重表現を残さないため、function schema からこの未使用フィールドを削除し、全 option を `options` 配列に統一した。TypeScript checker と UI control 参照検査からも旧 map の fallback を削除した。これにより option descriptor の必須 ID・型・必須性などを一貫して schema 検証できる。
