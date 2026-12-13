@@ -882,7 +882,8 @@
       {
         "id": "naAction",
         "type": "na-action-info",
-        "description": "Missing-row information, present when any input row was omitted."
+        "description": "Missing-row information, present when any input row was omitted.",
+        "required": false
       },
       {
         "id": "formula",
@@ -936,7 +937,8 @@
         "id": "formulaInfo",
         "type": "formula-model-info-or-undefined",
         "description": "Stored formula design metadata, when present.",
-        "conditional": "overload == formula"
+        "conditional": "overload == formula",
+        "required": false
       }
     ]
   },
