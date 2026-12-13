@@ -1169,3 +1169,8 @@ checker は QR の undefined union、FormulaModelInfo 内の string-keyed maps�
 GLM の factor contrast / factor level options は TypeScript の `Record<string, ...>` に合わせて map kind に変更した。さらに `glm-link` を自由な string ではなく、実装が受け付ける named link domain と power-link record の union に分けた。`optional-string` も string / undefined の明示的な variant とした。
 
 t-test・binomial・Shapiro-Wilk の result fields と shared record fields を照合した。HTest は14 fields、t-test result は16 fields、binomial result は14 fields、Shapiro-Wilk result は13 fieldsで、各関数仕様と optionality の不一致は解消した。
+### A.88 result overload / inherited option record の横断照合
+
+6つの function spec の result type / result field と common registry の参照整合を再確認した。t-test・binomial・Shapiro-Wilk の各 result record は TypeScript の継承を含む実際の戻り値 shape と一致した。binomial の `parameterName` は HTest 由来の optional property であるため、function spec 側も `required: false` に修正した。
+
+GLM の formula / matrix overload について、overload-specific resultType ごとに conditional result fields を振り分け、34 / 34 と 24 / 24 fields が type / requiredness とも一致することを確認した。GLM formula options も NaActionOptions / GlmOptions からの継承と Omit を反映した10 fieldsが registry と一致した。
