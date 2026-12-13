@@ -934,3 +934,10 @@ catalog の6仕様について、JSON document の読み取り、各 spec / impl
 参照 common type ID の解決、verification path のカテゴリ prefix と実在を静的に再確認した。6件すべてで
 未解決 type と参照先欠落は見つからなかった。これは実行時の schema / TypeScript / Vitest 検証の代替ではない。
 ローカルテストと Actions は実行していない。
+
+
+### A.49 共通型 registry の vector / matrix 要素型の明示
+
+共通型 registry の vector / matrix 定義に scalar type ID の `elementType` を追加した。numeric / integer / string / boolean の各 vector、numeric / integer matrix、および count pair を明示的に分類する。scalar・record・semantic union にはこの属性を付けず、複合的な受理形状を単純な配列型へ誤って縮約しない。
+
+JSON Schema は vector / matrix に `elementType` を必須とし、それ以外の kind では禁止する。bootstrap validator は参照先が registry に存在し、かつ scalar kind であることを確認する。Ajv regression probes に欠落・誤配置ケースを追加した。これは言語非依存の型メタデータ整備であり、runtime API・統計計算・数値 fixture は変更しない。
