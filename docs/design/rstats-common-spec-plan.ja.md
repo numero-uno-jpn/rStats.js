@@ -1034,3 +1034,9 @@ TypeScript checker は record variant の field 名・requiredness・宣言さ�
 t-test-options と distribution-density-options に全 option field を追加し、glm-options と glm-formula-options にもそれぞれの公開 TypeScript interface に対応する field metadata を追加した。t-test の formula form に固有の欠損処理は、新設 t-test-na-action の omit / fail として分離した。
 
 これにより6つの draft function contract で参照する主要な option record のうち、共通型 registry が定義する field 構造をより広く機械照合できる。formula / matrix GLM の weights・offset の型の違いも別 record に保持し、両者を一つの曖昧な options 型へ統合しない。runtime API と統計計算には変更を加えていない。
+
+### A.62 matrix/vector union と readonly input の静的照合
+
+TypeScript checker の vector shape 判定を union constituent ごとに行うようにし、MatrixInput の各 row が readonly number[] または Float64Array の union である公開型を正しく扱えるようにした。GLM matrix overload の predictor / response は matrix と vector の union であり、matrix row 自体にも複数の許容表現があるため、単一の array element type として判定すると誤検出する。
+
+現在の6仕様について common type ID の参照解決、vector/matrix elementType、fixed length、record field type、semantic variant、reference graph の循環を再点検した。静的 registry checks では unresolved reference と cycle は見つからなかった。これは GitHub 上の内容を使った静的確認であり、Ajv / TypeScript checker / Vitest を実行した結果ではない。
