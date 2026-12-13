@@ -24,7 +24,7 @@ Run:
 npm run spec:validate
 ```
 
-Validation combines four checks. The repository-owned bootstrap checker verifies catalogue-to-file
+Validation combines five checks. The repository-owned bootstrap checker verifies catalogue-to-file
 consistency, unique function and field IDs, required sections, argument positions, and shared-type
 references. Ajv CLI `5.0.0`, explicitly configured for JSON Schema Draft 2020-12, validates the
 catalogue, shared-type registry, and every function contract against their respective schemas. Ajv CLI is invoked at a pinned version through `npx`; it is a development/CI
