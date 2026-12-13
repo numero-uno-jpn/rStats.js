@@ -88,6 +88,10 @@ try {
   await expectFailure("unknown semantic variant", (doc) => {
     doc.types.find((type) => type.id === "numeric-input").variants[0] = "not-registered";
   }, "references unknown variant", originalRegistry);
+
+  await expectFailure("option accepted-value domain mismatch", (doc) => {
+    doc.types.find((type) => type.id === "alternative-hypothesis").acceptedValues.pop();
+  }, "acceptedValues differ from the shared semantic type domain", originalRegistry);
 } finally {
   await rm(tempRoot, { recursive: true, force: true });
 }
