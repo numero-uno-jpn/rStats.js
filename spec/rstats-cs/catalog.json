@@ -287,6 +287,27 @@
       "area": "distributions",
       "spec": "functions/distributions/qbinom.json",
       "status": "draft"
+    },
+    {
+      "id": "rstats.distribution.dpois",
+      "name": "dpois",
+      "area": "distributions",
+      "spec": "functions/distributions/dpois.json",
+      "status": "draft"
+    },
+    {
+      "id": "rstats.distribution.ppois",
+      "name": "ppois",
+      "area": "distributions",
+      "spec": "functions/distributions/ppois.json",
+      "status": "draft"
+    },
+    {
+      "id": "rstats.distribution.qpois",
+      "name": "qpois",
+      "area": "distributions",
+      "spec": "functions/distributions/qpois.json",
+      "status": "draft"
     }
   ]
 }
