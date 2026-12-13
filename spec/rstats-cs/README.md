@@ -21,13 +21,16 @@ This directory contains the language-neutral public contracts for rStats functio
 Run:
 
 ```sh
-node scripts/rstats-cs/validate.mjs
+npm run spec:validate
 ```
 
-The bootstrap validator checks JSON parsing, catalogue-to-file consistency, unique function IDs,
-required top-level sections, and referenced shared type IDs. It deliberately does not claim full
-JSON Schema Draft 2020-12 validation. A standards-compliant schema validator will be added when
-the repository adopts an explicit validator dependency.
+Validation has two layers. The repository-owned bootstrap checker verifies catalogue-to-file
+consistency, unique function and field IDs, required sections, argument positions, and shared-type
+references. It is followed by Ajv CLI `5.0.0`, explicitly configured for JSON Schema Draft 2020-12,
+which validates the catalogue, shared-type registry, and every function contract against their
+respective schemas. Ajv CLI is invoked at a pinned version through `npx`; it is a development/CI
+validator only and is not a runtime dependency of rStats.js. The schema validation does not execute
+or interpret the declarative constraint expressions.
 
 ## Contract authoring rules
 
