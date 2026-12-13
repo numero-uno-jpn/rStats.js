@@ -763,3 +763,7 @@ overload に直接付与する `constraints` が、option の `constraints` と�
 ### A.23 制約式 validator のパス境界
 
 制約式 validator にも bootstrap validator と同じ spec root containment check を追加した。カタログに記載された spec path が root 外を指す場合、ファイルを読み込む前に拒否する。validator を単独実行した場合も同じ境界を守る。
+
+### A.24 discriminated union の誤照合防止
+
+nested option 型に複数の object constituent がある場合、プロパティ集合を単純に合成すると、別 variant のフィールドを同時に必須と誤認する可能性がある。checker は object constituent がちょうど1つの場合に限って nested record を照合し、複数 variant は未対応としてスキップする。現行 GLM family specification は単一 object constituent のため対象となる。
