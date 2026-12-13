@@ -948,3 +948,10 @@ JSON Schema は vector / matrix に `elementType` を必須とし、それ以外
 TypeScript API checker の vector / matrix 要素型対応表をコード内の重複定義から共通型 registry 由来へ変更した。各 vector / matrix type ID の期待要素カテゴリは `elementType` を参照し、integer は TypeScript の number 表現へ対応付ける。今後、新しい共通 vector / matrix 型を追加した際に checker 側の別表を更新し忘れる不整合を減らす。
 
 これは既存の静的型形状チェックの情報源を統一する変更であり、型の意味を TypeScript から推測したり、runtime・統計計算を変更したりしない。検証実行は最終一括検証に留保する。
+
+
+### A.51 semantic union の参照可能な variant の明示
+
+共通型 registry の semantic 型のうち、既存の説明から構成要素が明確な10型に `variants` を追加した。numeric vector と options record の union、scalar と vector の union、matrix と vector の union、GLM family name と family specification、integer count と count pair などを共通型 ID の参照として表現する。
+
+JSON Schema は `variants` を semantic kind に限定し、2件以上の一意な文字列 ID を要求する。bootstrap validator は各参照先の registry 登録を確認する。variant に列挙値・undefined・null・関数固有の条件を含む semantic type は無理に分解せず、既存の自然言語 description を維持する。variant の記述は意味の完全な機械化ではなく、共通型同士で構成される部分の参照可能化である。
