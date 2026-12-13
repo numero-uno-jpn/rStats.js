@@ -13,7 +13,7 @@ const any = (v: unknown): never => v as never;
 describe("U1 fisherTest r x c: a limit on the work of the network algorithm", () => {
   it("U1 a 5 x 5 table of n = 250 is an error at once, not a crash of the process (R: FEXACT error 6)", () => {
     const t = Array.from({ length: 5 }, (_, i) => Array.from({ length: 5 }, (_, j) => 8 + ((i + j) % 5)));
-    // about 17 s here (the work limit 2e8, about 2.5 GB); before 1.44.3 about 90 s and then "JavaScript heap out of memory"
+    // about 9 s here (the work limit 1e8, about 1.5 GB); before 1.44.3 about 90 s and then "JavaScript heap out of memory"
     const err = expectWithin(80_000, () => {
       try {
         fisherTest(t);

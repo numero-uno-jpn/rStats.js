@@ -116,7 +116,7 @@ export interface FisherTestResult extends Omit<HTest, "statistic" | "statisticNa
  * observed margins, drawn from the random stream of {@link setSeed} exactly as in R.
  *
  * The exact test of a table larger than 2 x 2 stops with a RangeError that suggests `simulatePValue` when it needs more
- * than 2e8 steps of the network algorithm (about 2.5 GB of memory and 15-20 s; a 4 x 4 table of n = 200 is beyond it),
+ * than 1e8 steps of the network algorithm (about 1.5 GB of memory and 9 s; a 4 x 4 table of n = 200 is beyond it),
  * as R stops with "FEXACT error" when its `workspace` is too small.
  *
  * With `midp: true` (2 x 2 only), the mid-p version of exact2x2's `fisher.exact()`: the p-value and the interval come
@@ -586,11 +586,12 @@ class LogSum {
  * 5 x 5 table with n = 250 ran out of memory and crashed the process (it cannot be caught). R's FEXACT stops with
  * "FEXACT error 6/7 ... Increase workspace" at a size set by `workspace`; this limit counts steps instead, so it does
  * not depend on the machine. The limit is set by memory, not time (the user's decision, 1.44.3): the memory grows with
- * the work (about 10 MB per 1e6), so 2e8 is about 2.5 GB and 18 s here; tables the network handled before keep
+ * the work (about 10 MB per 1e6), so 1e8 is about 1.5 GB and 9 s here (2e8, 2.5 GB, was killed in a Linux container
+ * under emulation, 1.44.3); tables the network handled before keep
  * their values where they fit (a 4 x 4 table of equal counts 9, n = 144: 6.6e7, 4.6 s, 0.9 GB), and a 4 x 4 table of
  * n = 200 (4.1e8: 34 s and 4 GB, at the edge of a crash) is an error now (D1462)
  */
-const RXC_WORK_LIMIT = 2e8;
+const RXC_WORK_LIMIT = 1e8;
 
 function rxcTooLarge(): never {
   throw new RangeError(

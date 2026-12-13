@@ -28,8 +28,24 @@ const part = args[0];
 const promptName = args.includes("--prompt") ? args[args.indexOf("--prompt") + 1] : undefined;
 const tag = promptName ? `${part}-${promptName}` : part;
 const useR = !args.includes("--no-r");
-const spec = PARTS.parts[part];
+// (diff<k>: the k-th chunk of `git diff origin/main...HEAD -- src` with 15 lines of context, files of about 1800 diff
+// lines together; with --prompt diff, for the review of a release's change)
+const diffChunks = () => {
+  const files = spawnSync("git", ["diff", "--name-only", "origin/main...HEAD", "--", "src"], { cwd: ROOT, encoding: "utf8" }).stdout.split("\n").filter((f) => f.endsWith(".ts"));
+  const chunks = []; let cur = [], n = 0;
+  for (const f of files) {
+    const d = spawnSync("git", ["diff", "-U15", "origin/main...HEAD", "--", f], { cwd: ROOT, encoding: "utf8", maxBuffer: 64 * 1024 * 1024 }).stdout;
+    const l = d.split("\n").length;
+    if (n + l > 1800 && cur.length) { chunks.push(cur); cur = []; n = 0; }
+    cur.push({ f, d }); n += l;
+  }
+  if (cur.length) chunks.push(cur);
+  return chunks;
+};
+const diffPart = /^diff(\d+)$/.exec(part);
+const spec = diffPart ? (() => { const c = diffChunks()[Number(diffPart[1]) - 1]; if (!c) throw new Error(`no diff chunk ${diffPart[1]}`); return { title: `the change from origin/main, chunk ${diffPart[1]}`, files: c.map((x) => x.f), diff: c.map((x) => x.d).join("\n") }; })() : PARTS.parts[part];
 if (spec === undefined) throw new Error(`unknown part ${part}`);
+if (args.includes("--count-diff")) { console.log(diffChunks().length); process.exit(0); }
 const WORK = join(homedir(), ".claude/jobs/e76da9c2/tmp/glm", tag);
 mkdirSync(WORK, { recursive: true });
 const LOG = join(WORK, "calls.log");
@@ -87,7 +103,7 @@ function parseJson(text) {
 }
 
 // the source, numbered
-const source = spec.files.map((f) => {
+const source = spec.diff ?? spec.files.map((f) => {
   const lines = readFileSync(join(ROOT, f), "utf8").split("\n");
   return `===== ${f} =====\n` + lines.map((l, i) => `${String(i + 1).padStart(5)}| ${l}`).join("\n");
 }).join("\n\n");
@@ -97,7 +113,7 @@ const T = Object.assign({}, ...(await Promise.all(ENTRIES.map((f) => import(join
 const exportsList = Object.keys(T).sort().join(", ");
 
 const SYSTEM = readFileSync(join(ROOT, `briefs/debug/glm-review-prompt${promptName ? `-${promptName}` : ""}.md`), "utf8");
-const user = `Part: ${part} (${spec.title}).\n\nThe exports of the library object T (call them as T.name(...)):\n${exportsList}\n\nThe source of this part:\n\n${source}`;
+const user = `Part: ${part} (${spec.title}).\n\nThe exports of the library object T (call them as T.name(...)):\n${exportsList}\n\n${spec.diff ? "The diff" : "The source of this part"}:\n\n${source}`;
 
 // a finding's script: run confined (read dist and its own folder only)
 function runScript(id, body) {

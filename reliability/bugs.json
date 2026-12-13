@@ -1148,8 +1148,8 @@
    "severity": "medium",
    "foundBy": "review",
    "area": "tests",
-   "en": "`fisherTest`'s exact test of a table larger than 2 x 2 had no limit: a 5 x 5 table of n = 250 ran out of memory after about 90 s and crashed the process (it cannot be caught); it now stops with an error that suggests simulatePValue at 2e8 steps (about 2.5 GB, D1462)",
-   "ja": "2 × 2 より大きい表の `fisherTest` の正確検定に上限がなく、n = 250 の 5 × 5 表で約 90 秒後にメモリを使い切ってプロセスが落ちた (捕まえられない)。今は 2e8 手順 (約 2.5 GB) で simulatePValue を勧めるエラー (D1462)"
+   "en": "`fisherTest`'s exact test of a table larger than 2 x 2 had no limit: a 5 x 5 table of n = 250 ran out of memory after about 90 s and crashed the process (it cannot be caught); it now stops with an error that suggests simulatePValue at 1e8 steps (about 1.5 GB, D1462)",
+   "ja": "2 × 2 より大きい表の `fisherTest` の正確検定に上限がなく、n = 250 の 5 × 5 表で約 90 秒後にメモリを使い切ってプロセスが落ちた (捕まえられない)。今は 1e8 手順 (約 1.5 GB) で simulatePValue を勧めるエラー (D1462)"
   },
   {
    "id": "TS7",
