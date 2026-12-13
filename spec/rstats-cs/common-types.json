@@ -2549,6 +2549,48 @@
       "description": "Tukey five-number summary in minimum, lower hinge, median, upper hinge, maximum order.",
       "elementType": "number",
       "length": 5
+    },
+    {
+      "id": "rank-ties-method",
+      "kind": "semantic",
+      "description": "Tie-ranking rule used by rank.",
+      "acceptedValues": [
+        "average",
+        "first",
+        "last",
+        "random",
+        "max",
+        "min"
+      ]
+    },
+    {
+      "id": "rank-na-last",
+      "kind": "semantic",
+      "description": "Placement policy for NaN observations in rank.",
+      "acceptedValues": [
+        "last",
+        "first",
+        "keep"
+      ]
+    },
+    {
+      "id": "rank-options",
+      "kind": "record",
+      "description": "Options controlling tie ranking and placement of missing observations.",
+      "fields": [
+        {
+          "id": "tiesMethod",
+          "type": "rank-ties-method",
+          "required": false,
+          "description": "Tie-ranking rule; unambiguous prefixes are accepted."
+        },
+        {
+          "id": "naLast",
+          "type": "rank-na-last",
+          "required": false,
+          "description": "Place NaN values first or last, or preserve them as NaN."
+        }
+      ]
     }
   ]
 }
