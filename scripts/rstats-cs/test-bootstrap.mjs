@@ -38,13 +38,13 @@ async function expectSpecFailure(name, specRelativePath, mutate, expectedMessage
   try {
     const document = JSON.parse(original);
     mutate(document);
-    await writeFile(path, JSON.stringify(document, null, 2) + "\\n");
+    await writeFile(path, JSON.stringify(document, null, 2) + "\n");
     const result = runValidator();
     if (result.status === 0 || !result.output.includes(expectedMessage)) {
       failures += 1;
-      process.stderr.write("FAIL " + name + ": expected validator failure containing " + expectedMessage + "\\n" + result.output + "\\n");
+      process.stderr.write("FAIL " + name + ": expected validator failure containing " + expectedMessage + "\n" + result.output + "\n");
     } else {
-      process.stdout.write("PASS " + name + "\\n");
+      process.stdout.write("PASS " + name + "\n");
     }
   } finally {
     await writeFile(path, original);
@@ -116,7 +116,7 @@ try {
     doc.types.find((type) => type.id === "alternative-hypothesis").acceptedValues.pop();
   }, "acceptedValues differ from the shared semantic type domain", originalRegistry);
 
-  await writeFile(registryPath, JSON.stringify(originalRegistry, null, 2) + "\\n");
+  await writeFile(registryPath, JSON.stringify(originalRegistry, null, 2) + "\n");
 
   const pAdjustSpecPath = "functions/hypothesis-tests/p-adjust.json";
   await expectSpecFailure("option type differs from shared record", pAdjustSpecPath, (spec) => {
