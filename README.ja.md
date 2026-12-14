@@ -430,3 +430,26 @@ MIT です。数値計算の部品は、SciPy の xsf・scipy.stats・QUADPACK �
 (BSL-1.0)、statsmodels (BSD-3)、LAPACK の参照実装 (修正 BSD) から移植しています。パブリックドメインの
 LINPACK・EISPACK・Cephes・QUADPACK・netlib のコードも使っています。詳しくは
 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) (英語) を見てください。
+
+## 設定 UI の自動生成
+
+追加の `/ui` サブパスには、rStats.js のメタデータから設定画面を構築するための、UI フレームワーク非依存のヘルパーを用意しています。公開パッケージでは生成済み manifest を `/ui-metadata` から取得できます。アプリ側は各統計関数のフォームを個別に実装せず、control 一覧と既定値を利用できます。
+
+```ts
+import uiMetadata from "@numero-uno-jpn/rstats/ui-metadata" with { type: "json" };
+import { tTest } from "@numero-uno-jpn/rstats";
+import { resolveUiDefinition, buildFunctionArguments } from "@numero-uno-jpn/rstats/ui";
+
+const definition = resolveUiDefinition(uiMetadata, "rstats.hypothesis.t-test", "samples");
+// definition.controls を React / Vue / 独自 UI などで描画する
+const built = buildFunctionArguments(definition, {
+  x: [5.1, 5.4, 5.8],
+  "options.alternative": "two.sided",
+  "options.paired": false,
+});
+if (built.ok) {
+  const result = Reflect.apply(tTest, undefined, [...built.args]);
+}
+```
+
+ヘルパーは overload の解決、既定値と control の提供、基本的な入力型・選択肢の検証、位置引数と入れ子 options の組み立てを行います。統計計算は行わず、計算エンジンは従来どおり rStats.js の関数です。widget の描画、レイアウト、データ列選択、アプリ固有 adapter はアプリ開発者が自由に実装できます。
