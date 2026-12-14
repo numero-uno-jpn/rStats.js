@@ -58,7 +58,7 @@ python -m http.server 8000
 
 ## UI localization (i18n)
 
-The sample includes Japanese and English message resources in `locales/ja.json` and `locales/en.json`. The language selector switches the generated `mean` form between them without rebuilding its input values.
+The sample includes Japanese and English message resources in `locales/catalog.json`. The language selector switches the generated `mean` form between them without rebuilding its input values.
 
 The public UI API exports `createUiTranslator`, `validateUiLocalizationCatalog`, and `getUiLocalizationCoverage`. Pass the translator as the fourth argument to `resolveUiDefinition(manifest, functionId, overloadId, translator)`; the resolved controls then contain localized labels, help, and choice descriptors. `renderUiForm` also accepts the translator for renderer-owned strings such as the select placeholder.
 
