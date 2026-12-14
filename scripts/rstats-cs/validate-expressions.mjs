@@ -23,7 +23,7 @@ function tokenize(source) {
       /^(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?/.exec(rest) ??
       /^(?:"(?:[^"\\]|\\.)*"|'(?:[^'\\]|\\.)*')/.exec(rest) ??
       /^[(),+-]/.exec(rest);
-    if (!match) throw new Error(\`unexpected token at offset \${offset}\`);
+    if (!match) throw new Error(`unexpected token at offset ${offset}`);
     tokens.push(match[0]);
     offset += match[0].length;
   }
@@ -36,7 +36,7 @@ function parseExpression(source) {
   const peek = () => tokens[index];
   const take = () => tokens[index++];
   const expect = (value) => {
-    if (take() !== value) throw new Error(\`expected "\${value}"\`);
+    if (take() !== value) throw new Error(`expected "${value}"`);
   };
   const identifier = () => {
     const token = take();
@@ -60,7 +60,7 @@ function parseExpression(source) {
     if (peek() && (/^(?:\d|\.)/.test(peek()) || /^["']/.test(peek()))) { take(); return; }
     const name = identifier();
     if (peek() === "(") {
-      if (!allowedPredicates.has(name)) throw new Error(\`function "\${name}" is not allowed\`);
+      if (!allowedPredicates.has(name)) throw new Error(`function "${name}" is not allowed`);
       take();
       identifier();
       expect(")");
@@ -87,7 +87,7 @@ function parseExpression(source) {
   }
   if (tokens.length === 0) throw new Error("expression is empty");
   disjunction();
-  if (index !== tokens.length) throw new Error(\`unexpected token "\${peek()}"\`);
+  if (index !== tokens.length) throw new Error(`unexpected token "${peek()}"`);
 }
 
 const invalidExamples = [
@@ -102,7 +102,7 @@ const invalidExamples = [
 for (const expression of invalidExamples) {
   let accepted = false;
   try { parseExpression(expression); accepted = true; } catch {}
-  if (accepted) throw new Error(\`constraint parser accepted invalid expression: \${expression}\`);
+  if (accepted) throw new Error(`constraint parser accepted invalid expression: ${expression}`);
 }
 for (const expression of [
   "unknown > 0",
@@ -199,14 +199,14 @@ for (const entry of catalog.catalog ?? []) {
     } catch (error) {
       failures += 1;
       console.error(
-        \`FAIL \${entry.spec} constraint \${index + 1}: \${error instanceof Error ? error.message : String(error)}\`,
+        `FAIL ${entry.spec} constraint ${index + 1}: ${error instanceof Error ? error.message : String(error)}`,
       );
     }
   }
 }
 if (failures > 0) {
-  console.error(\`rStats-CS constraint-expression validation failed (\${failures} error(s), \${checked} checked).\`);
+  console.error(`rStats-CS constraint-expression validation failed (${failures} error(s), ${checked} checked).`);
   process.exitCode = 1;
 } else {
-  console.log(\`rStats-CS constraint-expression validation passed (\${checked} expression(s); parse only, no evaluation).\`);
+  console.log(`rStats-CS constraint-expression validation passed (${checked} expression(s); parse only, no evaluation).`);
 }
