@@ -529,3 +529,6 @@ No changes were made to `main`; no merge or pull request was created. Stop point
 - model-result adapter を実際の異分野間連携へ拡張。sample に `lmer` の fit 生成フォームと `emmeans` の後続フォームを追加し、`kind: "lmer"` の fit object のみを consumer registry から選択できるようにした。PCA predictor は引き続き `kind: "princomp"` のみを選択する。
 - lmer fit は内部状態を持つため、JSON serialization / clone を行わず、同じ fit object reference を `emmeans` に渡す。DataFrame adapter も実 DataFrame object を渡す。README / guide にこの制約を記載。
 - これで model-result-picker の概念例は PCA → predictor と lmer → emmeans の2系統になった。全 emmeans 対応 fit kind の registry 登録は未完了。実行検証は未実施。
+
+
+- `test/ui.test.ts` に lmer formula/DataFrame overload から fit object を作り、その同一 object を emmeans の model-result-picker value として渡す invocation 比較を追加。直接呼び出し `emmeans(fit, "treatment")` と結果を照合する構成。テストは計画に従い未実行。
