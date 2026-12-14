@@ -603,3 +603,6 @@ No changes were made to `main`; no merge or pull request was created. Stop point
 - rmaMv.options.R の named-matrix adapter で、行列名の重複を拒否するようにした。names は行・列の対応付けに使うため、重複ラベルを許すと意味の曖昧な入力を通してしまう。既存の非空・正方・有限値チェックは維持。
 - 変更は sample adapter の入力境界だけであり、統計計算・既存 API・package exports は変更していない。
 - 静的な契約レビューのみ。TypeScript compile / Vitest / metadata generation / schema validation / CI / browser interaction は未実施。
+
+
+- sample README に model-result registry と named-matrix adapter の入力境界を追記。構造検証と統計関数に委譲する制約を区別した。
