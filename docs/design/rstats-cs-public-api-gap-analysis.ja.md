@@ -22,7 +22,7 @@ inventory commit: `08b72a291e92b7fb327e76a4243aba8a1a3ce099`
 | 未収録 function export paths | 1,332 |
 | non-function export paths | 1,765 |
 | distinct non-function type exports | 1,103 |
-| common-types registry | 179 |
+| common-types registry | 181 |
 | type exports referenced by function signatures | 1,002 |
 | type exports referenced only by other public types | 2 |
 | standalone public type exports | 99 |
