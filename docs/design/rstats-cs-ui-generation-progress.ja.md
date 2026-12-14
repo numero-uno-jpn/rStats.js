@@ -535,3 +535,23 @@ No changes were made to `main`; no merge or pull request was created. Stop point
 
 
 - matrix-picker の共通 adapter を PCA だけでなく `varimax` にも接続。矩形の因子負荷量行列でも同じ adapter を使い、関数固有の正方性・対称性・正定値性などの条件は既存計算関数へ委譲する。sample UI に追加し、ガイドと triage の状態を更新。
+
+
+## Adapter follow-up pass — 2026-12-14
+
+この実装パスで行う共通 adapter の実例整備と優先順位調査を完了。
+
+- DataFrame: tTest formula と lmer formula の2経路で、アプリが保持する実 DataFrame object を選択して渡す。
+- Matrix / vector-or-matrix: princomp と varimax に同じ matrix editor adapter を適用。princompPredict は number[] / number[][] の両方を受け付ける。
+- Model result: princomp → princompPredict と lmer → emmeans の2系統。kind-filtered registry により consumer が許す fit type だけを表示し、fit object は clone / JSON 化せず同一 object reference を渡す。
+- Record: JSON-compatible record adapter を追加。宣言型に基づく56件の用途分類で、48件は generic JSON editor + argument-builder validation の候補、8件は専用 adapter / registry が必要と整理。
+- Gap triage: 既存 CI artifact の adapter-required 237件を role / widget / function / path で棚卸しし、P0〜P4 の優先順位付きレポートを実装。
+- Generator: union variant preset の引継ぎと source-defined fit object の model-result widget 推定を追加。generator smoke assertion と UI integration test を追加。
+
+### このパスの未実施事項
+
+- 最新 manifest / gap report の再生成と件数差分の確認。
+- TypeScript compile、Vitest、schema validation、CI、browser interaction。
+- emmeans が受け入れる全 model kind の registry 登録、record-input の専用8件、analysis matrix controls の残り関数への実例拡張、意味が確定できる control help の追加。
+
+上記の実行確認は、作業計画の「このセッションでは実行検証しない」という指示に従って未実施。未実行のテスト・smoke assertion を成功扱いにしていない。main への統合および PR 作成は行っていない。
