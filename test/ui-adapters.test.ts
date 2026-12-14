@@ -4,6 +4,7 @@ import {
   EMMEANS_MODEL_RESULT_KINDS,
   EMMEANS_CONSUMER_MODEL_KINDS,
   LM_CONSUMER_MODEL_KINDS,
+  GLM_CONSUMER_MODEL_KINDS,
   EMTRENDS_FIT_KINDS,
   REF_GRID_FIT_KINDS,
   JOINT_TESTS_OBJECT_KINDS,
@@ -532,5 +533,21 @@ describe("sample UI lm consumer model kind allowlists", () => {
     expect(registry.list(LM_CONSUMER_MODEL_KINDS.predict).map((entry) => entry.value)).toEqual([lmFit]);
     expect(LM_CONSUMER_MODEL_KINDS.confint).toEqual(["lm"]);
     expect(LM_CONSUMER_MODEL_KINDS.predict).toEqual(["lm"]);
+  });
+});
+
+
+describe("sample UI GLM consumer model kind allowlists", () => {
+  it("limits each GLM result consumer to GlmResult objects", () => {
+    const registry = createModelResultRegistry();
+    const glmFit = {};
+    const lmFit = {};
+    registry.register({ id: "glm", label: "Generalized linear model", kind: "glm", value: glmFit });
+    registry.register({ id: "lm", label: "Linear model", kind: "lm", value: lmFit });
+
+    for (const allowedKinds of Object.values(GLM_CONSUMER_MODEL_KINDS)) {
+      expect(registry.list(allowedKinds).map((entry) => entry.value)).toEqual([glmFit]);
+      expect(allowedKinds).toEqual(["glm"]);
+    }
   });
 });
