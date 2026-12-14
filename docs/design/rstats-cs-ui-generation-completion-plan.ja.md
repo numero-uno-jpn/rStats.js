@@ -44,7 +44,7 @@
 - C++ / Rust / Go 等への移植、Python ラッパー、rStats IR / MLIR をこの完成マイルストーンの必須条件にすること。
 - 既存関数の引数、戻り値、既定値、エラー挙動を UI 基盤の都合で変更すること。
 
-多言語対応や IR との連携は、UI 定義を言語・描画環境から独立させることで将来接続しやすくするが、今回の完成判定を遅らせる依存条件にはしない。
+i18n の基本基盤（locale resource、message ID、fallback、Renderer への translator 注入、日本語・英語の参照例と検査）は本計画の対象に含める。ただし、全 923 関数の全説明を一度に翻訳することは完成条件にしない。IR との連携は将来拡張とする。
 
 ### 3.2 既存 API の保護
 
@@ -278,6 +278,7 @@ API 名や具体的なモジュール境界は既存リポジトリの構成を�
 - visible / enabled / choices 条件と統計的制約を区別する。
 - データセット・列選択・formula 等の論理入力を定義する。
 - UI 中間表現の JSON Schema と静的検査を整備する。
+- 表示文字列と API value を分離し、locale-independent な message ID と choice descriptor を表現できるようにする。
 - 未指定の widget を安全な既定表示にできるルールを定義する。推測不能なものは未解決として返す。
 
 成果物:
@@ -330,6 +331,7 @@ API 名や具体的なモジュール境界は既存リポジトリの構成を�
 - 関数個別の補完は、本当に固有の情報に限定する。
 - 不明な統計的意味や値域を推測で補完しない。
 - 抽出結果と手書き metadata の矛盾を検出する。
+- locale resource、message ID、fallback、翻訳 coverage を解決・診断する。
 
 成果物:
 
@@ -354,6 +356,7 @@ API 名や具体的なモジュール境界は既存リポジトリの構成を�
 - Renderer が解釈する widget contract を定義する。
 - 少なくとも一つの参照 Renderer を実装する。
 - Renderer 固有のスタイル・レイアウト・テーマはアプリ側で差し替え可能にする。
+- locale と translator を Renderer に注入し、control / choice の label・help と renderer-owned message を解決する。
 - 条件式の評価と入力状態の更新を連動させる。
 
 成果物:
@@ -449,6 +452,7 @@ API 名や具体的なモジュール境界は既存リポジトリの構成を�
 - 関数追加時に extractor と coverage check が自動実行される CI を整備する。
 - TypeScript 宣言と抽出結果の差異、metadata の欠落・矛盾、条件式・schema の不正を CI で検出する。
 - 生成物の決定性と不要な差分がないことを確認する。
+- localization catalog の schema、BCP 47 locale、重複 locale、message placeholder 整合性を CI で検査する。
 - UI metadata の変更が既存 API の挙動に影響しないことを確認する。
 - バージョニングと互換性ルールを定義する。
 
