@@ -66,10 +66,10 @@
 - 公開 API 全体の未収録関数は coverage report で定量化できるようにしたが、report script は未実行であり、全 API を収録したという意味ではない。
 
 ### Phase 4 — 統計的意味の監査（静的 desk review 完了・条項単位の再照合は継続課題）
-- 初期50仕様の意味説明・overload・error/warning・verification metadata を一覧点検し、既存 A.90–A.109 の設計記録を確認した。現行88仕様のうち、この desk review の対象は50仕様に限られる。後から追加した38仕様（分布33・検定5）は同じ粒度の統計的意味監査をまだ受けていない。分布の tail / log / support / degenerate cases、記述統計の定義・missing policy、検定の仮説・統計量・自由度・区間、GLM overload と条件付き結果を分野別にレビューした。
+- 初期50仕様の意味説明・overload・error/warning・verification metadata を一覧点検し、既存 A.90–A.109 の設計記録を確認した。現行88仕様のうち、初期50仕様の desk review に加え、追加38仕様（分布33・検定5）の first-pass desk review を実施した。追加分の確認事項と仕様修正は `docs/design/rstats-cs-statistical-audit-followup.ja.md` に記録した。分布の tail / log / support / degenerate cases、記述統計の定義・missing policy、検定の仮説・統計量・自由度・区間、GLM overload と条件付き結果を分野別にレビューした。
 - Chi-squared の df = 0 における非心分布の点質量と qchisq の ncp = +Infinity endpoint exception を追加記述した。
 - 詳細な監査記録: `docs/design/rstats-cs-statistical-audit.ja.md`。
-- 対象50仕様についても、各条項を実装・テストと完全に突合する作業は継続課題。追加38仕様の desk review も未実施。数値的な正しさ・oracle 一致・schema validity は実行で確認していない。
+- 全88仕様について、各条項を実装・テスト・fixture・oracle と完全に突合する作業は継続課題。今回の追加38仕様の確認は first-pass desk review であり、数値的な正しさ・oracle 一致・schema validity は実行で確認していない。
 
 ### Phase 5 — 実行検証（このセッションでは実施しない）
 - `npm run spec:validate`、Ajv、TypeScript Compiler API、Vitest、CI は実行していない。
