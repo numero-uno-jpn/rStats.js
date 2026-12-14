@@ -106,3 +106,6 @@ The UI metadata CI workflow includes `test/ui-adapters.test.ts`; it runs the sam
 
 
 The sample registry also declares the `lm`-only consumers `confint` and `predict` in `LM_CONSUMER_MODEL_KINDS`. Both public overloads take an `LmResult`; the picker must not offer an `lmer` result merely because both are regression fits. This is the first extension of the result-kind contract beyond the emmeans family.
+
+
+The same result-kind registry now includes a GLM consumer map for `glmSummary`, `glmResiduals`, `glmHatvalues`, `glmRstandard`, `glmCooksDistance`, and `glmPredict`. Their public signatures consume `GlmResult`, so the picker admits `glm` fits and excludes ordinary `lm` fits. Together with the `lm` map (`confint` / `predict`) and the emmeans map, the sample now documents three distinct consumer families rather than treating all regression objects as interchangeable.
