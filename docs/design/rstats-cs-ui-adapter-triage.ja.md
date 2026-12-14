@@ -1,0 +1,83 @@
+# rStats-CS UI adapter 対応の優先順位調査
+
+- 調査日: 2026-12-14
+- 対象ブランチ: `docs/rstats-common-spec-plan`
+- 根拠: UI metadata workflow run `49308185694` の artifact
+- artifact 対象 commit: `2baf69087f9cc160b754bdcc5f7f41b18fe44361`
+- 対象: adapter-required controls 237 件
+- 注意: この集計は今回の union widget 推定修正より前の manifest。最新 generator で再生成した数値ではない。再生成後に差分を確認する。
+
+## 1. 全体
+
+| UI role | adapter-required controls | 主な widget |
+|---|---:|---|
+| analysis | 184 | data-frame-picker 91、record-input 56、matrix-picker 10、model-result-picker 9 |
+| support | 4 | record-input 3、model-result-picker 1 |
+| developer | 49 | matrix-picker 34、record-input 12、unknown 3 |
+| unclassified | 0 | — |
+| **合計** | **237** | |
+
+優先順位の内訳（今回追加した gap report の規則に従う）:
+
+| 優先度 | 件数 | 意味 |
+|---|---:|---|
+| P0 | 3 | unknown widget。型・入力契約の調査が必要 |
+| P1 | 167 | 分析 API の主要なデータ入力・結果オブジェクト |
+| P2 | 17 | その他の分析 API 専用 widget |
+| P3 | 4 | support API |
+| P4 | 46 | developer API の matrix / record |
+| **合計** | **237** | |
+
+## 2. P1 — 先に adapter の共通化を進める領域
+
+| widget | controls | 主な対象・判断 |
+|---|---:|---|
+| data-frame-picker | 91 | 85 関数。アプリの dataset registry から実 DataFrame object を返す共通 adapter が最優先。モデル fit の predict 用 `options.newdata` も含む |
+| record-input | 56 | 33 関数。contrasts / levels / at / multLevs / covariates / ops / start などの record。全てを同一の意味として扱わず、JSON record editor と意味別 preset の境界を確認する |
+| matrix-picker | 10 | cov2cor、covWt、glm、mahalanobis、mauchlyTest、mvrnorm、princomp、promax、rWishart、varimax。PCA sample の matrix adapter を共通形に拡張できる |
+| model-result-picker | 9 | emmeans、emtrends、jointTests、naResid、refGrid。結果型が異なるため、単一の無型 selector ではなく model kind を区別する registry adapter が必要 |
+| vector-or-matrix-picker | 1 | glm の y。vector と matrix の両方を保持する adapter の適用例 |
+
+## 3. P2 — 分野固有 widget
+
+analysis role の残り17件:
+
+| widget | controls | 対象 |
+|---|---:|---|
+| vector-or-column | 4 | glm の weights / offset |
+| data-frame-input | 3 | corTest、ksTest、wilcoxTest |
+| numeric-vector-or-matrix-input | 2 | chisqTest |
+| select-or-object | 2 | glm |
+| contingency-table-input | 1 | fisherTest |
+| factor-vector-input | 1 | chisqTest |
+| number-or-count-pair-input | 1 | binomTest |
+| numeric-vector-or-cdf-input | 1 | ksTest |
+| numeric-vector-or-options-input | 1 | wilcoxTest |
+| select-or-number-input | 1 | meanAD |
+| **合計** | **17** | |
+
+これらは widget 名だけから一般化せず、該当関数の公開引数型・既存 options・TSDoc を確認してから adapter contract を定める。
+
+## 4. P0 / P3 / P4
+
+- P0 の unknown 3件は developer role のみ。統計アプリの利用者向け adapter より先に、型抽出結果が unknown になった理由を調べる。
+- P3 は support role の record-input 3件と model-result-picker 1件。analysis adapter の後に扱う。
+- P4 は developer role の matrix-picker 34件と record-input 12件。低水準 API のため、統計アプリの標準的な操作を阻害しない範囲で後回しにする。
+
+## 5. 今回の実装との対応
+
+- sample app に data-frame-picker adapter（tTest formula）、matrix-picker adapter（princomp）、model-result-picker adapter（princompPredict）を追加した。
+- vector-or-matrix picker は数値ベクトルと矩形数値行列の両方を保持する adapter にした。
+- metadata generator は union 内の common type preset を引き継ぎ、`MatrixInput | null` と `MatrixInput | Sample` を別々の widget として解決する。
+- model-result-picker は source-defined object にも適用する。
+- gap report に P0〜P4 の集計と関数 / overload / path を含む一覧を追加した。
+
+## 6. 次の作業順
+
+1. 最新 manifest で gap report を再生成し、今回の widget 推定変更後の 237 件の差分を確認する。
+2. data-frame-picker のアプリ側 adapter 契約を、dataset ID ではなく実 DataFrame object を渡す規則としてサンプル・ガイドに固定する。
+3. record-input の56件を用途別に分け、JSON editor で安全に扱えるものと専用 adapter が必要なものを分類する。
+4. model-result-picker を emmeans 系の fit object に広げるため、fit kind を識別する app-side registry のサンプルを追加する。
+5. matrix-picker の残りの analysis functions に同じ matrix adapter を適用できることをサンプルで示す。developer 34件は後回しにする。
+
+実行検証は現在の作業指示に従い未実施。artifact に基づく静的な分類と実装判断であり、最新 manifest による再計測や CI 成功を意味しない。
