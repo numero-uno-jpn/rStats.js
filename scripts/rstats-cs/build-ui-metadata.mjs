@@ -89,10 +89,29 @@ function isColumnRecordValue(value) {
   return value.kind === "union" && value.variants?.length > 0 &&
     value.variants.every((variant) => variant.kind === "array");
 }
+function unionPresetWidget(shape) {
+  if (shape.kind !== "union" || !Array.isArray(shape.variants)) return null;
+  const concrete = shape.variants.filter((variant) =>
+    !["null", "undefined", "void"].includes(variant.kind));
+  if (concrete.length === 0) return null;
+  const widgets = concrete.map((variant) =>
+    variant.alias ? presetByAlias[variant.alias]?.widget : null);
+  if (widgets.some((widget) => typeof widget !== "string")) return null;
+  const unique = [...new Set(widgets)];
+  if (unique.length === 1) return unique[0];
+  if (unique.length === 2 && unique.includes("matrix-picker") &&
+      unique.includes("numeric-vector-input")) return "vector-or-matrix-picker";
+  return null;
+}
 function suggestedWidget(shape, path = "") {
   if (!shape) return "unknown";
   const preset = shape.alias ? presetByAlias[shape.alias] : null;
   if (preset?.widget) return preset.widget;
+  const unionWidget = unionPresetWidget(shape);
+  if (unionWidget) return unionWidget;
+  if ((shape.kind === "other" ||
+      (shape.kind === "object" && Array.isArray(shape.properties) && shape.properties.length > 0)) &&
+      /(^|\.)(fit|object)$/.test(path)) return "model-result-picker";
   if (shape.kind === "record") {
     if (/(^|\.)(data|covariates)$/.test(path) && isColumnRecordValue(shape.value)) return "data-frame-picker";
     return "record-input";
@@ -437,6 +456,9 @@ assertControlWidget("mean", 0, "options.trim", "number-input");
 assertControlWidget("tTest", 0, "x", "numeric-vector-input");
 assertControlWidget("tTest", 0, "options.paired", "checkbox");
 assertControlWidget("glm", 0, "data", "data-frame-picker");
+assertControlWidget("princomp", 0, "x", "matrix-picker");
+assertControlWidget("princompPredict", 0, "fit", "model-result-picker");
+assertControlWidget("princompPredict", 0, "newdata", "vector-or-matrix-picker");
 const glmDataControl = functions.find((item) => item.name === "glm")
   ?.overloads[0]?.controls.find((control) => control.path === "data");
 if (glmDataControl?.requiresAdapter !== true) {
