@@ -41,7 +41,7 @@
     <button id="run-mixed" type="button">混合モデルを推定</button>
     <output id="mixed-result" aria-live="polite">モデルを推定してください。</output>
     <h2>混合モデルの比較（Multi-fit adapter の例）</h2>
-    <p>2つの lmer fit を選択し、配列を受け取る lmerAnova overload を実行します。2件以上の選択が必要です。</p>
+    <p>2つ以上の lmer fit を選択し、配列を受け取る lmerAnova overload を実行します。比較するモデルは同一データ・同一行で、固定効果が入れ子になる必要があります。REML fit は既定で ML に再推定して比較します。</p>
     <div id="lmer-anova-settings"></div>
     <button id="run-lmer-anova" type="button">混合モデルを比較</button>
     <output id="lmer-anova-result" aria-live="polite">先に混合モデルを2つ推定してください。</output>
