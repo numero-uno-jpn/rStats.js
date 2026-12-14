@@ -725,3 +725,11 @@ No changes were made to `main`; no merge or pull request was created. Stop point
 - 各 allowlist の候補集合を registry に対して検査する regression test を追加。実際の fit object による各 consumer の runtime invocation は別途未確認。
 - commits: `3ab0036` (allowlists), `9482d46` (tests), `bbee0f0` (documentation).
 - Vitest / typecheck / browser interaction は未実施。成功扱いにしない。
+
+
+## 2026-12-15 — matrix adapter dispatch coverage
+
+- analysis role の matrix-picker 10関数すべてについて、関数別 path → default matrix → 編集値 → onChange の経路を通す regression test を追加。
+- 別関数の path を誤接続した場合に widget 作成前に拒否されることも test case 化。
+- これは adapter dispatch contract のテスト記述であり、10個の統計関数そのものの invocation や browser interaction ではない。
+- commit: `29562ff`。Vitest / typecheck は未実施。
