@@ -395,6 +395,15 @@ const summary = {
   controlsRequiringAdapter: functions.reduce((sum, item) =>
     sum + item.overloads.reduce((n, overload) =>
       n + overload.controls.filter((control) => control.requiresAdapter === true).length, 0), 0),
+  controlsWithFallbackLabel: functions.reduce((sum, item) =>
+    sum + item.overloads.reduce((n, overload) =>
+      n + overload.controls.filter((control) => control.label === control.path).length, 0), 0),
+  controlsWithNoHelp: functions.reduce((sum, item) =>
+    sum + item.overloads.reduce((n, overload) =>
+      n + overload.controls.filter((control) => control.help.length === 0).length, 0), 0),
+  controlsUsingTypeOnlyMetadata: functions.reduce((sum, item) =>
+    sum + item.overloads.reduce((n, overload) =>
+      n + overload.controls.filter((control) => control.source === "typescript").length, 0), 0),
   controlsWithDefaults: functions.reduce((sum, item) =>
     sum + item.overloads.reduce((n, overload) =>
       n + overload.controls.filter((control) => Object.hasOwn(control, "defaultValue")).length, 0), 0),
