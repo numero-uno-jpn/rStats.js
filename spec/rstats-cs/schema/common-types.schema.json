@@ -102,7 +102,7 @@
             "properties": {
               "id": {
                 "type": "string",
-                "pattern": "^[a-z][a-zA-Z0-9]*$"
+                "pattern": "^[A-Za-z][a-zA-Z0-9]*$"
               },
               "type": {
                 "type": "string",
