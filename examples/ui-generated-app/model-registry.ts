@@ -35,6 +35,14 @@ export function createModelResultRegistry(): ModelResultRegistry {
 
   return {
     register(result) {
+      if (!result.id.trim()) throw new Error("Model result id must not be empty.");
+      if (!result.label.trim()) throw new Error("Model result label must not be empty.");
+      if (!(EMMEANS_MODEL_RESULT_KINDS as readonly string[]).includes(result.kind)) {
+        throw new Error("Unsupported model result kind: " + String(result.kind));
+      }
+      if (result.value === null || typeof result.value !== "object") {
+        throw new TypeError("Model result value must be the original object reference.");
+      }
       if (ids.has(result.id)) throw new Error("Duplicate model result id: " + result.id);
       ids.add(result.id);
       entries.push(result);
