@@ -10,7 +10,7 @@
 - `princompPredict`: `model-result-picker` adapter で直前に作成した PCA fit を選び、別の数値行列を渡す
 - `record-input`: `record-adapters.ts` に汎用 JSON record と、数値 map / 文字列ペア map / callback registry / named matrix / time-operation registry の専用 adapter factory を用意
 
-matrix adapter は JSON を解析し、空行列・不揃いの行・非数値・非有限値を拒否してから数値行列を渡します。record adapter は JSON object のみを受け付け、null / 配列 / scalar を拒否します。vector-or-matrix adapter は有限な数値ベクトルも受け付け、API が許す両方の形を保持します。model-result adapter も UI 用 ID ではなく、選択した fit object 本体を渡します。`model-registry.ts` は emmeans の fit kind（lm / aov / glm / manova / lmer / glmer / clm / clmm / polr / coxph / coxme）と emmprep / EmmGrid の結果 kind を登録できる app-side registry です。実際に利用可能な候補はアプリが生成・保持した object だけです。
+共通 matrix adapter は `matrix-adapters.ts` にあり、JSON を解析し、空行列・不揃いの行・非数値・非有限値を拒否してから数値行列を渡します。analysis role の matrix controls は cov2cor / covWt / glm / mahalanobis / mauchlyTest / mvrnorm / promax / rWishart / princomp / varimax の10関数で同じ adapter を再利用できます。record adapter は JSON object のみを受け付け、null / 配列 / scalar を拒否します。vector-or-matrix adapter は有限な数値ベクトルも受け付け、API が許す両方の形を保持します。model-result adapter も UI 用 ID ではなく、選択した fit object 本体を渡します。`model-registry.ts` は emmeans の fit kind（lm / aov / glm / manova / lmer / glmer / clm / clmm / polr / coxph / coxme）と emmprep / EmmGrid の結果 kind を登録できる app-side registry です。実際に利用可能な候補はアプリが生成・保持した object だけです。
 
 ## 起動方法
 
