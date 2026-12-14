@@ -727,6 +727,7 @@ describe("sample UI multi-fit result picker adapter", () => {
     expect(select.multiple).toBe(true);
     expect(options.map((option) => option.value)).toEqual(["lmer", "glmer", "glm"]);
     expect(validity).toContain("2 fitted results");
+    expect(changed).toBeUndefined();
     options.find((option) => option.value === "glmer")!.selected = true;
     options.find((option) => option.value === "glm")!.selected = true;
     listener?.();
