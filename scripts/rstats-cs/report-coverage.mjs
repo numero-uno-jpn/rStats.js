@@ -86,6 +86,14 @@ for (const entry of catalog.catalog) {
   collectKnownTypeIds(spec, directlyReferenced);
 }
 collectKnownTypeIds(sharedTypes, registryReferenced);
+const registryUnreferencedTypes = sharedTypes.types
+  .filter((type) => !registryReferenced.has(type.id))
+  .map((type) => type.id)
+  .sort();
+const nowhereReferencedTypes = sharedTypes.types
+  .filter((type) => !directlyReferenced.has(type.id) && !registryReferenced.has(type.id))
+  .map((type) => type.id)
+  .sort();
 const contractUnreferencedTypes = sharedTypes.types
   .filter((type) => !directlyReferenced.has(type.id))
   .map((type) => type.id)
@@ -101,6 +109,8 @@ const report = {
   sharedTypes: sharedTypes.types.length,
   sharedTypesDirectlyReferencedByContracts: directlyReferenced.size,
   sharedTypesNotDirectlyReferencedByContracts: contractUnreferencedTypes,
+  sharedTypesReferencedByOtherSharedTypes: sharedTypes.types.length - registryUnreferencedTypes.length,
+  sharedTypesNotReferencedByContractsOrRegistry: nowhereReferencedTypes,
 };
 console.log(JSON.stringify(report, null, 2));
 if (unknownCatalog.length > 0) process.exitCode = 1;
