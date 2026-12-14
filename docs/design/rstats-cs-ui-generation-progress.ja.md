@@ -428,3 +428,5 @@ From successful UI workflow `49307341220` after no-input classification, unknown
 - UI metadata gap report: 5,399 controls with at least one gap; 12,076 gap entries. By code: adapter-required 237, generated label 5,379, missing help 1,463, type-only metadata 4,994, unknown widget 3.
 - Analysis role alone: 783 functions, 4,638 controls with gaps; adapter-required 184, generated label 4,618, missing help 1,286, type-only metadata 4,303.
 - This is a diagnostic baseline, not a claim that every generated label needs manual editing. Prioritize analysis controls and shared presets; do not hand-author all 5,379 labels or all 835 uncovered statistical contracts.
+
+- Integration guide adapter example corrected to pass the selected DataFrame object to `onChange`, rather than a UI-only dataset ID. This matches the runnable sample app and the actual argument contract (commit `ee6d4b0`).
