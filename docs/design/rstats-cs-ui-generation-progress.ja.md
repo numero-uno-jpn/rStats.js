@@ -696,3 +696,5 @@ No changes were made to `main`; no merge or pull request was created. Stop point
 - README に8関数の factory 登録テストを追記。commit: `38987aa` tests、`20ca78a` documentation。
 - テストは未実行。実際の DOM input → function invocation は未確認。
 - model-result registry の fit / result kind 13種類（11 fit kinds + emmprep + emmGrid）すべてを登録できることを確認する unit test を追加。consumer ごとの許可集合や実関数 invocation の確認とは区別する。commit `60a12db`。テスト未実行。
+
+- README の regression coverage に emmeans model / result kind 13種類の登録テストを追記。commit `f4e7a75`。
