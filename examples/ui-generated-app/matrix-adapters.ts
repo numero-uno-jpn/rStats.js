@@ -72,7 +72,7 @@ export const ANALYSIS_MATRIX_CONTROL_PATHS = {
   mvrnorm: ["Sigma"],
   promax: ["x"],
   rWishart: ["sigma"],
-  princomp: ["x"],
+  princomp: ["x", "covmat"],
   varimax: ["x"],
 } as const;
 
