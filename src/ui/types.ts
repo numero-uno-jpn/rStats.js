@@ -66,11 +66,14 @@ export interface UiOverloadMetadata {
   readonly controls: readonly UiControlMetadata[];
 }
 
+export type UiFunctionRole = "analysis" | "support" | "developer" | "unclassified";
+
 export interface UiFunctionMetadata {
   readonly id: string;
   readonly name: string;
   readonly description: string;
   readonly areas: readonly string[];
+  readonly uiRole: UiFunctionRole;
   readonly overloads: readonly UiOverloadMetadata[];
 }
 
@@ -83,6 +86,7 @@ export interface ResolvedUiDefinition {
   readonly name: string;
   readonly description: string;
   readonly areas: readonly string[];
+  readonly uiRole: UiFunctionRole;
   readonly overloadId: string;
   readonly overloadIds: readonly string[];
   readonly signature: string;
