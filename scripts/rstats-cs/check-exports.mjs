@@ -494,7 +494,6 @@ function checkOptionProperties(parameter, argument, context, knownOptionNames = 
     }
   }
 
-  const expectedNames = new Set(expected.map((option) => option.id));
   for (const actual of actualProperties) {
     if (!expectedNames.has(actual.getName()) && !knownOptionNames.has(actual.getName())) {
       count += 1;
