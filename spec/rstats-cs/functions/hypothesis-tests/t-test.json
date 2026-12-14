@@ -374,7 +374,7 @@
         "argument": "options.confLevel",
         "widget": "number-input",
         "label": "Confidence level",
-        "help": "Confidence level for the interval; strictly between 0 and 1.",
+        "help": "Confidence level for the interval; the allowed range includes both 0 and 1.",
         "order": 5
       }
     ]
