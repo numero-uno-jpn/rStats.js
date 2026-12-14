@@ -220,8 +220,8 @@ rStats.js の公開 API 全体について、公開面の取りこぼしがな�
 - 専用 GitHub Actions workflow `.github/workflows/public-api-inventory.yml` を追加し、inventory / coverage report を artifact として出力する構成にした。
 
 ### 未完了・実行待ち
-- 初回 workflow 実行では TypeScript 7.0.2 の import から `ts.sys` が取得できず停止した。Compiler API に依存する既存 `check-exports.mjs` も同じ問題を持つため、両スクリプトを Node の `createRequire` と明示的 CompilerHost に変更した。
-- workflow run 49205235552 は修正確認中に後続 push で cancel。最新 run 49205552772 は queued。最終結果と artifact は未取得。
+- 初回 workflow 実行では TypeScript 7.0.2 は JavaScript Compiler API 自体を同梱しないため、`ts.sys` だけでなく `ScriptTarget` / `createProgram` も取得できず停止した。これは TypeScript 7.0 の仕様である。Microsoft が提供する `@typescript/typescript6` 互換パッケージを開発依存に追加し、inventory / export checker は同パッケージの TypeScript 6 API を使うように変更した。明示的 CompilerHost は維持し、`ts.sys` に依存しない。
+- workflow run 49205235552 および 49205552772 は修正中の後続 push で cancel。TypeScript 6 API 依存を導入した最新 run 49205723619 は進行中。最終結果と artifact は未取得。
 - そのため、export 総数、callable export 数、既存50契約の一致数、未収録関数数、non-function gap 数はまだ確定していない。
 - TypeScript の型文字列は診断用であり、統計仕様の言語中立な定義ではない。引数・戻り値の厳密な意味対応は別途必要。
 - class の継承メンバー、namespace 配下の再帰的な member tree、runtime export parity は現行 inventory の対象外として明示した。必要性を確認後に拡張する。
