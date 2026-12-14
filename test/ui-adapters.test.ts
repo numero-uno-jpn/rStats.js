@@ -242,7 +242,7 @@ describe("sample UI record adapter value contracts", () => {
     const callbackResult = runAdapter(callbackAdapter, '{"name":"upper"}', { name: callback });
     expect(callbackResult.displayed).toContain('"upper"');
     expect(callbackResult.value).toEqual({ name: callback });
-    expect((callbackResult.value as Record<string, (part: string) => string>).name("x")).toBe("X");
+    expect((callbackResult.value as Record<string, (part: string) => string>).name!("x")).toBe("X");
 
     const operation = Object.freeze({ type: "tdc", value: "dose" });
     const operationAdapter = createRecordInputAdapters("tmerge", {
