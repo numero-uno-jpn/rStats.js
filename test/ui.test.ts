@@ -1,5 +1,12 @@
 import { describe, expect, it } from "vitest";
-import { buildFunctionArguments, evaluateUiCondition, listUiFunctions, resolveUiDefinition } from "../src/ui/index.js";
+import {
+  buildFunctionArguments,
+  evaluateUiCondition,
+  getVisibleUiControls,
+  isUiControlEnabled,
+  listUiFunctions,
+  resolveUiDefinition,
+} from "../src/ui/index.js";
 import type { UiMetadataManifest, UiTypeShape } from "../src/ui/index.js";
 
 const numberShape: UiTypeShape = { kind: "number", text: "number" };
@@ -84,8 +91,8 @@ const manifest: UiMetadataManifest = {
             { path: "x", widget: "numeric-vector-input", source: "preset", label: "First sample", help: "", required: true, order: 1 },
             { path: "y", widget: "union-input", source: "typescript", label: "Second sample or options", help: "", required: false, order: 2 },
             { path: "options", widget: "group", source: "typescript", label: "Options", help: "", required: false, order: 3 },
-            { path: "options.alternative", widget: "select", source: "contract", label: "Alternative", help: "", required: false, acceptedValues: ["two.sided", "less", "greater"], defaultValue: "two.sided", order: 4 },
-            { path: "options.paired", widget: "checkbox", source: "contract", label: "Paired", help: "", required: false, defaultValue: false, order: 5 },
+            { path: "options.alternative", widget: "select", source: "contract", label: "Alternative", help: "", required: false, acceptedValues: ["two.sided", "less", "greater"], defaultValue: "two.sided", visibleWhen: "overload == samples", order: 4 },
+            { path: "options.paired", widget: "checkbox", source: "contract", label: "Paired", help: "", required: false, defaultValue: false, enabledWhen: "options.paired == true", order: 5 },
           ],
         },
       ],
@@ -154,6 +161,16 @@ describe("framework-neutral UI metadata", () => {
       literals: ["matrix"],
     })).toBe(true);
     expect(() => evaluateUiCondition("window.alert(1)", { overload: "formula" })).toThrow();
+  });
+
+
+  it("resolves conditional control visibility and enabled state", () => {
+    const definition = resolveUiDefinition(manifest, "tTest", "samples");
+    const values = { options: { paired: true } };
+    expect(getVisibleUiControls(definition, values).some((control) => control.path === "options.alternative")).toBe(true);
+    const paired = definition.controls.find((control) => control.path === "options.paired")!;
+    expect(isUiControlEnabled(definition, paired, values)).toBe(true);
+    expect(isUiControlEnabled(definition, paired, { options: { paired: false } })).toBe(false);
   });
 
   it("requires an overload selection when a function has multiple overloads", () => {
