@@ -12,6 +12,8 @@ const root = resolve(dirname(fileURLToPath(import.meta.url)), "../..");
 const readJson = async (path) => JSON.parse(await readFile(resolve(root, path), "utf8"));
 const inventory = await readJson("spec/rstats-cs/generated/public-api-inventory.json");
 const catalog = await readJson("spec/rstats-cs/catalog.json");
+const uiPresets = await readJson("spec/rstats-cs/ui-presets.json");
+const presetByAlias = uiPresets.typeAliases ?? {};
 
 const contracts = await Promise.all(catalog.catalog.map(async (entry) => {
   const spec = await readJson("spec/rstats-cs/" + entry.spec);
@@ -37,6 +39,8 @@ for (const contract of contracts) {
 
 function suggestedWidget(shape) {
   if (!shape) return "unknown";
+  const preset = shape.alias ? presetByAlias[shape.alias] : null;
+  if (preset?.widget) return preset.widget;
   if (Array.isArray(shape.acceptedValues) && shape.acceptedValues.length > 0) return "select";
   switch (shape.kind) {
     case "number": return "number-input";
@@ -55,7 +59,12 @@ function suggestedWidget(shape) {
 }
 function normalizeShape(shape) {
   if (!shape || typeof shape !== "object") return { kind: "unknown", text: "unknown" };
-  const result = { ...shape, suggestedWidget: suggestedWidget(shape) };
+  const preset = shape.alias ? presetByAlias[shape.alias] : null;
+  const result = {
+    ...shape,
+    ...(preset ? { preset: { commonType: preset.commonType, widget: preset.widget } } : {}),
+    suggestedWidget: suggestedWidget(shape),
+  };
   if (Array.isArray(shape.variants)) result.variants = shape.variants.map(normalizeShape);
   if (Array.isArray(shape.members)) result.members = shape.members.map(normalizeShape);
   if (Array.isArray(shape.elements)) result.elements = shape.elements.map(normalizeShape);
@@ -108,7 +117,8 @@ function flattenControls(parameters, contractArguments, hints) {
     const control = {
       path,
       widget,
-      source: hint ? "contract-ui-hint" : descriptor ? "contract+typescript" : "typescript",
+      source: hint ? "contract-ui-hint" : descriptor ? "contract+typescript" : shape?.preset ? "ui-preset+typescript" : "typescript",
+      ...(shape?.preset?.commonType ? { semanticType: shape.preset.commonType } : {}),
       label: hint?.label ?? path,
       help: hint?.help ?? descriptor?.description ?? description ?? "",
       required: descriptor?.required ?? required,
@@ -246,6 +256,9 @@ const summary = {
     sum + item.overloads.filter((overload) => overload.handAuthoredUiHints.length > 0).length, 0),
   generatedControls: functions.reduce((sum, item) =>
     sum + item.overloads.reduce((n, overload) => n + overload.controls.length, 0), 0),
+  controlsUsingUiPresets: functions.reduce((sum, item) =>
+    sum + item.overloads.reduce((n, overload) =>
+      n + overload.controls.filter((control) => control.source === "ui-preset+typescript").length, 0), 0),
   functionsWithoutContract: functions.filter((item) => !item.contract).length,
 };
 const output = {
@@ -253,6 +266,7 @@ const output = {
   generatedFrom: [
     "spec/rstats-cs/generated/public-api-inventory.json",
     "spec/rstats-cs/catalog.json",
+    "spec/rstats-cs/ui-presets.json",
     "spec/rstats-cs/functions/**/*.json",
   ],
   purpose: "Structural API metadata for generating configuration UIs; not a statistical-semantics contract.",
