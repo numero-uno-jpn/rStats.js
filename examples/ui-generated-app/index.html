@@ -46,6 +46,15 @@
     <button id="run-lmer-anova" type="button">混合モデルを比較</button>
     <output id="lmer-anova-result" aria-live="polite">先に混合モデルを2つ推定してください。</output>
     <hr>
+    <h2>一般化混合モデルの比較（Multi-fit adapter の例）</h2>
+    <p>binomial glmer の入れ子モデルを同じデータで推定し、glmerAnova の配列 overload で比較します。2件以上の選択が必要です。</p>
+    <div id="glmer-settings"></div>
+    <button id="run-glmer" type="button">一般化混合モデルを推定</button>
+    <output id="glmer-result" aria-live="polite">モデルを推定してください。</output>
+    <div id="glmer-anova-settings"></div>
+    <button id="run-glmer-anova" type="button">一般化混合モデルを比較</button>
+    <output id="glmer-anova-result" aria-live="polite">先に glmer モデルを2つ推定してください。</output>
+    <hr>
     <h2>推定周辺平均（Model-result adapter の例）</h2>
     <p>推定済みの lmer fit object を kind-filtered registry から選び、既存の <code>emmeans</code> を呼び出します。</p>
     <div id="emmeans-settings"></div>
