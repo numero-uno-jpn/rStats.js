@@ -5,6 +5,7 @@ import {
   getUiLocalizationCoverage,
   resolveUiDefinition,
   validateUiLocalizationCatalog,
+  validateUiLocalizationReferences,
 } from "../src/ui/index.js";
 import type { UiLocalizationCatalog, UiMetadataManifest } from "../src/ui/index.js";
 
@@ -127,6 +128,15 @@ describe("UI localization", () => {
     };
     expect(validateUiLocalizationCatalog(invalid).some((issue) =>
       issue.code === "placeholder-mismatch" && issue.messageId === "x")).toBe(true);
+  });
+
+
+  it("detects missing and unreferenced locale messages", () => {
+    const issues = validateUiLocalizationReferences(["demo.adjustment.label"], catalog);
+    expect(issues.some((issue) => issue.code === "unused-message" && issue.messageId === "demo.bh.label")).toBe(true);
+    expect(issues.some((issue) => issue.code === "missing-reference")).toBe(false);
+    const missing = validateUiLocalizationReferences(["not.translated"], catalog);
+    expect(missing.filter((issue) => issue.code === "missing-reference")).toHaveLength(2);
   });
 
   it("reports translation coverage by locale", () => {
