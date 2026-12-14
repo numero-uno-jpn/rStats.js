@@ -79,7 +79,7 @@
         "analysisFunctions",
         "supportFunctions",
         "developerFunctions",
-        "unclassifiedFunctions",
+        "unclassifiedFunctions"
       ],
       "properties": {
         "functionSymbols": {
