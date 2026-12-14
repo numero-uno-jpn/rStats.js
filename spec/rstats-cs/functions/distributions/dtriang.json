@@ -74,7 +74,7 @@
       "The support is [a,b]. Parameters must be finite with a < b and a ≤ c ≤ b; otherwise the result is NaN.",
       "When log is true, the natural logarithm of the density is returned.",
       "Scalar input returns a scalar. number[] input returns a number[] and Float64Array input returns a Float64Array of the same length.",
-      "The defaults are a = −1 and b = 1. If c is omitted or nullish, the mode is the midpoint of a and b.",
+      "The defaults are a = −1 and b = 1. If c is omitted, the mode is the midpoint of a and b. A supplied null is treated as missing numeric input and produces NaN.",
       "NaN in the evaluation point or any parameter produces NaN."
     ],
     "statisticalNotes": [
