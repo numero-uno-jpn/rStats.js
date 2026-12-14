@@ -1533,3 +1533,8 @@ common-types registry は153型（scalar 7、vector 10、table 1、formula 1、r
 ### A.145 — ChisqTestResult の継承 field を完全記述
 - Compiler API の ChisqTestResult / ChisqTestFactorsResult は `HTest` から alternative を除いた構造を継承するため、confInt / confLevel / estimate / estimateNames / nullValue / nullValueName も optional property として存在する。
 - これら6項目は実際の chisqTest 結果では設定されないが、公開 TypeScript return shape の一部であるため common result records と function result fields に optional として追加した。
+
+
+### A.146 — FisherTestResult の継承 field を完全記述
+- run 49211686047 で Chi-square の2 overload は Compiler API shape check を通過。残る唯一の mismatch は FisherTestResult。
+- `FisherTestResult` は `HTest` から statistic / statisticName を除くため、parameter / parameterName も optional property として継承する。両方の common result type と function result fields に optional として追加。
