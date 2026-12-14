@@ -84,7 +84,8 @@ function matchesShape(
     }
     case "tuple":
       return Array.isArray(value) && value.length === (shape.elements?.length ?? 0) &&
-        shape.elements!.every((item, index) => matchesShape(item, value[index]));
+        shape.elements!.every((item, index) =>
+          matchesShape(item, value[index], path + "[" + index + "]", hiddenPaths));
     case "object": {
       if (value === null || typeof value !== "object" || Array.isArray(value)) return false;
       return (shape.properties ?? []).every((property) => {
@@ -101,7 +102,7 @@ function matchesShape(
     case "intersection":
       return (shape.members ?? []).every((member) => matchesShape(member, value, path, hiddenPaths));
     case "any":
-    case "unknown":
+    case "unknown": return true;
     case "never": return false;
     case "opaque":
     case "other":
@@ -190,7 +191,7 @@ export function buildFunctionArguments(
   const ordered: Array<{ position: number; present: boolean; value: unknown; rest: boolean }> = [];
   for (const control of definition.controls) {
     if (control.widget === "group" || !control.required ||
-        !filtered.visiblePaths.has(control.path) ||
+        filtered.hiddenPaths.has(control.path) ||
         Object.hasOwn(control, "defaultValue") || hasPath(effectiveValues, control.path)) continue;
     if (control.path.includes(".")) {
       errors.push({
@@ -206,7 +207,7 @@ export function buildFunctionArguments(
     let present = directPresent;
     let value = getPath(effectiveValues, parameter.name);
     const rootControl = definition.controls.find((control) => control.path === parameter.name);
-    const parameterVisible = !rootControl || filtered.visiblePaths.has(parameter.name);
+    const parameterVisible = !rootControl || !filtered.hiddenPaths.has(parameter.name);
     const hasNestedControls = definition.controls.some((control) =>
       control.path.startsWith(parameter.name + "."));
     if (hasNestedControls) {
@@ -222,7 +223,7 @@ export function buildFunctionArguments(
       continue;
     }
     for (const control of definition.controls) {
-      if (!control.acceptedValues || !filtered.visiblePaths.has(control.path) ||
+      if (!control.acceptedValues || filtered.hiddenPaths.has(control.path) ||
           !hasPath(effectiveValues, control.path)) continue;
       const controlValue = getPath(effectiveValues, control.path);
       if (!control.acceptedValues.some((item) => Object.is(item, controlValue))) {
