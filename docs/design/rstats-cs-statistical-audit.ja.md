@@ -86,5 +86,5 @@
 ## 2026-12-14 状態更新
 
 - 現行 catalog は88 draft、common-types registry は197型。上記の詳細 desk review は初期50仕様と、別記録の追加38仕様 first-pass review からなる。
-- 追加38仕様は統計的意味の desk review が未実施。全88仕様の条項単位の実装・テスト照合も未完了。
+- 追加38仕様の JSON 全件について first-pass desk review は実施済み（別記録）。追加仕様の全条項を実装・テスト・oracle と照合する作業、および全88仕様の条項単位の完全監査は未完了。
 - この更新では実行検証を行っていない。
