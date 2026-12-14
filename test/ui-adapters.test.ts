@@ -3,6 +3,7 @@ import {
   createModelResultRegistry,
   EMMEANS_MODEL_RESULT_KINDS,
   EMMEANS_CONSUMER_MODEL_KINDS,
+  LM_CONSUMER_MODEL_KINDS,
   EMTRENDS_FIT_KINDS,
   REF_GRID_FIT_KINDS,
   JOINT_TESTS_OBJECT_KINDS,
@@ -515,5 +516,21 @@ describe("sample UI optional matrix control omission", () => {
     listener?.();
     expect(validity).toBe("");
     expect(changed).toBeUndefined();
+  });
+});
+
+
+describe("sample UI lm consumer model kind allowlists", () => {
+  it("limits lm confidence intervals and predictions to lm result objects", () => {
+    const registry = createModelResultRegistry();
+    const lmFit = {};
+    const lmerFit = {};
+    registry.register({ id: "lm", label: "Linear model", kind: "lm", value: lmFit });
+    registry.register({ id: "lmer", label: "Mixed model", kind: "lmer", value: lmerFit });
+
+    expect(registry.list(LM_CONSUMER_MODEL_KINDS.confint).map((entry) => entry.value)).toEqual([lmFit]);
+    expect(registry.list(LM_CONSUMER_MODEL_KINDS.predict).map((entry) => entry.value)).toEqual([lmFit]);
+    expect(LM_CONSUMER_MODEL_KINDS.confint).toEqual(["lm"]);
+    expect(LM_CONSUMER_MODEL_KINDS.predict).toEqual(["lm"]);
   });
 });
