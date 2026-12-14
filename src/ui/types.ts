@@ -5,6 +5,8 @@ export interface UiTypeProperty {
   readonly optional: boolean;
   readonly type: UiTypeShape;
   readonly defaultValue?: unknown;
+  readonly documentedDefaultValue?: unknown;
+  readonly defaultExpression?: string;
 }
 
 export interface UiTypeShape {
