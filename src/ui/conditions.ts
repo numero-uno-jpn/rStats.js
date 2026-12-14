@@ -2,6 +2,7 @@ export interface UiConditionContext {
   readonly overload?: string;
   readonly values?: Readonly<Record<string, unknown>>;
   readonly literals?: readonly string[];
+  readonly identifiers?: readonly string[];
 }
 
 type Token =
@@ -79,6 +80,7 @@ function readContextValue(name: string, context: UiConditionContext): unknown {
     }
     if (found) return current;
   }
+  if (context.identifiers?.includes(name)) return undefined;
   if (context.literals?.includes(name)) return name;
   throw new ReferenceError("Unknown UI condition identifier: " + name);
 }
