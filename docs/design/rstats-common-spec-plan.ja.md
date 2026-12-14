@@ -1457,3 +1457,9 @@ common-types registry は153型（scalar 7、vector 10、table 1、formula 1、r
 ### A.131 — GLM formula option descriptor の共有型同期
 - run 49208314823 で bootstrap validator が GLM formula overload の `weights` / `offset` / `contrasts` option descriptor と shared record metadata の型不一致を検出。
 - common-types を正しい TypeScript 宣言に合わせたため、`glm.json` の formula options descriptor も同じ型 ID に更新した。
+
+
+### A.133 — CorOptions / CovOptions の open-string 型整合
+- check-exports の残る mismatch は `cor-options`。実装の `CovOptions` は `method?: CorMethod | (string & {})`、`use?: CorUse | (string & {})` で、型宣言上は任意の string を許す open-string union。
+- runtime では既知 method / missing policy を検証するが、TS declaration の形は string なので、common record / option descriptor の型を `string` とし、許容値は各 option descriptor の `acceptedValues` で表す形に変更した。
+- 次の Compiler API check で確認する。
