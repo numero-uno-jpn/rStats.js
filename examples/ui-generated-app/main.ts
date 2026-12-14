@@ -1,12 +1,12 @@
-import { mean } from "../../dist/entries/descriptive.js";
-import { tTest } from "../../dist/entries/tests.js";
-import type { UiMetadataManifest } from "../../src/ui/types.js";
-import type { UiWidgetAdapter } from "../../src/ui/domRenderer.js";
+import { mean } from "@numero-uno-jpn/rstats/descriptive";
+import { tTest } from "@numero-uno-jpn/rstats/tests";
+import type { UiMetadataManifest } from "@numero-uno-jpn/rstats/ui";
+import type { UiWidgetAdapter } from "@numero-uno-jpn/rstats/ui";
 import {
   invokeUiFunction,
   renderUiForm,
   resolveUiDefinition,
-} from "../../dist/entries/ui.js";
+} from "@numero-uno-jpn/rstats/ui";
 
 const settings = document.querySelector<HTMLDivElement>("#settings")!;
 const runButton = document.querySelector<HTMLButtonElement>("#run")!;
