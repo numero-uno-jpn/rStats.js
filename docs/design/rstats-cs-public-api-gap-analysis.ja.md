@@ -21,6 +21,9 @@ inventory commit: `00d8e2e8f5bdae87fa19281316d3d2184cc33a03`
 | 未収録 function export paths | 1,400 |
 | non-function export paths | 1,765 |
 | distinct non-function type exports | 1,103 |
+| type exports referenced by function signatures | 1,002 |
+| type exports referenced only by other public types | 2 |
+| standalone public type exports | 99 |
 | orphan function contracts | 0 |
 | 複数の公開経路を持つ symbol | 1,223 |
 
@@ -81,7 +84,9 @@ cross-cutting の3関数は複数の専用 subpath から公開される `lowess
 | `./special` | 3 |
 | **合計** | **1,103** |
 
-inventory 上の kind は interface 930、type alias 173。root と専用 subpath の両方に現れるものが多いため、export path 数をそのまま型数として扱わない。
+inventory 上の kind は interface 930、type alias 173。参照依存グラフによる分類では、1,002型が公開関数の引数・戻り値等の signature から参照され、2型が他の公開型からのみ参照され、99型は他の公開 API 型から参照されない standalone export だった。root と専用 subpath の両方に現れるものが多いため、export path 数をそのまま型数として扱わない。
+
+型 export ごとに、型文字列、union / intersection、array / tuple、property 名・optional・readonly・property type、index signature、call / construct signature を静的に抽出した。これは TypeScript 宣言の形状情報であり、言語中立の意味契約や統計的意味の説明そのものではない。
 
 ## 4. 推奨する仕様追加順
 
@@ -100,7 +105,7 @@ inventory 上の kind は interface 930、type alias 173。root と専用 subpat
 - GitHub Actions run 49205813784 で `npm ci` と `npm run spec:coverage` の inventory / report 生成ステップが成功し、artifact が生成された。
 - Workflow 全体は coverage gate で失敗した。これは既知の gap（未収録関数・未契約 type export）が残るための意図した失敗であり、生成処理の失敗ではない。
 - `covered-shape` は実装 source/symbol/name と overload 数の一致だけを示し、統計的意味の完全性を示さない。
-- type exports の利用関係・関数 signature からの参照関係はまだ解析していない。型の独立契約が必要かどうかを分類する前に、この依存グラフを追加する。
+- type dependency graph は追加済み。引き続き、型 export の構造と既存 common-types registry / function contracts の対応を人間がレビューし、supporting type と独立した公開型契約を確定する必要がある。
 - runtime export parity、継承 class members、namespace の再帰的 member tree は inventory の未対応範囲である。
 - 仕様の内容・数値的正しさ・テストによる裏付けは、この集計だけでは確認していない。
 
