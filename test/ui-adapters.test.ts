@@ -442,7 +442,7 @@ describe("sample UI emmeans consumer picker contract map", () => {
 
 
 describe("sample UI princomp covariance matrix control", () => {
-  it("routes options.covmat through the same matrix adapter with its own default", () => {
+  it("routes options.covmat through the shared matrix adapter without pre-populating it", () => {
     const adapter = createAnalysisMatrixAdapters("princomp", {
       x: [[1, 2], [3, 4]],
     })["matrix-picker"]!;
@@ -451,10 +451,13 @@ describe("sample UI princomp covariance matrix control", () => {
       disabled: false,
       value: "",
       setAttribute() {},
-      addEventListener() {},
-      setCustomValidity() {},
+      addEventListener(_type: string, callback: () => void) { listener = callback; },
+      setCustomValidity(message: string) { validity = message; },
       reportValidity() {},
     };
+    let listener: (() => void) | undefined;
+    let validity = "invalid";
+    let changed: unknown;
     const document = {
       createElement(tag: string) {
         if (tag !== "textarea") throw new Error("Unexpected element: " + tag);
@@ -467,9 +470,13 @@ describe("sample UI princomp covariance matrix control", () => {
         label: "Covariance matrix", help: "", required: false, order: 0 } as never,
       value: undefined,
       disabled: false,
-      onChange() {},
+      onChange(value) { changed = value; },
     });
     expect(textarea.value).toBe("");
+    textarea.value = "[[2, 0.5], [0.5, 1]]";
+    listener?.();
+    expect(validity).toBe("");
+    expect(changed).toEqual([[2, 0.5], [0.5, 1]]);
   });
 });
 
