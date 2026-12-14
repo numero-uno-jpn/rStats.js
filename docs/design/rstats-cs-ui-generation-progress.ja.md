@@ -447,3 +447,23 @@ From successful UI workflow `49307341220` after no-input classification, unknown
   - sample browser bundle build: success
   - artifact upload: success
 - The sample now consumes `@numero-uno-jpn/rstats/descriptive`, `/tests`, `/ui`, and the packaged `dist/ui-api-metadata.json` data export. This validates the consumer-facing import surface at build time.
+
+
+## UI generation completion milestone — 2026-12-14
+
+The implementation plan's core completion criteria are met on `docs/rstats-common-spec-plan`:
+
+- Existing TypeScript API metadata is extracted across all 923 public callable symbols and 1,036 overloads.
+- All symbols receive a UI role classification (analysis 783 / support 42 / developer 98 / unclassified 0).
+- Every overload is represented in the generated UI metadata. No input-taking function is missing controls; the 9 zero-parameter functions are classified as no-input APIs.
+- A common resolver / generator / DOM renderer / validator / argument builder / invocation path is exercised across distribution, descriptive, hypothesis-test, and regression examples, including formula overload and nested GLM family union cases.
+- Overload-specific unsupported options are excluded and recorded; adapter-dependent and unknown widgets fail closed without an app adapter.
+- A runnable sample uses only public package subpaths, demonstrates built-in mean input and a DataFrame adapter for formula tTest, and passes CI typecheck + bundle generation.
+- Developer guide, manifest format, compatibility policy, gap report, CI validation, and artifact upload are in place.
+- Latest UI workflow `49308185694` passed all steps.
+
+Non-blocking follow-up work remains: add richer domain-specific labels/help where they materially improve user comprehension, build adapters for additional data models (matrix / vector-or-matrix / model result), and review the 237 adapter-required controls by analysis priority. Generated labels and type-only metadata are intentionally reported rather than being misrepresented as hand-authored semantic documentation.
+
+Separate statistical-contract coverage remains incomplete (88 of 931 callable symbols have detailed contracts; 843 uncovered). That inventory coverage gate is outside this UI-generation milestone and is intentionally not expanded into 923 hand-written contracts. The UI metadata workflow is green; the inventory workflow's remaining coverage failure is known and documented.
+
+No changes were made to `main`; no merge or pull request was created. Stop point for this implementation pass.
