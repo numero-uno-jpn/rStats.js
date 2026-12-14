@@ -442,6 +442,11 @@ for (const entry of entryPoints) {
       alias: (exported.flags & ts.SymbolFlags.Alias) !== 0,
       symbolKey,
       declarations,
+      description: documentationFor(resolved),
+      documentationTags: (resolved.getJsDocTags(checker) ?? []).map((tag) => ({
+        name: tag.name,
+        text: ts.displayPartsToString(tag.text ?? []).trim(),
+      })),
       overloads: callSignatures,
       constructors: constructSignatures,
       members: kind === "class" ? publicClassMembers(resolved) : [],
