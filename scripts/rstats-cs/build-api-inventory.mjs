@@ -445,7 +445,7 @@ for (const entry of entryPoints) {
       description: documentationFor(resolved),
       documentationTags: (resolved.getJsDocTags(checker) ?? []).map((tag) => ({
         name: tag.name,
-        text: ts.displayPartsToString(tag.text ?? []).trim(),
+        text: typeof tag.text === "string" ? tag.text.trim() : ts.displayPartsToString(tag.text ?? []).trim(),
       })),
       overloads: callSignatures,
       constructors: constructSignatures,
