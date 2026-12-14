@@ -394,3 +394,5 @@ UI metadata manifest に、関数、overload、parameter、再帰型構造、con
 - standalone sample typecheck then exposed nullable DOM query types captured by callbacks. Since the page owns these fixed elements and their IDs are present in index.html, changed the three queries to non-null assertions (commit `4b0946a`). The next workflow will verify the sample typecheck and bundle.
 
 - CI artifact review showed all 9 functions without controls have zero input parameters (getRandomSeed and locale providers); changed the gap report to classify them as intentional `noInputFunctions`, and reserve `functionsMissingControls` for functions that do accept inputs but have no controls. This prevents false-positive UI coverage gaps (commits `89bd69b`, `a99bf79`).
+
+- CI artifact gap report inspection identified frequent generated paths (`options`, `x`, `fit`, `n`, `alpha`, `frequency`, `power`, `sigma`, `newdata`, etc.). Expanded the shared fallback label dictionary for statistically unambiguous common names (commit `2b5db4f`). Ambiguous single-letter parameters remain generic rather than receiving guessed statistical meanings.
