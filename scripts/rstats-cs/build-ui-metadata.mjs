@@ -49,6 +49,29 @@ const ADAPTER_REQUIRED_WIDGETS = new Set([
   "record-input",
   "model-result-picker",
 ]);
+const BUILTIN_WIDGETS = new Set([
+  "group",
+  "non-input",
+  "checkbox",
+  "number-input",
+  "integer-input",
+  "text-input",
+  "select",
+  "numeric-vector-input",
+  "vector-or-matrix-input",
+  "array-input",
+  "tuple-input",
+  "object-editor",
+  "advanced-object",
+  "union-input",
+  "composite-input",
+  "formula-editor",
+  "formula-input",
+  "unknown",
+]);
+function requiresApplicationAdapter(widget) {
+  return ADAPTER_REQUIRED_WIDGETS.has(widget) || !BUILTIN_WIDGETS.has(widget);
+}
 const DEVELOPER_AREAS = new Set(["linalg", "numerics", "special", "format", "locales"]);
 function classifyUiRole(areas) {
   if (areas.some((area) => ANALYSIS_AREAS.has(area))) return "analysis";
@@ -164,7 +187,7 @@ function flattenControls(parameters, contractArguments, hints) {
     const control = {
       path,
       widget,
-      ...(ADAPTER_REQUIRED_WIDGETS.has(widget) ? { requiresAdapter: true } : {}),
+      ...(requiresApplicationAdapter(widget) ? { requiresAdapter: true } : {}),
       source: hint ? "contract-ui-hint" : descriptor ? "contract+typescript" : shape?.preset ? "ui-preset+typescript" : "typescript",
       ...(shape?.preset?.commonType ? { semanticType: shape.preset.commonType } : {}),
       label: hint?.label ?? path,
