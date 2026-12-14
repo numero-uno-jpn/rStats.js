@@ -161,7 +161,7 @@ consumer は manifest の `formatVersion` を確認し、未知の widget は安
 
 `examples/ui-generated-app/` には、行列入力と解析結果の再利用を示す例もあります。
 
-- `matrix-adapters.ts` の `matrixInputAdapter` は JSON 数値行列を編集する共通 adapter です。analysis role の matrix controls を持つ cov2cor (`V`)、covWt (`x`)、glm (`x`)、mahalanobis (`cov`)、mauchlyTest (`y`)、mvrnorm (`sigma`)、promax (`x`)、rWishart (`sigma`)、princomp (`x`)、varimax (`x`) の10関数に同じ adapter を接続できます。`princomp` と `varimax` は sample app の実例です。adapter は空行列、行ごとの列数不一致、数値以外、NaN / Infinity を拒否し、検証済みの `number[][]` を control value として渡します。`vector-or-matrix-picker` はさらに有限な `number[]` も受け付け、入力がベクトルか行列かを変換せず保持します。
+- `matrix-adapters.ts` の `matrixInputAdapter` は JSON 数値行列を編集する共通 adapter です。analysis role の matrix controls を持つ cov2cor (`V`)、covWt (`x`)、glm (`x`)、mahalanobis (`cov`)、mauchlyTest (`y`)、mvrnorm (`Sigma`)、promax (`x`)、rWishart (`sigma`)、princomp (`x`)、varimax (`x`) の10関数に同じ adapter を接続できます。`princomp` と `varimax` は sample app の実例です。adapter は空行列、行ごとの列数不一致、数値以外、NaN / Infinity を拒否し、検証済みの `number[][]` を control value として渡します。`vector-or-matrix-picker` はさらに有限な `number[]` も受け付け、入力がベクトルか行列かを変換せず保持します。
 - `princompPredict` の `model-result-picker` には、アプリが保持する PCA fit の候補を表示します。選択時には UI 用 ID ではなく `PrincompResult` オブジェクト本体を `onChange` に渡します。
 - 新しい観測値は vector-or-matrix adapter を通し、`number[]` / `number[][]` のどちらも既存の `princompPredict` に渡せます。
 
@@ -247,7 +247,7 @@ matrix control を関数単位で結び付ける場合は、sample の `createAn
 
 ```ts
 const adapters = createAnalysisMatrixAdapters("mvrnorm", {
-  sigma: covarianceMatrix,
+  Sigma: covarianceMatrix,
 });
 const form = renderUiForm(definition, { values, adapters, onChange });
 ```
