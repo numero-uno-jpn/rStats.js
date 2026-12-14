@@ -155,7 +155,7 @@ describe("sample UI record adapter value contracts", () => {
     source: string,
     initialValue: unknown = {},
   ): { value: unknown; validity: string; displayed: string } {
-    let changed: unknown = Symbol("unchanged");
+    let changed: unknown;
     let validity = "";
     let listener: (() => void) | undefined;
     const textarea = {
@@ -267,7 +267,7 @@ describe("sample UI record adapter value contracts", () => {
     const adapter = createRecordInputAdapters("aggregate")["record-input"]!;
     for (const source of ["null", "[]", '"text"', "{"]) {
       const result = runAdapter(adapter, source, { previous: true });
-      expect(result.value).toBe(Symbol.for("not-used"));
+      expect(result.value).toBeUndefined();
       expect(result.validity.length).toBeGreaterThan(0);
     }
   });
