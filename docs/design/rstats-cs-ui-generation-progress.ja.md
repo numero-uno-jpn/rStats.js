@@ -687,3 +687,4 @@ No changes were made to `main`; no merge or pull request was created. Stop point
 - matrix adapter factory の登録 path 10関数すべて（cov2cor / covWt / glm / mahalanobis / mauchlyTest / mvrnorm / promax / rWishart / princomp / varimax）について、対応 path で adapter map を構築できることを確認する unit test を追加。
 - これは factory 登録表の静的契約テストであり、各統計関数の実呼び出しやブラウザー画面での invocation 検証ではない。TypeScript / Vitest は未実行。
 - commit: `37ebab2`。
+- sample README の regression coverage 記述にも analysis matrix 10関数の登録テストを反映。commit `36fbccb`。
