@@ -2671,13 +2671,13 @@
       "fields": [
         {
           "id": "method",
-          "type": "cor-method",
+          "type": "string",
           "required": false,
           "description": "Pearson, Kendall, or Spearman method; unambiguous prefixes are accepted."
         },
         {
           "id": "use",
-          "type": "cor-use",
+          "type": "string",
           "required": false,
           "description": "Policy for missing observations; unambiguous prefixes are accepted."
         }
