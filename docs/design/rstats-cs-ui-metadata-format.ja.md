@@ -54,6 +54,7 @@ object options は group として展開し、nested property を個別 control 
 
 control には widget、label、help、required、order、default、acceptedValues、visibleWhen / enabledWhen 等を保持できる。既存 UI hint があればそれを優先する。条件で非表示になった control は、引数組立て時にも値を除外し、前回入力値が残っていても呼び出しに混入しない。
 
+overload ごとに利用できない option がある場合は、`ui-presets.json` の `controlExclusions` に function ID / overload ID / control path を指定して生成対象から除外する。generator は function ID・overload ID・path の実在を検査し、除外ルールを manifest overload の `controlExclusions` と summary の `controlExclusionRules` に記録する。たとえば `tTest` formula overload では、API が禁止する `options.paired` を表示・引数構築の対象にしない。
 アプリ側のデータモデルに依存する widget、または標準 Renderer が実装していない widget は `requiresAdapter: true` を持つ。現行の明示対象は data-frame / matrix / vector-or-matrix picker、record editor、model-result picker。将来追加される未知の widget 名も、built-in widget registry に含まれなければ adapter-required として扱う。対応 adapter がない標準 DOM Renderer は該当 control を disabled にし、必要な widget 名を表示する。manifest summary の `controlsRequiringAdapter` は、この adapter 実装が必要な control 数を示す。
 
 
