@@ -487,3 +487,12 @@ No changes were made to `main`; no merge or pull request was created. Stop point
 - sample の matrix adapter は JSON を有限・矩形の数値行列に検証し、model-result adapter は保存済み `PrincompResult` オブジェクト本体を渡す。ガイドと metadata format 文書にも union / model-result の規則を追記した。
 - 変更対象: UI metadata generator、UI test、sample app、sample README、UI integration guide、metadata format、progress log。統計計算実装・既存計算 API・package exports は変更していない。
 - この計画の指示に従い、Vitest / TypeScript compile / metadata generation / schema validation / CI / browser execution は実施していない。新規テストと generator smoke assertion は未実行である。
+
+
+## 2026-12-14 — adapter-required control triage
+
+- `scripts/rstats-cs/report-ui-metadata-gaps.mjs` を拡張し、adapter-required control を role / widget ごとに集計し、優先順位 P0〜P4 で出力するようにした。
+- P0 は unknown widget の調査、P1 は DataFrame / matrix / vector-or-matrix / model-result / record など分析 API の高価値入力、P2 はその他の分析 API、P3 は support、P4 は developer / unclassified とする。
+- 各 group に control 数・function 数・関数名・overload ID・path を含め、237 件の対応対象を「どの共通 adapter から着手すべきか」判断できるようにした。summary に role / widget / priority 別の件数も追加した。
+- `spec:ui-gaps` の既存出力に同梱するため、新しい package export や script command は不要。利用者向けガイドにレポートの読み方と優先順位の意味を追記した。
+- report formatVersion を 1.1.0 に更新。実際の manifest からの再生成は行っていないため、最新の集計値は未確認。
