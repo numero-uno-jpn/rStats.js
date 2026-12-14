@@ -76,13 +76,13 @@ constraints.
 
 ## Current coverage
 
-The experimental catalogue currently contains forty-seven drafts:
+The experimental catalogue currently contains fifty drafts:
 
 - `tTest`: two overloads; hypothesis-test options and test-result fields.
 - `pAdjust`: multiple-comparison p-value adjustment methods, method aliases, NaN preservation, and comparison-count boundaries.
 - `shapiroTest`: Shapiro-Wilk normality test, missing-value handling, sample-size limits, and test-result metadata.
 - `binomTest`: exact binomial test, scalar/pair count forms, probability-ordering p-value, and Clopper-Pearson interval.
-- `dnorm`, `pnorm`, `qnorm`, `pt`, `qt`, `dt`, `dgamma`, `pgamma`, `qgamma`, `dexp`, `pexp`, `qexp`, `dunif`, `punif`, `qunif`, `dbinom`, `pbinom`, `qbinom`, `dpois`, `ppois`, `qpois`, `dbeta`, `pbeta`, `qbeta`, `dchisq`, `pchisq`, and `qchisq`: vectorized beta and chi-squared density, cumulative probability, and inverse quantile functions, including central/noncentral selection, tail and log-probability conventions, and boundary behavior.
+- `dnorm`, `pnorm`, `qnorm`, `dt`, `pt`, `qt`, `dgamma`, `pgamma`, `qgamma`, `dexp`, `pexp`, `qexp`, `dunif`, `punif`, `qunif`, `dbinom`, `pbinom`, `qbinom`, `dpois`, `ppois`, `qpois`, `dbeta`, `pbeta`, `qbeta`, `dchisq`, `pchisq`, and `qchisq`: vectorized density or mass, cumulative probability, and inverse quantile functions for normal, Student t, gamma, exponential, uniform, binomial, Poisson, beta, and chi-squared distributions. Tail, log-probability, central/noncentral, and boundary conventions are described per family.
 - `glm`: formula/data-frame and matrix interfaces, family/link selection, nested options, missing-row actions,
   convergence controls, warnings, and formula-only result fields.
 
