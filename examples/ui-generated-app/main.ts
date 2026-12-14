@@ -2,7 +2,7 @@ import { mean } from "@numero-uno-jpn/rstats/descriptive";
 import { tTest } from "@numero-uno-jpn/rstats/tests";
 import { princomp, princompPredict, varimax, type PrincompResult } from "@numero-uno-jpn/rstats/multivariate";
 import { lmer, type LmerResult } from "@numero-uno-jpn/rstats/mixed";
-import { emmeans } from "@numero-uno-jpn/rstats/emmeans";
+import { emmeans, emmSummary } from "@numero-uno-jpn/rstats/emmeans";
 import type { UiMetadataManifest, UiWidgetAdapter } from "@numero-uno-jpn/rstats/ui";
 import {
   invokeUiFunction,
@@ -353,7 +353,7 @@ async function main(): Promise<void> {
         .join("\n");
       return;
     }
-    emmeansResultOutput.textContent = JSON.stringify(result.value, null, 2);
+    emmeansResultOutput.textContent = JSON.stringify(emmSummary(result.value), null, 2);
   });
 
   renderLmer();
