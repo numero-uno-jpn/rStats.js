@@ -1,0 +1,43 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://rstats.js/spec/rstats-cs/schema/ui-presets.schema.json",
+  "title": "rStats-CS reusable UI presets",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "formatVersion",
+    "description",
+    "typeAliases"
+  ],
+  "properties": {
+    "formatVersion": {
+      "const": "0.1.0"
+    },
+    "description": {
+      "type": "string",
+      "minLength": 1
+    },
+    "typeAliases": {
+      "type": "object",
+      "minProperties": 0,
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "commonType",
+          "widget"
+        ],
+        "properties": {
+          "commonType": {
+            "type": "string",
+            "minLength": 1
+          },
+          "widget": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    }
+  }
+}
