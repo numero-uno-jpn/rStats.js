@@ -23,8 +23,14 @@ jobs:
           cache: npm
       - name: Install dependencies
         run: npm ci
+      - name: TypeScript type check
+        run: npm run typecheck
+      - name: Test UI runtime and package area wiring
+        run: npx vitest run test/ui.test.ts test/areas.test.ts
       - name: Extract API metadata and validate generated UI definitions
         run: npm run spec:ui-metadata
+      - name: Verify npm package contents and prepack generation
+        run: npm pack --dry-run
       - name: Upload generated UI metadata
         uses: actions/upload-artifact@v6
         with:
