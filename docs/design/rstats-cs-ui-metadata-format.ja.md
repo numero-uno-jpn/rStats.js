@@ -70,7 +70,7 @@ control の `choices` は次の情報を保持できる。
 - `label` / `help`: 翻訳がない場合の fallback 表示
 - `labelMessageId` / `helpMessageId`: locale resource の参照 ID
 
-`acceptedValues` と `options` は従来どおり API value の候補として保持する。choice descriptor を指定した場合、resolver は重複 value や accepted value との不一致を拒否する。choice descriptor を追加しても argument builder が使う値は `value` であり、label や help は関数引数に混入しない。
+`acceptedValues` と `options` は従来どおり API value の候補として保持する。choice descriptor を指定した場合、resolver は重複 value や accepted value との不一致を拒否する。choice descriptor を追加しても argument builder が使う値は `value` であり、label や help は関数引数に混入しない。DOM Renderer は選択中の choice help を inline で表示し、入力要素の `aria-describedby` に結び付ける。
 
 locale resource は `spec/rstats-cs/schema/ui-localization.schema.json` の catalog format 1.0.0 を使用し、catalog の `requiredMessageIds` に利用する message ID の一覧を宣言する。sample catalog は `examples/ui-generated-app/locales/catalog.json` にあり、`npm run spec:ui-locales` で schema と BCP 47 locale / 重複 locale / 必須翻訳の欠落 / 未参照 message / named placeholder 整合性を検査する。実行時 API は `createUiTranslator`、`validateUiLocalizationCatalog`、`getUiLocalizationCoverage`。Renderer は translator を注入可能で、特定の i18n library に依存しない。ICU MessageFormat が必要なアプリは `formatMessage` callback から外部 formatter を接続する。
 
