@@ -1,5 +1,5 @@
 import metadata from "../../spec/rstats-cs/generated/ui-api-metadata.json";
-import { mean } from "../../dist/index.js";
+import { mean } from "../../dist/entries/descriptive.js";
 import {
   invokeUiFunction,
   renderUiForm,
