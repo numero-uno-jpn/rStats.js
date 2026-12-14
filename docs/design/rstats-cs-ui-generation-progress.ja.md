@@ -698,3 +698,20 @@ No changes were made to `main`; no merge or pull request was created. Stop point
 - model-result registry の fit / result kind 13種類（11 fit kinds + emmprep + emmGrid）すべてを登録できることを確認する unit test を追加。consumer ごとの許可集合や実関数 invocation の確認とは区別する。commit `60a12db`。テスト未実行。
 
 - README の regression coverage に emmeans model / result kind 13種類の登録テストを追記。commit `f4e7a75`。
+
+
+## 2026-12-15 — record adapter value-path regression coverage
+
+- record-input の factory 登録確認だけでなく、sample adapter に実際の JSON 入力を渡した際の値変換を検査する回帰テストを追加。
+- grouping map、有限数値 map、文字列ペア map、named square matrix map について、成功入力と不正入力の拒否を確認する test case を記述。
+- pivotLonger callback registry / tmerge operation registry について、JSON 上の registry ID が元の callback / operation object に解決され、同一参照が保持されること、未登録 ID が拒否されることを test case 化。
+- JSON object の `__proto__` キーが通常の map key として表示・再保存されるべきことを確認し、time-operation adapter の表示用 ID map も null-prototype に修正。callback adapter と同じ安全境界に統一。
+- これらはテストコードと静的レビューによる追加。Vitest / TypeScript compile / browser execution は未実施であり、成功扱いにしない。
+- commits: `471fd99` / `45caab5` (record adapter tests), `250f1b1` (operation map key safety), `fe412b6` (prototype-like key tests).
+
+### 次の作業
+
+1. 最新 generator による manifest / gap report 再生成と、union widget 推定変更後の件数差分の記録。
+2. emmeans / emtrends / jointTests / refGrid の consumer ごとに、許容 fit/result kind を公開 API の契約に基づいて明示。
+3. analysis role の matrix 10関数について、sample で実際の control path と invocation を結び付ける例を追加。現在は factory registration coverage と princomp / varimax の例を区別している。
+4. 主要 analysis controls の label / help を、公開宣言・TSDoc・既存契約から意味が確定する範囲で段階的に補う。
