@@ -1,0 +1,162 @@
+{
+  "formatVersion": "0.1.0",
+  "function": {
+    "id": "rstats.distribution.pweibull",
+    "name": "pweibull",
+    "area": "distributions"
+  },
+  "contract": {
+    "overloads": [
+      {
+        "id": "vectorized",
+        "description": "Vectorized distribution evaluation.",
+        "arguments": [
+          {
+            "id": "q",
+            "position": 1,
+            "type": "numeric-input",
+            "required": true,
+            "description": "Quantile(s) at which to evaluate the cumulative probability.",
+            "acceptedTypes": [
+              "number",
+              "number[]",
+              "Float64Array"
+            ],
+            "valueShape": "scalar-or-vector",
+            "allowNaN": true,
+            "allowInfinity": true
+          },
+          {
+            "id": "shape",
+            "position": 2,
+            "type": "number",
+            "required": true,
+            "description": "Shape parameter."
+          },
+          {
+            "id": "options",
+            "position": 3,
+            "type": "weibull-tail-options",
+            "required": false,
+            "default": {},
+            "description": "Distribution parameters and tail/probability-scale options.",
+            "options": [
+              {
+                "id": "scale",
+                "type": "number",
+                "required": false,
+                "default": 1,
+                "description": "Positive scale parameter."
+              },
+              {
+                "id": "lowerTail",
+                "type": "boolean",
+                "required": false,
+                "default": true,
+                "description": "Use the lower tail when true; use the upper tail when false."
+              },
+              {
+                "id": "logP",
+                "type": "boolean",
+                "required": false,
+                "default": false,
+                "description": "Interpret input probabilities or return output probabilities on the natural-log scale."
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "semantics": {
+    "summary": "Evaluates the weibull cumulative probability or its selected tail.",
+    "details": [
+      "For q ≥ 0, F(q) = 1 − exp(−(q / scale)^shape).",
+      "The support is x ≥ 0. shape and scale must be strictly positive; non-positive values produce NaN.",
+      "lowerTail defaults to true. When false, the upper tail P(X > q) is used for the distribution function and the corresponding upper-tail probability is inverted for the quantile.",
+      "logP defaults to false. When true, the input probability for the quantile is interpreted on the natural-log scale, or the returned cumulative probability is reported on the natural-log scale.",
+      "Scalar input returns a scalar. number[] input returns a number[] and Float64Array input returns a Float64Array of the same length.",
+      "The positional shape parameter is required; scale defaults to 1.",
+      "At x = 0, the density is +Infinity for shape < 1, 1/scale for shape = 1, and 0 for shape > 1.",
+      "The density is zero for x < 0 and x = +Infinity.",
+      "The implementation has explicit limiting behavior for infinite shape or scale parameters."
+    ],
+    "statisticalNotes": [
+      "The distribution function and quantile are generalized inverses; endpoint conventions follow the implementation and are reviewed separately."
+    ]
+  },
+  "result": {
+    "type": "numeric-result",
+    "fields": [
+      {
+        "id": "value",
+        "type": "numeric-result",
+        "description": "Numeric scalar or vector result preserving the input shape and container representation."
+      }
+    ]
+  },
+  "errors": {
+    "conditions": [
+      {
+        "when": "options contains an unknown key",
+        "message": "An unknown-option TypeError is raised for pweibull.",
+        "kind": "TypeError"
+      }
+    ],
+    "warnings": []
+  },
+  "interface": {
+    "controls": [
+      {
+        "argument": "q",
+        "widget": "numeric-vector-input",
+        "label": "Quantile point(s)",
+        "order": 1
+      },
+      {
+        "argument": "shape",
+        "widget": "number-input",
+        "label": "Shape",
+        "group": "distribution-parameters",
+        "order": 2
+      },
+      {
+        "argument": "options.scale",
+        "widget": "number-input",
+        "label": "scale",
+        "group": "distribution-parameters",
+        "order": 3
+      },
+      {
+        "argument": "options.lowerTail",
+        "widget": "checkbox",
+        "label": "lowerTail",
+        "group": "output",
+        "order": 4
+      },
+      {
+        "argument": "options.logP",
+        "widget": "checkbox",
+        "label": "logP",
+        "group": "output",
+        "order": 5
+      }
+    ]
+  },
+  "implementations": {
+    "typescript": {
+      "status": "implemented",
+      "symbol": "pweibull",
+      "source": "src/distributions/weibull.ts"
+    }
+  },
+  "verification": {
+    "tests": [
+      "test/distributionProperties.test.ts",
+      "test/fuzz1351-distributions-dpq.test.ts",
+      "test/core129distributions.test.ts"
+    ],
+    "fixtures": [],
+    "oracle": []
+  }
+}
