@@ -54,7 +54,8 @@
         "parametersWithStaticDefaults",
         "parametersWithDocumentation",
         "overloadsWithHandAuthoredUiHints",
-        "functionsWithoutContract"
+        "functionsWithoutContract",
+        "generatedControls"
       ],
       "properties": {
         "functionSymbols": {
@@ -82,6 +83,10 @@
           "minimum": 0
         },
         "functionsWithoutContract": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "generatedControls": {
           "type": "integer",
           "minimum": 0
         }
@@ -169,7 +174,9 @@
         "returnType",
         "signature",
         "handAuthoredUiHints",
-        "contractOverloadId"
+        "contractOverloadId",
+        "contractArguments",
+        "controls"
       ],
       "properties": {
         "id": {
@@ -198,6 +205,18 @@
             "string",
             "null"
           ]
+        },
+        "contractArguments": {
+          "type": "array",
+          "items": {
+            "type": "object"
+          }
+        },
+        "controls": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/control"
+          }
         }
       }
     },
@@ -384,6 +403,77 @@
         },
         "value": {
           "$ref": "#/$defs/typeShape"
+        }
+      }
+    },
+    "control": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "path",
+        "widget",
+        "source",
+        "label",
+        "help",
+        "required",
+        "order"
+      ],
+      "properties": {
+        "path": {
+          "type": "string",
+          "minLength": 1
+        },
+        "widget": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source": {
+          "enum": [
+            "typescript",
+            "contract+typescript",
+            "contract-ui-hint"
+          ]
+        },
+        "label": {
+          "type": "string"
+        },
+        "help": {
+          "type": "string"
+        },
+        "required": {
+          "type": "boolean"
+        },
+        "defaultValue": {},
+        "defaultSource": {
+          "enum": [
+            "typescript-static",
+            "contract"
+          ]
+        },
+        "acceptedValues": {
+          "type": "array",
+          "items": {}
+        },
+        "group": {
+          "type": "string"
+        },
+        "order": {
+          "type": "integer"
+        },
+        "visibleWhen": {
+          "type": "string"
+        },
+        "enabledWhen": {
+          "type": "string"
+        },
+        "advanced": {
+          "type": "boolean"
+        },
+        "options": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
         }
       }
     }
