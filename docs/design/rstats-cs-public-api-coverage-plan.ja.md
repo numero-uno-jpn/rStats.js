@@ -233,3 +233,9 @@ rStats.js の公開 API 全体について、公開面の取りこぼしがな�
 - Catalog は83 draft（hypothesis 4 / distributions 60 / descriptive 18 / GLM 1）、common types は179。
 - `npm run spec:validate` は bootstrap / Ajv まで成功。Compiler API check では readonly array / GLM / tTest の型不一致を修正し、残った correlation options の open-string mismatch を修正した。最新 run 49208935257 で再検証待ち。
 - 仕様追加はまだ全体の一部。未収録 function 840件、type contract mapping 1,103件のレビューは継続中。
+
+
+### Phase 5 — 仕様の作成・拡張（継続）
+- 先行の distribution 33関数に加え、`corTest` の2 overload を追加。Catalog は84 draft（hypothesis 5 / distributions 60 / descriptive 18 / GLM 1）、common types は181。
+- 現在の推定 gap は839 distinct functions（公開 path 1,332件）。type exports 1,103件は dependency classification 済みだが、共通型・関数契約との完全な対応は未完了。
+- run 49209756251 で inventory / schema / Compiler API / expression validation を再実行中。coverage gate は残存 gap がゼロになるまで fail-closed のまま。
