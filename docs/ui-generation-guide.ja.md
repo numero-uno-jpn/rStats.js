@@ -31,7 +31,7 @@ const available = listUiFunctions(uiMetadata, "descriptive", "analysis");
 const definition = resolveUiDefinition(uiMetadata, "mean", "vector");
 ```
 
-`listUiFunctions` の role は関数の公開領域に基づく分類です。area 分類が合わない個別関数は、ライブラリ側の `spec/rstats-cs/ui-presets.json` にある `functionRoles` で stable function ID ごとに上書きできます。利用者向けに表示する関数を選ぶ最終判断はアプリ側で行ってください。関数に複数 overload がある場合、曖昧なまま選択せず overload ID を指定します。
+`listUiFunctions` の role は関数の公開領域に基づく分類です。area 分類が合わない個別関数は、ライブラリ側の `spec/rstats-cs/ui-presets.json` にある `functionRoles` で function ID ごとに上書きできます。ID は implementation source / symbol に基づくため、実装ファイル移動や改名で変わる場合があります。古い override ID は metadata generator がエラーとして検出します。利用者向けに表示する関数を選ぶ最終判断はアプリ側で行ってください。関数に複数 overload がある場合、曖昧なまま選択せず overload ID を指定します。
 
 ## 3. UI 値から関数引数を作る
 
