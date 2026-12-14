@@ -4,6 +4,7 @@ export {
   getUiLocalizationCoverage,
   localizeUiControl,
   validateUiLocalizationCatalog,
+  validateUiLocalizationReferences,
 } from "./i18n.js";
 export type {
   CreateUiTranslatorOptions,
