@@ -1,5 +1,6 @@
 import { getVisibleUiControls, isUiControlEnabled } from "./resolve.js";
 import type { ResolvedUiDefinition, UiControlMetadata } from "./types.js";
+import type { UiTranslator } from "./i18n.js";
 
 export interface UiWidgetAdapterContext {
   readonly document: Document;
@@ -17,6 +18,7 @@ export interface UiDomRendererOptions {
   readonly adapters?: Readonly<Record<string, UiWidgetAdapter>>;
   readonly document?: Document;
   readonly className?: string;
+  readonly translator?: UiTranslator;
 }
 
 function getPath(values: Readonly<Record<string, unknown>>, path: string): unknown {
@@ -70,6 +72,7 @@ function createWidget(
   disabled: boolean,
   adapters: Readonly<Record<string, UiWidgetAdapter>>,
   onChange: (value: unknown) => void,
+  translator?: UiTranslator,
 ): HTMLElement {
   const adapter = adapters[control.widget];
   if (adapter) return adapter({ document, control, value, disabled, onChange });
@@ -114,15 +117,18 @@ function createWidget(
   if (control.widget === "select") {
     const select = document.createElement("select");
     select.disabled = disabled;
-    const choices = control.acceptedValues ?? control.options ?? [];
+    const choices = control.choices?.map((choice) => choice.value) ?? control.acceptedValues ?? control.options ?? [];
+    const choiceByValue = new Map((control.choices ?? []).map((choice) => [JSON.stringify(choice.value), choice]));
     const empty = document.createElement("option");
     empty.value = "";
-    empty.textContent = "選択してください";
+    empty.textContent = translator?.translate("ui.select.placeholder") ?? "選択してください";
     select.append(empty);
     for (const choice of choices) {
       const option = document.createElement("option");
       option.value = JSON.stringify(choice) ?? "";
-      option.textContent = String(choice);
+      const descriptor = choiceByValue.get(JSON.stringify(choice));
+      option.textContent = descriptor?.label ?? String(choice);
+      if (descriptor?.help) option.title = descriptor.help;
       option.selected = Object.is(choice, value);
       select.append(option);
     }
@@ -211,6 +217,7 @@ export function renderUiForm(
     const label = document.createElement("label");
     label.htmlFor = id;
     label.textContent = control.label;
+    if (control.help) label.title = control.help;
     const value = getPath(values, control.path);
     const widget = createWidget(
       document,
@@ -219,6 +226,7 @@ export function renderUiForm(
       disabled,
       options.adapters ?? {},
       (nextValue) => options.onChange(control.path, nextValue),
+      options.translator,
     );
     widget.id = id;
     const booleanControl = widget.tagName === "INPUT" && (widget as HTMLInputElement).type === "checkbox";
