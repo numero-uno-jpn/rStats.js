@@ -193,3 +193,10 @@ The sample app includes this reusable adapter. It is not a universal semantic ed
 sample app の `createValuePickerAdapter` は、`id` と表示 label から候補を描画しつつ、選択時には対応する value object 本体を `onChange` に返します。候補配列だけでなく関数を渡せるため、解析実行後に追加される fit result も次回の描画時に選択肢へ反映できます。
 
 この factory は選択 UI の共通部分だけを共有します。DataFrame と PCA fit のように異なる型を混ぜず、adapter ごとに型の合う候補だけを渡してください。
+
+
+### emmeans の fit kind registry
+
+sample app では `lmer` で作成した fit object を `kind: "lmer"` として registry に保持し、`emmeans` adapter は許可 kind `["lmer"]` だけを選択肢にします。PCA predictor の registry は `["princomp"]` です。異なる fit type を同じ picker に混在させず、consumer ごとに許可する kind を明示してください。
+
+lmer の fit は内部状態を持つため、adapter は JSON 化・structured clone した値ではなく、元の fit object をそのまま渡します。これにより fit の内部情報を失わず後続解析へ接続できます。
