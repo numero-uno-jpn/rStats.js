@@ -172,7 +172,6 @@ const manifest: UiMetadataManifest = {
             { path: "data", widget: "data-frame-picker", requiresAdapter: true, source: "typescript", label: "Data", help: "", required: true, order: 2 },
             { path: "options", widget: "group", source: "typescript", label: "Options", help: "", required: false, order: 3 },
             { path: "options.alternative", widget: "select", source: "contract", label: "Alternative", help: "", required: false, acceptedValues: ["two.sided", "less", "greater"], defaultValue: "two.sided", order: 4 },
-            { path: "options.paired", widget: "checkbox", source: "contract", label: "Paired", help: "", required: false, defaultValue: false, order: 5 },
           ],
         },
       ],
