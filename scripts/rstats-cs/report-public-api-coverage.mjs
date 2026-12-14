@@ -96,15 +96,18 @@ function aggregateRows(rows) {
       paths: [],
       subpaths: [],
       declarationSource: api?.declarations?.[0]?.source ?? null,
+      referencedTypes: new Set(),
     };
     group.paths.push(row.apiId);
     if (!group.subpaths.includes(row.subpath)) group.subpaths.push(row.subpath);
+    for (const typeKey of api?.referencedTypes ?? []) group.referencedTypes.add(typeKey);
     groups.set(key, group);
   }
   return [...groups.values()].map((group) => ({
     ...group,
     paths: group.paths.sort(),
     subpaths: group.subpaths.sort(),
+    referencedTypes: [...group.referencedTypes].sort(),
   })).sort((a, b) => a.exportName.localeCompare(b.exportName) || String(a.symbolKey).localeCompare(String(b.symbolKey)));
 }
 const uniqueFunctionRows = aggregateRows(functionRows);
@@ -116,6 +119,22 @@ const uniqueNonFunctionRows = aggregateRows(nonFunctionExports.map((item) => ({
   status: "not-yet-contracted",
   contractId: null,
 })));
+const functionReferencedTypeKeys = new Set(uniqueFunctionRows.flatMap((row) => row.referencedTypes));
+const typeReferencedTypeKeys = new Set(uniqueNonFunctionRows.flatMap((row) => row.referencedTypes));
+for (const row of uniqueNonFunctionRows) {
+  row.referencedByFunctionSignatures = functionReferencedTypeKeys.has(row.symbolKey);
+  row.referencedByOtherPublicTypes = typeReferencedTypeKeys.has(row.symbolKey);
+  row.usageClass = row.referencedByFunctionSignatures
+    ? "function-signature-support"
+    : row.referencedByOtherPublicTypes
+      ? "public-type-dependency"
+      : "standalone-public-type";
+}
+const typeUsageCounts = {
+  referencedByFunctionSignatures: uniqueNonFunctionRows.filter((row) => row.referencedByFunctionSignatures).length,
+  referencedOnlyByOtherPublicTypes: uniqueNonFunctionRows.filter((row) => !row.referencedByFunctionSignatures && row.referencedByOtherPublicTypes).length,
+  standalonePublicTypes: uniqueNonFunctionRows.filter((row) => row.usageClass === "standalone-public-type").length,
+};
 const uniqueFunctionCounts = {
   coveredShape: uniqueFunctionRows.filter((row) => row.status === "covered-shape").length,
   partial: uniqueFunctionRows.filter((row) => row.status === "partial").length,
@@ -155,6 +174,7 @@ const report = {
     status: "not-yet-contracted",
     count: nonFunctionExports.length,
     uniqueCount: uniqueNonFunctionRows.length,
+    usageClassification: typeUsageCounts,
     uniqueRows: uniqueNonFunctionRows,
     rows: nonFunctionExports.map((item) => ({
       apiId: item.apiId,
@@ -190,6 +210,7 @@ console.log(JSON.stringify({
   nonFunctionNotYetContracted: {
     exportPaths: report.nonFunctionCoverage.count,
     uniqueSymbols: report.nonFunctionCoverage.uniqueCount,
+    usageClassification: report.nonFunctionCoverage.usageClassification,
   },
   orphanContracts: report.orphanContracts.length,
   multiplyPublishedSymbols: report.multiplyPublishedSymbols.length,
