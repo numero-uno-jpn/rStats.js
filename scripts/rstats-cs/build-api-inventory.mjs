@@ -263,7 +263,7 @@ function documentedDefault(description, type) {
     try { return { known: true, value: JSON.parse(raw) }; } catch {}
   }
   if (raw.startsWith("'") && raw.endsWith("'")) {
-    return { known: true, value: raw.slice(1, -1).replace(/\\\\'/g, "'").replace(/\\\\\\\\/g, "\\\\") };
+    return { known: true, value: raw.slice(1, -1) };
   }
   const stringChoices = type.flags & ts.TypeFlags.StringLiteral
     ? [type.value]
