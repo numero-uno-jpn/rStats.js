@@ -220,7 +220,8 @@ rStats.js の公開 API 全体について、公開面の取りこぼしがな�
 - 専用 GitHub Actions workflow `.github/workflows/public-api-inventory.yml` を追加し、inventory / coverage report を artifact として出力する構成にした。
 
 ### 未完了・実行待ち
-- GitHub Actions run 49205038830 は進行中として確認した。artifact と実行結果は未取得。
+- 初回 workflow 実行では TypeScript 7.0.2 の import から `ts.sys` が取得できず停止した。Compiler API に依存する既存 `check-exports.mjs` も同じ問題を持つため、両スクリプトを Node の `createRequire` と明示的 CompilerHost に変更した。
+- workflow run 49205235552 は修正確認中に後続 push で cancel。最新 run 49205552772 は queued。最終結果と artifact は未取得。
 - そのため、export 総数、callable export 数、既存50契約の一致数、未収録関数数、non-function gap 数はまだ確定していない。
 - TypeScript の型文字列は診断用であり、統計仕様の言語中立な定義ではない。引数・戻り値の厳密な意味対応は別途必要。
 - class の継承メンバー、namespace 配下の再帰的な member tree、runtime export parity は現行 inventory の対象外として明示した。必要性を確認後に拡張する。
