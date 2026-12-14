@@ -127,11 +127,10 @@ function flattenControls(parameters, contractArguments, hints) {
       ...(staticDefault !== undefined ? { defaultValue: staticDefault, defaultSource: "typescript-static" } : {}),
       ...(descriptor && Object.hasOwn(descriptor, "default") && staticDefault === undefined
         ? { defaultValue: descriptor.default, defaultSource: "contract" } : {}),
-      ...(!Object.hasOwn({ value: staticDefault }, "unused") && documentedDefault !== undefined &&
-        staticDefault === undefined && !(descriptor && Object.hasOwn(descriptor, "default"))
+      ...(documentedDefault !== undefined && staticDefault === undefined &&
+        !(descriptor && Object.hasOwn(descriptor, "default"))
         ? { defaultValue: documentedDefault, defaultSource: "typescript-doc" } : {}),
-      ...(!Object.hasOwn({ value: staticDefault }, "unused") && defaultExpression &&
-        staticDefault === undefined && documentedDefault === undefined &&
+      ...(defaultExpression && staticDefault === undefined && documentedDefault === undefined &&
         !(descriptor && Object.hasOwn(descriptor, "default"))
         ? { defaultExpression } : {}),
       ...(descriptor?.acceptedValues ? { acceptedValues: descriptor.acceptedValues } : {}),
