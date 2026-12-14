@@ -214,6 +214,106 @@ function collectPublicTypeReferences(type, destination, visited = new Set(), dep
     collectPublicTypeReferences(info.type, destination, visited, depth + 1);
   }
 }
+
+function documentationFor(symbol) {
+  return ts.displayPartsToString(checker.getDocumentationComment(symbol)).trim();
+}
+function staticLiteral(node) {
+  if (!node) return { known: false };
+  if (ts.isStringLiteral(node) || ts.isNoSubstitutionTemplateLiteral(node)) return { known: true, value: node.text };
+  if (ts.isNumericLiteral(node)) return { known: true, value: Number(node.text.replaceAll("_", "")) };
+  if (node.kind === ts.SyntaxKind.TrueKeyword) return { known: true, value: true };
+  if (node.kind === ts.SyntaxKind.FalseKeyword) return { known: true, value: false };
+  if (node.kind === ts.SyntaxKind.NullKeyword) return { known: true, value: null };
+  if (ts.isPrefixUnaryExpression(node) &&
+      (node.operator === ts.SyntaxKind.MinusToken || node.operator === ts.SyntaxKind.PlusToken)) {
+    const inner = staticLiteral(node.operand);
+    if (inner.known && typeof inner.value === "number") {
+      return { known: true, value: node.operator === ts.SyntaxKind.MinusToken ? -inner.value : inner.value };
+    }
+  }
+  if (ts.isArrayLiteralExpression(node)) {
+    const items = node.elements.map(staticLiteral);
+    return items.every((item) => item.known)
+      ? { known: true, value: items.map((item) => item.value) }
+      : { known: false };
+  }
+  if (ts.isObjectLiteralExpression(node)) {
+    const entries = [];
+    for (const property of node.properties) {
+      if (!ts.isPropertyAssignment(property) ||
+          !(ts.isIdentifier(property.name) || ts.isStringLiteral(property.name))) return { known: false };
+      const item = staticLiteral(property.initializer);
+      if (!item.known) return { known: false };
+      entries.push([property.name.text, item.value]);
+    }
+    return { known: true, value: Object.fromEntries(entries) };
+  }
+  return { known: false };
+}
+function uiTypeShape(type, location, depth = 0, ancestors = new Set()) {
+  const text = checker.typeToString(type, location, ts.TypeFormatFlags.NoTruncation);
+  const flags = type.flags;
+  const base = { text };
+  if (flags & ts.TypeFlags.Any) return { ...base, kind: "any" };
+  if (flags & ts.TypeFlags.Unknown) return { ...base, kind: "unknown" };
+  if (flags & ts.TypeFlags.Never) return { ...base, kind: "never" };
+  if (flags & ts.TypeFlags.StringLike) return { ...base, kind: "string" };
+  if (flags & ts.TypeFlags.NumberLike) return { ...base, kind: "number" };
+  if (flags & ts.TypeFlags.BooleanLike) return { ...base, kind: "boolean" };
+  if (flags & ts.TypeFlags.Null) return { ...base, kind: "null" };
+  if (flags & ts.TypeFlags.Undefined) return { ...base, kind: "undefined" };
+  if (flags & ts.TypeFlags.Void) return { ...base, kind: "void" };
+  if (flags & ts.TypeFlags.Union) {
+    const variants = type.types.map((member) => uiTypeShape(member, location, depth + 1, ancestors));
+    const literalValues = type.types.map((member) => {
+      if (member.flags & ts.TypeFlags.StringLiteral) return member.value;
+      if (member.flags & ts.TypeFlags.NumberLiteral) return member.value;
+      if (member.flags & ts.TypeFlags.BooleanLiteral) return member.intrinsicName === "true";
+      return undefined;
+    });
+    return {
+      ...base,
+      kind: "union",
+      variants,
+      ...(literalValues.every((value) => value !== undefined) ? { acceptedValues: literalValues } : {}),
+    };
+  }
+  if (flags & ts.TypeFlags.Intersection) {
+    return { ...base, kind: "intersection", members: type.types.map((member) => uiTypeShape(member, location, depth + 1, ancestors)) };
+  }
+  if (checker.isTupleType(type)) {
+    return { ...base, kind: "tuple", elements: checker.getTypeArguments(type).map((item) => uiTypeShape(item, location, depth + 1, ancestors)) };
+  }
+  if (checker.isArrayType(type)) {
+    return { ...base, kind: "array", element: uiTypeShape(checker.getTypeArguments(type)[0], location, depth + 1, ancestors) };
+  }
+  if ((flags & ts.TypeFlags.Object) !== 0) {
+    if (depth >= 6 || ancestors.has(type)) return { ...base, kind: "object", recursive: true };
+    const next = new Set(ancestors);
+    next.add(type);
+    const properties = checker.getPropertiesOfType(type).map((property) => {
+      const declaration = property.valueDeclaration ?? property.declarations?.[0] ?? location;
+      const propertyType = checker.getTypeOfSymbolAtLocation(property, declaration);
+      const initializer = declaration && ts.isPropertyDeclaration(declaration) ? staticLiteral(declaration.initializer) : { known: false };
+      return {
+        name: property.getName(),
+        optional: (property.flags & ts.SymbolFlags.Optional) !== 0,
+        readonly: (property.declarations ?? []).some((item) => item.modifiers?.some((modifier) => modifier.kind === ts.SyntaxKind.ReadonlyKeyword)),
+        type: uiTypeShape(propertyType, declaration, depth + 1, next),
+        description: documentationFor(property),
+        ...(initializer.known ? { defaultValue: initializer.value } : {}),
+      };
+    });
+    const indexSignatures = checker.getIndexInfosOfType(type).map((info) => ({
+      keyType: checker.typeToString(info.keyType, location, ts.TypeFormatFlags.NoTruncation),
+      value: uiTypeShape(info.type, location, depth + 1, next),
+    }));
+    return { ...base, kind: "object", properties, indexSignatures };
+  }
+  return { ...base, kind: "other" };
+}
+
 const exports = [];
 for (const entry of entryPoints) {
   const sourcePath = resolve(root, entry.sourcePath);
@@ -247,6 +347,16 @@ for (const entry of entryPoints) {
             type: parameterDeclaration
               ? checker.typeToString(checker.getTypeOfSymbolAtLocation(parameter, parameterDeclaration), parameterDeclaration, ts.TypeFormatFlags.NoTruncation)
               : "unknown",
+            description: documentationFor(parameter),
+            ...(parameterDeclaration && ts.isParameter(parameterDeclaration)
+              ? (() => {
+                  const literal = staticLiteral(parameterDeclaration.initializer);
+                  return literal.known ? { defaultValue: literal.value } : {};
+                })()
+              : {}),
+            uiType: parameterDeclaration
+              ? uiTypeShape(checker.getTypeOfSymbolAtLocation(parameter, parameterDeclaration), parameterDeclaration)
+              : { kind: "unknown", text: "unknown" },
           };
         }),
         typeParameters: (signature.getTypeParameters() ?? []).map((parameter) => ({
@@ -322,6 +432,8 @@ const inventory = {
   limitations: [
     "This inventory records TypeScript declarations reachable from package export entry points; it does not prove runtime export parity.",
     "Type strings and signatures are compiler renderings for diagnostics, not language-neutral contracts.",
+    "uiType is a structural extraction aid for UI generation; it does not infer statistical meaning or a widget choice.",
+    "defaultValue is emitted only when a parameter/property initializer is a supported static literal expression.",
     "Statistical semantics, runtime defaults, thrown errors, warnings, and numerical behavior require separate evidence.",
     "Inherited class members are not expanded; direct public members declared on exported classes are listed.",
   ],
