@@ -89,3 +89,14 @@ export const LM_CONSUMER_MODEL_KINDS = {
   confint: ["lm"],
   predict: ["lm"],
 } as const;
+
+
+/** The documented GLM result consumers accept the original GlmResult object. */
+export const GLM_CONSUMER_MODEL_KINDS = {
+  glmSummary: ["glm"],
+  glmResiduals: ["glm"],
+  glmHatvalues: ["glm"],
+  glmRstandard: ["glm"],
+  glmCooksDistance: ["glm"],
+  glmPredict: ["glm"],
+} as const;
