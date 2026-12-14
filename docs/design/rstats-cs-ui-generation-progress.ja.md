@@ -510,3 +510,8 @@ No changes were made to `main`; no merge or pull request was created. Stop point
 
 - P1 の record-input 56件に向け、sample に JSON-compatible record adapter を追加。JSON object のみを許可し、null / 配列 / scalar を拒否する。解析関数固有の意味付けは行わず、既存 argument builder の型検証へ渡す。tTest sample に adapter registry として同梱し、他の generated form にも再利用できる形にした。ガイドと sample README に適用範囲・限界を記載。
 - record-input の56件すべてに適用可能と確認したわけではない。contrasts / levels / at などの意味別 UI は引き続き分類が必要。実行検証は未実施。
+
+
+- DataFrame picker と model-result picker の重複した DOM 選択処理を `createValuePickerAdapter` に共通化した。候補の `id` は UI 内だけで使い、`onChange` には選択した実 object を渡す。型パラメーターで DataFrame と fit result の候補を混在させない。
+- model-result picker は解析後に fit が追加されるため、choices を配列固定ではなく callback でも受け取るようにした。これにより PCA 実行後の新しい fit が次の render で選択可能になる。
+- ガイドに adapter factory の再利用規則を追記。実行検証は未実施。
