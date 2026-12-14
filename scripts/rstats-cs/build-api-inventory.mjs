@@ -145,11 +145,18 @@ for (const entry of entryPoints) {
             optional: Boolean((parameter.flags & ts.SymbolFlags.Optional) !== 0 ||
               (parameterDeclaration && ts.isParameter(parameterDeclaration) &&
                 (parameterDeclaration.questionToken || parameterDeclaration.initializer))),
+            rest: Boolean(parameterDeclaration && ts.isParameter(parameterDeclaration) && parameterDeclaration.dotDotDotToken),
             type: parameterDeclaration
               ? checker.typeToString(checker.getTypeOfSymbolAtLocation(parameter, parameterDeclaration), parameterDeclaration, ts.TypeFormatFlags.NoTruncation)
               : "unknown",
           };
         }),
+        typeParameters: (signature.getTypeParameters() ?? []).map((parameter) => ({
+          name: parameter.symbol?.getName() ?? "T",
+          constraint: checker.getBaseConstraintOfType(parameter)
+            ? checker.typeToString(checker.getBaseConstraintOfType(parameter), declaration, ts.TypeFormatFlags.NoTruncation)
+            : null,
+        })),
         returnType: checker.typeToString(signature.getReturnType(), declaration, ts.TypeFormatFlags.NoTruncation),
         text: checker.signatureToString(signature, declaration, ts.TypeFormatFlags.NoTruncation),
       }));
