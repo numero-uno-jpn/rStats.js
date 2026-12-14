@@ -1,7 +1,7 @@
 import { mean } from "@numero-uno-jpn/rstats/descriptive";
 import { tTest } from "@numero-uno-jpn/rstats/tests";
-import type { UiMetadataManifest } from "@numero-uno-jpn/rstats/ui";
-import type { UiWidgetAdapter } from "@numero-uno-jpn/rstats/ui";
+import { princomp, princompPredict, type PrincompResult } from "@numero-uno-jpn/rstats/multivariate";
+import type { UiMetadataManifest, UiWidgetAdapter } from "@numero-uno-jpn/rstats/ui";
 import {
   invokeUiFunction,
   renderUiForm,
@@ -14,6 +14,58 @@ const resultOutput = document.querySelector<HTMLOutputElement>("#result")!;
 const tTestSettings = document.querySelector<HTMLDivElement>("#ttest-settings")!;
 const runTTestButton = document.querySelector<HTMLButtonElement>("#run-ttest")!;
 const tTestResultOutput = document.querySelector<HTMLOutputElement>("#ttest-result")!;
+const pcaSettings = document.querySelector<HTMLDivElement>("#pca-settings")!;
+const runPcaButton = document.querySelector<HTMLButtonElement>("#run-pca")!;
+const pcaResultOutput = document.querySelector<HTMLOutputElement>("#pca-result")!;
+const predictSettings = document.querySelector<HTMLDivElement>("#predict-settings")!;
+const runPredictButton = document.querySelector<HTMLButtonElement>("#run-predict")!;
+const predictResultOutput = document.querySelector<HTMLOutputElement>("#predict-result")!;
+
+const pcaMatrix = [
+  [2.5, 2.4, 1.2],
+  [0.5, 0.7, 0.3],
+  [2.2, 2.9, 1.5],
+  [1.9, 2.2, 0.9],
+  [3.1, 3.0, 1.7],
+  [2.3, 2.7, 1.1],
+];
+const predictionMatrix = [[2.0, 2.5, 1.0]];
+
+function parseNumericMatrix(source: string): number[][] {
+  const value: unknown = JSON.parse(source);
+  if (!Array.isArray(value) || value.length === 0 ||
+      !value.every((row) => Array.isArray(row) && row.length > 0)) {
+    throw new TypeError("行列は空でない数値配列の配列にしてください。");
+  }
+  const width = value[0].length;
+  if (!value.every((row) => row.length === width &&
+      row.every((cell: unknown) => typeof cell === "number" && Number.isFinite(cell)))) {
+    throw new TypeError("行列は同じ列数の有限な数値だけで構成してください。");
+  }
+  return value as number[][];
+}
+
+function matrixAdapter(defaultMatrix: number[][]): UiWidgetAdapter {
+  return ({ document: ownerDocument, control, value, disabled, onChange }) => {
+    const textarea = ownerDocument.createElement("textarea");
+    textarea.rows = 7;
+    textarea.disabled = disabled;
+    const matrix = Array.isArray(value) ? value : defaultMatrix;
+    textarea.value = JSON.stringify(matrix, null, 2);
+    textarea.setAttribute("aria-label", control.label + "（JSON 数値行列）");
+    textarea.addEventListener("change", () => {
+      try {
+        const parsed = parseNumericMatrix(textarea.value);
+        textarea.setCustomValidity("");
+        onChange(parsed);
+      } catch (error) {
+        textarea.setCustomValidity(error instanceof Error ? error.message : "行列の形式が不正です。");
+        textarea.reportValidity();
+      }
+    });
+    return textarea;
+  };
+}
 
 async function main(): Promise<void> {
   const response = await fetch("../../dist/ui-api-metadata.json");
@@ -68,7 +120,7 @@ async function main(): Promise<void> {
     },
   }];
 
-  const adapters: Record<string, UiWidgetAdapter> = {
+  const dataFrameAdapters: Record<string, UiWidgetAdapter> = {
     "data-frame-picker": ({ document: ownerDocument, value, disabled, onChange }) => {
       const select = ownerDocument.createElement("select");
       select.disabled = disabled;
@@ -94,7 +146,7 @@ async function main(): Promise<void> {
   function renderTTest(): void {
     const form = renderUiForm(tTestDefinition, {
       values: tTestValues,
-      adapters,
+      adapters: dataFrameAdapters,
       onChange: (path, value) => {
         tTestValues = { ...tTestValues, [path]: value };
         renderTTest();
@@ -115,6 +167,120 @@ async function main(): Promise<void> {
   });
 
   renderTTest();
+
+  // PCA demonstrates a matrix adapter; the predictor demonstrates a model-result adapter.
+  const pcaMetadata = metadata.functions.find((item) => item.name === "princomp");
+  const predictMetadata = metadata.functions.find((item) => item.name === "princompPredict");
+  if (!pcaMetadata || !predictMetadata) {
+    throw new Error("The generated UI manifest does not contain the principal-component functions.");
+  }
+  const pcaOverload = pcaMetadata.overloads.find((overload) =>
+    overload.parameters[0]?.name === "x");
+  const predictOverload = predictMetadata.overloads.find((overload) =>
+    overload.parameters[0]?.name === "fit" && overload.parameters[1]?.name === "newdata");
+  if (!pcaOverload || !predictOverload) {
+    throw new Error("The principal-component overload metadata is incomplete.");
+  }
+
+  const pcaDefinition = resolveUiDefinition(metadata, pcaMetadata.id, pcaOverload.id);
+  const predictDefinition = resolveUiDefinition(metadata, predictMetadata.id, predictOverload.id);
+  let pcaValues: Record<string, unknown> = {
+    ...pcaDefinition.initialValues,
+    x: pcaMatrix,
+  };
+  let predictValues: Record<string, unknown> = {
+    ...predictDefinition.initialValues,
+    newdata: predictionMatrix,
+  };
+  const fittedModels: Array<{ label: string; value: PrincompResult }> = [];
+
+  const pcaAdapters: Record<string, UiWidgetAdapter> = {
+    "matrix-picker": matrixAdapter(pcaMatrix),
+  };
+  const predictionAdapters: Record<string, UiWidgetAdapter> = {
+    "matrix-picker": matrixAdapter(predictionMatrix),
+    "vector-or-matrix-picker": matrixAdapter(predictionMatrix),
+    "vector-or-matrix-input": matrixAdapter(predictionMatrix),
+    "union-input": matrixAdapter(predictionMatrix),
+    "numeric-vector-input": matrixAdapter(predictionMatrix),
+    "model-result-picker": ({ document: ownerDocument, value, disabled, onChange }) => {
+      const select = ownerDocument.createElement("select");
+      select.disabled = disabled;
+      const placeholder = ownerDocument.createElement("option");
+      placeholder.value = "";
+      placeholder.textContent = "先に主成分分析を実行してください";
+      select.append(placeholder);
+      fittedModels.forEach((model, index) => {
+        const option = ownerDocument.createElement("option");
+        option.value = String(index);
+        option.textContent = model.label;
+        option.selected = value === model.value;
+        select.append(option);
+      });
+      select.addEventListener("change", () => {
+        const selected = fittedModels[Number(select.value)];
+        onChange(select.value === "" ? undefined : selected?.value);
+      });
+      return select;
+    },
+  };
+
+  function renderPca(): void {
+    const form = renderUiForm(pcaDefinition, {
+      values: pcaValues,
+      adapters: pcaAdapters,
+      onChange: (path, value) => {
+        pcaValues = { ...pcaValues, [path]: value };
+        renderPca();
+      },
+    });
+    pcaSettings.replaceChildren(form);
+  }
+
+  function renderPredict(): void {
+    const form = renderUiForm(predictDefinition, {
+      values: predictValues,
+      adapters: predictionAdapters,
+      onChange: (path, value) => {
+        predictValues = { ...predictValues, [path]: value };
+        renderPredict();
+      },
+    });
+    predictSettings.replaceChildren(form);
+  }
+
+  runPcaButton.addEventListener("click", () => {
+    const result = invokeUiFunction(princomp, pcaDefinition, pcaValues);
+    if (!result.ok) {
+      pcaResultOutput.textContent = result.errors
+        .map((error) => error.path + ": " + error.message)
+        .join("\n");
+      return;
+    }
+    const fit = result.value;
+    fittedModels.push({ label: "PCA model " + (fittedModels.length + 1), value: fit });
+    predictValues = { ...predictValues, fit };
+    pcaResultOutput.textContent = JSON.stringify({
+      standardDeviations: fit.sdev,
+      loadings: fit.loadings,
+      observations: fit.nObs,
+    }, null, 2);
+    renderPredict();
+  });
+
+  runPredictButton.addEventListener("click", () => {
+    const result = invokeUiFunction(princompPredict, predictDefinition, predictValues);
+    if (!result.ok) {
+      predictResultOutput.textContent = result.errors
+        .map((error) => error.path + ": " + error.message)
+        .join("\n");
+      return;
+    }
+    predictResultOutput.textContent = JSON.stringify(result.value, null, 2);
+  });
+
+  renderPca();
+  renderPredict();
 }
 
 void main().catch((error: unknown) => {
