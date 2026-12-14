@@ -40,7 +40,7 @@ export function createModelResultMultiPickerAdapter<T>(
       select.append(option);
     }
 
-    const validateSelection = (): void => {
+    const updateSelectionValidity = (emitChange: boolean): void => {
       const selectedIds = new Set(
         Array.from(select.selectedOptions, (option) => option.value),
       );
@@ -52,11 +52,11 @@ export function createModelResultMultiPickerAdapter<T>(
           ? "At least " + minimumSelection + " fitted results must be selected."
           : "",
       );
-      onChange(selected);
+      if (emitChange) onChange(selected);
     };
 
-    validateSelection();
-    select.addEventListener("change", validateSelection);
+    select.addEventListener("change", () => updateSelectionValidity(true));
+    updateSelectionValidity(false);
     return select;
   };
 }
