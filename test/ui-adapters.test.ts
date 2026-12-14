@@ -668,3 +668,70 @@ describe("sample UI model result type alias registry completeness", () => {
     }
   });
 });
+
+
+describe("sample UI multi-fit result picker adapter", () => {
+  it("filters by allowed kinds, preserves object identity, and enforces minimum selection", () => {
+    const lmerFit = {};
+    const glmerFit = {};
+    const glmFit = {};
+    const lmFit = {};
+    const models = [
+      { id: "lmer", label: "Lmer fit", kind: "lmer", value: lmerFit },
+      { id: "glmer", label: "Glmer fit", kind: "glmer", value: glmerFit },
+      { id: "glm", label: "Glm fit", kind: "glm", value: glmFit },
+      { id: "lm", label: "Lm fit", kind: "lm", value: lmFit },
+    ];
+    const options: Array<{ value: string; textContent: string; selected: boolean }> = [];
+    let listener: (() => void) | undefined;
+    let validity = "";
+    let changed: unknown;
+    const select = {
+      multiple: false,
+      size: 0,
+      disabled: false,
+      title: "",
+      selectedOptions: [] as Array<{ value: string }>,
+      setAttribute() {},
+      append(option: { value: string; textContent: string; selected: boolean }) {
+        options.push(option);
+      },
+      addEventListener(_type: string, callback: () => void) { listener = callback; },
+      setCustomValidity(message: string) { validity = message; },
+    };
+    Object.defineProperty(select, "selectedOptions", {
+      get: () => options.filter((option) => option.selected),
+    });
+    const document = {
+      createElement(tag: string) {
+        if (tag !== "select") throw new Error("Unexpected element: " + tag);
+        return select;
+      },
+    };
+    const adapter = createModelResultMultiPickerAdapter(
+      models,
+      ["lmer", "glmer", "glm"],
+      2,
+    );
+    adapter({
+      document: document as unknown as Document,
+      control: { path: "fit", widget: "model-result-picker", source: "test",
+        label: "Model fits", help: "", required: true, order: 0 } as never,
+      value: [lmerFit],
+      disabled: false,
+      onChange(value) { changed = value; },
+    });
+
+    expect(select.multiple).toBe(true);
+    expect(options.map((option) => option.value)).toEqual(["lmer", "glmer", "glm"]);
+    expect(validity).toContain("2 fitted results");
+    options.find((option) => option.value === "glmer")!.selected = true;
+    options.find((option) => option.value === "glm")!.selected = true;
+    listener?.();
+    expect(validity).toBe("");
+    expect(changed).toEqual([lmerFit, glmerFit, glmFit]);
+    expect((changed as object[])[0]).toBe(lmerFit);
+    expect((changed as object[])[1]).toBe(glmerFit);
+    expect((changed as object[])[2]).toBe(glmFit);
+  });
+});
