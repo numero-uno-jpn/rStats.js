@@ -1538,3 +1538,9 @@ common-types registry は153型（scalar 7、vector 10、table 1、formula 1、r
 ### A.146 — FisherTestResult の継承 field を完全記述
 - run 49211686047 で Chi-square の2 overload は Compiler API shape check を通過。残る唯一の mismatch は FisherTestResult。
 - `FisherTestResult` は `HTest` から statistic / statisticName を除くため、parameter / parameterName も optional property として継承する。両方の common result type と function result fields に optional として追加。
+
+
+### A.147 — Fisher / Chi-square 仕様検証完了
+- run 49211851694 で bootstrap validation（86 specs）、Ajv catalog / common-types / all function schemas、Ajv mutation probes、TypeScript Compiler API checks、expression syntax checks が成功。
+- Compiler API: 86関数 / 18 public entry points、引数・options・object result fields 照合成功。64 shape checks は statically unexpressible として未確認。
+- Fisher / Chi-square の両契約は overload・option・result shape の照合を通過。Workflow 全体の失敗は coverage gap gate のみ（837 distinct functions が未収録）。
