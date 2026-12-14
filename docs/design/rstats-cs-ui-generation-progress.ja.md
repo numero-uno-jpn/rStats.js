@@ -1,6 +1,6 @@
 # rStats-CS 設定 UI 自動生成基盤 実装進捗記録
 
-最終更新: 2026-12-14  
+最終更新: 2026-12-15  
 対象ブランチ: `docs/rstats-common-spec-plan`  
 基準計画: [rStats.js 設定 UI 自動生成基盤 完成計画書](./rstats-cs-ui-generation-completion-plan.ja.md)  
 関連仕様: [UI metadata manifest 仕様メモ](./rstats-cs-ui-metadata-format.ja.md)
