@@ -55,7 +55,9 @@
         "parametersWithDocumentation",
         "overloadsWithHandAuthoredUiHints",
         "functionsWithoutContract",
-        "generatedControls"
+        "generatedControls",
+        "overloadsWithMatchedContract",
+        "overloadsWithoutMatchedContract"
       ],
       "properties": {
         "functionSymbols": {
@@ -87,6 +89,14 @@
           "minimum": 0
         },
         "generatedControls": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "overloadsWithMatchedContract": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "overloadsWithoutMatchedContract": {
           "type": "integer",
           "minimum": 0
         }
