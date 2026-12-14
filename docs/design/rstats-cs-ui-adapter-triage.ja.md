@@ -217,3 +217,8 @@ This is not yet full coverage of the 150 analysis model-result controls. The app
 ## 15. lmerAnova multi-fit comparison form
 
 The sample now connects the array overload of lmerAnova to the multi-fit picker. It creates a treatment model and an intercept-only model using the same data object; both are LmerResult objects and form a nested pair. The picker only exposes lmer results, requires at least two selections, and preserves object identity. The function refits REML fits with ML by default before the likelihood-ratio comparison. This is a constrained sample scenario, not a general guarantee for arbitrary fits. Browser-level interaction and actual numerical execution of the comparison remain unverified.
+
+
+## 16. glmerAnova multi-fit comparison form
+
+The sample's glmerAnova array overload is now connected to a multi-select picker. It uses the documented binomial example and nested reduced/full formulas, with one shared data object and matching response, family, link, prior weights, and offset. A separate GLMM registry prevents the picker from mixing in LMM fits created from a different dataset; the allowlist itself permits glmer / lmer / glm when compatible results are registered. GLMM results are also available to the emmeans picker. The generated example builds in CI, but the page is not browser-executed and the actual GLMM fits/comparison are not runtime-verified yet.
