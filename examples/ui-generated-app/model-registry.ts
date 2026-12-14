@@ -25,6 +25,14 @@ export const REF_GRID_FIT_KINDS = EMTRENDS_FIT_KINDS;
 /** jointTests accepts either a fitted model, emmprep result, or an existing EmmGrid. */
 export const JOINT_TESTS_OBJECT_KINDS = EMMEANS_OBJECT_KINDS;
 
+/** One authoritative allowlist per public emmeans-family consumer. */
+export const EMMEANS_CONSUMER_MODEL_KINDS = {
+  emmeans: EMMEANS_OBJECT_KINDS,
+  emtrends: EMTRENDS_FIT_KINDS,
+  refGrid: REF_GRID_FIT_KINDS,
+  jointTests: JOINT_TESTS_OBJECT_KINDS,
+} as const;
+
 export type EmmeansFitKind = (typeof EMMEANS_FIT_KINDS)[number];
 export type EmmeansModelResultKind = (typeof EMMEANS_MODEL_RESULT_KINDS)[number];
 
