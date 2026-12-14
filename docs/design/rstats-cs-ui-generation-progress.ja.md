@@ -524,3 +524,8 @@ No changes were made to `main`; no merge or pull request was created. Stop point
 
 - model-result-picker 10件（analysis 9 / support 1）の consumer を型情報・公開説明から確認。emmeans 3 overload、emtrends 3 overload、jointTests、naResid、refGrid、support の emmipData に分かれる。emmeans family は複数の model fit type と EmmGrid を受けるため、単一の汎用 object selector ではなく kind-filtered registry が必要と記録。
 - sample の `createModelResultPickerAdapter` を `kind` / `allowedKinds` で候補を絞る形に変更。PCA predictor は `princomp` kind の fit のみ選択できる。emmeans 向けの model kind 登録と fit 生成例は次の作業。
+
+
+- model-result adapter を実際の異分野間連携へ拡張。sample に `lmer` の fit 生成フォームと `emmeans` の後続フォームを追加し、`kind: "lmer"` の fit object のみを consumer registry から選択できるようにした。PCA predictor は引き続き `kind: "princomp"` のみを選択する。
+- lmer fit は内部状態を持つため、JSON serialization / clone を行わず、同じ fit object reference を `emmeans` に渡す。DataFrame adapter も実 DataFrame object を渡す。README / guide にこの制約を記載。
+- これで model-result-picker の概念例は PCA → predictor と lmer → emmeans の2系統になった。全 emmeans 対応 fit kind の registry 登録は未完了。実行検証は未実施。
