@@ -93,3 +93,12 @@ manifest は現時点では全公開 function symbol を対象に構造を抽出
 - `unclassified`: どの規則にも該当しないもの。
 
 利用者は `listUiFunctions(manifest, area?, role?)` で関数カタログを絞り込める。area に基づく分類が個別関数の用途と合わない場合は、`ui-presets.json` の `functionRoles` に安定 function ID と role の対応を追加できる。generator は存在しない ID や不正 role をエラーにし、override 件数を summary の `functionRoleOverrides` に記録する。全関数の role を手書きせず、共通 area 分類を基本として例外だけを補正する。
+
+
+## Union 型と解析結果オブジェクトの widget 推定
+
+共通 preset の alias は union の各 variant にも適用する。null / undefined / void 以外の全 variant に同一の widget preset がある場合、その widget を union 全体に採用する。たとえば `MatrixInput | null` は `matrix-picker` を維持する。
+
+`MatrixInput | Sample` のように matrix と numeric vector の preset が混在する場合は `vector-or-matrix-picker` とする。これはアプリ側 adapter が必要であり、vector と matrix のどちらを受け取るかを UI 側で明示できるようにする。
+
+また、`fit` / `object` という引数 path の型が opaque だけでなく、ソース内で定義された構造化 object の場合も `model-result-picker` を候補にする。解析結果オブジェクトの保存・選択・型整合はアプリ側 adapter の責務であり、Renderer がオブジェクトを JSON 編集可能な値とみなしてはならない。
