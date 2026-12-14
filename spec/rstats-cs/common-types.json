@@ -405,13 +405,13 @@
         },
         {
           "id": "weights",
-          "type": "numeric-vector-or-column-name",
+          "type": "numeric-vector-with-missing-or-column-name",
           "required": false,
           "description": "Prior weights or numeric column name."
         },
         {
           "id": "offset",
-          "type": "numeric-vector-or-column-name",
+          "type": "numeric-vector-with-missing-or-column-name",
           "required": false,
           "description": "Offset vector or numeric column name."
         },
@@ -441,7 +441,7 @@
         },
         {
           "id": "contrasts",
-          "type": "factor-contrast-map",
+          "type": "factor-contrast-name-map",
           "required": false,
           "description": "Factor contrast definitions."
         },
@@ -2226,7 +2226,7 @@
         {
           "id": "parameter",
           "type": "number",
-          "required": false,
+          "required": true,
           "description": "Parameter of the null distribution, when present."
         },
         {
@@ -2244,19 +2244,19 @@
         {
           "id": "confInt",
           "type": "number-pair",
-          "required": false,
+          "required": true,
           "description": "Confidence interval endpoints, when requested."
         },
         {
           "id": "confLevel",
           "type": "number",
-          "required": false,
+          "required": true,
           "description": "Confidence level of the interval, when present."
         },
         {
           "id": "estimate",
           "type": "number-or-numeric-vector",
-          "required": false,
+          "required": true,
           "description": "Estimated parameter value or values."
         },
         {
@@ -2268,7 +2268,7 @@
         {
           "id": "nullValue",
           "type": "number",
-          "required": false,
+          "required": true,
           "description": "Null-hypothesis parameter value, when present."
         },
         {
@@ -3642,6 +3642,37 @@
           "description": "Interpret or return log probabilities."
         }
       ]
+    },
+    {
+      "id": "nullable-numeric-vector",
+      "kind": "vector",
+      "description": "Ordered numeric vector whose elements may be null missing-value markers.",
+      "itemType": "number-or-null"
+    },
+    {
+      "id": "numeric-vector-with-missing-or-column-name",
+      "kind": "semantic",
+      "description": "A numeric vector with null missing-value markers or a string naming a numeric data-frame column.",
+      "variants": [
+        "nullable-numeric-vector",
+        "string"
+      ]
+    },
+    {
+      "id": "contrast-name",
+      "kind": "semantic",
+      "description": "Named contrast accepted by the public model-matrix options.",
+      "acceptedValues": [
+        "contr.treatment",
+        "contr.sum",
+        "contr.helmert"
+      ]
+    },
+    {
+      "id": "factor-contrast-name-map",
+      "kind": "map",
+      "description": "Map of factor column names to public contrast names.",
+      "valueType": "contrast-name"
     }
   ]
 }
