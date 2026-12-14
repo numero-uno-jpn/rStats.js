@@ -467,3 +467,14 @@ Non-blocking follow-up work remains: add richer domain-specific labels/help wher
 Separate statistical-contract coverage remains incomplete (88 of 931 callable symbols have detailed contracts; 843 uncovered). That inventory coverage gate is outside this UI-generation milestone and is intentionally not expanded into 923 hand-written contracts. The UI metadata workflow is green; the inventory workflow's remaining coverage failure is known and documented.
 
 No changes were made to `main`; no merge or pull request was created. Stop point for this implementation pass.
+
+
+## 2026-12-14 — matrix / model-result adapter-backed sample
+
+- 実用サンプルを拡張し、PCA の `princomp` と `princompPredict` を生成 UI から呼び出す経路を追加した。
+- `matrix-picker` adapter は JSON 数値行列を読み込み、空行列・不揃いの行・非数値・NaN / Infinity を拒否してから `number[][]` を渡す。アプリ固有データ構造への変換を Renderer に持ち込まず、adapter の責務として分離した。
+- `model-result-picker` adapter はアプリが保持する `PrincompResult` 候補を表示し、選択された fit object 本体を `onChange` に渡す。UI 内の選択 ID を統計関数へ渡さない。
+- 予測用の新しい観測値も matrix adapter を通し、`princompPredict` に渡す。
+- README と利用者向けガイドに adapter の責務・値の受け渡し規則を追記した。
+- 変更は sample / docs のみ。rStats.js の計算関数、既存 API、package exports、schema は変更していない。
+- この段階では計画上の方針に従い、TypeScript compile、Vitest、manifest generation、CI、ブラウザー実行は行っていない。コードは静的なソース確認に基づく未実行の変更として扱う。
