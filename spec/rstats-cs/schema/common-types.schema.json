@@ -185,6 +185,7 @@
           "then": {
             "properties": {
               "variants": {
+                "type": "array",
                 "items": {
                   "type": "string",
                   "minLength": 1
@@ -228,6 +229,7 @@
           "then": {
             "properties": {
               "acceptedValues": {
+                "type": "array",
                 "items": {
                   "type": "string",
                   "minLength": 1
@@ -317,6 +319,7 @@
           "then": {
             "properties": {
               "fields": {
+                "type": "array",
                 "minItems": 1
               }
             }
