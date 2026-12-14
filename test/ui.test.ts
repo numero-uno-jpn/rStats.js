@@ -4,6 +4,8 @@ import { tTest } from "../src/htest/tTest.js";
 import { pnorm } from "../src/distributions/normal.js";
 import { glm } from "../src/models/glm.js";
 import { princomp, princompPredict } from "../src/multivariate/princomp.js";
+import { lmer } from "../src/models/lmer.js";
+import { emmeans } from "../src/models/emmeans.js";
 import {
   buildFunctionArguments,
   evaluateUiCondition,
@@ -225,6 +227,46 @@ const manifest: UiMetadataManifest = {
       }],
     },
     {
+      id: "rstats.mixed.lmer",
+      name: "lmer",
+      description: "Linear mixed-effects model.",
+      areas: ["mixed"],
+      uiRole: "analysis",
+      overloads: [{
+        id: "formula-data",
+        signature: "lmer(formula, data, options?)",
+        returnType: "LmerResult",
+        parameters: [
+          { name: "formula", position: 1, required: true, rest: false, typeText: "string", shape: { kind: "string", text: "string" } },
+          { name: "data", position: 2, required: true, rest: false, typeText: "DataFrame", shape: dataFrameShape },
+        ],
+        controls: [
+          { path: "formula", widget: "text-input", source: "typescript", label: "Formula", help: "", required: true, order: 1 },
+          { path: "data", widget: "data-frame-picker", requiresAdapter: true, source: "typescript", label: "Data", help: "", required: true, order: 2 },
+        ],
+      }],
+    },
+    {
+      id: "rstats.emmeans.emmeans",
+      name: "emmeans",
+      description: "Estimated marginal means.",
+      areas: ["emmeans"],
+      uiRole: "analysis",
+      overloads: [{
+        id: "fit-specs",
+        signature: "emmeans(object, specs, options?)",
+        returnType: "EmmGrid",
+        parameters: [
+          { name: "object", position: 1, required: true, rest: false, typeText: "object", shape: { kind: "other", text: "object" } },
+          { name: "specs", position: 2, required: true, rest: false, typeText: "string", shape: { kind: "string", text: "string" } },
+        ],
+        controls: [
+          { path: "object", widget: "model-result-picker", requiresAdapter: true, source: "typescript", label: "Fitted model", help: "", required: true, order: 1 },
+          { path: "specs", widget: "text-input", source: "typescript", label: "Variables", help: "", required: true, order: 2 },
+        ],
+      }],
+    },
+    {
       id: "rstats.multivariate.princomp",
       name: "princomp",
       description: "Principal component analysis.",
@@ -278,7 +320,7 @@ const manifest: UiMetadataManifest = {
 describe("framework-neutral UI metadata", () => {
   it("lists functions by API area", () => {
     expect(listUiFunctions(manifest, "tests").map((item) => item.name)).toEqual(["tTest"]);
-    expect(listUiFunctions(manifest, undefined, "analysis")).toHaveLength(6);
+    expect(listUiFunctions(manifest, undefined, "analysis")).toHaveLength(8);
     expect(listUiFunctions(manifest, "tests", "support")).toEqual([]);
   });
 
@@ -433,6 +475,32 @@ describe("framework-neutral UI metadata", () => {
     const result = invokeUiFunction(glm, definition, { x, y, "options.family": family });
     expect(result.ok).toBe(true);
     if (result.ok) expect(result.value).toEqual(glm(x, y, { family }));
+  });
+
+  it("passes a mixed-model fit object to a downstream emmeans function", () => {
+    const data = {
+      response: [5.1, 5.6, 5.4, 6.1, 5.9, 6.5, 7.0, 7.5, 7.3, 8.0, 7.8, 8.4],
+      treatment: ["control", "treated", "control", "treated", "control", "treated",
+        "control", "treated", "control", "treated", "control", "treated"],
+      subject: ["S1", "S1", "S2", "S2", "S3", "S3", "S4", "S4", "S5", "S5", "S6", "S6"],
+    };
+    const fitDefinition = resolveUiDefinition(manifest, "lmer", "formula-data");
+    const fitted = invokeUiFunction(lmer, fitDefinition, {
+      formula: "response ~ treatment + (1 | subject)",
+      data,
+    });
+    expect(fitted.ok).toBe(true);
+    if (!fitted.ok) return;
+
+    const emmeansDefinition = resolveUiDefinition(manifest, "emmeans", "fit-specs");
+    const marginalMeans = invokeUiFunction(emmeans, emmeansDefinition, {
+      object: fitted.value,
+      specs: "treatment",
+    });
+    expect(marginalMeans.ok).toBe(true);
+    if (marginalMeans.ok) {
+      expect(marginalMeans.value).toEqual(emmeans(fitted.value, "treatment"));
+    }
   });
 
   it("passes matrix input and a selected model result through generated definitions", () => {
