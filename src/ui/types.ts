@@ -1,5 +1,3 @@
-import type { UiTranslator } from "./i18n.js";
-
 export type UiScalar = string | number | boolean | null;
 
 export interface UiTypeProperty {
