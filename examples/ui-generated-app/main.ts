@@ -142,6 +142,7 @@ async function main(): Promise<void> {
     })),
   };
   let translator: UiTranslator = createUiTranslator(localizationCatalog, localeSelect.value || "ja");
+  document.documentElement.lang = translator.locale;
   let definition = resolveUiDefinition(localizedMetadata, meanMetadata.id, firstOverload.id, translator);
   let values: Record<string, unknown> = { ...definition.initialValues };
 
@@ -159,6 +160,7 @@ async function main(): Promise<void> {
 
   localeSelect.addEventListener("change", () => {
     translator = createUiTranslator(localizationCatalog, localeSelect.value);
+    document.documentElement.lang = translator.locale;
     definition = resolveUiDefinition(localizedMetadata, meanMetadata.id, firstOverload.id, translator);
     render();
   });
