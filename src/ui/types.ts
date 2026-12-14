@@ -1,3 +1,5 @@
+import type { UiTranslator } from "./i18n.js";
+
 export type UiScalar = string | number | boolean | null;
 
 export interface UiTypeProperty {
@@ -40,6 +42,15 @@ export interface UiParameterMetadata {
   readonly description?: string;
 }
 
+export interface UiChoiceMetadata {
+  /** Exact value passed to the rStats.js API. Never localize this value. */
+  readonly value: UiScalar;
+  readonly label?: string;
+  readonly help?: string;
+  readonly labelMessageId?: string;
+  readonly helpMessageId?: string;
+}
+
 export interface UiControlMetadata {
   readonly path: string;
   readonly widget: string;
@@ -48,6 +59,8 @@ export interface UiControlMetadata {
   readonly label: string;
   readonly labelSource?: "explicit" | "generated";
   readonly help: string;
+  readonly labelMessageId?: string;
+  readonly helpMessageId?: string;
   readonly required: boolean;
   readonly defaultValue?: unknown;
   readonly defaultSource?: string;
@@ -56,6 +69,7 @@ export interface UiControlMetadata {
   readonly defaultConflict?: boolean;
   readonly semanticType?: string;
   readonly acceptedValues?: readonly unknown[];
+  readonly choices?: readonly UiChoiceMetadata[];
   readonly group?: string;
   readonly order: number;
   readonly visibleWhen?: string;
@@ -106,6 +120,7 @@ export interface ResolvedUiDefinition {
   readonly parameters: readonly UiParameterMetadata[];
   readonly controls: readonly UiControlMetadata[];
   readonly initialValues: Readonly<Record<string, unknown>>;
+  readonly locale?: string;
 }
 
 export interface UiInputError {
