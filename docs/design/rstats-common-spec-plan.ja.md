@@ -1339,3 +1339,11 @@ common-types registry は153型（scalar 7、vector 10、table 1、formula 1、r
 非心 chi-squared の df = 0 では原点に exp(−ncp/2) の点質量がある。これは density の値とは別であるため dchisq と pchisq に明記した。qchisq ではこの点質量に対応する確率域の quantile が0になることを追記した。また qnchisq の endpoint 処理が ncp の有限値検査に先行するため、ncp = +Infinity の例外的な endpoint 挙動を記録した。
 
 数値計算の実行確認は行っていない。
+
+
+### A.114 — 公開 API 全体の仕様カバレッジ完全化計画
+- `docs/design/rstats-cs-public-api-coverage-plan.ja.md` を追加。
+- package export map を起点に、entry point・条件付き export・value/type export・alias・overload を分けた公開 API inventory を作る方針を定義。
+- 既存 coverage script の名前集合ベース照合では、同名 export の経路差や関数以外の API、overload 単位の欠落を検出できない点を明記。
+- 全 API の分母確定、複合 coverage key、ギャップ分析、仕様追加、条項と証拠の対応、CI 回帰検出の7段階を計画。
+- このコミットでは計画文書のみを追加。inventory 抽出・仕様追加・検証は未実施。
