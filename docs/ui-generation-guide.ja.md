@@ -253,3 +253,13 @@ const form = renderUiForm(definition, { values, adapters, onChange });
 ```
 
 関数名ごとの許可 path と初期行列を渡すため、誤った path に同じ matrix adapter を誤接続した場合は明示的に失敗します。adapter は有限値・矩形性を検査しますが、共分散行列の対称性・正定値性など関数固有の条件は既存 API に委譲します。
+
+
+用途が決まっている record control は、関数名から adapter map を選べます。
+
+```ts
+const adapters = createRecordInputAdapters("rmaMv");
+const form = renderUiForm(definition, { values, adapters, onChange });
+```
+
+`pivotLonger` には `namesTransformCallbacks`、`tmerge` には `timeOperations` をアプリ側から渡してください。登録済み ID 以外は拒否されます。
