@@ -72,7 +72,7 @@ control の `choices` は次の情報を保持できる。
 
 `acceptedValues` と `options` は従来どおり API value の候補として保持する。choice descriptor を追加しても argument builder が使う値は `value` であり、label や help は関数引数に混入しない。
 
-locale resource は `spec/rstats-cs/schema/ui-localization.schema.json` の catalog format 1.0.0 を使用する。sample catalog は `examples/ui-generated-app/locales/catalog.json` にあり、`npm run spec:ui-locales` で schema と BCP 47 locale / 重複 locale / named placeholder 整合性を検査する。実行時 API は `createUiTranslator`、`validateUiLocalizationCatalog`、`getUiLocalizationCoverage`。Renderer は translator を注入可能で、特定の i18n library に依存しない。ICU MessageFormat が必要なアプリは `formatMessage` callback から外部 formatter を接続する。
+locale resource は `spec/rstats-cs/schema/ui-localization.schema.json` の catalog format 1.0.0 を使用し、catalog の `requiredMessageIds` に利用する message ID の一覧を宣言する。sample catalog は `examples/ui-generated-app/locales/catalog.json` にあり、`npm run spec:ui-locales` で schema と BCP 47 locale / 重複 locale / 必須翻訳の欠落 / 未参照 message / named placeholder 整合性を検査する。実行時 API は `createUiTranslator`、`validateUiLocalizationCatalog`、`getUiLocalizationCoverage`。Renderer は translator を注入可能で、特定の i18n library に依存しない。ICU MessageFormat が必要なアプリは `formatMessage` callback から外部 formatter を接続する。
 
 locale fallback は要求 locale、親 locale、アプリ指定 fallback locale の順。標準 fallback は英語。最終的に翻訳が見つからない場合は control metadata の元の文字列を残す。言語切替は表示文字列だけを変え、API value と form state を変更しない。
 
