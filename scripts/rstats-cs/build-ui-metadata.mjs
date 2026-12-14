@@ -155,7 +155,7 @@ function flattenControls(parameters, contractArguments, hints) {
 }
 
 const unique = new Map();
-for (const item of inventory.exports.filter((entry) => entry.kind === "function")) {
+for (const item of inventory.exports.filter((entry) => entry.kind === "function" && entry.subpath !== "./ui")) {
   const key = (item.symbolKey ?? item.apiId) + "::" + item.exportName;
   const row = unique.get(key) ?? {
     id: key,
