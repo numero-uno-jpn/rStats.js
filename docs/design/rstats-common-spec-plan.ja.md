@@ -1528,3 +1528,8 @@ common-types registry は153型（scalar 7、vector 10、table 1、formula 1、r
 ### A.144 — Chi-square result optional field alignment
 - run 49211435807 で bootstrap / Ajv validation は通過し、Fisher contract も Compiler API shape check を通過。
 - Chi-square result の `parameterName` は `HTest` 由来の optional property だが、spec/common record で required と誤記していた。両方の result common types と function result field を `required: false` に修正。
+
+
+### A.145 — ChisqTestResult の継承 field を完全記述
+- Compiler API の ChisqTestResult / ChisqTestFactorsResult は `HTest` から alternative を除いた構造を継承するため、confInt / confLevel / estimate / estimateNames / nullValue / nullValueName も optional property として存在する。
+- これら6項目は実際の chisqTest 結果では設定されないが、公開 TypeScript return shape の一部であるため common result records と function result fields に optional として追加した。
