@@ -127,6 +127,7 @@ function normalizeShape(shape, path = "") {
   if (Array.isArray(shape.members)) result.members = shape.members.map((item) => normalizeShape(item, path));
   if (Array.isArray(shape.elements)) result.elements = shape.elements.map((item, index) => normalizeShape(item, path + "[" + index + "]"));
   if (shape.element) result.element = normalizeShape(shape.element, path + "[]");
+  if (shape.value) result.value = normalizeShape(shape.value, path + "[*]");
   if (Array.isArray(shape.properties)) {
     result.properties = shape.properties.map((property) => ({
       ...property,
