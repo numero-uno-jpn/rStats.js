@@ -615,3 +615,18 @@ No changes were made to `main`; no merge or pull request was created. Stop point
 - 既存 UiControlMetadata.label / help / options / acceptedValues の後方互換性を維持し、resolved definition で翻訳済み表示文字列を供給する段階導入とする。
 - sample に ja / en の切替を追加し、翻訳前後で argument value が変わらないことを受け入れ条件にした。全関数の一括翻訳は要求せず、主要 analysis controls から段階的に整備する。
 - 今回は計画書のみ変更。実装・compile・test・metadata generation・CI・browser verification は未実施。
+
+
+## 2026-12-15 — i18n foundation implementation
+
+- `src/ui/i18n.ts` を追加。BCP 47 locale 正規化、locale parent / fallback chain、message lookup、named placeholder interpolation、外部 ICU MessageFormat formatter 注入、translation coverage 集計、catalog validation を実装。
+- UI metadata に `labelMessageId` / `helpMessageId` と `UiChoiceMetadata`（API value / label / help / message ID）を追加。既存の `label` / `help` / `acceptedValues` / `options` は維持。
+- `resolveUiDefinition` の第4引数で translator を受け取り、resolved control labels / help / choice labels / choice help を解決。第3引数 overload ID の既存呼び出しは維持。API に渡す choice value は翻訳しない。
+- DOM Renderer に translator 注入を追加し、select placeholder の翻訳、choice label 表示、choice help tooltip を実装。
+- function contract schema と generated UI metadata schema に message ID / choice descriptor を追加し、metadata generator が手書き hint からこれらを出力できるようにした。
+- locale catalog schema、ja / en の sample catalog、catalog validation script、`npm run spec:ui-locales` を追加。CI workflow に i18n tests と locale validation を組み込んだ。
+- sample app に言語切替を追加。generated metadata 自体は言語非依存のまま、app-side overlay で message ID を付与し、表示言語を切り替えても入力値は維持する。
+- `test/ui-i18n.test.ts` に locale fallback、placeholder interpolation / parity、choice translation と API value preservation、coverage、duplicate locale / invalid locale のテストを追加。
+- UI metadata format guide と sample README を更新。計画書の Phase 1 / 3 / 4 / 8 に i18n 作業を反映。
+- ここまでの変更はソース静的確認のみ。TypeScript typecheck、Vitest、Ajv schema validation、sample bundle、CI workflow はまだ実行結果を確認していない。実行成功とは扱わない。
+- main への統合・merge・PR 作成は行っていない。
