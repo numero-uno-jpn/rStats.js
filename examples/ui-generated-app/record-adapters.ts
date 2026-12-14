@@ -154,3 +154,56 @@ export function timeOperationRegistryAdapter(
     return JSON.stringify(ids, null, 2);
   });
 }
+
+
+export type RecordAdapterFunction =
+  | "aggregate"
+  | "distSummary"
+  | "btm"
+  | "mediate"
+  | "nls"
+  | "pivotLonger"
+  | "rmaMv"
+  | "tmerge";
+
+export interface RecordAdapterRegistries {
+  readonly namesTransformCallbacks?: Readonly<Record<string, (part: string) => PivotValue>>;
+  readonly timeOperations?: Readonly<Record<string, unknown>>;
+}
+
+/** Return the record-input adapter map for one known API function. */
+export function createRecordInputAdapters(
+  functionName: RecordAdapterFunction,
+  registries: RecordAdapterRegistries = {},
+): Readonly<Record<string, UiWidgetAdapter>> {
+  let adapter: UiWidgetAdapter;
+  switch (functionName) {
+    case "aggregate":
+      adapter = groupingLabelsAdapter;
+      break;
+    case "distSummary":
+    case "mediate":
+    case "nls":
+      adapter = numericRecordAdapter();
+      break;
+    case "btm":
+      adapter = stringPairRecordAdapter;
+      break;
+    case "pivotLonger":
+      if (!registries.namesTransformCallbacks) {
+        throw new Error("pivotLonger requires an application callback registry.");
+      }
+      adapter = namesTransformAdapter(registries.namesTransformCallbacks);
+      break;
+    case "rmaMv":
+      adapter = namedMatrixRecordAdapter;
+      break;
+    case "tmerge":
+      if (!registries.timeOperations) {
+        throw new Error("tmerge requires an application time-operation registry.");
+      }
+      adapter = timeOperationRegistryAdapter(registries.timeOperations);
+      break;
+  }
+  return { "record-input": adapter };
+}
