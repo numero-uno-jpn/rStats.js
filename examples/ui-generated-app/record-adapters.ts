@@ -176,7 +176,7 @@ export function createRecordInputAdapters(
   functionName: RecordAdapterFunction,
   registries: RecordAdapterRegistries = {},
 ): Readonly<Record<string, UiWidgetAdapter>> {
-  let adapter: UiWidgetAdapter;
+  let adapter: UiWidgetAdapter | undefined;
   switch (functionName) {
     case "aggregate":
       adapter = groupingLabelsAdapter;
@@ -205,5 +205,6 @@ export function createRecordInputAdapters(
       adapter = timeOperationRegistryAdapter(registries.timeOperations);
       break;
   }
+  if (!adapter) throw new Error("No record adapter is registered for " + functionName + ".");
   return { "record-input": adapter };
 }
