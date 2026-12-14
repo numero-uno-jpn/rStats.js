@@ -45,7 +45,9 @@ export interface UiControlMetadata {
   readonly required: boolean;
   readonly defaultValue?: unknown;
   readonly defaultSource?: string;
+  readonly documentedDefaultValue?: unknown;
   readonly defaultExpression?: string;
+  readonly defaultConflict?: boolean;
   readonly semanticType?: string;
   readonly acceptedValues?: readonly unknown[];
   readonly group?: string;
