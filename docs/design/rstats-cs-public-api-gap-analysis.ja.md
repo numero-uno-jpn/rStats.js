@@ -1,7 +1,7 @@
 # 公開 API 仕様カバレッジ初回ギャップ分析
 
 基準 package: `@numero-uno-jpn/rstats@1.44.3`
-inventory workflow: run `49205813784`
+latest inventory workflow: run `49207418159`
 inventory commit: `00d8e2e8f5bdae87fa19281316d3d2184cc33a03`
 調査日: 2026-12-14
 
@@ -16,9 +16,9 @@ inventory commit: `00d8e2e8f5bdae87fa19281316d3d2184cc33a03`
 | distinct resolved symbols | 2,026 |
 | callable function export paths | 1,500 |
 | distinct callable function symbols | 923 |
-| function contract と実装 source/symbol/name が一致 | 50 |
-| 未収録の distinct functions | 873 |
-| 未収録 function export paths | 1,400 |
+| function contract と実装 source/symbol/name が一致 | 83 |
+| 未収録の distinct functions | 840 |
+| 未収録 function export paths | 1,334 |
 | non-function export paths | 1,765 |
 | distinct non-function type exports | 1,103 |
 | type exports referenced by function signatures | 1,002 |
@@ -27,7 +27,7 @@ inventory commit: `00d8e2e8f5bdae87fa19281316d3d2184cc33a03`
 | orphan function contracts | 0 |
 | 複数の公開経路を持つ symbol | 1,223 |
 
-Function contracts は50個すべてが公開関数に対応した。一方、1つの関数が root と subpath の両方で公開されるため、仕様対応済みの export path は100件となる。未収録関数は distinct symbol で873件、公開経路単位では1,400件である。
+Function contracts は83個すべてが公開関数に対応した。一方、1つの関数が root と subpath の両方で公開されるため、仕様対応済みの export path は166件となる。未収録関数は distinct symbol で840件、公開経路単位では1,334件である。
 
 non-function export はこの時点ではすべて未分類・未契約の gap として扱っている。1,103型すべてに独立した型仕様が必要と決めたわけではない。関数契約内の引数・戻り値・options record で説明済みの補助型と、独立した公開型契約が必要な型を次段階で区別する。
 
@@ -38,7 +38,7 @@ non-function export はこの時点ではすべて未分類・未契約の gap �
 | Subpath / area | 未収録関数 |
 |---|---:|
 | `./tests` | 283 |
-| `./distributions` | 99 |
+| `./distributions` | 66 |
 | `./timeseries` | 101 |
 | `./regression` | 91 |
 | `./descriptive` | 53 |
@@ -55,7 +55,7 @@ non-function export はこの時点ではすべて未分類・未契約の gap �
 | `./format` | 6 |
 | `./locales` | 6 |
 | cross-cutting | 3 |
-| **合計** | **873** |
+| **合計** | **840** |
 
 cross-cutting の3関数は複数の専用 subpath から公開される `lowess`、`setWarningHandler`、`supsmu`。
 
@@ -91,7 +91,7 @@ inventory 上の kind は interface 930、type alias 173。参照依存グラフ
 ## 4. 推奨する仕様追加順
 
 1. **仮説検定・検定周辺（tests）**: 283関数。検定統計量、帰無仮説、片側/両側、自由度、p値、区間、欠損値の扱いを明示する。
-2. **分布関数・乱数（distributions）**: 99関数。density/CDF/quantile/random の役割を分け、tail/log、support、非心・離散・端点を確認する。
+2. **分布関数・乱数（distributions）**: 66関数。density/CDF/quantile/random の役割を分け、tail/log、support、非心・離散・端点を確認する。
 3. **時系列（timeseries）**: 101関数。モデル推定、予測、フィルタ、診断、変換を分けて契約化する。
 4. **回帰・モデル（regression / mixed）**: 合計114関数。推定量、リンク、尤度、標準誤差、区間、予測、収束・警告を overload ごとに確認する。
 5. **記述統計・線形代数・多変量**: 125関数。入力形状、欠損値、行列規約、退化条件、返却形状を整備する。
@@ -102,8 +102,9 @@ inventory 上の kind は interface 930、type alias 173。参照依存グラフ
 
 ## 5. 実行結果と限界
 
-- GitHub Actions run 49205813784 で `npm ci` と `npm run spec:coverage` の inventory / report 生成ステップが成功し、artifact が生成された。
-- Workflow 全体は coverage gate で失敗した。これは既知の gap（未収録関数・未契約 type export）が残るための意図した失敗であり、生成処理の失敗ではない。
+- GitHub Actions run 49207418159 で `npm ci`、inventory / report 生成、bootstrap validation、Ajv の function schema / regression probes まで成功し、artifact が生成された。
+- その run では `check-exports.mjs` の重複変数宣言による構文エラーが残ったため、export signature check / expression validation は未完了。重複宣言は後続 commit で修正し、run 49207565974 で再検証中。
+- Workflow 全体は coverage gate でも失敗する。これは既知の gap（未収録関数・未契約 type export）が残るための意図した fail-closed である。
 - `covered-shape` は実装 source/symbol/name と overload 数の一致だけを示し、統計的意味の完全性を示さない。
 - type dependency graph は追加済み。引き続き、型 export の構造と既存 common-types registry / function contracts の対応を人間がレビューし、supporting type と独立した公開型契約を確定する必要がある。
 - runtime export parity、継承 class members、namespace の再帰的 member tree は inventory の未対応範囲である。
