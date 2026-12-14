@@ -99,3 +99,6 @@ assets, not a claim that every linked test covers every contract clause. The boo
 checks that each path is unique within its category, uses the expected directory (`test/`, `test/fixtures/`, or `oracle/`), resolves inside both the repository and its declared category directory even through symlinks, and names a regular file.
 The references do not copy fixture values into the contract, generate new expected results, or
 execute statistical calculations.
+
+
+The chi-squared distribution contracts (`dchisq`, `pchisq`, `qchisq`) were added after the initial coverage inventory.
