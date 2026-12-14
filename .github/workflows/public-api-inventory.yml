@@ -1,0 +1,46 @@
+name: rStats-CS public API inventory
+
+on:
+  push:
+    branches: [docs/rstats-common-spec-plan]
+    paths:
+      - package.json
+      - package-lock.json
+      - tsconfig.build.json
+      - src/**
+      - spec/rstats-cs/**
+      - scripts/rstats-cs/**
+      - .github/workflows/public-api-inventory.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: public-api-inventory-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  inventory:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - name: Build public API inventory and coverage report
+        id: coverage
+        continue-on-error: true
+        run: npm run spec:coverage
+      - name: Upload inventory and coverage report
+        if: always()
+        uses: actions/upload-artifact@v6
+        with:
+          name: rstats-cs-public-api-inventory
+          path: spec/rstats-cs/generated/
+          if-no-files-found: error
+      - name: Fail when the API inventory or coverage command failed
+        if: steps.coverage.outcome == 'failure'
+        run: exit 1
