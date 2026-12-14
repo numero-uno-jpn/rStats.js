@@ -102,15 +102,30 @@ export const GLM_CONSUMER_MODEL_KINDS = {
 } as const;
 
 
-/** Mixed-model consumers keep LmerResult and GlmerResult distinct. */
+/** Single-result LmerResult consumers. The lmerAnova comparison overload is listed separately. */
 export const LMER_CONSUMER_MODEL_KINDS = {
+  bootMerLmer: ["lmer"],
+  confintLmer: ["lmer"],
+  kenwardRoger: ["lmer"],
   lmerPredict: ["lmer"],
-  lmerAnova: ["lmer"],
+  lmerAnovaSingle: ["lmer"],
   lmerSummary: ["lmer"],
   lmerContest: ["lmer"],
+  simulateLmer: ["lmer"],
 } as const;
 
+/** Single-result GlmerResult consumers. The comparison overload is a separate multi-fit contract. */
 export const GLMER_CONSUMER_MODEL_KINDS = {
+  bootMerGlmer: ["glmer"],
+  confintGlmer: ["glmer"],
   glmerPredict: ["glmer"],
-  glmerAnova: ["glmer"],
+  glmerAnovaSingle: ["glmer"],
+  glmerSummary: ["glmer"],
+  simulateGlmer: ["glmer"],
 } as const;
+
+/** glmerAnova's array overload accepts a mix of GlmerResult, LmerResult, and GlmResult. */
+export const GLMER_COMPARISON_MODEL_KINDS = ["glmer", "lmer", "glm"] as const;
+
+/** lmerAnova's array overload accepts at least two LmerResult objects. */
+export const LMER_COMPARISON_MODEL_KINDS = ["lmer"] as const;
