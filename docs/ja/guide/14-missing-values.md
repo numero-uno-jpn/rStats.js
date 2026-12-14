@@ -21,6 +21,12 @@ import { format } from "@numero-uno-jpn/rstats/format";
 欠測値は `NaN` (`Number.NaN`) で書きます。`/io` でファイルから読んだ列や JSON から読んだ列には `null` が入ることがあり、
 データフレームを受ける関数はそれも欠測値として扱います。
 
+選択肢はデータではありません。`null` や `NaN` を与えた選択肢はそこでの R の `NA` で、エラーになります (`option 'eps' of
+naiveBayesPredict is NaN (R's NA); leave it out for its default`)。R の多くの関数も `NA` の引数で止まります。既定値にするには
+選択肢を省いてください。分布の母数は `NaN` のままで、結果に伝わります (`dnorm(1, { mean: NaN })` は `NaN`。R の
+`dnorm(1, mean = NA)` が `NA` であるのと同じ)。`NaN` に意味のある少数の選択肢 (`approx` の `yleft` など) も同じです。
+(`null` は 1.44.3、`NaN` は 1.44.5 から。)
+
 ## 1. ベクトルの統計量
 
 | R | rStats.js |

@@ -2,7 +2,7 @@
 
 Generated from differences/reports.json by `node scripts/differences.mjs render`; do not edit. One page per report: the text to send, its grounds, the record of the submission and of the answers. The workflow: [../README.md](../README.md#the-workflow).
 
-## draft (47)
+## draft (49)
 
 a draft exists; not sent
 
@@ -55,6 +55,8 @@ a draft exists; not sent
 | [R074](R074.md) | MASS | theta.ml | e-mail: the maintainer of MASS (Brian Ripley, address in DESCRIPTION) |  | D1406 |
 | [R075](R075.md) | MASS | negative.binomial()$dev.resids, glm.nb | e-mail: the maintainer of MASS (Brian Ripley, address in DESCRIPTION) |  | D1409 |
 | [R076](R076.md) | MASS | lda (matrix method), predict.lda | e-mail: the maintainer of MASS (Brian Ripley, address in DESCRIPTION) |  | D1449 |
+| [R077](R077.md) | R (stats) | smooth (kind "3", endrule "Tukey", three values) | R Bugzilla (https://bugs.r-project.org), product R, component Analyses |  | D1219 |
+| [R078](R078.md) | R (stats) | cpgram (the frequencies plotted and the band) | R Bugzilla (https://bugs.r-project.org), product R, component Analyses |  | D1472 |
 
 ## candidate (1)
 

@@ -6,7 +6,7 @@
 // lines from 2026-10-24 to 11-09 are fixes from the external reviews and issues (docs/review-logs) and API
 // documentation, made from R's output and the reports, not from R's source.
 
-import { NULLABLE_OPTIONS } from "./nullableOptions.js";
+import { NAN_OPTIONS, NULLABLE_OPTIONS } from "./nullableOptions.js";
 
 /**
  * Throws a RangeError if `options` has an enumerable key that is not in `keys`, or a key whose value is null where the
@@ -30,6 +30,13 @@ export function checkOptions(
       // undefined) still gives its default
       if ((options as Record<string, unknown>)[key] === null && !NULLABLE_OPTIONS[fnName]?.includes(name)) {
         throw new RangeError(`option '${name}' of ${fnName} is null (R's NA); leave it out for its default`);
+      }
+      // 1.44.5: a NaN number is R's NA too, as JavaScript users write a missing value: it silently became the default in
+      // 65 pairs of a function and an option, or failed inside (experiments/nan1445-log.md; the user left the sweep to
+      // Claude, 2026-12-14). Not for a distribution's parameter (NaN propagates) or a NaN of its own meaning (NAN_OPTIONS)
+      const v = (options as Record<string, unknown>)[key];
+      if (typeof v === "number" && Number.isNaN(v) && !NAN_OPTIONS[fnName]?.includes(name) && !NAN_OPTIONS[fnName]?.includes("*")) {
+        throw new RangeError(`option '${name}' of ${fnName} is NaN (R's NA); leave it out for its default`);
       }
       continue;
     }

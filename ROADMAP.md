@@ -29,6 +29,10 @@ against R and are not a priority.
 
 ## Status
 
+1.44.5: a debugging release (no new functions): an option given as NaN is R's NA and an error, as a null one since
+1.44.3 (65 pairs where NaN silently became the default, 3 where it failed inside; the contract audit's option-nan).
+experiments/nan1445-log.md.
+
 1.44.4: a debugging release (no new functions): the findings held over from 1.44.3 settled with designed R probes, the
 special functions and the rest of the time series reviewed by GLM-5.3 Flash in smaller parts, and a null positional
 argument now an error as a null option; cpgram leaves out only the Nyquist ordinate (D1472). experiments/review1444-log.md.

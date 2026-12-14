@@ -2,7 +2,7 @@
 
 Generated from the database in this directory by `node scripts/differences.mjs render`; do not edit. How the database works: [README.md](README.md). The documents: [docs/differences-from-r.md](../docs/differences-from-r.md), [viewer](../docs/differences/index.html).
 
-1472 entries (1030 list items, 442 table rows) and 76 reports.
+1473 entries (1031 list items, 442 table rows) and 78 reports.
 
 ## By class
 
@@ -11,7 +11,7 @@ Generated from the database in this directory by `node scripts/differences.mjs r
 | `r-inaccurate` | 223 | R's value is numerically inaccurate; rStats.js is closer to the truth (checked against a high-precision reference) |
 | `r-fails` | 389 | R stops, returns NA/NaN/Inf or hangs where a value exists; rStats.js returns it |
 | `r-bug` | 118 | R (or the package) gives a wrong result: a suspected or confirmed bug; rStats.js does not imitate it |
-| `design-choice` | 626 | rStats.js deliberately differs (interface, defaults, conventions, scope, an exact method instead of an approximation) |
+| `design-choice` | 627 | rStats.js deliberately differs (interface, defaults, conventions, scope, an exact method instead of an approximation) |
 | `matched` | 49 | rStats.js deliberately matches R, including R's quirks |
 | `unsupported` | 34 | a feature of R that rStats.js does not offer |
 | `note` | 33 | background or context, not a difference by itself |
@@ -20,7 +20,7 @@ Generated from the database in this directory by `node scripts/differences.mjs r
 
 | Verdict | Entries | Meaning |
 |---|---|---|
-| `n/a` | 1343 | not a question of a bug in R |
+| `n/a` | 1344 | not a question of a bug in R |
 | `suspected` | 69 | an error in R is suspected (from the output; not yet confirmed) |
 | `confirmed` | 53 | an error in R confirmed (by reading R's source outside the clean room, by the maintainer, or by a fix in R) |
 | `not-a-bug` | 6 | R's behaviour is intended or defensible |
@@ -28,7 +28,7 @@ Generated from the database in this directory by `node scripts/differences.mjs r
 
 ## Review
 
-1472 reviewed, 0 not yet (the classes and verdicts set at the import are guesses from the sections and keywords until reviewed).
+1473 reviewed, 0 not yet (the classes and verdicts set at the import are guesses from the sections and keywords until reviewed).
 
 ## By original section (of the documents before the tables)
 
@@ -36,7 +36,7 @@ Generated from the database in this directory by `node scripts/differences.mjs r
 |---|---|---|---|---|---|---|---|---|
 | Where R is inaccurate and rStats.js is closer to the truth | 213 | 160 | 31 | 19 | 2 |  |  | 1 |
 | Where R fails and rStats.js returns a value | 262 | 8 | 232 | 13 | 9 |  |  |  |
-| Deliberate differences | 292 | 9 | 23 | 11 | 238 | 1 |  | 10 |
+| Deliberate differences | 293 | 9 | 23 | 11 | 239 | 1 |  | 10 |
 | Behaviour matched to R | 38 |  |  |  |  | 38 |  |  |
 | Not supported | 28 |  |  | 1 | 15 |  | 12 |  |
 | Competing risks | 14 |  | 3 | 1 | 10 |  |  |  |
@@ -94,7 +94,7 @@ Every entry has one or more `area:` tags: the API category of the functions it n
 | Regression (`regression`) | 134 | 14 | 28 | 4 | 78 | 3 | 1 | 6 |
 | Mixed models (`mixed-models`) | 76 | 6 | 18 | 5 | 43 |  | 3 | 1 |
 | Survival analysis (`survival-analysis`) | 107 | 4 | 27 | 7 | 62 | 1 | 4 | 2 |
-| Meta-analysis (`meta-analysis`) | 66 | 12 | 11 | 3 | 32 | 3 | 3 | 2 |
+| Meta-analysis (`meta-analysis`) | 67 | 12 | 11 | 3 | 33 | 3 | 3 | 2 |
 | Estimated marginal means (`estimated-marginal-means`) | 37 | 6 | 9 | 1 | 17 |  | 4 |  |
 | Causal inference (`causal-inference`) | 43 | 1 | 3 |  | 36 |  | 2 | 1 |
 | Multivariate analysis (`multivariate-analysis`) | 61 | 4 | 12 | 10 | 28 | 2 | 1 | 4 |
@@ -102,7 +102,7 @@ Every entry has one or more `area:` tags: the API category of the functions it n
 | Smoothing (`smoothing`) | 38 |  | 5 | 9 | 21 |  | 1 | 2 |
 | Plot data (`plot-data`) | 15 |  |  |  | 13 |  | 2 |  |
 | Linear algebra (`linear-algebra`) | 57 | 2 | 21 | 1 | 21 | 8 | 2 | 2 |
-| Numerical methods (`numerical-methods`) | 66 | 2 | 33 | 11 | 11 | 6 | 2 | 1 |
+| Numerical methods (`numerical-methods`) | 67 | 2 | 33 | 11 | 12 | 6 | 2 | 1 |
 | Model formulas (`formulas`) | 6 |  | 1 |  | 3 | 1 | 1 |  |
 | General (the whole library) (`general`) | 8 |  |  |  | 4 |  | 4 |  |
 
@@ -125,11 +125,11 @@ The `pkg:` tags: the package whose behaviour is compared (`base-r` for R's base 
 | `mvtnorm` | 16 | 5 | 5 |  | 6 |  |  |  |
 | `geepack` | 14 | 1 | 3 | 1 | 8 |  | 1 |  |
 | `psych` | 14 | 3 | 1 | 2 | 7 |  |  | 1 |
+| `haven` | 13 |  | 1 | 1 | 11 |  |  |  |
 | `PMCMRplus` | 13 | 1 | 3 | 2 | 6 |  | 1 |  |
 | `pROC` | 13 | 2 | 1 | 4 | 5 |  | 1 |  |
 | `pwr` | 13 | 1 | 9 |  | 3 |  |  |  |
 | `extraDistr` | 12 | 4 | 6 |  | 2 |  |  |  |
-| `haven` | 12 |  | 1 | 1 | 10 |  |  |  |
 | `sandwich` | 12 | 1 |  |  | 11 |  |  |  |
 | `stats4` | 12 | 2 | 6 |  | 4 |  |  |  |
 | `TOSTER` | 12 | 1 | 4 | 2 | 5 |  |  |  |
@@ -206,13 +206,13 @@ The `topic:` tags: properties across areas, from fixed patterns on the text and 
 | `degenerate` | 223 | degenerate input: zero variance, constant data, perfect fits, singular matrices, a single group or observation, empty input | 16 | 58 | 17 | 109 | 9 | 2 | 12 |
 | `missing` | 145 | missing values (NA, NaN in data) | 1 | 53 | 11 | 71 | 4 | 2 | 3 |
 | `infinite-input` | 17 | infinite values in the data |  | 2 |  | 14 | 1 |  |  |
-| `validation` | 206 | checking of the input: what is an error in one and accepted in the other | 5 | 27 | 12 | 151 | 9 | 1 | 1 |
+| `validation` | 207 | checking of the input: what is an error in one and accepted in the other | 5 | 27 | 12 | 152 | 9 | 1 | 1 |
 | `convergence` | 227 | iterations and optimisers: where they stop, maxima, starting values | 43 | 50 | 16 | 93 | 9 | 4 | 12 |
-| `random` | 117 | random numbers: R's streams, randomised algorithms, simulations, bootstraps, permutations | 10 | 19 | 13 | 67 | 3 | 5 |  |
+| `random` | 118 | random numbers: R's streams, randomised algorithms, simulations, bootstraps, permutations | 10 | 19 | 13 | 68 | 3 | 5 |  |
 | `exact` | 46 | exact computation where the other side approximates (exact distributions, rationals, double-double) | 20 | 8 | 3 | 12 | 3 |  |  |
 | `large` | 67 | large sizes: performance, memory, limits on sizes | 8 | 11 | 9 | 38 | 1 |  |  |
-| `interface` | 91 | the interface: names, arguments, options, the shape of results | 1 | 16 | 5 | 63 | 4 | 2 |  |
-| `output` | 199 | messages, warnings, printing and labels | 6 | 38 | 15 | 122 | 8 | 2 | 8 |
+| `interface` | 92 | the interface: names, arguments, options, the shape of results | 1 | 16 | 5 | 64 | 4 | 2 |  |
+| `output` | 200 | messages, warnings, printing and labels | 6 | 38 | 15 | 123 | 8 | 2 | 8 |
 | `intervals` | 139 | confidence and prediction intervals | 16 | 34 | 17 | 58 | 7 | 5 | 2 |
 | `p-values` | 97 | p-values and test statistics | 18 | 14 | 12 | 47 | 6 |  |  |
 | `r-version` | 67 | depends on the version of R or of the package | 24 | 11 | 15 | 12 | 4 |  | 1 |
@@ -264,6 +264,7 @@ The `topic:` tags: properties across areas, from fixed patterns on the text and 
 | 1.44.1 | 1 |  |  |  | 1 |  |  |  |
 | 1.44.3 | 14 |  | 1 |  | 13 |  |  |  |
 | 1.44.4 | 2 |  | 1 | 1 |  |  |  |  |
+| 1.44.5 | 1 |  |  |  | 1 |  |  |  |
 
 ## Reports to R and package authors
 
@@ -345,6 +346,8 @@ The `topic:` tags: properties across areas, from fixed patterns on the text and 
 | R074 | MASS | theta.ml(limit = 1) fails with "object 'i' not found" | draft |  |  | D1406 |
 | R075 | MASS | The negative binomial deviance takes y log(max(1, y)/mu): not a deviance for 0 < y < 1 | draft |  |  | D1409 |
 | R076 | MASS | lda on a matrix with na.action = na.omit or na.exclude stops with non-conformable arrays | draft |  |  | D1449 |
+| R077 | R (stats) | smooth(x, kind = "3") on three values: the left end does not follow Tukey's end-point rule and does not shift with the data | draft |  |  | D1219 |
+| R078 | R (stats) | cpgram drops the last ordinate when their number is even, not the Nyquist ordinate when the length is even; the band's m follows | draft |  |  | D1472 |
 
 ## Entries with a suspected or confirmed bug in R
 
@@ -451,7 +454,7 @@ The `topic:` tags: properties across areas, from fixed patterns on the text and 
 | D0904 | suspected | base-r | R047 | loess with span > 1: the neighbourhood radius is the largest distance times span^(1/p), as R's help page … |
 | D0907 | suspected | base-r | R048 | smooth (tukeySmooth): R's flag of a changed S step is wrong in some cases and then skips the stages after it … |
 | D0908 | suspected |  | R049 | runmed with na.action = "na.omit": R 4.6.2 returns shifted values and uninitialised memory; rStats.js gives … |
-| D1219 | suspected | base-r |  | smooth's kind "3" on three values (tukeySmooth, 1.35.1): R's Tukey end rule reads beyond the vector … |
+| D1219 | suspected | base-r | R077 | smooth's kind "3" on three values (tukeySmooth, 1.35.1): R's Tukey end rule reads beyond the vector … |
 | D1220 | suspected | base-r |  | loess.smooth with evaluation in (0, 1) (loessSmooth, 1.35.1): R returns one x and no y; rStats.js the fit at … |
 | D0913 | suspected | base-r | R050 | nlm and nlminb at a non-finite start: R returns the start as the solution (nlm: the largest double as the … |
 | D0915 | suspected |  | R051 | nlminb on an exactly quadratic objective: R reports "false convergence (8)" with convergence 1 although it is … |
@@ -463,7 +466,7 @@ The `topic:` tags: properties across areas, from fixed patterns on the text and 
 | D1169 | suspected |  |  | SANN with a negative maxit (optim, 1.35.1): R makes no evaluation but reports maxit (−1) as its count … |
 | D0923 | suspected |  | R053 | nextn: R truncates a non-integer n (nextn(10.5) is 10, smaller than n), returns 1 for negative n and, with … |
 | D0924 | suspected | base-r | R054 | convolve "filter": R drops values for a y of length 1 (convolve(1:4, 2, type = "f") is (4, 6), not (2, 4, 6 … |
-| D1472 | suspected | base-r |  | cpgram's ordinates (cpgram, 1.44.4): R's plot drops the last periodogram ordinate when the number of … |
+| D1472 | suspected | base-r | R078 | cpgram's ordinates (cpgram, 1.44.4): R's plot drops the last periodogram ordinate when the number of … |
 | D0929 | suspected | base-r | R055 | structTS with missing values: R's loglik is -0.5 (n / N)(sum log F + sum v^2 / F) - 0.5 N log(2 pi), with the … |
 | D0931 | suspected |  | R056 | Kalman functions and makeArima: R checks nothing (wrong sizes recycle or crash, nit >= 1 has no documented … |
 | D0933 | suspected |  | R057, R058 | armaAcf and acf2Ar: R's ARMAacf does not check stationarity (ARMAacf(1.1) is 1.1^k, above 1), returns two … |
@@ -540,6 +543,8 @@ The `topic:` tags: properties across areas, from fixed patterns on the text and 
 - R074 draft: decide whether to send (MASS: theta.ml(limit = 1) fails with "object 'i' not found")
 - R075 draft: decide whether to send (MASS: The negative binomial deviance takes y log(max(1, y)/mu): not a deviance for 0 < y < 1)
 - R076 draft: decide whether to send (MASS: lda on a matrix with na.action = na.omit or na.exclude stops with non-conformable arrays)
+- R077 draft: decide whether to send (R (stats): smooth(x, kind = "3") on three values: the left end does not follow Tukey's end-point rule and does not shift with the data)
+- R078 draft: decide whether to send (R (stats): cpgram drops the last ordinate when their number is even, not the Nyquist ordinate when the length is even; the band's m follows)
 - D1431 r-bug (confirmed) without a report: - **DescTools' JonckheereTerpstraTest with a missing value** (`jonckheereTest`, 
 - D1440 r-bug (suspected) without a report: - **runmed with na.action "na.omit"** (`runmed`, 1.43.0): R's documentation says
 - D1441 r-bug (suspected) without a report: - **fft of data with a missing value** (`fft`, 1.43.0): R's `fft` gives finite v
@@ -584,12 +589,10 @@ The `topic:` tags: properties across areas, from fixed patterns on the text and 
 - D1068 r-bug (suspected) without a report: - **ci.coords at the best threshold** (`ciCoords`, 1.35.0): with best.policy = "
 - D1353 r-bug (suspected) without a report: - **The power of two ROC curves with the bootstrap** (`powerRocTest`, 1.35.1): p
 - D1003 r-bug (suspected) without a report: - **psmirnov(exact = FALSE, lower.tail = FALSE)**: R gives 0 from z = √(m n / (m
-- D1219 r-bug (suspected) without a report: - **smooth's kind "3" on three values** (`tukeySmooth`, 1.35.1): R's Tukey end r
 - D1220 r-bug (suspected) without a report: - **loess.smooth with evaluation in (0, 1)** (`loessSmooth`, 1.35.1): R returns 
 - D1163 r-bug (suspected) without a report: - **nlminb of an objective of size 1e-20 or below** (`nlminb`, 1.35.1): R's PORT
 - D1164 r-bug (suspected) without a report: - **L-BFGS-B refusing its control** (`optim`, `structTS`; 1.35.1): where R's L-B
 - D1167 r-bug (suspected) without a report: - **Nelder-Mead and CG with maxit 0 or negative** (`optim`, `mle`; 1.35.1): R's 
 - D1168 r-bug (suspected) without a report: - **L-BFGS-B with gradients above 1e154** (`optim`, 1.35.1): R's line search end
 - D1169 r-bug (suspected) without a report: - **SANN with a negative maxit** (`optim`, 1.35.1): R makes no evaluation but re
-- D1472 r-bug (suspected) without a report: - **cpgram's ordinates** (`cpgram`, 1.44.4): R's plot drops the last periodogram
 - D1386 r-bug (confirmed) without a report: - **readDta** (1.37.0): `%tC` (milliseconds since 1960 counting UTC's leap secon

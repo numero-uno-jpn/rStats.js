@@ -839,7 +839,9 @@
         "verdict": "suspected",
         "basis": ""
       },
-      "reports": [],
+      "reports": [
+        "R077"
+      ],
       "evidence": [
         "experiments/smooth130-tukey.json",
         "experiments/hold1444/probe2.out",

@@ -177,14 +177,14 @@ where R is at fault, the report sent to R's maintainers.
 <!-- reliability:differences -->
 | Classification | Entries |
 |---|---:|
-| design choice | 626 |
+| design choice | 627 |
 | R fails | 389 |
 | R inaccurate | 223 |
 | R bug | 118 |
 | matched to R | 49 |
 | unsupported | 34 |
 | note | 33 |
-| **total** | 1472 |
+| **total** | 1473 |
 <!-- /reliability:differences -->
 
 ## Bugs found in released versions
@@ -197,6 +197,7 @@ when known.
 <!-- reliability:bugs -->
 | Id | What | Severity | Since | Fixed in | Found by |
 |---|---|---|---|---|---|
+| NA1 | Options given as NaN (a missing number, R's NA) became their defaults in 65 pairs of a function and an option (naiveBayesPredict's eps and threshold, the meta-analyses' levels, boxTest's fitdf, ppoints' a, ksmooth's bandwidth, qmvt's maxpts, the control charts' centres and standard deviations, and others; found by the contract audit's property option-nan) and failed inside in 3 (kmeans' nstart, specPgram's pad, ar's orderMax); now an error in checkOptions, as null since 1.44.3, unless a distribution's parameter, a NaN of its own meaning or the function's own check | medium | ? | 1.44.5 | contract audit |
 | GD2 | cpgram followed R in dropping the last ordinate when their number is even, which drops a Fourier frequency for n = 3 (mod 4) and keeps the Nyquist for n = 0 (mod 4); now only the Nyquist is left out for an even n (the user's decision, D1472) | medium | 1.32.0 | 1.44.4 | independent review |
 | GD1 | supsmu with weights did not scale x as the unweighted fit, so unit weights changed the fit at x near 1e300 (1 2 3 4 against 2.5) | low | 1.30.0 | 1.44.4 | independent review |
 | PN1 | A null positional argument became the default (cohenES("r", null), glmResiduals(fit, null): optionalArgs; seq(null, 5) was 1:5) or gave a wrong answer (predictAr and predictArima with a null horizon: no predictions; solve(a, null): a TypeError); now an error | medium | ? | 1.44.4 | contract audit |

@@ -172,14 +172,14 @@ R の列は R 4.6.2 の **既定の設定** (`nls` の相対の収束判定 1e-5
 <!-- reliability:differences -->
 | 分類 | 件数 |
 |---|---:|
-| 設計上の選択 | 626 |
+| 設計上の選択 | 627 |
 | R が失敗する入力 | 389 |
 | R が不正確 | 223 |
 | R の誤り | 118 |
 | R に合わせた | 49 |
 | 未対応 | 34 |
 | 注記 | 33 |
-| **全体** | 1472 |
+| **全体** | 1473 |
 <!-- /reliability:differences -->
 
 ## 公開した版で見つかった誤り
@@ -191,6 +191,7 @@ R の列は R 4.6.2 の **既定の設定** (`nls` の相対の収束判定 1e-5
 <!-- reliability:bugs -->
 | 番号 | 内容 | 重さ | 入った版 | 直した版 | 見つけ方 |
 |---|---|---|---|---|---|
+| NA1 | 関数と選択肢の 65 組で NaN (欠測の数、R の NA) の選択肢が既定値になり (naiveBayesPredict の eps・threshold、メタ分析の level、boxTest の fitdf、ppoints の a、ksmooth の bandwidth、qmvt の maxpts、管理図の中心や標準偏差 ほか。契約の監査の性質 option-nan で発見)、3 組で中で失敗した (kmeans の nstart、specPgram の pad、ar の orderMax)。今は 1.44.3 からの null と同じく checkOptions でエラー (分布の母数、NaN に意味のあるもの、関数が自分で確かめるものを除く) | 中 | ? | 1.44.5 | 契約の試験 |
 | GD2 | cpgram が R と同じく点の数が偶数のとき最後の点を落とし、n ≡ 3 (mod 4) で Fourier 周波数を落とし n ≡ 0 (mod 4) で Nyquist を残した。今は n が偶数のとき Nyquist だけを除く (ユーザーの決定、D1472) | 中 | 1.32.0 | 1.44.4 | 独立レビュー |
 | GD1 | 重みつきの supsmu が重みなしと同じ x の尺度の正規化をせず、x が 1e300 付近で単位の重みが答えを変えた (1 2 3 4 対 2.5) | 低 | 1.30.0 | 1.44.4 | 独立レビュー |
 | PN1 | 位置の引数の null が既定値になった (optionalArgs の cohenES("r", null)・glmResiduals(fit, null)、seq(null, 5) が 1:5) か、おかしな答えになった (null の horizon の predictAr・predictArima は予測 0 個、solve(a, null) は TypeError)。今はエラー | 中 | ? | 1.44.4 | 契約の試験 |

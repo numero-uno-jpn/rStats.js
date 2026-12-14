@@ -2,7 +2,7 @@
 
 このディレクトリのデータベースから `node scripts/differences.mjs render` で生成しています。直接は編集しません。仕組みは [README.ja.md](README.ja.md)、文書は [docs/ja/differences-from-r.md](../docs/ja/differences-from-r.md)、[一覧の画面](../docs/differences/index.html)。
 
-項目 1472 件 (箇条書き 1030、表の行 442)、報告 76 件。
+項目 1473 件 (箇条書き 1031、表の行 442)、報告 78 件。
 
 ## 分類ごと
 
@@ -11,7 +11,7 @@
 | `r-inaccurate` | 223 | R の数値が不正確 (rStats.js の方が真の値に近い) |
 | `r-fails` | 389 | R が止まる・NA などを返す (rStats.js は値を返す) |
 | `r-bug` | 118 | R の誤り (疑い・確定)。rStats.js は真似ない |
-| `design-choice` | 626 | rStats.js の設計上の選択 |
+| `design-choice` | 627 | rStats.js の設計上の選択 |
 | `matched` | 49 | R に合わせたもの (R の癖も含む) |
 | `unsupported` | 34 | rStats.js にない R の機能 |
 | `note` | 33 | 背景の説明 |
@@ -20,7 +20,7 @@
 
 | 判定 | 件数 | 意味 |
 |---|---|---|
-| `n/a` | 1343 | 該当しない |
+| `n/a` | 1344 | 該当しない |
 | `suspected` | 69 | 疑い |
 | `confirmed` | 53 | 確定 |
 | `not-a-bug` | 6 | 誤りではない |
@@ -28,7 +28,7 @@
 
 ## 確認
 
-確認済み 1472 件、未確認 0 件 (取り込み時の分類と判定は、確認するまでは節と語からの推定です)。
+確認済み 1473 件、未確認 0 件 (取り込み時の分類と判定は、確認するまでは節と語からの推定です)。
 
 ## 元の節ごと (表に組み直す前の文書の節)
 
@@ -36,7 +36,7 @@
 |---|---|---|---|---|---|---|---|---|
 | R が不正確で、rStats.js のほうが真値に近い場合 | 213 | 160 | 31 | 19 | 2 |  |  | 1 |
 | R が失敗し、rStats.js が値を返す場合 | 262 | 8 | 232 | 13 | 9 |  |  |  |
-| 意図的な違い | 292 | 9 | 23 | 11 | 238 | 1 |  | 10 |
+| 意図的な違い | 293 | 9 | 23 | 11 | 239 | 1 |  | 10 |
 | R に合わせた動作 | 38 |  |  |  |  | 38 |  |  |
 | 未対応 | 28 |  |  | 1 | 15 |  | 12 |  |
 | 競合リスク | 14 |  | 3 | 1 | 10 |  |  |  |
@@ -94,7 +94,7 @@
 | 回帰 (`regression`) | 134 | 14 | 28 | 4 | 78 | 3 | 1 | 6 |
 | 混合モデル (`mixed-models`) | 76 | 6 | 18 | 5 | 43 |  | 3 | 1 |
 | 生存時間解析 (`survival-analysis`) | 107 | 4 | 27 | 7 | 62 | 1 | 4 | 2 |
-| メタ分析 (`meta-analysis`) | 66 | 12 | 11 | 3 | 32 | 3 | 3 | 2 |
+| メタ分析 (`meta-analysis`) | 67 | 12 | 11 | 3 | 33 | 3 | 3 | 2 |
 | 推定周辺平均 (`estimated-marginal-means`) | 37 | 6 | 9 | 1 | 17 |  | 4 |  |
 | 因果推論 (`causal-inference`) | 43 | 1 | 3 |  | 36 |  | 2 | 1 |
 | 多変量解析 (`multivariate-analysis`) | 61 | 4 | 12 | 10 | 28 | 2 | 1 | 4 |
@@ -102,7 +102,7 @@
 | 平滑化 (`smoothing`) | 38 |  | 5 | 9 | 21 |  | 1 | 2 |
 | 描画用のデータ (`plot-data`) | 15 |  |  |  | 13 |  | 2 |  |
 | 線形代数 (`linear-algebra`) | 57 | 2 | 21 | 1 | 21 | 8 | 2 | 2 |
-| 数値計算 (`numerical-methods`) | 66 | 2 | 33 | 11 | 11 | 6 | 2 | 1 |
+| 数値計算 (`numerical-methods`) | 67 | 2 | 33 | 11 | 12 | 6 | 2 | 1 |
 | 式 (`formulas`) | 6 |  | 1 |  | 3 | 1 | 1 |  |
 | 全般 (ライブラリ全体) (`general`) | 8 |  |  |  | 4 |  | 4 |  |
 
@@ -125,11 +125,11 @@
 | `mvtnorm` | 16 | 5 | 5 |  | 6 |  |  |  |
 | `geepack` | 14 | 1 | 3 | 1 | 8 |  | 1 |  |
 | `psych` | 14 | 3 | 1 | 2 | 7 |  |  | 1 |
+| `haven` | 13 |  | 1 | 1 | 11 |  |  |  |
 | `PMCMRplus` | 13 | 1 | 3 | 2 | 6 |  | 1 |  |
 | `pROC` | 13 | 2 | 1 | 4 | 5 |  | 1 |  |
 | `pwr` | 13 | 1 | 9 |  | 3 |  |  |  |
 | `extraDistr` | 12 | 4 | 6 |  | 2 |  |  |  |
-| `haven` | 12 |  | 1 | 1 | 10 |  |  |  |
 | `sandwich` | 12 | 1 |  |  | 11 |  |  |  |
 | `stats4` | 12 | 2 | 6 |  | 4 |  |  |  |
 | `TOSTER` | 12 | 1 | 4 | 2 | 5 |  |  |  |
@@ -206,13 +206,13 @@
 | `degenerate` | 223 | 退化した入力: 分散 0、定数、完全な当てはめ、特異行列、1 群・1 観測、空 | 16 | 58 | 17 | 109 | 9 | 2 | 12 |
 | `missing` | 145 | 欠測値 (データの NA・NaN) | 1 | 53 | 11 | 71 | 4 | 2 | 3 |
 | `infinite-input` | 17 | データの無限大 |  | 2 |  | 14 | 1 |  |  |
-| `validation` | 206 | 入力の検査: 一方でエラー、他方で通るもの | 5 | 27 | 12 | 151 | 9 | 1 | 1 |
+| `validation` | 207 | 入力の検査: 一方でエラー、他方で通るもの | 5 | 27 | 12 | 152 | 9 | 1 | 1 |
 | `convergence` | 227 | 反復と最適化: 止まる所、最大点、初期値 | 43 | 50 | 16 | 93 | 9 | 4 | 12 |
-| `random` | 117 | 乱数: R の乱数列、乱数を使う算法、シミュレーション、ブートストラップ、並べ替え | 10 | 19 | 13 | 67 | 3 | 5 |  |
+| `random` | 118 | 乱数: R の乱数列、乱数を使う算法、シミュレーション、ブートストラップ、並べ替え | 10 | 19 | 13 | 68 | 3 | 5 |  |
 | `exact` | 46 | 一方が近似する所での厳密な計算 (厳密な分布、有理数、double-double) | 20 | 8 | 3 | 12 | 3 |  |  |
 | `large` | 67 | 大きな規模: 速さ、メモリ、大きさの上限 | 8 | 11 | 9 | 38 | 1 |  |  |
-| `interface` | 91 | 入出力: 名前、引数、オプション、結果の形 | 1 | 16 | 5 | 63 | 4 | 2 |  |
-| `output` | 199 | メッセージ、警告、表示、ラベル | 6 | 38 | 15 | 122 | 8 | 2 | 8 |
+| `interface` | 92 | 入出力: 名前、引数、オプション、結果の形 | 1 | 16 | 5 | 64 | 4 | 2 |  |
+| `output` | 200 | メッセージ、警告、表示、ラベル | 6 | 38 | 15 | 123 | 8 | 2 | 8 |
 | `intervals` | 139 | 信頼区間と予測区間 | 16 | 34 | 17 | 58 | 7 | 5 | 2 |
 | `p-values` | 97 | p 値と検定統計量 | 18 | 14 | 12 | 47 | 6 |  |  |
 | `r-version` | 67 | R やパッケージの版による | 24 | 11 | 15 | 12 | 4 |  | 1 |
@@ -264,6 +264,7 @@
 | 1.44.1 | 1 |  |  |  | 1 |  |  |  |
 | 1.44.3 | 14 |  | 1 |  | 13 |  |  |  |
 | 1.44.4 | 2 |  | 1 | 1 |  |  |  |  |
+| 1.44.5 | 1 |  |  |  | 1 |  |  |  |
 
 ## R やパッケージの作者への報告
 
@@ -345,6 +346,8 @@
 | R074 | MASS | theta.ml(limit = 1) fails with "object 'i' not found" | 文案あり |  |  | D1406 |
 | R075 | MASS | The negative binomial deviance takes y log(max(1, y)/mu): not a deviance for 0 < y < 1 | 文案あり |  |  | D1409 |
 | R076 | MASS | lda on a matrix with na.action = na.omit or na.exclude stops with non-conformable arrays | 文案あり |  |  | D1449 |
+| R077 | R (stats) | smooth(x, kind = "3") on three values: the left end does not follow Tukey's end-point rule and does not shift with the data | 文案あり |  |  | D1219 |
+| R078 | R (stats) | cpgram drops the last ordinate when their number is even, not the Nyquist ordinate when the length is even; the band's m follows | 文案あり |  |  | D1472 |
 
 ## R の誤りが疑われる・確かめられた項目
 
@@ -451,7 +454,7 @@
 | D0904 | 疑い | base-r | R047 | span > 1 の loess: 近傍の半径は、R のヘルプのとおり最大の距離の span^(1/p) 倍です。R は予測変数の数 p によらず sqrt(span) を 使います (p = 2 のときだけ同じ。p … |
 | D0907 | 疑い | base-r | R048 | smooth (tukeySmooth): R は S の段の「変わったか」の印を誤ることがあり、そのときは後の段を飛ばします (3R の段を返す)。また endrule "copy" の複合の種類では、S を … |
 | D0908 | 疑い |  | R049 | na.action = "na.omit" の runmed: R 4.6.2 はずれた値と初期化されていないメモリを返します。rStats.js はヘルプにある結果 (欠測でない値の平滑を、その位置に) を返します。 |
-| D1219 | 疑い | base-r |  | 3 つの値での smooth の種類 "3" (tukeySmooth, 1.35.1): R の Tukey の端の規則はベクトルの外を読みます (smooth(c(559.78, 18, 12), "3") … |
+| D1219 | 疑い | base-r | R077 | 3 つの値での smooth の種類 "3" (tukeySmooth, 1.35.1): R の Tukey の端の規則はベクトルの外を読みます (smooth(c(559.78, 18, 12), "3") … |
 | D1220 | 疑い | base-r |  | 評価が (0, 1) の loess.smooth (loessSmooth, 1.35.1): R は x を 1 つ返し y は返しません。rStats.js はその x での当てはめを返します (seq … |
 | D0913 | 疑い | base-r | R050 | 始点で有限でない nlm と nlminb: R は始点を解として返します (nlm は最大の倍精度数を最小値として符号 1、nlminb は目的関数 Inf で convergence 0)。rStats.js … |
 | D0915 | 疑い |  | R051 | ちょうど 2 次の目的関数の nlminb: R は最適点にいるのに "false convergence (8)" と convergence 1 を返します。rStats.js は収束 (convergence … |
@@ -463,7 +466,7 @@
 | D1169 | 疑い |  |  | maxit が負の SANN (optim, 1.35.1): R は評価を行いませんが、回数として maxit (−1) を報告します。rStats.js は 0 を報告します。 |
 | D0923 | 疑い |  | R053 | nextn: R は整数でない n を切り捨て (nextn(10.5) は n より小さい 10)、負の n に 1 を返し、互いに素でない因数では最小でない積を 返します (nextn(91, c(2, 6)) は … |
 | D0924 | 疑い | base-r | R054 | convolve の "filter": R は長さ 1 の y で値を落とし (convolve(1:4, 2, type = "f") が (2, 4, 6, 8) でなく (4, 6))、n = m = 1 と … |
-| D1472 | 疑い | base-r |  | cpgram の点の数 (cpgram, 1.44.4): R の図は、ピリオドグラムの点の数 (n %/% 2 + 1) が偶数のとき最後の点を落とします。n ≡ 3 (mod 4) では Fourier 周波数が … |
+| D1472 | 疑い | base-r | R078 | cpgram の点の数 (cpgram, 1.44.4): R の図は、ピリオドグラムの点の数 (n %/% 2 + 1) が偶数のとき最後の点を落とします。n ≡ 3 (mod 4) では Fourier 周波数が … |
 | D0929 | 疑い | base-r | R055 | 欠測のある structTS: R の loglik は -0.5 (n / N)(sum log F + sum v^2 / F) - 0.5 N log(2 pi) で、前半が n / N 倍に膨らみます (欠測 … |
 | D0931 | 疑い |  | R056 | Kalman の関数と makeArima: R は何も確かめません (大きさの違いは繰り返されるか異常終了、nit >= 1 の意味は文書にない、makeARIMA は非定常な AR 部分に負や無限の Pn … |
 | D0933 | 疑い |  | R057, R058 | armaAcf と acf2Ar: R の ARMAacf は定常性を確かめず (ARMAacf(1.1) は 1 を超える 1.1^k)、lag.max = 0 で 2 個の値を返し、pacf = TRUE で … |
@@ -540,6 +543,8 @@
 - R074 draft: decide whether to send (MASS: theta.ml(limit = 1) fails with "object 'i' not found")
 - R075 draft: decide whether to send (MASS: The negative binomial deviance takes y log(max(1, y)/mu): not a deviance for 0 < y < 1)
 - R076 draft: decide whether to send (MASS: lda on a matrix with na.action = na.omit or na.exclude stops with non-conformable arrays)
+- R077 draft: decide whether to send (R (stats): smooth(x, kind = "3") on three values: the left end does not follow Tukey's end-point rule and does not shift with the data)
+- R078 draft: decide whether to send (R (stats): cpgram drops the last ordinate when their number is even, not the Nyquist ordinate when the length is even; the band's m follows)
 - D1431 r-bug (confirmed) without a report: - **DescTools' JonckheereTerpstraTest with a missing value** (`jonckheereTest`, 
 - D1440 r-bug (suspected) without a report: - **runmed with na.action "na.omit"** (`runmed`, 1.43.0): R's documentation says
 - D1441 r-bug (suspected) without a report: - **fft of data with a missing value** (`fft`, 1.43.0): R's `fft` gives finite v
@@ -584,12 +589,10 @@
 - D1068 r-bug (suspected) without a report: - **ci.coords at the best threshold** (`ciCoords`, 1.35.0): with best.policy = "
 - D1353 r-bug (suspected) without a report: - **The power of two ROC curves with the bootstrap** (`powerRocTest`, 1.35.1): p
 - D1003 r-bug (suspected) without a report: - **psmirnov(exact = FALSE, lower.tail = FALSE)**: R gives 0 from z = √(m n / (m
-- D1219 r-bug (suspected) without a report: - **smooth's kind "3" on three values** (`tukeySmooth`, 1.35.1): R's Tukey end r
 - D1220 r-bug (suspected) without a report: - **loess.smooth with evaluation in (0, 1)** (`loessSmooth`, 1.35.1): R returns 
 - D1163 r-bug (suspected) without a report: - **nlminb of an objective of size 1e-20 or below** (`nlminb`, 1.35.1): R's PORT
 - D1164 r-bug (suspected) without a report: - **L-BFGS-B refusing its control** (`optim`, `structTS`; 1.35.1): where R's L-B
 - D1167 r-bug (suspected) without a report: - **Nelder-Mead and CG with maxit 0 or negative** (`optim`, `mle`; 1.35.1): R's 
 - D1168 r-bug (suspected) without a report: - **L-BFGS-B with gradients above 1e154** (`optim`, 1.35.1): R's line search end
 - D1169 r-bug (suspected) without a report: - **SANN with a negative maxit** (`optim`, 1.35.1): R makes no evaluation but re
-- D1472 r-bug (suspected) without a report: - **cpgram's ordinates** (`cpgram`, 1.44.4): R's plot drops the last periodogram
 - D1386 r-bug (confirmed) without a report: - **readDta** (1.37.0): `%tC` (milliseconds since 1960 counting UTC's leap secon
