@@ -1481,3 +1481,8 @@ common-types registry は153型（scalar 7、vector 10、table 1、formula 1、r
 ### A.136 — corTest contract bootstrap metadata 修正
 - run 49209756251 で corTest の formula overload が未登録の `table` type ID を参照していること、および alternative UI choices が acceptedValues（full values + abbreviations）と一致しないことを検出。
 - 引数型を既存の `data-frame` common type に修正し、interface choices に `two` / `l` / `g` を追加。
+
+
+### A.137 — corTest schema の option bound metadata 修正
+- run 49210101543 で bootstrap validation は84仕様すべて成功したが、Ajv が `confLevel` option の `min` / `max` を未対応 property として拒否。
+- bounds は option description に記述し、schema にない `min` / `max` metadata を削除した。
