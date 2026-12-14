@@ -611,3 +611,14 @@ UI 生成対象外の低水準関数や開発者向け内部関数を、UI 対�
 
 
 - `createRecordInputAdapters(functionName, registries)` を追加し、8用途を関数名から選べるようにした。pivotLonger / tmerge は app-side registry を必須にし、未登録 callback / operation を拒否する。
+
+
+---
+
+## 2026-12-15 — adapter follow-up implementation note
+
+The record-input follow-up now includes concrete value-path regression cases in addition to adapter-factory registration checks. The sample covers the JSON-compatible grouping / numeric / string-pair / named-matrix shapes and the application-owned callback / time-operation registry paths. Registry identity is preserved; JSON IDs are resolved to the original callback or operation object rather than serialized substitutes.
+
+A static review also found that the time-operation adapter's display-only reverse map used an ordinary object while callback maps already used a null-prototype object. This could treat a user key named `__proto__` as prototype mutation and omit it from the editor representation. The time-operation display map now uses the same null-prototype strategy, with regression cases for both registry adapters.
+
+These are implementation and test-authoring results only. No test, typecheck, browser interaction, metadata generation, or CI run is claimed. Remaining planned work is unchanged: regenerate the current manifest / gap report when the prescribed generation step is resumed, establish consumer-specific model-kind allowlists from public API contracts, extend matrix invocation examples beyond princomp / varimax, and continue evidence-based analysis-control help metadata.
