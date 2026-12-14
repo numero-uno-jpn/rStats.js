@@ -113,6 +113,7 @@ export const namedMatrixRecordAdapter: UiWidgetAdapter = createRecordAdapter((so
       throw new TypeError("「" + key + "」の names と values の行数が一致しません。");
     }
     const size = matrix.names.length;
+    if (size === 0) throw new TypeError("「" + key + "」は空でない名前付き行列にしてください。");
     if (!matrix.values.every((row) => Array.isArray(row) && row.length === size &&
         row.every((cell) => typeof cell === "number" && Number.isFinite(cell)))) {
       throw new TypeError("「" + key + "」は names と同じ次数の有限な数値正方行列にしてください。");
