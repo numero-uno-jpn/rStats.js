@@ -74,6 +74,7 @@ export interface ResolvedUiDefinition {
   readonly description: string;
   readonly areas: readonly string[];
   readonly overloadId: string;
+  readonly overloadIds: readonly string[];
   readonly signature: string;
   readonly returnType: string;
   readonly parameters: readonly UiParameterMetadata[];
