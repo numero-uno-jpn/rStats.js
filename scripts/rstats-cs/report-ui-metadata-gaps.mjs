@@ -75,8 +75,77 @@ for (const fn of manifest.functions) {
   }
 }
 
+const adapterRequiredControls = controlGaps.filter((item) => item.code === "adapter-required");
+const priorityForAdapter = (item) => {
+  if (item.widget === "unknown-widget" || item.widget === "unknown") return 0;
+  if (item.uiRole === "analysis" &&
+      ["data-frame-picker", "matrix-picker", "vector-or-matrix-picker", "model-result-picker", "record-input"].includes(item.widget)) return 1;
+  if (item.uiRole === "analysis") return 2;
+  if (item.uiRole === "support") return 3;
+  return 4;
+};
+const priorityLabels = {
+  0: "P0 — unknown widget requiring investigation",
+  1: "P1 — high-value analysis input adapter",
+  2: "P2 — other analysis adapter",
+  3: "P3 — support API adapter",
+  4: "P4 — developer or unclassified API adapter",
+};
+const adapterGroups = new Map();
+for (const item of adapterRequiredControls) {
+  const priority = priorityForAdapter(item);
+  const key = [priority, item.uiRole, item.widget].join("|");
+  const group = adapterGroups.get(key) ?? {
+    priority,
+    priorityLabel: priorityLabels[priority],
+    uiRole: item.uiRole,
+    widget: item.widget,
+    controls: 0,
+    functions: new Map(),
+  };
+  group.controls++;
+  const fn = group.functions.get(item.functionId) ?? {
+    functionId: item.functionId,
+    functionName: item.functionName,
+    overloads: new Map(),
+  };
+  const paths = fn.overloads.get(item.overloadId) ?? new Set();
+  paths.add(item.path);
+  fn.overloads.set(item.overloadId, paths);
+  group.functions.set(item.functionId, fn);
+  adapterGroups.set(key, group);
+}
+const adapterPriorities = [...adapterGroups.values()]
+  .sort((a, b) => a.priority - b.priority || b.controls - a.controls ||
+    a.uiRole.localeCompare(b.uiRole) || a.widget.localeCompare(b.widget))
+  .map((group) => ({
+    priority: group.priority,
+    priorityLabel: group.priorityLabel,
+    uiRole: group.uiRole,
+    widget: group.widget,
+    controls: group.controls,
+    functionCount: group.functions.size,
+    functions: [...group.functions.values()].sort((a, b) => a.functionName.localeCompare(b.functionName))
+      .map((fn) => ({
+        functionId: fn.functionId,
+        functionName: fn.functionName,
+        overloads: [...fn.overloads.entries()].sort(([a], [b]) => a.localeCompare(b))
+          .map(([overloadId, paths]) => ({ overloadId, paths: [...paths].sort() })),
+      })),
+  }));
+const adapterRequiredByPriority = Object.fromEntries([0, 1, 2, 3, 4].map((priority) => [
+  priority,
+  adapterRequiredControls.filter((item) => priorityForAdapter(item) === priority).length,
+]));
+const adapterRequiredByRole = Object.fromEntries(["analysis", "support", "developer", "unclassified"].map((role) => [
+  role,
+  adapterRequiredControls.filter((item) => item.uiRole === role).length,
+]));
+const adapterRequiredByWidget = Object.fromEntries([...new Set(adapterRequiredControls.map((item) => item.widget))]
+  .sort().map((widget) => [widget, adapterRequiredControls.filter((item) => item.widget === widget).length]));
+
 const report = {
-  formatVersion: "1.0.0",
+  formatVersion: "1.1.0",
   package: manifest.package ?? null,
   manifestFormatVersion: manifest.formatVersion,
   generatedFrom: "spec/rstats-cs/generated/ui-api-metadata.json",
@@ -87,6 +156,10 @@ const report = {
     noInputFunctions: noInputFunctions.length,
     unclassifiedFunctions: functionGaps.filter((item) => item.code === "unclassified-role").length,
     overloadExcludedControls: excludedControls.length,
+    adapterRequiredControls: adapterRequiredControls.length,
+    adapterRequiredByPriority,
+    adapterRequiredByRole,
+    adapterRequiredByWidget,
     controlsWithAnyGap: new Set(controlGaps.map((item) => item.functionId + "::" + item.overloadId + "::" + item.path)).size,
     controlGapEntries: controlGaps.length,
     byCode: Object.fromEntries([...gapCounts.entries()].sort(([a], [b]) => a.localeCompare(b))),
@@ -105,6 +178,7 @@ const report = {
   noInputFunctions,
   controlGaps,
   excludedControls,
+  adapterPriorities,
 };
 
 await mkdir(outputDir, { recursive: true });
