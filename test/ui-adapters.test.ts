@@ -24,6 +24,24 @@ describe("sample UI matrix adapter factory", () => {
     expect(() => matrixInputAdapter([[Number.NaN]])).toThrow(/有限な数値/);
     expect(() => createAnalysisMatrixAdapters("mvrnorm", { Sigma: [[1]] })).not.toThrow();
   });
+
+  it("provides a factory path for every analysis-role matrix function", () => {
+    const cases = [
+      ["cov2cor", "V"],
+      ["covWt", "x"],
+      ["glm", "x"],
+      ["mahalanobis", "cov"],
+      ["mauchlyTest", "y"],
+      ["mvrnorm", "Sigma"],
+      ["promax", "x"],
+      ["rWishart", "sigma"],
+      ["princomp", "x"],
+      ["varimax", "x"],
+    ] as const;
+    for (const [functionName, path] of cases) {
+      expect(createAnalysisMatrixAdapters(functionName, { [path]: [[1]] })).toHaveProperty("matrix-picker");
+    }
+  });
 });
 describe("sample UI record registry adapters", () => {
   it("rejects ambiguous callback identities and invalid callback entries", () => {
