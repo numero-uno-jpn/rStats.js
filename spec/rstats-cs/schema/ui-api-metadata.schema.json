@@ -84,7 +84,8 @@
         "supportFunctions",
         "developerFunctions",
         "unclassifiedFunctions",
-        "functionRoleOverrides"
+        "functionRoleOverrides",
+        "controlExclusionRules"
       ],
       "properties": {
         "functionSymbols": {
@@ -187,6 +188,10 @@
           "minimum": 0
         },
         "functionRoleOverrides": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "controlExclusionRules": {
           "type": "integer",
           "minimum": 0
         }
@@ -316,6 +321,7 @@
         "returnType",
         "signature",
         "handAuthoredUiHints",
+        "controlExclusions",
         "contractOverloadId",
         "contractArguments",
         "controls"
@@ -341,6 +347,11 @@
           "items": {
             "type": "object"
           }
+        },
+        "controlExclusions": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 },
+          "uniqueItems": true
         },
         "contractOverloadId": {
           "type": [
