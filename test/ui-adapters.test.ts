@@ -22,13 +22,13 @@ import {
 describe("sample UI matrix adapter factory", () => {
   it("requires exactly the registered function paths and valid defaults", () => {
     expect(() => createAnalysisMatrixAdapters("princomp", {})).toThrow(/default matrix is required/);
-    expect(() => createAnalysisMatrixAdapters("princomp", { x: [[1]], covmat: [[1]], extra: [[2]] })).toThrow(/No matrix adapter path/);
-    expect(() => createAnalysisMatrixAdapters("princomp", { x: [[1], [2, 3]], covmat: [[1]] })).toThrow(/同じ列数/);
-    expect(() => createAnalysisMatrixAdapters("princomp", { x: [[1, Number.POSITIVE_INFINITY]], covmat: [[1]] })).toThrow(/有限な数値/);
+    expect(() => createAnalysisMatrixAdapters("princomp", { x: [[1]], extra: [[2]] })).toThrow(/No matrix adapter path/);
+    expect(() => createAnalysisMatrixAdapters("princomp", { x: [[1], [2, 3]] })).toThrow(/同じ列数/);
+    expect(() => createAnalysisMatrixAdapters("princomp", { x: [[1, Number.POSITIVE_INFINITY]] })).toThrow(/有限な数値/);
     expect(() => createAnalysisMatrixAdapters("unknown" as never, { x: [[1]] })).toThrow(/Unknown analysis matrix function/);
     expect(() => matrixInputAdapter([[Number.NaN]])).toThrow(/有限な数値/);
     expect(() => createAnalysisMatrixAdapters("mvrnorm", { Sigma: [[1]] })).not.toThrow();
-    expect(() => createAnalysisMatrixAdapters("princomp", { x: [[1]], covmat: [[1]] })).not.toThrow();
+    expect(() => createAnalysisMatrixAdapters("princomp", { x: [[1]] })).not.toThrow();
   });
 
   it("provides a factory path for every analysis-role matrix function", () => {
@@ -45,9 +45,7 @@ describe("sample UI matrix adapter factory", () => {
       ["varimax", "x"],
     ] as const;
     for (const [functionName, path] of cases) {
-      const defaults = functionName === "princomp"
-        ? { [path]: [[1]], covmat: [[1]] }
-        : { [path]: [[1]] };
+      const defaults = { [path]: [[1]] };
       expect(createAnalysisMatrixAdapters(functionName, defaults)).toHaveProperty("matrix-picker");
     }
   });
@@ -375,9 +373,7 @@ describe("sample UI analysis matrix adapter dispatch", () => {
     for (const [functionName, path] of cases) {
       const initial = [[1, 0], [0, 1]];
       const edited = [[2, 0.25], [0.25, 3]];
-      const defaults = functionName === "princomp"
-        ? { [path]: initial, covmat: [[1]] }
-        : { [path]: initial };
+      const defaults = { [path]: initial };
       const adapter = createAnalysisMatrixAdapters(functionName, defaults)["matrix-picker"]!;
       const textarea = {
         rows: 0,
@@ -449,7 +445,6 @@ describe("sample UI princomp covariance matrix control", () => {
   it("routes options.covmat through the same matrix adapter with its own default", () => {
     const adapter = createAnalysisMatrixAdapters("princomp", {
       x: [[1, 2], [3, 4]],
-      covmat: [[2, 0.5], [0.5, 1]],
     })["matrix-picker"]!;
     const textarea = {
       rows: 0,
@@ -474,6 +469,44 @@ describe("sample UI princomp covariance matrix control", () => {
       disabled: false,
       onChange() {},
     });
-    expect(JSON.parse(textarea.value)).toEqual([[2, 0.5], [0.5, 1]]);
+    expect(textarea.value).toBe("");
+  });
+});
+
+
+describe("sample UI optional matrix control omission", () => {
+  it("keeps an untouched optional princomp covariance matrix omitted", () => {
+    const adapter = createAnalysisMatrixAdapters("princomp", { x: [[1, 2], [3, 4]] })["matrix-picker"]!;
+    const textarea = {
+      rows: 0,
+      disabled: false,
+      value: "",
+      setAttribute() {},
+      addEventListener(_type: string, callback: () => void) { listener = callback; },
+      setCustomValidity(message: string) { validity = message; },
+      reportValidity() {},
+    };
+    let listener: (() => void) | undefined;
+    let validity = "invalid";
+    let changed: unknown = "not-called";
+    const document = {
+      createElement(tag: string) {
+        if (tag !== "textarea") throw new Error("Unexpected element: " + tag);
+        return textarea;
+      },
+    };
+    adapter({
+      document: document as unknown as Document,
+      control: { path: "options.covmat", widget: "matrix-picker", source: "test",
+        label: "Covariance matrix", help: "", required: false, order: 0 } as never,
+      value: undefined,
+      disabled: false,
+      onChange(value) { changed = value; },
+    });
+    expect(textarea.value).toBe("");
+    textarea.value = "";
+    listener?.();
+    expect(validity).toBe("");
+    expect(changed).toBeUndefined();
   });
 });
