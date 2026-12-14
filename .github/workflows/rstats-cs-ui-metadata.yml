@@ -27,14 +27,16 @@ jobs:
         run: npm run typecheck
       - name: Test UI runtime and package area wiring
         run: npx vitest run test/ui.test.ts test/areas.test.ts
-      - name: Extract API metadata and validate generated UI definitions
-        run: npm run spec:ui-metadata
+      - name: Extract API metadata, validate definitions, and report UI metadata gaps
+        run: npm run spec:ui-gaps
       - name: Verify npm package contents and prepack generation
         run: npm pack --dry-run
       - name: Upload generated UI metadata
         uses: actions/upload-artifact@v6
         with:
           name: rstats-cs-ui-api-metadata
-          path: spec/rstats-cs/generated/ui-api-metadata.json
+          path: |
+            spec/rstats-cs/generated/ui-api-metadata.json
+            spec/rstats-cs/generated/ui-metadata-gaps.json
           if-no-files-found: error
           retention-days: 14
