@@ -3,6 +3,7 @@ import { tTest } from "@numero-uno-jpn/rstats/tests";
 import { princomp, princompPredict, varimax, type PrincompResult } from "@numero-uno-jpn/rstats/multivariate";
 import { lmer } from "@numero-uno-jpn/rstats/mixed";
 import { createModelResultRegistry, EMMEANS_MODEL_RESULT_KINDS } from "./model-registry.js";
+import { jsonRecordAdapter } from "./record-adapters.js";
 import { emmeans, emmSummary } from "@numero-uno-jpn/rstats/emmeans";
 import type { UiMetadataManifest, UiWidgetAdapter } from "@numero-uno-jpn/rstats/ui";
 import {
@@ -146,30 +147,6 @@ function matrixAdapter(defaultMatrix: number[][], allowVector = false): UiWidget
   };
 }
 
-const recordJsonAdapter: UiWidgetAdapter = ({
-  document: ownerDocument, control, value, disabled, onChange,
-}) => {
-  const textarea = ownerDocument.createElement("textarea");
-  textarea.rows = 6;
-  textarea.disabled = disabled;
-  textarea.value = JSON.stringify(value ?? {}, null, 2);
-  textarea.setAttribute("aria-label", control.label + "（JSON object）");
-  textarea.addEventListener("change", () => {
-    try {
-      const parsed: unknown = JSON.parse(textarea.value);
-      if (parsed === null || typeof parsed !== "object" || Array.isArray(parsed)) {
-        throw new TypeError("record は JSON object として入力してください。");
-      }
-      textarea.setCustomValidity("");
-      onChange(parsed);
-    } catch (error) {
-      textarea.setCustomValidity(error instanceof Error ? error.message : "JSON object の形式が不正です。");
-      textarea.reportValidity();
-    }
-  });
-  return textarea;
-};
-
 async function main(): Promise<void> {
   const response = await fetch("../../dist/ui-api-metadata.json");
   if (!response.ok) throw new Error("Could not load the generated UI metadata.");
@@ -225,7 +202,7 @@ async function main(): Promise<void> {
 
   const dataFrameAdapters: Record<string, UiWidgetAdapter> = {
     // Reusable for JSON-compatible record controls in other generated forms.
-    "record-input": recordJsonAdapter,
+    "record-input": jsonRecordAdapter,
     // The picker returns the selected DataFrame object, never the UI-only dataset ID.
     "data-frame-picker": createValuePickerAdapter(
       datasets.map((dataset) => ({ id: dataset.id, label: dataset.label, value: dataset.data })),
@@ -290,7 +267,7 @@ async function main(): Promise<void> {
       label: "Repeated treatment measurements",
       value: mixedData,
     }], "混合モデル用データを選択"),
-    "record-input": recordJsonAdapter,
+    "record-input": jsonRecordAdapter,
   };
   const emmeansAdapters: Record<string, UiWidgetAdapter> = {
     "model-result-picker": createModelResultPickerAdapter(
@@ -298,7 +275,7 @@ async function main(): Promise<void> {
       EMMEANS_MODEL_RESULT_KINDS,
       "先に対応するモデルを推定してください",
     ),
-    "record-input": recordJsonAdapter,
+    "record-input": jsonRecordAdapter,
   };
 
   function renderLmer(): void {
