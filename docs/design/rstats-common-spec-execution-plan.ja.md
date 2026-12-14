@@ -43,6 +43,8 @@
 ### 2026-12-14 — 記録の再整合
 - GitHub 上の対象 branch の現行ファイルを再確認し、実装記録の件数が後続の仕様追加に追いついていないことを確認。
 - README / catalog / common-types registry / API coverage plan / statistical audit の記録を突合。現行 catalog は88 draft、common types は197。
+- 追加38仕様（分布33・検定5）の JSON を first-pass review し、density / CDF / quantile の説明混入、F 分布 options の既定値、triangular の null 扱いなど6群の記述不整合を修正。runtime code は変更していない。
+- `docs/design/rstats-cs-statistical-audit-followup.ja.md` を追加し、修正と未確認範囲を記録。inventory / statistical audit / execution plan の件数と状態を再整合。
 - 実行検証は依頼どおり実施せず、静的に確認した事実と未実施の検証を区別して記録。
 
 ## 実施記録
