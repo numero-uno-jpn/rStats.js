@@ -33,6 +33,10 @@ const entryPoints = new Map();
 for (const [subpath, target] of Object.entries(packageJson.exports ?? {})) {
   if (subpath === "./package.json") continue;
   const declarationTarget = typeof target === "string" ? target : target?.types;
+  // JSON metadata exports are package data, not TypeScript callable entry points.
+  // Their contents are validated by the dedicated UI metadata workflow.
+  if (typeof declarationTarget === "string" && declarationTarget.startsWith("./dist/") &&
+      declarationTarget.endsWith(".json")) continue;
   const sourcePath = sourcePathForExport(declarationTarget);
   if (!sourcePath) {
     throw new Error(`Cannot map public export ${subpath} to a TypeScript source entry point (types target: ${String(declarationTarget)})`);
