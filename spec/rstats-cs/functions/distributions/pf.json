@@ -82,7 +82,7 @@
       "lowerTail defaults to true; false selects the upper tail. logP defaults to false; true uses natural-log probability input or output.",
       "Scalar input returns a scalar. number[] input returns a number[] and Float64Array input returns a Float64Array of the same length.",
       "Omitting ncp selects the central F distribution; supplying ncp selects the noncentral F distribution.",
-      "The defaults are lowerTail = true, logP = false, and log = false."
+      "The defaults are lowerTail = true and logP = false."
     ],
     "statisticalNotes": [
       "The lower- and upper-tail conventions are selected independently of the probability log scale."
