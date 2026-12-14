@@ -151,7 +151,7 @@
     "spec:inventory": "node scripts/rstats-cs/build-api-inventory.mjs",
     "spec:ui-metadata": "npm run spec:inventory && npx --yes ajv-cli@5.0.0 validate --spec=draft2020 -s spec/rstats-cs/schema/ui-presets.schema.json -d spec/rstats-cs/ui-presets.json && node scripts/rstats-cs/build-ui-metadata.mjs && npx --yes ajv-cli@5.0.0 validate --spec=draft2020 -s spec/rstats-cs/schema/ui-api-metadata.schema.json -d spec/rstats-cs/generated/ui-api-metadata.json",
     "spec:ui-gaps": "npm run spec:ui-metadata && node scripts/rstats-cs/report-ui-metadata-gaps.mjs",
-    "example:ui": "npm run spec:ui-metadata && npm run build && tsc --ignoreConfig --noEmit --target ES2022 --module ESNext --moduleResolution Bundler --strict --skipLibCheck --lib ES2022,DOM examples/ui-generated-app/main.ts && esbuild examples/ui-generated-app/main.ts --bundle --platform=browser --format=esm --outfile=dist/ui-generated-app.js"
+    "example:ui": "npm run spec:ui-metadata && npm run build && node scripts/rstats-cs/copy-ui-metadata.mjs && tsc --ignoreConfig --noEmit --target ES2022 --module ESNext --moduleResolution Bundler --strict --skipLibCheck --lib ES2022,DOM examples/ui-generated-app/main.ts && esbuild examples/ui-generated-app/main.ts --bundle --platform=browser --format=esm --outfile=dist/ui-generated-app.js"
   },
   "engines": {
     "node": ">=22"
