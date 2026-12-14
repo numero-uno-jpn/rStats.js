@@ -61,7 +61,7 @@ for (const fn of manifest.functions) {
     for (const control of overload.controls) {
       if (control.widget === "unknown") addGap(fn, overload, control, "unknown-widget");
       if (control.requiresAdapter === true) addGap(fn, overload, control, "adapter-required");
-      if (control.label === control.path) addGap(fn, overload, control, "fallback-label");
+      if (control.labelSource === "generated") addGap(fn, overload, control, "fallback-label");
       if (!control.help?.trim()) addGap(fn, overload, control, "missing-help");
       if (control.source === "typescript") addGap(fn, overload, control, "type-only-metadata");
       if (control.defaultConflict === true) addGap(fn, overload, control, "default-conflict");
