@@ -65,3 +65,10 @@ The public UI API exports `createUiTranslator`, `createUiControlMessageId`, `cre
 Control and choice metadata may provide stable `labelMessageId` / `helpMessageId` values. Locale resources are independent of generated API metadata. Missing messages fall back through the requested locale's language parents and then the configured fallback locales (English by default), finally retaining the original metadata text. Applications may inject an ICU MessageFormat-compatible formatter through `createUiTranslator` without making that formatter a dependency of rStats.js.
 
 Choice descriptors keep the exact API value separate from the localized label and help. For example, a value such as `BH` remains `BH` in the arguments regardless of the selected display language. The localization validator checks BCP 47 locale tags, duplicate locale resources, required message coverage, unreferenced messages, message values, and named-placeholder parity. `getUiLocalizationCoverage` and `validateUiLocalizationReferences` also expose coverage diagnostics to applications.
+
+
+### Registry identity and mutation boundaries
+
+- callback / operation registry IDs must be non-empty, and each registered callback / operation value must have one unambiguous ID. The adapter resolves IDs into null-prototype maps so names such as `__proto__` remain ordinary data keys.
+- model-result registry entries validate the descriptor at registration and freeze a shallow copy of that descriptor. The underlying fitted model remains the exact original object reference; it is never cloned or serialized.
+- `test/ui-adapters.test.ts` covers model object identity, descriptor immutability, kind filtering, invalid registrations, and duplicate IDs.
