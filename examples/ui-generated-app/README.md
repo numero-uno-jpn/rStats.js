@@ -49,3 +49,9 @@ python -m http.server 8000
 - `timeOperationRegistryAdapter(operations)`: `tmerge.options.ops` の操作 ID を、アプリ側に登録した operation value へ解決します。
 
 `createRecordInputAdapters(functionName, registries)` で関数ごとの adapter map を取得できます。これらは入力形式の adapter であり、関数固有の統計的制約や operation の意味を再実装しません。最終的な引数 shape は通常の argument builder と既存 API が検査します。callback / operation の registry value は JSON 化せず、元の関数・object を保持します。
+
+
+## Adapter の入力境界
+
+- model-result registry は空の ID / label、未登録 kind、null / primitive の値を拒否します。fit / result object は元の object reference のまま保持します。
+- rmaMv の named-matrix map は、空でない一意な names と、names と同じ次数の有限な数値正方行列を要求します。対称性・正定値性などの統計的制約は adapter で推測せず、rmaMv 本体に委譲します。
