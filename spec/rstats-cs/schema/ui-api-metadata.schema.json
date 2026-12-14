@@ -19,10 +19,19 @@
     "package": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["name", "version"],
+      "required": [
+        "name",
+        "version"
+      ],
       "properties": {
-        "name": { "type": "string", "minLength": 1 },
-        "version": { "type": "string", "minLength": 1 }
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "version": {
+          "type": "string",
+          "minLength": 1
+        }
       }
     },
     "generatedFrom": {
@@ -134,9 +143,18 @@
           "type": "integer",
           "minimum": 0
         },
-        "controlsWithFallbackLabel": { "type": "integer", "minimum": 0 },
-        "controlsWithNoHelp": { "type": "integer", "minimum": 0 },
-        "controlsUsingTypeOnlyMetadata": { "type": "integer", "minimum": 0 },
+        "controlsWithFallbackLabel": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "controlsWithNoHelp": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "controlsUsingTypeOnlyMetadata": {
+          "type": "integer",
+          "minimum": 0
+        },
         "controlsWithDefaults": {
           "type": "integer",
           "minimum": 0
@@ -343,7 +361,10 @@
         },
         "controlExclusions": {
           "type": "array",
-          "items": { "type": "string", "minLength": 1 },
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
           "uniqueItems": true
         },
         "contractOverloadId": {
@@ -660,7 +681,10 @@
           "type": "string"
         },
         "labelSource": {
-          "enum": ["explicit", "generated"]
+          "enum": [
+            "explicit",
+            "generated"
+          ]
         },
         "help": {
           "type": "string"
@@ -708,6 +732,57 @@
         "documentedDefaultValue": {},
         "defaultConflict": {
           "type": "boolean"
+        },
+        "labelMessageId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "helpMessageId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "choices": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "value"
+            ],
+            "properties": {
+              "value": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "boolean"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "label": {
+                "type": "string"
+              },
+              "help": {
+                "type": "string"
+              },
+              "labelMessageId": {
+                "type": "string",
+                "minLength": 1
+              },
+              "helpMessageId": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          },
+          "uniqueItems": true
         }
       }
     }
