@@ -99,3 +99,24 @@ assets, not a claim that every linked test covers every contract clause. The boo
 checks that each path is unique within its category, uses the expected directory (`test/`, `test/fixtures/`, or `oracle/`), resolves inside both the repository and its declared category directory even through symlinks, and names a regular file.
 The references do not copy fixture values into the contract, generate new expected results, or
 execute statistical calculations.
+
+
+## Public API inventory and coverage
+
+The package currently exposes the root entry point and 17 subpath entry points (18 API entry points in total, excluding `./package.json`). The root entry point is not the whole package API: several areas are intentionally exposed only through their dedicated subpaths.
+
+Build a declaration-level inventory of every export path, including value and type exports, aliases, callable overloads, and directly declared public class members:
+
+```sh
+npm run spec:inventory
+```
+
+This writes `generated/public-api-inventory.json`. To compare callable exports against function contracts by exact TypeScript implementation source and symbol, and to list non-function exports as explicit gaps:
+
+```sh
+npm run spec:coverage
+```
+
+This writes `generated/public-api-coverage.json`. The coverage command exits non-zero when callable exports lack exact contract mappings, overload counts differ, or catalog contracts are orphaned. A `covered-shape` result means only that implementation identity and overload count match; it does not imply complete semantic, error, warning, default, or numerical coverage. Non-function exports are inventoried but remain uncovered until a suitable type/value contract or a documented exclusion is added.
+
+The inventory is generated from package export declarations and the TypeScript Compiler API. It is not a runtime export-parity test. The generated files are not committed automatically; review them before committing a baseline.
