@@ -52,17 +52,19 @@ function parseNumericMatrixInput(source: string, allowVector: boolean): number[]
 }
 
 function createValuePickerAdapter<T>(
-  choices: readonly { id: string; label: string; value: T }[],
+  choices: readonly { id: string; label: string; value: T }[] |
+    (() => readonly { id: string; label: string; value: T }[]),
   placeholderText: string,
 ): UiWidgetAdapter {
   return ({ document: ownerDocument, value, disabled, onChange }) => {
+    const available = typeof choices === "function" ? choices() : choices;
     const select = ownerDocument.createElement("select");
     select.disabled = disabled;
     const placeholder = ownerDocument.createElement("option");
     placeholder.value = "";
     placeholder.textContent = placeholderText;
     select.append(placeholder);
-    for (const choice of choices) {
+    for (const choice of available) {
       const option = ownerDocument.createElement("option");
       option.value = choice.id;
       option.textContent = choice.label;
@@ -70,7 +72,7 @@ function createValuePickerAdapter<T>(
       select.append(option);
     }
     select.addEventListener("change", () => {
-      const selected = choices.find((choice) => choice.id === select.value);
+      const selected = available.find((choice) => choice.id === select.value);
       onChange(selected?.value);
     });
     return select;
@@ -247,7 +249,7 @@ async function main(): Promise<void> {
     "union-input": matrixAdapter(predictionMatrix, true),
     "numeric-vector-input": matrixAdapter(predictionMatrix, true),
     "model-result-picker": createValuePickerAdapter(
-      fittedModels.map((model, index) => ({
+      () => fittedModels.map((model, index) => ({
         id: String(index),
         label: model.label,
         value: model.value,
