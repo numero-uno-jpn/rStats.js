@@ -5,7 +5,7 @@ This directory contains the language-neutral public contracts for rStats functio
 ## Status
 
 - Format version: `0.1.0` (experimental)
-- Current scope: 47 draft function contracts (4 hypothesis tests, 24 distribution functions, 18 descriptive functions, and 1 generalized linear model)
+- Current scope: 50 draft function contracts (4 hypothesis tests, 27 distribution functions, 18 descriptive functions, and 1 generalized linear model)
 - Compatibility: additive only; this directory does not alter the runtime API.
 - License: MIT, subject to the repository license and provenance policy.
 
@@ -82,7 +82,7 @@ The experimental catalogue currently contains forty-seven drafts:
 - `pAdjust`: multiple-comparison p-value adjustment methods, method aliases, NaN preservation, and comparison-count boundaries.
 - `shapiroTest`: Shapiro-Wilk normality test, missing-value handling, sample-size limits, and test-result metadata.
 - `binomTest`: exact binomial test, scalar/pair count forms, probability-ordering p-value, and Clopper-Pearson interval.
-- `dnorm`, `pnorm`, `qnorm`, `pt`, `qt`, `dt`, `dgamma`, `pgamma`, `qgamma`, `dexp`, `pexp`, `qexp`, `dunif`, `punif`, `qunif`, `dbinom`, `pbinom`, `qbinom`, `dpois`, `ppois`, `qpois`, `dbeta`, `pbeta`, and `qbeta`: vectorized normal density, cumulative probability, and inverse quantile functions, including tail and log-probability conventions and degenerate standard-deviation behavior.
+- `dnorm`, `pnorm`, `qnorm`, `pt`, `qt`, `dt`, `dgamma`, `pgamma`, `qgamma`, `dexp`, `pexp`, `qexp`, `dunif`, `punif`, `qunif`, `dbinom`, `pbinom`, `qbinom`, `dpois`, `ppois`, `qpois`, `dbeta`, `pbeta`, `qbeta`, `dchisq`, `pchisq`, and `qchisq`: vectorized beta and chi-squared density, cumulative probability, and inverse quantile functions, including central/noncentral selection, tail and log-probability conventions, and boundary behavior.
 - `glm`: formula/data-frame and matrix interfaces, family/link selection, nested options, missing-row actions,
   convergence controls, warnings, and formula-only result fields.
 
@@ -99,6 +99,3 @@ assets, not a claim that every linked test covers every contract clause. The boo
 checks that each path is unique within its category, uses the expected directory (`test/`, `test/fixtures/`, or `oracle/`), resolves inside both the repository and its declared category directory even through symlinks, and names a regular file.
 The references do not copy fixture values into the contract, generate new expected results, or
 execute statistical calculations.
-
-
-The chi-squared distribution contracts (`dchisq`, `pchisq`, `qchisq`) were added after the initial coverage inventory.
