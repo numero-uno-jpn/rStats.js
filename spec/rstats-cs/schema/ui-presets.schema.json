@@ -17,6 +17,12 @@
       "type": "string",
       "minLength": 1
     },
+    "functionRoles": {
+      "type": "object",
+      "additionalProperties": {
+        "enum": ["analysis", "support", "developer", "unclassified"]
+      }
+    },
     "typeAliases": {
       "type": "object",
       "minProperties": 0,
