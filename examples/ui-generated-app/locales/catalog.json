@@ -21,5 +21,12 @@
         "ui.mean.options.trim.help": "Specify the proportion removed from each tail."
       }
     }
+  ],
+  "requiredMessageIds": [
+    "ui.select.placeholder",
+    "ui.mean.x.label",
+    "ui.mean.x.help",
+    "ui.mean.options.trim.label",
+    "ui.mean.options.trim.help"
   ]
 }
