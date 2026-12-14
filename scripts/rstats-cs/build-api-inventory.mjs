@@ -216,7 +216,7 @@ function collectPublicTypeReferences(type, destination, visited = new Set(), dep
 }
 
 function documentationFor(symbol) {
-  return ts.displayPartsToString(checker.getDocumentationComment(symbol)).trim();
+  return ts.displayPartsToString(symbol.getDocumentationComment(checker)).trim();
 }
 function staticLiteral(node) {
   if (!node) return { known: false };
