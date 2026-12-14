@@ -14,6 +14,8 @@ import {
   POLR_CONSUMER_MODEL_KINDS,
   COXPH_CONSUMER_MODEL_KINDS,
   COXME_CONSUMER_MODEL_KINDS,
+  ANOVA_CONSUMER_MODEL_KINDS,
+  MANOVA_CONSUMER_MODEL_KINDS,
   EMTRENDS_FIT_KINDS,
   REF_GRID_FIT_KINDS,
   JOINT_TESTS_OBJECT_KINDS,
@@ -609,5 +611,22 @@ describe("sample UI ordinal and survival model consumer allowlists", () => {
         expect(allowedKinds).toEqual([kind]);
       }
     }
+  });
+});
+
+
+describe("sample UI ANOVA and MANOVA model consumer allowlists", () => {
+  it("keeps linear, aov, and manova result kinds distinct", () => {
+    const registry = createModelResultRegistry();
+    const lmFit = {};
+    const aovFit = {};
+    const manovaFit = {};
+    registry.register({ id: "lm", label: "Linear model", kind: "lm", value: lmFit });
+    registry.register({ id: "aov", label: "ANOVA model", kind: "aov", value: aovFit });
+    registry.register({ id: "manova", label: "Multivariate ANOVA", kind: "manova", value: manovaFit });
+
+    expect(registry.list(ANOVA_CONSUMER_MODEL_KINDS.aovSummary).map((entry) => entry.value)).toEqual([lmFit, aovFit]);
+    expect(registry.list(ANOVA_CONSUMER_MODEL_KINDS.proj).map((entry) => entry.value)).toEqual([lmFit, aovFit]);
+    expect(registry.list(MANOVA_CONSUMER_MODEL_KINDS.manovaSummary).map((entry) => entry.value)).toEqual([manovaFit]);
   });
 });
