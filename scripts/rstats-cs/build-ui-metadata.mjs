@@ -113,7 +113,7 @@ function flattenControls(parameters, contractArguments, hints) {
       help: hint?.help ?? descriptor?.description ?? description ?? "",
       required: descriptor?.required ?? required,
       ...(staticDefault !== undefined ? { defaultValue: staticDefault, defaultSource: "typescript-static" } : {}),
-      ...(!Object.hasOwn({ value: staticDefault }, "unused") && descriptor && Object.hasOwn(descriptor, "default") && staticDefault === undefined
+      ...(descriptor && Object.hasOwn(descriptor, "default") && staticDefault === undefined
         ? { defaultValue: descriptor.default, defaultSource: "contract" } : {}),
       ...(descriptor?.acceptedValues ? { acceptedValues: descriptor.acceptedValues } : {}),
       ...(shape?.acceptedValues && !descriptor?.acceptedValues ? { acceptedValues: shape.acceptedValues } : {}),
