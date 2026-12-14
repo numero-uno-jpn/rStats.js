@@ -643,3 +643,15 @@ The matrix adapter sample now accounts for 10 analysis functions / 11 paths, inc
 ## 2026-12-14 implementation checkpoint — CI-verified optional matrix and help metadata
 
 The final `princomp.options.covmat` adapter path is optional and remains omitted until explicitly entered. The UI metadata workflow now runs the adapter regression test file and passed 52 tests. The multivariate API parameter documentation was expanded for seven functions, reducing the generated missing-help count by 15. Exact run IDs, artifact ID, and the current handoff are recorded in `docs/design/rstats-cs-ui-generation-progress.ja.md`.
+
+
+## 2026-12-14 follow-up status — current handoff
+
+- Regenerated manifest / gap report: complete; 923 functions, 1,036 overloads, 5,648 controls, 400 adapter-required controls, 3 unknown widgets, 1,448 controls without help.
+- Record-input triage: complete for the 56 analysis controls (48 generic JSON records + 8 specialized function-scoped shapes); support and developer records are separately counted.
+- emmeans consumer-specific model-kind allowlists: implemented and tested; the broader model-result bucket (150 analysis controls / 133 functions) remains the next P1 family-expansion task.
+- Matrix adapter dispatch: complete for 10 analysis functions / 11 paths; optional princomp covariance omission is preserved. Full statistical invocation examples are still limited to princomp / varimax.
+- High-use parameter help: improved for glm, tTest, and seven multivariate functions; remaining generated help gaps are 1,448.
+- UI metadata CI: run `49411743709` passed all steps and uploaded artifact `16816623787`. See the progress log for test counts and exact boundaries.
+
+Next work should prioritize consumer-specific model-result kinds, then additional matrix invocation examples where useful, then incremental high-use help coverage. Keep generated artifacts in CI, not committed; do not merge or create a PR.
