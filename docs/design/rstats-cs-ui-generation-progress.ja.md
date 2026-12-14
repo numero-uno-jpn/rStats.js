@@ -754,3 +754,14 @@ No changes were made to `main`; no merge or pull request was created. Stop point
 5. TypeScript compile / Vitest / schema validation / browser interaction / CI は、実行を再開する明示的な段階まで成功扱いにしない。
 
 main への統合、merge、PR 作成は行わない。
+
+
+## 2026-12-15 — CI typecheck diagnosis and picker wiring
+
+- 最新 workflow run `49406956186` の job log を取得し、typecheck failure の原因を特定。sample adapter modules が package self-reference `@numero-uno-jpn/rstats/ui` を import していたが、`tsconfig.json` の source typecheck は build 前のため `dist/entries/ui.d.ts` が存在せず TS2307 となっていた。adapter modules は test から直接 import されるため、sample source も root typecheck 対象に入っていた。
+- `record-adapters.ts` / `matrix-adapters.ts` の adapter type import を `../../src/ui/domRenderer.js` に変更。source-of-truth の型を直接参照し、build 前の package self-reference に依存しないようにした。
+- callback regression test の Record index signature は `noUncheckedIndexedAccess` により optional となるため、登録済み callback を明示 assertion してから呼び出すよう修正。
+- `model-registry.ts` に consumer-keyed `EMMEANS_CONSUMER_MODEL_KINDS` を追加し、sample の emmeans picker を `emmeans` allowlist に接続。emtrends / refGrid / jointTests の候補制限も同じ map から選べるようにした。対応する regression test を追加。
+- commits: `c2d9fd2`, `d65ea4f`, `b674257` (typecheck fixes); `bc03291`, `caecf5c`, `f218e77` (consumer picker wiring).
+- 追記時点では新しい CI runs が進行中。修正後の typecheck 結果はまだ未確定であり、成功とは記録しない。
+- 次は workflow の最新結果を確認し、残る diagnostics を修正する。その後、予定していた manifest / gap report の再生成と label/help metadata の根拠確認へ進む。test / browser / CI の成功を推測しない。
