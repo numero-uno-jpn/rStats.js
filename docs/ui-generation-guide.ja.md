@@ -126,6 +126,16 @@ manifest の `requiresAdapter: true` は、アプリ固有 adapter が必須で�
 
 UI framework、CSS、テーマ、フォーム状態管理はアプリ側で自由に選択できます。
 
+## 7. バージョニング
+
+manifest の `formatVersion` は package version と独立しています。manifest には生成元 package の `name` と `version` も含まれます。
+
+- patch: 誤記・説明・診断の修正。既存 consumer の解釈を変えない。
+- minor: optional field、widget、summary 指標などの追加。既存フィールドの意味は変えない。
+- major: 必須 field の削除・改名、既存 field の意味変更、既存 widget contract の非互換変更。
+
+consumer は manifest の `formatVersion` を確認し、未知の widget は安全な fallback またはアプリ側 adapter で扱ってください。未知の field を無条件に必須と解釈しないでください。package version と manifest format version を混同しないでください。
+
 ## 7. 安全性と互換性の境界
 
 - manifest は TypeScript の API 形状と UI 構築用 metadata です。統計的な正しさを保証するものではありません。
