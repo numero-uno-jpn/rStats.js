@@ -406,3 +406,5 @@ UI metadata manifest に、関数、overload、parameter、再帰型構造、con
 - Updated the sample README and UI generation guide.
 - Commits: `7cee266` page controls; `2155f63` DataFrame adapter and t-test; `f4b646e` sample README; `d99d7d8` guide.
 - Sample typecheck / bundle CI is pending for this expanded example.
+
+- Three controls still classified as `unknown-widget` were previously allowed to use the generic JSON editor. Changed unknown TypeScript shapes to require an app adapter, avoiding guessed JSON values for opaque API types (commit `2270a96`; format note `1a80ba3`).
