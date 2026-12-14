@@ -59,6 +59,23 @@ overload ごとに利用できない option がある場合は、`ui-presets.jso
 
 
 標準 DOM Renderer は help text を `aria-describedby` で入力要素に結び付け、必須項目には native required 属性を付ける。boolean checkbox は false も有効値なので、HTML のチェック必須にはしない。非表示 control と非表示 group 配下の control は disabled にして、ブラウザー標準の制約検証対象から外す。
+
+## i18n と選択肢の説明
+
+UI metadata は翻訳済み文字列そのものを唯一の識別情報にせず、必要に応じて `labelMessageId` / `helpMessageId` を保持する。locale ごとの翻訳文は独立した localization catalog に置く。関数・overload・control path・choice value の文脈を含む安定 message ID を使用し、表示名の変更で metadata の参照先が変わらないようにする。
+
+control の `choices` は次の情報を保持できる。
+
+- `value`: rStats.js API にそのまま渡す厳密な scalar value
+- `label` / `help`: 翻訳がない場合の fallback 表示
+- `labelMessageId` / `helpMessageId`: locale resource の参照 ID
+
+`acceptedValues` と `options` は従来どおり API value の候補として保持する。choice descriptor を追加しても argument builder が使う値は `value` であり、label や help は関数引数に混入しない。
+
+locale resource は `spec/rstats-cs/schema/ui-localization.schema.json` の catalog format 1.0.0 を使用する。sample catalog は `examples/ui-generated-app/locales/catalog.json` にあり、`npm run spec:ui-locales` で schema と BCP 47 locale / 重複 locale / named placeholder 整合性を検査する。実行時 API は `createUiTranslator`、`validateUiLocalizationCatalog`、`getUiLocalizationCoverage`。Renderer は translator を注入可能で、特定の i18n library に依存しない。ICU MessageFormat が必要なアプリは `formatMessage` callback から外部 formatter を接続する。
+
+locale fallback は要求 locale、親 locale、アプリ指定 fallback locale の順。標準 fallback は英語。最終的に翻訳が見つからない場合は control metadata の元の文字列を残す。言語切替は表示文字列だけを変え、API value と form state を変更しない。
+
 ## 情報の優先順位
 
 1. **既存 interface control hint**: widget、label、help、group、order、条件などの明示的な UI 情報。
