@@ -89,7 +89,6 @@ export function getVisibleUiControls(
   return definition.controls.filter((control) =>
     !control.visibleWhen || evaluateUiCondition(control.visibleWhen, {
       overload: definition.overloadId,
-      overloadIds: definition.overloadIds,
       values,
       literals: definition.overloadIds,
     }));
@@ -102,7 +101,6 @@ export function isUiControlEnabled(
 ): boolean {
   return !control.enabledWhen || evaluateUiCondition(control.enabledWhen, {
     overload: definition.overloadId,
-    overloadIds: definition.overloadIds,
     values,
     literals: definition.overloadIds,
   });
