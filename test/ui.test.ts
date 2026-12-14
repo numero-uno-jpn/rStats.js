@@ -85,7 +85,17 @@ const familyShape: UiTypeShape = {
   text: "GlmFamilyName | GlmFamilySpec",
   variants: [
     { kind: "string", text: "GlmFamilyName" },
-    { kind: "object", text: "GlmFamilySpec", properties: [] },
+    {
+      kind: "object",
+      text: "GlmFamilySpec",
+      properties: [
+        { name: "family", optional: false, type: { kind: "string", text: "GlmFamilyName" } },
+        { name: "link", optional: true, type: { kind: "string", text: "GlmLinkName" } },
+        { name: "variance", optional: true, type: { kind: "string", text: "QuasiVariance" } },
+        { name: "theta", optional: true, type: numberShape },
+        { name: "thetaEstimated", optional: true, type: booleanShape },
+      ],
+    },
   ],
 };
 const glmOptionsShape: UiTypeShape = {
@@ -210,7 +220,7 @@ const manifest: UiMetadataManifest = {
           { path: "x", widget: "numeric-vector-input", source: "preset", label: "Predictors", help: "", required: true, order: 1 },
           { path: "y", widget: "numeric-vector-input", source: "preset", label: "Response", help: "", required: true, order: 2 },
           { path: "options", widget: "group", source: "typescript", label: "Options", help: "", required: false, order: 3 },
-          { path: "options.family", widget: "select", source: "typescript", label: "Family", help: "", required: false, acceptedValues: ["gaussian", "binomial", "quasibinomial", "poisson", "quasipoisson", "Gamma", "inverse.gaussian", "quasi"], order: 4 },
+          { path: "options.family", widget: "union-input", source: "typescript", label: "Family", help: "", required: false, order: 4 },
         ],
       }],
     },
@@ -365,6 +375,16 @@ describe("framework-neutral UI metadata", () => {
       const direct = glm(x, y, { family: "binomial" });
       expect(result.value).toEqual(direct);
     }
+  });
+
+  it("validates and invokes a nested discriminated family object", () => {
+    const definition = resolveUiDefinition(manifest, "glm", "matrix");
+    const x = [1, 2, 3, 4, 5, 6];
+    const y = [0, 0, 1, 0, 1, 1];
+    const family = { family: "binomial", link: "probit" };
+    const result = invokeUiFunction(glm, definition, { x, y, "options.family": family });
+    expect(result.ok).toBe(true);
+    if (result.ok) expect(result.value).toEqual(glm(x, y, { family }));
   });
 
   it("requires an overload selection when a function has multiple overloads", () => {
