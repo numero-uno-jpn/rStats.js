@@ -2575,9 +2575,9 @@
     "ja": "値が 4 個未満の場合は RangeError です。"
   },
   "cpgram#summary": {
-    "hash": "69630c157bd0",
-    "en": "The cumulative periodogram of a series and the 95% Kolmogorov-Smirnov band of a white noise, as R's `cpgram()` draws\nthem (the numbers; nothing is drawn). Missing values are dropped, the series demeaned and tapered; the\nperiodogram at the Fourier frequencies 0..n %/% 2, the Nyquist frequency left out when n is even; the band 1.358 /\n(sqrt(m) + 0.12 + 0.11 / sqrt(m)) for m the number of frequencies less 1. Equivalent to R's `cpgram()`, except that\nR drops the last frequency when their count is even (one frequency more or fewer for n = 0, 3 mod 4; 1.44.4).",
-    "ja": "系列の累積ピリオドグラムと、ホワイトノイズに対する 95% の Kolmogorov-Smirnov 帯です。R の `cpgram()` が描くものと同じ数値です (数値のみで、何も描画しません)。欠測値は除き、系列から平均を引いてテーパーをかけます。ピリオドグラムは Fourier 周波数 0..n %/% 2 で求め、n が偶数のときは Nyquist 周波数を除きます。帯は m を周波数の個数から 1 を引いた数として 1.358 / (sqrt(m) + 0.12 + 0.11 / sqrt(m)) です。R の `cpgram()` と同等ですが、R は周波数の個数が偶数のとき最後の周波数を除きます (n ≡ 0, 3 (mod 4) で周波数が 1 つ多いか少ない。1.44.4)。"
+    "hash": "a6fd40115c89",
+    "en": "The cumulative periodogram of a series and the 95% Kolmogorov-Smirnov band of a white noise, as R's `cpgram()` draws\nthem (the numbers; nothing is drawn). Missing values are dropped, the series demeaned and tapered; the\nperiodogram at the Fourier frequencies 0..n %/% 2, the Nyquist frequency left out when n is even; the band 1.358 /\n(sqrt(m) + 0.12 + 0.11 / sqrt(m)) for m the number of frequencies less 1. (R drops the last frequency when their count\nis even: one frequency more or fewer for n = 0, 3 mod 4; 1.44.4.) Equivalent to R's `cpgram()`.",
+    "ja": "系列の累積ピリオドグラムと、ホワイトノイズに対する 95% の Kolmogorov-Smirnov 帯です。R の `cpgram()` が描くものと同じ数値です (数値のみで、何も描画しません)。欠測値は除き、系列から平均を引いてテーパーをかけます。ピリオドグラムは Fourier 周波数 0..n %/% 2 で求め、n が偶数のときは Nyquist 周波数を除きます。帯は m を周波数の個数から 1 を引いた数として 1.358 / (sqrt(m) + 0.12 + 0.11 / sqrt(m)) です。(R は周波数の個数が偶数のとき最後の周波数を除きます。n ≡ 0, 3 (mod 4) で周波数が 1 つ多いか少なくなります。1.44.4。) R の `cpgram()` と同等です。"
   },
   "croston#summary": {
     "hash": "6e0752a2f9f7",

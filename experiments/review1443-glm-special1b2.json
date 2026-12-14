@@ -1,0 +1,30 @@
+[
+ {
+  "id": "G1",
+  "file": "src/special/beta.ts",
+  "line": 113,
+  "severity": "high",
+  "summary": "lbeta returns NaN for any negative argument, but R's lbeta is defined (and behaves) as lgamma(a)+lgamma(b)-lgamma(a+b), which yields finite values (or ±Inf at poles) for negative arguments; the in-code comment \"As R: NaN for a negative argument\" is simply incorrect for lbeta (it is correct for beta, which does return NaN).",
+  "expected": "R documents lbeta(a,b) = lgamma(a)+lgamma(b)-lgamma(a+b), and R evaluates this for negative arguments: lbeta(-0.5, 2) = lgamma(-0.5)+lgamma(2)-lgamma(1.5) = log(4) = 1.3862943611198906, lbeta(-0.5, -0.5) = -Inf (lgamma(-1) = Inf), lbeta(-1, 4) = Inf. The library returns NaN for all of these, silently discarding the lgamma-sign machinery that the rest of the file (lbetaAsymp's sign handling) clearly supports.",
+  "repro": "return {\n  a: T.lbeta(-0.5, 2),      // library: NaN; R: 1.3862943611198906 (= log 4)\n  b: T.lbeta(-0.5, -0.5),   // library: NaN; R: -Inf\n  c: T.lbeta(-1, 4),        // library: NaN; R: Inf\n  ref: Math.log(4)\n};",
+  "r": "print(lbeta(-0.5, 2))     # 1.386294\nprint(lbeta(-0.5, -0.5))  # -Inf\nprint(lbeta(-1, 4))       # Inf",
+  "output": "{\"a\":\"NaN\",\"b\":\"NaN\",\"c\":\"NaN\",\"ref\":1.3862943611198906}\n",
+  "rOutput": "[1] NaN\n[1] NaN\n[1] NaN\n\n[stderr] Warning message:\nIn lbeta(-0.5, 2) : NaNs produced\nWarning message:\nIn lbeta(-0.5, -0.5) : NaNs produced\nWarning message:\nIn lbeta(-1, 4) : NaNs produced\n",
+  "verdict": "not_confirmed",
+  "reason": "R's own output shows lbeta(-0.5,2), lbeta(-0.5,-0.5) and lbeta(-1,4) all produce NaN (with 'NaNs produced' warnings), matching the library's NaN results, so the claim that R yields finite/Inf values does not hold."
+ },
+ {
+  "id": "G2",
+  "file": "src/special/beta.ts",
+  "line": 123,
+  "severity": "medium",
+  "summary": "lbeta returns +Infinity whenever a or b is 0, including the cases lbeta(0,0) and lbeta(0,Inf), where R's documented definition lgamma(a)+lgamma(b)-lgamma(a+b) gives NaN (Inf + Inf - Inf).",
+  "expected": "R's lbeta special-cases only the efficient a,b > 0 algorithm; for arguments involving a zero it follows the documented definition lbeta(a,b) = lgamma(a)+lgamma(b)-lgamma(a+b). With lgamma(0) = Inf this gives lbeta(0, b>0) = Inf (which the library gets right), but lbeta(0,0) = Inf+Inf-Inf = NaN and lbeta(0, Inf) = Inf+Inf-Inf = NaN. The library's blanket `a === 0 || b === 0 -> Infinity` returns Infinity for these two cases instead of NaN.",
+  "repro": "return {\n  a: T.lbeta(0, 0),        // library: Infinity; R: NaN\n  b: T.lbeta(0, Infinity), // library: Infinity; R: NaN\n  c: T.lbeta(0, 5)         // Infinity in both (correct)\n};",
+  "r": "print(lbeta(0, 0))        # NaN\nprint(lbeta(0, Inf))      # NaN\nprint(lbeta(0, 5))        # Inf",
+  "output": "{\"a\":\"Infinity\",\"b\":\"Infinity\",\"c\":\"Infinity\"}\n",
+  "rOutput": "[1] Inf\n[1] Inf\n[1] Inf\n",
+  "verdict": "not_confirmed",
+  "reason": "R's output shows lbeta(0,0) and lbeta(0,Inf) return Inf, matching the library's Infinity, so the claimed NaN behaviour is contradicted by the R output."
+ }
+]

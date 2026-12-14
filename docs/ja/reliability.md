@@ -173,13 +173,13 @@ R の列は R 4.6.2 の **既定の設定** (`nls` の相対の収束判定 1e-5
 | 分類 | 件数 |
 |---|---:|
 | 設計上の選択 | 626 |
-| R が失敗する入力 | 388 |
+| R が失敗する入力 | 389 |
 | R が不正確 | 223 |
-| R の誤り | 117 |
+| R の誤り | 118 |
 | R に合わせた | 49 |
 | 未対応 | 34 |
 | 注記 | 33 |
-| **全体** | 1470 |
+| **全体** | 1472 |
 <!-- /reliability:differences -->
 
 ## 公開した版で見つかった誤り
@@ -191,6 +191,14 @@ R の列は R 4.6.2 の **既定の設定** (`nls` の相対の収束判定 1e-5
 <!-- reliability:bugs -->
 | 番号 | 内容 | 重さ | 入った版 | 直した版 | 見つけ方 |
 |---|---|---|---|---|---|
+| GD2 | cpgram が R と同じく点の数が偶数のとき最後の点を落とし、n ≡ 3 (mod 4) で Fourier 周波数を落とし n ≡ 0 (mod 4) で Nyquist を残した。今は n が偶数のとき Nyquist だけを除く (ユーザーの決定、D1472) | 中 | 1.32.0 | 1.44.4 | 独立レビュー |
+| GD1 | 重みつきの supsmu が重みなしと同じ x の尺度の正規化をせず、x が 1e300 付近で単位の重みが答えを変えた (1 2 3 4 対 2.5) | 低 | 1.30.0 | 1.44.4 | 独立レビュー |
+| PN1 | 位置の引数の null が既定値になった (optionalArgs の cohenES("r", null)・glmResiduals(fit, null)、seq(null, 5) が 1:5) か、おかしな答えになった (null の horizon の predictAr・predictArima は予測 0 個、solve(a, null) は TypeError)。今はエラー | 中 | ? | 1.44.4 | 契約の試験 |
+| HL5 | 3 つの値の tukeySmooth の種類 "3" が端を残し、Tukey の端の規則を当てなかった (R の答えはデータの平行移動に従わない。ユーザーの決定で Tukey の規則、D1219) | 低 | 1.30.0 | 1.44.4 | 独立レビュー |
+| HL4 | naiveBayesPredict で newdata に当てはめの予測変数がないとき、R の警告なしに残りで予測した | 低 | 1.38.0 | 1.44.4 | 独立レビュー |
+| HL3 | 途中で目的関数が NaN になる nlminb が警告を出さず、線探索が失敗したのに X-convergence (convergence 0) と報告した。今は R と同じ警告 "NA/NaN function evaluation" と false convergence (8) | 中 | 1.31.0 | 1.44.4 | 独立レビュー |
+| HL2 | nd が階数より小さい caSummary が qlt と cor を保持した軸だけで割り、能動の点がすべて 1000 になった (R の全次元の要約では 832 など。nd を指定すると R は止まる) | 中 | 1.11.0 | 1.44.4 | 独立レビュー |
+| HL1 | constrOptim の value が par での f でなく、barrierValue を最後の内側の最小化の slack でなく終わりの slack で測っていた (R は value = f(par))。外側 1 回で 0.85010 のところ 0.85102 | 中 | 1.31.0 | 1.44.4 | 独立レビュー |
 | GL12 | 関数と選択肢の約 580 組で null の選択肢が既定値になった (契約の監査の性質 option-null で発見)。今は checkOptions でエラー (型が null を許すもの、関数が自分で扱うもの、分布の母数 (NaN) を除く) | 中 | 0.5.0 | 1.44.3 | 独立レビュー |
 | GL11 | (x, y) の形の `naiveBayes` が `naAction` を無視した (式の形だけ効いた)。nd を超える dim の `caCoord` が残した次元の外を読んだ (R は subscript out of bounds)。prob も渡した `distSummary("nbinom")` が黙って mu を使った (GLM-5.3 Flash が発見、Claude が点検) | 中 | 1.20.0 | 1.44.3 | 独立レビュー |
 | GL10 | 二項の極限の `dhyper` が台の外の x (x > m) に小さな正の密度 (1e-89) を返した。正しくは 0 (GLM-5.3 Flash が発見、Claude が点検) | 高 | 0.5.0 | 1.44.3 | 独立レビュー |

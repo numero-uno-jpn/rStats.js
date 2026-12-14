@@ -1,0 +1,16 @@
+[
+ {
+  "id": "H1",
+  "file": "src/special/gamma.ts",
+  "line": 87,
+  "severity": "low",
+  "summary": "For x < -181.6 whose fractional part is tiny (just off a negative-integer pole), gamma() returns -0 instead of the correct subnormal value, contradicting the library's own lgamma() for the same argument.",
+  "expected": "Gamma(-q) = -pi/(sin(pi*q)*Gamma(q+1)); for q slightly above an integer n the factor |sin(pi*(q-n))| is of order q*(q-n), which can keep |Gamma(-q)| a representable subnormal even far beyond q = 177.5 (e.g. q = 182 + 2^-40 gives |Gamma| ~ 1.3e-322). The code takes the overflow-fallback path (stirf(q) = Infinity, then stirf(q-10) = Infinity for q > 181.62) and returns signed 0, although the value is still representable; it should keep dividing down (e.g. shift by more than 10, or compute from lgamma) while the result is subnormal rather than zero. The library's own lgamma of the same argument is correct (-740.9...), so gamma(x) and sign*exp(lgamma(x)) disagree.",
+  "repro": "const x = -(182 + 2 ** -40);\nconst g = T.gamma(x);\nconst lg = T.lgamma(x);\nreturn { gamma: g, lgamma: lg, expLgamma: Math.exp(lg), consistent: g === Math.exp(lg) };",
+  "r": "x <- -(182 + 2^-40)\ncat(\"gamma:\", print(x, digits=22), \"\\n\")\ncat(\"gamma(x) =\", gamma(x), \"\\n\")\ncat(\"lgamma(x) =\", lgamma(x), \"\\n\")\ncat(\"exp(lgamma(x)) =\", exp(lgamma(x)), \"\\n\")",
+  "output": "{\"gamma\":0,\"lgamma\":-740.9247295773239,\"expLgamma\":1.7e-322,\"consistent\":false}\n",
+  "rOutput": "[1] -182.0000000000009094947\ngamma: -182 \ngamma(x) = 0 \nlgamma(x) = -740.9247 \nexp(lgamma(x)) = 1.679823e-322 \n\n[stderr] Warning message:\nIn cat(\"lgamma(x) =\", lgamma(x), \"\\n\") :\n  full precision may not have been achieved in 'lgamma'\nWarning message:\nIn cat(\"exp(lgamma(x)) =\", exp(lgamma(x)), \"\\n\") :\n  full precision may not have been achieved in 'lgamma'\n",
+  "verdict": "not_confirmed",
+  "reason": "The library returns 0 for gamma(-182 - 2^-40), and R's own gamma() also returns 0 for the same argument, so the library matches R. The claimed subnormal value only comes from exp(lgamma(x)), which R flags as not full precision; the disagreement with lgamma does not establish wrong behaviour since R behaves identically."
+ }
+]

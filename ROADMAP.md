@@ -29,6 +29,10 @@ against R and are not a priority.
 
 ## Status
 
+1.44.4: a debugging release (no new functions): the findings held over from 1.44.3 settled with designed R probes, the
+special functions and the rest of the time series reviewed by GLM-5.3 Flash in smaller parts, and a null positional
+argument now an error as a null option; cpgram leaves out only the Nyquist ordinate (D1472). experiments/review1444-log.md.
+
 1.44.3: a debugging release (no new functions): independent reviews of the CSV readers, the mixed models, the regression
 models, the meta-analysis and every hypothesis test, GLM-5.3 Flash's reviews of the remaining areas checked by Claude, and
 the contract audit's option-null; about 150 faults fixed, and an option given as null is now R's NA and an error (a

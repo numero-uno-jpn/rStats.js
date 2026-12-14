@@ -347,8 +347,8 @@ export interface CpgramResult {
  * The cumulative periodogram of a series and the 95% Kolmogorov-Smirnov band of a white noise, as R's `cpgram()` draws
  * them (the numbers; nothing is drawn). Missing values are dropped, the series demeaned and tapered; the
  * periodogram at the Fourier frequencies 0..n %/% 2, the Nyquist frequency left out when n is even; the band 1.358 /
- * (sqrt(m) + 0.12 + 0.11 / sqrt(m)) for m the number of frequencies less 1. Equivalent to R's `cpgram()`, except that
- * R drops the last frequency when their count is even (one frequency more or fewer for n = 0, 3 mod 4; 1.44.4).
+ * (sqrt(m) + 0.12 + 0.11 / sqrt(m)) for m the number of frequencies less 1. (R drops the last frequency when their count
+ * is even: one frequency more or fewer for n = 0, 3 mod 4; 1.44.4.) Equivalent to R's `cpgram()`.
  *
  * @example
  * ```ts
