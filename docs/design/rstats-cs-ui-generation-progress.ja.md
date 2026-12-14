@@ -434,3 +434,16 @@ From successful UI workflow `49307341220` after no-input classification, unknown
 - Sample app imports `mean`, `tTest`, UI helpers, and UI types exclusively through the public package subpaths (`/descriptive`, `/tests`, `/ui`), not internal `src` or `dist` paths. This makes the example a direct demonstration of the supported consumer API (commit `e728f9c`).
 
 - Sample manifest loading now uses the package data export path `dist/ui-api-metadata.json` rather than the internal generated spec path. `example:ui` runs the package metadata copy step before building the sample, so the demo exercises the same JSON export shipped to consumers (commits `0598f14`, `2baf690`, `0ea53f4`).
+
+
+## 2026-12-14 — public-subpath sample verified
+
+- UI workflow `49308185694` completed successfully after the sample switched to public package subpaths and the package-exported metadata JSON:
+  - TypeScript typecheck: success
+  - UI runtime tests: success (19 tests)
+  - metadata generation / both JSON Schema validations / gap report: success
+  - npm pack dry-run: success
+  - sample TypeScript typecheck: success
+  - sample browser bundle build: success
+  - artifact upload: success
+- The sample now consumes `@numero-uno-jpn/rstats/descriptive`, `/tests`, `/ui`, and the packaged `dist/ui-api-metadata.json` data export. This validates the consumer-facing import surface at build time.
