@@ -22,9 +22,9 @@ import {
 describe("sample UI matrix adapter factory", () => {
   it("requires exactly the registered function paths and valid defaults", () => {
     expect(() => createAnalysisMatrixAdapters("princomp", {})).toThrow(/default matrix is required/);
-    expect(() => createAnalysisMatrixAdapters("princomp", { x: [[1]], extra: [[2]] })).toThrow(/No matrix adapter path/);
-    expect(() => createAnalysisMatrixAdapters("princomp", { x: [[1], [2, 3]] })).toThrow(/同じ列数/);
-    expect(() => createAnalysisMatrixAdapters("princomp", { x: [[1, Number.POSITIVE_INFINITY]] })).toThrow(/有限な数値/);
+    expect(() => createAnalysisMatrixAdapters("princomp", { x: [[1]], covmat: [[1]], extra: [[2]] })).toThrow(/No matrix adapter path/);
+    expect(() => createAnalysisMatrixAdapters("princomp", { x: [[1], [2, 3]], covmat: [[1]] })).toThrow(/同じ列数/);
+    expect(() => createAnalysisMatrixAdapters("princomp", { x: [[1, Number.POSITIVE_INFINITY]], covmat: [[1]] })).toThrow(/有限な数値/);
     expect(() => createAnalysisMatrixAdapters("unknown" as never, { x: [[1]] })).toThrow(/Unknown analysis matrix function/);
     expect(() => matrixInputAdapter([[Number.NaN]])).toThrow(/有限な数値/);
     expect(() => createAnalysisMatrixAdapters("mvrnorm", { Sigma: [[1]] })).not.toThrow();
@@ -45,7 +45,10 @@ describe("sample UI matrix adapter factory", () => {
       ["varimax", "x"],
     ] as const;
     for (const [functionName, path] of cases) {
-      expect(createAnalysisMatrixAdapters(functionName, { [path]: [[1]] })).toHaveProperty("matrix-picker");
+      const defaults = functionName === "princomp"
+        ? { [path]: [[1]], covmat: [[1]] }
+        : { [path]: [[1]] };
+      expect(createAnalysisMatrixAdapters(functionName, defaults)).toHaveProperty("matrix-picker");
     }
   });
 });
@@ -372,7 +375,10 @@ describe("sample UI analysis matrix adapter dispatch", () => {
     for (const [functionName, path] of cases) {
       const initial = [[1, 0], [0, 1]];
       const edited = [[2, 0.25], [0.25, 3]];
-      const adapter = createAnalysisMatrixAdapters(functionName, { [path]: initial })["matrix-picker"]!;
+      const defaults = functionName === "princomp"
+        ? { [path]: initial, covmat: [[1]] }
+        : { [path]: initial };
+      const adapter = createAnalysisMatrixAdapters(functionName, defaults)["matrix-picker"]!;
       const textarea = {
         rows: 0,
         disabled: false,
