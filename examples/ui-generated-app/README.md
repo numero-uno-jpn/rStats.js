@@ -5,12 +5,12 @@
 - `mean`: built-in numeric-vector input
 - `tTest`: アプリ側の `data-frame-picker` adapter で DataFrame を選択
 - `lmer`: DataFrame adapter で反復測定データを選び、混合モデル fit を作成
-- `emmeans`: kind-filtered `model-result-picker` で元の lmer fit object を選び、推定周辺平均を計算
+- `emmeans`: `model-registry.ts` の kind registry を通じ、元の lmer fit object を選び、推定周辺平均を計算
 - `princomp` / `varimax`: 同じ `matrix-picker` adapter で観測データ行列と矩形の因子負荷量行列を入力
 - `princompPredict`: `model-result-picker` adapter で直前に作成した PCA fit を選び、別の数値行列を渡す
-- `record-input`: JSON-compatible object を検査して渡す再利用可能な adapter helper も含む
+- `record-input`: `record-adapters.ts` に汎用 JSON record と、数値 map / 文字列ペア map / callback registry / named matrix / time-operation registry の専用 adapter factory を用意
 
-matrix adapter は JSON を解析し、空行列・不揃いの行・非数値・非有限値を拒否してから数値行列を渡します。record adapter は JSON object のみを受け付け、null / 配列 / scalar を拒否します。vector-or-matrix adapter は有限な数値ベクトルも受け付け、API が許す両方の形を保持します。model-result adapter も UI 用 ID ではなく、選択した `PrincompResult` オブジェクト本体を渡します。
+matrix adapter は JSON を解析し、空行列・不揃いの行・非数値・非有限値を拒否してから数値行列を渡します。record adapter は JSON object のみを受け付け、null / 配列 / scalar を拒否します。vector-or-matrix adapter は有限な数値ベクトルも受け付け、API が許す両方の形を保持します。model-result adapter も UI 用 ID ではなく、選択した fit object 本体を渡します。`model-registry.ts` は emmeans の fit kind（lm / aov / glm / manova / lmer / glmer / clm / clmm / polr / coxph / coxme）と emmprep / EmmGrid の結果 kind を登録できる app-side registry です。実際に利用可能な候補はアプリが生成・保持した object だけです。
 
 ## 起動方法
 
@@ -35,3 +35,17 @@ python -m http.server 8000
 6. DataFrame / matrix / model-result のアプリ固有 adapter が、UI 選択値ではなく実際の関数入力オブジェクトを渡す。
 
 これは vanilla DOM のサンプルです。データ管理、adapter、エラー表示、結果表示、テーマ、状態管理はアプリ側で拡張できます。
+
+
+## record-input の用途別 adapter
+
+`record-adapters.ts` は次の専用 factory を提供します。
+
+- `groupingLabelsAdapter`: `aggregate.by` の名前付き grouping map。意味を推測せず、object を argument builder に渡します。
+- `numericRecordAdapter()`: `distSummary.params`、`mediate.options.covariates`、`nls.options.start` の有限数値 map。
+- `stringPairRecordAdapter`: `btm.options.contestCovariates` の名前付き文字列ペア。
+- `namesTransformAdapter(callbacks)`: `pivotLonger.options.namesTransform` の callback ID を、アプリ側に登録した関数本体へ解決します。JSON に関数を保存しません。
+- `namedMatrixRecordAdapter`: `rmaMv.options.R` の names / values 形式の名前付き正方数値行列 map。
+- `timeOperationRegistryAdapter(operations)`: `tmerge.options.ops` の操作 ID を、アプリ側に登録した operation value へ解決します。
+
+これらは入力形式の adapter であり、関数固有の統計的制約や operation の意味を再実装しません。最終的な引数 shape は通常の argument builder と既存 API が検査します。callback / operation の registry value は JSON 化せず、元の関数・object を保持します。
