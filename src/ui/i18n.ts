@@ -11,6 +11,40 @@ export interface UiLocalizationCatalog {
   readonly requiredMessageIds?: readonly string[];
 }
 
+
+export type UiMessageField = "label" | "help" | "description";
+
+function encodeMessageIdPart(value: string): string {
+  return encodeURIComponent(value);
+}
+
+/** Creates a stable message ID for one control field, independent of translated text. */
+export function createUiControlMessageId(
+  functionId: string,
+  overloadId: string,
+  path: string,
+  field: UiMessageField,
+): string {
+  if (![functionId, overloadId, path].every((value) => value.trim())) {
+    throw new TypeError("functionId, overloadId, and path must be non-empty.");
+  }
+  return ["rstats-ui", functionId, overloadId, path, field].map(encodeMessageIdPart).join(":");
+}
+
+/** Creates a stable, type-aware message ID for one option value's label or help. */
+export function createUiChoiceMessageId(
+  functionId: string,
+  overloadId: string,
+  path: string,
+  value: string | number | boolean | null,
+  field: "label" | "help",
+): string {
+  const valueType = value === null ? "null" : typeof value;
+  const identity = valueType + ":" + JSON.stringify(value);
+  return ["rstats-ui", functionId, overloadId, path, "choice", identity, field]
+    .map(encodeMessageIdPart).join(":");
+}
+
 export type UiMessageParams = Readonly<Record<string, string | number | boolean>>;
 
 /** Applications can inject an ICU MessageFormat implementation without adding it to rStats.js core. */
