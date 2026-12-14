@@ -241,3 +241,15 @@ sample の `record-adapters.ts` は、record を単一の汎用 JSON editor に�
 | `tmerge.options.ops` | `timeOperationRegistryAdapter(operations)` | operation ID をアプリ側 registry の value へ解決 |
 
 callback と operation は JSON 化できないため、UI では registry key を編集し、adapter が元の関数・object に戻します。登録されていない ID は拒否します。各 adapter は入力形式を検査するもので、関数固有の統計的制約を代替しません。最終的な shape check は `buildFunctionArguments` / `invokeUiFunction` と既存 API に委ねます。
+
+
+matrix control を関数単位で結び付ける場合は、sample の `createAnalysisMatrixAdapters` を利用できます。
+
+```ts
+const adapters = createAnalysisMatrixAdapters("mvrnorm", {
+  sigma: covarianceMatrix,
+});
+const form = renderUiForm(definition, { values, adapters, onChange });
+```
+
+関数名ごとの許可 path と初期行列を渡すため、誤った path に同じ matrix adapter を誤接続した場合は明示的に失敗します。adapter は有限値・矩形性を検査しますが、共分散行列の対称性・正定値性など関数固有の条件は既存 API に委譲します。
