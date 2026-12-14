@@ -161,9 +161,9 @@ consumer は manifest の `formatVersion` を確認し、未知の widget は安
 
 `examples/ui-generated-app/` には、行列入力と解析結果の再利用を示す例もあります。
 
-- `princomp` の `matrix-picker` に JSON 数値行列を編集する adapter を接続します。adapter は空行列、行ごとの列数不一致、数値以外、NaN / Infinity を拒否し、検証済みの `number[][]` を control value として渡します。
+- `princomp` の `matrix-picker` に JSON 数値行列を編集する adapter を接続します。adapter は空行列、行ごとの列数不一致、数値以外、NaN / Infinity を拒否し、検証済みの `number[][]` を control value として渡します。`vector-or-matrix-picker` はさらに有限な `number[]` も受け付け、入力がベクトルか行列かを変換せず保持します。
 - `princompPredict` の `model-result-picker` には、アプリが保持する PCA fit の候補を表示します。選択時には UI 用 ID ではなく `PrincompResult` オブジェクト本体を `onChange` に渡します。
-- 新しい観測値も matrix adapter を通し、既存の `princompPredict` に渡します。
+- 新しい観測値は vector-or-matrix adapter を通し、`number[]` / `number[][]` のどちらも既存の `princompPredict` に渡せます。
 
 model-result はアプリの状態管理に属するため、rStats.js は fit の保存場所や識別子を決めません。アプリ側が型の合う結果オブジェクトを保持し、対象関数が要求する値を adapter から返してください。
 
