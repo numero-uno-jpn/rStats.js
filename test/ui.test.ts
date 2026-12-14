@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { buildFunctionArguments, listUiFunctions, resolveUiDefinition } from "../src/ui/index.js";
+import { buildFunctionArguments, evaluateUiCondition, listUiFunctions, resolveUiDefinition } from "../src/ui/index.js";
 import type { UiMetadataManifest, UiTypeShape } from "../src/ui/index.js";
 
 const numberShape: UiTypeShape = { kind: "number", text: "number" };
@@ -135,6 +135,25 @@ describe("framework-neutral UI metadata", () => {
     if (!invalidChoice.ok) {
       expect(invalidChoice.errors.some((error) => error.path === "options.alternative" && error.code === "choice")).toBe(true);
     }
+  });
+
+
+  it("evaluates declarative UI conditions without executing JavaScript", () => {
+    expect(evaluateUiCondition("overload == formula", {
+      overload: "formula",
+      literals: ["formula", "matrix"],
+    })).toBe(true);
+    expect(evaluateUiCondition("not (options.paired == false or overload == matrix)", {
+      overload: "formula",
+      values: { options: { paired: true } },
+      literals: ["matrix"],
+    })).toBe(true);
+    expect(evaluateUiCondition("options.paired == true and overload != matrix", {
+      overload: "formula",
+      values: { options: { paired: true } },
+      literals: ["matrix"],
+    })).toBe(true);
+    expect(() => evaluateUiCondition("window.alert(1)", { overload: "formula" })).toThrow();
   });
 
   it("requires an overload selection when a function has multiple overloads", () => {
