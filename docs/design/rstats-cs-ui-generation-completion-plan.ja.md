@@ -528,3 +528,6 @@ UI 生成対象外の低水準関数や開発者向け内部関数を、UI 対�
 - `model-result-picker` は fit kind をフィルタし、lmer consumer には lmer fit のみを、PCA predictor には princomp fit のみを提示する。
 - fit object の内部状態を保持するため、model-result adapter は JSON 化や clone をせず同一 object reference を返す。
 - 全 emmeans 対応 fit type の登録は引き続き拡張候補。compile / test / browser run は未実施。
+
+
+- UI integration test に lmer fit → emmeans の呼び出しを追加し、生成 UI argument builder を通す経路と直接呼び出しを比較する test case を用意した。実行検証は未実施。
