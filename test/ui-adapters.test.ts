@@ -4,6 +4,22 @@ import {
   EMMEANS_MODEL_RESULT_KINDS,
 } from "../examples/ui-generated-app/model-registry.js";
 
+
+describe("sample UI record registry adapters", () => {
+  it("rejects ambiguous callback identities and invalid callback entries", () => {
+    const callback = (value: string) => value;
+    expect(() => namesTransformAdapter({ first: callback, second: callback })).toThrow(/exactly one registry ID/);
+    expect(() => namesTransformAdapter({ invalid: 1 as never })).toThrow(/must be functions/);
+    expect(() => namesTransformAdapter({ " ": callback })).toThrow(/must not be empty/);
+  });
+
+  it("rejects ambiguous operation identities and empty IDs", () => {
+    const operation = {};
+    expect(() => timeOperationRegistryAdapter({ first: operation, second: operation })).toThrow(/exactly one registry ID/);
+    expect(() => timeOperationRegistryAdapter({ " ": {} })).toThrow(/must not be empty/);
+  });
+});
+
 describe("sample UI model-result registry", () => {
   it("retains the exact fit object while protecting registry descriptors", () => {
     const registry = createModelResultRegistry();
