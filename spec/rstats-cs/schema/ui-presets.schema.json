@@ -23,6 +23,17 @@
         "enum": ["analysis", "support", "developer", "unclassified"]
       }
     },
+    "controlExclusions": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 },
+          "uniqueItems": true
+        }
+      }
+    },
     "typeAliases": {
       "type": "object",
       "minProperties": 0,
