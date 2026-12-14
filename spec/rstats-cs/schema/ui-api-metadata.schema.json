@@ -6,6 +6,7 @@
   "additionalProperties": false,
   "required": [
     "formatVersion",
+    "package",
     "generatedFrom",
     "purpose",
     "limitations",
@@ -15,6 +16,15 @@
   "properties": {
     "formatVersion": {
       "const": "0.1.0"
+    },
+    "package": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "version"],
+      "properties": {
+        "name": { "type": "string", "minLength": 1 },
+        "version": { "type": "string", "minLength": 1 }
+      }
     },
     "generatedFrom": {
       "type": "array",
