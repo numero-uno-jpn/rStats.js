@@ -246,6 +246,8 @@ callback と operation は JSON 化できないため、UI では registry key �
 matrix control を関数単位で結び付ける場合は、sample の `createAnalysisMatrixAdapters` を利用できます。
 
 ```ts
+import { createAnalysisMatrixAdapters } from "../examples/ui-generated-app/matrix-adapters.js";
+
 const adapters = createAnalysisMatrixAdapters("mvrnorm", {
   Sigma: covarianceMatrix,
 });
@@ -258,6 +260,8 @@ const form = renderUiForm(definition, { values, adapters, onChange });
 用途が決まっている record control は、関数名から adapter map を選べます。
 
 ```ts
+import { createRecordInputAdapters } from "../examples/ui-generated-app/record-adapters.js";
+
 const adapters = createRecordInputAdapters("rmaMv");
 const form = renderUiForm(definition, { values, adapters, onChange });
 ```
