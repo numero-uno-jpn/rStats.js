@@ -200,6 +200,9 @@ UI metadata manifest に、関数、overload、parameter、再帰型構造、con
 - commit: `c2e0fba`.
 - さらに `glm` の `family` union metadata fixture を文字列 family / object family spec の両方を表現する形に拡張。nested `family: { family: "binomial", link: "probit" }` を validation / argument builder / 実関数呼び出しまで通し、直接呼び出しと比較するテストを追加。widget は select 固定から union-input に変更し、JSON object 形式の family spec を表現可能にした。
 - GLM nested family spec test commit: `6d4eb42`.
+- push-triggered workflow run `49301197235` (commit `b7da7eb`) failed at TypeScript typecheck before tests / metadata generation. The diagnostic was limited to the new GLM family-spec test: TypeScript widened the `family` and `link` literals to `string`, so the direct `glm` overload call did not match `GlmFamilySpec`.
+- Fixed the test fixture with an `as const` literal annotation in commit `45bab48`. This addresses the reported type mismatch; the follow-up push workflow result remains to be checked.
+
 
 ## 2026-12-14 — UI metadata gap report / CI artifact
 
