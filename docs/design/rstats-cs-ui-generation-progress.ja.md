@@ -733,3 +733,24 @@ No changes were made to `main`; no merge or pull request was created. Stop point
 - 別関数の path を誤接続した場合に widget 作成前に拒否されることも test case 化。
 - これは adapter dispatch contract のテスト記述であり、10個の統計関数そのものの invocation や browser interaction ではない。
 - commit: `29562ff`。Vitest / typecheck は未実施。
+
+
+## 2026-12-15 — handoff checkpoint
+
+作業ブランチ上で以下を追加済み（この checkpoint 時点で実行検証は未実施）:
+
+- record adapter の値変換・入力拒否・registry object identity・prototype-like key の test cases。
+- time-operation adapter の reverse-map を null-prototype に統一。
+- emmeans family の consumer-specific kind allowlists と集合テスト。
+- analysis matrix adapter 10関数すべての path dispatch / default / edited-value regression cases。
+- 計画書・sample README・この progress log に設計境界と未検証範囲を記録。
+
+次に再開する順序:
+
+1. generator の実行環境が利用可能になった時点で `npm run spec:ui-gaps` を実行し、manifest / gap report を再生成。union widget 推定変更後の数値を旧 artifact と比較して triage を更新する（現時点では未生成）。
+2. consumer-specific allowlists を sample UI の emmeans family picker に接続する例を追加し、consumer ごとの実際の invocation は実行検証時に確認する。
+3. matrix adapter は全10関数の widget dispatch test を追加済み。sample の statistical invocation は princomp / varimax のままなので、残り8関数の end-to-end 例は必要性と実装コストを見て追加する。
+4. 主要 analysis controls の label / help metadata を、型・TSDoc・既存契約で意味が確定する範囲だけ補う。context-dependent な記号を固定訳しない。
+5. TypeScript compile / Vitest / schema validation / browser interaction / CI は、実行を再開する明示的な段階まで成功扱いにしない。
+
+main への統合、merge、PR 作成は行わない。
