@@ -1,0 +1,369 @@
+{
+  "formatVersion": "0.1.0",
+  "function": {
+    "id": "rstats.hypothesis.ks-test",
+    "name": "ksTest",
+    "area": "hypothesis-tests"
+  },
+  "contract": {
+    "overloads": [
+      {
+        "id": "sample-and-cdf-or-sample",
+        "description": "One-sample test against a CDF or two-sample test against another numeric sample.",
+        "arguments": [
+          {
+            "id": "x",
+            "position": 1,
+            "type": "numeric-vector",
+            "required": true,
+            "description": "First sample; NaN values are dropped."
+          },
+          {
+            "id": "y",
+            "position": 2,
+            "type": "sample-or-cdf",
+            "required": true,
+            "description": "A continuous cumulative distribution function or a second sample."
+          },
+          {
+            "id": "options",
+            "position": 3,
+            "type": "ks-test-options",
+            "required": false,
+            "default": {},
+            "description": "Alternative, exactness, and formula missing-row handling.",
+            "options": [
+              {
+                "id": "naAction",
+                "type": "string",
+                "required": false,
+                "default": "omit",
+                "acceptedValues": [
+                  "omit",
+                  "fail"
+                ],
+                "description": "Formula-form action for rows with missing formula variables."
+              },
+              {
+                "id": "alternative",
+                "type": "string",
+                "required": false,
+                "default": "two.sided",
+                "acceptedValues": [
+                  "two.sided",
+                  "less",
+                  "greater",
+                  "two",
+                  "l",
+                  "g"
+                ],
+                "acceptsUnambiguousAbbreviations": true,
+                "description": "Alternative hypothesis; one-sided alternatives compare empirical CDF direction."
+              },
+              {
+                "id": "exact",
+                "type": "boolean",
+                "required": false,
+                "description": "Request exact p-value; omission selects exactness according to sample size and ties."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "formula-data-frame",
+        "description": "Two-sample Kolmogorov-Smirnov test from a two-level formula and data frame.",
+        "arguments": [
+          {
+            "id": "formula",
+            "position": 1,
+            "type": "formula",
+            "required": true,
+            "description": "Formula of the form y ~ g, where g has exactly two levels."
+          },
+          {
+            "id": "data",
+            "position": 2,
+            "type": "data-frame",
+            "required": true,
+            "description": "Column-oriented data frame containing the response and grouping variables."
+          },
+          {
+            "id": "options",
+            "position": 3,
+            "type": "ks-test-options",
+            "required": false,
+            "default": {},
+            "description": "Alternative, exactness, and missing-row handling.",
+            "options": [
+              {
+                "id": "naAction",
+                "type": "string",
+                "required": false,
+                "default": "omit",
+                "acceptedValues": [
+                  "omit",
+                  "fail"
+                ],
+                "description": "Action for rows with missing formula variables."
+              },
+              {
+                "id": "alternative",
+                "type": "string",
+                "required": false,
+                "default": "two.sided",
+                "acceptedValues": [
+                  "two.sided",
+                  "less",
+                  "greater",
+                  "two",
+                  "l",
+                  "g"
+                ],
+                "acceptsUnambiguousAbbreviations": true,
+                "description": "Alternative hypothesis."
+              },
+              {
+                "id": "exact",
+                "type": "boolean",
+                "required": false,
+                "description": "Request exact p-value; omission selects exactness according to sample sizes and ties."
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "semantics": {
+    "summary": "Performs one-sample or two-sample Kolmogorov-Smirnov tests for equality of continuous distributions.",
+    "details": [
+      "In the one-sample form, x is compared with the continuous CDF supplied as y(q). In the two-sample form, x and y are compared through their empirical distribution functions.",
+      "The statistic is the maximum absolute CDF difference for a two-sided test, or the appropriate positive/negative supremum for a one-sided test. The result statisticName is D, D+, or D- according to the selected alternative.",
+      "alternative defaults to two.sided. less describes the CDF of x lying below the null CDF or that of y; greater describes it lying above.",
+      "Exact one-sample p-values are selected by default for fewer than 100 observations without ties. Exact two-sample p-values are selected by default when m × n < 10000. Otherwise asymptotic p-values are used.",
+      "An explicit exact:true requests exact computation; the one-sample two-sided algorithm may raise a RangeError when its matrix-work estimate exceeds the implementation limit.",
+      "NaN observations are dropped. One-sample ties produce a warning. Two-sample ties produce a warning when an asymptotic p-value is used.",
+      "The formula overload accepts y ~ g with exactly two levels; the first sorted group level is x. naAction defaults to omit and may be set to fail.",
+      "The result alternative field is a human-readable description, not the normalized option token; exact reports whether the returned p-value was exact."
+    ],
+    "statisticalNotes": [
+      "The classical Kolmogorov-Smirnov null distribution assumes continuous distributions; ties invalidate the exact continuous-null calibration.",
+      "The supplied CDF should be continuous, non-decreasing, and return probabilities in [0,1]."
+    ]
+  },
+  "result": {
+    "type": "ks-test-result",
+    "fields": [
+      {
+        "id": "method",
+        "type": "string",
+        "required": true,
+        "description": "Test method."
+      },
+      {
+        "id": "statistic",
+        "type": "number",
+        "required": true,
+        "description": "Kolmogorov-Smirnov statistic."
+      },
+      {
+        "id": "statisticName",
+        "type": "string",
+        "required": true,
+        "description": "D, D+, or D-."
+      },
+      {
+        "id": "parameter",
+        "type": "number",
+        "required": false,
+        "description": "Optional HTest parameter field."
+      },
+      {
+        "id": "parameterName",
+        "type": "string",
+        "required": false,
+        "description": "Optional HTest parameter label."
+      },
+      {
+        "id": "pValue",
+        "type": "number",
+        "required": true,
+        "description": "P-value."
+      },
+      {
+        "id": "confInt",
+        "type": "number-pair",
+        "required": false,
+        "description": "Optional inherited HTest interval field."
+      },
+      {
+        "id": "confLevel",
+        "type": "number",
+        "required": false,
+        "description": "Optional inherited HTest confidence level."
+      },
+      {
+        "id": "estimate",
+        "type": "number-or-numeric-vector",
+        "required": false,
+        "description": "Optional inherited HTest estimate field."
+      },
+      {
+        "id": "estimateNames",
+        "type": "string-or-string-vector",
+        "required": false,
+        "description": "Optional inherited HTest estimate label."
+      },
+      {
+        "id": "nullValue",
+        "type": "number",
+        "required": false,
+        "description": "Optional inherited HTest null value."
+      },
+      {
+        "id": "nullValueName",
+        "type": "string",
+        "required": false,
+        "description": "Optional inherited HTest null-value label."
+      },
+      {
+        "id": "warnings",
+        "type": "string-vector",
+        "required": true,
+        "description": "Warnings generated by the test."
+      },
+      {
+        "id": "alternative",
+        "type": "string",
+        "required": true,
+        "description": "Human-readable alternative hypothesis."
+      },
+      {
+        "id": "exact",
+        "type": "boolean",
+        "required": true,
+        "description": "Whether the p-value was exact."
+      }
+    ]
+  },
+  "errors": {
+    "conditions": [
+      {
+        "when": "the supplied CDF returns values outside [0,1] or invalid non-monotone probabilities",
+        "message": "A RangeError is raised.",
+        "kind": "RangeError"
+      },
+      {
+        "when": "the one-sample exact algorithm exceeds its work limit",
+        "message": "A RangeError is raised.",
+        "kind": "RangeError"
+      },
+      {
+        "when": "formula does not identify exactly two groups",
+        "message": "A formula validation error is raised.",
+        "kind": "Error"
+      },
+      {
+        "when": "naAction is not omit or fail",
+        "message": "A RangeError is raised.",
+        "kind": "RangeError"
+      },
+      {
+        "when": "options contains an unknown key",
+        "message": "An unknown-option TypeError is raised.",
+        "kind": "TypeError"
+      }
+    ],
+    "warnings": [
+      {
+        "when": "one-sample data contain ties",
+        "message": "A warning states that ties should not be present for the one-sample KS test."
+      },
+      {
+        "when": "two-sample data contain ties and the p-value is asymptotic",
+        "message": "A warning states that the p-value is approximate in the presence of ties."
+      }
+    ]
+  },
+  "interface": {
+    "controls": [
+      {
+        "argument": "x",
+        "widget": "numeric-vector-input",
+        "label": "First sample",
+        "order": 1
+      },
+      {
+        "argument": "y",
+        "widget": "numeric-vector-or-cdf-input",
+        "label": "CDF or second sample",
+        "order": 2
+      },
+      {
+        "argument": "formula",
+        "widget": "formula-input",
+        "label": "Formula",
+        "group": "formula-overload",
+        "order": 3
+      },
+      {
+        "argument": "data",
+        "widget": "data-frame-input",
+        "label": "Data frame",
+        "group": "formula-overload",
+        "order": 4
+      },
+      {
+        "argument": "options.alternative",
+        "widget": "select",
+        "label": "Alternative",
+        "options": [
+          "two.sided",
+          "less",
+          "greater",
+          "two",
+          "l",
+          "g"
+        ],
+        "order": 5
+      },
+      {
+        "argument": "options.exact",
+        "widget": "checkbox",
+        "label": "Exact p-value",
+        "order": 6
+      },
+      {
+        "argument": "options.naAction",
+        "widget": "select",
+        "label": "Missing-row action",
+        "options": [
+          "omit",
+          "fail"
+        ],
+        "group": "formula-overload",
+        "order": 7
+      }
+    ]
+  },
+  "implementations": {
+    "typescript": {
+      "status": "implemented",
+      "symbol": "ksTest",
+      "source": "src/htest/ksTest.ts"
+    }
+  },
+  "verification": {
+    "tests": [
+      "test/htest-core/kolmogorov.test.ts",
+      "test/htest-core/smirnov.test.ts",
+      "test/fuzz135-htest.test.ts"
+    ],
+    "fixtures": [
+      "test/fixtures/ksTest.json",
+      "test/fixtures/htest_ksTest.scipy.json"
+    ],
+    "oracle": []
+  }
+}
