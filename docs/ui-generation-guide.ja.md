@@ -197,6 +197,6 @@ sample app の `createValuePickerAdapter` は、`id` と表示 label から候�
 
 ### emmeans の fit kind registry
 
-sample app では `lmer` で作成した fit object を `kind: "lmer"` として registry に保持し、`emmeans` adapter は許可 kind `["lmer"]` だけを選択肢にします。PCA predictor の registry は `["princomp"]` です。異なる fit type を同じ picker に混在させず、consumer ごとに許可する kind を明示してください。
+sample app では `lmer` で作成した fit object を `kind: "lmer"` として registry に保持し、`emmeans` adapter は許可 kind `["lmer"]` だけを選択肢にします。UI integration test にも lmer → emmeans の invocation 比較を追加しました（未実行）。PCA predictor の registry は `["princomp"]` です。異なる fit type を同じ picker に混在させず、consumer ごとに許可する kind を明示してください。
 
 lmer の fit は内部状態を持つため、adapter は JSON 化・structured clone した値ではなく、元の fit object をそのまま渡します。これにより fit の内部情報を失わず後続解析へ接続できます。
