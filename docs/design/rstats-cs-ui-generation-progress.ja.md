@@ -217,6 +217,8 @@ UI metadata manifest に、関数、overload、parameter、再帰型構造、con
 - `4425519` manifest summary schema
 - `ca53445` format specification
 - `6e54ab6` developer guide
+- `c01b387` deterministic function ID stability note
+- `ed5f2db` override ID guidance
 
 ## 2026-12-14 — manifest identity / compatibility
 
