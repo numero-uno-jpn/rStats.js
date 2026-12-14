@@ -147,3 +147,128 @@ describe("sample UI model-result registry", () => {
     expect(registry.list().map((entry) => entry.kind)).toEqual([...EMMEANS_MODEL_RESULT_KINDS]);
   });
 });
+
+
+describe("sample UI record adapter value contracts", () => {
+  function runAdapter(
+    adapter: import("../src/ui/domRenderer.js").UiWidgetAdapter,
+    source: string,
+    initialValue: unknown = {},
+  ): { value: unknown; validity: string; displayed: string } {
+    let changed: unknown = Symbol("unchanged");
+    let validity = "";
+    let listener: (() => void) | undefined;
+    const textarea = {
+      rows: 0,
+      disabled: false,
+      value: "",
+      setAttribute() {},
+      addEventListener(_type: string, callback: () => void) { listener = callback; },
+      setCustomValidity(message: string) { validity = message; },
+      reportValidity() {},
+    };
+    const document = {
+      createElement(tag: string) {
+        if (tag !== "textarea") throw new Error("Unexpected element: " + tag);
+        return textarea;
+      },
+    };
+    adapter({
+      document: document as unknown as Document,
+      control: { path: "options.value", widget: "record-input", source: "test",
+        label: "Record", help: "", required: false, order: 0 } as never,
+      value: initialValue,
+      disabled: false,
+      onChange(value) { changed = value; },
+    });
+    textarea.value = source;
+    listener?.();
+    return {
+      value: changed,
+      validity,
+      displayed: textarea.value,
+    };
+  }
+
+  it("preserves grouping maps and validates numeric, pair, and matrix record shapes", () => {
+    const grouping = runAdapter(
+      createRecordInputAdapters("aggregate")["record-input"]!,
+      '{"site":"hospital","arm":"treatment"}',
+    );
+    expect(grouping.value).toEqual({ site: "hospital", arm: "treatment" });
+    expect(grouping.validity).toBe("");
+
+    const numeric = runAdapter(
+      createRecordInputAdapters("distSummary")["record-input"]!,
+      '{"mean":2.5,"sd":1}',
+    );
+    expect(numeric.value).toEqual({ mean: 2.5, sd: 1 });
+    expect(runAdapter(
+      createRecordInputAdapters("nls")["record-input"]!,
+      '{"start":null}',
+    ).validity).toMatch(/有限な数値/);
+
+    const pairs = runAdapter(
+      createRecordInputAdapters("btm")["record-input"]!,
+      '{"contest":["control","active"]}',
+    );
+    expect(pairs.value).toEqual({ contest: ["control", "active"] });
+    expect(runAdapter(
+      createRecordInputAdapters("btm")["record-input"]!,
+      '{"contest":["only-one"]}',
+    ).validity).toMatch(/文字列2個/);
+
+    const matrices = runAdapter(
+      createRecordInputAdapters("rmaMv")["record-input"]!,
+      '{"study":{"names":["a","b"],"values":[[1,0.2],[0.2,1]]}}',
+    );
+    expect(matrices.value).toEqual({
+      study: { names: ["a", "b"], values: [[1, 0.2], [0.2, 1]] },
+    });
+    expect(runAdapter(
+      createRecordInputAdapters("rmaMv")["record-input"]!,
+      '{"study":{"names":["a","a"],"values":[[1,0],[0,1]]}}',
+    ).validity).toMatch(/重複/);
+  });
+
+  it("resolves callback and time-operation registry IDs to original values", () => {
+    const callback = (part: string) => part.toUpperCase();
+    const callbackAdapter = createRecordInputAdapters("pivotLonger", {
+      namesTransformCallbacks: { upper: callback },
+    })["record-input"]!;
+    const callbackResult = runAdapter(callbackAdapter, '{"name":"upper"}', { name: callback });
+    expect(callbackResult.displayed).toContain('"upper"');
+    expect(callbackResult.value).toEqual({ name: callback });
+    expect((callbackResult.value as Record<string, (part: string) => string>).name("x")).toBe("X");
+
+    const operation = Object.freeze({ type: "tdc", value: "dose" });
+    const operationAdapter = createRecordInputAdapters("tmerge", {
+      timeOperations: { dose: operation },
+    })["record-input"]!;
+    const operationResult = runAdapter(operationAdapter, '{"dose":"dose"}', { dose: operation });
+    expect(operationResult.value).toEqual({ dose: operation });
+    expect((operationResult.value as Record<string, unknown>).dose).toBe(operation);
+  });
+
+  it("rejects unregistered callback / operation IDs without changing the value", () => {
+    const callback = (part: string) => part;
+    const callbackAdapter = createRecordInputAdapters("pivotLonger", {
+      namesTransformCallbacks: { identity: callback },
+    })["record-input"]!;
+    expect(runAdapter(callbackAdapter, '{"name":"missing"}').validity).toMatch(/登録済み callback ID/);
+
+    const operationAdapter = createRecordInputAdapters("tmerge", {
+      timeOperations: { valid: {} },
+    })["record-input"]!;
+    expect(runAdapter(operationAdapter, '{"name":"missing"}').validity).toMatch(/登録済み operation ID/);
+  });
+
+  it("rejects non-object JSON and malformed JSON while preserving the previous value", () => {
+    const adapter = createRecordInputAdapters("aggregate")["record-input"]!;
+    for (const source of ["null", "[]", '"text"', "{"]) {
+      const result = runAdapter(adapter, source, { previous: true });
+      expect(result.value).toBe(Symbol.for("not-used"));
+      expect(result.validity.length).toBeGreaterThan(0);
+    }
+  });
+});
