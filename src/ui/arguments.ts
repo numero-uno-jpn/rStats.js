@@ -77,7 +77,9 @@ function matchesShape(
     case "undefined":
     case "void": return value === undefined;
     case "array": {
-      if (!Array.isArray(value) && !(shape.typedArray && isTypedArray(value))) return false;
+      const arrayLikeObject = shape.arrayLike && value !== null && typeof value === "object" &&
+        typeof (value as { length?: unknown }).length === "number";
+      if (!Array.isArray(value) && !(shape.typedArray && isTypedArray(value)) && !arrayLikeObject) return false;
       if (!shape.element) return true;
       return Array.from(value as ArrayLike<unknown>).every((item, index) =>
         matchesShape(shape.element!, item, path + "[" + index + "]", hiddenPaths));
@@ -86,6 +88,12 @@ function matchesShape(
       return Array.isArray(value) && value.length === (shape.elements?.length ?? 0) &&
         shape.elements!.every((item, index) =>
           matchesShape(item, value[index], path + "[" + index + "]", hiddenPaths));
+    case "record": {
+      if (value === null || typeof value !== "object" || Array.isArray(value)) return false;
+      if (!shape.value) return true;
+      return Object.entries(value).every(([key, item]) =>
+        matchesShape(shape.value!, item, path ? path + "." + key : key, hiddenPaths));
+    }
     case "object": {
       if (value === null || typeof value !== "object" || Array.isArray(value)) return false;
       return (shape.properties ?? []).every((property) => {
