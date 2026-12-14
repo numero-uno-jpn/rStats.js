@@ -10,7 +10,7 @@
 - `princompPredict`: `model-result-picker` adapter で直前に作成した PCA fit を選び、別の数値行列を渡す
 - `record-input`: `record-adapters.ts` に汎用 JSON record と、数値 map / 文字列ペア map / callback registry / named matrix / time-operation registry の専用 adapter factory を用意
 
-`matrix-adapters.ts` の `createAnalysisMatrixAdapters(functionName, defaults)` は、関数名と許可された引数 path を照合して共通 matrix adapter を接続します。JSON を解析し、空行列・不揃いの行・非数値・非有限値を拒否してから数値行列を渡します。adapter 生成時には default matrix の形状・有限性と登録 path も検査し、初期値の不正や関数への誤接続を早期に拒否します。analysis role の matrix controls は cov2cor / covWt / glm / mahalanobis / mauchlyTest / mvrnorm / promax / rWishart / princomp / varimax の10関数で同じ adapter を再利用できます。record adapter は JSON object のみを受け付け、null / 配列 / scalar を拒否します。vector-or-matrix adapter は有限な数値ベクトルも受け付け、API が許す両方の形を保持します。model-result adapter も UI 用 ID ではなく、選択した fit object 本体を渡します。`model-registry.ts` は emmeans の fit kind（lm / aov / glm / manova / lmer / glmer / clm / clmm / polr / coxph / coxme）と emmprep / EmmGrid の結果 kind を登録できる app-side registry です。実際に利用可能な候補はアプリが生成・保持した object だけです。
+`matrix-adapters.ts` の `createAnalysisMatrixAdapters(functionName, defaults)` は、関数名と許可された引数 path を照合して共通 matrix adapter を接続します。JSON を解析し、空行列・不揃いの行・非数値・非有限値を拒否してから数値行列を渡します。adapter 生成時には default matrix の形状・有限性と登録 path も検査し、初期値の不正や関数への誤接続を早期に拒否します。analysis role の matrix controls は cov2cor / covWt / glm / mahalanobis / mauchlyTest / mvrnorm / promax / rWishart / princomp / varimax の10関数・11 parameter paths で同じ adapter を再利用できます。princomp は `x` に加え `options.covmat` も matrix control なので、両 path に個別の default matrix を登録します。record adapter は JSON object のみを受け付け、null / 配列 / scalar を拒否します。vector-or-matrix adapter は有限な数値ベクトルも受け付け、API が許す両方の形を保持します。model-result adapter も UI 用 ID ではなく、選択した fit object 本体を渡します。`model-registry.ts` は emmeans の fit kind（lm / aov / glm / manova / lmer / glmer / clm / clmm / polr / coxph / coxme）と emmprep / EmmGrid の結果 kind を登録できる app-side registry です。実際に利用可能な候補はアプリが生成・保持した object だけです。
 
 ## 起動方法
 
@@ -97,3 +97,6 @@ The matrix adapter regression cases also exercise widget dispatch for all ten an
 
 
 The emmeans-family model picker is wired to `EMMEANS_CONSUMER_MODEL_KINDS`, a single consumer-keyed contract map. The current sample uses the `emmeans` entry; the same registry can filter candidates for `emtrends`, `refGrid`, and `jointTests` without accidentally offering an existing `emmGrid` to consumers that require a fitted model or `emmprep` result. Regression coverage checks the mapping and the grid exclusions.
+
+
+The matrix adapter factory also covers both matrix-valued inputs of `princomp`: the observation matrix `x` and the optional covariance matrix `options.covmat`. The factory strips the `options.` prefix only for path lookup; the original API path is retained in the generated control. The sample supplies separate defaults for both paths, and the adapter regression test exercises `options.covmat` independently.
