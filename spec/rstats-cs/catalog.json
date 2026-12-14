@@ -476,6 +476,111 @@
       "area": "distributions",
       "spec": "functions/distributions/qlaplace.json",
       "status": "draft"
+    },
+    {
+      "id": "rstats.distribution.df",
+      "name": "df",
+      "area": "distributions",
+      "spec": "functions/distributions/df.json",
+      "status": "draft"
+    },
+    {
+      "id": "rstats.distribution.pf",
+      "name": "pf",
+      "area": "distributions",
+      "spec": "functions/distributions/pf.json",
+      "status": "draft"
+    },
+    {
+      "id": "rstats.distribution.qf",
+      "name": "qf",
+      "area": "distributions",
+      "spec": "functions/distributions/qf.json",
+      "status": "draft"
+    },
+    {
+      "id": "rstats.distribution.dlogis",
+      "name": "dlogis",
+      "area": "distributions",
+      "spec": "functions/distributions/dlogis.json",
+      "status": "draft"
+    },
+    {
+      "id": "rstats.distribution.plogis",
+      "name": "plogis",
+      "area": "distributions",
+      "spec": "functions/distributions/plogis.json",
+      "status": "draft"
+    },
+    {
+      "id": "rstats.distribution.qlogis",
+      "name": "qlogis",
+      "area": "distributions",
+      "spec": "functions/distributions/qlogis.json",
+      "status": "draft"
+    },
+    {
+      "id": "rstats.distribution.darcsine",
+      "name": "darcsine",
+      "area": "distributions",
+      "spec": "functions/distributions/darcsine.json",
+      "status": "draft"
+    },
+    {
+      "id": "rstats.distribution.parcsine",
+      "name": "parcsine",
+      "area": "distributions",
+      "spec": "functions/distributions/parcsine.json",
+      "status": "draft"
+    },
+    {
+      "id": "rstats.distribution.qarcsine",
+      "name": "qarcsine",
+      "area": "distributions",
+      "spec": "functions/distributions/qarcsine.json",
+      "status": "draft"
+    },
+    {
+      "id": "rstats.distribution.dinvgamma",
+      "name": "dinvgamma",
+      "area": "distributions",
+      "spec": "functions/distributions/dinvgamma.json",
+      "status": "draft"
+    },
+    {
+      "id": "rstats.distribution.pinvgamma",
+      "name": "pinvgamma",
+      "area": "distributions",
+      "spec": "functions/distributions/pinvgamma.json",
+      "status": "draft"
+    },
+    {
+      "id": "rstats.distribution.qinvgamma",
+      "name": "qinvgamma",
+      "area": "distributions",
+      "spec": "functions/distributions/qinvgamma.json",
+      "status": "draft"
+    },
+    {
+      "id": "rstats.distribution.dkumar",
+      "name": "dkumar",
+      "area": "distributions",
+      "spec": "functions/distributions/dkumar.json",
+      "status": "draft"
+    },
+    {
+      "id": "rstats.distribution.pkumar",
+      "name": "pkumar",
+      "area": "distributions",
+      "spec": "functions/distributions/pkumar.json",
+      "status": "draft"
+    },
+    {
+      "id": "rstats.distribution.qkumar",
+      "name": "qkumar",
+      "area": "distributions",
+      "spec": "functions/distributions/qkumar.json",
+      "status": "draft"
     }
   ]
 }
