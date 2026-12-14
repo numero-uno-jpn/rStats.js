@@ -66,12 +66,12 @@
 
 ## 追加された38仕様の監査状態
 
-本記録の初期監査後に、次の38仕様が追加された。これらは catalog 上すべて draft であり、本記録に記載した50仕様と同等の desk review は未実施である。
+本記録の初期監査後に、次の38仕様が追加された。これらは catalog 上すべて draft である。追加38仕様の first-pass desk review は別記録 `docs/design/rstats-cs-statistical-audit-followup.ja.md` に実施・記録した。
 
 - 分布関数33件（既存分布族の density / CDF / quantile を拡張）
 - 仮説検定5件: `corTest`、`fisherTest`、`chisqTest`、`ksTest`、`wilcoxTest`
 
-追加仕様の存在や schema / declaration mapping の検査結果だけで、統計的意味の監査済みとは扱わない。
+追加仕様の first-pass review は統計的意味の完全監査や条項単位の実装照合を意味しない。追加仕様の存在や schema / declaration mapping の検査結果だけで verified とは扱わない。
 
 ## 残課題
 
@@ -85,6 +85,6 @@
 
 ## 2026-12-14 状態更新
 
-- 現行 catalog は88 draft、common-types registry は197型。上記の詳細 desk review は初期50仕様に限られる。
+- 現行 catalog は88 draft、common-types registry は197型。上記の詳細 desk review は初期50仕様と、別記録の追加38仕様 first-pass review からなる。
 - 追加38仕様は統計的意味の desk review が未実施。全88仕様の条項単位の実装・テスト照合も未完了。
 - この更新では実行検証を行っていない。
