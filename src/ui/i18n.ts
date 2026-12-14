@@ -40,7 +40,7 @@ function canonicalLocale(locale: string): string {
 
 function defaultFormatMessage(message: string, params?: UiMessageParams): string {
   if (!params) return message;
-  return message.replace(/\{([A-Za-z_][A-Za-z0-9_.-]*)\}/g, (token, key: string) =>
+  return message.replace(/\{\s*([A-Za-z_][A-Za-z0-9_.-]*)\s*(?:,|\})/g, (token, key: string) =>
     Object.hasOwn(params, key) ? String(params[key]) : token);
 }
 
@@ -134,7 +134,7 @@ export interface UiLocalizationValidationIssue {
 }
 
 function placeholders(message: string): string[] {
-  return [...message.matchAll(/\{([A-Za-z_][A-Za-z0-9_.-]*)\}/g)]
+  return [...message.matchAll(/\{\s*([A-Za-z_][A-Za-z0-9_.-]*)\s*(?:,|\})/g)]
     .map((match) => match[1]!)
     .filter((value, index, values) => values.indexOf(value) === index)
     .sort();
