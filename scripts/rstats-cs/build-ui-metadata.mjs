@@ -61,10 +61,10 @@ function suggestedWidget(shape, path = "") {
   const preset = shape.alias ? presetByAlias[shape.alias] : null;
   if (preset?.widget) return preset.widget;
   if (shape.kind === "record") {
-    if (/(^|\\.)(data|covariates)$/.test(path) && isColumnRecordValue(shape.value)) return "data-frame-picker";
+    if (/(^|\.)(data|covariates)$/.test(path) && isColumnRecordValue(shape.value)) return "data-frame-picker";
     return "record-input";
   }
-  if (shape.kind === "other" && /(^|\\.)(fit|object)$/.test(path)) return "model-result-picker";
+  if (shape.kind === "other" && /(^|\.)(fit|object)$/.test(path)) return "model-result-picker";
   if (Array.isArray(shape.acceptedValues) && shape.acceptedValues.length > 0) return "select";
   switch (shape.kind) {
     case "number": return "number-input";
