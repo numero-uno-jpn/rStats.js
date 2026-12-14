@@ -1396,3 +1396,11 @@ common-types registry は153型（scalar 7、vector 10、table 1、formula 1、r
 - `.github/workflows/public-api-inventory.yml` に `npm run spec:validate` を追加し、inventory と独立して既存 rStats-CS の bootstrap / JSON Schema / Compiler API / expression validation を実行するようにした。
 - GitHub Actions run 49206417226 で `npm ci`、inventory / coverage report 生成、`npm run spec:validate`、artifact upload が成功した。
 - Workflow 全体は coverage gate で失敗。未収録873関数と未契約type exportsが残るための意図した fail-closed であり、既存50 contractsの validation が失敗したわけではない。
+
+
+### A.122 — 分布関数の仕様カバレッジ第1拡張
+- Cauchy / log-normal / Weibull / Pareto / triangular / Laplace の6分布について density / CDF / quantile の18関数仕様を追加。
+- 各関数の公開シグネチャ、options の既定値、支持域、基本式、tail / logP、ベクトル化、主要境界条件を TypeScript 実装・TSDoc から記述した。
+- 12個の common option record（各分布の density / tail options）を追加。common-types registry は153から165型になった。
+- Catalog は50から68 draft、distribution contracts は27から45になった。README の件数・対象分布も更新。
+- GitHub Actions run 49206793893 で `npm run spec:coverage` と `npm run spec:validate` の確認待ち。検証完了前の仕様として扱う。
