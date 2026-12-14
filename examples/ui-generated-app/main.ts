@@ -16,7 +16,7 @@ const runTTestButton = document.querySelector<HTMLButtonElement>("#run-ttest")!;
 const tTestResultOutput = document.querySelector<HTMLOutputElement>("#ttest-result")!;
 
 async function main(): Promise<void> {
-  const response = await fetch("../../spec/rstats-cs/generated/ui-api-metadata.json");
+  const response = await fetch("../../dist/ui-api-metadata.json");
   if (!response.ok) throw new Error("Could not load the generated UI metadata.");
   const metadata = await response.json() as UiMetadataManifest;
   const meanMetadata = metadata.functions.find((item) => item.name === "mean");
