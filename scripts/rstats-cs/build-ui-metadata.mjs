@@ -117,7 +117,7 @@ function flattenControls(parameters, contractArguments, hints) {
         ? { defaultValue: descriptor.default, defaultSource: "contract" } : {}),
       ...(descriptor?.acceptedValues ? { acceptedValues: descriptor.acceptedValues } : {}),
       ...(shape?.acceptedValues && !descriptor?.acceptedValues ? { acceptedValues: shape.acceptedValues } : {}),
-      ...(hint?.group ? { group: hint.group } : {}),
+      ...(hint?.group ? { group: hint.group } : path.startsWith("options.") ? { group: "options" } : {}),
       ...(hint?.order !== undefined ? { order: hint.order } : { order: position }),
       ...(hint?.visibleWhen ? { visibleWhen: hint.visibleWhen } : {}),
       ...(hint?.enabledWhen ? { enabledWhen: hint.enabledWhen } : {}),
@@ -199,6 +199,29 @@ const functions = [...unique.values()].sort((a, b) =>
     overloads,
   };
 });
+
+
+for (const fn of functions) {
+  const overloadIds = new Set();
+  for (const overload of fn.overloads) {
+    if (overloadIds.has(overload.id)) throw new Error("Duplicate overload ID in " + fn.name + ": " + overload.id);
+    overloadIds.add(overload.id);
+    const positions = overload.parameters.map((parameter) => parameter.position);
+    if (new Set(positions).size !== positions.length ||
+        positions.some((position, index) => position !== index + 1)) {
+      throw new Error("Non-contiguous or duplicate parameter positions in " + fn.name + "/" + overload.id);
+    }
+    const paths = overload.controls.map((control) => control.path);
+    if (new Set(paths).size !== paths.length) {
+      throw new Error("Duplicate generated control path in " + fn.name + "/" + overload.id);
+    }
+    for (const control of overload.controls) {
+      if (!control.path || !control.widget || typeof control.required !== "boolean") {
+        throw new Error("Malformed generated control in " + fn.name + "/" + overload.id);
+      }
+    }
+  }
+}
 
 const summary = {
   functionSymbols: functions.length,
