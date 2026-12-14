@@ -365,3 +365,10 @@ UI metadata manifest に、関数、overload、parameter、再帰型構造、con
 - Removed the JSON bundler loader from `example:ui` and documented the separate manifest request. This reduces generated JavaScript bundle size and better reflects a production app loading the metadata as data.
 - Commits: `1b98f94` fetch metadata at runtime; `8804d32` simplify esbuild command; `72299e9` sample guide update.
 - The updated sample build is pending a new push-triggered workflow run.
+
+
+## 2026-12-14 — workflow results after schema fixes
+
+- UI workflow `49303881205` completed successfully, including typecheck, 19 UI tests, metadata generation + validation, gap report, npm pack dry-run, and generated UI sample bundle build.
+- Inventory workflow `49303880993` now passes public inventory generation, contract validation, all JSON Schema validation, export mapping, TypeScript API checks, and expression validation. Its only remaining failure is the explicit coverage gate: 843 of 931 distinct callable symbols have no detailed rStats-CS function contract (88 are covered). This is expected under the UI generation plan's non-goal of manually writing contracts for all 923 UI metadata functions.
+- Sample bundle was initially built successfully with full manifest bundled; an optimization now loads the JSON manifest at runtime instead. A fresh workflow run for that optimized version is in progress.
