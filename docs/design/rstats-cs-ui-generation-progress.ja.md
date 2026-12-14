@@ -715,3 +715,13 @@ No changes were made to `main`; no merge or pull request was created. Stop point
 2. emmeans / emtrends / jointTests / refGrid の consumer ごとに、許容 fit/result kind を公開 API の契約に基づいて明示。
 3. analysis role の matrix 10関数について、sample で実際の control path と invocation を結び付ける例を追加。現在は factory registration coverage と princomp / varimax の例を区別している。
 4. 主要 analysis controls の label / help を、公開宣言・TSDoc・既存契約から意味が確定する範囲で段階的に補う。
+
+
+## 2026-12-15 — emmeans consumer-specific object allowlists
+
+- 公開 API の TSDoc / 型契約を照合し、consumer ごとに許容する model kind を分離。
+- `emmeans` と `jointTests` は fitted model / `emmprep` / `emmGrid` を受け取る一方、`emtrends` と `refGrid` は fitted model / `emmprep` に限定し、既存 `emmGrid` を誤って picker に提示しない allowlist を追加。
+- 既存 `EMMEANS_MODEL_RESULT_KINDS` は互換 alias として維持。registry 自体は既存の kind union を保持し、consumer adapter が明示 allowlist で絞り込む。
+- 各 allowlist の候補集合を registry に対して検査する regression test を追加。実際の fit object による各 consumer の runtime invocation は別途未確認。
+- commits: `3ab0036` (allowlists), `9482d46` (tests), `bbee0f0` (documentation).
+- Vitest / typecheck / browser interaction は未実施。成功扱いにしない。
