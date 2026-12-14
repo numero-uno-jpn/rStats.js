@@ -506,3 +506,7 @@ No changes were made to `main`; no merge or pull request was created. Stop point
 - 詳細を `docs/design/rstats-cs-ui-adapter-triage.ja.md` に記録。P1 の中心は data-frame-picker 91、record-input 56、matrix-picker 10、model-result-picker 9、vector-or-matrix-picker 1。P2 の分野固有 widget も全件を列挙した。
 - 調査 artifact は今回の union widget 推定修正より前の manifest（commit `2baf690`）である。最新 generator による再生成後の件数差分は未確認として明記した。
 - 次の実装順を data-frame adapter の汎用化 → record-input の意味別分類 → model-result registry → analysis matrix adapter の横展開 → developer adapter とした。
+
+
+- P1 の record-input 56件に向け、sample に JSON-compatible record adapter を追加。JSON object のみを許可し、null / 配列 / scalar を拒否する。解析関数固有の意味付けは行わず、既存 argument builder の型検証へ渡す。tTest sample に adapter registry として同梱し、他の generated form にも再利用できる形にした。ガイドと sample README に適用範囲・限界を記載。
+- record-input の56件すべてに適用可能と確認したわけではない。contrasts / levels / at などの意味別 UI は引き続き分類が必要。実行検証は未実施。
