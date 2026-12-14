@@ -1,0 +1,153 @@
+{
+  "formatVersion": "0.1.0",
+  "function": {
+    "id": "rstats.distribution.qchisq",
+    "name": "qchisq",
+    "area": "distributions"
+  },
+  "contract": {
+    "overloads": [
+      {
+        "id": "vectorized",
+        "description": "Evaluate the chi-squared quantile for a supplied tail probability.",
+        "arguments": [
+          {
+            "id": "p",
+            "position": 1,
+            "type": "numeric-input",
+            "required": true,
+            "description": "Probability value(s), or log probabilities when logP is true."
+          },
+          {
+            "id": "df",
+            "position": 2,
+            "type": "number",
+            "required": true,
+            "description": "Degrees of freedom."
+          },
+          {
+            "id": "options",
+            "position": 3,
+            "type": "chisq-tail-options",
+            "required": false,
+            "default": {},
+            "description": "Distribution output and noncentrality options.",
+            "options": [
+              {
+                "id": "lowerTail",
+                "type": "boolean",
+                "required": false,
+                "default": true,
+                "description": "Interpret p as a lower-tail probability when true; otherwise as an upper-tail probability."
+              },
+              {
+                "id": "logP",
+                "type": "boolean",
+                "required": false,
+                "default": false,
+                "description": "Interpret p on the natural-log probability scale."
+              },
+              {
+                "id": "ncp",
+                "type": "number",
+                "required": false,
+                "description": "Optional noncentrality parameter; omitted selects the central distribution."
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "semantics": {
+    "summary": "Evaluates the inverse cumulative distribution function of a chi-squared distribution.",
+    "details": [
+      "For the central distribution, the quantile is the inverse regularized gamma probability with shape df/2 and scale 2.",
+      "When ncp is supplied, the noncentral chi-squared quantile is used.",
+      "When lowerTail is false, p is interpreted as an upper-tail probability.",
+      "When logP is true, p is interpreted as a natural-log probability.",
+      "Probability endpoints map to the corresponding support endpoints; invalid degrees of freedom or invalid noncentrality parameters produce NaN.",
+      "The quantile function is vectorized and preserves the input container representation."
+    ],
+    "statisticalNotes": [
+      "The function is vectorized: scalar input returns a scalar; number[] input returns a number[]; Float64Array input returns a Float64Array of the same length.",
+      "Omitted ncp selects the central chi-squared distribution. An explicit ncp of zero denotes the same mathematical distribution."
+    ]
+  },
+  "result": {
+    "type": "numeric-result",
+    "fields": [
+      {
+        "id": "value",
+        "type": "numeric-result",
+        "description": "Numeric result with the same shape and representation as the input."
+      }
+    ]
+  },
+  "errors": {
+    "conditions": [
+      {
+        "when": "options contains a key outside the documented option set",
+        "message": "An unknown-option TypeError is raised for qchisq.",
+        "kind": "TypeError"
+      }
+    ],
+    "warnings": []
+  },
+  "interface": {
+    "controls": [
+      {
+        "argument": "p",
+        "widget": "numeric-vector-input",
+        "label": "Probability value(s)",
+        "order": 1
+      },
+      {
+        "argument": "df",
+        "widget": "number-input",
+        "label": "Degrees of freedom",
+        "group": "distribution-parameters",
+        "order": 2
+      },
+      {
+        "argument": "options.lowerTail",
+        "widget": "checkbox",
+        "label": "Interpret p as a lower-tail probability when true; otherwise as an upper-tail probability.",
+        "group": "distribution-options",
+        "order": 3
+      },
+      {
+        "argument": "options.logP",
+        "widget": "checkbox",
+        "label": "Interpret p on the natural-log probability scale.",
+        "group": "distribution-options",
+        "order": 4
+      },
+      {
+        "argument": "options.ncp",
+        "widget": "number-input",
+        "label": "Optional noncentrality parameter; omitted selects the central distribution.",
+        "group": "distribution-options",
+        "order": 5
+      }
+    ]
+  },
+  "implementations": {
+    "typescript": {
+      "status": "implemented",
+      "symbol": "qchisq",
+      "source": "src/distributions/chisq.ts"
+    }
+  },
+  "verification": {
+    "tests": [
+      "test/fuzz1351-distributions-dpq.test.ts",
+      "test/distributionProperties.test.ts",
+      "test/core129distributions.test.ts"
+    ],
+    "fixtures": [],
+    "oracle": [
+      "oracle/_fuzz1351-distributions-dpq.R"
+    ]
+  }
+}
