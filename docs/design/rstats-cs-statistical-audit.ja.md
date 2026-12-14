@@ -4,8 +4,8 @@
 
 ## 監査対象
 
-- 関数仕様: 50 件（全件 draft）
-- 共通型: 153 件
+- 関数仕様: 現行88件（全件 draft）。本監査の対象は初期50件
+- 共通型: 現行197件（本監査時点の初期 registry は153件）
 - 仕様形式: rStats-CS 0.1.0
 - 対象範囲: 50仕様の意味説明・overload・error/warning・verification metadata の一覧点検、既存 A.90–A.109 の設計記録確認、および chi-squared 3関数の重点的な実装・境界レビュー
 - 監査の限界: 全50仕様の全条項を実装・テストと一行ずつ突合した完全監査ではない。分野別の統計的論点と不足の可能性を記録した静的 desk review である。
@@ -22,7 +22,7 @@
 
 ## 監査観点と所見
 
-50仕様の metadata inventory では、全件に統計的意味の details と既存 test 参照があり、仮説検定3関数には hypotheses、GLM には条件付き warning 定義があることを確認した。fixture / oracle 参照のない仕様も多く、test path の存在だけで各条項の網羅性は保証されない。
+監査対象の初期50仕様の metadata inventory では、全件に統計的意味の details と既存 test 参照があり、仮説検定3関数には hypotheses、GLM には条件付き warning 定義があることを確認した。fixture / oracle 参照のない仕様も多く、test path の存在だけで各条項の網羅性は保証されない。
 
 ### 分布関数（27関数）
 
@@ -64,6 +64,15 @@
 3. Chi-squared df = 0 の非心分布の原点点質量と qchisq の無限 ncp endpoint exception が仕様に不足していたため、dchisq / pchisq / qchisq の details を補った。
 4. 仕様に参照されたテスト・fixture・oracle は traceability links であり、各条項の網羅的なテスト保証ではない。README の注意書きを維持する。
 
+## 追加された38仕様の監査状態
+
+本記録の初期監査後に、次の38仕様が追加された。これらは catalog 上すべて draft であり、本記録に記載した50仕様と同等の desk review は未実施である。
+
+- 分布関数33件（既存分布族の density / CDF / quantile を拡張）
+- 仮説検定5件: `corTest`、`fisherTest`、`chisqTest`、`ksTest`、`wilcoxTest`
+
+追加仕様の存在や schema / declaration mapping の検査結果だけで、統計的意味の監査済みとは扱わない。
+
 ## 残課題
 
 - 全50仕様について、個々の数式・境界・エラー条件を実装本体とテストケースへ条項単位で再照合する作業は残る。今回の監査はその優先箇所を明確にする desk review であり、網羅的な独立監査を完了したという意味ではない。
@@ -72,3 +81,10 @@
 - 共通型の direct-use / indirect-use / orphan 集計も同スクリプトで報告する。未使用型は直ちに削除せず、将来仕様用・共有型・不要型を人手で分類する。
 - 全関数の R oracle 数値比較、境界値の実行、schema / TypeScript checker / Vitest / CI は未実施。
 - すべての仕様は draft のまま。stable 化・main 統合・PR 作成は行わない。
+
+
+## 2026-12-14 状態更新
+
+- 現行 catalog は88 draft、common-types registry は197型。上記の詳細 desk review は初期50仕様に限られる。
+- 追加38仕様は統計的意味の desk review が未実施。全88仕様の条項単位の実装・テスト照合も未完了。
+- この更新では実行検証を行っていない。
