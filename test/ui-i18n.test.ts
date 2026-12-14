@@ -1,6 +1,8 @@
 import { describe, expect, it } from "vitest";
 import {
   buildFunctionArguments,
+  createUiChoiceMessageId,
+  createUiControlMessageId,
   createUiTranslator,
   getUiLocalizationCoverage,
   resolveUiDefinition,
@@ -88,6 +90,16 @@ const manifest: UiMetadataManifest = {
 };
 
 describe("UI localization", () => {
+
+  it("builds stable, type-aware message IDs from function and control identity", () => {
+    const controlId = createUiControlMessageId("rstats.htest.adjust", "default", "options.method", "help");
+    expect(controlId).toBe(createUiControlMessageId("rstats.htest.adjust", "default", "options.method", "help"));
+    expect(controlId).not.toBe(createUiControlMessageId("rstats.htest.other", "default", "options.method", "help"));
+    const stringValueId = createUiChoiceMessageId("f", "o", "options.method", "1", "label");
+    const numberValueId = createUiChoiceMessageId("f", "o", "options.method", 1, "label");
+    expect(stringValueId).not.toBe(numberValueId);
+  });
+
   it("uses locale parents and fallback locales in order", () => {
     const translator = createUiTranslator(catalog, "ja-JP");
     expect(translator.locale).toBe("ja-JP");
