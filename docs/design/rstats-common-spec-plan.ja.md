@@ -1517,3 +1517,9 @@ common-types registry は153型（scalar 7、vector 10、table 1、formula 1、r
 ### A.142 — Fisher alternative UI domain の同期
 - Fisher option descriptor は alternative の unambiguous abbreviations（two / l / g）も受け付けるため、interface choice domain にも同じ6値を列挙。
 - Bootstrap の acceptedValues / UI choices equality invariant に合わせた。
+
+
+### A.143 — 公開 record field の大文字識別子対応
+- run 49211230815 で bootstrap validation は86仕様を通過したが、Ajv common-types schema が record field ID の先頭を小文字に限定し、公開 option 名 `B` を拒否した。
+- 公開 API の property casing を保持する必要があるため、record field ID の pattern を先頭英字（大文字・小文字）に拡張し、README に規則を明記。
+- Function option descriptor は既に大文字IDを許容。修正後 workflow で Fisher / chi-square のschemaと Compiler API を再検証する。
