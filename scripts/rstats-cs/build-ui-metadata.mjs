@@ -389,6 +389,7 @@ const summary = {
   supportFunctions: functions.filter((item) => item.uiRole === "support").length,
   developerFunctions: functions.filter((item) => item.uiRole === "developer").length,
   unclassifiedFunctions: functions.filter((item) => item.uiRole === "unclassified").length,
+  functionRoleOverrides: Object.keys(functionRoleOverrides).length,
   functionsWithNoControls: functions.filter((item) =>
     item.overloads.every((overload) => overload.controls.length === 0)).length,
   functionsWithoutContract: functions.filter((item) => !item.contract).length,
