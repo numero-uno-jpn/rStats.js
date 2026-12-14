@@ -3074,6 +3074,342 @@
           "description": "Noncentrality parameter; omitted selects the central chi-squared distribution."
         }
       ]
+    },
+    {
+      "id": "cauchy-density-options",
+      "kind": "record",
+      "description": "Cauchy density options.",
+      "fields": [
+        {
+          "id": "location",
+          "type": "number",
+          "required": false,
+          "description": "Location parameter."
+        },
+        {
+          "id": "scale",
+          "type": "number",
+          "required": false,
+          "description": "Positive scale parameter."
+        },
+        {
+          "id": "log",
+          "type": "boolean",
+          "required": false,
+          "description": "Return log density."
+        }
+      ]
+    },
+    {
+      "id": "cauchy-tail-options",
+      "kind": "record",
+      "description": "Cauchy probability and quantile options.",
+      "fields": [
+        {
+          "id": "location",
+          "type": "number",
+          "required": false,
+          "description": "Location parameter."
+        },
+        {
+          "id": "scale",
+          "type": "number",
+          "required": false,
+          "description": "Positive scale parameter."
+        },
+        {
+          "id": "lowerTail",
+          "type": "boolean",
+          "required": false,
+          "description": "Select lower tail when true."
+        },
+        {
+          "id": "logP",
+          "type": "boolean",
+          "required": false,
+          "description": "Interpret or return log probabilities."
+        }
+      ]
+    },
+    {
+      "id": "lognormal-density-options",
+      "kind": "record",
+      "description": "Log-normal density options.",
+      "fields": [
+        {
+          "id": "meanlog",
+          "type": "number",
+          "required": false,
+          "description": "Mean of the logarithm."
+        },
+        {
+          "id": "sdlog",
+          "type": "number",
+          "required": false,
+          "description": "Standard deviation of the logarithm."
+        },
+        {
+          "id": "log",
+          "type": "boolean",
+          "required": false,
+          "description": "Return log density."
+        }
+      ]
+    },
+    {
+      "id": "lognormal-tail-options",
+      "kind": "record",
+      "description": "Log-normal probability and quantile options.",
+      "fields": [
+        {
+          "id": "meanlog",
+          "type": "number",
+          "required": false,
+          "description": "Mean of the logarithm."
+        },
+        {
+          "id": "sdlog",
+          "type": "number",
+          "required": false,
+          "description": "Standard deviation of the logarithm."
+        },
+        {
+          "id": "lowerTail",
+          "type": "boolean",
+          "required": false,
+          "description": "Select lower tail when true."
+        },
+        {
+          "id": "logP",
+          "type": "boolean",
+          "required": false,
+          "description": "Interpret or return log probabilities."
+        }
+      ]
+    },
+    {
+      "id": "weibull-density-options",
+      "kind": "record",
+      "description": "Weibull density options.",
+      "fields": [
+        {
+          "id": "scale",
+          "type": "number",
+          "required": false,
+          "description": "Positive scale parameter."
+        },
+        {
+          "id": "log",
+          "type": "boolean",
+          "required": false,
+          "description": "Return log density."
+        }
+      ]
+    },
+    {
+      "id": "weibull-tail-options",
+      "kind": "record",
+      "description": "Weibull probability and quantile options.",
+      "fields": [
+        {
+          "id": "scale",
+          "type": "number",
+          "required": false,
+          "description": "Positive scale parameter."
+        },
+        {
+          "id": "lowerTail",
+          "type": "boolean",
+          "required": false,
+          "description": "Select lower tail when true."
+        },
+        {
+          "id": "logP",
+          "type": "boolean",
+          "required": false,
+          "description": "Interpret or return log probabilities."
+        }
+      ]
+    },
+    {
+      "id": "pareto-density-options",
+      "kind": "record",
+      "description": "Pareto density options.",
+      "fields": [
+        {
+          "id": "a",
+          "type": "number",
+          "required": false,
+          "description": "Positive shape parameter."
+        },
+        {
+          "id": "b",
+          "type": "number",
+          "required": false,
+          "description": "Positive finite lower support bound."
+        },
+        {
+          "id": "log",
+          "type": "boolean",
+          "required": false,
+          "description": "Return log density."
+        }
+      ]
+    },
+    {
+      "id": "pareto-tail-options",
+      "kind": "record",
+      "description": "Pareto probability and quantile options.",
+      "fields": [
+        {
+          "id": "a",
+          "type": "number",
+          "required": false,
+          "description": "Positive shape parameter."
+        },
+        {
+          "id": "b",
+          "type": "number",
+          "required": false,
+          "description": "Positive finite lower support bound."
+        },
+        {
+          "id": "lowerTail",
+          "type": "boolean",
+          "required": false,
+          "description": "Select lower tail when true."
+        },
+        {
+          "id": "logP",
+          "type": "boolean",
+          "required": false,
+          "description": "Interpret or return log probabilities."
+        }
+      ]
+    },
+    {
+      "id": "triang-density-options",
+      "kind": "record",
+      "description": "Triangular density options.",
+      "fields": [
+        {
+          "id": "a",
+          "type": "number",
+          "required": false,
+          "description": "Finite lower support bound."
+        },
+        {
+          "id": "b",
+          "type": "number",
+          "required": false,
+          "description": "Finite upper support bound."
+        },
+        {
+          "id": "c",
+          "type": "number",
+          "required": false,
+          "description": "Finite mode in [a,b]; defaults to midpoint when omitted."
+        },
+        {
+          "id": "log",
+          "type": "boolean",
+          "required": false,
+          "description": "Return log density."
+        }
+      ]
+    },
+    {
+      "id": "triang-tail-options",
+      "kind": "record",
+      "description": "Triangular probability and quantile options.",
+      "fields": [
+        {
+          "id": "a",
+          "type": "number",
+          "required": false,
+          "description": "Finite lower support bound."
+        },
+        {
+          "id": "b",
+          "type": "number",
+          "required": false,
+          "description": "Finite upper support bound."
+        },
+        {
+          "id": "c",
+          "type": "number",
+          "required": false,
+          "description": "Finite mode in [a,b]; defaults to midpoint when omitted."
+        },
+        {
+          "id": "lowerTail",
+          "type": "boolean",
+          "required": false,
+          "description": "Select lower tail when true."
+        },
+        {
+          "id": "logP",
+          "type": "boolean",
+          "required": false,
+          "description": "Interpret or return log probabilities."
+        }
+      ]
+    },
+    {
+      "id": "laplace-density-options",
+      "kind": "record",
+      "description": "Laplace density options.",
+      "fields": [
+        {
+          "id": "mu",
+          "type": "number",
+          "required": false,
+          "description": "Location parameter."
+        },
+        {
+          "id": "sigma",
+          "type": "number",
+          "required": false,
+          "description": "Positive scale parameter."
+        },
+        {
+          "id": "log",
+          "type": "boolean",
+          "required": false,
+          "description": "Return log density."
+        }
+      ]
+    },
+    {
+      "id": "laplace-tail-options",
+      "kind": "record",
+      "description": "Laplace probability and quantile options.",
+      "fields": [
+        {
+          "id": "mu",
+          "type": "number",
+          "required": false,
+          "description": "Location parameter."
+        },
+        {
+          "id": "sigma",
+          "type": "number",
+          "required": false,
+          "description": "Positive scale parameter."
+        },
+        {
+          "id": "lowerTail",
+          "type": "boolean",
+          "required": false,
+          "description": "Select lower tail when true."
+        },
+        {
+          "id": "logP",
+          "type": "boolean",
+          "required": false,
+          "description": "Interpret or return log probabilities."
+        }
+      ]
     }
   ]
 }
