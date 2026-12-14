@@ -1,0 +1,451 @@
+{
+  "formatVersion": "0.1.0",
+  "function": {
+    "id": "rstats.hypothesis.cor-test",
+    "name": "corTest",
+    "area": "hypothesis-tests"
+  },
+  "contract": {
+    "overloads": [
+      {
+        "id": "two-samples",
+        "description": "Correlation test from two numeric samples.",
+        "arguments": [
+          {
+            "id": "x",
+            "position": 1,
+            "type": "numeric-vector",
+            "required": true,
+            "description": "First numeric sample."
+          },
+          {
+            "id": "y",
+            "position": 2,
+            "type": "numeric-vector",
+            "required": true,
+            "description": "Second numeric sample; must have the same length as x."
+          },
+          {
+            "id": "options",
+            "position": 3,
+            "type": "cor-test-options",
+            "required": false,
+            "default": {},
+            "description": "Correlation method, hypothesis, exactness, confidence, and missing-row options.",
+            "options": [
+              {
+                "id": "method",
+                "type": "string",
+                "required": false,
+                "default": "pearson",
+                "acceptedValues": [
+                  "pearson",
+                  "kendall",
+                  "spearman"
+                ],
+                "acceptsUnambiguousAbbreviations": true,
+                "description": "Correlation coefficient method."
+              },
+              {
+                "id": "alternative",
+                "type": "string",
+                "required": false,
+                "default": "two.sided",
+                "acceptedValues": [
+                  "two.sided",
+                  "less",
+                  "greater",
+                  "two",
+                  "l",
+                  "g"
+                ],
+                "acceptsUnambiguousAbbreviations": true,
+                "description": "Alternative hypothesis."
+              },
+              {
+                "id": "exact",
+                "type": "boolean",
+                "required": false,
+                "description": "Request an exact p-value where the selected method supports it; omission uses method- and sample-dependent defaults."
+              },
+              {
+                "id": "confLevel",
+                "type": "number",
+                "required": false,
+                "default": 0.95,
+                "min": 0,
+                "max": 1,
+                "description": "Confidence level for the Pearson correlation interval."
+              },
+              {
+                "id": "continuity",
+                "type": "boolean",
+                "required": false,
+                "default": false,
+                "description": "Apply continuity correction to the normal approximation for rank correlations."
+              },
+              {
+                "id": "naAction",
+                "type": "string",
+                "required": false,
+                "default": "omit",
+                "acceptedValues": [
+                  "omit",
+                  "fail"
+                ],
+                "description": "Formula-form action for rows with missing values."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "formula-data-frame",
+        "description": "Correlation test from a two-variable formula and data frame.",
+        "arguments": [
+          {
+            "id": "formula",
+            "position": 1,
+            "type": "formula",
+            "required": true,
+            "description": "Formula specifying exactly two variables."
+          },
+          {
+            "id": "data",
+            "position": 2,
+            "type": "table",
+            "required": true,
+            "description": "Column-oriented data frame containing the formula variables."
+          },
+          {
+            "id": "options",
+            "position": 3,
+            "type": "cor-test-options",
+            "required": false,
+            "default": {},
+            "description": "Correlation method, hypothesis, exactness, confidence, and missing-row options.",
+            "options": [
+              {
+                "id": "method",
+                "type": "string",
+                "required": false,
+                "default": "pearson",
+                "acceptedValues": [
+                  "pearson",
+                  "kendall",
+                  "spearman"
+                ],
+                "acceptsUnambiguousAbbreviations": true,
+                "description": "Correlation coefficient method."
+              },
+              {
+                "id": "alternative",
+                "type": "string",
+                "required": false,
+                "default": "two.sided",
+                "acceptedValues": [
+                  "two.sided",
+                  "less",
+                  "greater",
+                  "two",
+                  "l",
+                  "g"
+                ],
+                "acceptsUnambiguousAbbreviations": true,
+                "description": "Alternative hypothesis."
+              },
+              {
+                "id": "exact",
+                "type": "boolean",
+                "required": false,
+                "description": "Request an exact p-value where the selected method supports it."
+              },
+              {
+                "id": "confLevel",
+                "type": "number",
+                "required": false,
+                "default": 0.95,
+                "min": 0,
+                "max": 1,
+                "description": "Confidence level for the Pearson correlation interval."
+              },
+              {
+                "id": "continuity",
+                "type": "boolean",
+                "required": false,
+                "default": false,
+                "description": "Apply continuity correction to the normal approximation for rank correlations."
+              },
+              {
+                "id": "naAction",
+                "type": "string",
+                "required": false,
+                "default": "omit",
+                "acceptedValues": [
+                  "omit",
+                  "fail"
+                ],
+                "description": "Action for rows with missing formula variables."
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "semantics": {
+    "summary": "Tests the null hypothesis that the population correlation equals zero using Pearson, Kendall, or Spearman correlation.",
+    "details": [
+      "method defaults to pearson. Pearson uses the sample product-moment correlation; Kendall uses Kendall's rank correlation; Spearman uses Spearman's rank correlation.",
+      "For Pearson, the test statistic is t = r √((n − 2) / (1 − r²)) with n − 2 degrees of freedom. The Pearson confidence interval uses Fisher's z transformation when the sample size permits.",
+      "For Kendall and Spearman, p-values use exact or asymptotic procedures according to exact, ties, sample size, and method-specific implementation limits. When exact calculation is unavailable, a warning may be returned and an approximation used.",
+      "alternative defaults to two.sided; less and greater select one-sided alternatives. Supported unambiguous abbreviations are accepted.",
+      "exact is method- and sample-dependent when omitted. continuity defaults to false.",
+      "confLevel defaults to 0.95 and applies to the Pearson confidence interval. Rank-correlation methods do not return a Pearson-style confidence interval.",
+      "In the sample overload, paired observations containing NaN are omitted pairwise. x and y must have equal lengths; insufficient complete pairs raise an error.",
+      "In the formula overload, exactly two variables are required. naAction defaults to omit and may be set to fail; it applies to rows with missing formula variables.",
+      "Scalar outputs are fields of a CorTestResult record; estimate is the observed correlation, nullValue is zero, and estimateNames / nullValueName label those values."
+    ],
+    "statisticalNotes": [
+      "Pearson's t approximation requires at least three complete pairs; the Fisher z interval requires a larger sample.",
+      "Exact rank-correlation calculations have method-specific tie and sample-size restrictions. The implementation may fall back to asymptotic p-values with a warning.",
+      "Correlation does not imply causation."
+    ]
+  },
+  "result": {
+    "type": "cor-test-result",
+    "fields": [
+      {
+        "id": "method",
+        "type": "string",
+        "required": true,
+        "description": "Test method."
+      },
+      {
+        "id": "alternative",
+        "type": "alternative-hypothesis",
+        "required": true,
+        "description": "Alternative hypothesis."
+      },
+      {
+        "id": "statistic",
+        "type": "number",
+        "required": true,
+        "description": "Observed test statistic."
+      },
+      {
+        "id": "statisticName",
+        "type": "string",
+        "required": true,
+        "description": "Statistic label."
+      },
+      {
+        "id": "parameter",
+        "type": "number",
+        "required": false,
+        "description": "Null-distribution parameter, when present."
+      },
+      {
+        "id": "parameterName",
+        "type": "string",
+        "required": false,
+        "description": "Null-distribution parameter label, when present."
+      },
+      {
+        "id": "pValue",
+        "type": "number",
+        "required": true,
+        "description": "P-value."
+      },
+      {
+        "id": "confInt",
+        "type": "number-pair",
+        "required": false,
+        "description": "Pearson confidence interval, when available."
+      },
+      {
+        "id": "confLevel",
+        "type": "number",
+        "required": false,
+        "description": "Confidence level, when an interval is returned."
+      },
+      {
+        "id": "estimate",
+        "type": "number",
+        "required": true,
+        "description": "Observed correlation coefficient."
+      },
+      {
+        "id": "estimateNames",
+        "type": "string",
+        "required": true,
+        "description": "Estimate label."
+      },
+      {
+        "id": "nullValue",
+        "type": "number",
+        "required": true,
+        "description": "Null correlation value (zero)."
+      },
+      {
+        "id": "nullValueName",
+        "type": "string",
+        "required": true,
+        "description": "Null correlation label."
+      },
+      {
+        "id": "warnings",
+        "type": "string-vector",
+        "required": true,
+        "description": "Warnings generated by the test."
+      }
+    ]
+  },
+  "errors": {
+    "conditions": [
+      {
+        "when": "x and y have different lengths",
+        "message": "A length-mismatch error is raised.",
+        "kind": "Error"
+      },
+      {
+        "when": "the number of complete paired observations is below the method-specific minimum",
+        "message": "An insufficient-observations error is raised.",
+        "kind": "Error"
+      },
+      {
+        "when": "method is not a supported correlation method",
+        "message": "A RangeError is raised.",
+        "kind": "RangeError"
+      },
+      {
+        "when": "alternative is not supported",
+        "message": "A RangeError is raised.",
+        "kind": "RangeError"
+      },
+      {
+        "when": "confLevel is outside [0, 1] or is non-finite",
+        "message": "A RangeError is raised.",
+        "kind": "RangeError"
+      },
+      {
+        "when": "exact is requested for a rank method and the exact calculation exceeds its implementation limit",
+        "message": "A RangeError is raised for unsupported exact computation.",
+        "kind": "RangeError"
+      },
+      {
+        "when": "formula does not identify exactly two variables",
+        "message": "A formula validation error is raised.",
+        "kind": "Error"
+      },
+      {
+        "when": "naAction is not omit or fail",
+        "message": "A RangeError is raised.",
+        "kind": "RangeError"
+      }
+    ],
+    "warnings": [
+      {
+        "when": "exact rank p-value cannot be computed because of ties or method-specific limits",
+        "message": "A warning is returned and an asymptotic approximation may be used."
+      }
+    ]
+  },
+  "interface": {
+    "controls": [
+      {
+        "argument": "x",
+        "widget": "numeric-vector-input",
+        "label": "First sample",
+        "order": 1
+      },
+      {
+        "argument": "y",
+        "widget": "numeric-vector-input",
+        "label": "Second sample",
+        "order": 2
+      },
+      {
+        "argument": "formula",
+        "widget": "formula-input",
+        "label": "Formula",
+        "group": "formula-overload",
+        "order": 3
+      },
+      {
+        "argument": "data",
+        "widget": "data-frame-input",
+        "label": "Data frame",
+        "group": "formula-overload",
+        "order": 4
+      },
+      {
+        "argument": "options.method",
+        "widget": "select",
+        "label": "Method",
+        "options": [
+          "pearson",
+          "kendall",
+          "spearman"
+        ],
+        "order": 5
+      },
+      {
+        "argument": "options.alternative",
+        "widget": "select",
+        "label": "Alternative",
+        "options": [
+          "two.sided",
+          "less",
+          "greater"
+        ],
+        "order": 6
+      },
+      {
+        "argument": "options.exact",
+        "widget": "checkbox",
+        "label": "Exact p-value",
+        "order": 7
+      },
+      {
+        "argument": "options.confLevel",
+        "widget": "number-input",
+        "label": "Confidence level",
+        "order": 8
+      },
+      {
+        "argument": "options.continuity",
+        "widget": "checkbox",
+        "label": "Continuity correction",
+        "order": 9
+      },
+      {
+        "argument": "options.naAction",
+        "widget": "select",
+        "label": "Missing-row action",
+        "options": [
+          "omit",
+          "fail"
+        ],
+        "group": "formula-overload",
+        "order": 10
+      }
+    ]
+  },
+  "implementations": {
+    "typescript": {
+      "status": "implemented",
+      "symbol": "corTest",
+      "source": "src/htest/cor.ts"
+    }
+  },
+  "verification": {
+    "tests": [
+      "test/cor.test.ts"
+    ],
+    "fixtures": [
+      "test/fixtures/corTest.json"
+    ],
+    "oracle": []
+  }
+}
