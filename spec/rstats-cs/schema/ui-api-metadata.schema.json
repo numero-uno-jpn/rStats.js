@@ -60,6 +60,7 @@
         "overloadsWithoutMatchedContract",
         "controlsUsingUiPresets",
         "controlsWithUnknownWidget",
+        "controlsRequiringAdapter",
         "controlsWithDefaults",
         "functionsWithDocumentation",
         "functionsWithNoControls",
@@ -118,6 +119,10 @@
           "minimum": 0
         },
         "controlsWithUnknownWidget": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "controlsRequiringAdapter": {
           "type": "integer",
           "minimum": 0
         },
