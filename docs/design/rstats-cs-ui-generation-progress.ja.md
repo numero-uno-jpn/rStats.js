@@ -606,3 +606,12 @@ No changes were made to `main`; no merge or pull request was created. Stop point
 
 
 - sample README に model-result registry と named-matrix adapter の入力境界を追記。構造検証と統計関数に委譲する制約を区別した。
+
+
+## 2026-12-15 — option help metadata / i18n plan
+
+- 計画書に options key / choice value ごとの説明 metadata と i18n を追加。関数 ID・overload ID・path で文脈を識別し、短縮値（例: BH）の API value は保持したまま表示名・説明だけを翻訳する。
+- locale 別 resource、安定 message ID、BCP 47 locale、fallback chain、ICU MessageFormat 相当、Renderer に注入する translator interface、format/schema/placeholder/coverage 検査を設計要件として明記。
+- 既存 UiControlMetadata.label / help / options / acceptedValues の後方互換性を維持し、resolved definition で翻訳済み表示文字列を供給する段階導入とする。
+- sample に ja / en の切替を追加し、翻訳前後で argument value が変わらないことを受け入れ条件にした。全関数の一括翻訳は要求せず、主要 analysis controls から段階的に整備する。
+- 今回は計画書のみ変更。実装・compile・test・metadata generation・CI・browser verification は未実施。
