@@ -160,7 +160,7 @@ export function timeOperationRegistryAdapter(
     return resolved;
   }, {}, "（operation registry keys）", (value) => {
     if (value === null || typeof value !== "object" || Array.isArray(value)) return "{}";
-    const ids: Record<string, string> = {};
+    const ids = Object.create(null) as Record<string, string>;
     for (const [name, operation] of Object.entries(value)) {
       if (!operationIds.has(operation)) {
         throw new TypeError("登録されていない operation が含まれています。");
