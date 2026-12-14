@@ -478,3 +478,12 @@ No changes were made to `main`; no merge or pull request was created. Stop point
 - README と利用者向けガイドに adapter の責務・値の受け渡し規則を追記した。
 - 変更は sample / docs のみ。rStats.js の計算関数、既存 API、package exports、schema は変更していない。
 - この段階では計画上の方針に従い、TypeScript compile、Vitest、manifest generation、CI、ブラウザー実行は行っていない。コードは静的なソース確認に基づく未実行の変更として扱う。
+
+
+- Metadata generator を拡張し、union variant に含まれる common type preset を引き継ぐようにした。`MatrixInput | null` は `matrix-picker`、`MatrixInput | Sample` は `vector-or-matrix-picker` に解決する。これにより nullability / union のために matrix 入力が汎用 JSON editor へ退化することを防ぐ。
+- `fit` / `object` path のソース定義 object も `model-result-picker` 候補とし、opaque object だけに限定しない。
+- generator smoke assertion に `princomp.x`、`princompPredict.fit`、`princompPredict.newdata` の widget 期待値を追加した。manifest 生成時にこの型推定が崩れれば generator が失敗する。
+- `test/ui.test.ts` に PCA の matrix 引数と fit object を経由した `princompPredict` の end-to-end invocation test を追加した。
+- sample の matrix adapter は JSON を有限・矩形の数値行列に検証し、model-result adapter は保存済み `PrincompResult` オブジェクト本体を渡す。ガイドと metadata format 文書にも union / model-result の規則を追記した。
+- 変更対象: UI metadata generator、UI test、sample app、sample README、UI integration guide、metadata format、progress log。統計計算実装・既存計算 API・package exports は変更していない。
+- この計画の指示に従い、Vitest / TypeScript compile / metadata generation / schema validation / CI / browser execution は実施していない。新規テストと generator smoke assertion は未実行である。
