@@ -1,0 +1,130 @@
+# 設定 UI 自動生成ガイド
+
+このガイドは、`@numero-uno-jpn/rstats` の公開関数から設定 UI を構築するアプリ開発者向けです。
+
+## 1. インストールと読み込み
+
+公開 package は UI helper と生成済み metadata manifest を別の subpath で提供します。
+
+```ts
+import uiMetadata from "@numero-uno-jpn/rstats/ui-metadata" with { type: "json" };
+import { mean } from "@numero-uno-jpn/rstats";
+import {
+  listUiFunctions,
+  resolveUiDefinition,
+  buildFunctionArguments,
+  invokeUiFunction,
+  renderUiForm,
+} from "@numero-uno-jpn/rstats/ui";
+```
+
+`ui-metadata` はビルド時に生成される構造情報です。TypeScript 宣言、TSDoc、既存の UI hints、共通 preset を統合します。統計的意味や全入力制約を完全に記述した仕様書ではありません。
+
+## 2. 関数カタログと overload の選択
+
+```ts
+const available = listUiFunctions(uiMetadata, "descriptive", "analysis");
+const definition = resolveUiDefinition(uiMetadata, "mean", "vector");
+```
+
+`listUiFunctions` の role は関数の公開領域に基づく分類です。利用者向けに表示する関数を選ぶ最終判断はアプリ側で行ってください。関数に複数 overload がある場合、曖昧なまま選択せず overload ID を指定します。
+
+## 3. UI 値から関数引数を作る
+
+```ts
+const values = {
+  x: [2, 4, 6, 8],
+  "options.trim": 0,
+  "options.naRm": false,
+};
+
+const built = buildFunctionArguments(definition, values);
+if (built.ok) {
+  const result = mean(...built.args);
+}
+```
+
+nested options はドット区切りの flat path と nested object のどちらでも渡せます。位置引数の途中が省略され、後ろの引数が指定されている場合は、位置を維持するため中間に `undefined` が挿入されます。
+
+既存関数を直接呼び出す場合と同じく、UI helper は統計計算を行いません。型構造と選択肢を検査しますが、統計的な値域・単位・データ品質など、型宣言だけでは判断できない制約を網羅するものではありません。
+
+簡潔に呼び出す場合は `invokeUiFunction(fn, definition, values)` を使えます。成功時は `value` と組み立て済み `args`、失敗時は control path に対応した `errors` が返ります。
+
+## 4. Vanilla DOM Renderer
+
+`renderUiForm` は標準的な数値・文字列・真偽値・選択肢入力と、汎用的な配列・object editor を描画します。
+
+```ts
+let values = { ...definition.initialValues };
+const host = document.querySelector("#settings")!;
+
+function update(path: string, value: unknown) {
+  values = { ...values, [path]: value };
+  render();
+}
+
+function render() {
+  const form = renderUiForm(definition, {
+    values,
+    onChange: update,
+    adapters,
+  });
+  host.replaceChildren(form);
+}
+
+render();
+```
+
+Renderer は状態管理を持ちません。アプリ側が `values` を保持し、`onChange` を受けて再描画します。条件付き control の表示・有効状態も、再描画時に現在の値から評価されます。
+
+Renderer は必須入力を HTML の required 属性にも反映します。非表示 control と非表示 group 内の control は disabled として扱い、ブラウザー標準のフォーム検証対象から外します。最終的な呼び出し前には、必ず `buildFunctionArguments` または `invokeUiFunction` を通してください。
+
+## 5. アプリ固有 widget adapter
+
+データフレーム、列選択、行列、formula editor などはアプリのデータモデルに依存するため、rStats.js は特定の UI やデータ管理方式を仮定しません。必要な widget 名に adapter を渡します。
+
+```ts
+import type { UiWidgetAdapter } from "@numero-uno-jpn/rstats/ui";
+
+const adapters: Record<string, UiWidgetAdapter> = {
+  "data-frame-picker": ({ document, control, value, disabled, onChange }) => {
+    const select = document.createElement("select");
+    select.disabled = disabled;
+
+    // アプリが管理する dataset catalog から option を追加する。
+    for (const dataset of datasets) {
+      const option = document.createElement("option");
+      option.value = dataset.id;
+      option.textContent = dataset.label;
+      option.selected = dataset.id === value;
+      select.append(option);
+    }
+
+    select.addEventListener("change", () => onChange(select.value));
+    return select;
+  },
+};
+```
+
+adapter は control の path・説明・既定値などを参照できます。値を変更したら `onChange` を呼びます。adapter が返す要素のアクセシビリティ、ラベルとの関連付け、値の型は adapter の責務です。Renderer は返された要素に ID と required / ARIA 属性を設定します。
+
+## 6. React / Vue 等への接続
+
+別の UI フレームワークを使う場合、DOM Renderer を使う必要はありません。`ResolvedUiDefinition.controls` を描画し、次の規則を共通利用します。
+
+- `path` を状態キーとして使用する。
+- `widget` に対応するアプリ側 component を選ぶ。
+- `visibleWhen` は `getVisibleUiControls` で評価する。
+- `enabledWhen` は `isUiControlEnabled` で評価する。
+- 送信時は `buildFunctionArguments` または `invokeUiFunction` を使う。
+
+UI framework、CSS、テーマ、フォーム状態管理はアプリ側で自由に選択できます。
+
+## 7. 安全性と互換性の境界
+
+- manifest は TypeScript の API 形状と UI 構築用 metadata です。統計的な正しさを保証するものではありません。
+- widget suggestion は構造に基づく初期候補であり、最終的な入力方法は adapter や追加 metadata で決めます。
+- unknown / opaque type を推測で具体的な統計入力に変換しません。
+- UI で非表示にしたことを理由に、既存関数の統計的制約や計算仕様を変更しません。
+- 関数の引数・既定値・戻り値は既存 rStats.js API が正本です。
+- `ui-metadata` は追加 subpath であり、既存の計算 API を変更しません。
