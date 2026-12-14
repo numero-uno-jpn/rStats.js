@@ -7,7 +7,8 @@
 - 関数仕様: 50 件（全件 draft）
 - 共通型: 153 件
 - 仕様形式: rStats-CS 0.1.0
-- 対象範囲: 公開契約、統計的定義、境界・欠損値、戻り値、エラー・警告、テスト参照の静的レビュー
+- 対象範囲: 50仕様の意味説明・overload・error/warning・verification metadata の一覧点検、既存 A.90–A.109 の設計記録確認、および chi-squared 3関数の重点的な実装・境界レビュー
+- 監査の限界: 全50仕様の全条項を実装・テストと一行ずつ突合した完全監査ではない。分野別の統計的論点と不足の可能性を記録した静的 desk review である。
 - 実行検証: 未実施。本記録は数値計算の正しさや R との数値一致を証明しない。
 
 ## 関数別の監査対象
@@ -20,6 +21,8 @@
 | descriptive | sum, mean, variance, sd, median, range, prod, cumsum, diff, quantile, IQR, fivenum, rank, geometricMean, modes, meanAD, cov, cor |
 
 ## 監査観点と所見
+
+50仕様の metadata inventory では、全件に統計的意味の details と既存 test 参照があり、仮説検定3関数には hypotheses、GLM には条件付き warning 定義があることを確認した。fixture / oracle 参照のない仕様も多く、test path の存在だけで各条項の網羅性は保証されない。
 
 ### 分布関数（27関数）
 
@@ -62,6 +65,8 @@
 4. 仕様に参照されたテスト・fixture・oracle は traceability links であり、各条項の網羅的なテスト保証ではない。README の注意書きを維持する。
 
 ## 残課題
+
+- 全50仕様について、個々の数式・境界・エラー条件を実装本体とテストケースへ条項単位で再照合する作業は残る。今回の監査はその優先箇所を明確にする desk review であり、網羅的な独立監査を完了したという意味ではない。
 
 - catalog は公開 API 全体を網羅していない。今回追加した `scripts/rstats-cs/report-coverage.mjs` と `npm run spec:coverage` により、package.json の公開 entry points に対する未収録 runtime function と common type の孤立を一覧化できるようにした。スクリプト自体はこのセッションでは実行していない。
 - 共通型の direct-use / indirect-use / orphan 集計も同スクリプトで報告する。未使用型は直ちに削除せず、将来仕様用・共有型・不要型を人手で分類する。
