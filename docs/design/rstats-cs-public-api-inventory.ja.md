@@ -54,8 +54,9 @@ Root `src/index.ts` re-exports six areas (special, distributions, tests, linalg,
 - package version is `1.44.3`.
 - There are 18 API entry points (root plus 17 subpaths), excluding `./package.json`.
 - Every current entry point has a `types` target and a matching source entry path by the repository's build layout.
-- Current catalog contains 50 function drafts. This is only a partial subset of the exported API.
-- The generated inventory and exact gap counts have not yet been executed or reviewed.
+- Current catalog contains 88 function drafts (9 hypothesis tests, 60 distributions, 18 descriptive functions, 1 GLM). This is only a partial subset of the exported API.
+- The recorded inventory workflow established 18 entry points, 3,265 export paths, 2,026 distinct resolved symbols, 1,500 callable function export paths, 923 distinct callable function symbols, and 1,103 distinct non-function type exports.
+- The 88-contract catalog corresponds to 88 distinct function symbols; estimated remaining gaps are 835 distinct functions / 1,324 function export paths. The latest recorded complete validation run (49211851694) was for 86 contracts; the two later contracts (`ksTest`, `wilcoxTest`) have not been revalidated by that workflow.
 
 
 ## 型構造・参照依存の追加
@@ -72,3 +73,10 @@ Root `src/index.ts` re-exports six areas (special, distributions, tests, linalg,
 初回実行で確認した distinct type export 1,103件のうち、1,002件が function signature から参照され、2件が他の公開型からのみ参照され、99件は他の公開 API 型から参照されない standalone type export だった。この分類は依存関係の分類であり、仕様がすでに存在するという意味ではない。
 
 この情報により、関数 contract の引数・戻り値・options record に統合できる型と、独立した型契約が必要なものを分けてレビューできる。
+
+
+## 2026-12-14 状態更新
+
+- 現行 catalog 88件の集計は `docs/design/rstats-cs-public-api-gap-analysis.ja.md` を正とする。
+- inventory の公開 API 分母（3,265 export paths / 923 distinct functions 等）は記録済み workflow の artifact に基づく。88件追加後の coverage checker の再実行は未実施。
+- 本更新は文書と既存記録の静的な突合のみであり、workflow・schema・Compiler API・Vitest は実行していない。
