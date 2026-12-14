@@ -1418,3 +1418,8 @@ common-types registry は153型（scalar 7、vector 10、table 1、formula 1、r
 - 10個の common option record を追加し、common-types registry は165から175型になった。
 - Catalog は68から83 draft、distribution contracts は45から60になった。README も更新。
 - validation workflow run 49207214307 で検証待ち。完了前の仕様として扱う。
+
+
+### A.125 — tTest option metadata の JSON Schema 不整合修正
+- run 49207240664 の `spec:validate` で、tTest の6つの option descriptor に schema 必須の `required` が欠けていることを Ajv が検出した。
+- 全 option に `required: false` を明示した。修正後 workflow で再検証する。
