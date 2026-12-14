@@ -1410,3 +1410,11 @@ common-types registry は153型（scalar 7、vector 10、table 1、formula 1、r
 - `npm run spec:validate` の実行で、新規分布仕様以外に既存の tTest interface control 5項目が options path を欠いていたこと、および geometricMean / meanAD の catalog ID と spec ID が不一致だったことを検出。
 - tTest controls を `options.*` に修正し、catalog ID を対応する contract の kebab-case ID に統一した。
 - 修正後 workflow run 49206933378 で再検証中。
+
+
+### A.124 — 分布関数の仕様カバレッジ第2拡張
+- F / logistic / arcsine / inverse-gamma / Kumaraswamy の5分布について density / CDF / quantile の15関数仕様を追加。
+- F は central / noncentral の切替を ncp の省略有無として記録。arcsine は base R / extraDistr の標準関数ではない project-provided API と明記した。
+- 10個の common option record を追加し、common-types registry は165から175型になった。
+- Catalog は68から83 draft、distribution contracts は45から60になった。README も更新。
+- validation workflow run 49207214307 で検証待ち。完了前の仕様として扱う。
