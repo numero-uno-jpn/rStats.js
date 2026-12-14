@@ -67,7 +67,6 @@ const BUILTIN_WIDGETS = new Set([
   "composite-input",
   "formula-editor",
   "formula-input",
-  "unknown",
 ]);
 function requiresApplicationAdapter(widget) {
   return ADAPTER_REQUIRED_WIDGETS.has(widget) || !BUILTIN_WIDGETS.has(widget);
