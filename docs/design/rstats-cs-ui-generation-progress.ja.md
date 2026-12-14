@@ -575,3 +575,6 @@ No changes were made to `main`; no merge or pull request was created. Stop point
 
 - fallback label dictionary を見直し、context により意味が変わる `y` / `alpha` / `sigma` を一律に「outcome / significance / standard deviation」と表示しないよう変更。generic な名前に戻し、shape / rate / probability / noncentrality / covariance / fitted model 等、型・引数用途から比較的明確な共通 label を追加した。これにより label を読みやすくするために統計的意味を誤って断定するリスクを抑える。
 - tTest option descriptors の不足 help を補い、主要な分析 control で既存 contract / TSDoc が根拠を持つ箇所を優先した。生成 manifest の labelSource / help coverage 数は未再生成のため未確定。
+
+
+- matrix adapter を関数名・引数 path 付きで結び付ける `createAnalysisMatrixAdapters` を追加。10関数の許可 path とアプリ側 default matrix を照合し、未登録 path / default の不足を明示的に拒否する。sample の princomp / varimax をこの factory に切り替え、matrix adapter の誤接続を防ぐ契約を追加。
