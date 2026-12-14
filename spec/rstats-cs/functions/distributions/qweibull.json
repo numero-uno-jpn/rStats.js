@@ -78,8 +78,7 @@
       "Scalar input returns a scalar. number[] input returns a number[] and Float64Array input returns a Float64Array of the same length.",
       "The positional shape parameter is required; scale defaults to 1.",
       "The quantile is non-negative; probability endpoints are handled explicitly according to lowerTail and logP.",
-      "",
-      "The implementation has explicit limiting behavior for infinite shape or scale parameters."
+        "The implementation has explicit limiting behavior for infinite shape or scale parameters."
     ],
     "statisticalNotes": [
       "The distribution function and quantile are generalized inverses; endpoint conventions follow the implementation and are reviewed separately."
