@@ -81,6 +81,55 @@ const multiplyPublishedSymbols = [...symbolPaths.entries()]
   .filter(([, paths]) => paths.length > 1)
   .map(([symbolKey, paths]) => ({ symbolKey, paths }));
 
+const exportByApiId = new Map(inventory.exports.map((item) => [item.apiId, item]));
+function aggregateRows(rows) {
+  const groups = new Map();
+  for (const row of rows) {
+    const api = exportByApiId.get(row.apiId);
+    const key = `${row.symbolKey ?? row.apiId}::${row.exportName}`;
+    const group = groups.get(key) ?? {
+      symbolKey: row.symbolKey,
+      exportName: row.exportName,
+      status: row.status ?? "not-yet-contracted",
+      contractId: row.contractId ?? null,
+      overloadCount: api?.overloads?.length ?? 0,
+      paths: [],
+      subpaths: [],
+      declarationSource: api?.declarations?.[0]?.source ?? null,
+    };
+    group.paths.push(row.apiId);
+    if (!group.subpaths.includes(row.subpath)) group.subpaths.push(row.subpath);
+    groups.set(key, group);
+  }
+  return [...groups.values()].map((group) => ({
+    ...group,
+    paths: group.paths.sort(),
+    subpaths: group.subpaths.sort(),
+  })).sort((a, b) => a.exportName.localeCompare(b.exportName) || String(a.symbolKey).localeCompare(String(b.symbolKey)));
+}
+const uniqueFunctionRows = aggregateRows(functionRows);
+const uniqueNonFunctionRows = aggregateRows(nonFunctionExports.map((item) => ({
+  apiId: item.apiId,
+  subpath: item.subpath,
+  exportName: item.exportName,
+  symbolKey: item.symbolKey,
+  status: "not-yet-contracted",
+  contractId: null,
+})));
+const uniqueFunctionCounts = {
+  coveredShape: uniqueFunctionRows.filter((row) => row.status === "covered-shape").length,
+  partial: uniqueFunctionRows.filter((row) => row.status === "partial").length,
+  uncovered: uniqueFunctionRows.filter((row) => row.status === "uncovered").length,
+};
+const functionPathCountsBySubpath = Object.fromEntries(inventory.entryPoints.map((entry) => {
+  const rows = functionRows.filter((row) => row.subpath === entry.subpath);
+  return [entry.subpath, {
+    exportPaths: rows.length,
+    coveredShape: rows.filter((row) => row.status === "covered-shape").length,
+    partial: rows.filter((row) => row.status === "partial").length,
+    uncovered: rows.filter((row) => row.status === "uncovered").length,
+  }];
+}));
 const report = {
   formatVersion: "1.0.0",
   package: inventory.package,
@@ -90,16 +139,23 @@ const report = {
     functionExportPathEntries: functionExports.length,
     nonFunctionExportPathEntries: nonFunctionExports.length,
     distinctResolvedSymbols: symbolPaths.size,
+    distinctFunctionSymbols: uniqueFunctionRows.length,
+    distinctNonFunctionSymbols: uniqueNonFunctionRows.length,
   },
   functionCoverage: {
     coveredShape: functionRows.filter((row) => row.status === "covered-shape").length,
     partial: functionRows.filter((row) => row.status === "partial").length,
     uncovered: functionRows.filter((row) => row.status === "uncovered").length,
     rows: functionRows,
+    uniqueSymbols: uniqueFunctionCounts,
+    uniqueRows: uniqueFunctionRows,
+    bySubpath: functionPathCountsBySubpath,
   },
   nonFunctionCoverage: {
     status: "not-yet-contracted",
     count: nonFunctionExports.length,
+    uniqueCount: uniqueNonFunctionRows.length,
+    uniqueRows: uniqueNonFunctionRows,
     rows: nonFunctionExports.map((item) => ({
       apiId: item.apiId,
       kind: item.kind,
@@ -124,11 +180,17 @@ console.log(JSON.stringify({
   package: report.package,
   ...report.inventory,
   functionCoverage: {
-    coveredShape: report.functionCoverage.coveredShape,
-    partial: report.functionCoverage.partial,
-    uncovered: report.functionCoverage.uncovered,
+    exportPaths: {
+      coveredShape: report.functionCoverage.coveredShape,
+      partial: report.functionCoverage.partial,
+      uncovered: report.functionCoverage.uncovered,
+    },
+    uniqueSymbols: report.functionCoverage.uniqueSymbols,
   },
-  nonFunctionNotYetContracted: report.nonFunctionCoverage.count,
+  nonFunctionNotYetContracted: {
+    exportPaths: report.nonFunctionCoverage.count,
+    uniqueSymbols: report.nonFunctionCoverage.uniqueCount,
+  },
   orphanContracts: report.orphanContracts.length,
   multiplyPublishedSymbols: report.multiplyPublishedSymbols.length,
   output: relative(root, outPath).split(sep).join("/"),
