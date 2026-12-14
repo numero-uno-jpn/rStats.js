@@ -197,9 +197,47 @@ sample app の `createValuePickerAdapter` は、`id` と表示 label から候�
 
 ### emmeans の fit kind registry
 
-sample app では `lmer` で作成した fit object を `kind: "lmer"` として registry に保持し、`emmeans` adapter は許可 kind `["lmer"]` だけを選択肢にします。UI integration test にも lmer → emmeans の invocation 比較を追加しました（未実行）。PCA predictor の registry は `["princomp"]` です。異なる fit type を同じ picker に混在させず、consumer ごとに許可する kind を明示してください。
+sample app の `model-registry.ts` は fit kind を明示した app-side registry です。対応 kind は `lm` / `aov` / `glm` / `manova` / `lmer` / `glmer` / `clm` / `clmm` / `polr` / `coxph` / `coxme` と、既存 API が受け取る `emmprep` / `emmGrid` result です。registry は kind を記録するだけで fit を生成しません。アプリが実際に生成・保持した object だけを登録します。
 
 lmer の fit は内部状態を持つため、adapter は JSON 化・structured clone した値ではなく、元の fit object をそのまま渡します。これにより fit の内部情報を失わず後続解析へ接続できます。
 
 
 matrix adapter の共通化例として、PCA の `princomp` と因子負荷量の `varimax` に同じ JSON 数値行列 adapter を接続しています。adapter は有限値・矩形性を確認し、行列が正方・対称・正定値であるべきかといった関数固有の条件は既存の rStats.js 関数に委譲します。共通 adapter に関数ごとの統計制約を重複実装しないでください。
+
+
+### emmeans model kind registry の利用
+
+```ts
+import {
+  createModelResultRegistry,
+  EMMEANS_MODEL_RESULT_KINDS,
+} from "./model-registry.js";
+
+const models = createModelResultRegistry();
+
+// fit は既存の rStats.js 関数から得た object 本体を登録する。
+models.register({ id: "fit-1", label: "Mixed model", kind: "lmer", value: fit });
+
+// emmeans 用 picker は consumer の許可 kind で候補を絞る。
+// list は毎回現在の registry を読むため、後から追加した fit も表示される。
+const choices = models.list(EMMEANS_MODEL_RESULT_KINDS);
+```
+
+`emmeans` の model-result registry は複数の fit kind を扱いますが、別 consumer が同じ全 kind を受け入れると仮定してはいけません。特に `emtrends` は fitted model を要求し、EmmGrid は受け付けません。consumer ごとに公開シグネチャ・実装契約を確認した allowlist を用意してください。`emmipData` の plot data は fitted-model registry とは別の value kind として管理します。
+
+### record-input の用途別 adapter
+
+sample の `record-adapters.ts` は、record を単一の汎用 JSON editor に押し込まず、値の形が確定している用途に専用 adapter factory を提供します。
+
+| 対象 | adapter | 入力規則 |
+|---|---|---|
+| `aggregate.by` | `groupingLabelsAdapter` | 名前付き grouping map。意味上の解釈は推測せず、argument builder に委譲 |
+| `distSummary.params` | `numericRecordAdapter()` | 有限数値の名前付き map |
+| `btm.options.contestCovariates` | `stringPairRecordAdapter` | 値は文字列2個の配列 |
+| `mediate.options.covariates` | `numericRecordAdapter()` | 有限数値の名前付き map |
+| `nls.options.start` | `numericRecordAdapter()` | 初期パラメータ値の有限数値 map |
+| `pivotLonger.options.namesTransform` | `namesTransformAdapter(callbacks)` | JSON の callback ID をアプリ側の関数本体へ解決 |
+| `rmaMv.options.R` | `namedMatrixRecordAdapter` | names と同じ次数の有限数値正方行列 map |
+| `tmerge.options.ops` | `timeOperationRegistryAdapter(operations)` | operation ID をアプリ側 registry の value へ解決 |
+
+callback と operation は JSON 化できないため、UI では registry key を編集し、adapter が元の関数・object に戻します。登録されていない ID は拒否します。各 adapter は入力形式を検査するもので、関数固有の統計的制約を代替しません。最終的な shape check は `buildFunctionArguments` / `invokeUiFunction` と既存 API に委ねます。
