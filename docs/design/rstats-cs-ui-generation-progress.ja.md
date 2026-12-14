@@ -186,6 +186,22 @@ UI metadata manifest に、関数、overload、parameter、再帰型構造、con
 
 
 
+
+## 2026-12-14 — manifest identity / compatibility
+
+- 生成 manifest に package name / version を追加し、どの rStats.js package version の TypeScript API から生成された metadata かを明示する。
+- UI runtime type に `package` と `formatVersion` を optional property として追加。既存の軽量テスト fixture との互換性を保ちつつ、生成 manifest の情報を型表現できるようにした。
+- JSON Schema では `package.name` / `package.version` を必須化し、formatVersion は独立した manifest schema version として扱う。
+- UI generation guide に patch / minor / major の互換性方針を記載。package version と manifest format version を混同しないよう明記。
+- このセッションでは manifest 再生成・schema validation は実行していない。
+
+コミット:
+- `4b540db` generator package identity
+- `8388ce8` manifest schema package identity
+- `4af26d3` runtime manifest type
+- `e4b348b` compatibility guide
+- `8cea030` manifest format documentation
+
 ## 2026-12-14 — 生成 UI の実用サンプル追加
 
 - `examples/ui-generated-app/` に vanilla DOM の小さな統計アプリを追加した。関数専用のフォーム項目を手書きせず、生成 manifest から `mean` の overload definition を解決し、`renderUiForm` でフォームを描画する。
