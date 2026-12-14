@@ -40,7 +40,8 @@ for (const contract of contracts) {
 const functionExports = inventory.exports.filter((item) => item.kind === "function");
 const nonFunctionExports = inventory.exports.filter((item) => item.kind !== "function");
 const functionRows = functionExports.map((item) => {
-  const matches = item.symbolKey ? contractByImplementation.get(item.symbolKey) ?? [] : [];
+  const symbolMatches = item.symbolKey ? contractByImplementation.get(item.symbolKey) ?? [] : [];
+  const matches = symbolMatches.filter((candidate) => candidate.name === item.exportName);
   const contract = matches.length === 1 ? matches[0] : null;
   let status = "uncovered";
   let reason = matches.length > 1 ? "multiple contracts map to this implementation" : "no exact implementation source/symbol mapping";
@@ -132,6 +133,6 @@ console.log(JSON.stringify({
   multiplyPublishedSymbols: report.multiplyPublishedSymbols.length,
   output: relative(root, outPath).split(sep).join("/"),
 }, null, 2));
-if (report.functionCoverage.uncovered > 0 || report.functionCoverage.partial > 0 || report.orphanContracts.length > 0) {
+if (report.functionCoverage.uncovered > 0 || report.functionCoverage.partial > 0 || report.nonFunctionCoverage.count > 0 || report.orphanContracts.length > 0) {
   process.exitCode = 1;
 }
