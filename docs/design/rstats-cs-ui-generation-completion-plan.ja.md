@@ -655,3 +655,21 @@ The final `princomp.options.covmat` adapter path is optional and remains omitted
 - UI metadata CI: run `49411743709` passed all steps and uploaded artifact `16816623787`. See the progress log for test counts and exact boundaries.
 
 Next work should prioritize consumer-specific model-result kinds, then additional matrix invocation examples where useful, then incremental high-use help coverage. Keep generated artifacts in CI, not committed; do not merge or create a PR.
+
+
+## 2026-12-14 — model-result consumer family expansion
+
+- The sample model registry now has consumer-specific allowlists for emmeans, lm, glm, lmer, glmer, clm, clmm, polr, coxph, coxme, ANOVA, and MANOVA families. The lists are based on the public fit/result types (LmResult, GlmResult, LmerResult, GlmerResult, ClmResult, ClmmResult, PolrResult, CoxphResult, CoxmeResult, etc.), not broad labels such as regression.
+- The lm allowlist covers confidence intervals, predictions, and lm diagnostics; the glm allowlist covers summary, residuals, leverage/influence diagnostics, predictions, and dispersion estimates. Mixed model maps distinguish single-fit consumers from model-comparison overloads.
+- `lmerAnova` comparison accepts arrays of LmerResult; `glmerAnova` comparison accepts arrays mixing GlmerResult / LmerResult / GlmResult. These are recorded as separate multi-fit kind lists; the current single-result picker is not claimed to implement their array selection UI.
+- The test suite now verifies the LM, GLM, mixed, ordinal, survival, ANOVA, and MANOVA allowlists. UI workflow `49414129773` on code commit `45bbfb06a835b512457ff626d6fd2151c5f36dfa` passed all steps: 57 tests across 4 files (26 adapter-specific), typecheck, locale validation, metadata/schema/gap generation, npm pack dry-run, and generated sample build. Artifact `16819513013`.
+- Remaining model-result bucket is still 150 analysis controls / 133 functions. The registry currently accepts only the emmeans fit-kind set plus emmprep / emmGrid, so other result families such as betareg, nls, multinom, rma/rmaMv, rlm/rq, glmnet, time-series fits, and clustering results still need their own app-owned kinds and consumer maps. The visible sample picker wiring is still emmeans + PCA; the broader maps are tested contracts, not yet individual forms.
+
+
+### Handoff — model-result work remaining
+
+1. Extend the app-owned registry kind universe beyond the current emmeans fit set for the remaining typed result families (betareg, nls, multinom, rma/rmaMv, rlm/rq, glmnet, time-series and clustering results).
+2. Use overload-aware consumer keys when one function accepts different fit kinds or single-fit vs multi-fit overloads. The glmerAnova / lmerAnova comparison lists demonstrate why function-name-only filtering is insufficient.
+3. Add a multi-select model-result adapter for array-of-fits overloads, with identity preservation and minimum selection counts.
+4. Wire the existing consumer maps into generated forms as sample UI panels where useful; current visible examples remain emmeans and PCA.
+5. Continue P1 model-result controls before P3/P4 developer controls; keep the public API contract coverage backlog separate from UI metadata coverage.
