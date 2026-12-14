@@ -168,8 +168,12 @@ const functions = [...unique.values()].sort((a, b) =>
   const candidates = (contractByImplementation.get(source + "#" + symbol) ?? [])
     .filter((contract) => contract.name === item.name);
   const contract = candidates.length === 1 ? candidates[0] : null;
-  const overloads = item.overloads.map((signature, index) => {
-    const contractOverload = contract?.overloads[index] ?? null;
+  const overloads = item.overloads.map((signature) => {
+    const matchingContractOverloads = (contract?.overloads ?? []).filter((candidate) =>
+      candidate.arguments.length === signature.parameters.length &&
+      candidate.arguments.every((argument, index) =>
+        argument.id === signature.parameters[index]?.name && argument.position === index + 1));
+    const contractOverload = matchingContractOverloads.length === 1 ? matchingContractOverloads[0] : null;
     const hints = contractOverload
       ? contract.controls.filter((control) => {
           const path = typeof control.argument === "string" ? control.argument : null;
@@ -234,6 +238,10 @@ const summary = {
   parametersWithDocumentation: functions.reduce((sum, item) =>
     sum + item.overloads.reduce((n, overload) =>
       n + overload.parameters.filter((parameter) => parameter.description.length > 0).length, 0), 0),
+  overloadsWithMatchedContract: functions.reduce((sum, item) =>
+    sum + item.overloads.filter((overload) => overload.contractOverloadId !== null).length, 0),
+  overloadsWithoutMatchedContract: functions.reduce((sum, item) =>
+    sum + item.overloads.filter((overload) => overload.contractOverloadId === null).length, 0),
   overloadsWithHandAuthoredUiHints: functions.reduce((sum, item) =>
     sum + item.overloads.filter((overload) => overload.handAuthoredUiHints.length > 0).length, 0),
   generatedControls: functions.reduce((sum, item) =>
