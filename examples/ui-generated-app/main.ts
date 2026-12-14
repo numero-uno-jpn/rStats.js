@@ -494,7 +494,7 @@ async function main(): Promise<void> {
     if (!result.ok) {
       rotationResultOutput.textContent = result.errors
         .map((error) => error.path + ": " + error.message)
-        .join("\\n");
+        .join("\n");
       return;
     }
     rotationResultOutput.textContent = JSON.stringify(result.value, null, 2);
