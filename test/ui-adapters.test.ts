@@ -266,7 +266,7 @@ describe("sample UI record adapter value contracts", () => {
     expect(runAdapter(operationAdapter, '{"name":"missing"}').validity).toMatch(/登録済み operation ID/);
   });
 
-  it("rejects non-object JSON and malformed JSON while preserving the previous value", () => {
+  it("rejects non-object JSON and malformed JSON without emitting a replacement value", () => {
     const adapter = createRecordInputAdapters("aggregate")["record-input"]!;
     for (const source of ["null", "[]", '"text"', "{"]) {
       const result = runAdapter(adapter, source, { previous: true });
