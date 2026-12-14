@@ -221,9 +221,11 @@ export function renderUiForm(
       (nextValue) => options.onChange(control.path, nextValue),
     );
     widget.id = id;
-    widget.setAttribute("aria-required", String(control.required && isVisible));
+    const booleanControl = widget.tagName === "INPUT" && (widget as HTMLInputElement).type === "checkbox";
+    const nativeRequired = control.required && isVisible && !booleanControl;
+    widget.setAttribute("aria-required", String(nativeRequired));
     if ("required" in widget) {
-      (widget as HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement).required = control.required && isVisible;
+      (widget as HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement).required = nativeRequired;
     }
     field.append(label, widget);
     if (control.help) {
