@@ -109,3 +109,6 @@ The sample registry also declares the `lm`-only consumers `confint` and `predict
 
 
 The same result-kind registry now includes a GLM consumer map for `glmSummary`, `glmResiduals`, `glmHatvalues`, `glmRstandard`, `glmCooksDistance`, and `glmPredict`. Their public signatures consume `GlmResult`, so the picker admits `glm` fits and excludes ordinary `lm` fits. Together with the `lm` map (`confint` / `predict`) and the emmeans map, the sample now documents three distinct consumer families rather than treating all regression objects as interchangeable.
+
+
+Mixed-model consumers are also separated: `LMER_CONSUMER_MODEL_KINDS` covers `lmerPredict`, `lmerAnova`, `lmerSummary`, and `lmerContest`; `GLMER_CONSUMER_MODEL_KINDS` covers `glmerPredict` and `glmerAnova`. Each list admits only its matching fit kind, so a generalized mixed-model fit is not accidentally offered to an `lmer` consumer or vice versa.
