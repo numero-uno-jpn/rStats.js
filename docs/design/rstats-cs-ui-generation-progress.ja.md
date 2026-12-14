@@ -571,3 +571,7 @@ No changes were made to `main`; no merge or pull request was created. Stop point
 - 最新 manifest / gap report の再生成と件数差分の確定。metadata generation / schema validation を伴うため、実行検証を省略する現在の作業制約の下では実施していない。
 - TypeScript compile、Vitest、schema validation、CI、browser interaction は未実施。今回追加したコード・test・generator assertion を成功扱いにしない。
 - matrix adapter の10関数全てに対する画面実例と、各 consumer ごとの emmeans family registry の完全な invocation 実例は未完了。registry と共通 adapter の契約を追加した段階であり、全対象関数の動作確認ではない。
+
+
+- fallback label dictionary を見直し、context により意味が変わる `y` / `alpha` / `sigma` を一律に「outcome / significance / standard deviation」と表示しないよう変更。generic な名前に戻し、shape / rate / probability / noncentrality / covariance / fitted model 等、型・引数用途から比較的明確な共通 label を追加した。これにより label を読みやすくするために統計的意味を誤って断定するリスクを抑える。
+- tTest option descriptors の不足 help を補い、主要な分析 control で既存 contract / TSDoc が根拠を持つ箇所を優先した。生成 manifest の labelSource / help coverage 数は未再生成のため未確定。
