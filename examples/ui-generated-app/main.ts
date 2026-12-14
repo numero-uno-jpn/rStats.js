@@ -1,9 +1,10 @@
 import { mean } from "@numero-uno-jpn/rstats/descriptive";
 import { tTest } from "@numero-uno-jpn/rstats/tests";
 import { princomp, princompPredict, varimax, type PrincompResult } from "@numero-uno-jpn/rstats/multivariate";
-import { lmer } from "@numero-uno-jpn/rstats/mixed";
-import { createModelResultRegistry, EMMEANS_CONSUMER_MODEL_KINDS, modelResultKindsFromTypeText } from "./model-registry.js";
+import { lmer, lmerAnova } from "@numero-uno-jpn/rstats/mixed";
+import { createModelResultRegistry, EMMEANS_CONSUMER_MODEL_KINDS, LMER_COMPARISON_MODEL_KINDS, modelResultKindsFromTypeText } from "./model-registry.js";
 import { jsonRecordAdapter } from "./record-adapters.js";
+import { createModelResultMultiPickerAdapter } from "./model-multi-adapter.js";
 import { createAnalysisMatrixAdapters, matrixInputAdapter } from "./matrix-adapters.js";
 import { emmeans, emmSummary } from "@numero-uno-jpn/rstats/emmeans";
 import type { UiLocalizationCatalog, UiMetadataManifest, UiWidgetAdapter, UiTranslator } from "@numero-uno-jpn/rstats/ui";
@@ -30,6 +31,9 @@ const predictResultOutput = document.querySelector<HTMLOutputElement>("#predict-
 const mixedSettings = document.querySelector<HTMLDivElement>("#mixed-settings")!;
 const runMixedButton = document.querySelector<HTMLButtonElement>("#run-mixed")!;
 const mixedResultOutput = document.querySelector<HTMLOutputElement>("#mixed-result")!;
+const lmerAnovaSettings = document.querySelector<HTMLDivElement>("#lmer-anova-settings")!;
+const runLmerAnovaButton = document.querySelector<HTMLButtonElement>("#run-lmer-anova")!;
+const lmerAnovaResultOutput = document.querySelector<HTMLOutputElement>("#lmer-anova-result")!;
 const emmeansSettings = document.querySelector<HTMLDivElement>("#emmeans-settings")!;
 const runEmmeansButton = document.querySelector<HTMLButtonElement>("#run-emmeans")!;
 const emmeansResultOutput = document.querySelector<HTMLOutputElement>("#emmeans-result")!;
@@ -106,6 +110,33 @@ function createModelResultPickerAdapter<T>(
     },
     placeholderText,
   );
+}
+
+function jsonArrayInputAdapter(): UiWidgetAdapter {
+  return ({ document: ownerDocument, control, value, disabled, onChange }) => {
+    const textarea = ownerDocument.createElement("textarea");
+    textarea.rows = 4;
+    textarea.disabled = disabled;
+    textarea.setAttribute("aria-label", control.label);
+    textarea.value = Array.isArray(value) ? JSON.stringify(value, null, 2) : "";
+    textarea.addEventListener("change", () => {
+      const raw = textarea.value.trim();
+      if (!raw) {
+        textarea.setCustomValidity(control.required ? "配列を入力してください。" : "");
+        if (!control.required) onChange(undefined);
+        return;
+      }
+      try {
+        const parsed: unknown = JSON.parse(raw);
+        if (!Array.isArray(parsed)) throw new TypeError("Expected an array.");
+        textarea.setCustomValidity("");
+        onChange(parsed);
+      } catch {
+        textarea.setCustomValidity("配列形式のJSONを入力してください。");
+      }
+    });
+    return textarea;
+  };
 }
 
 async function main(): Promise<void> {
@@ -232,19 +263,23 @@ async function main(): Promise<void> {
 
   // A mixed-model fit is retained as a live model result and selected by emmeans.
   const lmerMetadata = metadata.functions.find((item) => item.name === "lmer");
+  const lmerAnovaMetadata = metadata.functions.find((item) => item.name === "lmerAnova");
   const emmeansMetadata = metadata.functions.find((item) => item.name === "emmeans");
-  if (!lmerMetadata || !emmeansMetadata) {
-    throw new Error("The generated UI manifest does not contain lmer / emmeans.");
+  if (!lmerMetadata || !lmerAnovaMetadata || !emmeansMetadata) {
+    throw new Error("The generated UI manifest does not contain lmer / lmerAnova / emmeans.");
   }
   const lmerOverload = lmerMetadata.overloads.find((overload) =>
     overload.parameters[0]?.name === "formula" && overload.parameters[1]?.name === "data");
+  const lmerAnovaOverload = lmerAnovaMetadata.overloads.find((overload) =>
+    overload.parameters.some((parameter) => parameter.name === "fits"));
   const emmeansOverload = emmeansMetadata.overloads.find((overload) =>
     overload.parameters[0]?.name === "object" &&
     overload.parameters[1]?.typeText === "string | readonly string[]");
-  if (!lmerOverload || !emmeansOverload) {
-    throw new Error("The lmer / emmeans overload metadata is incomplete.");
+  if (!lmerOverload || !lmerAnovaOverload || !emmeansOverload) {
+    throw new Error("The lmer / lmerAnova / emmeans overload metadata is incomplete.");
   }
   const lmerDefinition = resolveUiDefinition(metadata, lmerMetadata.id, lmerOverload.id);
+  const lmerAnovaDefinition = resolveUiDefinition(metadata, lmerAnovaMetadata.id, lmerAnovaOverload.id);
   const emmeansDefinition = resolveUiDefinition(metadata, emmeansMetadata.id, emmeansOverload.id);
   let lmerValues: Record<string, unknown> = {
     ...lmerDefinition.initialValues,
@@ -254,6 +289,10 @@ async function main(): Promise<void> {
   let emmeansValues: Record<string, unknown> = {
     ...emmeansDefinition.initialValues,
     specs: "treatment",
+  };
+  let lmerAnovaValues: Record<string, unknown> = {
+    ...lmerAnovaDefinition.initialValues,
+    fits: [],
   };
   const mixedModels = createModelResultRegistry();
   const lmerAdapters: Record<string, UiWidgetAdapter> = {
@@ -270,6 +309,17 @@ async function main(): Promise<void> {
       EMMEANS_CONSUMER_MODEL_KINDS.emmeans,
       "先に対応するモデルを推定してください",
     ),
+    "record-input": jsonRecordAdapter,
+  };
+  const lmerFitsAdapter = createModelResultMultiPickerAdapter(
+    () => mixedModels.list(LMER_COMPARISON_MODEL_KINDS),
+    LMER_COMPARISON_MODEL_KINDS,
+    2,
+  );
+  const lmerAnovaAdapters: Record<string, UiWidgetAdapter> = {
+    "array-input": (context) => context.control.path === "fits"
+      ? lmerFitsAdapter(context)
+      : jsonArrayInputAdapter()(context),
     "record-input": jsonRecordAdapter,
   };
 
@@ -297,29 +347,72 @@ async function main(): Promise<void> {
     emmeansSettings.replaceChildren(form);
   }
 
+  function renderLmerAnova(): void {
+    const form = renderUiForm(lmerAnovaDefinition, {
+      values: lmerAnovaValues,
+      adapters: lmerAnovaAdapters,
+      onChange: (path, value) => {
+        lmerAnovaValues = { ...lmerAnovaValues, [path]: value };
+        renderLmerAnova();
+      },
+    });
+    lmerAnovaSettings.replaceChildren(form);
+  }
+
   runMixedButton.addEventListener("click", () => {
-    const result = invokeUiFunction(lmer, lmerDefinition, lmerValues);
-    if (!result.ok) {
-      mixedResultOutput.textContent = result.errors
+    const treatmentResult = invokeUiFunction(lmer, lmerDefinition, lmerValues);
+    if (!treatmentResult.ok) {
+      mixedResultOutput.textContent = treatmentResult.errors
         .map((error) => error.path + ": " + error.message)
         .join("\n");
       return;
     }
-    const fit = result.value;
-    const modelNumber = mixedModels.list().length + 1;
+    const interceptResult = invokeUiFunction(lmer, lmerDefinition, {
+      ...lmerValues,
+      formula: "response ~ 1 + (1 | subject)",
+    });
+    if (!interceptResult.ok) {
+      mixedResultOutput.textContent = interceptResult.errors
+        .map((error) => error.path + ": " + error.message)
+        .join("\n");
+      return;
+    }
+    const fit = treatmentResult.value;
+    const interceptFit = interceptResult.value;
+    const modelNumber = Math.floor(mixedModels.list(["lmer"]).length / 2) + 1;
     mixedModels.register({
-      id: "lmer-" + modelNumber,
-      label: "Mixed model " + modelNumber,
+      id: "lmer-treatment-" + modelNumber,
+      label: "Treatment model " + modelNumber,
       kind: "lmer",
       value: fit,
     });
+    mixedModels.register({
+      id: "lmer-intercept-" + modelNumber,
+      label: "Intercept-only model " + modelNumber,
+      kind: "lmer",
+      value: interceptFit,
+    });
     emmeansValues = { ...emmeansValues, object: fit };
+    lmerAnovaValues = { ...lmerAnovaValues, fits: [fit, interceptFit] };
     mixedResultOutput.textContent = JSON.stringify({
       fixedEffects: fit.fixef,
       residualScale: fit.sigma,
       warnings: fit.warnings,
+      comparisonModels: ["Treatment model", "Intercept-only model"],
     }, null, 2);
     renderEmmeans();
+    renderLmerAnova();
+  });
+
+  runLmerAnovaButton.addEventListener("click", () => {
+    const result = invokeUiFunction(lmerAnova, lmerAnovaDefinition, lmerAnovaValues);
+    if (!result.ok) {
+      lmerAnovaResultOutput.textContent = result.errors
+        .map((error) => error.path + ": " + error.message)
+        .join("\n");
+      return;
+    }
+    lmerAnovaResultOutput.textContent = JSON.stringify(result.value, null, 2);
   });
 
   runEmmeansButton.addEventListener("click", () => {
@@ -335,6 +428,7 @@ async function main(): Promise<void> {
 
   renderLmer();
   renderEmmeans();
+  renderLmerAnova();
 
   // PCA demonstrates a matrix adapter; the predictor demonstrates a model-result adapter.
   const pcaMetadata = metadata.functions.find((item) => item.name === "princomp");
