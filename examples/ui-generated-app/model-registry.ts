@@ -167,3 +167,18 @@ export const COXPH_CONSUMER_MODEL_KINDS = {
 export const COXME_CONSUMER_MODEL_KINDS = {
   coxmePredict: ["coxme"],
 } as const;
+
+
+/** Linear-model and ANOVA consumers, including overloads that accept both fit classes. */
+export const ANOVA_CONSUMER_MODEL_KINDS = {
+  alias: ["lm"],
+  anova: ["lm"],
+  Anova: ["lm"],
+  aovSummary: ["aov", "lm"],
+  dummyCoef: ["lm"],
+  proj: ["lm", "aov"],
+} as const;
+
+export const MANOVA_CONSUMER_MODEL_KINDS = {
+  manovaSummary: ["manova"],
+} as const;
