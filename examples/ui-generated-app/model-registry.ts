@@ -82,3 +82,10 @@ export function createModelResultRegistry(): ModelResultRegistry {
   };
 }
 
+
+
+/** The public lm-family consumers below accept an LmResult object. */
+export const LM_CONSUMER_MODEL_KINDS = {
+  confint: ["lm"],
+  predict: ["lm"],
+} as const;
