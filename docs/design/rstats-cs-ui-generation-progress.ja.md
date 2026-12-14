@@ -630,3 +630,6 @@ No changes were made to `main`; no merge or pull request was created. Stop point
 - UI metadata format guide と sample README を更新。計画書の Phase 1 / 3 / 4 / 8 に i18n 作業を反映。
 - ここまでの変更はソース静的確認のみ。TypeScript typecheck、Vitest、Ajv schema validation、sample bundle、CI workflow はまだ実行結果を確認していない。実行成功とは扱わない。
 - main への統合・merge・PR 作成は行っていない。
+
+- 追加パス: catalog に `requiredMessageIds` を導入し、各 locale の翻訳漏れと未参照 message を CI で検出するようにした。`validateUiLocalizationReferences` と unit test を追加し、format guide / sample README に coverage 診断を反映。sample document の `lang` 属性も言語切替に同期する。
+- ローカルで validator script の JavaScript 構文と sample catalog の検査を独立再現し、2 locale / 5 message ID が通ることを確認した。これは TypeScript / Vitest / Ajv 全体の実行ではない。
