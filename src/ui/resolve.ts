@@ -21,6 +21,24 @@ function setPath(target: Record<string, unknown>, path: string, value: unknown):
   current[parts.at(-1)!] = value;
 }
 
+
+function validateControlChoices(control: UiControlMetadata): void {
+  if (!control.choices) return;
+  const values = control.choices.map((choice) => choice.value);
+  if (values.some((value) =>
+    value !== null && typeof value !== "string" && typeof value !== "number" && typeof value !== "boolean")) {
+    throw new TypeError("Choice values must be scalar for control " + control.path);
+  }
+  if (values.some((value, index) => values.slice(0, index).some((previous) => Object.is(previous, value)))) {
+    throw new TypeError("Duplicate choice value for control " + control.path);
+  }
+  const accepted = control.acceptedValues ?? control.options;
+  if (accepted && (accepted.length !== values.length ||
+      accepted.some((value) => !values.some((choice) => Object.is(choice, value))))) {
+    throw new TypeError("Choice descriptors must match accepted values for control " + control.path);
+  }
+}
+
 function compareControls(a: UiControlMetadata, b: UiControlMetadata): number {
   return a.order - b.order || a.path.localeCompare(b.path);
 }
@@ -63,6 +81,7 @@ export function resolveUiDefinition(
   }
   const overload = overloads[0]!;
   const rawControls = [...overload.controls].sort(compareControls);
+  for (const control of rawControls) validateControlChoices(control);
   const controls = translator
     ? rawControls.map((control) => localizeUiControl(control, translator))
     : rawControls;
