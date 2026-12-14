@@ -21,6 +21,8 @@ npm run spec:ui-metadata
 
 ## manifest の構造
 
+manifest の `package` には生成元 package の name / version を保持し、`formatVersion` は manifest schema 自体の互換性を示す。両者は独立して扱う。
+
 ### Function
 
 各 function symbol は安定 ID、公開 export path、subpath、宣言位置を持つ。同じ implementation symbol が複数の export path から公開される場合は一つに集約し、`apiIds` に全経路を保持する。
