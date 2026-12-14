@@ -435,6 +435,8 @@ MIT. Numerical kernels are ported from SciPy's xsf, scipy.stats and C translatio
 
 ## Automatic configuration UIs
 
+For the detailed integration guide (Japanese) and a runnable minimal app, see [the UI generation guide](docs/ui-generation-guide.ja.md) and [examples/ui-generated-app](examples/ui-generated-app/).
+
 The optional `/ui` subpath provides framework-neutral helpers for building settings screens from rStats.js metadata. The generated manifest is available from `/ui-metadata` in published packages. A renderer can use the control list and defaults without maintaining a separate form for every statistical function:
 
 ```ts
