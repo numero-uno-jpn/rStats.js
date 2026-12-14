@@ -108,6 +108,8 @@ const adapters: Record<string, UiWidgetAdapter> = {
 
 adapter は control の path・説明・既定値などを参照できます。値を変更したら `onChange` を呼びます。adapter が返す要素のアクセシビリティ、ラベルとの関連付け、値の型は adapter の責務です。Renderer は返された要素に ID と required / ARIA 属性を設定します。
 
+manifest の `requiresAdapter: true` は、アプリ固有 adapter が必須であることを示します。現時点では data-frame / matrix / vector-or-matrix picker、record editor、model-result picker が該当します。adapter が渡されない場合、標準 Renderer は入力を無効化して必要な adapter 名を表示します。
+
 ## 6. React / Vue 等への接続
 
 別の UI フレームワークを使う場合、DOM Renderer を使う必要はありません。`ResolvedUiDefinition.controls` を描画し、次の規則を共通利用します。
