@@ -64,7 +64,8 @@
         "functionsWithDocumentation",
         "functionsWithNoControls",
         "parametersWithDocumentedDefaults",
-        "controlsWithDocumentedDefaults"
+        "controlsWithDocumentedDefaults",
+        "controlsWithDefaultExpression"
       ],
       "properties": {
         "functionSymbols": {
@@ -132,6 +133,10 @@
           "minimum": 0
         },
         "controlsWithDocumentedDefaults": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "controlsWithDefaultExpression": {
           "type": "integer",
           "minimum": 0
         }
