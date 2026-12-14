@@ -587,3 +587,11 @@ No changes were made to `main`; no merge or pull request was created. Stop point
 
 
 - `createRecordInputAdapters(functionName, registries)` を追加し、8用途の record-input から関数名で adapter map を取得できるようにした。pivotLonger / tmerge は必要な app-side callback / operation registry がなければ明示エラーとし、未登録処理を推測で生成しない。
+
+
+## Stop point — 2026-12-15
+
+- Adapter follow-up pass 2 の実装・静的レビュー・記録を完了。対象は model-kind registry、record adapter registry、analysis matrix adapter factory、主要 control help / safe fallback labels。
+- 残る最初の作業は、最新 manifest / gap report の再生成と件数差分の確定。これは metadata generator / schema validation の実行を伴うため、今回の「実行検証を省略する」制約により保留。
+- TypeScript compile、Vitest、schema validation、CI、browser interaction は未実施。実行結果・動作成功を主張しない。
+- `main` への変更、merge、PR 作成は行っていない。
