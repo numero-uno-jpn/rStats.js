@@ -112,7 +112,7 @@ function createWidget(
     select.append(empty);
     for (const choice of choices) {
       const option = document.createElement("option");
-      option.value = JSON.stringify(choice);
+      option.value = JSON.stringify(choice) ?? "";
       option.textContent = String(choice);
       option.selected = Object.is(choice, value);
       select.append(option);
