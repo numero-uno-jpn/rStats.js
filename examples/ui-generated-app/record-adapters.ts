@@ -96,7 +96,7 @@ export function namesTransformAdapter(
     return resolved;
   }, {}, "（callback registry keys）", (value) => {
     if (value === null || typeof value !== "object" || Array.isArray(value)) return "{}";
-    const ids: Record<string, string> = {};
+    const ids = Object.create(null) as Record<string, string>;
     for (const [name, callback] of Object.entries(value)) {
       if (typeof callback !== "function" || !callbackIds.has(callback as (part: string) => PivotValue)) {
         throw new TypeError("登録されていない callback が含まれています。");
