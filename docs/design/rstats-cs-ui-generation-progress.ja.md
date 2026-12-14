@@ -188,6 +188,19 @@ UI metadata manifest に、関数、overload、parameter、再帰型構造、con
 
 
 
+
+## 2026-12-14 — 未登録 widget の adapter fail-closed
+
+- adapter-required 判定を既知のデータ widget の固定リストだけに限定せず、標準 DOM Renderer が実装する built-in widget registry と照合する方式に拡張。
+- built-in registry にない widget は自動的に `requiresAdapter: true` とし、adapter が提供されなければ Renderer は disabled placeholder を表示する。
+- これにより、将来 function contract に新しい widget 名が追加されても、無効な text fallback のまま利用可能に見える状態を防ぐ。
+- UI metadata format / developer guide に fail-closed 方針を追記。実行検証は未実施。
+
+コミット:
+- `2960bd8` generator built-in widget registry / adapter fallback
+- `cc990be` manifest format note
+- `fa64710` developer guide note
+
 ## 2026-12-14 — API role classification override
 
 - 既存の package subpath area による一次分類（analysis / support / developer / unclassified）を維持しつつ、必要な個別例外だけを安定 function ID で補正できる `functionRoles` registry を `ui-presets.json` に追加。
