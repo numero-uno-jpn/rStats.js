@@ -219,7 +219,14 @@ function matchesCommonType(type, typeId, active = new Set()) {
         const results = constituents.map((member) => matchesCommonType(member, typeId, active));
         return results.includes(false) ? false : results.includes(null) ? null : true;
       }
-      if (!isArrayOrTupleType(type)) return false;
+      if (!isArrayOrTupleType(type)) {
+        const symbolName = type.getSymbol()?.getName() ?? type.aliasSymbol?.getName();
+        const itemDefinition = commonTypeById.get(definition.itemType);
+        if (numericTypedArrayNames.has(symbolName) &&
+            (itemDefinition?.id === "number" ||
+              (itemDefinition?.kind === "semantic" && itemDefinition.variants?.includes("number")))) return true;
+        return false;
+      }
       const item = checker.getTypeArguments(type)[0];
       if (!item) return null;
       const nextActive = new Set(active);
