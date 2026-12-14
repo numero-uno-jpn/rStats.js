@@ -34,6 +34,10 @@ jobs:
         id: coverage
         continue-on-error: true
         run: npm run spec:coverage
+      - name: Validate current rStats-CS contracts
+        id: validation
+        continue-on-error: true
+        run: npm run spec:validate
       - name: Upload inventory and coverage report
         if: always()
         uses: actions/upload-artifact@v6
@@ -42,5 +46,5 @@ jobs:
           path: spec/rstats-cs/generated/
           if-no-files-found: error
       - name: Fail when the API inventory or coverage command failed
-        if: steps.coverage.outcome == 'failure'
+        if: steps.coverage.outcome == 'failure' || steps.validation.outcome == 'failure'
         run: exit 1
