@@ -390,3 +390,5 @@ UI metadata manifest に、関数、overload、parameter、再帰型構造、con
 - commits: `df77886` fallback labels; `10b9c41` schema; `8284cb5` runtime type; `ca2e501` gap report; `4738b31` format docs; `4f58143` developer guide.
 
 - Manifest compatibility correction: newly added summary counters, `labelSource`, and overload `controlExclusions` remain optional in the JSON Schema so older `0.1.0` manifests continue to validate; the generator emits them in current manifests. Fixed the schema's trailing comma after the required-list edit. commits: `0e43351`, `ba16e23`.
+
+- standalone sample typecheck then exposed nullable DOM query types captured by callbacks. Since the page owns these fixed elements and their IDs are present in index.html, changed the three queries to non-null assertions (commit `4b0946a`). The next workflow will verify the sample typecheck and bundle.
