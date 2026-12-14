@@ -3,6 +3,7 @@ import {
   createModelResultRegistry,
   modelResultKindsFromTypeText,
   APP_MODEL_RESULT_KINDS,
+  MODEL_RESULT_KIND_BY_TYPE,
   EMMEANS_MODEL_RESULT_KINDS,
   EMMEANS_CONSUMER_MODEL_KINDS,
   LM_CONSUMER_MODEL_KINDS,
@@ -655,5 +656,15 @@ describe("sample UI typed model-result kind resolver", () => {
     expect(registry.list(["nls"]).map((entry) => entry.value)).toEqual([nonlinear]);
     expect(APP_MODEL_RESULT_KINDS).toContain("betareg");
     expect(APP_MODEL_RESULT_KINDS).toContain("nls");
+  });
+});
+
+
+describe("sample UI model result type alias registry completeness", () => {
+  it("resolves every registered public result type alias to a supported app kind", () => {
+    for (const [typeName, kind] of Object.entries(MODEL_RESULT_KIND_BY_TYPE)) {
+      expect(modelResultKindsFromTypeText(typeName)).toEqual([kind]);
+      expect(APP_MODEL_RESULT_KINDS).toContain(kind);
+    }
   });
 });
