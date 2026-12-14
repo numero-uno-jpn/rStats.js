@@ -51,6 +51,32 @@ function parseNumericMatrixInput(source: string, allowVector: boolean): number[]
   return value as number[][];
 }
 
+function createValuePickerAdapter<T>(
+  choices: readonly { id: string; label: string; value: T }[],
+  placeholderText: string,
+): UiWidgetAdapter {
+  return ({ document: ownerDocument, value, disabled, onChange }) => {
+    const select = ownerDocument.createElement("select");
+    select.disabled = disabled;
+    const placeholder = ownerDocument.createElement("option");
+    placeholder.value = "";
+    placeholder.textContent = placeholderText;
+    select.append(placeholder);
+    for (const choice of choices) {
+      const option = ownerDocument.createElement("option");
+      option.value = choice.id;
+      option.textContent = choice.label;
+      option.selected = value === choice.value;
+      select.append(option);
+    }
+    select.addEventListener("change", () => {
+      const selected = choices.find((choice) => choice.id === select.value);
+      onChange(selected?.value);
+    });
+    return select;
+  };
+}
+
 function matrixAdapter(defaultMatrix: number[][], allowVector = false): UiWidgetAdapter {
   return ({ document: ownerDocument, control, value, disabled, onChange }) => {
     const textarea = ownerDocument.createElement("textarea");
@@ -153,26 +179,11 @@ async function main(): Promise<void> {
   const dataFrameAdapters: Record<string, UiWidgetAdapter> = {
     // Reusable for JSON-compatible record controls in other generated forms.
     "record-input": recordJsonAdapter,
-    "data-frame-picker": ({ document: ownerDocument, value, disabled, onChange }) => {
-      const select = ownerDocument.createElement("select");
-      select.disabled = disabled;
-      const placeholder = ownerDocument.createElement("option");
-      placeholder.value = "";
-      placeholder.textContent = "データセットを選択";
-      select.append(placeholder);
-      for (const dataset of datasets) {
-        const option = ownerDocument.createElement("option");
-        option.value = dataset.id;
-        option.textContent = dataset.label;
-        option.selected = value === dataset.data;
-        select.append(option);
-      }
-      select.addEventListener("change", () => {
-        const selected = datasets.find((dataset) => dataset.id === select.value);
-        onChange(selected?.data);
-      });
-      return select;
-    },
+    // The picker returns the selected DataFrame object, never the UI-only dataset ID.
+    "data-frame-picker": createValuePickerAdapter(
+      datasets.map((dataset) => ({ id: dataset.id, label: dataset.label, value: dataset.data })),
+      "データセットを選択",
+    ),
   };
 
   function renderTTest(): void {
@@ -235,26 +246,14 @@ async function main(): Promise<void> {
     "vector-or-matrix-input": matrixAdapter(predictionMatrix, true),
     "union-input": matrixAdapter(predictionMatrix, true),
     "numeric-vector-input": matrixAdapter(predictionMatrix, true),
-    "model-result-picker": ({ document: ownerDocument, value, disabled, onChange }) => {
-      const select = ownerDocument.createElement("select");
-      select.disabled = disabled;
-      const placeholder = ownerDocument.createElement("option");
-      placeholder.value = "";
-      placeholder.textContent = "先に主成分分析を実行してください";
-      select.append(placeholder);
-      fittedModels.forEach((model, index) => {
-        const option = ownerDocument.createElement("option");
-        option.value = String(index);
-        option.textContent = model.label;
-        option.selected = value === model.value;
-        select.append(option);
-      });
-      select.addEventListener("change", () => {
-        const selected = fittedModels[Number(select.value)];
-        onChange(select.value === "" ? undefined : selected?.value);
-      });
-      return select;
-    },
+    "model-result-picker": createValuePickerAdapter(
+      fittedModels.map((model, index) => ({
+        id: String(index),
+        label: model.label,
+        value: model.value,
+      })),
+      "先に主成分分析を実行してください",
+    ),
   };
 
   function renderPca(): void {
