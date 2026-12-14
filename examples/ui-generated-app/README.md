@@ -133,3 +133,6 @@ The sample also provides `createModelResultMultiPickerAdapter` for array-of-fits
 
 
 The visible lmerAnova example fits two nested LmerResult objects from the same data and feeds them through the multi-select adapter into the array overload. REML fits are refitted with ML by the function's default comparison behavior. The fits control uses the multi-select adapter; the optional names array remains an editable JSON array. The adapter does not emit onChange during initial rendering, avoiding recursive form renders.
+
+
+The glmerAnova form uses the documented binomial example data and compares the nested formulas `y ~ x + (1 | g)` and `y ~ x + f + (1 | g)`. Both fits share the same data object, response, family, link, and other comparison-relevant options. The GLMM registry is separate from the LMM registry so that the picker does not offer fits built on a different data object; the allowlist still permits glmer/lmer/glm for future compatible registrations. GLMM fits are also included in the emmeans picker.
