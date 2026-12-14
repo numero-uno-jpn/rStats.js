@@ -631,3 +631,10 @@ The model-result sample now exposes consumer-specific allowlists grounded in the
 Regression cases now exercise the matrix widget adapter dispatch for all ten analysis-role functions, checking each function's registered parameter path, its own default matrix, edited matrix propagation, and rejection of a path belonging to another function. This verifies the adapter dispatch contract in test code; it is not an invocation of all ten statistical functions or a browser test.
 
 No Vitest, typecheck, browser run, manifest generation, or CI result is claimed.
+
+
+## 2026-12-15 implementation checkpoint — regenerated UI metadata
+
+The UI metadata pipeline now successfully regenerates a 923-function / 1,036-overload manifest and a 12,239-entry gap report (5,399 controls with at least one gap). The latest successful run is recorded in `docs/design/rstats-cs-ui-generation-progress.ja.md`, including role/priority breakdowns and the separate public API contract coverage gate. Named aliases flattened by TypeScript union extraction are recovered conservatively from complete known-alias unions, and the metadata schema accepts the vector-or-matrix picker.
+
+The matrix adapter sample now accounts for 10 analysis functions / 11 paths, including `princomp.options.covmat`. That covariance input is optional and must remain blank/omitted until explicitly entered; it is not initialized to a matrix default. The adapter supports blank-to-undefined semantics. This final refinement was committed after the successful metadata workflow and is awaiting its own workflow result. See the progress log for the exact current handoff and unverified boundary.
