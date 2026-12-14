@@ -347,3 +347,10 @@ UI metadata manifest に、関数、overload、parameter、再帰型構造、con
 - The UI workflow now also builds `examples/ui-generated-app` with `npm run example:ui` as part of CI (`dadf15e`).
 - The inventory workflow after `65171e6` is pending / not yet confirmed in this record. The latest known inventory failure was export mapping, not a contract-schema failure.
 - Remaining plan work: inspect the generated gap report by role, improve common presets and high-value analysis controls (rather than hand-authoring all 5,394 fallback labels), add representative adapter-backed examples for data-frame / matrix inputs, and finish developer-facing versioning / integration documentation. No merge to `main`.
+
+
+## 2026-12-14 — inventory workflow strict-schema cleanup
+
+- Inventory workflow `49303509973` passed API inventory generation and contract validation, and `check-exports.mjs` progressed past the JSON metadata export after `65171e6`.
+- It then failed in `spec:validate` because Ajv strict mode found three conditional common-types schema refinements that used `items` / `minItems` without declaring `type: array` for `variants`, `acceptedValues`, and `fields`.
+- Added the explicit array types to those conditional schema branches in commit `7320943`. This is schema clarification only; no common-type data or statistical behavior changed. The next push-triggered inventory workflow will confirm.
