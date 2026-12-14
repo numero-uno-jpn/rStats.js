@@ -478,6 +478,7 @@
             "numeric-vector-input",
             "data-frame-picker",
             "matrix-picker",
+            "vector-or-matrix-picker",
             "vector-or-matrix-input",
             "record-input",
             "model-result-picker"
