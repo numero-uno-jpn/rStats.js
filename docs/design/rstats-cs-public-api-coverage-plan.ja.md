@@ -245,3 +245,9 @@ rStats.js の公開 API 全体について、公開面の取りこぼしがな�
 - `corTest` に続き `fisherTest` / `chisqTest` を追加。Catalog は86 draft（hypothesis 7 / distributions 60 / descriptive 18 / GLM 1）、common types は188。
 - 初回inventoryの923 distinct functionsに対して86 contractsが対応し、推定837 distinct functionsが未収録。public type exports 1,103件は利用分類済みだが、独立した言語中立型契約は未完了。
 - 直近の完全検証 run 49210694490 は84 contractsで成功。86 contracts追加後の再検証は未実施。
+
+
+### Phase 5 — 仕様の作成・拡張（検定ファミリー継続）
+- `ksTest` と `wilcoxTest` の仕様・overload・result contracts を追加。Catalog は88 draft（hypothesis 9 / distributions 60 / descriptive 18 / GLM 1）、common types は197。
+- 現在の推定 gap は835 distinct functions（公開 path 1,324件）。引き続き hypothesis / distributions の優先関数を追加する。
+- 直近の完全検証 run 49211851694 は86 contractsで成功。88 contracts追加後の再検証は未実施。
