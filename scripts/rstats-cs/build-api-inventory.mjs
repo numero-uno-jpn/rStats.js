@@ -50,63 +50,16 @@ if (unresolved.length) {
   throw new Error("Unmapped package declaration entry points: " + unresolved.map((x) => x.subpath).join(", "));
 }
 
-const compilerOptions = {
-  target: ts.ScriptTarget.ES2022,
-  module: ts.ModuleKind.NodeNext,
-  moduleResolution: ts.ModuleResolutionKind.NodeNext,
-  strict: true,
-  noUncheckedIndexedAccess: true,
-  exactOptionalPropertyTypes: true,
-  declaration: true,
-  sourceMap: false,
-  rootDir: resolve(root, "src"),
-  outDir: resolve(root, "dist"),
-  skipLibCheck: true,
-  resolveJsonModule: true,
-  noEmit: true,
-};
-function walkTypeScript(directory) {
-  return readdirSync(directory, { withFileTypes: true }).flatMap((entry) => {
-    const path = resolve(directory, entry.name);
-    if (entry.isDirectory()) return walkTypeScript(path);
-    return entry.isFile() && /\.tsx?$/.test(entry.name) ? [path] : [];
-  });
-}
-const sourceFiles = [...new Set([...walkTypeScript(resolve(root, "src")), ...entryPoints.map((entry) => resolve(root, entry.sourcePath))])];
-const compilerHost = {
-  getSourceFile(fileName, languageVersion) {
-    if (!existsSync(fileName)) return undefined;
-    try {
-      return ts.createSourceFile(fileName, readFileSync(fileName, "utf8"), languageVersion, true);
-    } catch {
-      return undefined;
-    }
-  },
-  getDefaultLibFileName: (options) => ts.getDefaultLibFileName(options),
-  writeFile: () => {},
-  getCurrentDirectory: () => root,
-  getDirectories: (directory) => {
-    try {
-      return readdirSync(directory, { withFileTypes: true }).filter((entry) => entry.isDirectory()).map((entry) => resolve(directory, entry.name));
-    } catch {
-      return [];
-    }
-  },
-  fileExists: (fileName) => existsSync(fileName),
-  readFile: (fileName) => {
-    try { return readFileSync(fileName, "utf8"); } catch { return undefined; }
-  },
-  directoryExists: (directory) => {
-    try { return existsSync(directory) && readdirSync(directory).length >= 0; } catch { return false; }
-  },
-  realpath: (path) => {
-    try { return realpathSync(path); } catch { return path; }
-  },
-  getCanonicalFileName: (fileName) => fileName,
-  useCaseSensitiveFileNames: () => true,
-  getNewLine: () => "\n",
-};
-const program = ts.createProgram({ rootNames: sourceFiles, options: compilerOptions, host: compilerHost });
+const configPath = ts.findConfigFile(root, ts.sys.fileExists, "tsconfig.build.json");
+if (!configPath) throw new Error("tsconfig.build.json was not found.");
+const configFile = ts.readConfigFile(configPath, ts.sys.readFile);
+if (configFile.error) throw new Error(ts.flattenDiagnosticMessageText(configFile.error.messageText, "\n"));
+const parsed = ts.parseJsonConfigFileContent(configFile.config, ts.sys, dirname(configPath));
+const sourceFiles = entryPoints.map((entry) => resolve(root, entry.sourcePath));
+const program = ts.createProgram({
+  rootNames: [...new Set([...parsed.fileNames, ...sourceFiles])],
+  options: parsed.options,
+});
 const checker = program.getTypeChecker();
 
 function resolveExport(symbol) {
