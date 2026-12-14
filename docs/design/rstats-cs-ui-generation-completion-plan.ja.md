@@ -683,3 +683,8 @@ The sample app registry now supports 55 result kinds and maps 56 public TypeScri
 ## 2026-12-14 checkpoint — lmerAnova multi-fit sample form
 
 The multi-fit adapter is now connected to a visible lmerAnova comparison form. The demo fits two nested LmerResult objects on the same data, registers the original objects, and preselects them. The form enforces a two-fit minimum and keeps optional names as JSON array input. The successful UI workflow is `49417167722` (61 tests, sample build passed; artifact `16821600819`). Browser execution and the statistical comparison itself remain unverified; see the progress log for next steps.
+
+
+## 2026-12-14 checkpoint — both mixed-model multi-fit forms wired
+
+The sample now contains visible lmerAnova and glmerAnova array-overload forms, each using the identity-preserving multi-fit adapter and a two-fit minimum. The LMM example compares nested models on one data object; the GLMM example follows the documented binomial example and uses a separate registry to avoid cross-dataset choices. Both new forms compile in the generated sample build. Run `49418003452` passed all CI steps with 61 tests; artifact `16820737593`. Browser interaction and actual numerical fitting/comparison remain unverified and are the next verification tasks.
