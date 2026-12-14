@@ -36,7 +36,7 @@ exports, not in the main entry point:
 - `/causal`: `match`, `weightit`, `balTab`, `mediate`, `simSlopes` and the other matching, weighting, mediation and
   moderation functions;
 - `/plot`: the values R's plots draw, as rows for any plotting library (`survPlotData`, `forestPlotData`, ...).
-The `/ui` subpath exports framework-neutral helpers to resolve a function's settings UI and build its positional arguments; the generated manifest is exported as `/ui-metadata`. The UI helpers do not perform statistical calculations.\nFor use from a CDN without a bundler, see the README section "Using it in the browser".
+The `/ui` subpath exports framework-neutral helpers to list functions, resolve overload-specific settings UI, evaluate declarative visibility conditions, build and validate positional arguments, invoke an existing function, and render a reference DOM form (`listUiFunctions`, `resolveUiDefinition`, `evaluateUiCondition`, `buildFunctionArguments`, `invokeUiFunction`, `renderUiForm`). The generated manifest is exported as `/ui-metadata`. The UI helpers do not perform statistical calculations.\nFor use from a CDN without a bundler, see the README section "Using it in the browser".
 
 ## Translating R code
 
