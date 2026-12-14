@@ -7,9 +7,7 @@
  * by package.json. It deliberately does not inspect implementation bodies or
  * infer statistical semantics from TypeScript types.
  */
-import { createRequire } from "node:module";
-const require = createRequire(import.meta.url);
-const ts = require("@typescript/typescript6");
+import ts from "@typescript/typescript6";
 import { readFile } from "node:fs/promises";
 import { existsSync, readFileSync, readdirSync, realpathSync } from "node:fs";
 import { resolve, dirname, relative, sep } from "node:path";
