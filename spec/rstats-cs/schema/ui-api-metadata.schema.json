@@ -117,7 +117,9 @@
         "apiIds",
         "subpaths",
         "declaration",
-        "overloads"
+        "overloads",
+        "description",
+        "documentationTags"
       ],
       "properties": {
         "id": {
@@ -176,6 +178,28 @@
           "type": "array",
           "items": {
             "$ref": "#/$defs/overload"
+          }
+        },
+        "description": {
+          "type": "string"
+        },
+        "documentationTags": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "name",
+              "text"
+            ],
+            "properties": {
+              "name": {
+                "type": "string"
+              },
+              "text": {
+                "type": "string"
+              }
+            }
           }
         }
       }
