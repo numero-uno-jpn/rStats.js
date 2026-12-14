@@ -182,8 +182,14 @@ const numericTypedArrayNames = new Set([
   "Int32Array", "Uint32Array", "Float32Array", "Float64Array",
 ]);
 
+function isArrayOrTupleType(type) {
+  if (checker.isArrayType(type) || checker.isTupleType(type)) return true;
+  const symbolName = type.getSymbol()?.getName() ?? type.aliasSymbol?.getName();
+  return symbolName === "ReadonlyArray" || symbolName === "Array";
+}
+
 function arrayElementCategories(type) {
-  if (!checker.isArrayType(type) && !checker.isTupleType(type)) return null;
+  if (!isArrayOrTupleType(type)) return null;
   const elements = checker.getTypeArguments(type);
   if (elements.length === 0) return null;
   return elements.map(optionTypeCategory);
@@ -209,7 +215,7 @@ function matrixMemberMatches(type, expectedCategory) {
     const constituents = type.types.filter((member) => (member.flags & (ts.TypeFlags.Undefined | ts.TypeFlags.Null | ts.TypeFlags.Void)) === 0);
     return constituents.length > 0 && constituents.every((member) => matrixMemberMatches(member, expectedCategory));
   }
-  if (!checker.isArrayType(type)) return false;
+  if (!isArrayOrTupleType(type)) return false;
   const rowType = checker.getTypeArguments(type)[0];
   return Boolean(rowType && vectorMemberMatches(rowType, expectedCategory));
 }
@@ -221,7 +227,7 @@ function tableMemberMatches(type) {
   return columns.every((column) => {
     const symbolName = column.getSymbol()?.getName() ?? column.aliasSymbol?.getName();
     if (symbolName === "Float64Array") return true;
-    if (!checker.isArrayType(column)) return false;
+    if (!isArrayOrTupleType(column)) return false;
     const elementType = checker.getTypeArguments(column)[0];
     if (!elementType) return false;
     const values = (elementType.flags & ts.TypeFlags.Union) !== 0 ? elementType.types : [elementType];
@@ -255,7 +261,7 @@ function matchesCommonType(type, typeId, active = new Set()) {
         const results = constituents.map((member) => matchesCommonType(member, typeId, active));
         return results.includes(false) ? false : results.includes(null) ? null : true;
       }
-      if (!checker.isArrayType(type) && !checker.isTupleType(type)) return false;
+      if (!isArrayOrTupleType(type)) return false;
       const item = checker.getTypeArguments(type)[0];
       if (!item) return null;
       const nextActive = new Set(active);
