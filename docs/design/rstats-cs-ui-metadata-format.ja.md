@@ -1,0 +1,74 @@
+# rStats-CS UI metadata manifest 仕様メモ
+
+## 目的
+
+`ui-api-metadata.json` は、TypeScript の公開 API 情報と既存 rStats-CS metadata を統合し、統計アプリの設定 UI を生成するための中間 manifest である。統計的意味の完全な契約ではなく、UI Renderer が扱う構造情報を機械的に供給する。
+
+## 生成
+
+```sh
+npm run spec:ui-metadata
+```
+
+このコマンドは公開 API inventory を再生成し、共通 UI preset と既存 function contracts を適用して manifest を生成し、JSON Schema で検証する。
+
+生成物:
+
+- `spec/rstats-cs/generated/public-api-inventory.json`
+- `spec/rstats-cs/generated/ui-api-metadata.json`
+
+どちらも生成物であり、入力の正本は package exports、TypeScript 宣言、`spec/rstats-cs/ui-presets.json`、catalog / function contracts である。
+
+## manifest の構造
+
+### Function
+
+各 function symbol は安定 ID、公開 export path、subpath、宣言位置を持つ。同じ implementation symbol が複数の export path から公開される場合は一つに集約し、`apiIds` に全経路を保持する。
+
+### Overload
+
+overload ごとに引数、戻り値型、TypeScript signature、対応する contract overload を保持する。既存 contract との対応は引数の数・名前・位置が一致した場合だけ行い、overload の配列順だけでは対応付けない。
+
+### Parameter / type shape
+
+引数ごとに名前、位置、required、rest、TypeScript 型表記、説明、静的に評価可能な default、再帰的な型構造を保持する。
+
+型構造は scalar、union、intersection、array、tuple、object、opaque 等に分類する。object はソースで宣言されたデータ property を中心に展開し、標準ライブラリのクラスや typed array のメソッド群を UI property として展開しない。深い再帰型は明示的に truncated とする。
+
+TypeScript の `undefined` union は `allowsUndefined` として保持する。これは必ずしも「引数を省略できる」ことを意味しないため、parameter の required と区別する。
+
+### Controls
+
+`controls` は UI Renderer が直接使える path 付き制御項目である。例:
+
+- `x`
+- `options.alternative`
+- `options.confLevel`
+- `options.naRm`
+
+object options は group として展開し、nested property を個別 control にする。その他の object input は object editor や専用 adapter の候補として保持する。
+
+control には widget、label、help、required、order、default、acceptedValues、visibleWhen / enabledWhen 等を保持できる。既存 UI hint があればそれを優先する。
+
+## 情報の優先順位
+
+1. **既存 interface control hint**: widget、label、help、group、order、条件などの明示的な UI 情報。
+2. **既存 function contract**: default、acceptedValues、required、option 説明などの契約情報。
+3. **共通 UI preset**: `ui-presets.json` に登録された共有型 alias と widget の対応。
+4. **TypeScript 構造情報**: primitive、array、tuple、object、union などから得られる一般的な widget 候補。
+
+上位情報が下位情報を補完するが、TypeScript 由来の型・引数構造を黙って変更しない。矛盾がある場合は、後続の resolver / validator で診断対象にする。
+
+## Widget 候補と意味上の制限
+
+widget 候補は初期描画のための一般的な規則であり、統計的意味を保証しない。たとえば `number` は数値入力欄を示唆するだけで、その値が平均・分散・自由度のどれかは決めない。
+
+共通型 alias の UI preset は `ui-presets.json` に集約する。個別関数の Renderer 分岐を増やすのではなく、同じ意味を持つ型 alias に同じ widget / adapter を適用する。
+
+callback、複雑な class instance、opaque object、データ列選択、formula 等は一般的な scalar control だけでは十分に表現できない場合がある。専用 widget またはアプリ側 adapter が必要なものは unknown / opaque として可視化し、推測でフォームを完成させない。
+
+## 適用範囲
+
+manifest は現時点では全公開 function symbol を対象に構造を抽出する。しかし、全 export がエンドユーザー向け設定 UI の対象という意味ではない。低水準数値関数、内部補助、変換関数、結果オブジェクト操作などは、後続の UI 対象分類で対象外または開発者向けと判定する。
+
+したがって、`functionSymbols` や `generatedControls` は抽出量であって、実用的な UI 生成カバレッジそのものではない。
