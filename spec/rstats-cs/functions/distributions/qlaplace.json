@@ -77,7 +77,7 @@
       "logP defaults to false. When true, the input probability for the quantile is interpreted on the natural-log scale, or the returned cumulative probability is reported on the natural-log scale.",
       "Scalar input returns a scalar. number[] input returns a number[] and Float64Array input returns a Float64Array of the same length.",
       "The defaults are mu = 0 and sigma = 1.",
-      "The implementation accepts infinite mu and sigma as limiting cases; sigma = +Infinity gives density 0 and CDF 1/2 at finite x, while infinite mu shifts the distribution to that infinity.",
+      "The implementation accepts infinite mu and sigma as limiting cases; sigma = +Infinity gives quantiles −Infinity below probability 1/2, mu at probability 1/2, and +Infinity above probability 1/2. Infinite mu shifts the distribution to that infinity.",
       "NaN in x, q, p, mu, or sigma produces NaN where applicable."
     ],
     "statisticalNotes": [
