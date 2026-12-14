@@ -2,7 +2,7 @@ import { mean } from "@numero-uno-jpn/rstats/descriptive";
 import { tTest } from "@numero-uno-jpn/rstats/tests";
 import { princomp, princompPredict, varimax, type PrincompResult } from "@numero-uno-jpn/rstats/multivariate";
 import { lmer } from "@numero-uno-jpn/rstats/mixed";
-import { createModelResultRegistry, EMMEANS_MODEL_RESULT_KINDS } from "./model-registry.js";
+import { createModelResultRegistry, EMMEANS_CONSUMER_MODEL_KINDS } from "./model-registry.js";
 import { jsonRecordAdapter } from "./record-adapters.js";
 import { createAnalysisMatrixAdapters, matrixInputAdapter } from "./matrix-adapters.js";
 import { emmeans, emmSummary } from "@numero-uno-jpn/rstats/emmeans";
@@ -266,8 +266,8 @@ async function main(): Promise<void> {
   };
   const emmeansAdapters: Record<string, UiWidgetAdapter> = {
     "model-result-picker": createModelResultPickerAdapter(
-      () => mixedModels.list(EMMEANS_MODEL_RESULT_KINDS),
-      EMMEANS_MODEL_RESULT_KINDS,
+      () => mixedModels.list(EMMEANS_CONSUMER_MODEL_KINDS.emmeans),
+      EMMEANS_CONSUMER_MODEL_KINDS.emmeans,
       "先に対応するモデルを推定してください",
     ),
     "record-input": jsonRecordAdapter,
