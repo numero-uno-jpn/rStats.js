@@ -1,0 +1,69 @@
+import { describe, expect, it } from "vitest";
+import {
+  createModelResultRegistry,
+  EMMEANS_MODEL_RESULT_KINDS,
+} from "../examples/ui-generated-app/model-registry.js";
+
+describe("sample UI model-result registry", () => {
+  it("retains the exact fit object while protecting registry descriptors", () => {
+    const registry = createModelResultRegistry();
+    const fit = { coefficients: [1, 2] };
+    const descriptor = {
+      id: "fit-1",
+      label: "Linear model",
+      kind: "lm" as const,
+      value: fit,
+    };
+
+    registry.register(descriptor);
+    descriptor.label = "Changed outside the registry";
+
+    const [stored] = registry.list();
+    expect(stored?.label).toBe("Linear model");
+    expect(stored?.value).toBe(fit);
+    expect(Object.isFrozen(stored)).toBe(true);
+  });
+
+  it("filters candidates by consumer-allowed model kinds", () => {
+    const registry = createModelResultRegistry();
+    const linear = { coefficients: [1] };
+    const mixed = { coefficients: [2] };
+    registry.register({ id: "lm-1", label: "Linear", kind: "lm", value: linear });
+    registry.register({ id: "lmer-1", label: "Mixed", kind: "lmer", value: mixed });
+
+    expect(registry.list(["lmer"]).map((entry) => entry.value)).toEqual([mixed]);
+    expect(registry.list(["lm"]).map((entry) => entry.value)).toEqual([linear]);
+  });
+
+  it("rejects invalid descriptors and duplicate IDs", () => {
+    const registry = createModelResultRegistry();
+    expect(() => registry.register(null as never)).toThrow(/registration must be an object/);
+    expect(() => registry.register({
+      id: " ",
+      label: "Model",
+      kind: "lm",
+      value: {},
+    })).toThrow(/id must not be empty/);
+    expect(() => registry.register({
+      id: "bad-kind",
+      label: "Model",
+      kind: "unknown" as never,
+      value: {},
+    })).toThrow(/Unsupported model result kind/);
+    expect(() => registry.register({
+      id: "primitive",
+      label: "Model",
+      kind: "lm",
+      value: 1 as never,
+    })).toThrow(/original object reference/);
+
+    const valid = { id: "same", label: "Model", kind: "lm" as const, value: {} };
+    registry.register(valid);
+    expect(() => registry.register(valid)).toThrow(/Duplicate model result id/);
+  });
+
+  it("keeps the consumer registry's declared kind set explicit", () => {
+    expect(EMMEANS_MODEL_RESULT_KINDS).toContain("coxme");
+    expect(EMMEANS_MODEL_RESULT_KINDS).toContain("emmGrid");
+  });
+});
