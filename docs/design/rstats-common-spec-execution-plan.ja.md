@@ -65,7 +65,7 @@
 - 50仕様を分野別に静的レビューし、分布の tail / log / support / degenerate cases、記述統計の定義・missing policy、検定の仮説・統計量・自由度・区間、GLM overload と条件付き結果を点検した。
 - Chi-squared の df = 0 における非心分布の点質量と qchisq の ncp = +Infinity endpoint exception を追加記述した。
 - 詳細な監査記録: `docs/design/rstats-cs-statistical-audit.ja.md`。
-- 数値的な正しさ・oracle 一致・schema validity は実行で確認していない。
+- 全50仕様の各条項を実装・テストと完全に突合する作業は継続課題。数値的な正しさ・oracle 一致・schema validity は実行で確認していない。
 
 ### Phase 5 — 実行検証（このセッションでは実施しない）
 - `npm run spec:validate`、Ajv、TypeScript Compiler API、Vitest、CI は実行していない。
