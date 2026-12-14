@@ -3030,6 +3030,50 @@
           "description": "Optional noncentrality parameter; omitted selects the central beta distribution."
         }
       ]
+    },
+    {
+      "id": "chisq-density-options",
+      "kind": "record",
+      "description": "Log-density output and optional noncentrality parameter for the chi-squared density function.",
+      "fields": [
+        {
+          "id": "log",
+          "type": "boolean",
+          "required": false,
+          "description": "Return the log density when true; default false."
+        },
+        {
+          "id": "ncp",
+          "type": "number",
+          "required": false,
+          "description": "Noncentrality parameter; omitted selects the central chi-squared distribution."
+        }
+      ]
+    },
+    {
+      "id": "chisq-tail-options",
+      "kind": "record",
+      "description": "Tail selection, log-probability scale, and optional noncentrality parameter for chi-squared CDF and quantile functions.",
+      "fields": [
+        {
+          "id": "lowerTail",
+          "type": "boolean",
+          "required": false,
+          "description": "Use the lower tail when true; default true."
+        },
+        {
+          "id": "logP",
+          "type": "boolean",
+          "required": false,
+          "description": "Interpret input or return probabilities on the natural-log scale; default false."
+        },
+        {
+          "id": "ncp",
+          "type": "number",
+          "required": false,
+          "description": "Noncentrality parameter; omitted selects the central chi-squared distribution."
+        }
+      ]
     }
   ]
 }
