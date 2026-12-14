@@ -1265,6 +1265,58 @@
       ]
     },
     {
+      "id": "D1473",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Deliberate differences",
+          "General"
+        ],
+        "ja": [
+          "意図的な違い",
+          "全般"
+        ]
+      },
+      "version": "1.44.5",
+      "text": {
+        "en": "- **An option given as null or NaN is an error** (1.44.3 for null, 1.44.5 for NaN; the user's decisions): it is R's NA there, and most of R's functions stop for an NA argument; it silently became the default in about 580 pairs of a function and an option for null and 65 for NaN (found by the contract audit's properties option-null and option-nan). Where R propagates an NA option to the result, rStats.js gives NaN only for a distribution's or random numbers' parameter and the few options listed in src/internal/nullableOptions.ts (NaN defaults such as `approx`'s `yleft`, \"estimated\" in `rmaMv`, haven's `n_max`, `mad`'s and `meanAD`'s `center`); elsewhere the error (\"option 'eps' of naiveBayesPredict is NaN (R's NA); leave it out for its default\"). A function's own check of an option keeps its message. Leave the option out for its default.",
+        "ja": "- **null や NaN を与えた選択肢はエラー** (null は 1.44.3、NaN は 1.44.5。ユーザーの決定): そこでの R の NA で、R の多くの関数は NA の引数で止まります。関数と選択肢の約 580 組 (null) と 65 組 (NaN) で黙って既定値になっていました (契約の監査の性質 option-null・option-nan で発見)。R が NA の選択肢を結果に伝える所 でも、rStats.js が NaN を返すのは分布・乱数の母数と src/internal/nullableOptions.ts に挙げた少数の選択肢 (`approx` の `yleft` のような NaN の既定値、`rmaMv` の「推定」、haven の `n_max`、`mad`・`meanAD` の `center`) だけで、ほかはエラーです (\"option 'eps' of naiveBayesPredict is NaN (R's NA); leave it out for its default\")。関数が自分で選択肢を確かめる所は、その文のままです。既定値にするには選択肢を省いてください。"
+      },
+      "functions": [
+        "approx",
+        "rmaMv"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-15"
+      },
+      "notes": "",
+      "tags": [
+        "area:meta-analysis",
+        "area:numerical-methods",
+        "pkg:haven",
+        "topic:interface",
+        "topic:output",
+        "topic:random",
+        "topic:validation"
+      ]
+    },
+    {
       "id": "D0404",
       "kind": "row",
       "section": {

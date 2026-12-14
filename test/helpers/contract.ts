@@ -202,6 +202,42 @@ function optionNull(c: Case, baseValue: unknown, call: (o: Record<string, unknow
   }
 }
 
+/**
+ * The property option-nan (1.44.5): each finite numeric JavaScript option set to NaN (R's NA, as JavaScript users write
+ * a missing number) gives the very answer of the option left out, where the option matters for the case: NaN silently
+ * became the default (1.44.4: naiveBayesPredict's eps and threshold). CONTRACT_ONLY=option-nan runs it alone.
+ */
+/** Pairs (R's function and the option) whose NaN keeps a meaning or gives NaN either way, settled one by one (1.44.5) */
+const NAN_DECIDED: Record<string, string> = {
+  "mad center": "NaN gives NaN (R's NA propagates); the cases where both answers are NaN (an NA in x)",
+  "mad constant": "NaN gives NaN (R's NA propagates); the cases where both answers are NaN (an NA in x)",
+  "MeanAD center": "NaN gives NaN (R's NA propagates); the cases where both answers are NaN",
+  "read_dta n_max": "haven's n_max = NA reads every row, as left out",
+  "read_por n_max": "haven's n_max = NA reads every row, as left out",
+  "read_sas n_max": "haven's n_max = NA reads every row, as left out",
+  "read_sav n_max": "haven's n_max = NA reads every row, as left out",
+  "read_xpt n_max": "haven's n_max = NA reads every row, as left out",
+  "rma.mv rho": "a NaN fixed component is estimated (metafor's NA), as left out",
+  "rma.mv sigma2": "a NaN fixed component is estimated (metafor's NA), as left out",
+  "rma.mv tau2": "a NaN fixed component is estimated (metafor's NA), as left out",
+  "tmerge tdcstart": "the default is NaN (R's NA before the first time)",
+  "power.roc.test FPR21": "the test's call gives a missing limit its default (FPR21 ?? 1); powerRocTest checks its list itself",
+  "power.roc.test FPR22": "the test's call gives a missing limit its default (FPR22 ?? 0); powerRocTest checks its list itself",
+};
+
+function optionNaN(c: Case, baseValue: unknown, call: (o: Record<string, unknown>, tag: string) => Outcome, mapped: Record<string, unknown>, report: (p: string, d: unknown) => void): void {
+  for (const [k, v] of Object.entries(mapped)) {
+    if (!(typeof v === "number" && Number.isFinite(v)) || NAN_DECIDED[`${c.fn} ${k}`] !== undefined) continue;
+    const without = { ...mapped };
+    delete without[k];
+    const left = call(without, `option ${k} left out`);
+    if (!left.ok || differences(baseValue, left.value, false).length === 0) continue;
+    const nan = call({ ...mapped, [k]: NaN }, `option ${k} NaN`);
+    if (isEngine(nan)) report("crash", { call: `option ${k} NaN`, error: nan.ok ? undefined : nan.error });
+    else if (nan.ok && differences(left.value, nan.value, false).length === 0) report("option-nan", { key: k, given: v });
+  }
+}
+
 export function contractAudit(
   experiment: string,
   cases: Case[],
@@ -233,6 +269,12 @@ export function contractAudit(
       // the plain call, with the arrays it decoded
       decoded = [];
       const base = go(c, "base");
+      if (process.env.CONTRACT_ONLY === "option-nan") {
+        decoded = undefined;
+        audited[fn] = (audited[fn] ?? 0) + 1;
+        if (base.ok) optionNaN(c, base.value, (o, tag) => { writeFileSync(`${out}.progress`, `${where} ${tag}\n`); f.before?.(c); return run(f.call, c.input, o); }, f.opts(c.opts), report);
+        continue;
+      }
       if (process.env.CONTRACT_ONLY === "option-null") {
         decoded = undefined;
         audited[fn] = (audited[fn] ?? 0) + 1;

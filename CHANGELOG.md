@@ -7,6 +7,26 @@ While the version is 0.x, a minor release (0.y.0) may contain breaking changes;
 they are listed under **Breaking** for each release. From 1.0.0 the project follows
 [Semantic Versioning](https://semver.org/).
 
+## 1.44.5 - 2026-12-15
+
+A debugging release: no new functions. An option given as `NaN` is R's `NA`, as a `null` one since 1.44.3: the
+contract audit's new property option-nan (each numeric option set to NaN, against the option left out) found 65 pairs
+of a function and an option where NaN silently became the default and 3 where it failed inside. The log is
+experiments/nan1445-log.md; reliability/bugs.json NA1.
+
+### Changed results
+
+- **An option given as NaN is an error** (`option 'eps' of naiveBayesPredict is NaN (R's NA); leave it out for its
+  default`), as a null option: naiveBayesPredict's eps and threshold, the meta-analyses' levelMa, levelPredict and
+  levelHetstat, confintRma's and predictRma's level, boxTest's fitdf, ppoints' a, ksmooth's bandwidth, qmvt's and
+  qmvnorm's maxpts, the control charts' centres and standard deviations (qcc, cusum, ewma, processCapability, ocCurves),
+  monthdays' and easter's periods, and the others; kmeans' nstart, specPgram's pad and ar's orderMax failed inside
+  (TypeError, invalid array length). Not an error: a distribution's or random numbers' parameter (NaN propagates), an
+  option whose NaN has a meaning of its own (approx's yleft and yright, tmerge's tdcstart, the nullEffect of metamean,
+  metarate and metaprop, rmaMv's fixed components, pivotWider's valuesFill, the haven readers' nMax), mad's and meanAD's
+  centre (NaN), and an option the function checks itself (its message is kept). The list is generated
+  (src/internal/nullableOptions.ts, NAN_OPTIONS; briefs/debug/nan-handled.json). D1473; guide chapter 14.
+
 ## 1.44.4 - 2026-12-14
 
 A debugging release: no new functions. The findings held over from 1.44.3's GLM reviews are settled with designed

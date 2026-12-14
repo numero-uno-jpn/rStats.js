@@ -20,6 +20,12 @@ import { format } from "@numero-uno-jpn/rstats/format";
 Write a missing value as `NaN` (`Number.NaN`); a column read from a file by `/io` or parsed from JSON may have `null`,
 which the data frame functions take as missing too.
 
+An option is not data: an option given as `null` or `NaN` is R's `NA` there, and an error (`option 'eps' of
+naiveBayesPredict is NaN (R's NA); leave it out for its default`), as most of R's functions stop for an `NA` argument.
+Leave the option out for its default. A distribution's parameters keep `NaN`, which propagates (`dnorm(1, { mean: NaN })`
+is `NaN`, as R's `dnorm(1, mean = NA)` is `NA`), and so do the few options whose `NaN` has a meaning of its own (such as
+`approx`'s `yleft`). (1.44.3 for `null`, 1.44.5 for `NaN`.)
+
 ## 1. A statistic of a vector
 
 | R | rStats.js |

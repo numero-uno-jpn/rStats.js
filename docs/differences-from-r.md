@@ -22,7 +22,7 @@ values give R's value, the true value where it was computed, and rStats.js's.
 - [Where R is in error](#r-bug) (118)
 - [Where R fails and rStats.js returns a value](#r-fails) (389)
 - [Where R is inaccurate and rStats.js is closer to the truth](#r-inaccurate) (223)
-- [Deliberate differences](#design-choice) (626)
+- [Deliberate differences](#design-choice) (627)
 - [Behaviour matched to R](#matched) (49)
 - [Not supported](#unsupported) (34)
 - [Notes](#note) (33)
@@ -1788,6 +1788,7 @@ rStats.js deliberately differs: interface, defaults, stricter checks, convention
 | D1348 | 1.35.1 | netconnection's order of the treatments | (`netconnection`, 1.35.1): rStats.js lists the treatments sorted; netmeta orders those of a disconnected network by subnetwork. | R: netmeta |
 | D1425 | 1.35.1 | meta's functions and escalc with a missing study value | (`metagen`, `metabin`, `metacont`, `metaprop`, `metamean`, `metarate`, `metacor`, `metainc`, `escalc`; 1.43.0): meta leaves out the studies with a missing estimate, standard error, count, mean or time (k counts the rest), and metafor's `escalc` gives NA for such a study; rStats.js stops ("TE must be finite ...", "invalid means, standard deviations, or sample sizes"), as `rma` does (D1335). experiments/fuzz1351-na-vec.R (1.43.0). | R: meta, metafor |
 | D1460 | 1.44.3 | A missing or infinite moderator | (`rma`, `rmaGlmm`, 1.44.3; given as values or through the `data` of a formula): an error ("infinite or missing values in 'x'", "NA/NaN/Inf in 'x'"), as a missing estimate, variance or count (D1335). metafor's `rma` and `rma.glmm` leave the study out with "1 study with NAs omitted from model fitting." and stop for an infinite moderator, as rStats.js does. `rmaMv` and `metareg` leave the study out, as metafor's `rma.mv` and meta's `metareg` (an infinite moderator stops them, as in R). Before 1.44.3 the moderator's whole column was dropped as redundant and every study kept. experiments/review1443-meta-fix1.R (1.44.3). | R: meta, metafor |
+| D1473 | 1.44.5 | An option given as null or NaN is an error | (1.44.3 for null, 1.44.5 for NaN; the user's decisions): it is R's NA there, and most of R's functions stop for an NA argument; it silently became the default in about 580 pairs of a function and an option for null and 65 for NaN (found by the contract audit's properties option-null and option-nan). Where R propagates an NA option to the result, rStats.js gives NaN only for a distribution's or random numbers' parameter and the few options listed in src/internal/nullableOptions.ts (NaN defaults such as `approx`'s `yleft`, "estimated" in `rmaMv`, haven's `n_max`, `mad`'s and `meanAD`'s `center`); elsewhere the error ("option 'eps' of naiveBayesPredict is NaN (R's NA); leave it out for its default"). A function's own check of an option keeps its message. Leave the option out for its default. | Numerical methods; R: haven |
 
 <a id="design-choice-estimated-marginal-means"></a>
 

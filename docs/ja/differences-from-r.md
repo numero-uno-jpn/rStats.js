@@ -23,7 +23,7 @@ R の誤りかどうかの判定・R やパッケージの作者への報告・�
 - [R の誤り](#r-bug) (118)
 - [R が失敗し、rStats.js は値を返す場合](#r-fails) (389)
 - [R が不正確で、rStats.js のほうが真値に近い場合](#r-inaccurate) (223)
-- [意図的な違い](#design-choice) (626)
+- [意図的な違い](#design-choice) (627)
 - [R に合わせた挙動](#matched) (49)
 - [対応していないもの](#unsupported) (34)
 - [補足](#note) (33)
@@ -1789,6 +1789,7 @@ rStats.js が意図して R と違う: 入出力、既定値、より厳しい�
 | D1348 | 1.35.1 | netconnection の処置の順序 | (`netconnection`, 1.35.1): rStats.js は処置を整列して並べます。netmeta は連結していないネットワークの処置をサブネットワークごとに並べます。 | R: netmeta |
 | D1425 | 1.35.1 | 研究の値が欠測の meta の関数と escalc | (`metagen`・`metabin`・`metacont`・`metaprop`・`metamean`・`metarate`・`metacor`・`metainc`・`escalc`、1.43.0): meta は推定値・標準誤差・度数・平均・時間が欠測の研究を除き (k は残りを数える)、metafor の `escalc` はその研究を NA にします。rStats.js は止まります ("TE must be finite ..."、"invalid means, standard deviations, or sample sizes")。`rma` と同じです (D1335)。experiments/fuzz1351-na-vec.R (1.43.0)。 | R: meta, metafor |
 | D1460 | 1.44.3 | 欠測または無限大のモデレーター | (`rma`・`rmaGlmm`、1.44.3。値で渡しても式の `data` で渡しても同じ): 欠測の推定値・分散・度数と同じくエラーです ("infinite or missing values in 'x'"、"NA/NaN/Inf in 'x'"、D1335)。metafor の `rma` と`rma.glmm` はその研究を除き "1 study with NAs omitted from model fitting." を出します。無限大のモデレーターでは止まり、rStats.js と同じです。`rmaMv` と `metareg` は metafor の `rma.mv`、meta の `metareg` と同じくその研究を除きます (無限大のモデレーターでは R と同じく止まります)。1.44.3 より前は、そのモデレーターの列全体が冗長として落とされ、すべての研究が残っていました。experiments/review1443-meta-fix1.R (1.44.3)。 | R: meta, metafor |
+| D1473 | 1.44.5 | null や NaN を与えた選択肢はエラー | (null は 1.44.3、NaN は 1.44.5。ユーザーの決定): そこでの R の NA で、R の多くの関数は NA の引数で止まります。関数と選択肢の約 580 組 (null) と 65 組 (NaN) で黙って既定値になっていました (契約の監査の性質 option-null・option-nan で発見)。R が NA の選択肢を結果に伝える所 でも、rStats.js が NaN を返すのは分布・乱数の母数と src/internal/nullableOptions.ts に挙げた少数の選択肢 (`approx` の `yleft` のような NaN の既定値、`rmaMv` の「推定」、haven の `n_max`、`mad`・`meanAD` の `center`) だけで、ほかはエラーです ("option 'eps' of naiveBayesPredict is NaN (R's NA); leave it out for its default")。関数が自分で選択肢を確かめる所は、その文のままです。既定値にするには選択肢を省いてください。 | 数値計算; R: haven |
 
 <a id="design-choice-estimated-marginal-means"></a>
 
