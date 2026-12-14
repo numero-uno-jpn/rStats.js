@@ -184,6 +184,25 @@ UI metadata manifest に、関数、overload、parameter、再帰型構造、con
 次は公開 API を UI 利用目的別に分類し、UI 対象に対して共通 preset と adapter を拡充する。個別関数の UI 実装を増やすのではなく、共通 Renderer が同じ規則で描画できる範囲を広げる。
 
 
+
+
+## 2026-12-14 — 生成 UI の実用サンプル追加
+
+- `examples/ui-generated-app/` に vanilla DOM の小さな統計アプリを追加した。関数専用のフォーム項目を手書きせず、生成 manifest から `mean` の overload definition を解決し、`renderUiForm` でフォームを描画する。
+- 入力状態はアプリ側で保持し、`invokeUiFunction` による検証・引数組立てを経て既存 `mean` 関数を呼び出す。
+- `npm run example:ui` を追加。UI metadata 生成、rStats.js build、esbuild による browser bundle 作成を連続実行する。bundle は git 管理対象外の `dist/ui-generated-app.js` に出力する。
+- 起動手順とサンプルの責務を `examples/ui-generated-app/README.md` に記録し、UI generation guide / README.ja.md から参照できるようにした。
+- sample は最小の end-to-end 例であり、実行・ブラウザー動作確認は未実施。データフレームや formula 等の adapter を使う複雑な分析画面は今後の拡張対象。
+
+追加コミット:
+- `cc59471` sample HTML
+- `6dd6f66` sample app entry
+- `921bdb7` sample README
+- `5f1d5a3` example build script
+- `0525117` narrow sample bundle import
+- `6d2a66d` integration guide link
+- `5ef00e4` README link
+
 ## 2026-12-14 — UI renderer / adapter contract の追加整備
 
 - `renderUiForm` が control の必須性を HTML required 属性と `aria-required` に反映するようにした。boolean checkbox は false も有効値なので、HTML の required（チェック必須）を付けない。
