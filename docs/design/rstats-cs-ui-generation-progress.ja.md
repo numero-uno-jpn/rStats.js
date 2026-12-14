@@ -520,3 +520,7 @@ No changes were made to `main`; no merge or pull request was created. Stop point
 - 既存 manifest artifact の record-input 56件について、parameter / nested property の宣言型を全件確認した。factor contrasts 17、factor levels 15、emmeans 系 reference-grid levels 16、用途固有 map 8 に分類し、triage 文書へ記録。
 - 48件の contrasts / levels / reference-grid maps は JSON-compatible な record shape であり、今回の JSON record adapter + argument builder の shape validation を共通経路として利用できると判断。残る8件は callback（pivotLonger）、named matrix（rmaMv）、time-dependent ops（tmerge）等であり、専用 adapter / registry が必要。
 - この確認は古い成功 CI artifact（commit `2baf690`）の型情報に基づく静的レビュー。各関数での runtime invocation や最新 manifest の再生成は未実施。
+
+
+- model-result-picker 10件（analysis 9 / support 1）の consumer を型情報・公開説明から確認。emmeans 3 overload、emtrends 3 overload、jointTests、naResid、refGrid、support の emmipData に分かれる。emmeans family は複数の model fit type と EmmGrid を受けるため、単一の汎用 object selector ではなく kind-filtered registry が必要と記録。
+- sample の `createModelResultPickerAdapter` を `kind` / `allowedKinds` で候補を絞る形に変更。PCA predictor は `princomp` kind の fit のみ選択できる。emmeans 向けの model kind 登録と fit 生成例は次の作業。
