@@ -432,3 +432,26 @@ rules (no code from R or GPL packages). Notes on speed and the double-double ari
 MIT. Numerical kernels are ported from SciPy's xsf, scipy.stats and C translation of QUADPACK
 (BSD-3), Boost.Math (BSL-1.0), statsmodels (BSD-3) and the LAPACK reference implementation
 (modified BSD), plus public-domain LINPACK, EISPACK, Cephes, QUADPACK and netlib code. See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+
+## Automatic configuration UIs
+
+The optional `/ui` subpath provides framework-neutral helpers for building settings screens from rStats.js metadata. The generated manifest is available from `/ui-metadata` in published packages. A renderer can use the control list and defaults without maintaining a separate form for every statistical function:
+
+```ts
+import uiMetadata from "@numero-uno-jpn/rstats/ui-metadata" with { type: "json" };
+import { tTest } from "@numero-uno-jpn/rstats";
+import { resolveUiDefinition, buildFunctionArguments } from "@numero-uno-jpn/rstats/ui";
+
+const definition = resolveUiDefinition(uiMetadata, "rstats.hypothesis.t-test", "samples");
+// Render definition.controls with the UI framework of your choice.
+const built = buildFunctionArguments(definition, {
+  x: [5.1, 5.4, 5.8],
+  "options.alternative": "two.sided",
+  "options.paired": false,
+});
+if (built.ok) {
+  const result = Reflect.apply(tTest, undefined, [...built.args]);
+}
+```
+
+The helpers resolve overloads, expose defaults and controls, validate basic input shapes and accepted choices, and rebuild positional arguments plus nested options. They do not perform statistical calculations; the existing rStats.js function remains the calculation engine. Widget rendering, layout, data-column pickers and application-specific adapters remain under the app developer's control.
