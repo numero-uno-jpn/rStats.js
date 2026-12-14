@@ -100,3 +100,6 @@ The emmeans-family model picker is wired to `EMMEANS_CONSUMER_MODEL_KINDS`, a si
 
 
 The matrix adapter factory also covers both matrix-valued inputs of `princomp`: the observation matrix `x` and the optional covariance matrix `options.covmat`. The factory strips the `options.` prefix only for path lookup; the original API path is retained in the generated control. The observation matrix has a sample default, while the optional covariance editor starts blank and remains omitted until the user enters a matrix. Clearing that editor emits `undefined`, not an empty matrix.
+
+
+The UI metadata CI workflow includes `test/ui-adapters.test.ts`; it runs the sample adapter contract tests alongside the UI runtime, localization, and package area tests. The current verified run executes 21 adapter-specific regression tests as part of the 52-test UI suite.
