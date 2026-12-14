@@ -57,7 +57,8 @@
         "functionsWithoutContract",
         "generatedControls",
         "overloadsWithMatchedContract",
-        "overloadsWithoutMatchedContract"
+        "overloadsWithoutMatchedContract",
+        "controlsUsingUiPresets"
       ],
       "properties": {
         "functionSymbols": {
@@ -97,6 +98,10 @@
           "minimum": 0
         },
         "overloadsWithoutMatchedContract": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "controlsUsingUiPresets": {
           "type": "integer",
           "minimum": 0
         }
@@ -312,7 +317,11 @@
             "union-input",
             "composite-input",
             "non-input",
-            "unknown"
+            "unknown",
+            "numeric-vector-input",
+            "data-frame-picker",
+            "matrix-picker",
+            "vector-or-matrix-input"
           ]
         },
         "literalValue": {
@@ -378,6 +387,25 @@
         },
         "typedArray": {
           "type": "boolean"
+        },
+        "allowsUndefined": {
+          "type": "boolean"
+        },
+        "preset": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "commonType",
+            "widget"
+          ],
+          "properties": {
+            "commonType": {
+              "type": "string"
+            },
+            "widget": {
+              "type": "string"
+            }
+          }
         }
       }
     },
@@ -451,7 +479,8 @@
           "enum": [
             "typescript",
             "contract+typescript",
-            "contract-ui-hint"
+            "contract-ui-hint",
+            "ui-preset+typescript"
           ]
         },
         "label": {
@@ -494,6 +523,9 @@
           "items": {
             "type": "string"
           }
+        },
+        "semanticType": {
+          "type": "string"
         }
       }
     }
