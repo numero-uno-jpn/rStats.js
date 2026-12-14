@@ -65,7 +65,8 @@
         "functionsWithNoControls",
         "parametersWithDocumentedDefaults",
         "controlsWithDocumentedDefaults",
-        "controlsWithDefaultExpression"
+        "controlsWithDefaultExpression",
+        "controlsWithDefaultConflict"
       ],
       "properties": {
         "functionSymbols": {
@@ -137,6 +138,10 @@
           "minimum": 0
         },
         "controlsWithDefaultExpression": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "controlsWithDefaultConflict": {
           "type": "integer",
           "minimum": 0
         }
@@ -620,6 +625,10 @@
         },
         "defaultExpression": {
           "type": "string"
+        },
+        "documentedDefaultValue": {},
+        "defaultConflict": {
+          "type": "boolean"
         }
       }
     }
