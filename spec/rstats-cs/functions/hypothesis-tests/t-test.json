@@ -317,7 +317,7 @@
   "interface": {
     "controls": [
       {
-        "argument": "alternative",
+        "argument": "options.alternative",
         "widget": "select",
         "label": "Alternative hypothesis",
         "help": "Choose the direction of the alternative hypothesis.",
@@ -329,28 +329,28 @@
         ]
       },
       {
-        "argument": "mu",
+        "argument": "options.mu",
         "widget": "number-input",
         "label": "Null-hypothesis mean or difference",
         "help": "The value tested under the null hypothesis.",
         "order": 2
       },
       {
-        "argument": "paired",
+        "argument": "options.paired",
         "widget": "checkbox",
         "label": "Paired test",
         "help": "Test the mean of x - y. Requires a second sample.",
         "order": 3
       },
       {
-        "argument": "varEqual",
+        "argument": "options.varEqual",
         "widget": "checkbox",
         "label": "Assume equal variances",
         "help": "Use the pooled-variance two-sample procedure instead of Welch's procedure.",
         "order": 4
       },
       {
-        "argument": "confLevel",
+        "argument": "options.confLevel",
         "widget": "number-input",
         "label": "Confidence level",
         "help": "Confidence level for the interval; strictly between 0 and 1.",
