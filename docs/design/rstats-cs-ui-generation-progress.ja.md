@@ -432,3 +432,5 @@ From successful UI workflow `49307341220` after no-input classification, unknown
 - Integration guide adapter example corrected to pass the selected DataFrame object to `onChange`, rather than a UI-only dataset ID. This matches the runnable sample app and the actual argument contract (commit `ee6d4b0`).
 
 - Sample app imports `mean`, `tTest`, UI helpers, and UI types exclusively through the public package subpaths (`/descriptive`, `/tests`, `/ui`), not internal `src` or `dist` paths. This makes the example a direct demonstration of the supported consumer API (commit `e728f9c`).
+
+- Sample manifest loading now uses the package data export path `dist/ui-api-metadata.json` rather than the internal generated spec path. `example:ui` runs the package metadata copy step before building the sample, so the demo exercises the same JSON export shipped to consumers (commits `0598f14`, `2baf690`, `0ea53f4`).
