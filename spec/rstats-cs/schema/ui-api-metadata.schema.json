@@ -408,7 +408,8 @@
             "array",
             "object",
             "other",
-            "opaque"
+            "opaque",
+            "record"
           ]
         },
         "suggestedWidget": {
@@ -427,7 +428,9 @@
             "numeric-vector-input",
             "data-frame-picker",
             "matrix-picker",
-            "vector-or-matrix-input"
+            "vector-or-matrix-input",
+            "record-input",
+            "model-result-picker"
           ]
         },
         "literalValue": {
@@ -528,6 +531,18 @@
               "type": "string"
             }
           }
+        },
+        "keyType": {
+          "type": "string"
+        },
+        "value": {
+          "$ref": "#/$defs/typeShape"
+        },
+        "typeParameter": {
+          "type": "boolean"
+        },
+        "arrayLike": {
+          "type": "boolean"
         }
       }
     },
