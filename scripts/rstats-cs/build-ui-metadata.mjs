@@ -37,6 +37,19 @@ for (const contract of contracts) {
   contractByImplementation.set(key, matches);
 }
 
+const ANALYSIS_AREAS = new Set([
+  "tests", "distributions", "timeseries", "regression", "descriptive",
+  "multivariate", "smoothing", "mixed", "causal", "emmeans",
+]);
+const SUPPORT_AREAS = new Set(["io", "plot"]);
+const DEVELOPER_AREAS = new Set(["linalg", "numerics", "special", "format", "locales"]);
+function classifyUiRole(areas) {
+  if (areas.some((area) => ANALYSIS_AREAS.has(area))) return "analysis";
+  if (areas.some((area) => SUPPORT_AREAS.has(area))) return "support";
+  if (areas.some((area) => DEVELOPER_AREAS.has(area))) return "developer";
+  return "unclassified";
+}
+
 function suggestedWidget(shape) {
   if (!shape) return "unknown";
   const preset = shape.alias ? presetByAlias[shape.alias] : null;
@@ -233,6 +246,7 @@ const functions = [...unique.values()].sort((a, b) =>
     apiIds: item.apiIds.sort(),
     subpaths: item.subpaths.sort(),
     areas: item.areas.sort(),
+    uiRole: classifyUiRole(item.areas),
     declaration: item.declarations[0] ?? null,
     description: item.description,
     documentationTags: item.documentationTags,
@@ -331,6 +345,10 @@ const summary = {
     sum + item.overloads.reduce((n, overload) =>
       n + overload.controls.filter((control) => control.defaultConflict === true).length, 0), 0),
   functionsWithDocumentation: functions.filter((item) => item.description.length > 0).length,
+  analysisFunctions: functions.filter((item) => item.uiRole === "analysis").length,
+  supportFunctions: functions.filter((item) => item.uiRole === "support").length,
+  developerFunctions: functions.filter((item) => item.uiRole === "developer").length,
+  unclassifiedFunctions: functions.filter((item) => item.uiRole === "unclassified").length,
   functionsWithNoControls: functions.filter((item) =>
     item.overloads.every((overload) => overload.controls.length === 0)).length,
   functionsWithoutContract: functions.filter((item) => !item.contract).length,
