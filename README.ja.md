@@ -438,7 +438,7 @@ LINPACK・EISPACK・Cephes・QUADPACK・netlib のコードも使っています
 ```ts
 import uiMetadata from "@numero-uno-jpn/rstats/ui-metadata" with { type: "json" };
 import { tTest } from "@numero-uno-jpn/rstats";
-import { resolveUiDefinition, buildFunctionArguments, renderUiForm } from "@numero-uno-jpn/rstats/ui";
+import { resolveUiDefinition, invokeUiFunction, renderUiForm } from "@numero-uno-jpn/rstats/ui";
 
 const definition = resolveUiDefinition(uiMetadata, "rstats.hypothesis.t-test", "samples");
 const form = renderUiForm(definition, {
@@ -448,13 +448,13 @@ const form = renderUiForm(definition, {
 document.querySelector("#settings")?.replaceChildren(form);
 
 // React / Vue など別の UI でも definition.controls を利用できる
-const built = buildFunctionArguments(definition, {
+const invocation = invokeUiFunction(tTest, definition, {
   x: [5.1, 5.4, 5.8],
   "options.alternative": "two.sided",
   "options.paired": false,
 });
-if (built.ok) {
-  const result = Reflect.apply(tTest, undefined, [...built.args]);
+if (invocation.ok) {
+  const result = invocation.value;
 }
 ```
 
