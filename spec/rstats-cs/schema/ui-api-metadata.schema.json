@@ -296,7 +296,8 @@
             "tuple",
             "array",
             "object",
-            "other"
+            "other",
+            "opaque"
           ]
         },
         "suggestedWidget": {
@@ -370,6 +371,12 @@
           }
         },
         "truncated": {
+          "type": "boolean"
+        },
+        "alias": {
+          "type": "string"
+        },
+        "typedArray": {
           "type": "boolean"
         }
       }
