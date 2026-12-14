@@ -1,0 +1,10 @@
+{
+  "locale": "ja",
+  "messages": {
+    "ui.select.placeholder": "選択してください",
+    "ui.mean.x.label": "数値データ",
+    "ui.mean.x.help": "平均値を計算する数値ベクトルを指定します。",
+    "ui.mean.options.trim.label": "トリミング割合",
+    "ui.mean.options.trim.help": "両端から除外する割合を指定します。"
+  }
+}
