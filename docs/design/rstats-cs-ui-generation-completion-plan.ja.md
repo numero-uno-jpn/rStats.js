@@ -556,3 +556,6 @@ UI 生成対象外の低水準関数や開発者向け内部関数を、UI 対�
 
 
 - fallback label dictionary から context-dependent な `y` / `alpha` / `sigma` の誤解を招く固定訳を外し、型・用途から意味が明確な共通 parameter label を追加。label の可読性よりも意味の誤表示を避けることを優先した。
+
+
+- matrix adapter は `createAnalysisMatrixAdapters(functionName, defaults)` で関数名と入力 path を照合して接続する方式にし、sample の princomp / varimax を切り替えた。10関数の共通許可 path にない control や default matrix 未指定を誤って通さない。
