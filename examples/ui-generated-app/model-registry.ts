@@ -129,3 +129,41 @@ export const GLMER_COMPARISON_MODEL_KINDS = ["glmer", "lmer", "glm"] as const;
 
 /** lmerAnova's array overload accepts at least two LmerResult objects. */
 export const LMER_COMPARISON_MODEL_KINDS = ["lmer"] as const;
+
+
+/** Ordinal-model consumers are filtered by the exact fit class accepted by each public function. */
+export const CLM_CONSUMER_MODEL_KINDS = {
+  clmAnova: ["clm"],
+  clmConfint: ["clm"],
+  clmNominalTest: ["clm"],
+  clmPredict: ["clm"],
+  clmScaleTest: ["clm"],
+  clmSummary: ["clm"],
+  clmVcov: ["clm"],
+} as const;
+
+export const CLMM_CONSUMER_MODEL_KINDS = {
+  clmmPredict: ["clmm"],
+  clmmSummary: ["clmm"],
+  clmmVcov: ["clmm"],
+} as const;
+
+export const POLR_CONSUMER_MODEL_KINDS = {
+  polrConfint: ["polr"],
+  polrPredict: ["polr"],
+  polrSummary: ["polr"],
+  polrVcov: ["polr"],
+} as const;
+
+/** Survival-model result consumers keep coxph and coxme fits distinct. */
+export const COXPH_CONSUMER_MODEL_KINDS = {
+  coxphForestData: ["coxph"],
+  coxphResiduals: ["coxph"],
+  coxZph: ["coxph"],
+  survfit: ["coxph"],
+  survfitCoxph: ["coxph"],
+} as const;
+
+export const COXME_CONSUMER_MODEL_KINDS = {
+  coxmePredict: ["coxme"],
+} as const;
