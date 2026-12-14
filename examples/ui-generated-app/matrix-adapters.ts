@@ -85,9 +85,9 @@ export const ANALYSIS_MATRIX_CONTROL_PATHS = {
 export type AnalysisMatrixFunction = keyof typeof ANALYSIS_MATRIX_CONTROL_PATHS;
 
 /** Matrix controls that are optional and must remain omitted until the user enters a value. */
-export const ANALYSIS_OPTIONAL_MATRIX_CONTROL_PATHS = {
+export const ANALYSIS_OPTIONAL_MATRIX_CONTROL_PATHS: Partial<Record<AnalysisMatrixFunction, readonly string[]>> = {
   princomp: ["covmat"],
-} as const satisfies Partial<Record<AnalysisMatrixFunction, readonly string[]>>;
+};
 
 /**
  * Build the widget adapter map for one analysis function. The same renderer
