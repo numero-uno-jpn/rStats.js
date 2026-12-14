@@ -664,3 +664,10 @@ No changes were made to `main`; no merge or pull request was created. Stop point
 - 追加レビューで callback / operation の表示用 ID map も null-prototype に統一。`__proto__` を含む入力名が表示用 JSON への変換時に消失・特別扱いされる問題を防止した。
 - `test/ui-adapters.test.ts` に callback の重複 ID / 非関数 / 空 ID、operation の重複 ID / 空 ID の境界テストを追加。import を再取得して静的に確認したが、テストは未実行。
 - commits: `795557f` serialization key safety、`54b5eb9` tests、`1679996` import correction。
+
+## 2026-12-15 — matrix adapter factory regression coverage
+
+- `test/ui-adapters.test.ts` に matrix adapter factory の境界テストを追加。必須 default の欠落、登録外 path、矩形でない行列、非有限値、未知 function name、`matrixInputAdapter` の不正 default、`mvrnorm` の `Sigma` path を対象にした。
+- エラーメッセージは実装の日本語診断文と照合して assertion を修正。テストは記述のみで未実行。
+- commits: `cc3b748` matrix boundary tests、`60db0b9` diagnostic assertion correction。
+- これにより sample adapter の境界契約は model registry / record registry / matrix factory の三領域でテストコード化された。
