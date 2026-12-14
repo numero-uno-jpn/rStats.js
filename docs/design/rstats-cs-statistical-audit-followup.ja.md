@@ -2,7 +2,7 @@
 
 対象 branch: `docs/rstats-common-spec-plan`
 対象: 初期監査後に追加された38 draft contracts（distribution 33、hypothesis tests 5）
-方式: 公開仕様 JSON、対応する TypeScript の公開宣言・TSDoc・実装記述の静的確認
+方式: 38仕様 JSON 全件の静的読解。発見した不整合と選択した関数について、対応する TypeScript 宣言・TSDoc・実装記述を追加照合
 実行検証: 未実施。Vitest、Ajv、TypeScript Compiler API、R oracle、CI は実行していない。
 
 ## 1. 対象
