@@ -58,7 +58,11 @@
         "generatedControls",
         "overloadsWithMatchedContract",
         "overloadsWithoutMatchedContract",
-        "controlsUsingUiPresets"
+        "controlsUsingUiPresets",
+        "controlsWithUnknownWidget",
+        "controlsWithDefaults",
+        "functionsWithDocumentation",
+        "functionsWithNoControls"
       ],
       "properties": {
         "functionSymbols": {
@@ -102,6 +106,22 @@
           "minimum": 0
         },
         "controlsUsingUiPresets": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "controlsWithUnknownWidget": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "controlsWithDefaults": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "functionsWithDocumentation": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "functionsWithNoControls": {
           "type": "integer",
           "minimum": 0
         }
