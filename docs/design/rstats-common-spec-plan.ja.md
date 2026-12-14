@@ -1379,3 +1379,14 @@ common-types registry は153型（scalar 7、vector 10、table 1、formula 1、r
 - Microsoft の公式移行案内に従い、開発依存に `@typescript/typescript6@^6.0.2` を追加。package-lock に互換パッケージと TypeScript 6.0.3 alias dependency を固定した。
 - `build-api-inventory.mjs`、`check-exports.mjs`、旧 `report-coverage.mjs` は TypeScript 6 compatibility API を参照するよう変更した。TypeScript 7 CLI は既存 build/typecheck 用に維持する。
 - 変更後の workflow run 49205723619 は進行中。npm ci と inventory 実行結果はまだ確認していない。
+
+
+### A.120 — 公開型の構造・参照依存グラフと初回ギャップ分析
+- `build-api-inventory.mjs` に exported type/interface の構造抽出を追加: union / intersection、array / tuple、properties、optional / readonly、index signatures、call / construct signatures。
+- function overload の引数・戻り値と public type の property / signature から、他の exported type symbol への参照依存を抽出した。
+- `report-public-api-coverage.mjs` に distinct symbol 集計、entry point 別 path 集計、type export の利用分類を追加。
+- GitHub Actions run 49206193033 で `npm ci`、inventory / coverage 生成、artifact upload が成功。coverage gate は gap が残るため失敗した（意図した fail-closed）。
+- 初回実測: 18 entry points、3,265 export paths、2,026 distinct symbols。function export 1,500 paths / 923 distinct functions。既存50 contracts は全て公開関数に一致し、未収録873 distinct functions（1,400 paths）、partial 0、orphan 0。
+- non-function type exports は1,765 paths / 1,103 distinct types（interface 930、type alias 173）。そのうち1,002型は function signatures から参照、2型は他の public type からのみ参照、99型は standalone。
+- 詳細と領域別 backlog は `docs/design/rstats-cs-public-api-gap-analysis.ja.md` に記録。
+- これは宣言 inventory / shape mapping の初回結果であり、統計的意味・runtime export parity・全 type contract 対応が完了したわけではない。
