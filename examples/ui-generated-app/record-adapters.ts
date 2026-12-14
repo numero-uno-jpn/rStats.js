@@ -1,4 +1,4 @@
-import type { UiWidgetAdapter } from "@numero-uno-jpn/rstats/ui";
+import type { UiWidgetAdapter } from "../../src/ui/domRenderer.js";
 
 type JsonRecord = Record<string, unknown>;
 type PivotValue = string | number | boolean | null;
