@@ -602,6 +602,20 @@
       "area": "hypothesis-tests",
       "spec": "functions/hypothesis-tests/chisq-test.json",
       "status": "draft"
+    },
+    {
+      "id": "rstats.hypothesis.ks-test",
+      "name": "ksTest",
+      "area": "hypothesis-tests",
+      "spec": "functions/hypothesis-tests/ks-test.json",
+      "status": "draft"
+    },
+    {
+      "id": "rstats.hypothesis.wilcox-test",
+      "name": "wilcoxTest",
+      "area": "hypothesis-tests",
+      "spec": "functions/hypothesis-tests/wilcox-test.json",
+      "status": "draft"
     }
   ]
 }
