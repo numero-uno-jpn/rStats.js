@@ -705,8 +705,9 @@ describe("sample UI multi-fit result picker adapter", () => {
     });
     const document = {
       createElement(tag: string) {
-        if (tag !== "select") throw new Error("Unexpected element: " + tag);
-        return select;
+        if (tag === "select") return select;
+        if (tag === "option") return { value: "", textContent: "", selected: false };
+        throw new Error("Unexpected element: " + tag);
       },
     };
     const adapter = createModelResultMultiPickerAdapter(
