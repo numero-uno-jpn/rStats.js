@@ -94,7 +94,7 @@ const manifest: UiMetadataManifest = {
             { path: "x", widget: "numeric-vector-input", source: "preset", label: "First sample", help: "", required: true, order: 1 },
             { path: "y", widget: "union-input", source: "typescript", label: "Second sample or options", help: "", required: false, order: 2 },
             { path: "options", widget: "group", source: "typescript", label: "Options", help: "", required: false, order: 3 },
-            { path: "options.alternative", widget: "select", source: "contract", label: "Alternative", help: "", required: false, acceptedValues: ["two.sided", "less", "greater"], defaultValue: "two.sided", visibleWhen: "overload == samples", order: 4 },
+            { path: "options.alternative", widget: "select", source: "contract", label: "Alternative", help: "", required: false, acceptedValues: ["two.sided", "less", "greater"], defaultValue: "two.sided", visibleWhen: "options.paired == false", order: 4 },
             { path: "options.paired", widget: "checkbox", source: "contract", label: "Paired", help: "", required: false, defaultValue: false, enabledWhen: "options.paired == true", order: 5 },
           ],
         },
@@ -153,6 +153,20 @@ describe("framework-neutral UI metadata", () => {
     if (tTestResult.ok) expect(tTestResult.value).toEqual(tTest(x, y, { paired: false }));
   });
 
+
+  it("omits hidden controls even when stale values remain in form state", () => {
+    const definition = resolveUiDefinition(manifest, "tTest", "samples");
+    const x = [1, 2, 3];
+    const y = [4, 5, 6];
+    const result = buildFunctionArguments(definition, {
+      x,
+      y,
+      "options.alternative": "not-a-choice",
+      "options.paired": true,
+    });
+    expect(result).toEqual({ ok: true, args: [x, y, { paired: true }] });
+  });
+
   it("checks required inputs and accepted choices", () => {
     const definition = resolveUiDefinition(manifest, "tTest", "samples");
     const missing = buildFunctionArguments(definition, { "options.paired": true });
@@ -191,10 +205,10 @@ describe("framework-neutral UI metadata", () => {
 
   it("resolves conditional control visibility and enabled state", () => {
     const definition = resolveUiDefinition(manifest, "tTest", "samples");
-    const values = { options: { paired: true } };
+    const values = { options: { paired: false } };
     expect(getVisibleUiControls(definition, values).some((control) => control.path === "options.alternative")).toBe(true);
     const paired = definition.controls.find((control) => control.path === "options.paired")!;
-    expect(isUiControlEnabled(definition, paired, values)).toBe(true);
+    expect(isUiControlEnabled(definition, paired, { options: { paired: true } })).toBe(true);
     expect(isUiControlEnabled(definition, paired, { options: { paired: false } })).toBe(false);
   });
 
