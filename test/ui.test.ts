@@ -249,6 +249,7 @@ describe("framework-neutral UI metadata", () => {
 
     const invalidChoice = buildFunctionArguments(definition, {
       x: [1, 2],
+      "options.paired": false,
       "options.alternative": "lesser",
     });
     expect(invalidChoice.ok).toBe(false);
