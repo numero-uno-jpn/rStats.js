@@ -3,6 +3,7 @@ import {
   buildFunctionArguments,
   evaluateUiCondition,
   getVisibleUiControls,
+  invokeUiFunction,
   isUiControlEnabled,
   listUiFunctions,
   resolveUiDefinition,
@@ -126,6 +127,21 @@ describe("framework-neutral UI metadata", () => {
     const x = [1, 2, 3];
     const result = buildFunctionArguments(definition, { x, "options.paired": true });
     expect(result).toEqual({ ok: true, args: [x, undefined, { paired: true }] });
+  });
+
+
+  it("invokes the supplied rStats.js function only after validation", () => {
+    const definition = resolveUiDefinition(manifest, "mean", "vector");
+    const fn = (x: readonly number[], options?: { trim?: number; naRm?: boolean }) => ({
+      length: x.length,
+      trim: options?.trim,
+    });
+    const result = invokeUiFunction(fn, definition, { x: [1, 2, 3], "options.trim": 0.2 });
+    expect(result).toEqual({
+      ok: true,
+      value: { length: 3, trim: 0.2 },
+      args: [[1, 2, 3], { trim: 0.2 }],
+    });
   });
 
   it("checks required inputs and accepted choices", () => {
