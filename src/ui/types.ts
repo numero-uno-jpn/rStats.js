@@ -15,6 +15,10 @@ export interface UiTypeShape {
   readonly alias?: string;
   readonly allowsUndefined?: boolean;
   readonly typedArray?: boolean;
+  readonly arrayLike?: boolean;
+  readonly typeParameter?: boolean;
+  readonly keyType?: string;
+  readonly value?: UiTypeShape;
   readonly acceptedValues?: readonly unknown[];
   readonly variants?: readonly UiTypeShape[];
   readonly members?: readonly UiTypeShape[];
