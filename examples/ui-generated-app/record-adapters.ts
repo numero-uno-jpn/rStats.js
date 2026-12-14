@@ -15,12 +15,13 @@ function createRecordAdapter(
   parse: (source: string) => unknown,
   emptyValue: unknown = {},
   ariaSuffix = "（JSON object）",
+  format: (value: unknown) => string = (value) => JSON.stringify(value ?? emptyValue, null, 2) ?? "{}",
 ): UiWidgetAdapter {
   return ({ document, control, value, disabled, onChange }) => {
     const textarea = document.createElement("textarea");
     textarea.rows = 7;
     textarea.disabled = disabled;
-    textarea.value = JSON.stringify(value ?? emptyValue, null, 2);
+    textarea.value = format(value);
     textarea.setAttribute("aria-label", control.label + ariaSuffix);
     textarea.addEventListener("change", () => {
       try {
@@ -74,6 +75,7 @@ export const stringPairRecordAdapter: UiWidgetAdapter = createRecordAdapter((sou
 export function namesTransformAdapter(
   callbacks: Readonly<Record<string, (part: string) => PivotValue>>,
 ): UiWidgetAdapter {
+  const callbackIds = new Map(Object.entries(callbacks).map(([id, callback]) => [callback, id]));
   return createRecordAdapter((source) => {
     const record = parseJsonRecord(source);
     const resolved: Record<string, (part: string) => PivotValue> = {};
@@ -84,7 +86,17 @@ export function namesTransformAdapter(
       resolved[name] = callbacks[callbackId]!;
     }
     return resolved;
-  }, {}, "（callback registry keys）");
+  }, {}, "（callback registry keys）", (value) => {
+    if (value === null || typeof value !== "object" || Array.isArray(value)) return "{}";
+    const ids: Record<string, string> = {};
+    for (const [name, callback] of Object.entries(value)) {
+      if (typeof callback !== "function" || !callbackIds.has(callback as (part: string) => PivotValue)) {
+        throw new TypeError("登録されていない callback が含まれています。");
+      }
+      ids[name] = callbackIds.get(callback as (part: string) => PivotValue)!;
+    }
+    return JSON.stringify(ids, null, 2);
+  });
 }
 
 /** rmaMv.options.R: each value is a named, square numeric matrix. */
@@ -116,6 +128,7 @@ export const namedMatrixRecordAdapter: UiWidgetAdapter = createRecordAdapter((so
 export function timeOperationRegistryAdapter(
   operations: Readonly<Record<string, unknown>>,
 ): UiWidgetAdapter {
+  const operationIds = new Map(Object.entries(operations).map(([id, operation]) => [operation, id]));
   return createRecordAdapter((source) => {
     const record = parseJsonRecord(source);
     const resolved: Record<string, unknown> = {};
@@ -126,5 +139,15 @@ export function timeOperationRegistryAdapter(
       resolved[name] = operations[operationId];
     }
     return resolved;
-  }, {}, "（operation registry keys）");
+  }, {}, "（operation registry keys）", (value) => {
+    if (value === null || typeof value !== "object" || Array.isArray(value)) return "{}";
+    const ids: Record<string, string> = {};
+    for (const [name, operation] of Object.entries(value)) {
+      if (!operationIds.has(operation)) {
+        throw new TypeError("登録されていない operation が含まれています。");
+      }
+      ids[name] = operationIds.get(operation)!;
+    }
+    return JSON.stringify(ids, null, 2);
+  });
 }
