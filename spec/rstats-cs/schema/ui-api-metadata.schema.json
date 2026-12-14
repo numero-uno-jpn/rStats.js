@@ -639,6 +639,7 @@
         "widget",
         "source",
         "label",
+        "labelSource",
         "help",
         "required",
         "order"
@@ -665,6 +666,9 @@
         },
         "label": {
           "type": "string"
+        },
+        "labelSource": {
+          "enum": ["explicit", "generated"]
         },
         "help": {
           "type": "string"
