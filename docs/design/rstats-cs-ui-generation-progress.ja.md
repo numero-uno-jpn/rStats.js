@@ -866,3 +866,21 @@ main への統合、merge、PR 作成は行わない。
 2. Continue using overload-specific result kinds for the remaining model-result controls; the type resolver covers 156 / 166 simple named result types, while 10 broad object controls need explicit allowlists.
 3. Consider browser interaction tests for the multi-select control and an actual lmerAnova numerical example; current CI builds the sample but does not execute the page in a browser.
 4. Continue high-use label/help work (1,448 controls still lack help) and keep public API coverage backlog separate.
+
+
+## 2026-12-14 — glmerAnova multi-fit form wired into the sample
+
+- Added a second visible multi-fit comparison panel for the array overload of `glmerAnova`.
+- It uses the binomial data and nested formulas from the public TSDoc example: reduced `y ~ x + (1 | g)` and full `y ~ x + f + (1 | g)`. Both fits share the same data object, rows, response, family, link, prior weights, and offset; the same data object is retained in both fit results.
+- The GLMM result registry is separate from the LMM registry so the picker cannot accidentally offer LMM results from a different dataset. Its allowlist remains `glmer` / `lmer` / `glm` for future compatible fits. The newly registered GLMM fits are also exposed to the emmeans picker.
+- The array-input adapter is path-aware: `fits` uses the multi-result select; optional `options.names` uses the JSON array editor. Both LMM and GLMM comparison forms enforce a two-fit minimum and preserve original object references.
+- Workflow `49418003452` on code commit `ea1ec0889cc2473a76e784e4ff13c15c66885441` passed all steps, including TypeScript, 61 tests across 4 files, metadata/schema/gap generation, package dry-run, and generated example build. Artifact `16820737593`.
+- The CI workflow builds the sample but does not execute the page in a browser or run the actual lmer/glmer fits and comparisons. Those runtime checks remain explicitly unverified.
+
+### Handoff — next planned work
+
+1. Add a browser interaction test for both multi-fit forms: select two fits, ensure the minimum-selection validity clears, and submit the correct overload.
+2. Add a focused numerical integration test that actually fits the LMM / GLMM demo models and calls lmerAnova / glmerAnova; assert finite likelihood-ratio statistics and preserve same-data / nested-model assumptions.
+3. Continue wiring the type-derived model-result resolver to other generated forms; current maps cover major regression, ordinal, survival, and ANOVA families, but not every model-result consumer form.
+4. Continue high-value analysis label/help work; the generated report still has 1,448 controls without help and 5,379 fallback labels.
+5. Keep main untouched; no PR or merge.
