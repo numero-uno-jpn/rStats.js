@@ -35,8 +35,15 @@ export function createModelResultRegistry(): ModelResultRegistry {
 
   return {
     register(result) {
-      if (!result.id.trim()) throw new Error("Model result id must not be empty.");
-      if (!result.label.trim()) throw new Error("Model result label must not be empty.");
+      if (result === null || typeof result !== "object") {
+        throw new TypeError("Model result registration must be an object.");
+      }
+      if (typeof result.id !== "string" || !result.id.trim()) {
+        throw new Error("Model result id must not be empty.");
+      }
+      if (typeof result.label !== "string" || !result.label.trim()) {
+        throw new Error("Model result label must not be empty.");
+      }
       if (!(EMMEANS_MODEL_RESULT_KINDS as readonly string[]).includes(result.kind)) {
         throw new Error("Unsupported model result kind: " + String(result.kind));
       }
@@ -45,7 +52,8 @@ export function createModelResultRegistry(): ModelResultRegistry {
       }
       if (ids.has(result.id)) throw new Error("Duplicate model result id: " + result.id);
       ids.add(result.id);
-      entries.push(result);
+      // Freeze only the registry descriptor; preserve the exact fitted-object reference.
+      entries.push(Object.freeze({ ...result }));
     },
     list(allowedKinds) {
       return allowedKinds
