@@ -282,6 +282,7 @@ function matchesCommonType(type, typeId, active = new Set()) {
       const declaration = property.valueDeclaration ?? property.declarations?.[0];
       const propertyType = checker.getTypeOfSymbolAtLocation(property, declaration ?? type.symbol?.valueDeclaration);
       const fieldMatch = matchesCommonType(propertyType, field.type, nextActive);
+      if (typeId === "cor-options") console.error("DEBUG cor-field", JSON.stringify({ field: field.id, actual: checker.typeToString(propertyType), fieldMatch, required: field.required, actualRequired: (property.flags & ts.SymbolFlags.Optional) === 0 }));
       if (fieldMatch === false) return false;
       if (fieldMatch === null) hasUnverifiedField = true;
     }
@@ -324,14 +325,19 @@ function checkDeclaredShape(type, typeId, context) {
     const members = (type.flags & ts.TypeFlags.Union) !== 0
       ? type.types.filter((member) => (member.flags & (ts.TypeFlags.Undefined | ts.TypeFlags.Null | ts.TypeFlags.Void)) === 0)
       : [type];
-    console.error("DEBUG cor-options", context, checker.typeToString(type), members.map((member) => ({
-      type: checker.typeToString(member),
-      properties: checker.getPropertiesOfType(member).map((property) => ({
-        name: property.getName(),
-        optional: (property.flags & ts.SymbolFlags.Optional) !== 0,
-        type: checker.typeToString(checker.getTypeOfSymbolAtLocation(property, property.valueDeclaration ?? property.declarations?.[0])),
+    console.error("DEBUG cor-options", JSON.stringify({
+      context,
+      type: checker.typeToString(type),
+      members: members.map((member) => ({
+        type: checker.typeToString(member),
+        properties: checker.getPropertiesOfType(member).map((property) => ({
+          name: property.getName(),
+          optional: (property.flags & ts.SymbolFlags.Optional) !== 0,
+          type: checker.typeToString(checker.getTypeOfSymbolAtLocation(property, property.valueDeclaration ?? property.declarations?.[0])),
+        })),
       })),
-    })), definition?.fields);
+      fields: definition?.fields,
+    }));
   }
   if (!definition || !["vector", "matrix", "table", "map", "formula", "record", "semantic"].includes(definition.kind)) return 0;
   const matches = matchesCommonType(type, typeId);
