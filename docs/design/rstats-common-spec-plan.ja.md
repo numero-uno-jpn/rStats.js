@@ -1434,3 +1434,9 @@ common-types registry は153型（scalar 7、vector 10、table 1、formula 1、r
 - run 49207565974 では bootstrap / Ajv checks が全て通過したが、Compiler API export check が163 shape mismatchesで失敗。
 - 失敗の大半は公開入力型 `readonly number[]` 等を checker が通常の mutable array と同じ vector として認識していないことが原因と判断し、`ReadonlyArray<T>` を vector / matrix / table element checks に含めた。
 - 残る record / overload / options mismatches もログから分類し、次の実行結果で追加修正する。
+
+
+### A.128 — TypeScript 6 標準 CompilerHost への切替
+- readonly array を認識する変更後も、check-exports が163件の既存・新規 shape mismatches を報告。inventory の型表示でも配列要素が `{}` と表現され、標準 lib 型が正しく解決されていないことを確認した。
+- 原因は手書き CompilerHost が標準 lib / module resolution を完全に再現できていないこと。TypeScript 6 compatibility API が利用可能になったため、両スクリプトを `ts.sys` + `parseJsonConfigFileContent` + `ts.createProgram` の標準構成に戻した。
+- 次回 workflow で型解決・shape checks を再確認する。
