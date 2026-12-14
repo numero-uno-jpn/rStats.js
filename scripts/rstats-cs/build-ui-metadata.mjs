@@ -87,6 +87,63 @@ function makeParameter(parameter) {
   };
 }
 
+
+function flattenControls(parameters, contractArguments, hints) {
+  const descriptors = new Map();
+  const visitDescriptors = (items, prefix = "") => {
+    for (const descriptor of items ?? []) {
+      const path = prefix ? prefix + "." + descriptor.id : descriptor.id;
+      descriptors.set(path, descriptor);
+      visitDescriptors(descriptor.options, path);
+    }
+  };
+  visitDescriptors(contractArguments);
+  const controls = [];
+  const visit = (path, shape, required, description, staticDefault, position, expandObject = false) => {
+    const descriptor = descriptors.get(path);
+    const hint = hints.find((item) => item.argument === path) ?? null;
+    const properties = Array.isArray(shape?.properties) ? shape.properties : [];
+    const expandable = expandObject && shape?.kind === "object" && properties.length > 0;
+    const widget = hint?.widget ?? (expandable ? "group" : suggestedWidget(shape));
+    const control = {
+      path,
+      widget,
+      source: hint ? "contract-ui-hint" : descriptor ? "contract+typescript" : "typescript",
+      label: hint?.label ?? path,
+      help: hint?.help ?? descriptor?.description ?? description ?? "",
+      required: descriptor?.required ?? required,
+      ...(staticDefault !== undefined ? { defaultValue: staticDefault, defaultSource: "typescript-static" } : {}),
+      ...(!Object.hasOwn({ value: staticDefault }, "unused") && descriptor && Object.hasOwn(descriptor, "default") && staticDefault === undefined
+        ? { defaultValue: descriptor.default, defaultSource: "contract" } : {}),
+      ...(descriptor?.acceptedValues ? { acceptedValues: descriptor.acceptedValues } : {}),
+      ...(shape?.acceptedValues && !descriptor?.acceptedValues ? { acceptedValues: shape.acceptedValues } : {}),
+      ...(hint?.group ? { group: hint.group } : {}),
+      ...(hint?.order !== undefined ? { order: hint.order } : { order: position }),
+      ...(hint?.visibleWhen ? { visibleWhen: hint.visibleWhen } : {}),
+      ...(hint?.enabledWhen ? { enabledWhen: hint.enabledWhen } : {}),
+      ...(hint?.advanced !== undefined ? { advanced: hint.advanced } : {}),
+      ...(hint?.options ? { options: hint.options } : {}),
+    };
+    controls.push(control);
+    if (expandable) {
+      properties.forEach((property, index) => {
+        visit(path + "." + property.name, property.type, !property.optional,
+          property.description, Object.hasOwn(property, "defaultValue") ? property.defaultValue : undefined,
+          index + 1, true);
+      });
+    }
+  };
+  for (const parameter of parameters) {
+    const shape = parameter.shape;
+    const expand = parameter.name === "options" ||
+      (parameter.name.toLowerCase().includes("option") && shape?.kind === "object");
+    visit(parameter.name, shape, parameter.required, parameter.description,
+      Object.hasOwn(parameter, "defaultValue") ? parameter.defaultValue : undefined,
+      parameter.position, expand);
+  }
+  return controls;
+}
+
 const unique = new Map();
 for (const item of inventory.exports.filter((entry) => entry.kind === "function")) {
   const key = (item.symbolKey ?? item.apiId) + "::" + item.exportName;
@@ -126,6 +183,8 @@ const functions = [...unique.values()].sort((a, b) =>
       returnType: signature.returnType,
       signature: signature.text,
       handAuthoredUiHints: hints,
+      contractArguments: contractOverload?.arguments ?? [],
+      controls: flattenControls(signature.parameters.map(makeParameter), contractOverload?.arguments ?? [], hints),
       contractOverloadId: contractOverload?.id ?? null,
     };
   });
@@ -154,6 +213,8 @@ const summary = {
       n + overload.parameters.filter((parameter) => parameter.description.length > 0).length, 0), 0),
   overloadsWithHandAuthoredUiHints: functions.reduce((sum, item) =>
     sum + item.overloads.filter((overload) => overload.handAuthoredUiHints.length > 0).length, 0),
+  generatedControls: functions.reduce((sum, item) =>
+    sum + item.overloads.reduce((n, overload) => n + overload.controls.length, 0), 0),
   functionsWithoutContract: functions.filter((item) => !item.contract).length,
 };
 const output = {
