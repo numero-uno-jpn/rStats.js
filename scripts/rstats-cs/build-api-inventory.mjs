@@ -262,7 +262,8 @@ function uiTypeShape(type, location, depth = 0, ancestors = new Set()) {
       // Some deeply recursive structural types cannot be safely rendered as text.
     }
   }
-  const base = { text };
+  const alias = type.aliasSymbol?.getName();
+  const base = { text, ...(alias ? { alias } : {}) };
   if (depth >= 4 && (flags & (ts.TypeFlags.Object | ts.TypeFlags.Union | ts.TypeFlags.Intersection)) !== 0) {
     const kind = (flags & ts.TypeFlags.Union) !== 0 ? "union"
       : (flags & ts.TypeFlags.Intersection) !== 0 ? "intersection" : "object";
@@ -305,21 +306,41 @@ function uiTypeShape(type, location, depth = 0, ancestors = new Set()) {
     return { ...base, kind: "array", element: uiTypeShape(checker.getTypeArguments(type)[0], location, depth + 1, ancestors) };
   }
   if ((flags & ts.TypeFlags.Object) !== 0) {
+    const typedArrayNames = new Set([
+      "Int8Array", "Uint8Array", "Uint8ClampedArray", "Int16Array", "Uint16Array",
+      "Int32Array", "Uint32Array", "Float32Array", "Float64Array", "BigInt64Array", "BigUint64Array",
+    ]);
+    if (typedArrayNames.has(symbolName)) {
+      const elementType = checker.getIndexTypeOfType(type, ts.IndexKind.Number);
+      return {
+        ...base,
+        kind: "array",
+        typedArray: true,
+        element: elementType ? uiTypeShape(elementType, location, depth + 1, ancestors) : { text: "number", kind: "number" },
+      };
+    }
+    const symbol = type.aliasSymbol ?? type.getSymbol?.();
+    const sourceDefined = (symbol?.declarations ?? []).some((item) =>
+      relativePath(item.getSourceFile().fileName).startsWith("src/"));
+    if (!sourceDefined) return { ...base, kind: "opaque" };
     if (ancestors.has(type)) return { ...base, kind: "object", recursive: true };
     const next = new Set(ancestors);
     next.add(type);
-    const properties = checker.getPropertiesOfType(type).map((property) => {
-      const declaration = property.valueDeclaration ?? property.declarations?.[0] ?? location;
+    const properties = checker.getPropertiesOfType(type).flatMap((property) => {
+      const declarations = property.declarations ?? [];
+      const declaration = property.valueDeclaration ?? declarations.find((item) =>
+        ts.isPropertyDeclaration(item) || ts.isPropertySignature(item));
+      if (!declaration || (!ts.isPropertyDeclaration(declaration) && !ts.isPropertySignature(declaration))) return [];
       const propertyType = checker.getTypeOfSymbolAtLocation(property, declaration);
-      const initializer = declaration && ts.isPropertyDeclaration(declaration) ? staticLiteral(declaration.initializer) : { known: false };
-      return {
+      const initializer = ts.isPropertyDeclaration(declaration) ? staticLiteral(declaration.initializer) : { known: false };
+      return [{
         name: property.getName(),
         optional: (property.flags & ts.SymbolFlags.Optional) !== 0,
-        readonly: (property.declarations ?? []).some((item) => item.modifiers?.some((modifier) => modifier.kind === ts.SyntaxKind.ReadonlyKeyword)),
+        readonly: declarations.some((item) => item.modifiers?.some((modifier) => modifier.kind === ts.SyntaxKind.ReadonlyKeyword)),
         type: uiTypeShape(propertyType, declaration, depth + 1, next),
         description: documentationFor(property),
         ...(initializer.known ? { defaultValue: initializer.value } : {}),
-      };
+      }];
     });
     const indexSignatures = checker.getIndexInfosOfType(type).map((info) => ({
       keyType: checker.typeToString(info.keyType, location, ts.TypeFormatFlags.NoTruncation),
