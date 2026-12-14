@@ -5,7 +5,7 @@
  */
 import { createRequire } from "node:module";
 const require = createRequire(import.meta.url);
-const ts = require("typescript");
+const ts = require("@typescript/typescript6");
 import { readFile, mkdir, writeFile } from "node:fs/promises";
 import { existsSync, readFileSync, readdirSync, realpathSync } from "node:fs";
 import { resolve, dirname, relative, sep } from "node:path";
