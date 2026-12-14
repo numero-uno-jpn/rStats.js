@@ -1347,3 +1347,20 @@ common-types registry は153型（scalar 7、vector 10、table 1、formula 1、r
 - 既存 coverage script の名前集合ベース照合では、同名 export の経路差や関数以外の API、overload 単位の欠落を検出できない点を明記。
 - 全 API の分母確定、複合 coverage key、ギャップ分析、仕様追加、条項と証拠の対応、CI 回帰検出の7段階を計画。
 - このコミットでは計画文書のみを追加。inventory 抽出・仕様追加・検証は未実施。
+
+
+### A.115 — 公開 API inventory の基準点固定
+- package version 1.44.3 の `package.json` export map と18 entry points（root + 17 subpaths）を静的に確認した。
+- root entry は special / distributions / tests / linalg / descriptive / numerics の6領域を再 export する一方、mixed / regression / multivariate / timeseries / smoothing / causal / plot / emmeans / io / format / locales は専用 subpath で公開される。root の export だけでは package API 全体を代表しない。
+- `docs/design/rstats-cs-public-api-inventory.ja.md` に公開経路一覧と inventory の制約を記録した。
+
+### A.116 — Compiler API による公開 API inventory 実装
+- `scripts/rstats-cs/build-api-inventory.mjs` を追加し、package export map の全条件と各型宣言 entry point を起点に公開 export を抽出するようにした。
+- export path、公開名、alias 解決、宣言位置・種別、value/type export、関数 overload、引数情報、戻り値型、class constructor と直接宣言された public members を inventory 化する。
+- `npm run spec:inventory` を追加。生成先は `spec/rstats-cs/generated/public-api-inventory.json`。
+
+### A.117 — 仕様カバレッジ照合と実行 workflow
+- `scripts/rstats-cs/report-public-api-coverage.mjs` を追加。function contract は表示名ではなく implementation source + symbol で照合し、overload 数の差、orphan contract、non-function export を別々に報告する。
+- `npm run spec:coverage` を inventory 作成と coverage report の連続実行に変更。README に出力・判定の意味と限界を記載した。
+- `.github/workflows/public-api-inventory.yml` を追加し、branch push / workflow_dispatch で生成結果を artifact 化する。coverage gap は report を保存したうえで workflow を失敗させる。
+- 実行 run 49205038830 は in_progress として確認。artifact と実行結果は未確認。API の実数と gap 数を推測で記載しない。
