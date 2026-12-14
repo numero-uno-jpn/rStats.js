@@ -272,3 +272,60 @@ describe("sample UI record adapter value contracts", () => {
     }
   });
 });
+
+
+describe("sample UI registry adapter serialization keys", () => {
+  function renderInitialValue(
+    adapter: import("../src/ui/domRenderer.js").UiWidgetAdapter,
+    value: unknown,
+  ): string {
+    const textarea = {
+      rows: 0,
+      disabled: false,
+      value: "",
+      setAttribute() {},
+      addEventListener() {},
+      setCustomValidity() {},
+      reportValidity() {},
+    };
+    const document = {
+      createElement(tag: string) {
+        if (tag !== "textarea") throw new Error("Unexpected element: " + tag);
+        return textarea;
+      },
+    };
+    adapter({
+      document: document as unknown as Document,
+      control: { path: "options.value", widget: "record-input", source: "test",
+        label: "Record", help: "", required: false, order: 0 } as never,
+      value,
+      disabled: false,
+      onChange() {},
+    });
+    return textarea.value;
+  }
+
+  it("serializes __proto__ as an ordinary callback-map key", () => {
+    const callback = (part: string) => part;
+    const callbacks = Object.create(null) as Record<string, typeof callback>;
+    callbacks.identity = callback;
+    const adapter = createRecordInputAdapters("pivotLonger", {
+      namesTransformCallbacks: callbacks,
+    })["record-input"]!;
+    const value = Object.create(null) as Record<string, typeof callback>;
+    value["__proto__"] = callback;
+    expect(renderInitialValue(adapter, value)).toBe('{"__proto__":"identity"}');
+  });
+
+  it("serializes __proto__ as an ordinary time-operation-map key", () => {
+    const operation = Object.freeze({ type: "tdc" });
+    const operations = Object.create(null) as Record<string, unknown>;
+    operations.identity = operation;
+    const adapter = createRecordInputAdapters("tmerge", {
+      timeOperations: operations,
+    })["record-input"]!;
+    const value = Object.create(null) as Record<string, unknown>;
+    value["__proto__"] = operation;
+    expect(renderInitialValue(adapter, value)).toBe('{"__proto__":"identity"}');
+  });
+});
