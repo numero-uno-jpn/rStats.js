@@ -103,3 +103,6 @@ The matrix adapter factory also covers both matrix-valued inputs of `princomp`: 
 
 
 The UI metadata CI workflow includes `test/ui-adapters.test.ts`; it runs the sample adapter contract tests alongside the UI runtime, localization, and package area tests. The current verified run executes 21 adapter-specific regression tests as part of the 52-test UI suite.
+
+
+The sample registry also declares the `lm`-only consumers `confint` and `predict` in `LM_CONSUMER_MODEL_KINDS`. Both public overloads take an `LmResult`; the picker must not offer an `lmer` result merely because both are regression fits. This is the first extension of the result-kind contract beyond the emmeans family.
