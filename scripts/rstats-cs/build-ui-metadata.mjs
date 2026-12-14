@@ -217,6 +217,18 @@ const COMMON_CONTROL_LABELS = new Map([
   ["scale", "Scale"],
   ["lag", "Lag"],
   ["sizes", "Group sizes"],
+  ["shape", "Shape parameter"],
+  ["shape1", "First shape parameter"],
+  ["shape2", "Second shape parameter"],
+  ["rate", "Rate parameter"],
+  ["prob", "Probability parameter"],
+  ["ncp", "Noncentrality parameter"],
+  ["lambda", "Lambda parameter"],
+  ["size", "Size parameter"],
+  ["fit", "Fitted model"],
+  ["object", "Input object"],
+  ["specs", "Specification"],
+  ["cov", "Covariance matrix"],
 ]);
 
 function fallbackControlLabel(path) {
