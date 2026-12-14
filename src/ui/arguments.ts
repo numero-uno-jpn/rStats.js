@@ -81,7 +81,8 @@ function matchesShape(shape: UiTypeShape, value: unknown): boolean {
       if (value === null || typeof value !== "object" || Array.isArray(value)) return false;
       return (shape.properties ?? []).every((property) => {
         const present = Object.hasOwn(value, property.name);
-        if (!present) return property.optional || Object.hasOwn(property, "defaultValue");
+        if (!present) return property.optional || Object.hasOwn(property, "defaultValue") ||
+          Object.hasOwn(property, "documentedDefaultValue");
         return matchesShape(property.type, (value as Record<string, unknown>)[property.name]);
       });
     }
