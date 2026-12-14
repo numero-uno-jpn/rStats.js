@@ -72,3 +72,10 @@ Choice descriptors keep the exact API value separate from the localized label an
 - callback / operation registry IDs must be non-empty, and each registered callback / operation value must have one unambiguous ID. The adapter resolves IDs into null-prototype maps so names such as `__proto__` remain ordinary data keys.
 - model-result registry entries validate the descriptor at registration and freeze a shallow copy of that descriptor. The underlying fitted model remains the exact original object reference; it is never cloned or serialized.
 - `test/ui-adapters.test.ts` covers model object identity, descriptor immutability, kind filtering, invalid registrations, duplicate IDs, callback / operation registry ambiguity, all eight function-scoped record-input registrations, matrix adapter path / shape / finite-value boundaries, and all 10 analysis matrix function registrations, and all 13 emmeans model / result kind registrations.
+
+
+### Record adapter regression coverage
+
+`test/ui-adapters.test.ts` exercises the sample record adapters with concrete JSON values, not only factory registration. The cases cover grouping maps, finite numeric maps, string-pair maps, named square matrices, callback and time-operation registry resolution, rejection of unknown registry IDs, and preservation of the exact callback / operation references. It also covers `__proto__` as an ordinary user-supplied map key; registry display maps use null-prototype objects so that this key is not treated as JavaScript prototype mutation.
+
+These are authored regression tests. They have not been executed in this implementation pass; do not interpret their presence as a passing Vitest or browser run.
