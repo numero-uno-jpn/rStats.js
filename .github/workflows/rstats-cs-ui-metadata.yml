@@ -31,7 +31,7 @@ jobs:
         run: npm run spec:ui-gaps
       - name: Verify npm package contents and prepack generation
         run: npm pack --dry-run
-      - name: Upload generated UI metadata
+      - name: Upload generated UI metadata and gap report
         uses: actions/upload-artifact@v6
         with:
           name: rstats-cs-ui-api-metadata
