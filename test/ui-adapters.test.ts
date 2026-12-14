@@ -637,9 +637,11 @@ describe("sample UI ANOVA and MANOVA model consumer allowlists", () => {
 describe("sample UI typed model-result kind resolver", () => {
   it("resolves named result types and unions without widening broad or array types", () => {
     expect(modelResultKindsFromTypeText("LmResult")).toEqual(["lm"]);
+    expect(modelResultKindsFromTypeText("PrincompResult")).toEqual(["princomp"]);
     expect(modelResultKindsFromTypeText("AovStrataFit | LmFormulaResult")).toEqual(["aov", "lm"]);
     expect(modelResultKindsFromTypeText("GlmnetScalarResult | GlmnetMultinomialResult")).toEqual(["glmnet"]);
     expect(modelResultKindsFromTypeText("object")).toBeUndefined();
+    expect(modelResultKindsFromTypeText("UnknownFitResult")).toBeUndefined();
     expect(modelResultKindsFromTypeText("readonly (GlmerResult | LmerResult | GlmResult)[]")).toBeUndefined();
   });
 
