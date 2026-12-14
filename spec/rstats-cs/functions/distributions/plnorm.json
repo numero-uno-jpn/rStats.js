@@ -72,7 +72,7 @@
     "summary": "Evaluates the log-normal cumulative probability or its selected tail.",
     "details": [
       "For q > 0, F(q) = Φ((log(q) − meanlog) / sdlog); F(q) = 0 for q ≤ 0.",
-      "The support is x > 0. Negative sdlog produces NaN; sdlog = 0 is handled as a degenerate point-mass boundary convention. The cumulative probability is 0 for q ≤ 0.",
+      "The support is x > 0. Negative sdlog produces NaN; sdlog = 0 is handled as a degenerate point-mass boundary convention.",
       "lowerTail defaults to true. When false, the upper tail P(X > q) is used for the distribution function and the corresponding upper-tail probability is inverted for the quantile.",
       "logP defaults to false. When true, the input probability for the quantile is interpreted on the natural-log scale, or the returned cumulative probability is reported on the natural-log scale.",
       "Scalar input returns a scalar. number[] input returns a number[] and Float64Array input returns a Float64Array of the same length.",
