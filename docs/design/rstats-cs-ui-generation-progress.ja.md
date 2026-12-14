@@ -208,6 +208,9 @@ UI metadata manifest に、関数、overload、parameter、再帰型構造、con
 - Commits: `a51d5ac` preset exclusion; `6e96e4f` preset schema; `830bf2c` generator exclusion logic; `27e7419` manifest schema; `8785ec4` formula test fixture; `0649c5d` format documentation.
 - `UiOverloadMetadata.controlExclusions` を optional field として型公開: `f329800`.
 - This correction is awaiting the push-triggered workflow result; no manual test command was run.
+- 次の workflow `49302248499` では TypeScript typecheck と UI tests（19/19）が成功。metadata generation は schema validation で失敗し、record shape の `value` 配下が `normalizeShape` の再帰対象から漏れ、nested type shape の `suggestedWidget` が欠けることを確認。
+- `normalizeShape` に record `value` の再帰正規化を追加し、すべての nested shape に suggestedWidget を付与する修正を commit `05b0110` に反映。
+
 
 
 
