@@ -1463,3 +1463,9 @@ common-types registry は153型（scalar 7、vector 10、table 1、formula 1、r
 - check-exports の残る mismatch は `cor-options`。実装の `CovOptions` は `method?: CorMethod | (string & {})`、`use?: CorUse | (string & {})` で、型宣言上は任意の string を許す open-string union。
 - runtime では既知 method / missing policy を検証するが、TS declaration の形は string なので、common record / option descriptor の型を `string` とし、許容値は各 option descriptor の `acceptedValues` で表す形に変更した。
 - 次の Compiler API check で確認する。
+
+
+### A.134 — 分布仕様の署名照合と残存型不一致の整理
+- run 49208746877 の Compiler API output で、追加33分布関数は全て引数 / options / result shape check を通過した。
+- 残る9件は既存 GLM formula options / weights / offset / result / fitOptions と correlation options の型照合だった。GLM の nullable vector と contrast-name map を整合し、correlation の open-string options を string として表現するよう修正。
+- correlation debug logging は診断後に削除。最新 run 49209125964 は queued で、最終照合結果待ち。
