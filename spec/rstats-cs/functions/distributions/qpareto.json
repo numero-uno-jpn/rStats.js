@@ -77,7 +77,7 @@
       "logP defaults to false. When true, the input probability for the quantile is interpreted on the natural-log scale, or the returned cumulative probability is reported on the natural-log scale.",
       "Scalar input returns a scalar. number[] input returns a number[] and Float64Array input returns a Float64Array of the same length.",
       "The defaults are a = 1 and b = 1.",
-      "The density is zero below b and at positive infinity.",
+      "The quantile is at least b; probability endpoints are handled explicitly according to lowerTail and logP.",
       "When a = +Infinity, the implementation uses the limiting point-mass convention at b."
     ],
     "statisticalNotes": [
