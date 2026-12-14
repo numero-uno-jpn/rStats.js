@@ -17,3 +17,4 @@ export * from "./entries/emmeans.js";
 export * from "./entries/io.js";
 export * from "./entries/format.js";
 export * from "./entries/locales.js";
+export * from "./entries/ui.js";
