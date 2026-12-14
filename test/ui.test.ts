@@ -278,7 +278,7 @@ const manifest: UiMetadataManifest = {
 describe("framework-neutral UI metadata", () => {
   it("lists functions by API area", () => {
     expect(listUiFunctions(manifest, "tests").map((item) => item.name)).toEqual(["tTest"]);
-    expect(listUiFunctions(manifest, undefined, "analysis")).toHaveLength(4);
+    expect(listUiFunctions(manifest, undefined, "analysis")).toHaveLength(6);
     expect(listUiFunctions(manifest, "tests", "support")).toEqual([]);
   });
 
