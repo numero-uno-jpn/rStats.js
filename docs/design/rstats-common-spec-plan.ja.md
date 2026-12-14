@@ -1512,3 +1512,8 @@ common-types registry は153型（scalar 7、vector 10、table 1、formula 1、r
 - Chi-square は goodness-of-fit / contingency table / factor-vector overload、Yates correction、Monte Carlo、N−1 statistic、Freeman-Tukey residuals、expected-count warnings を記録。
 - 7 common types を追加し、registry は181から188型。Catalog は84から86 draft（hypothesis 7 / distributions 60 / descriptive 18 / GLM 1）。
 - 仕様は追加済みだが、bootstrap / Ajv / Compiler API の再検証は次の workflow で行う。
+
+
+### A.142 — Fisher alternative UI domain の同期
+- Fisher option descriptor は alternative の unambiguous abbreviations（two / l / g）も受け付けるため、interface choice domain にも同じ6値を列挙。
+- Bootstrap の acceptedValues / UI choices equality invariant に合わせた。
