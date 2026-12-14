@@ -641,3 +641,13 @@ No changes were made to `main`; no merge or pull request was created. Stop point
 - ICU 対応の安全性を修正。標準 formatter は単純な `{name}` だけを置換し、plural/select 構文を壊さない。ICU 形式はアプリから注入された formatter に委譲する test を追加。
 
 - message ID の手作業ミスを減らす `createUiControlMessageId` / `createUiChoiceMessageId` を追加。function ID・overload ID・path・field を含め、choice value は型付きで識別する。unit test と利用ガイドを更新。
+
+
+## 2026-12-15 — localization message ID boundary hardening
+
+- `createUiChoiceMessageId` にも function ID / overload ID / control path の空文字・空白のみの拒否を適用。control message ID と choice message ID で識別子の受入れ条件を統一した。
+- 数値 choice value は有限値のみ受け付ける。`NaN` / `Infinity` / `-Infinity` は JSON 表現で値の識別性が失われ、異なる選択肢の message ID が衝突し得るため拒否する。
+- `test/ui-i18n.test.ts` に空識別子・非有限数の境界ケースを追加。
+- 静的レビュー中に placeholder regex のエスケープが二重になっていたことを検出し、`{name}` および ICU placeholder 検出の正規表現を修正。区切り文字も NUL に統一した。
+- commits: `b574c2a` choice identity guard、`8e110ea` boundary tests、`4928239` regex correction。
+- 実行検証は引き続き省略。TypeScript compile / Vitest / schema validation / metadata generation / CI / browser interaction は未実施。今回追加した test は未実行であり、成功扱いにしない。
