@@ -126,3 +126,15 @@ analysis role の残り17件:
 `emmeans` の公開説明では、formula fit として lm / aov / glm / manova / lmer / glmer / clm / clmm / polr / coxph / coxme、または emmprep の結果・EmmGrid を受け取る。したがって、単一の untyped object list を全関数に共用するのではなく、model kind と consumer が許す kind を registry で絞る。
 
 sample app の `createModelResultPickerAdapter` は `kind` と `allowedKinds` を使う形に拡張済みで、PCA predictor は `princomp` kind の fit だけを表示する。今後 emmeans family を追加する際も、各 fit kind の実際の result object を保持し、UI ID や JSON 化したコピーではなく object 本体を渡す。plot 用 `emmipData` は model fit registry と別に扱う。
+
+
+## 9. 2026-12-15 follow-up implementation status
+
+- **Manifest / gap count:** 未再生成。冒頭の237件と各内訳は run 49308185694 / commit 2baf690 の旧 artifact に基づく。union widget 推定変更後の差分は未確定。
+- **DataFrame:** sample は tTest formula と lmer formula の2経路で、実 DataFrame object を渡す。
+- **Record:** `record-adapters.ts` に function-scoped factory を追加。aggregate.by / distSummary.params / btm.contestCovariates / mediate.covariates / nls.start / pivotLonger.namesTransform / rmaMv.R / tmerge.ops を用途別に扱う。pivotLonger と tmerge は app-side registry を必須にする。48件の JSON-compatible record と、専用 registry / adapter を要する8件という型別レビュー結果は維持する。
+- **Model result:** `model-registry.ts` に lm / aov / glm / manova / lmer / glmer / clm / clmm / polr / coxph / coxme と emmprep / emmGrid の kind を登録できる app-side registry を追加。consumer ごとに許可 kind を指定し、fit object は同一参照で渡す。sample の invocation 実例は lmer → emmeans と princomp → princompPredict。
+- **Matrix:** `matrix-adapters.ts` の `createAnalysisMatrixAdapters` が cov2cor(V) / covWt(x) / glm(x) / mahalanobis(cov) / mauchlyTest(y) / mvrnorm(Sigma) / promax(x) / rWishart(sigma) / princomp(x) / varimax(x) の10 path を扱う。sample の実例は princomp / varimax。parameter casing は TypeScript 宣言と照合済み。
+- **Labels / help:** tTest の option descriptions を補い、fallback label の context-dependent な y / alpha / sigma は一律の意味へ決め打ちしないよう修正。
+
+今回の follow-up は adapter contract / registry / documentation の追加であり、10 matrix controls 全ての UI invocation や専用 record adapter 全件の runtime behavior を確認したわけではない。TypeScript compile / Vitest / schema validation / CI / browser interaction は未実施。
