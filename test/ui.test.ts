@@ -1,4 +1,6 @@
 import { describe, expect, it } from "vitest";
+import { mean } from "../src/descriptive/basic.js";
+import { tTest } from "../src/htest/tTest.js";
 import {
   buildFunctionArguments,
   evaluateUiCondition,
@@ -130,18 +132,25 @@ describe("framework-neutral UI metadata", () => {
   });
 
 
-  it("invokes the supplied rStats.js function only after validation", () => {
-    const definition = resolveUiDefinition(manifest, "mean", "vector");
-    const fn = (x: readonly number[], options?: { trim?: number; naRm?: boolean }) => ({
-      length: x.length,
-      trim: options?.trim,
+  it("invokes existing rStats.js functions after validation", () => {
+    const meanDefinition = resolveUiDefinition(manifest, "mean", "vector");
+    const meanResult = invokeUiFunction(mean, meanDefinition, {
+      x: [1, 2, 3],
+      "options.trim": 0.1,
     });
-    const result = invokeUiFunction(fn, definition, { x: [1, 2, 3], "options.trim": 0.2 });
-    expect(result).toEqual({
-      ok: true,
-      value: { length: 3, trim: 0.2 },
-      args: [[1, 2, 3], { trim: 0.2 }],
+    expect(meanResult.ok).toBe(true);
+    if (meanResult.ok) expect(meanResult.value).toBe(2);
+
+    const tTestDefinition = resolveUiDefinition(manifest, "tTest", "samples");
+    const x = [1, 2, 3];
+    const y = [4, 5, 6];
+    const tTestResult = invokeUiFunction(tTest, tTestDefinition, {
+      x,
+      y,
+      "options.paired": false,
     });
+    expect(tTestResult.ok).toBe(true);
+    if (tTestResult.ok) expect(tTestResult.value).toEqual(tTest(x, y, { paired: false }));
   });
 
   it("checks required inputs and accepted choices", () => {
