@@ -93,6 +93,8 @@ function makeParameter(parameter) {
     shape: normalizeShape(parameter.uiType),
     description: parameter.description || "",
     ...(Object.hasOwn(parameter, "defaultValue") ? { defaultValue: parameter.defaultValue } : {}),
+    ...(Object.hasOwn(parameter, "documentedDefaultValue") ? { documentedDefaultValue: parameter.documentedDefaultValue } : {}),
+    ...(parameter.defaultExpression ? { defaultExpression: parameter.defaultExpression } : {}),
   };
 }
 
@@ -108,7 +110,7 @@ function flattenControls(parameters, contractArguments, hints) {
   };
   visitDescriptors(contractArguments);
   const controls = [];
-  const visit = (path, shape, required, description, staticDefault, position, expandObject = false) => {
+  const visit = (path, shape, required, description, staticDefault, documentedDefault, defaultExpression, position, expandObject = false) => {
     const descriptor = descriptors.get(path);
     const hint = hints.find((item) => item.argument === path) ?? null;
     const properties = Array.isArray(shape?.properties) ? shape.properties : [];
@@ -125,6 +127,13 @@ function flattenControls(parameters, contractArguments, hints) {
       ...(staticDefault !== undefined ? { defaultValue: staticDefault, defaultSource: "typescript-static" } : {}),
       ...(descriptor && Object.hasOwn(descriptor, "default") && staticDefault === undefined
         ? { defaultValue: descriptor.default, defaultSource: "contract" } : {}),
+      ...(!Object.hasOwn({ value: staticDefault }, "unused") && documentedDefault !== undefined &&
+        staticDefault === undefined && !(descriptor && Object.hasOwn(descriptor, "default"))
+        ? { defaultValue: documentedDefault, defaultSource: "typescript-doc" } : {}),
+      ...(!Object.hasOwn({ value: staticDefault }, "unused") && defaultExpression &&
+        staticDefault === undefined && documentedDefault === undefined &&
+        !(descriptor && Object.hasOwn(descriptor, "default"))
+        ? { defaultExpression } : {}),
       ...(descriptor?.acceptedValues ? { acceptedValues: descriptor.acceptedValues } : {}),
       ...(shape?.acceptedValues && !descriptor?.acceptedValues ? { acceptedValues: shape.acceptedValues } : {}),
       ...(hint?.group ? { group: hint.group } : path.startsWith("options.") ? { group: "options" } : {}),
@@ -138,7 +147,10 @@ function flattenControls(parameters, contractArguments, hints) {
     if (expandable) {
       properties.forEach((property, index) => {
         visit(path + "." + property.name, property.type, !property.optional,
-          property.description, Object.hasOwn(property, "defaultValue") ? property.defaultValue : undefined,
+          property.description,
+          Object.hasOwn(property, "defaultValue") ? property.defaultValue : undefined,
+          Object.hasOwn(property, "documentedDefaultValue") ? property.documentedDefaultValue : undefined,
+          property.defaultExpression,
           index + 1, true);
       });
     }
@@ -149,6 +161,8 @@ function flattenControls(parameters, contractArguments, hints) {
       (parameter.name.toLowerCase().includes("option") && shape?.kind === "object");
     visit(parameter.name, shape, parameter.required, parameter.description,
       Object.hasOwn(parameter, "defaultValue") ? parameter.defaultValue : undefined,
+      Object.hasOwn(parameter, "documentedDefaultValue") ? parameter.documentedDefaultValue : undefined,
+      parameter.defaultExpression,
       parameter.position, expand);
   }
   return controls;
@@ -269,6 +283,9 @@ const summary = {
   parametersWithStaticDefaults: functions.reduce((sum, item) =>
     sum + item.overloads.reduce((n, overload) =>
       n + overload.parameters.filter((parameter) => Object.hasOwn(parameter, "defaultValue")).length, 0), 0),
+  parametersWithDocumentedDefaults: functions.reduce((sum, item) =>
+    sum + item.overloads.reduce((n, overload) =>
+      n + overload.parameters.filter((parameter) => Object.hasOwn(parameter, "documentedDefaultValue")).length, 0), 0),
   parametersWithDocumentation: functions.reduce((sum, item) =>
     sum + item.overloads.reduce((n, overload) =>
       n + overload.parameters.filter((parameter) => parameter.description.length > 0).length, 0), 0),
@@ -289,6 +306,9 @@ const summary = {
   controlsWithDefaults: functions.reduce((sum, item) =>
     sum + item.overloads.reduce((n, overload) =>
       n + overload.controls.filter((control) => Object.hasOwn(control, "defaultValue")).length, 0), 0),
+  controlsWithDocumentedDefaults: functions.reduce((sum, item) =>
+    sum + item.overloads.reduce((n, overload) =>
+      n + overload.controls.filter((control) => control.defaultSource === "typescript-doc").length, 0), 0),
   functionsWithDocumentation: functions.filter((item) => item.description.length > 0).length,
   functionsWithNoControls: functions.filter((item) =>
     item.overloads.every((overload) => overload.controls.length === 0)).length,
