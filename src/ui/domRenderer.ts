@@ -74,6 +74,15 @@ function createWidget(
   const adapter = adapters[control.widget];
   if (adapter) return adapter({ document, control, value, disabled, onChange });
 
+  if (control.requiresAdapter) {
+    const placeholder = document.createElement("textarea");
+    placeholder.value = displayValue(value);
+    placeholder.disabled = true;
+    placeholder.rows = 3;
+    placeholder.placeholder = "この入力にはアプリ側の " + control.widget + " adapter が必要です。";
+    return placeholder;
+  }
+
   if (control.widget === "checkbox") {
     const input = document.createElement("input");
     input.type = "checkbox";
@@ -135,11 +144,6 @@ function createWidget(
     textarea.value = displayValue(value);
     textarea.disabled = disabled;
     textarea.rows = control.widget.includes("object") ? 5 : 3;
-    if (control.widget === "data-frame-picker" || control.widget === "matrix-picker" ||
-        control.widget === "vector-or-matrix-picker") {
-      textarea.placeholder = "この入力にはアプリ側の adapter を指定してください。";
-      textarea.disabled = true;
-    }
     textarea.addEventListener("change", () => {
       try {
         onChange(parseTextareaValue(control.widget, textarea.value));
