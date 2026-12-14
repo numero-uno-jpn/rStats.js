@@ -534,3 +534,22 @@ UI 生成対象外の低水準関数や開発者向け内部関数を、UI 対�
 
 
 - matrix-picker の再利用例を `princomp` に加えて `varimax` にも拡張。共通 adapter は有限値・矩形性だけを検証し、関数固有の行列制約は統計関数に委譲する。
+
+
+### 2026-12-15 — adapter follow-up pass 2
+
+完了した追加作業:
+
+- emmeans model kind registry を sample app に追加。fit kinds は lm / aov / glm / manova / lmer / glmer / clm / clmm / polr / coxph / coxme、result kinds は emmprep / emmGrid。fit object は同一参照で保持する。
+- record-input の用途別 adapter factory を追加。8つの用途（grouping map、3種の numeric map、string-pair map、callback map、named-matrix map、time-operation map）を区別し、callback / operation は registry ID から元 object に解決する。
+- matrix adapter を共通モジュール化し、analysis role の matrix control 10関数で再利用する parameter path を明示。sample の実例は princomp / varimax。
+- tTest の option help を公開型・既存契約から確定できる範囲で補足。
+- sample README / UI generation guide / progress log を更新。
+
+未完了:
+
+- 最新 manifest / gap report の再生成は、metadata generation と schema validation を実行する必要があるため未実施。件数差分は未確定。
+- 全10 matrix functions の実画面を用いた invocation、emmeans 全 consumer の model kind 互換性確認、専用 record adapter の関数別 invocation は未確認。
+- TypeScript compile / Vitest / schema validation / CI / browser interaction は実施していない。
+
+この段階は静的なソース変更と文書化であり、動作確認済み・完成済みとは扱わない。main への統合および PR 作成は行わない。
