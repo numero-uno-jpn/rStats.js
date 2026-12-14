@@ -1,4 +1,6 @@
 import { evaluateUiCondition } from "./conditions.js";
+import { localizeUiControl } from "./i18n.js";
+import type { UiTranslator } from "./i18n.js";
 import type {
   ResolvedUiDefinition,
   UiControlMetadata,
@@ -37,6 +39,7 @@ export function resolveUiDefinition(
   manifest: UiMetadataManifest,
   functionIdOrName: string,
   overloadId?: string,
+  translator?: UiTranslator,
 ): ResolvedUiDefinition {
   const exact = manifest.functions.filter((item) => item.id === functionIdOrName);
   const matches = exact.length > 0
@@ -59,7 +62,10 @@ export function resolveUiDefinition(
     throw new RangeError("Function " + fn.name + " has multiple overloads; select an overload ID.");
   }
   const overload = overloads[0]!;
-  const controls = [...overload.controls].sort(compareControls);
+  const rawControls = [...overload.controls].sort(compareControls);
+  const controls = translator
+    ? rawControls.map((control) => localizeUiControl(control, translator))
+    : rawControls;
   const initialValues: Record<string, unknown> = {};
   for (const control of controls) {
     if (control.widget === "group" || control.widget === "non-input") continue;
@@ -80,6 +86,7 @@ export function resolveUiDefinition(
     parameters: overload.parameters,
     controls,
     initialValues,
+    ...(translator ? { locale: translator.locale } : {}),
   };
 }
 
