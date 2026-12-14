@@ -252,9 +252,12 @@ function staticLiteral(node) {
   return { known: false };
 }
 function documentedDefault(description, type) {
-  const match = /\bdefault(?:s)?(?:\s+to)?\s+`([^`]+)`/i.exec(description);
-  if (!match) return { known: false };
-  const raw = match[1].trim();
+  const explicit = /\bdefault(?:s)?(?:\s+to)?\s+`([^`]+)`/i.exec(description) ??
+    /\bdefault(?:s)?(?:\s+to)?\s+("(?:[^"\\\\]|\\\\.)*"|'(?:[^'\\\\]|\\\\.)*'|true|false|null|-?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?)/i.exec(description);
+  const quotedBeforeDefault = /["']([^"'\`]+)["']\s*,?\s*\(?\s*default\b/i.exec(description);
+  const rawValue = explicit?.[1] ?? quotedBeforeDefault?.[1];
+  if (!rawValue) return { known: false };
+  const raw = rawValue.trim();
   if (/^(?:true|false|null)$/.test(raw)) return { known: true, value: raw === "null" ? null : raw === "true" };
   if (/^-?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?$/.test(raw)) {
     return { known: true, value: Number(raw) };
