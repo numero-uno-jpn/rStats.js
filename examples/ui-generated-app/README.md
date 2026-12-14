@@ -55,3 +55,13 @@ python -m http.server 8000
 
 - model-result registry は空の ID / label、未登録 kind、null / primitive の値を拒否します。fit / result object は元の object reference のまま保持します。
 - rmaMv の named-matrix map は、空でない一意な names と、names と同じ次数の有限な数値正方行列を要求します。対称性・正定値性などの統計的制約は adapter で推測せず、rmaMv 本体に委譲します。
+
+## UI localization (i18n)
+
+The sample includes Japanese and English message resources in `locales/ja.json` and `locales/en.json`. The language selector switches the generated `mean` form between them without rebuilding its input values.
+
+The public UI API exports `createUiTranslator`, `validateUiLocalizationCatalog`, and `getUiLocalizationCoverage`. Pass the translator as the fourth argument to `resolveUiDefinition(manifest, functionId, overloadId, translator)`; the resolved controls then contain localized labels, help, and choice descriptors. `renderUiForm` also accepts the translator for renderer-owned strings such as the select placeholder.
+
+Control and choice metadata may provide stable `labelMessageId` / `helpMessageId` values. Locale resources are independent of generated API metadata. Missing messages fall back through the requested locale's language parents and then the configured fallback locales (English by default), finally retaining the original metadata text. Applications may inject an ICU MessageFormat-compatible formatter through `createUiTranslator` without making that formatter a dependency of rStats.js.
+
+Choice descriptors keep the exact API value separate from the localized label and help. For example, a value such as `BH` remains `BH` in the arguments regardless of the selected display language. The localization validator checks BCP 47 locale tags, duplicate locale resources, message values, and named-placeholder parity; coverage reporting helps identify untranslated messages.
