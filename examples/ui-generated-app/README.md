@@ -115,3 +115,6 @@ Mixed-model consumers are also separated: `LMER_CONSUMER_MODEL_KINDS` covers the
 
 
 The same consumer-kind registry now covers ordinal and survival model families: CLM, CLMM, and polr consumers are restricted to their corresponding fit kinds; Cox proportional-hazards consumers use `coxph`, while `coxmePredict` uses `coxme`. These lists are based on the declared fit result types, not on broad labels such as “regression model”.
+
+
+The ANOVA-family filters distinguish ordinary linear-model fits, `aov` strata fits, and MANOVA results. `aovSummary` and `proj` explicitly admit both `lm` and `aov` result kinds where their overloads permit them; `manovaSummary` accepts only `manova`. This avoids using a single broad “ANOVA” kind for structurally different result objects.
