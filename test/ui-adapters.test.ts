@@ -2,6 +2,9 @@ import { describe, expect, it } from "vitest";
 import {
   createModelResultRegistry,
   EMMEANS_MODEL_RESULT_KINDS,
+  EMTRENDS_FIT_KINDS,
+  REF_GRID_FIT_KINDS,
+  JOINT_TESTS_OBJECT_KINDS,
 } from "../examples/ui-generated-app/model-registry.js";
 import {
   createRecordInputAdapters,
@@ -327,5 +330,23 @@ describe("sample UI registry adapter serialization keys", () => {
     const value = Object.create(null) as Record<string, unknown>;
     value["__proto__"] = operation;
     expect(renderInitialValue(adapter, value)).toBe('{"__proto__":"identity"}');
+  });
+});
+
+
+describe("sample UI consumer-specific model kind allowlists", () => {
+  it("distinguishes fitted-model-only consumers from grid-capable consumers", () => {
+    const registry = createModelResultRegistry();
+    const fit = {};
+    const prepared = {};
+    const grid = {};
+    registry.register({ id: "fit", label: "Fit", kind: "lmer", value: fit });
+    registry.register({ id: "prepared", label: "Prepared meta-analysis", kind: "emmprep", value: prepared });
+    registry.register({ id: "grid", label: "Reference grid", kind: "emmGrid", value: grid });
+
+    expect(registry.list(EMTRENDS_FIT_KINDS).map((entry) => entry.value)).toEqual([fit, prepared]);
+    expect(registry.list(REF_GRID_FIT_KINDS).map((entry) => entry.value)).toEqual([fit, prepared]);
+    expect(registry.list(EMMEANS_MODEL_RESULT_KINDS).map((entry) => entry.value)).toEqual([fit, prepared, grid]);
+    expect(registry.list(JOINT_TESTS_OBJECT_KINDS).map((entry) => entry.value)).toEqual([fit, prepared, grid]);
   });
 });
