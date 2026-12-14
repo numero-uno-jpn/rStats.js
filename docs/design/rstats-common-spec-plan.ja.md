@@ -1404,3 +1404,9 @@ common-types registry は153型（scalar 7、vector 10、table 1、formula 1、r
 - 12個の common option record（各分布の density / tail options）を追加。common-types registry は153から165型になった。
 - Catalog は50から68 draft、distribution contracts は27から45になった。README の件数・対象分布も更新。
 - GitHub Actions run 49206793893 で `npm run spec:coverage` と `npm run spec:validate` の確認待ち。検証完了前の仕様として扱う。
+
+
+### A.123 — 既存仕様の bootstrap validation 不整合修正
+- `npm run spec:validate` の実行で、新規分布仕様以外に既存の tTest interface control 5項目が options path を欠いていたこと、および geometricMean / meanAD の catalog ID と spec ID が不一致だったことを検出。
+- tTest controls を `options.*` に修正し、catalog ID を対応する contract の kebab-case ID に統一した。
+- 修正後 workflow run 49206933378 で再検証中。
