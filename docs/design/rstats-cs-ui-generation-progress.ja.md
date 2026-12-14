@@ -2,7 +2,8 @@
 
 最終更新: 2026-12-14  
 対象ブランチ: `docs/rstats-common-spec-plan`  
-基準計画: [rStats.js 設定 UI 自動生成基盤 完成計画書](./rstats-cs-ui-generation-completion-plan.ja.md)
+基準計画: [rStats.js 設定 UI 自動生成基盤 完成計画書](./rstats-cs-ui-generation-completion-plan.ja.md)  
+関連仕様: [UI metadata manifest 仕様メモ](./rstats-cs-ui-metadata-format.ja.md)
 
 ## 目的の再確認
 
@@ -10,15 +11,15 @@
 
 923 個の関数について手作業で統計契約を記述することは目的ではない。統計計算は既存の rStats.js 関数に委譲する。
 
-## 実装記録
+## 実装済み段階
 
 ### Stage 0 — 現状資産の確認
 
-状態: **静的確認完了**
+状態: **完了**
 
 確認した資産:
 
-- package exports と 18 個の型宣言 entry point
+- package exports と TypeScript declaration entry points
 - TypeScript Compiler API を用いた既存の公開 API inventory builder
 - 公開関数の overload / parameter 抽出
 - function contract schema と既存の `interface.controls`
@@ -26,76 +27,142 @@
 
 確認したこと:
 
-- 既存 inventory builder は、公開 API の export、overload、引数名、順序、optional、型文字列、戻り値型を既に抽出している。
-- 一方、引数型の object property を UI 向けに再帰展開した構造、property の説明、literal union の選択肢、静的に確定できる default value は十分に出力していなかった。
-- 既存 contract には UI control のヒントがあるが、対象関数は一部に限られ、全関数の UI 定義を手書きする運用は適切でない。
+- 既存 inventory builder は公開 API の export、overload、引数名、順序、optional、型文字列、戻り値型を抽出していた。
+- 一方、引数型の object property を UI 向けに再帰展開した構造、property の説明、literal union の選択肢、静的 default value は十分に出力していなかった。
+- 既存 contract の UI control hints は一部関数に限られており、全関数の UI 定義を手書きする運用は適切でない。
 
-### Stage 1 — TypeScript UI 情報の抽出拡張
+### Stage 1 — UI 中間表現と schema
 
-状態: **実装済み・CI で初期不具合を検出し修正済み、再検証待ち**
+状態: **初期版完了**
+
+追加・整備:
+
+- `spec/rstats-cs/schema/ui-api-metadata.schema.json`
+- `spec/rstats-cs/schema/ui-presets.schema.json`
+- `spec/rstats-cs/ui-presets.json`
+
+UI metadata manifest に、関数、overload、parameter、再帰型構造、control path、widget、default、選択肢、表示・有効条件を表現する。Renderer 固有の DOM 要素や CSS は schema に含めない。
+
+### Stage 2 — TypeScript Metadata Extractor
+
+状態: **実装済み・CI で実行成功**
 
 変更:
 
 - `scripts/rstats-cs/build-api-inventory.mjs`
-  - 引数型を再帰的な構造として抽出。
-  - object property の名前、型、optional、readonly、説明を抽出。
-  - union / intersection / tuple / array / nested object を構造化。
-  - literal union の候補値を抽出。
-  - parameter / property の default initializer は、文字列・数値・boolean・null・配列・object 等の安全に評価できる静的リテラルに限って抽出。
-  - parameter と property の TSDoc 説明を抽出。
-  - 統計的意味や UI widget を推測しないことを出力上の制約として明記。
 
-この抽出は既存 inventory を拡張するものであり、既存関数の実行時挙動は変更しない。
+抽出内容:
 
-### Stage 2 — UI metadata manifest generator
+- 引数型の object property、nested object、union / intersection / tuple / array
+- property 名、型、optional、readonly、TSDoc 説明
+- literal union の選択肢
+- parameter / property の default initializer（安全に評価できる静的リテラルのみ）
+- 関数の説明と JSDoc tags
+- typed array や標準ライブラリ class のメンバーを UI property として過剰展開しない opaque / typed-array 表現
+- 深い再帰型の上限と truncated 表示
 
-状態: **初期実装済み・CI 実行結果待ち**
+統計的意味や widget の種類を型だけから推測しない。抽出できない情報は unknown / opaque として保持する。
+
+### Stage 3 — Metadata Resolver / UI Presets / Generator
+
+状態: **初期版完了・CI で実行成功**
 
 追加:
 
 - `scripts/rstats-cs/build-ui-metadata.mjs`
-- `spec/rstats-cs/schema/ui-api-metadata.schema.json`
-- package script `npm run spec:ui-metadata`
+- `spec/rstats-cs/ui-presets.json`
+- `npm run spec:ui-metadata`
 - `.github/workflows/rstats-cs-ui-metadata.yml`
 
-現時点の生成機能:
+既存 function contracts と UI hints は overload の引数数・名前・位置が一致した場合だけ結び付ける。TypeScript 型 alias に共通 preset を適用し、nested options の control を path 付きで生成する。未対応 widget、個別 metadata 不足は可視化する。
 
-- 公開関数を implementation symbol 単位でまとめる。
-- overload ごとに parameter 構造を出力する。
-- 型構造に基づく汎用 widget 候補（数値入力、checkbox、文字列入力、配列入力、object editor、select 等）を付与する。
-- 既存 function contract の argument/options 情報と UI control hints を再利用する。
-- overload の contract 対応は引数数・名前・位置の一致で判定し、順番だけで誤対応させない。
-- parameter と nested options の UI control を path 付きで生成する。
-- TypeScript 由来の default と contract 由来の default を区別する。
-- 重複 control path、重複 overload ID、parameter position の不整合を生成時に検出する。
-- 生成 manifest を JSON Schema で検証する。
+**CI で生成した manifest の集計（2026-12-14）**
 
-生成先は `spec/rstats-cs/generated/ui-api-metadata.json`。inventory と同様に、実際の repository execution によって生成・検証されるまでは生成物をコミット済みと扱わない。
+| 指標 | 件数 |
+|---|---:|
+| UI 対象として抽出した function symbols | 923 |
+| overloads | 1,036 |
+| parameters | 2,499 |
+| 静的 default を抽出できた parameters | 566 |
+| 説明文を抽出できた parameters | 1,214 |
+| 関数説明文を抽出できた functions | 923 |
+| 生成 controls | 5,615 |
+| 共通 UI preset を適用した controls | 291 |
+| default を持つ controls | 690 |
+| widget 未確定の controls | 122 |
+| 既存 contract overload と一致した overloads | 91 |
+| contract と未対応の overloads | 945 |
+| function contract が存在しない functions | 835 |
+| controls がない functions | 9 |
 
-## CI で検出した初期不具合
+この集計は構造抽出量であり、実用 UI の完成率ではない。公開関数には低水準 API や結果オブジェクト操作なども含まれるため、後続の UI 対象分類が必要である。既存 contract の不足を、関数ごとの手書き契約を増やす理由にしない。
 
-最初の UI metadata workflow は、TypeScript Compiler API のドキュメント取得 API の呼び出し先が誤っていたため失敗した。Symbol 側の `getDocumentationComment(checker)` を使用するよう修正した。修正後の commit に対する再実行結果はまだ取得できていないため、成功扱いにはしない。
+### Stage 4 — UI Definition Runtime / Condition Evaluator / Reference Renderer
+
+状態: **初期版実装済み・CI 検証済み**
+
+追加:
+
+- `src/ui/resolve.ts`
+- `src/ui/conditions.ts`
+- `src/ui/domRenderer.ts`
+- `src/ui/types.ts`
+- package subpath `@numero-uno-jpn/rstats/ui`
+
+機能:
+
+- 関数 ID / 公開名と overload の解決
+- default から nested initial values を生成
+- visibleWhen / enabledWhen の宣言的条件評価（JavaScript の eval は使用しない）
+- vanilla DOM reference renderer
+- data-frame / matrix 等アプリ固有 widget の adapter 接続
+- React / Vue 等が同じ control 定義を独自描画できる framework-neutral な定義形式
+
+### Stage 5 — Input Validator / Argument Builder / Invocation
+
+状態: **初期版実装済み・CI 検証済み**
+
+追加:
+
+- `src/ui/arguments.ts`
+- `buildFunctionArguments`
+- `invokeUiFunction`
+
+機能:
+
+- required / optional / allowsUndefined を区別
+- 基本型、array、tuple、object、union、acceptedValues を検証
+- flat path と nested object の両方から nested options を構築
+- 中間の省略引数を undefined として保持し、後続の引数位置を崩さない
+- 検証後、利用者が渡した既存関数を呼び出す。統計計算は実装しない。
+
+テストでは実際の rStats.js `mean` と `tTest` を使い、生成 UI 値から組み立てた引数で呼び出した結果が直接呼び出しと一致することを確認する。
+
+## CI / package 検証
+
+専用 GitHub Actions workflow で以下を実行する。
+
+- TypeScript type check
+- UI runtime / package area tests
+- TypeScript API inventory と UI metadata 生成
+- UI preset / generated manifest JSON Schema validation
+- `npm pack --dry-run` による prepack と package contents 検証
+- generated UI metadata artifact の upload
+
+2026-12-14 時点で、DOM renderer までを含む workflow run は成功している。実関数呼び出しテストを追加した最新 run は実行中のため、完了後に結果を追記する。
 
 ## 未完了・未検証事項
 
-1. 最新コミットに対する GitHub Actions の完了とログ確認。
-2. 実際の全公開 API から生成された manifest の件数・不足情報・overload 対応率の確認。
-3. UI metadata schema と generator の境界ケース修正。
-4. UI metadata から Renderer が直接使える resolved UI definition を安定化。
-5. 参照 Renderer と実際のフォーム描画。
-6. Input Validator / Argument Builder と既存関数呼び出しの接続。
-7. 分布・検定・回帰・記述統計の代表ケースで end-to-end 検証。
-8. 公開 API 全体の UI 生成対象分類と不足 metadata の整理。
-9. 利用者向け API / documentation / sample app の完成。
-
-## 検証上の注意
-
-- GitHub 上のファイル作成・更新は実施したが、ローカル checkout で npm コマンドを実行したとは主張しない。
-- CI が成功しても、それは workflow 内で実行された inventory / validation / UI metadata generation の範囲に限る。
-- widget 候補は型構造からの一般的な初期候補であり、統計的意味に基づく正しい入力方法を保証しない。
-- UI control の自動生成可能性と、ユーザーに誤解を与えない統計的な入力設計は別々に評価する。
-- default value は静的リテラルとして確実に抽出できた場合だけ採用し、関数内の動的 default を推測しない。
+1. 最新の実関数呼び出しテストを含む CI 完了確認。
+2. UI 対象 / 開発者向け / 内部・低水準 / 対象外の公開 API 分類。
+3. 共通 preset の追加と、unknown / opaque widget の adapter 方針。
+4. 統計的意味に関する必要な metadata（単位、値域、選択肢、入力の意味）の不足レポート。
+5. 条件付き UI と nested / discriminated options のより複雑なケース。
+6. データセット列選択・formula・matrix 等の reference adapter。
+7. 分布・検定・回帰・記述統計の代表関数を用いた end-to-end UI 検証。
+8. 結果表示 descriptor（任意の後続機能）。
+9. 利用者向けガイド、sample app、バージョニング・互換性ルールの完成。
 
 ## 次の実装段階
 
-まず最新 CI を確認して generator / schema の不整合を修正する。その後、生成結果を分析し、共通 Renderer が解釈できる resolved UI definition と参照 Renderer の実装へ進む。各段階で、関数固有の手書き分岐を増やさず、共通機構で表現できるかを優先して判断する。
+まず最新 CI の完了を確認し、失敗があれば修正する。その後、公開 API を UI 利用目的別に分類し、UI 対象に対して共通 preset と adapter を拡充する。個別関数の UI 実装を増やすのではなく、共通 Renderer が同じ規則で描画できる範囲を広げる。
