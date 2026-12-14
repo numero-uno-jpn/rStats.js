@@ -339,7 +339,10 @@ async function main(): Promise<void> {
   };
   const emmeansAdapters: Record<string, UiWidgetAdapter> = {
     "model-result-picker": createModelResultPickerAdapter(
-      () => mixedModels.list(EMMEANS_CONSUMER_MODEL_KINDS.emmeans),
+      () => [
+        ...mixedModels.list(EMMEANS_CONSUMER_MODEL_KINDS.emmeans),
+        ...glmerModels.list(EMMEANS_CONSUMER_MODEL_KINDS.emmeans),
+      ],
       EMMEANS_CONSUMER_MODEL_KINDS.emmeans,
       "先に対応するモデルを推定してください",
     ),
@@ -525,6 +528,7 @@ async function main(): Promise<void> {
       value: fullFit,
     });
     glmerAnovaValues = { ...glmerAnovaValues, fits: [reducedFit, fullFit] };
+    renderEmmeans();
     glmerResultOutput.textContent = JSON.stringify({
       fixedEffects: fullFit.fixef,
       randomEffects: fullFit.ranef,
