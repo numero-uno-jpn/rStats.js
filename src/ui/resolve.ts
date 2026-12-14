@@ -91,6 +91,7 @@ export function getVisibleUiControls(
       overload: definition.overloadId,
       values,
       literals: definition.overloadIds,
+      identifiers: definition.controls.map((item) => item.path),
     }));
 }
 
@@ -103,5 +104,6 @@ export function isUiControlEnabled(
     overload: definition.overloadId,
     values,
     literals: definition.overloadIds,
+    identifiers: definition.controls.map((item) => item.path),
   });
 }
