@@ -102,7 +102,7 @@ The emmeans-family model picker is wired to `EMMEANS_CONSUMER_MODEL_KINDS`, a si
 The matrix adapter factory also covers both matrix-valued inputs of `princomp`: the observation matrix `x` and the optional covariance matrix `options.covmat`. The factory strips the `options.` prefix only for path lookup; the original API path is retained in the generated control. The observation matrix has a sample default, while the optional covariance editor starts blank and remains omitted until the user enters a matrix. Clearing that editor emits `undefined`, not an empty matrix.
 
 
-The UI metadata CI workflow includes `test/ui-adapters.test.ts`; it runs the sample adapter contract tests alongside the UI runtime, localization, and package area tests. The current verified run executes 21 adapter-specific regression tests as part of the 52-test UI suite.
+The UI metadata CI workflow includes `test/ui-adapters.test.ts`; it runs the sample adapter contract tests alongside the UI runtime, localization, and package area tests. The current verified run executes 26 adapter-specific regression tests as part of the 57-test UI suite.
 
 
 The sample registry declares the `lm`-only consumers `confint`, `predict`, `lmCooksDistance`, `lmCovratio`, `lmDfbeta`, `lmDfbetas`, `lmDffits`, `lmDiagnosticsData`, `lmHatvalues`, `lmInfluence`, `lmInfluenceMeasures`, `lmRstandard`, `lmRstudent`, and `predictionBandData`. Their public signatures take `LmResult`; the picker must not offer an `lmer` result merely because both are regression fits.
@@ -118,3 +118,6 @@ The same consumer-kind registry now covers ordinal and survival model families: 
 
 
 The ANOVA-family filters distinguish ordinary linear-model fits, `aov` strata fits, and MANOVA results. `aovSummary` and `proj` explicitly admit both `lm` and `aov` result kinds where their overloads permit them; `manovaSummary` accepts only `manova`. This avoids using a single broad “ANOVA” kind for structurally different result objects.
+
+
+The model-result consumer maps now cover the main regression families (lm / glm / lmer / glmer), ordinal models (clm / clmm / polr), survival fits (coxph / coxme), and ANOVA / MANOVA consumers, in addition to the emmeans family. These are explicit kind allowlists based on each function's public fit type. They are registry contracts and regression-tested filters; only the emmeans picker and PCA picker are currently wired as visible sample forms. The `lmerAnova` and `glmerAnova` array-comparison overloads have separate kind lists and still need a multi-select UI adapter.
