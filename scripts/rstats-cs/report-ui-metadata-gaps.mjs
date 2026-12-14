@@ -16,6 +16,7 @@ const manifest = JSON.parse(await readFile(inputPath, "utf8"));
 
 const controlGaps = [];
 const functionGaps = [];
+const noInputFunctions = [];
 const excludedControls = [];
 const gapCounts = new Map();
 const gapCountsByRole = new Map();
@@ -44,7 +45,12 @@ function addGap(fn, overload, control, code) {
 
 for (const fn of manifest.functions) {
   const controls = fn.overloads.flatMap((overload) => overload.controls);
-  if (controls.length === 0) functionGaps.push({ functionId: fn.id, functionName: fn.name, code: "no-controls" });
+  if (controls.length === 0) {
+    const hasParameters = fn.overloads.some((overload) => overload.parameters.length > 0);
+    const entry = { functionId: fn.id, functionName: fn.name, uiRole: fn.uiRole };
+    if (hasParameters) functionGaps.push({ ...entry, code: "missing-controls" });
+    else noInputFunctions.push({ ...entry, code: "no-input-function" });
+  }
   if (fn.uiRole === "unclassified") functionGaps.push({ functionId: fn.id, functionName: fn.name, code: "unclassified-role" });
 
   for (const overload of fn.overloads) {
@@ -76,7 +82,9 @@ const report = {
   generatedFrom: "spec/rstats-cs/generated/ui-api-metadata.json",
   summary: {
     functions: manifest.functions.length,
-    functionsWithoutControls: functionGaps.filter((item) => item.code === "no-controls").length,
+    functionsWithoutControls: functionGaps.filter((item) => item.code === "missing-controls").length + noInputFunctions.length,
+    functionsMissingControls: functionGaps.filter((item) => item.code === "missing-controls").length,
+    noInputFunctions: noInputFunctions.length,
     unclassifiedFunctions: functionGaps.filter((item) => item.code === "unclassified-role").length,
     overloadExcludedControls: excludedControls.length,
     controlsWithAnyGap: new Set(controlGaps.map((item) => item.functionId + "::" + item.overloadId + "::" + item.path)).size,
@@ -94,6 +102,7 @@ const report = {
     })),
   },
   functionGaps,
+  noInputFunctions,
   controlGaps,
   excludedControls,
 };
