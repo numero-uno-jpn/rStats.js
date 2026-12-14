@@ -532,3 +532,6 @@ No changes were made to `main`; no merge or pull request was created. Stop point
 
 
 - `test/ui.test.ts` に lmer formula/DataFrame overload から fit object を作り、その同一 object を emmeans の model-result-picker value として渡す invocation 比較を追加。直接呼び出し `emmeans(fit, "treatment")` と結果を照合する構成。テストは計画に従い未実行。
+
+
+- matrix-picker の共通 adapter を PCA だけでなく `varimax` にも接続。矩形の因子負荷量行列でも同じ adapter を使い、関数固有の正方性・対称性・正定値性などの条件は既存計算関数へ委譲する。sample UI に追加し、ガイドと triage の状態を更新。
