@@ -82,6 +82,7 @@ function classifyUiRole(areas) {
 
 const UI_ROLES = new Set(["analysis", "support", "developer", "unclassified"]);
 const functionRoleOverrides = uiPresets.functionRoles ?? {};
+const controlExclusions = uiPresets.controlExclusions ?? {};
 
 function isColumnRecordValue(value) {
   if (!value) return false;
@@ -253,13 +254,27 @@ for (const item of inventory.exports.filter((entry) => entry.kind === "function"
   unique.set(key, row);
 }
 
-const knownFunctionIds = new Set([...unique.values()].map((item) => item.id));
+const knownFunctions = new Map([...unique.values()].map((item) => [item.id, item]));
+const knownFunctionIds = new Set(knownFunctions.keys());
 for (const [functionId, role] of Object.entries(functionRoleOverrides)) {
   if (!knownFunctionIds.has(functionId)) {
     throw new Error("UI role override references an unknown function ID: " + functionId);
   }
   if (!UI_ROLES.has(role)) {
     throw new Error("Invalid UI role override for " + functionId + ": " + role);
+  }
+}
+for (const [functionId, overloadMap] of Object.entries(controlExclusions)) {
+  const fn = knownFunctions.get(functionId);
+  if (!fn) throw new Error("Control exclusion references an unknown function ID: " + functionId);
+  const knownOverloadIds = new Set(fn.overloads.map((overload) => overload.id));
+  for (const [overloadId, paths] of Object.entries(overloadMap)) {
+    if (!knownOverloadIds.has(overloadId)) {
+      throw new Error("Control exclusion references an unknown overload " + functionId + "/" + overloadId);
+    }
+    if (!Array.isArray(paths) || paths.some((path) => typeof path !== "string" || path.length === 0)) {
+      throw new Error("Invalid control exclusion paths for " + functionId + "/" + overloadId);
+    }
   }
 }
 
@@ -283,6 +298,20 @@ const functions = [...unique.values()].sort((a, b) =>
             path === argument.id || path.startsWith(argument.id + "."));
         })
       : [];
+    const generatedControls = flattenControls(
+      signature.parameters.map(makeParameter),
+      contractOverload?.arguments ?? [],
+      hints,
+    );
+    const excludedPaths = controlExclusions[item.id]?.[signature.id] ?? [];
+    const unknownExclusions = excludedPaths.filter((path) =>
+      !generatedControls.some((control) => control.path === path));
+    if (unknownExclusions.length > 0) {
+      throw new Error("Control exclusion path not found in " + item.name + "/" + signature.id + ": " +
+        unknownExclusions.join(", "));
+    }
+    const controls = generatedControls.filter((control) =>
+      !excludedPaths.some((path) => control.path === path || control.path.startsWith(path + ".")));
     return {
       id: signature.id,
       parameters: signature.parameters.map(makeParameter),
@@ -290,7 +319,8 @@ const functions = [...unique.values()].sort((a, b) =>
       signature: signature.text,
       handAuthoredUiHints: hints,
       contractArguments: contractOverload?.arguments ?? [],
-      controls: flattenControls(signature.parameters.map(makeParameter), contractOverload?.arguments ?? [], hints),
+      controls,
+      controlExclusions: excludedPaths,
       contractOverloadId: contractOverload?.id ?? null,
     };
   });
@@ -364,6 +394,12 @@ function assertDocumentedDefault(functionName, overloadIndex, path, expectedValu
 }
 assertDocumentedDefault("lm", 0, "options.naAction", "omit");
 
+const tTestFormula = functions.find((item) => item.name === "tTest")
+  ?.overloads.find((overload) => overload.id === "sig-02");
+if (!tTestFormula || tTestFormula.controls.some((control) => control.path === "options.paired")) {
+  throw new Error("The tTest formula overload must not expose the unsupported paired option.");
+}
+
 const summary = {
   functionSymbols: functions.length,
   overloads: functions.reduce((sum, item) => sum + item.overloads.length, 0),
@@ -422,6 +458,8 @@ const summary = {
   developerFunctions: functions.filter((item) => item.uiRole === "developer").length,
   unclassifiedFunctions: functions.filter((item) => item.uiRole === "unclassified").length,
   functionRoleOverrides: Object.keys(functionRoleOverrides).length,
+  controlExclusionRules: Object.values(controlExclusions).reduce((sum, overloads) =>
+    sum + Object.values(overloads).reduce((count, paths) => count + paths.length, 0), 0),
   functionsWithNoControls: functions.filter((item) =>
     item.overloads.every((overload) => overload.controls.length === 0)).length,
   functionsWithoutContract: functions.filter((item) => !item.contract).length,
