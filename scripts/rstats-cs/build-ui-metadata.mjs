@@ -42,6 +42,13 @@ const ANALYSIS_AREAS = new Set([
   "multivariate", "smoothing", "mixed", "causal", "emmeans",
 ]);
 const SUPPORT_AREAS = new Set(["io", "plot"]);
+const ADAPTER_REQUIRED_WIDGETS = new Set([
+  "data-frame-picker",
+  "matrix-picker",
+  "vector-or-matrix-picker",
+  "record-input",
+  "model-result-picker",
+]);
 const DEVELOPER_AREAS = new Set(["linalg", "numerics", "special", "format", "locales"]);
 function classifyUiRole(areas) {
   if (areas.some((area) => ANALYSIS_AREAS.has(area))) return "analysis";
@@ -154,6 +161,7 @@ function flattenControls(parameters, contractArguments, hints) {
     const control = {
       path,
       widget,
+      ...(ADAPTER_REQUIRED_WIDGETS.has(widget) ? { requiresAdapter: true } : {}),
       source: hint ? "contract-ui-hint" : descriptor ? "contract+typescript" : shape?.preset ? "ui-preset+typescript" : "typescript",
       ...(shape?.preset?.commonType ? { semanticType: shape.preset.commonType } : {}),
       label: hint?.label ?? path,
