@@ -46,6 +46,7 @@ export interface UiControlMetadata {
   readonly requiresAdapter?: boolean;
   readonly source: string;
   readonly label: string;
+  readonly labelSource?: "explicit" | "generated";
   readonly help: string;
   readonly required: boolean;
   readonly defaultValue?: unknown;
