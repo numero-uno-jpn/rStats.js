@@ -5,6 +5,8 @@ import {
   EMMEANS_CONSUMER_MODEL_KINDS,
   LM_CONSUMER_MODEL_KINDS,
   GLM_CONSUMER_MODEL_KINDS,
+  LMER_CONSUMER_MODEL_KINDS,
+  GLMER_CONSUMER_MODEL_KINDS,
   EMTRENDS_FIT_KINDS,
   REF_GRID_FIT_KINDS,
   JOINT_TESTS_OBJECT_KINDS,
@@ -548,6 +550,26 @@ describe("sample UI GLM consumer model kind allowlists", () => {
     for (const allowedKinds of Object.values(GLM_CONSUMER_MODEL_KINDS)) {
       expect(registry.list(allowedKinds).map((entry) => entry.value)).toEqual([glmFit]);
       expect(allowedKinds).toEqual(["glm"]);
+    }
+  });
+});
+
+
+describe("sample UI mixed-model consumer model kind allowlists", () => {
+  it("keeps lmer and glmer result consumers on their matching fit kinds", () => {
+    const registry = createModelResultRegistry();
+    const lmerFit = {};
+    const glmerFit = {};
+    registry.register({ id: "lmer", label: "Linear mixed model", kind: "lmer", value: lmerFit });
+    registry.register({ id: "glmer", label: "Generalized linear mixed model", kind: "glmer", value: glmerFit });
+
+    for (const allowedKinds of Object.values(LMER_CONSUMER_MODEL_KINDS)) {
+      expect(registry.list(allowedKinds).map((entry) => entry.value)).toEqual([lmerFit]);
+      expect(allowedKinds).toEqual(["lmer"]);
+    }
+    for (const allowedKinds of Object.values(GLMER_CONSUMER_MODEL_KINDS)) {
+      expect(registry.list(allowedKinds).map((entry) => entry.value)).toEqual([glmerFit]);
+      expect(allowedKinds).toEqual(["glmer"]);
     }
   });
 });
