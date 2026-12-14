@@ -2,7 +2,7 @@
 
 基準 package: `@numero-uno-jpn/rstats@1.44.3`
 latest inventory workflow: run `49207418159`
-inventory commit: `00d8e2e8f5bdae87fa19281316d3d2184cc33a03`
+inventory commit: `08b72a291e92b7fb327e76a4243aba8a1a3ce099`
 調査日: 2026-12-14
 
 ## 1. 集計結果
@@ -112,7 +112,7 @@ inventory 上の kind は interface 930、type alias 173。参照依存グラフ
 
 ## 6. 次の作業
 
-- inventory に type dependency graph と型構造情報を加え、型 export を function-signature support / exported result type / independent public type に分類する。
-- function gaps を implementation source・area・overload 単位に分割し、既存50仕様の authoring pattern に合わせて追加する。
-- coverage report に distinct symbol 集計と entry-point 別内訳を恒久化する。
-- class/namespace/runtime exports の対象範囲を確定し、未解決 export をゼロにする。
+- 1,002型の function-signature dependencies を既存 common-types registry / function contracts と対応付け、supporting options / result type / standalone public type の契約方針を確定する。
+- 840関数の未収録 backlog を implementation source・area・overload 単位で分割し、優先領域から仕様を追加する。
+- coverage report の distinct symbol 集計と entry-point 別内訳を恒久化し、署名一致・意味仕様・証拠状態を別々に判定する。
+- class / namespace / runtime exports の対象範囲を確定し、未解決 export をゼロにする。
