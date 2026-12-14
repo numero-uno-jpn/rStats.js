@@ -531,3 +531,6 @@ UI 生成対象外の低水準関数や開発者向け内部関数を、UI 対�
 
 
 - UI integration test に lmer fit → emmeans の呼び出しを追加し、生成 UI argument builder を通す経路と直接呼び出しを比較する test case を用意した。実行検証は未実施。
+
+
+- matrix-picker の再利用例を `princomp` に加えて `varimax` にも拡張。共通 adapter は有限値・矩形性だけを検証し、関数固有の行列制約は統計関数に委譲する。
