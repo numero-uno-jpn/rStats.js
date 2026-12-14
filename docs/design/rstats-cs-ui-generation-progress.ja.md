@@ -681,3 +681,9 @@ No changes were made to `main`; no merge or pull request was created. Stop point
 - commits: `cc3b748` matrix boundary tests、`60db0b9` diagnostic assertion correction。
 - これにより sample adapter の境界契約は model registry / record registry / matrix factory の三領域でテストコード化された。
 - README の regression coverage 記述を更新し、model / record / matrix adapter の境界テスト範囲を明示。commit `8c183ff`。
+
+## 2026-12-15 — analysis matrix adapter registry coverage
+
+- matrix adapter factory の登録 path 10関数すべて（cov2cor / covWt / glm / mahalanobis / mauchlyTest / mvrnorm / promax / rWishart / princomp / varimax）について、対応 path で adapter map を構築できることを確認する unit test を追加。
+- これは factory 登録表の静的契約テストであり、各統計関数の実呼び出しやブラウザー画面での invocation 検証ではない。TypeScript / Vitest は未実行。
+- commit: `37ebab2`。
