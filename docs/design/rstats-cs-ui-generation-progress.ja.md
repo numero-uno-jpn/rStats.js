@@ -639,3 +639,5 @@ No changes were made to `main`; no merge or pull request was created. Stop point
 - DOM Renderer は選択中 choice の help を select の直下にも表示し、`aria-describedby` に追加。option title だけに依存せず、略語の意味を選択後も読み取れるようにした。
 
 - ICU 対応の安全性を修正。標準 formatter は単純な `{name}` だけを置換し、plural/select 構文を壊さない。ICU 形式はアプリから注入された formatter に委譲する test を追加。
+
+- message ID の手作業ミスを減らす `createUiControlMessageId` / `createUiChoiceMessageId` を追加。function ID・overload ID・path・field を含め、choice value は型付きで識別する。unit test と利用ガイドを更新。
