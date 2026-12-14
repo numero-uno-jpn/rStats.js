@@ -415,3 +415,16 @@ UI metadata manifest に、関数、overload、parameter、再帰型構造、con
 - UI workflow `49307094771` completed successfully after adding the formula-based `tTest` sample: TypeScript typecheck, 19 UI tests, manifest generation / schema validation, gap report, npm pack dry-run, standalone sample TypeScript typecheck, and esbuild browser bundle all passed.
 - The sample now demonstrates a generated built-in vector input (`mean`) and an app-supplied DataFrame picker adapter (`tTest` formula overload). The adapter maps a UI selection to the actual DataFrame object.
 - Latest sample source is type-checked in CI; browser interaction itself has not been manually exercised.
+
+
+## 2026-12-14 — current UI metadata coverage snapshot
+
+From successful UI workflow `49307341220` after no-input classification, unknown-shape adapter enforcement, and shared label presets:
+
+- 923 public function symbols; 1,036 overloads; 2,499 parameters; 5,648 generated controls.
+- UI role classification: analysis 783, support 42, developer 98, unclassified 0.
+- 9 functions have no controls, and all 9 are zero-parameter APIs; functions with parameters but missing controls: 0.
+- Overload-specific exclusions: 1 (`tTest` formula overload excludes `options.paired`).
+- UI metadata gap report: 5,399 controls with at least one gap; 12,076 gap entries. By code: adapter-required 237, generated label 5,379, missing help 1,463, type-only metadata 4,994, unknown widget 3.
+- Analysis role alone: 783 functions, 4,638 controls with gaps; adapter-required 184, generated label 4,618, missing help 1,286, type-only metadata 4,303.
+- This is a diagnostic baseline, not a claim that every generated label needs manual editing. Prioritize analysis controls and shared presets; do not hand-author all 5,379 labels or all 835 uncovered statistical contracts.
