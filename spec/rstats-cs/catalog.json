@@ -350,6 +350,132 @@
       "area": "distributions",
       "spec": "functions/distributions/qchisq.json",
       "status": "draft"
+    },
+    {
+      "id": "rstats.distribution.dcauchy",
+      "name": "dcauchy",
+      "area": "distributions",
+      "spec": "functions/distributions/dcauchy.json",
+      "status": "draft"
+    },
+    {
+      "id": "rstats.distribution.pcauchy",
+      "name": "pcauchy",
+      "area": "distributions",
+      "spec": "functions/distributions/pcauchy.json",
+      "status": "draft"
+    },
+    {
+      "id": "rstats.distribution.qcauchy",
+      "name": "qcauchy",
+      "area": "distributions",
+      "spec": "functions/distributions/qcauchy.json",
+      "status": "draft"
+    },
+    {
+      "id": "rstats.distribution.dlnorm",
+      "name": "dlnorm",
+      "area": "distributions",
+      "spec": "functions/distributions/dlnorm.json",
+      "status": "draft"
+    },
+    {
+      "id": "rstats.distribution.plnorm",
+      "name": "plnorm",
+      "area": "distributions",
+      "spec": "functions/distributions/plnorm.json",
+      "status": "draft"
+    },
+    {
+      "id": "rstats.distribution.qlnorm",
+      "name": "qlnorm",
+      "area": "distributions",
+      "spec": "functions/distributions/qlnorm.json",
+      "status": "draft"
+    },
+    {
+      "id": "rstats.distribution.dweibull",
+      "name": "dweibull",
+      "area": "distributions",
+      "spec": "functions/distributions/dweibull.json",
+      "status": "draft"
+    },
+    {
+      "id": "rstats.distribution.pweibull",
+      "name": "pweibull",
+      "area": "distributions",
+      "spec": "functions/distributions/pweibull.json",
+      "status": "draft"
+    },
+    {
+      "id": "rstats.distribution.qweibull",
+      "name": "qweibull",
+      "area": "distributions",
+      "spec": "functions/distributions/qweibull.json",
+      "status": "draft"
+    },
+    {
+      "id": "rstats.distribution.dpareto",
+      "name": "dpareto",
+      "area": "distributions",
+      "spec": "functions/distributions/dpareto.json",
+      "status": "draft"
+    },
+    {
+      "id": "rstats.distribution.ppareto",
+      "name": "ppareto",
+      "area": "distributions",
+      "spec": "functions/distributions/ppareto.json",
+      "status": "draft"
+    },
+    {
+      "id": "rstats.distribution.qpareto",
+      "name": "qpareto",
+      "area": "distributions",
+      "spec": "functions/distributions/qpareto.json",
+      "status": "draft"
+    },
+    {
+      "id": "rstats.distribution.dtriang",
+      "name": "dtriang",
+      "area": "distributions",
+      "spec": "functions/distributions/dtriang.json",
+      "status": "draft"
+    },
+    {
+      "id": "rstats.distribution.ptriang",
+      "name": "ptriang",
+      "area": "distributions",
+      "spec": "functions/distributions/ptriang.json",
+      "status": "draft"
+    },
+    {
+      "id": "rstats.distribution.qtriang",
+      "name": "qtriang",
+      "area": "distributions",
+      "spec": "functions/distributions/qtriang.json",
+      "status": "draft"
+    },
+    {
+      "id": "rstats.distribution.dlaplace",
+      "name": "dlaplace",
+      "area": "distributions",
+      "spec": "functions/distributions/dlaplace.json",
+      "status": "draft"
+    },
+    {
+      "id": "rstats.distribution.plaplace",
+      "name": "plaplace",
+      "area": "distributions",
+      "spec": "functions/distributions/plaplace.json",
+      "status": "draft"
+    },
+    {
+      "id": "rstats.distribution.qlaplace",
+      "name": "qlaplace",
+      "area": "distributions",
+      "spec": "functions/distributions/qlaplace.json",
+      "status": "draft"
     }
   ]
 }
