@@ -117,7 +117,13 @@
       "types": "./dist/entries/locales.d.ts",
       "import": "./dist/entries/locales.js",
       "default": "./dist/entries/locales.js"
-    }
+    },
+    "./ui": {
+      "types": "./dist/entries/ui.d.ts",
+      "import": "./dist/entries/ui.js",
+      "default": "./dist/entries/ui.js"
+    },
+    "./ui-metadata": "./dist/ui-api-metadata.json"
   },
   "types": "./dist/index.d.ts",
   "files": [
@@ -137,7 +143,7 @@
     "precision-report": "sh scripts/precision.sh",
     "bench": "npm run build && node scripts/bench.mjs",
     "docs": "npx --yes typedoc@0.28.20",
-    "prepack": "npm run build",
+    "prepack": "npm run build && npm run spec:inventory && node scripts/rstats-cs/build-ui-metadata.mjs && node scripts/rstats-cs/copy-ui-metadata.mjs",
     "size": "npm run build && node scripts/size.mjs",
     "test:browser": "npm run build && node test/browser/run.mjs && node test/browser/demo.mjs",
     "spec:validate": "node scripts/rstats-cs/validate.mjs && node scripts/rstats-cs/test-bootstrap.mjs && npx --yes ajv-cli@5.0.0 validate --spec=draft2020 -s spec/rstats-cs/schema/catalog.schema.json -d spec/rstats-cs/catalog.json && npx --yes ajv-cli@5.0.0 validate --spec=draft2020 -s spec/rstats-cs/schema/common-types.schema.json -d spec/rstats-cs/common-types.json && npx --yes ajv-cli@5.0.0 validate --spec=draft2020 -s spec/rstats-cs/schema/function.schema.json -d \"spec/rstats-cs/functions/**/*.json\" && node scripts/rstats-cs/test-ajv.mjs && node scripts/rstats-cs/check-exports.mjs && node scripts/rstats-cs/validate-expressions.mjs",
