@@ -1,6 +1,6 @@
 import { mean } from "@numero-uno-jpn/rstats/descriptive";
 import { tTest } from "@numero-uno-jpn/rstats/tests";
-import { princomp, princompPredict, type PrincompResult } from "@numero-uno-jpn/rstats/multivariate";
+import { princomp, princompPredict, varimax, type PrincompResult } from "@numero-uno-jpn/rstats/multivariate";
 import { lmer, type LmerResult } from "@numero-uno-jpn/rstats/mixed";
 import { emmeans } from "@numero-uno-jpn/rstats/emmeans";
 import type { UiMetadataManifest, UiWidgetAdapter } from "@numero-uno-jpn/rstats/ui";
@@ -28,6 +28,9 @@ const mixedResultOutput = document.querySelector<HTMLOutputElement>("#mixed-resu
 const emmeansSettings = document.querySelector<HTMLDivElement>("#emmeans-settings")!;
 const runEmmeansButton = document.querySelector<HTMLButtonElement>("#run-emmeans")!;
 const emmeansResultOutput = document.querySelector<HTMLOutputElement>("#emmeans-result")!;
+const rotationSettings = document.querySelector<HTMLDivElement>("#rotation-settings")!;
+const runRotationButton = document.querySelector<HTMLButtonElement>("#run-rotation")!;
+const rotationResultOutput = document.querySelector<HTMLOutputElement>("#rotation-result")!;
 
 const pcaMatrix = [
   [2.5, 2.4, 1.2],
@@ -38,6 +41,14 @@ const pcaMatrix = [
   [2.3, 2.7, 1.1],
 ];
 const predictionMatrix = [[2.0, 2.5, 1.0]];
+const loadingMatrix = [
+  [0.8, 0.2],
+  [0.7, 0.3],
+  [0.6, 0.1],
+  [0.2, 0.7],
+  [0.1, 0.8],
+  [0.3, 0.6],
+];
 const mixedData = {
   response: [5.1, 5.6, 5.4, 6.1, 5.9, 6.5, 7.0, 7.5, 7.3, 8.0, 7.8, 8.4],
   treatment: ["control", "treated", "control", "treated", "control", "treated",
@@ -452,6 +463,44 @@ async function main(): Promise<void> {
 
   renderPca();
   renderPredict();
+
+  // The same matrix adapter also serves a rectangular loadings matrix.
+  const rotationMetadata = metadata.functions.find((item) => item.name === "varimax");
+  const rotationOverload = rotationMetadata?.overloads.find((overload) =>
+    overload.parameters[0]?.name === "x");
+  if (!rotationMetadata || !rotationOverload) {
+    throw new Error("The generated UI manifest does not contain varimax matrix input.");
+  }
+  const rotationDefinition = resolveUiDefinition(metadata, rotationMetadata.id, rotationOverload.id);
+  let rotationValues: Record<string, unknown> = {
+    ...rotationDefinition.initialValues,
+    x: loadingMatrix,
+  };
+
+  function renderRotation(): void {
+    const form = renderUiForm(rotationDefinition, {
+      values: rotationValues,
+      adapters: { "matrix-picker": matrixAdapter(loadingMatrix) },
+      onChange: (path, value) => {
+        rotationValues = { ...rotationValues, [path]: value };
+        renderRotation();
+      },
+    });
+    rotationSettings.replaceChildren(form);
+  }
+
+  runRotationButton.addEventListener("click", () => {
+    const result = invokeUiFunction(varimax, rotationDefinition, rotationValues);
+    if (!result.ok) {
+      rotationResultOutput.textContent = result.errors
+        .map((error) => error.path + ": " + error.message)
+        .join("\\n");
+      return;
+    }
+    rotationResultOutput.textContent = JSON.stringify(result.value, null, 2);
+  });
+
+  renderRotation();
 }
 
 void main().catch((error: unknown) => {
