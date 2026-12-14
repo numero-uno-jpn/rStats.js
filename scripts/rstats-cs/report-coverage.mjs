@@ -4,7 +4,7 @@
  * Also reports common types that are not directly referenced by a function contract.
  * This is a static inventory; it does not validate statistical semantics.
  */
-import ts from "typescript";
+import ts from "@typescript/typescript6";
 import { readFile } from "node:fs/promises";
 import { resolve, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
