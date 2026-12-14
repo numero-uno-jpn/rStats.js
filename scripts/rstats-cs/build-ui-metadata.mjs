@@ -318,6 +318,9 @@ const summary = {
   controlsWithDocumentedDefaults: functions.reduce((sum, item) =>
     sum + item.overloads.reduce((n, overload) =>
       n + overload.controls.filter((control) => control.defaultSource === "typescript-doc").length, 0), 0),
+  controlsWithDefaultExpression: functions.reduce((sum, item) =>
+    sum + item.overloads.reduce((n, overload) =>
+      n + overload.controls.filter((control) => Object.hasOwn(control, "defaultExpression")).length, 0), 0),
   functionsWithDocumentation: functions.filter((item) => item.description.length > 0).length,
   functionsWithNoControls: functions.filter((item) =>
     item.overloads.every((overload) => overload.controls.length === 0)).length,
