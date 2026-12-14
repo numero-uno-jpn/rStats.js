@@ -553,3 +553,6 @@ UI 生成対象外の低水準関数や開発者向け内部関数を、UI 対�
 - TypeScript compile / Vitest / schema validation / CI / browser interaction は実施していない。
 
 この段階は静的なソース変更と文書化であり、動作確認済み・完成済みとは扱わない。main への統合および PR 作成は行わない。
+
+
+- fallback label dictionary から context-dependent な `y` / `alpha` / `sigma` の誤解を招く固定訳を外し、型・用途から意味が明確な共通 parameter label を追加。label の可読性よりも意味の誤表示を避けることを優先した。
