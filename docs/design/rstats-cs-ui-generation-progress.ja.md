@@ -186,7 +186,7 @@ UI metadata manifest に、関数、overload、parameter、再帰型構造、con
 
 ## 2026-12-14 — UI renderer / adapter contract の追加整備
 
-- `renderUiForm` が control の必須性を HTML required 属性と `aria-required` に反映するようにした。
+- `renderUiForm` が control の必須性を HTML required 属性と `aria-required` に反映するようにした。boolean checkbox は false も有効値なので、HTML の required（チェック必須）を付けない。
 - 非表示 control および非表示 group 配下の control を disabled として扱い、ブラウザー標準の必須入力検証が隠れた項目で停止しないようにした。
 - control の help text に ID を付け、入力要素の `aria-describedby` と関連付けた。
 - UI metadata に `requiresAdapter` を追加。data-frame / matrix / vector-or-matrix picker、record editor、model-result picker はアプリ側 adapter が必要であることを manifest から明示する。
@@ -207,4 +207,6 @@ UI metadata manifest に、関数、overload、parameter、再帰型構造、con
 - `c030262` summary schema
 - `31e8755` generator smoke assertion
 
+
+- 追加の静的整合確認として、UI metadata schema / UI preset schema / preset JSON の JSON 構文を確認し、generator の adapter flag / summary / GLM smoke assertion と schema の対応フィールドを照合した。JSON Schema による実データ検証や TypeScript compile は未実施。
 実行検証は行っていない。上記は GitHub 上の差分と周辺コードの静的整合を確認した変更記録であり、typecheck / Vitest / manifest generation / JSON Schema validation の成功を意味しない。
