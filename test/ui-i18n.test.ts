@@ -96,6 +96,20 @@ describe("UI localization", () => {
     expect(translator.translate("missing.message")).toBeUndefined();
   });
 
+
+  it("leaves ICU syntax intact unless an ICU formatter is injected", () => {
+    const message = "{count, plural, one {# item} other {# items}}";
+    const customCatalog: UiLocalizationCatalog = {
+      formatVersion: "1.0.0",
+      resources: [{ locale: "en", messages: { "demo.plural": message } }],
+    };
+    expect(createUiTranslator(customCatalog, "en").translate("demo.plural", { count: 2 })).toBe(message);
+    const formatted = createUiTranslator(customCatalog, "en", {
+      formatMessage: (source, params) => source + " :: " + String(params?.count),
+    });
+    expect(formatted.translate("demo.plural", { count: 2 })).toBe(message + " :: 2");
+  });
+
   it("uses English fallback when a requested locale has no translation", () => {
     const translator = createUiTranslator(catalog, "fr-CA");
     expect(translator.translate("demo.adjustment.label")).toBe("P-value adjustment method");
