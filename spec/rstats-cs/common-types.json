@@ -3410,6 +3410,238 @@
           "description": "Interpret or return log probabilities."
         }
       ]
+    },
+    {
+      "id": "f-density-options",
+      "kind": "record",
+      "description": "F distribution density options.",
+      "fields": [
+        {
+          "id": "ncp",
+          "type": "number",
+          "required": false,
+          "description": "Optional noncentrality parameter; omission selects the central F distribution."
+        },
+        {
+          "id": "log",
+          "type": "boolean",
+          "required": false,
+          "description": "Return log density."
+        }
+      ]
+    },
+    {
+      "id": "f-tail-options",
+      "kind": "record",
+      "description": "F distribution probability and quantile options.",
+      "fields": [
+        {
+          "id": "ncp",
+          "type": "number",
+          "required": false,
+          "description": "Optional noncentrality parameter; omission selects the central F distribution."
+        },
+        {
+          "id": "lowerTail",
+          "type": "boolean",
+          "required": false,
+          "description": "Select lower tail when true."
+        },
+        {
+          "id": "logP",
+          "type": "boolean",
+          "required": false,
+          "description": "Interpret or return log probabilities."
+        }
+      ]
+    },
+    {
+      "id": "logistic-density-options",
+      "kind": "record",
+      "description": "Logistic density options.",
+      "fields": [
+        {
+          "id": "location",
+          "type": "number",
+          "required": false,
+          "description": "Location parameter."
+        },
+        {
+          "id": "scale",
+          "type": "number",
+          "required": false,
+          "description": "Positive scale parameter."
+        },
+        {
+          "id": "log",
+          "type": "boolean",
+          "required": false,
+          "description": "Return log density."
+        }
+      ]
+    },
+    {
+      "id": "logistic-tail-options",
+      "kind": "record",
+      "description": "Logistic probability and quantile options.",
+      "fields": [
+        {
+          "id": "location",
+          "type": "number",
+          "required": false,
+          "description": "Location parameter."
+        },
+        {
+          "id": "scale",
+          "type": "number",
+          "required": false,
+          "description": "Positive scale parameter."
+        },
+        {
+          "id": "lowerTail",
+          "type": "boolean",
+          "required": false,
+          "description": "Select lower tail when true."
+        },
+        {
+          "id": "logP",
+          "type": "boolean",
+          "required": false,
+          "description": "Interpret or return log probabilities."
+        }
+      ]
+    },
+    {
+      "id": "arcsine-density-options",
+      "kind": "record",
+      "description": "Arcsine density options.",
+      "fields": [
+        {
+          "id": "a",
+          "type": "number",
+          "required": false,
+          "description": "Finite lower endpoint."
+        },
+        {
+          "id": "b",
+          "type": "number",
+          "required": false,
+          "description": "Finite upper endpoint."
+        },
+        {
+          "id": "log",
+          "type": "boolean",
+          "required": false,
+          "description": "Return log density."
+        }
+      ]
+    },
+    {
+      "id": "arcsine-tail-options",
+      "kind": "record",
+      "description": "Arcsine probability and quantile options.",
+      "fields": [
+        {
+          "id": "a",
+          "type": "number",
+          "required": false,
+          "description": "Finite lower endpoint."
+        },
+        {
+          "id": "b",
+          "type": "number",
+          "required": false,
+          "description": "Finite upper endpoint."
+        },
+        {
+          "id": "lowerTail",
+          "type": "boolean",
+          "required": false,
+          "description": "Select lower tail when true."
+        },
+        {
+          "id": "logP",
+          "type": "boolean",
+          "required": false,
+          "description": "Interpret or return log probabilities."
+        }
+      ]
+    },
+    {
+      "id": "invgamma-density-options",
+      "kind": "record",
+      "description": "Inverse-gamma density options.",
+      "fields": [
+        {
+          "id": "beta",
+          "type": "number",
+          "required": false,
+          "description": "Positive finite scale parameter."
+        },
+        {
+          "id": "log",
+          "type": "boolean",
+          "required": false,
+          "description": "Return log density."
+        }
+      ]
+    },
+    {
+      "id": "invgamma-tail-options",
+      "kind": "record",
+      "description": "Inverse-gamma probability and quantile options.",
+      "fields": [
+        {
+          "id": "beta",
+          "type": "number",
+          "required": false,
+          "description": "Positive finite scale parameter."
+        },
+        {
+          "id": "lowerTail",
+          "type": "boolean",
+          "required": false,
+          "description": "Select lower tail when true."
+        },
+        {
+          "id": "logP",
+          "type": "boolean",
+          "required": false,
+          "description": "Interpret or return log probabilities."
+        }
+      ]
+    },
+    {
+      "id": "kumar-density-options",
+      "kind": "record",
+      "description": "Kumaraswamy density options.",
+      "fields": [
+        {
+          "id": "log",
+          "type": "boolean",
+          "required": false,
+          "description": "Return log density."
+        }
+      ]
+    },
+    {
+      "id": "kumar-tail-options",
+      "kind": "record",
+      "description": "Kumaraswamy probability and quantile options.",
+      "fields": [
+        {
+          "id": "lowerTail",
+          "type": "boolean",
+          "required": false,
+          "description": "Select lower tail when true."
+        },
+        {
+          "id": "logP",
+          "type": "boolean",
+          "required": false,
+          "description": "Interpret or return log probabilities."
+        }
+      ]
     }
   ]
 }
