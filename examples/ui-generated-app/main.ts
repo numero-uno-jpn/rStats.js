@@ -1,6 +1,8 @@
 import { mean } from "@numero-uno-jpn/rstats/descriptive";
 import { tTest } from "@numero-uno-jpn/rstats/tests";
 import { princomp, princompPredict, type PrincompResult } from "@numero-uno-jpn/rstats/multivariate";
+import { lmer, type LmerResult } from "@numero-uno-jpn/rstats/mixed";
+import { emmeans } from "@numero-uno-jpn/rstats/emmeans";
 import type { UiMetadataManifest, UiWidgetAdapter } from "@numero-uno-jpn/rstats/ui";
 import {
   invokeUiFunction,
@@ -20,6 +22,12 @@ const pcaResultOutput = document.querySelector<HTMLOutputElement>("#pca-result")
 const predictSettings = document.querySelector<HTMLDivElement>("#predict-settings")!;
 const runPredictButton = document.querySelector<HTMLButtonElement>("#run-predict")!;
 const predictResultOutput = document.querySelector<HTMLOutputElement>("#predict-result")!;
+const mixedSettings = document.querySelector<HTMLDivElement>("#mixed-settings")!;
+const runMixedButton = document.querySelector<HTMLButtonElement>("#run-mixed")!;
+const mixedResultOutput = document.querySelector<HTMLOutputElement>("#mixed-result")!;
+const emmeansSettings = document.querySelector<HTMLDivElement>("#emmeans-settings")!;
+const runEmmeansButton = document.querySelector<HTMLButtonElement>("#run-emmeans")!;
+const emmeansResultOutput = document.querySelector<HTMLOutputElement>("#emmeans-result")!;
 
 const pcaMatrix = [
   [2.5, 2.4, 1.2],
@@ -30,6 +38,12 @@ const pcaMatrix = [
   [2.3, 2.7, 1.1],
 ];
 const predictionMatrix = [[2.0, 2.5, 1.0]];
+const mixedData = {
+  response: [5.1, 5.6, 5.4, 6.1, 5.9, 6.5, 7.0, 7.5, 7.3, 8.0, 7.8, 8.4],
+  treatment: ["control", "treated", "control", "treated", "control", "treated",
+    "control", "treated", "control", "treated", "control", "treated"],
+  subject: ["S1", "S1", "S2", "S2", "S3", "S3", "S4", "S4", "S5", "S5", "S6", "S6"],
+};
 
 function parseNumericMatrixInput(source: string, allowVector: boolean): number[][] | number[] {
   const value: unknown = JSON.parse(source);
@@ -227,6 +241,112 @@ async function main(): Promise<void> {
   });
 
   renderTTest();
+
+  // A mixed-model fit is retained as a live model result and selected by emmeans.
+  const lmerMetadata = metadata.functions.find((item) => item.name === "lmer");
+  const emmeansMetadata = metadata.functions.find((item) => item.name === "emmeans");
+  if (!lmerMetadata || !emmeansMetadata) {
+    throw new Error("The generated UI manifest does not contain lmer / emmeans.");
+  }
+  const lmerOverload = lmerMetadata.overloads.find((overload) =>
+    overload.parameters[0]?.name === "formula" && overload.parameters[1]?.name === "data");
+  const emmeansOverload = emmeansMetadata.overloads.find((overload) =>
+    overload.parameters[0]?.name === "object" &&
+    overload.parameters[1]?.typeText === "string | readonly string[]");
+  if (!lmerOverload || !emmeansOverload) {
+    throw new Error("The lmer / emmeans overload metadata is incomplete.");
+  }
+  const lmerDefinition = resolveUiDefinition(metadata, lmerMetadata.id, lmerOverload.id);
+  const emmeansDefinition = resolveUiDefinition(metadata, emmeansMetadata.id, emmeansOverload.id);
+  let lmerValues: Record<string, unknown> = {
+    ...lmerDefinition.initialValues,
+    formula: "response ~ treatment + (1 | subject)",
+    data: mixedData,
+  };
+  let emmeansValues: Record<string, unknown> = {
+    ...emmeansDefinition.initialValues,
+    specs: "treatment",
+  };
+  const mixedModels: Array<{ id: string; label: string; kind: string; value: LmerResult }> = [];
+  const lmerAdapters: Record<string, UiWidgetAdapter> = {
+    "data-frame-picker": createValuePickerAdapter([{
+      id: "mixed-demo",
+      label: "Repeated treatment measurements",
+      value: mixedData,
+    }], "混合モデル用データを選択"),
+    "record-input": recordJsonAdapter,
+  };
+  const emmeansAdapters: Record<string, UiWidgetAdapter> = {
+    "model-result-picker": createModelResultPickerAdapter(
+      mixedModels,
+      ["lmer"],
+      "先に混合モデルを推定してください",
+    ),
+    "record-input": recordJsonAdapter,
+  };
+
+  function renderLmer(): void {
+    const form = renderUiForm(lmerDefinition, {
+      values: lmerValues,
+      adapters: lmerAdapters,
+      onChange: (path, value) => {
+        lmerValues = { ...lmerValues, [path]: value };
+        renderLmer();
+      },
+    });
+    mixedSettings.replaceChildren(form);
+  }
+
+  function renderEmmeans(): void {
+    const form = renderUiForm(emmeansDefinition, {
+      values: emmeansValues,
+      adapters: emmeansAdapters,
+      onChange: (path, value) => {
+        emmeansValues = { ...emmeansValues, [path]: value };
+        renderEmmeans();
+      },
+    });
+    emmeansSettings.replaceChildren(form);
+  }
+
+  runMixedButton.addEventListener("click", () => {
+    const result = invokeUiFunction(lmer, lmerDefinition, lmerValues);
+    if (!result.ok) {
+      mixedResultOutput.textContent = result.errors
+        .map((error) => error.path + ": " + error.message)
+        .join("\\n");
+      return;
+    }
+    const fit = result.value;
+    const modelNumber = mixedModels.length + 1;
+    mixedModels.push({
+      id: "lmer-" + modelNumber,
+      label: "Mixed model " + modelNumber,
+      kind: "lmer",
+      value: fit,
+    });
+    emmeansValues = { ...emmeansValues, object: fit };
+    mixedResultOutput.textContent = JSON.stringify({
+      fixedEffects: fit.fixef,
+      residualScale: fit.sigma,
+      warnings: fit.warnings,
+    }, null, 2);
+    renderEmmeans();
+  });
+
+  runEmmeansButton.addEventListener("click", () => {
+    const result = invokeUiFunction(emmeans, emmeansDefinition, emmeansValues);
+    if (!result.ok) {
+      emmeansResultOutput.textContent = result.errors
+        .map((error) => error.path + ": " + error.message)
+        .join("\\n");
+      return;
+    }
+    emmeansResultOutput.textContent = JSON.stringify(result.value, null, 2);
+  });
+
+  renderLmer();
+  renderEmmeans();
 
   // PCA demonstrates a matrix adapter; the predictor demonstrates a model-result adapter.
   const pcaMetadata = metadata.functions.find((item) => item.name === "princomp");
