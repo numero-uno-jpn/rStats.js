@@ -581,3 +581,6 @@ No changes were made to `main`; no merge or pull request was created. Stop point
 
 
 - matrix control path を TypeScript の公開シグネチャと再照合し、`mvrnorm` の共分散行列引数は小文字 `sigma` ではなく大文字 `Sigma` であることを反映。公開引数名の casing を保持する。
+
+
+- record adapter の callback / operation reverse registry を明示的な Map 型と逐次登録に変更し、型推論に依存しないようにした。これは静的ソースレビューに基づく堅牢化で、compile は未実施。
