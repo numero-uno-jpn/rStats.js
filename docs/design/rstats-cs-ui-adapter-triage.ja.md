@@ -78,7 +78,7 @@ analysis role の残り17件:
 2. data-frame-picker のアプリ側 adapter 契約を、dataset ID ではなく実 DataFrame object を渡す規則としてサンプル・ガイドに固定する。
 3. record-input の56件を用途別に分け、JSON editor で安全に扱えるものと専用 adapter が必要なものを分類する。sample に JSON-compatible record editor を追加済み。
 4. model-result-picker を emmeans 系の fit object に広げるため、fit kind を識別する app-side registry のサンプルを追加する。DataFrame / model result 共通の typed value-picker factory は追加済みだが、fit kind ごとの registry は未実装。
-5. matrix-picker の残りの analysis functions に同じ matrix adapter を適用できることをサンプルで示す。developer 34件は後回しにする。
+5. matrix-picker の analysis functions では princomp と varimax の両方で同じ matrix adapter を使う例を追加済み。残りの analysis functions への実例拡張と developer 34件は後回しにする。
 
 実行検証は現在の作業指示に従い未実施。artifact に基づく静的な分類と実装判断であり、最新 manifest による再計測や CI 成功を意味しない。
 
