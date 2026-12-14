@@ -1505,3 +1505,10 @@ common-types registry は153型（scalar 7、vector 10、table 1、formula 1、r
 - TypeScript API check: 84関数、18 public entry points。引数・options・object-result fields を照合し、64 shape checks は静的に表現できず未確認として報告。
 - Expression validator: 21式を parse-only で検証。評価は行っていない。
 - Workflow 全体は coverage gate で失敗。未収録839 distinct functions と未契約 public types が残るための意図した fail-closed。artifact: `16716656329`。
+
+
+### A.141 — Fisher exact / chi-square test 仕様の追加
+- `fisherTest` と `chisqTest` の仕様を追加。Fisher は 2×2 / r×c、conditional MLE、confidence interval、mid-p、Monte Carlo、整数丸めと warning を記録。
+- Chi-square は goodness-of-fit / contingency table / factor-vector overload、Yates correction、Monte Carlo、N−1 statistic、Freeman-Tukey residuals、expected-count warnings を記録。
+- 7 common types を追加し、registry は181から188型。Catalog は84から86 draft（hypothesis 7 / distributions 60 / descriptive 18 / GLM 1）。
+- 仕様は追加済みだが、bootstrap / Ajv / Compiler API の再検証は次の workflow で行う。
