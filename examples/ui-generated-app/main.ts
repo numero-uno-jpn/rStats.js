@@ -112,15 +112,9 @@ async function main(): Promise<void> {
   const response = await fetch("../../dist/ui-api-metadata.json");
   if (!response.ok) throw new Error("Could not load the generated UI metadata.");
   const metadata = await response.json() as UiMetadataManifest;
-  const [jaResponse, enResponse] = await Promise.all([
-    fetch("./locales/ja.json"),
-    fetch("./locales/en.json"),
-  ]);
-  if (!jaResponse.ok || !enResponse.ok) throw new Error("Could not load sample locale resources.");
-  const localizationCatalog: UiLocalizationCatalog = {
-    formatVersion: "1.0.0",
-    resources: [await jaResponse.json(), await enResponse.json()],
-  };
+  const localeResponse = await fetch("./locales/catalog.json");
+  if (!localeResponse.ok) throw new Error("Could not load sample locale catalog.");
+  const localizationCatalog = await localeResponse.json() as UiLocalizationCatalog;
   const meanMetadata = metadata.functions.find((item) => item.name === "mean");
   if (!meanMetadata) throw new Error("The generated UI manifest does not contain mean.");
   const firstOverload = meanMetadata.overloads[0];
