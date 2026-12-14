@@ -1,0 +1,291 @@
+{
+  "formatVersion": "0.1.0",
+  "function": {
+    "id": "rstats.hypothesis.fisher-test",
+    "name": "fisherTest",
+    "area": "hypothesis-tests"
+  },
+  "contract": {
+    "overloads": [
+      {
+        "id": "contingency-table",
+        "description": "Fisher's exact test for a rectangular count matrix.",
+        "arguments": [
+          {
+            "id": "x",
+            "position": 1,
+            "type": "matrix",
+            "required": true,
+            "description": "At least 2 x 2 contingency table of non-negative counts."
+          },
+          {
+            "id": "options",
+            "position": 2,
+            "type": "fisher-test-options",
+            "required": false,
+            "default": {},
+            "description": "Alternative hypothesis, odds-ratio interval, simulation, and mid-p options.",
+            "options": [
+              {
+                "id": "alternative",
+                "type": "string",
+                "required": false,
+                "default": "two.sided",
+                "acceptedValues": [
+                  "two.sided",
+                  "less",
+                  "greater",
+                  "two",
+                  "l",
+                  "g"
+                ],
+                "acceptsUnambiguousAbbreviations": true,
+                "description": "Alternative hypothesis; used for 2 x 2 tables. For larger tables the supplied value is returned without validation."
+              },
+              {
+                "id": "confInt",
+                "type": "boolean",
+                "required": false,
+                "default": true,
+                "description": "Compute an odds-ratio confidence interval for a 2 x 2 table."
+              },
+              {
+                "id": "confLevel",
+                "type": "number",
+                "required": false,
+                "default": 0.95,
+                "description": "Confidence level for the 2 x 2 odds-ratio interval."
+              },
+              {
+                "id": "or",
+                "type": "number",
+                "required": false,
+                "default": 1,
+                "description": "Null odds ratio for a 2 x 2 table."
+              },
+              {
+                "id": "simulatePValue",
+                "type": "boolean",
+                "required": false,
+                "default": false,
+                "description": "Use Monte Carlo p-value for tables larger than 2 x 2; ignored for 2 x 2."
+              },
+              {
+                "id": "B",
+                "type": "number",
+                "required": false,
+                "default": 2000,
+                "description": "Number of Monte Carlo replicates when simulation is enabled."
+              },
+              {
+                "id": "midp",
+                "type": "boolean",
+                "required": false,
+                "default": false,
+                "description": "Use the mid-p version of the exact 2 x 2 test; an error for larger tables."
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "semantics": {
+    "summary": "Performs Fisher's exact test of independence in a contingency table with fixed margins.",
+    "details": [
+      "For 2 x 2 tables, the upper-left cell follows a noncentral hypergeometric distribution conditional on the observed margins. The test returns the conditional maximum-likelihood odds-ratio estimate and, by default, its confidence interval.",
+      "The two-sided p-value sums probabilities of tables no more likely than the observed table, using the implementation's relative probability tolerance.",
+      "For tables larger than 2 x 2, the exact p-value is computed by a network algorithm. When simulatePValue is true, random tables with the observed margins are sampled using the package random stream.",
+      "Counts are rounded to the nearest integer with ties to even. A warning is returned when rounding changes any count.",
+      "simulatePValue is ignored for 2 x 2 tables, which are always tested exactly. midp is supported only for 2 x 2 tables.",
+      "confInt defaults to true, confLevel to 0.95, or to 1, alternative to two.sided, simulatePValue to false, B to 2000, and midp to false.",
+      "The result has no statistic or statisticName. For 2 x 2 tables it may contain estimate, confInt, confLevel, nullValue, and nullValueName. For larger tables only method, alternative, pValue, and warnings are set.",
+      "R's hybrid option is not implemented."
+    ],
+    "statisticalNotes": [
+      "Fisher's exact test conditions on both row and column margins.",
+      "The mid-p option uses half the observed-table probability in each relevant tail; it is not the ordinary probability-ordering two-sided p-value.",
+      "The exact network algorithm has a finite work limit; simulation is the supported alternative for sufficiently large tables."
+    ]
+  },
+  "result": {
+    "type": "fisher-test-result",
+    "fields": [
+      {
+        "id": "method",
+        "type": "string",
+        "required": true,
+        "description": "Test method."
+      },
+      {
+        "id": "alternative",
+        "type": "alternative-hypothesis",
+        "required": true,
+        "description": "Alternative hypothesis."
+      },
+      {
+        "id": "pValue",
+        "type": "number",
+        "required": true,
+        "description": "P-value."
+      },
+      {
+        "id": "estimate",
+        "type": "number",
+        "required": false,
+        "description": "Conditional maximum-likelihood odds ratio for 2 x 2 tables."
+      },
+      {
+        "id": "estimateNames",
+        "type": "string",
+        "required": false,
+        "description": "Odds-ratio estimate label."
+      },
+      {
+        "id": "confInt",
+        "type": "number-pair",
+        "required": false,
+        "description": "Odds-ratio confidence interval."
+      },
+      {
+        "id": "confLevel",
+        "type": "number",
+        "required": false,
+        "description": "Confidence level when an interval is returned."
+      },
+      {
+        "id": "nullValue",
+        "type": "number",
+        "required": false,
+        "description": "Null odds ratio."
+      },
+      {
+        "id": "nullValueName",
+        "type": "string",
+        "required": false,
+        "description": "Null odds-ratio label."
+      },
+      {
+        "id": "warnings",
+        "type": "string-vector",
+        "required": true,
+        "description": "Warnings generated by the test."
+      }
+    ]
+  },
+  "errors": {
+    "conditions": [
+      {
+        "when": "x is not rectangular or has fewer than two rows or columns",
+        "message": "A TypeError or RangeError is raised for an invalid contingency table.",
+        "kind": "Error"
+      },
+      {
+        "when": "a count is negative, non-finite, non-numeric, or too large for the supported integer range",
+        "message": "A RangeError is raised.",
+        "kind": "RangeError"
+      },
+      {
+        "when": "midp is true for a table larger than 2 x 2",
+        "message": "A RangeError is raised.",
+        "kind": "RangeError"
+      },
+      {
+        "when": "B is not a positive integer when simulation is enabled",
+        "message": "A RangeError is raised.",
+        "kind": "RangeError"
+      },
+      {
+        "when": "the exact r x c network algorithm exceeds its work limit",
+        "message": "A RangeError is raised and suggests simulatePValue.",
+        "kind": "RangeError"
+      },
+      {
+        "when": "options contains an unknown key",
+        "message": "An unknown-option TypeError is raised.",
+        "kind": "TypeError"
+      }
+    ],
+    "warnings": [
+      {
+        "when": "rounding changes one or more non-integer counts",
+        "message": "A warning reports that x has been rounded to integer, including a relative-difference summary."
+      }
+    ]
+  },
+  "interface": {
+    "controls": [
+      {
+        "argument": "x",
+        "widget": "contingency-table-input",
+        "label": "Contingency table",
+        "order": 1
+      },
+      {
+        "argument": "options.alternative",
+        "widget": "select",
+        "label": "Alternative",
+        "options": [
+          "two.sided",
+          "less",
+          "greater"
+        ],
+        "order": 2
+      },
+      {
+        "argument": "options.confInt",
+        "widget": "checkbox",
+        "label": "Confidence interval",
+        "order": 3
+      },
+      {
+        "argument": "options.confLevel",
+        "widget": "number-input",
+        "label": "Confidence level",
+        "order": 4
+      },
+      {
+        "argument": "options.or",
+        "widget": "number-input",
+        "label": "Null odds ratio",
+        "order": 5
+      },
+      {
+        "argument": "options.simulatePValue",
+        "widget": "checkbox",
+        "label": "Monte Carlo p-value",
+        "order": 6
+      },
+      {
+        "argument": "options.B",
+        "widget": "number-input",
+        "label": "Replicates",
+        "order": 7
+      },
+      {
+        "argument": "options.midp",
+        "widget": "checkbox",
+        "label": "Mid-p test",
+        "order": 8
+      }
+    ]
+  },
+  "implementations": {
+    "typescript": {
+      "status": "implemented",
+      "symbol": "fisherTest",
+      "source": "src/htest/fisherTest.ts"
+    }
+  },
+  "verification": {
+    "tests": [
+      "test/fisher.test.ts",
+      "test/fisherExact.test.ts"
+    ],
+    "fixtures": [
+      "test/fixtures/fisherTest.json",
+      "test/fixtures/fisherTestSim.json"
+    ],
+    "oracle": []
+  }
+}
