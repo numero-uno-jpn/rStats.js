@@ -116,6 +116,17 @@ function flattenControls(parameters, contractArguments, hints) {
     const properties = Array.isArray(shape?.properties) ? shape.properties : [];
     const expandable = expandObject && shape?.kind === "object" && properties.length > 0;
     const widget = hint?.widget ?? (expandable ? "group" : suggestedWidget(shape));
+    const hasStaticDefault = staticDefault !== undefined;
+    const hasContractDefault = Boolean(descriptor && Object.hasOwn(descriptor, "default"));
+    const hasDocumentedDefault = documentedDefault !== undefined;
+    const effectiveDefault = hasStaticDefault ? staticDefault
+      : hasContractDefault ? descriptor.default
+      : hasDocumentedDefault ? documentedDefault : undefined;
+    const defaultSource = hasStaticDefault ? "typescript-static"
+      : hasContractDefault ? "contract"
+      : hasDocumentedDefault ? "typescript-doc" : undefined;
+    const defaultConflict = hasDocumentedDefault && effectiveDefault !== undefined &&
+      !Object.is(effectiveDefault, documentedDefault);
     const control = {
       path,
       widget,
@@ -124,15 +135,10 @@ function flattenControls(parameters, contractArguments, hints) {
       label: hint?.label ?? path,
       help: hint?.help ?? descriptor?.description ?? description ?? "",
       required: descriptor?.required ?? required,
-      ...(staticDefault !== undefined ? { defaultValue: staticDefault, defaultSource: "typescript-static" } : {}),
-      ...(descriptor && Object.hasOwn(descriptor, "default") && staticDefault === undefined
-        ? { defaultValue: descriptor.default, defaultSource: "contract" } : {}),
-      ...(documentedDefault !== undefined && staticDefault === undefined &&
-        !(descriptor && Object.hasOwn(descriptor, "default"))
-        ? { defaultValue: documentedDefault, defaultSource: "typescript-doc" } : {}),
-      ...(defaultExpression && staticDefault === undefined && documentedDefault === undefined &&
-        !(descriptor && Object.hasOwn(descriptor, "default"))
-        ? { defaultExpression } : {}),
+      ...(defaultSource ? { defaultValue: effectiveDefault, defaultSource } : {}),
+      ...(hasDocumentedDefault ? { documentedDefaultValue: documentedDefault } : {}),
+      ...(defaultExpression ? { defaultExpression } : {}),
+      ...(defaultConflict ? { defaultConflict: true } : {}),
       ...(descriptor?.acceptedValues ? { acceptedValues: descriptor.acceptedValues } : {}),
       ...(shape?.acceptedValues && !descriptor?.acceptedValues ? { acceptedValues: shape.acceptedValues } : {}),
       ...(hint?.group ? { group: hint.group } : path.startsWith("options.") ? { group: "options" } : {}),
@@ -321,6 +327,9 @@ const summary = {
   controlsWithDefaultExpression: functions.reduce((sum, item) =>
     sum + item.overloads.reduce((n, overload) =>
       n + overload.controls.filter((control) => Object.hasOwn(control, "defaultExpression")).length, 0), 0),
+  controlsWithDefaultConflict: functions.reduce((sum, item) =>
+    sum + item.overloads.reduce((n, overload) =>
+      n + overload.controls.filter((control) => control.defaultConflict === true).length, 0), 0),
   functionsWithDocumentation: functions.filter((item) => item.description.length > 0).length,
   functionsWithNoControls: functions.filter((item) =>
     item.overloads.every((overload) => overload.controls.length === 0)).length,
