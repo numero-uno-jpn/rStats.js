@@ -9,6 +9,11 @@ import {
   GLMER_CONSUMER_MODEL_KINDS,
   GLMER_COMPARISON_MODEL_KINDS,
   LMER_COMPARISON_MODEL_KINDS,
+  CLM_CONSUMER_MODEL_KINDS,
+  CLMM_CONSUMER_MODEL_KINDS,
+  POLR_CONSUMER_MODEL_KINDS,
+  COXPH_CONSUMER_MODEL_KINDS,
+  COXME_CONSUMER_MODEL_KINDS,
   EMTRENDS_FIT_KINDS,
   REF_GRID_FIT_KINDS,
   JOINT_TESTS_OBJECT_KINDS,
@@ -577,5 +582,32 @@ describe("sample UI mixed-model consumer model kind allowlists", () => {
     }
     expect(registry.list(LMER_COMPARISON_MODEL_KINDS).map((entry) => entry.value)).toEqual([lmerFit]);
     expect(registry.list(GLMER_COMPARISON_MODEL_KINDS).map((entry) => entry.value)).toEqual([lmerFit, glmerFit, glmFit]);
+  });
+});
+
+
+describe("sample UI ordinal and survival model consumer allowlists", () => {
+  it("filters clm, clmm, polr, coxph, and coxme consumers by fit kind", () => {
+    const registry = createModelResultRegistry();
+    const values = {
+      clm: {}, clmm: {}, polr: {}, coxph: {}, coxme: {},
+    };
+    for (const kind of Object.keys(values) as Array<keyof typeof values>) {
+      registry.register({ id: kind, label: kind, kind, value: values[kind] });
+    }
+
+    const groups = [
+      [CLM_CONSUMER_MODEL_KINDS, "clm"],
+      [CLMM_CONSUMER_MODEL_KINDS, "clmm"],
+      [POLR_CONSUMER_MODEL_KINDS, "polr"],
+      [COXPH_CONSUMER_MODEL_KINDS, "coxph"],
+      [COXME_CONSUMER_MODEL_KINDS, "coxme"],
+    ] as const;
+    for (const [consumers, kind] of groups) {
+      for (const allowedKinds of Object.values(consumers)) {
+        expect(registry.list(allowedKinds).map((entry) => entry.value)).toEqual([values[kind]]);
+        expect(allowedKinds).toEqual([kind]);
+      }
+    }
   });
 });
