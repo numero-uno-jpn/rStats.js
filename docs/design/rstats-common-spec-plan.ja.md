@@ -1452,3 +1452,8 @@ common-types registry は153型（scalar 7、vector 10、table 1、formula 1、r
 - GlmFormulaOptions の weights / offset は `readonly (number | null)[] | Float64Array | string`。従来の numeric-vector は null 要素を表現できなかったため、`number-or-null`、`nullable-numeric-vector`、`numeric-vector-with-missing-or-column-name` を追加。
 - Formula options の contrasts は `ContrastName`（3種類）であり、内部 `DesignContrast`（contr.poly を含む4種類）とは異なるため、`contrast-name` と `factor-contrast-name-map` を追加し、GLM options の型参照を修正。
 - common-types registry は175から179型になった。残る型不一致は次回 check-exports の結果で再確認する。
+
+
+### A.131 — GLM formula option descriptor の共有型同期
+- run 49208314823 で bootstrap validator が GLM formula overload の `weights` / `offset` / `contrasts` option descriptor と shared record metadata の型不一致を検出。
+- common-types を正しい TypeScript 宣言に合わせたため、`glm.json` の formula options descriptor も同じ型 ID に更新した。
