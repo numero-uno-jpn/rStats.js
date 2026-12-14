@@ -168,8 +168,16 @@ sample app の `createModelResultPickerAdapter` は `kind` と `allowedKinds` �
 3. Expand data-frame adapter examples beyond the current tTest / lmer path only where the function consumes the same DataFrame contract.
 4. Keep the 56 analysis record-input controls grouped by JSON-compatible versus specialized registry / named-matrix cases.
 5. Matrix adapter coverage is 10 functions / 11 paths; the sample now includes both princomp matrix paths. Developer matrix controls remain deferred.
-6. Continue evidence-based labels/help, starting with high-use analysis controls; current generated gap count still reports 1,463 controls without help.
+6. Continue evidence-based labels/help, starting with high-use analysis controls; current generated gap count still reports 1,448 controls without help.
 
 ### Separate inventory workflow status
 
 The separate public API inventory/contract coverage workflow for the same commit failed at its coverage gate: 176 / 1,515 function export paths and 88 / 938 unique function symbols have shape coverage, leaving 1,339 / 850 uncovered respectively. It still completed contract validation and uploaded its inventory artifact. This is the existing broader contract-coverage backlog, not a failure of the UI metadata workflow; do not expand hundreds of unrelated function contracts as a side effect of the UI adapter work.
+
+
+## 11. 2026-12-14 — documented high-use multivariate controls
+
+- `src/multivariate/princomp.ts` now documents 15 parameter descriptions across seven public functions: `mahalanobis` (x / center / cov / options), `covWt` (x / options), `cov2cor` (V), `princomp` (x / options), `princompPredict` (fit / newdata), `varimax` (x / options), and `promax` (x / options).
+- The descriptions are drawn from the public signatures and existing function / option documentation, including the vector-as-one-row convention, `center: false`, inverted covariance, optional `princomp` covariance input, and loading-matrix orientation. No mathematical defaults or behavior were changed.
+- Latest successful metadata workflow `49411743709` (commit `6f3e6ec`) reports `parametersWithDocumentation: 1,229` (previously 1,214) and `controlsWithNoHelp: 1,448` (previously 1,463). The adapter count and other gap counts are unchanged.
+- The UI metadata workflow now runs `test/ui-adapters.test.ts` along with the other UI suites. On run `49411123204`, all 52 tests passed across four files, including 21 adapter-specific tests. Run `49411743709` also passed the complete workflow after the TSDoc additions.
