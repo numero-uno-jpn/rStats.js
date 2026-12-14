@@ -4,20 +4,39 @@
   "title": "rStats UI localization catalog",
   "type": "object",
   "additionalProperties": false,
-  "required": ["formatVersion", "resources"],
+  "required": [
+    "formatVersion",
+    "requiredMessageIds",
+    "resources"
+  ],
   "properties": {
-    "formatVersion": { "const": "1.0.0" },
+    "formatVersion": {
+      "const": "1.0.0"
+    },
     "resources": {
       "type": "array",
-      "items": { "$ref": "#/$defs/resource" },
+      "items": {
+        "$ref": "#/$defs/resource"
+      },
       "minItems": 1
+    },
+    "requiredMessageIds": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "uniqueItems": true
     }
   },
   "$defs": {
     "resource": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["locale", "messages"],
+      "required": [
+        "locale",
+        "messages"
+      ],
       "properties": {
         "locale": {
           "type": "string",
@@ -26,8 +45,12 @@
         },
         "messages": {
           "type": "object",
-          "propertyNames": { "minLength": 1 },
-          "additionalProperties": { "type": "string" }
+          "propertyNames": {
+            "minLength": 1
+          },
+          "additionalProperties": {
+            "type": "string"
+          }
         }
       }
     }
