@@ -164,6 +164,8 @@ for (const item of inventory.exports.filter((entry) => entry.kind === "function"
     apiIds: [],
     subpaths: [],
     declarations: item.declarations,
+    description: item.description ?? "",
+    documentationTags: item.documentationTags ?? [],
     overloads: item.overloads,
   };
   row.apiIds.push(item.apiId);
@@ -209,6 +211,8 @@ const functions = [...unique.values()].sort((a, b) =>
     apiIds: item.apiIds.sort(),
     subpaths: item.subpaths.sort(),
     declaration: item.declarations[0] ?? null,
+    description: item.description,
+    documentationTags: item.documentationTags,
     ...(contract ? { contract: { id: contract.id, status: contract.status } } : {}),
     overloads,
   };
