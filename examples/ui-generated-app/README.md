@@ -1,6 +1,6 @@
 # UI 自動生成サンプル
 
-このサンプルは、生成済み UI metadata から `mean` の設定フォームを構築し、入力値を既存の rStats.js `mean` 関数へ渡す小さなブラウザーアプリです。関数専用のフォーム項目は手書きしていません。
+このサンプルは、生成済み UI metadata から `mean` と `tTest` formula overload の設定フォームを構築し、入力値を既存の rStats.js 関数へ渡すブラウザーアプリです。関数専用のフォーム項目は手書きしていません。`tTest` ではアプリ側の `data-frame-picker` adapter でサンプル DataFrame を選択します。
 
 ## 起動方法
 
@@ -22,5 +22,6 @@ python -m http.server 8000
 3. `renderUiForm` で control 定義からフォームを描画する。
 4. 入力状態をアプリ側で保持する。
 5. `invokeUiFunction` で入力を検証し、既存の `mean` を呼び出す。
+6. `tTest` の formula overload を選び、アプリ固有の DataFrame picker adapter から入力データを渡す。
 
 これは vanilla DOM の最小サンプルです。実用アプリでは、データセット選択 adapter、エラー表示、結果表示、テーマ、状態管理などをアプリ側で拡張してください。
