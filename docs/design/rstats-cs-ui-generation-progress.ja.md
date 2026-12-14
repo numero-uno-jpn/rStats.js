@@ -496,3 +496,7 @@ No changes were made to `main`; no merge or pull request was created. Stop point
 - 各 group に control 数・function 数・関数名・overload ID・path を含め、237 件の対応対象を「どの共通 adapter から着手すべきか」判断できるようにした。summary に role / widget / priority 別の件数も追加した。
 - `spec:ui-gaps` の既存出力に同梱するため、新しい package export や script command は不要。利用者向けガイドにレポートの読み方と優先順位の意味を追記した。
 - report formatVersion を 1.1.0 に更新。実際の manifest からの再生成は行っていないため、最新の集計値は未確認。
+
+
+- 追加の型整合確認で `princompPredict.newdata` が `VectorOrMatrix`（ベクトルまたは行列）を受け付けることを反映。sample adapter を matrix-only から vector-or-matrix 対応に拡張し、JSON 数値ベクトルと矩形数値行列の両方を有限値検証して、そのまま引数として渡す。
+- `test/ui.test.ts` に同じ fit object に対する vector 入力・matrix 入力の両方の invocation 比較を追加。README / integration guide に両方の入力形状を明記した。テストは未実行。
