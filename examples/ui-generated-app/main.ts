@@ -4,7 +4,7 @@ import { princomp, princompPredict, varimax, type PrincompResult } from "@numero
 import { lmer } from "@numero-uno-jpn/rstats/mixed";
 import { createModelResultRegistry, EMMEANS_MODEL_RESULT_KINDS } from "./model-registry.js";
 import { jsonRecordAdapter } from "./record-adapters.js";
-import { matrixInputAdapter } from "./matrix-adapters.js";
+import { createAnalysisMatrixAdapters, matrixInputAdapter } from "./matrix-adapters.js";
 import { emmeans, emmSummary } from "@numero-uno-jpn/rstats/emmeans";
 import type { UiMetadataManifest, UiWidgetAdapter } from "@numero-uno-jpn/rstats/ui";
 import {
@@ -326,9 +326,7 @@ async function main(): Promise<void> {
   };
   const fittedModels: Array<{ id: string; label: string; kind: string; value: PrincompResult }> = [];
 
-  const pcaAdapters: Record<string, UiWidgetAdapter> = {
-    "matrix-picker": matrixInputAdapter(pcaMatrix),
-  };
+  const pcaAdapters = createAnalysisMatrixAdapters("princomp", { x: pcaMatrix });
   const predictionAdapters: Record<string, UiWidgetAdapter> = {
     "matrix-picker": matrixInputAdapter(predictionMatrix),
     "vector-or-matrix-picker": matrixInputAdapter(predictionMatrix, true),
@@ -421,7 +419,7 @@ async function main(): Promise<void> {
   function renderRotation(): void {
     const form = renderUiForm(rotationDefinition, {
       values: rotationValues,
-      adapters: { "matrix-picker": matrixInputAdapter(loadingMatrix) },
+      adapters: createAnalysisMatrixAdapters("varimax", { x: loadingMatrix }),
       onChange: (path, value) => {
         rotationValues = { ...rotationValues, [path]: value };
         renderRotation();
