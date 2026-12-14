@@ -1445,3 +1445,10 @@ common-types registry は153型（scalar 7、vector 10、table 1、formula 1、r
 ### A.129 — tTest result record requiredness の整合
 - `src/htest/types.ts` の `TTestResult` / `HTest` 宣言を照合し、parameter / confInt / confLevel / estimate / nullValue は optional であることを確認。
 - common type `t-test-result` の該当5 field を `required: false` に修正。実行結果に存在しないフィールドを必須と誤記しないようにした。
+
+
+### A.130 — GLM / tTest common-type の宣言整合
+- 標準 TypeScript CompilerHost で解決した実際の型 shape を確認。TTestResult は HTest の optional fields を parameter / confInt / confLevel / estimate / nullValue について required に上書きしているため、common type の requiredness を元に戻した。
+- GlmFormulaOptions の weights / offset は `readonly (number | null)[] | Float64Array | string`。従来の numeric-vector は null 要素を表現できなかったため、`number-or-null`、`nullable-numeric-vector`、`numeric-vector-with-missing-or-column-name` を追加。
+- Formula options の contrasts は `ContrastName`（3種類）であり、内部 `DesignContrast`（contr.poly を含む4種類）とは異なるため、`contrast-name` と `factor-contrast-name-map` を追加し、GLM options の型参照を修正。
+- common-types registry は175から179型になった。残る型不一致は次回 check-exports の結果で再確認する。
