@@ -1,6 +1,13 @@
 # UI 自動生成サンプル
 
-このサンプルは、生成済み UI metadata から `mean` と `tTest` formula overload の設定フォームを構築し、入力値を既存の rStats.js 関数へ渡すブラウザーアプリです。関数専用のフォーム項目は手書きしていません。`tTest` ではアプリ側の `data-frame-picker` adapter でサンプル DataFrame を選択します。
+このサンプルは、生成済み UI metadata から `mean`、`tTest` formula overload、`princomp`、`princompPredict` の設定フォームを構築し、入力値を既存の rStats.js 関数へ渡すブラウザーアプリです。関数専用のフォーム項目は手書きしていません。
+
+- `mean`: built-in numeric-vector input
+- `tTest`: アプリ側の `data-frame-picker` adapter で DataFrame を選択
+- `princomp`: アプリ側の `matrix-picker` adapter で数値行列を入力
+- `princompPredict`: `model-result-picker` adapter で直前に作成した PCA fit を選び、別の数値行列を渡す
+
+matrix adapter は JSON を解析し、空行列・不揃いの行・非数値・非有限値を拒否してから、数値行列そのものを control value として渡します。model-result adapter も UI 用 ID ではなく、選択した `PrincompResult` オブジェクト本体を渡します。
 
 ## 起動方法
 
@@ -21,7 +28,7 @@ python -m http.server 8000
 2. 関数 ID と overload ID から `ResolvedUiDefinition` を取得する。
 3. `renderUiForm` で control 定義からフォームを描画する。
 4. 入力状態をアプリ側で保持する。
-5. `invokeUiFunction` で入力を検証し、既存の `mean` を呼び出す。
-6. `tTest` の formula overload を選び、アプリ固有の DataFrame picker adapter から入力データを渡す。
+5. `invokeUiFunction` で入力を検証し、既存の関数を呼び出す。
+6. DataFrame / matrix / model-result のアプリ固有 adapter が、UI 選択値ではなく実際の関数入力オブジェクトを渡す。
 
-これは vanilla DOM の最小サンプルです。実用アプリでは、データセット選択 adapter、エラー表示、結果表示、テーマ、状態管理などをアプリ側で拡張してください。
+これは vanilla DOM のサンプルです。データ管理、adapter、エラー表示、結果表示、テーマ、状態管理はアプリ側で拡張できます。
