@@ -1428,3 +1428,9 @@ common-types registry は153型（scalar 7、vector 10、table 1、formula 1、r
 ### A.126 — Compiler API export checker の構文エラー修正
 - run 49207418159 で bootstrap validation、Ajv の全 function schema、Ajv regression probes まで成功したが、`check-exports.mjs` に同一関数スコープ内の `expectedNames` 二重宣言があり、ESM parse error で停止した。
 - 既存の最初の Set を再利用するよう重複宣言を除去した。修正後 workflow で Compiler API の全署名照合と expression validation を再実行する。
+
+
+### A.127 — TypeScript readonly array shape matching
+- run 49207565974 では bootstrap / Ajv checks が全て通過したが、Compiler API export check が163 shape mismatchesで失敗。
+- 失敗の大半は公開入力型 `readonly number[]` 等を checker が通常の mutable array と同じ vector として認識していないことが原因と判断し、`ReadonlyArray<T>` を vector / matrix / table element checks に含めた。
+- 残る record / overload / options mismatches もログから分類し、次の実行結果で追加修正する。
