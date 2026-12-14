@@ -83,6 +83,7 @@ const manifest: UiMetadataManifest = {
       name: "mean",
       description: "Arithmetic mean.",
       areas: ["descriptive"],
+      uiRole: "analysis",
       overloads: [
         {
           id: "vector",
@@ -106,6 +107,7 @@ const manifest: UiMetadataManifest = {
       name: "tTest",
       description: "Student t test.",
       areas: ["tests"],
+      uiRole: "analysis",
       overloads: [
         {
           id: "samples",
@@ -134,6 +136,7 @@ const manifest: UiMetadataManifest = {
       name: "pnorm",
       description: "Normal distribution cumulative probability.",
       areas: ["distributions"],
+      uiRole: "analysis",
       overloads: [{
         id: "vector",
         signature: "pnorm(q, options?)",
@@ -157,6 +160,7 @@ const manifest: UiMetadataManifest = {
       name: "glm",
       description: "Generalized linear model.",
       areas: ["regression"],
+      uiRole: "analysis",
       overloads: [{
         id: "matrix",
         signature: "glm(x, y, options?)",
@@ -180,6 +184,8 @@ const manifest: UiMetadataManifest = {
 describe("framework-neutral UI metadata", () => {
   it("lists functions by API area", () => {
     expect(listUiFunctions(manifest, "tests").map((item) => item.name)).toEqual(["tTest"]);
+    expect(listUiFunctions(manifest, undefined, "analysis")).toHaveLength(4);
+    expect(listUiFunctions(manifest, "tests", "support")).toEqual([]);
   });
 
   it("resolves defaults into nested initial form values", () => {
