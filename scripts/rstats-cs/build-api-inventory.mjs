@@ -252,9 +252,22 @@ function staticLiteral(node) {
   return { known: false };
 }
 function uiTypeShape(type, location, depth = 0, ancestors = new Set()) {
-  const text = checker.typeToString(type, location, ts.TypeFormatFlags.NoTruncation);
   const flags = type.flags;
+  const symbolName = type.aliasSymbol?.getName() ?? type.getSymbol?.()?.getName();
+  let text = symbolName ?? "complex";
+  if (depth < 4) {
+    try {
+      text = checker.typeToString(type, location, ts.TypeFormatFlags.NoTruncation);
+    } catch {
+      // Some deeply recursive structural types cannot be safely rendered as text.
+    }
+  }
   const base = { text };
+  if (depth >= 4 && (flags & (ts.TypeFlags.Object | ts.TypeFlags.Union | ts.TypeFlags.Intersection)) !== 0) {
+    const kind = (flags & ts.TypeFlags.Union) !== 0 ? "union"
+      : (flags & ts.TypeFlags.Intersection) !== 0 ? "intersection" : "object";
+    return { ...base, kind, truncated: true };
+  }
   if (flags & ts.TypeFlags.Any) return { ...base, kind: "any" };
   if (flags & ts.TypeFlags.Unknown) return { ...base, kind: "unknown" };
   if (flags & ts.TypeFlags.Never) return { ...base, kind: "never" };
@@ -292,7 +305,7 @@ function uiTypeShape(type, location, depth = 0, ancestors = new Set()) {
     return { ...base, kind: "array", element: uiTypeShape(checker.getTypeArguments(type)[0], location, depth + 1, ancestors) };
   }
   if ((flags & ts.TypeFlags.Object) !== 0) {
-    if (depth >= 6 || ancestors.has(type)) return { ...base, kind: "object", recursive: true };
+    if (ancestors.has(type)) return { ...base, kind: "object", recursive: true };
     const next = new Set(ancestors);
     next.add(type);
     const properties = checker.getPropertiesOfType(type).map((property) => {
