@@ -67,7 +67,8 @@
       "When lowerTail is false, the upper-tail probability P(X > q) is returned.",
       "When logP is true, the requested tail probability is returned on the natural-log scale.",
       "Negative df produces NaN. The support is non-negative; finite negative q has lower-tail probability zero and upper-tail probability one for valid parameters. Positive infinity reaches the corresponding probability endpoint.",
-      "Noncentral parameters outside the finite non-negative domain produce NaN."
+      "Noncentral parameters outside the finite non-negative domain produce NaN.",
+      "For df = 0 and ncp > 0, there is a point mass exp(−ncp/2) at zero; at q = 0 the lower-tail probability equals this mass and the upper-tail probability is its complement. For df = 0 and ncp = 0, the central distribution is degenerate at zero."
     ],
     "statisticalNotes": [
       "The function is vectorized: scalar input returns a scalar; number[] input returns a number[]; Float64Array input returns a Float64Array of the same length.",
