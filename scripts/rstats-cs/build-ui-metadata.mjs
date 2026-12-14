@@ -382,6 +382,7 @@ const summary = {
 };
 const output = {
   formatVersion: "0.1.0",
+  package: inventory.package,
   generatedFrom: [
     "spec/rstats-cs/generated/public-api-inventory.json",
     "spec/rstats-cs/catalog.json",
