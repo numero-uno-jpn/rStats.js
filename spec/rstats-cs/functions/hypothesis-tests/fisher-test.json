@@ -228,7 +228,10 @@
         "options": [
           "two.sided",
           "less",
-          "greater"
+          "greater",
+          "two",
+          "l",
+          "g"
         ],
         "order": 2
       },
