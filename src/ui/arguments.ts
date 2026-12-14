@@ -41,14 +41,16 @@ function mergeNestedValues(
   values: Readonly<Record<string, unknown>>,
   parameterName: string,
   directValue: unknown,
-): Record<string, unknown> {
+): unknown {
+  const prefix = parameterName + ".";
+  const nestedEntries = Object.entries(values).filter(([key]) => key.startsWith(prefix));
+  if (nestedEntries.length === 0) return directValue;
   const result: Record<string, unknown> =
     directValue !== null && typeof directValue === "object" && !Array.isArray(directValue)
       ? { ...(directValue as Record<string, unknown>) }
       : {};
-  const prefix = parameterName + ".";
-  for (const [key, value] of Object.entries(values)) {
-    if (key.startsWith(prefix)) setPath(result, key.slice(prefix.length), value);
+  for (const [key, value] of nestedEntries) {
+    setPath(result, key.slice(prefix.length), value);
   }
   return result;
 }
@@ -89,7 +91,7 @@ function matchesShape(shape: UiTypeShape, value: unknown): boolean {
       return (shape.members ?? []).every((member) => matchesShape(member, value));
     case "any":
     case "unknown":
-    case "never":
+    case "never": return false;
     case "opaque":
     case "other":
     default:
@@ -104,7 +106,7 @@ function validateParameter(
   errors: UiInputError[],
 ): void {
   if (!present) {
-    if (parameter.required && !parameter.shape.allowsUndefined &&
+    if (parameter.required && !parameter.rest && !parameter.shape.allowsUndefined &&
         !Object.hasOwn(parameter, "defaultValue")) {
       errors.push({
         path: parameter.name,
@@ -135,9 +137,11 @@ export function buildFunctionArguments(
     const directPresent = hasPath(values, parameter.name);
     let present = directPresent;
     let value = getPath(values, parameter.name);
-    if (parameter.name === "options") {
+    const hasNestedControls = definition.controls.some((control) =>
+      control.path.startsWith(parameter.name + "."));
+    if (hasNestedControls) {
       value = mergeNestedValues(values, parameter.name, directPresent ? value : undefined);
-      present = Object.keys(value as Record<string, unknown>).length > 0 || directPresent;
+      present = directPresent || Object.keys(values).some((key) => key.startsWith(parameter.name + "."));
     }
     if (parameter.rest && present && !Array.isArray(value)) {
       errors.push({
@@ -147,18 +151,15 @@ export function buildFunctionArguments(
       });
       continue;
     }
-    if (present && parameter.name === "options" && value && typeof value === "object") {
-      const optionObject = value as Record<string, unknown>;
-      for (const [key, optionValue] of Object.entries(optionObject)) {
-        const control = controls.get("options." + key);
-        if (control?.acceptedValues &&
-            !control.acceptedValues.some((item) => Object.is(item, optionValue))) {
-          errors.push({
-            path: "options." + key,
-            code: "choice",
-            message: "Choose one of the supported values for " + key + ".",
-          });
-        }
+    for (const control of definition.controls) {
+      if (!control.acceptedValues || !hasPath(values, control.path)) continue;
+      const controlValue = getPath(values, control.path);
+      if (!control.acceptedValues.some((item) => Object.is(item, controlValue))) {
+        errors.push({
+          path: control.path,
+          code: "choice",
+          message: "Choose one of the supported values for " + control.path + ".",
+        });
       }
     }
     validateParameter(parameter, value, present, errors);
