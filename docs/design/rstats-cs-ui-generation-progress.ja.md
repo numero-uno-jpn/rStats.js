@@ -372,3 +372,6 @@ UI metadata manifest に、関数、overload、parameter、再帰型構造、con
 - UI workflow `49303881205` completed successfully, including typecheck, 19 UI tests, metadata generation + validation, gap report, npm pack dry-run, and generated UI sample bundle build.
 - Inventory workflow `49303880993` now passes public inventory generation, contract validation, all JSON Schema validation, export mapping, TypeScript API checks, and expression validation. Its only remaining failure is the explicit coverage gate: 843 of 931 distinct callable symbols have no detailed rStats-CS function contract (88 are covered). This is expected under the UI generation plan's non-goal of manually writing contracts for all 923 UI metadata functions.
 - Sample bundle was initially built successfully with full manifest bundled; an optimization now loads the JSON manifest at runtime instead. A fresh workflow run for that optimized version is in progress.
+
+
+- sample app build command に `tsc --noEmit` を追加し、esbuild の transpile 成功だけでなく sample TypeScript の型整合も確認するようにした（commit `5a38692`）。
