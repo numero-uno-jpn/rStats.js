@@ -6,8 +6,9 @@
 - `tTest`: アプリ側の `data-frame-picker` adapter で DataFrame を選択
 - `princomp`: アプリ側の `matrix-picker` adapter で数値行列を入力
 - `princompPredict`: `model-result-picker` adapter で直前に作成した PCA fit を選び、別の数値行列を渡す
+- `record-input`: JSON-compatible object を検査して渡す再利用可能な adapter helper も含む
 
-matrix adapter は JSON を解析し、空行列・不揃いの行・非数値・非有限値を拒否してから数値行列を渡します。vector-or-matrix adapter は有限な数値ベクトルも受け付け、API が許す両方の形を保持します。model-result adapter も UI 用 ID ではなく、選択した `PrincompResult` オブジェクト本体を渡します。
+matrix adapter は JSON を解析し、空行列・不揃いの行・非数値・非有限値を拒否してから数値行列を渡します。record adapter は JSON object のみを受け付け、null / 配列 / scalar を拒否します。vector-or-matrix adapter は有限な数値ベクトルも受け付け、API が許す両方の形を保持します。model-result adapter も UI 用 ID ではなく、選択した `PrincompResult` オブジェクト本体を渡します。
 
 ## 起動方法
 
