@@ -1,3 +1,4 @@
+import { getVisibleUiControls } from "./resolve.js";
 import type {
   BuildArgumentsResult,
   ResolvedUiDefinition,
@@ -59,7 +60,13 @@ function isTypedArray(value: unknown): value is ArrayBufferView {
   return ArrayBuffer.isView(value) && !(value instanceof DataView);
 }
 
-function matchesShape(shape: UiTypeShape, value: unknown): boolean {
+function matchesShape(
+  shape: UiTypeShape,
+  value: unknown,
+  path: string,
+  hiddenPaths: ReadonlySet<string>,
+): boolean {
+  if (hiddenPaths.has(path)) return true;
   if (value === undefined) return shape.allowsUndefined === true || shape.kind === "undefined";
   if (shape.acceptedValues && !shape.acceptedValues.some((item) => Object.is(item, value))) return false;
   switch (shape.kind) {
@@ -72,7 +79,8 @@ function matchesShape(shape: UiTypeShape, value: unknown): boolean {
     case "array": {
       if (!Array.isArray(value) && !(shape.typedArray && isTypedArray(value))) return false;
       if (!shape.element) return true;
-      return Array.from(value as ArrayLike<unknown>).every((item) => matchesShape(shape.element!, item));
+      return Array.from(value as ArrayLike<unknown>).every((item, index) =>
+        matchesShape(shape.element!, item, path + "[" + index + "]", hiddenPaths));
     }
     case "tuple":
       return Array.isArray(value) && value.length === (shape.elements?.length ?? 0) &&
@@ -81,15 +89,17 @@ function matchesShape(shape: UiTypeShape, value: unknown): boolean {
       if (value === null || typeof value !== "object" || Array.isArray(value)) return false;
       return (shape.properties ?? []).every((property) => {
         const present = Object.hasOwn(value, property.name);
+        const propertyPath = path ? path + "." + property.name : property.name;
+        if (hiddenPaths.has(propertyPath)) return true;
         if (!present) return property.optional || Object.hasOwn(property, "defaultValue") ||
           Object.hasOwn(property, "documentedDefaultValue");
-        return matchesShape(property.type, (value as Record<string, unknown>)[property.name]);
+        return matchesShape(property.type, (value as Record<string, unknown>)[property.name], propertyPath, hiddenPaths);
       });
     }
     case "union":
-      return (shape.variants ?? []).some((variant) => matchesShape(variant, value));
+      return (shape.variants ?? []).some((variant) => matchesShape(variant, value, path, hiddenPaths));
     case "intersection":
-      return (shape.members ?? []).every((member) => matchesShape(member, value));
+      return (shape.members ?? []).every((member) => matchesShape(member, value, path, hiddenPaths));
     case "any":
     case "unknown":
     case "never": return false;
@@ -104,8 +114,11 @@ function validateParameter(
   parameter: UiParameterMetadata,
   value: unknown,
   present: boolean,
+  visible: boolean,
+  hiddenPaths: ReadonlySet<string>,
   errors: UiInputError[],
 ): void {
+  if (!visible) return;
   if (!present) {
     if (parameter.required && !parameter.rest && !parameter.shape.allowsUndefined &&
         !Object.hasOwn(parameter, "defaultValue")) {
@@ -117,7 +130,7 @@ function validateParameter(
     }
     return;
   }
-  if (!matchesShape(parameter.shape, value)) {
+  if (!matchesShape(parameter.shape, value, parameter.name, hiddenPaths)) {
     errors.push({
       path: parameter.name,
       code: "type",
@@ -126,15 +139,59 @@ function validateParameter(
   }
 }
 
+
+function omitPath(target: Record<string, unknown>, path: string): void {
+  if (Object.hasOwn(target, path)) {
+    delete target[path];
+    return;
+  }
+  const parts = path.split(".");
+  let current = target;
+  for (const part of parts.slice(0, -1)) {
+    const next = current[part];
+    if (next === null || typeof next !== "object" || Array.isArray(next)) return;
+    const clone = { ...(next as Record<string, unknown>) };
+    current[part] = clone;
+    current = clone;
+  }
+  delete current[parts.at(-1)!];
+}
+
+function valuesWithoutHiddenControls(
+  definition: ResolvedUiDefinition,
+  values: Readonly<Record<string, unknown>>,
+): { values: Record<string, unknown>; hiddenPaths: Set<string>; visiblePaths: Set<string> } {
+  const visibleControls = getVisibleUiControls(definition, values);
+  const visiblePaths = new Set(visibleControls.map((control) => control.path));
+  const groups = new Set(definition.controls.filter((control) => control.widget === "group").map((control) => control.path));
+  const hiddenPaths = new Set<string>();
+  for (const control of definition.controls) {
+    let visible = visiblePaths.has(control.path);
+    const parts = control.path.split(".");
+    while (visible && parts.length > 1) {
+      parts.pop();
+      const parent = parts.join(".");
+      if (groups.has(parent) && !visiblePaths.has(parent)) visible = false;
+    }
+    if (!visible) hiddenPaths.add(control.path);
+  }
+  const result = { ...values };
+  for (const path of hiddenPaths) omitPath(result, path);
+  return { values: result, hiddenPaths, visiblePaths };
+}
+
 export function buildFunctionArguments(
   definition: ResolvedUiDefinition,
   values: Readonly<Record<string, unknown>>,
 ): BuildArgumentsResult {
   const errors: UiInputError[] = [];
+  const filtered = valuesWithoutHiddenControls(definition, values);
+  const effectiveValues = filtered.values;
   const ordered: Array<{ position: number; present: boolean; value: unknown; rest: boolean }> = [];
   for (const control of definition.controls) {
     if (control.widget === "group" || !control.required ||
-        Object.hasOwn(control, "defaultValue") || hasPath(values, control.path)) continue;
+        !filtered.visiblePaths.has(control.path) ||
+        Object.hasOwn(control, "defaultValue") || hasPath(effectiveValues, control.path)) continue;
     if (control.path.includes(".")) {
       errors.push({
         path: control.path,
@@ -145,14 +202,16 @@ export function buildFunctionArguments(
   }
 
   for (const parameter of [...definition.parameters].sort((a, b) => a.position - b.position)) {
-    const directPresent = hasPath(values, parameter.name);
+    const directPresent = hasPath(effectiveValues, parameter.name);
     let present = directPresent;
-    let value = getPath(values, parameter.name);
+    let value = getPath(effectiveValues, parameter.name);
+    const rootControl = definition.controls.find((control) => control.path === parameter.name);
+    const parameterVisible = !rootControl || filtered.visiblePaths.has(parameter.name);
     const hasNestedControls = definition.controls.some((control) =>
       control.path.startsWith(parameter.name + "."));
     if (hasNestedControls) {
-      value = mergeNestedValues(values, parameter.name, directPresent ? value : undefined);
-      present = directPresent || Object.keys(values).some((key) => key.startsWith(parameter.name + "."));
+      value = mergeNestedValues(effectiveValues, parameter.name, directPresent ? value : undefined);
+      present = directPresent || Object.keys(effectiveValues).some((key) => key.startsWith(parameter.name + "."));
     }
     if (parameter.rest && present && !Array.isArray(value)) {
       errors.push({
@@ -163,8 +222,9 @@ export function buildFunctionArguments(
       continue;
     }
     for (const control of definition.controls) {
-      if (!control.acceptedValues || !hasPath(values, control.path)) continue;
-      const controlValue = getPath(values, control.path);
+      if (!control.acceptedValues || !filtered.visiblePaths.has(control.path) ||
+          !hasPath(effectiveValues, control.path)) continue;
+      const controlValue = getPath(effectiveValues, control.path);
       if (!control.acceptedValues.some((item) => Object.is(item, controlValue))) {
         errors.push({
           path: control.path,
@@ -173,7 +233,7 @@ export function buildFunctionArguments(
         });
       }
     }
-    validateParameter(parameter, value, present, errors);
+    validateParameter(parameter, value, present, parameterVisible, filtered.hiddenPaths, errors);
     ordered.push({ position: parameter.position, present, value, rest: parameter.rest });
   }
 
