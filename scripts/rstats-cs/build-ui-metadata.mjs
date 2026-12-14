@@ -57,6 +57,9 @@ function classifyUiRole(areas) {
   return "unclassified";
 }
 
+const UI_ROLES = new Set(["analysis", "support", "developer", "unclassified"]);
+const functionRoleOverrides = uiPresets.functionRoles ?? {};
+
 function isColumnRecordValue(value) {
   if (!value) return false;
   if (value.kind === "array") return true;
@@ -227,6 +230,16 @@ for (const item of inventory.exports.filter((entry) => entry.kind === "function"
   unique.set(key, row);
 }
 
+const knownFunctionIds = new Set([...unique.values()].map((item) => item.id));
+for (const [functionId, role] of Object.entries(functionRoleOverrides)) {
+  if (!knownFunctionIds.has(functionId)) {
+    throw new Error("UI role override references an unknown function ID: " + functionId);
+  }
+  if (!UI_ROLES.has(role)) {
+    throw new Error("Invalid UI role override for " + functionId + ": " + role);
+  }
+}
+
 const functions = [...unique.values()].sort((a, b) =>
   a.name.localeCompare(b.name) || String(a.symbol).localeCompare(String(b.symbol)),
 ).map((item) => {
@@ -265,7 +278,7 @@ const functions = [...unique.values()].sort((a, b) =>
     apiIds: item.apiIds.sort(),
     subpaths: item.subpaths.sort(),
     areas: item.areas.sort(),
-    uiRole: classifyUiRole(item.areas),
+    uiRole: functionRoleOverrides[item.id] ?? classifyUiRole(item.areas),
     declaration: item.declarations[0] ?? null,
     description: item.description,
     documentationTags: item.documentationTags,
