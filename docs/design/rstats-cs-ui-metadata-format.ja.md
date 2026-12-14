@@ -48,7 +48,7 @@ TypeScript の `undefined` union は `allowsUndefined` として保持する。�
 
 object options は group として展開し、nested property を個別 control にする。その他の object input は object editor や専用 adapter の候補として保持する。
 
-control には widget、label、help、required、order、default、acceptedValues、visibleWhen / enabledWhen 等を保持できる。既存 UI hint があればそれを優先する。
+control には widget、label、help、required、order、default、acceptedValues、visibleWhen / enabledWhen 等を保持できる。既存 UI hint があればそれを優先する。条件で非表示になった control は、引数組立て時にも値を除外し、前回入力値が残っていても呼び出しに混入しない。
 
 ## 情報の優先順位
 
