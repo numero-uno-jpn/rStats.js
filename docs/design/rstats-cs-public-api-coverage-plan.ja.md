@@ -214,15 +214,15 @@ rStats.js の公開 API 全体について、公開面の取りこぼしがな�
 ### 実装したもの
 - Phase 0: package version 1.44.3、18 entry points、export map、root entry の範囲を静的に確認し、`docs/design/rstats-cs-public-api-inventory.ja.md` に基準を記録した。
 - Phase 1: `scripts/rstats-cs/build-api-inventory.mjs` を追加。全 export 条件を走査し、Compiler API により公開名、alias 解決、declaration kind、value/type export、call signatures、class constructor / direct public members を JSON 化する。
-- Phase 2: inventory に entry point 別 export path、symbol key、overload signature、引数位置・optional・型文字列を保持する処理を追加した。
-- Phase 3: `scripts/rstats-cs/report-public-api-coverage.mjs` を追加。function contract を implementation source + symbol で厳密照合し、overload 数を比較する。non-function exports と orphan contracts を独立した gap として列挙する。
+- Phase 2: inventory に entry point 別 export path、symbol key、overload signature、generic parameter、rest / optional、型文字列を保持。type/interface の union / intersection、array / tuple、properties、index signature 等の形状と、function signature / public type 間の参照依存 graph も抽出する。
+- Phase 3: `scripts/rstats-cs/report-public-api-coverage.mjs` を追加。function contract を implementation source + symbol + public export name で厳密照合し、overload 数を比較する。non-function exports と orphan contracts を独立した gap として列挙し、型 export を function signature support / other public type dependency / standalone に分類する。
 - `npm run spec:inventory` と `npm run spec:coverage` を package scripts に追加し、README に使い方と status の意味を追記した。
 - 専用 GitHub Actions workflow `.github/workflows/public-api-inventory.yml` を追加し、inventory / coverage report を artifact として出力する構成にした。
 
 ### 未完了・実行待ち
 - 初回 workflow 実行では TypeScript 7.0.2 は JavaScript Compiler API 自体を同梱しないため、`ts.sys` だけでなく `ScriptTarget` / `createProgram` も取得できず停止した。これは TypeScript 7.0 の仕様である。Microsoft が提供する `@typescript/typescript6` 互換パッケージを開発依存に追加し、inventory / export checker は同パッケージの TypeScript 6 API を使うように変更した。明示的 CompilerHost は維持し、`ts.sys` に依存しない。
-- workflow run 49205235552 および 49205552772 は修正中の後続 push で cancel。TypeScript 6 API 依存を導入した最新 run 49205723619 は進行中。最終結果と artifact は未取得。
-- そのため、export 総数、callable export 数、既存50契約の一致数、未収録関数数、non-function gap 数はまだ確定していない。
-- TypeScript の型文字列は診断用であり、統計仕様の言語中立な定義ではない。引数・戻り値の厳密な意味対応は別途必要。
+- workflow run 49206193033 で `npm ci`、inventory 作成、coverage report 作成、artifact upload が成功した。coverage gate は gap が残るため意図どおり失敗した。artifact から 18 entry points / 3,265 export paths / 2,026 distinct symbols を確認した。
+- 初回集計: callable function export paths 1,500 / distinct functions 923。既存50 contract はすべて一致し、uncovered distinct functions 873（path entries 1,400）、orphan contracts 0。non-function type exports は1,765 paths / 1,103 distinct symbols。
+- type export 1,002件が function signatures から参照され、2件は他の public type のみから参照、99件は standalone。TypeScript の型文字列・抽出 property shape は診断用であり、統計仕様の言語中立な定義ではない。common-types registry / function contract との意味対応は別途必要。
 - class の継承メンバー、namespace 配下の再帰的な member tree、runtime export parity は現行 inventory の対象外として明示した。必要性を確認後に拡張する。
-- Phase 4 の backlog は実生成した coverage report をレビューしてから確定する。したがって Phase 0 は静的基準確認済み、Phase 1〜3 は実装済み・CI 実行中、Phase 4 は未完了とする。
+- Phase 4 の初回 gap analysis は `docs/design/rstats-cs-public-api-gap-analysis.ja.md` に記録済み。873関数の未収録 backlog を area 別に分類した。型依存の分類も追加したが、type contract mapping と runtime export parity は継続課題。Phase 0〜4 は初回 inventory / gap analysis まで実施済み。Phase 5〜7 は未完了。
