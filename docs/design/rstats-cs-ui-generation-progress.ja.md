@@ -651,3 +651,11 @@ No changes were made to `main`; no merge or pull request was created. Stop point
 - 静的レビュー中に placeholder regex のエスケープが二重になっていたことを検出し、`{name}` および ICU placeholder 検出の正規表現を修正。区切り文字も NUL に統一した。
 - commits: `b574c2a` choice identity guard、`8e110ea` boundary tests、`4928239` regex correction。
 - 実行検証は引き続き省略。TypeScript compile / Vitest / schema validation / metadata generation / CI / browser interaction は未実施。今回追加した test は未実行であり、成功扱いにしない。
+
+## 2026-12-15 — matrix adapter default boundary hardening
+
+- `matrixInputAdapter` は描画時の初期値を有限・非空・矩形の数値ベクトル / 行列として検査し、不正な state が textarea にそのまま表示される状態を防ぐ。matrix-only adapter では数値ベクトルを許可しない。
+- `createAnalysisMatrixAdapters` は factory 作成時に default matrix の存在、登録済み control path との一致、default matrix の形状・有限性を検査する。未知 path や未使用の typo default を早期に拒否し、既存の function/path 照合も維持する。
+- sample README に default / path の境界検査を追記。計算関数・既存 API・package exports は変更していない。
+- commits: `add3c4a` adapter validation、`7e0c372` sample documentation。
+- 実行検証は省略。TypeScript compile / Vitest / metadata generation / schema validation / CI / browser interaction は未実施。
