@@ -75,7 +75,7 @@
       "When log is true, the natural logarithm of the density is returned.",
       "Scalar input returns a scalar. number[] input returns a number[] and Float64Array input returns a Float64Array of the same length.",
       "Omitting ncp selects the central F distribution; supplying ncp selects the noncentral F distribution.",
-      "The defaults are lowerTail = true, logP = false, and log = false."
+      "The log option defaults to false."
     ],
     "statisticalNotes": [
       "For continuous distributions, density is not probability mass at a single point."
