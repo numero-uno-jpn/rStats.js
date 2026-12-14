@@ -3,6 +3,10 @@ import {
   createModelResultRegistry,
   EMMEANS_MODEL_RESULT_KINDS,
 } from "../examples/ui-generated-app/model-registry.js";
+import {
+  namesTransformAdapter,
+  timeOperationRegistryAdapter,
+} from "../examples/ui-generated-app/record-adapters.js";
 
 
 describe("sample UI record registry adapters", () => {
