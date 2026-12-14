@@ -69,14 +69,15 @@ function readContextValue(name: string, context: UiConditionContext): unknown {
   if (context.values) {
     if (Object.hasOwn(context.values, name)) return context.values[name];
     let current: unknown = context.values;
+    let found = true;
     for (const part of name.split(".")) {
       if (current === null || typeof current !== "object" || !Object.hasOwn(current, part)) {
-        current = undefined;
+        found = false;
         break;
       }
       current = (current as Record<string, unknown>)[part];
     }
-    if (current !== undefined) return current;
+    if (found) return current;
   }
   if (context.literals?.includes(name)) return name;
   throw new ReferenceError("Unknown UI condition identifier: " + name);
@@ -150,12 +151,18 @@ export function evaluateUiCondition(
   }
   function conjunction(): unknown {
     let value = negation();
-    while (matchOperator("and")) value = Boolean(value) && Boolean(negation());
+    while (matchOperator("and")) {
+      const right = negation();
+      value = Boolean(value) && Boolean(right);
+    }
     return value;
   }
   function disjunction(): unknown {
     let value = conjunction();
-    while (matchOperator("or")) value = Boolean(value) || Boolean(conjunction());
+    while (matchOperator("or")) {
+      const right = conjunction();
+      value = Boolean(value) || Boolean(right);
+    }
     return value;
   }
   const result = disjunction();
