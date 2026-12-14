@@ -88,6 +88,18 @@ export function createModelResultRegistry(): ModelResultRegistry {
 export const LM_CONSUMER_MODEL_KINDS = {
   confint: ["lm"],
   predict: ["lm"],
+  lmCooksDistance: ["lm"],
+  lmCovratio: ["lm"],
+  lmDfbeta: ["lm"],
+  lmDfbetas: ["lm"],
+  lmDffits: ["lm"],
+  lmDiagnosticsData: ["lm"],
+  lmHatvalues: ["lm"],
+  lmInfluence: ["lm"],
+  lmInfluenceMeasures: ["lm"],
+  lmRstandard: ["lm"],
+  lmRstudent: ["lm"],
+  predictionBandData: ["lm"],
 } as const;
 
 
@@ -99,6 +111,16 @@ export const GLM_CONSUMER_MODEL_KINDS = {
   glmRstandard: ["glm"],
   glmCooksDistance: ["glm"],
   glmPredict: ["glm"],
+  glmCovratio: ["glm"],
+  glmDfbeta: ["glm"],
+  glmDfbetas: ["glm"],
+  glmDffits: ["glm"],
+  glmInfluence: ["glm"],
+  glmInfluenceMeasures: ["glm"],
+  glmRstudent: ["glm"],
+  thetaMd: ["glm"],
+  thetaMl: ["glm"],
+  thetaMm: ["glm"],
 } as const;
 
 
