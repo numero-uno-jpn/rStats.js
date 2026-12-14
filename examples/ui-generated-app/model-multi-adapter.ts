@@ -29,6 +29,7 @@ export function createModelResultMultiPickerAdapter<T>(
     select.multiple = true;
     select.size = Math.min(Math.max(available.length, 2), 8);
     select.disabled = disabled;
+    select.required = control.required;
     select.setAttribute("aria-label", control.label);
     select.title = "Select at least " + minimumSelection + " fitted results.";
 
