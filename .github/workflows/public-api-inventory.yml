@@ -34,7 +34,7 @@ jobs:
         id: coverage
         continue-on-error: true
         run: npm run spec:coverage
-      - name: Validate all current rStats-CS contracts
+      - name: Validate all public rStats-CS contracts
         id: validation
         continue-on-error: true
         run: npm run spec:validate
