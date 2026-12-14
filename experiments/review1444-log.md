@@ -70,3 +70,25 @@ n3|3 は決めた違い (3 3 3) に書き換え、D1219 の文を新しい挙動
   checkOptions のエラーなので、同じ答えは試験の写し方が null を落とした印)、1 組ずつ確かめた組は理由つきで NULL_DECIDED に
   (上の 5 組と epi.sssupb・epi.sssupc の sidedTest、ほかの関数で null を許す名前の 15 組)。流し直して所見 0 (66 ファイル)。
 - 範囲の外として残す: predict.naiveBayes の eps・threshold が NaN のとき黙って比べない (null でなく NaN の選択肢の扱い)。
+
+### timeseries2 の浅い型 (1.44.3) の 12 件の判定の点検
+12 件とも「確認されず」。根拠は出力そのもの: H2 (tsFilter の向き) は R の filter(1:10, c(1,2,3), sides = 2) が NA 10 16 … 52 NA で
+rStats.js と同じ、H4 (tsdiag の標準化) は sigma2 で割っている、G8 (cpgram の帯) は帯の線の上、H1 は R も同じ値、G3・G7 は R の
+nsdiffs と同じ答え。決め手を欠くのは G1 (選んだ次数が maxlag と同じで差が出ない入力)、G4 (tsdiag の fitdf: R の tsdiag は
+図だけで p 値を返さない)、G6 (R の呼び出しが引数の誤りで失敗)。深い型 (timeseries2a) の結果と合わせて扱う。
+
+### 深い型 (2026-12-14)
+- special1a・1c: 所見 0。special1c の浅い型も所見 0。special1b (gamma・igam・beta・dd) は effort "low" でも出力の上限に
+  達して失敗 → さらに special1b1 (gamma・incomplete gamma) と special1b2 (beta・dd) に分けた。
+- timeseries2a: G1 (tsdiag の fitdf が ARIMA の次数でない、GLM は「確認」) は偽の警報。1.32.0 で R の図の数と照合済み
+  (ts132-log.md 8: lh の arima(1,0,0) で fitdf 0 の p 値 0.3326 …、fitdf 1 なら lag 1 で 0)。H1 (structTS の既定の type) は
+  GLM も取り下げ。
+- timeseries2b:
+  - G1 (supsmu の重みつきの経路に x の尺度の正規化がない): **本物**。R は重みの有無で同じ (probe4.R: 普通の x で 1.2 2.2 …、
+    1e300 ではどちらも 2.5)。rStats.js は重みなしだけ x を移して割っており、単位の重みで答えが変わった (1 2 3 4 対 2.5)。
+    supsmuGeneral にも同じ正規化を入れた (周期的な x は [0, 1] なのでそのまま)。
+  - H1 (cpgram の点の数の規則): R と同じ規則 (1.32.0 で 21 の長さで照合) だが、R の規則は n ≡ 3 (mod 4) で Fourier 周波数を
+    落とし n ≡ 0 (mod 4) で Nyquist を残す。**ユーザーの決定 (2026-12-14): 正しい規則** (n が偶数のとき Nyquist だけを除く)。
+    D1472 (r-bug suspected)、ts132spectrum.test.ts と fuzz1351-timeseries-spec の既知の違い、手引き 10 章 (lh: crit 0.269 →
+    0.275、距離 0.447 → 0.436、oracle/guide10.R も同じ規則に) と TSDoc・日本語の訳を直した。
+- 試験: test/review1444.test.ts に supsmu・cpgram (修正前のコードで落ちる)。

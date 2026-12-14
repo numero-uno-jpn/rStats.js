@@ -19,7 +19,7 @@ within them the areas of rStats.js (an entry about several areas stands in its f
 "Related", with the R packages compared and, for the errors of R, the verdict and the reports). Rows that compare
 values give R's value, the true value where it was computed, and rStats.js's.
 
-- [Where R is in error](#r-bug) (117)
+- [Where R is in error](#r-bug) (118)
 - [Where R fails and rStats.js returns a value](#r-fails) (389)
 - [Where R is inaccurate and rStats.js is closer to the truth](#r-inaccurate) (223)
 - [Deliberate differences](#design-choice) (626)
@@ -251,6 +251,7 @@ R (or the package) computes a wrong result or uses a wrong formula; rStats.js co
 | D1252 | 1.35.1 | invBoxCox's bias adjustment where lambda·z + 1 < 0 | (`invBoxCox`, 1.35.1): rStats.js's b (1 + fvar (1 − lambda) / (2 (lambda z + 1)²)) is the Taylor adjustment of the sign-preserving inverse; R divides by b^(2 lambda), whose sign is wrong for an odd 2 lambda and NaN for a fractional one (lambda 1.5, z = −3: R −2.3287, rStats.js −2.2817, unadjusted −2.3052). | error of R: suspected |
 | D1441 | 1.35.1 | fft of data with a missing value | (`fft`, 1.43.0): R's `fft` gives finite values at some frequencies (two of 48, -7.524) and NA at the others, although every coefficient of the discrete Fourier transform depends on every value; rStats.js returns NaN for all. experiments/fuzz1351-na-ts.R (1.43.0). | R: base R; error of R: suspected |
 | D1442 | 1.35.1 | dm.test with a missing error at an end | (`dmTest`, 1.43.0): forecast's `dm.test` leaves the missing difference out of the autocovariances but uses the length that includes it (n) to divide their sum and in the small-sample correction, so that its statistic is sqrt(k / (k - 1)) times that of the k observed differences (4.98 for 4.93 with k = 47); rStats.js uses the observed ones, as D0807 for meanf. experiments/fuzz1351-na-ts.R (1.43.0). | R: forecast; error of R: confirmed |
+| D1472 | 1.44.4 | cpgram's ordinates | (`cpgram`, 1.44.4): R's plot drops the last periodogram ordinate when the number of ordinates (n %/% 2 + 1) is even. For n = 3 (mod 4) that drops a Fourier frequency ((n - 1) / 2n, e.g. 3/7 for n = 7), and for n = 0 (mod 4) it keeps the Nyquist frequency (e.g. 4/8 for n = 8); the band's m (the points kept less one) follows. rStats.js leaves out the Nyquist ordinate when n is even and keeps every Fourier frequency when n is odd (the user's decision of 2026-12-14; before 1.44.4 it followed R). The two agree for n = 1, 2 (mod 4). For lh (n = 48): R 25 points, m = 24, crit 0.269; rStats.js 24 points, m = 23, crit 0.275. | R: base R; error of R: suspected |
 
 <a id="r-bug-smoothing"></a>
 

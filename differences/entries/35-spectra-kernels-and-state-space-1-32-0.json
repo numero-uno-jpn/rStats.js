@@ -356,6 +356,56 @@
       ]
     },
     {
+      "id": "D1472",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Spectra, kernels and state-space models (1.32.0)"
+        ],
+        "ja": [
+          "スペクトル・核・状態空間モデル (1.32.0)"
+        ]
+      },
+      "version": "1.44.4",
+      "text": {
+        "en": "- **cpgram's ordinates** (`cpgram`, 1.44.4): R's plot drops the last periodogram ordinate when the number of ordinates (n %/% 2 + 1) is even. For n = 3 (mod 4) that drops a Fourier frequency ((n - 1) / 2n, e.g. 3/7 for n = 7), and for n = 0 (mod 4) it keeps the Nyquist frequency (e.g. 4/8 for n = 8); the band's m (the points kept less one) follows. rStats.js leaves out the Nyquist ordinate when n is even and keeps every Fourier frequency when n is odd (the user's decision of 2026-12-14; before 1.44.4 it followed R). The two agree for n = 1, 2 (mod 4). For lh (n = 48): R 25 points, m = 24, crit 0.269; rStats.js 24 points, m = 23, crit 0.275.",
+        "ja": "- **cpgram の点の数** (`cpgram`, 1.44.4): R の図は、ピリオドグラムの点の数 (n %/% 2 + 1) が偶数のとき最後の点を落とします。n ≡ 3 (mod 4) では Fourier 周波数が 1 つ落ち ((n - 1) / 2n、たとえば n = 7 の 3/7)、n ≡ 0 (mod 4) では Nyquist 周波数が残ります (たとえば n = 8 の 4/8)。帯の m (残した点の数 − 1) もそれに従います。rStats.js は n が偶数のとき Nyquist の点を除き、奇数のときすべての Fourier 周波数を残します (ユーザーの決定 2026-12-14。1.44.4 より前は R に合わせていた)。n ≡ 1, 2 (mod 4) では両者は同じです。lh (n = 48) では R が 25 点・m = 24・crit 0.269、rStats.js が 24 点・m = 23・crit 0.275 です。"
+      },
+      "functions": [
+        "cpgram",
+        "cpgram"
+      ],
+      "rFunctions": [
+        "cpgram"
+      ],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-bug",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "suspected",
+        "basis": "experiments/review1444-log.md"
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/ts132-log.md",
+        "experiments/review1443-glm-timeseries2b-deep.md"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-14"
+      },
+      "notes": "",
+      "tags": [
+        "area:time-series",
+        "pkg:base-r"
+      ]
+    },
+    {
       "id": "D0929",
       "kind": "item",
       "section": {

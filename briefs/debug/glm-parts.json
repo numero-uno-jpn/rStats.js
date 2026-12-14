@@ -319,6 +319,23 @@
     "src/timeseries/scale.ts",
     "src/timeseries/statsTs.ts"
    ]
+  },
+  "special1b1": {
+   "title": "special functions, 1 of 2, split for 1.44.4 (b1: gamma, incomplete gamma)",
+   "files": [
+    "src/special/gamma.ts",
+    "src/special/igam.ts",
+    "src/special/igamAsympCoeff.ts",
+    "src/special/igami.ts",
+    "src/special/lgammaDiff.ts"
+   ]
+  },
+  "special1b2": {
+   "title": "special functions, 1 of 2, split for 1.44.4 (b2: beta, double-double)",
+   "files": [
+    "src/special/beta.ts",
+    "src/special/dd.ts"
+   ]
   }
  }
 }

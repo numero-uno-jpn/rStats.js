@@ -51,12 +51,14 @@ spectrum, smoother than the periodogram.
 
 ```js
 const c = cpgram(lh);
-c.crit;   // 0.269: white noise stays within ±0.269 of the diagonal (95 %)
-// the largest distance of c.cum from the diagonal j / m: 0.447, so lh is not white noise
+c.crit;   // 0.275: white noise stays within ±0.275 of the diagonal (95 %)
+// the largest distance of c.cum from the diagonal j / m: 0.436, so lh is not white noise
 ```
 
 The cumulative periodogram of white noise rises along the diagonal; a series with more power at low frequencies (as the
-autocorrelated hormone level) rises faster and leaves the band.
+autocorrelated hormone level) rises faster and leaves the band. (rStats.js leaves out the Nyquist frequency of an even
+length and keeps every Fourier frequency of an odd one; R's plot keeps one point more or fewer for half of the lengths,
+for lh the Nyquist: m = 24 and a band of ±0.269. See docs/differences-from-r.md.)
 
 ## 3. ARMA processes
 

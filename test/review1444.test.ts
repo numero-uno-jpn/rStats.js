@@ -4,12 +4,12 @@
 import { describe, expect, it } from "vitest";
 import { ca, caSummary, naiveBayes, naiveBayesPredict } from "../src/entries/multivariate.js";
 import { constrOptim, nlminb } from "../src/entries/numerics.js";
-import { tukeySmooth } from "../src/entries/smoothing.js";
+import { supsmu, tukeySmooth } from "../src/entries/smoothing.js";
 import { setWarningHandler } from "../src/index.js";
 import { cohenES } from "../src/entries/tests.js";
 import { glm, glmResiduals } from "../src/entries/tests.js";
 import { seq, solve } from "../src/entries/linalg.js";
-import { ar, arima, predictAr, predictArima } from "../src/entries/timeseries.js";
+import { ar, arima, cpgram, predictAr, predictArima } from "../src/entries/timeseries.js";
 
 /** The warnings of a call (the handler put back afterwards) */
 function warningsOf(f: () => unknown): string[] {
@@ -128,5 +128,29 @@ describe("3: a null positional argument is R's NA, an error (it was the default 
     expect(() => predictAr(ar(x), N)).toThrow("'n.ahead' is NA");
     expect(() => predictArima(arima(x, { order: [1, 0, 0] }), N)).toThrow("'n.ahead' is NA");
     expect(() => solve([[2, 0], [0, 4]], N)).toThrow("'b' is null (R's NA)");
+  });
+});
+
+describe("GLM timeseries2b G1: supsmu with unit weights is supsmu without weights", () => {
+  it("at x near 1e300 (the weighted path lacked the scaling of x)", () => {
+    const x = [1e300, 1e300 + 1e297, 1e300 + 2e297, 1e300 + 3e297], y = [1, 2, 3, 4];
+    const a = supsmu(x, y, { span: 0.5 }).y, b = supsmu(x, y, { span: 0.5, wt: [1, 1, 1, 1] }).y;
+    for (let i = 0; i < 4; i++) expect(b[i]).toBeCloseTo(a[i]!, 10);
+    expect(b[0]).toBeCloseTo(1, 10);
+  });
+  it("at ordinary x (R: 1.2 2.2 3.2 3.8 5.2 6.2 7.6 9 both ways, experiments/hold1444/probe4.out)", () => {
+    const x = [1, 2, 3, 4, 5, 6, 7, 8], y = [2, 1, 4, 3, 6, 5, 8, 9];
+    const want = [1.2, 2.2, 3.2, 3.8, 5.2, 6.2, 7.6, 9];
+    for (const r of [supsmu(x, y, { span: 0.5 }).y, supsmu(x, y, { span: 0.5, wt: Array(8).fill(1) }).y]) r.forEach((v, i) => expect(v).toBeCloseTo(want[i]!, 12));
+  });
+});
+
+describe("GLM timeseries2b H1: cpgram keeps the Fourier frequencies, the Nyquist left out (D1472, the user's decision)", () => {
+  it("n = 7 keeps 3/7 and n = 8 leaves out 4/8 (R: the other way round)", () => {
+    expect(cpgram([1, 3, 2, 5, 4, 6, 5]).freq).toEqual([0, 1 / 7, 2 / 7, 3 / 7]);
+    expect(cpgram([1, 3, 2, 5, 4, 6, 5, 8]).freq).toEqual([0, 0.125, 0.25, 0.375]);
+    // n = 5 and n = 10 as R
+    expect(cpgram([1, 3, 2, 5, 4]).freq).toEqual([0, 0.2, 0.4]);
+    expect(cpgram([1, 3, 2, 5, 4, 6, 5, 8, 7, 9]).freq.length).toBe(5);
   });
 });
