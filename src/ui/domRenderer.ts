@@ -173,9 +173,19 @@ export function renderUiForm(
   form.addEventListener("submit", (event) => event.preventDefault());
   const groups = new Map<string, HTMLFieldSetElement>();
 
+  const groupPaths = new Set(definition.controls
+    .filter((control) => control.widget === "group")
+    .map((control) => control.path));
+
   for (const control of definition.controls) {
-    const disabled = !isUiControlEnabled(definition, control, values);
-    const isVisible = visible.has(control.path);
+    let isVisible = visible.has(control.path);
+    const pathParts = control.path.split(".");
+    while (isVisible && pathParts.length > 1) {
+      pathParts.pop();
+      const parentPath = pathParts.join(".");
+      if (groupPaths.has(parentPath) && !visible.has(parentPath)) isVisible = false;
+    }
+    const disabled = !isVisible || !isUiControlEnabled(definition, control, values);
     if (control.widget === "group") {
       const fieldset = document.createElement("fieldset");
       fieldset.hidden = !isVisible;
@@ -207,10 +217,16 @@ export function renderUiForm(
       (nextValue) => options.onChange(control.path, nextValue),
     );
     widget.id = id;
+    widget.setAttribute("aria-required", String(control.required && isVisible));
+    if ("required" in widget) {
+      (widget as HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement).required = control.required && isVisible;
+    }
     field.append(label, widget);
     if (control.help) {
       const help = document.createElement("small");
+      help.id = id + "-help";
       help.textContent = control.help;
+      widget.setAttribute("aria-describedby", help.id);
       field.append(help);
     }
     const parent = parentGroup(control.path, groups);
