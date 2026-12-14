@@ -91,3 +91,6 @@ The sample registry now exports separate allowlists derived from the public func
 - `JOINT_TESTS_OBJECT_KINDS`: fitted models, `emmprep`, and an existing `emmGrid`.
 
 The existing `EMMEANS_MODEL_RESULT_KINDS` export remains as a backward-compatible alias. Pass the allowlist for the actual consumer to the picker; do not expose every registered object to every emmeans-family function.
+
+
+The matrix adapter regression cases also exercise widget dispatch for all ten analysis-role matrix controls: the function-specific path selects its own default matrix, edited finite rectangular matrices reach `onChange`, and a path registered to another function is rejected. This test coverage is at the adapter boundary; the sample's actual statistical invocation examples remain `princomp` and `varimax`.
