@@ -1,7 +1,7 @@
 # 公開 API 仕様カバレッジ初回ギャップ分析
 
 基準 package: `@numero-uno-jpn/rstats@1.44.3`
-current rStats-CS catalog: 86 draft contracts（7 hypothesis / 60 distributions / 18 descriptive / 1 GLM）
+current rStats-CS catalog: 88 draft contracts（9 hypothesis / 60 distributions / 18 descriptive / 1 GLM）
 latest inventory workflow: run `49207418159`
 inventory commit: `08b72a291e92b7fb327e76a4243aba8a1a3ce099`
 調査日: 2026-12-14
@@ -17,19 +17,19 @@ inventory commit: `08b72a291e92b7fb327e76a4243aba8a1a3ce099`
 | distinct resolved symbols | 2,026 |
 | callable function export paths | 1,500 |
 | distinct callable function symbols | 923 |
-| function contract と実装 source/symbol/name が一致 | 86 |
-| 未収録の distinct functions | 837 |
-| 未収録 function export paths | 1,328 |
+| function contract と実装 source/symbol/name が一致 | 88 |
+| 未収録の distinct functions | 835 |
+| 未収録 function export paths | 1,324 |
 | non-function export paths | 1,765 |
 | distinct non-function type exports | 1,103 |
-| common-types registry | 188 |
+| common-types registry | 197 |
 | type exports referenced by function signatures | 1,002 |
 | type exports referenced only by other public types | 2 |
 | standalone public type exports | 99 |
 | orphan function contracts | 0 |
 | 複数の公開経路を持つ symbol | 1,223 |
 
-Function contracts は86個すべてが公開関数に対応した。一方、1つの関数が root と subpath の両方で公開されるため、仕様対応済みの export path は172件となる。未収録関数は distinct symbol で837件、公開経路単位では1,328件である。
+Function contracts は88個すべてが公開関数に対応した。一方、1つの関数が root と subpath の両方で公開されるため、仕様対応済みの export path は176件となる。未収録関数は distinct symbol で835件、公開経路単位では1,324件である。
 
 non-function export はこの時点ではすべて未分類・未契約の gap として扱っている。1,103型すべてに独立した型仕様が必要と決めたわけではない。関数契約内の引数・戻り値・options record で説明済みの補助型と、独立した公開型契約が必要な型を次段階で区別する。
 
@@ -39,7 +39,7 @@ non-function export はこの時点ではすべて未分類・未契約の gap �
 
 | Subpath / area | 未収録関数 |
 |---|---:|
-| `./tests` | 280 |
+| `./tests` | 278 |
 | `./distributions` | 66 |
 | `./timeseries` | 101 |
 | `./regression` | 91 |
@@ -57,7 +57,7 @@ non-function export はこの時点ではすべて未分類・未契約の gap �
 | `./format` | 6 |
 | `./locales` | 6 |
 | cross-cutting | 3 |
-| **合計** | **837** |
+| **合計** | **835** |
 
 cross-cutting の3関数は複数の専用 subpath から公開される `lowess`、`setWarningHandler`、`supsmu`。
 
@@ -92,7 +92,7 @@ inventory 上の kind は interface 930、type alias 173。参照依存グラフ
 
 ## 4. 推奨する仕様追加順
 
-1. **仮説検定・検定周辺（tests）**: 280関数。検定統計量、帰無仮説、片側/両側、自由度、p値、区間、欠損値の扱いを明示する。
+1. **仮説検定・検定周辺（tests）**: 278関数。検定統計量、帰無仮説、片側/両側、自由度、p値、区間、欠損値の扱いを明示する。
 2. **分布関数・乱数（distributions）**: 66関数。density/CDF/quantile/random の役割を分け、tail/log、support、非心・離散・端点を確認する。
 3. **時系列（timeseries）**: 101関数。モデル推定、予測、フィルタ、診断、変換を分けて契約化する。
 4. **回帰・モデル（regression / mixed）**: 合計114関数。推定量、リンク、尤度、標準誤差、区間、予測、収束・警告を overload ごとに確認する。
