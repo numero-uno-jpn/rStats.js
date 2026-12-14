@@ -25,7 +25,7 @@ manifest の `package` には生成元 package の name / version を保持し�
 
 ### Function
 
-各 function symbol は安定 ID、公開 export path、subpath、宣言位置を持つ。同じ implementation symbol が複数の export path から公開される場合は一つに集約し、`apiIds` に全経路を保持する。
+各 function symbol は決定的な ID、公開 export path、subpath、宣言位置を持つ。同じ implementation symbol が複数の export path から公開される場合は一つに集約し、`apiIds` に全経路を保持する。ID は implementation source / symbol と export name に基づくため、実装ファイル移動や symbol の改名で変わり得る。role override を更新する際は generator が古い ID を検出する。
 
 ### Overload
 
