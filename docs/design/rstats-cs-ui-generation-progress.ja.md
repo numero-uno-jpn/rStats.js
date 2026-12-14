@@ -515,3 +515,8 @@ No changes were made to `main`; no merge or pull request was created. Stop point
 - DataFrame picker と model-result picker の重複した DOM 選択処理を `createValuePickerAdapter` に共通化した。候補の `id` は UI 内だけで使い、`onChange` には選択した実 object を渡す。型パラメーターで DataFrame と fit result の候補を混在させない。
 - model-result picker は解析後に fit が追加されるため、choices を配列固定ではなく callback でも受け取るようにした。これにより PCA 実行後の新しい fit が次の render で選択可能になる。
 - ガイドに adapter factory の再利用規則を追記。実行検証は未実施。
+
+
+- 既存 manifest artifact の record-input 56件について、parameter / nested property の宣言型を全件確認した。factor contrasts 17、factor levels 15、emmeans 系 reference-grid levels 16、用途固有 map 8 に分類し、triage 文書へ記録。
+- 48件の contrasts / levels / reference-grid maps は JSON-compatible な record shape であり、今回の JSON record adapter + argument builder の shape validation を共通経路として利用できると判断。残る8件は callback（pivotLonger）、named matrix（rmaMv）、time-dependent ops（tmerge）等であり、専用 adapter / registry が必要。
+- この確認は古い成功 CI artifact（commit `2baf690`）の型情報に基づく静的レビュー。各関数での runtime invocation や最新 manifest の再生成は未実施。
