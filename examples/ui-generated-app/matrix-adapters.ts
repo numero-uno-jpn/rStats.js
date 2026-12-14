@@ -1,4 +1,4 @@
-import type { UiWidgetAdapter } from "@numero-uno-jpn/rstats/ui";
+import type { UiWidgetAdapter } from "../../src/ui/domRenderer.js";
 
 function parseNumericMatrixInput(source: string, allowVector: boolean): number[][] | number[] {
   const value: unknown = JSON.parse(source);
