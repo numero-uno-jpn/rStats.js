@@ -29,6 +29,10 @@ SciPy (`scipy.stats`、`scipy.special`、`scipy.linalg`) は移植元のコー�
 
 ## 現状
 
+1.44.6: デバッグの版 (新しい関数はない)。位置で与えた数の NaN (R の NA): 数の位置の引数すべてに NaN を与えて点検 (省略できる
+12 個、122 関数の 293 呼び出し)。ma の order、powerFree1wayTest の n、kpssStatistic の lag、kmeans の centers を修正。
+experiments/posnan1446-log.md。
+
 1.44.5: デバッグの版 (新しい関数はない)。NaN を与えた選択肢も、1.44.3 からの null と同じく R の NA としてエラーに (黙って既定値に
 なっていた 65 組と中で壊れていた 3 組、契約の監査の option-nan)。experiments/nan1445-log.md。
 

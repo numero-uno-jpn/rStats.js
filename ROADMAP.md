@@ -29,6 +29,10 @@ against R and are not a priority.
 
 ## Status
 
+1.44.6: a debugging release (no new functions): a number given by position as NaN (R's NA): every numeric positional
+argument given NaN (12 optional, 293 calls of 122 functions); ma's order, powerFree1wayTest's n, kpssStatistic's lag and
+kmeans' centers fixed. experiments/posnan1446-log.md.
+
 1.44.5: a debugging release (no new functions): an option given as NaN is R's NA and an error, as a null one since
 1.44.3 (65 pairs where NaN silently became the default, 3 where it failed inside; the contract audit's option-nan).
 experiments/nan1445-log.md.

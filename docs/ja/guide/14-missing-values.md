@@ -25,7 +25,8 @@ import { format } from "@numero-uno-jpn/rstats/format";
 naiveBayesPredict is NaN (R's NA); leave it out for its default`)。R の多くの関数も `NA` の引数で止まります。既定値にするには
 選択肢を省いてください。分布の母数は `NaN` のままで、結果に伝わります (`dnorm(1, { mean: NaN })` は `NaN`。R の
 `dnorm(1, mean = NA)` が `NA` であるのと同じ)。`NaN` に意味のある少数の選択肢 (`approx` の `yleft` など) も同じです。
-(`null` は 1.44.3、`NaN` は 1.44.5 から。)
+位置で与える数 (`seq(null, 5)` や `ma(x, NaN)` など) も同じく、R の `NA` のように `NaN` が結果に伝わる所を除いてエラーです
+(`argument 'order' is NaN (R's NA)`)。(`null` は 1.44.3、`NaN` は 1.44.5、位置の引数は 1.44.4 と 1.44.6 から。)
 
 ## 1. ベクトルの統計量
 

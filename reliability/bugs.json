@@ -1540,6 +1540,36 @@
    "area": "numerics",
    "en": "Options given as NaN (a missing number, R's NA) became their defaults in 65 pairs of a function and an option (naiveBayesPredict's eps and threshold, the meta-analyses' levels, boxTest's fitdf, ppoints' a, ksmooth's bandwidth, qmvt's maxpts, the control charts' centres and standard deviations, and others; found by the contract audit's property option-nan) and failed inside in 3 (kmeans' nstart, specPgram's pad, ar's orderMax); now an error in checkOptions, as null since 1.44.3, unless a distribution's parameter, a NaN of its own meaning or the function's own check",
    "ja": "関数と選択肢の 65 組で NaN (欠測の数、R の NA) の選択肢が既定値になり (naiveBayesPredict の eps・threshold、メタ分析の level、boxTest の fitdf、ppoints の a、ksmooth の bandwidth、qmvt の maxpts、管理図の中心や標準偏差 ほか。契約の監査の性質 option-nan で発見)、3 組で中で失敗した (kmeans の nstart、specPgram の pad、ar の orderMax)。今は 1.44.3 からの null と同じく checkOptions でエラー (分布の母数、NaN に意味のあるもの、関数が自分で確かめるものを除く)"
+  },
+  {
+   "id": "PA1",
+   "since": null,
+   "fixed": "1.44.6",
+   "severity": "medium",
+   "foundBy": "audit",
+   "area": "timeseries",
+   "en": "kpssStatistic with a NaN (R's NA), negative or fractional lag below 1 gave the statistic of lag 0, and ma with an order NaN, below 1 or not whole failed with an invalid array length (forecast's ma stops); now an error",
+   "ja": "kpssStatistic の lag が NaN (R の NA)・負・1 未満の端数のとき lag 0 の統計量を返し、ma の order が NaN・1 未満・整数でないとき配列の長さの誤りで失敗した (forecast の ma は止まる)。今はエラー"
+  },
+  {
+   "id": "PA2",
+   "since": null,
+   "fixed": "1.44.6",
+   "severity": "low",
+   "foundBy": "audit",
+   "area": "tests",
+   "en": "powerFree1wayTest with n NaN (R's NA) or not a positive whole number failed with an invalid array length; now an error (R stops for NA and takes 10.5, D1474)",
+   "ja": "powerFree1wayTest の n が NaN (R の NA) か正の整数でないとき配列の長さの誤りで失敗した。今はエラー (R は NA で止まり、10.5 は受ける。D1474)"
+  },
+  {
+   "id": "PA3",
+   "since": null,
+   "fixed": "1.44.6",
+   "severity": "low",
+   "foundBy": "audit",
+   "area": "multivariate",
+   "en": "kmeans with centers NaN (R's NA) stopped with the message of an inner function's option (sampleInt's size); now an error naming centers",
+   "ja": "kmeans の centers が NaN (R の NA) のとき内部の関数の選択肢 (sampleInt の size) の文で止まった。今は centers を名指すエラー"
   }
  ]
 }

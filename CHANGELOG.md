@@ -7,6 +7,28 @@ While the version is 0.x, a minor release (0.y.0) may contain breaking changes;
 they are listed under **Breaking** for each release. From 1.0.0 the project follows
 [Semantic Versioning](https://semver.org/).
 
+## 1.44.6 - 2026-12-15
+
+A debugging release: no new functions. A number given by position as `NaN` (R's `NA`) does not pass checkOptions,
+which sees only options. Every numeric positional argument of the exported functions (`scripts/positional-null-sweep.mjs
+--numeric`, 472) was given `NaN` where it is not data or a distribution's parameter: the 12 optional ones of 1.44.4's
+sweep, compared with the argument left out, and 293 calls of 122 functions (the power and sample size functions, the
+selfStart models, uniroot, ma, nextn, kmeans, the random numbers' n and others), each in a worker with a time limit
+(experiments/posnan1446). Four failed inside or gave another value; the rest were already an error or `NaN`, as R's
+`NA` (shewhartRules' center gives no runs, as qcc's `shewhart.rules`). The log is experiments/posnan1446-log.md;
+reliability/bugs.json PA1-PA3. GLM-5.3 Flash's review of the change found two more (kpssStatistic's negative lag,
+powerFree1wayTest's n = 10.5), fixed here.
+
+### Changed results
+
+- **`ma`'s order** NaN, below 1 or not whole is an error (`argument 'order' is NaN (R's NA)`, `'order' must be a positive
+  integer`, forecast's `order must be an integer`); it failed with an invalid array length.
+- **`powerFree1wayTest`'s n** NaN is an error, as R's `power.free1way.test(n = NA)`, and so is an n not a positive
+  whole number ("'n' must be a positive integer", the check that rfree1way has; R takes 10.5, D1474); both failed with an
+  invalid array length (`null` still solves for n).
+- **`kpssStatistic`'s lag** NaN, negative or not whole is an error; NaN, negative and 0.5 gave the statistic of lag 0.
+- **`kmeans`' centers** NaN is an error naming `centers`; the message named an inner function's option.
+
 ## 1.44.5 - 2026-12-15
 
 A debugging release: no new functions. An option given as `NaN` is R's `NA`, as a `null` one since 1.44.3: the

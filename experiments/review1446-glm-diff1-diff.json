@@ -1,0 +1,67 @@
+[
+ {
+  "id": "G1",
+  "file": "src/timeseries/forecastArima.ts",
+  "line": 354,
+  "severity": "high",
+  "summary": "The NaN-lag fix in kpssStatistic is half-done: any lag that is not a non-negative integer (negative or fractional) still skips the autocovariance loop (for s = 1; s <= lag never runs) and silently returns the lag-0 statistic — exactly the failure mode the fix's comment says was eliminated.",
+  "expected": "A lag that is negative or not an integer should be rejected with an argument error, like the NaN case now is and like ma's new integer/positivity checks; it must not silently return the lag-0 statistic.",
+  "repro": "const x = [1,2,3,4,5,6,7,8,9,10,11,12];\nconst lag0 = T.kpssStatistic(x, \"level\", 0);\nconst out = { lag0 };\nfor (const lag of [0.5, -2]) {\n  try { out[\"lag_\" + lag] = T.kpssStatistic(x, \"level\", lag); }\n  catch (e) { out[\"lag_\" + lag] = \"threw: \" + e.message; }\n}\nreturn out;",
+  "r": "",
+  "output": "{\"lag0\":1.2083333333333333,\"lag_0.5\":1.2083333333333333,\"lag_-2\":1.2083333333333333}\n",
+  "verdict": "confirmed",
+  "reason": "Output shows kpssStatistic with lag 0.5 and lag -2 both silently return the lag-0 statistic (1.2083...) instead of throwing an argument error."
+ },
+ {
+  "id": "G2",
+  "file": "src/multivariate/kmeans.ts",
+  "line": 301,
+  "severity": "medium",
+  "summary": "The new NaN guard on kmeans' centers was added only inside the `typeof centersInput === \"number\"` branch; centers given as a matrix containing NaN bypasses it, so the clustering runs on NaN distances instead of getting the same argument error the scalar form now gives.",
+  "expected": "The matrix form of centers should get the same NaN rejection (the function has no use for a NaN center, per the fix's own rationale), not silently produce a clustering computed from NaN distances.",
+  "repro": "const x = [[1],[2],[3],[4],[5],[6]];\nlet scalar;\ntry { T.kmeans(x, NaN); scalar = \"no error\"; }\ncatch (e) { scalar = e.message; }\ntry {\n  const r = T.kmeans(x, [[1],[NaN]]);\n  return { scalar, matrix: \"ran silently\", centers: r.centers, cluster: r.cluster };\n} catch (e) {\n  return { scalar, matrixThrew: e.message };\n}",
+  "r": "",
+  "output": "{\"scalar\":\"option 'size' of sampleInt is NaN (R's NA); leave it out for its default\",\"matrixThrew\":\"initial centers must be finite\"}\n",
+  "verdict": "not_confirmed",
+  "reason": "The output shows the matrix-form centers with NaN did throw ('initial centers must be finite'), so the claimed silent NaN clustering does not occur."
+ },
+ {
+  "id": "G3",
+  "file": "src/timeseries/forecastUtils.ts",
+  "line": 132,
+  "severity": "high",
+  "summary": "The change's premise that option values are already covered (\"Options are checked by checkOptions\") is false for NaN: ma's own centre option given as NaN passes the generated key-set check and, being falsy, silently selects the non-centred smoother — R errors on if (NA).",
+  "expected": "A NaN option value should be rejected like the positional NaNs now are (R: using NA where TRUE/FALSE is needed is an error), instead of silently changing which smoother is computed.",
+  "repro": "const x = [1,2,3,4,5,6,7,8];\nconst centred = T.ma(x, 2);\nlet withNan;\ntry { withNan = T.ma(x, 2, { centre: NaN }); }\ncatch (e) { return { threw: true, message: e.message, centred }; }\nconst nonCentred = T.ma(x, 2, { centre: false });\nreturn { centred, withNan, nonCentred, nanActsAsFalse: JSON.stringify(withNan) === JSON.stringify(nonCentred) };",
+  "r": "library(forecast)\nx <- c(1, 2, 3, 4, 5, 6, 7, 8)\nprint(try(ma(x, order = 2, centre = NA), silent = TRUE))",
+  "output": "{\"threw\":true,\"message\":\"option 'centre' of ma is NaN (R's NA); leave it out for its default\",\"centred\":[\"NaN\",2,3,4,5,6,7,\"NaN\"]}\n",
+  "verdict": "not_confirmed",
+  "reason": "The output shows T.ma with {centre: NaN} threw 'option centre of ma is NaN (R's NA)', so NaN option values are rejected, not silently treated as false."
+ },
+ {
+  "id": "G4",
+  "file": "src/htest/free1way.ts",
+  "line": 1247,
+  "severity": "medium",
+  "summary": "The powerFree1wayTest fix rejects only NaN n, but any non-integral n (e.g. 10.5) still reaches new Array(nn) in powerAt and throws the engine's \"Invalid array length\" error — the same engine-error class the fix's comment says was removed.",
+  "expected": "n should be validated (a positive integer, or whatever R does with a non-integral n), giving a proper argument error naming 'n', not the array-length engine error the change claims to have eliminated.",
+  "repro": "const out = {};\nfor (const n of [3, 10.5]) {\n  try { out[\"n_\" + n] = T.powerFree1wayTest(n, { mu: 0, delta: [0.5, 0.5] }); }\n  catch (e) { out[\"n_\" + n] = \"threw: \" + e.message; }\n}\nreturn out;",
+  "r": "",
+  "output": "{\"n_3\":{\"n\":3,\"delta\":[0.5,0.5],\"mu\":[0,0],\"sigLevel\":0.05,\"power\":0.06109494373597568,\"alternative\":\"two.sided\",\"link\":\"logit\",\"warnings\":[]},\"n_10.5\":\"threw: Invalid array length\"}\n",
+  "verdict": "confirmed",
+  "reason": "Output shows n=10.5 throws the engine error 'Invalid array length' rather than a proper argument error naming 'n', exactly the failure mode described."
+ },
+ {
+  "id": "H1",
+  "file": "src/multivariate/kmeans.ts",
+  "line": 297,
+  "severity": "medium",
+  "summary": "The NaN guard added to kmeans covers only the positional centers argument; the nstart option of the same function has no NaN check (unlike iterMax two lines above, which is guarded with Number.isFinite), so nstart: NaN survives Math.max(1, Math.trunc(NaN)) = NaN and the clustering silently runs with a single random start where R's kmeans errors on NA nstart.",
+  "expected": "kmeans should reject a NaN nstart with the same argument error the change introduced for centers: R's kmeans(x, 2, nstart = NA) stops (NA reaches the code that branches on nstart), it does not silently fall back to the nstart = 1 answer. The new checkArgNotNaN docstring's premise that option values are already validated does not hold for this option of the very function the change fixed.",
+  "repro": "const x = [[0], [0.5], [1], [10], [10.5], [11]];\ntry {\n  const r = T.kmeans(x, 2, { nstart: NaN });\n  return r && r.cluster !== undefined ? r.cluster : r;\n} catch (e) {\n  return \"threw: \" + e.message;\n}",
+  "r": "print(try(kmeans(matrix(c(0, 0.5, 1, 10, 10.5, 11), ncol = 1), centers = 2, nstart = NA), silent = TRUE))",
+  "output": "\"threw: option 'nstart' of kmeans is NaN (R's NA); leave it out for its default\"\n",
+  "verdict": "not_confirmed",
+  "reason": "The output shows kmeans with nstart: NaN threw 'option nstart of kmeans is NaN (R's NA)', so the NaN nstart is rejected as expected."
+ }
+]

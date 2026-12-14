@@ -24,7 +24,9 @@ An option is not data: an option given as `null` or `NaN` is R's `NA` there, and
 naiveBayesPredict is NaN (R's NA); leave it out for its default`), as most of R's functions stop for an `NA` argument.
 Leave the option out for its default. A distribution's parameters keep `NaN`, which propagates (`dnorm(1, { mean: NaN })`
 is `NaN`, as R's `dnorm(1, mean = NA)` is `NA`), and so do the few options whose `NaN` has a meaning of its own (such as
-`approx`'s `yleft`). (1.44.3 for `null`, 1.44.5 for `NaN`.)
+`approx`'s `yleft`). The same holds for a number given by position, such as `seq(null, 5)` or `ma(x, NaN)`: an error
+(`argument 'order' is NaN (R's NA)`) unless `NaN` propagates as R's `NA` does. (1.44.3 for `null`, 1.44.5 for `NaN`,
+1.44.4 and 1.44.6 for the positional ones.)
 
 ## 1. A statistic of a vector
 

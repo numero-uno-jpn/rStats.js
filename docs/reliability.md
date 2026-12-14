@@ -177,14 +177,14 @@ where R is at fault, the report sent to R's maintainers.
 <!-- reliability:differences -->
 | Classification | Entries |
 |---|---:|
-| design choice | 627 |
+| design choice | 628 |
 | R fails | 389 |
 | R inaccurate | 223 |
 | R bug | 118 |
 | matched to R | 49 |
 | unsupported | 34 |
 | note | 33 |
-| **total** | 1473 |
+| **total** | 1474 |
 <!-- /reliability:differences -->
 
 ## Bugs found in released versions
@@ -197,6 +197,9 @@ when known.
 <!-- reliability:bugs -->
 | Id | What | Severity | Since | Fixed in | Found by |
 |---|---|---|---|---|---|
+| PA3 | kmeans with centers NaN (R's NA) stopped with the message of an inner function's option (sampleInt's size); now an error naming centers | low | ? | 1.44.6 | machine check |
+| PA2 | powerFree1wayTest with n NaN (R's NA) or not a positive whole number failed with an invalid array length; now an error (R stops for NA and takes 10.5, D1474) | low | ? | 1.44.6 | machine check |
+| PA1 | kpssStatistic with a NaN (R's NA), negative or fractional lag below 1 gave the statistic of lag 0, and ma with an order NaN, below 1 or not whole failed with an invalid array length (forecast's ma stops); now an error | medium | ? | 1.44.6 | machine check |
 | NA1 | Options given as NaN (a missing number, R's NA) became their defaults in 65 pairs of a function and an option (naiveBayesPredict's eps and threshold, the meta-analyses' levels, boxTest's fitdf, ppoints' a, ksmooth's bandwidth, qmvt's maxpts, the control charts' centres and standard deviations, and others; found by the contract audit's property option-nan) and failed inside in 3 (kmeans' nstart, specPgram's pad, ar's orderMax); now an error in checkOptions, as null since 1.44.3, unless a distribution's parameter, a NaN of its own meaning or the function's own check | medium | ? | 1.44.5 | contract audit |
 | GD2 | cpgram followed R in dropping the last ordinate when their number is even, which drops a Fourier frequency for n = 3 (mod 4) and keeps the Nyquist for n = 0 (mod 4); now only the Nyquist is left out for an even n (the user's decision, D1472) | medium | 1.32.0 | 1.44.4 | independent review |
 | GD1 | supsmu with weights did not scale x as the unweighted fit, so unit weights changed the fit at x near 1e300 (1 2 3 4 against 2.5) | low | 1.30.0 | 1.44.4 | independent review |

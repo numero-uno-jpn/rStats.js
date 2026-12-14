@@ -826,6 +826,53 @@
       ]
     },
     {
+      "id": "D1474",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Splines, ANOVA helpers, free1way, medpolish and line (1.33.0)"
+        ],
+        "ja": [
+          "スプライン・ANOVA の補助・free1way・medpolish・line (1.33.0)"
+        ]
+      },
+      "version": "1.44.6",
+      "text": {
+        "en": "- **powerFree1wayTest's n must be a positive whole number** (1.44.6): R's `power.free1way.test` takes `n = 10.5` and\n  gives a power between those of 10 and 11 (0.1000 for `delta = 0.5`), its default `prob` then 10 classes of 1 / 10.5\n  that do not sum to 1; rStats.js stops (\"powerFree1wayTest: 'n' must be a positive integer\", as `rfree1way`). It\n  failed with an invalid array length before (experiments/posnan1446/probe2.out). n = NA is an error in both.",
+        "ja": "- **powerFree1wayTest の n は正の整数** (1.44.6): R の `power.free1way.test` は `n = 10.5` を受け、10 と 11 の間の検出力を返します\n  (`delta = 0.5` で 0.1000)。そのときの既定の `prob` は 1 / 10.5 の 10 区分で、和が 1 になりません。rStats.js は止まります\n  (\"powerFree1wayTest: 'n' must be a positive integer\"、`rfree1way` と同じ)。以前は配列の長さの誤りで失敗していました\n  (experiments/posnan1446/probe2.out)。n = NA はどちらもエラーです。"
+      },
+      "functions": [
+        "powerFree1wayTest"
+      ],
+      "rFunctions": [
+        "power.free1way.test"
+      ],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-15"
+      },
+      "notes": "",
+      "tags": [
+        "area:hypothesis-tests",
+        "pkg:base-r",
+        "topic:validation"
+      ]
+    },
+    {
       "id": "D1322",
       "kind": "item",
       "section": {

@@ -22,7 +22,7 @@ values give R's value, the true value where it was computed, and rStats.js's.
 - [Where R is in error](#r-bug) (118)
 - [Where R fails and rStats.js returns a value](#r-fails) (389)
 - [Where R is inaccurate and rStats.js is closer to the truth](#r-inaccurate) (223)
-- [Deliberate differences](#design-choice) (627)
+- [Deliberate differences](#design-choice) (628)
 - [Behaviour matched to R](#matched) (49)
 - [Not supported](#unsupported) (34)
 - [Notes](#note) (33)
@@ -1433,6 +1433,7 @@ rStats.js deliberately differs: interface, defaults, stricter checks, convention
 | D1462 | 1.44.3 | The exact test of `fisherTest` for a table larger than 2 × 2 | stops with a RangeError that suggests `simulatePValue: true` when the network algorithm needs more than 1e8 steps (1.44.3; about 1.5 GB of memory and 9 s: the limit guards against a crash, not against slowness). The limit counts steps, so it does not depend on the machine. R's `fisher.test` stops with "FEXACT error 6" or "7" ("Increase workspace or consider using 'simulate.p.value=TRUE'") when its `workspace` (default 200000) is too small, so the tables each refuses differ: a 3 × 5 table of n = 189 is an error in R with the default workspace and gives 0.2023727 here; a 4 × 4 table of 12 and 13 (n = 200) gives 1 in R at once and is an error here (a 4 × 4 table of equal counts 9, n = 144, is computed here in about 5 s). Before 1.44.3 there was no limit: a 4 × 4 table of n = 200 took 33 s and a 5 × 5 table of n = 250 ran out of memory and crashed the process (R: "FEXACT error 6"). experiments/review1443-tests2-fix1.R and -fix3.R (1.44.3). | R: base R |
 | D1463 | 1.44.3 | `poissonTest` of one count with `confLevel` `NaN` or `null` | throws "confLevel must be a number between 0 and 1" (`null` is a missing value from 1.44.3; before, it was taken as the default 0.95). R's `poisson.test(7, conf.level = NA)` returns the test with an interval of `NA`; with two counts R stops ("'conf.level' must be a single number between 0 and 1"), as rStats.js does. experiments/review1443-tests2-fix1.R (1.44.3). | R: base R |
 | D1464 | 1.44.3 | `powerRocTest(roc1, roc2)` of two curves of one response with a missing predictor value | uses the variances, the covariance and the sizes of the curves paired as `rocTest` and `covRoc` pair them: rebuilt on the observations where neither predictor is missing (1.44.3; before, the variances were of the curves as given and the covariance of the paired ones). pROC's `power.roc.test` takes the curves as they are: power 0.0351 where its value on the complete cases is rStats.js's 0.03166 (see also D1352 for the covariance). experiments/review1443-tests4-fix1.R (1.44.3). | R: pROC |
+| D1474 | 1.44.6 | powerFree1wayTest's n must be a positive whole number | : R's `power.free1way.test` takes `n = 10.5` and gives a power between those of 10 and 11 (0.1000 for `delta = 0.5`), its default `prob` then 10 classes of 1 / 10.5 that do not sum to 1; rStats.js stops ("powerFree1wayTest: 'n' must be a positive integer", as `rfree1way`). It failed with an invalid array length before (experiments/posnan1446/probe2.out). n = NA is an error in both. | R: base R |
 
 <a id="design-choice-multiple-comparisons"></a>
 

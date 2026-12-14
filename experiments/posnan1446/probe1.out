@@ -1,0 +1,17 @@
+ma order 3 :       NA 2.666667 2.000000 3.333333 5.000000 5.333333 5.666667 4.333333 4.666667 4.333333 5.333333 7.333333 8.000000 8.333333 6.333333 4.666667 2.666667 4.333333 5.000000       NA 
+ma order NA : ERROR: missing value where TRUE/FALSE needed 
+ma order NA_real_ : ERROR: missing value where TRUE/FALSE needed 
+ma order NaN : ERROR: missing value where TRUE/FALSE needed 
+ma order 0 : ERROR: invalid 'times' argument 
+ma order -2 : ERROR: invalid 'times' argument 
+ma order 2.5 : ERROR: order must be an integer 
+qcc center 3 violations : 9 7 8 9 
+qcc center NA center : NA 
+qcc center NA limits : NA NA 
+qcc center NA violations : NA NA NA NA NA NA NA NA NA NA NA NA NA NA NA NA NA NA 
+shewhart.rules on q1 : 9 7 8 9 
+shewhart.rules center NA : 9 
+shewhart.rules center NaN : 9 
+power.free1way.test n 20 : 0.14759 
+power.free1way.test n NA : ERROR: invalid 'times' value 
+power.free1way.test n NaN : ERROR: invalid 'times' value 

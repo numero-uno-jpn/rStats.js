@@ -171,9 +171,9 @@ it. Tree-shaking keeps only the imported functions and their dependencies.
 | `qbeta` | 108.0 KB | 46.9 KB |
 | `pt`, `qt` | 99.3 KB | 43.5 KB |
 | `glm`, `glmSummary` / `glm` with all its methods | 137.4 / 179.8 KB | 53.3 / 71.2 KB |
-| everything in the main entry point | 1424.3 KB | 524.3 KB |
+| everything in the main entry point | 1424.6 KB | 524.4 KB |
 | `@numero-uno-jpn/rstats/distributions` (all of it) | 275.2 KB | 106.8 KB |
-| `@numero-uno-jpn/rstats/tests` (all of it) | 1194.8 KB | 445.5 KB |
+| `@numero-uno-jpn/rstats/tests` (all of it) | 1195.0 KB | 445.5 KB |
 | `@numero-uno-jpn/rstats/linalg` (all of it) | 80.2 KB | 28.1 KB |
 | `@numero-uno-jpn/rstats/descriptive` (all of it) | 245.6 KB | 98.1 KB |
 | `@numero-uno-jpn/rstats/numerics` (all of it) | 105.9 KB | 41.1 KB |
@@ -185,8 +185,8 @@ it. Tree-shaking keeps only the imported functions and their dependencies.
 | `@numero-uno-jpn/rstats/regression`: `rlm` alone / with all its methods | 71.8 / 72.3 KB | 25.8 / 26.0 KB |
 | `@numero-uno-jpn/rstats/regression`: `nls` alone / with all its methods | 35.0 / 121.5 KB | 12.0 / 50.3 KB |
 | `@numero-uno-jpn/rstats/regression` (all of it) | 575.9 KB | 217.0 KB |
-| `@numero-uno-jpn/rstats/multivariate` (all of it) | 248.8 KB | 96.2 KB |
-| `@numero-uno-jpn/rstats/timeseries` (all of it) | 389.5 KB | 154.9 KB |
+| `@numero-uno-jpn/rstats/multivariate` (all of it) | 248.9 KB | 96.3 KB |
+| `@numero-uno-jpn/rstats/timeseries` (all of it) | 389.8 KB | 155.0 KB |
 | `@numero-uno-jpn/rstats/smoothing` (all of it) | 181.9 KB | 75.3 KB |
 | `@numero-uno-jpn/rstats/causal` (all of it) | 261.2 KB | 103.7 KB |
 | `@numero-uno-jpn/rstats/plot` (all of it) | 467.4 KB | 180.2 KB |

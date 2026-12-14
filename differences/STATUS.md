@@ -2,7 +2,7 @@
 
 Generated from the database in this directory by `node scripts/differences.mjs render`; do not edit. How the database works: [README.md](README.md). The documents: [docs/differences-from-r.md](../docs/differences-from-r.md), [viewer](../docs/differences/index.html).
 
-1473 entries (1031 list items, 442 table rows) and 78 reports.
+1474 entries (1032 list items, 442 table rows) and 78 reports.
 
 ## By class
 
@@ -11,7 +11,7 @@ Generated from the database in this directory by `node scripts/differences.mjs r
 | `r-inaccurate` | 223 | R's value is numerically inaccurate; rStats.js is closer to the truth (checked against a high-precision reference) |
 | `r-fails` | 389 | R stops, returns NA/NaN/Inf or hangs where a value exists; rStats.js returns it |
 | `r-bug` | 118 | R (or the package) gives a wrong result: a suspected or confirmed bug; rStats.js does not imitate it |
-| `design-choice` | 627 | rStats.js deliberately differs (interface, defaults, conventions, scope, an exact method instead of an approximation) |
+| `design-choice` | 628 | rStats.js deliberately differs (interface, defaults, conventions, scope, an exact method instead of an approximation) |
 | `matched` | 49 | rStats.js deliberately matches R, including R's quirks |
 | `unsupported` | 34 | a feature of R that rStats.js does not offer |
 | `note` | 33 | background or context, not a difference by itself |
@@ -20,7 +20,7 @@ Generated from the database in this directory by `node scripts/differences.mjs r
 
 | Verdict | Entries | Meaning |
 |---|---|---|
-| `n/a` | 1344 | not a question of a bug in R |
+| `n/a` | 1345 | not a question of a bug in R |
 | `suspected` | 69 | an error in R is suspected (from the output; not yet confirmed) |
 | `confirmed` | 53 | an error in R confirmed (by reading R's source outside the clean room, by the maintainer, or by a fix in R) |
 | `not-a-bug` | 6 | R's behaviour is intended or defensible |
@@ -28,7 +28,7 @@ Generated from the database in this directory by `node scripts/differences.mjs r
 
 ## Review
 
-1473 reviewed, 0 not yet (the classes and verdicts set at the import are guesses from the sections and keywords until reviewed).
+1474 reviewed, 0 not yet (the classes and verdicts set at the import are guesses from the sections and keywords until reviewed).
 
 ## By original section (of the documents before the tables)
 
@@ -69,7 +69,7 @@ Generated from the database in this directory by `node scripts/differences.mjs r
 | Smoothing (1.30.0) | 21 |  | 2 | 5 | 12 |  | 1 | 1 |
 | Optimisation and likelihood (1.31.0) | 28 | 3 | 5 | 8 | 10 |  | 1 | 1 |
 | Spectra, kernels and state-space models (1.32.0) | 17 | 1 | 1 | 6 | 8 |  | 1 |  |
-| Splines, ANOVA helpers, free1way, medpolish and line (1.33.0) | 24 | 2 | 5 | 4 | 11 |  | 1 | 1 |
+| Splines, ANOVA helpers, free1way, medpolish and line (1.33.0) | 25 | 2 | 5 | 4 | 12 |  | 1 | 1 |
 | Reading data files (1.36.0, 1.37.0) | 20 |  | 1 | 1 | 18 |  |  |  |
 
 ## By area
@@ -84,7 +84,7 @@ Every entry has one or more `area:` tags: the API category of the functions it n
 | Descriptive statistics (`descriptive-statistics`) | 61 | 7 | 21 | 2 | 27 | 3 |  | 1 |
 | Data frames (`data-frames`) | 13 |  |  | 1 | 10 |  | 2 |  |
 | Data files (`data-files`) | 20 |  | 1 | 1 | 18 |  |  |  |
-| Hypothesis tests (`hypothesis-tests`) | 176 | 37 | 44 | 21 | 62 | 9 | 1 | 2 |
+| Hypothesis tests (`hypothesis-tests`) | 177 | 37 | 44 | 21 | 63 | 9 | 1 | 2 |
 | Multiple comparisons (`multiple-comparisons`) | 27 | 4 | 6 | 1 | 14 | 1 | 1 |  |
 | Effect sizes, power and sample size (`effect-sizes-and-power`) | 53 | 9 | 21 | 5 | 18 |  |  |  |
 | Agreement, reliability and factor analysis (`agreement-reliability-and-factor-analysis`) | 33 | 7 | 6 | 3 | 14 |  | 1 | 2 |
@@ -112,7 +112,7 @@ The `pkg:` tags: the package whose behaviour is compared (`base-r` for R's base 
 
 | Package | Entries | `r-inaccurate` | `r-fails` | `r-bug` | `design-choice` | `matched` | `unsupported` | `note` |
 |---|---|---|---|---|---|---|---|---|
-| `base-r` | 440 | 56 | 109 | 33 | 217 | 11 | 6 | 8 |
+| `base-r` | 441 | 56 | 109 | 33 | 218 | 11 | 6 | 8 |
 | `lme4` | 53 | 7 | 10 | 3 | 31 |  | 2 |  |
 | `metafor` | 35 | 9 | 7 | 1 | 14 | 3 | 1 |  |
 | `emmeans` | 27 | 7 | 7 |  | 11 |  | 2 |  |
@@ -206,7 +206,7 @@ The `topic:` tags: properties across areas, from fixed patterns on the text and 
 | `degenerate` | 223 | degenerate input: zero variance, constant data, perfect fits, singular matrices, a single group or observation, empty input | 16 | 58 | 17 | 109 | 9 | 2 | 12 |
 | `missing` | 145 | missing values (NA, NaN in data) | 1 | 53 | 11 | 71 | 4 | 2 | 3 |
 | `infinite-input` | 17 | infinite values in the data |  | 2 |  | 14 | 1 |  |  |
-| `validation` | 207 | checking of the input: what is an error in one and accepted in the other | 5 | 27 | 12 | 152 | 9 | 1 | 1 |
+| `validation` | 208 | checking of the input: what is an error in one and accepted in the other | 5 | 27 | 12 | 153 | 9 | 1 | 1 |
 | `convergence` | 227 | iterations and optimisers: where they stop, maxima, starting values | 43 | 50 | 16 | 93 | 9 | 4 | 12 |
 | `random` | 118 | random numbers: R's streams, randomised algorithms, simulations, bootstraps, permutations | 10 | 19 | 13 | 68 | 3 | 5 |  |
 | `exact` | 46 | exact computation where the other side approximates (exact distributions, rationals, double-double) | 20 | 8 | 3 | 12 | 3 |  |  |
@@ -265,6 +265,7 @@ The `topic:` tags: properties across areas, from fixed patterns on the text and 
 | 1.44.3 | 14 |  | 1 |  | 13 |  |  |  |
 | 1.44.4 | 2 |  | 1 | 1 |  |  |  |  |
 | 1.44.5 | 1 |  |  |  | 1 |  |  |  |
+| 1.44.6 | 1 |  |  |  | 1 |  |  |  |
 
 ## Reports to R and package authors
 

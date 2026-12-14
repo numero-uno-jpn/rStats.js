@@ -23,7 +23,7 @@ R の誤りかどうかの判定・R やパッケージの作者への報告・�
 - [R の誤り](#r-bug) (118)
 - [R が失敗し、rStats.js は値を返す場合](#r-fails) (389)
 - [R が不正確で、rStats.js のほうが真値に近い場合](#r-inaccurate) (223)
-- [意図的な違い](#design-choice) (627)
+- [意図的な違い](#design-choice) (628)
 - [R に合わせた挙動](#matched) (49)
 - [対応していないもの](#unsupported) (34)
 - [補足](#note) (33)
@@ -1434,6 +1434,7 @@ rStats.js が意図して R と違う: 入出力、既定値、より厳しい�
 | D1462 | 1.44.3 | 2 × 2 より大きい表に対する `fisherTest` の正確検定 | は、ネットワーク法の手順が 1e8 回を超えると、`simulatePValue: true` を勧める RangeError で止まります (1.44.3。メモリ約 1.5 GB・約 9 秒です。上限は遅さでなくプロセスが落ちるのを防ぐためのものです)。上限は手順の回数で数えるので、計算機によりません。R の `fisher.test` は `workspace` (既定 200000) が足りないと "FEXACT error 6" や "7" ("Increase workspace or consider using 'simulate.p.value=TRUE'") で止まるため、止まる表がそれぞれ違います。n = 189 の 3 × 5 表は既定のworkspace の R ではエラーで、rStats.js では 0.2023727 を返します。12 と 13 の 4 × 4 表 (n = 200) は R ではすぐに 1 を返し、rStats.js ではエラーです (各度数が 9 の 4 × 4 表、n = 144 は約 5 秒で計算します)。1.44.3 より前は上限が無く、n = 200 の 4 × 4 表は 33 秒かかり、n = 250 の5 × 5 表はメモリを使い切ってプロセスが落ちていました (R は "FEXACT error 6")。experiments/review1443-tests2-fix1.Rと -fix3.R (1.44.3)。 | R: R 本体 |
 | D1463 | 1.44.3 | `confLevel` が `NaN` または `null` の、度数 1 つの `poissonTest` | は "confLevel must be a number between 0 and 1"で止まります (`null` は 1.44.3 から欠測値です。それより前は既定の 0.95 として扱っていました)。R の`poisson.test(7, conf.level = NA)` は検定を行い、区間を `NA` で返します。度数 2 つでは R も止まり ("'conf.level' must be a single number between 0 and 1")、rStats.js と同じです。experiments/review1443-tests2-fix1.R (1.44.3)。 | R: R 本体 |
 | D1464 | 1.44.3 | 予測変数に欠測値がある 1 つの応答の 2 つの曲線の `powerRocTest(roc1, roc2)` | は、`rocTest` や `covRoc` と同じく対にした曲線 (どちらの予測変数も欠けていない観測で作り直したもの) の分散・共分散・大きさを使います (1.44.3。それより前は分散が与えた曲線のもの、共分散が対にした曲線のものでした)。pROC の `power.roc.test` は曲線をそのまま取ります:完全な症例での値が rStats.js の 0.03166 のところ、検出力 0.0351 です (共分散は D1352 も参照)。experiments/review1443-tests4-fix1.R (1.44.3)。 | R: pROC |
+| D1474 | 1.44.6 | powerFree1wayTest の n は正の整数 | : R の `power.free1way.test` は `n = 10.5` を受け、10 と 11 の間の検出力を返します(`delta = 0.5` で 0.1000)。そのときの既定の `prob` は 1 / 10.5 の 10 区分で、和が 1 になりません。rStats.js は止まります("powerFree1wayTest: 'n' must be a positive integer"、`rfree1way` と同じ)。以前は配列の長さの誤りで失敗していました(experiments/posnan1446/probe2.out)。n = NA はどちらもエラーです。 | R: R 本体 |
 
 <a id="design-choice-multiple-comparisons"></a>
 

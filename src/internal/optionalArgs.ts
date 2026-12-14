@@ -48,6 +48,15 @@ export function optionalArgs<O extends object>(
   return out as Partial<O>;
 }
 
+/**
+ * A positional number given as NaN, R's NA, is an error where the function has no use for it (1.44.6: NaN passed the
+ * comparisons and became an engine error inside ma and powerFree1wayTest, or kpssStatistic's lag 0;
+ * experiments/posnan1446-log.md). Options are checked by checkOptions; this is for the positional arguments.
+ */
+export function checkArgNotNaN(value: number | null | undefined, name: string): void {
+  if (typeof value === "number" && Number.isNaN(value)) throw new RangeError(`argument '${name}' is NaN (R's NA)`);
+}
+
 /** The first options object among `args` (the optional arguments of optionalArgs), for the check of its keys */
 export function optionsIn(args: readonly unknown[]): Record<string, unknown> | undefined {
   for (const a of args) if (isOptionsObject(a)) return a;

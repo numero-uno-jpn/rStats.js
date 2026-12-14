@@ -1,0 +1,20 @@
+n 10 power : 0.09760015 
+n 10 n : 10 
+n 10.5 power : 0.1000253 
+n 10.5 n : 10.5 
+n 10.9 power : 0.1019414 
+n 10.9 n : 10.9 
+n 11 power : 0.1025442 
+n 11 n : 11 
+n 1.5 power : ERROR: invalid argument to unary operator 
+n 1.5 n : ERROR: invalid argument to unary operator 
+n 1 power : ERROR: invalid argument to unary operator 
+n 1 n : ERROR: invalid argument to unary operator 
+n 0.5 power : ERROR: invalid argument to unary operator 
+n 0.5 n : ERROR: invalid argument to unary operator 
+n 0 power : ERROR: invalid argument to unary operator 
+n 0 n : ERROR: invalid argument to unary operator 
+n -1 power : ERROR: invalid 'times' value 
+n -1 n : ERROR: invalid 'times' value 
+n Inf power : ERROR: invalid 'times' value 
+n Inf n : ERROR: invalid 'times' value 

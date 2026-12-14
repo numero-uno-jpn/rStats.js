@@ -1,0 +1,416 @@
+quantile	base	FINITE 3
+quantile	1	NAN "NaN"
+cut	base	FINITE [1,1,2,1,2,3,1,2,2,1,2,3,3,3,3,1,1,1,3,2]
+cut	1	ERROR invalid number of intervals
+propTable	base	FINITE {"counts":[0.25,0.3333333333333333,0.75,0.6666666666666666],"dim":[2,2],"names":["",""],"levels":[["1","2"],["
+propTable	1	ERROR propTable: no dimension NaN
+marginTable	base	FINITE {"counts":[4,6],"dim":[2],"names":[""],"levels":[["1","2"]]}
+marginTable	1	ERROR marginTable: no dimension NaN
+ppoints	base	FINITE [0.11904761904761904,0.30952380952380953,0.5,0.6904761904761905,0.8809523809523809]
+ppoints	0	ERROR 'n' must be a non-negative number
+shewhartRules	base	NONUM {"beyondLimits":[],"violatingRuns":[]}
+shewhartRules	1	NONUM {"beyondLimits":[],"violatingRuns":[]}
+shewhartRules	base	FINITE {"beyondLimits":[9],"violatingRuns":[7,8,9]}
+shewhartRules	1	FINITE {"beyondLimits":[9],"violatingRuns":[]}
+kmeans	base	FINITE {"cluster":[2,1,2,1,1,2,1,2,2,1,2,2,1,2,1,1,2,1,2,2],"centers":{"rows":["1","2"],"cols":null,"values":[[4,8],[
+kmeans	1	ERROR argument 'centers' is NaN (R's NA)
+ckmeans	base	FINITE {"cluster":[1,1,1,1,1,2,1,2,1,1,1,2,2,2,2,1,1,1,2,1],"centers":[3.1538461538461537,8],"withinss":[23.692307692
+ckmeans	1	ERROR k must be whole numbers
+integrate	base	FINITE {"value":0.33333333333333337,"absError":3.700743415417189e-15,"subdivisions":1,"ier":0,"message":"OK"}
+integrate	1	ERROR a limit is NA or NaN
+integrate	2	ERROR a limit is NA or NaN
+optimize	base	FINITE {"optimum":1,"objective":0}
+optimize	1	ERROR invalid 'xmin' value
+optimize	2	ERROR invalid 'xmax' value
+uniroot	base	NAN {"root":1,"fRoot":0,"iter":1,"initIt":"NaN","estimPrec":2,"warnings":[]}
+uniroot	1	ERROR lower < upper  is not fulfilled
+uniroot	2	ERROR lower < upper  is not fulfilled
+glmnetCoef	base	FINITE [[1.4528522163125188,1.2329502759247184,0.0013302551360328528,0.37257249158238914]]
+glmnetCoef	1	ERROR s must contain positive finite lambda values
+SSlogis	base	FINITE {"value":[2.6894142136999513],"gradient":[[0.2689414213699951,-1.9661193324148187,1.9661193324148187]]}
+SSlogis	1	NAN {"value":["NaN"],"gradient":[[0.2689414213699951,"NaN","NaN"]]}
+SSlogis	2	NAN {"value":["NaN"],"gradient":[["NaN","NaN","NaN"]]}
+SSlogis	3	NAN {"value":["NaN"],"gradient":[["NaN","NaN","NaN"]]}
+SSfpl	base	FINITE {"value":[3.420472792329956],"gradient":[[0.7310585786300049,0.2689414213699951,-1.769507399173337,1.769507399
+SSfpl	1	NAN {"value":["NaN"],"gradient":[[0.7310585786300049,0.2689414213699951,"NaN","NaN"]]}
+SSfpl	2	NAN {"value":["NaN"],"gradient":[[0.7310585786300049,0.2689414213699951,"NaN","NaN"]]}
+SSfpl	3	NAN {"value":["NaN"],"gradient":[["NaN","NaN","NaN","NaN"]]}
+SSfpl	4	NAN {"value":["NaN"],"gradient":[["NaN","NaN","NaN","NaN"]]}
+SSmicmen	base	FINITE {"value":[6.666666666666666],"gradient":[[0.6666666666666666,-2.222222222222222]]}
+SSmicmen	1	NAN {"value":["NaN"],"gradient":[[0.6666666666666666,"NaN"]]}
+SSmicmen	2	NAN {"value":["NaN"],"gradient":[["NaN","NaN"]]}
+SSasymp	base	FINITE {"value":[5.687724620907862],"gradient":[[0.5208582912119847,0.4791417087880153,3.1727949132755704]]}
+SSasymp	1	NAN {"value":["NaN"],"gradient":[[0.5208582912119847,0.4791417087880153,"NaN"]]}
+SSasymp	2	NAN {"value":["NaN"],"gradient":[[0.5208582912119847,0.4791417087880153,"NaN"]]}
+SSasymp	3	NAN {"value":["NaN"],"gradient":[["NaN","NaN","NaN"]]}
+SSasympOff	base	FINITE {"value":[4.240988005647104],"gradient":[[0.4240988005647104,3.1779331712732652,-2.118622114182177]]}
+SSasympOff	1	NAN {"value":["NaN"],"gradient":[[0.4240988005647104,"NaN","NaN"]]}
+SSasympOff	2	NAN {"value":["NaN"],"gradient":[["NaN","NaN","NaN"]]}
+SSasympOff	3	NAN {"value":["NaN"],"gradient":[["NaN","NaN","NaN"]]}
+SSasympOrig	base	FINITE {"value":[5.208582912119847],"gradient":[[0.5208582912119847,3.5253276814173007]]}
+SSasympOrig	1	NAN {"value":["NaN"],"gradient":[[0.5208582912119847,"NaN"]]}
+SSasympOrig	2	NAN {"value":["NaN"],"gradient":[["NaN","NaN"]]}
+SSbiexp	base	FINITE {"value":[0.3005482878969759],"gradient":[[0.004354420874722253,-0.07101925882332144,0.4791417087880153,-0.211
+SSbiexp	1	NAN {"value":["NaN"],"gradient":[[0.004354420874722253,"NaN",0.4791417087880153,-0.211519660885038]]}
+SSbiexp	2	NAN {"value":["NaN"],"gradient":[["NaN","NaN",0.4791417087880153,-0.211519660885038]]}
+SSbiexp	3	NAN {"value":["NaN"],"gradient":[[0.004354420874722253,-0.07101925882332144,0.4791417087880153,"NaN"]]}
+SSbiexp	4	NAN {"value":["NaN"],"gradient":[[0.004354420874722253,-0.07101925882332144,"NaN","NaN"]]}
+SSfol	base	FINITE {"value":[5.632991662484421],"gradient":[[4.96123528778125,0.551112786742574,-5.632991662484421]]}
+SSfol	2	NAN {"value":["NaN"],"gradient":[["NaN","NaN","NaN"]]}
+SSfol	3	NAN {"value":["NaN"],"gradient":[["NaN","NaN","NaN"]]}
+SSfol	4	NAN {"value":["NaN"],"gradient":[["NaN","NaN","NaN"]]}
+SSgompertz	base	FINITE {"value":[6.065306597126334],"gradient":[[0.6065306597126334,-1.5163266492815834,-12.130613194252668]]}
+SSgompertz	1	NAN {"value":["NaN"],"gradient":[[0.6065306597126334,"NaN","NaN"]]}
+SSgompertz	2	NAN {"value":["NaN"],"gradient":[["NaN","NaN","NaN"]]}
+SSgompertz	3	NAN {"value":["NaN"],"gradient":[["NaN","NaN","NaN"]]}
+SSweibull	base	FINITE {"value":[8.163385783197606],"gradient":[[1,-0.22957677710029928,2.7026104468991643,1.8733068114200095]]}
+SSweibull	1	NAN {"value":["NaN"],"gradient":[[1,-0.22957677710029928,2.7026104468991643,1.8733068114200095]]}
+SSweibull	2	NAN {"value":["NaN"],"gradient":[[1,-0.22957677710029928,"NaN","NaN"]]}
+SSweibull	3	NAN {"value":["NaN"],"gradient":[[1,"NaN","NaN","NaN"]]}
+SSweibull	4	NAN {"value":["NaN"],"gradient":[[1,"NaN","NaN","NaN"]]}
+negativeBinomial	base	FINITE {"family":"negative.binomial","theta":2}
+negativeBinomial	0	ERROR 'theta' must be positive
+thetaMd	base	FINITE {"theta":5.924693785092684,"warnings":[]}
+thetaMd	2	ERROR thetaMd: dfr must be positive
+thetaMm	base	FINITE {"theta":7.705813953488374,"warnings":[]}
+thetaMm	2	ERROR thetaMm: dfr must be positive
+runmed	base	FINITE {"y":[3,3,3,4,4,5,5,5,5,5,5,7,8,8,7,3,3,3,4,4],"k":5,"warnings":[]}
+runmed	1	ERROR 'k' must be a number
+nknotsSmspl	base	FINITE 62
+nknotsSmspl	0	NAN "NaN"
+binomTest	base	FINITE {"method":"Exact binomial test","alternative":"two.sided","statistic":7,"statisticName":"number of successes",
+binomTest	0	ERROR 'x' must be nonnegative and integer
+binomTest	1	ERROR 'n' must be a positive integer >= 'x'
+poissonTest	base	FINITE {"method":"Exact Poisson test","alternative":"two.sided","statistic":10,"statisticName":"number of events","pa
+poissonTest	0	ERROR 'x' must be finite, nonnegative, and integer
+propTest	base	FINITE {"method":"1-sample proportions test without continuity correction","alternative":"two.sided","statistic":0,"s
+propTest	0	ERROR not enough data
+propTest	1	ERROR not enough data
+binomCI	base	FINITE {"estimate":0.35,"confInt":[0.18119182410108203,0.5671457233147638],"confLevel":0.95,"method":"wilson","sides"
+binomCI	0	ERROR 'x' must be a nonnegative integer
+binomCI	1	ERROR 'n' must be a nonnegative integer
+binomDiffCI	base	FINITE {"estimate":-0.15000000000000002,"confInt":[-0.4262928851655316,0.1535656124382589],"confLevel":0.95,"method":
+binomDiffCI	0	ERROR 'x1' must be a nonnegative integer
+binomDiffCI	1	ERROR 'n1' must be a nonnegative integer
+binomDiffCI	2	ERROR 'x2' must be a nonnegative integer
+binomDiffCI	3	ERROR 'n2' must be a nonnegative integer
+binomRatioCI	base	FINITE {"estimate":0.7,"confInt":[0.333713746972002,1.4683242882442902],"confLevel":0.95,"method":"katz.log","sides":
+binomRatioCI	0	ERROR 'x1' must be a nonnegative integer
+binomRatioCI	1	ERROR 'n1' must be a nonnegative integer
+binomRatioCI	2	ERROR 'x2' must be a nonnegative integer
+binomRatioCI	3	ERROR 'n2' must be a nonnegative integer
+binomDiffEquivalenceTest	base	FINITE {"method":"mn","estimate":-0.15000000000000002,"margin":0.2,"alpha":0.05,"statistic":[0.3223306043746237,-2.25
+binomDiffEquivalenceTest	0	ERROR 'x1' must be a nonnegative integer
+binomDiffEquivalenceTest	1	ERROR 'n1' must be a nonnegative integer
+binomDiffEquivalenceTest	2	ERROR 'x2' must be a nonnegative integer
+binomDiffEquivalenceTest	3	ERROR 'n2' must be a nonnegative integer
+esH	base	FINITE 0.4115168460674883
+esH	0	ERROR p1 and p2 must be probabilities in [0, 1]
+esH	1	ERROR p1 and p2 must be probabilities in [0, 1]
+partialR	base	FINITE -1
+partialR	1	ERROR column index NaN out of range (0 to 3)
+partialR	2	ERROR column index NaN out of range (0 to 3)
+coords	base	FINITE {"threshold":[0.5],"sensitivity":[0.8],"specificity":[0.8],"accuracy":[0.8],"tn":[4],"tp":[4],"fn":[1],"fp":[1
+coords	1	ERROR the thresholds must be numbers (not NaN)
+ciCoords	base	FINITE {"ret":["threshold","specificity","sensitivity"],"ci":{"threshold":[[0.5,0.5,0.5]],"specificity":[[0.4,0.8,1]]
+ciCoords	1	ERROR the thresholds must be numbers (not NaN)
+seSpPPVNPV	base	FINITE {"cutpoint":3,"times":[5],"n":12,"competingRisks":false,"tp":[1],"fp":[0.2857142857142857],"ppv":[0.56],"npv":
+seSpPPVNPV	0	ERROR 'cutpoint' must be a number
+factanal	base	NAN {"uniquenesses":[0.1900000265074642,0.35999996583469995,0.5099999301216398,0.6400000017884161],"loadings":[[0.
+factanal	1	ERROR 'factors' must be a positive integer
+epiSsequb	base	FINITE {"nTotal":138,"nTreat":69,"nControl":69,"nTotalUnrounded":137.0215576106876,"nTreatUnrounded":68.5107788053438
+epiSsequb	0	ERROR 'treat' must be finite
+epiSsequb	1	ERROR 'control' must be finite
+epiSsequb	2	ERROR 'delta' must be nonnegative and finite
+epiSsequc	base	FINITE {"nTotal":138,"nTreat":69,"nControl":69,"nTotalUnrounded":137.02155761068767,"nTreatUnrounded":68.510778805343
+epiSsequc	0	ERROR 'treat' must be finite
+epiSsequc	1	ERROR 'control' must be finite
+epiSsequc	2	ERROR 'sigma' must be positive and finite
+epiSsequc	3	ERROR 'delta' must be nonnegative and finite
+epiSsninfb	base	FINITE {"nTotal":396,"nTreat":198,"nControl":198,"nTotalUnrounded":395.6836628492652,"nTreatUnrounded":197.8418314246
+epiSsninfb	0	ERROR 'treat' must be finite
+epiSsninfb	1	ERROR 'control' must be finite
+epiSsninfb	2	ERROR 'delta' must be nonnegative and finite
+epiSsninfc	base	FINITE {"nTotal":100,"nTreat":50,"nControl":50,"nTotalUnrounded":98.92091571231633,"nTreatUnrounded":49.4604578561581
+epiSsninfc	0	ERROR 'treat' must be finite
+epiSsninfc	1	ERROR 'control' must be finite
+epiSsninfc	2	ERROR 'sigma' must be positive and finite
+epiSsninfc	3	ERROR 'delta' must be nonnegative and finite
+epiSssupb	base	FINITE {"nTotal":220,"nTreat":110,"nControl":110,"nTotalUnrounded":219.82425713848048,"nTreatUnrounded":109.912128569
+epiSssupb	0	ERROR 'treat' must be finite
+epiSssupb	1	ERROR 'control' must be finite
+epiSssupb	2	ERROR 'delta' must be nonnegative and finite
+epiSssupc	base	FINITE {"nTotal":156,"nTreat":78,"nControl":78,"nTotalUnrounded":154.56393080049423,"nTreatUnrounded":77.281965400247
+epiSssupc	0	ERROR 'treat' must be finite
+epiSssupc	1	ERROR 'control' must be finite
+epiSssupc	2	ERROR 'sigma' must be positive and finite
+epiSssupc	3	ERROR 'delta' must be nonnegative and finite
+powerPaired2x2	base	FINITE {"power":0.37304520257074786,"npairs":100,"pb":0.1,"pc":0.2,"sigLevel":0.05,"alternative":"two.sided","nullOdd
+powerPaired2x2	0	ERROR 'pb' must be in [0, 1]
+powerPaired2x2	1	ERROR 'pc' must be in [0, 1]
+powerPaired2x2	2	ERROR 'npairs' must be a nonnegative safe integer
+ssizeCT	base	FINITE {"nE":142,"nC":142,"warnings":[]}
+ssizeCT	0	ERROR 'power' must be strictly between 0 and 1
+ssizeCT	1	ERROR 'k' must be positive and finite
+ssizeCT	2	ERROR 'pE' must be in [0, 1]
+ssizeCT	3	ERROR 'pC' must be in [0, 1]
+ssizeCT	4	ERROR 'RR' must be positive and finite
+powerCT	base	FINITE 0.6543378830489771
+powerCT	0	ERROR 'nE' must be positive and finite
+powerCT	1	ERROR 'nC' must be positive and finite
+powerCT	2	ERROR 'pE' must be in [0, 1]
+powerCT	3	ERROR 'pC' must be in [0, 1]
+powerCT	4	ERROR 'RR' must be positive and finite
+ssizeEpi	base	FINITE 127
+ssizeEpi	0	ERROR 'power' must be in [0, 1]
+ssizeEpi	1	ERROR 'theta' must be positive and finite
+ssizeEpi	2	ERROR 'p' must be in [0, 1]
+ssizeEpi	3	ERROR 'psi' must be in [0, 1]
+ssizeEpi	4	ERROR 'rho2' must be in [0, 1]
+powerEpi	base	FINITE 0.7038015554806427
+powerEpi	0	ERROR 'n' must be positive and finite
+powerEpi	1	ERROR 'theta' must be positive and finite
+powerEpi	2	ERROR 'p' must be in [0, 1]
+powerEpi	3	ERROR 'psi' must be in [0, 1]
+powerEpi	4	ERROR 'rho2' must be in [0, 1]
+numDEpi	base	FINITE 76
+numDEpi	0	ERROR 'power' must be strictly between 0 and 1
+numDEpi	1	ERROR 'theta' must be positive and finite
+numDEpi	2	ERROR 'p' must be in [0, 1]
+numDEpi	3	ERROR 'rho2' must be in [0, 1]
+ph2simon	base	FINITE {"out":[{"r1":4,"n1":18,"r":10,"n":33,"enP0":22.254692764070708,"petP0":0.7163538157286196},{"r1":7,"n1":25,"r
+ph2simon	0	ERROR 'pu' must be in [0, 1]
+ph2simon	1	ERROR 'pa' must be in [0, 1]
+ph2simon	2	ERROR 'ep1' must be in [0, 1]
+ph2simon	3	ERROR 'ep2' must be in [0, 1]
+ph2single	base	FINITE {"designs":[{"n":35,"r":11,"typeIError":0.03435740069549295,"typeIIError":0.19517450343063758},{"n":36,"r":11,
+ph2single	0	ERROR 'pu' must be in [0, 1]
+ph2single	1	ERROR 'pa' must be in [0, 1]
+ph2single	2	ERROR 'ep1' must be in (0, 1)
+ph2single	3	ERROR 'ep2' must be in (0, 1)
+powerEpiInt	base	FINITE {"power":0.8227102176629351,"warnings":[]}
+powerEpiInt	0	ERROR powerEpiInt: 'n' must be positive and finite
+powerEpiInt	1	ERROR powerEpiInt: 'theta' must be positive and finite
+powerEpiInt	2	ERROR powerEpiInt: 'psi' must be a probability
+ssizeEpiInt	base	FINITE {"n":174,"warnings":[]}
+ssizeEpiInt	0	ERROR ssizeEpiInt: 'power' must be strictly between 0 and 1
+ssizeEpiInt	1	ERROR ssizeEpiInt: 'theta' must be positive and finite
+ssizeEpiInt	2	ERROR ssizeEpiInt: 'psi' must be a probability
+powerStratify	base	FINITE 0.9012911394398166
+powerStratify	0	ERROR powerStratify: 'n' must be positive and finite
+powerStratify	1	ERROR powerStratify: 'timeUnit' must be positive and finite
+powerStratify	4	ERROR powerStratify: 'HR' must be positive and finite
+ssizeStratify	base	FINITE 105
+ssizeStratify	0	ERROR ssizeStratify: 'power' must be strictly between 0 and 1
+ssizeStratify	1	ERROR ssizeStratify: 'timeUnit' must be positive and finite
+ssizeStratify	4	ERROR ssizeStratify: 'HR' must be positive and finite
+ssizePaired2x2	base	FINITE {"npairs":249,"power":0.8014460666091332,"warnings":[]}
+ssizePaired2x2	0	ERROR 'pb' must be in [0, 1]
+ssizePaired2x2	1	ERROR 'pc' must be in [0, 1]
+ssizePaired2x2	2	ERROR ssizePaired2x2: 'power' must be strictly between 0 and 1
+epiSssimpleestb	base	FINITE 897
+epiSssimpleestb	0	ERROR epiSssimpleestb: 'Py' must be a probability
+epiSssimpleestb	1	ERROR epiSssimpleestb: 'epsilon' must be positive and finite
+epiSssimpleestc	base	FINITE 16
+epiSssimpleestc	0	ERROR epiSssimpleestc: 'xbar' must be finite
+epiSssimpleestc	1	ERROR epiSssimpleestc: 'sigma' must be positive and finite
+epiSssimpleestc	2	ERROR epiSssimpleestc: 'epsilon' must be positive and finite
+twoSampleProportionEquality	base	FINITE 54.94215814044362
+twoSampleProportionEquality	0	ERROR twoSampleProportionEquality: 'alpha' must be strictly between 0 and 1
+twoSampleProportionEquality	1	ERROR twoSampleProportionEquality: 'beta' must be strictly between 0 and 1
+twoSampleProportionEquality	2	ERROR twoSampleProportionEquality: 'p1' must be a probability in [0, 1]
+twoSampleProportionEquality	3	ERROR twoSampleProportionEquality: 'p2' must be a probability in [0, 1]
+twoSampleProportionEquality	4	ERROR twoSampleProportionEquality: 'k' must be positive and finite
+twoSampleProportionEquivalence	base	FINITE 132.26386463809425
+twoSampleProportionEquivalence	0	ERROR twoSampleProportionEquivalence: 'alpha' must be strictly between 0 and 1
+twoSampleProportionEquivalence	1	ERROR twoSampleProportionEquivalence: 'beta' must be strictly between 0 and 1
+twoSampleProportionEquivalence	2	ERROR twoSampleProportionEquivalence: 'p1' must be a probability in [0, 1]
+twoSampleProportionEquivalence	3	ERROR twoSampleProportionEquivalence: 'p2' must be a probability in [0, 1]
+twoSampleProportionEquivalence	4	ERROR twoSampleProportionEquivalence: 'k' must be positive and finite
+twoSampleProportionEquivalence	5	ERROR twoSampleProportionEquivalence: 'delta' must be a finite number
+twoSampleProportionEquivalence	6	ERROR twoSampleProportionEquivalence: 'margin' must be a finite number
+twoSampleProportionNis	base	FINITE 24.386753526300183
+twoSampleProportionNis	0	ERROR twoSampleProportionNis: 'alpha' must be strictly between 0 and 1
+twoSampleProportionNis	1	ERROR twoSampleProportionNis: 'beta' must be strictly between 0 and 1
+twoSampleProportionNis	2	ERROR twoSampleProportionNis: 'p1' must be a probability in [0, 1]
+twoSampleProportionNis	3	ERROR twoSampleProportionNis: 'p2' must be a probability in [0, 1]
+twoSampleProportionNis	4	ERROR twoSampleProportionNis: 'k' must be positive and finite
+twoSampleProportionNis	5	ERROR twoSampleProportionNis: 'delta' must be a finite number
+twoSampleProportionNis	6	ERROR twoSampleProportionNis: 'margin' must be a finite number
+twoSampleMeanEquality	base	FINITE 62.79103787479271
+twoSampleMeanEquality	0	ERROR twoSampleMeanEquality: 'alpha' must be strictly between 0 and 1
+twoSampleMeanEquality	1	ERROR twoSampleMeanEquality: 'beta' must be strictly between 0 and 1
+twoSampleMeanEquality	2	ERROR twoSampleMeanEquality: 'sigma' must be positive and finite
+twoSampleMeanEquality	3	ERROR twoSampleMeanEquality: 'k' must be positive and finite
+twoSampleMeanEquality	4	ERROR twoSampleMeanEquality: 'margin' must be a finite number
+twoSampleMeanEquivalence	base	FINITE 7.61230875614931
+twoSampleMeanEquivalence	0	ERROR twoSampleMeanEquivalence: 'alpha' must be strictly between 0 and 1
+twoSampleMeanEquivalence	1	ERROR twoSampleMeanEquivalence: 'beta' must be strictly between 0 and 1
+twoSampleMeanEquivalence	2	ERROR twoSampleMeanEquivalence: 'sigma' must be positive and finite
+twoSampleMeanEquivalence	3	ERROR twoSampleMeanEquivalence: 'k' must be positive and finite
+twoSampleMeanEquivalence	4	ERROR twoSampleMeanEquivalence: 'delta' must be a finite number
+twoSampleMeanEquivalence	5	ERROR twoSampleMeanEquivalence: 'margin' must be a finite number
+twoSampleMeanNis	base	FINITE 197.84183142463252
+twoSampleMeanNis	0	ERROR twoSampleMeanNis: 'alpha' must be strictly between 0 and 1
+twoSampleMeanNis	1	ERROR twoSampleMeanNis: 'beta' must be strictly between 0 and 1
+twoSampleMeanNis	2	ERROR twoSampleMeanNis: 'sigma' must be positive and finite
+twoSampleMeanNis	3	ERROR twoSampleMeanNis: 'k' must be positive and finite
+twoSampleMeanNis	4	ERROR twoSampleMeanNis: 'delta' must be a finite number
+twoSampleMeanNis	5	ERROR twoSampleMeanNis: 'margin' must be a finite number
+twoSampleSurvivalEquality	base	FINITE 40.229258953885555
+twoSampleSurvivalEquality	0	ERROR twoSampleSurvivalEquality: 'alpha' must be strictly between 0 and 1
+twoSampleSurvivalEquality	1	ERROR twoSampleSurvivalEquality: 'beta' must be strictly between 0 and 1
+twoSampleSurvivalEquality	2	ERROR twoSampleSurvivalEquality: 'lam1' must be positive and finite
+twoSampleSurvivalEquality	3	ERROR twoSampleSurvivalEquality: 'lam2' must be positive and finite
+twoSampleSurvivalEquality	4	ERROR twoSampleSurvivalEquality: 'k' must be positive and finite
+twoSampleSurvivalEquality	5	ERROR twoSampleSurvivalEquality: 'ttotal' must be positive and finite
+twoSampleSurvivalEquality	6	ERROR twoSampleSurvivalEquality: 'taccrual' must be positive and finite
+twoSampleSurvivalEquality	7	ERROR twoSampleSurvivalEquality: 'gamma' must be a finite number
+twoSampleSurvivalEquivalence	base	FINITE 276.2304267855569
+twoSampleSurvivalEquivalence	0	ERROR twoSampleSurvivalEquivalence: 'alpha' must be strictly between 0 and 1
+twoSampleSurvivalEquivalence	1	ERROR twoSampleSurvivalEquivalence: 'beta' must be strictly between 0 and 1
+twoSampleSurvivalEquivalence	2	ERROR twoSampleSurvivalEquivalence: 'lam1' must be positive and finite
+twoSampleSurvivalEquivalence	3	ERROR twoSampleSurvivalEquivalence: 'lam2' must be positive and finite
+twoSampleSurvivalEquivalence	4	ERROR twoSampleSurvivalEquivalence: 'k' must be positive and finite
+twoSampleSurvivalEquivalence	5	ERROR twoSampleSurvivalEquivalence: 'ttotal' must be positive and finite
+twoSampleSurvivalEquivalence	6	ERROR twoSampleSurvivalEquivalence: 'taccrual' must be positive and finite
+twoSampleSurvivalEquivalence	7	ERROR twoSampleSurvivalEquivalence: 'gamma' must be a finite number
+twoSampleSurvivalEquivalence	8	ERROR twoSampleSurvivalEquivalence: 'margin' must be a finite number
+twoSampleSurvivalNis	base	FINITE 49.51337489836048
+twoSampleSurvivalNis	0	ERROR twoSampleSurvivalNis: 'alpha' must be strictly between 0 and 1
+twoSampleSurvivalNis	1	ERROR twoSampleSurvivalNis: 'beta' must be strictly between 0 and 1
+twoSampleSurvivalNis	2	ERROR twoSampleSurvivalNis: 'lam1' must be positive and finite
+twoSampleSurvivalNis	3	ERROR twoSampleSurvivalNis: 'lam2' must be positive and finite
+twoSampleSurvivalNis	4	ERROR twoSampleSurvivalNis: 'k' must be positive and finite
+twoSampleSurvivalNis	5	ERROR twoSampleSurvivalNis: 'ttotal' must be positive and finite
+twoSampleSurvivalNis	6	ERROR twoSampleSurvivalNis: 'taccrual' must be positive and finite
+twoSampleSurvivalNis	7	ERROR twoSampleSurvivalNis: 'gamma' must be a finite number
+twoSampleSurvivalNis	8	ERROR twoSampleSurvivalNis: 'margin' must be a finite number
+coxEquality	base	FINITE 245.27749169840894
+coxEquality	0	ERROR coxEquality: 'alpha' must be strictly between 0 and 1
+coxEquality	1	ERROR coxEquality: 'beta' must be strictly between 0 and 1
+coxEquality	2	ERROR coxEquality: 'loghr' must be a finite number
+coxEquality	3	ERROR coxEquality: 'p1' must be strictly between 0 and 1
+coxEquality	4	ERROR coxEquality: 'd' must be a probability in (0, 1]
+coxEquivalence	base	FINITE 211.4530210041475
+coxEquivalence	0	ERROR coxEquivalence: 'alpha' must be strictly between 0 and 1
+coxEquivalence	1	ERROR coxEquivalence: 'beta' must be strictly between 0 and 1
+coxEquivalence	2	ERROR coxEquivalence: 'loghr' must be a finite number
+coxEquivalence	3	ERROR coxEquivalence: 'p1' must be strictly between 0 and 1
+coxEquivalence	4	ERROR coxEquivalence: 'd' must be a probability in (0, 1]
+coxEquivalence	5	ERROR coxEquivalence: 'delta' must be a finite number
+coxNis	base	FINITE 772.8196540024705
+coxNis	0	ERROR coxNis: 'alpha' must be strictly between 0 and 1
+coxNis	1	ERROR coxNis: 'beta' must be strictly between 0 and 1
+coxNis	2	ERROR coxNis: 'loghr' must be a finite number
+coxNis	3	ERROR coxNis: 'p1' must be strictly between 0 and 1
+coxNis	4	ERROR coxNis: 'd' must be a probability in (0, 1]
+coxNis	5	ERROR coxNis: 'delta' must be a finite number
+mcnemarSampleSize	base	FINITE 85.90364106926575
+mcnemarSampleSize	0	ERROR mcnemarSampleSize: 'alpha' must be strictly between 0 and 1
+mcnemarSampleSize	1	ERROR mcnemarSampleSize: 'beta' must be strictly between 0 and 1
+mcnemarSampleSize	2	ERROR mcnemarSampleSize: 'psai' must be positive and finite
+mcnemarSampleSize	3	ERROR mcnemarSampleSize: 'paid' must be a probability in (0, 1]
+gsdesignBinomial	base	FINITE {"ifrac":[0.5,1],"sigLevel":0.05,"power":0.8,"alternative":"two.sided","deltaEb":0.5,"efficacyBoundary":[2.796
+gsdesignBinomial	1	ERROR gsdesignBinomial: 'pC' must be in (0, 1)
+gsdesignBinomial	2	ERROR gsdesignBinomial: 'pE' must be in (0, 1)
+gsdesignNormal	base	FINITE {"ifrac":[0.5,1],"sigLevel":0.05,"power":0.8,"alternative":"two.sided","deltaEb":0.5,"efficacyBoundary":[2.796
+gsdesignNormal	1	ERROR gsdesignNormal: 'delta' must be a finite number other than 0
+gsdesignSurvival	base	FINITE {"ifrac":[0.5,1],"sigLevel":0.05,"power":0.8,"alternative":"two.sided","deltaEb":0.5,"efficacyBoundary":[2.796
+gsdesignSurvival	1	ERROR gsdesignSurvival: 'hazRatio' must be positive and not 1
+pgrubbs	base	FINITE 0.882882483513872
+pgrubbs	1	NAN "NaN"
+qgrubbs	base	FINITE 1.5634969533803305
+qgrubbs	1	NAN "NaN"
+heterogeneityIntervals	base	FINITE {"H":1.4907119849998598,"lH":1.0447689193833736,"uH":2.1269987850842518,"I2":0.55,"lI2":0.0838649240706486,"uI
+heterogeneityIntervals	0	NAN {"H":"NaN","lH":"NaN","uH":"NaN","I2":"NaN","lI2":"NaN","uI2":"NaN"}
+heterogeneityIntervals	1	NAN {"H":"NaN","lH":"NaN","uH":"NaN","I2":"NaN","lI2":"NaN","uI2":"NaN"}
+heterogeneityIntervals	2	NAN {"H":1.4907119849998598,"lH":"NaN","uH":"NaN","I2":0.55,"lI2":"NaN","uI2":"NaN"}
+pWeightedChisq	base	FINITE 0.864243762689312
+pWeightedChisq	0	NAN "NaN"
+genqInterval	base	FINITE [0,1.272870455733306]
+genqInterval	3	NAN ["NaN","NaN"]
+rfree1way	base	FINITE {"y":[0.2655086631421,0.37212389963679016,0.5728533633518964,0.9082077899947762,0.2016819310374558,0.898389684
+rfree1way	0	ERROR rfree1way: 'n' must be a positive integer
+powerFree1wayTest	base	FINITE {"n":20,"delta":[0.5],"mu":[0],"sigLevel":0.05,"power":0.14761150411601545,"alternative":"two.sided","link":"l
+powerFree1wayTest	0	ERROR argument 'n' is NaN (R's NA)
+boxCox	base	FINITE [1.4641016151377544,0,2,0,2.4721359549995796,4,0.8284271247461903,2.8989794855663558,2.4721359549995796,1.4641
+boxCox	1	NAN ["NaN","NaN","NaN","NaN","NaN","NaN","NaN","NaN","NaN","NaN","NaN","NaN","NaN","NaN","NaN","NaN","NaN","NaN","
+invBoxCox	base	FINITE [6.25,2.25,9,2.25,12.25,30.25,4,16,12.25,6.25,12.25,25,30.25,20.25,30.25,6.25,4,6.25,25,9]
+invBoxCox	1	NAN ["NaN","NaN","NaN","NaN","NaN","NaN","NaN","NaN","NaN","NaN","NaN","NaN","NaN","NaN","NaN","NaN","NaN","NaN","
+kpssStatistic	base	FINITE 0.22745829846040036
+kpssStatistic	2	ERROR argument 'lag' is NaN (R's NA)
+kpssPValue	base	FINITE 0.1
+kpssPValue	0	NAN "NaN"
+ocsbCritical	base	FINITE -1.8029627911815704
+ocsbCritical	0	NAN "NaN"
+ma	base	NAN ["NaN",2.6666666666666665,1.9999999999999998,3.333333333333333,5,5.333333333333333,5.666666666666666,4.3333333
+ma	1	ERROR argument 'order' is NaN (R's NA)
+easterSunday	base	FINITE [4,12]
+easterSunday	0	NAN ["NaN","NaN"]
+nextn	base	FINITE 8
+nextn	0	ERROR 'n' must be a non-negative integer
+kernelValue	base	FINITE 0.2
+kernelValue	1	NAN "NaN"
+armaToMa	base	FINITE [0.8,0.4,0.2,0.1,0.05]
+armaToMa	2	ERROR invalid value of lag.max
+arimaSim	base	FINITE [1.6142420027024456,1.196964237762654,-0.022758461660476792,-2.226079118007738,0.01189135913923911,-0.03898792
+arimaSim	1	ERROR 'n' must be a positive integer
+kalmanForecast	base	FINITE {"pred":[1.2,1.2,1.2],"var":[2.8,3.0999999999999996,3.3999999999999995]}
+kalmanForecast	0	ERROR 'nAhead' must be non-negative
+rbeta	base	FINITE [0.5,0.5,0.5,0.5,0.5]
+rbeta	0	ERROR n must be a non-negative finite number
+rbinom	base	NAN ["NaN","NaN","NaN","NaN","NaN"]
+rbinom	0	ERROR n must be a non-negative finite number
+runif	base	FINITE [0.2655086631421,0.37212389963679016,0.5728533633518964,0.9082077899947762,0.2016819310374558]
+runif	0	ERROR n must be a non-negative finite number
+rnorm	base	FINITE [-0.6264538107423324,0.18364332422208224,-0.8356286124100472,1.5952808021377916,0.3295077718153605]
+rnorm	0	ERROR n must be a non-negative finite number
+rexp	base	FINITE [0.7551818331283452,1.181642779107106,0.1457067267037928,0.1397952618684978,0.43606862577917466]
+rexp	0	ERROR n must be a non-negative finite number
+rlnorm	base	FINITE [0.5344838250853253,1.20158716961723,0.4336018282551233,4.929713151775485,1.3902836232272207]
+rlnorm	0	ERROR n must be a non-negative finite number
+rlogis	base	FINITE [-1.0175307312461772,-0.523115992228662,0.29350240795314153,2.291945760332294,-1.3758152431035438]
+rlogis	0	ERROR n must be a non-negative finite number
+rcauchy	base	FINITE [1.1025199033259132,2.3538305982220424,-4.292626244472902,-0.2966425572864089,0.7346468613258843]
+rcauchy	0	ERROR n must be a non-negative finite number
+rweibull	base	NAN ["NaN","NaN","NaN","NaN","NaN"]
+rweibull	0	ERROR n must be a non-negative finite number
+rinvgamma	base	NAN ["NaN","NaN","NaN","NaN","NaN"]
+rinvgamma	0	ERROR n must be a non-negative finite number
+rkumar	base	NAN ["NaN","NaN","NaN","NaN","NaN"]
+rkumar	0	ERROR n must be a non-negative finite number
+rpareto	base	FINITE [3.7663554483146977,2.6872770090178175,1.7456474273778733,1.1010696131617101,4.958302386614311]
+rpareto	0	ERROR n must be a non-negative finite number
+rtriang	base	FINITE [-0.36236743722110987,0.48106115334667265,0.10007161600515246,0.6054730610921979,-0.30909968563355505]
+rtriang	0	ERROR n must be a non-negative finite number
+rlaplace	base	FINITE [-0.7551818331283452,0.1457067267037928,1.999749809419537,-0.43606862577917466,-2.0340909603142983]
+rlaplace	0	ERROR n must be a non-negative finite number
+rarcsine	base	FINITE [0.16408514247906586,0.3044922779302819,0.6134412902429978,0.9793538214656818,0.0970500541678607]
+rarcsine	0	ERROR n must be a non-negative finite number
+rgamma	base	FINITE ["Infinity","Infinity","Infinity","Infinity","Infinity"]
+rgamma	0	ERROR n must be a non-negative finite number
+rchisq	base	NAN ["NaN","NaN","NaN","NaN","NaN"]
+rchisq	0	ERROR n must be a non-negative finite number
+rt	base	FINITE [-0.6264538107423324,0.18364332422208224,-0.8356286124100472,1.5952808021377916,0.3295077718153605]
+rt	0	ERROR n must be a non-negative finite number
+rf	base	FINITE [1,1,1,1,1]
+rf	0	ERROR n must be a non-negative finite number
+rpois	base	NAN ["NaN","NaN","NaN","NaN","NaN"]
+rpois	0	ERROR n must be a non-negative finite number
+rgeom	base	NAN ["NaN","NaN","NaN","NaN","NaN"]
+rgeom	0	ERROR n must be a non-negative finite number
+rhyper	base	NAN ["NaN","NaN","NaN","NaN","NaN"]
+rhyper	0	ERROR n must be a non-negative finite number
+rsignrank	base	NAN ["NaN","NaN","NaN","NaN","NaN"]
+rsignrank	0	ERROR n must be a non-negative finite number
+rnbinom	base	FINITE [3,2,2,2,2]
+rnbinom	0	ERROR n must be a non-negative finite number
+rnbinom	1	NAN ["NaN","NaN","NaN","NaN","NaN"]
+rwilcox	base	FINITE [4,6,5,8,9]
+rwilcox	0	ERROR n must be a non-negative finite number
+rwilcox	1	NAN ["NaN","NaN","NaN","NaN","NaN"]
+rwilcox	2	NAN ["NaN","NaN","NaN","NaN","NaN"]
+rmultinom	base	FINITE [[0,3],[0,3],[1,2],[2,1],[0,3]]
+rmultinom	0	ERROR n must be a non-negative finite number
+rmultinom	1	ERROR size must be non-negative, truncated to an integer up to 2147483647

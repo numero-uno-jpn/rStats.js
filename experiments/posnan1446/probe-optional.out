@@ -1,0 +1,12 @@
+ok | classIntervals n | NaN: THROWN n must be a whole number of classes | default: {"var":[3,1,4,1,5,9,2,6,5,3,5,8,9,7,9,3,2,3,8,4],"
+ok | pgrubbs type | NaN: THROWN Grubbs type NaN is not supported (type 10 only) | default: 0.882882483513872
+ok | qgrubbs type | NaN: THROWN Grubbs type NaN is not supported (type 10 only) | default: 1.5634969533803305
+ok | predictAr nAhead | NaN: THROWN 'n.ahead' is NA | default: {"pred":[4.85],"se":[2.7003898354048617]}
+ok | predictArima nAhead | NaN: THROWN 'n.ahead' is NA | default: {"pred":[4.68291807919674],"se":[2.591055850109676
+ok | psigamma deriv | NaN: "NaN" | default: 0.42278433509846713
+ok | qbirthday prob | NaN: "NaN" | default: 23
+ok | seq from | NaN: THROWN 'from' must be a finite number | default: [1,2,3,4,5]
+ok | seq to | NaN: THROWN 'to' must be a finite number | default: [1,2]
+ok | smoothEnds k | NaN: THROWN bandwidth 'k' must be >= 1 and odd! | default: [1,1,4,1,5,9,2,6,5,3,5,8,9,7,9,3,2,3,8,8]
+ok | specTaper p | NaN: THROWN 'p' must be between 0 and 0.5 | default: [0.43933982822017864,0.8535533905932737,4,1,5,9,2,
+ok | tabulate nbins | NaN: THROWN missing value where TRUE/FALSE needed | default: [1,2,0,0,1]
