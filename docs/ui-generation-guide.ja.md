@@ -179,3 +179,10 @@ model-result はアプリの状態管理に属するため、rStats.js は fit �
 - P4: developer / unclassified API。
 
 この優先順位は作業順を決めるための診断情報です。adapter の実装が存在することや、入力値の統計的妥当性を保証するものではありません。特に DataFrame と model-result はアプリ固有のデータ管理に依存するため、ライブラリ側で特定の保存形式を強制しません。
+
+
+## 10. JSON-compatible record input adapter
+
+`record-input` controls can often share a JSON object editor, provided the target API's declared record shape is JSON-compatible. The adapter should reject `null`, arrays, and non-object JSON values, then pass the parsed object itself to `onChange`. The normal argument builder still validates the declared record value shape before invocation.
+
+The sample app includes this reusable adapter. It is not a universal semantic editor: options such as contrasts, factor levels, or model-specific maps still need domain-aware labels and validation when a generic JSON object would be ambiguous.
