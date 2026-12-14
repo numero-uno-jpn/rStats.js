@@ -379,3 +379,12 @@ UI metadata manifest に、関数、overload、parameter、再帰型構造、con
 - gap report に overload-specific `controlExclusions` の一覧 `excludedControls` を追加。制約による意図的除外と metadata 欠落を区別する（commit `7e455c3`、仕様書 `abc79e5`）。
 
 - sample TypeScript check first failed with TypeScript 6 diagnostic TS5112 because explicit source files were supplied while a root tsconfig exists. Added `--ignoreConfig` to the standalone `tsc` invocation (commit `de4d46f`); the next workflow run will verify the actual sample types.
+
+
+## 2026-12-14 — readable fallback labels
+
+- UI control に `labelSource`（explicit / generated）を追加。明示 label がない場合は末尾 path segment の共通辞書と camelCase 分割で読みやすい fallback label を生成する。
+- common labels include input values, outcome values, model formula, alternative hypothesis, paired samples, confidence level, missing-value action, standard deviation, degrees of freedom, and common distribution options.
+- `controlsWithFallbackLabel` と gap report は label が path と同一かではなく `labelSource === "generated"` を数える。見た目が改善しても意味情報が手書きされていない事実は隠さない。
+- UI metadata schema / runtime type / guide を更新。実際の UI workflow で再生成・検証する必要あり。
+- commits: `df77886` fallback labels; `10b9c41` schema; `8284cb5` runtime type; `ca2e501` gap report; `4738b31` format docs; `4f58143` developer guide.
