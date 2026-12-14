@@ -80,7 +80,8 @@
         "analysisFunctions",
         "supportFunctions",
         "developerFunctions",
-        "unclassifiedFunctions"
+        "unclassifiedFunctions",
+        "functionRoleOverrides"
       ],
       "properties": {
         "functionSymbols": {
@@ -176,6 +177,10 @@
           "minimum": 0
         },
         "unclassifiedFunctions": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "functionRoleOverrides": {
           "type": "integer",
           "minimum": 0
         }
