@@ -54,6 +54,13 @@ describe("multivariate H3: caSummary with nd below the rank", () => {
       expect((s.columns.values as unknown as string[][]).map((r) => r[2]!.trim())).toEqual(colQlt);
     });
   }
+  it("a supplementary row before the active ones does not shift their distances (GLM's diff review H1, a false alarm)", () => {
+    const t = [[20, 4, 2, 6], [5, 18, 7, 1], [3, 6, 25, 4], [4, 2, 3, 19], [9, 9, 1, 2]];
+    const qa = (caSummary(ca(t, { suprow: [1], nd: 2 })).rows.values as unknown as string[][]).slice(1).map((r) => r[2]!.trim());
+    const qb = (caSummary(ca(t.slice(1), { nd: 2 })).rows.values as unknown as string[][]).map((r) => r[2]!.trim());
+    expect(qa).toEqual(qb);
+    expect(qa).toEqual(["842", "989", "997", "846"]);
+  });
   it("every dimension kept: qlt 1000 (R)", () => {
     const v = caSummary(ca(tab4, { nd: 3 })).rows.values as unknown as string[][];
     expect(v.map((r) => r[2]!.trim())).toEqual(["1000", "1000", "1000", "1000"]);

@@ -337,10 +337,10 @@ removed. Approximate sizes after minification and gzip:
 | the Conover and Nemenyi tests / `varRoc`, `covRoc` and `powerRocTest` (from `/tests`) | 54.8 / 20.1 KB |
 | the influence diagnostics of lm and glm (from `/tests`) | 51.4 KB |
 | `loess` with its methods / `smoothSpline` with its predictions (from `/smoothing`) | 46.6 / 6.5 KB |
-| `nlm`, `nlminb` and `constrOptim` (from `/numerics`) / `mle` with its methods (from `/regression`) | 19.4 / 28.1 KB |
+| `nlm`, `nlminb` and `constrOptim` (from `/numerics`) / `mle` with its methods (from `/regression`) | 19.5 / 28.2 KB |
 | `fft` and `specPgram` / `structTS` with `tsSmooth` (from `/timeseries`) | 6.4 / 17.5 KB |
 | `bs`, `ns` and `interpSpline` (from `/smoothing`) / `free1way` with its summary, intervals and power (from `/tests`) | 6.2 / 61.0 KB |
-| everything in the main entry point (`dist/rstats.js`) | 523.7 KB |
+| everything in the main entry point (`dist/rstats.js`) | 523.9 KB |
 | everything in `/emmeans` | 126.7 KB |
 
 (`npm run size` measures these.)

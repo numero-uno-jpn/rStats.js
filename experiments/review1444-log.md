@@ -92,3 +92,19 @@ nsdiffs と同じ答え。決め手を欠くのは G1 (選んだ次数が maxlag
     D1472 (r-bug suspected)、ts132spectrum.test.ts と fuzz1351-timeseries-spec の既知の違い、手引き 10 章 (lh: crit 0.269 →
     0.275、距離 0.447 → 0.436、oracle/guide10.R も同じ規則に) と TSDoc・日本語の訳を直した。
 - 試験: test/review1444.test.ts に supsmu・cpgram (修正前のコードで落ちる)。
+- special1b1 (gamma・不完全ガンマ): 浅い型は所見 1 件 (H1: x < -181.6 で極のすぐ外の gamma が -0、GLM が取り下げ)。深い型は
+  effort "medium" で 3 回、"low" で 3 回、どれも出力の上限で失敗。ここで打ち切った (この 5 ファイルは深い型が未実施)。
+- special1b2 (beta・dd): 所見 2 件 (lbeta の負の引数・0 の引数、GLM が取り下げ)、深い型は所見 0。
+- GLM の費用: 1 部分 約 0.05〜0.08 ドル、失敗した呼び出しも 1 回 約 0.05 ドル。
+
+## 4. 公開の準備 (2026-12-14)
+- 差分のレビュー (GLM、`--prompt diff`、main からの src の差分 12 ファイル 1 まとまり、報告 experiments/review1444-glm-diff1-diff.md):
+  所見 3 件・GLM の確認 2 件、本物 0。G1 (tukeySmooth の n = 3 が R の 3 1 1 でない) はユーザーの決定で意図した違い。H1 (caSummary
+  の距離が補助の点の後でずれる) は偽の警報: rowdist・coldist は補助の点を含む全行・全列の長さで、補助の行を先に置いても能動の行の
+  qlt は補助の行のない表と同じ (842 989 997 846、試験に足した)。H2 (欠けた予測変数の警告が最初の 1 つだけ) は GLM も取り下げ
+  (R の警告も 1 回だけ: probe1.out)。
+  (scripts/glm-review.mjs は報告を review1443-glm-<part>.md に書くので、1.44.3 の diff1 を上書きした → 1.44.4 の名前に移し、
+  1.44.3 のものは git から戻した)
+- ビルド・大きさの表・差異の DB・デモの例・日本語の訳 (stale 0)・tsc・照合していない関数 0。
+- Node 22 の全体の試験: 落ちた 10 件のうち 6 件は今回の変更 (cpgram の TSDoc が R の名前の決まった形でなくなった → 対応表・
+  網羅の一覧・R の名前の試験、デモの cpgram の例) で、直した。残りは既知の precleanroomBits の 4 件。

@@ -158,19 +158,19 @@ M シリーズの Mac で 5〜10 群なら比較 1 つに約 1 秒、30 群 (自
 |---|---|---|
 | `pnorm` | 9.6 KB | 3.9 KB |
 | `setSeed`、`rnorm` | 10.5 KB | 4.2 KB |
-| `solve` / `svd` / `eigen` | 11.8 / 11.4 / 18.9 KB | 4.4 / 4.4 / 7.1 KB |
+| `solve` / `svd` / `eigen` | 11.9 / 11.4 / 18.9 KB | 4.4 / 4.4 / 7.1 KB |
 | `wilcoxTest` | 77.6 KB | 29.7 KB |
 | `fisherTest` | 70.0 KB | 30.6 KB |
 | `tTest` | 103.6 KB | 43.1 KB |
 | `qbeta` | 105.1 KB | 46.5 KB |
 | `pt`、`qt` | 96.4 KB | 43.0 KB |
-| `glm`、`glmSummary` / `glm` とすべてのメソッド | 134.5 / 176.8 KB | 52.7 / 70.8 KB |
-| メインの入口のすべて | 1421.0 KB | 523.7 KB |
+| `glm`、`glmSummary` / `glm` とすべてのメソッド | 134.5 / 176.9 KB | 52.7 / 70.8 KB |
+| メインの入口のすべて | 1421.4 KB | 523.9 KB |
 | `@numero-uno-jpn/rstats/distributions` (全体) | 272.3 KB | 106.4 KB |
-| `@numero-uno-jpn/rstats/tests` (全体) | 1191.6 KB | 444.8 KB |
-| `@numero-uno-jpn/rstats/linalg` (全体) | 77.0 KB | 27.6 KB |
-| `@numero-uno-jpn/rstats/descriptive` (全体) | 242.6 KB | 97.6 KB |
-| `@numero-uno-jpn/rstats/numerics` (全体) | 102.8 KB | 40.6 KB |
+| `@numero-uno-jpn/rstats/tests` (全体) | 1191.9 KB | 445.0 KB |
+| `@numero-uno-jpn/rstats/linalg` (全体) | 77.3 KB | 27.7 KB |
+| `@numero-uno-jpn/rstats/descriptive` (全体) | 242.8 KB | 97.6 KB |
+| `@numero-uno-jpn/rstats/numerics` (全体) | 103.0 KB | 40.6 KB |
 | `@numero-uno-jpn/rstats/special` (全体) | 74.5 KB | 32.9 KB |
 | `@numero-uno-jpn/rstats/mixed`: `lmer` だけ / lmerTest の検定も | 81.7 / 196.8 KB | 30.4 / 80.9 KB |
 | `@numero-uno-jpn/rstats/mixed`: `glmer` だけ / `glmerSummary`・`glmerAnova`・`glmerPredict` も | 152.0 / 199.2 KB | 59.5 / 79.5 KB |
@@ -178,9 +178,9 @@ M シリーズの Mac で 5〜10 群なら比較 1 つに約 1 秒、30 群 (自
 | `@numero-uno-jpn/rstats/regression`: `polr` だけ / その関数をすべて | 154.8 / 195.0 KB | 60.7 / 78.3 KB |
 | `@numero-uno-jpn/rstats/regression`: `rlm` だけ / その関数をすべて | 68.9 / 69.4 KB | 25.3 / 25.5 KB |
 | `@numero-uno-jpn/rstats/regression`: `nls` だけ / その関数をすべて | 32.1 / 118.6 KB | 11.6 / 49.9 KB |
-| `@numero-uno-jpn/rstats/regression` (全体) | 572.9 KB | 216.6 KB |
-| `@numero-uno-jpn/rstats/multivariate` (全体) | 245.6 KB | 95.7 KB |
-| `@numero-uno-jpn/rstats/timeseries` (全体) | 386.4 KB | 154.3 KB |
+| `@numero-uno-jpn/rstats/regression` (全体) | 573.0 KB | 216.6 KB |
+| `@numero-uno-jpn/rstats/multivariate` (全体) | 245.9 KB | 95.8 KB |
+| `@numero-uno-jpn/rstats/timeseries` (全体) | 386.6 KB | 154.4 KB |
 | `@numero-uno-jpn/rstats/smoothing` (全体) | 179.0 KB | 74.9 KB |
 | `@numero-uno-jpn/rstats/causal` (全体) | 258.3 KB | 103.2 KB |
 | `@numero-uno-jpn/rstats/plot` (全体) | 464.5 KB | 179.7 KB |

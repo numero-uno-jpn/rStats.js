@@ -334,10 +334,10 @@ double-double 演算で計算しているためです。詳しくは [docs/ja/ac
 | Conover と Nemenyi の検定 / `varRoc`・`covRoc`・`powerRocTest` (`/tests` から) | 54.8 / 20.1 KB |
 | lm と glm の影響診断 (`/tests` から) | 51.4 KB |
 | `loess` とその関数 / `smoothSpline` とその予測 (`/smoothing` から) | 46.6 / 6.5 KB |
-| `nlm`・`nlminb`・`constrOptim` (`/numerics` から) / `mle` とその関数 (`/regression` から) | 19.4 / 28.1 KB |
+| `nlm`・`nlminb`・`constrOptim` (`/numerics` から) / `mle` とその関数 (`/regression` から) | 19.5 / 28.2 KB |
 | `fft` と `specPgram` / `structTS` と `tsSmooth` (`/timeseries` から) | 6.4 / 17.5 KB |
 | `bs`・`ns`・`interpSpline` (`/smoothing` から) / `free1way` とその要約・区間・検出力 (`/tests` から) | 6.2 / 61.0 KB |
-| メインの入口のすべて (`dist/rstats.js`) | 523.7 KB |
+| メインの入口のすべて (`dist/rstats.js`) | 523.9 KB |
 | `/emmeans` のすべて | 126.7 KB |
 
 (`npm run size` で測れます。)
