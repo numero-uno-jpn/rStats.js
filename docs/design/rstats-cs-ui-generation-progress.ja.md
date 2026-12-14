@@ -149,7 +149,7 @@ UI metadata manifest に、関数、overload、parameter、再帰型構造、con
 - `npm pack --dry-run` による prepack と package contents 検証
 - generated UI metadata artifact の upload
 
-2026-12-14 時点で、DOM renderer までを含む workflow run は成功している。実関数呼び出しテストを追加した最新 run は実行中のため、完了後に結果を追記する。
+2026-12-14 時点で、typecheck、UI runtime tests、実際の rStats.js `mean` / `tTest` 呼び出し、manifest schema validation、`npm pack --dry-run` は成功している。TSDoc default 抽出の追加 smoke test で、バッククォート付き文字列 default の解析漏れを検出したため修正した。修正後の最新 workflow は再実行待ち。
 
 ## 未完了・未検証事項
 
