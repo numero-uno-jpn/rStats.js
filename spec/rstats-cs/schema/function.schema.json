@@ -426,16 +426,75 @@
                 "type": "array",
                 "items": {
                   "anyOf": [
-                    { "type": "string" },
-                    { "type": "number" },
-                    { "type": "boolean" },
-                    { "type": "null" }
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "boolean"
+                    },
+                    {
+                      "type": "null"
+                    }
                   ]
                 },
                 "uniqueItems": true
               },
               "enabledWhen": {
                 "type": "string"
+              },
+              "labelMessageId": {
+                "type": "string",
+                "minLength": 1
+              },
+              "helpMessageId": {
+                "type": "string",
+                "minLength": 1
+              },
+              "choices": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "value"
+                  ],
+                  "properties": {
+                    "value": {
+                      "anyOf": [
+                        {
+                          "type": "string"
+                        },
+                        {
+                          "type": "number"
+                        },
+                        {
+                          "type": "boolean"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "label": {
+                      "type": "string"
+                    },
+                    "help": {
+                      "type": "string"
+                    },
+                    "labelMessageId": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "helpMessageId": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  }
+                },
+                "uniqueItems": true
               }
             }
           }
