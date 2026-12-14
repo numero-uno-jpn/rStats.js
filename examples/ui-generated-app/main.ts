@@ -6,14 +6,16 @@ import { createModelResultRegistry, EMMEANS_MODEL_RESULT_KINDS } from "./model-r
 import { jsonRecordAdapter } from "./record-adapters.js";
 import { createAnalysisMatrixAdapters, matrixInputAdapter } from "./matrix-adapters.js";
 import { emmeans, emmSummary } from "@numero-uno-jpn/rstats/emmeans";
-import type { UiMetadataManifest, UiWidgetAdapter } from "@numero-uno-jpn/rstats/ui";
+import type { UiLocalizationCatalog, UiMetadataManifest, UiWidgetAdapter, UiTranslator } from "@numero-uno-jpn/rstats/ui";
 import {
+  createUiTranslator,
   invokeUiFunction,
   renderUiForm,
   resolveUiDefinition,
 } from "@numero-uno-jpn/rstats/ui";
 
 const settings = document.querySelector<HTMLDivElement>("#settings")!;
+const localeSelect = document.querySelector<HTMLSelectElement>("#locale")!;
 const runButton = document.querySelector<HTMLButtonElement>("#run")!;
 const resultOutput = document.querySelector<HTMLOutputElement>("#result")!;
 const tTestSettings = document.querySelector<HTMLDivElement>("#ttest-settings")!;
@@ -110,17 +112,49 @@ async function main(): Promise<void> {
   const response = await fetch("../../dist/ui-api-metadata.json");
   if (!response.ok) throw new Error("Could not load the generated UI metadata.");
   const metadata = await response.json() as UiMetadataManifest;
+  const [jaResponse, enResponse] = await Promise.all([
+    fetch("./locales/ja.json"),
+    fetch("./locales/en.json"),
+  ]);
+  if (!jaResponse.ok || !enResponse.ok) throw new Error("Could not load sample locale resources.");
+  const localizationCatalog: UiLocalizationCatalog = {
+    formatVersion: "1.0.0",
+    resources: [await jaResponse.json(), await enResponse.json()],
+  };
   const meanMetadata = metadata.functions.find((item) => item.name === "mean");
   if (!meanMetadata) throw new Error("The generated UI manifest does not contain mean.");
   const firstOverload = meanMetadata.overloads[0];
   if (!firstOverload) throw new Error("The mean function has no generated overload.");
 
-  const definition = resolveUiDefinition(metadata, meanMetadata.id, firstOverload.id);
+  // App-side message IDs keep generated API metadata language-neutral.
+  const localizedMetadata: UiMetadataManifest = {
+    ...metadata,
+    functions: metadata.functions.map((item) => item.id !== meanMetadata.id ? item : ({
+      ...item,
+      overloads: item.overloads.map((overload) => ({
+        ...overload,
+        controls: overload.controls.map((control) => ({
+          ...control,
+          ...(control.path === "x" ? {
+            labelMessageId: "ui.mean.x.label",
+            helpMessageId: "ui.mean.x.help",
+          } : {}),
+          ...(control.path === "options.trim" ? {
+            labelMessageId: "ui.mean.options.trim.label",
+            helpMessageId: "ui.mean.options.trim.help",
+          } : {}),
+        })),
+      })),
+    })),
+  };
+  let translator: UiTranslator = createUiTranslator(localizationCatalog, localeSelect.value || "ja");
+  let definition = resolveUiDefinition(localizedMetadata, meanMetadata.id, firstOverload.id, translator);
   let values: Record<string, unknown> = { ...definition.initialValues };
 
   function render(): void {
     const form = renderUiForm(definition, {
       values,
+      translator,
       onChange: (path, value) => {
         values = { ...values, [path]: value };
         render();
@@ -128,6 +162,12 @@ async function main(): Promise<void> {
     });
     settings.replaceChildren(form);
   }
+
+  localeSelect.addEventListener("change", () => {
+    translator = createUiTranslator(localizationCatalog, localeSelect.value);
+    definition = resolveUiDefinition(localizedMetadata, meanMetadata.id, firstOverload.id, translator);
+    render();
+  });
 
   runButton.addEventListener("click", () => {
     const result = invokeUiFunction(mean, definition, values);
