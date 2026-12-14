@@ -581,6 +581,13 @@
       "area": "distributions",
       "spec": "functions/distributions/qkumar.json",
       "status": "draft"
+    },
+    {
+      "id": "rstats.hypothesis.cor-test",
+      "name": "corTest",
+      "area": "hypothesis-tests",
+      "spec": "functions/hypothesis-tests/cor-test.json",
+      "status": "draft"
     }
   ]
 }
