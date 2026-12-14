@@ -10,7 +10,7 @@ export interface ModelResultChoice<T> {
 /**
  * Multi-select adapter for API overloads that take an array of fitted objects.
  * It filters by the overload's allowlist and returns the original result
- * references in the user's selected order.
+ * references in registry order.
  */
 export function createModelResultMultiPickerAdapter<T>(
   models: readonly ModelResultChoice<T>[] | (() => readonly ModelResultChoice<T>[]),
