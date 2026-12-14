@@ -73,9 +73,7 @@
                 "type": "number",
                 "required": false,
                 "default": 0.95,
-                "min": 0,
-                "max": 1,
-                "description": "Confidence level for the Pearson correlation interval."
+                "description": "Confidence level in [0, 1] for the Pearson correlation interval."
               },
               {
                 "id": "continuity",
@@ -165,9 +163,7 @@
                 "type": "number",
                 "required": false,
                 "default": 0.95,
-                "min": 0,
-                "max": 1,
-                "description": "Confidence level for the Pearson correlation interval."
+                "description": "Confidence level in [0, 1] for the Pearson correlation interval."
               },
               {
                 "id": "continuity",
