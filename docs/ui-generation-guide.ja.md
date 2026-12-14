@@ -2,6 +2,10 @@
 
 このガイドは、`@numero-uno-jpn/rstats` の公開関数から設定 UI を構築するアプリ開発者向けです。
 
+## 動作サンプル
+
+実際にフォームを生成して平均値を計算する vanilla DOM アプリを `examples/ui-generated-app/` に用意しています。起動方法は同ディレクトリの README を参照してください。
+
 ## 1. インストールと読み込み
 
 公開 package は UI helper と生成済み metadata manifest を別の subpath で提供します。
