@@ -236,13 +236,24 @@ export function renderUiForm(
       (widget as HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement).required = nativeRequired;
     }
     field.append(label, widget);
+    const describedBy: string[] = [];
     if (control.help) {
       const help = document.createElement("small");
       help.id = id + "-help";
       help.textContent = control.help;
-      widget.setAttribute("aria-describedby", help.id);
+      describedBy.push(help.id);
       field.append(help);
     }
+    const selectedChoice = control.choices?.find((choice) => Object.is(choice.value, value));
+    if (selectedChoice?.help) {
+      const choiceHelp = document.createElement("small");
+      choiceHelp.id = id + "-choice-help";
+      choiceHelp.className = "rstats-ui-choice-help";
+      choiceHelp.textContent = selectedChoice.help;
+      describedBy.push(choiceHelp.id);
+      field.append(choiceHelp);
+    }
+    if (describedBy.length > 0) widget.setAttribute("aria-describedby", describedBy.join(" "));
     const parent = parentGroup(control.path, groups);
     (parent ?? form).append(field);
   }
