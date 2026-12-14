@@ -1,6 +1,8 @@
 import { describe, expect, it } from "vitest";
 import { mean } from "../src/descriptive/basic.js";
 import { tTest } from "../src/htest/tTest.js";
+import { pnorm } from "../src/distributions/normal.js";
+import { glm } from "../src/models/glm.js";
 import {
   buildFunctionArguments,
   evaluateUiCondition,
@@ -45,6 +47,33 @@ const tTestOptionsShape: UiTypeShape = {
     { name: "alternative", optional: true, type: alternativeShape },
     { name: "paired", optional: true, type: booleanShape },
   ],
+};
+
+
+const normalOptionsShape: UiTypeShape = {
+  kind: "object",
+  text: "NormalOptions",
+  allowsUndefined: true,
+  properties: [
+    { name: "mean", optional: true, type: numberShape, documentedDefaultValue: 0 },
+    { name: "sd", optional: true, type: numberShape, documentedDefaultValue: 1 },
+    { name: "lowerTail", optional: true, type: booleanShape, documentedDefaultValue: true },
+    { name: "logP", optional: true, type: booleanShape, documentedDefaultValue: false },
+  ],
+};
+const familyShape: UiTypeShape = {
+  kind: "union",
+  text: "GlmFamilyName | GlmFamilySpec",
+  variants: [
+    { kind: "string", text: "GlmFamilyName" },
+    { kind: "object", text: "GlmFamilySpec", properties: [] },
+  ],
+};
+const glmOptionsShape: UiTypeShape = {
+  kind: "object",
+  text: "GlmOptions",
+  allowsUndefined: true,
+  properties: [{ name: "family", optional: true, type: familyShape }],
 };
 
 const manifest: UiMetadataManifest = {
@@ -99,6 +128,51 @@ const manifest: UiMetadataManifest = {
           ],
         },
       ],
+    },
+    {
+      id: "rstats.distributions.pnorm",
+      name: "pnorm",
+      description: "Normal distribution cumulative probability.",
+      areas: ["distributions"],
+      overloads: [{
+        id: "vector",
+        signature: "pnorm(q, options?)",
+        returnType: "VectorResult",
+        parameters: [
+          { name: "q", position: 1, required: true, rest: false, typeText: "number", shape: numberShape },
+          { name: "options", position: 2, required: false, rest: false, typeText: "NormalOptions", shape: normalOptionsShape },
+        ],
+        controls: [
+          { path: "q", widget: "number-input", source: "typescript", label: "Quantile", help: "", required: true, order: 1 },
+          { path: "options", widget: "group", source: "typescript", label: "Options", help: "", required: false, order: 2 },
+          { path: "options.mean", widget: "number-input", source: "typescript-doc", label: "Mean", help: "", required: false, defaultValue: 0, defaultSource: "typescript-doc", order: 3 },
+          { path: "options.sd", widget: "number-input", source: "typescript-doc", label: "Standard deviation", help: "", required: false, defaultValue: 1, defaultSource: "typescript-doc", order: 4 },
+          { path: "options.lowerTail", widget: "checkbox", source: "typescript-doc", label: "Lower tail", help: "", required: false, defaultValue: true, defaultSource: "typescript-doc", order: 5 },
+          { path: "options.logP", widget: "checkbox", source: "typescript-doc", label: "Log probability", help: "", required: false, defaultValue: false, defaultSource: "typescript-doc", order: 6 },
+        ],
+      }],
+    },
+    {
+      id: "rstats.regression.glm",
+      name: "glm",
+      description: "Generalized linear model.",
+      areas: ["regression"],
+      overloads: [{
+        id: "matrix",
+        signature: "glm(x, y, options?)",
+        returnType: "GlmResult",
+        parameters: [
+          { name: "x", position: 1, required: true, rest: false, typeText: "Sample", shape: sampleShape },
+          { name: "y", position: 2, required: true, rest: false, typeText: "Sample", shape: sampleShape },
+          { name: "options", position: 3, required: false, rest: false, typeText: "GlmOptions", shape: glmOptionsShape },
+        ],
+        controls: [
+          { path: "x", widget: "numeric-vector-input", source: "preset", label: "Predictors", help: "", required: true, order: 1 },
+          { path: "y", widget: "numeric-vector-input", source: "preset", label: "Response", help: "", required: true, order: 2 },
+          { path: "options", widget: "group", source: "typescript", label: "Options", help: "", required: false, order: 3 },
+          { path: "options.family", widget: "select", source: "typescript", label: "Family", help: "", required: false, acceptedValues: ["gaussian", "binomial", "quasibinomial", "poisson", "quasipoisson", "Gamma", "inverse.gaussian", "quasi"], order: 4 },
+        ],
+      }],
     },
   ],
 };
@@ -210,6 +284,29 @@ describe("framework-neutral UI metadata", () => {
     const paired = definition.controls.find((control) => control.path === "options.paired")!;
     expect(isUiControlEnabled(definition, paired, { options: { paired: true } })).toBe(true);
     expect(isUiControlEnabled(definition, paired, { options: { paired: false } })).toBe(false);
+  });
+
+
+  it("generates a distribution form and invokes pnorm with documented defaults", () => {
+    const definition = resolveUiDefinition(manifest, "pnorm", "vector");
+    expect(definition.initialValues).toEqual({
+      options: { mean: 0, sd: 1, lowerTail: true, logP: false },
+    });
+    const result = invokeUiFunction(pnorm, definition, { q: 0, ...definition.initialValues });
+    expect(result.ok).toBe(true);
+    if (result.ok) expect(result.value).toBe(0.5);
+  });
+
+  it("generates a regression form and invokes the existing glm implementation", () => {
+    const definition = resolveUiDefinition(manifest, "glm", "matrix");
+    const x = [1, 2, 3, 4, 5, 6];
+    const y = [0, 0, 1, 0, 1, 1];
+    const result = invokeUiFunction(glm, definition, { x, y, "options.family": "binomial" });
+    expect(result.ok).toBe(true);
+    if (result.ok) {
+      const direct = glm(x, y, { family: "binomial" });
+      expect(result.value).toEqual(direct);
+    }
   });
 
   it("requires an overload selection when a function has multiple overloads", () => {
