@@ -52,7 +52,7 @@ object options は group として展開し、nested property を個別 control 
 
 control には widget、label、help、required、order、default、acceptedValues、visibleWhen / enabledWhen 等を保持できる。既存 UI hint があればそれを優先する。条件で非表示になった control は、引数組立て時にも値を除外し、前回入力値が残っていても呼び出しに混入しない。
 
-アプリ側のデータモデルに依存する widget は `requiresAdapter: true` を持つ。現行の対象は data-frame / matrix / vector-or-matrix picker、record editor、model-result picker である。対応 adapter がない標準 DOM Renderer は該当 control を disabled にし、必要な widget 名を表示する。manifest summary の `controlsRequiringAdapter` は、この adapter 実装が必要な control 数を示す。
+アプリ側のデータモデルに依存する widget、または標準 Renderer が実装していない widget は `requiresAdapter: true` を持つ。現行の明示対象は data-frame / matrix / vector-or-matrix picker、record editor、model-result picker。将来追加される未知の widget 名も、built-in widget registry に含まれなければ adapter-required として扱う。対応 adapter がない標準 DOM Renderer は該当 control を disabled にし、必要な widget 名を表示する。manifest summary の `controlsRequiringAdapter` は、この adapter 実装が必要な control 数を示す。
 
 
 標準 DOM Renderer は help text を `aria-describedby` で入力要素に結び付け、必須項目には native required 属性を付ける。boolean checkbox は false も有効値なので、HTML のチェック必須にはしない。非表示 control と非表示 group 配下の control は disabled にして、ブラウザー標準の制約検証対象から外す。
