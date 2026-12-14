@@ -207,3 +207,21 @@ rStats.js の公開 API 全体について、公開面の取りこぼしがな�
 最初に Phase 0〜2 を連続して実施し、公開 API の分母を確定する。その後 Phase 3〜4 で coverage model とギャップ一覧を固める。API の分母と仕様対応ルールが確定する前に、大量の関数仕様を追加しない。続いて Phase 5〜6 で仕様と根拠を整備し、最後に Phase 7 で CI に固定する。
 
 この順序により、仕様を先に増やしてから公開 API の未収録が大量に見つかる手戻りと、同名 export の誤照合を避ける。
+
+
+## 8. 実装進捗（2026-12-14）
+
+### 実装したもの
+- Phase 0: package version 1.44.3、18 entry points、export map、root entry の範囲を静的に確認し、`docs/design/rstats-cs-public-api-inventory.ja.md` に基準を記録した。
+- Phase 1: `scripts/rstats-cs/build-api-inventory.mjs` を追加。全 export 条件を走査し、Compiler API により公開名、alias 解決、declaration kind、value/type export、call signatures、class constructor / direct public members を JSON 化する。
+- Phase 2: inventory に entry point 別 export path、symbol key、overload signature、引数位置・optional・型文字列を保持する処理を追加した。
+- Phase 3: `scripts/rstats-cs/report-public-api-coverage.mjs` を追加。function contract を implementation source + symbol で厳密照合し、overload 数を比較する。non-function exports と orphan contracts を独立した gap として列挙する。
+- `npm run spec:inventory` と `npm run spec:coverage` を package scripts に追加し、README に使い方と status の意味を追記した。
+- 専用 GitHub Actions workflow `.github/workflows/public-api-inventory.yml` を追加し、inventory / coverage report を artifact として出力する構成にした。
+
+### 未完了・実行待ち
+- GitHub Actions run 49205038830 は進行中として確認した。artifact と実行結果は未取得。
+- そのため、export 総数、callable export 数、既存50契約の一致数、未収録関数数、non-function gap 数はまだ確定していない。
+- TypeScript の型文字列は診断用であり、統計仕様の言語中立な定義ではない。引数・戻り値の厳密な意味対応は別途必要。
+- class の継承メンバー、namespace 配下の再帰的な member tree、runtime export parity は現行 inventory の対象外として明示した。必要性を確認後に拡張する。
+- Phase 4 の backlog は実生成した coverage report をレビューしてから確定する。したがって Phase 0 は静的基準確認済み、Phase 1〜3 は実装済み・CI 実行中、Phase 4 は未完了とする。
