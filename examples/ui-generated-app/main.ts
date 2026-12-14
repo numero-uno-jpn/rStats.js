@@ -2,7 +2,7 @@ import { mean } from "@numero-uno-jpn/rstats/descriptive";
 import { tTest } from "@numero-uno-jpn/rstats/tests";
 import { princomp, princompPredict, varimax, type PrincompResult } from "@numero-uno-jpn/rstats/multivariate";
 import { lmer } from "@numero-uno-jpn/rstats/mixed";
-import { createModelResultRegistry, EMMEANS_CONSUMER_MODEL_KINDS } from "./model-registry.js";
+import { createModelResultRegistry, EMMEANS_CONSUMER_MODEL_KINDS, modelResultKindsFromTypeText } from "./model-registry.js";
 import { jsonRecordAdapter } from "./record-adapters.js";
 import { createAnalysisMatrixAdapters, matrixInputAdapter } from "./matrix-adapters.js";
 import { emmeans, emmSummary } from "@numero-uno-jpn/rstats/emmeans";
@@ -349,6 +349,13 @@ async function main(): Promise<void> {
   if (!pcaOverload || !predictOverload) {
     throw new Error("The principal-component overload metadata is incomplete.");
   }
+  const predictFitParameter = predictOverload.parameters.find((parameter) => parameter.name === "fit");
+  const predictFitKinds = predictFitParameter
+    ? modelResultKindsFromTypeText(predictFitParameter.typeText)
+    : undefined;
+  if (!predictFitKinds) {
+    throw new Error("The princompPredict fit type is not a registered result type.");
+  }
 
   const pcaDefinition = resolveUiDefinition(metadata, pcaMetadata.id, pcaOverload.id);
   const predictDefinition = resolveUiDefinition(metadata, predictMetadata.id, predictOverload.id);
@@ -371,7 +378,7 @@ async function main(): Promise<void> {
     "numeric-vector-input": matrixInputAdapter(predictionMatrix, true),
     "model-result-picker": createModelResultPickerAdapter(
       fittedModels,
-      ["princomp"],
+      predictFitKinds,
       "先に主成分分析を実行してください",
     ),
   };
