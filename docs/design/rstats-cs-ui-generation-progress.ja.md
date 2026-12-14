@@ -189,6 +189,24 @@ UI metadata manifest に、関数、overload、parameter、再帰型構造、con
 
 
 
+
+## 2026-12-14 — UI metadata gap report / CI artifact
+
+- metadata summary に fallback label、help 未記載、TypeScript 構造情報だけに依存する control の件数を追加。既存の unknown widget / adapter-required / default conflict と併せて UI 情報不足を定量化する。
+- `scripts/rstats-cs/report-ui-metadata-gaps.mjs` を追加。function / overload / control 単位で、unknown widget、adapter-required、fallback label、missing help、type-only metadata、default conflict、control 未生成、unclassified role を一覧化する。
+- `npm run spec:ui-gaps` を追加。inventory / metadata の生成と schema validation の後に gap report を出力する。report は診断用であり、意図的な generic control も含むため失敗 gate にはしない。
+- UI metadata workflow を `spec:ui-gaps` に切り替え、manifest と gap report の両方を artifact として保存する設定にした。
+- UI metadata format / developer guide に利用方法を追記。実行検証・CI 実行結果の確認は行っていない。
+
+コミット:
+- `dd63670` missing metadata summary metrics
+- `93ae3ae` metadata summary schema
+- `0d94dc7` UI metadata gap report script
+- `ff1d1a3` `spec:ui-gaps` command
+- `5e8f53b` format documentation
+- `b39c1a1` developer guide
+- `2b224b0` CI gap-report artifact
+
 ## 2026-12-14 — 未登録 widget の adapter fail-closed
 
 - adapter-required 判定を既知のデータ widget の固定リストだけに限定せず、標準 DOM Renderer が実装する built-in widget registry と照合する方式に拡張。
