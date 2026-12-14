@@ -237,6 +237,22 @@ for (const fn of functions) {
   }
 }
 
+
+function assertControlWidget(functionName, overloadIndex, path, expectedWidget) {
+  const fn = functions.find((item) => item.name === functionName);
+  const overload = fn?.overloads[overloadIndex];
+  const control = overload?.controls.find((item) => item.path === path);
+  if (!control) throw new Error("Missing smoke-test control: " + functionName + "/" + path);
+  if (control.widget !== expectedWidget) {
+    throw new Error("Unexpected widget for " + functionName + "/" + path +
+      ": expected " + expectedWidget + ", received " + control.widget);
+  }
+}
+assertControlWidget("mean", 0, "options.trim", "number-input");
+assertControlWidget("tTest", 0, "x", "numeric-vector-input");
+assertControlWidget("tTest", 0, "options.paired", "checkbox");
+assertControlWidget("glm", 0, "data", "data-frame-picker");
+
 const summary = {
   functionSymbols: functions.length,
   overloads: functions.reduce((sum, item) => sum + item.overloads.length, 0),
