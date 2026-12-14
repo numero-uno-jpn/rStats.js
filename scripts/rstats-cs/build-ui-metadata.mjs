@@ -163,6 +163,7 @@ for (const item of inventory.exports.filter((entry) => entry.kind === "function"
     symbol: item.symbolKey,
     apiIds: [],
     subpaths: [],
+    areas: [],
     declarations: item.declarations,
     description: item.description ?? "",
     documentationTags: item.documentationTags ?? [],
@@ -170,6 +171,8 @@ for (const item of inventory.exports.filter((entry) => entry.kind === "function"
   };
   row.apiIds.push(item.apiId);
   if (!row.subpaths.includes(item.subpath)) row.subpaths.push(item.subpath);
+  const area = item.subpath === "." ? "root" : item.subpath.replace(/^\.\//, "");
+  if (!row.areas.includes(area)) row.areas.push(area);
   unique.set(key, row);
 }
 
@@ -210,6 +213,7 @@ const functions = [...unique.values()].sort((a, b) =>
     symbol: item.symbol,
     apiIds: item.apiIds.sort(),
     subpaths: item.subpaths.sort(),
+    areas: item.areas.sort(),
     declaration: item.declarations[0] ?? null,
     description: item.description,
     documentationTags: item.documentationTags,
