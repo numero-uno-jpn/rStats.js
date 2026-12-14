@@ -241,6 +241,10 @@ UI metadata manifest に、関数、overload、parameter、再帰型構造、con
 - adapter-required 判定を既知のデータ widget の固定リストだけに限定せず、標準 DOM Renderer が実装する built-in widget registry と照合する方式に拡張。
 - built-in registry にない widget は自動的に `requiresAdapter: true` とし、adapter が提供されなければ Renderer は disabled placeholder を表示する。
 - これにより、将来 function contract に新しい widget 名が追加されても、無効な text fallback のまま利用可能に見える状態を防ぐ。
+
+- gap report に API role 別集計（analysis / support / developer / unclassified）を追加。分析利用者向け API の不足を低水準・support API と分けて優先順位付けできるようにした。
+- commits: `fe7c7aa` role breakdown; `9839641` format documentation.
+
 - 追加の静的整合確認で、preset schema / UI manifest schema / preset JSON / package.json の JSON 構文を確認。generator summary の全キーが UI manifest schema の required / properties に一致し、`spec:ui-gaps` / `example:ui` script と workflow artifact path が揃っていることを確認した。実データ生成・schema validation・typecheck・Vitest は未実施。
 - UI metadata format / developer guide に fail-closed 方針を追記。実行検証は未実施。
 
