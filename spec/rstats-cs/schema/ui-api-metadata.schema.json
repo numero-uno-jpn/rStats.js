@@ -66,7 +66,11 @@
         "parametersWithDocumentedDefaults",
         "controlsWithDocumentedDefaults",
         "controlsWithDefaultExpression",
-        "controlsWithDefaultConflict"
+        "controlsWithDefaultConflict",
+        "analysisFunctions",
+        "supportFunctions",
+        "developerFunctions",
+        "unclassifiedFunctions"
       ],
       "properties": {
         "functionSymbols": {
@@ -144,6 +148,22 @@
         "controlsWithDefaultConflict": {
           "type": "integer",
           "minimum": 0
+        },
+        "analysisFunctions": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "supportFunctions": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "developerFunctions": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "unclassifiedFunctions": {
+          "type": "integer",
+          "minimum": 0
         }
       }
     },
@@ -160,7 +180,8 @@
         "overloads",
         "description",
         "documentationTags",
-        "areas"
+        "areas",
+        "uiRole"
       ],
       "properties": {
         "id": {
@@ -250,6 +271,14 @@
           },
           "minItems": 1,
           "uniqueItems": true
+        },
+        "uiRole": {
+          "enum": [
+            "analysis",
+            "support",
+            "developer",
+            "unclassified"
+          ]
         }
       }
     },
