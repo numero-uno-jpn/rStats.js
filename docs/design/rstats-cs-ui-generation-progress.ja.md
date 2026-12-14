@@ -377,3 +377,5 @@ UI metadata manifest に、関数、overload、parameter、再帰型構造、con
 - sample app build command に `tsc --noEmit` を追加し、esbuild の transpile 成功だけでなく sample TypeScript の型整合も確認するようにした（commit `5a38692`）。
 
 - gap report に overload-specific `controlExclusions` の一覧 `excludedControls` を追加。制約による意図的除外と metadata 欠落を区別する（commit `7e455c3`、仕様書 `abc79e5`）。
+
+- sample TypeScript check first failed with TypeScript 6 diagnostic TS5112 because explicit source files were supplied while a root tsconfig exists. Added `--ignoreConfig` to the standalone `tsc` invocation (commit `de4d46f`); the next workflow run will verify the actual sample types.
