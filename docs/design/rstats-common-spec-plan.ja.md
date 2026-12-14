@@ -1492,3 +1492,9 @@ common-types registry は153型（scalar 7、vector 10、table 1、formula 1、r
 - run 49210243328 の Compiler API check では残る不一致は GLM formula options / result / fitOptions の5箇所のみ。
 - 原因は既存 common type `number-or-null` が型 union であるべきところ、文字列 domain の `acceptedValues: ["number","null"]` と誤定義されていたこと。
 - `variants: ["number","null"]` に修正。これにより GLM weights / offset の nullable numeric vector、ならびに scale() call-state の center / scale 型が正しく表現される。
+
+
+### A.139 — expression validator の template literal 構文修正
+- run 49210505894 で、bootstrap / Ajv / mutation probes / TypeScript Compiler API check がすべて成功。84 contracts の引数・options・result shape check は通過した（64 shape checks は静的に表現できず未確認）。
+- 最終の expression validator は、template literal の backtick と `${...}` が source 上で不正に escape されており Node 24 が parse error を返した。
+- `validate-expressions.mjs` の template literal delimiters を復元。修正後 workflow で expression validation を再実行する。
