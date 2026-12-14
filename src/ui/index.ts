@@ -15,6 +15,7 @@ export type {
   ResolvedUiDefinition,
   UiControlMetadata,
   UiFunctionMetadata,
+  UiFunctionRole,
   UiInputError,
   UiMetadataManifest,
   UiOverloadMetadata,
