@@ -62,7 +62,9 @@
         "controlsWithUnknownWidget",
         "controlsWithDefaults",
         "functionsWithDocumentation",
-        "functionsWithNoControls"
+        "functionsWithNoControls",
+        "parametersWithDocumentedDefaults",
+        "controlsWithDocumentedDefaults"
       ],
       "properties": {
         "functionSymbols": {
@@ -122,6 +124,14 @@
           "minimum": 0
         },
         "functionsWithNoControls": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "parametersWithDocumentedDefaults": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "controlsWithDocumentedDefaults": {
           "type": "integer",
           "minimum": 0
         }
@@ -323,7 +333,11 @@
         "description": {
           "type": "string"
         },
-        "defaultValue": {}
+        "defaultValue": {},
+        "documentedDefaultValue": {},
+        "defaultExpression": {
+          "type": "string"
+        }
       }
     },
     "typeShape": {
@@ -504,7 +518,11 @@
         "description": {
           "type": "string"
         },
-        "defaultValue": {}
+        "defaultValue": {},
+        "documentedDefaultValue": {},
+        "defaultExpression": {
+          "type": "string"
+        }
       }
     },
     "indexSignature": {
@@ -565,7 +583,8 @@
         "defaultSource": {
           "enum": [
             "typescript-static",
-            "contract"
+            "contract",
+            "typescript-doc"
           ]
         },
         "acceptedValues": {
@@ -592,6 +611,9 @@
           "items": {}
         },
         "semanticType": {
+          "type": "string"
+        },
+        "defaultExpression": {
           "type": "string"
         }
       }
