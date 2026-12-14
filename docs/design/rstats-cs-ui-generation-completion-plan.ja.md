@@ -562,3 +562,6 @@ UI 生成対象外の低水準関数や開発者向け内部関数を、UI 対�
 
 
 - 公開シグネチャとの照合で `mvrnorm` の matrix path を `Sigma`（大文字）に修正。callback / operation registry の逆引き map は明示的な型で構築する。
+
+
+- `createRecordInputAdapters(functionName, registries)` を追加し、8用途を関数名から選べるようにした。pivotLonger / tmerge は app-side registry を必須にし、未登録 callback / operation を拒否する。
