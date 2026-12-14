@@ -673,3 +673,8 @@ Next work should prioritize consumer-specific model-result kinds, then additiona
 3. Add a multi-select model-result adapter for array-of-fits overloads, with identity preservation and minimum selection counts.
 4. Wire the existing consumer maps into generated forms as sample UI panels where useful; current visible examples remain emmeans and PCA.
 5. Continue P1 model-result controls before P3/P4 developer controls; keep the public API contract coverage backlog separate from UI metadata coverage.
+
+
+## 2026-12-14 checkpoint — typed model-result resolver and multi-fit adapter
+
+The sample app registry now supports 55 result kinds and maps 56 public TypeScript result aliases. The conservative type-text resolver covers 156 of the 166 model-result-picker controls in the current artifact; 10 broad object inputs retain explicit allowlists. The PCA prediction picker uses the resolver, and an identity-preserving multi-select adapter for array-of-fits overloads has been implemented and tested. Run `49416164839` passed all steps with 61 tests; artifact `16819598295`. The next step is to connect the multi-select adapter to the lmerAnova / glmerAnova comparison forms and use type-derived filtering across additional generated forms.
