@@ -325,21 +325,37 @@
           ]
         },
         "literalValue": {
-          "type": [
-            "string",
-            "number",
-            "boolean",
-            "null"
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "number"
+            },
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
           ]
         },
         "acceptedValues": {
           "type": "array",
           "items": {
-            "type": [
-              "string",
-              "number",
-              "boolean",
-              "null"
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "number"
+              },
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
             ]
           }
         },
@@ -520,9 +536,7 @@
         },
         "options": {
           "type": "array",
-          "items": {
-            "type": "string"
-          }
+          "items": {}
         },
         "semanticType": {
           "type": "string"
