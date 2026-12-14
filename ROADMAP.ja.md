@@ -29,6 +29,9 @@ SciPy (`scipy.stats`、`scipy.special`、`scipy.linalg`) は移植元のコー�
 
 ## 現状
 
+1.44.5: デバッグの版 (新しい関数はない)。NaN を与えた選択肢も、1.44.3 からの null と同じく R の NA としてエラーに (黙って既定値に
+なっていた 65 組と中で壊れていた 3 組、契約の監査の option-nan)。experiments/nan1445-log.md。
+
 1.44.4: デバッグの版 (新しい関数はない)。1.44.3 の保留の件を設計した R の probe で決着、特殊関数と時系列の残りを GLM-5.3 Flash で
 小さく分けてレビュー、位置の引数の null も選択肢の null と同じくエラーに。cpgram は Nyquist の点だけを除く (D1472)。
 experiments/review1444-log.md。

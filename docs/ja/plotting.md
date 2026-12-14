@@ -155,8 +155,8 @@ Plot.plot({
 
 ```html
 <script type="module">
-  import * as R from "https://cdn.jsdelivr.net/npm/@numero-uno-jpn/rstats@1.44.4/dist/tests.js";
-  import * as P from "https://cdn.jsdelivr.net/npm/@numero-uno-jpn/rstats@1.44.4/dist/plot.js";
+  import * as R from "https://cdn.jsdelivr.net/npm/@numero-uno-jpn/rstats@1.44.5/dist/tests.js";
+  import * as P from "https://cdn.jsdelivr.net/npm/@numero-uno-jpn/rstats@1.44.5/dist/plot.js";
   import * as Plot from "https://cdn.jsdelivr.net/npm/@observablehq/plot@0.6.19/+esm";
   const fit = R.survfit([5, 8, 12, 12, 20], [1, 0, 1, 1, 0]);
   const km = P.survPlotData(fit);
