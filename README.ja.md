@@ -438,10 +438,16 @@ LINPACK・EISPACK・Cephes・QUADPACK・netlib のコードも使っています
 ```ts
 import uiMetadata from "@numero-uno-jpn/rstats/ui-metadata" with { type: "json" };
 import { tTest } from "@numero-uno-jpn/rstats";
-import { resolveUiDefinition, buildFunctionArguments } from "@numero-uno-jpn/rstats/ui";
+import { resolveUiDefinition, buildFunctionArguments, renderUiForm } from "@numero-uno-jpn/rstats/ui";
 
 const definition = resolveUiDefinition(uiMetadata, "rstats.hypothesis.t-test", "samples");
-// definition.controls を React / Vue / 独自 UI などで描画する
+const form = renderUiForm(definition, {
+  onChange: (path, value) => console.log(path, value),
+  // データフレーム・行列選択などはアプリ固有の adapter を指定する
+});
+document.querySelector("#settings")?.replaceChildren(form);
+
+// React / Vue など別の UI でも definition.controls を利用できる
 const built = buildFunctionArguments(definition, {
   x: [5.1, 5.4, 5.8],
   "options.alternative": "two.sided",
@@ -452,4 +458,4 @@ if (built.ok) {
 }
 ```
 
-ヘルパーは overload の解決、既定値と control の提供、基本的な入力型・選択肢の検証、位置引数と入れ子 options の組み立てを行います。統計計算は行わず、計算エンジンは従来どおり rStats.js の関数です。widget の描画、レイアウト、データ列選択、アプリ固有 adapter はアプリ開発者が自由に実装できます。
+ヘルパーは overload の解決、既定値と control の提供、基本的な入力型・選択肢の検証、位置引数と入れ子 options の組み立てを行います。統計計算は行わず、計算エンジンは従来どおり rStats.js の関数です。標準 DOM Renderer は一般的な入力部品を描画し、データフレーム・行列選択などアプリ固有の入力は adapter で接続します。React / Vue など別の UI でも同じ control 定義を利用できます。
