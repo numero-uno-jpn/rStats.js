@@ -40,3 +40,32 @@
 
 ## 作業ログ
 
+
+## 実施記録
+
+### Phase 1 — 仕様カタログの整合性修正（完了）
+- README の scope を 50 draft に更新し、分野別件数を 4 / 27 / 18 / 1 に統一した。
+- Current coverage の件数と分布関数説明を修正した。
+- package API と catalog の静的な coverage inventory を出力する `scripts/rstats-cs/report-coverage.mjs` と `npm run spec:coverage` を追加した。
+- 全関数を draft のまま維持した。
+
+### Phase 2 — 共通型の追加監査（完了）
+- registry は 153 型。kind 別件数: scalar=7, vector=10, table=1, formula=1, record=65, semantic=62, matrix=2, map=5。
+- 既存の bootstrap validator / Draft 2020-12 schema が ID 重複、参照解決、record field、semantic variants、型 shape などを検査する構造を確認した。
+- coverage inventory に direct contract references と shared-type references の両方から孤立型を一覧化する出力を追加した。未使用型の自動削除は行わない。
+- report script は未実行。実行結果を確認済みとは扱わない。
+
+### Phase 3 — 関数仕様のカバレッジ拡張（完了・継続課題あり）
+- chi-squared distribution の `dchisq` / `pchisq` / `qchisq` を追加し、catalog は 50 関数、distribution は 27 関数となった。
+- `chisq-density-options` / `chisq-tail-options` の2共通型を追加し、registry は 153 型となった。
+- 追加した3仕様は既存 TypeScript 実装・既存 DPQ tests・oracle script への参照を持つ。
+- 公開 API 全体の未収録関数は coverage report で定量化できるようにしたが、report script は未実行であり、全 API を収録したという意味ではない。
+
+### Phase 4 — 統計的意味の監査（完了・実行確認待ち）
+- 50仕様を分野別に静的レビューし、分布の tail / log / support / degenerate cases、記述統計の定義・missing policy、検定の仮説・統計量・自由度・区間、GLM overload と条件付き結果を点検した。
+- Chi-squared の df = 0 における非心分布の点質量と qchisq の ncp = +Infinity endpoint exception を追加記述した。
+- 詳細な監査記録: `docs/design/rstats-cs-statistical-audit.ja.md`。
+- 数値的な正しさ・oracle 一致・schema validity は実行で確認していない。
+
+### Phase 5 — 実行検証（このセッションでは実施しない）
+- `npm run spec:validate`、Ajv、TypeScript Compiler API、Vitest、CI は実行していない。
