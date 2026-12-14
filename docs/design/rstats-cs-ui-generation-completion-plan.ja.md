@@ -520,3 +520,11 @@ UI 生成対象外の低水準関数や開発者向け内部関数を、UI 対�
 5. 主要な analysis controls の label / help を、統計的意味がソースから確定できる範囲で補う。
 
 今回の作業では依頼に従い、TypeScript compile、Vitest、metadata generation、schema validation、CI、browser interaction は実施していない。追加した smoke assertion / test は未実行であり、成功扱いにしない。main への統合・PR 作成も行っていない。
+
+
+### 2026-12-14 — emmeans fit registry example
+
+- sample app に `lmer` → `emmeans` の実際の fit-object 受け渡しを追加した。
+- `model-result-picker` は fit kind をフィルタし、lmer consumer には lmer fit のみを、PCA predictor には princomp fit のみを提示する。
+- fit object の内部状態を保持するため、model-result adapter は JSON 化や clone をせず同一 object reference を返す。
+- 全 emmeans 対応 fit type の登録は引き続き拡張候補。compile / test / browser run は未実施。
