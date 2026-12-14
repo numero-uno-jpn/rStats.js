@@ -1,5 +1,7 @@
 export { renderUiForm } from "./domRenderer.js";
 export {
+  createUiChoiceMessageId,
+  createUiControlMessageId,
   createUiTranslator,
   getUiLocalizationCoverage,
   localizeUiControl,
@@ -11,6 +13,7 @@ export type {
   UiLocaleResource,
   UiLocalizationCatalog,
   UiLocalizationValidationIssue,
+  UiMessageField,
   UiMessageFormatter,
   UiMessageParams,
   UiTranslator,
