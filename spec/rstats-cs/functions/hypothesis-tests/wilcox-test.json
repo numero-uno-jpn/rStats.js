@@ -1,0 +1,508 @@
+{
+  "formatVersion": "0.1.0",
+  "function": {
+    "id": "rstats.hypothesis.wilcox-test",
+    "name": "wilcoxTest",
+    "area": "hypothesis-tests"
+  },
+  "contract": {
+    "overloads": [
+      {
+        "id": "sample",
+        "description": "One-sample signed-rank, paired signed-rank, or two-sample rank-sum test.",
+        "arguments": [
+          {
+            "id": "x",
+            "position": 1,
+            "type": "numeric-vector",
+            "required": true,
+            "description": "First sample; NaN values are dropped, while infinities are retained and ranked."
+          },
+          {
+            "id": "y",
+            "position": 2,
+            "type": "numeric-vector-or-wilcox-test-options",
+            "required": false,
+            "description": "Second sample, or an options object for a one-sample test. Required when paired is true."
+          },
+          {
+            "id": "options",
+            "position": 3,
+            "type": "wilcox-test-options",
+            "required": false,
+            "default": {},
+            "description": "Alternative, location shift, pairing, exactness, continuity correction, and interval options.",
+            "options": [
+              {
+                "id": "alternative",
+                "type": "string",
+                "required": false,
+                "default": "two.sided",
+                "acceptedValues": [
+                  "two.sided",
+                  "less",
+                  "greater",
+                  "two",
+                  "l",
+                  "g"
+                ],
+                "acceptsUnambiguousAbbreviations": true,
+                "description": "Alternative hypothesis."
+              },
+              {
+                "id": "mu",
+                "type": "number",
+                "required": false,
+                "default": 0,
+                "description": "Null location or shift."
+              },
+              {
+                "id": "paired",
+                "type": "boolean",
+                "required": false,
+                "default": false,
+                "description": "Use paired signed-rank test; requires y."
+              },
+              {
+                "id": "exact",
+                "type": "boolean-or-null",
+                "required": false,
+                "default": null,
+                "description": "Request exact calculation; null selects exactness automatically based on sample size."
+              },
+              {
+                "id": "correct",
+                "type": "boolean-or-number",
+                "required": false,
+                "default": true,
+                "description": "Continuity correction; also accepts 0, 1, 2, or 3 for Edgeworth terms."
+              },
+              {
+                "id": "confInt",
+                "type": "boolean",
+                "required": false,
+                "default": false,
+                "description": "Compute Hodges-Lehmann estimate and confidence interval."
+              },
+              {
+                "id": "confLevel",
+                "type": "number",
+                "required": false,
+                "default": 0.95,
+                "description": "Confidence level for the interval."
+              },
+              {
+                "id": "tolRoot",
+                "type": "number",
+                "required": false,
+                "default": 0.0001,
+                "description": "Root-search tolerance for normal-approximation intervals."
+              },
+              {
+                "id": "naAction",
+                "type": "string",
+                "required": false,
+                "default": "omit",
+                "acceptedValues": [
+                  "omit",
+                  "fail"
+                ],
+                "description": "Formula-form action for rows with missing variables."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "formula-data-frame",
+        "description": "Wilcoxon test from a formula and data frame.",
+        "arguments": [
+          {
+            "id": "formula",
+            "position": 1,
+            "type": "formula",
+            "required": true,
+            "description": "y ~ g for two independent groups; y ~ 1 for one sample; Pair(a,b) ~ 1 for paired samples."
+          },
+          {
+            "id": "data",
+            "position": 2,
+            "type": "data-frame",
+            "required": true,
+            "description": "Column-oriented data frame containing formula variables."
+          },
+          {
+            "id": "options",
+            "position": 3,
+            "type": "wilcox-test-options",
+            "required": false,
+            "default": {},
+            "description": "Alternative, shift, exactness, continuity correction, and interval options. paired is not available in formula form.",
+            "options": [
+              {
+                "id": "alternative",
+                "type": "string",
+                "required": false,
+                "default": "two.sided",
+                "acceptedValues": [
+                  "two.sided",
+                  "less",
+                  "greater",
+                  "two",
+                  "l",
+                  "g"
+                ],
+                "acceptsUnambiguousAbbreviations": true,
+                "description": "Alternative hypothesis."
+              },
+              {
+                "id": "mu",
+                "type": "number",
+                "required": false,
+                "default": 0,
+                "description": "Null location or shift."
+              },
+              {
+                "id": "paired",
+                "type": "boolean",
+                "required": false,
+                "default": false,
+                "description": "Not allowed in formula form; use Pair(a,b) ~ 1 for paired data."
+              },
+              {
+                "id": "exact",
+                "type": "boolean-or-null",
+                "required": false,
+                "default": null,
+                "description": "Request exact calculation; null selects exactness automatically."
+              },
+              {
+                "id": "correct",
+                "type": "boolean-or-number",
+                "required": false,
+                "default": true,
+                "description": "Continuity correction and optional Edgeworth terms."
+              },
+              {
+                "id": "confInt",
+                "type": "boolean",
+                "required": false,
+                "default": false,
+                "description": "Compute Hodges-Lehmann estimate and interval."
+              },
+              {
+                "id": "confLevel",
+                "type": "number",
+                "required": false,
+                "default": 0.95,
+                "description": "Confidence level."
+              },
+              {
+                "id": "tolRoot",
+                "type": "number",
+                "required": false,
+                "default": 0.0001,
+                "description": "Root-search tolerance."
+              },
+              {
+                "id": "naAction",
+                "type": "string",
+                "required": false,
+                "default": "omit",
+                "acceptedValues": [
+                  "omit",
+                  "fail"
+                ],
+                "description": "Action for rows with missing formula variables."
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "semantics": {
+    "summary": "Performs the Wilcoxon signed-rank test for one or paired samples, or the Wilcoxon rank-sum (Mann-Whitney) test for two independent samples.",
+    "details": [
+      "With one sample, or paired:true, the signed-rank test is applied to x or x − y. With two independent samples, the rank-sum test is applied.",
+      "mu defaults to zero and is the null location for one sample or null shift for two samples. alternative defaults to two.sided.",
+      "exact defaults to null, which selects exact computation when the sample size is below 50 (both samples below 50 for the two-sample test; zero differences count). With ties or zero differences, exact computation is conditional on the observed mid-ranks; signed-rank zeros are ranked and excluded from the score permutation distribution (Pratt convention).",
+      "An exact computation that exceeds the implementation's work limit raises RangeError and recommends exact:false. exact:false uses a tie-corrected normal approximation.",
+      "correct defaults to true. It also accepts 0 (equivalent to true) and 1, 2, or 3 Edgeworth terms; the additional terms apply only without ties and zero differences.",
+      "confInt defaults to false. When true, the Hodges-Lehmann estimate and confidence interval are returned. confLevel defaults to 0.95 and tolRoot to 1e-4 for normal-approximation root searches.",
+      "NaN values are removed. Infinite values are retained and ranked. In formula form, naAction defaults to omit and can be fail.",
+      "Formula y ~ g performs a two-sample rank-sum test; y ~ 1 performs a one-sample signed-rank test; Pair(a,b) ~ 1 performs paired signed-rank. The paired option is not accepted in formula form.",
+      "The result statisticName is V for signed-rank and W for rank-sum. parameter is not set. nullValue is always mu. estimate and confInt are present only when confInt is true."
+    ],
+    "statisticalNotes": [
+      "With ties or zero differences, the exact test is conditional on the observed mid-ranks rather than the no-ties classical distribution.",
+      "Only NaN is removed; positive and negative infinity are retained and participate in ranking."
+    ]
+  },
+  "result": {
+    "type": "wilcox-test-result",
+    "fields": [
+      {
+        "id": "method",
+        "type": "string",
+        "required": true,
+        "description": "Test method."
+      },
+      {
+        "id": "alternative",
+        "type": "alternative-hypothesis",
+        "required": true,
+        "description": "Alternative hypothesis."
+      },
+      {
+        "id": "statistic",
+        "type": "number",
+        "required": true,
+        "description": "Observed signed-rank or rank-sum statistic."
+      },
+      {
+        "id": "statisticName",
+        "type": "string",
+        "required": true,
+        "description": "V for signed-rank or W for rank-sum."
+      },
+      {
+        "id": "parameter",
+        "type": "number",
+        "required": false,
+        "description": "Optional HTest parameter field; not set by this function."
+      },
+      {
+        "id": "parameterName",
+        "type": "string",
+        "required": false,
+        "description": "Optional HTest parameter label."
+      },
+      {
+        "id": "pValue",
+        "type": "number",
+        "required": true,
+        "description": "P-value."
+      },
+      {
+        "id": "confInt",
+        "type": "number-pair",
+        "required": false,
+        "description": "Hodges-Lehmann confidence interval when requested."
+      },
+      {
+        "id": "confLevel",
+        "type": "number",
+        "required": false,
+        "description": "Achieved confidence level when an interval is returned."
+      },
+      {
+        "id": "estimate",
+        "type": "number-or-numeric-vector",
+        "required": false,
+        "description": "Hodges-Lehmann estimate when requested."
+      },
+      {
+        "id": "estimateNames",
+        "type": "string-or-string-vector",
+        "required": false,
+        "description": "Estimate label."
+      },
+      {
+        "id": "nullValue",
+        "type": "number",
+        "required": true,
+        "description": "Null location or shift mu."
+      },
+      {
+        "id": "nullValueName",
+        "type": "string",
+        "required": false,
+        "description": "Optional null-value label."
+      },
+      {
+        "id": "warnings",
+        "type": "string-vector",
+        "required": true,
+        "description": "Warnings generated by the test."
+      }
+    ]
+  },
+  "errors": {
+    "conditions": [
+      {
+        "when": "paired is true but y is omitted",
+        "message": "A RangeError is raised.",
+        "kind": "RangeError"
+      },
+      {
+        "when": "paired samples have different lengths",
+        "message": "A length-mismatch error is raised.",
+        "kind": "Error"
+      },
+      {
+        "when": "paired is specified in formula form",
+        "message": "A RangeError is raised; use Pair(a,b) ~ 1 instead.",
+        "kind": "RangeError"
+      },
+      {
+        "when": "correct is a number other than 0, 1, 2, or 3",
+        "message": "A RangeError is raised.",
+        "kind": "RangeError"
+      },
+      {
+        "when": "confLevel is outside [0, 1] or non-finite",
+        "message": "A RangeError is raised.",
+        "kind": "RangeError"
+      },
+      {
+        "when": "tolRoot is not positive and finite",
+        "message": "A RangeError is raised.",
+        "kind": "RangeError"
+      },
+      {
+        "when": "an exact computation exceeds its work limit",
+        "message": "A RangeError is raised and recommends exact:false.",
+        "kind": "RangeError"
+      },
+      {
+        "when": "naAction is not omit or fail",
+        "message": "A RangeError is raised.",
+        "kind": "RangeError"
+      },
+      {
+        "when": "options contains an unknown key",
+        "message": "An unknown-option TypeError is raised.",
+        "kind": "TypeError"
+      }
+    ],
+    "warnings": [
+      {
+        "when": "normal approximation is used with ties or zero differences",
+        "message": "A warning reports that the normal approximation is approximate in the presence of ties or zeros."
+      }
+    ]
+  },
+  "interface": {
+    "controls": [
+      {
+        "argument": "x",
+        "widget": "numeric-vector-input",
+        "label": "First sample",
+        "order": 1
+      },
+      {
+        "argument": "y",
+        "widget": "numeric-vector-or-options-input",
+        "label": "Second sample or options",
+        "order": 2
+      },
+      {
+        "argument": "formula",
+        "widget": "formula-input",
+        "label": "Formula",
+        "group": "formula-overload",
+        "order": 3
+      },
+      {
+        "argument": "data",
+        "widget": "data-frame-input",
+        "label": "Data frame",
+        "group": "formula-overload",
+        "order": 4
+      },
+      {
+        "argument": "options.alternative",
+        "widget": "select",
+        "label": "Alternative",
+        "options": [
+          "two.sided",
+          "less",
+          "greater",
+          "two",
+          "l",
+          "g"
+        ],
+        "order": 5
+      },
+      {
+        "argument": "options.mu",
+        "widget": "number-input",
+        "label": "Null shift",
+        "order": 6
+      },
+      {
+        "argument": "options.paired",
+        "widget": "checkbox",
+        "label": "Paired",
+        "order": 7
+      },
+      {
+        "argument": "options.exact",
+        "widget": "select",
+        "label": "Exact calculation",
+        "options": [
+          true,
+          false,
+          null
+        ],
+        "order": 8
+      },
+      {
+        "argument": "options.correct",
+        "widget": "number-input",
+        "label": "Continuity / Edgeworth correction",
+        "order": 9
+      },
+      {
+        "argument": "options.confInt",
+        "widget": "checkbox",
+        "label": "Confidence interval",
+        "order": 10
+      },
+      {
+        "argument": "options.confLevel",
+        "widget": "number-input",
+        "label": "Confidence level",
+        "order": 11
+      },
+      {
+        "argument": "options.tolRoot",
+        "widget": "number-input",
+        "label": "Root tolerance",
+        "order": 12
+      },
+      {
+        "argument": "options.naAction",
+        "widget": "select",
+        "label": "Missing-row action",
+        "options": [
+          "omit",
+          "fail"
+        ],
+        "group": "formula-overload",
+        "order": 13
+      }
+    ]
+  },
+  "implementations": {
+    "typescript": {
+      "status": "implemented",
+      "symbol": "wilcoxTest",
+      "source": "src/htest/wilcoxTest.ts"
+    }
+  },
+  "verification": {
+    "tests": [
+      "test/wilcox.test.ts",
+      "test/wilcox46.test.ts",
+      "test/fuzz135-htest.test.ts"
+    ],
+    "fixtures": [
+      "test/fixtures/wilcoxTest.json"
+    ],
+    "oracle": [
+      "oracle/wilcox46-behaviour.md"
+    ]
+  }
+}
