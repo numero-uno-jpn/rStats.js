@@ -1486,3 +1486,9 @@ common-types registry は153型（scalar 7、vector 10、table 1、formula 1、r
 ### A.137 — corTest schema の option bound metadata 修正
 - run 49210101543 で bootstrap validation は84仕様すべて成功したが、Ajv が `confLevel` option の `min` / `max` を未対応 property として拒否。
 - bounds は option description に記述し、schema にない `min` / `max` metadata を削除した。
+
+
+### A.138 — number-or-null semantic type correction
+- run 49210243328 の Compiler API check では残る不一致は GLM formula options / result / fitOptions の5箇所のみ。
+- 原因は既存 common type `number-or-null` が型 union であるべきところ、文字列 domain の `acceptedValues: ["number","null"]` と誤定義されていたこと。
+- `variants: ["number","null"]` に修正。これにより GLM weights / offset の nullable numeric vector、ならびに scale() call-state の center / scale 型が正しく表現される。
