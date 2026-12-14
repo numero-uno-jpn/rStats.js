@@ -388,3 +388,5 @@ UI metadata manifest に、関数、overload、parameter、再帰型構造、con
 - `controlsWithFallbackLabel` と gap report は label が path と同一かではなく `labelSource === "generated"` を数える。見た目が改善しても意味情報が手書きされていない事実は隠さない。
 - UI metadata schema / runtime type / guide を更新。実際の UI workflow で再生成・検証する必要あり。
 - commits: `df77886` fallback labels; `10b9c41` schema; `8284cb5` runtime type; `ca2e501` gap report; `4738b31` format docs; `4f58143` developer guide.
+
+- Manifest compatibility correction: newly added summary counters, `labelSource`, and overload `controlExclusions` remain optional in the JSON Schema so older `0.1.0` manifests continue to validate; the generator emits them in current manifests. Fixed the schema's trailing comma after the required-list edit. commits: `0e43351`, `ba16e23`.
