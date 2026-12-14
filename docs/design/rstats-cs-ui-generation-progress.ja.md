@@ -633,3 +633,5 @@ No changes were made to `main`; no merge or pull request was created. Stop point
 
 - 追加パス: catalog に `requiredMessageIds` を導入し、各 locale の翻訳漏れと未参照 message を CI で検出するようにした。`validateUiLocalizationReferences` と unit test を追加し、format guide / sample README に coverage 診断を反映。sample document の `lang` 属性も言語切替に同期する。
 - ローカルで validator script の JavaScript 構文と sample catalog の検査を独立再現し、2 locale / 5 message ID が通ることを確認した。これは TypeScript / Vitest / Ajv 全体の実行ではない。
+
+- 選択肢 metadata の安全性を追加。resolver は choice value の重複、scalar 以外の値、`acceptedValues` / `options` との集合不一致を拒否する。対応する unit test と metadata format guide を更新。
