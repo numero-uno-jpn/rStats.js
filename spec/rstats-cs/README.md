@@ -5,7 +5,7 @@ This directory contains the language-neutral public contracts for rStats functio
 ## Status
 
 - Format version: `0.1.0` (experimental)
-- Current scope: twelve draft function contracts across hypothesis tests, distributions, models, and descriptive summaries
+- Current scope: 47 draft function contracts (4 hypothesis tests, 24 distribution functions, 18 descriptive functions, and 1 generalized linear model)
 - Compatibility: additive only; this directory does not alter the runtime API.
 - License: MIT, subject to the repository license and provenance policy.
 
