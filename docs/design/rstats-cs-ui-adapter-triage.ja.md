@@ -212,3 +212,8 @@ This is not yet full coverage of the 150 analysis model-result controls. The app
 - The current inventory has 166 model-result-picker controls (150 analysis + 16 support). 156 have simple named result types covered by the resolver; 10 broad `object` inputs remain on explicit emmeans-family allowlists.
 - `princompPredict` now derives its allowed result kind from the selected overload's `fit` parameter metadata instead of a hardcoded `princomp` string.
 - `createModelResultMultiPickerAdapter` is implemented and tested for array-of-fits overloads: it filters by allowed kinds, preserves exact object references, uses registry order, and enforces a minimum of two selections by default. The `lmerAnova` and `glmerAnova` comparison overloads have separate allowlists, but the visible sample has not yet added their multi-fit forms.
+
+
+## 15. lmerAnova multi-fit comparison form
+
+The sample now connects the array overload of lmerAnova to the multi-fit picker. It creates a treatment model and an intercept-only model using the same data object; both are LmerResult objects and form a nested pair. The picker only exposes lmer results, requires at least two selections, and preserves object identity. The function refits REML fits with ML by default before the likelihood-ratio comparison. This is a constrained sample scenario, not a general guarantee for arbitrary fits. Browser-level interaction and actual numerical execution of the comparison remain unverified.
