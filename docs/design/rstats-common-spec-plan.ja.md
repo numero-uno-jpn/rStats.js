@@ -1390,3 +1390,9 @@ common-types registry は153型（scalar 7、vector 10、table 1、formula 1、r
 - non-function type exports は1,765 paths / 1,103 distinct types（interface 930、type alias 173）。そのうち1,002型は function signatures から参照、2型は他の public type からのみ参照、99型は standalone。
 - 詳細と領域別 backlog は `docs/design/rstats-cs-public-api-gap-analysis.ja.md` に記録。
 - これは宣言 inventory / shape mapping の初回結果であり、統計的意味・runtime export parity・全 type contract 対応が完了したわけではない。
+
+
+### A.121 — 既存仕様の CI 検証を inventory workflow に追加
+- `.github/workflows/public-api-inventory.yml` に `npm run spec:validate` を追加し、inventory と独立して既存 rStats-CS の bootstrap / JSON Schema / Compiler API / expression validation を実行するようにした。
+- GitHub Actions run 49206417226 で `npm ci`、inventory / coverage report 生成、`npm run spec:validate`、artifact upload が成功した。
+- Workflow 全体は coverage gate で失敗。未収録873関数と未契約type exportsが残るための意図した fail-closed であり、既存50 contractsの validation が失敗したわけではない。
