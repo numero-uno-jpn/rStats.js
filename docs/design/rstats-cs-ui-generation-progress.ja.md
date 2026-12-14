@@ -786,3 +786,13 @@ main への統合、merge、PR 作成は行わない。
 4. Continue evidence-backed labels/help in high-use analysis functions. The remaining 1,463 missing-help controls are broad; prioritize from documented API semantics rather than generating filler text.
 5. Matrix adapter dispatch now covers 10 functions / 11 paths, including the optional covariance path. Developer matrix controls (34) remain P4 and deferred. Sample statistical invocations still cover princomp / varimax; expand only when the extra UI has concrete value.
 6. Do not merge, open a PR, or modify `main`.
+
+
+## 2026-12-14 — optional matrix path and adapter tests verified
+
+- Workflow `49411123204` on commit `78977f04227aa9c22b56a5917012259a3cc326ea` passed all steps. The expanded UI test command ran 52 tests across 4 files: 21 in `ui-adapters.test.ts`, 10 localization, 5 areas, and 16 UI runtime tests. All 52 passed. TypeScript, locale validation, metadata/schema/gap generation, npm pack dry-run, and generated example build also passed.
+- The two `__proto__` registry-key tests initially failed only because the expected JSON string omitted the adapter's intentional pretty-print whitespace; the assertions now match the formatted editor value. No adapter behavior change was needed for this failure.
+- The optional `princomp.options.covmat` adapter was corrected to start blank and remain omitted (`undefined`) until a matrix is entered; blanking it emits `undefined`. This prevents an unintended change from data-derived covariance to explicit covariance. The factory maps both `x` and `covmat`, but only requires the `x` default.
+- A TypeScript TS7053 diagnostic on the optional-path map was fixed by widening its declared type to `Partial<Record<AnalysisMatrixFunction, readonly string[]>>`.
+- Latest workflow `49411743709` on commit `6f3e6ec0200330c6ee43554589750949e5db4f5f` passed all steps after adding 15 TSDoc parameter descriptions for seven high-use multivariate functions. It regenerated the metadata artifact and reduced missing-help controls from 1,463 to 1,448; `parametersWithDocumentation` rose from 1,214 to 1,229. Artifact ID: `16816623787`.
+- The sample matrix adapter coverage is now 10 analysis functions / 11 parameter paths; the UI workflow actively executes the adapter regression file rather than merely typechecking it.
