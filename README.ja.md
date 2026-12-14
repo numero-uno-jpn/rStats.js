@@ -433,6 +433,8 @@ LINPACK・EISPACK・Cephes・QUADPACK・netlib のコードも使っています
 
 ## 設定 UI の自動生成
 
+詳しい使い方、状態管理、アプリ固有 widget adapter、React / Vue への接続方法は[設定 UI 自動生成ガイド](docs/ui-generation-guide.ja.md)を参照してください。
+
 追加の `/ui` サブパスには、rStats.js のメタデータから設定画面を構築するための、UI フレームワーク非依存のヘルパーを用意しています。公開パッケージでは生成済み manifest を `/ui-metadata` から取得できます。アプリ側は各統計関数のフォームを個別に実装せず、control 一覧と既定値を利用できます。
 
 ```ts
