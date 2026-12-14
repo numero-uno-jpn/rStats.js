@@ -8,6 +8,7 @@ export interface UiLocaleResource {
 export interface UiLocalizationCatalog {
   readonly formatVersion: "1.0.0";
   readonly resources: readonly UiLocaleResource[];
+  readonly requiredMessageIds?: readonly string[];
 }
 
 export type UiMessageParams = Readonly<Record<string, string | number | boolean>>;
@@ -127,7 +128,7 @@ export function localizeUiControl(
 }
 
 export interface UiLocalizationValidationIssue {
-  readonly code: "locale" | "duplicate-locale" | "message" | "placeholder-mismatch";
+  readonly code: "locale" | "duplicate-locale" | "message" | "placeholder-mismatch" | "missing-reference" | "unused-message";
   readonly locale?: string;
   readonly messageId?: string;
   readonly message: string;
@@ -181,6 +182,39 @@ export function validateUiLocalizationCatalog(
           locale,
           messageId,
           message: "Named placeholders differ between locale resources for " + messageId + ".",
+        });
+      }
+    }
+  }
+  return issues;
+}
+
+
+/** Checks whether referenced messages exist and whether locale resources contain orphaned entries. */
+export function validateUiLocalizationReferences(
+  messageIds: readonly string[],
+  catalog: UiLocalizationCatalog,
+): readonly UiLocalizationValidationIssue[] {
+  const issues: UiLocalizationValidationIssue[] = [];
+  const referenced = new Set(messageIds);
+  for (const resource of catalog.resources) {
+    for (const messageId of referenced) {
+      if (!Object.hasOwn(resource.messages, messageId)) {
+        issues.push({
+          code: "missing-reference",
+          locale: resource.locale,
+          messageId,
+          message: "Missing translation for referenced message " + messageId + " in " + resource.locale + ".",
+        });
+      }
+    }
+    for (const messageId of Object.keys(resource.messages)) {
+      if (!referenced.has(messageId)) {
+        issues.push({
+          code: "unused-message",
+          locale: resource.locale,
+          messageId,
+          message: "Unreferenced translation message " + messageId + " in " + resource.locale + ".",
         });
       }
     }
