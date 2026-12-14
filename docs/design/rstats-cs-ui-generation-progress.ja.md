@@ -430,3 +430,5 @@ From successful UI workflow `49307341220` after no-input classification, unknown
 - This is a diagnostic baseline, not a claim that every generated label needs manual editing. Prioritize analysis controls and shared presets; do not hand-author all 5,379 labels or all 835 uncovered statistical contracts.
 
 - Integration guide adapter example corrected to pass the selected DataFrame object to `onChange`, rather than a UI-only dataset ID. This matches the runnable sample app and the actual argument contract (commit `ee6d4b0`).
+
+- Sample app imports `mean`, `tTest`, UI helpers, and UI types exclusively through the public package subpaths (`/descriptive`, `/tests`, `/ui`), not internal `src` or `dist` paths. This makes the example a direct demonstration of the supported consumer API (commit `e728f9c`).
