@@ -831,3 +831,21 @@ main への統合、merge、PR 作成は行わない。
 3. Add a multi-select model-result adapter for array-of-fits overloads, with identity preservation and minimum selection counts.
 4. Wire the existing consumer maps into generated forms as sample UI panels where useful; current visible examples remain emmeans and PCA.
 5. Continue P1 model-result controls before P3/P4 developer controls; keep the public API contract coverage backlog separate from UI metadata coverage.
+
+
+## 2026-12-14 — typed result resolver and multi-fit adapter verified
+
+- The sample registry now supports 55 app-owned result kinds and maps 56 public TypeScript result aliases to those kinds. `modelResultKindsFromTypeText` resolves simple aliases/unions and intentionally declines broad `object`, unknown aliases, and array-of-fits signatures.
+- Analysis of the current gap artifact: 156 / 166 model-result-picker controls have a simple named result type or union that the resolver can map; the remaining 10 use broad `object` and stay on explicit emmeans-family allowlists.
+- The PCA prediction form now obtains its allowed kind from the selected `princompPredict` overload's `fit` parameter type metadata. This removes the hardcoded `princomp` kind from that picker.
+- Added `createModelResultMultiPickerAdapter` for array-of-fits overloads. It filters by allowed kinds, keeps original object references, returns selected values in registry order, and enforces at least two selected fits. Tests cover filtering, identity, and minimum selection.
+- Workflow `49416164839` on commit `5464e075eae20e07ea16055817e318db057811d9` passed all steps. 61 tests across 4 files passed (30 adapter-specific, 10 localization, 5 areas, 16 UI runtime); TypeScript, locale validation, metadata/schema/gap generation, npm pack dry-run, and example build also passed. Artifact `16819598295`.
+- The first multi-picker test attempt failed because the test document mock only created select elements and not option elements. The mock was corrected; the rerun above is green. No production adapter change was required for that test-only failure.
+
+### Handoff — remaining implementation
+
+1. Wire the multi-fit adapter to the actual `lmerAnova` and `glmerAnova` comparison overload forms, preserving overload-specific kind allowlists and the two-fit minimum.
+2. Use the type-derived resolver for additional generated model-result forms, not just `princompPredict`; retain explicit maps for the 10 broad object inputs.
+3. Continue filling high-value analysis labels/help; current generated report still has 1,448 controls without help and 5,379 fallback labels.
+4. Add visible sample forms for more matrix/model consumers only when their data and overload contracts can be demonstrated without fake or semantically misleading defaults.
+5. Keep main unchanged and keep the broader public API contract coverage gate separate from UI metadata generation.
