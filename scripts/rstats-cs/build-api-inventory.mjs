@@ -71,7 +71,7 @@ function walkTypeScript(directory) {
   return readdirSync(directory, { withFileTypes: true }).flatMap((entry) => {
     const path = resolve(directory, entry.name);
     if (entry.isDirectory()) return walkTypeScript(path);
-    return entry.isFile() && /\\.tsx?$/.test(entry.name) ? [path] : [];
+    return entry.isFile() && /\.tsx?$/.test(entry.name) ? [path] : [];
   });
 }
 const sourceFiles = [...new Set([...walkTypeScript(resolve(root, "src")), ...entryPoints.map((entry) => resolve(root, entry.sourcePath))])];
@@ -106,7 +106,7 @@ const compilerHost = {
   },
   getCanonicalFileName: (fileName) => fileName,
   useCaseSensitiveFileNames: () => true,
-  getNewLine: () => "\\n",
+  getNewLine: () => "\n",
 };
 const program = ts.createProgram({ rootNames: sourceFiles, options: compilerOptions, host: compilerHost });
 const checker = program.getTypeChecker();
