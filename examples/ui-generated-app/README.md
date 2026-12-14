@@ -48,4 +48,4 @@ python -m http.server 8000
 - `namedMatrixRecordAdapter`: `rmaMv.options.R` の names / values 形式の名前付き正方数値行列 map。
 - `timeOperationRegistryAdapter(operations)`: `tmerge.options.ops` の操作 ID を、アプリ側に登録した operation value へ解決します。
 
-これらは入力形式の adapter であり、関数固有の統計的制約や operation の意味を再実装しません。最終的な引数 shape は通常の argument builder と既存 API が検査します。callback / operation の registry value は JSON 化せず、元の関数・object を保持します。
+`createRecordInputAdapters(functionName, registries)` で関数ごとの adapter map を取得できます。これらは入力形式の adapter であり、関数固有の統計的制約や operation の意味を再実装しません。最終的な引数 shape は通常の argument builder と既存 API が検査します。callback / operation の registry value は JSON 化せず、元の関数・object を保持します。
