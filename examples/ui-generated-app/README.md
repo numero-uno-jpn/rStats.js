@@ -127,3 +127,6 @@ The registry's supported kind universe now extends beyond emmeans fits to the ty
 
 
 In the current generated inventory, 156 of the 166 model-result-picker controls have a simple named result type or union that can be resolved by this map; the remaining 10 use broad `object` types and therefore rely on the explicit emmeans-family consumer allowlists. The type map is intentionally conservative: an unrecognized alias, broad object, or array-of-fits type does not silently become an unrestricted picker.
+
+
+The sample also provides `createModelResultMultiPickerAdapter` for array-of-fits overloads. It filters candidates by the overload-specific allowlist, preserves the original fitted-object references, returns selections in registry order, and marks fewer than the required minimum (two by default) as invalid. It is covered by the adapter test suite; the `lmerAnova` / `glmerAnova` comparison forms have not yet been added to the visible demo.
