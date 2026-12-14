@@ -66,8 +66,10 @@
       "When ncp is supplied, the noncentral chi-squared quantile is used.",
       "When lowerTail is false, p is interpreted as an upper-tail probability.",
       "When logP is true, p is interpreted as a natural-log probability.",
-      "Probability endpoints map to the corresponding support endpoints; invalid degrees of freedom or invalid noncentrality parameters produce NaN.",
-      "The quantile function is vectorized and preserves the input container representation."
+      "Probability endpoints map to the corresponding support endpoints. Invalid degrees of freedom produce NaN; invalid negative noncentrality produces NaN. The positive-infinite noncentrality endpoint exception is described separately.",
+      "The quantile function is vectorized and preserves the input container representation.",
+      "For df = 0 and ncp > 0, the distribution has a point mass exp(−ncp/2) at zero; the quantile is zero whenever the requested tail probability falls within that atom.",
+      "The degrees of freedom must be finite and non-negative. An infinite noncentrality parameter is not generally accepted, although probability-endpoint handling can return the corresponding support endpoint before the finite-parameter check."
     ],
     "statisticalNotes": [
       "The function is vectorized: scalar input returns a scalar; number[] input returns a number[]; Float64Array input returns a Float64Array of the same length.",
