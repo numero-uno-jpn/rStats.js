@@ -26,10 +26,10 @@ function compareControls(a: UiControlMetadata, b: UiControlMetadata): number {
 export function listUiFunctions(
   manifest: UiMetadataManifest,
   area?: string,
+  role?: UiFunctionMetadata["uiRole"],
 ): readonly UiFunctionMetadata[] {
-  const functions = area
-    ? manifest.functions.filter((item) => item.areas.includes(area))
-    : manifest.functions;
+  const functions = manifest.functions.filter((item) =>
+    (!area || item.areas.includes(area)) && (!role || item.uiRole === role));
   return [...functions].sort((a, b) => a.name.localeCompare(b.name) || a.id.localeCompare(b.id));
 }
 
@@ -72,6 +72,7 @@ export function resolveUiDefinition(
     name: fn.name,
     description: fn.description,
     areas: fn.areas,
+    uiRole: fn.uiRole,
     overloadId: overload.id,
     overloadIds: fn.overloads.map((item) => item.id),
     signature: overload.signature,
