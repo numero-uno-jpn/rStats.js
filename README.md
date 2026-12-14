@@ -440,7 +440,7 @@ The optional `/ui` subpath provides framework-neutral helpers for building setti
 ```ts
 import uiMetadata from "@numero-uno-jpn/rstats/ui-metadata" with { type: "json" };
 import { tTest } from "@numero-uno-jpn/rstats";
-import { resolveUiDefinition, buildFunctionArguments, renderUiForm } from "@numero-uno-jpn/rstats/ui";
+import { resolveUiDefinition, buildFunctionArguments, invokeUiFunction, renderUiForm } from "@numero-uno-jpn/rstats/ui";
 
 const definition = resolveUiDefinition(uiMetadata, "rstats.hypothesis.t-test", "samples");
 const form = renderUiForm(definition, {
@@ -455,7 +455,14 @@ const built = buildFunctionArguments(definition, {
   "options.paired": false,
 });
 if (built.ok) {
-  const result = Reflect.apply(tTest, undefined, [...built.args]);
+  const invocation = invokeUiFunction(tTest, definition, {
+    x: [5.1, 5.4, 5.8],
+    "options.alternative": "two.sided",
+    "options.paired": false,
+  });
+  if (invocation.ok) {
+    const result = invocation.value;
+  }
 }
 ```
 
