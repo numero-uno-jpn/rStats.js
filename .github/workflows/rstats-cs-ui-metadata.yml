@@ -31,6 +31,8 @@ jobs:
         run: npm run spec:ui-gaps
       - name: Verify npm package contents and prepack generation
         run: npm pack --dry-run
+      - name: Build the runnable generated UI example
+        run: npm run example:ui
       - name: Upload generated UI metadata and gap report
         uses: actions/upload-artifact@v6
         with:
