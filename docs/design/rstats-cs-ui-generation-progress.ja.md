@@ -182,3 +182,29 @@ UI metadata manifest に、関数、overload、parameter、再帰型構造、con
 ## 次の実装段階
 
 次は公開 API を UI 利用目的別に分類し、UI 対象に対して共通 preset と adapter を拡充する。個別関数の UI 実装を増やすのではなく、共通 Renderer が同じ規則で描画できる範囲を広げる。
+
+
+## 2026-12-14 — UI renderer / adapter contract の追加整備
+
+- `renderUiForm` が control の必須性を HTML required 属性と `aria-required` に反映するようにした。
+- 非表示 control および非表示 group 配下の control を disabled として扱い、ブラウザー標準の必須入力検証が隠れた項目で停止しないようにした。
+- control の help text に ID を付け、入力要素の `aria-describedby` と関連付けた。
+- UI metadata に `requiresAdapter` を追加。data-frame / matrix / vector-or-matrix picker、record editor、model-result picker はアプリ側 adapter が必要であることを manifest から明示する。
+- 標準 Renderer は `requiresAdapter` を読み、adapter が未指定なら入力を無効化して必要な widget 名を案内する。adapter が指定されている場合は従来どおり adapter を優先する。
+- UI metadata summary に `controlsRequiringAdapter` を追加し、schema で必須集計値として検証する。
+- generator の smoke assertion で `glm` の data-frame control が adapter-required として出力されることを確認する構造を追加した（このセッションでは実行していない）。
+- `docs/ui-generation-guide.ja.md` を追加し、manifest の読込、関数 / overload 選択、引数構築、状態管理、DOM Renderer、アプリ固有 adapter、React / Vue 接続、互換性境界を記述。README.ja.md からリンクした。
+
+変更コミット:
+- `5ed5ce3` renderer accessibility / visibility
+- `728b9ff` UI integration guide
+- `94ef47f` README guide link
+- `e14156f` adapter-required widget classification
+- `b3db5ed` UI control type
+- `80f716f` UI manifest schema
+- `8775e2b` renderer adapter metadata handling
+- `6fb9977` adapter requirement summary
+- `c030262` summary schema
+- `31e8755` generator smoke assertion
+
+実行検証は行っていない。上記は GitHub 上の差分と周辺コードの静的整合を確認した変更記録であり、typecheck / Vitest / manifest generation / JSON Schema validation の成功を意味しない。
