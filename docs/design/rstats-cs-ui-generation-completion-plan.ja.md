@@ -559,3 +559,6 @@ UI 生成対象外の低水準関数や開発者向け内部関数を、UI 対�
 
 
 - matrix adapter は `createAnalysisMatrixAdapters(functionName, defaults)` で関数名と入力 path を照合して接続する方式にし、sample の princomp / varimax を切り替えた。10関数の共通許可 path にない control や default matrix 未指定を誤って通さない。
+
+
+- 公開シグネチャとの照合で `mvrnorm` の matrix path を `Sigma`（大文字）に修正。callback / operation registry の逆引き map は明示的な型で構築する。
