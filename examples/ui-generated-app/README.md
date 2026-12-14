@@ -124,3 +124,6 @@ The model-result consumer maps now cover the main regression families (lm / glm 
 
 
 The registry's supported kind universe now extends beyond emmeans fits to the typed result families present in the UI metadata (including beta regression, nonlinear fits, multinomial models, meta-analysis, time-series, clustering, and diagnostics). `modelResultKindsFromTypeText` maps a simple named result type or union to app-owned kinds; broad `object` inputs and array-of-fits overloads deliberately return `undefined` and require an explicit consumer contract. The PCA prediction form now derives its picker allowlist from the selected `princompPredict` overload's `fit` parameter type, rather than hardcoding `princomp`. The emmeans family still uses explicit allowlists because its public fit parameter is intentionally typed as `object`.
+
+
+In the current generated inventory, 156 of the 166 model-result-picker controls have a simple named result type or union that can be resolved by this map; the remaining 10 use broad `object` types and therefore rely on the explicit emmeans-family consumer allowlists. The type map is intentionally conservative: an unrecognized alias, broad object, or array-of-fits type does not silently become an unrestricted picker.
