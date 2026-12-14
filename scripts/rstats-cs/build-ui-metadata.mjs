@@ -351,6 +351,9 @@ const summary = {
   controlsWithUnknownWidget: functions.reduce((sum, item) =>
     sum + item.overloads.reduce((n, overload) =>
       n + overload.controls.filter((control) => control.widget === "unknown").length, 0), 0),
+  controlsRequiringAdapter: functions.reduce((sum, item) =>
+    sum + item.overloads.reduce((n, overload) =>
+      n + overload.controls.filter((control) => control.requiresAdapter === true).length, 0), 0),
   controlsWithDefaults: functions.reduce((sum, item) =>
     sum + item.overloads.reduce((n, overload) =>
       n + overload.controls.filter((control) => Object.hasOwn(control, "defaultValue")).length, 0), 0),
