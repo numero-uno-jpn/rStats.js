@@ -495,3 +495,28 @@ UI 生成対象外の低水準関数や開発者向け内部関数を、UI 対�
 **rStats-CS は、統計関数の説明を蓄積すること自体が目的ではない。rStats.js の利用者が、正しい設定 UI を少ない記述で自動生成できるようにするための機械可読な基盤である。**
 
 実装の優先順位、スキーマ設計、カバレッジ指標、完了判定は、常にこの利用者価値に照らして決める。
+
+
+---
+
+## 2026-12-14 — 完成マイルストーン後の adapter 拡張
+
+当初の Phase 0〜8 の中核完成条件は既に満たしている。追加の利用者価値を高める follow-up として、次を実装した。
+
+- `princomp` の matrix input と `princompPredict` の model-result input を sample app に追加。vector-or-matrix input は number[] / number[][] の両方を保持する。
+- TypeScript union の variant preset を統合し、`MatrixInput | null` → matrix-picker、`MatrixInput | Sample` → vector-or-matrix-picker とする。
+- source-defined object の fit / object path も model-result-picker 候補とし、generator smoke assertions を追加。
+- sample に JSON-compatible record-input adapter を追加。JSON object のみを許可し、型検証は既存 argument builder に委譲する。
+- DataFrame / model-result の選択処理を typed value-picker factory に共通化。UI ID ではなく object 本体を関数に渡し、model result 候補は動的に追加できる。
+- gap report に adapter-required controls の P0〜P4 優先順位、role / widget 別件数、関数・overload・path の内訳を追加。
+- 237 controls の既存 CI artifact を静的に棚卸しし、`docs/design/rstats-cs-ui-adapter-triage.ja.md` に分類と対応順を記録した。
+
+### 残作業
+
+1. 最新の generator で manifest / gap report を再生成し、union widget 推定変更後の adapter-required 件数と triage 差分を確定する。
+2. record-input 56件のうち、汎用 JSON editor で扱えるものと、contrasts / levels / at / covariates など専用 metadata が必要なものを用途別に分類する。
+3. emmeans / emtrends / jointTests / refGrid などの model-result-picker に、fit kind を識別する app-side registry を追加する。
+4. matrix-picker を analysis role の全10関数で使える入力パターンに広げる。developer role の34件は後回し。
+5. 主要な analysis controls の label / help を、統計的意味がソースから確定できる範囲で補う。
+
+今回の作業では依頼に従い、TypeScript compile、Vitest、metadata generation、schema validation、CI、browser interaction は実施していない。追加した smoke assertion / test は未実行であり、成功扱いにしない。main への統合・PR 作成も行っていない。
