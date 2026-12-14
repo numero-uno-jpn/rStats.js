@@ -1476,3 +1476,8 @@ common-types registry は153型（scalar 7、vector 10、table 1、formula 1、r
 - Pearson / Kendall / Spearman、alternative、exact / asymptotic fallback、continuity、Pearson confidence interval、pairwise missing handling、formula naAction を記録。
 - `cor-test-options` / `cor-test-result` の2 common types と `corTest` catalog entry を追加。
 - Catalog は84 draft（hypothesis 5 / distributions 60 / descriptive 18 / GLM 1）。未収録関数は推定839件。次の workflow で schema / overload / result shape を確認する。
+
+
+### A.136 — corTest contract bootstrap metadata 修正
+- run 49209756251 で corTest の formula overload が未登録の `table` type ID を参照していること、および alternative UI choices が acceptedValues（full values + abbreviations）と一致しないことを検出。
+- 引数型を既存の `data-frame` common type に修正し、interface choices に `two` / `l` / `g` を追加。
