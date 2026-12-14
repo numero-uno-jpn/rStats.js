@@ -73,3 +73,14 @@ callback、複雑な class instance、opaque object、データ列選択、formu
 manifest は現時点では全公開 function symbol を対象に構造を抽出する。しかし、全 export がエンドユーザー向け設定 UI の対象という意味ではない。低水準数値関数、内部補助、変換関数、結果オブジェクト操作などは、後続の UI 対象分類で対象外または開発者向けと判定する。
 
 したがって、`functionSymbols` や `generatedControls` は抽出量であって、実用的な UI 生成カバレッジそのものではない。
+
+## 関数カタログの UI 役割分類
+
+各 function には `uiRole` を付与する。現段階では API subpath の area に基づく機械的な一次分類であり、個別関数の最終的な UI 適性を保証するものではない。
+
+- `analysis`: 検定、分布、時系列、回帰、記述統計、多変量、平滑化、混合モデル、因果推論、周辺平均などの統計解析領域。
+- `support`: データ入出力や plot data など、統計アプリを支える領域。
+- `developer`: 線形代数、数値計算、特殊関数、format、locale など低水準・補助領域。
+- `unclassified`: どの規則にも該当しないもの。
+
+利用者は `listUiFunctions(manifest, area?, role?)` で関数カタログを絞り込める。今後、個別例外が確認された場合は、area ルールを増やす前に override の必要性を検討する。
