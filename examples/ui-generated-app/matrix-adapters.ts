@@ -63,3 +63,32 @@ export const ANALYSIS_MATRIX_CONTROL_PATHS = {
   princomp: ["x"],
   varimax: ["x"],
 } as const;
+
+
+export type AnalysisMatrixFunction = keyof typeof ANALYSIS_MATRIX_CONTROL_PATHS;
+
+/**
+ * Build the widget adapter map for one analysis function. The same renderer
+ * adapter is selected by widget name; the control path chooses its matrix default.
+ */
+export function createAnalysisMatrixAdapters(
+  functionName: AnalysisMatrixFunction,
+  defaults: Readonly<Record<string, number[][]>>,
+): Readonly<Record<string, UiWidgetAdapter>> {
+  const paths: readonly string[] = ANALYSIS_MATRIX_CONTROL_PATHS[functionName];
+  return {
+    "matrix-picker": (context) => {
+      const path = context.control.path.startsWith("options.")
+        ? context.control.path.slice("options.".length)
+        : context.control.path;
+      if (!paths.includes(path)) {
+        throw new Error("No matrix adapter path is registered for " + functionName + "." + context.control.path);
+      }
+      const defaultValue = defaults[path];
+      if (!defaultValue) {
+        throw new Error("No default matrix was supplied for " + functionName + "." + path);
+      }
+      return matrixInputAdapter(defaultValue)(context);
+    },
+  };
+}
