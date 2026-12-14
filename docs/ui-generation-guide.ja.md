@@ -200,3 +200,6 @@ sample app の `createValuePickerAdapter` は、`id` と表示 label から候�
 sample app では `lmer` で作成した fit object を `kind: "lmer"` として registry に保持し、`emmeans` adapter は許可 kind `["lmer"]` だけを選択肢にします。UI integration test にも lmer → emmeans の invocation 比較を追加しました（未実行）。PCA predictor の registry は `["princomp"]` です。異なる fit type を同じ picker に混在させず、consumer ごとに許可する kind を明示してください。
 
 lmer の fit は内部状態を持つため、adapter は JSON 化・structured clone した値ではなく、元の fit object をそのまま渡します。これにより fit の内部情報を失わず後続解析へ接続できます。
+
+
+matrix adapter の共通化例として、PCA の `princomp` と因子負荷量の `varimax` に同じ JSON 数値行列 adapter を接続しています。adapter は有限値・矩形性を確認し、行列が正方・対称・正定値であるべきかといった関数固有の条件は既存の rStats.js 関数に委譲します。共通 adapter に関数ごとの統計制約を重複実装しないでください。
