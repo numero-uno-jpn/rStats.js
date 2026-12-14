@@ -21,6 +21,25 @@ const sampleShape: UiTypeShape = {
   text: "readonly number[]",
   element: numberShape,
 };
+const dataFrameShape: UiTypeShape = {
+  kind: "record",
+  text: "DataFrame",
+  value: {
+    kind: "array",
+    text: "readonly (number | string | boolean | null)[] | Float64Array",
+    typedArray: true,
+    element: {
+      kind: "union",
+      text: "number | string | boolean | null",
+      variants: [
+        numberShape,
+        { kind: "string", text: "string" },
+        booleanShape,
+        { kind: "null", text: "null" },
+      ],
+    },
+  },
+};
 const alternativeShape: UiTypeShape = {
   kind: "union",
   text: '"two.sided" | "less" | "greater"',
@@ -129,6 +148,23 @@ const manifest: UiMetadataManifest = {
             { path: "options.paired", widget: "checkbox", source: "contract", label: "Paired", help: "", required: false, defaultValue: false, enabledWhen: "options.paired == true", order: 5 },
           ],
         },
+        {
+          id: "formula",
+          signature: "tTest(formula, data, options?)",
+          returnType: "TTestResult",
+          parameters: [
+            { name: "formula", position: 1, required: true, rest: false, typeText: "string", shape: { kind: "string", text: "string" } },
+            { name: "data", position: 2, required: true, rest: false, typeText: "DataFrame", shape: dataFrameShape },
+            { name: "options", position: 3, required: false, rest: false, typeText: "TTestOptions", shape: tTestOptionsShape },
+          ],
+          controls: [
+            { path: "formula", widget: "text-input", source: "typescript", label: "Formula", help: "", required: true, order: 1 },
+            { path: "data", widget: "data-frame-picker", requiresAdapter: true, source: "typescript", label: "Data", help: "", required: true, order: 2 },
+            { path: "options", widget: "group", source: "typescript", label: "Options", help: "", required: false, order: 3 },
+            { path: "options.alternative", widget: "select", source: "contract", label: "Alternative", help: "", required: false, acceptedValues: ["two.sided", "less", "greater"], defaultValue: "two.sided", order: 4 },
+            { path: "options.paired", widget: "checkbox", source: "contract", label: "Paired", help: "", required: false, defaultValue: false, order: 5 },
+          ],
+        },
       ],
     },
     {
@@ -233,6 +269,21 @@ describe("framework-neutral UI metadata", () => {
     if (tTestResult.ok) expect(tTestResult.value).toEqual(tTest(x, y, { paired: false }));
   });
 
+
+  it("selects and invokes the formula overload with a data-frame input", () => {
+    const definition = resolveUiDefinition(manifest, "tTest", "formula");
+    const data = {
+      y: [1, 2, 3, 5, 6, 7],
+      group: ["a", "a", "a", "b", "b", "b"],
+    };
+    const result = invokeUiFunction(tTest, definition, {
+      formula: "y ~ group",
+      data,
+      ...definition.initialValues,
+    });
+    expect(result.ok).toBe(true);
+    if (result.ok) expect(result.value).toEqual(tTest("y ~ group", data));
+  });
 
   it("omits hidden controls even when stale values remain in form state", () => {
     const definition = resolveUiDefinition(manifest, "tTest", "samples");
