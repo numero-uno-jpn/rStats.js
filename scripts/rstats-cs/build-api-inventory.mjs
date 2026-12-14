@@ -307,6 +307,13 @@ function uiTypeShape(type, location, depth = 0, ancestors = new Set()) {
   if (flags & ts.TypeFlags.Null) return { ...base, kind: "null" };
   if (flags & ts.TypeFlags.Undefined) return { ...base, kind: "undefined" };
   if (flags & ts.TypeFlags.Void) return { ...base, kind: "void" };
+  if (flags & ts.TypeFlags.TypeParameter) {
+    const constraint = checker.getBaseConstraintOfType(type);
+    if (constraint && constraint !== type) {
+      return { ...uiTypeShape(constraint, location, depth + 1, ancestors), text, ...(alias ? { alias } : {}), typeParameter: true };
+    }
+    return { ...base, kind: "other", typeParameter: true };
+  }
   if (flags & ts.TypeFlags.Union) {
     const allowsUndefined = type.types.some((member) => (member.flags & ts.TypeFlags.Undefined) !== 0);
     const activeTypes = type.types.filter((member) => (member.flags & ts.TypeFlags.Undefined) === 0);
@@ -357,13 +364,31 @@ function uiTypeShape(type, location, depth = 0, ancestors = new Set()) {
       };
     }
     const symbol = type.aliasSymbol ?? type.getSymbol?.();
+    const typeProperties = checker.getPropertiesOfType(type);
+    const hasSourceDataProperty = typeProperties.some((property) =>
+      (property.declarations ?? []).some((item) =>
+        relativePath(item.getSourceFile().fileName).startsWith("src/") &&
+        (ts.isPropertyDeclaration(item) || ts.isPropertySignature(item))));
     const sourceDefined = (symbol?.declarations ?? []).some((item) =>
-      relativePath(item.getSourceFile().fileName).startsWith("src/"));
+      relativePath(item.getSourceFile().fileName).startsWith("src/")) || hasSourceDataProperty;
+    const indexInfos = checker.getIndexInfosOfType(type);
+    if (!sourceDefined && indexInfos.length > 0) {
+      const index = indexInfos[0];
+      const keyType = checker.typeToString(index.keyType, location, ts.TypeFormatFlags.NoTruncation);
+      const valueShape = uiTypeShape(index.type, location, depth + 1, ancestors);
+      if (keyType === "number") {
+        return { ...base, kind: "array", element: valueShape, arrayLike: true };
+      }
+      if (keyType === "string" && valueShape.kind === "never") {
+        return { ...base, kind: "object", properties: [], indexSignatures: [{ keyType, value: valueShape }] };
+      }
+      return { ...base, kind: "record", keyType, value: valueShape };
+    }
     if (!sourceDefined) return { ...base, kind: "opaque" };
     if (ancestors.has(type)) return { ...base, kind: "object", recursive: true };
     const next = new Set(ancestors);
     next.add(type);
-    const properties = checker.getPropertiesOfType(type).flatMap((property) => {
+    const properties = typeProperties.flatMap((property) => {
       const declarations = property.declarations ?? [];
       const declaration = property.valueDeclaration ?? declarations.find((item) =>
         ts.isPropertyDeclaration(item) || ts.isPropertySignature(item));
@@ -383,7 +408,7 @@ function uiTypeShape(type, location, depth = 0, ancestors = new Set()) {
         ...(!initializer.known && !docDefault.known && docDefault.expression ? { defaultExpression: docDefault.expression } : {}),
       }];
     });
-    const indexSignatures = checker.getIndexInfosOfType(type).map((info) => ({
+    const indexSignatures = indexInfos.map((info) => ({
       keyType: checker.typeToString(info.keyType, location, ts.TypeFormatFlags.NoTruncation),
       value: uiTypeShape(info.type, location, depth + 1, next),
     }));
