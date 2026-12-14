@@ -354,3 +354,6 @@ UI metadata manifest に、関数、overload、parameter、再帰型構造、con
 - Inventory workflow `49303509973` passed API inventory generation and contract validation, and `check-exports.mjs` progressed past the JSON metadata export after `65171e6`.
 - It then failed in `spec:validate` because Ajv strict mode found three conditional common-types schema refinements that used `items` / `minItems` without declaring `type: array` for `variants`, `acceptedValues`, and `fields`.
 - Added the explicit array types to those conditional schema branches in commit `7320943`. This is schema clarification only; no common-type data or statistical behavior changed. The next push-triggered inventory workflow will confirm.
+
+
+- 追記: inventory workflow run `49303509973` の最終失敗要因は、`spec:coverage` が現状の 88 unique function contracts / 923 callable symbols に対し 843 unique symbols uncovered と判定し、exit 1 を返したこと。これは UI 生成計画の非目標（全関数に詳細な統計契約を手書きしない）と整合する既存 coverage gate の未達であり、今回の UI generator の失敗ではない。次の run で common-types schema strict warning が解消され、`check-exports` が通ることは別途確認する。coverage gate 自体はこの UI 作業のために緩和しない。
