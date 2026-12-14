@@ -117,6 +117,42 @@ describe("UI localization", () => {
     expect(definition.locale).toBe("en");
   });
 
+
+  it("rejects duplicate or incomplete choice descriptors before rendering", () => {
+    const fn = manifest.functions[0]!;
+    const overload = fn.overloads[0]!;
+    const control = overload.controls[0]!;
+    const duplicate = {
+      ...manifest,
+      functions: [{
+        ...fn,
+        overloads: [{
+          ...overload,
+          controls: [{
+            ...control,
+            choices: [...control.choices!, { value: "BH", label: "Duplicate" }],
+          }],
+        }],
+      }],
+    };
+    expect(() => resolveUiDefinition(duplicate, "demo.adjust", "default")).toThrow(/Duplicate choice value/);
+
+    const incomplete = {
+      ...manifest,
+      functions: [{
+        ...fn,
+        overloads: [{
+          ...overload,
+          controls: [{
+            ...control,
+            choices: [{ value: "BH", label: "BH" }],
+          }],
+        }],
+      }],
+    };
+    expect(() => resolveUiDefinition(incomplete, "demo.adjust", "default")).toThrow(/match accepted values/);
+  });
+
   it("validates placeholder parity and locale tags", () => {
     expect(validateUiLocalizationCatalog(catalog)).toEqual([]);
     const invalid: UiLocalizationCatalog = {
