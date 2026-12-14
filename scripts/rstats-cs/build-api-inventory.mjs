@@ -27,7 +27,7 @@ function relativePath(path) {
 }
 const entryPoints = [];
 for (const [subpath, exportValue] of Object.entries(packageJson.exports ?? {})) {
-  if (subpath === "./package.json") continue;
+  if (subpath === "./package.json" || subpath === "./ui-metadata") continue;
   const targets = flattenTargets(exportValue);
   const typeTargets = targets.filter(({ conditions, target }) => conditions.includes("types") || target.endsWith(".d.ts"));
   const preferredType = typeTargets.find(({ conditions }) => conditions.at(-1) === "types") ?? typeTargets[0];
