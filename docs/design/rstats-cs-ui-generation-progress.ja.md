@@ -357,3 +357,11 @@ UI metadata manifest に、関数、overload、parameter、再帰型構造、con
 
 
 - 追記: inventory workflow run `49303509973` の最終失敗要因は、`spec:coverage` が現状の 88 unique function contracts / 923 callable symbols に対し 843 unique symbols uncovered と判定し、exit 1 を返したこと。これは UI 生成計画の非目標（全関数に詳細な統計契約を手書きしない）と整合する既存 coverage gate の未達であり、今回の UI generator の失敗ではない。次の run で common-types schema strict warning が解消され、`check-exports` が通ることは別途確認する。coverage gate 自体はこの UI 作業のために緩和しない。
+
+
+## 2026-12-14 — sample manifest loading optimization
+
+- Sample app initially embedded the complete 23.9 MB generated metadata JSON in the browser bundle. Changed it to fetch `spec/rstats-cs/generated/ui-api-metadata.json` at runtime, leaving the bundle focused on the UI runtime and `mean` implementation.
+- Removed the JSON bundler loader from `example:ui` and documented the separate manifest request. This reduces generated JavaScript bundle size and better reflects a production app loading the metadata as data.
+- Commits: `1b98f94` fetch metadata at runtime; `8804d32` simplify esbuild command; `72299e9` sample guide update.
+- The updated sample build is pending a new push-triggered workflow run.
