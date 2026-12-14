@@ -8,7 +8,8 @@ export {
   listUiFunctions,
   resolveUiDefinition,
 } from "./resolve.js";
-export { buildFunctionArguments } from "./arguments.js";
+export { buildFunctionArguments, invokeUiFunction } from "./arguments.js";
+export type { InvokeUiFunctionResult } from "./arguments.js";
 export type {
   BuildArgumentsResult,
   ResolvedUiDefinition,
