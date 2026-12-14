@@ -622,3 +622,12 @@ The record-input follow-up now includes concrete value-path regression cases in 
 A static review also found that the time-operation adapter's display-only reverse map used an ordinary object while callback maps already used a null-prototype object. This could treat a user key named `__proto__` as prototype mutation and omit it from the editor representation. The time-operation display map now uses the same null-prototype strategy, with regression cases for both registry adapters.
 
 These are implementation and test-authoring results only. No test, typecheck, browser interaction, metadata generation, or CI run is claimed. Remaining planned work is unchanged: regenerate the current manifest / gap report when the prescribed generation step is resumed, establish consumer-specific model-kind allowlists from public API contracts, extend matrix invocation examples beyond princomp / varimax, and continue evidence-based analysis-control help metadata.
+
+
+## 2026-12-15 — consumer allowlists and matrix dispatch coverage
+
+The model-result sample now exposes consumer-specific allowlists grounded in the public API documentation: `emmeans` / `jointTests` may receive an existing grid, whereas `emtrends` / `refGrid` accept fitted models or `emmprep` results and must not offer an existing grid. The prior `EMMEANS_MODEL_RESULT_KINDS` name remains as a compatibility alias.
+
+Regression cases now exercise the matrix widget adapter dispatch for all ten analysis-role functions, checking each function's registered parameter path, its own default matrix, edited matrix propagation, and rejection of a path belonging to another function. This verifies the adapter dispatch contract in test code; it is not an invocation of all ten statistical functions or a browser test.
+
+No Vitest, typecheck, browser run, manifest generation, or CI result is claimed.
