@@ -69,10 +69,6 @@
         "overloadsWithoutMatchedContract",
         "controlsUsingUiPresets",
         "controlsWithUnknownWidget",
-        "controlsRequiringAdapter",
-        "controlsWithFallbackLabel",
-        "controlsWithNoHelp",
-        "controlsUsingTypeOnlyMetadata",
         "controlsWithDefaults",
         "functionsWithDocumentation",
         "functionsWithNoControls",
@@ -84,8 +80,6 @@
         "supportFunctions",
         "developerFunctions",
         "unclassifiedFunctions",
-        "functionRoleOverrides",
-        "controlExclusionRules"
       ],
       "properties": {
         "functionSymbols": {
@@ -321,7 +315,6 @@
         "returnType",
         "signature",
         "handAuthoredUiHints",
-        "controlExclusions",
         "contractOverloadId",
         "contractArguments",
         "controls"
@@ -639,7 +632,6 @@
         "widget",
         "source",
         "label",
-        "labelSource",
         "help",
         "required",
         "order"
