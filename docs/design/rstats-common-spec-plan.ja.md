@@ -1364,3 +1364,11 @@ common-types registry は153型（scalar 7、vector 10、table 1、formula 1、r
 - `npm run spec:coverage` を inventory 作成と coverage report の連続実行に変更。README に出力・判定の意味と限界を記載した。
 - `.github/workflows/public-api-inventory.yml` を追加し、branch push / workflow_dispatch で生成結果を artifact 化する。coverage gap は report を保存したうえで workflow を失敗させる。
 - 実行 run 49205038830 は in_progress として確認。artifact と実行結果は未確認。API の実数と gap 数を推測で記載しない。
+
+
+### A.118 — TypeScript 7 の CompilerHost 互換性修正
+- 初回 GitHub Actions 実行で TypeScript 7.0.2 の `ts.sys` が undefined となり、inventory 生成が停止することを実ログで確認した。
+- `build-api-inventory.mjs` と既存 `check-exports.mjs` を Node `createRequire` で Compiler API を読み込み、`ts.sys` / `findConfigFile` に依存しない明示的 CompilerHost と source file walk に変更した。
+- export coverage の照合は implementation source + symbol に加え公開 export 名も一致させ、同一実装を指す別名 export を暗黙に covered としないよう修正した。
+- non-function export も未契約 gap として coverage command の失敗条件に含めた。
+- 修正後の workflow run 49205552772 は queued。実行結果は未確認。
