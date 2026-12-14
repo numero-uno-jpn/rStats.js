@@ -31,21 +31,26 @@ function validateDefaultMatrix(value: number[][], functionName: string, path: st
 
 /** Shared JSON editor for finite rectangular matrices, optionally accepting a numeric vector. */
 export function matrixInputAdapter(
-  defaultValue: number[][],
+  defaultValue?: number[][],
   allowVector = false,
 ): UiWidgetAdapter {
-  validateDefaultMatrix(defaultValue, "matrixInputAdapter", "defaultValue");
+  if (defaultValue !== undefined) validateDefaultMatrix(defaultValue, "matrixInputAdapter", "defaultValue");
   return ({ document, control, value, disabled, onChange }) => {
     const initialValue = Array.isArray(value) ? value : defaultValue;
-    parseNumericMatrixInput(JSON.stringify(initialValue), allowVector);
+    if (initialValue !== undefined) parseNumericMatrixInput(JSON.stringify(initialValue), allowVector);
     const textarea = document.createElement("textarea");
     textarea.rows = 7;
     textarea.disabled = disabled;
-    textarea.value = JSON.stringify(initialValue, null, 2);
+    textarea.value = initialValue === undefined ? "" : JSON.stringify(initialValue, null, 2);
     textarea.setAttribute("aria-label", control.label + (allowVector
       ? "（JSON 数値ベクトル / 行列）"
       : "（JSON 数値行列）"));
     textarea.addEventListener("change", () => {
+      if (defaultValue === undefined && textarea.value.trim() === "") {
+        textarea.setCustomValidity("");
+        onChange(undefined);
+        return;
+      }
       try {
         const parsed = parseNumericMatrixInput(textarea.value, allowVector);
         textarea.setCustomValidity("");
@@ -79,6 +84,11 @@ export const ANALYSIS_MATRIX_CONTROL_PATHS = {
 
 export type AnalysisMatrixFunction = keyof typeof ANALYSIS_MATRIX_CONTROL_PATHS;
 
+/** Matrix controls that are optional and must remain omitted until the user enters a value. */
+export const ANALYSIS_OPTIONAL_MATRIX_CONTROL_PATHS = {
+  princomp: ["covmat"],
+} as const satisfies Partial<Record<AnalysisMatrixFunction, readonly string[]>>;
+
 /**
  * Build the widget adapter map for one analysis function. The same renderer
  * adapter is selected by widget name; the control path chooses its matrix default.
@@ -92,8 +102,9 @@ export function createAnalysisMatrixAdapters(
   if (!defaults || Object.keys(defaults).length === 0) {
     throw new TypeError("A default matrix is required for " + functionName + ".");
   }
+  const optionalPaths: readonly string[] = ANALYSIS_OPTIONAL_MATRIX_CONTROL_PATHS[functionName] ?? [];
   for (const path of paths) {
-    if (!Object.hasOwn(defaults, path)) {
+    if (!optionalPaths.includes(path) && !Object.hasOwn(defaults, path)) {
       throw new Error("No default matrix was supplied for " + functionName + "." + path);
     }
   }
@@ -112,7 +123,7 @@ export function createAnalysisMatrixAdapters(
         throw new Error("No matrix adapter path is registered for " + functionName + "." + context.control.path);
       }
       const defaultValue = defaults[path];
-      if (!defaultValue) {
+      if (!defaultValue && !optionalPaths.includes(path)) {
         throw new Error("No default matrix was supplied for " + functionName + "." + path);
       }
       return matrixInputAdapter(defaultValue)(context);
