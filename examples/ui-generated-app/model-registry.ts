@@ -8,11 +8,22 @@ export const EMMEANS_FIT_KINDS = [
   "lm", "aov", "glm", "manova", "lmer", "glmer", "clm", "clmm", "polr", "coxph", "coxme",
 ] as const;
 
-export const EMMEANS_MODEL_RESULT_KINDS = [
+/** emmeans accepts a fitted model, an emmprep result, or an existing EmmGrid. */
+export const EMMEANS_OBJECT_KINDS = [
   ...EMMEANS_FIT_KINDS,
   "emmprep",
   "emmGrid",
 ] as const;
+
+/** Backward-compatible name used by the existing sample. */
+export const EMMEANS_MODEL_RESULT_KINDS = EMMEANS_OBJECT_KINDS;
+
+/** emtrends / refGrid accept fitted models and emmprep results, but not an existing EmmGrid. */
+export const EMTRENDS_FIT_KINDS = [...EMMEANS_FIT_KINDS, "emmprep"] as const;
+export const REF_GRID_FIT_KINDS = EMTRENDS_FIT_KINDS;
+
+/** jointTests accepts either a fitted model, emmprep result, or an existing EmmGrid. */
+export const JOINT_TESTS_OBJECT_KINDS = EMMEANS_OBJECT_KINDS;
 
 export type EmmeansFitKind = (typeof EMMEANS_FIT_KINDS)[number];
 export type EmmeansModelResultKind = (typeof EMMEANS_MODEL_RESULT_KINDS)[number];
