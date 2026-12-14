@@ -56,3 +56,19 @@ Root `src/index.ts` re-exports six areas (special, distributions, tests, linalg,
 - Every current entry point has a `types` target and a matching source entry path by the repository's build layout.
 - Current catalog contains 50 function drafts. This is only a partial subset of the exported API.
 - The generated inventory and exact gap counts have not yet been executed or reviewed.
+
+
+## 型構造・参照依存の追加
+
+最新 inventory では、exported type/interface ごとに次の情報も抽出する。
+
+- TypeScript 上の型表示（診断用）
+- union / intersection の構成要素
+- array / tuple と型引数
+- 公開 source に宣言された property 名、optional / readonly、property type
+- index signature、call signature、construct signature
+- function signature / other exported type から参照される exported type symbol
+
+初回実行で確認した distinct type export 1,103件のうち、1,002件が function signature から参照され、2件が他の公開型からのみ参照され、99件は他の公開 API 型から参照されない standalone type export だった。この分類は依存関係の分類であり、仕様がすでに存在するという意味ではない。
+
+この情報により、関数 contract の引数・戻り値・options record に統合できる型と、独立した型契約が必要なものを分けてレビューできる。
