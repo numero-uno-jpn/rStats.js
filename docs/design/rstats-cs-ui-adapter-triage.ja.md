@@ -108,3 +108,21 @@ analysis role の残り17件:
 このレビューから、record-input 56件のうち48件（contrasts / levels / reference-grid maps）は構造上 JSON-compatible であり、今回追加した generic JSON record adapter と既存 argument builder の shape validation を共通経路にできる。残り8件は一律に JSON editor で完結すると見なさず、上記の用途別 adapter を使う。
 
 なお、この結論は型形状に基づく UI 入力方式の分類であり、各 map の統計的な意味や値の妥当性を保証するものではない。特に contrasts の各水準・対比の意味、reference-grid の変数名、callback registry の対応は関数側の契約に従う。
+
+
+## 8. model-result-picker 10件の型・利用先レビュー
+
+既存 artifact では analysis 9件、support 1件だった。
+
+| 関数 / path | overload | 用途 |
+|---|---:|---|
+| emmeans / object | 3 | model fit または EmmGrid から推定周辺平均を作る |
+| emtrends / fit | 3 | model fit から傾きを推定する |
+| jointTests / fit | 1 | model fit または grid の項別 joint test |
+| naResid / fit | 1 | model fit に関連する residual 操作 |
+| refGrid / fit | 1 | model fit から reference grid を作る |
+| emmipData / object | 1 | support role の plot 用 data object |
+
+`emmeans` の公開説明では、formula fit として lm / aov / glm / manova / lmer / glmer / clm / clmm / polr / coxph / coxme、または emmprep の結果・EmmGrid を受け取る。したがって、単一の untyped object list を全関数に共用するのではなく、model kind と consumer が許す kind を registry で絞る。
+
+sample app の `createModelResultPickerAdapter` は `kind` と `allowedKinds` を使う形に拡張済みで、PCA predictor は `princomp` kind の fit だけを表示する。今後 emmeans family を追加する際も、各 fit kind の実際の result object を保持し、UI ID や JSON 化したコピーではなく object 本体を渡す。plot 用 `emmipData` は model fit registry と別に扱う。
