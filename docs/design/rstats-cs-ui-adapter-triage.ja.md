@@ -138,3 +138,38 @@ sample app の `createModelResultPickerAdapter` は `kind` と `allowedKinds` �
 - **Labels / help:** tTest の option descriptions を補い、fallback label の context-dependent な y / alpha / sigma は一律の意味へ決め打ちしないよう修正。
 
 今回の follow-up は adapter contract / registry / documentation の追加であり、10 matrix controls 全ての UI invocation や専用 record adapter 全件の runtime behavior を確認したわけではない。TypeScript compile / Vitest / schema validation / CI / browser interaction は未実施。
+
+
+## 10. 2026-12-14 — latest regenerated manifest / gap report
+
+- Workflow: `49409515028` (commit `946079677a2f686414e69494d8d77afaf5988ca8`), successful UI metadata workflow artifact.
+- Manifest: 923 function symbols / 1,036 overloads / 2,499 parameters / 5,648 generated controls. 292 controls use UI presets; 3 controls remain unknown; 400 controls require application adapters. 9 functions have no controls because they have no inputs; 0 functions with inputs are missing controls.
+- Latest adapter-required total is **400**, compared with 237 in the prior artifact (`49308185694`, commit `2baf690`). This increase is expected from the broader source-defined `fit` / `object` model-result detection and the vector-or-matrix union inference; do not interpret it as a regression in existing controls.
+- Role / priority:
+  - analysis 331 (P1 314, P2 17);
+  - support 20 (P3 20);
+  - developer 49 (P0 3, P4 46);
+  - unclassified 0.
+- Main adapter buckets:
+  - analysis data-frame-picker 91 controls / 85 functions;
+  - analysis model-result-picker 150 controls / 133 functions, plus support model-result-picker 16 controls / 16 functions;
+  - analysis record-input 56 controls / 33 functions, plus support 3 controls / 2 functions and developer 12 controls / 3 functions;
+  - analysis matrix-picker 11 controls / 10 functions, plus developer matrix-picker 34 controls / 22 functions;
+  - analysis vector-or-matrix-picker 6 controls / 6 functions, plus support 1 control / 1 function.
+- The model-result picker count is now much larger than the earlier 9 analysis + 1 support controls. It includes model-consuming analysis functions such as prediction, residual, summary, diagnostics, and inference functions, not only the emmeans family. The generic typed value-picker is reusable, but each consuming app still needs a registry of compatible object kinds; the sample's current typed registry remains focused on emmeans and PCA.
+- Record-input analysis count remains 56; the earlier 48 JSON-compatible shapes and 8 specialized shapes remain the working classification. The broader 71 total includes support / developer role controls.
+- Matrix-picker analysis count is 11 across 10 functions because `princomp` has two matrix paths: `x` and `options.covmat`. The sample adapter registry and PCA form were updated to provide a separate default for both paths. The 34 developer matrix controls remain P4 and deferred.
+- Gap diagnostics overall: 5,399 controls have at least one gap (12,239 gap entries); 5,379 fallback labels, 1,463 missing help, 4,994 type-only metadata. These are overlapping diagnostics, not mutually exclusive control counts.
+
+### Updated next priorities
+
+1. Preserve the regenerated baseline as the current reference; rerun it after future preset / inference changes.
+2. Expand model-result adapter contracts by consumer families, prioritizing analysis functions that accept fitted models. Do not attempt a single untyped registry for all 166 model-result controls.
+3. Expand data-frame adapter examples beyond the current tTest / lmer path only where the function consumes the same DataFrame contract.
+4. Keep the 56 analysis record-input controls grouped by JSON-compatible versus specialized registry / named-matrix cases.
+5. Matrix adapter coverage is 10 functions / 11 paths; the sample now includes both princomp matrix paths. Developer matrix controls remain deferred.
+6. Continue evidence-based labels/help, starting with high-use analysis controls; current generated gap count still reports 1,463 controls without help.
+
+### Separate inventory workflow status
+
+The separate public API inventory/contract coverage workflow for the same commit failed at its coverage gate: 176 / 1,515 function export paths and 88 / 938 unique function symbols have shape coverage, leaving 1,339 / 850 uncovered respectively. It still completed contract validation and uploaded its inventory artifact. This is the existing broader contract-coverage backlog, not a failure of the UI metadata workflow; do not expand hundreds of unrelated function contracts as a side effect of the UI adapter work.
