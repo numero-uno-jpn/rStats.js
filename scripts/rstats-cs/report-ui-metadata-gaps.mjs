@@ -16,6 +16,7 @@ const manifest = JSON.parse(await readFile(inputPath, "utf8"));
 
 const controlGaps = [];
 const functionGaps = [];
+const excludedControls = [];
 const gapCounts = new Map();
 const gapCountsByRole = new Map();
 const controlsWithGapsByRole = new Map();
@@ -47,6 +48,16 @@ for (const fn of manifest.functions) {
   if (fn.uiRole === "unclassified") functionGaps.push({ functionId: fn.id, functionName: fn.name, code: "unclassified-role" });
 
   for (const overload of fn.overloads) {
+    for (const path of overload.controlExclusions ?? []) {
+      excludedControls.push({
+        functionId: fn.id,
+        functionName: fn.name,
+        uiRole: fn.uiRole,
+        overloadId: overload.id,
+        path,
+        code: "overload-excluded",
+      });
+    }
     for (const control of overload.controls) {
       if (control.widget === "unknown") addGap(fn, overload, control, "unknown-widget");
       if (control.requiresAdapter === true) addGap(fn, overload, control, "adapter-required");
@@ -67,6 +78,7 @@ const report = {
     functions: manifest.functions.length,
     functionsWithoutControls: functionGaps.filter((item) => item.code === "no-controls").length,
     unclassifiedFunctions: functionGaps.filter((item) => item.code === "unclassified-role").length,
+    overloadExcludedControls: excludedControls.length,
     controlsWithAnyGap: new Set(controlGaps.map((item) => item.functionId + "::" + item.overloadId + "::" + item.path)).size,
     controlGapEntries: controlGaps.length,
     byCode: Object.fromEntries([...gapCounts.entries()].sort(([a], [b]) => a.localeCompare(b))),
@@ -83,6 +95,7 @@ const report = {
   },
   functionGaps,
   controlGaps,
+  excludedControls,
 };
 
 await mkdir(outputDir, { recursive: true });
