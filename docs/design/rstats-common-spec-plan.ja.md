@@ -1440,3 +1440,8 @@ common-types registry は153型（scalar 7、vector 10、table 1、formula 1、r
 - readonly array を認識する変更後も、check-exports が163件の既存・新規 shape mismatches を報告。inventory の型表示でも配列要素が `{}` と表現され、標準 lib 型が正しく解決されていないことを確認した。
 - 原因は手書き CompilerHost が標準 lib / module resolution を完全に再現できていないこと。TypeScript 6 compatibility API が利用可能になったため、両スクリプトを `ts.sys` + `parseJsonConfigFileContent` + `ts.createProgram` の標準構成に戻した。
 - 次回 workflow で型解決・shape checks を再確認する。
+
+
+### A.129 — tTest result record requiredness の整合
+- `src/htest/types.ts` の `TTestResult` / `HTest` 宣言を照合し、parameter / confInt / confLevel / estimate / nullValue は optional であることを確認。
+- common type `t-test-result` の該当5 field を `required: false` に修正。実行結果に存在しないフィールドを必須と誤記しないようにした。
