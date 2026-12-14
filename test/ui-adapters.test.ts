@@ -21,7 +21,7 @@ describe("sample UI matrix adapter factory", () => {
     expect(() => createAnalysisMatrixAdapters("princomp", { x: [[1], [2, 3]] })).toThrow(/同じ列数/);
     expect(() => createAnalysisMatrixAdapters("princomp", { x: [[1, Number.POSITIVE_INFINITY]] })).toThrow(/有限な数値/);
     expect(() => createAnalysisMatrixAdapters("unknown" as never, { x: [[1]] })).toThrow(/Unknown analysis matrix function/);
-    expect(() => matrixInputAdapter([[Number.NaN]])).toThrow(/finite numbers/);
+    expect(() => matrixInputAdapter([[Number.NaN]])).toThrow(/有限な数値/);
     expect(() => createAnalysisMatrixAdapters("mvrnorm", { Sigma: [[1]] })).not.toThrow();
   });
 });
