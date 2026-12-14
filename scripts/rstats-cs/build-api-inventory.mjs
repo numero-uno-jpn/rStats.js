@@ -282,8 +282,18 @@ function uiTypeShape(type, location, depth = 0, ancestors = new Set()) {
   if (flags & ts.TypeFlags.Undefined) return { ...base, kind: "undefined" };
   if (flags & ts.TypeFlags.Void) return { ...base, kind: "void" };
   if (flags & ts.TypeFlags.Union) {
-    const variants = type.types.map((member) => uiTypeShape(member, location, depth + 1, ancestors));
-    const literalValues = type.types.map((member) => {
+    const allowsUndefined = type.types.some((member) => (member.flags & ts.TypeFlags.Undefined) !== 0);
+    const activeTypes = type.types.filter((member) => (member.flags & ts.TypeFlags.Undefined) === 0);
+    if (activeTypes.length === 1) {
+      return {
+        ...uiTypeShape(activeTypes[0], location, depth + 1, ancestors),
+        text,
+        ...(alias ? { alias } : {}),
+        ...(allowsUndefined ? { allowsUndefined: true } : {}),
+      };
+    }
+    const variants = activeTypes.map((member) => uiTypeShape(member, location, depth + 1, ancestors));
+    const literalValues = activeTypes.map((member) => {
       if (member.flags & ts.TypeFlags.StringLiteral) return member.value;
       if (member.flags & ts.TypeFlags.NumberLiteral) return member.value;
       if (member.flags & ts.TypeFlags.BooleanLiteral) return member.intrinsicName === "true";
@@ -293,6 +303,7 @@ function uiTypeShape(type, location, depth = 0, ancestors = new Set()) {
       ...base,
       kind: "union",
       variants,
+      ...(allowsUndefined ? { allowsUndefined: true } : {}),
       ...(literalValues.every((value) => value !== undefined) ? { acceptedValues: literalValues } : {}),
     };
   }
