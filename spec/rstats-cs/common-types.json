@@ -1907,8 +1907,8 @@
     {
       "id": "number-or-null",
       "kind": "semantic",
-      "description": "Number or null, used for scale centering values.",
-      "acceptedValues": [
+      "description": "A number or the null missing-value marker; this is a type union, not a finite string domain.",
+      "variants": [
         "number",
         "null"
       ]
