@@ -635,3 +635,5 @@ No changes were made to `main`; no merge or pull request was created. Stop point
 - ローカルで validator script の JavaScript 構文と sample catalog の検査を独立再現し、2 locale / 5 message ID が通ることを確認した。これは TypeScript / Vitest / Ajv 全体の実行ではない。
 
 - 選択肢 metadata の安全性を追加。resolver は choice value の重複、scalar 以外の値、`acceptedValues` / `options` との集合不一致を拒否する。対応する unit test と metadata format guide を更新。
+
+- DOM Renderer は選択中 choice の help を select の直下にも表示し、`aria-describedby` に追加。option title だけに依存せず、略語の意味を選択後も読み取れるようにした。
