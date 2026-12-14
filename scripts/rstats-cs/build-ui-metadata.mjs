@@ -158,6 +158,44 @@ function makeParameter(parameter) {
 }
 
 
+const COMMON_CONTROL_LABELS = new Map([
+  ["options", "Options"],
+  ["x", "Input values"],
+  ["y", "Outcome values"],
+  ["data", "Data"],
+  ["formula", "Model formula"],
+  ["alternative", "Alternative hypothesis"],
+  ["paired", "Paired samples"],
+  ["varEqual", "Assume equal variances"],
+  ["mu", "Null hypothesis value"],
+  ["confLevel", "Confidence level"],
+  ["naRm", "Remove missing values"],
+  ["naAction", "Missing-value action"],
+  ["exact", "Exact calculation"],
+  ["df", "Degrees of freedom"],
+  ["logP", "Log probability"],
+  ["lowerTail", "Lower tail"],
+  ["upperTail", "Upper tail"],
+  ["mean", "Mean"],
+  ["sd", "Standard deviation"],
+  ["family", "Model family"],
+  ["link", "Link function"],
+  ["weights", "Weights"],
+  ["offset", "Offset"],
+  ["method", "Method"],
+]);
+
+function fallbackControlLabel(path) {
+  const segment = path.split(".").at(-1) ?? path;
+  const known = COMMON_CONTROL_LABELS.get(segment);
+  if (known) return known;
+  const words = segment
+    .replace(/([a-z0-9])([A-Z])/g, "$1 $2")
+    .replace(/[_-]+/g, " ")
+    .trim();
+  return words.replace(/\b[a-z]/g, (letter) => letter.toUpperCase()) || path;
+}
+
 function flattenControls(parameters, contractArguments, hints) {
   const descriptors = new Map();
   const visitDescriptors = (items, prefix = "") => {
@@ -186,13 +224,15 @@ function flattenControls(parameters, contractArguments, hints) {
       : hasDocumentedDefault ? "typescript-doc" : undefined;
     const defaultConflict = hasDocumentedDefault && effectiveDefault !== undefined &&
       !Object.is(effectiveDefault, documentedDefault);
+    const explicitLabel = hint?.label ?? descriptor?.label;
     const control = {
       path,
       widget,
       ...(requiresApplicationAdapter(widget) ? { requiresAdapter: true } : {}),
       source: hint ? "contract-ui-hint" : descriptor ? "contract+typescript" : shape?.preset ? "ui-preset+typescript" : "typescript",
       ...(shape?.preset?.commonType ? { semanticType: shape.preset.commonType } : {}),
-      label: hint?.label ?? path,
+      label: explicitLabel || fallbackControlLabel(path),
+      labelSource: explicitLabel ? "explicit" : "generated",
       help: hint?.help ?? descriptor?.description ?? description ?? "",
       required: descriptor?.required ?? required,
       ...(defaultSource ? { defaultValue: effectiveDefault, defaultSource } : {}),
@@ -434,7 +474,7 @@ const summary = {
       n + overload.controls.filter((control) => control.requiresAdapter === true).length, 0), 0),
   controlsWithFallbackLabel: functions.reduce((sum, item) =>
     sum + item.overloads.reduce((n, overload) =>
-      n + overload.controls.filter((control) => control.label === control.path).length, 0), 0),
+      n + overload.controls.filter((control) => control.labelSource === "generated").length, 0), 0),
   controlsWithNoHelp: functions.reduce((sum, item) =>
     sum + item.overloads.reduce((n, overload) =>
       n + overload.controls.filter((control) => control.help.length === 0).length, 0), 0),
