@@ -1469,3 +1469,10 @@ common-types registry は153型（scalar 7、vector 10、table 1、formula 1、r
 - run 49208746877 の Compiler API output で、追加33分布関数は全て引数 / options / result shape check を通過した。
 - 残る9件は既存 GLM formula options / weights / offset / result / fitOptions と correlation options の型照合だった。GLM の nullable vector と contrast-name map を整合し、correlation の open-string options を string として表現するよう修正。
 - correlation debug logging は診断後に削除。最新 run 49209125964 は queued で、最終照合結果待ち。
+
+
+### A.135 — corTest 仮説検定仕様の追加
+- `corTest` の2標本 overload と formula/data-frame overload を別契約として記述。
+- Pearson / Kendall / Spearman、alternative、exact / asymptotic fallback、continuity、Pearson confidence interval、pairwise missing handling、formula naAction を記録。
+- `cor-test-options` / `cor-test-result` の2 common types と `corTest` catalog entry を追加。
+- Catalog は84 draft（hypothesis 5 / distributions 60 / descriptive 18 / GLM 1）。未収録関数は推定839件。次の workflow で schema / overload / result shape を確認する。
