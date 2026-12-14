@@ -578,3 +578,6 @@ No changes were made to `main`; no merge or pull request was created. Stop point
 
 
 - matrix adapter を関数名・引数 path 付きで結び付ける `createAnalysisMatrixAdapters` を追加。10関数の許可 path とアプリ側 default matrix を照合し、未登録 path / default の不足を明示的に拒否する。sample の princomp / varimax をこの factory に切り替え、matrix adapter の誤接続を防ぐ契約を追加。
+
+
+- matrix control path を TypeScript の公開シグネチャと再照合し、`mvrnorm` の共分散行列引数は小文字 `sigma` ではなく大文字 `Sigma` であることを反映。公開引数名の casing を保持する。
