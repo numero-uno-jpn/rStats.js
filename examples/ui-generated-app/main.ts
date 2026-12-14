@@ -1,8 +1,8 @@
 import { mean } from "@numero-uno-jpn/rstats/descriptive";
 import { tTest } from "@numero-uno-jpn/rstats/tests";
 import { princomp, princompPredict, varimax, type PrincompResult } from "@numero-uno-jpn/rstats/multivariate";
-import { lmer, lmerAnova } from "@numero-uno-jpn/rstats/mixed";
-import { createModelResultRegistry, EMMEANS_CONSUMER_MODEL_KINDS, LMER_COMPARISON_MODEL_KINDS, modelResultKindsFromTypeText } from "./model-registry.js";
+import { glmer, glmerAnova, lmer, lmerAnova } from "@numero-uno-jpn/rstats/mixed";
+import { createModelResultRegistry, EMMEANS_CONSUMER_MODEL_KINDS, LMER_COMPARISON_MODEL_KINDS, GLMER_COMPARISON_MODEL_KINDS, modelResultKindsFromTypeText } from "./model-registry.js";
 import { jsonRecordAdapter } from "./record-adapters.js";
 import { createModelResultMultiPickerAdapter } from "./model-multi-adapter.js";
 import { createAnalysisMatrixAdapters, matrixInputAdapter } from "./matrix-adapters.js";
@@ -34,6 +34,12 @@ const mixedResultOutput = document.querySelector<HTMLOutputElement>("#mixed-resu
 const lmerAnovaSettings = document.querySelector<HTMLDivElement>("#lmer-anova-settings")!;
 const runLmerAnovaButton = document.querySelector<HTMLButtonElement>("#run-lmer-anova")!;
 const lmerAnovaResultOutput = document.querySelector<HTMLOutputElement>("#lmer-anova-result")!;
+const glmerSettings = document.querySelector<HTMLDivElement>("#glmer-settings")!;
+const runGlmerButton = document.querySelector<HTMLButtonElement>("#run-glmer")!;
+const glmerResultOutput = document.querySelector<HTMLOutputElement>("#glmer-result")!;
+const glmerAnovaSettings = document.querySelector<HTMLDivElement>("#glmer-anova-settings")!;
+const runGlmerAnovaButton = document.querySelector<HTMLButtonElement>("#run-glmer-anova")!;
+const glmerAnovaResultOutput = document.querySelector<HTMLOutputElement>("#glmer-anova-result")!;
 const emmeansSettings = document.querySelector<HTMLDivElement>("#emmeans-settings")!;
 const runEmmeansButton = document.querySelector<HTMLButtonElement>("#run-emmeans")!;
 const emmeansResultOutput = document.querySelector<HTMLOutputElement>("#emmeans-result")!;
@@ -63,6 +69,15 @@ const mixedData = {
   treatment: ["control", "treated", "control", "treated", "control", "treated",
     "control", "treated", "control", "treated", "control", "treated"],
   subject: ["S1", "S1", "S2", "S2", "S3", "S3", "S4", "S4", "S5", "S5", "S6", "S6"],
+};
+
+const glmerData = {
+  y: [0, 1, 1, 0, 1, 1, 0, 0, 1, 1, 1, 0, 0, 1, 0, 1, 1, 1, 0, 1, 0, 0, 1, 1],
+  x: [1, 2, 3, 4, 5, 6, 1, 2, 3, 4, 5, 6, 1, 2, 3, 4, 5, 6, 1, 2, 3, 4, 5, 6],
+  f: ["u", "v", "u", "v", "u", "v", "v", "u", "v", "u", "v", "u",
+    "u", "v", "u", "v", "u", "v", "v", "u", "v", "u", "v", "u"],
+  g: ["a", "a", "a", "a", "a", "a", "b", "b", "b", "b", "b", "b",
+    "c", "c", "c", "c", "c", "c", "d", "d", "d", "d", "d", "d"],
 };
 
 function createValuePickerAdapter<T>(
@@ -264,22 +279,30 @@ async function main(): Promise<void> {
   // A mixed-model fit is retained as a live model result and selected by emmeans.
   const lmerMetadata = metadata.functions.find((item) => item.name === "lmer");
   const lmerAnovaMetadata = metadata.functions.find((item) => item.name === "lmerAnova");
+  const glmerMetadata = metadata.functions.find((item) => item.name === "glmer");
+  const glmerAnovaMetadata = metadata.functions.find((item) => item.name === "glmerAnova");
   const emmeansMetadata = metadata.functions.find((item) => item.name === "emmeans");
-  if (!lmerMetadata || !lmerAnovaMetadata || !emmeansMetadata) {
-    throw new Error("The generated UI manifest does not contain lmer / lmerAnova / emmeans.");
+  if (!lmerMetadata || !lmerAnovaMetadata || !glmerMetadata || !glmerAnovaMetadata || !emmeansMetadata) {
+    throw new Error("The generated UI manifest does not contain lmer / lmerAnova / glmer / glmerAnova / emmeans.");
   }
   const lmerOverload = lmerMetadata.overloads.find((overload) =>
     overload.parameters[0]?.name === "formula" && overload.parameters[1]?.name === "data");
   const lmerAnovaOverload = lmerAnovaMetadata.overloads.find((overload) =>
     overload.parameters.some((parameter) => parameter.name === "fits"));
+  const glmerOverload = glmerMetadata.overloads.find((overload) =>
+    overload.parameters[0]?.name === "formula" && overload.parameters[1]?.name === "data");
+  const glmerAnovaOverload = glmerAnovaMetadata.overloads.find((overload) =>
+    overload.parameters.some((parameter) => parameter.name === "fits"));
   const emmeansOverload = emmeansMetadata.overloads.find((overload) =>
     overload.parameters[0]?.name === "object" &&
     overload.parameters[1]?.typeText === "string | readonly string[]");
-  if (!lmerOverload || !lmerAnovaOverload || !emmeansOverload) {
-    throw new Error("The lmer / lmerAnova / emmeans overload metadata is incomplete.");
+  if (!lmerOverload || !lmerAnovaOverload || !glmerOverload || !glmerAnovaOverload || !emmeansOverload) {
+    throw new Error("The mixed-model comparison overload metadata is incomplete.");
   }
   const lmerDefinition = resolveUiDefinition(metadata, lmerMetadata.id, lmerOverload.id);
   const lmerAnovaDefinition = resolveUiDefinition(metadata, lmerAnovaMetadata.id, lmerAnovaOverload.id);
+  const glmerDefinition = resolveUiDefinition(metadata, glmerMetadata.id, glmerOverload.id);
+  const glmerAnovaDefinition = resolveUiDefinition(metadata, glmerAnovaMetadata.id, glmerAnovaOverload.id);
   const emmeansDefinition = resolveUiDefinition(metadata, emmeansMetadata.id, emmeansOverload.id);
   let lmerValues: Record<string, unknown> = {
     ...lmerDefinition.initialValues,
@@ -294,7 +317,18 @@ async function main(): Promise<void> {
     ...lmerAnovaDefinition.initialValues,
     fits: [],
   };
+  let glmerValues: Record<string, unknown> = {
+    ...glmerDefinition.initialValues,
+    formula: "y ~ x + f + (1 | g)",
+    data: glmerData,
+    options: { family: "binomial" },
+  };
+  let glmerAnovaValues: Record<string, unknown> = {
+    ...glmerAnovaDefinition.initialValues,
+    fits: [],
+  };
   const mixedModels = createModelResultRegistry();
+  const glmerModels = createModelResultRegistry();
   const lmerAdapters: Record<string, UiWidgetAdapter> = {
     "data-frame-picker": createValuePickerAdapter([{
       id: "mixed-demo",
@@ -319,6 +353,25 @@ async function main(): Promise<void> {
   const lmerAnovaAdapters: Record<string, UiWidgetAdapter> = {
     "array-input": (context) => context.control.path === "fits"
       ? lmerFitsAdapter(context)
+      : jsonArrayInputAdapter()(context),
+    "record-input": jsonRecordAdapter,
+  };
+  const glmerAdapters: Record<string, UiWidgetAdapter> = {
+    "data-frame-picker": createValuePickerAdapter([{
+      id: "glmer-demo",
+      label: "Binary grouped outcome example",
+      value: glmerData,
+    }], "一般化混合モデル用データを選択"),
+    "record-input": jsonRecordAdapter,
+  };
+  const glmerFitsAdapter = createModelResultMultiPickerAdapter(
+    () => glmerModels.list(GLMER_COMPARISON_MODEL_KINDS),
+    GLMER_COMPARISON_MODEL_KINDS,
+    2,
+  );
+  const glmerAnovaAdapters: Record<string, UiWidgetAdapter> = {
+    "array-input": (context) => context.control.path === "fits"
+      ? glmerFitsAdapter(context)
       : jsonArrayInputAdapter()(context),
     "record-input": jsonRecordAdapter,
   };
@@ -357,6 +410,29 @@ async function main(): Promise<void> {
       },
     });
     lmerAnovaSettings.replaceChildren(form);
+  }
+  function renderGlmer(): void {
+    const form = renderUiForm(glmerDefinition, {
+      values: glmerValues,
+      adapters: glmerAdapters,
+      onChange: (path, value) => {
+        glmerValues = { ...glmerValues, [path]: value };
+        renderGlmer();
+      },
+    });
+    glmerSettings.replaceChildren(form);
+  }
+
+  function renderGlmerAnova(): void {
+    const form = renderUiForm(glmerAnovaDefinition, {
+      values: glmerAnovaValues,
+      adapters: glmerAnovaAdapters,
+      onChange: (path, value) => {
+        glmerAnovaValues = { ...glmerAnovaValues, [path]: value };
+        renderGlmerAnova();
+      },
+    });
+    glmerAnovaSettings.replaceChildren(form);
   }
 
   runMixedButton.addEventListener("click", () => {
@@ -415,6 +491,61 @@ async function main(): Promise<void> {
     lmerAnovaResultOutput.textContent = JSON.stringify(result.value, null, 2);
   });
 
+  runGlmerButton.addEventListener("click", () => {
+    const fullResult = invokeUiFunction(glmer, glmerDefinition, glmerValues);
+    if (!fullResult.ok) {
+      glmerResultOutput.textContent = fullResult.errors
+        .map((error) => error.path + ": " + error.message)
+        .join("\n");
+      return;
+    }
+    const reducedResult = invokeUiFunction(glmer, glmerDefinition, {
+      ...glmerValues,
+      formula: "y ~ x + (1 | g)",
+    });
+    if (!reducedResult.ok) {
+      glmerResultOutput.textContent = reducedResult.errors
+        .map((error) => error.path + ": " + error.message)
+        .join("\n");
+      return;
+    }
+    const fullFit = fullResult.value;
+    const reducedFit = reducedResult.value;
+    const modelNumber = Math.floor(glmerModels.list(["glmer"]).length / 2) + 1;
+    glmerModels.register({
+      id: "glmer-reduced-" + modelNumber,
+      label: "Reduced GLMM " + modelNumber,
+      kind: "glmer",
+      value: reducedFit,
+    });
+    glmerModels.register({
+      id: "glmer-full-" + modelNumber,
+      label: "Full GLMM " + modelNumber,
+      kind: "glmer",
+      value: fullFit,
+    });
+    glmerAnovaValues = { ...glmerAnovaValues, fits: [reducedFit, fullFit] };
+    glmerResultOutput.textContent = JSON.stringify({
+      fixedEffects: fullFit.fixef,
+      randomEffects: fullFit.ranef,
+      logLikelihood: fullFit.logLik,
+      warnings: fullFit.warnings,
+      comparisonModels: ["Reduced: y ~ x + (1 | g)", "Full: y ~ x + f + (1 | g)"],
+    }, null, 2);
+    renderGlmerAnova();
+  });
+
+  runGlmerAnovaButton.addEventListener("click", () => {
+    const result = invokeUiFunction(glmerAnova, glmerAnovaDefinition, glmerAnovaValues);
+    if (!result.ok) {
+      glmerAnovaResultOutput.textContent = result.errors
+        .map((error) => error.path + ": " + error.message)
+        .join("\n");
+      return;
+    }
+    glmerAnovaResultOutput.textContent = JSON.stringify(result.value, null, 2);
+  });
+
   runEmmeansButton.addEventListener("click", () => {
     const result = invokeUiFunction(emmeans, emmeansDefinition, emmeansValues);
     if (!result.ok) {
@@ -429,6 +560,8 @@ async function main(): Promise<void> {
   renderLmer();
   renderEmmeans();
   renderLmerAnova();
+  renderGlmer();
+  renderGlmerAnova();
 
   // PCA demonstrates a matrix adapter; the predictor demonstrates a model-result adapter.
   const pcaMetadata = metadata.functions.find((item) => item.name === "princomp");
