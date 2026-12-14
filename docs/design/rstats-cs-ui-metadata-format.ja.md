@@ -89,4 +89,4 @@ manifest は現時点では全公開 function symbol を対象に構造を抽出
 - `developer`: 線形代数、数値計算、特殊関数、format、locale など低水準・補助領域。
 - `unclassified`: どの規則にも該当しないもの。
 
-利用者は `listUiFunctions(manifest, area?, role?)` で関数カタログを絞り込める。今後、個別例外が確認された場合は、area ルールを増やす前に override の必要性を検討する。
+利用者は `listUiFunctions(manifest, area?, role?)` で関数カタログを絞り込める。area に基づく分類が個別関数の用途と合わない場合は、`ui-presets.json` の `functionRoles` に安定 function ID と role の対応を追加できる。generator は存在しない ID や不正 role をエラーにし、override 件数を summary の `functionRoleOverrides` に記録する。全関数の role を手書きせず、共通 area 分類を基本として例外だけを補正する。
