@@ -17,7 +17,7 @@ npm run spec:ui-metadata
 - `spec/rstats-cs/generated/public-api-inventory.json`
 - `spec/rstats-cs/generated/ui-api-metadata.json`
 
-不足・adapter 依存箇所の診断は `npm run spec:ui-gaps` で生成する。出力は `spec/rstats-cs/generated/ui-metadata-gaps.json`。この report は手作業 metadata やアプリ adapter が必要な候補を列挙する診断資料であり、意図的な generic control も含むため validation gate ではない。summary は全体だけでなく analysis / support / developer / unclassified の role 別にも集計し、利用者向け分析関数から優先的に精査できるようにする。 overload ごとに意図的に除外した control path も `excludedControls` に出力し、未生成と意図的除外を区別する。
+不足・adapter 依存箇所の診断は `npm run spec:ui-gaps` で生成する。出力は `spec/rstats-cs/generated/ui-metadata-gaps.json`。この report は手作業 metadata やアプリ adapter が必要な候補を列挙する診断資料であり、意図的な generic control も含むため validation gate ではない。summary は全体だけでなく analysis / support / developer / unclassified の role 別にも集計し、利用者向け分析関数から優先的に精査できるようにする。 overload ごとに意図的に除外した control path も `excludedControls` に出力し、未生成と意図的除外を区別する。 入力引数を持たない関数は `noInputFunctions` に分類し、control 欠落として扱わない。入力引数があるのに control がない関数だけを `functionsMissingControls` として報告する。
 
 どちらも生成物であり、入力の正本は package exports、TypeScript 宣言、`spec/rstats-cs/ui-presets.json`、catalog / function contracts である。
 
