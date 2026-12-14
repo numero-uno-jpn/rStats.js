@@ -83,6 +83,11 @@ export interface UiFunctionMetadata {
 }
 
 export interface UiMetadataManifest {
+  readonly package?: {
+    readonly name: string;
+    readonly version: string;
+  };
+  readonly formatVersion?: string;
   readonly functions: readonly UiFunctionMetadata[];
 }
 
