@@ -185,6 +185,48 @@ overload が異なる引数構造を持つ場合、関数名だけで一つの�
 
 options の入れ子、discriminated union、条件付きプロパティを表現し、無効な組み合わせを画面と呼び出し直前の両方で防げるようにする。
 
+## 5.4 オプション説明 metadata と国際化（i18n）
+
+関数の options key や短縮された選択値（例: `"BH"`）を利用者が理解できるように、各 control / option key と各選択値に対して、機械可読な説明 metadata を用意する。説明は tooltip、inline help、詳細ヘルプ、API reference で共用し、Renderer ごとに説明文を再定義しない。
+
+### 説明情報の単位
+
+- control / key 単位: 表示ラベル、短い tooltip / help、必要に応じた詳細説明。
+- 選択値単位: API に渡す値（変更しない識別値）、利用者向け表示名、値の意味・効果の説明。
+- 必要に応じた補足: 使用上の注意、推奨用途、例、関連リンク。初期実装では任意項目とし、必須化しない。
+- 説明は関数 ID・overload ID・引数 path に結び付ける。同名 key（例: `method`）でも関数や overload によって意味が異なるため、key 名だけを全域で共有しない。
+
+### i18n のデータ設計
+
+- 言語に依存しない UI metadata / API metadata と、locale ごとの翻訳リソースを分離する。
+- metadata には安定した message key（または message ID）を保持し、翻訳文字列を locale 別 resource（例: `ja`、`en`）に格納する。小規模な補足定義では、locale を明示した map を利用してもよいが、単一言語の文字列を唯一の正本にしない。
+- message ID は function ID / overload ID / path / value identity から安定して解決できる構造とする。翻訳ファイルの並び順や表示ラベルを識別子に使わない。
+- locale は BCP 47（例: `ja`、`en`、`zh-Hans`）を用いる。翻訳のない場合は、アプリ指定の fallback chain（例: `ja-JP → ja → en`）で解決し、最後まで見つからない場合は安全な既定ラベル / 原文を表示する。存在しない翻訳を推測して生成しない。
+- 文中の可変値・複数形・数値・単位を扱えるよう、翻訳メッセージは ICU MessageFormat 相当の表現を許容する。翻訳エンジンは core の統計計算コードから分離し、依存ライブラリを core に強制しない。
+- Renderer に locale と translator（例: `t(messageId, params?)`）を注入できる契約を用意する。Renderer が特定の i18n ライブラリに依存することは避ける。
+- API に渡す option value（例: `"BH"`、`"holm"`）は翻訳しない。画面表示用 label / help だけを翻訳し、選択値の復元・検証・argument builder は元の値を保持する。
+- metadata / translation resource の format version を管理し、欠落 key・重複 key・未使用 key・不正 locale tag・placeholder 不整合を検査できるようにする。
+
+### 推奨する論理モデル
+
+- control metadata: `path`、`labelMessageId`、`helpMessageId`、任意の `descriptionMessageId`。
+- choice metadata: API value（型を含めた厳密な値）、`labelMessageId`、`helpMessageId`。
+- translation resource: locale ごとの `messageId → translated message` map。
+- 共通の意味を持つ説明は再利用可能な共通 message ID を参照してよい。ただし、文脈で意味が変わる key は関数・overload 単位で別 message ID にする。
+
+既存の `UiControlMetadata.label` / `help` と `options` / `acceptedValues` は後方互換性を維持する。導入時は locale resource から解決した表示文字列を既存 Renderer が使える resolved definition に供給する方式を優先し、既存 consumer を一斉に移行させない。既存の単一言語文字列は fallback として扱えるようにする。
+
+### 実装順と受け入れ条件
+
+1. option key / choice ごとの説明 descriptor と message ID の規則を定義する。
+2. locale resource schema と locale fallback resolver / translator interface を追加する。
+3. control label / help / choice label / help を resolved UI definition に解決する。
+4. sample UI で locale 切替と tooltip / help の表示を示す。少なくとも日本語・英語を用意する。
+5. API に渡る値が locale 切替前後で同一であること、fallback、欠落翻訳、placeholder、重複 ID を test する。
+6. CI で translation resource の schema と message coverage / placeholder 整合性を検査する。
+
+i18n は UI metadata の利用層で実現し、統計関数の引数名・option value・計算結果・既存 API の意味を変更しない。最初の段階で全 923 関数の全説明を翻訳することは完了条件にせず、主要な analysis controls と短縮選択値から段階的に充実させる。
+
 ## 6. UI Generator と実行時 API
 
 完成する基盤は、少なくとも次の論理機能を提供する。
