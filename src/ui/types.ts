@@ -43,6 +43,7 @@ export interface UiParameterMetadata {
 export interface UiControlMetadata {
   readonly path: string;
   readonly widget: string;
+  readonly requiresAdapter?: boolean;
   readonly source: string;
   readonly label: string;
   readonly help: string;
