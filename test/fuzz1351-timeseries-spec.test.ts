@@ -68,6 +68,10 @@ const arMethod = (c: FuzzCase): unknown => (c.fn === "spec.ar" ? c.opts.method :
 const D0927 = "D0927: each series is scaled by a power of two before the transform, so nothing overflows or underflows; R's periodogram near 1e±300 is NaN or Inf (rStats.js: the spectrum, Inf where it is beyond the range of doubles); cpgram likewise (R NaN)";
 const KNOWN: KnownFuzz[] = [
   {
+    fn: "cpgram", when: (c) => [0, 3].includes(nums(c.input.x).filter((v) => !Number.isNaN(v)).length % 4),
+    reason: "D1472 (1.44.4, the user's decision): the Nyquist ordinate is left out for an even n, every Fourier frequency kept for an odd n; R drops the last ordinate when their number is even (one point more or fewer for n = 0, 3 mod 4)",
+  },
+  {
     fn: "spec.pgram", when: (c) => c.opts["na.action"] === "pass" && nums(c.input.x).some(Number.isNaN),
     reason: "D1253 (NEW-ts-4): with na.pass the periodogram of a series with a missing value is NaN everywhere; R's fft leaves some frequencies finite",
   },

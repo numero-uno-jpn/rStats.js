@@ -371,7 +371,12 @@ function uniqueX(xs: readonly number[], fit: readonly number[]): { x: number[]; 
 function supsmuGeneral(x: readonly number[], y: readonly number[], w: readonly number[], span: number | "cv", bass: number, periodic: boolean): { x: number[]; y: number[] } {
   const ord = x.map((_, i) => i).filter((i) => Number.isFinite(x[i]!) && Number.isFinite(y[i]!) && Number.isFinite(w[i]!)).sort((a, b) => x[a]! - x[b]! || y[a]! - y[b]!);
   const xs = ord.map((i) => x[i]!), ys = ord.map((i) => y[i]!), ws = ord.map((i) => w[i]!);
-  const run = (v: readonly number[], s: number, cv: boolean): { fit: number[]; res: number[] } => runLineGeneral(xs, v, ws, s, cv, periodic);
+  // (x less a large common value and divided by a power of two, as supsmuSorted: without it unit weights changed the
+  // fit at x near 1e300, where the threshold of the slope overflowed; GLM's deep review of 1.44.4, timeseries2b G1.
+  // Periodic x is in [0, 1] already)
+  const rx = periodic ? 0 : shiftReference(xs), cx = periodic ? 1 : powerOfTwoScale(xs.map((v) => v - rx));
+  const xr = rx === 0 && cx === 1 ? xs : xs.map((v) => (v - rx) / cx);
+  const run = (v: readonly number[], s: number, cv: boolean): { fit: number[]; res: number[] } => runLineGeneral(xr, v, ws, s, cv, periodic);
   if (typeof span === "number") return uniqueX(xs, run(ys, span, false).fit);
   const sp = [0.05, 0.2, 0.5];
   const fits = sp.map((s) => run(ys, s, true));

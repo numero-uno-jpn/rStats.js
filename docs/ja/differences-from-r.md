@@ -20,8 +20,8 @@ R の誤りかどうかの判定・R やパッケージの作者への報告・�
 ほかの分野は「関連」に、比べている R のパッケージ、R の誤りでは判定と報告とともに書きます)。値を比べる行には、R の値、
 計算した場合は真の値、rStats.js の値を書きます。
 
-- [R の誤り](#r-bug) (117)
-- [R が失敗し、rStats.js は値を返す場合](#r-fails) (388)
+- [R の誤り](#r-bug) (118)
+- [R が失敗し、rStats.js は値を返す場合](#r-fails) (389)
 - [R が不正確で、rStats.js のほうが真値に近い場合](#r-inaccurate) (223)
 - [意図的な違い](#design-choice) (626)
 - [R に合わせた挙動](#matched) (49)
@@ -252,6 +252,7 @@ R (またはパッケージ) の結果や式が誤っている。rStats.js は�
 | D1252 | 1.35.1 | lambda·z + 1 < 0 での invBoxCox のバイアス調整 | (`invBoxCox`, 1.35.1): rStats.js の b (1 + fvar (1 − lambda) / (2 (lambda z + 1)²)) は、符号を保つ逆変換の Taylor 調整です。R は b^(2 lambda) で割りますが、その符号は 2 lambda が奇数のとき誤りで、小数のとき NaN です (lambda 1.5、z = −3: R は −2.3287、rStats.js は −2.2817、調整なしは −2.3052)。 | R の誤り: 疑い |
 | D1441 | 1.35.1 | 欠測のあるデータの fft | (`fft`、1.43.0): R の `fft` は一部の周波数 (48 のうち 2 つ、-7.524) で有限の値を、他で NA を返します。離散フーリエ変換のどの係数もすべての値によるので、rStats.js はすべて NaN を返します。experiments/fuzz1351-na-ts.R (1.43.0)。 | R: R 本体; R の誤り: 疑い |
 | D1442 | 1.35.1 | 端の誤差が欠測の dm.test | (`dmTest`、1.43.0): forecast の `dm.test` は欠測の差を自己共分散から除きますが、その和を割る数と小標本の補正に欠測を含む長さ (n) を使い、統計量は観測された k 個の差のものの sqrt(k / (k - 1)) 倍になります (k = 47 で 4.93 に対し4.98)。rStats.js は観測された差を使います (meanf の D0807 と同じ)。experiments/fuzz1351-na-ts.R (1.43.0)。 | R: forecast; R の誤り: 確定 |
+| D1472 | 1.44.4 | cpgram の点の数 | (`cpgram`, 1.44.4): R の図は、ピリオドグラムの点の数 (n %/% 2 + 1) が偶数のとき最後の点を落とします。n ≡ 3 (mod 4) では Fourier 周波数が 1 つ落ち ((n - 1) / 2n、たとえば n = 7 の 3/7)、n ≡ 0 (mod 4) では Nyquist 周波数が残ります (たとえば n = 8 の 4/8)。帯の m (残した点の数 − 1) もそれに従います。rStats.js は n が偶数のとき Nyquist の点を除き、奇数のときすべての Fourier 周波数を残します (ユーザーの決定 2026-12-14。1.44.4 より前は R に合わせていた)。n ≡ 1, 2 (mod 4) では両者は同じです。lh (n = 48) では R が 25 点・m = 24・crit 0.269、rStats.js が 24 点・m = 23・crit 0.275 です。 | R: R 本体; R の誤り: 疑い |
 
 <a id="r-bug-smoothing"></a>
 
@@ -264,7 +265,7 @@ R (またはパッケージ) の結果や式が誤っている。rStats.js は�
 | D0908 | 1.30.0 | na.action = "na.omit" の runmed | R 4.6.2 はずれた値と初期化されていないメモリを返します。rStats.js はヘルプにある結果(欠測でない値の平滑を、その位置に) を返します。 | R の誤り: 疑い; 報告: R049 |
 | D0936 | 1.33.0 | splineDesign | の負の `derivs`: R は黙って 0 にします。rStats.js は誤りにします。疎な出力 (R の `sparse = TRUE`) は含めません。 | R: splines; R の誤り: 疑い; 報告: R059 |
 | D0938 | 1.33.0 | 減少するスプラインの backSpline | R の結果は意味がありません (先頭に NA の行、3.4 のところで 76 のような値)。rStats.js は正しく逆にします (y -> -y を通して)。増加するスプラインでは R の区間を端まで再現します (R の出力から 52 組で見つけた規則)。 | R: splines; R の誤り: 疑い; 報告: R061 |
-| D1219 | 1.35.1 | 3 つの値での smooth の種類 "3" | (`tukeySmooth`, 1.35.1): R の Tukey の端の規則はベクトルの外を読みます (`smooth(c(559.78, 18, 12), "3")` は最初の端で 54 = 3 × 18 − 2 × 0 を返し、ほかの実行では端を残す)。rStats.js は 3 つの値の端を残します。 | R: R 本体; R の誤り: 疑い |
+| D1219 | 1.35.1 | 3 つの値での smooth の種類 "3" | (`tukeySmooth`, 1.35.1): R の Tukey の端の規則はベクトルの外を読みます (`smooth(c(559.78, 18, 12), "3")` は最初の端で 54 = 3 × 18 − 2 × 0 を返し、ほかの実行では端を残す)。rStats.js は種類 "3R" と同じく 3 つの値にも Tukey の規則を当てます (1.44.4。以前は端を残し、experiments/hold1444/probe2.out の設計した 14 例中 7 例で R と違った)。`c(5, 1, 1)` は 1 1 1 (R は 3 1 1) で、結果はデータの平行移動に従います (R は従わない: `c(105, 101, 101)` で R は 105 101 101)。 | R: R 本体; R の誤り: 疑い |
 | D1220 | 1.35.1 | 評価が (0, 1) の loess.smooth | (`loessSmooth`, 1.35.1): R は x を 1 つ返し y は返しません。rStats.js はその x での当てはめを返します (seq の切り上げ)。 | R: R 本体; R の誤り: 疑い |
 | D1224 | 1.35.1 | deriv = −1 での周期スプラインの predict | : R は "segfault from C stack overflow" で終わります (R069 として報告)。rStats.js の `predictSpline` は、0 から 3 の外の deriv を、R がほかの種類で行うのと同じく拒否します ("'deriv' must be between 0 and 3")。 | R の誤り: 確定; 報告: R069 |
 | D1440 | 1.35.1 | na.action "na.omit" の runmed | (`runmed`、1.43.0): R の説明では欠測を除いて移動中央値を計算し NA を戻しますが、既定の`endrule = "median"` では端の近くの値が、残った値の `runmed` と違います (9.386 と 9.386 に対し 9.545 と 9.6245。端の規則が NAのある系列を見ているようです。`endrule = "keep"` では一致、experiments/na143-probe4.R)。rStats.js は残った値の `runmed` に NaNを戻したものを返します。experiments/fuzz1351-na-ts.R (1.43.0)。 | R: R 本体; R の誤り: 疑い |
@@ -634,6 +635,7 @@ R (またはパッケージ) の結果や式が誤っている。rStats.js は�
 | D1301 | 1.35.1 | 別名の係数または残差の自由度がない tobit の当てはめの summary | (`tobitSummary`, 1.35.1): AER の summary.tobit は Wald 検定で失敗します ("there are aliased coefficients in the model"、"residual df = 0")。rStats.js は推定可能な係数の表と Wald 検定を返します。 | R: AER |
 | D1302 | 1.35.1 | 極端な単位の x または 1e8 + x での betareg | (`betareg`, 1.35.1): R の開始値の optim は失敗する ("non-finite value supplied by optim"、"missing value where TRUE/FALSE needed") か、その共分散が正定値になりません ("the leading minor of order 2 is not positive")。rStats.js は x の単位にもシフトにも依存しません。 | R: betareg |
 | D1435 | 1.35.1 | 欠測の共変量で止まる geepack | (`geeglm`、1.43.0): 共変量・因子・クラスタの変数に NA があると、geeglm は既定のna.omit でも止まります ("nrow(zsca) and length(y) not match"。応答の NA は除く)。rStats.js は欠けた行を除きます。experiments/fuzz1351-na-model.R (1.43.0)。 | R: geepack |
+| D1471 | 1.44.4 | nd が階数より小さい ca の要約 | (`caSummary`, 1.44.4): 階数 3 の表で R の `summary(ca(x, nd = 2))` は止まります ("non-conformable arguments")。`summary(ca(x))` は 2 軸を示し、qlt と cor は各点の慣性全体に対する割合です (experiments/hold1444/probe2.R の 1 行目で qlt 832)。rStats.js はどちらも同じ表を返します。1.44.4 より前は保持した軸だけで割っていたので、nd が階数より小さいと能動の点の qlt と cor はすべて 1000 でした。補助の点は R と同じく解の軸で測ります (nd が階数より小さいときは nd 本の軸)。 | 多変量解析; R: R 本体, ca, stats4 |
 
 <a id="r-fails-mixed-models"></a>
 

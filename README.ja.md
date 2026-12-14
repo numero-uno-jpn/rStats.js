@@ -16,7 +16,7 @@ JavaScript とブラウザで使える、R と互換の統計関数のライブ�
 - **どこでも動きます。** ESM のみで、依存パッケージはなく、Node 専用の API も使っていません。
   tree-shaking が効きます (`pnorm` だけなら gzip で 1.6 KB)。
 
-状態: **1.44.3。** R の stats パッケージの数値計算の中心
+状態: **1.44.4。** R の stats パッケージの数値計算の中心
 (分布・記述統計・検定・線形モデル・特殊関数・数値計算・線形代数の基本) を、R と同じ結果でカバーすることを目指しています。その先の、医学・心理学の研究の分析 (回帰モデル・生存時間解析・
 メタ分析・多変量解析・時系列・因果推論・描画用のデータ) も扱います。済んだことと対象外のことは
 [ROADMAP.ja.md](ROADMAP.ja.md)、変更履歴は [CHANGELOG.md](CHANGELOG.md) (英語) にあります。
@@ -334,10 +334,10 @@ double-double 演算で計算しているためです。詳しくは [docs/ja/ac
 | Conover と Nemenyi の検定 / `varRoc`・`covRoc`・`powerRocTest` (`/tests` から) | 54.8 / 20.1 KB |
 | lm と glm の影響診断 (`/tests` から) | 51.4 KB |
 | `loess` とその関数 / `smoothSpline` とその予測 (`/smoothing` から) | 46.6 / 6.5 KB |
-| `nlm`・`nlminb`・`constrOptim` (`/numerics` から) / `mle` とその関数 (`/regression` から) | 19.4 / 28.1 KB |
+| `nlm`・`nlminb`・`constrOptim` (`/numerics` から) / `mle` とその関数 (`/regression` から) | 19.5 / 28.2 KB |
 | `fft` と `specPgram` / `structTS` と `tsSmooth` (`/timeseries` から) | 6.4 / 17.5 KB |
 | `bs`・`ns`・`interpSpline` (`/smoothing` から) / `free1way` とその要約・区間・検出力 (`/tests` から) | 6.2 / 61.0 KB |
-| メインの入口のすべて (`dist/rstats.js`) | 523.7 KB |
+| メインの入口のすべて (`dist/rstats.js`) | 523.9 KB |
 | `/emmeans` のすべて | 126.7 KB |
 
 (`npm run size` で測れます。)
@@ -356,7 +356,7 @@ double-double 演算で計算しているためです。詳しくは [docs/ja/ac
 
 ```html
 <script type="module">
-  import { pnorm } from "https://cdn.jsdelivr.net/npm/@numero-uno-jpn/rstats@1.44.3/dist/rstats.js";
+  import { pnorm } from "https://cdn.jsdelivr.net/npm/@numero-uno-jpn/rstats@1.44.4/dist/rstats.js";
   console.log(pnorm(1.96)); // ≈ 0.9750021049
 </script>
 ```

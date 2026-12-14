@@ -7,6 +7,39 @@ While the version is 0.x, a minor release (0.y.0) may contain breaking changes;
 they are listed under **Breaking** for each release. From 1.0.0 the project follows
 [Semantic Versioning](https://semver.org/).
 
+## 1.44.4 - 2026-12-14
+
+A debugging release: no new functions. The findings held over from 1.44.3's GLM reviews are settled with designed
+inputs run in R (experiments/hold1444), the parts GLM-5.3 Flash could not finish in 1.44.3 (the special functions,
+the deep review of the second half of the time series) are reviewed in smaller parts, and the 77 pairs that the
+contract audit's option-null left are traced to the library: none of them was the library's, but the search found that
+a null positional argument passed the check of the options. Each fix is in reliability/bugs.json (HL, PN and GD
+entries); the log is experiments/review1444-log.md.
+
+### Changed results
+
+- **A null positional argument is R's NA and an error**, as a null option is since 1.44.3: `cohenES("r", null)` and
+  `glmResiduals(fit, null)` (every function whose optional arguments may be given by position), `seq(null, 5)`,
+  `predictAr` and `predictArima` with a null or NaN horizon, `solve(a, null)`. They gave the default, no predictions or
+  a TypeError. scripts/positional-null-sweep.mjs lists the optional positional arguments.
+- `cpgram` leaves out the Nyquist frequency of an even length and keeps every Fourier frequency of an odd one. R drops
+  the last ordinate when their number is even, which drops a Fourier frequency for n = 3 (mod 4) and keeps the Nyquist
+  for n = 0 (mod 4); the curve and the band (m) change for those lengths (D1472). Guide chapter 10 is updated (lh:
+  crit 0.275).
+- `tukeySmooth` with kind "3" applies Tukey's end-point rule to three values, as kind "3R" (it left the ends; R's
+  answer there does not shift with the data, D1219).
+
+### Fixed
+
+- `constrOptim`'s value is f at par and its barrierValue is that of the last inner minimisation, as R (with one outer
+  iteration: 0.85010, it was 0.85102).
+- `caSummary` with nd below the rank: qlt and cor are shares of each point's whole inertia (every active point had
+  1000; R stops for an explicit nd, D1471).
+- `nlminb` with an objective that is NaN during the run warns "NA/NaN function evaluation" and reports false
+  convergence (8) where its line search failed (it reported X-convergence with convergence 0).
+- `naiveBayesPredict` warns as R when a fitted predictor is missing from newdata.
+- `supsmu` with weights scales x as without them (unit weights changed the fit at x near 1e300).
+
 ## 1.44.3 - 2026-12-13
 
 A debugging release: no new functions. Independent reviews of the CSV readers, the mixed models, the regression

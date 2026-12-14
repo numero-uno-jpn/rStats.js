@@ -346,8 +346,9 @@ export interface CpgramResult {
 /**
  * The cumulative periodogram of a series and the 95% Kolmogorov-Smirnov band of a white noise, as R's `cpgram()` draws
  * them (the numbers; nothing is drawn). Missing values are dropped, the series demeaned and tapered; the
- * periodogram at frequencies 0..n %/% 2 (the last dropped when their count is even); the band 1.358 / (sqrt(m) + 0.12 +
- * 0.11 / sqrt(m)) for m the number of frequencies less 1. Equivalent to R's `cpgram()`.
+ * periodogram at the Fourier frequencies 0..n %/% 2, the Nyquist frequency left out when n is even; the band 1.358 /
+ * (sqrt(m) + 0.12 + 0.11 / sqrt(m)) for m the number of frequencies less 1. (R drops the last frequency when their count
+ * is even: one frequency more or fewer for n = 0, 3 mod 4; 1.44.4.) Equivalent to R's `cpgram()`.
  *
  * @example
  * ```ts
@@ -376,7 +377,10 @@ export function cpgram(x: readonly number[], options: CpgramOptions = {}): Cpgra
   const f = fft(v);
   let npts = Math.floor(n / 2) + 1;
   const y = Array.from({ length: npts }, (_, j) => (j === 0 ? 0 : (f.re[j]! ** 2 + f.im[j]! ** 2) / n));
-  if (npts % 2 === 0) npts--;
+  // the Nyquist ordinate is left out when n is even (there is none for an odd n). R drops the last ordinate when the
+  // number of ordinates is even, which drops a Fourier frequency for n = 3 (mod 4) and keeps the Nyquist for n = 0 (mod 4)
+  // (the user's decision of 2026-12-14: the right rule; GLM's deep review of 1.44.4, timeseries2b H1)
+  if (n % 2 === 0) npts--;
   const yk = y.slice(0, npts);
   const total = yk.reduce((a, b) => a + b, 0);
   let s = 0;

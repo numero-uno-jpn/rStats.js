@@ -115,6 +115,18 @@ describe("cpgram", () => {
       const x = rnorm(n);
       if (n < 4) { expect(() => cpgram(x)).toThrow("cpgram needs at least 4 values"); continue; }
       const r = cpgram(x), e = RC[`n${n}`];
+      // (1.44.4, the user's decision of 2026-12-14: the Nyquist ordinate is left out for an even n, every Fourier
+      // frequency kept for an odd n. R drops the last ordinate when their number is even; the two rules agree for
+      // n = 1, 2 (mod 4). For n = 0, 3 (mod 4): the kept ordinates, the curve ending at 1 and the band of m = kept - 1)
+      if (n % 4 === 0 || n % 4 === 3) {
+        const k = Math.floor(n / 2) + 1 - (n % 2 === 0 ? 1 : 0), m = k - 1;
+        expect(r.freq.length, `n${n}`).toBe(k);
+        expect(r.freq[k - 1], `n${n}`).toBeCloseTo((k - 1) / n, 15);
+        expect(r.cum[k - 1], `n${n}`).toBeCloseTo(1, 14);
+        expect(r.crit, `n${n}`).toBeCloseTo(1.358 / (Math.sqrt(m) + 0.12 + 0.11 / Math.sqrt(m)), 14);
+        expect(e.npts, `n${n}: R's count`).toBe(k + (n % 2 === 0 ? 1 : -1));
+        continue;
+      }
       expect(r.freq.length, `n${n}`).toBe(e.npts);
       rel(r.freq.slice(-3).filter((v) => v > 0), e.x_tail.filter((v: number) => v > 0), 1e-14, `x${n}`);
       r.cum.slice(-3).forEach((v, i) => expect(Math.abs(v - e.cum_tail[i])).toBeLessThan(1e-14));
@@ -123,9 +135,11 @@ describe("cpgram", () => {
       rel([b1![0], b1![2], b1![1], b1![3]].filter((v) => v !== 0), [...e.band1[0], ...e.band1[1]].filter((v: number) => v !== 0), 1e-13, `band1 ${n}`);
       rel([b2![0], b2![2], b2![1], b2![3]].filter((v) => v !== 0), [...e.band2[0], ...e.band2[1]].filter((v: number) => v !== 0), 1e-13, `band2 ${n}`);
     }
+    // (lh, n = 48: the Nyquist 2 left out, so 24 ordinates, m = 23; R keeps 25. The band's ends at x = 2 (1 - crit))
     const q = cpgram(lh, { frequency: 4 });
-    rel(q.freq.slice(-2), RC.freq4.x_tail, 1e-14, "freq4");
-    rel([q.band[0]![0], q.band[0]![2]].filter((v) => v !== 0), RC.freq4.band1[0].filter((v: number) => v !== 0), 1e-13, "freq4 band");
+    rel(q.freq.slice(-2), RC.freq4.x_tail.map((v: number) => v - 4 / 48), 1e-14, "freq4");
+    const crit23 = 1.358 / (Math.sqrt(23) + 0.12 + 0.11 / Math.sqrt(23));
+    rel([q.band[0]![1], q.band[0]![2]], [crit23, 2 * (1 - crit23)], 1e-13, "freq4 band");
     expect(cpgram([3, 3, 3, 3, 3, 3]).cum.every(Number.isNaN)).toBe(true);
   });
 });

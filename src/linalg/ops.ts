@@ -643,6 +643,9 @@ export interface SeqOptions {
 export function seq(from?: number, to?: number, options: SeqOptions = {}): number[]
  {
    checkOptions(options, SEQ_KEYS, "seq"); // generated: option-keys.mjs
+  // 1.44.4: a null from or to is R's NA (seq(NA, 5) is an error in R); from = null gave 1:5
+  if ((from as unknown) === null) throw new RangeError("'from' must be a finite number");
+  if ((to as unknown) === null) throw new RangeError("'to' must be a finite number");
   const { by, lengthOut } = options;
   if (from === undefined && to !== undefined && !Number.isFinite(to)) throw new RangeError("'to' must be a finite number");
   if (lengthOut !== undefined && from !== undefined && !Number.isFinite(from)) throw new RangeError("'from' must be a finite number");

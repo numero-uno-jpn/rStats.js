@@ -339,6 +339,7 @@ function summaryTable(
   sv: number[],
   nd: number | "NA",
   sup: number[],
+  dist: readonly number[],
 ): CaMatrix {
   const totalInertia = sum(sv.map((v) => v * v)),
     requested = nd === "NA" ? 2 : nd,
@@ -367,7 +368,11 @@ function summaryTable(
   };
   const rawRows = mass.map((m, i) => {
     const principal = coords[i]!.map((v, k) => v * sv[k]!);
-    const coordinateNorm2 = sum(principal.map((v) => v * v));
+    // (an active point: its squared distance to the centroid, the sum over every dimension. With nd below the rank
+    // the coordinates have only nd columns, and their own sum made qlt and cor 1 for every point; experiments/hold1444,
+    // H3. A supplementary point: the sum over its coordinates, as R, whose summary.ca measures it in the solution's
+    // space (ca_smoke_supcol: qlt 1000 where the distance gives 320); with nd below the rank that space is the nd axes)
+    const coordinateNorm2 = !sup.includes(i + 1) && Number.isFinite(dist[i]) ? dist[i]! * dist[i]! : sum(principal.map((v) => v * v));
     const qlt = coordinateNorm2 === 0 ? Number.NaN : sum(principal.slice(0, axes).map((v) => v * v)) / coordinateNorm2;
     const name = names?.[i] ?? String(i + 1),
       shortName =
@@ -416,6 +421,7 @@ export function caSummary(result: CaFit): CaSummary {
         result.sv,
         result.nd,
         result.rowsup,
+        result.rowdist,
       ),
       columns: summaryTable(
         result.colnames,
@@ -425,6 +431,7 @@ export function caSummary(result: CaFit): CaSummary {
         result.sv,
         result.nd,
         result.colsup,
+        result.coldist,
       ),
       warnings: (result.warnings ?? []).slice(),
     },

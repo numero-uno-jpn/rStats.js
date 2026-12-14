@@ -2,15 +2,15 @@
 
 このディレクトリのデータベースから `node scripts/differences.mjs render` で生成しています。直接は編集しません。仕組みは [README.ja.md](README.ja.md)、文書は [docs/ja/differences-from-r.md](../docs/ja/differences-from-r.md)、[一覧の画面](../docs/differences/index.html)。
 
-項目 1470 件 (箇条書き 1028、表の行 442)、報告 76 件。
+項目 1472 件 (箇条書き 1030、表の行 442)、報告 76 件。
 
 ## 分類ごと
 
 | 分類 | 件数 | 意味 |
 |---|---|---|
 | `r-inaccurate` | 223 | R の数値が不正確 (rStats.js の方が真の値に近い) |
-| `r-fails` | 388 | R が止まる・NA などを返す (rStats.js は値を返す) |
-| `r-bug` | 117 | R の誤り (疑い・確定)。rStats.js は真似ない |
+| `r-fails` | 389 | R が止まる・NA などを返す (rStats.js は値を返す) |
+| `r-bug` | 118 | R の誤り (疑い・確定)。rStats.js は真似ない |
 | `design-choice` | 626 | rStats.js の設計上の選択 |
 | `matched` | 49 | R に合わせたもの (R の癖も含む) |
 | `unsupported` | 34 | rStats.js にない R の機能 |
@@ -20,15 +20,15 @@
 
 | 判定 | 件数 | 意味 |
 |---|---|---|
-| `n/a` | 1342 | 該当しない |
-| `suspected` | 68 | 疑い |
+| `n/a` | 1343 | 該当しない |
+| `suspected` | 69 | 疑い |
 | `confirmed` | 53 | 確定 |
 | `not-a-bug` | 6 | 誤りではない |
 | `undecided` | 1 | 調査中 |
 
 ## 確認
 
-確認済み 1470 件、未確認 0 件 (取り込み時の分類と判定は、確認するまでは節と語からの推定です)。
+確認済み 1472 件、未確認 0 件 (取り込み時の分類と判定は、確認するまでは節と語からの推定です)。
 
 ## 元の節ごと (表に組み直す前の文書の節)
 
@@ -47,7 +47,7 @@
 | 小さな検定: Tamhane の T2・Page の検定・Grubbs の検定 | 12 |  | 1 | 1 | 10 |  |  |  |
 | 多変量解析: manova・lda・cancor | 10 |  | 2 | 2 | 3 |  |  | 3 |
 | クラスタ分析と古典的多次元尺度法: dist・hclust・kmeans・cmdscale | 28 | 4 | 6 | 6 | 11 | 1 |  |  |
-| 自己相関・対応分析・非計量の尺度法 (1.11.0) | 27 |  | 3 | 2 | 20 |  | 1 | 1 |
+| 自己相関・対応分析・非計量の尺度法 (1.11.0) | 28 |  | 4 | 2 | 20 |  | 1 | 1 |
 | 傾向スコアのマッチングと条件付きロジスティック回帰 (1.12.0) | 14 | 1 | 2 |  | 11 |  |  |  |
 | 逆確率重み付け (1.13.0) | 21 |  |  |  | 18 |  | 2 | 1 |
 | 多項ロジスティック回帰 (1.14.0) | 8 |  |  |  | 8 |  |  |  |
@@ -68,7 +68,7 @@
 | R 本体の統計 (小さくてよく使うもの) (1.29.0) | 10 |  |  | 3 | 5 |  | 1 | 1 |
 | 平滑化 (1.30.0) | 21 |  | 2 | 5 | 12 |  | 1 | 1 |
 | 最適化と尤度 (1.31.0) | 28 | 3 | 5 | 8 | 10 |  | 1 | 1 |
-| スペクトル・核・状態空間モデル (1.32.0) | 16 | 1 | 1 | 5 | 8 |  | 1 |  |
+| スペクトル・核・状態空間モデル (1.32.0) | 17 | 1 | 1 | 6 | 8 |  | 1 |  |
 | スプライン・ANOVA の補助・free1way・medpolish・line (1.33.0) | 24 | 2 | 5 | 4 | 11 |  | 1 | 1 |
 | データファイルの読み込み (1.36.0、1.37.0) | 20 |  | 1 | 1 | 18 |  |  |  |
 
@@ -91,14 +91,14 @@
 | 線形モデルと分散分析 (`linear-models-and-anova`) | 70 | 6 | 24 | 1 | 35 |  | 2 | 2 |
 | 一般化線形モデル (`generalized-linear-models`) | 86 | 11 | 28 | 8 | 30 | 4 | 2 | 3 |
 | モデル選択 (`model-selection`) | 9 |  |  |  | 7 | 1 | 1 |  |
-| 回帰 (`regression`) | 133 | 14 | 27 | 4 | 78 | 3 | 1 | 6 |
+| 回帰 (`regression`) | 134 | 14 | 28 | 4 | 78 | 3 | 1 | 6 |
 | 混合モデル (`mixed-models`) | 76 | 6 | 18 | 5 | 43 |  | 3 | 1 |
 | 生存時間解析 (`survival-analysis`) | 107 | 4 | 27 | 7 | 62 | 1 | 4 | 2 |
 | メタ分析 (`meta-analysis`) | 66 | 12 | 11 | 3 | 32 | 3 | 3 | 2 |
 | 推定周辺平均 (`estimated-marginal-means`) | 37 | 6 | 9 | 1 | 17 |  | 4 |  |
 | 因果推論 (`causal-inference`) | 43 | 1 | 3 |  | 36 |  | 2 | 1 |
-| 多変量解析 (`multivariate-analysis`) | 60 | 4 | 11 | 10 | 28 | 2 | 1 | 4 |
-| 時系列 (`time-series`) | 79 | 7 | 8 | 19 | 36 | 1 |  | 8 |
+| 多変量解析 (`multivariate-analysis`) | 61 | 4 | 12 | 10 | 28 | 2 | 1 | 4 |
+| 時系列 (`time-series`) | 80 | 7 | 8 | 20 | 36 | 1 |  | 8 |
 | 平滑化 (`smoothing`) | 38 |  | 5 | 9 | 21 |  | 1 | 2 |
 | 描画用のデータ (`plot-data`) | 15 |  |  |  | 13 |  | 2 |  |
 | 線形代数 (`linear-algebra`) | 57 | 2 | 21 | 1 | 21 | 8 | 2 | 2 |
@@ -112,7 +112,7 @@
 
 | パッケージ | 件数 | `r-inaccurate` | `r-fails` | `r-bug` | `design-choice` | `matched` | `unsupported` | `note` |
 |---|---|---|---|---|---|---|---|---|
-| `base-r` | 438 | 56 | 108 | 32 | 217 | 11 | 6 | 8 |
+| `base-r` | 440 | 56 | 109 | 33 | 217 | 11 | 6 | 8 |
 | `lme4` | 53 | 7 | 10 | 3 | 31 |  | 2 |  |
 | `metafor` | 35 | 9 | 7 | 1 | 14 | 3 | 1 |  |
 | `emmeans` | 27 | 7 | 7 |  | 11 |  | 2 |  |
@@ -131,9 +131,9 @@
 | `extraDistr` | 12 | 4 | 6 |  | 2 |  |  |  |
 | `haven` | 12 |  | 1 | 1 | 10 |  |  |  |
 | `sandwich` | 12 | 1 |  |  | 11 |  |  |  |
+| `stats4` | 12 | 2 | 6 |  | 4 |  |  |  |
 | `TOSTER` | 12 | 1 | 4 | 2 | 5 |  |  |  |
 | `lmerTest` | 11 |  | 4 | 1 | 5 |  | 1 |  |
-| `stats4` | 11 | 2 | 5 |  | 4 |  |  |  |
 | `car` | 10 |  | 7 |  | 3 |  |  |  |
 | `coxme` | 10 | 1 | 2 | 1 | 5 |  |  | 1 |
 | `exact2x2` | 10 | 2 | 1 | 1 | 6 |  |  |  |
@@ -142,10 +142,10 @@
 | `effectsize` | 9 | 1 | 4 |  | 4 |  |  |  |
 | `pracma` | 9 | 2 | 6 |  | 1 |  |  |  |
 | `afex` | 8 |  | 4 |  | 4 |  |  |  |
+| `ca` | 8 |  | 3 | 1 | 2 |  | 1 | 1 |
 | `glmnet` | 8 | 2 |  | 1 | 4 |  |  | 1 |
 | `mcr` | 8 | 2 | 1 | 2 | 2 |  |  | 1 |
 | `splines` | 8 |  | 1 | 2 | 5 |  |  |  |
-| `ca` | 7 |  | 2 | 1 | 2 |  | 1 | 1 |
 | `classInt` | 7 | 2 | 2 | 2 |  | 1 |  |  |
 | `Exact` | 7 | 2 |  | 1 | 1 | 3 |  |  |
 | `netmeta` | 7 |  | 1 |  | 6 |  |  |  |
@@ -211,7 +211,7 @@
 | `random` | 117 | 乱数: R の乱数列、乱数を使う算法、シミュレーション、ブートストラップ、並べ替え | 10 | 19 | 13 | 67 | 3 | 5 |  |
 | `exact` | 46 | 一方が近似する所での厳密な計算 (厳密な分布、有理数、double-double) | 20 | 8 | 3 | 12 | 3 |  |  |
 | `large` | 67 | 大きな規模: 速さ、メモリ、大きさの上限 | 8 | 11 | 9 | 38 | 1 |  |  |
-| `interface` | 90 | 入出力: 名前、引数、オプション、結果の形 | 1 | 15 | 5 | 63 | 4 | 2 |  |
+| `interface` | 91 | 入出力: 名前、引数、オプション、結果の形 | 1 | 16 | 5 | 63 | 4 | 2 |  |
 | `output` | 199 | メッセージ、警告、表示、ラベル | 6 | 38 | 15 | 122 | 8 | 2 | 8 |
 | `intervals` | 139 | 信頼区間と予測区間 | 16 | 34 | 17 | 58 | 7 | 5 | 2 |
 | `p-values` | 97 | p 値と検定統計量 | 18 | 14 | 12 | 47 | 6 |  |  |
@@ -263,6 +263,7 @@
 | 1.44.0 | 6 | 1 | 3 |  | 2 |  |  |  |
 | 1.44.1 | 1 |  |  |  | 1 |  |  |  |
 | 1.44.3 | 14 |  | 1 |  | 13 |  |  |  |
+| 1.44.4 | 2 |  | 1 | 1 |  |  |  |  |
 
 ## R やパッケージの作者への報告
 
@@ -462,6 +463,7 @@
 | D1169 | 疑い |  |  | maxit が負の SANN (optim, 1.35.1): R は評価を行いませんが、回数として maxit (−1) を報告します。rStats.js は 0 を報告します。 |
 | D0923 | 疑い |  | R053 | nextn: R は整数でない n を切り捨て (nextn(10.5) は n より小さい 10)、負の n に 1 を返し、互いに素でない因数では最小でない積を 返します (nextn(91, c(2, 6)) は … |
 | D0924 | 疑い | base-r | R054 | convolve の "filter": R は長さ 1 の y で値を落とし (convolve(1:4, 2, type = "f") が (2, 4, 6, 8) でなく (4, 6))、n = m = 1 と … |
+| D1472 | 疑い | base-r |  | cpgram の点の数 (cpgram, 1.44.4): R の図は、ピリオドグラムの点の数 (n %/% 2 + 1) が偶数のとき最後の点を落とします。n ≡ 3 (mod 4) では Fourier 周波数が … |
 | D0929 | 疑い | base-r | R055 | 欠測のある structTS: R の loglik は -0.5 (n / N)(sum log F + sum v^2 / F) - 0.5 N log(2 pi) で、前半が n / N 倍に膨らみます (欠測 … |
 | D0931 | 疑い |  | R056 | Kalman の関数と makeArima: R は何も確かめません (大きさの違いは繰り返されるか異常終了、nit >= 1 の意味は文書にない、makeARIMA は非定常な AR 部分に負や無限の Pn … |
 | D0933 | 疑い |  | R057, R058 | armaAcf と acf2Ar: R の ARMAacf は定常性を確かめず (ARMAacf(1.1) は 1 を超える 1.1^k)、lag.max = 0 で 2 個の値を返し、pacf = TRUE で … |
@@ -589,4 +591,5 @@
 - D1167 r-bug (suspected) without a report: - **Nelder-Mead and CG with maxit 0 or negative** (`optim`, `mle`; 1.35.1): R's 
 - D1168 r-bug (suspected) without a report: - **L-BFGS-B with gradients above 1e154** (`optim`, 1.35.1): R's line search end
 - D1169 r-bug (suspected) without a report: - **SANN with a negative maxit** (`optim`, 1.35.1): R makes no evaluation but re
+- D1472 r-bug (suspected) without a report: - **cpgram's ordinates** (`cpgram`, 1.44.4): R's plot drops the last periodogram
 - D1386 r-bug (confirmed) without a report: - **readDta** (1.37.0): `%tC` (milliseconds since 1960 counting UTC's leap secon

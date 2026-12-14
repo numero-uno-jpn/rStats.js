@@ -29,6 +29,10 @@ SciPy (`scipy.stats`、`scipy.special`、`scipy.linalg`) は移植元のコー�
 
 ## 現状
 
+1.44.4: デバッグの版 (新しい関数はない)。1.44.3 の保留の件を設計した R の probe で決着、特殊関数と時系列の残りを GLM-5.3 Flash で
+小さく分けてレビュー、位置の引数の null も選択肢の null と同じくエラーに。cpgram は Nyquist の点だけを除く (D1472)。
+experiments/review1444-log.md。
+
 1.44.3: デバッグの版 (新しい関数はない)。CSV の読み込み・混合モデル・回帰・メタ分析・すべての検定の独立レビュー、残りの分野の
 GLM-5.3 Flash のレビュー (Claude が点検)、契約の監査の option-null。約 150 件の誤りを直し、選択肢の null は R の NA として
 エラーに (分布の母数は NaN のまま)。experiments/review1443-log.md。

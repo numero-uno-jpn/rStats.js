@@ -125,8 +125,12 @@ export function constrOptim(theta: readonly number[], f: (theta: number[]) => nu
   let counts: [number, number] = [0, 0];
   let converged = false, outer = 0;
   const warnings: string[] = [];
+  // (the slacks the last inner minimisation was run with: R's barrier.value is the barrier of that run at its
+  // optimum, so that value = res.value - barrierValue is f at par; experiments/hold1444, optim H1)
+  let sLast = s0;
   for (outer = 1; outer <= outerIterations; outer++) {
     const sOld = slack(th);
+    sLast = sOld;
     res = unreported(() => optim(th, (t) => R(t, sOld), {
       method, control,
       ...(grad === undefined ? {} : { gr: (t: number[]) => dR(t, sOld) }),
@@ -144,7 +148,7 @@ export function constrOptim(theta: readonly number[], f: (theta: number[]) => nu
   }
   const s = slack(th), ut = uTheta(th);
   let b = 0;
-  for (let i = 0; i < m; i++) b += s[i]! * Math.log(s[i]!) - ut[i]!;
+  for (let i = 0; i < m; i++) b += sLast[i]! * Math.log(s[i]!) - ut[i]!;
   const barrierValue = -bsign * mu * b;
   const out: ConstrOptimResult = {
     ...res!,

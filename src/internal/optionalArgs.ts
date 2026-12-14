@@ -32,6 +32,9 @@ export function optionalArgs<O extends object>(
       options = a;
       break;
     }
+    // 1.44.4: a positional null is R's NA, an error as a null option (checkOptions): it became the default
+    // (cohenES("r", null), glmResiduals(fit, null); experiments/review1444-log.md 3)
+    if (i < names.length && a === null) throw new RangeError(`argument '${names[i]!}' is null (R's NA); leave it out for its default`);
     if (i < names.length && a !== undefined) out[names[i]!] = a;
   }
   if (options !== undefined) {

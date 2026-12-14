@@ -19,9 +19,11 @@ out$fftCheck <- list(raw6 = m(raw$spec)[6], fft6 = Mod(f[7])^2 / length(ld) / 12
 lhv <- as.vector(lh)
 out$lh <- lhv
 cp <- (function(x) { x <- x - mean(x); n <- length(x); y <- Mod(fft(spec.taper(x, 0.1)))^2 / n; y[1] <- 0
-  nm <- floor(n / 2) + 1; if (nm %% 2 == 0) nm <- nm - 1; yk <- y[1:nm]; list(cum = cumsum(yk) / sum(yk), m = nm - 1) })(lhv)
-crit <- 1.358 / (sqrt(cp$m) + 0.12 + 0.11 / sqrt(cp$m))
-out$cpgram <- list(cum = cp$cum, crit = crit, dev = max(abs(cp$cum - (0:cp$m) / cp$m)))
+  # (1.44.4: the Nyquist ordinate left out for an even n, rStats.js's rule; R's cpgram drops the last ordinate when
+  # their number is even, which for lh (n = 48) keeps the Nyquist: 25 points, m = 24, crit 0.269)
+  nm <- floor(n / 2) + 1; if (n %% 2 == 0) nm <- nm - 1; yk <- y[1:nm]; list(cum = cumsum(yk) / sum(yk), mm = nm - 1) })(lhv)
+crit <- 1.358 / (sqrt(cp$mm) + 0.12 + 0.11 / sqrt(cp$mm))
+out$cpgram <- list(cum = cp$cum, crit = crit, dev = max(abs(cp$cum - (0:cp$mm) / cp$mm)))
 # 3. ARMA tools
 out$armaAcf <- m(ARMAacf(ar = c(1.5, -0.75), lag.max = 8))
 out$armaPacf <- m(ARMAacf(ar = c(1.5, -0.75), lag.max = 4, pacf = TRUE))

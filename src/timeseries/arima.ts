@@ -909,6 +909,8 @@ export function predictArima(fit: ArimaResult, nAhead = 1, options: { newxreg?: 
   checkOptions(options, PREDICT_ARIMA_KEYS, "predictArima"); // generated: option-keys.mjs
   nAhead = naNumber(nAhead); // generated: na-normalize.mjs
   options = naOptions(options, ["newxreg"]); // generated: na-normalize.mjs
+  // 1.44.4: an NA horizon (null or NaN) gave no predictions; experiments/review1444-log.md 3
+  if (Number.isNaN(nAhead)) throw new RangeError("'n.ahead' is NA");
   // a fit far from unit scale: from its standardised fit (sigma2 may be out of range as a square)
   const sc = scaledArima(fit);
   if (sc) {

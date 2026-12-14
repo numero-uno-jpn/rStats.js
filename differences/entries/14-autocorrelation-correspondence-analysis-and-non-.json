@@ -632,6 +632,62 @@
       ]
     },
     {
+      "id": "D1471",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Autocorrelation, correspondence analysis and non-metric scaling (1.11.0)",
+          "`ca`, `caSummary` and `caCoord`"
+        ],
+        "ja": [
+          "自己相関・対応分析・非計量の尺度法 (1.11.0)",
+          "`ca`、`caSummary`、`caCoord`"
+        ]
+      },
+      "version": "1.44.4",
+      "text": {
+        "en": "- **The summary of ca with nd below the rank** (`caSummary`, 1.44.4): R's `summary(ca(x, nd = 2))` on a table of rank 3 stops (\"non-conformable arguments\"); `summary(ca(x))` shows two axes with qlt and cor as shares of each point's whole inertia (qlt 832 for the first row of experiments/hold1444/probe2.R). rStats.js gives the same table for both; before 1.44.4 it divided by the kept axes only, so with nd below the rank every active point had qlt and cor 1000. A supplementary point is measured on the solution's axes, as R (with nd below the rank, the nd axes).",
+        "ja": "- **nd が階数より小さい ca の要約** (`caSummary`, 1.44.4): 階数 3 の表で R の `summary(ca(x, nd = 2))` は止まります (\"non-conformable arguments\")。`summary(ca(x))` は 2 軸を示し、qlt と cor は各点の慣性全体に対する割合です (experiments/hold1444/probe2.R の 1 行目で qlt 832)。rStats.js はどちらも同じ表を返します。1.44.4 より前は保持した軸だけで割っていたので、nd が階数より小さいと能動の点の qlt と cor はすべて 1000 でした。補助の点は R と同じく解の軸で測ります (nd が階数より小さいときは nd 本の軸)。"
+      },
+      "functions": [
+        "caSummary",
+        "caSummary"
+      ],
+      "rFunctions": [
+        "summary",
+        "summary.ca"
+      ],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-fails",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/hold1444/probe2.out"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-14"
+      },
+      "notes": "",
+      "tags": [
+        "area:multivariate-analysis",
+        "area:regression",
+        "pkg:base-r",
+        "pkg:ca",
+        "pkg:stats4",
+        "topic:interface"
+      ]
+    },
+    {
       "id": "D0702",
       "kind": "item",
       "section": {

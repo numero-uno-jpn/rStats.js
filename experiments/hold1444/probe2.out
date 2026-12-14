@@ -1,0 +1,164 @@
+== smoothing G4, probe 2: kind 3 at n = 3 (is the left end read against an unset value?)
+smooth(105,101,101, 3) : 105 101 101 0 
+  twiceit : 105 101 101 
+smooth(5,2,2, 3) : 5 2 2 0 
+  twiceit : 5 2 2 
+smooth(2,2,5, 3) : 2 2 2 1 
+  twiceit : 2 2 2 
+smooth(1,5,1, 3) : 1 1 1 1 
+  twiceit : 1 1 1 
+smooth(5,1,5, 3) : 5 5 5 1 
+  twiceit : 5 5 5 
+smooth(-5,1,1, 3) : 1 1 1 1 
+  twiceit : 1 1 1 
+smooth(1,1,-5, 3) : 1 1 1 1 
+  twiceit : 1 1 1 
+smooth(3,2,1, 3) : 3 2 1 0 
+  twiceit : 3 2 1 
+smooth(1,2,3, 3) : 2 2 2 1 
+  twiceit : 2 2 2 
+smooth(0,1,1, 3) : 1 1 1 1 
+  twiceit : 1 1 1 
+== multivariate H3: summary(ca(nd = 2)) on a rank-3 table, and nd = 3
+[1] "ERROR: non-conformable arguments"
+
+Principal inertias (eigenvalues):
+
+ dim    value      %   cum%   scree plot               
+ 1      0.404347  49.1  49.1  ************             
+ 2      0.273571  33.2  82.3  ********                 
+ 3      0.146243  17.7 100.0  ****                     
+        -------- -----                                 
+ Total: 0.824161 100.0                                 
+
+
+Rows:
+    name   mass  qlt  inr    k=1 cor ctr    k=2 cor ctr    k=3 cor ctr  
+1 |   r1 |  248 1000  243 | -543 366 181 |  613 466 341 |  368 168 230 |
+2 |   r2 |  240 1000  215 |  537 391 171 |  441 264 171 | -504 345 417 |
+3 |   r3 |  295 1000  246 |  625 568 285 | -438 278 206 |  326 154 214 |
+4 |   r4 |  217 1000  296 | -822 601 363 | -596 316 282 | -305  83 138 |
+
+Columns:
+    name   mass  qlt  inr    k=1 cor ctr    k=2 cor ctr    k=3 cor ctr  
+1 |   c1 |  248 1000  234 | -471 286 136 |  644 533 376 |  376 182 240 |
+2 |   c2 |  233 1000  205 |  503 348 146 |  419 242 150 | -545 409 472 |
+3 |   c3 |  287 1000  258 |  673 612 321 | -435 255 198 |  314 133 194 |
+4 |   c4 |  233 1000  303 | -830 642 397 | -570 303 276 | -244  55  94 |
+
+Principal inertias (eigenvalues):
+
+ dim    value      %   cum%   scree plot               
+ 1      0.404347  49.1  49.1  ************             
+ 2      0.273571  33.2  82.3  ********                 
+ 3      0.146243  17.7 100.0  ****                     
+        -------- -----                                 
+ Total: 0.824161 100.0                                 
+
+
+Rows:
+    name   mass  qlt  inr    k=1 cor ctr    k=2 cor ctr  
+1 |   r1 |  248  832  243 | -543 366 181 |  613 466 341 |
+2 |   r2 |  240  655  215 |  537 391 171 |  441 264 171 |
+3 |   r3 |  295  846  246 |  625 568 285 | -438 278 206 |
+4 |   r4 |  217  917  296 | -822 601 363 | -596 316 282 |
+
+Columns:
+    name   mass  qlt  inr    k=1 cor ctr    k=2 cor ctr  
+1 |   c1 |  248  818  234 | -471 286 136 |  644 533 376 |
+2 |   c2 |  233  591  205 |  503 348 146 |  419 242 150 |
+3 |   c3 |  287  867  258 |  673 612 321 | -435 255 198 |
+4 |   c4 |  233  945  303 | -830 642 397 | -570 303 276 |
+== multivariate G5: mjca lambda Burt, the inertia and its percentages
+names : sv lambda inertia.e inertia.t inertia.et levelnames factors levels.n nd nd.max rownames rowmass rowdist rowinertia rowcoord rowpcoord rowctr rowcor colnames colmass coldist colinertia colcoord colpcoord colctr colcor colsup subsetcol Burt Burt.upd subinertia JCA.iter indmat call 
+sv : 0.5 0.5 
+inertia.t : 0.5 
+inertia.e : 0.5 0.5 
+
+Principal inertias (eigenvalues):
+
+ dim    value      %   cum%   scree plot               
+ 1      0.250000  50.0  50.0  ************             
+ 2      0.250000  50.0 100.0  ************             
+        -------- -----                                 
+ Total: 0.500000 100.0                                 
+
+
+Columns:
+    name   mass  qlt  inr    k=1  cor ctr    k=2  cor ctr  
+1 |  a:x |  250 1000  250 |    0    0   0 | -707 1000 500 |
+2 |  a:y |  250 1000  250 |    0    0   0 |  707 1000 500 |
+3 |  b:p |  250 1000  250 | -707 1000 500 |    0    0   0 |
+4 |  b:q |  250 1000  250 |  707 1000 500 |    0    0   0 |
+
+3 vars sv : 0.49999999999999989 0.33333333333333326 0.16666666666666702 
+3 vars inertia.t : 0.38888888888888884 
+3 vars inertia.e : 0.64285714285714268 0.28571428571428564 0.071428571428571744 
+
+Principal inertias (eigenvalues):
+
+ dim    value      %   cum%   scree plot               
+ 1      0.250000  64.3  64.3  ****************         
+ 2      0.111111  28.6  92.9  *******                  
+ 3      0.027778   7.1 100.0  **                       
+        -------- -----                                 
+ Total: 0.388889 100.0                                 
+
+
+Columns:
+    name   mass  qlt  inr    k=1 cor ctr    k=2  cor ctr  
+1 |  a:x |  167  900  179 |  612 900 250 |    0    0   0 |
+2 |  a:y |  167  900  179 | -612 900 250 |    0    0   0 |
+3 |  b:p |  167 1000  143 |    0   0   0 | -577 1000 500 |
+4 |  b:q |  167 1000  143 |    0   0   0 |  577 1000 500 |
+5 |  c:u |  167  900  179 |  612 900 250 |    0    0   0 |
+6 |  c:v |  167  900  179 | -612 900 250 |    0    0   0 |
+
+== multivariate-deep H1: mjca indicator with a supplementary variable
+sv : 0.70710678118654757 0.70710678118654757 
+colsup : 5 6 
+levelnames : a:x a:y b:p b:q c:u c:v 
+colpcoord/(colcoord*sv) a:x : NaN 1 
+colpcoord/(colcoord*sv) a:y : NaN 1 
+colpcoord/(colcoord*sv) b:p : 1 NaN 
+colpcoord/(colcoord*sv) b:q : 1 NaN 
+colpcoord/(colcoord*sv) c:u : 0.70710678118654746 0.70710678118654746 
+colpcoord/(colcoord*sv) c:v : 0.70710678118654746 0.70710678118654757 
+colcoord : 0 0 -1.4142135623730949 1.4142135623730954 2.2204460492503131e-16 2.2204460492503131e-16 -1.4142135623730949 1.4142135623730954 0 0 -0.70710678118654735 0.70710678118654768 
+colpcoord : 0 0 -1 1.0000000000000002 1.1102230246251565e-16 1.1102230246251565e-16 -1 1.0000000000000002 0 0 -0.35355339059327368 0.35355339059327384 
+== optim G2: nlminb with a NaN objective during the iterations
+par : 3 
+objective : 1 
+message : false convergence (8) 
+warnings : NA/NaN function evaluation 
+number of warnings : 15 
+start NaN: par : ERROR: missing value where TRUE/FALSE needed 
+warnings : NA/NaN function evaluation 
+== optim H1: constrOptim's value against f at par, one outer iteration
+par : 1.4999000327766907 
+value : 0.85009997721675501 
+f(par) : 0.85009997721675501 
+barrier.value : 0.00077107681598342914 
+outer.iterations : 1 
+full: par : 1.4999999912907709 
+value : 0.8500000087092292 
+f(par) : 0.8500000087092292 
+barrier.value : -0.00014999997536402354 
+Warning message:
+In optim(theta.old, fun, gradient, control = control, method = method,  :
+  one-dimensional optimization by Nelder-Mead is unreliable:
+use "Brent" or optimize() directly
+Nelder-Mead 1 outer: par : 1.4998992919921894 
+value : 0.85010071814991339 
+f(par) : 0.85010071814991339 
+== linalg H2: qr.X and qr.qty on a rank-deficient matrix (LINPACK)
+rank : 2 
+pivot : 1 3 2 
+qr.X : 1 1.9999999999999998 3 3.9999999999999996 2 3.9999999999999987 6.0000000000000009 7.9999999999999991 0.99999999999999911 -2.2204460492503131e-16 0.99999999999999933 5 
+qr.X - X : 0 -2.2204460492503131e-16 0 -4.4408920985006262e-16 0 -1.3322676295501878e-15 8.8817841970012523e-16 -8.8817841970012523e-16 -8.8817841970012523e-16 -2.2204460492503131e-16 -6.6613381477509392e-16 0 
+qr.qty : -3.1037611591959413 0.85933784884731945 -1.8583249896134337 0.41813079434951822 
+qr.qy : -2.723365321278111 -0.53884692853360217 -2.1899959544099223 1.2234553666308563 
+qr.Q : -0.18257418583505536 -0.36514837167011072 -0.54772255750516607 -0.73029674334022143 0.071611487403942964 -0.57289189923154615 -0.50128041182760308 0.64450338663548956 -0.40137463932230533 -0.65838220318343721 0.63501787919606179 -0.046728647974751292 
+X2 rank : 2 
+X2 pivot : 1 3 2 
+qr.X(X2) - X2 : 0 0 0 8.8817841970012523e-16 2.2204460492503131e-16 2.2204460492503131e-16 0 0 0 

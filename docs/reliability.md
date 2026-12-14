@@ -178,13 +178,13 @@ where R is at fault, the report sent to R's maintainers.
 | Classification | Entries |
 |---|---:|
 | design choice | 626 |
-| R fails | 388 |
+| R fails | 389 |
 | R inaccurate | 223 |
-| R bug | 117 |
+| R bug | 118 |
 | matched to R | 49 |
 | unsupported | 34 |
 | note | 33 |
-| **total** | 1470 |
+| **total** | 1472 |
 <!-- /reliability:differences -->
 
 ## Bugs found in released versions
@@ -197,6 +197,14 @@ when known.
 <!-- reliability:bugs -->
 | Id | What | Severity | Since | Fixed in | Found by |
 |---|---|---|---|---|---|
+| GD2 | cpgram followed R in dropping the last ordinate when their number is even, which drops a Fourier frequency for n = 3 (mod 4) and keeps the Nyquist for n = 0 (mod 4); now only the Nyquist is left out for an even n (the user's decision, D1472) | medium | 1.32.0 | 1.44.4 | independent review |
+| GD1 | supsmu with weights did not scale x as the unweighted fit, so unit weights changed the fit at x near 1e300 (1 2 3 4 against 2.5) | low | 1.30.0 | 1.44.4 | independent review |
+| PN1 | A null positional argument became the default (cohenES("r", null), glmResiduals(fit, null): optionalArgs; seq(null, 5) was 1:5) or gave a wrong answer (predictAr and predictArima with a null horizon: no predictions; solve(a, null): a TypeError); now an error | medium | ? | 1.44.4 | contract audit |
+| HL5 | tukeySmooth kind "3" on three values left the ends, not Tukey's end-point rule (R's answer does not shift with the data; the user's decision: Tukey's rule, D1219) | low | 1.30.0 | 1.44.4 | independent review |
+| HL4 | naiveBayesPredict without a fitted predictor in newdata predicted from the others without R's warning | low | 1.38.0 | 1.44.4 | independent review |
+| HL3 | nlminb with an objective NaN during the run gave no warning and reported X-convergence (convergence 0) where the line search had failed; now R's warning "NA/NaN function evaluation" and false convergence (8) | medium | 1.31.0 | 1.44.4 | independent review |
+| HL2 | caSummary with nd below the rank divided qlt and cor by the kept axes only, so every active point had 1000 (R's summary of the full fit: 832 and so on; R stops for an explicit nd) | medium | 1.11.0 | 1.44.4 | independent review |
+| HL1 | constrOptim's value was not f at par and its barrierValue was measured with the slacks of the end, not of the last inner run (R: value = f(par)); one outer iteration gave 0.85102 for 0.85010 | medium | 1.31.0 | 1.44.4 | independent review |
 | GL12 | Options given as null became their defaults in about 580 pairs of a function and an option (found by the contract audit's property option-null); now an error in checkOptions unless the type allows null, the function deals with null itself, or it is a distribution's parameter (NaN) | medium | 0.5.0 | 1.44.3 | independent review |
 | GL11 | `naiveBayes` ignored `naAction` on the (x, y) form (honoured for the formula only), and `caCoord` read past the retained dimensions for a dim beyond nd (R: subscript out of bounds); `distSummary("nbinom")` silently used mu when prob was given too (found by GLM-5.3 Flash, checked by Claude) | medium | 1.20.0 | 1.44.3 | independent review |
 | GL10 | `dhyper` in its binomial limit gave an x outside the support (x > m) a small positive density (1e-89) where it is 0 (found by GLM-5.3 Flash, checked by Claude) | high | 0.5.0 | 1.44.3 | independent review |

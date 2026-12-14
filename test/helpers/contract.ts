@@ -20,10 +20,15 @@
 //   the option matters for the case (leaving it out changes the answer): null silently became the default (the
 //   pattern of the reviews' T4, U2, V6, W5, X5, Y4 and GLM's findings). It is set on the options after the R names are
 //   mapped (the cases write R's NULL as null). CONTRACT_ONLY=option-null runs this property alone.
+//   1.44.4: only for an option that some function lets be null (src/internal/nullableOptions.ts). Any other null is
+//   an error in checkOptions, so the same answer as left out means that the test's call rebuilt the options and lost
+//   the null (72 of the 77 pairs of 1.44.3, each seen at the library as undefined, 0, false or not at all:
+//   experiments/review1444-log.md 3). The pairs of a nullable option settled one by one are in NULL_DECIDED.
 // A finding is one JSON line in the file named by FUZZ_CONTRACT; the case being run is written to <file>.progress
 // before each call (a call that never returns leaves its case there). Nothing is asserted. Summaries:
 // node scripts/contract-summary.mjs <file>.
 import { appendFileSync, writeFileSync } from "node:fs";
+import { NULLABLE_OPTIONS } from "../../src/internal/nullableOptions.js";
 
 type Input = Record<string, unknown>;
 type Call = (input: Input, opts: Record<string, unknown>) => unknown;
@@ -151,10 +156,41 @@ export interface ContractOptions { perFunction: number }
  * Runs the contract audit on the cases of an experiment (those `select` accepts; a sample of `perFunction` per function,
  * evenly spread) and appends the findings to `out`. Returns the number of cases audited per function.
  */
+/** The options that some function lets be null (any other null is an error in checkOptions) */
+const NULLABLE_ANYWHERE = new Set(Object.values(NULLABLE_OPTIONS).flat());
+const DROPPED = "not nullable here (an error in checkOptions); the test's call rebuilds the options and drops the null";
+/** Pairs (R's function and the option) of a nullable option whose null is the default by design, with the reason */
+const NULL_DECIDED: Record<string, string> = {
+  "wilcox.test exact": "R's exact = NULL is its default (the choice by the sample size and ties)",
+  "pairwise.wilcox.test exact": "R's exact = NULL is its default (wilcox.test's)",
+  "power.roc.test power": "power is the quantity solved for, null as left out",
+  "mad center": "null is R's NA and gives NaN; the cases where both answers are NaN (an NA in x)",
+  "mad constant": "null is R's NA and gives NaN; the cases where both answers are NaN (an NA in x)",
+  "epi.sssupb sidedTest": "null is an error in the function's checks (1.44.3 X5); the test's call drops it",
+  "epi.sssupc sidedTest": "null is an error in the function's checks (1.44.3 X5); the test's call drops it",
+  // (an option nullable in another function, not in this one: null is an error at the library; seen there as undefined)
+  "add1 k": DROPPED,
+  "add1 scale": DROPPED,
+  "cusum center": DROPPED,
+  "cv.glmnet alpha": DROPPED,
+  "cv.glmnet maxit": DROPPED,
+  "drop1 k": DROPPED,
+  "drop1 scale": DROPPED,
+  "ewma center": DROPPED,
+  "extractAIC k": DROPPED,
+  "extractAIC scale": DROPPED,
+  "glmnet alpha": DROPPED,
+  "qcc center": DROPPED,
+  "step k": DROPPED,
+  "stepAIC k": DROPPED,
+  "svyglm maxit": DROPPED,
+};
+
 /** The property option-null: each scalar JavaScript option, left out and set to null */
 function optionNull(c: Case, baseValue: unknown, call: (o: Record<string, unknown>, tag: string) => Outcome, mapped: Record<string, unknown>, report: (p: string, d: unknown) => void): void {
   for (const [k, v] of Object.entries(mapped)) {
     if (!(typeof v === "number" || typeof v === "string" || typeof v === "boolean")) continue;
+    if (!NULLABLE_ANYWHERE.has(k) || NULL_DECIDED[`${c.fn} ${k}`] !== undefined) continue;
     const without = { ...mapped };
     delete without[k];
     const left = call(without, `option ${k} left out`);
