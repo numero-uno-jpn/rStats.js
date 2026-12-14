@@ -23,8 +23,11 @@ describe("the areas", () => {
 
   it("are the subpath exports of package.json (each pointing at dist/entries/<area>)", () => {
     const pkg = JSON.parse(read("package.json")) as { exports: Record<string, { types: string; import: string; default: string } | string> };
-    const subpaths = Object.keys(pkg.exports).filter((k) => k !== "." && k !== "./package.json").map((k) => k.slice(2));
+    const subpaths = Object.keys(pkg.exports)
+      .filter((k) => k !== "." && k !== "./package.json" && k !== "./ui-metadata")
+      .map((k) => k.slice(2));
     expect(sorted(subpaths)).toEqual(sorted(AREAS));
+    expect(pkg.exports["./ui-metadata"]).toBe("./dist/ui-api-metadata.json");
     for (const a of AREAS) {
       expect(pkg.exports[`./${a}`]).toEqual({
         types: `./dist/entries/${a}.d.ts`,
