@@ -187,6 +187,24 @@ UI metadata manifest に、関数、overload、parameter、再帰型構造、con
 
 
 
+
+## 2026-12-14 — API role classification override
+
+- 既存の package subpath area による一次分類（analysis / support / developer / unclassified）を維持しつつ、必要な個別例外だけを安定 function ID で補正できる `functionRoles` registry を `ui-presets.json` に追加。
+- preset schema は role enum を検証し、generator は未知 function ID / 不正 role を fail-fast で拒否する。
+- manifest summary に `functionRoleOverrides` 件数を追加し、override が暗黙に増えないよう可視化。
+- 全923関数の手書き分類を要求せず、共通 area ルールを正本とし、例外だけを記述する設計とした。
+- role override は空の状態で導入。既存の area-based role の割当てを変えない。実行検証は未実施。
+
+コミット:
+- `28b1b26` override registry
+- `f88d9f7` preset schema
+- `7546f42` generator override handling
+- `846cb5e` override count
+- `4425519` manifest summary schema
+- `ca53445` format specification
+- `6e54ab6` developer guide
+
 ## 2026-12-14 — manifest identity / compatibility
 
 - 生成 manifest に package name / version を追加し、どの rStats.js package version の TypeScript API から生成された metadata かを明示する。
