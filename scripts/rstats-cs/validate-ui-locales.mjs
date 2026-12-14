@@ -23,7 +23,7 @@ for (const resource of catalog.resources) {
   }
   for (const [id, message] of Object.entries(resource.messages)) {
     if (!id.trim() || typeof message !== "string") throw new Error("Invalid message in " + locale);
-    const placeholders = [...message.matchAll(/\{([A-Za-z_][A-Za-z0-9_.-]*)\}/g)]
+    const placeholders = [...message.matchAll(/\{\s*([A-Za-z_][A-Za-z0-9_.-]*)\s*(?:,|\})/g)]
       .map((match) => match[1]).filter((item, index, all) => all.indexOf(item) === index).sort();
     const previous = placeholderSets.get(id);
     if (previous && previous.join("\0") !== placeholders.join("\0")) {
