@@ -88,7 +88,10 @@ UI metadata manifest に、関数、overload、parameter、再帰型構造、con
 | 関数説明文を抽出できた functions | 923 |
 | 生成 controls | 5,615 |
 | 共通 UI preset を適用した controls | 291 |
-| default を持つ controls | 690 |
+| default を持つ controls | 2,017 |
+| TSDoc default を利用した controls | 1,327 |
+| 式形式の default を保持する controls | 159 |
+| default の情報源が矛盾する controls | 0 |
 | widget 未確定の controls | 122 |
 | 既存 contract overload と一致した overloads | 91 |
 | contract と未対応の overloads | 945 |
@@ -134,9 +137,10 @@ UI metadata manifest に、関数、overload、parameter、再帰型構造、con
 - 基本型、array、tuple、object、union、acceptedValues を検証
 - flat path と nested object の両方から nested options を構築
 - 中間の省略引数を undefined として保持し、後続の引数位置を崩さない
+- visibleWhen で非表示になった control の stale value は引数組立てから除外する。
 - 検証後、利用者が渡した既存関数を呼び出す。統計計算は実装しない。
 
-テストでは実際の rStats.js `mean` と `tTest` を使い、生成 UI 値から組み立てた引数で呼び出した結果が直接呼び出しと一致することを確認する。
+テストでは実際の rStats.js `mean` と `tTest` を使い、生成 UI 値から組み立てた引数で呼び出した結果が直接呼び出しと一致することを確認済み。さらに `pnorm` と `glm` を含む4分野の実関数テストを追加し、最新 CI で検証中。
 
 ## CI / package 検証
 
@@ -149,7 +153,7 @@ UI metadata manifest に、関数、overload、parameter、再帰型構造、con
 - `npm pack --dry-run` による prepack と package contents 検証
 - generated UI metadata artifact の upload
 
-2026-12-14 時点で、typecheck、UI runtime tests、実際の rStats.js `mean` / `tTest` 呼び出し、manifest schema validation、`npm pack --dry-run` は成功している。TSDoc default 抽出の追加 smoke test で、バッククォート付き文字列 default の解析漏れを検出したため修正した。修正後の最新 workflow は再実行待ち。
+2026-12-14 時点で、typecheck、UI runtime tests、実際の rStats.js `mean` / `tTest` 呼び出し、manifest schema validation、`npm pack --dry-run` は成功している。TSDoc default 抽出の smoke test も成功し、manifest では 1,327 controls に documented default が反映され、default conflict は 0 件。条件付き control の欠落値処理と、`pnorm` / `glm` の実関数テストを含む最新 workflow は実行中。
 
 ## 未完了・未検証事項
 
