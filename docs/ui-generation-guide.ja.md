@@ -97,16 +97,23 @@ const adapters: Record<string, UiWidgetAdapter> = {
     const select = document.createElement("select");
     select.disabled = disabled;
 
-    // アプリが管理する dataset catalog から option を追加する。
+    // UI では dataset ID を選ぶが、control value には DataFrame 本体を渡す。
+    const placeholder = document.createElement("option");
+    placeholder.value = "";
+    placeholder.textContent = "データセットを選択";
+    select.append(placeholder);
     for (const dataset of datasets) {
       const option = document.createElement("option");
       option.value = dataset.id;
       option.textContent = dataset.label;
-      option.selected = dataset.id === value;
+      option.selected = dataset.data === value;
       select.append(option);
     }
 
-    select.addEventListener("change", () => onChange(select.value));
+    select.addEventListener("change", () => {
+      const selected = datasets.find((dataset) => dataset.id === select.value);
+      onChange(selected?.data);
+    });
     return select;
   },
 };
