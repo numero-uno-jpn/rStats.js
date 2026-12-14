@@ -239,3 +239,9 @@ rStats.js の公開 API 全体について、公開面の取りこぼしがな�
 - 先行の distribution 33関数に加え、`corTest` の2 overload を追加。Catalog は84 draft（hypothesis 5 / distributions 60 / descriptive 18 / GLM 1）、common types は181。
 - 現在の推定 gap は839 distinct functions（公開 path 1,332件）。type exports 1,103件は dependency classification 済みだが、共通型・関数契約との完全な対応は未完了。
 - run 49209756251 で inventory / schema / Compiler API / expression validation を再実行中。coverage gate は残存 gap がゼロになるまで fail-closed のまま。
+
+
+### Phase 5 — 仕様の作成・拡張（第2分野）
+- `corTest` に続き `fisherTest` / `chisqTest` を追加。Catalog は86 draft（hypothesis 7 / distributions 60 / descriptive 18 / GLM 1）、common types は188。
+- 初回inventoryの923 distinct functionsに対して86 contractsが対応し、推定837 distinct functionsが未収録。public type exports 1,103件は利用分類済みだが、独立した言語中立型契約は未完了。
+- 直近の完全検証 run 49210694490 は84 contractsで成功。86 contracts追加後の再検証は未実施。
