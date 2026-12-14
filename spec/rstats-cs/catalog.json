@@ -329,6 +329,27 @@
       "area": "distributions",
       "spec": "functions/distributions/qbeta.json",
       "status": "draft"
+    },
+    {
+      "id": "rstats.distribution.dchisq",
+      "name": "dchisq",
+      "area": "distributions",
+      "spec": "functions/distributions/dchisq.json",
+      "status": "draft"
+    },
+    {
+      "id": "rstats.distribution.pchisq",
+      "name": "pchisq",
+      "area": "distributions",
+      "spec": "functions/distributions/pchisq.json",
+      "status": "draft"
+    },
+    {
+      "id": "rstats.distribution.qchisq",
+      "name": "qchisq",
+      "area": "distributions",
+      "spec": "functions/distributions/qchisq.json",
+      "status": "draft"
     }
   ]
 }
