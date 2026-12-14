@@ -17,9 +17,17 @@ const manifest = JSON.parse(await readFile(inputPath, "utf8"));
 const controlGaps = [];
 const functionGaps = [];
 const gapCounts = new Map();
+const gapCountsByRole = new Map();
+const controlsWithGapsByRole = new Map();
 
 function addGap(fn, overload, control, code) {
   gapCounts.set(code, (gapCounts.get(code) ?? 0) + 1);
+  const roleCounts = gapCountsByRole.get(fn.uiRole) ?? new Map();
+  roleCounts.set(code, (roleCounts.get(code) ?? 0) + 1);
+  gapCountsByRole.set(fn.uiRole, roleCounts);
+  const roleControls = controlsWithGapsByRole.get(fn.uiRole) ?? new Set();
+  roleControls.add(fn.id + "::" + overload.id + "::" + control.path);
+  controlsWithGapsByRole.set(fn.uiRole, roleControls);
   controlGaps.push({
     functionId: fn.id,
     functionName: fn.name,
@@ -62,6 +70,16 @@ const report = {
     controlsWithAnyGap: new Set(controlGaps.map((item) => item.functionId + "::" + item.overloadId + "::" + item.path)).size,
     controlGapEntries: controlGaps.length,
     byCode: Object.fromEntries([...gapCounts.entries()].sort(([a], [b]) => a.localeCompare(b))),
+    byRole: Object.fromEntries(["analysis", "support", "developer", "unclassified"].map((role) => {
+      const roleFunctions = manifest.functions.filter((fn) => fn.uiRole === role);
+      const roleCounts = gapCountsByRole.get(role) ?? new Map();
+      return [role, {
+        functions: roleFunctions.length,
+        controlsWithAnyGap: (controlsWithGapsByRole.get(role) ?? new Set()).size,
+        controlGapEntries: [...roleCounts.values()].reduce((sum, count) => sum + count, 0),
+        byCode: Object.fromEntries([...roleCounts.entries()].sort(([a], [b]) => a.localeCompare(b))),
+      }];
+    })),
   },
   functionGaps,
   controlGaps,
