@@ -206,6 +206,7 @@ UI metadata manifest に、関数、overload、parameter、再帰型構造、con
 - `5e8f53b` format documentation
 - `b39c1a1` developer guide
 - `2b224b0` CI gap-report artifact
+- `e68fdda` CI artifact step label
 
 ## 2026-12-14 — 未登録 widget の adapter fail-closed
 
