@@ -73,6 +73,30 @@ function matrixAdapter(defaultMatrix: number[][], allowVector = false): UiWidget
   };
 }
 
+const recordJsonAdapter: UiWidgetAdapter = ({
+  document: ownerDocument, control, value, disabled, onChange,
+}) => {
+  const textarea = ownerDocument.createElement("textarea");
+  textarea.rows = 6;
+  textarea.disabled = disabled;
+  textarea.value = JSON.stringify(value ?? {}, null, 2);
+  textarea.setAttribute("aria-label", control.label + "（JSON object）");
+  textarea.addEventListener("change", () => {
+    try {
+      const parsed: unknown = JSON.parse(textarea.value);
+      if (parsed === null || typeof parsed !== "object" || Array.isArray(parsed)) {
+        throw new TypeError("record は JSON object として入力してください。");
+      }
+      textarea.setCustomValidity("");
+      onChange(parsed);
+    } catch (error) {
+      textarea.setCustomValidity(error instanceof Error ? error.message : "JSON object の形式が不正です。");
+      textarea.reportValidity();
+    }
+  });
+  return textarea;
+};
+
 async function main(): Promise<void> {
   const response = await fetch("../../dist/ui-api-metadata.json");
   if (!response.ok) throw new Error("Could not load the generated UI metadata.");
@@ -127,6 +151,8 @@ async function main(): Promise<void> {
   }];
 
   const dataFrameAdapters: Record<string, UiWidgetAdapter> = {
+    // Reusable for JSON-compatible record controls in other generated forms.
+    "record-input": recordJsonAdapter,
     "data-frame-picker": ({ document: ownerDocument, value, disabled, onChange }) => {
       const select = ownerDocument.createElement("select");
       select.disabled = disabled;
