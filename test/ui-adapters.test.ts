@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { createModelResultMultiPickerAdapter } from "../examples/ui-generated-app/model-multi-adapter.js";
 import {
   createModelResultRegistry,
   modelResultKindsFromTypeText,
