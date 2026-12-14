@@ -100,3 +100,17 @@ export const GLM_CONSUMER_MODEL_KINDS = {
   glmCooksDistance: ["glm"],
   glmPredict: ["glm"],
 } as const;
+
+
+/** Mixed-model consumers keep LmerResult and GlmerResult distinct. */
+export const LMER_CONSUMER_MODEL_KINDS = {
+  lmerPredict: ["lmer"],
+  lmerAnova: ["lmer"],
+  lmerSummary: ["lmer"],
+  lmerContest: ["lmer"],
+} as const;
+
+export const GLMER_CONSUMER_MODEL_KINDS = {
+  glmerPredict: ["glmer"],
+  glmerAnova: ["glmer"],
+} as const;
