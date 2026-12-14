@@ -226,3 +226,10 @@ rStats.js の公開 API 全体について、公開面の取りこぼしがな�
 - type export 1,002件が function signatures から参照され、2件は他の public type のみから参照、99件は standalone。TypeScript の型文字列・抽出 property shape は診断用であり、統計仕様の言語中立な定義ではない。common-types registry / function contract との意味対応は別途必要。
 - class の継承メンバー、namespace 配下の再帰的な member tree、runtime export parity は現行 inventory の対象外として明示した。必要性を確認後に拡張する。
 - Phase 4 の初回 gap analysis は `docs/design/rstats-cs-public-api-gap-analysis.ja.md` に記録済み。873関数の未収録 backlog を area 別に分類した。型依存の分類も追加したが、type contract mapping と runtime export parity は継続課題。Phase 0〜4 は初回 inventory / gap analysis まで実施済み。Phase 5〜7 は未完了。
+
+
+### Phase 5 — 仕様の作成・拡張（初回着手）
+- 初回優先分野として distribution API のうち33関数（6 family + 5 family の density / CDF / quantile）を追加した。
+- Catalog は83 draft（hypothesis 4 / distributions 60 / descriptive 18 / GLM 1）、common types は179。
+- `npm run spec:validate` は bootstrap / Ajv まで成功。Compiler API check では readonly array / GLM / tTest の型不一致を修正し、残った correlation options の open-string mismatch を修正した。最新 run 49208935257 で再検証待ち。
+- 仕様追加はまだ全体の一部。未収録 function 840件、type contract mapping 1,103件のレビューは継続中。
