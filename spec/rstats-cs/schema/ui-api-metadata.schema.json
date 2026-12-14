@@ -6,7 +6,6 @@
   "additionalProperties": false,
   "required": [
     "formatVersion",
-    "package",
     "generatedFrom",
     "purpose",
     "limitations",
