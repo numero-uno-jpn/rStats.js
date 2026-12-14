@@ -79,3 +79,15 @@ Choice descriptors keep the exact API value separate from the localized label an
 `test/ui-adapters.test.ts` exercises the sample record adapters with concrete JSON values, not only factory registration. The cases cover grouping maps, finite numeric maps, string-pair maps, named square matrices, callback and time-operation registry resolution, rejection of unknown registry IDs, and preservation of the exact callback / operation references. It also covers `__proto__` as an ordinary user-supplied map key; registry display maps use null-prototype objects so that this key is not treated as JavaScript prototype mutation.
 
 These are authored regression tests. They have not been executed in this implementation pass; do not interpret their presence as a passing Vitest or browser run.
+
+
+### Consumer-specific model kind allowlists
+
+The sample registry now exports separate allowlists derived from the public function contracts:
+
+- `EMMEANS_OBJECT_KINDS`: fitted models, `emmprep`, and `emmGrid`.
+- `EMTRENDS_FIT_KINDS`: fitted models and `emmprep`; an existing `emmGrid` is not a valid `emtrends` input.
+- `REF_GRID_FIT_KINDS`: fitted models and `emmprep`; `refGrid` constructs a grid and does not take an existing grid as its fit input.
+- `JOINT_TESTS_OBJECT_KINDS`: fitted models, `emmprep`, and an existing `emmGrid`.
+
+The existing `EMMEANS_MODEL_RESULT_KINDS` export remains as a backward-compatible alias. Pass the allowlist for the actual consumer to the picker; do not expose every registered object to every emmeans-family function.
