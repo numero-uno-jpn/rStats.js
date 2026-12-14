@@ -13,7 +13,7 @@ python -m http.server 8000
 
 ブラウザーで <http://localhost:8000/examples/ui-generated-app/> を開きます。
 
-`npm run example:ui` は UI metadata の生成、rStats.js の build、サンプル bundle の生成を順に行います。出力 bundle は `dist/ui-generated-app.js` に作られます。大きな manifest JSON は bundle に埋め込まず、ブラウザーから `spec/rstats-cs/generated/ui-api-metadata.json` を別途読み込みます。
+`npm run example:ui` は UI metadata の生成、rStats.js の build、サンプル bundle の生成を順に行います。出力 bundle は `dist/ui-generated-app.js` に作られます。大きな manifest JSON は bundle に埋め込まず、package data export と同じ `dist/ui-api-metadata.json` をブラウザーから別途読み込みます。
 
 ## この例が示すこと
 
