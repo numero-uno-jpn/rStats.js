@@ -283,6 +283,15 @@ const summary = {
   controlsUsingUiPresets: functions.reduce((sum, item) =>
     sum + item.overloads.reduce((n, overload) =>
       n + overload.controls.filter((control) => control.source === "ui-preset+typescript").length, 0), 0),
+  controlsWithUnknownWidget: functions.reduce((sum, item) =>
+    sum + item.overloads.reduce((n, overload) =>
+      n + overload.controls.filter((control) => control.widget === "unknown").length, 0), 0),
+  controlsWithDefaults: functions.reduce((sum, item) =>
+    sum + item.overloads.reduce((n, overload) =>
+      n + overload.controls.filter((control) => Object.hasOwn(control, "defaultValue")).length, 0), 0),
+  functionsWithDocumentation: functions.filter((item) => item.description.length > 0).length,
+  functionsWithNoControls: functions.filter((item) =>
+    item.overloads.every((overload) => overload.controls.length === 0)).length,
   functionsWithoutContract: functions.filter((item) => !item.contract).length,
 };
 const output = {
