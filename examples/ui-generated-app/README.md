@@ -112,3 +112,6 @@ The same result-kind registry now includes a GLM consumer map for `glmSummary`, 
 
 
 Mixed-model consumers are also separated: `LMER_CONSUMER_MODEL_KINDS` covers the single-fit consumers `bootMerLmer`, `confintLmer`, `kenwardRoger`, `lmerPredict`, `lmerAnovaSingle`, `lmerSummary`, `lmerContest`, and `simulateLmer`; `GLMER_CONSUMER_MODEL_KINDS` covers the corresponding `glmer` single-fit consumers. The comparison overloads are distinct: `LMER_COMPARISON_MODEL_KINDS` allows only `lmer` fits, while `GLMER_COMPARISON_MODEL_KINDS` allows `glmer`, `lmer`, and `glm` fits. The comparison contracts require an array of at least two fits, so they need a multi-select adapter; the current sample's single-result picker is not presented as implementing that array UI. This prevents a generalized mixed-model fit from being offered to a single-fit `lmer` consumer or vice versa.
+
+
+The same consumer-kind registry now covers ordinal and survival model families: CLM, CLMM, and polr consumers are restricted to their corresponding fit kinds; Cox proportional-hazards consumers use `coxph`, while `coxmePredict` uses `coxme`. These lists are based on the declared fit result types, not on broad labels such as “regression model”.
