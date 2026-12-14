@@ -62,7 +62,7 @@ overload ごとに利用できない option がある場合は、`ui-presets.jso
 
 ## i18n と選択肢の説明
 
-UI metadata は翻訳済み文字列そのものを唯一の識別情報にせず、必要に応じて `labelMessageId` / `helpMessageId` を保持する。locale ごとの翻訳文は独立した localization catalog に置く。関数・overload・control path・choice value の文脈を含む安定 message ID を使用し、表示名の変更で metadata の参照先が変わらないようにする。
+UI metadata は翻訳済み文字列そのものを唯一の識別情報にせず、必要に応じて `labelMessageId` / `helpMessageId` を保持する。locale ごとの翻訳文は独立した localization catalog に置く。関数・overload・control path・choice value の文脈を含む安定 message ID を使用し、表示名の変更で metadata の参照先が変わらないようにする。`createUiControlMessageId` / `createUiChoiceMessageId` は function ID・overload ID・path・field・型付き API value から安定 ID を組み立てる。
 
 control の `choices` は次の情報を保持できる。
 
