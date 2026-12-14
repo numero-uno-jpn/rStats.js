@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import {
   createModelResultRegistry,
   EMMEANS_MODEL_RESULT_KINDS,
+  EMMEANS_CONSUMER_MODEL_KINDS,
   EMTRENDS_FIT_KINDS,
   REF_GRID_FIT_KINDS,
   JOINT_TESTS_OBJECT_KINDS,
@@ -421,5 +422,17 @@ describe("sample UI analysis matrix adapter dispatch", () => {
       disabled: false,
       onChange() {},
     })).toThrow(/No matrix adapter path is registered/);
+  });
+});
+
+
+describe("sample UI emmeans consumer picker contract map", () => {
+  it("routes each family consumer to its public-contract allowlist", () => {
+    expect(EMMEANS_CONSUMER_MODEL_KINDS.emmeans).toEqual(EMMEANS_MODEL_RESULT_KINDS);
+    expect(EMMEANS_CONSUMER_MODEL_KINDS.emtrends).toEqual(EMTRENDS_FIT_KINDS);
+    expect(EMMEANS_CONSUMER_MODEL_KINDS.refGrid).toEqual(REF_GRID_FIT_KINDS);
+    expect(EMMEANS_CONSUMER_MODEL_KINDS.jointTests).toEqual(JOINT_TESTS_OBJECT_KINDS);
+    expect(EMMEANS_CONSUMER_MODEL_KINDS.emtrends).not.toContain("emmGrid");
+    expect(EMMEANS_CONSUMER_MODEL_KINDS.refGrid).not.toContain("emmGrid");
   });
 });
