@@ -252,8 +252,8 @@ function staticLiteral(node) {
   return { known: false };
 }
 function documentedDefault(description, type) {
-  const explicit = /\bdefault(?:s)?(?:\s+to)?\s+`([^`]+)`/i.exec(description) ??
-    /\bdefault(?:s)?(?:\s+to)?\s+("[^"]*"|'[^']*'|true|false|null|-?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?)/i.exec(description);
+  const explicit = /\bdefault(?:s)?(?:\s+(?:to|is|value))?\s*:?[ \t]+`([^`]+)`/i.exec(description) ??
+    /\bdefault(?:s)?(?:\s+(?:to|is|value))?\s*:?[ \t]+("[^"]*"|'[^']*'|true|false|null|-?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?)/i.exec(description);
   const quotedBeforeDefault = /["']([^"'\`]+)["']\s*,?\s*\(?\s*default\b/i.exec(description);
   const rawValue = explicit?.[1] ?? quotedBeforeDefault?.[1];
   if (!rawValue) return { known: false };
