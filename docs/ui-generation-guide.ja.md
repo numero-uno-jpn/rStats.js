@@ -166,3 +166,16 @@ consumer は manifest の `formatVersion` を確認し、未知の widget は安
 - 新しい観測値も matrix adapter を通し、既存の `princompPredict` に渡します。
 
 model-result はアプリの状態管理に属するため、rStats.js は fit の保存場所や識別子を決めません。アプリ側が型の合う結果オブジェクトを保持し、対象関数が要求する値を adapter から返してください。
+
+
+## 9. Adapter 対応の優先順位付け
+
+`npm run spec:ui-gaps` は通常の metadata gap に加え、adapter が必要な control を API role / widget 別に優先順位付けします。`spec/rstats-cs/generated/ui-metadata-gaps.json` の `adapterPriorities` を参照してください。
+
+- P0: unknown widget。型・入力方法を先に調査する。
+- P1: analysis API の DataFrame / matrix / vector-or-matrix / model-result / record 入力。
+- P2: その他の analysis API。
+- P3: support API。
+- P4: developer / unclassified API。
+
+この優先順位は作業順を決めるための診断情報です。adapter の実装が存在することや、入力値の統計的妥当性を保証するものではありません。特に DataFrame と model-result はアプリ固有のデータ管理に依存するため、ライブラリ側で特定の保存形式を強制しません。
