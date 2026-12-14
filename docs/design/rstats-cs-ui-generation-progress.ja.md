@@ -202,6 +202,7 @@ UI metadata manifest に、関数、overload、parameter、再帰型構造、con
 - `0525117` narrow sample bundle import
 - `6d2a66d` integration guide link
 - `5ef00e4` README link
+- `66b757e` English README links
 
 ## 2026-12-14 — UI renderer / adapter contract の追加整備
 
@@ -213,6 +214,8 @@ UI metadata manifest に、関数、overload、parameter、再帰型構造、con
 - UI metadata summary に `controlsRequiringAdapter` を追加し、schema で必須集計値として検証する。
 - generator の smoke assertion で `glm` の data-frame control が adapter-required として出力されることを確認する構造を追加した（このセッションでは実行していない）。
 - `docs/ui-generation-guide.ja.md` を追加し、manifest の読込、関数 / overload 選択、引数構築、状態管理、DOM Renderer、アプリ固有 adapter、React / Vue 接続、互換性境界を記述。README.ja.md からリンクした。
+- `examples/ui-generated-app/` に `mean` を使う実用最小アプリを追加。metadata から overload を選び、生成フォームから入力して既存関数を呼び出す流れを示す。ビルド用 `npm run example:ui` を追加し、英語・日本語 README と詳細ガイドから参照。
+- `docs/design/rstats-cs-ui-metadata-format.ja.md` に `requiresAdapter`、`controlsRequiringAdapter`、DOM Renderer の required / ARIA / hidden group semantics を追記。
 
 変更コミット:
 - `5ed5ce3` renderer accessibility / visibility
@@ -228,4 +231,6 @@ UI metadata manifest に、関数、overload、parameter、再帰型構造、con
 
 
 - 追加の静的整合確認として、UI metadata schema / UI preset schema / preset JSON の JSON 構文を確認し、generator の adapter flag / summary / GLM smoke assertion と schema の対応フィールドを照合した。JSON Schema による実データ検証や TypeScript compile は未実施。
+
+- `65a0fbd` UI metadata format documentation
 実行検証は行っていない。上記は GitHub 上の差分と周辺コードの静的整合を確認した変更記録であり、typecheck / Vitest / manifest generation / JSON Schema validation の成功を意味しない。
