@@ -251,6 +251,29 @@ function staticLiteral(node) {
   }
   return { known: false };
 }
+function documentedDefault(description, type) {
+  const match = /\bdefault(?:s)?(?:\s+to)?\s+`([^`]+)`/i.exec(description);
+  if (!match) return { known: false };
+  const raw = match[1].trim();
+  if (/^(?:true|false|null)$/.test(raw)) return { known: true, value: raw === "null" ? null : raw === "true" };
+  if (/^-?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?$/.test(raw)) {
+    return { known: true, value: Number(raw) };
+  }
+  if (raw.startsWith('"') || raw.startsWith("[") || raw.startsWith("{")) {
+    try { return { known: true, value: JSON.parse(raw) }; } catch {}
+  }
+  if (raw.startsWith("'") && raw.endsWith("'")) {
+    return { known: true, value: raw.slice(1, -1).replace(/\\\\'/g, "'").replace(/\\\\\\\\/g, "\\\\") };
+  }
+  const stringChoices = type.flags & ts.TypeFlags.StringLiteral
+    ? [type.value]
+    : type.flags & ts.TypeFlags.Union && type.types.every((member) => (member.flags & ts.TypeFlags.StringLiteral) !== 0)
+      ? type.types.map((member) => member.value)
+      : [];
+  if (stringChoices.includes(raw)) return { known: true, value: raw };
+  return { known: false, expression: raw };
+}
+
 function uiTypeShape(type, location, depth = 0, ancestors = new Set()) {
   const flags = type.flags;
   const symbolName = type.aliasSymbol?.getName() ?? type.getSymbol?.()?.getName();
@@ -344,13 +367,17 @@ function uiTypeShape(type, location, depth = 0, ancestors = new Set()) {
       if (!declaration || (!ts.isPropertyDeclaration(declaration) && !ts.isPropertySignature(declaration))) return [];
       const propertyType = checker.getTypeOfSymbolAtLocation(property, declaration);
       const initializer = ts.isPropertyDeclaration(declaration) ? staticLiteral(declaration.initializer) : { known: false };
+      const description = documentationFor(property);
+      const docDefault = documentedDefault(description, propertyType);
       return [{
         name: property.getName(),
         optional: (property.flags & ts.SymbolFlags.Optional) !== 0,
         readonly: declarations.some((item) => item.modifiers?.some((modifier) => modifier.kind === ts.SyntaxKind.ReadonlyKeyword)),
         type: uiTypeShape(propertyType, declaration, depth + 1, next),
-        description: documentationFor(property),
+        description,
         ...(initializer.known ? { defaultValue: initializer.value } : {}),
+        ...(!initializer.known && docDefault.known ? { documentedDefaultValue: docDefault.value } : {}),
+        ...(!initializer.known && !docDefault.known && docDefault.expression ? { defaultExpression: docDefault.expression } : {}),
       }];
     });
     const indexSignatures = checker.getIndexInfosOfType(type).map((info) => ({
@@ -399,7 +426,13 @@ for (const entry of entryPoints) {
             ...(parameterDeclaration && ts.isParameter(parameterDeclaration)
               ? (() => {
                   const literal = staticLiteral(parameterDeclaration.initializer);
-                  return literal.known ? { defaultValue: literal.value } : {};
+                  const parameterType = checker.getTypeOfSymbolAtLocation(parameter, parameterDeclaration);
+                  const docDefault = documentedDefault(documentationFor(parameter), parameterType);
+                  return {
+                    ...(literal.known ? { defaultValue: literal.value } : {}),
+                    ...(!literal.known && docDefault.known ? { documentedDefaultValue: docDefault.value } : {}),
+                    ...(!literal.known && !docDefault.known && docDefault.expression ? { defaultExpression: docDefault.expression } : {}),
+                  };
                 })()
               : {}),
             uiType: parameterDeclaration
