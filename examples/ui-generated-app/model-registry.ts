@@ -33,19 +33,104 @@ export const EMMEANS_CONSUMER_MODEL_KINDS = {
   jointTests: JOINT_TESTS_OBJECT_KINDS,
 } as const;
 
+export const APP_MODEL_RESULT_KINDS = [
+  ...EMMEANS_MODEL_RESULT_KINDS,
+  "ar", "arima", "betareg", "blandAltman", "btm", "crr", "cuminc", "cusum",
+  "ets", "ewma", "forecastArima", "free1way", "gee", "glmnet", "hclust",
+  "holtWinters", "lda", "loglm", "loess", "mle", "multinom", "naiveBayes",
+  "netgraph", "netmeta", "nls", "ppr", "prcomp", "princomp", "qcc", "rlm",
+  "rma", "rmaMh", "rmaMv", "roc", "rq", "smoothSpline", "splineBasis", "stlm",
+  "structTS", "survfit", "survreg", "tobit",
+] as const;
+
 export type EmmeansFitKind = (typeof EMMEANS_FIT_KINDS)[number];
 export type EmmeansModelResultKind = (typeof EMMEANS_MODEL_RESULT_KINDS)[number];
+export type AppModelResultKind = (typeof APP_MODEL_RESULT_KINDS)[number];
 
 export interface AppModelResult {
   readonly id: string;
   readonly label: string;
-  readonly kind: EmmeansModelResultKind;
+  readonly kind: AppModelResultKind;
   readonly value: object;
 }
 
 export interface ModelResultRegistry {
   register(result: AppModelResult): void;
-  list(allowedKinds?: readonly EmmeansModelResultKind[]): readonly AppModelResult[];
+  list(allowedKinds?: readonly AppModelResultKind[]): readonly AppModelResult[];
+}
+
+/** Map exact public TypeScript result types to app-owned registry kinds. */
+export const MODEL_RESULT_KIND_BY_TYPE = {
+  LmResult: "lm",
+  LmFormulaResult: "lm",
+  AovStrataFit: "aov",
+  ArimaResult: "arima",
+  BetaregResult: "betareg",
+  PrcompResult: "prcomp",
+  BlandAltmanResult: "blandAltman",
+  GlmerResult: "glmer",
+  LmerResult: "lmer",
+  BtmResult: "btm",
+  ClmResult: "clm",
+  ClmmResult: "clmm",
+  RmaResult: "rma",
+  RmaMvResult: "rmaMv",
+  CoxmeResult: "coxme",
+  CoxphFormulaResult: "coxph",
+  CoxphResult: "coxph",
+  CumincResult: "cuminc",
+  CusumResult: "cusum",
+  NetmetaResult: "netmeta",
+  HclustFit: "hclust",
+  EwmaResult: "ewma",
+  EtsResult: "ets",
+  ForecastArimaResult: "forecastArima",
+  StlmResult: "stlm",
+  Free1wayResult: "free1way",
+  GeeResult: "gee",
+  GlmResult: "glm",
+  GlmnetScalarResult: "glmnet",
+  GlmnetMultinomialResult: "glmnet",
+  RmaMhResult: "rmaMh",
+  LdaFit: "lda",
+  LoglmResult: "loglm",
+  ManovaFit: "manova",
+  MleFit: "mle",
+  MultinomResult: "multinom",
+  NaiveBayesFit: "naiveBayes",
+  NetgraphInput: "netgraph",
+  NlsResult: "nls",
+  PolrResult: "polr",
+  PprResult: "ppr",
+  ArResult: "ar",
+  SplineBasis: "splineBasis",
+  CrrResult: "crr",
+  HoltWintersResult: "holtWinters",
+  LoessResult: "loess",
+  SmoothSplineResult: "smoothSpline",
+  PrincompResult: "princomp",
+  QccResult: "qcc",
+  RlmResult: "rlm",
+  RocResult: "roc",
+  RqResult: "rq",
+  SurvfitResult: "survfit",
+  SurvregResult: "survreg",
+  TobitResult: "tobit",
+  StructTSResult: "structTS",
+} as const satisfies Record<string, AppModelResultKind>;
+
+/**
+ * Return compatible registry kinds for a simple named result type or union.
+ * Broad or complex types (for example object or an array-of-fits overload)
+ * return undefined so the caller must provide an explicit consumer contract.
+ */
+export function modelResultKindsFromTypeText(typeText: string): readonly AppModelResultKind[] | undefined {
+  const names = typeText.split("|").map((part) => part.trim());
+  if (names.length === 0 || names.some((name) => !Object.hasOwn(MODEL_RESULT_KIND_BY_TYPE, name))) {
+    return undefined;
+  }
+  return [...new Set(names.map((name) =>
+    MODEL_RESULT_KIND_BY_TYPE[name as keyof typeof MODEL_RESULT_KIND_BY_TYPE]))];
 }
 
 export function createModelResultRegistry(): ModelResultRegistry {
@@ -63,7 +148,7 @@ export function createModelResultRegistry(): ModelResultRegistry {
       if (typeof result.label !== "string" || !result.label.trim()) {
         throw new Error("Model result label must not be empty.");
       }
-      if (!(EMMEANS_MODEL_RESULT_KINDS as readonly string[]).includes(result.kind)) {
+      if (!(APP_MODEL_RESULT_KINDS as readonly string[]).includes(result.kind)) {
         throw new Error("Unsupported model result kind: " + String(result.kind));
       }
       if (result.value === null || typeof result.value !== "object") {
