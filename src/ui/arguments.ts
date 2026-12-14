@@ -131,9 +131,19 @@ export function buildFunctionArguments(
 ): BuildArgumentsResult {
   const errors: UiInputError[] = [];
   const ordered: Array<{ position: number; present: boolean; value: unknown; rest: boolean }> = [];
-  const controls = new Map(definition.controls.map((control) => [control.path, control]));
+  for (const control of definition.controls) {
+    if (control.widget === "group" || !control.required ||
+        Object.hasOwn(control, "defaultValue") || hasPath(values, control.path)) continue;
+    if (control.path.includes(".")) {
+      errors.push({
+        path: control.path,
+        code: "required",
+        message: "A value is required for " + control.path + ".",
+      });
+    }
+  }
 
-  for (const parameter of definition.parameters) {
+  for (const parameter of [...definition.parameters].sort((a, b) => a.position - b.position)) {
     const directPresent = hasPath(values, parameter.name);
     let present = directPresent;
     let value = getPath(values, parameter.name);
