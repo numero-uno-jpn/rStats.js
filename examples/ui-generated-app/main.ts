@@ -79,6 +79,21 @@ function createValuePickerAdapter<T>(
   };
 }
 
+function createModelResultPickerAdapter<T>(
+  models: readonly { id: string; label: string; kind: string; value: T }[],
+  allowedKinds: readonly string[],
+  placeholderText: string,
+): UiWidgetAdapter {
+  return createValuePickerAdapter(
+    () => models.filter((model) => allowedKinds.includes(model.kind)).map((model) => ({
+      id: model.id,
+      label: model.label,
+      value: model.value,
+    })),
+    placeholderText,
+  );
+}
+
 function matrixAdapter(defaultMatrix: number[][], allowVector = false): UiWidgetAdapter {
   return ({ document: ownerDocument, control, value, disabled, onChange }) => {
     const textarea = ownerDocument.createElement("textarea");
@@ -237,7 +252,7 @@ async function main(): Promise<void> {
     ...predictDefinition.initialValues,
     newdata: predictionMatrix,
   };
-  const fittedModels: Array<{ label: string; value: PrincompResult }> = [];
+  const fittedModels: Array<{ id: string; label: string; kind: string; value: PrincompResult }> = [];
 
   const pcaAdapters: Record<string, UiWidgetAdapter> = {
     "matrix-picker": matrixAdapter(pcaMatrix),
@@ -248,12 +263,9 @@ async function main(): Promise<void> {
     "vector-or-matrix-input": matrixAdapter(predictionMatrix, true),
     "union-input": matrixAdapter(predictionMatrix, true),
     "numeric-vector-input": matrixAdapter(predictionMatrix, true),
-    "model-result-picker": createValuePickerAdapter(
-      () => fittedModels.map((model, index) => ({
-        id: String(index),
-        label: model.label,
-        value: model.value,
-      })),
+    "model-result-picker": createModelResultPickerAdapter(
+      fittedModels,
+      ["princomp"],
       "先に主成分分析を実行してください",
     ),
   };
@@ -291,7 +303,13 @@ async function main(): Promise<void> {
       return;
     }
     const fit = result.value;
-    fittedModels.push({ label: "PCA model " + (fittedModels.length + 1), value: fit });
+    const modelNumber = fittedModels.length + 1;
+    fittedModels.push({
+      id: "pca-" + modelNumber,
+      label: "PCA model " + modelNumber,
+      kind: "princomp",
+      value: fit,
+    });
     predictValues = { ...predictValues, fit };
     pcaResultOutput.textContent = JSON.stringify({
       standardDeviations: fit.sdev,
