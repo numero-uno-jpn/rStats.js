@@ -130,3 +130,6 @@ In the current generated inventory, 156 of the 166 model-result-picker controls 
 
 
 The sample also provides `createModelResultMultiPickerAdapter` for array-of-fits overloads. It filters candidates by the overload-specific allowlist, preserves the original fitted-object references, returns selections in registry order, and marks fewer than the required minimum (two by default) as invalid. It is covered by the adapter test suite; the `lmerAnova` / `glmerAnova` comparison forms have not yet been added to the visible demo.
+
+
+The visible lmerAnova example fits two nested LmerResult objects from the same data and feeds them through the multi-select adapter into the array overload. REML fits are refitted with ML by the function's default comparison behavior. The fits control uses the multi-select adapter; the optional names array remains an editable JSON array. The adapter does not emit onChange during initial rendering, avoiding recursive form renders.
