@@ -165,6 +165,102 @@ function publicClassMembers(symbol) {
   return members;
 }
 
+function publicTypeShape(symbol, declaration) {
+  if (!symbol || !declaration) return null;
+  let type;
+  try { type = checker.getDeclaredTypeOfSymbol(symbol); } catch { return null; }
+  const typeText = checker.typeToString(type, declaration, ts.TypeFormatFlags.NoTruncation);
+  const unionTypes = (type.flags & ts.TypeFlags.Union) !== 0 ? type.types : [];
+  const intersectionTypes = (type.flags & ts.TypeFlags.Intersection) !== 0 ? type.types : [];
+  const tuple = checker.isTupleType(type);
+  const array = checker.isArrayType(type);
+  const properties = [];
+  if (!array && !tuple && (type.flags & ts.TypeFlags.Object) !== 0) {
+    for (const property of checker.getPropertiesOfType(type)) {
+      const propertyDeclaration = property.valueDeclaration ?? property.declarations?.[0];
+      if (!propertyDeclaration) continue;
+      const source = relativePath(propertyDeclaration.getSourceFile().fileName);
+      if (!source.startsWith("src/")) continue;
+      const propertyType = checker.getTypeOfSymbolAtLocation(property, propertyDeclaration);
+      properties.push({
+        name: property.getName(),
+        optional: (property.flags & ts.SymbolFlags.Optional) !== 0,
+        readonly: (property.declarations ?? []).some((item) =>
+          item.modifiers?.some((modifier) => modifier.kind === ts.SyntaxKind.ReadonlyKeyword),
+        ),
+        type: checker.typeToString(propertyType, propertyDeclaration, ts.TypeFormatFlags.NoTruncation),
+      });
+    }
+  }
+  const indexSignatures = checker.getIndexInfosOfType(type).map((info) => ({
+    keyType: checker.typeToString(info.keyType, declaration, ts.TypeFormatFlags.NoTruncation),
+    valueType: checker.typeToString(info.type, declaration, ts.TypeFormatFlags.NoTruncation),
+    readonly: info.isReadonly,
+  }));
+  const typeArguments = (array || tuple) ? checker.getTypeArguments(type).map((item) =>
+    checker.typeToString(item, declaration, ts.TypeFormatFlags.NoTruncation),
+  ) : [];
+  return {
+    text: typeText,
+    unionVariants: unionTypes.map((item) => checker.typeToString(item, declaration, ts.TypeFormatFlags.NoTruncation)),
+    intersectionMembers: intersectionTypes.map((item) => checker.typeToString(item, declaration, ts.TypeFormatFlags.NoTruncation)),
+    array,
+    tuple,
+    typeArguments,
+    properties,
+    indexSignatures,
+    callSignatures: type.getCallSignatures().map((signature) =>
+      checker.signatureToString(signature, declaration, ts.TypeFormatFlags.NoTruncation),
+    ),
+    constructSignatures: type.getConstructSignatures().map((signature) =>
+      checker.signatureToString(signature, declaration, ts.TypeFormatFlags.NoTruncation),
+    ),
+  };
+}
+function symbolKeyForType(type) {
+  for (const symbol of [type?.aliasSymbol, type?.getSymbol?.()]) {
+    if (!symbol) continue;
+    for (const declaration of symbol.declarations ?? []) {
+      const info = getDeclarationInfo(declaration);
+      const key = `${info.source}#${info.name ?? symbol.getName()}`;
+      if (exportedTypeKeys.has(key)) return key;
+    }
+  }
+  return null;
+}
+function collectPublicTypeReferences(type, destination, visited = new Set(), depth = 0) {
+  if (!type || depth > 12 || visited.has(type)) return;
+  visited.add(type);
+  const key = symbolKeyForType(type);
+  if (key) destination.add(key);
+  if ((type.flags & ts.TypeFlags.Union) !== 0 || (type.flags & ts.TypeFlags.Intersection) !== 0) {
+    for (const member of type.types) collectPublicTypeReferences(member, destination, visited, depth + 1);
+  }
+  for (const argument of type.aliasTypeArguments ?? []) {
+    collectPublicTypeReferences(argument, destination, visited, depth + 1);
+  }
+  if (checker.isArrayType(type) || checker.isTupleType(type)) {
+    for (const argument of checker.getTypeArguments(type)) {
+      collectPublicTypeReferences(argument, destination, visited, depth + 1);
+    }
+  } else if ((type.flags & ts.TypeFlags.Object) !== 0) {
+    for (const property of checker.getPropertiesOfType(type)) {
+      const declaration = property.valueDeclaration ?? property.declarations?.[0];
+      if (!declaration || !relativePath(declaration.getSourceFile().fileName).startsWith("src/")) continue;
+      collectPublicTypeReferences(checker.getTypeOfSymbolAtLocation(property, declaration), destination, visited, depth + 1);
+    }
+  }
+  for (const signature of [...type.getCallSignatures(), ...type.getConstructSignatures()]) {
+    for (const parameter of signature.getParameters()) {
+      const declaration = parameter.valueDeclaration ?? parameter.declarations?.[0];
+      if (declaration) collectPublicTypeReferences(checker.getTypeOfSymbolAtLocation(parameter, declaration), destination, visited, depth + 1);
+    }
+    collectPublicTypeReferences(signature.getReturnType(), destination, visited, depth + 1);
+  }
+  for (const info of checker.getIndexInfosOfType(type)) {
+    collectPublicTypeReferences(info.type, destination, visited, depth + 1);
+  }
+}
 const exports = [];
 for (const entry of entryPoints) {
   const sourcePath = resolve(root, entry.sourcePath);
@@ -238,8 +334,32 @@ for (const entry of entryPoints) {
       overloads: callSignatures,
       constructors: constructSignatures,
       members: kind === "class" ? publicClassMembers(resolved) : [],
+      typeShape: typeExport ? publicTypeShape(resolved, declaration) : null,
+      _resolvedSymbol: resolved,
     });
   }
+}
+const exportedTypeKeys = new Set(exports.filter((item) => item.typeExport && item.symbolKey).map((item) => item.symbolKey));
+for (const item of exports) {
+  const referenced = new Set();
+  const symbol = item._resolvedSymbol;
+  const declaration = symbol?.valueDeclaration ?? symbol?.declarations?.[0];
+  if (item.kind === "function" && declaration) {
+    const type = checker.getTypeOfSymbolAtLocation(symbol, declaration);
+    for (const signature of type.getCallSignatures()) {
+      for (const parameter of signature.getParameters()) {
+        const parameterDeclaration = parameter.valueDeclaration ?? parameter.declarations?.[0];
+        if (parameterDeclaration) {
+          collectPublicTypeReferences(checker.getTypeOfSymbolAtLocation(parameter, parameterDeclaration), referenced);
+        }
+      }
+      collectPublicTypeReferences(signature.getReturnType(), referenced);
+    }
+  } else if (item.typeExport && declaration) {
+    try { collectPublicTypeReferences(checker.getDeclaredTypeOfSymbol(symbol), referenced); } catch {}
+  }
+  item.referencedTypes = [...referenced].filter((key) => key !== item.symbolKey).sort();
+  delete item._resolvedSymbol;
 }
 exports.sort((a, b) => a.subpath.localeCompare(b.subpath) || a.exportName.localeCompare(b.exportName));
 const inventory = {
