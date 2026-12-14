@@ -1372,3 +1372,10 @@ common-types registry は153型（scalar 7、vector 10、table 1、formula 1、r
 - export coverage の照合は implementation source + symbol に加え公開 export 名も一致させ、同一実装を指す別名 export を暗黙に covered としないよう修正した。
 - non-function export も未契約 gap として coverage command の失敗条件に含めた。
 - 修正後の workflow run 49205552772 は queued。実行結果は未確認。
+
+
+### A.119 — TypeScript 7 / Compiler API の正式な互換構成
+- CI ログで TypeScript 7.0.2 の package が `version` と `versionMajorMinor` だけを公開し、従来の `ScriptTarget` / `createProgram` 等を提供しないことを確認した。これは偶発的な import 形式の問題ではなく、TypeScript 7.0 が安定 Compiler API を同梱しない仕様による。
+- Microsoft の公式移行案内に従い、開発依存に `@typescript/typescript6@^6.0.2` を追加。package-lock に互換パッケージと TypeScript 6.0.3 alias dependency を固定した。
+- `build-api-inventory.mjs`、`check-exports.mjs`、旧 `report-coverage.mjs` は TypeScript 6 compatibility API を参照するよう変更した。TypeScript 7 CLI は既存 build/typecheck 用に維持する。
+- 変更後の workflow run 49205723619 は進行中。npm ci と inventory 実行結果はまだ確認していない。
