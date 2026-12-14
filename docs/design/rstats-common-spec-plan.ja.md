@@ -1544,3 +1544,10 @@ common-types registry は153型（scalar 7、vector 10、table 1、formula 1、r
 - run 49211851694 で bootstrap validation（86 specs）、Ajv catalog / common-types / all function schemas、Ajv mutation probes、TypeScript Compiler API checks、expression syntax checks が成功。
 - Compiler API: 86関数 / 18 public entry points、引数・options・object result fields 照合成功。64 shape checks は statically unexpressible として未確認。
 - Fisher / Chi-square の両契約は overload・option・result shape の照合を通過。Workflow 全体の失敗は coverage gap gate のみ（837 distinct functions が未収録）。
+
+
+### A.148 — KS / Wilcoxon test 仕様の追加
+- `ksTest`: one-sample CDF / two-sample / formula overload、exact p-value thresholds、ties warnings、result exact flag を記述。
+- `wilcoxTest`: one-sample / paired signed-rank / two-sample rank-sum / formula overload、exact conditional procedures、Pratt handling、continuity / Edgeworth correction、Hodges-Lehmann estimate / CI を記述。
+- 9 common types を追加し、registry は188から197型。Catalog は86から88 draft（hypothesis 9 / distributions 60 / descriptive 18 / GLM 1）。
+- 次の workflow で schema / overload / result shape を検証する。
