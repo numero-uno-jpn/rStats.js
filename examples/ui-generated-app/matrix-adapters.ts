@@ -57,7 +57,7 @@ export const ANALYSIS_MATRIX_CONTROL_PATHS = {
   glm: ["x"],
   mahalanobis: ["cov"],
   mauchlyTest: ["y"],
-  mvrnorm: ["sigma"],
+  mvrnorm: ["Sigma"],
   promax: ["x"],
   rWishart: ["sigma"],
   princomp: ["x"],
