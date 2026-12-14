@@ -75,7 +75,8 @@ export const stringPairRecordAdapter: UiWidgetAdapter = createRecordAdapter((sou
 export function namesTransformAdapter(
   callbacks: Readonly<Record<string, (part: string) => PivotValue>>,
 ): UiWidgetAdapter {
-  const callbackIds = new Map(Object.entries(callbacks).map(([id, callback]) => [callback, id]));
+  const callbackIds = new Map<(part: string) => PivotValue, string>();
+  for (const [id, callback] of Object.entries(callbacks)) callbackIds.set(callback, id);
   return createRecordAdapter((source) => {
     const record = parseJsonRecord(source);
     const resolved: Record<string, (part: string) => PivotValue> = {};
@@ -129,7 +130,8 @@ export const namedMatrixRecordAdapter: UiWidgetAdapter = createRecordAdapter((so
 export function timeOperationRegistryAdapter(
   operations: Readonly<Record<string, unknown>>,
 ): UiWidgetAdapter {
-  const operationIds = new Map(Object.entries(operations).map(([id, operation]) => [operation, id]));
+  const operationIds = new Map<unknown, string>();
+  for (const [id, operation] of Object.entries(operations)) operationIds.set(operation, id);
   return createRecordAdapter((source) => {
     const record = parseJsonRecord(source);
     const resolved: Record<string, unknown> = {};
