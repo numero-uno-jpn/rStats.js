@@ -680,3 +680,4 @@ No changes were made to `main`; no merge or pull request was created. Stop point
 - エラーメッセージは実装の日本語診断文と照合して assertion を修正。テストは記述のみで未実行。
 - commits: `cc3b748` matrix boundary tests、`60db0b9` diagnostic assertion correction。
 - これにより sample adapter の境界契約は model registry / record registry / matrix factory の三領域でテストコード化された。
+- README の regression coverage 記述を更新し、model / record / matrix adapter の境界テスト範囲を明示。commit `8c183ff`。
