@@ -381,7 +381,7 @@ describe("framework-neutral UI metadata", () => {
     const definition = resolveUiDefinition(manifest, "glm", "matrix");
     const x = [1, 2, 3, 4, 5, 6];
     const y = [0, 0, 1, 0, 1, 1];
-    const family = { family: "binomial", link: "probit" };
+    const family = { family: "binomial", link: "probit" } as const;
     const result = invokeUiFunction(glm, definition, { x, y, "options.family": family });
     expect(result.ok).toBe(true);
     if (result.ok) expect(result.value).toEqual(glm(x, y, { family }));
