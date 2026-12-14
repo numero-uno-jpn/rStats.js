@@ -637,3 +637,5 @@ No changes were made to `main`; no merge or pull request was created. Stop point
 - 選択肢 metadata の安全性を追加。resolver は choice value の重複、scalar 以外の値、`acceptedValues` / `options` との集合不一致を拒否する。対応する unit test と metadata format guide を更新。
 
 - DOM Renderer は選択中 choice の help を select の直下にも表示し、`aria-describedby` に追加。option title だけに依存せず、略語の意味を選択後も読み取れるようにした。
+
+- ICU 対応の安全性を修正。標準 formatter は単純な `{name}` だけを置換し、plural/select 構文を壊さない。ICU 形式はアプリから注入された formatter に委譲する test を追加。
