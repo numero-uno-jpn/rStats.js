@@ -50,10 +50,21 @@ function classifyUiRole(areas) {
   return "unclassified";
 }
 
-function suggestedWidget(shape) {
+function isColumnRecordValue(value) {
+  if (!value) return false;
+  if (value.kind === "array") return true;
+  return value.kind === "union" && value.variants?.length > 0 &&
+    value.variants.every((variant) => variant.kind === "array");
+}
+function suggestedWidget(shape, path = "") {
   if (!shape) return "unknown";
   const preset = shape.alias ? presetByAlias[shape.alias] : null;
   if (preset?.widget) return preset.widget;
+  if (shape.kind === "record") {
+    if (/(^|\\.)(data|covariates)$/.test(path) && isColumnRecordValue(shape.value)) return "data-frame-picker";
+    return "record-input";
+  }
+  if (shape.kind === "other" && /(^|\\.)(fit|object)$/.test(path)) return "model-result-picker";
   if (Array.isArray(shape.acceptedValues) && shape.acceptedValues.length > 0) return "select";
   switch (shape.kind) {
     case "number": return "number-input";
@@ -70,28 +81,28 @@ function suggestedWidget(shape) {
     default: return "unknown";
   }
 }
-function normalizeShape(shape) {
+function normalizeShape(shape, path = "") {
   if (!shape || typeof shape !== "object") return { kind: "unknown", text: "unknown" };
   const preset = shape.alias ? presetByAlias[shape.alias] : null;
   const result = {
     ...shape,
     ...(preset ? { preset: { commonType: preset.commonType, widget: preset.widget } } : {}),
-    suggestedWidget: suggestedWidget(shape),
+    suggestedWidget: suggestedWidget(shape, path),
   };
-  if (Array.isArray(shape.variants)) result.variants = shape.variants.map(normalizeShape);
-  if (Array.isArray(shape.members)) result.members = shape.members.map(normalizeShape);
-  if (Array.isArray(shape.elements)) result.elements = shape.elements.map(normalizeShape);
-  if (shape.element) result.element = normalizeShape(shape.element);
+  if (Array.isArray(shape.variants)) result.variants = shape.variants.map((item) => normalizeShape(item, path));
+  if (Array.isArray(shape.members)) result.members = shape.members.map((item) => normalizeShape(item, path));
+  if (Array.isArray(shape.elements)) result.elements = shape.elements.map((item, index) => normalizeShape(item, path + "[" + index + "]"));
+  if (shape.element) result.element = normalizeShape(shape.element, path + "[]");
   if (Array.isArray(shape.properties)) {
     result.properties = shape.properties.map((property) => ({
       ...property,
-      type: normalizeShape(property.type),
+      type: normalizeShape(property.type, path ? path + "." + property.name : property.name),
     }));
   }
   if (Array.isArray(shape.indexSignatures)) {
     result.indexSignatures = shape.indexSignatures.map((entry) => ({
       ...entry,
-      value: normalizeShape(entry.value),
+      value: normalizeShape(entry.value, path + "[*]"),
     }));
   }
   return result;
@@ -128,7 +139,7 @@ function flattenControls(parameters, contractArguments, hints) {
     const hint = hints.find((item) => item.argument === path) ?? null;
     const properties = Array.isArray(shape?.properties) ? shape.properties : [];
     const expandable = expandObject && shape?.kind === "object" && properties.length > 0;
-    const widget = hint?.widget ?? (expandable ? "group" : suggestedWidget(shape));
+    const widget = hint?.widget ?? (expandable ? "group" : suggestedWidget(shape, path));
     const hasStaticDefault = staticDefault !== undefined;
     const hasContractDefault = Boolean(descriptor && Object.hasOwn(descriptor, "default"));
     const hasDocumentedDefault = documentedDefault !== undefined;
