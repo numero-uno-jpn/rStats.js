@@ -584,3 +584,6 @@ No changes were made to `main`; no merge or pull request was created. Stop point
 
 
 - record adapter の callback / operation reverse registry を明示的な Map 型と逐次登録に変更し、型推論に依存しないようにした。これは静的ソースレビューに基づく堅牢化で、compile は未実施。
+
+
+- `createRecordInputAdapters(functionName, registries)` を追加し、8用途の record-input から関数名で adapter map を取得できるようにした。pivotLonger / tmerge は必要な app-side callback / operation registry がなければ明示エラーとし、未登録処理を推測で生成しない。
