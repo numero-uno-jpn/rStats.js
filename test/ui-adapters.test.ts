@@ -320,7 +320,7 @@ describe("sample UI registry adapter serialization keys", () => {
     })["record-input"]!;
     const value = Object.create(null) as Record<string, typeof callback>;
     value["__proto__"] = callback;
-    expect(renderInitialValue(adapter, value)).toBe('{"__proto__":"identity"}');
+    expect(renderInitialValue(adapter, value)).toBe('{\n  "__proto__": "identity"\n}');
   });
 
   it("serializes __proto__ as an ordinary time-operation-map key", () => {
@@ -332,7 +332,7 @@ describe("sample UI registry adapter serialization keys", () => {
     })["record-input"]!;
     const value = Object.create(null) as Record<string, unknown>;
     value["__proto__"] = operation;
-    expect(renderInitialValue(adapter, value)).toBe('{"__proto__":"identity"}');
+    expect(renderInitialValue(adapter, value)).toBe('{\n  "__proto__": "identity"\n}');
   });
 });
 
