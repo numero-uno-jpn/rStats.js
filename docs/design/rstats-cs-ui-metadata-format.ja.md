@@ -55,9 +55,10 @@ control には widget、label、help、required、order、default、acceptedValu
 1. **既存 interface control hint**: widget、label、help、group、order、条件などの明示的な UI 情報。
 2. **既存 function contract**: default、acceptedValues、required、option 説明などの契約情報。
 3. **共通 UI preset**: `ui-presets.json` に登録された共有型 alias と widget の対応。
-4. **TypeScript 構造情報**: primitive、array、tuple、object、union などから得られる一般的な widget 候補。
+4. **TSDoc の default 記述**: 明示された単純な literal default を解析し、出所を `typescript-doc` として保持する。
+5. **TypeScript 構造情報**: primitive、array、tuple、object、union などから得られる一般的な widget 候補。
 
-上位情報が下位情報を補完するが、TypeScript 由来の型・引数構造を黙って変更しない。矛盾がある場合は、後続の resolver / validator で診断対象にする。
+default の優先順位は、静的に評価できる TypeScript initializer、既存 contract default、TSDoc から抽出した literal default の順とする。TSDoc の式形式 default は `defaultExpression` として保持し、実行・評価せず初期値には使わない。上位情報が下位情報を補完するが、TypeScript 由来の型・引数構造を黙って変更しない。矛盾がある場合は、後続の resolver / validator で診断対象にする。
 
 ## Widget 候補と意味上の制限
 
