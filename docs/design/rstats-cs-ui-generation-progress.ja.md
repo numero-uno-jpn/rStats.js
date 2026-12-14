@@ -555,3 +555,19 @@ No changes were made to `main`; no merge or pull request was created. Stop point
 - emmeans が受け入れる全 model kind の registry 登録、record-input の専用8件、analysis matrix controls の残り関数への実例拡張、意味が確定できる control help の追加。
 
 上記の実行確認は、作業計画の「このセッションでは実行検証しない」という指示に従って未実施。未実行のテスト・smoke assertion を成功扱いにしていない。main への統合および PR 作成は行っていない。
+
+
+## Adapter follow-up pass 2 — 2026-12-15
+
+- emmeans の app-side model registry を `examples/ui-generated-app/model-registry.ts` に分離。lm / aov / glm / manova / lmer / glmer / clm / clmm / polr / coxph / coxme と、emmprep / emmGrid の result kind を明示し、consumer が許可する kind で候補を絞る。registry は fit object の同一参照を保持し、clone / JSON 化しない。sample の lmer → emmeans をこの registry に接続。
+- record-input の専用 adapter を `examples/ui-generated-app/record-adapters.ts` に追加。aggregate.by の grouping map、distSummary.params / mediate.covariates / nls.start の数値 map、btm.contestCovariates の文字列ペア map、pivotLonger.namesTransform の callback registry、rmaMv.R の named matrix map、tmerge.ops の operation registry を分離。callback / operation は JSON の ID からアプリ側の元 object に解決し、登録されていない ID は拒否する。既存 argument builder による最終 shape 検査は維持。
+- matrix input adapter を `examples/ui-generated-app/matrix-adapters.ts` に分離し、analysis role の10関数（cov2cor / covWt / glm / mahalanobis / mauchlyTest / mvrnorm / promax / rWishart / princomp / varimax）で再利用できる control path 一覧を追加。sample では princomp / varimax の実例を維持。
+- tTest の option contract に、alternative / mu / paired / varEqual / confLevel / naAction の説明を追加。TypeScript API の意味が確認できる範囲だけを記述し、統計的制約や runtime behavior は変更していない。
+- README と UI generation guide を更新し、registry / record adapter / matrix adapter の責務と制限を説明。
+- 変更は example / docs / rStats-CS metadata の additive update。runtime 計算コード、既存 API、package exports は変更していない。
+
+### 未実施・保留
+
+- 最新 manifest / gap report の再生成と件数差分の確定。metadata generation / schema validation を伴うため、実行検証を省略する現在の作業制約の下では実施していない。
+- TypeScript compile、Vitest、schema validation、CI、browser interaction は未実施。今回追加したコード・test・generator assertion を成功扱いにしない。
+- matrix adapter の10関数全てに対する画面実例と、各 consumer ごとの emmeans family registry の完全な invocation 実例は未完了。registry と共通 adapter の契約を追加した段階であり、全対象関数の動作確認ではない。
