@@ -59,8 +59,13 @@ NAN_OPTIONS と briefs/debug/nan-handled.json)。契約の監査の性質 option
 - R への報告 R077 (smooth の 3 つの値の kind "3") と R078 (cpgram の点の数) は、外部の読み手 (ChatGPT) の裏取りの後に文面と
   R 4.6.2 の再現まで (differences/reports/R077.md・R078.md)。**送るのはユーザー** (下の「ユーザーがすること」)。
 
-**次の版は未定**。候補: 位置の引数の NaN (1.44.4 の位置の null と同じ形、scripts/positional-null-sweep.mjs で洗い出せる)、
-predict.naiveBayes などの範囲の外の小さな端。1.44.2・1.44.3 の記録は
+**次の版 1.44.6 = 位置の引数の NaN の点検** (ユーザーの決定 2026-12-15)。1.44.4 の位置の null と同じやり方:
+`RSTATS_TS5=~/.claude/jobs/e76da9c2/tmp/ts5 node scripts/positional-null-sweep.mjs` (TypeScript 5 の置き場所。消えていたら
+npm で typescript@5 を一時のフォルダに入れる) で省略できる位置の引数 (1.44.4 で 17 個) を出し、NaN と省略を比べる
+(1.44.4 の tmp の posnull-call.mts と同じ形)。1.44.4 で分かっていること: psigamma の deriv・qbirthday の prob は NaN で NaN
+(R の NA と同じ)、predictAr・predictArima の nAhead は NaN もエラー済み。黙って既定値になる所は、選択肢と同じ文でエラーに。
+範囲の外として挙げていた naiveBayesPredict の eps・threshold の NaN は 1.44.5 で片付いた。
+**「完成」の条件は 1.44.6 の後にユーザーが決める**。1.44.2・1.44.3 の記録は
 briefs/handoff/HANDOFF-1.44.2-1.44.3.md に移した。
 
 ## ユーザーがすること (待ち)
