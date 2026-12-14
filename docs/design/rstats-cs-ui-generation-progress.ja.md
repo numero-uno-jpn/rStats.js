@@ -190,6 +190,15 @@ UI metadata manifest に、関数、overload、parameter、再帰型構造、con
 
 
 
+
+## 2026-12-14 — formula overload end-to-end coverage
+
+- `test/ui.test.ts` の manifest fixture に `tTest(formula, data, options?)` overload を追加。DataFrame の record / column array shape と data-frame-picker adapter requirement を表現した。
+- 追加テストでは overload ID `formula` を明示して UI definition を解決し、formula・DataFrame・nested options を組み立てて既存 `tTest` formula overload を呼び出し、直接呼び出しと結果を照合する。
+- これにより、samples overload だけでなく formula/data-frame overload でも、同じ resolver / argument builder / invocation path を使うテストケースを用意した。
+- テストは追加したが、このセッションでは Vitest を実行していない。
+- commit: `c2e0fba`.
+
 ## 2026-12-14 — UI metadata gap report / CI artifact
 
 - metadata summary に fallback label、help 未記載、TypeScript 構造情報だけに依存する control の件数を追加。既存の unknown widget / adapter-required / default conflict と併せて UI 情報不足を定量化する。
