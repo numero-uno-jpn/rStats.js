@@ -1,0 +1,373 @@
+{
+  "formatVersion": "0.1.0",
+  "function": {
+    "id": "rstats.hypothesis.chisq-test",
+    "name": "chisqTest",
+    "area": "hypothesis-tests"
+  },
+  "contract": {
+    "overloads": [
+      {
+        "id": "counts",
+        "description": "Goodness-of-fit test from counts or independence test from a contingency table.",
+        "arguments": [
+          {
+            "id": "x",
+            "position": 1,
+            "type": "numeric-vector-or-matrix",
+            "required": true,
+            "description": "Non-negative finite counts as a vector or rectangular matrix."
+          },
+          {
+            "id": "options",
+            "position": 2,
+            "type": "chisq-test-options",
+            "required": false,
+            "default": {},
+            "description": "Expected probabilities, continuity correction, simulation, and N-1 options.",
+            "options": [
+              {
+                "id": "correct",
+                "type": "boolean",
+                "required": false,
+                "default": true,
+                "description": "Apply Yates continuity correction to 2 x 2 tables only."
+              },
+              {
+                "id": "p",
+                "type": "numeric-vector",
+                "required": false,
+                "description": "Expected probabilities for goodness-of-fit; defaults to equal probabilities and is ignored for contingency tables."
+              },
+              {
+                "id": "rescaleP",
+                "type": "boolean",
+                "required": false,
+                "default": false,
+                "description": "Rescale p to sum to one instead of requiring an exact sum of one."
+              },
+              {
+                "id": "simulatePValue",
+                "type": "boolean",
+                "required": false,
+                "default": false,
+                "description": "Compute Monte Carlo p-value."
+              },
+              {
+                "id": "B",
+                "type": "number",
+                "required": false,
+                "default": 2000,
+                "description": "Number of Monte Carlo replicates."
+              },
+              {
+                "id": "nMinus1",
+                "type": "boolean",
+                "required": false,
+                "default": false,
+                "description": "Use Campbell's N-1 chi-squared statistic for contingency tables."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "factors",
+        "description": "Independence test from two factor vectors.",
+        "resultType": "chisq-test-factors-result",
+        "arguments": [
+          {
+            "id": "x",
+            "position": 1,
+            "type": "factor-vector",
+            "required": true,
+            "description": "First factor vector; missing labels are dropped pairwise."
+          },
+          {
+            "id": "y",
+            "position": 2,
+            "type": "factor-vector",
+            "required": true,
+            "description": "Second factor vector; must have the same length as x."
+          },
+          {
+            "id": "options",
+            "position": 3,
+            "type": "chisq-test-options",
+            "required": false,
+            "default": {},
+            "description": "Simulation options and other chi-squared test options.",
+            "options": [
+              {
+                "id": "correct",
+                "type": "boolean",
+                "required": false,
+                "default": true,
+                "description": "Apply Yates continuity correction to 2 x 2 tables only."
+              },
+              {
+                "id": "p",
+                "type": "numeric-vector",
+                "required": false,
+                "description": "Ignored for contingency tables."
+              },
+              {
+                "id": "rescaleP",
+                "type": "boolean",
+                "required": false,
+                "default": false,
+                "description": "Rescale p to sum to one."
+              },
+              {
+                "id": "simulatePValue",
+                "type": "boolean",
+                "required": false,
+                "default": false,
+                "description": "Compute Monte Carlo p-value."
+              },
+              {
+                "id": "B",
+                "type": "number",
+                "required": false,
+                "default": 2000,
+                "description": "Number of Monte Carlo replicates."
+              },
+              {
+                "id": "nMinus1",
+                "type": "boolean",
+                "required": false,
+                "default": false,
+                "description": "Use Campbell's N-1 chi-squared statistic."
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "semantics": {
+    "summary": "Performs Pearson's chi-squared goodness-of-fit or independence test.",
+    "details": [
+      "For a count vector, tests goodness of fit to options.p; when p is omitted, equal expected probabilities are used. For a contingency matrix, tests independence using expected counts from the row and column margins. A matrix with one row or one column is treated as goodness of fit.",
+      "The Pearson statistic is the sum over cells of (observed − expected)² / expected. Degrees of freedom are the number of categories minus one for goodness of fit, and (rows − 1)(columns − 1) for a contingency table.",
+      "Yates' continuity correction defaults to true but applies only to 2 x 2 contingency tables. The amount subtracted is min(0.5, min |O − E|) across cells.",
+      "With simulatePValue true, the p-value is estimated from B simulated samples or contingency tables using the package random stream. B defaults to 2000.",
+      "nMinus1 true selects Campbell's N−1 statistic, equal to the uncorrected Pearson statistic multiplied by (N−1)/N. It applies only to contingency tables and is not an R option.",
+      "ftResiduals contains Freeman-Tukey deviates and is not part of R's chisq.test result.",
+      "For two factor vectors, complete pairs form a contingency table. Missing pairs are dropped and factor levels are sorted by Unicode code point.",
+      "Expected counts below 5 generate the chi-squared approximation warning unless the p-value is simulated. A simulated test with zero row or column margins returns the ordinary test and a warning."
+    ],
+    "statisticalNotes": [
+      "Fractional counts are accepted; unlike Fisher's exact test, chisqTest does not round counts to integers.",
+      "Counts must be finite and non-negative. The implementation uses extended-precision accumulation for totals.",
+      "nMinus1 is an additional statistic, not the default Pearson chi-squared test."
+    ]
+  },
+  "result": {
+    "type": "chisq-test-result",
+    "fields": [
+      {
+        "id": "method",
+        "type": "string",
+        "required": true,
+        "description": "Test method."
+      },
+      {
+        "id": "statistic",
+        "type": "number",
+        "required": true,
+        "description": "Observed chi-squared statistic."
+      },
+      {
+        "id": "statisticName",
+        "type": "string",
+        "required": true,
+        "description": "Statistic label, X-squared."
+      },
+      {
+        "id": "parameter",
+        "type": "number",
+        "required": true,
+        "description": "Degrees of freedom."
+      },
+      {
+        "id": "parameterName",
+        "type": "string",
+        "required": true,
+        "description": "Parameter label, df."
+      },
+      {
+        "id": "pValue",
+        "type": "number",
+        "required": true,
+        "description": "P-value."
+      },
+      {
+        "id": "observed",
+        "type": "numeric-vector-or-matrix",
+        "required": true,
+        "description": "Observed counts."
+      },
+      {
+        "id": "expected",
+        "type": "numeric-vector-or-matrix",
+        "required": true,
+        "description": "Expected counts."
+      },
+      {
+        "id": "residuals",
+        "type": "numeric-vector-or-matrix",
+        "required": true,
+        "description": "Pearson residuals."
+      },
+      {
+        "id": "stdres",
+        "type": "numeric-vector-or-matrix",
+        "required": true,
+        "description": "Standardized residuals."
+      },
+      {
+        "id": "ftResiduals",
+        "type": "numeric-vector-or-matrix",
+        "required": true,
+        "description": "Freeman-Tukey deviates."
+      },
+      {
+        "id": "warnings",
+        "type": "string-vector",
+        "required": true,
+        "description": "Warnings generated by the test."
+      }
+    ]
+  },
+  "errors": {
+    "conditions": [
+      {
+        "when": "a count is negative or non-finite",
+        "message": "A RangeError is raised.",
+        "kind": "RangeError"
+      },
+      {
+        "when": "a matrix is not rectangular or has invalid dimensions",
+        "message": "A TypeError or RangeError is raised.",
+        "kind": "Error"
+      },
+      {
+        "when": "x and y factor vectors have different lengths",
+        "message": "A length-mismatch error is raised.",
+        "kind": "Error"
+      },
+      {
+        "when": "p has an invalid length, negative/non-finite values, or does not sum to one while rescaleP is false",
+        "message": "A RangeError is raised.",
+        "kind": "RangeError"
+      },
+      {
+        "when": "B is not a positive integer when simulatePValue is true",
+        "message": "A RangeError is raised.",
+        "kind": "RangeError"
+      },
+      {
+        "when": "nMinus1 is used for goodness-of-fit, with simulatePValue, or with correct explicitly true",
+        "message": "A RangeError is raised.",
+        "kind": "RangeError"
+      },
+      {
+        "when": "options contains an unknown key",
+        "message": "An unknown-option TypeError is raised.",
+        "kind": "TypeError"
+      }
+    ],
+    "warnings": [
+      {
+        "when": "an expected count is below 5 and the p-value is not simulated",
+        "message": "Chi-squared approximation may be incorrect."
+      },
+      {
+        "when": "simulatePValue is requested for a table with a zero row or column margin",
+        "message": "A warning states that a simulated p-value cannot be computed with zero marginals; the ordinary test is returned."
+      }
+    ]
+  },
+  "interface": {
+    "controls": [
+      {
+        "argument": "x",
+        "widget": "numeric-vector-or-matrix-input",
+        "label": "Counts or contingency table",
+        "order": 1
+      },
+      {
+        "argument": "x",
+        "widget": "factor-vector-input",
+        "label": "First factor",
+        "group": "factor-overload",
+        "order": 2
+      },
+      {
+        "argument": "y",
+        "widget": "factor-vector-input",
+        "label": "Second factor",
+        "group": "factor-overload",
+        "order": 3
+      },
+      {
+        "argument": "options.correct",
+        "widget": "checkbox",
+        "label": "Yates correction",
+        "order": 4
+      },
+      {
+        "argument": "options.p",
+        "widget": "numeric-vector-input",
+        "label": "Expected probabilities",
+        "group": "goodness-of-fit",
+        "order": 5
+      },
+      {
+        "argument": "options.rescaleP",
+        "widget": "checkbox",
+        "label": "Rescale probabilities",
+        "group": "goodness-of-fit",
+        "order": 6
+      },
+      {
+        "argument": "options.simulatePValue",
+        "widget": "checkbox",
+        "label": "Monte Carlo p-value",
+        "order": 7
+      },
+      {
+        "argument": "options.B",
+        "widget": "number-input",
+        "label": "Replicates",
+        "order": 8
+      },
+      {
+        "argument": "options.nMinus1",
+        "widget": "checkbox",
+        "label": "N-1 statistic",
+        "order": 9
+      }
+    ]
+  },
+  "implementations": {
+    "typescript": {
+      "status": "implemented",
+      "symbol": "chisqTest",
+      "source": "src/htest/chisqTest.ts"
+    }
+  },
+  "verification": {
+    "tests": [
+      "test/chisq.test.ts"
+    ],
+    "fixtures": [
+      "test/fixtures/chisqTest.json",
+      "test/fixtures/chisqTestFactors.json",
+      "test/fixtures/chisqTestN1.json",
+      "test/fixtures/chisqTestSim.json"
+    ],
+    "oracle": []
+  }
+}
