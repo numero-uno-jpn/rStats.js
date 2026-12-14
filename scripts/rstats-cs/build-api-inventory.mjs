@@ -258,6 +258,9 @@ function uiTypeShape(type, location, depth = 0, ancestors = new Set()) {
   if (flags & ts.TypeFlags.Any) return { ...base, kind: "any" };
   if (flags & ts.TypeFlags.Unknown) return { ...base, kind: "unknown" };
   if (flags & ts.TypeFlags.Never) return { ...base, kind: "never" };
+  if (flags & ts.TypeFlags.StringLiteral) return { ...base, kind: "string", literalValue: type.value };
+  if (flags & ts.TypeFlags.NumberLiteral) return { ...base, kind: "number", literalValue: type.value };
+  if (flags & ts.TypeFlags.BooleanLiteral) return { ...base, kind: "boolean", literalValue: type.intrinsicName === "true" };
   if (flags & ts.TypeFlags.StringLike) return { ...base, kind: "string" };
   if (flags & ts.TypeFlags.NumberLike) return { ...base, kind: "number" };
   if (flags & ts.TypeFlags.BooleanLike) return { ...base, kind: "boolean" };
