@@ -595,3 +595,11 @@ No changes were made to `main`; no merge or pull request was created. Stop point
 - 残る最初の作業は、最新 manifest / gap report の再生成と件数差分の確定。これは metadata generator / schema validation の実行を伴うため、今回の「実行検証を省略する」制約により保留。
 - TypeScript compile、Vitest、schema validation、CI、browser interaction は未実施。実行結果・動作成功を主張しない。
 - `main` への変更、merge、PR 作成は行っていない。
+
+
+## 2026-12-15 — adapter registry boundary hardening
+
+- model-result registry の登録境界を強化。空の ID / label、許可リスト外の kind、null / primitive の value を拒否し、fit / result object の同一参照だけを登録する。重複 ID の拒否は維持。
+- rmaMv.options.R の named-matrix adapter で、行列名の重複を拒否するようにした。names は行・列の対応付けに使うため、重複ラベルを許すと意味の曖昧な入力を通してしまう。既存の非空・正方・有限値チェックは維持。
+- 変更は sample adapter の入力境界だけであり、統計計算・既存 API・package exports は変更していない。
+- 静的な契約レビューのみ。TypeScript compile / Vitest / metadata generation / schema validation / CI / browser interaction は未実施。
