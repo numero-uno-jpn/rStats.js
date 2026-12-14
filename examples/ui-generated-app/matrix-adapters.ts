@@ -1,0 +1,65 @@
+import type { UiWidgetAdapter } from "@numero-uno-jpn/rstats/ui";
+
+function parseNumericMatrixInput(source: string, allowVector: boolean): number[][] | number[] {
+  const value: unknown = JSON.parse(source);
+  if (allowVector && Array.isArray(value) && value.length > 0 &&
+      value.every((cell: unknown) => typeof cell === "number" && Number.isFinite(cell))) {
+    return value as number[];
+  }
+  if (!Array.isArray(value) || value.length === 0 ||
+      !value.every((row) => Array.isArray(row) && row.length > 0)) {
+    throw new TypeError(allowVector
+      ? "入力は有限な数値ベクトルまたは数値行列にしてください。"
+      : "行列は空でない数値配列の配列にしてください。");
+  }
+  const width = value[0].length;
+  if (!value.every((row) => row.length === width &&
+      row.every((cell: unknown) => typeof cell === "number" && Number.isFinite(cell)))) {
+    throw new TypeError("行列は同じ列数の有限な数値だけで構成してください。");
+  }
+  return value as number[][];
+}
+
+/** Shared JSON editor for finite rectangular matrices, optionally accepting a numeric vector. */
+export function matrixInputAdapter(
+  defaultValue: number[][],
+  allowVector = false,
+): UiWidgetAdapter {
+  return ({ document, control, value, disabled, onChange }) => {
+    const textarea = document.createElement("textarea");
+    textarea.rows = 7;
+    textarea.disabled = disabled;
+    textarea.value = JSON.stringify(Array.isArray(value) ? value : defaultValue, null, 2);
+    textarea.setAttribute("aria-label", control.label + (allowVector
+      ? "（JSON 数値ベクトル / 行列）"
+      : "（JSON 数値行列）"));
+    textarea.addEventListener("change", () => {
+      try {
+        const parsed = parseNumericMatrixInput(textarea.value, allowVector);
+        textarea.setCustomValidity("");
+        onChange(parsed);
+      } catch (error) {
+        textarea.setCustomValidity(error instanceof Error ? error.message : "行列の形式が不正です。");
+        textarea.reportValidity();
+      }
+    });
+    return textarea;
+  };
+}
+
+/**
+ * Matrix-valued controls in analysis APIs. The path names are declaration-derived
+ * and intentionally exclude function-specific mathematical constraints.
+ */
+export const ANALYSIS_MATRIX_CONTROL_PATHS = {
+  cov2cor: ["V"],
+  covWt: ["x"],
+  glm: ["x"],
+  mahalanobis: ["cov"],
+  mauchlyTest: ["y"],
+  mvrnorm: ["sigma"],
+  promax: ["x"],
+  rWishart: ["sigma"],
+  princomp: ["x"],
+  varimax: ["x"],
+} as const;
