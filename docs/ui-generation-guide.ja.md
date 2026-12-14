@@ -155,3 +155,14 @@ consumer は manifest の `formatVersion` を確認し、未知の widget は安
 - UI で非表示にしたことを理由に、既存関数の統計的制約や計算仕様を変更しません。
 - 関数の引数・既定値・戻り値は既存 rStats.js API が正本です。
 - `ui-metadata` は追加 subpath であり、既存の計算 API を変更しません。
+
+
+## 8. Matrix と model-result adapter の実例
+
+`examples/ui-generated-app/` には、行列入力と解析結果の再利用を示す例もあります。
+
+- `princomp` の `matrix-picker` に JSON 数値行列を編集する adapter を接続します。adapter は空行列、行ごとの列数不一致、数値以外、NaN / Infinity を拒否し、検証済みの `number[][]` を control value として渡します。
+- `princompPredict` の `model-result-picker` には、アプリが保持する PCA fit の候補を表示します。選択時には UI 用 ID ではなく `PrincompResult` オブジェクト本体を `onChange` に渡します。
+- 新しい観測値も matrix adapter を通し、既存の `princompPredict` に渡します。
+
+model-result はアプリの状態管理に属するため、rStats.js は fit の保存場所や識別子を決めません。アプリ側が型の合う結果オブジェクトを保持し、対象関数が要求する値を adapter から返してください。
