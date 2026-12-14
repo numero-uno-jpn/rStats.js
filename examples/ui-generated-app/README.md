@@ -4,6 +4,8 @@
 
 - `mean`: built-in numeric-vector input
 - `tTest`: アプリ側の `data-frame-picker` adapter で DataFrame を選択
+- `lmer`: DataFrame adapter で反復測定データを選び、混合モデル fit を作成
+- `emmeans`: kind-filtered `model-result-picker` で元の lmer fit object を選び、推定周辺平均を計算
 - `princomp`: アプリ側の `matrix-picker` adapter で数値行列を入力
 - `princompPredict`: `model-result-picker` adapter で直前に作成した PCA fit を選び、別の数値行列を渡す
 - `record-input`: JSON-compatible object を検査して渡す再利用可能な adapter helper も含む
