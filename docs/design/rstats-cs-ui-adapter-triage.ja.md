@@ -196,3 +196,10 @@ The 56 analysis-role record-input controls / 33 functions split into 48 JSON-com
 - **Time-operation registry map (1):** `tmerge.options.ops` → `timeOperationRegistryAdapter`; JSON stores app-owned operation IDs and the adapter restores the original operation objects.
 
 This split is implemented in `examples/ui-generated-app/record-adapters.ts`. It avoids adding one custom adapter per function for the 48 generic controls while keeping the eight exceptional shapes explicit. Support role adds three generic record controls across `emmipData` / `ordinalProbData`; developer role adds 12 locale dictionary controls across `format` / `print` / `toBlocks`, and those are outside the analysis adapter priority.
+
+
+## 13. Model-result consumer allowlist coverage
+
+The sample now has explicit, type-backed allowlists for the emmeans, lm, glm, lmer, glmer, clm, clmm, polr, coxph, coxme, ANOVA, and MANOVA consumer families. The corresponding test cases verify that unrelated fit kinds are excluded. For mixed-model comparison overloads, `lmerAnova` accepts an array of LmerResult and `glmerAnova` accepts an array mixing GlmerResult / LmerResult / GlmResult; these have separate allowlists because they require a multi-select adapter, not the current single-result picker.
+
+This is not yet full coverage of the 150 analysis model-result controls. The app registry's supported kind universe still reflects the emmeans fit set plus emmprep / emmGrid. Other result classes (for example BetaregResult, NlsResult, MultinomResult, RmaResult / RmaMvResult, Glmnet results, and time-series / clustering results) remain to be registered and mapped by overload.
