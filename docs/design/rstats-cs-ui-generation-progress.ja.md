@@ -796,3 +796,20 @@ main への統合、merge、PR 作成は行わない。
 - A TypeScript TS7053 diagnostic on the optional-path map was fixed by widening its declared type to `Partial<Record<AnalysisMatrixFunction, readonly string[]>>`.
 - Latest workflow `49411743709` on commit `6f3e6ec0200330c6ee43554589750949e5db4f5f` passed all steps after adding 15 TSDoc parameter descriptions for seven high-use multivariate functions. It regenerated the metadata artifact and reduced missing-help controls from 1,463 to 1,448; `parametersWithDocumentation` rose from 1,214 to 1,229. Artifact ID: `16816623787`.
 - The sample matrix adapter coverage is now 10 analysis functions / 11 parameter paths; the UI workflow actively executes the adapter regression file rather than merely typechecking it.
+
+
+## 2026-12-14 — follow-up triage and verified help coverage
+
+- The record-input triage is now explicit: 56 analysis controls / 33 functions = 48 generic JSON-object controls plus 8 specialized controls (grouping map; three finite-numeric maps; string-pair map; callback registry map; named square-matrix map; time-operation registry map). Support adds 3 generic controls; developer locale dictionaries add 12. See section 12 of `rstats-cs-ui-adapter-triage.ja.md`.
+- The specialized adapters are already implemented in `examples/ui-generated-app/record-adapters.ts`; the generic JSON adapter intentionally validates only object-ness and leaves the actual schema to the argument builder / API.
+- The successful UI workflow on code commit `6f3e6ec0200330c6ee43554589750949e5db4f5f` is run `49411743709`. All workflow steps passed: typecheck, 52 UI tests (including 21 adapter tests), locale validation, metadata/schema/gap generation, npm pack dry-run, and sample build. Artifact `16816623787`.
+- TSDoc additions cover 15 parameters across seven multivariate functions; latest metadata counts 1,229 documented parameters and 1,448 controls without help (down 15 from 1,463). The `glm` contract-backed help and tTest confidence-level correction remain in the manifest.
+- Separate public API inventory coverage remains a distinct backlog; the UI metadata workflow itself is green. No main merge or PR was made.
+
+### Handoff — next planned work
+
+1. Continue P1 model-result picker work beyond the emmeans family. The gap report has 150 analysis model-result controls across 133 functions plus 16 support controls. Derive consumer allowlists by public overload / fit-result kind; do not use a universal unrestricted list. Existing sample registry covers emmeans-compatible kinds and PCA.
+2. Consider additional end-to-end sample invocations for the remaining analysis matrix functions. The common adapter dispatch is tested for all 10 functions / 11 paths, while statistical invocation examples currently cover princomp / varimax; optional `princomp.options.covmat` remains blank and omitted until entered.
+3. Continue high-value analysis label/help improvements from TSDoc / contracts; the latest manifest still has 1,448 missing-help controls and 5,379 fallback labels. Prioritize documented common workflows and avoid guessed labels for context-dependent parameters.
+4. Re-run the UI metadata workflow after future source/schema/adapter changes. Do not treat the separate public API inventory coverage gate as a UI-generation failure; record it separately.
+5. Keep main untouched; no PR or merge.
