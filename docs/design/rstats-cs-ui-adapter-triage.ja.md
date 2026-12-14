@@ -76,7 +76,7 @@ analysis role の残り17件:
 
 1. 最新 manifest で gap report を再生成し、今回の widget 推定変更後の 237 件の差分を確認する。
 2. data-frame-picker のアプリ側 adapter 契約を、dataset ID ではなく実 DataFrame object を渡す規則としてサンプル・ガイドに固定する。
-3. record-input の56件を用途別に分け、JSON editor で安全に扱えるものと専用 adapter が必要なものを分類する。
+3. record-input の56件を用途別に分け、JSON editor で安全に扱えるものと専用 adapter が必要なものを分類する。sample に JSON-compatible record editor を追加済み。
 4. model-result-picker を emmeans 系の fit object に広げるため、fit kind を識別する app-side registry のサンプルを追加する。
 5. matrix-picker の残りの analysis functions に同じ matrix adapter を適用できることをサンプルで示す。developer 34件は後回しにする。
 
