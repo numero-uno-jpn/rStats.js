@@ -4,6 +4,7 @@ import { princomp, princompPredict, varimax, type PrincompResult } from "@numero
 import { lmer } from "@numero-uno-jpn/rstats/mixed";
 import { createModelResultRegistry, EMMEANS_MODEL_RESULT_KINDS } from "./model-registry.js";
 import { jsonRecordAdapter } from "./record-adapters.js";
+import { matrixInputAdapter } from "./matrix-adapters.js";
 import { emmeans, emmSummary } from "@numero-uno-jpn/rstats/emmeans";
 import type { UiMetadataManifest, UiWidgetAdapter } from "@numero-uno-jpn/rstats/ui";
 import {
@@ -58,26 +59,6 @@ const mixedData = {
   subject: ["S1", "S1", "S2", "S2", "S3", "S3", "S4", "S4", "S5", "S5", "S6", "S6"],
 };
 
-function parseNumericMatrixInput(source: string, allowVector: boolean): number[][] | number[] {
-  const value: unknown = JSON.parse(source);
-  if (allowVector && Array.isArray(value) && value.length > 0 &&
-      value.every((cell: unknown) => typeof cell === "number" && Number.isFinite(cell))) {
-    return value as number[];
-  }
-  if (!Array.isArray(value) || value.length === 0 ||
-      !value.every((row) => Array.isArray(row) && row.length > 0)) {
-    throw new TypeError(allowVector
-      ? "入力は有限な数値ベクトルまたは数値行列にしてください。"
-      : "行列は空でない数値配列の配列にしてください。");
-  }
-  const width = value[0].length;
-  if (!value.every((row) => row.length === width &&
-      row.every((cell: unknown) => typeof cell === "number" && Number.isFinite(cell)))) {
-    throw new TypeError("行列は同じ列数の有限な数値だけで構成してください。");
-  }
-  return value as number[][];
-}
-
 function createValuePickerAdapter<T>(
   choices: readonly { id: string; label: string; value: T }[] |
     (() => readonly { id: string; label: string; value: T }[]),
@@ -125,7 +106,7 @@ function createModelResultPickerAdapter<T>(
   );
 }
 
-function matrixAdapter(defaultMatrix: number[][], allowVector = false): UiWidgetAdapter {
+function matrixInputAdapter(defaultMatrix: number[][], allowVector = false): UiWidgetAdapter {
   return ({ document: ownerDocument, control, value, disabled, onChange }) => {
     const textarea = ownerDocument.createElement("textarea");
     textarea.rows = 7;
@@ -368,14 +349,14 @@ async function main(): Promise<void> {
   const fittedModels: Array<{ id: string; label: string; kind: string; value: PrincompResult }> = [];
 
   const pcaAdapters: Record<string, UiWidgetAdapter> = {
-    "matrix-picker": matrixAdapter(pcaMatrix),
+    "matrix-picker": matrixInputAdapter(pcaMatrix),
   };
   const predictionAdapters: Record<string, UiWidgetAdapter> = {
-    "matrix-picker": matrixAdapter(predictionMatrix),
-    "vector-or-matrix-picker": matrixAdapter(predictionMatrix, true),
-    "vector-or-matrix-input": matrixAdapter(predictionMatrix, true),
-    "union-input": matrixAdapter(predictionMatrix, true),
-    "numeric-vector-input": matrixAdapter(predictionMatrix, true),
+    "matrix-picker": matrixInputAdapter(predictionMatrix),
+    "vector-or-matrix-picker": matrixInputAdapter(predictionMatrix, true),
+    "vector-or-matrix-input": matrixInputAdapter(predictionMatrix, true),
+    "union-input": matrixInputAdapter(predictionMatrix, true),
+    "numeric-vector-input": matrixInputAdapter(predictionMatrix, true),
     "model-result-picker": createModelResultPickerAdapter(
       fittedModels,
       ["princomp"],
@@ -462,7 +443,7 @@ async function main(): Promise<void> {
   function renderRotation(): void {
     const form = renderUiForm(rotationDefinition, {
       values: rotationValues,
-      adapters: { "matrix-picker": matrixAdapter(loadingMatrix) },
+      adapters: { "matrix-picker": matrixInputAdapter(loadingMatrix) },
       onChange: (path, value) => {
         rotationValues = { ...rotationValues, [path]: value };
         renderRotation();
