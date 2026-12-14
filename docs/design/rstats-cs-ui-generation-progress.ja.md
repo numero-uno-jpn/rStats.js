@@ -849,3 +849,20 @@ main への統合、merge、PR 作成は行わない。
 3. Continue filling high-value analysis labels/help; current generated report still has 1,448 controls without help and 5,379 fallback labels.
 4. Add visible sample forms for more matrix/model consumers only when their data and overload contracts can be demonstrated without fake or semantically misleading defaults.
 5. Keep main unchanged and keep the broader public API contract coverage gate separate from UI metadata generation.
+
+
+## 2026-12-14 — lmerAnova multi-fit form wired into the sample
+
+- The sample now resolves the array-of-fits overload of `lmerAnova` from its `fits` parameter metadata and renders a comparison form.
+- The `fits` array-input control is overridden by `createModelResultMultiPickerAdapter` with the `lmer`-only comparison allowlist and a two-fit minimum. The optional `options.names` array uses a JSON-array editor in the same form.
+- The mixed-model Run action now fits the treatment model and an intercept-only nested model against the same data object, registers both original result objects, and preselects them in the comparison form. The emmeans picker continues to use the treatment fit.
+- The UI explains the same-data / same-row / nested-model requirement and that REML fits are refitted by ML by default for comparison. The sample form is not a general-purpose arbitrary-model comparison guarantee.
+- The multi-picker was corrected not to call onChange during initial rendering; it only updates custom validity on mount and emits values after a user change. This avoids a recursive render loop in the form's onChange callback.
+- Workflow `49417167722` on code commit `6752d4d7756d2e7b5d3f70b6ff0768b109f22f5f` passed all steps, including the generated sample build. 61 tests across 4 files passed; artifact `16821600819`. Browser-level interaction and actual statistical invocation of the demo were not run by this workflow.
+
+### Handoff — next work
+
+1. Add the analogous glmerAnova multi-fit form only after preparing valid GlmerResult / LmerResult / GlmResult fits and preserving its mixed-kind comparison contract.
+2. Continue using overload-specific result kinds for the remaining model-result controls; the type resolver covers 156 / 166 simple named result types, while 10 broad object controls need explicit allowlists.
+3. Consider browser interaction tests for the multi-select control and an actual lmerAnova numerical example; current CI builds the sample but does not execute the page in a browser.
+4. Continue high-use label/help work (1,448 controls still lack help) and keep public API coverage backlog separate.
