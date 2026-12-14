@@ -46,24 +46,28 @@
                   "less",
                   "greater"
                 ],
-                "acceptsUnambiguousAbbreviations": true
+                "acceptsUnambiguousAbbreviations": true,
+                "required": false
               },
               {
                 "id": "mu",
                 "type": "number",
-                "default": 0
+                "default": 0,
+                "required": false
               },
               {
                 "id": "paired",
                 "type": "boolean",
                 "default": false,
-                "requires": "y"
+                "requires": "y",
+                "required": false
               },
               {
                 "id": "varEqual",
                 "type": "boolean",
                 "default": false,
-                "description": "When true, use the pooled-variance procedure."
+                "description": "When true, use the pooled-variance procedure.",
+                "required": false
               },
               {
                 "id": "confLevel",
@@ -72,7 +76,8 @@
                 "minimum": 0,
                 "maximum": 1,
                 "minimumInclusive": true,
-                "maximumInclusive": true
+                "maximumInclusive": true,
+                "required": false
               },
               {
                 "id": "naAction",
@@ -82,7 +87,8 @@
                   "fail"
                 ],
                 "default": "omit",
-                "appliesTo": "formula overload only"
+                "appliesTo": "formula overload only",
+                "required": false
               }
             ]
           }
@@ -122,17 +128,20 @@
                   "less",
                   "greater"
                 ],
-                "acceptsUnambiguousAbbreviations": true
+                "acceptsUnambiguousAbbreviations": true,
+                "required": false
               },
               {
                 "id": "mu",
                 "type": "number",
-                "default": 0
+                "default": 0,
+                "required": false
               },
               {
                 "id": "varEqual",
                 "type": "boolean",
-                "default": false
+                "default": false,
+                "required": false
               },
               {
                 "id": "confLevel",
@@ -141,7 +150,8 @@
                 "minimum": 0,
                 "maximum": 1,
                 "minimumInclusive": true,
-                "maximumInclusive": true
+                "maximumInclusive": true,
+                "required": false
               },
               {
                 "id": "naAction",
@@ -150,7 +160,8 @@
                   "omit",
                   "fail"
                 ],
-                "default": "omit"
+                "default": "omit",
+                "required": false
               }
             ]
           }
