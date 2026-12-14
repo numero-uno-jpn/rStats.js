@@ -206,6 +206,7 @@ UI metadata manifest に、関数、overload、parameter、再帰型構造、con
 - Added `controlExclusions` to `ui-presets.json` for the tTest formula overload (`sig-02`), keyed by function ID / overload ID / control path. The generator validates all references, removes the excluded control, records the exclusion in each overload and counts rules in the manifest summary. Added a generator smoke assertion that formula overload does not expose `options.paired`.
 - Updated the test fixture to omit the unsupported paired control. The formula invocation now uses only supported options.
 - Commits: `a51d5ac` preset exclusion; `6e96e4f` preset schema; `830bf2c` generator exclusion logic; `27e7419` manifest schema; `8785ec4` formula test fixture; `0649c5d` format documentation.
+- `UiOverloadMetadata.controlExclusions` を optional field として型公開: `f329800`.
 - This correction is awaiting the push-triggered workflow result; no manual test command was run.
 
 
