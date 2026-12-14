@@ -59,7 +59,8 @@
       "When ncp is supplied, the noncentral chi-squared distribution is used; its density is a Poisson-weighted mixture of central chi-squared densities with degrees of freedom df + 2j and mean weight parameter ncp/2.",
       "When log is true, the natural logarithm of the density is returned.",
       "Negative df produces NaN. NaN in x or df propagates to the corresponding result. Noncentral parameters outside the finite non-negative domain produce NaN.",
-      "Boundary behavior at df = 0 follows the implementation's gamma-shape-zero convention for the central case."
+      "Boundary behavior at df = 0 follows the implementation's gamma-shape-zero convention for the central case.",
+      "For df = 0 and ncp > 0, the noncentral distribution has a point mass at zero as well as a continuous component; the density function describes the continuous density and its value at zero is the implementation's density boundary convention, not the probability mass at zero."
     ],
     "statisticalNotes": [
       "The function is vectorized: scalar input returns a scalar; number[] input returns a number[]; Float64Array input returns a Float64Array of the same length.",
