@@ -47,7 +47,7 @@
     <output id="lmer-anova-result" aria-live="polite">先に混合モデルを2つ推定してください。</output>
     <hr>
     <h2>一般化混合モデルの比較（Multi-fit adapter の例）</h2>
-    <p>binomial glmer の入れ子モデルを同じデータで推定し、glmerAnova の配列 overload で比較します。2件以上の選択が必要です。</p>
+    <p>binomial glmer の入れ子モデルを同じデータ・同じ行・同じ応答で推定し、glmerAnova の配列 overload で比較します。family / link / offset / prior weights も一致させます。2件以上の選択が必要です。</p>
     <div id="glmer-settings"></div>
     <button id="run-glmer" type="button">一般化混合モデルを推定</button>
     <output id="glmer-result" aria-live="polite">モデルを推定してください。</output>
