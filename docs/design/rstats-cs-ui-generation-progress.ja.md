@@ -198,6 +198,8 @@ UI metadata manifest に、関数、overload、parameter、再帰型構造、con
 - これにより、samples overload だけでなく formula/data-frame overload でも、同じ resolver / argument builder / invocation path を使うテストケースを用意した。
 - テストは追加したが、このセッションでは Vitest を実行していない。
 - commit: `c2e0fba`.
+- さらに `glm` の `family` union metadata fixture を文字列 family / object family spec の両方を表現する形に拡張。nested `family: { family: "binomial", link: "probit" }` を validation / argument builder / 実関数呼び出しまで通し、直接呼び出しと比較するテストを追加。widget は select 固定から union-input に変更し、JSON object 形式の family spec を表現可能にした。
+- GLM nested family spec test commit: `6d4eb42`.
 
 ## 2026-12-14 — UI metadata gap report / CI artifact
 
