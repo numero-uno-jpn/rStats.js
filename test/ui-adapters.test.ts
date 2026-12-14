@@ -134,8 +134,16 @@ describe("sample UI model-result registry", () => {
     expect(() => registry.register(valid)).toThrow(/Duplicate model result id/);
   });
 
-  it("keeps the consumer registry's declared kind set explicit", () => {
-    expect(EMMEANS_MODEL_RESULT_KINDS).toContain("coxme");
-    expect(EMMEANS_MODEL_RESULT_KINDS).toContain("emmGrid");
+  it("accepts every declared emmeans fit and result kind", () => {
+    const registry = createModelResultRegistry();
+    for (const [index, kind] of EMMEANS_MODEL_RESULT_KINDS.entries()) {
+      registry.register({
+        id: "kind-" + index,
+        label: kind,
+        kind,
+        value: { kind },
+      });
+    }
+    expect(registry.list().map((entry) => entry.kind)).toEqual([...EMMEANS_MODEL_RESULT_KINDS]);
   });
 });
