@@ -1,0 +1,220 @@
+import { getVisibleUiControls, isUiControlEnabled } from "./resolve.js";
+import type { ResolvedUiDefinition, UiControlMetadata } from "./types.js";
+
+export interface UiWidgetAdapterContext {
+  readonly document: Document;
+  readonly control: UiControlMetadata;
+  readonly value: unknown;
+  readonly disabled: boolean;
+  readonly onChange: (value: unknown) => void;
+}
+
+export type UiWidgetAdapter = (context: UiWidgetAdapterContext) => HTMLElement;
+
+export interface UiDomRendererOptions {
+  readonly values?: Readonly<Record<string, unknown>>;
+  readonly onChange: (path: string, value: unknown) => void;
+  readonly adapters?: Readonly<Record<string, UiWidgetAdapter>>;
+  readonly document?: Document;
+  readonly className?: string;
+}
+
+function getPath(values: Readonly<Record<string, unknown>>, path: string): unknown {
+  if (Object.hasOwn(values, path)) return values[path];
+  let current: unknown = values;
+  for (const part of path.split(".")) {
+    if (current === null || typeof current !== "object" || !Object.hasOwn(current, part)) return undefined;
+    current = (current as Record<string, unknown>)[part];
+  }
+  return current;
+}
+
+function displayValue(value: unknown): string {
+  if (value === undefined || value === null) return "";
+  if (Array.isArray(value)) return value.join(", ");
+  if (typeof value === "object") return JSON.stringify(value, null, 2);
+  return String(value);
+}
+
+function parseTextareaValue(widget: string, source: string): unknown {
+  if (widget === "numeric-vector-input") {
+    const trimmed = source.trim();
+    if (trimmed.startsWith("[")) return JSON.parse(trimmed) as unknown;
+    if (trimmed === "") return [];
+    return trimmed.split(/[\s,]+/).filter(Boolean).map(Number);
+  }
+  if (widget === "array-input" || widget === "tuple-input") {
+    return JSON.parse(source) as unknown;
+  }
+  if (widget === "object-editor" || widget === "advanced-object" || widget === "union-input" ||
+      widget === "composite-input" || widget === "unknown") {
+    return JSON.parse(source) as unknown;
+  }
+  return source;
+}
+
+function parentGroup(path: string, groups: ReadonlyMap<string, HTMLFieldSetElement>): HTMLFieldSetElement | null {
+  const parts = path.split(".");
+  while (parts.length > 1) {
+    parts.pop();
+    const group = groups.get(parts.join("."));
+    if (group) return group;
+  }
+  return null;
+}
+
+function createWidget(
+  document: Document,
+  control: UiControlMetadata,
+  value: unknown,
+  disabled: boolean,
+  adapters: Readonly<Record<string, UiWidgetAdapter>>,
+  onChange: (value: unknown) => void,
+): HTMLElement {
+  const adapter = adapters[control.widget];
+  if (adapter) return adapter({ document, control, value, disabled, onChange });
+
+  if (control.widget === "checkbox") {
+    const input = document.createElement("input");
+    input.type = "checkbox";
+    input.checked = value === true;
+    input.disabled = disabled;
+    input.addEventListener("change", () => onChange(input.checked));
+    return input;
+  }
+
+  if (control.widget === "number-input" || control.widget === "integer-input") {
+    const input = document.createElement("input");
+    input.type = "number";
+    input.step = control.widget === "integer-input" ? "1" : "any";
+    input.value = value === undefined || value === null ? "" : String(value);
+    input.disabled = disabled;
+    input.addEventListener("input", () => onChange(input.value === "" ? undefined : input.valueAsNumber));
+    return input;
+  }
+
+  if (control.widget === "text-input") {
+    const input = document.createElement("input");
+    input.type = "text";
+    input.value = displayValue(value);
+    input.disabled = disabled;
+    input.addEventListener("input", () => onChange(input.value));
+    return input;
+  }
+
+  if (control.widget === "select") {
+    const select = document.createElement("select");
+    select.disabled = disabled;
+    const choices = control.acceptedValues ?? control.options ?? [];
+    const empty = document.createElement("option");
+    empty.value = "";
+    empty.textContent = "選択してください";
+    select.append(empty);
+    for (const choice of choices) {
+      const option = document.createElement("option");
+      option.value = JSON.stringify(choice);
+      option.textContent = String(choice);
+      option.selected = Object.is(choice, value);
+      select.append(option);
+    }
+    select.addEventListener("change", () => {
+      if (select.value === "") onChange(undefined);
+      else onChange(JSON.parse(select.value) as unknown);
+    });
+    return select;
+  }
+
+  if (control.widget === "data-frame-picker" || control.widget === "matrix-picker" ||
+      control.widget === "vector-or-matrix-input" || control.widget === "vector-or-matrix-picker" ||
+      control.widget === "formula-editor" || control.widget === "formula-input" ||
+      control.widget === "numeric-vector-input" || control.widget === "array-input" ||
+      control.widget === "tuple-input" || control.widget === "object-editor" ||
+      control.widget === "advanced-object" || control.widget === "union-input" ||
+      control.widget === "composite-input" || control.widget === "unknown") {
+    const textarea = document.createElement("textarea");
+    textarea.value = displayValue(value);
+    textarea.disabled = disabled;
+    textarea.rows = control.widget.includes("object") ? 5 : 3;
+    if (control.widget === "data-frame-picker" || control.widget === "matrix-picker" ||
+        control.widget === "vector-or-matrix-picker") {
+      textarea.placeholder = "この入力にはアプリ側の adapter を指定してください。";
+      textarea.disabled = true;
+    }
+    textarea.addEventListener("change", () => {
+      try {
+        onChange(parseTextareaValue(control.widget, textarea.value));
+        textarea.setCustomValidity("");
+      } catch {
+        textarea.setCustomValidity("入力形式を確認してください。");
+        textarea.reportValidity();
+      }
+    });
+    return textarea;
+  }
+
+  const fallback = document.createElement("input");
+  fallback.type = "text";
+  fallback.value = displayValue(value);
+  fallback.disabled = true;
+  fallback.placeholder = "未対応 widget: " + control.widget;
+  return fallback;
+}
+
+export function renderUiForm(
+  definition: ResolvedUiDefinition,
+  options: UiDomRendererOptions,
+): HTMLFormElement {
+  const document = options.document ?? globalThis.document;
+  if (!document) throw new Error("renderUiForm requires a browser Document.");
+  const values = options.values ?? definition.initialValues;
+  const visible = new Set(getVisibleUiControls(definition, values).map((control) => control.path));
+  const form = document.createElement("form");
+  form.className = options.className ?? "rstats-ui-form";
+  form.addEventListener("submit", (event) => event.preventDefault());
+  const groups = new Map<string, HTMLFieldSetElement>();
+
+  for (const control of definition.controls) {
+    const disabled = !isUiControlEnabled(definition, control, values);
+    const isVisible = visible.has(control.path);
+    if (control.widget === "group") {
+      const fieldset = document.createElement("fieldset");
+      fieldset.hidden = !isVisible;
+      fieldset.disabled = disabled;
+      const legend = document.createElement("legend");
+      legend.textContent = control.label;
+      fieldset.append(legend);
+      const parent = parentGroup(control.path, groups);
+      (parent ?? form).append(fieldset);
+      groups.set(control.path, fieldset);
+      continue;
+    }
+
+    const field = document.createElement("div");
+    field.className = "rstats-ui-field";
+    field.hidden = !isVisible;
+    field.dataset.path = control.path;
+    const id = "rstats-ui-" + encodeURIComponent(control.path);
+    const label = document.createElement("label");
+    label.htmlFor = id;
+    label.textContent = control.label;
+    const value = getPath(values, control.path);
+    const widget = createWidget(
+      document,
+      control,
+      value,
+      disabled,
+      options.adapters ?? {},
+      (nextValue) => options.onChange(control.path, nextValue),
+    );
+    widget.id = id;
+    field.append(label, widget);
+    if (control.help) {
+      const help = document.createElement("small");
+      help.textContent = control.help;
+      field.append(help);
+    }
+    const parent = parentGroup(control.path, groups);
+    (parent ?? form).append(field);
+  }
+  return form;
+}
