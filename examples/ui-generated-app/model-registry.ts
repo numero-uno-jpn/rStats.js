@@ -47,5 +47,3 @@ export function createModelResultRegistry(): ModelResultRegistry {
   };
 }
 
-/** Consumers that accept a fitted model can share this explicit, app-side allowlist. */
-export const EMMEANS_FIT_CONSUMER_KINDS: readonly EmmeansModelResultKind[] = EMMEANS_FIT_KINDS;
