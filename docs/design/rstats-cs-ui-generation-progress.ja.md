@@ -338,3 +338,12 @@ UI metadata manifest に、関数、overload、parameter、再帰型構造、con
 
 - `65a0fbd` UI metadata format documentation
 実行検証は行っていない。上記は GitHub 上の差分と周辺コードの静的整合を確認した変更記録であり、typecheck / Vitest / manifest generation / JSON Schema validation の成功を意味しない。
+
+
+## 2026-12-14 — latest CI follow-up and remaining work
+
+- `rStats-CS UI metadata generation` workflow `49303030149` completed successfully: typecheck, UI tests, metadata extraction, UI manifest schema validation, gap report generation, npm pack dry-run, and artifact upload all passed.
+- The inventory workflow failure after the contract schema fix was traced to `check-exports.mjs` treating `./ui-metadata` (a JSON package data export) as a TypeScript source entry. `65171e6` skips JSON data exports in TypeScript entry mapping; the UI workflow separately validates the metadata JSON and package packing checks the export.
+- The UI workflow now also builds `examples/ui-generated-app` with `npm run example:ui` as part of CI (`dadf15e`).
+- The inventory workflow after `65171e6` is pending / not yet confirmed in this record. The latest known inventory failure was export mapping, not a contract-schema failure.
+- Remaining plan work: inspect the generated gap report by role, improve common presets and high-value analysis controls (rather than hand-authoring all 5,394 fallback labels), add representative adapter-backed examples for data-frame / matrix inputs, and finish developer-facing versioning / integration documentation. No merge to `main`.
