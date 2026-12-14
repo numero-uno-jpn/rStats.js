@@ -1,0 +1,182 @@
+#!/usr/bin/env node
+/**
+ * Build a deterministic, UI-oriented view of the TypeScript API inventory.
+ * This does not infer statistical meaning; it adds structural widget suggestions
+ * and carries existing hand-authored interface controls as hints.
+ */
+import { readFile, mkdir, writeFile } from "node:fs/promises";
+import { resolve, dirname, relative } from "node:path";
+import { fileURLToPath } from "node:url";
+
+const root = resolve(dirname(fileURLToPath(import.meta.url)), "../..");
+const readJson = async (path) => JSON.parse(await readFile(resolve(root, path), "utf8"));
+const inventory = await readJson("spec/rstats-cs/generated/public-api-inventory.json");
+const catalog = await readJson("spec/rstats-cs/catalog.json");
+
+const contracts = await Promise.all(catalog.catalog.map(async (entry) => {
+  const spec = await readJson("spec/rstats-cs/" + entry.spec);
+  const implementation = spec.implementations?.typescript;
+  return {
+    id: entry.id,
+    name: spec.function?.name ?? entry.name,
+    source: implementation?.source ?? null,
+    symbol: implementation?.symbol ?? null,
+    status: entry.status ?? "draft",
+    overloads: spec.contract?.overloads ?? [],
+    controls: spec.interface?.controls ?? [],
+  };
+}));
+const contractByImplementation = new Map();
+for (const contract of contracts) {
+  if (!contract.source || !contract.symbol) continue;
+  const key = contract.source + "#" + contract.symbol;
+  const matches = contractByImplementation.get(key) ?? [];
+  matches.push(contract);
+  contractByImplementation.set(key, matches);
+}
+
+function suggestedWidget(shape) {
+  if (!shape) return "unknown";
+  if (Array.isArray(shape.acceptedValues) && shape.acceptedValues.length > 0) return "select";
+  switch (shape.kind) {
+    case "number": return "number-input";
+    case "boolean": return "checkbox";
+    case "string": return "text-input";
+    case "array": return "array-input";
+    case "tuple": return "tuple-input";
+    case "object": return "object-editor";
+    case "union": return "union-input";
+    case "intersection": return "composite-input";
+    case "null":
+    case "undefined":
+    case "void": return "non-input";
+    default: return "unknown";
+  }
+}
+function normalizeShape(shape) {
+  if (!shape || typeof shape !== "object") return { kind: "unknown", text: "unknown" };
+  const result = { ...shape, suggestedWidget: suggestedWidget(shape) };
+  if (Array.isArray(shape.variants)) result.variants = shape.variants.map(normalizeShape);
+  if (Array.isArray(shape.members)) result.members = shape.members.map(normalizeShape);
+  if (Array.isArray(shape.elements)) result.elements = shape.elements.map(normalizeShape);
+  if (shape.element) result.element = normalizeShape(shape.element);
+  if (Array.isArray(shape.properties)) {
+    result.properties = shape.properties.map((property) => ({
+      ...property,
+      type: normalizeShape(property.type),
+    }));
+  }
+  if (Array.isArray(shape.indexSignatures)) {
+    result.indexSignatures = shape.indexSignatures.map((entry) => ({
+      ...entry,
+      value: normalizeShape(entry.value),
+    }));
+  }
+  return result;
+}
+function makeParameter(parameter) {
+  return {
+    name: parameter.name,
+    position: parameter.position,
+    required: !parameter.optional,
+    rest: parameter.rest,
+    typeText: parameter.type,
+    shape: normalizeShape(parameter.uiType),
+    description: parameter.description || "",
+    ...(Object.hasOwn(parameter, "defaultValue") ? { defaultValue: parameter.defaultValue } : {}),
+  };
+}
+
+const unique = new Map();
+for (const item of inventory.exports.filter((entry) => entry.kind === "function")) {
+  const key = (item.symbolKey ?? item.apiId) + "::" + item.exportName;
+  const row = unique.get(key) ?? {
+    id: key,
+    name: item.exportName,
+    symbol: item.symbolKey,
+    apiIds: [],
+    subpaths: [],
+    declarations: item.declarations,
+    overloads: item.overloads,
+  };
+  row.apiIds.push(item.apiId);
+  if (!row.subpaths.includes(item.subpath)) row.subpaths.push(item.subpath);
+  unique.set(key, row);
+}
+
+const functions = [...unique.values()].sort((a, b) =>
+  a.name.localeCompare(b.name) || String(a.symbol).localeCompare(String(b.symbol)),
+).map((item) => {
+  const [source, symbol] = (item.symbol ?? "#").split("#");
+  const candidates = (contractByImplementation.get(source + "#" + symbol) ?? [])
+    .filter((contract) => contract.name === item.name);
+  const contract = candidates.length === 1 ? candidates[0] : null;
+  const overloads = item.overloads.map((signature, index) => {
+    const contractOverload = contract?.overloads[index] ?? null;
+    const hints = contractOverload
+      ? contract.controls.filter((control) => {
+          const path = typeof control.argument === "string" ? control.argument : null;
+          return path && contractOverload.arguments.some((argument) =>
+            path === argument.id || path.startsWith(argument.id + "."));
+        })
+      : [];
+    return {
+      id: signature.id,
+      parameters: signature.parameters.map(makeParameter),
+      returnType: signature.returnType,
+      signature: signature.text,
+      handAuthoredUiHints: hints,
+      contractOverloadId: contractOverload?.id ?? null,
+    };
+  });
+  return {
+    id: item.id,
+    name: item.name,
+    symbol: item.symbol,
+    apiIds: item.apiIds.sort(),
+    subpaths: item.subpaths.sort(),
+    declaration: item.declarations[0] ?? null,
+    ...(contract ? { contract: { id: contract.id, status: contract.status } } : {}),
+    overloads,
+  };
+});
+
+const summary = {
+  functionSymbols: functions.length,
+  overloads: functions.reduce((sum, item) => sum + item.overloads.length, 0),
+  parameters: functions.reduce((sum, item) =>
+    sum + item.overloads.reduce((n, overload) => n + overload.parameters.length, 0), 0),
+  parametersWithStaticDefaults: functions.reduce((sum, item) =>
+    sum + item.overloads.reduce((n, overload) =>
+      n + overload.parameters.filter((parameter) => Object.hasOwn(parameter, "defaultValue")).length, 0), 0),
+  parametersWithDocumentation: functions.reduce((sum, item) =>
+    sum + item.overloads.reduce((n, overload) =>
+      n + overload.parameters.filter((parameter) => parameter.description.length > 0).length, 0), 0),
+  overloadsWithHandAuthoredUiHints: functions.reduce((sum, item) =>
+    sum + item.overloads.filter((overload) => overload.handAuthoredUiHints.length > 0).length, 0),
+  functionsWithoutContract: functions.filter((item) => !item.contract).length,
+};
+const output = {
+  formatVersion: "0.1.0",
+  generatedFrom: [
+    "spec/rstats-cs/generated/public-api-inventory.json",
+    "spec/rstats-cs/catalog.json",
+    "spec/rstats-cs/functions/**/*.json",
+  ],
+  purpose: "Structural API metadata for generating configuration UIs; not a statistical-semantics contract.",
+  limitations: [
+    "Widget suggestions are structural defaults, not claims about statistical meaning.",
+    "A numeric or string type may require a semantic UI hint such as units, variable selection, or domain-specific choices.",
+    "Only statically evaluable literal parameter/property initializers are emitted as defaultValue.",
+    "Hand-authored interface controls are preserved as hints and are not treated as exhaustive UI definitions.",
+    "A generated descriptor does not prove that the corresponding function is suitable for end-user configuration.",
+  ],
+  summary,
+  functions,
+};
+const outDir = resolve(root, "spec/rstats-cs/generated");
+await mkdir(outDir, { recursive: true });
+const outPath = resolve(outDir, "ui-api-metadata.json");
+await writeFile(outPath, JSON.stringify(output, null, 2) + "\n");
+console.log("Wrote " + relative(root, outPath) + " (" + summary.functionSymbols + " functions, " + summary.overloads + " overloads, " + summary.parameters + " parameters).");
+console.log(JSON.stringify(summary, null, 2));
