@@ -4,6 +4,7 @@ import {
   EMMEANS_MODEL_RESULT_KINDS,
 } from "../examples/ui-generated-app/model-registry.js";
 import {
+  createRecordInputAdapters,
   namesTransformAdapter,
   timeOperationRegistryAdapter,
 } from "../examples/ui-generated-app/record-adapters.js";
@@ -55,6 +56,23 @@ describe("sample UI record registry adapters", () => {
     const operation = {};
     expect(() => timeOperationRegistryAdapter({ first: operation, second: operation })).toThrow(/exactly one registry ID/);
     expect(() => timeOperationRegistryAdapter({ " ": {} })).toThrow(/must not be empty/);
+  });
+
+  it("registers all eight function-scoped record-input adapters", () => {
+    const functions = ["aggregate", "distSummary", "btm", "mediate", "nls", "rmaMv"] as const;
+    for (const functionName of functions) {
+      expect(createRecordInputAdapters(functionName)).toHaveProperty("record-input");
+    }
+    const callback = (part: string) => part;
+    const operation = {};
+    expect(() => createRecordInputAdapters("pivotLonger")).toThrow(/callback registry/);
+    expect(() => createRecordInputAdapters("tmerge")).toThrow(/time-operation registry/);
+    expect(createRecordInputAdapters("pivotLonger", {
+      namesTransformCallbacks: { identity: callback },
+    })).toHaveProperty("record-input");
+    expect(createRecordInputAdapters("tmerge", {
+      timeOperations: { operation },
+    })).toHaveProperty("record-input");
   });
 });
 
