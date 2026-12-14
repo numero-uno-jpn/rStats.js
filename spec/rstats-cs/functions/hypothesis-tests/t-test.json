@@ -47,20 +47,23 @@
                   "greater"
                 ],
                 "acceptsUnambiguousAbbreviations": true,
-                "required": false
+                "required": false,
+                "description": "Direction of the alternative hypothesis: two-sided, lower-tailed, or upper-tailed."
               },
               {
                 "id": "mu",
                 "type": "number",
                 "default": 0,
-                "required": false
+                "required": false,
+                "description": "Null-hypothesis mean for one sample, or null-hypothesis difference between means for two samples."
               },
               {
                 "id": "paired",
                 "type": "boolean",
                 "default": false,
                 "requires": "y",
-                "required": false
+                "required": false,
+                "description": "When true, compare paired observations by testing the mean of x minus y; a second sample y is required."
               },
               {
                 "id": "varEqual",
@@ -77,7 +80,8 @@
                 "maximum": 1,
                 "minimumInclusive": true,
                 "maximumInclusive": true,
-                "required": false
+                "required": false,
+                "description": "Confidence level used to construct the confidence interval; the allowed closed interval is [0, 1]."
               },
               {
                 "id": "naAction",
@@ -88,7 +92,8 @@
                 ],
                 "default": "omit",
                 "appliesTo": "formula overload only",
-                "required": false
+                "required": false,
+                "description": "Formula form only: omit rows with missing formula variables, or fail when such rows are present."
               }
             ]
           }
@@ -129,19 +134,22 @@
                   "greater"
                 ],
                 "acceptsUnambiguousAbbreviations": true,
-                "required": false
+                "required": false,
+                "description": "Direction of the alternative hypothesis: two-sided, lower-tailed, or upper-tailed."
               },
               {
                 "id": "mu",
                 "type": "number",
                 "default": 0,
-                "required": false
+                "required": false,
+                "description": "Null-hypothesis mean for one sample, or null-hypothesis difference between means for two samples."
               },
               {
                 "id": "varEqual",
                 "type": "boolean",
                 "default": false,
-                "required": false
+                "required": false,
+                "description": "When true, use the pooled-variance two-sample procedure instead of Welch's default procedure."
               },
               {
                 "id": "confLevel",
@@ -151,7 +159,8 @@
                 "maximum": 1,
                 "minimumInclusive": true,
                 "maximumInclusive": true,
-                "required": false
+                "required": false,
+                "description": "Confidence level used to construct the confidence interval; the allowed closed interval is [0, 1]."
               },
               {
                 "id": "naAction",
@@ -161,7 +170,8 @@
                   "fail"
                 ],
                 "default": "omit",
-                "required": false
+                "required": false,
+                "description": "Formula form only: omit rows with missing formula variables, or fail when such rows are present."
               }
             ]
           }
