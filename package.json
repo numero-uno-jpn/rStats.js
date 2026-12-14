@@ -142,7 +142,8 @@
     "test:browser": "npm run build && node test/browser/run.mjs && node test/browser/demo.mjs",
     "spec:validate": "node scripts/rstats-cs/validate.mjs && node scripts/rstats-cs/test-bootstrap.mjs && npx --yes ajv-cli@5.0.0 validate --spec=draft2020 -s spec/rstats-cs/schema/catalog.schema.json -d spec/rstats-cs/catalog.json && npx --yes ajv-cli@5.0.0 validate --spec=draft2020 -s spec/rstats-cs/schema/common-types.schema.json -d spec/rstats-cs/common-types.json && npx --yes ajv-cli@5.0.0 validate --spec=draft2020 -s spec/rstats-cs/schema/function.schema.json -d \"spec/rstats-cs/functions/**/*.json\" && node scripts/rstats-cs/test-ajv.mjs && node scripts/rstats-cs/check-exports.mjs && node scripts/rstats-cs/validate-expressions.mjs",
     "spec:coverage": "npm run spec:inventory && node scripts/rstats-cs/report-public-api-coverage.mjs",
-    "spec:inventory": "node scripts/rstats-cs/build-api-inventory.mjs"
+    "spec:inventory": "node scripts/rstats-cs/build-api-inventory.mjs",
+    "spec:ui-metadata": "npm run spec:inventory && node scripts/rstats-cs/build-ui-metadata.mjs"
   },
   "engines": {
     "node": ">=22"
