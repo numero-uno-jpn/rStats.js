@@ -18,6 +18,13 @@ function encodeMessageIdPart(value: string): string {
   return encodeURIComponent(value);
 }
 
+function validateMessageIdentity(functionId: string, overloadId: string, path: string): void {
+  if (![functionId, overloadId, path].every((value) =>
+    typeof value === "string" && value.trim().length > 0)) {
+    throw new TypeError("functionId, overloadId, and path must be non-empty.");
+  }
+}
+
 /** Creates a stable message ID for one control field, independent of translated text. */
 export function createUiControlMessageId(
   functionId: string,
@@ -25,9 +32,7 @@ export function createUiControlMessageId(
   path: string,
   field: UiMessageField,
 ): string {
-  if (![functionId, overloadId, path].every((value) => value.trim())) {
-    throw new TypeError("functionId, overloadId, and path must be non-empty.");
-  }
+  validateMessageIdentity(functionId, overloadId, path);
   return ["rstats-ui", functionId, overloadId, path, field].map(encodeMessageIdPart).join(":");
 }
 
@@ -39,6 +44,10 @@ export function createUiChoiceMessageId(
   value: string | number | boolean | null,
   field: "label" | "help",
 ): string {
+  validateMessageIdentity(functionId, overloadId, path);
+  if (typeof value === "number" && !Number.isFinite(value)) {
+    throw new TypeError("Choice values used in message IDs must be finite numbers.");
+  }
   const valueType = value === null ? "null" : typeof value;
   const identity = valueType + ":" + JSON.stringify(value);
   return ["rstats-ui", functionId, overloadId, path, "choice", identity, field]
@@ -75,7 +84,7 @@ function canonicalLocale(locale: string): string {
 
 function defaultFormatMessage(message: string, params?: UiMessageParams): string {
   if (!params) return message;
-  return message.replace(/\{([A-Za-z_][A-Za-z0-9_.-]*)\}/g, (token, key: string) =>
+  return message.replace(/\\{([A-Za-z_][A-Za-z0-9_.-]*)\\}/g, (token, key: string) =>
     Object.hasOwn(params, key) ? String(params[key]) : token);
 }
 
@@ -169,7 +178,7 @@ export interface UiLocalizationValidationIssue {
 }
 
 function placeholders(message: string): string[] {
-  return [...message.matchAll(/\{\s*([A-Za-z_][A-Za-z0-9_.-]*)\s*(?:,|\})/g)]
+  return [...message.matchAll(/\\{\\s*([A-Za-z_][A-Za-z0-9_.-]*)\\s*(?:,|\\})/g)]
     .map((match) => match[1]!)
     .filter((value, index, values) => values.indexOf(value) === index)
     .sort();
@@ -210,7 +219,7 @@ export function validateUiLocalizationCatalog(
       const found = placeholders(message);
       const previous = referencePlaceholders.get(messageId);
       if (!previous) referencePlaceholders.set(messageId, found);
-      else if (previous.join("\0") !== found.join("\0")) {
+      else if (previous.join("\\0") !== found.join("\\0")) {
         issues.push({
           code: "placeholder-mismatch",
           locale,
