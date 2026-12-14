@@ -30,7 +30,8 @@ function fitMv(i: Opts, o: Opts): RmaMvResult {
   if (Array.isArray(o.mods)) opts.mods = nums(o.mods);
   if (o.dfs !== undefined && typeof o.dfs !== "string") opts.dfs = nums(o.dfs);
   if (o.R !== undefined) opts.R = { species: namedMatrix(o.R.species) };
-  if (o.dist !== undefined && typeof o.dist !== "string") opts.dist = namedMatrix(o.dist);
+  // (a null dist, the contract audit's option-null, goes to the library as null: 1.44.4)
+  if (o.dist !== undefined && typeof o.dist !== "string") opts.dist = o.dist === null ? null : namedMatrix(o.dist);
   for (const k of ["sigma2", "tau2", "rho"]) if (o[k] !== undefined) opts[k] = fixedComponents(o[k]);
   return rmaMv(nums(i.yi), nums(i.vi), opts as RmaMvOptions);
 }

@@ -363,6 +363,8 @@ export function solve(a: MatrixInput, b: MatrixInput, options?: SolveOptions): n
 export function solve(a: MatrixInput, b?: VectorOrMatrix, options?: SolveOptions): number[] | number[][];
 export function solve(a: MatrixInput, b?: VectorOrMatrix, options: SolveOptions = {}): number[] | number[][] {
   checkOptions(options, SOLVE_KEYS, "solve"); // generated: option-keys.mjs
+  // 1.44.4: a null b (R's NA) failed inside with a TypeError; leaving b out gives the inverse
+  if ((b as unknown) === null) throw new RangeError("'b' is null (R's NA); leave it out for the inverse");
   a = naNumbers(a); // generated: na-normalize.mjs
   b = naNumbers(b); // generated: na-normalize.mjs
   const A = toMat(a);

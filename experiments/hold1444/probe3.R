@@ -1,0 +1,12 @@
+# 1.44.4, probe 3: linalg H2 on the reviewer's own matrix (rank 1 by the tolerance), printed to 17 digits.
+p17 <- function(v) paste(sprintf("%.17g", v), collapse = " ")
+X3 <- cbind(c(1, 1, 1), c(1, 1 + 1e-8, 1))
+q3 <- qr(X3)
+cat("rank", q3$rank, "pivot", q3$pivot, "\n")
+cat("qr.X", p17(qr.X(q3)), "\n")
+cat("qr.X - X3", p17(qr.X(q3) - X3), "\n")
+cat("qr.qty", p17(qr.qty(q3, c(1, 2, 3))), "\n")
+cat("qr.qy", p17(qr.qy(q3, c(1, 2, 3))), "\n")
+cat("qr.Q", p17(qr.Q(q3)), "\n")
+cat("qr.R", p17(qr.R(q3)), "\n")
+cat("qr.coef", p17(qr.coef(q3, c(1, 2, 3))), "\n")

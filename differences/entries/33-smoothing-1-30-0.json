@@ -820,8 +820,8 @@
       },
       "version": "1.35.1",
       "text": {
-        "en": "- **smooth's kind \"3\" on three values** (`tukeySmooth`, 1.35.1): R's Tukey end rule reads beyond the vector (`smooth(c(559.78, 18, 12), \"3\")` gives 54 = 3 × 18 − 2 × 0 at the first end; other runs leave the ends); rStats.js leaves the ends of three values.",
-        "ja": "- **3 つの値での smooth の種類 \"3\"** (`tukeySmooth`, 1.35.1): R の Tukey の端の規則はベクトルの外を読みます (`smooth(c(559.78, 18, 12), \"3\")` は最初の端で 54 = 3 × 18 − 2 × 0 を返し、ほかの実行では端を残す)。rStats.js は 3 つの値の端を残します。"
+        "en": "- **smooth's kind \"3\" on three values** (`tukeySmooth`, 1.35.1): R's Tukey end rule reads beyond the vector (`smooth(c(559.78, 18, 12), \"3\")` gives 54 = 3 × 18 − 2 × 0 at the first end; other runs leave the ends); rStats.js applies Tukey's rule to three values as kind \"3R\" does (1.44.4; it left the ends before, and differed from R in 7 of the 14 designed cases of experiments/hold1444/probe2.out): `c(5, 1, 1)` gives 1 1 1 where R gives 3 1 1, and the result shifts with the data, which R's does not (`c(105, 101, 101)`: R 105 101 101).",
+        "ja": "- **3 つの値での smooth の種類 \"3\"** (`tukeySmooth`, 1.35.1): R の Tukey の端の規則はベクトルの外を読みます (`smooth(c(559.78, 18, 12), \"3\")` は最初の端で 54 = 3 × 18 − 2 × 0 を返し、ほかの実行では端を残す)。rStats.js は種類 \"3R\" と同じく 3 つの値にも Tukey の規則を当てます (1.44.4。以前は端を残し、experiments/hold1444/probe2.out の設計した 14 例中 7 例で R と違った)。`c(5, 1, 1)` は 1 1 1 (R は 3 1 1) で、結果はデータの平行移動に従います (R は従わない: `c(105, 101, 101)` で R は 105 101 101)。"
       },
       "functions": [
         "tukeySmooth"
@@ -841,7 +841,9 @@
       },
       "reports": [],
       "evidence": [
-        "experiments/smooth130-tukey.json"
+        "experiments/smooth130-tukey.json",
+        "experiments/hold1444/probe2.out",
+        "experiments/review1444-log.md"
       ],
       "followUp": [],
       "review": {

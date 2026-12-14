@@ -1,5 +1,5 @@
 {
- "$comment": "The parts of src for scripts/glm-review.mjs (1.44.3): the areas not reviewed by Claude's agents, in files of at most about 6000 lines.",
+ "$comment": "The parts of src for scripts/glm-review.mjs (1.44.3): the areas not reviewed by Claude's agents, in files of at most about 6000 lines. 1.44.4: special1 and timeseries2 split (the model's reasoning ran to the output limit on the whole parts).",
  "parts": {
   "descriptive1": {
    "title": "descriptive statistics, 1 of 2",
@@ -269,6 +269,55 @@
     "src/special/polevl.ts",
     "src/special/psigamma.ts",
     "src/special/rCompatible.ts"
+   ]
+  },
+  "special1a": {
+   "title": "special functions, 1 of 2, split for 1.44.4 (a: Bessel, choose, erf, extra)",
+   "files": [
+    "src/special/besselIK.ts",
+    "src/special/besselJY.ts",
+    "src/special/besselSeries.ts",
+    "src/special/constants.ts",
+    "src/special/choose.ts",
+    "src/special/erf.ts",
+    "src/special/extra.ts"
+   ]
+  },
+  "special1b": {
+   "title": "special functions, 1 of 2, split for 1.44.4 (b: gamma, incomplete gamma, beta, double-double)",
+   "files": [
+    "src/special/gamma.ts",
+    "src/special/igam.ts",
+    "src/special/igamAsympCoeff.ts",
+    "src/special/igami.ts",
+    "src/special/lgammaDiff.ts",
+    "src/special/beta.ts",
+    "src/special/dd.ts"
+   ]
+  },
+  "special1c": {
+   "title": "special functions, 1 of 2, split for 1.44.4 (c: incomplete beta)",
+   "files": [
+    "src/special/incbet.ts",
+    "src/special/incbetLargeA.ts",
+    "src/special/incbetPrefactor.ts",
+    "src/special/incbetTemme.ts"
+   ]
+  },
+  "timeseries2a": {
+   "title": "time series, 2 of 2, split for 1.44.4 (a: structTS, tseries)",
+   "files": [
+    "src/timeseries/structTS.ts",
+    "src/timeseries/tseries.ts"
+   ]
+  },
+  "timeseries2b": {
+   "title": "time series, 2 of 2, split for 1.44.4 (b: spectrum, stl, scale, statsTs)",
+   "files": [
+    "src/timeseries/spectrum.ts",
+    "src/timeseries/stl.ts",
+    "src/timeseries/scale.ts",
+    "src/timeseries/statsTs.ts"
    ]
   }
  }

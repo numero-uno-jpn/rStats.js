@@ -80,8 +80,10 @@ function tukeyEnds(y: number[], x: readonly number[]): void {
 function smooth3(x: readonly number[], tukey: boolean): { y: number[]; iter: number } {
   if (x.length < 3) return { y: x.slice(), iter: 0 };
   const y = pass3(x);
-  // (as R, not for n = 3, where the rule would read the other end: experiments/smooth130-tukey.json, n3)
-  if (tukey && x.length > 3) tukeyEnds(y, x);
+  // (also for n = 3, as kind "3R" and Tukey's rule: R's smooth(x, "3") at n = 3 reads the left end against 0 for
+  // y[2], so that (5, 1, 1) gives 3 1 1 and the result does not shift with the data; the user's decision of
+  // 2026-12-14, experiments/review1444-log.md 1)
+  if (tukey) tukeyEnds(y, x);
   // R's iter: 1 when the pass changed something
   return { y, iter: sameValues(y, x) ? 0 : 1 };
 }

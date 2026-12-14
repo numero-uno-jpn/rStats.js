@@ -226,9 +226,15 @@ export function nlminb(start: readonly number[], objective: (x: number[]) => num
   let prevF = f0, lastRel = Infinity, lastX = x0.slice(), lastStep = Infinity;
   let current = x0.slice(), currentF = f0;
   let unbounded = false;
+  // (an objective that is not finite during the run: R's PORT warns "NA/NaN function evaluation" for NA and NaN, and a
+  // run that cannot go on from there ends with "false convergence (8)"; this method's line search ended abnormally
+  // and was reported as X-convergence with convergence 0: experiments/hold1444, optim G2)
+  let nonFinite = false, sawNaN = false;
   const r = lbfgsb(n, 5, x0, lower, upper, nbd, Math.max((relTol * 1e-4) / Number.EPSILON, 1), 0, (x) => {
     const fx = f(x);
     if (!Number.isFinite(fx)) {
+      nonFinite = true;
+      if (Number.isNaN(fx)) sawNaN = true;
       if (fx === -Infinity) unbounded = true;
       return { f: Number.MAX_VALUE, g: new Array<number>(n).fill(0) };
     }
@@ -282,8 +288,9 @@ export function nlminb(start: readonly number[], objective: (x: number[]) => num
     message = relOk && xOk ? "both X-convergence and relative convergence (5)" : relOk ? "relative convergence (4)" : "X-convergence (3)";
   } else if (nf >= evalMax) { convergence = 1; message = "function evaluation limit reached without convergence (9)"; }
   else if (iterations >= iterMax) { convergence = 1; message = "iteration limit reached without convergence (10)"; }
+  else if (nonFinite) { convergence = 1; message = "false convergence (8)"; }
   else message = "X-convergence (3)";
-  return reported("nlminb", { par, objective: obj, convergence, iterations, evaluations: [nf, ng], message, warnings: [] });
+  return reported("nlminb", { par, objective: obj, convergence, iterations, evaluations: [nf, ng], message, warnings: sawNaN ? ["NA/NaN function evaluation"] : [] });
 }
 
 /**

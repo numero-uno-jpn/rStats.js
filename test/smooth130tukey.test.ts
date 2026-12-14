@@ -42,7 +42,9 @@ describe("tukeySmooth", () => {
   });
   it("short vectors, constant, errors", () => {
     for (let n = 0; n <= 5; n++) for (const kind of ["3RS3R", "3RSS", "3RSR", "3R", "3", "S"] as TukeySmoothKind[]) {
-      const r = T[`n${n}|${kind}`];
+      // (n3|3: R's 4 3 3 reads the left end against 0; rStats.js applies Tukey's rule, 3 3 3: the user's decision of
+      // 2026-12-14, experiments/review1444-log.md 1)
+      const r = n === 3 && kind === "3" ? { value: [3, 3, 3], attrs: { iter: 1 } } : T[`n${n}|${kind}`];
       const got = tukeySmooth([4, 1, 3, 6, 2].slice(0, n), { kind });
       expect(got.y, `n${n}|${kind}`).toEqual(arr(r.value));
       if (r.attrs.iter !== undefined) expect(got.iter, `n${n}|${kind}`).toBe(r.attrs.iter);

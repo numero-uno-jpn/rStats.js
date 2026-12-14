@@ -266,6 +266,10 @@ export function naiveBayesPredict(fit: NaiveBayesFit, newdata: DataFrame | reado
   const k = fit.levels.length;
   const total = fit.apriori.reduce((s, v) => s + v, 0);
   const warnings: string[] = [];
+  // (a fitted predictor missing from newdata is left out, as R, which warns with its type-mismatch text for it:
+  // experiments/hold1444, multivariate G2; the predictions were the same but no warning was given)
+  const missing = fit.predictors.find((v) => !(v in cols));
+  if (missing !== undefined && n > 0) warnings.push(`Type mismatch between training and new data for variable '${missing}'. Did you use factors with numeric labels for training, and numeric values for new data?`);
   const raw: number[][] = [];
   const cls: (string | null)[] = [];
   for (let i = 0; i < n; i++) {
