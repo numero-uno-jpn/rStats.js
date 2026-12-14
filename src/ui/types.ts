@@ -69,6 +69,7 @@ export interface UiOverloadMetadata {
   readonly returnType: string;
   readonly signature: string;
   readonly controls: readonly UiControlMetadata[];
+  readonly controlExclusions?: readonly string[];
 }
 
 export type UiFunctionRole = "analysis" | "support" | "developer" | "unclassified";
