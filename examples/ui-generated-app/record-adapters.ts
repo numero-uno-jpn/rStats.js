@@ -76,10 +76,17 @@ export function namesTransformAdapter(
   callbacks: Readonly<Record<string, (part: string) => PivotValue>>,
 ): UiWidgetAdapter {
   const callbackIds = new Map<(part: string) => PivotValue, string>();
-  for (const [id, callback] of Object.entries(callbacks)) callbackIds.set(callback, id);
+  for (const [id, callback] of Object.entries(callbacks)) {
+    if (!id.trim()) throw new TypeError("Callback registry IDs must not be empty.");
+    if (typeof callback !== "function") throw new TypeError("Callback registry values must be functions.");
+    if (callbackIds.has(callback)) {
+      throw new Error("A callback must have exactly one registry ID: " + id);
+    }
+    callbackIds.set(callback, id);
+  }
   return createRecordAdapter((source) => {
     const record = parseJsonRecord(source);
-    const resolved: Record<string, (part: string) => PivotValue> = {};
+    const resolved = Object.create(null) as Record<string, (part: string) => PivotValue>;
     for (const [name, callbackId] of Object.entries(record)) {
       if (typeof callbackId !== "string" || !Object.hasOwn(callbacks, callbackId)) {
         throw new TypeError("「" + name + "」には登録済み callback ID を指定してください。");
@@ -134,10 +141,16 @@ export function timeOperationRegistryAdapter(
   operations: Readonly<Record<string, unknown>>,
 ): UiWidgetAdapter {
   const operationIds = new Map<unknown, string>();
-  for (const [id, operation] of Object.entries(operations)) operationIds.set(operation, id);
+  for (const [id, operation] of Object.entries(operations)) {
+    if (!id.trim()) throw new TypeError("Time-operation registry IDs must not be empty.");
+    if (operationIds.has(operation)) {
+      throw new Error("A time operation must have exactly one registry ID: " + id);
+    }
+    operationIds.set(operation, id);
+  }
   return createRecordAdapter((source) => {
     const record = parseJsonRecord(source);
-    const resolved: Record<string, unknown> = {};
+    const resolved = Object.create(null) as Record<string, unknown>;
     for (const [name, operationId] of Object.entries(record)) {
       if (typeof operationId !== "string" || !Object.hasOwn(operations, operationId)) {
         throw new TypeError("「" + name + "」には登録済み operation ID を指定してください。");
