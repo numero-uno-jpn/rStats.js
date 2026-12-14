@@ -94,3 +94,6 @@ The existing `EMMEANS_MODEL_RESULT_KINDS` export remains as a backward-compatibl
 
 
 The matrix adapter regression cases also exercise widget dispatch for all ten analysis-role matrix controls: the function-specific path selects its own default matrix, edited finite rectangular matrices reach `onChange`, and a path registered to another function is rejected. This test coverage is at the adapter boundary; the sample's actual statistical invocation examples remain `princomp` and `varimax`.
+
+
+The emmeans-family model picker is wired to `EMMEANS_CONSUMER_MODEL_KINDS`, a single consumer-keyed contract map. The current sample uses the `emmeans` entry; the same registry can filter candidates for `emtrends`, `refGrid`, and `jointTests` without accidentally offering an existing `emmGrid` to consumers that require a fitted model or `emmprep` result. Regression coverage checks the mapping and the grid exclusions.
