@@ -7,8 +7,24 @@ import {
   namesTransformAdapter,
   timeOperationRegistryAdapter,
 } from "../examples/ui-generated-app/record-adapters.js";
+import {
+  createAnalysisMatrixAdapters,
+  matrixInputAdapter,
+} from "../examples/ui-generated-app/matrix-adapters.js";
 
 
+
+describe("sample UI matrix adapter factory", () => {
+  it("requires exactly the registered function paths and valid defaults", () => {
+    expect(() => createAnalysisMatrixAdapters("princomp", {})).toThrow(/default matrix is required/);
+    expect(() => createAnalysisMatrixAdapters("princomp", { x: [[1]], extra: [[2]] })).toThrow(/No matrix adapter path/);
+    expect(() => createAnalysisMatrixAdapters("princomp", { x: [[1], [2, 3]] })).toThrow(/same number of columns/);
+    expect(() => createAnalysisMatrixAdapters("princomp", { x: [[1, Number.POSITIVE_INFINITY]] })).toThrow(/finite numbers/);
+    expect(() => createAnalysisMatrixAdapters("unknown" as never, { x: [[1]] })).toThrow(/Unknown analysis matrix function/);
+    expect(() => matrixInputAdapter([[Number.NaN]])).toThrow(/finite numbers/);
+    expect(() => createAnalysisMatrixAdapters("mvrnorm", { Sigma: [[1]] })).not.toThrow();
+  });
+});
 describe("sample UI record registry adapters", () => {
   it("rejects ambiguous callback identities and invalid callback entries", () => {
     const callback = (value: string) => value;
