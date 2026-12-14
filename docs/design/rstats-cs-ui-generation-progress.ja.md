@@ -688,3 +688,10 @@ No changes were made to `main`; no merge or pull request was created. Stop point
 - これは factory 登録表の静的契約テストであり、各統計関数の実呼び出しやブラウザー画面での invocation 検証ではない。TypeScript / Vitest は未実行。
 - commit: `37ebab2`。
 - sample README の regression coverage 記述にも analysis matrix 10関数の登録テストを反映。commit `36fbccb`。
+
+## 2026-12-15 — function-scoped record adapter registration coverage
+
+- `createRecordInputAdapters` の8関数（aggregate / distSummary / btm / mediate / nls / pivotLonger / rmaMv / tmerge）すべてについて、`record-input` adapter map を取得できることを unit test 化。
+- pivotLonger / tmerge は callback / time-operation registry 未指定時に拒否し、登録済み registry を渡した場合に factory が生成できることも記述した。
+- README に8関数の factory 登録テストを追記。commit: `38987aa` tests、`20ca78a` documentation。
+- テストは未実行。実際の DOM input → function invocation は未確認。
