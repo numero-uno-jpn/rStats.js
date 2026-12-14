@@ -456,6 +456,16 @@ describe("framework-neutral UI metadata", () => {
     });
     expect(projected.ok).toBe(true);
     if (projected.ok) expect(projected.value).toEqual(princompPredict(fitted.value, newdata));
+
+    const vector = [3, 1];
+    const projectedVector = invokeUiFunction(princompPredict, predictDefinition, {
+      fit: fitted.value,
+      newdata: vector,
+    });
+    expect(projectedVector.ok).toBe(true);
+    if (projectedVector.ok) {
+      expect(projectedVector.value).toEqual(princompPredict(fitted.value, vector));
+    }
   });
 
   it("requires an overload selection when a function has multiple overloads", () => {
