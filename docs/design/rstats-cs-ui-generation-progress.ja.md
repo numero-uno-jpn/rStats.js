@@ -213,6 +213,8 @@ UI metadata manifest に、関数、overload、parameter、再帰型構造、con
 - 次の UI workflow run `49302626800` は全工程成功。TypeScript typecheck、UI tests 19/19、inventory からの UI manifest 生成、両 JSON Schema validation、gap report 生成、npm pack dry-run、artifact upload まで通過。
 - role classification は 923 function 全件を分類し、analysis 783 / support 42 / developer 98 / unclassified 0。overload 1,036、parameter 2,499、generated control 5,648。control gap report は 5,414 controls / 12,088 gap entries を検出（adapter-required 234、fallback label 5,394、missing help 1,463、type-only metadata 4,994、unknown widget 3）。これらは意図的な generic control も含むため、個別精査の優先順位付けに使う。
 - 同時に起動した既存 inventory workflow `49302626759` は UI 変更とは別に、`wilcox-test.json` の interface control options が boolean / null を含むのに function schema が string のみ許可している問題で失敗。schema の options item を string / number / boolean / null の union に拡張し、既存 contract の表現と schema を一致させた（commit `0482591`）。
+- inventory workflow run `49303030054` では contract validation が成功した後、`check-exports.mjs` が新設した JSON data export `./ui-metadata` を TypeScript source entry として誤認して失敗。JSON metadata export は callable API ではないため、TypeScript entry mapping から除外し、内容検証は専用 UI metadata workflow に委譲した（commit `65171e6`）。
+
 
 
 
