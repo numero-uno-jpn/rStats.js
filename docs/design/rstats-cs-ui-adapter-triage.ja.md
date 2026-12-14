@@ -81,3 +81,30 @@ analysis role の残り17件:
 5. matrix-picker の残りの analysis functions に同じ matrix adapter を適用できることをサンプルで示す。developer 34件は後回しにする。
 
 実行検証は現在の作業指示に従い未実施。artifact に基づく静的な分類と実装判断であり、最新 manifest による再計測や CI 成功を意味しない。
+
+
+## 7. record-input 56件の型別レビュー
+
+既存 artifact の parameter shape / nested property shape を調べ、56件を次のように分類した。
+
+| 意味上のまとまり | 件数 | 型の形 | adapter 方針 |
+|---|---:|---|---|
+| factor contrasts map | 17 | `Record<string, ContrastName / DesignContrast>` | JSON object editor を共通利用可能。値の選択肢は function metadata の acceptedValues を優先 |
+| factor levels map | 15 | `Record<string, string[]>` | JSON object editor を共通利用可能。キーは変数名、値は順序付き水準 |
+| reference-grid level map | 16 | `Record<string, GridValue[]>`、GridValue は string / number | JSON object editor を共通利用可能。文字列と数値を保持 |
+| その他の用途固有 map | 8 | 下記 | 個別の値型と意味を確認して適用 |
+
+その他8件:
+
+- `aggregate.by`: `GroupingLabels` の map。
+- `distSummary.params`: 数値または未指定の分布パラメータ map。
+- `btm.options.contestCovariates`: 文字列ペアの map。
+- `mediate.options.covariates`: 数値 map。
+- `nls.options.start`: 数値 map。
+- `pivotLonger.options.namesTransform`: 値が callback function。JSON object editor だけでは表現できず、関数名から callback を引くアプリ側 registry が必要。
+- `rmaMv.options.R`: named matrix の map。JSON object editor は入力形式として使えても、matrix shape の検証・変換を別途要する。
+- `tmerge.options.ops`: time-dependent operation の map。operation value の具体的な shape に沿った専用 editor / registry が必要。
+
+このレビューから、record-input 56件のうち48件（contrasts / levels / reference-grid maps）は構造上 JSON-compatible であり、今回追加した generic JSON record adapter と既存 argument builder の shape validation を共通経路にできる。残り8件は一律に JSON editor で完結すると見なさず、上記の用途別 adapter を使う。
+
+なお、この結論は型形状に基づく UI 入力方式の分類であり、各 map の統計的な意味や値の妥当性を保証するものではない。特に contrasts の各水準・対比の意味、reference-grid の変数名、callback registry の対応は関数側の契約に従う。
