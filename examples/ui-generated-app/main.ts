@@ -31,11 +31,17 @@ const pcaMatrix = [
 ];
 const predictionMatrix = [[2.0, 2.5, 1.0]];
 
-function parseNumericMatrix(source: string): number[][] {
+function parseNumericMatrixInput(source: string, allowVector: boolean): number[][] | number[] {
   const value: unknown = JSON.parse(source);
+  if (allowVector && Array.isArray(value) && value.length > 0 &&
+      value.every((cell: unknown) => typeof cell === "number" && Number.isFinite(cell))) {
+    return value as number[];
+  }
   if (!Array.isArray(value) || value.length === 0 ||
       !value.every((row) => Array.isArray(row) && row.length > 0)) {
-    throw new TypeError("行列は空でない数値配列の配列にしてください。");
+    throw new TypeError(allowVector
+      ? "入力は有限な数値ベクトルまたは数値行列にしてください。"
+      : "行列は空でない数値配列の配列にしてください。");
   }
   const width = value[0].length;
   if (!value.every((row) => row.length === width &&
@@ -45,7 +51,7 @@ function parseNumericMatrix(source: string): number[][] {
   return value as number[][];
 }
 
-function matrixAdapter(defaultMatrix: number[][]): UiWidgetAdapter {
+function matrixAdapter(defaultMatrix: number[][], allowVector = false): UiWidgetAdapter {
   return ({ document: ownerDocument, control, value, disabled, onChange }) => {
     const textarea = ownerDocument.createElement("textarea");
     textarea.rows = 7;
@@ -55,7 +61,7 @@ function matrixAdapter(defaultMatrix: number[][]): UiWidgetAdapter {
     textarea.setAttribute("aria-label", control.label + "（JSON 数値行列）");
     textarea.addEventListener("change", () => {
       try {
-        const parsed = parseNumericMatrix(textarea.value);
+        const parsed = parseNumericMatrixInput(textarea.value, allowVector);
         textarea.setCustomValidity("");
         onChange(parsed);
       } catch (error) {
@@ -199,10 +205,10 @@ async function main(): Promise<void> {
   };
   const predictionAdapters: Record<string, UiWidgetAdapter> = {
     "matrix-picker": matrixAdapter(predictionMatrix),
-    "vector-or-matrix-picker": matrixAdapter(predictionMatrix),
-    "vector-or-matrix-input": matrixAdapter(predictionMatrix),
-    "union-input": matrixAdapter(predictionMatrix),
-    "numeric-vector-input": matrixAdapter(predictionMatrix),
+    "vector-or-matrix-picker": matrixAdapter(predictionMatrix, true),
+    "vector-or-matrix-input": matrixAdapter(predictionMatrix, true),
+    "union-input": matrixAdapter(predictionMatrix, true),
+    "numeric-vector-input": matrixAdapter(predictionMatrix, true),
     "model-result-picker": ({ document: ownerDocument, value, disabled, onChange }) => {
       const select = ownerDocument.createElement("select");
       select.disabled = disabled;
