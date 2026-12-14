@@ -1320,3 +1320,22 @@ catalog は47関数となった。実行検証は未実施。
 ### A.109 Beta 分布仕様の型参照照合
 
 `dbeta`、`pbeta`、`qbeta` の3仕様について、common-types registry の引数型・結果型参照と options record の field ID / type / requiredness を静的に照合した。不一致は0件。これはファイル間の静的照合であり、schema validator や TypeScript checker の実行を意味しない。
+
+
+### A.110 実装整備計画の保存と README の整合
+
+2026-12-14 の実装整備計画を `docs/design/rstats-common-spec-execution-plan.ja.md` に保存した。README の scope / Current coverage を 50 draft（仮説検定4、分布27、記述統計18、GLM 1）に統一し、分布関数の説明を全収録分布族に合わせた。全仕様は draft のまま維持する。
+
+### A.111 共通型 registry の監査補助
+
+common-types registry は153型（scalar 7、vector 10、table 1、formula 1、record 65、semantic 62、matrix 2、map 5）。既存 bootstrap validator と JSON Schema の責務を確認し、package の公開 runtime function と catalog の対応、および contract / registry から直接・間接に参照されない型を報告する静的 inventory script `scripts/rstats-cs/report-coverage.mjs` を追加した。実行検証・スクリプト実行は保留。
+
+### A.112 Chi-squared distribution の仕様追加
+
+`dchisq`、`pchisq`、`qchisq` を追加し、catalog を50関数、distributions を27関数とした。central / noncentral chi-squared、density / CDF / quantile、tail / logP、df / ncp の境界を記述した。共通型 `chisq-density-options` と `chisq-tail-options` を追加した。
+
+### A.113 Chi-squared 境界の統計的意味を補足
+
+非心 chi-squared の df = 0 では原点に exp(−ncp/2) の点質量がある。これは density の値とは別であるため dchisq と pchisq に明記した。qchisq ではこの点質量に対応する確率域の quantile が0になることを追記した。また qnchisq の endpoint 処理が ncp の有限値検査に先行するため、ncp = +Infinity の例外的な endpoint 挙動を記録した。
+
+数値計算の実行確認は行っていない。
