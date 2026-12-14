@@ -29,6 +29,17 @@
     <div id="ttest-settings"></div>
     <button id="run-ttest" type="button">2群比較を実行</button>
     <output id="ttest-result" aria-live="polite">データセットを選択して実行してください。</output>
+    <hr>
+    <h2>主成分分析（Matrix adapter の例）</h2>
+    <p>JSON 数値行列を編集し、生成フォームから既存の <code>princomp</code> を呼び出します。</p>
+    <div id="pca-settings"></div>
+    <button id="run-pca" type="button">主成分分析を実行</button>
+    <output id="pca-result" aria-live="polite">行列を確認して実行してください。</output>
+    <h2>新しい観測値の主成分得点（Model-result adapter の例）</h2>
+    <p>直前に作成した PCA fit を選択し、新しい観測値の得点を計算します。</p>
+    <div id="predict-settings"></div>
+    <button id="run-predict" type="button">主成分得点を予測</button>
+    <output id="predict-result" aria-live="polite">主成分分析を実行してから予測してください。</output>
   </main>
   <script type="module" src="../../dist/ui-generated-app.js"></script>
 </body>
