@@ -32,7 +32,7 @@
 
 ### Stage 1 — TypeScript UI 情報の抽出拡張
 
-状態: **実装済み・CI 実行結果待ち**
+状態: **実装済み・CI で初期不具合を検出し修正済み、再検証待ち**
 
 変更:
 
@@ -71,6 +71,10 @@
 - 生成 manifest を JSON Schema で検証する。
 
 生成先は `spec/rstats-cs/generated/ui-api-metadata.json`。inventory と同様に、実際の repository execution によって生成・検証されるまでは生成物をコミット済みと扱わない。
+
+## CI で検出した初期不具合
+
+最初の UI metadata workflow は、TypeScript Compiler API のドキュメント取得 API の呼び出し先が誤っていたため失敗した。Symbol 側の `getDocumentationComment(checker)` を使用するよう修正した。修正後の commit に対する再実行結果はまだ取得できていないため、成功扱いにはしない。
 
 ## 未完了・未検証事項
 
