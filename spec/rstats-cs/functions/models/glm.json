@@ -259,7 +259,7 @@
               },
               {
                 "id": "weights",
-                "type": "numeric-vector-or-column-name",
+                "type": "numeric-vector-with-missing-or-column-name",
                 "required": false,
                 "description": "Non-negative prior weights as an array parallel to data rows or the name of a numeric column.",
                 "gui": {
@@ -278,7 +278,7 @@
               },
               {
                 "id": "offset",
-                "type": "numeric-vector-or-column-name",
+                "type": "numeric-vector-with-missing-or-column-name",
                 "required": false,
                 "description": "Offset added to the linear predictor, as an array parallel to data rows or a numeric column name.",
                 "gui": {
@@ -360,7 +360,7 @@
               },
               {
                 "id": "contrasts",
-                "type": "factor-contrast-map",
+                "type": "factor-contrast-name-map",
                 "required": false,
                 "description": "Contrast coding per factor, using the model-matrix contrast definitions.",
                 "gui": {
