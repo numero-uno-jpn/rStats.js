@@ -396,3 +396,13 @@ UI metadata manifest に、関数、overload、parameter、再帰型構造、con
 - CI artifact review showed all 9 functions without controls have zero input parameters (getRandomSeed and locale providers); changed the gap report to classify them as intentional `noInputFunctions`, and reserve `functionsMissingControls` for functions that do accept inputs but have no controls. This prevents false-positive UI coverage gaps (commits `89bd69b`, `a99bf79`).
 
 - CI artifact gap report inspection identified frequent generated paths (`options`, `x`, `fit`, `n`, `alpha`, `frequency`, `power`, `sigma`, `newdata`, etc.). Expanded the shared fallback label dictionary for statistically unambiguous common names (commit `2b5db4f`). Ambiguous single-letter parameters remain generic rather than receiving guessed statistical meanings.
+
+
+## 2026-12-14 — adapter-backed formula t-test example
+
+- Expanded `examples/ui-generated-app` from the basic mean form to include `tTest` formula overload.
+- Added an application-owned `data-frame-picker` adapter that presents a small demonstration dataset and passes the selected DataFrame object—not a UI-only dataset ID—to the generated argument builder.
+- The example now demonstrates two distinct flows: a built-in numeric-vector control for `mean`, and an app-specific DataFrame adapter for formula-based `tTest`.
+- Updated the sample README and UI generation guide.
+- Commits: `7cee266` page controls; `2155f63` DataFrame adapter and t-test; `f4b646e` sample README; `d99d7d8` guide.
+- Sample typecheck / bundle CI is pending for this expanded example.
