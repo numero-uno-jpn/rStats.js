@@ -440,10 +440,15 @@ The optional `/ui` subpath provides framework-neutral helpers for building setti
 ```ts
 import uiMetadata from "@numero-uno-jpn/rstats/ui-metadata" with { type: "json" };
 import { tTest } from "@numero-uno-jpn/rstats";
-import { resolveUiDefinition, buildFunctionArguments } from "@numero-uno-jpn/rstats/ui";
+import { resolveUiDefinition, buildFunctionArguments, renderUiForm } from "@numero-uno-jpn/rstats/ui";
 
 const definition = resolveUiDefinition(uiMetadata, "rstats.hypothesis.t-test", "samples");
-// Render definition.controls with the UI framework of your choice.
+const form = renderUiForm(definition, {
+  onChange: (path, value) => console.log(path, value),
+  // Supply adapters for app-specific data-frame and matrix pickers.
+});
+document.querySelector("#settings")?.replaceChildren(form);
+
 const built = buildFunctionArguments(definition, {
   x: [5.1, 5.4, 5.8],
   "options.alternative": "two.sided",
@@ -454,4 +459,4 @@ if (built.ok) {
 }
 ```
 
-The helpers resolve overloads, expose defaults and controls, validate basic input shapes and accepted choices, and rebuild positional arguments plus nested options. They do not perform statistical calculations; the existing rStats.js function remains the calculation engine. Widget rendering, layout, data-column pickers and application-specific adapters remain under the app developer's control.
+The helpers resolve overloads, expose defaults and controls, validate basic input shapes and accepted choices, and rebuild positional arguments plus nested options. They do not perform statistical calculations; the existing rStats.js function remains the calculation engine. The optional DOM reference renderer covers common controls; application-specific data-frame and matrix pickers are supplied as adapters, and other UI frameworks can render the same control definitions.
