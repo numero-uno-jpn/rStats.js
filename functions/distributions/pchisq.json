@@ -1,0 +1,153 @@
+{
+  "formatVersion": "0.1.0",
+  "function": {
+    "id": "rstats.distribution.pchisq",
+    "name": "pchisq",
+    "area": "distributions"
+  },
+  "contract": {
+    "overloads": [
+      {
+        "id": "vectorized",
+        "description": "Evaluate the lower- or upper-tail chi-squared cumulative probability.",
+        "arguments": [
+          {
+            "id": "q",
+            "position": 1,
+            "type": "numeric-input",
+            "required": true,
+            "description": "Quantile(s) at which to evaluate the cumulative probability."
+          },
+          {
+            "id": "df",
+            "position": 2,
+            "type": "number",
+            "required": true,
+            "description": "Degrees of freedom."
+          },
+          {
+            "id": "options",
+            "position": 3,
+            "type": "chisq-tail-options",
+            "required": false,
+            "default": {},
+            "description": "Distribution output and noncentrality options.",
+            "options": [
+              {
+                "id": "lowerTail",
+                "type": "boolean",
+                "required": false,
+                "default": true,
+                "description": "Return the lower-tail probability when true; otherwise the upper tail."
+              },
+              {
+                "id": "logP",
+                "type": "boolean",
+                "required": false,
+                "default": false,
+                "description": "Return the natural logarithm of the probability."
+              },
+              {
+                "id": "ncp",
+                "type": "number",
+                "required": false,
+                "description": "Optional noncentrality parameter; omitted selects the central distribution."
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "semantics": {
+    "summary": "Evaluates a chi-squared cumulative distribution probability.",
+    "details": [
+      "For the central distribution, the lower-tail probability is the regularized lower incomplete gamma function P(df/2, q/2); the upper-tail probability is its complement evaluated using the corresponding upper-tail formulation.",
+      "When ncp is supplied, the noncentral chi-squared distribution is used. Its cumulative probability is a Poisson-weighted mixture of central chi-squared probabilities.",
+      "When lowerTail is false, the upper-tail probability P(X > q) is returned.",
+      "When logP is true, the requested tail probability is returned on the natural-log scale.",
+      "Negative df produces NaN. The support is non-negative; finite negative q has lower-tail probability zero and upper-tail probability one for valid parameters. Positive infinity reaches the corresponding probability endpoint.",
+      "Noncentral parameters outside the finite non-negative domain produce NaN."
+    ],
+    "statisticalNotes": [
+      "The function is vectorized: scalar input returns a scalar; number[] input returns a number[]; Float64Array input returns a Float64Array of the same length.",
+      "Omitted ncp selects the central chi-squared distribution. An explicit ncp of zero denotes the same mathematical distribution."
+    ]
+  },
+  "result": {
+    "type": "numeric-result",
+    "fields": [
+      {
+        "id": "value",
+        "type": "numeric-result",
+        "description": "Numeric result with the same shape and representation as the input."
+      }
+    ]
+  },
+  "errors": {
+    "conditions": [
+      {
+        "when": "options contains a key outside the documented option set",
+        "message": "An unknown-option TypeError is raised for pchisq.",
+        "kind": "TypeError"
+      }
+    ],
+    "warnings": []
+  },
+  "interface": {
+    "controls": [
+      {
+        "argument": "q",
+        "widget": "numeric-vector-input",
+        "label": "Quantile(s)",
+        "order": 1
+      },
+      {
+        "argument": "df",
+        "widget": "number-input",
+        "label": "Degrees of freedom",
+        "group": "distribution-parameters",
+        "order": 2
+      },
+      {
+        "argument": "options.lowerTail",
+        "widget": "checkbox",
+        "label": "Return the lower-tail probability when true; otherwise the upper tail.",
+        "group": "distribution-options",
+        "order": 3
+      },
+      {
+        "argument": "options.logP",
+        "widget": "checkbox",
+        "label": "Return the natural logarithm of the probability.",
+        "group": "distribution-options",
+        "order": 4
+      },
+      {
+        "argument": "options.ncp",
+        "widget": "number-input",
+        "label": "Optional noncentrality parameter; omitted selects the central distribution.",
+        "group": "distribution-options",
+        "order": 5
+      }
+    ]
+  },
+  "implementations": {
+    "typescript": {
+      "status": "implemented",
+      "symbol": "pchisq",
+      "source": "src/distributions/chisq.ts"
+    }
+  },
+  "verification": {
+    "tests": [
+      "test/fuzz1351-distributions-dpq.test.ts",
+      "test/distributionProperties.test.ts",
+      "test/core129distributions.test.ts"
+    ],
+    "fixtures": [],
+    "oracle": [
+      "oracle/_fuzz1351-distributions-dpq.R"
+    ]
+  }
+}
