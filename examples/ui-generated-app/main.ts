@@ -362,7 +362,7 @@ async function main(): Promise<void> {
   };
   const fittedModels: Array<{ id: string; label: string; kind: string; value: PrincompResult }> = [];
 
-  const pcaAdapters = createAnalysisMatrixAdapters("princomp", { x: pcaMatrix });
+  const pcaAdapters = createAnalysisMatrixAdapters("princomp", { x: pcaMatrix, covmat: pcaMatrix });
   const predictionAdapters: Record<string, UiWidgetAdapter> = {
     "matrix-picker": matrixInputAdapter(predictionMatrix),
     "vector-or-matrix-picker": matrixInputAdapter(predictionMatrix, true),
