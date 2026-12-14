@@ -1498,3 +1498,10 @@ common-types registry は153型（scalar 7、vector 10、table 1、formula 1、r
 - run 49210505894 で、bootstrap / Ajv / mutation probes / TypeScript Compiler API check がすべて成功。84 contracts の引数・options・result shape check は通過した（64 shape checks は静的に表現できず未確認）。
 - 最終の expression validator は、template literal の backtick と `${...}` が source 上で不正に escape されており Node 24 が parse error を返した。
 - `validate-expressions.mjs` の template literal delimiters を復元。修正後 workflow で expression validation を再実行する。
+
+
+### A.140 — 84関数の仕様検証パイプライン通過
+- run 49210694490 で `npm ci`、bootstrap validation、Ajv catalog / common-types / 全function schemas、Ajv mutation probes、TypeScript Compiler API checks、expression parser checks がすべて成功。
+- TypeScript API check: 84関数、18 public entry points。引数・options・object-result fields を照合し、64 shape checks は静的に表現できず未確認として報告。
+- Expression validator: 21式を parse-only で検証。評価は行っていない。
+- Workflow 全体は coverage gate で失敗。未収録839 distinct functions と未契約 public types が残るための意図した fail-closed。artifact: `16716656329`。
