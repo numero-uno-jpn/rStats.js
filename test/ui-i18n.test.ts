@@ -98,6 +98,11 @@ describe("UI localization", () => {
     const stringValueId = createUiChoiceMessageId("f", "o", "options.method", "1", "label");
     const numberValueId = createUiChoiceMessageId("f", "o", "options.method", 1, "label");
     expect(stringValueId).not.toBe(numberValueId);
+    expect(() => createUiChoiceMessageId("", "o", "path", "BH", "label")).toThrow(/non-empty/);
+    expect(() => createUiChoiceMessageId("f", " ", "path", "BH", "label")).toThrow(/non-empty/);
+    expect(() => createUiChoiceMessageId("f", "o", "", "BH", "label")).toThrow(/non-empty/);
+    expect(() => createUiChoiceMessageId("f", "o", "path", Number.NaN, "label")).toThrow(/finite numbers/);
+    expect(() => createUiChoiceMessageId("f", "o", "path", Number.POSITIVE_INFINITY, "help")).toThrow(/finite numbers/);
   });
 
   it("uses locale parents and fallback locales in order", () => {
