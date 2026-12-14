@@ -194,3 +194,18 @@ export function buildFunctionArguments(
   }
   return { ok: true, args };
 }
+
+export type InvokeUiFunctionResult<T> =
+  | { readonly ok: true; readonly value: T; readonly args: readonly unknown[] }
+  | { readonly ok: false; readonly errors: readonly UiInputError[] };
+
+export function invokeUiFunction<Args extends unknown[], Result>(
+  fn: (...args: Args) => Result,
+  definition: ResolvedUiDefinition,
+  values: Readonly<Record<string, unknown>>,
+): InvokeUiFunctionResult<Result> {
+  const built = buildFunctionArguments(definition, values);
+  if (!built.ok) return built;
+  const value = Reflect.apply(fn, undefined, [...built.args]) as Result;
+  return { ok: true, value, args: built.args };
+}
