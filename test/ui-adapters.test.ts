@@ -1,6 +1,8 @@
 import { describe, expect, it } from "vitest";
 import {
   createModelResultRegistry,
+  modelResultKindsFromTypeText,
+  APP_MODEL_RESULT_KINDS,
   EMMEANS_MODEL_RESULT_KINDS,
   EMMEANS_CONSUMER_MODEL_KINDS,
   LM_CONSUMER_MODEL_KINDS,
@@ -628,5 +630,28 @@ describe("sample UI ANOVA and MANOVA model consumer allowlists", () => {
     expect(registry.list(ANOVA_CONSUMER_MODEL_KINDS.aovSummary).map((entry) => entry.value)).toEqual([lmFit, aovFit]);
     expect(registry.list(ANOVA_CONSUMER_MODEL_KINDS.proj).map((entry) => entry.value)).toEqual([lmFit, aovFit]);
     expect(registry.list(MANOVA_CONSUMER_MODEL_KINDS.manovaSummary).map((entry) => entry.value)).toEqual([manovaFit]);
+  });
+});
+
+
+describe("sample UI typed model-result kind resolver", () => {
+  it("resolves named result types and unions without widening broad or array types", () => {
+    expect(modelResultKindsFromTypeText("LmResult")).toEqual(["lm"]);
+    expect(modelResultKindsFromTypeText("AovStrataFit | LmFormulaResult")).toEqual(["aov", "lm"]);
+    expect(modelResultKindsFromTypeText("GlmnetScalarResult | GlmnetMultinomialResult")).toEqual(["glmnet"]);
+    expect(modelResultKindsFromTypeText("object")).toBeUndefined();
+    expect(modelResultKindsFromTypeText("readonly (GlmerResult | LmerResult | GlmResult)[]")).toBeUndefined();
+  });
+
+  it("accepts application result kinds outside the emmeans fit set", () => {
+    const registry = createModelResultRegistry();
+    const beta = {};
+    const nonlinear = {};
+    registry.register({ id: "beta", label: "Beta regression", kind: "betareg", value: beta });
+    registry.register({ id: "nls", label: "Nonlinear least squares", kind: "nls", value: nonlinear });
+    expect(registry.list(["betareg"]).map((entry) => entry.value)).toEqual([beta]);
+    expect(registry.list(["nls"]).map((entry) => entry.value)).toEqual([nonlinear]);
+    expect(APP_MODEL_RESULT_KINDS).toContain("betareg");
+    expect(APP_MODEL_RESULT_KINDS).toContain("nls");
   });
 });
