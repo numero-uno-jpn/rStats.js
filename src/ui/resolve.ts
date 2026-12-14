@@ -1,3 +1,4 @@
+import { evaluateUiCondition } from "./conditions.js";
 import type {
   ResolvedUiDefinition,
   UiControlMetadata,
@@ -72,10 +73,37 @@ export function resolveUiDefinition(
     description: fn.description,
     areas: fn.areas,
     overloadId: overload.id,
+    overloadIds: fn.overloads.map((item) => item.id),
     signature: overload.signature,
     returnType: overload.returnType,
     parameters: overload.parameters,
     controls,
     initialValues,
   };
+}
+
+export function getVisibleUiControls(
+  definition: ResolvedUiDefinition,
+  values: Readonly<Record<string, unknown>> = {},
+): readonly UiControlMetadata[] {
+  return definition.controls.filter((control) =>
+    !control.visibleWhen || evaluateUiCondition(control.visibleWhen, {
+      overload: definition.overloadId,
+      overloadIds: definition.overloadIds,
+      values,
+      literals: definition.overloadIds,
+    }));
+}
+
+export function isUiControlEnabled(
+  definition: ResolvedUiDefinition,
+  control: UiControlMetadata,
+  values: Readonly<Record<string, unknown>> = {},
+): boolean {
+  return !control.enabledWhen || evaluateUiCondition(control.enabledWhen, {
+    overload: definition.overloadId,
+    overloadIds: definition.overloadIds,
+    values,
+    literals: definition.overloadIds,
+  });
 }
