@@ -660,7 +660,16 @@ No changes were made to `main`; no merge or pull request was created. Stop point
 - commits: `add3c4a` adapter validation、`7e0c372` sample documentation。
 - 実行検証は省略。TypeScript compile / Vitest / metadata generation / schema validation / CI / browser interaction は未実施。
 - 追加の fail-fast: `createAnalysisMatrixAdapters` は未知の function name、必要 path の default 欠落、登録外 default path を factory 作成時に拒否する。以前は default 欠落が control の初回描画まで遅れていたため、設定不備を早期に特定できるようにした。
-- commit: `081d60e`。引き続き静的確認のみで、実行検証は未実施。\n\n## 2026-12-15 — app-side registry identity hardening\n\n- `namesTransformAdapter` / `timeOperationRegistryAdapter` の registry ID は空文字を拒否し、callback / operation value に複数 ID が割り当てられる曖昧な逆引きを拒否する。callback registry の値は関数であることも確認する。\n- callback / operation の解決結果 map は null prototype で構築し、`__proto__` などのキーを通常のデータ名として保持できるようにした。\n- model-result registry は登録 descriptor の型・ID・label・kind・object value を境界検査し、descriptor の浅いコピーを freeze して保持する。fit / result の value 自体は元の object reference のまま維持し、clone / JSON 化しない。\n- `test/ui-adapters.test.ts` を追加し、fit object identity、descriptor immutability、kind filtering、不正登録、重複 ID を検査するテストを記述。README に境界契約を追記。\n- commits: `27f5981` record registry、`6f9f797` model registry、`80a7b75` tests、`1aa4030` documentation。\n- 静的レビューのみ。TypeScript compile / Vitest / browser interaction / schema validation / CI は未実施。追加 test は未実行で成功扱いにしない。
+- commit: `081d60e`。引き続き静的確認のみで、実行検証は未実施。
+
+## 2026-12-15 — app-side registry identity hardening
+
+- `namesTransformAdapter` / `timeOperationRegistryAdapter` の registry ID は空文字を拒否し、callback / operation value に複数 ID が割り当てられる曖昧な逆引きを拒否する。callback registry の値は関数であることも確認する。
+- callback / operation の解決結果 map は null prototype で構築し、`__proto__` などのキーを通常のデータ名として保持できるようにした。
+- model-result registry は登録 descriptor の型・ID・label・kind・object value を境界検査し、descriptor の浅いコピーを freeze して保持する。fit / result の value 自体は元の object reference のまま維持し、clone / JSON 化しない。
+- `test/ui-adapters.test.ts` を追加し、fit object identity、descriptor immutability、kind filtering、不正登録、重複 ID を検査するテストを記述。README に境界契約を追記。
+- commits: `27f5981` record registry、`6f9f797` model registry、`80a7b75` tests、`1aa4030` documentation。
+- 静的レビューのみ。TypeScript compile / Vitest / browser interaction / schema validation / CI は未実施。追加 test は未実行で成功扱いにしない。
 - 追加レビューで callback / operation の表示用 ID map も null-prototype に統一。`__proto__` を含む入力名が表示用 JSON への変換時に消失・特別扱いされる問題を防止した。
 - `test/ui-adapters.test.ts` に callback の重複 ID / 非関数 / 空 ID、operation の重複 ID / 空 ID の境界テストを追加。import を再取得して静的に確認したが、テストは未実行。
 - commits: `795557f` serialization key safety、`54b5eb9` tests、`1679996` import correction。
