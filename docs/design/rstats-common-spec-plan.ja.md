@@ -1423,3 +1423,8 @@ common-types registry は153型（scalar 7、vector 10、table 1、formula 1、r
 ### A.125 — tTest option metadata の JSON Schema 不整合修正
 - run 49207240664 の `spec:validate` で、tTest の6つの option descriptor に schema 必須の `required` が欠けていることを Ajv が検出した。
 - 全 option に `required: false` を明示した。修正後 workflow で再検証する。
+
+
+### A.126 — Compiler API export checker の構文エラー修正
+- run 49207418159 で bootstrap validation、Ajv の全 function schema、Ajv regression probes まで成功したが、`check-exports.mjs` に同一関数スコープ内の `expectedNames` 二重宣言があり、ESM parse error で停止した。
+- 既存の最初の Set を再利用するよう重複宣言を除去した。修正後 workflow で Compiler API の全署名照合と expression validation を再実行する。
