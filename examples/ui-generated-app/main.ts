@@ -1,7 +1,8 @@
 import { mean } from "@numero-uno-jpn/rstats/descriptive";
 import { tTest } from "@numero-uno-jpn/rstats/tests";
 import { princomp, princompPredict, varimax, type PrincompResult } from "@numero-uno-jpn/rstats/multivariate";
-import { lmer, type LmerResult } from "@numero-uno-jpn/rstats/mixed";
+import { lmer } from "@numero-uno-jpn/rstats/mixed";
+import { createModelResultRegistry, EMMEANS_MODEL_RESULT_KINDS } from "./model-registry.js";
 import { emmeans, emmSummary } from "@numero-uno-jpn/rstats/emmeans";
 import type { UiMetadataManifest, UiWidgetAdapter } from "@numero-uno-jpn/rstats/ui";
 import {
@@ -105,16 +106,20 @@ function createValuePickerAdapter<T>(
 }
 
 function createModelResultPickerAdapter<T>(
-  models: readonly { id: string; label: string; kind: string; value: T }[],
+  models: readonly { id: string; label: string; kind: string; value: T }[] |
+    (() => readonly { id: string; label: string; kind: string; value: T }[]),
   allowedKinds: readonly string[],
   placeholderText: string,
 ): UiWidgetAdapter {
   return createValuePickerAdapter(
-    () => models.filter((model) => allowedKinds.includes(model.kind)).map((model) => ({
-      id: model.id,
-      label: model.label,
-      value: model.value,
-    })),
+    () => {
+      const available = typeof models === "function" ? models() : models;
+      return available.filter((model) => allowedKinds.includes(model.kind)).map((model) => ({
+        id: model.id,
+        label: model.label,
+        value: model.value,
+      }));
+    },
     placeholderText,
   );
 }
@@ -278,7 +283,7 @@ async function main(): Promise<void> {
     ...emmeansDefinition.initialValues,
     specs: "treatment",
   };
-  const mixedModels: Array<{ id: string; label: string; kind: string; value: LmerResult }> = [];
+  const mixedModels = createModelResultRegistry();
   const lmerAdapters: Record<string, UiWidgetAdapter> = {
     "data-frame-picker": createValuePickerAdapter([{
       id: "mixed-demo",
@@ -289,9 +294,9 @@ async function main(): Promise<void> {
   };
   const emmeansAdapters: Record<string, UiWidgetAdapter> = {
     "model-result-picker": createModelResultPickerAdapter(
-      mixedModels,
-      ["lmer"],
-      "先に混合モデルを推定してください",
+      () => mixedModels.list(EMMEANS_MODEL_RESULT_KINDS),
+      EMMEANS_MODEL_RESULT_KINDS,
+      "先に対応するモデルを推定してください",
     ),
     "record-input": recordJsonAdapter,
   };
@@ -329,8 +334,8 @@ async function main(): Promise<void> {
       return;
     }
     const fit = result.value;
-    const modelNumber = mixedModels.length + 1;
-    mixedModels.push({
+    const modelNumber = mixedModels.list().length + 1;
+    mixedModels.register({
       id: "lmer-" + modelNumber,
       label: "Mixed model " + modelNumber,
       kind: "lmer",
