@@ -203,3 +203,12 @@ This split is implemented in `examples/ui-generated-app/record-adapters.ts`. It 
 The sample now has explicit, type-backed allowlists for the emmeans, lm, glm, lmer, glmer, clm, clmm, polr, coxph, coxme, ANOVA, and MANOVA consumer families. The corresponding test cases verify that unrelated fit kinds are excluded. For mixed-model comparison overloads, `lmerAnova` accepts an array of LmerResult and `glmerAnova` accepts an array mixing GlmerResult / LmerResult / GlmResult; these have separate allowlists because they require a multi-select adapter, not the current single-result picker.
 
 This is not yet full coverage of the 150 analysis model-result controls. The app registry's supported kind universe still reflects the emmeans fit set plus emmprep / emmGrid. Other result classes (for example BetaregResult, NlsResult, MultinomResult, RmaResult / RmaMvResult, Glmnet results, and time-series / clustering results) remain to be registered and mapped by overload.
+
+
+## 14. Typed model-result registry and multi-fit picker
+
+- The app registry now supports 55 app-owned model-result kinds, including the emmeans fit kinds and the additional typed result families present in the current inventory. A 56-entry TypeScript result-type alias map resolves to those kinds.
+- `modelResultKindsFromTypeText` conservatively resolves simple named result types and unions; broad `object`, unknown aliases, and array-of-fits types return `undefined` so callers must provide an explicit overload contract.
+- The current inventory has 166 model-result-picker controls (150 analysis + 16 support). 156 have simple named result types covered by the resolver; 10 broad `object` inputs remain on explicit emmeans-family allowlists.
+- `princompPredict` now derives its allowed result kind from the selected overload's `fit` parameter metadata instead of a hardcoded `princomp` string.
+- `createModelResultMultiPickerAdapter` is implemented and tested for array-of-fits overloads: it filters by allowed kinds, preserves exact object references, uses registry order, and enforces a minimum of two selections by default. The `lmerAnova` and `glmerAnova` comparison overloads have separate allowlists, but the visible sample has not yet added their multi-fit forms.
