@@ -5,7 +5,7 @@
 grep で節を探し、全体を読まない)。版の中身は CHANGELOG.md、R との違いは differences/ (docs/differences-from-r.md)、計画は
 ROADMAP.md、作業の細かい記録は experiments/*-log.md。
 
-## 今の状態 (2026-12-14、セッション 80: デバッグの段階、1.44.4 公開済み)
+## 今の状態 (2026-12-15、セッション 80: デバッグの段階、1.44.5 公開済み)
 
 - **機能追加の段階は 1.44.0 で終了** (ユーザーの決定 2026-12-12)。今は「バグを探してつぶし、信頼性を客観的に示す」段階。
   計画は ~/.claude/plans/fancy-fluttering-nova.md、記録はすべて **experiments/debug144-log.md** (決定・所見・修正の経緯を時系列で。
@@ -49,11 +49,24 @@ ROADMAP.md、作業の細かい記録は experiments/*-log.md。
   npm 承認済み (staged 73b5ea5f)。main とタグの push はユーザーが `!` で。公開後の確認: npm の latest 1.44.4、jsDelivr の入口 19・
   chunk 78 すべて 200、Pages の API 英日 1.44.4、公開中のデモ (playwright: v1.44.4、退避なし、エラー 0)。
 
-**次の版は未定**。候補: special1b1 の深い型 (別のモデルか Claude で)、R への報告の候補 (smooth の n = 3 の左端・cpgram の点の数、
-ChatGPT で裏取りしてから)、NaN の選択肢 (null でなく NaN が黙って既定値になる所) の一掃。1.44.2・1.44.3 の記録は
+**1.44.5 (2026-12-14〜15、セッション 80)**: NaN を与えた選択肢も null と同じく R の NA としてエラー (checkOptions、生成の
+NAN_OPTIONS と briefs/debug/nan-handled.json)。契約の監査の性質 option-nan で 65 組 (黙って既定値) と 3 組 (中で失敗) を見つけて
+直した。記録 **experiments/nan1445-log.md**、D1473、手引き 14 章、台帳 NA1。
+- **1.44.5 を 2026-12-15 に公開**: main 02ee630b、CI 緑 (Node 24・22・browser)、タグ v1.44.5、npm 承認済み (staged 75e4d043)。main と
+  タグの push はユーザーが `!` で。公開後の確認: npm の latest 1.44.5、jsDelivr 97 ファイル 200、Pages の API 英日 1.44.5、公開中の
+  デモ (v1.44.5、退避なし、エラー 0)。
+- special1b1 の深い型は未実施のままでよい (ユーザーの判断 2026-12-14)。
+- R への報告 R077 (smooth の 3 つの値の kind "3") と R078 (cpgram の点の数) は、外部の読み手 (ChatGPT) の裏取りの後に文面と
+  R 4.6.2 の再現まで (differences/reports/R077.md・R078.md)。**送るのはユーザー** (下の「ユーザーがすること」)。
+
+**次の版は未定**。候補: 位置の引数の NaN (1.44.4 の位置の null と同じ形、scripts/positional-null-sweep.mjs で洗い出せる)、
+predict.naiveBayes などの範囲の外の小さな端。1.44.2・1.44.3 の記録は
 briefs/handoff/HANDOFF-1.44.2-1.44.3.md に移した。
 
 ## ユーザーがすること (待ち)
+
+- **R への報告 R077・R078 の送付** (bugzilla、文面は differences/reports/R077.md・R078.md の「The text to send」、component は
+  Analyses、cpgram は ChatGPT が Models を勧めた)。送ったら `node scripts/differences.mjs report submit R077 --on YYYY-MM-DD --channel r-bugzilla --ref PR#xxxxx`。
 
 - **MASS への報告 R071〜R076 の送付** (R076 = lda の行列の形の na.omit、2026-12-11 に足した。メール `experiments/mass-email-2026-12.txt` と添付 `.R` は 6 件) (宛先は MASS の保守者 Brian Ripley、DESCRIPTION のアドレス。6 件とも同じ宛先): 文面は
   `differences/reports/R071.md`〜`R075.md` の「The text to send」。R071 theta.ml が尤度の最大点から離れて警告なしで止まる、
