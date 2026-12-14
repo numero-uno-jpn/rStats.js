@@ -1,3 +1,5 @@
+export { renderUiForm } from "./domRenderer.js";
+export type { UiDomRendererOptions, UiWidgetAdapter, UiWidgetAdapterContext } from "./domRenderer.js";
 export { evaluateUiCondition } from "./conditions.js";
 export type { UiConditionContext } from "./conditions.js";
 export {
