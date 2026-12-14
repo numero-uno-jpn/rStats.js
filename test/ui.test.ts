@@ -3,6 +3,7 @@ import { mean } from "../src/descriptive/basic.js";
 import { tTest } from "../src/htest/tTest.js";
 import { pnorm } from "../src/distributions/normal.js";
 import { glm } from "../src/models/glm.js";
+import { princomp, princompPredict } from "../src/multivariate/princomp.js";
 import {
   buildFunctionArguments,
   evaluateUiCondition,
@@ -223,6 +224,54 @@ const manifest: UiMetadataManifest = {
         ],
       }],
     },
+    {
+      id: "rstats.multivariate.princomp",
+      name: "princomp",
+      description: "Principal component analysis.",
+      areas: ["multivariate"],
+      uiRole: "analysis",
+      overloads: [{
+        id: "matrix",
+        signature: "princomp(x, options?)",
+        returnType: "PrincompResult",
+        parameters: [
+          { name: "x", position: 1, required: true, rest: false, typeText: "MatrixInput", shape: {
+            kind: "array", text: "MatrixInput", element: { kind: "array", text: "number[]", element: numberShape },
+          } },
+        ],
+        controls: [
+          { path: "x", widget: "matrix-picker", requiresAdapter: true, source: "preset", label: "Data matrix", help: "", required: true, order: 1 },
+        ],
+      }],
+    },
+    {
+      id: "rstats.multivariate.princomp-predict",
+      name: "princompPredict",
+      description: "Project new observations onto fitted components.",
+      areas: ["multivariate"],
+      uiRole: "analysis",
+      overloads: [{
+        id: "fit-newdata",
+        signature: "princompPredict(fit, newdata)",
+        returnType: "number[][]",
+        parameters: [
+          { name: "fit", position: 1, required: true, rest: false, typeText: "PrincompResult", shape: {
+            kind: "object", text: "PrincompResult", properties: [],
+          } },
+          { name: "newdata", position: 2, required: true, rest: false, typeText: "VectorOrMatrix", shape: {
+            kind: "union", text: "VectorOrMatrix",
+            variants: [
+              { kind: "array", text: "MatrixInput", element: { kind: "array", text: "number[]", element: numberShape } },
+              sampleShape,
+            ],
+          } },
+        ],
+        controls: [
+          { path: "fit", widget: "model-result-picker", requiresAdapter: true, source: "typescript", label: "Fitted PCA model", help: "", required: true, order: 1 },
+          { path: "newdata", widget: "vector-or-matrix-picker", requiresAdapter: true, source: "preset", label: "New observations", help: "", required: true, order: 2 },
+        ],
+      }],
+    },
   ],
 };
 
@@ -384,6 +433,29 @@ describe("framework-neutral UI metadata", () => {
     const result = invokeUiFunction(glm, definition, { x, y, "options.family": family });
     expect(result.ok).toBe(true);
     if (result.ok) expect(result.value).toEqual(glm(x, y, { family }));
+  });
+
+  it("passes matrix input and a selected model result through generated definitions", () => {
+    const matrix = [
+      [2.1, 1.0],
+      [3.4, 0.7],
+      [1.9, 1.5],
+      [5.2, 2.2],
+      [4.4, 1.9],
+    ];
+    const pcaDefinition = resolveUiDefinition(manifest, "princomp", "matrix");
+    const fitted = invokeUiFunction(princomp, pcaDefinition, { x: matrix });
+    expect(fitted.ok).toBe(true);
+    if (!fitted.ok) return;
+
+    const newdata = [[3, 1]];
+    const predictDefinition = resolveUiDefinition(manifest, "princompPredict", "fit-newdata");
+    const projected = invokeUiFunction(princompPredict, predictDefinition, {
+      fit: fitted.value,
+      newdata,
+    });
+    expect(projected.ok).toBe(true);
+    if (projected.ok) expect(projected.value).toEqual(princompPredict(fitted.value, newdata));
   });
 
   it("requires an overload selection when a function has multiple overloads", () => {
