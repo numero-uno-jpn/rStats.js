@@ -114,7 +114,9 @@ const adapters: Record<string, UiWidgetAdapter> = {
 
 adapter は control の path・説明・既定値などを参照できます。値を変更したら `onChange` を呼びます。adapter が返す要素のアクセシビリティ、ラベルとの関連付け、値の型は adapter の責務です。Renderer は返された要素に ID と required / ARIA 属性を設定します。
 
-manifest の `requiresAdapter: true` は、アプリ固有 adapter が必須であることを示します。data-frame / matrix / vector-or-matrix picker、record editor、model-result picker に加え、標準 Renderer に組み込み実装がない widget も該当します。adapter が渡されない場合、標準 Renderer は入力を無効化して必要な adapter 名を表示します。
+manifest の `labelSource: "generated"` は path から作った汎用ラベルであることを示します。利用者に誤解を与える可能性がある専門用語は、アプリ側またはライブラリ側の明示 label で補ってください。
+
+`requiresAdapter: true` は、アプリ固有 adapter が必須であることを示します。data-frame / matrix / vector-or-matrix picker、record editor、model-result picker に加え、標準 Renderer に組み込み実装がない widget も該当します。adapter が渡されない場合、標準 Renderer は入力を無効化して必要な adapter 名を表示します。
 
 ## 6. React / Vue 等への接続
 
