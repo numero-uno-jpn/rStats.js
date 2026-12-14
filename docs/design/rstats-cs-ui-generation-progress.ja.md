@@ -142,6 +142,19 @@ UI metadata manifest に、関数、overload、parameter、再帰型構造、con
 
 テストでは実際の rStats.js `mean` と `tTest` を使い、生成 UI 値から組み立てた引数で呼び出した結果が直接呼び出しと一致することを確認済み。さらに `pnorm` と `glm` を含む4分野の実関数テストを追加し、最新 CI で検証中。
 
+### Stage 6 — 代表分野での end-to-end 検証
+
+状態: **初期ケース完了・分野横断の拡張は継続**
+
+実際の rStats.js 関数を使用して、次の4分野で UI 定義から引数を構築し、既存関数を呼び出すテストを追加した。
+
+- 記述統計: `mean`
+- 仮説検定: `tTest`
+- 分布: `pnorm`
+- 回帰: `glm`
+
+テストでは、生成された argument builder を通した結果と、同じ引数を直接渡した既存関数の結果を照合する。UI 基盤側に統計計算を実装していない。
+
 ## CI / package 検証
 
 専用 GitHub Actions workflow で以下を実行する。
@@ -153,20 +166,19 @@ UI metadata manifest に、関数、overload、parameter、再帰型構造、con
 - `npm pack --dry-run` による prepack と package contents 検証
 - generated UI metadata artifact の upload
 
-2026-12-14 時点で、typecheck、UI runtime tests、実際の rStats.js `mean` / `tTest` 呼び出し、manifest schema validation、`npm pack --dry-run` は成功している。TSDoc default 抽出の smoke test も成功し、manifest では 1,327 controls に documented default が反映され、default conflict は 0 件。条件付き control の欠落値処理と、`pnorm` / `glm` の実関数テストを含む最新 workflow は実行中。
+2026-12-14 時点で、typecheck、UI runtime tests、実際の rStats.js `mean` / `tTest` / `pnorm` / `glm` 呼び出し、manifest schema validation、`npm pack --dry-run` がすべて成功した workflow run を確認済み。TSDoc default 抽出の smoke test も成功し、manifest では 1,327 controls に documented default が反映され、default conflict は 0 件。
 
 ## 未完了・未検証事項
 
-1. 最新の実関数呼び出しテストを含む CI 完了確認。
-2. UI 対象 / 開発者向け / 内部・低水準 / 対象外の公開 API 分類。
-3. 共通 preset の追加と、unknown / opaque widget の adapter 方針。
-4. 統計的意味に関する必要な metadata（単位、値域、選択肢、入力の意味）の不足レポート。
-5. 条件付き UI と nested / discriminated options のより複雑なケース。
-6. データセット列選択・formula・matrix 等の reference adapter。
-7. 分布・検定・回帰・記述統計の代表関数を用いた end-to-end UI 検証。
-8. 結果表示 descriptor（任意の後続機能）。
-9. 利用者向けガイド、sample app、バージョニング・互換性ルールの完成。
+1. UI 対象 / 開発者向け / 内部・低水準 / 対象外の公開 API 分類。
+2. 共通 preset の追加と、unknown / opaque widget の adapter 方針。
+3. 統計的意味に関する必要な metadata（単位、値域、選択肢、入力の意味）の不足レポート。
+4. 条件付き UI と nested / discriminated options のより複雑なケース。
+5. データセット列選択・formula・matrix 等の reference adapter。
+6. 各分野の複数関数・複数 overload を対象にした end-to-end UI 検証。
+7. 結果表示 descriptor（任意の後続機能）。
+8. 利用者向けガイド、sample app、バージョニング・互換性ルールの完成。
 
 ## 次の実装段階
 
-まず最新 CI の完了を確認し、失敗があれば修正する。その後、公開 API を UI 利用目的別に分類し、UI 対象に対して共通 preset と adapter を拡充する。個別関数の UI 実装を増やすのではなく、共通 Renderer が同じ規則で描画できる範囲を広げる。
+次は公開 API を UI 利用目的別に分類し、UI 対象に対して共通 preset と adapter を拡充する。個別関数の UI 実装を増やすのではなく、共通 Renderer が同じ規則で描画できる範囲を広げる。
