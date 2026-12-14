@@ -408,3 +408,10 @@ UI metadata manifest に、関数、overload、parameter、再帰型構造、con
 - Sample typecheck / bundle CI is pending for this expanded example.
 
 - Three controls still classified as `unknown-widget` were previously allowed to use the generic JSON editor. Changed unknown TypeScript shapes to require an app adapter, avoiding guessed JSON values for opaque API types (commit `2270a96`; format note `1a80ba3`).
+
+
+## 2026-12-14 — adapter-backed sample CI
+
+- UI workflow `49307094771` completed successfully after adding the formula-based `tTest` sample: TypeScript typecheck, 19 UI tests, manifest generation / schema validation, gap report, npm pack dry-run, standalone sample TypeScript typecheck, and esbuild browser bundle all passed.
+- The sample now demonstrates a generated built-in vector input (`mean`) and an app-supplied DataFrame picker adapter (`tTest` formula overload). The adapter maps a UI selection to the actual DataFrame object.
+- Latest sample source is type-checked in CI; browser interaction itself has not been manually exercised.
