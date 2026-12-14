@@ -314,7 +314,7 @@ async function main(): Promise<void> {
     if (!result.ok) {
       mixedResultOutput.textContent = result.errors
         .map((error) => error.path + ": " + error.message)
-        .join("\\n");
+        .join("\n");
       return;
     }
     const fit = result.value;
@@ -339,7 +339,7 @@ async function main(): Promise<void> {
     if (!result.ok) {
       emmeansResultOutput.textContent = result.errors
         .map((error) => error.path + ": " + error.message)
-        .join("\\n");
+        .join("\n");
       return;
     }
     emmeansResultOutput.textContent = JSON.stringify(result.value, null, 2);
