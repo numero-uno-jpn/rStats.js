@@ -312,6 +312,11 @@ assertControlWidget("mean", 0, "options.trim", "number-input");
 assertControlWidget("tTest", 0, "x", "numeric-vector-input");
 assertControlWidget("tTest", 0, "options.paired", "checkbox");
 assertControlWidget("glm", 0, "data", "data-frame-picker");
+const glmDataControl = functions.find((item) => item.name === "glm")
+  ?.overloads[0]?.controls.find((control) => control.path === "data");
+if (glmDataControl?.requiresAdapter !== true) {
+  throw new Error("The glm data-frame control must explicitly require an application adapter.");
+}
 
 function assertDocumentedDefault(functionName, overloadIndex, path, expectedValue) {
   const fn = functions.find((item) => item.name === functionName);
