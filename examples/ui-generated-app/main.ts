@@ -6,12 +6,9 @@ import {
   resolveUiDefinition,
 } from "../../dist/entries/ui.js";
 
-const settings = document.querySelector<HTMLDivElement>("#settings");
-const runButton = document.querySelector<HTMLButtonElement>("#run");
-const resultOutput = document.querySelector<HTMLOutputElement>("#result");
-if (!settings || !runButton || !resultOutput) {
-  throw new Error("The sample page is missing a required element.");
-}
+const settings = document.querySelector<HTMLDivElement>("#settings")!;
+const runButton = document.querySelector<HTMLButtonElement>("#run")!;
+const resultOutput = document.querySelector<HTMLOutputElement>("#result")!;
 
 async function main(): Promise<void> {
   const response = await fetch("../../spec/rstats-cs/generated/ui-api-metadata.json");
