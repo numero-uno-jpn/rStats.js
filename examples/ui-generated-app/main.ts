@@ -106,28 +106,6 @@ function createModelResultPickerAdapter<T>(
   );
 }
 
-function matrixInputAdapter(defaultMatrix: number[][], allowVector = false): UiWidgetAdapter {
-  return ({ document: ownerDocument, control, value, disabled, onChange }) => {
-    const textarea = ownerDocument.createElement("textarea");
-    textarea.rows = 7;
-    textarea.disabled = disabled;
-    const matrix = Array.isArray(value) ? value : defaultMatrix;
-    textarea.value = JSON.stringify(matrix, null, 2);
-    textarea.setAttribute("aria-label", control.label + "（JSON 数値行列）");
-    textarea.addEventListener("change", () => {
-      try {
-        const parsed = parseNumericMatrixInput(textarea.value, allowVector);
-        textarea.setCustomValidity("");
-        onChange(parsed);
-      } catch (error) {
-        textarea.setCustomValidity(error instanceof Error ? error.message : "行列の形式が不正です。");
-        textarea.reportValidity();
-      }
-    });
-    return textarea;
-  };
-}
-
 async function main(): Promise<void> {
   const response = await fetch("../../dist/ui-api-metadata.json");
   if (!response.ok) throw new Error("Could not load the generated UI metadata.");
