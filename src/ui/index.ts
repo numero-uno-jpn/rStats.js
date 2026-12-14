@@ -1,4 +1,19 @@
 export { renderUiForm } from "./domRenderer.js";
+export {
+  createUiTranslator,
+  getUiLocalizationCoverage,
+  localizeUiControl,
+  validateUiLocalizationCatalog,
+} from "./i18n.js";
+export type {
+  CreateUiTranslatorOptions,
+  UiLocaleResource,
+  UiLocalizationCatalog,
+  UiLocalizationValidationIssue,
+  UiMessageFormatter,
+  UiMessageParams,
+  UiTranslator,
+} from "./i18n.js";
 export type { UiDomRendererOptions, UiWidgetAdapter, UiWidgetAdapterContext } from "./domRenderer.js";
 export { evaluateUiCondition } from "./conditions.js";
 export type { UiConditionContext } from "./conditions.js";
@@ -13,6 +28,7 @@ export type { InvokeUiFunctionResult } from "./arguments.js";
 export type {
   BuildArgumentsResult,
   ResolvedUiDefinition,
+  UiChoiceMetadata,
   UiControlMetadata,
   UiFunctionMetadata,
   UiFunctionRole,
