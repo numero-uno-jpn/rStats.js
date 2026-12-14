@@ -181,3 +181,18 @@ The separate public API inventory/contract coverage workflow for the same commit
 - The descriptions are drawn from the public signatures and existing function / option documentation, including the vector-as-one-row convention, `center: false`, inverted covariance, optional `princomp` covariance input, and loading-matrix orientation. No mathematical defaults or behavior were changed.
 - Latest successful metadata workflow `49411743709` (commit `6f3e6ec`) reports `parametersWithDocumentation: 1,229` (previously 1,214) and `controlsWithNoHelp: 1,448` (previously 1,463). The adapter count and other gap counts are unchanged.
 - The UI metadata workflow now runs `test/ui-adapters.test.ts` along with the other UI suites. On run `49411123204`, all 52 tests passed across four files, including 21 adapter-specific tests. Run `49411743709` also passed the complete workflow after the TSDoc additions.
+
+
+## 12. Record-input 56 analysis controls: JSON-compatible vs specialized
+
+The 56 analysis-role record-input controls / 33 functions split into 48 JSON-compatible controls and 8 function-specific controls that need additional shape or registry handling:
+
+- **Generic JSON record (48 controls):** remaining controls such as `options.contrasts`, `options.levels`, `options.at`, `options.multLevs`, and other declared record-shaped options. They use `jsonRecordAdapter`; it checks only that the input is a JSON object. The existing argument builder and API remain authoritative for the actual declared shape.
+- **Grouping map (1):** `aggregate.by` → `groupingLabelsAdapter`; preserve key/value mapping without assuming the domain semantics.
+- **Finite numeric maps (3):** `distSummary.params`, `mediate.options.covariates`, `nls.options.start` → `numericRecordAdapter`.
+- **String-pair map (1):** `btm.options.contestCovariates` → `stringPairRecordAdapter`; each entry must be a pair of strings.
+- **Callback registry map (1):** `pivotLonger.options.namesTransform` → `namesTransformAdapter`; JSON stores registry IDs and the adapter restores the original callback references.
+- **Named square-matrix map (1):** `rmaMv.options.R` → `namedMatrixRecordAdapter`; each entry validates unique names and a finite square matrix.
+- **Time-operation registry map (1):** `tmerge.options.ops` → `timeOperationRegistryAdapter`; JSON stores app-owned operation IDs and the adapter restores the original operation objects.
+
+This split is implemented in `examples/ui-generated-app/record-adapters.ts`. It avoids adding one custom adapter per function for the 48 generic controls while keeping the eight exceptional shapes explicit. Support role adds three generic record controls across `emmipData` / `ordinalProbData`; developer role adds 12 locale dictionary controls across `format` / `print` / `toBlocks`, and those are outside the analysis adapter priority.
