@@ -29,6 +29,9 @@ export interface UiParameterMetadata {
   readonly typeText: string;
   readonly shape: UiTypeShape;
   readonly defaultValue?: unknown;
+  readonly documentedDefaultValue?: unknown;
+  readonly defaultExpression?: string;
+  readonly description?: string;
 }
 
 export interface UiControlMetadata {
@@ -39,6 +42,9 @@ export interface UiControlMetadata {
   readonly help: string;
   readonly required: boolean;
   readonly defaultValue?: unknown;
+  readonly defaultSource?: string;
+  readonly defaultExpression?: string;
+  readonly semanticType?: string;
   readonly acceptedValues?: readonly unknown[];
   readonly group?: string;
   readonly order: number;
