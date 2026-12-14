@@ -5,7 +5,7 @@ This directory contains the language-neutral public contracts for rStats functio
 ## Status
 
 - Format version: `0.1.0` (experimental)
-- Current scope: 86 draft function contracts (7 hypothesis tests, 60 distribution functions, 18 descriptive functions, and 1 generalized linear model)
+- Current scope: 88 draft function contracts (9 hypothesis tests, 60 distribution functions, 18 descriptive functions, and 1 generalized linear model)
 - Compatibility: additive only; this directory does not alter the runtime API.
 - License: MIT, subject to the repository license and provenance policy.
 
@@ -76,12 +76,14 @@ constraints.
 
 ## Current coverage
 
-The experimental catalogue currently contains eighty-six drafts:
+The experimental catalogue currently contains eighty-eight drafts:
 
 - `tTest`: two overloads; hypothesis-test options and test-result fields.
 - `corTest`: two-sample and formula/data-frame overloads; Pearson, Kendall, and Spearman correlation tests, alternative hypotheses, exact/asymptotic p-values, confidence intervals, and missing-row handling.
 - `fisherTest`: exact conditional test for 2 × 2 and r × c contingency tables, odds-ratio estimates and intervals, mid-p option, and Monte Carlo p-values.
 - `chisqTest`: goodness-of-fit and independence tests, factor-vector overload, Yates correction, Monte Carlo p-values, and optional N−1 statistic.
+- `ksTest`: one-sample against a CDF and two-sample Kolmogorov-Smirnov tests, exact/asymptotic p-values, and formula overload.
+- `wilcoxTest`: one-sample and paired signed-rank tests, two-sample rank-sum tests, exact conditional procedures, Hodges-Lehmann estimates, and formula overload.
 - `pAdjust`: multiple-comparison p-value adjustment methods, method aliases, NaN preservation, and comparison-count boundaries.
 - `shapiroTest`: Shapiro-Wilk normality test, missing-value handling, sample-size limits, and test-result metadata.
 - `binomTest`: exact binomial test, scalar/pair count forms, probability-ordering p-value, and Clopper-Pearson interval.
