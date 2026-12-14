@@ -28,6 +28,7 @@ describe("sample UI matrix adapter factory", () => {
     expect(() => createAnalysisMatrixAdapters("unknown" as never, { x: [[1]] })).toThrow(/Unknown analysis matrix function/);
     expect(() => matrixInputAdapter([[Number.NaN]])).toThrow(/有限な数値/);
     expect(() => createAnalysisMatrixAdapters("mvrnorm", { Sigma: [[1]] })).not.toThrow();
+    expect(() => createAnalysisMatrixAdapters("princomp", { x: [[1]], covmat: [[1]] })).not.toThrow();
   });
 
   it("provides a factory path for every analysis-role matrix function", () => {
@@ -434,5 +435,39 @@ describe("sample UI emmeans consumer picker contract map", () => {
     expect(EMMEANS_CONSUMER_MODEL_KINDS.jointTests).toEqual(JOINT_TESTS_OBJECT_KINDS);
     expect(EMMEANS_CONSUMER_MODEL_KINDS.emtrends).not.toContain("emmGrid");
     expect(EMMEANS_CONSUMER_MODEL_KINDS.refGrid).not.toContain("emmGrid");
+  });
+});
+
+
+describe("sample UI princomp covariance matrix control", () => {
+  it("routes options.covmat through the same matrix adapter with its own default", () => {
+    const adapter = createAnalysisMatrixAdapters("princomp", {
+      x: [[1, 2], [3, 4]],
+      covmat: [[2, 0.5], [0.5, 1]],
+    })["matrix-picker"]!;
+    const textarea = {
+      rows: 0,
+      disabled: false,
+      value: "",
+      setAttribute() {},
+      addEventListener() {},
+      setCustomValidity() {},
+      reportValidity() {},
+    };
+    const document = {
+      createElement(tag: string) {
+        if (tag !== "textarea") throw new Error("Unexpected element: " + tag);
+        return textarea;
+      },
+    };
+    adapter({
+      document: document as unknown as Document,
+      control: { path: "options.covmat", widget: "matrix-picker", source: "test",
+        label: "Covariance matrix", help: "", required: false, order: 0 } as never,
+      value: undefined,
+      disabled: false,
+      onChange() {},
+    });
+    expect(JSON.parse(textarea.value)).toEqual([[2, 0.5], [0.5, 1]]);
   });
 });
