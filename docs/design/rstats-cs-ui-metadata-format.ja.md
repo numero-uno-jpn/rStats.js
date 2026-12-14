@@ -58,7 +58,7 @@ control には widget、label、help、required、order、default、acceptedValu
 4. **TSDoc の default 記述**: 明示された単純な literal default を解析し、出所を `typescript-doc` として保持する。
 5. **TypeScript 構造情報**: primitive、array、tuple、object、union などから得られる一般的な widget 候補。
 
-default の優先順位は、静的に評価できる TypeScript initializer、既存 contract default、TSDoc から抽出した literal default の順とする。TSDoc の式形式 default は `defaultExpression` として保持し、実行・評価せず初期値には使わない。上位情報が下位情報を補完するが、TypeScript 由来の型・引数構造を黙って変更しない。矛盾がある場合は、後続の resolver / validator で診断対象にする。
+default の優先順位は、静的に評価できる TypeScript initializer、既存 contract default、TSDoc から抽出した literal default の順とする。TSDoc の式形式 default は `defaultExpression` として保持し、実行・評価せず初期値には使わない。TSDoc default と採用した default が異なる場合は、両方を保持し `defaultConflict` として診断する。上位情報が下位情報を補完するが、TypeScript 由来の型・引数構造を黙って変更しない。矛盾がある場合は、後続の resolver / validator で診断対象にする。
 
 ## Widget 候補と意味上の制限
 
