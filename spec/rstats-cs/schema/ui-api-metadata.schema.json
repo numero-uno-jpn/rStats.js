@@ -1,0 +1,391 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://rstats.js/spec/rstats-cs/schema/ui-api-metadata.schema.json",
+  "title": "rStats-CS extracted UI API metadata",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "formatVersion",
+    "generatedFrom",
+    "purpose",
+    "limitations",
+    "summary",
+    "functions"
+  ],
+  "properties": {
+    "formatVersion": {
+      "const": "0.1.0"
+    },
+    "generatedFrom": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1
+    },
+    "purpose": {
+      "type": "string",
+      "minLength": 1
+    },
+    "limitations": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "summary": {
+      "$ref": "#/$defs/summary"
+    },
+    "functions": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/function"
+      }
+    }
+  },
+  "$defs": {
+    "summary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "functionSymbols",
+        "overloads",
+        "parameters",
+        "parametersWithStaticDefaults",
+        "parametersWithDocumentation",
+        "overloadsWithHandAuthoredUiHints",
+        "functionsWithoutContract"
+      ],
+      "properties": {
+        "functionSymbols": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "overloads": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "parameters": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "parametersWithStaticDefaults": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "parametersWithDocumentation": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "overloadsWithHandAuthoredUiHints": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "functionsWithoutContract": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    },
+    "function": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "name",
+        "symbol",
+        "apiIds",
+        "subpaths",
+        "declaration",
+        "overloads"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "symbol": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "apiIds": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "subpaths": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "declaration": {
+          "type": [
+            "object",
+            "null"
+          ]
+        },
+        "contract": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "id",
+            "status"
+          ],
+          "properties": {
+            "id": {
+              "type": "string"
+            },
+            "status": {
+              "type": "string"
+            }
+          }
+        },
+        "overloads": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/overload"
+          }
+        }
+      }
+    },
+    "overload": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "parameters",
+        "returnType",
+        "signature",
+        "handAuthoredUiHints",
+        "contractOverloadId"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "parameters": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/parameter"
+          }
+        },
+        "returnType": {
+          "type": "string"
+        },
+        "signature": {
+          "type": "string"
+        },
+        "handAuthoredUiHints": {
+          "type": "array",
+          "items": {
+            "type": "object"
+          }
+        },
+        "contractOverloadId": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "parameter": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "position",
+        "required",
+        "rest",
+        "typeText",
+        "shape",
+        "description"
+      ],
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "position": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "required": {
+          "type": "boolean"
+        },
+        "rest": {
+          "type": "boolean"
+        },
+        "typeText": {
+          "type": "string"
+        },
+        "shape": {
+          "$ref": "#/$defs/typeShape"
+        },
+        "description": {
+          "type": "string"
+        },
+        "defaultValue": {}
+      }
+    },
+    "typeShape": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "text",
+        "kind",
+        "suggestedWidget"
+      ],
+      "properties": {
+        "text": {
+          "type": "string"
+        },
+        "kind": {
+          "enum": [
+            "any",
+            "unknown",
+            "never",
+            "string",
+            "number",
+            "boolean",
+            "null",
+            "undefined",
+            "void",
+            "union",
+            "intersection",
+            "tuple",
+            "array",
+            "object",
+            "other"
+          ]
+        },
+        "suggestedWidget": {
+          "enum": [
+            "number-input",
+            "checkbox",
+            "text-input",
+            "array-input",
+            "tuple-input",
+            "object-editor",
+            "select",
+            "union-input",
+            "composite-input",
+            "non-input",
+            "unknown"
+          ]
+        },
+        "literalValue": {
+          "type": [
+            "string",
+            "number",
+            "boolean",
+            "null"
+          ]
+        },
+        "acceptedValues": {
+          "type": "array",
+          "items": {
+            "type": [
+              "string",
+              "number",
+              "boolean",
+              "null"
+            ]
+          }
+        },
+        "variants": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/typeShape"
+          }
+        },
+        "members": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/typeShape"
+          }
+        },
+        "elements": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/typeShape"
+          }
+        },
+        "element": {
+          "$ref": "#/$defs/typeShape"
+        },
+        "recursive": {
+          "type": "boolean"
+        },
+        "properties": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/property"
+          }
+        },
+        "indexSignatures": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/indexSignature"
+          }
+        }
+      }
+    },
+    "property": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "optional",
+        "readonly",
+        "type",
+        "description"
+      ],
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "optional": {
+          "type": "boolean"
+        },
+        "readonly": {
+          "type": "boolean"
+        },
+        "type": {
+          "$ref": "#/$defs/typeShape"
+        },
+        "description": {
+          "type": "string"
+        },
+        "defaultValue": {}
+      }
+    },
+    "indexSignature": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "keyType",
+        "value"
+      ],
+      "properties": {
+        "keyType": {
+          "type": "string"
+        },
+        "value": {
+          "$ref": "#/$defs/typeShape"
+        }
+      }
+    }
+  }
+}
