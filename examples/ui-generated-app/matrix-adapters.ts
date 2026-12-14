@@ -87,9 +87,15 @@ export function createAnalysisMatrixAdapters(
   functionName: AnalysisMatrixFunction,
   defaults: Readonly<Record<string, number[][]>>,
 ): Readonly<Record<string, UiWidgetAdapter>> {
-  const paths: readonly string[] = ANALYSIS_MATRIX_CONTROL_PATHS[functionName];
+  const paths: readonly string[] | undefined = ANALYSIS_MATRIX_CONTROL_PATHS[functionName];
+  if (!paths) throw new RangeError("Unknown analysis matrix function: " + String(functionName));
   if (!defaults || Object.keys(defaults).length === 0) {
-    throw new TypeError("At least one default matrix is required for " + functionName + ".");
+    throw new TypeError("A default matrix is required for " + functionName + ".");
+  }
+  for (const path of paths) {
+    if (!Object.hasOwn(defaults, path)) {
+      throw new Error("No default matrix was supplied for " + functionName + "." + path);
+    }
   }
   for (const [path, matrix] of Object.entries(defaults)) {
     if (!paths.includes(path)) {
