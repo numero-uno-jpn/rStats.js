@@ -350,3 +350,76 @@ describe("sample UI consumer-specific model kind allowlists", () => {
     expect(registry.list(JOINT_TESTS_OBJECT_KINDS).map((entry) => entry.value)).toEqual([fit, prepared, grid]);
   });
 });
+
+
+describe("sample UI analysis matrix adapter dispatch", () => {
+  it("binds each registered function path to its own default and preserves edited matrices", () => {
+    const cases = [
+      ["cov2cor", "V"],
+      ["covWt", "x"],
+      ["glm", "x"],
+      ["mahalanobis", "cov"],
+      ["mauchlyTest", "y"],
+      ["mvrnorm", "Sigma"],
+      ["promax", "x"],
+      ["rWishart", "sigma"],
+      ["princomp", "x"],
+      ["varimax", "x"],
+    ] as const;
+
+    for (const [functionName, path] of cases) {
+      const initial = [[1, 0], [0, 1]];
+      const edited = [[2, 0.25], [0.25, 3]];
+      const adapter = createAnalysisMatrixAdapters(functionName, { [path]: initial })["matrix-picker"]!;
+      const textarea = {
+        rows: 0,
+        disabled: false,
+        value: "",
+        setAttribute() {},
+        addEventListener(_type: string, callback: () => void) { listener = callback; },
+        setCustomValidity(message: string) { validity = message; },
+        reportValidity() {},
+      };
+      let listener: (() => void) | undefined;
+      let validity = "";
+      let changed: unknown;
+      const document = {
+        createElement(tag: string) {
+          if (tag !== "textarea") throw new Error("Unexpected element: " + tag);
+          return textarea;
+        },
+      };
+      adapter({
+        document: document as unknown as Document,
+        control: { path, widget: "matrix-picker", source: "test", label: path,
+          help: "", required: true, order: 0 } as never,
+        value: initial,
+        disabled: false,
+        onChange(value) { changed = value; },
+      });
+
+      expect(JSON.parse(textarea.value)).toEqual(initial);
+      textarea.value = JSON.stringify(edited);
+      listener?.();
+      expect(validity).toBe("");
+      expect(changed).toEqual(edited);
+    }
+  });
+
+  it("rejects a control path that does not belong to the selected function", () => {
+    const adapter = createAnalysisMatrixAdapters("mvrnorm", { Sigma: [[1]] })["matrix-picker"]!;
+    const document = {
+      createElement() {
+        throw new Error("The path should be rejected before a widget is created.");
+      },
+    };
+    expect(() => adapter({
+      document: document as unknown as Document,
+      control: { path: "x", widget: "matrix-picker", source: "test", label: "x",
+        help: "", required: true, order: 0 } as never,
+      value: [[1]],
+      disabled: false,
+      onChange() {},
+    })).toThrow(/No matrix adapter path is registered/);
+  });
+});
