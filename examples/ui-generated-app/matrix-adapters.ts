@@ -20,16 +20,28 @@ function parseNumericMatrixInput(source: string, allowVector: boolean): number[]
   return value as number[][];
 }
 
+function validateDefaultMatrix(value: number[][], functionName: string, path: string): void {
+  try {
+    parseNumericMatrixInput(JSON.stringify(value), false);
+  } catch (error) {
+    throw new TypeError("Invalid default matrix for " + functionName + "." + path + ": " +
+      (error instanceof Error ? error.message : String(error)));
+  }
+}
+
 /** Shared JSON editor for finite rectangular matrices, optionally accepting a numeric vector. */
 export function matrixInputAdapter(
   defaultValue: number[][],
   allowVector = false,
 ): UiWidgetAdapter {
+  validateDefaultMatrix(defaultValue, "matrixInputAdapter", "defaultValue");
   return ({ document, control, value, disabled, onChange }) => {
+    const initialValue = Array.isArray(value) ? value : defaultValue;
+    parseNumericMatrixInput(JSON.stringify(initialValue), allowVector);
     const textarea = document.createElement("textarea");
     textarea.rows = 7;
     textarea.disabled = disabled;
-    textarea.value = JSON.stringify(Array.isArray(value) ? value : defaultValue, null, 2);
+    textarea.value = JSON.stringify(initialValue, null, 2);
     textarea.setAttribute("aria-label", control.label + (allowVector
       ? "（JSON 数値ベクトル / 行列）"
       : "（JSON 数値行列）"));
@@ -76,6 +88,15 @@ export function createAnalysisMatrixAdapters(
   defaults: Readonly<Record<string, number[][]>>,
 ): Readonly<Record<string, UiWidgetAdapter>> {
   const paths: readonly string[] = ANALYSIS_MATRIX_CONTROL_PATHS[functionName];
+  if (!defaults || Object.keys(defaults).length === 0) {
+    throw new TypeError("At least one default matrix is required for " + functionName + ".");
+  }
+  for (const [path, matrix] of Object.entries(defaults)) {
+    if (!paths.includes(path)) {
+      throw new Error("No matrix adapter path is registered for " + functionName + "." + path);
+    }
+    validateDefaultMatrix(matrix, functionName, path);
+  }
   return {
     "matrix-picker": (context) => {
       const path = context.control.path.startsWith("options.")
