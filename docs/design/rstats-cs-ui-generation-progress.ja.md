@@ -500,3 +500,9 @@ No changes were made to `main`; no merge or pull request was created. Stop point
 
 - 追加の型整合確認で `princompPredict.newdata` が `VectorOrMatrix`（ベクトルまたは行列）を受け付けることを反映。sample adapter を matrix-only から vector-or-matrix 対応に拡張し、JSON 数値ベクトルと矩形数値行列の両方を有限値検証して、そのまま引数として渡す。
 - `test/ui.test.ts` に同じ fit object に対する vector 入力・matrix 入力の両方の invocation 比較を追加。README / integration guide に両方の入力形状を明記した。テストは未実行。
+
+
+- CI artifact `rstats-cs-ui-api-metadata`（run `49308185694`、commit `2baf690`）を取得し、adapter-required 237 controls を role / widget / function / path 単位で静的に棚卸しした。analysis 184、support 4、developer 49。優先度 P0=3、P1=167、P2=17、P3=4、P4=46。
+- 詳細を `docs/design/rstats-cs-ui-adapter-triage.ja.md` に記録。P1 の中心は data-frame-picker 91、record-input 56、matrix-picker 10、model-result-picker 9、vector-or-matrix-picker 1。P2 の分野固有 widget も全件を列挙した。
+- 調査 artifact は今回の union widget 推定修正より前の manifest（commit `2baf690`）である。最新 generator による再生成後の件数差分は未確認として明記した。
+- 次の実装順を data-frame adapter の汎用化 → record-input の意味別分類 → model-result registry → analysis matrix adapter の横展開 → developer adapter とした。
