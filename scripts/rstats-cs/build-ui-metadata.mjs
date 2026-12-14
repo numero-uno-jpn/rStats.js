@@ -94,9 +94,29 @@ function unionPresetWidget(shape) {
   const concrete = shape.variants.filter((variant) =>
     !["null", "undefined", "void"].includes(variant.kind));
   if (concrete.length === 0) return null;
-  const widgets = concrete.map((variant) =>
+
+  // TypeScript may flatten a named alias whose definition is itself a union
+  // (for example Sample = readonly number[] | Float64Array) into its members.
+  // In that case the constituent uiType shapes no longer carry alias names,
+  // while the top-level type text still preserves the public declaration
+  // (for example MatrixInput | Sample). Recover only complete, known alias
+  // unions; never infer a widget from a partial match.
+  const textParts = typeof shape.text === "string"
+    ? shape.text.split("|").map((part) => part.trim().replace(/^\\((.*)\\)$/u, "$1"))
+    : [];
+  const textAliases = textParts.filter((part) =>
+    Object.hasOwn(presetByAlias, part) && typeof presetByAlias[part]?.widget === "string");
+  const textIsFullyPreset = textParts.length > 0 && textParts.every((part) =>
+    Object.hasOwn(presetByAlias, part) || ["null", "undefined", "void"].includes(part));
+
+  const variantWidgets = concrete.map((variant) =>
     variant.alias ? presetByAlias[variant.alias]?.widget : null);
-  if (widgets.some((widget) => typeof widget !== "string")) return null;
+  const widgets = variantWidgets.every((widget) => typeof widget === "string")
+    ? variantWidgets
+    : textIsFullyPreset && textAliases.length > 0
+      ? textAliases.map((alias) => presetByAlias[alias].widget)
+      : null;
+  if (!widgets || widgets.some((widget) => typeof widget !== "string")) return null;
   const unique = [...new Set(widgets)];
   if (unique.length === 1) return unique[0];
   if (unique.length === 2 && unique.includes("matrix-picker") &&
