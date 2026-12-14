@@ -2,7 +2,7 @@
 
 Generated from the database in this directory by `node scripts/differences.mjs render`; do not edit. How the database works: [README.md](README.md). The documents: [docs/differences-from-r.md](../docs/differences-from-r.md), [viewer](../docs/differences/index.html).
 
-1472 entries (1030 list items, 442 table rows) and 76 reports.
+1472 entries (1030 list items, 442 table rows) and 78 reports.
 
 ## By class
 
@@ -345,6 +345,8 @@ The `topic:` tags: properties across areas, from fixed patterns on the text and 
 | R074 | MASS | theta.ml(limit = 1) fails with "object 'i' not found" | draft |  |  | D1406 |
 | R075 | MASS | The negative binomial deviance takes y log(max(1, y)/mu): not a deviance for 0 < y < 1 | draft |  |  | D1409 |
 | R076 | MASS | lda on a matrix with na.action = na.omit or na.exclude stops with non-conformable arrays | draft |  |  | D1449 |
+| R077 | R (stats) | smooth(x, kind = "3") on three values: the left end does not follow Tukey's end-point rule and does not shift with the data | draft |  |  | D1219 |
+| R078 | R (stats) | cpgram drops the last ordinate when their number is even, not the Nyquist ordinate when the length is even; the band's m follows | draft |  |  | D1472 |
 
 ## Entries with a suspected or confirmed bug in R
 
@@ -451,7 +453,7 @@ The `topic:` tags: properties across areas, from fixed patterns on the text and 
 | D0904 | suspected | base-r | R047 | loess with span > 1: the neighbourhood radius is the largest distance times span^(1/p), as R's help page … |
 | D0907 | suspected | base-r | R048 | smooth (tukeySmooth): R's flag of a changed S step is wrong in some cases and then skips the stages after it … |
 | D0908 | suspected |  | R049 | runmed with na.action = "na.omit": R 4.6.2 returns shifted values and uninitialised memory; rStats.js gives … |
-| D1219 | suspected | base-r |  | smooth's kind "3" on three values (tukeySmooth, 1.35.1): R's Tukey end rule reads beyond the vector … |
+| D1219 | suspected | base-r | R077 | smooth's kind "3" on three values (tukeySmooth, 1.35.1): R's Tukey end rule reads beyond the vector … |
 | D1220 | suspected | base-r |  | loess.smooth with evaluation in (0, 1) (loessSmooth, 1.35.1): R returns one x and no y; rStats.js the fit at … |
 | D0913 | suspected | base-r | R050 | nlm and nlminb at a non-finite start: R returns the start as the solution (nlm: the largest double as the … |
 | D0915 | suspected |  | R051 | nlminb on an exactly quadratic objective: R reports "false convergence (8)" with convergence 1 although it is … |
@@ -463,7 +465,7 @@ The `topic:` tags: properties across areas, from fixed patterns on the text and 
 | D1169 | suspected |  |  | SANN with a negative maxit (optim, 1.35.1): R makes no evaluation but reports maxit (−1) as its count … |
 | D0923 | suspected |  | R053 | nextn: R truncates a non-integer n (nextn(10.5) is 10, smaller than n), returns 1 for negative n and, with … |
 | D0924 | suspected | base-r | R054 | convolve "filter": R drops values for a y of length 1 (convolve(1:4, 2, type = "f") is (4, 6), not (2, 4, 6 … |
-| D1472 | suspected | base-r |  | cpgram's ordinates (cpgram, 1.44.4): R's plot drops the last periodogram ordinate when the number of … |
+| D1472 | suspected | base-r | R078 | cpgram's ordinates (cpgram, 1.44.4): R's plot drops the last periodogram ordinate when the number of … |
 | D0929 | suspected | base-r | R055 | structTS with missing values: R's loglik is -0.5 (n / N)(sum log F + sum v^2 / F) - 0.5 N log(2 pi), with the … |
 | D0931 | suspected |  | R056 | Kalman functions and makeArima: R checks nothing (wrong sizes recycle or crash, nit >= 1 has no documented … |
 | D0933 | suspected |  | R057, R058 | armaAcf and acf2Ar: R's ARMAacf does not check stationarity (ARMAacf(1.1) is 1.1^k, above 1), returns two … |
@@ -540,6 +542,8 @@ The `topic:` tags: properties across areas, from fixed patterns on the text and 
 - R074 draft: decide whether to send (MASS: theta.ml(limit = 1) fails with "object 'i' not found")
 - R075 draft: decide whether to send (MASS: The negative binomial deviance takes y log(max(1, y)/mu): not a deviance for 0 < y < 1)
 - R076 draft: decide whether to send (MASS: lda on a matrix with na.action = na.omit or na.exclude stops with non-conformable arrays)
+- R077 draft: decide whether to send (R (stats): smooth(x, kind = "3") on three values: the left end does not follow Tukey's end-point rule and does not shift with the data)
+- R078 draft: decide whether to send (R (stats): cpgram drops the last ordinate when their number is even, not the Nyquist ordinate when the length is even; the band's m follows)
 - D1431 r-bug (confirmed) without a report: - **DescTools' JonckheereTerpstraTest with a missing value** (`jonckheereTest`, 
 - D1440 r-bug (suspected) without a report: - **runmed with na.action "na.omit"** (`runmed`, 1.43.0): R's documentation says
 - D1441 r-bug (suspected) without a report: - **fft of data with a missing value** (`fft`, 1.43.0): R's `fft` gives finite v
@@ -584,12 +588,10 @@ The `topic:` tags: properties across areas, from fixed patterns on the text and 
 - D1068 r-bug (suspected) without a report: - **ci.coords at the best threshold** (`ciCoords`, 1.35.0): with best.policy = "
 - D1353 r-bug (suspected) without a report: - **The power of two ROC curves with the bootstrap** (`powerRocTest`, 1.35.1): p
 - D1003 r-bug (suspected) without a report: - **psmirnov(exact = FALSE, lower.tail = FALSE)**: R gives 0 from z = √(m n / (m
-- D1219 r-bug (suspected) without a report: - **smooth's kind "3" on three values** (`tukeySmooth`, 1.35.1): R's Tukey end r
 - D1220 r-bug (suspected) without a report: - **loess.smooth with evaluation in (0, 1)** (`loessSmooth`, 1.35.1): R returns 
 - D1163 r-bug (suspected) without a report: - **nlminb of an objective of size 1e-20 or below** (`nlminb`, 1.35.1): R's PORT
 - D1164 r-bug (suspected) without a report: - **L-BFGS-B refusing its control** (`optim`, `structTS`; 1.35.1): where R's L-B
 - D1167 r-bug (suspected) without a report: - **Nelder-Mead and CG with maxit 0 or negative** (`optim`, `mle`; 1.35.1): R's 
 - D1168 r-bug (suspected) without a report: - **L-BFGS-B with gradients above 1e154** (`optim`, 1.35.1): R's line search end
 - D1169 r-bug (suspected) without a report: - **SANN with a negative maxit** (`optim`, 1.35.1): R makes no evaluation but re
-- D1472 r-bug (suspected) without a report: - **cpgram's ordinates** (`cpgram`, 1.44.4): R's plot drops the last periodogram
 - D1386 r-bug (confirmed) without a report: - **readDta** (1.37.0): `%tC` (milliseconds since 1960 counting UTC's leap secon

@@ -4019,5 +4019,101 @@
       },
       "evidence": []
     }
+  },
+  {
+    "id": "R077",
+    "title": "smooth(x, kind = \"3\") on three values: the left end does not follow Tukey's end-point rule and does not shift with the data",
+    "package": "R (stats)",
+    "component": "smooth (kind \"3\", endrule \"Tukey\", three values)",
+    "channel": "r-bugzilla",
+    "url": null,
+    "status": "draft",
+    "reporter": "user",
+    "dates": {
+      "found": "2026-12-14",
+      "drafted": "2026-12-14",
+      "sent": null,
+      "lastChecked": null,
+      "resolved": null
+    },
+    "drafts": [],
+    "reproductions": [],
+    "entries": [
+      "D1219"
+    ],
+    "summary": "smooth(x, kind = \"3\") of three values: the left end is median(x[1], y[2], 3 y[2]) as if the third smoothed value were 0, so smooth(c(5, 1, 1), \"3\") is 3 1 1 and c(105, 101, 101) is 105 101 101 (the result does not shift with the data); kind \"3R\" and n >= 4 follow Tukey's rule",
+    "response": "",
+    "fixedIn": null,
+    "followUp": [
+      "Before sending: recheck on R-devel (the reproduction) if possible"
+    ],
+    "notes": "Drafted by Claude on 2026-12-14 (session 80); found from R's outputs only (clean room): experiments/hold1444/probe1.R, probe2.R. Checked first by the outside reader (experiments/review1444-smooth-n3-chatgpt-answer.md): no earlier report found, not PR#19300 or PR#19280, no fix in the NEWS of R 4.6.2 patched (read by Claude 2026-12-14). The cause (a 0 read for the third value) is a hypothesis consistent with the outputs. The user sends it.",
+    "bugReport": {
+      "title": "smooth(x, kind = \"3\") on three values: the left end does not follow Tukey's end-point rule and does not shift with the data",
+      "to": "R Bugzilla (https://bugs.r-project.org), product R, component Analyses",
+      "body": "With the default endrule = \"Tukey\", smooth(x, kind = \"3\") of a vector of length 3 does not apply Tukey's end-point rule at the left end. For example (R 4.6.2):\n\n    smooth(c(5, 1, 1), kind = \"3\")        # 3 1 1   (Tukey's rule gives 1 1 1)\n    smooth(c(105, 101, 101), kind = \"3\")  # 105 101 101   (not 103 101 101: the result does not shift with the data)\n    smooth(c(1, 2, 3), kind = \"3\")        # 2 2 2   (Tukey's rule gives 1 2 3)\n    smooth(c(5, 1, 1), kind = \"3R\")       # 1 1 1   (as Tukey's rule)\n    smooth(c(5, 1, 1, 1), kind = \"3\")     # 1 1 1 1 (as Tukey's rule)\n\nIn 14 designed vectors of length 3 every left end equals median(x[1], y[2], 3*y[2] - 2*0), i.e. the rule of ?smoothEnds with the third smoothed value read as 0; the right end follows the rule (with the updated left end). Adding a constant to x changes the left end by other than that constant, which a running-median smoother should never do. Lengths 4 and more, and kind \"3R\", look right.",
+      "environment": [
+        "x86_64 Linux (Docker image rocker/r-ver:4.6.2)"
+      ],
+      "analysis": "Observed only from outputs (experiments/hold1444/probe1.out, probe2.out). The pattern is consistent with the left-end rule reading the third smoothed value before it is set when n = 3; this is a hypothesis.",
+      "expected": "For n = 3, the end-point rule with y[3] the smoothed third value (as for kind \"3R\" and n >= 4): smooth(c(5, 1, 1), \"3\") = 1 1 1.",
+      "reproduction": {
+        "code": "print(smooth(c(5, 1, 1), kind = \"3\"))\nprint(smooth(c(105, 101, 101), kind = \"3\"))\nprint(smooth(c(1, 2, 3), kind = \"3\"))\nprint(smooth(c(5, 1, 1), kind = \"3R\"))\nprint(smooth(c(5, 1, 1, 1), kind = \"3\"))\n",
+        "expected": "3 1 1, 105 101 101, 2 2 2 for kind \"3\" (Tukey's rule: 1 1 1, 101 101 101, 1 2 3); 1 1 1 for \"3R\" and 1 1 1 1 for n = 4",
+        "script": "experiments/repro/R077.R",
+        "observed": "> print(smooth(c(5, 1, 1), kind = \"3\"))\n3 Tukey smoother resulting from  smooth(x = c(5, 1, 1), kind = \"3\") \n used 1 iterations\n[1] 3 1 1\n> print(smooth(c(105, 101, 101), kind = \"3\"))\n3 Tukey smoother resulting from  smooth(x = c(105, 101, 101), kind = \"3\") \n used 0 iterations\n[1] 105 101 101\n> print(smooth(c(1, 2, 3), kind = \"3\"))\n3 Tukey smoother resulting from  smooth(x = c(1, 2, 3), kind = \"3\") \n used 1 iterations\n[1] 2 2 2\n> print(smooth(c(5, 1, 1), kind = \"3R\"))\n3R Tukey smoother resulting from  smooth(x = c(5, 1, 1), kind = \"3R\") \n used 1 iterations\n[1] 1 1 1\n> print(smooth(c(5, 1, 1, 1), kind = \"3\"))\n3 Tukey smoother resulting from  smooth(x = c(5, 1, 1, 1), kind = \"3\") \n used 1 iterations\n[1] 1 1 1 1",
+        "observedOn": "R version 4.6.2 (2026-10-29)"
+      },
+      "versions": {},
+      "evidence": []
+    }
+  },
+  {
+    "id": "R078",
+    "title": "cpgram drops the last ordinate when their number is even, not the Nyquist ordinate when the length is even; the band's m follows",
+    "package": "R (stats)",
+    "component": "cpgram (the frequencies plotted and the band)",
+    "channel": "r-bugzilla",
+    "url": null,
+    "status": "draft",
+    "reporter": "user",
+    "dates": {
+      "found": "2026-12-14",
+      "drafted": "2026-12-14",
+      "sent": null,
+      "lastChecked": null,
+      "resolved": null
+    },
+    "drafts": [],
+    "reproductions": [],
+    "entries": [
+      "D1472"
+    ],
+    "summary": "cpgram drops the last periodogram ordinate when their number n %/% 2 + 1 is even: a Fourier frequency is dropped for n = 3 (mod 4) and the Nyquist kept for n = 0 (mod 4); the band uses m = points kept - 1",
+    "response": "",
+    "fixedIn": null,
+    "followUp": [
+      "Before sending: decide Analyses or Models; perhaps ask on R-devel first (the outside reader's suggestion)"
+    ],
+    "notes": "Drafted by Claude on 2026-12-14 (session 80); found from R's plotted numbers (recordPlot, 1.32.0: experiments/ts132-log.md 5, 21 lengths). Checked first by the outside reader (experiments/review1444-cpgram-chatgpt-answer.md): no earlier report, no NEWS entry (read by Claude 2026-12-14), the rule as we described; the intent (Venables & Ripley 2002, ch. 14) unchecked, so the text asks whether it is intended. The outside reader suggested component Models; Analyses as R048. The user sends it.",
+    "bugReport": {
+      "title": "cpgram drops the last ordinate when their number is even, not the Nyquist ordinate when the length is even; the band's m follows",
+      "to": "R Bugzilla (https://bugs.r-project.org), product R, component Analyses",
+      "body": "cpgram(ts) draws the cumulative periodogram at the frequencies 0, 1/n, ..., (n %/% 2)/n and drops the last one when the number of these points (n %/% 2 + 1) is even; the Kolmogorov-Smirnov band then uses m = (points kept) - 1. (cpgram returns nothing; the numbers were read from the recorded plot, pdf(NULL) with dev.control(\"enable\") and recordPlot(), for 21 lengths in R 4.6.2.)\n\nSo the rule depends on the parity of the number of points, not of n:\n\n    n = 7: points 0, 1/7, 2/7 (the Fourier frequency 3/7 is dropped)\n    n = 8: points up to 4/8 (the Nyquist frequency is kept)\n    n = 48 (lh): 25 points, m = 24, band +- 0.269\n\nThe cumulative periodogram test (Bartlett; the Kolmogorov-Smirnov band) is usually defined on the Fourier frequencies 0 < j/n < 1/2, leaving out the Nyquist frequency of an even n; that rule agrees with cpgram's only for n = 1, 2 (mod 4). For lh it would give 24 points, m = 23 and a band of +- 0.275. Is the present rule intended?",
+      "environment": [
+        "x86_64 Linux (Docker image rocker/r-ver:4.6.2)"
+      ],
+      "analysis": "Observed only from the plotted numbers (experiments/ts132-log.md 5). The parity test looks as if it was meant for n.",
+      "expected": "Leave out the Nyquist ordinate when n is even and keep every Fourier frequency when n is odd (or document the present rule).",
+      "reproduction": {
+        "code": "nums <- function(e) if (is.numeric(e)) list(e) else if (is.list(e) || is.pairlist(e)) do.call(c, lapply(as.list(e), nums)) else list()\nplotted_x <- function(n) { set.seed(1); pdf(NULL); dev.control(\"enable\"); cpgram(rnorm(n)); dl <- recordPlot()[[1]]; dev.off(); Filter(function(v) length(v) > 2 && v[1] == 0 && all(diff(v) > 0), do.call(c, lapply(dl, nums)))[[1]] }\nsapply(c(7, 8, 9, 10, 48), function(n) length(plotted_x(n)))\nsapply(c(7, 8, 9, 10, 48), function(n) max(plotted_x(n)))\n",
+        "expected": "points 3 5 5 5 25 and last 2/7, 0.5, 4/9, 0.4, 0.5 for n = 7, 8, 9, 10, 48 (cpgram returns nothing: the x values of the plotted cumulative periodogram are read from the recorded plot). Leaving out only the Nyquist of an even n would give 4 4 5 5 24 points",
+        "script": "experiments/repro/R078.R",
+        "observed": "> nums <- function(e) if (is.numeric(e)) list(e) else if (is.list(e) || is.pairlist(e)) do.call(c, lapply(as.list(e), nums)) else list()\n> plotted_x <- function(n) { set.seed(1); pdf(NULL); dev.control(\"enable\"); cpgram(rnorm(n)); dl <- recordPlot()[[1]]; dev.off(); Filter(function(v) length(v) > 2 && v[1] == 0 && all(diff(v) > 0), do.call(c, lapply(dl, nums)))[[1]] }\n> sapply(c(7, 8, 9, 10, 48), function(n) length(plotted_x(n)))\n[1]  3  5  5  5 25\n> sapply(c(7, 8, 9, 10, 48), function(n) max(plotted_x(n)))\n[1] 0.2857143 0.5000000 0.4444444 0.4000000 0.5000000",
+        "observedOn": "R version 4.6.2 (2026-10-29)"
+      },
+      "versions": {},
+      "evidence": []
+    }
   }
 ]

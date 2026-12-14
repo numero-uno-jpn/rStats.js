@@ -388,7 +388,9 @@
         "verdict": "suspected",
         "basis": "experiments/review1444-log.md"
       },
-      "reports": [],
+      "reports": [
+        "R078"
+      ],
       "evidence": [
         "experiments/ts132-log.md",
         "experiments/review1443-glm-timeseries2b-deep.md"
