@@ -659,3 +659,5 @@ No changes were made to `main`; no merge or pull request was created. Stop point
 - sample README に default / path の境界検査を追記。計算関数・既存 API・package exports は変更していない。
 - commits: `add3c4a` adapter validation、`7e0c372` sample documentation。
 - 実行検証は省略。TypeScript compile / Vitest / metadata generation / schema validation / CI / browser interaction は未実施。
+- 追加の fail-fast: `createAnalysisMatrixAdapters` は未知の function name、必要 path の default 欠落、登録外 default path を factory 作成時に拒否する。以前は default 欠落が control の初回描画まで遅れていたため、設定不備を早期に特定できるようにした。
+- commit: `081d60e`。引き続き静的確認のみで、実行検証は未実施。
