@@ -3,9 +3,7 @@
  * Build a deterministic inventory of package-visible TypeScript exports.
  * This inventories API shape only; it does not infer runtime or statistical semantics.
  */
-import { createRequire } from "node:module";
-const require = createRequire(import.meta.url);
-const ts = require("@typescript/typescript6");
+import ts from "@typescript/typescript6";
 import { readFile, mkdir, writeFile } from "node:fs/promises";
 import { existsSync, readFileSync, readdirSync, realpathSync } from "node:fs";
 import { resolve, dirname, relative, sep } from "node:path";
