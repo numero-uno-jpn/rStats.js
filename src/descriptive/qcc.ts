@@ -455,7 +455,7 @@ function limitsAt(type: QccType, center: number | number[], sd: number | number[
  * @param statistics Statistics plotted in time order.
  * @param center Center line, as one value or one value per statistic.
  * @param limits Lower and upper control limits, each as one value per statistic.
- * @param options See {@link ShewhartRulesOptions}; `runLength` sets the length of a run on one side of the center.
+ * @param options Set `runLength` to the length of a run on one side of the center.
  * @category Descriptive statistics
  */
 export function shewhartRules(
