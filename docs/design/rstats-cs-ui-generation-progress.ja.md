@@ -1025,3 +1025,16 @@ main への統合、merge、PR 作成は行わない。
 1. Verify the newest UI metadata workflow after the model, meta-analysis, and power-help commits; compare the total and analysis-role missing-help counts and inspect any diagnostics.
 2. Continue the next high-use analysis gaps only where the existing public API and option types provide enough information for accurate parameter help.
 3. Keep CI coverage gates unchanged; no `main`, PR, or merge operations.
+
+
+## 2026-12-15 — linear-model prediction help
+
+- `src/models/lm.ts`: added the fitted-model and `PredictOptions` arguments to `predict`, and the fitted-model and `ConfintOptions` arguments to `confint`.
+- `src/models/glm.ts`: documented the fitted-model and `GlmPredictOptions` arguments to `glmPredict`.
+- Commits: `119f209`, `4d77fe3`. Documentation-only; no prediction calculations or signatures changed. CI / metadata counts are pending.
+
+### 次の段階
+
+1. Complete and inspect the latest UI metadata workflow for the power-analysis and linear-model prediction help batches.
+2. Compare generated help-gap counts to the last verified baseline (1,202 overall; 1,025 analysis-role) and preserve all independent public API coverage diagnostics.
+3. Continue only with high-use analysis controls whose parameter meanings are grounded in public types and implementation documentation.
