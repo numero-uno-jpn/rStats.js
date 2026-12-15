@@ -1324,3 +1324,9 @@ main への統合、merge、PR 作成は行わない。
 
 - src/htest/polycor.ts: added explicit TSDoc for the no-standard-error table and vector overloads. The earlier documentation covered the stdErr:true overloads, but the generated gap report showed that the parallel default-result overloads still lacked help.
 - Commit: e8704af. No polychoric estimation behavior changed; the next metadata run will verify all four overloads.
+
+
+## 2026-12-15 — Kalman likelihood and filter input help
+
+- src/timeseries/kalman.ts: documented observed series, state-space model, and KalmanOptions for kalmanLike and kalmanRun, complementing the earlier kalmanForecast, kalmanSmooth, and makeArima documentation.
+- Commit: e4ea31b. Kalman recursions and likelihood calculations unchanged. CI / metadata counts pending.
