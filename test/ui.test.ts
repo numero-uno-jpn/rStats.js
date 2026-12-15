@@ -445,6 +445,15 @@ describe("framework-neutral UI metadata", () => {
       "options.paired": true,
     });
     expect(result).toEqual({ ok: true, args: [x, y, { paired: true }] });
+
+    const mixedRepresentation = buildFunctionArguments(definition, {
+      x,
+      y,
+      "options.alternative": "not-a-choice",
+      "options.paired": true,
+      options: { alternative: "not-a-choice", paired: true },
+    });
+    expect(mixedRepresentation).toEqual({ ok: true, args: [x, y, { paired: true }] });
   });
 
   it("checks required inputs and accepted choices", () => {
