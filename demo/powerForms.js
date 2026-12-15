@@ -108,6 +108,13 @@ const rArgs = (pairs) => pairs.filter(([, v]) => v !== undefined).map(([k, v]) =
 /** A value left out of the code when it is the function's default (R's and rStats.js's) */
 const unless = (v, def) => (v === def ? undefined : v);
 
+/**
+ * The tolerance of WebPower's solved n in the R check: wp.correlation and wp.rmanova solve with R's uniroot at its
+ * default tolerance (about 1.22e-4 absolute on n), rStats.js to the last digits (D1453, whose tests compare at 1e-4)
+ */
+const WEBPOWER_TOL = 1e-4;
+const WEBPOWER_NOTE = "D1453: WebPower solves n with uniroot's default tolerance (about 1.22e-4 on n); rStats.js solves to the last digits";
+
 /** Solving for the sample size or for the power (the options' words are power.solve.*) */
 const solve = (def = "n") => ({ key: "solve", label: "solve for", kind: "select", def, options: ["n", "power"], optionI18n: "power.solve" });
 const ifN = (d) => d.solve === "n";
@@ -515,6 +522,313 @@ export const POWER = [
       r: (d) => `c(ttest$${d.solve}, cohen$${d.solve})`,
     },
   },
+  {
+    id: "survCurves",
+    title: true,
+    fns: ["twoSampleSurvivalEquality", "ssizeCT", "powerCT"],
+    inputs: [
+      solve(),
+      alpha(),
+      power(),
+      { key: "lam1", label: "lam1 (hazard of group 1, control)", kind: "num", def: 1, when: ifN },
+      { key: "lam2", label: "lam2 (hazard of group 2, test)", kind: "num", def: 2, when: ifN },
+      { key: "ttotal", label: "ttotal (length of the trial)", kind: "num", def: 3, when: ifN },
+      { key: "taccrual", label: "taccrual (accrual period)", kind: "num", def: 1, when: ifN },
+      { key: "gamma", label: "gamma (entry distribution, 0 = uniform)", kind: "num", def: 0, when: ifN },
+      { key: "kT", label: "k = n1/n2 (TrialSize)", kind: "num", def: 1, when: ifN },
+      { key: "pE", label: "pE (probability of an event, test)", kind: "num", def: 0.5 },
+      { key: "pC", label: "pC (probability of an event, control)", kind: "num", def: 0.6 },
+      { key: "RR", label: "RR (hazard ratio, test/control)", kind: "num", def: 0.7 },
+      { key: "kF", label: "k = nE/nC (Freedman)", kind: "num", def: 1, when: ifN },
+      { key: "nE", label: "nE (test)", kind: "num", def: 150, when: ifPower },
+      { key: "nC", label: "nC (control)", kind: "num", def: 150, when: ifPower },
+    ],
+    run: (l, d) =>
+      collect(l, () =>
+        ifN(d)
+          ? { trialsize: l.twoSampleSurvivalEquality(d.alpha, 1 - d.power, d.lam1, d.lam2, d.kT, d.ttotal, d.taccrual, d.gamma), freedman: l.ssizeCT(d.power, d.kF, d.pE, d.pC, d.RR, { alpha: d.alpha }) }
+          : { freedman: l.powerCT(d.nE, d.nC, d.pE, d.pC, d.RR, { alpha: d.alpha }) },
+      ),
+    code: (d) => {
+      const opt = d.alpha === 0.05 ? "" : `, ${jsOpts([["alpha", d.alpha]])}`;
+      if (ifN(d)) {
+        const ts = (n, gamma) => [n(d.alpha), `1 - ${n(d.power)}`, n(d.lam1), n(d.lam2), n(d.kT), n(d.ttotal), n(d.taccrual), n(gamma)].join(", ");
+        return {
+          rPre: ["library(TrialSize)", "library(powerSurvEpi)"],
+          r: [
+            ...(d.gamma === 0 ? ["# TrialSize gives NaN at gamma = 0 (uniform entry; its help passes a small gamma): rStats.js takes the limit"] : []),
+            `trialsize <- TwoSampleSurvival.Equality(${ts(rNum, survGamma(d.gamma))})`,
+            `freedman <- ssizeCT.default(${rArgs([["power", d.power], ["k", d.kF], ["pE", d.pE], ["pC", d.pC], ["RR", d.RR], ["alpha", unless(d.alpha, 0.05)]])})`,
+            "c(trialsize, freedman[[1]], freedman[[2]])",
+          ].join("\n"),
+          js: `const trialsize = twoSampleSurvivalEquality(${ts(jsNum, d.gamma)});\nconst freedman = ssizeCT(${[d.power, d.kF, d.pE, d.pC, d.RR].map(jsNum).join(", ")}${opt});\n[trialsize, freedman.nE, freedman.nC];`,
+        };
+      }
+      return {
+        rPre: ["library(powerSurvEpi)"],
+        r: `freedman <- powerCT.default(${rArgs([["nE", d.nE], ["nC", d.nC], ["pE", d.pE], ["pC", d.pC], ["RR", d.RR], ["alpha", unless(d.alpha, 0.05)]])})\nfreedman`,
+        js: `const freedman = powerCT(${[d.nE, d.nC, d.pE, d.pC, d.RR].map(jsNum).join(", ")}${opt});\nfreedman;`,
+      };
+    },
+    view: (x, d) =>
+      h(
+        "div",
+        {},
+        warn(x),
+        ifN(d)
+          ? methods(["method", "R", "n", "ceiling"], [["TrialSize (n2, exponential)", "TwoSampleSurvival.Equality", x.trialsize, Math.ceil(x.trialsize)], ["Freedman (nE, nC)", "ssizeCT.default", `${x.freedman.nE}, ${x.freedman.nC}`, x.freedman.nE + x.freedman.nC]], "forms-power-table")
+          : methods(["method", "R", "power"], [["Freedman", "powerCT.default", x.freedman]], "forms-power-table"),
+      ),
+    check: {
+      inputs: [{}, { solve: "power" }, { gamma: 0.5, kT: 2, kF: 2, RR: 0.6, alpha: 0.01 }, { solve: "power", nE: 200, nC: 100, pE: 0.3707, pC: 0.489 }],
+      js: (x, d) => (ifN(d) ? [x.trialsize, x.freedman.nE, x.freedman.nC] : [x.freedman]),
+      r: (d) => (ifN(d) ? "unname(c(trialsize, freedman[[1]], freedman[[2]]))" : "freedman"),
+      // gamma = 0: R's code takes gamma = 1e-6 (D1450: TrialSize gives NaN at 0), whose value is 2.6e-9 (relative) off
+      // the limit rStats.js computes: within the default tolerance
+    },
+  },
+  {
+    id: "survNI",
+    title: true,
+    fns: ["coxEquality", "coxNis", "coxEquivalence", "twoSampleSurvivalEquality", "twoSampleSurvivalNis", "twoSampleSurvivalEquivalence"],
+    inputs: [
+      { key: "hypothesis", label: "hypothesis", kind: "select", def: "noninferiority", options: ["noninferiority", "equivalence", "equality"], optionI18n: "power.hyp" },
+      alpha(),
+      { key: "power", label: "power (1 − beta)", kind: "num", def: 0.8 },
+      { key: "hr", label: "HR (true hazard ratio, Cox)", kind: "num", def: 1 },
+      { key: "p1", label: "p1 (proportion in group 1, Cox)", kind: "num", def: 0.5 },
+      { key: "d", label: "d (probability of an event, Cox)", kind: "num", def: 0.8 },
+      { key: "delta", label: "delta (margin of the log hazard ratio, Cox)", kind: "num", def: -0.2, when: (d) => d.hypothesis !== "equality" },
+      { key: "lam1", label: "lam1 (hazard of group 1, control)", kind: "num", def: 1 },
+      { key: "lam2", label: "lam2 (hazard of group 2, test)", kind: "num", def: 2 },
+      { key: "ttotal", label: "ttotal (length of the trial)", kind: "num", def: 3 },
+      { key: "taccrual", label: "taccrual (accrual period)", kind: "num", def: 1 },
+      { key: "gamma", label: "gamma (entry distribution, 0 = uniform)", kind: "num", def: 0 },
+      { key: "k", label: "k = n1/n2 (TrialSize)", kind: "num", def: 1 },
+      { key: "margin", label: "margin (of lam2 − lam1, TrialSize)", kind: "num", def: 0.2, when: (d) => d.hypothesis !== "equality" },
+    ],
+    run: (l, d) =>
+      collect(l, () => {
+        const [cox, surv] = SURV_NI[d.hypothesis];
+        const b = Math.log(d.hr);
+        const coxArgs = [d.alpha, 1 - d.power, b, d.p1, d.d, ...(d.hypothesis === "equality" ? [] : [d.delta])];
+        const survArgs = [d.alpha, 1 - d.power, d.lam1, d.lam2, d.k, d.ttotal, d.taccrual, d.gamma, ...(d.hypothesis === "equality" ? [] : [d.margin])];
+        return { cox: l[cox.js](...coxArgs), trialsize: l[surv.js](...survArgs) };
+      }),
+    code: (d) => {
+      const [cox, surv] = SURV_NI[d.hypothesis];
+      const eq = d.hypothesis === "equality";
+      const coxA = (n, log) => [n(d.alpha), `1 - ${n(d.power)}`, `${log}(${n(d.hr)})`, n(d.p1), n(d.d), ...(eq ? [] : [n(d.delta)])].join(", ");
+      const survA = (n, gamma) => [n(d.alpha), `1 - ${n(d.power)}`, n(d.lam1), n(d.lam2), n(d.k), n(d.ttotal), n(d.taccrual), n(gamma), ...(eq ? [] : [n(d.margin)])].join(", ");
+      return {
+        rPre: ["library(TrialSize)"],
+        r: [
+          `cox <- ${cox.r}(${coxA(rNum, "log")})`,
+          ...(d.gamma === 0 ? ["# TrialSize gives NaN at gamma = 0 (uniform entry; its help passes a small gamma): rStats.js takes the limit"] : []),
+          `trialsize <- ${surv.r}(${survA(rNum, survGamma(d.gamma))})`,
+          "c(cox, trialsize)",
+        ].join("\n"),
+        js: `const cox = ${cox.js}(${coxA(jsNum, "Math.log")});\nconst trialsize = ${surv.js}(${survA(jsNum, d.gamma)});\n[cox, trialsize];`,
+      };
+    },
+    view: (x, d) => {
+      const [cox, surv] = SURV_NI[d.hypothesis];
+      return h("div", {}, warn(x), methods(["method", "R", "n", "ceiling"], [["Cox (total)", cox.r, x.cox, Math.ceil(x.cox)], ["TrialSize (n2, exponential)", surv.r, x.trialsize, Math.ceil(x.trialsize)]], "forms-power-table"));
+    },
+    check: {
+      inputs: [{}, { hypothesis: "equality", hr: 2 }, { hypothesis: "equivalence", hr: 1.1, delta: 0.5, lam2: 1.2, margin: 0.5, gamma: 0.5 }, { hr: 0.8, delta: -0.3, margin: -0.2, k: 2, gamma: -0.5, power: 0.9 }],
+      js: (x) => [x.cox, x.trialsize],
+      r: () => "c(cox, trialsize)",
+    },
+  },
+  {
+    id: "mcnemar",
+    title: true,
+    fns: ["mcnemarSampleSize", "ssizePaired2x2", "powerPaired2x2"],
+    inputs: [
+      solve(),
+      { key: "p10", label: "p10 (pairs changing one way)", kind: "num", def: 0.5 },
+      { key: "p01", label: "p01 (pairs changing the other way)", kind: "num", def: 0.2 },
+      alpha(),
+      power(),
+      { key: "n", label: "n (pairs)", kind: "int", def: 59, when: ifPower },
+    ],
+    run: (l, d) =>
+      collect(l, () =>
+        ifN(d)
+          ? { trialsize: l.mcnemarSampleSize(d.alpha, 1 - d.power, d.p01 / d.p10, d.p10 + d.p01), exact: l.ssizePaired2x2(d.p10, d.p01, d.power, { sigLevel: d.alpha }) }
+          : { exact: l.powerPaired2x2(d.p10, d.p01, d.n, { sigLevel: d.alpha }) },
+      ),
+    code: (d) => {
+      const sl = unless(d.alpha, 0.05);
+      const opt = sl === undefined ? "" : `, ${jsOpts([["sigLevel", sl]])}`;
+      const pp = (npairs) => `powerPaired2x2(${rArgs([["pb", d.p10], ["pc", d.p01]])}, npairs = ${npairs}${sl === undefined ? "" : `, sig.level = ${rNum(sl)}`})`;
+      if (ifN(d))
+        return {
+          rPre: ["library(TrialSize)", "library(exact2x2)"],
+          r: [
+            `trialsize <- McNemar.Test(${rNum(d.alpha)}, 1 - ${rNum(d.power)}, ${rNum(d.p01)} / ${rNum(d.p10)}, ${rNum(d.p10)} + ${rNum(d.p01)})`,
+            "# exact2x2 has no sample size function: the smallest number of pairs whose exact power reaches the target",
+            "npairs <- 1",
+            `while (${pp("npairs")}$power < ${rNum(d.power)}) npairs <- npairs + 1`,
+            `exact <- ${pp("npairs")}`,
+            "c(trialsize, npairs, exact$power)",
+          ].join("\n"),
+          js: `const trialsize = mcnemarSampleSize(${jsNum(d.alpha)}, 1 - ${jsNum(d.power)}, ${jsNum(d.p01)} / ${jsNum(d.p10)}, ${jsNum(d.p10)} + ${jsNum(d.p01)});\nconst exact = ssizePaired2x2(${[d.p10, d.p01, d.power].map(jsNum).join(", ")}${opt});\n[trialsize, exact.npairs, exact.power];`,
+        };
+      return { rPre: ["library(exact2x2)"], r: `exact <- ${pp(rNum(d.n))}\nexact$power`, js: `const exact = powerPaired2x2(${[d.p10, d.p01, d.n].map(jsNum).join(", ")}${opt});\nexact.power;` };
+    },
+    view: (x, d) =>
+      h(
+        "div",
+        {},
+        warn(x),
+        ifN(d)
+          ? methods(["method", "R", "n", "power"], [["TrialSize (Connor 1987)", "McNemar.Test", x.trialsize, null], [t("power.exactSearch"), "powerPaired2x2", x.exact.npairs, x.exact.power]], "forms-power-table")
+          : methods(["method", "R", "power"], [["exact2x2 (exact)", "powerPaired2x2", x.exact.power]], "forms-power-table"),
+      ),
+    check: {
+      inputs: [{}, { solve: "power" }, { p10: 0.3, p01: 0.1, alpha: 0.01, power: 0.9 }, { solve: "power", n: 40, p10: 0.25, p01: 0.1, alpha: 0.1 }],
+      js: (x, d) => (ifN(d) ? [x.trialsize, x.exact.npairs, x.exact.power] : [x.exact.power]),
+      r: (d) => (ifN(d) ? "c(trialsize, npairs, exact$power)" : "exact$power"),
+    },
+  },
+  {
+    id: "correlation",
+    title: true,
+    fns: ["wpCorrelation", "pwrRTest", "pwrF2Test"],
+    inputs: [
+      solve(),
+      { key: "r", label: "r (correlation)", kind: "num", def: 0.3 },
+      alpha(),
+      power(),
+      { key: "n", label: "n", kind: "num", def: 50, when: ifPower },
+      { key: "alternative", label: "alternative", kind: "select", def: "two.sided", options: ["two.sided", "greater", "less"] },
+      { key: "u", label: "u (predictors of the regression)", kind: "int", def: 3 },
+      { key: "f2", label: "f2 (effect size of the regression)", kind: "num", def: 0.15 },
+    ],
+    run: (l, d) =>
+      collect(l, () => {
+        const given = ifN(d) ? { power: d.power } : { n: d.n };
+        return {
+          webpower: l.wpCorrelation({ ...given, r: d.r, alpha: d.alpha, alternative: d.alternative }),
+          arctanh: l.pwrRTest({ ...given, r: d.r, sigLevel: d.alpha, alternative: d.alternative }),
+          regression: l.pwrF2Test({ u: d.u, ...(ifN(d) ? { power: d.power } : { v: d.n - d.u - 1 }), f2: d.f2, sigLevel: d.alpha }),
+        };
+      }),
+    code: (d) => {
+      const given = ifN(d) ? ["power", d.power] : ["n", d.n];
+      const side = unless(d.alternative, "two.sided");
+      const sl = unless(d.alpha, 0.05);
+      const v = ifN(d) ? ["power", d.power] : ["v", undefined];
+      const vr = ifN(d) ? "" : `v = ${rNum(d.n)} - ${rNum(d.u)} - 1, `;
+      const vj = ifN(d) ? "" : `v: ${jsNum(d.n)} - ${jsNum(d.u)} - 1, `;
+      return {
+        rPre: ["library(WebPower)", "library(pwr)"],
+        r: [
+          `webpower <- wp.correlation(${rArgs([["r", d.r], given, ["alpha", sl], ["alternative", side]])})`,
+          `arctanh <- pwr.r.test(${rArgs([["r", d.r], given, ["sig.level", sl], ["alternative", side]])})`,
+          `# a regression of n on u predictors: v = n - u - 1 residual degrees of freedom`,
+          `regression <- pwr.f2.test(u = ${rNum(d.u)}, ${vr}${rArgs([["f2", d.f2], ["sig.level", sl], v])})`,
+          ifN(d) ? "c(webpower$n, arctanh$n, regression$v)" : "c(webpower$power, arctanh$power, regression$power)",
+        ].join("\n"),
+        js: [
+          `const webpower = wpCorrelation(${jsOpts([["r", d.r], given, ["alpha", sl], ["alternative", side]])});`,
+          `const arctanh = pwrRTest(${jsOpts([["r", d.r], given, ["sigLevel", sl], ["alternative", side]])});`,
+          `const regression = pwrF2Test({ u: ${jsNum(d.u)}, ${vj}${jsOpts([["f2", d.f2], ["sigLevel", sl], v]).slice(2)});`,
+          ifN(d) ? "[webpower.n, arctanh.n, regression.v];" : "[webpower.power, arctanh.power, regression.power];",
+        ].join("\n"),
+      };
+    },
+    view: (x, d) =>
+      h(
+        "div",
+        {},
+        warn(x),
+        ifN(d)
+          ? methods(["method", "R", "n", "ceiling"], [["WebPower (correlation)", "wp.correlation", x.webpower.n, Math.ceil(x.webpower.n)], ["pwr (correlation)", "pwr.r.test", x.arctanh.n, Math.ceil(x.arctanh.n)], [t("power.regressionN"), "pwr.f2.test", x.regression.v + d.u + 1, Math.ceil(x.regression.v + d.u + 1)]], "forms-power-table")
+          : methods(["method", "R", "power"], [["WebPower (correlation)", "wp.correlation", x.webpower.power], ["pwr (correlation)", "pwr.r.test", x.arctanh.power], [t("power.regression"), "pwr.f2.test", x.regression.power]], "forms-power-table"),
+      ),
+    check: {
+      inputs: [{}, { solve: "power" }, { r: 0.5, alternative: "greater", u: 2, f2: 0.35, alpha: 0.01 }, { solve: "power", n: 30, r: -0.4, alternative: "less", u: 5, f2: 0.4 }],
+      js: (x, d) => (ifN(d) ? [x.webpower.n, x.arctanh.n, x.regression.v] : [x.webpower.power, x.arctanh.power, x.regression.power]),
+      r: (d) => (ifN(d) ? "c(webpower$n, arctanh$n, regression$v)" : "c(webpower$power, arctanh$power, regression$power)"),
+      // WebPower solves n with R's uniroot at its default tolerance, rStats.js to the last digits (D1453)
+      tol: (d) => (ifN(d) ? [WEBPOWER_TOL, 1e-8, 1e-8] : 1e-8),
+      tolNote: WEBPOWER_NOTE,
+    },
+  },
+  {
+    id: "anova",
+    title: true,
+    fns: ["powerAnovaTest", "pwrAnovaTest", "wpRmanova"],
+    inputs: [
+      solve(),
+      alpha(),
+      power(),
+      { key: "groups", label: "groups (one-way)", kind: "int", def: 4 },
+      { key: "between", label: "between.var (variance of the group means)", kind: "num", def: 1 },
+      { key: "within", label: "within.var (variance within the groups)", kind: "num", def: 3 },
+      { key: "n", label: "n (per group, one-way)", kind: "num", def: 12, when: ifPower },
+      { key: "ng", label: "ng (groups, repeated measures)", kind: "int", def: 1 },
+      { key: "nm", label: "nm (measurements)", kind: "int", def: 4 },
+      { key: "f", label: "f (effect size, repeated measures)", kind: "num", def: 0.25 },
+      { key: "nscor", label: "nscor (nonsphericity correction)", kind: "num", def: 0.8 },
+      { key: "type", label: "effect (repeated measures)", kind: "select", def: 1, options: [0, 1, 2], optionI18n: "power.rmtype" },
+      { key: "nrm", label: "n (total, repeated measures)", kind: "num", def: 206, when: ifPower },
+    ],
+    run: (l, d) =>
+      collect(l, () => {
+        const given = ifN(d) ? { power: d.power } : { n: d.n };
+        return {
+          oneway: l.powerAnovaTest({ groups: d.groups, ...given, betweenVar: d.between, withinVar: d.within, sigLevel: d.alpha }),
+          cohen: l.pwrAnovaTest({ k: d.groups, ...given, f: Math.sqrt(((d.groups - 1) / d.groups) * (d.between / d.within)), sigLevel: d.alpha }),
+          rmanova: l.wpRmanova({ ...(ifN(d) ? { power: d.power } : { n: d.nrm }), ng: d.ng, nm: d.nm, f: d.f, nscor: d.nscor, alpha: d.alpha, type: d.type }),
+        };
+      }),
+    code: (d) => {
+      const given = ifN(d) ? ["power", d.power] : ["n", d.n];
+      const sl = unless(d.alpha, 0.05);
+      const f = (n, sqrt) => `${sqrt}((${n(d.groups)} - 1) / ${n(d.groups)} * (${n(d.between)} / ${n(d.within)}))`;
+      const rmGiven = ifN(d) ? ["power", d.power] : ["n", d.nrm];
+      return {
+        rPre: ["library(pwr)", "library(WebPower)"],
+        r: [
+          `oneway <- power.anova.test(${rArgs([["groups", d.groups], given, ["between.var", d.between], ["within.var", d.within], ["sig.level", sl]])})`,
+          "# Cohen's f of the same design",
+          `cohen <- pwr.anova.test(k = ${rNum(d.groups)}, ${rArgs([given])}, f = ${f(rNum, "sqrt")}${sl === undefined ? "" : `, sig.level = ${rNum(sl)}`})`,
+          `rmanova <- wp.rmanova(${rArgs([rmGiven, ["ng", d.ng], ["nm", d.nm], ["f", d.f], ["nscor", d.nscor], ["alpha", sl], ["type", d.type]])})`,
+          `c(oneway$${d.solve}, cohen$${d.solve}, rmanova$${d.solve})`,
+        ].join("\n"),
+        js: [
+          `const oneway = powerAnovaTest(${jsOpts([["groups", d.groups], given, ["betweenVar", d.between], ["withinVar", d.within], ["sigLevel", sl]])});`,
+          "// Cohen's f of the same design",
+          `const cohen = pwrAnovaTest({ k: ${jsNum(d.groups)}, ${given[0]}: ${jsNum(given[1])}, f: ${f(jsNum, "Math.sqrt")}${sl === undefined ? "" : `, sigLevel: ${jsNum(sl)}`} });`,
+          `const rmanova = wpRmanova(${jsOpts([rmGiven, ["ng", d.ng], ["nm", d.nm], ["f", d.f], ["nscor", d.nscor], ["alpha", sl], ["type", d.type]])});`,
+          `[oneway.${d.solve}, cohen.${d.solve}, rmanova.${d.solve}];`,
+        ].join("\n"),
+      };
+    },
+    view: (x, d) =>
+      h(
+        "div",
+        {},
+        warn(x),
+        methods(answerHeads(d), [
+          ["stats (one-way, n per group)", "power.anova.test", ...answer(d, x.oneway.n, x.oneway.power)],
+          ["pwr (one-way, n per group)", "pwr.anova.test", ...answer(d, x.cohen.n, x.cohen.power)],
+          ["WebPower (repeated measures, total)", "wp.rmanova", ...answer(d, x.rmanova.n, x.rmanova.power)],
+        ], "forms-power-table"),
+      ),
+    check: {
+      inputs: [{}, { solve: "power" }, { groups: 3, between: 0.5, within: 2, ng: 2, nm: 3, f: 0.3, nscor: 1, type: 2, alpha: 0.01 }, { solve: "power", n: 20, nrm: 60, ng: 3, nm: 4, f: 0.36, nscor: 0.7, type: 0 }],
+      js: (x, d) => [x.oneway[d.solve], x.cohen[d.solve], x.rmanova[d.solve]],
+      r: (d) => `c(oneway$${d.solve}, cohen$${d.solve}, rmanova$${d.solve})`,
+      // WebPower solves n with R's uniroot at its default tolerance, rStats.js to the last digits (D1453)
+      tol: (d) => (ifN(d) ? [1e-8, 1e-8, WEBPOWER_TOL] : 1e-8),
+      tolNote: WEBPOWER_NOTE,
+    },
+  },
 ];
 
 /** The options of epiSssimpleestb other than its defaults (N 0 is no finite population) */
@@ -531,6 +845,20 @@ function meanCiOpts(d) {
 
 /** pwr's alternative for power.t.test's: pwr's one-sided test of a positive difference is "greater" */
 const pwrSide = (d) => (d.alternative === "one.sided" ? "greater" : "two.sided");
+
+/**
+ * TrialSize's survival functions give NaN at gamma = 0, which their help calls uniform entry (D1450); rStats.js takes
+ * the limit. The R code passes a small gamma instead, as the help does: 1e-6 is 2.6e-9 (relative) off the limit, within
+ * the default tolerance of the R check
+ */
+const survGamma = (gamma) => (gamma === 0 ? 1e-6 : gamma);
+
+/** The functions of each hypothesis of the survNI form: Cox's model and exponential survival (TrialSize) */
+const SURV_NI = {
+  equality: [{ js: "coxEquality", r: "Cox.Equality" }, { js: "twoSampleSurvivalEquality", r: "TwoSampleSurvival.Equality" }],
+  noninferiority: [{ js: "coxNis", r: "Cox.NIS" }, { js: "twoSampleSurvivalNis", r: "TwoSampleSurvival.NIS" }],
+  equivalence: [{ js: "coxEquivalence", r: "Cox.Equivalence" }, { js: "twoSampleSurvivalEquivalence", r: "TwoSampleSurvival.Equivalence" }],
+};
 
 /** The headings of a form's answers: the sample size and its ceiling, or the power */
 const answerHeads = (d) => (ifN(d) ? ["method", "R", "n", "ceiling"] : ["method", "R", "power"]);

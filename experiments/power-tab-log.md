@@ -51,3 +51,23 @@ tab, and the R check of every form's R code. In time order, failed attempts incl
 - meanNI: TwoSampleMean.NIS 137.39 and .Equivalence 190.31 at the defaults (the guide).
 - paired: power.t.test(type = "paired") and pwr.t.test(type = "paired"); pwr's one-sided test is "greater".
 - A first version named a variable `t` in the R code (it hides R's t()); renamed `ttest`.
+
+## 4. Forms 11 to 15 (survCurves, survNI, mcnemar, correlation, anova)
+
+- survCurves: two input groups, for TrialSize's exponential survival (hazards, accrual, gamma) and for Freedman's
+  method (pE, pC, RR), since the two families take different quantities; "solve for power" has Freedman's powerCT only
+  (TrialSize gives sizes). At the defaults TwoSampleSurvival.Equality 40.23 (gamma 0) and powerCT 0.6205 (the guide).
+- gamma = 0 (uniform entry): TrialSize gives NaN (D1450). The R code then passes gamma = 1e-6 with a comment, as R's
+  help does with a small gamma; rStats.js's limit is 2.6e-9 (relative) from R's value there (TSDoc: 40.229260007 at
+  0 and 40.229258954 at 1e-5, linear in gamma), within the default tolerance.
+- survNI: a select of the hypothesis (non-inferiority, the default; equivalence; equality) runs the Cox function and
+  the exponential-survival function of that hypothesis. Defaults: Cox.NIS(0.05, 0.2, log 1, 0.5, 0.8, -0.2) = 772.82;
+  equality with HR 2 gives Cox.Equality's 81.68 (the guide).
+- mcnemar: McNemar.Test 58.63 at the defaults (the guide); exact2x2 has no sample size function, so the R code
+  searches n = 1, 2, ... with powerPaired2x2 (as the trial-designs-power example), as ssizePaired2x2 does.
+- correlation: wp.correlation 83.95 and pwr.r.test 84.07, power 0.5729 at n = 50 (the guide); the regression's F test
+  (W) has its own u and f2, since a correlation and a regression of several predictors are different designs.
+- anova: power.anova.test with the variances and pwr.anova.test with f = sqrt((k − 1)/k · between/within), the same
+  noncentrality, so both give the same n (11.93 for the power-stats example's 4 groups, 1 and 3) up to their root
+  finders; wp.rmanova 205.02 at the defaults (the guide).
+- Variables named `aov` and `rm` would hide R's functions: `oneway` and `rmanova`.
