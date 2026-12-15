@@ -1244,3 +1244,11 @@ main への統合、merge、PR 作成は行わない。
 
 - UI metadata run 49442551053 passed on 9230f2b (artifact 16834961461): 959 controls without help overall and 782 analysis-role controls, down from 1,009 / 832.
 - This validates parameter help for the eight self-start nonlinear regression models and the corrected Gompertz parameter description. Typecheck, 69 UI tests, locale and metadata/schema validation, package/prepack, sample build, and Chromium LMM / GLMM interactions all passed.
+
+
+## 2026-12-15 — correction: preserve TSDoc attachment around internal option interfaces
+
+- A post-CI source audit found that several newly introduced non-exported option interfaces had been inserted between an existing function TSDoc block and its declaration. The parameter tags had consequently landed in the final interface property's comment rather than on the function.
+- Corrected the affected declarations in forecastSimple.ts (rwf/thetaf), statsTs.ts (boxTest/diffinv), forecastArima.ts (ndiffs), stl.ts (mstl), tseries.ts (adfTest), forecastDispatch.ts (forecast/forecastStlm), holtWinters.ts (predictHoltWinters), and forecastUtils.ts (tsclean).
+- Moved the original function documentation back immediately above each function, removed misplaced @param fragments from the option-property comments, and restored parameter help on the correct overload. The property-level option comments remain on their internal interfaces.
+- Commits: f5f6ae0, 9c67f4b, 9f41f60, 32c97ea, 520f7c4, 4a452c5, da9aae6, f9f7319. The next UI metadata run must confirm the repaired help counts; the earlier 959 / 782 snapshot predates this correction.
