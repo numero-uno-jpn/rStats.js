@@ -1635,3 +1635,12 @@ main への統合、merge、PR 作成は行わない。
 4. **metadata 集計:** generated manifest / gap report は再生成していない。既存の集計値は今回の変更後の最新値ではない。
 
 このレビューでは main への変更、merge、PR 作成は行っていない。
+
+
+## 2026-12-15 — condition DSL and sample action error-boundary completion
+
+- 条件式 DSL に `exists(path)` と `length(path)` を追加。`exists` は context に存在する own path を評価し、`undefined` は absent、明示的な `null` は present とする。`length` は string / array のみを受け付け、長さを数値として返す。関数名と引数形を固定し、任意関数呼び出しは拒否する。
+- `exists` / `length` の nested path、未定義 path、null、配列長、文字列長、不正型、未知関数の regression test を追加。UI generation guide に DSL 構文と意味を記録。
+- generated sample app の統計実行 handler（mean、tTest、mixed model fit/comparison、NLS fit/summary/comparison、PCA、prediction、rotation）を共通 error boundary に接続。同期例外は該当結果領域へ `実行エラー` として表示する。emmeans は既存の専用境界を維持。
+- 検証: 本作業の変更に対する typecheck / Vitest / Chromium は未完了。push-triggered UI metadata workflow `49469318274` は確認時点で in_progress（typecheck step 実行中）。Actions を手動起動していない。CI の成功結果としては扱わない。
+- 最新の実装コミットは `9cc8019743d1fe7368fb498a839b3a0619050339`。この記録のみのコミットには `[skip ci]` を付け、追加 workflow 起動を避ける。
