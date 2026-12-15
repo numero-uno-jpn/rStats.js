@@ -86,11 +86,11 @@ export type CovariateColumn = readonly number[] | readonly string[];
 
 const EPS = Number.EPSILON;
 
-function treatment(tr: readonly (number | boolean)[]): number[] {
+function treatment(tr: readonly (number | boolean)[], name = "tr"): number[] {
   return tr.map((t, i) => {
     if (t === true || t === 1) return 1;
     if (t === false || t === 0) return 0;
-    throw new RangeError(`'tr' must be 0 or 1 (element ${i + 1})`);
+    throw new RangeError(`'${name}' must be 0 or 1 (element ${i + 1})`);
   });
 }
 
@@ -417,7 +417,8 @@ export interface TrimWeightsOptions {
   at: number;
   /** Also raise the weights below the quantile 1 − `at` (or the `at` smallest) to it. Default false. */
   lower?: boolean;
-  /** For a plain vector of weights: the treatment (only informative with a focal group, which a vector has not). */
+  /** For a plain vector of weights: the treatment, 0/1 or booleans as weightit's `tr` (only informative with a focal
+   * group, which a vector has not). */
   treat?: readonly (number | boolean)[];
 }
 
@@ -476,10 +477,12 @@ export function trimWeights(w: WeightitResult | readonly number[], options: Trim
   if (Array.isArray(w) || ArrayBuffer.isView(w)) {
     const v = Array.from(w as readonly number[]);
     if (options.treat !== undefined && options.treat.length !== v.length) throw new RangeError("'treat' must have the length of 'w'");
+    // 0/1 or booleans as weightit's tr (1.45.1: any other value, 2 or a missing one too, was silently a control)
+    const treated = options.treat === undefined ? undefined : treatment(options.treat, "treat");
     // (R's warning for weights all equal, which are returned as they are; 1.34.0, experiments/check134-X3b-log.md)
     // with a treatment: the same within each group (R's other text)
     const groups = options.treat === undefined ? [v.map((_, i) => i)]
-      : [true, false].map((g) => v.flatMap((_, i) => ((options.treat![i] === true || options.treat![i] === 1) === g ? [i] : [])));
+      : [1, 0].map((g) => v.flatMap((_, i) => (treated![i] === g ? [i] : [])));
     if (v.length > 0 && groups.every((rows) => rows.every((i) => v[i] === v[rows[0]!]))) {
       reportWarnings("trimWeights", [options.treat === undefined ? ALL_SAME : ALL_SAME_GROUPS]);
       return v;

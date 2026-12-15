@@ -150,6 +150,10 @@ describe("rmst2 fixture", () => {
         ...(a.covariateNames===undefined?{}:{covariateNames:a.covariateNames}),
       });
       if(invalidCovariate){expect(call).toThrow(RangeError);return;}
+      // #34 (arm 1 coded 1/2 with a 0, its largest time a censoring): survRM2's default tau counts the raw 1 as an
+      // event there and takes 8; rStats.js reads the arm's coding and takes 6 (1.45.1, D1482). Its results are R's with
+      // tau = 6 (experiments/levels/05-rmst2-tau6.txt, test/survival2.test.ts)
+      if(index===34){const out=call();expect(out.tau).toBe(6);expect({...out,tauDefault:false}).toEqual(rmst2(time,status,arm,{tau:6,confLevel}));return;}
       if(hasMissingCovariate && covariates !== undefined){
         const keep=time.map((_,i)=>i).filter(i=>{
           const covariateRow=Array.isArray(covariates[0])?(covariates as number[][])[i]:(covariates as number[])[i];

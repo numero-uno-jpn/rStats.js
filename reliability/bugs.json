@@ -1770,6 +1770,76 @@
    "area": "smoothing",
    "en": "ppr rounded a fractional optlevel (0.5 to 1, 2.5 to 3) where R truncates it (0.5 is 0), so 0.5 and 1.5 fitted another backfitting level than R; it is now truncated",
    "ja": "ppr が小数の optlevel を丸めた (0.5 を 1、2.5 を 3) が R は切り捨てる (0.5 は 0) ので、0.5 と 1.5 で R と違うバックフィットの段階になった。今は切り捨て"
+  },
+  {
+   "id": "EV1",
+   "since": "1.4.0",
+   "fixed": "1.45.1",
+   "severity": "high",
+   "foundBy": "audit",
+   "area": "survival",
+   "en": "coxph's array form with start (counting-process data) took a 1/2-coded status as 0/1: the 2s (events) were dropped with a warning and the 1s (censorings) counted as events (wrong coefficients, silently but for the warning); it now reads Surv()'s codings 0/1, 1/2 and logical, as the right-censored form and R",
+   "ja": "start を与えた coxph の配列の形 (counting process のデータ) が、1/2 で符号化した status を 0/1 として読んだ: 2 (イベント) を警告とともに落とし、1 (打ち切り) をイベントとして数えた (警告のほかは黙って誤った係数)。今は右打ち切りの形と R と同じく、Surv() の符号化 0/1・1/2・論理値を読む"
+  },
+  {
+   "id": "EV2",
+   "since": "1.26.0",
+   "fixed": "1.45.1",
+   "severity": "medium",
+   "foundBy": "audit",
+   "area": "survival",
+   "en": "survSplit made a status of strings silently missing (\"1\" read as 1, \"dead\" as NaN) and copied numbers no coding defines (a 3; with 0, 1 and 2 it kept 0/1 and copied the 2s): a status of strings is now Surv()'s TypeError, and the status is read as R's Surv() (the 1/2 coding when the largest value is 2; other values NaN with R's warning)",
+   "ja": "survSplit が文字の status を黙って欠測にし (\"1\" は 1、\"dead\" は NaN)、どの符号化にも当たらない数を写した (3。0・1・2 では 0/1 のまま 2 を写した): 今は文字の status は Surv() と同じ TypeError、status は R の Surv() と同じく読む (最大の値が 2 なら 1/2 の符号化、ほかの値は R の警告とともに NaN)"
+  },
+  {
+   "id": "EV3",
+   "since": "1.18.0",
+   "fixed": "1.45.1",
+   "severity": "medium",
+   "foundBy": "audit",
+   "area": "regression",
+   "en": "btm read an outcome column of strings with Number(): \"1\" and \"0\" were taken as numbers and any other text silently made the contest missing; an outcome must now be numbers or booleans (TypeError naming the values; R's BTm stops too)",
+   "ja": "btm が文字の outcome の列を Number() で読んだ: \"1\" と \"0\" は数とし、ほかの文字は黙ってその対戦を欠測にした。今は outcome は数か論理値でなければならない (見つかった値を示す TypeError。R の BTm も止まる)"
+  },
+  {
+   "id": "EV4",
+   "since": "1.35.1",
+   "fixed": "1.45.1",
+   "severity": "low",
+   "foundBy": "audit",
+   "area": "regression",
+   "en": "trimWeights took any treat value other than 1 and true as a control (2 or a missing value too), which changed its warning for weights equal within the groups; treat is now 0/1 or booleans, other values an error as weightit's tr",
+   "ja": "trimWeights が 1 と true 以外の treat の値 (2 や欠測も) を対照群とし、群の中で等しい重みへの警告が変わった。今は treat は 0/1 か論理値で、ほかの値は weightit の tr と同じくエラー"
+  },
+  {
+   "id": "EV5",
+   "since": "1.4.0",
+   "fixed": "1.45.1",
+   "severity": "medium",
+   "foundBy": "audit",
+   "area": "survival",
+   "en": "rmst2's default tau counted a raw 1 as an event also in a 1/2-coded arm, where 1 is a censoring (as survRM2): when both arms end with a censoring the default tau was the larger largest time, beyond the other arm's follow-up; it now reads the arm's coding (D1482). The arm's 1/2 coding is now chosen as Surv() chooses it (the largest value 2, not any 2)",
+   "ja": "rmst2 の既定の tau が、1 が打ち切りである 1/2 で符号化した群でも、生の 1 をイベントとして数えた (survRM2 と同じ): 両群が打ち切りで終わるとき、既定の tau が大きい方の最大の時間になり、もう一方の群の追跡を超えた。今は群の符号化で読む (D1482)。群の 1/2 の符号化も Surv() と同じ選び方 (2 が 1 つでもあるときではなく、最大の値が 2 のとき) にした"
+  },
+  {
+   "id": "EV6",
+   "since": "1.22.0",
+   "fixed": "1.45.1",
+   "severity": "medium",
+   "foundBy": "audit",
+   "area": "survival",
+   "en": "Surv() in the formulas (survfit, coxph, survreg, coxme) chose the 1/2 coding only when every value was 1 or 2, where R's Surv() chooses it when the largest value is 2: with a status of 0, 1 and 2 rStats.js kept 0/1 and made the 2s missing, R reads 1/2 and makes the 0s missing (other estimates, with the same warning); found by the R comparisons of 1.45.1 (experiments/levels/02-surv-rule.txt)",
+   "ja": "式の Surv() (survfit・coxph・survreg・coxme) が、すべての値が 1 か 2 のときだけ 1/2 の符号化を選んだが、R の Surv() は最大の値が 2 のときに選ぶ: 0・1・2 の status で rStats.js は 0/1 のまま 2 を欠測にし、R は 1/2 と読んで 0 を欠測にする (同じ警告で違う推定値)。1.45.1 の R との照合で見つけた (experiments/levels/02-surv-rule.txt)"
+  },
+  {
+   "id": "EV7",
+   "since": "1.4.0",
+   "fixed": "1.45.1",
+   "severity": "low",
+   "foundBy": "audit",
+   "area": "survival",
+   "en": "survreg's array form read the event with Number(): a string \"dead\" was silently missing, and the 1/2 coding was chosen whenever a 2 was present (R: when the largest value is 2); right and left censoring now read Surv()'s codings, other values an error (the interval codes 0-3 are unchanged)",
+   "ja": "survreg の配列の形がイベントを Number() で読んだ: 文字 \"dead\" は黙って欠測になり、2 が 1 つでもあれば 1/2 の符号化を選んだ (R は最大の値が 2 のとき)。今は右と左の打ち切りで Surv() の符号化を読み、ほかの値はエラー (区間の符号 0〜3 は変えない)"
   }
  ]
 }

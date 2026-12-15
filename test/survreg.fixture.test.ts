@@ -120,6 +120,12 @@ describe("survreg: R 4.6.2 fixture", () => {
         expect(() => survreg(vector(a.time) ?? [], vector(a.event), matrix(a.x) ?? [], optionsOf(a))).toThrow("initial iteration failed");
         return;
       }
+      // #93: a right-censored event of 0, 1 and 2. R's Surv() reads the 1/2 coding (the largest value 2) and makes the
+      // 0s NA with a warning; the array form stops on them since 1.45.1 (D1481). The formula keeps R's NA (levels1451.test).
+      if (index === 93) {
+        expect(() => survreg(vector(a.time) ?? [], vector(a.event), matrix(a.x) ?? [], optionsOf(a))).toThrow(/'event' must be coded .*; found 0, 1, 2/);
+        return;
+      }
       if (e.error !== undefined) {
         expect(() => survreg(vector(a.time) ?? [], vector(a.event), matrix(a.x) ?? [], optionsOf(a))).toThrow(String(e.error));
         return;

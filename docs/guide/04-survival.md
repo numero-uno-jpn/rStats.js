@@ -25,7 +25,12 @@ import { survPlotData, survTableData, coxphForestData } from "@numero-uno-jpn/rs
 | --- | --- |
 | `km <- survfit(Surv(time, status) ~ sex, data = lung)` | `const km = survfit("Surv(time, status) ~ sex", lung)` |
 | `summary(km, times = c(0, 180, 365, 730), extend = TRUE)` | `survTableData(km, { times: [0, 180, 365, 730] })` |
-| `survdiff(Surv(time, status) ~ sex, data = lung)` | `survdiff(lung.time, status01, lung.sex)` |
+| `survdiff(Surv(time, status) ~ sex, data = lung)` | `survdiff(lung.time, lung.status, lung.sex)` |
+
+The array forms (`survdiff`, `survfit`, `coxph`, `survreg`, `clogit`, `survivalROC`, `rmst2`) read the status as
+`Surv()` does: 0/1 (1 an event), 1/2 (2 an event; the coding when the largest value is 2, as lung's) or true/false
+(true an event). Another value is an error naming the values found (R's `Surv()` makes it NA with a warning, as the
+formulas here do).
 
 ```js
 const rows = survTableData(km, { times: [0, 180, 365, 730] }).layers.rows;

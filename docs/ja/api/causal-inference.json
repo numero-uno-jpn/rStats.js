@@ -840,9 +840,9 @@
     "ja": "分位点 1 − `at` より小さい重み (または `at` 個の最も小さい重み) もその値まで引き上げます。既定は false です。"
   },
   "TrimWeightsOptions.treat#summary": {
-    "hash": "23ba6b96b411",
-    "en": "For a plain vector of weights: the treatment (only informative with a focal group, which a vector has not).",
-    "ja": "重みのベクトルだけを渡すときの処置です (意味を持つのは焦点となる群があるときだけで、ベクトルにはそれがありません)。"
+    "hash": "e1622a3dbfae",
+    "en": "For a plain vector of weights: the treatment, 0/1 or booleans as weightit's `tr` (only informative with a focal\ngroup, which a vector has not).",
+    "ja": "重みのベクトルだけを渡すときの処置で、weightit の `tr` と同じく 0/1 または真偽値です (意味を持つのは焦点となる\n群があるときだけで、ベクトルにはそれがありません)。"
   },
   "WeightSummaryGroup#summary": {
     "hash": "5579381f1943",

@@ -19,10 +19,10 @@ within them the areas of rStats.js (an entry about several areas stands in its f
 "Related", with the R packages compared and, for the errors of R, the verdict and the reports). Rows that compare
 values give R's value, the true value where it was computed, and rStats.js's.
 
-- [Where R is in error](#r-bug) (119)
+- [Where R is in error](#r-bug) (120)
 - [Where R fails and rStats.js returns a value](#r-fails) (391)
 - [Where R is inaccurate and rStats.js is closer to the truth](#r-inaccurate) (223)
-- [Deliberate differences](#design-choice) (631)
+- [Deliberate differences](#design-choice) (633)
 - [Behaviour matched to R](#matched) (49)
 - [Not supported](#unsupported) (34)
 - [Notes](#note) (33)
@@ -189,6 +189,7 @@ R (or the package) computes a wrong result or uses a wrong formula; rStats.js co
 | D0644 | 1.35.0 | crr with cengroup, the variance | (1.35.0; before it `cengroup` was refused): cmprsk's censoring term of a censoring group counts only that group's own failures in the risk-set means it differentiates (q of the group summed with d_g(u), the group's failures at u, reconstructed from crr's var to 4e-16 on nine data sets). The score's risk-set mean at a failure time depends on the group's censoring curve through the weights of the group's competing events whatever the group of the failure, so the linearisation needs all failures d(u). rStats.js uses d(u); the two agree with one group, or when the groups' times do not interleave, and differ by 0.03% to 1.5% in the fixture's other cases. The coefficients and everything else are cmprsk's. | R: cmprsk; error of R: suspected |
 | D1357 | 1.35.1 | survSplit's event of a row with a missing time | (`survSplit`, 1.35.1): R's event there is 0 or the row's status from one call to the next of the same call; rStats.js keeps the status. | R: base R; error of R: suspected |
 | D1360 | 1.35.1 | tmerge's cumevent and options | (`tmerge`, 1.35.1): R's cumevent counts the events at or before a subject's start, which its help page says are discarded (and event() ignores); and a later call with options = list() on data whose first call renamed tstart or tstop stops ("id2 and y2 have different lengths"). rStats.js leaves those events out and takes the call. | R: base R; error of R: suspected |
+| D1482 | 1.45.1 | rmst2's default tau with a 1/2-coded status | (`rmst2`, 1.45.1): survRM2 reads each arm's status as `Surv()` does for the curves (2 the event when the arm's largest value is 2) but counts a raw 1 as an event in the rule for the default tau, so in a 1/2-coded arm it takes the censorings for events: on data whose largest times are censorings in both arms, the default tau is the larger of the two (60) with the 1/2 coding and the smaller (50) with the 0/1 or logical coding of the same data (experiments/levels/03-functions.txt; with another 1/2 data set it stops, "object 'NOTE' not found"). rStats.js reads the arm's coding in both places, so the three codings give the same tau and estimates. | R: survRM2; error of R: suspected |
 
 <a id="r-bug-meta-analysis"></a>
 
@@ -1757,6 +1758,8 @@ rStats.js deliberately differs: interface, defaults, stricter checks, convention
 | D1356 | 1.35.1 | survSplit on times within rounding error of each other | (`survSplit`, 1.35.1): R merges times and cut points within rounding error first (timefix = TRUE: times near 1e-300, or near 1e8 apart by less than about 1.5); rStats.js splits at the values given (R's result is rStats.js's on the merged times). | R: base R |
 | D1368 | 1.35.1 | survfit's collapse | (`survfit`, 1.35.1): collapse false leaves the rows as they are, where R's collapse is a vector of labels and FALSE one of length 1 ("Wrong length for 'collapse'"); and rStats.js takes one label per data row or per row used where the fit dropped a row with a missing time, where R wants one per row used. | R: base R |
 | D1465 | 1.44.3 | `timeROCCompare` and `timeROCAucDiff` of two fits whose markers are missing at different rows | throw "the two fits dropped different subjects with missing values: fit both on the subjects with both markers" (1.44.3; before, the check compared only the times and event indicators kept, so rows of equal time and status passed). timeROC's `compare` subtracts the iid representations subject by subject as they are, so it pairs different subjects without a message: p-values 0.1948 and 0.7002 where the fits on the common rows give 0.1107 and 0.5673. The fits keep the indices of their rows (`timeRocData.kept`) for the check. experiments/review1443-tests4-fix1.R (1.44.3). | R: timeROC |
+| D1481 | 1.45.1 | Event codes no coding defines, in the array forms | (`survfit`, `survdiff`, `coxph`, `survfitCoxph`, `clogit`, `survivalROC`, `survreg`, 1.45.1): the status (clogit's `y`) is read as R's `Surv()` reads it, 0/1, 1/2 (the coding when the largest value is 2) or true/false. A value no coding defines (a 0 beside a 2, a 3, 0.5, -1, Infinity) is an error naming the values found; R's `Surv()` makes it NA with the warning "Invalid status value, converted to NA" and the fit drops the row. So is a status of strings (R: "Invalid status value, must be logical or numeric") or one mixing numbers and booleans. The formulas (`Surv()` in survfit, coxph, survreg, coxme, survSplit) keep R's NA with the warning (experiments/levels/01-surv-codes.txt, 02-surv-rule.txt). | R: survivalROC |
+| D1483 | 1.45.1 | survivalROC with a 1/2-coded status | (`survivalROC`, 1.45.1): rStats.js reads the status as R's `Surv()` does (0/1, 1/2 with 2 the event, or true/false). R's `survivalROC` takes a 0/1 status and reads a 1 as the event whatever the coding, so its results for 1/2 data are those of the flipped status (AUC 0.8787 where the 0/1 and logical codings of the same data give 0.2073; experiments/levels/03-functions.txt, 04-more.txt). | R: survivalROC |
 
 <a id="design-choice-meta-analysis"></a>
 

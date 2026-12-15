@@ -222,7 +222,7 @@
     ]
   },
   "semantics": {
-    "summary": "Split each row of survival data at the given times. Equivalent to R's `survival::survSplit()`. Each interval\n(start, stop] is cut at the cut points strictly inside it; the event is kept on the last piece (0 on the others),\nthe other variables are copied. The event is written as Surv reads the status, as R does: 0/1, with TRUE/FALSE as\n1/0 and a 1/2 coding (every value 1 or 2, some 2) as 0/1; a missing status is NaN on the last piece. The formula's\nleft side is `Surv(time, status)` (the start variable `start` is created, starting at `zero`) or\n`Surv(start, stop, status)`; its right side names the variables kept (`.` for all). Rows with a missing time or\nstart are copied unchanged (their episode is NaN: R gives an unrelated number); a row with only its status missing\nis split as the others.\nThe columns: the right side's variables (all of the data's with `.`), the id if created, the start, stop and event\nvariables when not among them, then the episode. No cut points: the data with the start variable (R fails).",
+    "summary": "Split each row of survival data at the given times. Equivalent to R's `survival::survSplit()`. Each interval\n(start, stop] is cut at the cut points strictly inside it; the event is kept on the last piece (0 on the others),\nthe other variables are copied. The event is written as Surv reads the status, as R does: 0/1, with TRUE/FALSE as\n1/0 and a 1/2 coding (the coding when the largest value is 2) as 0/1; a missing status is NaN on the last piece,\nand so is a value no coding defines (with R's warning \"Invalid status value, converted to NA\"). A status of strings\nis a TypeError. The formula's left side is `Surv(time, status)` (the start variable `start` is created, starting at\n`zero`) or `Surv(start, stop, status)`; its right side names the variables kept (`.` for all). Rows with a missing\ntime or start are copied unchanged (their episode is NaN: R gives an unrelated number); a row with only its status\nmissing is split as the others.\nThe columns: the right side's variables (all of the data's with `.`), the id if created, the start, stop and event\nvariables when not among them, then the episode. No cut points: the data with the start variable (R fails).",
     "details": [
       "Each interval (start, stop] is cut only at cut points strictly inside it, and the event is kept on the last piece while the other pieces get 0.",
       "The event is read as Surv reads the status: 0/1, TRUE/FALSE as 1/0, and a 1/2 coding as 0/1; a missing status gives NaN on the last piece.",
@@ -692,6 +692,7 @@
       "test/debug144-survival.test.ts",
       "test/fuzz1351-tests-Csurv.test.ts",
       "test/guide04.test.ts",
+      "test/levels1451.test.ts",
       "test/survival126.test.ts",
       "test/survival126edge.test.ts"
     ],

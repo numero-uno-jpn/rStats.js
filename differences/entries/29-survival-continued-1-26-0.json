@@ -713,6 +713,52 @@
       ]
     },
     {
+      "id": "D1482",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Survival, continued (1.26.0)"
+        ],
+        "ja": [
+          "生存時間解析の続き (1.26.0)"
+        ]
+      },
+      "version": "1.45.1",
+      "text": {
+        "en": "- **rmst2's default tau with a 1/2-coded status** (`rmst2`, 1.45.1): survRM2 reads each arm's status as `Surv()` does for the curves (2 the event when the arm's largest value is 2) but counts a raw 1 as an event in the rule for the default tau, so in a 1/2-coded arm it takes the censorings for events: on data whose largest times are censorings in both arms, the default tau is the larger of the two (60) with the 1/2 coding and the smaller (50) with the 0/1 or logical coding of the same data (experiments/levels/03-functions.txt; with another 1/2 data set it stops, \"object 'NOTE' not found\"). rStats.js reads the arm's coding in both places, so the three codings give the same tau and estimates.",
+        "ja": "- **1/2 で符号化した status での rmst2 の既定の tau** (`rmst2`、1.45.1): survRM2 は曲線では各群の status を `Surv()` と同じく読みます (群の最大の値が 2 なら 2 がイベント) が、既定の tau の規則では生の 1 をイベントとして数えるので、1/2 で符号化した群では打ち切りをイベントとみなします。両群とも最大の時間が打ち切りのデータで、既定の tau は 1/2 の符号化では 2 つのうち大きい方 (60)、同じデータの 0/1 や論理値の符号化では小さい方 (50) になります (experiments/levels/03-functions.txt。別の 1/2 のデータでは \"object 'NOTE' not found\" で止まります)。rStats.js はどちらでも群の符号化で読むので、3 つの符号化で同じ tau と推定値になります。"
+      },
+      "functions": [
+        "rmst2"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-bug",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "suspected",
+        "basis": "R's own outputs disagree: the same data in the 0/1, 1/2 and logical codings give tau 50, 60 and 50 (experiments/levels/03-functions.txt)"
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/levels/03-functions.txt"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-16"
+      },
+      "notes": "",
+      "tags": [
+        "area:survival-analysis",
+        "pkg:survRM2"
+      ]
+    },
+    {
       "id": "D1360",
       "kind": "item",
       "section": {
@@ -898,6 +944,66 @@
         "topic:missing",
         "topic:output"
       ]
+    },
+    {
+      "id": "D1481",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Survival, continued (1.26.0)"
+        ],
+        "ja": [
+          "生存時間解析の続き (1.26.0)"
+        ]
+      },
+      "version": "1.45.1",
+      "text": {
+        "en": "- **Event codes no coding defines, in the array forms** (`survfit`, `survdiff`, `coxph`, `survfitCoxph`, `clogit`, `survivalROC`, `survreg`, 1.45.1): the status (clogit's `y`) is read as R's `Surv()` reads it, 0/1, 1/2 (the coding when the largest value is 2) or true/false. A value no coding defines (a 0 beside a 2, a 3, 0.5, -1, Infinity) is an error naming the values found; R's `Surv()` makes it NA with the warning \"Invalid status value, converted to NA\" and the fit drops the row. So is a status of strings (R: \"Invalid status value, must be logical or numeric\") or one mixing numbers and booleans. The formulas (`Surv()` in survfit, coxph, survreg, coxme, survSplit) keep R's NA with the warning (experiments/levels/01-surv-codes.txt, 02-surv-rule.txt).",
+        "ja": "- **配列の形で、どの符号化にも当たらないイベントの値** (`survfit`・`survdiff`・`coxph`・`survfitCoxph`・`clogit`・`survivalROC`・`survreg`、1.45.1): status (clogit では `y`) は R の `Surv()` と同じく、0/1、1/2 (最大の値が 2 のときの符号化)、true/false として読みます。どの符号化にも当たらない値 (2 と並んだ 0、3、0.5、-1、Infinity) は、見つかった値を示すエラーです。R の `Surv()` はそれを警告 \"Invalid status value, converted to NA\" とともに NA にし、当てはめはその行を落とします。文字の status (R: \"Invalid status value, must be logical or numeric\") や、数と論理値が混ざった status もエラーです。式 (survfit・coxph・survreg・coxme・survSplit の `Surv()`) は R と同じく、警告とともに NA にします (experiments/levels/01-surv-codes.txt・02-surv-rule.txt)。"
+      },
+      "functions": [
+        "clogit",
+        "coxph",
+        "survdiff",
+        "survfit",
+        "survfitCoxph",
+        "survivalROC",
+        "survreg"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/levels/01-surv-codes.txt",
+        "experiments/levels/02-surv-rule.txt"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-16"
+      },
+      "notes": "",
+      "tags": [
+        "area:survival-analysis",
+        "pkg:survivalROC",
+        "topic:validation"
+      ],
+      "tagEdits": {
+        "remove": [
+          "pkg:coxme",
+          "topic:output"
+        ]
+      }
     },
     {
       "id": "D1088",

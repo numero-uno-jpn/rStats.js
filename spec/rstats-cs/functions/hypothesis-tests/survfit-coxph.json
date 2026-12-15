@@ -37,48 +37,13 @@
           {
             "id": "status",
             "position": 2,
-            "type": "numeric-vector",
+            "type": "typescript-type",
             "required": true,
-            "tsType": "readonly number[]",
-            "description": "Event indicator for each observation (1 for event, 0 for censoring).",
-            "constraints": [
-              {
-                "kind": "range",
-                "expression": "value >= 0 and value <= 1",
-                "message": "status must be >= 0 and <= 1",
-                "provenance": {
-                  "expression": "verified",
-                  "kind": "verified",
-                  "message": "verified"
-                },
-                "llmModel": "anthropic/claude-haiku-5.5"
-              },
-              {
-                "kind": "domain",
-                "expression": "isInteger(value)",
-                "message": "status must be an integer",
-                "provenance": {
-                  "expression": "verified",
-                  "kind": "verified",
-                  "message": "verified"
-                },
-                "llmModel": "anthropic/claude-haiku-5.5"
-              },
-              {
-                "kind": "enum",
-                "expression": "value == 0 or value == 1",
-                "message": "status must be one of 0, 1",
-                "provenance": {
-                  "expression": "verified",
-                  "kind": "verified",
-                  "message": "verified"
-                },
-                "llmModel": "anthropic/claude-haiku-5.5"
-              }
-            ],
+            "tsType": "readonly (boolean | number)[]",
+            "description": "The event indicator, coded as R's `Surv()` reads it: 0/1 (1 an event), 1/2 (2 an event; the coding when\nthe largest value is 2) or true/false (true an event). Any other value is an error.",
+            "constraints": [],
             "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
-              "constraints": "verified",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
@@ -491,7 +456,7 @@
             }
           }
         ],
-        "tsSignature": "(time: readonly number[], status: readonly number[], x: readonly (readonly number[])[], options?: SurvfitCoxphOptions): SurvfitCoxphResult",
+        "tsSignature": "(time: readonly number[], status: readonly (boolean | number)[], x: readonly (readonly number[])[], options?: SurvfitCoxphOptions): SurvfitCoxphResult",
         "provenance": {
           "arguments": "typescript",
           "id": "scaffold",
@@ -952,10 +917,11 @@
         "widget": "array-input",
         "order": 2,
         "label": "Event indicator",
-        "help": "Event indicator for each observation (1 for event, 0 for censoring).",
+        "help": "The event indicator, coded as R's `Surv()` reads it: 0/1 (1 an event), 1/2 (2 an event; the coding when\nthe largest value is 2) or true/false (true an event). Any other value is an error.",
         "localized": {
           "ja": {
-            "label": "イベント指示変数"
+            "label": "イベント指示変数",
+            "help": "イベントの指標で、R の `Surv()` と同じく読みます: 0/1 (1 がイベント)、1/2 (2 がイベント。最大の値が 2 のときの\n符号化)、true/false (true がイベント)。ほかの値はエラーです。"
           }
         },
         "provenance": {
@@ -1490,6 +1456,7 @@
       "test/formula122.test.ts",
       "test/fuzz135-survival.test.ts",
       "test/iptwEdge.test.ts",
+      "test/levels1451.test.ts",
       "test/survfitCoxph.test.ts"
     ],
     "fixtures": [

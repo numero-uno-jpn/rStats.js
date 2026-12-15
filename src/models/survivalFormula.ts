@@ -11,6 +11,7 @@
 
 import { formatR } from "../htest/core/simulate.js";
 import { numberLevels } from "../internal/levels.js";
+import { INVALID_STATUS, readEvent, SURV_EVENT_TYPE } from "../internal/eventCode.js";
 import { dotColumns, expandDot, formulaVariables, parseFormula, termsOf, type FormulaNode, type ParsedFormula } from "./formula.js";
 import { evalExpr, deparseExpr, type Expr, type Value } from "./formulaExpr.js";
 import type { DataFrame } from "./modelFrame.js";
@@ -120,15 +121,12 @@ function survValues(e: Call, data: DataFrame, n: number, warnings: string[] = []
   let status: number[];
   if (ev.k === "lgl") status = ev.v.map((b) => (b === null ? NaN : b ? 1 : 0));
   else if (ev.k === "num") {
-    const ok = ev.v.filter((v) => !Number.isNaN(v));
-    // 1/2 coding (2 the event) when every value is 1 or 2 and some is 2
-    if (ok.length > 0 && ok.every((v) => v === 1 || v === 2) && ok.includes(2)) status = ev.v.map((v) => (Number.isNaN(v) ? NaN : v - 1));
-    else {
-      // other values are missing, with R's warning (log 5)
-      if (ok.some((v) => v !== 0 && v !== 1)) warnings.push("Invalid status value, converted to NA");
-      status = ev.v.map((v) => (v === 0 || v === 1 ? v : NaN));
-    }
-  } else throw new TypeError("Surv(): the event must be numeric or logical");
+    // the 1/2 coding (2 the event) when the largest value is 2, else 0/1; other values are missing with R's warning
+    // (log 5; the rule of src/internal/eventCode.ts, experiments/levels-log.md)
+    const r = readEvent(ev.v, SURV_EVENT_TYPE);
+    if (r.invalid) warnings.push(INVALID_STATUS);
+    status = r.status;
+  } else throw new TypeError(SURV_EVENT_TYPE);
   if (named.time2 !== undefined) return { start: time, time: num(named.time2, "stop time"), status };
   return { time, status };
 }

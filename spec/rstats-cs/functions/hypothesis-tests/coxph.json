@@ -37,26 +37,13 @@
           {
             "id": "status",
             "position": 2,
-            "type": "numeric-vector",
+            "type": "typescript-type",
             "required": true,
-            "tsType": "readonly number[]",
-            "description": "1 for an event, 0 for a censored time (other counting-process values are dropped with a warning).",
-            "constraints": [
-              {
-                "kind": "enum",
-                "expression": "value == 0 or value == 1",
-                "message": "status must be one of 0, 1",
-                "provenance": {
-                  "expression": "verified",
-                  "kind": "verified",
-                  "message": "verified"
-                },
-                "llmModel": "anthropic/claude-haiku-5.5"
-              }
-            ],
+            "tsType": "readonly (boolean | number)[]",
+            "description": "The event indicator, coded as R's `Surv()` reads it: 0/1 (1 an event), 1/2 (2 an event; the coding when\nthe largest value is 2) or true/false (true an event), with or without `start`. Any other value is an error.",
+            "constraints": [],
             "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
-              "constraints": "verified",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
@@ -517,7 +504,7 @@
             }
           }
         ],
-        "tsSignature": "(time: readonly number[], status: readonly number[], x: readonly (readonly number[])[], options?: CoxphOptions): CoxphResult",
+        "tsSignature": "(time: readonly number[], status: readonly (boolean | number)[], x: readonly (readonly number[])[], options?: CoxphOptions): CoxphResult",
         "provenance": {
           "arguments": "typescript",
           "id": "scaffold",
@@ -1395,11 +1382,11 @@
         "widget": "array-input",
         "order": 2,
         "label": "Event status",
-        "help": "1 for an event, 0 for a censored time (other counting-process values are dropped with a warning).",
+        "help": "The event indicator, coded as R's `Surv()` reads it: 0/1 (1 an event), 1/2 (2 an event; the coding when\nthe largest value is 2) or true/false (true an event), with or without `start`. Any other value is an error.",
         "localized": {
           "ja": {
             "label": "イベント状態",
-            "help": "イベントなら 1、打ち切りなら 0 です (計数過程データでこれ以外の値を指定した行は、警告を伴って除外します)。"
+            "help": "イベントの指標で、R の `Surv()` と同じく読みます: 0/1 (1 がイベント)、1/2 (2 がイベント。最大の値が 2 のときの符号化)、\ntrue/false (true がイベント)。`start` の有無によりません。ほかの値はエラーです。"
           }
         },
         "provenance": {
@@ -2033,6 +2020,7 @@
       "test/issue367.test.ts",
       "test/issue472.test.ts",
       "test/issue87.test.ts",
+      "test/levels1451.test.ts",
       "test/naaction143review.test.ts",
       "test/numberLevels.test.ts",
       "test/resultAliases.test.ts",

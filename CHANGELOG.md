@@ -7,6 +7,46 @@ While the version is 0.x, a minor release (0.y.0) may contain breaking changes;
 they are listed under **Breaking** for each release. From 1.0.0 the project follows
 [Semantic Versioning](https://semver.org/).
 
+## 1.45.1 - Unreleased
+
+A debugging release: no new functions. The event indicator of the survival functions' array forms is read as R's
+`Surv()` reads it, as the formulas already did: 0/1 (1 an event), 1/2 (2 an event; the coding when the largest value is
+2) or true/false (true an event), with one shared reader (`src/internal/eventCode.ts`) for the formulas, `survSplit`
+and the array forms of `survfit`, `survdiff`, `coxph` (with and without `start`), `survfitCoxph`, `clogit` (its `y`),
+`survivalROC`, `survreg` (right and left censoring) and `rmst2` (per arm). A value no coding defines stays an error in
+the array forms and names the values found (R makes it NA with a warning; D1481). The audit behind it is
+briefs/levels/audit.md, the R comparisons experiments/levels/ and experiments/levels-log.md; reliability/bugs.json
+EV1-EV7, differences D1481-D1483.
+
+### Changed
+
+- **1/2 and logical status in the array forms:** `survfit`, `survdiff`, `coxph`, `survfitCoxph`, `clogit`, `survivalROC`
+  and `rmst2` accept the 1/2 coding and booleans (before, 0/1 only; `survreg` already did). Their results equal R's for
+  the 0/1, 1/2 and logical codings of the same data, but for `survivalROC`, whose R version reads a 1 as the event
+  whatever the coding (D1483). The reading is of the whole vector, as R's before rows are dropped.
+- **Errors:** a status no coding defines (`[0, 1, 2]`, a 3, 0.5) is a RangeError naming the values found, a status of
+  strings or one mixing numbers and booleans a TypeError, in every array form. `coxph` with `start` and `survreg`
+  dropped such rows with R's warning before; `clogit`'s message no longer names the element.
+- **Survival formulas:** `Surv()` chooses the 1/2 coding when the largest value is 2, as R (before: only when every
+  value was 1 or 2), so a status of 0, 1 and 2 makes the 0s missing, with R's warning, as R.
+
+### Fixed
+
+- **`coxph` with `start`** (counting-process data) took a 1/2-coded status as 0/1: the 2s (events) were dropped with
+  a warning and the 1s (censorings) counted as events (EV1).
+- **`survSplit`** made a status of strings silently missing; it is now Surv()'s TypeError. A status value no coding
+  defines is NaN with R's warning (before: copied), and the 1/2 coding is chosen as R's (EV2).
+- **`btm`** read an outcome of strings with `Number()`, so other text silently made the contest missing; the outcome
+  must be numbers or booleans (TypeError naming the values; R's BTm stops too) (EV3).
+- **`trimWeights`** took any `treat` value other than 1 and true as a control; `treat` is now 0/1 or booleans, other
+  values an error as `weightit`'s `tr` (EV4).
+- **`rmst2`'s default tau** counted a raw 1 as an event also in a 1/2-coded arm, where 1 is a censoring, as survRM2:
+  when both arms end with a censoring it took the larger largest time. It now reads the arm's coding, so the three
+  codings give the same tau (D1482, EV5).
+- **`Surv()` in the formulas** with a status of 0, 1 and 2 made the 2s missing where R makes the 0s missing (EV6).
+- **`survreg`'s array form** made a string event silently missing and chose the 1/2 coding whenever a 2 was present
+  (EV7).
+
 ## 1.45.0 - 2026-12-15
 
 rStats-CS, a language-neutral, machine-readable specification of every public function, now lives in the repository

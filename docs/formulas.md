@@ -101,8 +101,9 @@ recomputes the inner call from the new data, so that its predictions depend on t
 
 ## Survival formulas
 
-`Surv(time, status)`: the status 0/1, 1/2 (2 the event, when every value is 1 or 2), logical, or an expression such as
-`status == 2`; other values are missing, with R's warning. `Surv(start, stop, status)` is counting-process data
+`Surv(time, status)`: the status 0/1, 1/2 (2 the event, when the largest value is 2), logical, or an expression such
+as `status == 2`; other values are missing, with R's warning (the array forms of the survival functions read the same
+codings and stop on other values). `Surv(start, stop, status)` is counting-process data
 (coxph, survfit).
 
 - `strata(g)` (one or more variables, crossed; several terms cross too): no coefficient; coxph has a baseline hazard per

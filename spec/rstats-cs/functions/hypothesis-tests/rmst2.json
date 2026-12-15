@@ -49,10 +49,10 @@
           {
             "id": "status",
             "position": 2,
-            "type": "numeric-vector",
+            "type": "typescript-type",
             "required": true,
-            "tsType": "readonly number[]",
-            "description": "Event indicator (1 event, 0 censored; 1/2 coding is also accepted). Invalid values are omitted with a warning.",
+            "tsType": "readonly (boolean | number)[]",
+            "description": "The event indicator, coded as R's `Surv()` reads it within each arm: 0/1 (1 an event), 1/2 (2 an event;\nthe coding when the arm's largest value is 2) or true/false (true an event). Values no coding defines are omitted\nwith a warning (as survRM2). The default tau reads the events with the same coding (survRM2 counts a 1 as an event\nthere, also in a 1/2-coded arm).",
             "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
               "description": "tsdoc",
@@ -232,7 +232,7 @@
             }
           }
         ],
-        "tsSignature": "(time: readonly number[], status: readonly number[], arm: readonly (boolean | number)[], options?: Rmst2Options): Rmst2Result",
+        "tsSignature": "(time: readonly number[], status: readonly (boolean | number)[], arm: readonly (boolean | number)[], options?: Rmst2Options): Rmst2Result",
         "provenance": {
           "arguments": "typescript",
           "id": "scaffold",
@@ -745,11 +745,11 @@
         "widget": "array-input",
         "order": 2,
         "label": "Event indicator",
-        "help": "Event indicator (1 event, 0 censored; 1/2 coding is also accepted). Invalid values are omitted with a warning.",
+        "help": "The event indicator, coded as R's `Surv()` reads it within each arm: 0/1 (1 an event), 1/2 (2 an event;\nthe coding when the arm's largest value is 2) or true/false (true an event). Values no coding defines are omitted\nwith a warning (as survRM2). The default tau reads the events with the same coding (survRM2 counts a 1 as an event\nthere, also in a 1/2-coded arm).",
         "localized": {
           "ja": {
             "label": "イベント指標",
-            "help": "イベント指標です (イベントは 1、打ち切りは 0。1/2 の符号化も受け付けます)。無効な値は警告を伴って除外します。"
+            "help": "イベントの指標で、R の `Surv()` と同じく群ごとに読みます: 0/1 (1 がイベント)、1/2 (2 がイベント。\n群の最大の値が 2 のときの符号化)、true/false (true がイベント)。どの符号化にも当たらない値は、警告とともに除外します\n(survRM2 と同じ)。既定の tau も同じ符号化でイベントを読みます (survRM2 は、1/2 で符号化した群でも、\nそこでは 1 をイベントとして数えます)。"
           }
         },
         "provenance": {
@@ -915,6 +915,7 @@
     "tests": [
       "test/check1351Fixes-p3u.test.ts",
       "test/fuzz1351-tests-Crmst.test.ts",
+      "test/levels1451.test.ts",
       "test/survival-numerical-audit.test.ts",
       "test/survival2.fixture.test.ts",
       "test/survival2.test.ts"

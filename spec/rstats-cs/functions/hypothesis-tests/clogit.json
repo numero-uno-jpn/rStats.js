@@ -18,48 +18,13 @@
           {
             "id": "y",
             "position": 1,
-            "type": "numeric-vector",
+            "type": "typescript-type",
             "required": true,
-            "tsType": "readonly number[]",
-            "description": "Binary case/control outcome, with 1 for cases and 0 for controls.",
-            "constraints": [
-              {
-                "kind": "range",
-                "expression": "value >= 0 and value <= 1",
-                "message": "y must be >= 0 and <= 1",
-                "provenance": {
-                  "expression": "verified",
-                  "kind": "verified",
-                  "message": "verified"
-                },
-                "llmModel": "anthropic/claude-haiku-5.5"
-              },
-              {
-                "kind": "domain",
-                "expression": "isInteger(value)",
-                "message": "y must be an integer",
-                "provenance": {
-                  "expression": "verified",
-                  "kind": "verified",
-                  "message": "verified"
-                },
-                "llmModel": "anthropic/claude-haiku-5.5"
-              },
-              {
-                "kind": "enum",
-                "expression": "value == 0 or value == 1",
-                "message": "y must be one of 0, 1",
-                "provenance": {
-                  "expression": "verified",
-                  "kind": "verified",
-                  "message": "verified"
-                },
-                "llmModel": "anthropic/claude-haiku-5.5"
-              }
-            ],
+            "tsType": "readonly (boolean | number)[]",
+            "description": "The case indicator, coded as R's `Surv()` reads clogit's response: 0/1 (1 a case), 1/2 (2 a case; the coding\nwhen the largest value is 2) or true/false (true a case). Any other value is an error.",
+            "constraints": [],
             "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
-              "constraints": "verified",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
@@ -195,7 +160,7 @@
             }
           }
         ],
-        "tsSignature": "(y: readonly number[], x: readonly (readonly number[])[], strata: readonly Label[], options?: ClogitOptions): ClogitResult",
+        "tsSignature": "(y: readonly (boolean | number)[], x: readonly (readonly number[])[], strata: readonly Label[], options?: ClogitOptions): ClogitResult",
         "provenance": {
           "arguments": "typescript",
           "id": "scaffold",
@@ -233,8 +198,8 @@
   "errors": {
     "conditions": [
       {
-        "when": "a response element is neither 0 nor 1",
-        "message": "'y' must be 0 or 1",
+        "when": "a value fits none of Surv()'s codings: 0/1, 1/2 (2 the case, the coding when the largest value is 2) or true/false",
+        "message": "'y' must be coded 0/1 (1 = case), 1/2 (2 = case) or true/false (true = case)",
         "kind": "RangeError",
         "trigger": {
           "arguments": [
@@ -268,12 +233,10 @@
         },
         "provenance": {
           "kind": "llm",
-          "message": "llm",
-          "trigger": "verified",
-          "when": "llm"
+          "trigger": "verified"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'y' must be 0 or 1 (element 3)"
+        "observedMessage": "'y' must be coded 0/1 (1 = case), 1/2 (2 = case) or true/false (true = case); found 0, 1, 2"
       },
       {
         "when": "y, x and strata do not have the same length",
@@ -473,10 +436,11 @@
         "widget": "array-input",
         "order": 1,
         "label": "Case/control outcome",
-        "help": "Binary case/control outcome, with 1 for cases and 0 for controls.",
+        "help": "The case indicator, coded as R's `Surv()` reads clogit's response: 0/1 (1 a case), 1/2 (2 a case; the coding\nwhen the largest value is 2) or true/false (true a case). Any other value is an error.",
         "localized": {
           "ja": {
-            "label": "症例・対照の結果"
+            "label": "症例・対照の結果",
+            "help": "症例の指標で、R の `Surv()` が clogit の応答を読むのと同じく読みます: 0/1 (1 が症例)、1/2 (2 が症例。最大の値が 2 のときの\n符号化)、true/false (true が症例)。ほかの値はエラーです。"
           }
         },
         "provenance": {
@@ -681,6 +645,7 @@
       "test/check1351Fixes-p3u.test.ts",
       "test/clogit.test.ts",
       "test/fuzz1351-tests-Csurv.test.ts",
+      "test/levels1451.test.ts",
       "test/resultWarnings134b.test.ts"
     ],
     "fixtures": [
