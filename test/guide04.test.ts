@@ -34,6 +34,8 @@ describe("analysis guide 4: survival, continued", () => {
     close(km.median.map((m) => m[0]!), r.km.median, 1e-14);
     const sd = survdiff(lung.time, lung.status.map((s: number) => s - 1), lung.sex);
     close([sd.chisq, sd.pValue], [r.logrank.chisq, r.logrank.p], 1e-12);
+    // the guide's call: lung's 1/2 status as it is (Surv()'s coding in the array forms since 1.45.1)
+    expect(survdiff(lung.time, lung.status, lung.sex)).toEqual(sd);
   });
   const keep = lung.time.map((_: unknown, i: number) => lung["ph.ecog"][i] !== null);
   const l: Record<string, unknown[]> = {};

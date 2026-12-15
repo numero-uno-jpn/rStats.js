@@ -901,6 +901,59 @@
       ]
     },
     {
+      "id": "D1485",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Control charts and paired comparisons (1.18.0)",
+          "`qcc` and the other control charts"
+        ],
+        "ja": [
+          "管理図と一対比較 (1.18.0)",
+          "`qcc` とその他の管理図"
+        ]
+      },
+      "version": "1.45.1",
+      "text": {
+        "en": "- **The order of qccGroups' samples** (`qccGroups`, 1.45.1 check): as R's `qcc.groups`, the samples are sorted (numbers numerically, text in code-point order: \"S1\", \"S10\", \"S2\"), not taken in order of appearance, so a chart's run rules see that order. Give numbers or zero-padded labels (\"S01\", ..., \"S10\") to keep the time order (experiments/levels/06-order.txt).",
+        "ja": "- **qccGroups の標本の順序** (`qccGroups`、1.45.1 の点検): R の `qcc.groups` と同じく、標本は出現順ではなく並べ替えます (数は数値の順、文字はコードポイント順: \"S1\"、\"S10\"、\"S2\")。そのため管理図の連の規則もこの順序で見ます。時間の順を保つには、数か、ゼロで桁をそろえたラベル (\"S01\"、…、\"S10\") を渡してください (experiments/levels/06-order.txt)。"
+      },
+      "functions": [
+        "qccGroups"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "matched",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/levels/06-order.txt"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-16"
+      },
+      "notes": "",
+      "tags": [
+        "area:descriptive-statistics",
+        "pkg:qcc"
+      ],
+      "tagEdits": {
+        "remove": [
+          "topic:output"
+        ]
+      }
+    },
+    {
       "id": "D1188",
       "kind": "item",
       "section": {

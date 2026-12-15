@@ -2220,6 +2220,7 @@
       "test/check1351Fixes-p3b.test.ts",
       "test/degenerate134-followups.test.ts",
       "test/glmnet.test.ts",
+      "test/levelsOrder1451.test.ts",
       "test/regression1443b.test.ts",
       "test/regression18-oracle-all.test.ts",
       "test/resultWarnings134b.test.ts"

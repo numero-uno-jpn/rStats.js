@@ -74,7 +74,8 @@ describe("survival", () => {
   });
 
   it("rejects invalid arguments", () => {
-    expect(() => survfit([1, 2], [1, 2])).toThrow(RangeError);
+    // (1/2 is Surv()'s other coding since 1.45.1: 3 is the invalid status here)
+    expect(() => survfit([1, 2], [1, 3])).toThrow(RangeError);
     expect(() => survfit([1, 2], [1, 0], { confInt: 1 })).toThrow(RangeError);
     expect(() => survdiff([1, 2], [1, 0], ["a"])).toThrow(RangeError);
   });

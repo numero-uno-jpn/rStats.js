@@ -1,0 +1,26 @@
+# levels 1.45.1 probe 2: the exact rule for the 1/2 coding (printed status column only)
+suppressPackageStartupMessages(library(survival))
+show <- function(label, ev, type = NULL) {
+  w <- character(0)
+  r <- withCallingHandlers(tryCatch(if (is.null(type)) Surv(seq_along(ev), ev) else Surv(seq_along(ev), ev, type = type),
+      error = function(e) paste("ERROR:", conditionMessage(e))),
+    warning = function(m) { w <<- c(w, conditionMessage(m)); invokeRestart("muffleWarning") })
+  st <- if (is.character(r)) r else paste(as.matrix(r)[, ncol(as.matrix(r))], collapse = " ")
+  cat(sprintf("%-14s in: %-28s status: %s %s\n", label, paste(ev, collapse = " "), st, if (length(w)) paste("[W]", w[1]) else ""))
+}
+show("half-2", c(0.5, 2, 1))
+show("neg-2", c(-1, 2, 1))
+show("1.5-2", c(1.5, 2, 1))
+show("2-3", c(2, 3, 1))
+show("2-Inf", c(1, 2, Inf))
+show("2-NaN", c(1, 2, NaN))
+show("only 0", c(0, 0, 0))
+show("0 2", c(0, 2))
+show("2 only one", c(2))
+show("1.9999", c(1, 1.99999999999, 1))
+show("int 12", c(1L, 2L, 2L))
+show("left 12", c(1, 2, 2, 1), type = "left")
+show("left 012", c(0, 1, 2, 1), type = "left")
+show("left lgl", c(TRUE, FALSE, TRUE), type = "left")
+show("right lgl NA", c(NA, NA, TRUE))
+show("all NA", c(NA_real_, NA_real_))

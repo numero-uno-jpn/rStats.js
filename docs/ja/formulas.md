@@ -100,8 +100,8 @@ predict(s, { x: [5] }).fit; // (5 − the mean of the fitted x) / their sd, thro
 
 ## 生存時間の式
 
-`Surv(time, status)`: status は 0/1、1/2 (すべての値が 1 か 2 のとき 2 が事象)、真偽値、または `status == 2` のような式。
-ほかの値は欠測にして R と同じ警告を出します。`Surv(start, stop, status)` は計数過程のデータです (coxph・survfit)。
+`Surv(time, status)`: status は 0/1、1/2 (最大の値が 2 のとき 2 が事象)、真偽値、または `status == 2` のような式。
+ほかの値は欠測にして R と同じ警告を出します (生存時間の関数の配列の形も同じ符号化を読み、ほかの値ではエラーになります)。`Surv(start, stop, status)` は計数過程のデータです (coxph・survfit)。
 
 - `strata(g)` (1 つ以上の変数を交差。複数の項も交差): 係数にならない。coxph は層ごとの基準ハザード、survreg は層ごとの
   尺度。層の名前は R と同じ: `"sex=1"`、`"sex=1, ph.ecog=0"`。

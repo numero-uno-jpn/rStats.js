@@ -167,7 +167,7 @@
                 "required": false,
                 "tsType": "number | string",
                 "default": 1,
-                "description": "The reference level of trt.vs.ctrl (1-based position or a label). Default 1.",
+                "description": "The reference level of trt.vs.ctrl, trt.vs.ctrl1, trt.vs.ctrlk and dunnett (1-based position or a label); given, it\noverrides trt.vs.ctrl1's first level and trt.vs.ctrlk's last, as emmeans. Default 1 (trt.vs.ctrlk: the last).",
                 "conditional": "false",
                 "llmModel": "anthropic/claude-haiku-5.5",
                 "constraints": [
@@ -445,11 +445,11 @@
         "widget": "union-input",
         "order": 7,
         "label": "Reference level",
-        "help": "The reference level of trt.vs.ctrl (1-based position or a label). Default 1.",
+        "help": "The reference level of trt.vs.ctrl, trt.vs.ctrl1, trt.vs.ctrlk and dunnett (1-based position or a label); given, it\noverrides trt.vs.ctrl1's first level and trt.vs.ctrlk's last, as emmeans. Default 1 (trt.vs.ctrlk: the last).",
         "localized": {
           "ja": {
             "label": "参照水準",
-            "help": "trt.vs.ctrl の参照水準です (1 始まりの位置または水準の名前)。既定は 1。"
+            "help": "trt.vs.ctrl・trt.vs.ctrl1・trt.vs.ctrlk・dunnett の参照水準です (1 始まりの位置または水準の名前)。与えると、emmeans と同じく\ntrt.vs.ctrl1 の最初の水準と trt.vs.ctrlk の最後の水準に代わります。既定は 1 (trt.vs.ctrlk では最後) です。"
           }
         },
         "provenance": {

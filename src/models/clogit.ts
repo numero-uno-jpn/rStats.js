@@ -5,6 +5,7 @@
 // 2000, chapter 3). Written for rStats.js from the documentation and the published output (no ported code).
 // generated: na-normalize.mjs (import)
 import { naNumbers } from "../internal/missing.js";
+import { eventStatus } from "../internal/eventCode.js";
 import { pchisq } from "../distributions/chisq.js";
 import { qnorm } from "../distributions/normal.js";
 import { cholFactor, cholInverse, cholSolve, coxph, type CoxphTest } from "./coxph.js";
@@ -159,7 +160,8 @@ function test(statistic: number, df: number): CoxphTest {
  * set with as many members as it has cases; `"approximate"` is Breslow's approximation, the same as {@link coxph}
  * with equal times, `ties: "breslow"` and these strata. Rows with a missing response, covariate (NaN) or set (`null`
  * or NaN) are dropped, as R's. The tests' degrees of freedom are the number of coefficients not aliased.
- * @param y Binary case/control outcome, with 1 for cases and 0 for controls.
+ * @param y The case indicator, coded as R's `Surv()` reads clogit's response: 0/1 (1 a case), 1/2 (2 a case; the coding
+ *   when the largest value is 2) or true/false (true a case). Any other value is an error.
  * @param x Numeric covariate matrix, one row per observation.
  * @param strata Matched-set label for each observation.
  * @param options See {@link ClogitOptions}; selects exact or approximate conditional likelihood.
@@ -172,7 +174,7 @@ function test(statistic: number, df: number): CoxphTest {
  * fit.coefficients; // [0.6931471805599454] (log 2: two discordant pairs for x, one against)
  * ```
  */
-export function clogit(y: readonly number[], x: readonly (readonly number[])[], strata: readonly Label[],
+export function clogit(y: readonly (number | boolean)[], x: readonly (readonly number[])[], strata: readonly Label[],
   options: ClogitOptions = {}): ClogitResult {
     checkOptions(options, CLOGIT_KEYS, "clogit"); // generated: option-keys.mjs
     checkOptions(nestedOptions(options, "control"), CLOGIT_CONTROL_KEYS, "clogit", "control"); // generated: option-keys.mjs
@@ -181,15 +183,17 @@ export function clogit(y: readonly number[], x: readonly (readonly number[])[], 
   const { method = "exact", confLevel = 0.95, control = {} } = options;
   const { eps = 1e-9, iterMax = 20 } = control;
   if (y.length !== x.length || strata.length !== y.length) throw new RangeError("'y', 'x' and 'strata' must have the same length");
+  // R's clogit reads the case as the event of a Surv(): 0/1, 1/2 or logical, on the whole vector (1.45.1,
+  // experiments/levels/03-functions.txt)
+  const cases = eventStatus(y, "y", "case");
   if (method !== "exact" && method !== "approximate" && method !== "breslow") throw new RangeError(`invalid 'method': ${String(method)}`);
   // R: "Invalid value for iterations"
   if (!(Number.isInteger(iterMax) && iterMax >= 0)) throw new RangeError("'iterMax' must be a non-negative integer");
   // rows with a missing response, covariate or matched set are dropped, as R's model frame (na.omit) and coxph
   const isNa = (v: unknown): boolean => v === null || v === undefined || (typeof v === "number" && Number.isNaN(v));
-  const keep = y.map((_, i) => i).filter((i) => !isNa(y[i]) && !isNa(strata[i]) && !(x[i] ?? []).some((v) => Number.isNaN(v)));
-  if (keep.length < y.length) return clogit(keep.map((i) => y[i]!), keep.map((i) => x[i]!), keep.map((i) => strata[i]!), options);
-  const n = y.length;
-  y.forEach((v, i) => { if (v !== 0 && v !== 1) throw new RangeError(`'y' must be 0 or 1 (element ${i + 1})`); });
+  const keep = cases.map((_, i) => i).filter((i) => !isNa(cases[i]) && !isNa(strata[i]) && !(x[i] ?? []).some((v) => Number.isNaN(v)));
+  if (keep.length < cases.length) return clogit(keep.map((i) => cases[i]!), keep.map((i) => x[i]!), keep.map((i) => strata[i]!), options);
+  const n = cases.length;
   const p = x[0]?.length ?? 0;
   if (p === 0 || x.some((row) => row.length !== p || row.some((v) => !Number.isFinite(v)))) {
     throw new RangeError("'x' must have the same positive number of finite covariates in every row");
@@ -202,7 +206,7 @@ export function clogit(y: readonly number[], x: readonly (readonly number[])[], 
     // the tests' degrees of freedom: the coefficients not aliased (R's NA), as R's summary
     const df = coefficients.filter((c) => !Number.isNaN(c)).length;
     return reported("clogit", {
-      coefficients, var: variance, loglik, score, wald, iter, n, nevent: y.reduce((s, v) => s + v, 0), method: m, se, z,
+      coefficients, var: variance, loglik, score, wald, iter, n, nevent: cases.reduce((s, v) => s + v, 0), method: m, se, z,
       p: z.map((v) => pchisq(v * v, 1, { lowerTail: false })),
       lower: coefficients.map((c, i) => Math.exp(c - zq * se[i]!)), upper: coefficients.map((c, i) => Math.exp(c + zq * se[i]!)),
       logtest: test(2 * (loglik[1] - loglik[0]), df), sctest: test(score, df), waldtest: test(wald, df), warnings,
@@ -210,7 +214,7 @@ export function clogit(y: readonly number[], x: readonly (readonly number[])[], 
   };
 
   if (method !== "exact") {
-    const fit = unreported(() => coxph(new Array<number>(n).fill(1), y, x, { ties: "breslow", strata, confLevel, control: { eps, iterMax } }));
+    const fit = unreported(() => coxph(new Array<number>(n).fill(1), cases, x, { ties: "breslow", strata, confLevel, control: { eps, iterMax } }));
     return finish(fit.coefficients, fit.var, fit.loglik, fit.score, fit.wald, fit.iter, "breslow", fit.warnings);
   }
 
@@ -220,7 +224,7 @@ export function clogit(y: readonly number[], x: readonly (readonly number[])[], 
   for (let i = 0; i < n; i++) {
     let g = groups.get(strata[i]!);
     if (g === undefined) { g = { cases: [], controls: [] }; groups.set(strata[i]!, g); }
-    (y[i] === 1 ? g.cases : g.controls).push(x[i]!.map((v, j) => v - means[j]!));
+    (cases[i] === 1 ? g.cases : g.controls).push(x[i]!.map((v, j) => v - means[j]!));
   }
   const sets = [...groups.values()].map((g) => ({ x: [...g.cases, ...g.controls], cases: g.cases.length }));
 

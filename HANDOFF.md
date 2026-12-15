@@ -5,7 +5,34 @@
 grep で節を探し、全体を読まない)。版の中身は CHANGELOG.md、R との違いは differences/ (docs/differences-from-r.md)、計画は
 ROADMAP.md、作業の細かい記録は experiments/*-log.md。
 
-## 今の状態 (2026-12-16、セッション 83: 1.45.0 公開済み、B = rstats-ui 0.1.0 は公開の準備まで)
+## 今の状態 (2026-12-16、セッション 84: 1.45.1 は独立レビュー済み・公開の手順の途中、rstats-ui 0.1.1 公開済み)
+
+**再開したら最初に: 1.45.1 の公開の手順。** 作業ブランチ dev/levels-1.45.1 (手元だけ、worktree `.claude/worktrees/levels1451`、
+HEAD 8e203367)。中身: 生存時間の配列版が Surv() と同じ 0/1・1/2・論理値 (R の規則: 最大値がちょうど 2 なら 1/2)、黙って誤る 7 件
+(EV1〜EV7)、多値の順序の誤り 4 件 (OR1 lda の groupLevels、OR2・OR3 naiveBayes・glmnet の数のクラスの並び、OR4 contrast の ref)、
+anova 系の表の欠けたセルを空欄に (PF1)、差異 D1481〜D1487、監査 briefs/levels/audit.md・order-audit.md、記録
+experiments/levels-log.md と experiments/levels/。試験: 全体 Node 24 13081 通過、Node 22 は既知の precleanroomBits 4 件だけ、Linux は
+関係するファイル。
+1. **独立コードレビュー済み** (セッション 84、Sonnet のエージェント): 確認 1 件 (lda の数のクラスが文字の順、OR5)、同じ誤りを
+   loglm にも見つけた (OR6)。R で確かめて直した (experiments/levels/09-lda-loglm-numeric、記録は experiments/levels-log.md の
+   末尾、報告 experiments/levels1451-review.md)。全体 Node 24 13082 通過、Node 22 は既知の precleanroomBits 4 件だけ。
+2. 公開の手順 (下の「公開の手順」): 版 1.45.1、demo の VERSION v1.45.1 / PREVIOUS v1.45.0、README・CDN、CHANGELOG の日付、ROADMAP、
+   大きさの表、検査一式 → main に 1 コミット → CI → タグ → npm の承認 → 確認。push はユーザーが `!` で。
+3. 公開の後: dev/levels-1.45.1 を archive/levels-1.45.1 に (消す前にユーザーに確認)。rStats Studio への返事はユーザーが渡す
+   (~/.claude/plans/levels-146/reply-to-studio.ja.md)。
+4. **その次は 1.46.0** (計画 ~/.claude/plans/expressive-splashing-quilt.md の末尾、設計書 ~/.claude/plans/levels-146/ を
+   briefs/levels/ へ移してから): 段階 (a) levels (2 値・多値) と UI の部品 → (b) dataUsage → (c) 入力の役割と尺度 → (d) preflight
+   (rstats-ui)。設計書の 6 点はすべて推奨どおりに決定済み。1.46.0 の後の候補 (警告の多言語化・R のコードの生成・解析の保存・
+   Web Worker・論文の書式・前処理・検定の案内) もユーザーが「ぜひ実現したい」。
+
+残した小さなこと (1.45.1 の範囲外、エージェントの報告): manovaSummary・ca・kmeans・cmdscale・isoMDS・sammon の {rows, cols, values} の
+表を /format が表に並べない。glmnet の multinomial の切片が R と定数ずれ (R は和 0、こちらは −0.33)・係数が約 1e-3 違う (確率は同じ、
+未調査)。手引き 12 章 13 節 (英日) が別名の係数の行を NaN と書いている (1.44.2 から NA)。
+
+**rstats-ui** (`~/repos/EMUYN/rstats-ui`、GitHub numero-uno-jpn/rstats-ui、npm @numero-uno-jpn/rstats-ui): 0.1.0 (12-16 手で公開)、
+0.1.1 (タグ + release.yml + trusted publishing、npm 承認済み)、その後サンプルの日本語の直し 48e2992 (Pages のみ)。0.2.0 は 1.46.0 と一緒。
+
+## 前の状態 (2026-12-16、セッション 83: 1.45.0 公開済み、B = rstats-ui 0.1.0 は公開の準備まで)
 
 **1.45.0 を 2026-12-16 に公開** (main 6bdc1857、タグ v1.45.0、npm 承認済み (staged 4fc0e032))。main とタグの push はユーザーが
 `!` で。CI 緑 (Node 22・24・browser)。公開後の確認: npm の latest 1.45.0、jsDelivr の入口 18 (ESM) と browser + chunk 98 すべて 200、

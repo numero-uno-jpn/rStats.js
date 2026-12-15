@@ -177,14 +177,14 @@ where R is at fault, the report sent to R's maintainers.
 <!-- reliability:differences -->
 | Classification | Entries |
 |---|---:|
-| design choice | 631 |
-| R fails | 391 |
+| design choice | 633 |
+| R fails | 393 |
 | R inaccurate | 223 |
-| R bug | 119 |
-| matched to R | 49 |
+| R bug | 120 |
+| matched to R | 51 |
 | unsupported | 34 |
 | note | 33 |
-| **total** | 1480 |
+| **total** | 1487 |
 <!-- /reliability:differences -->
 
 ## Bugs found in released versions
@@ -197,6 +197,20 @@ when known.
 <!-- reliability:bugs -->
 | Id | What | Severity | Since | Fixed in | Found by |
 |---|---|---|---|---|---|
+| PF1 | format and print showed the missing cells of analysis-of-variance and model-comparison tables as NaN or NA (lmerAnova and glmerAnova of several fits, nlsAnova, polrAnova, drop1, add1, step, glmNbAnova, multinomAnova, clmAnova, anovaLoess, coxmeAnova, loglmAnova), where R's print.anova leaves them empty, as rStats.js already did for anova of lm and glm; they are now empty | low | 1.39.0 | 1.45.1 | machine check |
+| OR6 | loglm on a data frame sorted the levels of a column of numbers as text (1, 10, 2), where R's factor orders them as numbers (1, 2, 10): the fitted values, the table and the parameters were in another order than R's (the deviance and the tests were the same) | low | 1.17.0 | 1.45.1 | independent review |
+| OR5 | lda sorted the classes of a numeric grouping as text (1, 10, 2), in the matrix and the formula forms, where R's lda orders them as numbers (1, 2, 10): lev, prior, the class means and the columns of the posteriors were in another order than R's (the fit itself was the same) | low | 1.9.0 | 1.45.1 | independent review |
+| OR4 | contrast ignored ref with trt.vs.ctrl1 and trt.vs.ctrlk (silently the first or the last level as the control), where emmeans uses the given ref; it now does, also with exclude and include | medium | 1.23.0 | 1.45.1 | machine check |
+| OR3 | glmnet and cvGlmnet with the multinomial family sorted the classes of a numeric y as text (1, 10, 2), where glmnet orders them as numbers (1, 2, 10): the classes and the rows of the intercepts and the degrees of freedom were in another order than R's | low | 1.8.0 | 1.45.1 | machine check |
+| OR2 | naiveBayes sorted numeric classes as text (1, 10, 2), where e1071 orders them as numbers (1, 2, 10): the levels, the prior counts, the tables and the columns of the raw predictions were in another order than R's (the values of each class right) | low | 1.38.0 | 1.45.1 | machine check |
+| OR1 | lda with groupLevels that left out an observed class kept those rows: out of the class means but counted in n, so the within-class covariance and the discriminants were wrong (silently); such a row is now missing, dropped as R's lda with factor(g, levels =) in a formula drops it (an error with naAction "fail"; D1484) | medium | 1.9.0 | 1.45.1 | machine check |
+| EV7 | survreg's array form read the event with Number(): a string "dead" was silently missing, and the 1/2 coding was chosen whenever a 2 was present (R: when the largest value is 2); right and left censoring now read Surv()'s codings, other values an error (the interval codes 0-3 are unchanged) | low | 1.4.0 | 1.45.1 | machine check |
+| EV6 | Surv() in the formulas (survfit, coxph, survreg, coxme) chose the 1/2 coding only when every value was 1 or 2, where R's Surv() chooses it when the largest value is 2: with a status of 0, 1 and 2 rStats.js kept 0/1 and made the 2s missing, R reads 1/2 and makes the 0s missing (other estimates, with the same warning); found by the R comparisons of 1.45.1 (experiments/levels/02-surv-rule.txt) | medium | 1.22.0 | 1.45.1 | machine check |
+| EV5 | rmst2's default tau counted a raw 1 as an event also in a 1/2-coded arm, where 1 is a censoring (as survRM2): when both arms end with a censoring the default tau was the larger largest time, beyond the other arm's follow-up; it now reads the arm's coding (D1482). The arm's 1/2 coding is now chosen as Surv() chooses it (the largest value 2, not any 2) | medium | 1.4.0 | 1.45.1 | machine check |
+| EV4 | trimWeights took any treat value other than 1 and true as a control (2 or a missing value too), which changed its warning for weights equal within the groups; treat is now 0/1 or booleans, other values an error as weightit's tr | low | 1.35.1 | 1.45.1 | machine check |
+| EV3 | btm read an outcome column of strings with Number(): "1" and "0" were taken as numbers and any other text silently made the contest missing; an outcome must now be numbers or booleans (TypeError naming the values; R's BTm stops too) | medium | 1.18.0 | 1.45.1 | machine check |
+| EV2 | survSplit made a status of strings silently missing ("1" read as 1, "dead" as NaN) and copied numbers no coding defines (a 3; with 0, 1 and 2 it kept 0/1 and copied the 2s): a status of strings is now Surv()'s TypeError, and the status is read as R's Surv() (the 1/2 coding when the largest value is 2; other values NaN with R's warning) | medium | 1.26.0 | 1.45.1 | machine check |
+| EV1 | coxph's array form with start (counting-process data) took a 1/2-coded status as 0/1: the 2s (events) were dropped with a warning and the 1s (censorings) counted as events (wrong coefficients, silently but for the warning); it now reads Surv()'s codings 0/1, 1/2 and logical, as the right-censored form and R | high | 1.4.0 | 1.45.1 | machine check |
 | LB18 | ppr rounded a fractional optlevel (0.5 to 1, 2.5 to 3) where R truncates it (0.5 is 0), so 0.5 and 1.5 fitted another backfitting level than R; it is now truncated | low | 1.33.0 | 1.45.0 | machine check |
 | LB17 | monthdays, bizdays and easter took a fractional startYear, startPeriod or n: a year 2000.5 was a leap year for February and a period 1.5 a month of its own (wrong day counts, silently); they must now be integers | medium | 1.20.0 | 1.45.0 | machine check |
 | LB16 | ocsbTest took a negative maxlag (-1 gave a statistic of its own, -0.301 where maxlag 0 gives -2.099) and failed on a fractional one with "0 (non-NA) cases"; it is now the error "'maxlag' must be a non-negative integer", as forecast's | medium | 1.20.0 | 1.45.0 | machine check |

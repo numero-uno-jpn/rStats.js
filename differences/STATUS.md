@@ -2,17 +2,17 @@
 
 Generated from the database in this directory by `node scripts/differences.mjs render`; do not edit. How the database works: [README.md](README.md). The documents: [docs/differences-from-r.md](../docs/differences-from-r.md), [viewer](../docs/differences/index.html).
 
-1480 entries (1038 list items, 442 table rows) and 79 reports.
+1487 entries (1045 list items, 442 table rows) and 79 reports.
 
 ## By class
 
 | Class | Entries | Meaning |
 |---|---|---|
 | `r-inaccurate` | 223 | R's value is numerically inaccurate; rStats.js is closer to the truth (checked against a high-precision reference) |
-| `r-fails` | 391 | R stops, returns NA/NaN/Inf or hangs where a value exists; rStats.js returns it |
-| `r-bug` | 119 | R (or the package) gives a wrong result: a suspected or confirmed bug; rStats.js does not imitate it |
-| `design-choice` | 631 | rStats.js deliberately differs (interface, defaults, conventions, scope, an exact method instead of an approximation) |
-| `matched` | 49 | rStats.js deliberately matches R, including R's quirks |
+| `r-fails` | 393 | R stops, returns NA/NaN/Inf or hangs where a value exists; rStats.js returns it |
+| `r-bug` | 120 | R (or the package) gives a wrong result: a suspected or confirmed bug; rStats.js does not imitate it |
+| `design-choice` | 633 | rStats.js deliberately differs (interface, defaults, conventions, scope, an exact method instead of an approximation) |
+| `matched` | 51 | rStats.js deliberately matches R, including R's quirks |
 | `unsupported` | 34 | a feature of R that rStats.js does not offer |
 | `note` | 33 | background or context, not a difference by itself |
 
@@ -20,23 +20,23 @@ Generated from the database in this directory by `node scripts/differences.mjs r
 
 | Verdict | Entries | Meaning |
 |---|---|---|
-| `n/a` | 1349 | not a question of a bug in R |
-| `suspected` | 71 | an error in R is suspected (from the output; not yet confirmed) |
+| `n/a` | 1355 | not a question of a bug in R |
+| `suspected` | 72 | an error in R is suspected (from the output; not yet confirmed) |
 | `confirmed` | 52 | an error in R confirmed (by reading R's source outside the clean room, by the maintainer, or by a fix in R) |
 | `not-a-bug` | 7 | R's behaviour is intended or defensible |
 | `undecided` | 1 | under investigation |
 
 ## Review
 
-1480 reviewed, 0 not yet (the classes and verdicts set at the import are guesses from the sections and keywords until reviewed).
+1487 reviewed, 0 not yet (the classes and verdicts set at the import are guesses from the sections and keywords until reviewed).
 
 ## By original section (of the documents before the tables)
 
 | Section | Entries | `r-inaccurate` | `r-fails` | `r-bug` | `design-choice` | `matched` | `unsupported` | `note` |
 |---|---|---|---|---|---|---|---|---|
-| Where R is inaccurate and rStats.js is closer to the truth | 213 | 160 | 31 | 19 | 2 |  |  | 1 |
+| Where R is inaccurate and rStats.js is closer to the truth | 214 | 160 | 32 | 19 | 2 |  |  | 1 |
 | Where R fails and rStats.js returns a value | 262 | 8 | 232 | 13 | 9 |  |  |  |
-| Deliberate differences | 296 | 9 | 24 | 12 | 240 | 1 |  | 10 |
+| Deliberate differences | 297 | 9 | 25 | 12 | 240 | 1 |  | 10 |
 | Behaviour matched to R | 38 |  |  |  |  | 38 |  |  |
 | Not supported | 28 |  |  | 1 | 15 |  | 12 |  |
 | Competing risks | 14 |  | 3 | 1 | 10 |  |  |  |
@@ -54,16 +54,16 @@ Generated from the database in this directory by `node scripts/differences.mjs r
 | Stepwise model selection (1.15.0) | 7 |  |  |  | 6 | 1 |  |  |
 | Mediation and moderation (1.16.0) | 11 |  | 2 |  | 9 |  |  |  |
 | Tobit, beta regression and log-linear models (1.17.0) | 38 | 3 | 9 | 4 | 18 | 3 | 1 |  |
-| Control charts and paired comparisons (1.18.0) | 31 | 1 | 9 | 1 | 18 |  |  | 2 |
-| Time-dependent ROC (1.19.0) | 14 |  | 3 |  | 9 | 1 |  | 1 |
+| Control charts and paired comparisons (1.18.0) | 32 | 1 | 9 | 1 | 18 | 1 |  | 2 |
+| Time-dependent ROC (1.19.0) | 15 |  | 3 |  | 10 | 1 |  | 1 |
 | Time series and meta-analysis (1.20.0) | 56 | 3 | 8 | 11 | 26 | 1 | 1 | 6 |
 | Plot data (1.21.0) | 14 | 1 |  |  | 12 |  | 1 |  |
 | Model formulas (1.22.0) | 8 |  | 1 |  | 3 | 1 | 3 |  |
 | Estimated marginal means (1.23.0) | 25 | 4 | 5 |  | 13 |  | 3 |  |
 | Estimated marginal means, continued (1.24.0) | 10 |  | 2 | 1 | 6 |  | 1 |  |
 | Ordinal models (1.25.0) | 24 | 1 | 5 | 1 | 16 |  | 1 |  |
-| Survival, continued (1.26.0) | 23 | 2 | 6 | 3 | 11 |  |  | 1 |
-| Meta-analysis, continued (1.27.0) | 40 | 8 | 7 | 1 | 20 | 1 | 2 | 1 |
+| Survival, continued (1.26.0) | 25 | 2 | 6 | 4 | 12 |  |  | 1 |
+| Meta-analysis, continued (1.27.0) | 41 | 8 | 7 | 1 | 20 | 2 | 2 | 1 |
 | Tests, the rest (1.28.0) | 20 | 3 | 3 | 4 | 8 |  | 1 | 1 |
 | R's own statistics, small and much used (1.29.0) | 10 |  |  | 3 | 5 |  | 1 | 1 |
 | Smoothing (1.30.0) | 22 |  | 2 | 6 | 12 |  | 1 | 1 |
@@ -81,10 +81,10 @@ Every entry has one or more `area:` tags: the API category of the functions it n
 | Distributions (`distributions`) | 204 | 83 | 63 | 7 | 42 | 7 | 1 | 1 |
 | Random numbers (`random-numbers`) | 44 |  | 15 |  | 26 |  | 2 | 1 |
 | Special functions (`special-functions`) | 32 | 10 | 16 |  | 2 | 4 |  |  |
-| Descriptive statistics (`descriptive-statistics`) | 62 | 7 | 21 | 2 | 28 | 3 |  | 1 |
+| Descriptive statistics (`descriptive-statistics`) | 63 | 7 | 21 | 2 | 28 | 4 |  | 1 |
 | Data frames (`data-frames`) | 13 |  |  | 1 | 10 |  | 2 |  |
 | Data files (`data-files`) | 20 |  | 1 | 1 | 18 |  |  |  |
-| Hypothesis tests (`hypothesis-tests`) | 178 | 37 | 44 | 20 | 65 | 9 | 1 | 2 |
+| Hypothesis tests (`hypothesis-tests`) | 179 | 37 | 45 | 20 | 65 | 9 | 1 | 2 |
 | Multiple comparisons (`multiple-comparisons`) | 27 | 4 | 6 | 1 | 14 | 1 | 1 |  |
 | Effect sizes, power and sample size (`effect-sizes-and-power`) | 53 | 9 | 21 | 5 | 18 |  |  |  |
 | Agreement, reliability and factor analysis (`agreement-reliability-and-factor-analysis`) | 33 | 7 | 6 | 3 | 14 |  | 1 | 2 |
@@ -93,11 +93,11 @@ Every entry has one or more `area:` tags: the API category of the functions it n
 | Model selection (`model-selection`) | 9 |  |  |  | 7 | 1 | 1 |  |
 | Regression (`regression`) | 135 | 14 | 28 | 4 | 79 | 3 | 1 | 6 |
 | Mixed models (`mixed-models`) | 77 | 6 | 19 | 5 | 43 |  | 3 | 1 |
-| Survival analysis (`survival-analysis`) | 107 | 4 | 27 | 7 | 62 | 1 | 4 | 2 |
-| Meta-analysis (`meta-analysis`) | 67 | 12 | 11 | 3 | 33 | 3 | 3 | 2 |
+| Survival analysis (`survival-analysis`) | 110 | 4 | 27 | 8 | 64 | 1 | 4 | 2 |
+| Meta-analysis (`meta-analysis`) | 68 | 12 | 11 | 3 | 33 | 4 | 3 | 2 |
 | Estimated marginal means (`estimated-marginal-means`) | 37 | 6 | 9 | 1 | 17 |  | 4 |  |
 | Causal inference (`causal-inference`) | 43 | 1 | 3 |  | 36 |  | 2 | 1 |
-| Multivariate analysis (`multivariate-analysis`) | 61 | 4 | 12 | 10 | 28 | 2 | 1 | 4 |
+| Multivariate analysis (`multivariate-analysis`) | 62 | 4 | 13 | 10 | 28 | 2 | 1 | 4 |
 | Time series (`time-series`) | 80 | 7 | 8 | 20 | 36 | 1 |  | 8 |
 | Smoothing (`smoothing`) | 39 |  | 5 | 10 | 21 |  | 1 | 2 |
 | Plot data (`plot-data`) | 15 |  |  |  | 13 |  | 2 |  |
@@ -114,20 +114,20 @@ The `pkg:` tags: the package whose behaviour is compared (`base-r` for R's base 
 |---|---|---|---|---|---|---|---|---|
 | `base-r` | 444 | 56 | 109 | 35 | 219 | 11 | 6 | 8 |
 | `lme4` | 53 | 7 | 10 | 3 | 31 |  | 2 |  |
-| `metafor` | 35 | 9 | 7 | 1 | 14 | 3 | 1 |  |
-| `MASS` | 28 | 4 | 8 | 5 | 10 |  | 1 |  |
+| `metafor` | 36 | 9 | 7 | 1 | 14 | 4 | 1 |  |
+| `MASS` | 29 | 4 | 9 | 5 | 10 |  | 1 |  |
 | `emmeans` | 27 | 7 | 7 |  | 11 |  | 2 |  |
 | `survival` | 24 | 1 | 8 | 3 | 9 |  | 2 | 1 |
-| `DescTools` | 19 | 8 | 2 | 3 | 5 |  | 1 |  |
+| `DescTools` | 20 | 8 | 3 | 3 | 5 |  | 1 |  |
+| `qcc` | 20 |  | 7 | 1 | 10 | 1 |  | 1 |
 | `meta` | 19 | 1 | 4 | 1 | 13 |  |  |  |
-| `qcc` | 19 |  | 7 | 1 | 10 |  |  | 1 |
 | `epiR` | 17 | 6 | 1 | 4 | 6 |  |  |  |
 | `mvtnorm` | 16 | 5 | 5 |  | 6 |  |  |  |
 | `geepack` | 14 | 1 | 3 | 1 | 8 |  | 1 |  |
+| `PMCMRplus` | 14 | 1 | 4 | 2 | 6 |  | 1 |  |
 | `pROC` | 14 | 2 | 1 | 3 | 7 |  | 1 |  |
 | `psych` | 14 | 3 | 1 | 2 | 7 |  |  | 1 |
 | `haven` | 13 |  | 1 | 1 | 11 |  |  |  |
-| `PMCMRplus` | 13 | 1 | 3 | 2 | 6 |  | 1 |  |
 | `pwr` | 13 | 1 | 9 |  | 3 |  |  |  |
 | `extraDistr` | 12 | 4 | 6 |  | 2 |  |  |  |
 | `sandwich` | 12 | 1 |  |  | 11 |  |  |  |
@@ -148,11 +148,11 @@ The `pkg:` tags: the package whose behaviour is compared (`base-r` for R's base 
 | `ordinal` | 8 | 1 | 2 | 1 | 4 |  |  |  |
 | `splines` | 8 |  | 1 | 2 | 5 |  |  |  |
 | `classInt` | 7 | 2 | 2 | 2 |  | 1 |  |  |
+| `clinfun` | 7 | 4 | 1 | 1 | 1 |  |  |  |
 | `Exact` | 7 | 2 |  | 1 | 1 | 3 |  |  |
 | `netmeta` | 7 |  | 1 |  | 6 |  |  |  |
 | `numDeriv` | 7 |  | 3 |  | 3 |  | 1 |  |
 | `betareg` | 6 |  | 2 |  | 3 |  | 1 |  |
-| `clinfun` | 6 | 4 |  | 1 | 1 |  |  |  |
 | `expm` | 6 | 1 | 3 | 1 | 1 |  |  |  |
 | `irr` | 6 | 2 | 1 |  | 3 |  |  |  |
 | `TrialSize` | 6 |  | 4 |  | 2 |  |  |  |
@@ -167,6 +167,7 @@ The `pkg:` tags: the package whose behaviour is compared (`base-r` for R's base 
 | `nortest` | 4 |  | 1 | 1 | 2 |  |  |  |
 | `polycor` | 4 | 1 | 3 |  |  |  |  |  |
 | `qvcalc` | 4 | 1 | 2 |  |  |  |  | 1 |
+| `survivalROC` | 4 |  | 1 |  | 3 |  |  |  |
 | `cobalt` | 3 |  |  |  | 3 |  |  |  |
 | `Matrix` | 3 |  |  |  | 3 |  |  |  |
 | `powerSurvEpi` | 3 | 1 | 1 | 1 |  |  |  |  |
@@ -182,7 +183,6 @@ The `pkg:` tags: the package whose behaviour is compared (`base-r` for R's base 
 | `quantreg` | 2 |  |  |  |  |  |  | 2 |
 | `readxl` | 2 |  |  |  | 2 |  |  |  |
 | `survey` | 2 |  |  |  | 1 |  | 1 |  |
-| `survivalROC` | 2 |  | 1 |  | 1 |  |  |  |
 | `tidyr` | 2 |  |  |  | 2 |  |  |  |
 | `tseries` | 2 |  |  |  | 2 |  |  |  |
 | `BradleyTerry2` | 1 |  | 1 |  |  |  |  |  |
@@ -190,6 +190,7 @@ The `pkg:` tags: the package whose behaviour is compared (`base-r` for R's base 
 | `interactions` | 1 |  |  |  | 1 |  |  |  |
 | `lmtest` | 1 |  |  |  | 1 |  |  |  |
 | `mediation` | 1 |  |  |  | 1 |  |  |  |
+| `survRM2` | 1 |  |  | 1 |  |  |  |  |
 | `tableone` | 1 |  |  |  | 1 |  |  |  |
 
 ## By topic
@@ -203,10 +204,10 @@ The `topic:` tags: properties across areas, from fixed patterns on the text and 
 | `overflow` | 312 | overflow and underflow beyond the double range | 47 | 192 | 5 | 63 | 1 |  | 4 |
 | `scale` | 164 | invariance under the units: data scaled by powers of ten or two, a large common value | 19 | 96 | 1 | 46 |  |  | 2 |
 | `ties` | 65 | ties and tied ranks | 2 | 12 | 9 | 32 | 5 | 3 | 2 |
-| `degenerate` | 223 | degenerate input: zero variance, constant data, perfect fits, singular matrices, a single group or observation, empty input | 16 | 58 | 16 | 110 | 9 | 2 | 12 |
-| `missing` | 145 | missing values (NA, NaN in data) | 1 | 53 | 11 | 71 | 4 | 2 | 3 |
+| `degenerate` | 224 | degenerate input: zero variance, constant data, perfect fits, singular matrices, a single group or observation, empty input | 16 | 59 | 16 | 110 | 9 | 2 | 12 |
+| `missing` | 146 | missing values (NA, NaN in data) | 1 | 54 | 11 | 71 | 4 | 2 | 3 |
 | `infinite-input` | 17 | infinite values in the data |  | 2 |  | 14 | 1 |  |  |
-| `validation` | 210 | checking of the input: what is an error in one and accepted in the other | 5 | 27 | 12 | 155 | 9 | 1 | 1 |
+| `validation` | 211 | checking of the input: what is an error in one and accepted in the other | 5 | 27 | 12 | 156 | 9 | 1 | 1 |
 | `convergence` | 228 | iterations and optimisers: where they stop, maxima, starting values | 43 | 50 | 16 | 94 | 9 | 4 | 12 |
 | `random` | 118 | random numbers: R's streams, randomised algorithms, simulations, bootstraps, permutations | 10 | 19 | 12 | 69 | 3 | 5 |  |
 | `exact` | 46 | exact computation where the other side approximates (exact distributions, rationals, double-double) | 20 | 8 | 3 | 12 | 3 |  |  |
@@ -214,7 +215,7 @@ The `topic:` tags: properties across areas, from fixed patterns on the text and 
 | `interface` | 94 | the interface: names, arguments, options, the shape of results | 1 | 17 | 5 | 65 | 4 | 2 |  |
 | `output` | 203 | messages, warnings, printing and labels | 6 | 39 | 16 | 124 | 8 | 2 | 8 |
 | `intervals` | 139 | confidence and prediction intervals | 16 | 34 | 17 | 58 | 7 | 5 | 2 |
-| `p-values` | 97 | p-values and test statistics | 18 | 14 | 12 | 47 | 6 |  |  |
+| `p-values` | 98 | p-values and test statistics | 18 | 15 | 12 | 47 | 6 |  |  |
 | `r-version` | 67 | depends on the version of R or of the package | 24 | 11 | 15 | 12 | 4 |  | 1 |
 | `platform` | 9 | depends on the platform (FMA, libm, x86_64 against arm64, BLAS) |  |  | 1 | 6 | 1 |  | 1 |
 | `lookup-table` | 1 | tables of constants or critical values |  |  |  | 1 |  |  |  |
@@ -267,6 +268,7 @@ The `topic:` tags: properties across areas, from fixed patterns on the text and 
 | 1.44.5 | 1 |  |  |  | 1 |  |  |  |
 | 1.44.6 | 1 |  |  |  | 1 |  |  |  |
 | 1.45.0 | 6 |  | 2 | 2 | 2 |  |  |  |
+| 1.45.1 | 7 |  | 2 | 1 | 2 | 2 |  |  |
 
 ## Reports to R and package authors
 
@@ -444,6 +446,7 @@ The `topic:` tags: properties across areas, from fixed patterns on the text and 
 | D1096 | suspected | ordinal |  | ordinal's clmm with one scalar random term swaps the loglog and cloglog links (clmm, 1.35.1): at a standard … |
 | D0866 | confirmed | coxme | R004 | coxme's sparse approximation is R's by default (sparse: [50, 0.02]): in the first random term with at least … |
 | D1357 | suspected | base-r |  | survSplit's event of a row with a missing time (survSplit, 1.35.1): R's event there is 0 or the row's status … |
+| D1482 | suspected | survRM2 |  | rmst2's default tau with a 1/2-coded status (rmst2, 1.45.1): survRM2 reads each arm's status as Surv() does … |
 | D1360 | suspected | base-r |  | tmerge's cumevent and options (tmerge, 1.35.1): R's cumevent counts the events at or before a subject's … |
 | D1064 | suspected | metafor |  | AIC of rma.mv with one GEN column (rmaMv, 1.35.0): rmaMv counts the estimated parameters; metafor counts one … |
 | D1066 | suspected | Matrix, metafor |  | rma.mv's R, dist and sparse (rmaMv, 1.35.0): the matrices of R and dist have one set of names ({ names … |
@@ -588,6 +591,7 @@ The `topic:` tags: properties across areas, from fixed patterns on the text and 
 - D1252 r-bug (suspected) without a report: - **invBoxCox's bias adjustment where lambda·z + 1 < 0** (`invBoxCox`, 1.35.1): 
 - D1096 r-bug (suspected) without a report: - **ordinal's clmm with one scalar random term swaps the loglog and cloglog link
 - D1357 r-bug (suspected) without a report: - **survSplit's event of a row with a missing time** (`survSplit`, 1.35.1): R's 
+- D1482 r-bug (suspected) without a report: - **rmst2's default tau with a 1/2-coded status** (`rmst2`, 1.45.1): survRM2 rea
 - D1360 r-bug (suspected) without a report: - **tmerge's cumevent and options** (`tmerge`, 1.35.1): R's cumevent counts the 
 - D1064 r-bug (suspected) without a report: - **AIC of rma.mv with one GEN column** (`rmaMv`, 1.35.0): rmaMv counts the esti
 - D1067 r-bug (suspected) without a report: - **roc.test's unpaired Venkatraman test** (`rocTest` with `method: "venkatraman

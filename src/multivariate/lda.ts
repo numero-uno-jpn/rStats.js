@@ -37,7 +37,9 @@ export interface LdaOptions extends NaActionOptions {
   CV?: boolean;
   /** Names for predictor columns in matrix input. */
   xNames?: readonly string[];
-  /** Declared class levels; unused levels remain in `lev` and produce warnings. */
+  /** Declared class levels, in their order; unused levels remain in `lev` and produce warnings. An observation whose
+   * class is not among them is missing (its row is dropped, or an error with `naAction: "fail"`), as R's
+   * `factor(g, levels =)` makes it NA. */
   groupLevels?: readonly GroupLabel[];
   /** Explicit factor levels for formula variables. */
   levels?: Record<string, readonly string[]>;
@@ -172,6 +174,22 @@ function normalisePrior(prior: readonly number[] | undefined, counts: readonly n
   return scaled.map((v) => v / scaledSum);
 }
 function matrixInput(x: VectorOrMatrix): number[][] { return fromMat(toMatOrColumn(x)); }
+/**
+ * The groups with those not among `groupLevels` as missing (null), as R's factor(g, levels =) makes them NA: R's lda
+ * of a formula then drops their rows (experiments/levels/06-order.txt). Before 1.45.1 they were left out of the class
+ * means but counted in n (a wrong within-class covariance, silently).
+ */
+function unlistedAsMissing(groups: GroupLabel[], levels: readonly GroupLabel[] | undefined): GroupLabel[] {
+  if (levels === undefined) return groups;
+  const listed = new Set(levels.map(String));
+  const labels = factorLabels(groups);
+  return groups.map((g, i) => {
+    const l = labels[i]!;
+    // (null, as a missing label given by a caller: NaN would be R's error "missing value where TRUE/FALSE needed")
+    return (typeof l === "number" && Number.isNaN(l)) || listed.has(String(l)) ? g : (null as unknown as GroupLabel);
+  });
+}
+
 function fitCore(x0: number[][], g0: readonly GroupLabel[], options: LdaOptions, xNames: string[], declaredLevels?: readonly GroupLabel[]): LdaFit {
   if (x0.length !== g0.length) throw new RangeError("x and grouping factor must have the same length");
   const keep = x0.map((r, i) => ({ r, g: g0[i]! })).filter(({ r, g }) => !r.some(Number.isNaN) && g !== null && g !== undefined && !(typeof g === "number" && Number.isNaN(g)));
@@ -179,8 +197,10 @@ function fitCore(x0: number[][], g0: readonly GroupLabel[], options: LdaOptions,
   const labels = factorLabels(keep.map((v) => v.g));
   const observed = new Set(labels.map(String));
   const declared = declaredLevels === undefined ? undefined : Array.from(new Set(declaredLevels.map(String)));
+  // (numeric classes in numeric order, 1, 2, 10, as R's factor of the grouping: sorted before String(), which made them
+  // text, 1, 10, 2, before 1.45.1; the independent review of 1.45.1, experiments/levels/09-lda-loglm-numeric.txt)
   const levels = declared === undefined
-    ? Array.from(observed).sort((a, b) => compareLabels(a, b))
+    ? Array.from(new Set(labels)).sort(compareLabels).map(String)
     : declared.filter((level) => observed.has(level));
   const emptyLevels = declared?.filter((level) => !observed.has(level)) ?? [];
   if (levels.length < 2) throw new RangeError("grouping factor must have at least 2 levels");
@@ -344,15 +364,19 @@ export function lda(x: VectorOrMatrix | string, grouping: readonly GroupLabel[] 
       extraVariables: [response], dropUnusedLevels: false, ...(options.levels === undefined ? {} : { levels: options.levels }),
     });
     const offset = d.terms.intercept ? 1 : 0;
-    const values = d.x.map((row) => row.slice(offset));
     const responseValues = Array.from(gdata[response] as readonly GroupLabel[]);
-    const groups = d.frame.rows.map((row) => responseValues[row]!);
+    // (a group not among groupLevels is missing: its row is dropped, or an error with naAction "fail"; 1.45.1)
+    const listedGroups = unlistedAsMissing(d.frame.rows.map((row) => responseValues[row]!), options.groupLevels);
+    const used = d.frame.rows.flatMap((row, k) => (listedGroups[k] === null ? [] : [{ row, k }]));
+    const usedRows = used.map((u) => u.row);
+    const values = used.map((u) => d.x[u.k]!.slice(offset));
+    const groups = used.map((u) => listedGroups[u.k]!);
     names = d.colNames.slice(offset);
     const responseVariable = d.frame.variables[d.terms.variables.length];
     const declared = options.groupLevels ?? (responseVariable?.kind === "factor" ? responseVariable.levels : undefined);
-    naFail(naActionOption(options.naAction, "lda"), d.frame.rows.length, frameRows(gdata));
+    naFail(naActionOption(options.naAction, "lda"), usedRows.length, frameRows(gdata));
     const fit = fitCore(values, groups, options, names, declared);
-    if (!options.CV) return recordNaAction(reported("lda", fit), naActionOption(options.naAction, "lda"), d.frame.rows, frameRows(gdata));
+    if (!options.CV) return recordNaAction(reported("lda", fit), naActionOption(options.naAction, "lda"), usedRows, frameRows(gdata));
     const classes: (string | null)[] = [];
     const posterior: number[][] = [];
     const fullPrior = fit.prior;
@@ -381,7 +405,8 @@ export function lda(x: VectorOrMatrix | string, grouping: readonly GroupLabel[] 
     return reported("lda", { class: classes, posterior: { rows: null, cols: fit._activeLev, values: posterior }, warnings: fit.warnings.slice() });
   } else {
     values = matrixInput(x);
-    groups = Array.from(grouping as readonly GroupLabel[]);
+    // (a group not among groupLevels is missing, as a null one: dropped, or an error with naAction "fail"; 1.45.1)
+    groups = unlistedAsMissing(Array.from(grouping as readonly GroupLabel[]), options.groupLevels);
     names = options.xNames ? Array.from(options.xNames) : Array.from({ length: values[0]?.length ?? 0 }, (_, i) => `x${i + 1}`);
     // naAction given: as the formula form, the rows with a missing value in x or in the grouping ("fail": R's error;
     // 1.43.0 review: it was ignored). Without it, a missing value in x is R's error, as R's default. R's

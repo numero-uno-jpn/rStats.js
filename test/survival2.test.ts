@@ -138,12 +138,21 @@ describe("rmst2", () => {
   });
 
   it("handles arm-specific 1/2 and 0/1 status coding", () => {
+    // arm 1 is 1/2-coded (its 0 is invalid), its largest time (6) a censoring: the default tau is 6 since 1.45.1
+    // (survRM2 counts the raw 1 as an event there and takes 8, D1482); the values are R's with tau = 6
+    // (experiments/levels/05-rmst2-tau6.txt)
     const mixedStatus=[2,0,1,1,0,1,1,1,0,1,1,0];
     const r=rmst2(time,mixedStatus,arm);
-    expect(r.tau).toBe(8);
+    expect(r.tau).toBe(6);
     expect(r.warnings).toEqual(["Invalid status value, converted to NA"]);
-    close(r.arm1!.rmst.estimate,6.25);
-    close(r.arm0!.rmst.estimate,5);
+    close(r.arm1!.rmst.estimate,4.75);
+    close(r.arm1!.rmst.se,1.0825317547305484);
+    close(r.arm0!.rmst.estimate,4.3333333333333339);
+    close(r.arm0!.rmst.se,0.73598007219398731);
+    close(r.difference.estimate,0.41666666666666607,1e-12);
+    close(r.difference.pValue,0.75025472432084483);
+    close(r.ratio.estimate,1.096153846153846);
+    close(r.rmtlRatio.estimate,0.75000000000000033);
   });
 
   it("ignores an additional arm level only when its observations are after tau", () => {

@@ -3015,9 +3015,9 @@
     "ja": "数値の共変量行列。1 行が 1 つの観測値に対応します。"
   },
   "clogit#@param y": {
-    "hash": "c8c32f8448e4",
-    "en": "Binary case/control outcome, with 1 for cases and 0 for controls.",
-    "ja": "二値の症例・対照の結果。症例は 1、対照は 0 です。"
+    "hash": "7497f8f74205",
+    "en": "The case indicator, coded as R's `Surv()` reads clogit's response: 0/1 (1 a case), 1/2 (2 a case; the coding\n  when the largest value is 2) or true/false (true a case). Any other value is an error.",
+    "ja": "症例の指標で、R の `Surv()` が clogit の応答を読むのと同じく読みます: 0/1 (1 が症例)、1/2 (2 が症例。最大の値が 2 のときの\n  符号化)、true/false (true が症例)。ほかの値はエラーです。"
   },
   "clogit#summary": {
     "hash": "df618f9f5735",
@@ -3055,9 +3055,9 @@
     "ja": "{@link CoxphOptions} を参照してください。"
   },
   "coxph(0)#@param status": {
-    "hash": "9edbbb7a7aff",
-    "en": "1 for an event, 0 for a censored time (other counting-process values are dropped with a warning).",
-    "ja": "イベントなら 1、打ち切りなら 0 です (計数過程データでこれ以外の値を指定した行は、警告を伴って除外します)。"
+    "hash": "b720b7fd7a75",
+    "en": "The event indicator, coded as R's `Surv()` reads it: 0/1 (1 an event), 1/2 (2 an event; the coding when\n  the largest value is 2) or true/false (true an event), with or without `start`. Any other value is an error.",
+    "ja": "イベントの指標で、R の `Surv()` と同じく読みます: 0/1 (1 がイベント)、1/2 (2 がイベント。最大の値が 2 のときの符号化)、\n  true/false (true がイベント)。`start` の有無によりません。ほかの値はエラーです。"
   },
   "coxph(0)#@param time": {
     "hash": "3ccfb26c22c0",
@@ -3245,9 +3245,9 @@
     "ja": "制限時間、共変量、任意の行列列名、信頼水準を指定します。"
   },
   "rmst2#@param status": {
-    "hash": "d3b08c4a9e7e",
-    "en": "Event indicator (1 event, 0 censored; 1/2 coding is also accepted). Invalid values are omitted with a warning.",
-    "ja": "イベント指標です (イベントは 1、打ち切りは 0。1/2 の符号化も受け付けます)。無効な値は警告を伴って除外します。"
+    "hash": "19987a90d7be",
+    "en": "The event indicator, coded as R's `Surv()` reads it within each arm: 0/1 (1 an event), 1/2 (2 an event;\n  the coding when the arm's largest value is 2) or true/false (true an event). Values no coding defines are omitted\n  with a warning (as survRM2). The default tau reads the events with the same coding (survRM2 counts a 1 as an event\n  there, also in a 1/2-coded arm).",
+    "ja": "イベントの指標で、R の `Surv()` と同じく群ごとに読みます: 0/1 (1 がイベント)、1/2 (2 がイベント。\n  群の最大の値が 2 のときの符号化)、true/false (true がイベント)。どの符号化にも当たらない値は、警告とともに除外します\n  (survRM2 と同じ)。既定の tau も同じ符号化でイベントを読みます (survRM2 は、1/2 で符号化した群でも、\n  そこでは 1 をイベントとして数えます)。"
   },
   "rmst2#@param time": {
     "hash": "5c2950cfd3c6",
@@ -3315,9 +3315,9 @@
     "ja": "{@link SurvSplitOptions} を参照してください。"
   },
   "survSplit#summary": {
-    "hash": "d6dc4f2f16f9",
-    "en": "Split each row of survival data at the given times. Equivalent to R's `survival::survSplit()`. Each interval\n(start, stop] is cut at the cut points strictly inside it; the event is kept on the last piece (0 on the others),\nthe other variables are copied. The event is written as Surv reads the status, as R does: 0/1, with TRUE/FALSE as\n1/0 and a 1/2 coding (every value 1 or 2, some 2) as 0/1; a missing status is NaN on the last piece. The formula's\nleft side is `Surv(time, status)` (the start variable `start` is created, starting at `zero`) or\n`Surv(start, stop, status)`; its right side names the variables kept (`.` for all). Rows with a missing time or\nstart are copied unchanged (their episode is NaN: R gives an unrelated number); a row with only its status missing\nis split as the others.\nThe columns: the right side's variables (all of the data's with `.`), the id if created, the start, stop and event\nvariables when not among them, then the episode. No cut points: the data with the start variable (R fails).",
-    "ja": "生存データの各行を、与えられた時刻で分割します。R の `survival::survSplit()` と同等です。各区間\n(start, stop] は、その内側 (両端を除く) にある区切り点で切られます。イベントは最後の断片に残し (他の断片では 0)、\n他の変数はコピーされます。イベントは R と同じく Surv がステータスを読むとおりに書きます: 0/1 で、TRUE/FALSE は\n1/0、1/2 の符号化 (すべての値が 1 か 2 で、2 がある) は 0/1 です。欠測のステータスは最後の断片で NaN です。式の\n左辺は `Surv(time, status)` (開始変数 `start` を作成し、`zero` から始めます) または\n`Surv(start, stop, status)` で、右辺は残す変数の名前です (すべてなら `.`)。時刻または開始が欠測の行は、\n変更せずにコピーされます (そのエピソードは NaN です。R は無関係な数値を返します)。ステータスだけが欠測の行は、\n他の行と同じく分割されます。\n列は、右辺の変数 (`.` ならデータのすべて)、作成された場合は ID、まだ含まれていない場合は開始、終了、イベントの\n変数、そして最後にエピソードの順です。区切り点がない場合は、開始変数を加えたデータを返します (R はエラーになります)。"
+    "hash": "74a9e5ab0aca",
+    "en": "Split each row of survival data at the given times. Equivalent to R's `survival::survSplit()`. Each interval\n(start, stop] is cut at the cut points strictly inside it; the event is kept on the last piece (0 on the others),\nthe other variables are copied. The event is written as Surv reads the status, as R does: 0/1, with TRUE/FALSE as\n1/0 and a 1/2 coding (the coding when the largest value is 2) as 0/1; a missing status is NaN on the last piece,\nand so is a value no coding defines (with R's warning \"Invalid status value, converted to NA\"). A status of strings\nis a TypeError. The formula's left side is `Surv(time, status)` (the start variable `start` is created, starting at\n`zero`) or `Surv(start, stop, status)`; its right side names the variables kept (`.` for all). Rows with a missing\ntime or start are copied unchanged (their episode is NaN: R gives an unrelated number); a row with only its status\nmissing is split as the others.\nThe columns: the right side's variables (all of the data's with `.`), the id if created, the start, stop and event\nvariables when not among them, then the episode. No cut points: the data with the start variable (R fails).",
+    "ja": "生存データの各行を、与えられた時刻で分割します。R の `survival::survSplit()` と同等です。各区間\n(start, stop] は、その内側 (両端を除く) にある区切り点で切られます。イベントは最後の断片に残し (他の断片では 0)、\n他の変数はコピーされます。イベントは R と同じく Surv がステータスを読むとおりに書きます: 0/1 で、TRUE/FALSE は\n1/0、1/2 の符号化 (最大の値が 2 のときの符号化) は 0/1 です。欠測のステータスは最後の断片で NaN です。\nどの符号化にも当たらない値も NaN です (R と同じ警告 \"Invalid status value, converted to NA\" を出します)。文字のステータスは\nTypeError です。式の左辺は `Surv(time, status)` (開始変数 `start` を作成し、`zero` から始めます) または\n`Surv(start, stop, status)` で、右辺は残す変数の名前です (すべてなら `.`)。時刻または開始が欠測の行は、\n変更せずにコピーされます (そのエピソードは NaN です。R は無関係な数値を返します)。ステータスだけが\n欠測の行は、他の行と同じく分割されます。\n列は、右辺の変数 (`.` ならデータのすべて)、作成された場合は ID、まだ含まれていない場合は開始、終了、イベントの\n変数、そして最後にエピソードの順です。区切り点がない場合は、開始変数を加えたデータを返します (R はエラーになります)。"
   },
   "survdiff#@example": {
     "hash": "f2167be5edf2",
@@ -3335,9 +3335,9 @@
     "ja": "{@link SurvdiffOptions} を参照してください。"
   },
   "survdiff#@param status": {
-    "hash": "6cf57efd1a01",
-    "en": "1 for an event, 0 for a censored time.",
-    "ja": "イベントなら 1、打ち切りなら 0。"
+    "hash": "3a558ae13f81",
+    "en": "The event indicator, coded as R's `Surv()` reads it: 0/1 (1 an event), 1/2 (2 an event; the coding when\n  the largest value is 2) or true/false (true an event). Any other value is an error.",
+    "ja": "イベントの指標で、R の `Surv()` と同じく読みます: 0/1 (1 がイベント)、1/2 (2 がイベント。最大の値が 2 のときの\n  符号化)、true/false (true がイベント)。ほかの値はエラーです。"
   },
   "survdiff#@param time": {
     "hash": "3dd925b91994",
@@ -3360,9 +3360,9 @@
     "ja": "{@link SurvfitOptions} を参照してください。"
   },
   "survfit(0)#@param status": {
-    "hash": "6cf57efd1a01",
-    "en": "1 for an event, 0 for a censored time.",
-    "ja": "イベントなら 1、打ち切りなら 0。"
+    "hash": "3a558ae13f81",
+    "en": "The event indicator, coded as R's `Surv()` reads it: 0/1 (1 an event), 1/2 (2 an event; the coding when\n  the largest value is 2) or true/false (true an event). Any other value is an error.",
+    "ja": "イベントの指標で、R の `Surv()` と同じく読みます: 0/1 (1 がイベント)、1/2 (2 がイベント。最大の値が 2 のときの\n  符号化)、true/false (true がイベント)。ほかの値はエラーです。"
   },
   "survfit(0)#@param time": {
     "hash": "3dd925b91994",
@@ -3420,9 +3420,9 @@
     "ja": "{@link SurvfitCoxphOptions} を参照してください。`newdata` は予測曲線に使う共変量のプロファイルを指定します。"
   },
   "survfitCoxph(0)#@param status": {
-    "hash": "25e1196df226",
-    "en": "Event indicator for each observation (1 for event, 0 for censoring).",
-    "ja": "各観測値のイベント指示変数 (イベントは 1、打ち切りは 0)。"
+    "hash": "3a558ae13f81",
+    "en": "The event indicator, coded as R's `Surv()` reads it: 0/1 (1 an event), 1/2 (2 an event; the coding when\n  the largest value is 2) or true/false (true an event). Any other value is an error.",
+    "ja": "イベントの指標で、R の `Surv()` と同じく読みます: 0/1 (1 がイベント)、1/2 (2 がイベント。最大の値が 2 のときの\n  符号化)、true/false (true がイベント)。ほかの値はエラーです。"
   },
   "survfitCoxph(0)#@param time": {
     "hash": "9a806241583c",
@@ -3475,9 +3475,9 @@
     "ja": "`predictTime` (必須)、`cutValues`、`method`、`span`、`lambda`、`window`"
   },
   "survivalROC#@param status": {
-    "hash": "af8d2f5c25b4",
-    "en": "1 event, 0 censored",
-    "ja": "1 は事象、0 は打ち切り"
+    "hash": "8cde2e1dcedc",
+    "en": "The event indicator, coded as R's `Surv()` reads it: 0/1 (1 an event), 1/2 (2 an event; the coding when\n  the largest value is 2) or true/false (true an event). Any other value is an error. (R's survivalROC reads 1 as\n  the event whatever the coding, so its 1/2 results differ.)",
+    "ja": "イベントの指標で、R の `Surv()` と同じく読みます: 0/1 (1 がイベント)、1/2 (2 がイベント。最大の値が 2 のときの\n  符号化)、true/false (true がイベント)。ほかの値はエラーです。(R の survivalROC は符号化によらず 1 を\n  イベントとして読むので、1/2 での結果は異なります。)"
   },
   "survivalROC#@param time": {
     "hash": "c444ec44b2d0",
@@ -3495,9 +3495,9 @@
     "ja": "⟦code1⟧"
   },
   "survreg(0)#@param event": {
-    "hash": "c08dc8dd62fc",
-    "en": "Event/status indicator; for interval data use 0=right, 1=exact, 2=left, 3=interval.",
-    "ja": "イベント/status 指標です。区間データでは、0=右側打ち切り、1=正確な時刻、2=左側打ち切り、3=区間打ち切りを指定します。"
+    "hash": "937e2b4e5519",
+    "en": "The event indicator. Right and left censoring: coded as R's `Surv()` reads it, 0/1 (1 an event), 1/2 (2 an\n  event; the coding when the largest value is 2) or true/false (true an event), any other value an error. Interval\n  data: 0 = right, 1 = exact, 2 = left, 3 = interval censored.",
+    "ja": "イベントの指標です。右側打ち切りと左側打ち切り: R の `Surv()` と同じく読み、0/1 (1 がイベント)、1/2 (2 が\n  イベント。最大の値が 2 のときの符号化)、true/false (true がイベント) で、ほかの値はエラーです。区間\n  データ: 0 = 右側打ち切り、1 = 正確な時刻、2 = 左側打ち切り、3 = 区間打ち切り。"
   },
   "survreg(0)#@param options": {
     "hash": "db15d9a79da6",

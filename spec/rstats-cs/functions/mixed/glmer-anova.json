@@ -855,6 +855,7 @@
   },
   "verification": {
     "tests": [
+      "test/formatAnova1451.test.ts",
       "test/fuzz1351-mixed-post.test.ts",
       "test/glmerAnova.test.ts",
       "test/glmerEdgeNumeric.test.ts"

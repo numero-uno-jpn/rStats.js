@@ -29,6 +29,12 @@ against R and are not a priority.
 
 ## Status
 
+1.45.1: a debugging release (no new functions): the event indicator of the survival functions' array forms is read as
+R's `Surv()` reads it (0/1, 1/2, logical) through one shared reader, seven silent faults that the audit of fixed binary
+codings found (EV1-EV7), six faults of category order (OR1-OR6: lda's groupLevels, numeric classes of naiveBayes,
+glmnet, lda and loglm, contrast's ref), and empty missing cells in `format` of analysis-of-variance tables (PF1).
+briefs/levels/audit.md, order-audit.md, experiments/levels-log.md.
+
 1.45.0: rStats-CS, a language-neutral specification of every public function (spec/rstats-cs, in the repository only:
 923 JSON contracts checked against the TypeScript declarations; labels, option applicability, value ranges and error
 conditions drafted by an LLM and checked by running the library), and 19 faults that those checks found (crashes of

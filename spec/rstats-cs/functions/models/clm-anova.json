@@ -400,6 +400,7 @@
   },
   "verification": {
     "tests": [
+      "test/formatAnova1451.test.ts",
       "test/guide03.test.ts",
       "test/mixed1443.test.ts",
       "test/ordinal125.test.ts",

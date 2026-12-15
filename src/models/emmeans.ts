@@ -471,7 +471,8 @@ export interface ContrastOptions {
   by?: string | readonly string[] | null;
   /** The default adjustment of the summaries (default: the method's). */
   adjust?: string;
-  /** The reference level of trt.vs.ctrl (1-based position or a label). Default 1. */
+  /** The reference level of trt.vs.ctrl, trt.vs.ctrl1, trt.vs.ctrlk and dunnett (1-based position or a label); given, it
+   * overrides trt.vs.ctrl1's first level and trt.vs.ctrlk's last, as emmeans. Default 1 (trt.vs.ctrlk: the last). */
   ref?: number | string;
   /** Reverse the order of pairwise differences (pairs and pairwise only). */
   reverse?: boolean;
@@ -564,7 +565,9 @@ function methodCoefficients(fn: string, method: ContrastMethod | Record<string, 
     case "trt.vs.ctrlk":
     case "dunnett": {
       let ref = method === "trt.vs.ctrlk" ? k - 1 : 0;
-      if (opts.ref !== undefined && method !== "trt.vs.ctrl1" && method !== "trt.vs.ctrlk") {
+      // a given ref overrides trt.vs.ctrl1's first level and trt.vs.ctrlk's last, as emmeans (1.45.1: it was ignored
+      // silently there; experiments/levels/06-order.txt)
+      if (opts.ref !== undefined) {
         ref = typeof opts.ref === "number" ? opts.ref - 1 : labels.indexOf(opts.ref);
         // 1.45.0 (LB5): a fractional position is an error, as emmeans' ("'ref' levels are out of range"); it gave
         // contrasts against an undefined level
@@ -785,7 +788,8 @@ export function contrast(grid: EmmGrid, method: ContrastMethod | Record<string, 
         // trt.vs.ctrl's ref: a position among all the levels, or a label; it must be included (log124 3.3)
         let ref: number | string | undefined = options.ref;
         const all = labels.length;
-        const refAll = method === "trt.vs.ctrlk" ? all - 1 : method === "trt.vs.ctrl1" || (ref === undefined && (method === "trt.vs.ctrl" || method === "dunnett")) ? 0 : typeof ref === "number" ? ref - 1 : ref === undefined ? -1 : labels.indexOf(ref);
+        // (a given ref overrides trt.vs.ctrl1's first level and trt.vs.ctrlk's last, as emmeans; 1.45.1)
+        const refAll = ref !== undefined ? (typeof ref === "number" ? ref - 1 : labels.indexOf(ref)) : method === "trt.vs.ctrlk" ? all - 1 : method === "trt.vs.ctrl" || method === "trt.vs.ctrl1" || method === "dunnett" ? 0 : -1;
         if (method.startsWith("trt.vs.ctrl") || method === "dunnett") {
           if (!(Number.isInteger(refAll) && refAll >= 0 && refAll < all)) throw new RangeError(`${fn}: invalid 'ref' ${String(ref)}`);
           if (!inc.includes(refAll)) throw new RangeError(`${fn}: the 'ref' level ${labels[refAll]} is excluded`);

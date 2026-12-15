@@ -1090,9 +1090,9 @@
     "ja": "当てはめ済みモデルの代わりに、一つ抜き交差検証による予測結果を返します。既定: false。"
   },
   "LdaOptions.groupLevels#summary": {
-    "hash": "7c2141c09986",
-    "en": "Declared class levels; unused levels remain in `lev` and produce warnings.",
-    "ja": "宣言するクラス水準です。未使用の水準も `lev` に残り、警告が発生します。"
+    "hash": "ed81e57b46fc",
+    "en": "Declared class levels, in their order; unused levels remain in `lev` and produce warnings. An observation whose\nclass is not among them is missing (its row is dropped, or an error with `naAction: \"fail\"`), as R's\n`factor(g, levels =)` makes it NA.",
+    "ja": "宣言するクラス水準で、この順に並べます。未使用の水準も `lev` に残り、警告が発生します。クラスがこれらにない観測は\n欠測とし (その行を落とします。`naAction: \"fail\"` ではエラー)、R の\n`factor(g, levels =)` が NA にするのと同じです。"
   },
   "LdaOptions.levels#summary": {
     "hash": "273f281ae9d8",

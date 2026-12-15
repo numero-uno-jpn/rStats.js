@@ -1,0 +1,16 @@
+half-2         in: 0.5 2 1                      status: NA 1 0 [W] Invalid status value, converted to NA
+neg-2          in: -1 2 1                       status: NA 1 0 [W] Invalid status value, converted to NA
+1.5-2          in: 1.5 2 1                      status: NA 1 0 [W] Invalid status value, converted to NA
+2-3            in: 2 3 1                        status: NA NA 1 [W] Invalid status value, converted to NA
+2-Inf          in: 1 2 Inf                      status: 1 NA NA [W] Invalid status value, converted to NA
+2-NaN          in: 1 2 NaN                      status: 0 1 NA 
+only 0         in: 0 0 0                        status: 0 0 0 
+0 2            in: 0 2                          status: NA 1 [W] Invalid status value, converted to NA
+2 only one     in: 2                            status: 1 
+1.9999         in: 1 1.99999999999 1            status: 1 NA 1 [W] Invalid status value, converted to NA
+int 12         in: 1 2 2                        status: 0 1 1 
+left 12        in: 1 2 2 1                      status: 0 1 1 0 
+left 012       in: 0 1 2 1                      status: NA 0 1 0 [W] Invalid status value, converted to NA
+left lgl       in: TRUE FALSE TRUE              status: 1 0 1 
+right lgl NA   in: NA NA TRUE                   status: NA NA 1 
+all NA         in: NA NA                        status: NA NA [W] no non-missing arguments to max; returning -Inf

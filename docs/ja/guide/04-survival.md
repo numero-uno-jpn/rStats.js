@@ -26,7 +26,11 @@ import { survPlotData, survTableData, coxphForestData } from "@numero-uno-jpn/rs
 | --- | --- |
 | `km <- survfit(Surv(time, status) ~ sex, data = lung)` | `const km = survfit("Surv(time, status) ~ sex", lung)` |
 | `summary(km, times = c(0, 180, 365, 730), extend = TRUE)` | `survTableData(km, { times: [0, 180, 365, 730] })` |
-| `survdiff(Surv(time, status) ~ sex, data = lung)` | `survdiff(lung.time, status01, lung.sex)` |
+| `survdiff(Surv(time, status) ~ sex, data = lung)` | `survdiff(lung.time, lung.status, lung.sex)` |
+
+配列の形 (`survdiff`・`survfit`・`coxph`・`survreg`・`clogit`・`survivalROC`・`rmst2`) は、status を `Surv()` と同じく
+読みます: 0/1 (1 が事象)、1/2 (2 が事象。最大の値が 2 のときの符号化で、lung はこれ)、true/false (true が事象)。
+ほかの値は、見つかった値を示すエラーです (R の `Surv()` は警告とともに NA にし、ここでの式も同じです)。
 
 ```js
 const rows = survTableData(km, { times: [0, 180, 365, 730] }).layers.rows;

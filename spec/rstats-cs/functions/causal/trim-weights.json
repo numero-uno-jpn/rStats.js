@@ -99,7 +99,7 @@
                 "type": "typescript-type",
                 "required": false,
                 "tsType": "readonly (boolean | number)[]",
-                "description": "For a plain vector of weights: the treatment (only informative with a focal group, which a vector has not).",
+                "description": "For a plain vector of weights: the treatment, 0/1 or booleans as weightit's `tr` (only informative with a focal\ngroup, which a vector has not).",
                 "conditional": "always",
                 "llmModel": "anthropic/claude-haiku-5.5",
                 "constraints": [],
@@ -224,7 +224,7 @@
                 "type": "typescript-type",
                 "required": false,
                 "tsType": "readonly (boolean | number)[]",
-                "description": "For a plain vector of weights: the treatment (only informative with a focal group, which a vector has not).",
+                "description": "For a plain vector of weights: the treatment, 0/1 or booleans as weightit's `tr` (only informative with a focal\ngroup, which a vector has not).",
                 "conditional": "always",
                 "llmModel": "anthropic/claude-haiku-5.5",
                 "constraints": [],
@@ -515,11 +515,11 @@
         "widget": "array-input",
         "order": 4,
         "label": "Treatment indicator",
-        "help": "For a plain vector of weights: the treatment (only informative with a focal group, which a vector has not).",
+        "help": "For a plain vector of weights: the treatment, 0/1 or booleans as weightit's `tr` (only informative with a focal\ngroup, which a vector has not).",
         "localized": {
           "ja": {
             "label": "処置指標",
-            "help": "重みのベクトルだけを渡すときの処置です (意味を持つのは焦点となる群があるときだけで、ベクトルにはそれがありません)。"
+            "help": "重みのベクトルだけを渡すときの処置で、weightit の `tr` と同じく 0/1 または真偽値です (意味を持つのは焦点となる\n群があるときだけで、ベクトルにはそれがありません)。"
           }
         },
         "provenance": {
@@ -570,6 +570,7 @@
       "test/degenerate134b-causal.test.ts",
       "test/fuzz1351-causal-fns.test.ts",
       "test/iptwEdge.test.ts",
+      "test/levels1451.test.ts",
       "test/weightit.test.ts"
     ],
     "fixtures": [

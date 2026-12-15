@@ -1,0 +1,97 @@
+#### 1 lda with a level left out
+== subset  
+                                    N                                 prior 
+                                 "10"                             "0.5 0.5" 
+                                means                               scaling 
+                 "2.96 3.88 1.7 1.68" "0.672912109177052 -1.20438359154754" 
+                                  svd 
+                   "1.01693602110764" 
+== levels a,b (default)  
+ERROR: missing value where TRUE/FALSE needed 
+== formula levels a,b  
+                                    N                               scaling 
+                                 "10" "0.672912109177052 -1.20438359154754" 
+#### 2 numeric classes
+== naiveBayes levels  
+$levels
+[1] "1"  "2"  "10"
+
+$apriori
+yc
+ 1  2 10 
+ 5  5  5 
+
+$x1
+    x1
+yc   [,1]     [,2]
+  1  2.96 2.200682
+  2  3.88 1.882020
+  10 4.92 1.340522
+
+== naiveBayes predict  
+             1          2           10
+[1,] 0.6244330 0.37480011 0.0007668726
+[2,] 0.1011793 0.07804439 0.8207762682
+== glmnet multinomial classnames [W] one multinomial or binomial class has fewer than 8  observations; dangerous ground 
+$classnames
+[1] "1"  "2"  "10"
+
+$coef
+[1] "1"  "2"  "10"
+
+#### 3 qcc.groups
+== character S1 S10 S2  
+[1] "S1"  "S10" "S2" 
+== numeric 1 10 2  
+   [,1] [,2] [,3]
+1     7    8    9
+2     1    2    3
+10    4    5    6
+== character b a c  
+[1] "a" "b" "c"
+#### 4 rma.mv AR with a character inner variable
+== AR numeric time 1,2,3  
+[1] "0.263889551380869"   "0.00181626815311402" "-0.0210911997063503"
+[4] "8.3927231928253"    
+== AR character early/mid/late  
+[1] "0.283749390293427"   "0.00777125335470326" "-0.999999999168517" 
+[4] "9.35992735780799"   
+== AR numeric early=1 late=2 mid=3  
+[1] "0.283749390293427"   "0.00777125335470326" "-0.999999999168517" 
+[4] "9.35992735780799"   
+== AR factor levels in time order  
+[1] "0.263889551380869"   "0.00181626815311402" "-0.0210911997063503"
+[4] "8.3927231928253"    
+#### 5 emmeans contrast ref with trt.vs.ctrl1 / ctrlk
+== trt.vs.ctrl ref=3  
+[1] "A - C 0.825; B - C 1.875; D - C 2.7"
+== trt.vs.ctrl1  
+[1] "B - A 1.05; C - A -0.825; D - A 1.875"
+== trt.vs.ctrl1 ref=3  
+[1] "A - C 0.825; B - C 1.875; D - C 2.7"
+== trt.vs.ctrlk  
+[1] "A - D -1.875; B - D -0.825; C - D -2.7"
+== trt.vs.ctrlk ref=1  
+[1] "B - A 1.05; C - A -0.825; D - A 1.875"
+== trt.vs.ctrlk ref=2  
+[1] "A - B -1.05; C - B -1.875; D - B 0.825"
+#### 6 jonckheere with an empty listed level
+== clinfun without empty  
+ERROR: group should be numeric or ordered factor 
+== clinfun with empty c  
+ERROR: group should be numeric or ordered factor 
+== clinfun numeric codes 1,2,4  
+             statistic                      p 
+                  "46" "0.000461760461760496" 
+== DescTools without empty  
+           statistic                    p 
+                "46" "-0.599538239538239" 
+== DescTools with empty c  
+           statistic                    p 
+                "46" "-0.599538239538239" 
+== PMCMRplus without empty  
+           statistic                    p 
+  "3.22047024073016" "0.0012798047930307" 
+== PMCMRplus with empty c  
+           statistic                    p 
+  "3.22047024073016" "0.0012798047930307" 

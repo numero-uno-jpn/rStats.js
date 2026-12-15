@@ -1,0 +1,6 @@
+clinfun ordered without empty      46 0.000461760461760496
+clinfun ordered with empty c       ERROR: NA/NaN/Inf in foreign function call (arg 5)
+Warning message:
+In dwilcox(0:mn, m, n) : NaNs produced
+lda formula na.fail                ERROR: missing values in object
+lda formula prior 0.3 0.7          10 0.672912109177052 -1.20438359154754

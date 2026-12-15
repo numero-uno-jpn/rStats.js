@@ -874,6 +874,7 @@
       "test/bradleyterry.test.ts",
       "test/check1351Fixes-p3s.test.ts",
       "test/fuzz1351-regression-btm.test.ts",
+      "test/levels1451.test.ts",
       "test/qccbt118Edge.test.ts",
       "test/regression1443b.test.ts",
       "test/resultWarnings134b.test.ts"

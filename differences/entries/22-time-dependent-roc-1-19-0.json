@@ -714,6 +714,55 @@
         "area:survival-analysis",
         "pkg:survivalROC"
       ]
+    },
+    {
+      "id": "D1483",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Time-dependent ROC (1.19.0)",
+          "`survivalROC`"
+        ],
+        "ja": [
+          "時間依存 ROC (1.19.0)",
+          "`survivalROC`"
+        ]
+      },
+      "version": "1.45.1",
+      "text": {
+        "en": "- **survivalROC with a 1/2-coded status** (`survivalROC`, 1.45.1): rStats.js reads the status as R's `Surv()` does (0/1, 1/2 with 2 the event, or true/false). R's `survivalROC` takes a 0/1 status and reads a 1 as the event whatever the coding, so its results for 1/2 data are those of the flipped status (AUC 0.8787 where the 0/1 and logical codings of the same data give 0.2073; experiments/levels/03-functions.txt, 04-more.txt).",
+        "ja": "- **1/2 で符号化した status での survivalROC** (`survivalROC`、1.45.1): rStats.js は status を R の `Surv()` と同じく読みます (0/1、2 をイベントとする 1/2、または true/false)。R の `survivalROC` は 0/1 の status を受け、符号化によらず 1 をイベントとして読むので、1/2 のデータでの結果は status を反転したものの結果になります (同じデータの 0/1 と論理値の符号化で AUC 0.2073 のところ 0.8787。experiments/levels/03-functions.txt・04-more.txt)。"
+      },
+      "functions": [
+        "survivalROC"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/levels/03-functions.txt",
+        "experiments/levels/04-more.txt"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-16"
+      },
+      "notes": "",
+      "tags": [
+        "area:survival-analysis",
+        "pkg:survivalROC"
+      ]
     }
   ]
 }

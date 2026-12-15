@@ -20,11 +20,11 @@ R の誤りかどうかの判定・R やパッケージの作者への報告・�
 ほかの分野は「関連」に、比べている R のパッケージ、R の誤りでは判定と報告とともに書きます)。値を比べる行には、R の値、
 計算した場合は真の値、rStats.js の値を書きます。
 
-- [R の誤り](#r-bug) (119)
-- [R が失敗し、rStats.js は値を返す場合](#r-fails) (391)
+- [R の誤り](#r-bug) (120)
+- [R が失敗し、rStats.js は値を返す場合](#r-fails) (393)
 - [R が不正確で、rStats.js のほうが真値に近い場合](#r-inaccurate) (223)
-- [意図的な違い](#design-choice) (631)
-- [R に合わせた挙動](#matched) (49)
+- [意図的な違い](#design-choice) (633)
+- [R に合わせた挙動](#matched) (51)
 - [対応していないもの](#unsupported) (34)
 - [補足](#note) (33)
 - [付録 A: 補足と参照](#appendix-a)
@@ -190,6 +190,7 @@ R (またはパッケージ) の結果や式が誤っている。rStats.js は�
 | D0644 | 1.35.0 | cengroup のある crr の分散 | (1.35.0。それまでは `cengroup` を拒否): cmprsk は打ち切りの群の項で、微分するリスク集合の平均にその群自身の失敗だけを数えます (群の q を、時点 u の群の失敗数 d_g(u) で合計。crr の var から 9 つのデータで 4e-16 まで再現)。失敗時点でのスコアのリスク集合の平均は、失敗の群によらず、その群の競合イベントの重みを通じて群の打ち切り曲線に依存するので、線形化にはすべての失敗 d(u) が要ります。rStats.js は d(u) を使います。1 群のとき、または群の時間が交わらないとき両者は一致し、fixture のほかの件では 0.03% から 1.5% 違います。係数ほかは cmprsk と同じです。 | R: cmprsk; R の誤り: 疑い |
 | D1357 | 1.35.1 | 時刻が欠測の行の survSplit の event | (`survSplit`, 1.35.1): R のそこでの event は 0 であるか、同じ呼び出しでも呼び出しごとにその行の status になります。rStats.js は status を保ちます。 | R: R 本体; R の誤り: 疑い |
 | D1360 | 1.35.1 | tmerge の cumevent とオプション | (`tmerge`, 1.35.1): R の cumevent は、対象者の開始時点以前の事象を数えますが、そのヘルプページでは破棄されるとあります (event() は無視します)。また、最初の呼び出しで tstart または tstop の名前を変えたデータへの、options = list() を指定した後の呼び出しは停止します ("id2 and y2 have different lengths")。rStats.js はそれらの事象を除外し、呼び出しを受け付けます。 | R: R 本体; R の誤り: 疑い |
+| D1482 | 1.45.1 | 1/2 で符号化した status での rmst2 の既定の tau | (`rmst2`、1.45.1): survRM2 は曲線では各群の status を `Surv()` と同じく読みます (群の最大の値が 2 なら 2 がイベント) が、既定の tau の規則では生の 1 をイベントとして数えるので、1/2 で符号化した群では打ち切りをイベントとみなします。両群とも最大の時間が打ち切りのデータで、既定の tau は 1/2 の符号化では 2 つのうち大きい方 (60)、同じデータの 0/1 や論理値の符号化では小さい方 (50) になります (experiments/levels/03-functions.txt。別の 1/2 のデータでは "object 'NOTE' not found" で止まります)。rStats.js はどちらでも群の符号化で読むので、3 つの符号化で同じ tau と推定値になります。 | R: survRM2; R の誤り: 疑い |
 
 <a id="r-bug-meta-analysis"></a>
 
@@ -500,6 +501,7 @@ R (またはパッケージ) の結果や式が誤っている。rStats.js は�
 | D1366 | 1.35.1 | R が停止または収束しない場合の TOSTER のブートストラップ検定と Wilcoxon 検定 | (`bootTTOST`, `wilcoxTOST`; 1.35.1): TOSTER は停止します (eqbound_type が SMD のとき "'mu' must be a single number"、その分位点で "'partial' index 0 outside bounds"、"missing values and NaN's not allowed"、"missing value where TRUE/FALSE needed")。また 0 と同順位を含む 1e300 程度のデータでは、R の正規近似の区間の根探索 (絶対許容誤差 1e-4) が 1000 回の反復で収束せず、0 での跳びの付近のどこかで停止します (限界が −2.46e58 になります。尺度 1 では 8.8e-5 です)。rStats.js は結果を返します。 | R: TOSTER |
 | D1426 | 1.35.1 | TOSTER の log_TOST と pracma の barylag は欠測で止まる | (`logTOST`・`barylag`、1.43.0): `log_TOST` は x や y に NA が1 つでもあると止まります ("missing value where TRUE/FALSE needed")。TOSTER の `t_TOST` と `wilcox_TOST` は除きます。`barylag` は節点が欠測だと止まります。rStats.js の `logTOST` は `tTOST` と同じく欠測を除き、`barylag` は NaN を返します。experiments/fuzz1351-na-vec.R (1.43.0)。 | 数値計算; R: TOSTER, pracma |
 | D1470 | 1.44.3 | x か y が定数の対応のある `tTOST` | (`tTOST`、`logTOST`、1.44.3): 対の相関は定義されません。TOSTER は (cor からの)警告 "the standard deviation is zero" を出したうえで、既定の区間、SMD の境界、反復測定の補正のいずれでも停止し("object 'Best.Low' not found")、goulet と t の区間では標準化差の行全体が NA です。rStats.js は同じ警告を出し、検定と、相関を要しない標準化差 (Hedges's g(z) と nct の区間) を返します。goulet・t・z の区間では推定値はそのままで、標準誤差と区間は NaN になり、理由を述べる警告を付けます。反復測定の補正 (`rmCorrection`) は原因を述べるエラーです (1.44.3 より前は根の探索の "lower < upper is not fulfilled")。experiments/review1443-tests6-fix1.R (1.44.3)。 | R: TOSTER |
+| D1487 | 1.45.1 | 空の水準がある clinfun の jonckheere.test | (`variant: "clinfun"` の `jonckheereTest`、1.45.1 の点検): `levels` に挙げた観測のない水準は除きます。DescTools の JonckheereTerpstraTest や PMCMRplus の jonckheereTest と同じです (その水準のないデータと同じ統計量と p 値)。clinfun の `jonckheere.test` は、空の水準を持つ順序因子で止まります (dwilcox の "NaNs produced" の後に "NA/NaN/Inf in foreign function call") (experiments/levels/06-order.txt・07-order-more.txt)。 | R: DescTools, PMCMRplus, clinfun |
 
 <a id="r-fails-multiple-comparisons"></a>
 
@@ -757,6 +759,7 @@ R (またはパッケージ) の結果や式が誤っている。rStats.js は�
 | D1396 | 1.38.0 | 1e300 や 1e-300 付近での Ckmeans.1d.dp | (`ckmeans`、1.38.0): 2 乗が溢れるか 0 になり、BIC は NaN・Inf・-Inf になります。1e300 付近では、尺度をかける前のデータで 2〜5 個のクラスターがある所で 1 個を選びます。rStats.js は中央値からの差を 2 の冪で割って計算し、選択は尺度をかける前のデータと同じ、BIC はその BIC から 2 (重みの和) log(尺度) を引いた値になります (データを2^1000 倍した R と照合)。 | R: Ckmeans.1d.dp |
 | D1397 | 1.38.0 | 1e154 を超える値での classInt の jenks | (`classIntervals`、1.38.0): 平方和が溢れ、"missing value where TRUE/FALSE needed" で止まります。rStats.js は区切りを返します。 | R: classInt |
 | D1399 | 1.38.0 | 1e-300 や 1e300 付近での classInt の dpih | (`classIntervals`、1.38.0): 1e-300 付近では KernSmooth の尺度の推定が 0 になって止まり("scale estimate is zero for input data")、1e300 付近では帯域幅が変わります (143 個の区切りに対して 106 個)。rStats.js の区切りは、尺度をかける前のデータの区切りに尺度をかけたものです。 | R: classInt |
+| D1484 | 1.45.1 | 観測されたクラスを除いた `groupLevels` での lda | (`lda`、1.45.1): クラスが `groupLevels` にない観測は欠測とし、その行を落とします (`naAction: "fail"` ではエラー)。R の `lda(g ~ ., data)` で `g = factor(g, levels =)` とした場合と同じです。R の行列の `lda(x, grouping)` にそのような因子を渡すと止まります ("missing value where TRUE/FALSE needed")。1.45.1 より前の rStats.js は、その行をクラスの平均から除きながら n には数えていました (experiments/levels/06-order.txt・07-order-more.txt)。 | R: MASS |
 
 <a id="r-fails-time-series"></a>
 
@@ -1758,6 +1761,8 @@ rStats.js が意図して R と違う: 入出力、既定値、より厳しい�
 | D1356 | 1.35.1 | 丸め誤差の範囲で互いに近い時刻での survSplit | (`survSplit`, 1.35.1): R はまず、丸め誤差の範囲にある時刻と切断点を併合します (timefix = TRUE: 1e-300 付近の時刻、または 1e8 付近で差が約 1.5 未満の時刻)。rStats.js は与えられた値で分割します (R の結果は併合した時刻での rStats.js の結果です)。 | R: R 本体 |
 | D1368 | 1.35.1 | survfit の collapse | (`survfit`, 1.35.1): collapse が false のときは行をそのままにしますが、R の collapse はラベルのベクトルで、FALSE は長さ 1 のものです ("Wrong length for 'collapse'")。また rStats.js は、当てはめが時刻の欠測の行を落とした場合に、データの行ごとまたは使った行ごとに 1 つのラベルを受け付けますが、R は使った行ごとに 1 つを求めます。 | R: R 本体 |
 | D1465 | 1.44.3 | マーカーの欠測の行が違う 2 つの当てはめの `timeROCCompare` と `timeROCAucDiff` | は "the two fits dropped different subjects with missing values: fit both on the subjects with both markers" で止まります (1.44.3。それより前は残した時間とイベントの指標だけを比べていたので、時間と状態が等しい行なら通っていました)。timeROC の `compare` は iid 表現をそのまま対象ごとに引くので、違う対象どうしを黙って対にします: 共通の行での当てはめでは 0.1107 と 0.5673 のところ、p 値は0.1948 と 0.7002 です。当てはめは確かめのために行の添字 (`timeRocData.kept`) を持ちます。experiments/review1443-tests4-fix1.R (1.44.3)。 | R: timeROC |
+| D1481 | 1.45.1 | 配列の形で、どの符号化にも当たらないイベントの値 | (`survfit`・`survdiff`・`coxph`・`survfitCoxph`・`clogit`・`survivalROC`・`survreg`、1.45.1): status (clogit では `y`) は R の `Surv()` と同じく、0/1、1/2 (最大の値が 2 のときの符号化)、true/false として読みます。どの符号化にも当たらない値 (2 と並んだ 0、3、0.5、-1、Infinity) は、見つかった値を示すエラーです。R の `Surv()` はそれを警告 "Invalid status value, converted to NA" とともに NA にし、当てはめはその行を落とします。文字の status (R: "Invalid status value, must be logical or numeric") や、数と論理値が混ざった status もエラーです。式 (survfit・coxph・survreg・coxme・survSplit の `Surv()`) は R と同じく、警告とともに NA にします (experiments/levels/01-surv-codes.txt・02-surv-rule.txt)。 | R: survivalROC |
+| D1483 | 1.45.1 | 1/2 で符号化した status での survivalROC | (`survivalROC`、1.45.1): rStats.js は status を R の `Surv()` と同じく読みます (0/1、2 をイベントとする 1/2、または true/false)。R の `survivalROC` は 0/1 の status を受け、符号化によらず 1 をイベントとして読むので、1/2 のデータでの結果は status を反転したものの結果になります (同じデータの 0/1 と論理値の符号化で AUC 0.2073 のところ 0.8787。experiments/levels/03-functions.txt・04-more.txt)。 | R: survivalROC |
 
 <a id="design-choice-meta-analysis"></a>
 
@@ -2072,6 +2077,14 @@ rStats.js が意図して R と違う: 入出力、既定値、より厳しい�
 | D0606 |  | `trigamma(-Inf)` と `psigamma(-Inf, deriv)` | R は -Inf を極と同じに扱い、deriv が奇数ならInf、偶数なら NaN を返します (`rCompatible: false` では常に NaN)。 |  |
 | D0607 |  | `choose` | `choose` の k と `psigamma` の deriv は偶数への丸めです (`psigamma(x, 2.5)` は `psigamma(x, 2)`)。 |  |
 
+<a id="matched-descriptive-statistics"></a>
+
+### 記述統計
+
+| 番号 | 版 | 対象 | 違い | 関連 |
+|---|---|---|---|---|
+| D1485 | 1.45.1 | qccGroups の標本の順序 | (`qccGroups`、1.45.1 の点検): R の `qcc.groups` と同じく、標本は出現順ではなく並べ替えます (数は数値の順、文字はコードポイント順: "S1"、"S10"、"S2")。そのため管理図の連の規則もこの順序で見ます。時間の順を保つには、数か、ゼロで桁をそろえたラベル ("S01"、…、"S10") を渡してください (experiments/levels/06-order.txt)。 | R: qcc |
+
 <a id="matched-hypothesis-tests"></a>
 
 ### 検定
@@ -2142,6 +2155,7 @@ rStats.js が意図して R と違う: 入出力、既定値、より厳しい�
 | D0667 |  | EB・PM・PMM の `se.tau2` | metafor と同じく、推定値での wᵢ = 1 / (vᵢ + τ²) から sqrt(2) k / (Σ wᵢ · sqrt(k − p)) (k は当てはめに入った研究の数、p は係数の数) です (1.35.0 から。それまでの rStats.js は Q-profile の一次のデルタ法で、乱数のデータでは R の値の最大 36 倍でした)。R との違いは τ² の違いだけで、R の EB と PM は根の手前で止まります (D0666)。 | R: metafor |
 | D0965 | 1.34.0 | R と同じく、`rmaGlmm` は内部の glm の当てはめ (等効果・飽和モデル) の警告を返しません | metafor の rma.glmm も出しません (データ・モデル・方法の 46 通りで確認)。内部の glm は、精度のための厳しい収束の設定のために警告しうる ("fitted probabilities numerically 0 or 1 occurred" と、分離したデータへの rStats.js 独自の警告) もので、同じ設定なら R の glm も前者を出しますが、既定の設定の R の glm は出しません。glmer の当てはめと escalc の警告は返します。 | R: metafor |
 | D1030 | 1.34.1 | Q-profile の信頼集合が空のときの `confintRma` | (tau2 = 0 の Q が下側の分位点より小さい): R と同じく [0, 0] (I2 0、H2 1)、`ci.null` true、符号 "<" です (?confint.rma「空集合 ... または限界 [0,0] の区間」)。1.34.1 より前は上限が NaN でした。 | R: metafor |
+| D1486 | 1.45.1 | 文字の inner 変数での AR と HAR | (`rmaMv`、1.45.1 の点検): metafor と同じく、inner の水準を並べ替え (コードポイント順)、その位置を時点とします。そのため "early"、"mid"、"late" は時点 1、3、2 になります (R の `rma.mv` は、その文字とその符号で同じ tau2 と rho を返し、水準を時間の順にした因子では時間の順の当てはめを返します)。時点は数で渡してください (experiments/levels/06-order.txt)。 | R: metafor |
 
 <a id="matched-multivariate-analysis"></a>
 

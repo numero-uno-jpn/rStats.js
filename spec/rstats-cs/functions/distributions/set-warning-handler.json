@@ -206,6 +206,7 @@
       "test/groupLabelsMissing.test.ts",
       "test/guide15.test.ts",
       "test/htestWarnings.test.ts",
+      "test/levels1451.test.ts",
       "test/meta134.test.ts",
       "test/mixfix135.test.ts",
       "test/naaction143.test.ts",

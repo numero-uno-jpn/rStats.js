@@ -207,6 +207,20 @@ function explicitNames(x: Obj, key: string, n: number): string[] | undefined {
   return isStrArray(v) && v.length === n ? v : undefined;
 }
 
+// Analysis-of-variance and model-comparison tables (R's class "anova": anova, drop1, step, the comparisons of fits):
+// R's print.anova leaves a missing cell empty (the first model's test, drop1's "<none>" row, the residuals' F), where
+// rStats.js printed NaN or NA (1.45.1). They are recognised by their columns: two rows or more, a degrees-of-freedom
+// column beside a p-value or AIC column, and no estimate column (a coefficient table with df, as lmerTest's, keeps
+// its NaN; so do the one-row fit summaries with AIC and df).
+const DF_COLUMN = /^\s*(?:Df|df|Res\.Df|Resid\. Df|Resid\. df|residDf|dfResidual|npar|no\.par|enp)\s*$/;
+const ESTIMATE_COLUMN = /^(?:estimate|Estimate|TE|coef|stdError|se|seTE|Std\. Error)$/;
+export function anovaColumns(keys: readonly string[], rows: number): boolean {
+  return rows >= 2 && keys.some((k) => DF_COLUMN.test(k)) && keys.some((k) => isPName(k) || k === "AIC" || k === "aic") &&
+    !keys.some((k) => ESTIMATE_COLUMN.test(k));
+}
+/** A missing cell of an analysis-of-variance table: NaN, null, undefined or the string "NA" (nlsAnova, polrAnova) */
+const missingCell = (v: unknown): boolean => v === null || v === undefined || v === "NA" || (typeof v === "number" && Number.isNaN(v));
+
 function cell(v: unknown, ctx: Ctx, p: boolean): Text {
   if (typeof v === "number") return p && !Number.isNaN(v) ? ctx.pval(v) : ctx.num(v);
   return scalarText(v, ctx);
@@ -223,12 +237,13 @@ export function columnsBlock(x: Obj, keys: readonly string[], n: number, rowName
   // (the user's data shows its own names: a column "df" or "p" is neither translated nor printed as a p-value)
   const data = isMarkedData(x);
   const cols = keys.map((k) => ({ k, v: x[k] as ArrayLike<unknown>, p: !data && isPName(k) && probabilities(x[k]) }));
+  const blank = !data && anovaColumns(keys, n);
   return {
     type: "table",
     ...(title !== undefined && { title }),
     columns: keys.map((k): Text => (data ? k : { label: k })),
     rowNames: rowNames ?? Array.from({ length: n }, (_, i) => String(i + 1)),
-    cells: Array.from({ length: n }, (_, i) => cols.map((c) => cell(c.v[i], ctx, c.p))),
+    cells: Array.from({ length: n }, (_, i) => cols.map((c) => (blank && missingCell(c.v[i]) ? "" : cell(c.v[i], ctx, c.p)))),
   };
 }
 
@@ -236,13 +251,15 @@ export function matrixBlock(v: readonly ArrayLike<number>[], rowNames: readonly 
   const c = v[0]!.length;
   // (a matrix named as p-values, all in [0, 1]: kalmanLike's P is a covariance, 1.44.2)
   const p = title !== undefined && isPName(title) && v.every(probabilities);
+  // (an analysis-of-variance table as a named matrix, clmAnova's: its missing cells empty, as R's print.anova)
+  const blank = colNames !== undefined && anovaColumns(colNames, v.length);
   return {
     type: "table",
     ...(title !== undefined && { title: { label: title } }),
     columns: colNames !== undefined ? colNames.map((s) => s) : Array.from({ length: c }, (_, j) => `[,${j + 1}]`),
     rowNames: rowNames !== undefined ? [...rowNames] : v.map((_, i) => `[${i + 1},]`),
     // (a matrix of p-values leaves the cells not computed blank, as R's pairwise tests print "-")
-    cells: v.map((r) => Array.from(r, (y) => (p && Number.isNaN(y) ? "-" : p ? ctx.pval(y) : ctx.num(y)))),
+    cells: v.map((r) => Array.from(r, (y) => (blank && Number.isNaN(y) ? "" : p && Number.isNaN(y) ? "-" : p ? ctx.pval(y) : ctx.num(y)))),
   };
 }
 
@@ -283,11 +300,12 @@ export function rowsBlock(rows: readonly Obj[], ctx: Ctx, title?: string): Table
   for (const r of rows) for (const k of Object.keys(r)) if (!keys.includes(k) && typeof r[k] !== "function") keys.push(k);
   const data = isMarkedData(rows);
   const ps = keys.map((k) => !data && isPName(k) && rows.every((r) => probabilities([r[k]])));
+  const blank = !data && anovaColumns(keys, rows.length);
   return {
     type: "table",
     ...(title !== undefined && { title: { label: title } }),
     columns: keys.map((k): Text => (data ? k : { label: k })),
-    cells: rows.map((r) => keys.map((k, j) => (r[k] === undefined ? "" : cell(r[k], ctx, ps[j]!)))),
+    cells: rows.map((r) => keys.map((k, j) => (r[k] === undefined || (blank && missingCell(r[k])) ? "" : cell(r[k], ctx, ps[j]!)))),
   };
 }
 

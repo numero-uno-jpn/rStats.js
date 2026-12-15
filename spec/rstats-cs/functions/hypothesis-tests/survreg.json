@@ -40,7 +40,7 @@
             "type": "typescript-type",
             "required": false,
             "tsType": "readonly (boolean | number)[] | undefined",
-            "description": "Event/status indicator; for interval data use 0=right, 1=exact, 2=left, 3=interval.",
+            "description": "The event indicator. Right and left censoring: coded as R's `Surv()` reads it, 0/1 (1 an event), 1/2 (2 an\nevent; the coding when the largest value is 2) or true/false (true an event), any other value an error. Interval\ndata: 0 = right, 1 = exact, 2 = left, 3 = interval censored.",
             "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
               "description": "tsdoc",
@@ -1395,11 +1395,11 @@
         "widget": "array-input",
         "order": 2,
         "label": "Event status",
-        "help": "Event/status indicator; for interval data use 0=right, 1=exact, 2=left, 3=interval.",
+        "help": "The event indicator. Right and left censoring: coded as R's `Surv()` reads it, 0/1 (1 an event), 1/2 (2 an\nevent; the coding when the largest value is 2) or true/false (true an event), any other value an error. Interval\ndata: 0 = right, 1 = exact, 2 = left, 3 = interval censored.",
         "localized": {
           "ja": {
             "label": "イベント状態",
-            "help": "イベント/status 指標です。区間データでは、0=右側打ち切り、1=正確な時刻、2=左側打ち切り、3=区間打ち切りを指定します。"
+            "help": "イベントの指標です。右側打ち切りと左側打ち切り: R の `Surv()` と同じく読み、0/1 (1 がイベント)、1/2 (2 が\nイベント。最大の値が 2 のときの符号化)、true/false (true がイベント) で、ほかの値はエラーです。区間\nデータ: 0 = 右側打ち切り、1 = 正確な時刻、2 = 左側打ち切り、3 = 区間打ち切り。"
           }
         },
         "provenance": {
@@ -2152,6 +2152,7 @@
       "test/formula122.test.ts",
       "test/formula122edge2.test.ts",
       "test/fuzz135-survival.test.ts",
+      "test/levels1451.test.ts",
       "test/naaction143review.test.ts",
       "test/survreg.fixture.test.ts",
       "test/survreg.predict-residual.fixture.test.ts",

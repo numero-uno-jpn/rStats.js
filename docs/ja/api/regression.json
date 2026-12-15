@@ -2430,9 +2430,9 @@
     "ja": "最大反復回数です (既定は 40)。"
   },
   "LoglmOptions.levels#summary": {
-    "hash": "2e1d7e9b79ab",
-    "en": "The order of the levels of factors of a data frame (default: sorted).",
-    "ja": "データフレームの因子の水準の順序です (既定: 並べ替えた順)。"
+    "hash": "a6b9fb76138a",
+    "en": "The order of the levels of factors of a data frame (default: sorted, a column of numbers numerically).",
+    "ja": "データフレームの因子の水準の順序です (既定: 並べ替えた順。数の列は数の順)。"
   },
   "LoglmOptions.start#summary": {
     "hash": "27f35e5ec815",

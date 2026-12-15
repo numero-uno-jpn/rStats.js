@@ -1654,6 +1654,59 @@
       ]
     },
     {
+      "id": "D1487",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Where R is inaccurate and rStats.js is closer to the truth",
+          "Distributions"
+        ],
+        "ja": [
+          "R が不正確で、rStats.js のほうが真値に近い場合",
+          "分布"
+        ]
+      },
+      "version": "1.45.1",
+      "text": {
+        "en": "- **clinfun's jonckheere.test with an empty level** (`jonckheereTest` with `variant: \"clinfun\"`, 1.45.1 check): a level listed in `levels` without observations is left out, as DescTools' JonckheereTerpstraTest and PMCMRplus' jonckheereTest do (the statistic and p-value of the data without it). clinfun's `jonckheere.test` on an ordered factor with an empty level stops (\"NA/NaN/Inf in foreign function call\", after \"NaNs produced\" in dwilcox) (experiments/levels/06-order.txt, 07-order-more.txt).",
+        "ja": "- **空の水準がある clinfun の jonckheere.test** (`variant: \"clinfun\"` の `jonckheereTest`、1.45.1 の点検): `levels` に挙げた観測のない水準は除きます。DescTools の JonckheereTerpstraTest や PMCMRplus の jonckheereTest と同じです (その水準のないデータと同じ統計量と p 値)。clinfun の `jonckheere.test` は、空の水準を持つ順序因子で止まります (dwilcox の \"NaNs produced\" の後に \"NA/NaN/Inf in foreign function call\") (experiments/levels/06-order.txt・07-order-more.txt)。"
+      },
+      "functions": [
+        "jonckheereTest"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-fails",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/levels/06-order.txt",
+        "experiments/levels/07-order-more.txt"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-16"
+      },
+      "notes": "",
+      "tags": [
+        "area:hypothesis-tests",
+        "pkg:DescTools",
+        "pkg:PMCMRplus",
+        "pkg:clinfun",
+        "topic:degenerate",
+        "topic:p-values"
+      ]
+    },
+    {
       "id": "D1440",
       "kind": "item",
       "section": {

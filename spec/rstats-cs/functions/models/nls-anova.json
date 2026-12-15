@@ -413,6 +413,7 @@
   },
   "verification": {
     "tests": [
+      "test/formatAnova1451.test.ts",
       "test/fuzz1351-regression-nls.test.ts",
       "test/nls.test.ts"
     ],
