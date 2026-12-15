@@ -920,3 +920,21 @@ main への統合、merge、PR 作成は行わない。
 - Workflow run `49428435805` (commit `b54ee92`) で TypeScript typecheck は成功し、Vitest は 64 tests 中 63 成功。LMM / GLMM の実 fit と comparison は両方成功した。
 - 失敗は multi-fit adapter の custom validity message の先頭大文字 `At` に対して test が小文字 `at` を期待していた assertion のみ。adapter の挙動不良ではない。
 - assertion を実際のメッセージに合わせて修正: commit `0647d59`。workflow run `49428606529` で再検証中。Chromium browser test はこの時点では未実行。
+
+
+## 2026-12-15 — LMM / GLMM multi-fit UI: browser verification completed
+
+- `test/ui-mixed-integration.test.ts` now verifies actual LMM / GLMM fits and comparison overloads through `invokeUiFunction`, finite LRT statistics / p-values, REML→ML refit reporting, model picker minimum selection, allowed kinds, registry order and reference identity. It also covers optional properties explicitly set to `undefined` and opaque result-object shapes (`LmerResult`, GLMM result unions, `EmmGrid`).
+- `src/ui/arguments.ts`: optional object properties whose runtime value is explicitly `undefined` are accepted; fitted model-result / fit / grid aliases are validated as opaque object references (not recursively as reconstructible JSON objects), while null and primitive values are rejected. This is required because model results carry internal state and are supplied by identity-preserving registry adapters. Nested shape mismatch paths are now reported for actionable diagnostics.
+- `scripts/rstats-cs/build-api-inventory.mjs`: UI object shapes now exclude inherited library members and retain source-defined properties only. `scripts/rstats-cs/build-ui-metadata.mjs` adds smoke checks for LMM / GLMM result-array shapes, including union result types.
+- `examples/ui-generated-app/main.ts`: comparison forms now initialize explicit model names for the two selected fits; README documents the workflow and tests.
+- CI run `49432364643` (commit `879b487`) completed successfully: TypeScript, UI runtime tests, localization, metadata generation, package/prepack verification, generated example build, Chromium installation, and actual Chromium LMM / GLMM comparison interactions all passed. Artifact `16829957626` contains the generated manifest and gap report.
+- Generated gap report: 923 functions; 400 adapter-required controls; 166 model-result-picker controls overall; P1 analysis subset 150 controls across 133 functions. Type-derived result aliases cover 156/166; the remaining 10 broad-object inputs need consumer-specific allowlists. Missing-help gaps remain 1,448 overall (1,271 analysis).
+- Separate `rStats-CS public API inventory` run `49432069077` remains red because its independent coverage gate reports only 176 covered shapes and 1,339 uncovered export paths (88 covered / 850 uncovered symbols). Inventory validation itself completed; this is the existing public-contract coverage backlog, not a failure of the UI metadata/browser workflow. Do not weaken that gate.
+
+### 次の段階
+
+1. 10 broad-object model-result inputs (`emmeans` ×3, `emmipData`, `emtrends` ×3, `jointTests`, `naResid`, `refGrid`) を実装・ドキュメント契約から調べ、consumer-specific allowlist を定義する。既存の model registry kind map と型由来 156/166 の resolver は維持する。
+2. P1 model-result-picker 150 controls のうち主要な consumer groups をサンプル UI / adapter registry に結び、generic object input に無制限な fit 候補を出さない。
+3. analysis role の missing-help 1,271 件を優先度と再利用可能な型・パラメータ説明で段階的に削減する。根拠のない文言は追加しない。
+4. 各段階で metadata gap report と CI を再確認し、main / PR / merge は変更しない。
