@@ -137,6 +137,18 @@ export function metacont(n1: readonly number[], m1: readonly number[], sd1: read
   return reported("metacont", pool(TE, seTE, options, warnings));
 }
 
+
+/** Options of {@link metainc}. */
+interface MetaincOptions extends MetaCommonOptions {
+  /** Effect measure: incidence-rate ratio (default) or incidence-rate difference. */
+  sm?: "IRR" | "IRD";
+  /** Pooling method: Mantel-Haenszel (default) or inverse variance. */
+  method?: "MH" | "Inverse";
+  /** Continuity correction for zero-event studies. Default 0.5.
+ */
+  incr?: number;
+}
+
 /**
  * Meta-analysis of incidence rates (meta's `metainc()`): events e1 / e2 in person-times t1 / t2; sm "IRR" (default) or
  * "IRD"; method "MH" (default; Greenland and Robins 1985, no increments) or "Inverse". Studies with a zero get 0.5 added
@@ -144,23 +156,13 @@ export function metacont(n1: readonly number[], m1: readonly number[], sd1: read
  * as meta.
  * Equivalent to `meta::metainc()` in R.
  *
- * @category Meta-analysis
- */
-/** Options of {@link metainc}. */
-interface MetaincOptions extends MetaCommonOptions {
-  /** Effect measure: incidence-rate ratio (default) or incidence-rate difference. */
-  sm?: "IRR" | "IRD";
-  /** Pooling method: Mantel-Haenszel (default) or inverse variance. */
-  method?: "MH" | "Inverse";
-  /** Continuity correction for zero-event studies. Default 0.5. * @param e1 Number of events in the first group for each study.
+ * @param e1 Number of events in the first group for each study.
  * @param t1 Person-time at risk in the first group for each study.
  * @param e2 Number of events in the second group for each study.
  * @param t2 Person-time at risk in the second group for each study.
  * @param options See {@link MetaincOptions} and {@link MetaCommonOptions}.
+ * @category Meta-analysis
  */
-  incr?: number;
-}
-
 export function metainc(e1: readonly number[], t1: readonly number[], e2: readonly number[], t2: readonly number[], options: MetaincOptions = {}): MetaResult {
   checkOptions(options, METAINC_KEYS, "metainc"); // generated: option-keys.mjs
   e1 = naNumbers(e1); // generated: na-normalize.mjs
