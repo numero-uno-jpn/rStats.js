@@ -111,6 +111,10 @@ export interface MetaSubgroupResult {
  * estimates stay those of `overall`.
  * Not an R function. R: the `subgroup` argument of meta's functions.
  *
+ * @param overall Overall meta-analysis result.
+ * @param subgroup Subgroup label for each study in `overall`.
+ * @param refit Callback that refits the same meta-analysis using the supplied zero-based study-row indices.
+ * @param options Common meta-analysis settings; `tauCommon` requests a common between-study variance across subgroups.
  * @category Meta-analysis
  */
 export function metaSubgroup(overall: MetaResult, subgroup: readonly (string | number)[], refit: (rows: number[]) => MetaResult, options: MetaCommonOptions & { tauCommon?: boolean } = {}): MetaSubgroupResult {
@@ -289,6 +293,8 @@ function metabiasTest(m: MetaResult, options: Parameters<typeof metabias>[1] & o
  * model fitting." in `warnings`; an infinite moderator is an error, as in R.
  * Equivalent to `meta::metareg()` in R.
  *
+ * @param m Meta-analysis result whose study effects are regressed on moderators.
+ * @param mods Moderator matrix with one row per study in `m`.
  * @category Meta-analysis
  */
 export function metareg(m: MetaResult, mods: readonly (readonly number[])[]): RmaResult {
@@ -378,6 +384,8 @@ function sequenceOf(m: MetaResult, subsets: number[][], pooled: "common" | "rand
  * 1.34.0 every step was pooled by the inverse variance).
  * Equivalent to `meta::metainf()` in R.
  *
+ * @param m Meta-analysis result to analyze by leaving out one study at a time.
+ * @param options Common meta-analysis settings and the pooled estimate (`common` or `random`) to report at each step.
  * @category Meta-analysis
  */
 export function metainf(m: MetaResult, options: MetaCommonOptions & { pooled?: "common" | "random" } = {}): MetaInfluenceResult {
@@ -395,6 +403,8 @@ export function metainf(m: MetaResult, options: MetaCommonOptions & { pooled?: "
  * refitted on the studies of the step (before 1.34.0 every step was pooled by the inverse variance).
  * Equivalent to `meta::metacum()` in R.
  *
+ * @param m Meta-analysis result to analyze cumulatively in study order.
+ * @param options Common meta-analysis settings and the pooled estimate (`common` or `random`) to report at each step.
  * @category Meta-analysis
  */
 export function metacum(m: MetaResult, options: MetaCommonOptions & { pooled?: "common" | "random" } = {}): MetaInfluenceResult {
@@ -410,6 +420,7 @@ export function metacum(m: MetaResult, options: MetaCommonOptions & { pooled?: "
  * y = its influence on the common estimate, (TE.common - TE.common without it)^2 / seTE.common without it^2.
  * Equivalent to `meta::baujat()` in R.
  *
+ * @param m Meta-analysis result for which study-level heterogeneity and influence coordinates are computed.
  * @category Meta-analysis
  */
 export function baujat(m: MetaResult): {
@@ -480,6 +491,8 @@ export interface TrimfillResult {
  *
  * @throws RangeError with fewer than three studies with weight (R warns "Minimal number of three studies for
  *   trim-and-fill method" and returns NULL; before 1.34.0 rStats.js gave a result for two studies).
+ * @param m Meta-analysis result to assess and adjust for funnel-plot asymmetry.
+ * @param options Common meta-analysis settings plus the side to fill and maximum iteration count.
  * @category Meta-analysis
  */
 export function trimfill(m: MetaResult, options: MetaCommonOptions & { side?: "left" | "right"; maxiter?: number } = {}): TrimfillResult {

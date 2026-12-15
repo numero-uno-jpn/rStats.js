@@ -1428,3 +1428,11 @@ main への統合、merge、PR 作成は行わない。
 - Added response / group inputs to DSCF all-pairs, Games–Howell, and Tukey tests, and option help to Dunnett simultaneous inference.
 - Documented the input contract of pairwise Wilcoxon tests, selection-design calculations, and repeated-measures ANOVA / correlation power calculations.
 - No test statistic, p-value adjustment, confidence interval, power equation, or randomization method changed.
+
+
+## 2026-12-15 — meta-analysis diagnostics and subgroup help
+
+- Added parameter descriptions to the generalized-Q weighted chi-squared CDF and generalized-Q confidence-interval helpers.
+- Documented subgroup analysis, meta-regression, leave-one-out and cumulative meta-analysis, Baujat plot coordinates, and trim-and-fill inputs.
+- Callback semantics for subgroup refitting are explicit: the callback receives zero-based study-row indices and returns the refitted meta-analysis result.
+- No heterogeneity statistic, estimator, pooling method, or trim-and-fill iteration changed.
