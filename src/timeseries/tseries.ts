@@ -92,14 +92,7 @@ const finite = (x: readonly number[], what: string): number[] => {
   return y;
 };
 
-/**
- * The augmented Dickey-Fuller test (tseries' `adf.test()`): Delta y_t on 1, t, y_{t-1} and k lagged differences
- * (default k = trunc((n - 1)^(1/3))), the t value of y_{t-1}; p from Fuller's tau_tau table at n - 1 (clamped to
- * [0.01, 0.99]); "explosive" gives 1 - p.
- * Equivalent to `tseries::adf.test()` in R.
- *
- * @category Time series
- */
+
 /** Options of {@link adfTest}. */
 interface AdfTestOptions {
   /** Alternative hypothesis: stationary (default) or explosive. */
@@ -128,6 +121,16 @@ interface PpTestOptions {
   lshort?: boolean;
 }
 
+/**
+ * The augmented Dickey-Fuller test (tseries' `adf.test()`): Delta y_t on 1, t, y_{t-1} and k lagged differences
+ * (default k = trunc((n - 1)^(1/3))), the t value of y_{t-1}; p from Fuller's tau_tau table at n - 1 (clamped to
+ * [0.01, 0.99]); "explosive" gives 1 - p.
+ * Equivalent to `tseries::adf.test()` in R.
+ *
+ * @param x Numeric observations of the time series.
+ * @param options See {@link AdfTestOptions}.
+ * @category Time series
+ */
 export function adfTest(x: readonly number[], options: AdfTestOptions = {}): TseriesTest {
   checkOptions(options, ADF_TEST_KEYS, "adfTest"); // generated: option-keys.mjs
   x = naNumbers(x); // generated: na-normalize.mjs
