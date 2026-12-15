@@ -863,24 +863,26 @@ export function tsoutliers(x: readonly number[], options: { frequency?: number; 
   return { index, replacements: index.map((i) => filled[i]!) };
 }
 
-/**
- * The series with missing values interpolated and outliers replaced (forecast's `tsclean()`).
- * Equivalent to `forecast::tsclean()` in R.
- *
- * @category Time series
- */
+
 /** Options of {@link tsclean}. */
 interface TscleanOptions {
   /** Seasonal period used for outlier detection and interpolation. Default 1. */
   frequency?: number;
   /** Interpolate remaining missing values after replacing outliers. Default true. */
   replaceMissing?: boolean;
-  /** Number of outlier-detection iterations. * @param x Numeric time series to clean.
- * @param options See {@link TscleanOptions}.
+  /** Number of outlier-detection iterations.
  */
   iterate?: number;
 }
 
+/**
+ * The series with missing values interpolated and outliers replaced (forecast's `tsclean()`).
+ * Equivalent to `forecast::tsclean()` in R.
+ *
+ * @param x Numeric time series to clean.
+ * @param options See {@link TscleanOptions}.
+ * @category Time series
+ */
 export function tsclean(x: readonly number[], options: TscleanOptions = {}): number[] {
   checkOptions(options, TSCLEAN_KEYS, "tsclean"); // generated: option-keys.mjs
   x = naNumbers(x); // generated: na-normalize.mjs
