@@ -412,7 +412,9 @@
                 "enum": [
                   "condition-not-converted",
                   "choice-not-accepted",
-                  "condition-never-applies"
+                  "condition-never-applies",
+                  "default-not-in-type",
+                  "hint-widget-not-in-type"
                 ]
               },
               "condition": {
@@ -423,6 +425,17 @@
               },
               "values": {
                 "type": "array"
+              },
+              "source": {
+                "enum": [
+                  "typescript-static",
+                  "contract",
+                  "typescript-doc"
+                ]
+              },
+              "value": {},
+              "widget": {
+                "type": "string"
               }
             },
             "additionalProperties": false
