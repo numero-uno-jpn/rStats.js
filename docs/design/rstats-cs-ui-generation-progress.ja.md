@@ -1524,3 +1524,12 @@ main への統合、merge、PR 作成は行わない。
 
 
 - Run 797 showed that the exact `data-path` wrapper plus child-tag selector still did not match the generated NLS formula control. The test now identifies the unique `.rstats-ui-field` wrappers by their rendered label text, then targets the contained input/textarea. It also asserts each field is unique and prints all rendered labels on failure, avoiding further assumptions about widget element type or path spelling.
+
+
+## 2026-12-15 — NLS typed result workflow verified
+
+- Workflow run 798 passed end-to-end: TypeScript check, UI runtime/package wiring, localization validation, metadata extraction/definition checks, npm package/prepack verification, generated example build, Chromium installation, and browser acceptance.
+- Browser assertions passed for LMM and GLMM multi-fit selection and finite likelihood-ratio results; NLS single-fit `nlsSummary` model-result selection; NLS multi-fit minimum-selection validation and acceptance; finite nested-model F statistic; and zero uncaught browser errors.
+- The NLS test now targets generated field wrappers by visible label, avoiding assumptions about input element type or control path. The NLS sample includes both single-fit and multi-fit model-result consumers.
+- The generated UI metadata and gap report artifact was uploaded as `rstats-cs-ui-api-metadata` (run 798, artifact ID `16841430056`).
+- Next refinement: use the numeric-record adapter for NLS start values (rather than the generic JSON-record adapter), then expand actual-invocation coverage for matrix and remaining record adapters. No merge to `main` or PR was performed.

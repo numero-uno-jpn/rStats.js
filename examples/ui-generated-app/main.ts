@@ -4,7 +4,7 @@ import { princomp, princompPredict, varimax, type PrincompResult } from "@numero
 import { glmer, glmerAnova, lmer, lmerAnova } from "@numero-uno-jpn/rstats/mixed";
 import { nls, nlsAnova, nlsSummary } from "@numero-uno-jpn/rstats/regression";
 import { createModelResultRegistry, EMMEANS_CONSUMER_MODEL_KINDS, LMER_COMPARISON_MODEL_KINDS, GLMER_COMPARISON_MODEL_KINDS, NLS_COMPARISON_MODEL_KINDS, NLS_CONSUMER_MODEL_KINDS, modelResultKindsFromTypeText } from "./model-registry.js";
-import { jsonRecordAdapter } from "./record-adapters.js";
+import { jsonRecordAdapter, numericRecordAdapter } from "./record-adapters.js";
 import { createModelResultMultiPickerAdapter } from "./model-multi-adapter.js";
 import { createAnalysisMatrixAdapters, matrixInputAdapter } from "./matrix-adapters.js";
 import { emmeans, emmSummary } from "@numero-uno-jpn/rstats/emmeans";
@@ -425,7 +425,7 @@ async function main(): Promise<void> {
     "data-frame-picker": createValuePickerAdapter([{
       id: "nls-demo", label: "Nested nonlinear-regression example", value: nlsData,
     }], "非線形回帰用データを選択"),
-    "record-input": jsonRecordAdapter,
+    "record-input": numericRecordAdapter(),
   };
   const nlsFitsAdapter = createModelResultMultiPickerAdapter(
     () => nlsModels.list(NLS_COMPARISON_MODEL_KINDS),
