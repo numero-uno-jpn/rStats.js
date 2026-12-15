@@ -903,3 +903,11 @@ main への統合、merge、PR 作成は行わない。
 3. high-use analysis API の label / help を TSDoc・contract 根拠で補完する。fallback label を機械的に大量追加せず、意味が確定する項目だけを対象にする。
 4. 残る P1 model-result picker / adapter-required controls を consumer overload ごとに棚卸しし、汎用的すぎる kind allowlist を導入しない。
 5. main は変更せず、PR / merge もしない。
+
+
+## 2026-12-15 — mixed-model comparison parameter help
+
+- `lmerAnova` / `glmerAnova` の配列 overload は引数名が `fits` であり、既存 TSDoc の `@param fit` だけでは配列入力 control の help に対応しないため、`@param fits` を追加した。
+- 説明は公開契約に基づき、LMM の同一 data object / rows と nested model 条件、GLMM 比較の許容 fit 種別・同一 response / prior weights・nested 条件を明記。統計計算や既存 API の挙動は変更していない。
+- commits: `857c1c0` lmerAnova parameter help; `4bf7137` glmerAnova parameter help.
+- これらの commit に対する push workflow run は照会時点で返らず、metadata 再生成後の help coverage 件数は未確認。
