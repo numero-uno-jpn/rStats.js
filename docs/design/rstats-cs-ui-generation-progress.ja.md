@@ -1569,3 +1569,6 @@ main への統合、merge、PR 作成は行わない。
 
 
 - Workflow run 804 passed every non-browser stage but the emmeans browser assertion read the unchanged initial output placeholder after clicking the LMM emmeans button. The selected model picker value was not yet asserted and page errors were not included, so the cause is undetermined. The next test revision asserts the selected LMM result ID, waits for the output to change, and includes browser errors if the result is not JSON; the GLMM check uses the same output-change wait.
+
+
+- Run 806 still left the initial emmeans output unchanged after the click; the 5-second wait timed out before diagnostic state was emitted. The browser test now waits briefly and reports the selected model ID, specs control value, button disabled state, output text, and uncaught page errors. This will distinguish event wiring, model-picker state, and invocation exceptions on the next run.

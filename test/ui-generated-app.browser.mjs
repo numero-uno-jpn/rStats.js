@@ -53,11 +53,18 @@ try {
     throw new Error("emmeans picker did not retain the LMM result: " + selectedLmerModel);
   }
   await page.click("#run-emmeans");
-  await page.waitForFunction(() =>
-    (document.querySelector("#emmeans-result")?.textContent ?? "") !== "先に混合モデルを推定してください。",
-    { timeout: 5000 },
-  );
+  await page.waitForTimeout(250);
   const lmerEmmeansText = await page.locator("#emmeans-result").textContent() ?? "";
+  if (lmerEmmeansText === "先に混合モデルを推定してください。") {
+    const emmeansState = await page.evaluate(() => ({
+      selectedModel: document.querySelector('#emmeans-settings [data-path="object"] select')?.value,
+      specs: document.querySelector('#emmeans-settings [data-path="specs"] input, #emmeans-settings [data-path="specs"] textarea, #emmeans-settings [data-path="specs"] select')?.value,
+      buttonDisabled: document.querySelector("#run-emmeans")?.disabled,
+      output: document.querySelector("#emmeans-result")?.textContent,
+    }));
+    throw new Error("LMM emmeans click left the initial output unchanged: " +
+      JSON.stringify(emmeansState) + "; browser errors=" + pageErrors.join(" | "));
+  }
   let lmerEmmeans;
   try {
     lmerEmmeans = JSON.parse(lmerEmmeansText);
@@ -97,11 +104,18 @@ try {
   }
   await emmeansPicker.selectOption("glmer-full-1");
   await page.click("#run-emmeans");
-  await page.waitForFunction(() =>
-    (document.querySelector("#emmeans-result")?.textContent ?? "") !== "先に混合モデルを推定してください。",
-    { timeout: 5000 },
-  );
+  await page.waitForTimeout(250);
   const glmerEmmeansText = await page.locator("#emmeans-result").textContent() ?? "";
+  if (glmerEmmeansText === "先に混合モデルを推定してください。") {
+    const emmeansState = await page.evaluate(() => ({
+      selectedModel: document.querySelector('#emmeans-settings [data-path="object"] select')?.value,
+      specs: document.querySelector('#emmeans-settings [data-path="specs"] input, #emmeans-settings [data-path="specs"] textarea, #emmeans-settings [data-path="specs"] select')?.value,
+      buttonDisabled: document.querySelector("#run-emmeans")?.disabled,
+      output: document.querySelector("#emmeans-result")?.textContent,
+    }));
+    throw new Error("GLMM emmeans click left the initial output unchanged: " +
+      JSON.stringify(emmeansState) + "; browser errors=" + pageErrors.join(" | "));
+  }
   let glmerEmmeans;
   try {
     glmerEmmeans = JSON.parse(glmerEmmeansText);
