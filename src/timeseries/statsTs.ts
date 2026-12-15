@@ -26,15 +26,30 @@ const ARIMA0_KEYS = ["order", "seasonal", "frequency", "includeMean", "delta"] a
 // ---------------------------------------------------------------------------------------------------------------
 // filter
 
+/** Options for linear filtering of a time series. */
+interface TsFilterOptions {
+  /** Filtering method: finite convolution or recursive filtering. */
+  method?: "convolution" | "recursive";
+  /** For convolution, 1 is one-sided and 2 is centered. */
+  sides?: 1 | 2;
+  /** Whether convolution wraps values around the ends of the series. */
+  circular?: boolean;
+  /** Initial past outputs for recursive filtering, most recent value first. */
+  init?: readonly number[];
+}
+
 /**
  * Linear filtering of a series (stats' `filter()`): convolution, y_i = sum_j f_j x_{i + o - (j - 1)} with o = 0 for
  * `sides: 1` and floor(p / 2) for `sides: 2` (NaN where an index falls outside, or wrapped with `circular`), or
  * recursive, y_i = x_i + sum_j f_j y_{i - j} with `init` (the most recent value first, as R).
  * Equivalent to R's `filter()`.
  *
+ * @param x Input time-series observations.
+ * @param f Filter coefficients, applied in the order described by the selected filtering method.
+ * @param options Convolution or recursive method, one-sided/centered alignment, circular boundaries, and recursive initial values.
  * @category Time series
  */
-export function tsFilter(x: readonly number[], f: readonly number[], options: { method?: "convolution" | "recursive"; sides?: 1 | 2; circular?: boolean; init?: readonly number[] } = {}): number[] {
+export function tsFilter(x: readonly number[], f: readonly number[], options: TsFilterOptions = {}): number[] {
   checkOptions(options, TS_FILTER_KEYS, "tsFilter"); // generated: option-keys.mjs
   x = naNumbers(x); // generated: na-normalize.mjs
   f = naNumbers(f); // generated: na-normalize.mjs
