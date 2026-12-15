@@ -29,6 +29,10 @@ SciPy (`scipy.stats`、`scipy.special`、`scipy.linalg`) は移植元のコー�
 
 ## 現状
 
+1.44.7: デバッグの版 (新しい関数はない)。ROC 曲線の Obuchowski の分散を論文の式 4 に戻した (pROC と同じ。標本サイズを
+保守的にするため A-B の共分散の項を意図して外す。報告 R005 と論文の確認の後、1.28.0 の Choice 16 を取り下げ)。
+experiments/r005-obuchowski-paper.md。
+
 1.44.6: デバッグの版 (新しい関数はない)。位置で与えた数の NaN (R の NA): 数の位置の引数すべてに NaN を与えて点検 (省略できる
 12 個、122 関数の 293 呼び出し)。ma の order、powerFree1wayTest の n、kpssStatistic の lag、kmeans の centers を修正。
 experiments/posnan1446-log.md。

@@ -5,8 +5,6 @@
 import { describe, expect, it } from "vitest";
 import { auc, ciAuc, coords, covRoc, powerRocTest, roc, varRoc, type RocResult } from "../src/entries/tests.js";
 import { runif, setSeed } from "../src/entries/distributions.js";
-import { binormalFg, binormalFit, obuchowskiV } from "../src/htest/rocVar.js";
-import { pnorm, qnorm } from "../src/entries/distributions.js";
 import { camelOptions, checkFuzz, nums, type FuzzCall, type FuzzCase, type KnownFuzz } from "./helpers/fuzz.js";
 import type { Fields } from "./helpers/degenerate.js";
 
@@ -78,7 +76,7 @@ const CALLS: Record<string, FuzzCall> = {
       const { value: v, next } = seeded(i.seed, () => varRoc(curveOf(i), { ...rest, ...spec }));
       return { value: v.value, next, warnings: v.warnings };
     },
-    // (covSelf: pROC's Obuchowski cov(r, r), recorded for the known difference D0890 below)
+    // (covSelf: pROC's Obuchowski cov(r, r), recorded for 1.28.0's known difference D0890; not compared)
     options: { skip: ["covSelf"] },
   },
   "cov.roc": {
@@ -132,63 +130,6 @@ const hasNa = (v: unknown): boolean => nums(v).some(Number.isNaN);
 const powerForm = (c: FuzzCase): string => (c.input.predictor2 !== undefined ? "roc2" : c.input.predictor1 !== undefined ? "roc1" : "A1" in c.opts ? "list" : "number");
 const VALID_FOCUS = ["specificity", "sensitivity", "sp", "se", "s"];
 
-/**
- * pROC's power without the A-B term of Obuchowski's variance (D0890): the per-case variances under the null and the
- * alternative, solved as rStats.js solves (src/htest/rocVar.ts), for the case's target
- */
-function powerNoTerm(o: Opts, V0: number, VA: number, delta: number, ncases: number): { ncases?: number; sig?: number; power?: number } {
-  const twoSided = o.alternative !== "one.sided";
-  const zOf = (a: number): number => qnorm(twoSided ? a / 2 : a, { lowerTail: false }) as number;
-  const sig = o.sigLevel ?? 0.05;
-  const d = Math.abs(delta);
-  if (o.power === undefined || o.power === null) return { power: pnorm((Math.sqrt(ncases) * d - zOf(sig) * Math.sqrt(V0)) / Math.sqrt(VA)) as number };
-  if (!(ncases > 0)) return { ncases: ((zOf(sig) * Math.sqrt(V0) + (qnorm(o.power) as number) * Math.sqrt(VA)) / d) ** 2 };
-  const z = (Math.sqrt(ncases) * d - (qnorm(o.power) as number) * Math.sqrt(VA)) / Math.sqrt(V0);
-  return { sig: (twoSided ? 2 : 1) * (pnorm(-z) as number) };
-}
-const matchesR = (c: FuzzCase, v: { ncases?: number; sig?: number; power?: number }): boolean =>
-  (v.power === undefined || close(v.power, rv(c, "power"), 1e-7)) && (v.ncases === undefined || close(v.ncases, rv(c, "ncases"), 1e-7)) &&
-  (v.sig === undefined || close(v.sig, rv(c, "sig.level"), 1e-7));
-/** Obuchowski's A-B term f g A B of a curve's binormal fit (per case), on the partial area of the options */
-function abTerm(r: RocResult, o: Opts): number {
-  const { A, B } = binormalFit(r);
-  const pa = o.partialAuc === undefined ? undefined : nums(o.partialAuc);
-  const fg = pa === undefined ? binormalFg(A, B) : binormalFg(A, B, Math.min(...pa), Math.max(...pa));
-  return fg.f * fg.g * A * B;
-}
-/** D0890 for a list of binormal parameters: R's value is the formula without the term */
-function listWithoutTerm(c: FuzzCase): boolean {
-  const o = camelOptions(c.opts) as Opts;
-  const kappa = o.kappa ?? 1;
-  let ncases = o.ncases ?? NaN;
-  let ncontrols = o.ncontrols ?? NaN;
-  if (!Number.isNaN(ncases) && Number.isNaN(ncontrols)) ncontrols = kappa * ncases;
-  else if (Number.isNaN(ncases) && !Number.isNaN(ncontrols)) ncases = ncontrols / kappa;
-  const R = Number.isNaN(ncases) ? kappa : ncontrols / ncases;
-  const fg1 = binormalFg(o.A1, o.B1, o.FPR12 ?? 0, o.FPR11 ?? 1);
-  const fg2 = binormalFg(o.A2, o.B2, o.FPR22 ?? 0, o.FPR21 ?? 1);
-  const V1 = obuchowskiV(o.A1, o.B1, R, fg1) - fg1.f * fg1.g * o.A1 * o.B1;
-  const V2 = obuchowskiV(o.A2, o.B2, R, fg2) - fg2.f * fg2.g * o.A2 * o.B2;
-  const { A1, B1, A2, B2, rn, ra } = o;
-  const C = fg1.f * fg2.f * (ra + (rn * B1 * B2) / R + (ra * ra * A1 * A2) / 2) + fg1.g * fg2.g * ((B1 * B2 * (ra * ra + (rn * rn) / R)) / 2) +
-    fg1.f * fg2.g * ((ra * ra * A1 * B2) / 2) + fg2.f * fg1.g * ((ra * ra * A2 * B1) / 2);
-  return matchesR(c, powerNoTerm(o, 2 * V1 - 2 * C, V1 + V2 - 2 * C, o.delta, ncases));
-}
-/** D0890 for two curves with method obuchowski: R's value from variances without the term (covRoc is pROC's cov) */
-function curvesWithoutTerm(c: FuzzCase): boolean {
-  const o = camelOptions(c.opts) as Opts;
-  const { spec, rest } = aucOptions(o);
-  const y = nums(c.input.response);
-  const r1 = roc(y, nums(c.input.predictor1));
-  const r2 = roc(y, nums(c.input.predictor2));
-  const vo = { ...spec, method: "obuchowski" };
-  const m = r1.cases.length;
-  const v1 = varRoc(r1, vo).value - abTerm(r1, spec) / m;
-  const v2 = varRoc(r2, vo).value - abTerm(r2, spec) / m;
-  const cv = covRoc(r1, r2, vo).value;
-  const a = (r: RocResult): number => (spec.partialAuc === undefined ? r.auc : auc(r, spec).auc);
-  return matchesR(c, powerNoTerm({ ...rest, kappa: undefined }, m * (2 * v1 - 2 * cv), m * (v1 + v2 - 2 * cv), a(r1) - a(r2), o.power == null ? m : (o.sigLevel === null ? m : NaN)));
-}
 /** NEW-Croc-1: pROC's power of two curves with the bootstrap draws one bootstrap only (its next uniform is that after var of the first curve) */
 function oneBootstrapDrawn(c: FuzzCase): boolean {
   const o = camelOptions(c.opts) as Opts;
@@ -227,13 +168,11 @@ const KNOWN: KnownFuzz[] = [
   {
     fn: "var.roc",
     when: (c) => {
-      if (c.opts.method !== "obuchowski" || c.r.error !== undefined) return false;
-      const o = camelOptions(c.opts) as Opts;
-      const { spec } = aucOptions(o);
-      const r = curveOf(c.input);
-      return close(rv(c, "value"), varRoc(r, { ...spec, correct: false, method: "obuchowski" }).value - abTerm(r, spec) / r.cases.length, 1e-9);
+      if (c.opts.method !== "obuchowski" || c.opts["partial.auc.correct"] !== true || c.r.error !== undefined) return false;
+      const { spec } = aucOptions(camelOptions(c.opts) as Opts);
+      return close(rv(c, "value"), varRoc(curveOf(c.input), { ...spec, correct: false, method: "obuchowski" }).value, 1e-9);
     },
-    reason: "D0890: Obuchowski's variance includes the A-B covariance term f g A B (pROC's var leaves it out; R's value is rStats.js's without the term, uncorrected)",
+    reason: "D0890: Obuchowski's variance of a corrected partial AUC is scaled by the correction (pROC returns the uncorrected one; R's value is rStats.js's uncorrected)",
   },
   {
     fn: "cov.roc",
@@ -244,16 +183,6 @@ const KNOWN: KnownFuzz[] = [
     fn: "cov.roc",
     when: (c) => c.opts.method === undefined && c.opts["partial.auc"] === undefined && (() => { const y = nums(c.input.response); return roc(y, nums(c.input.predictor1)).direction !== roc(y, nums(c.input.predictor2)).direction; })(),
     reason: "D0501: pROC switches to the bootstrap silently for curves of different directions (case 390: NA with boot.n = 0, experiments/check1351-p3u-covna1.txt); rStats.js uses DeLong's covariance unless method is given",
-  },
-  {
-    fn: "power.roc.test",
-    when: (c) => c.r.error === undefined && powerForm(c) === "list" && listWithoutTerm(c),
-    reason: "D0890: Obuchowski's variances of a list of binormal parameters include the A-B term (R's value is the formula without it)",
-  },
-  {
-    fn: "power.roc.test",
-    when: (c) => c.r.error === undefined && powerForm(c) === "roc2" && c.opts.method === "obuchowski" && curvesWithoutTerm(c),
-    reason: "D0890: Obuchowski's variances of the two curves include the A-B term (R's value is that from variances without it)",
   },
   {
     fn: "power.roc.test",

@@ -7,6 +7,26 @@ While the version is 0.x, a minor release (0.y.0) may contain breaking changes;
 they are listed under **Breaking** for each release. From 1.0.0 the project follows
 [Semantic Versioning](https://semver.org/).
 
+## 1.44.7 - 2026-12-15
+
+A debugging release: no new functions. Obuchowski's variance of a ROC curve (`varRoc` with `method: "obuchowski"`, and
+the two curves' variances of `powerRocTest` with Obuchowski's method, from roc objects and from parameter lists) is
+Obuchowski and McClish's (1997) equation 4 again, as pROC's `var`: it leaves out the covariance term 2 f g Cov(A, B) of
+the delta method on purpose, to make planned sample sizes conservative (the paper's pp. 1532 and 1534; pROC documents
+it in its issue #168). From 1.28.0 to 1.44.6 rStats.js added the term, taking pROC's omission for an oversight (Choice
+16 of oracle/tests128-behaviour.md, the report R005); the paper was checked by an outside reader
+(experiments/r005-obuchowski-paper.md). The variances and powers now equal R's; `covRoc` is unchanged (equation 5 keeps
+the cross terms, as pROC). reliability/bugs.json OB1; D0890 rewritten without the term.
+
+### Changed results
+
+- **`varRoc(r, { method: "obuchowski" })`** is R's `var(r, method = "obuchowski")`: for a full AUC larger than before
+  (0.005466 instead of 0.004872 in 1.28.0's experiment 8, about 12 %), for a partial AUC sometimes smaller. It no
+  longer equals `covRoc(r, r, { method: "obuchowski" })`.
+- **`powerRocTest` with Obuchowski's variances** (a list of binormal parameters, or two curves with
+  `method: "obuchowski"`) gives R's power, sample size and level: for a full AUC a lower power and a larger sample size
+  than before (0.4304 instead of 0.5826 in experiment 9).
+
 ## 1.44.6 - 2026-12-15
 
 A debugging release: no new functions. A number given by position as `NaN` (R's `NA`) does not pass checkOptions,

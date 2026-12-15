@@ -29,9 +29,9 @@ function rel(a: number | readonly number[] | readonly (readonly number[])[], b: 
 const tri = (m: any): number[][] => ((m.v ?? m) as unknown[][]).map((r) => ([] as unknown[]).concat(r).map(num));
 
 
-// Obuchowski and McClish's binormal variances written out for the checks of Choice 16: pROC's variance leaves out the
-// A-B covariance term (term = false reproduces R's values from R's own binormal coefficients, the reading of
-// experiments 9 to 11); rStats.js's includes it (term = true), and equals its covariance of a curve with itself
+// Obuchowski and McClish's binormal variances written out for the checks: equation 4 leaves out the A-B covariance
+// term (term = false reproduces R's values from R's own binormal coefficients, the reading of experiments 9 to 11, and
+// rStats.js's from 1.44.7); term = true is the delta method's full variance (1.28.0 to 1.44.6, Choice 16, withdrawn)
 const qn = (p: number): number => qnorm(p);
 const binFg = (A: number, B: number, t1 = 0, t2 = 1): { f: number; g: number } => {
   const s2 = 1 + B * B, s = Math.sqrt(s2), e1 = Math.exp(-A * A / (2 * s2));
@@ -414,14 +414,15 @@ describe("pROC, the rest (experiments 7 to 11)", () => {
   });
   it("var and cov: DeLong, bootstrap, Obuchowski; unpaired", () => {
     expect(rel(varRoc(r1).value, E.varD)).toBeLessThan(1e-13);
-    // Obuchowski (Choice 16): R's values are the formula without the A-B term on R's binormal coefficients; rStats.js's
-    // the formula with it, equal to the covariance of the curve with itself (whose R value has the term)
+    // Obuchowski: Obuchowski and McClish's equation 4, without the A-B covariance term, as R (1.44.7; 1.28.0 to 1.44.6
+    // added the term, Choice 16, withdrawn: experiments/r005-obuchowski-paper.md); R's values are the formula without
+    // the term on R's binormal coefficients
     expect(rel(Vref(a1, b1, R0, binFg(a1, b1), false) / 25, E.varO)).toBeLessThan(1e-13);
     expect(rel(Vref(a2, b2, R0, binFg(a2, b2), false) / 25, E.varO2)).toBeLessThan(1e-13);
-    expect(rel(varRoc(r1, { method: "obuchowski" }).value, Vref(a1, b1, R0, binFg(a1, b1), true) / 25)).toBeLessThan(1e-13);
-    expect(rel(varRoc(r2, { method: "obuchowski" }).value, Vref(a2, b2, R0, binFg(a2, b2), true) / 25)).toBeLessThan(1e-13);
-    expect(rel(varRoc(r1, { method: "obuchowski" }).value, fx.roc2.covOself)).toBeLessThan(1e-13);
-    expect(rel(varRoc(r2, { method: "obuchowski" }).value, covRoc(r2, r2, { method: "obuchowski" }).value)).toBeLessThan(1e-14);
+    expect(rel(varRoc(r1, { method: "obuchowski" }).value, E.varO)).toBeLessThan(1e-13);
+    expect(rel(varRoc(r2, { method: "obuchowski" }).value, E.varO2)).toBeLessThan(1e-13);
+    // the variance leaves out the term the covariance keeps, so it is larger than the covariance of the curve with itself
+    expect(varRoc(r1, { method: "obuchowski" }).value).toBeGreaterThan(covRoc(r1, r1, { method: "obuchowski" }).value);
     setSeed(1);
     expect(rel(varRoc(r1, { method: "bootstrap", bootN: 300 }).value, E.varB)).toBeLessThan(1e-12);
     setSeed(1);
@@ -439,16 +440,15 @@ describe("pROC, the rest (experiments 7 to 11)", () => {
     // R's var is the same for the two directions (E.varOgt = E.varO); so is rStats.js's
     expect(E.varOgt).toBe(E.varO);
     expect(rel(varRoc(rg, { method: "obuchowski" }).value, varRoc(r1, { method: "obuchowski" }).value)).toBeLessThan(1e-14);
-    // the invariances of experiment 8 and the self-covariance (with the A-B term) of experiment 8
+    // the self-covariance of experiment 8 (with the A-B cross terms of equation 5, as R)
     expect(rel(covRoc(r1, r1, { method: "obuchowski" }).value, fx.roc2.covOself)).toBeLessThan(1e-13);
     // partial Obuchowski (experiment 11); corrected: scaled by the correction here (pROC: uncorrected)
     const R5 = fx.roc5;
     expect(rel(Vref(a1, b1, R0, binFg(a1, b1, 0.8, 1), false) / 25, R5.varO_sp)).toBeLessThan(1e-12);
-    expect(rel(varRoc(r1, { method: "obuchowski", partialAuc: [1, 0.8] }).value, Vref(a1, b1, R0, binFg(a1, b1, 0.8, 1), true) / 25)).toBeLessThan(1e-12);
-    expect(rel(varRoc(r1, { method: "obuchowski", partialAuc: [1, 0.8] }).value, covRoc(r1, r1, { method: "obuchowski", partialAuc: [1, 0.8] }).value)).toBeLessThan(1e-13);
+    expect(rel(varRoc(r1, { method: "obuchowski", partialAuc: [1, 0.8] }).value, R5.varO_sp)).toBeLessThan(1e-12);
     expect(rel(covRoc(r1, r2, { method: "obuchowski", partialAuc: [1, 0.8] }).value, R5.covO_sp)).toBeLessThan(1e-12);
     expect(rel(Vref(a1, b1, R0, binFg(a1, b1, 0.6, 0.9), false) / 25, R5.varO_sp2)).toBeLessThan(1e-12);
-    expect(rel(varRoc(r1, { method: "obuchowski", partialAuc: [0.9, 0.6] }).value, Vref(a1, b1, R0, binFg(a1, b1, 0.6, 0.9), true) / 25)).toBeLessThan(1e-12);
+    expect(rel(varRoc(r1, { method: "obuchowski", partialAuc: [0.9, 0.6] }).value, R5.varO_sp2)).toBeLessThan(1e-12);
     expect(rel(covRoc(r1, r2, { method: "obuchowski", partialAuc: [0.9, 0.6] }).value, R5.covO_sp2)).toBeLessThan(1e-12);
     const sc = (1 / (2 * (0.2 - 0.02))) ** 2;
     expect(R5.varO_spc).toBe(R5.varO_sp); // pROC: not scaled by the correction
@@ -504,26 +504,27 @@ describe("pROC, the rest (experiments 7 to 11)", () => {
     chk(powerRocTest(r1, { power: 0.9 }), P.p1rocN);
     chk(powerRocTest(r1, r2), P.p2roc, 1e-12);
     chk(powerRocTest(r1, r2, { power: 0.9 }), P.p2rocN, 1e-12);
-    // Obuchowski's variances (Choice 16): R's power from the variances without the term; here with it
+    // Obuchowski's variances (equation 4, without the A-B term, as R from 1.44.7): R's power from those variances
     const pRoc = (v1: number, v2: number, c: number): number => pnorm((Math.abs(r1.auc - r2.auc) - qnorm(0.975) * Math.sqrt(2 * v1 - 2 * c)) / Math.sqrt(v1 + v2 - 2 * c));
     const vNo = (A: number, B: number, t1 = 0, t2 = 1): number => Vref(A, B, R0, binFg(A, B, t1, t2), false) / 25;
     expect(rel(pRoc(vNo(a1, b1), vNo(a2, b2), E.covO), P.p2rocO.power, 1e-300)).toBeLessThan(1e-12);
     const vo = (r: typeof r1) => varRoc(r, { method: "obuchowski" }).value;
     expect(rel(powerRocTest(r1, r2, { method: "obuchowski" }).power, pRoc(vo(r1), vo(r2), covRoc(r1, r2, { method: "obuchowski" }).value), 1e-300)).toBeLessThan(1e-13);
+    expect(rel(powerRocTest(r1, r2, { method: "obuchowski" }).power, P.p2rocO.power, 1e-300)).toBeLessThan(1e-12);
     chk(powerRocTest(r1, r2, { power: 0.9, sigLevel: null }), P.p2rocSig, 1e-12);
     const pl = { A1: 1.2, B1: 1, A2: 0.8, B2: 1.1, rn: 0.3, ra: 0.4, delta: 0.1 };
-    // a list (Choice 16): R's powers are the formula without the term; rStats.js's with it
+    // a list: R's powers are the formula without the A-B term (equation 4), as rStats.js's from 1.44.7
     const pp1 = { ...pl, FPR11: 0.2, FPR12: 0, FPR21: 0.2, FPR22: 0 }, pp2 = { ...pl, FPR11: 0.3, FPR12: 0.1, FPR21: 0.4, FPR22: 0.05 };
     for (const [q, rv, one] of [[pl, P.p2power, false], [pl, P.p2one, true], [pp1, P.p2partial, false], [pp2, P.p2partial2, false]] as const) {
       expect(rel(listPower(q, 60, 50, false, one), rv.power, 1e-300)).toBeLessThan(1e-13);
-      expect(rel(powerRocTest(q, { ncontrols: 60, ncases: 50, alternative: one ? "one.sided" : "two.sided" }).power, listPower(q, 60, 50, true, one), 1e-300)).toBeLessThan(1e-13);
+      expect(rel(powerRocTest(q, { ncontrols: 60, ncases: 50, alternative: one ? "one.sided" : "two.sided" }).power, rv.power, 1e-300)).toBeLessThan(1e-13);
     }
     // the sample size and the level are the inverses of the power
     const n2 = powerRocTest(pl, { power: 0.8 });
     expect(n2.ncontrols).toBe(n2.ncases);
-    expect(listPower(pl, n2.ncases, n2.ncases, true)).toBeCloseTo(0.8, 12);
+    expect(listPower(pl, n2.ncases, n2.ncases, false)).toBeCloseTo(0.8, 12);
     const n3 = powerRocTest(pl, { power: 0.8, kappa: 0.5 });
-    expect(listPower(pl, n3.ncontrols, n3.ncases, true)).toBeCloseTo(0.8, 12);
+    expect(listPower(pl, n3.ncontrols, n3.ncases, false)).toBeCloseTo(0.8, 12);
     const sg = powerRocTest(pl, { ncontrols: 60, ncases: 50, sigLevel: null, power: 0.8 });
     expect(powerRocTest(pl, { ncontrols: 60, ncases: 50, sigLevel: sg.sigLevel }).power).toBeCloseTo(0.8, 12);
     const R5 = fx.roc5;
@@ -542,6 +543,7 @@ describe("pROC, the rest (experiments 7 to 11)", () => {
       expect(rel(pr(vNo(a1, b1, lim[0], lim[1]), vNo(a2, b2, lim[0], lim[1]), cv), rv.power, 1e-300)).toBeLessThan(1e-11);
       const o = { method: "obuchowski", partialAuc: [lim[1], lim[0]] } as const;
       expect(rel(powerRocTest(r1, r2, o).power, pr(varRoc(r1, o).value, varRoc(r2, o).value, covRoc(r1, r2, o).value), 1e-300)).toBeLessThan(1e-13);
+      expect(rel(powerRocTest(r1, r2, o).power, rv.power, 1e-300)).toBeLessThan(1e-11);
     }
     expect(powerRocTest({ ...pl, delta: -0.1 }, { ncontrols: 60, ncases: 50 }).power).toBe(powerRocTest(pl, { ncontrols: 60, ncases: 50 }).power);
     expect(R5.p2neg.power).toBe(P.p2power.power);

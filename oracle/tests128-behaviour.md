@@ -124,6 +124,10 @@ All sixteen confirmed by the user on 2026-11-30, one by one: 1 to 15 as recommen
     looks like an omission; the paper was not at hand to confirm its equation. Implemented as R (every value matches
     R to 1e−15). Alternative: include the term (var then equals cov(r, r), about 10 % below R's values, and the powers
     change). The user's rule "do not imitate R's errors" may favour the alternative: to be decided, with the paper.
+    **Withdrawn in 1.44.7 (2026-12-15, the user's decision):** the paper's equation 4 leaves out the term on purpose,
+    so that planned sample sizes are conservative (pp. 1532 and 1534; also for partial areas), and pROC documents
+    it (its issue #168); checked in the paper by the outside reader (experiments/r005-obuchowski-paper.md). rStats.js
+    is as R again.
     **Decision (the user, 2026-11-30): include the term.** rStats.js's Obuchowski variance is f² V(A) + g² V(B) +
     2 f g Cov(A, B) with Cov(A, B) = A B/2 per case: it equals covRoc of the curve with itself (pROC's cov(r, r), which
     has the cross terms), and the variances of powerRocTest (lists and roc objects with method "obuchowski") use it.

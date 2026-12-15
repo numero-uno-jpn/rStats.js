@@ -5545,9 +5545,9 @@
     "ja": "{@link VarRocOptions} を参照してください。"
   },
   "varRoc#summary": {
-    "hash": "68525d8053af",
-    "en": "The variance of the (partial) area under a ROC curve. Equivalent to `pROC::var()` in R. For a `roc` object it\nis DeLong's (the default for a full AUC), the bootstrap's (the default for a partial AUC; R's random stream with\n`setSeed`) or Obuchowski's binormal variance (pROC's binormal fit, with the delta method's full variance including\nthe A-B covariance term, which pROC leaves out: it equals {@link covRoc} of the curve with itself, and is about 10 %\nbelow pROC's; partial areas on the specificity axis only). For a corrected partial AUC Obuchowski's variance is\nscaled by the correction (pROC returns the uncorrected one).",
-    "ja": "ROC 曲線の下の (部分) 面積の分散です。R の `pROC::var()` と同等です。`roc` オブジェクトの場合は、DeLong の方法 (全体の AUC の既定)、ブートストラップの方法 (部分 AUC の既定。`setSeed` の後は R の乱数列に従います)、または Obuchowski の二正規分散です (pROC の二正規の当てはめを使い、デルタ法の完全な分散として A-B の共分散の項を含めます。pROC はこの項を落としています。この分散は曲線自身との {@link covRoc} と等しく、pROC の値より約 10 % 小さくなります。部分面積は特異度の軸のみです)。補正した部分 AUC の場合、Obuchowski の分散は補正により尺度が変わります (pROC は補正なしの値を返します)。"
+    "hash": "5efe279a4e1c",
+    "en": "The variance of the (partial) area under a ROC curve. Equivalent to `pROC::var()` in R. For a `roc` object it\nis DeLong's (the default for a full AUC), the bootstrap's (the default for a partial AUC; R's random stream with\n`setSeed`) or Obuchowski's binormal variance (pROC's binormal fit and Obuchowski and McClish's equation 4, which\nleaves out the covariance of A and B to make planned sample sizes conservative, as pROC does; so it differs\nfrom {@link covRoc} of the curve with itself, larger for a full AUC, and for a partial AUC sometimes smaller;\nmeant for sample size and power; partial areas on the specificity axis only). For a corrected partial AUC\nObuchowski's variance is\nscaled by the correction (pROC returns the uncorrected one).",
+    "ja": "ROC 曲線の下の (部分) 面積の分散です。R の `pROC::var()` と同等です。`roc` オブジェクトの場合は、DeLong の方法 (全体の AUC の既定)、ブートストラップの方法 (部分 AUC の既定。`setSeed` の後は R の乱数列に従います)、または Obuchowski の二正規分散です (pROC の二正規の当てはめと、Obuchowski と McClish の式 4 を使います。式 4 は、計画する標本サイズを保守的にするため A と B の共分散を外しています。pROC と同じです。そのため曲線自身との {@link covRoc} とは違い、全体の AUC では大きく、部分 AUC では小さくなることもあります。標本サイズと検出力のためのものです。部分面積は特異度の軸のみです)。補正した部分 AUC の場合、Obuchowski の分散は補正により尺度が変わります (pROC は補正なしの値を返します)。"
   },
   "varTest(0)#@example": {
     "hash": "7ffa69c495d9",

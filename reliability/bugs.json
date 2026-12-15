@@ -1570,6 +1570,16 @@
    "area": "multivariate",
    "en": "kmeans with centers NaN (R's NA) stopped with the message of an inner function's option (sampleInt's size); now an error naming centers",
    "ja": "kmeans の centers が NaN (R の NA) のとき内部の関数の選択肢 (sampleInt の size) の文で止まった。今は centers を名指すエラー"
+  },
+  {
+   "id": "OB1",
+   "since": "1.28.0",
+   "fixed": "1.44.7",
+   "severity": "medium",
+   "foundBy": "user",
+   "area": "tests",
+   "en": "varRoc's Obuchowski variance and powerRocTest's Obuchowski variances added the A-B covariance term that Obuchowski and McClish's equation 4 leaves out on purpose (for conservative sample sizes), so they differed from the paper and pROC (powers too high, sample sizes too small for a full AUC); now equation 4, as R",
+   "ja": "varRoc の Obuchowski の分散と powerRocTest の Obuchowski の分散が、Obuchowski と McClish の式 4 が (保守的な標本サイズのため) 意図して外す A-B の共分散の項を入れていて、論文と pROC と違った (全体の AUC で検出力が高すぎ、標本サイズが小さすぎた)。今は式 4 で R と同じ"
   }
  ]
 }

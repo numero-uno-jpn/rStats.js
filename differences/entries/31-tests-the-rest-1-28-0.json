@@ -282,8 +282,8 @@
       },
       "version": "1.28.0",
       "text": {
-        "en": "- **pROC**: the partial AUC's bootstrap uses McClish's correction as a linear map of every replicate (as R), and\n  ciAuc's `median` is pROC's middle value (the median of the replicates; `estimate` stays the curve's AUC).\n  **Obuchowski's variance includes the A-B covariance term** (the delta method's f² V(A) + g² V(B) + 2 f g Cov(A, B)\n  with pROC's binormal fit lm(qnorm(sp) ~ qnorm(se))). pROC's var leaves the term out while its cov keeps the cross\n  terms, so that pROC's cov(r, r) ≠ var(r); rStats.js's varRoc equals covRoc of the curve with itself (pROC's cov(r, r))\n  and is about 10 % below pROC's var (0.004872 against 0.005466 in experiment 8); the powers of powerRocTest with\n  Obuchowski's variances (parameter lists, `method: \"obuchowski\"`) change accordingly (0.5826 against pROC's 0.4304 in\n  experiment 9). For a corrected partial AUC Obuchowski's variance is scaled by the correction (pROC returns the\n  uncorrected one). powerRocTest of partial curves uses the bootstrap by default, as pROC's help says (pROC stops with\n  \"DeLong method is not supported for partial AUC\"); its AUC is solved to full precision (R's uniroot: about 1e−4); a\n  significance level outside (0, 1) and a negative variance of the difference are errors (R: 1.68, NaN); a perfect\n  curve (a variance of 0 under the alternative) is an error since 1.34.0 (D0992).",
-        "ja": "- **pROC**: 部分 AUC のブートストラップは、各反復に McClish の補正を線形の写像として当てます (R と同じ)。ciAuc の `median`\n  は pROC の中央の値 (反復の中央値) です (`estimate` は曲線の AUC のまま)。**Obuchowski の分散には A-B の共分散の項を\n  入れます** (pROC の二正規の当てはめ lm(qnorm(sp) ~ qnorm(se)) でのデルタ法の f² V(A) + g² V(B) + 2 f g Cov(A, B))。pROC の var\n  はこの項を落とし、cov は交差項を含むので、pROC では cov(r, r) ≠ var(r) です。rStats.js の varRoc は曲線自身との covRoc\n  (pROC の cov(r, r)) と等しく、pROC の var より約 10 % 小さくなります (実験 8 で 0.004872 と 0.005466)。Obuchowski の分散を\n  使う powerRocTest (パラメータのリスト、`method: \"obuchowski\"`) の検出力もそれに応じて変わります (実験 9 で pROC の 0.4304\n  に対して 0.5826)。補正した部分 AUC の Obuchowski の分散は補正の分だけ尺度を変えます (pROC は補正前の\n  値を返します)。部分 AUC の powerRocTest は、pROC のヘルプの記述どおり既定でブートストラップを使います (pROC は \"DeLong\n  method is not supported for partial AUC\" で止まる)。AUC は完全な精度まで解きます (R の uniroot は約 1e−4)。(0, 1) の外の\n  有意水準と負になる差の分散はエラーです (R は 1.68、NaN)。完全な曲線 (対立仮説の下の分散が 0) は 1.34.0 からエラーです (D0992)。"
+        "en": "- **pROC**: the partial AUC's bootstrap uses McClish's correction as a linear map of every replicate (as R), and\n  ciAuc's `median` is pROC's middle value (the median of the replicates; `estimate` stays the curve's AUC).\n  Obuchowski's variance is Obuchowski and McClish's equation 4, as pROC's var: it leaves out the A-B covariance term on\n  purpose, so that planned sample sizes are conservative (the paper's pp. 1532 and 1534); it therefore differs from\n  covRoc of the curve with itself (pROC's cov keeps the cross terms, equation 5): larger for a full AUC, and for a\n  partial AUC sometimes smaller. From 1.28.0 to 1.44.6 rStats.js added\n  the term, taking pROC's omission for an oversight (R005); 1.44.7 follows equation 4 again. For a corrected partial\n  AUC Obuchowski's variance is scaled by the correction (pROC returns the uncorrected one). powerRocTest of partial\n  curves uses the bootstrap by default, as pROC's help says (pROC stops with \"DeLong method is not supported for\n  partial AUC\"); its AUC is solved to full precision (R's uniroot: about 1e−4); a significance level outside (0, 1) and\n  a negative variance of the difference are errors (R: 1.68, NaN); a perfect curve (a variance of 0 under the\n  alternative) is an error since 1.34.0 (D0992).",
+        "ja": "- **pROC**: 部分 AUC のブートストラップは、各反復に McClish の補正を線形の写像として当てます (R と同じ)。ciAuc の `median`\n  は pROC の中央の値 (反復の中央値) です (`estimate` は曲線の AUC のまま)。Obuchowski の分散は、pROC の var と同じく\n  Obuchowski と McClish の式 4 です。標本サイズの計画を保守的にするため A-B の共分散の項を意図して外しており (論文の\n  1532・1534 ページ)、そのため曲線自身との covRoc とは違います (pROC の cov は式 5 の交差項を含みます)。全体の AUC\n  では大きく、部分 AUC では小さくなることもあります。1.28.0 から\n  1.44.6 までの rStats.js は、pROC の省略を見落としとみなしてこの項を入れていました (R005)。1.44.7 から式 4 に戻しました。\n  補正した部分 AUC の Obuchowski の分散は補正の分だけ尺度を変えます (pROC は補正前の値を返します)。部分 AUC の\n  powerRocTest は、pROC のヘルプの記述どおり既定でブートストラップを使います (pROC は \"DeLong method is not supported for\n  partial AUC\" で止まる)。AUC は完全な精度まで解きます (R の uniroot は約 1e−4)。(0, 1) の外の有意水準と負になる差の\n  分散はエラーです (R は 1.68、NaN)。完全な曲線 (対立仮説の下の分散が 0) は 1.34.0 からエラーです (D0992)。"
       },
       "functions": [
         "ciAuc",
@@ -296,7 +296,7 @@
         "paths": [],
         "urls": []
       },
-      "classification": "r-bug",
+      "classification": "design-choice",
       "classSource": "manual",
       "bug": {
         "verdict": "not-a-bug",
@@ -310,8 +310,8 @@
       "review": {
         "status": "reviewed",
         "by": "claude",
-        "date": "2026-12-02",
-        "note": "1.34.0 check: a perfect curve in powerRocTest is now an error (D0992); functions given explicitly"
+        "date": "2026-12-15",
+        "note": "1.44.7: the A-B term withdrawn (the paper's equation 4, as pROC: R005, experiments/r005-obuchowski-paper.md); the other points unchanged"
       },
       "notes": "",
       "tagEdits": {

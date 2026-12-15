@@ -29,6 +29,10 @@ against R and are not a priority.
 
 ## Status
 
+1.44.7: a debugging release (no new functions): Obuchowski's variance of a ROC curve is the paper's equation 4
+again, as pROC (the A-B covariance term left out on purpose for conservative sample sizes; Choice 16 of 1.28.0
+withdrawn after the report R005 and a reading of the paper). experiments/r005-obuchowski-paper.md.
+
 1.44.6: a debugging release (no new functions): a number given by position as NaN (R's NA): every numeric positional
 argument given NaN (12 optional, 293 calls of 122 functions); ma's order, powerFree1wayTest's n, kpssStatistic's lag and
 kmeans' centers fixed. experiments/posnan1446-log.md.

@@ -111,6 +111,17 @@ Python 3 本、test/synthetic-air-quality.test.ts、README 英日の末尾の節
   **R018 の申し送り**: 修正後の R は水準を元のデータの順位の分布で測る。rStats.js の規則 (D0079) は c(1, 2, 2, 4) と
   c(2, 3, 5, 5) では同じ 0.9714 だが、c(1, 2, 3) と c(3, 4, 5) の 0.92 では 0.95 (修正後の R は保守者の読みでは 1)、1 標本も
   直った。r91087 を含む R-devel か次の版で照合し、合わせるかをユーザーと決める。
+- **報告の見直し (ユーザーと 1 件ずつ、2026-12-15)**: Bugzilla は Chrome で読む (curl・WebFetch は 418)。状態と書き手・日付だけを
+  見る (R core のコメントの本文は読まない)。R001 を acknowledged から sent に戻した (UNCONFIRMED、R core の確認なし)。
+  **1 月の初めにすること** (台帳の各 followUp): R001・R002・R011 は動きがなければ短い確認を 1 回、R057・R068 は R-devel の
+  イメージを新しくして再現を確かめてから確認、R049 は閉じた 19300 へのコメントなので新しい報告として出し直す。R021 は待つ
+  (WONTFIX もありうる)。**1 月中ごろ**: R006 urca は確認のメール → 返事がなければ R-Forge の tracker、R004 coxme は確認のメール。
+  R012 MASS は次の版の NEWS を見る (催促しない)。R079 survival は Therneau が作り直しを予定 (ユーザーがお礼済み)。
+- **1.44.7** (作業ブランチ dev/roc-1.44.7、記録 experiments/roc1447-log.md): R005 の確認で、pROC の Obuchowski の分散が項を外すのは
+  論文の式 4 どおりの意図と分かった (pROC の issue #168 の説明書、ChatGPT が論文で確認: experiments/r005-obuchowski-paper.md)。
+  1.28.0 の Choice 16 を取り下げ、varRoc と powerRocTest の Obuchowski の分散を式 4 に戻した (R と一致)。covRoc は不変。D0890 は項の
+  部分だけ書き直し (補正した部分 AUC の尺度などは残る)、台帳 OB1。独立レビューは説明の 3 点 (部分 AUC では cov(r, r) より小さく
+  なりうる) を直した。試験: 関係する 4 本、全体 (Node 24) 13029 通過、Linux (Node 24・22) 通過、test:browser 通過。
 
 **次の版は未定**。「完成」の条件をユーザーが決める (1.44.6 の後、ユーザーの決定 2026-12-15)。1.44.2・1.44.3 の記録は
 briefs/handoff/HANDOFF-1.44.2-1.44.3.md に移した。

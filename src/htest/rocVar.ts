@@ -11,11 +11,16 @@
 //   covariances of the binormal estimates A and B, and of the (partial) area through its derivatives f and g (McClish,
 //   Medical Decision Making 9, 1989, for the partial area); for a curve, A and B as pROC fits them (the intercept and
 //   minus the slope of the least-squares line of qnorm(specificity) on qnorm(sensitivity) over the points strictly
-//   inside the unit square, experiment 10), and the delta method's full variance f^2 V(A) + g^2 V(B) + 2 f g Cov(A, B)
-//   (pROC leaves out the last term in its variance, experiment 9, though its covariance keeps the cross terms, so that
-//   its cov(r, r) differs from its var(r); rStats.js's variance equals its covariance of a curve with itself: Choice 16
-//   of oracle/tests128-behaviour.md, decided by the user); the correlations of the two predictors within the controls
-//   and the cases (Pearson's) for two curves.
+//   inside the unit square, experiment 10), and the variance of a curve by equation 4, f^2 V(A) + g^2 V(B), which leaves
+//   out the delta method's third term 2 f g Cov(A, B) of equation 6 on purpose, to make the planned sample sizes
+//   conservative (pp. 1532 and 1534; pROC documents the same, its issue #168): for the full area g < 0 < f and
+//   Cov(A, B) = A B / 2, so the term is negative and leaving it out makes the variance larger. The paper uses
+//   equation 4 for partial areas too (table 1, example 2), where g can be positive and the variance then smaller than
+//   with the term (not always conservative there). The covariance of two curves keeps the cross terms (equations 5
+//   and 10), so var(r) differs from cov(r, r), as in the paper and in pROC. (1.28.0 to 1.44.6 added the
+//   term, Choice 16 of oracle/tests128-behaviour.md, taking pROC's omission for an oversight; withdrawn in 1.44.7 after
+//   the paper was checked: experiments/r005-obuchowski-paper.md.) The correlations of the two predictors within the
+//   controls and the cases (Pearson's) for two curves.
 // - Obuchowski, Lieber and Wians (Clinical Chemistry 50, 2004), formulas 2 and 3: the power of the test of one AUC
 //   against 0.5 with V(theta) = 0.0099 e^(-A^2/2) ((5 A^2 + 8) + (A^2 + 8) / kappa), A = 1.414 qnorm(theta).
 
@@ -169,11 +174,13 @@ export function binormalFg(A: number, B: number, t1 = 0, t2 = 1): { f: number; g
 }
 
 /**
- * Obuchowski and McClish's variance per case of a binormal area, f^2 V(A) + g^2 V(B) + 2 f g Cov(A, B) with
- * Cov(A, B) = A B / 2 (pROC leaves out the last term: Choice 16)
+ * Obuchowski and McClish's variance per case of a binormal area, equation 4: f^2 V(A) + g^2 V(B), without the
+ * covariance term 2 f g Cov(A, B) of the delta method (equation 6), which the paper leaves out on purpose to make the
+ * planned sample sizes conservative (pp. 1532, 1534), as pROC does. The term is negative for a full area, so this is
+ * larger than the delta method's variance there; for a partial area it can be smaller (g > 0)
  */
 export function obuchowskiV(A: number, B: number, R: number, fg: { f: number; g: number }): number {
-  return fg.f * fg.f * (1 + (B * B) / R + (A * A) / 2) + fg.g * fg.g * ((B * B * (1 + R)) / (2 * R)) + fg.f * fg.g * A * B;
+  return fg.f * fg.f * (1 + (B * B) / R + (A * A) / 2) + fg.g * fg.g * ((B * B * (1 + R)) / (2 * R));
 }
 
 /** Obuchowski and McClish's covariance per case of two binormal areas (Table 1, with the cross terms) */
@@ -202,9 +209,11 @@ const fgOf = (p: { A: number; B: number }, spec: AucSpec | null): { f: number; g
 /**
  * The variance of the (partial) area under a ROC curve. Equivalent to `pROC::var()` in R. For a `roc` object it
  * is DeLong's (the default for a full AUC), the bootstrap's (the default for a partial AUC; R's random stream with
- * `setSeed`) or Obuchowski's binormal variance (pROC's binormal fit, with the delta method's full variance including
- * the A-B covariance term, which pROC leaves out: it equals {@link covRoc} of the curve with itself, and is about 10 %
- * below pROC's; partial areas on the specificity axis only). For a corrected partial AUC Obuchowski's variance is
+ * `setSeed`) or Obuchowski's binormal variance (pROC's binormal fit and Obuchowski and McClish's equation 4, which
+ * leaves out the covariance of A and B to make planned sample sizes conservative, as pROC does; so it differs
+ * from {@link covRoc} of the curve with itself, larger for a full AUC, and for a partial AUC sometimes smaller;
+ * meant for sample size and power; partial areas on the specificity axis only). For a corrected partial AUC
+ * Obuchowski's variance is
  * scaled by the correction (pROC returns the uncorrected one).
  *
  * @param curve A curve from {@link roc}.

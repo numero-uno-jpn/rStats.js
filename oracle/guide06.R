@@ -56,9 +56,9 @@ t <- roc.test(r1, r2); out$rocTest <- c(unname(t$statistic), t$p.value)
 p1 <- roc(aSAH$outcome, aSAH$s100b, quiet = TRUE, partial.auc = c(1, 0.9), partial.auc.correct = TRUE)
 set.seed(1); cp <- ci.auc(p1, boot.n = 500); out$pauc <- c(as.numeric(p1$auc), as.vector(cp))
 set.seed(2); ts <- roc.test(r1, r2, method = "specificity", specificity = 0.9, boot.n = 500); out$spTest <- c(unname(ts$statistic), ts$p.value)
-# (Obuchowski's variance with the A-B covariance term, as rStats.js computes it (Choice 16 of oracle/tests128-behaviour.md),
-# is pROC's covariance of the curve with itself; pROC's var leaves the term out)
-out$var <- c(var(r1), cov(r1, r1, method = "obuchowski"), cov(r1, r2))
+# (Obuchowski's variance: pROC's var, Obuchowski and McClish's equation 4 without the A-B covariance term, as rStats.js
+# from 1.44.7; 1.28.0 to 1.44.6 added the term and compared with cov(r1, r1) here: experiments/r005-obuchowski-paper.md)
+out$var <- c(var(r1), var(r1, method = "obuchowski"), cov(r1, r2))
 out$power <- c(power.roc.test(r1, r2, power = 0.8)$ncases, power.roc.test(auc = 0.75, power = 0.9)$ncases, power.roc.test(r1)$power)
 # 7. control charts
 data(pistonrings)

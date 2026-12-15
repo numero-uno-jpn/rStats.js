@@ -10,8 +10,8 @@ Generated from the database in this directory by `node scripts/differences.mjs r
 |---|---|---|
 | `r-inaccurate` | 223 | R's value is numerically inaccurate; rStats.js is closer to the truth (checked against a high-precision reference) |
 | `r-fails` | 389 | R stops, returns NA/NaN/Inf or hangs where a value exists; rStats.js returns it |
-| `r-bug` | 118 | R (or the package) gives a wrong result: a suspected or confirmed bug; rStats.js does not imitate it |
-| `design-choice` | 628 | rStats.js deliberately differs (interface, defaults, conventions, scope, an exact method instead of an approximation) |
+| `r-bug` | 117 | R (or the package) gives a wrong result: a suspected or confirmed bug; rStats.js does not imitate it |
+| `design-choice` | 629 | rStats.js deliberately differs (interface, defaults, conventions, scope, an exact method instead of an approximation) |
 | `matched` | 49 | rStats.js deliberately matches R, including R's quirks |
 | `unsupported` | 34 | a feature of R that rStats.js does not offer |
 | `note` | 33 | background or context, not a difference by itself |
@@ -64,7 +64,7 @@ Generated from the database in this directory by `node scripts/differences.mjs r
 | Ordinal models (1.25.0) | 23 | 1 | 4 | 1 | 16 |  | 1 |  |
 | Survival, continued (1.26.0) | 23 | 2 | 6 | 3 | 11 |  |  | 1 |
 | Meta-analysis, continued (1.27.0) | 40 | 8 | 7 | 1 | 20 | 1 | 2 | 1 |
-| Tests, the rest (1.28.0) | 20 | 3 | 3 | 5 | 7 |  | 1 | 1 |
+| Tests, the rest (1.28.0) | 20 | 3 | 3 | 4 | 8 |  | 1 | 1 |
 | R's own statistics, small and much used (1.29.0) | 10 |  |  | 3 | 5 |  | 1 | 1 |
 | Smoothing (1.30.0) | 21 |  | 2 | 5 | 12 |  | 1 | 1 |
 | Optimisation and likelihood (1.31.0) | 28 | 3 | 5 | 8 | 10 |  | 1 | 1 |
@@ -84,7 +84,7 @@ Every entry has one or more `area:` tags: the API category of the functions it n
 | Descriptive statistics (`descriptive-statistics`) | 61 | 7 | 21 | 2 | 27 | 3 |  | 1 |
 | Data frames (`data-frames`) | 13 |  |  | 1 | 10 |  | 2 |  |
 | Data files (`data-files`) | 20 |  | 1 | 1 | 18 |  |  |  |
-| Hypothesis tests (`hypothesis-tests`) | 177 | 37 | 44 | 21 | 63 | 9 | 1 | 2 |
+| Hypothesis tests (`hypothesis-tests`) | 177 | 37 | 44 | 20 | 64 | 9 | 1 | 2 |
 | Multiple comparisons (`multiple-comparisons`) | 27 | 4 | 6 | 1 | 14 | 1 | 1 |  |
 | Effect sizes, power and sample size (`effect-sizes-and-power`) | 53 | 9 | 21 | 5 | 18 |  |  |  |
 | Agreement, reliability and factor analysis (`agreement-reliability-and-factor-analysis`) | 33 | 7 | 6 | 3 | 14 |  | 1 | 2 |
@@ -127,7 +127,7 @@ The `pkg:` tags: the package whose behaviour is compared (`base-r` for R's base 
 | `psych` | 14 | 3 | 1 | 2 | 7 |  |  | 1 |
 | `haven` | 13 |  | 1 | 1 | 11 |  |  |  |
 | `PMCMRplus` | 13 | 1 | 3 | 2 | 6 |  | 1 |  |
-| `pROC` | 13 | 2 | 1 | 4 | 5 |  | 1 |  |
+| `pROC` | 13 | 2 | 1 | 3 | 6 |  | 1 |  |
 | `pwr` | 13 | 1 | 9 |  | 3 |  |  |  |
 | `extraDistr` | 12 | 4 | 6 |  | 2 |  |  |  |
 | `sandwich` | 12 | 1 |  |  | 11 |  |  |  |
@@ -201,14 +201,14 @@ The `topic:` tags: properties across areas, from fixed patterns on the text and 
 | `tail` | 103 | extreme tails and tiny probabilities | 51 | 26 | 6 | 20 |  |  |  |
 | `cancellation` | 84 | digits lost by subtraction or near-equal values | 37 | 16 | 3 | 20 | 3 |  | 5 |
 | `overflow` | 312 | overflow and underflow beyond the double range | 47 | 192 | 5 | 63 | 1 |  | 4 |
-| `scale` | 164 | invariance under the units: data scaled by powers of ten or two, a large common value | 19 | 96 | 2 | 45 |  |  | 2 |
+| `scale` | 164 | invariance under the units: data scaled by powers of ten or two, a large common value | 19 | 96 | 1 | 46 |  |  | 2 |
 | `ties` | 65 | ties and tied ranks | 2 | 12 | 9 | 32 | 5 | 3 | 2 |
-| `degenerate` | 223 | degenerate input: zero variance, constant data, perfect fits, singular matrices, a single group or observation, empty input | 16 | 58 | 17 | 109 | 9 | 2 | 12 |
+| `degenerate` | 223 | degenerate input: zero variance, constant data, perfect fits, singular matrices, a single group or observation, empty input | 16 | 58 | 16 | 110 | 9 | 2 | 12 |
 | `missing` | 145 | missing values (NA, NaN in data) | 1 | 53 | 11 | 71 | 4 | 2 | 3 |
 | `infinite-input` | 17 | infinite values in the data |  | 2 |  | 14 | 1 |  |  |
-| `validation` | 208 | checking of the input: what is an error in one and accepted in the other | 5 | 27 | 12 | 153 | 9 | 1 | 1 |
-| `convergence` | 227 | iterations and optimisers: where they stop, maxima, starting values | 43 | 50 | 16 | 93 | 9 | 4 | 12 |
-| `random` | 118 | random numbers: R's streams, randomised algorithms, simulations, bootstraps, permutations | 10 | 19 | 13 | 68 | 3 | 5 |  |
+| `validation` | 208 | checking of the input: what is an error in one and accepted in the other | 5 | 27 | 11 | 154 | 9 | 1 | 1 |
+| `convergence` | 227 | iterations and optimisers: where they stop, maxima, starting values | 43 | 50 | 15 | 94 | 9 | 4 | 12 |
+| `random` | 118 | random numbers: R's streams, randomised algorithms, simulations, bootstraps, permutations | 10 | 19 | 12 | 69 | 3 | 5 |  |
 | `exact` | 46 | exact computation where the other side approximates (exact distributions, rationals, double-double) | 20 | 8 | 3 | 12 | 3 |  |  |
 | `large` | 67 | large sizes: performance, memory, limits on sizes | 8 | 11 | 9 | 38 | 1 |  |  |
 | `interface` | 92 | the interface: names, arguments, options, the shape of results | 1 | 16 | 5 | 64 | 4 | 2 |  |
@@ -242,7 +242,7 @@ The `topic:` tags: properties across areas, from fixed patterns on the text and 
 | 1.25.0 | 12 |  |  |  | 11 |  | 1 |  |
 | 1.26.0 | 11 | 2 | 2 | 1 | 6 |  |  |  |
 | 1.27.0 | 11 | 1 | 1 |  | 8 |  | 1 |  |
-| 1.28.0 | 7 | 1 | 1 | 1 | 3 |  | 1 |  |
+| 1.28.0 | 7 | 1 | 1 |  | 4 |  | 1 |  |
 | 1.29.0 | 9 |  |  | 2 | 5 |  | 1 | 1 |
 | 1.30.0 | 11 |  |  | 3 | 6 |  | 1 | 1 |
 | 1.31.0 | 10 |  | 1 | 3 | 5 |  | 1 |  |

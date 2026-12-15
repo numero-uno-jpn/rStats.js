@@ -346,7 +346,7 @@
     "response": "Not a bug: the omission is the paper's equation 4, deliberate for conservative sample sizes (confirmed in the paper by the outside reader, experiments/r005-obuchowski-paper.md). No reply needed: the maintainer had answered it in the help pages.",
     "fixedIn": null,
     "followUp": [
-      "rStats.js 1.44.7: varRoc(method = obuchowski) back to equation 4 (Choice 16 of 1.28.0 withdrawn); D0890 removed then"
+      "rStats.js 1.44.7: varRoc(method = obuchowski) back to equation 4 (Choice 16 of 1.28.0 withdrawn); D0890 rewritten without the term (its other points stay)"
     ],
     "notes": "Sent by the user (2026-11-30) after an outside reading of the source (experiments/tests128-log.md section 15).",
     "submission": {
