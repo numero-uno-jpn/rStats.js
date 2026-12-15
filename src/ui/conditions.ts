@@ -85,6 +85,22 @@ function readContextValue(name: string, context: UiConditionContext): unknown {
   throw new ReferenceError("Unknown UI condition identifier: " + name);
 }
 
+function compareOrderedValues(
+  left: unknown,
+  right: unknown,
+  operator: ">" | ">=" | "<" | "<=",
+): boolean {
+  if (typeof left !== typeof right || (typeof left !== "number" && typeof left !== "string")) {
+    throw new TypeError("Ordered UI condition comparisons require two values of the same number or string type.");
+  }
+  switch (operator) {
+    case ">": return left > right;
+    case ">=": return left >= right;
+    case "<": return left < right;
+    case "<=": return left <= right;
+  }
+}
+
 export function evaluateUiCondition(
   source: string,
   context: UiConditionContext = {},
@@ -140,10 +156,11 @@ export function evaluateUiCondition(
     switch (token.value) {
       case "==": return Object.is(left, right);
       case "!=": return !Object.is(left, right);
-      case ">": return (left as number | string) > (right as number | string);
-      case ">=": return (left as number | string) >= (right as number | string);
-      case "<": return (left as number | string) < (right as number | string);
-      case "<=": return (left as number | string) <= (right as number | string);
+      case ">":
+      case ">=":
+      case "<":
+      case "<=":
+        return compareOrderedValues(left, right, token.value);
       default: return false;
     }
   }
