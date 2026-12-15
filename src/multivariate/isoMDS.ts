@@ -219,6 +219,8 @@ function updateInverseHessian(h: Float64Array, step: Float64Array, change: Float
 /**
  * Kruskal's non-metric multidimensional scaling.
  * Equivalent to R's `MASS::isoMDS()`.
+ * @param input Dissimilarity result or square dissimilarity matrix.
+ * @param options See {@link IsoMDSOptions}; controls the target dimension, initial configuration, and optimization.
  * @category Multivariate analysis
  */
 export function isoMDS(

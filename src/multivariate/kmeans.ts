@@ -272,6 +272,9 @@ function hartiganWong(rows: number[][], initial: number[][], iterMax: number): {
 /**
  * K-means clustering by the Hartigan-Wong, Lloyd, Forgy or MacQueen algorithm.
  * Equivalent to R's `kmeans()`.
+ * @param x Observations to cluster, supplied as rows, a matrix, or a labeled table.
+ * @param centersInput Number of clusters or initial cluster centers.
+ * @param options See {@link KmeansOptions}; selects the algorithm, initialization, and iteration controls.
  * @category Multivariate analysis
  */
 export function kmeans(

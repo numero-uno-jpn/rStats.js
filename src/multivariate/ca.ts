@@ -321,6 +321,8 @@ function fit(input: readonly (readonly number[])[] | CaInputTable, options: CaOp
 /**
  * Computes simple correspondence analysis of a contingency table.
  * Equivalent to R's `ca::ca()`.
+ * @param input Nonnegative contingency table, as a numeric matrix or a labeled table object.
+ * @param options See {@link CaOptions}; controls dimensions, scaling, and supplementary points.
  * @category Multivariate analysis
  */
 export function ca(input: readonly (readonly number[])[] | CaInputTable, options: CaOptions = {}): CaFit {
@@ -393,6 +395,7 @@ function summaryTable(
 /**
  * Summarizes eigenvalues and row and column contributions from correspondence analysis.
  * Equivalent to R's `summary.ca()`.
+ * @param result Result returned by {@link ca}.
  * @category Multivariate analysis
  */
 export function caSummary(result: CaFit): CaSummary {
@@ -445,6 +448,8 @@ export interface CaCoordMaps {
 /**
  * Computes row and column coordinates for a correspondence-analysis map.
  * Equivalent to R's `ca::cacoord()`.
+ * @param result Result returned by {@link ca}.
+ * @param options See {@link CaCoordOptions}; selects the coordinates and dimensions to return.
  * @category Multivariate analysis
  */
 export function caCoord(result: CaFit, options: CaCoordOptions = {}): CaMatrix | CaCoordMaps {

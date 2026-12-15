@@ -1396,3 +1396,10 @@ main への統合、merge、PR 作成は行わない。
 - Documented boxplot summaries, data-frame joins / subsets / row conversion, kernel-density bandwidth and density estimation, pretty breaks, histograms, empirical CDFs, LOWESS, missing-value omission, moments, geometric means, modes, mean absolute deviation, coefficient of variation, and scaling.
 - Added input and option descriptions for pivot-longer / pivot-wider, multivariate QCC, overdispersion tests, Pareto charts, QCC grouping, plotting positions, normal Q-Q helpers, IQR / five-number / MAD summaries, ranking, frequency tables, interval lookup, contingency-table construction, flattening, margins, and proportions.
 - Overloads share parameter documentation where the overloads have the same semantic input. Changes are TSDoc-only; numerical definitions, missing-value rules, and data-frame operations are unchanged.
+
+
+## 2026-12-15 — multivariate analysis and clustering input help
+
+- Added input and option descriptions to correspondence analysis (`ca`, `caSummary`, `caCoord`), classical multidimensional scaling, distance conversion, hierarchical clustering / tree cutting, non-metric MDS, k-means, multiple correspondence analysis, and Sammon mapping.
+- Descriptions distinguish dissimilarity inputs from raw observation tables and explain the role of initial cluster centers / configuration and model-result objects.
+- No clustering, ordination, distance, or optimization algorithm changed.
