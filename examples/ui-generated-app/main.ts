@@ -5,7 +5,7 @@ import { glmer, glmerAnova, lmer, lmerAnova } from "@numero-uno-jpn/rstats/mixed
 import { nls, nlsAnova, nlsSummary } from "@numero-uno-jpn/rstats/regression";
 import { createModelResultRegistry, EMMEANS_CONSUMER_MODEL_KINDS, LMER_COMPARISON_MODEL_KINDS, GLMER_COMPARISON_MODEL_KINDS, NLS_COMPARISON_MODEL_KINDS, NLS_CONSUMER_MODEL_KINDS, modelResultKindsFromTypeText } from "./model-registry.js";
 import { jsonRecordAdapter, numericRecordAdapter } from "./record-adapters.js";
-import { createModelResultMultiPickerAdapter } from "./model-multi-adapter.js";
+import { createModelResultMultiPickerAdapter, createModelResultPickerAdapter } from "./model-multi-adapter.js";
 import { createAnalysisMatrixAdapters, matrixInputAdapter } from "./matrix-adapters.js";
 import { emmeans, emmSummary } from "@numero-uno-jpn/rstats/emmeans";
 import type { UiLocalizationCatalog, UiMetadataManifest, UiWidgetAdapter, UiTranslator } from "@numero-uno-jpn/rstats/ui";
@@ -124,24 +124,6 @@ function createValuePickerAdapter<T>(
   };
 }
 
-function createModelResultPickerAdapter<T>(
-  models: readonly { id: string; label: string; kind: string; value: T }[] |
-    (() => readonly { id: string; label: string; kind: string; value: T }[]),
-  allowedKinds: readonly string[],
-  placeholderText: string,
-): UiWidgetAdapter {
-  return createValuePickerAdapter(
-    () => {
-      const available = typeof models === "function" ? models() : models;
-      return available.filter((model) => allowedKinds.includes(model.kind)).map((model) => ({
-        id: model.id,
-        label: model.label,
-        value: model.value,
-      }));
-    },
-    placeholderText,
-  );
-}
 
 function jsonArrayInputAdapter(): UiWidgetAdapter {
   return ({ document: ownerDocument, control, value, disabled, onChange }) => {
