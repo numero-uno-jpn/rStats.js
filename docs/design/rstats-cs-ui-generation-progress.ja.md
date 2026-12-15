@@ -1512,3 +1512,6 @@ main への統合、merge、PR 作成は行わない。
 
 
 - Follow-up run 793 showed that removing flattened `options.*` keys did not eliminate the invalid `options.weights` value. The next diagnostic exposes the exact supplied NLS values on the sample output so the source of the injected value can be identified rather than applying another blind workaround. This diagnostic is temporary and will be removed after the issue is fixed.
+
+
+- Run 794's argument-state diagnostic corrected the earlier hypothesis: `options.weights` contained the same object as the intended start values. The browser test's positional textarea selector had targeted the weights control, not the start-value control. The NLS API metadata and numerical fitter were not implicated. The test now uses the actual generated accessible labels `Model formula` and `Start value`; the temporary sample-value workaround and debug output were removed. The NLS summary picker remains included and awaits browser verification.
