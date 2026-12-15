@@ -255,6 +255,9 @@ export function kwAllPairsDunnTest(x: Sample, g: readonly GroupLabel[], options:
  * kwManyOneDunnTest(x, g).pValue; // [[0.30272579742071715], [0.013938744281312318]]
  * ```
  *
+ * @param x Numeric response values.
+ * @param g Group label for each response; the first group is the control.
+ * @param options See {@link KwManyOneDunnTestOptions}; configures rank comparisons and p-value adjustment.
  * @category Multiple comparisons
  */
 export function kwManyOneDunnTest(x: Sample, g: readonly GroupLabel[], options: KwManyOneDunnTestOptions = {}): PMCMRResult {
@@ -305,6 +308,9 @@ function manyOneNormalP(z: readonly number[], lambda: readonly number[], alterna
  * dunnettTest(x, g).pValue; // [[0.026103399464872296], [0.0011111316275120736]]
  * ```
  *
+ * @param x Numeric response values.
+ * @param g Group label for each response; the first group is the control.
+ * @param options See {@link ManyOneTestOptions}; configures the many-to-one comparison.
  * @category Multiple comparisons
  */
 export function dunnettTest(x: Sample, g: readonly GroupLabel[], options: ManyOneTestOptions = {}): PMCMRResult {
@@ -594,6 +600,9 @@ export interface DunnTestResult {
  * r.PAdjusted;   // [0.26956874231849964, 0.01093553713730346, 0.26956874231849964]
  * ```
  *
+ * @param x Numeric response values.
+ * @param g Group label for each response.
+ * @param options See {@link DunnTestOptions}; selects p-value adjustment and alternative.
  * @category Multiple comparisons
  */
 export function dunnTest(x: Sample, g: readonly GroupLabel[], options: DunnTestOptions = {}): DunnTestResult {
