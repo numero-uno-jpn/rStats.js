@@ -80,6 +80,7 @@ function fakeSelectDocument(): {
     options: [] as Array<{ value: string; textContent: string | null; selected: boolean }>,
     get selectedOptions() { return this.options.filter((option) => option.selected); },
     validity: "",
+    listener: undefined as (() => void) | undefined,
     setAttribute() {},
     append(option: { value: string; textContent: string | null; selected: boolean }) { this.options.push(option); },
     addEventListener(_type: string, listener: () => void) { this.listener = listener; },
