@@ -492,7 +492,7 @@ assertControlWidget("princomp", 0, "x", "matrix-picker");
 assertControlWidget("princompPredict", 0, "fit", "model-result-picker");
 assertControlWidget("princompPredict", 0, "newdata", "vector-or-matrix-picker");
 
-function assertModelResultArrayShape(functionName, path, requiredProperty) {
+function assertModelResultArrayShape(functionName, path, requiredProperties) {
   const fn = functions.find((item) => item.name === functionName);
   const parameter = fn?.overloads.find((overload) =>
     overload.parameters.some((item) => item.name === path))
@@ -501,15 +501,15 @@ function assertModelResultArrayShape(functionName, path, requiredProperty) {
   const variants = element?.kind === "union" ? element.variants ?? [] : element ? [element] : [];
   if (variants.length === 0 || variants.some((variant) =>
     variant.kind !== "object" ||
-    !(variant.properties ?? []).some((property) => property.name === requiredProperty) ||
+    !(variant.properties ?? []).some((property) => requiredProperties.includes(property.name)) ||
     (variant.properties ?? []).some((property) =>
       ["constructor", "toString", "valueOf", "hasOwnProperty"].includes(property.name)))) {
     throw new Error("Model-result array shape is not restricted to source properties for " +
       functionName + "/" + path);
   }
 }
-assertModelResultArrayShape("lmerAnova", "fits", "formula");
-assertModelResultArrayShape("glmerAnova", "fits", "formula");
+assertModelResultArrayShape("lmerAnova", "fits", ["formula"]);
+assertModelResultArrayShape("glmerAnova", "fits", ["formula", "coefficients"]);
 
 const glmDataControl = functions.find((item) => item.name === "glm")
   ?.overloads[0]?.controls.find((control) => control.path === "data");
