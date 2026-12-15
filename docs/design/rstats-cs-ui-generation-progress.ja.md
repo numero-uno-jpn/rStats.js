@@ -1572,3 +1572,13 @@ main への統合、merge、PR 作成は行わない。
 
 
 - Run 806 still left the initial emmeans output unchanged after the click; the 5-second wait timed out before diagnostic state was emitted. The browser test now waits briefly and reports the selected model ID, specs control value, button disabled state, output text, and uncaught page errors. This will distinguish event wiring, model-picker state, and invocation exceptions on the next run.
+
+
+
+## 2026-12-15 — emmeans invocation error visibility
+
+- The current browser diagnostic showed that an unchanged initial placeholder can arise not only from a click / state wiring problem but also from an uncaught synchronous exception inside the invocation handler. The handler previously had no exception boundary, so such a failure left the placeholder untouched and surfaced only as a page-level error.
+- Added a local try/catch around the sample's emmeans invocation and summary conversion. Argument-validation failures continue to be rendered as field errors; thrown model / covariance / summary errors are now rendered as an explicit `emmeans 実行エラー` message.
+- This is diagnostic hardening, not a claim that the emmeans numerical path now succeeds. The underlying exception still needs to be identified from browser output and corrected if it is caused by sample wiring or input configuration.
+- No GitHub Actions workflow was started, preserving the exhausted Actions quota. TypeScript / Vitest / browser execution remain unverified. No statistical implementation, public API, package export, or `main` branch was changed.
+- Commit: `bf1c0bbe1dd076c648fa2134d2229608cc209bd5`.
