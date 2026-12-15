@@ -786,6 +786,8 @@ function newdataMatrix(fit: RqResult, newdata: DataFrame): number[][] {
 /**
  * Predict conditional quantiles for new observations. Equivalent to `quantreg::predict.rq()` in R.
  *
+ * @param fit Result returned by {@link rq}.
+ * @param newdata Data frame of predictor values for which conditional quantiles are requested.
  * @category Regression
  */
 export function rqPredict(fit: RqResult, newdata: DataFrame): number[] | number[][] {
@@ -1177,6 +1179,8 @@ function rqRankIntervals(model: RqModel, beta: readonly number[], tau: number, l
 
 /** Coefficient summary with Hall–Sheather bandwidth and the nid sandwich covariance. Equivalent to R's `summary.rq()`.
  *
+ * @param fit Result returned by {@link rq}.
+ * @param options See {@link RqSummaryOptions}; selects the standard-error method, interval level, and optional covariance output.
  * @category Regression
  */
 export function rqSummary(fit: RqResult, options: RqSummaryOptions = {}): RqSummaryResult {
@@ -1228,6 +1232,9 @@ export function rqSummary(fit: RqResult, options: RqSummaryOptions = {}): RqSumm
 
 /** Confidence intervals for conditional quantile predictions using nid or direct quantile refits. Equivalent to R's `predict.rq()`.
  *
+ * @param fit Result returned by {@link rq}.
+ * @param newdata Data frame of predictor values for which conditional quantiles and intervals are requested.
+ * @param options See {@link RqPredictOptions}; selects interval type, method, and confidence level.
  * @category Regression
  */
 export function rqPredictInterval(fit: RqResult, newdata: DataFrame, options: RqPredictOptions = {}): RqPredictResult {

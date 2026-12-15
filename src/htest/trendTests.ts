@@ -76,7 +76,10 @@ export function propTrendTest(x: Sample, n: Sample, score?: Sample): PropTrendTe
  * ```ts
  * propTrendTest([15, 10, 8, 4], [30, 30, 30, 30], { score: [1, 2, 3, 4] }).statistic; // 9.573428850537288
  * ```
- */
+  * @param x Numbers of events in the groups.
+ * @param n Numbers of trials in the groups, corresponding to `x`.
+ * @param options See {@link PropTrendTestOptions}; `score` supplies the group scores.
+*/
 export function propTrendTest(x: Sample, n: Sample, options: PropTrendTestOptions): PropTrendTestResult;
 export function propTrendTest(x: Sample, n: Sample, ...args: unknown[]): PropTrendTestResult {
   checkOptions(optionsIn(args), PROP_TREND_TEST_KEYS, "propTrendTest"); // generated: option-keys.mjs

@@ -390,6 +390,9 @@ function splitBar(formula: string): [string, string | undefined] {
  * const fit = betareg("y ~ x", { y: [0.21, 0.35, 0.3, 0.52, 0.48, 0.66, 0.6, 0.81], x: [1, 2, 3, 4, 5, 6, 7, 8] });
  * fit.coefficients; // { mean: [-1.5409, 0.33424], precision: [62.03] }
  * ```
+ * @param formula Formula with a response in (0, 1); optionally `response ~ mean predictors | precision predictors` to model precision.
+ * @param data Data frame containing the response and predictor columns.
+ * @param options See {@link BetaregOptions}.
  * @category Regression
  */
 export function betareg(formula: string, data: DataFrame, options: BetaregOptions = {}): BetaregResult {
@@ -602,6 +605,7 @@ export interface BetaregSummaryResult {
  * const fit = betareg("y ~ x", { y: [0.21, 0.35, 0.3, 0.52, 0.48, 0.66, 0.6, 0.81], x: [1, 2, 3, 4, 5, 6, 7, 8] });
  * betaregSummary(fit).mean.p; // [2.355e-12, 2.267e-14]
  * ```
+ * @param fit Result returned by {@link betareg}.
  * @category Regression
  */
 export function betaregSummary(fit: BetaregResult): BetaregSummaryResult {
@@ -654,6 +658,8 @@ export interface BetaregConfintResult {
  * betaregConfint(fit, { level: 0.9 });
  * // { names: ["(Intercept)", "x", "(phi)"], lower: [-1.9023, 0.26223, 11.375], upper: [-1.1794, 0.40625, 112.68] }
  * ```
+ * @param fit Result returned by {@link betareg}.
+ * @param options See {@link BetaregConfintOptions}; `level` is the confidence level.
  * @category Regression
  */
 export function betaregConfint(fit: BetaregResult, options: BetaregConfintOptions = {}): BetaregConfintResult {
@@ -697,6 +703,8 @@ export interface BetaregPredictOptions {
  * betaregPredict(fit, { newdata: { x: [2.5, 9] } }); // [0.33064, 0.81265]
  * betaregPredict(fit, { type: "quantile", at: [0.1, 0.9] }); // one row per observation: [[0.16414, 0.30026], ...]
  * ```
+ * @param fit Result returned by {@link betareg}.
+ * @param options See {@link BetaregPredictOptions}; may include `newdata`, prediction `type`, and evaluation points `at`.
  * @category Regression
  */
 export function betaregPredict(fit: BetaregResult, options: BetaregPredictOptions = {}): number[] | number[][] {
@@ -782,6 +790,8 @@ export interface BetaregResidualsOptions {
  * const fit = betareg("y ~ x", { y: [0.21, 0.35, 0.3, 0.52, 0.48, 0.66, 0.6, 0.81], x: [1, 2, 3, 4, 5, 6, 7, 8] });
  * betaregResiduals(fit, { type: "sweighted2" }).slice(0, 3); // [-0.38464, 1.1271, -1.2608]
  * ```
+ * @param fit Result returned by {@link betareg}.
+ * @param options See {@link BetaregResidualsOptions}; selects the residual definition.
  * @category Regression
  */
 export function betaregResiduals(fit: BetaregResult, options: BetaregResidualsOptions = {}): number[] {

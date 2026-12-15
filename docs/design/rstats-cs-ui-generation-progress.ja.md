@@ -1346,3 +1346,13 @@ main への統合、merge、PR 作成は行わない。
 - UI metadata run 49445263771 passed on 3219bdc (artifact 16835625759): 824 controls without help overall and 647 analysis-role controls, down from 854 / 677.
 - The run includes random-generator and QCC inputs plus Kalman forecast, smoothing, likelihood, ARIMA state-space construction, ARIMA simulation, ACF/PACF, and ARMA-to-MA help.
 - TypeScript typecheck, 69 UI tests, locale and metadata/schema validation, package/prepack checks, generated sample build, and Chromium LMM / GLMM interactions all passed.
+
+
+## 2026-12-15 — beta / multinomial / quantile-regression / meta-analysis UI help
+
+- Added parameter-level TSDoc to the public beta-regression fit and method APIs: `betareg`, `betaregSummary`, `betaregConfint`, `betaregPredict`, and `betaregResiduals`.
+- Added parameter-level TSDoc to multinomial logistic fit, summary, covariance, confidence-interval, prediction, and nested-model comparison APIs.
+- Added parameter-level TSDoc to quantile-regression prediction, summary, and prediction-interval APIs, identifying the fitted result, new-data frame, and relevant options.
+- Added input and option descriptions to the inverse-variance meta-analysis functions `metacor`, `metamean`, `metarate`, `metaprop`, and `metapropGlmm`.
+- Completed the options-object overload documentation for `propTrendTest`, including its shared event / trial vectors and score option.
+- These changes are documentation-only. No model fitting, test statistic, meta-analysis pooling, defaults, or public signatures were changed. The next UI metadata workflow is the acceptance check; no new run result is claimed yet.

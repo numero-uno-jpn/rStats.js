@@ -206,6 +206,9 @@ export function metainc(e1: readonly number[], t1: readonly number[], e2: readon
  * (R pools it to an infinite estimate).
  * Equivalent to `meta::metacor()` in R.
  *
+ * @param cor Study-level correlations, one per study.
+ * @param n Sample sizes corresponding to `cor`.
+ * @param options Effect-measure and meta-analysis settings; `sm` selects Fisher-z (`"ZCOR"`) or raw-correlation (`"COR"`) scale.
  * @category Meta-analysis
  */
 export function metacor(cor: readonly number[], n: readonly number[], options: MetaCommonOptions & { sm?: "ZCOR" | "COR" } = {}): MetaResult {
@@ -228,6 +231,10 @@ export function metacor(cor: readonly number[], n: readonly number[], options: M
  * non-positive standard deviation get no weight in meta-analysis." is returned in `warnings`.
  * Equivalent to `meta::metamean()` in R.
  *
+ * @param n Study sample sizes.
+ * @param mean Study-level means, corresponding to `n`.
+ * @param sd Study-level standard deviations, corresponding to `n`.
+ * @param options Effect-measure, null-effect, and meta-analysis settings; `sm` selects raw means (`"MRAW"`) or log means (`"MLN"`).
  * @category Meta-analysis
  */
 export function metamean(n: readonly number[], mean: readonly number[], sd: readonly number[], options: MetaCommonOptions & MetaNullEffectOptions & { sm?: "MRAW" | "MLN" } = {}): MetaResult {
@@ -253,6 +260,9 @@ export function metamean(n: readonly number[], mean: readonly number[], sd: read
  * root) or "IRFT" (Freeman-Tukey); 0.5 added to zero counts for IR and IRLN.
  * Equivalent to `meta::metarate()` in R.
  *
+ * @param event Study-level event counts.
+ * @param time Study-level person-time denominators, corresponding to `event`.
+ * @param options Effect-measure, null-rate, and meta-analysis settings; `sm` selects the rate transformation and `incr` the zero-count correction.
  * @category Meta-analysis
  */
 export function metarate(event: readonly number[], time: readonly number[], options: MetaCommonOptions & MetaNullEffectOptions & { sm?: "IRLN" | "IR" | "IRS" | "IRFT"; incr?: number } = {}): MetaResult {
@@ -282,6 +292,9 @@ export function metarate(event: readonly number[], time: readonly number[], opti
  * (log((x + 0.5)/(n + 0.5)) for 0; for n events the variance 1/x - 1/(n + 0.5)). The default method of meta, the GLMM, is {@link metapropGlmm}.
  * Equivalent to `meta::metaprop()` in R.
  *
+ * @param event Study-level event counts.
+ * @param n Study sample sizes corresponding to `event`.
+ * @param options Effect-measure, null-proportion, and meta-analysis settings; `sm` selects the proportion transformation and `incr` the continuity correction.
  * @category Meta-analysis
  */
 export function metaprop(event: readonly number[], n: readonly number[], options: MetaCommonOptions & MetaNullEffectOptions & { sm?: "PLOGIT" | "PFT" | "PAS" | "PRAW" | "PLN"; incr?: number } = {}): MetaResult {
@@ -334,6 +347,9 @@ export type MetapropGlmmResult = Omit<MetaResult, "Q" | "df.Q" | "pval.Q"> & {
  * common glm's deviance; H and I2 from the Wald Q. Study values are the PLOGIT ones.
  * Equivalent to `meta::metaprop()` in R.
  *
+ * @param event Study-level event counts.
+ * @param n Study sample sizes corresponding to `event`.
+ * @param options GLMM estimation and confidence-interval settings.
  * @category Meta-analysis
  */
 export function metapropGlmm(event: readonly number[], n: readonly number[], options: Omit<MetaCommonOptions, "methodTau" | "methodTauCi"> = {}): MetapropGlmmResult {

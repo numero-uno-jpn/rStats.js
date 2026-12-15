@@ -251,6 +251,9 @@ function probabilities(x: readonly (readonly number[])[], coef: readonly (readon
  * by Newton's method to machine precision; R's BFGS stops earlier (by default about 1e-5 from the maximum). The
  * standard errors come from the Hessian of −log L (without the decay term, as R). A numeric response is made a factor;
  * an unused level is dropped with R's warning; rows with missing values are dropped.
+ * @param formula Model formula with a categorical response and predictor terms.
+ * @param data Data frame containing the response and predictor columns.
+ * @param options See {@link MultinomOptions}; includes weights, level order, contrasts, decay, and iteration limit.
  * @category Regression
  * @example
  * ```ts
@@ -460,6 +463,7 @@ export interface MultinomSummaryResult {
  * to `nnet::summary.multinom()` in R. The call followed is `summary(fit, Wald.ratios = TRUE)`, with the p-values, odds
  * ratios and pseudo R² as ReactiveStat computes them (the null model `multinom(y ~ 1)` on the same rows, n the number
  * of rows of positive weight).
+ * @param fit Result returned by {@link multinom}.
  * @category Regression
  */
 export function multinomSummary(fit: MultinomResult): MultinomSummaryResult {
@@ -504,6 +508,7 @@ export interface MultinomVcovResult {
 
 /**
  * Variance matrix of the coefficients of a multinomial logistic regression. Equivalent to `nnet::vcov.multinom()` in R.
+ * @param fit Result returned by {@link multinom}.
  * @category Regression
  */
 export function multinomVcov(fit: MultinomResult): MultinomVcovResult {
@@ -539,6 +544,8 @@ export interface MultinomConfintResult {
 /**
  * Wald confidence intervals of the coefficients of a multinomial logistic regression. Equivalent to
  * `nnet::confint.multinom()` in R. The limits are coefficient ± qnorm((1 + level) / 2) se.
+ * @param fit Result returned by {@link multinom}.
+ * @param options See {@link MultinomConfintOptions}; sets the confidence level.
  * @category Regression
  */
 export function multinomConfint(fit: MultinomResult, options: MultinomConfintOptions = {}): MultinomConfintResult {
@@ -573,6 +580,8 @@ export interface MultinomPredictOptions {
  * tied level replaces the choice when k u < 1, u a uniform of {@link runif} (one per tie after the first), so the
  * classes are R's after the same `setSeed`. A row of `newdata` with a missing value gives NaN probabilities and the
  * class `null` (R's NA).
+ * @param fit Result returned by {@link multinom}.
+ * @param options See {@link MultinomPredictOptions}; may supply new data and choose class or probability output.
  * @category Regression
  */
 export function multinomPredict(fit: MultinomResult, options: MultinomPredictOptions = {}): (string | null)[] | number[][] {
@@ -656,6 +665,7 @@ export interface MultinomAnovaResult {
 /**
  * Likelihood-ratio tests of nested multinomial logistic regressions. Equivalent to `nnet::anova.multinom()` in R. The
  * models are ordered by their residual degrees of freedom (largest first), whatever the order given.
+ * @param fits At least two nested multinomial-model fits made from the same observations and response levels.
  * @category Regression
  */
 export function multinomAnova(...fits: MultinomResult[]): MultinomAnovaResult {
