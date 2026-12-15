@@ -1232,3 +1232,9 @@ main への統合、merge、PR 作成は行わない。
 - src/models/clogit.ts: documented binary outcome, covariate matrix, matched-set labels, and ClogitOptions.
 - src/htest/polycor.ts: clarified table and vector overload parameter descriptions and the PolycorOptions behavior, avoiding dash-style @param labels that were not reflected in the generated help-gap report.
 - Commits: e80efa4, c7d8e22. No likelihood or correlation computations changed. CI / metadata counts are pending.
+
+
+## 2026-12-15 — cointegration and nonlinear time-series test options
+
+- src/timeseries/tseries.ts: added internal, property-documented option interfaces and parameter help for poTest and terasvirtaTest. The options describe demeaning / lag truncation and the lag, reference distribution, and scaling controls.
+- Commit: e42a257. Test statistics and defaults were not changed. CI / metadata counts are pending.
