@@ -911,3 +911,5 @@ main への統合、merge、PR 作成は行わない。
 - 説明は公開契約に基づき、LMM の同一 data object / rows と nested model 条件、GLMM 比較の許容 fit 種別・同一 response / prior weights・nested 条件を明記。統計計算や既存 API の挙動は変更していない。
 - commits: `857c1c0` lmerAnova parameter help; `4bf7137` glmerAnova parameter help.
 - これらの commit に対する push workflow run は照会時点で返らず、metadata 再生成後の help coverage 件数は未確認。
+
+- `examples/ui-generated-app/README.md` を更新し、LMM / GLMM の推定・比較フォーム、multi-fit picker、実際の integration / Chromium test を利用者向けに記載。以前の「比較フォームは未追加」という古い記述を除去した。commit `2301122`。
