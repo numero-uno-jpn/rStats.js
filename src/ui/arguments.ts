@@ -27,15 +27,26 @@ function getPath(values: Readonly<Record<string, unknown>>, path: string): unkno
   return current;
 }
 
+function setOwnProperty(target: Record<string, unknown>, key: string, value: unknown): void {
+  Object.defineProperty(target, key, {
+    configurable: true,
+    enumerable: true,
+    writable: true,
+    value,
+  });
+}
+
 function setPath(target: Record<string, unknown>, path: string, value: unknown): void {
   const parts = path.split(".");
   let current = target;
   for (const part of parts.slice(0, -1)) {
-    const existing = current[part];
-    if (existing === null || typeof existing !== "object" || Array.isArray(existing)) current[part] = {};
+    const existing = Object.hasOwn(current, part) ? current[part] : undefined;
+    if (existing === null || typeof existing !== "object" || Array.isArray(existing)) {
+      setOwnProperty(current, part, {});
+    }
     current = current[part] as Record<string, unknown>;
   }
-  current[parts.at(-1)!] = value;
+  setOwnProperty(current, parts.at(-1)!, value);
 }
 
 function mergeNestedValues(
