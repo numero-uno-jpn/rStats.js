@@ -884,3 +884,22 @@ main への統合、merge、PR 作成は行わない。
 3. Continue wiring the type-derived model-result resolver to other generated forms; current maps cover major regression, ordinal, survival, and ANOVA families, but not every model-result consumer form.
 4. Continue high-value analysis label/help work; the generated report still has 1,448 controls without help and 5,379 fallback labels.
 5. Keep main untouched; no PR or merge.
+
+
+## 2026-12-15 — mixed-model multi-fit forms: integration and browser coverage added
+
+- `test/ui-mixed-integration.test.ts` を追加。sample と同じ LMM / GLMM データで実際に `lmer` / `glmer` を推定し、`invokeUiFunction` の argument builder 経由で `lmerAnova` / `glmerAnova` の配列 overload を呼び出す。尤度比統計量・p 値が有限範囲にあること、LMM の REML→ML 再推定メッセージ、元の fit object 配列が引数に保持されることを検証する。
+- 同テストに multi-fit picker の DOM adapter event test を追加。許可 kind のみ表示されること、初期表示で onChange を発火しないこと、1件選択では invalid、2件選択で valid となること、元の fit object identity と registry order が維持されることを検証する。
+- `test/ui-generated-app.browser.mjs` を追加。Chromium で生成 sample page を実際に開き、LMM / GLMM を fit し、multi-select を空→1件→2件と操作して validity の遷移を確認し、両 comparison action の結果に有限な尤度比統計量が出ることを確認する。
+- UI metadata workflow に integration test を追加し、sample build 後に Chromium を導入して browser test を実行する step を追加した。
+- commits: `cc2aa53` integration tests; `534180d` workflow includes integration test; `cc8a283` overload typing; `375dbbb` browser test; `d4425dc` workflow browser step; `419a19c` fake DOM test typing correction.
+- この環境から最新 commit `419a19c` / `d4425dc` の push workflow runs を照会したが run は返らず、実行結果は未確認。既存の成功 run `49411743709` は今回の追加テストより前の commit であるため、今回のテスト成功とは扱わない。新規 Vitest / Chromium の実行も未確認。
+- `main` は変更していない。PR / merge も行っていない。
+
+### 次の段階
+
+1. 新しい integration / Chromium test の CI 実行結果を確認する。失敗時は実際の diagnostic に基づいて修正する。成功を推測しない。
+2. LMM / GLMM の実 fit・comparison が sample の同じデータで安定することを確認し、必要ならテスト用データを調整する（API の挙動や比較条件は緩めない）。
+3. high-use analysis API の label / help を TSDoc・contract 根拠で補完する。fallback label を機械的に大量追加せず、意味が確定する項目だけを対象にする。
+4. 残る P1 model-result picker / adapter-required controls を consumer overload ごとに棚卸しし、汎用的すぎる kind allowlist を導入しない。
+5. main は変更せず、PR / merge もしない。
