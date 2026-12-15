@@ -1312,3 +1312,9 @@ main への統合、merge、PR 作成は行わない。
 - src/timeseries/kalman.ts: documented nAhead, state-space model, update, observed series, and smoothing-iteration inputs for kalmanForecast, kalmanSmooth, and makeArima.
 - src/timeseries/armaTools.ts: documented model, sample length, AR/MA coefficients, lag horizon, and option contracts for arimaSim, armaAcf, and armaToMa.
 - Commits: c3c4e9a, 389862e. No state-space or ARMA calculations changed. CI / metadata counts pending.
+
+
+## 2026-12-15 — CI verification: random generators and QCC controls
+
+- UI metadata run 49444700975 passed on d3819eb (artifact 16835133797): 854 controls without help overall and 677 analysis-role controls, down from 869 / 692.
+- rtriang, rarcsine, rlaplace, rpareto, shewhartRules, and ewmaSmooth parameter help passed typecheck, 69 UI tests, metadata/schema validation, package checks, generated sample build, and Chromium LMM / GLMM interactions.
