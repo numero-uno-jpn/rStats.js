@@ -689,6 +689,8 @@ export function refit(
  * @param formula A formula such as `"y ~ x1 * f"` or `"cbind(s, f) ~ dose"`.
  * @param data The data frame: an object of columns.
  *
+ * @param options See {@link GlmFormulaOptions}.
+ *
  * @example
  * ```ts
  * const data = { y: [0, 0, 1, 0, 1, 1, 1, 0], dose: [1, 2, 3, 4, 5, 6, 7, 8], g: ["a", "b", "a", "b", "a", "b", "a", "b"] };
@@ -708,6 +710,8 @@ export function glm(formula: string, data: DataFrame, options?: GlmFormulaOption
  * @param x Predictors: a matrix (array of rows, one column per predictor; rows of length 0 for a model with the
  *   intercept only) or a vector (one predictor).
  * @param y Response: a vector, or for the binomial families rows of (successes, failures).
+ *
+ * @param options See {@link GlmOptions}.
  *
  * @example
  * ```ts
@@ -1137,6 +1141,9 @@ export function scaledDispersion(d: number, k: number): { m: number; s: number }
  * Summary of a generalized linear model: the dispersion, the coefficient table and the covariance of the estimates,
  * for a `glm` fit. Equivalent to R's `summary()`.
  *
+ * @param given The fitted generalized linear model.
+ * @param options See {@link GlmSummaryOptions}; `dispersion` overrides the estimated (or fixed) dispersion.
+ *
  * @example
  * ```ts
  * const fit = glm([1, 2, 3, 4, 5, 6], [0, 0, 1, 0, 1, 1], { family: "binomial" });
@@ -1219,6 +1226,9 @@ export interface GlmResidualsOptions {
  * Residuals of a generalized linear model, one per row, for a `glm` fit (default `"deviance"`). Equivalent to R's
  * `residuals(fit, type)`. The kind is the second argument or the option `type` (giving both is a RangeError).
  *
+ * @param fit A fitted generalized linear model.
+ * @param type Residual kind: deviance (default), Pearson, working, or response.
+ *
  * @example
  * ```ts
  * const fit = glm([1, 2, 3, 4, 5, 6], [0, 0, 1, 0, 1, 1], { family: "binomial" });
@@ -1231,6 +1241,9 @@ export interface GlmResidualsOptions {
 export function glmResiduals(fit: GlmResult, type?: GlmResidualType): number[];
 /**
  * Residuals of a generalized linear model, with the kind in the options: `glmResiduals(fit, { type: "pearson" })`.
+ *
+ * @param fit A fitted generalized linear model.
+ * @param options See {@link GlmResidualsOptions}.
  *
  * @example
  * ```ts
@@ -1276,6 +1289,8 @@ function residualsOf(fit: GlmResult, type: GlmResidualType): number[] {
 /**
  * Diagonal of the hat matrix of the last weighted least squares step, for the rows of non-zero prior weight, for a
  * `glm` fit. Equivalent to R's `hatvalues()`.
+ *
+ * @param fit A fitted generalized linear model.
  *
  * @example
  * ```ts
@@ -1376,6 +1391,9 @@ export function glmRstandardRows(given: GlmResult, options: GlmRstandardOptions 
 
 /**
  * Cook's distances, for the rows of non-zero prior weight, for a `glm` fit. Equivalent to R's `cooks.distance()`.
+ *
+ * @param given A fitted generalized linear model.
+ * @param options See {@link GlmSummaryOptions}.
  *
  * @example
  * ```ts
