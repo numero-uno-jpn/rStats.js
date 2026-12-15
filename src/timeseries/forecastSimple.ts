@@ -194,14 +194,30 @@ export function ses(y: readonly number[], options: { h?: number; level?: readonl
   return reported("ses", fromEts(fit, h, level, "Simple exponential smoothing", options.initial === "simple"));
 }
 
+/** Options for Holt's linear-trend forecasting method. */
+interface HoltOptions {
+  /** Number of future observations to forecast. */
+  h?: number;
+  /** Prediction-interval confidence levels, expressed as percentages. */
+  level?: readonly number[];
+  /** Whether to damp the trend component. */
+  damped?: boolean;
+  /** Whether to use an exponential rather than additive trend. */
+  exponential?: boolean;
+  /** Optimal or simple initialization of the level and trend states. */
+  initial?: "optimal" | "simple";
+}
+
 /**
  * Holt's linear trend method (forecast's `holt()`): ets AAN (AAdN damped, MMN exponential); `initial: "simple"`
  * starts at l = y_1, b = y_2 - y_1.
  * Equivalent to `forecast::holt()` in R.
  *
+ * @param y Time-series observations used to estimate the level and trend components.
+ * @param options Forecast horizon, interval levels, trend damping, trend form, and initialization method.
  * @category Time series
  */
-export function holt(y: readonly number[], options: { h?: number; level?: readonly number[]; damped?: boolean; exponential?: boolean; initial?: "optimal" | "simple" } = {}): SimpleForecast {
+export function holt(y: readonly number[], options: HoltOptions = {}): SimpleForecast {
   checkOptions(options, HOLT_KEYS, "holt"); // generated: option-keys.mjs
   y = naNumbers(y); // generated: na-normalize.mjs
   options = naOptions(options, ["level"]); // generated: na-normalize.mjs
